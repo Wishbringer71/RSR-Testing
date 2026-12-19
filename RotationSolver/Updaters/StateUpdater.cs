@@ -10,13 +10,14 @@ internal static partial class StateUpdater
 
 	private static bool CanUseHealAction =>
 		DataCenter.IsPvP
-		// Job. AutoHealTimeToKill is a child option of UseHealWhenNotAHealer and only gates non-healers:
-		// a healer's heal flags must not switch off because the average time-to-kill of a trash pack
-		// dipped under eight seconds while the tank is still taking the hits.
+		// Job. "Stop healing when enemies will die within" holds for every role, as its text states, and yields like
+		// every strategic hold when a member is in the critical class or an announced hit would put one there: without
+		// that, a white mage cast Holy over a tank under 20 % because the pack's time to kill dipped under eight seconds
+		// (concept 18, "Heilung").
 		|| (Service.Config.AutoHeal
-			&& (DataCenter.Role == JobRole.Healer
-				|| (Service.Config.UseHealWhenNotAHealer
-					&& (!DataCenter.InCombat || CustomRotation.IsLongerThan(Service.Config.AutoHealTimeToKill))))
+			&& (DataCenter.Role == JobRole.Healer || Service.Config.UseHealWhenNotAHealer)
+			&& (!DataCenter.InCombat || CustomRotation.IsLongerThan(Service.Config.AutoHealTimeToKill)
+				|| CustomRotation.AreaDefenseDanger(out _))
 			&& (DataCenter.InCombat || Service.Config.HealOutOfCombat));
 
 	public static void UpdateState()
@@ -716,12 +717,20 @@ internal static partial class StateUpdater
 		// The exclusions, the hold for a death trigger - relevant here for a dark knight running a rotation that heals
 		// itself - and the protected threshold, for a tank healing itself while riding its own invulnerability: the same
 		// as for every member (ObjectHelper.TryHealSingleThreshold, A432).
-		if (!Player.Object.TryHealSingleThreshold(Lerp(healSingle, healSingleHot, ratio), out var threshold))
+		if (!Player.Object.TryHealSingleThreshold(Lerp(healSingle, healSingleHot, ratio), out var threshold) || h >= threshold)
 		{
 			return false;
 		}
 
-		return h < threshold;
+		// Concept 07, "Ohne Gefahr trägt der HoT": this question sets the single heal flags under "Only heal yourself as a
+		// non-healer", so it leaves the player to his heal over time as the party's flags leave a member.
+		if (HotCarry.CarriesOutOfDanger(Player.Object))
+		{
+			HotCarry.NoteLeftAlone(Player.Object);
+			return false;
+		}
+
+		return true;
 	}
 
 	// restorable: counted for the area heal, with the deficit healing can close on him (concept 07, A544); a single heal

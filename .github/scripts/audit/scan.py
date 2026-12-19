@@ -129,11 +129,8 @@ def scan_source(path, src, R):
     # Two limits of that, both deliberate. An enclosing `if (X.CanUse(out act))` counts as a guard
     # even when the dereference is not short-circuited by it: 58 of the 87 sites in this tree are
     # guarded by nesting rather than by `&&`, and CanUse does establish the target - it returns
-    # false on a null PreviewTarget and assigns Target otherwise. And it counts even in the one
-    # case where CanUse returns true *without* assigning Target: the action-preview pass, where
-    # `BaseAction.cs:264` skips the assignment on purpose. The dereference then reads a stale or
-    # default TargetResult. That is a real defect class, but it belongs to the preview path rather
-    # than to any single line, and a line-based check cannot separate it - see TODO.md.
+    # false on a null PreviewTarget and assigns Target on every path that returns true, the
+    # action-preview pass included (upstream 7.5.6.24, A264).
     offset = 0
     for i, line in enumerate(src.split('\n'), 1):
         hit = re.search(r'(\w+Pv[EP])\.Target\.Target\.\w', line)

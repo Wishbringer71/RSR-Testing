@@ -30,4 +30,66 @@ internal abstract partial class RotationConfigBase
 
 		return type.FullName ?? type.Name;
 	}
+
+	private static readonly HashSet<string> _unusableReported = [];
+
+	/// <summary>
+	/// The enum member <paramref name="value"/> names: by its member name, which the window stores, or by the text of its
+	/// <see cref="DescriptionAttribute"/>, which it stored before (concept 03, "Ein gespeicherter Wert, den die Rotation
+	/// nicht nehmen kann", A1071).
+	/// </summary>
+	internal static bool TryParseEnum(string value, Type type, out object? result)
+	{
+		if (Enum.IsDefined(type, value))
+		{
+			result = Enum.Parse(type, value);
+			return true;
+		}
+
+		foreach (var field in type.GetFields(BindingFlags.Public | BindingFlags.Static))
+		{
+			if (field.GetCustomAttribute<DescriptionAttribute>()?.Description == value)
+			{
+				result = field.GetValue(null);
+				return true;
+			}
+		}
+
+		result = null;
+		return false;
+	}
+
+	/// <summary>
+	/// The value the rotation runs with, as the enum member name or number text the store also takes. Differs from
+	/// <see cref="Value"/> when the stored value is one the rotation cannot take and its default applies.
+	/// </summary>
+	internal string? AppliedValue
+	{
+		get
+		{
+			object? owner = _rotation == null ? _dutyRotation : _rotation;
+			return owner == null ? null : _property.GetValue(owner)?.ToString();
+		}
+	}
+
+	/// <summary>
+	/// Once per rotation and setting in a session: the stored value names no member of the setting's enum - a value
+	/// written for another rotation before A1057, or a description upstream has since reworded - so the default applies.
+	/// The stored value stays; a choice in the window replaces it.
+	/// </summary>
+	private void ReportUnusableStoredValue(string value)
+	{
+		object? owner = _rotation == null ? _dutyRotation : _rotation;
+		var rotationName = owner?.GetType().FullName ?? string.Empty;
+		lock (_unusableReported)
+		{
+			if (!_unusableReported.Add(rotationName + "/" + Name))
+			{
+				return;
+			}
+		}
+
+		DefenseTrace.Line($"rotation option {Name} of {rotationName}: the stored value '{value}' names no choice of"
+			+ $" {_property.PropertyType.Name}; '{DefaultValue}' applies");
+	}
 }

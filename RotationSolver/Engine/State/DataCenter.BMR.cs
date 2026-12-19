@@ -199,8 +199,9 @@ internal static partial class DataCenter
 	/// <summary>
 	/// Delegate wired up by BossModUpdater to BossModReborn's <c>Hints.IsFixedDashSafe</c>: is a dash of the given
 	/// range along the player's facing (backwards when the flag says so) safe? BossModReborn computes the landing
-	/// point from its own copy of the player's position and facing and asks its dash check about that path (A313,
-	/// A971). When null, BossModReborn is not available and all fixed dashes are considered safe.
+	/// point from its own copy of the player's position and facing and asks its dash check about that point: the end
+	/// point, not the way there, except for a custom-shaped arena's wall (A313, A971; concept 03, "Sicherheit des
+	/// Landepunkts"). When null, BossModReborn is not available and all fixed dashes are considered safe.
 	/// </summary>
 	public static Func<float, bool, bool>? BMRIsFixedDashSafe { get; set; }
 

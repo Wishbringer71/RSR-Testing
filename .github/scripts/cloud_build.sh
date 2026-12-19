@@ -1,7 +1,7 @@
 #!/bin/bash
 # Builds the plugin in a Linux cloud session, so a compiler error shows in the session instead of on the Windows
-# runner of the CI. A fresh session has neither .NET nor Dalamud; this fetches what is missing - the .NET SDK 10 into
-# $HOME/.dotnet, the Dalamud distribution into $HOME/.xlcore/dalamud/Hooks/dev, where the projects look on Linux
+# runner of the CI. A fresh session has neither .NET nor Dalamud; this fetches what is missing - the newest .NET SDK
+# (DOTNET_SDK_CHANNEL below) and the .NET 10 runtime the plugin and the own tools run on into $HOME/.dotnet, the Dalamud distribution into $HOME/.xlcore/dalamud/Hooks/dev, where the projects look on Linux
 # (DalamudLibPath) - and builds RotationSolver in Release.
 # Done by hand since A331 (22.10.2026); written down after Retainer-Repricer's tools/cloud-build.sh (27.10.2026, A423).
 #
@@ -15,10 +15,20 @@ dalamud="${DALAMUD_HOME:-$HOME/.xlcore/dalamud/Hooks/dev}"
 work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
 
-if ! command -v dotnet >/dev/null || ! dotnet --list-sdks | grep -q '^10\.'; then
-	echo "fetching the .NET SDK 10 into $HOME/.dotnet"
+# The newest stable SDK builds - a newer release brings fixes and features (concept 24, "Abhängigkeiten auf dem
+# neuesten Stand", A1073); check_package_updates.py holds this channel at it. The plugin still targets net10.0, because
+# Dalamud runs .NET 10, so that runtime comes along for the tools that run beside it (refscan, revision_harness).
+DOTNET_SDK_CHANNEL=11.0
+DOTNET_RUNTIME_CHANNEL=10.0
+if ! command -v dotnet >/dev/null || ! dotnet --list-sdks | grep -q "^${DOTNET_SDK_CHANNEL%.0}\."; then
+	echo "fetching the .NET SDK $DOTNET_SDK_CHANNEL into $HOME/.dotnet"
 	curl -sSL https://dot.net/v1/dotnet-install.sh -o "$work/dotnet-install.sh"
-	bash "$work/dotnet-install.sh" --channel 10.0 --install-dir "$HOME/.dotnet" >/dev/null
+	bash "$work/dotnet-install.sh" --channel "$DOTNET_SDK_CHANNEL" --install-dir "$HOME/.dotnet" >/dev/null
+fi
+if ! dotnet --list-runtimes | grep -q "^Microsoft.NETCore.App ${DOTNET_RUNTIME_CHANNEL%.0}\."; then
+	echo "fetching the .NET runtime $DOTNET_RUNTIME_CHANNEL into $HOME/.dotnet"
+	curl -sSL https://dot.net/v1/dotnet-install.sh -o "$work/dotnet-install.sh"
+	bash "$work/dotnet-install.sh" --channel "$DOTNET_RUNTIME_CHANNEL" --runtime dotnet --install-dir "$HOME/.dotnet" >/dev/null
 fi
 # The distribution's current version against the one fetched last: a copy fetched once stayed while the CI and the
 # player built against newer Dalamud - 15.0.4.0 from 10.11.2026 here, 15.0.4.1 there (A972). Offline the copy stays.

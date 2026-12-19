@@ -1,14 +1,25 @@
 # 03 · Was bei allen Jobs identisch oder ähnlich ist
 
+**Leitfrage:** Was gibt die zentrale Maschinerie allen Jobs vor — und in welcher Reihenfolge?
+
 Diese Ebene beschreibt das, was *kein* Job selbst besitzt, sondern was ihm die
 zentrale Maschinerie vorgibt — plus die Muster, die zwar in jedem Job einzeln
 stehen, aber überall gleich aussehen.
 
-**Die Reihenfolge der Zweige ist die umgesetzte Antwortordnung.** Was `08-mitigation-synergy.md`
-als Vorgabe führt — Heilung vor Minderung —, steht hier als Dispatch-Reihenfolge: Die
-Heilzweige werden vor den Verteidigungszweigen gefragt, und beide vor dem Angriff. Wer eine Regel
-dieser Familie ändert, ändert entweder die Bedingung **in** einem Zweig oder die Reihenfolge der
-Zweige selbst — das Zweite ist der teurere Eingriff und in C37 bereits einmal schiefgegangen.
+**Die Reihenfolge der Zweige ist die umgesetzte Antwortordnung.** Was `08-mitigation-synergy.md` als Vorgabe führt —
+Heilung vor Minderung —, steht hier als Dispatch-Reihenfolge: Die Heilslots werden vor den allgemeinen Abwehrslots
+gefragt, und beide vor dem Angriff. Davor stehen drei Arten von Schritten: Sperren und Befohlenes; die Schritte gegen
+einen bestimmten, gemessenen oder gemeldeten Treffer (die Unverwundbarkeit gegen einen gemeldeten Treffer,
+`EmergencyAbility`, der Tankbuster-Plan, der Tankwechsel, der Rückstoßschutz); und die Schritte am Gegner oder an einem
+Mitglied, die vor einer Heilung entscheiden (Unterbrechen, Betäuben, Schlaf, Reinigung, Provozieren, Haltung, True
+North, im GCD-Pfad auch die Wiederbelebung unter „RaisePlayerFirst“ und die Vorwärtsbewegung). Die ganze Reihenfolge und
+ihre Gründe: „B · Die Slot-Kette (identisch für jeden Job)“. Wer eine Regel dieser Familie ändert, ändert die Bedingung
+in einem Zweig oder die Reihenfolge der Zweige. Beides verschiebt, was die späteren Zweige sehen: Ein Zweig, der
+häufiger eine Aktion meldet, beendet die GCD-Kette vor allen folgenden und setzt `nextGCD` für den ganzen
+Fähigkeitenpfad. So ist es am Wiederbelebungspfad gescheitert: Eine Änderung meldete den Wiederbelebungszauber fast
+immer statt fast nie, solange ein Toter in Reichweite lag; die GCD-Kette endete dann vor Heilung und Schaden, und beim
+Beschwörer fiel Schimmerschild aus, weil der Fähigkeitenpfad die Wiederbelebung statt des normalen Zaubers als nächsten
+GCD las. Die Änderung ist zurückgenommen (C37). Vor einer solchen Änderung sind alle Leser von `nextGCD` zu erheben.
 
 ---
 
@@ -23,13 +34,20 @@ flowchart TD
     I --> V[Invoke]
     V --> W{Countdown läuft<br/>und nicht im Kampf?}
     W -- ja --> X[CountDownAction]
-    W -- nein --> Y[GCD]
-    Y --> Z{GCD-Aktion gefunden?}
-    Z -- ja --> Z1{GCD frei?}
-    Z1 -- ja --> Z2[GCD-Aktion]
-    Z1 -- nein --> Z3[Ability als Weave]
+    W -- nein --> L{LimitBreakWhenAlone?}
+    L -- ja --> L1[Limit Break<br/>Heiler: vorher Notheilung]
+    L -- nein --> Y[GCD<br/>sonst DynamicFallback]
+    Y --> P{PullPreparation?}
+    P -- ja --> P1[Vorbereitung des Countdowns]
+    P -- nein --> Z{GCD-Aktion gefunden?}
+    Z -- ja --> Z1{GCD noch nicht fällig<br/>oder Fähigkeit passt noch?}
+    Z1 -- ja --> Z3[Ability als Weave<br/>sonst GCD-Aktion]
+    Z1 -- nein --> Z2[Notheilung als Ability<br/>sonst GCD-Aktion]
     Z -- nein --> Z4[Ability]
-    Z2 --> D[CanDoAction → DoAction]
+    X --> D[CanDoAction → DoAction]
+    L1 --> D
+    P1 --> D
+    Z2 --> D
     Z3 --> D
     Z4 --> D
 ```
@@ -38,11 +56,11 @@ flowchart TD
 kann zwei Aktionen ausgeben, keiner kann die Reihenfolge des Rahmens ändern.
 Jobs füllen ausschließlich Slots, sie steuern den Ablauf nicht.
 
-**Zweite Invariante:** `StateUpdater` entscheidet *ob* ein Slot überhaupt
-angefragt wird, der Job entscheidet nur *womit* er ihn füllt. Ein Job kann
-eine Heilung nicht erzwingen, wenn `AutoStatus.HealSingleSpell` nicht gesetzt
-ist — das ist die Ursache fast aller „warum feuert X nicht"-Fälle im
-AUDIT_LOG.
+**Zweite Invariante:** `StateUpdater` entscheidet *ob* ein Slot überhaupt angefragt wird, der Job entscheidet nur
+*womit* er ihn füllt. Ohne gesetztes Flag (etwa `AutoStatus.HealSingleSpell`) wird der Heilslot nicht gefragt; eine
+Heilung kommt dann nur aus einem anderen Slot des Jobs – Notfall (`EmergencyGCD`, `EmergencyAbility`), `GeneralGCD` (der
+Sustain-Zweig, C2) oder die Heilung ohne Anlass. Feuert ein Heilzweig nicht, ist deshalb zuerst zu prüfen, ob sein Flag
+gesetzt war.
 
 **Dritte Invariante: Ein Objekt aus den Listen gilt für den Frame, in dem die Liste gebaut wurde (A309).** Gruppe,
 Gegner, Flächenwirker und Ziele baut `TargetUpdater` in jedem Durchlauf neu; der Durchlauf läuft auf dem Spielthread
@@ -51,7 +69,7 @@ in einem Zug, dazwischen verschwindet kein Objekt. Über einen Frame hinaus taug
   Tabelle durchläuft (`ObjectTable.CachedEntry.Update`). Eine gehaltene Referenz zeigt danach auf den neuen Inhaber des
   Platzes; ist der Platz leer, behält sie die alte Adresse.
 - `IsValid()` prüft nur, dass der Spieler geladen ist (`GameObject.IsValid`, Dalamud master, 15.10.2026), nicht das
-  Objekt. Es schützt keine gehaltene Referenz; die Prüfungen im Plugin (32, gezählt 16.11.2026) sind Nullprüfungen mit dieser
+  Objekt. Es schützt keine gehaltene Referenz; die Prüfungen im Plugin sind Nullprüfungen mit dieser
   Zusatzbedingung.
 - Spieler und Kampf-NPCs liegen in einem festen Speicherblock des Spiels (`CharacterManager.BattleCharaMemory`,
   FFXIVClientStructs). Innerhalb einer Sitzung bleibt der Speicher einer veralteten Adresse lesbar, ihre
@@ -62,19 +80,20 @@ in einem Zug, dazwischen verschwindet kein Objekt. Über einen Frame hinaus taug
   Kommentare zu harten Abstürzen an sterbenden Zielen (`6baba6a94`) beschreiben denselben Weg.
 
 Was über Frames hinweg lebt, hält deshalb die Id – beim Anlegen aus der frischen Figur gelesen – und löst das Objekt im
-lesenden Frame aus der Tabelle auf (`SearchById`); eine gehaltene Figur wird nach keiner Eigenschaft gefragt, auch nicht
-nach ihrer Id. So halten es der Tankwechsel (`TankSwapWatch`), die Marker-Beobachtung, der Tankbuster-Plan für den
-Wirkenden des geplanten Casts (seit A309) und seit A827 die Blickwache. Was eine Figur doch über das Bild hinaus hält,
-fängt eine Prüfung ab, die nichts aus der Figur liest (A827, A845): `ObjectHelper.IsCurrent` vergleicht die Adresse der
+lesenden Frame aus der Tabelle auf (`SearchById`). So halten es die Marker-Beobachtung und die Blickwache (A827).
+Ausnahme mit Absicherung: Der Tankwechsel (`TankSwapWatch`) und der Tankbuster-Plan (für den Wirkenden des geplanten
+Casts, A309) halten die Figur und daneben ihre Id; sie werden zu Beginn jedes Durchlaufs bereinigt, erst über die
+Adresse, danach über die Id. Eine gehaltene Figur wird vor dem bestandenen Adressvergleich nach nichts gefragt, auch
+nicht nach ihrer Id. Was eine Figur über das Bild hinaus hält, fängt diese Prüfung ab, die nichts aus der Figur liest
+(A827, A845): `ObjectHelper.IsCurrent` vergleicht die Adresse der
 Figur mit der, die ihr Tabellenplatz jetzt trägt. Den Platz kennt RSR ohne Lesen: Dalamud legt je Platz und Objektart
 einen festen Wrapper an und gibt ihn bei jedem Lesen des Platzes heraus (`ObjectTable.CachedEntry`, Dalamud 43b3411,
 10.11.2026); ein leerer Platz lässt ihm die alte Adresse. RSR merkt sich je Wrapper seinen Platz, gelesen an der Tabelle,
 solange die Figur darin steht, und liest danach nur noch den Platz der Tabelle (`GetObjectAddress`), nie die Figur.
-- *Absturz beim Ausloggen (A845):* Bis A845 holte `IsCurrent` den Platz aus der Figur selbst (`ObjectIndex`, ein Feld in
-  ihrem Speicher), unter der Annahme, der Speicherblock der Kampffiguren bleibe lesbar. Am 16.11.2026 um 19:26 loggte er
-  aus (Dalamud-Log: `LoggingOut`), das Spiel gab den Speicher frei, und die Bereinigung zu Beginn des nächsten Durchlaufs
-  las `ObjectIndex` einer gehaltenen Figur: Zugriffsverletzung, das Spiel endete (`StaleFigures.Prune`, sein Upload).
-  Jetzt zeigt die Tabelle nach dem Ausloggen leere Plätze, und jede gehaltene Figur fällt, ohne gelesen zu werden.
+- *Ausloggen (A845):* `IsCurrent` holt den Platz nie aus der Figur selbst (`ObjectIndex`, ein Feld in ihrem Speicher).
+  Grund: Beim Ausloggen gibt das Spiel den Speicherblock der Kampffiguren frei; eine Bereinigung, die danach ein Feld
+  einer gehaltenen Figur liest, endet mit einer Zugriffsverletzung. Nach dem Ausloggen zeigt die Tabelle leere Plätze,
+  und jede gehaltene Figur fällt, ohne gelesen zu werden.
 - *Ein Wrapper ohne bekannten Platz:* RSR durchläuft die Tabelle höchstens einmal je Bild (`IFramework.LastUpdate`) und
   merkt sich die Plätze aller Wrapper, die sie dann herausgibt. Steht der Wrapper danach nicht darin – sein Platz ist
   leer oder trägt eine Figur anderer Art, oder er stammt nicht aus der Tabelle (`CreateObjectReference`) –, gilt er als
@@ -83,10 +102,10 @@ solange die Figur darin steht, und liest danach nur noch den Platz der Tabelle (
   Einzelziele (Unterbrechen, Provozieren, Tote, Reinigung), die Casts des Tankbuster-Plans samt Plan und die Ziele des
   Tankwechsels verlieren jede Figur, die nicht mehr aktuell ist. Wer die Listen in diesem Durchlauf neu baut, baut sie
   ohnehin; wer sie liest, ohne dass sie neu gebaut werden – RSR aus, ein übersprungener Durchlauf –, liest keine
-  verschwundene Figur. Gültige bleiben, die Dienste zwischen den Kämpfen arbeiten weiter wie bisher.
+  verschwundene Figur. Gültige bleiben, die Dienste zwischen den Kämpfen arbeiten weiter.
 - *Zwischen den Durchläufen* (Effekt-Hooks): Jede Schleife über eine Liste des letzten Durchlaufs überspringt eine
   Figur, die nicht mehr aktuell ist, bevor sie sie fragt.
-- *Neuer Inhaber desselben Platzes (Code-Review vom 15.11.2026, A832):* Der feste Speicherblock gibt einer Figur, die
+- *Neuer Inhaber desselben Platzes (A832):* Der feste Speicherblock gibt einer Figur, die
   einen frei gewordenen Platz übernimmt, dieselbe Adresse; der Adressvergleich hält sie für die alte. Abstürzen kann das
   nicht (die Funktionstabelle ist gültig), aber ein Halter liest dann eine andere Figur – einen Tankbuster, der nicht
   gewirkt wird, ein Tankwechselziel, das ein anderer Gegner ist. Wo die Id beim Anlegen gelesen wurde (Tankbuster:
@@ -99,47 +118,55 @@ solange die Figur darin steht, und liest danach nur noch den Platz der Tabelle (
   hinaus. Es liest jedes Bild die Objekttabelle direkt, vergleicht je Platz die `EntityId`, führt eigene Kopien
   (`Actor`, die Wirkinformation als `ActorCastInfo`) und entfernt eine Kopie, sobald ihre Figur den Platz verlässt;
   `GetCastInfo` ruft es nur an einer Figur, die im selben Bild in der Tabelle steht. Darum stürzt es an derselben
-  Stelle nicht ab. Bei der Blickwache las ich von BMR die Blickmodule und die Drehung, nicht dieses Fundament (seine
-  Frage, 15.11.2026: „warum stürzte bmr nicht ab? hast du dir die dortigen funktionen nicht genau genug angesehen?").
+  Stelle nicht ab (A827).
 - *Preis:* Eine Figur, die ihren Platz an eine neue derselben Art abgegeben hat, besteht die Prüfung (gleiche Adresse,
   gültige Tabelle) – kein Absturz, aber eine fremde Figur für den Rest des Bildes; die Listen sind im nächsten Durchlauf
   wieder richtig. Die Blickwache hält dafür nur die Id.
 
-**Vierte Invariante: Dienste außerhalb des Kampfes hängen nicht am Zustand von RSR (A576).** Der Rahmen oben läuft nur,
-solange RSR an ist (`DataCenter.IsActivated`: Auto, Manuell oder Lernmodus). RSR schaltet sich ab Werk 30 s nach jedem
-Kampf ab („Turn off after combat ends"), ebenso beim Gebietswechsel und in Zwischensequenzen. Was eine Rotation
-zwischen den Kämpfen tut, unter einer eigenen Einstellung und über die Fenster des Spiels, fiel damit genau dann aus,
-wenn es gebraucht wird:
-- *Im Kampf:* Im Crucible öffnet das Spiel vor jedem Kampf das Hornfenster, nach dem Gang über das Brett und einer
-  Ladezeit; RSR war längst aus. Die Hörner blieben, wie sie standen, das Teamfenster zeigte keine Empfehlung, Rast und
-  Laden keinen Vorschlag (seine Meldung, 05.11.2026). Der Blaumagier bekam sein Set nur in den ersten 30 s nach einem
-  Kampf verbessert; der Beastmaster im Dungeon keine Boss-Belegung, wenn der Weg zum Boss länger dauerte.
+**Vierte Invariante: Dienste außerhalb des Kampfes hängen nicht am Zustand von RSR (A576).** Der Rahmen („Der Rahmen:
+eine Entscheidung pro Frame“) läuft nur, solange RSR an ist (`DataCenter.IsActivated`: Auto, Manuell oder Lernmodus).
+RSR schaltet sich ab Werk 30 s nach jedem Kampf ab („Turn off after combat ends"), ebenso beim Gebietswechsel und in
+Zwischensequenzen. Was eine Rotation zwischen den Kämpfen tut, unter einer eigenen Einstellung und über die Fenster des
+Spiels, hängt deshalb nicht an ihm:
 - *Regel:* Jede Rotation hat neben `UpdateInfo` (je Frame, nur bei eingeschaltetem RSR, vor der Entscheidung) einen
   zweiten Einstieg, `UpdateServices`, den `MajorUpdater` in jedem Frame ruft, in dem die Spielfigur geladen ist – an
   oder aus, auch beim Gebietswechsel und in Zwischensequenzen, nach dem Bau der Listen. Dort stehen die Dienste, die
   keine Kampfaktion wählen: Fenster des Spiels lesen und bedienen, Empfehlungen vorbereiten, Belegungen außerhalb des
   Kampfes. Was eine Kampfaktion wählt, bleibt in `UpdateInfo`; jeder Dienst steht an genau einer der beiden Stellen.
+- *Grund:* Im Crucible öffnet das Spiel vor jedem Kampf das Hornfenster, nach dem Gang über das Brett und einer
+  Ladezeit; RSR ist dann längst aus. Hinge der Dienst am Rahmen, blieben die Hörner, wie sie stehen, das Teamfenster
+  zeigte keine Empfehlung, Rast und Laden keinen Vorschlag (seine Meldung, 05.11.2026). Der Blaumagier bekäme sein Set
+  nur in den ersten 30 s nach einem Kampf verbessert, der Beastmaster im Dungeon keine Boss-Belegung, wenn der Weg zum
+  Boss länger dauert.
 - *Warum auch beim Gebietswechsel:* Am zweiten Kampf des ersten Bretts ließ sich RSR im Hornfenster nicht einschalten
   (seine Meldung, 05.11.2026): Ein Zustand des Spiels schaltet es in jedem Frame wieder ab – „Turn off during cutscenes"
   oder „Turn off during area transitions" –, und beim Gebietswechsel läuft der ganze Rahmen nicht. Welcher Zustand es
-  ist, ist nicht belegt; die Sondenzeile beim Öffnen des Hornfensters nennt seit A576 den Zustand von RSR und die
+  ist, ist nicht belegt; die Sondenzeile beim Öffnen des Hornfensters nennt den Zustand von RSR und die
   gesetzten Zustände des Spiels. Daedalus bedient das Hornfenster in jedem Frame, nur an „eingeloggt, Spielfigur da"
   gebunden (74659a6, `Plugin.OnFrameworkUpdate`, Werkzeugquelle aus dem Spielbetrieb); dieselbe Bindung gilt hier.
 - *Gegnerliste:* `TargetUpdater` baut die Listen nur bei eingeschaltetem RSR oder eingeschaltetem automatischen Start,
   und nie beim Gebietswechsel; bei ausgeschaltetem RSR mit nur automatischem Start außerhalb des Kampfs alle 200 ms
   statt in jedem Frame (Upstream 5c0ae7580, Kosten). Ein Dienst, der Gegner liest, fragt `DataCenter.HostileListLive`
   (in diesem Frame gebaut, `TargetUpdater.UpdatedThisFrame`, auch leer gebaut, wenn es kein Objekt gibt) und wartet
-  sonst; zwischen zwei Aufbauten sähe er die
-  Gegner des vorigen. Die Zuteilung der Hörner zwischen den Kämpfen (Konzept 21) läuft dann seltener, nicht später als
-  200 ms. Ein Dienst, der etwas schreibt, das das Spiel beim Laden ersetzt (das Set des
-  Blaumagiers), prüft den Gebietswechsel selbst.
+  sonst; zwischen zwei Aufbauten sähe er die Gegner des vorigen. Mit automatischem Start läuft ein solcher Dienst bei
+  ausgeschaltetem RSR deshalb seltener, nicht später als 200 ms. Ist RSR aus und der automatische Start aus, baut
+  niemand die Listen, und ein Dienst, der Gegner liest, läuft nicht: Der Beastmaster geht dann nach einem Weg von mehr
+  als 30 s mit der Belegung des letzten Kampfes in den Bosskampf (Konzept 01, „B5 – Belegung vor dem nächsten Kampf“).
+  Die Dienste ohne Gegnerliste (Hornfenster, Teamfenster, Rast, Laden, Set des Blaumagiers) laufen weiter. *Offen:* ob
+  `UpdateServices` die Liste für einen Dienst, der sie braucht, selbst bauen lässt; Preis ist der Aufbau alle 200 ms,
+  den sonst der automatische Start trägt (TODO, „Dienste mit Gegnerliste ohne automatischen Start“).
+- *Gebietswechsel:* Ein Dienst, der etwas schreibt, das das Spiel beim Laden ersetzt (das Set des Blaumagiers), prüft
+  den Gebietswechsel selbst.
 - *Was „aus" weiter heißt:* Aus wählt RSR keine Kampfaktion. Ein Dienst handelt nur unter seiner eigenen Einstellung,
-  deren Text sagt, was er tut, und hat dort sein „Off"; ist die Rotation abgeschaltet, läuft keiner.
+  deren Text sagt, was er tut, und hat dort sein „Off"; ist die Rotation in der Rotationsliste abgeschaltet (nicht: RSR
+  aus), läuft keiner ihrer Dienste.
 - *Gegenthese 1 (wer RSR ausschaltet, will keine Eingriffe):* Nicht widerlegt für den Einzelfall, widerlegt als Regel:
   Der Zustand gilt der Rotation, und RSR schaltet ihn selbst ab, ohne dass der Spieler das wollte. Wer die Hörner oder
-  das Set selbst führen will, schaltet den Dienst ab; eine Handänderung hält ohnehin (B5, K6, Blaumagier-Set).
-- *Gegenthese 2 (doppelte Ausführung):* Liefe ein Dienst an beiden Stellen, klickte er zweimal je Frame. Deshalb wandert
-  er; der Aufruf in `UpdateInfo` entfällt.
+  das Set selbst führen will, schaltet den Dienst ab; eine Handänderung hält ohnehin: Setzt er die Belegung, die Hörner
+  oder das Set selbst, übernimmt RSR sie und überschreibt sie nicht (Konzept 01, „B5 – Belegung vor dem nächsten Kampf“;
+  Konzept 21, „K6 – Hörner vor dem Kampf belegen“; Konzept 01, „BLU“, „Alle gelernten Zauber nutzen: das Set“).
+- *Gegenthese 2 (doppelte Ausführung):* Liefe ein Dienst an beiden Stellen, klickte er zweimal je Frame. Deshalb steht
+  er nur in `UpdateServices`.
 - *Gegenthese 3 (ein Frame Versatz):* Im Kampf liest eine Regel in `UpdateInfo`, was ein Dienst im vorigen Frame
   festgestellt hat (etwa den Kampf im Brett). Ein Frame liegt unter jeder Wirkzeit und Animationssperre; am Beginn eines
   Kampfes ist der Kampf im Brett einen Frame später bekannt.
@@ -147,12 +174,12 @@ wenn es gebraucht wird:
 ### Was ein Frame kostet
 
 Jeder Frame rechnet die ganze Entscheidung neu: Ziele, Flags, die GCD-Kette und im Einschiebefenster die
-Fähigkeitenkette, je `CanUse` die Zielsuche über alle Kandidaten. Gemessen sind im Mittel 1,55 bis 3,63 ms je
-Durchlauf, 7 bis 15 % der Framezeit, Spitzen bis 70 ms in einem Critical Engagement (Protokolle 16. und 17.10.2026,
-A286, A299). Was davon trägt, sagt seit A310 die Kostenzeile je Schritt nach jedem Kampf. Seit A739 nennt sie die Zeit, die die
-Übersetzung neuer Methoden (JIT) im Spielthread kostete, und RSR übersetzt den Kern beim Laden und jede Rotation bei
-ihrem Wechsel vorab auf einem Hintergrundthread: Die Ruckler bis 64 ms fielen in den ersten Kampf einer Sitzung oder
-auf einen neuen Pfad, nie mit einer Speicherbereinigung (Konzept 24, „Der erste Pull").
+Fähigkeitenkette, je `CanUse` die Zielsuche über alle Kandidaten. Was ein Durchlauf kostet und welcher Schritt davon
+trägt, misst die Kostenzeile je Schritt nach jedem Kampf (A310); Messstand und Maßstab stehen in Konzept 24,
+„Ausgangsstand der Codebasis“. Die Kostenzeile nennt auch die Zeit, die die Übersetzung neuer Methoden (JIT) im
+Spielthread kostete; RSR übersetzt den Kern beim Laden und jede Rotation bei ihrem Wechsel vorab auf einem
+Hintergrundthread (Konzept 24, „Der erste Pull: Übersetzung beim ersten Aufruf“ und
+„Der erste Aufbau der Rotationen eines Jobs“).
 
 Drei Regeln halten die Kosten eines Frames unabhängig davon, wie oft eine Frage gestellt wird (A325):
 - **Keine Suche in der Objekttabelle pro Eintrag oder pro Lesen.** `SearchById` und `Status.SourceObject` laufen
@@ -164,45 +191,41 @@ Drei Regeln halten die Kosten eines Frames unabhängig davon, wie oft eine Frage
 - **Erkennen, wo die Tatsache entsteht.** Ein Effekt ist ein Marker oder keiner, wenn er entsteht; die Warteschlange
   nimmt nur auf, was ein Leser abfragen kann (`DataCenter.IsTrackedVfxPath`, seit 7.5.7.10 von Upstream: die vier
   Markerlisten und jeder Lock-on-Effekt; das Spiel legt jeden Marker des Blatts `Lockon` unter `vfx/lockon/eff/` ab,
-  A434). Vorher standen dort alle Effekte aller Figuren fünf Sekunden lang, und jeder Leser lief bei jedem Lesen
-  über alle – im Critical Engagement die Skill-Effekte von 48 Spielern.
+  A434). Ohne diesen Filter stünden dort alle Effekte aller Figuren fünf Sekunden lang, und jeder Leser liefe bei jedem
+  Lesen über alle – im Critical Engagement die Skill-Effekte von 48 Spielern.
 - **Eine Antwort aus der Historie einmal je Frame und Mitglied.** Für ein Gruppenmitglied läuft `GetTTK` über die
   ganze Gesundheitshistorie der Gruppe (240 Proben); die Heilzielwahl fragt es mehrmals je Mitglied. Es merkt sich die
   Antwort für den Frame, eine neue Probe verwirft sie (`ObjectHelper.ForgetTimeToKill`). Für Gegner liest es seit
   Upstream 3c6ce9ee2 die Rate aus `TimeToKillTracker`, einen Wörterbuchzugriff ohne Lauf über eine Historie (A341).
 
-Woher die Kosten kamen: Upstream speichert alle Effekte und prüft die Herkunft eines Status über die Objekttabelle; der
-Fork hat beides vervielfacht – die Gruppenprüfung der Marker (A220) vor den Pfadvergleich gesetzt, jede Regel mit
-Statusabfragen mehr Lesungen. Sein Verdacht, Sonderfälle als eigene Abfragen trieben die Rechenlast, trifft damit die
-Form, nicht die Zahl der Regeln: Teuer war, was bei jedem Lesen neu sucht, nicht dass es viele Regeln gibt.
+Woher die Kosten kommen: Upstream prüft die Herkunft eines Status über die Objekttabelle; jede Regel des Forks mit
+Statusabfragen vervielfacht die Lesungen. Teuer ist, was bei jedem Lesen neu sucht, nicht die Zahl der Regeln (A325).
+Status liest jede Fork-Stelle über `StatusHelper.GetStatuses`, nicht über Dalamuds `StatusList`, die bei jedem Zugriff
+eine Liste und je Status ein Objekt anlegt – Speicherbereinigung im Spielthread, je Frame und Figur. Ausnahmen und
+Prüfmittel: Konzept 24, „Eine Suche, austauschbare Bedingungen“; was die Bereinigung kostet: Konzept 24,
+„Ausgangsstand der Codebasis“.
 
 **Nicht umgestellt, mit Grund:**
 - *Die Erkennungsabfragen von `DataCenter` je Frame merken* (`IsHostileCastingAOE`, `AreaHitAnnounced` und
   Verwandte): Nach dem Filter laufen sie über wenige Marker und die Wirkenden; A310 hat das Merken öffentlicher
   Eigenschaften ohne Beleg verworfen, und ein Beleg liegt nicht vor.
-- *`HostileTarget` je Frame merken:* eine Suche bis zu den Gegnerplätzen je Lesen; eine zeitbasierte Merkhilfe könnte
-  über die Frame-Grenze greifen, wovor die dritte Invariante warnt.
-- *Dalamuds Statuslisten:* Jeder Zugriff legt eine Liste und je Status ein Objekt an. Kurzlebiger Müll, den die
-  Bereinigung der jüngsten Generation räumt, ohne ihn weiterzureichen – Schluss aus der Lebensdauer, nicht gemessen; ob
-  eine Bereinigung mit der langsamsten Runde zusammenfällt, zeigt die Kostenzeile.
+- *`HostileTarget` je Frame merken:* Jedes Lesen sucht bis zu den Gegnerplätzen. Ein Merken je Bild (Schlüssel: das
+  Bild, wie bei `GetTTK`) griffe nicht über die Frame-Grenze und wäre baubar; nicht umgestellt, weil die Kostenzeile die
+  Suche nicht als eigenen Posten ausweist (die Rotationsentscheidung kostet im Mittel 0,25 ms je Durchlauf, Konzept 24,
+  „Ausgangsstand der Codebasis“). Weist eine Messung sie als Posten aus, folgt das Merken je Bild. Ausgeschlossen bleibt
+  nur eine zeitbasierte Merkhilfe: Sie griffe über die Frame-Grenze, wovor die dritte Invariante warnt.
 - *Die Zielsuche je `CanUse`* (Upstreams Aufbau): ein Umbau des Kerns ohne Messung, welcher Teil trägt.
 
-**Gemessen nach dem Umbau** (sein Protokoll vom 18.10.2026, Build 274ef44de, 84 Kämpfe in Vierer-Instanzen): im
-Mittel 1,56 ms je Durchlauf, 9,2 % der Framezeit. Davon trägt die Hotbar-Anzeige („highlight") 1,04 ms, die
-Rotationsentscheidung mit allen Sonderregeln 0,32 ms, die Flags 0,05 ms. Die Regeln sind damit nicht mehr der größte
-Posten.
+**Der größte Posten war die Rotfärbung gesperrter Aktionen auf der Hotbar** (A334): 0,78 ms je Durchlauf, weil sie in
+jedem Bild die Aktionsliste der Rotation neu baute (`CustomRotation.AllActions` legt bei jedem Lesen eine neue Liste
+an). Seit Upstream 7.5.7.5 liest sie die einmal gebaute Liste (`RotationUpdater.CurrentRotationActions`) und kostet 0,04
+ms; der größte Posten ist seitdem die Rotationsentscheidung mit allen Sonderregeln (Konzept 24,
+„Ausgangsstand der Codebasis“). Im Critical Engagement lagen die Spitzen vor diesem Umbau bei bis zu 70 ms (Protokolle
+16. und 17.10.2026, A286, A299); eine Messung dort danach liegt nicht vor.
 
-**Die Hotbar-Zeit war die Rotfärbung gesperrter Aktionen** (seine Protokolle vom 19.–22.10.2026, A334): Getrennt als
-„hotbar tint" kostete sie 0,78 ms je Durchlauf (Build e012fbcd7, 225 Kämpfe, im Mittel 1,24 ms, 7,9 %). Sie baute
-in jedem Bild die Aktionsliste der Rotation neu (`CustomRotation.AllActions` legt bei jedem Lesen eine neue Liste
-an). Upstream 7.5.7.5 liest dort die einmal gebaute Liste (`RotationUpdater.CurrentRotationActions`). Seitdem kostet
-sie 0,04 ms, und ein Durchlauf im Mittel 0,48 ms, 3,3 % der Framezeit (Build 01048265d, 59 Kämpfe). Den Rest trägt die
-Rotationsentscheidung mit 0,22 ms. Einmalige Spitzen bis 474 ms fielen in den ersten Kampf nach dem Start („rotation
-load" 397 ms), ohne Bereinigung. Eine Messung im Critical Engagement nach dem Umbau liegt nicht vor.
-
-**Prüfgrad:** statisch am Code und an Dalamuds Quelltext (master, 17.10.2026); Compile im CI-Lauf; Kostenzeilen
-seines Protokolls vom 18.10.2026. Die Annahme über die Zahl der Effekte im Critical Engagement ist ein Schluss, nicht
-gemessen.
+**Prüfgrad:** statisch am Code und an Dalamuds Quelltext (master, 17.10.2026); Compile im CI-Lauf; Kosten aus den
+Kostenzeilen seiner Protokolle (Konzept 24, „Ausgangsstand der Codebasis“). Die Annahme über die Zahl der Effekte im
+Critical Engagement ist ein Schluss, nicht gemessen.
 
 ### „Vom Spieler" heißt auch: von einem Objekt, das ihm gehörte
 
@@ -211,7 +234,11 @@ ein Objekt, das ihm in diesem Gebiet gehört hat, auch wenn es nicht mehr da ist
 `StatusHelper.NoteOwnedObjects` einmal je Frame aus dem Update, direkt nach den Zielen (`MajorUpdater`), und behält sie
 bis zum Gebietswechsel; eine Statusabfrage außerhalb des Updates erhebt selbst, wenn die letzte Erhebung älter als ein
 Frame ist. Je Frame statt nur bei Bedarf, damit auch ein Begleiter gesehen wird, der nur zwischen zwei Statusabfragen
-lebt. Eine Id, unter der die Tabelle ein Objekt eines anderen Besitzers zeigt, fällt heraus.
+lebt. Eine Id, unter der die Tabelle ein Objekt eines anderen Besitzers zeigt, fällt heraus. *Offen, mit Preis* (TODO,
+„Eigene Objekte bei ausgeschaltetem RSR“): ob die Erhebung auch bei ausgeschaltetem RSR läuft; der Rahmen läuft dann
+nicht („Vierte Invariante“). Läuft sie nicht, kennt RSR nach einem Begleiterwechsel bei ausgeschaltetem RSR das alte
+Objekt nicht und zählt dessen Status als fremd – beim Beschwörer eine zweite Ladung Schimmerschild auf einen stehenden
+Schild, wenn er RSR erst danach einschaltet [Schätzung: seltene Lage].
 
 **Anlass, seine Meldung (03.11.2026):** „ich caste am anfang als smn schimmerschild und dann obwohl es noch da ist, vor
 schadenseingang nochmal" – die Doppelzündung, die A9 als einen der ersten Fehler des Forks behoben hatte.
@@ -220,7 +247,7 @@ schadenseingang nochmal" – die Doppelzündung, die A9 als einen der ersten Feh
 Karfunkel, nicht der Beschwörer; Quelle des Status Schimmerschild (2702) ist das Objekt Karfunkel. Jede Beschwörung
 ersetzt Karfunkel durch ein neues Objekt mit neuer Id, die Demi (Sol-Bahamut) ebenso wie die Primae (Topas-Titan). Danach
 gehört die Quelle des stehenden Schilds keinem Objekt des Spielers mehr: Die Prüfung `SourceObject?.OwnerId == playerId`
-(Upstream; im Fork seit A325 über die Ids je Frame) findet das alte Karfunkel nicht und zählt den Schild als fremd.
+(Upstream; im Fork über die Ids je Frame, A325) findet das alte Karfunkel nicht und zählt den Schild als fremd.
 Jede Frage „vom Spieler" sieht dann keinen Schild: die Sperre über `StatusProvide` in `CanUse`,
 `RadiantAegisDueBeforeDemi` und `BMRShouldRefreshBefore`. Am 03.11.2026 dreimal:
 
@@ -256,12 +283,25 @@ verschwunden ist, bevor eine Erhebung sie sah.
 - *Jeden Status ohne auffindbare Quelle als eigenen zählen:* Auch fremde Begleiter verschwinden; ein Debuff am Gegner
   von einem fremden, schon fortgerufenen Begleiter würde zum eigenen.
 
-**Was im Kampf anders wird:** Nach einer Beschwörung sieht RSR den stehenden Schild weiter. Eine zweite Ladung geht erst,
+**Was im Kampf gilt:** Nach einer Beschwörung sieht RSR den stehenden Schild weiter. Eine zweite Ladung geht erst,
 wenn der Schild innerhalb der Auffrischungsspanne endet (`StatusRefreshGcdCount`) oder fehlt; die Ladung bleibt für die
-nächste Gefahr. Schlechter wird nichts, was RSR vorher richtig sah: Die Erinnerung erweitert „vom Spieler" nur um
+nächste Gefahr. Schlechter wird nichts, was RSR ohne die Erinnerung richtig sähe: Sie erweitert „vom Spieler" nur um
 Objekte, die nachweislich seine waren. Kosten: ein Lauf über die Objekttabelle je Frame mit einem Mengenzugriff je
-Objekt; vorher lief dieselbe Erhebung, sobald eine Abfrage einen Status fremder Quelle traf, in einem Kampf also
-ebenfalls fast jeden Frame (Schluss).
+Objekt; ohne die Erhebung je Frame liefe dieselbe Suche, sobald eine Abfrage einen Status fremder Quelle trifft, in
+einem Kampf also ebenfalls fast jeden Frame (Schluss).
+
+**Optionen und Falsifikation:** (0) Nullvariante, Upstreams Prüfung: Quelle oder Besitzer der Quelle ist der Spieler –
+nach jeder Beschwörung zählt Karfunkels Schild als fremd, und die zweite Ladung geht auf den stehenden Schild (dreimal
+am 03.11.2026). (A) Gebaut: die Ids aller Objekte, die ihm im Gebiet gehörten, je Frame erhoben, bis zum Gebietswechsel.
+(B) Nur bei Bedarf erheben: Ein Begleiter, der nur zwischen zwei Abfragen lebt, fehlte. Dazu die beiden unter
+„Ausgeschlossen“. *Abwägung im Kampf:* (A) stärkt: Die zweite Ladung bleibt für die nächste Gefahr; in beiden
+Shinryu-Läufen kam Flutwelle 24 und 25 s danach. Schwäche: ein Lauf über die Objekttabelle je Frame. Chance: Dieselbe
+Stelle trägt die Fee des Gelehrten und die Begleiter des Beastmasters. Bedrohung: ein Begleiterwechsel bei
+ausgeschaltetem RSR (offen, unter *Sachstand*). (0) wiederholt die Doppelzündung, (B) übersieht kurzlebige Objekte bei
+fast gleichen Kosten. Es überwiegt (A). *Falsifikation:* (1) *Kein Defekt:* widerlegt an den drei Doppelzündungen. (2)
+*Option falsch:* eine wiederverwendete Id; begrenzt durch die Streichung und den Gebietswechsel, unter „Wiederverwendung
+einer Id“. (3) *Ausgeliefert, und nichts ändert sich?* Ohne Objekt, das einen Status legt, und wenn er RSR erst nach dem
+Wechsel einschaltet (TODO, „Eigene Objekte bei ausgeschaltetem RSR“).
 
 **Messmittel:** Der nächste Mitschnitt zeigt es ohne neue Zeile. Steht im ACT-Mitschnitt ein zweiter Schimmerschild,
 während der erste noch läuft, nennt die `DefenseTrace.log` den Pfad, der ihn gewählt hat.
@@ -277,80 +317,104 @@ Zündung) und am Code; die Korrektur statisch und im Compile, im Spiel noch nich
 GCD()                                    Ability()
 ─────────────────────────────────        ─────────────────────────────────
  1  CommandNextAction (GCD)               1  NoCasting-Sperre
- 2  Rotation wartet, NoCasting-Sperre     2  Einschiebesperre (GCD ≤ 0,5 s)
- 3  Kanal-/Wirksperren (Orbonne, PLD,     3  Kanal-/Wirksperren (Orbonne, PLD,
-    AST, BLU, NIN-Mudra, PvP)                AST, BLU)
- 4  EmergencyGCD                          4  CommandNextAction (oGCD)
- 5  MyInterruptGCD                        5  Rotation hält, NIN-Mudra-, PvP-Sperre
- 6  DispelGCD                             6  Befohlener Gegenstand
- 7  ProvokeGCD                            7  UseAbility aus / Wirken läuft / Fesselung
- 8  RaiseSpell   (wenn RaisePlayerFirst)  8  EmergencyAbility
- 9  MoveForwardGCD                        9  Tankbuster-Plan (nur Tanks, Option):
-10  HealAreaGCD                              Minderung nach Bedarf oder Unverwundbarkeit
-11  HealSingleGCD                        10  Tankwechsel (nur Tanks, Option):
-12  DefenseAreaGCD                           Shirk auf den Co-Tank, dann Zurückprovozieren
-13  DefenseSingleGCD                     11  InterruptAbility
-14  RaiseSpell   (sonst)                 12  DispelAbility
-15  GeneralGCD                           13  Shirk (befohlen)
-16  Heilung ohne Anlass                  14  TankStance
-    (HealWhenNothingTodo)                15  AntiKnockback
-                                         16  TrueNorth / Positional
-                                         17  HealAreaAbility
-                                         18  HealSingleAbility
-                                         19  SpeedAbility (nur befohlen)
-                                         20  ProvokeAbility
-                                         21  DefenseAreaAbility
-                                         22  DefenseSingleAbility
-                                         23  MoveForward / MoveBack
-                                         24  HP-Potion
-                                         25  Phönixfeder
-                                         26  AttackAbility
-                                         27  GeneralAbility
-                                         28  MP-Potion · GeneralUsing · Speed
+ 2  Rotation wartet, NoCasting-Sperre     2  Einschiebesperre (gemessenes Fenster,
+ 3  Kanal-/Wirksperren (Orbonne, PLD,        vor der ersten Messung 0,5 s; nicht
+    AST, BLU, NIN-Mudra, PvP-Schutz,         im Notheilzweig)
+    PvP-GCD-Sperre)                       3  Kanal-/Wirksperren (Orbonne, PLD,
+ 4  EmergencyGCD                             AST, BLU)
+ 5  MyInterruptGCD                        4  CommandNextAction (oGCD)
+ 6  StopEnemyCast (Betäuben, Schlaf)      5  Rotation hält, NIN-Mudra-, PvP-Sperre
+ 7  SleepFurtherAttacker (Gewölbe)        6  Befohlener Gegenstand
+ 8  DispelGCD                             7  UseAbility aus / Wirken läuft / Fesselung
+ 9  ProvokeGCD                            8  Notheilzweig: nur EmergencyHealAheadOfGcd
+10  RaiseSpell   (wenn RaisePlayerFirst)  9  InvulnerabilityAgainstReportedDeath ·
+11  MoveForwardGCD                           KeepPlacedAreaOffIdleEnemies
+12  CriticalHealGcd                      10  EmergencyAbility
+13  HealAreaGCD                          11  Tankbuster-Plan (nur Tanks, Option):
+14  HealSingleGCD                            Minderung nach Bedarf oder Unverwundbarkeit
+15  DefenseAreaGCD                       12  Tankwechsel (nur Tanks, Option):
+16  DefenseSingleGCD                         Shirk auf den Co-Tank, dann Zurückprovozieren
+17  RaiseSpell   (sonst)                 13  InterruptAbility
+18  HotAgainstDot                        14  Betäuben (Tank: Low Blow, Nahkampf: Leg Sweep)
+19  GeneralGCD                           15  DispelAbility
+20  Heilung ohne Anlass                  16  Shirk (befohlen)
+    (HealWhenNothingTodo)                17  TankStance
+                                         18  AntiKnockback
+                                         19  TrueNorth / Positional
+                                         20  HealAreaAbility
+                                         21  HealSingleAbility
+                                         22  SpeedAbility (nur befohlen)
+                                         23  ProvokeAbility
+                                         24  DefenseAreaAbility
+                                         25  DefenseSingleAbility
+                                         26  MoveForward / MoveBack
+                                         27  HP-Potion
+                                         28  Phönixfeder
+                                         29  AttackAbility
+                                         30  GeneralAbility
+                                         31  MP-Potion · GeneralUsing · Speed
 ```
 
 **Rotation wartet, Rotation hält (Upstream 207d2414c, A1052):** Eine Rotation kann melden, dass sie auf einen gesendeten
 Schritt wartet, bis das Spiel ihn zeigt (`WaitingForActionUpdate`), und dass sie ihre Fähigkeiten hält
-(`HoldAutomaticAbilities`, ab Werk dasselbe). Dann kommt aus `GCD()` nichts und aus dem Fähigkeitenpfad nach dem
-befohlenen oGCD nichts, auch keine Notfallheilung; gesendet wird über `TryUseAction` der Rotation, die einen Schritt
-verweigern kann, den sie schon gesendet hat. Der Ninja nutzt es: bis zu einer Sekunde nach einem Mudra, bis das Spiel die
-nächste Ninjutsu-Stufe zeigt, und während eine Ninjutsu-Stufe ansteht, die noch nicht gewirkt ist. Grund: Der
-Mudra-Status erscheint erst mit der Antwort des Servers; ein zweiter Druck oder eine Fähigkeit davor zerstört die Folge.
+(`HoldAutomaticAbilities`, ab Werk dasselbe). Dann kommt aus `GCD()` nach dem befohlenen GCD nichts und aus dem
+Fähigkeitenpfad nach dem befohlenen oGCD nichts, auch keine Notfallheilung; ein Befehl des Spielers
+(`CommandNextAction`) geht dem Warten vor. gesendet wird über `TryUseAction` der Rotation, die einen Schritt verweigern
+kann, den sie schon gesendet hat. Der Ninja nutzt es: bis zu einer Sekunde nach einem Mudra, bis das Spiel die nächste
+Ninjutsu-Stufe zeigt, und während eine Ninjutsu-Stufe ansteht, die noch nicht gewirkt ist. Grund: Der Mudra-Status
+erscheint erst mit der Antwort des Servers; ein zweiter Druck oder eine Fähigkeit davor zerstört die Folge. Dazu hält
+jeder Ninja seine Fähigkeiten, solange Mudra auf ihm liegt (`CustomRotation_Ability`), auch in einer fremden Rotation,
+die das Warten nicht meldet.
 
-**Slot 6 beim Heiler (A565):** Die Reinigung steht vor den Heilungen, nimmt den Platz aber nur, wenn sie ein Leben
-rettet (ein Zustand, der am Ende tötet); alles andere wartet, bis weder Heilung noch Abwehr ansteht – Konzept 07,
-„Reinigung oder Heilung".
+**Notheilzweig und Schritte vor dem Notfall:** Ist der GCD fällig, fragt `Invoke` den Fähigkeitenpfad nur nach einer
+Heilfähigkeit für ein Mitglied der kritischen Klasse (`EmergencyHealAheadOfGcd`, Konzept 07,
+„Die Notfallheilung zwischen zwei Zaubern“); die Einschiebesperre gilt dafür nicht. Vor `EmergencyAbility` jedes Jobs
+stehen die Unverwundbarkeit gegen einen gemeldeten tödlichen Treffer (Konzept 09, „Ein gemeldeter Treffer, der tötet“)
+und das Auslösen einer gelegten Fläche, bevor ein ruhender Gegner hineingeht
+(„Flächen, die Gegner treffen, und Gegner, die noch nicht kämpfen“). Im GCD-Pfad geht `CriticalHealGcd` den Heilslots
+voraus (Konzept 07, „Der Heil-GCD für ein Mitglied der kritischen Klasse“), und `HotAgainstDot` steht hinter allen
+Heil-, Abwehr- und Wiederbelebungsslots vor dem Schaden (Konzept 08, „Schaden über Zeit: HoT gegen DoT“).
+
+**GCD-Slot 8 beim Heiler (A565, A574):** Die Reinigung steht vor den Heilungen und nimmt den Platz für einen Zustand,
+der am Ende tötet, immer, und für einen, der beim Ablauf in einen schlimmeren umschlägt, solange kein Mitglied in der
+kritischen Klasse steht; alles andere wartet, bis weder Heilung noch Abwehr ansteht – Konzept 07, „Reinigung oder
+Heilung".
 
 **Befohlene Aktionen mit Ziel (Upstream 7.5.6.22, A264):** Ein DoActions-Befehl oder ein abgefangenes Makro kann ein
 Ziel tragen – einen Platzhalter wie `<t>`, `<2>`, `<mo>` oder eine Zielart wie `<LowHP>`. Solange der Befehl in der
 Warteschlange steht, gilt ein Objektziel für jede Zielsuche dieser Aktion, auch für einen Druck derselben Aktion aus
 einem anderen Pfad und vor jeder Zielüberschreibung (`ActionTargetInfo.FindCommandObjectTarget`); ausgenommen sind
 Aktionen ohne Reichweite und Wirkradius, die immer auf dich gehen. Eine Zielart ersetzt die Zielart der Aktion und eine
-Zielüberschreibung, nicht aber „du selbst". Ist das Objektziel nicht erreichbar, sucht RSR wie bisher.
+Zielüberschreibung, nicht aber „du selbst". Ist das Objektziel nicht erreichbar, sucht RSR wie ohne Befehlsziel.
 
-Der Tankbuster-Plan (9) und der Tankwechsel (10) sitzen hinter `EmergencyAbility`,
-damit eine Unverwundbarkeit, die an ihrer Schwelle zündet, vorgeht, und vor allem anderen, weil beide an einem
-Tankbuster hängen (Konzept 09, „Gemessener Tankbuster: das geringste Mittel" und „Tankwechsel nach einem
-Tankbuster"). Der Plan drückt die Minderungen, die ein gemessener Tankbuster braucht, oder die Unverwundbarkeit, und
-steht vor dem Wechsel, der hält, solange sie bereit ist. Beide haben keinen
-befohlenen Eingang; Shirk (13) läuft weiterhin nur auf Befehl. Solange der Plan zurückhält (Konzept 09, „Wann
-zurückgehalten wird") oder Heiliger Boden oder Meteoritenfall den Treffer abhalten, lehnt `BaseAction.CanUse` für Tanks
-in jedem Slot bewertete Abwehr auf den Spieler ab, die der Plan nicht freigibt; frei bleiben die Heilslots, Hilfe für
-andere, in der Flächenabwehr (21), was über ihn hinaus wirkt, und das Befohlene.
+Der Tankbuster-Plan (11) und der Tankwechsel (12) sitzen hinter `EmergencyAbility`, damit eine Unverwundbarkeit, die an
+ihrer Schwelle zündet, vorgeht, und vor allem anderen, weil beide an einem Tankbuster hängen (Konzept 09,
+„Gemessener Tankbuster: das geringste Mittel" und „Tankwechsel nach einem Tankbuster"). Der Plan drückt die Minderungen,
+die ein gemessener Tankbuster braucht, oder die Unverwundbarkeit, und steht vor dem Wechsel, der hält, solange sie
+bereit ist. Der Rückstoßschutz (18) steht vor den Heilslots, weil er nur vor dem Treffer wirkt und ein Rückstoß über
+eine Kante oder in eine Fläche ohne Rücksicht auf die LP tötet; eine Heilung danach holt das nicht zurück (meine
+Ableitung). Plan und Wechsel haben keinen befohlenen Eingang; Shirk (16) läuft nur auf Befehl. Solange der Plan
+zurückhält (Konzept 09, „Wann zurückgehalten wird") oder Heiliger Boden oder Meteoritenfall den Treffer abhalten, lehnt
+`BaseAction.CanUse` für Tanks in jedem Slot bewertete Abwehr auf den Spieler ab, die der Plan nicht freigibt; frei
+bleiben die Heilslots, Hilfe für andere, in der Flächenabwehr (24), was über ihn hinaus wirkt, und das Befohlene.
 
-In jedem Slot fragt der Dispatcher zuerst die Duty-Rotation (`DataCenter.CurrentDutyRotation`), dann den Job. Die
-Heil-, Abwehr-, Bewegungs- und Rückzugsslots haben je zwei Eingänge: zuerst den befohlenen (`CommandStatus`), dann
-den automatischen (`AutoStatus` beziehungsweise `MergedStatus`).
+In jedem Slot, den die Duty-Rotation führt, fragt der Dispatcher zuerst sie (`DataCenter.CurrentDutyRotation`, nur mit
+`UseDutyActions` oder in einem Quest-Kampf), dann den Job. Die Heilslots, GCD wie Fähigkeit, haben je zwei Eingänge:
+zuerst den befohlenen (`CommandStatus`), dann den automatischen (`AutoStatus`). Abwehr-, Bewegungs-, Rückzugs- und die
+übrigen Slots haben einen Eingang über `MergedStatus`, befohlen oder automatisch; ist der Slot befohlen, endet der
+Befehl, sobald eine Aktion daraus ausgeführt ist (`ShouldEndSpecial`, `ResetSpecial`), und in der Abwehr gilt ein Befehl
+als Treffer auf den Spieler, sodass auch der Schutz nur für ihn fällt (`SelfProtectionHitsMe`,
+`CommandedDefenceRunning`).
 
-Beide Ketten sind **fest verdrahtet** und für alle Jobs gleich. Zwei
-Konsequenzen, die im ganzen AUDIT_LOG immer wieder auftauchen:
+Beide Ketten sind **fest verdrahtet** und für alle Jobs gleich. Daraus folgt:
 
 - Alles oberhalb von `GeneralGCD` kann `GeneralGCD` **aushungern**. Ein
   gesetztes Heil-Flag verhindert dauerhaft, dass ein Zweig in `GeneralGCD`
   jemals drankommt — unabhängig davon, wie wichtig er ist.
-- Wer proaktive Logik in `GeneralGCD` platziert, muss sie in `HealAreaGCD` und
-  `HealSingleGCD` **wiederholen**, sonst greift sie im Heilfall nicht. Genau
-  das war die Ursache der „HoT wird nicht aufrechterhalten"-Meldungen.
+- Wer proaktive Logik in `GeneralGCD` platziert, muss sie in `HealAreaGCD` und `HealSingleGCD` **wiederholen**, sonst
+  greift sie im Heilfall nicht. Für einen HoT gegen einen gemessenen DoT trägt das der eigene Slot `HotAgainstDot` vor
+  `GeneralGCD` (Konzept 08, „Schaden über Zeit: HoT gegen DoT“); ein HoT, den eine Rotation nur in `GeneralGCD` hält,
+  fällt aus, solange ein Heilslot den GCD nimmt.
 
 ### Status, unter denen nicht gehandelt werden soll („No-casting debuffs")
 
@@ -358,35 +422,64 @@ Die Liste `OtherConfiguration.NoCastingStatus` hat in der Oberfläche den Text �
 these debuffs". Ihr Leser ist nicht die NoCasting-Sperre der Slot-Kette (die hängt an der Stopp-Liste gegnerischer
 Casts), sondern der Druck selbst (`RSCommands_Actions`, `CancelCastUpdater`, `AutoAttackUpdater`). Die Liste enthält
 zwei Arten, und RSR behandelt sie getrennt (A338):
-- *Schaden bei jeder Aktion* (Pyretic in fünf Fassungen, seit Upstream 42cb3a7dd auch Causality, 514): kein Druck,
-  solange der Status liegt, und ein laufender Zauber wird abgebrochen. Erkannt am eigenen Wirktext des Status im
-  englischen Blatt des Clients, gleich welche Sprache er zeigt: „with every action" (Pyretic, alle sechs Zeilen des
-  Spiels) oder „each time an action" (Causality) – in den Spielblättern vom 24.10.2026 trifft das genau diese sieben
-  Zeilen (`NoCastingStatusHelper.DamagesEveryAction`). Kein Feld der Blätter trennt die Arten.
-- *Strafe beim Ablauf* (Acceleration Bomb, Extreme Caution, Glossomorph, Flesh Forward und Back, Directed Grotesquerie,
+- *Schaden bei jeder Aktion* (in der Liste Pyretic in fünf Fassungen, gezählt am 16.12.2026, seit Upstream 42cb3a7dd
+  auch Causality, 514): kein Druck, solange der Status liegt, und ein laufender Zauber wird abgebrochen. Die Art erkennt
+  RSR am eigenen Wirktext des Status im englischen Blatt des Clients, gleich welche Sprache er zeigt:
+  „with every action" oder „each time an action". Im Statusblatt trifft das sieben Zeilen: Pyretic sechsmal (639, 960,
+  1049, 1133, 1599, 3522) und Causality (514) (xivapi v2, 16.12.2026; `NoCastingStatusHelper.DamagesEveryAction`). Kein
+  Feld der Blätter trennt die Arten. Die Erkennung ordnet nur ein, was in der Liste steht; von den sechs Pyretic-Zeilen
+  fehlt dort 960.
+- *Wirkung beim Ablauf* (Acceleration Bomb, Extreme Caution, Glossomorph, Flesh Forward und Back, Directed Grotesquerie,
   Buyer's Remorse): kein Druck und Abbruch erst, wenn der Status in weniger als 3 s endet
-  (`NoCastingStatusHelper.ResolveWindow`, Upstream); ein Status ohne Restzeit zählt als endlos und sperrt so nie.
+  (`NoCastingStatusHelper.ResolveWindow`, Upstream); ein Status ohne Restzeit zählt als endlos und sperrt so nie. Die
+  Wirktexte (xivapi v2, 16.12.2026) teilen die Art in drei Fälle, die die Sperre verschieden schützt: (a) Strafe für
+  Handeln oder Bewegen beim Ablauf – Acceleration Bomb („Any movement when effect wears off will result in detonation“)
+  und Extreme Caution (1132, 1269:
+  „A penalty will be assessed for any action, auto-attack, or movement taken after status ends“, also nach dem Ende,
+  nicht davor); (b) Wirkung in Blickrichtung beim Ablauf – Glossomorph (3314), Flesh Forward und Back (4747, 4748,
+  Rückstoß) und Directed Grotesquerie (4751, „will spray in the indicated direction“): Hier schützt die Sperre, weil
+  eine Aktion die Figur zu ihrem Ziel dreht; Marschbefehle, die ebenso beim Ablauf in Blickrichtung wirken, hält
+  „Blickrichtung halten vor einem Zwangsmarsch“ anders (TODO,
+  „Blickrichtung beim Ablauf: No-Casting-Fall (b) und Zwangsmarsch-Halten abgleichen“); (c) Buyer's Remorse (4342): Der
+  Wirktext nennt keine Wirkung, sie ist unbelegt.
 - Auto-Angriffe ruhen, solange irgendein gelisteter Status liegt. Daneben sperren eigene Wege den Druck für die ganze
   Dauer: Motion Tracker und BossModReborns Sondermodus Pyretic.
 
-Im Kampf: Unter Pyretic oder Causality steht RSR, wie der Text der Liste sagt und wie die Mechanik es verlangt, auch ohne
-BossModReborn-Modul. Ein Heiler heilt in dieser Zeit nicht; jede Heilung kostete ihn selbst Leben. Bis A338 drückte RSR
-unter Pyretic bis 3 s vor dem Ende weiter, unter Causality und den Fassungen ohne Restzeit immer.
+Im Kampf: Unter einem gelisteten Status der ersten Art steht RSR, wie der Text der Liste sagt und wie die Mechanik es
+verlangt, auch ohne BossModReborn-Modul. Ein Heiler heilt in dieser Zeit nicht; jede Heilung kostete ihn selbst Leben.
+Das gilt während der ganzen Dauer des Status, nicht erst in seinen letzten 3 s, und ebenso unter Causality und den
+Fassungen ohne Restzeit (A338).
+
+*Offen, mit Preis* (TODO, „No-casting debuffs: nur gelistete Status, Wirkung beim Ablauf, 3 s und Auto-Angriffe“):
+- Unter der nicht gelisteten Pyretic-Zeile drückt RSR weiter, und jede Aktion kostet Leben (am 26.10.2026 rund 1,03 Mio.
+  je Treffer unter #960). Wer den Konfigurationsordner schon vor Upstream 42cb3a7dd hatte, hat auch Causality nicht in
+  der Datei, weil die Liste nur lädt, wenn die Datei fehlt oder die Liste zurückgesetzt wird. Für die Status, die die
+  eigenen Aktionen sperren, ist die Erkennung über den Text dagegen die allgemeine Regel, unabhängig von einer Liste
+  („Status, die die eigenen Aktionen sperren“); für diese Art fehlt der Grund für den Unterschied. Konstruktion: die
+  erste Art an jedem Status erkennen, den der Spieler trägt, gelistet oder nicht; die Liste bleibt das Tor für die
+  zweite Art, die kein Text von den übrigen Status trennt.
+- Unter Extreme Caution gibt die Sperre den Druck mit dem Ende des Status frei, laut Wirktext der Augenblick, ab dem
+  jede Aktion bestraft wird. Ob das Spiel so straft, ist unbelegt; Messweg ist ein Mitschnitt mit dem Status.
+- Die 3 s sind Upstreams feste Zahl, nicht hergeleitet; ob sie für die Fälle (a) und (b) reichen oder zu viel sind, ist
+  ungeprüft.
+- Das Ruhen der Auto-Angriffe über die ganze Dauer ist Upstreams Bauart ohne Grund im Konzept. Preis: Unter einer
+  Acceleration Bomb von 15 s und mehr fehlen einem Nahkämpfer die Auto-Angriffe der ganzen Dauer, obwohl nur der Ablauf
+  zählt.
 
 **Vor der Landung** (A439). Ein Status, der jede Aktion bestraft, kommt mit dem Treffer, und eine Aktion, die in diesem
-Augenblick noch läuft, nimmt den Schaden sofort; die Sperren oben lesen den liegenden Status und kommen dafür zu spät.
-`ActionPenaltyWatch` beantwortet die Zeit davor, für alle Jobs, in PvE und PvP. Die frühere PvP-Ausnahme war von
-Upstreams Sperre für liegende Status übernommen. Keiner der 31 Status der Liste kommt in PvP vor (alle aus
-PvE-Bosskämpfen, xivapi v2 am 13.11.2026), die Ausnahme schränkte also nichts ein und hatte keinen technischen Grund
-(A755):
+Augenblick noch läuft, nimmt den Schaden sofort; die Sperren über den liegenden Status kommen dafür zu spät.
+`ActionPenaltyWatch` beantwortet die Zeit davor, für alle Jobs, in PvE und PvP (A755): Kein Status der Liste kommt in PvP
+vor (alle aus PvE-Bosskämpfen, xivapi v2 am 13.11.2026), eine Ausnahme schränkte nichts ein und hätte keinen
+technischen Grund. Upstreams Sperren über den liegenden Status (Druck und Abbruch) nehmen PvP dagegen aus
+(`DataCenter.IsPvP` in `RSCommands_Actions` und `CancelCastUpdater`); im Kampf ohne Folge, solange kein Status der Liste
+in PvP liegt.
 - *Lernen:* Legt die Landung eines Wirkens einem Gruppenmitglied oder ihm einen solchen Status der Liste an (Effektart
-  „Status auf Ziel“ mit der Status-Id, erkannt wie oben über `DamagesEveryAction`), ist das Wirken gelernt, gleich auf
+  „Status auf Ziel“ mit der Status-Id, erkannt über `DamagesEveryAction`), ist das Wirken gelernt, gleich auf
   wen es fiel. `ActionPenaltyCasts.json` hält je Aktion den gelegten Status, über alle Sitzungen, gespeichert wie die
   übrigen gelernten Tabellen (Zusammenführung mit der Datei, nie ungeladen geschrieben, unlesbar als `.corrupt` beiseite).
   Die erste Sichtung schreibt „learned: …“ ins `DefenseTrace.log`, die Kopfzeile zählt die Einträge.
-- *Widerlegen* (Konzept 13, „Stufe 4", 4c): Ein gelerntes Wirken hält Zauber, bis die laufende Spielversion es
-  mindestens zweimal auf seinem Ziel, einem Mitglied, ohne den Status landen sah, öfter als es ihn früher legte, und nie
-  mit ihm; dann hält es nichts mehr, bis es ihn wieder legt. `ActionPenaltySightings.json` hält die Zählungen.
+- *Widerlegen:* nach Konzept 13, „Stufe 4: Sperren nach Regel 6“, „4c – Pyretisch-Wirken“; die Zählungen hält
+  `ActionPenaltySightings.json`.
 - *Erkennen:* Jede gegnerische Figur, Helfer eingeschlossen, die ein gelerntes Wirken castet, dessen Status noch in der
   Liste steht – auf ihn oder in einer Gestalt, die ihn erreicht (`DataCenter.CastReachesPlayer`). Verschwindet der Balken
   mindestens eine Aktualisierung vor seinem Ende, war das Wirken gestoppt (unterbrochen, Wirker tot) und landet nicht.
@@ -400,21 +493,21 @@ PvE-Bosskämpfen, xivapi v2 am 13.11.2026), die Ausnahme schränkte also nichts 
   liefe, wird abgebrochen (`CancelCastUpdater`). Was vorher fertig wird, läuft; sofort wirkende Aktionen gehen bis zur
   Laufzeit vor der Landung.
 
-Im Kampf, am Fall vom 26.10.2026 (A427, ACT-Mitschnitt): „Heißes Herz“ (#43322, 4,7 s, Pilgerpfad) landete um 21:09 auf
-einem Mitglied – die Landung trägt #960 als Effektart 0x0E – und tötete es; RSR hätte das Wirken dort gelernt. Um
+Im Kampf, am Fall vom 26.10.2026 (A427, ACT-Mitschnitt): „Heißes Herz“ (#43322, 4,7 s, Pilgers Pfad) landete um 21:09
+auf einem Mitglied – die Landung trägt #960 als Effektart 0x0E – und tötete es; RSR hätte das Wirken dort gelernt. Um
 21:15:51 begann es auf ihn, und RSR begann 0,8 s vor der Landung Wirbelströmung (3 s); Pyretisch traf mit rund 1,03 Mio.
 Mit der Regel beginnt ab drei Sekunden und Laufzeit vor der Landung kein Wirbelströmung mehr, an seiner Stelle eine
-sofort wirkende Aktion oder keine; nach der Landung hält die Sperre oben. Preis: je Landung höchstens die Wirkzeit eines
-Zaubers ohne Zauber, und ein Wirken auf ihn, das erst am Balkenende abbricht, hält bis einen GCD danach alles an. Am
-Abend galt das Wirken dreimal ihm: einmal gelandet, einmal am Balkenende abgebrochen, einmal nach 1,8 s unterbrochen –
-das gibt sofort frei.
+sofort wirkende Aktion oder keine; nach der Landung hält die Sperre über den liegenden Status
+(„Status, unter denen nicht gehandelt werden soll“). Preis: je Landung höchstens die Wirkzeit eines Zaubers ohne Zauber,
+und ein Wirken auf ihn, das erst am Balkenende abbricht, hält bis einen GCD danach alles an. Am Abend galt das Wirken
+dreimal ihm: einmal gelandet, einmal am Balkenende abgebrochen, einmal nach 1,8 s unterbrochen – das gibt sofort frei.
 
 Grenzen: Die erste Landung eines unbekannten Wirkens trifft ungehindert, wenn kein BossModReborn-Modul den Sondermodus
 meldet; gelernt wird aus ihr, auch auf einem Mitglied. Im Quelltext von BossModReborn (ae64e33 vom 20.10.2026, am
 29.10.2026 der Stand des Remotes) setzt ein einziges Modul `SpecialMode.Pyretic` (Cloud of Darkness, Chaotic); die
-Module des Pilgerpfads kennen „Heißes Herz“ nicht. Die Liste „No-casting debuffs“ ist der
-Schalter: Ein Status, der aus ihr entfernt wird, wird weder gelernt noch erwartet; eine eigene Option gibt es nicht, weil
-die Regel einen belegten Tod behebt.
+Module von Pilgers Pfad kennen „Heißes Herz“ nicht. Die Liste „No-casting debuffs“ ist der Schalter: Ein Status, der aus
+ihr entfernt wird, wird weder gelernt noch erwartet; eine eigene Option gibt es nicht, weil die Regel einen belegten Tod
+behebt.
 
 Ausgeschlossen: die Stoppliste gegnerischer Casts (`DataCenter.IsHostileStop`, ab Werk aus, von Hand gepflegt; sie
 hielte jede Aktion für die ganze Wirkdauer, auch sofort wirkende und solche, die vorher fertig sind); ein festes Fenster vor
@@ -429,23 +522,30 @@ Spieler einen Status, dessen Zeile im Statusblatt `LockActions` setzt oder desse
 „unable to execute actions“ sagt, und reicht er über den laufenden GCD und eine Sekunde hinaus, wählt RSR nichts.
 Upstream 7.5.8.11 (38afb1730) nahm dafür drei „Out of the Action“ ohne das Flag von Hand auf (1113, 1284, 1462). Der
 Text trifft im Blatt 17 Zeilen ohne das Flag (xivapi v2, 26.11.2026): diese drei, Fetters 3755, Bonds of Loathing 4185
-und zwölf Verwandlungen („Transformed into a toad and unable to execute actions“: Toad dreimal, Occult Toad, Imp,
-Piggy, Chicken, Odder, Owlet, Away with the Fae, Beyond Beleafed, Miracle of Nature). Im Kampf: Unter ihnen nimmt das
-Spiel keine Aktion an; RSR drückte bisher weiter ins Leere, jetzt wartet es, und mit dem Ende des Status geht die
-Rotation weiter. Die Erkennung über den Text ist die allgemeine Regel, die Upstreams Liste einschließt, und gilt auch für
-einen künftigen Status mit demselben Text. *Gegenthese:* Unter einer Verwandlung handelt der Spieler mit ihren eigenen
-Aktionen (Tiefe Gewölbe, Daedalus v0.1.130, 21.11.2026). Widerlegt für diese: Transfiguration (565, 4708) sagt
+und zwölf Verwandlungen („Transformed into a toad and unable to execute actions“: Toad dreimal, Occult Toad, Imp, Piggy,
+Chicken, Odder, Owlet, Away with the Fae, Beyond Beleafed, Miracle of Nature). Im Kampf: Unter ihnen nimmt das Spiel
+keine Aktion an; RSR wartet, statt ins Leere zu drücken, und mit dem Ende des Status geht die Rotation weiter. Die
+Erkennung über den Text ist die allgemeine Regel, die Upstreams Liste einschließt, und gilt auch für einen künftigen
+Status mit demselben Text. *Gegenthese:* Unter einer Verwandlung handelt der Spieler mit ihren eigenen Aktionen (Tiefe
+Gewölbe, Daedalus v0.1.130, 21.11.2026). Widerlegt für diese: Transfiguration (565, 4708) sagt
 „inhibiting use of actions“ oder nur „Corporeal form has been altered“ und trägt das Flag nicht (xivapi v2, 26.11.2026);
-sie sperrt nicht, und die Verwandlungsaktionen der Gewölbe (Konzept 23) gehen weiter. Dieselbe Erkennung liest die Sperre der eigenen Abwehr (Konzept 09,
-„Spielerweite Sperre und Frist“, `PlayerAbilitiesLocked`), die bisher nur das Flag und Amnesia las. Seit Upstream
-7.5.8.11 zählt ein Status ohne Restzeit als endlos und sperrt damit; vorher sperrte er nie. Das Statusblatt führt 23
+sie sperrt nicht, und die Verwandlungsaktionen der Gewölbe (Konzept 23) gehen weiter. Ein Status ohne Restzeit zählt als
+endlos und sperrt damit (Upstream 7.5.8.11). Dieselbe Erkennung liest die Sperre der eigenen Abwehr im Tankbuster-Plan
+(Konzept 09, „Spielerweite Sperre und Frist“, `PlayerAbilitiesLocked`); dort gilt ein Status ohne Restzeit als jetzt
+endend (*Offen*, TODO, „Sperrstatus ohne Ende: Plan und Rotation lesen ihn verschieden“). Das Statusblatt führt 23
 dauerhafte nützliche Status mit `LockActions` (xivapi v2, 26.11.2026), darunter Mounted, Passenger, In Event,
 Preoccupied, Affixed, Restricted Access – unter ihnen nimmt das Spiel ohnehin keine Aktion an. *Gegenthese:* Ein solcher
 Status, unter dem das Spiel doch Aktionen annimmt, hielte RSR an. Für „Unlimited“ (2781), „Earthen Accord“ (778) und
-„Resonant“ (1438) ist unbelegt, ob das Spiel darunter eigene oder Inhaltsaktionen annimmt. *Messweg:* Sperrt ein
-Status ohne Restzeit, schreibt RSR einmal je Status und Gebiet „actions held by a status without an end: …“ ins
-`DefenseTrace.log`; in einem Inhalt, in dem er dabei handeln konnte, zeigt die Zeile den Status, der aus der Regel
-fällt.
+„Resonant“ (1438) ist unbelegt, ob das Spiel darunter eigene oder Inhaltsaktionen annimmt. Unter den 23 steht auch Fey
+Union (1222, „Allowing regeneration of HP over time.“) aus dem Aetherpact des Gelehrten
+(„Orders faerie to execute Fey Union with target party member“, Job-Guide Scholar, 16.12.2026). Wer ihn trägt, ist
+unbelegt: Trüge ihn der Gelehrte selbst, stünde RSR, solange die Verbindung läuft, und der Heiler heilte nicht
+[Schätzung: Der Status liegt auf der Fee, dann ohne Folge] (TODO,
+„Status mit `LockActions`: Träger von Fey Union, Aktionen unter Unlimited, Earthen Accord, Resonant“). *Messweg (Fey
+Union):* ein Mitschnitt mit Aetherpact, Zeile 26 mit Status 1222 und ihrem Ziel.
+*Messweg (Status ohne Restzeit):* Sperrt ein Status ohne Restzeit, schreibt RSR einmal je Status und Gebiet
+„actions held by a status without an end: …“ ins `DefenseTrace.log`; in einem Inhalt, in dem er dabei handeln konnte,
+zeigt die Zeile den Status, der aus der Regel fällt.
 
 ---
 
@@ -465,69 +565,99 @@ Zwei eingebaute Fehlerquellen:
 
 1. Der linke Teil `X.EnoughLevel && X.CanUse` ist **redundant** —
    `ActionBasicInfo.BasicCheck` prüft `EnoughLevel` bereits selbst und bricht
-   ab. Gezählt am 02.10.2026: 56 Vorkommen, davon 44 außerhalb von `ExtraRotations`.
-2. Der Ausschluss der höheren Stufe wird **von Hand** geschrieben und mal als
-   `!X.EnoughLevel`, mal als `!X.Info.EnoughLevelAndQuest()` formuliert. Beide
-   Varianten kommen nebeneinander vor. Genau hier entstand der bereits
-   behobene RDM-Fehler `!EnoughLevel && EnoughLevel`.
+   ab.
+2. Der Ausschluss der höheren Stufe wird **von Hand** geschrieben, als `!X.EnoughLevel` oder als
+   `!X.Info.EnoughLevelAndQuest()`; beide Schreibweisen kommen nebeneinander vor. Aus dieser Handarbeit entstand der
+   RDM-Fehler `!EnoughLevel && EnoughLevel`, eine Bedingung, die nie zutrifft (behoben). Widersprüchliche
+   Level-Prädikate in der Form, die er erfasst, fängt der Wächter A2′ in der CI; Bedingungen mit `||` und Ketten mit
+   fremdem Gate erfasst er nicht (Konzept 04, „A2′ · Wächter gegen widersprüchliche Level-Prädikate“). Die Ketten selbst
+   bleiben.
 
 ### C2 · Sustain-Zweig (proaktives Aufrechterhalten)
 
-Seit der Vereinheitlichung überall identisch aufgebaut:
+Überall identisch aufgebaut:
 
 ```
 Auslöser (BMR-Vorhersage ODER Gegneranzahl)  →  Dauer-Prüfung  →  CanUse
 ```
 
 Zentral als `ShouldSustainMitigationDebuff(...)` für Addle/Feint/Reprisal,
-job-eigen als `TrySustain…OnTank(...)` bei den Heilern. Vorher: 25 bzw. 9
-Kopien.
+job-eigen als `TrySustain…OnTank(...)` bei den Heilern.
 
 ### C3 · AoE-vs-ST-Verzweigung
 
-**Die Schwelle steht an der AoE-Aktion selbst** (26.10.2026, A391): Die Jobs entscheiden über `AoeCount` im
-Zielsystem; wo eine Rotation selbst zählt, liest sie Reichweite und AoE-Zahl der Aktion, deren Treffer die Frage
-beantwortet, oder vergleicht die Potenzen aus den Tooltips.
+**Die Schwelle steht an der AoE-Aktion selbst** (26.10.2026, A391): Die Jobs entscheiden über `AoeCount` im Zielsystem;
+wo eine Rotation selbst zählt, liest sie Reichweite und AoE-Zahl der Aktion, deren Treffer die Frage beantwortet, oder
+vergleicht die Potenzen aus den Tooltips. Für einen Angriff zählt dabei nur ein Gegner, der den Treffer erlebt
+(„K5 – Mehrere Ziele: wer noch lebt, wenn der Treffer ankommt“).
 
 | Ort | Jobs | Mechanik |
 |---|---|---|
 | implizit über `AoeCount` in `CanUse` | alle | Zielsystem entscheidet |
 | Weiche über die AoE-Kombo | Samurai: AoE-Iaijutsu, wenn so viele Gegner im Radius von Fuko (darunter Fuga) stehen, wie dessen AoE-Zahl verlangt (`AoeComboReaches`); Ogi Namikiri im AoE-Zweig, wenn er selbst mehr als einen trifft | dieselbe Menge und Schwelle wie das Zielsystem der Kombo |
-| Potenzvergleich | Dunkelritter: Abyssal Drain statt Carve and Spit, wo er auf den Getroffenen mehr bringt (`ActionTooltip.AreaOutdamagesSingle`, ab Werk ab 3); dazu Auto Crossbow, Hellfrog, Foul (A342–A345) | Tooltips zur Laufzeit, AoE-Zahl als Untergrenze |
-| eigene Zählung mit Absicht | Monk: Perfect Balance für AoE ab zwei Gegnern in 3 Yalm („position yourself in the centre of the mobs") | bleibt; er spielt den Monk bislang nicht |
+| Potenzvergleich | Für alle Jobs an einer Stelle (`ActionTooltip.TryPotencyOn`, `AreaOutdamagesSingle`): Er liest die Tooltips zur Laufzeit und fällt auf die AoE-Zahl zurück, wo eine Zahl fehlt; `DefenseTrace.log` nennt einmal je Aktion und Stufe einen Tooltip ohne Potenz. Leser: Dunkelritter, Abyssal Drain statt Carve and Spit, wo er auf den Getroffenen mehr bringt (ab Werk ab 3); dazu Auto Crossbow, Hellfrog, Foul (A342–A345; Abgleich mit The Balance: Konzept 14, „AoE-Schwellen aller Jobs“) | Tooltips zur Laufzeit, AoE-Zahl als Untergrenze |
+| eigene Zählung | Monk: Perfect Balance für AoE ab zwei Gegnern in 3 Yalm | offen: die Schwelle 2 ist Upstreams Zahl, nicht hergeleitet |
 
-Vorher zählte der Samurai in Nahkampfreichweite (3 Yalm) statt im Radius seiner Kombo (5 Yalm), der Dunkelritter
-verlangte drei Gegner um sich zusätzlich zu zwei um das Ziel von Abyssal Drain. Viper und Blaumagier zählen nicht mehr
-selbst (nur noch „ein Gegner in Reichweite").
+Wie Samurai, Dunkelritter und Monk zählen und wo die Zählung des Monk von der Regel abweicht, steht bei ihnen in Konzept
+01 („SAM“, „DRK“, „MNK“). Viper und Blaumagier zählen nicht selbst (nur „ein Gegner in Reichweite").
 
 **Die Gestalt der Zählung im Zielsystem:** Ein Kreis zählt um das Ziel, ein Kegel vom Spieler zum Ziel hin (Halbwinkel
-60°, das Spiel nennt ihn nicht), eine Linie mit Ziel vom Spieler zum Ziel hin, so breit wie ihr `XAxisModifier` – der
+60° für alle Kegel), eine Linie mit Ziel vom Spieler zum Ziel hin, so breit wie ihr `XAxisModifier` – der
 Einsatz dreht den Spieler zum Ziel, und BossMods Autorotation misst sie ebenso (A399). Eine Gestalt ohne Ziel, die der
 Spieler vor sich wirft (Reichweite 0: Flamethrower, Surpanakha, Apokalypsis), zählt in seiner Blickrichtung. Betroffen
-von der Linie: Doom Spike, Draconian Fury und Coerthan Torment (Dragoon), Chain Saw (Maschinist), Apex Arrow und Blast
-Arrow (Barde), Shadowbringer (Dunkelritter), Enlightenment (Monk) – mit gleicher AoE-Zahl nimmt die Zielwahl dann das
-Ziel, dessen Linie die meisten trifft.
+von der Linie ist jede Aktion mit `CastType` 4 und einer Reichweite über 0, bei allen Jobs; Beispiele (Aktionsblatt,
+xivapi v2, 16.12.2026): Doom Spike, Sonic Thrust und Coerthan Torment (Dragoon), Chain Saw (Maschinist), Apex Arrow
+(Barde), Shadowbringer und Disesteem (Dunkelritter), Enlightenment (Monk), Pneuma (Weiser). Mit gleicher AoE-Zahl nimmt
+die Zielwahl das Ziel, dessen Linie die meisten trifft.
+
+*Offen, Kegel* (TODO, „Kegel: Halbwinkel 60° für alle Kegel ungeprüft“): Die 60° sind eine feste Zahl ohne Herleitung.
+Der Job-Guide nennt keinen Winkel („in a cone before you“, Fuga, 16.12.2026); ob ein Blatt oder eine Werkzeugquelle
+(BossMod) ihn je Aktion führt, ist nicht gesucht. Ist ein Kegel enger, zählt RSR Gegner mit, die er nicht trifft, und
+wählt die Fläche auf zu wenigen; ist er weiter, bleibt es zu lang beim Einzelziel.
 
 ### C4 · Ranged-Fallback am Ende von `GeneralGCD`
 
-Tanks und Nahkämpfer: letzter Zweig vor `base.GeneralGCD`. Gezählt am 02.10.2026 in neun Reborn-Rotationen; der
-Mönch hat keinen. Bei den vier Tanks und beim Schnitter gilt nur das eigene `CanUse`. Eigene Bedingungen haben der
-Samurai (nicht in den ersten 15 GCDs eines High-End-Kampfs, `CombatElapsedLessGCD(15)`), der Ninja (nicht während Mudra), der Dragoon (nicht direkt nach
-`WingedGlidePvE`) und die Viper (Option `UFGhosting`).
+Tanks und Nahkämpfer: letzter Zweig vor `base.GeneralGCD`; der Mönch hat keinen. Bei den vier Tanks gilt nur das eigene
+`CanUse`. Beim Schnitter gilt neben dem eigenen `CanUse` nur die Warteregel der Nahkämpfer
+(„Beim Herankommen wartet der Nahkämpfer“); sie greift bei ihm nur mit Enhanced Harpe, weil Harpe sonst 1,3 s Wirkzeit
+hat und im Laufen nicht beginnt (Job-Guide Reaper, 16.12.2026: Harpe 300, Slice 420, die Grenze nach der Formel 1 −
+300/420 = 0,29 GCD). Eigene Bedingungen haben der Samurai (nicht in den ersten 15 GCDs eines High-End-Kampfs,
+`CombatElapsedLessGCD(15)`), der Ninja (nicht während Mudra), der Dragoon (nicht direkt nach `WingedGlidePvE`) und die
+Viper (Option `UFGhosting`); was die Bedingung des Samurai kostet: Konzept 01, „SAM“, „Fernangriff“.
 
 **Beim Herankommen wartet der Nahkämpfer** (A605; Anlass Daedalus' Feldnotiz vom 24.09.2026, Shinryu: der Samurai warf
-Enpi, während er schon auf sein Ziel zulief). Ist der Rückfall bereit und läuft der Spieler gerade auf sein Ziel zu, nimmt
-der Fernangriff einen GCD, den der Nahkampf einen Augenblick später besser genutzt hätte; der nächste Nahkampf-GCD wartet
-dann die volle Wiederaufladung ab. Wartet der GCD stattdessen t Sekunden bis zur Reichweite, verschiebt sich die ganze
-Folge um t, und am Kampfende fehlt im Mittel t/GCD eines Nahkampf-GCD; gewonnen ist der Unterschied zwischen Nahkampf und
-Fernangriff. Warten lohnt also, solange t < GCD · (1 − P_Fern / P_Nah) (meine Ableitung). P_Nah ist die Potenz des
-Kombo-Starters laut Wirktext – der schwächste Nahkampf-GCD, die Rechnung wartet so eher zu kurz als zu lang –, P_Fern die
-des Fernangriffs; liegt dessen verstärkte Form an (Enhanced Enpi, Enhanced Piercing Talon), geht er. t ist der Abstand bis
-zur Reichweite des Starters geteilt durch die Geschwindigkeit, mit der der Abstand zum aktuellen Ziel schrumpft
-(`DataCenter.ClosingSpeed`, aus zwei Lesungen; nach mehr als einem GCD ohne Lesung neu). Steht er, weicht er seitlich aus
-oder läuft er weg, ist die Geschwindigkeit null oder negativ, und der Fernangriff geht wie bisher. Die Regel sitzt auf der
-Stufe der Nahkämpfer (`CustomRotation.MeleeWorthWaitingFor`); die Tanks bleiben außen: Ihr Fernangriff im Anlauf bindet
-die Gegner, bevor die Schadensausteiler treffen (Konzept 02, sein Hinweis zur Aggro). Der Mönch hat keinen Rückfall.
+Enpi, während er schon auf sein Ziel zulief). Ist der Rückfall bereit und läuft der Spieler gerade auf sein Ziel zu,
+nimmt der Fernangriff einen GCD, den der Nahkampf einen Augenblick später besser genutzt hätte; der nächste Nahkampf-GCD
+wartet dann die volle Wiederaufladung ab. Wartet der GCD stattdessen t Sekunden bis zur Reichweite, verschiebt sich die
+ganze Folge um t, und am Kampfende fehlt im Mittel t/GCD eines Nahkampf-GCD; gewonnen ist der Unterschied zwischen
+Nahkampf und Fernangriff. Warten lohnt also, solange t < GCD · (1 − P_Fern / P_Nah) (meine Ableitung). P_Nah ist die
+Potenz des Kombo-Starters laut Wirktext – der schwächste Nahkampf-GCD, die Rechnung wartet so eher zu kurz als zu lang,
+solange kein GCD eine Ressource einbringt –, P_Fern die des Fernangriffs. Bringt der Fernangriff mehr Ressource ein als
+der Starter, verschiebt das die Grenze, und die Formel rechnet es nicht ein; das trifft nur den Samurai (Konzept 01,
+„SAM“, „Fernangriff“). Bei Ninja (Throwing Dagger und Spinning Edge je 5 Ninki), Dragoon und Viper verschiebt keine
+Ressource die Grenze. Liegt die verstärkte Form des Fernangriffs an (Enhanced Enpi, Enhanced Piercing Talon), geht er. t
+ist der Abstand bis zur Reichweite des Starters geteilt durch die Geschwindigkeit, mit der der Abstand zum aktuellen
+Ziel schrumpft (`DataCenter.ClosingSpeed`, aus zwei Lesungen; nach mehr als einem GCD ohne Lesung neu). Steht er, weicht
+er seitlich aus oder läuft er weg, ist die Geschwindigkeit null oder negativ, und der Fernangriff geht. Die Regel sitzt
+auf der Stufe der Nahkämpfer (`CustomRotation.MeleeWorthWaitingFor`); die Tanks bleiben außen: Ihr Fernangriff im Anlauf
+bindet die Gegner, bevor die Schadensausteiler treffen (Konzept 01, „GNB“,
+„Feindseligkeit im Pull: Patronen in der Fläche“).
+
+- *Optionen:* (0) Nullvariante: Der Fernangriff geht, sobald er bereit ist und das Ziel außer Reichweite steht – der
+  Samurai warf Enpi im Anlauf, und der nächste Nahkampf-GCD wartete die volle Wiederaufladung ab. (A) Gebaut: warten,
+  solange t < GCD · (1 − P_Fern / P_Nah), die verstärkte Form geht immer. (B) Im Anlauf immer warten: Bei einem weit
+  entfernten Ziel bliebe der GCD so lange leer, wie er läuft. (C) Im Anlauf nie werfen, auch nicht die verstärkte Form:
+  Enhanced Enpi und Enhanced Piercing Talon verfielen ungenutzt.
+- *Abwägung im Kampf:* (A) stärkt: Wo das Warten kürzer ist als die Grenze, trifft der Nahkampf-GCD statt des
+  schwächeren Fernangriffs. Schwäche: Die Ressource des Samurai rechnet die Formel nicht ein. Chance: Die Ankunft kommt
+  aus dem gemessenen Schrumpfen des Abstands, nicht aus einer festen Zeit. Bedrohung: Ändert das Ziel den Weg, liegt die
+  Vorhersage falsch, und der GCD wartet länger als die Grenze. (0) wirft im Anlauf auch dort, wo Warten mehr bringt, (B)
+  lässt GCDs leer, (C) verschenkt die verstärkte Form. Es überwiegt (A).
+- *Falsifikation:* (1) *Kein Defekt:* widerlegt nach den Wirktexten – der Fernangriff bringt weniger als der Starter
+  (Schnitter: Harpe 300, Slice 420), und ein Wurf kurz vor der Ankunft schiebt den Nahkampf-GCD um die volle
+  Wiederaufladung. (2) *Option falsch:* die Bedrohung; die Vorhersage der Ankunft ist eine tragende Annahme
+  (`DataCenter.ClosingSpeed`, „Anforderungen und tragende Annahmen (A bis D)“). (3) *Ausgeliefert, und nichts ändert
+  sich?* Steht er, weicht er aus oder läuft er weg, geht der Fernangriff wie vorher; Tanks und Mönch sind außen.
 
 ### C5 · Kurzschluss ganz oben
 
@@ -544,57 +674,85 @@ prüft `ActionBasicInfo.NeedsCasting` für jede Aktion, dort zusätzlich ein Sta
 und jede Aktion schädigt (A439), und BossMods Wurfzeitgrenze, wenn der Zauber länger wirkt (A649). Diese beiden hängen
 an der Wirkzeit; passt der kürzeste Zauber, den der Job jetzt hat, unter keine von ihnen, kann ebenso kein Zauber
 starten, und `CastStartBlocked` sagt das auch (`ActionBasicInfo.NoCastFitsNow`, A650). Beispiel: BossMod meldet einen
-anstehenden Rückstoß (Grenze null); ohne diesen Zusatz blieb dem Schwarzmagier der Weg über Polyglot verschlossen, weil nur
-Feuka (Fire IV) einzeln gesperrt war, und der GCD konnte leer bleiben. Dann bleibt ein Sofort-GCD oder keiner. Mit Bewegungssperre wirkt RSR im Laufen weiter
-und hält den Spieler an, außer er geht in Gefahr („Bewegungssperre beim Wirken und die KI von BossMod", unten).
+anstehenden Rückstoß (Grenze null); ohne diesen Zusatz bliebe dem Schwarzmagier der Weg über Polyglot verschlossen, weil nur
+Feuka (Fire IV) einzeln gesperrt wäre, und der GCD könnte leer bleiben. Dann bleibt ein Sofort-GCD oder keiner. Mit Bewegungssperre wirkt RSR im Laufen weiter
+und hält den Spieler an, außer er geht in Gefahr („Bewegungssperre beim Wirken und die KI von BossMod").
 
 **Regel, für alle Zaubernden (Heiler, Magier, Blaumagier).** Ein GCD, der dann leer bleibt, ist ganz verloren. Ein
 vorgezogener Sofort-GCD verliert höchstens seine spätere Lage: Polyglot, Farbe, Addersting oder eine Ladung fehlen
 später, wären dort aber auch nur ein GCD gewesen. Deshalb geht der stärkste Sofort-GCD, dessen Ressource keinen anderen
-Zweck hat, vor einem schwächeren und vor keinem. Swiftcast zählt hier nicht, wo der Job damit wiederbelebt (Konzept 11).
+Zweck hat, vor einem schwächeren und vor keinem. Swiftcast zählt hier nicht, wo der Job damit wiederbelebt (Konzept 11,
+„Zustand von Spontaneität“).
+- *Optionen:* (0) Nullvariante: Der GCD bleibt leer, wenn kein Zauber starten kann und der Job keinen eigenen Zweig für
+  das Laufen hat – ein ganzer GCD verloren. (A) Gebaut: der stärkste Sofort-GCD ohne anderen Zweck, Swiftcast
+  ausgenommen, wo der Job damit wiederbelebt; dazu die nachwachsende Ressource und der DoT vor seiner Zeit. (B) Jeder
+  Sofort-GCD, auch mit anderem Zweck: Swiftcast fehlte der nächsten Wiederbelebung. (C) Ressourcen mit späterer Lage nie
+  im Laufen: Der GCD bliebe leer, um eine Lage zu halten, die nur einen GCD wert ist.
+- *Abwägung im Kampf:* (A) stärkt: kein leerer GCD, solange ein zweckfreier Sofort-GCD bereit ist. Schwäche: Ein
+  vorgezogener Sofort-GCD fehlt später, etwa im Burstfenster. Chance: Die Bedingung, dass kein Zauber passt, erkennt
+  auch die Grenzen aus der Wurfzeit (`ActionBasicInfo.NoCastFitsNow`). Bedrohung: eine Ressource, deren anderen Zweck
+  RSR nicht kennt. (0) verliert den ganzen GCD, (B) die Wiederbelebung mit Swiftcast, (C) ebenfalls den GCD. Es
+  überwiegt (A).
+- *Falsifikation:* (1) *Kein Defekt:* widerlegt – ein leerer GCD bringt nichts, jeder Sofort-GCD mehr. (2) *Option
+  falsch:* der Sofort-GCD, der im Burstfenster fehlt. Jetzt bringt er seine Potenz P_s; dort tritt ein Füller P_f an
+  seine Stelle, und mit dem Bonus b fehlen dort (P_s − P_f) · (1 + b) (meine Ableitung). Widerlegt, solange P_s größer
+  ist als dieser Verlust; sonst kostet die Vorziehung, und das gilt nur für einen Sofort-GCD, der bis zum Fenster nicht
+  nachwächst. *[Schätzung: bei den Bonusgrößen der Gruppenfenster selten]*. (3) *Ausgeliefert, und nichts ändert sich?*
+  Mit Bewegungssperre wirkt RSR weiter, und ohne bereiten Sofort-GCD bleibt der GCD leer wie vorher.
 
-**Eine Ressource, die mit der Zeit nachwächst und an ihrer Obergrenze verfällt** (Heilungslilien des Weißmagiers, A933),
-hat einen anderen Zweck – Heilung – und geht trotzdem vor einer Erneuerung des DoT vor seiner Zeit, solange danach ein
-Vorrat bleibt. Grund: Ihre Zahl über den Kampf ist fest, weil der Zähler unterhalb der Grenze stetig weiterläuft; was
-im Laufen gezogen wird, fehlt nicht der Heilung, sondern wird später nicht an der Grenze abgeworfen. Im Kampf: Eine Lilie
-im Laufen ersetzt eine Dia-Erneuerung mit 25 s Rest (85 Potenz direkt, dazu rund 1,7 zusätzliche Ticks zu 85, zusammen
-rund 230), und der Abwurf an der Grenze, der sonst im Stand einen Glare III (350) ersetzt hätte, entfällt; drei Lilien
-und Misery wiegen vier Glare III auf (1400 gegen 4 × 350, The Balance, Skills Overview 7.4, gelesen 19.11.2026). Netto
-rund 120 Potenz je Bewegungs-GCD, und Afflatus Rapture heilt dabei die Gruppe. The Balance: Lilien „can cover the
-majority of movement requirements in any fight", die frühe Dia-Erneuerung ist „for when you are truly out of options"
-(Basic Guide 7.3). Preis: Nach dem Laufen liegt eine Lilie weniger bereit; braucht die Gruppe binnen 20 s mehr als die
-verbliebenen, heilt Cure II statt einer Lilie (1000 MP, im Stand). Deshalb nur, solange mindestens zwei Lilien
-bereitliegen (eine bleibt), weniger als drei Blutlilien stehen (sonst geht Misery vor) und kein angekündigter Raidwide
-die Lilie für die Heilung danach hält (`HealForResourceWaitsForAreaHit`, A292). Option „Use a lily instead of an early
-Dia while moving", ab Werk an.
+**Eine Ressource, die mit der Zeit nachwächst und an ihrer Obergrenze verfällt**, hat einen anderen Zweck und geht
+trotzdem vor einer Erneuerung des DoT vor seiner Zeit, solange danach ein Vorrat bleibt. Grund: Ihre Zahl über den Kampf
+ist fest, weil der Zähler unterhalb der Grenze stetig weiterläuft; was im Laufen gezogen wird, fehlt nicht dem anderen
+Zweck, sondern wird später nicht an der Grenze abgeworfen. Angewandt beim Weißmagier auf die Heilungslilien (Konzept 01,
+„WHM“, „Eine Lilie statt einer frühen Dia im Laufen“).
 
 **Ein DoT vor seiner Zeit** (meine Ableitung, keine Quelle nennt es; The Balance schweigt dazu, Astrologian und Sage
 Basic Guide, 06.11.2026). Bei voller Laufzeit des DoT ist es gleich, wann er erneuert wird; es zählt nur, wie viele
 Erneuerungen im Stand einen Füller kosten. Mit Restzeit R erneut gesetzt, verschiebt er die nächste um D − R nach hinten
-(D seine Dauer) und erspart im Mittel (D − R)/D eines späteren Füllers; seine MP abzüglich der ersparten Erneuerung sind
-der Anteil R/D. Das zahlt sich je MP mindestens so gut aus wie der Füller im Stand, solange R ≤ D · M_Füller /
-(M_Füller + M_DoT) – bei gleichen MP die halbe Dauer. Astrologe: Combust III 70 je 3 s über 30 s, 400 MP, Fall Malefic
+(D seine Dauer) und erspart im Mittel (D − R)/D eines späteren Füllers. Der GCD bliebe ohne ihn leer; über den Kampf
+fällt damit ein GCD mehr. Seine MP-Bilanz gegen den leeren GCD hat drei Posten: die MP des DoT jetzt, abzüglich (D −
+R)/D der ersparten Erneuerung, zuzüglich (D − R)/D der MP des Füllers, der im Stand an ihre Stelle tritt. Bei gleichen
+MP kostet der frühe DoT also immer die vollen MP eines GCD und bringt (D − R)/D eines Füllers. Je MP ist er damit für
+jedes R über 0 schlechter als der Füller im Stand, um den Faktor (D − R)/D; er lohnt, solange die MP nicht gebraucht
+werden. Die Restzeit begrenzt nur den Ertrag: Die Grenze R ≤ D/2 heißt „mindestens ein halber Füller je GCD-Kosten“, ein
+gesetzter Mindestertrag, kein Gleichstand. Beispiel Astrologe mit R = 15 s: 400 MP für 15/30 × 270 = 135 Potenz, wo ein
+Fall Malefic im Stand 270 für dieselben 400 MP bringt. Astrologe: Combust III 70 je 3 s über 30 s, 400 MP, Fall Malefic
 270, 400 MP; Weiser: Eukrasian Dosis III 90 je 3 s über 30 s, 400 MP, Dosis III 400 MP (Spielblätter über xivapi,
-06.11.2026). Gilt nur auf einem Ziel, das die Restzeit überlebt; stirbt es vorher, ist keine Erneuerung zu sparen. Die
-Füllheilung („Use GCD heals when there's nothing else to do", Konzept 07) läuft erst, wenn kein Angriffs-GCD geht; heilen
-würde sie, solange das Minimum der Gruppe unter ihrer Linie liegt – dann tritt der DoT zurück, Sicherheit vor Schaden.
-Die Bedingung steht einmal, `CustomRotation.DotWorthWhileCastBlocked`; der DoT-Planer (`DotPlanner`, wann im Stand
-erneuert wird) bleibt unberührt.
+06.11.2026; Job-Guide Astrologian und Sage, 16.12.2026). *Offen, mit Preis* (TODO, „Heiler: Ein DoT vor seiner Zeit – MP
+statt Restzeit, Gelehrter“): Die Restzeit trennt die Fälle nicht nach dem, woran es hängt. Sind die MP nicht knapp,
+verliert der Astrologe mit R zwischen 15 und 30 s je Lauf-GCD bis zu 135 Potenz, weil der GCD leer bleibt. Sind sie
+knapp (eine Wiederbelebung zu 2400 MP steht an), gibt er mit R unter 15 s 400 MP für höchstens einen Füller aus, die der
+Heilung fehlen. Konstruktion: Maß ist der MP-Stand des Heilers gegen seinen Bedarf (Wiederbelebung, Heilung bis zur
+nächsten Erholung), die Restzeit nur der Ertrag; zu bauen gegen Konzept 07 und 11. Gilt nur auf einem Ziel, das die
+Restzeit überlebt; stirbt es vorher, ist keine Erneuerung zu sparen. Die Füllheilung („Use GCD heals when there's
+nothing else to do", Konzept 07, „Die Füllheilung: heilen, wenn nichts anderes zu tun ist“) läuft erst, wenn kein
+Angriffs-GCD geht; heilen würde sie, solange das Minimum der Gruppe unter ihrer Linie liegt – dann tritt der DoT zurück,
+Sicherheit vor Schaden. Die Bedingung steht einmal, `CustomRotation.DotWorthWhileCastBlocked`, das Zurücktreten hinter
+die Füllheilung als `CustomRotation.FillerHealDue`, das auch die frühe Dia des Weißmagiers liest; der DoT-Planer
+(`DotPlanner`, wann im Stand erneuert wird) bleibt unberührt.
 
-| Job | Sofort-GCDs, wenn kein Zauber startbar ist | Stand |
+Übersicht der Anwendung je Job; die Regel des Jobs selbst steht bei ihm in Konzept 01.
+
+| Job | Sofort-GCDs, wenn kein Zauber startbar ist | Abweichung von der Regel |
 |---|---|---|
-| Weißmagier | Glare IV, Afflatus Misery, Lilien in Pausen; ab zwei Lilien eine Lilie (Rapture vor Solace); danach Dia jeden GCD („Use DOT while moving even if it does not need refresh", ab Werk an; Dia trifft auch direkt) | **geändert (A933):** vorher Dia vor jeder Lilie unter der Grenze – in seinen Mitschnitten 1324 Dia-Erneuerungen mit über 5 s Rest im Laufen |
-| Gelehrter | Ruin II nach „Seconds you must be moving before Ruin II will be used" (ab Werk 0 s) | deckt sich |
-| Weiser | Phlegma, im Laufen auch die letzte Ladung; Toxikon; Eukrasia mit Eukrasian Dosis vor ihrer Zeit nach der Ableitung oben | **geändert (A603):** vorher Eukrasian Dosis nur zur Erneuerung |
-| Astrologe | Lightspeed, im Laufen beide Ladungen („Use both stacks of Lightspeed while moving", ab Werk an); Combust vor seiner Zeit nach der Ableitung oben | **geändert (A603):** vorher Combust nur zur Erneuerung |
-| Schwarzmagier | Triplecast im Laufen; Paradox, Firestarter, High Thunder zur Erneuerung; Xenoglossy oder Foul vor Scathe | **geändert (A602):** vorher Scathe (100 Potenz, 800 MP) vor Xenoglossy (890, ohne MP), in `BLM_RP` gar nichts |
-| Beschwörer | Ruin IV, Titans Edelsteine, Slipstream mit Swiftcast (Konzept 14) | deckt sich |
-| Rotmagier | Dualcast-Folge; ohne Dualcast Acceleration, Grand Impact, Enchanted Reprise | deckt sich |
-| Piktomant | Hämmer, Holy in White, Comet in Black (`PaintWhileMoving`) | deckt sich |
-| Blaumagier | die Wertregel wählt unter den Zaubern, die gerade wirkbar sind (Konzept 01) | deckt sich durch die Struktur |
+| Weißmagier | Glare IV, Afflatus Misery, Lilien in Pausen; ab zwei Lilien eine Lilie (Rapture vor Solace); danach Dia jeden GCD („Use DOT while moving even if it does not need refresh", ab Werk an; Dia trifft auch direkt) | ohne Grenze der Restzeit: Die Option verlangt Dia, auch wenn sie nicht erneuert werden muss, und Dia trifft auch direkt (Konzept 01, „Eine Lilie statt einer frühen Dia im Laufen“); hinter die Füllheilung tritt sie wie jeder frühe DoT zurück; die Lilie geht vor der frühen Dia (A933) |
+| Gelehrter | Ruin II nach „Seconds you must be moving before Ruin II will be used" (ab Werk 0 s) | keine frühe Biolysis (unten) |
+| Weiser | Phlegma, im Laufen auch die letzte Ladung; Toxikon; Eukrasia mit Eukrasian Dosis vor ihrer Zeit nach „Ein DoT vor seiner Zeit“ | keine (A603) |
+| Astrologe | Lightspeed, im Laufen beide Ladungen („Use both stacks of Lightspeed while moving", ab Werk an); Combust vor seiner Zeit nach „Ein DoT vor seiner Zeit“ | keine (A603) |
+| Schwarzmagier | Triplecast im Laufen; Paradox, Firestarter, High Thunder zur Erneuerung; Xenoglossy oder Foul vor Scathe | keine (A602) |
+| Beschwörer | Ruin IV und Titans Edelsteine (Topaz Rite). Swiftcast gehört nicht dazu, weil der Beschwörer damit wiederbelebt; Slipstream oder Ruby Rite mit Swiftcast nur hinter Upstreams Option „Swiftcast for movement uptime“, ab Werk aus, die ausdrückliche Wahl eines Spielers, der Schaden vor Wiederbelebung stellt (Konzept 14, „Beschwörer“) | keine; die Option weicht ab, ab Werk aus |
+| Rotmagier | Dualcast-Folge; ohne Dualcast Acceleration, Grand Impact, Enchanted Reprise | keine |
+| Piktomant | Hämmer, Holy in White, Comet in Black (`PaintWhileMoving`) | keine |
+| Blaumagier | die Wertregel wählt unter den Zaubern, die gerade wirkbar sind (Konzept 01, „BLU“) | keine; die Struktur deckt sie ab |
 
-Die Regel steht je Job, weil die Sofort-GCDs und ihre Ressourcen je Job verschieden sind; zentral ist nur die
-Bedingung. Eine Gruppenstufe dazwischen bleibt leer: Weder die Heiler noch die Magier teilen einen Sofort-GCD.
+Die Regel steht je Job, weil die Sofort-GCDs und ihre Ressourcen je Job verschieden sind; zentral ist nur die Bedingung.
+Auf der Stufe der Heiler steht eine Regel: Alle vier haben ihren DoT als Sofort-GCD (Dia, Biolysis, Combust, Eukrasian
+Dosis), und er geht vor seiner Zeit nach „Ein DoT vor seiner Zeit“, wo kein stärkerer Sofort-GCD da ist. Angewandt wird
+sie beim Weißmagier (nach den Lilien), Weisen und Astrologen. Beim Gelehrten ist Ruin II (220) stärker als die frühe
+Biolysis, außer in deren letzten rund 9 s: Früh gesetzt bringt sie (30 − R)/30 × 320 (Broil IV 320), mehr als 220 erst
+für R unter 9,4 s (Job-Guide Scholar, 16.12.2026). Dort erneuert meist der DoT-Planer ohnehin; der Preis ist höchstens
+rund 70 Potenz je Lauf-GCD (TODO, „Heiler: Ein DoT vor seiner Zeit – MP statt Restzeit, Gelehrter“). Die Stufe der
+Magier bleibt leer: Sie teilen keinen Sofort-GCD.
 
 ---
 
@@ -610,62 +768,127 @@ es schon sind:
 | Flag-Erzeugung (wann wird geheilt/mitigiert) | `StateUpdater` |
 | Statusdauer-Rechnung | `StatusHelper.WillStatusEnd*` |
 | BMR-Vorhersage-Zugriff | `CustomRotation_OtherInfo.BMR*` |
-| Rollen-Standards (Interrupt, Anti-Knockback, True North, Potions) | `CustomRotation_Ability` |
+| Rollen-Standards (Interrupt, Anti-Knockback, True North) | `CustomRotation_Ability` |
 | Mitigations-Sustain | `ShouldSustainMitigationDebuff` |
+| Pause im Kampf | `CustomRotation.InCombatPause` |
+| Arzneien (Tinktur, Heiltrank, Äther) | `CustomRotation_Items`, „Arzneien: Tinktur, Heiltrank, Äther“ |
 
 **Das Ziel einer Aktion stammt aus ihrem `CanUse`.** `CanUse` sucht das Ziel und legt es in `X.Target` ab; eine
 Lesung von `X.Target` ohne `X.CanUse` in derselben Entscheidung bekäme das Ziel des letzten Erfolgs, anfangs keines.
-Gemessen am 26.10.2026 (A415), jede Lesung im Baum außer Churin: In `RebornRotations` und `RotationSolver.Basic` liest
-jede Stelle das Ziel eines `CanUse` derselben Entscheidung, meist im Zweig gleich danach; einzige Ausnahme ist die
+Gemessen am 26.10.2026 (A415), jede Lesung in den eigenen Rotationen und im Kern: Jede Stelle liest das Ziel eines
+`CanUse` derselben Entscheidung, meist im Zweig gleich danach; einzige Ausnahme ist die
 Anzeige des Gelehrten (`ScholarRotation.DisplayBaseStatus`), ohne Wirkung im Kampf. Der Tänzer überschreibt das Ziel
 von Closed Position nach `CanUse` bewusst mit dem benannten Partner. Eine seiteneffektfreie Zielabfrage braucht der
 eigene Code deshalb nicht.
 
-*Die fremden Rotationen, neu gemessen am 20.11.2026 (A936, alle 13 Churin- und Beiruta-Dateien):* Die 17 Stellen der
-Beiruta-Heiler von A415 gibt es nicht mehr – Upstreams Überarbeitung (996f28183) liest dort nach `CanUse`; BeirutaAST
-liest das Ziel von Benefic II, nachdem es als nächster GCD gewählt ist. Vor `CanUse` lasen nur noch zwei Rotationen:
+*Die fremden Rotationen, gemessen am 20.11.2026 an allen Churin- und Beiruta-Dateien (A936):* Die Beiruta-Heiler lesen
+nach `CanUse` (Upstreams Überarbeitung 996f28183); BeirutaAST liest das Ziel von Benefic II, nachdem es als nächster GCD
+gewählt ist. Vor `CanUse` lasen zwei Rotationen:
 - *ChurinSMN:* der Abstand zum Ziel von Crimson Cyclone an drei Stellen (Ruby-Zweig in Bewegung, „Ziel zu weit“, die
   Planung der Ifrit-Phase). Ohne vorherige Wahl ist das Ziel leer und der Abstand unendlich: „zu weit“ galt, bevor
   Crimson Cyclone je gefragt war.
 - *ChurinDRK:* der Abstand zum Ziel von Disesteem im Burst. Leer galt „weiter als 3 Yalm“, und Disesteem ging beim
   ersten Anlass an den Kombo-Bedingungen vorbei.
 
-Beide meinen das Ziel, das die Aktion träfe; bei einem Sprung auf den Gegner und einer Linie vom Spieler ist das das
-aktuelle Ziel (`CurrentTarget`). Behoben ohne Richtungsentscheidung: Die Stellen lesen jetzt `CurrentTarget`.
+Beide meinen das Ziel, das die Aktion träfe; behoben ohne Richtungsentscheidung (A936). ChurinDRK fragt
+`DisesteemPvE.CanUse` zuerst und liest danach den Abstand zum Ziel der Aktion – genau das Ziel, das Disesteem träfe.
+ChurinSMN liest an den drei Stellen, an denen Crimson Cyclone nicht gefragt ist, als Näherung den Abstand zum aktuellen
+Ziel (`CurrentTarget`); bei mehreren Gegnern kann die Zielwahl ein anderes nehmen – bei Crimson Cyclone (Kreis von 5
+Yalm um das Ziel) das mit den meisten Gegnern im Kreis –, dann gilt der Abstand zum aktuellen Ziel, nicht zu dem der
+Aktion. Wo der Zweig Crimson Cyclone selbst wählt, liest er nach ihrem `CanUse`. Disesteem ist eine Linie von 10 Yalm
+(Job-Guide Dark Knight, 16.12.2026).
 
----
+**Pause im Kampf** (`CustomRotation.InCombatPause`, A162): im Kampf, kein Gegner in 25 Yalm; nichts zu schlagen. Ohne
+BossModReborn lesbar. Die vorhergesagte Pause liest `BMRDowntimeWithin`, nur mit Modul. Die Pause selbst ist eine Regel
+für alle, was darin fällt, eine Regel des Jobs (Konzept 01 beim Job: SAM „Meditate in der Pause“, RPR
+„Soulsow in der Pause“, MCH „Queen Overdrive vor einer Pause und vor dem Fall der Gruppe“, MNK
+„Six-sided Star als letzte Waffenfertigkeit“).
+- *Optionen:* (0) nichts tun; (a) eine Pausenregel je Job; (b) eine allgemeine Erkennung und die Aktion beim Job –
+  gebaut, weil die Erkennung für jeden Job dieselbe ist und nur die Aktion wechselt.
+- *Falsifikation:* Kein Nutzen? Widerlegt für Meditate (Kenki statt nichts) und Queen Overdrive (Abschluss statt
+  Leerlauf). Option falsch? Der Samurai, der weit hinausläuft, ohne dass eine Pause ist: Meditate fällt, sobald er
+  steht, und kostet einen GCD-Takt – der Preis steht beim Job. Ausgeliefert, und nichts ändert sich? Queen Overdrive und
+  die vorhergesagte Pause greifen nur mit Modul; ohne Modul wirkt nur die erkannte Pause.
+
+### Anforderungen und tragende Annahmen (A bis D)
+
+Die Regeln der Abschnitte A bis D, die ins Spielgeschehen eingreifen, mit Herkunft, prüfbarem Kriterium und dem Weg, auf
+dem ein Lauf sie bestätigt oder widerlegt. „Unbelegt“ heißt: Das Konzept nennt keinen Messweg.
+
+| Vorgabe | Kriterium | Konzeptstelle | Beleg | Messweg |
+|---|---|---|---|---|
+| Sicherheit der Gruppe vor Schaden (CLAUDE.md, „Spielweise“) | Unter einem gelisteten Status, der bei jeder Aktion schadet, drückt RSR nichts, über seine ganze Dauer | „Status, unter denen nicht gehandelt werden soll („No-casting debuffs")“ | A338; Wirktexte (xivapi v2, 16.12.2026) | ACT: keine Zeile 21/22 des Spielers, solange Zeile 26 einen solchen Status auf ihm zeigt |
+| Sicherheit der Gruppe vor Schaden | Kein eigener Zauber läuft über die Landung eines gelernten Strafwirkens | „Vor der Landung“ | A427 (Tod am 26.10.2026) | `DefenseTrace.log` „learned: …“; ACT: kein Wirkbeginn des Spielers (Zeile 20), dessen Ende hinter der Landung liegt |
+| keine eigene; Upstream (`StatusHelper.LocksActions`) | Unter einem Status, der die eigenen Aktionen sperrt, wählt RSR nichts | „Status, die die eigenen Aktionen sperren“ | A971 | `DefenseTrace.log` „actions held by a status without an end: …“ |
+| seine Meldung vom 03.11.2026 (zweiter Schimmerschild) | Kein Schild des Spielers wird auf einen eigenen stehenden gelegt | „„Vom Spieler" heißt auch: von einem Objekt, das ihm gehörte“ | A514 | ACT: Zeile 26 Schimmerschild vom Spieler auf ein Ziel, das ihn von ihm schon trägt |
+| Swiftcast bleibt für Wiederbelebungen (03.11.2026) | Swiftcast zählt nicht als Sofort-GCD, wo der Job damit wiederbelebt | „C6 · Zaubernde, wenn kein Zauber startbar ist“ | Konzept 11, „Swiftcast bleibt für die Wiederbelebung bereit“ | ACT: Swiftcast des Spielers nur vor einer Wiederbelebung, außer mit „Swiftcast for movement uptime“ |
+| keine eigene; meine Ableitung | Im Laufen bleibt kein GCD leer, solange ein Sofort-GCD ohne anderen Zweck bereitsteht | „C6 · Zaubernde, wenn kein Zauber startbar ist“ | A602, A603 | Mitschnitt mit Zauberndem: im Laufen (wechselnde Positionsfelder der Zeilen 21) kein Abstand zweier GCD-Zeilen 21 über der GCD-Länge, solange ein Sofort-GCD ohne anderen Zweck nach seinen früheren Zeilen 21 bereit war |
+| keine eigene; Anlass Daedalus' Feldnotiz vom 24.09.2026 | Läuft der Nahkämpfer auf sein Ziel zu, geht der Fernangriff nur, wenn das Warten länger dauerte als die Grenze der Formel | „Beim Herankommen wartet der Nahkämpfer“ | A605 | Mitschnitt mit Nahkämpfer: je Zeile 21 des Fernangriffs im Anlauf die Zeit bis zur nächsten Nahkampf-Zeile 21 gegen die Grenze der Formel; ein Wurf, nach dem der Nahkampf früher als die Grenze traf, ist ein Befund |
+
+**Tragende Annahmen**
+- Der Wirktext im englischen Blatt trennt die Art „Schaden bei jeder Aktion“ („with every action“,
+  „each time an action“); kein Feld der Blätter tut es. Prüft: ein Status dieser Art ohne den Text im Mitschnitt; nicht
+  gesucht.
+- Ein Wirken, dessen Balken an seinem Ende verschwindet, landet; eines, das vorher verschwindet, nicht. Prüft: ACT,
+  Zeile 20 gegen Zeile 21/22 desselben Wirkers; nicht ausgewertet.
+- Die Geschwindigkeit, mit der der Abstand zum Ziel schrumpft, aus zwei Lesungen, sagt die Ankunft voraus
+  (`DataCenter.ClosingSpeed`). Prüft: Ankunft gegen Vorhersage im Mitschnitt; nicht ausgewertet.
+
+## Arzneien: Tinktur, Heiltrank, Äther
 
 **Burst-Arznei nur im Kampf oder im Countdown** (`CustomRotation.UseBurstMedicine`, A433): Außerhalb des Kampfes
 verweigert die Methode jede Tinktur, solange kein Countdown läuft. Im Kampf: Wartet die Gruppe ohne Countdown am Boss
-oder zwischen zwei Rudeln, trinkt keine Rotation die Tinktur. Vorher konnte sie es, wo ihr Auslöser nur fragt, ob eine
-Burst-Fähigkeit bereit ist – Presence of Mind, Divination, Serpent's Ire, Technical Step –, denn bereit ist sie außerhalb
-des Kampfes ebenso; die Tinktur hielte dann nicht bis in den Burst und sperrte jede Arznei für ihre Wiederverwendung. Die Tinktur im Countdown (Restzeit unter der Schwelle der Rotation) geht
-wie vorher, weil der Countdown dieselbe Uhr liest (`Service.CountDownTime`). Upstream hat die Lücke in drei Rotationen
+oder zwischen zwei Rudeln, trinkt keine Rotation die Tinktur. Grund: Ein Auslöser, der nur fragt, ob eine
+Burst-Fähigkeit bereit ist – Presence of Mind, Divination, Serpent's Ire, Technical Step –, fände sie außerhalb des
+Kampfes ebenso bereit; die Tinktur hielte dann nicht bis in den Burst und sperrte jede Arznei für ihre Wiederverwendung.
+Die Tinktur im Countdown (Restzeit unter der Schwelle der Rotation) geht, weil der Countdown dieselbe Uhr liest
+(`Service.CountDownTime`). Upstream hat die Lücke in drei Rotationen
 geschlossen (Weißmagier, Viper, Tänzer, f1ef35ea1); die Methode trägt die Regel für jeden Aufrufer, auch für Astrologe,
 Weiser, Gelehrter, Schwarzmagier und die fremden Rotationen, die ohne Kampfprüfung riefen.
+
+- *Optionen:* (0) Nullvariante: ohne Kampfprüfung, wie vorher in den meisten Rotationen – eine Tinktur außerhalb des
+  Kampfes, sobald eine Burst-Fähigkeit bereit ist; sie hält nicht bis in den Burst und sperrt jede Arznei für ihre
+  Wiederverwendung. (A) Gebaut: Die Methode verweigert außerhalb des Kampfes ohne Countdown, für jeden Aufrufer. (B) Je
+  Rotation wie Upstream in drei Rotationen: Die übrigen Aufrufer behielten die Lücke. (C) Auch im Countdown nie: Die
+  Tinktur zum Pull fehlte. *Abwägung im Kampf:* (A) stärkt: Die Tinktur trifft den Burst, für den sie gerufen wird.
+  Schwäche: Ohne Countdown kommt sie erst mit dem Kampf. Chance: Der Countdown liest dieselbe Uhr. Bedrohung: ein Pull
+  ohne Countdown, dessen Burst in den ersten Sekunden liegt *[Schätzung: die Tinktur einen Webplatz später]*. (0)
+  verliert die Tinktur ganz, (B) in den übrigen Rotationen, (C) im Pull. Es überwiegt (A).
+- *Falsifikation:* (1) *Kein Defekt:* widerlegt – Upstream schloss dieselbe Lücke in drei Rotationen (f1ef35ea1). (2)
+  *Option falsch:* die Bedrohung, benannt. (3) *Ausgeliefert, und nichts ändert sich?* Wo eine Rotation die Tinktur nur
+  im Kampf verlangt und wo „Tincture usage“ sie nicht erlaubt.
 
 **Tinktur nur in schwierigen Kämpfen, dort in jeder Burstphase, in der sie nutzbar und vorhanden ist** (seine Vorgabe
 und Präzisierung, 03.11.2026, A500, A501). *Wozu:* Eine Tinktur soll helfen, einen schwierigen Kampf zu überstehen und
 merklich schneller zu beenden; sie kostet Geld, und sie für einen gewöhnlichen Kampf zu verschwenden, ist nicht klug
 (seine Worte). Daraus folgen zwei Fragen mit getrennten Antworten:
 - *Wo:* „Tincture usage" je Job – nie, nur High-End (ab Werk), überall. High-End ist, was das Spiel so markiert
-  (`ContentFinderCondition.HighEndDuty`, xivapi 03.11.2026): 14 Inhalte – die Ultimates, der Chaotic-Raid, die vier
-  Savage-Kämpfe der laufenden Stufe, die laufende Extreme- und Unreal-Prüfung. Das trifft „schwierig": Ältere Savage- und
-  Extreme-Kämpfe gleichen die Gegenstandsstufe nicht an (`ItemLevelSync` 0 bei allen Savage- und Extreme-Kämpfen von
-  7.x außerhalb der laufenden Stufe; Mindeststufe etwa 690 bis 740), also kämpft man dort mit der heutigen Ausrüstung,
-  und der Kampf ist leichter, als er gedacht war; Ultimates und Unreal gleichen an und bleiben schwer. Dungeons, Prüfungen
-  und Raids der normalen Stufe, die offene Welt und die Trainingspuppe sind gewöhnliche Kämpfe: keine Tinktur. Upstreams
-  Ausnahme für die Trainingspuppe unter „nur High-End" ist entfernt (A501) – auf ihr wird nichts überstanden und nichts
-  beendet; wer einen Burst mit Tinktur an der Puppe üben will, stellt „überall" ein. *Grenze:* Die Savage-Dungeons
-  („Criterion") trägt das Spiel nicht als High-End; dort trinkt RSR ab Werk keine Tinktur.
-- *Wann:* in jeder Burstphase des Jobs, in der sie nutzbar und vorhanden ist. Im Kampf: In einem Savage-Kampf von
-  acht bis zehn Minuten sind das zwei Tinkturen (Pull und sechste Minute; Wiederverwendung 300 s). Revolverklinge,
-  Dunkelritter und Barde tranken dort nur die im Countdown, die zweite nie; Maschinist und Viper tranken gar keine, weil
-  ihr eigener Schalter ab Werk aus stand. Gerade dort, wo die Tinktur ihr Geld wert ist, fehlte sie also.
+  (`ContentFinderCondition.HighEndDuty`): die sieben Ultimates, der Chaotic-Raid, die vier Savage-Kämpfe der laufenden
+  Stufe und die laufende Unreal-Prüfung (gezählt an xivapi v2 am 16.12.2026: 13 Inhalte). Keine Extreme-Prüfung trägt
+  das Kennzeichen, auch die laufende nicht (the Unmaking, Hell on Rails); ebenso wenig der Gabelturm und The Final Verse
+  (Quantum). Für die älteren Kämpfe trifft das „schwierig": Ältere Savage- und Extreme-Kämpfe gleichen die
+  Gegenstandsstufe nicht an (`ItemLevelSync` 0 bei allen Savage- und Extreme-Kämpfen von 7.x außerhalb der laufenden
+  Stufe; Mindeststufe etwa 690 bis 740), also kämpft man dort mit der heutigen Ausrüstung, und der Kampf ist leichter,
+  als er gedacht war; Ultimates und Unreal gleichen an und bleiben schwer. Dungeons, Prüfungen und Raids der normalen
+  Stufe, die offene Welt und die Trainingspuppe sind gewöhnliche Kämpfe: keine Tinktur. Upstreams Ausnahme für die
+  Trainingspuppe unter „nur High-End" ist entfernt (A501) – auf ihr wird nichts überstanden und nichts beendet; wer
+  einen Burst mit Tinktur an der Puppe üben will, stellt „überall" ein. *Grenze:* Die Savage-Dungeons („Criterion"), die
+  laufende Extreme-Prüfung, den Gabelturm und The Final Verse (Quantum) trägt das Spiel nicht als High-End; dort trinkt
+  RSR ab Werk keine Tinktur, wer sie dort will, stellt „überall“ ein. *Offen* (TODO,
+  „Tinktur: laufende Extreme-Prüfung ohne High-End-Kennzeichen“): Die laufende Extreme-Prüfung gleicht die
+  Gegenstandsstufe an und verlangt die Mindeststufe der laufenden Savage-Stufe (the Unmaking 770 wie M3 und M4 Savage,
+  xivapi v2, 16.12.2026); nach dem Grund für ältere Kämpfe (keine Angleichung) ist sie schwierig, und das Kennzeichen
+  verfehlt sie. Konstruktion: neben dem Kennzeichen ein Kriterium aus denselben Blättern (Angleichung und Mindeststufe
+  der laufenden Savage-Stufe).
+- *Wann:* in jeder Burstphase des Jobs, in der sie nutzbar und vorhanden ist. Im Kampf: In einem Savage-Kampf von acht
+  bis zehn Minuten sind das zwei Tinkturen: Pull und sechste Minute, oder zweite und achte Minute, wo die Tinktur auf
+  den zweiten Burst wartet („Opener oder später“, „In der Lernphase“); Wiederverwendung 300 s
+  („Eine Wiederverwendung für alle Arzneien“).
 - *Opener oder später, alle Jobs* (seine Präzisierung vom 14.11.2026: „Generalisierung vor Spezialisierung solange keine
-  Nachteile. Der trinkzeitpunkt richtet sich nach Schaden, da prozentuale Erhöhung“; seine Rüge dazu: „Es geht nicht
-  darum, was die Mehrheit macht, sondern was belegt am sinnvollsten ist“; A780, A781).
-  - *Wirkung:* Eine Tinktur hebt den Hauptwert für 30 s um 10 %, höchstens um 461 (`ItemAction.Data`, `ItemFood` 686).
+  Nachteile. Der trinkzeitpunkt richtet sich nach Schaden, da prozentuale Erhöhung“; A780, A781).
+  - *Wirkung:* Eine Tinktur hebt den Hauptwert für 30 s um 10 % (HQ; NQ 8 %), gedeckelt je Grad: Grade 4 Gemdraught
+    (seit Patch 7.4) höchstens 541 (HQ), 432 (NQ) (Item 49234, `ItemFood` 709, xivapi v2; Eorzea-Datenbank, wörtlich,
+    16.12.2026). RSR liest Wert und Deckel aus dem Gegenstand samt Qualität (`ItemAction.Data`).
     Nach der Schadensformel der Community ist das bei Ausrüstung dieser Stufe höchstens etwa 11 % mehr eigener Schaden.
     *Werkzeugquelle, nicht aus dem Spiel.* Die Tinktur gehört also in die 30-s-Fenster mit dem meisten eigenen Schaden.
   - *Gemessen (FFLogs, 14.11.2026, `tincture_windows.py`):*
@@ -678,15 +901,26 @@ merklich schneller zu beenden; sie kostet Geld, und sie für einen gewöhnlichen
       2 min 0,82 bis 0,96, mit zwei Tränken (0 + 6) durch (2 + 8) 0,89 bis 1,00.
     - Bei Krieger, Mönch und Ninja ist der Opener stärker (1,02 bis 1,16).
     - Bei den übrigen 13 Jobs schließen die Grenzen beide Seiten ein; dort entscheidet nur die Zahl der Tränke.
-  - *Zahl der Tränke:* Wiederverwendung 300 s (`Item.Cooldowns`). Aus dem Opener folgen Tränke bei 0, 6, 12 min, aus
-    dem 2-Minuten-Burst bei 2, 8, 14 min. Je nach Kampflänge bringt der Opener einen Trank mehr. Ein ganzer Trank wiegt
-    mehr als jeder gemessene Unterschied zwischen zwei Fenstern.
+  - *Zahl der Tränke:* Mit der Wiederverwendung der Tinktur (300 s, HQ 270 s; „Eine Wiederverwendung für alle Arzneien“)
+    ändern sich die Pläne mit HQ nicht, weil der nächste Burst erst bei der sechsten Minute kommt. Aus dem Opener folgen
+    Tränke bei 0, 6, 12 min, aus dem 2-Minuten-Burst bei 2, 8, 14 min. Je nach Kampflänge bringt der Opener einen Trank
+    mehr. Ein ganzer Trank wiegt mehr als jeder gemessene Unterschied zwischen zwei Fenstern.
   - *Regel* (`UseBurstMedicine`, für alle Jobs; nur die Liste der Jobs ist je Job):
     - Bei einem Job mit stärkerem 2-Minuten-Burst wartet die Tinktur des ersten Bursts, wenn beide Pläne bei der zu
       erwartenden Kampflänge gleich viele Tränke bringen.
-    - Die Kampflänge ist der letzte Zug im Gebiet (`LastPullTime`). Der Burst-Takt ist der je Gebiet gemessene zweite
-      Burst. Wiederverwendung und Wirkdauer kommen aus dem Gegenstand.
-    - Ohne diese Werte, im ersten Zug, trinkt der Job im Opener, denn der Opener bringt nie weniger Tränke.
+    - Die Kampflänge ist der letzte Zug im Gebiet (`LastPullTime`). Der Burst-Takt kommt aus der Burst-Uhr
+      („Der Burst des Jobs als Uhr“, „Die Uhr“). Wiederverwendung und Wirkdauer kommen aus dem Gegenstand.
+    - Ohne Kampflänge, im ersten Zug eines Gebiets, trinkt der Job im Opener, auch wenn die Uhr aus einem anderen Gebiet
+      schon einen Takt kennt, denn der Opener bringt nie weniger Tränke.
+    - *Offen, mit Preis* (TODO, „Tinktur: erwartete Kampflänge nach einem Wipe und bei streuenden Siegen“): Der letzte
+      Zug ist die Kampflänge nur, wenn er ein Sieg war und der nächste gleich lang wird. Nach einem Wipe bei 3:00 sagt die
+      Rechnung „je ein Trank“, und der Job wartet; dauert der Sieg danach 7:00, bringt der spätere Plan einen Trank (2),
+      der Opener zwei (0 und 6). Ebenso bei streuenden Siegen: letzter Sieg 8:40 (beide Pläne zwei), dieser 7:55 – der
+      Trank bei 8:00 kommt nie. Gleich viele Tränke bringen beide Pläne nur, wenn der Rest der Kampflänge über vollen
+      sechs Minuten mindestens 2:30 beträgt. Verloren ist dann ein Trank von zweien, gewonnen höchstens der gemessene
+      Unterschied der Fenster (0,89 bis 1,00). Konstruktion: nur Züge zählen, die mit dem Fall des Gegners endeten, und
+      warten nur, wenn beide Pläne auch bei einer um die gemessene Streuung der Siege kürzeren Länge gleich viele Tränke
+      bringen.
   - *Im Kampf:*
     - Schnitter, Kampf von 11 min: Tränke bei 2 und 8 statt 0 und 6 min, beide im stärkeren Fenster.
     - Schnitter, Kampf von 7 min: Trank im Opener. Er trinkt dann bei 0 und 6, statt nur einmal bei 2 min.
@@ -696,141 +930,74 @@ merklich schneller zu beenden; sie kostet Geld, und sie für einen gewöhnlichen
       Opener, bis eine Messung beide Fälle trennt.
 - *In der Lernphase* (A780, aus A779 verallgemeinert):
   - Jeder Wipe vor dem zweiten Burst kostet die Opener-Tinktur ohne Nutzen (seine Regel A501). Ein Zug, der den
-    zweiten Burst erreicht, verbraucht in beiden Fällen eine.
+    zweiten Burst erreicht, verbraucht bei beiden Plänen mindestens eine; der spätere Plan nie mehr als der Opener.
   - *Regel* (`UseBurstMedicine`, für alle Jobs): In einem Kampf, den der Spieler noch nicht geschafft hat
     (`InClearedDuty`, aus dem Spiel), wartet die Tinktur im ersten Burst des Zugs. Das ist der Countdown und die
     Kampfzeit, solange ein Opener-Trank noch wirken würde (seine Dauer aus `ItemAction.Data`).
-  - *Ausnahme:* Der letzte Zug im selben Gebiet (`LastPullTime`) reichte bis zur zweiten Gelegenheit. Diese misst RSR je
-    Gebiet selbst als den ersten Aufruf nach dieser Wartezeit. Dann kommen Wipes spät, die Tinktur kostet im Opener
-    nichts mehr, und der Schadenscheck zählt.
+  - *Ausnahme:* Der letzte Zug im selben Gebiet (`LastPullTime`) reichte bis zur zweiten Gelegenheit. Ihren Zeitpunkt
+    liefert die Burst-Uhr („Der Burst des Jobs als Uhr“, „Die Uhr“). Dann kommen Wipes spät, die Tinktur kostet im
+    Opener nichts mehr, und der Schadenscheck zählt.
   - *Im Kampf:* Erster Zug eines neuen Savage: keine Tinktur im Opener, die erste im 2-Minuten-Burst. Hat ein Zug den
     2-Minuten-Burst erreicht, trinkt der nächste im Opener. Im geschafften Kampf trinkt jeder Zug im Opener.
-  - Der Schnitter verlor dafür seine eigenen Schalter „Use potion“ und „First Potion timing“ (Upstream 6462f8a90), wie
-    die anderen Schalter unten. Sie stellten dieselbe Frage ein zweites Mal.
 - *Warum keine kam* (A881): Hält die allgemeine Regel eine Tinktur im Kampf zurück, schreibt die Spur je Zug und Grund
   eine Zeile „tincture held“: „Tincture usage“ erlaubt hier keine (mit dem Kennzeichen des Inhalts für High-End), keine
   Tinktur des Typs im Inventar, die vorhandene ist in der Gegenstandsliste abgeschaltet, oder sie wartet auf einen
   späteren Burst. Abklingzeit und Weben sind kein Grund dafür; sie halten jeden Gegenstand. *Anlass:* Shinryu (Unreal),
   17.11.2026, Schnitter 621 s ohne Tinktur, der Beschwörer trank im selben Inhalt (A877). *Sein Hinweis (18.11.2026):*
   „es kann sein, dass keine richtige tinktur vorlag, oder diese in der ui bei items durch mich nicht freigegeben war“ –
-  zwei der vier Gründe; welcher es war, sagt die nächste Zeile. Gebaut ist nur die Zeile: Jeder Grund folgt seiner
+  zwei der vier Gründe; welcher es war, sagt die nächste Zeile. RSR schreibt nur die Zeile: Jeder Grund folgt seiner
   Einstellung oder seinem Bestand, keiner ist ein Defekt.
-- *Entfernt* sind die Schalter der Rotationen, die dieselbe Frage ein zweites Mal stellten: beim Beschwörer „Use potion",
-  „Potion timing" und „Only use potion during a big summon" (Upstream 444388102), beim Weißmagier „Use Tincture/Gemdraught
-  when about to use Presence of Mind", bei der Viper „Experimental Pot Usage", beim Maschinisten „Use burst medicine in
-  countdown". Mit Viper und Maschinist ab Werk aus trank keiner von beiden je eine Tinktur. „Ab dem zweiten Searing
-  Light" brachte nie mehr Tinkturen ins Fenster als das erste (Wiederverwendung 300 s, Item 44165 `Cooldowns`: Fenster
-  bei 0, 6, 12 Minuten gegen 2, 8, 14).
-- *Neu im Kampf*, wo die Rotation sie nur im Countdown trank: Revolverklinge unter No Mercy, Dunkelritter im
-  Zwei-Minuten-Fenster (`InTwoMIsBurst`), Barde unter seinen Buffs (`InBurstStatus`), Maschinist unter Wildfire; die Viper
-  weiter 5 s vor Serpent's Ire, jetzt mit erlaubtem Burst („Auto Burst"). Die Tinktur im Countdown bleibt, wo die Rotation
-  sie hatte, beim Maschinisten unter „Auto Burst" wie vorher.
-- *Der Burst des Jobs als Uhr, und ein Verstärker, der ihm folgt: Phantom Aim* (A885; Anlass Daedalus dd3690d, v0.1.125,
-  17.11.2026, „Phantom Aim waits for your burst“ – Werkzeugquelle, am Spiel geprüft):
-  - *Mechanik* (Action 41599, xivapi v2, 18.11.2026): Phantom Aim des Phantom-Waldläufers hebt die kritische Trefferrate
-    und die Direkttrefferrate um 50 % und lässt jeden Angriff treffen, 30 s, Wiederverwendung 120 s; Heilungen nicht.
-    Nach der Schadensformel der Community etwa ein Drittel bis zwei Fünftel mehr Schaden für 30 s *[Schätzung, aus 25 %
-    Grund-Krit, 1,6-fachem Krit und 30 % Grund-Direkttreffer]*. Der Gewinn ist ein Anteil des Schadens im Fenster; er ist
-    im Burst des Jobs am größten. RSR drückte ihn bisher, sobald er bereit war (`PhantomDefault`, im Kampf).
-  - *Wann es auseinanderläuft:* Burst und Aim haben in der Regel denselben Takt (120 s) und beginnen beide am Pull. Ist
-    Aim aus dem vorigen Kampf noch im Recast – in Kreszentia folgen FATEs und Gefechte dicht aufeinander –, wird er mitten
-    im Kampf bereit, der Burst zum Pull oder später. Dann liegen alle weiteren Aims ebenso weit neben dem Burst, bis der
-    Kampf endet; ein Halten richtet sie einmal aus, und jeder folgende liegt wieder darauf.
-  - *Die Uhr* (`BurstClock`, alle Jobs): Jede Rotation ruft im eigenen Burst nach der Tinktur (`UseBurstMedicine`, in den
-    Rotationen aller 21 Jobs). Diese Rufe sind das jobunabhängige Signal, das die Tinktur schon liest (A780). Ein Burst
-    beginnt für einen Verstärker der Dauer d, wenn ein Ruf nach einer Lücke länger als d kommt: Was d lang wirkt, deckt
-    die Rufe davor nicht mehr. Der Takt ist der Median der Abstände zwischen zwei Burstbeginnen im selben Kampf, je Job
-    über die Sitzung. Die Tinktur liest dieselbe Uhr mit ihrer eigenen Dauer, statt die Rufe ein zweites Mal zu zählen.
-  - *Regel* (Option „Hold Phantom Aim for your burst while that costs no use in the fight", ab Werk an): Bereit, nicht im
-    Burst (kein Ruf seit einem GCD), mit gemessenem Takt und einem Burstbeginn in diesem Kampf wartet Aim auf den
-    erwarteten nächsten Burst w s später, wenn das im Kampf keinen Einsatz kostet: Bei R s verbleibender Kampfzeit (die
-    Zeit bis zum Fall des Ziels, `GetCorrectedTTK`) und Wiederverwendung r bringt Drücken jetzt ⌊R/r⌋ + 1 Einsätze,
-    Warten ⌊(R − w)/r⌋ + 1. Sind beide gleich, liegt jeder Einsatz im Burst, und keiner geht verloren. Kostet es einen,
-    geht Aim jetzt.
-  - *Grenze: Raten über 100 %* (Synergieprüfung A888; Wirktexte 16011, 3557, 7436, 118, xivapi v2, 18.11.2026). Im Burst
-    der Gruppe heben Devilment (+20 % Krit und Direkttreffer, auch für den Tanzpartner), Battle Litany (+10 % Krit),
-    Chain Stratagem (+10 % Krit am Ziel) und Battle Voice (+20 % Direkttreffer) die Raten. Mit Aims +50 % kommen sie
-    über 100 %, wenn du Tanzpartner bist und ein Barde oder Dragoon und Gelehrter mitspielt: bei 25 % Grund-Krit
-    25 + 20 + 10 + 10 + 50 = 115 %, bei 35 % Grund-Direkttreffer 35 + 20 + 20 + 50 = 125 %. Ob ein Überschuss bei
-    gewöhnlichen Treffern noch wirkt, nennt kein Wirktext (unbelegt); garantierte Treffer wie Inner Release setzen ihn in
-    Schaden um (Action 7389). Höchstens geht so ein Viertel des Aim-Zuschlags im Burst verloren, während die
-    Schadensbuffs desselben Fensters (Divination 6 %, Radiant Finale bis 6 %, Embolden, Brotherhood, Searing Light je
-    5 %; Action 16552, 25785, 7520, 7396, 25801) jeden Treffer heben *[Schätzung]*. Warten bleibt deshalb die Regel; „nie schlechter“ gilt nur unterhalb dieser
-    Grenze. Kommt der Burst nicht
-    binnen eines GCD nach seiner Zeit, endet das Warten.
-  - *Im Kampf:* Gefecht von 5 min, Aim bereit 60 s vor dem nächsten Burst. Bisher: Aim bei 0, 120, 240 s, jeweils 60 s
-    neben dem Burst. Jetzt: bei 60, 180, 300 s, jeder im Burst, drei Einsätze wie vorher. Rudel, das in 20 s fällt: Ein
-    Warten von 60 s kostet den Einsatz, Aim geht sofort.
-  - *Verworfen:* Daedalus' Liste von sechs Jobs mit je einer Burstaktion (Ikishoten, Inner Release, Kunai's Bane, Raging
-    Strikes, Starry Muse, Searing Light) und ein Warten von höchstens 30 s. Die Liste gilt nur für sechs Jobs und muss
-    je Patch gepflegt werden; die 30 s kappen gerade die Fälle, in denen ein längeres Warten keinen Einsatz kostet.
-    Garantierte Treffer verlieren durch Aim nichts: Inner Release etwa „increases damage dealt when under an effect that
-    raises critical hit rate or direct hit rate" (Action 7389). Ebenfalls verworfen: Aim unter
-    Upstreams „Save Phantom Attacks for class specific damage bonus?" (`IsBursting`) zu stellen. Der Text nennt Angriffe,
-    und `IsBursting` ist bei 13 von 21 Jobs immer wahr, bei Krieger, Dunkelritter, Samurai und Tänzer fast immer.
-  - *SWOT:* Stärke: jeder Aim im Burst des eigenen Jobs, ohne Einsatz zu verlieren. Schwäche: Die Kampfzeit ist eine
-    Vorhersage; fällt das Ziel früher, geht ein gehaltener Aim höchstens w s zu spät oder gar nicht. Chance: In langen
-    Gefechten und im Gabelturm, wo Gruppen-Buffs im Burst liegen, wächst der Zuschlag. Bedrohung: Eine Rotation, die nie
-    nach der Tinktur ruft (fremde Rotationen), lässt die Uhr leer; dann gilt das Verhalten vorher.
-  - *Falsifikation:* (1) Kein Defekt, weil beide am Pull beginnen? Nur, solange Aim nie aus dem vorigen Kampf nachläuft;
-    in Kreszentia tut er das zwischen dicht folgenden Kämpfen. (2) Option falsch, weil der Burst-Zuschlag unbekannt ist?
-    Die Regel verlangt keinen: Sie wartet nur, wo die Zahl der Einsätze gleich bleibt; die Grenze der Raten über 100 %
-    (oben) kostet höchstens einen Teil des Krit- und Direkttrefferzuschlags, nicht den Einsatz. (3) Ausgeliefert, und nichts
-    ändert sich? Ohne Takt (erste Sitzung ohne zwei Bursts in einem Kampf), ohne Zeit bis zum Fall und in kurzen Kämpfen –
-    in kurzen Rudeln ist das richtig. Die Spur schreibt je Halten „phantom aim: held for the burst …" und, wenn der Kampf
-    vor dem Burst endet, „phantom aim: hold ended with the fight …"; die Vorhersagen dazu stehen in
-    `predictions/2026-11-18.json`.
-- *Die Uhr für die Phantom-Angriffe der Jobs ohne eigenes Burstfenster* (A890; TODO „Daedalus-Ideen für alle Jobs“,
-  Fund aus A888). Upstreams Option „Save Phantom Attacks for class specific damage bonus?" (ab Werk an) hält die
-  schadenden Phantom-Fähigkeiten und -GCDs, solange die Rotation des Jobs nicht im Burst ist (`IsBursting`). Bei 13 von
-  21 Jobs gibt `IsBursting` immer wahr (die Grundfassung in `CustomRotation`), bei Krieger, Dunkelritter, Samurai und
-  Tänzer fast immer – dort hielt die Option nie, obwohl ihr Text es verspricht. *Regel:* Bei einem Job ohne eigenes
-  `IsBursting` warten die bereiten Phantom-Angriffe auf den Burst, den die Uhr erwartet (Lücke so lang wie eine Tinktur
-  wirkt, wie für die Tinktur), wenn keiner von ihnen dabei einen Einsatz verliert – dieselbe Rechnung wie für Phantom
-  Aim, je Angriff mit seiner eigenen Wiederverwendung. Ein GCD-Angriff verliert bei jedem Warten über einen GCD einen
-  Einsatz und wartet deshalb nie. Jobs mit eigenem `IsBursting` behalten Upstreams Verhalten. *Im Kampf:* Beschwörer im
-  Gefecht von 4 min, Searing Light in 40 s: Ein bereiter Phantom-Angriff mit 120 s Wiederverwendung wartet und trifft
-  unter Searing Light (+5 %, Action 25801) und den Buffs der Gruppe; ist zugleich einer mit 30 s bereit, gehen beide
-  sofort, weil dieser sonst einen Einsatz verlöre. Gehalten werden die Fähigkeiten aus Upstreams Abschnitt „Burst
-  abilities" (Drain Touch, die Rollen, Fuma Shuriken, Lance, Mesmerize, Occult Counter, Occult Libra, Phantom Kick,
-  Pilfer Weapon); die GCDs und die Orakelkarten behalten Upstreams Regel. *Gegenthese:* Upstream hat die Jobs ohne Fenster bewusst ausgelassen. Nicht belegt: Die
-  Grundfassung gibt einfach wahr zurück, und der Text der Option nennt keine Ausnahme. *Ausgeliefert, und nichts ändert
-  sich?* Ohne gemessenen Takt, ohne Zeit bis zum Fall oder wenn ein bereiter Angriff verlöre; die Spur schreibt „phantom
-  attacks: held for the burst …".
+- *Entfernt* sind die Schalter der Rotationen, die dieselbe Frage ein zweites Mal stellten: beim Beschwörer
+  „Use potion", „Potion timing" und „Only use potion during a big summon" (Upstream 444388102), beim Weißmagier
+  „Use Tincture/Gemdraught when about to use Presence of Mind", bei der Viper „Experimental Pot Usage", beim
+  Maschinisten „Use burst medicine in countdown", beim Schnitter „Use potion“ und „First Potion timing“ (Upstream
+  6462f8a90). Beim Beschwörer im Einzelnen: Konzept 18, „Beschwörer: Upstreams Optionen (444388102) nach dem Nachteil“.
+- *Im Kampf trinken* neben dem Countdown: Revolverklinge unter No Mercy, Dunkelritter im Zwei-Minuten-Fenster
+  (`InTwoMIsBurst`), Barde unter seinen Buffs (`InBurstStatus`), Maschinist unter Wildfire; die Viper ab 5 s vor
+  Serpent's Ire mit erlaubtem Burst („Burst automatically"). Die Tinktur im Countdown steht, wo die Rotation sie hat,
+  beim Maschinisten unter „Burst automatically“. Die Auslöser der übrigen Rotationen, darunter Schnitter, Dragoon und
+  Tänzer, deren Tinktur auf den zweiten Burst warten soll, nennt dieser Abschnitt nicht. *Offen, mit Preis* (TODO,
+  „Tinktur: Ruf der Rotationen in jeder Burstphase unbelegt“): ob jede Rotation in jedem eigenen Burst ruft oder nur im
+  Opener. Ruft eine nur im Opener, verfehlt sie seine Vorgabe „in jeder Burstphase“, die zweite Tinktur kommt nie, und
+  die Burst-Uhr bekommt keinen Takt.
 - *Begriffe* (sein Hinweis, 03.11.2026): Im Spiel heißen Heiltränke „Potion" (Kategorie „Medicine"), die Schadensbuffs
   „Gemdraught" oder „Tincture"; „pot" im englischen Spielerjargon meint die Tinktur. Upstreams „Use potion" meinte die
   Tinktur und las sich wie ein Heiltrank – auch deshalb entfernt.
 - *Eine Wiederverwendung für alle Arzneien* (Spielblätter, xivapi 03.11.2026: `ItemAction.Action.CooldownGroup` 59 bei
-  Tinkturen, Super- und Hyper-Potion, Super-Ether, Elixier und Phönixfeder; `Item.Cooldowns` 300, 75, 300, 300, 360 s).
-  Die Arznei, die zuerst geht, sperrt die anderen für ihre eigene Zeit: eine Tinktur Heiltrank und Äther für 300 s, ein
-  Heiltrank die Tinktur für 75 s. Ab Werk trinkt RSR Heil- und Manatränke nie („Use HP potions below this HP", „Use MP
-  potions below this MP", aus) und Tinkturen nur in High-End-Inhalten. Die drei Einstellungstexte nennen die gemeinsame
-  Wiederverwendung. Ein Tank, der in einem Dungeon mit „überall" eine Tinktur trinkt, hat bis zu fünf Minuten keinen
-  Heiltrank.
+  Tinkturen, Super- und Hyper-Potion, Super-Ether, Elixier und Phönixfeder; `Item.Cooldowns`: Tinktur 300 s, Super- und
+  Hyper-Potion je 75 s, Super-Ether 300 s, Elixier 300 s, Phönixfeder 360 s, die Werte der NQ; Zuordnung an Item 44165,
+  23167, 38956, 23168, 4559, 4570 bestätigt, xivapi v2, 18.12.2026). HQ kehrt rund 10 % früher zurück: Tinktur und Äther
+  nach 4 min 30 s (Eorzea-Datenbank, 16.12.2026), Hyper-Potion und Ultratrank nach 1 min 7 s (consolegameswiki,
+  Gemeinschaftsquelle, 16.12.2026). Die Arznei, die zuerst geht, sperrt die anderen für ihre eigene Zeit: eine Tinktur
+  Heiltrank und Äther für 300 s (HQ 270 s), ein Heiltrank die Tinktur für 75 s (HQ 67 s). Ab Werk trinkt RSR Heil- und
+  Manatränke nie („Use HP potions", „Use MP potions", ab Werk aus; Schwelle darunter je 50 %) und Tinkturen nur in
+  High-End-Inhalten. Die drei Einstellungstexte nennen die gemeinsame Wiederverwendung. Ein Tank, der in einem Dungeon
+  mit „überall" eine Tinktur trinkt, hat bis zu fünf Minuten keinen Heiltrank.
 - *Wann ein Heiltrank geht, nach Upstream 78b43e656 (A894):* Die Arznei-Einstellungen stehen in einer eigenen Gruppe
   („Auto > Item Usage"). Upstream ergänzt eigene Bedingungen des Tranks. Er geht nur im Kampf, außer „Use HP potions
-  out of combat" ist an; ab Werk aus, wie bisher die feste Regel des Forks: Außerhalb des Kampfs kehren die LP von selbst
-  zurück. „Stop using HP potions when enemies will die within" ist ab Werk 0, also aus. „Only when no healer is present
+  out of combat" ist an; ab Werk aus: Außerhalb des Kampfs kehren die LP von selbst zurück. „Stop using HP potions when enemies will die within" ist ab Werk 0, also aus. „Only when no healer is present
   or alive" ist ab Werk aus: Die Sicherheit der Gruppe geht vor, und ein lebender Heiler heißt nicht, dass er rechtzeitig
-  heilt. Dazu kein Trank im PvP und keiner während des Sonderzaubers des Tyrannen; für Äther gilt „Use MP potions out
+  heilt. Dazu kein Trank im PvP und keiner, solange in AAC Heavyweight M3 (Savage) ein Gegner Charybdistopia wirkt
+  (Aktion 46117, 5 s, xivapi v2, 16.12.2026): Der Zauber setzt die LP der Gruppe auf 1 (BossModReborn e124067, Modul
+  M11S, „Drop to 1hp“, Werkzeugquelle), ein Trank davor wäre verloren; für Äther gilt „Use MP potions out
   of combat". Die Wahl selbst bleibt die des Forks:
   - die meiste Heilung, bei Gleichstand die niedrigere Stufe;
   - der Notfall vor einem Tankbuster;
   - Feder und Tinktur zuerst;
-  - die fünf Regenerationstränke der Sonderinhalte, wo Upstream drei kennt und jeden an seinen Inhalt bindet, den das
-    Spiel selbst prüft.
+  - die Regenerationstränke der Sonderinhalte, von denen Upstream nur einen Teil kennt und jeden an seinen Inhalt
+    bindet, den das Spiel selbst prüft.
 
   Upstream entfernt das Setzen von `ShouldEndSpecial` um den Trank; das gehörte zum Heilbefehl, und der Trank ist keine
-  seiner Aktionen (wie hier seit A530).
+  seiner Aktionen (A530).
 - *Schalter je Gegenstand* (A635): Heil- und Manatränke und die Phönixfeder schaltet die Aktionsliste für alle Jobs
   zugleich, und ab Werk ist keiner aus; ausschalten nimmt den Gegenstand für jeden Job heraus. Wann sie gehen, sagt die
   eine Einstellung („Use HP potions", „Use MP potions", „Use Phoenix Down (Experimental)"). Die Aktionsliste sagt es unter dem Schalter
   („This switch holds for every job"), damit niemand ihn für den Job allein umlegt; die Spurzeile „critical class"
   nennt einen ausgeschalteten Trank „switched off in the action list (for every job)".
-  - *Im Kampf vorher:* Als Beastmaster allein in Sägerschrei fiel er am 06.11.2026 bis 18:12:45 auf 34 % LP; RSR
+  - *Anlass:* Als Beastmaster allein in Sägerschrei fiel er am 06.11.2026 bis 18:12:45 auf 34 % LP; RSR
     meldete „critical class" und für jeden Trank „Schalter aus", bei eingeschaltetem „Use HP potions" (seine Angabe,
     05.11.2026; die Spur prüft die Einstellung vor dem Schalter). Am 04.11.2026 fiel er dort in 75 s von 93 auf 6 % LP,
-    RSR trank nie, seinen Ultratrank drückte er bei 6 % selbst und starb (A530, A531). *Nachher:* Unter seiner Schwelle
+    RSR trank nie, seinen Ultratrank drückte er bei 6 % selbst und starb (A530, A531). *Im Kampf:* Unter seiner Schwelle
     trinkt jeder Job, auch einer, auf dem er nie einen Trank eingeschaltet hat; ebenso Äther und Feder, wo ihre
     Einstellung an ist.
   - *Ursache:* Upstream führte den Schalter je Job (`[JobConfig]`) und ab Werk aus (`ItemConfig.IsEnabled`, Commit
@@ -849,8 +1016,8 @@ merklich schneller zu beenden; sie kostet Geld, und sie für einen gewöhnlichen
     Schwelle, ein neuer Trank geht ohne Handgriff; Schwäche – eine Wahl je Job geht einmal verloren und ist danach
     nicht mehr möglich; Chance – die Regel steht einmal für alle Jobs; Bedrohung – eine Änderung Upstreams an
     `BaseItem.IsEnabled` trifft auf die Abzweigung (eine Eigenschaft, kleiner Konflikt). *Ergebnis:* C.
-  - *Folgen zweiter Ordnung:* Wo ein Trank vorher nie ging, sperrt er jetzt die Tinktur 75 s (gemeinsame
-    Wiederverwendung, oben); in einem High-End-Inhalt kostet ein Trank unter der Schwelle so ein Tinkturfenster – seine
+  - *Folgen zweiter Ordnung:* Wo ein Trank ohne C nie ginge, sperrt er die Tinktur 75 s („Eine Wiederverwendung für
+    alle Arzneien“); in einem High-End-Inhalt kostet ein Trank unter der Schwelle so ein Tinkturfenster – seine
     Regel, Sicherheit zuerst; wer es anders will, hat „Hold HP and MP potions for the tincture". Die Feder geht nur mit
     „Use Phoenix Down (Experimental)" (ab Werk aus) und den Prüfungen der Feder (Wirkzeit, Wiederbelebung durch andere).
   - *Gegenthese 1 (kein Defekt, er wollte sie aus):* Widerlegt – „ich habe tränke aktiviert", und seine Frage, ob die
@@ -858,24 +1025,26 @@ merklich schneller zu beenden; sie kostet Geld, und sie für einen gewöhnlichen
   - *Gegenthese 2 (seine Wahl je Job):* Wer einen Trank nur für einen Job aussparte, verliert das. Bleibt als Preis; der
     Grund zum Aussparen – Preis, Vorrat – hängt am Gegenstand, nicht am Job.
   - *Gegenthese 3 (ausgeliefert, und nichts ändert sich):* Am 06.11.2026 hätte C den Tod nicht verhindert: Er trank um
-    18:12:33 selbst einen Ultratrank (HQ, +696 LP bei 50 %), danach war 75 s keiner frei; gestorben ist er am
+    18:12:33 selbst einen Ultratrank (HQ, +696 LP bei 50 %), danach war rund 67 s keiner frei (HQ-Wiederverwendung); gestorben ist er am
     Schadensstrom ohne heilenden Begleiter (seither hält ihn B2, Konzept 01, A636). Am
     04.11.2026 hätte RSR unter seiner Schwelle getrunken (sie steht nicht im Upload; ab Werk 50 %, seine Spuren zeigen
     Tränke bei höchstens 40 %, A531); der Fehl-LP-Wächter hält dort nicht (bei 2.785 LP heilt der Ultratrank HQ 696,
     bei 40 % fehlen 1.671). Für den gemeldeten Fehler – als Beastmaster nie ein Trank – widerlegt.
-  - *Universell:* Stufe „alle Jobs"; keine Sonderregel je Rolle oder Job. Die Tinkturen folgen derselben Regel (unten).
+  - *Universell:* Stufe „alle Jobs"; keine Sonderregel je Rolle oder Job. Die Tinkturen folgen derselben Regel
+    („Schalter der Tinkturen“).
 - *Schalter der Tinkturen* (A645): Auch jede Tinktur schaltet die Aktionsliste für alle Jobs zugleich, ab Werk ist
   keine aus; ob ein Job Tinkturen trinkt und wo, sagt „Tincture usage" je Job (nie, nur High-End, überall). Unter dem
-  Schalter steht derselbe Hinweis wie bei den Tränken. Gespeicherte Stellungen je Job liest RSR für Tinkturen nicht mehr.
-  - *Im Kampf vorher:* Upstream führte den Schalter je Job und ab Werk aus (3e9b5b164, 31.01.2024; davor eine Liste
-    ausgeschlossener Gegenstände für alle Jobs, ab Werk leer – der Umbau machte aus „nicht ausgeschlossen" stillschweigend
-    „nicht eingeschaltet", während Aktionen ab Werk an blieben). Auf jedem Job, auf dem die Tinktur nicht von Hand
-    eingeschaltet war, kam sie nie, gegen den Text von „Tincture usage" („the tincture goes in each burst window where it
-    is ready and in your inventory") und gegen seine Vorgabe, sie in jeder Burstphase zu trinken, in der sie nutzbar und
-    vorhanden ist (A500). In einem Savage-Kampf von acht bis zehn Minuten fehlten so beide Tinkturen eines Jobs; in der
-    laufenden Unreal-Prüfung, die er spielt (Shinryu, A515), ebenso. *Nachher:* Jeder Kampfjob trinkt sie, wo „Tincture
-    usage" es erlaubt – ab Werk in High-End-Inhalten –, in jeder Burstphase, in der eine seines Hauptwerts im Inventar
-    liegt; alle 21 Kampfrotationen fragen danach (`UseBurstMedicine`).
+  Schalter steht derselbe Hinweis wie bei den Tränken. Gespeicherte Stellungen je Job liest RSR für Tinkturen nicht.
+  - *Anlass:* Upstream führte den Schalter je Job und ab Werk aus (3e9b5b164, 31.01.2024; davor eine Liste
+    ausgeschlossener Gegenstände für alle Jobs, ab Werk leer – der Umbau machte aus „nicht ausgeschlossen"
+    stillschweigend „nicht eingeschaltet", während Aktionen ab Werk an blieben). Auf jedem Job, auf dem die Tinktur
+    nicht von Hand eingeschaltet war, kam sie nie, gegen den Text von „Tincture usage"
+    („the tincture goes in each burst window where it is ready and in your inventory") und gegen seine Vorgabe, sie in
+    jeder Burstphase zu trinken, in der sie nutzbar und vorhanden ist (A500). In einem Savage-Kampf von acht bis zehn
+    Minuten fehlten so beide Tinkturen eines Jobs; in der laufenden Unreal-Prüfung, die er spielt (Shinryu, A515),
+    ebenso. *Im Kampf:* Jeder Kampfjob trinkt sie, wo „Tincture usage" es erlaubt – ab Werk in High-End-Inhalten –,
+    sobald seine Rotation im Burst `UseBurstMedicine` ruft und eine seines Hauptwerts im Inventar liegt; ob jede
+    Rotation in jeder Burstphase ruft, ist unbelegt („Im Kampf trinken“).
   - *Optionen:* A nichts; B ab Werk an, weiter je Job, gespeichertes „aus" einmalig auf „an"; C Ausschluss für alle
     Jobs wie bei den Tränken, ab Werk leer; D kein Schalter, nur „Tincture usage"; E an, wenn auf irgendeinem Job an;
     F Ausschluss je Job, ab Werk leer.
@@ -890,29 +1059,284 @@ merklich schneller zu beenden; sie kostet Geld, und sie für einen gewöhnlichen
     Inventar zuerst, `Medicines` absteigend nach Zeile); Schwäche – eine Wahl je Job geht einmal verloren, je Job bleibt
     „nie"; Chance – eine Regel für Tränke und Tinkturen; Bedrohung – dieselbe Abzweigung an `BaseItem.IsEnabled` wie bei
     den Tränken. *Ergebnis:* C.
-  - *Folgen zweiter Ordnung:* Jede Tinktur sperrt Heiltrank und Äther 300 s (gemeinsame Wiederverwendung, oben); in
-    High-End-Inhalten jetzt auf jedem Job nach der Tinktur des Pulls bis zur fünften Minute. Das ist seine Abwägung (A500,
-    „Tincture usage" nennt die Sperre), die Gegenrichtung ist bewusst nicht gebaut (oben, „Vorrang"). Liegt nur ein alter
+  - *Folgen zweiter Ordnung:* Jede Tinktur sperrt Heiltrank und Äther 300 s („Eine Wiederverwendung für alle Arzneien“);
+    in High-End-Inhalten auf jedem Job fünf Minuten nach jeder Tinktur (HQ viereinhalb), nach einer Tinktur des Pulls
+    also bis zur fünften Minute, nach einer bei 2:00 bis zur siebten. Das ist seine Abwägung (A500, „Tincture usage"
+    nennt die Sperre), die Gegenrichtung ist verworfen („Vorrang: Tränke warten auf die Tinktur“). Liegt nur ein alter
     Grad im Inventar, geht dieser, mit kleinerem Zugewinn und derselben Sperre (die Spielblätter deckeln den Bonus je
     Grad: Grade 6 Tincture of Strength höchstens +189, Grade 2 Gemdraught of Intelligence +392, beide HQ, `ItemFood` 557
-    und 665, xivapi 07.11.2026);
-    wer das nicht will, schließt ihn in der Aktionsliste für alle Jobs aus. „Hold HP and MP potions for the tincture"
-    (ab Werk aus) hält jetzt auf jedem Job, auf dem eine Tinktur käme – wie sein Text sagt. Fremde Rotationen, die
-    `UseBurstMedicine` rufen, trinken ebenso unter „Tincture usage".
+    und 665, xivapi 07.11.2026); wer das nicht will, schließt ihn in der Aktionsliste für alle Jobs aus.
+    „Hold HP and MP potions for the tincture" (ab Werk aus) hält auf jedem Job, auf dem eine Tinktur käme – wie sein
+    Text sagt. Fremde Rotationen, die `UseBurstMedicine` rufen, trinken ebenso unter „Tincture usage".
   - *Gegenthese 1 (kein Defekt, er wollte sie je Job aus):* Seine gespeicherten Stellungen sind nicht messbar (kein
     Upload enthält die Konfiguration), und ein gespeichertes „aus" ist von der Voreinstellung nicht zu unterscheiden, weil
     der Lesezugriff sie selbst anlegte. Der Text von „Tincture usage" bindet und nennt keinen zweiten Schalter; seine
     Vorgabe A500 ebenso. Widerlegt; wer auf einem Job keine Tinktur will, stellt dort „nie" ein.
-  - *Gegenthese 2 (F ist richtig, die Wahl gehört je Job):* Ohne Grund im Kampf (oben) und mit einer zweiten Liste je Job
+  - *Gegenthese 2 (F ist richtig, die Wahl gehört je Job):* Ohne Grund im Kampf („Abwägung im Kampf“) und mit einer zweiten Liste je Job
     neben „Tincture usage" – zwei Stellen für dieselbe Frage. Widerlegt.
   - *Gegenthese 3 (ausgeliefert, und nichts ändert sich):* Wo er die Tinktur schon eingeschaltet hat, ändert sich
     nichts; ebenso ohne Tinktur im Inventar, außerhalb von High-End (ab Werk) und mit „nie". Ändern muss sich etwas genau
     auf den übrigen Jobs in High-End-Inhalten, etwa in der Unreal-Prüfung: Dort ruft die Rotation die Tinktur im Burst,
     und nur der Schalter hielt sie (`BaseItem.CanUse`). Für den Defekt widerlegt.
+- *Die Schwelle nach der Vorhersage, wo kein Heiler lebt* (A641). „Use HP potions below this HP" liest deine LP jetzt – und lebt kein Heiler in der Gruppe
+  (`DataCenter.AnyLivingHealer`), zusätzlich deine LP beim nächsten Webfenster, einen GCD voraus, so wie RSR die kritische
+  Klasse vorhersagt (`GetForecastPlayerHealthRatio`, aus der Gesundheitshistorie). Liegt eine der beiden unter der
+  Schwelle, geht der Trank; der Wächter gegen Überheilung (fehlende LP mindestens so viel, wie der Trank heilt) bleibt.
+  Dieselbe Lesart gilt für den Heilgegenstand des Bretts (Konzept 21, K8) und die Regenerationstränke („Regenerationstränke
+  der Sonderinhalte“).
+  - *Anlass:* Als Beastmaster allein in Sägerschrei gegen einen Wurm stand er am 06.11.2026 bei 34 % LP, RSR sagte für
+    den nächsten GCD 9 % voraus („critical class"). Mit einer Schwelle zwischen 9 und 34 % wäre kein Trank gegangen, bis
+    die LP selbst darunter fielen – einen GCD später (getrunken wurde damals gar nicht, der Schalter war aus,
+    „Schalter je Gegenstand“). Am 04.11.2026 fiel er dort in 75 s von 93 auf 6 %, rund 1,2 % je Sekunde. Um 18:12:45
+    hätte auch diese Regel nicht getrunken: Er hatte 12 s zuvor selbst getrunken, und jede Arznei war gesperrt. *Im
+    Kampf:* Der Trank geht, sobald die LP beim nächsten Webfenster unter der Schwelle lägen – bei 1,2 % je Sekunde und
+    einem GCD Vorlauf (2,5 s) rund 3 % LP früher, bei einem Absturz wie dem des Wurms einen ganzen GCD früher.
+  - *Messgröße der Wahrscheinlichkeit:* der gemessene Verlauf deiner LP (Restzeit aus der Gesundheitshistorie, netto nach
+    allem, was dich heilt). Ohne Heiler kehrt niemand den Verlauf um; mit Heiler bleibt es bei den LP jetzt – dessen nächste
+    große Heilung steht in keinem Verlauf, und ein Trank zu früh sperrt Trank und Tinktur 75 s.
+  - *Warum einen GCD voraus und nicht sofort:* Ein Trank geht im Webfenster; verpasst er dieses, kommt das nächste erst
+    einen GCD später. Die sofortige Vorhersage (wie bei den Fähigkeitsheilungen, A213) läge fast bei den LP jetzt und
+    änderte nichts.
+  - *Text der Schwelle:* Der Trank geht nur, wenn deine LP – jetzt oder beim nächsten Fenster – unter ihr liegen; über
+    ihr trinkt RSR nur gegen einen Tankbuster (Konzept 08, „HP-Trank im Notfall“, A284). Die kritische Klasse allein öffnet keinen Trank: Liegt
+    deine Schwelle unter ihrer Linie, tränke RSR sonst über deiner Schwelle.
+  - *Preis:* Ohne Heiler geht der Trank bis zu einen GCD früher, auch wenn der Verlauf danach abflacht; der Wächter
+    verhindert, dass er überheilt.
+  - *Gegenthese 1 (kein Defekt):* Unter der Schwelle trank RSR schon; ein GCD später reicht. Für gleichmäßigen Verlust
+    hält sie: Ein Trank heilt gleich viel, ob er einen GCD früher oder später geht, und der Tod verschiebt sich nur, wenn
+    der Spieler zwischen beiden Fenstern fiele. Bei rund 3 % je GCD (04.11.2026) oder rund 200 von 2.785 LP je GCD gegen
+    den Wurm (7 %) ist das für keine Schwelle über 7 % der Fall. Widerlegt ist sie für einen einzelnen Treffer, der mehr
+    nimmt als die LP über der Schwelle: Dort geht der Trank vor ihm statt nach ihm, und seine Wiederverwendung beginnt
+    einen GCD früher. Die Regel schadet nicht, weil der Wächter gegen Überheilung bleibt.
+  - *Gegenthese 2 (ausgeliefert, und nichts ändert sich):* Mit „Heal ahead of incoming damage" aus ist die Vorhersage die LP
+    jetzt; ohne gemessenen Fall ebenso. Dann gilt die Schwelle auf die LP jetzt.
+  - *Universell:* Stufe „alle Jobs", die Bedingung ist kein lebender Heiler, kein Job.
+  - *Optionen:* (0) Nullvariante: nur die LP jetzt gegen die Schwelle – der Trank geht einen GCD später, bei einem
+    Absturz nach dem Treffer statt vor ihm. (A) Gebaut: ohne lebenden Heiler zusätzlich die LP beim nächsten Webfenster.
+    (B) Auch mit Heiler vorhersagen: Dessen nächste große Heilung steht in keinem Verlauf, und ein Trank zu früh sperrt
+    Trank und Tinktur 75 s. (C) Die kritische Klasse allein öffnet den Trank: RSR tränke über seiner Schwelle. *Abwägung
+    im Kampf:* (A) stärkt: Ohne Heiler geht der Trank vor einem Treffer, der mehr nimmt als die LP über der Schwelle.
+    Schwäche: bis zu einen GCD früher, auch wenn der Verlauf danach abflacht. Chance: Es ist dieselbe Vorhersage wie für
+    die kritische Klasse. Bedrohung: eine falsche Vorhersage (tragende Annahme zur Gesundheitshistorie). (0) trinkt nach
+    dem Treffer, (B) sperrt die Arznei vor der Heilung des Heilers, (C) bricht den Text der Schwelle. Es überwiegt (A);
+    der Wächter gegen Überheilung begrenzt die Schwäche. *Option falsch:* Ein Trank einen GCD zu früh sperrt die nächste
+    Arznei einen GCD früher; ohne Heiler ist das der Preis gegen einen Tod zwischen zwei Fenstern.
+- *Vorrang: Tränke warten auf die Tinktur* (Einstellung je Job „Hold HP and MP potions for the tincture", ab Werk aus;
+  A502). Schaden gegen Heilung und Mana entscheidet jeder Spieler selbst (sein Hinweis und seine Präzisierung,
+  03.11.2026: „die Entscheidung Sicherheit vor Schaden ist meine. andere Spieler können anders entscheiden").
+  - *Aus (seine Regel):* Es geht die Arznei, deren Auslöser zuerst greift – im Burst die Tinktur, unter der Schwelle der
+    Trank, auch wenn die Tinktur dann ihren Burst verpasst.
+  - *An:* Heil- und Manatränke warten, solange die Tinktur käme. Das heißt: Die Rotation hat in diesem Kampf schon eine
+    verlangt (`UseBurstMedicine` im Kampf gerufen), „Tincture usage" erlaubt sie hier (`CustomRotation.TinctureAllowedHere`),
+    und eine Tinktur vom Typ des Jobs ist eingeschaltet und im Inventar. Ein Trank gegen einen Tankbuster auf den Spieler
+    geht trotzdem: Ein Tod kostet mehr Schaden, als die Tinktur bringt, also spricht auch die Schadensabwägung für ihn.
+    *Offen, mit Preis* (TODO, „Tränke warten auf die Tinktur: Halten, wo der Trank sie nicht kostet, und vor dem
+    absehbaren Tod“): Derselbe Grund trifft jeden absehbaren Tod. Fällt der Spieler ohne lebenden Heiler nach der
+    Vorhersage vor dem nächsten Webfenster („Die Schwelle nach der Vorhersage, wo kein Heiler lebt“), hält die Option den
+    Trank trotzdem, er stirbt, und die Tinktur bringt nichts mehr. Konstruktion: nicht halten, wenn die vorhergesagten LP
+    ohne den Trank vor dem nächsten Webfenster null erreichen.
+  - *Warum ohne Burstvorhersage:* Trank und Tinktur sind nur gemeinsam frei, wenn die letzte Tinktur 300 s zurückliegt.
+    Im Zwei-Minuten-Zyklus kommt der nächste Burst dann spätestens 60 s später (Tinktur bei 0, frei ab 5:00, Burst 6:00).
+    Ein Heiltrank sperrt 75 s, ein Äther 300 s; jeder Trank in diesem Fenster schiebt die Tinktur also aus ihrem Burst.
+    Halten, solange die Tinktur bereit ist, ist deshalb genau die Lage, in der ein Trank sie kostet. Über das Ziel hinaus
+    hält die Regel, wo eine Pause den Burst über 75 s hinausschiebt. *Offen, im selben TODO:* Die Rechnung setzt die
+    Tinktur im Opener und NQ voraus. (1) Wartet die bereite Tinktur auf den Burst bei 2:00 („Opener oder später“, „In der
+    Lernphase“), hat die Rotation sie im Opener schon verlangt, und die Option hält Heil- und Manatränke vom ersten Ruf bis
+    zu 120 s; ein Heiltrank in den ersten 45 s kostet die Tinktur bei 2:00 nicht. Das trifft gerade den ungeschafften
+    Savage, in dem der Trank am ehesten gebraucht wird. (2) Vor der ersten Tinktur sind beide ebenfalls gemeinsam frei.
+    (3) Mit HQ kehrt die Tinktur nach 270 s zurück, ein Heiltrank nach 67 s: frei ab 4:30, Burst 6:00, also 90 s; ein
+    Trank zwischen 4:30 und 4:53 kostet sie nicht. Konstruktion: halten, solange die Wiederverwendung des Tranks (aus dem
+    Gegenstand samt Qualität) über den erwarteten Beginn des Bursts reicht, in dem die Tinktur kommt (`BurstClock`);
+    ohne Takt gilt der Trank als frei.
+  - *Nicht gehalten:* Phönixfeder (Wiederbelebung, Konzept 11) und die Regenerationstränke aus Eureka und den Tiefen
+    Gewölben („Regenerationstränke der Sonderinhalte“, eigene Abklinggruppe 60, Spielblätter 03.11. und 06.11.2026; sie sperren die Tinktur nicht).
+  - *Verworfen: die Gegenrichtung* – die Tinktur zurückhalten, weil ein Trank nötig werden könnte: Sie nähme eine Gefahr
+    ohne Messung an. Wer keine Tinktur will, stellt „Tincture usage" auf „nie".
+- *Regenerationstränke der Sonderinhalte* (A613): Sustaining Potion (Palast der Toten), Empyrean Potion (Himmelssäule),
+  Orthos Potion (Eureka Orthos), Pilgrim's Potion (Pilgers Pfad) und Eurekan Potion (Eureka) – genau die Gegenstände mit
+  der Aktion 8667 in Abklinggruppe 60 (Spielblätter, xivapi 06.11.2026). Sie legen Rehabilitation (Regeneration, 30 s,
+  beim Eurekan Potion 40 s) und sind nur in ihrem Inhalt nutzbar. Außerhalb lehnt das Spiel sie mit einem Ortsgrund ab,
+  und den liest RSR („Was das Spiel hier ablehnt", A683).
+  - *Was gilt:* Ein solcher Trank ist eine eigene Entscheidung neben dem gewöhnlichen, keine Wahl zwischen beiden – er
+    teilt dessen Wiederverwendung nicht. Er geht unter derselben Schwelle („Use HP potions below this HP"), solange keine
+    Rehabilitation auf dir liegt (erkannt am englischen Statusnamen, gleich welche Zeile des Blatts – elf, xivapi 06.11.2026); unter derselben
+    Schwelle geht ein gewöhnlicher zuerst, der Regenerationstrank im nächsten Fenster. Gegen einen Tankbuster zählt er
+    nicht: Eine Regeneration fängt keinen Treffer ab.
+  - *Im Kampf:* Allein in der Himmelssäule bei 45 % LP trinkt RSR den Empyrean Potion. In Pilgers Pfad bei 45 % mit
+    einem Ultratrank im Inventar trinkt es erst den Ultratrank; liegen die LP im nächsten Fenster weiter unter der
+    Schwelle, dann den Pilgrim's Potion. Meist liegen sie darüber: Der Ultratrank heilt 20 % (HQ 25 %, höchstens 31.600
+    und 39.500 LP, Item 47701, xivapi v2, 16.12.2026), aus 45 % also auf 65 bis 70 %.
+  - *Begründung:* Der Vergleich nach geheilter Menge (`HpPotionItem.MaxHp`) liest Prozent und Obergrenze aus den
+    ItemAction-Daten; bei diesen Tränken stehen dort andere Werte (Pilgrim's Potion 11854, 0), die Menge ergäbe 0, und
+    jeder gewöhnliche Trank gewönne. Eine eigene Entscheidung braucht weder diesen Vergleich noch eine Liste der Gebiete:
+    Wo der Trank nicht geht, lehnt das Spiel ihn ab.
+  - *Verworfen:* (a) Die Menge aus dem Regenerationsstatus schätzen und weiter vergleichen: Eine Regeneration gegen einen
+    Sofortheiltrank zu wiegen ist keine Wahl, wenn beide zugleich gehen. (b) Eine eigene, höhere Schwelle wie BossMod
+    (60 %, Tanks 40 %): eine Zahl ohne Herleitung; die Schwelle stellt der Spieler.
+  - *Gegenthese 1 – Die Regeneration kommt zu spät:* Sie verteilt die Heilung über 30 s. Gegen einen Absturz hilft der
+    gewöhnliche Trank, der zuerst geht; die Regeneration trägt die Zeit danach.
+  - *Gegenthese 2 (ausgeliefert, und nichts ändert sich):* „Use HP potions" ist ab Werk aus; ab Werk ändert sich deshalb
+    nichts. Bei ihm ist es an (seine Angabe, 05.11.2026), und der Schalter des Tranks gilt für alle Jobs und ist ab Werk
+    an (A635): Mit eingeschaltetem „Use HP potions“ trinkt jeder Job den Regenerationstrank. Für den Defekt widerlegt.
+
+### Anforderungen und tragende Annahmen (Arzneien)
+
+| Vorgabe | Kriterium | Konzeptstelle | Beleg | Messweg |
+|---|---|---|---|---|
+| Tinktur nur in schwierigen Kämpfen, dort in jeder Burstphase (03.11.2026) | Ab Werk keine Tinktur außerhalb eines Inhalts mit `HighEndDuty`; dort eine in jedem Burst, in dem sie bereit und vorhanden ist | „Tinktur nur in schwierigen Kämpfen, dort in jeder Burstphase, in der sie nutzbar und vorhanden ist“ | A500, A501, A645 | `DefenseTrace.log` „tincture held“; ACT: Tinktur des Spielers je Burst |
+| Trinkzeitpunkt nach Schaden, Generalisierung vor Spezialisierung (14.11.2026) | Bei gleicher Zahl der Tränke trinkt ein Job mit stärkerem 2-Minuten-Burst dort, sonst im Opener | „Opener oder später, alle Jobs“ | A780, A781; FFLogs, 14.11.2026 | Mitschnitt eines High-End-Kampfs: Zeile 21 der Tinktur je Job im Opener oder im 2-Minuten-Burst gegen das Ergebnis unter „Opener oder später, alle Jobs“ |
+| Sicherheit der Gruppe vor Schaden (CLAUDE.md, „Spielweise“) | Unter der Schwelle trinkt jeder Job; ohne lebenden Heiler schon, wenn die LP beim nächsten Webfenster darunter lägen | „Schalter je Gegenstand“; „Die Schwelle nach der Vorhersage, wo kein Heiler lebt“ | A635, A641 | `DefenseTrace.log` „critical class“ |
+| Die Abwägung Sicherheit gegen Schaden ist seine, andere entscheiden anders (03.11.2026) | „Hold HP and MP potions for the tincture“ ist ab Werk aus und hält eingeschaltet nur, solange die Tinktur käme | „Vorrang: Tränke warten auf die Tinktur“ | A502 | Mitschnitt mit der Option an: Zeile 21 eines Heil- oder Manatranks nur nach der Tinktur des Zyklus oder vor einem Tankbuster auf den Spieler (Zeile 20 des Wirkers) |
+| keine eigene; Upstream f1ef35ea1, verallgemeinert | Außerhalb des Kampfes ohne Countdown keine Tinktur | „Burst-Arznei nur im Kampf oder im Countdown“ | A433 | ACT: keine Zeile 21 einer Tinktur des Spielers außerhalb des Kampfes (Zeile 260), solange kein Countdown läuft (Zeile 268, nicht durch Zeile 269 abgebrochen) |
+
+**Tragende Annahmen**
+- Jede Rotation ruft `UseBurstMedicine` in jedem eigenen Burst. Prüft: Tinktur je Burst im Mitschnitt eines langen
+  High-End-Kampfs; unbelegt (TODO, „Tinktur: Ruf der Rotationen in jeder Burstphase unbelegt“).
+- Der letzte Zug im Gebiet ist so lang wie der nächste. Prüft: Kampflängen aufeinanderfolgender Züge (TODO,
+  „Tinktur: erwartete Kampflänge nach einem Wipe und bei streuenden Siegen“).
+- Die Gesundheitshistorie sagt die eigenen LP einen GCD voraus. Prüft: Vorhersage gegen LP im Mitschnitt; nicht
+  ausgewertet.
+
+## Der Burst des Jobs als Uhr
+
+Der Burst eines Jobs ist der Takt, dem Tinktur und Verstärker folgen. Dieser Abschnitt trägt die Uhr für alle Jobs und
+die Verstärker, die ihr folgen, und den Zeitpunkt der Phantom-Angriffe; die Tinktur liest sie unter
+„Arzneien: Tinktur, Heiltrank, Äther“.
+
+**Die Uhr** (`BurstClock`, alle Jobs; A885): Die Rotationen der Jobs rufen im eigenen Burst nach der Tinktur
+(`UseBurstMedicine`; ob in jedem Burst, ist unbelegt, „Im Kampf trinken“). Diese Rufe sind das jobunabhängige Signal,
+das die Tinktur schon liest (A780). Ein Burst beginnt für einen Verstärker der Dauer d, wenn ein Ruf nach einer Lücke
+länger als d kommt: Was d lang wirkt, deckt die Rufe davor nicht mehr. Der Takt ist der Median der Abstände zwischen
+zwei Burstbeginnen im selben Kampf, je Job über die Sitzung. Die Tinktur liest dieselbe Uhr mit ihrer eigenen Dauer,
+statt die Rufe ein zweites Mal zu zählen.
+
+**Ein Verstärker, der ihm folgt: Phantom Aim** (A885; Anlass Daedalus dd3690d, v0.1.125, 17.11.2026,
+„Phantom Aim waits for your burst“ – Werkzeugquelle, am Spiel geprüft):
+- *Mechanik* (Action 41599, deutsch „Phantom-Zielen“, xivapi v2, 18.11. und 18.12.2026): Phantom Aim des Phantom-Jägers
+  (Phantom Ranger, `MKDSupportJob` 4) hebt die kritische Trefferrate und die Direkttrefferrate um 50 % und lässt jeden
+  Angriff treffen, 30 s, Wiederverwendung 120 s; Heilungen nicht. Nach der Schadensformel der Community etwa ein Drittel
+  bis zwei Fünftel mehr Schaden für 30 s *[Schätzung, aus 25 % Grund-Krit, 1,6-fachem Krit und 30 %
+  Grund-Direkttreffer]*. Der Gewinn ist ein Anteil des Schadens im Fenster; er ist im Burst des Jobs am größten. Ohne
+  die Regel drückt RSR ihn, sobald er bereit ist (`PhantomDefault`, im Kampf).
+- *Wann es auseinanderläuft:* Burst und Aim haben in der Regel denselben Takt (120 s) und beginnen beide am Pull. Ist
+  Aim aus dem vorigen Kampf noch im Recast – in Kreszentia folgen FATEs und Gefechte dicht aufeinander –, wird er mitten
+  im Kampf bereit, der Burst zum Pull oder später. Dann liegen alle weiteren Aims ebenso weit neben dem Burst, bis der
+  Kampf endet; ein Halten richtet sie einmal aus, und jeder folgende liegt wieder darauf.
+- *Regel* (Option „Hold Phantom Aim for your burst while that costs no use in the fight", ab Werk an): Bereit, nicht im
+  Burst (kein Ruf seit einem GCD), mit gemessenem Takt und einem Burstbeginn in diesem Kampf wartet Aim auf den
+  erwarteten nächsten Burst w s später, wenn das im Kampf keinen Einsatz kostet: Die Zählung ist die allgemeine (`HoldCostsUse`, „Eine Abklingzeit wartet auf einen Buff
+nur, wo das keinen Einsatz kostet“): Bei R s bis zum Fall des Gegners und Wiederverwendung r bringt Drücken jetzt
+⌊R/r⌋ + 1 Einsätze, Warten ⌊(R − w)/r⌋ + 1. Sind beide gleich, liegt jeder Einsatz im Burst, und es fallen nicht
+weniger. Kostet es einen, geht Aim jetzt. Mit weiteren Gegnern in Reichweite oder ohne Messung wartet Aim, weil der
+Kampf nach dem einen Gegner weitergeht oder sein Ende unbekannt ist. Im Kampf: In einem FATE mit mehreren Gegnern
+wartet Aim auf den Burst, auch wenn der angegriffene gleich fällt; am letzten Gegner zählt die Prüfung, und kostet
+das Warten dort einen Einsatz, geht Aim. *Offen, mit Preis* (TODO,
+  „Phantom: Wirkdauer beim Halten, Raten über 100 %, gemeinsames Urteil der Angriffe“): Die Zählung kennt die Wirkdauer
+  d = 30 s nicht. Dem letzten gehaltenen Einsatz bleiben R − w − ⌊(R − w)/r⌋ · r Sekunden, zwischen 0 und r. Bei 300 s
+  Restzeit und w = 60 s fällt der dritte gehaltene Aim auf den Fall des Ziels und wirkt nicht; ohne Halten wirken drei
+  volle (0, 120, 240 s). Das Halten tauscht dann drei volle Fenster neben dem Burst gegen zwei im Burst und lohnt nur,
+  wenn ein Burstfenster mehr als das 1,5-Fache eines gewöhnlichen bringt; das ist nicht belegt. Konstruktion: nur
+  Einsätze zählen, die ihre Wirkdauer vor dem Fall ausschöpfen – Drücken jetzt ⌊(R − d)/r⌋ + 1, Warten ⌊(R − w − d)/r⌋ +
+  1 (für R − w ≥ d, sonst 0); ohne Dauer d = 0.
+- *Grenze: Raten über 100 %* (Synergieprüfung A888; Wirktexte 16011, 3557, 7436, 118, xivapi v2, 18.11.2026). Im Burst
+  der Gruppe heben Devilment (+20 % Krit und Direkttreffer, auch für den Tanzpartner), Battle Litany (+10 % Krit), Chain
+  Stratagem (+10 % Krit am Ziel) und Battle Voice (+20 % Direkttreffer) die Raten. Mit Aims +50 % kommen sie über 100 %,
+  wenn du Tänzer oder Tanzpartner bist und ein Barde oder Dragoon und Gelehrter mitspielt: bei 25 % Grund-Krit 25 + 20 +
+  10 + 10 + 50 = 115 %, bei 30 % Grund-Direkttreffer 30 + 20 + 20 + 50 = 120 %. Ob ein Überschuss bei gewöhnlichen
+  Treffern noch wirkt, nennt kein Wirktext (unbelegt); garantierte Treffer wie Inner Release setzen ihn in Schaden um
+  (Action 7389). Gekappt bei 100 % hebt Aim den Schaden in dieser Lage um rund 22 % (1,6 × 1,25 gegen 1,39 × 1,175),
+  außerhalb des Bursts um rund 41 % (1,45 × 1,2 gegen 1,15 × 1,075) und in einem Burst ohne Kappung um rund 35 %
+  *[Schätzung, Schadensformel der Community, mit 25 % Grund-Krit, 30 % Grund-Direkttreffer und 1,6-fachem Krit]*.
+  Verloren geht also rund ein Drittel des Zuschlags gegen einen Burst ohne Kappung und fast die Hälfte gegen ein Fenster
+  außerhalb des Bursts. Die Schadensbuffs desselben Fensters (Divination 6 %, Radiant Finale bis 6 %, Embolden,
+  Brotherhood, Searing Light je 5 %; Action 16552, 25785, 7520, 7396, 25801) heben jeden Treffer. Das Warten lohnt in
+  dieser Lage nur, wenn das Burstfenster mehr als das 1,8-Fache eines gewöhnlichen bringt (0,22 × B > 0,41 × N). RSR
+  wartet auch in dieser Lage nach derselben Zählung; ob das lohnt, ist nicht belegt (TODO,
+  „Phantom: Wirkdauer beim Halten, Raten über 100 %, gemeinsames Urteil der Angriffe“). Kommt der Burst nicht binnen
+  eines GCD nach seiner Zeit, endet das Warten.
+- *Im Kampf:* Gefecht mit 330 s Restzeit, Aim bereit 60 s vor dem nächsten Burst. Ohne Halten: Aim bei 0, 120, 240 s,
+  jeweils 60 s neben dem Burst. Mit Halten: bei 60, 180, 300 s, jeder im Burst, ebenfalls drei volle Fenster (das letzte
+  endet mit dem Fall bei 330 s). Rudel, das in 20 s fällt: Ein Warten von 60 s kostet den Einsatz, Aim geht sofort.
+- *Verworfen:* Daedalus' Liste von sechs Jobs mit je einer Burstaktion (Ikishoten, Inner Release, Kunai's Bane, Raging
+  Strikes, Starry Muse, Searing Light) und ein Warten von höchstens 30 s. Die Liste gilt nur für sechs Jobs und muss je
+  Patch gepflegt werden; die 30 s kappen gerade die Fälle, in denen ein längeres Warten keinen Einsatz kostet.
+  Garantierte Treffer verlieren durch Aim nichts: Inner Release etwa
+  „increases damage dealt when under an effect that raises critical hit rate or direct hit rate" (Action 7389).
+  Ebenfalls verworfen: Aim unter Upstreams „Save Phantom Attacks for class specific damage bonus?" (`IsBursting`) zu
+  stellen. Der Text nennt Angriffe, und `IsBursting` hält bei den meisten Jobs nie
+  („Die Uhr für die Phantom-Angriffe der Jobs ohne eigenes Burstfenster“).
+- *SWOT:* Stärke: jeder Aim im Burst des eigenen Jobs, ohne Einsatz zu verlieren. Schwäche: Die Kampfzeit ist eine
+  Vorhersage; fällt das Ziel früher, geht ein gehaltener Aim höchstens w s zu spät oder gar nicht. Chance: In langen
+  Gefechten und im Gabelturm, wo Gruppen-Buffs im Burst liegen, wächst der Zuschlag. Bedrohung: Eine Rotation, die nie
+  nach der Tinktur ruft (fremde Rotationen), lässt die Uhr leer; dann geht Aim, sobald er bereit ist.
+- *Falsifikation:* (1) Kein Defekt, weil beide am Pull beginnen? Nur, solange Aim nie aus dem vorigen Kampf nachläuft;
+  in Kreszentia tut er das zwischen dicht folgenden Kämpfen. (2) Option falsch, weil der Burst-Zuschlag unbekannt ist?
+  Die Regel verlangt keinen: Sie wartet nur, wo die Zahl der Einsätze gleich bleibt; die Grenze der Raten über 100 %
+  („Grenze: Raten über 100 %“) kostet höchstens einen Teil des Krit- und Direkttrefferzuschlags, nicht den Einsatz. (3)
+  Ausgeliefert, und nichts ändert sich? Ohne Takt (erste Sitzung ohne zwei Bursts in einem Kampf) und am letzten Gegner, der
+vor dem Burst fällt – dort ist das richtig. Fällt der letzte Gegner, bevor seine Zeit bis zum Fall gemessen ist,
+während Aim wartet, endet das Halten mit dem Kampf: Das Fenster dieses Kampfes fehlt, Aim ist zum nächsten Pull
+bereit; ein Einsatz geht nicht verloren, nur der Schaden des Fensters. Die Spur schreibt je Halten
+„phantom aim: held for the burst …" mit der Restzeit des Kampfes oder „fight end not measured" und, wenn der Kampf
+vor dem Burst endet, „phantom aim: hold ended with the fight …"; die Vorhersagen dazu stehen in
+`predictions/2026-11-18.json`.
+
+**Die Uhr für die Phantom-Angriffe der Jobs ohne eigenes Burstfenster** (A890, Fund der Synergieprüfung A888). Upstreams
+Option „Save Phantom Attacks for class specific damage bonus?" (ab Werk an) hält die schadenden Phantom-Fähigkeiten und
+-GCDs, solange die Rotation des Jobs nicht im Burst ist (`IsBursting`). Bei jedem Job ohne eigene Fassung gibt
+`IsBursting` immer wahr (die Grundfassung in `CustomRotation`; gezählt am 16.12.2026: 11 von 21), bei Krieger,
+Dunkelritter, Samurai und Tänzer fast immer – dort hielt die Option nie, obwohl ihr Text es verspricht. *Regel:* Bei
+einem Job ohne eigenes `IsBursting` warten die bereiten Phantom-Angriffe auf den Burst, den die Uhr erwartet (Lücke so
+lang wie eine Tinktur wirkt, wie für die Tinktur), wenn keiner von ihnen dabei einen Einsatz verliert – dieselbe
+Rechnung wie für Phantom Aim, je Angriff mit seiner eigenen Wiederverwendung. Ein GCD-Angriff verliert bei jedem Warten
+über einen GCD einen Einsatz und wartet deshalb nie. Jobs mit eigenem `IsBursting` behalten Upstreams Verhalten. *Im
+Kampf:* Beschwörer im Gefecht von 4 min, Searing Light in 40 s: Ein bereiter Phantom-Angriff mit 120 s Wiederverwendung
+wartet und trifft unter Searing Light (+5 %, Action 25801) und den Buffs der Gruppe; ist zugleich einer mit 30 s bereit,
+gehen beide sofort, weil dieser sonst einen Einsatz verlöre. *Offen, mit Preis* (TODO,
+„Phantom: Wirkdauer beim Halten, Raten über 100 %, gemeinsames Urteil der Angriffe“): Die Regel urteilt gemeinsam; einen
+Grund dafür gibt es nicht, die Rechnung je Angriff trüge es nicht. Der Angriff mit 120 s verlöre durch das Warten nichts
+und fällt trotzdem neben den Burst. Ein Angriff mit kurzer Wiederverwendung ist fast immer bereit; dann hält die Regel
+bei diesem Job nie. Konstruktion: Jeder bereite Angriff entscheidet für sich, er wartet, wenn er selbst keinen Einsatz
+verliert. Gehalten werden die Fähigkeiten aus Upstreams Abschnitt „Burst abilities" (Drain Touch, die Rollen, Fuma
+Shuriken, Lance, Mesmerize, Occult Counter, Occult Libra, Phantom Kick, Pilfer Weapon); die GCDs und die Orakelkarten
+behalten Upstreams Regel. *Gegenthese:* Upstream hat die Jobs ohne Fenster bewusst ausgelassen. Nicht belegt: Die
+Grundfassung gibt einfach wahr zurück, und der Text der Option nennt keine Ausnahme. *Ausgeliefert, und nichts ändert
+sich?* Ohne gemessenen Takt, ohne Zeit bis zum Fall oder wenn ein bereiter Angriff verlöre; die Spur schreibt
+„phantom attacks: held for the burst …".
+
+*Optionen:* (0) Nullvariante, Upstream: Bei Jobs ohne eigenes `IsBursting` hält die Option nie, gegen ihren Text. (A)
+Gebaut: Die bereiten Angriffe warten gemeinsam auf den Burst der Uhr, wenn keiner einen Einsatz verliert. (B) Jeder
+Angriff urteilt für sich (die Konstruktion unter *Offen, mit Preis*). (C) Die Option bei diesen Jobs ausnehmen: Der Text
+nennt keine Ausnahme und bindet. *Abwägung im Kampf:* (A) stärkt: Ein Angriff mit 120 s trifft unter dem Burst und den
+Buffs der Gruppe. Schwäche: Das gemeinsame Urteil hält nie, wo ein Angriff mit kurzer Wiederverwendung fast immer bereit
+ist. Chance: Die Uhr ist dieselbe wie für die Tinktur. Bedrohung: ohne gemessenen Takt keine Uhr, dann hält nichts. (0)
+und (C) brechen den Text der Option, (B) hat die Stärke von (A) ohne ihre Schwäche. Es überwiegt (B); bis sie gebaut
+ist, gilt (A). *Option falsch:* das gemeinsame Urteil, benannt.
+
+**Sternenregen vor einer laufenden Phantom-Genesung** (A885). *Mechanik* (Action 41640 und 41643, xivapi v2,
+18.11.2026): Sternenregen (Starfall) des Phantom-Sehers (Phantom Oracle) trifft den Wirkenden selbst mit bis zu 90 %
+seiner maximalen LP und die Gegner mit 1.000 Potenz; RSR setzt ihn nur über 90 % LP, unter Unverwundbarkeit oder nicht
+vor einer Fläche. Phantom-Genesung (Phantom Rejuvenation) heilt ihn und die Gruppe in 30 Yalm mit 90.000 Potenz, wenn
+sie nach 20 s abläuft; RSR setzt sie vor einer angekündigten Fläche (Abwehr der Gruppe). Die Prophezeiung hält 30 s,
+ihre Karten wechseln darin (Prophezeien, Action 41636; deutsche Namen xivapi v2, `language=de`, 17.12.2026). *Regel:*
+Läuft eine Genesung auf ihm, die später als in einem GCD abläuft, und hält die Sternenregen-Karte länger als sie, wartet
+Sternenregen bis zum letzten GCD vor ihrer Heilung. Ohne Unverwundbarkeit steht er nach Sternenregen bei höchstens einem
+Zehntel seiner LP, ab 90 % gewirkt bei bis zu 1 %; die Heilung kommt dann binnen eines GCD statt irgendwann. Unter
+Unverwundbarkeit, ohne Genesung oder wenn die Karte vorher endet, gilt das Verhalten ohne die Regel. *Verworfen:*
+Daedalus drückt die Genesung etwa 12 s vor Predict, damit ihre Heilung einige Sekunden in die Prophezeiung fällt. An
+welcher Stelle der 30 s Sternenregen kommt, sagt kein Wirktext; die Heilung träfe ihn nur, wenn er früh kommt, und RSR
+nähme der Genesung dafür ihren Platz vor der Fläche. *Gegenthese:* Das Warten kostet Sternenregen, wenn die Karte doch
+früher endet. Ausgeschlossen: Gewartet wird nur, solange die Karte die Heilung überdauert. *Ausgeliefert, und nichts
+ändert sich?* Wenn nie eine Genesung läuft, sobald die Sternenregen-Karte kommt – dann ändert sich nichts; die Spur
+schreibt „starfall: waits for phantom rejuvenation …“. *Herkunft:* Anlass Daedalus 3189316, v0.1.124,
+„Rejuvenation is timed for Starfall“ (Werkzeugquelle).
+
+## Einstellungen je Job und je Rotation
+
 - *Jeder Job seine eigene Liste* (A646): Was RSR je Job speichert – die Schalter und Werte der Aktionsliste, die der
   Gegenstände, die Einstellungen der gewählten Rotation –, legt es für einen Job ohne Eintrag als eigene Kopie der
   Voreinstellung an. Eine Änderung auf einem Job gilt nur dort.
-  - *Im Kampf vorher:* Der erzeugte Lesezugriff (`JobConfigGenerator`, `JobChoiceConfigGenerator`; Upstream 40c987beb,
+  - *Anlass:* Der erzeugte Lesezugriff (`JobConfigGenerator`, `JobChoiceConfigGenerator`; Upstream 40c987beb,
     05.02.2024) legte für einen Job ohne Eintrag nicht eine Kopie, sondern die Voreinstellung selbst ab. Bei Zahlen und
     Schaltern ist das eine Kopie, bei Listen dasselbe Objekt: Jeder Job, der in einer Sitzung zum ersten Mal gelesen
     wurde, teilte eine Liste mit jedem anderen solchen Job, und die Voreinstellung selbst trug danach die Änderungen.
@@ -926,42 +1350,50 @@ merklich schneller zu beenden; sie kostet Geld, und sie für einen gewöhnlichen
     das beim Weisen Panhaima und beim Astrologen Macrocosmos auf Serien beschränkt – ein Schlüssel für zwei verschiedene
     Aktionen: Wer es beim Weisen einschaltet, beschränkt in derselben Sitzung auch Macrocosmos eines neuen Astrologen. Dazu
     kommt jede Rollenaktion der Aktionsliste (Swiftcast, Arm's Length, Head Graze …) über alle Jobs ihrer Rolle, die in
-    derselben Sitzung neu sind. Von 325 Namen der Rotationseinstellungen tragen zehn mehrere Rotationen (Erhebung
-    07.11.2026).
+    derselben Sitzung neu sind.
     Gespeichert wurde die geteilte Liste für jeden dieser Jobs als eigene Abschrift; nach einem Neustart sind sie getrennt,
-    tragen aber die Werte des anderen Jobs. *Nachher:* Ein neu gespielter Job und eine neu gewählte Rotation beginnen mit
+    tragen aber die Werte des anderen Jobs. *Im Kampf:* Ein neu gespielter Job und eine neu gewählte Rotation beginnen mit
     der Voreinstellung ihrer Rotation; was er auf einem Job ändert, bleibt dort.
   - *Optionen:* A nichts; B je Job eine Kopie der Voreinstellung (für Referenztypen, außer Zeichenketten); C je Job ein
     neues leeres Objekt (`new()`); D die Felder als Fabrik statt als Instanz.
-  - *Abwägung:* A lässt den Fehler in jeder ersten Sitzung eines Jobs oder einer Rotation stehen – bei jedem neuen Nutzer,
-    nach jedem Zurücksetzen der Konfiguration, bei jeder neu gewählten Rotation (etwa `BLM_RP` neben `BLM_Default` bis
-    Upstream c79f584a5, die drei Namen teilten). C trifft heute dasselbe, weil alle drei Voreinstellungen leer sind, bricht aber still, sobald eine
-    Voreinstellung Inhalt bekommt. D ändert die Form der Felder in `Configs` und jeden künftigen Merge Upstreams daran. B:
-    Stärke – eine Kopie, was immer die Voreinstellung enthält; die Voreinstellung wird nie mehr verändert; die
-    gespeicherte Form (`Dictionary<Job, …>`) bleibt, keine Umstellung gespeicherter Dateien. Schwäche – eine Abschrift
-    über den Serialisierer beim ersten Lesen je Job (einmal je Job und Sitzung). Bedrohung – eine Änderung Upstreams an den
-    beiden Generatoren trifft auf die Abzweigung (je eine Zeile). *Ergebnis:* B.
+  - *Abwägung:* A lässt den Fehler in jeder ersten Sitzung eines Jobs oder einer Rotation stehen – bei jedem neuen
+    Nutzer, nach jedem Zurücksetzen der Konfiguration, bei jeder neu gewählten Rotation (etwa einer zweiten Rotation
+    desselben Jobs mit gleichnamigen Einstellungen). D ändert die Form der Felder in `Configs` und jeden künftigen Merge
+    Upstreams daran. B und C trennen die Jobs heute gleich, weil alle drei Voreinstellungen leer sind (`new()` in
+    `Configs`). B hielte auch eine Voreinstellung mit Inhalt, kostet aber je Generator eine Fork-Zeile gegen Upstream. C
+    baut Upstream selbst (c79f584a5, 26.11.2026): Der Generator legt für einen Typ mit öffentlichem oder internem
+    Konstruktor ohne Parameter je Job `new T()` an (`CanInstantiateWithParameterlessCtor`), sonst die Voreinstellung
+    selbst – bei Zahlen, Schaltern und Zeichenketten eine Kopie. *Ergebnis:* C, wie Upstream es baut; der Fork hatte B
+    gebaut (d41208d33, A646), der Merge von c79f584a5 ersetzte es, und die Hilfsfunktion von B blieb ohne Aufrufer und
+    ist entfernt. Gleich gut im Kampf, ohne Merge-Logistik. *Preis:* Bekäme eine der drei Voreinstellungen Inhalt,
+    begänne jeder Job ohne ihn, und ein Referenztyp ohne solchen Konstruktor teilte die Voreinstellung wieder; beides
+    zeigt erst eine Änderung an `Configs`.
   - *Was bleibt:* Abschriften aus früheren Sitzungen sind von einer eigenen Wahl nicht zu unterscheiden; RSR lässt sie
     stehen.
   - *Gegenthese 1 (kein Defekt, ein neuer Job soll die Werte des letzten übernehmen):* Die Felder heißen „je Job"
     (`[JobConfig]`, `[JobChoiceConfig]`), und die Voreinstellungen einer Rotation unterscheiden sich gewollt (der
     Astrologe heilt ab Werk mit GCDs, der Weise nicht); übernähme ein Job die Werte eines anderen, gälte keine davon.
     Zudem übernimmt er sie nur in der ersten Sitzung, danach nicht mehr. Widerlegt.
-  - *Gegenthese 2 (C reicht):* Heute gleich, B kostet nichts im Kampf und hält, wenn eine Voreinstellung Inhalt bekommt.
-    Widerlegt.
+  - *Gegenthese 2 (B wäre sicherer):* B hält auch eine Voreinstellung mit Inhalt. Keine der drei hat Inhalt, und eine
+    bekäme ihn nur mit einer Änderung an `Configs`, die den Generator ohnehin berührt; bis dahin bringt B im Kampf
+    nichts und kostet je Generator eine Merge-Zeile. Widerlegt für heute, mit dem genannten Preis.
   - *Gegenthese 3 (ausgeliefert, und nichts ändert sich):* Für jeden Job, den er schon gespielt hat, ändert sich nichts;
     seine Abschriften bleiben. Ändern muss sich etwas bei jedem Job und jeder Rotation ohne Eintrag: Dort liest die
-    Rotation jetzt ihre eigene Voreinstellung. Für den Defekt widerlegt; für seine heutigen Jobs ist die Wirkung keine,
+    Rotation ihre eigene Voreinstellung. Für den Defekt widerlegt; für seine heutigen Jobs ist die Wirkung keine,
     das ist der Preis.
-- *Jede Rotation ihre eigenen Werte* (A1057). Die Einstellungen einer Rotation liegen je Job unter dem Namen der gewählten
-  Rotation (`RotationChoice`, `[JobChoiceConfig]`). Gelesen und geschrieben wurden sie unter der *gewählten*, nicht unter
-  der *laufenden* Rotation. Fallen beide auseinander, trägt die laufende die Werte der gewählten.
+- *Jede Rotation ihre eigenen Werte* (A1057). Die Einstellungen einer Rotation liegen je Job unter einem Schlüssel
+  (`RotationChoice`, `[JobChoiceConfig]`). Jede Rotation liest und schreibt unter dem Schlüssel, der sie selbst nennt
+  (`RotationConfigBase`): unter der Wahl, wenn sie diese Rotation nennt; unter dem leeren Schlüssel, wenn nichts gewählt
+  ist und sie die Ersatzrotation ist (so liegen die Werte aller, die nie gewählt haben); sonst unter ihrem vollen
+  Typnamen, den auch das Fenster beim Wählen schreibt. Die Wahl bleibt stehen; kommt die gewählte zurück, liest sie
+  wieder ihre Werte. Grund: Fallen gewählte und laufende Rotation auseinander, trüge die laufende sonst die Werte der
+  gewählten.
   - *Wann sie auseinanderfallen:* `RotationUpdater.UpdateCustomRotation` nimmt die gewählte, wenn sie unter den ladbaren
     Rotationen des Jobs ist, sonst die erste ohne `[ExtraRotation]`. Die gewählte fehlt, wenn ihr Konstruktor scheitert
     (bis zum nächsten Versuch), sie abgeschaltet ist, ihr Rotationstyp für den Job nicht zugelassen ist oder es sie
-    nicht mehr gibt. Upstream 7.5.8.22 wendet die gespeicherten Werte beim Wechsel an (`ApplyStoredValue`); seitdem
-    greifen sie in diesem Fall auf die Ersatzrotation durch.
-  - *Im Kampf (seine Meldung, 13.12.2026, 16:43:16):* „Invalid enum value 'Use all charges' for type
+    nicht mehr gibt. Upstream 7.5.8.22 wendet die gespeicherten Werte beim Wechsel an (`ApplyStoredValue`); ohne eigenen
+    Schlüssel griffen sie in diesem Fall auf die Ersatzrotation durch.
+  - *Anlass (seine Meldung, 13.12.2026, 16:43:16):* „Invalid enum value 'Use all charges' for type
     'ThinAirUsageStrategy'“ beim Wechsel auf WHM_Reborn. „Use all charges“ steht nur in BeirutaWHM (`git log -S`); RSR
     wandte BeirutaWHMs Werte auf WHM_Reborn an. Die Aufzählung fiel auf die Voreinstellung zurück, weil die Typen
     verschieden sind. Gleichnamige Zahlen und Schalter gingen dagegen still durch, soweit er sie bei BeirutaWHM geändert
@@ -969,99 +1401,68 @@ merklich schneller zu beenden; sie kostet Geld, und sie für einen gewöhnlichen
     `BenedictionHeal`, die LP-Schwelle für Benediktion – ab Werk bei BeirutaWHM 15 %, bei WHM_Reborn 30 %. WHM_Reborn
     heilte dann mit BeirutaWHMs Schwelle. Erhebung am 13.12.2026: 27 von 494 Optionsnamen teilen sich zwei Rotationen desselben Jobs (Beschwörer 8,
     Astrologe 7, Rotmagier 6, Weißmagier 3, Weiser 2, Piktomant 1), alle mit gleichem Typnamen. Warum BeirutaWHM
-    fehlte, zeigt die eine Zeile nicht [Schätzung: ein gescheiterter Konstruktor beim Laden; dann steht „Failed to
-    create the rotation: BeirutaWHM“ im Protokoll].
+    fehlte, zeigt die eine Zeile nicht [Schätzung: ein gescheiterter Konstruktor beim Laden; dann steht „Failed to create the rotation: Name“ mit Name BeirutaWHM im Protokoll].
   - *Optionen:* (0) Nullvariante. (a) Die Ersatzrotation liest Voreinstellungen, solange sie nicht gewählt ist; was er
     in der Zeit an ihr ändert, ginge weiter unter den Schlüssel der gewählten. (b) Die Wahl auf die Ersatzrotation
-    umschreiben: Die gewählte, die nur kurz fehlt, wäre danach verloren. (c) Jede Rotation liest und schreibt unter dem
-    Schlüssel, der sie selbst nennt: die Wahl, wenn sie diese Rotation nennt; der leere Schlüssel, wenn nichts gewählt
-    ist und sie die Ersatzrotation ist (so liegen die Werte aller, die nie gewählt haben); sonst ihr voller Typname, den
-    auch das Fenster beim Wählen schreibt. *Gewählt:* (c), an einer Stelle (`RotationConfigBase`), für jeden Job und
-    jede Rotation. Die Wahl bleibt stehen; kommt die gewählte zurück, liest sie wieder ihre Werte.
+    umschreiben: Die gewählte, die nur kurz fehlt, wäre danach verloren. (c) die geltende Regel dieses Punkts.
+    *Gewählt:* (c), an einer Stelle (`RotationConfigBase`), für jeden Job und jede Rotation.
   - *Abwägung im Kampf:* Mit (c) heilt WHM_Reborn als Ersatz mit seinen eigenen Werten oder, nie eingestellt, mit
     seinen Voreinstellungen. Eine Schwelle, die er für BeirutaWHM gesetzt hat, gilt dort nicht mehr. Das ist gewollt:
     Gleiche Namen bedeuten in zwei Rotationen nicht dasselbe. Preis: Eine Rotation, die umbenannt wurde und die
     `MatchesRotationName` nicht mehr erkennt, beginnt mit ihren Voreinstellungen.
   - *Falsifikation:* (1) Kein Defekt: Seine Zeile zeigt den Wechsel mit fremden Werten. Hält nicht. (2) Option falsch:
     Die Werte eines Spielers, der nie gewählt hat, liegen unter dem leeren Schlüssel; (c) liest ihn für die
-    Ersatzrotation weiter. Hält nicht. (3) Ausgeliefert, und nichts ändert sich: wenn die gewählte gar nicht fehlte,
-    sondern er im Fenster wechselte. Dann wäre sie gewählt und nennte sich selbst; die Zeile käme nicht. Vorhersage
-    (`predictions/2026-12-13.json`, „rotation-options-own-values“): Keine Zeile „Invalid enum value“ beim Wechsel
-    einer Rotation mehr, solange keine Aufzählung umbenannt wird.
-- *Die Schwelle nach der Vorhersage, wo kein Heiler lebt* (A641). „Use HP potions below this HP" liest deine LP jetzt – und lebt kein Heiler in der Gruppe
-  (`DataCenter.AnyLivingHealer`), zusätzlich deine LP beim nächsten Webfenster, einen GCD voraus, so wie RSR die kritische
-  Klasse vorhersagt (`GetForecastPlayerHealthRatio`, aus der Gesundheitshistorie). Liegt eine der beiden unter der
-  Schwelle, geht der Trank; der Wächter gegen Überheilung (fehlende LP mindestens so viel, wie der Trank heilt) bleibt.
-  Dieselbe Lesart gilt für den Heilgegenstand des Bretts (Konzept 21, K8) und die Regenerationstränke unten.
-  - *Im Kampf vorher:* Als Beastmaster allein in Sägerschrei stand er am 06.11.2026 bei 34 % LP, RSR sagte für den
-    nächsten GCD 9 % voraus („critical class"). Mit einer Schwelle zwischen 9 und 34 % wäre kein Trank gegangen, bis die
-    LP selbst darunter fielen – einen GCD später (getrunken wurde damals gar nicht, der Schalter war aus, oben). Am
-    04.11.2026 fiel er dort in 75 s von 93 auf 6 %, rund 1,2 % je Sekunde.
-    *Nachher:* Der Trank geht, sobald die LP beim nächsten Webfenster unter der Schwelle lägen – bei 1,2 % je Sekunde und
-    einem GCD Vorlauf rund 3 bis 6 % LP früher, bei einem Absturz wie dem des Wurms einen ganzen GCD früher.
-  - *Messgröße der Wahrscheinlichkeit:* der gemessene Verlauf deiner LP (Restzeit aus der Gesundheitshistorie, netto nach
-    allem, was dich heilt). Ohne Heiler kehrt niemand den Verlauf um; mit Heiler bleibt es bei den LP jetzt – dessen nächste
-    große Heilung steht in keinem Verlauf, und ein Trank zu früh sperrt Trank und Tinktur 75 s.
-  - *Warum einen GCD voraus und nicht sofort:* Ein Trank geht im Webfenster; verpasst er dieses, kommt das nächste erst
-    einen GCD später. Die sofortige Vorhersage (wie bei den Fähigkeitsheilungen, A213) läge fast bei den LP jetzt und
-    änderte nichts.
-  - *Text der Schwelle:* Der Trank geht nur, wenn deine LP – jetzt oder beim nächsten Fenster – unter ihr liegen; über
-    ihr trinkt RSR weiter nur gegen einen Tankbuster (unten, A284). Die kritische Klasse allein öffnet keinen Trank: Liegt
-    deine Schwelle unter ihrer Linie, tränke RSR sonst über deiner Schwelle.
-  - *Preis:* Ohne Heiler geht der Trank bis zu einen GCD früher, auch wenn der Verlauf danach abflacht; der Wächter
-    verhindert, dass er überheilt.
-  - *Gegenthese 1 (kein Defekt):* Unter der Schwelle trank RSR schon; ein GCD später reicht. Widerlegt, wo der Fall
-    schnell ist: Am 04.11.2026 kostete jeder GCD rund 3 % LP, gegen den Wurm ein GCD rund 200 von 2.785 LP – genug, dass
-    ein Trank, der erst im nächsten Fenster geht, den Tod nicht mehr aufhält.
-  - *Gegenthese 2 (ausgeliefert, und nichts ändert sich):* Mit „Heal ahead of incoming damage" aus ist die Vorhersage die LP
-    jetzt; ohne gemessenen Fall ebenso. Dann bleibt alles wie zuvor.
-  - *Universell:* Stufe „alle Jobs", die Bedingung ist kein lebender Heiler, kein Job.
-- *Vorrang: Tränke warten auf die Tinktur* (Einstellung je Job „Hold HP and MP potions for the tincture", ab Werk aus;
-  A502). Schaden gegen Heilung und Mana entscheidet jeder Spieler selbst (sein Hinweis und seine Präzisierung,
-  03.11.2026: „die Entscheidung Sicherheit vor Schaden ist meine. andere Spieler können anders entscheiden").
-  - *Aus (seine Regel):* Es geht die Arznei, deren Auslöser zuerst greift – im Burst die Tinktur, unter der Schwelle der
-    Trank, auch wenn die Tinktur dann ihren Burst verpasst.
-  - *An:* Heil- und Manatränke warten, solange die Tinktur käme. Das heißt: Die Rotation hat in diesem Kampf schon eine
-    verlangt (`UseBurstMedicine` im Kampf gerufen), „Tincture usage" erlaubt sie hier (`CustomRotation.TinctureAllowedHere`),
-    und eine Tinktur vom Typ des Jobs ist eingeschaltet und im Inventar. Ein Trank gegen einen Tankbuster auf den Spieler
-    geht trotzdem: Ein Tod kostet mehr Schaden, als die Tinktur bringt, also spricht auch die Schadensabwägung für ihn.
-  - *Warum ohne Burstvorhersage:* Trank und Tinktur sind nur gemeinsam frei, wenn die letzte Tinktur 300 s zurückliegt.
-    Im Zwei-Minuten-Zyklus kommt der nächste Burst dann spätestens 60 s später (Tinktur bei 0, frei ab 5:00, Burst 6:00).
-    Ein Heiltrank sperrt 75 s, ein Äther 300 s; jeder Trank in diesem Fenster schiebt die Tinktur also aus ihrem Burst.
-    Halten, solange die Tinktur bereit ist, ist deshalb genau die Lage, in der ein Trank sie kostet. Über das Ziel hinaus
-    hält die Regel nur, wo eine Pause den Burst über 75 s hinausschiebt.
-  - *Nicht gehalten:* Phönixfeder (Wiederbelebung, Konzept 11) und die Regenerationstränke aus Eureka und den Tiefen
-    Gewölben (unten, eigene Abklinggruppe 60, Spielblätter 03.11. und 06.11.2026; sie sperren die Tinktur nicht).
-  - *Die Gegenrichtung* – die Tinktur zurückhalten, weil ein Trank nötig werden könnte – ist nicht gebaut: Sie nähme eine
-    Gefahr ohne Messung an. Wer keine Tinktur will, stellt „Tincture usage" auf „nie".
-- *Regenerationstränke der Sonderinhalte* (A613): Sustaining Potion (Palast der Toten), Empyrean Potion (Himmelssäule),
-  Orthos Potion (Eureka Orthos), Pilgrim's Potion (Pilgerpfad) und Eurekan Potion (Eureka) – genau die Gegenstände mit der
-  Aktion 8667 in Abklinggruppe 60 (Spielblätter, xivapi 06.11.2026). Sie legen Rehabilitation (Regeneration, 30 s, beim
-  Eurekan Potion 40 s) und sind nur in ihrem Inhalt nutzbar. Außerhalb lehnt das Spiel sie mit einem Ortsgrund ab, und
-  den liest RSR („Was das Spiel hier ablehnt", unten; A683).
-  - *Was gilt:* Ein solcher Trank ist eine eigene Entscheidung neben dem gewöhnlichen, keine Wahl zwischen beiden – er
-    teilt dessen Wiederverwendung nicht. Er geht unter derselben Schwelle („Use HP potions below this HP"), solange keine
-    Rehabilitation auf dir liegt (erkannt am englischen Statusnamen, gleich welche Zeile des Blatts – elf, xivapi 06.11.2026); unter derselben
-    Schwelle geht ein gewöhnlicher zuerst, der Regenerationstrank im nächsten Fenster. Gegen einen Tankbuster zählt er
-    nicht: Eine Regeneration fängt keinen Treffer ab.
-  - *Im Kampf:* Allein in der Himmelssäule bei 45 % LP trinkt RSR den Empyrean Potion; vorher keinen Gewölbe-Trank. Im
-    Pilgerpfad bei 45 % mit einer Ultra-Potion im Inventar trinkt es erst die Ultra-Potion, dann den Pilgrim's Potion;
-    vorher nur die Ultra-Potion und den Pilgrim's Potion nie, solange ein gewöhnlicher Trank bereit war.
-  - *Begründung:* Der Vergleich nach geheilter Menge (`HpPotionItem.MaxHp`) liest Prozent und Obergrenze aus den
-    ItemAction-Daten; bei diesen Tränken stehen dort andere Werte (Pilgrim's Potion 11854, 0), die Menge ergab 0, und jeder
-    gewöhnliche Trank gewann. Die Prüfung je Gebiet kannte nur Palast der Toten, Pilgerpfad und Eureka; Himmelssäule und
-    Eureka Orthos fehlten. Eine eigene Entscheidung braucht beides nicht.
-  - *Verworfen:* (a) Die Menge aus dem Regenerationsstatus schätzen und weiter vergleichen: Eine Regeneration gegen einen
-    Sofortheiltrank zu wiegen ist keine Wahl, wenn beide zugleich gehen. (b) Eine eigene, höhere Schwelle wie BossMod
-    (60 %, Tanks 40 %): eine Zahl ohne Herleitung; die Schwelle stellt der Spieler.
-  - *Gegenthese 1 – Die Regeneration kommt zu spät:* Sie verteilt die Heilung über 30 s. Gegen einen Absturz hilft der
-    gewöhnliche Trank, der zuerst geht; die Regeneration trägt die Zeit danach.
-  - *Gegenthese 2 (ausgeliefert, und nichts ändert sich):* „Use HP potions" ist ab Werk aus. Bei ihm ist es an (seine Angabe,
-    05.11.2026); der Schalter des Tranks gilt seit A635 für alle Jobs und ist ab Werk an.
-
-**Pause im Kampf** (`CustomRotation.InCombatPause`): im Kampf, kein Gegner in 25 Yalm. Die allgemeine
-Hälfte der Pausenregel; was ein Job in der Pause wirkt, ist seine Regel (Konzept 14, „Pausen und
-Phasenenden"). Die vorhergesagte Pause liest `BMRDowntimeWithin`, nur mit Modul.
+    Ersatzrotation weiter. Hält nicht, solange die Ersatzrotation dieselbe bleibt. *Offen, mit Preis* (TODO,
+    „Einstellungen der Ersatzrotation unter dem leeren Schlüssel“): Die Ersatzrotation ist die erste ladbare ohne
+    `[ExtraRotation]`; dieselben Gründe, aus denen eine gewählte fehlt (Konstruktor scheitert, abgeschaltet, Typ nicht
+    zugelassen, entfernt), treffen auch sie, und Upstream kann die Reihenfolge ändern. Dann liest und schreibt eine andere
+    Rotation unter dem leeren Schlüssel, und für jeden, der nie gewählt hat, bleibt der Defekt, den (c) beseitigt: etwa
+    WHM_Reborn mit einer fremden Benediktion-Schwelle, ohne Spurzeile. Konstruktion: Die Ersatzrotation schreibt unter
+    ihrem vollen Typnamen und liest den leeren Schlüssel nur, solange darunter nichts steht. (3) Ausgeliefert, und nichts ändert sich: wenn die gewählte gar nicht fehlte,
+    sondern er im Fenster wechselte. Dann wäre sie gewählt und nennte sich selbst; die Zeile käme nicht.
+  - *Grenze (A1071):* (c) trennt nur, was ab ihrer Einführung (13.12.2026, A1057) geschrieben wird; was vorher unter
+    einem Schlüssel landete, bleibt dort. Belegt am 15.12.2026: Im Build 1e910399c, der (c) enthält, kam dieselbe Zeile
+    beim ersten Laden des Weißmagiers erneut (Spur 18:27:59, vor der Zeile „rotation … WHM_Reborn“). Der fremde Text
+    liegt also unter dem Schlüssel, den WHM_Reborn liest: seiner Wahl oder dem leeren. Wie er dorthin kam, ist unbelegt;
+    seine `RotationSolver.json` lag nicht bei. Was RSR mit einem solchen Wert tut:
+    „Ein gespeicherter Wert, den die Rotation nicht nehmen kann“.
+- *Ein gespeicherter Wert, den die Rotation nicht nehmen kann* (A1071). Eine Auswahl (Aufzählung) speichert den Namen
+  des Elements; gelesen werden Name und angezeigter Text (`[Description]`). Steht unter dem Schlüssel der Rotation ein
+  Wert, den ihre Aufzählung nicht kennt, gilt die Voreinstellung ohne Ausnahme, das Fenster zeigt, was gilt, und die Spur
+  schreibt einmal je Sitzung „rotation option … names no choice“. Der Wert bleibt stehen.
+  - *Wann das geschieht:* (1) Ein fremder Wert von vor dem 13.12.2026 („Jede Rotation ihre eigenen Werte“). (2) Upstream
+    ändert einen angezeigten Text: Die gespeicherte Wahl verfällt still für jeden, der sie getroffen hat. Belegt ist das
+    an BeirutaWHM: Upstream 5307993f4 (19.11.2026) schrieb die Texte aller Beiruta-Auswahlen neu, darunter
+    „Use all charges“. (3) Ein übersetzter Text, sobald die Auswahl übersetzt angezeigt wird. Die Lokalisierung
+    (Upstream 02d0ee4b2) erfasst die `[Description]`-Texte bereits als Schlüssel.
+  - *Ohne diese Behandlung:* Die Rotation wirft beim Laden eine abgefangene Ausnahme und setzt die Voreinstellung; beim
+    Weißmagier hält Thin Air seine letzte Ladung für die Wiederbelebung (`ReserveLastChargeForRaise`). Das Fenster
+    zeigt dagegen den ersten Eintrag der Liste, „Use all thin air charges on expensive spells“. `SelectedComboIndex`
+    fällt auf 0 zurück, wenn der gespeicherte Text keinem Eintrag gleicht. Er sieht also „alle Ladungen“, während RSR
+    eine zurückhält. Wählt er den angezeigten Eintrag, ändert sich nichts, weil der Index gleich bleibt. Jeder
+    Rotationswechsel wirft die Ausnahme erneut.
+  - *Optionen:* (0) Nullvariante. (a) Den unbrauchbaren Wert löschen. Ein Wert, den ein Lesefehler falsch einstuft,
+    wäre dann verloren, und Löschen ist nicht umkehrbar. (b) Den Wert stehen lassen, die Voreinstellung ohne Ausnahme
+    anwenden, im Fenster zeigen, was gilt, und einmal je Sitzung eine Zeile in die Spur schreiben. (c) Wie (b) und
+    künftig den Namen des Elements speichern statt des Texts. Gelesen werden beide Formen (`ChangeType`).
+    *Gewählt:* (c). Nur (c) beseitigt (2) und (3); (b) allein beseitigt die Folgen von (1). Der Name eines Elements ist
+    Vertrag (`code.md`, „Verträge“), sein angezeigter Text nicht.
+  - *Abwägung im Kampf:* Mit (c) zeigt das Fenster, was im Kampf gilt. Eine Wahl übersteht eine neue Beschriftung
+    durch Upstream. Ein Wert, den keine Rotation mehr nehmen kann, steht einmal in der Spur, statt eine Ausnahme je
+    Wechsel zu werfen. *Preis:* Wer zu einem Build von Upstream zurückkehrt, behält die Wahl; dessen `ChangeType` liest
+    Namen zuerst. Die Chatmeldung eines Befehls nennt den Namen statt des Texts. Ein fremder Wert unter dem leeren
+    Schlüssel, dessen Name auch in der Aufzählung der Ersatzrotation steht, ginge still durch. Für Zahlen und Schalter
+    gilt das ebenso, und unter dem eigenen Schlüssel schreibt nur die Rotation selbst (A1057).
+  - *Falsifikation:* (1) Kein Defekt: Die Spur vom 15.12.2026 zeigt die Ausnahme; das Fenster zeigt nachweislich
+    Index 0. Hält nicht. (2) Option falsch: Liest ein anderer Leser den gespeicherten Text als Text? Gelesen wird er
+    über `ChangeType` (Rotation), `MatchesValue` (Elternoption), `ResolveIndex` (Befehl) und `SelectedComboIndex`
+    (Fenster), alle mit Name und Text. Hält nicht. (3) Ausgeliefert, und nichts ändert sich: wenn der fremde Wert eine
+    Zahl oder ein Schalter ist. Das ist die Grenze aus „Jede Rotation ihre eigenen Werte“. Vorhersage (`predictions/2026-12-15.json`,
+    „rotation-option-no-format-exception“): Ab dem Kopf einer Sitzung keine Zeile „exception: FormatException in
+    …ChangeType“. Kommt ein unbrauchbarer Wert, steht dafür „rotation option … names no choice“.
+- *Welche Rotation läuft* (A490, für jeden Job): Bei jedem Wechsel der Rotation schreibt RSR eine Zeile „rotation“ ins
+  `DefenseTrace.log`: Name, Bibliothek, Job und PvE oder PvP. Daran zeigt die Spur, ob eine Rotation aus einer geladenen
+  Bibliothek statt der Standardrotation lief.
 
 ## Wahl des DoT-Ziels
 
@@ -1081,12 +1482,12 @@ die Gegner den DoT damit in der Reihenfolge ihrer HP, der mit den meisten zuerst
 tragen ihn alle, wird er in der Reihenfolge erneuert, in der er abläuft. Die Regel sitzt auf der Stufe „alle" in der zentralen Gegnerwahl und gilt für jeden Job
 mit DoT; keine Stufe darunter braucht eine eigene, weil die Frage für jeden DoT dieselbe ist.
 
-**Was vorher entschied:** Den DoT erhalten ohnehin alle anwesenden Gegner; die Reihenfolge folgte der allgemeinen
+**Mit der Einstellung aus:** Den DoT erhalten ohnehin alle anwesenden Gegner; die Reihenfolge folgt der allgemeinen
 Zielart (`DataCenter.TargetingType`). Ab Werk ist das „Low HP" (der erste Eintrag der Standardliste): Der schwächste
-Gegner erhielt den ersten DoT, der stärkste den letzten; auf ihm fehlte der DoT damit am längsten. Für direkte
+Gegner erhält den ersten DoT, der stärkste den letzten; auf ihm fehlt der DoT damit am längsten. Für direkte
 Einzelzielangriffe ohne DoT bleibt die Zielart, wie er sie wählt, außer die Aktion bringt eine eigene Sortierung mit
 (Upstream f1ef35ea1): Corps-a-corps des Rotmagiers springt auf den nächsten Gegner im Bewegungsradius statt auf den nach
-seiner Zielart, also den kürzesten Weg; vorher galt die Sortierung der Aktion nur für Ziele in der Gruppe. Die
+seiner Zielart, also den kürzesten Weg; die Sortierung der Aktion gilt nicht nur für Ziele in der Gruppe. Die
 DoT-Verteilung und ein Befehl gehen ihr vor. Bei Flächenangriffen spielt die Reihenfolge keine Rolle,
 weil mehrere Gegner in der Fläche stehen, und auch ein Flächen-DoT wie High Thunder II wird unter den Zielen mit der
 größten Abdeckung nur zusätzlich geordnet.
@@ -1094,10 +1495,12 @@ größten Abdeckung nur zusätzlich geordnet.
 **Wer Kandidat ist, entscheidet die Statusprüfung** (`CheckStatus`, `CheckTimeToKill`): Gegner, denen der eigene DoT
 fehlt oder bald ausläuft, mit einer Zeit bis zum Tod über der Schwelle der Aktion, nicht unverwundbar, nicht auf der
 Liste eingeschränkter DoTs. „Bald" heißt bei einem DoT mit Potenzangaben (`ActionSetting.Dot`, Upstream 3c6ce9ee2 für
-Weißmagier, Astrologe, Gelehrter, Weiser, Schwarzmagier und Schnitter) und an „Time DoT refreshes from DoT ticks and
+Weißmagier, Astrologe, Gelehrter, Weiser, Schwarzmagier und Schnitter; beim Schnitter ist der Status Death's Design ohne
+Ticks, er erhöht nur dessen Schaden auf dem Ziel, Action 24378, xivapi v2, 16.12.2026) und an „Time DoT refreshes from DoT ticks and
 time to kill (Experimental)": auf dem letzten GCD, der keinen Tick des Ziels verliert, und gar nicht, wenn das Ziel
 stirbt, bevor der DoT mehr bringt als der Füller (`DotPlanner`, Tickuhr des Ziels aus `ActorControl` 0x605). Ab Werk
-an, anders als bei Upstream – seine Regel für Voreinstellungen (A341). Sonst und bei den übrigen DoTs: in `Number of
+an, anders als bei Upstream: Voreinstellung ist der Wert, der im Kampf sinnvoller ist, nicht das bisherige Verhalten,
+und neue Regeln werden getestet (seine Vorgabe vom 29.09.2026); einen Kampfgrund gegen „an“ gibt es nicht (A341). Sonst und bei den übrigen DoTs: in `Number of
 GCDs before the DOT/Status effect is reapplied` GCDs. Die Rangfolge davor bleibt ebenfalls: ein Befehl, die
 Stopmarker, die Gegner mit Vorrang (Angriffsmarker, Gegnerteile, Schatzkarten-Symbole). Erst unter dem, was danach
 übrig ist, ordnet die Regel.
@@ -1105,10 +1508,10 @@ Stopmarker, die Gegner mit Vorrang (Angriffsmarker, Gegnerteile, Schatzkarten-Sy
 **Wann sie nicht ordnet:**
 
 - Eine Rotation wirkt die Aktion ohne Statusprüfung — dann ist es keine Verteilung: Chaotic Spring und Chaos Thrust als
-  Kombo-Abschluss des Dragoons, Iron Jaws des Barden, Dia/Aero im Upkeep-Modus des Weißmagiers. Ebenso, wenn die
+  Kombo-Schritt des Dragoons (der dritte von fünf), Iron Jaws des Barden, Dia/Aero im Upkeep-Modus des Weißmagiers. Ebenso, wenn die
   Statusprüfung der Aktion abgeschaltet ist.
 - Eine Rotation oder ein Befehl gibt das Ziel vor (Zielüberschreibung, Befehlsziel). Die Zielüberschreibung eines
-  Pfads gilt nur in ihrem Lauf: Seit A305 setzt der Fähigkeitenlauf sie zu Beginn zurück, sodass Befehl,
+  Pfads gilt nur in ihrem Lauf: Der Fähigkeitenlauf setzt sie zu Beginn zurück (A305), sodass Befehl,
   Notfallfähigkeiten, Tankbuster-Plan und Tankwechsel nach ihrer eigenen Zielart suchen, nicht nach der der Heil-,
   Reinigungs-, Provoke-, Wiederbelebungs- oder Abwehr-GCD davor.
 - Der Status macht keinen Schaden. Death's Design des Schnitters erhöht nur dessen eigenen Schaden auf diesem Ziel und
@@ -1117,118 +1520,126 @@ Stopmarker, die Gegner mit Vorrang (Angriffsmarker, Gegnerteile, Schatzkarten-Sy
 
 **Erkannt wird der DoT am eigenen Text des Status** in der englischen Statustabelle des Clients („Sustaining damage
 over time.", „Toxins are causing damage over time.", „Sustaining lightning damage over time."; `StatusHelper.IsDamageOverTime`).
-Die vorhandene Kennzeichnung `IsRestrictedDOT` trägt nur 19 Aktionen der Heiler, des Barden und des Schnitters; Thunder
+Die vorhandene Kennzeichnung `IsRestrictedDOT` tragen nur Aktionen der Heiler, des Barden und des Schnitters; Thunder
 und High Thunder des Schwarzmagiers, Higanbana, Chaotic Spring, Sonic Break und Bow Shock fehlen darin. Ist die Tabelle
-nicht lesbar, ordnet die Regel nicht, und die Zielart entscheidet wie vorher.
+nicht lesbar, ordnet die Regel nicht, und die Zielart entscheidet.
 
 **Meine Ableitung, nicht sein Wortlaut:** Ein Gegner ohne DoT kommt vor einer fälligen Erneuerung, weil er als
 ausgelaufen zählt. Seine Worte stellen die höchsten HP an den Anfang und die Ablaufreihenfolge danach; beides fällt in
 dieser einen Ordnung zusammen. Folge: Ein neues Add ohne DoT erhält ihn vor der Erneuerung auf dem Boss. Liegt dessen
-Restzeit unter einem GCD, fehlt der DoT dort höchstens einen GCD lang; Kandidat für die Erneuerung ist er ohnehin
-erst, wenn er in höchstens zwei GCDs ausläuft (Voreinstellung).
+Restzeit unter einem GCD, fehlt der DoT dort je neuem Gegner ohne DoT höchstens einen GCD länger, bei zwei neuen
+Gegnern außerhalb einer Fläche zwei. Kandidat für die Erneuerung ist er bei einem DoT ohne Planer erst, wenn er in
+höchstens zwei GCDs ausläuft (Voreinstellung), mit Planer auf dem letzten GCD ohne Tickverlust.
 
 **Kein DoT auf Gegner, die bald sterben – gemessen** (seine Frage, 17.11.2026: „gerade bei mehreren gegnern ist doch die
 nutzung dot schneller, oder?“, und sein Einwand: „wenn alle denken, dass der gegner bald stirbt und ihre aktionen
 einstellen, wird er nie sterben“). `DotPlanner` setzt den DoT nur, wenn Direkttreffer und Ticks bis zum geschätzten Tod
-mehr bringen als der Füller im selben GCD; beim Weißmagier (Dia 85 und 85 je 3 s, Glare III 350) liegt die Grenze bei rund
-zehn Sekunden Restleben. Der Einwand trifft die Rotation nicht in der Form, in der er gestellt ist: Der GCD wird nicht
+mehr bringen als der Füller im selben GCD; beim Weißmagier (Dia 85 und 85 je 3 s, Glare III 350) liegt die Grenze beim
+vierten Tick (425 gegen 350; drei Ticks bringen 340), je nach Tickuhr des Ziels 9 bis 12 s nach dem Zauber. Der Einwand trifft die Rotation nicht in der Form, in der er gestellt ist: Der GCD wird nicht
 eingestellt, sondern geht in den Füller, der auf den sterbenden Gegner mehr bringt; der Gegner fällt damit nicht später.
 Er trifft aber die Schätzung: Sie rechnet den LP-Verlauf der letzten Sekunden fort, und der enthält den Burst der
 Gruppe. Endet der Burst, lebt der Gegner länger als geschätzt. *Gemessen* in seinen Läufen durch Pilgers Pfad (ACT,
 15. und 16.11.2026, Weißmagier): 1.048 Glare III auf Gegner mit Dia, 34 ohne; davon starben 24 binnen 6 s und 7 binnen
-10 s (Verzicht richtig), 3 lebten 10 bis 16 s (Verzicht falsch, je etwa 75 bis 160 Potenz verloren; der deutlichste
-Fall: Afflatus Misery und der Burst eines Beschwörers ergaben neun Sekunden geschätzt, der Gegner lebte 16). Die
-nachsteuernde Restzeit (`GetCorrectedTTK`) hilft hier nicht: Sie lernt je Gegner, und im Burst lag die Schätzung zuerst
-zu lang, ihr Ausgleich hätte sie weiter verkürzt. *Erwogen und nicht gebaut:* die Restzeit für DoTs vorsichtiger, über
-ein längeres Fenster, schätzen – das kippt auch die sieben richtigen Fälle unter zehn Sekunden (je etwa 95 Potenz
-Verlust); gegen 3 Fehler in rund drei Stunden steht kein messbarer Gewinn. Abschalten lässt es sich mit „Time DoT
-refreshes from DoT ticks and time to kill (Experimental)“.
+    10 s (Verzicht richtig), 3 lebten 10 bis 16 s (Verzicht falsch, je etwa 75 bis 160 Potenz verloren; der deutlichste
+    Fall: Afflatus Misery und der Burst eines Beschwörers ergaben neun Sekunden geschätzt, der Gegner lebte 16). Die
+    nachsteuernde Restzeit (`GetCorrectedTTK`) hilft hier nicht: Sie lernt je Gegner, und im Burst lag die Schätzung
+    zuerst zu lang, ihr Ausgleich hätte sie weiter verkürzt. *Verworfen:* die Restzeit für DoTs vorsichtiger, über ein
+    längeres Fenster, schätzen – das kippt auch die sieben richtigen Fälle unter zehn Sekunden (je etwa 95 Potenz
+    Verlust); gegen 3 Fehler in rund drei Stunden steht kein messbarer Gewinn. Abschalten lässt es sich mit
+    „Time DoT refreshes from DoT ticks and time to kill (Experimental)“.
 
-**Wann DoTs überhaupt auf mehreren Gegnern fallen** (sein Hinweis, 16.10.2026): im Wall-to-Wall, solange der Tank
-zieht; in der Stun-Streckung des Weißmagiers zwischendurch; bei weniger als drei Gegnern, dann auf alle. Ab drei Gegnern
-stehen Flächenangriffe an (RSR: Fläche vor DoT, Konzept 02). The Balance deckt sich damit: „When doing trash pulls, Aero
-the mobs as your tank moves to gather everything up and use Stone when they stop", und auf Stufe 94 gilt „holy is still
-only a gain on 3+ targets" (White Mage Leveling Guide, abgerufen 16.10.2026).
+**Wann DoTs überhaupt auf mehreren Gegnern fallen** (sein Hinweis, 16.10.2026): im Wall-to-Wall, solange der Tank zieht;
+in der Stun-Streckung des Weißmagiers zwischendurch; bei weniger als drei Gegnern, dann auf alle. Ab drei Gegnern stehen
+Flächenangriffe an (Konzept 02, „Heiler (WHM · AST · SGE · SCH)“, „Identisch in allen vier“: Fläche vor DoT). The
+Balance deckt sich damit:
+„When doing trash pulls, Aero the mobs as your tank moves to gather everything up and use Stone when they stop", und auf
+Stufe 94 gilt „holy is still only a gain on 3+ targets" (White Mage Leveling Guide, abgerufen 16.10.2026).
 
 **Gegenposition, geprüft — sie trägt nicht.** Erwogen war, die Zeit bis zum Tod statt der Gesundheit als Reihenfolge zu
 nehmen, weil ein DoT tickt, solange das Ziel lebt. In den Lagen, in denen DoTs verteilt werden, haben die Gegner eines
 Pulls ihre volle Gesundheit und nehmen denselben Flächenschaden; die Reihenfolge ihrer HP ist dann die ihrer Lebensdauer
 (Schluss). Die Zeit bis zum Tod fehlt zudem zu Beginn eines Pulls, weil sie erst aus dem Verlauf entsteht. Die Schwelle
 von The Balance (Astrologe, Leveling-Leitfaden: Combust vor Malefic, wenn der Gegner mindestens 15 s lebt) ist eine
-andere Frage: ob der DoT einen Füllzauber ersetzen soll. Beim Laufen ersetzt er keinen, weil der Füllzauber eine Wirkzeit
-hat. Im Stand rechnet sich Dia gegen Glare III ab dem vierten Tick, also nach etwa 12 s (Job-Guide: Dia 85 sofort und 85
-je 3 s, Glare III 350). Darunter liegt nur ein Gegner, der gleich stirbt; dafür gibt es die Schwelle „Time to kill" je
-Aktion, ab Werk 0. Für Einzelzielangriffe ohne DoT gilt die gewählte Zielart; „Low HP" verkleinert den Pulk von unten, und
-der DoT tickt am längsten auf dem, der am längsten lebt. Beides ergänzt sich.
+andere Frage: ob der DoT einen Füllzauber ersetzen soll. Beim Laufen ersetzt er keinen, weil der Füllzauber eine
+Wirkzeit hat. Im Stand rechnet sich Dia erst ab dem vierten Tick („Kein DoT auf Gegner, die bald sterben – gemessen“).
+Darunter liegt nur ein Gegner, der gleich stirbt; dafür gibt es die Schwelle „Time to kill" je Aktion, ab Werk 0. Für
+Einzelzielangriffe ohne DoT gilt die gewählte Zielart; „Low HP" verkleinert den Pulk von unten, und der DoT tickt am
+längsten auf dem, der am längsten lebt. Beides ergänzt sich.
 
-**Prüfgrad:** statisch (Code, Statustexte über xivapi v2); Compile über die CI. Im Kampf: Bei mehreren Gegnern zeigt
-sich die Regel daran, wer zuerst und wer zuletzt einen DoT trägt.
+**Prüfgrad:** statisch (Code, Statustexte über xivapi v2); Compile. Im Kampf: Bei mehreren Gegnern zeigt sich die Regel
+daran, wer zuerst und wer zuletzt einen DoT trägt.
 
 ## Zielart ohne Tank und Heiler
 
-**Vorgabe des Auftraggebers (04.11.2026), wörtlich:** „da beim beastmaster kein tank bereitsteht und kein healer, ist das
-zielverhalten auf gegner mit niedrigen hp zu priorisieren, egal wie die einstellungen der ui sind." Sein Grund, im
-selben Zug: „weniger gegener machen weniger schaden, besser als möglichst viele gegner gleichmäßig runterzubringen, wie
-es damagedealer in gruppen machen, um möglichst effizient zu sein." Seine Präzisierung (04.11.2026): „ich habe über
-beastmaster gesprochen, nicht über andere jobs. der einzige job, bei dem das ebenfalls passen könnte, wäre der
-bluemage" – den Blaumagier als sein Vorschlag, geprüft unten.
+**Vorgabe des Auftraggebers (04.11.2026), wörtlich:**
+„da beim beastmaster kein tank bereitsteht und kein healer, ist das zielverhalten auf gegner mit niedrigen hp zu priorisieren, egal wie die einstellungen der ui sind." Sein Grund, im selben Zug: „weniger gegener machen weniger schaden, besser als möglichst viele gegner gleichmäßig runterzubringen, wie es damagedealer in gruppen machen, um möglichst effizient zu sein." Seine Präzisierung (04.11.2026): „ich habe über beastmaster gesprochen, nicht über andere jobs. der einzige job, bei dem das ebenfalls passen könnte, wäre der bluemage" – den Blaumagier als sein Vorschlag, geprüft unter „Blaumagier (sein Vorschlag, geprüft; A526)“.
 
-**Geltende Regel** (`DataCenter.DangerFirstAlone`, `EnemyDanger`, A525, A526, A541): Spielt er den Beastmaster oder
-den Blaumagier und lebt neben ihm in der Gruppe kein Tank und kein Heiler (`DataCenter.NoTankNoHealerBeside`), greift
-RSR unter den Gegnern, die eine Aktion erreichen kann, zuerst den an, dessen Gefahr je Sekunde im Verhältnis zu seinen LP
-am größten ist (Regel von Smith, unten). Solange kein Gegner gemessen ist, ist das der mit den wenigsten LP in Punkten.
-Seine eingestellte Zielart gilt dann nicht, auch ohne Option.
+**Geltende Regel** (`DataCenter.DangerFirstAlone`, `EnemyDanger`, A525, A526, A541): Spielt er den Beastmaster oder den
+Blaumagier und lebt neben ihm in der Gruppe kein Tank und kein Heiler (`DataCenter.NoTankNoHealerBeside`), greift RSR
+unter den Gegnern, die eine Aktion erreichen kann, zuerst den an, dessen Gefahr je Sekunde im Verhältnis zu seinen LP am
+größten ist (Regel von Smith, „Erfüllt eine andere Regel seinen Grund besser?“). Ohne eigene Messung gilt für einen
+Gegner eine Schätzung („Ungemessene Gegner“): die gemessene Gefahr seiner Art in diesem Gebiet, sonst das Mittel der
+gemessenen Gegner des Kampfs; hat noch kein Gegner getroffen und hat keine Art einen Wert, ordnet im Crucible das Blatt,
+sonst die LP in Punkten, wenigste zuerst. Seine eingestellte Zielart gilt dann nicht, auch ohne Option.
 - *Gefahr je Sekunde eines Gegners* (`EnemyDanger.Rate`): der Schaden, den er der Gruppe – ihm, den Mitgliedern und
   seinem Begleiter – in diesem Kampf zugefügt hat, geteilt durch die Zeit seit seinem ersten Treffer (mindestens ein
   GCD), Auto-Attacken eingeschlossen; dazu ein angekündigter Treffer, sofort: ein Zauber auf ihn oder einer, der ihn
   erreicht, mit seiner gelernten Größe (Tabelle gezielter Treffer, Flächentabelle), verteilt auf die Restzeit des
   Zaubers; bei einem Gegner, der andere Gegner heilt, dazu der Schaden, den die Geheilten in der gewonnenen Zeit machen:
   geheilte LP je Sekunde mal ihrer Restzeit je LP (`GetCorrectedTTK`) mal ihrer Gefahr je Sekunde.
+  - *Offen, mit Preis* (TODO, „Gefahr im Rudel: angekündigter Treffer, den der Fall des Wirkers nicht verhindert“): Die
+    Größe durch die Restzeit wächst gegen das Zauberende ohne Grenze, und ein Treffer, der landet, bevor der Wirker
+    fallen kann, wird durch den Wechsel nicht verhindert. Beispiel: Wirker mit 2.424 LP, eigener Schaden rund 91 LP/s,
+    Zauber von 300 LP mit 3 s Rest – Vorrang 0,041 je s über der Wechselschwelle, Fall erst nach 27 s. Im Rudel springen
+    die Einzelzielangriffe in den letzten Sekunden jedes Zaubers auf den Wirker und zurück, und der Gegner mit dem
+    größten Vorrang fällt um diese GCDs später. Konstruktion: Der Treffer zählt nur, wenn der Wirker vor dem Zauberende
+    fallen kann.
   - *Schaden über Zeit zählt mit* (A723): Das Spiel meldet die Ticks getrennt von den Treffern, je Träger als einen
     Wert für alle seine Schäden über Zeit. Trägt ein Mitglied genau einen gegnerischen Schaden über Zeit, gehört der
-    Tick dem Gegner, der ihn gelegt hat; bei mehreren ist er keinem zuzuordnen und bleibt weg. Bis A723 fehlte er: im
+    Tick dem Gegner, der ihn gelegt hat; bei mehreren ist er keinem zuzuordnen und bleibt weg (A723). Grund: Im
     Elitekampf von Brett 1 am 11.11.2026 nahm er in Lauf 3 57 LP aus Treffern und 145 aus Gift – der Gegner, der
     vergiftet, stand mit einem Bruchteil seiner Gefahr in der Reihenfolge.
-  - *Der Begleiter zählt mit* (A582): Im Crucible nimmt er nach Zähnefletschen alles, was dir galt (dein Status
-    „Gedeckt"), und auch sonst greifen Gegner ihn an. Gezählt waren nur Treffer auf ihn und die Mitglieder; unter der
-    Deckung sah RSR die Gefahr der Gegner kaum – im Endkampf von Brett 1 (05.11.2026) stand die Seelenlose nach 55 s mit
-    einem gemessenen Treffer unter 1 LP je Sekunde. Seine LP zählen wie deine; ein Gewicht nach seinem Bedarf über das
-    Brett ist geprüft und verworfen (Konzept 21, K3, A660).
+  - *Der Begleiter zählt mit* (A582): Treffer auf deinen Begleiter zählen wie Treffer auf dich. Gegner greifen auch ihn
+    an, und lenkt eine Deckung die Treffer auf ihn, sähe RSR ohne ihn die Gefahr der Gegner kaum. Ein Gewicht nach
+    seinem Bedarf ist geprüft und verworfen: Die Gefahr eines Gegners ist, was er austeilt, gleich wen es trifft
+    (Konzept 21, K3, A660). Im Crucible lenkt Zähnefletschen alles, was dir galt, auf ihn; Messung und Beispiel: Konzept
+    21, K3.
 - *Ungemessene Gegner* (A582): Hat ein Gegner noch nicht getroffen, andere aber schon, gilt für ihn eine geschätzte
   Gefahr: das Mittel der gemessenen Gegner des Kampfs, im Crucible je mit dem Verhältnis ihrer Blattwerte umgerechnet
   (größerer Wert aus Stärke und Intelligenz), wo das Blatt beide führt; ihre Unsicherheit ist die der Messungen, auf
-  denen sie steht. Bis A582 zählte
-  er null und verlor gegen jeden gemessenen: Im Endkampf von Brett 1 sprang das Ziel 3 s nach dem Erscheinen der
-  Sukkubus-Magierin (2.020 LP; laut Blatt stärkt sie die anderen) zurück auf die Seelenlose (10.409 LP), deren einer
-  gemessener Treffer unter 1 LP je Sekunde ergab. Mit dem Blatt (Seelenlose 5, Magierin 2) steht die Magierin mit 40 %
-  der Gefahr der Seelenlose bei einem Fünftel ihrer LP vorn. Hat noch kein Gegner getroffen, gilt wie bisher das Blatt
-  allein, außerhalb wenigste LP. *Art vor Mittel (A674):* Hat in diesem Gebiet schon ein Gegner derselben Art (Name)
-  getroffen – in diesem Kampf oder einem früheren –, gilt zuerst die gemessene Gefahr der Art (Mittel über ihre gemessenen
-  Gegner), ihre Unsicherheit die ihrer Treffer; erst ohne sie das Mittel des Kampfs. Grund: Eine zweite Aetheric Charge
-  (Konzept 21, K3) oder ein zweites Irrlicht zählte das Mittel fremder Gegner, obwohl seine Art schon gemessen war.
-  Gemessen wird je Gegner seine Gefahr je Sekunde bis zu seinem Fall: vom ersten Treffer bis zuletzt in der Gegnerliste
-  gesehen oder zuletzt getroffen – ein gefallener Gegner verdünnt sich nicht über die Zeit nach seinem Tod. Es zählen nur
-  Gegner, die in der Gegnerliste standen; unsichtbare Helfer, die den Namen ihres Bosses tragen und je einmal treffen,
-  blähten die Art sonst auf. Das Gebiet grenzt die Art ein, weil derselbe Name in einem Inhalt anderer Stufe anders
-  schadet.
+  denen sie steht. Grund: Zählte er null, verlöre er gegen jeden gemessenen, auch ein Gegner, der die anderen stärkt und
+  selbst erst spät trifft (Beispiel aus dem Crucible: Konzept 21, K3). Hat noch kein Gegner getroffen, gilt im Crucible
+  das Blatt allein, außerhalb wenigste LP. *Art vor Mittel (A674):* Hat in diesem Gebiet schon ein Gegner derselben Art
+  (Name) getroffen – in diesem Kampf oder einem früheren –, gilt zuerst die gemessene Gefahr der Art (Mittel über ihre
+  gemessenen Gegner), ihre Unsicherheit die ihrer Treffer; erst ohne sie das Mittel des Kampfs. Grund: Ein zweiter
+  Gegner derselben Art – im Crucible etwa eine zweite Aetheric Charge (Konzept 21, K3) – zählte sonst das Mittel fremder
+  Gegner, obwohl seine Art schon gemessen ist. Gemessen wird je Gegner seine Gefahr je Sekunde bis zu seinem Fall: vom
+  ersten Treffer bis zuletzt in der Gegnerliste gesehen oder zuletzt getroffen – ein gefallener Gegner verdünnt sich
+  nicht über die Zeit nach seinem Tod. Es zählen nur Gegner, die in der Gegnerliste standen; unsichtbare Helfer, die den
+  Namen ihres Bosses tragen und je einmal treffen, blähten die Art sonst auf. Das Gebiet grenzt die Art ein, weil
+  derselbe Name in einem Inhalt anderer Stufe anders schadet.
 - *Vorrang* = Gefahr je Sekunde ÷ LP. Bei gleicher Gefahr ist das „wenigste LP zuerst".
+  - *Offen* (TODO,
+    „Zielart nach Gefahr: Wiederbeleber, Schwäche und Gleichstand der Flächen widersprüchlich beschrieben“): Konzept 21
+    (K3) teilt für dieselbe Regel durch die Zeit bis zum Fall, die eine Schwäche verkürzt, und zählt die LP eines
+    zurückgeholten Gegners zur Gefahr des Wiederbelebers; dieser Abschnitt teilt durch die LP und gibt dem Wiederbeleber
+    keinen Zuschlag („Grenzen“). Im Crucible entscheidet das, ob ein Gegner mit Schwäche vor einem gleich gefährlichen
+    ohne fällt und ob die Lamia im Medusa-Kampf vor ihrem Raise fällt. Ohne Schwäche und ohne Wiederbeleber ordnen beide
+    Fassungen gleich: Die Zeit bis zum Fall ist dann die LP durch denselben Schaden.
 - *Wechsel nur über der Messunsicherheit:* Der Gegner, den er gerade angreift, bleibt, bis ein anderer sicher dringender
   ist: dessen Vorrang abzüglich seiner Unsicherheit über dem eigenen zuzüglich dessen. Die Unsicherheit eines gemessenen
   Werts ist 1/√n bei n Treffern (relative Streuung einer Zählung), die eines angekündigten Treffers null.
-- *Ablesbar:* `DefenseTrace.log` schreibt jeden Wechsel der Führung, höchstens einmal je GCD: „targeting by danger: …
-  first, … per second over … HP". Lebt ein Tank oder ein Heiler neben ihm, gilt wieder seine Zielart. Ein Blaumagier neben ihm
-zählt in der Rolle seiner Mimikry (Status „Aetheric Mimicry: Tank" oder „: Healer"); Job-Rolle allein machte ihn zum
-Damage Dealer. Für alle anderen Jobs gilt seine Zielart, wie er sie am 16.10.2026 für Einzelzielangriffe festgelegt hat.
-- *Die Rolle eines Mitspielers, überall* (A559): Jede Frage nach der Rolle eines Gruppenmitglieds – lebt ein Heiler, wer
-  ist Tank, wem gilt ein Tankbuster, wen heilt RSR zuerst, wem gibt ein Heiler seine Karte – geht über `IsJobCategory`,
-  und dort zählt ein Blaumagier in der Rolle seiner Mimikry, ohne Tank- oder Heiler-Mimikry als magischer Fernkämpfer.
-  Für den Spieler selbst gilt dasselbe schon über `DataCenter.Role`. Bis A559 las nur diese Zielart die Mimikry; ein
-  Mitspieler unter „Aetheric Mimicry: Healer" galt sonst als Damage Dealer: Ein Tank oder Damage Dealer unter RSR
-  öffnete seine Abwehr bei jedem Angriff („Without a living healer …"), und Heilungen warteten nicht auf ihn. Ein
-  Blaumagier-Tank galt nicht als Tank, für die Heilreihenfolge ebenso wenig wie für Tankbuster.
-- *Was vorgeht, wie bisher:* eine Zielart, die ein anderes Plugin über IPC setzt (AutoDuty, PvP-Modus), ein Befehl mit
-  Zielart, die eigene Sortierung einer Aktion (etwa Bewegung), die DoT-Verteilung (oben), die Stopmarker und die Gegner
-  mit Vorrang. Flächenangriffe wählen weiter das Ziel mit den meisten Treffern; nur bei Gleichstand ordnet die Zielart.
+- *Ablesbar:* `DefenseTrace.log` schreibt jeden Wechsel der Führung, höchstens einmal je GCD:
+  „targeting by danger: … first, … per second over … HP".
+- *Wann sie nicht gilt:* Lebt ein Tank oder ein Heiler neben ihm, gilt wieder seine Zielart; ein Blaumagier neben ihm
+  zählt in der Rolle seiner Mimikry („Die Rolle eines Gruppenmitglieds: Blaumagier nach Mimikry“). Für alle anderen Jobs
+  ordnet die Zielart, die er in der Oberfläche wählt, die Einzelzielangriffe ohne DoT (seine Präzisierung vom
+  16.10.2026, „Wahl des DoT-Ziels“).
+- *Was vorgeht:* eine Zielart, die ein anderes Plugin über IPC setzt (AutoDuty, PvP-Modus), ein Befehl mit Zielart, die
+  eigene Sortierung einer Aktion (etwa Bewegung), die DoT-Verteilung („Wahl des DoT-Ziels“), die Stopmarker und die
+  Gegner mit Vorrang. Flächenangriffe wählen weiter das Ziel mit den meisten Treffern. Bei Gleichstand ordnet die
+  Zielart; ob dort die Gefahr oder „wenigste LP“ ordnet, ist offen (TODO,
+  „Zielart nach Gefahr: Wiederbeleber, Schwäche und Gleichstand der Flächen widersprüchlich beschrieben“).
 - *Warum Punkte, nicht Prozent:* Weniger Gegner heißt: den zuerst, der am wenigsten Schaden bis zum Tod braucht. Das
   sind seine LP in Punkten; ein Boss bei 10 % hat meist mehr als ein voller Gegner aus dem Rudel.
 - *Warum „neben ihm":* Sein Grund ist, dass niemand die Gegner hält und niemand heilt. Ein toter Tank oder Heiler hält
@@ -1244,41 +1655,55 @@ hatte einen grund. wenn der grund bei anderer entscheidung besser erfüllt wird,
 - *Die bessere Regel:* zuerst der Gegner mit dem größten Schaden je Sekunde im Verhältnis zur Zeit bis zu seinem Fall
   (Regel von Smith, Ablaufplanung: Sie macht die Summe aus Schaden je Sekunde mal Lebensdauer über alle Gegner am
   kleinsten). Bei gleichem Schaden aller Gegner ist sie „wenigste LP zuerst"; treffen sie verschieden hart, ist sie
-  besser, nie schlechter.
+  bei bekannter, gleichbleibender Gefahr besser, nie schlechter. Gemessen wird der Mittelwert der Vergangenheit; ein
+  Gegner mit einem einzelnen frühen großen Treffer oder ein geschätzter Wert kann die Reihenfolge schlechter machen als
+  „wenigste LP“. Die Wechselschwelle begrenzt das im Rahmen der Messunsicherheit, sie hebt es nicht auf.
 - *Im Kampf, sein Tod in Sägerschrei (04.11.2026, gemessen):* Myrmidonen-Wache etwa 23 bis 39 LP/s bei 606 LP, sechs
   Soldaten je 3 bis 7 LP/s bei 227 LP, Myrmidonen-Marschall 39 LP/s bei 2.424 LP, die Prinzessin 30 LP/s bei 25.452 LP.
   „Wenigste LP" schlägt erst die sechs Soldaten (je etwa 2,5 s), die Wache trifft so rund 15 s länger; die bessere Regel
   schlägt erst die Wache (etwa 7 s). Gerechnet, nicht gemessen: etwa 250 LP weniger Schaden, ein Zehntel seiner LP; er
   starb bei 135 LP.
-- *Gegenthese 1 – zu Beginn ist der Schaden je Gegner unbekannt:* Bis zur Messung gilt gleicher Schaden, also „wenigste
-  LP"; ein angekündigter Treffer (Vorhersage der gegnerischen Zauber) zählt sofort. Widerlegt: nie schlechter als heute.
+- *Gegenthese 1 – zu Beginn ist der Schaden je Gegner unbekannt:* Ohne Messung gilt die Schätzung unter
+  „Ungemessene Gegner“; ein angekündigter Treffer (Vorhersage der gegnerischen Zauber) zählt sofort. Teilweise
+  widerlegt: Außerhalb des Crucible und ohne gemessene Art ordnet die Regel ohne Messung wie „wenigste LP“, also nie
+  schlechter. Mit gemessener Art oder nach dem Blatt ordnet eine Schätzung; sie kann die Reihenfolge schlechter machen
+  als „wenigste LP“ (*Die bessere Regel*), und die Wechselschwelle begrenzt das nur im Rahmen ihrer Unsicherheit.
 - *Gegenthese 2 – Messrauschen lässt das Ziel springen:* Gewechselt wird nur, wenn der Unterschied über der
   Messunsicherheit liegt. Widerlegt.
 - *Gegenthese 3 – ein Gegner, der lädt und spät hart trifft, wirkt harmlos:* Teilweise: Seine Ankündigung zählt, sobald
   er zaubert; ein Treffer ohne Ankündigung erst nach dem ersten Mal.
-- *Gegenthese 4 – Wechsel kosten Laufwege:* wie bisher nur Gegner in Reichweite der Aktion.
-- *Seine Präzisierung des Grundes* (05.11.2026): „wenigste hp zuerst hatte hintergrund, dass besiegte gegner keinen
-  schaden mehr machen, spieler sicherer ist. wenn ein heilergegner andere gegner heilt und so diese länger leben, machen
-  sie mehr schaden, damit größeres risiko für spieler. wenn ein gegner besonders viel schaden macht, gefährdet er auch.
-  das ist ein abwägen, was aktuell am sinnvollsten ist, was optimal den spieler schützt." Maß ist also der Schutz des
-  Spielers, im Augenblick neu abgewogen. Die Regel rechnet deshalb als Gefahr eines Gegners: seinen eigenen Schaden je
-  Sekunde, angekündigte Treffer sofort; bei einem Heiler dazu den Schaden, den die Geheilten durch die längere Lebenszeit
-  machen (geheilte LP durch deinen Schaden auf ihnen, mal ihr Schaden je Sekunde), gemessen an seinen Heilungen; bei
-  einem Wiederbeleber den Schaden des Zurückgeholten über dessen neue Lebenszeit. Schaden an deinen Begleitern zählt wie
-  Schaden an dir (A582); ein Gewicht nach ihrem Bedarf über das Brett ist verworfen (Konzept 21, K3, A660).
-- *Gilt* nach seiner Bedingung für Beastmaster und Blaumagier ohne lebenden Tank und Heiler, wie bisher; gebaut in A541.
-- *Grenzen:* Ein Wiederbeleber unter den Gegnern zählt nicht eigens; seine Wiederbelebung kommt nicht als Heilung an,
-  und messbar wird nur der Schaden des Zurückgeholten. Flächenangriffe wählen weiter das Ziel
-  mit den meisten Treffern, und bei Gleichstand ordnet dort weiter „wenigste LP".
+- *Gegenthese 4 – Wechsel kosten Laufwege:* Kandidaten sind nur Gegner in Reichweite der Aktion.
+- *Seine Präzisierung des Grundes* (05.11.2026):
+  „wenigste hp zuerst hatte hintergrund, dass besiegte gegner keinen schaden mehr machen, spieler sicherer ist. wenn ein heilergegner andere gegner heilt und so diese länger leben, machen sie mehr schaden, damit größeres risiko für spieler. wenn ein gegner besonders viel schaden macht, gefährdet er auch. das ist ein abwägen, was aktuell am sinnvollsten ist, was optimal den spieler schützt." Maß ist also der Schutz des Spielers, im Augenblick neu abgewogen. Die Regel rechnet deshalb als Gefahr eines Gegners: seinen eigenen Schaden je Sekunde, angekündigte Treffer sofort; bei einem Heiler dazu den Schaden, den die Geheilten durch die längere Lebenszeit machen (geheilte LP durch deinen Schaden auf ihnen, mal ihr Schaden je Sekunde), gemessen an seinen Heilungen. Ein Wiederbeleber erhält keinen Zuschlag („Grenzen“). Treffer auf deine Begleiter zählen mit („Der Begleiter zählt mit“).
+- *Gilt* nach seiner Bedingung für Beastmaster und Blaumagier ohne lebenden Tank und Heiler (A541).
+- *Ausgeliefert, und nichts ändert sich?* Wenn nur ein Gegner in Reichweite der Aktion steht: Dann wählt die Regel, was
+  seine Zielart wählte, und die Spurzeile zeigt keinen Wechsel der Führung. Und wenn Flächenangriffe den Kampf tragen:
+  Sie wählen nach der Zahl der Treffer, die Regel ordnet dort nur bei Gleichstand.
+- *Grenzen:* Ein Wiederbeleber unter den Gegnern erhält keinen Zuschlag: Seine Wiederbelebung kommt nicht als Heilung
+  an; messbar wird erst der Schaden des Zurückgeholten, und der zählt bei diesem selbst. Preis: Der Wiederbeleber steht
+  in der Reihe seines eigenen Schadens, und ein Zurückgeholter schlägt eine zweite Lebenszeit lang zu.
 
 **Was im Kampf anders wird:** In einem Rudel aus fünf Gegnern fällt zuerst der, dessen Gefahr je Sekunde im Verhältnis
-zu seinen LP am größten ist; bis ein Gegner gemessen ist, der schwächste. Mit jedem toten Gegner schlägt einer weniger
-auf ihn ein; vorher verteilten sich Einzelzielangriffe nach seiner Zielart, bei „High
-HP" auf den stärksten. Flächenangriffe treffen weiter alle. Gegen einen Boss allein ändert sich nichts.
+zu seinen LP am größten ist; ohne Messung nach der Schätzung unter „Ungemessene Gegner“, außerhalb des Crucible ohne
+gemessene Art der schwächste. Mit jedem toten Gegner schlägt einer weniger auf ihn ein; ohne die Regel gingen
+Einzelzielangriffe nach seiner Zielart, bei „High HP" auf den stärksten. Flächenangriffe treffen weiter alle. Gegen
+einen Boss allein ändert sich nichts.
 - *Preis:* Wechselt das Ziel mit jedem Tod, verliert ein Nahkämpfer Weg zum nächsten, wenn der nicht schon in seiner
-  Reichweite steht; Kandidaten sind ohnehin nur Gegner in Reichweite der Aktion. Sonst kostet die Reihenfolge keinen
-  Schaden: Ein Einzelzielangriff macht auf jedem Ziel denselben (Schluss; DoTs ordnet die Verteilung oben).
+  Reichweite steht (Gegenthese 4). Sonst kostet die Reihenfolge keinen Schaden, solange ein Einzelzielangriff auf jedem
+  Ziel denselben macht (Schluss; DoTs ordnet „Wahl des DoT-Ziels“); eine Schwäche im Crucible ändert das (Konzept 21,
+  K1).
 - *Anfreunden:* Es sucht sein Ziel selbst (A1); die Zielart ordnet nur, wenn mehrere Bestien zugleich fällig sind.
+
+**Optionen und Abwägung im Kampf:** (0) Nullvariante: seine eingestellte Zielart – bei „High HP“ fällt zuerst der
+stärkste, und im Rudel schlagen alle Gegner länger auf ihn. (A) „Wenigste LP in Punkten zuerst“ (seine Vorgabe vom
+04.11.2026): in Sägerschrei erst die sechs Soldaten, die Wache trifft rund 15 s länger. (B) Gebaut: Vorrang nach Gefahr
+je Sekunde durch LP, gewechselt nur über der Messunsicherheit. (C) Wie (B), aber ohne Wechselschwelle: Das Ziel spränge
+mit dem Messrauschen. (D) Für alle Jobs: von ihm verworfen (*Gegenposition, geprüft*). Stärke von (B): Sie erfüllt
+seinen Grund – Schutz des Spielers – besser; gegen das Rudel in Sägerschrei gerechnet rund 250 LP weniger Schaden.
+Schwäche: Eine Schätzung kann schlechter ordnen als (A). Chance: Angekündigte Treffer zählen sofort. Bedrohung: ein
+Gegner, der spät und ohne Ankündigung hart trifft, und der angekündigte Treffer ohne Grenze (offen unter *Gefahr je
+Sekunde eines Gegners*). Bei bekannter, gleichbleibender Gefahr ist (B) nie schlechter als (A), ohne Messung außerhalb
+des Crucible gleich; (0) hält niemanden, (C) verliert Schläge an Wechsel. Es überwiegt (B).
 
 **Blaumagier (sein Vorschlag, geprüft; A526):**
 - *Wo dieselbe Lage:* Allein in der offenen Welt oder beim Lernen von Zaubern in einem Inhalt: kein Tank, kein
@@ -1286,27 +1711,37 @@ HP" auf den stärksten. Flächenangriffe treffen weiter alle. Gegen einen Boss a
   Mighty Guard ist er selbst der Tank; auch dann nimmt jeder tote Gegner Schaden von ihm.
 - *Wo nicht:* In einer Gruppe mit Tank oder Heiler, auch mit Blaumagiern in deren Mimikry (eine Gruppe nur aus
   Blaumagiern), gilt seine Zielart: Ein Tank hält die Gegner. Ohne die Mimikry zählte der Blaumagier-Tank der Gruppe
-  nicht, und die Regel griff, wo sein Grund nicht trägt.
+  nicht, und die Regel griffe, wo sein Grund nicht trägt.
 - *Masked Carnivale:* Die Stufen geben die Gegner vor. Manche reagieren auf den Tod eines anderen; welche, kennt RSR
   nicht, und das gilt für jede Zielart gleich. Gegen einen Gegner allein ändert sich nichts.
-- *DoTs und Flächen:* Song of Torment, Bad Breath und die übrigen DoTs ordnet die Verteilung oben; Flächen treffen
+- *DoTs und Flächen:* Song of Torment, Bad Breath und die übrigen DoTs ordnet „Wahl des DoT-Ziels“; Flächen treffen
   weiter das größte Rudel.
 - *Kein Defekt?* Sein Grund trägt beim Blaumagier allein ebenso. *Option falsch?* Nur, wo ein Blaumagier-Tank neben
   ihm hält; das fängt die Mimikry. *Ausgeliefert, und nichts ändert sich?* Wenn er den Blaumagier nur in Gruppen oder in
   Stufen mit einem Gegner spielt; dann bleibt seine Zielart, und die Spurzeile sagt es.
 
-**Gegenposition, geprüft:**
-- *Nach Schaden je LP ordnen* (wer am härtesten schlägt und am schnellsten fällt, zuerst): zuerst nicht übernommen,
-  weil RSR den Schaden je Gegner nicht maß und seine Vorgabe die LP nannte; seit A541 die geltende Regel, auf seine
-  Frage nach seinem Grund (oben, „Erfüllt eine andere Regel seinen Grund besser?"). Im Rudel gleicher Gegner fällt sie
-  mit „wenigste LP" zusammen.
-- *Für alle Jobs:* von ihm verworfen (Präzisierung oben); für Einzelzielangriffe gilt seine Zielart.
+**Gegenposition, geprüft:** *Für alle Jobs:* von ihm verworfen (seine Präzisierung vom 04.11.2026); für
+Einzelzielangriffe gilt seine Zielart.
 
 **Spur:** Wechselt die Regel zwischen „gilt" und „gilt nicht", schreibt RSR eine Zeile ins `DefenseTrace.log`; die
 Zustandszeile des Beastmasters nennt es ebenfalls.
 
 **Prüfgrad:** statisch am Code; Compile über die CI. Im Kampf: Im Rudel greift er den Gegner mit dem größten Vorrang an,
-ohne Messung den mit den wenigsten LP; die Spurzeilen nennen, ob die Regel gilt, und jeden Wechsel der Führung.
+ohne Messung und ohne gemessene Art außerhalb des Crucible den mit den wenigsten LP; die Spurzeilen nennen, ob die Regel
+gilt, und jeden Wechsel der Führung.
+
+## Die Rolle eines Gruppenmitglieds: Blaumagier nach Mimikry
+
+*Was gilt (A559):* Jede Frage nach der Rolle eines Gruppenmitglieds – lebt ein Heiler, wer ist Tank, wem gilt ein
+Tankbuster, wen heilt RSR zuerst, wem gibt ein Heiler seine Karte – geht über `IsJobCategory`, und dort zählt ein
+Blaumagier in der Rolle seiner Mimikry (Status „Aetheric Mimicry: Tank" oder „: Healer"), ohne Tank- oder Heiler-Mimikry
+als magischer Fernkämpfer. Für den Spieler selbst gilt dasselbe über `DataCenter.Role`. Gilt für jeden Job und jede
+Regel, die nach einer Rolle fragt.
+
+*Begründung:* Nach der Job-Rolle allein wäre ein Blaumagier immer Damage Dealer. Läse nur eine Regel die Mimikry, gälte
+ein Mitspieler unter „Aetheric Mimicry: Healer" als Damage Dealer: Ein Tank oder Damage Dealer unter RSR öffnete seine
+Abwehr bei jedem Angriff („Without a living healer …"), Heilungen warteten nicht auf ihn, und ein Blaumagier-Tank gälte
+weder für die Heilreihenfolge noch für Tankbuster als Tank.
 
 ## Gegner mit Stacheln
 
@@ -1322,23 +1757,71 @@ Ziel eines Angriffs, den der Zustand trifft, solange er steht. Der Text nennt be
   Beastmaster) greifen physisch an, Magierdisziplinen (31) magisch, die Rollen Fernkampf und Heiler (3, 4) aus der Ferne;
   der Blaumagier mit Zaubern jeder Art zählt für alle drei.
 
-Eine Aktion, die genau diesen Zustand entfernt (`TargetStatusNeed`: Quelling Wave des Beastmaster auf Blaze Spikes und
-Needles Out), darf ihn wählen; Bannen geht vor Meiden, weil es die Stacheln für alle beendet. Seine Zauber zählen weiter
-für Flächen und Tankbuster (A566). RSR schreibt je Gegner und Zustand eine Zeile ins `DefenseTrace.log`, wenn es ihn
-meidet. Einstellung „Do not attack enemies whose spikes damage their attackers", ab Werk an; aus greift RSR ihn an wie
-jeden Gegner. Die Liste unverwundbarer Zustände bleibt daneben bestehen und editierbar. Die Regel gilt in PvE und PvP
-gleich (A755, `25-pvp.md`): In PvP gibt Nebula des Revolverklingen-Kämpfers (3051) jedem Angreifer 4.000 Potenz zurück.
+*Offen, mit Preis* (TODO, „Stacheln: Magier und Heiler als Fernangriff, Muster, magische Aktionen der Krieger“):
+- *Aus der Ferne:* Rolle 3 führt im Jobblatt nicht nur Barde, Maschinist und Tänzer, sondern auch alle Magier
+  (Schwarzmagier, Beschwörer, Rotmagier, Piktomant, Blaumagier); Rolle 4 sind die Heiler (ClassJob, xivapi v2,
+  16.12.2026). Nach dieser Zuordnung greifen Magier und Heiler zugleich magisch und aus der Ferne an. Der Rückwurf
+  „ranged attacks" (Veil of the Whorl 478, „Reflecting damage dealt by ranged attacks.") trifft aber physische
+  Fernangriffe: Bei Leviathan trägt der Kopf 478 und der Schwanz Mantle of the Whorl 477 („Reflecting damage dealt by
+  magic attacks."), und Magier und Heiler schlagen den Kopf (consolegameswiki, „The Whorleater (Hard)", wörtlich gelesen
+  16.12.2026: „casters will want to focus on the head, and ranged players will be on the tail"). Nach der Regel ist für
+  Magier und Heiler keiner der beiden Teile ein Ziel, solange beide Zustände stehen – in The Whorleater (Hard, Extreme,
+  Unreal) entfällt ihr Schaden, bis der Spieler die Einstellung abschaltet oder selbst drückt. Konstruktion: aus der
+  Ferne greift an, wer einer Kriegerdisziplin (30) mit Rolle 3 angehört (Barde, Maschinist, Tänzer); der Blaumagier
+  zählt weiter für alle drei Arten.
+- *Magische Aktionen der Krieger:* Paladin, Dunkelritter, Schnitter und Ninja sind Kriegerdisziplinen und führen Aktionen,
+  die das Aktionsblatt als magisch führt (`AttackType` 5: Holy Spirit 7384, Confiteor 16459, Edge of Shadow 16470, Harpe
+  24386, Raiton 2267; xivapi v2, 17.12.2026). Nach der Disziplin gelten sie als physisch; gegen einen Gegner mit
+  magischem Rückwurf (Reflect, Repelling Spray 342, 556, 558, Mantle of the Whorl) nimmt der Spieler mit ihnen den
+  Rückwurf. Der Wert 5 ist verlässlich, wo das Blatt ihn führt – das Konzept benutzt ihn für Quelling Wave selbst; die
+  Unzuverlässigkeit unter „Verworfen" (d) betrifft den Wert 0. Konstruktion: Eine Aktion mit `AttackType` 5 gilt in
+  beiden Richtungen als magisch, jede andere nach der Disziplin.
+- *Muster:* Zwei Stachelzustände trifft keines der genannten Muster: Ice Spikes 1307 und 1720 („Upon taking physical
+  damage, sharpened spikes deal ice damage to the attacking opponent, potentially slowing them."; Status ganz gelesen,
+  xivapi v2, 16./17.12.2026). RSR schlägt einen Gegner unter ihnen weiter und nimmt mit jedem physischen Angriff den
+  Rückwurf. Konstruktion: das Muster um „deal … damage to the attacking opponent" mit „Upon taking physical damage"
+  (physisch) ergänzen und gegen das ganze Statusblatt prüfen. Magitek Field 2166 („Magic attacks are being absorbed and
+  reflected.") treffen die Muster dagegen: „reflected" mit „Magic"; RSR meidet ihn bei magischem Angriff
+  (`StatusHelper.CounteredAttacks`).
 
-*Rückgabe (A755):* „Inflicting a portion of sustained damage back to its source" trägt als Zustand eines Gegners heute
-nur Nebula in PvP (3051, Revolverklingen-Kämpfer, 8 s). Dieselbe Formulierung führen Spielerzustände in PvE (Vengeance
-89, Damnation 3832), Wuk Lamats Rollenspiel-Zustände Br'aax Pulse (3784) und Blood of the Br'aax (4170, BossModReborn
-`TakingAStand.cs`) und Schiltron (3631, Herkunft unbelegt). Bis A755 traf das Textmuster sie nicht; gegen Nebula schlug RSR in PvP weiter
-und nahm je Angriff 4.000 Potenz zurück. Welche Angriffe sie trifft, nennt der Text nicht; sie zählt deshalb für jeden.
-Statusblatt, xivapi v2, 13.11.2026.
+Eine Aktion, die genau diesen Zustand entfernt (`TargetStatusNeed`: Quelling Wave des Beastmaster auf Blaze Spikes und
+Needles Out), darf ihn wählen; Bannen geht vor Meiden, weil es die Stacheln für alle beendet. Sie erreicht ihn, obwohl
+er nicht in der Gegnerliste steht: Die Prüfung, ob eine Aktion ein Ziel erreicht, lässt einen Gegner mit Stacheln zu,
+wenn die Aktion jeden seiner Zustände entfernt, die deine Angriffsart zurückwerfen (`ActionTargetInfo.RemovesSpikesOf`);
+trägt er einen weiteren, den sie nicht nennt, bliebe der Rückwurf nach dem Bannen stehen, und sie wählt ihn nicht. Das
+gilt auch für ein Ziel, das die Rotation oder der Spieler vorgibt, und für den Einsatz als Schaden ohne Prüfung des
+Zustands. *Unbelegt:* ob der Treffer, der die Stacheln entfernt, selbst noch ihren Rückwurf auslöst; Preis, wenn ja: ein
+Rückwurf statt einem je Schlag, bis sie ablaufen. Seine Zauber zählen weiter für Flächen und Tankbuster (A566). RSR
+schreibt je gemiedenem Gegner eine Zeile ins `DefenseTrace.log` („target: X left alone“), mit Namen und Id des ersten
+seiner Zustände, der deine Angriffsart zurückwirft, den Arten, die er trifft, deinen und seiner Restzeit; derselbe
+Gegner bekommt eine weitere erst, nachdem kein Gegner mehr gemieden wurde. Einstellung „Do not attack enemies whose
+spikes damage their attackers", ab Werk an; aus greift RSR ihn an wie jeden Gegner. Die Regel gilt in PvE und PvP gleich
+(A755).
+
+*Stacheln sind keine Unverwundbarkeit:* Upstreams eingebaute Liste unverwundbarer Zustände
+(`StatusLists.InvincibleStatus`, gemessen 19.12.2026) führt Needles Out 5145, Paralyzing Spikes 5434 und Blaze Spikes
+5465. Zählten sie als unverwundbar, fiele ein Gegner darunter vor der Stachelprüfung aus jeder Liste: Quelling Wave
+fände ihn nie, und mit der Einstellung aus griffe RSR ihn nicht an, obwohl ihr Text sagt „Off: RSR attacks it and takes
+the damage it returns". Ein Zustand, dessen Wirktext Angreifer trifft (Muster unter *Dass er trifft*), zählt deshalb
+nicht als unverwundbar, solange er nur aus der eingebauten Liste kommt (`StatusHelper.IsListedInvincible`); einen, den
+der Spieler selbst einträgt, zählt RSR wie eingetragen. Der Gegner nimmt Schaden – sonst bräuchte er keinen Rückwurf –,
+und wer ihn schlägt, bekommt ihn zurück: Das beantwortet die Stachelregel mit ihrer Einstellung. Die Liste bleibt
+editierbar. Der Sahagin piece mit Paralyzing Spikes bleibt unabhängig davon gesperrt, solange Ymir lebt und die
+Einstellung „Crucible of the Unbroken - Ymir logic" an ist (`EncounterImmunity`). *Verworfen:* die drei Ids aus der
+eingebauten Liste streichen – Upstream kann den nächsten Stachelzustand dort eintragen, und jede Streichung ist eine
+Fork-Zeile in Upstreams Datei; die Unverwundbarkeit vor der Stachelprüfung belassen und nur die Reihenfolge tauschen –
+ein wirklich unverwundbarer Gegner mit Stacheln käme in die Stachelliste, und das Bannen träfe ein Ziel ohne Schaden.
+
+*Rückgabe (A755):* „Inflicting a portion of sustained damage back to its source" trägt als Zustand eines Gegners nur
+Nebula in PvP (3051; Wirkung und Betrag: Konzept 25, „PvP: Einschränkungen“). Dieselbe Formulierung führen
+Spielerzustände in PvE (Vengeance 89, Damnation 3832), Wuk Lamats Rollenspiel-Zustände Br'aax Pulse (3784) und Blood of
+the Br'aax (4170, BossModReborn `TakingAStand.cs`) und Schiltron (3631, Herkunft unbelegt). Das Textmuster trifft sie
+(A755); ohne es schlüge RSR in PvP gegen Nebula weiter und nähme mit jedem Angriff den Rückwurf. Welche Angriffe sie
+trifft, nennt der Text nicht; sie zählt deshalb für jeden. Statusblatt, xivapi v2, 13.11.2026.
 
 *Im Kampf (A588):* Im Drachen-Kampf von Brett 5 legt sich der barbmole piece „Needles Out" an („Damage taken is reduced
-while countering physical attacks"; BossModReborn 27be42256: „reflect with a stacking bleed when attacked"). Bis A588
-traf das Textmuster nur „damage to attackers": Der Beastmaster schlug ihn weiter und sammelte Blutungen. Jetzt meidet er
+while countering physical attacks"; BossModReborn 27be42256: „reflect with a stacking bleed when attacked"). Das Textmuster
+trifft nicht nur „damage to attackers"; träfe es nur dies, schlüge der Beastmaster ihn weiter und sammelte Blutungen. Er meidet
 ihn, und Quelling Wave darf ihn wählen: Sie „removes one beneficial status from target" (Wirktext 44900), und Needles Out
 ist ein positiver Zustand (`StatusCategory` 1). Sie ist ein Zauber (`AttackType` 5, magisch), der physische Gegenangriff
 trifft dich dabei nicht. *Unbelegt:* ob das Spiel Needles Out wählt, wenn der Gegner mehrere positive Zustände trägt.
@@ -1349,8 +1832,8 @@ zweimal 4 bis 6 s) und nimmt in dieser Zeit den Gegenangriff auf seine Schläge.
 *Belege:* Statusblatt (xivapi v2, 05.11.2026): Blaze Spikes 197, 4579, 5465; Ice Spikes 198 („sometimes slowing"),
 2528; Shock Spikes 199, 2406 („sometimes stunning"), 2263; Paralyzing Spikes 5434; Veil of the Whorl 1724. Im Crucible
 legen sie sich drei Gegner mit eigener Aktion an (`XBMBattleDetailAction`, Ziel „Self"): snoll piece (Ice Spikes 2528),
-drake piece (Blaze Spikes 5465), Sahagin piece (Paralyzing Spikes 5434). Upstream führt 5465 und 5434 als unverwundbar
-(30.09.2026, A229; 5434 dazu in der Ymir-Regel, `EncounterImmunity`). Daedalus 74659a6 im Feld (v0.1.112): ein
+drake piece (Blaze Spikes 5465), Sahagin piece (Paralyzing Spikes 5434). Upstream führt 5465 und 5434 in der Liste unverwundbarer
+Zustände (5465 seit 30.09.2026, A229; 5434 dazu in der Ymir-Regel, `EncounterImmunity`). Daedalus 74659a6 im Feld (v0.1.112): ein
 Beastmaster schlug den drake piece durch Blaze Spikes und starb am Rückwurf. Gegenangriff und Rückwurf (A588, xivapi
 v2, 05.11.2026): jeden Angriff Freezing, Burning, Cutting, Burying, Drowning, Shocking und Unrelenting Counter (948 bis
 954), Chiten 1240, Wreath of Ice 4316, Perfect Defense 5376 und 5377, Retaliation 2184; physische Needles Out 5145,
@@ -1358,38 +1841,51 @@ Repelling Spray 555 und 557, Push Back 870, Counter 519; magische Repelling Spra
 und 2337, Mantle of the Whorl 477, Magitek Field 2166, Fire-, Ice- und Lightning Convergence 1275 bis 1277 („-aspected");
 aus der Ferne Veil of the Whorl 478. Quelling Wave: `ActionCategory` 2 („Spell"), `AttackType` 5 (Aktionsblatt 44900).
 
-*Begründung:* Der Rückwurf trifft mit jedem Schlag sicher; wie viel, nennt kein Blatt. Warten, bis die Stacheln ablaufen
-oder gebannt sind, kostet Schaden, keine LP – Sicherheit vor Schaden. Die Erkennung am Wirktext statt an einer Liste
-deckt jeden Stachelzustand, auch einen künftigen.
+*Begründung:* Der Rückwurf trifft mit jedem Schlag sicher; in PvE nennt kein Blatt, wie viel. Warten, bis die Stacheln
+ablaufen oder gebannt sind, kostet Schaden und damit Kampfzeit, in der der Gegner weiter angreift; der Rückwurf kostet
+LP mit jedem eigenen Schlag, sicher – Sicherheit vor Schaden, solange Stacheln nicht den ganzen Kampf stehen (Gegenthese
+1). Die Erkennung am Wirktext statt an einer Liste deckt jeden Zustand, dessen Text eines der Muster trägt, auch einen
+künftigen; einen Zustand mit anderer Formulierung erst, wenn das Muster ihn kennt (Ice Spikes 1307 und 1720,
+„Offen, mit Preis“,
+*Muster*).
 
-*Verworfen:* (a) Upstreams Liste um 2528 und die übrigen ergänzen: ein neuer Stachelzustand fehlte wieder, und das Bannen
-bliebe blockiert. (b) Den Gegner nur nach hinten reihen: Der einzige Gegner mit Stacheln würde weiter geschlagen – genau
-Daedalus' Feldfall. (c) Den Rückwurf messen und gegen eine Schwelle wägen: eine Zahl ohne Herleitung, und das Warten
-kostet keine LP. (d) Die Angriffsart je Aktion statt je Job (A588): Das Aktionsblatt führt sie nicht verlässlich – die
-Äxte und der Auto-Angriff des Beastmaster tragen `AttackType` 0 und treffen als Hieb (A586). Die Disziplin des Jobs
-trifft jede seiner Aktionen; es bleibt, dass eine magische Aktion eines Kriegers (etwa Quelling Wave) einen Gegner mit
-physischem Gegenangriff nur wählt, wenn sie seinen Zustand entfernt. (e) „Radiant Shield" 313 („Increasing physical
-damage taken by attackers") und Arm's Length 2172 („Weakening enemies when attacked") mitnehmen: Sie schwächen den
-Angreifer, sie fügen ihm keinen Schaden zu; die Einstellung nennt Schaden, und ihr Text bindet. (f) Elementbezogene
-Rückwürfe („-aspected") für Krieger mitzählen: Ihre Waffenfertigkeiten tragen in der Regel kein Element. *Unbelegte
-Annahme;* ein Krieger mit elementarem Angriff (Ninjutsu) schlägt einen solchen Gegner dann, bis der Rückwurf trifft.
+*Verworfen:* (a) Upstreams Liste um 2528 und die übrigen ergänzen: ein neuer Stachelzustand fehlte wieder, und das
+Bannen bliebe blockiert. (b) Den Gegner nur nach hinten reihen: Der einzige Gegner mit Stacheln würde weiter geschlagen
+– genau Daedalus' Feldfall. (c) In PvE den Rückwurf messen und gegen eine Schwelle wägen: eine Zahl ohne Herleitung, den
+Betrag je Schlag nennt dort kein Blatt. In PvP nennt ihn das Blatt (Nebula); die Abwägung dort ist offen (TODO,
+„PvP: Nebula auch vor einem sicheren Kill gemieden“; Konzept 25, „PvP: Einschränkungen“). (d) Die Angriffsart je
+Aktion statt je Job (A588): Das Aktionsblatt führt sie nicht verlässlich – die Äxte und der Auto-Angriff des Beastmaster tragen
+`AttackType` 0 und treffen als Hieb (A586). Gilt die Disziplin des Jobs für jede seiner Aktionen, wählt eine magische
+Aktion eines Kriegers (etwa Quelling Wave) einen Gegner mit physischem Gegenangriff nur, wenn sie seinen Zustand
+entfernt, und trifft einen Gegner mit magischem Rückwurf; den zweiten Fall und seine Konstruktion nennt
+„Offen, mit Preis“ (*Magische Aktionen der Krieger*). (e) „Radiant Shield" 313
+(„Increasing physical damage taken by attackers") und Arm's Length 2172 („Weakening enemies when attacked") mitnehmen:
+Sie schwächen den Angreifer, sie fügen ihm keinen Schaden zu; die Einstellung nennt Schaden, und ihr Text bindet. (f)
+Elementbezogene Rückwürfe („-aspected") für Krieger mitzählen: Ihre Waffenfertigkeiten tragen in der Regel kein Element.
+*Unbelegte Annahme;* ein Krieger mit elementarem Angriff (Ninjutsu) schlägt einen solchen Gegner dann, bis der Rückwurf
+trifft.
 
 *Gegenthese 1:* Dauerhafte Stacheln halten den Kampf an. Teilweise widerlegt: Die bekannten legt sich der Gegner mit
 einer eigenen Aktion an, und eine Aktion, die sie entfernt, bleibt erlaubt; die Spurzeile sagt, warum RSR wartet, und mit
 der Einstellung oder einem eigenen Schlag greift der Spieler an. Es bleibt: Gegen Stacheln ohne Ablauf und ohne Bannen
 steht RSR, bis er eingreift.
-*Gegenthese 2:* Ein Tank, der nicht schlägt, verliert die Feindseligkeit. Teilweise widerlegt: Wer mit RSR spielt, schlägt
-ebenso nicht, die Feindseligkeit bleibt beim Höchsten; Fähigkeiten ohne Schaden (Provokation) bleiben. Es bleibt: Ein
-Spieler ohne RSR schlägt weiter und kann sie ziehen; Preis: ein Treffer auf ihn, bis die Stacheln fallen.
+*Gegenthese 2:* Ein Tank, der nicht schlägt, verliert die Feindseligkeit. Teilweise widerlegt: Fähigkeiten ohne Schaden
+(Provokation) bleiben ihm. Es bleibt: Wer weiter schlägt – ein Spieler, der Stacheln nicht meidet, oder der Begleiter
+eines Beschwörers –, kann sie ziehen; Preis: die Angriffe des Gegners auf ihn, solange die Stacheln stehen, nicht nur
+ein Treffer. Für ein ganzes Rudel um den Tank gilt die Lage unter „Gegner, die keine Fläche treffen darf“.
 *Gegenthese 3 (ausgeliefert, und nichts ändert sich):* Das Bannen fände den Gegner weiterhin nicht, weil die Gegnerliste
-ihn ausschließt. Widerlegt: Gegner mit Stacheln stehen in einer eigenen Liste, aus der nur Aktionen wählen, die einen
-ihrer Zustände entfernen – wie die Figuren, die nur Heilung besiegt (A516).
+ihn ausschließt. Sie hielte ohne zwei Konstruktionen: Die Prüfung, ob eine Aktion ein Ziel erreicht, ließe nur Gegner
+der Gegnerliste zu (`CanUseTo`), und Upstreams Unverwundbarkeitsliste nähme Blaze Spikes und Needles Out vor der
+Stachelprüfung aus. Widerlegt mit beiden: Gegner mit Stacheln stehen in einer eigenen Liste, aus der nur Aktionen
+wählen, die jeden ihrer Stachelzustände entfernen, und dieselbe Bedingung lässt sie in der Prüfung des Ziels zu; ein
+Stachelzustand aus der eingebauten Liste macht nicht unverwundbar („Stacheln sind keine Unverwundbarkeit“). Ob das Spiel
+den Zustand bannt, wenn der Gegner mehrere positive Zustände trägt, bleibt unbelegt (*Im Kampf*).
 
 ## Gegner, die deine Seite pariert
 
 *Was gilt (A734):* Ein Gegner mit „Gerichtete Parade" (Status 680, Directional Parry), der dich nicht selbst im Visier
-hat, ist kein Ziel deiner Angriffe, solange du auf einer Seite stehst, die er schützt, und ein anderer Gegner anwählbar
-ist. Steht keiner sonst zur Wahl, bleibt er Ziel, wie bisher. Gilt für jeden Job.
+hat, ist kein Ziel deiner Angriffe, solange du auf einer Seite stehst, die er schützt, und ein anderer Gegner angreifbar
+ist (A734: „solange ein anderer angreifbar ist"). Steht keiner sonst zur Wahl, bleibt er Ziel. Gilt für jeden Job.
 - *Die Seite:* der Viertelkreis um seine Blickrichtung, in dem du stehst – vorn, hinten oder seitlich, getrennt an den
   Diagonalen. Welche Seiten er schützt, steht in den unteren Bits des Zusatzwerts des Status: 1 vorn, 2 hinten, 4 und 8
   die Seiten (BossModReborn `Components/DirectionalParry`, 2087153c2, Werkzeugquelle; dort ist offen, welches Bit links
@@ -1402,14 +1898,33 @@ ist. Steht keiner sonst zur Wahl, bleibt er Ziel, wie bisher. Gilt für jeden Jo
   freien Seite stehst; dann ist er wieder Ziel. Du wirst nicht bewegt (seine Vorgabe: nichts, was dich für Schaden aus
   einer sicheren Position holt); BossMods KI geht mit einem Modul selbst auf die freie Seite.
 - *Ausgenommen:* ein Gegner, der dich im Visier hat. Er dreht sich zu dir, jede Seite, auf die du gehst, ist vorn; der
-  Tank hält ihn so (BossModReborn gibt dort ebenso keine Hinweise). Und Flächen: Sie treffen ihn weiter, wo sie ohnehin
-  fallen – pariert wird nur dein Treffer auf ihn, die anderen Gegner trifft die Fläche voll.
+  Tank hält ihn so. Und Flächen: Sie treffen ihn weiter, wo sie ohnehin fallen – pariert wird nur dein Treffer auf ihn,
+  die anderen Gegner trifft die Fläche voll.
+- *Offen, mit Preis* (TODO, „Gerichtete Parade: Gegner, der dich im Visier hat, und anderer Gegner außer Reichweite“):
+  Die Ausnahme „hat dich im Visier“ begründet, dass Gehen nichts nützt, nicht dass Schlagen lohnt. Schützt er vorn und
+  hat er dich im Visier, stehst du immer vorn, und jeder Schlag wird pariert, so im zweiten Lauf unter *Warum*. Gerade
+  dann wäre ein anderer angreifbarer Gegner das bessere Ziel. Übernommen ist die Ausnahme aus BossModReborn, wo sie
+  Positionshinweise betrifft (dort keine Hinweise, solange er den Spieler im Visier hat), nicht die Zielwahl. Gegen den
+  Wechsel spräche beim Tank die Feindseligkeit: ob ein parierter Schlag sie hält, belegt keine Quelle. Konstruktion: die
+  Regel auch dann anwenden, wenn er dich im Visier hat, beim Tank erst nach dieser Prüfung. Ebenso offen: ob ein anderer
+  Gegner, der angreifbar, aber außer Reichweite deiner Aktionen steht, „zur Wahl steht“ – dann wirkt RSR beim Nahkämpfer
+  gar nichts statt Schlägen ohne Schaden, die eine Kombo fortsetzen können (ob ein parierter Schlag die Kombo fortsetzt,
+  ist unbelegt).
+- *Optionen und Abwägung im Kampf:* (0) Nullvariante: weiter auf ihn schlagen – im zweiten Lauf vom 11.11.2026 gingen
+  zwölf Angriffe in 11 s ins Leere. (A) Gebaut: kein Ziel, solange du auf einer geschützten Seite stehst und ein anderer
+  Gegner angreifbar ist. (B) Dich auf die freie Seite bewegen: Das holte dich für Schaden aus einer sicheren Position
+  (seine Vorgabe). (C) Ganz aus der Zielwahl nehmen: unter *Ausgeschlossen*. Stärke von (A): Jeder Schlag trifft einen
+  Gegner mit Schaden. Schwäche: Kombo oder DoT auf dem neuen Ziel beginnen neu. Chance: BossMods KI geht mit Modul
+  selbst auf die freie Seite. Bedrohung: die Ausnahme „hat dich im Visier“ (offen unter *Offen, mit Preis*). (0)
+  verschenkt bis rund 20 s Schaden je Status, (B) bricht seine Vorgabe, (C) nimmt dem Beastmaster das Ziel seiner
+  Begleiter. Es überwiegt (A).
 - *Gegenthese 1 – Der Zielwechsel kostet die Kombo oder einen DoT:* Ein Schlag ohne Schaden kostet mehr als ein
   Kombo-Schritt auf einem anderen Ziel; die Zielwahl nimmt den nächsten nach ihrer Art.
-- *Gegenthese 2 – Die Tötungsregel will ihn zuerst:* Eine Regel „zuerst" (Konzept 03, „Tötungsregeln") bleibt bestehen,
+- *Gegenthese 2 – Die Tötungsregel will ihn zuerst:* Eine Regel „zuerst" („Tötungsregeln: zuerst, gemeinsam, erst danach“) bleibt bestehen,
   aber ein parierter Schlag bringt seinen Fall nicht näher; mit einem anderen Ziel fällt der Rest der Gruppe früher.
 - *Gegenthese 3 (ausgeliefert, und nichts ändert sich):* Ist er der einzige Gegner, bleibt er Ziel; dann schlägt RSR
   weiter ins Leere, und nur ein Schritt auf die freie Seite hilft – den macht BossMods KI mit Modul, sonst er selbst.
+  Hat er dich im Visier, bleibt er nach *Ausgenommen* Ziel, auch neben einem anderen Gegner („Offen, mit Preis“).
 - *Ausgeschlossen:* den Gegner ganz aus der Zielwahl nehmen wie Stacheln – der Beastmaster könnte seine Begleiter nicht
   mehr auf ihn lenken, und deren Angriffe pariert er nicht.
 
@@ -1419,20 +1934,40 @@ ist. Steht keiner sonst zur Wahl, bleibt er Ziel, wie bisher. Gilt für jeden Jo
 Wirkgebiet ihn einschließt, sucht sich einen anderen Mittelpunkt oder wartet – für jeden Job, Kreis, Kegel, Linie und
 Ring nach der Form der Aktion (`GetCanTarget`), Flächen um dich ebenso wie um ein Ziel oder einen Bodenpunkt. Solche
 Gegner sind:
-- Gegner mit Stacheln (oben, A571): Eine Fläche löst den Rückwurf so sicher aus wie ein Einzelschlag.
+- Gegner mit Stacheln („Gegner mit Stacheln“, A571): Eine Fläche löst den Rückwurf so sicher aus wie ein Einzelschlag.
 - Gegner mit Stopp-Markierung, solange „Never attack targets with stop markers" an ist: Der Text der Einstellung bindet,
   und eine Fläche, die einen markierten Gegner trifft, greift ihn an (Upstream schloss ihn nur als Ziel aus; die Fläche
   weckte etwa einen Schlafenden). Das gilt auch in PvP; Upstream nahm PvP ohne technischen Grund aus (A755).
 - Im Crucible die Eier des Zu, solange der Zu lebt (Konzept 21, K12).
-- Gegner, die eine Tötungsregel zurückhält (unten, „Tötungsregeln"), wo die Regel es sagt: Eine Fläche ließe sie zu
+- Gegner, die eine Tötungsregel zurückhält („Tötungsregeln: zuerst, gemeinsam, erst danach“), wo die Regel es sagt: Eine Fläche ließe sie zu
   früh oder am falschen Ort fallen.
 Gegner, die nur unverwundbar sind, gehören nicht dazu: Sie zu treffen kostet nichts.
 
 *Begründung:* Die Gefahr liegt im Treffer, nicht in der Zielwahl; eine Regel, die nur das Ziel ausschließt, lässt jede
-Fläche durch. Eine Fläche ohne den Gegner kostet Schaden, keine LP.
+Fläche durch. Eine Fläche mit anderem Mittelpunkt kostet Schaden; eine Fläche, die wartet, dazu die Kampfzeit, in der
+die übrigen Gegner weiter angreifen.
 
-*Verworfen:* (a) Nur das Ziel ausschließen (Stand bis A571): Jede Fläche trifft weiter. (b) Flächen ganz sperren, solange
+*Offen, mit Preis* (TODO, „Tank im Rudel: Fläche um sich trotz eines Gegners, den keine Fläche treffen darf“): Für einen
+Tank ist die Fläche um ihn das Mittel, die Feindseligkeit eines Rudels zu halten, und um ihn gibt es keinen anderen
+Mittelpunkt. Ein einziger Gegner im Radius mit Stacheln, Stopp-Markierung oder einer Tötungsregel sperrt jede Fläche um
+den Tank; die übrigen Gegner des Rudels gehen auf Heiler und Schadensklassen. Wie oft Gegner in Gruppeninhalten Stacheln
+oder einen Rückwurf tragen, belegt „Gegner mit Stacheln“ nur für Leviathan (The Whorleater, Hard, Extreme, Unreal); die
+übrigen dort genannten Gegner stehen im Crucible. Konstruktion: für den Tank die Bilanz je Lage – Rückwurf auf ihn gegen
+ein Rudel auf der Gruppe – und danach die Fläche um ihn zulassen, wo der Rückwurf weniger kostet; bei Stopp-Markierung
+bindet der Text der Einstellung.
+
+*Verworfen:* (a) Nur das Ziel ausschließen (A571): Jede Fläche trifft weiter. (b) Flächen ganz sperren, solange
 ein solcher Gegner lebt: Auch eine Fläche weit weg von ihm entfiele.
+
+*Optionen und Abwägung im Kampf:* (0) Nullvariante: Nur das Ziel ausschließen, wie (a) – jede Fläche trifft weiter, ein
+Rückwurf der Stacheln trifft dich, eine markierte Puppe oder ein Schläfer wacht auf. (A) Gebaut: Die Fläche sucht einen
+anderen Mittelpunkt oder wartet. (B) Flächen sperren, solange ein solcher Gegner lebt, wie (b). (C) Für den Tank die
+Fläche um ihn nach der Bilanz je Lage (die Konstruktion unter *Offen, mit Preis*). Stärke von (A): kein Treffer auf
+einen Gegner, den RSR nicht angreifen darf, bei jeder Form. Schwäche: Ein anderer Mittelpunkt kostet Schaden, Warten
+Kampfzeit. Chance: Dieselbe Liste dient Stacheln, Stopp-Markierung, Eiern und Tötungsregeln. Bedrohung: der Tank im
+Rudel, dessen Fläche um ihn keinen anderen Mittelpunkt hat. (0) löst den Rückwurf oder den Bruch der Einstellung aus,
+(B) verliert auch die Flächen weit weg. Für Schadensklassen und Heiler überwiegt (A); für den Tank überwiegt (C), offen,
+bis die Bilanz gerechnet ist.
 
 *Gegenthese 1:* Ein Gegner wandert in die Fläche, nachdem sie ausgelöst ist. Nicht abwendbar: RSR prüft beim Auslösen;
 eine Fläche mit Wirkzeit trifft, wer bei ihrem Ende darin steht. Preis: ein Treffer, so selten wie ein Gegner, der in der
@@ -1440,64 +1975,151 @@ Wirkzeit in den Kreis läuft.
 *Gegenthese 2:* Die Kegelprüfung um dich nimmt die Blickrichtung erst nach der Entfernung; ein Gegner hinter dir sperrt
 dann einen Kegel, den er nicht träfe. Widerlegt: Wie bei den Zielen der Fläche zählt `FilterAffectsByFacing` nur, wer im
 Kegel steht.
-*Gegenthese 3 (ausgeliefert, und nichts ändert sich):* Der Gegner steht in keiner Liste, die die Fläche liest. Widerlegt:
-Die Liste `DataCenter.UntouchableHostiles` baut der Zielabgleich jeden Takt aus allen Gegnern in Reichweite, auch denen,
-die die Gegnerliste ausschließt.
+*Gegenthese 3 (ausgeliefert, und nichts ändert sich):* Der Gegner steht in keiner Liste, die die Fläche liest.
+Widerlegt: Die Liste `DataCenter.UntouchableHostiles` baut der Zielabgleich jeden Takt aus denselben Gegnern, aus denen
+er die Gegnerliste baut – bis 48 Yalm, in Sichtlinie von deiner Augenhöhe, nicht unverwundbar –, auch aus denen, die die
+Gegnerliste danach ausschließt. Ein Gegner hinter einer Wand oder unter einem Zustand der Unverwundbarkeit fehlt in
+beiden Listen; ob eine Fläche ihn trifft und ob ein unverwundbarer Gegner mit Stacheln zurückwirft, ist unbelegt. Preis,
+wenn ja: ein Rückwurf, so selten wie ein solcher Gegner im Radius.
 
 ## Flächen, die Gegner treffen, und Gegner, die noch nicht kämpfen
 
 *Was gilt (A826):* Eine Aktion, die Gegner um dich trifft, ist ein Angriff, auch wenn sie dazu heilt: „AoE usage: Off"
 sperrt sie, und „Don't pull new enemies with AoE" lässt sie nicht los, solange ihr Wirkgebiet einen Gegner einschließt,
-der noch nicht kämpft (kein Ziel). Beides gilt für jede Fläche – um dich, um ein Ziel, auf einem Bodenpunkt –, für jeden
-Job, auch wenn die Rotation die Mindestzahl der Fläche überspringt (`skipAoeCheck`).
+der noch nicht kämpft: der weder ein Ziel hält noch im Kampf steht (das Kampfkennzeichen seiner Figur,
+`ObjectHelper.InCombat`; `DataCenter.NotFightingYet`, für die Flächen, die Zielwahl und die Schlafregel gleich). Eine
+Trainingspuppe kämpft nie „noch nicht“ („Trainingspuppen kämpfen nie und ziehen nichts“). Beides gilt für jede Fläche –
+um dich, um ein Ziel, auf einem Bodenpunkt –, für jeden Job, auch wenn die Rotation die Mindestzahl der Fläche
+überspringt (`skipAoeCheck`).
 
 *Seine Meldung (15.11.2026):* „assise zählt anscheinend nicht zu den aoes, die man ausschalten kann, damit keine neuen
 mobs gepullt werden". Assise (Assize, 3571) richtet laut Wirktext Schaden an „all nearby enemies" an (20 y) und heilt
 dazu die Gruppe.
 
-*Ursache, am Code:*
-- RSR stuft eine Aktion als freundlich ein, wenn sie Verbündete oder die Gruppe anvisiert oder, ohne Gegnerziel, mehr
-  als 5 y um dich wirkt (`CustomRotation.LoadActionSetting`). Assise und Makrokosmos (Macrocosmos, 25874) fallen darunter;
-  für freundliche Aktionen gilt „AoE usage" nicht, und unberührbare Gegner (Stopp-Markierung) schützt die Fläche
-  nicht. Holy, Holy III und Flammenwerfer hat Upstream von Hand auf feindlich gestellt; die Klasse blieb offen. Erhoben
-  am Spielblatt (ffxiv-datamining, 15.11.2026): Von den 195 Job-Aktionen dieser Einstufung richten laut Wirktext 26
-  selbst Schaden an Gegnern um dich an; außerhalb des Blaumagiers und des PvP diese vier und König der Kronen (Lord of
-  Crowns, 7444, Karte des Astrologen), dazu Flammenwerfer im Kegel. Die Sterndetonation lässt ihn an anderem Ort
-  anrichten (unten, A832). Ohne den Filter „Spieleraktion" gezählt: Sterndetonation und König der Kronen führt das Blatt
-  nicht als solche, RSR stuft sie trotzdem ein.
-- „Don't pull new enemies with AoE" liest nur die Zählung des allgemeinen Pfads: Ein Mittelpunkt, dessen Fläche einen
-  Gegner ohne Ziel trifft, zählt 0. Die Flächen um dich prüfen den Schalter gar nicht (Überwältigen, Totale Eklipse,
-  Holy und jede andere), und mit `skipAoeCheck` ist die Mindestzahl 0 – ein Mittelpunkt mit 0 ging durch.
+*Ursache (A826):*
+- RSR stufte eine Aktion als freundlich ein, wenn sie Verbündete oder die Gruppe anvisiert oder, ohne Gegnerziel, mehr
+  als 5 y um dich wirkt (`CustomRotation.LoadActionSetting`); für freundliche Aktionen gilt „AoE usage" nicht, und
+  unberührbare Gegner (Stopp-Markierung) schützt die Fläche nicht. Assise und Makrokosmos (Macrocosmos, 25874) fielen
+  darunter; Holy, Holy III und Flammenwerfer hatte Upstream von Hand auf feindlich gestellt. Erhoben am Spielblatt
+  (ffxiv-datamining, 15.11.2026): Von den 195 Job-Aktionen dieser Einstufung richten laut Wirktext 26 selbst Schaden an
+  Gegnern um dich an; außerhalb des Blaumagiers und des PvP Assise, Makrokosmos, Holy, Holy III und König der Kronen
+  (Lord of Crowns, 7444, Karte des Astrologen), dazu Flammenwerfer im Kegel. Die Stellare Detonation (Stellar
+  Detonation, 8324) lässt ihn an anderem Ort anrichten (A832). Ohne den Filter „Spieleraktion" gezählt: Stellare
+  Detonation und König der Kronen führt das Blatt nicht als solche, RSR stuft sie trotzdem ein. *Unbelegt:* ob die
+  Zählung jede Aktion dieser Einstufung erfasst. Weitere Waffenfertigkeiten ohne Gegnerziel treffen Gegner um dich, und
+  ihr Satz beginnt mit „Delivers an attack … to all nearby enemies": Einfaches Finale (Standard Finish, 16003),
+  Komplexes Finale (Technical Finish, 16004), Tillana (25790) und Finalschritt (Finishing Move, 36984) des Tänzers mit
+  15 y, Tenka Goken (7488) des Samurai mit 8 y (Action und ActionTransient, xivapi v2, 17.12.2026: `CanTargetHostile`
+  nein, `CanTargetSelf` ja, `CastType` 2). Das Muster „Deals …“ unter „Gebaut“ trifft sie nicht.
+  *Offen, mit Preis* (TODO, „Flächen um dich: Tanzabschlüsse und Tenka Goken außerhalb der Einstufung als Angriff“):
+  Fallen sie unter die Einstufung, sperrt „AoE usage: Off" sie nicht, und „Don't pull new enemies with AoE", Stacheln,
+  Stopp-Markierung und Tötungsregeln schützen vor ihnen nicht – ein Einfaches Finale in der Pull-Vorbereitung erreicht
+  jeden ruhenden Gegner in 15 y. Ob eine weitere Bedingung Waffenfertigkeiten ausnimmt, ist unbelegt.
+- „Don't pull new enemies with AoE" las nur die Zählung des allgemeinen Pfads; die Flächen um dich prüften den Schalter
+  nicht (Kahlrodung, Eklipse, Sanctus und jede andere), und mit `skipAoeCheck` ging ein Mittelpunkt mit 0 durch.
 
 *Gebaut:*
 - Die Einstufung liest den Wirktext: Wer laut Text selbst Schaden an Gegnern um dich anrichtet – ein Satz, der mit
   „Deals … damage … to all nearby enemies" beginnt –, ist nicht freundlich. Gelesen wird der Text des Blatts ohne
   Auswertung (`ActionTooltip.DamagesEnemiesAround`), denn die Einstufung fällt, wenn die Aktion angelegt wird, und die
   Formulierung hängt nicht an der Stufe. Die Handkorrekturen von Upstream bleiben; sie sagen dasselbe.
-- *Nicht:* eine Aktion, die etwas an anderem Ort auslöst, das dort Schaden macht. Sterndetonation (Stellar Detonation,
+- *Nicht:* eine Aktion, die etwas an anderem Ort auslöst, das dort Schaden macht. Stellare Detonation (Stellar Detonation,
   8324): „detonates the currently deployed Earthly Star, creating a Stellar Burst that deals … to all nearby enemies"
   – der Schaden fällt um den gelegten Stern, und die Gruppe wird dort geheilt. RSR rechnet eine Fläche ohne Reichweite
   um dich; als Angriff eingestuft, hätte sie einen Gegner in 20 y um dich verlangt und mit „AoE usage: Off" gar nicht
-  mehr geheilt. Bis zum Code-Review vom 15.11.2026 las die Einstufung jedes „deals" und nahm sie mit (A832).
-- Der Schalter gilt für die Flächen um dich mit derselben Prüfung wie im allgemeinen Pfad (Gegner im Wirkgebiet ohne
-  Ziel), und ein Mittelpunkt, der einen solchen Gegner träfe, scheidet aus, statt mit 0 zu zählen – für Angriffe, nicht
-  für freundliche Flächen (ein Gruppenmitglied ohne Ziel zieht nichts), und nicht wegen des gewählten Ziels selbst:
-  Wen die Rotation anvisiert, will sie treffen (A832). Die Prüfung „kämpft noch nicht" ist eine einzige
+  mehr geheilt (A832).
+- Der Schalter gilt für die Flächen um dich mit derselben Prüfung wie im allgemeinen Pfad (Gegner im Wirkgebiet, der
+  noch nicht kämpft), und ein Mittelpunkt, der einen solchen Gegner träfe, scheidet aus, statt mit 0 zu zählen – für
+  Angriffe, nicht für freundliche Flächen (ein Gruppenmitglied ohne Ziel zieht nichts), und nicht wegen des gewählten
+  Ziels selbst: Wen die Rotation anvisiert, will sie treffen (A832). Die Prüfung „kämpft noch nicht" ist eine einzige
   (`DataCenter.NotFightingYet`), für die Flächen, die Zielwahl und die Schlafregel; ob sie gilt, sagt
   `DataCenter.GuardsAgainstPull` – außerhalb der Tiefen Gewölbe dieser Schalter, in ihnen deren Optionen (Konzept 23).
-  Auch eine Rotation mit eigener Flächenzählung fragt sie, über `DataCenter.PullsIfHit`: `BLM_Reborn` (Upstream
-  c79f584a5) zählte mit einer eigenen Kopie des Schalters („ohne Ziel“). Mit dem Schalter an warf sie eine Gruppe aus
-  der Zählung, sobald ein Gegner darin kurz ohne Ziel auf den Boden wirkte, und jede Reihe Trainingspuppen; der
-  Schwarzmagier wirkte dort Einzelzauber statt Flare und Foul. In den Tiefen Gewölben las sie den allgemeinen Schalter
-  statt deren Optionen. Wie im allgemeinen Pfad zählt das Ziel selbst dabei nicht (A983).
+  Auch eine Rotation mit eigener Flächenzählung fragt sie, über `DataCenter.PullsIfHit`, so `BLM_Reborn` (A983); wie im
+  allgemeinen Pfad zählt das Ziel selbst dabei nicht. Grund: Eine eigene Kopie des Schalters („ohne Ziel“) warf eine
+  Gruppe aus der Zählung, sobald ein Gegner darin kurz ohne Ziel auf den Boden wirkte, und jede Reihe Trainingspuppen –
+  der Schwarzmagier wirkte dort Einzelzauber statt Flare und Foul –, und sie las in den Tiefen Gewölben den allgemeinen
+  Schalter statt deren Optionen.
 
-*Eine Fläche, die an anderem Ort Schaden macht (A1035):* Der Erdstern (Earthly Star, 7439; Spielblatt über xivapi v2,
+*Die Einstellung „Engage settings" gilt auch für Flächen (A884):* Ein Gegner, der noch nicht kämpft und den RSR nach
+seiner Einstellung nicht selbst angriffe (`ObjectHelper.IsAttackable` lehnt ihn ab), wird auch von keiner Fläche
+getroffen – mit und ohne „Don't pull new enemies with AoE", außerhalb der Tiefen Gewölbe (dort entscheiden deren
+Optionen). Grund: Der Text der Einstellung sagt „Which enemies RSR attacks", und eine Fläche, die einen unbeteiligten
+Gegner trifft, greift ihn an; mit „Previously engaged targets (non-tanks)", seiner Einstellung (sein Hinweis,
+18.11.2026), und mit der Voreinstellung in einer Gruppe wählt RSR einen solchen Gegner nie als Ziel; ohne diese Regel
+zöge es ihn als Nebenziel einer Fläche. Ein Gegner, den RSR trotzdem angriffe – eine Vorrangregel, ein Objekt wie die
+Wurzel in Dohn Meg –, bleibt treffbar; mit „All targets … (Tanks)" gilt nur der Schalter. *Quelle:* Daedalus v0.1.126
+(ofnature/Daedalus fdb0811, 17.11.2026, Werkzeugquelle) zielt und zählt Flächen über dieselbe Regel wie die
+Einzelzielwahl, nachdem ein Astrologe und ein Piktomant in Eureka Pagos so neue Packs zogen. *Preis:* Eine Fläche
+wartet, solange ein unbeteiligter Gegner in ihrem Wirkgebiet steht – in einer Gruppe nur, bis er jemanden anvisiert.
+*Gegenthese (Bossobjekte ohne Ziel werden nicht mehr getroffen):* widerlegt – die Grenze ist `IsAttackable`, das Vorrang
+und besondere Ziele vor der Einstellung annimmt.
+
+*Trainingspuppen kämpfen nie und ziehen nichts (A923):* Eine Puppe (`IsDummy`) kämpft nie „noch nicht“
+(`DataCenter.NotFightingYet`) – für die Flächen, „Don't pull new enemies with AoE", die Einstellung zum Angriff und die
+Schlafregel gleich. Grund: Eine Puppe greift nicht an; eine Fläche, die sie streift, zieht nichts in den Kampf. Sie hält
+kein Ziel und trägt das Kampfkennzeichen nicht verlässlich; als „kämpft noch nicht" eingestuft, sperrte sie jede Fläche,
+die sie streift (A884). *Gemessen (sein Mitschnitt 19.11.2026, Lebende Erinnerung, Build c93ec988b):* Dort stehen vier
+Puppen in einer Reihe, je 8 Yalm auseinander. Seine Samurai-Sitzung an der dritten: Zanshin 3.156-mal mit „NoTarget“
+abgelehnt, Ogi Namikiri nach dem zweiten und dritten Ikishoten nie gewirkt, beide Bereitschaften ungenutzt abgelaufen;
+nach dem ersten Ikishoten, kurz nach dem Pull, gingen beide. Am 15.11. (Build 9036b6874, vor A884) gingen alle drei. Die
+Kegel reichen von der Flanke aus, längs der Reihe, bis zur Nachbarpuppe. *Im Kampf:* An einer Puppenreihe kommen
+Flächen- und Kegelangriffe wie an einer einzelnen Puppe. *Folge:* Ohne Zanshin stieg Kenki auf 100, und jeder
+Kombo-Schlag sperrte sich gegen den Überlauf – 28 s und 16 s ohne GCD (Konzept 01, SAM,
+„Kenki-Verklemmung, wenn Zanshin bereit ist und nicht gehen kann“, A925).
+
+*Im Kampf:* Mit „AoE usage: Off" kommen Assise und Makrokosmos nicht; ein Weißmagier verliert ihre Heilung und das MP,
+ein Astrologe die gespeicherte Heilung von Makrokosmos – der Preis, den der Schalter nennt. Mit „Don't pull new enemies"
+wartet jede Fläche um dich, bis die Gegner in ihrem Wirkgebiet kämpfen; ein Tank, der mit einer Fläche ansammeln will,
+lässt den Schalter aus (ab Werk aus). Einen schlafenden Gegner schützt die Fläche nur, wenn er eine Stopp-Markierung
+trägt oder in den Tiefen Gewölben schläft, solange dort die Schlafoption an ist – gleich, wer ihn schlafen legte
+(Konzept 23, A834, A835). Ohne Markierung weckt Assise auch einen Schlafenden (C209).
+
+*Gegenthese 1 (Assise ist eine Heilung):* Ihr Heilanteil ginge mit der Sperre verloren. Für „Don't pull new enemies"
+widerlegt: Eine Heilung, die einen neuen Pack zieht, kostet mehr LP, als sie bringt. Für „AoE usage: Off" nicht
+widerlegt: Im Bosskampf ohne ruhenden Gegner zieht nichts, und mit „Off" entfallen trotzdem Assise (Heilpotenz 400) und
+Makrokosmos (heilt 50 % des in 15 s erlittenen Schadens und Potenz 200; Wirktexte 3571, 25874, xivapi v2, 16.12.2026).
+Seine Meldung zählt Assise zu den Flächen, die der Schalter abschaltet, und nennt als Zweck, keine neuen Gegner zu
+ziehen.
+*Offen, mit Preis* (TODO, „AoE usage: Off – Heilungen mit Schaden gegen Gruppenheilungen in Konzept 07“): Ein Astrologe
+mit „Off“ verliert Makrokosmos vor einem Raidwide, und die Gruppe nimmt den Schaden ungeheilt. Für den Irdischen Stern
+verwirft derselbe Abschnitt genau das (Optionen, (a)), und Konzept 07 („Unter „Cleave" und „Off" gehen Gruppenheilungen
+und Gruppenminderungen wie unter „Full"“) sagt für Gruppenheilungen das Gegenteil dieser Stelle. Konstruktion: Eine
+Aktion, die Gegner trifft und die Gruppe heilt, geht unter „Off" weiter, wenn ihr Wirkgebiet keinen Gegner einschließt,
+den eine Sperre schützt; sonst den Grund nennen, warum der Preis für Makrokosmos gilt und für den Stern nicht.
+*Gegenthese 2 (ein Gegner ohne Ziel kämpft doch):* Ein Gegner kann im Kampf kurz kein Ziel halten (Wirken auf den Boden,
+Phasenwechsel), und die Fläche wartete dann. *Widerlegt (A833):* Als „kämpft noch nicht" gilt ein Gegner nur, wenn er
+weder ein Ziel hält noch im Kampf steht (das Kampfkennzeichen seiner Figur, `ObjectHelper.InCombat`) – für die Flächen,
+die Zielwahl und die Schlafregel gleich (`DataCenter.NotFightingYet`).
+*Sein Ziel (15.11.2026, A833):*
+„dass bei schwierigen Kämpfen in Deep Dungeons nicht unnötig weitere Gegner durch assiese gepullt werden … Gerade in Deep Dungeons ist aggrokontrolle und gegnermanagement überlebenswichtig. … Vielleicht die jetzt gewählte Lösung übervorsichtig." *Geprüft:*
+- *Was zieht:* der Schadensteil – Assise trifft jeden Gegner in 20 y um dich (`EffectRange` 20), und ein getroffener
+  Gegner kämpft. Heilhass verteilt das Spiel auf die Gegner, die schon mit euch kämpfen (Akhmorning, Feindschaft,
+  Shadowbringers: Heilhass geteilt durch die Zahl der Gegner im Kampf); einen ruhenden Gegner zieht die Heilung nicht.
+  In den Tiefen Gewölben nicht eigens gemessen.
+- *Was RSR prüft:* genau diesen Fall – „Don't pull new enemies with AoE" lässt Assise warten, solange ein Gegner in
+  ihren 20 y nicht kämpft; sonst geht sie (Weißmagier: als Angriffsfähigkeit im Kampf). Kein Gegner im Radius: Assise
+  geht nicht, weil sie als Angriff mindestens einen Gegner verlangt – sie wird in RSRs Rotation nur als Angriff
+  gedrückt, die Heilung entgeht nicht.
+- *Übervorsichtig wäre:* einen kämpfenden Gegner ohne Ziel als „kämpft noch nicht“ zu zählen (Gegenthese 2, A833).
+- *Nicht übervorsichtig:* „AoE usage: Off" sperrt Assise ganz – das fragte seine Meldung
+  („zählt nicht zu den aoes, die man ausschalten kann"). Für die Gegnerkontrolle trifft „Don't pull new enemies" genau
+  den Fall; „AoE usage: Off" verzichtet auf jede Fläche. Gegner, die das Spiel aneinander bindet (sie greifen gemeinsam
+  an), zieht ein Treffer auf einen von ihnen mit, auch außerhalb der 20 y – das erkennt RSR nicht.
+*Gegenthese 3 (ausgeliefert, und nichts ändert sich):* Der Wirktext einer betroffenen Aktion lautet anders. Für die
+genannten mit „Deals …“ widerlegt am Blatt. Nicht widerlegt für Aktionen mit anderem Wortlaut: Einfaches Finale,
+Komplexes Finale, Tillana, Finalschritt und Tenka Goken beginnen mit „Delivers an attack“ (*Ursache*, *Offen, mit
+Preis*); ein anders formulierter Text bleibt bei der Einstufung nach Ziel und Reichweite.
+*Gegenthese 4 (eine Heilung wird zum Angriff, A832):* Eine Aktion, deren Schaden an einem gelegten Objekt entsteht,
+enthält ebenfalls „deals" – so die Stellare Detonation. Widerlegt mit der Regel „der Satz beginnt mit Deals"; geprüft an
+allen Job-Aktionen dieser Einstufung (A832): Sie trifft dieselben wie jedes „deals", nur die Stellare Detonation nicht.
+
+*Eine Fläche, die an anderem Ort Schaden macht (A1035):* Der Irdische Stern (Earthly Star, 7439; Spielblatt über xivapi v2,
 09.12.2026, wörtlich gelesen: Wirkradius 20 y, Bodenziel, „dealing unaspected damage with a potency of … to all nearby
 enemies. Also restores own HP and the HP of all nearby party members“) bleibt freundlich, weil er die Gruppe heilt und
-sein Schaden nicht mit „Deals“ beginnt; die Sperre oben prüfte ihn deshalb nicht. Er explodiert spätestens nach 20 s von
-selbst, auch ohne Sterndetonation. *Anlass:* Daedalus a6d3148 (08.12.2026, Werkzeugquelle, eine Notiz, kein Beleg am
-Spiel): Erdstern zog in Eureka Pyros neue Gegner auf die Heiler. Am Code bestätigt: `PullsAround` nimmt jede freundliche
-Aktion aus, und das Legen einer freundlichen Bodenfläche (`FindTargetAreaFriend`) fragt keine Sperre.
+sein Schaden nicht mit „Deals“ beginnt; die Einstufung als Angriff („Gebaut“, erster Punkt) trifft ihn deshalb nicht. Er explodiert spätestens nach 20 s von
+selbst, auch ohne Stellare Detonation. *Anlass:* Daedalus a6d3148 (08.12.2026, Werkzeugquelle, eine Notiz, kein Beleg am
+Spiel): Der Irdische Stern zog in Eureka Pyros neue Gegner auf die Heiler. Am Code bestätigt: `PullsAround` nahm jede freundliche
+Aktion aus, und das Legen einer freundlichen Bodenfläche (`FindTargetAreaFriend`) fragte keine Sperre.
 *Was gilt:* Jede freundliche Fläche, deren Wirktext eine Potenz nennt (`ActionTooltip.TryStatedPotency`) und Gegner
 („enemies“) – eine reine Heilung mit Heilpotenz zählt so nicht –, geht
 nicht los, solange ihr Wirkgebiet um den gewählten Punkt einen Gegner einschließt, der noch nicht kämpft und den die
@@ -1506,8 +2128,8 @@ Zieht der übliche Punkt (`PlaceGroundAreaFriend`), nimmt RSR unter den Punkten 
 (`GroundAreaCoveringMost`) den, der die meisten deckt und keinen zieht; gibt es keinen, wartet die Fläche. Zuletzt prüft
 `BaseAction.CanUse` den gewählten Punkt für jeden Pfad (auch „nur auf dich“ und den Punkt am Tank) – für jeden Job und
 jede Rotation.
-*Optionen:* (0) Nullvariante: Der Stern zieht weiter. (a) Wie oben die Einstufung als Angriff: Dann gälte „AoE usage:
-Off" für eine Heilung, und der Stern läge auf einem Gegner statt bei der Gruppe – verworfen wie die Sterndetonation in A832.
+*Optionen:* (0) Nullvariante: Der Stern zieht weiter. (a) Die Einstufung als Angriff („Gebaut“): Dann gälte „AoE usage:
+Off" für eine Heilung, und der Stern läge auf einem Gegner statt bei der Gruppe – verworfen wie die Stellare Detonation in A832.
 (b) Dieselbe Sperre am gewählten Punkt: Der Stern wartet, auch wo ein anderer Punkt die Gruppe ebenso deckte. (c) Gewählt:
 (b), und vorher unter den Punkten, die RSR ohnehin prüft, einer, der deckt und nicht zieht – kein zweites Verfahren, nur
 eine Bedingung mehr in der bestehenden Suche.
@@ -1516,11 +2138,10 @@ ist, etwa beim Heiler statt am Tank vor dem nächsten Rudel; nur wo jeder Punkt 
 dann der Rest des Heilers. Ein gezogenes Rudel,
 das auf dem Heiler landet, kostet mehr als ein späterer Stern (Sicherheit vor Schaden). Mit dem Schalter aus gilt die Sperre
 nicht, wie für jede Fläche.
-*Gegenthesen:* (1) „Ein Gegner wandert nach dem Legen in den Kreis.“ Hier stand bis A1055 „nicht abwendbar“; das war
-falsch: Die Sterndetonation löst den Stern aus, bevor der Gegner im Kreis ist (Absatz unten). (2) „Die Sterndetonation
+*Gegenthesen:* (1) „Ein Gegner wandert nach dem Legen in den Kreis.“ Abwendbar (A1055): Die Stellare Detonation löst den Stern aus, bevor der Gegner im Kreis ist („Ein Gegner, der in den liegenden Stern läuft“). (2) „Die Stellare Detonation
 zieht.“ Sie löst nur früher aus, was ohnehin explodiert; steht ein ungezogener Gegner schon im Kreis, zieht sie ihn nur
 früher, darum wartet sie dann. (3) Ausgeliefert, und nichts ändert sich: wenn der Wirktext keine Potenz nennt; der
-Erdstern nennt zwei (205, 310).
+Irdische Stern nennt zwei (205, 310).
 
 *Ein Gegner, der in den liegenden Stern läuft (A1055):* *Anlass:* Daedalus ac7d09c1 (12.12.2026, Werkzeugquelle, eine
 Notiz, kein Beleg am Spiel): In Eureka Hydatos platzten an einem Nachmittag 3 von 65 Sternen nach 20 s von selbst auf
@@ -1528,12 +2149,12 @@ einem Gegner, den niemand bekämpfte, einmal auf einem Rudel aus drei, das auf d
 sieht nicht, was in den 20 s danach herankommt.
 *Grundlagen:* (i) Der Stern ist eine eigene Figur. Im Mitschnitt vom 09.12.2026 (12:28:09,54) erscheint „Irdischer Stern“
 (BNpcName 6565, englisch „Earthly Star“, xivapi v2 gelesen 13.12.2026; BNpcID 0x1C4D) mit dem Astrologen als Besitzer
-0,4 s vor dessen Aktionszeile; die Stellare Explosion um 12:28:30,08 geht von dieser Figur und ihrer Position aus. RSR
-findet den Stern also auch, wenn der Spieler ihn von Hand legt. (ii) Wirkradius 20 y für Erdstern (7439) und
-Sterndetonation (8324), Spielblatt. (iii) Wirktext der Sterndetonation: „While under the effect of Earthly Dominance,
-detonates …“ – sie ist schon in den ersten 10 s erlaubt; RSR verlangt dafür bisher Giant Dominance (`StatusNeed`), das
-überspringt die neue Regel. (iv) Das Spiel gibt keine Bewegung eines Gegners an; RSR misst sie wie bei den
-Schadensflächen (Konzept 04, A350) an der Spur der Positionen über den letzten GCD. Die vorhandene Spur führt nur die
+0,4 s vor dessen Aktionszeile; die Stellare Explosion (Stellar Explosion, 7441) um 12:28:30,08 geht von dieser Figur und ihrer Position aus. RSR
+findet den Stern also auch, wenn der Spieler ihn von Hand legt. (ii) Wirkradius 20 y für den Irdischen Stern (7439) und
+die Stellare Detonation (8324), Spielblatt. (iii) Wirktext der Stellaren Detonation: „While under the effect of Earthly Dominance,
+detonates …“ – sie ist schon in den ersten 10 s erlaubt; RSR verlangt dafür sonst Giant Dominance (`StatusNeed`), die
+Regel überspringt das. (iv) Das Spiel gibt keine Bewegung eines Gegners an; RSR misst sie wie bei den
+Schadensflächen („Schadensflächen erst, wo die Gegner bleiben“, A350) an der Spur der Positionen über den letzten GCD. Die Spur der Schadensflächen führt nur die
 Gegner der Zielliste, und die lässt je nach Einstellung „Engage“ ungezogene Gegner aus; die Regel braucht eine eigene
 Spur über alle Figuren, die noch nicht kämpfen.
 *Anforderung:* Schützt die Gruppe des Astrologen davor, dass sein eigener Stern ein Rudel zieht, das noch nicht kämpft,
@@ -1553,29 +2174,41 @@ solange jemand fragt), Auslösung als eigener Schritt vor den Notfallfähigkeite
 Astrologen-Rotation ihn hat, auch eine fremde. Die Stufen darüber bleiben leer: Kein anderer Job legt eine freundliche
 Fläche, die erst später Schaden macht und sich vorher auslösen lässt.
 *Abwägung im Kampf:* Ein Rudel auf Patrouille kommt auf den Stern zu; einen GCD bevor es den Rand erreicht, platzt der
-Stern mit 540 statt 720 Heilung (oder 205 statt 310 Schaden), nur auf dem, was schon kämpft, und das Rudel zieht
-weiter. Ein Gegner, der steht, kostet nichts. Preis: Ein Gegner, der eine Kurve läuft, löst den Stern aus, obwohl er am
-Rand vorbeigegangen wäre – das kostet die restliche Heilung, nicht die Gruppe. Nicht abgedeckt: ein Gegner, der aus dem
+Stern, nur auf dem, was schon kämpft, und das Rudel zieht weiter. In den ersten 10 s (Earthly Dominance) platzt er mit
+540 statt 720 Heilung (ein Viertel weniger) und 205 statt 310 Schaden (ein Drittel weniger), danach voll (Wirktext 7439,
+8324). Lag er für einen späteren Treffer, entgeht dessen Heilung ganz, wenn beim Auslösen niemand verletzt ist. Ein
+Gegner, der steht, kostet nichts. Preis: Ein Gegner, der eine Kurve läuft, löst den Stern aus, obwohl er am Rand
+vorbeigegangen wäre – das kostet Heilung, nicht die Gruppe. Nicht abgedeckt: ein Gegner, der aus dem
 Stand direkt am Rand losläuft und vor dem nächsten Fenster drin ist, und einer, der im Kreis erscheint. Sicherheit vor
-Schaden: ein gezogenes Rudel auf dem Heiler wiegt mehr als ein Drittel der Sternheilung. Mit der Sperre aus gilt nichts davon.
+Schaden: ein gezogenes Rudel auf dem Heiler wiegt mehr als die Heilung eines Sterns. Mit der Sperre aus gilt nichts davon.
 *Falsifikation:* (1) Kein Defekt: Der Stern platzt nach 20 s sicher (Wirktext), ungezogene Gegner auf Patrouille gibt es
 in offener Welt, Eureka und Dungeons; dass sie in den Kreis laufen, belegt für RSR nur die Notiz von Daedalus, den
 Mechanismus belegen Wirktext und Figur. Hält nicht. (2) Option falsch: Die Geschwindigkeit über einen GCD unterschätzt
-einen Gegner, der gerade erst losläuft – dann kommt die Auslösung zu spät, nie zu früh; der Fall steht oben als nicht
-abgedeckt. (3) Ausgeliefert, und nichts ändert sich: wenn die Fähigkeit nie drankommt (ein feindlicher Stopp
-`NoCasting`, das halbe Sekunde vor dem GCD freigehaltene Fenster – beide nur kurz), wenn die Sterndetonation an
+einen Gegner, der gerade erst losläuft – dann kommt die Auslösung zu spät, nie zu früh; der Fall steht unter „Abwägung im
+Kampf“ als nicht abgedeckt. (3) Ausgeliefert, und nichts ändert sich: wenn die Fähigkeit nie drankommt (ein feindlicher Stopp
+`NoCasting`, das halbe Sekunde vor dem GCD freigehaltene Fenster – beide nur kurz), wenn die Stellare Detonation an
 `StatusNeed` scheitert (übersprungen) oder wenn die Figur nicht gefunden wird (Besitzer und BNpcName aus dem Mitschnitt).
 *Messmittel:* `DefenseTrace.log` schreibt je Stern einmal „earthly star set off early: …“ mit Abstand und Zeit bis zum
 Rand, und „earthly star went off with an enemy not fighting yet in reach“, wenn ein Stern verschwindet, während ein
 geschützter Gegner drinstand – der Fall, den die Regel nicht abwenden konnte. *Vorhersage* (predictions/2026-12-13.json,
 `earthly-star-no-pull-after-rule`): Hat die Regel in einer Sitzung ausgelöst, folgt keine Zeile, dass ein Stern mit
-einem ungezogenen Gegner im Kreis platzte; eine solche Zeile zeigt einen der nicht abgedeckten Fälle oder einen Fehler
-der Messung.
+einem ungezogenen Gegner im Kreis platzte. So gefasst kann sie nicht scheitern, wenn jede Gegenzeile als nicht
+abgedeckter Fall oder Messfehler gilt. Widerlegt ist die Regel, wenn ein Stern mit einem ungezogenen Gegner im Kreis
+platzt, der sich vorher mindestens einen GCD lang auf den Rand zubewegt hat; die nicht abgedeckten Fälle (Losgehen aus
+dem Stand am Rand, Erscheinen im Kreis) trennt davon nur eine Spurzeile mit Abstand und Bewegung des Gegners. Ob die
+Zeile beides nennt, ist unbelegt (TODO,
+„Irdischer Stern: Vorhersage ohne widerlegenden Fall, Spurzeile ohne Abstand und Bewegung“).
+
+## Wen RSR angreift: schon im Kampf, Trainingspuppen
+
+Dieser Abschnitt trägt, welcher Gegner für die Einzelzielwahl als angreifbar gilt, wenn die Einstellung
+„Engage settings“ einen Gegner verlangt, der schon kämpft, und an Trainingspuppen. Für Flächen gilt dieselbe Grenze
+(„Die Einstellung „Engage settings“ gilt auch für Flächen“).
 
 *„Previously engaged" heißt: schon im Kampf mit dir oder der Gruppe (A976).* Der Text der Einstellung bindet: „Previously
-engaged targets (Non-Tanks)“ und in der Gruppe ebenso „All targets when solo …, or previously engaged“. RSR las ihn als „hat
+engaged targets (non-tanks)“ und in der Gruppe ebenso „All targets when solo …, or previously engaged“. RSR las ihn als „hat
 gerade ein Ziel“ (`TargetObject`). Ein Gegner, der auf sich selbst wirkt, hat keines, auch wenn die Gruppe ihn längst
-angreift. *Im Kampf (24.11.2026, Singularitäts-Reaktor, Rotmagier):* Zephirin wirkte „Heiliges Kreuz“ (20 s; BossModReborn:
+angreift. *Anlass (24.11.2026, Singularitäts-Reaktor, Rotmagier):* Zephirin wirkte „Heiliges Kreuz“ (20 s; BossModReborn:
 Raidwide, Schaden nach seinen Rest-LP). RSR griff ihn bis 18:22:24 an und dann 17 s nicht mehr, nur die Auto-Angriffe trafen
 weiter. *Optionen:* (a) Nullvariante. (b) Die Feindliste des Spiels (`UIState.Hater`): jeder Gegner, auf dessen
 Feindschaftsliste du stehst – angegriffen, getroffen oder, als Heiler, über deine Heilung gebunden. (c) Die bestehende
@@ -1583,6 +2216,12 @@ Prüfung `IsEngaged` (A612: Kampfmerker, Ziel, ein Wirken auf einen anderen): au
 der offenen Welt also deren Ziele.
 (d) Treffer der Gruppe selbst mitschreiben: dieselbe Antwort wie (b) und (c), mit eigener Buchführung. *Gewählt:*
 Ein Ziel, (b) und (c) zusammen, (c) nur in einer Instanz (`BoundByDuty`), wo jeder Gegner im Kampf mit deiner Gruppe kämpft.
+*Offen, mit Preis* (TODO, „Previously engaged: Feldoperationen als Instanz mit fremden Kämpfen“): In Feldoperationen
+(Eureka, Bozja, Kreszentia) kämpfen Gegner mit fremden Spielern wie in der offenen Welt; der Abschnitt
+„Schadensflächen erst, wo die Gegner bleiben“ trennt sie ausdrücklich („gebunden an eine Instanz, keine Feldoperation“),
+diese Stelle nicht. Zählt eine Feldoperation als Instanz, greift RSR in Kreszentia einen Gegner an, den Fremde
+bekämpfen, und trifft ihn mit Flächen – der Fall, den Gegenthese 1 ausschließen will. Ob `BoundByDuty` dort gesetzt ist,
+ist unbelegt. Konstruktion: (c) nur in einer Instanz, die keine Feldoperation ist.
 *Abwägung im Kampf:* (b) deckt jeden Gegner, den du schon angegriffen hast – Zephirin nach dem ersten Treffer um 18:22:22.
 (c) deckt in der Instanz auch ein Add, das wirkend erscheint und noch keiner traf. Keines zieht einen neuen Gegner: Ein
 Rudel, das noch nicht kämpft, steht in keiner Feindliste und trägt keinen Kampfmerker. *Gegenthese 1 (offene Welt):*
@@ -1594,55 +2233,18 @@ der Liste. *Ort:* eine Prüfung `ObjectHelper.IsEngagedWithParty` für jede Eins
 (`TargetsHaveTarget`, `AllTargetsWhenSolo`, `AllTargetsWhenSoloInDuty`, `SoloDeepDungeonSmart` im Kampf). Kosten je
 Gegner und Frame: bis zu 32 Vergleiche gegen die Feindliste.
 
-*Die Einstellung „Engage settings" gilt auch für Flächen (A884):* Ein Gegner, der noch nicht kämpft und den RSR nach seiner
-Einstellung nicht selbst angriffe (`ObjectHelper.IsAttackable` lehnt ihn ab), wird auch von keiner Fläche getroffen – mit
-und ohne „Don't pull new enemies with AoE", außerhalb der Tiefen Gewölbe (dort entscheiden deren Optionen). Grund: Der Text
-der Einstellung sagt „Which enemies RSR attacks", und eine Fläche, die einen unbeteiligten Gegner trifft, greift ihn an;
-mit „Previously engaged targets (Non-Tanks)", seiner Einstellung (sein Hinweis, 18.11.2026), und mit der Voreinstellung in
-einer Gruppe wählte RSR einen solchen Gegner nie als Ziel, zog ihn aber als Nebenziel einer Fläche. Ein Gegner, den RSR
-trotzdem angriffe – eine Vorrangregel, ein Objekt wie die Wurzel in Dohn Meg –, bleibt treffbar; mit „All targets … (Tanks)"
-gilt nur der Schalter, wie bisher. *Quelle:* Daedalus v0.1.126 (ofnature/Daedalus fdb0811, 17.11.2026, Werkzeugquelle)
-zielt und zählt Flächen über dieselbe Regel wie die Einzelzielwahl, nachdem ein Astrologe und ein Piktomant in Eureka
-Pagos so neue Packs zogen. *Preis:* Eine Fläche wartet, solange ein unbeteiligter Gegner in ihrem Wirkgebiet steht – in
-einer Gruppe nur, bis er jemanden anvisiert. *Gegenthese (Bossobjekte ohne Ziel werden nicht mehr getroffen):* widerlegt –
-die Grenze ist `IsAttackable`, das Vorrang und besondere Ziele vor der Einstellung annimmt.
-
-*Im Kampf:* Mit „AoE usage: Off" kommen Assise und Makrokosmos nicht mehr; ein Weißmagier verliert ihre Heilung und das
-MP, ein Astrologe die gespeicherte Heilung von Makrokosmos – der Preis, den der Schalter nennt. Mit „Don't pull new
-enemies" wartet jede Fläche um dich, bis die Gegner in ihrem Wirkgebiet kämpfen; ein Tank, der mit einer Fläche
-ansammeln will, lässt den Schalter aus (ab Werk aus). Einen schlafenden Gegner schützt die Fläche nur, wenn er eine
-Stopp-Markierung trägt oder in den Tiefen Gewölben schläft, solange dort die Schlafoption an ist – gleich, wer ihn schlafen
-legte (Konzept 23, A834, A835); bis A834 stand
-hier, Assise wecke keinen Schlafenden mehr – das galt nur mit Markierung (C209).
-
-*Gegenthese 1 (Assise ist eine Heilung):* Ihr Heilanteil ginge mit der Sperre verloren. Nicht widerlegt, aber gewollt:
-Der Schalter fragt, ob eine Aktion Gegner trifft, nicht wozu sie gedrückt wird; eine Heilung, die einen neuen Pack
-zieht, kostet mehr LP, als sie bringt.
-*Trainingspuppen kämpfen nie und ziehen nichts (A923):* Eine Puppe hält kein Ziel und trägt das Kampfkennzeichen nicht
-verlässlich; als „kämpft noch nicht" eingestuft, sperrte sie seit A884 jede Fläche, die sie streifte. *Gemessen (sein
-Mitschnitt 19.11.2026, Living Memory, Build c93ec988b):* Dort stehen vier Puppen in einer Reihe, je 8 Yalm auseinander.
-Seine Samurai-Sitzung an der dritten: Zanshin 3.156-mal mit „NoTarget“ abgelehnt, Ogi Namikiri nach dem zweiten und
-dritten Ikishoten nie gewirkt, beide Bereitschaften ungenutzt abgelaufen; nach dem ersten Ikishoten, kurz nach dem Pull,
-gingen beide. Am 15.11. (Build 9036b6874, vor A884) gingen alle drei. Die Kegel reichen von der Flanke aus, längs der
-Reihe, bis zur Nachbarpuppe. *Gilt:* Eine Puppe (`IsDummy`) kämpft nie „noch nicht“ (`DataCenter.NotFightingYet`) – für
-die Flächen, „Don't pull new enemies with AoE", die Einstellung zum Angriff und die Schlafregel gleich. Grund: Eine Puppe
-greift nicht an; eine Fläche, die sie streift, zieht nichts in den Kampf. *Im Kampf:* An einer Puppenreihe kommen
-Flächen- und Kegelangriffe wie an einer einzelnen Puppe. *Folge:* Ohne Zanshin stieg Kenki auf 100, und jeder Kombo-Schlag sperrte sich gegen den Überlauf – 28 s und 16 s ohne
-GCD (Konzept 14, „Samurai: Kenki-Verklemmung“, A925).
-
-*Welche Puppe dein Kampf ist (seine Meldungen 20.11.2026, A948):* „warum werden andere trainingspuppen für angriffe
-anvisiert?“; „da er immer wieder auf eine weiter entfernte puppe switcht, die ich beim letzten mal benutzt habe“; sein
-Hinweis: „puppen halten einen nach ausloggen und einloggen nicht im target“. Hart verdrahtet ist keine Puppe: Erkannt
-werden alle gleich (`IsDummy`, NameId 541), und RSR speichert kein früheres Ziel. Im Auto-Modus wählt RSR für jede Aktion
-selbst unter allen angreifbaren Gegnern (`FindHostileRaw`: Sortierung der Einstellung, Verteilen von Schaden über Zeit,
-bestes Flächenziel). *Warum gerade die Puppe vom letzten Mal:* weiß ich nicht; dazu fehlt eine Spur der Zielwahl. Am
-Code möglich: (a) Bei gleichen Puppen entscheidet die Reihenfolge der Objektliste, die zwischen Sitzungen gleich
-bleiben kann [Schätzung]; (b) die Puppe hält ein Ziel, etwa einen anderen Spieler – mit „Previously engaged targets“
-reicht irgendein Ziel; (c) eine Vorrangregel nimmt sie an. Meine erste Begründung – die Puppe halte dich aus dem
-letzten Durchgang – widerlegt sein Hinweis. *Gilt, unabhängig von der Ursache:* Eine Puppe ist für RSRs Zielwahl nur
-angreifbar, wenn sie dein aktuelles Ziel ist (`ObjectHelper.IsAttackable`, vor Countdown, dem Halten als Ziel und der
-Einstellung). Grund: Eine Puppe kämpft nicht; welche du übst, sagt nur dein Ziel. Flächen treffen Nachbarpuppen weiter
-(A923); sie zählen nur nicht als eigenes Ziel. *Im Kampf:* An einer Puppenreihe bleibt jeder Angriff und jeder Schaden
+*Welche Puppe dein Kampf ist (A948):* Eine Puppe ist für RSRs Zielwahl nur angreifbar, wenn sie dein aktuelles Ziel ist
+(`ObjectHelper.IsAttackable`, vor Countdown, dem Halten als Ziel und der Einstellung). Grund: Eine Puppe kämpft nicht;
+welche du übst, sagt nur dein Ziel. Flächen treffen Nachbarpuppen weiter (A923); sie zählen nur nicht als eigenes Ziel.
+*Anlass (seine Meldungen 20.11.2026):* „warum werden andere trainingspuppen für angriffe anvisiert?“; „da er immer wieder
+auf eine weiter entfernte puppe switcht, die ich beim letzten mal benutzt habe“; sein Hinweis: „puppen halten einen nach
+ausloggen und einloggen nicht im target“. Hart verdrahtet ist keine Puppe: Erkannt werden alle gleich (`IsDummy`,
+NameId 541), und RSR speichert kein früheres Ziel. Im Auto-Modus wählt RSR für jede Aktion selbst unter allen
+angreifbaren Gegnern (`FindHostileRaw`: Sortierung der Einstellung, Verteilen von Schaden über Zeit, bestes
+Flächenziel). *Warum gerade die Puppe vom letzten Mal:* weiß ich nicht; dazu fehlt eine Spur der Zielwahl. Am Code
+möglich: (a) Bei gleichen Puppen entscheidet die Reihenfolge der Objektliste, die zwischen Sitzungen gleich bleiben kann
+[Schätzung]; (b) die Puppe hält ein Ziel, etwa einen anderen Spieler – mit „Previously engaged targets“ reicht
+irgendein Ziel; (c) eine Vorrangregel nimmt sie an. Die Regel gilt unabhängig von der Ursache. *Im Kampf:* An einer Puppenreihe bleibt jeder Angriff und jeder Schaden
 über Zeit auf der Puppe, die du anvisierst. *Gegenthese:* „Das Verteilen von Schaden über Zeit an mehreren Puppen ist
 nicht mehr testbar.“ Trifft zu; Puppen bilden kein Rudel nach (sie kämpfen nicht, sterben nicht). Ohne Ziel greift RSR
 keine Puppe an.
@@ -1656,38 +2258,180 @@ Beim Ninja war keiner unterwegs. Sein Ziel blieb auf der Puppe (ACT-Zeile 261, `
 nicht an, bis er selbst wieder anschlug. Im Build 4f9790fd4 galt eine Puppe ohne Ziel nicht als angreifbar, wenn deine
 Einstellung zum Angreifen ein Ziel des Gegners verlangt und die Gruppe mehr als dich zählt (dein Chocobo zählt mit)
 [Schätzung, aus zwei Fällen derselben Sitzung: RSR eröffnete beim Dragoon und beim Schnitter nur an Puppen, die deinen
-Chocobo hielten; die Einstellung selbst steht in keiner Datei]. Seit A948 entscheidet an einer Puppe allein dein Ziel. Der
-Kampf geht dann mit dem nächsten GCD weiter, und mit dem Treffer nimmt die Puppe dich wieder. *Im Kampf:* An der Puppe kein
-Stillstand mehr, wenn sie dich fallen lässt. „Verstecken“ nach dem Kampfende ist dabei ohne Wirkung auf den Angriff: RSR
-hebt es nach 0,14 s wieder auf („Use Unhide“), und der nächste Angriff hebt es ohnehin auf.
+Chocobo hielten; die Einstellung selbst steht in keiner Datei]. An einer Puppe entscheidet allein dein Ziel („Welche Puppe
+dein Kampf ist“, A948). Der Kampf geht dann mit dem nächsten GCD weiter, und mit dem Treffer nimmt die Puppe dich wieder.
+*Im Kampf:* An der Puppe kein Stillstand, wenn sie dich fallen lässt. Im Spiel unbestätigt (TODO,
+„Ninja: Stillstand, wenn die Puppe ihn fallen lässt“): Ein Puppen-Upload ab Build a45c8cc8e zeigt es, wenn nach dem
+Fallenlassen die nächste Aktion binnen eines GCD auf der Puppe liegt. „Verstecken“ nach dem Kampfende ist dabei ohne
+Wirkung auf den Angriff: RSR hebt es nach 0,14 s wieder auf („Use Unhide“), und der nächste Angriff hebt es ohnehin auf.
 
-*Gegenthese 2 (ein Gegner ohne Ziel kämpft doch):* Ein Gegner kann im Kampf kurz kein Ziel halten (Wirken auf den
-Boden, Phasenwechsel). Bis A833 wartete die Fläche dann. *Widerlegt seit A833:* Als „kämpft noch nicht" gilt ein Gegner
-nur, wenn er weder ein Ziel hält noch im Kampf steht (das Kampfkennzeichen seiner Figur, `ObjectHelper.InCombat`) – für
-die Flächen, die Zielwahl und die Schlafregel gleich (`DataCenter.NotFightingYet`).
-*Sein Ziel (15.11.2026, A833):* „dass bei schwierigen Kämpfen in Deep Dungeons nicht unnötig weitere Gegner durch assiese
-gepullt werden … Gerade in Deep Dungeons ist aggrokontrolle und gegnermanagement überlebenswichtig. … Vielleicht die
-jetzt gewählte Lösung übervorsichtig." *Geprüft:*
-- *Was zieht:* der Schadensteil – Assise trifft jeden Gegner in 20 y um dich (`EffectRange` 20), und ein getroffener
-  Gegner kämpft. Heilhass verteilt das Spiel auf die Gegner, die schon mit euch kämpfen (Akhmorning, Feindschaft,
-  Shadowbringers: Heilhass geteilt durch die Zahl der Gegner im Kampf); einen ruhenden Gegner zieht die Heilung nicht.
-  In den Tiefen Gewölben nicht eigens gemessen.
-- *Was RSR prüft:* genau diesen Fall – „Don't pull new enemies with AoE" lässt Assise warten, solange ein Gegner in
-  ihren 20 y nicht kämpft; sonst geht sie wie bisher (Weißmagier: als Angriffsfähigkeit im Kampf). Kein Gegner im
-  Radius: Assise geht nicht, weil sie als Angriff mindestens einen Gegner verlangt – sie wird in RSRs Rotation nur als
-  Angriff gedrückt, die Heilung entgeht nicht.
-- *Übervorsichtig war:* ein kämpfender Gegner ohne Ziel (Gegenthese 2, behoben).
-- *Nicht übervorsichtig:* „AoE usage: Off" sperrt Assise ganz – das fragte seine Meldung („zählt nicht zu den aoes, die
-  man ausschalten kann"). Für die Gegnerkontrolle trifft „Don't pull new enemies" genau den Fall; „AoE usage: Off"
-  verzichtet auf jede Fläche. Gegner, die das Spiel aneinander bindet (sie greifen gemeinsam an), zieht ein Treffer auf
-  einen von ihnen mit, auch außerhalb der 20 y – das erkennt RSR nicht.
-*Gegenthese 3 (ausgeliefert, und nichts ändert sich):* Der Wirktext einer betroffenen Aktion lautet anders. Widerlegt
-am Blatt für die vier genannten; ein anders formulierter Text bleibt bei der alten Einstufung – der Preis einer Lücke,
-nicht eines Fehlgriffs.
-*Gegenthese 4 (eine Heilung wird zum Angriff, A832):* Eine Aktion, deren Schaden an einem gelegten Objekt entsteht,
-wäre mit dem Satzanfang „deals" eingefangen worden – so die Sterndetonation bis zum Code-Review. Widerlegt für sie mit
-der Regel „der Satz beginnt mit Deals"; geprüft an allen 195 Job-Aktionen dieser Einstufung: Beide Regeln treffen
-dieselben 26, die neue lässt nur die Sterndetonation aus (A832).
+### Anforderungen und tragende Annahmen (Zielwahl und Flächen)
+
+| Vorgabe | Kriterium | Konzeptstelle | Beleg | Messweg |
+|---|---|---|---|---|
+| Beastmaster ohne Tank und Heiler: weniger Gegner, weniger Schaden (04.11.2026); Maß ist der Schutz des Spielers (05.11.2026) | Im Rudel fällt zuerst der Gegner mit dem größten Vorrang; gewechselt wird nur über der Messunsicherheit | „Zielart ohne Tank und Heiler“ | A525, A526, A541; Sägerschrei 04.11.2026, gerechnet rund 250 LP weniger Schaden | `DefenseTrace.log` „targeting by danger“ |
+| Blaumagier (sein Vorschlag, 04.11.2026) | Allein dieselbe Regel; neben einem Tank oder Heiler, auch in Mimikry, seine Zielart | „Blaumagier (sein Vorschlag, geprüft; A526)“; „Die Rolle eines Gruppenmitglieds: Blaumagier nach Mimikry“ | A526, A559 | `DefenseTrace.log`, Zeile beim Wechsel zwischen „gilt“ und „gilt nicht“ |
+| Sicherheit vor Schaden (CLAUDE.md, „Spielweise“) | Kein Angriff, den ein Rückwurf trifft, solange der Gegner steht; Bannen geht vor Meiden | „Gegner mit Stacheln“ | A571, A588; Daedalus 74659a6 | `DefenseTrace.log`, je gemiedenem Gegner eine Zeile „target: … left alone“ |
+| Nichts, was dich für Schaden aus einer sicheren Position holt (CLAUDE.md, „Spielweise“) | Kein Schlag in eine geschützte Seite, solange ein anderer Gegner angreifbar ist; keine Bewegung | „Gegner, die deine Seite pariert“ | A734; Mitschnitt 11.11.2026 | ACT: Effektart 06 auf Angriffen des Spielers gegen einen Gegner mit Status 680 |
+| Der Text einer Einstellung bindet (`code.md`); Sicherheit vor Schaden | Keine Fläche trifft einen Gegner mit Stacheln, Stopp-Markierung, ein Ei des Zu oder einen, den eine Tötungsregel zurückhält | „Gegner, die keine Fläche treffen darf“ | A572 | ACT: keine Zeile 22 einer Fläche des Spielers trifft einen Gegner mit dem Status der Stacheln (Zeile 26 ohne Zeile 30), mit einem Zielmarker (Zeile 29), ein Ei des Zu oder einen, den eine Tötungsregel zurückhält |
+| Keine neuen Gegner durch Assise (seine Meldung und sein Ziel, 15.11.2026) | „AoE usage: Off“ sperrt jede Fläche, die Gegner trifft; „Don't pull new enemies with AoE“ lässt keine los, die einen Gegner trifft, der noch nicht kämpft | „Flächen, die Gegner treffen, und Gegner, die noch nicht kämpfen“ | A826, A832, A833 | ACT: keine Zeile 22 einer Fläche des Spielers trifft einen Gegner, der vorher weder ein Mitglied traf noch getroffen wurde (Zeilen 21 und 22); ob „AoE usage“ aus war, zeigt der Mitschnitt nicht |
+| keine eigene; Daedalus a6d3148 und ac7d09c1 | Kein Irdischer Stern zieht ein Rudel, das noch nicht kämpft | „Eine Fläche, die an anderem Ort Schaden macht“; „Ein Gegner, der in den liegenden Stern läuft“ | A1035, A1055 | `DefenseTrace.log` „earthly star set off early“ und „earthly star went off with an enemy not fighting yet in reach“; Vorhersage `earthly-star-no-pull-after-rule` |
+| Der Text einer Einstellung bindet; seine Einstellung „Previously engaged targets (non-tanks)“ (18.11.2026) | Ein Gegner im Kampf mit dir oder der Gruppe bleibt Ziel, auch ohne eigenes Ziel; keine Fläche trifft einen, den RSR nicht angriffe | „„Previously engaged“ heißt: schon im Kampf mit dir oder der Gruppe“; „Die Einstellung „Engage settings“ gilt auch für Flächen“ | A976, A884 | `DefenseTrace.log` „gcd idle“ mit `NoTarget` (Vorhersage in A976) |
+| Seine Meldungen an der Puppenreihe (19. und 20.11.2026) | Flächen an der Puppenreihe wie an einer Puppe; Einzelzielangriffe nur auf die anvisierte Puppe; kein Stillstand nach dem Fallenlassen | „Trainingspuppen kämpfen nie und ziehen nichts“; „Welche Puppe dein Kampf ist“; „Die Puppe lässt dich fallen“ | A923, A948, A956 | ACT: GCD-Lücken an der Puppe; nächste Aktion binnen eines GCD nach dem Fallenlassen |
+
+**Tragende Annahmen**
+- Die Gefahr eines Gegners in der Vergangenheit sagt seine Gefahr bis zu seinem Fall voraus. Prüft: Spurzeile
+  „targeting by danger“ gegen die Treffer danach im Mitschnitt; nicht ausgewertet.
+- Dein Begleiter folgt deinem Ziel. Prüft: Brett 1, 05.11.2026, 202 von 221 seiner Treffer auf deinem aktuellen Ziel
+  („Gegner mit Stacheln“, *Im Kampf*).
+- Jeder Zustand, der Angreifer trifft, trägt eines der Textmuster. Prüft: das ganze Statusblatt gegen die Muster; zwei
+  Zustände fehlen (TODO, „Stacheln: Magier und Heiler als Fernangriff, Muster, magische Aktionen der Krieger“).
+- Ein ruhender Gegner hält kein Ziel und trägt das Kampfkennzeichen nicht. Prüft: Spur und Mitschnitt eines Pulls mit
+  wartender Fläche; nicht ausgewertet.
+
+## Schadensflächen erst, wo die Gegner bleiben
+
+**Eine Schadensfläche fällt erst, wenn mindestens ein Gegner seit einem GCD in ihrem Radius ist und jetzt nicht weniger
+Gegner darin sind, als von den noch lebenden zu Beginn dieses GCD darin waren – und der Tank das Rudel eingesammelt hat:
+kein Gegner außerhalb des Kampfes in der Fläche oder, in einem Inhalt, in dem gezogen wird, in Reichweite eines Tanks,
+und keiner dort in diesem GCD in den Kampf gekommen** (`CustomRotation.DamageAreaSettled`, `HostileMovement.AreaHolds`,
+A350–A354). Wer sich in der Fläche bewegt, wer am Rand einen anderen hinausdrängt und dessen Platz einnimmt, wer
+dazukommt und wer stirbt, hält sie nicht auf; ein Rudel, das weiterzieht oder hindurchläuft, senkt die Zahl und schließt
+sie, ebenso ein Halt des Tanks, um das nächste Rudel zu binden. Betroffen ist jede Aktion, deren Wirktext eine Fläche
+legt, die „any enemies who enter" trifft (`ActionTooltip.LeavesDamageArea`, auch als Zusatzwirkung eines Treffers;
+danach bewertet sich die Fläche selbst, *Selbstbewertung*); geprüft wird sie, wo „Wo entschieden wird“ es nennt; in den
+Standardrotationen Salted Earth (Dunkelritter, um die eigenen Füße), Doton (Ninja, um die eigenen Füße) und Slipstream
+(Beschwörer, Sturm um das Ziel). Radius ist der Wirkbereich aus dem Aktionsblatt (je 5 y), gemessen wie die
+Flächenprüfung des Spiels: Trefferkreis im Radius. Einstellung „Lay damage areas only where the enemies stay", ab Werk
+an: Die Bedingung ist seine, das Maß „ein GCD in der Fläche" meine Ableitung, im Kampf nicht beobachtet (Stand
+18.12.2026; die Zeile der *Selbstbewertung* misst es); ausgeschaltet fällt die Fläche, sobald er selbst steht.
+
+- *Seine Angaben (25.10.2026):* „Wichtig bei allen Klassen mit Schadensflächen: erst dann, wenn Bewegung nach
+  walltowall stoppt. Prüfen im Loop" – Hinweis (eine Fläche bleibt liegen, ein Rudel, das seinem Tank folgt, läuft
+  hinaus) und Vorschlag für die Bedingung. Dazu zwei Hinweise: „gegner [können sich] innerhalb der schadensfläche
+  bewegen …, ohne diese zu verlassen"; und „gerade bei großen pulls kann es sein, dass am ende nicht alle gegner in eine
+  begrenzte schadensfläche passen. dass ein nachdrängender gegner einen vorhandenen rausdrängt und seinen platz
+  einnimmt. aber es sterben auch gegner mit der zeit, also kann es nicht einfach nur ein zähler der gegner innerhalb der
+  schadensfläche sein." Was eine Fläche verschwendet, ist das Rudel, das weiterzieht – nicht ein Gegner, der in ihr den
+  Platz wechselt, ein Tausch am Rand oder ein Toter. Und als Hinweis: „ein tank hält zwischendurch mal an, um einen
+  flächenschaden MIT AGGRO zu generieren und die neue gruppe zu aggroen. da die rotation aber da gerade an anderer
+  stelle sein kann, muss er einen augenblick warten, bis der aoe-flächenschaden MIT aggro gewirkt ist, bevor er
+  weiterziehen kann."
+- *Warum der Kampfzustand der Gegner zählt:* Beim Aggro-Halt steht das neue Rudel bis zum Flächenangriff des Tanks
+  still, wo es stand – nach seiner Spur ist es geblieben –, und das mitgebrachte Rudel sammelt sich um den Tank, während
+  er wartet; danach zieht er sofort weiter. Ein Gegner außerhalb des Kampfes in der Fläche oder in Reichweite des Tanks
+  ist einer, den er gleich bindet; ein eben gebundenes Rudel ist eines, mit dem er weiterzieht. Darum wartet die Fläche,
+  bis dort kein ungebundener Gegner mehr steht und keiner dort seit weniger als einem GCD im Kampf ist. Gezählt wird
+  nur, wer in der Fläche oder am Tank steht: Eine Welle von Adds am anderen Ende des Raums hält nichts auf. Wer schon im
+  Kampf in Sicht kommt, gilt als eben gebunden – so zeigt sich ein Rudel, das der Tank hinter einer Ecke gezogen hat.
+  Ein ungebundener Gegner am Tank zählt nur in einem Inhalt, in dem gezogen wird (gebunden an eine Instanz, keine
+  Feldoperation): Dort zieht der Tank jeden, an dem er steht; im Freien kann ein passiver Gegner dauerhaft neben ihm
+  stehen. In der Fläche selbst zählt er überall, denn sie würde ihn ziehen – nebenbei legt sie sich so nie auf ein
+  Rudel, das niemand gezogen hat. Außerhalb des Kampfes heißt: Kampf-Flag des Gegners aus und kein Ziel; WrathCombo
+  (keine Spielquelle) liest dasselbe Flag für „Only Attack Targets Already In Combat" und für die Wahl des nächsten
+  Gegners im Kampf. Reichweite des Tanks ist der Wirkbereich der ersten Flächenangriffe der vier Tanks aus dem
+  Aktionsblatt (Total Eclipse, Overpower, Unleash, Demon Slice, je 5 y um den Tank), für jeden lebenden Tank der
+  Gruppe. Ein Übungsziel bewegt sich nie und zählt nicht.
+- *Bilanz im Kampf (SWOT):*
+  - *Stärken:* keine Fläche am Aggro-Halt (Modell: an keinem der 22 Halte – 16 mit dem Rudel am Tank, 6 mit dem Rudel 5 y jenseits
+    des Tanks – statt an jedem, 44–45 statt 0–9 von 45
+    Treffern) – Salted Earth mit 90 s Abklingzeit und Doton liegen dort, wo das Rudel bleibt; keine Fläche auf einem
+    ungezogenen Rudel in ihrem Radius, also kein zusätzlicher Pull durch den Spieler.
+  - *Schwächen:* Bleibt der Tank, wo er gebunden hat, kommt die Fläche nach seinem Flächenangriff und einem GCD (Modell:
+    3,6 s später, dieselben Treffer, solange keiner stirbt); der Ninja wirft so lange Katon statt Doton. Das Kampf-Flag
+    ist durch WrathCombo belegt, nicht durch eine Spielquelle.
+  - *Chancen:* Die Zeile in `DefenseTrace.log` zeigt in seinen Kämpfen, ob Flächen noch verlassen werden. Für den
+    Tank selbst, der ein neues Rudel schneller binden soll, ist der Kampfzustand nicht der Engpass: Mit der
+    Voreinstellung von „Engage settings" (je Job) zählt er ungebundene Gegner in der Gruppe nicht für seine
+    Flächenschwelle (A357). Das bleibt die Entscheidung des Spielers: Mitzählen hieße, mit der Fläche zu ziehen, was er
+    nicht gezogen hat (Konzept 18, „Ziele").
+  - *Bedrohungen, beseitigt:* Add-Wellen im Bosskampf und ein passiver Gegner am Tank im Freien halten keine Fläche
+    zurück: Es zählen nur Gegner in der Fläche oder am Tank, der Ungebundene am Tank nur in Instanzen. Ein außer Sicht
+    gezogenes Rudel erkennt die Regel am ersten Sehen im Kampf. *Verbleibend:* ein passiver
+    Gegner in der Fläche selbst hält sie zurück, solange er dort steht (sie würde ihn ziehen; ihr Text verspricht das);
+    ein Gegner im Kampf ohne Flag und ohne Ziel hielte sie zurück – nicht beobachtet.
+  - *Überwiegt:* der Nutzen – eine verschwendete Salted Earth kostet 90 s, die Verzögerung an einem echten Halt einen
+    GCD bei voller Wirkdauer danach.
+- *Optionen:* (0) Nullvariante, die Einstellung aus: Die Fläche fällt, sobald er selbst steht – im Modell an der Pause
+  des Tanks, 0 von 25 Treffern. (A) Gebaut: ein GCD in der Fläche, nicht weniger Gegner als zu Beginn des GCD, das Rudel
+  vom Tank eingesammelt. (B) „Keiner bewegt sich“ (C126): legte bei einem Rudel, das sich am Tank verschiebt, nie. (C)
+  „Keiner, der drin war, ist draußen“ (A351, C127): im großen Pull nur 14 bis 40 % der Zeit frei. (D) „Die meisten oder
+  der Schwerpunkt bleiben“: im GCD nach dem Abzug 51 bis 67 % frei, also öfter auf einem abziehenden Rudel. Die Bilanz
+  von (A) steht unter *Bilanz im Kampf (SWOT)*; es überwiegt (A).
+- *Falsifikation:* (1) *Kein Defekt:* widerlegt nach seinem Hinweis vom 25.10.2026 und dem Modell – ohne die Regel liegt
+  die Fläche an der Pause und am Aggro-Halt, 0 bis 9 von 45 Treffern. (2) *Option falsch:* die kleine Marge zum GCD
+  (tragende Annahme, „Anforderungen und tragende Annahmen (Kampferöffnung, Tötungsregeln, Unterbrechen, Sichtlinie,
+  Gebiet)“) und die lange Pause ohne neues Rudel (*Grenzen*); in beiden liegt die Fläche wie ohne die Regel, nicht
+  schlechter. (3) *Ausgeliefert, und nichts ändert sich?* Mit der Einstellung aus, bei einem Job ohne Fläche dieser Art
+  und wo das Rudel ohnehin bleibt; die *Selbstbewertung* zeigt es.
+- *Warum ein Vergleich derselben Gegner und kein Zähler:* Gezählt werden zu Beginn des GCD nur die, die jetzt noch
+  leben. Ein Tausch am Rand lässt die Zahl gleich (einer hinaus, einer hinein), ein Toter fällt auf beiden Seiten heraus,
+  ein Nachzügler erhöht sie; ein abziehendes Rudel senkt sie, weil die, die drin waren, draußen sind und niemand
+  nachrückt. Ein bloßer Zähler der Gegner in der Fläche hielte jeden Tod für einen Abgang.
+- *Im Kampf:* Beim Wall-to-wall zieht der Tank Rudel hinter sich her; hält er kurz, laufen sie noch auf ihn zu, und
+  zieht er weiter, folgen sie. Ohne die Regel fällt die Fläche, sobald der Spieler selbst steht – eine Pause des Tanks
+  genügt, und Salted Earth (90 s Abklingzeit) oder Doton liegen dort, wo das Rudel nicht bleibt. Mit ihr fällt sie, wenn
+  das Rudel angekommen ist und bleibt, auch wenn es sich am Tank zurechtschiebt, am Rand tauscht oder ausdünnt – und
+  nicht beim Halt, an dem der Tank das nächste Rudel bindet.
+- *Modell* (`damage_area_model.py`, Annahmen im Kopf des Skripts: 6 y/s, Gegner wechseln alle 1–2 s ihren Platz am Tank,
+  im großen Pull 16 Gegner auf 1–7 y, Fläche 5 y für 15 s):
+  - Tank hält 1,5 s und zieht weiter: ohne die Regel an der Pause gelegt, 0 von 25 Treffern; mit ihr nach der Ankunft an der Wand,
+    25 von 25. Die Bedingung „keiner bewegt sich" (C126) legte bei einem Rudel, das sich verschiebt, nie.
+  - Großer Pull, solange er an der Wand bleibt – Anteil der Zeit, in der die Regel die Fläche freigibt:
+    „keiner, der drin war, ist draußen" (A351, C127) 14–40 %, mit Toten 39–51 %; die gewählte 61–62 %, mit Toten 68–75
+    %. Im Modell wechseln Gegner ihren Platz auch nach außen ohne Nachrücker; im Spiel drängen sie zum Tank, die
+    Freigabe liegt dort eher höher.
+  - Tank zieht das große Rudel weiter, der Spieler steht: im GCD danach gibt die gewählte Regel noch 0–39 % der Zeit
+    frei; Regeln, die nur verlangen, dass die meisten oder der Schwerpunkt bleiben, wären zwar immer frei, solange das
+    Rudel bleibt, aber im GCD nach dem Abzug 51–67 % – sie legten die Fläche öfter auf ein abziehendes Rudel. Eine
+    Verzögerung kostet wenig (die Fläche wirkt danach ihre volle Dauer), eine Fläche auf einem abziehenden Rudel ganz.
+  - Aggro-Halt (Tank bringt 5 Gegner, hält bei einem ungebundenen Rudel von 4, wartet 0,8–3,2 s auf seinen
+    Flächenangriff, zieht 0,3 s danach zur Wand; der Spieler ist der Tank oder ein Nahkämpfer 0,6 s und 2 y hinter ihm):
+    ohne den Kampfzustand an jedem dieser 16 Halte gelegt, 0 bis 9 von 45 Treffern; mit ihm an der Wand, 45 von 45. Steht
+    das neue Rudel 5 y jenseits des Tanks, außerhalb der Fläche eines Nahkämpfers 3 y hinter ihm, legt auch die Prüfung nur
+    der eigenen Fläche am Halt (0 bis 3 von 45); erst die Reichweite des Tanks hält sie bis zur Wand (44–45 von 45).
+    Bleibt der Tank, wo er gebunden hat, fällt die Fläche 3,6 s später als ohne die Prüfung, mit denselben Treffern.
+    Annahme, keine Quelle: Wartezeit aus dem Rest seines GCD und einem eingeschobenen Angriff.
+- *Gemessen:* Das Spiel gibt nur für den Spieler an, ob er sich bewegt. Für Gegner führt RSR eine Spur der Positionen
+  über den letzten GCD, einen Punkt bei jeder Änderung. Ein GCD in der Fläche unterscheidet den Halt von der Pause: Ein
+  Rudel, das seinem Tank mit Laufgeschwindigkeit folgt, durchquert die Fläche – bis 10 y und zweimal seinen
+  Trefferkreis – bei 6 y/s in 1,7 s (ohne Trefferkreis) bis 2,3 s (2 y Trefferkreis); vom Mittelpunkt zum Rand braucht es
+  unter einer Sekunde. Die Marge zum GCD (2,5 s, kürzer unter Tempozuschlägen) ist damit klein: Bei großem Trefferkreis
+  oder kurzem GCD zählt ein durchlaufender Gegner als „seit einem GCD darin“. Ein Gegner, der eben erst
+  erscheint, ist noch nirgends geblieben. Tote und Gegner, die aus der Feindliste fallen, zählen nicht. Eben in den
+  Kampf gekommen heißt: bei einer Zielaktualisierung außerhalb des Kampfes gesehen und bei einer späteren im Kampf, oder
+  zum ersten Mal gesehen und schon im Kampf – einen GCD lang.
+- *Selbstbewertung:* Jede Fläche, die der Spieler legt (Wirktext „enemies who enter", auch als Zusatzwirkung), bewertet
+  sich über ihre Dauer und schreibt eine Zeile in `DefenseTrace.log`: wie lange Gegner in ihr standen, und wie lange die
+  Gegner, auf die sie gelegt wurde, außerhalb von ihr noch lebten – ein Rudel, das weiterzog. Eine Fläche, die RSR nicht
+  verfolgt hat (RSR aus), bleibt ohne Zeile: Ein einzelner Blick kann die Zeit dazwischen nicht bewerten. Die Regel steuert die
+  Wartezeit daraus nicht selbst nach: Ein Lernen der Pausenlänge müsste festlegen, ab welcher Verweildauer ein
+  Weiterziehen noch als Pause gilt. Im Modell verließ das Rudel die Fläche meist erst mehr als einen GCD nach dem
+  Legen; ein so langer Zeitraum hielte auch ein Rudel, das nach 10 s Kampf weitergezogen wird, für eine Pause und ließe
+  danach jede Fläche so lange warten. Diese Grenze ist eine Abwägung ohne Beleg.
+- *Wo entschieden wird:* Jede Aktion auf einer Leiste, deren eigener Wirktext die Fläche legt
+  (`ActionTooltip.LaysDamageArea`, so Salted Earth und Doton: der Text enthält „enemies who enter“, aber nicht als
+  „Additional Effect: Creates …“ eines Treffers), in `BaseAction.CanUse` für jede Rotation, die sie drückt. Doton beim
+  Beginn der Mudras (`NIN_Reborn`): Bleibt das Rudel noch nicht, kommt Katon, Doton mit der nächsten Ladung. Slipstream
+  (`SMN_Reborn`): Der Sturm ist nur Zusatzwirkung eines Treffers (520 Potenz auf das Ziel); es wartet, bis die Gegner um
+  sein Ziel bleiben, solange Emerald Rites übrig sind, und fällt spätestens, wenn sie verbraucht sind. Eine Aktion, die
+  nicht auf einer Leiste liegen kann (Aktionsblatt `IsPlayerAction` – ein Ninjutsu, ein Schritt von Ten Chi Jin), prüft
+  `CanUse` nicht: Sie ist dort entschieden, wo ihre Folge beginnt. Flamethrower (Maschinist) liest dieselbe Prüfung
+  (`DamageAreaSettled`) unabhängig von der Einstellung: Der Kanal bindet den Spieler an Ort und Blickrichtung und lohnt
+  nur auf einem stehenden Rudel (Konzept 01, MCH, „Flamethrower fällt anstelle des Füllers auf ein stehendes Rudel“,
+  A380).
+- *Nicht einbezogen:* Earthly Star (Astrologe) – vor allem eine Heilung; sie wartet nicht auf die Gegner, das hielte eine
+  Heilung für Schaden zurück. Ley Lines (Schwarzmagier) ist keine Schadensfläche; ob sie fällt, hängt an der Bewegung des
+  Spielers selbst. Ten Chi Jin: Die Folge steht mit ihrem ersten Schritt fest und dauert Sekunden; Doton darin bleibt,
+  wie es ist.
+- *Grenzen:* Eine Pause des Tanks, die länger als ein GCD dauert und kein neues Rudel bindet, sieht aus wie ein Halt;
+  zieht er danach weiter, liegt die Fläche, wo er war (Modell: 4 bis 5 von 25 Treffern, wie ohne die Regel). Bindet der Tank
+  aus der Entfernung (ein Fernangriff, dann laufen sie zu ihm), zählen die Gebundenen erst, wenn sie bei ihm oder in der
+  Fläche ankommen – dort halten sie die Fläche noch den Rest ihres ersten GCD im Kampf auf. Die Reichweite des Tanks kennt
+  die vier Tanks von heute; ein neuer Tank-Job käme in die Liste. Steht der Spieler, während der Tank das Rudel
+  weiterzieht, kann die Fläche im ersten Teil des GCD danach noch fallen (Modell: bis 39 % der Zeit); der Dunkelritter
+  als Tank bewegt sich dann selbst, und das sperrt. Fremde Rotationen, die Salted Earth drücken, folgen der Prüfung mit;
+  Doton und Slipstream nur in den Standardrotationen.
 
 ## Den Kampf eröffnen: Bereitschaftsanfrage und Countdown
 
@@ -1703,9 +2447,9 @@ Anfrage schreibt „pull: held …“ einmal je Anfrage.
 Zeile 3790 „You have commenced a ready check.“ und 3791 „… have initiated a ready check.“; xivapi v2, 09.12.2026, wörtlich
 gelesen), bis zur Abschlussmeldung (3794 „Ready check complete …“), einem Gebietswechsel oder dem Beginn eines Kampfes.
 RSR hört die Meldungen über `IChatGui.LogMessage` (Dalamud 2f9bd339, Werkzeugquelle) an ihrer Zeilennummer, nicht am Text,
-also in jeder Sprache. *Befund, der das ersetzte (sein Mitschnitt und die Spur vom 09.12.2026):* Die erste Fassung las die
-Einträge der Anfrage (`AgentReadyCheck`, 48 Einträge, Status `AwaitingResponse`; FFXIVClientStructs 72cb1757, Werkzeugquelle,
-ohne ein Feld „läuft“). Die Einträge sagen nicht, ob eine Anfrage läuft: Um 19:08:00 zählte RSR „1 not answered“, 5,5 Minuten
+also in jeder Sprache. *Verworfen: die Einträge der Anfrage lesen* (`AgentReadyCheck`, 48 Einträge, Status
+`AwaitingResponse`; FFXIVClientStructs 72cb1757, Werkzeugquelle, ohne ein Feld „läuft“; sein Mitschnitt und die Spur vom
+09.12.2026). Die Einträge sagen nicht, ob eine Anfrage läuft: Um 19:08:00 zählte RSR „1 not answered“, 5,5 Minuten
 nach der letzten Anfrage (19:02:24, im Gebiet davor gestellt, ohne Abschlussmeldung durch den Gebietswechsel um 19:02:45
 beendet); um 15:35:33 zählte es 24 offene Antworten eine Sekunde nach „23/24 bereit, 1/24 nicht bereit“; um 12:18:53 zählte
 es 40 in einer Allianz von 24. Die Sperre hielt dadurch bis zur nächsten Anfrage, über Gebiete hinweg. Im Mitschnitt kostete
@@ -1718,73 +2462,31 @@ mit Countdown oder Vorrangregel eröffnet.
   (c) das Fenster der Anfrage (`AddonReadyCheck`) – zeigt nur, ob du selbst noch antworten musst, nicht die Gruppe.
 - *SWOT (a):* Stärke – Beginn und Ende kommen vom Spiel selbst, in jeder Sprache, mit dem Ende durch Zeitablauf oder volle
   Antwort (beides in seinem Mitschnitt mit Abschlussmeldung). Schwäche – eine Anfrage, die vor dem Laden des Plugins begann,
-  sieht RSR nicht: dafür gilt keine Sperre, das Verhalten vor A879. Chance – die Spurzeile nennt, seit wann die Anfrage
+  sieht RSR nicht: dafür gilt keine Sperre. Chance – die Spurzeile nennt, seit wann die Anfrage
   läuft. Bedrohung – ein Ende ohne Meldung, ohne Gebietswechsel und ohne Kampf (etwa wenn die Gruppe sich auflöst;
   [Schätzung: selten]) hielte die Sperre bis zum nächsten Kampf, Gebiet oder Abschluss; für seine Einstellung ist das ohnehin
   das Verhalten, und ein Tank drückt selbst.
 - *Gegenthesen:* (1) Kein Defekt, die Anfrage lief noch – widerlegt: 5,5 Minuten nach der einzigen Anfrage und eine Sekunde
   nach ihrer Abschlussmeldung. (2) Option falsch, das Ereignis kommt nicht, wenn die Meldung im Chat ausgeblendet ist –
   Dalamud liest die Warteschlange der Meldungen, bevor der Chat sie zeigt (`ChatGui`, Werkzeugquelle); kommt es dennoch
-  nicht, gilt keine Sperre, das Verhalten vor A879. (3) Ausgeliefert, und nichts ändert sich – mit seiner Einstellung ist der
+  nicht, gilt keine Sperre. (3) Ausgeliefert, und nichts ändert sich – mit seiner Einstellung ist der
   Unterschied nur nach einer hängenden Anfrage bei einer Vorrangregel ohne Countdown sichtbar; die Spurzeile nennt die Zeit
   seit der Meldung, sodass eine hängende Anfrage auffiele.
-
-*Pull ohne Countdown: die Vorbereitung vor dem ersten GCD (A924):* Wer in der offenen Welt, in einem Dungeon oder an der
-Puppe einen Gegner angreift, pullt ohne Countdown – das ist der Normalfall (seine Rüge, 19.11.2026: „wenn man in der offenen
-welt einen gegner angreift ist das immer ein pull ohne countdown. also eigentlich der standard.“).
-- *Befund am Code:* Außerhalb des Kampfes wählt `CustomRotation.Invoke` bei freiem GCD nur den GCD (eine Fähigkeit davor
-  nur als Notfallheilung); was der Countdown-Pfad einer Rotation vor dem Pull vorbereitet (`CountDownAction`), läuft nur mit
-  Countdown. Die erste Aktion eines Pulls ohne Countdown ist deshalb immer ein GCD, und die Vorbereitung kommt danach oder
-  nie. *Gemessen (sein Mitschnitt 19.11.2026):* Der Samurai eröffnete an der Puppe mit Gyofu und zog Meikyo Shisui erst
-  danach; The Balance (7.4) legt Meikyo vor den Pull, damit die ersten drei GCDs Sen geben – ein GCD ohne Sen ist der Preis.
-- *Erhoben (alle 21 eigenen Countdown-Pfade, 19.11.2026):* Vorbereitung ohne Schaden und ohne Bewegung – Samurai Meikyo und
-  True North, Maschinist Reassemble, Tänzer Standard Step und Schritte, Monk Meditation und Form Shift, Schnitter Soulsow,
-  Piktomant Striking Muse, Beschwörer und Gelehrter ihr Begleiter, Astrologe Earthly Star und Astral Draw, Weiser
-  Eukrasia, Dunkelritter The Blackest Night, Paladin Divine Veil (Option), Gelehrter Recitation (Option), Tinkturen (nur wo
-  „Tincture usage“ sie zulässt). Angriffe, die den Pull selbst bilden: vorgewirkte Zauber (Malefic, Stone, Ruin, Fire III,
-  Veraero, Holy Spirit), Harpe, Air Anchor, Tomahawk, Lightning Shot, Unmend, Lückenschließer.
-- *Gilt:* Außerhalb des Kampfes, ohne Countdown, wenn der gewählte GCD einen Gegner angreift (der Pull steht an), fragt RSR
-  vor ihm den Countdown-Pfad der Rotation so, als endete der Countdown jetzt (Restzeit 0), und lässt dabei nur Aktionen zu,
-  die keinen Schaden angeben und den Spieler nicht bewegen. Was der Pfad dann liefert, geht vor dem ersten GCD; danach
-  fragt er erneut, bis nichts mehr kommt. Für jeden Job an derselben Stelle, ohne eine Zeile in den Rotationen.
-- *Ausgenommen, mit Grund:* Fenster mit Untergrenze (Weißmagier Regen und Benison bei 3 bis 5 s, Gelehrter Adloquium bei 6
-  bis 7 s und Deployment bei 3 bis 4 s) erreicht Restzeit 0 nicht; für den Tank vor dem Pull gibt es die vorbeugenden
-  Heilungen (V1, Konzept 15). Der Ninja: Sein Countdown-Pfad setzt beim Fragen sein Ninjutsu-Ziel (Suiton), das dann
-  außerhalb des Pfads Mudras auslöste; Suiton selbst ist ein Angriff und bliebe ausgesperrt – die Mudras liefen ins Leere.
-- *Im Kampf:* Der Samurai eröffnet mit Meikyo und Gekko, Kasha, Yukikaze wie in der Eröffnung von The Balance; der
-  Maschinist mit Reassemble vor Air Anchor; der Tänzer mit Standard Step. Der erste Treffer kommt um die Sperre je
-  Vorbereitung später (eine Fähigkeit rund 0,6 s; Standard Step und zwei Schritte rund 3,5 s, die der Countdown ebenso
-  kostet).
-- *Falsifikation:* (1) *Kein Defekt* – widerlegt am Mitschnitt (Gyofu vor Meikyo) und am Code. (2) *Option falsch: Die
-  Verzögerung kostet mehr, als die Vorbereitung bringt* – an einem Gegner, der in Sekunden fällt (Dungeon-Rudel), kommt
-  der erste Treffer später; die Vorbereitung ist aber dieselbe, die der Autor für den Countdown gewählt hat, und eine
-  Fähigkeit kostet eine Sperre. *Preis:* bei Rudeln, die vor dem Ende der Vorbereitung fallen, die Sperre ohne Nutzen.
-  (3) *Ausgeliefert, und nichts ändert sich:* Liefert der Pfad bei Restzeit 0 nichts Zulässiges, bleibt alles wie bisher;
-  die Spur schreibt je Pull „pull prepared: …“ mit den Aktionen, sodass das Ausbleiben sichtbar ist.
 
 *Anlass (A877):* Shinryu (Unreal), 17.11.2026: Bereitschaftsanfrage des Tanks um 19:14:33, kein Countdown, 19:14:35,975
 Ruinga des Beschwörers auf Shinryus Herz, das seit seinem Erscheinen (19:14:19) kein Ziel hielt (Mitschnitt, Zeile 261
 `NPCTargetID` E0000000). Beide Schwingen schlugen ihn, Tod nach 8 s, danach die Gruppe. RSR war aktiv (Sprint 1,6 s vorher
 außerhalb des Kampfes in Bewegung, die Einstellung „Use movement speed abilities out of combat in duties“).
 
-*Wer drückte:* unbelegt; die Spur schrieb bis A879 keinen Angriff außerhalb des Kampfes. *Sein Hinweis (18.11.2026):*
-„normal habe ich eigentlich eingestellt, dass kein eigenständiger angriff auf nicht im kampf begriffene gegner erfolgt
-(no-tank)“ – die Einstellung „Previously engaged targets (Non-Tanks)“ (`TargetHostileType.TargetsHaveTarget`). Am Code
-(`ObjectHelper.IsAttackable`): Damit ist ein Gegner ohne Ziel nur angreifbar, wenn ein Countdown läuft, im PvP, als Black
-Star oder Mythic Idol, wenn er dich anvisiert, im Modus „Henched“, wenn ein anderes Plugin über IPC die Einstellung oder
-einen Namensvorrang setzt, oder über eine Vorrangregel (`IsTopPriorityHostile`): ein Status „stirbt durch jeden Treffer“,
-eine Tötungsregel des Crucible, Schatzgewölbe, die Verlorene im FATE, M9/M10 (episch), das dritte Crucible-Brett, drei
-Objekte in Verliesen, Ereignisgegner in Kreszentia, das Ziel des eigenen Wildfeuers. Keine davon traf das Herz. Aktionsziele
-kommen nur über `TargetHelper.GetTargetsByRange`, das `IsAttackable` liest; die Wege am Spielerziel vorbei sind Sprünge
-(`HostileMovingForward`, nur mit Countdown oder seinem Befehl) und freundliche Flächen. *Schluss:* Mit seiner Einstellung
-hat RSR das Herz sehr wahrscheinlich nicht gewählt; er oder ein anderes Werkzeug drückte. Die Zeile „pull: RSR opened“
-entscheidet das beim nächsten Fall.
+*Wer drückte:* unbelegt; die Spur dieses Builds schrieb keinen Angriff außerhalb des Kampfes (die Zeile dafür kam mit
+A879). *Sein Hinweis (18.11.2026):*
+„normal habe ich eigentlich eingestellt, dass kein eigenständiger angriff auf nicht im kampf begriffene gegner erfolgt (no-tank)“ – die Einstellung „Previously engaged targets (non-tanks)“ (`TargetHostileType.TargetsHaveTarget`). Am Code (`ObjectHelper.IsAttackable`): Damit ist ein Gegner ohne Ziel nur angreifbar, wenn ein Countdown läuft, im PvP, als Black Star oder Mythic Idol, wenn er dich anvisiert, im Modus „Henched“, wenn ein anderes Plugin über IPC die Einstellung oder einen Namensvorrang setzt, oder über eine Vorrangregel (`IsTopPriorityHostile`): ein Status „stirbt durch jeden Treffer“, eine Tötungsregel des Crucible, Schatzgewölbe, die Verlorene im FATE, M9/M10 (episch), das dritte Crucible-Brett, drei Objekte in Verliesen, Ereignisgegner in Kreszentia, das Ziel des eigenen Wildfeuers (Wildfire). Keine davon traf das Herz. Aktionsziele kommen nur über `TargetHelper.GetTargetsByRange`, das `IsAttackable` liest; die Wege am Spielerziel vorbei sind Sprünge (`HostileMovingForward`, nur mit Countdown oder seinem Befehl) und freundliche Flächen. *Schluss:* Mit seiner Einstellung hat RSR das Herz sehr wahrscheinlich nicht gewählt; er oder ein anderes Werkzeug drückte. Die Zeile „pull: RSR opened“ entscheidet das beim nächsten Fall.
 
 *Warum trotzdem eine Sperre:* Mit „All targets that are in range for any abilities (Tanks/Autoduty)“ – die Einstellung,
 die der Text Tanks empfiehlt, und er spielt alle Kampfjobs – zieht RSR jeden Gegner in Reichweite, auch während die
 Gruppe noch antwortet; ebenso jede Vorrangregel. Eine offene Anfrage sagt, dass jemand noch nicht bereit ist; ein Pull
 in dieser Zeit ist nie Schaden wert (Sicherheit der Gruppe vor Schaden), und die Wahrscheinlichkeit misst das Spiel
-selbst (Meldungen von Beginn und Abschluss, oben, A1036).
+selbst („Wann eine Anfrage offen ist“, A1036).
 
 *Optionen:* (0) nichts ändern, nur die Spurzeile – lässt Tanks und Vorrangregeln während der Anfrage ziehen. (1) Sperre
 während einer offenen Anfrage, gewählt. (2) Außerhalb des Kampfes ohne Countdown nie einen nicht kämpfenden Gegner –
@@ -1793,14 +2495,83 @@ Kampf des Spielers – verworfen: Keine belegt einen Fall gegen seine Einstellun
 Ereignis in Kreszentia beginnen, bevor er kämpft.
 *SWOT (1):* Stärke – kein Pull von RSR, solange die Gruppe antwortet, für alle Jobs und Wege. Schwäche – ein Tank, der
 während der Anfrage ziehen will, drückt selbst; danach kämpft der Gegner, und RSR folgt. Chance – die Spurzeile beantwortet,
-wer zieht. Bedrohung – eine Anfrage, deren Ende RSR nicht sieht; seit A1036 enden sie an Meldung, Gebiet oder Kampf (oben).
+wer zieht. Bedrohung – eine Anfrage, deren Ende RSR nicht sieht; sie enden an Meldung, Gebiet oder Kampf („Wann eine Anfrage
+offen ist“, A1036).
 *Gegenthesen:* (a) kein Defekt – mit seiner Einstellung zog RSR nicht: möglich, deshalb die Spurzeile; die Sperre
-kostet nichts. (b) Option falsch – ein Countdown während der offenen Anfrage: Der Countdown gibt frei. (c) Ausgeliefert,
+kostet nur, was unter SWOT als Schwäche und Bedrohung steht. (b) Option falsch – ein Countdown während der offenen Anfrage: Der Countdown gibt frei. (c) Ausgeliefert,
 und nichts ändert sich: Er drückte selbst – dann zeigt die Spur keine Zeile „pull: RSR opened“, und der Befund ist
 erledigt; eine Sperre gegen seine eigenen Tasten baut RSR nicht.
 *Vorhersage:* Im nächsten Kampf mit Bereitschaftsanfrage ohne Countdown, in dem ein Gegner vor dem Kampf angegriffen
 wird: entweder „pull: held“ und kein „pull: RSR opened“ vor „combat started“, oder ein „pull: RSR opened“ nur mit
 „ready check none“.
+
+*Pull ohne Countdown: die Vorbereitung vor dem ersten GCD (A924):* Wer in der offenen Welt, in einem Dungeon oder an der
+Puppe einen Gegner angreift, pullt ohne Countdown – das ist der Normalfall (A924).
+- *Gilt:* Außerhalb des Kampfes, ohne Countdown, wenn der gewählte GCD einen Gegner angreift (der Pull steht an), fragt
+  RSR vor ihm den Countdown-Pfad der Rotation so, als endete der Countdown jetzt (Restzeit 0), und lässt dabei nur
+  Aktionen zu, die keinen Schaden angeben und den Spieler nicht bewegen. Was der Pfad dann liefert, geht vor dem ersten
+  GCD; danach fragt er erneut, bis nichts mehr kommt. Für jeden Job an derselben Stelle, ohne eine Zeile in den
+  Rotationen.
+- *Ohne die Regel:* Außerhalb des Kampfes wählt `CustomRotation.Invoke` bei freiem GCD nur den GCD (eine Fähigkeit davor
+  nur als Notfallheilung); was der Countdown-Pfad einer Rotation vor dem Pull vorbereitet (`CountDownAction`), liefe nur
+  mit Countdown. Die erste Aktion eines Pulls ohne Countdown wäre immer ein GCD, und die Vorbereitung käme danach oder
+  nie. *Gemessen (sein Mitschnitt 19.11.2026):* Der Samurai eröffnete an der Puppe mit Gyofu und zog Meikyo Shisui erst
+  danach; The Balance (7.4) legt Meikyo vor den Pull, damit die ersten drei GCDs Sen geben – ein GCD ohne Sen ist der
+  Preis.
+- *Erhoben (alle 21 eigenen Countdown-Pfade, 19.11.2026):* Vorbereitung ohne Schaden und ohne Bewegung – Samurai Meikyo
+  und True North, Maschinist Reassemble, Tänzer Standard Step und Schritte, Monk Meditation und Form Shift, Schnitter
+  Soulsow, Piktomant Striking Muse, Beschwörer und Gelehrter ihr Begleiter, Astrologe Earthly Star und Astral Draw,
+  Weiser Eukrasia, Dunkelritter The Blackest Night, Paladin Divine Veil (Option), Gelehrter Recitation (Option),
+  Tinkturen (nur wo „Tincture usage“ sie zulässt). Die Tinkturen gehen am Pull ohne Countdown nicht: Eine Burst-Arznei
+  geht nur im Kampf oder im Countdown („Burst-Arznei nur im Kampf oder im Countdown“). Angriffe, die den Pull selbst
+  bilden: vorgewirkte Zauber (Malefic, Stone, Ruin, Fire III, Veraero, Holy Spirit), Harpe, Air Anchor, Tomahawk,
+  Lightning Shot, Unmend, Lückenschließer.
+- *Ausgenommen, mit Grund:* Fenster mit Untergrenze (Weißmagier Regen und Benison bei 3 bis 5 s, Gelehrter Adloquium bei
+  6 bis 7 s und Deployment bei 3 bis 4 s) erreicht Restzeit 0 nicht; für den Tank vor dem Pull gibt es die vorbeugenden
+  Heilungen (Konzept 02, „Pflege auf dem Tank im Pull“). Der Ninja: Sein Countdown-Pfad setzt beim Fragen sein
+  Ninjutsu-Ziel (Suiton), das dann außerhalb des Pfads Mudras auslöste; Suiton selbst ist ein Angriff und bliebe
+  ausgesperrt – die Mudras liefen ins Leere.
+- *Im Kampf:* Der Samurai eröffnet mit Meikyo und Gekko, Kasha, Yukikaze wie in der Eröffnung von The Balance; der
+  Maschinist mit Reassemble vor Air Anchor; der Tänzer mit Standard Step. Der erste Treffer kommt um die Sperre je
+  Vorbereitung später (eine Fähigkeit rund 0,6 s; Standard Step und zwei Schritte rund 3,5 s, die der Countdown ebenso
+  kostet).
+- *Optionen:* (0) Nullvariante unter *Ohne die Regel*. (A) Gebaut: der Countdown-Pfad bei Restzeit 0, nur ohne Schaden
+  und ohne Bewegung, für jeden Job an einer Stelle. (B) Je Rotation eine eigene Vorbereitung: Jeder Job ohne sie
+  behielte den Defekt, und jede Rotation trüge eine zweite Fassung ihres Countdown-Pfads. (C) Der ganze Pfad, auch
+  Angriffe und Bewegung: Ein Lückenschließer oder ein vorgewirkter Zauber ersetzte den gewählten Pull-GCD. (D) Auch die
+  Fenster mit Untergrenze: Sie erreichen Restzeit 0 nicht, und ihre Heilungen gingen in der offenen Welt ohne Bedarf.
+- *Abwägung im Kampf:* (A) stärkt: Der Samurai hat Sen ab dem ersten GCD, der Maschinist Reassemble auf Air Anchor, der
+  Tänzer Standard Step vor dem Pull. Schwäche: Der erste Treffer kommt um die Sperre später (0,6 s, beim Tänzer rund 3,5
+  s). Chance: Kein Job braucht eine eigene Zeile. Bedrohung: ein Rudel, das vor dem Ende der Vorbereitung fällt. (0)
+  verliert die Vorbereitung, (B) lässt Jobs aus, (C) und (D) ändern den Pull selbst. Es überwiegt (A).
+- *Falsifikation:* (1) *Kein Defekt* – widerlegt am Mitschnitt (Gyofu vor Meikyo) und am Code. (2) *Option falsch: Die
+  Verzögerung kostet mehr, als die Vorbereitung bringt* – an einem Gegner, der in Sekunden fällt (Dungeon-Rudel), kommt
+  der erste Treffer später; die Vorbereitung ist aber dieselbe, die der Autor für den Countdown gewählt hat, und eine
+  Fähigkeit kostet eine Sperre. *Preis:* bei Rudeln, die vor dem Ende der Vorbereitung fallen, die Sperre ohne Nutzen.
+  (3) *Ausgeliefert, und nichts ändert sich:* Liefert der Pfad bei Restzeit 0 nichts Zulässiges, geht der GCD zuerst;
+  die Spur schreibt je Pull eine Zeile „pull prepared: X before Y, no countdown“ mit der ersten vorbereitenden Aktion
+  und dem GCD, vor den sie geht – weitere Vorbereitungen desselben Pulls nicht –, sodass ein Pull ohne Zeile das
+  Ausbleiben zeigt.
+
+### Countdown und Notfallslot
+
+Die Countdown-Aktionen der Standardrotationen decken sich mit den Openern von The Balance (gelesen 25.10.2026, je Job
+die erste Opener-Grafik, A346): Vorwirken des ersten Zaubers bei Paladin, Heilern, Black Mage, Summoner, Red Mage,
+Pictomancer und Reaper; Fernangriff kurz vor dem Pull bei Warrior und Gunbreaker; The Blackest Night und Unmend beim
+Dark Knight; Mudras und Suiton beim Ninja; Meikyo Shisui und True North beim Samurai; Standard Step beim Dancer;
+Reassemble und Air Anchor beim Maschinisten. Beim Trank liegen einige um Sekunden anders (Gunbreaker vor dem Pull statt
+nach dem zweiten GCD, Dancer im Kampf statt bei −1 s); seine 30 s decken die Fenster in beiden Fällen. Monk, Viper und
+Dragoon springen am Ende des Countdowns ans Ziel, wenn es außerhalb der Nahkampfreichweite steht; die Regel gilt nur für
+diese Nahkämpfer und steht in Konzept 02, „Der Sprung zum Ziel am Ende des Countdowns“. Dragoon sonst: Standard-Opener
+ohne Vorlauf, True Thrust zum Pull, Trank nach dem zweiten GCD. Die Variante mit Piercing Talon für ein Ziel, das vor
+dem Pull nicht erreichbar ist (laut The Balance mit vergleichbarem Schaden), ist nicht gebaut, und das Archiv nennt
+keinen Grund. [Schätzung: Ein entferntes Ziel überbrückt der Sprung; für ein Ziel, das erst mit dem Pull anwählbar wird,
+fehlt sie.] *Offen, mit Preis* (TODO,
+„Dragoon: Piercing Talon im Opener für ein Ziel, das vor dem Pull nicht erreichbar ist“): Ein solches Ziel trifft der
+Dragoon erst, wenn er zu Fuß ankommt.
+
+Den Rollen-Notfall stellt `CustomRotation.EmergencyAbility` für jeden Job; welche Jobs eine eigene Notfallaktion haben,
+steht in Konzept 02, „Wo die Gruppe auseinanderläuft“, bei Tanks und Nahkämpfern.
 
 ## Tötungsregeln: zuerst, gemeinsam, erst danach
 
@@ -1820,7 +2591,8 @@ wenn eine Aktion ihn erreicht.
 
 **2 · Gemeinsam fallen.** Eine Gruppe, deren Überlebende beim Fall eines Mitglieds eine Aktion beginnen – Wut, die die
 Arena räumt, oder Wiederbelebung des Gefallenen –, muss so fallen, dass der Letzte vor dem Ende dieser Aktion liegt.
-- *Fenster W:* die Wirkzeit dieser Aktion aus dem Aktionsblatt (`Cast100ms`), zur Laufzeit gelesen.
+- *Fenster W:* die Wirkzeit dieser Aktion aus dem Aktionsblatt (`Cast100ms`), zur Laufzeit gelesen. Das Wirken endet
+  im Mitschnitt 0,3 s vor dem Blattwert (Endlos-Schlag 48214: 8,7 statt 9,0 s); die Marge (W − T)/2 deckt das.
 - *Schadensstrom r:* der größte LP-Verlust je Sekunde, den RSR in diesem Kampf an einem Mitglied der Gruppe gemessen
   hat, aus ihrer LP-Historie (`TimeToKillTracker`, Anteil je Sekunde mal maximale LP) – dein Schaden und der deines
   Begleiters. Du greifst eines nach dem anderen an, und das gerade angegriffene zeigt deinen Strom. Der Höchstwert
@@ -1828,20 +2600,27 @@ Arena räumt, oder Wiederbelebung des Gefallenen –, muss so fallen, dass der L
   und ein frischer Fit über wenige Abtastungen zeigt fast nichts. In seinem Lauf vom 11.11.2026 (Brett 2, Lauf 4) fiel
   der Wert so 0,6 s vor der Freigabe von 155 auf 12 LP/s, während das Jüngere rund 570 LP/s verlor; die Rücklage
   schrumpfte von 698 auf 55 LP, das Ältere (526 LP) wurde frei, und das Jüngere fiel 0,85 s vor dem Ende seines
-  Endlos-Schlags. Mit dem Höchstwert hätte RSR das Ältere gehalten, bis das Jüngere ebenfalls bei 698 LP stand; beide
-  fallen dann in rund 3,5 s.
+  Endlos-Schlags. Mit dem Höchstwert hätte RSR das Ältere gehalten, bis das Jüngere ebenfalls bei 698 LP stand; der Rest
+  beider (höchstens 698 + 526 LP) fällt dann bei 570 LP/s in gut 2 s, beim Höchstwert 155 LP/s in knapp 8 s – beides
+  innerhalb der 8,7 s, die der Endlos-Schlag im Mitschnitt wirkte.
 - *Rücklage L = r × (W − T) / 2, je Paar.* Ein Mitglied mit höchstens L LP hält RSR zurück – kein Ziel, keine Fläche –,
   solange ein anderes lebendes Mitglied mehr als die L dieses Paars hat. Haben alle höchstens L, hält RSR keines mehr;
   die Zielart ordnet. Fällt dann eines, hat jeder Überlebende höchstens L: Bei gleichem Strom liegt er nach dem Weg
-  T und (W − T)/2.
+  T und (W − T)/2. Das setzt voraus, dass ein Mitglied auf dem Weg nach unten im Bereich „höchstens L“ ankommt.
+  *Offen, mit Preis* (TODO, „Tötungsregel 2: Rücklage kleiner als ein Treffer“): Schaden fällt in Treffern. Ist ein
+  Treffer größer als L, fällt ein Mitglied von über L direkt, während das andere noch voll steht. Im Lauf vom 11.11.2026
+  ist L mit dem Höchstwert 155 LP/s und W = 9 s höchstens 698 LP; das Jüngere verlor dort rund 570 LP/s, ein GCD dieses
+  Stroms sind rund 1.400 LP. Konstruktion: die Rücklage mindestens so groß wie der größte in diesem Kampf gemessene
+  einzelne LP-Verlust eines Mitglieds zwischen zwei Abtastungen – zurückzuhalten ist ein Mitglied, sobald der nächste
+  Treffer es fällen kann.
 - *Weg T (A730):* die Zeit, die du vom Gefallenen zum Überlebenden brauchst – ihr Abstand, weniger der Reichweite
   deines Jobs (`DataCenter.JobRange`) und des Trefferkreises des Überlebenden, geteilt durch deine Laufgeschwindigkeit;
   0, wo der Überlebende schon in Reichweite steht, also für Fernkämpfer fast immer. Die Geschwindigkeit liefert
   BossModReborn (`AI.PlayerSpeed`: Grundgeschwindigkeit mal Zuschlägen, `WorldStateGameSync`, 2087153c2); ohne
   BossModReborn misst RSR sie an deiner letzten Bewegung von mindestens einem GCD, als gelaufener Weg über die Zeit.
-  Sprint hebt diese Messung, und eine zu hohe Geschwindigkeit verkürzt den Weg: Der Fehler führt zur Rücklage ohne Weg
-  wie vor A730, nie dazu, dass RSR gar nicht hält. Eine gerade Strecke über die Zeit wäre falsch: Kurven drückten sie,
-  und ein zu langer Weg über W schaltete das Halten ab. Ohne beide Werte bleibt T bei 0, wie vor A730. Ist T
+  Sprint hebt diese Messung, und eine zu hohe Geschwindigkeit verkürzt den Weg: Der Fehler führt zur Rücklage ohne Weg,
+  nie dazu, dass RSR gar nicht hält. Eine gerade Strecke über die Zeit wäre falsch: Kurven drückten sie,
+  und ein zu langer Weg über W schaltete das Halten ab. Ohne beide Werte bleibt T bei 0. Ist T
   mindestens W, erreichst du den Überlebenden nicht vor dem Ende seiner Aktion; dann hält RSR ihn nicht, denn Warten
   ändert daran nichts.
 - *Wer lebt* (für Regel 2 und 3): jeder Gegner der Objekttabelle des Spiels mit LP über null, der in diesem Gebiet
@@ -1859,24 +2638,30 @@ Arena räumt, oder Wiederbelebung des Gefallenen –, muss so fallen, dass der L
 - *Wechsel:* zwei je Gruppe – erst bis L auf das eine, dann bis L auf das andere, dann nacheinander zu Ende. Die Zielart
   „das vollere zuerst" wechselte ohne Spanne mit jedem Treffer, mit fester Spanne (Daedalus: 10 % der LP; BossModReborn:
   30 % der LP des Jüngeren) ist der Rest beim ersten Fall eine Zahl ohne Bezug zum Fenster: bei 30 % ein Drittel der LP in
-  9 s.
-- *Begleiter:* Er folgt deinem Ziel (oben, „Gegner mit Stacheln": meist binnen 1,7 s); bis dahin trifft er das
-  zurückgehaltene Mitglied weiter. Was er in dieser Zeit wegschlägt, ist gegen L klein: sein Anteil (Brett 1: rund ein
-  Drittel deines Schadens) eine Sekunde lang gegen W/2 des ganzen Stroms.
+  den 9 s des Endlos-Schlags (48214, `Cast100ms` 90).
+- *Begleiter:* Er folgt deinem Ziel („Gegner mit Stacheln": binnen 0 bis 1,7 s, zweimal 4 bis 6 s); bis dahin trifft er
+  das zurückgehaltene Mitglied weiter. Was er in dieser Zeit wegschlägt: sein Anteil (Brett 1: rund ein Drittel deines
+  Schadens) bis 1,7 s lang gegen W/2 des ganzen Stroms, klein; im längsten Fall (6 s) ein Drittel des Stroms über 6 s,
+  also 2 von 4,5 Strom-Sekunden der Rücklage bei W = 9 s – fast die Hälfte, nicht klein. Preis: Im längsten Fall bleibt
+  das Restfenster um bis zu 2 Strom-Sekunden kleiner; wie oft der Begleiter 4 bis 6 s braucht, ist unbelegt (zweimal in
+  Brett 1).
 - *Vor der ersten Messung* (r unbekannt) hält RSR nichts: Alle Mitglieder stehen dann noch voll.
 
-**3 · Erst nach einem anderen, nur an einem Ort, oder nur zu einer Zeit.** Ein Gegner, dessen Fall schadet, solange
-ein anderer lebt, außerhalb eines Ortes oder zu einer Zeit, ist in dieser Lage kein Ziel; wo sein Fall selbst schadet,
-trifft ihn auch keine Fläche. Die Lagen stehen je Kampf in K12; ein Ort ist ein Bodenobjekt des Kampfes mit dem
-Wirkradius der Aktion, die es legt; eine Zeit liest RSR an dem Objekt, das sie anzeigt, und an der gemessenen Laufzeit
-deines Tastendrucks bis zum Treffer. Schadet sein Fall zu spät ebenso – ein Wirken, das ungebrochen dasselbe auslöst –,
-geht er außerhalb dieser Zeit jedem Gegner vor wie in Regel 1.
+**3 · Erst nach einem anderen, nur an einem Ort, oder nur zu einer Zeit.** Ein Gegner, dessen Fall schadet, solange ein
+anderer lebt, außerhalb eines Ortes oder zu einer Zeit, ist in dieser Lage kein Ziel; wo sein Fall selbst schadet,
+trifft ihn auch keine Fläche. Die Lagen stehen je Kampf in Konzept 21, K12; ein Ort ist ein Bodenobjekt des Kampfes mit
+dem Wirkradius der Aktion, die es legt; eine Zeit liest RSR an dem Objekt, das sie anzeigt, und an der gemessenen
+Laufzeit deines Tastendrucks bis zum Treffer. Schadet sein Fall zu spät ebenso – ein Wirken, das ungebrochen dasselbe
+auslöst –, geht er außerhalb dieser Zeit jedem Gegner vor wie in Regel 1.
 
 *Einstellung* „Kill rules of known fights", ab Werk an: Regeln 2 und 3; aus greift RSR diese Gegner an wie jeden. Regel
-1 gilt ohne Einstellung. Die Zu-Regel behält ihre eigene (K12, A572).
+1 gilt ohne Einstellung. Die Eier des Zu (Konzept 21, K12) folgen ihrer eigenen Einstellung
+„Crucible of the Unbroken - Zu logic“ (A572).
 
-*Spur:* Je Gegner und Wechsel eine Zeile ins `DefenseTrace.log`, wenn RSR ihn zurückhält und wenn es ihn freigibt, mit
-Grund, Rücklage und Fenster.
+*Spur:* Je Gegner und Wechsel eine Zeile ins `DefenseTrace.log`: beim Zurückhalten „kill rule: X held“ mit dem Grund,
+bei Gegnern, die gemeinsam fallen sollen, dazu Rücklage, Strom, Fenster und Weg; beim Freigeben „kill rule: X released“
+nur mit dem Grund – die Regel hält ihn nicht mehr, oder er ist gefallen –, frühestens einen GCD nach der Zeile des
+Zurückhaltens. Ein Halt, der kürzer als ein GCD dauert, steht so mit seiner Freigabe einen GCD später in der Spur.
 
 *Verworfen:* (a) BossModReborns Zielvorrang übernehmen: BossModReborn gibt ihn über keine IPC heraus
 (`IPCProvider.cs`, 27be42256: nur Hinweise zu Zaubern, Flächen, Wegen, keine Gegner-Prioritäten), und eine Regel ohne
@@ -1886,27 +2671,36 @@ weiter, und das zurückgehaltene Mitglied fiele mit ihnen. (d) Der Strom als Sum
 ersten Zurückhalten fiele er auf den Verlust des anderen, das bis dahin nicht geschlagen wurde, die Rücklage auf null,
 und das zurückgehaltene fiele doch.
 
-*Gegenthese 1 – Ein Mitglied ist eine Weile nicht anwählbar:* Es zählt weiter (oben, „Wer lebt").
-- *Gemessen in seinem Lauf vom 08.11.2026 (Brett 2, A683):* Der Ältere Tablitaur ist für seinen Endlos-Schwung (48206,
-  5,7 s Wirkzeit, danach Treffer im Sekundentakt) 26 s nicht anwählbar.
-- *Was davor geschah:* Die frühere Fassung zählte nur angreifbare Mitglieder. Sie gab deshalb in dieser Zeit den
-  Jüngeren frei, und RSR schlug ihn von 2393 auf 176 LP. Beide fielen nur deshalb 2 s nacheinander, weil der Ältere
-  rechtzeitig zurückkam; bei RSRs Strom fehlten etwa 3 s.
+*Nullvariante und Abwägung im Kampf:* (0) Ohne Tötungsregeln ordnet die Zielart: Fällt ein Tablitaur vor dem anderen,
+beginnt der Überlebende seinen Endlos-Schlag; der versteinerte cyclops piece steht wieder auf und deckt die Arena mit
+Flächen ein. (A) Gebaut: Regeln 1 bis 3. Dazu die Verworfenen (a) bis (d). Stärke von (A): Die Reihenfolge folgt dem
+Fenster aus dem Blatt und dem eigenen gemessenen Schaden, mit und ohne BossModReborn. Schwäche: zwei Zielwechsel je
+Gruppe, der Kampf dauert um Wechsel und Weg länger. Chance: Konzept 21, K12 führt die Lagen je Kampf. Bedrohung: eine
+Rücklage kleiner als ein Treffer (offen unter *Rücklage*) und ein Begleiter, der 4 bis 6 s bis zum neuen Ziel braucht.
+(0) lässt die Aktion des Überlebenden zu, (a) bis (d) haben keinen Weg ohne BossModReborn oder keinen Bezug zum Fenster.
+Es überwiegt (A).
+
+*Gegenthese 1 – Ein Mitglied ist eine Weile nicht anwählbar:* Es zählt weiter („Wer lebt").
+- *Gemessen (Konzept 21, „K12 – Tötungsregeln der Bretter“, *Tablitauren, Brett 2 – gemeinsam*):* Der Ältere Tablitaur
+  ist für seinen Endlos-Schwung 26 s nicht anwählbar.
+- *Was ohne das geschieht:* Zählt die Regel nur angreifbare Mitglieder, gibt sie in dieser Zeit den anderen frei; dort
+  kam der Jüngere dem Fall auf etwa 3 s nahe, und beide fielen nur deshalb 2 s nacheinander, weil der Ältere rechtzeitig
+  zurückkam.
 - *Was gedroht hätte:* Fällt einer, während der andere nicht anwählbar ist, läuft dessen Fenster ab, ohne dass jemand
   ihn treffen kann.
 - *Preis:* Bleibt ein Mitglied nach seiner ersten Anwählbarkeit für immer unangreifbar, wartet RSR mit dem anderen.
   Die Spur nennt den Halt mit Grund, und von Hand geht es weiter. Ein solches Mitglied nennt keine Quelle, und sein
-  Überlebender begänne seine Aktion ohnehin. Ein Mitglied, das nie anwählbar war, zählt nicht (oben, „Wer lebt"); ein
+  Überlebender begänne seine Aktion ohnehin. Ein Mitglied, das nie anwählbar war, zählt nicht („Wer lebt"); ein
   echtes, das erst spät anwählbar wird, zählt ab dann – vorher hält es kein anderes zurück.
 *Gegenthese 2 – Eine Fläche des Begleiters oder ein DoT trifft das zurückgehaltene Mitglied:* Die Flächensperre gilt für
 deine Aktionen; ein Trick deines Begleiters oder ein laufender DoT schlägt weiter. Preis: Das zurückgehaltene Mitglied
 verliert weiter LP. Reicht das bis zu seinem Fall, bevor das andere bei L steht, beginnt die Aktion des Überlebenden
 doch – so selten wie ein Begleiter, der eine Rücklage von W/2 des ganzen Stroms allein abträgt.
 *Gegenthese 3 – Die Gruppe steht weit auseinander:* Liegt der Weg zum Überlebenden über W/2, reichte eine Rücklage von
-r × W / 2 nicht. Behoben mit dem Weg T (oben, A730): Die Rücklage schrumpft um den Weg, und beide fallen näher
-beieinander. *Preis:* Eine kleinere Rücklage hält früher, und der Kampf dauert um die Zeit länger, in der du ein Mitglied
-nicht angreifst. Wo der Gefallene liegt, schätzt RSR mit seinem jetzigen Ort; wechselst du vorher das Ziel, ist der Weg
-kürzer als gerechnet, und RSR hält nur früher als nötig.
+r × W / 2 nicht. Abgedeckt durch den Weg T („Weg T“, A730): Die Rücklage schrumpft um den Weg, und beide fallen näher
+beieinander. *Preis:* Eine kleinere Rücklage hält später und enger: Beide Mitglieder werden weiter heruntergebracht, bevor eines
+fällt, und der Kampf dauert um Zielwechsel und Weg länger. Wo der Gefallene liegt, schätzt RSR mit seinem jetzigen Ort;
+wechselst du vorher das Ziel, ist der Weg kürzer als gerechnet, und RSR hält nur enger als nötig.
 *Gegenthese 4 (ausgeliefert, und nichts ändert sich):* Die Zielwahl kennt die zurückgehaltenen Gegner weiter. Widerlegt:
 Sie fehlen in der Gegnerliste (`DataCenter.AllHostileTargets`), aus der jede Aktion ihr Ziel wählt, und stehen in der
 Liste, die Flächen meiden.
@@ -1922,36 +2716,36 @@ der Fensterlänge, nicht gemessen. Preis: ein früherer Halt, der den Kampf um w
   Spiel führt ihn so, er hat ein Ziel, oder sein Wirken zielt auf einen anderen (`ObjectHelper.IsEngaged`) – oder wenn
   sein Wirken eine Fläche ist, die dich oder zwei Mitglieder erreicht (`ObjectHelper.CastAreaReachesParty`). Das gilt
   für jede Unterbrechung über `ObjectHelper.CanInterrupt` (Zwischenruf, Stolperfalle, Haarscharfer Schuss, Phantom- und
-  Blaumagier-Aktionen), für den Tiefschlag auf ein nicht unterbrechbares Wirken und für den Stopp der Heiler und Magier
-  mit Betäubung oder Schlaf (Konzept 08, „Ein gegnerisches Wirken stoppen").
+  Blaumagier-Aktionen), für den Tiefschlag auf ein Wirken, das Zwischenruf nicht nimmt, und für den Stopp der Heiler und
+  Magier mit Betäubung oder Schlaf (Konzept 08, „Ein gegnerisches Wirken stoppen").
 - **Das Ziel wählt jede Aktion selbst.** RSR führt alle Gegner, deren Wirken eine Unterbrechung stoppen soll
   (`DataCenter.InterruptCandidates`), und alle, die ein Tank provozieren soll (`DataCenter.ProvokeCandidates`), in je
   einer Liste. Jede Aktion nimmt den ersten davon, der unter ihren eigenen Zielen steht: in ihrer Reichweite und nach
   der Zielart der Einstellungen angreifbar. Die Verzögerungen der Einstellungen („Interrupt delay", „Provoke delay")
-  laufen wie bisher ab dem ersten Kandidaten; ein Wirken mit höchstens einem GCD Rest geht sofort (A500), ebenso ein
+  laufen ab dem ersten Kandidaten; ein Wirken mit höchstens einem GCD Rest geht sofort (A500), ebenso ein
   Gegner, dessen Provokation nicht warten kann – je Gegner verfolgt, wann er sich einem Mitglied zugewandt hat.
   `DataCenter.InterruptTarget` und `DataCenter.ProvokeTarget` bleiben als der erste bereite Kandidat für die
   Statusflaggen und abgeleitete Rotationen.
 
 *Im Kampf:*
-- Ein Tank zieht im Pilgerpfad allein eine Gruppe; daneben zaubert ein noch nicht gezogener Gegner. RSR unterbricht ihn
-  nicht mehr. Vorher zog der Zwischenruf ihn als zweite Gruppe dazu: Allein in einem Gebiet stellt die Zielart „All
-  targets when solo in duty" (ab Werk) jeden Gegner als angreifbar.
+- Ein Tank zieht in Pilgers Pfad allein eine Gruppe; daneben zaubert ein noch nicht gezogener Gegner. RSR unterbricht
+  ihn nicht; sonst zöge der Zwischenruf ihn als zweite Gruppe dazu: Allein in einem Gebiet stellt die Zielart
+  „All targets when solo in duty" (ab Werk) jeden Gegner als angreifbar.
 - Zwei Gegner zaubern unterbrechbar, einer 15 y, einer 35 y entfernt, und der ferne steht in der Liste vorn. Ein Barde
-  unterbricht jetzt den nahen. Vorher unterbrach er keinen, bis der ferne fertig oder tot war – in der Gruppe ebenso,
-  wenn der vordere ein noch nicht gezogener Gegner war, den die Zielart ausschließt.
-- Ein Gegner 30 y entfernt greift einen Magier an, ein zweiter 10 y entfernt den Heiler. Der Tank provoziert jetzt den
-  nahen; vorher wartete Provozieren auf den fernen.
+  unterbricht den nahen. Mit nur einem Kandidaten je Bild unterbräche er keinen, bis der ferne fertig oder tot ist – in
+  der Gruppe ebenso, wenn der vordere ein noch nicht gezogener Gegner ist, den die Zielart ausschließt.
+- Ein Gegner 30 y entfernt greift einen Magier an, ein zweiter 10 y entfernt den Heiler. Der Tank provoziert den nahen,
+  statt auf den fernen zu warten.
 
 *Begründung:*
-- Vorher wählte RSR je Bild **einen** Gegner aus der ganzen Feindesliste – bis 48 y, in der Reihenfolge der
-  Objekttabelle, nicht nach Entfernung (`GetAllTargets`) –, und erst die Aktion prüfte, ob er in ihrer Reichweite liegt
-  und angreifbar ist. Lag er außerhalb, blieb die Aktion liegen, auch wenn ein zweiter erreichbar war.
+- Ein einziger Gegner je Bild aus der ganzen Feindesliste – bis 48 y, in der Reihenfolge der Objekttabelle, nicht nach
+  Entfernung (`GetAllTargets`) –, bei dem erst die Aktion prüft, ob er in ihrer Reichweite liegt und angreifbar ist,
+  ließe die Aktion liegen, sobald er außerhalb liegt, auch wenn ein zweiter erreichbar ist (A612).
 - Ein Gegner außerhalb des Kampfes zielt mit seinem Wirken auf niemanden; es abzubrechen schützt niemanden und zieht
   ihn. BossMod nimmt deshalb bei jeder Unterbrechung und Betäubung seiner KI nur Gegner im Kampf: „deep dungeon enemies
   can randomly cast interruptible spells out of combat - interjecting causes aggro" (ffxiv_bossmod a9f4e5f1f vom
   20.01.2025, in BossmodReborn 27be422 vom 05.11.2026 unverändert; Werkzeugquelle).
-- Sein Mitschnitt vom 26.10.2026 (Pilgerpfad, Ebenen 71–90, A427): Wirken vor der ersten Berührung mit der Gruppe kam
+- Sein Mitschnitt vom 26.10.2026 (Pilgers Pfad, Ebenen 71–90, A427): Wirken vor der ersten Berührung mit der Gruppe kam
   von Gegnern, die gerade gezogen wurden (2 bis 11 s davor; sie haben ein Ziel und bleiben Kandidaten), und von nicht
   anvisierbaren Helfern der Bosskämpfe, die in keiner Feindesliste stehen. Einen ungezogenen Zauberer zeigt dieser
   Mitschnitt nicht; dafür steht BossMod.
@@ -1961,10 +2755,19 @@ ihre eigene (Zwischenruf 3 y, Haarscharfer Schuss 25 y), und die Zielart bliebe 
 Trifft ihre Fläche die Gruppe, schützt der Abbruch. (c) Die Liste nach Entfernung sortieren: Die Zielart bliebe außen
 vor, und die nächste Aktion fände wieder nur einen Gegner.
 
+*Nullvariante und Abwägung im Kampf:* (0) Ein Kandidat je Bild aus der ganzen Feindesliste, auch ungezogene Gegner – der
+Zwischenruf zieht in Pilgers Pfad eine zweite Gruppe, und ein Kandidat außer Reichweite blockiert die Unterbrechung des
+nahen. (A) Gebaut: nur bedrohliches Wirken, jede Aktion nimmt den ersten Kandidaten in ihrer Reichweite. Dazu die
+Verworfenen (a) bis (c). Stärke von (A): Der nahe Zauberer wird unterbrochen, kein Rudel wird durch eine Unterbrechung
+gezogen. Schwäche: Ob ein gerade gezogener Gegner sofort als kämpfend gilt, ist unbelegt (Gegenthese 1). Chance:
+Dieselbe Liste dient Betäubung und Schlaf der Heiler und Magier. Bedrohung: ein ungezogener Zauberer, dessen Fläche die
+Gruppe knapp verfehlt und der danach doch angreift. (0) zieht Rudel und lässt Unterbrechungen liegen, (a) bis (c) lassen
+die Zielart außen vor oder gefährden die Gruppe. Es überwiegt (A).
+
 *Gegenthese 1 – Ein gerade gezogener Gegner zählt noch nicht als kämpfend:* Ob das Spiel ihn sofort so führt, ist nicht
 belegt. Sein Ziel und ein Wirken auf jemanden tragen die Erkennung auch ohne; ein Wirken ohne beides, das die Gruppe
 trifft, zählt über die Fläche.
-*Gegenthese 2 – Eine Unterbrechung half bisher einem anderen Spieler:* Ein Gegner, der einen fremden Spieler angreift,
+*Gegenthese 2 – Eine Unterbrechung hilft einem anderen Spieler:* Ein Gegner, der einen fremden Spieler angreift,
 hat ein Ziel und bleibt Kandidat; daran ändert sich nichts.
 *Gegenthese 3 (ausgeliefert, und nichts ändert sich):* In der Gruppe schloss die Zielart ungezogene Gegner schon aus,
 und meist zaubert nur einer. Dann ändert sich nichts; es ändert sich, sobald mehrere zaubern oder einer außer Reichweite
@@ -1974,64 +2777,44 @@ vorn steht – in Rudeln mit mehreren Magiern, in der offenen Welt und in Kresze
 - *Was gilt:* Ein Gegner, der einen Spieler außerhalb deiner Gruppe angreift oder dessen Begleiter, ist kein Ziel für
   Provozieren (`ObjectHelper.CanProvoke`). Für die Lage „ein Co-Tank in Gefahr“ (`TakesEnemyFromCoTank`) gilt dasselbe.
   Mit „Provoke any enemy not on the Don't provoke list“ entfällt sie für den allgemeinen Fall, wie dessen Text sagt
-  („Skips RSR's usual checks“). Für den Co-Tank gilt sie immer, denn dessen Text nennt den Co-Tank. Dieselbe Liste trägt den Fernangriff des Tanks (unten), der damit ebenso nur für die eigene Gruppe geht.
+  („Skips RSR's usual checks“). Für den Co-Tank gilt sie immer, denn dessen Text nennt den Co-Tank. Dieselbe Liste trägt
+  den Fernangriff des Tanks (Konzept 02, „Ein Gegner auf einem Nicht-Tank, während Herausforderung abklingt“), der damit
+  ebenso nur für die eigene Gruppe geht. Das gilt auch in der eigenen FATE: Einen Gegner der FATE, der ein Mitglied
+  ohne Tankrolle angreift, provoziert RSR; einen, der einen Fremden angreift, nicht.
 - *Was als Gruppe zählt:* Mitglieder, die RSR als Gruppe führt (`IsParty`: die Gruppenliste des Spiels und, nach deinen
   Einstellungen, Chocobo, NPC-Begleiter und freundliche NPCs). Dazu kommt jede Figur, die kein Spieler ist und keinem
-  fremden Spieler gehört. Trust-Begleiter und Eskorten bleiben so Ziele wie bisher, auch wenn ihre Einstellung aus ist.
+  fremden Spieler gehört. Trust-Begleiter und Eskorten bleiben so Ziele, auch wenn ihre Einstellung aus ist.
 - *Bindender Text:* „Provoke an enemy that is attacking a non-tank party member“ („Provoke when there is another tank in
   the party“) und „you provoke an enemy off the co-tank“ („Take the enemy from a co-tank in danger“). Der Code prüfte nur,
-  ob das Ziel des Gegners kein Tank ist, mit jeder Figur in 48 y. Außer in deiner eigenen FATE provozierte ein Tank
-  deshalb einen Gegner, der einen Fremden jagte, und zog ihn auf sich. Das betrifft die offene Welt, Eureka, Bozja und
+  ob das Ziel des Gegners kein Tank ist, mit jeder Figur in 48 y. Ein Tank provozierte deshalb einen Gegner, der einen
+  Fremden jagte, und zog ihn auf sich. Das betrifft die offene Welt, Eureka, Bozja und
   Kreszentia.
 - *Anlass:* Daedalus cefa3204 (12.12.2026, Werkzeugquelle, eine Notiz): In Eureka nahm sein Tank einen Gegner, der einen
   Fremden an der Gruppe vorbei jagte. Am Code von RSR bestätigt.
-- *Im Kampf:* In Kreszentia jagt ein Gegner einen fremden Magier an dir vorbei. Bisher provozierte RSR ihn und zog ihn
-  auf dich; dein Heiler musste dann einen Gegner mehr tragen. Jetzt läuft er weiter. Greift er dich oder dein Mitglied
-  an, provoziert RSR wie bisher.
-- *Allianz:* Ein Mitglied einer anderen Gruppe der Allianz ist nach dem Text kein Gruppenmitglied, und ihr Tank nimmt
-  den Gegner selbst. Bisher provozierte RSR auch dort; das entfällt.
+- *Im Kampf:* In Kreszentia jagt ein Gegner einen fremden Magier an dir vorbei. RSR provoziert ihn nicht, und er läuft
+  weiter; ohne die Regel zöge RSR ihn auf dich, und dein Heiler müsste einen Gegner mehr tragen. Greift er dich oder
+  dein Mitglied an, provoziert RSR.
+- *Allianz:* Ein Mitglied einer anderen Gruppe der Allianz ist nach dem bindenden Text („party member“) kein
+  Gruppenmitglied; RSR provoziert dort nicht. Preis: Ein Gegner auf dem Heiler einer anderen Allianzgruppe bleibt dort,
+  bis jemand ihn holt; vor dieser Regel hätte RSR ihn genommen. Ob deren Tank ihn holt, ist kein Grund, denn das
+  Verhalten anderer Spieler trägt keine Regel.
 - *Optionen:*
   - (0) Nullvariante: Der Tank zieht fremde Gegner, gegen den Text.
-  - (a) Gewählt: Fremde Spieler und ihre Begleiter ausnehmen, Gruppe und NPCs wie bisher.
+  - (a) Gewählt: Fremde Spieler und ihre Begleiter ausnehmen; Gruppe und NPCs bleiben Ziele.
   - (b) Nur `IsParty`: Trust-Begleiter fielen heraus, wenn ihre Heil-Einstellung aus ist. Für deine Begleiter wäre das
     eine Verschlechterung.
-  - (c) Auch die Allianz einschließen: gegen den Text. Beide Tanks provozierten im Wechsel.
+  - (c) Auch die Allianz einschließen: gegen den Text; nur mit einem neuen Text einer eigenen Option möglich.
 - *Gegenthesen:*
   - (1) „Einem Fremden zu helfen ist gut.“ Ob er Hilfe will, entscheidet nicht RSR. Ein gezogener Gegner kostet deine
     Gruppe Sicherheit, und das wiegt schwerer (Spielweise).
-  - (2) „In einer FATE helfen alle.“ Gegner deiner eigenen FATE nahm die Prüfung schon vorher aus.
+  - (2) „In einer FATE helfen alle.“ Ob ein Fremder Hilfe will, entscheidet auch dort nicht RSR (Gegenthese 1). Preis:
+    Ein Gegner der FATE auf einem fremden Spieler bleibt dort, bis dieser oder ein anderer ihn holt. In der eigenen FATE
+    gilt dasselbe wie außerhalb: Ein Gegner auf deinem Mitglied oder auf einer Figur ohne fremden Spieler (Eskorte) wird
+    provoziert, einer auf einem Fremden nicht. Upstream nahm Gegner der eigenen FATE von jeder Provokation aus, solange
+    „Provoke any enemy not on the Don't provoke list" aus ist (49b076263, 02.05.2025, ohne Grund im Commit); ein Gegner
+    der FATE auf deinem Heiler blieb dort, gegen „Provoke an enemy that is attacking a non-tank party member". Die
+    Sperre für Fremde deckt, was eine solche Ausnahme schützen könnte; sie entfällt.
   - (3) *Ausgeliefert, und nichts ändert sich:* in Inhalten ohne fremde Spieler, also in Instanzen der eigenen Gruppe.
-
-## Ein Gegner auf einem Nicht-Tank, während Provozieren abklingt
-
-*Was gilt (A1035):* Greift ein Gegner ein Mitglied an, das kein Tank ist, und steht er unter den Provozieren-Zielen
-(`DataCenter.ProvokeCandidates`, wie oben), während Provozieren in diesem GCD nicht bereit wird, nimmt der Tank ihn mit
-seinem Fernangriff: Shield Lob (Paladin), Tomahawk (Krieger), Unmend (Dunkelritter), Lightning Shot (Revolverheld).
-Ein Gegner, den RSR einem Co-Tank abnehmen soll (`TakesEnemyFromCoTank`), bleibt Provozieren vorbehalten. Wie jeder Fernangriff
-nimmt er nur Ziele ab 3 y (`MeleeRangedAttack`); ein Gegner neben dem Tank bleibt seinen Nahkampf-GCDs. Die Bedingung
-sitzt einmal für die Rolle (`CustomRotation.TankRangedPickUp`); jeder Tank nennt nur seinen Fernangriff
-(`ProvokeGCD`).
-*Spieldaten (xivapi v2, 09.12.2026, wörtlich gelesen):* alle vier Waffenfertigkeit oder Zauber mit 20 y Reichweite und
-`PreservesCombo` (die Kombo bricht nicht); Tomahawk: „Delivers a ranged attack with a potency of 150. Additional Effect:
-Increased enmity“.
-*Anlass:* Daedalus a6d3148 (08.12.2026, Werkzeugquelle, eine Notiz): ein Gegner auf einem Heiler bekam nicht den
-Fernangriff des Tanks. Am Code bestätigt: `ProvokeGCD` setzt außer dem Blaumagier keine Rotation um; der Fernangriff stand
-nur am Ende der GCD-Folge, ohne Ziel aus der Provozieren-Liste.
-*Optionen:* (0) Nullvariante: Bis Provozieren zurück ist (bis 30 s), schlägt der Gegner den Heiler, außer er fällt.
-(a) Gewählt. (b) Auch bei bereitem Provozieren: ein GCD Schaden weniger für eine Feindschaft, die Provozieren allein
-schon an die Spitze setzt. (c) Den Gegner nur als Ziel der normalen GCD-Folge vorziehen: Nahkampf-GCDs erreichen ihn
-auf 20 y nicht, und der Tank müsste das Rudel verlassen.
-*Abwägung im Kampf:* Ein Rudel im Dungeon, einer der Gegner wendet sich dem Heiler zu, Provozieren lief vor 10 s auf
-einen anderen. Mit (a) trifft ihn im nächsten GCD der Fernangriff mit erhöhter Feindschaft, und die Kombo läuft danach
-weiter. Preis: ein GCD von 150 Potenz statt eines Kombo-GCDs, je Gegner einmal, solange er den Nicht-Tank angreift
-[Schätzung: rund 150 bis 300 Potenz je Fall]. Sicherheit vor Schaden: Der Heiler nimmt die Schläge eines Gegners bis
-30 s lang, in der Wahrscheinlichkeit, dass er angegriffen wird – die misst die Liste selbst.
-*Gegenthesen:* (1) „Ein Treffer holt den Gegner nicht zurück.“ Unbelegt in Zahlen; die Feindschaft eines Tanks in Haltung
-ist höher als die der Heilung, und der Fernangriff kommt jeden GCD wieder, solange der Gegner auf dem Nicht-Tank steht.
-Die Spur zeigt, ob er wechselt („tank ranged pick-up: …“, dann kein weiterer für ihn, bis er nicht mehr zu provozieren
-ist oder die Frage einen GCD lang ruhte). (2) „Der Tank verliert sein
-Rudel.“ Nein: Der Fernangriff bewegt ihn nicht, und die Kombo bleibt. (3) Ausgeliefert, und nichts ändert sich: wenn
-„Provoke“ in den Statusflaggen aus ist (`AutoStatus.Provoke`); dann gilt auch Provozieren nicht.
 
 ## Sichtlinie: das Urteil des Spiels zuerst
 
@@ -2050,18 +2833,32 @@ Rudel.“ Nein: Der Fernangriff bewegt ihn nicht, und die Kombo bleibt. (3) Ausg
 - **Weichen Spiel und Strahl ab, steht es im Protokoll:** `DefenseTrace.log` schreibt je Ziel eine Zeile, wenn die
   Abweichung beginnt („line of sight: …"), mit beiden Urteilen und der Aktion.
 
-*Im Kampf:* Ein Mitglied steht hinter einer Säule oder einem Eisblock, um einem Angriff auszuweichen. Sieht der Strahl
-es, das Spiel nicht, wählte RSR die Heilung, das Spiel lehnte sie ab, und RSR wählte sie im nächsten Bild wieder: Der GCD
-blieb leer, solange das Mitglied verdeckt stand. Sieht das Spiel es, der Strahl nicht, ging die Heilung an einen anderen
-oder gar nicht, während das Mitglied fiel. Jetzt heilt RSR, wen das Spiel heilen lässt. In seinen 14 ACT-Mitschnitten
-(25.10.–05.11.2026) steht die Meldung 562 kein einziges Mal; ob das Spiel sie auch für die Aktionen eines Plugins in den
-Chat schreibt, ist unbelegt, und den zweiten Fall zeigt kein Mitschnitt. Wie oft beide Urteile auseinanderliegen, ist
-damit offen; die Protokollzeile misst es, die Regel folgt in beiden Fällen dem Spiel.
+*Im Kampf:* Ein Mitglied steht hinter einer Säule oder einem Eisblock, um einem Angriff auszuweichen. RSR heilt, wen das
+Spiel heilen lässt. Mit dem Strahl allein gälte: Sieht der Strahl es, das Spiel nicht, wählt RSR die Heilung, das Spiel
+lehnt sie ab, und RSR wählt sie im nächsten Bild wieder – der GCD bleibt leer, solange das Mitglied verdeckt steht;
+sieht das Spiel es, der Strahl nicht, geht die Heilung an einen anderen oder gar nicht, während das Mitglied fällt. In
+den ACT-Mitschnitten vom 25.10. bis 05.11.2026 (A621) steht die Meldung 562 kein einziges Mal; ob das Spiel sie auch für
+die Aktionen eines Plugins in den Chat schreibt, ist unbelegt, und den zweiten Fall zeigt kein Mitschnitt. Wie oft beide
+Urteile auseinanderliegen, ist damit offen; die Protokollzeile misst es. Für Lebende folgt die Regel in beiden Fällen
+dem Spiel. Für Tote entscheidet zuerst der Strahl, denn die Totenliste entsteht ohne Aktion; das Spiel fragt RSR erst
+für einen Toten, den der Strahl sieht. *Offen, mit Preis* (TODO, „Sichtlinie: Tote, die nur der Strahl verdeckt sieht“):
+Ein Toter hinter einer Kante, den das Spiel beleben ließe, wird nicht belebt, solange der Strahl ihn verdeckt sieht –
+der zweite Fall unter *Im Kampf*, für Tote. Konstruktion: die Totenliste ohne Strahl führen und die Sichtlinie mit der
+Wiederbelebungsaktion beim Spiel fragen.
 
 *Warum das Spiel zuerst:* Was das Spiel zur Laufzeit liefert, hat Vorrang (seine Vorgabe, 12.10.2026); der Strahl ist
 ein Modell seiner Prüfung, mit einer festen Augenhöhe für jedes Volk und jede Gegnergröße. Andere Werkzeuge fragen das
 Spiel ebenso: WrathCombo (1e64c866c, 03.11.2026) für das Ziel seiner Reinigung, Daedalus (c4a788f, 05.11.2026) für jede
 Reichweite – Werkzeugquellen.
+
+*Optionen und Abwägung im Kampf:* (0) Nullvariante: der Strahl allein – sieht er ein Mitglied, das das Spiel verdeckt
+sieht, bleibt der GCD leer, solange es verdeckt steht; im umgekehrten Fall geht die Heilung an einen anderen oder gar
+nicht. (A) Gebaut: für befreundete Ziele das Urteil des Spiels, bei jeder anderen Antwort der Strahl. (B) Das Spiel auch
+für die Gegnerliste und die Toten: Beide entstehen ohne Aktion; für die Toten ist die Konstruktion offen (*Offen, mit
+Preis*). (C) Nur das Spiel, ohne Strahl: Bei „außer Reichweite“ oder einem anderen Code fehlte jedes Urteil. Stärke von
+(A): RSR heilt, wen das Spiel heilen lässt. Schwäche: eine Frage je Ziel, für 33 ms behalten. Chance: Die Protokollzeile
+misst, wie oft beide abweichen. Bedrohung: der Tote hinter einer Kante. (0) hält den falschen Stand, (C) verliert den
+Rückfall. Für Lebende überwiegt (A); für Tote (B), offen.
 
 *Gegenthese 1 – Kosten:* Jede Aktion fragt für jedes Mitglied. Eine Antwort von 0 oder 562 gilt deshalb wie der Strahl
 33 ms je Ziel, solange beide stehen bleiben. Annahme: Die Sichtlinie hängt nicht von der Aktion ab, nur von Quelle und
@@ -2088,37 +2885,51 @@ denselben Weg braucht.
   Gegenstand und Gebiet einmal beide Codes ins `DefenseTrace.log` („item refused by the game: …").
 - *Gedrückt, nicht nur gewählt (A737):* Jeder Gegenstand, den das Spiel annimmt, schreibt „item pressed: …" mit seiner
   Fassung. Die Zeile „HP potion -> …" nennt nur die Wahl: RSR wählt in jedem Bild neu und drückt eine Fähigkeit erst im
-  Webfenster nach der Klickverzögerung; steigen die LP vorher über die Schwelle, geht eine andere. In seinem Lauf im
-  Pilgerpfad (12.11.2026, 19:20) wählte RSR den Wallfahrtstrank fünfmal in 46 s, der Mitschnitt zeigt keinen; ob er nicht
-  gedrückt wurde oder nicht im Inventar lag (der erste dieses Abends kam laut Chat um 19:23), sagte das Protokoll nicht.
+  Webfenster nach der Klickverzögerung; steigen die LP vorher über die Schwelle, geht eine andere. In seinem Lauf in
+  Pilgers Pfad (12.11.2026, 19:20) wählte RSR den Wallfahrt-Trank fünfmal in 46 s, der Mitschnitt zeigt keinen; ob er
+  nicht gedrückt wurde oder nicht im Inventar lag (der erste dieses Abends kam laut Chat um 19:23), sagte das Protokoll
+  nicht.
 - *Die Fassung, die RSR schickt (A730):* Ein Gegenstand gilt als abgelehnt, wenn das Spiel die Fassung ablehnt, die
-  `UseAction` schicken wird: die hochwertige, wenn du sie besitzt, sonst die normale. Bis A730 sperrte RSR ihn nur, wenn
-  das Spiel beide Fassungen ablehnte. Seine Mitschnitte vom 11.11.2026 zeigen die Folge: Die Ultra-Potion (#47701)
+  `UseAction` schicken wird: die hochwertige, wenn du sie besitzt, sonst die normale, nicht erst, wenn das Spiel beide
+  Fassungen ablehnt. Seine Mitschnitte vom 11.11.2026 zeigen die Folge davon: Der Ultratrank (Ultra-Potion, #47701)
   wurde in zwei Gebieten abgelehnt, mit 583 „You do not have that item." für die normale Fassung und 0 für die
   hochwertige, die er nicht besaß. RSR zählte sie als vorhanden (`HasIt` zählt den Bestand, den das Spiel dort nicht
   anbietet) und wählte sie unter der Trankschwelle im selben Gebiet erneut (19:39 und 19:41, A687). Jeder Versuch
-  belegte ein Webfenster, in dem ein anderer Trank oder eine Abwehr hätte gehen können. Jetzt sperrt die Antwort für
-  die geschickte Fassung, und ein anderer Trank rückt nach. *Gegenthese:* 583 ist ein Grund des Augenblicks, der
-  Gegenstand kommt gleich wieder. Dann liest die nächste Prüfung 0, und er geht wieder; gesperrt ist nur, was das
-  Spiel in diesem Augenblick ablehnt.
+  belegte ein Webfenster, in dem ein anderer Trank oder eine Abwehr hätte gehen können. Die Antwort für die geschickte
+  Fassung sperrt, und ein anderer Trank rückt nach. *Gegenthese:* 583 ist ein Grund des Augenblicks, der Gegenstand
+  kommt gleich wieder. Dann liest die nächste Prüfung 0, und er geht wieder; gesperrt ist nur, was das Spiel in diesem
+  Augenblick ablehnt.
 
-*Im Kampf (seine Läufe vom 08.11.2026):* Als Beastmaster ohne Heiler wählte RSR in Sägerschrei unter 43 % LP siebenmal den
-Wallfahrt-Trank (Pilgrim's Potion, „Only available for use in Pilgrim's Traverse"), alle 2,5 s bis zum Tod, in Mor
-Dhona sechsmal, dazu dreimal auf den Brettern des Crucible und einmal in Alexandria: 17-mal in fünf Gebieten. Die Zeile „critical class" nannte ihn bereit. Geheilt hat er nie, laut ACT-Mitschnitt lehnte das Spiel
-jeden Versuch ab. Beide Male lag der gewöhnliche Trank in seiner Abklingzeit; ein anderer Trank hätte nicht geholfen, aber
-jeder Versuch belegte ein Webfenster. Jetzt plant RSR ihn außerhalb von Pilgers Pfad nicht.
+*Anlass (seine Läufe vom 08.11.2026):* Als Beastmaster ohne Heiler wählte RSR in Sägerschrei unter 43 % LP siebenmal den
+Wallfahrt-Trank (Pilgrim's Potion, Item 47102, „Only available for use in Pilgrim's Traverse"), alle 2,5 s bis zum Tod,
+in Mor Dhona sechsmal, dazu dreimal auf den Brettern des Crucible und einmal in Alexandria: 17-mal in fünf Gebieten. Die
+Zeile „critical class" nannte ihn bereit. Geheilt hat er nie, laut ACT-Mitschnitt lehnte das Spiel jeden Versuch ab. In
+Sägerschrei lag der gewöhnliche Trank in seiner Abklingzeit (Ultratrank um 19:29:18, Tod um 19:29:42); dort hätte ein
+anderer Trank nicht geholfen, aber jeder Versuch belegte ein Webfenster. Für die übrigen Versuche ist nicht ausgewertet,
+ob ein anderer Trank bereit war. RSR plant ihn außerhalb von Pilgers Pfad nicht.
 
 *Ursache:* Die Liste `BadStatus` enthielt nur Gründe des Augenblicks – Abklingzeit, kein Gegenstand, Zustand, nicht
-gelernt –, keinen Ortsgrund. A613 verließ sich darauf, dass die Prüfung die Ablehnung des Spiels liest (C179).
+gelernt –, keinen Ortsgrund. Die Regel der Regenerationstränke der Sonderinhalte (A613) nahm an, das Spiel prüfe selbst,
+dass sie nur in ihrem Inhalt nutzbar sind. Das Spiel lehnt ab, aber RSRs Prüfung las die Ablehnung nicht, weil der
+Ortsgrund (593, 2651) in der Liste fehlte; deshalb wählte RSR den Trank auch außerhalb (C179).
 
-*Was der Server ablehnt (Upstream 7.5.8.11, 513ed3739, ausgewertet A971):* Eine Aktion, die der Client angenommen
-hat, kann der Server noch ablehnen; er meldet das mit ActorControl 0x2BC, der Aktions-Id und der Nummer der Meldung
+*Was der Server ablehnt (Upstream 7.5.8.11, 513ed3739, ausgewertet A971):* Eine Aktion, die der Client angenommen hat,
+kann der Server noch ablehnen; er meldet das mit ActorControl 0x2BC, der Aktions-Id und der Nummer der Meldung
 (`Watcher`, `DataCenter.AddActionRejected`). Upstream nutzt das für Bodenziele: Lehnte der Server eine Bodenheilung ab,
-geht sie 5 s lang auf den Wirker selbst (Konzept 07, „Sachstand (A398)“). Die Dynamische Rotation (D1) liest dagegen, was der
-Client beim Drücken ablehnt, und lässt Bodenziele aus. Beides ergänzt sich ohne Doppelung. RSR schreibt jede
-Serverablehnung einmal je Aktion, Meldung und Gebiet ins `DefenseTrace.log` („the server rejected …“). Ob ein solcher
-Fall auch bei Aktionen auf ein Ziel vorkommt und eine Regel braucht, zeigt erst diese Zeile; ohne sie ist die Lage
-unbelegt.
+geht sie 5 s lang auf den Wirker selbst (Konzept 07, „Bodenflächen dort, wo die Gruppe steht“). Die Dynamische Rotation
+(D1, „Dynamische Rotation: geht eine Aktion nicht, kommt eine Alternative“) liest dagegen, was der Client beim Drücken
+ablehnt, und lässt Bodenziele aus. Beides ergänzt sich ohne Doppelung. RSR schreibt jede Serverablehnung einmal je
+Aktion, Meldung und Gebiet ins `DefenseTrace.log` („the server rejected …“). Ob ein solcher Fall auch bei Aktionen auf
+ein Ziel vorkommt und eine Regel braucht, zeigt erst diese Zeile; ohne sie ist die Lage unbelegt.
+
+*Optionen und Abwägung im Kampf:* (0) Nullvariante: nur Gründe des Augenblicks – der Wallfahrt-Trank 17-mal in fünf
+Gebieten gewählt, jeder Versuch ein Webfenster. (A) Gebaut: die Ortsgründe des Spiels für die Fassung, die RSR schickt.
+(B) Eine eigene Liste der Gegenstände je Inhalt: Sie veraltete mit jedem Patch und wüsste nichts, was das Spiel nicht
+schon sagt. (C) Jede Ablehnung beim Drücken eine Weile sperren: Ein Grund des Augenblicks sperrte einen Trank, der
+gleich wieder ginge. Stärke von (A): Das Webfenster bleibt für einen anderen Trank oder eine Abwehr frei. Schwäche: Ein
+Code, den das Spiel erst beim Einsatz liefert, fängt sie nicht. Chance: Die Messzeile nennt jeden solchen Code.
+Bedrohung: ein Ortsgrund, der doch vorübergehend ist; keine der fünf Meldungen nennt etwas Vorübergehendes. (0)
+verschwendet Webfenster bis zum Tod, (B) veraltet, (C) sperrt zu viel. Es überwiegt (A).
 
 *Gegenthesen, mit Versuch der Widerlegung:*
 - „Das Spiel antwortet außerhalb mit 0 und lehnt erst beim Einsatz ab": Dann fängt die Liste nichts. Die Messzeile nennt
@@ -2137,17 +2948,48 @@ die Karten von Crystalline Conflict, Chocobo-Rennen, Lord of Verminion, Mahjong,
 mehrere ein Gebiet nennen, stimmen Art, Stufe und Hochleistung in allen 39 überein; die erste ändert nur Zeile und
 Namen (ein Rennen heißt in der Zeitleiste nach dem ersten seiner Strecke, „Race 2 - Keep Away"; kein Leser urteilt nach
 ihnen).
-*Warum:* Mit der Zeile 0 galt die Himmelssäule nicht als Tiefes Gewölbe – Pomander und Magicite (Konzept 23) ruhten dort –,
-und auf den Brettern las RSR kein Brett: kein Bonus, kein Teamrang, kein Verlust je Brett (Konzept 21). Die Spalte
+*Warum:* Mit der Zeile 0 gälte die Himmelssäule nicht als Tiefes Gewölbe – Pomander und Magicite (Konzept 23) ruhten dort –,
+und auf den Brettern läse RSR kein Brett: kein Bonus, kein Teamrang, kein Verlust je Brett (Konzept 21). Die Spalte
 des Gebiets bleibt erste Quelle, wo sie etwas nennt.
-*Preis:* Die Bretter tragen jetzt ihre Synchronstufe (30, 40, 50). Wird der Beastmaster dort nicht auf sie
+*Preis:* Die Bretter tragen ihre Synchronstufe (30, 40, 50). Wird der Beastmaster dort nicht auf sie
 synchronisiert, steht er über ihr, und die lernenden Tabellen legen dort nichts ab (Konzept 13, „Ohne
 Stufensynchronisation") – eine tragende Annahme, geprüft mit der Vorhersage „crucible-synced" (A807).
 
-## Tiefe Gewölbe
+*Optionen und Abwägung im Kampf:* (0) Nullvariante: Zeile 0, wo das Gebietsblatt keine nennt – die Himmelssäule gälte
+nicht als Tiefes Gewölbe, auf den Brettern läse RSR kein Brett. (A) Gebaut: die Spalte des Gebiets, ersatzweise die
+erste Zeile, die das Gebiet nennt. (B) Alle nennenden Zeilen zusammenführen: In allen 39 Gebieten stimmen Art, Stufe und
+Hochleistung überein, (B) bringt dort nichts mehr als (A). (C) Eine Liste der Gebiete von Hand: veraltet mit jedem neuen
+Gebiet. Stärke von (A): Pomander, Magicite und die Bretter wirken. Schwäche: Zeile und Name sind die der ersten Zeile.
+Chance: Die Spalte des Gebiets bleibt erste Quelle. Bedrohung: ein künftiges Gebiet, dessen nennende Zeilen in der Art
+abweichen. Es überwiegt (A). *Falsifikation:* (1) *Kein Defekt:* widerlegt – mit Zeile 0 ruhten die Regeln der
+Himmelssäule und der Bretter. (2) *Option falsch:* die Bedrohung; heute in keinem der 39 Gebiete. (3) *Ausgeliefert, und
+nichts ändert sich?* In jedem Gebiet, dessen Blatt eine Zeile nennt.
 
-Eigenes Konzept: `23-deep-dungeons.md` – Verwandlung, Pomander, Magicite, Demiklone und Weihrauch. Die
-Regenerationstränke dieser Inhalte stehen hier bei den Tränken („Regenerationstränke der Sonderinhalte").
+### Anforderungen und tragende Annahmen (Kampferöffnung, Tötungsregeln, Unterbrechen, Sichtlinie, Gebiet)
+
+| Vorgabe | Kriterium | Konzeptstelle | Beleg | Messweg |
+|---|---|---|---|---|
+| Wichtig bei allen Klassen mit Schadensflächen: erst, wenn die Bewegung stoppt (sein Hinweis und Vorschlag, 25.10.2026) | Eine Fläche fällt erst, wenn die Gegner seit einem GCD in ihr sind, nicht weniger werden und der Tank das Rudel gesammelt hat | „Schadensflächen erst, wo die Gegner bleiben“ | A350–A354; `damage_area_model.py` | `DefenseTrace.log`, Zeile der *Selbstbewertung* je gelegter Fläche |
+| Sicherheit der Gruppe vor Schaden (CLAUDE.md, „Spielweise“) | Während einer offenen Bereitschaftsanfrage ohne Countdown greift RSR außerhalb des Kampfes keinen Gegner an, der noch nicht kämpft; die Anfrage endet an Abschlussmeldung, Gebietswechsel oder Kampf | „Den Kampf eröffnen: Bereitschaftsanfrage und Countdown“ | A877, A879, A1036; Mitschnitte 17.11. und 09.12.2026 | `DefenseTrace.log` „pull: held“ und „pull: RSR opened“; *Vorhersage* im Abschnitt |
+| keine eigene; die Opener von The Balance (A346) | Am Pull ohne Countdown geht die Vorbereitung des Countdown-Pfads ohne Schaden und ohne Bewegung vor dem ersten GCD | „Den Kampf eröffnen“, *Pull ohne Countdown* | A924; Mitschnitt 19.11.2026 (Samurai) | `DefenseTrace.log` „pull prepared“ |
+| keine eigene; Gegner, die eine Reihenfolge verlangen | Ein Gegner, dessen Fall schadet, ist in dieser Lage kein Ziel und trifft keine Fläche; einer, der am nächsten Treffer stirbt, geht vor | „Tötungsregeln: zuerst, gemeinsam, erst danach“ | A588, A683, A687, A730 | `DefenseTrace.log`, je Gegner eine Zeile beim Zurückhalten und Freigeben |
+| Sicherheit der Gruppe vor Schaden | Unterbrochen und betäubt wird nur, wer im Kampf ist oder dessen Fläche dich oder zwei Mitglieder erreicht; jede Aktion nimmt den ersten Kandidaten in ihrer Reichweite | „Unterbrechen, Betäuben, Provozieren: welcher Gegner“ | A612; Mitschnitt 26.10.2026 (A427) | ACT: jede Zeile 21 einer Unterbrechung oder Betäubung des Spielers trifft einen Gegner, der vorher ein Mitglied traf oder getroffen wurde oder dessen Wirken (Zeile 20) ein Mitglied als Ziel hat; sonst liegt der Ort des Wirkens (Zeile 263) so, dass seine Fläche dich oder zwei Mitglieder erreicht |
+| Der Text einer Einstellung bindet (`code.md`): „party member“ | Kein Provozieren eines Gegners, der einen Spieler außerhalb der Gruppe oder dessen Begleiter angreift | „Provoziert wird nur für die eigene Gruppe“ | A1055 | ACT: keine Zeile 21 einer Provokation des Spielers auf einen Gegner, dessen letzte Zeile 21 einen Spieler außerhalb der Gruppe (Zeile 11) oder dessen Begleiter traf |
+| Was das Spiel zur Laufzeit liefert, hat Vorrang (seine Vorgabe, 12.10.2026) | Ein befreundetes Ziel erreicht eine Aktion, wenn das Spiel es so beurteilt | „Sichtlinie: das Urteil des Spiels zuerst“ | A621 | `DefenseTrace.log` „line of sight: …“ |
+| ebenso | Kein Gegenstand und keine Aktion, die das Spiel an diesem Ort ablehnt, nach der Fassung, die RSR schickt | „Was das Spiel hier ablehnt“ | A683, A730, A737; Mitschnitte 08. und 11.11.2026 | `DefenseTrace.log` „item refused by the game“, „item pressed“, „the server rejected …“ |
+| keine eigene | Der Inhalt eines Gebiets kommt aus der Zeile der Inhaltssuche, ersatzweise aus der, die das Gebiet nennt | „Inhalt eines Gebiets“ | A807 | Vorhersage „crucible-synced“ |
+
+**Tragende Annahmen**
+- Ein Rudel, das seinem Tank folgt, durchquert eine Fläche in weniger als einem GCD. Prüft: das Modell
+  (`damage_area_model.py`) und die *Selbstbewertung* der Flächen; die Marge ist klein
+  („Schadensflächen erst, wo die Gegner bleiben“, *Gemessen*).
+- Ein Gegner außerhalb des Kampfes trägt das Kampfkennzeichen nicht und hat kein Ziel; belegt durch WrathCombo, nicht
+  durch eine Spielquelle. Prüft: die *Selbstbewertung*; nicht ausgewertet.
+- Eine Bereitschaftsanfrage endet mit Abschlussmeldung, Gebietswechsel oder Kampf. Prüft: die Zeile „pull: held“ nennt
+  die Zeit seit der Meldung.
+- Die Sichtlinie hängt nur von Quelle und Ziel ab, nicht von der Aktion. Prüft: die Zeile „line of sight: …“.
+- Die Ortsgründe 593, 2651, 639, 656 und 663 hängen am Gebiet, nicht am Augenblick. Prüft: die Zeile
+  „item refused by the game“ mit beiden Codes.
 
 ## Limit Break allein
 
@@ -2160,20 +3002,31 @@ nennt das Spiel (`GetActionId`).
 
 **Für alle Rollen:**
 - **Leiste voll:** `LimitBreakController`: Einheiten ≥ Balken × Einheiten je Balken. Gesetzt wird die Stufe der Balkenzahl
-  (`LimitBreak1/2/3` des Jobs, aus `ClassJob` erzeugt). Warten bringt dann nichts mehr: Die Leiste füllt nicht über voll,
-  jede weitere Füllung geht verloren.
+  (`LimitBreak1/2/3` des Jobs, aus `ClassJob` erzeugt). Die Leiste füllt nicht über voll; solange der Inhalt keinen
+  weiteren Balken hinzufügt, geht jede weitere Füllung verloren. In Dungeons kommt der zweite Balken beim Beginn des
+  Kampfs mit dem letzten Boss hinzu, ohne die Füllung zu löschen; gelöscht wird sie nur, wenn ein dritter Balken
+  hinzukommt (consolegameswiki, „Limit Break“, wörtlich gelesen 17.12.2026: „The second bar is added when engaging the
+  final boss.“, „The addition of a third bar resets the progress of the gauge.“). *Offen, mit Preis* (TODO, „Limit
+  Break allein: zweiter Balken am letzten Boss, NPC-Begleiter, Raidwide beim Damage Dealer“): Ein Einsatz der Stufe 1
+  kurz vor dem letzten Boss kostet dort den Vorsprung auf Stufe 2; dafür geht bis dahin keine Füllung verloren. Die
+  Bilanz dieser Lage fehlt.
 - **Allein:** In der Gruppenliste von RSR steht kein Spieler außer dir; NPCs zählen nicht. Mit einem Spieler entscheiden
-  Menschen über die Leiste, und RSR nimmt sie ihnen nicht weg. Eine Leiste gibt es erst ab vier Gruppenmitgliedern
-  (Wiki); ganz allein ist sie leer, und die Regel ruht.
+  Menschen über die Leiste, und RSR nimmt sie ihnen nicht weg. Einzelne NPC-Begleiter setzen das Limit Break selbst:
+  Alisaie „Uses Limit Break against bosses as soon as it becomes available“, Estinien „similarly uses it often“,
+  Minfilia „Never uses Limit Break if the player is a DPS“ (consolegameswiki, „Duty Support“ und „Trust“, wörtlich
+  gelesen 17.12.2026, Gemeinschaftsquelle). Mit einem solchen Begleiter ist die Leiste am Boss oft schon verbraucht, und
+  wo RSR zuerst setzt, nimmt es sie dem NPC-Damage-Dealer (offen, (TODO,
+  „Limit Break allein: zweiter Balken am letzten Boss, NPC-Begleiter, Raidwide beim Damage Dealer“)). Eine Leiste gibt
+  es erst ab vier Gruppenmitgliedern (Wiki); ganz allein ist sie leer, und die Regel ruht.
 - **Das Fenster** ist Wirkzeit (Action-Blatt) plus Animationssperre; in ihm kannst du weder handeln noch gehen
   („noticeable animation lock … higher-level limit breaks have longer animation locks", Wiki).
 - **Die Sperre:** Kein Blatt nennt sie. RSR misst sie selbst: Fällt die Leiste nach seinem Einsatz, gilt die erste
-  Animationssperre nach dem Ende der Wirkzeit (`ActionManager.AnimationLock`) für dieses Limit Break in der Sitzung.
-  Bis dahin die Obergrenze je Stufe aus seinen Mitschnitten (15 ACT-Mitschnitte 25.10.–05.11.2026, 70 Limit Breaks von
-  Mitspielern; kürzeste Lücke vom Treffer bis zur nächsten Aktion desselben Spielers, Reaktionszeit eingeschlossen):
-  Stufe 1 4,4 s (Braver 4,36, Skyshard 3,65), Stufe 2 5,8 s (Starstorm 5,80, Desperado 4,76, Bladedance 4,37), Stufe 3
-  8,4 s (Vermilion Scourge 8,39, Doom of the Living 4,23). Sie deckt auch Tank und Heiler: Das Wiki nennt für Tanks
-  1,93 / 3,86 / 3,86 s, für Heiler 2,1 / 5,1 / 8,1 s nach 2 s Wirkzeit.
+  Animationssperre nach dem Ende der Wirkzeit (`ActionManager.AnimationLock`) für dieses Limit Break in der Sitzung. Bis
+  dahin die Obergrenze je Stufe aus seinen ACT-Mitschnitten vom 25.10. bis 05.11.2026 (70 Limit Breaks von Mitspielern;
+  kürzeste Lücke vom Treffer bis zur nächsten Aktion desselben Spielers, Reaktionszeit eingeschlossen): Stufe 1 4,4 s
+  (Braver 4,36, Skyshard 3,65), Stufe 2 5,8 s (Starstorm 5,80, Desperado 4,76, Bladedance 4,37), Stufe 3 8,4 s
+  (Vermilion Scourge 8,39, Doom of the Living 4,23). Sie deckt auch Tank und Heiler: Das Wiki nennt für Tanks 1,93 /
+  3,86 / 3,86 s, für Heiler 2,1 / 5,1 / 8,1 s nach 2 s Wirkzeit.
 - **BossMod muss dich nicht bewegen:** Seine KI läuft nicht (`BMRIsMoving`), und seine Wurfzeitgrenze trägt das ganze
   Fenster (`Hints.MaxCastTime`: „maximal time we can spend casting before we need to move", BossmodReborn 27be422,
   `AIHints.cs`). Gemessen wird gegen Wirkzeit plus Sperre, nicht nur gegen die Wirkzeit: Auch in der Sperre kannst du
@@ -2183,13 +3036,21 @@ nennt das Spiel (`GetActionId`).
   soll.
 - Eine Spurzeile je Einsatz mit Rolle, Grund, Stufe und Fenster, eine je gemessener Sperre und gemessener Dauer.
 - *Kosten:* Die Prüfung läuft je Frame nur im Kampf, allein und bei voller Leiste; sie legt nichts an. Die Stufe zur
-  Id des Spiels und die kürzeste genannte Dauer liest sie aus den drei Eigenschaften einzeln, ohne Feld je Aufruf
-  (bis A844 je Aufruf ein neues Feld der drei Stufen).
+  Id des Spiels und die kürzeste genannte Dauer liest sie aus den drei Eigenschaften einzeln, ohne neues Feld der drei Stufen je
+  Aufruf (A844).
 
 **Damage Dealer** (Nahkampf, Fernkampf, Magie; A628): sobald die Leiste voll ist, solange in seinem Fenster kein
 angekündigter Treffer auf dich liegt – ein Cast auf dich oder dich erreichend, ein Marker, ein Raidwide oder Tankbuster
-von BossMod (`RaiseProtection.FirstWithin`, dieselbe Frage wie beim Schutz nach der Wiederbelebung) – und du nicht in der
-kritischen Klasse stehst. Schaden lohnt immer; gesperrt wird nur, was dich im Fenster treffen kann.
+von BossMod (`RaiseProtection.FirstWithin`, dieselbe Frage wie beim Schutz nach der Wiederbelebung) – und du nicht in
+der kritischen Klasse stehst. Schaden lohnt immer; gesperrt wird nur, was dich im Fenster treffen kann. Ein Raidwide
+trifft dich mit und ohne Limit Break gleich; im Fenster kostet es nur, dass du in der Sperre weder deine
+Gruppenminderung (Feint, Addle, Troubadour) noch eine Selbstheilung setzen kannst. Ob das die Sperre trägt, ist
+unbelegt.
+*Offen, mit Preis* (TODO,
+„Limit Break allein: zweiter Balken am letzten Boss, NPC-Begleiter, Raidwide beim Damage Dealer“): In Kämpfen mit
+dichter Folge von Raidwides findet das Limit Break kein freies Fenster von 8,8 bis 12,9 s, und die volle Leiste bleibt
+stehen. Konstruktion: wie bei Tank und Heiler nur Treffer sperren, denen du durch Gehen ausweichst, oder belegen, dass
+Gruppenminderung und Selbstheilung in der Sperre den Preis rechtfertigen.
 
 **Tank** (A630): Das Limit Break mindert den Schaden aller Mitglieder in 50 Yalm, dich eingeschlossen (Stufe 1 20 %,
 Stufe 2 40 %, Stufe 3 80 %; Action-Blatt), ohne Wirkzeit. Es geht, wenn die Abwehr ohnehin fragt:
@@ -2205,13 +3066,14 @@ Stufe 2 40 %, Stufe 3 80 %; Action-Blatt), ohne Wirkzeit. Es geht, wenn die Abwe
   nächsten Treffer.
 - Nicht in der kritischen Klasse: Dort gehen Unverwundbarkeit und Notfallabwehr vor, und die Sperre hielte sie bis zu
   4 s zurück.
-- Kein Treffer, dem du ausweichen musst, in der Sperre (siehe unten).
+- Kein Treffer, dem du ausweichen musst, in der Sperre („Ausweichen in der Sperre (Tank, Heiler)“).
 
 **Heiler** (A630): Das Limit Break heilt dich und alle Mitglieder in 50 Yalm um 25 / 60 / 100 % der maximalen LP nach 2 s
-Wirkzeit (Action-Blatt); Stufe 3 belebt dazu alle Toten mit vollen LP und MP und ohne Schwäche (Wiki; im Spiel: „Raise at
-level 3"). Es geht,
-- wenn mehr als ein Mitglied in Reichweite in der kritischen Klasse steht – ein Einzelheilzauber rettet einen, das Limit
-  Break alle –, oder
+Wirkzeit (Action-Blatt); Stufe 3 belebt dazu alle Toten mit vollen LP und MP und ohne Schwäche (Wiki; Wirktext von Pulse of Life, Aktion 208, xivapi v2, gelesen 18.12.2026: „Restores 100% of own HP and the HP of all nearby party members, including ones KO'd.“). Es geht,
+- wenn mehr als ein Mitglied in Reichweite in der kritischen Klasse steht – die volle Leiste kostet nichts außer der
+  Sperre, und ihre Füllung ginge sonst verloren; ob eine bereite sofortige Flächenheilung vorgeht, die ebenfalls alle
+  heilt, ist offen (TODO,
+  „Limit Break allein: zweiter Balken am letzten Boss, NPC-Begleiter, Raidwide beim Damage Dealer“) –, oder
 - als Stufe 3, wenn ein Mitglied in Reichweite tot ist und noch nicht belebt wird.
 - Nach der Notfall-Fähigkeit: Ein sofortiger Heilzauber für ein Mitglied in der kritischen Klasse (Benediction,
   Essential Dignity) geht vor, denn in den 2 s Wirkzeit kann es sterben. Das Limit Break nimmt den Platz des nächsten
@@ -2225,54 +3087,73 @@ Flächen-Cast zählt hier nur, wenn seine gemessene Form sie erreicht und ein le
 (`CastCertainlyDodgeable`, dieselbe Frage wie die Sperre vor einem Zauberbeginn). Ein Raidwide erreicht alle und sperrt
 nicht. Die Flächenliste nimmt auf, was die ganze Gruppe traf; ob sich die Fläche verlassen lässt, entscheidet erst die
 Form im Moment (Konzept 13, „Raidwide oder ausweichbare Fläche“, A750). Ein ungelisteter Cast zählt schon, wenn seine
-Form sie erreicht. Die Formfrage sähe nur ein Mitglied draußen, und stehen alle in der Fläche, hielte sie sie für
-unausweichlich. Für ungelistete Flächen ist das die falsche Vermutung: Hätten sie die ganze Gruppe getroffen, stünden
-sie in der Liste. Für gelistete ist es die richtige, denn 60 seiner 63 aufgenommenen Ids sind Gruppentreffer.
+Form sie erreicht. Das trägt, solange die Flächenliste aufnimmt: Ein Gruppentreffer stünde dann in ihr. Für gelistete
+Flächen ist die Formfrage die richtige: Nach den Modulen von BossModReborn sind fast alle aufgenommenen Flächen
+Gruppentreffer (Zählung und Ausnahmen in Konzept 13, „Raidwide oder ausweichbare Fläche“). *Offen, mit Preis* (TODO,
+„Sperren vor Limit Break und Kanal: ungelisteter Cast, der alle erreicht“): Nimmt die Liste nicht auf – Aufnahme
+ausgeschaltet, Kreszentia allein –, gilt ein ungelisteter Raidwide bei jedem Wirken als ausweichbar, und das Limit Break
+wartet jedes Mal bis nach dem Treffer; eine Gruppe unter vier hat keine Leiste und betrifft das Limit Break nicht.
 - *Im Kampf:* Steht der Heiler im gelisteten Kreis der Hunde in Dun Scaith und ein anderes Mitglied draußen, startet er
-  kein Limit Break und keinen langen Kanal. Ohne Modul von BossMod stand er bisher bis zu 10 s darin, der Tank bis zu 4 s.
+  keinen langen Kanal; ohne diese Prüfung und ohne Modul von BossMod stünde er darin. Für das Limit Break tritt die Lage
+  dort nicht ein: Dun Scaith ist ein Allianzraid ohne Duty Support, und die Regel gilt nur ohne anderen Spieler.
 - *Preis:* Erreicht ein Raidwide ein lebendes Mitglied nicht, etwa einen Fernkämpfer jenseits von Reichweite 30, wartet
-  das Limit Break bis nach dem Treffer. So geht RSR schon heute mit jedem ungelisteten Cast um, der den Spieler erreicht.
+  das Limit Break bis nach dem Treffer. So geht RSR mit jedem ungelisteten Cast um, der den Spieler erreicht.
   Dasselbe gilt für einen gelisteten Stack auf einem anderen Mitglied, in dem er schon steht, solange ein Drittes noch
-  draußen ist: Das Limit Break wartet einen Stack ab, so wie heute bei einem ungelisteten Stack-Cast und einem
-  Stack-Marker auf ihm. Allein, ohne zweites Mitglied, bleibt eine gelistete Fläche unausweichlich wie bisher.
+  draußen ist: Das Limit Break wartet einen Stack ab, so wie bei einem ungelisteten Stack-Cast und einem
+  Stack-Marker auf ihm. Allein, ohne zweites Mitglied, bleibt eine gelistete Fläche unausweichlich.
 
-**Von Hand gedrückt** (A629, seine Meldung vom 06.11.2026: Teraflare auf Shinryu Unreal startet und bricht ab, „wie ein
-Stottern"): RSR fängt ein Limit Break nicht ab (`ActionQueueManager.ShouldInterceptAction`); der Druck geht mit seinem
-Ziel unverändert ans Spiel. Bis dahin reihte RSR ihn als Befehl ein, den die Sperre von Upstream nie ausführte – mit
-„Also pass your press to the game" (ab Werk an) erreichte der Druck das Spiel trotzdem, ohne die Option wurde er
-verschluckt. Den Abbruch eines laufenden Wurfs machen drei Wege möglich: BossMods KI läuft los, wenn ihr Ausweichen nicht
-bis zum Ende des Wurfs warten kann (`AIController`, 27be422: Spielraum kürzer als Restwirkzeit − 0,5 s; danach hält sie
-Würfe), BossMod bricht bei verbotenem Ziel oder einem Mechanik-Abbruch ab (`CancelCastTweak`), und RSR spiegelt diesen
-Mechanik-Abbruch (`CancelCastUpdater`, Upstream f72a0a93e, 04.08.2026 – verdoppelt BossMods eigenen Abbruch, ändert
-nichts am Ausgang). Jeder Abbruch durch RSR schreibt „cast cancelled by RSR" mit Grund; fehlt die Zeile beim Stottern,
-brach BossMod oder das Spiel ab (Dalamud-Log: „[AI] Movement will interrupt cast", „[CancelCast]").
+**Von Hand gedrückt** (A629, seine Meldung vom 06.11.2026: Teraflare auf Shinryu Unreal startet und bricht ab,
+„wie ein Stottern"): RSR fängt ein Limit Break nicht ab (`ActionQueueManager.ShouldInterceptAction`); der Druck geht mit
+seinem Ziel unverändert ans Spiel. Den Abbruch eines laufenden Wurfs machen drei Wege möglich: BossMods KI läuft los,
+wenn ihr Ausweichen nicht bis zum Ende des Wurfs warten kann (`AIController`, 27be422: Spielraum kürzer als Restwirkzeit
+− 0,5 s; danach hält sie Würfe), BossMod bricht bei verbotenem Ziel oder einem Mechanik-Abbruch ab (`CancelCastTweak`),
+und RSR spiegelt diesen Mechanik-Abbruch (`CancelCastUpdater`, Upstream f72a0a93e, 04.08.2026 – verdoppelt BossMods
+eigenen Abbruch, ändert nichts am Ausgang). Jeder Abbruch durch RSR schreibt „cast cancelled by RSR" mit Grund; fehlt
+die Zeile beim Stottern, brach BossMod oder das Spiel ab (Dalamud-Log: „[AI] Movement will interrupt cast",
+„[CancelCast]"). *Offen:* Auf Shinryu (Unreal) fällt sein von Hand gedrücktes Limit Break nicht oder bricht ab; welcher
+Abbrecher oder welches Plugin es verhindert, ist unbelegt (TODO,
+„Limit Break bei Shinryu (Unreal) wird nicht ausgeführt“, „Plugins, die einen Limit Break verhindern können“, und unter
+„Warten auf Daten“ „Teraflare bricht auf Shinryu Unreal ab: welcher Abbrecher“).
 
-*Im Kampf:* Im Duty Support füllt sich die Leiste über einen Dungeon; bisher blieb sie voll stehen.
+*Im Kampf:* Im Duty Support füllt sich die Leiste über einen Dungeon; ohne die Regel bliebe sie voll stehen.
 - Ein Schwarzmagier setzt Starstorm (3 s Wirkzeit, 10 y) auf die Gruppe, sobald beide Balken voll sind und in den
   nächsten 8,8 s kein Cast auf ihn zielt oder ihn erreicht; kommt ein Raidwide in 6 s, wartet er, bis es vorbei ist.
-- Ein Krieger mit voller Leiste zieht eine große Gruppe; sobald die Zugregel greift, setzt er Stronghold, und für die
-  nächsten Sekunden nehmen er und die NPCs 40 % weniger Schaden, ohne dass Rampart oder Vengeance fallen. Kündigt der
-  Endgegner ein Raidwide an, geht Stronghold kurz davor, und Shake It Off bleibt für das nächste.
+- Ein Krieger mit voller Leiste (vor dem letzten Boss ein Balken) zieht eine große Gruppe; sobald die Zugregel greift,
+  setzt er Shield Wall, und für 10 s nehmen er und die NPCs 20 % weniger Schaden, ohne dass Rampart oder Vengeance
+  fallen. Am letzten Boss (zwei Balken) geht Stronghold (40 %) kurz vor einem angekündigten Raidwide, und Shake It Off
+  bleibt für das nächste.
 - Ein Weißmagier sieht Tank und Nahkämpfer nach einem Raidwide in der kritischen Klasse; Benediction geht auf den Tank,
   danach Breath of the Earth: Nach 2 s stehen alle 60 % höher, und in den gut 5 s Sperre ist niemand mehr in Gefahr. In
   einer Prüfung mit drei Balken belebt er einen toten NPC mit Pulse of Life statt mit Raise – ohne Schwäche, mit vollen
   LP, und die übrigen dazu.
 
-*Begründung:* Upstream sperrt jedes Limit Break in der Grundprüfung (`ActionBasicInfo`, 54fba5714, 23.08.2025: „potential
-issues with PvE LB being incorrectly activated"), nachdem ein früherer Pfad sie an allen Prüfungen vorbei freigab. Die
-Sperre bleibt; nur dieser Pfad öffnet sie für die Dauer seiner Prüfung (`IBaseAction.LimitBreakPathRunning`), und alle
-übrigen Prüfungen gelten. BossModReborns Rollen-KI setzt das Limit Break unter derselben Bedingung (kein anderer Spieler)
-nur für Damage Dealer und nur mit laufendem Modul (A618); Tank und Heiler bietet es nur als Strategie, die der Spieler
-plant (`GenericUtility.LBOption`). RSR braucht kein Modul, weil es die Treffer selbst sieht. Dass das Wiki Heiler-Limit-Breaks
-der Stufen 1 und 2 „not worth using in most situations" nennt, gilt in Gruppen, in denen ein Damage Dealer die Leiste
-besser nutzt; allein gibt es keinen anderen Nutzer, und die Füllung einer vollen Leiste ginge verloren.
+*Begründung:* Upstream sperrt jedes Limit Break in der Grundprüfung (`ActionBasicInfo`, 54fba5714, 23.08.2025:
+„potential issues with PvE LB being incorrectly activated"), nachdem ein früherer Pfad sie an allen Prüfungen vorbei
+freigab. Die Sperre bleibt; nur dieser Pfad öffnet sie für die Dauer seiner Prüfung
+(`IBaseAction.LimitBreakPathRunning`), und alle übrigen Prüfungen gelten. BossModReborns Rollen-KI setzt das Limit Break
+unter derselben Bedingung (kein anderer Spieler) nur für Damage Dealer und nur mit laufendem Modul (A618); Tank und
+Heiler bietet es nur als Strategie, die der Spieler plant (`GenericUtility.LBOption`). RSR braucht kein Modul, weil es
+die Treffer selbst sieht. Dass das Wiki Heiler-Limit-Breaks der Stufen 1 und 2 „not worth using in most situations"
+nennt, gilt in Gruppen, in denen ein Damage Dealer die Leiste besser nutzt. Allein, ohne einen Begleiter, der die Leiste
+selbst nutzt („Allein“ unter „Für alle Rollen“), ginge die Füllung einer vollen Leiste sonst verloren.
+
+*Optionen (A628, A630):* (0) belassen – die volle Leiste steht im Duty Support bis zum Ende, ihre Füllung geht verloren;
+(1) alle Rollen sofort bei voller Leiste (verworfen, „Nicht gebaut, mit Grund“); (2) Damage Dealer sofort, Tank und
+Heiler auf die Rufe ihrer Abwehr- und Heilketten, gewählt; (3) Upstreams Sperre aufheben – holte den Fehler zurück, den
+Upstream abstellte („Begründung“); (4) in jeder Jobrotation einzeln – gegen „Universell zuerst“; (5) beim Heiler nur
+Stufe 3 – die gibt es in Leichtgruppen mit zwei Balken nie, also im Duty Support kaum. *Bilanz von (2) im Kampf:* Stärke
+– Schaden, Minderung oder Heilung aus einer Leiste, deren Füllung sonst verloren geht, beim Tank und Heiler genau dort,
+wo die Abwehr ohnehin fragt. Schwäche – das Fenster ohne Bewegung und Handeln (bis 12,9 s beim Damage Dealer, beim
+Heiler bis 10 s). Chance – die Spurzeilen messen Sperre und Dauer je Limit Break. Bedrohung – eine Fläche ohne Cast im
+Fenster (Gegenthese 1) und ein NPC-Begleiter, der die Leiste selbst nutzt („Allein“). Es überwiegt der Nutzen, weil das
+Fenster nur ohne angekündigten Treffer beginnt.
 
 *Nicht gebaut, mit Grund:*
 - Tank und Heiler sofort bei voller Leiste wie die Damage Dealer: Eine Minderung ohne Treffer und eine Heilung ohne
   Verletzte nützen nichts, und die Sperre kostet trotzdem.
 - Eine Schwelle, ab der die Heilmenge des Limit Breaks die der Heilzauber in derselben Zeit übertrifft: Das hinge an
   Zahlen, die nur gemessen gälten (Heilung je Zauber bei Stufensynchronisation); ausgelöst wird stattdessen von der Gefahr
-  selbst, und dort zählt, dass alle zugleich geheilt werden.
+  selbst, und dort zählt, dass die volle Leiste außer der Sperre nichts kostet.
 - Ein Limit Break vor voller Leiste am Ende eines Kampfs: Die Leiste bleibt in der Instanz stehen, außer an Prüfpunkten
   mancher Prüfungen und Raids, an denen das Spiel sie zurücksetzt („the limit break gauge will reset when reaching a
   certain point in the duty", Wiki); dort geht ein Rest verloren. Preis benannt.
@@ -2290,16 +3171,15 @@ das Limit Break folgt denselben Flaggen. Für ein großes Raidwide vor der näch
 Alle stehen dann bei vollen LP; nach Stufe 1 (25 %) und 2 (60 %) ist die Sperre 2 und 5 s lang. Bleibt ein Mitglied
 trotzdem in Gefahr, ist das der Preis.
 *Gegenthese 5 (ausgeliefert, und nichts ändert sich):* Er spielt nur mit anderen Spielern, die Leiste füllt sich nie
-ganz, oder als Tank greift weder Flächenabwehr noch Zugregel (beide stehen ab Werk an) und als Heiler steht nie mehr als
-ein Mitglied in der kritischen Klasse. Dann bleibt alles wie bisher.
+ganz, ein NPC-Begleiter verbraucht sie zuerst, oder als Tank greift weder Flächenabwehr noch Zugregel (beide stehen ab
+Werk an) und als Heiler steht nie mehr als ein Mitglied in der kritischen Klasse. Dann setzt RSR kein Limit Break.
 
 ## Hilfsfenster
 
 *Was gilt (A633, sein Vorschlag vom 06.11.2026: „das hilfsfenster sollte evtl. besser aussehen und den rebornmaterials
 entsprechen"; A654, seine Vorgaben vom 07.11.2026: „es gibt allgemeingültige ui/ux regeln, wie etwas gut erkennbar und
 lesbar sein muss. das wurde missachtet", „dabei ist für mich uninteressant, was upstream macht", „ich will von dir keine
-nicht nutzbaren fenster bekommen"):* Alle Empfehlungsfenster – Crucible-Team, -Laden, -Schatz, -Campsite, -Weg und der
-Masked-Carnivale-Satz – teilen ein Gerüst (`RecommendationWindow`): das Schema von RebornMaterial in der knappen Dichte,
+nicht nutzbaren fenster bekommen"):* Alle Empfehlungsfenster – Crucible-Team, -Laden, -Schatz, -Beute, -Campsite, -Weg und der Masked-Carnivale-Satz – teilen ein Gerüst (`RecommendationWindow`): das Schema von RebornMaterial in der knappen Dichte,
 jeder Teil als Karte mit Symbol und Titel, jede Empfehlung als Zeile mit einem Chip für das Urteil (empfohlen, sicher,
 hinzu; Warnung, wo etwas fehlt oder nicht bezahlbar ist), Gründe und Grundlagen in der gedämpften Textrolle, die Aktion
 als gefüllter Material-Knopf, der ausgegraut ist, solange nichts zu tun ist. Maßstab für Größe und Satz sind die
@@ -2310,14 +3190,13 @@ allgemeinen Regeln, nicht die Vorgaben einer Bibliothek:
   - *Regel:* Schließt der Spieler ein Empfehlungsfenster, gilt das für den laufenden Anlass – diesen Teambildschirm,
     diesen Laden, diese Beute. Tritt die Bedingung des Fensters neu ein, ist es wieder da. Jedes Schließen schreibt die
     Spur („recommendation window closed by the player: …").
-  - *Ursache vorher:* Das Fenster setzte `IsOpen` nur beim Erzeugen. Dalamud fragt `DrawConditions` nur bei offenem
+  - *Ursache (A896):* Das Fenster setzte `IsOpen` nur beim Erzeugen. Dalamud fragt `DrawConditions` nur bei offenem
     Fenster, `PreOpenCheck` aber jeden Frame (Dalamud d0e93484, `WindowHost.DrawInternal`, gelesen 19.11.2026; Werkzeugquelle).
     Mit dem X oder der Gamepad-Taste „Zurück" geschlossen, blieb ein Fenster bis zum Neuladen des Plugins zu, für jedes
     weitere Brett.
   - *Grundlage:* ISO 9241-110, Steuerbarkeit: Der Spieler bestimmt, was er sieht. Ein Schließen, das keinen Weg zurück
     lässt, nimmt ihm die Empfehlung für den Rest der Sitzung, ohne dass er es gewollt hat.
-  - *Falsifikation:*
-    - *Option falsch:* Er wollte es für immer weg. Dafür gibt es die Einstellung je Fenster, ab Werk an.
+  - *Falsifikation:*    - *Option falsch:* Er wollte es für immer weg. Laden, Schatz, Beute und Weg hängen an der Option der Rotation, die auch das Handeln trägt (ab Werk an; aus: kein Fenster, RSR handelt nicht); die Campsite ebenso, nur der Hinweis beim Füttern, wem das Futter am meisten nützt, erscheint auch dann, weil er nichts anklickt. Teamfenster und Carnivale-Satz haben keine: Sie erscheinen nur, solange das Teamfenster oder die Einweisung des Spiels offen ist, und handeln nur auf seinen Klick; wer sie nicht will, schließt sie für diese Öffnung. Eine eigene Option dafür wäre eine Funktion ohne Bedarf, weil ein Handgriff je Öffnung genügt und nichts ungefragt geschieht.
     - *Ausgeliefert, und nichts ändert sich:* Das Teamfenster fehlte, weil `RecommendCrucibleTeam` leer blieb (ein
       Brett ohne Teamgröße). Messweg: die Spurzeile „crucible team screen open: board …, team size …, … picks" je
       Öffnung. Bei 0 picks liegt die Ursache dort.
@@ -2336,22 +3215,20 @@ allgemeinen Regeln, nicht die Vorgaben einer Bibliothek:
   ziehen; die Zeilen werden dann länger, und das ist seine Wahl (WCAG 1.4.8 verlangt, dass 80 Zeichen erreichbar sind,
   Technik G204).
 - *Nie höher als der Bildschirm, nie über seinen Rand* (seine Vorgabe vom 14.11.2026: „beim begleiterauswahlfenster
-  beachten, dass es nicht zu hoch wird und die bildschirmauflösung des spiels überschreitet“; seine Rüge vom 15.11.2026
-  mit Bild: „zu hoch und schmal. warum nicht zwei spalten? auswahlbutton nicht erreichbar“, A816). Das Fenster ist so
+  beachten, dass es nicht zu hoch wird und die bildschirmauflösung des spiels überschreitet“; A816). Das Fenster ist so
   hoch wie sein Inhalt, höchstens so hoch wie der Bildschirm. Ragt es dabei unten hinaus, rückt es nach oben, bis es
   ganz im Bild steht. Ändert sich der Inhalt oder die Breite, folgt die Höhe. Zieht er es kürzer, bleibt es so und rollt,
   bis er es wieder bis zum Inhalt aufzieht; höher als der Inhalt geht nicht, dort stünde nichts. Grundlage: Windows UX
   Guide („Size controls to eliminate unnecessary scrolling"; „If the first thing users do is resize a window […], its
-  size is wrong"). Bis A816 reichte die Höhe bis zur Unterkante des Bildschirms: Das Teamfenster mit 12 Begleitern im
-  Kader und 12, die gehen, lief auf seinem Bild über die ganze Höhe, unten abgeschnitten. Gemessen hatte ich mit 3 und 9
-  Begleitern; sein Fall kam in keiner Messung vor.
+  size is wrong"). Grund (A816): Auf seinem Bild lief das Teamfenster mit 12 Begleitern im Kader und 11 bis 12, die gehen, über
+  die ganze Höhe des Bildschirms, unten abgeschnitten.
 - *Die Aktion steht immer im Bild.* Knopf und Statuszeile eines Fensters stehen in einer festen Fußzeile unter dem
   Inhalt; gerollt wird nur der Inhalt darüber. Grundlage: ISO 9241-110, Steuerbarkeit; WCAG 2.2, 2.4.11 (nicht verdeckt).
-  Bis A816 stand „Apply“ am Ende des Inhalts und war bei langem Kader erst nach dem Rollen zu sehen.
+  Grund (A816): Am Ende des Inhalts wäre „Apply“ bei langem Kader erst nach dem Rollen zu sehen.
 - *Lange Listen in Spalten* (sein Vorschlag vom 15.11.2026: „warum nicht zwei spalten?“). Eine Liste – die Begleiter des
   Kaders, die Angebote eines Ladens – verteilt sich spaltenweise von oben nach unten auf so viele Spalten, dass das
   Fenster nicht höher als breit ist, solange jede Spalte die Mindestbreite von 50 Zeichen behält und alle in die
-  Bildschirmbreite passen. Grund: „Hoch und schmal“ ist das Bild, das er rügte; ab der Grenze, an der das Fenster so hoch
+  Bildschirmbreite passen. Grund: „Hoch und schmal“ ist das Bild aus A816; ab der Grenze, an der das Fenster so hoch
   wie breit ist, überwiegt keine Richtung. Jede Spalte bricht für sich nach der Regel der Zeilenlänge um. Eine kurze
   Liste bleibt in einer Spalte, ihr Fenster ist ohnehin breiter als hoch. *Preis:* Ein Fenster mit zwei Spalten ist
   doppelt so breit und kann Fenster des Spiels verdecken; er zieht es an den Rand oder schmaler, dann rollt es.
@@ -2364,20 +3241,23 @@ allgemeinen Regeln, nicht die Vorgaben einer Bibliothek:
   sollte im tooltip drin stehen"; A656). Grundlage: ISO 9241-110, Selbstbeschreibungsfähigkeit.
 - *Tooltips.* Ihr Text bricht nach derselben Regel um – bis 75 Zeichen eine Zeile, sonst bei 65, je Absatz in Zeichen
   des Textes selbst –, an einer Stelle, die aus dem Text kommt und nicht vom Fensterrand; der Tooltip wächst mit seinem
-  Inhalt wie bisher. Vorher stand jede Optionsbeschreibung ungebrochen in einem Fenster von höchstens 1200 px: 30
-  Beschreibungen hatten Zeilen über 170 Zeichen, die längste 2239, und ihr Rest lag außerhalb (A654, A655). Das gilt für jeden
+  Inhalt. Ungebrochen läge in einem Fenster von höchstens 1200 px der Rest langer Optionsbeschreibungen außerhalb (A654,
+  A655). Das gilt für jeden
   Tooltip, der über `ImguiTooltips` läuft, auch für die von RebornMaterial (`M3Tooltip.Handler`), für die Beschreibungen
   der Optionen und die der Rotationen. Die Regel sitzt einmal (`ReadableText`), Fenster und Tooltips lesen sie.
 - *Inhalt der Tooltips* (A891; sein Auftrag vom 18.11.2026: „einige tooltips sind im branch wirklich sehr lang. wie
-  können sie anhand ingameverhalten besser und kürzer aber verständlich formuliert werden?“). *Gemessen* (18.11.2026,
-  `check_setting_tooltips.py`): 117 Einstellungen des Forks, im Median 559 Zeichen, 93 über 400, die längste 2.524 – sie
-  erklärten die ganze Regel samt Ausnahmen und Herleitung. *Maßstab* (Windows UX Guide, „Tooltips and Infotips“, gelesen
+  können sie anhand ingameverhalten besser und kürzer aber verständlich formuliert werden?“). *Anlass:* Die Tooltips der
+  Einstellungen des Forks erklärten die ganze Regel samt Ausnahmen und Herleitung (gemessen mit
+  `check_setting_tooltips.py`, A891). *Maßstab* (Windows UX Guide, „Tooltips and Infotips“, gelesen
   18.11.2026): „Be concise. Use 25 words or less. Longer infotips discourage reading“, „Avoid large infotips“, „Format
   infotips to make their content easier to read and scan“; ein Tooltip ist Ergänzung, die man nicht lesen muss.
   *Was gilt:* Höchstens drei Zeilen zu je höchstens 25 Wörtern, jede ein Satz über das Spielgeschehen: (1) „In a fight:“
   was RSR tut und wann, (2) die eine Grenze oder Ausnahme, die man beim Einstellen kennen muss, (3) „Off:“ (oder „Lower:“
   und „Higher:“ für einen Wert) was ohne sie geschieht. Herleitung, Messungen und die übrigen Ausnahmen stehen im
-  Konzept und in `fork-changes-in-play.md`, nicht im Tooltip. Der Text bleibt wahr gegen den Code (der Text bindet,
+  Konzept und in `fork-changes-in-play.md`, nicht im Tooltip. *Offen, mit Preis* (TODO, „Tooltips: drei Zeilen zu je
+  25 Wörtern gegen den Maßstab von 25 Wörtern“): Der Maßstab begrenzt den ganzen Infotip auf 25 Wörter, die Regel lässt
+  75 zu und nennt keinen Grund für die Abweichung; ein Tooltip über 25 Wörtern wird nach dem Maßstab seltener gelesen.
+  Konstruktion: die Abweichung begründen oder die Grenze auf den Maßstab setzen. Der Text bleibt wahr gegen den Code (der Text bindet,
   `code.md`); gekürzt wird, was er erklärt, nicht was er verspricht. `check_setting_tooltips.py` hält die Grenze für die
   Einstellungen des Forks.
 - *Gespeicherte Größe.* Eine Breite unter der Mindestbreite kann unter diesen Regeln nicht entstehen; findet das Fenster
@@ -2405,15 +3285,28 @@ allgemeinen Regeln, nicht die Vorgaben einer Bibliothek:
 Zeile, und das Fenster ist beim ersten Erscheinen lesbar, ohne dass er es zieht. *Universell zuerst:* Das Gerüst sitzt
 einmal; ein neues Fenster erbt Größe, Satz und Messung, statt sie zu kopieren. *Messmittel:* `window_layout_model.py`
 spielt das Gerüst in einer echten Dear ImGui (imgui-bundle, ImGui 1.93) Bild für Bild durch: Startgröße, Mindestgröße,
-gespeicherte Altgröße, kürzer gezogene und wieder aufgezogene Höhe, wachsender Inhalt, doppelte Textgröße, und seit
-A816 sein Fall: ein Kader mit 12 Begleitern und 12, die gehen, auf 1920 × 1080 und 2560 × 1440, unten am Bildschirm
-geöffnet – das Fenster steht ganz im Bild, nicht höher als breit, die Aktion ohne Rollen sichtbar. Es zeigt auch den
-alten Fehler (Teamfenster 116 × 664 px, Titel abgeschnitten). Es misst die Logik in ImGui, nicht Dalamud und
+gespeicherte Altgröße, kürzer gezogene und wieder aufgezogene Höhe, wachsender Inhalt, doppelte Textgröße, und sein
+Fall (A816): ein Kader mit 12 Begleitern und 11, die gehen, auf 1920 × 1080, 2560 × 1440 und 1280 × 720, unten am Bildschirm geöffnet – das Fenster steht ganz im Bild, nicht höher als breit, wo sein Inhalt auf den Bildschirm passt, die Aktion ohne Rollen sichtbar. Es zeigt auch den
+Fehler des Auto-Größenmodus (Teamfenster 116 × 664 px, Titel abgeschnitten). Es misst die Logik in ImGui, nicht Dalamud und
 nicht RebornMaterial; Schrift ist dort eine Ersatzschrift. `check_window_layout.py` weist in der CI jedes Fenster und
 jeden Tooltip ab, der den Auto-Größenmodus mit Umbruch am eigenen Rand verbindet. *Unbelegt:* der Zeilenabstand innerhalb eines umbrochenen
 Absatzes. ImGui setzt Zeilen im Abstand der Schrifthöhe, wie die Voreinstellung „normal" der Browser. Die 1,5-fache
 Schriftgröße von WCAG 1.4.8 (AAA) misst am Geviert, das ImGui für Axis nicht ausweist; AA und der Windows UX Guide
 verlangen keinen Mindestabstand.
+
+## Die Protokolldatei `DefenseTrace.log`
+
+**`DefenseTrace.log` liegt im Konfigurationsordner von RSR und wird über Sitzungen und Builds fortgeschrieben; jede
+Sitzung beginnt mit Datum, Uhrzeit und dem Commit des Builds** (A208, A232). Sie ist das Messmittel der Regeln, deren
+Antwort erst im Kampf fällt: Abwehr, Größe der Flächen und Tankbuster, Tankwechsel und jede weitere Regel, die eine
+Zeile schreibt. Welche Zeilen eine Regel schreibt, steht in ihrem Konzept (die Abwehr: Konzept 13,
+„Protokoll der Abwehrentscheidungen“; der Tankwechsel: Konzept 09, „Messmittel und Nachsteuerung“).
+- *Rahmen:* Jeder Gebietswechsel, Kampfbeginn und jedes Kampfende steht darin, unabhängig von den übrigen Zeilen (A417).
+  Grund: Ohne sie ist eine Zeile keinem Kampf zuzuordnen.
+- *Schreibfehler:* Ein gescheiterter Schreibversuch öffnet die Datei neu, nennt Fehlerart und Meldung in ihr
+  („trace reopened: a write failed …") und schreibt die Zeile nach; ein Zeichen, das sich nicht kodieren lässt, steht
+  als „�". Scheitert auch das Neuöffnen, bleibt die Datei bis zum nächsten Gebietswechsel zu (A418). Grund: Ein einziger
+  gescheiterter Schreibversuch macht sie so nicht für die ganze Sitzung stumm.
 
 ## Weben, Animationssperre und Latenz
 
@@ -2427,6 +3320,10 @@ verlangen keinen Mindestabstand.
   als diese.
 
 **Geltender Stand (A753).** Er gilt für jede Aktion und jeden Job (Ebene „alle“); kein Job hat eine eigene Regel dazu.
+- *Verhalten des Servers* (gemessen am 15.11.2026, 21 Jobs an der Puppe, A820): Er hält die Sperre selbst ein – zwei
+  Aktionen kommen bei ihm nie unter 620 ms Abstand an – und hält eine frühere Anfrage zurück, statt sie abzulehnen (0
+  Anfragen ohne Antwort). Die Lagen „ablehnen“ und „ignorieren“ im *Modell* sind Gegenthesen, die die Spur weiter misst
+  („Gemessen am 15.11.2026“).
 - *Messen, immer, ohne Schalter* (`AnimationLockTweak`, `ActionManagerEx`): Zu jeder eigenen Sofortaktion mit Sequenz
   misst RSR die Verzögerung von der Anfrage bis zur Antwort. Ebenso misst es die Sperre, die der Server der Aktion gibt,
   und wie lange sie die nächste tatsächlich zurückhielt. Die Statistik gilt je Gebiet: Anzahl, Mittel, mittlere
@@ -2452,21 +3349,44 @@ verlangen keinen Mindestabstand.
   - Der Schnitt steigt höchstens bis zur größten Verzögerung des Gebiets; mehr lässt sich nicht abziehen. Ohne diese
     Grenze wüchse der Zuschlag bei einem Server, der nichts ablehnt, unbegrenzt. Lehnte der Server dann später doch ab,
     etwa auf einer anderen Route im selben Gebiet, bräuchte der Regler viele Ablehnungen, um wieder herunterzukommen.
-  - Gilt in PvE und PvP gleich (seine Vorgabe, 13.11.2026: in PvP dasselbe Optimum zum eigenen Vorteil). Die frühere
-    Sperre für PvP war meine Ableitung aus Fairness und keine technische Notwendigkeit: Der Server antwortet in PvP mit
+  - Gilt in PvE und PvP gleich (seine Vorgabe, 13.11.2026: in PvP dasselbe Optimum zum eigenen Vorteil). Eine Sperre
+    für PvP hätte keinen technischen Grund (A755): Der Server antwortet in PvP mit
     demselben Paket samt Sperre, und weder BossModReborn noch XivAlexander oder NoClippy unterscheiden PvP. Im Kampf
     ist in PvP nach jeder Sofortaktion die nächste Aktion um den gekürzten Netzrest früher frei, wie in PvE.
 - *Verzug durch die Bildrate* („Remove framerate-induced cooldown delay“, ab Werk an): Löst das Spiel eine eingereihte
   Aktion erst einen Frame nach dem Ende von Sperre oder Abklingzeit aus, schreibt RSR den Überhang der nächsten
-  Abklingzeit und Sperre gut. Gutgeschrieben wird höchstens eine mittlere Frame-Zeit des Gebiets; einen Ruckler darüber
-  kennt der Server nicht. Das Verfahren stammt von BossModReborn, die feste Obergrenze von 100 ms entfällt. Es gilt wie die
-  Verkürzung in PvE und PvP.
+  Abklingzeit und Sperre gut. Gutgeschrieben wird höchstens eine mittlere Frame-Zeit des Gebiets. Das Verfahren stammt
+  von BossModReborn, ohne dessen feste Obergrenze von 100 ms. *Offen, mit Preis* (TODO,
+  „Bildraten-Ausgleich: Obergrenze eine mittlere Frame-Zeit“): Für die Grenze gibt es keinen belegten Grund: Der Server
+  kennt keinen Frame des Clients, weder den mittleren noch einen Ruckler. Nach einem Ruckler von 80 ms bei 60 Bildern je
+  Sekunde schreibt RSR rund 17 ms gut, BossModReborn 80 ms; der nächste GCD kommt mit RSR rund 63 ms später als mit dem
+  Werkzeug, das RSR abschaltet. Ob die größere Gutschrift beim Server trägt, ist unbelegt. Konstruktion: belegen, dass
+  der Server eine um mehr als eine Frame-Zeit frühere Anfrage zurückhält, oder die Grenze am gemessenen Überhang führen
+  und im Modell gegen 100 ms rechnen. Es gilt wie die Verkürzung in PvE und PvP.
 - *Webregel* (`ActionHelper.AbilityClipWindow`, `AbilityWindowFor`): Eine Fähigkeit beginnt nur, wenn ihre Sperre samt
   erwartetem Rest endet, bevor der GCD frei wird.
   - Der erwartete Rest ist das, was der aktuelle Schnitt von den Verzögerungen des Gebiets übrig lässt, als Mittel plus
     mittlere Abweichung. Kürzt ein anderes Werkzeug, ist es der gemessene Rest nach allen Werkzeugen.
-  - Die eigene Sperre der Fähigkeit zählt, sobald der Server sie einmal gegeben hat. Vor der ersten Messung gelten die
-    bisherigen festen Grenzen.
+  - Die eigene Sperre der Fähigkeit zählt, sobald der Server sie einmal gegeben hat; bis dahin die zuletzt gegebene
+    Sperre irgendeiner Aktion, auch aus einem früheren Gebiet. Den Rest danach misst RSR je Gebiet neu. Vor der ersten
+    Antwort auf eine Sofortaktion im Gebiet gilt deshalb Upstreams festes Fenster von 0,5 s (Wirkzeit-GCDs liefern keine
+    Messung). *Offen, mit Preis* (TODO, „Webregel: festes Fenster von 0,5 s vor der ersten Messung“): 0,5 s liegt unter
+    der üblichen Sperre von 0,6 s; eine Fähigkeit, die vor der ersten gemessenen Sofortaktion des Gebiets mit 0,5 bis 0,6 s
+    GCD-Rest beginnt, verschiebt den GCD um bis zu 0,1 s plus Rest, höchstens einmal je Gebiet – bei Nahkämpfern kaum, weil
+    ihr erster GCD schon misst, bei Magiern die erste Fähigkeit nach einem gewirkten Opener. Konstruktion ohne festen    Wert: das Fenster des vorigen Gebiets bis zur ersten Messung im neuen.
+  - *Ausnahmen:* Die Notfallheilung zwischen zwei Zaubern (`IsEmergencyHealAhead`; Konzept 07, „Die Notfallheilung
+    zwischen zwei Zaubern“) beginnt auch im Fenster: Ein Mitglied, das sonst stirbt, ist den verschobenen GCD wert. Die
+    Mudras des Ninja nimmt nur die Prüfung beim Senden aus (`DoAction`, Upstream 92f109d3d); die Prüfung vor jedem
+    Fähigkeitenschritt (`CanDoAnAction`) hält auch sie. Im automatischen Ablauf beginnt ein Mudra im Fenster deshalb nur,
+    wenn der GCD schon gemeldet ist (innerhalb von „Action ahead“), über den Befehl `NextAction` immer. Upstream nennt
+    keinen Grund für die Ausnahme; ob ein Mudra im Fenster den GCD verschiebt, ist unbelegt.
+  - *Fähigkeiten mit Wirkzeit* (A486): Eine Fähigkeit mit Wirkzeit geht zwischen zwei GCDs nur, wenn ihre Wirkzeit vor
+    dem freien Fenster endet; sonst verschöbe sie den GCD um den Teil der Wirkzeit, der in ihn läuft. Das gilt für jede
+    Aktion in PvE und PvP; in PvE haben nur die Hörner des Beastmasters eine solche Wirkzeit (1 s; Abfrage über alle
+    Aktionen, 02.11.2026). Eine Wirkzeit ab der Länge des GCD endet nie vor dem Fenster; die Grenze hielte sie für immer
+    zurück und gilt für sie nicht – das betrifft nur das Elixier in PvP (4,5 s, A755). Läuft kein GCD, oder fand RSR
+    keinen, gilt die Grenze nicht, weil dann auch das Fenster nicht gilt. Ausnahmen in der Gefahr stehen beim Job
+    (Beastmaster: Konzept 01, „W1 – Kampfhorn verschiebt den GCD“).
   - „Action ahead“ bleibt der Vorlauf, ab dem RSR den GCD meldet. Eine Fähigkeit, die nach der Messung noch passt, geht
     auch danach. Dreifach webt RSR also genau dann, wenn es passt.
 - *Andere Werkzeuge* („Take over BossMod's and NoClippy's animation lock functions“, ab Werk an): Solange RSRs Verkürzung
@@ -2475,17 +3395,21 @@ verlangen keinen Mindestabstand.
     delay“, nur für die Sitzung (`BossMod.Configuration.SetTransient`). Den Wert des Spielers stellt RSR für dieses Feld
     wieder her, ohne zu speichern, sobald seine Verkürzung aus ist oder RSR entladen wird.
   - Bei NoClippy geht es nur mit `/noclippy off` und `/noclippy on`; das speichert NoClippys Einstellung. RSR liest
-    deshalb vorher NoClippys gespeicherten Wert (`EnableAnimLockComp` in `pluginConfigs/NoClippy.json`). Übernommen und
-    später wieder eingeschaltet wird nur, was an war; hattest du es aus, bleibt es aus.
+    deshalb vorher NoClippys gespeicherten Wert (`EnableAnimLockComp` in `pluginConfigs/NoClippy.json`). Übernommen und    später wieder eingeschaltet wird nur, was an war; hattest du es aus, bleibt es aus.
+  - Ist NoClippy geladen und nicht übernommen – die Option aus, oder sein gespeicherter Wert fehlt oder ist unlesbar –, ruht RSRs
+    Verkürzung, solange NoClippys Ausgleich an ist oder sein Wert unbekannt; sonst kürzten beide, und die Sperre fiele
+    doppelt. Ist sein Ausgleich gespeichert aus, kürzt RSR: NoClippy kürzt dann nicht, und ohne RSR behielte jede
+    Sofortaktion die volle Sperre samt Laufzeit. Schaltet er NoClippys Ausgleich im Gebiet von Hand ein, fängt die
+    Paketprüfung unten die doppelte Kürzung beim ersten Paket, bis RSR ihn beim nächsten Gebietswechsel übernimmt.
   - RSR prüft bei jedem Gebietswechsel den tatsächlichen Zustand und schaltet erneut ab, was wieder an ist. Das betrifft
     etwa ein neu geladenes BossMod, das seinen gespeicherten Wert wieder trägt, oder ein von Hand wieder eingeschaltetes
     NoClippy. Den Wert, den es dem Spieler zurückgibt, merkt es sich beim ersten Abschalten. Das geschieht im nächsten
     Takt von Dalamuds `Framework.Update`, nicht im Hook des Spiels, in dem der Gebietswechsel bemerkt wird (Konzept 24,
-    „Fehlertoleranz“, A795).
+    „Fehlertoleranz: Code, den das Spiel aufruft“, A795).
   - XivAlexander lässt sich aus Dalamud nicht schalten. Läuft es, ruht RSRs Verkürzung, und die Webregel webt nach dem,
-    was XivAlexander übrig lässt.
-  - Ändert ein Plugin die Sperre zwischen Paket und Spiel, ruht die Verkürzung bis zum nächsten Gebiet. Die Einstellung
-    des Spielers bleibt dabei unberührt (bis A753 schaltete RSR sie dauerhaft ab).
+    was XivAlexander übrig lässt.  - Ändert ein Plugin die Sperre zwischen Paket und Spiel, oder liegt die Sperre im Paket nicht auf einem Vielfachen von
+    10 ms (dieselbe Prüfung wie in BossModReborn), ruht die Verkürzung bis zum nächsten Gebiet. Die Einstellung
+    des Spielers bleibt dabei unberührt; RSR schaltet sie nicht dauerhaft ab (A753).
 - *Messmittel* (`DefenseTrace.log`, eine Zeile je Kampf): Verzögerung bis zur Antwort (Mittel; im Gebiet kleinster Wert
   und Abweichung), Rest nach der Sperre, Zustand der Verkürzung, Schnitt und Zuschlag des Reglers, verkürzte Sperren,
   Webfenster und Frame-Zeit. Dazu kommen GCDs und Fähigkeiten je GCD, GCDs, die eine Sperre zurückhielt (Anzahl, Summe),
@@ -2506,24 +3430,17 @@ verlangen keinen Mindestabstand.
   500 ms schweigt.
 - *NoClippy* (3f4b377, 29.04.2026): Simuliert 40 ms Laufzeit und schlägt bei Schwankung über dem Mittel einen Anteil auf.
   Es merkt sich die Sperre je Aktion. Hält dreifaches Weben bei 2,5 s ohne Clipping für unmöglich.
-- *RSR vor A753:* Port von BossModReborns Verkürzung und Ausgleich der Bildrate, ab Werk aus, mit festem Rest 26 ms und
-  Obergrenze 100 ms.
-  - Der Prüfung fehlte die Bedingung „Spiel nach dem Paket gleich Paket“; eine zweite Verkürzung durch BossMod blieb so
-    unbemerkt.
-  - Der Tooltip versprach, sich bei XivAlexander oder NoClippy abzuschalten, und tat es nicht.
-  - Gemessen wurde nur bei eingeschalteter Verkürzung, und die Schätzung las niemand.
-  - Das Weben folgte festen Grenzen: 0,5 s und 25 % des GCD.
 
-**Gemessen an seinem Mitschnitt vom 11.11.2026** (ACT; 5629 eigene Aktionen als Weißmagier, Bestienbändiger und Druide):
+**Gemessen an seinem Mitschnitt vom 11.11.2026** (ACT; 5629 eigene Aktionen als Weißmagier, Beastmaster und Druide):
 - Die Ergebnisse eigener Aktionen kommen auf einem Raster von 44,5 ms an. Die mittlere Phasenabweichung ist 0,039 eines
   Ticks; zufällig wären es 0,25. Der Server löst also im Takt auf (Schluss aus dem Raster).
 - Zwischen zwei Sofortaktionen lagen mindestens 0,53 s (12 Ticks), im Median 0,625 s (14 Ticks). 12 Ticks sind kürzer
-  als die Sperre von 0,6 s. Der Server verarbeitete also zwei Aktionen schneller nacheinander, als die Sperre vorgibt. Er
-  lehnt eine frühe Anfrage demnach nicht ab (Schluss; offen bleibt, ob er sie zurückhält oder die Sperre ignoriert).
+  als die Sperre von 0,6 s; woher die 0,53 s kommen (Aktionen mit kürzerer Sperre, Zeitstempel von ACT), ist unerklärt.
+  Am 15.11.2026 lagen nie weniger als 620 ms dazwischen („Gemessen am 15.11.2026“).
 - Webte RSR mit weniger als etwa 0,7 s Rest, kam der nächste GCD später: bei rund 0,60 s Rest im Median 0,23 s, im
   oberen Zehntel 0,46 s; bei 0,65 s Rest im oberen Zehntel 0,45 s. Ab 0,70 s Rest gab es keinen Verzug. Drei Fähigkeiten
-  zwischen zwei GCDs (Bestienbändiger, 11-mal) verlängerten den GCD im Median um 0,45 s. Die feste Grenze erlaubte Weben
-  bis 0,61 s Rest (25 % von 2,44 s).
+  zwischen zwei GCDs (Beastmaster, 11-mal) verlängerten den GCD im Median um 0,45 s. Eine feste Grenze von 25 % des GCD
+  erlaubte Weben bis 0,61 s Rest (25 % von 2,44 s).
 
 **Modell** (`action_timing_model.py`, gezählt in der Zeit des Servers; Annahmen dort genannt): Es vergleicht das Spiel,
 den festen Rest von 20 ms, XivAlexander, NoClippy, die rein gemessene Hüllkurve und den Regler, jeweils mit fester und
@@ -2539,7 +3456,7 @@ bei zu früher Anfrage: zurückhalten, ablehnen, ignorieren.
 - Bilanz: Hält der Server zurück oder ignoriert er die Sperre, ist der Regler gleichauf mit dem festen Rest und vor
   XivAlexander und NoClippy. Lehnt er ab, liegt der Regler je nach Lage 0,04 bis 0,25 Fähigkeiten hinter dem besten
   anderen, das dort NoClippy oder XivAlexander ist; der feste Rest bricht dort am stärksten ein. Sein Mitschnitt spricht
-  gegen das Ablehnen (oben).
+  gegen das Ablehnen („Gemessen an seinem Mitschnitt vom 11.11.2026“).
 
 **Warum mit dreifachem Weben geworben wird, und was davon stimmt** (seine Frage, 13.11.2026):
 - Rechnerisch geht es: Bei 2,5 s GCD brauchen GCD und drei Fähigkeiten viermal Sperre plus Rest. Mit 0,6 s Sperre bleiben
@@ -2549,19 +3466,19 @@ bei zu früher Anfrage: zurückhalten, ablehnen, ignorieren.
   Sperre an. Dreifaches Weben ist nur dann echt, wenn der Server das hinnimmt. Hält er sie zurück, webt man dreifach am
   Bildschirm, beim Server kommen die Aktionen nacheinander, und der GCD kommt dort später: 10 ms je GCD im Burst bei
   0,1 s Laufzeit. Lehnt er sie ab, gehen Aktionen verloren.
-- Mein erstes Modell (vor A753 verworfen) zählte in der Zeit des Clients und rundete jede Aktion auf ganze Frames ohne
-  Ausgleich der Bildrate. Es fand deshalb kein dreifaches Weben; der Ausgleich war übersehen.
 
 **Optionen und Bilanz im Kampf:**
 - *Nullvariante* (fest, Verkürzung aus): In seinem Mitschnitt kam ein GCD nach spätem Weben bis 0,46 s später. Ein
   Heiler, der in der Not eine Fähigkeit einwebt, bekommt den nächsten Heil-GCD um diesen Betrag später.
-- *Fester Rest* (BossMod, RSR vor A753): am schnellsten, wenn der Server frühe Anfragen hinnimmt; am schlechtesten, wenn
+- *Fester Rest* (BossMod): am schnellsten, wenn der Server frühe Anfragen hinnimmt; am schlechtesten, wenn
   er sie ablehnt. Den Wert muss der Spieler kennen.
 - *XivAlexander-Prinzip:* RSR kommt aus Dalamud nicht an die Laufzeit des Sockets.
 - *Nur gemessene Hüllkurve:* nie zu früh, aber langsamer. Die kleinste Verzögerung liegt unter der Laufzeit der meisten
   Anfragen, also bleibt mehr Rest stehen (Burst, 2,0 s GCD, 0,1 s Laufzeit: 1,16 bis 1,34 statt 2,00 Fähigkeiten).
 - *Hüllkurve plus Regler (gewählt):* findet die Grenze des Servers an seiner Verbindung selbst. Ohne Wert zum Eintragen
-  ist er so schnell wie der feste Rest, wo der Server frühe Anfragen hinnimmt, und bricht nicht ein, wo er ablehnt.
+  ist er so schnell wie der feste Rest, wo der Server frühe Anfragen hinnimmt. Wo er ablehnt, bricht der Regler weniger
+  ein als der feste Rest (Modell: 1,30 gegen 1,16 im Mischfall, 2,16 gegen 1,99 im Burst), liegt dann aber 0,04 bis 0,25
+  Fähigkeiten je GCD hinter XivAlexander oder NoClippy.
   Zusammen mit der dynamischen Webregel kommt kein GCD später. In der Not passen eine Minderung und eine Heilfähigkeit
   zwischen zwei Heil-GCDs, ohne den nächsten Heil-GCD zu verschieben; das dient der Sicherheit der Gruppe.
 - *Verworfen, ein Regler mit fester Obergrenze nach der ersten Ablehnung:* Eine frühe Ablehnung legte ihn auf die
@@ -2576,20 +3493,23 @@ bei zu früher Anfrage: zurückhalten, ablehnen, ignorieren.
     Das sind 8 %, bei r um 2,5 %. Der Schnitt blieb bei 1 bis 34 ms, und der Rest nach der Sperre lag im Mittel bei rund
     100 ms. Im Kampf kostete das nichts Sichtbares: Eine Sperre hielt in 637 GCDs einen GCD zurück, 0,00 s. Im
     ACT-Mitschnitt kommt ein GCD nach ein oder zwei Fähigkeiten nicht später als ohne (90 % unter +0,1 s; am 11. und 12.11.
-    ebenso). Ein Heiler webt aber wenig (0,15 Fähigkeiten je GCD). Ob die 8 % Ablehnungen sind oder andere Gründe haben,
-    entscheidet, ob ein Job mit doppeltem Weben Schnitt verschenkt.
+    ebenso). Ein Heiler webt aber wenig (0,15 Fähigkeiten je GCD). Die Messung vom 15.11.2026 an 21 Jobs fand 0 Anfragen
+    ohne Antwort; der Server lehnt danach nicht ab. Die Ursache der 33 Anfragen ohne Antwort vom 13.11. ist unbelegt.
   - *Welche Jobs doppelt und dreifach weben* (seine Frage, 14.11.2026; gemessen an FFLogs, AAC Heavyweight M1, die
     besten ein bis zwei Pulls je Job, Fähigkeiten zwischen zwei GCDs, GCD nach Abklinggruppe 58; Community-Quelle, kein
     Spielblatt): Doppelt in 8 bis 20 % der GCD-Lücken bei Dragoon 20, Barde 19, Paladin 17, Revolverklinge 17, Viper 17,
     Dunkelritter 15, Maschinist 13, Tänzer 13, Rotmagier 12, Beschwörer 10, Astrologe 8, Schnitter 8 %; selten bei
     Mönch, Gelehrtem, Schwarzmagier und Ninja (3–4 %; beim Ninja zählen die Mudras als Fähigkeit), Weißmagier 1 %.
     Dreifach nur vereinzelt: Viper 3 %, Revolverklinge und Barde 1 %, sonst unter 1 %. Krieger, Weise, Samurai und
-    Piktomant lieferte die Abfrage nicht. Für die offene Frage reicht also ein Mitschnitt als Beschwörer oder Schnitter.
+    Piktomant lieferte die Abfrage nicht. Am meisten doppelt weben Dragoon und Barde; ein Mitschnitt mit ihnen zeigt am
+    ehesten, ob unter Last Anfragen ohne Antwort bleiben.
   - *Messmittel:* je Anfrage ohne Antwort im Kampf eine Zeile „request without an answer“. Sie nennt die Aktion, ob GCD
-    oder Fähigkeit, die Zeit von der vorigen Antwort bis zur Anfrage und die Sperre jener Antwort. Liegt die Zeit
-    meist knapp über der Sperre, lehnt der Server zu frühe Anfragen ab, und der kleine Schnitt ist richtig. Liegt sie
-    weit darüber oder nennt sie eine Aktion auf ein Ziel, das gerade fiel, hat die fehlende Antwort andere Gründe. Dann
-    ist der nächste Schritt, solche Fälle nicht mehr als Ablehnung zu zählen.
+    oder Fähigkeit, die Zeit von der vorigen Antwort bis zur Anfrage und die Sperre jener Antwort. Liegt die Zeit meist
+    knapp über der Sperre, lehnt der Server zu frühe Anfragen ab, und der kleine Schnitt ist richtig. Liegt sie weit
+    darüber oder nennt sie eine Aktion auf ein Ziel, das gerade fiel, hat die fehlende Antwort andere Gründe. Eine
+    Nummer, die nie als Anfrage lief, zählt schon nicht („Sperre verkürzen“, A800). Eine gesehene Anfrage auf ein gerade
+    gefallenes Ziel zählt als Ablehnung und senkt den Schnitt kurz, mit dem Preis eines verlorenen Pakets; nach den 0
+    Anfragen ohne Antwort am 15.11.2026 begründet das keinen Umbau.
 - *Ein fremdes Werkzeug kürzt weiter:* BossMod und NoClippy schaltet RSR ab; XivAlexander und jede Änderung zwischen Paket
   und Spiel lassen die Verkürzung ruhen, die Webregel misst weiter.
 - *Ausgeliefert, und nichts ändert sich:* wenn XivAlexander läuft. Dann misst RSR dessen Rest und webt danach.
@@ -2597,10 +3517,10 @@ bei zu früher Anfrage: zurückhalten, ablehnen, ignorieren.
   die Abweichung ab, solange es wenige Antworten gibt. Der Regler beginnt bei null.
 
 **Betroffene:** Alle Jobs und Rotationen, auch die fremden in den Jobordnern. Die öffentlichen Eigenschaften
-`EnoughWeaveTime` und `CanWeave` rechnen jetzt mit der gemessenen Grenze statt mit „Action ahead“. `DelayEstimate` und
+`EnoughWeaveTime` und `CanWeave` rechnen mit der gemessenen Grenze statt mit „Action ahead“. `DelayEstimate` und
 `DelayAverage` von `AnimationLockTweak` nennen den erwarteten Rest und die mittlere Verzögerung des Gebiets. Die
-Einstellungen „Max simulated animation lock delay“, „Delay smoothing factor“ und „Max cooldown adjustment“ entfallen;
-ein gespeicherter Wert wird nicht mehr gelesen. BossModReborn und NoClippy werden umgeschaltet, solange die Übernahme an
+Einstellungen „Max simulated animation lock delay“, „Delay smoothing factor“ und „Max cooldown adjustment“ gibt es nicht
+(A753); ein gespeicherter Wert wird nicht gelesen. BossModReborn und NoClippy werden umgeschaltet, solange die Übernahme an
 ist.
 
 **Ort und Kosten:** Gemessen wird in den vorhandenen Hooks (`ActionManagerEx`), einmal je Antwort. Dabei geht RSR einmal
@@ -2616,99 +3536,124 @@ Addition. Je Frame wird nichts angelegt.
   Der Server hält die Sperre also selbst ein. Eine Anfrage, die früher kommt, wartet bei ihm und wird nicht abgelehnt:
   0 Anfragen ohne Antwort.
 - *Doppel-Weave* kostet bei 2,1 bis 2,5 s GCD nichts (Median der Verzögerung des nächsten GCD 0 bis 41 ms).
-- *Dreifach-Weave* verschiebt den GCD um 40 bis 90 ms. Die Fälle: Dragoon mit True North als drittem Weave, Paladin und
+- *Dreifach-Weave* verschiebt den GCD um 40 bis 90 ms (A820); gegen den Grund-GCD von 2,45 bis 2,49 s gerechnet, bei
+  einem GCD-Abstand von 2,45 bis 2,55 s, um 0 bis 90 ms (A871, A873). Die Fälle: Dragoon mit True North als drittem Weave, Paladin und
   Dunkelritter mit Abwehr an der Puppe (A818).
 - *„GCD held back by a lock":* höchstens 0,05 s je Kampf, außer wo Abwehr an der Puppe den letzten Weave nahm. Das waren
   Samurai mit Tengentsu (0,78 s), Schwarzmagier mit Stumpfsinn (1,05 s), Revolverklinge (0,31 s) und Rotmagier
-  (0,37 s und 0,46 s). Seit A818 entfällt das.
+  (0,37 s und 0,46 s). An der Puppe setzt RSR keine Abwehr mehr ein (A818).
 - *Der Schnitt stieg von 62 auf 500 ms.* Ohne Ablehnung wächst der Regler bis zur längsten Verzögerung des Gebiets; so
   ist er gebaut. Abgezogen wird je Aktion aber höchstens ihre eigene Verzögerung (`Math.Min(cut, delay)`), im Mittel 26
   bis 58 ms. Die angezeigte Zahl ist eine Obergrenze, kein Abzug.
 - *„zone: least 0":* Eine Antwort im selben Frame wie die Anfrage zählt mit 0 ms. Weil der Abzug je Aktion an der
-  eigenen Verzögerung endet, ändert das nichts.
+  eigenen Verzögerung endet, ändert das nichts, sobald der Zuschlag des Reglers die Verzögerung erreicht hat (wie am
+  15.11. mit 62 bis 500 ms). Davor ist die untere Hüllkurve des Gebiets null; in einem neuen Gebiet beginnt der Regler bei
+  null, und bis er die Verzögerung erreicht, bleibt je Aktion mehr Rest. Eine Antwort im Frame der Anfrage ist keine
+  Netzlaufzeit von 0 ms [Schätzung: ein Messartefakt eines langen Frames].
 
 ### Die eigene Geschwindigkeit: Ausrüstung, Materia, Essen
 
-Geltender Stand (A865): RSR rechnet GCD-Länge, Wirkzeit und Abklingzeit nicht selbst aus Werten, sondern liest sie aus dem
-Spiel – die laufende GCD-Länge aus der Abklinggruppe 58, die Wirkzeit aus `GetAdjustedCastTime`, die Abklingzeit einer
-Aktion aus `GetAdjustedRecastTime`. Darin stecken Schnelligkeit und Zaubertempo aus Ausrüstung und Materia, Essen, solange
-sein Status wirkt, und jeder Tempo-Buff (Ley Lines, Shifu, Paeon); läuft das Essen ab, ändert das Spiel den Wert im selben
-Augenblick. Eine eigene Prüfung der Ausrüstung je Frame gibt es deshalb nicht und braucht es nicht.
 - *Sein Hinweis (17.11.2026):* „die geschwindigkeit von aktionen wird auch durch das Equipment und das melding beeinflusst“;
   Ausrüstung ändert sich im Kampf nicht („nur zu beginn des kampfes“); Essen wirkt je nach Gericht auf Schnelligkeit,
   Zaubertempo, Konstitution oder kritische Treffer und ist ein Status mit Ablaufzeit („wie lange und ob die statuseffekte
   aktiv sind“).
-- *Befund am Code:* Läuft kein GCD – zwischen zwei Pulls, außer Reichweite, vor dem ersten GCD –, stand für die Länge der
-  zuletzt gelaufene GCD, sonst die Länge einer Waffenfertigkeit. Beides ist falsch: Der letzte GCD kann ein verkürzter sein
-  (Tanzschritt 1,0 s, Enshroud und Brandschuss 1,5 s), und eine Waffenfertigkeit trägt für Zauberer und Heiler ihr
-  Zaubertempo nicht. Im Kampf: Vorläufe und Fenster, die in GCDs rechnen (zwei GCDs vor Living Dead, „in einem GCD“), fielen
-  dann zu kurz oder für Zauberer um ihren Tempoanteil zu lang aus.
+- *Seine Vorgaben (17.11.2026):* Essen ist ein Buff und wird „auf bestand, effekt und dauer“ geprüft; die Ausrüstung nur
+  „zu beginn des kampfes“, nicht je Bild; dazu,
+  „inwieweit diese punkte das weaving verbessern könnten und ggfls. auch rotationen optimieren könnten“. Nicht Teil des
+  Auftrags: das Essen zu erneuern (seine Präzisierung, 17.11.2026:
+  „rsr braucht essen nicht zu erneuern, das war kein teil der anfrage“; sein Grund: RSR müsste das richtige Essen wählen
+  und überschriebe beim Jobwechsel das Essen des einen Jobs durch das eines anderen –
+  „zu komplex und daher erst einmal kein teil deines auftrages“). Sein Hinweis: Essen geht auch im Kampf, seit 1.0.
+
+Geltender Stand (A865, A872): Zu Beginn jedes Kampfs stellt RSR Schnelligkeit, Zaubertempo, Hast, das Essen und die
+Zeiten seiner GCDs fest und schreibt sie in die Spur („Feststellen statt annehmen“). RSR rechnet GCD-Länge, Wirkzeit und
+Abklingzeit nicht selbst aus Werten, sondern liest sie aus dem Spiel – die laufende GCD-Länge aus der Abklinggruppe 58,
+die Wirkzeit aus `GetAdjustedCastTime`, die Abklingzeit einer Aktion aus `GetAdjustedRecastTime`. Darin stecken
+Schnelligkeit und Zaubertempo aus Ausrüstung und Materia, Essen, solange sein Status wirkt, und jeder Tempo-Buff (Ley
+Lines, Fuka des Samurai, Army's Paeon); läuft das Essen ab, ändert das Spiel den Wert im selben Augenblick. Eine eigene
+Prüfung der Ausrüstung je Frame gibt es deshalb nicht und braucht es nicht.
+- *Befund am Code:* Läuft kein GCD – zwischen zwei Pulls, außer Reichweite, vor dem ersten GCD –, stand für die Länge
+  der zuletzt gelaufene GCD, sonst die Länge einer Waffenfertigkeit. Beides ist falsch: Der letzte GCD kann ein
+  verkürzter sein (Tanzschritt 1,0 s, Enshroud und Brandschuss (Blazing Shot) 1,5 s), und eine Waffenfertigkeit trägt
+  für Zauberer und Heiler ihr Zaubertempo nicht. Im Kampf: Vorläufe und Fenster, die in GCDs rechnen (zwei GCDs vor
+  Living Dead, „in einem GCD“), fielen dann zu kurz oder für Zauberer um ihren Tempoanteil zu lang aus.
 - *Gewählt:* Läuft kein GCD, gilt die Länge, die das Spiel jetzt für einen gewöhnlichen GCD der eigenen Art rechnet – für
   Heiler und Magier einen Zauber (Cure, Zeile 120, Recast 2,5 s), sonst eine Waffenfertigkeit (Heated Split Shot); also mit
-  Ausrüstung, Materia, Essen und Buffs dieses Augenblicks. Läuft ein GCD, bleibt seine Länge maßgeblich.
-- *Antithese, geprüft:* Die Vorausschau „in n GCDs“ ganz auf die gewöhnliche Länge umzustellen, wäre falsch: Innerhalb einer
+  Ausrüstung, Materia, Essen und Buffs dieses Augenblicks. Läuft ein GCD, bleibt seine Länge maßgeblich. Dieselbe Länge
+  trägt die Vorausschau über n GCDs (`DataCenter.GCDTime`), die nach Statusenden, Ladungen und Abklingzeiten einige GCDs voraus fragen.
+- *Upstreams Fassung der Vorausschau* (c79f584a5, 26.11.2026): `GCDTime` nahm eine Länge ab 1,8 s, darunter die letzte
+  solche des Jobs, nach einem Jobwechsel 2,5 s. Bei Upstream ist die Länge ohne laufenden GCD 0, und die Vorausschau
+  fiele dort auf 0 [Schätzung: der Anlass]; das deckt hier schon die gewöhnliche Länge. Was sie darüber hinaus änderte,
+  ist die erste Antithese unten, die hält: In Überhitzung (Brandschuss zu 1,5 s), unter Enshroud (Reapings zu 1,5 s) und
+  zwischen Tanzschritten (1,0 s) liegen alle Übergänge bis auf den letzten innerhalb der Phase. Mit Upstreams Fassung irrt die
+  Vorausschau dort bei jedem dieser Übergänge um 1 bis 1,5 s je GCD zu lang, mit der laufenden Länge nur am letzten um
+  dasselbe zu kurz; die feste Länge nach dem Jobwechsel kommt dazu. Zurückgesetzt auf die laufende, sonst die
+  gewöhnliche Länge. Preis: Am Ende einer solchen Phase nennt „in einem GCD“ bis zu 1,5 s zu wenig – ein oGCD, dessen
+  Abklingzeit in den nächsten, gewöhnlichen GCD fällt, gilt als später bereit, als er ist.
+- *Antithese, geprüft:* Die Vorausschau über mehrere GCDs ganz auf die gewöhnliche Länge umzustellen, wäre falsch: Innerhalb einer
   Phase verkürzter GCDs sind auch die nächsten verkürzt (Tanzschritte bis zum Finale, Enshroud bis Communio); dort ist die
   laufende Länge die richtige. Zweite Antithese: Der gemerkte letzte GCD trug Tempo-Buffs, die gerade wirkten – die Länge
   des Spiels trägt sie ebenso, sie rechnet mit dem Zustand dieses Augenblicks. Dritte: Im Ruhezustand mitten in einer Phase
   verkürzter GCDs (Tänzer wartet zwischen zwei Schritten) wäre die gewöhnliche Länge zu lang; die Lücke ist ohne GCD, die
   Rechnung greift erst wieder mit dem nächsten Schritt, der den Wert des Spiels liefert.
 - *Tragende Annahme und Messweg:* Das Spiel rechnet die angepasste Abklingzeit eines Zaubers auch für einen Job, der ihn
-  nicht hat – für die Waffenfertigkeit gilt das seit A240 bei jedem Job, für den Zauber ist es nicht gemessen. Die Zeile
-  „combat started“ nennt deshalb die gewöhnliche Länge und ihre Art samt der Länge einer Waffenfertigkeit; bei einem
-  Zauberer mit Zaubertempo müssen beide verschieden sein (Vorhersage A865).
-- *Seine Vorgaben (17.11.2026):* Essen ist ein Buff und wird „auf bestand, effekt und dauer“ geprüft; die Ausrüstung nur
-  „zu beginn des kampfes“, nicht je Bild; dazu, „inwieweit diese punkte das weaving verbessern könnten und ggfls. auch
-  rotationen optimieren könnten“. Nicht Teil des Auftrags: das Essen zu erneuern (seine Präzisierung, 17.11.2026: „rsr
-  braucht essen nicht zu erneuern, das war kein teil der anfrage“; sein Grund: RSR müsste das richtige Essen wählen und
-  überschriebe beim Jobwechsel das Essen des einen Jobs durch das eines anderen – „zu komplex und daher erst einmal kein
-  teil deines auftrages“). Sein Hinweis: Essen geht auch im Kampf, seit 1.0.
-
-**Grundlagen** (Quellen je Punkt):
+  nicht hat – für die Waffenfertigkeit gilt das bei jedem Job (A240), für den Zauber beobachtet beim Beschwörer, der
+  Cure nicht hat (Upload vom 17.11.2026: „ordinary GCD 2,35 s (spell), weaponskill 2,50 s“, A877). Die Zeile
+  „combat started“ nennt die gewöhnliche Länge, ihre Art und die Länge einer Waffenfertigkeit. **Grundlagen** (Quellen
+  je Punkt):
 - *Essen* (Spielblätter, xivapi v2, 17.11.2026): Status „Gut gesättigt“ (48). Sein Parameter ist die Zeile in `ItemFood`,
   plus 10000 bei hoher Qualität – in seinen Mitschnitten `0x2966` = 10598, Zeile 598, der Tandoori-Raptor (Zaubertempo,
   Konstitution, Frömmigkeit je +10 %, höchstens 103, 143, 62 bei HQ). `ItemFood` führt je Gericht drei Werte mit Anteil
   und Obergrenze, getrennt für NQ und HQ; die Dauer einer Mahlzeit steht in `ItemAction` (Daten 48, Zeile, 1800 s). Zwei
   Mahlzeiten stapeln bis 60 Minuten (consolegameswiki, „Food“; seine Mitschnitte: 2531 s und 3528 s nach erneutem Essen).
-- *Tempo* (akhmorning, „Speed“, Stand 7.0): GCD = ⌊GCD₀ · (1000 + ⌈130 · (420 − Tempo) / 2780⌉) / 10000⌋ / 100 auf
-  Stufe 100, eine Stufe alle 21,38 Punkte; außer Essen hebt kein Buff Schnelligkeit oder Zaubertempo, Tempo-Buffs wirken
-  über einen eigenen Hast-Wert. Der Tandoori-Raptor verkürzt so einen 2,5-s-GCD um 0,02 s (2,49 auf 2,47 s bei 520 und
-  623 Zaubertempo).
+- *Tempo:* Formel und Stufen stehen in Konzept 26, „Die Werte und ihre Formeln“. Für das Essen folgt daraus: Der
+  Tandoori-Raptor gibt +10 %, bei HQ höchstens 103 (`ItemFood` 598); bei 520 Zaubertempo sind das +52, der GCD geht von
+  2,49 auf 2,48 s; den vollen Zuschlag gibt es erst ab 1030. Gemessen: 1501 → 1604 Zaubertempo (+103), die Formel gibt
+  2,37 → 2,36 s.
 - *Ausrüstung:* Die Werte des Spielers stehen in `PlayerState.Attributes` je BaseParam (45 Schnelligkeit, 46 Zaubertempo;
   FFXIVClientStructs 80cb4a7, Werkzeugquelle). Im Kampf ändern sie sich nur durch Essen (sein Hinweis).
 - *In seinen Mitschnitten* (11. bis 16.11.2026): Das Essen lief neunmal ab, dreimal im Kampf (Alexandria, Leuchtturm von
   Ridorana, die Puppe in Mist), einmal in Pilgers Pfad mit zehn Minuten ohne Essen danach.
 
-**Feststellen statt annehmen** (sein Auftrag, 17.11.2026: „da du immer igendwelche sekundenwerte für GCDs ANNIMMST. Also ist
-das eine methode zur FESTSTELLUNG“; Ziel: Schnelligkeit und Zaubertempo für das Weben, nicht Schaden): Zu Beginn jedes
-Kampfs schreibt RSR (`OwnSpeed`) in die Zeile „combat started“ Schnelligkeit, Zaubertempo und Hast (BaseParam 47: 100 ohne
-Hast, 80 unter Geistesgegenwart mit ihren 20 % – im Upload vom 17.11.2026 um 19:55:18 mit GCD 1,90 statt 2,38 s, A877) aus Ausrüstung, Materia und Essen, das Essen nach Bestand, Effekt und Dauer (Gericht, Qualität, Restzeit, jeder Wert mit Anteil und Obergrenze) oder
-„no food“, und je GCD der Rotation (Stufe erreicht, eingeschaltet, laufender Modus, jede Aktion, zu der das Spiel auflöst,
-einmal) Abklingzeit und Wirkzeit, wie das Spiel sie bei diesem Tempo gibt, zusammengefasst je Paar. Endet das Essen im
-Kampf, liest RSR den Status zum gemerkten Ende erneut: Isst er nach, gilt das neue Ende; sonst folgt eine Zeile „food ended
-in combat“ mit den Werten davor und danach und der GCD-Länge danach. Ohne Essen liest RSR im Kampf je Frame die Status des
-Spielers; isst er, folgt „food eaten in combat“ mit Gericht, Effekt und Dauer. Hast steht in der Zeile, löst aber keine
-aus: Ein Tempo-Buff bewegt sie (Geistesgegenwart, oben), auch während das Essen endet. Damit werte ich seine Mitschnitte mit festgestellten statt angesetzten Zeiten aus (A857 rechnete mit 2,5 s für GCDs
-mit eigener Abklinggruppe und mit einem Tempofaktor aus dem Median, C223).
-Im Spiel beobachtet (Upload vom 17.11.2026, Build 6a4af80c4, 41 Kampfbeginne, A877): jede Zeile mit Werten, Essen und
-Tabelle; „food eaten in combat“ 0 s nach dem Kampfbeginn, im ACT-Mitschnitt 0,4 s später; zweimal „food ended in
-combat“ zur selben Zeit wie das Statusende im Mitschnitt, mit Zaubertempo 1604 → 1501 und GCD 2,36 → 2,38 s, unter
-Stufensynchronisation 545 → 496 und 2,40 → 2,42 s; zweimal endete das Essen außerhalb des Kampfes, ohne Zeile.
+**Feststellen statt annehmen** (sein Auftrag, 17.11.2026:
+„da du immer igendwelche sekundenwerte für GCDs ANNIMMST. Also ist das eine methode zur FESTSTELLUNG“; Ziel:
+Schnelligkeit und Zaubertempo für das Weben, nicht Schaden): Zu Beginn jedes Kampfs schreibt RSR (`OwnSpeed`) in die
+Zeile „combat started“ Schnelligkeit, Zaubertempo und Hast (BaseParam 47: 100 ohne Hast, 80 unter Geistesgegenwart
+(Presence of Mind) mit ihren 20 % – im Upload vom 17.11.2026 um 19:55:18 mit GCD 1,90 statt 2,38 s, A877) aus
+Ausrüstung, Materia und Essen, das Essen nach Bestand, Effekt und Dauer (Gericht, Qualität, Restzeit, jeder Wert mit
+Anteil und Obergrenze) oder „no food“, und je GCD der Rotation (Stufe erreicht, eingeschaltet, laufender Modus, jede
+Aktion, zu der das Spiel auflöst, einmal) Abklingzeit und Wirkzeit, wie das Spiel sie bei diesem Tempo gibt,
+zusammengefasst je Paar. Endet das Essen im Kampf, liest RSR den Status zum gemerkten Ende erneut: Isst er nach, gilt
+das neue Ende; sonst folgt eine Zeile „food ended in combat“ mit den Werten davor und danach und der GCD-Länge danach.
+Ohne Essen liest RSR im Kampf je Frame die Status des Spielers; isst er, folgt „food eaten in combat“ mit Gericht,
+Effekt und Dauer. Hast steht in der Zeile, löst aber keine aus: Ein Tempo-Buff bewegt sie (Geistesgegenwart), auch
+während das Essen endet. Damit stehen Auswertungen seiner Mitschnitte auf festgestellten statt angesetzten Zeiten
+(C223). Im Spiel beobachtet (Upload vom 17.11.2026, Build 6a4af80c4, 41 Kampfbeginne, A877): jede Zeile mit Werten,
+Essen und Tabelle; „food eaten in combat“ 0 s nach dem Kampfbeginn, im ACT-Mitschnitt 0,4 s später; zweimal
+„food ended in combat“ zur selben Zeit wie das Statusende im Mitschnitt, mit Zaubertempo 1604 → 1501 und GCD
+2,36 → 2,38 s (die Formel gibt für 1501 2,375 s, abgeschnitten 2,37 s; [Schätzung: die Spur rundet, die Formel schneidet
+ab]), unter Stufensynchronisation 545 → 496 und 2,40 → 2,42 s; zweimal endete das Essen außerhalb des Kampfes, ohne
+Zeile.
 
-**Weben:** Die Webregel nimmt keine Sekunde an. Ihre Größen sind der Rest des laufenden GCD (Abklinggruppe 58 des Spiels),
-die Wirkzeit (`GetAdjustedCastTime`), die Sperre, die der Server gab, der gemessene Rest danach, und „Action ahead“ als
-Anteil der GCD-Länge des Spiels (`DataCenter.CalculatedActionAhead`). Schnelligkeit und Zaubertempo stecken in den ersten
-beiden schon; ein eigener Leser der Werte änderte keine Entscheidung. Was Tempo am Weben ändert: Ein schnellerer GCD lässt
-weniger Platz, ein langsamerer mehr Platz und weniger GCDs; die 0,02 s des Essens verschieben die Zahl der Weaves nur, wo ein
-Fenster auf 0,02 s genau passt (an der Puppe hielten drei Weaves bei 2,45 s ohne messbaren Verzug, A871). Fest bleibt nur
-das Fenster vor der ersten Messung einer Sperre (0,5 s, Upstream, A753).
+**Weben:** Die Webregel nimmt keine Sekunde an. Ihre Größen sind der Rest des laufenden GCD (Abklinggruppe 58 des
+Spiels), die Wirkzeit (`GetAdjustedCastTime`), die Sperre, die der Server gab, der gemessene Rest danach, und
+„Action ahead“ als Anteil der GCD-Länge des Spiels (`DataCenter.CalculatedActionAhead`). Schnelligkeit und Zaubertempo
+stecken in den ersten beiden schon; ein eigener Leser der Werte änderte keine Entscheidung. Was Tempo am Weben ändert:
+Ein schnellerer GCD lässt weniger Platz, ein langsamerer mehr Platz und weniger GCDs; die 0,02 s des Essens verschieben
+die Zahl der Weaves nur, wo ein Fenster auf 0,02 s genau passt (Dreifach-Weaves an der Puppe: „Gemessen am 15.11.2026“).
+Fest bleibt nur das Fenster vor der ersten Messung einer Sperre (*Webregel* unter „Geltender Stand (A753)“; offen im
+TODO, „Webregel: festes Fenster von 0,5 s vor der ersten Messung“).
 
 **Wie stark das Tempo sich ändern müsste** (seine Frage, 17.11.2026; A873): Ein GCD ohne Wirkzeit trägt n Weaves, solange
 (n + 1) Webfenster in ihn passen – die Sperre des GCD selbst und je Weave eine. Das Webfenster ist die Sperre des Servers
 (meist 0,6 s, sie bleibt) plus der Rest nach der Verkürzung; gemessen in seinen 403 Kämpfen vom 15. und 16.11.2026 im Median
-0,635 s (Rest im Mittel 11 bis 12 ms). Daraus:
+0,635 s (Rest im Mittel 11 bis 12 ms). Sperre und mittlerer Rest ergeben 0,611 bis 0,612 s; woher die übrigen rund 23 ms
+des Medians kommen (Sperren über 0,6 s, die mittlere Abweichung, mit der die Webregel rechnet), ist unbelegt. Daraus:
 - *Ein dritter Weave* braucht einen GCD ab 4 · 0,635 = 2,54 s. Das langsamste Tempo der Ausrüstung (Grundwert 420) gibt
-  2,50 s; mehr Tempo verkürzt nur. Über das Tempo ist ein dritter Weave also nie zu gewinnen, nur über ein kürzeres
-  Webfenster: bei 2,50 s höchstens 0,625 s, bei seinen gemessenen 2,44 bis 2,49 s höchstens 0,61 bis 0,62 s.
+  2,50 s; mehr Tempo verkürzt nur. Mit dem Median ist ein dritter Weave über das Tempo also nie zu gewinnen; mit Sperre
+  und mittlerem Rest (0,612 s) passen vier Fenster ab 2,45 s (an der Puppe beobachtet, „Gemessen am 15.11.2026“). Zu
+  gewinnen ist er über ein kürzeres Webfenster: bei 2,50 s höchstens 0,625 s, bei seinen gemessenen 2,44 bis 2,49 s
+  höchstens 0,61 bis 0,62 s.
 - *Der zweite Weave* geht verloren unter 3 · 0,635 = 1,91 s. Gemessen an der Puppe (15.11.2026, Median der Abstände
   zwischen zwei Sofort-GCDs ohne Weave): Mönch 1,96 s (0,06 s Abstand), Ninja 2,10, Viper 2,13, Samurai 2,14, alle übrigen
   2,36 bis 2,49 s. Beim Mönch reicht ein Webfenster ab 0,66 s – im Bereich seiner Kämpfe (0,60 bis 0,70 s) –, und der zweite
@@ -2717,15 +3662,15 @@ das Fenster vor der ersten Messung einer Sperre (0,5 s, Upstream, A753).
 - *Folge:* Für das Weben zählt das Webfenster, nicht das Tempo. Die Webregel rechnet mit dem gemessenen Fenster und dem
   echten GCD-Rest und lässt einen Weave aus, der nicht passt.
 
-**Angenommene Sekunden im Code** (Durchsicht 17.11.2026): `DotPlanner` nimmt 2,5 s nur, wenn das Spiel keine GCD-Länge
-liefert; `RPR_Reborn` hält Sacrificium, solange Arkaner Kreis binnen 2,5 s bereit wird – ein Zeitfenster bis zum Buff, kein
-GCD (unter Enshroud läuft der GCD mit 1,5 s; A865 nannte den Unterschied fälschlich „unter 0,1 s“, C227); die Raise-Regel
-mit Swiftcast lässt 0,5 s Rest zu (Upstream); `DPSTaken` polstert die Zeitspanne um 2,5 s (Upstream, kein GCD).
+**Angenommene Sekunden im Code** (Durchsicht 17.11.2026): `RPR_Reborn` hält Sacrificium, solange Arkaner Kreis (Arcane Circle) binnen 2,5 s bereit wird – ein Zeitfenster
+bis zum Buff, kein GCD (unter Enshroud läuft der GCD mit 1,5 s; C227); die Raise-Regel mit Swiftcast lässt 0,5 s Rest zu
+(Upstream); `DPSTaken` polstert die Zeitspanne um 2,5 s (Upstream, kein GCD).
 
-**Rotationen:** 82 feste Sekundenschwellen in den Reborn-Rotationen (Abklingzeit und Statusdauer, 17.11.2026); 48 von 9 s
-an richten Fähigkeiten an Buff-Fenstern von 60 oder 120 s aus und hängen am Tempo nicht. Die 34 von 1 bis 6 s (etwa „wird
-in 3 s bereit“) meinen einen oder zwei GCDs: Ausrüstungsstufen verschieben sie um Hundertstel, eine dauernde Hast (Viper,
-Ninja, Samurai, Mönch) um bis zu 15 % – mit der die Autoren sie gespielt haben. Ein Befund im Kampf liegt nicht vor; die
+**Rotationen:** Feste Sekundenschwellen in den Reborn-Rotationen (Abklingzeit und Statusdauer): Die von 9 s an richten
+Fähigkeiten an Buff-Fenstern von 60 oder 120 s aus und hängen am Tempo nicht. Die von 1 bis 6 s (etwa „wird
+in 3 s bereit“) meinen einen oder zwei GCDs: Ausrüstungsstufen verschieben sie um Hundertstel, eine dauernde Hast um bis zu 20 % (Mönch 20 %,
+Trait 367; Ninja 15 %, Trait 584; Viper 15 %, Swiftscaled; Samurai 13 %, Fuka mit Trait 278; xivapi v2, 17.12.2026) – mit
+der die Autoren sie gespielt haben. Ein Befund im Kampf liegt nicht vor; die
 GCD-Tabelle der Spur macht ihn messbar.
 
 - *Optionen:* 0 nur die Zeiten des Spiels (Stand A865); 1 dazu die Feststellung in der Spur (gewählt); 2 zusätzlich
@@ -2736,55 +3681,112 @@ GCD-Tabelle der Spur macht ihn messbar.
     Spanne des Spiels, nichts angelegt).
   - *2, Antithese gegen 1, verworfen:* korrigierte unter 0,1 s einmal je Mahlzeit und bräuchte an jeder Vorlaufstelle eine
     zweite GCD-Rechnung.
-  - *3, Antithese gegen 1, verworfen:* Die Formel (Stufenwerte aus `ParamGrow`: 420 und 2780 auf Stufe 100) gibt nur den
+  - *3, Antithese gegen 1, verworfen:* Die Formel (Konzept 26, „Die Werte und ihre Formeln“) gibt nur den
     GCD ohne Hast; die Zeiten des Spiels tragen Hast, Merkmale und Buffs dazu. Die Formel bleibt Gegenprobe der Spur.
   - *Antithese gegen „ohne Prüfung je Bild“:* Isst er im Kampf, ändert sich der Bestand ohne Zutun von RSR. Abgefangen
     über das erneute Lesen zum gemerkten Ende.
-- *Falsifikation:* „kein Defekt“ – richtig für die Zeiten, falsch für seine Vorgabe (A865 prüfte das Essen nicht, meine
-  Auswertungen setzten Sekunden an); „Option falsch“ – hielte, wenn RSR eine Zeit selbst rechnete; es liest sie fertig;
+- *Falsifikation:* „kein Defekt“ – richtig für die Zeiten, falsch für seine Vorgabe (ohne Feststellung prüfte niemand
+  das Essen, und Auswertungen setzten Sekunden an, C223); „Option falsch“ – hielte, wenn RSR eine Zeit selbst rechnete; es liest sie fertig;
   „ausgeliefert, und nichts ändert sich“ – im Kampf ja, gewollt: Die Feststellung dient der Auswertung.
 - *Messweg:* Zeile „combat started“ mit „skill speed …, spell speed …, haste …“, dem Essen oder „no food“ und „GCDs
-  recast/cast“; Zeilen „food ended in combat“ und „food eaten in combat“. Vorhersagen in A872.
+  recast/cast“; Zeilen „food ended in combat“ und „food eaten in combat“. *Vorhersagen* (A872): Jede Zeile „combat
+  started“ trägt „skill speed“, „spell speed“ und „GCDs recast/cast“; läuft das Essen im Kampf ab, folgt „food ended in
+  combat“ mit der GCD-Länge davor und danach; beim Tandoori-Raptor ist das Zaubertempo danach kleiner und der GCD eines
+  Zauberers um ein bis zwei Hundertstel länger.
 - *Abgrenzung:* Gegnerische Wirkzeiten kommen aus dem Blatt oder der Wirkleiste des Gegners und hängen nicht an der eigenen
-  Geschwindigkeit. Upstreams `RPR_Reborn` rechnet für Sacrificium einen GCD als 2,5 s; bei der Schnelligkeit des Schnitters
-  ist der Unterschied unter 0,1 s, ohne Wirkung im Kampf.
+  Geschwindigkeit.
 
 ## Ein Kampf, der vor dem Laden begann
 
-- *Befund:* RSR setzt den Kampfbeginn beim ersten Bild mit Kampfstatus (`ActionUpdater.UpdateCombatTime`). Lädt das
-  Plugin mitten in einem Kampf – ein Update, ein Neuladen –, ist das der Moment des Ladens. Jede Regel, die nach der
-  Kampfzeit fragt, hält ihn dann für den Zug. Am 06.12.2026 um 16:03:58 schrieb RSR „combat started“ beim Laden in
-  Vanaspati, für einen Kampfstatus von 3 s beim Betreten. Den laufenden Bosskampf zeigt sein Upload nicht; die Gefahr
+- *Befund (A1033):* RSR setzte den Kampfbeginn beim ersten Bild mit Kampfstatus (`ActionUpdater.UpdateCombatTime`). Lud
+  das Plugin mitten in einem Kampf – ein Update, ein Neuladen –, galt der Moment des Ladens als Beginn, und jede Regel,
+  die nach der Kampfzeit fragt, hielt ihn für den Zug. Am 06.12.2026 um 16:03:58 schrieb RSR „combat started“ beim Laden
+  in Vanaspati, für einen Kampfstatus von 3 s beim Betreten. Den laufenden Bosskampf zeigt sein Upload nicht; die Gefahr
   besteht trotzdem, weil die Regeln es nicht unterscheiden.
 - *Wer davon liest:* `CombatElapsedLess` und `CombatElapsedLessGCD` in den Rotationen (Opener: Perfect Balance unter 3 s
   beim Monk, Bunshin ab 5 s beim Ninja, Arcane Circle beim Schnitter, die ersten GCDs bei Krieger, Dunkelritter,
-  Weißmagier, Samurai); direkte Vergleiche mit `CombatTime` bei Piktomant, Schwarzmagier (auch der Trank in den ersten
-  Sekunden) und Maschinist; die Minutenlogik (`IsEvenMinute`, nur eine fremde Rotation).
+  Weißmagier, Samurai); Vergleiche der Kampfzeit bei Piktomant, Schwarzmagier (auch der Trank in den ersten Sekunden)
+  und Maschinist, die `CombatElapsedLess` fragen („Umsetzung“); die Trankregel der Lernphase
+  („Arzneien: Tinktur, Heiltrank, Äther“, *In der Lernphase*: Die Tinktur wartet im ersten Burst des Zugs, im Countdown
+  und solange ein Opener-Trank noch wirken würde); die Minutenlogik (`IsEvenMinute`; gelesen nur von fremden Rotationen,
+  Stand 09.12.2026, A1033).
 - *Optionen:* (0) belassen. (A) Ein Kampf, der beim Laden schon lief, hat einen unbekannten Beginn: Keine Frage nach
   „früh im Kampf“ ist dann wahr, die Kampfzeit zählt ab dem Laden. (B) Den Beginn schätzen, etwa aus der Zeit der Instanz
   – nur in Instanzen, und dort liegt der Zug nicht am Beginn der Instanz. (C) Die Kampfzeit auf einen festen großen Wert
   setzen – ein Wert ohne Herleitung.
 - *Wahl:* A. Kein Opener in einem Kampf, dessen Zug RSR nicht sah; alles, was erst nach dem Opener gilt, gilt sofort.
   *SWOT:* Stärke: kein Opener mitten im Kampf, kein Trank „zum Zug“. Schwäche: Ein Burst, den eine Rotation nach der
-  Kampfzeit taktet, liegt in diesem einen Kampf nicht am Zug ausgerichtet; das tat er beim Laden auch vorher nicht.
-  Bedrohung: Fällt der Kampfstatus beim Laden nur kurz an (Vanaspati), endet der Kampf nach 3 s, und der nächste Zug
-  ist wieder ein bekannter.
-- *Umsetzung:* `DataCenter.CombatStartUnknown` wird beim ersten Bild nach dem Laden gesetzt, wenn schon Kampf herrscht, und
-  endet mit dem Kampf. `CombatElapsedLess` antwortet dann „nein“; die direkten Vergleiche in `PCT_Reborn`, `BLM_Reborn`
-  und `MCH_Reborn` fragen `CombatElapsedLess`. Drei Leser rechnen mit dem Abstand zum Beginn und lassen ihn in diesem
-  Kampf aus: Die Länge des Kampfs gilt dem nächsten Zug im Gebiet nicht als „letzter Zug“ (`LastPullTime` 0, wie ohne
-  Zug), der zweite Burst dieses Kampfs prägt nicht die Trankplanung des Gebiets, und die Tankbuster-Abstände zählen den
-  Abstand vom Beginn zum ersten Treffer nicht mit (ein einzelner Treffer sagt dann keinen nächsten vorher, wie ohne
-  Treffer). Die Spur schreibt „combat joined at plugin load - its start is not known, …“ und am Ende „combat ended after
-  at least … s“. `IsEvenMinute` und die Minutenzählung bleiben ab dem Laden; ihr einziger Leser ist eine fremde
-  Rotation.
+  Kampfzeit taktet, liegt in diesem einen Kampf nicht am Zug ausgerichtet; ohne die Regel wäre er das beim Laden ebenso
+  wenig. Chance: Die Spurzeile „combat joined at plugin load“ zeigt jeden solchen Kampf. Bedrohung: Fiele der
+  Kampfstatus beim Laden nur kurz an und gälte ein echter Zug danach noch als unbekannt, fehlte dort der Opener; der
+  Status endet aber mit dem Kampf (Vanaspati: nach 3 s), und der nächste Zug ist wieder ein bekannter.
+- *Umsetzung:* `DataCenter.CombatStartUnknown` wird beim ersten Bild nach dem Laden gesetzt, wenn schon Kampf herrscht,
+  und endet mit dem Kampf. `CombatElapsedLess` antwortet dann „nein“; die direkten Vergleiche in `PCT_Reborn`,
+  `BLM_Reborn` und `MCH_Reborn` fragen `CombatElapsedLess`. `CombatElapsedLessGCD` fragt `CombatElapsedLess` und antwortet ebenso. Nach Wahl A muss auch die Trankregel der Lernphase so antworten; offen (*Falsifikation*): Sie zählt die Bursts ab dem Laden, hält die Tinktur im ersten gesehenen Burst, als wäre er der des Zugs, und gibt sie erst im nächsten frei. Die Leser, die mit dem Abstand zum Beginn rechnen,
+  lassen ihn in diesem Kampf aus: Die Länge des Kampfs gilt dem nächsten Zug im Gebiet nicht als „letzter Zug“
+  (`LastPullTime` 0, wie ohne Zug), der zweite Burst dieses Kampfs prägt nicht die Trankplanung des Gebiets, und die
+  Tankbuster-Abstände zählen den Abstand vom Beginn zum ersten Treffer nicht mit (ein einzelner Treffer sagt dann keinen
+  nächsten vorher, wie ohne Treffer). Die Spur schreibt „combat joined at plugin load - its start is not known, …“ und
+  am Ende „combat ended after at least … s“. `IsEvenMinute` und die Minutenzählung bleiben ab dem Laden; ihre Leser sind
+  fremde Rotationen (Stand 09.12.2026).
 - *Die Kampfbeginn-Zeile beim Laden:* Im ersten Bild liest RSR die Kampfzeit vor der Rotation (`MajorUpdater`), also gibt es
   noch keine Rotation, deren GCDs die Zeile „combat started“ nennen könnte (06.12.2026, 16:03:58: die Zeile ohne
   „GCDs recast/cast“). Sie sagt dann „GCD table follows once a rotation is loaded“, und das erste Bild mit Rotation schreibt
   „combat GCDs … s into the fight, once a rotation loaded; GCDs recast/cast …“ (`OwnSpeed`).
-- *Falsifikation:* Kein Defekt? Widerlegt am Code: Der Beginn ist der Moment des Ladens. Option falsch? Eine fremde
-  Rotation, die `CombatTime` direkt vergleicht, rechnet weiter ab dem Laden; das bleibt ihr Stand. Ausgeliefert, und
-  nichts ändert sich? Möglich, weil das Laden mitten im Bosskampf selten ist; gemessen an der Spurzeile.
+- *Falsifikation:* Kein Defekt? Widerlegt am Code: Der Beginn ist der Moment des Ladens. Option falsch? Nein: Die Regel
+  kostet in einem Kampf mit bekanntem Beginn nichts und nimmt im anderen nur den Opener und den Trank „zum Zug“. Eine
+  fremde Rotation, die `CombatTime` direkt vergleicht, rechnet weiter ab dem Laden und spielt dann ihren Opener mitten
+  im Kampf. Sie auf `CombatElapsedLess` umzustellen verlangt keine Richtungsentscheidung, wie bei `PCT_Reborn`,
+  `BLM_Reborn` und `MCH_Reborn`. *Offen, mit Preis* (TODO,
+  „Kampf vor dem Laden: Trankregel, fremde Rotationen mit direktem Vergleich“): Konstruktion – alle Leser der Kampfzeit, die Trankregel eingeschlossen, antworten für einen Kampf mit unbekanntem Beginn wie
+  A. Preis bis dahin: In diesen Fällen kommen Opener oder Trank mitten im Kampf. Ausgeliefert, und nichts ändert sich?
+  Im Normalfall gewollt. *Tragende Annahme:* Der Kampfstatus beim Laden zeigt den laufenden Kampf. *Vorhersage:* Nach
+  einem Laden mitten im Kampf steht „combat joined at plugin load“ in der Spur, und in diesem Kampf folgt kein
+  Opener-Trank.
+- *Gegenlage: ein Kampfstatus beim Laden ohne Kampf.* Für einen Status beim Betreten ist die tragende Annahme nicht
+  belegt: In Vanaspati stand der Kampfstatus beim Betreten 3 s an (Befund dieses Abschnitts); ob dabei ein Gegner
+  kämpfte, zeigt die Spur nicht [Schätzung: keiner, weil der Status beim Betreten anlag, vor jedem Weg zu einem Gegner].
+  Unter A gilt dann der Beginn als unbekannt, bis der Status endet. Endet er vor dem ersten Zug, kostet A nichts: Der
+  nächste Zug hat einen bekannten Beginn und bekommt Opener und Trank. Zieht der Spieler, solange der Status noch
+  anliegt, wird der Zug Teil dieses Kampfs [Schätzung: Das Spiel hält den Kampfstatus durchgehend, statt ihn zu beenden
+  und neu zu setzen; unbelegt]; dann fehlen in genau diesem Zug Opener und Trank, im Dungeon also für das erste Rudel
+  oder den ersten Boss. Wahrscheinlichkeit: klein, weil zwischen Betreten und erstem Gegner ein Weg liegt [Schätzung:
+  länger als die 3 s des Befunds; gemessen ist nur der eine Fall]. *Optionen dazu:* (A) wie gebaut, mit diesem Preis.
+  (D) Unbekannt ist der Beginn nur, wenn beim Laden ein Gegner schon mit der Gruppe kämpft; sonst gilt als Beginn der
+  erste Moment, in dem einer mit ihr kämpft. Das trennt den Rest eines Status vom laufenden Kampf an der Größe, nach der
+  die Regel fragt – ob ein Zug stattfand –, ohne feste Zeit; Schwäche: Ob RSR beim Laden den Kampf eines Gegners mit der
+  Gruppe lesen kann, ist unbelegt. (E) Eine Mindestdauer des Status vor „unbekannt“ – ein Wert ohne Herleitung,
+  verworfen wie C. *Abwägung:* (D) bringt den Nutzen von A ohne dessen Preis und überwiegt, offen (TODO, „Kampf vor dem
+  Laden: Trankregel, fremde Rotationen mit direktem Vergleich“). *Falsifikation von (D):* (1) Kein Defekt?
+  Gilt, solange kein Zug in den Rest eines Status fällt; der Mitschnitt kann es nicht ausschließen. (2) Option falsch?
+  Hielte, wenn ein laufender Kampf beim Laden keinen kämpfenden Gegner zeigte, etwa in einer Pause zwischen zwei Wellen;
+  dann gälte der nächste Gegner als Zug und bekäme den Opener – derselbe Preis wie heute ohne die Regel, nicht mehr. (3)
+  Ausgeliefert, und nichts ändert sich? Wenn der Rest eines Status nie in einen Zug fällt; dann kostet (D) nur die Frage
+  nach dem kämpfenden Gegner. *Messweg:* in der Spur „combat joined at plugin load“, danach „combat ended after at least
+  … s“; ein Kampf von wenigen Sekunden ohne eigenen Treffer ist ein Rest, ein langer mit Treffern ein verschmolzener Zug
+  oder ein laufender Kampf, und Zeile 260 des ACT-Mitschnitts (Kampfstatus) mit den Zeilen 21/22 der Gegner trennt
+  beide.
+
+### Anforderungen und tragende Annahmen (Limit Break, Weben, Kampf vor dem Laden)
+
+| Vorgabe | Kriterium | Konzeptstelle | Beleg | Messweg |
+|---|---|---|---|---|
+| Sicherheit der Gruppe vor Schaden (CLAUDE.md, „Spielweise“); ohne andere Spieler nimmt RSR Menschen nichts weg | Ein Limit Break nur ohne anderen Spieler, nur bei voller Leiste, nie mit einem angekündigten Treffer im Fenster, dem man ausweichen muss | „Limit Break allein“ | A628, A630 | `DefenseTrace.log`, je Einsatz eine Zeile mit Rolle, Grund, Stufe und Fenster; je gemessener Sperre und Dauer eine |
+| Seine Vorgaben vom 13.11.2026: volle Funktion der Werkzeuge, keine festen Werte, besser als sie | Keine Zahl zum Eintragen; kein GCD später als ohne Weben; Schnitt aus der gemessenen Verbindung | „Weben, Animationssperre und Latenz“ | A753, A820, A871, A873 | `DefenseTrace.log`, eine Zeile je Kampf; „request without an answer“ |
+| Feststellen statt annehmen (sein Auftrag, 17.11.2026) | Tempo, Essen und GCD-Zeiten stehen je Kampf in der Spur, ein Ende des Essens im Kampf ebenso | „Die eigene Geschwindigkeit: Ausrüstung, Materia, Essen“ | A865, A872, A877 | „combat started“, „food ended in combat“, „food eaten in combat“ |
+| keine eigene; ein Kampf, dessen Zug RSR nicht sah | Kein Opener und kein Trank „zum Zug“ in einem Kampf, der beim Laden schon lief | „Ein Kampf, der vor dem Laden begann“ | A1033 | „combat joined at plugin load“; *Vorhersage* im Abschnitt |
+
+**Tragende Annahmen**
+- Die Obergrenze der Sperre je Stufe aus seinen Mitschnitten deckt jedes Limit Break bis zur ersten eigenen Messung.
+  Prüft: die Spurzeile je gemessener Sperre („Limit Break allein“, Gegenthese 2).
+- Duty Support und Trust zählen als „kein anderer Spieler“, weil ihre Begleiter keine Spieler sind. Prüft: die
+  Gruppenliste von RSR; ein Begleiter, der die Leiste selbst nutzt, ist offen (TODO,
+  „Limit Break allein: zweiter Balken am letzten Boss, NPC-Begleiter, Raidwide beim Damage Dealer“).
+- Der Server hält zu frühe Anfragen zurück, statt sie abzulehnen. Prüft: Messung vom 15.11.2026 (0 Anfragen ohne
+  Antwort) und die Zeile „request without an answer“ in jedem weiteren Kampf.
+- Der Kampfstatus beim Laden zeigt einen laufenden Kampf, oder er endet vor dem ersten Zug (Vanaspati: 3 s beim
+  Betreten). Prüft: „combat joined at plugin load“ und „combat ended after at least … s“ gegen Zeile 260 und die Treffer
+  der Gegner im Mitschnitt.
 
 ## Dynamische Rotation: geht eine Aktion nicht, kommt eine Alternative
 
@@ -2794,48 +3796,38 @@ einem Grund ab, ist die Aktion für die Wahl gesperrt, bis das Spiel sie wieder 
 Rotation selbst länger als einen GCD jeden GCD, obwohl das Spiel einen annähme, kommt der stärkste, den das Spiel
 annimmt (D2).
 
-**Seine Vorgabe** (19.11.2026): „und dynamische rotationen zeichnen sich dadurch aus: wenn etwas gerade nicht möglich
-ist, wird eine alternative gewählt.“ Am 19.11. in den Auftrag genommen: „dynamische rotation nun im vollen loop mit
-konzept, audit, codereview, fehlerbeseitigung“.
+**Seine Vorgabe** (19.11.2026):
+„und dynamische rotationen zeichnen sich dadurch aus: wenn etwas gerade nicht möglich ist, wird eine alternative gewählt.“
 
-**Seine Frage, ein strategischer Fehler? (21.11.2026, A958)** „war die entscheidung der dynamisierung der rotationen ein
-strategischer fehler, da ja anscheinend die rotationen nun schlechter als the balance agieren?“; dazu: „ziel war ja, damit
-eine verbesserung gegen the balance zu bekommen und schneller auf situationen reagieren zu können. wenn aber damit
-burstphasen beschädigt werden, ist das doch eher kontraproduktiv“. *Gemessen (Upload 20.11.2026, 22 Puppenkämpfe, 19
-Jobs, Build 4f9790fd4 mit D1 und D2):* D1 sperrte keine Aktion (keine Zeile „left out until the game takes it“), D2 griff
-nie (keine Zeile „instead of none“). Die vier gemessenen Schäden an Burstfenstern (A957) hatten andere Ursachen: Wildfire
-nur vor Full Metal Field (Upstream, 02805766b, 2025), die Ladungsprüfung mit fremder Gruppendauer (Upstream, 14b907736,
-2025), die Mana-Schwelle des Rotmagiers nach verstrichener statt verbleibender Zeit (Upstream, 5dd3dac18, 2025) – und
-Searing Light an die eigene Solar-Phase gebunden (Fork, Konzept 12) auf meiner Annahme, der Buff falle mit Solar ohnehin
-zusammen. *Urteil:* D1 und D2 sind nicht die Ursache; sie haben am 20.11. nichts verändert. Ein strategischer Fehler war
-aber die Bindung eines Gruppen-Buffs an eine eigene Phase, ohne sie gegen The Balance zu rechnen: Sie hielt den Buff,
-sobald die Zeitgeber auseinanderliefen. *Die Regel daraus (Ebene alle):* Die Grundlage jedes Burstfensters ist das
-Raster, das The Balance nennt – Buffs der Gruppe bei Abklingzeit, eigene Abklingzeiten nicht verschoben. Eine lagebezogene
-Abweichung (warten, binden, vorziehen) ist erst erlaubt, wenn ein Modell über den Kampf belegt, dass sie mehr bringt als
-das Raster, und nur für die Lage, die das Modell zeigt (Bewegung, Pause, Tod, zweiter Spieler desselben Jobs). Der
-Abgleich je Job gegen das Raster ist geführt (Konzept 14, „Seine These vom 20.11.2026“, A967). *Gegenthese 1 („feste Folgen
-wie bei The Balance wären besser“):* Sie hätten die drei Upstream-Fehler ebenso, wo sie falsch geschrieben sind, und sie
-reagieren nicht auf Bewegung, Pausen und Tode, für die The Balance selbst Ausnahmen beschreibt. Widerlegt als
-Gesamturteil; bestätigt für die Ausrichtung der Buffs, darum die Regel oben. *Gegenthese 2 („D2 kann einen
-zurückgehaltenen Burst-GCD außerhalb des Fensters zünden“):* Möglich, weil D2 ohne `ActionCheck` fragt. Er greift aber
-erst nach einem ganzen freien GCD; ein verlorener GCD kostet immer, ein verschobener Burst-GCD nur seinen Aufschlag.
-Am 20.11. nicht eingetreten; die Vorhersage `dynamic-fallback-line-form` zeigt jeden Einsatz mit Namen. *Gegenthese 3
-(„ausgeliefert, und nichts ändert sich“):* Ohne Abgleich je Job bleibt jede weitere Bindung ungeprüft; deshalb gilt die
-Regel für jede neue und jede angefasste Bindung, nicht nur für Searing Light.
+**Beschädigen D1 und D2 Burstfenster?** (seine Frage, 21.11.2026, A958:
+„war die entscheidung der dynamisierung der rotationen ein strategischer fehler, da ja anscheinend die rotationen nun schlechter als the balance agieren?“) Nein. Am Upload vom 20.11.2026 (22 Puppenkämpfe, 19 Jobs, Build 4f9790fd4 mit D1 und D2) sperrte D1 keine Aktion (keine Zeile „left out until the game takes it“), und D2 griff nie (keine Zeile „instead of none“). Die vier Schäden an Burstfenstern dieses Uploads (A957) hatten Ursachen in einzelnen Rotationen und Prüfungen und sind behoben (Konzept 14, „Seine These vom 20.11.2026“); aus der Bindung von Searing Light an die eigene Solar-Phase folgt die Regel „Grundlage jedes Burstfensters: das Raster der Gruppe“ (Teil F).
+- *Gegenthese 1 („feste Folgen wie bei The Balance wären besser“):* Sie hätten die Fehler, die am 20.11.2026
+  Burstfenster kosteten, ebenso, wo sie falsch geschrieben sind, und sie reagieren nicht auf Bewegung, Pausen und Tode,
+  für die The Balance selbst Ausnahmen beschreibt. Widerlegt als Gesamturteil; für die Ausrichtung der Buffs bestätigt,
+  daraus die Regel „Grundlage jedes Burstfensters: das Raster der Gruppe“.
+- *Gegenthese 2 („D2 kann einen zurückgehaltenen Burst-GCD außerhalb des Fensters zünden“):* Möglich, weil D2 ohne
+  `ActionCheck` fragt. Er greift aber erst nach einem ganzen freien GCD; ein verlorener GCD kostet immer, ein
+  verschobener Burst-GCD nur seinen Aufschlag. Am 20.11.2026 nicht eingetreten; die 16 Auslösungen vom 21. bis
+  25.11.2026 sind darauf nicht geprüft (TODO,
+  „Dynamische Rotation: Auslösungen des Auswegs und Perfect Balance auswerten“). Die Vorhersage
+  `dynamic-fallback-line-form` zeigt jeden Einsatz mit Namen.
 
 **Grundlagen**
-- *RSR heute:* Jede Rotation fragt ihre Aktionen der Reihe nach (`if (X.CanUse(out act)) return true;`). Was `CanUse`
+- *RSR:* Jede Rotation fragt ihre Aktionen der Reihe nach (`if (X.CanUse(out act)) return true;`). Was `CanUse`
   ablehnt – Abklingzeit, Reichweite, Status, eigene Bedingung (`ActionCheck`) –, überspringt sie; insoweit ist sie schon
   dynamisch. Zwei Fälle fallen durch:
   - *D1, das Spiel lehnt ab, RSR nicht:* `CanUse` fragt das Spiel nur nach einigen Gründen und ohne Ziel
     (`BadStatusAction`: nicht gelernt, falscher Job, hier nicht nutzbar, keine Ladung). Gründe wie Statusbann (581,
     etwa Pacification gegen Waffenfertigkeiten), Sichtlinie oder Reichweite aus Sicht des Spiels (562, 566) oder „kann
-    nicht ausgeführt werden“ am Ziel (579) sieht es erst beim Drücken. `RSCommands` drückt, `UseAction` liefert „nein“,
-    und das schrieb nur ein Debug-Protokoll; im nächsten Frame wählt die Rotation dieselbe Aktion wieder – ohne Ende.
+    gerade nicht ausgeführt werden“ (579, „Cannot execute at this time.“, ein Grund des Augenblicks) sieht es erst beim
+    Drücken. `RSCommands` drückt, `UseAction` liefert „nein“;
+    ohne D1 schriebe das nur ein Debug-Protokoll, und im nächsten Frame wählte die Rotation dieselbe Aktion wieder – ohne
+    Ende.
   - *D2, die Rotation sperrt sich selbst:* Bedingungen einer Rotation sind teils Vorlieben (Samurai: kein Kombo-Schlag
     über 85/90/95 Kenki gegen Überlauf). Fällt der Weg aus, über den sie sich lösen (der Verbraucher), sperrt jede
     Bedingung ihren GCD, und es kommt keiner. Gemessen: Samurai an der Puppe 28,3 s und 15,9 s nur Auto-Attacke (A923,
-    A925); A925 behob diesen einen Weg, die Klasse bleibt für jede künftige Bedingung.
+    A925). Beim Samurai gehen die Kenki-Verbraucher seither mit „Zanshin Ready“ weiter, solange danach Zanshins Kosten
+    bleiben (A925); die Klasse bleibt für jede andere Bedingung.
 - *Vorbild:* BossModReborns Warteschlange (`ActionQueue.FindBest`, 8d5ff8e21) überspringt jede Aktion, deren Bedingung
   gerade nicht erfüllt ist („no point waiting forever“), und nimmt die nächste nach Vorrang; vor dem Drücken fragt sie das
   Spiel (`GetActionStatus`). Werkzeugquelle.
@@ -2844,58 +3836,82 @@ Regel für jede neue und jede angefasste Bindung, nicht nur für Searing Light.
   laufendem GCD und Zauber.
 
 **Optionen**
-- *N:* wie bisher; eine Ablehnung durch das Spiel hält die Rotation fest, eine Selbstsperre bis ihre Bedingung fällt.
+- *N:* nichts ändern; eine Ablehnung durch das Spiel hält die Rotation fest, eine Selbstsperre bis ihre Bedingung fällt.
 - *Je Rotation Ausweichpfade:* 21 Jobs, jeder mit eigenen Lücken; die nächste Bedingung bringt den nächsten Stillstand.
   Verworfen (Universell zuerst).
 - *Alle Bedingungen beim Spiel gegenprüfen (vor jeder Wahl `GetActionStatus` mit Ziel):* deckt D1 vorab, kostet je Frame
   eine Spielabfrage je gefragter Aktion (code.md, „Struktur und Kosten“) und deckt D2 nicht. Verworfen.
 - *D1, Sperre nach Ablehnung (gewählt):* Liefert `UseAction` „nein“ und nennt das Spiel für Aktion und Ziel einen Grund,
   ist die Aktion für dieses Ziel gesperrt; `CanUse` fragt das Spiel nur für gesperrte Aktionen, und sobald es 0 sagt,
-  ist die Sperre weg. Kein fester Zeitraum: Das Spiel sagt, wann es wieder geht. Ohne Grund (0 beim Nachfragen, etwa
+  ist die Sperre weg. Kein fester Zeitraum: Das Spiel sagt, wann es wieder geht. D1 gilt für Aktionen mit Ziel;
+  Bodenziele lässt es aus, dort meldet der Server die Ablehnung („Was das Spiel hier ablehnt“). Ohne Grund (0 beim Nachfragen, etwa
   Zeitpunkt) sperrt RSR nicht. Die Spurzeile dazu („refused by the game without a reason“) steht je Aktion und Ziel
   einmal je Kampf (A957): Am 20.11.2026 waren es 5.523 der 6.521 Zeilen einer Sitzung, fast jede Aktion bei ihrem
   ersten Druck, und damit ein Zeitpunkt, kein Befund.
-- *D2, Ausweg aus dem Leerlauf (gewählt):* Steht der GCD länger als einen GCD frei (dieselbe Strecke, die
-  `GcdIdleWatch` misst) und wählt die Rotation keinen, fragt RSR die eigenen Schadens-GCDs der Rotation (mit im
-  Wirktext genannter Potenz) ohne deren eigene Bedingungen (`ActionCheck`, `RotationCheck`), aber mit jeder zentralen
-  Prüfung (Ziel, Reichweite, Blick, Kanal, Bewegung, Rudel, Wiederbelebungsschutz, Spielstatus) und nimmt den mit der
-  höchsten genannten Potenz, den das Spiel für sein Ziel annimmt. Im nächsten GCD fragt RSR wieder zuerst die Rotation.
+- *D2, Ausweg aus dem Leerlauf (gewählt):* Steht der GCD länger als einen GCD frei (dieselbe Strecke, die `GcdIdleWatch`
+  misst) und wählt die Rotation keinen, fragt RSR die eigenen Schadens-GCDs der Rotation (mit im Wirktext genannter
+  Potenz) ohne deren eigene Bedingungen (`ActionCheck`, `RotationCheck`), aber mit jeder zentralen Prüfung (Ziel,
+  Reichweite, Blick, Kanal, Bewegung, Rudel, Wiederbelebungsschutz, Spielstatus) und nimmt den mit der höchsten
+  genannten Potenz, den das Spiel für sein Ziel annimmt. Im nächsten GCD fragt RSR wieder zuerst die Rotation. Gemessen
+  in sieben Sitzungen vom 21. bis 25.11.2026: 16 Auslösungen, die späteste nach 5,4 s ohne GCD – mehr als zwei GCDs von
+  2,5 s und damit über R2, sofern keine zentrale Prüfung hielt (A973). Welcher Job, welche Prüfung und ob die gewählten
+  GCDs richtig waren, ist offen (TODO, „Dynamische Rotation: Auslösungen des Auswegs und Perfect Balance auswerten“).
+  Eine Aktion, die der Spieler abgeschaltet hat, bleibt auch im Ausweg aus: Die Prüfung auf den Schalter der Aktion
+  (`IsActionEnabled`) gehört zu den zentralen und läuft vor den Bedingungen der Rotation. Übergangen wird dagegen jede
+  Bedingung der Rotation (`ActionCheck`, `RotationCheck`), auch eine, die eine Einstellung der Rotation liest; so kann
+  der Ausweg einen GCD nehmen, den eine Option der Rotation zurückhalten soll. *Offen, mit Preis* (TODO, „Dynamische
+  Rotation: Ausweg in anhaltender Selbstsperre, Ausnahmen ohne Grund, Einstellungen der Rotation“): Konstruktion – eine
+  Bedingung, die eine Einstellung liest, gilt weiter; übergangen werden nur Vorlieben der Rotation ohne Schalter.
 - *D2 nicht:* solange ein Ablauf läuft, den ein fremder GCD zerstört (Mudra, Ten Chi Jin, Standard und Technical Step),
   und solange die Rotation auf einen gesendeten Schritt wartet (`WaitingForActionUpdate`: Unter ihm hält `GCD()` mit
-  Absicht, und D2 hob den Halt sonst auf; beim Ninja greift D2 dort ohnehin nicht, weil jeder Mudra die Abklingzeit der
+  Absicht, und D2 höbe den Halt sonst auf; beim Ninja greift D2 dort ohnehin nicht, weil jeder Mudra die Abklingzeit der
   Waffenfertigkeiten von 0,5 s mit auslöst und damit die Leerlaufstrecke beendet, Action 2259 und 18805, xivapi v2,
   12.12.2026; A1052),
   bei begrenzten Jobs (Blaumagier: Final Sting und Self-destruct tragen die höchste Potenz und kosten das Leben;
-  Beastmaster, Inhaltsrotationen), in PvP, und solange eine Wiederbelebung als nächste Aktion ansteht.
+  Beastmaster, Inhaltsrotationen), in PvP, und solange eine Wiederbelebung als nächste Aktion ansteht. Für Beastmaster,
+  Inhaltsrotationen und PvP nennt das Konzept keinen Grund; nach seiner Vorgabe vom 13.11.2026 bleibt eine Einschränkung
+  in PvP nur, wenn sie technisch nötig ist. Beim Blaumagier trifft der Grund zwei Aktionen, die Ausnahme den ganzen Job;
+  das Merkmal steht im Wirktext („incapacitating self“). *Offen, mit Preis* (TODO, „Dynamische Rotation: Ausweg in anhaltender Selbstsperre, Ausnahmen ohne Grund, Einstellungen der Rotation“): Konstruktion – der Ausweg
+  nimmt keine Aktion, die den Wirker kampfunfähig macht, statt den Job auszunehmen; für Beastmaster, Inhaltsrotationen
+  und PvP der technische Grund oder D2. Preis bis dahin: Dort bleibt eine Selbstsperre der Rotation bis zu ihrem Ende
+  ein Stillstand; am 21.11.2026 stand der Beastmaster 18 s ohne Horn (A973).
 
 **Abwägung im Kampf (SWOT)**
 - *D1:* Stärke – nach einer Ablehnung kommt im nächsten Frame die nächste Aktion statt Auto-Attacke bis zum Ende der
-  Ursache. Schwäche – ein Druck je Ursache geht verloren. Bedrohung – das Spiel nennt einen Grund, der im nächsten Frame
-  schon weg ist; dann prüft `CanUse` neu und lässt die Aktion zu. Chance – die Spur zählt erstmals, wie oft das Spiel
+  Ursache. Schwäche – ein Druck je Aktion und Ziel geht verloren; ein Statusbann gegen Waffenfertigkeiten kostet einen
+  Druck je Waffenfertigkeit. Bedrohung – das Spiel nennt einen Grund, der im nächsten Frame
+  schon weg ist; dann prüft `CanUse` neu und lässt die Aktion zu. Chance – die Spur zählt, wie oft das Spiel
   ablehnt.
-- *D2:* Stärke – ein Stillstand kostet höchstens einen GCD statt bis zum Ende der Selbstsperre (beim Samurai 28 s).
-  Schwäche – der Ausweg kennt Kombos und Leisten nicht; er nimmt einen GCD, den die Rotation an dieser Stelle nicht
-  gewollt hätte (etwa Gekko mit 10 Kenki Überlauf). Ein verlorener GCD wiegt mehr als jeder Überlauf einer Leiste: Ein
-  Kombo-Schlag trägt ein Vielfaches der Potenz von 10 Kenki. Bedrohung – eine Rotation, die absichtlich keinen GCD wählt;
+- *D2:* Stärke – in einer Selbstsperre kommt nach einem leeren GCD ein Schadens-GCD, statt dass bis zum Ende der
+  Sperre keiner kommt (beim Samurai 28 s). Ein GCD ist dabei die Untergrenze des Verlusts je Auslösung: Jede Auslösung
+  verlangt erneut, dass der GCD länger als einen GCD frei steht, und hält die Sperre an, füllt D2 etwa jeden zweiten
+  GCD-Platz [Schätzung: beim Samurai mit 2,18 s GCD rund sechs von 13 Plätzen in 28,3 s leer]. Schwäche – der Ausweg
+  kennt Kombos und Leisten nicht; er nimmt einen GCD, den die Rotation an dieser Stelle nicht gewollt hätte: Nach der
+  ersten genannten Potenz steht Gyofu (240, +5 Kenki) vor Gekko, Kasha und Yukikaze (je 160), und in einer anhaltenden
+  Sperre wiederholt der Ausweg den Kombo-Beginn, ohne Sen aufzubauen (Wirktexte 36963 und 7481, xivapi, 17.12.2026).
+  Ein verlorener GCD wiegt trotzdem mehr als ein Überlauf einer Leiste: Ein Kombo-Schlag trägt ein Vielfaches der
+  Potenz von 10 Kenki (Shinten 250 für 25 Kenki). *Offen, mit Preis* (TODO, „Dynamische Rotation: Ausweg in anhaltender Selbstsperre, Ausnahmen ohne Grund, Einstellungen der Rotation“): Ob der Ausweg in einer
+  anhaltenden Sperre ohne neue Wartezeit weiterläuft, wägt das Konzept nicht ab; Preis bis dahin: etwa jeder zweite
+  GCD-Platz der Sperre bleibt leer. Bedrohung – eine Rotation, die absichtlich keinen GCD wählt;
   RSRs absichtliche Pausen sind zentrale Prüfungen (Blick, Kanal, Bewegungssperre, Wiederbelebung) und bleiben, und eine
-  Rotation, die auf einen gesendeten Schritt wartet, meldet das seit Upstream 207d2414c selbst (`WaitingForActionUpdate`);
+  Rotation, die auf einen gesendeten Schritt wartet, meldet das selbst (`WaitingForActionUpdate`, Upstream 207d2414c);
   D2 hält dann.
 - *Bilanz:* beide; D1 ohne Preis außer einem Druck, D2 mit dem Preis eines nicht gewollten GCD gegen einen Stillstand.
 
 **Falsifikation**
-- (1) *Kein Defekt:* widerlegt für D2 am Mitschnitt (A923, A925). Für D1 gibt es keinen Mitschnitt, weil RSR die
-  Ablehnung nicht schrieb – tragende Annahme A1 unten, die Spur misst sie ab jetzt.
+- (1) *Kein Defekt:* widerlegt für D2 am Mitschnitt (A923, A925). Für D1 lag kein Mitschnitt vor, weil RSR die
+  Ablehnung ohne D1 nicht schrieb – tragende Annahme A1 („Tragende Annahmen“); die Spur misst sie.
 - (2) *Option falsch:* D2 nimmt einen GCD, der einen Ablauf zerstört. Abgedeckt sind die bekannten (Mudra, Ten Chi Jin,
-  Schritte); ein unbekannter zeigt sich in der Spur „dynamic rotation: … instead of none“.
+  Schritte). Ob die Liste vollständig ist, ist nicht widerlegt, sondern tragende Annahme A3.
 - (3) *Ausgeliefert, nichts ändert sich – warum?* Das Spiel lehnt nie ab, und keine Rotation sperrt sich; dann schreibt
   die Spur nichts, gewollt.
 
 **Anforderungen**
 
-| # | Vorgabe | prüfbares Kriterium | Ort | Beleg heute | Messweg |
+| # | Vorgabe | prüfbares Kriterium | Ort | Beleg | Messweg |
 |---|---|---|---|---|---|
 | R1 | Geht etwas nicht, kommt eine Alternative (19.11.) | nach einer Ablehnung durch das Spiel wird die Aktion bis zur Annahme nicht mehr gewählt | D1 | statisch | „dynamic rotation: … refused by the game“ |
-| R2 | dieselbe | kein Leerlauf über einen GCD, wenn das Spiel einen Schadens-GCD annimmt | D2 | statisch | „dynamic rotation: … instead of none“, keine „gcd idle“-Zeile über zwei GCDs |
+| R2 | dieselbe | nach höchstens einem leeren GCD ein Schadens-GCD, sofern das Spiel einen annimmt und keine zentrale Prüfung hält | D2 | statisch | „dynamic rotation: … instead of none“; zwischen zwei solchen Zeilen derselben Sperre höchstens zwei GCD-Längen |
 | R3 | Sicherheit vor Schaden | jede zentrale Prüfung gilt auch im Ausweg | D2 | Code | – |
 | R4 | Alle Jobs (Universell zuerst) | an einer Stelle für jede Rotation | `BaseAction`, `CustomRotation_Invoke` | Code | Zeilen bei mehreren Jobs |
 
@@ -2903,7 +3919,13 @@ Regel für jede neue und jede angefasste Bindung, nicht nur für Searing Light.
 - A1: `UseAction` liefert „nein“ nur bei einer echten Ablehnung, nicht bei einem Zeitproblem. Gesperrt wird nur, wenn
   das Spiel beim Nachfragen einen Grund nennt; sonst schreibt die Spur die Ablehnung ohne Sperre.
 - A2: Was der Wirktext als erste Potenz nennt, ordnet die Schadens-GCDs eines Jobs hinreichend. [Schätzung: für einen
-  Ausweg, der nur nach einer Selbstsperre greift, genügt das; der Kombo-Zuschlag fehlt in der Ordnung.]
+  Ausweg, der nur nach einer Selbstsperre greift, genügt das; der Kombo-Zuschlag fehlt in der Ordnung.] Preis: In einer
+  anhaltenden Sperre wiederholt der Ausweg den Kombo-Beginn mit der höchsten ersten Potenz.
+- A3: Die Liste der Abläufe, die ein fremder GCD zerstört oder verfälscht (Mudra, Ten Chi Jin, Schritte), ist
+  vollständig. Ungeprüfter Kandidat: Perfect Balance – ein fremder GCD verbraucht einen Stapel und setzt ein Chakra nach
+  der Form, die er wechselt, nicht nach dem Blitz, den die Rotation plante [Schätzung]. Lauf: jede Zeile
+  „instead of none“ unter einem laufenden Ablauf (TODO,
+  „Dynamische Rotation: Auslösungen des Auswegs und Perfect Balance auswerten“).
 
 *Messweg:* „dynamic rotation: <Aktion> refused by the game on <Ziel> (<Grund>) - left out until the game takes it“,
 „dynamic rotation: <Aktion> taken again“, „dynamic rotation: <Aktion> instead of none - no GCD for <s> s“.
@@ -2919,7 +3941,7 @@ Vermutung; der Schaden ist ein ganzer Burst. *Bauart:* Es sitzt dort, wo die Rot
 (`ActionUpdater.UpdateNextAction`), liest die Ablehnungen, die `ActionTracer.Reject` ohnehin meldet, und greift nicht
 ein. Kosten je Frame: ein Vergleich, solange kein Leerlauf läuft. *Nur beobachtete Zeit (A973):* Liegt zwischen zwei
 Aufrufen mehr als ein GCD – RSR stand aus, oder zwischen zwei Gebieten lief keine Rotation –, endet die Strecke dort,
-und die nächste beginnt neu. Bis dahin zählte der erste Frame des nächsten Kampfs die ganze Pause: Seine Spur vom 22.
+und die nächste beginnt neu. Ohne diese Grenze zählte der erste Frame des nächsten Kampfs die ganze Pause: Seine Spur vom 22.
 bis 25.11.2026 nannte „gcd idle: 1680,6 s“, 592,7 s, 538,0 s, 232,9 s und 171,7 s, jeweils kurz nach Kampfbeginn. Im
 Kampf wirkt dasselbe Maß über D2: Mit der aufgeblähten Strecke hätte der Ausweg schon im ersten Frame eines Kampfs
 gegriffen, in dem die Rotation bewusst keinen GCD wählt (in diesem Upload nicht beobachtet: „instead of none“ höchstens
@@ -2928,64 +3950,75 @@ nach 5,4 s).
 Geltender Stand (A820): Kommt ein Cooldown, der eine eigene Abklinggruppe hat, im Kampf länger als einen GCD nicht,
 obwohl er bereit ist, schreibt RSR am Kampfende je Aktion, wie lange er bereit stand, wie oft ihn die Rotation fragte
 und mit welchem Grund `CanUse` ablehnte. Das Messmittel greift nicht ein; es zeigt, wo eine Rotation Schaden liegen
-lässt. Beobachtet werden auch die Sprungangriffe (`HostileMovingAttack`: Sternensturz, Wyrmodem, Primal Rend,
-Crimson Cyclone und andere), weil sie Schaden sind; ausgenommen bleiben reine Bewegung und Schutz (A960). Grund: Am
-20.11.2026 kam Sternensturz in 2 von 11 Fenstern des Lebens des Drachen, und die Zeile nannte ihn nicht, weil sie
-Sprünge ausnahm. Die Ursache stand erst im Mitschnitt: Der Sprung wählte eine fernere Puppe, und die Grenze für
-Sprungangriffe lehnte ihn nach `CanUse` ab, ohne dass die Zeile einen Grund sah (Konzept 18, „Welches Ziel ein Sprung
-nimmt“, A961). Eine Ablehnung nach `CanUse` erscheint in der Zeile als „not asked“: `CanUse` sagte zu, die Rotation nahm die Aktion danach nicht.
+lässt. Beobachtet werden auch die Sprungangriffe mit eigener Abklinggruppe (`HostileMovingAttack`: Sternensturz,
+Wyrmodem und andere), weil sie Schaden sind; Brachiale Gewalt (Primal Rend) und Zinnober-Zyklon (Crimson Cyclone) liegen
+in der Abklinggruppe der GCDs (58; xivapi, 18.12.2026) und fallen unter *GCD-Leerlauf*; ausgenommen bleiben reine
+Bewegung und Schutz (A960). Grund: Am 20.11.2026 kam Sternensturz in 2 von 11 Fenstern von Drachengeist (Life of the
+Dragon), und die Zeile nannte ihn nicht, weil sie Sprünge ausnahm. Die Ursache stand erst im Mitschnitt: Der Sprung
+wählte eine fernere Puppe, und die Grenze für Sprungangriffe lehnte ihn nach `CanUse` ab, ohne dass die Zeile einen
+Grund sah („Abstand für Sprungangriffe“, *Welches Ziel ein Sprung nimmt*, A961). Eine Ablehnung nach `CanUse` erscheint
+in der Zeile als „not asked“: `CanUse` sagte zu, die Rotation nahm die Aktion danach nicht. Damit steht „not asked“ für
+zwei Lagen – nie gefragt, und gefragt, zugesagt, danach verworfen –, und die zweite ist gerade eine Sperre durch eine
+Prüfung, die die Zeile zeigen soll. *Offen, mit Preis* (TODO,
+„Bereit, aber nicht genutzt: ‚not asked‘ trennt Nichtfragen und Ablehnung nach CanUse nicht“): Konstruktion – eine
+eigene Angabe für „zugesagt, nicht genommen“ mit der Zahl der Zusagen. Preis bis dahin: Ein fehlender Burst hinter einer
+Prüfung nach `CanUse` bleibt unerklärt, wie Sternensturz am 20.11.2026.
 
-- *Anlass:* Seine Puppensitzung vom 15.11.2026 (Build 9036b6874):
-  - Der erste Burst kam bei Tänzer, Maschinist und Rotmagier 40 bis 73 s nach Kampfbeginn: Technischer Schritt nach
-    40 s, Laufstabilisator und Wildfeuer nach 42 s, Ermutigen erst im dritten Kampf.
-  - Beim Maschinisten lief 30 s lang gar keine Ability, auch nicht Doppelschach mit vollen Ladungen.
-  - Beim Beschwörer hielt die Abwehr an der Puppe Sol-Bahamut über `RadiantAegisDueBeforeDemi` 40 s zurück (A818
-    behebt das).
-  - Für die übrigen drei liest die Spur keinen Grund, denn sie schreibt nur Entscheidungen der Abwehr.
-  - *Eingegrenzt (A824), Maschinist am Mitschnitt:* Die Eröffnung lief normal (Luftanker, Justieren, Doppelschach
-    zweimal, Bohrer, Kreissäge, Exkavator, Dame bis 10 s). Danach kam 30 s lang keine Ability, obwohl Schachmatt nie
-    lief, Doppelschach eine Ladung hielt und der Laufstabilisator bereit stand; die GCDs liefen weiter. Laufstabilisator,
-    Wildfeuer und Schachmatt kamen direkt nach dem zweiten Luftanker. Ausgeschlossen sind das Weben im Ganzen (88
-    Abilities in 77 GCDs über den Kampf) und die offene Abwehrflagge: Nach „single defence open, nothing chosen" läuft
-    die Wahl weiter zu `AttackAbility`. Erklärt (A867, A868): Den Laufstabilisator sperrte die Gruppe des Vorjobs bis
-    47,5 s, die Überhitzung folgt ihm (51,0 s). Schachmatt kam bei 53,4 s, seine Gruppe 16 lief nach dem Dunkelritter
-    bis 56,9 s [Schätzung: die Sperre lag in dieser Gruppe; die 3,5 s Abstand erklärt die Messung nicht]. Doppelschach
-    *geklärt am 20.11.2026 (A968):* Die Hypothese, `MCH_Reborn` frage nach gesperrtem Schachmatt Doppelschach gar nicht,
-    ist widerlegt. In der Puppensitzung nach dem Barden stand Doppelschach mit „refused ChargesKept 2043, AnimationLock
-    1615“ in der Messzeile, nicht mit „not asked“: Die Rotation fragte, und `CanUse` hielt die letzte Ladung außerhalb
-    des Bursts (`usedUp: IsBurst || IsOverheated`) oder der Weave-Platz war belegt. Das ist die gewollte Rücklage einer
-    Ladung für den Burst; die 30 s vom 15.11. erklärt sie ebenso („Doppelschach hielt eine Ladung“). Kein Defekt.
+- *Anlass:* In seiner Puppensitzung vom 15.11.2026 (Build 9036b6874) kam der erste Burst bei Tänzer, Maschinist und
+  Rotmagier 44 bis 73 s nach Kampfbeginn, und die Spur nannte keinen Grund, weil sie nur Entscheidungen der Abwehr
+  schrieb (A824, A867).
+  - Die Ursache war der Jobwechsel (*Ursache des späten ersten Bursts an der Puppe*).
+  - Beim Maschinisten lief nach der Eröffnung 30 s lang keine Ability, während die GCDs weiterliefen. Das Weben im
+    Ganzen hielt nicht (88 Abilities in 77 GCDs über den Kampf), die offene Abwehrflagge ebenso wenig: Nach
+    „single defence open, nothing chosen" läuft die Wahl weiter zu `AttackAbility`. Den Laufstabilisator sperrte die
+    Gruppe des Vorjobs bis 47,5 s, die Überhitzung folgte ihm (A867, A868). Doppelschach hielt seine letzte Ladung
+    außerhalb eines Fensters zurück; die Messzeile zeigte das am 20.11.2026 als „Cooldown:ChargesKept“, und der Fehler
+    lag im Burst-Signal (Konzept 01, „MCH“, „Ladungen für das Fenster der Gruppe und den Trank“; A968, A1078). Ungeklärt
+    ist Schachmatt: Es kam bei 53,4 s, 3,5 s bevor seine Gruppe 16 nach dem Dunkelritter (Salzige Erde) endete (TODO,
+    „Bereit, aber nicht genutzt: Schachmatt vor dem Ende der Gruppe des Vorjobs“).
+  - Beim Beschwörer hielt die Abwehr an der Puppe Sol-Bahamut über `RadiantAegisDueBeforeDemi` 40 s zurück. Seither
+    verlangt „angegriffen“ einen Treffer eines Gegners in diesem Kampf, und allein an der Puppe bleibt jede Abwehr zu
+    (A818).
 - *Ursache des späten ersten Bursts an der Puppe (A867):* keine Rotation, sondern der Jobwechsel. Abklinggruppen sind
   Nummern, die verschiedene Jobs für verschiedene Aktionen nutzen, und die Gruppe läuft beim Wechsel weiter. In der
-  Puppensitzung vom 15.11.2026 endete die Gruppe der Burst-Aktion jedes betroffenen Jobs zu der Zeit, zu der die Aktion kam,
-  auf eine Sekunde genau (Schattenschemen 67,8 s gegen 67,0 s, Laufstabilisator 48,5 gegen 47,5, Komplexe Choreographie
-  44,3 gegen 43,3, Präparation und Ermutigen 67,2 und 73,4 gegen 67,2 und 73,4, Hissatsu: Senei 56,2 gegen 56,2,
-  Sternenmuse 21,8 gegen 20,9, Wut 19,6 gegen 18,1); die zweite kam pünktlich. RSR liest dieselbe Gruppe des Spiels und
-  hielt nichts zurück. Für Puppensitzungen nach einem Jobwechsel zählt der erste Burst erst, wenn die Gruppen des Vorjobs
-  frei sind; die Messzeile nennt den Fall als `Cooldown:Recast`.
+  Puppensitzung vom 15.11.2026 endete die Gruppe der Burst-Aktion jedes betroffenen Jobs zu der Zeit, zu der die Aktion
+  kam, auf höchstens 1,5 s genau (Schattenschemen 67,8 s gegen 67,0 s, Laufstabilisator 48,5 gegen 47,5, Komplexe
+  Choreographie 44,3 gegen 43,3, Präparation und Ermutigen 67,2 und 73,4 gegen 67,2 und 73,4, Hissatsu: Senei 56,2 gegen
+  56,2, Sternenmuse 21,8 gegen 20,9); die zweite kam pünktlich. RSR liest dieselbe Gruppe des Spiels und hielt nichts
+  zurück. Für Puppensitzungen nach einem Jobwechsel zählt der erste Burst erst, wenn die Gruppen des Vorjobs frei sind;
+  die Messzeile nennt den Fall als `Cooldown:Recast`.
 - *Abdrift über den Kampf (A868):* Wo eine Fähigkeit länger bereit stand, lag es an der Rotation selbst und war gewollt:
   Eröffnung (Bohrer, Justieren, Schlagfänge nur bis 11 s), Zurückhaltung für den Burst (Trance und Einfache
   Choreographie um die Komplexe, die letzte Ladung Schattenbringer bis zum Zwei-Minuten-Burst) oder Reichweite (Arret-Stoß,
-  solange der Rotmagier 5,5 Yalm und weiter von der Puppe stand). Gezählt wird je Abklinggruppe mit allen ihren Aktionen –
-  nach Namen getrennt zählte die Einfache Choreographie ohne Finishing Move und erschien als Abdrift.
+  solange der Rotmagier 5,5 Yalm und weiter von der Puppe stand). Die Auswertung des Mitschnitts zählte je Abklinggruppe mit allen ihren Aktionen – nach Namen getrennt zählte die
+  Einfache Choreographie ohne Finishing Move und erschien als Abdrift. Die Messzeile (unten) zählt dagegen je Aktion:
+  Teilen zwei Aktionen eine Gruppe (Einfache Choreographie und Finishing Move, Gruppe 7), steht dieselbe bereite Zeit bei
+  beiden, jede mit ihren Gründen – bei Finishing Move der fehlende Status, bei der Choreographie die Zurückhaltung der
+  Rotation. Die Zeit gehört dann der Gruppe, nicht jeder Aktion.
 - *Anforderung:* Ein verschobener Burst kostet den ganzen Kampf. Der Zwei-Minuten-Zyklus läuft danach neben den Buffs
   der Gruppe, und im ersten Fenster fehlen Burst und Trank. Ob die Rotation absichtlich wartet (Ladungen sammeln,
   Fenster abwarten) oder eine Prüfung sie sperrt, muss aus der Spur hervorgehen, ohne dass er etwas einschaltet.
 - *Was zählt:* jede Aktion der laufenden Rotation, die der Job hat (Jobkategorie des Spielblatts, `IsInJob`), deren
-  Jobkategorie weder fehlt noch „Alle Klassen“ ist (Zeilen 0 und 1) und die zum laufenden Modus gehört (`IsPvP`), mit einer
-  eigenen Abklinggruppe neben dem GCD (Spielblatt `CooldownGroup`, `AdditionalCooldownGroup`). Ohne die beiden Spalten
-  stand in jeder der 118 Zeilen seines Uploads vom 16.11.2026 abends dieselbe Gruppe – Teleport, Rückführung, Entziffern,
-  Ausgraben und acht Fahrzeugaktionen (Kategorie „Alle Klassen“ oder keine) –, beim Weißmagier dazu PvP-Aktionen
-  (Wunder der Natur, Diablose); die Burst-Aktionen gingen darin unter (A855). Die Spalte `IsPlayerAction` trennt nicht:
-  Über alle 1491 PvE-Aktionen aus `ActionId.resx` (xivapi, 17.11.2026) tragen 245 Job- und Rollenaktionen mit eigener
-  Abklinggruppe sie falsch, darunter Sternenmuse, Sol-Bahamut, Phönix, Finishing Move und Umbral Draw – der Filter von A855
-  hätte gerade den Burst des Piktomanten und des Beschwörers ausgeblendet (A864). Die Jobspalte (`ClassJob`) trennt ebenso
-  wenig: Rollenaktionen haben keine, und Beastskin des Beastmasters steht unter dem Abenteurer.
-  Heilfähigkeiten bleiben: Steht ein Heil-oGCD bereit, während ein GCD heilt, kostet das einen Schadens-GCD. Ohne die Jobkategorie
-  nannte die Zeile beim Weißmagier Rollenaktionen anderer Rollen als „not asked" (Interject, Peloton; Upload vom
-  15.11.2026 nachmittags, A828), denn die Rotation führt die Rollenaktionen aller Rollen. Dazu gehören Abilities und GCDs mit eigenem Recast wie Technischer
-  Schritt. Ausgenommen sind Abwehr (`DefensiveValues`), Bewegung und alles außerhalb des Kampfes oder ohne Gegner in
-  Reichweite.
+  Jobkategorie weder fehlt noch „Alle Klassen“ ist (Zeilen 0 und 1) und die zum laufenden Modus gehört (`IsPvP`), mit
+  einer eigenen Abklinggruppe neben dem GCD – Abilities ebenso
+  wie GCDs mit eigenem Recast, etwa die Komplexe Choreographie. Die eigene Gruppe steht im Spielblatt in `CooldownGroup`; ein GCD mit eigenem Recast trägt die Gruppe des
+  GCD (58) in `AdditionalCooldownGroup` (Bohrer 5/58, Komplexe Choreographie 20/58), und keine Aktion hat 58 in
+  `CooldownGroup` und eine weitere Gruppe (xivapi v2, Suche über das ganze Aktionsblatt, 19.12.2026; Gegenprobe: dieselbe
+  Suche mit 5/58 findet Bohrer, Bioblaster, Makrokosmos). Ohne den Filter auf Jobkategorie und Modus stand in jeder der 118 Zeilen
+  seines Uploads vom 16.11.2026 abends dieselbe Gruppe – Teleport, Rückführung, Entziffern, Ausgraben und acht
+  Fahrzeugaktionen (Kategorie „Alle Klassen“ oder keine) –, beim Weißmagier dazu PvP-Aktionen (Wunder der Natur,
+  Diablose); die Burst-Aktionen gingen darin unter (A855). Die Spalte `IsPlayerAction` trennt nicht: Über alle 1491
+  PvE-Aktionen aus `ActionId.resx` (xivapi, 17.11.2026) tragen 245 Job- und Rollenaktionen mit eigener Abklinggruppe sie
+  falsch, darunter Sternenmuse, Sol-Bahamut, Phönix, Finishing Move und Umbral Draw – der Filter von A855 hätte gerade
+  den Burst des Piktomanten und des Beschwörers ausgeblendet (A864). Die Jobspalte (`ClassJob`) trennt ebenso wenig:
+  Rollenaktionen haben keine, und Beastskin des Beastmasters steht unter dem Abenteurer. Heilfähigkeiten bleiben: Steht
+  ein Heil-oGCD bereit, während ein GCD heilt, kostet das einen Schadens-GCD. Ohne die Jobkategorie nannte die Zeile
+  beim Weißmagier Rollenaktionen anderer Rollen als „not asked" (Interject, Peloton; Upload vom 15.11.2026 nachmittags,
+  A828), denn die Rotation führt die Rollenaktionen aller Rollen. Ausgenommen sind Abwehr (`DefensiveValues`), reine
+  Bewegung ohne Schaden und alles außerhalb des Kampfes oder ohne Gegner in Reichweite. Reine Hilfsaktionen eines Jobs
+  ohne Schaden (Analysieren (Gauge) beim Beastmaster) erscheinen mit „not asked“: Im Aktionsblatt trennt kein Feld sie
+  von Fähigkeiten mit Wirkung (A937). Preis: eine Angabe ohne Wirkung im Kampf in jeder Zeile des Beastmasters (TODO,
+  „BurstWatch führt reine Hilfsaktionen des Jobs“).
 - *Nur solange RSR spielt:* Spielt er selbst, ruht die Zählung (`DataCenter.IsActivated`). Ein Cooldown, den er
   liegen lässt, ist nicht der Rotation anzulasten, und die Zeile nennte ihn sonst als ihren.
 - *Wann gezählt wird:* solange eine Ladung bereit ist und die Aktion nicht kommt. Eine Zeile entsteht nur, wenn die Zeit
@@ -2994,14 +4027,14 @@ nimmt“, A961). Eine Ablehnung nach `CanUse` erscheint in der Zeile als „not 
   Fragt die Rotation die Aktion gar nicht, steht „not asked". Die Grundprüfung (`ActionBasicInfo.BasicCheck`) nennt die
   Teilprüfung, die abgelehnt hat, als `BasicCheck:<Teil>` – Stufe, Slot, MP, Nutzbarkeitsauskunft des Spiels, benötigter
   oder schon gegebener Status, Combo, Wirkzeit, Prüfung der Aktion, Prüfung der Rotation und die übrigen. Grund (A855):
-  Im Upload vom 16.11.2026 abends stand für Geistesgegenwart je Kampf rund hundertmal „BasicCheck“, und welche der rund
-  zwanzig Teilprüfungen das war, blieb offen; die Puppensitzung, die den späten ersten Burst klären soll, hätte an
-  derselben Stelle geendet. Ebenso nennt die Abklingprüfung (`ActionCooldownInfo.CooldownCheck`) ihren Teil als
-  `Cooldown:<Teil>`: Animationssperre (`AnimationLock`, vorübergehend nach jeder Aktion), keine Ladung (`NoCharge`),
-  zurückgehaltene Ladungen (`ChargesKept`: die Rotation fragt ohne `usedUp`, und die volle Ladung ist noch nicht in Sicht)
-  und die Abklingzeit selbst (`Recast`, `GcdRecast`). Beim Beastmaster standen im selben Upload Kampfhörner und Dressur
-  40 bis 90 s bereit, abgelehnt mit „Cooldown“ – ob Sperre oder zurückgehaltene Ladung, sagte die Zeile nicht. Die
-  Teilnamen sind feste Zeichenketten, der Pfad legt nichts an.
+  Im Upload vom 16.11.2026 abends stand für Geistesgegenwart je Kampf rund hundertmal „BasicCheck“, und welche
+  Teilprüfung das war, blieb offen; die Puppensitzung, die den späten ersten Burst klären soll, hätte an derselben
+  Stelle geendet. Ebenso nennt die Abklingprüfung (`ActionCooldownInfo.CooldownCheck`) ihren Teil als `Cooldown:<Teil>`:
+  Animationssperre (`AnimationLock`, vorübergehend nach jeder Aktion), keine Ladung (`NoCharge`), zurückgehaltene
+  Ladungen (`ChargesKept`: die Rotation fragt ohne `usedUp`, und die volle Ladung ist noch nicht in Sicht) und die
+  Abklingzeit selbst (`Recast`, `GcdRecast`). Beim Beastmaster standen im selben Upload Kampfhörner und Dressur 40 bis
+  90 s bereit, abgelehnt mit „Cooldown“ – ob Sperre oder zurückgehaltene Ladung, sagte die Zeile nicht. Die Teilnamen
+  sind feste Zeichenketten, der Pfad legt nichts an.
 - *Ort und Kosten:* `BurstWatch`, einmal je Frame im Kampf über die vorab gefilterte Liste der Rotation (einige Dutzend
   Aktionen, je ein Abklingvergleich). Je Ablehnung kommt ein Wörterbuchzugriff hinzu. Nichts wird je Frame angelegt;
   die Zeile entsteht einmal je Kampf.
@@ -3013,25 +4046,513 @@ nimmt“, A961). Eine Ablehnung nach `CanUse` erscheint in der Zeile als „not 
 - *Messweg:* Zeile „ready but unused over the fight: …" in `DefenseTrace.log`. Vorhersage `burst-held-traced` (A820):
   Nach jedem Kampf von mehr als einem GCD gibt es diese Zeile oder keine Aktion, die länger bereit stand.
 
+## Bewegungsaktionen: Landepunkt, Bewegungstyp, Zielwahl
+
+Welche Aktion eines Jobs bewegt und wo sie verdrahtet ist, steht in Konzept 05, „Bewegungsfähigkeiten“; hier steht, was jede
+Bewegungsaktion darf.
+
+**Sicherheit des Landepunkts (A313, A498, A934).** Mit „Check where movement actions land" (ab Werk an) fragt RSR vor
+jeder Bewegungsaktion BossModReborn, ob sie in einer Gefahrenzone endet, und vnavmesh, ob am Landepunkt Boden liegt
+(`ActionTargetInfo.CheckMovementSafety`; je Aktion abschaltbar mit
+„Skip the check where this movement action lands (BossModReborn, vnavmesh)", `SkipPositionSafetyCheck`).
+
+BossModReborn prüft den Landepunkt, nicht den Weg (`ActionPredicate.IsDashSafe`, Werkzeugquelle, gelesen am Stand
+100f4d5 vom 18.12.2026). Unsicher ist ein Sprung dort, wenn das Modul in dieser Phase jeden Sprung verbietet
+(`ForbidDashes`, etwa in Teilen von UCOB und von Lone Swordmaster), wenn der Landepunkt außerhalb der Arena liegt, wenn
+in einer Arena eigener Form die Wand zwischen Start und Landepunkt liegt – nur dort fragt es den Weg –, oder wenn der
+Landepunkt in einer verbotenen Zone oder einem vorübergehenden Hindernis liegt, gleich wann diese Zone trifft. Im
+Kampf: Ein Sprung durch eine Linie auf die sichere Seite geht, und steht der Spieler in einer Fläche, geht der Sprung
+hinaus, wenn er außerhalb jeder Fläche landet; ein Sprung, der in einer Fläche endet, die erst in zehn Sekunden trifft,
+bleibt aus wie einer in eine, die sofort trifft.
+
+Den Landepunkt gibt RSR je Art der Bewegung vor:
+- Sprung auf ein Ziel: der Rand seiner Trefferfläche auf der Linie zum Spieler, gefragt mit
+  `Hints.IsDashSafe(Spieler, Rand)`; steht der Spieler schon dort (0 Yalm), nichts zu prüfen. Den Boden dort prüft RSR
+  nicht (Arenagrenzen ohne BossMod-Modul, *Entscheidung*).
+- fester Sprung entlang der Blickrichtung: gefragt mit `Hints.IsFixedDashSafe(Weite, rückwärts)`; BossModReborn rechnet
+  den Landepunkt aus seiner Kopie von Position und Blickrichtung, RSR denselben Punkt für die Bodenprüfung. Die Weite
+  stammt aus dem Wirktext (`ActionSetting.BackstepDistance`) – Hell's Ingress und Smudge („Quickly dash 15 yalms
+  forward"), Aetherial Shift (ebenso), En Avant („Quickly dash 10 yalms forward"), Hell's Egress („… 15 yalms
+  backwards"), Elusive Jump („Executes a jump to a location 15 yalms behind you"). Die PvP-Sprünge tragen ihre Weite
+  ebenso (Konzept 25, „PvP: Bewegung“). Ohne bekannte Weite kein Landepunkt: mit BossModReborn abgelehnt, ohne es
+  erlaubt. Da die Prüfung im Kampf läuft (A498), ginge ein fester Sprung ohne Weite neben BossModReborn nie; deshalb
+  trägt jeder feste Sprung der Basisrotationen seine Weite.
+- Rücksprung vom Ziel (Displacement 15, Hissatsu: Yaten 10, Repelling Shot 10 Yalm, Wirktexte): weg vom Ziel um diese
+  Weite, gefragt mit `Hints.IsDashSafe(Spieler, Landepunkt)`, dazu die Bodenprüfung. Nicht `IsFixedDashSafe`: Der
+  Rücksprung führt weg vom Ziel, nicht entgegen der Blickrichtung, und bei abgeschaltetem „Auto face“ fallen beide
+  Punkte auseinander. Repelling Shot („Jump 10 yalms away from current target") ist ein solcher Rücksprung (A313): Als
+  fester Rückwärtssprung zielte es auf den Spieler selbst, was die Aktion nicht annimmt.
+- Bewegung zu einem platzierten Objekt (Regress zu Hell's Gate, Between the Lines zu Ley Lines, Retrograde in PvP zum
+  Pole Star): dessen Ort, gefragt mit `Hints.IsDashSafe`. Keine Bodenprüfung: Das Objekt liegt, wo der Spieler beim
+  Setzen stand.
+- Bewegung an einen Ort am Boden: der Ort, den die Zielwahl gesetzt hat („Bewegung zu einem Ort am Boden“), gefragt mit
+  `Hints.IsDashSafe`, dazu die Bodenprüfung.
+
+*Offen, mit Preis* (TODO, „Bewegungsaktionen: Zeit der Fläche am Landepunkt, Rand des Netzes, Sprung auf ein Ziel, Ort
+ohne Kandidaten“): BossModReborn wertet jede Zone am Landepunkt gleich, auch eine, die erst nach der Zone am Standort
+trifft. Steht der Spieler in einer Fläche und liegt der Landepunkt in einer zweiten, die später trifft, bleibt der
+Sprung aus, der ihn vor dem früheren Treffer rettet. Eine Zeit je Punkt gibt BossModReborn über seine Schnittstelle
+nicht heraus (`Hints.ForbiddenZonesNextActivation` nennt nur die früheste aller Zonen). Die Flächen, die gerade gewirkt werden, kennt RSRs eigener Treffertest mit ihrer Form (`DataCenter.AreaShapeReaches`: Kreis, Linie, Kegel, Ring), ihre Restzeit das laufende Wirken, heute für ein Gruppenmitglied, nicht für einen Punkt; eine Fläche ohne Wirkung, die nur BossModReborn aus dem Modul kennt, kennt er nicht. Konstruktion (C) unten. Preis bis dahin: Ein zurückgehaltener Sprung aus einer Fläche
+kostet ihren Treffer, nicht nur einen Sprung.
+
+*Optionen, Abwägung im Kampf und Falsifikation (Landepunkt oder Weg):*
+- (0) Nullvariante, keine Prüfung: Jeder Sprung geht, auch in eine angekündigte Fläche oder über eine Kante (Fall A498:
+  Hell's Ingress lief auf „Move Forward“ in eine Fläche). Stärke: Kein Sprung fällt aus. Schwäche: Ein Sprung, den RSR
+  drückt, trägt ihn in einen Treffer, den er ohne RSR nicht nähme. Verworfen nach „Sicherheit vor Schaden“.
+- (A) Landepunkt, wie BossModReborn ihn prüft und wie er heute gilt: Der Sprung geht, wenn sein Endpunkt außerhalb jeder
+  Fläche liegt. Stärke: Ein Sprung durch eine Linie auf die sichere Seite geht – im Kampf der Weg aus einer Fläche
+  heraus. Schwäche: Liegt der Endpunkt in einer zweiten Fläche, die später trifft als die am Standort, bleibt auch der
+  Sprung aus, der vor dem früheren Treffer rettet. Bedrohung: Trifft eine Fläche, die den Weg schneidet, während des
+  Sprungs, trifft sie ihn unterwegs [Schätzung: Ob der Server den Spieler während des Flugs an einem Zwischenpunkt
+  trifft, ist unbelegt].
+- (B) Weg: Der Sprung geht, wenn keine Fläche den Weg schneidet. Stärke: kein Treffer unterwegs. Schwäche: Steht er
+  selbst in einer Fläche, beginnt jeder Weg darin, und gerade der Sprung, mit dem er sie auf Befehl verlassen will,
+  bleibt aus; der Treffer kommt dann sicher. BossModReborn bietet diese Frage nicht an; RSR müsste die Flächen selbst
+  gegen den Weg schneiden.
+- (C) Konstruktion: Landepunkt; steht er in einer Fläche, geht der Sprung, wenn der Landepunkt außerhalb jeder Fläche
+  liegt oder in einer, die später trifft als die am Standort. Sie bringt den Nutzen von A, die Flucht aus der Fläche,
+  auch in die später treffende Fläche, und sperrt den Sprung in einen früheren Treffer; der Preis von B, der Treffer
+  unterwegs, bleibt nur, falls der Server unterwegs trifft.
+- *Abwägung:* (C) überwiegt; offen im TODO, „Bewegungsaktionen: Zeit der Fläche am Landepunkt, Rand des Netzes, Sprung
+  auf ein Ziel, Ort ohne Kandidaten“. Ein ausgebliebener Sprung kostet einen Moment am Ziel, ein Sprung in die Fläche
+  ihren Treffer; deshalb wiegt die Flucht aus der Fläche schwerer als ein verschobener Sprung.
+- *Falsifikation:* (1) Kein Defekt? Widerlegt am Fall A498. (2) Option falsch? (C) wäre falsch, wenn der Server
+  unterwegs trifft; dann gälte für eine Fläche, die während des Flugs trifft, der Weg. Prüft: im ACT-Mitschnitt ein
+  Flächentreffer (Zeile 21/22) auf den Spieler innerhalb der Animationssperre eines Sprungs, an einer Stelle zwischen
+  Start und Landepunkt. (3) Ausgeliefert, und nichts ändert sich? Wenn BossModReborn kein Modul hat und keine Fläche
+  kennt – dann prüft nur der Boden („Arenagrenzen ohne BossMod-Modul“) – oder wenn er den Schalter abschaltet.
+- *Messweg:* die Spurzeile „movement check: … held - …“ je Ablehnung; im Mitschnitt ein Flächentreffer nach einem
+  Sprung, den RSR drückte (Zeile 21 des Sprungs, dann Zeile 21/22 der Fläche auf ihn).
+
+*Endpunkt für feste Sprünge:* BossModReborns `Hints.IsFixedDashSafe` nimmt Weite und Richtung aus der Blickrichtung,
+nicht zwei Punkte; RSR abonniert ihn mit dieser Signatur (`BossModUpdater`, `(float, bool)`). Grund: Mit zwei Punkten
+abonniert (`(Vector3, Vector3)`, Upstream `33e6acb1f`, 07.05.2026) schlug jeder Aufruf fehl, der sichere Wrapper
+lieferte „unsicher", und solange BossModReborn lief, ging kein fester Sprung und kein Rücksprung.
+
+Ein fester Sprung hat kein Ziel (Reichweite und Wirkradius 0 in den Blättern). Für solche Aktionen gibt die Zielwahl
+sofort den Spieler zurück (`FindTarget`), und die Prüfung sitzt deshalb in diesem Pfad selbst. Grund (Fall A498): Stand
+sie nur hinter ihm, wurde kein fester Sprung im Kampf geprüft; Hell's Ingress lief auf „Move Forward" in eine
+angekündigte Fläche, während das Aktionsfenster „Fail" zeigte. Im Kampf: Auf einen Bewegungsbefehl bleibt der feste
+Sprung aus, solange die Prüfung ihn ablehnt. Der Befehl gilt weiter, solange seine Dauer läuft
+(„Special state duration", ab Werk 3 s); vergeht die Fläche oder dreht sich der Spieler in der Zeit, geht der Sprung,
+sonst gar nicht.
+
+**Arenagrenzen ohne BossMod-Modul** (sein Auftrag vom 19.11.2026: „wie erkennt man aber diese umrandungen bei inhalten
+ohne bmr? über das gelände? über vnavmesh? konzept im vollen kritischen loop mit antithese und research“; A934).
+
+*Sachstand.* Es gilt die Prüfung aus „Sicherheit des Landepunkts“ (gespeichert als `BmrSafetyCheckAuto`). BossModReborn
+antwortet aus der Arena seines Moduls; ohne Modul gilt seine Vorgabe, ein Quadrat von 30 Yalm Halbbreite um den Spieler
+(`AIHints.DefaultBounds`, 8d5ff8e21), und ohne BossModReborn ist jeder Landepunkt für diese Frage sicher
+(`DataCenter.IsFixedDashSafe`). Den Abgrund und das Loch im Boden kennt die Bodenprüfung über vnavmesh, mit und ohne
+Modul (`DataCenter.FloorAt`): Ein Landepunkt ohne Boden gilt als unsicher, ein unbekannter (kein vnavmesh, kein Netz,
+der Spieler selbst nicht auf dem Netz) als sicher. Im Kampf: Ohne Modul springt Elusive Jump, Hell's Egress,
+Displacement, Repelling Shot oder Hissatsu: Yaten rückwärts, En Avant, Smudge oder Aetherial Shift vorwärts nicht über
+eine Kante, unter der vnavmesh keinen Boden kennt; eine Todeswand ohne Modul kennt keine der beiden Prüfungen (O3; TODO,
+„Todeswand ohne BossMod-Modul lernen“). Rückstöße betrifft das nicht: Arm's Length und Surecast gehen auf jeden
+gelisteten Rückstoß, der den Spieler erreicht (Konzept 13,
+„Ein gelisteter Rückstoß zählt nur, wenn er den Spieler erreicht“, A701).
+
+*Grundlagen (Quellen, 19.11.2026).*
+- *Wie das Spiel den Rand führt:* drei Arten. Ein Abgrund, wo der Boden endet; eine unsichtbare Wand, die nur hält; eine
+  Todeswand am Rand, die beim Pull entsteht. Die Todeswand ist ein Objekt in der Mitte (BossModReborn 8d5ff8e21 führt es
+  als „Deathwall“, 43 Dateien) und trifft mit einer namenlosen Ringaktion ohne Wirkzeit; ihr Blatt nennt den Ring als
+  Form (`CastType` 10) und den äußeren Radius (`EffectRange` 30 oder 60), nicht den inneren, also nicht den Rand (Action
+  24246, 24711, 41400, 49557 u. a., xivapi). Ihr Name steht nur in BossModReborns Listen, nicht im Spielblatt.
+- *vnavmesh* (awgil/ffxiv_navmesh 38d2a24, 06.11.2026) baut sein Netz aus der Kollision der Zone: Löcher in Arenen
+  (Materialbit 0x2000000) und unsichtbare Zonenwände sind nicht begehbar. Über IPC fragt man `Nav.IsReady` und
+  `Query.Mesh.IsPointOnMesh(Punkt, halbe Höhe, auch Unerreichbares)`: ob unter einem Punkt Netz liegt. Eine Todeswand
+  kennt es nicht – sie ist keine Kollision; keine Stelle im Quelltext nennt sie.
+- *BossModReborn* führt jede Arena von Hand je Modul (`ArenaBounds`), die Todeswand meist als Änderung der Arena beim
+  Pull; ohne Modul hat es keine.
+- *Seine Mitschnitte* (20 Dateien, 10. bis 19.11.2026): keine der 20 Todeswand-Aktionen, die BossModReborn kennt, traf ihn
+  oder ein Mitglied; kein Tod durch Sturz. Gemessen, wie oft die Lage eintrat: nie – sie zählt über alle Inhalte, nicht
+  über seine Abende (CLAUDE.md, „Maßstab“).
+
+*Optionen.*
+- *O0 Nullvariante:* unverändert. Ohne Schalter und ohne Modul springt RSR blind.
+- *O1 Schalter ab Werk an:* die bestehende Prüfung läuft immer; mit Modul kennt sie Rand und Flächen.
+- *O2 Boden über vnavmesh:* unter dem Landepunkt muss Netz liegen; zuvor die Gegenprobe, dass unter dem Spieler selbst
+  Netz liegt – sonst beschreibt das Netz diese Arena nicht (eine Plattform, die erst im Kampf erscheint), und die Frage
+  bleibt offen (Lücke am Rand: siehe Abwägung, O2).
+- *O3 Todeswand lernen:* trifft eine namenlose Ringaktion ohne Wirkzeit und ohne Omen ein Mitglied, liegt der Rand
+  innerhalb seines Abstands zur Quelle; Mitglieder, die sie nicht traf, liegen innen. Je Gebiet gelernt.
+- *O4 Ohne Modul in einem Bosskampf kein fester Sprung.*
+
+*Abwägung im Kampf.*
+- *O1:* Stärke: Jeder Sprung eines Moduls geht nicht mehr in eine angekündigte Fläche oder über den Rand. Schwäche: Ein
+  Sprung, den eine Fläche sperrt, bleibt aus (eine Fläche, die den Weg nur kreuzt, sperrt ihn nicht; „Sicherheit des Landepunkts“)
+  – der Nahkämpfer erreicht das Ziel einen Moment später, ein Rücksprung mit Proc (Elusive Jump, Hell's Egress) fällt,
+  solange die Fläche liegt. Seine Regel „Sicherheit vor Schaden“ und das Text-Code-Gebot (dieser Abschnitt sagt
+  „vor jeder Bewegungsaktion“) sprechen für an.
+- *O2:* Stärke: ein Abgrund oder ein Loch im Boden ohne Modul und mit Modul, dessen Arena das Loch nicht kennt. Schwäche:
+  braucht vnavmesh mit geladenem Netz für das Gebiet; ohne es prüft nur BossModReborn. Netz endet einen halben Yalm vor der Kante
+  (Agentenradius): ein Sprung bis knapp an die Kante bleibt aus – der Preis ist ein Sprung, nicht ein Leben. Daraus
+  folgt aber auch: Steht der Spieler selbst im letzten halben Yalm vor einer Kante, liegt unter ihm kein Netz, die
+  Gegenprobe schlägt fehl, und jeder Landepunkt gilt als unbekannt und damit sicher – gerade in der Stellung, in der
+  ein Rücksprung über die Kante am wahrscheinlichsten ist (unbelegt, ob `IsPointOnMesh` waagerecht eine Toleranz hat).
+  Ebenso fehlt der Wert der halben Höhe der Abfrage und die Lage Rampe oder Treppe. *Offen, mit Preis* (TODO, „Bewegungsaktionen: Zeit der Fläche am Landepunkt, Rand des Netzes, Sprung auf ein Ziel, Ort ohne Kandidaten“):
+  Konstruktion – liegt unter dem Spieler kein Netz, sucht die Gegenprobe den nächsten Netzpunkt im Umkreis des
+  Agentenradius; die halbe Höhe hergeleitet aus der größten Stufe, die ein Sprung überwindet.
+- *O3:* Stärke: kennt die Todeswand nach dem ersten Treffer. Schwäche: der erste Treffer, und in seinen Mitschnitten
+  trat die Lage nie ein; ein Ring ohne Wirkzeit ist auch manche gewöhnliche Mechanik (Bedrohung: falsch gelernter Rand
+  sperrt Sprünge in der Mitte). Ohne einen beobachteten Fall fehlt die Anforderung, an der sich die Regel messen ließe.
+- *O4:* Jeder Sprung fiele auch auf sicherem Boden weg, ohne dass dort ein Rand bekannt ist.
+
+*Antithesen.* (1) *Kein Defekt:* Er springt selten, BossModReborn hat für fast jeden Inhalt seines Profils ein Modul –
+widerlegt für die Lage mit abgeschalteter Prüfung: Dann fragt RSR auch mit Modul nicht; deshalb steht sie ab Werk an.
+(2) *O2 falsch:* Das Netz kennt keine Plattformen, die eine Phase bringt – abgefangen durch die Gegenprobe am eigenen
+Standort. (3) *Ausgeliefert, und nichts ändert sich:* Ohne vnavmesh oder ohne Netz für das Gebiet antwortet O2 nicht.
+Bei ihm läuft vnavmesh und lädt beim Gebietswechsel sein Netz (Dalamud-Protokoll vom 16.11.2026,
+„Starting transition … to 'ffxiv/…'“); offen bleibt, ob es das Netz einer Instanz rechtzeitig fertig hat – bis dahin
+antwortet es „nicht bereit“, und es gilt O1 allein (TODO,
+„Bewegungsaktionen: Zeit der Fläche am Landepunkt, Rand des Netzes, Sprung auf ein Ziel, Ort ohne Kandidaten“). Eine Todeswand ohne Modul bleibt unbekannt (O3; TODO, „Todeswand ohne BossMod-Modul lernen“).
+
+*Entscheidung.* O1 und O2 zusammen, O3 als offene Arbeit mit Auflösungsbedingung: der erste beobachtete Treffer einer
+Todeswand ohne Modul. Umgesetzt wie unter *Sachstand* beschrieben. Geprüft werden auf Boden der feste Sprung, der
+Rücksprung vom Ziel und der Ort am Boden; ein Sprung auf ein Ziel nicht, mit der Begründung, er ende bei dem, der auf
+dem Boden steht. Diese Prämisse ist unbelegt – ein Gegner kann neben der Plattform stehen oder über einer Lücke schweben
+–, und den Landepunkt am Rand seiner Trefferfläche rechnet RSR ebenso selbst („Sicherheit des Landepunkts“, Sprung auf
+ein Ziel) (offen,
+„Bewegungsaktionen: Zeit der Fläche am Landepunkt, Rand des Netzes, Sprung auf ein Ziel, Ort ohne Kandidaten“).
+
+*Am Effekt, an Textur oder Mesh erkennen?* (sein Hinweis und Vorschlag vom 20.11.2026: „meist enteht in der
+anfangsphase dort ein vfx, um den rand optisch anzuzeigen oder die texturbeschaffenheit oder meshes sind ort anders
+(stecheln, zacken …). kann man das erkennen?“; sein Hinweis desselben Tages: „manche arenen sind eckig, andere rund,
+einige haben sonderformen“; A935.)
+- *Was der Client führt* (FFXIVClientStructs 80cb4a7b, 10.11.2026): Das Layout der Zone hält seine Teile getrennt nach
+  Art, darunter Effekte (`VfxLayoutInstance`: Lage, Drehung, Größe, Prüfsumme des Pfads), Gruppen mit Zeitleiste
+  (`SharedGroupLayoutInstance`: Lage, laufende Zeitleiste), Modelle (`BgPart`) und Kollision. Ein Rand, der beim Pull
+  erscheint, ist im Client ein Effekt oder eine Gruppe, die ein Kartenereignis einschaltet (ACT-Zeile 257).
+- *Was das sagt:* *dass* und *wo* etwas erscheint – der Mittelpunkt aus der Lage –, nicht, *wie weit* es reicht und
+  welche Form es hat. Die Ausdehnung steckt in der Effektdatei (Emitter, Partikel), und die sichtbare Linie ist nicht
+  zwingend die Linie, an der der Server trifft. Seine Formen – eckig, rund, Sonderform – lassen sich aus Lage und Größe
+  nicht ablesen.
+- *Beleg aus dem Vorbild:* BossModReborn (8d5ff8e21) liest dasselbe Ereignis (`OnMapEffect`/`OnEventEnvControl`, 237
+  Module, gezählt am 20.11.2026) und trägt die Form danach von Hand ein – `new ArenaBoundsSquare(20f)` in D062Amalgam;
+  kein Modul leitet sie aus dem Effekt ab.
+- *In seinen Mitschnitten* (die 20 vom 10. bis 19.11.2026, gezählt am 20.11.2026): Kartenereignisse in fast jedem
+  Inhalt, hundertfach (Second Board 1278, M4 400, Pilgrim's Traverse 91–100 288) – auch Licht, Plattformen, Türen;
+  allein ist das Ereignis kein Rand.
+- *Textur und Mesh (Stacheln, Zacken):* Das sind Modelle mit Material zum Zeichnen. Die Materialbits der Kollision, die
+  vnavmesh auswertet, heißen Durchflug, nicht landbar, nicht begehbar, Angelplatz – kein Schaden [Schätzung: Das Spiel
+  führt Schaden am Rand nur am Server; belegt ist, dass weder vnavmesh noch BossModReborn ein solches Bit lesen]. Haben sie Kollision, stehen sie in vnavmeshs Netz und gelten als
+  nicht begehbar; dann deckt sie die Bodenprüfung (*Sachstand*).
+- *Was die Grenze wirklich verrät:* der Treffer. Eine Todeswand trifft mit einer Ringaktion ohne Wirkzeit und ohne
+  Namen im Spielblatt; ihr Ursprung ist die Mitte. In seinen Mitschnitten trafen 452 verschiedene ungewirkte
+  Gegneraktionen Spieler, darunter 4 Ringe, alle mit Namen (Bastion of Twilight, Bog Bequest, Rapid Rotary, Growing
+  Circles of Ablution) – keine Todeswand. In seinen Mitschnitten trennte der fehlende Name beides (4 von 4); ob das über
+  alle Inhalte gilt, ist Annahme und wird an der Zeile „arena edge“ geprüft.
+- *Daraus O3 in einer Form, die jede Form trägt:* je Gebiet die Trefferpunkte einer namenlosen Ringaktion ohne Wirkzeit,
+  um ihren Ursprung nach Richtung geordnet (Winkelsektoren); ein Landepunkt im selben Sektor mindestens so weit draußen
+  gilt als unsicher. Eckig, rund und Sonderform ergeben je Sektor ihren eigenen Abstand.
+- *Entscheidung:* Kein Erkennen am Effekt oder an der Textur – beides sagt nicht, wo die Grenze liegt. Als ersten
+  billigen Kontakt zur Laufzeit schreibt RSR jeden solchen Treffer einmal je Aktion und Gebiet in die Spur
+  („arena edge: …“, `ArenaEdgeWatch`); die Lernregel nach Sektoren folgt, wenn die Zeile im Spiel erscheint und ihre
+  Annahmen trägt (Ursprung in der Mitte, kein Name). Antithesen: (1) *kein Defekt* – richtig für Inhalte mit Modul,
+  nicht für neue Inhalte in den Tagen nach einem Patch, bevor BossMod Module hat; (2) *Option falsch* – eine namenlose
+  Ringaktion, die kein Rand ist, lernte einen falschen Rand; die Spur zeigt das, bevor eine Regel danach handelt; (3)
+  *ausgeliefert, und nichts ändert sich* – trifft der Rand niemanden, entsteht keine Zeile; das ist der erwünschte Fall.
+
+| Anforderung | Kriterium | Stelle | Beleg | Messweg |
+|---|---|---|---|---|
+| Kein Sprung von RSR über einen Abgrund | Landepunkt ohne Netz → abgelehnt | `ActionTargetInfo.MovementSafety`, `DataCenter.FloorAt` | vnavmesh `IsPointOnMesh` | Spurzeile „… lands where vnavmesh has no floor“ |
+| Jede Ablehnung lesbar, ohne Flut | je Aktion und Grund eine Zeile je Gebiet, auch wenn mehrere Sprünge im selben Frame abgelehnt werden | `ActionTargetInfo.TraceRefusal` | – | Spurzeile „movement check: … held - …“ |
+| Kein falscher Abbruch auf unbekanntem Boden | Spieler nicht auf dem Netz → keine Antwort | `DataCenter.FloorAt` | Gegenprobe | keine Ablehnung aus diesem Grund, wo er steht |
+| Prüfung ab Werk | Schalter an | `Configs.CombatAndTarget` | seine Regel „Sicherheit vor Schaden“ | Einstellungsfenster |
+
+**Welche Aktion bewegt, sagen die Blätter** (`Action.AffectsPosition`). `check_movement_types.py` hält jede Aktion des
+PvE und des PvP mit diesem Merkmal gegen einen Bewegungstyp in ihrer Basisrotation: jede Jobaktion, der Blaumagier
+eingeschlossen, und jede Inhaltsaktion, die eine Rotation wirkt (Phantomjobs in Kreszentia, Bozja, Quest-Gefechte); eine
+ohne Typ fällt in der CI. Upstream setzte den Typ in 7.5.7.14 für Dragonfire Dive, Stardiver und Forked Raiju, die ihn
+im Fork schon trugen (A174); En Avant, Smudge, Aetherial Shift und Elusive Jump hatten keinen und gingen auf den
+Bewegungsbefehl ungeprüft.
+
+Den Blaumagier und die Inhaltsaktionen erfasst die Prüfung, weil beide zu seinem Profil gehören (A519). Ohne sie blieben
+ungeprüft (Fall A519):
+- *Gewissenstritt (J Kick) und Rasender Sturz (Flying Frenzy)*, Blaumagier, „Delivers a jumping physical attack to
+  target". Die Rotation wirkt Gewissenstritt im Mondflöten-Fenster und Rasenden Sturz als Flächenfüller, aus jedem
+  Abstand in Reichweite (25 und 20 Yalm), ohne Prüfung des Landepunkts.
+- *Treten (Phantom Kick)*, Phantommönch, „Leap towards your target". Ab Werk aus. Eingeschaltet galt nur die eigene
+  Grenze der Phantom-Rotation (ab Werk 5 Yalm), nicht „Only use damaging gap closers within this distance".
+- *Kreszenter Schritt (Occult Featherfoot)*, Phantomwaldläufer, „Quickly dash 15 yalms forward". Lief auf „Move
+  Forward" in eine angekündigte Fläche wie En Avant im Fall A498.
+
+Es gilt:
+- Die drei Sprünge auf das Ziel sind `HostileMovingAttack` und tragen die Grenze „Only use damaging gap closers within
+  this distance" (`GapCloserAllowed` in der Basisrotation, wie Intervene und die Ansturme des Beastmasters, A358). Die
+  Grenze der Phantom-Rotation bleibt als zweite Obergrenze.
+- Kreszenter Schritt ist ein fester Sprung mit 15 Yalm aus dem Wirktext.
+- Im Kampf: Gewissenstritt und Rasender Sturz gehen erst, wenn der Blaumagier nah genug am Ziel steht (ab Werk bis
+  einschließlich 3 Yalm), auf einen Bewegungsbefehl, im Countdown oder wenn er sie selbst drückt; sonst bleiben sie
+  bereit, und im Mondflöten-Fenster fehlt dann Gewissenstritt. Warum RSR Quasar nicht an seiner Stelle nutzt, steht in
+  Konzept 01, „BLU“. Die Prüfung des Landepunkts läuft mit „Check where movement actions land" („Sicherheit des Landepunkts“);
+  die Abstandsgrenze gilt immer.
+
+Ausnahmen, je mit Grund im Skript:
+- Rescue: bewegt das Gruppenmitglied, nicht den Spieler.
+- Steadfast Stance (Phantomtänzer): RSR wirkt es nur auf den Spieler. Den Ansturm gibt es nur auf ein Gruppenmitglied.
+- Night Stallion (Quest-Gefecht): Die Weite des Rutschens nennt kein Text, und ohne Weite lehnte die Prüfung neben
+  BossModReborn ab.
+- Lost Seraph Strike: Bozja liegt außerhalb seines Profils und kommt in keinem seiner Mitschnitte vom 25.10. bis
+  03.11.2026 vor. Erfasst, nicht bearbeitet.
+
+**Bewegung zu einem Ort am Boden** (`SpecialActionType.GroundTargetMove`, A520): Böse Ahnung (Loom, Blaumagier),
+Shukuchi (Ninja) und Cloud Skim (Beastmaster, alle fünf Fassungen) bewegen den Spieler zu einem Ort, den die Aktion setzt
+(„Move quickly to the specified location", „… in the selected direction").
+- *Fall A520, ohne Bewegungstyp und ohne Bewegungszielwahl:* Böse Ahnung galt als Bodenheilung (`IsFriendly`) und landete
+  auf „Move Forward" an einem gespeicherten Punkt, an der Arenamitte, unter dem Boss oder bei einem Gruppenmitglied.
+  Shukuchi, das die Ninja-Basisschicht auf „Move Forward" wirkt (`MoveForwardAbility`), lief in die Platzierung der
+  Flächenangriffe, also auf Gegner. Beide ohne Prüfung des Landepunkts.
+- *Gebaut:* Die Zielwahl für Bewegung (`TargetType.Move`, `FindTargetAreaMove`) setzt den Ort. Mit „Move as far as
+  possible with ground-targeted movement actions" (ab Werk aus) liegt er in voller Reichweite in Blickrichtung oder zur
+  Bildschirmmitte („Aim movement actions at the screen center"). Sonst liegt er beim entferntesten Mitspieler oder Gegner
+  im Kegel vor ihm („Movement target angle"), in Reichweite der Aktion. Was ab Werk geschieht, wenn niemand im Kegel
+  steht, und ob ein Gegner zählt, der noch nicht kämpft, sagt das Konzept nicht (offen, „Bewegungsaktionen: Zeit der Fläche am Landepunkt, Rand des Netzes, Sprung auf ein Ziel, Ort ohne Kandidaten“; Konstruktion – ohne
+  Kandidaten volle Reichweite in Blickrichtung wie mit der Option; Kandidaten sind Mitspieler und Gegner im Kampf). Der Ort selbst wird geprüft (`MovementSafety`, wie beim Objekt-Sprung). Drückt er die Aktion selbst, fängt RSR sie nicht ab
+  (`ActionQueueManager`): Den Ort, den er setzt, ersetzte sonst die Zielwahl.
+- *Die Grenze im Kegel:* Die Zielwahl für Bewegung liest „Only use damaging gap closers within this distance" (ab Werk
+  3 Yalm) nicht. Ihr Text nimmt den Bewegungsbefehl aus („Not limited: a move-forward command"), und diese Zielwahl läuft nur
+  auf ihn: für die Bodenziele, für die Sprünge mit Schaden (`HostileMovingAttack`) und für Freundessprünge ohne
+  Fokus. Upstream setzte die Grenze dort im Oktober 2026 (6b52e1dfd). Der Text bindet: Dort begrenzt nur die Reichweite
+  der Aktion (A520). Im Kampf: Auf „Move Forward" springen Intervene, Gewissenstritt oder Icarus ohne Fokus auf den
+  entferntesten Kandidaten im Kegel, nicht nur auf einen bis 3 Yalm. Vorstöße auf Gegner (`HostileMovingForward`) nehmen
+  auf den Befehl dein Ziel.
+
+*Optionen, Abwägung im Kampf und Falsifikation (Ort am Boden):*
+- (0) Nullvariante, die Zielwahl einer Bodenheilung (Fall A520): Der Ort lag an einem gespeicherten Punkt, an der
+  Arenamitte, unter dem Boss oder bei einem Gruppenmitglied; Shukuchi lief in Gegner. Verworfen: Der Sprung trägt ihn an
+  einen Ort, den er nicht wollte.
+- (A) Gebaut: der entfernteste Kandidat im Kegel, in Reichweite der Aktion. Stärke: Der Ort liegt bei einem Mitspieler
+  oder Gegner, also dort, wo jemand steht. Schwäche: Ohne Kandidaten ist der Ort nicht festgelegt; zählt ein Gegner, der
+  noch nicht kämpft, zieht der Sprung ihn ins nächste Rudel. Bedrohung: Steht der entfernteste Kandidat in einer Fläche,
+  lehnt die Prüfung des Landepunkts ab, und der Befehl bleibt aus, obwohl ein näherer Kandidat sicher wäre.
+- (B) Volle Reichweite in Blickrichtung (die Option „Move as far as possible …“): Stärke: die Weite, die „Move Forward“
+  verlangt, ohne Kandidaten. Schwäche: Der Ort hat keinen Bezug zur Arena; ihn hält nur die Bodenprüfung („Arenagrenzen
+  ohne BossMod-Modul“).
+- (C) Konstruktion: Kandidaten sind Mitspieler und Gegner im Kampf; es gilt der entfernteste, dessen Weg die Prüfung
+  besteht; ohne Kandidaten volle Reichweite in Blickrichtung wie (B). Sie bringt den Bezug von A und die Weite von B und
+  beseitigt die Bedrohung von A. Überwiegt; offen im TODO, „Bewegungsaktionen: Zeit der Fläche am Landepunkt, Rand des Netzes, Sprung auf ein Ziel, Ort ohne Kandidaten“.
+- *Falsifikation:* (1) Kein Defekt? Widerlegt am Fall A520. (2) Option falsch? Wäre sie, wenn „Move Forward“ einen
+  festen Weg in Blickrichtung meint und kein Ziel; dann gälte B immer. Dagegen: Der Text der Zielwahl für Bewegung nennt
+  den Kegel als Zielwahl, und B bleibt als Option für den, der es so will. (3) Ausgeliefert, und nichts ändert sich?
+  Wenn er diese Aktionen selbst drückt: Dann setzt er den Ort, und RSR fängt sie nicht ab – gewollt.
+- *Messweg:* die Spurzeile „movement check: … held - …“ für Böse Ahnung, Shukuchi und Cloud Skim; im ACT-Mitschnitt die
+  Position nach der Aktion (Quelle x/y der nächsten eigenen Zeile 21) gegen die Positionen der Kandidaten.
+
+**Nach einem Sprung zum Ziel kein Fernangriff** (`MeleeRangedAfterMove`, Upstream). Die Fernangriffe mit diesem Typ –
+Piercing Talon, Throwing Dagger, Lightning Shot, Writhing Snap, Enpi, Shield Lob, Tomahawk, Harpe; beim Dunkelritter ist
+Unmend nicht so markiert (Upstream 94f91a16e, 31.05.2026, im selben Commit wie die Eröffnung mit Unmend 1 s vor dem
+Pull, die ohne den Typ auch aus der Nahkampfreichweite fällt) – bleiben einen Zug aus, wenn die letzte Aktion den
+Spieler zum Ziel oder nach vorn bewegt hat – dort ist er jetzt im Nahkampf, und die Entfernung von vorher wählte sonst
+den schwächeren Fernangriff. Welche Aktion das ist, sagt ihr Bewegungstyp (`IActionHelper.LastActionMovedForward`). Ein
+Rücksprung zählt nicht: Nach Elusive Jump ist Piercing Talon gerade die Folge, die der Sprung freischaltet. Drei Lagen
+trägt diese Begründung nicht: Unmend ist nicht markiert, obwohl der Dunkelritter mit Shadowstride ebenso zum Ziel
+springt (nach Shadowstride käme Unmend mit 150 Potenz statt eines Nahkampf-GCD); ein Sprung nach vorn bringt nicht in
+den Nahkampf (Hell's Ingress trägt 15 Yalm, Harpe reicht 25); und Hell's Ingress schaltet Harpe ebenso frei wie Elusive
+Jump Piercing Talon („Next Harpe can be cast immediately“, xivapi, 17.12.2026). Was „einen Zug“ hier heißt – eine
+GCD-Wahl oder mehr –, ist nicht festgelegt.
+*Offen, mit Preis* (TODO, „Fernangriff nach einem Sprung: Unmend, Sprung nach vorn ohne Nahkampf, Hell's Ingress“):
+Konstruktion – die Fernangriffe bleiben für die nächste GCD-Wahl aus, wenn die letzte Aktion den Spieler auf sein Ziel
+getragen hat; ein fester Sprung nach vorn zählt nur, wenn der Spieler danach in Nahkampfreichweite steht; ein Sprung,
+der den Fernangriff freischaltet, zählt nie; Unmend trägt den Typ, und die Mindestentfernung von 3 y gilt nicht im
+Countdown, damit die Eröffnung mit Unmend aus der Nahkampfreichweite bleibt. Preis bis dahin: Der Schnitter nach Hell's
+Ingress außerhalb des Nahkampfs lässt den sofortigen Harpe (300) aus.
+
+*Optionen, Abwägung im Kampf und Falsifikation (Fernangriff nach dem Sprung):*
+- (0) Nullvariante, die Regel entfällt: Nach einem Sprung zum Ziel wählt die Entfernung von vorher den Fernangriff, und
+  im Nahkampf fällt ein Fernangriff statt eines Nahkampf-GCD, je Sprung einmal.
+- (A) Gebaut (Upstream): Sperre nach dem Bewegungstyp der letzten Aktion. Stärke: kein Fernangriff im Nahkampf nach
+  einem Sprung zum Ziel. Schwäche: die drei Lagen dieses Abschnitts – Unmend ohne Sperre, Sperre nach einem Sprung nach
+  vorn ohne Nahkampf, Sperre des freigeschalteten Harpe.
+- (B) Konstruktion aus *Offen, mit Preis*: Sperre für die nächste GCD-Wahl nach einem Sprung, der ihn auf sein Ziel
+  trug; ein fester Sprung nach vorn zählt nur mit Nahkampfreichweite danach; ein Sprung, der den Fernangriff
+  freischaltet, zählt nie; Unmend trägt den Typ, die Mindestentfernung gilt nicht im Countdown. Sie behält die Stärke
+  von A und beseitigt alle drei Schwächen. Ob ein Fernangriff vor dem Pull aus der Nahkampfreichweite auch bei Krieger
+  und Revolverklinge richtig ist, die heute 3 y verlangen, ist unbelegt und Teil desselben TODO-Eintrags.
+- (C) Die Entfernung nach der Landung messen statt den Bewegungstyp zu lesen: trifft die Ursache, die veraltete
+  Entfernung, unmittelbar. Schwäche: Wann der Client die Position nach dem Sprung führt, ist unbelegt; führt er sie zur
+  nächsten GCD-Wahl schon, braucht es keine Sperre, führt er sie später, misst (C) die alte.
+- *Abwägung:* (B) überwiegt, bis belegt ist, wann die Position steht; dann entscheidet sich zwischen (B) und (C). Offen
+  im TODO, „Fernangriff nach einem Sprung: Unmend, Sprung nach vorn ohne Nahkampf, Hell's Ingress“.
+- *Falsifikation:* (1) Kein Defekt? Widerlegt an den Wirktexten: Hell's Ingress trägt 15 Yalm, Harpe reicht 25, und
+  Hell's Ingress schaltet Harpe frei. (2) Option falsch? (B) wäre überflüssig, wenn die Position zur nächsten GCD-Wahl
+  schon stimmt. Prüft: im ACT-Mitschnitt nach einem Sprung zum Ziel der Abstand zwischen Quelle und Ziel der nächsten
+  eigenen Zeile 21 und welche Aktion fiel. (3) Ausgeliefert, und nichts ändert sich? Wenn nach jedem Sprung der
+  Nahkampf-GCD ohnehin vor dem Fernangriff steht; dann wirkt nur der Teil für Hell's Ingress.
+- *Messweg:* im ACT-Mitschnitt ein Fernangriff mit diesem Typ als erste GCD nach einem eigenen Sprung, mit dem Abstand
+  Quelle–Ziel aus Zeile 21; ein Harpe nach Hell's Ingress außerhalb des Nahkampfs.
+
+**Eine Prüfung, zwei Leser** (A465, für feste Sprünge A498). Das Aktionsfenster („BMR Safetycheck")
+zeigt das Ergebnis und den Grund der Prüfung, die im Kampf entscheidet (`ActionTargetInfo.MovementSafety`), ohne eine
+Ablehnung zu buchen.
+`CheckMovementSafety` bucht sie für das Protokoll. Das Fenster rechnet die Prüfung nicht selbst nach: Eine eigene
+Rechnung kannte die Regel „am Ziel ist ein Sprung nur Schaden" nicht und zeigte „Fail" für einen Gapcloser, den RSR im
+Kampf drückte (Fall A465).
+
+### Abstand für Sprungangriffe
+
+„Only use damaging gap closers within this distance" (ab Werk 3 Yalm) begrenzt jeden Angriff, der den Spieler auf sein
+Ziel trägt; dass die Grenze seine Entscheidung bleibt, steht in Konzept 18, „Ziele“. Sie gilt einschließlich, wie
+„within" sagt: Steht sie auf 0 Yalm, geht ein Sprung auf ein Ziel, das er schon berührt – dann ist er nur Schaden
+(seine Regel; A528).
+
+**Eine Grenze für alle, die Rotationen nur enger.** Die zentrale Grenze (`CustomRotation.GapCloserAllowed`) gilt für
+jeden Angriff, der den Spieler auf sein Ziel trägt; eine Grenze der Rotation gilt zusätzlich. Nicht begrenzt sind: ein
+Vorwärts-Befehl, diese Aktion, wenn er sie selbst in die Warteschlange gelegt hat (abgefangener Druck oder
+`/rotation`-Befehl), der Countdown, und ein Schalter der Rotation, den er ausdrücklich für Sprünge ohne Rücksicht auf
+den Abstand einschaltet. Der Zustand „Abfangen" selbst öffnet nichts: Er gilt nach jedem Druck einige Sekunden lang,
+auch nach einer Heilung, und hätte in dieser Zeit jeden Sprung freigegeben.
+
+| Aktion | Typ | Grenze |
+|---|---|---|
+| Onslaught, Corps-a-corps, Hissatsu: Gyoten | Vorstoß mit Schaden | zentral; Onslaught als Schaden nur mit seiner Option (Konzept 02, „Ansturm der Tanks im Kampf“) |
+| Trajectory, Shadowstride | Vorstoß ohne Schaden (Wirktexte: nur Ansturm und Feindseligkeit) | keine; die Rotationen nutzen sie nur zur Bewegung (Konzept 02, „Ansturm der Tanks im Kampf“) |
+| Intervene (Paladin) | Sprungangriff | zentral (`PaladinRotation`, gilt für jede Paladin-Rotation); als Schaden nur mit seiner Option (Konzept 02, „Ansturm der Tanks im Kampf“) |
+| Stardiver, Dragonfire Dive (Dragoon) | Sprungangriff | zentral und die Rotation (ab Werk 20 Yalm) |
+| Primal Rend (Krieger) | Sprungangriff | zentral und die Rotation (ab Werk 3,5 Yalm); „Dangerous"-Schalter |
+| Crimson Cyclone (Beschwörer) | Sprungangriff | zentral und die Rotation (ab Werk 3 Yalm); „at any range"-Schalter |
+| Forked Raiju (Ninja) | Sprungangriff | nur mit „Use Forked Raiju … outside of range (Dangerous)" oder auf Befehl |
+
+*Warum die Grenze an der Aktion sitzt.* Die Sprungangriffe haben seit Upstream 33e6acb1f (07.05.2026) einen eigenen
+Typ (`HostileMovingAttack`) und nehmen die gewöhnliche Zielwahl, weil ein Angriff ein gültiges feindliches Ziel
+braucht; die Zielwahl der Vorstöße nimmt das harte Ziel oder das fernste im Kegel. Die Grenze steht nur in der
+Zielwahl der Vorstöße, also prüft jede Sprungaktion sie selbst (`GapCloserAllowed`). Intervene war bis dahin ein
+Vorstoß und verlor die Grenze mit dem neuen Typ: Der Paladin sprang aus bis zu 20 Yalm auf sein Ziel, sobald er stand
+(A358). Primal Rend und Crimson Cyclone bringen eigene Grenzen mit; Stardiver, Dragonfire Dive und Forked Raiju tragen
+den Typ im Fork (A174) und seit 7.5.7.14 auch bei Upstream.
+
+*Welches Ziel ein Sprung nimmt (A961).* Ein Sprungangriff wählt sein Ziel unter denen innerhalb der zentralen Grenze,
+sobald dort eines steht; erst wenn keines dort steht, bleiben alle in Reichweite, und es entscheiden die Grenze der
+Rotation, ihr „Dangerous"-Schalter oder die Bedingung nach `CanUse`. Die Einengung sitzt vor der Wahl nach Trefferzahl
+(`ActionTargetInfo`, vor `GetMostCanTargetObjects`), für jeden Sprung mit dem Typ `HostileMovingAttack`, in PvE und PvP,
+in jeder Rotation. Grund: Die gewöhnliche Zielwahl ordnet nach seiner Zielart und kennt die Grenze nicht; die Bedingung
+danach lehnte den Sprung auf dieses Ziel ab, und RSR fragte kein anderes. So brach der Code den Text der Einstellung,
+der den Sprung auf ein Ziel, an dem er steht, auch bei 0 Yalm verspricht (A961), und der Text bindet. *Im Kampf,
+20.11.2026, Puppen:* Der Dragoon stand in allen elf Fenstern von Drachengeist (Life of the Dragon, Status 3177) in der
+Trefferfläche seiner Puppe (−1,09 y). Sternensturz wählte die Puppe mit den meisten HP, in neun Fenstern eine andere,
+6,66 oder 14,77 y entfernt; Hochsprung und Illusionssprung, die nicht bewegen, gingen in denselben Fenstern auf genau
+diese Puppe. Seine Grenze lag darunter, Sternensturz blieb im Fenster aus und mit ihm Sternenkreuz. In den zwei
+Fenstern, in denen seine eigene Puppe die meisten HP hatte, kam er. *Vorhersage* (A961): Mit der Einengung springt er in
+jedem Fenster auf die Puppe, an der er steht; im Spiel noch nicht beobachtet.
+
+*Warum kein harter Filter wie bei den Vorstößen.* Er hätte die „Dangerous"-Schalter des Kriegers, des Beschwörers und
+des Ninja außer Kraft gesetzt, deren Text Sprünge auf jeden Abstand verspricht. Die Einengung mit Rückfall tut das
+nicht: Sie greift nur, wenn ein Ziel innerhalb steht, und auf dieses springt auch der Schalter. Ein Vorwärts-Befehl, der
+Countdown und sein eigener Druck heben sie auf wie die Grenze selbst (`GapCloserAllowed`). Intervene und die Sprünge des
+Blaumagiers, des Beastmasters und der Phantomjobs tragen die Grenze zusätzlich als Zielfilter; für sie ändert sich
+nichts. Der Schildansturm des Beastmasters gehört nicht unter die Einengung: Nach seiner Entscheidung B (04.11.2026;
+Konzept 01, W5; A529) wählt er nach eigener Grenze unter den Gegnern bis zur Nahkampfreichweite den, dessen 6 y die
+meisten Gegner erreichen – die Mitte der Gruppe –, unabhängig von der zentralen Grenze, und nie weiter. Mit seiner
+Einstellung 0 y nimmt ihm die Einengung diese Wahl und gibt ihm das berührte Ziel, auch am Rand des Rudels – weniger
+Treffer zu je 300 Potenz. Defekt (TODO, „Schildansturm: die Einengung der Sprungziele übergeht Entscheidung B“).
+
+*Optionen* (A358, A961):
+- (0) Nullvariante: Die Grenze steht nur in der Zielwahl der Vorstöße. Intervene springt aus bis zu 20 Yalm auf sein
+  Ziel, sobald der Paladin steht – in die Fläche, der er ausgewichen ist –, und der Text der Einstellung bricht.
+  Verworfen.
+- (a) Die Grenze als harter Filter in der Zielwahl der Sprungangriffe: setzt die „Dangerous"-Schalter des Kriegers, des
+  Beschwörers und des Ninja außer Kraft. Verworfen.
+- (b) Nur Intervene an seiner Aufrufstelle: lässt den Dragoon (ab Werk 20 Yalm), den Krieger und den Beschwörer gegen
+  den zentralen Text. Verworfen.
+- (c) Eine Prüfung je Sprungaktion (`GapCloserAllowed`): zentrale Grenze und die der Rotation zugleich, mit den
+  Ausnahmen unter „Eine Grenze für alle“. Gewählt (A358).
+- (d) Zu (c) die Einengung der Ziele mit Rückfall vor der Wahl nach Trefferzahl: Ohne sie lehnte (c) den Sprung auf ein
+  fernes Ziel nach `CanUse` ab, und RSR fragte kein nahes (Sternensturz, A961). Gewählt. Verworfen in A961: das nächste
+  Ziel für jeden Sprung – übergeht seine Zielart auch innerhalb der Grenze; nur `DRG_Reborn` ändern – lässt Krieger
+  und Beschwörer in derselben Lage.
+- Rückbau: Ohne (d) kehrt der Fall A961 zurück, ohne (c) der Fall A358.
+
+*Falsifikation.* (1) Kein Defekt: widerlegt am Code für Intervene (A358) und am Mitschnitt vom 20.11.2026 für
+Sternensturz, der nur in den Fenstern kam, in denen die Puppe, an der er stand, die meisten HP trug (A961). (2) Option
+falsch: Die Einengung trägt den Sprung nur auf Ziele innerhalb seiner Grenze; was sie mit einem Schalter und bei
+Flächen kostet, steht unter *Preis*; (a) widerspricht dem Text der Schalter, (b) dem zentralen Text. (3) Ausgeliefert,
+und nichts ändert sich: wenn die Grenze der Rotation enger steht als der Abstand zum Ziel innerhalb der zentralen –
+sie ist nur Obergrenze, beim Dragoon ab Werk 20 Yalm –, oder wenn der Sprung nach der Wahl an einer anderen Bedingung
+scheitert. Nicht widerlegt, solange die Vorhersage A961 offen ist; deshalb tragende Annahme in „Anforderungen und
+tragende Annahmen (Bewegungsaktionen)“.
+
+*Preis:* (1) Mit einem Schalter für Sprünge auf jeden Abstand geht der Sprung auf das nahe Ziel, solange eines innerhalb
+steht, nicht auf ein fernes mit mehr HP; die Lücke zum nächsten Rudel schließt er dann erst, wenn das nahe Ziel fällt.
+(2) Bei einem Sprung mit Fläche zählt die Trefferzahl erst unter den nahen Zielen; ein ferner Sprung mit mehr Treffern
+geht nur, wenn keines innerhalb steht – das ist, was die Grenze verspricht.
+
+*Ausgeschlossen:* die Grenzen der Rotationen entfernen – sie dürfen enger sein als die zentrale, und ihr Text („Max
+distance") verspricht nur eine Obergrenze, die weiter gilt; die Rückwärtssprünge mit Angriff (Displacement, Yaten)
+begrenzen – sie schließen keine Lücke, sie öffnen eine.
+
+*Bilanz im Kampf.* *Stärke:* Ein Paladin, der für eine Mechanik abseits steht, springt nicht mit Intervene zurück auf
+den Boss – in die Fläche, der er ausgewichen ist; ein Dragoon nicht mit Stardiver oder Dragonfire Dive aus 20 Yalm. Am
+Ziel (bis 3 Yalm) ist jeder Sprung nur Schaden. *Schwäche:* Steht er länger abseits, wartet der Sprung. Intervene geht
+als Schaden nur mit seiner Option (Konzept 02, „Ansturm der Tanks im Kampf“); eingeschaltet hat es zwei Ladungen bei
+30 s Abklingzeit, und eine Ladung geht nur verloren, wenn er lange genug fernbleibt, dass beide voll sind. Stardiver ist
+an Life of the Dragon gebunden (20 s); bleibt der Dragoon die ganze Zeit fern, entfällt er und mit ihm Starcross.
+Dragonfire Dive (120 s) verschiebt sich nur. Werte aus dem Job-Guide, abgerufen am 25.10.2026. *Chance:* Dieselbe
+Prüfung steht jeder Rotation offen (`GapCloserAllowed`, öffentlich im Paket). *Bedrohung:* Ein Spieler, der die Sprünge
+als Rückweg zum Boss nutzt, läuft selbst; sein Vorwärts-Befehl hebt die Grenze auf. *Überwiegt:* die Sicherheit. Der
+Fall, in dem der Sprung schadet – er steht abseits, weil dort eine Mechanik liegt –, ist der wahrscheinliche Grund,
+abseits zu stehen; der Verlust ist ein verschobener oder einzelner verlorener Angriff.
+
+*Grenzen.*
+- Eine Sprungaktion ohne den Typ `HostileMovingAttack` liest die Grenze nicht; die CI hält jede bewegende Aktion gegen
+  einen Bewegungstyp („Welche Aktion bewegt, sagen die Blätter“, A498). Eine neue Sprungaktion von Upstream ohne eigene
+  Prüfung bekommt nur die Einengung mit Rückfall: Steht kein Ziel innerhalb, springt sie auf ein fernes.
+- Die fremden Rotationen (in den Jobordnern ohne Jobkürzel vor dem Namen) sind nicht angepasst: Wer dort Intervene
+  nutzt, bekommt die Grenze über `PaladinRotation`; Forked Raiju in `BeirutaNIN` bleibt, wie diese Rotation es baut.
+- *Prüfgrad:* statisch am Code, Versionsgeschichte für die Herkunft, Compile; im Spiel beobachtet ist nur der Defekt
+  vor der Einengung (20.11.2026), nicht ihre Wirkung (Vorhersage A961). Die Wirkung hat keine Laufzeitfrage: Der Sprung
+  fällt oder nicht, je nach Abstand.
+
+### Anforderungen und tragende Annahmen (Bewegungsaktionen)
+
+| Vorgabe | Kriterium | Konzeptstelle | Beleg | Messweg |
+|---|---|---|---|---|
+| Sicherheit der Gruppe vor Schaden (CLAUDE.md, „Spielweise“) | Keine Bewegungsaktion von RSR endet in einer angekündigten Fläche oder über einer Kante, die BossModReborn oder vnavmesh kennt | „Sicherheit des Landepunkts“, „Arenagrenzen ohne BossMod-Modul“ | A313, A498, A934 | „movement check: … held - …“ |
+| dieselbe; Blaumagier und Inhaltsaktionen in seinem Profil (A519) | Jede Aktion mit `AffectsPosition` trägt einen Bewegungstyp | „Welche Aktion bewegt, sagen die Blätter“ | A174, A519 | `check_movement_types.py` in der CI |
+| Nichts empfehlen, was ihn für Schaden aus einer sicheren Position holt (CLAUDE.md, „Spielweise“); der Text einer Einstellung bindet (code.md, „Kausalität“) | Ein Sprungangriff geht ohne Vorwärts-Befehl, eigenen Druck, Countdown oder Gefahrenschalter nur innerhalb der Grenze „Only use damaging gap closers within this distance“; steht dort ein Ziel, springt er auf eines davon | „Welche Aktion bewegt, sagen die Blätter“, *Es gilt*; „Abstand für Sprungangriffe“ | A358, A519, A961 | Vorhersage A961: Sternensturz in jedem Fenster von Drachengeist auf die Puppe, an der er steht |
+| Der Text einer Einstellung bindet (code.md, „Kausalität“) | Auf den Bewegungsbefehl begrenzt nur die Reichweite der Aktion den Ort am Boden; drückt er die Aktion selbst, fängt RSR sie nicht ab | „Bewegung zu einem Ort am Boden“ | A520 | ACT-Mitschnitt: Position nach Böse Ahnung, Shukuchi oder Cloud Skim (Quelle x/y der nächsten eigenen Zeile 21) gegen Reichweite und Kandidaten |
+| keine eigene; Regel von Upstream | Nach einem Sprung auf das Ziel kein schwächerer Fernangriff im Nahkampf | „Nach einem Sprung zum Ziel kein Fernangriff“ | Upstream | ACT-Mitschnitt: erste GCD nach einem eigenen Sprung, Aktion und Abstand Quelle–Ziel aus Zeile 21 |
+| keine eigene | Das Aktionsfenster zeigt dieselbe Prüfung, die im Kampf entscheidet | „Eine Prüfung, zwei Leser“ | A465, A498 | Aktionsfenster gegen „movement check“ |
+
+**Tragende Annahmen**
+- Ein Sprung auf ein Ziel endet auf Boden, weil das Ziel dort steht. Unbelegt: Ein Gegner kann neben der Plattform
+  stehen oder über einer Lücke schweben. Prüft: im ACT-Mitschnitt ein Tod (Zeile 25) kurz nach einem eigenen Sprung auf
+  ein Ziel; offen im TODO,
+  „Bewegungsaktionen: Zeit der Fläche am Landepunkt, Rand des Netzes, Sprung auf ein Ziel, Ort ohne Kandidaten“.
+- `IsPointOnMesh` hat waagerecht keine Toleranz, und das Netz endet einen halben Yalm vor der Kante. Unbelegt; davon
+  hängt ab, ob die Gegenprobe am eigenen Standort im letzten halben Yalm vor einer Kante versagt (O2).
+- vnavmesh hat das Netz einer Instanz fertig, bevor der erste Sprung fällt. Unbelegt; bis dahin gilt O1 allein.
+- Er steht abseits seines Ziels meist wegen einer Mechanik. Unbelegt; davon hängt die *Bilanz im Kampf* in „Abstand
+  für Sprungangriffe“ ab: Steht er ohne Gefahr abseits, kostet die Grenze einen verschobenen Angriff ohne Nutzen.
+- Eine Todeswand trifft mit einer namenlosen Ringaktion ohne Wirkzeit aus der Mitte (4 von 4 Ringen in seinen
+  Mitschnitten trugen Namen und waren keine). Prüft: die Spurzeile „arena edge: …“.
+- Der Server trifft einen springenden Spieler nicht an einem Zwischenpunkt seines Wegs. Unbelegt; davon hängt ab, ob für
+  den Landepunkt Option (C) in „Sicherheit des Landepunkts“ trägt. Prüft: ein Flächentreffer auf ihn innerhalb der
+  Animationssperre eines Sprungs, an einer Stelle zwischen Start und Landepunkt.
+- Der Client führt die Position nach einem Sprung erst nach der nächsten GCD-Wahl. Unbelegt; davon hängt ab, ob „Nach
+  einem Sprung zum Ziel kein Fernangriff“ eine Sperre braucht (B) oder die Entfernung nach der Landung reicht (C).
+  Prüft: Abstand Quelle–Ziel der ersten GCD nach einem Sprung im Mitschnitt.
+
 ## Bewegungssperre beim Wirken und die KI von BossMod
 
 **Geltender Stand** (A649–A652): „Lock movement while casting" (ab Werk aus) hält die Figur, damit Bewegung keinen Zauber
 und keinen Kanal bricht – aber nie dort, wo Bewegung schützt. Text: „Stops your character from moving while casting,
 until the spell can no longer be interrupted, and while using the actions ticked below. It never holds you in danger:
 BossMod's AI and you can still move out. A ticked party mitigation holds against BossMod's AI only while it covers a
-party member in danger before an announced hit." Die Entscheidung fällt je Bild in `MovementLock`
+party member in danger before an announced hit and no other party mitigation is ready." Die Entscheidung fällt je Bild in `MovementLock`
 (`MovingUpdater.UpdateCanMove` liest sie); lösen kann der Spieler weiter mit Modifikatortaste, R1 oder beiden Maustasten
 (`DataCenter.NoPoslock`).
 - *Zauber:* Die Sperre hält, bis das Spiel die Antwort auf den Zauber hat (`CastInfo.ResponseSourceSequence` gleich
-  `SourceSequence`, Beginn des Gleitfensters), und hält nicht, solange BossMod dich bewegt (`Movement.IsMoving`) oder dein
-  Ort in Gefahr ist: BossMod legt eine Fläche darauf, oder RSR sieht einen Treffer, dem nur ein Schritt entgeht, vor dem
-  Ende des Zaubers (`RaiseProtection.FirstDodgeableWithin`). RSR liest dafür jeden wirkenden Gegner, unanvisierbare
-  Helfer und ungelistete Casts eingeschlossen (`DataCenter.CastingEnemies`, Konzept 13, A750). Vor einem Zauber ebenso; gehst du dann in der Gefahr,
-  beginnt RSR keinen Zauber (`ActionBasicInfo.CastStartBlockedNow`, `NeedsCasting`), stehst du, wirkt RSR.
+  `SourceSequence`, Beginn des Gleitfensters), und hält nicht, solange BossMod dich bewegt (`Movement.IsMoving`) oder
+  dein Ort in Gefahr ist: BossMod legt eine Fläche darauf, oder RSR sieht einen Treffer, dem nur ein Schritt entgeht,
+  vor dem Ende des Zaubers (`RaiseProtection.FirstDodgeableWithin`). RSR liest dafür jeden wirkenden Gegner,
+  unanvisierbare Helfer und ungelistete Casts eingeschlossen (`DataCenter.CastingEnemies`, Konzept 13,
+  „Was nur ein Schritt vermeidet“, A750). Vor einem Zauber ebenso; gehst du dann in der Gefahr, beginnt RSR keinen
+  Zauber (`ActionBasicInfo.CastStartBlockedNow`, `NeedsCasting`), stehst du, wirkt RSR.
 - *Kanäle* (alle acht angehakt ab Werk; Waffengang, Numinosum, Tanzimprovisation, Flammenwerfer, Meditieren, Phantom
-  Flurry, Apokalypsis, Chelonian Gate): Die Sperre hält gegen das Nachrücken der KI. Eine weitere Aktion beendet den Kanal
-  weiter; ob RSR sie zurückhält, regeln die Aktionssperren je Job (Konzept 14, „Wo Angriff die Abwehr beendet"), und damit
-  auch, wie lange ein Kanal läuft, der nichts mehr trägt. Freigabe:
+  Flurry, Apokalypsis, Chelonian Gate): Die Sperre hält gegen das Nachrücken der KI. Eine weitere Aktion beendet den
+  Kanal weiter; ob RSR sie zurückhält, regeln die Aktionssperren je Job (Konzept 14,
+  „Wo Angriff die Abwehr beendet: die Kanäle“), und damit auch, wie lange ein Kanal läuft, der nichts mehr trägt.
+  Freigabe:
   - *Du gehst in Gefahr* (`Movement.IsMoveRequested`): sofort.
   - *Ohne gehende KI* bei jeder Gefahr bis zum Ende des Kanals: Dann geht nur, wer mit der Hand geht, die Freigabe kostet
     nichts.
@@ -3039,20 +4560,44 @@ party member in danger before an announced hit." Die Entscheidung fällt je Bild
     Mit BossMods Bewegungsmodul sagt dessen Spielraum auf dem eigenen Weg, wie lange du noch stehen kannst
     (BossModReborn `Hints.MaxCastTime` = `LeewaySeconds` des Wegs, `NormalMovement`): Die Sperre hält, solange er über null liegt –
     dieselbe Grenze, bis zu der BossMod selbst einen Zauber zu Ende wirken lässt. Die klassische KI meldet keinen
-    Spielraum (Grenze unbegrenzt); dann gibt die Sperre frei, sobald eine Fläche an deinem Ort vor dem Ende seines Zwecks
-    plus dem Weg zum Ziel der KI aktiv wird (`AI.NaviTargetPos`, `AI.PlayerSpeed`), oder ein Treffer aus RSRs Erkennung.
+    Spielraum (Grenze unbegrenzt); dann gibt die Sperre sofort frei, sobald BossMod an deinem Ort eine Fläche führt,
+    die vor dem Ende seines Zwecks plus dem Weg zum Ziel der KI aktiv wird (`AI.NaviTargetPos`, `AI.PlayerSpeed`), oder
+    sobald ein Treffer aus RSRs Erkennung ansteht; sie wartet nicht bis kurz vor der Aktivierung.
     Der Zweck eines Gruppenschutzes wie Waffengang endet mit dem angekündigten Gruppentreffer (BossMods Raidwide oder
     ein gelisteter Flächenzauber im Wirken), der eines anderen Kanals mit seiner Restzeit.
     Die Aktivierung je Ort liest RSR aus BossMods Flächenliste (`AIHints.ForbiddenZones`: Form und Aktivierung je
     Fläche, über `DalamudReflector`), sonst gilt die früheste Fläche überhaupt (`Hints.ForbiddenZonesNextActivation`).
   - *Waffengang hält in Gefahr*, solange sein Arms Up ein anderes Mitglied in der kritischen Klasse deckt, ein
     Gruppentreffer aussteht (`DataCenter.AreaHitPending`), du selbst nicht in ihr stehst und weder Heiliger Quell noch
-    Reflexion bereit ist – mit einer von beiden geht der Paladin, und RSRs Flächenabwehr setzt sie für den Treffer
-    (Konzept 09, Regel 9). Die Gruppe verliert dann keine Minderung, und der Tank steht nicht in der Fläche. Numinosum
-    und Tanzimprovisation halten so nicht: Die Minderung des Numinosums (Status 849, 10 s) vergibt das Wirken einmal und
-    sie bleibt nach dem Abbruch (Wirktext, Schluss aus dem Textaufbau); der Kanal erneuert nur das Regen im Ring, der
-    Tanz nur sein Regen. Was das Regen nach dem Gang nicht mehr heilt, heilt RSRs Heilung nach den LP – gehen kostet
-    dort nichts, was nicht ersetzt wird.
+    Reflexion bereit ist; mit einer von beiden geht der Paladin, und RSRs Flächenabwehr setzt sie für den Treffer
+    (Konzept 09, „Reflexion und Gruppenwerkzeug wechseln sich über eine Folge von Raidwides ab“). Arms Up (Status 1176,
+    15 % weniger Schaden) liegt nach dem Ende des Kanals rund 5 s weiter auf jedem Mitglied, das im Kegel stand (Konzept
+    14, „Wo Angriff die Abwehr beendet: die Kanäle“). Landet der Gruppentreffer in dieser Zeit nach dem Schritt,
+    verliert die Gruppe durch das Gehen nichts, und die Regel hält den Paladin ohne Ertrag in der Fläche. Die
+    Ersatzminderungen sind nicht gleichwertig: Heiliger Quell ist eine Barriere von 10 % der maximalen LP des Paladins
+    auf jedem Mitglied in 30 Yalm, dazu eine Heilung von 400 Potenz; Reflexion mindert den Schaden der Gegner im Umkreis
+    von 5 Yalm um den Paladin um 10 % und trägt nur, wenn der wirkende Gegner dort steht (Wirktexte 3540 und 7535,
+    xivapi, 17.12.2026).
+    *Offen, mit Preis* (TODO, „Waffengang in Gefahr: Arms Up nach dem Abbruch, Band der 15 %, Reflexion als Ersatz“):
+    Konstruktion – in Gefahr freigeben, sobald der Gruppentreffer vor dem Ablauf des liegenden Arms Up landet (Restdauer
+    am Status des Mitglieds gelesen); landet er danach, halten nur, wenn der gemessene Anteil des angekündigten Treffers
+    (Flächentabelle) das gedeckte Mitglied ohne die 15 % tötet und mit ihnen nicht, für einen ungemessenen Treffer nach
+    der Wahrscheinlichkeit; Reflexion nur als Ersatz, wenn der Wirker nach dem Schritt in 5 Yalm steht. Preis bis dahin:
+    Der Paladin nimmt eine Fläche, deren Schaden das Konzept nicht kennt, auch dort, wo die Gruppe durch sein Bleiben
+    nichts gewinnt – der Treffer landet im liegenden Arms Up, oder er liegt außerhalb des Bands, in dem die 15 % ein
+    Leben retten („Warum diese Regel“, *Schutzkanal gegen Tank*); geht er mit nur Reflexion bereit, bleibt ein Mitglied
+    ohne Minderung, wenn der Wirker fern steht oder ein Helfer wirkt.
+  - *Numinosum und Tanzimprovisation* halten so nicht. Die Minderung des Numinosums (Status 849, 10 s) vergibt das
+    Wirken einmal, und sie bleibt nach dem Abbruch (Konzept 14, „Wo Angriff die Abwehr beendet: die Kanäle“); der Kanal
+    erneuert danach nur das Regen im Ring. Was das Regen nach dem Gang nicht mehr heilt, heilt RSRs Heilung nach den LP.
+    Tanzimprovisation trägt mehr als ihr Regen: Nur solange sie läuft, lässt sich Improvised Finish wirken, eine
+    Barriere von 5 % (ohne Stapel) bis 10 % (4 Stapel Rising Rhythm, einer je 3 s) der maximalen LP auf dem Tänzer und
+    der Gruppe in der Nähe für 30 s (Wirktexte 16014 und 25789, xivapi, 17.12.2026). `DNC_Reborn` schließt sie sofort ab
+    (Konzept 14, „Wo Angriff die Abwehr beendet: die Kanäle“). Ein Schritt vor dem Abschluss beendet sie ohne Barriere;
+    eine Barriere verhindert Schaden, den keine spätere Heilung ungeschehen macht. *Offen, mit Preis* (TODO,
+    „Tanzimprovisation in Gefahr: Improvised Finish vor dem Schritt“): Konstruktion – vor der Freigabe in Gefahr wirkt
+    RSR Improvised Finish mit den erreichten Stapeln, dann geht die Figur. Preis bis dahin: Gibt die Sperre den Tänzer
+    vor dem Abschluss frei, verliert die Gruppe dessen Barriere.
   - *Meditieren* hält nur gegen die KI und nur, solange BossMods Zeitleiste die Pause länger anzeigt als den Weg zum
     Ziel der KI (`Timeline.NextDowntimeEndIn`): RSR wirkt es nur in einer Pause ohne Gegner in Reichweite
     (`InCombatPause`), und das Kenki ist dann gewonnen, ohne dass der Samurai zu spät kommt. Ohne bekanntes Pausenende,
@@ -3062,17 +4607,29 @@ party member in danger before an announced hit." Die Entscheidung fällt je Bild
   dich sicher erreicht, landet innerhalb seines Zwecks – Waffengang bis zum Gruppentreffer, für den er gewirkt wird,
   sonst seine Dauer (`DefensiveValues.DurationByActionId`) –, oder BossMods KI geht und muss sofort weiter (Spielraum
   null) oder wird von der Sperre des Spiels nachweislich nicht angehalten (in der Sitzung gemessen: die Figur ging,
-  während die Sperre hielt und BossMod gehen wollte). Sicher erreicht heißt: ein Kreis, eine Linie, ein Kegel mit
-  Winkel oder ein Ring mit Innenradius aus dem Omen (Konzept 13, „Wen die Form erreicht", A731), nicht auf dich
-  gezielt, die dich erreicht und ein lebendes Mitglied auslässt – dem entgeht ein Schritt; ein Zauber, der alle erreicht,
-  ist ein Raidwide, und vor ihm beginnt Waffengang gerade. Waffengang für einen Raidwide in 3 s beginnt also auch, wenn
-  unter dem Paladin eine Fläche in 8 s folgt. Numinosum beginnt immer: Seine Minderung bleibt nach dem Abbruch.
+  während die Sperre hielt und BossMod gehen wollte). Sicher erreicht heißt: ein Kreis, eine Linie, ein Kegel mit Winkel
+  oder ein Ring mit Innenradius aus dem Omen (Konzept 13, „Wen die Form erreicht, aus den Spieldaten“, A731), nicht auf
+  dich gezielt, die dich erreicht und ein lebendes Mitglied auslässt – dem entgeht ein Schritt; ein Zauber, der alle
+  erreicht, ist ein Raidwide, und vor ihm beginnt Waffengang gerade. Waffengang für einen Raidwide in 3 s beginnt also
+  auch, wenn unter dem Paladin eine Fläche in 8 s folgt. Vor einer Fläche unter ihm, die vor dem Raidwide landet,
+  beginnt er nicht, obwohl Drücken und Gehen die Minderung über das liegende Arms Up gäbe, wenn der Raidwide in dessen
+  Dauer nach dem Druck landet (offen, TODO
+  „Waffengang in Gefahr: Arms Up nach dem Abbruch, Band der 15 %, Reflexion als Ersatz“). Numinosum beginnt immer: Seine
+  Minderung bleibt nach dem Abbruch.
 - *Zauberbeginn:* Keinen Zauber über BossMods Wurfzeitgrenze (A649); passt kein Zauber des Jobs, gilt „kein Zauber
   startbar" für C6 (A650).
-- *BossMod ohne diese Schnittstellen* gibt es im Spiel nicht: Ältere Fassungen laufen nach Dalamud-Änderungen und
+- *BossMod ohne diese Schnittstellen:* Ältere Fassungen von BossModReborn laufen nach Dalamud-Änderungen und
   Spielpatches nicht mehr (sein Hinweis, 07.11.2026). Die jüngste der gelesenen Funktionen kam mit BossmodReborn f4764f0
-  (21.07.2026); Dalamud zog danach Lumina 7.7.0 für einen Spielpatch nach (09505638, 22.09.2026). Den Standardwert, den
-  eine fehlende Funktion unter `SafeWrapper.AnyException` liefert (Grenze 0 s, „kein Ort sicher"), sieht RSR deshalb nicht.
+  (21.07.2026); Dalamud zog danach Lumina 7.7.0 für einen Spielpatch nach (09505638, 22.09.2026). Eine ältere Fassung
+  ohne diese Funktionen läuft also nicht. Offen bleiben ein anderes BossMod – das ursprüngliche von awgil, dessen
+  Schnittstellen nicht die von BossModReborn sein müssen (unbelegt, welche fehlen) – und eine künftige Fassung, die eine
+  Funktion umbenennt oder entfernt; mit ihr rechnen „Gegenthesen“, 2 (e), und
+  „Tödlicher Zähler: BossMod führt dich zur Heilung“ selbst. Dann liefert die fehlende Funktion unter
+  `SafeWrapper.AnyException` einen Standardwert: Mit „Grenze 0 s“ beginnt RSR keinen Zauber mehr, und ein Zaubernder
+  spielt nur Sofort-GCDs; mit „kein Ort sicher“ gibt die Sperre immer frei, und kein Kanal aus der Liste beginnt.
+  *Offen, mit Preis* (TODO, „BossMod-Schnittstellen: fehlende Funktion als ‚BossMod sagt nichts‘“): Konstruktion – fehlt
+  eine Funktion, gilt für sie „BossMod sagt nichts“ (Grenze unbegrenzt, Ort ohne Urteil), und RSR entscheidet aus der
+  eigenen Erkennung. Preis bis dahin: der genannte Ausfall der Zauber oder der Kanäle.
 - *Spurzeilen:* je Freigabe eine (Grund, Aktion, Restzeit, Ort sicher), und je Episode eine, ob die Figur ging, während die
   Sperre hielt und BossMod gehen wollte – zugleich die Messung, nach der sich der Kanalbeginn richtet.
 
@@ -3082,13 +4639,13 @@ party member in danger before an announced hit." Die Entscheidung fällt je Bild
 - *Vorlauf:* Erreicht dich ein Treffer, dem ein Schritt entgeht (RSRs Erkennung, `MovementLock.CertainDodgeableWithin`),
   oder liegt eine Fläche von BossMod auf deinem Ort (`MovementLock.SpotDangerIn`), misst RSR, wie viele Sekunden vor der
   Landung du losgehst; ein Zauber beginnt nur, wenn er vor „Landung minus dein Vorlauf" endet (Median deiner Messungen
-  dieser Sitzung; ohne Messung „vor der Landung", wie bisher). Eine Messung zählt erst, wenn der Treffer dich danach vor
-  seiner Landung nicht mehr erreicht – ein Schritt aus anderem Grund lehrt nichts (A883). Gemessen wird nur an einer
-  Landung, die vor dir liegt und die eine Uhrzeit fassen kann (A989): BossMod gibt einer Fläche ohne Zeitangabe
-  `DateTime.MinValue` (schon aktiv; über die IPC rund −6,4·10¹⁰ s) und einer dauerhaften `DateTime.MaxValue` (83 Module,
-  darunter das dritte Brett des Crucible). Beide sind keine Landung, vor der du losgehen könntest; eine von ihnen warf am
-  28.11.2026 auf dem ersten Brett beim Messen eine Ausnahme (welche, zeigt die Spur nicht). Ob ein Zauber beginnt, entscheiden sie weiter wie bisher: die aktive Fläche hält
-  ihn zurück, die dauerhafte nicht.
+  dieser Sitzung; ohne Messung „vor der Landung"). Eine Messung zählt erst, wenn der Treffer dich danach vor seiner
+  Landung nicht mehr erreicht – ein Schritt aus anderem Grund lehrt nichts (A883). Gemessen wird nur an einer Landung,
+  die vor dir liegt und die eine Uhrzeit fassen kann (A989): BossMod gibt einer Fläche ohne Zeitangabe
+  `DateTime.MinValue` (schon aktiv; über die IPC rund −6,4·10¹⁰ s) und einer dauerhaften `DateTime.MaxValue` (dauerhafte
+  Flächen, etwa auf dem dritten Brett des Crucible). Beide sind keine Landung, vor der du losgehen könntest; eine von
+  ihnen warf am 28.11.2026 auf dem ersten Brett beim Messen eine Ausnahme (welche, zeigt die Spur nicht). Ob ein Zauber
+  beginnt, entscheiden sie so: Die aktive Fläche hält ihn zurück, die dauerhafte nicht.
 - *Pause:* Bricht dein Gehen einen Zauber, beginnt bis zum nächsten vollständigen Zauber keiner, bevor du so lange
   stehst, wie du in solchen Phasen sonst stehst, ehe du wieder gehst (Median der Pausen unter einem GCD; ohne Messung
   keine Wartezeit). Einen Zauber, den RSR selbst abbrach (`CancelCastUpdater`), zählt sie nicht als gebrochen (A883). BossMods KI hält dafür fest 0,5 s (`CastSettleHold`); hier ist es dein gemessenes Maß.
@@ -3096,6 +4653,14 @@ party member in danger before an announced hit." Die Entscheidung fällt je Bild
   ohne Sperre beginnt dann kein Zauber.
 Passt so kein Zauber, gehen die Sofortzauber (C6). Je gebrochenem Zauber eine Spurzeile „cast broken by moving“ mit
 Aktion, Zeit im Zauber, gelerntem Vorlauf und gelernter Pause; je neuem Lernwert „move forecast“.
+
+*Mit eingeschalteter Bewegungssperre* gilt das nicht. Die Sperre hält dich dort nicht, wo dein Ort in Gefahr ist
+(„Zauber“ in „Bewegungssperre beim Wirken und die KI von BossMod“), und RSR beginnt einen Zauber, solange du stehst.
+Gehst du dann nach deinem Maß vor der Landung, bricht der Zauber wie ohne Option. Die Einschränkung auf die Stellung
+ohne Bewegungssperre hat keinen Grund; seine Vorgabe vom 18.11.2026 gilt in beiden Stellungen. *Offen, mit Preis* (TODO,
+„Zauberbeginn vor dem eigenen Gehen: mit Bewegungssperre und Schwelle über dem Median“): Konstruktion – Vorlauf, Pause
+und Eingabe gelten in beiden Stellungen dort, wo die Sperre nicht hält (Ort in Gefahr, Gleitfenster). Preis bis dahin:
+Mit Option bricht in Gefahr derselbe Zauber, den die Regel ohne Option zurückhält.
 
 *Seine Vorgabe (18.11.2026):* „wenn ich aus schadensflächen laufe, dann warte ich nicht bis zum letzten augenblick, ob ein
 cast noch durchgeht. ebenso muss man für wechsel shinryu, herz und schwanz, für das weggehen vor eispfeilen oder das
@@ -3105,25 +4670,42 @@ den Zauberbeginn nach seinem Gehen, nicht sein Gehen nach dem Zauber.
 *Messung (Mitschnitt 17.11.2026, 108 eigene Abbrüche „Cancelled“, 58,3 s im Zauber, 26 in den ersten 0,25 s):* in den
 4 s davor ein gegnerischer Zauberbeginn 34 (19,0 s), ein Wechsel der Anvisierbarkeit 25 (12,4 s; zum Teil nur ein
 neu beschworener Begleiter), ein eigener Abbruch 18 (8,9 s), ein Kopfmarker 6 (4,5 s), nichts davon 25 (13,5 s). Darunter
-zwei Wiederbelebungen (1,2 und 1,7 s) und eine Heilung.
+zwei Wiederbelebungen (1,2 und 1,7 s) und eine Heilung. Die Zeile „Cancelled“ nennt keine Ursache: Darin stecken Brüche
+durch Gehen, RSRs eigene Abbrüche (`CancelCastUpdater`) und Abbrüche, weil das Ziel unanvisierbar wurde [Schätzung: das
+Spiel bricht einen Zauber dann selbst ab]. Die 58,3 s sind deshalb die Obergrenze des Verlusts durch Gehen, kein
+gemessener Verlust. Die Einteilung nach dem, was in den 4 s davor geschah, trennt ein Gehen wegen einer Mechanik nicht vom
+Zufall, denn im Bosskampf liegt vor fast jedem 4-s-Fenster ein gegnerischer Zauberbeginn [Schätzung]. Wie viele der 108
+Abbrüche die Regel erreichen kann (erkannter ausweichbarer Treffer oder Fläche auf deinem Ort), ist nicht gemessen.
 
-*Am Code:* Der Zauberbeginn hielt nur bei einem sicheren Treffer, der vor dem Ende des eigenen Zaubers landet, bei BossMods
-Wurfzeitgrenze und bei sichtbarer Bewegung (`Player.IsMoving` erst, wenn sich der Ort geändert hat). Wer früh geht, bricht
-damit jeden Zauber, der zwischen Ankündigung und Landung beginnt.
+*Ohne Vorlauf und Pause* hielte der Zauberbeginn nur bei einem sicheren Treffer, der vor dem Ende des eigenen Zaubers
+landet, bei BossMods Wurfzeitgrenze und bei sichtbarer Bewegung (`Player.IsMoving` erst, wenn sich der Ort geändert hat).
+Wer früh geht, bräche damit jeden Zauber, der zwischen Ankündigung und Landung beginnt.
 
-*Optionen:* (0) nichts – 58 s im Zauber verloren, darunter Wiederbelebungen. (1) feste Wartezeiten wie BossMod – feste
+*Optionen:* (0) nichts – bis zu 58 s im Zauber verloren, darunter Wiederbelebungen. (1) feste Wartezeiten wie BossMod – feste
 Werte, und sie passen nicht zu seinem Maß. (2) gelernter Vorlauf, gelernte Pause, Eingabe – gewählt. (3) Zauber an
 Mechanik-Erkennung je Kampf (Marker, Phasenwechsel) – je Inhalt gebaut, und die Pause deckt den Wechsel ohne Erkennung.
 *SWOT (2):* Stärke – weniger gebrochene Zauber, Sofortzauber statt verlorener Wirkzeit, sein Gehen bleibt ungehindert.
 Schwäche – ein Zauber wartet, wo er ihn hätte zu Ende stehen können; die Pause kostet nach einem echten Halt einmal sein
 Maß. Chance – lernt sich pro Spieler und Sitzung. Bedrohung – ein ungewöhnlich frühes Gehen verschiebt den Median kaum;
-ohne Treffererkennung oder BossMod-Fläche (unbekannte Mechanik) greift nur die Pause.
+ohne Treffererkennung oder BossMod-Fläche (unbekannte Mechanik) greift nur die Pause. Der Median schützt gegen
+Ausreißer, er ist aber keine hergeleitete Schwelle: In der Hälfte der Fälle geht er früher als der Median-Vorlauf, und
+ein Zauber, der zwischen seinem Losgehen und dem Zeitpunkt Landung minus Median endete, bricht weiter; bei der Pause ebenso. *Offen,
+mit Preis* (TODO, „Zauberbeginn vor dem eigenen Gehen: mit Bewegungssperre und Schwelle über dem Median“): Konstruktion – Schwelle ist das Quantil seines Vorlaufs mit dem kleinsten erwarteten
+Verlust (ein gebrochener Zauber kostet die verstrichene Wirkzeit, ein zurückgehaltener den Unterschied zum Sofort-GCD);
+der Median gilt, solange zu wenige Messungen vorliegen. Preis bis dahin: [Schätzung: Die Regel vermeidet höchstens rund
+die Hälfte der Brüche, die sie erreichen kann.]
 *Gegenthesen:* (a) kein Defekt – Abbrüche sind der Preis seiner Spielweise: widerlegt, der Preis fällt in der Wirkzeit an,
-die ein Sofortzauber gefüllt hätte. (b) Option falsch – der Vorlauf sperrt Heilungen in Not: Ein Heiler wirkt in Not
-weiter Sofortheilungen (C6), und eine gebrochene Heilung heilt gar nicht. (c) Ausgeliefert, und nichts ändert sich – die
+die ein Sofortzauber gefüllt hätte. (b) Option falsch – der Vorlauf sperrt Heilungen in Not: Er hält nur Zauber mit
+Wirkzeit zurück; Fähigkeiten und GCDs ohne Wirkzeit (Lilien, eukrasische Heilungen, Zauber unter Lightspeed) gehen weiter.
+Hat ein Heiler keine davon bereit, wartet die Heilung mit Wirkzeit bis nach seinem Schritt. Dieser Preis fällt nur an, wo
+er den Zauber zu Ende gestanden hätte; ging er, wäre eine begonnene Heilung gebrochen und hätte ebenfalls nicht geheilt.
+Teilweise widerlegt; der Rest ist die Schwäche im SWOT. (c) Ausgeliefert, und nichts ändert sich – die
 Abbrüche ohne erkannten Treffer: Für sie greift die Pause; die Zeile „cast broken by moving“ zeigt den Rest.
-*Vorhersage:* weniger Zeilen „cast broken by moving“ je Kampf als Abbrüche im Mitschnitt vom 17.11. bei vergleichbaren
-Inhalten; jede solche Zeile trägt den gelernten Vorlauf.
+*Vorhersage:* je Kampf weniger Zeilen „cast broken by moving“ mit gelerntem Vorlauf als in den ersten Kämpfen derselben
+Sitzung ohne Lernwert (Vorlauf „ohne Messung“), bei gleichem Inhalt; jede solche Zeile trägt den gelernten Vorlauf.
+Verglichen wird nur mit Zeilen „cast broken by moving“, nicht mit den Abbrüchen „Cancelled“ eines Mitschnitts: Diese
+enthalten RSRs eigene Abbrüche und Abbrüche aus anderem Grund, und der Vergleich wäre auch ohne Wirkung der Regel
+erfüllt.
 
 Einen laufenden Zauber bricht BossMod selbst nur bei Blick- und Pyretisch-Mechaniken ab (`ForceCancelCastMechanic`,
 `Plugin.cs` mit `CancelCastTweak`); der zweite Abbruchweg in `CancelCastUpdater` hängt an „Use BossModReborn's timeline
@@ -3145,7 +4727,7 @@ for proactive mitigation" (Upstream f72a0a93e).
   action or moving"). Diesen Satz tragen in seinen Jobs Waffengang (Passage of Arms, 18 s), Flammenwerfer (10 s),
   Tanzimprovisation (15 s), Numinosum (Collective Unconscious, 18 s) und Meditieren (Meditate, 15 s), dazu beim Blaumagier
   Apokalypsis, Phantom Flurry und Chelonian Gate und in Sonderinhalten Fixed Sign und Banner of Solemn Clarity
-  (ActionTransient, Suche „or moving", xivapi v2, 07.11.2026). Vor A651 kannte die Sperre davon nur die ersten drei.
+  (ActionTransient, Suche „or moving", xivapi v2, 07.11.2026).
 - Nach einem Gang, der einen Zauber bricht, hält sie neue Zauber zurück, bis die Figur eine halbe Sekunde steht
   (`CastSettleHold`, als `HoldCasts` veröffentlicht) – gegen die Schleife aus Wirken und Abbrechen mit einer fremden
   Rotation wie RSR.
@@ -3165,7 +4747,7 @@ for proactive mitigation" (Upstream f72a0a93e).
   Bewegung oder zurückgehaltene Zauber (`hints.ForcedMovement != null || hints.HoldCasts`, 2087153c2), auch wenn die KI
   nicht geht, und eine Verschiebung durch den Gegner – ein Rückstoß im Kanal – ist kein Schritt der KI (A725).
 
-**Was ohne diese Regel im Kampf geschah, mit Option und KI:**
+**Was ohne diese Regel im Kampf geschähe, mit Option und KI:**
 1. *Treffer mitten im Zauber.* Ein Weißmagier ohne Spontaneität beginnt Wiederbeleben (8 s, Aktion 125); nach 3 s
    erscheint unter ihm eine Fläche, die 3 s später landet, 1 s Weg hinaus. Der Spielraum (rund 2 s) reicht nicht bis zum
    Gleitfenster (in 4,5 s); die KI will sofort gehen, die Sperre hält, der Treffer landet mit der Wiederbelebung noch im
@@ -3176,8 +4758,8 @@ for proactive mitigation" (Upstream f72a0a93e).
    deren Spielraum am Beginn des Gleitfensters kürzer ist als der Rest des Balkens.
 3. *Kanal.* Ein Paladin hält Waffengang für einen angekündigten Raidwide; der Boss rückt, die KI will nachrücken – die
    Sperre hält, Waffengang bleibt (gewollt). Erscheint eine Fläche unter ihm, hält die Sperre ihn ebenso.
-4. *Zauberbeginn gegen die Wurfzeitgrenze*: Mit dem Bewegungsmodul meldete BossMod etwa 1,2 s bis zum nötigen
-   Gehen, und RSR begann trotzdem einen Zauber von 1,5 s. Ohne Sperre brach der Gang ihn ab, mit Sperre hielt sie den
+4. *Zauberbeginn gegen die Wurfzeitgrenze*: Mit dem Bewegungsmodul meldet BossMod etwa 1,2 s bis zum nötigen
+   Gehen, und RSR beginnt trotzdem einen Zauber von 1,5 s. Ohne Sperre bricht der Gang ihn ab, mit Sperre hält sie den
    Spieler über seinen Spielraum hinaus.
 
 Ohne KI steuert der Spieler selbst; die Sperre hält auch ihn bis zum Ende des Balkens, und das Gleitfenster bleibt
@@ -3195,39 +4777,67 @@ auf unsicherem Boden.
   Spieler geht nur mit seiner Hand. Deshalb gibt die Sperre im Zauber bei jedem Gefahrenzeichen frei, auch bei unsicheren
   (ein Ort, den BossMod vorsichtig verbietet; ein Treffer, den RSRs Erkennung für ausweichbar hält), und gibt das
   Gleitfenster frei, in dem nichts den Zauber mehr bricht.
-- *Ein Zauberbeginn wird nur nach sicheren Zeichen gesperrt:* Gehen in Gefahr, BossMods Wurfzeitgrenze, und ein Zauber aus
-  RSRs Erkennung, der dich erreicht, ein lebendes Mitglied auslässt und vor dem Ende des eigenen Zaubers landet
-  (`MovementLock.CertainDodgeableWithin`): Dort müsstest du im Zauber gehen oder den Treffer nehmen; RSR wirkt stattdessen
-  sofort, und passt kein Zauber mehr, greifen die Sofortwege aus C6. Ein Zauber, der alle erreicht, sperrt nicht – so
-  sperrt ein ungelernter Raidwide keine harte Heilung genau vor sich, der Grund, aus dem RSRs Erkennung hier zuerst
-  verworfen war (P-RSR). Allein, ohne ein Mitglied zum Vergleich, bleibt es bei BossMods Zeichen.
+- *Ein Zauberbeginn wird nur nach sicheren Zeichen gesperrt:* Gehen in Gefahr, BossMods Wurfzeitgrenze, und ein Zauber
+  aus RSRs Erkennung, der dich erreicht, ein lebendes Mitglied auslässt und vor dem Ende des eigenen Zaubers landet
+  (`MovementLock.CertainDodgeableWithin`): Dort müsstest du im Zauber gehen oder den Treffer nehmen; RSR wirkt
+  stattdessen sofort, und passt kein Zauber mehr, greifen die Sofortwege aus C6. Ein Zauber, der alle erreicht, sperrt
+  nicht – so sperrt ein ungelernter Raidwide keine harte Heilung genau vor sich (A650). Allein, ohne ein Mitglied zum
+  Vergleich, bleibt es bei BossMods Zeichen.
 - *Geht BossMod mitten im Zauber, gibt die Sperre nach.* BossMod geht dort nur, wenn sein Ziel sonst unerreichbar wird
   (`mustMoveNow`); es kennt Weg, Spielraum und Ziel, RSR nicht. Nach dem Abbruch hält BossMod neue Zauber zurück, bis die
   Figur steht (`CastSettleHold`), RSR wirkt bis dahin nicht (`BMRIsMoving`) – keine Schleife.
-- *Im Kanal kostet eine Freigabe den Kanal,* weil die KI ihn nicht kennt und sofort geht. Deshalb hält die Sperre dort, bis
-  Gehen nötig wird: mit BossMods Spielraum auf dem eigenen Weg genau so lange wie BossMod einen Zauber, ohne ihn bis zur
-  Fläche an deinem Ort, gerechnet mit Restzeit und Weg. Ohne gehende KI gibt sie frei wie im Zauber.
-- *Schutzkanal gegen Tank:* Bleibt der Tank in der Fläche, nimmt er den Treffer; geht er, verliert die Gruppe die Minderung.
-  Die Lösung nimmt beides mit: Hat der Paladin eine andere Gruppenminderung bereit (Heiliger Quell, Reflexion), geht er,
-  und RSRs Flächenabwehr setzt sie für denselben Treffer. Nur ohne Ersatz entscheidet seine Regel „Sicherheit der Gruppe
-  geht vor, gewichtet mit der Wahrscheinlichkeit" zur Laufzeit: Halten nur, wo die Minderung ein Leben schützt (ein
-  gedecktes Mitglied in der kritischen Klasse, Gruppentreffer angekündigt) und der Tank nicht selbst in Not ist.
-  Beispiel: Paladin mit Waffengang für einen Raidwide in 4 s, eine Fläche unter ihm in 2 s, hinter ihm ein Heiler mit 25 %
-  LP und Arms Up. Ist Heiliger Quell bereit, geht er, und der Schild liegt vor dem Raidwide auf dem Heiler; sind beide
-  verbraucht, bleibt er, nimmt die Fläche und der Heiler überlebt den Raidwide. Steht niemand gefährdet im Kegel, geht er.
-- *Heilkanäle in Gefahr:* Numinosum und Tanzimprovisation tragen nach dem Wirken nur noch ein Regen. Geht der Heiler oder
-  Tänzer, heilt RSR das Fehlende nach den LP; bleibt er, nimmt er die Fläche für ein Regen. Gehen verliert nichts, was
-  nicht ersetzt wird.
-- *Meditieren:* Es füllt eine Pause, in der der Samurai zum nächsten Ziel geht. Die Sperre hält es deshalb nur dort, wo
-  bekannt ist, dass beides geht – BossMods Zeitleiste zeigt die Pause länger als den Weg –, und nie gegen die Hand des
-  Spielers. So ist das Kenki gewonnen, ohne dass der Samurai zu spät kommt, und das Häkchen steht ab Werk an.
+- *Im Kanal kostet eine Freigabe den Kanal,* weil die KI ihn nicht kennt und sofort geht. Deshalb hält die Sperre dort,
+  bis Gehen nötig wird: mit BossMods Spielraum auf dem eigenen Weg genau so lange wie BossMod einen Zauber. Ohne ihn
+  (klassische KI) gibt sie frei, wie „Kanäle“ (*Mit gehender KI*) es beschreibt. Der Kanal verliert dann die Zeit bis
+  zur Fläche – der Preis dafür, dass RSR BossMods echten Weg nicht kennt. Ohne gehende KI gibt sie frei wie im Zauber.
+- *Schutzkanal gegen Tank:* Bleibt der Tank in der Fläche, nimmt er den Treffer. Geht er, verliert die Gruppe die
+  Minderung nur für einen Treffer, der nach dem Ablauf des liegenden Arms Up landet (rund 5 s nach dem Schritt,
+  „Kanäle“). Die Lösung nimmt beides mit: Hat der Paladin eine andere Gruppenminderung bereit (Heiliger Quell,
+  Reflexion), geht er, und RSRs Flächenabwehr setzt sie für denselben Treffer. Nur ohne Ersatz entscheidet seine Regel
+  „Sicherheit der Gruppe geht vor, gewichtet mit der Wahrscheinlichkeit" zur Laufzeit: Halten nur, wo die Minderung ein
+  Leben schützt (ein gedecktes Mitglied in der kritischen Klasse, Gruppentreffer angekündigt) und der Tank nicht selbst
+  in Not ist. Beispiel: Paladin mit Waffengang für einen Raidwide in 4 s, eine Fläche unter ihm in 2 s, hinter ihm ein
+  Heiler mit 25 % LP und Arms Up. Ist Heiliger Quell bereit, geht er, und der Schild liegt vor dem Raidwide auf dem
+  Heiler; sind beide verbraucht, bleibt er und nimmt die Fläche. Dass der Heiler dadurch überlebt, folgt aus der
+  Bedingung nicht: Mit h LP überlebt er ohne Waffengang einen Treffer D < h, mit ihm D < h/0,85 ≈ 1,18·h. Die 15 %
+  retten ihn nur im Band h ≤ D < 1,18·h, bei 25 % LP also bei einem Treffer zwischen 25 % und 29,4 % seiner maximalen
+  LP; darüber stirbt er trotzdem, darunter überlebte er ohnehin. Die kritische Klasse des Mitglieds misst dieses Band
+  nicht. Im Beispiel landet der Raidwide zudem 2 s nach dem Schritt, in der Dauer des liegenden Arms Up: Gehen kostete
+  die Gruppe nichts. Steht niemand gefährdet im Kegel, geht er. Die Konstruktion für beide Lücken steht unter „Kanäle“
+  (*Waffengang hält in Gefahr*).
+- *Heilkanäle und Meditieren:* Die Gründe stehen bei der Regel je Kanal („Kanäle“).
 - *Die übrigen Kanäle ab Werk an:* Wer einen Kanal laufen lässt, will dort stehen, denn ein Schritt beendet ihn; die Sperre
   nimmt der KI das Nachrücken, gibt bei Gefahr frei und bei der Löse-Taste. Hält RSR keine weitere Aktion zurück, endet der
   Kanal mit ihr und die Sperre mit ihm.
 - *Was die Option selbst bleibt:* „Lock movement while casting" an heißt auch, dass RSR einen Spieler, der mit der Hand
   geht, für einen Zauber anhält. Ob er das will, ist seine Spielweise: Sein absichtlicher Schritt und der Schritt, den die
   Sperre verhindern soll, sind dieselbe Eingabe, keine Konstruktion trennt sie. Deshalb bleibt sie eine Option, ab Werk
-  aus wie bei Upstream; alles, was sie tut, ist ohne Preis an der Sicherheit.
+  aus wie bei Upstream. An der Sicherheit kostet sie zweierlei. Bei Mechaniken, die weder BossMod noch RSR als Gefahr an
+  deinem Ort erkennen – Sammeln, Verteilen, ein Stellungswechsel ohne Fläche unter dir –, hält sie dich bis zum
+  Gleitfenster, beim Wiederbeleben bis zu 7,5 s, wenn du nicht die Löse-Taste drückst; allein und ohne Modul bleibt nur
+  BossMods Zeichen. Und sie hält den Paladin unter den Bedingungen von „Waffengang hält in Gefahr“ in einer Fläche. Der
+  Optionstext („It never holds you in danger“) verspricht für die erste Lage mehr, als sie hält. *Offen, mit Preis*
+  (TODO, „Bewegungssperre: Gefahr, die weder BossMod noch RSR am eigenen Ort erkennt“): Konstruktion – weil der
+  Optionstext bindet, eine Erkennung solcher Mechaniken (etwa Kopfmarker für Sammeln und Verteilen), wo das Spiel sie
+  liefert. Preis bis dahin: Wer dem Text vertraut, steht bei einem Verteilen ohne Fläche unter sich bis zum Gleitfenster.
+
+**Abwägung der gewählten Bauart im Kampf (SWOT):**
+- *Stärke:* Ein Zauber oder Kanal bricht nicht mehr am Nachrücken der KI (Fall 3: Waffengang bleibt für den Raidwide);
+  bei jedem Zeichen von Gefahr am eigenen Ort gibt die Sperre im Zauber frei, und das Gleitfenster bleibt nutzbar (Fälle
+  1 und 2); vor einem sicheren Zeichen beginnt RSR keinen Zauber, sondern wirkt sofort (Fall 4).
+- *Schwäche:* Eine Gefahr, die weder BossMod noch RSR am eigenen Ort erkennt – Sammeln, Verteilen, ein Stellungswechsel
+  ohne Fläche –, hält ihn bis zum Gleitfenster, beim Wiederbeleben bis zu 7,5 s, wenn er nicht die Löse-Taste drückt;
+  ein Kanal ohne BossMods Bewegungsmodul verliert die Zeit bis zur Fläche; der Paladin bleibt unter den Bedingungen von
+  „Waffengang hält in Gefahr“ in einer Fläche.
+- *Chance:* Mit BossMods Bewegungsmodul kennt die Sperre BossMods Spielraum auf dem echten Weg und hält einen Kanal
+  genau so lange wie BossMod einen Zauber; die Spurzeilen je Freigabe und je Episode zeigen, wo sie greift.
+- *Bedrohung:* Hält die Sperre des Spiels BossMods Gehen nicht an (tragende Annahme dieses Abschnitts), bleibt nur der
+  Nutzen für den Spieler ohne KI; benennt BossMod eine gelesene Funktion um oder ändert es seine Flächenliste, gibt die
+  Sperre immer frei oder früher frei, nie später (*Gegenthesen*, 2 (e)).
+- *Bilanz:* Die Stärke überwiegt dort, wo Zauber brechen – Wiederbelebung, harte Heilung, Kanäle –, und ihr Preis trifft
+  nur die Lagen der Schwäche, die der Spieler mit der Löse-Taste beendet. Weil sein absichtlicher Schritt und der
+  verhinderte dieselbe Eingabe sind, bleibt sie eine Option, ab Werk aus (*Was die Option selbst bleibt* in diesem
+  Abschnitt).
 
 **Verworfen:**
 - *A, so lassen:* Fälle 1 und 2 treffen; ohne KI steht der Spieler in der Fläche fest.
@@ -3260,11 +4870,106 @@ auf unsicherem Boden.
 - *3 – ausgeliefert, und nichts ändert sich:* ohne Option (ab Werk aus) oder ohne Fläche. Die Spurzeilen zeigen, ob und
   wie oft die Regel greift.
 
+*Vorhersage:* In einer Sitzung mit Freigabezeilen der Bewegungssperre zeigt keine Episodenzeile, dass die Figur ging,
+während die Sperre hielt und BossMod gehen wollte; und trifft ihn im ACT-Mitschnitt in einem eigenen Zauber eine Fläche
+(Zeile 20 des eigenen Zaubers, Zeile 21/22 der Fläche vor seinem Ende), steht in der Spur davor eine Freigabezeile für
+diesen Zauber. Widerlegt ist die Bauart durch eine Episodenzeile mit gehender Figur – dann hält die Sperre des Spiels
+die KI nicht – oder durch einen solchen Treffer ohne vorherige Freigabezeile; ein Treffer nach einer Freigabe, in dem er
+stehen blieb, widerlegt sie nicht, weil die Freigabe niemanden zum Gehen zwingt.
+
+### Anforderungen und tragende Annahmen (Bewegungssperre, Zauberbeginn)
+
+| Vorgabe | Kriterium | Konzeptstelle | Beleg | Messweg |
+|---|---|---|---|---|
+| Sicherheit der Gruppe vor Schaden (CLAUDE.md, „Spielweise“); Optionstext „It never holds you in danger“ (bindet) | Die Sperre hält nie, solange BossMod eine Fläche auf deinen Ort legt oder RSR einen Treffer, dem nur ein Schritt entgeht, vor dem Zauberende sieht; die Löse-Taste gibt sie immer frei | „Bewegungssperre beim Wirken und die KI von BossMod“, *Zauber* | A649 bis A652 | Spurzeile je Freigabe (*Spurzeilen*) |
+| dieselbe | Ein Kanal hält gegen die KI nur, bis Gehen nötig wird; Waffengang hält in Gefahr nur unter seinen Bedingungen | *Kanäle* | A649 bis A652 | Spurzeile je Freigabe |
+| dieselbe | Kein Kanal aus der Liste beginnt, wenn ein Schritt ihn beendete, bevor er etwas trägt | *Kanalbeginn* | A649 bis A652 | Spurzeile je Episode, ob die Figur ging, während die Sperre hielt |
+| Seine Vorgabe vom 18.11.2026 („da ist sicherheit wichtiger als dmg“) | Ohne Bewegungssperre beginnt kein Zauber, der nach „Landung minus dein Vorlauf“ endet; nach einem gebrochenen Zauber keiner, bevor du dein Maß gestanden hast | „Zauberbeginn vor dem eigenen Gehen: gelernter Vorlauf und Pause“ | A880, A883, A989 | „cast broken by moving“, „move forecast“; *Vorhersage* dort |
+
+**Tragende Annahmen**
+- Die Sperre des Spiels hält auch BossMods Gehen an (Schluss aus `MovementOverride`, nicht gemessen). Prüft: die
+  Spurzeile je Episode; hält sie die KI nicht, beginnt RSR keinen Kanal mehr, den die KI sofort bräche.
+- Arms Up liegt nach dem Abbruch rund 5 s (The Balance, Wiki; das Spielblatt nennt keine Dauer). Prüft: nichts Eigenes;
+  offen im TODO „Waffengang in Gefahr: Arms Up nach dem Abbruch, Band der 15 %, Reflexion als Ersatz“.
+- Der Median deines Vorlaufs trennt ein Gehen wegen einer Mechanik hinreichend vom Zufall [Schätzung]. Prüft: die
+  *Vorhersage* des Zauberbeginns; offen im TODO
+  „Zauberbeginn vor dem eigenen Gehen: mit Bewegungssperre und Schwelle über dem Median“.
+
+## Bewegung über BossMods Voreinstellungen
+
+Zwei Bewegungen von RSR laufen über eine Voreinstellung von BossMod: die Positional-Bewegung der Nahkämpfer (Konzept 02,
+B2b) und die Bewegung zum Ende eines tödlichen Zählers („Tödlicher Zähler: BossMod führt dich zur Heilung“). Beide
+fragen über dieselbe Stelle (`BossModMove`), ob BossMods KI selbst geht und ob eine fremde Voreinstellung aktiv ist.
+
+**Die KI in diesem Kampf.** BossMod meldet nur, ob seine KI gerade ein Ziel hat (`AI.IsNavigating`); ihr Ziel gibt es
+nur bei eingeschalteter KI (`AIManager.Beh`, sonst kein `AIBehaviour`). Zwischen zwei Zielen meldet sie keines. Deshalb
+gilt die KI ab ihrem ersten Ziel im Kampf bis zu seinem Ende als gehend, für beide Bewegungen über dieselbe Prüfung
+(`BossModMove`, A990). Grund: Sonst öffnete die Positional-Bewegung in jeder solchen Lücke und schlösse 20 bis 50 ms
+später wieder (seine Spur vom 23.11.2026, 17:37:20). Preis: Schaltet er sie mitten im Kampf ab, bewegt RSR erst im
+nächsten.
+
+**BossModReborn ab 7.5.8.16: Voreinstellungen laufen über die KI** (6489ec632, veröffentlicht 12.12.2026; A1054).
+- *Was sich in BossMod änderte:*
+  - Die Module einer Voreinstellung führt nur noch die KI aus (`AIPresetModules`, aufgerufen aus `AIManager.Update`, das
+    ohne eingeschaltete KI sofort endet). `NormalMovement` bewegt nicht mehr selbst; seine Spuren – Ziel, Abstand,
+    Puffer – liest die KI.
+  - `Presets.SetActive` setzt die Voreinstellung der KI. Eine ausgeschaltete KI schaltet es dabei im Folgemodus ein
+    (`SetPreset(…, true)` → `SwitchToFollow(FollowSlot)`). `Presets.ClearActive` schaltet sie wieder aus, wenn die
+    Voreinstellung sie eingeschaltet hatte (`SwitchToIdle`, das ihr Ziel im selben Aufruf leert).
+  - Beide Aufrufe heben BossMods Planaussetzung auf (`PlanSuspended = false`). Diese Aussetzung trägt seither die
+    frühere Zwangsabschaltung (`Presets.GetForceDisabled`). BossMod setzt sie bei einem Pull vor Ende des Countdowns,
+    bei einem Pull ohne Countdown mit gewähltem Plan und bei deinem Tod im Kampf, damit sein Plan dich nach der
+    Wiederbelebung nicht gleich wieder tötet.
+- *Ohne Anpassung im Kampf:*
+  - Das erste Fenster schaltet die KI ein, und sie bekommt ein Ziel (`AI.IsNavigating`). RSR liest das im nächsten Bild
+    als „die KI geht selbst“ und schließt. Bis zum Kampfende öffnet dann kein Fenster mehr: Die Positional-Bewegung ging
+    ein Bild lang, die zum Ende eines Zählers nicht mehr, und der Zähler tötet wie unter N.
+  - Dazu höbe RSR mit jedem Fenster eine Aussetzung auf, die BossMod nach deinem Tod gesetzt hat.
+- *Was gilt:*
+  - (a) Ein Ziel der KI zählt nicht als „die KI geht“, solange RSRs eigene Voreinstellung die aktive ist
+    (`BossModMove.AiWalks`). Geprüft wird das an `Presets.GetActive`, nicht an RSRs Merker, denn dann geht die KI für
+    RSR. Bis 7.5.8.15 setzt eine eingeschaltete KI bei einem Ziel ihre eigene Voreinstellung; dann ist RSRs nicht mehr
+    aktiv, und das Ziel zählt als Gehen der KI.
+  - (b) Eine Planaussetzung zählt wie eine fremde Voreinstellung (`BossModMove.ForeignPreset`,
+    `Presets.GetForceDisabled`): RSR öffnet kein Fenster darüber. Bis 7.5.8.15 meldet derselbe Aufruf die
+    Zwangsabschaltung, die dort schon als leerer Name zählte.
+  - (c) Setzt BossMod während eines Fensters aus (dein Tod), schaltet RSR seine Voreinstellung ab und stellt die
+    Aussetzung gleich danach wieder her (`BossModMove.Clear`, `Presets.SetForceDisabled`). Bis 7.5.8.15 ersetzt die
+    Zwangsabschaltung RSRs Voreinstellung, und RSR schaltet nichts ab.
+  - Bis 7.5.8.15 ändert sich damit nichts.
+- *Preis:*
+  - Für die Dauer des Fensters läuft BossMods KI mit deinen Einstellungen (`AIConfig`). Ab Werk wählt sie keine Ziele
+    (`AllowActions` aus) und folgt niemand anderem (`FollowSlot` 0, du selbst). Mit „Follow target“ (ab Werk an) legt
+    sie beim Zähler schwache Zielzonen um dein Ziel (Gewicht 1 und 2) neben die Heilung des Moduls (beim Taurus 10 und
+    50). [Schätzung: Die Heilung gewinnt.]
+  - Hast du Zielwahl oder einen anderen Folgeplatz eingestellt, wählt sie im Fenster Ziele oder folgt ihm. Das kostet
+    Schaden, ist keine Gefahr und wirkt nur im Fenster.
+  - Mit „Forbid movement“ geht sie nicht; die Selbstkontrolle urteilt dann wie bei einem Stillstand.
+  - Option K ist damit für die Dauer des Fensters BossMods eigenes Verhalten; außerhalb bleibt die KI aus.
+  - Neue Mechanik zur Abwehr dieser Einstellungen baut RSR nicht: Sie kosten nur Schaden und nur im Fenster.
+  - Der Plan läuft seit 7.5.8.16 neben der Voreinstellung (`AIPresetModules.Rebuild` nimmt beide). Bis 7.5.8.15 setzte
+    eine aktive Voreinstellung ihn aus („Tödlicher Zähler: BossMod führt dich zur Heilung“, *Grenzen mit Preis*, (3)).
+- *Falsifikation:*
+  - (1) *Kein Defekt* – „ein Ziel der KI ist ein Gehen der KI“: Die Sperre hat ihren Grund darin, dass die KI selbst zur
+    Heilung geht. Hier geht sie nur, weil RSR sie rief, und die Sperre beendet genau diesen Gang. Am Quelltext
+    widerlegt.
+  - (2a) *Option falsch* – „ein Ziel deiner eigenen KI bleibt im Fenster ungezählt“: Deine KI mit eigener Voreinstellung
+    sperrt als fremde Voreinstellung. Deine KI ohne Voreinstellung führt im Fenster RSRs Voreinstellung aus, mit
+    denselben Zonen. Nach dem Fenster zählt wieder jedes Ziel. Hält nicht.
+  - (2b) *Option falsch* – „Ein alter Wert nach dem Abschalten zählt“: RSR liest `AI.IsNavigating` am Anfang des Bildes
+    (`BossModUpdater` in `ActivatedCoreUpdate`, vor den Bewegungen), und das Abschalten leert das Ziel der KI sofort.
+    Hält nicht.
+  - (3) *Ausgeliefert, und nichts ändert sich*: mit BossModReborn bis 7.5.8.15, weil der alte Weg unverändert bleibt,
+    oder wenn eine Einstellung der KI das Gehen verbietet; dann schreibt die Spur den Grund.
+- *Tragende Annahme:* Unbelegt ist die Laufzeit, denn keine Spur zeigt 7.5.8.16. Die Vorhersage
+  `predictions/2026-12-13.json`, „positional-move-reaches-press“, sagt: Nach „BossMod walks you to the …“ folgt ein
+  beurteilter Druck. Dazu kommt „death-counter-move-outcome“ (A990).
+
 ### Tödlicher Zähler: BossMod führt dich zur Heilung
 
 *Anlass (seine Spur vom 28.11.2026, A989; gebaut A990):* Im Crucible, zweites Brett, Kampf 8, legte Tödlicher Strahl des Taurus
-(48143) zweimal Verhängnis (5421) auf den Beastmaster, und 25 s später war er tot: 01:58:37 → 01:59:04 und 02:00:46 →
-02:01:12. Zweimal davor im selben Kampf stand er rechtzeitig auf einer Kachel. Geheilt wird dieses Verhängnis nur
+(48143) zweimal Verhängnis (5421) für 25 s auf den Beastmaster; tot war er 26,5 s und rund 26 s nach der Aktion
+(01:58:37,96 → 01:59:04,43 und 02:00:46,41 → 02:01:12). Zweimal davor im selben Kampf stand er rechtzeitig auf einer Kachel. Geheilt wird dieses Verhängnis nur
 dort: auf einer der vier Kacheln um die Mitte, die in vier Schritten zu je 2 s aufladen (BossModReborn d73435e,
 `TaurusPiece.Doom`, Werkzeugquelle). Esuna wirkt nicht (`CanDispel` false), Heilen auch nicht.
 
@@ -3273,7 +4978,11 @@ dort: auf einer der vier Kacheln um die Mitte, die in vier Schritten zu je 2 s a
   (xivapi v2, `Status`, englisch, 29.11.2026; dazu „Zombification when …“ und ein Söldnervertrag, die nicht töten).
   Zwei enden beim Heilen auf volle LP („dissipates once fully healed“, 1769 und 5473); diesen Weg geht RSRs Heilung
   schon (`DoomNeedHealing`, A573). Einer endet, wenn Heilung insgesamt die maximalen LP erreicht (2303, True Walking
-  Dead); den erkennt RSRs Heilung nicht, er zählt hier mit. Von den übrigen 19 lassen sich sechs bannen (`CanDispel`),
+  Dead: „Effect dissipates upon being healed by an amount that totals your maximum HP“, xivapi, 17.12.2026). Den
+  erkennt RSRs Heilung nicht, und er zählt hier mit, obwohl ihn Heilung beendet – gegen D3 und gegen den Grund, aus dem
+  bannbare Zähler ausgenommen sind (die Bewegung brächte dort nur ihren Preis). *Offen, mit Preis* (TODO, „Tödlicher Zähler: True Walking Dead, Blick nach dem ersten Fehlschlag, Zauber im Fenster, PvP“):
+  Konstruktion – 2303 ausnehmen und seinen Träger heilen, bis der Status endet, auch über volle LP hinaus, nach Konzept 07, „Reinigung oder Heilung“ (*Was keine Reinigung nimmt, nimmt volle Heilung*). Preis bis dahin: Trägt er 2303, führt BossMod ihn zu einer
+  Zielzone des Moduls, und der Zähler endet nur durch Heilung, die RSR nicht ansteuert. Von den übrigen 19 lassen sich sechs bannen (`CanDispel`),
   dreizehn nicht: Diese heilt nur eine Mechanik des Kampfes, oder nichts.
 - *Wer die Mechanik kennt:* nur das Modul des Kampfes. BossModReborn beschreibt sie seinen Modulen je eigen: beim Taurus
   Zielzonen auf den Kacheln (Gewicht 10, auf einer ladenden 50), bei Shinryu (Unreal) eine umgekehrte Verbotszone,
@@ -3290,7 +4999,7 @@ dort: auf einer der vier Kacheln um die Mitte, die in vier Schritten zu je 2 s a
 | # | Seine Vorgabe | Prüfbares Kriterium | Stelle | Beleg | Messweg |
 |---|---|---|---|---|---|
 | D1 | Sicherheit vor Schaden, gewichtet mit der Wahrscheinlichkeit (Spielweise) | Läuft ein tödlicher Zähler, den RSR nicht selbst beendet, führt BossMod dich zur Heilung, wo sein Modul sie kennt | „Was gilt“ | Spur 28.11., BossMod-Quelltext | „death counter move“ |
-| D2 | Kein Supergau, im Spiel lernen (14.11.) | Ein Fehlschlag kostet höchstens zweimal je Status und Gebiet; danach gilt N | „Selbstkontrolle“ | statisch | „death counter move: … ran out“ |
+| D2 | Eine neue Regel darf nicht dazu führen, dass er bis zur Behebung immer wieder an ihr stirbt; sie wertet im Spiel aus und lernt daraus (14.11.2026) | Ein Fehlschlag kostet höchstens zweimal je Status und Gebiet; danach gilt N | „Selbstkontrolle“ | statisch | „death counter move: … ran out“ |
 | D3 | Nichts, was ihn für Schaden aus einer sicheren Position holt (Spielweise) | bewegt wird nur, solange ein Zähler läuft, den kein Bannen und kein Heilen beendet, nie für Schaden | „Was gilt“ | Code | – |
 | D4 | Universell zuerst | jeder Job, jeder Inhalt mit Modul, jeder tödliche Zähler nach dem Blatt | „Grundlagen“ | Blatt | – |
 | D5 | Option, ab Werk an (code.md, „Option und Beobachtbarkeit“) | Einstellung mit Text, der das Verhalten nennt | „Option“ | Code | – |
@@ -3302,8 +5011,8 @@ dort: auf einer der vier Kacheln um die Mitte, die in vier Schritten zu je 2 s a
 - *E, eigener Weg von RSR:* RSR kennt keine Kachel. Jeder Kampf bräuchte ein eigenes Modul in RSR, das BossMod schon hat.
   Verworfen wie B1 in Konzept 02.
 - *K, BossMods KI einschalten:* bewegt, zielt und folgt dann für alles, nicht nur für den Zähler. Verworfen: Das ist
-  seine Wahl, nicht RSRs. Seit BossModReborn 7.5.8.16 schaltet BossMod die KI für die Dauer von RSRs Voreinstellung
-  selbst ein (unten, „BossModReborn ab 7.5.8.16“); außerhalb bleibt sie aus.
+  seine Wahl, nicht RSRs. Ab BossModReborn 7.5.8.16 schaltet BossMod die KI für die Dauer von RSRs Voreinstellung
+  selbst ein („BossModReborn ab 7.5.8.16“); außerhalb bleibt sie aus.
 - *B, BossMods Bewegungsmodul für die Dauer des Zählers:* Gewählt. Stärken: dieselbe Wegsuche, die bei
   Positionals schon läuft; jedes Modul, das die Heilung als Zielzone oder Verbotszone beschreibt, wirkt ohne eigene Zeile in
   RSR; Flächen meidet sie (eine Bewegung aus der Gefahr, nie hinein). Schwächen: Ohne BossMod oder ohne Modul gilt N,
@@ -3312,7 +5021,7 @@ dort: auf einer der vier Kacheln um die Mitte, die in vier Schritten zu je 2 s a
   beschreibt. Bedrohungen: Andere Zielzonen desselben Moduls ziehen mit (beim Taurus die Ecken für Ray of Ignorance,
   Gewicht 1 gegen 10 und 50). BossMod ändert Namen von Modul oder Option: Dann lehnt es die Voreinstellung ab, die Spur
   schreibt es einmal, und es gilt N.
-- *Laden:* Soulreaper's Armor („Doom Resistance +100%“) nimmt RSR schon im Laden, wo er sie anbietet (Konzept 21, K10);
+- *Laden:* Die Todesrüstung („Doom Resistance +100%“) nimmt RSR schon im Laden, wo er sie anbietet (Konzept 21, K10);
   das bleibt. Es deckt nur das Crucible und nur, wenn sie angeboten wird; am 28.11. wurde sie es nicht.
 
 *Abwägung:* Verhängnis ohne Heilung tötet sicher (Wahrscheinlichkeit 1, wenn er nicht geht). B kostet Schaden für die
@@ -3321,38 +5030,41 @@ Strecke und die Ladezeit (beim Taurus rund 8 s abseits) und nur, solange der Zä
 
 *Was gilt (A990, Ebene alle; `DeathCounterMove`, Einstellung „Move to end a death counter through BossMod“):*
 - *Fenster:* Auf dir läuft ein Status, dessen englischer Wirktext „death when“ und „counter reaches zero“ nennt, außer
-  einem, den Heilen beendet (oben), und einem, den Esuna bannt (`CanDispel`, sechs Zeilen; die Prüfung, Befund 1): Den
-  bannt der Heiler. Bleiben 14 Zeilen, darunter 5421. Du bist im Kampf, RSR spielt, nicht im PvP.
-- *Voraussetzungen:* BossMod läuft, seine KI ist in diesem Kampf nicht gegangen (sie geht dann selbst zur Heilung,
-  mit denselben Zonen), keine Voreinstellung von dir ist aktiv (die von RSR zählen nicht als deine), und für diesen
-  Status in diesem Gebiet ist die Bewegung nicht abgeschaltet (Selbstkontrolle). *Die KI in diesem Kampf:* BossMod
-  meldet nur, ob seine KI gerade ein Ziel hat (`AI.IsNavigating`); ihr Ziel gibt es nur bei eingeschalteter KI
-  (`AIManager.Beh`, sonst kein `AIBehaviour`). Zwischen zwei Zielen meldet sie keines. Am 23.11.2026 öffnete die
-  Positional-Bewegung deshalb in jeder solchen Lücke und schloss 20 bis 50 ms später wieder (seine Spur 17:37:20, A990).
-  Seit A990 gilt die KI ab ihrem ersten Ziel im Kampf bis zu seinem Ende als gehend, für beide Bewegungen über dieselbe
-  Prüfung (`BossModMove`). Preis: Schaltet er sie mitten im Kampf ab, bewegt RSR erst im nächsten.
-- *KI im Modus „Positional only“ (BossModReborn 3014155f0, 30.11.2026; A1003):* In diesem Modus läuft die KI nur für
-  Positionals (`AIBehaviour.BuildNavigationDecision` → `BuildPositionalDecision`): Steht er im Nahkampf nahe der
+  einem, den Heilen beendet („Grundlagen“), und einem, den Esuna bannt (`CanDispel`, sechs Zeilen; A990): Den bannt der
+  Heiler. Bleiben 14 Zeilen, darunter 5421 und 2303 (zu 2303 offen: „Grundlagen“; TODO
+  „Tödlicher Zähler: True Walking Dead, Blick nach dem ersten Fehlschlag, Zauber im Fenster, PvP“). Du bist im Kampf,
+  RSR spielt, nicht im PvP. Der Ausschluss von PvP hat keinen technischen Grund; nach seiner Vorgabe vom 13.11.2026
+  bleibt eine Einschränkung in PvP nur, wenn sie technisch nötig ist (offen,
+  „Tödlicher Zähler: True Walking Dead, Blick nach dem ersten Fehlschlag, Zauber im Fenster, PvP“; [Schätzung: Kein
+  PvP-Inhalt legt einen dieser Zähler, dann ist die Bedingung ohne Wirkung]).
+- *Voraussetzungen:* BossMod läuft, seine KI ist in diesem Kampf nicht gegangen (sie geht dann selbst zur Heilung, mit
+  denselben Zonen), keine Voreinstellung von dir ist aktiv (die von RSR zählen nicht als deine), und für diesen Status
+  in diesem Gebiet ist die Bewegung nicht abgeschaltet (Selbstkontrolle). Wann die KI als gehend gilt:
+  „Die KI in diesem Kampf“ in „Bewegung über BossMods Voreinstellungen“.
+- *KI im Modus „Positional only“ (BossModReborn 7a157cc, 13.12.2026; A1003):* In diesem Modus läuft die KI nur für
+  Positionals (`AIBehaviour.PlanNavigation` → `PlanPositional`, bevor es RSRs Ziel liest): Steht er im Nahkampf nahe der
   gewünschten Seite, ersetzt sie die Zielzonen des Moduls durch die Seite, sonst bleibt sie stehen. Zur Heilung geht sie
-  nie; ab 7.5.8.16 ebenso (`AIBehaviour.PlanNavigation` → `PlanPositional`, bevor es RSRs Ziel liest). RSRs eigene
-  Voreinstellung hilft nicht: `NormalMovement` tut nichts, solange die KI eingeschaltet ist
-  (`AIManager.Instance?.Beh != null`, „prevent both AI movement modes from being active at the same time“), und die KI
-  setzt bei einem Ziel ihre eigene Voreinstellung (`autorot.Preset = AIPreset`). Ob die KI eingeschaltet ist, sagt
+  nie. RSRs eigene
+  Voreinstellung hilft nicht: `NormalMovement` führt selbst nichts aus (`Execute` leer, BossModReborn 7a157cc,
+  13.12.2026); ihre Spuren liest nur die KI (`AIPresetModules.Execute` in `AIManager.Update`, nur bei eingeschalteter
+  KI), und im Modus „Positional only“ plant `AIBehaviour.PlanNavigation` die Seite (`PlanPositional`), bevor es das
+  Ziel der Voreinstellung liest. Ob die KI eingeschaltet ist, sagt
   BossMod über keine Schnittstelle; `AI.IsNavigating` ist auch bei eingeschalteter KI zwischen zwei Zielen falsch, und
   ein Nahkämpfer, der schon auf seiner Seite steht, oder ein Fernkämpfer erzeugt im Modus nie ein Ziel. *Optionen:*
   - (0) belassen: Niemand geht zur Heilung, der Zähler tötet.
-  - (1) die KI pausieren (`AI.PauseMovement`) und RSRs Voreinstellung aktivieren: wirkt nicht, weil `NormalMovement`
-    auch bei pausierter KI aussetzt (die Prüfung fragt nur nach `Beh`), und die Pause schreibt `ForbidMovement` ohne
-    Rücknahme beim Neuladen von BossMod.
+  - (1) die KI pausieren (`AI.PauseMovement`) und RSRs Voreinstellung aktivieren: wirkt nicht. Bis 7.5.8.15 setzt
+    `NormalMovement` bei jeder eingeschalteten KI aus, auch pausiert (die Prüfung fragt nur nach `Beh`); ab 7.5.8.16
+    führt nur die KI die Voreinstellung aus, und eine pausierte KI geht nicht. Dazu schreibt die Pause `ForbidMovement`
+    ohne Rücknahme beim Neuladen von BossMod.
   - (2) den Modus für die Dauer des Zählers vorübergehend auf „Full“ stellen (`Configuration.SetTransient`, nie
     gespeichert). Dann geht eine eingeschaltete KI selbst zur Heilung, mit den Zonen des Moduls, wie es die
-    Voraussetzung oben für den Modus „Full“ annimmt.
+    „Voraussetzungen“ für den Modus „Full“ annehmen.
 
   *Gewählt:* (2), unabhängig davon, ob die KI eingeschaltet ist, weil RSR das nicht lesen kann: Bei ausgeschalteter
-  KI ist der Modus bis 7.5.8.15 ein Feld ohne Wirkung, und RSRs Voreinstellung geht wie bisher; ab 7.5.8.16 schaltet
+  KI ist der Modus bis 7.5.8.15 ein Feld ohne Wirkung, und RSRs Voreinstellung geht allein; ab 7.5.8.16 schaltet
   RSRs Voreinstellung die KI ein, und der Modus wirkt immer. Den Modus liest RSR je Zähler einmal
   über `Configuration` mit `["AIConfig", "MovementMode"]`. Steht er auf „PositionalOnly“, stellt RSR ihn auf „Full“ und
-  prüft durch erneutes Lesen, dass „Full“ steht. Geht danach die KI, gibt RSRs Voreinstellung nach wie bisher; der
+  prüft durch erneutes Lesen, dass „Full“ steht. Geht danach die KI, gibt RSRs Voreinstellung nach („Voraussetzungen“); der
   Modus bleibt „Full“ bis zum Ende des Zählers. Eine fremde Voreinstellung hält nur RSRs Voreinstellung zurück, nicht
   den Modus: Bei eingeschalteter KI ist ihre eigene gesetzt, sobald sie ein Ziel hat. Endet der Zähler oder entfällt
   eine Grundbedingung (Option, RSR spielt, Kampf, PvP, BossMod läuft), stellt RSR den alten Wert ungespeichert zurück,
@@ -3364,85 +5076,34 @@ Strecke und die Ladezeit (beim Taurus rund 8 s abseits) und nur, solange der Zä
   auf „Full“, ist das von RSRs Wert nicht zu unterscheiden und wird zurückgestellt; gespeichert bleibt deine Wahl.
   Endet RSR mitten im Zähler unsauber (Absturz), bleibt „Full“ bis zum nächsten Laden von BossMod; gespeichert wird es
   nicht. Kennt BossMod das Feld nicht (ältere Fassung), antwortet es mit einer Fehlermeldung, und RSR ändert nichts.
-  Spur: „death counter move: … runs, … s left - BossMod's AI walks you in movement mode Full“, „death counter move:
-  movement mode PositionalOnly given back“.
-- *BossModReborn ab 7.5.8.16 (6489ec632, veröffentlicht 12.12.2026; A1054): Voreinstellungen laufen über die KI.*
-  Das gilt für beide Bewegungen, die Positional-Bewegung (Konzept 02, B2b) und die zum Ende eines Zählers.
-  - *Was sich in BossMod änderte:*
-    - Die Module einer Voreinstellung führt nur noch die KI aus (`AIPresetModules`, aufgerufen aus `AIManager.Update`,
-      das ohne eingeschaltete KI sofort endet). `NormalMovement` bewegt nicht mehr selbst; seine Spuren – Ziel, Abstand,
-      Puffer – liest die KI.
-    - `Presets.SetActive` setzt die Voreinstellung der KI. Eine ausgeschaltete KI schaltet es dabei im Folgemodus ein
-      (`SetPreset(…, true)` → `SwitchToFollow(FollowSlot)`). `Presets.ClearActive` schaltet sie wieder aus, wenn die
-      Voreinstellung sie eingeschaltet hatte (`SwitchToIdle`, das ihr Ziel im selben Aufruf leert).
-    - Beide Aufrufe heben BossMods Planaussetzung auf (`PlanSuspended = false`). Diese Aussetzung trägt seither die
-      frühere Zwangsabschaltung (`Presets.GetForceDisabled`). BossMod setzt sie bei einem Pull vor Ende des Countdowns,
-      bei einem Pull ohne Countdown mit gewähltem Plan und bei deinem Tod im Kampf, damit sein Plan dich nach der
-      Wiederbelebung nicht gleich wieder tötet.
-  - *Ohne Anpassung im Kampf:*
-    - Das erste Fenster schaltet die KI ein, und sie bekommt ein Ziel (`AI.IsNavigating`). RSR liest das im nächsten
-      Bild als „die KI geht selbst“ und schließt. Bis zum Kampfende öffnet dann kein Fenster mehr: Die
-      Positional-Bewegung ging ein Bild lang, die zum Ende eines Zählers nicht mehr, und der Zähler tötet wie unter N.
-    - Dazu höbe RSR mit jedem Fenster eine Aussetzung auf, die BossMod nach deinem Tod gesetzt hat.
-  - *Was gilt:*
-    - (a) Ein Ziel der KI zählt nicht als „die KI geht“, solange RSRs eigene Voreinstellung die aktive ist
-      (`BossModMove.AiWalks`). Geprüft wird das an `Presets.GetActive`, nicht an RSRs Merker, denn dann geht die KI für
-      RSR. Bis 7.5.8.15 setzt eine eingeschaltete KI bei einem Ziel ihre eigene Voreinstellung; dann ist RSRs nicht mehr
-      aktiv, und das Ziel zählt wie bisher.
-    - (b) Eine Planaussetzung zählt wie eine fremde Voreinstellung (`BossModMove.ForeignPreset`,
-      `Presets.GetForceDisabled`): RSR öffnet kein Fenster darüber. Bis 7.5.8.15 meldet derselbe Aufruf die
-      Zwangsabschaltung, die dort schon als leerer Name zählte.
-    - (c) Setzt BossMod während eines Fensters aus (dein Tod), schaltet RSR seine Voreinstellung ab und stellt die
-      Aussetzung gleich danach wieder her (`BossModMove.Clear`, `Presets.SetForceDisabled`). Bis 7.5.8.15 ersetzt die
-      Zwangsabschaltung RSRs Voreinstellung, und RSR schaltet nichts ab.
-    - Bis 7.5.8.15 ändert sich damit nichts.
-  - *Preis:*
-    - Für die Dauer des Fensters läuft BossMods KI mit deinen Einstellungen (`AIConfig`). Ab Werk wählt sie keine Ziele
-      (`AllowActions` aus) und folgt niemand anderem (`FollowSlot` 0, du selbst). Mit „Follow target“ (ab Werk an) legt
-      sie beim Zähler schwache Zielzonen um dein Ziel (Gewicht 1 und 2) neben die Heilung des Moduls (beim Taurus 10
-      und 50). [Schätzung: Die Heilung gewinnt.]
-    - Hast du Zielwahl oder einen anderen Folgeplatz eingestellt, wählt sie im Fenster Ziele oder folgt ihm. Das kostet
-      Schaden, ist keine Gefahr und wirkt nur im Fenster.
-    - Mit „Forbid movement“ geht sie nicht; die Selbstkontrolle urteilt dann wie bei einem Stillstand.
-    - Option K ist damit für die Dauer des Fensters BossMods eigenes Verhalten; außerhalb bleibt die KI aus.
-    - Neue Mechanik zur Abwehr dieser Einstellungen baut RSR nicht: Sie kosten nur Schaden und nur im Fenster.
-    - Der Plan läuft seit 7.5.8.16 neben der Voreinstellung (`AIPresetModules.Rebuild` nimmt beide). Bis 7.5.8.15 setzte
-      eine aktive Voreinstellung ihn aus (Prüfungsbefund 6, unten).
-  - *Falsifikation:*
-    - (1) *Kein Defekt* – „ein Ziel der KI ist ein Gehen der KI“: Die Sperre hat ihren Grund darin, dass die KI selbst
-      zur Heilung geht. Hier geht sie nur, weil RSR sie rief, und die Sperre beendet genau diesen Gang. Am Quelltext
-      widerlegt.
-    - (2) *Option falsch* – „ein Ziel deiner eigenen KI bleibt im Fenster ungezählt“: Deine KI mit eigener
-      Voreinstellung sperrt als fremde Voreinstellung. Deine KI ohne Voreinstellung führt im Fenster RSRs Voreinstellung
-      aus, mit denselben Zonen. Nach dem Fenster zählt wieder jedes Ziel. Hält nicht.
-    - (2) „Ein alter Wert nach dem Abschalten zählt“: RSR liest `AI.IsNavigating` am Anfang des Bildes (`BossModUpdater`
-      in `ActivatedCoreUpdate`, vor den Bewegungen), und das Abschalten leert das Ziel der KI sofort. Hält nicht.
-    - (3) *Ausgeliefert, und nichts ändert sich*: mit BossModReborn bis 7.5.8.15, weil der alte Weg unverändert bleibt,
-      oder wenn eine Einstellung der KI das Gehen verbietet; dann schreibt die Spur den Grund.
-  - *Tragende Annahme:* Unbelegt ist die Laufzeit, denn keine Spur zeigt 7.5.8.16. Die Vorhersage
-    `predictions/2026-12-13.json`, „positional-move-reaches-press“, sagt: Nach „BossMod walks you to the …“ folgt ein
-    beurteilter Druck. Dazu kommt „death-counter-move-outcome“ (A990).
+  Spur: „death counter move: … runs, … s left - BossMod's AI walks you in movement mode Full“, „death counter move: movement mode X given back“ (X: der Modus davor, etwa PositionalOnly).
 - *Im Fenster:* RSR legt einmal je Sitzung die Voreinstellung „RSR Death Counter“ an („Automatic movement“: Ziel Pathfind)
   und aktiviert sie; das Positional-Fenster schließt solange („a death counter runs“). Endet der Zähler oder eine
   Bedingung, deaktiviert RSR sie wieder; du bleibst stehen, wo du bist.
 - *Zauber:* Bewegt BossMod dich, beginnt RSR keinen Zauber (`Movement.IsMoving`, `CastStartBlockedNow`). Ein laufender
   Zauber hält BossMods Weg zur Zielzone an, bis er endet (Zielzonen liest die Wegsuche nicht während eines Zaubers).
-- *Blicke:* Die Bewegung wartet nicht auf einen anstehenden Blick. Gehen dreht die Figur (Konzept 13, B6), und ein Blick,
-  auf den du zuläufst, trifft dich. Das ist derselbe Preis, den der Gang zur Kachel von Hand hat: Er fällt in dasselbe
-  Fenster. Beim Taurus legt der Blick des Ahriman ein weiteres Verhängnis, der Zähler tötet sicher. Die Positional-Bewegung
+- *Blicke:* Die Bewegung wartet nicht auf einen anstehenden Blick. Gehen dreht die Figur („Anforderungen und tragende Annahmen (Blickwache)“, B6), und ein Blick,
+  auf den du zuläufst, trifft dich. Von Hand fällt derselbe Preis in dasselbe Fenster, nur wählt er dort den Augenblick
+  des Schritts selbst. Beim Taurus legt der Blick des Ahriman ein weiteres Verhängnis; ob es den laufenden Zähler
+  verkürzt und wie lange es läuft, ist unbelegt. Die Positional-Bewegung
   wartet dagegen, denn sie geht für Schaden.
 - *Selbstkontrolle* (code.md, „Entscheidung zur Laufzeit“):
   - Urteil: Endet der Status, den RSR führte, wartet das Urteil seine letzte Restzeit und einen GCD ab. Stirbst du in
-    dieser Zeit oder vorher, ist es ein Fehlschlag; sonst ist er geheilt. Grund (Prüfung, Befund 2): Beim Ablauf
-    kann der Tod ein Bild nach dem Ende des Status ankommen, und ein Bild kann länger sein als das mittlere; das
-    Urteil im selben Bild schrieb dann „cleansed“, und die Abschaltung nach zwei Fehlschlägen griff nie. Preis: Ein
-    Tod aus anderem Grund in dieser Spanne zählt als Fehlschlag. Ein Tod, während der Zähler zuletzt noch mehr als einen
-    GCD zeigte, kommt dagegen nicht von ihm und ist kein Fehlschlag (Code-Review A1001): Er tötet erst bei null, und
+    dieser Zeit oder vorher, während der Zähler zuletzt höchstens einen GCD zeigte, ist es ein Fehlschlag; sonst ist er
+    geheilt. Grund (A990): Beim Ablauf
+    kann der Tod ein Bild nach dem Ende des Status ankommen, und ein Bild kann länger sein als das mittlere; ein
+    Urteil im selben Bild schriebe dann „cleansed“, und die Abschaltung nach zwei Fehlschlägen griffe nie. Preis: Ein
+    Tod aus anderem Grund im letzten GCD des Zählers oder in der Spanne danach zählt als Fehlschlag. Ein Tod, während der Zähler zuletzt noch mehr als einen
+    GCD zeigte, kommt dagegen nicht von ihm und ist kein Fehlschlag (A1001): Er tötet erst bei null, und
     zwei solche Tode hätten die Bewegung für den Status bis zum Gebietswechsel abgeschaltet.
   - Ein zweiter Zähler mit weniger Restzeit wechselt nicht, für welchen RSR geht: Die Bewegung läuft, bis der erste endet.
-  - Die Bewegung kostet bei falscher Annahme nur Schaden (BossMod führt nicht hinein, sondern aus Flächen). Darum
-    bleibt sie nach dem ersten Fehlschlag. Nach dem zweiten für diesen Status in diesem Gebiet ist sie für ihn bis zum
-    Gebietswechsel aus; dann gilt N.
+  - Die Bewegung führt aus Flächen, nicht hinein; darum bleibt sie nach dem ersten Fehlschlag. Nach dem zweiten für
+    diesen Status in diesem Gebiet ist sie für ihn bis zum Gebietswechsel aus; dann gilt N. Bei falscher Annahme kostet
+    sie aber mehr als Schaden: Sie dreht die Figur in einen anstehenden Blick („Blicke“), und nach dem ersten Fehlschlag
+    gibt eine Regel jeden Eingriff auf, der bei falscher Annahme schaden kann (code.md, „Entscheidung zur Laufzeit“).
+    *Offen, mit Preis* (TODO, „Tödlicher Zähler: True Walking Dead, Blick nach dem ersten Fehlschlag, Zauber im Fenster, PvP“): Konstruktion – steht ein Blick an (Blickliste, „Blickangriffe: nicht in einen Blick drehen“), gilt nach dem ersten
+    Fehlschlag für diesen Status im Gebiet N; ohne anstehenden Blick bleibt die Bewegung bis zum zweiten. Preis bis
+    dahin: Nach einem ersten Ablauf führt RSR ihn beim nächsten Zähler wieder los, auch in einen Blick.
   - Spur: „death counter move: <Status> runs, <s> left – BossMod walks you“, „… ended after <s> s, <s> left (cleansed)“,
     „… ran out while BossMod walked you“, „… you died with <s> left – not the counter“, „off for <Status> – <Grund>“,
     „not now – <Grund>“ (einmal je Grund).
@@ -3456,8 +5117,14 @@ Strecke und die Ladezeit (beim Taurus rund 8 s abseits) und nur, solange der Zä
   seine Taste vor).
 - *2 – Option falsch:* (a) „BossMods Wegsuche findet die Kachel nicht.“ Sie geht zur Zielzone höchsten Werts. Ob sie
   in 25 s ankommt, hängt am Weg; das misst die Selbstkontrolle (Erfolg oder Ablauf). (b) „Ein Zauber hält ihn fest.“
-  RSR beginnt keinen, solange BossMod gehen will; ein laufender endet in höchstens seiner Wirkzeit. (c) „Die Regel
-  folgt jeder Zielzone, nicht nur der Heilung.“ Bestätigt (Prüfung, Befund 1): BossMods Bewegungsmodul setzt selbst
+  RSR beginnt keinen, solange BossMod gehen will; ein laufender endet in höchstens seiner Wirkzeit. Das trägt nur zum
+  Teil: Während eines Zaubers bildet die Wegsuche kein Ziel, BossMod will dann nicht gehen, und RSR drückt den nächsten
+  Zauber mit seinem Vorlauf vor dem Ende des laufenden. Folgen lange Zauber aufeinander, entsteht kein Bild ohne Zauber,
+  in dem BossMod ein Ziel bildet [Schätzung: betrifft Zauber mit einer Wirkzeit nahe dem GCD oder darüber, etwa
+  Wiederbeleben mit 8 s]. *Offen, mit Preis* (TODO, „Tödlicher Zähler: True Walking Dead, Blick nach dem ersten Fehlschlag, Zauber im Fenster, PvP“): Konstruktion – solange das Fenster offen ist, beginnt RSR
+  keinen Zauber mit Wirkzeit; Sofort-GCDs und Fähigkeiten gehen weiter. Preis bis dahin: Ein Heiler beginnt bei
+  laufendem Zähler ein Wiederbeleben, und BossMod führt ihn erst danach los. (c) „Die Regel
+  folgt jeder Zielzone, nicht nur der Heilung.“ Bestätigt (A990): BossMods Bewegungsmodul setzt selbst
   Zielzonen – zu einem Ziel, mit dem du interagieren sollst (Gewicht 100), und für einen Tank, den ein Gegner mit
   Wunschposition angreift, zu dieser Position (`NormalMovement`) –, und das Modul des Kampfes setzt sie für andere
   Mechaniken (beim Taurus die Ecken für Ray of Ignorance). Ohne Modul weicht die Wegsuche den Flächen aus, die
@@ -3466,27 +5133,785 @@ Strecke und die Ladezeit (beim Taurus rund 8 s abseits) und nur, solange der Zä
 - *3 – ausgeliefert, und nichts ändert sich – warum?* Ohne BossMod, mit seiner KI, mit eigener Voreinstellung oder
   in einem Kampf, dessen Modul die Heilung nicht beschreibt. Die Spur nennt den Grund („not now – …“).
 
-*Unabhängige Prüfung (eine Runde, 29.11.2026):* keine Befunde hoher Schwere, drei mittlere. Befund 1 (jede Zielzone,
-gegen D3) und 2 (Urteil im falschen Bild, gegen D2) sind eingearbeitet (oben). Befund 3: Das Taurus-Modul schaltet
-seine Kacheln ab, sobald irgendein Akteur sein Verhängnis verliert (`TaurusPiece.Doom.OnStatusLose`, d73435e), nicht
-nur der Spieler. Trägt ein Begleiter Verhängnis und verliert es zuerst, enden die Zielzonen, während deines läuft.
-Unbelegt, ob Begleiter Verhängnis tragen; behebbar nur in BossModReborn. Niedrig, mit Preis: (4) Bis 7.5.8.15: Ist BossMods KI an, ging aber in diesem
-Kampf noch nicht (sie pausiert), aktiviert RSR seine Voreinstellung; die KI überschreibt sie, und ein Ablauf zählt als Fehlschlag,
-ohne dass RSR ging – höchstens eine Abschaltung für den Status im Gebiet, keine Gefahr. (6) BossMods Zwangsabschaltung
-(leerer Name, beim Pull ohne Countdown) zählt seitdem als fremde Voreinstellung; vorher hätte RSR sie aufgehoben, auch
-in der Positional-Bewegung. Bis 7.5.8.15 setzt eine aktive Voreinstellung außerdem einen Plan von ihm aus; RSR erkennt Pläne nicht. Ab 7.5.8.16
-trägt die Planaussetzung die Zwangsabschaltung und zählt ebenso als fremde Voreinstellung („BossModReborn ab 7.5.8.16“, (b)).
-(7) Spielt RSR nicht, liest es `AI.IsNavigating` nicht neu; ein alter Wert hält die Sperre bis Kampfende – die sichere
-Seite. (8) Zielzonen liest die Wegsuche nur, solange du nicht zauberst und dein Punkt ganz sicher ist
-(`NavigationDecision`); in einer bleibenden Fläche führt sie dich zuerst hinaus. Gehen dreht die Figur auch, wenn ein
-Blick ansteht und keine Zielzone lockt.
-*Tragende Annahmen:* Bis BossModReborn 7.5.8.15 liest BossMods Wegsuche die Zielzonen des Moduls auch ohne seine KI
-(ab 7.5.8.16 führt die KI die Voreinstellung aus, „BossModReborn ab 7.5.8.16“; Quelltext bis 7.5.8.15: `AIHintsBuilder`
-füllt die Hinweise ohne KI, `RotationModuleManager` baut die Module der aktiven Voreinstellung, `NormalMovement` hält
-nur mit KI an, `Plugin.ExecuteHints` gibt die Richtung an `MovementOverride`; Werkzeugquelle, die Prüfung bestätigt den
-Weg; Laufzeit unbelegt, auch für die Positional-Bewegung: Keine Spur zeigt sie gehen) – geprüft durch „cleansed“ in der nächsten Spur mit Verhängnis. Die Kacheln brauchen
-vier Schritte zu je 2 s Stehen (Kommentar im Modul) – unbelegt am Spiel.
+*Grenzen mit Preis (A990):*
+- (1) Das Taurus-Modul schaltet seine Kacheln ab, sobald irgendein Akteur sein Verhängnis verliert
+  (`TaurusPiece.Doom.OnStatusLose`, d73435e), nicht nur der Spieler. Trägt ein Begleiter Verhängnis und verliert es
+  zuerst, enden die Zielzonen, während deines läuft. Unbelegt, ob Begleiter Verhängnis tragen; behebbar nur in
+  BossModReborn.
+- (2) Niedrig: Bis 7.5.8.15: Ist BossMods KI an, ging aber in diesem Kampf noch nicht (sie pausiert), aktiviert RSR
+  seine Voreinstellung; die KI überschreibt sie, und ein Ablauf zählt als Fehlschlag, ohne dass RSR ging; dann geht
+  niemand, und der Zähler tötet wie unter N.
+- (3) Niedrig: BossMods Zwangsabschaltung (leerer Name, beim Pull ohne Countdown) zählt als fremde Voreinstellung; sonst
+  höbe RSR sie auf, auch in der Positional-Bewegung. Bis 7.5.8.15 setzt eine aktive Voreinstellung außerdem einen Plan
+  von ihm aus; RSR erkennt Pläne nicht. Ab 7.5.8.16 trägt die Planaussetzung die Zwangsabschaltung und zählt ebenso als
+  fremde Voreinstellung („Bewegung über BossMods Voreinstellungen“, „BossModReborn ab 7.5.8.16“, (b)).
+- (4) Niedrig: Spielt RSR nicht, liest es `AI.IsNavigating` nicht neu; ein alter Wert hält die Sperre bis Kampfende;
+  dann gilt N.
+- (5) Niedrig: Zielzonen liest die Wegsuche nur, solange du nicht zauberst und dein Punkt ganz sicher ist
+  (`NavigationDecision`); in einer bleibenden Fläche führt sie dich zuerst hinaus. Gehen dreht die Figur auch, wenn ein
+  Blick ansteht und keine Zielzone lockt.
+
+*Tragende Annahmen:* Bis BossModReborn 7.5.8.15 liest BossMods Wegsuche die Zielzonen des Moduls auch ohne seine KI (ab
+7.5.8.16 führt die KI die Voreinstellung aus, „Bewegung über BossMods Voreinstellungen“, „BossModReborn ab 7.5.8.16“;
+Quelltext bis 7.5.8.15: `AIHintsBuilder` füllt die Hinweise ohne KI, `RotationModuleManager` baut die Module der aktiven
+Voreinstellung, `NormalMovement` hält nur mit KI an, `Plugin.ExecuteHints` gibt die Richtung an `MovementOverride`;
+Werkzeugquelle, der Weg am Quelltext geprüft (A990); Laufzeit unbelegt, auch für die Positional-Bewegung: Keine Spur
+zeigt sie gehen) – geprüft durch „cleansed“ in der nächsten Spur mit Verhängnis. Die Kacheln brauchen vier Schritte zu
+je 2 s Stehen (Kommentar im Modul) – unbelegt am Spiel.
 *Vorhersage:* `predictions/2026-11-29.json`, „death-counter-move-line-form“ und „death-counter-move-outcome“.
+
+## Blickangriffe: nicht in einen Blick drehen
+
+**Nicht in einen Blick drehen** (A770, alle Jobs; seine Vorgabe, 13.11.2026: „Die Rsr Funktion soll wirken, wenn bmr
+nicht aktiv ist oder selbst Fehlern bei der Beachtung hat“). Solange ein Gegner einen Blick wirkt, der den Spieler
+erreicht, wählt eine Aktion, die zum Ziel dreht (`NeedToFaceTarget`, Reichweite nicht 0), kein Ziel, zu dem sich der
+Spieler in den Blick drehen müsste. Nahkampfaktionen tragen im Blatt die Reichweite −1 (True Thrust, Heavy Swing, Fast
+Blade, Bootshine und weitere, xivapi 14.11.2026); 0 heißt „um sich selbst“. Grund (Fall A789): Mit „über 0“ fiel jede
+Nahkampf-Waffenfertigkeit aus der Regel: keine Sperre, kein Ersatz der Drehung beim Auslösen. Ein Nahkämpfer auf Angra
+Mainyu wurde von jedem GCD zurück ins Auge gedreht. BossModReborn nimmt nur 0 aus (`GetSpellOrientation`). Die Regel
+liest BossModReborn zur Laufzeit nicht. Sie wirkt mit ihm, ohne ihn und dort, wo er einen Blick nicht kennt; die Liste
+aus seinen Modulen ist nur eine Datenquelle neben Blatt und Name. Pilgers Pfad, 12.11.2026: Für die gerufenen Gegner hat
+BossModReborn kein Modul. Der einzige Blick war „Tödlicher Blick“ des Gerufenen Destrudo (#44355, 9 Wirken, Kennzeichen
+25). Er traf zweimal einen Spieler mit Verhängnis und blieb 14-mal ohne Wirkung. „Starren“ (#44354), „Honigsüße
+Front/Linke/Rechte“ (#44356 bis #44358, Kegel 30 Yalm) und „Vielsagender Glanz“ (#44783, Kreis 6 Yalm) sind Flächen mit
+Omen, keine Blicke (A773).
+- *Was ein Blick ist:* eine Aktion mit dem Blick-Kennzeichen des Blatts (`VFX` 25, wie BossMod), eine Aktion, die
+  BossModReborns Kampfmodule als Blick führen (A772, „Blicke ohne Kennzeichen, aus BossModReborns Modulen“), oder eine
+  gegnerische Aktion ohne eigene Wirkmarke (`VFX` 0) mit demselben Namen wie eine dieser beiden. Eine gleichnamige
+  Aktion mit einer anderen eigenen Wirkmarke ist kein Blick (A846): Am Blatt gezählt (xivapi v2, 17.12.2026): 230
+  Aktionen tragen das Kennzeichen, keine davon eine Spieleraktion, unter 93 Namen. 100 gegnerische Aktionen heißen wie
+  eine davon und tragen es nicht: 55 mit einer anderen eigenen Marke, alle mit Wirkzeit, und 45 ohne Marke, 22 davon mit
+  Wirkzeit. Die 55 sind keine Blicke; BossModReborns Liste führt 3 von ihnen als Blick. Beide BossMod-Fassungen führen
+  die geprüften als Fläche oder Raidwide: Tödlicher Strahl des Taurus (#48143, `RaidwideCast` „Raidwide + Doom“ in
+  BossModReborn 8d5ff8e21 und BossMod 9c9e68b3), Mortal Ray in Qarn (#42229, Kreis mit 50 y; BossModReborn 7a157cc führt
+  danach jeden Getroffenen mit Verhängnis zur leuchtenden Plattform, `MortalRay`, und als Unterbrechungshinweis), Hex
+  Eye bei Cerberus (#1914, Kreis), Shifting Light (#9818, Raidwide). Über den Namen hielt RSR beim Taurus Aktionen
+  zurück und drehte ihn weg; der Strahl traf ihn trotzdem mit Verhängnis, wie jeden (sein Upload vom 16.11.2026, Brett
+  2). Die 45 ohne Marke bleiben Blicke, darunter die Helferfassungen von „Mortal Gaze“, „Hex Eye“, „Petrifaction“ und
+  „Evil Eye“. Die Namen liest RSR einmal im Hintergrund, am englischen Blatt; bis dahin zählt das Kennzeichen. Scheitert
+  das Lesen, versucht RSR es nach dem nächsten Gebietswechsel erneut, statt die Sitzung ohne Namen zu bleiben. Was
+  BossModReborn nur in selbst gebauten Blicken führt, zählt nicht; Status, Kopfmarker und umgekehrte Namen ergänzen die
+  Quellen (A776, „Umkehrung und Auge zur Laufzeit“).
+- *In den Blick drehen:* Mit „Auto face target“ dreht das Spiel die Figur beim Auslösen genau aufs Ziel. Liegt das Auge
+  dann innerhalb von 45°, blickt die Figur es an. Mit „Turn away from gaze attacks“ ersetzt RSR dieses Drehen im Vorlauf
+  durch eine sichere Richtung im Kegel der Aktion („Richtig stehen und weiter treffen“, A778). Das Auge eines Wirkens
+  liegt bei einem Bodenziel an dessen Ort, sonst beim Wirkenden (A776, A786). Die 45° sind BossMods halbe Breite einer
+  verbotenen Richtung (`AIHintsBuilder`, `ForbiddenDirections`; Werkzeugquelle). Das Spiel nennt keinen Winkel.
+- *Zeitraum und Wegdrehen* (A774, seine Frage vom 13.11.2026 nach anderen Plugins, die wegdrehen): RSR dreht die Figur
+  selbst weg und hält Aktionen nur im letzten Stück zurück.
+  - *Vorlauf L:* die größte Verzögerung bis zur Antwort des Servers im Gebiet plus ein Bild (gemessen von der
+    Animationssperre, A753). Bis L vor dem Blick handelt RSR wie sonst, auch auf den Wirkenden. Ab L vor dem Blick nimmt
+    eine Aktion, die dreht, kein Ziel mehr in Richtung des Blicks (eine Aktion zählt mit ihrer Sperre, A809). Zeigt die
+    Figur hinein, dreht RSR sie wie unter „Wegdrehen im Vorlauf“: zuerst innerhalb des Kegels um das Ziel, erst wenn
+    dort nichts sicher ist, in die Mitte der breitesten sicheren Lücke.
+  - *Zauber mit Wirkzeit:* Während des Wirkens schaut die Figur zum Ziel. Ein Zauber beginnt nur, wenn innerhalb von 75°
+    um sein Ziel bis zu seinem Ende plus Vorlauf eine sichere Richtung bleibt („Sperre“ unter
+    „Richtig stehen und weiter treffen“); in diese dreht RSR ihn im Vorlauf.
+  - *Ohne Messung:* Solange im Gebiet keine Antwort gemessen ist, gilt das ganze Wirken als Zeitraum. Ebenso, wenn er
+    „Turn away from gaze attacks“ abschaltet. Dann dreht RSR weder im Vorlauf noch beim Auslösen, und eine frühe Aktion
+    ließe ihn am Ende noch hinsehen.
+  - *Ende des Blicks:* Der Server löst ein Wirken etwa 0,3 s nach dem Ende des Balkens auf. Gemessen an seinen
+    Mitschnitten vom 11. bis 13.11.2026, 6863 gegnerische Wirken: Das Effekt-Paket kam in 99 % der Fälle 0,26 bis 0,30 s
+    nach dem Balkenende, in Ausreißern bis 1,6 s (A786; BossModReborn führt dafür `NPCFinishDelay = 0.3f`). Ein Blick
+    bleibt deshalb über den Balken hinaus fällig (A786); mit dem Balken verschwunden, gäbe er in diesen 0,3 s eine
+    Aktion auf das Auge wieder frei. Er bleibt fällig, bis sein Effekt-Paket kommt: vom selben Wirkenden mit derselben
+    Aktion. Kommt keines, endet er mit der größten im Gebiet gemessenen Verzögerung vom Balkenende bis zum Effekt plus
+    Vorlauf. Ein abgebrochenes Wirken endet sofort. Das erkennt RSR am Rest des Balkens bei der letzten Berechnung: mehr
+    als der Vorlauf plus der gemessene Abstand zwischen zwei Berechnungen.
+  - *Drehen:* über die Spielfunktion, die eine Aktion zum Ziel dreht (`ActionManager.AutoFaceTargetPosition`), mit der
+    Spieloption „Auto face target“ für diesen Aufruf eingeschaltet und danach zurückgesetzt, wie BossModReborn
+    (`ActionManagerEx.FaceDirection`). BossModReborn setzt dazu `DesiredRotation` einer laufenden Drehung, sonst drehe
+    das Spiel die Figur im nächsten Bild zurück. Das Feld führt FFXIVClientStructs nicht, BossModReborn schreibt es über
+    eigene Offsets. RSR schreibt dort nicht: Verschiebt ein Patch das Feld, überschriebe RSR fremden Speicher. RSR misst
+    stattdessen im nächsten Bild, ob die Richtung noch steht, und schreibt sonst „gaze: turn undone …“. Es dreht in
+    jedem Bild neu, solange der Blick fällig ist. Wird eine Drehung im nächsten Bild zurückgenommen, ohne dass RSR
+    selbst gedreht hat, hält es für diesen Blick bis zu seinem Paket jede Aktion mit Richtung zurück (Gegenthese 2 unter
+    „Zeitraum und Wegdrehen“). Ein Wirken im Gang bricht dabei womöglich ab. Gewogen gegen Versteinerung oder Verhängnis
+    ist das der kleinere Preis. Gedreht wird nur im Kampf mit eingeschaltetem RSR. Die Position ändert sich nicht; das
+    ist keine Bewegung im Sinn seiner Vorgabe.
+  - *Erhebung fremder Werkzeuge (13.11.2026):*
+    - BossModReborn 8ad17f97f (`SmartRotationTweak`) und BossMod (Original) 6a8f5f304: wie unter *Was BossModReborn tut*
+      („Richtig stehen und weiter treffen“), mit festen 0,5 s Vorlauf.
+    - „Don't Look Back“ (Atomoxide 1.1.0.0, nur gebaut, kein Quelltext; gelesen aus den Metadaten): Es dreht die Figur
+      nach jeder eigenen Aktion auf die Kamerarichtung zurück (`GameObject.SetRotation`, Kamera-Matrix) und kennt keine
+      Blicke. Man schaltet es von Hand ein. Verworfen als Vorbild: Es dreht auch ohne Blick und richtet sich nach der
+      Kamera, nicht nach den Wirkenden.
+  - *Optionen:* (0) Das ganze Wirken zurückhalten: RSR hält Aktionen auf den Wirkenden das ganze Wirken zurück, bei
+    Beatrice bis 8 s, also gut drei GCDs. (1) Wie BossModReborn mit festen 0,5 s. (2) Vorlauf aus der Messung, Drehen
+    wie unter „Wegdrehen im Vorlauf“. *Gewählt:* (2). Es spart gegen (0) fast den ganzen Ausfall, braucht keinen festen
+    Wert und dreht bei einer Verbindung mit großer Verzögerung früher.
+  - *Gegenthese 1 (Option falsch, der Server sieht die Drehung zu spät):* L ist die größte gemessene Verzögerung bis zur
+    Antwort, also Hin- und Rückweg. Die Drehung braucht nur den Hinweg. Der Client sieht das Balkenende aber selbst erst
+    nach einem Rückweg. Den Rest deckt, dass der Blick bis zu seinem Effekt-Paket fällig bleibt („Ende des Blicks“). Mit
+    Schwankungen größer als alles Gemessene bleibt ein Rest. Den hält die Zeile „gaze: …“ fest, und ein Treffer zeigt
+    sich im Effekt-Paket („Im Spiel auswerten und lernen“).
+  - *Gegenthese 2 (Doppel mit BossModReborn):* Beide drehen nur, solange die Richtung unsicher ist. Das hält nur, wo
+    beide dieselben Augen kennen. BossModReborns Automatik setzt das Auge ans Ziel des Wirkens, seine Module an den Ort;
+    RSR lässt dessen selbst gebaute Blicke aus. Hält jeder die Richtung des anderen für unsicher, drehen beide
+    abwechselnd. Das misst RSR: Steht die Richtung im nächsten Bild nicht mehr, ohne dass RSR selbst gedreht hat,
+    schreibt es „gaze: turn undone …“ und hält für diesen Blick bis zu seinem Paket jede Aktion mit Richtung zurück,
+    damit keine weitere Drehung beginnt (A789); bei Marker, Status und Mitglied, die kein eigenes Paket haben, bis der
+    Blick verschwindet, nicht bis zum Kampfende: Sonst hielt ein wiederkehrender Status danach jede Aktion mit Richtung
+    zurück, auch eine sichere (B2).
+  - *Gegenthese 3 (ausgeliefert, und nichts ändert sich):* mit abgeschalteter Option oder ohne Messung; dann gilt *Ohne
+    Messung*.
+  - *Lauf im Vorlauf:* Läuft er im Vorlauf, dreht das Spiel die Figur in die Laufrichtung, Bild für Bild. Läuft er vom
+    Wirkenden weg, ist die Richtung sicher, und RSR tut nichts – es sei denn, kurz zuvor ging eine Aktion zum Auge (
+    „Richtung einer Aktion“). Läuft er auf ihn zu, dreht RSR ihn jedes Bild weg, und das Spiel dreht ihn mit dem
+    nächsten Schritt zurück. RSR greift nicht in die Bewegung ein; BossModReborn tut es (`PlayerMove`). Das wäre
+    Bewegung im Sinn seiner Vorgabe. Der Preis ist ein Flackern der Figur für den Vorlauf L und die Zeit bis zum Paket
+    des Blicks (meist 0,3 s, „Ende des Blicks“). Ein Blick, auf den er zuläuft, trifft ihn, wie ohne RSR.
+  - *Lücke ohne Breite:* Berühren sich zwei gesperrte Bögen, liegt die Mitte der Lücke auf einer Grenze und sieht noch
+    hinein. RSR prüft jede Mitte gegen alle Blicke, bevor es dreht; gibt es keine, dreht es nicht.
+  - *Abstand zur Grenze* (A789): Gemessen an #3499 und #44355 (sechs Wirken, Pakete mit 24 Zielen): getroffen bis 44°
+    Abweichung, verschont ab 45°. Die 45° stimmen also. Ausgenommen sind zwei Getroffene bei 85° und 179° im Wirken vom
+    11.11.2026, 18:12:49, darunter er selbst; beide erklärt die „Richtung einer Aktion“.
+  - *Richtung einer Aktion* (A791; gemessen am 11.11.2026, 18:12:49, #3499): Eine eigene Sofortaktion zum Auge kam
+    0,19 s vor dem Balkenende an (Richtung im Paket −1,72 rad, Auge bei −1,77 rad). Danach lief er 3,3 Yalm in 0,45 s
+    nach Osten, stand beim Paket des Blicks 179° vom Auge weg und bekam trotzdem Verhängnis. Gegenprobe am 13.11.2026,
+    18:27:01: dieselbe Lage mit 0,24 s vor dem Balkenende, verschont. *Schluss aus zwei Fällen:* Der Server hält die
+    Richtung einer Aktion noch eine Weile nach ihr, und eine spätere Drehung des Clients zählt dann nicht. Deshalb wählt
+    RSR beim Auslösen die sichere Richtung schon für Blicke, die innerhalb von Vorlauf plus Sperre dieser Aktion landen.
+    Das kostet nichts, solange das Ziel im Kegel bleibt. Ebenso weit reicht die Sperre
+    („Ein Zeitraum für Sperre, Richtung und Lernen: Vorlauf plus Sperre der Aktion“). Die Zeile „gaze: landed …“ nennt,
+    wie lange vor dem Paket RSR zuletzt eine Aktion mit Richtung auslöste; daran entscheidet seine nächste Aufnahme.
+    Jeder gesperrte Bogen wird um den Winkel verbreitert, den die Bewegung von Spieler und Auge bis zur Auflösung
+    erzeugt: Geschwindigkeit beider aus den letzten Bildern, mal Vorlauf plus gemessener Verzögerung bis zum Paket, im
+    Verhältnis zum Abstand. Im Stand ist das 0. Grund (Fall A789): Ohne diesen Zuschlag lag die gewählte Richtung im
+    Nahkampf womöglich 2,5° vor der Grenze, und 0,2 Yalm Bewegung des Bosses verschoben das um mehrere Grad.
+  - *Welche Lücke:* Ohne Ziel im Kegel dreht RSR in die Mitte der breitesten Lücke, wie BossModReborn, nicht der
+    nächsten. Grund: Die Mitte der breitesten hält den größten Abstand zu jedem Blick, wenn der Kegel des Servers
+    breiter ist als 45° oder ein Auge sich bewegt. Die nächste Lücke, um wenig zu drehen, bringt ohne Ziel nichts
+    (A786).
+- *Richtig stehen und weiter treffen* (A777, A778; seine Vorgabe vom 14.11.2026:
+  „wenn man bereits richtig rum steht, den Gegner trifft, braucht nicht gedreht werden und der Kampf angehalten“; sein
+  Hinweis dazu:
+  „Spieler selbst kennen ja die Kämpfe auch und können sich selbst ja so positionieren, dass sie bedenkenlos weiter
+  kämpfen können“). Einordnung: Vorgabe und Hinweis.
+  - *Spielmechanik (BossModReborn `ActionManagerEx`, empirisch, Werkzeugquelle):*
+    - Eine Aktion mit Richtung geht nur, wenn ihr Ziel innerhalb von 45° vor der Figur liegt.
+    - Ein Zauber bricht erst ab, wenn sein Ziel zu Beginn des Slidecast-Fensters mehr als 75° seitlich liegt.
+      BossModReborn prüft dafür `CurrentCastTime + 0.5 < TotalCastTime`. RSR nimmt die Antwort des Spiels
+      (`CastInfo.ResponseSourceSequence`, wie `MovementLock`), ab der die Richtung nicht mehr zähle. *Unbelegt:* was das
+      Feld genau bedeutet. Irrt RSR hier, dreht es einen Zauber außerhalb der 75° und bricht ihn ab. Das kostet Schaden,
+      kein Leben.
+    - Mit der Spieloption „Auto face target“ dreht das Spiel die Figur beim Auslösen genau aufs Ziel.
+  - *Was BossModReborn tut* (`SmartRotationTweak` mit „Smart character orientation“ und „Automatically avoid gazes“, ab
+    Werk an; 8ad17f97f und 35a908ad7, Werkzeugquelle): Es erkennt einen Blick am Kennzeichen des Blatts (`VFX` 25, auch
+    ohne Modul, `AIHintsBuilder`) und an seinen Kampfmodulen. Ab 0,5 s vor dem Blick dreht es die Figur in die breiteste
+    sichere Lücke nahe der Zielrichtung. Beim Auslösen einer Aktion aus seiner eigenen Warteschlange schaltet es
+    „Auto face target“ ab und dreht nur, wenn das Ziel nicht im Kegel vor der Figur liegt oder die Richtung in einen
+    Blick sieht; dann in das breiteste sichere Stück innerhalb des Kegels um das Ziel, 45° beim Auslösen, 75° während
+    eines Zaubers. Gibt es dort keines, hält es die Aktion zurück. Eine Aktion aus der Warteschlange des Spiels – jede
+    von RSR und jede von Hand – lässt sein Hook durch: Sie läuft in `_updateHook.Original` mit „Auto face target“, wie
+    der Spieler die Option gesetzt hat, und dreht genau aufs Ziel (`UpdateDetour`). RSR sperrt es dann nur Zauber
+    („BossModReborns Halt“).
+  - *Befunde an RSR:*
+    - A770–A776: RSR ließ das Spiel genau aufs Ziel drehen. Deshalb sperrte es jedes Ziel, in dessen genauer Richtung
+      ein Auge lag, auch wenn eine Richtung innerhalb von 45° um das Ziel sicher war. Wer sich so stellte, dass das Ziel
+      vorn und das Auge seitlich liegt, wurde trotzdem angehalten oder vom Spiel ins Auge gedreht. Ein Beispiel sind die
+      Ahriman-Ebenbilder am Rand des zweiten Crucible-Bretts.
+    - A774: Im Vorlauf drehte RSR in die Mitte der nächsten Lücke, bis zu 180°, also oft weg vom Ziel.
+  - *Regel (A777, A778):*
+    - *Beim Auslösen* einer Aktion mit Richtung, während ein Blick im Vorlauf liegt (`GazeWatch.PrepareFacing`):
+      - Liegt das Ziel im 45°-Kegel vor der Figur und sieht sie in keinen Blick, bleibt die Richtung.
+      - Sonst dreht RSR in die Mitte des breitesten sicheren Stücks innerhalb von 45° um das Ziel.
+      - Gibt es dort keines und landet ein Blick innerhalb von Vorlauf plus Sperre der Aktion, weist RSR sie ab
+        („Abweisen ohne sichere Richtung“). Sonst dreht RSR nicht; liegt das Ziel außerhalb des Kegels, lehnt das Spiel
+        die Aktion ab.
+      - In allen Fällen ist „Auto face target“ für diesen Aufruf aus und danach wieder wie zuvor.
+    - *Wo das wirkt:* im Aufruf, mit dem das Spiel eine Aktion ausführt (`UseActionLocation`, RSRs `ActionManagerEx`).
+      Dort kommt jede Aktion durch: die RSR drückt, die das Spiel aus seiner Warteschlange nachholt, und die der Spieler
+      selbst drückt, solange RSR an ist und gekämpft wird, nicht nur RSRs eigener Druck (`BaseAction.Use`; A786): RSR
+      drückt einen GCD, solange der Recast noch läuft. Das Spiel legt ihn dann in seine Warteschlange und führt ihn bis
+      zu einer Animationssperre später aus, mit „Auto face target“, wie der Spieler die Option gesetzt hat. Dann dreht
+      es genau aufs Ziel; liegt ein Auge 30° daneben, sieht die Figur hinein.
+    - *Sperre:* Eine Aktion wartet nur, wenn es innerhalb von 45° um ihr Ziel keine sichere Richtung gibt. Für einen
+      Zauber gilt zusätzlich: innerhalb von 75° bis zu seinem Ende plus Vorlauf. Das trifft vor allem den Wirkenden
+      selbst, wenn sein Auge bei ihm liegt: Dort trennt keine Richtung Treffen und Blick. Gezählt wird ab dem Zeitpunkt,
+      an dem das Spiel die Aktion ausführt: jetzt plus der Rest der Animationssperre, bei einem GCD auch der Rest des
+      GCD. Bei einer Aktion, die den Spieler zu einem Gegner bewegt (`AffectsPosition`: Sprung, Ansturm), zählt die
+      genaue Richtung zum Ziel, ohne Kegel, vom Druck bis zur Landung (ihre gemessene Sperre) plus Vorlauf: Bis zur
+      Landung kann RSR die Figur nicht drehen (BossModReborn:
+      „movement abilities … can take multiple frames until they allow changing facing“). Das gilt auch ohne
+      `NeedToFaceTarget` (Thunderclap #25762, Slither #34646). *Schluss, unbelegt:* Während des Ansturms blickt die
+      Figur in Laufrichtung, also zum Ziel; der 75°-Kegel eines Zaubers, als könne RSR während der Aktion wegdrehen,
+      gilt hier nicht (A789).
+    - *Wegdrehen im Vorlauf:*
+      - Läuft ein eigener Zauber, den das Spiel noch nicht hat, dreht RSR innerhalb von 75° um dessen Ziel.
+      - Sonst dreht es innerhalb von 45° um das aktuelle Ziel des Spielers, damit der Kampf weiterläuft.
+      - Erst wenn dort nichts sicher ist, dreht es in die breiteste Lücke. Sicherheit geht vor dem Treffer.
+    - Ohne „Turn away from gaze attacks“ oder ohne Messung gilt *Ohne Messung* unter „Zeitraum und Wegdrehen“.
+  - *Optionen:*
+    - (0) Nichts ändern: Das Spiel dreht beim Auslösen genau aufs Ziel, und RSR sperrt jedes Ziel, in dessen genauer
+      Richtung ein Auge liegt (*Befunde an RSR*). Im Kampf: Wer richtig steht, wird angehalten oder ins Auge gedreht.
+    - (1) Wie BossModReborn, mit festen 0,5 s Vorlauf: Bei einer Verbindung, deren Antwort länger braucht, sieht der
+      Server die Drehung zu spät; der Wert stünde ohne Beleg.
+    - (2) Die Regel dieses Punkts mit dem gemessenen Vorlauf: Wer richtig steht, kämpft weiter; der Preis steht unter
+      *Preis*.
+    - *Gewählt:* (2). Nur sie erfüllt seine Vorgabe, ohne festen Wert.
+  - *Im Kampf:*
+    - *Crucible, zweites Brett:* Die Ebenbilder blicken von West und Ost, der Taurus steht nördlich. RSR greift den
+      Taurus ohne Pause an, denn er liegt im Kegel und kein Auge davor. Das Spiel allein dreht bei jedem Druck genau zum
+      Taurus; gesperrt würde nur, wenn ein Ebenbild in dieser genauen Richtung stünde.
+    - *Ein Auge 30° neben dem Ziel:* Statt jede Sofortaktion auf das Ziel warten zu lassen, dreht RSR 30° zur anderen
+      Seite: Das Ziel liegt im Kegel, das Auge 60° seitlich.
+    - *Angra Mainyu, Zauber von 2,5 s, Blick nach 1,5 s:* Der Zauber beginnt; kurz vor dem Blick dreht RSR 60° weg. Er
+      trifft, der Blick nicht.
+    - *Sofortaktion auf den Wirkenden selbst, Auge bei ihm:* Sie wartet ab Vorlauf plus ihrer Sperre vor dem Blick bis
+      zu dessen Paket.
+  - *Gegenthese 1 (kein Defekt, er stellt sich selbst):* Gerade dann drehte das Spiel ihn beim nächsten Druck genau aufs
+    Ziel. Nur RSR kann das beim Auslösen verhindern, und BossModReborn tut es nur für Aktionen aus seiner eigenen
+    Warteschlange.
+  - *Gegenthese 2 (die 45° oder 75° gelten nicht):* Beide Werte sind empirisch. Ist der Aktionskegel enger, lehnt das
+    Spiel den Druck ab, und RSR versucht es im nächsten Bild; die Richtung ist sicher. Ist der Blickkegel des Servers
+    breiter als 45°, liegt die gewählte Richtung womöglich darin, am ehesten bei einem schmalen Stück: Auge 5° neben dem
+    Ziel, Richtung 42,5° auf der anderen Seite, Abstand zur Grenze 2,5°. Gemessen ist die Grenze bei 45°
+    („Abstand zur Grenze“); den Abstand für Bewegung rechnet RSR selbst. RSR hält 1° Abstand zur Grenze
+    („Rand der Messung“); einen größeren festen Abstand wie BossModReborns 5° (`_minWindow`) setzt es nicht: Er stünde
+    ohne Beleg.
+  - *Gegenthese 3 (ausgeliefert, und nichts ändert sich):* Ist RSR aus oder außerhalb des Kampfes, dreht das Spiel ihn
+    beim eigenen Druck wie immer. Im Kampf mit RSR an fängt RSR auch seine eigenen Drücke ab (A786).
+  - *Preis:* Während eines Vorlaufs schaut die Figur bis zu 45° neben das Ziel. Bei Angriffen von hinten oder der Seite
+    zählt der Standort, nicht die Blickrichtung; Positionals ändern sich nicht.
+- *Im Spiel auswerten und lernen* (A783; seine Vorgabe vom 14.11.2026:
+  „bei testumsetzung darf bloß nicht der supergau entstehen, dass durch die neue regel sofort und immer bis zum fix
+  gestorben wird … ingame auswertung und ingame daraus lernen“; dazu: „ziel ist es doch erst einmal ein tragfähiges
+  theoretisches konzept zu haben. dass wird dann entweder durch interne tests untermauert, oder durch externe logs
+  widerlegt oder auch untermauert“). Einordnung: Vorgabe.
+  - *Was zählt als Eingriff:* jede Handlung RSRs wegen des Blicks: im Vorlauf gedreht (`TurnAway`, `PrepareFacing`),
+    beim Auslösen eine Richtung gewählt, behalten oder die Aktion abgewiesen, oder ein Ziel aus der Wahl genommen
+    („Anmelden“ unter „Lernen und gestufter Rückfall“). Auch die reine Sperre zählt: Ohne sie bliebe ein Blick mit
+    falschem Sinn ungelernt, und RSR hielte bei jedem Wirken das Ziel zurück, das zum echten Auge dreht.
+  - *Woran RSR es erkennt* (A786, an seinem Mitschnitt vom 13.11.2026, Angra Mainyu): Der Server schickt zu jedem Wirken
+    ein Effekt-Paket an alle Ziele in Reichweite. Bei #3499 standen alle 24 Spieler darin. Wer getroffen wurde, trug den
+    Effekt „Status setzen“ (0x0E) mit Verhängnis (210), die übrigen „verfehlt“ (1). Das Paket entscheidet:
+    - *Wirken:* Das Paket kommt vom Wirkenden des Blicks mit dessen Aktion. Legt es dem Spieler einen schädlichen Status
+      auf (`StatusCategory` schädlich), ist es ein Fehlschlag; Schaden allein zählt nicht („Was als Fehlschlag zählt“).
+      Sonst ist der Blick vermieden, auch wenn der Spieler nicht im Paket steht.
+    - *Helferfassung:* Ein Paket mit dem Namen des Blicks, das dem Spieler einen schädlichen Status auflegt, gilt als
+      Fehlschlag desselben Blicks (#3499 zu #3281, die Strafaktion in Windurst).
+    - *Marker:* Als Auge gilt ein wirkender Gegner, dessen Wirken mit dem Marker endet: Der Rest des Balkens liegt
+      höchstens die gemessene Verzögerung bis zum Paket plus ein Bild (mit Messung: plus Vorlauf) unter dem Rest des
+      Markers. Ohne gemessene Verzögerung gilt jeder Wirkende. *Defekt* (TODO,
+      „Blickmarker ohne gemessene Verzögerung: jeder Wirkende gilt als Auge“): Dort trifft Gegenthese 2 unter
+      „Umkehrung und Auge zur Laufzeit“ zu – wirkt ein größerer Gegner etwas anderes, dreht RSR bei „Look“ vom echten
+      Auge weg. Konstruktion: ohne Messung zählt nur ein Wirken, dessen Blattdauer der Dauer aus dem Markerpfad gleicht
+      (#49121: 7,0 s zu „7s“), sonst gilt der Marker nicht als Blick; Preis der Konstruktion: Ein Marker mit anders
+      langem Wirken bleibt bis zur ersten Messung im Gebiet ohne Schutz, wie ohne die Regel. Einmal zugeordnete Augen
+      bleiben (A791): Im letzten Stück wirkt das echte Auge nicht mehr, und dann passte jeder Gegner, dessen Wirken
+      gerade endet, etwa ein Helfer mit einer Fläche. Neu zugeordnet wird nur, solange keines der bisherigen Augen wirkt
+      und der Marker noch nicht in diesem Stück ist. Die Zeile „gaze: marker …“ nennt die Augen. Grund (A789): Der
+      Balken eines Gegners ist 0,3 s kürzer als das Blatt (#3281 2,7 statt 3,0 s, #3499 4,2 statt 4,5 s); der Marker
+      sagt „7s“, das Wirken #49121 hat 7,0 s im Blatt, also 6,7 s Balken. Mit dem Vorlauf allein fand RSR bei guter
+      Verbindung kein Auge. Unter mehreren gilt der mit dem größten Trefferkreis. Der Marker bleibt fällig bis zu seiner
+      Dauer plus dieser Verzögerung; BossModReborn löst ihn bei 7,1 s auf (`A35ShinryuParadox`). Gibt es kein solches
+      Wirken, gilt der Marker nicht als Blick, und RSR tut nichts; der größte Wirkende, gleich was er wirkt, gilt nicht
+      (A786).
+    - *Marker, Status auf dem Spieler, Mitglied als Auge* (A791): Jedes Paket eines Gegners, das dem Spieler einen
+      schädlichen Status auflegt, ab der Frist des Blicks (ein Bild früher) bis zur größten gemessenen Verzögerung plus
+      Vorlauf danach, ist ein Fehlschlag („Urteil“ unter „Lernen und gestufter Rückfall“). Aufgelöst werden diese Blicke
+      von Helfern ohne Wirken: Nymeia über #31316 und #31317, Lapis Manalis über #31385 (BossModReborns Enums,
+      „Helper->self, no cast“); die Wirken in Windurst (#49121, #49161) sind laut BossModReborn nur Bild. Zählte nur das
+      Paket des Auges, gäbe es nie einen Fehlschlag, und RSR schriebe „avoided“ ohne Beleg (A791). Ohne schädlichen
+      Status schreibt es „avoided“ und vermerkt, dass kein Schaden zu sehen war. *Preis:* Eine gleichzeitige Fläche mit
+      schädlichem Status zählt als
+      Fehlschlag, und RSR dreht für diesen Blick nicht mehr.
+    - Automatische Angriffe (`ActionCategory` 1) zählen nie (A786): Sie gehören zu keinem Blick, und ein Tank steht im
+      Zeitraum eines Markers fast immer unter ihnen.
+    - *Frist ohne Paket:* Ein gewirkter Blick wartet auf sein Paket, bis der Kampf endet; erst dann schreibt RSR
+      „gaze: unknown …". Ein Blick aus Status, Marker oder Mitglied hat kein eigenes Paket: Er schließt nach der größten
+      im Gebiet gemessenen Verzögerung vom Balkenende bis zum Effekt-Paket plus Vorlauf. *Gemessen (14.11.2026, Brett 2,
+      A801):* Mit dieser Frist auch für gewirkte Blicke schrieb RSR beim Tödlichen Strahl des Taurus (#48143)
+      „unknown – its packet unseen" 0,15 s, bevor das Paket kam: Früh im Gebiet war die gemessene Verzögerung kürzer als
+      diese. Nach Vorlauf plus Antwortzeit als vermieden zu schließen, fiele vor das Paket („Ende des Blicks“).
+    - *Was als Fehlschlag zählt* (A801): ein schädlicher Status, den das Paket des Blicks auf dich legt. Ein Blick wirkt
+      durch seinen Status (Verhängnis, Versteinerung, Lähmung); Schaden trifft oft auch, wer wegsieht. *Gemessen
+      (14.11.2026):* Beide Tödlichen Strahlen trafen ihn abgewandt mit 1 % seiner LP und legten keinen Status. Zählte
+      jeder Schaden (A801), hätte RSR das Paket gesehen, hätte es einen Fehlschlag gelernt, und da auch die Abgewandten
+      Schaden nahmen, den Blick als widerlegt – RSR hätte dich bei ihm nicht mehr gedreht. *Preis:* Ein Blick, der nur
+      Schaden macht, wer hinsieht, lernt keinen Fehlschlag; RSR dreht für ihn weiter. Gilt ebenso für die Gegenprobe an
+      den anderen Getroffenen und für Blicke aus Status, Marker und Mitglied.
+  - *Folge eines Fehlschlags* (A789, A791): Das Paket, das ihn zeigt, sagt auch, ob RSRs Annahme über Auge und Richtung
+    stimmt. Gezählt werden die anderen Getroffenen: wie viele nach der Annahme ins Auge sahen, wie viele weg.
+    - *Widerlegt* (Getroffene sahen weg, keiner hin; A813): RSR greift bei diesem Blick gar nicht mehr ein, also das
+      Verhalten ohne die Regel. Grund: Ist das Auge oder die Richtung falsch, verhinderte die Sperre gerade die Aktion,
+      die den Spieler zum echten Auge dreht.
+    - *Bestätigt oder unbelegt* (sonst, auch ohne andere Getroffene): RSR dreht für diesen Blick nicht mehr und wählt
+      keine Richtung, hält aber Aktionen über das ganze Wirken zurück, die genau ins Auge drehen würden, wie A770. Die
+      Sperre dreht nicht selbst; sie nimmt nur Ziele aus der Wahl. Ohne andere Getroffene lässt RSR den Blick nicht ganz
+      los (A791): Allein oder zu viert in Pilgers Pfad (Pakete mit 2 bis 3 Zielen, gemessen am 12.11.2026) hätte ein
+      einziger Treffer sonst jeden weiteren Angriff auf Destrudo ins Auge gedreht.
+    - *Zweiter Treffer:* Trifft der Blick den Spieler, während nur noch die Sperre gilt, lässt RSR ihn ganz los. Das
+      deckt einen in Wahrheit umgekehrten Blick, bei dem die Sperre gerade die Ziele zum Auge hin ausnimmt. Was ein
+      falsches Modell so höchstens kostet, steht unter „Lernen und gestufter Rückfall“, *Grenze*.
+  - *Dauer:* bis RSR neu geladen wird, bei jedem Spielstart und mit jedem neuen Build; bei ihm je Build, weil er vor
+    jedem Spielen kompiliert. Der Schlüssel ist der Blick selbst: beim Wirken seine Zeile, bei Markern die Marker-Art,
+    bei Status die Status-Id (A809, „Lernen und gestufter Rückfall“), nicht je Gebietsbesuch (A789): Setzte jeder
+    Gebietswechsel das zurück, kostete ein falsches Modell mit jeder neuen Runde desselben Dungeons erneut einen Tod.
+    Die Zeile „gaze: hit despite …“ steht im `DefenseTrace.log` und nennt die Folge.
+  - *Messmittel für Richtung und Auge:* Zu jedem Paket eines Blicks schreibt RSR einmal, wie viele Spieler im Paket
+    getroffen wurden und wie viele davon nach RSRs Annahme zum Auge sahen, ebenso für die Verschonten
+    („gaze: landed …“). Widerspricht das der Annahme, etwa „getroffen, sah weg“, ist die Richtung oder der Ort des Auges
+    falsch. Das belegt seine nächste Aufnahme, ohne dass er stirbt. *Vorhersage* (A786): Bei Angra Mainyu, #3499, zeigt
+    die Zeile getroffene Spieler, die zum Auge sahen, und keine getroffenen, die wegsahen. Getroffene, die wegsahen,
+    widerlegen den Ort.
+  - *Gegenthese 1 (falscher Fehlschlag):* Eine gleichzeitige andere Wirkung mit demselben Namen, oder bei Marker, Status
+    und Mitglied ein anderer Treffer, kann als Fehlschlag zählen. *Preis:* RSR dreht bei diesem Blick bis zum nächsten
+    Laden nicht mehr und sperrt nur noch, das kostet Schaden. Ganz los lässt es ihn nur, wenn das Paket die Annahme
+    widerlegt oder der Blick ein zweites Mal trifft.
+  - *Gegenthese 2 (Fehlschlag, während RSR nur sperrte):* Dann sah der Spieler selbst hin, und RSR lernt einen
+    Fehlschlag, den es nicht verursacht hat. *Preis:* Sperre statt Drehung für diesen Blick, nach einem weiteren Treffer
+    nichts. Ohne dieses Lernen gäbe es für einen Blick mit falschem Sinn keine Grenze (Gegenthese unter
+    „Lernen und gestufter Rückfall“).
+  - *Gegenthese 3 (ausgeliefert, und nichts ändert sich):* Ein Status, den der Server ohne das Paket des Blicks setzt,
+    etwa über eine andersnamige Aktion, erkennt RSR nicht. Bei Angra Mainyu steht Verhängnis im Paket
+    („Lücke ohne BossModReborn ab 7.5.8.16“). Für andere Kämpfe entscheidet die Zeile „gaze: landed …“.
+- *Im Kampf:* Während der 4,5 s von #3499 kämpft RSR weiter, auch auf Angra Mainyu, bis Vorlauf plus Sperre einer Aktion
+  vor dem Blick. Ab dann bis zu seinem Paket drückt es nichts mehr auf ihn und nichts auf ein Ziel, für das im Kegel
+  keine sichere Richtung bleibt, und es dreht die Figur weg. Der Ausfall schrumpft so von zwei GCDs auf Vorlauf plus
+  Sperre einer Aktion und die Zeit bis zum Paket. Der Heiler heilt weiter, denn Heilungen drehen nicht. Ein Ziel in
+  einer anderen Richtung bleibt wählbar. Ohne Messung im Gebiet hält RSR das ganze Wirken zurück; dann setzen Nahkämpfer
+  ein bis zwei GCDs aus, wie es die Mechanik von Spielern verlangt.
+- *Mehrere Blicke zugleich* (sein Hinweis, 13.11.2026: auf dem zweiten Crucible-Brett
+  „von den Seiten Ringe … mehrere Punkte, von denen man sich wegdrehen muss“). Am Mitschnitt vom 11.11.2026 (15:42 und
+  15:58):
+  - Der Taurus ruft zwei Ahriman-Ebenbilder an die Ränder, bei x 502 und 538 (der Mittelpunkt liegt bei 520), also West
+    und Ost.
+  - Jedes wirkt „Tödlicher Blick“ selbst (#48152, ohne Fläche) und über einen Helfer an derselben Stelle (#48153, Kreis
+    50 Yalm), je 4,5 bis 5 s. Zwei solche Wellen folgen 4 s nacheinander.
+  - Keine der beiden Aktionen trägt das Blick-Kennzeichen; beide heißen wie #3281 und zählen deshalb als Blick.
+  - Jeder Wirkende sperrt ±45° um seine Richtung. Ein Ziel bleibt wählbar, solange innerhalb von 45° um es eine Richtung
+    außerhalb beider Bögen liegt („Richtig stehen und weiter treffen“); gesperrt ist nur ein Ziel, das auf 1° genau in
+    Richtung eines Ebenbilds liegt („Rand der Messung“). Steht der Spieler westlich der Mitte auf der Linie der
+    Ebenbilder, liegt der Taurus genau vor dem östlichen und bleibt gesperrt, bis beide Wellen gelandet sind. Einen Yalm
+    neben der Linie liegen Taurus und Auge 3,7° auseinander, und der Taurus ist frei. Sperren die Blicke jede Richtung,
+    drückt RSR keine Aktion, die dreht.
+  - BossModReborn führt #48153 im Modul (`TaurusPiece`, `CastGaze`, höchstens zwei).
+- *Blicke ohne Kennzeichen, aus BossModReborns Modulen* (A772; sein Hinweis, 13.11.2026:
+  „Einen ähnlichen Effekt hatte beatrice aus Troja“).
+  - Beatrice (Fell Court of Troia) wirkt „Tödliche Vorsehung“ über Helfer: #29821 (5 s, ein Blick) und #29828 (8 s, zwei
+    zugleich). Danach folgt Verhängnis #3364; Esuna wirkt hier (`CanDispel` true).
+  - Beide tragen nicht das Kennzeichen 25, sondern die Wirk-Effekte 295 und 319 (`z5d1_magannoganko`, nur dieser Kampf).
+    Das Blatt markiert Blicke also nicht einheitlich. Das Kennzeichen und der Name hätten beide übersehen.
+  - BossModReborn führt Blicke je Kampf in seinen Modulen (`Components.CastGaze`, `CastGazes`; BSD-3, Werkzeugquelle).
+    `gaze_actions.py` liest daraus nur die Ids und ob der Blick umgekehrt ist (`inverted`). Es schreibt sie nach
+    `GazeActions.g.cs` und prüft sie in der CI gegen das Aktionsblatt. Eigene Blickformen eines Moduls (`GenericGaze`)
+    bleiben außen vor; ihre Ids stehen nicht im Aufruf. Ausgenommen sind die Klassen unter *Unsicher*
+    („Umkehrung und Auge zur Laufzeit“).
+  - *Umgekehrter Blick:* Dort trifft, wer wegsieht. Für diese Ids gilt die Regel umgekehrt. Eine Aktion, die dreht,
+    nimmt ein Ziel nur, wenn innerhalb von 45° um das Ziel eine Richtung liegt, die das Auge innerhalb von 45° ansieht,
+    also ein Ziel bis knapp 90° neben der Richtung des Wirkenden. Die gleichnamige Erweiterung gilt nicht für umgekehrte
+    Blicke, weil ein Name dort zwei Bedeutungen haben kann.
+  - *Stand der Liste* (A1054): BossModReborn 078172423 (12.12.2026), 98 Blicke, 3 umgekehrte, 50 unsichere. Der
+    Generator läuft mit jeder Erfassung von BossModReborn in `source_versions.json`; `gaze_actions.py --check` weist in
+    der CI eine Liste aus einem anderen Stand ab. Grund: Die Liste blieb vom 13.11. bis 12.12. beim Stand 35a908ad7,
+    obwohl am 05.12. 30dea8fa2 als ausgewertet erfasst wurde. Dessen Module hätten netto 13 Blicke mehr geliefert.
+    Gegenüber 35a908ad7 führt 078172423 15 Blicke mehr, darunter #3499 (Angra Mainyu), `A22Forgall`, `Ex4RubyWeapon` und
+    #49434 (`KingAhrimanPiece`, Crucible). Einer fiel heraus: #7197 (`A36DiabolosHollow`), dessen Auge das Modul seitdem
+    selbst setzt (`GenericGaze`, unsicher). Im Kampf dreht RSR vor diesen 15 weg. Neu erkannt sind nur die, die weder
+    das Kennzeichen noch den Namen eines Blicks tragen; #3499 (Name) und #49434 (Kennzeichen 25, xivapi v2, 17.12.2026)
+    deckten beide schon.
+  - *Gegenthese (veraltet):* Ein neuer Kampf kommt erst mit dem nächsten Lauf des Generators. Bis dahin gelten das
+    Kennzeichen und der Name.
+- *Was ohne die Regel schützt:* BossModReborn, wie unter *Was BossModReborn tut* („Richtig stehen und weiter treffen“):
+  Es dreht vor einem Blick, den es kennt, lässt aber Aktionen von RSR und von Hand durch, und eine solche Aktion dreht
+  genau aufs Ziel. Upstreams Liste „Gaze/Stop“ führt fünf Aktionen (#3715, #3719 bis #3722) hinter
+  „Stop acting while an enemy casts a Gaze/Stop action (Experimental)“ (ab Werk aus) und sperrt nur Zauber
+  (`AutoStatus.NoCasting`); sie besteht neben der Regel fort.
+- *Lücke ohne BossModReborn ab 7.5.8.16* (sein Hinweis, 13.11.2026:
+  „In Welt der Dunkelheit besteht das Risiko Doom zu bekommen … bmr hat da anscheinend auch keinen Schutz“): Wer ohne
+  BossModReborn oder mit einer Fassung bis 7.5.8.15 spielt, ist ohne die Regel vor einem Blick ohne Kennzeichen nicht
+  geschützt. Belegt an seinem Mitschnitt vom 13.11.2026, 18:26 bis 18:28: Angra Mainyu wirkt „Tödlicher Blick“ zweimal
+  zugleich.
+  - #3281 dauert 3 s und trägt das Blick-Kennzeichen (`VFX` 25). Ein Helfer wirkt #3499, 4,5 s, ohne Kennzeichen.
+  - Verhängnis (#210, 10 s) kam beide Male 0,6 s nach #3499, zuerst auf 2, dann auf 9 Spieler.
+  - BossModReborns Modul `A31AngraMainyu` führt #3499 seit 7.5.8.16 (6489ec632) als `MortalGaze2` (`CastGaze`). Bis
+    7.5.8.15 kannte es nur #3281, seine Automatik erkannte #3499 nicht, und nach #3281 drehte BossModReborn nicht mehr
+    weg; eine Aktion auf den Boss drehte die Figur in den zweiten Blick.
+  - Verhängnis lässt sich hier nur auf einer leuchtenden Glyphe aufheben (consolegameswiki, „Doom (Status Effect)“),
+    also durch Bewegung, und Esuna wirkt nicht (`CanDispel` false). RSR bewegt selbst nicht; liefert BossMods Modul eine
+    Heilzone für Verhängnis, führt BossMod ihn über RSRs Voreinstellung dorthin
+    („Tödlicher Zähler: BossMod führt dich zur Heilung“). Den Blick selbst verhindert nur das Nicht-Hinsehen.
+- *Optionen:* (0) nichts. (1) Upstreams Liste „Gaze/Stop“ füllen: eine Id je Kampf, und sie sperrt nur Zauber. (2)
+  BossModReborn fragen: Seine verbotenen Richtungen gibt es nicht heraus (A575), und #3499 kannte es bis 7.5.8.15 nicht.
+  (3) Die Regel „Nicht in einen Blick drehen“. *Gewählt:* (3). Sie deckt jeden Kampf aus dem Blatt, auch ohne
+  BossModReborn, und mit ihm wirkt sie in dieselbe Richtung. Wo beide verschiedene Augen kennen, drehen sie
+  gegeneinander; das misst RSR („gaze: turn undone …“) und hält dann zurück (Gegenthese 2 unter
+  „Zeitraum und Wegdrehen“).
+- *Gegenthese 1 (kein Defekt, er dreht sich selbst weg):* Das tut er, und RSR drehte ihn mit der nächsten Aktion zurück.
+  Am Mitschnitt: Das Verhängnis traf 9 von 24, alle nach #3499.
+- *Gegenthese 2 (Option falsch, gleicher Name ist kein Blick):* Einige der 45 Namensvettern ohne Marke könnten
+  Begleitaktionen ohne Blick sein. *Preis:* Für ein Wirken hält RSR Aktionen in einer Richtung zurück, ein bis zwei
+  GCDs. Gewogen gegen Versteinerung oder Verhängnis wiegt das wenig. Für Namensvettern mit eigener anderer Wirkmarke
+  hält die Gegenthese (Tödlicher Strahl des Taurus, A846); sie zählen deshalb nicht als Blick („Was ein Blick ist“). Für
+  die ohne Marke bleibt der Preis.
+- *Gegenthese 3 (ausgeliefert, und nichts ändert sich):* Ohne „Turn away from gaze attacks“ oder ohne gemessenen Vorlauf
+  dreht RSR ihn nicht weg, wenn er schon mit Blick zum Wirkenden steht; das kann dann nur er oder BossModReborn. Mit der
+  Option dreht RSR im Vorlauf weg, und das Auslösen wählt die Richtung auch für Bodenzauber, zum Ort hin (A774, A786).
+
+- *Umkehrung und Auge zur Laufzeit* (A776; seine Hinweise vom 13. und 14.11.2026:
+  „Bei kefka … wird ein Fragezeichen beigepackt. Hinsehen ist da dann wegsehen und umgekehrt. Solche Sonderfälle gibt es
+  auch woanders“; „beim endboss des letzten ally raids windurst scheint bmr einige Dinge falsch zu interpretieren“).
+  Einordnung: Hinweise.
+  - *Erhebung* (BossModReborn 8ad17f97f, gezählt am 14.11.2026): alle 24 Klassen, die einen Blick selbst bauen
+    (`GenericGaze`), dazu die Blätter `Lockon` (726 Zeilen) und `Status` (5.851 Zeilen, englisch). Auslöser und Ort des
+    Auges:
+    - *Eigene Aktion für die Täuschung:* Kefka in O8S wirkt „Indolent Will“ (#10468, lila Auge, wegsehen) oder
+      „Ave Maria“ (#10467, gelbes Auge mit Fragezeichen, hinsehen; consolegameswiki, O8S). Das Fragezeichen ist eine
+      eigene Aktion. „Ave Maria“ tragen nur umgekehrte Blicke, auch O8Ns #10539; RSR führt #10467 deshalb als umgekehrt
+      (*Regel*, Wirken).
+    - *Kopfmarker:* Der Windurst-Endboss (BossModReborn `A35ShinryuParadox`) setzt je Spieler „Look“ (`Lockon` 681,
+      `z6r3_b4_lock_lk_7s_c0k2`) oder „No Look“ (680, `…_no_lk_7s…`). Zeitgleich endet ein Wirken von 7 s: in Phase 1
+      von Shinryu (#49121), in Phase 2 vom Hollow King (#49161); laut BossModReborn ist es nur Bild, und welches Paket
+      den Blick auflöst, ist ohne Mitschnitt aus Windurst unbelegt. BossModReborn setzt das Auge in beiden Phasen auf
+      Shinryu (`PrimaryActor`). In Phase 2 wirkt aber der Hollow King. *Unbelegt, Schluss:* Das ist der Fehler, den er
+      sieht. Im ganzen Blatt tragen nur diese zwei Marker „lk“ im Namen.
+    - *Status auf dem Spieler:* „Arcane Attraction“ (3385) und „Attraction Reversed“ (3386) bei Althyk und Nymeia
+      (Euphrosyne). Der Text sagt es selbst: „Seduced if gazing at Nymeia“ und
+      „… if looking away from Nymeia when this effect expires“. Sonst trägt kein Status diese Form.
+    - *Ein Mitglied wird zum Auge:* „Glassy-eyed“ (3511, Lapis Manalis:
+      „unleash a petrifying attack in all directions“). Wer den Status trägt, wird beim Ablauf zum Auge für alle
+      anderen. „Spell-in-Waiting: Shadoweye“ (1812, 2456) sagt nur „Designated target of Shadoweye“; Shadoweye trägt
+      weder das Kennzeichen noch den Namen eines Blicks, und die Id im Ultimate führt BossModReborn nur im selbst
+      gebauten Blick.
+    - *Auge woanders als beim Wirkenden:* BossModReborns `CastGaze` setzt das Auge an den Ort des Wirkens
+      (`spell.LocXZ`). Den liest es aus dem Paket des Zauberbeginns (`ProcessPacketActorCastDetour`), mit dem Kommentar
+      „unfortunately, game only saves cast location for area-targeted spells“. RSR nahm den Wirkenden. Bei Thordan
+      (#5257, `VFX` 25) liegt das Auge am Ort; bei Merciful Moon (#23212, `VFX` 25) an einer erzeugten Kugel; in P8S
+      (#31019, gleichnamig) bei den Gorgonen.
+    - *Umkehrung, die RSR nicht lesen kann:* Kefkas Statuen im Ultimate (Animation einer Figur), Nier „Distortion“
+      (Animation), Owain (Verbindung), „Cursed Shriek“ im Ultimate (echt oder falsch nach einem Status des Bosses mit
+      Zusatzwert), Bozja CE34 (das Wirken des Bosses kehrt die Augen um). Ebenso Lala (Ausrichtung aus mehreren Status)
+      und das Erosive Eye (Reihenfolge der Wirken). Shadoweye (*Ein Mitglied wird zum Auge*) und
+      „petrifying light upon those nearby“ („Crown of the Gorgon“, „Authority's Gaze“): Der Text sagt Nähe, nicht Blick,
+      und trennt beides nicht.
+  - *Regel:* RSR führt jeden Blick als Auge mit Ort, Richtung (normal oder umgekehrt) und Restzeit. Geprüft an allen
+    Zeilen (14.11.2026): Die Statusregel trifft genau 3385 und 3386, die Markerregel genau 680 und 681, die Regel für
+    ein Mitglied genau 3511. Die Quellen:
+    - Wirken: Kennzeichen und Name wie unter „Nicht in einen Blick drehen“; dazu gilt ein Name, den nur umgekehrte
+      Blicke tragen, als umgekehrt (#10467). Ein Name, den beide Arten tragen, zählt nicht. Das Kennzeichen `VFX` 25
+      zählt nicht für eine Aktion, deren Name ein umgekehrter Blick trägt: Es sagt nicht, in welche Richtung der Blick
+      wirkt. #27363 und #27369 heißen „Avert Your Eyes“, tragen beide das Kennzeichen, und #27369 ist umgekehrt (xivapi,
+      14.11.2026). Namen vergleicht RSR am englischen Blatt, wie die Zählung der Namensvettern; im deutschen Client
+      trennen die Namen anders.
+    - *Ort des Auges:* Bei einer Aktion mit Bodenziel (`TargetArea`) der Ort des Wirkens, sonst der Wirkende. Der Client
+      hält den Ort nur bei Bodenzielen (BossModReborns Kommentar unter *Auge woanders als beim Wirkenden*); bei anderen
+      Aktionen kann dort ein alter Ort stehen. RSR liest den Ort deshalb nicht bei jeder Aktion (A786). Am Mitschnitt
+      vom 13.11.2026: Der Ort im Paket (ACT-Zeile 263) ist bei #3499, #3281, den Crucible-Blicken und Destrudo die
+      Position des Wirkenden (höchstens 0,24 Yalm Abstand). Den Helfer von #3499 setzt das Spiel 45 ms vor dem
+      Zauberbeginn auf Angra Mainyus Position (Zeile 271); die 4,7 Yalm Abstand, die A786 las, stammten aus dem
+      veralteten Feld der Zeile 20.
+    - Status auf dem Spieler nach seinem Text: „if gazing at / looking at <Name> when this effect expires“ ist ein
+      Blick, „if looking away from <Name> …“ ein umgekehrter. Das Auge ist der nächste Gegner mit diesem englischen
+      Namen, die Restzeit die des Status.
+    - Kopfmarker auf dem Spieler, deren Effektpfad „_no_lk_“ (wegsehen) oder „_lk_“ (hinsehen) trägt, mit der Dauer aus
+      dem Pfad („7s“). Augen sind unter den Gegnern, deren Wirken mit dem Marker endet („Marker“ unter
+      „Im Spiel auswerten und lernen“), die mit dem größten Trefferkreis: in Phase 1 Shinryu und sein Teil
+      „ShinryuGroin“ (beide 25 y, beide wirken #49121/#49122), in Phase 2 der Hollow King (25 y). Liegen zwei Augen in
+      verschiedenen Richtungen, gilt jedes; bei „Look“ bleibt nur eine Richtung, die beide ansieht. *Schluss, unbelegt
+      am Mitschnitt:* Die Zeile „gaze: marker …“ nennt die gewählten Augen (A791).
+    - Mitglied als Auge nach dem Statustext („petrifying attack in all directions“), ein normaler Blick vom Träger aus,
+      solange der Träger nicht der Spieler ist und lebt.
+    - *Unsicher:* Ids, die BossModReborn nur in selbst gebauten Blicken führt, zählen nicht als Blick, auch mit
+      Kennzeichen oder Namen. Ausgenommen sind Klassen ohne Umkehrung, die das Auge beim Wirken an dessen Ort setzen,
+      ohne Einstellung des Moduls (Thordan, Cloud of Darkness „Break IV“). Diese Ids führt `gaze_actions.py` als Blick.
+      *Offen, mit Preis* (TODO, „Blickwache: Ort des Auges bei Thordan und Break IV“): Keine dieser Aktionen hat ein
+      Bodenziel (xivapi v2, 17.12.2026: #5257, #4201, #21090, #25552, #35272, #40527 bis #40530), RSR setzt das Auge
+      also beim Wirkenden; dass es dort steht, ist unbelegt, und BossModReborn setzt es an den Ort des Wirkens.
+      Konstruktion: je Klasse am Paketort (ACT-Zeile 263) belegen, dass der Wirkende am Auge steht, sonst die Ausnahme
+      streichen; Preis bis dahin: RSR dreht dort womöglich vom falschen Punkt weg, bis der Rückfall nach einem Treffer
+      greift.
+  - *Optionen:* (0) nichts: RSR dreht bei Ave Maria in O8S und bei „Look“ in Windurst in den Tod, wo es angreift, und
+    bei Merciful Moon und P8S vom falschen Punkt weg. (1) Nur die unsicheren Ids herausnehmen: Das beseitigt die falsche
+    Richtung, schützt aber bei Kefka, Nymeia und Windurst nicht. (2) Die *Regel* dieses Punkts. *Gewählt:* (2).
+  - *Gegenthese 1 (kein Defekt, BossModReborn regelt es):* Er will Schutz ohne BossModReborn (A773). Und in Windurst,
+    Phase 2, irrt BossModReborn nach seinem Modul.
+  - *Gegenthese 2 (Option falsch, der größte Wirkende ist nicht das Auge):* Wirkt beim Marker ein größerer Gegner etwas
+    anderes, dreht RSR vom falschen Punkt. Bei „Look“ heißt das: weg vom echten Auge, also in den Tod. Deshalb zählt nur
+    ein Wirkender (A786), dessen Wirken mit dem Marker endet („Im Spiel auswerten und lernen“). In Windurst haben neben
+    Shinryu, seinem Teil und dem Hollow King nur Helfer (0,5 y), Sphären (1 y), Gulool Ja Ja (5 y) und eine unbenannte
+    Figur (2 y) einen Kreis. *Preis:* in einem anderen Kampf mit Marker eine falsche Richtung für höchstens die
+    Markerdauer. Bisher gibt es nur diesen einen Kampf.
+  - *Gegenthese 3 (ausgeliefert, und nichts ändert sich):* Kefkas Statuen, Distortion und Owain sieht RSR nicht. Dort
+    tut RSR nichts, wie ohne die Regel, und der Spieler oder BossModReborn dreht.
+  - *Gegenthese 4 (falsche Zuordnung des Namens):* Ein Gegner mit dem Namen aus dem Statustext muss nicht das Auge sein,
+    wenn mehrere so heißen. Gewählt wird der nächste. Bei Nymeia gibt es eine.
+  - *Gegenthese 5 (das Kennzeichen sagt die Richtung nicht):* Von den Aktionen mit `VFX` 25 führten BossModReborns
+    Listen am 14.11.2026 (8ad17f97f) 60, darunter eine umgekehrte (#27369); jede andere zählt als normaler Blick. Ist
+    einer davon umgekehrt, dreht RSR vom Auge weg, das man ansehen muss. So hält es BossModReborns Automatik ohne Modul
+    auch. *Preis:* ein Treffer je Blick und Laden, dann nur noch die Sperre. Nur zu sperren statt zu drehen, nähme den
+    Schutz bei den Blicken, für die es gebaut ist: Destrudo in Pilgers Pfad (#44355) steht in keiner Liste.
+  - *Im Kampf:*
+    - O8S, Ave Maria: RSR dreht im Vorlauf zur Statue hin und nimmt kein Ziel mehr, das ihn wegdreht.
+    - Windurst mit „Look“: Er schaut den Boss an. RSR greift weiter an, denn der Angriff dreht zum Boss.
+    - Windurst mit „No Look“: RSR dreht ihn im Vorlauf weg.
+    - Euphrosyne: Mit „Attraction Reversed“ hält RSR Ziele, die von Nymeia wegdrehen, und dreht zu ihr.
+
+### Anforderungen und tragende Annahmen (Blickwache)
+
+Wofür jede Mechanik der Blickwache da ist, was sie kostet und welche Annahme sie trägt (A792). Prüfgrad: statisch, an
+seinen Mitschnitten und im Spiel zum Teil. Beobachtet ist am Tödlichen Strahl des Taurus (#48143, Crucible, Brett 2,
+14. bis 16.11.2026), den RSR über den Namen als Blick nahm: das Wegdrehen, die Frist ohne Paket (A801) und der gestufte
+    Rückfall – nach dem ersten Treffer nur noch Sperre, nach dem zweiten dem Spieler überlassen (A828). Der Strahl ist
+    kein Blick (A846, „Was ein Blick ist“). Am 17.11.2026 folgte auf jede Drehung kein Treffer (Vorhersage
+    `gaze-no-hit-after-turn`, A877). Nicht beobachtet sind ein echter Blick mit seinem Paket und Urteil (#3499) und die
+    Augen aus Marker, Status und Mitglied.
+
+| Nr. | Vorgabe | prüfbares Kriterium | Konzeptstelle | Beleg | Messweg |
+|---|---|---|---|---|---|
+| B1 | Wirken ohne BossModReborn und wo er irrt (13.11.) | jeder Blick aus Blatt, Liste, Name, Status, Marker zählt, ohne BossModReborn zu lesen | „Nicht in einen Blick drehen“, „Umkehrung und Auge zur Laufzeit“ | statisch, Blätter, Mitschnitte | Zeilen „gaze: …“ ohne BossModReborn |
+| B2 | Richtig stehen, weiter treffen, nicht anhalten (14.11.) | keine Sperre und keine Drehung, wenn die Richtung sicher ist und das Ziel im Kegel liegt | „Richtig stehen und weiter treffen“ | statisch, Modell | keine „holding“-Zeile bei sicherer Richtung |
+| B3 | Kein Supergau, im Spiel lernen (14.11.) | ein falsches Modell kostet je Blick höchstens zwei Treffer je Laden von RSR | „Im Spiel auswerten und lernen“ | statisch; im Spiel am Taurus, Crucible, 15.11.2026 (A828) | „hit despite“, „hit again“ |
+| B4 | Sicherheit vor Schaden, nach Wahrscheinlichkeit | gesperrt wird nur, wo keine sichere Richtung trifft | „Sperre“ | statisch | Zahl der „holding“-Zeilen |
+| B5 | Alle Jobs (Universell zuerst) | jede Aktion mit Richtung, Nahkampf eingeschlossen | „Was ein Blick ist“ | Blatt (Reichweite −1) | Waffenfertigkeit in „turned … for an action“ |
+| B6 | Keine Bewegung (Spielweise) | Die Blickwache dreht, bewegt aber nie; die Bewegung in die Seite (Konzept 02, „Positionals: wo stehen, wer bewegt, wann True North“) schaltet RSR nicht ein, solange ein Blick ansteht – Gehen dreht die Figur | „Drehen“ | Code | – |
+
+*Mechanik, je mit Anforderung und Preis:*
+- *Sperre* (B1, B4): nimmt Ziele aus der Wahl. Preis: Schaden, wo kein sicheres Stück trifft.
+- *Drehen im Vorlauf* (B2): statt das ganze Wirken zu sperren. Preis: ein Zauber außerhalb von 75° bricht ab.
+- *Auslösen ohne „Auto face target“* (B2, B1): Ohne ihn dreht jede Aktion, auch aus der Warteschlange des Spiels, genau
+  aufs Ziel. Preis: die Figur sieht bis zu 45° neben das Ziel.
+- *Ein Zeitraum für Sperre, Richtung und Lernen: Vorlauf plus Sperre der Aktion* (B4, B3; A809): Die Richtung einer
+  Aktion hält der Server eine Weile (T1). Jeder Blick, der in diesem Zeitraum landet, zählt dreifach gleich: Die Wahl
+  der Ziele sperrt ein Ziel, für das keine sichere Richtung im Kegel bleibt; das Auslösen wählt die Richtung gegen ihn;
+  und er wird zum Lernen angemeldet, sobald RSR seinetwegen handelt („Lernen und gestufter Rückfall“). Grund: Zählten
+  die Sperre nur den Vorlauf und die Anmeldung nur Blicke im Vorlauf, ging eine Sofortaktion auf den Wirkenden 0,19 s
+  vor dem Balkenende ins Auge (gemessen 11.11.2026, „Richtung einer Aktion“), und eine früh gewählte Richtung blieb
+  ungelernt. Preis: Auf den Wirkenden wartet eine Aktion ab Vorlauf plus ihrer Animationssperre vor dem Blick statt erst
+  ab dem Vorlauf.
+- *Abweisen ohne sichere Richtung* (B4, B1; A809): Findet das Auslösen für einen Blick in diesem Zeitraum keine sichere
+  Richtung im Kegel der Aktion, geht sie nicht – auch aus der Warteschlange des Spiels und von Hand gedrückt.
+  BossModReborn lässt im selben Hook alles durch und hält über seine KI und über „NoCasting“ („BossModReborns Halt“);
+  RSR hält hier, weil es Blicke kennt, die BossModReborn nicht kennt (#3499 über den Namen, bis BossModReborn 7.5.8.15).
+  Ginge die Aktion, liefe sie mit der Richtung auf das Auge. Preis: Ein eigener Druck auf den Wirkenden geht in diesem
+  Zeitraum nicht; die Spur sagt es einmal je Blick („gaze: refused …“, mit dem Blick, der die Richtung nimmt, auch
+  einem, der nur noch sperrt). Legt das Spiel RSRs Druck in die Warteschlange und weist RSR ihn bei der Ausführung ab,
+  zählt RSR ihn trotzdem als gedrückt (T5; TODO, „Blickwache: Annahmen T3, T5, T8 ohne Vorhersage“); da die Sperre der
+  Ziele dieselben Blicke zählt, geschieht das nur, wenn sich die Lage zwischen Druck und Ausführung ändert. Mit
+  „Turn away from gaze attacks“ aus und ohne gemessenen Vorlauf weist RSR nichts ab.
+- *Rand der Messung* (B4; A809): RSR wählt seine Richtung mit 1° Abstand zur Grenze von 45°. Gemessen: der letzte
+  Getroffene 44,2°, der erste Verschonte 45,1° vom Auge (#3499, #44355, #48153, 117 Ziele, 33 getroffen), ACT führt die
+  Richtung auf 0,57° genau; die Grenze liegt also bis zu 45,4°. Die Auswertung, wer getroffen wurde, rechnet ohne ihn.
+  Preis: jede sichere Lücke 2° schmaler. *Offen, mit Preis* (TODO,
+  „Blickwache: Rand von 1° statt der gemessenen Unschärfe“): 1° ist mehr als die gemessene Unschärfe von 0,4° und ohne
+  Herleitung. Konstruktion: der Rand aus der gemessenen Unschärfe; Preis: keiner im Kampf, jede Lücke würde 1,2°
+  breiter.
+- *Nachlauf bis zum Paket* (B4): wie unter „Ende des Blicks“. Preis: Sperre bis 0,3 s länger. Das Lernen wartet bei
+  einem gewirkten Blick bis zum Paket, nicht bis zu einer Frist (B3, A801). Gemessen wird nur an einem Balken, den RSR
+  bis in sein letztes Stück gesehen hat: Ein abgebrochenes Wirken, das derselbe Gegner Minuten später wiederholt, maß
+  sonst Minuten, und jeder Zeitraum des Gebiets – „dieselbe Mechanik“, Abschluss, Markerzuordnung, Abstand aus Bewegung
+  – wäre so weit geworden. Ebenso zählt der Abstand zwischen zwei Aktualisierungen, der den Vorlauf verlängert, nur,
+  solange RSR läuft; nach einer Pause im Kampf hätte er sonst einen Vorlauf von der Länge der Pause ergeben.
+- *Lernen und gestufter Rückfall* (B3; A809): eine Regel an einer Stelle. Preis: nach einem falschen Fehlschlag Schaden
+  durch Sperre.
+  - *Anmelden:* Ein Blick wird zum Lernen angemeldet, sobald RSR seinetwegen handelt: dreht, beim Auslösen eine Richtung
+    wählt, behält oder die Aktion abweist, oder ein Ziel aus der Wahl nimmt – dann jeder Blick, der dieses Ziel hält,
+    nicht nur der erste. Sonst blieb ein zweiter Blick mit falschem Sinn, für den RSR jedes Ziel zurückhielt, ungelernt,
+    weil eine zurückgehaltene Aktion nie gedrückt wird. Das gilt für jede Herkunft (Wirken, Marker, Status, Mitglied),
+    für einen vertrauten wie für einen, der nur noch sperrt, und auch ohne gemessenen Vorlauf oder mit
+    „Turn away from gaze attacks“ aus, denn auch dann nimmt die Sperre Ziele aus der Wahl. Jeder Blick ist einmal
+    angemeldet, auch wenn er im selben Kampf wiederkommt (der Status von Euphrosyne): Das Doppel erkennt RSR an der
+    Anmeldung, nicht an einer Liste für den Kampf.
+  - *Urteil:* Ein Paket eines Gegners schadet dem Spieler (ein schädlicher Status) und gehört zu einem angemeldeten
+    Blick: sein eigenes Wirken, ein Wirken gleichen Namens (ein Helfer, der es auflöst), oder bei Marker, Status und
+    Mitglied jedes Paket ab der Frist des Blicks, ein Bild früher, bis zur größten gemessenen Verzögerung plus Vorlauf
+    danach. Vor der Frist zählt dort kein Paket – sonst hätte ein fremder Flächenangriff mit „Vulnerability Up“ den
+    Blick als Fehlschlag gelesen –, und danach auch nicht, selbst wenn die Anmeldung offen blieb, weil RSR im Kampf aus
+    war.
+  - *Gelernt wird je Blick in drei Stufen:* noch nichts gelernt → nach dem Fehlschlag sperrt RSR nur noch, oder lässt
+    den Blick ganz, wenn das Paket Modell und Sinn widerlegt. Sperrt RSR nur noch, lässt es ihn nach einem zweiten
+    Treffer ganz. Ein gelassener Blick bleibt gelassen. Dieselbe Mechanik zählt nicht doppelt: Pakete innerhalb der
+    größten gemessenen Verzögerung plus Vorlauf nach dem ersten Fehlschlag (#3281 und #3499 bei Angra Mainyu; zwei Augen
+    eines Markers) gehören zu ihm. Die Stufe liest RSR aus dem Gelernten, nicht aus der Anmeldung und nicht aus dem
+    Blick, wie das Spiel ihn beim Balkenende weitergab; so überschreibt ein zweiter Blick, der noch als vertraut
+    angemeldet war, nichts Gelerntes (sonst drei Treffer statt zwei).
+  - *Widerlegt* ist das Modell eines gewirkten Blicks, wenn unter den anderen Getroffenen des Pakets welche sicher
+    standen und keiner ins Auge sah, so wie RSR das Auge setzt (A813); „mehr sicher als hin“ genügt nicht: Eine einzige
+    vom Server gehaltene Richtung (85° und 179° getroffen, A809 N3) ließ in einer kleinen Gruppe einen richtigen Blick
+    beim ersten Treffer los, und danach drehte das Spiel bei jedem Angriff ins Auge. Bei falschem Sinn sieht kein
+    Getroffener nach RSRs Auge hin; steht dort doch einer, sperrt RSR erst und lässt beim zweiten Treffer los, innerhalb
+    von B3. Gemessen wird gegen den Blick, dessen Paket es ist, einmal je Paket; nicht gegen jeden angemeldeten Blick
+    gleichen Namens. Sonst las ein zweites Auge gleichen Namens auf der anderen Seite die Getroffenen als „weggesehen“
+    und ließ einen richtigen Blick fallen. Marker, Status und Mitglied widerlegt kein Paket: Es ist nicht ihres, und wer
+    darin getroffen wurde, sagt nichts über ihr Auge. Ein Flächenangriff kurz nach einem „No Look“-Marker traf sonst
+    Mitglieder, die eben vom Auge wegsahen, galt als Widerlegung und ließ den Marker bis zum nächsten Laden los. Ihr
+    erster Fehlschlag führt immer zur Sperre. Preis: Trifft ein fremder schädlicher Status im Zeitraum nach der Frist,
+    sperrt RSR für diesen Blick nur noch, statt zu drehen.
+  - *Abschluss ohne Treffer:* Ein gewirkter Blick wartet auf sein eigenes Paket bis zum Kampfende (A801). Marker, Status
+    und Mitglied gelten als überstanden, wenn der Blick verschwunden ist und danach die größte gemessene Verzögerung
+    plus Vorlauf ohne Schaden vergangen ist; bis dahin rückt die Frist mit dem Blick nach. Ein Marker, dessen Auge erst
+    nach der Markerdauer auflöst, schloss sonst vor seinem Paket. Ist im Gebiet noch keine Verzögerung gemessen, gilt
+    der Vorlauf allein, ohne Vorlauf ein Bild; sonst bliebe die Anmeldung bis zum Kampfende offen, und jeder spätere
+    Flächenangriff mit „Vulnerability Up“ zählte als Fehlschlag. Preis: Kommt das Paket früh im Gebiet später als dieser
+    Zeitraum, bleibt dieser eine Treffer ungelernt.
+  - *Kampfende:* Was ein Kampf angemeldet hat, endet mit ihm, auch nach einer Wiederholung des Kampfes und wenn RSR aus
+    ist – an der Stelle, die den Kampfbeginn und das Kampfende jedes Bild misst (`ActionUpdater`). Räumte nur die
+    Blickwache selbst ab, wenn sie läuft, läse nach einem Wipe – RSR schaltet sich dann ab – beim nächsten Versuch der
+    erste schädliche Status von Euphrosynes Althyk die offene Anmeldung von „Attraction Reversed“ als Fehlschlag. Was
+    gelernt ist, bleibt bis zum nächsten Laden.
+  - *Grenze:* Damit kostet ein falsches Modell je Blick höchstens zwei Treffer je Laden von RSR, für jede Herkunft; mehr
+    nur unter *Bekannte Grenzen*. Ein Treffer bei falschem Sinn (in Wahrheit umgekehrt) kostet in der Sperre höchstens
+    den zweiten: Der Sinn ist nur bei BossModReborns Liste belegt, beim Kennzeichen und beim Namen nicht; die Sperre
+    bleibt trotzdem, weil ohne sie allein in Pilgers Pfad jeder Angriff ins Auge drehte (A791, H1). Gelernt wird je
+    Blick, nicht je Gebiet: Pilgers Pfad wechselt alle zehn Ebenen das Gebiet und zahlte den Fehlschlag sonst in jedem
+    neu. Und je Zeile des Wirkens, nicht je Name: „Tödlicher Blick“ tragen Angra Mainyu (#3281, #3499), die Ahriman des
+    Crucible (#48152, #48153) und Destrudo (#44355). Zwei Wellen im Crucible hätten unter dem Namen auch Destrudo in
+    Pilgers Pfad losgelassen, dessen Modell nie fehlschlug, und das Spiel hätte dort jeden Angriff ins Auge gedreht. Den
+    Zwilling eines Helfers (gleicher Name) beurteilt dasselbe Paket; jeder zugehörige angemeldete Blick lernt unter
+    seiner eigenen Zeile.
+  - *Ein Blick, der nur noch sperrt,* bekommt keine eigene Drehung. Dreht RSR für einen anderen Blick, meidet die
+    gewählte Richtung auch ihn: Stimmt sein Modell, schützt das; stimmt es nicht, kostet es den zweiten Treffer, nach
+    dem RSR ihn ganz lässt.
+  - *Bekannte Grenzen:* Der Zeitraum „dieselbe Mechanik“ ist die größte Verzögerung im Gebiet; löst eine Aktion spät
+    auf, wird er weit, und ein echter zweiter Treffer darin zählt nicht (Preis: ein weiterer Treffer über die Grenze von
+    zwei). Ein Treffer bei Verfolgung des Modells – der Spieler sieht selbst ins Auge, während RSR nur sperrt – lässt
+    den Blick los, wie die Regel es für jeden zweiten Fehlschlag vorsieht (`code.md`, „Entscheidung zur Laufzeit“). Ein
+    über einen Helfer gleichen Namens aufgelöstes Wirken schließt mit dessen Paket ohne Schaden, sobald es selbst nicht
+    mehr zu sehen ist. Wie viele Getroffene als „weggesehen“ zählen, liest RSR an der Richtung im Client; eine vom
+    Server gehaltene Richtung kann dort anders stehen (A809, N3). Gibt ein Blick mit seinem Paket jedem Ziel einen
+    schädlichen Status, gleich wohin es sieht, zählt jeder Erfolg als Fehlschlag; T9 ist nur an #3499 gemessen (unbelegt
+    an weiteren Blicken). Jede davon wäre eine neue Mechanik ohne Anforderung.
+  - *Gegenthese (die Anmeldung beim Zurückhalten lernt aus Fehlern des Spielers):* Steht er selbst falsch, während RSR
+    nur ein Ziel zurückhält, lernt RSR einen Fehlschlag, den es nicht verursacht hat. Preis: Sperre statt Drehung für
+    diesen Blick, nach einem weiteren Treffer gar nichts. Ohne die Anmeldung beim Zurückhalten hielte ein Blick mit
+    falschem Sinn bei jedem Wirken das Ziel zurück, das ihn zum echten Auge dreht – ohne Grenze. Die Grenze von zwei
+    Treffern wiegt schwerer.
+- *BossModReborns Halt* (Wechselwirkung, A809): BossModReborn setzt bei RSR jedes Bild „NoCasting“, solange eine
+  verbotene Richtung weniger als 0,75 s voraus liegt, für den Rest der Mechanik oder 1 s (`AIHintsBuilder`, 35a908ad7,
+  Zeilen 100–122). Bei jedem Blick, den BossModReborn kennt, beginnt RSR so etwa 2 s keinen Zauber, auch wenn er richtig
+  steht (B2); Sofortaktionen laufen weiter. RSR behält das: Über die Schnittstelle kommt nur der Zustand, nicht welche
+  Mechanik ihn setzt, und eine verbotene Richtung, die RSR nicht kennt, schützte sonst niemand. Für Destrudo (#44355,
+  Kennzeichen 25) kommt der Halt über BossModReborns Automatik auch ohne Modul, für #3499 erst ab BossModReborn
+  7.5.8.16; wo er fehlt, schützt RSR selbst.
+- *Marker ohne Auge* (T8, A809): Findet ein Marker kein Wirken, das mit ihm endet, schreibt RSR das einmal
+  („gaze: marker … no eye found“); dann dreht das Spiel wie ohne die Regel. Wie das Fenster der Zuordnung liegen muss,
+  entscheidet erst ein Mitschnitt aus Windurst (TODO, „Blickwache: Annahmen T3, T5, T8 ohne Vorhersage“).
+- *Marker, Status, Mitglied als Auge* (B1; seine Hinweise zu Kefka und Windurst): Preis: Ein falsch zugeordnetes Auge
+  dreht falsch, bis der Rückfall greift.
+- *Abstand aus Bewegung* und *Rückdrehung* (B4): Im Stand ohne Wirkung; ob sie im Spiel je greifen, ist unbelegt.
+  Anforderung: Beide schützen nur in Bewegung oder bei einem zweiten Werkzeug, und ihr Preis ist Sperre in genau diesen
+  Lagen. Sie bleiben, weil sie im Stand nichts kosten; zeigt die nächste Aufnahme keine „turn undone“-Zeile und keine
+  Treffer in Bewegung, sind sie Kandidaten zum Rückbau (TODO,
+  „Blickwache: Abstand aus Bewegung und Rückdrehung ohne Beobachtung“).
+
+*Tragende Annahmen, je mit dem Lauf, der sie prüft* (ohne Vorhersage: TODO,
+„Blickwache: Annahmen T3, T5, T8 ohne Vorhersage“):
+
+| Nr. | Annahme | Beleg | Lauf | Vorhersage |
+|---|---|---|---|---|
+| T1 | Der Server liest die Richtung bei der Auflösung, eine Aktion hält ihre Richtung eine Weile | zwei Fälle, 11. und 13.11. | Angra Mainyu | `gaze-3499-landed-model` |
+| T2 | Der Blickkegel ist 45° | gemessen an #3499, #44355 | jeder Blick | dieselbe |
+| T3 | Aktionskegel 45°, Zauber 75° | BossModReborn, empirisch | jede Drehung beim Auslösen | – |
+| T4 | Die Drehung über `AutoFaceTargetPosition` sieht der Server sofort | unbelegt | Angra Mainyu | `gaze-3499-avoided` |
+| T5 | Jede ausgeführte Aktion läuft durch `UseActionLocation` | Code, Schluss | jede Aktion aus der Warteschlange | – |
+| T6 | Das Auge liegt am Wirkenden, außer bei Bodenzielen | Paketort (Zeile 263) = Wirkender | jeder Blick | `gaze-3499-landed-model` |
+| T7 | Ein nicht gelisteter Blick mit `VFX` 25 ist normal | von 60 gelisteten (Liste 8ad17f97f, 14.11.2026): 57 normal, 1 umgekehrt, 2 unsicher | Pilgers Pfad, Destrudo | `gaze-no-hit-after-turn` |
+| T8 | Das Auge eines Markers ist der Wirkende, dessen Wirken mit ihm endet | unbelegt, kein Mitschnitt | Windurst | – |
+| T9 | Der Fehlschlag steht im Paket des Blicks | gemessen an #3499 | jeder Blick | `gaze-no-hit-after-turn` |
+
+## Blickrichtung halten vor einem Zwangsmarsch
+
+Alle Jobs (A1007).
+- *Spielmechanik (Statusblatt, xivapi v2, 05.12.2026):*
+  - Forward March, About Face, Left Face, Right Face:
+    „Have received the order to advance / retreat / move left / move right. Order will be executed when status fades“
+    (oder „expires“). Es gibt 34 Zeilen, je Inhalt eigene Ids: 1293 bis 1296, 1958 bis 1961, 2161 bis 2164, 2381 bis
+    2384, 3538 bis 3541, 3698 bis 3701, 3715 bis 3718, 5142 und 5143, 5192 bis 5195.
+  - Beim Ablauf marschiert die Figur einige Sekunden in diese Richtung, relativ zu ihrer Blickrichtung in diesem
+    Augenblick: Forced March, „Advancing in the ordered direction“, 1257, 3629, 3719, 3737, 5174.
+  - BossModReborn rechnet so: `Components/ForcedMarch.cs`, Richtung = Blickrichtung plus 0°, 90°, 180° oder 270°;
+    während des Marschs gilt die Blickrichtung als Marschrichtung (30dea8fa2, Werkzeugquelle).
+  - Laudas Unseen Force (5341, zweites Meisterbrett): Beim Ablauf wirft eine Schockwelle die Figur 40 Yalm.
+    BossModReborn führt das als Rückstoß nach vorn, relativ zur Blickrichtung der Figur (`LaudaTheSpellcleaver.cs`,
+    `UnseenForce`, `Kind.DirForward`, `actor.Rotation + offset`). Der Statustext nennt die Richtung nicht, deshalb steht
+    5341 mit dieser Herkunft in einer eigenen Liste.
+  - *Verwandt:* Glossomorph, Flesh Forward und Back und Directed Grotesquerie wirken ebenfalls beim Ablauf in
+    Blickrichtung. Sie sperrt die Liste der No-Casting-Status in ihren letzten 3 s für jeden Druck
+    („Status, unter denen nicht gehandelt werden soll“, Fall (b)). *Offen* (TODO,
+    „Blickrichtung beim Ablauf: No-Casting-Fall (b) und Zwangsmarsch-Halten abgleichen“).
+- *Wo das vorkommt:* BossModReborn führt `StatusDrivenForcedMarch` oder `ActionDrivenForcedMarch` in 29 Modulen
+  (BossModReborn 30dea8fa2, gezählt am 05.12.2026). Darunter sind aus seinem Profil Brett 2 (Voidmancer, Mindjack) und
+  Brett 3 (Siren) des Crucible, Masked Carnivale Stufe 28, Varianten- und Kriteriumsdungeons, Schatzgewölbe, Jagden und
+  FATEs in Kreszentia (InconstantGardener).
+- *Der Defekt:* Eine Aktion, die zum Ziel dreht (`NeedToFaceTarget`, Reichweite nicht 0) oder zum Ziel springt, dreht
+  die Figur beim Auslösen genau aufs Ziel. Steht der Ablauf kurz bevor, bestimmt RSRs Aktion die Marschrichtung, nicht
+  der Spieler und nicht BossMod. BossMods Module legen die sichere Richtung teils als verbotene Richtung an (Voidmancer:
+  `ForbiddenDirections` nach außen und zu den Kugeln). BossMods „Smart character orientation“ dreht danach, aber eine
+  Aktion aus der Warteschlange des Spiels dreht wieder aufs Ziel („Richtig stehen und weiter treffen“, *Was
+  BossModReborn tut*). Laudas Wurf plant BossModReborns KI aus der Blickrichtung, die beim Ablauf steht. Im Kampf: Die
+  Figur marschiert oder fliegt aus der Arena oder in eine Fläche. Laut den Notizen von displeased-crucible
+  (earth-displeased, 20153dd, 16.11.2026: ein RSR-Fork mit Crucible-Hilfen; die Notizen schrieb ein LLM) flog dessen
+  Spieler am 13.11.2026 bei Lauda von der Plattform und starb; das ist eine Behauptung aus einer Wiederholung, nicht von
+  RSR gemessen.
+- *Optionen:*
+  - (0) Nichts tun: RSRs Aktionen bestimmen im letzten Augenblick die Richtung.
+  - (1) Halten: Kurz vor dem Ablauf und während des Marschs wählt keine Aktion, die dreht oder springt, ein Ziel. Die
+    Richtung bleibt, wie der Spieler, BossMod oder seine KI sie gesetzt haben.
+  - (2) Halten und selbst in eine sichere Richtung drehen, wie bei Blicken. Dafür bräuchte RSR das Ziel des Marschs:
+    Arenagrenze und Flächen. Beides kennt nur BossMods Modul; ohne Modul kennt RSR keine sichere Richtung, und eine
+    eigene Drehung ohne Kenntnis der Lage kann genau in die Gefahr drehen.
+  - (3) Wie (1), aber nur mit BossMod-Modul.
+- *Abwägung im Kampf:*
+  - (1) kostet nur Schaden: Aktionen, die drehen, warten im Fenster. Das ist ein Teil eines GCD vor dem Ablauf plus die
+    Dauer des Marschs, nach den Modulen 2 bis 3 s. Aktionen ohne Drehung laufen weiter, also Fähigkeiten auf sich selbst
+    und Flächen um sich. Es nützt mit und ohne BossMod, mit KI und mit Hand. Eine Bedrohung ist es nur, wenn der Spieler
+    sich selbst noch drehen will: Das kann er, denn RSR dreht nicht.
+  - (2) hat den Nutzen nur, wo ein Modul die Richtung kennt. Dort dreht BossMods eigene Ausrichtung schon. Halten
+    genügt, damit RSR sie nicht zurückdreht. (2) ist deshalb eine Doppelung mit dem Risiko des Gegeneinanderdrehens;
+    verworfen.
+  - (3) lässt die Lage ohne Modul offen, in der der Spieler selbst zielt und RSR ihn ebenso verdreht. Verworfen.
+- *Gewählt:* (1). Die Regel gilt für alle Jobs und Lagen.
+- *Fenster:* Ein Marschbefehl hält, wenn sein Rest höchstens so lang ist wie der Weg einer jetzt gedrückten Aktion bis
+  zu ihrer Wirkung (Restsperre oder Rest-GCD, `GazeWatch.StartsIn`) plus ihre Wirkzeit plus ihre Sperre (der Server hält
+  die Richtung einer Aktion so lange, A809) plus der gemessene Vorlauf (größte Verzögerung bis zur Antwort im Gebiet
+  plus ein Bild, wie bei Blicken). Ist noch kein Vorlauf gemessen, hält der ganze Befehl, wie bei Blicken ohne Messung.
+  Während Forced March hält jede solche Aktion bis zu dessen Ende, weil unbelegt ist, ob eine Drehung im Marsch ihn
+  umlenkt. Laudas Unseen Force hält wie ein Marschbefehl.
+- *Wechselwirkungen:*
+  - Die Positional-Bewegung über BossMods Voreinstellung (Konzept 02,
+    „Positionals: wo stehen, wer bewegt, wann True North“) läuft und dreht die Figur dabei. Sie gibt im Fenster nach
+    („a forced march is due“).
+  - Die Bewegung zur Heilung des Todeszählers geht vor: Der Zähler tötet sicher, der Marsch nur vielleicht.
+  - RSRs eigene Drehung weg von einem Blick geht ebenfalls vor: Ein Blick trifft sicher, wer hinsieht. Fallen beide
+    zusammen, trägt die Spur beide Zeilen.
+- *Selbstkontrolle:* Die Regel greift nicht ein, sie hält nur zurück; ein Irrtum kostet Schaden, nicht Leben. RSR
+  schreibt die Blickrichtung beim Beginn des Haltens und beim Ablauf ins `DefenseTrace.log`:
+  - „facing hold: Forward March (2161) 2.4 s left - holding actions that turn you“
+  - „facing hold: Forward March (2161) ran out, facing moved 0° since the hold began“
+  - Eine Abweichung über einem Grad heißt: Gedreht hat jemand anderes, der Spieler oder BossMod.
+- *Einstellung:* „Keep your facing before a forced march“, ab Werk an. Aus: Aktionen drehen wie ohne die Regel.
+- *Falsifikation:*
+  - (a) Kein Defekt, wenn Aktionen während eines Befehls nicht drehen. Am Spiel unbelegt; nach BossMods Hook dreht jede
+    Aktion aus der Warteschlange des Spiels genau aufs Ziel („Richtig stehen und weiter treffen“, *Was BossModReborn
+    tut*), und displeased-crucible hält RSR aus demselben Grund 1,5 s vor Laudas Wurf von jeder Aktion ab.
+  - (b) Option falsch, wenn der Server die Richtung früher liest als beim Ablauf: Dann hält das Fenster zu kurz. Der
+    Vorlauf enthält Hin- und Rückweg und die Sperre der Aktion. Ein Rest bleibt; die Zeile „ran out“ zeigt die Richtung.
+  - (c) Ausgeliefert, und nichts ändert sich: Hat der Spieler vorher selbst falsch gestanden, marschiert er falsch, wie
+    ohne RSR. Das ist keine Aufgabe einer Rotation; RSR bewegt nicht.
+- *Vorhersage* (`predictions/2026-12-05.json`): Nach „facing hold: … left - holding actions that turn you“ steht
+  „facing hold: … ran out, facing moved 0° since the hold began“, wenn der Spieler sich nicht selbst dreht.
+
+### Anforderungen und tragende Annahmen (Zwangsmarsch)
+
+| Nr. | Vorgabe | prüfbares Kriterium | Konzeptstelle | Beleg | Messweg |
+|---|---|---|---|---|---|
+| Z1 | Sicherheit vor Schaden (Spielweise) | im Fenster vor dem Ablauf und während des Marschs wählt keine Aktion, die dreht oder springt, ein Ziel | *Fenster* | statisch | „facing hold: … ran out, facing moved 0°“ |
+| Z2 | Keine Bewegung (Spielweise) | RSR dreht und bewegt die Figur nicht, es hält nur zurück | *Gewählt*, *Selbstkontrolle* | statisch | „facing moved“ zeigt nur eine Drehung durch den Spieler oder BossMod |
+| Z3 | Alle Jobs (Universell zuerst) | jede Aktion, die zum Ziel dreht (`NeedToFaceTarget`, Reichweite nicht 0) oder zum Ziel springt, bei jedem Job | *Der Defekt* | statisch | „facing hold“ bei jedem Job |
+
+*Tragende Annahmen, je mit dem Lauf, der sie prüft:*
+
+| Nr. | Annahme | Beleg | Lauf | Vorhersage |
+|---|---|---|---|---|
+| ZT1 | Der Marsch geht in die Blickrichtung beim Ablauf | Statustext („Order will be executed when status fades“), BossModReborn `ForcedMarch` (Werkzeugquelle) | jeder Marschbefehl | `facing-hold-line-form`, `facing-hold-kept` |
+| ZT2 | Eine Drehung während des Marschs lenkt ihn um | unbelegt; deshalb hält RSR bis zum Marschende | ein Marsch mit Drehung | nur aus einer eigenen Drehung des Spielers im Marsch: Der Weg knickt mit der Drehung ab (heading und x/y seiner Zeilen 21 davor und danach, ACT) |
+| ZT3 | Laudas Unseen Force wirft relativ zur Blickrichtung | BossModReborn 30dea8fa2, `UnseenForce`, `Kind.DirForward` (Werkzeugquelle) | Lauda, Crucible | Der Weg nach Unseen Force liegt in seiner Blickrichtung davor (heading seiner letzten Zeile 21 vor dem Wurf, x/y seiner nächsten danach, ACT) |
+
+## E · Strukturschwächen der Codebasis
+
+Welche Schwächen der Codebasis alle Jobs gleich treffen und wie weit sie behoben sind, steht in Konzept 04,
+„Strukturschwächen der Codebasis“.
 
 ## F · Über den Augenblick hinaus: Wechselwirkungen, Fenster, Pausen
 
@@ -3496,99 +5921,131 @@ gibt, ob es bessere ausnutzung von synergieeffekten gibt. wie der erste schritt 
 zu länderen aufbauenden abläufen. im loop mit antithese prüfen“; dazu: „und dass die rotationen evtl dynamisch auf das
 spielgeschehen reagieren und sich im kampf anpassen“. *Einordnung:* Vorgabe (Forschungsauftrag) für alle Jobs.
 
-**Grundlage: wie RSR heute entscheidet.** Je Frame genau eine Aktion aus einer festen Vorrangliste je Job (A, B). Die
-Liste schaut nicht voraus; was sie über den nächsten GCD hinaus weiß, steckt in einzelnen Bausteinen:
-- *Burst-Uhr* (`BurstClock`, alle Jobs): Takt des eigenen Bursts aus den Rufen nach der Tinktur (D, „Der Burst des
-  Jobs als Uhr").
-- *Kampfende:* `HoldCostsUse` (ein Warten kostet einen Einsatz bis zum Tod des Ziels, A464), kein DoT auf Gegner, die
-  bald sterben (D, „Wahl des DoT-Ziels").
-- *Ketten über mehrere Kombos:* nur der Beastmaster (A886) – das Vorbild seines Auftrags.
-- *Pause aus der Zeitleiste von BossMod* (`BMRDowntimeWithin`): gelesen von den Kanälen, dem Blaumagier und dem
-  Maschinisten.
+**Anforderungen und tragende Annahmen (F)**
 
-**Gemessen, welche Rotation welches Signal liest** (19.11.2026, 22 Reborn-Rotationen; *Surrogat:* gezählt ist, ob ein
-Bezeichner im Code steht, nicht ob er wirkt), und was zentral für alle Jobs gilt:
+| Vorgabe | Kriterium im Kampf | Konzeptstelle | Beleg | Messweg |
+|---|---|---|---|---|
+| sein Auftrag vom 19.11.2026 (bessere Rotationen aus Wechselwirkungen, dynamisch im Kampf) | Ein eigener Verstärker fällt nicht in eine vorhergesagte Pause, wo Halten gewinnt: allein bei jedem t < d, in der Gruppe innerhalb eines GCD | „K1, erster Schritt – Grundlagen“ | Modell `burst_downtime_model.py` (Gegenthese 1 dort) | Spurzeile „downtime hold:“, Vorhersage `downtime-hold-line-form` |
+| ebenso | Keine Fähigkeit mit Ladungen hält beim Tod des letzten Bosses eine Ladung, die vor dem Tod in kein eigenes Fenster mehr käme | „K2 – Kampfende: Grundlagen“ | Rechnung (1 − q) > q · P (*Die Rechnung* dort) | Spurzeile „fight end: … charges released“, Vorhersage `fight-end-charges-line-form` |
+| ebenso | Das Fenster der Gruppe gilt als offen nur, solange ein beobachteter Raidbuff eines anderen auf dem Spieler oder seinem Ziel liegt oder er unter dem Trank steht; kein Verstärker wartet auf eine Vorhersage | „K3 – Fenster der Gruppe am Spiel messen“ | Spur vom 21. bis 25.11.2026 (A977) | Spurzeile „group burst:“ |
+| ebenso | Ein begrenzter Sofortzauber fällt nicht im Stehen kurz vor einer vorhergesagten Bewegung; nicht gebaut, zuerst das Messmittel | „K4 – Bewegung: Sofortzauber für eine vorhergesagte Bewegung aufheben“ | keiner | unbelegt (TODO, „K4: Messmittel für einen verbrauchten Sofortzauber vor der Bewegung“) |
+| ebenso | Eine Fläche zählt nur Gegner, die den Treffer erleben | „K5 – Mehrere Ziele: wer noch lebt, wenn der Treffer ankommt“ | 19 Mitschnitte vom 19.11.2026 | Holy-Würfe mit weniger als drei Getroffenen nach einem Tod in den 3 s davor (*Vorhersage* dort) |
+| ebenso | Was ein Job zwischen zwei Rudeln und für ein Fenster vorbereiten kann, nutzt seine Rotation | „K6 – Aufbauende Abläufe je Job“ | Wirktexte aller Jobs (A978) | je Job bei ihm in Konzept 01 |
+| ebenso (A380, A733) | Ein Kanal, den eine weitere Aktion beendet, endet nicht durch RSRs nächste Aktion, solange er nützt; ein Sicherheitsweg und seine Folgeaktion gehen durch | „Kanäle halten, solange sie nützen“ | Wirktexte der Kanäle | Spurzeile `DefenseTrace.log` am Ende des Kanals (Dauer, letzte Aktion, Bewegung) |
+| Einstellungstext „Number of GCDs before the DOT/Status effect is reapplied" (A166) | Ein Verbraucher mit Statusbedingung geht, solange sein Status bis zum Losgehen liegt | „Die Statusbedingung: Der Status muss bis zum Losgehen liegen“ | Review A166, A167 | ACT-Mitschnitt: Zeile 30 (Status ab) vor der Zeile 21 eines Verbrauchers, der den Status braucht |
+| ebenso | Ein wartender Verbraucher fällt in der letzten Gelegenheit vor dem Ende seines Fensters | „Rückfälle vor Ablauf“ | Rechnung aus GCD-Restzeit, GCD-Länge und Wirkzeit | ACT-Mitschnitt: Zeile 30 eines Fensters (etwa Hypercharged beim Maschinisten) ohne die Zeile 21 seines Verbrauchers davor |
+| ebenso (A413) | Die letzte Waffenfertigkeit auf einem Ziel ist erkannt, wenn die nächste erst nach seinem Tod oder dem Beginn einer vorhergesagten Pause beginnen könnte | „Der letzte Schlag auf ein Ziel“ | `GetCorrectedTTK`, Zeitleiste von BossModReborn | ACT-Mitschnitt: beim Monk die letzte eigene Zeile 21 auf ein Ziel vor dessen Zeile 25, ob es Six-sided Star war, und ob danach noch eine Waffenfertigkeit auf es fiel |
+| ebenso (A591) | Eine Aktion mit Laufzeit fällt nur, solange die Gruppe sie überlebt | „Das Ende der Gruppe“ | Rechnung gegen den Mittelwert (Boss und vier Adds: 64 s statt 300 s) | ACT-Mitschnitt: Zeile 21 einer Aktion mit Laufzeit und die Zeile 25 des letzten Gegners der Gruppe; Abstand gegen die Laufzeit |
+| ebenso (A464, A604) | Eine Abklingzeit wartet auf einen Buff nur, solange das keinen Einsatz kostet und ihre Ladungen nicht voll stünden | „Eine Abklingzeit wartet auf einen Buff nur, wo das keinen Einsatz kostet“ | Modell A464 | ACT-Mitschnitt: Abstände der Zeilen 21 derselben Abklingzeit über ihre Abklingzeit hinaus und die Zahl ihrer Einsätze gegen die mögliche im Kampf |
+
+*Tragende Annahmen:*
+- Die Raidbuffs der Gruppe heben das Fenster um P = 0,25 *[Annahme]*; daraus folgen die Grenze „ein GCD“ in K1 und die
+  Schwelle q < 0,8 in K2. Kleineres P verschiebt beide (K1, „Die Schwelle hängt an P und am Rest des Kampfes“).
+- `GetCorrectedTTK` irrt um mehr als den Abstand zum nächsten Burst seltener als in vier von fünf Fällen (K2).
+- Allein gewinnt Halten bei jedem t < d (K1, *Nicht davon berührt*, mit Lauf und Vorhersage).
+- Einzeln entschiedene Haltefragen kosten zusammen nicht mehr, als ein gemeinsamer Planer gewönne
+  („Bauart: Plan, Vorrangliste oder beides“, mit Lauf und Vorhersage).
+
+*Optionen je Klasse, mit Nullvariante:*
+- K1: (0) kein Halten; (a) Halten nach der örtlichen Rechnung f · (1 + P) < 1 – verworfen, hält in der Gruppe bis s = 14
+  falsch; (b) allein bei jedem t < d, in der Gruppe innerhalb eines GCD – gebaut; (c) in der Gruppe nach P und N – offen
+  (TODO, „Pausen: Abgrenzung allein, Schwelle nach Raidbuffs und Restkampf, Echtzeit, Burst-Aktionen mit dem Verstärker“).
+- K2: (0) Rücklage bis kurz vor dem Überlaufen; (a) Freigabe vor dem Tod des letzten Bosses nach der Uhr des eigenen
+  Bursts – gebaut; (b) nach dem Fenster, an das die Rotation die Ladung bindet – offen (TODO,
+  „Kampfende: Rücklage an das Fenster ihrer Rotation, Ladungen zwischen zwei Rudeln“).
+- K3: (0) keine Beobachtung; (a) Status mit dem Text eines Raidbuffs zählen – verworfen (*Störquellen mit demselben
+  Text*); (b) Aktionen der anderen zählen – gebaut; (c) auf den vorhergesagten Gruppenburst warten – verworfen
+  („Gemessen: Warten auf die Uhr verworfen“).
+- K4: (0) nichts – geltend; (a) allgemeine Halteregel für Sofortzauber – erwogen, nicht gebaut; (b) erst das Messmittel
+  – offen (TODO, „K4: Messmittel für einen verbrauchten Sofortzauber vor der Bewegung“).
+- K5: (0) jeder Gegner in der Fläche zählt; (a) nur, wer den Treffer erlebt – gebaut; (b) dazu die Schwelle von Holy
+  nach Stufe – offen (TODO, „Holy: Schwelle nach Stufe und K5 unter Stufe 72“).
+- K6: je Job, bei ihm in Konzept 01.
+
+**Grundlage: wie RSR entscheidet.** Je Frame genau eine Aktion aus einer festen Vorrangliste je Job („A · Der Rahmen: eine
+Entscheidung pro Frame“, „B · Die Slot-Kette (identisch für jeden Job)“). Die
+Liste schaut nicht voraus; was sie über den nächsten GCD hinaus weiß, steckt in einzelnen Bausteinen:
+- *Burst-Uhr* (`BurstClock`, alle Jobs): Takt des eigenen Bursts aus den Rufen nach der Tinktur
+  („Arzneien: Tinktur, Heiltrank, Äther“; „Der Burst des Jobs als Uhr“).
+- *Kampfende:* `HoldCostsUse` (ein Warten kostet einen Einsatz bis zum Tod des Ziels, A464), kein DoT auf Gegner, die
+  bald sterben („Wahl des DoT-Ziels“), freie Ladungen vor dem Tod des Bosses (K2, A916).
+- *Ketten über mehrere Kombos:* nur der Beastmaster – Rally und Rallying Cheer tragen eine Kombo in die nächste (Konzept
+  01, „Ketten: Rally und Rallying Cheer tragen die Kette weiter“) –, das Vorbild seines Auftrags.
+- *Pause aus der Zeitleiste von BossMod* (gezählt am 19.12.2026 in den Reborn- und Basisrotationen und im zentralen
+  Code, Bezeichner im Code): Ihren Beginn (`BMRDowntimeWithin`, `BMRNextDowntimeIn`) lesen die Erkennung der letzten
+  Waffenfertigkeit vor der Pause („Die letzte Waffenfertigkeit auf einem Ziel“, Leser der Monk), der Blaumagier vor der
+  Mondflöte (Konzept 01, BLU, „Mondflöte“), der Maschinist (Konzept 01, MCH, „Queen Overdrive vor einer Pause und vor dem Fall der
+  Gruppe“) und die Stütze eines Dunkelritters unter Walking Dead, die vor einer angekündigten Pause voll heilt
+  (`WalkingDeadCarriedBySelfHeal`, Konzept 09); ihr Ende
+  (`BMRDowntimeEndIn`) liest der Schnitter für Soulsow (Konzept 01, RPR, „Soulsow in der Pause“). Zentral hält sie einen
+  eigenen Verstärker vor der Pause (K1). Unter den fremden Rotationen liest sie ChurinDNC.
+
+**Grundlage jedes Burstfensters: das Raster der Gruppe** (alle Jobs; A958, A974). Setzt ein anderes Mitglied in diesem
+Kampf einen Raidbuff, ist die Grundlage jedes Burstfensters das Raster, das The Balance nennt: Buffs der Gruppe bei
+Abklingzeit, eigene Abklingzeiten nicht verschoben. Setzt kein anderes Mitglied einen Raidbuff (allein, Tiefe Gewölbe,
+eine Gruppe ohne Raidbuff), gibt es kein Raster, und ein eigener Buff liegt in der eigenen Burstphase. Jede andere
+Abweichung nach der Lage (warten, binden, vorziehen) gilt erst, wenn ein Modell oder eine Messung über den Kampf belegt,
+dass sie in ihrer Lage mehr Schaden bringt als diese Grundlage, und nur für die Lage, die der Beleg zeigt (Bewegung,
+Pause, Tod, zweiter Spieler desselben Jobs). Eine Sicherheitsregel, die Schaden kostet (Swiftcast für die
+Wiederbelebung, die Trankregel der Lernphase), fällt nicht darunter: Weniger Schaden aus ihr ist gewollt.
+- *Grund:* An die eigene Solar-Phase gebunden, auf der Annahme, der Buff falle mit Solar ohnehin zusammen, und nicht
+  gegen The Balance gerechnet, hielt Searing Light am 20.11.2026 in einem Kampf, in dem andere Mitglieder Raidbuffs
+  setzten, den Buff zurück, sobald die Zeitgeber auseinanderliefen. Bei Abklingzeit ohne Raidbuff eines anderen fiel er
+  am 23.11.2026 in Pilgers Pfad fünfmal 17 bis 32 s vor Sol-Bahamut, und ein Buff von 20 s deckte die Phase von 15 s
+  höchstens 3 s oder gar nicht (Konzept 12, „Ein Beschwörer: Zündung vor der Burst-Beschwörung“, Absatz
+  „Läuft Solar dem Buff davon“).
+- *Abgleich je Job gegen das Raster:* Konzept 14, „Seine These vom 20.11.2026“ (A967).
+- *Gegenthese („ausgeliefert, und nichts ändert sich“):* Ohne Abgleich je Job bliebe jede weitere Bindung ungeprüft;
+  deshalb gilt die Regel für jede neue und jede angefasste Bindung, nicht nur für Searing Light.
+
+**Gemessen, welche Rotation welches Signal liest** (gezählt am 19.11.2026 in den Reborn-Rotationen, Pause und Kampfende am 19.12.2026 in ihren Abschnitten, der Maschinist bei
+den Buffs der anderen am 16.12.2026; *Surrogat:* gezählt ist, ob ein Bezeichner im Code steht, nicht ob er wirkt), und
+was zentral für alle Jobs gilt:
 
 | Signal | in der Rotation | zentral, für alle Jobs |
 |---|---|---|
-| vorhergesagte Pause (BossMod) | MCH | Kanäle (Ende vor der Pause, Konzept 14); kein Burst, kein Zeitgeber, kein DoT |
-| Kampfende (TTK) | BLU, BST, GNB, MCH, RDM, SCH | kein DoT auf Gegner, die bald sterben; `HoldCostsUse` für Phantom Aim und Manafication |
-| Burst-Uhr oder Burst-Schalter | 17 (ohne BLU, BST, GNB, PLD, SAM, SGE, WHM) | Tinktur, Phantom Aim (`BurstClock`) |
-| Buffs der anderen in der Gruppe | RPR (eigene Liste) | keine |
-| vorhergesagte Bewegung | keine (PLD, SCH und seit Upstream 996f28183 SMN lesen die vergangene Bewegungszeit; SMN zählt Bewegung erst nach 0,3 s) | ja: Ein Zauber, der länger wirkt als BossMods erlaubte Wirkzeit (`Hints.MaxCastTime`), beginnt nicht, und der Zaubernde nimmt dann einen Sofortzauber (C6, `ExceedsBossModCastLimit`, `NoCastFitsNow`); die Bewegungssperre liest die nächste Gefahrenzone |
+| vorhergesagte Pause (BossMod) | „Grundlage: wie RSR entscheidet“, *Pause aus der Zeitleiste von BossMod* | letzte Waffenfertigkeit vor der Pause; eigene Verstärker warten vor der Pause (K1); volle Stütze unter Walking Dead; kein Zeitgeber, kein DoT |
+| Kampfende (TTK) | „K2 – Kampfende: Grundlagen“, *Gemessen* | kein DoT auf Gegner, die bald sterben; `HoldCostsUse` für Manafication, die Abklingzeiten vor der Mondflöte, die Verstärker vor einer Pause (K1) und Phantom Aim; freie Ladungen vor dem Tod des Bosses (K2); Flächen zählen nur, wer den Treffer erlebt (K5) |
+| Burst-Uhr oder Burst-Schalter | alle außer BLU, BST, GNB, PLD, SAM, SGE, WHM | Tinktur, Phantom Aim (`BurstClock`) |
+| Buffs der anderen in der Gruppe | RPR (eigene Liste), SMN (`GroupBurstWatch.AnySeen`), MCH (`DamageWindowOpen`, K3) | Beobachtung der Raidbuffs der Gruppe (`GroupBurstWatch`, K3) |
+| vorhergesagte Bewegung | keine (PLD, SCH und SMN lesen die vergangene Bewegungszeit; SMN zählt Bewegung erst nach 0,3 s, Upstream 996f28183) | ja: Ein Zauber, der länger wirkt als BossMods erlaubte Wirkzeit (`Hints.MaxCastTime`), beginnt nicht, und der Zaubernde nimmt dann einen Sofortzauber (C6, `ExceedsBossModCastLimit`, `NoCastFitsNow`); die Bewegungssperre liest die nächste Gefahrenzone |
 | Raidwide (BossMod) | BRD, DNC, MCH, SMN | Minderung und Heilung (`StateUpdater`, Konzept 08) |
 
 **Warum nicht alle Jobs diese Signale lesen** (seine Frage, 19.11.2026: „warum werden kampfpausen, raidbuffs,
 vorhergesagte bewegungen nicht von allen jobs gelesen? gründe?"; an der Versionsgeschichte gemessen):
-- *Pause:* Die Zeitleiste von BossMod kam mit Upstream 25c5f342c (12.04.2026) – laut Nachricht „for predictive
-  mitigation, knockback, and healing logic". Im selben Commit las Upstream sie nur beim Maschinisten für den Schaden
-  (`BmrDumpBeforeDowntime`); die übrigen Rotationen schreiben verschiedene Autoren je in ihrer eigenen Datei, und kein
-  allgemeiner Mechanismus nahm sie auf. Im Fork folgte die Arbeit bisher seinem Vorrang „Sicherheit vor Schaden" –
-  Minderung, Heilung, Wiederbelebung –; die Planung des Schadens über eine Pause war bis zu seinem Auftrag vom 19.11.2026
-  keine Aufgabe. Ein schneller allgemeiner Hebel fehlt außerdem: Der Burst-Schalter trägt zwei Bedeutungen (K1).
+- *Pause:* Die Zeitleiste von BossMod kam mit Upstream 25c5f342c (12.04.2026) – laut Nachricht
+  „for predictive mitigation, knockback, and healing logic". Im selben Commit las Upstream sie nur beim Maschinisten für
+  den Schaden (`BmrDumpBeforeDowntime`); die übrigen Rotationen schreiben verschiedene Autoren je in ihrer eigenen
+  Datei, und kein allgemeiner Mechanismus nahm sie auf.  Der Burst-Schalter taugt nicht als allgemeiner Hebel: Er sperrt
+  alle Burst-Aktionen zugleich und kennt keine Dauer (K1). Allgemein gebaut ist das Halten eines eigenen Verstärkers vor
+  einer Pause (K1, A914).
 - *Raidbuffs:* Allein der Schnitter liest sie, mit einer Liste von Hand aus Beirutas Überarbeitung (d5fb87b69,
-  09.11.2026). Eine allgemeine Erkennung gab es nicht; dass die Texte der Raidbuffs sie tragen, zeigt erst K3.
+  09.11.2026). Die allgemeine Erkennung über die Texte der Raidbuffs ist K3; sie lesen der Beschwörer (ob in
+  diesem Kampf Raidbuffs kommen, A974) und über `DamageWindowOpen` der Maschinist (ob jetzt einer anliegt, A1078).
 - *Bewegung:* Die Vorhersage *liest* RSR für jeden Job zentral (Tabelle). Die Rotationen brauchen sie dafür nicht. Was
   fehlt, ist die umgekehrte Richtung: Sofortzauber für eine kommende Bewegung aufheben, solange man noch steht (K4). Das
   ist je Job verschieden, weil jeder andere Sofortzauber hat.
 
-**K2 – Kampfende: Grundlagen** (in Arbeit, A904):
-- *Gemessen (19.11.2026, Bezeichner im Code):* Das nahe Kampfende (`IsDying`, Zeit bis zum Tod, `HoldCostsUse`) lesen
-  SMN (12 Stellen), BST (7), BLU (4), MCH (3), RPR und SCH (je 2), GNB, RDM, SAM und VPR (je 1); die übrigen elf nicht.
-- *Der zentrale Hebel ist da:* Jede Fähigkeit mit Ladungen behält eine zurück, solange `usedUp` falsch ist
-  (`ActionCooldownInfo.CooldownCheck`, „Cooldown:ChargesKept"); 147 Stellen in den Reborn-Rotationen setzen es selbst.
-  RSR gibt zentral schon alle Ladungen frei, wenn er Heilung befiehlt (`IBaseAction.AllEmpty`). Für das Kampfende
-  kann dieselbe Prüfung je Aktion fragen, ob eine zurückgehaltene Ladung vor dem Tod des Ziels überhaupt noch in ein
-  eigenes Fenster käme. Wenn nicht, ist sie frei. Kein Eingriff in die Rotationen.
-- *Wofür eine Ladung zurückgehalten wird:* für den eigenen Burst (Burst-Uhr). Frei ist sie, wenn der Boss stirbt, bevor
-  der nächste eigene Burst kommt (`BurstClock.SecondsToNext`, `GetCorrectedTTK`).
-- *Gegenthese 7 – Dungeon:* Nach einem Rudel kommt das nächste, und die Ladung trägt hinüber. Darum nur am Ende eines
-  Bosses (`IsBossFromTTK`), nicht beim Rudel; dort lädt sie in der Pause zwischen zwei Rudeln ohnehin nach.
-- *Gegenthese 8 – Die Zeit bis zum Tod schätzt zu früh:* Stirbt der Boss später, als die Schätzung sagt, fehlt die
-  verbrauchte Ladung im nächsten Burst. `GetCorrectedTTK` steuert ihren Fehler nach; was bleibt, ist eine Ladung,
-  die eine Abklingzeit früher wiederkommt – der Preis ist klein, weil die Ladung bis zum Burst ohnehin nachlädt,
-  wenn der Burst mehr als eine Ladezeit entfernt ist.
-- *Die Rechnung (A916):* Trifft die Schätzung, gewinnt die Freigabe einen ganzen Einsatz, der sonst mit dem Tod des
-  Bosses verfällt. Irrt sie (der Boss lebt über den nächsten Burst hinaus), verliert sie höchstens den Aufschlag des
-  Bursts auf diesen einen Einsatz – die Ladung lädt nach und geht später. Mit der Wahrscheinlichkeit q eines solchen
-  Irrtums und dem Aufschlag P lohnt sie, solange (1 − q) > q · P; bei P = 0,25 *[Annahme wie in K1]* bis q = 0,8. Die
-  Schätzung müsste also in vier von fünf Fällen um mehr als den Abstand zum Burst danebenliegen, damit sie schadet.
-- *Gebaut (A916):* In `CooldownCheck`, an der Stelle „Cooldown:ChargesKept“: Eine Fähigkeit mit Ladungen, die nur aus
-  Sparsamkeit wartet, geht, wenn das aktuelle Ziel ein Boss (`IsBossFromTTK`) und der letzte Gegner in Reichweite ist und
-  laut `GetCorrectedTTK` stirbt, bevor ihre Ladungen voll wären und bevor der nächste eigene Burst fällig ist
-  (`TinctureClock.SecondsToNext`; unbekannt zählt nur der Überlauf). Nicht für freundliche Aktionen (Heilung, Schutz –
-  deren letzte Ladung wartet auf Gefahr, Konzept 07) und nicht für Bewegung mit fester Strecke. Spurzeile je Aktion und
-  Kampf „fight end: … charges released“, Vorhersage `fight-end-charges-line-form`. *Ausgeliefert, und nichts ändert
-  sich:* Ohne gemessene Zeit bis zum Tod oder bei mehreren Gegnern bleibt alles wie bisher.
-- *Nur Fähigkeiten mit Ladungen (Upload 20.11.2026, A957):* Abklinggruppen gelten über den Jobwechsel hinweg, sie sind
-  Plätze im Spiel, keine Jobs (gemessen: Bruderschaft kam erst, als Ikishoten des Samurai abgelaufen war; Ley-Linien
-  wartete auf die Komplexe Choreographie des Tänzers, das erste Wildfeuer auf das Sperrfeuer des Barden – alle drei in
-  Gruppe 20, jeweils auf die Sekunde nach 120 s). Das ist Spiel, kein Defekt. Die Ladungsprüfung aber las die Gruppe
-  samt der Gesamtdauer der Aktion, die sie zuletzt gefüllt hatte: Nach Ley-Linien (zwei Ladungen, 240 s Gesamtdauer)
-  hielt sie Gleißender Schein – eine Ladung – noch 120 s, nachdem das Spiel ihn freigab, und Sol-Bahamut wartete
-  29 s auf ihn (die Beschwörung wartet auf einen bereiten Buff, Konzept 12). Eine Aktion mit einer Ladung hat keine
-  zurückzuhalten: Die Prüfung gilt nur, wo die Aktion selbst mehr als eine Ladung hat (`MaxCharges` des Spiels für
-  Stufe und Aktion). *Im Kampf:* Nach einem Jobwechsel kommt jede Abklingzeit mit einer Ladung, sobald das Spiel sie
-  freigibt. *Gegenthese:* „Eine Aktion mit einer Ladung, die frei ist, steht nie in der Prüfung.“ Ohne fremde Füllung
-  der Gruppe trifft das zu (die Restzeit ist dann 0); die Änderung ist dort ohne Wirkung und nur nach dem Wechsel wirksam.
-
 **Vorbild: die Kampfrotationen von BossMod** (seine Frage, 19.11.2026: „bringt eigentlich der ai-kampf modus in bossmod
 reborn oder in bossmod was? ist da was, dass rsr verbessern könnte? … ich meine die dortige kampfrotation";
 Werkzeugquelle, gelesen am Quelltext, BSD-3-Lizenz; Ideen, kein übernommener Code):
-- *BossModReborn* (8d5ff8e21, 15.11.2026) hat keine Kampfrotation mehr – kein Rotationsmodul, keine `RaidCooldowns`. Es
-  liefert RSR nur Zeitleiste und Hinweise.
+- *BossModReborn* (7a157cc, 13.12.2026) hat keine Kampfrotation: Seine Rotationsmodule je Klasse
+  (`Automation/Planner/Utility`) setzen nur Hilfs- und Schutzaktionen für den Abklingzeitplaner („This is NOT a rotation
+  preset"), und `RaidCooldowns` schätzt nur, wann die Raidbuffs der Gruppe kommen. RSR liefert es Zeitleiste und Hinweise.
 - *BossMod* (awgil, 1758cc8e, 17.11.2026) hat sie (`BossMod.Autorotation`, Rotationen der Autoren xan, akechi, kage,
   veyn für alle Jobs). Was RSR davon fehlt:
   - *Gemeinsame Planungsgrößen in einer Basisklasse* (`Basexan`): Raidbuffs in/übrig, Pause in, Rückkehr in, nächste
     Stellung. Jede Rotation liest dieselben Größen (xan: 8 von 37 Dateien die kommenden Raidbuffs, 7 die Pause; kage:
     11 von 12 die Raidbuffs, 12 die Pause, 12 die Zeit bis zum Tod). Das ist „universell zuerst" für den Schaden; RSR hat
     es für Minderung und Heilung, nicht für Schaden.
-  - *Raidbuffs aus den Aktionen der anderen* (K3, oben).
+  - *Raidbuffs aus den Aktionen der anderen* („K3 – Fenster der Gruppe am Spiel messen“).
   - *Pause und Rückkehr:* Der Mönch drückt Brotherhood und Riddle of Fire nur, wenn die Pause später als in 20 s
-    beginnt, und nutzt die Pause, um auf die Rückkehr vorzubereiten (Form, Perfect Balance bis zur Rückkehr, `UptimeIn`).
-    *Antithese, an unserem Modell:* Ihre Haltebedingung ist die örtliche Regel aus K1. Sie stimmt, wenn die Gruppe
-    ebenso hält – in geplanten Gruppen üblich –, und kostet, wenn die Gruppe bei Abklingzeit drückt. Darum hängt sie in
-    RSR an der gemessenen Gruppe (K3). Das *Vorbereiten in der Pause auf die Rückkehr* ist neu für RSR und gehört zu K1.
+    beginnt, und nutzt die Pause, um auf die Rückkehr vorzubereiten (Form, Perfect Balance bis zur Rückkehr,
+    `UptimeIn`). *Antithese, an unserem Modell:* Ihre Haltebedingung ist die örtliche Regel aus K1. Sie stimmt, wenn die
+    Gruppe ebenso hält – in geplanten Gruppen üblich –, und kostet, wenn die Gruppe bei Abklingzeit drückt. In RSR hält
+    ein Verstärker in der Gruppe deshalb nur im ersten GCD seines Fensters (K1), weil die gemessene Uhr der Gruppe nicht
+    trägt (K3). Das Vorbereiten in der Pause auf die Rückkehr ist eine Frage je Job und gehört zu K6
+    („K6 – Aufbauende Abläufe je Job“, *In der Pause auf die Rückkehr vorbereiten*).
   - *Strategien je Aktion und Pläne je Kampf* (`Strategy`, `Plan`, `PlanDatabase`): Der Spieler kann je Kampf festlegen,
     wann ein Verstärker kommt; ohne Plan entscheidet „Automatic". Für ihn verworfen: Ein Plan je Kampf ist ein Fenster,
     das er erst einrichten muss (code.md, „Oberfläche"), und RSR rechnet dieselbe Frage aus der Zeitleiste selbst.
@@ -3596,7 +6053,7 @@ Werkzeugquelle, gelesen am Quelltext, BSD-3-Lizenz; Ideen, kein übernommener Co
 
 **Bauart: Plan, Vorrangliste oder beides** (seine Frage, 19.11.2026: „sind pläne vor vorranglisten für alle jobs
 sinnvoll? gibt es ein besseres optimum? hybrid?"):
-- *Nur Vorrangliste (heute):* reagiert je Frame auf alles Neue, kostet wenig. Aber sie schaut nicht voraus: Sie kann nicht
+- *Nur Vorrangliste (RSR):* reagiert je Frame auf alles Neue, kostet wenig. Aber sie schaut nicht voraus: Sie kann nicht
   abwägen, ob „jetzt" oder „später" mehr bringt. Genau daran scheitert die örtliche Regel in K1.
 - *Nur Plan (eine Folge von Aktionen über den Kampf, gesucht über ein Modell je Job):* optimal, solange das Modell stimmt.
   Es stimmt aber selten lange: Zufallsprocs, Tode, eine falsche Zeitleiste, Latenz. Dazu kommt ein Modell je Job mit
@@ -3605,15 +6062,25 @@ sinnvoll? gibt es ein besseres optimum? hybrid?"):
 - *Beides, und das ist die Empfehlung (Hybrid mit rollendem Horizont):* Die Vorrangliste bleibt der Ausführende – sie
   trägt das Wissen des Jobs und reagiert je Frame. Darüber beantwortet ein gemeinsamer Planer nur die wenigen Fragen,
   in denen die Liste kurzsichtig ist: halten oder jetzt drücken (Verstärker, Abklingzeiten, Ladungen, Leiste). Er rechnet
-  dafür den Rest des Kampfes mit gemessenen Größen – Kampfende aus `GetCorrectedTTK`, Pause aus BossMod, Fenster der
-  Gruppe aus K3 – und rechnet bei jeder Entscheidung neu, statt einem einmal gefassten Plan zu folgen. So arbeiten schon
-  Phantom Aim (`HoldCostsUse`) und das Modell zu K1.
+  dafür den Rest des Kampfes mit gemessenen Größen – Kampfende aus `GetCorrectedTTK`, Pause aus BossMod, ob ein Raidbuff
+  der Gruppe anliegt (K3) – und rechnet bei jeder Entscheidung neu, statt einem einmal gefassten Plan zu folgen.
+- *Gebaut ist davon kein Planer,* sondern drei einzelne Haltefragen an der allgemeinen Stelle ihrer Aktion: Verstärker
+  vor einer Pause (K1, `HeldForDowntime` in `BasicCheck`), Ladungen vor dem Tod des Bosses (K2, `CooldownCheck`),
+  Ladungen für ein offenes Fenster (Maschinist, `DamageWindowOpen` aus K3). Jede entscheidet für sich; das Fenster der
+  Gruppe geht nur als Zustand ein, nicht als Vorhersage (K3). Phantom Aim (`HoldCostsUse`) zählt Einsätze bis zum
+  Kampfende; das Modell zu K1 ist ein Skript außerhalb des Spiels, das Schwellen herleitet.
 - *Wo ein Plan je Job dazukommt (K6):* nur wo der Job eine echte kombinatorische Wahl hat und ein Modell den Gewinn
   belegt, wie die Ketten des Beastmasters (A886). Wo die Standardrotation fest und schon optimal ist, kostet ein Plan nur.
 - *Gegenposition, nicht widerlegt:* Beantwortet der Planer eine Frage nach der anderen, können sich zwei Entscheidungen
   stören. Ein Beispiel: Halten des Verstärkers und Sparen der Leiste für dasselbe Fenster, jede für sich richtig,
-  zusammen zu spät. Darum ein Planer für alle offenen Haltefragen eines Frames, der sie gemeinsam rechnet. Ob das
-  reicht, zeigt erst das Modell, das zwei Fragen zugleich enthält; bis dahin gilt es als tragende Annahme.
+  zusammen zu spät. Die Antwort wäre ein Planer für alle offenen Haltefragen eines Frames, der sie gemeinsam rechnet; er
+  ist nicht gebaut. Die gebauten Fragen entscheiden einzeln: Der Verstärker hält vor der Pause, seine Burst-Aktionen
+  gehen („K1, erster Schritt – Grundlagen“); Doppelschach und Schachmatt sammeln für ein Fenster gegen die nächste
+  Überhitzung (Konzept 01, „MCH“, „Ladungen für das Fenster der Gruppe und den Trank“). *Tragende Annahme:* Einzeln
+  entschieden kosten sie zusammen nicht mehr, als ein gemeinsamer Planer gewönne. *Lauf:* `burst_downtime_model.py` mit
+  einem Verstärker und einer Leiste im selben Fenster, einzeln gegen gemeinsam entschieden. *Vorhersage:* Der Saldo der
+  einzeln entschiedenen Fragen liegt in keiner Lage des Modells unter dem gemeinsamen; widerlegt, wenn eine Lage
+  darunter liegt. Offen (TODO, „F: gemeinsame Haltefragen eines Frames im Modell prüfen“).
 - *Ein besseres Optimum als den Hybrid* gibt es nur mit einem vollständigen Modell je Job, also einem Löser, der jede
   Folge kennt. Sein Mehrgewinn über den Hybrid liegt in Entscheidungen, die der Planer nicht stellt
   *[Schätzung: klein, weil die Vorrangliste die Standardfolge schon optimal trägt, The Balance]*. Sein Preis ist die
@@ -3624,150 +6091,236 @@ sinnvoll? gibt es ein besseres optimum? hybrid?"):
    Zwischenphase), wirkt dort auf nichts. The Balance nennt das je Kampf in Zeitleisten von Hand; RSR kennt die Pause
    aus BossMods Modul (`BMRDowntimeIn`, Ende `Timeline.NextDowntimeEndIn`) und kann sie für jeden Job lesen.
 2. *Kampfende (K2):* Ressourcen, die beim Tod des Ziels übrig sind, sind verloren; eine Abklingzeit, die vor dem Ende
-   noch einmal zurückkäme, ist ein Einsatz mehr. Teilweise gebaut (`HoldCostsUse`, DoT).
+   noch einmal zurückkäme, ist ein Einsatz mehr. Gebaut: `HoldCostsUse`, DoT, Freigabe der Ladungen (A916).
 3. *Fenster der Gruppe (K3):* Die Raidbuffs der anderen kommen nicht immer zum eigenen Takt – Tod, späte Wiederkehr,
-   andere Eröffnung. Wer sie am Spiel liest (Status der Gruppe), legt den eigenen Burst dorthin, wo sie wirklich liegen.
+   andere Eröffnung. RSR liest am Spiel, ob einer anliegt (`DamageWindowOpen`), und ob in diesem Kampf welche kommen;
+   auf eine Vorhersage wartet kein Verstärker („Gemessen: Warten auf die Uhr verworfen“).
 4. *Bewegung (K4):* Sofortzauber und Bewegungsmittel für vorhergesagte Bewegung aufheben, Zauber wirken, solange man
-   steht (BossMod sagt Bewegung voraus; heute lesen das nur zwei Jobs).
+   steht (BossMod sagt Bewegung voraus; keine Rotation liest das, zentral nur der Zauberbeginn, C6).
 5. *Mehrere Ziele (K5):* ob sich AoE, DoT oder ein langer Aufbau lohnt, hängt an Zahl *und* Restleben des Rudels; die
-   Schwelle an der Aktion zählt nur Ziele (C3).
+   Schwelle an der Aktion (C3) zählt nur, wer den Treffer erlebt (K5).
 6. *Aufbauende Abläufe (K6):* Ressourcen über mehrere GCDs so ordnen, dass die stärksten Aktionen im Fenster landen
-   (Beastmaster A886). Je Job verschieden, deshalb nach K1 bis K5, die für alle gleich gelten (CLAUDE.md, „Universell
-   zuerst").
+   (Beastmaster: Rally und Rallying Cheer tragen eine Kombo in die nächste). Je Job verschieden, deshalb nach K1 bis K5,
+   die für alle gleich gelten.
 
-**Reihenfolge nach Wirkung im Kampf** [Schätzung, je Klasse zu belegen]: K1 vor K3 vor K2 vor K5 vor K4 vor K6; gebaut
-wird K3 vor K1, weil K1 das gemessene Verhalten der Gruppe braucht (unten). K1 trifft jede
-Zwischenphase in Prüfungen, Raids und Savage, und ein ganzer Burst in einer Pause kostet sein ganzes Fenster; K3 trifft
-jeden Kampf mit Gruppe; K2 jedes Kampfende, ist aber teilweise gebaut. *Gegenposition:* In Dungeons, seinem häufigsten
-Inhalt, gibt es kaum Pausen; dort wirken K2 und K5 öfter. Darum K1 zuerst als allgemeiner Mechanismus, aber K2 und K5 vor
-den jobweisen Abläufen.
+**Wirkung im Kampf, nach dem Stand** [Schätzung; Messweg je Klasse in „Anforderungen und tragende Annahmen (F)“]: K2
+trifft jedes Bossende und K5 jedes Rudel, in jedem Inhalt; K1 nur mit BossMod-Modul und Zwischenphase, dort aber ein
+ganzes Fenster; K3 liefert den Zustand „Raidbuff liegt an“, kein Warten; K6 je Job.
 
-**K5 – Mehrere Ziele: wer noch lebt, wenn der Treffer ankommt** (erster Schritt gebaut, A917):
-- *Gemessen (alle 19 Mitschnitte seiner Uploads, 19.11.2026):* Holy und Holy III des Weißmagiers (Wirkzeit 1,5 s,
-  Schwelle 3) trafen in 56 Würfen weniger als drei Gegner; in 28 davon starb ein Gegner in den 3 s vor dem Treffer. Die
-  Zielwahl zählt für die Schwelle jeden Gegner in der Fläche, dessen Zeit bis zum Tod über `TimeToKill` der Aktion liegt
-  – ab Werk 0, also jeden, auch einen, der vor dem Eintreffen fällt.
-- *Gebaut:* Für einen Angriff zählt ein Gegner nicht zu den Getroffenen, wenn seine geschätzte Zeit bis zum Tod
-  (`GetTTK`) kürzer ist als die Zeit bis zum Treffer – Wirkzeit plus, bei einem GCD, der Rest des laufenden GCD
-  (`NeededStatusMargin`). Gilt für jede Fläche jedes Jobs an derselben Stelle wie `TimeToKill`; ohne Schätzung zählt
-  er wie bisher. Das Ziel eines Einzelangriffs bleibt unberührt.
-- *Wirkung im Kampf:* Ein Holy III auf drei Gegner, von denen einer in der Wirkzeit fällt, wird zur Einzelaktion
-  (Glare), die auf zwei Gegner kaum weniger und auf einen deutlich mehr bringt. *Größe:* klein – 28 Fälle in allen
-  Mitschnitten *[Schätzung: unter einem Promille des Schadens]*; gebaut, weil der Eingriff eine Bedingung an der
-  allgemeinen Stelle ist und jede Fläche jedes Jobs trifft.
-- *Falsifikation:* (1) *Kein Defekt:* Die übrigen 28 Fälle ohne Tod lagen an Gegnern, die aus der Fläche liefen, oder an
-  der Betäubungsstreckung des Weißmagiers (Holy für den Stun) – die Regel ändert dort nichts. (2) *Option falsch – die
-  Schätzung ist im Burst zu kurz:* Dann zählt ein Gegner nicht, der den Treffer erlebt hätte, und die Einzelaktion geht;
-  auf drei Gegner verliert sie den Anteil der Fläche über dem Einzelangriff, im Fenster von höchstens einer Wirkzeit und
-  einem GCD. *Preis:* derselbe kleine Betrag in die andere Richtung, wo die Schätzung irrt (Konzept 03, D: drei von 34
-  Verzichten beim DoT lagen falsch). (3) *Ausgeliefert, und nichts ändert sich:* Ohne Schätzung (Pullbeginn) zählt
-  alles wie bisher. Messweg: die Zählung je Wurf im Mitschnitt, wie oben.
-- *Lange Aufbauten auf einem Rudel, das vor ihrem Abschluss fällt – auf der Stufe „alle" geprüft, keine Regel (A918):*
-  Eine angefangene Flächenkombo hat am Ende eines Rudels keine Alternative, die mehr bringt: Ihr nächster Schritt ist
-  die stärkste Fläche, und ob überhaupt eine Fläche geht, entscheidet die Zählung oben. Ob eine Leiste oder ein Aufbau
-  mit dem Rudel verfällt, hängt am Job – manche Leisten bleiben zwischen zwei Kämpfen stehen, andere laufen ab –; seine
-  Mitschnitte belegen es nur für den Weißmagier (619 von 764 Übergängen unverändert, die übrigen an der Lilien-Uhr) und
-  für drei weitere Fälle. Das gehört deshalb zu K6, je Job mit dessen Wirktexten. Gebaut ist auf der Stufe „alle", was
-  für jeden Job gleich gilt: die Zählung der Flächen (oben), kein DoT auf Gegner, die bald sterben (D), freie Ladungen vor
-  dem Tod des Bosses (K2).
+### Kanäle halten, solange sie nützen
 
-- *K6, Leisten zwischen zwei Rudeln, aus den Wirktexten aller Jobs (A978; xivapi v2, ActionTransient und TraitTransient,
-  Suche nach „combat“, 26.11.2026, 169 und 3 Treffer, jeder Satz gelesen):* Kein Text nennt eine Leiste, die beim
-  Verlassen des Kampfs verfällt; seit 7.2 laufen auch Astral Fire und Umbral Ice nicht mehr ab (The Balance, Black Mage
-  Basic Guide, Patch 7.4, über das Abrufwerkzeug: „the removal of Astral Fire/Umbral Ice timers in Patch 7.2“; der
-  Wirktext von Blizzard III und Fire III nennt keine Dauer). Was verfällt, sind Status mit Dauer – das gilt im Kampf wie
-  danach und braucht keine Regel für das Rudelende. Die Texte nennen dagegen Vorbereitungen, die *nur außerhalb* des
-  Kampfs wirken; je Job geprüft, ob die Rotation sie zwischen den Rudeln nutzt:
-  - Mönch, „Opens all five chakra when used outside of combat“ (Steeled/Forbidden/Enlightened Meditation): genutzt, ohne
-    Gegner in Reichweite und im Countdown (`MNK_Reborn`).
-  - Piktomant, Motive „Cast immediately when used outside of combat“: genutzt (`PCT_Reborn.DrawMotifs`, `!InCombat`).
-  - Ninja, Hide „Restores 2 charges to all mudra“, „Cannot be executed while in combat“: genutzt außerhalb des Kampfs
-    (Option „UseHide“) und im Countdown.
-  - Weise, Addersgall „Can be charged outside of combat“: läuft ohne Zutun.
-  - Beastmaster, Hörner „Retreat outside of combat will not affect recast timer“: im Rückzug vor dem nächsten Kampf
-    (B5, A681).
-  - *Schwarzmagier, Umbral Soul* „Grants Umbral Ice III and 3 Umbral Hearts, and also restores 10,000 MP when used while
-    outside of combat. Can only be executed while under the effect of Umbral Ice.“ *Im Kampf ohne sie:* Endet ein Rudel
-    in Astral Fire mit wenig MP, beginnt das nächste mit Blizzard III oder Transpose und einem Eisschritt, bevor Feuer
-    geht; in Umbral Ice mit fehlenden Herzen ebenso mit Blizzard IV. The Balance (ebenda): „you will often be able to use
-    Umbral Soul to get back to full MP with three Umbral Hearts“; Transpose „in order to swap to Umbral Ice to allow use
-    of Umbral Soul“. *Regel (`BLM_Reborn`, `TryDowntimeMaintenance`, Upstream c79f584a5, 26.11.2026):* Ohne Gegner in
-    Reichweite geht der Schwarzmagier in Astral Fire mit Transpose nach Umbral Ice und wirkt dort Umbral Soul, solange
-    Umbral Ice, Herzen oder MP nicht voll sind – außerhalb des Kampfs 4 s (Transpose) und 1,5 s (Umbral Soul) nach seiner
-    letzten eigenen Aktion, im Kampf ohne Gegner nach 2,5 s; danach nichts mehr bis zum Kampf. Der Fork baute dieselbe
-    Regel in `BLM_Default` (A978, A980); mit `BLM_Default` entfiel sie, und `BLM_Reborn` trägt sie selbst, dazu die Pause
-    im Kampf, die der Fork nicht kannte (A983). *Gegenthese 1 (der Pull kommt gerade):* Umbral Soul ist ein GCD; fällt
-    der Pull in ihn, kommt der erste Angriff höchstens einen GCD später, aber mit vollen MP und drei Herzen statt eines
-    Eisschritts im Kampf. *Gegenthese 2 (Astral Fire halten):* Kurz vor dem nächsten Rudel wäre Feuer direkt stärker.
-    Außerhalb des Kampfs ist der Abstand zum nächsten Rudel unbekannt; Astral Fire mit leeren MP trägt keinen
-    Feuerzauber, und von Umbral Ice III mit vollen MP ist Feuer einen Fire III entfernt – den die Rotation ohnehin wirkt.
-    *Gegenthese 3 (ausgeliefert, und nichts ändert sich):* Hält ihn der Countdown-Pfad schon vorher bereit, ändert sich
-    zwischen Rudeln ohne Countdown trotzdem etwas – dort fragte niemand. *Gegenthese 4 (der Pull beginnt mit Feuer; A980):*
-    „Außerhalb des Kampfs“ gilt auch im Augenblick nach dem ersten eigenen Treffer, bis das Kampfflag des Spiels kommt.
-    Öffnet Fire III den Pull, stünde Astral Fire III in diesem Fenster ohne Kampfflag; Transpose ginge nach Umbral Ice I,
-    Fire IV fiele weg, und ein zweites Fire III kostete einen GCD. *Widerlegt am Code und am Mitschnitt (A983):* Die
-    Pflege läuft nur ohne Gegner in 25 Yalm (`HasHostilesInMaxRange`, `GeneralGCD`); das Ziel des Pulls steht in
-    Reichweite des Zaubers. Und der erste eigene Treffer setzt die Zeit seit der letzten Aktion zurück, also warten
-    Transpose danach 4 s und Umbral Soul 1,5 s. In seinen ACT-Mitschnitten vom 20. bis 25.11.2026 kam das Kampfflag nach
-    dem ersten direkt treffenden eigenen Zauber oder Angriff in 269 von 269 Pulls binnen 1,5 s (höchstens 1,12 s, Median
-    0,63 s; Zeile 21/22 gegen Zeile 260; ein Schwarzmagier ist darin nicht gespielt, der Verzug hängt am Kampfflag, nicht
-    am Job; wie viel davon die Abfrage von ACT beiträgt, ist unbelegt). Nicht gezählt sind 54 Pulls mit einer
-    Beschwörung, deren Treffer erst die Begleiter setzen, und 3 mit Kullerklumpen (Aktion AE54 im Pilgerpfad), davon 2
-    über 1,5 s (1,59 s und 7,65 s); dort hält nur die erste Sperre, solange das Ziel in Reichweite steht. Beginnt ein
-    Pull ohne eigenen Treffer – der Tank zieht, der Schwarzmagier wirkt noch –, steht er wie zwischen zwei Rudeln, und die Regel gilt dort zu Recht. *Ebene:* nur der Schwarzmagier; die übrigen Jobs oben
-    brauchen nichts.
+Welche Aktionen Kanäle sind und was nach ihrem Abbruch bleibt, zeigt die Tabelle der Kanäle (Konzept 14,
+„Wo Angriff die Abwehr beendet: die Kanäle“).
 
-**K4 – Bewegung: Sofortzauber für eine vorhergesagte Bewegung aufheben** (geprüft, nicht gebaut, A919):
-- *Was RSR schon weiß:* wann eine Fläche auf deinem Platz aktiv wird (`MovementLock.SpotDangerIn`, aus BossModReborns
-  Zonen, `Hints.ForbiddenZonesNextActivation`), und wie lange gezaubert werden darf (`Hints.MaxCastTime`). Passt kein
-  Zauber mehr, nimmt die Rotation einen Sofortzauber (C6, `NoCastFitsNow`). Was fehlt, ist die Gegenrichtung: einen
-  begrenzten Sofortzauber (aus einem Proc, einer Leiste, Ladungen) im Stehen nicht verbrauchen, wenn gleich bewegt werden
-  muss.
-- *Gemessen (alle 19 Mitschnitte):* Der Beschwörer wirkte 105 Ruin III, 26 Ruin IV, 4 Ruinator und kein Ruin II – das
-  schwache Sofort-Ruin, das fällt, wenn in der Bewegung kein besserer Sofortzauber bereitliegt. Ein Verlust aus
-  verbrauchten Sofortzaubern ist in seinen Daten nicht zu sehen.
-- *Erwogen, allgemein:* „Ein Sofortzauber-GCD, der einen von einer anderen Aktion gegebenen Status braucht, wartet,
-  solange ein Zauber passt und eine Bewegung auf deinem Platz vor dem Ende des Status vorhergesagt ist.“ Er träfe Ruin
-  IV, Hammer Stamp und Holy in White, nicht Xenoglossy oder Toxikon (Leiste) – welche Sofortzauber Bewegungsmittel sind,
-  ist je Job verschieden, wie oft sie nachkommen auch. *Nicht gebaut:* kein gemessener Schaden, gegen den die Regel
-  schützt (CLAUDE.md, „Prüfgrad“: ein neuer Mechanismus nur gegen eine schriftliche Anforderung mit Schaden ohne ihn);
-  das Halten im Burst verlöre den Burst-Aufschlag des einen GCD. Die Frage geht je Job zu K6, mit dessen
-  Bewegungsmitteln, und wird gebaut, sobald ein Mitschnitt den Verlust zeigt (Ruin II, Jolt in der Bewegung, ein
-  ausgefallener GCD beim Gehen).
+**Ein Kanal, den eine weitere Aktion beendet, hält RSR, solange er nützt** (A380, für alle Kanäle A733). Gilt für jeden
+Kanal, der mit einer weiteren Aktion endet und dessen Nutzen bis zu seinem Ende anhält, gleich wer ihn gedrückt hat:
+- *Flamethrower (Maschinist)* und *Apokalypsis (Blaumagier)*, Kanäle für Schaden: solange ihr Status liegt, der Spieler
+  steht und ein Gegner in ihrer Reichweite im Kegel vor ihm steht (`ActionTargetInfo.HostileInFacingCone`). Für
+  Apokalypsis, eine Linie, ist der Kegel weiter als der Strahl (Schluss: der Wirktext nennt keine Breite); ein Gegner
+  schräg neben dem Strahl hält dann länger als nötig, nie kürzer.
+- *Chelonian Gate (Blaumagier)*, ein Schutzkanal (−20 % erlittener Schaden, 10 s): solange sein Status liegt und der
+  Spieler steht. Seine Folgeaktion Divine Cataract (nach Auspicious Trance) geht durch: Sie ist der Ertrag des Tors.
+  Solange einer läuft (`DataCenter.KeptChannelRunning`), verweigert `BaseAction.CanUse` jede andere Aktion
+  („KeepsTheChannel"), einen Trank ebenso (`MedicineItem`). Durch geht, was ein Sicherheitsweg verlangt – Heilung,
+  Flächen- und Einzelabwehr, Unterbrechung, Reinigung, Wiederbelebung, Provokation, Schutz gegen Rückstoß –, die
+  Folgeaktion des Kanals und was der Spieler drückt. Sicherheit vor dem Kanal: Ein Treffer wiegt mehr als die restlichen
+  Ticks oder Sekunden Minderung.
+- *Im Kampf:* Drückt der Blaumagier Apokalypsis, trifft der Strahl die vollen 10 s, statt mit RSRs nächster Aktion nach
+  höchstens einem GCD zu enden. Drückt er Chelonian Gate, bleibt die Minderung 10 s und kann zu Auspicious Trance
+  werden. Ohne die Regel beendete RSRs nächste Aktion beide.
+- *Nicht hier:* Kanäle mit eigener Regel. Passage of Arms und Collective Unconscious hält RSR bis zum angekündigten
+  Treffer (`PldlockCasting`, `AstlockCasting`; Konzept 01, PLD und AST), Phantom Flurry mit „Don't break Phantom Flurry"
+  (`BlulockCasting`, ab Werk an) – wer sie ausschaltet, will, dass RSR weiter handelt. Improvisation schließt
+  `DNC_Reborn` sofort ab, und Meditate wirkt RSR nur in der Pause, wo die nächste Aktion ihn absichtlich beendet
+  (Konzept 01, DNC und SAM).
+- *Gegenthese 1 – Er wollte den Kanal abbrechen:* Er bricht ihn mit einer Bewegung oder einer eigenen Aktion ab; was er
+  drückt, geht durch.
+- *Gegenthese 2 – RSR steht 10 s still:* Für Chelonian Gate ohne Gegner im Strahl hält RSR nichts zurück, was die Gruppe
+  schützt; liegen bleiben nur Schaden und Unterstützung ohne Sicherheitsweg. Das wählte er mit dem Druck.
+- *Gegenthese 3 (ausgeliefert, und nichts ändert sich):* RSR wirkt beide nicht selbst; wer sie nie drückt, merkt nichts.
+- *Messung:* `DefenseTrace.log` schreibt bei jedem Ende eines solchen Kanals, wie lange er lief, die letzte Aktion und
+  ob der Spieler sich bewegte.
 
-**K1, erster Schritt – Grundlagen** (in Arbeit, A901):
-- *Der Burst-Schalter ist kein Hebel.* `IsBurst` (`AutoStatus.Burst`, in `StateUpdater` gesetzt, solange „Auto Burst"
-  an ist) steht in 17 Rotationen an 54 Stellen, aber in zwei Bedeutungen: als Freigabe des Burstbeginns (Technical Step,
-  Devilment, Embolden, Divination, Brotherhood, Starry Muse, Arcane Circle, Serpent's Ire) und als „im Fenster
-  verbrauchen" (`usedUp: IsBurst` beim Maschinisten für Checkmate und Double Check, beim Astrologen für Astral Draw).
-  Ihn vor einer Pause zu senken, hielte also auch Ladungen zurück, die laufen sollen. *Nebenbefund für K6:* Weil der
-  Schalter ab Werk immer an ist, verbraucht der Maschinist seine Ladungen immer ganz; ein Halten für das eigene Fenster
-  findet nie statt (zu prüfen gegen Konzept 17).
-- *Der allgemeine Ort:* Jede Aktion nennt die Status, die sie gibt (`ActionSetting.StatusProvide`, 831 Stellen), und
+Bewegt sich der Spieler, endet der Kanal ohnehin; RSR sperrt seine Bewegung nur mit „Lock movement while casting" (ab
+Werk aus) und dem Haken beim jeweiligen Kanal (ab Werk an; wann sie nachgibt:
+„Bewegungssperre beim Wirken und die KI von BossMod").
+
+### Die Statusbedingung: Der Status muss bis zum Losgehen liegen
+
+**Stufe „alle":** Eine Aktion mit Statusbedingung (`StatusNeed`, auf der Zielseite `TargetStatusNeed`) ist nutzbar,
+solange der benötigte Status liegt, bis die Aktion losgeht und ihr Wirken endet (`ActionBasicInfo.NeededStatusMargin`:
+Wirkzeit, bei einem GCD dazu die Restzeit des laufenden GCD). Ein GCD wird vor dem Ablauf des GCD gewählt
+(`CalculatedActionAhead`) und geht los, wenn er abläuft; deshalb zählt die Restzeit mit. Die Wirkzeit ist die angepasste
+des Spiels — unter Swiftcast oder Dualcast null (belegt an WrathCombo, das „Wiederbelebung nur mit Swiftcast" über
+`GetAdjustedCastTime == 0` prüft). Auf der Zielseite gilt die Bedingung, solange `ActionConfig.ShouldCheckTargetStatus`
+an ist: ab Werk an und ohne Schalter in der Oberfläche, eine abgeleitete Rotation kann sie je Aktion abschalten. Der
+Schalter gehört zur öffentlichen Schnittstelle des Pakets und steht wie bei Upstream (A434).
+
+**Warum so:** Eine solche Aktion ist nicht gesperrt, sobald ihr Status in `StatusRefreshGcdCount` GCDs (ab Werk 2, rund
+5 s) endet (A166). Die Einstellung heißt in der Oberfläche „Number of GCDs before the DOT/Status effect is reapplied"
+und erscheint nur bei Aktionen, die einen Status vergeben; ihr Text bindet, und er spricht vom Erneuern, nicht vom
+Verbrauchen. Eingeführt hatte die Verwendung auf der Bedarfsseite Upstream-Commit `dc067e0d3` (April 2025,
+„for better status determination"); vorher lag die Grenze bei 0. Im Kampf war damit jeder Proc-Verbraucher aller Jobs in
+den letzten ~5 s seines Fensters gesperrt, und jede Regel „vor Ablauf nutzen" mit kleinerem Horizont war wirkungslos
+(Rotmagier Prefulgence, Weißmagier Divine Caress, Gelehrter Baneful Impaction, Ninja Meisui, Pictomancer Tempera
+Grassa).
+
+**Wo eine Grenze bleibt:** Einige Statusbedingungen sind keine Proc-Verbraucher, sondern „nur unter dem Buff". Retrace
+(Schwarzmagier) versetzt Ley Lines und lohnt nur, wenn der Kreis den nächsten GCD überdauert; diese Grenze steht in
+seinem `ActionCheck`. Upheaval (Krieger; die Basisrotation verlangt Surging Tempest, der Wirktext nicht) geht sofort los
+und trifft unter dem Buff, solange er liegt; keine Grenze nötig.
+
+**Betroffen:** alle Jobs (Endnutzer), jede abgeleitete Rotation mit `StatusNeed` (Paketnutzer), Upstream-Pflege.
+
+### Rückfälle vor Ablauf
+
+Wartet ein Verbraucher auf eine Ausrichtung (Burst, Debuff), verfällt sein Fenster, wenn die Ausrichtung nicht kommt.
+Ein Rückfall wirkt ihn in der letzten Gelegenheit; vorher bleibt jede Ausrichtung unberührt.
+- **Stufe „alle":** `CustomRotation.IsLastChanceBeforeStatusEnds(action, status)` — wahr, wenn die nächste Gelegenheit
+  einen GCD nach dieser käme und das Fenster dann vor Losgehen und Wirken der Aktion endete (GCD-Restzeit + GCD-Länge +
+  Wirkzeit, alle aus dem Spiel). Worauf ein Verbraucher wartet, bleibt die Regel des Jobs. Leser, je bei seinem Job in
+  Konzept 01: Maschinist (Hypercharged), Samurai (Ogi Namikiri), Revolverklinge (Sonic Break, Reign of Beasts), Ninja
+  (Phantom Kamaitachi), Gelehrter (Recitation) und Beschwörer („Searing Flash vor dem Ende von Ruby's Glimmer“).
+- **Rückfälle mit eigenem Horizont** (Paladin Atonement-Kette, Rotmagier Prefulgence, Weißmagier Divine Caress,
+  Gelehrter Baneful Impaction, Ninja Meisui, Pictomancer Tempera Grassa, Monk Fire's/Wind's Reply): Fähigkeiten ohne
+  Wirkzeit oder mit großzügigem Horizont; sie greifen, weil die Statusbedingung das Ende des Fensters nicht sperrt
+  („Die Statusbedingung: Der Status muss bis zum Losgehen liegen"). Nicht auf den gemeinsamen Baustein umgestellt, weil
+  es sie nicht ändert.
+
+### Der letzte Schlag auf ein Ziel
+
+**Die letzte Waffenfertigkeit auf einem Ziel** (`CustomRotation.LastWeaponskillOnTarget`, A413) steht für alle Jobs
+bereit. Die gewählte Waffenfertigkeit ist die letzte, die trifft, wenn die nächste danach erst beginnen könnte, nachdem
+das Ziel tot ist – der Gegner, den RSR angreift (`HostileTarget`), nach seiner korrigierten Zeit bis zum Tod
+(`GetCorrectedTTK`) und nur, solange er der letzte in Reichweite ist, weil sonst ein anderer den nächsten Schlag nimmt – oder nachdem die Pause begonnen hat, die die
+Zeitleiste von BossModReborn vorhersagt. Ohne Zeitleiste ist eine Pause erst bekannt, wenn sie begonnen hat; den Rückzug
+aus einer großen Fläche sagt nichts voraus. Leser: der Monk (Konzept 01, MNK,
+„Six-sided Star als letzte Waffenfertigkeit“).
+
+### Das Ende der Gruppe
+
+**Die Restzeit der Gruppe** (A591). Was eine Aktion über ihre Laufzeit einbringt – eine Beschwörung, ein Buff, eine
+Unverwundbarkeit, ein Kanal –, lohnt nur, solange es etwas zu treffen gibt.
+- **Stufe „alle":** die *Restzeit der Gruppe* (`DataCenter.PackTimeToKill`): die LP aller Gegner in der Gegnerliste (im
+  Kampf, in Reichweite und Sicht wie für die Zielwahl) geteilt durch ihren gemeinsamen LP-Verlust je Sekunde (Anteil je
+  Sekunde mal maximale LP aus der LP-Historie, `TimeToKillTracker`). Das ist die Zeit, bis der letzte fällt, wenn der
+  eigene Schaden und der der Gruppe nach jedem Fall auf die übrigen geht. Unbekannt, solange kein Gegner einen
+  gemessenen Verlust hat; dann lässt jeder Leser die Aktion ohne diese Prüfung durch.
+- **Leser:** die Restzeit-Sperre jeder Aktion („Time to kill needed to use this action", `BaseAction`), `IsLongerThan`
+  (Ninja, die Heilsperre am Kampfende), Doton, Flamethrower, die Bereitschaft der Unverwundbarkeit; beim Maschinisten
+  die Königin und Queen Overdrive (Konzept 01, MCH, „Die Königin auf einer fallenden Gruppe“ und
+  „Queen Overdrive vor einer Pause und vor dem Fall der Gruppe“). Sie lesen nicht den Mittelwert der Restzeiten aller
+  Gegner (`AverageTTK`, Upstream; A591). Der Mittelwert beantwortet „wann fällt der durchschnittliche Gegner", nicht
+  „wann fällt der letzte":
+  - Ein Gegner ohne gemessenen Verlust fehlt im Mittel. Schlägt der Maschinist einen Gegner aus einer Gruppe an, gilt
+    dessen Restzeit als die des Kampfes: Fällt er in 3 s, sperrt die Sperre (16 s) die Königin, obwohl drei weitere
+    stehen.
+  - Boss und Adds mitteln sich: 300 s Boss und vier Adds zu je 5 s ergeben 64 s. `AverageTTK` bleibt als öffentliche
+    Größe für abgeleitete Rotationen bestehen.
+- *Gegenthese 1:* Die Restzeit der Gruppe zählt Gegner, die noch niemand schlägt, und überschätzt so die Restzeit eines
+  Bosses, der allein fällt, während Adds stehen bleiben. Hingenommen: Solange Adds stehen, gibt es etwas zu treffen –
+  die Frage der Sperre. *Gegenthese 2:* Gegner im Kampf außer Reichweite zählen mit. Gezählt wird nur, wer in der
+  Gegnerliste steht (Reichweite und Sicht wie für die Zielwahl). *Gegenthese 3 (ausgeliefert, und nichts ändert sich):*
+  Ohne gemessenen Verlust wirkt jede Aktion wie ohne die Regel; bei einer Gruppe aus gleichen Gegnern unter einer Fläche
+  liegen Mittel und Restzeit der Gruppe beieinander.
+- *Verworfen* (A591): eine LP-Schwelle des stärksten Gegners (Daedalus), ein fester Wert; den Mittelwert behalten und
+  nur die Königin umstellen – sein Fehler träfe weiter jeden anderen Leser.
+
+### Eine Abklingzeit wartet auf einen Buff nur, wo das keinen Einsatz kostet
+
+`CustomRotation.HoldCostsUse` (A464). The Balance stellt die Frage beim Rotmagier
+(„Align with Embolden only if you're sure you won't lose a use") und beim Beschwörer
+(„Will I lose a use of a demi-primal by delaying?"). Die Prüfung gilt für jeden Job: Passen nach dem Warten weniger
+Einsätze der Abklingzeit in die Zeit bis zum Tod des Ziels als ohne, kostet das Warten einen. Gelesen wird die
+korrigierte Zeit bis zum Tod (Konzept 08, „Der Grenzwert gilt für den gesamten Schadenseingang“) des Gegners, den RSR
+angreift (`HostileTarget`), nicht des Ziels im Spiel: Beim Heiler steht dort oft das Gruppenmitglied, das er zuletzt
+geheilt hat, und ohne Gegner gälte jedes Warten als kostenlos. Gezählt wird nur, solange dieser Gegner der letzte in
+Reichweite ist – sonst geht der Kampf nach ihm weiter. Ohne Messung – ein Boss vor dem ersten Schaden, eine Phase, in
+der er nicht fällt – wartet die Abklingzeit auf den Buff. Leser: Manafication beim Rotmagier, die Abklingzeiten vor der
+Mondflöte beim Blaumagier, die eigenen Verstärker vor einer Pause (K1) und Phantom Aim („Ein Verstärker, der ihm folgt:
+Phantom Aim“).
+- *Wo gehalten wird* (Reborn-Rotationen, erhoben am 30.10.2026): Fast alle Halteregeln warten nur, solange der Buff
+  bereit, aber noch nicht gedrückt ist (Empyreal Arrow vor Raging Strikes, Flourish vor Technical Step), oder ihre
+  Abklingzeit teilt die des Buffs (Lance Charge 60 s zu Battle Litany 120 s, Gnashing Fang 30 s zu No Mercy 60 s); dann
+  verschiebt das Warten nichts auf Dauer. Andere halten eine Ressource statt einer Abklingzeit (Ninki, Heat, Soul,
+  Shroud, Karten); für sie zählt das Überlaufen, nicht der Einsatz. Eine Abklingzeit, die bei jedem Warten weiter
+  wandert, hat nur der Rotmagier: Manafication mit 110 s auf Embolden mit 120 s.
+- *Ladungen, die voll stehen* (`CustomRotation.HoldCapsCharges`, A604): Wartet eine Aktion mit mehreren Ladungen, lädt
+  sie nicht weiter, sobald alle voll sind; jede Sekunde dort ist verlorene Abklingzeit und schiebt jeden späteren
+  Einsatz nach hinten. Sie wartet deshalb nur, solange ihre Ladungen bis zum Ende des Wartens nicht voll stünden; sonst
+  geht eine jetzt, und die nächste ist zum Buff wieder da. Lange hält so nur der Pictomancer: Striking Muse (zwei
+  Ladungen zu 60 s, Merkmal 540, Spielblätter über xivapi, 06.11.2026) bis zu 60 s auf Starry Muse (Scenic Muse 120 s).
+  In langen Kämpfen steht die zweite Ladung genau zu Starry Muse voll; kommt Starry Muse später – eine Phase ohne Ziel,
+  der Burst aus –, verlor sie bis dahin Abklingzeit. Mit dem Burst aus wirkt RSR Starry Muse nie; Scenic Muse steht dann
+  bereit, und das Warten auf sie gilt als endlos: Striking Muse geht, sobald die Ladungen voll stünden, statt unbegrenzt
+  zu warten. Der Preis der Regel: Ein Hammer-Kombo fällt dann außerhalb von Starry Muse (+5 % der Gruppe); eine Sekunde
+  mit voller Ladung kostet 1/60 eines Kombos, die Ausrichtung bringt 5 % davon – ab drei Sekunden überwiegt der Verlust
+  (Rechnung aus diesen Werten). Die übrigen Halteregeln mit Frist betreffen Aktionen mit einer Ladung (Lance Charge,
+  Swiftcast) oder eine Ressource (Bhavacakra, Lord of Crowns), erhoben am 06.11.2026. Nicht darin: Meikyo Shisui
+  (Samurai, zwei Ladungen zu 55 s), der seit A962 auf Higanbana auf dem Ziel wartet; seine Lage ohne Higanbana steht in
+  Konzept 01, SAM, „Meikyo Shisui und Higanbana“, offen.
+- *Optionen zu den vollen Ladungen* (A604): die Nullvariante – warten, bis der Buff kommt; mit dem Burst aus fiel
+  Striking Muse so nie; Striking Muse auf Abklingzeit (Daedalus, ohne Gruppen-Burst) – verliert die +5 % auf jedes Kombo
+  auch dort, wo das Warten nichts kostet; halten, solange die Ladungen bis zum Ende des Wartens nicht voll stünden,
+  gewählt. *Gegenthesen:* *Kein Defekt* – mit dem Burst aus fiel Striking Muse nie; mit dem Burst an verliert der
+  Gleichtakt nichts, der Defekt liegt außerhalb. *Option falsch* – ohne die Ausrichtung auf Starry Muse verliert ein
+  Kombo 5 %; das trifft nur das eine, das sonst Abklingzeit verlöre. *Ausgeliefert, und nichts ändert sich* – im
+  Gleichtakt langer Kämpfe; gewollt.
+- *Leser beim Rotmagier:* Konzept 01, RDM, „Manafication wartet auf Embolden nur, wo das keinen Einsatz kostet“.
+
+### K1, erster Schritt – Grundlagen
+
+*Stand:* gebaut (A914); verworfen: Halten nach der Uhr der Gruppe (K3, „Gemessen: Warten auf die Uhr verworfen“).
+
+- *Der Burst-Schalter ist kein Hebel.* `IsBurst` (`AutoStatus.Burst`, in `StateUpdater` gesetzt, solange
+  „Burst automatically" an ist) gibt in vielen Rotationen den Burstbeginn frei (Technical Step, Devilment, Embolden,
+  Divination, Brotherhood, Starry Muse, Arcane Circle, Serpent's Ire). Er sperrt alle Burst-Aktionen zugleich und kennt
+  keine Dauer; vor einer Pause soll nur warten, wessen Fenster in sie hineinreicht (t < d je Aktion). Als
+  „im Fenster verbrauchen" liest ihn nur der Astrologe bei Astral Draw (`usedUp: IsBurst`), ohne Wirkung, weil Astral
+  Draw keine Ladungen hat; der Maschinist liest dafür `DamageWindowOpen` (Konzept 01, „MCH“,
+  „Ladungen für das Fenster der Gruppe und den Trank“).
+- *Der allgemeine Ort:* Jede Aktion nennt die Status, die sie gibt (`ActionSetting.StatusProvide`), und
   `BasicCheck` prüft jede Aktion. Ein Verstärker ist erkennbar am englischen Wirktext seines Status („damage dealt is
-  increased", kritische Treffer, Direkttreffer; wie der DoT an „Sustaining damage over time", D), seine Dauer am Wirktext
+  increased", kritische Treffer, Direkttreffer; wie der DoT an „Sustaining damage over time", „Wahl des DoT-Ziels“), seine Dauer am Wirktext
   der Aktion („Duration: 20s"), sein Takt an der Abklingzeit. Eine Prüfung dort deckt alle Jobs ohne eine Zeile in den
   Rotationen.
-- *Die Rechnung (Modell, zu prüfen):* Fängt die Pause t s nach jetzt an und wirkt der Verstärker d s, trifft er jetzt
+- *Die Rechnung (Modell):* Fängt die Pause t s nach jetzt an und wirkt der Verstärker d s, trifft er jetzt
   nur den Anteil f = t/d seines Fensters. Liegen gerade Raidbuffs der anderen auf dir (Summe P ihrer Schadensanteile,
   am Status gelesen), wiegt das jetzige Fenster f · (1 + P), ein volles nach der Pause 1 – solange dort keine liegen.
   Halten lohnt, wenn f · (1 + P) < 1 und das Warten bis zum Ende der Pause keinen Einsatz bis zum Kampfende kostet
   (`HoldCostsUse`).
-- *Gegenthese 4 – Halten verschiebt jedes spätere Fenster gegen die Gruppe: trägt* (Modell `burst_downtime_model.py`,
+- *Gegenthese 1 – Halten verschiebt jedes spätere Fenster gegen die Gruppe: trägt* (Modell `burst_downtime_model.py`,
   Kampf 600 s, Verstärker 20 s je 120 s, Pause 30 s, Raidbuffs der Gruppe P = 0,25 *[Annahme]*). Beginnt die Pause s
   Sekunden nach dem Fenster:
   - *allein:* Halten gewinnt bei jedem s unter 20 – es kostet keinen Einsatz und trifft das ganze Fenster;
   - *Gruppe drückt bei Abklingzeit:* Halten gewinnt nur bei s ≤ 2. Schon ab s = 4 gleicht der verlorene Teil des
-    jetzigen Fensters nicht auf, dass jedes spätere Fenster neben dem der Gruppe liegt. Die örtliche Rechnung oben
-    (f · (1 + P) < 1) hielte bis s = 14 und läge dazwischen falsch;
+    jetzigen Fensters nicht auf, dass jedes spätere Fenster neben dem der Gruppe liegt. Die örtliche Rechnung („Die
+    Rechnung“, f · (1 + P) < 1) hielte bis s = 14 und läge dazwischen falsch;
   - *Gruppe hält ebenso:* Halten gewinnt bei jedem s unter 20.
-- *Folge:* Die Entscheidung braucht den Rest des Kampfes und das Verhalten der Gruppe, nicht nur das eine Fenster. Darum
-  rechnet K1 zur Zeit der Entscheidung den Rest des Kampfes durch (Kampfende aus `GetCorrectedTTK`, Pause aus BossMod,
-  Fenster der Gruppe aus K3) und kommt nach K3: Erst wenn RSR misst, wann die Raidbuffs der anderen tatsächlich auf dir
-  liegen, weiß es, ob die Gruppe drückt oder hält. Bis dahin gilt die sichere Annahme „die Gruppe drückt“, und gehalten
-  wird nur, wo die Pause gleich nach dem Beginn des Fensters kommt.
-- *Allein* (Solo, Trust, Duty Support ohne Raidbuffs) entfällt Gegenthese 4: Halten, wann immer die Pause ins Fenster
-  fällt und das Warten keinen Einsatz kostet.
+- *Die Schwelle hängt an P und am Rest des Kampfes* (Rechnung aus denselben Annahmen, 17.12.2026): Drückt die Gruppe bei
+  Abklingzeit, bringt Drücken jetzt f · (1 + P) + N · (1 + P), Halten 1 + N, mit N der Zahl der eigenen Fenster, die
+  nach diesem bis zum Fall des Ziels noch kommen. Halten gewinnt also, wenn f < (1 − N · P)/(1 + P). Für d = 20 s und
+  P = 0,25: N = 3 → s < 4 (das Ergebnis des Modells), N = 2 → s < 8, N = 1 → s < 12, N = 0 → s < 16, ab N = 4 nie. Für
+  P = 0,05 (ein einzelner Raidbuff von 5 %) und N = 3: s < 16; ohne Raidbuffs anderer (P = 0) gilt die Rechnung
+  „allein“. Die Grenze „ein GCD“ ist der Sonderfall P = 0,25, N = 3.
+- *Folge:* Die Entscheidung braucht den Rest des Kampfes und die Raidbuffs der Gruppe, nicht nur das eine Fenster. Die
+  Messung in K3 sagt nicht verlässlich voraus, wann die Raidbuffs der anderen auf dir liegen (A977); es gilt deshalb die
+  sichere Annahme „die Gruppe drückt“. Gebaut ist davon die feste Grenze „ein GCD“ in der Gruppe, nicht die Rechnung
+  über P und N. *Offen, mit Preis* (TODO, „Pausen: Abgrenzung allein, Schwelle nach Raidbuffs und Restkampf, Echtzeit, Burst-Aktionen mit dem Verstärker“): Konstruktion – in der Gruppe wartet ein Verstärker, wenn
+  f < (1 − N · P)/(1 + P); P ist die Summe der Raidbuffs, die andere Mitglieder in diesem Kampf gesetzt haben
+  (`GroupBurstWatch`, Prozentwert aus dem Wirktext, unbeobachtet 0), N die Zahl der eigenen Fenster bis zum Fall des
+  Ziels. Preis bis dahin: In Gruppen mit wenigen Raidbuffs und gegen Ende eines Kampfes fällt der Verstärker bis zu 15 s
+  vor einer Pause in sie, obwohl Halten gewinnt.
+- *Allein* entfällt Gegenthese 1 gegen die Gruppe: Halten, wann immer die Pause ins Fenster fällt und das Warten keinen
+  Einsatz kostet. Gebaut zählt als allein nur, wer keine weiteren Gruppenmitglieder hat; Trust und Duty Support zählen
+  als Gruppe (*Er wartet* unter *Gebaut, erster Schritt*). Nach dem Grund der Regel – Gegenthese 1 beschreibt nur den
+  Verlust der Überlagerung mit fremden Raidbuffs – zählt aber, ob ein anderes Mitglied in diesem Kampf einen Raidbuff
+  setzt; ob Begleiter (Trust, Duty Support) Raidbuffs setzen, ist unbelegt. *Offen, mit Preis* (TODO,
+  „Pausen: Abgrenzung allein, Schwelle nach Raidbuffs und Restkampf, Echtzeit, Burst-Aktionen mit dem Verstärker“):
+  Konstruktion – „allein“ heißt: Kein anderes Mitglied hat in diesem Kampf einen Raidbuff gesetzt (`GroupBurstWatch`),
+  wie beim Beschwörer (Konzept 12, „Ein Beschwörer: Zündung vor der Burst-Beschwörung“) und im Raster („Grundlage jedes Burstfensters: das Raster der Gruppe“); in der
+  Rechnung ist das P = 0. Preis bis dahin: Im Duty Support fällt ein Verstärker mehr als einen GCD vor einer Pause in
+  sie und trifft nur t/d seines Fensters.
 - *Gebaut, erster Schritt (A914): was ohne die Messung der Gruppe schon trägt.* Zentral in `BasicCheck`
   (`HeldForDowntime`, „BasicCheck:HeldForDowntime"), für jeden Job, ohne eine Zeile in den Rotationen:
   - *Ein eigener Verstärker* ist eine Aktion, die einen Status gibt (`StatusProvide`), dessen englischer Text den Schaden,
@@ -3776,38 +6329,132 @@ den jobweisen Abläufen.
   - *Er wartet,* wenn BossMods Zeitleiste eine Pause in t < d Sekunden vorhersagt und ihr Ende kennt, das Warten bis zu
     ihrem Ende keinen Einsatz bis zum Tod des Ziels kostet (`HoldCostsUse`), und: *allein* (keine weiteren
     Gruppenmitglieder) bei jedem solchen t, weil das ganze Fenster nach der Pause mehr trifft als ein Teil davor
-    (Gegenthese 4, allein); *in der Gruppe* (auch Trust und Duty Support) nur, wenn t kürzer als ein GCD ist – die sichere
-    Annahme „die Gruppe drückt“: Im Modell gewinnt Halten dann nur, wenn die Pause in den ersten 2 s des Fensters beginnt,
-    also bevor ein zweiter GCD darin landet.
-  - *Spur:* je Aktion und Pause eine Zeile „downtime hold: AKTION waits - pause in t s for p s, its window is d s, alone
-    or in a group“.
-  - *Nicht davon berührt:* Ohne BossMod-Modul (keine Pause vorhergesagt) oder ohne bekanntes Ende gilt das bisherige
-    Verhalten. Gehalten wird nur ein Verstärker; Schaden, DoTs und Ladungen bleiben K2 und K5.
+    (Gegenthese 1, allein); *in der Gruppe* (auch Trust und Duty Support) nur, wenn t kürzer als ein GCD ist – die
+    sichere Annahme „die Gruppe drückt“: Im Modell gewinnt Halten dann nur, wenn die Pause in den ersten 2 s des
+    Fensters beginnt, also bevor ein zweiter GCD darin landet.
+  - *Spur:* je Aktion und Pause eine Zeile der Form „downtime hold: Name waits - pause in X s for Y s, its window is
+    N s, …“ und am Ende „alone“ oder „in a group“; X ist die Zeit bis zur Pause, Y ihre Länge, N das Fenster des
+    Verstärkers.
+  - *Nicht davon berührt:* Ohne BossMod-Modul (keine Pause vorhergesagt) oder ohne bekanntes Ende wartet nichts.
+    Gehalten wird nur ein Verstärker; Schaden, DoTs und Ladungen bleiben K2 und K5. Allein trägt das die Rechnung „das
+    ganze Fenster nach der Pause“ nur zum Teil: Die Burst-Aktionen, die die Rotation an den Verstärker bindet, warten
+    nicht mit und fallen in den t Sekunden vor der Pause unverstärkt; und ging im selben Burst ein zweiter eigener
+    Verstärker schon, bleiben beide für den Rest des Kampfes getrennt (Dragoon: Lance Charge, 20 s je 60 s, bei
+    t = 21 s gedrückt; Battle Litany, 20 s je 120 s, einen GCD später bei t = 18,5 s gehalten; xivapi, 17.12.2026).
+    *Tragende Annahme:* Allein gewinnt Halten bei jedem t < d. *Lauf:* ein Modell mit zwei eigenen Verstärkern und den
+    gebundenen Burst-Aktionen; *Vorhersage:* sein Saldo bleibt für jedes t < d positiv. Konstruktion, falls nicht (TODO,
+    „Pausen: Abgrenzung allein, Schwelle nach Raidbuffs und Restkampf, Echtzeit, Burst-Aktionen mit dem Verstärker“): Hält ein Verstärker, halten die an ihn gebundenen Burst-Aktionen mit; ging im selben Burst ein anderer
+    eigener Verstärker, wartet keiner mehr.
   - *Falsifikation:* (1) *Kein Defekt:* Ein Verstärker in eine Pause trifft kaum etwas. Allein trifft er nur t/d seines
     Fensters, gehalten das ganze; in der Gruppe innerhalb eines GCD höchstens einen GCD. (2) *Option falsch:* In der Gruppe
     trennt Halten den Burst von den Raidbuffs der anderen. Darum hält sie dort nur im ersten GCD, wo das Modell den
-    Gewinn zeigt. *Preis:* Wo die Gruppe ebenso hält, wäre längeres Halten besser; das misst erst K3. (3) *Ausgeliefert,
+    Gewinn zeigt. *Preis:* Wo die Gruppe ebenso hält, wäre längeres Halten besser; die Messung in K3 trägt das nicht (A977). (3) *Ausgeliefert,
     und nichts ändert sich:* Erkennt RSR den Verstärker nicht (kein Status in `StatusProvide`, Text ohne die Wendung), oder
     sagt BossMod keine Pause voraus, wartet nichts. Messweg: die Spurzeile, Vorhersage `downtime-hold-line-form`.
+- *Gegenthese 2 – Die Gruppe drückt ohnehin:* Halten trennt den eigenen Burst von den Raidbuffs der anderen. Liegt nur
+  ein Teil des Fensters in der Pause, bringt das gemeinsame Fenster mehr als ein eigenes volles danach. Deshalb hält die
+  Regel in der Gruppe nur im ersten GCD des Fensters; allein zählt nur das eigene Fenster (wer allein ist:
+  „K1, erster Schritt – Grundlagen“, *Allein*).
+- *Gegenthese 3 – Die Zeitleiste stimmt nicht:* Ohne Modul liefert BossMod nichts (`float.MaxValue`), dann wartet
+  nichts. Mit Modul ist die Pause je Kampf aus BossMods Zeitleiste; eine falsche Vorhersage kostet ein verschobenes
+  Fenster, nie Sicherheit.
+- *Gegenthese 4 – Halten kostet einen Einsatz:* Wie bei Phantom Aim zählt `HoldCostsUse` die Einsätze bis zum Kampfende;
+  kostet das Warten einen, wird nicht gehalten. Über eine Pause muss die Zählung in Echtzeit laufen: Während der Pause
+  verliert das Ziel keine LP, die Abklingzeit läuft weiter. Rechnet die Zeit bis zum Tod R ohne die Pause p, fällt das
+  Ziel bei R + p; Drücken jetzt bringt ⌊(R + p − d)/r⌋ + 1 Einsätze, Halten ⌊(R − t − d)/r⌋ + 1, mit r der Abklingzeit
+  und einem Einsatz nur, wenn seine Wirkdauer vor dem Fall liegt. Beispiel r = 120 s, d = 20 s, t = 10 s, p = 30 s, R =
+  230 s: Drücken bei 0, 120 und 240 s (Fall bei 260 s) sind drei Einsätze, Halten bei 40 und 160 s zwei; die Zählung wie
+  bei Phantom Aim (⌊R/r⌋ gegen ⌊(R − w)/r⌋ mit w = t + p, beide 1) sähe keinen Verlust und hielte. Ob `GetCorrectedTTK`
+  die Pause enthält und ob `HoldCostsUse` die Wirkdauer zählt, legt das Konzept nicht fest (offen,
+  „Pausen: Abgrenzung allein, Schwelle nach Raidbuffs und Restkampf, Echtzeit, Burst-Aktionen mit dem Verstärker“).
 
-**K3 – Fenster der Gruppe am Spiel messen** (in Arbeit, A901):
-- *Erkennbar für alle Jobs* (Status-Wirktexte, xivapi v2, 19.11.2026): Die Raidbuffs tragen allgemeine Texte – „Damage
-  dealt is increased." (Divination 1878, Brotherhood 1185, Embolden 1297, Technical Finish 1822, Searing Light 2703, Arcane
-  Circle 2599, Radiant Finale 2964, Starry Muse 3685), „Critical hit rate is increased." (Battle Litany 786), „Direct hit
-  rate is increased." (Battle Voice 141), beides (Devilment 1825); auf dem Gegner „Damage taken is increased." (Dokumori
-  3849) und „Rate at which critical hits are taken is increased." (Chain Stratagem 1221). Derselbe Text steht auch an
-  eigenen Verstärkern; ein Raidbuff ist er, wenn ein *anderes* Gruppenmitglied ihn auf dich legt (oder auf dein Ziel).
-  Eine Liste der Ids braucht das nicht; der Schnitter führt heute eine eigene (`burstStatusIds`). Wie leicht eine
-  Liste veraltet, zeigt Upstreams Merge d1e376bdd (19.11.2026): Er strich Radiant Finale (2722, der Status des Barden
-  selbst) ohne Ersatz, und der Schnitter sah den Burst des Barden nicht mehr; der Fork führt dort den Status der Gruppe
-  (2964, A907), bis K3 die Liste ersetzt.
+### K2 – Kampfende: Grundlagen
+
+*Stand:* gebaut (A916).
+
+- *Gemessen (gezählt am 19.12.2026 in den Reborn- und Basisrotationen, Bezeichner im Code):* Das nahe Kampfende
+  (`IsDying`, Zeit bis zum Tod eines Gegners oder des Rudels, `HoldCostsUse`, `BuffReturnsAfterDeath`) lesen SMN, BST,
+  BLU, MCH, RPR, SCH, GNB, RDM, SAM und VPR, dazu Phantom Aim; die übrigen nicht. Unter den fremden Rotationen lesen es
+  BeirutaSCH, BeirutaWHM, BeirutaPCT, RabbsBLM, ChurinMNK und ChurinBRD.
+- *Der zentrale Hebel ist da:* Jede Fähigkeit mit Ladungen behält eine zurück, solange `usedUp` falsch ist
+  (`ActionCooldownInfo.CooldownCheck`, „Cooldown:ChargesKept"); die Reborn-Rotationen setzen es selbst. RSR gibt zentral
+  alle Ladungen frei, wenn er Heilung befiehlt (`IBaseAction.AllEmpty`). Für das Kampfende fragt dieselbe Prüfung je
+  Aktion, ob eine zurückgehaltene Ladung vor dem Tod des Ziels überhaupt noch in ein eigenes Fenster käme. Wenn nicht,
+  ist sie frei („Gebaut (A916)“). Kein Eingriff in die Rotationen.
+- *Wofür eine Ladung zurückgehalten wird:* für den eigenen Burst (Burst-Uhr). Frei ist sie, wenn der Boss stirbt, bevor
+  der nächste eigene Burst kommt (die Uhr des eigenen Bursts, wie *Gebaut* sie nennt; `GetCorrectedTTK`). Das ist eine
+  Annahme: Die Rotationen binden `usedUp` an ihren eigenen Verstärker oder an `DamageWindowOpen`
+  („K3 – Fenster der Gruppe am Spiel messen“, *`DamageWindowOpen` – Raidbuff liegt an*), nicht an die Burst-Uhr. Kommt
+  der eigene Verstärker vor dem Tod, die Uhr aber danach, gibt K2 eine Ladung frei, die im Verstärker gefallen wäre;
+  Preis: höchstens der Aufschlag des Verstärkers auf einen Einsatz, in einem schmalen Band vor dem Tod. *Offen, mit
+  Preis* (TODO, „Kampfende: Rücklage an das Fenster ihrer Rotation, Ladungen zwischen zwei Rudeln“): Konstruktion – eine
+  Ladung wartet auf das Fenster, an das ihre Rotation sie bindet, und ist frei, wenn dieses Fenster vor dem Tod nicht
+  mehr kommt.
+- *Gegenthese 1 – Dungeon:* Nach einem Rudel kommt das nächste, und die Ladung trägt hinüber. Darum nur am Ende eines
+  Bosses (`IsBossFromTTK`), nicht beim Rudel. Grund: Wie lang der Weg zum nächsten Rudel ist, ist unbekannt; ist er
+  kurz, fehlt die verbrauchte Ladung dort im Burst. Ist er lang, läuft eine zurückgehaltene auf dem Weg über; das ist
+  ungemessen (offen, „Kampfende: Rücklage an das Fenster ihrer Rotation, Ladungen zwischen zwei Rudeln“; Messweg: volle
+  Ladungen bei Pullbeginn im Mitschnitt).
+- *Gegenthese 2 – Die Zeit bis zum Tod schätzt zu früh:* Stirbt der Boss später, als die Schätzung sagt, fehlt die
+  verbrauchte Ladung im nächsten Burst. `GetCorrectedTTK` steuert ihren Fehler nach; was bleibt, ist eine Ladung, die
+  eine Abklingzeit früher wiederkommt – der Preis ist klein, weil die Ladung bis zum Burst ohnehin nachlädt, wenn der
+  Burst mehr als eine Ladezeit entfernt ist.
+- *Die Rechnung (A916):* Trifft die Schätzung, gewinnt die Freigabe einen ganzen Einsatz, der sonst mit dem Tod des
+  Bosses verfällt. Irrt sie (der Boss lebt über den nächsten Burst hinaus), verliert sie höchstens den Aufschlag des
+  Bursts auf diesen einen Einsatz – die Ladung lädt nach und geht später. Mit der Wahrscheinlichkeit q eines solchen
+  Irrtums und dem Aufschlag P lohnt sie, solange (1 − q) > q · P; bei P = 0,25 *[Annahme wie in K1]* bis q = 0,8. Die
+  Schätzung müsste also in vier von fünf Fällen um mehr als den Abstand zum Burst danebenliegen, damit sie schadet.
+- *Gebaut (A916):* In `CooldownCheck`, an der Stelle „Cooldown:ChargesKept“: Eine Fähigkeit mit Ladungen, die nur aus
+  Sparsamkeit wartet, geht, wenn der Gegner, den RSR angreift (`HostileTarget`), ein Boss (`IsBossFromTTK`) und der letzte in Reichweite ist
+  und laut `GetCorrectedTTK` stirbt, bevor ihre Ladungen voll wären und bevor der nächste eigene Burst fällig ist
+  (`TinctureClock.SecondsToNext`; unbekannt zählt nur der Überlauf; ob sie dieselbe Uhr ist wie `BurstClock`, die
+  Burst-Uhr aus „Grundlage: wie RSR entscheidet“, ist offen: TODO,
+  „Kampfende: Rücklage an das Fenster ihrer Rotation, Ladungen zwischen zwei Rudeln“). Nicht für freundliche Aktionen
+  (Heilung, Schutz – deren letzte Ladung wartet auf Gefahr, Konzept 07, „Gilt für jeden Heiler, nicht nur den Weißmagier“) und nicht für Bewegungsaktionen jeder
+  Art (`SpecialType`), auch nicht für den Sprung mit Schaden: Ihre zurückgehaltene Ladung ist der Weg zum nächsten
+  Rudel, und ein Boss in der Mitte einer Instanz ist nicht ihr Ende (CLAUDE.md, „Spielweise“, Ansturm mit Ladungen beim
+  Tank). Die übrige Art, der Fernangriff der Nahkämpfer und Tanks (`MeleeRangedAttack`), trägt keine Ladungen.
+  Spurzeile je Aktion und Kampf „fight end: … charges released“, Vorhersage `fight-end-charges-line-form`.
+  *Ausgeliefert, und nichts ändert sich:* Ohne gemessene Zeit bis zum Tod oder bei mehreren Gegnern bleibt die Ladung
+  zurückgehalten.
+- *Nur Fähigkeiten mit Ladungen (A957):* Abklinggruppen gelten über den Jobwechsel hinweg („Bereit, aber nicht genutzt“,
+  *Ursache des späten ersten Bursts an der Puppe*); im Upload vom 20.11.2026 kamen Bruderschaft, Ley-Linien und das
+  erste Wildfeuer jeweils auf die Sekunde, als Ikishoten, die Komplexe Choreographie und Sperrfeuer des Vorjobs ihre
+  Gruppe 20 nach 120 s freigaben. Eine Aktion mit einer Ladung hat keine zurückzuhalten: Die Prüfung gilt nur, wo die
+  Aktion selbst mehr als eine Ladung hat (`MaxCharges` des Spiels für Stufe und Aktion). Grund: Ohne diese Grenze las
+  die Ladungsprüfung die Gruppe samt der Gesamtdauer der Aktion, die sie zuletzt gefüllt hatte: Nach Ley-Linien (zwei
+  Ladungen, 240 s Gesamtdauer) hielt sie Gleißender Schein – eine Ladung – noch 120 s, nachdem das Spiel ihn freigab,
+  und die Sol-Bahamut-Beschwörung wartete 29 s auf ihn (die Beschwörung wartet auf einen bereiten Buff, Konzept 12, „Die Beschwörung wartet nur, wo sie den Burst nicht verschiebt“). *Im
+  Kampf:* Nach einem Jobwechsel kommt jede Abklingzeit mit einer Ladung, sobald das Spiel sie freigibt. *Gegenthese:*
+  „Eine Aktion mit einer Ladung, die frei ist, steht nie in der Prüfung.“ Ohne fremde Füllung der Gruppe trifft das zu
+  (die Restzeit ist dann 0); die Grenze ist dort ohne Wirkung und nur nach dem Wechsel wirksam.
+
+### K3 – Fenster der Gruppe am Spiel messen
+
+*Stand:* Beobachtung gebaut (A904); Warten auf die vorhergesagte Gruppe verworfen (A977); `DamageWindowOpen` gebaut
+(A1078).
+
+- *Erkennbar für alle Jobs* (Status-Wirktexte, xivapi v2, 19.11.2026): Die Raidbuffs tragen allgemeine Texte –
+  „Damage dealt is increased." (Divination 1878, Brotherhood 1185, Embolden 1297, Technical Finish 1822, Searing Light
+  2703, Arcane Circle 2599, Radiant Finale 2964, Starry Muse 3685), „Critical hit rate is increased." (Battle Litany
+  786), „Direct hit rate is increased." (Battle Voice 141), beides (Devilment 1825); auf dem Gegner
+  „Damage taken is increased." (Dokumori 3849) und „Rate at which critical hits are taken is increased." (Chain
+  Stratagem 1221). Derselbe Text steht auch an eigenen Verstärkern; ein Raidbuff ist er, wenn ein *anderes*
+  Gruppenmitglied ihn auf dich legt (oder auf dein Ziel). Eine Liste der Ids braucht das nicht; der Schnitter führt eine
+  eigene (`burstStatusIds`). Wie leicht eine Liste veraltet, zeigt Upstreams Merge d1e376bdd (19.11.2026): Er strich
+  Radiant Finale (2722, der Status des Barden selbst) ohne Ersatz, und der Schnitter sah den Burst des Barden nicht
+  mehr; der Fork führt dort den Status der Gruppe (2964, A907). Die Liste ist entbehrlich: Sie liest nur, ob jetzt ein
+  Burst-Status anliegt, und das liefert `DamageWindowOpen` aus den Wirktexten ohne Id-Liste; der Grund, sie zu behalten
+  – das Warten auf die Gruppe –, ist verworfen (A977).
+  *Offen, mit Preis* (TODO, „K3: Warten auf die Gruppe nach Überlagerung nachmessen, Liste des Schnitters“):
+  Konstruktion – der Schnitter liest das Fenster über `DamageWindowOpen`; Status der Liste, die die Erkennung
+  ausschließt (Status auf nur einem Mitglied, eigene Verstärker), bleiben eigene Bedingung. Preis bis dahin: Ändert ein
+  Patch einen Status, sieht der Schnitter den Burst der Gruppe nicht mehr, wie nach d1e376bdd.
 - *Störquellen mit demselben Text* (xivapi v2, 19.11.2026): Standard Finish (1821, „Damage dealt is increased.") liegt
   auf dem Tanzpartner fast ständig, weil der Tänzer es alle 30 s erneuert; die Karten des Astrologen The Balance (3887)
   und The Spear (3889) tragen ihn je Minute einzeln. Eine Uhr, die jeden solchen Status zählt, sähe beim Tanzpartner
-  einen einzigen Dauerburst und beim Astrologen einen Takt von 60 s. *Abgrenzung:* Ein Burst der Gruppe beginnt erst,
-  wenn mindestens zwei *verschiedene* solche Status anderer zugleich auf dir oder deinem Ziel liegen, und Standard
-  Finish zählt nicht mit, solange er seit dem letzten Burst ununterbrochen lag. In einer Gruppe mit nur einem
-  Raidbuff-Job misst die Uhr dann nichts, und nichts wartet – das heutige Verhalten.
+  einen einzigen Dauerburst und beim Astrologen einen Takt von 60 s. Deshalb zählt die Beobachtung Aktionen, nicht
+  Status („Besser als der Status: die Aktion der anderen“).
 - *Besser als der Status: die Aktion der anderen* (Vorbild BossMod, `RaidCooldowns`, awgil/ffxiv_bossmod 1758cc8e,
   17.11.2026; Werkzeugquelle, nur als Idee). BossMod merkt sich, wann ein Gruppenmitglied seinen Raidbuff *drückt*, und
   sagt daraus den nächsten voraus (`NextDamageBuffIn2`). Das kennt das Fenster der Gruppe, *bevor* es beginnt – der
@@ -3816,10 +6463,8 @@ den jobweisen Abläufen.
   kommt durch dasselbe Ereignis, das RSR für Gegner und für sich schon liest (`ActionEffect.ActionEffectEvent`,
   `Watcher`). Legt sie einen Status mit dem Text eines Raidbuffs auf dich oder dein Ziel, ist sie ein Raidbuff, und
   ihre Wiederverwendung steht im Aktionsblatt (`Recast100ms`). Standard Finish (Wiederverwendung 30 s) und die Karten
-  des Astrologen fallen damit von selbst heraus, wenn nur Aktionen ab 60 s zählen; die Abgrenzung über zwei Status
-  oben braucht es dann nicht. *Neue Bauart für K3:* die Vorhersage aus den Aktionen; der Status bestätigt nur, dass
-  das Fenster liegt (Anteil P, Ende).
-- *Gebaut, erster Schritt (A904, `GroupBurstWatch`): die Beobachtung mit Spurzeile, noch ohne Warten.*
+  des Astrologen fallen damit heraus („Gebaut (A904, `GroupBurstWatch`)“, „Was zählt“).
+- *Gebaut (A904, `GroupBurstWatch`): die Beobachtung mit Spurzeile, ohne Warten (A977).*
   - *Was zählt:* Eine Aktion eines anderen Gruppenmitglieds, die einen Status mit dem Text eines Raidbuffs auf einen
     Gegner legt (Chain Stratagem, Dokumori), oder auf mehr Gruppenmitglieder als den Wirkenden und einen weiteren. Das
     schließt ohne eigene Zahl aus, was nur Tänzer und Partner trifft (Standard Finish), und was nur einen trifft (die
@@ -3829,70 +6474,169 @@ den jobweisen Abläufen.
     Technical Step), nach dem gemessenen Abstand zwischen den letzten beiden Anwendungen desselben Status durch denselben
     Wirkenden; vorher ist sie unbekannt. Den Status benennt, was auf einem anderen als dem Wirkenden liegt (Embolden legt
     auf sich 1239, auf die Gruppe 1297).
-  - *Vorhersage:* `NextIn` – Sekunden bis zum frühesten erwarteten Raidbuff der Gruppe in diesem Kampf; unbekannt,
+  - *Vorhersage:* `NextIn` (nur für die Spurzeile) – Sekunden bis zum frühesten erwarteten Raidbuff der Gruppe in
+    diesem Kampf; unbekannt,
     solange keiner beobachtet ist. Ein Raidbuff, der mehr als einen GCD überfällig ist (Wirkender tot, gehalten), zählt
     nicht mehr (A906). Neuer Kampf, neue Liste. Ein Mitglied ohne Job (NPC) heißt in der Spur „NPC“.
   - *Spur:* je Raidbuff eine Zeile „group burst: JOB used AKTION, status #ID on N members, recast R s - next group buff
-    in X s“ (Job statt Name). Sein nächster Upload aus einer Gruppe mit Raidbuffs zeigt, ob Erkennung und Takt stimmen;
-    erst dann wartet ein eigener Verstärker darauf (Gegenthese 6).
+    in X s“ (Job statt Name).
 - *Gemessen: Warten auf die Uhr verworfen (A977, seine Spur vom 21. bis 25.11.2026, 337 Zeilen „group burst:“, 192
   Gruppenbursts).* Die Erkennung stimmt: jeder Raidbuff der Gruppe (Technical Finish, Searing Light, Arcane Circle,
   Embolden, Battle Litany, Chain Stratagem, Dokumori, Mug, Battle Voice, Radiant Finale, Divination, Brotherhood), kein
-  Fremdkörper. Die Vorhersage trägt nicht: In Kämpfen über 180 s kam der nächste Gruppenburst 36 von 90 Mal innerhalb von
-  ±5 s der Vorhersage (Median +2,4 s, zehntes Perzentil −49 s, neunzigstes +31 s); eine Uhr aus Bursts mit mindestens zwei
-  Buffs und 120 s Takt traf 23 von 44 Mal. Auch eine Uhr, die sich selbst prüft – halten nur, wenn die letzte Vorhersage
-  im selben Kampf eintraf –, lag danach 14 von 17 Mal (±2,5 s) und 16 von 24 Mal (±5 s) daneben. In seinen Inhalten
-  (Allianzraids, Prüfungen und Dungeons in Zufallsgruppen) setzen die Mitspieler ihre Buffs nicht im festen Takt.
-  *Folge:* Kein eigener Verstärker wartet auf die vorhergesagte Gruppe; ein Halten hätte öfter gegen den Burst gewartet
-  als mit ihm, und jeder Fehlgriff kostet Laufzeit des eigenen Buffs. Die Beobachtung bleibt: Sie sagt, *ob* Gruppen-Buffs
-  kommen (Konzept 12, A974: Searing Light bei Abklingzeit nur dann). *Gegenthese (feste Gruppe, Savage):* Dort hielte der
-  Takt. Nicht widerlegt, aber nicht sein Profil; die Messung oben ist das Werkzeug, mit dem ein späterer Upload aus einer
-  festen Gruppe das zeigen würde (Skript im Archiv A977). K1 „mit der Uhr der Gruppe“ entfällt damit.
-- *Die Uhr der Gruppe:* wie die eigene Burst-Uhr (D, „Der Burst des Jobs als Uhr"): Ein Burst der Gruppe beginnt, wenn
-  ein solcher Status nach einer Lücke kommt; der Takt ist der Median der Abstände im Kampf, der Anteil P die Summe der
-  Schadensanteile, solange sie liegen *[die Prozentwerte stehen nicht im Statustext; bis zur Messung zählt jeder
-  Raidbuff mit einem Schadensanteil, die Größe nur in K1]*.
-- *Nutzung, gleiche Regel wie Phantom Aim:* Ein eigener Verstärker (eigener Status mit diesem Text, Abklingzeit ab 60 s)
-  ist bereit, die Gruppe ist nicht im Burst, ihr nächster Burst kommt nach ihrer Uhr in w s: Er wartet, wenn das bis zum
-  Kampfende keinen Einsatz kostet (`HoldCostsUse`), und höchstens bis w plus einen GCD. Das richtet den eigenen Burst an
-  den wirklichen der Gruppe aus, wo sie verschoben ist (Tod, späte Rückkehr, andere Eröffnung).
-- *Gegenthese 5 – Wer wartet auf wen?* Spielen zwei mit dieser Regel, wartet keiner auf den anderen ewig: Gewartet wird
-  nur auf eine *vorhergesagte* Ankunft, und das Warten endet einen GCD nach ihr. Gibt ein Raidbuff-Job (du selbst bist
-  der, nach dem sich die Gruppe richtet) seinen Burst ab, richten sich Menschen meist nach ihm; darum wartet ein
-  Verstärker, der selbst auf die Gruppe wirkt, nur, wo die Uhr der Gruppe ohne ihn gemessen ist *[offen bis zum Bau:
-  wie RSR seinen eigenen Beitrag aus der Uhr der Gruppe trennt]*.
-- *Gegenthese 6 – Erst messen:* Die Regel baut auf einem Mechanismus, der nie beobachtet wurde. Darum zuerst die Uhr mit
-  einer Spurzeile je Gruppenburst (Beginn, Quelle als Job, Takt), dann das Warten, sobald sein Upload die Uhr belegt
-  (archiv-todo, „billiger erster Kontakt").
-- *Gegenthese 1 – Die Gruppe drückt ohnehin:* Halten trennt den eigenen Burst von den Raidbuffs der anderen. Liegt nur
-  ein Teil des Fensters in der Pause, bringt das gemeinsame Fenster mehr als ein eigenes volles danach. Deshalb hält die
-  Regel nur, wenn die Pause einen größeren Teil des Fensters nimmt, als die Gruppe an Raidbuffs mitbringt; allein
-  (Duty Support, Trust, solo) zählt nur das eigene Fenster.
-- *Gegenthese 2 – Die Zeitleiste stimmt nicht:* Ohne Modul liefert BossMod nichts (`float.MaxValue`), dann gilt das
-  heutige Verhalten. Mit Modul ist die Pause je Kampf aus BossMods Zeitleiste; eine falsche Vorhersage kostet ein
-  verschobenes Fenster, nie Sicherheit.
-- *Gegenthese 3 – Halten kostet einen Einsatz:* Wie bei Phantom Aim zählt `HoldCostsUse` die Einsätze bis zum Kampfende;
-  kostet das Warten einen, wird nicht gehalten.
+  Fremdkörper. Die Vorhersage trägt nicht: In Kämpfen über 180 s kam der nächste Gruppenburst 36 von 90 Mal innerhalb
+  von ±5 s der Vorhersage (Median +2,4 s, zehntes Perzentil −49 s, neunzigstes +31 s); eine Uhr aus Bursts mit
+  mindestens zwei Buffs und 120 s Takt traf 23 von 44 Mal. Auch eine Uhr, die sich selbst prüft – halten nur, wenn die
+  letzte Vorhersage im selben Kampf eintraf –, lag danach 14 von 17 Mal (±2,5 s) und 16 von 24 Mal (±5 s) daneben. In
+  seinen Inhalten (Allianzraids, Prüfungen und Dungeons in Zufallsgruppen) setzen die Mitspieler ihre Buffs nicht im
+  festen Takt. *Folge:* Kein eigener Verstärker wartet auf die vorhergesagte Gruppe. Die Messung trägt das nur zum Teil:
+  Das Maß ±5 s passt nicht zur Mechanik – zwei Fenster von 20 s überlagern sich bei 10 s Fehler noch zur Hälfte –; die
+  Gegenprobe, die Überlagerung in Sekunden mit Halten gegen ohne, fehlt; die Uhr aus Bursts mit mindestens zwei Buffs
+  traf 23 von 44, mehr als die Hälfte; und ein Fehlgriff kostet keine Laufzeit, solange `HoldCostsUse` keinen Einsatz
+  verliert, nur Überlagerung. Unabhängig von der Messung bleibt ein Grund: Das Verhalten der anderen ist eine Annahme,
+  kein tragender Grund (CLAUDE.md, „Maßstab: das Spielgeschehen“), und in einem Zehntel der Fälle kam ihr Burst 49 s
+  oder mehr vor der Vorhersage. *Offen, mit Preis* (TODO,
+  „K3: Warten auf die Gruppe nach Überlagerung nachmessen, Liste des Schnitters“): an derselben Spur nachmessen mit dem
+  Maß Überlagerung in Sekunden; verworfen bleibt das Warten, wenn Halten im Mittel nicht mehr Überlagerung bringt, als
+  es an verschobenen eigenen Fenstern kostet. Preis bis dahin: Wo die Uhr trägt, liegt ein Verstärker neben dem Burst
+  der anderen. Die Beobachtung bleibt: Sie sagt, *ob* Gruppen-Buffs kommen; ihre Leser sind der Beschwörer
+  (`GroupBurstWatch.AnySeen`; Konzept 12, „Ein Beschwörer: Zündung vor der Burst-Beschwörung“, A974: Searing Light bei Abklingzeit nur dann) und, über den Zustand
+  „Raidbuff liegt an“, der Maschinist (*`DamageWindowOpen` – Raidbuff liegt an*). *Gegenthese (feste Gruppe, Savage):*
+  Dort hielte der Takt. Nicht widerlegt, aber nicht sein Profil; diese Messung ist das Werkzeug, mit dem ein späterer
+  Upload aus einer festen Gruppe das zeigen würde (Skript im Archiv A977).
 
-## E · Universelle Strukturschwächen
+- *`DamageWindowOpen` – Raidbuff liegt an* (gebaut A1078, alle Jobs): Das Fenster ist offen, wenn ein Status, den
+  `GroupBurstWatch` als Raidbuff eines anderen Mitglieds beobachtet hat, auf dem Spieler liegt oder – bei einem Raidbuff
+  auf den Gegner (Chain Stratagem, Dokumori) – auf seinem Ziel, oder wenn der Spieler unter dem Trank steht
+  (`Medicated`). Es liest, was jetzt anliegt, keine Vorhersage, und trägt jeden Raidbuff aller Jobs aus seinem Wirktext,
+  auch in Zufallsgruppen. Allein ohne Trank und in einer Gruppe ohne Raidbuffs gibt es kein Fenster.
+  - *Nicht dazu zählen die Lieder des Barden:* Sie liegen als Aura von 5 s auf den Mitgliedern, die ständig erneuert
+    wird (am Mitschnitt vom 09.12.2026 alle Lieder mit 4,96 oder 5,00 s, die Raidbuffs mit 20 s), und `GroupBurstWatch`
+    führt sie nicht (A977: zwölf erkannte Raidbuffs, kein Lied). Ein Lied bringt 1 bis 3 %; mit ihnen stünde das Fenster
+    in einer Gruppe mit Barde fast immer offen. Ebenso wenig eine Karte des Astrologen auf dem Spieler (The Balance
+    3887, The Spear 3889, „Damage dealt is increased.“), weil `GroupBurstWatch` ausschließt, was nur einen trifft; in
+    einer Gruppe aus zwei öffnet deshalb nur ein Debuff auf dem Gegner das Fenster.
+  - *Verworfen:* das eigene Wildfeuer des Maschinisten als Fenster (es zählt nur Waffenfertigkeiten, Job-Guide; eine
+    Fähigkeit darin trifft nicht härter, und was es mit dem Fenster der Gruppe teilt, liest `DamageWindowOpen` direkt);
+    jeder Status, der den Schaden erhöht (`RaisesDamageDealt`, jede Quelle: die Lieder und das Finale des Tanzpartners
+    liegen fast ständig an, das Fenster stünde fast immer offen); die Burst-Uhr (`BurstClock.InBurstNow`: beim
+    Maschinisten fragt die Rotation die Tinktur nur im Wildfeuer, derselbe Einwand); der vorhergesagte Gruppenburst
+    (`GroupBurstWatch.NextIn`, „Gemessen: Warten auf die Uhr verworfen“).
+  - *Leser:* der Maschinist (Konzept 01, „MCH“, „Ladungen für das Fenster der Gruppe und den Trank“). Wo die Rotationen
+    des Forks `usedUp` an ein Fenster binden, lesen sie ihren eigenen Verstärker (Dragoon Lance Charge, Rotmagier
+    Embolden, Revolverklinge No Mercy, Paladin Fight or Flight, Krieger Inner Release, Ninja Trick Attack; Suche über
+    `RotationSolver/Rotations` ohne Churin, Beiruta, PvP und begrenzte Jobs, 16.12.2026); ihr Fenster ist ihr eigener
+    Buff, auf den die Gruppe ihren legt. Die übrigen binden es an Bewegung oder eine eigene Ressource (Weiser,
+    Schwarzmagier, Samurai, Weißmagier). Ob sie zusätzlich ein Fenster der Gruppe ohne den eigenen Buff nutzen sollen,
+    ist offen (TODO, „K6: Ladungen im Fenster der Gruppe ohne eigenen Buff je Job“). Der Astrologe liest
+    `usedUp: IsBurst` bei Astral Draw ohne Wirkung: Astral Draw hat keine Ladungen (xivapi v2, 16.12.2026), und die
+    Rücklage gilt nur für Aktionen mit mehr als einer Ladung („K2 – Kampfende: Grundlagen“, *Nur Fähigkeiten mit
+    Ladungen*).
+  - *Kosten je Bild:* eine Schleife über die beobachteten Raidbuffs (je Kampf eine Handvoll) und die Status des Spielers
+    oder Ziels, einmal je Frage eines Lesers; nichts wird angelegt.
 
-| # | Schwäche | Beleg | Stand |
-|---|---|---|---|
-| U1 | `GeneralGCD` ist Sammelbecken ohne Untergliederung | 7–81 Zweige auf einer Ebene, Median ~19 | für die fünf größten Dateien behoben (`04` A4a); MCH bewusst ausgelassen |
-| U2 | Proaktive Logik steht in drei Methoden | Heiler-Sustain | **keine Schwäche.** Die Bedingung liegt in genau einem Helfer je Job; dreifach steht nur die **Position**, und die ist je Dispatch-Slot eine eigene Prioritätsaussage. Herleitung in `04-concept.md` unter A1 |
-| U3 | Level-Ketten von Hand | 2 Schreibweisen, 1 realer Bug daraus | Fehlerklasse durch den Wächter A2′ geschlossen; die Ketten selbst bleiben |
-| U4 | Hook-Belegung ohne Regel | Dragoon und Viper ohne `CountDownAction` | geschlossen: seit 060b8fc82 tragen beide den Sprung zum Ziel am Pull (`04`, „Der Sprung zum Ziel am Ende des Countdowns"); die Slot-Lücken der Fernkämpfer und der Heilslot des Mönchs sind geschlossen (`04` B4/B5); ohne eigenen Notfall sind Schnitter und Samurai, und das ist keine Lücke (`04`, „Countdown und Notfallslot") |
-| U5 | Gleiche Rolle, verschiedene Orte | AoE-Schwelle an drei Orten (C3) | erledigt (A391): die Schwelle steht an der AoE-Aktion; keine Laufzeitfrage (A325); die Platzierung der Reflexion ist vereinheitlicht (`04` B3) |
-| U6 | Kein Job kann sagen „ich bin fertig" | jede Ebene muss `base.X` aufrufen; Vergessen oder Vertauschen war mit neun Fällen die häufigste Fehlerklasse im AUDIT_LOG | Fehlerklasse durch den Wächter A3 in der CI geschlossen; die Kette selbst bleibt |
+*Verworfen (A977): auf die vorhergesagte Gruppe warten.* Ein eigener Verstärker (Abklingzeit ab 60 s) hätte bis zum
+nächsten Gruppenburst nach der Uhr der Gruppe gewartet, höchstens bis zu ihm plus einen GCD und nur, wenn das bis zum
+Kampfende keinen Einsatz kostet (`HoldCostsUse`), wie Phantom Aim auf den eigenen Burst. Die Begründung und ihre offene
+Nachmessung stehen unter „Gemessen: Warten auf die Uhr verworfen“.
 
-U6 war der unauffälligste und teuerste Punkt: Die Kette wird über
-`return base.Methode(out act)` fortgesetzt, und ein falscher Methodenname im
-`base`-Aufruf ist syntaktisch korrekt, kompiliert und im Diff unsichtbar. Genau
-deshalb ist er nicht durch Sorgfalt, sondern durch eine CI-Prüfung zu schließen.
+### K4 – Bewegung: Sofortzauber für eine vorhergesagte Bewegung aufheben
+
+*Stand:* geprüft, nicht gebaut (A919).
+
+- *Was RSR schon weiß:* wann eine Fläche auf deinem Platz aktiv wird (`MovementLock.SpotDangerIn`, aus BossModReborns
+  Zonen, `Hints.ForbiddenZonesNextActivation`), und wie lange gezaubert werden darf (`Hints.MaxCastTime`). Passt kein
+  Zauber mehr, nimmt die Rotation einen Sofortzauber (C6, `NoCastFitsNow`). Was fehlt, ist die Gegenrichtung: einen
+  begrenzten Sofortzauber (aus einem Proc, einer Leiste, Ladungen) im Stehen nicht verbrauchen, wenn gleich bewegt
+  werden muss.
+- *Gemessen ist nichts:* Die Wurfzahlen des Beschwörers in allen 19 Mitschnitten (19.11.2026: 105 Ruin III, 26 Ruin IV,
+  kein Ruin II) belegen nichts: Ruin II des Beschwörers (172) hat 1,5 s Wirkzeit und wird ab Stufe 54 zu Ruin III;
+  sofort ist nur das Ruin II des Gelehrten (17870). Die 4 „Ruinator“ derselben Zählung sind Primal Ruination des
+  Kriegers (36925), keine Aktion des Beschwörers. Auch Jolt III wirkt 2 s (37004; xivapi, 17.12.2026). Ob ein Zaubernder
+  seinen begrenzten Sofortzauber kurz vor einer Bewegung im Stehen verbraucht und dann in der Bewegung einen GCD
+  verliert, ist bei keinem Job gemessen.
+- *Erwogen, allgemein:*
+  „Ein Sofortzauber-GCD, der einen von einer anderen Aktion gegebenen Status braucht, wartet, solange ein Zauber passt und eine Bewegung auf deinem Platz vor dem Ende des Status vorhergesagt ist.“ Er träfe Ruin IV (Further Ruin) und Hammer Stamp (Hammer Time), nicht Holy in White (kostet White Paint, 34662), Xenoglossy oder Toxikon (Leiste) – welche Sofortzauber Bewegungsmittel sind, ist je Job verschieden, wie oft sie nachkommen auch. *Nicht gebaut, offen:* Der Schaden ohne die Regel ist ein ausgefallener GCD in der Bewegung, wenn der begrenzte Sofortzauber kurz davor im Stehen fiel; er ist weder gemessen noch widerlegt, und seine Mitschnitte begrenzen ihn nicht. Gebaut wird erst gegen gemessenen Schaden; das Halten im Burst verlöre den Burst-Aufschlag des einen GCD. Die Regel selbst geht je Job zu K6, mit dessen Bewegungsmitteln. *Offen, mit Preis* (TODO, „K4: Messmittel für einen verbrauchten Sofortzauber vor der Bewegung“): zuerst das Messmittel – eine Spurzeile, wenn in der Bewegung kein Sofortzauber bereitliegt und ein begrenzter Sofortzauber fiel, solange sein Status noch gelaufen wäre –, dann die Regel gegen den gemessenen Schaden. Preis bis dahin: ein ungemessener GCD je solcher Bewegung.
+
+### K5 – Mehrere Ziele: wer noch lebt, wenn der Treffer ankommt
+
+*Stand:* erster Schritt gebaut (A917).
+
+- *Gemessen (alle 19 Mitschnitte seiner Uploads, 19.11.2026):* Holy und Holy III des Weißmagiers (Wirkzeit 1,5 s,
+  Schwelle 3) trafen in 56 von 845 Würfen weniger als drei Gegner; in 28 davon starb ein Gegner in den 3 s vor dem
+  Treffer. Die Zielwahl zählt für die Schwelle jeden Gegner in der Fläche, dessen Zeit bis zum Tod über `TimeToKill` der
+  Aktion liegt – ab Werk 0, also jeden, auch einen, der vor dem Eintreffen fällt.
+- *Gebaut:* Für einen Angriff zählt ein Gegner nicht zu den Getroffenen, wenn seine geschätzte Zeit bis zum Tod
+  (`GetTTK`) kürzer ist als die Zeit bis zum Treffer – Wirkzeit plus, bei einem GCD, der Rest des laufenden GCD
+  (`NeededStatusMargin`). Gilt für jede Fläche jedes Jobs an derselben Stelle wie `TimeToKill`; ohne Schätzung zählt er
+  mit. Das Ziel eines Einzelangriffs bleibt unberührt.
+- *Wirkung im Kampf:* Ein Holy III auf drei Gegner, von denen einer in der Wirkzeit fällt, wird zur Einzelaktion. Ab
+  Stufe 82 bringt Glare III (350) auf zwei Gegner mehr als Holy III (2 × 150 = 300) und auf einen deutlich mehr;
+  zwischen Stufe 72 und 81 liegen Glare (290) und Holy (2 × 140 = 280) fast gleichauf; darunter bringt Holy auf zwei
+  Gegner mehr als der Steinzauber der Stufe (Stone II 190, Stone III 220, Stone IV 260) und betäubt die zwei
+  Überlebenden 4 s (Wirktexte 139, 25860, 25859, 16533, 7431, 3568, 127, xivapi, 17.12.2026). In stufensynchronen
+  Dungeons unter Stufe 72 kostet K5 deshalb je Fall 20 bis 90 Potenz und die Betäubung. Die Ursache ist die feste
+  Schwelle 3 von Holy (Konzept 14, „Weißmagier“), die dort jede Lage mit zwei Gegnern trifft; ob der Einzelzauber einen
+  Gegner meidet, der in seiner Wirkzeit fällt, legt K5 nicht fest. *Offen, mit Preis* (TODO,
+  „Holy: Schwelle nach Stufe und K5 unter Stufe 72“): Konstruktion – die Schwelle von Holy folgt dem Potenzvergleich mit
+  dem Füller der Stufe (zwei Gegner unter Stufe 72), K5 nimmt Holy unter Stufe 72 erst unter zwei Überlebenden zurück,
+  und der Einzelzauber nimmt keinen Gegner, dessen Zeit bis zum Tod unter seiner Wirkzeit liegt. *Größe:* klein – 28
+  Fälle in allen Mitschnitten *[Schätzung: unter einem Promille des Schadens]*; gebaut, weil der Eingriff eine Bedingung
+  an der allgemeinen Stelle ist und jede Fläche jedes Jobs trifft.
+- *Falsifikation:* (1) *Kein Defekt:* Die übrigen 28 Fälle ohne Tod ändert die Regel nicht; ihre Ursache ist nicht
+  ausgezählt [Schätzung: Gegner, die aus der Fläche liefen, oder Holy für die Betäubung]. (2) *Option falsch – die
+  Schätzung ist im Burst zu kurz:* Dann zählt ein Gegner nicht, der den Treffer erlebt hätte, und die Einzelaktion geht;
+  auf drei Gegner verliert sie den Anteil der Fläche über dem Einzelangriff, im Fenster von höchstens einer Wirkzeit und
+  einem GCD. *Preis:* derselbe kleine Betrag in die andere Richtung, wo die Schätzung irrt („Wahl des DoT-Ziels“: drei
+  von 34 Verzichten beim DoT lagen falsch). (3) *Ausgeliefert, und nichts ändert sich:* Ohne Schätzung (Pullbeginn)
+  zählt jeder Gegner in der Fläche. *Vorhersage:* Im nächsten Upload mit Weißmagier sinkt der Anteil der Holy-Würfe mit
+  weniger als drei Getroffenen, bei denen ein Gegner in den 3 s davor starb, unter 28 von 845 (dieselbe Zählung je Wurf
+  am Mitschnitt).
+- *Lange Aufbauten auf einem Rudel, das vor ihrem Abschluss fällt – auf der Stufe „alle" geprüft, keine Regel (A918):*
+  Eine angefangene Flächenkombo hat am Ende eines Rudels keine Alternative, die mehr bringt: Ihr nächster Schritt ist
+  die stärkste Fläche, und ob überhaupt eine Fläche geht, entscheidet die Zählung der Getroffenen (K5). Ob eine Leiste
+  oder ein Aufbau mit dem Rudel verfällt, hängt am Job – manche Leisten bleiben zwischen zwei Kämpfen stehen, andere
+  laufen ab –; seine 19 Mitschnitte (gezählt am 19.11.2026, A918) belegen es für den Weißmagier (619 von 764 Übergängen
+  unverändert, die übrigen an der Lilien-Uhr), Revolverklinge und Rotmagier (je 2 von 2 unverändert), Beschwörer (2 von
+  3), Dunkelritter (0 von 1) und Beastmaster (0 von 8, Brettwechsel); für Nahkampf-Leisten sind es zu wenige Fälle
+  (A918). Das gehört deshalb zu K6 („K6 – Aufbauende Abläufe je Job“), je Job mit dessen Wirktexten. Gebaut ist auf der
+  Stufe „alle", was für jeden Job gleich gilt: die Zählung der Flächen (K5), kein DoT auf Gegner, die bald sterben
+  („Wahl des DoT-Ziels“), freie Ladungen vor dem Tod des Bosses (K2).
+
+### K6 – Aufbauende Abläufe je Job
+
+*Stand:* je Job; gebaut beim Beastmaster (Ketten, A886), beim Schwarzmagier (Umbral Soul, A983) und beim Maschinisten
+(Ladungen für das Fenster, A1078). Was ein Job tut, steht bei ihm in Konzept 01; hier steht, was für alle Jobs geprüft
+ist.
+
+- *Ketten über mehrere Kombos:* Beastmaster – Rally und Rallying Cheer tragen eine Kombo in die nächste (Konzept 01,
+  „Ketten: Rally und Rallying Cheer tragen die Kette weiter“).
+- *Leisten zwischen zwei Rudeln, aus den Wirktexten aller Jobs (A978; xivapi v2, ActionTransient und TraitTransient,
+  Suche nach „combat“, 26.11.2026, 169 und 3 Treffer, jeder Satz gelesen; die Suche nach „battle“ am 17.12.2026 fand
+  einen weiteren Text, Soulsow):* Kein Text nennt eine Leiste, die beim Verlassen des Kampfs verfällt; seit 7.2 laufen
+  auch Astral Fire und Umbral Ice nicht mehr ab (The Balance, Black Mage Basic Guide, Patch 7.4, über das Abrufwerkzeug:
+  „the removal of Astral Fire/Umbral Ice timers in Patch 7.2“; der Wirktext von Blizzard III und Fire III nennt keine
+  Dauer). Was verfällt, sind Status mit Dauer – das gilt im Kampf wie danach und braucht keine Regel für das Rudelende.
+  Die Texte nennen dagegen Vorbereitungen, die *nur außerhalb* des Kampfs wirken; je Job geprüft, ob die Rotation sie
+  zwischen den Rudeln nutzt:
+  - Mönch, „Opens all five chakra when used outside of combat“ (Steeled/Forbidden/Enlightened Meditation): genutzt, ohne
+    Gegner in Reichweite und im Countdown (`MNK_Reborn`).
+  - Piktomant, Motive „Cast immediately when used outside of combat“: genutzt (`PCT_Reborn.DrawMotifs`, `!InCombat`).
+  - Ninja, Hide „Restores 2 charges to all mudra“, „Cannot be executed while in combat“: genutzt außerhalb des Kampfs
+    (Option „UseHide“) und im Countdown.
+  - Weise, Addersgall „Can be charged outside of combat“: läuft ohne Zutun.
+  - Beastmaster, Hörner „Retreat outside of combat will not affect recast timer“: im Rückzug vor dem nächsten Kampf (B5,
+    A681).
+  - Schnitter, Soulsow „Cast time is instant when used outside of battle“: genutzt außerhalb des Kampfs und in der Pause
+    (Konzept 01, RPR, „Soulsow in der Pause“, A271).
+  - *Schwarzmagier, Umbral Soul*
+    „Grants Umbral Ice III and 3 Umbral Hearts, and also restores 10,000 MP when used while outside of combat. Can only be executed while under the effect of Umbral Ice.“ Genutzt, ohne Gegner in Reichweite außerhalb des Kampfs und im Kampf (Konzept 01, „BLM“, „Pause zwischen zwei Rudeln (Stufe 1)“).
+- *Ladungen für das Fenster der Gruppe und den Trank:* Maschinist, Doppelschach und Schachmatt (Konzept 01, „MCH“,
+  „Ladungen für das Fenster der Gruppe und den Trank“); die Größe dahinter gilt für alle Jobs (K3, *`DamageWindowOpen` –
+  Raidbuff liegt an*).
+- *In der Pause auf die Rückkehr vorbereiten* (Vorbild BossMod: der Mönch nutzt die Pause für Form und Perfect Balance
+  bis zur Rückkehr, `UptimeIn`; „Vorbild: die Kampfrotationen von BossMod“): nicht gebaut; je Job, welche Vorbereitung
+  über die Pause trägt. Offen (TODO, „K6: in der Pause auf die Rückkehr vorbereiten“).
 
 ## Offene Punkte zu diesem Konzept
 
-Sie stehen in `TODO.md` und sind dort unter der Überschrift des Eintrags mit **Konzept:** auf dieses
-Dokument gekennzeichnet — an **einer** Stelle statt in zweien, damit keine Kopie altert.
-`.github/scripts/audit/check_concept_links.py` listet sie je Konzept und nennt zugleich, wie viele
-Einträge überhaupt keinem Konzept zugeordnet sind.
+Sie stehen nur in `TODO.md`; jeder Eintrag nennt am Ende „Konzept 03“ und den Abschnitt.

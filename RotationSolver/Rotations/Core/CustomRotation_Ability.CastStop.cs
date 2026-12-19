@@ -7,12 +7,13 @@ public partial class CustomRotation
 	private static readonly Func<IBattleChara, bool> IsStunAim = t => t.GameObjectId == _stunAimId;
 
 	/// <summary>
-	/// Concept 08, "Entscheidung", Nahkämpfer (A996): the melee's Leg Sweep on a non-boss enemy's cast worth stopping that
-	/// the game does not mark interruptible - an area on the party, or a cast seen to lay a harmful status on a member or
-	/// to strengthen or heal an enemy (SleepInterruptWatch.IsCastWorthStopping). The interruptible cast stays with the
-	/// interrupt and its setting; before A996 Leg Sweep went only there, and the rest landed where the tank's Low Blow
-	/// would have stopped it. Under the stop's setting, which names the job's stun; only with time to weave - the gate
-	/// with which the Reaper and the Viper press Leg Sweep in the interrupt too.
+	/// Concept 08, "Entscheidung", Nahkämpfer (A996): the melee's Leg Sweep on a non-boss enemy's cast worth stopping
+	/// (SleepInterruptWatch.IsCastWorthStopping) that the interrupt does not take - one the game does not mark
+	/// interruptible, an interruptible one outside the interrupt's limits (under 2 s, a cone, a ring or a small area), or
+	/// any with "Interrupt enemy casts" off. What the interrupt takes stays with it, which presses Leg Sweep itself.
+	/// Without this the rest landed where the tank's Low Blow or a healer's stun would have stopped it. Under the stop's
+	/// setting, which names the job's stun; only with time to weave - the gate with which the Reaper and the Viper press
+	/// Leg Sweep in the interrupt too.
 	/// </summary>
 	/// <param name="act">Leg Sweep, aimed at the caster.</param>
 	/// <returns>True when Leg Sweep goes.</returns>
@@ -34,7 +35,9 @@ public partial class CustomRotation
 		var aimLeft = float.MaxValue;
 		foreach (var enemy in DataCenter.AllHostileTargets)
 		{
-			if (enemy == null || !enemy.IsCasting || enemy.IsCastInterruptible || enemy.IsBossFromIcon()
+			// What the interrupt takes - within its limits, with "Interrupt enemy casts" on - is left to it; it stops that
+			// with Leg Sweep itself. Everything else worth stopping is this stun's (concept 08, "Entscheidung").
+			if (enemy == null || !enemy.IsCasting || enemy.CanInterrupt() || enemy.IsBossFromIcon()
 				|| enemy.DistanceToPlayer() > reach
 				|| !StunWatch.CanStillBeStunned(enemy) || !SleepInterruptWatch.IsCastWorthStopping(enemy))
 			{

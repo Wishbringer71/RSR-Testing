@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """The Machinist against The Balance: Automaton Queen timing and the Auto Crossbow breakpoint (concept 14,
-"Vergleich mit The Balance", A342).
+"Maschinist", and concept 01, "Auto Crossbow nur, wo es mehr bringt als Blazing Shot", A342).
 
 Not a code scanner - a model calculator. Two questions:
 

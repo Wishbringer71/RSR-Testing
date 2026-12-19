@@ -199,7 +199,7 @@ public partial class BeastmasterRotation
 
 		// K15 (A690): while no beast gear has come in this run and the player carries the way to the final fight, an offer
 		// without gear keeps the bonus Mit leeren Händen (750) - when there is one.
-		if (owned.Count == 0 && CarriesToFinal(true, out var carried, out var heaviestWay))
+		if (NoGearBonusStands(owned.Count) && CarriesToFinal(true, out var carried, out var heaviestWay))
 		{
 			var bare = offers.FindAll(offer => !gear.ContainsKey(offer.Item));
 			if (bare.Count > 0 && bare.Count < offers.Count)
@@ -287,7 +287,8 @@ public partial class BeastmasterRotation
 			if (verdict.Length == 0)
 			{
 				verdict = gear.TryGetValue(id, out var worn) && owned.Contains(worn) ? "you already wear it"
-					: CrucibleBoard.Loads == null ? "behind the pick in the order before a fight is measured: a second life, deadly statuses, protective gear, other statuses, healing, protection"
+					: CrucibleBoard.Loads == null ? "behind the pick in the order before a fight is measured: a second life, a fallen familiar's horn, deadly statuses, "
+						+ "other statuses, protective gear, healing, protection"
 					: "behind the pick";
 			}
 

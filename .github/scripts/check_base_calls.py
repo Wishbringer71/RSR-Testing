@@ -80,17 +80,44 @@ _NO_OP_LOOP_BODY = re.compile(
     r'^\s*if\s*\([^{}]*\)\s*(?:\{\s*continue\s*;\s*\}|continue\s*;)\s*$', re.S)
 
 
+def _statement_end(src: str, start: int) -> int:
+    """Index just past the one statement that begins at `start`.
+
+    A block ends with the brace that closes it; any other statement ends at the
+    first `;` outside parentheses and braces - so `if (x) continue;` and
+    `if (x) { continue; }` are each one statement.
+    """
+    parens = braces = 0
+    cursor = start
+    while cursor < len(src):
+        char = src[cursor]
+        if char == '(':
+            parens += 1
+        elif char == ')':
+            parens -= 1
+        elif char == '{':
+            braces += 1
+        elif char == '}':
+            braces -= 1
+            if braces == 0 and parens == 0:
+                return cursor + 1
+        elif char == ';' and parens == 0 and braces == 0:
+            return cursor + 1
+        cursor += 1
+    return len(src)
+
+
 def no_op_loops(src: str):
-    """Yield the line of every for/while whose body does nothing but `continue`.
+    """Yield the line of every for/foreach/while whose body does nothing but `continue`.
 
     Such a loop only advances its own counter, so the guard it looks like it
     implements has no effect at all. Written as an inner loop inside a foreach
     it reads exactly like a filter on the outer loop, which is what it is
-    mistaken for.
+    mistaken for. The body may stand in braces or be a single statement.
     """
     for match in _LOOP.finditer(src):
         # Step over the loop header first - it may span lines and contain
-        # parentheses of its own - then take the body brace that follows it.
+        # parentheses of its own - then take the body that follows it.
         depth, cursor = 0, match.end() - 1
         while cursor < len(src):
             if src[cursor] == '(':
@@ -100,19 +127,14 @@ def no_op_loops(src: str):
                 if depth == 0:
                     break
             cursor += 1
-        start = src.find('{', cursor)
-        if start < 0 or src[cursor + 1:start].strip():
+        start = cursor + 1
+        while start < len(src) and src[start].isspace():
+            start += 1
+        if start >= len(src):
             continue
-        depth, end = 0, start
-        while end < len(src):
-            if src[end] == '{':
-                depth += 1
-            elif src[end] == '}':
-                depth -= 1
-                if depth == 0:
-                    break
-            end += 1
-        if _NO_OP_LOOP_BODY.match(src[start + 1:end]):
+        end = _statement_end(src, start)
+        body = src[start + 1:end - 1] if src[start] == '{' else src[start:end]
+        if _NO_OP_LOOP_BODY.match(body):
             yield src[:match.start()].count('\n') + 1
 
 
@@ -161,7 +183,61 @@ def contradictory_levels(condition: str) -> set[str]:
     return (negated & plain) | used_positively
 
 
+def _loops(text: str) -> int:
+    return len(list(no_op_loops(strip_noise(text))))
+
+
+def _bases(text: str) -> list[tuple[str, str]]:
+    return [(name, call.group(1)) for name, body, _ in iter_methods(strip_noise(text))
+            for call in _BASE_CALL.finditer(body) if call.group(1) != name]
+
+
+def _levels(text: str) -> set[str]:
+    found: set[str] = set()
+    for condition, _ in iter_conditions(strip_noise(text)):
+        found |= contradictory_levels(condition)
+    return found
+
+
+def self_test() -> None:
+    """Each check against one constructed defect that must fire and one correct form that must stay
+    silent - a pattern that stopped matching would otherwise report a clean tree."""
+    wrong_base = 'protected override bool DefenseSingleGCD(out IAction? act) { return base.DefenseAreaGCD(out act); }'
+    right_base = 'protected override bool DefenseSingleGCD(out IAction? act) { return base.DefenseSingleGCD(out act); }'
+    assert _bases(wrong_base) == [('DefenseSingleGCD', 'DefenseAreaGCD')], 'base: cross-call not caught'
+    assert not _bases(right_base), 'base: own base call reported'
+    expression_bodied = ('protected override bool A(out IAction? act) => base.A(out act);\n'
+                         'protected override bool B(out IAction? act) { return base.B(out act); }')
+    assert not _bases(expression_bodied), 'base: next member attributed to an expression-bodied override'
+
+    for no_op in ('foreach (var t in all) { for (int i = 0; i < n; i++) { if (t == x[i]) { continue; } } list.Add(t); }',
+                  'foreach (var t in all) { for (int i = 0; i < n; i++) if (t == x[i]) continue; list.Add(t); }',
+                  'foreach (var t in all) { foreach (var b in blocked) if (t == b) { continue; } list.Add(t); }',
+                  'while (more) if (skip) continue;'):
+        assert _loops(no_op) == 1, f'loop: no-op guard loop not caught: {no_op}'
+    for working in ('foreach (var t in all) { if (t.Dead) continue; list.Add(t); }',
+                    'foreach (var t in all) if (t.Dead) list.Add(t);',
+                    'for (int i = 0; i < n; i++) { if (x[i]) continue; count++; }',
+                    'do { i++; } while (i < n);'):
+        assert _loops(working) == 0, f'loop: working loop reported: {working}'
+
+    assert _levels('if (!ImpactPvE.EnoughLevel && ImpactPvE.CanUse(out act)) { }') == {'ImpactPvE'}, \
+        'level: same action below and at level not caught'
+    assert _levels('if (!ImpactPvE.Info.EnoughLevelAndQuest() && ImpactPvE.CanUse(out act)) { }') == {'ImpactPvE'}, \
+        'level: quest-gated form not caught'
+    assert not _levels('if (!ImpactPvE.EnoughLevel && ScatterPvE.CanUse(out act)) { }'), \
+        'level: upgrade chain with a different gate reported'
+    assert not _levels('if ((ImpactPvE.EnoughLevel && x) || !ImpactPvE.EnoughLevel) { }'), \
+        'level: level bracket with || reported'
+
+
 def main(roots: list[str]) -> int:
+    try:
+        self_test()
+    except AssertionError as error:
+        print(f'check_base_calls: self-test failed - {error}', file=sys.stderr)
+        return 2
+
     base_findings: list[str] = []
     loop_findings: list[str] = []
     level_findings: list[str] = []

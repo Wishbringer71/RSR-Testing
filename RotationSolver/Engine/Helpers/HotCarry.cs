@@ -12,8 +12,8 @@ namespace RotationSolver.Engine.Helpers;
 /// damage event calls for the stronger heal.</para>
 /// <para>The floor: the critical line plus the largest damage a member nobody attacked took in this area within one
 /// server tick. What reached an unattacked member here can reach him again unannounced - an area cast missing from the
-/// list, a hit without a cast bar, BossModReborn without a module. Before any hit on the party in the area, none is left
-/// alone.</para>
+/// list, a hit without a cast bar, BossModReborn without a module. Before such a hit in the area none is left alone: a hit
+/// on a member an enemy attacks says nothing about what reaches the others.</para>
 /// <para>Learning (<c>code.md</c>, "Entscheidung zur Laufzeit"): a member left alone stays watched until he stands above the
 /// single heal threshold again, the line below which he would have been healed without the rule. Dead, or in the critical
 /// class after his health sank, in that time: the rule took the buffer a heal would have given, and it is off in this area
@@ -29,8 +29,8 @@ internal static class HotCarry
 	// The largest damage an unattacked member took within one tick in this area, as a share of his maximum HP.
 	private static float _largestUnattacked;
 
-	// Whether any enemy damage on the party was seen in this area: before it, the floor is unknown.
-	private static bool _anyHit;
+	// Whether enemy damage on an unattacked member was seen in this area: before it, the floor is unknown.
+	private static bool _anyUnattackedHit;
 
 	// Each member's HP over the last tick: changes only, the newest one older than the tick kept as its start.
 	private static readonly Dictionary<ulong, List<(long At, uint Hp)>> _course = [];
@@ -62,13 +62,13 @@ internal static class HotCarry
 		var now = Environment.TickCount64;
 		lock (_hitGate)
 		{
-			_anyHit = true;
 			var sameTick = _hits.TryGetValue(memberId, out var hit) && now - hit.Start <= DotTickTracker.TickMs;
 			var sum = sameTick ? hit.Sum + share : share;
 			_hits[memberId] = (sameTick ? hit.Start : now, sum, now);
-			if (!attacked && sum > _largestUnattacked)
+			if (!attacked)
 			{
-				_largestUnattacked = sum;
+				_anyUnattackedHit = true;
+				_largestUnattacked = MathF.Max(_largestUnattacked, sum);
 			}
 		}
 	}
@@ -194,7 +194,7 @@ internal static class HotCarry
 		{
 			_hits.Clear();
 			_largestUnattacked = 0f;
-			_anyHit = false;
+			_anyUnattackedHit = false;
 		}
 	}
 
@@ -205,7 +205,7 @@ internal static class HotCarry
 		lock (_hitGate)
 		{
 			largest = _largestUnattacked;
-			return _anyHit ? Service.Config.HealthForDyingTanks + largest : float.PositiveInfinity;
+			return _anyUnattackedHit ? Service.Config.HealthForDyingTanks + largest : float.PositiveInfinity;
 		}
 	}
 

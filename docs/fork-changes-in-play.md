@@ -1,6 +1,6 @@
 # What this fork does differently in a fight
 
-The whole distance from upstream **7.5.8.19**, as of release `7.5.8.19+wsh1`. What a single
+The whole distance from upstream **7.5.8.25**, as of release `7.5.8.25+wsh1`. What a single
 release changed is in [`fork-changes-since-last-release.md`](fork-changes-since-last-release.md),
 which is the text of the release description; this document is the standing picture and takes
 each release's text over once it has shipped.
@@ -9,9 +9,8 @@ Settings are named as they appear in the configuration, and where a change sits 
 its default is given; without that note it takes effect immediately. A setting starts at the value
 that plays better, so the new rules are in use rather than waiting to be found. A job setting you
 never changed takes the current default; a general setting is stored with your configuration once
-saved, so there it keeps the value you had. Two changes are confirmed in play — the raise dispatch
-and the tank pre-pull HoT; everything else is established in the code and compiled, not yet
-measured at a dummy.
+saved, so there it keeps the value you had. An entry marked **Confirmed in play** was seen working
+in a fight; the others are established in the code and compiled.
 
 ## Party mitigation answers raidwides
 
@@ -89,10 +88,12 @@ the low 16 bits only, and a raidwide that hit a tank harder than that could be r
   hits from one area attack runs - Bodyweight Exorcism's four towers land over 9 s - and counts a party mitigation only
   where it lasts until the last hit. A mitigation that ran out after the first towers no longer counts for all of them,
   and `Skip mitigation for small area casts` no longer leaves yours out while the last towers land unmitigated.
-- **Astrologian, Scholar, Sage: the limit to multihit stacks also covers series and dangerous hits.** With "Limit
-  Macrocosmos / Seraphism / Panhaima to multihit party stacks" on, these tools went into the attacks that hit the party
-  several times only with a marker. As for the White Mage's bell, two sub-settings (on by default) let them go into a
-  learned series and before an area hit that would put a member in danger.
+- **Astrologian, Scholar, Sage: the limit to multihit stacks also covers series and dangerous hits.** Each of
+  "Limit Macrocosmos to multihit party stacks", "Limit Seraphism to multihit party stacks" and "Limit Panhaima to
+  multihit party stacks" is off by default; switched on, it let the tool go into the attacks that hit the party
+  several times only with a marker. As for the White Mage's bell, the sub-settings `Also into an enemy attack that hits
+  in a series` and `Also before a hit that would put a party member in danger`, both **on by default**, let it go into
+  a learned series and before an area hit that would put a member in danger.
 - **An area series of a pack ends with the pack's round.** A listed area cast that lands several times in a row is rated
   by what the whole series takes from a member, whoever cast each landing - a mechanic's helpers and a pack land on the
   party together. In a big pull of like enemies the series ran on as long as any of them filled the gap, and its sum
@@ -162,11 +163,12 @@ the low 16 bits only, and a raidwide that hit a tank harder than that could be r
   and the other area heals around the caster read the hurt, living party members inside the heal's
   radius, not whoever stands at 0 yalms — usually the caster. The AoE setting is about attacks only:
   on `Cleave` a healer casts group heals and party mitigations.
-- **The tank walks into the pull with a HoT already ticking** — `UsePreRegen` (White Mage),
-  `UsePreAspectedBenefic` (Astrologian), each with two enemy-count thresholds. Both actions are
+- **The tank walks into the pull with a HoT already ticking** — `Keep Regen on the tank through a pull`
+  (White Mage), `Keep Aspected Benefic on the tank through a pull` (Astrologian), both **on by default**,
+  each with two enemy-count thresholds. Both actions are
   instant, so nothing is lost while moving. **Confirmed in play.**
 - **Scholar: Recitation is not wasted.** For a tank it asks for the same danger as the Excogitation
-  that follows it (`Excogitation as a heal only on a target in danger`). If its reason goes away before
+  that follows it (`Excogitation as a heal only as the last resort`). If its reason goes away before
   its heal comes, it goes in its last moment into an Excogitation on the tank, or with Excogitation on
   cooldown into an Adloquium barrier on him.
 - **A single-target heal is broken off only once its target has been healed** —
@@ -204,8 +206,8 @@ the low 16 bits only, and a raidwide that hit a tank harder than that could be r
   single-target GCD heal while a charge was left, also the last one, which waits for a target in danger;
   GCD heals now wait only while Essential Dignity can go out. `Prioritize Microcosmos over all other
   healing when available` holds only heals, not Oracle and the potion before Divination.
-- **Sage: Druochole when Taurochole waits for danger.** With `Taurochole as a heal only on a target in
-  danger` on (the default), a low member with nothing hitting him gets Druochole instead of neither.
+- **Sage: Druochole when Taurochole waits for danger.** With `Taurochole as a heal only as the last
+  resort` on (the default), a low member with nothing hitting him gets Druochole instead of neither.
 - **White Mage: Liturgy of the Bell heals when the party needs it.** Its second press (`Press Liturgy of
   the Bell a second time when the party needs an area heal`, **on by default**) releases the stacks left
   at once, once the bell has healed and the party is below your area-heal thresholds. Under `Limit
@@ -223,8 +225,7 @@ the low 16 bits only, and a raidwide that hit a tank harder than that could be r
 - **The emergency heal now gets out between two hard casts.** After a 2.0 s heal (Cure II, Medica II, Cure III,
   Adloquium, Succor, Prognosis) at most half a second is left before the next GCD, and abilities are never woven into
   that last half second, so a healer chaining Cure II never reached Benediction: a tank under a whole pack fell to 43 HP
-  with Benediction ready. When a party member would die before a GCD heal begun now could land (the critical class,
-  "HealthForDyingTanks"), the job's heal ability for that member now goes as soon as its own animation lock allows -
+  with Benediction ready. When a party member would die before a GCD heal begun now could land (the critical class), the job's heal ability for that member now goes as soon as its own animation lock allows -
   also when RSR has already queued the next GCD in the game - and the GCD follows after it, a fraction of a second
   later. Which ability goes, and on whom, still follow each job's own thresholds and
   danger checks - Benediction stays the absolute emergency. Each such heal, and each critical member left without one,
@@ -352,7 +353,7 @@ the low 16 bits only, and a raidwide that hit a tank harder than that could be r
   job order and never moved it, so after a tank swap it healed the tank who no longer took damage.
   Kardion now goes to the tank the most dangerous enemies target - by their measured damage per
   second, before that by their maximum HP - and moves once another tank has held that aggro for a
-  GCD. The job order of `Kardia tank priority` decides only at a tie or when no enemy targets a tank.
+  GCD. The job order of `Kardia Tank Priority` decides only at a tie or when no enemy targets a tank.
 - **A blue mage counts in the role of his Aetheric Mimicry.** Every question RSR asks about a party
   member's role (`IsJobCategory`) now answers a blue mage under "Aetheric Mimicry: Healer" as a healer
   and one under "Aetheric Mimicry: Tank" as a tank. With such a healer in the party, a tank or damage
@@ -431,6 +432,10 @@ the low 16 bits only, and a raidwide that hit a tank harder than that could be r
 - **Red Mage raises in the burst**: `Prevent raising during burst combos` is **off by default**. In
   the burst, Vercure still waits under `Prevent healing during burst combos`, but no longer when no
   healer is alive or a member is about to die because the healers do not keep up.
+- **A raise no longer stalls the target lists.** A timed status the client shows at 0 s, such as Transcendent in its
+  last second, is read as running out, not as lasting forever; before, the target lists stopped updating for up to a
+  second after every raise. An emergency ability pressed ahead of the queue waits for its charge instead of being
+  refused with "Not yet ready".
 - **Phoenix Down** is wired up and checks target eligibility. **Off by default.** Since patch 7.3 it can be
   thrown in combat in four-player content as an 8-second cast that holds every action and shares its recast
   with the medicines; it waits while you move, while a tankbuster on you would land within the cast, and
@@ -440,7 +445,7 @@ the low 16 bits only, and a raidwide that hit a tank harder than that could be r
   the Lilies go as before.
 - **No raise delay by default.** `Raise delay range` starts at no delay; when the fallen member gets up is
   his choice when he accepts. A configuration saved earlier keeps its value.
-- **`Raise All.` counts the alliance's living raisers** the way `Raise All In Duty.` does: the
+- **`Raise everyone.` counts the alliance's living raisers** the way `Raise everyone in the duty.` does: the
   healer-only hard-cast modes and the Phoenix Down wait while one of them lives. Strangers outside a
   duty never count.
 - **The healer-only hard-cast modes** hold the Swiftcast reservation their text promises:
@@ -450,9 +455,9 @@ the low 16 bits only, and a raidwide that hit a tank harder than that could be r
   Rite's level are off by default. Whether a raise is swiftcast follows `Raise with Swiftcast or Dualcast`
   alone, kept per job; the Summoner's own option for Swiftcast on Resurrection is gone.
 - **A job that can raise keeps the MP for it.** In combat and in a party, healers, Summoner and Red Mage spend MP on
-  damage only while the raise's cost - or "Don't raise below this MP" where that is higher - is left. A healer at 2600
-  MP does not cast the damage spell that would take him below 2400 and leave a dead member waiting for MP; heals and
-  free casts go on. Setting "Keep the MP a raise needs", on by default.
+  damage only while the raise's cost - or "Don't raise below this MP" where that is higher - is left. A healer at
+  2600 MP does not cast the damage spell that would take him below 2400 and leave a dead member waiting for MP; heals
+  and free casts go on. Setting "Keep the MP a raise needs", on by default.
 - **Swiftcast stays ready for the raise.** While a job's raise is learned and "Raise with Swiftcast or Dualcast" is on,
   damage no longer takes Swiftcast unless you switch it on yourself: Red Mage used it for Verthunder and Veraero in
   every burst and for any hard-cast Verthunder III or Veraero III; it now does so only with the new option "Use
@@ -526,7 +531,7 @@ the low 16 bits only, and a raidwide that hit a tank harder than that could be r
 - **Self-healing for damage dealers** (Second Wind, Bloodbath) across ten jobs.
 - **Defensive holds give way when the party is in danger.** The White Mage's and Astrologian's
   spread of party mitigation, and the burst weave holds of Dark Knight, Gunbreaker, Machinist,
-  Dragoon and Viper, give way when a party member is at `HealthForDyingTanks` or the announced area
+  Dragoon and Viper, give way when a party member is at the dying-tank threshold (`Use invulnerability below this HP`) or the announced area
   cast would put someone there; a single-target hold gives way for you or a tank at that level. The
   White Mage and Astrologian wait as long as the effect that started the wait lasts (Astrologian 15 s
   after Macrocosmos, 10 s after Collective Unconscious). The Bard, Painter and Dancer setting "Prevent
@@ -621,7 +626,7 @@ the low 16 bits only, and a raidwide that hit a tank harder than that could be r
   its list only after it had hit every member of a party of four or more, and learned a tankbuster
   without a marker only after its first cast at the tank; until then only a BossModReborn
   prediction opened the defence. The shipped lists now also hold the casts cactbot announces as a
-  raidwide (688) or a tankbuster (401), so their first appearance opens mitigation, the heal ahead
+  raidwide or a tankbuster, so their first appearance opens mitigation, the heal ahead
   and the tank's own defence where no module predicts them - Occult Crescent's field fights among
   them, where RSR never listed a cast because the owner plays them without a party.
 - **A boss behind an invulnerability still counts when it casts.** A targetable enemy carrying a status
@@ -660,8 +665,8 @@ the low 16 bits only, and a raidwide that hit a tank harder than that could be r
   another one 30 yalms away attacks a mage. `Interrupt delay range` and `Provoke delay range` work as
   before.
 - **The ranged attack takes an enemy off a non-tank.** While Provoke recovers, a tank uses Tomahawk, Shield Lob, Unmend
-  or Lightning Shot on an enemy that attacks a member who is no tank, from 3 y to 20 y. It costs one GCD of a combo
-  step, which the ranged attack keeps.
+  or Lightning Shot on an enemy that attacks a member who is no tank, from 3 y to 20 y (Unmend also closer). It costs
+  one GCD of a combo step, which the ranged attack keeps.
 - **No interrupt, stun or sleep on an enemy that is not fighting.** An enemy that has not been pulled -
   in the combat state, with a target, or casting at someone - and casts for itself is left alone:
   stopping it protects nobody and pulls it, which in a deep dungeon brings a second pack. This applies
@@ -701,7 +706,7 @@ the low 16 bits only, and a raidwide that hit a tank harder than that could be r
   opened for every tankbuster BossModReborn announced and for every cast an enemy aimed at its own
   target, so Damnation and Rampart went out for a buster BossModReborn had marked as not hitting you.
   It now spends a defence that protects only you only when the hit reaches you (see "Area defence asks
-  whether the party is hit"); an announced tankbuster whose targets BossModReborn does not name still
+  whether the party is hit; your own cooldowns ask whether you are."); an announced tankbuster whose targets BossModReborn does not name still
   counts as hitting a tank.
 -  **A measured tankbuster gets the mitigation it needs** —
   `Spend only the mitigation a measured tankbuster needs`, **on by default**. When a tankbuster the
@@ -716,8 +721,8 @@ the low 16 bits only, and a raidwide that hit a tank harder than that could be r
   beyond you still go out. If a planned mitigation has not gone out by the last GCD before the hit,
   the hold opens. The plan is recomputed all the time, so a heal or a Reprisal that lands before the
   hit makes it smaller. A measured tankbuster cast at no other party member while a tankbuster marker
-  stands on you is planned like one cast at you. A set counts only if it leaves you above `The HP% for
-  tank to use invulnerability`; otherwise the plan takes the invulnerability. Reprisal joins a set only
+  stands on you is planned like one cast at you. A set counts only if it leaves you above `Use invulnerability
+  below this HP`; otherwise the plan takes the invulnerability. Reprisal joins a set only
   when no set without it survives, so it stays for the next raidwide. The plan stops pressing one
   measured round trip before the end of the cast, retries a press refused under a stun as soon as the
   stun ends, and takes the invulnerability when the presses left are too few for the cheapest set.
@@ -772,19 +777,19 @@ the low 16 bits only, and a raidwide that hit a tank harder than that could be r
   longer takes the boss off a co-tank who drops low. A Shirk that did not move the boss raises the
   bar for the rest of the fight. The manual Shirk command no longer targets you yourself.
 - **The Blackest Night** repays its 3000 MP only when the barrier is fully absorbed.
-  `BlackestNightUsage` defaults to a tankbuster, a big pull with no other mitigation, or below the
+  `When to use The Blackest Night on yourself` defaults to a tankbuster, a big pull with no other mitigation, or below the
   health threshold; in a pull it also waits until the damage you took over the barrier's duration reached
   the share its text names (`In a pull, use The Blackest Night only once the damage you take would break
   it`, **on by default**), so a soft pack keeps the MP for Edge of Shadow. On a pull it waits while a White Mage's Holy keeps the pack stunned — one GCD
   after the stun ends, longer only while a Holy is visibly being cast into the pack. The white mage
-  can hold Holy while a tank carries the barrier (`HoldHolyForBlackestNight`). It and Oblation on a
+  can hold Holy while a tank carries the barrier (`Hold Holy while a tank carries The Blackest Night`). It and Oblation on a
   low party member are not held in the burst window, and they pick their target among the members under
   their health threshold, a member just raised included: his raise protection ends with his first action, before
   the barrier would.
 - **Dark Knight: `Keep at least 3000 MP` also when Darkside runs out.** Edge of Shadow keeps what The
   Blackest Night costs, unless Dark Arts makes it free; with little MP, Darkside may lapse until there is
   enough.
-- **Living Dead and Walking Dead.** `WithholdHealingForLivingDead` is **off by default**, since RSR
+- **Living Dead and Walking Dead.** `Withhold healing under Living Dead` is **off by default**, since RSR
   also fires Living Dead as a last-ditch save: then Living Dead counts as protection nowhere RSR decides
   on healing, and the dark knight is healed normally, as the setting's text promises. With it on, a
   lowered healing threshold applies while more than two GCDs of Living Dead remain, so the death effect
@@ -809,7 +814,7 @@ the low 16 bits only, and a raidwide that hit a tank harder than that could be r
   back; at a raidwide it waits only when a tankbuster on you lands before Damnation ends. Both give way
   when a party member is about to die. Dispelling Thrill of Battle is allowed: the barrier is sized on
   the raised maximum HP.
-- **Arm's Length goes out for its Slow, not for a boss's tankbuster** (`UseArmsLengthOnPull`, all
+- **Arm's Length goes out for its Slow, not for a boss's tankbuster** (`Use Arm's Length on a pull for its Slow`, all
   four tanks, **on by default**): +20 % recast on every enemy that strikes you. A pull is the global
   "Use tank mitigation when this many enemies target you" for defensive abilities, counted on ordinary enemies only — bosses do not count;
   a slowed pack is left alone, and a BossModReborn knockback in the gap keeps it. The single-target
@@ -827,6 +832,11 @@ the low 16 bits only, and a raidwide that hit a tank harder than that could be r
   still hits him, RSR stops taking that enemy on an announcement for the rest of the fight.
   `Provoke when there is another tank in the party` does only what its text names, and `Provoke
   any enemy not on the Don't provoke list` respects the list.
+- **Provoke only for the own party.** An enemy attacking a player outside the party, or a figure such a player owns,
+  is no longer a reason to provoke - neither as an enemy on a non-tank (`Provoke when there is another tank in the
+  party`) nor as an enemy taken from a co-tank in danger; trust companions and escorts still are. Before, both asked
+  only whether the enemy's target was a tank, whoever's it was, so outside its own FATE a tank provoked enemies chasing
+  strangers.
 - **A tankbuster of several hits is planned as one.** The tankbuster table adds up what all hits of one cast take on a
   tank - also hits that land under another id or from a helper, matched to the cast by its name - and keeps the sum
   under the cast the plan reads, with the time from the first hit to the last. The plan sizes its mitigation for the sum
@@ -842,14 +852,22 @@ the low 16 bits only, and a raidwide that hit a tank harder than that could be r
 
 ## Movement safety
 
-With `Use BMR intergration to verify safety of movement actions…` (off by default):
+With `Check where movement actions land`, **on by default** (it was off and named after BossModReborn alone), RSR asks
+before every action that moves you on its own - Elusive Jump, Hell's Ingress and Egress, Hissatsu: Yaten, Displacement,
+Repelling Shot, En Avant, Smudge, Aetherial Shift, Shukuchi - BossModReborn's danger zones and, with vnavmesh running,
+whether there is floor where you land:
+- **Jumps and fixed dashes land outside danger and on floor.** The landing point is computed from the distance in the
+  effect text; Repelling Shot jumps away from the enemy. A jump over an abyss or into a hole in the arena stays out,
+  with or without a BossMod module; where vnavmesh has no mesh for the place you stand, nothing changes. On "Move
+  Forward" or "Move Back" a fixed dash waits while its landing point lies in a danger zone, for as long as the command
+  lasts ("Special state duration", 3 s by default), like every dash onto a target. "Skip the check where this movement
+  action lands (BossModReborn, vnavmesh)" in the action's settings turns it off for that action. The trace writes
+  "movement check: ... held - ...". When a nameless enemy ring without a cast - a death wall - reaches you or a party
+  member, the trace writes "arena edge: ..." once per action and area.
 - **A gap closer is not withheld when there is nothing to close** — at 0 yalms between the
   hitboxes, the distance the game shows. The check measured the line to the boss's centre, so an
   area under a large boss refused the dash, and on Summoner Crimson Strike with it.
 - **Leaps count as movement**: Dragonfire Dive, Stardiver and Forked Raiju.
-- **Backsteps and fixed dashes are checked**: Hell's Ingress and Egress, Hissatsu: Yaten,
-  Displacement and Repelling Shot go out when their landing point, computed from the distance in the
-  effect text, lies outside a danger zone. Repelling Shot jumps away from the enemy.
 
 **Gap closers that leap onto the target keep to your distance.** `Only use damaging gap closers within
 this distance` (3 yalms by default) holds for the leaps as for the dashes — Intervene, Primal Rend,
@@ -865,11 +883,6 @@ countdown, only when the target stands beyond melee range, and only to it.
 fall from a height costs no HP. The hook and its signature come from Henchman's hacks (AGPL-3.0,
 credited in the file). If the game version does not have that function, the setting switches itself
 off.
-- **Fixed dashes check where they land.** Hell's Ingress, Hell's Egress, En Avant, Smudge, Aetherial Shift and Elusive
-  Jump - the dashes without a target - went out on "Move Forward" or "Move Back" wherever they would land. With
-  BossModReborn running they now wait while the landing point lies in a danger zone, for as long as the command lasts
-  ("Special state duration", 3 s by default), like every dash onto a target already did. "Skip the check where
-  this movement action lands (BossModReborn, vnavmesh)" in the action's settings turns it off for that action.
 - **No ranged attack right after every dash to the target.** Lightning Shot after Trajectory, Writhing Snap after
   Slither, Tomahawk after Primal Rend, Piercing Talon after Stardiver or Winged Glide and Throwing Dagger after Forked
   Raiju are held for one action, as they already were after Intervene, Onslaught or Dragonfire Dive: the player stands
@@ -944,21 +957,13 @@ off.
   within such a pause. A movement key BossModReborn reports holds a spell before your character moves. Instant spells
   fill the gap. `DefenseTrace.log` writes "cast broken by moving" and what was learned; without a measurement, the rule
   is the one before.
-- **Jumps are checked for where they land, now by default, and for floor.** Before RSR uses an action that moves you
-  on its own - Elusive Jump, Hell's Egress and Ingress, Displacement, Repelling Shot, Hissatsu: Yaten, En Avant, Smudge,
-  Aetherial Shift, Shukuchi - it asks BossModReborn's danger zones and, with vnavmesh running, whether there is floor
-  where you land: a jump over an abyss or into a hole in the arena stays out, with or without a BossMod module. Where
-  vnavmesh has no mesh for the place you stand, nothing changes. The setting is now "Check where movement actions
-  land", on by default; it was off and named after BossModReborn alone. The trace writes
-  "movement check: ... held - ...". When a nameless enemy ring without a cast - a death wall - reaches you or a party
-  member, the trace writes "arena edge: ..." once per action and area.
 
 ### Gaze attacks
 
 - **RSR turns away from a gaze just before it lands.** A gaze is an action with the sheet's gaze mark, an enemy action
   of the same name (Angra Mainyu's second Mortal Gaze in the World of Darkness comes from a helper without the mark),
-  or one of the 78 gazes BossModReborn's fight modules name (Beatrice's Death Foreseen among them, 22 without the mark,
-  3 inverted). RSR keeps fighting until the measured server delay plus a frame before the gaze lands, then turns you
+  or one of the gazes and inverted gazes BossModReborn's fight modules name (Beatrice's Death Foreseen, Angra
+  Mainyu, Forgall, the Ruby Weapon and the Crucible's King Ahriman among them). RSR keeps fighting until the measured server delay plus a frame before the gaze lands, then turns you
   to the middle of the widest safe stretch through the game's own facing call, as BossModReborn does. Setting
   `Turn away from gaze attacks`, **on by default**; without a measured delay or with it off, actions that would turn
   you into the eye wait for the whole cast instead.
@@ -1000,7 +1005,9 @@ off.
   may only move for positionals, it gets full movement for the counter, and its own setting comes
   back afterwards. Positional movement waits while a counter runs.
 - **Positional movement no longer flickers with the AI on.** Once BossMod's AI takes its
-  first goal in a fight, it counts as walking until the fight ends.
+  first goal in a fight, it counts as walking until the fight ends. BossModReborn 7.5.8.16 and later run presets only
+  through the AI: a goal under one of RSR's presets does not count as the AI walking, so the positional and death
+  counter moves keep working, and a plan suspension set while RSR's preset ran is set again after clearing it.
 - **Your facing holds before a march or about-face order.** Actions that turn you or jump
   get no target while such an order is about to run out. This covers the time to reach the
   target, the cast, the lock and the measured lead.
@@ -1140,9 +1147,6 @@ off.
   wasted; Recuperate and Haelan keep the MP for one Purify unless you are in danger; actions that ignore, remove or
   halve Guard may pick a guarded target; crowd control prefers targets without immunity. Leaps carry their movement
   type and the gap closer limit; Guard, Purify, Recuperate, Elixir and Sprint pass through as you press them.
-- **Masked Carnivale: control effects go where they work.** The stage data marks enemies *immune* to a control effect,
-  and RSR read it the other way round, holding back exactly the enemies it works on. Interrupts and the Vibe Check are
-  read from the stage guides, and the set adds a filler for an enemy no damaging spell can hurt.
 - **Summoner: Searing Light stays with the burst.** It is released as soon as the summon will be
   ready by the next GCD, and the summon waits for it when it cannot go out ahead; a buff that fell
   behind is pulled back. As the only Summoner the slot ahead opens only for the burst demi (Solar
@@ -1151,7 +1155,7 @@ off.
   stood in your last Solar Bahamut window, or stands in the current one; otherwise the charge waits for
   the next Solar Bahamut, at most one demi longer. With other Summoners holding every burst phase it
   falls back to Titan — or Ifrit when you stand at your current target — and never waits for a buff
-  blocked by theirs. `PreferTitanWhileMoving` (**on by default**) brings Titan forward while you are
+  blocked by theirs. `Prefer Titan while moving` (**on by default**) brings Titan forward while you are
   moving. Which demi comes next is read from the job gauge first, then the summon button, then the
   order seen, each checked against the demi that actually comes; a source that named the wrong one is
   not asked again for the session.
@@ -1216,17 +1220,19 @@ off.
   instead of Hyosho Ranryu under Kassatsu, counted on the enemies Goka reaches; Doton only while the
   enemies live through its duration, otherwise Katon.
 - **Black Mage: Foul from two enemies**, weighed against Xenoglossy with the tooltip potencies.
-- **Black Mage: Ley Lines by default** — `Use Leylines in combat when standing still`, **on by default**. It
-  goes down once you stand still in combat with an enemy in range, keeps the second charge unless `Use both
-  stacks of Leylines automatically` is on, and waits while an enemy casts an area attack you may have to
+- **Black Mage: Ley Lines by default** — `Use Ley Lines automatically`, **on by default**. It
+  goes down once you stand still in combat, keeps the second charge for raid buffs and burst unless `Use all Ley
+  Lines charges on cooldown` is on, and waits while an enemy casts an area attack you may have to
   leave the circle for. If you place it yourself, turn the setting off.
 - **Scholar: Bio by the measured time to kill.** The ballpark estimate of `Enable ballpark DoT time-to-kill
   estimator` holds Bio back only until a time to kill is measured for the enemy.
 - **Tinctures wait for the fight or its countdown.** No rotation drinks one out of combat unless a
   countdown runs: waiting at a boss without a countdown or between two packs, a ready burst ability no
   longer sets it off before the pull.
-- **Viper:** `Experimental Pot Usage(used up to 5 seconds before SerpentsIre comes off cooldown)` (off by
-  default) also takes the potion while Serpent's Ire stands ready, so in the opener too.
+- **Viper: the tincture with Serpent's Ire.** In combat the tincture goes from 5 seconds before Serpent's Ire comes off
+  cooldown and while it stands ready, so in the opener too, wherever `Tincture usage` allows one; the Viper's own
+  switch for it is removed (see "A tincture in every burst window of a hard fight where it is ready and in your
+  inventory").
 - **Viper and Monk: "just used" no longer means "ready".** Uncoiled Fury after Serpent's Ire waits for
   Serpent's Ire instead of spending coils beside a ready one; the overcap rule still spends at the cap. The
   Monk's odd-minute Perfect Balance is no longer kept back with both charges full, and Phantom Rush no
@@ -1259,9 +1265,9 @@ off.
   pack the game no longer stuns is not held for. The same reading decides when the White Mage's other
   two Holy holds and the Dark Knight's barrier hold see nothing left to stun. Holy is held while the
   dark knight's barrier is meant to be filled (`Enemies in Holy's radius before holding` applies to
-  that hold only), and while more than half the enemies in radius are slowed (`HoldHolyWhilePackSlowed`).
+  that hold only), and while more than half the enemies in radius are slowed (`Hold Holy while the pack is slowed`).
 - **Thin Air** is only spent under real MP pressure that Lucid Dreaming cannot answer
-  (`ThinAirOnMpPressureOnly`, **on by default**). A raise still takes a charge regardless.
+  (`Thin Air only under MP pressure`, **on by default**). A raise still takes a charge regardless.
 - **Gunbreaker: cartridges go into the pack.** In a pull a cartridge goes on Fated Circle once its number of enemies is
   met, Gnashing Fang does not start against three or more, and Sonic Break goes on up to five, at four and five only
   when the target lives its whole duration by its measured time to kill, at three half of it - as The Balance's guide
@@ -1281,40 +1287,6 @@ off.
   least as much, by the tooltips of the running patch: Decimate and Chaotic Cyclone from four, Orogeny, Steel Cyclone,
   Quietus, Flood of Shadow and Impalement from three. Below that the single-target spender goes in the same place, so
   the gauge is spent as before; the area combo still holds the enemies from two on.
-- **Beastmaster calls its familiars by the situation and by what you have.** Among the ready battlehorns the familiar
-  whose Trick brings least against the enemies in combat around your target is called first, so an area familiar on a
-  pack keeps the long stint until a horn is back. When your health is falling below the line at which RSR heals you with
-  abilities, a familiar that heals you (Digest, Blood Drain) or protects you (Tempered Release or Borrow) is called first,
-  one that does neither leaves by Parting Blow for it, a healing one stays out while the danger lasts, and Scaleskin goes
-  up at once. Only the familiars on your horns and only the actions you have at your level count. New option "Choose the
-  battlehorn by the situation", on by default.
-- **Beastmaster no longer keeps a familiar out for good.** A horn set to Borrow before level 22, or to "Neither", never
-  spent One with Nature, and Parting Blow waited for it: the familiar stayed and the other horns sat idle. A horn now waits
-  only for the action it spends One with Nature on, and Borrow that cannot come yet is Tempered Release.
-- **Beastmaster no longer rushes back into danger for a finisher.** Shield Charge, Brutal Rage and Hawkish Talons carry
-  you to the target from up to 20 and 25 yalms; they now keep to "Only use damaging gap closers within this distance"
-  (3 yalms by default) and check the landing point. Risen Fall, the same 1,200 without the rush, now goes before Brutal
-  Rage, and Calamity before Hawkish Talons unless the rush reaches more enemies.
-- **A battlehorn no longer pushes back your next weaponskill.** Its 1 s summon now starts only where it ends before the
-  half second kept free ahead of the GCD; when you are in danger a healing or protecting familiar still comes at once.
-- **Soul Crush interrupts.** It goes to a caster whose cast can be interrupted first: 1,000 instead of 300, and 100 TP.
-- **Beastmaster keeps the Inner Compass turning clockwise.** When an axe opens a combo for the familiar's Trick to
-  close, it is now the axe that follows the standing heart, or with none the one before the Trick's affinity, so the
-  Trick closes an intentional combo - "greater additional damage" - instead of a plain one in most cases.
-- **Beastmaster captures familiars you do not have yet.** On the last weaponskill before such an enemy falls, Capture
-  marks it at the least HP it will have alive; the lower its HP when marked, the likelier the pact. It recognises the
-  beast from the game data and asks the game's familiar list, so a familiar you have is never tried again. New option
-  "Capture familiars you do not have yet", on by default; it costs one weaponskill per attempt.
-- **Beastmaster no longer sends a familiar away with nobody to follow.** In combat a horn's 90 s start only when its
-  familiar retreats, so the horn of the familiar out is never its replacement. Parting Blow, and a Tempered Release
-  after which the familiar leaves (Wespe's Final Sting), now go only when another horn's familiar is ready; until then
-  the familiar keeps fighting. "Only use Snarl and Challenge on Last Horn" reads the same: no other horn ready.
-- **Beastmaster counts a pack stopped as protection, and an element-only shield no longer.** In a danger, a familiar
-  whose Tempered Release stops the enemies it reaches - Stun (War Cry), Petrification (Petribreath), Deep Freeze (The
-  Ram's Voice) - is called like one that protects, when two or more enemies attack you, all within its reach, none a
-  boss and, for the stun, none stunned since its last immunity. Strut and Formic Pheromones, which lower only earth or
-  water, earth and ice damage, no longer count as protection. A Release that deals damage over time to the party
-  (Hypodermic Hustle) waits while you are in danger.
 - **Summoner keeps summoning while a follow-up is held back.** Upstream's new "Do not summon a new primal while attuned
   or holding Ifrit's/Garuda's Favor" is removed here, as is its "Dynamic primal order": the follow-ups already go first
   whenever they can, so the block only waited where movement or the Crimson Cyclone distance held one back - with that
@@ -1326,43 +1298,6 @@ off.
   Ifrit comes ahead of the configured order and both go out at once; Garuda then comes last. Not under Searing Light,
   not while moving unless "Use Crimson Cyclone when moving" is on, and not with "Use Crimson Cyclone at any range" on.
   The Cyclone never goes beyond your distance setting.
-- **Blue Mage: Moon Flute only when it pays and is safe.** Moon Flute no longer goes again every time Waning Nocturne
-  ends. It goes when the damage it adds to what falls into Waxing Nocturne - the cooldown spells ready by then, one per
-  shared recast, read from their tooltips - is more than Waning costs; just before a fight ends it costs only its own
-  GCD. The burst abilities wait for it, Whistle and Tingle go before it when Triple Trident falls into the window, and
-  the wait ends once it would cost more than the window brings (for instance while you keep moving). New option "Moon
-  Flute only when it is safe…" (on by default): no Moon Flute under tank or healer mimicry, while a party member is in
-  danger, while your own health would fall too low over the window, or while BossModReborn announces a raidwide or a
-  tankbuster on you within it. Diamondback at the end of Waxing now goes only when your health would otherwise fall
-  that low during Waning; before, it ended every window early and rooted you.
-- **Blue Mage: fixed and percentage damage by value.** RSR measures the damage one point of potency deals on your own
-  hits. 1000 Needles, Launcher and Dimensional Shift go only where they deal more than Sonic Boom in the same time;
-  none of the fixed or lethal spells goes against an enemy of higher level, and an enemy kind they have been seen to do
-  nothing to is not tried again in the session. Missile now needs "Use Low Chance abilities", as its tooltip names a
-  low chance; Launcher, whose tooltip does not, no longer does.
-- **Blue Mage: fillers, enhancers and Knight's Tours.** Sonic Boom is the filler; another spell goes before it only
-  with more potency per second over the enemies it hits, and on one target without a longer cast. Perpetual Ray is no
-  filler. Whistle no longer goes before Song of Torment, where it was lost; Whistle and Tingle now go before Triple
-  Trident (Tingle never went before). The Knight's Tours now read Bind instead of Blind, and the cycle can begin: it
-  starts against an enemy kind not seen to resist Bind or Slow. Tatami-gaeshi now counts as a stun.
-- **Blue Mage: spell chains.** Conviction Marcato now follows the fourth Winged Reprobation while Winged Redemption
-  lasts (440 instead of 220; it was never cast). Bristle goes before Matra Magic under DPS mimicry. Peripheral Synthesis
-  goes only on a target without Lightheaded on which it last landed, and Mustard Bomb follows on the Lightheaded
-  target; before, Peripheral Synthesis went ahead of every filler. The Ram's Voice goes for Ultravibration only where
-  Ultravibration can kill the target. Where you already stand within Sharpened Knife's reach, Faze, Tatami-gaeshi or
-  Bomb Toss stun first. Level 5 Petrify joins the low-chance spells, and Level 5 Death and Petrify skip enemies whose
-  level is not a multiple of five. Saintly Beam learns undead enemy kinds from its own hits and then goes against them
-  on one target too.
-- **Blue Mage: the active set improves itself from your learned spells.** New option "Improve the Blue Mage set from
-  your learned spells" (on by default). Out of combat, without a target and while RSR is on, it adds Sonic Boom where it
-  is missing, the partners of spell chains one part of which is in your set (Whistle and Tingle with Triple Trident,
-  Conviction Marcato with Winged Reprobation, Ultravibration with the Ram's Voice, the other Knight's Tour, Mustard Bomb
-  with Peripheral Synthesis, Bristle with Matra Magic or Song of Torment), and damage spells with a recast from recast
-  groups your set lacks. It uses only free slots and plain fillers RSR does not cast at your level; damage cooldowns,
-  heals, defence, movement, mimicry, raises, interrupts and every spell with an additional effect stay, and a slot changes
-  only while its spell is ready. One slot at a time; each change is written to `DefenseTrace.log`. Once you change
-  your set yourself, and inside the Masked Carnivale, RSR leaves it alone for the session. Saved sets and hotbars are
-  not touched.
 - **A tincture in every burst window of a hard fight where it is ready and in your inventory.** A tincture is for
   coming through a hard fight and ending it sooner, and it costs money. Only "Tincture usage" decides where (never,
   high-end duties - the default -, anywhere); high-end is what the game marks so: the current Savage tier, the current
@@ -1394,6 +1329,9 @@ off.
   settings being stored under one name; switching off a role action such as Swiftcast or Arm's Length
   switched it off on every such job. Each job and rotation now starts from its own defaults, and a change
   stays where you make it. Settings saved before keep their values.
+- **A rotation reads only its own settings.** When the chosen rotation of a job could not be loaded and another ran
+  in its place, that one took over the chosen one's stored values for settings of the same name, such as a Benediction
+  threshold of 15 % instead of 30 %. Each rotation now reads and writes under its own key.
 - **The full Limit Break bar is used when no other player is in the party.** New option
   `Use the Limit Break when no other player is in the party`, on by default: in Duty Support or with a
   Trust, the job's Limit Break of the full bar (the level the game names for your class). Before, the
@@ -1467,8 +1405,8 @@ off.
   Black Mage now uses Xenoglossy (or Foul where it hits harder) and, in Astral Fire, a Firestarter
   Fire III before Scathe. Polyglot was otherwise held until it overflowed while Scathe took the GCD for
   800 MP; the Powerdox rotation used nothing.
-- **Retrace on by default.** `Use Retrace when out of Leylines in combat and standing still` is now on
-  in both Black Mage rotations: once you stand outside your Ley Lines in combat, Retrace brings the
+- **Retrace on by default.** `Use Retrace when outside Ley Lines` is now on
+  in the Black Mage rotation: once you stand outside your Ley Lines in combat, Retrace brings the
   circle back under you while it still lasts beyond the next GCD, never right after placing it.
 - **No ranged attack while closing in.** A Samurai, Dragoon, Ninja, Reaper or Viper running at its
   target no longer throws its ranged attack when the first melee hit is only a moment away: it waits
@@ -1482,48 +1420,189 @@ off.
   two charges would not both stand full before it; then one goes now and the other is back for Starry
   Muse. With the burst off RSR never presses Starry Muse, and Striking Muse had waited for it for the
   rest of the fight.
+- **Sage: Phlegma ahead of Dyskrasia.** In a pack Dyskrasia took every GCD, so Phlegma never came and its charges
+  overflowed, although at three enemies a Phlegma deals 1380 potency against Dyskrasia's 510. Phlegma now comes after
+  the Pneuma checks and waits behind an active Eukrasia; its overcap check reads the charges from the game.
 - **Combust and Eukrasian Dosis on the move.** When no spell with a cast time can start and Lightspeed,
   Toxikon or Phlegma are not there, the Astrologian puts Combust and the Sage Eukrasian Dosis on again
   before they are due, instead of leaving the GCD empty - while at most half their duration is left
   (each MP then buys at least as much as a Malefic or a Dosis), on a target that outlives it, and not
   while `Use GCD heals when there's nothing else to do` would heal.
-- **Transformed in a deep dungeon, RSR attacks with the form.** As Manticore, Succubus, Kuribu,
-  Dreadnaught or Bomb your job's actions are locked, and RSR used to do nothing until the form ended.
-  It now uses the form's attack the game allows - Pummel, Void Fire II, Heavenly Judge, Wrecking Ball
-  where enough enemies stand or Rotosmash, Big Burst - through the duty rotation "Deep Dungeon"
-  (`Use duty actions`). Rocky Roll, the Mudball's 25-yalm dash, goes only on a move-forward command.
-  Each transformation writes a line to `DefenseTrace.log` naming the attacks the game allowed.
-- **Alone in a deep dungeon, RSR uses the pomanders that keep you alive.** New option `Use the deep
-  dungeon's pomanders against bosses and in danger when alone`, on by default, for every job: Steel,
-  Strength and Haste against a boss - before the pull once it stands in sight, so their lock costs no
-  attack in the fight - and, when you are about to die, Raising while none is active, then Witching on
-  an enemy that attacks you within its 20 yalms, once until you have left that danger. Never in a party,
-  since the stock is shared. Before, Steel and Raising stayed in the stock while the boss hit and the run
-  ended. Each use and each refusal writes a line to `DefenseTrace.log`.
-- **Alone in a deep dungeon, RSR uses magicite, demiclones and incense.** New option `Use the deep
-  dungeon's magicite, demiclones and incense against bosses and in danger when alone`, on by default,
-  after the pomanders: when you are about to die, Inferno, Crag or Vortex Magicite - or Poisonfruit
-  Incense off a boss floor - so the floor's enemies fall and you stand invulnerable for 10 s; against a
-  boss in combat Elder Magicite or a demiclone (Unei, then Onion Knight, then Doga); Barkbalm Incense
-  before a boss pull, so you enter with double HP. Mazeroot stays with you. Which stone a slot holds is
-  read from the dungeon's status data, else from the game sheets; once per floor `DefenseTrace.log` notes
-  what each slot was read as.
-- **A set per Masked Carnivale stage, on your click.** With the Carnivale briefing open as a Blue Mage,
-  the window `RSR - Masked Carnivale set` shows the spells Blue Academy's guide (mage.blue) names as
-  required and recommended for the chosen stage - the first one you have learned of each point, for a
-  filler example you lack a learned spell of the same element - and which are missing. `Apply` puts the
-  missing ones into your active set: free slots first, then from the last slot back the slots holding a
-  spell the guide does not name. Nothing changes without the click, and the set improver leaves the set
-  alone afterwards. The stage name shows beside the briefing's; two buttons switch the stage.
-- **Weaknesses and immunities of the Carnivale enemies count.** In the Masked Carnivale each filler is
-  weighed against Sonic Boom with what its target does to it, as the briefing lists it: nothing against
-  an immune enemy, double against a weak one. Against Zipacna (weak to water) RSR now casts Water Cannon
-  for 400 instead of Sonic Boom for 210; against an enemy immune to wind and weak to ice a learned ice
-  spell goes instead of Water Cannon at plain damage. The doubling is measured from your own hits once a
-  weak and a plain one have landed in the stage. `Don't use aspected actions on enemies immune to that
-  aspect` now also reads the attack type, so a physical spell no longer goes against an enemy immune to
-  it. The set window adds a filler for each element an enemy of the stage is weak to that the guide
-  does not name, and says which enemies are immune to a proposed spell.
+- **Items and actions the game refuses in this place are no longer chosen.** RSR read only refusals of the moment –
+  recast, no item, a status. A potion usable only in its own content stood ready everywhere else: as a Beastmaster
+  without a healer, RSR chose the Pilgrim's Potion of Pilgrim's Traverse 17 times in five areas, every 2.5 s while your
+  HP fell, and it never healed. RSR now reads the game's refusals for a place – not usable here, only in PvP, not in PvP,
+  only in duels or Frontline – for every item and action. When the game still refuses an item, `DefenseTrace.log`
+  names the item, the area and the game's answer, once per item and area.
+- **An enemy that parries your side waits while another can be attacked.** A hit from a side an enemy's Directional
+  Parry guards deals nothing: on the first Crucible board twelve of your attacks on the bone knight from its front came
+  to 0 in 11 s. RSR now passes such an enemy over while you stand on a guarded side and another enemy can be attacked,
+  for every job; it stays a target when it is the only one, when it targets you, and for area attacks. You are not moved.
+- **Reaper: Harvest Moon out of melee reach without Death's Design.** Upstream's new "Only use Harvest Moon on a target
+  with Death's Design" now holds only in melee reach. Out of it Harvest Moon is the ranged GCD of a Reaper who has to
+  keep away, and it no longer waits for a debuff that can only be applied in melee.
+- **An item counts as refused when the game refuses the quality RSR sends.** RSR blocked an item only when the game
+  refused both its normal and its high quality. An Ultra-Potion refused as normal ("You do not have that item.") passed
+  on the answer for a high quality you did not hold, and RSR chose it again in the same area – each try took a weave a
+  defence or another potion could have had. RSR now asks about the quality it sends, as for the Phoenix Down.
+- **A kill rule holds while the other enemy cannot be targeted.** Enemies that must fall together (the tablitaurs of
+  board 2, the lamias) or only after another (morpho and abaddon, the myconids while the mindflayer lives) counted only
+  while they could be targeted. The elder tablitaur cannot be targeted for 26 s of its Endless Swing; RSR let the
+  younger one go then and brought it to 176 HP before the elder came back, about 3 s from its fall and the elder's
+  enrage. Every enemy alive that has been targetable in the area now counts, targetable at the moment or not; the
+  invisible helpers that carry the tablitaurs' names (six with 44 HP in each fight) never were and do not count. The
+  trace says "it is gone" only when it is.
+- **The pair's reserve keeps the highest stream measured.** The reserve a member waits at is half the survivor's
+  window times your stream, read from the enemies' health histories. A history begins anew when its enemy regains
+  health, and the stream could fall from 155 to 12 HP per second in under a second: on board 2 the elder was released
+  at 526 HP, and the younger fell 0.85 s before the end of its Endless Slashes. The stream now keeps its highest value
+  while a member of the pair lives.
+- **The pair's reserve allows for the way to the survivor.** With the pair standing apart, the time to reach the
+  survivor came out of its window and the reserve did not cover it. The reserve is now your stream over half of what
+  is left of the window after the way: the distance less your job's range and the survivor's hitbox, at your speed –
+  BossModReborn's, else measured on your last movement of at least a GCD. A ranged job in reach has no way.
+- **The King Ahriman piece's hourglass is broken only when it is safe.** Breaking the final hourglass makes the roulette
+  needle's next beat fire Death along it, and its Doom kills; left alone, Death fires when its cast ends. RSR now puts
+  the hourglass before every other enemy, and once it is hit holds every attack on it - area attacks too - while a press
+  could break it on a beat that points into your half. It reads the needle's heading and beat from the game, measures the
+  round trip of your presses, and lets go when gear makes you immune to Doom, when the needle is not readable, or when
+  waiting would outlast the cast. Setting "Kill rules of known fights".
+- **Adds that run to their boss are met, not chased.** RSR recognises enemies that run to another enemy: in combat with
+  you, looking at none of you and closing in on the main enemy - which stays the main enemy while it cannot be targeted,
+  as the Ogre while its wisps march. An attacker running at you looks at you and is not taken for one. Where a kind
+  arrives and whether its arrival hits you, RSR learns from the first one that gets there. Of equally urgent enemies, the
+  one nearest to you comes first, so you meet the Ogre's wisps instead of running after the one that arrives next. Before
+  the first of them arrives and blows up - a GCD ahead once its kind's arrival is learned, as soon as it is seen running
+  before that - the Beastmaster snarls so the familiar's Cover takes the blast and its Vulnerability Up, unless the next
+  loss would fell the familiar.
+
+- **The AoE settings hold for every area that hits enemies.** Assize, Macrocosmos and Lord of Crowns deal damage to
+  all nearby enemies and count as attacks now, so `AoE usage` set to Off stops them and they spare an enemy no area may
+  touch, such as a sleeping one. `Don't pull new enemies with AoE` is asked by every area, those around you included
+  (Overpower, Total Eclipse, Holy and every other), and by a rotation that skips the minimum enemy count.
+- **Earthly Star no longer pulls new packs.** A friendly ground area that also damages enemies, such as Earthly Star,
+  is not placed where its area holds an enemy that is not fighting yet and that the pull guard protects. RSR moves it to
+  the party member spot that covers the most members and pulls nothing; with no such spot it waits. This holds for
+  every job and every rotation.
+- **A placed Earthly Star goes off before a wandering enemy walks in.** The star stands up to 20 s and bursts by itself
+  on every enemy in reach. Where the pull guard spares enemies not fighting yet, the Astrologian sets it off while such
+  an enemy is still outside and would reach its edge within a GCD; a star placed by hand counts too.
+- **Areas spare the enemies your engage setting does not attack.** With "Previously engaged targets (non-tanks)", or
+  the default in a party, no area reaches an enemy that is not fighting yet and that RSR would not attack itself; a
+  priority target, or an object RSR attacks anyway, stays in reach. With "All targets that are in range for any
+  abilities (Tanks/Autoduty)" only "Don't pull new enemies with AoE" decides.
+- **No fight opened while a ready check waits for an answer.** Out of combat and without a countdown, RSR attacks no
+  enemy that is not fighting yet while a party member has not answered a ready check - whatever the engage setting or
+  a priority rule allows. A countdown is the signal to pull. `DefenseTrace.log` writes "pull: RSR opened ..." whenever
+  RSR's own action opens a fight, with the engage setting, countdown and ready check. A ready check counts as open only
+  from its start message until "Ready check complete", the fight or a zone change, so a finished one no longer holds
+  your first attack for minutes.
+- **Why a tincture did not come.** When the rule holds a tincture in a fight, the trace says why, once per pull:
+  "Tincture usage" allows none in this content, none of your job's kind is in the bags, the one you hold is switched
+  off in the item list, or it waits for a later burst.
+- **Phantom Aim waits for your burst** (Occult Crescent, Phantom Ranger). With "Hold Phantom Aim for your burst while
+  that costs no use in the fight", **on by default**, it waits for your job's next burst when the time your target has
+  left gives the same number of Aims either way, so each lands in a burst and none is lost. RSR reads your burst from
+  where your rotation asks for the tincture, for every job, and learns its cadence in your fights; the tincture's own
+  rule reads the same. In a short fight, or before two bursts were seen in one fight, Aim goes as before.
+- **Phantom attacks wait for your burst on every job (Occult Crescent).** "Save Phantom Attacks for class specific
+  damage bonus?" held them only for jobs whose rotation states a burst window of its own; for 13 of 21 jobs it never
+  held. For those jobs the ready phantom abilities now wait for the burst RSR reads from where your rotation asks for
+  the tincture, when none of them loses a use over the time your target has left. The trace writes "phantom attacks:
+  held for the burst ...".
+- **Reaper waits for Radiant Finale again.** "> Release Perfectio under other raid buffs" no longer missed the bard's Radiant Finale on
+  the party.
+- **Burst buffs no longer run into a downtime.** Where BossMod's module predicts a downtime and its end, an own damage
+  buff waits for the boss to come back when the downtime would fall inside its window and waiting costs no use before
+  the target dies. Alone it waits for any such downtime; in a group only when the downtime begins within one GCD, as long
+  as RSR does not yet measure when the group's raid buffs come. The trace writes "downtime hold: ...".
+- **No charges lost when the boss dies.** A cooldown with charges that waits only so as not to waste them now goes when
+  the boss, the last enemy in range, will fall before its charges are full and before your next burst. Not for heals,
+  protection or movement. The trace writes "fight end: ... charges released".
+- **Area attacks count only who lives to be hit.** An enemy that dies, by its estimated time to kill, before an area
+  attack lands - its cast and the rest of the GCD - no longer counts toward the number of enemies the area needs. A
+  Holy III that would have landed on two, because the third fell during the cast, becomes Glare.
+- **Area attacks at a row of training dummies.** The dummies next to the one you hit counted as enemies not fighting
+  yet, so every area that grazed them waited: at the dummies in Living Memory the samurai left Ogi Namikiri and Zanshin
+  unused after Ikishoten and stood up to 28 s with auto-attacks only: with Zanshin ready but blocked, the samurai saved
+  its Kenki up to 100, and every combo weaponskill refused itself against the overflow. Now the Kenki above Zanshin's
+  cost is spent while Zanshin waits. A training dummy never fights and pulls nothing;
+  areas hit past it as at a single dummy. When no weaponskill or spell comes for longer than a GCD although one could,
+  the trace now writes "gcd idle: ..." with what was chosen and why each one was refused.
+- **A pull without a countdown is prepared like one with it.** Attacking an enemy in the open world, in a dungeon or at a
+  dummy, RSR now first uses what the rotation prepares at the end of a countdown, as long as it deals no damage and does
+  not move you: the samurai opens with Meikyo Shisui and then Gekko instead of Hakaze, the machinist with Reassemble, the
+  dancer with Standard Step. The first damaging weaponskill or spell follows. Not for the ninja. The trace writes
+  "pull prepared: ...".
+- **Melee: BossMod walks you into the side your next weaponskill needs.** When the next weaponskill needs rear or flank,
+  you stand elsewhere and True North does not cover it, RSR switches on BossMod's automatic movement with its positional
+  goal until that weaponskill is pressed: BossMod walks you 0.5 yalms inside the side by its own
+  pathfinding and stops. Not while BossMod's AI moves you, another BossMod preset is active, a gaze is due or the target
+  faces you. A hit while you are walked there, or a miss on the side, stops it for that target; a second one for the
+  area. Needs BossMod; it adds the BossMod preset RSR Positionals. Setting: "Move into positionals through BossMod", on by
+  default. The trace writes "positional move: ...".
+- **When an action cannot go, another one comes.** An action the game refuses when pressed - out of sight, a status that
+  forbids it, a target it cannot be used on - is left out of the choice until the game takes it again, so the rotation's
+  next action follows at once instead of the same press failing frame after frame. And when the rotation's own conditions
+  hold back every weaponskill or spell for longer than a GCD, the strongest one the game takes goes, with every safety
+  check kept: the samurai's Kenki stall at the dummy would have cost one GCD instead of 28 seconds. Not during mudras,
+  Ten Chi Jin or dance steps, not for limited jobs, not in PvP. The trace writes "dynamic rotation: ...".
+- **White mage: a lily while moving instead of an early Dia.** While you move and no spell can start, a lily (Afflatus
+  Rapture, else Afflatus Solace) now goes before Dia refreshed with time left, as long as two lilies are ready and no
+  raidwide is announced; one lily stays for healing. Lilies grow back on time, so this costs no heal over the fight and
+  each one brings Afflatus Misery a step closer. Setting: "Use a lily instead of an early Dia while moving", on by
+  default.
+- **Black mage: the fork's rules on the new rotation.** The black mage now plays upstream's new rotation, and it keeps
+  what the fork's did: when you move or no spell can start, Paradox, Xenoglossy or Foul, Thunder, Triplecast or
+  Swiftcast and a Firestarter Fire III in Astral Fire come before Scathe, also while BossMod's AI moves you or a
+  knockback runs; Foul only where it hits harder than Xenoglossy on the enemies it reaches; Addle in both defense
+  branches; Retrace on by default. Between two packs it refills Umbral Ice, hearts and MP with Umbral Soul. Its count of
+  enemies for Flare and Foul now uses RSR's one check for enemies not fighting yet: with "Don't pull new enemies with
+  AoE" on, an enemy casting at the ground or a row of training dummies no longer turns the area spells into single
+  target ones.
+- **Dragoon: Life Surge on Heavens' Thrust and Drakesbane in the burst.** Under Battle Litany both charges went to
+  whichever finisher came next, Wheeling Thrust or Lance Barrage included, while Heavens' Thrust and Drakesbane followed
+  in the same window. A lesser finisher now takes Life Surge only when Battle Litany ends before the next weaponskill.
+- **Distances read from the target being fought (Churin).** The Churin summoner measured Crimson Cyclone's reach, and the Churin
+  dark knight Disesteem's, from the target of their last use; before the first use that read as out of reach, and
+  Disesteem went at the first chance in the burst.
+
+## Beastmaster and the Crucible
+
+- **Beastmaster calls its familiars by the situation and by what you have.** Among the ready battlehorns the familiar
+  whose Trick brings least against the enemies in combat around your target is called first, so an area familiar on a
+  pack keeps the long stint until a horn is back. When your health is falling below the line at which RSR heals you with
+  abilities, a familiar that heals you (Digest, Blood Drain) or protects you (Tempered Release or Borrow) is called first,
+  one that does neither leaves by Parting Blow for it, a healing one stays out while the danger lasts, and Scaleskin goes
+  up at once. Only the familiars on your horns and only the actions you have at your level count. New option "Choose the
+  battlehorn by the situation", on by default.
+- **Beastmaster no longer keeps a familiar out for good.** A horn set to Borrow before level 22, or to "Neither", never
+  spent One with Nature, and Parting Blow waited for it: the familiar stayed and the other horns sat idle. A horn now waits
+  only for the action it spends One with Nature on, and Borrow that cannot come yet is Tempered Release.
+- **Beastmaster no longer rushes back into danger for a finisher.** Shield Charge, Brutal Rage and Hawkish Talons carry
+  you to the target from up to 20 and 25 yalms; they now keep to "Only use damaging gap closers within this distance"
+  (3 yalms by default) and check the landing point. Risen Fall, the same 1,200 without the rush, now goes before Brutal
+  Rage, and Calamity before Hawkish Talons unless the rush reaches more enemies.
+- **A battlehorn no longer pushes back your next weaponskill.** Its 1 s summon now starts only where it ends before the
+  half second kept free ahead of the GCD; when you are in danger a healing or protecting familiar still comes at once.
+- **Soul Crush interrupts.** It goes to a caster whose cast can be interrupted first: 1,000 instead of 300, and 100 TP.
+- **Beastmaster keeps the Inner Compass turning clockwise.** When an axe opens a combo for the familiar's Trick to
+  close, it is now the axe that follows the standing heart, or with none the one before the Trick's affinity, so the
+  Trick closes an intentional combo - "greater additional damage" - instead of a plain one in most cases.
+- **Beastmaster captures familiars you do not have yet.** On the last weaponskill before such an enemy falls, Capture
+  marks it at the least HP it will have alive; the lower its HP when marked, the likelier the pact. It recognises the
+  beast from the game data and asks the game's familiar list, so a familiar you have is never tried again. New option
+  "Capture familiars you do not have yet", on by default; it costs one weaponskill per attempt.
+- **Beastmaster no longer sends a familiar away with nobody to follow.** In combat a horn's 90 s start only when its
+  familiar retreats, so the horn of the familiar out is never its replacement. Parting Blow, and a Tempered Release
+  after which the familiar leaves (Wespe's Final Sting), now go only when another horn's familiar is ready; until then
+  the familiar keeps fighting. "Only use Snarl and Challenge on Last Horn" reads the same: no other horn ready.
+- **Beastmaster counts a pack stopped as protection, and an element-only shield no longer.** In a danger, a familiar
+  whose Tempered Release stops the enemies it reaches - Stun (War Cry), Petrification (Petribreath), Deep Freeze (The
+  Ram's Voice) - is called like one that protects, when two or more enemies attack you, all within its reach, none a
+  boss and, for the stun, none stunned since its last immunity. Strut and Formic Pheromones, which lower only earth or
+  water, earth and ice damage, no longer count as protection. A Release that deals damage over time to the party
+  (Hypodermic Hustle) waits while you are in danger.
 - **A dungeon's danger is remembered (Beastmaster).** Where a danger came, RSR keeps the area and the highest
   level it came at (`DangerousAreas.json`, tab `Dangerous areas`). Entering it again at that level or lower,
   the battlehorns take one more familiar that heals or protects from the first pull, not only after the first
@@ -1558,12 +1637,19 @@ off.
   the combo count, Kinship and the instincts now come from the gauge layout Dalamud ships, not from a copy
   with fixed offsets. After a patch that moves them, the Beastmaster keeps choosing axes, horns and combos
   from the right values as soon as Dalamud updates.
-- **Snarl and Challenge over the window they share.** The two share one 15 s recast, so whoever holds the
-  enemies after a swap holds them for all of it. No Snarl now goes onto a familiar whose damage taken
-  per second while holding, over that window, or its largest hit would fell it; Challenge takes the
-  enemies back only when you would stay above your HP floor for the window, and Snarl goes when you
-  would not but the familiar would. Rates are measured per fight, per familiar, and fall back to the
-  enemies' measured damage before one has held for a GCD.
+- **Snarl and Challenge where the fight takes place (Crucible).** The two have recasts of their own (15 s each), and
+  an enemy walks to whoever holds it while the familiar barely moves. Whoever holds after a swap holds until the relief
+  that really comes: after you pulled an enemy, until it has arrived and the familiar can take it over within your
+  reach, or with the familiar too far away until the target dies; without a known time to kill there is no pull. No
+  Snarl goes onto a familiar whose damage taken per second while holding, over that time, or its largest hit would
+  fell it; Challenge takes the enemies back only when you would stay above your HP floor, and Snarl goes when you
+  would not but the familiar would. Rates are measured per fight, per familiar, and fall back to the enemies' measured
+  damage before one has held for a GCD.
+- **Challenge brings your target to you (Crucible).** When the familiar holds your target out of your reach and you
+  came no closer for a GCD, Challenge pulls it to you. A Snarl by your thresholds waits while that pull is open and
+  does not send your target out of your reach unless the familiar stands within reach of you or of the target. An enemy
+  kind that does not come closer after a pull, or stays by you after a Snarl, ends the pull or the hold for that kind
+  in the area; the trace says so ("pull-in: ...", "Snarl check: ...").
 - **Familiars by the situation now work.** The familiar catalog was never built: RSR looked for the
   link from a familiar to its actions in the wrong two columns of the game data. Every rule that picks
   a horn by the situation - a healing or protecting familiar when you are in danger, the area familiar
@@ -1713,9 +1799,11 @@ off.
   named counts until the fight is told, so a familiar that only hits the weakness of enemies that
   come later is held at the pull as well.
 - **Goal of a run: Level, Safe win, Score (Crucible).** The team window offers the goals that hold on this board and
-  stores your choice (`Goal of a Crucible run`). Level fills every place below the board's cap, or the next board's
-  recommended rank where higher, lowest rank first; Safe win takes the lowest team that passes safely; Score the
-  strongest, as few as are not endangered. On the board every goal plays safe, then for points. Level is offered only
+  stores your choice (`Goal of a Crucible run (also the three buttons of the team window)`, **Level by default**).
+  Level fills every place below the board's cap, or the next board's recommended rank where higher, lowest rank first;
+  Safe win plays for a safe win, then the best score, then familiars that still level; Score for the most points. Which
+  team size Safe win and Score take stands under "The team size follows the board's measured runs". On the board every
+  goal plays safe, then for points. Level is offered only
   while a familiar of known rank stands below that limit, Score without a familiar on the cap only while its team is
   measured not endangered. On the horn screen a familiar below the board's recommended rank fights only when fewer
   others live than horns.
@@ -1739,9 +1827,10 @@ off.
   protective items; when none adds safety a damage item or buff, never gear that harms you. `Take` takes
   it; with a Thief's Knife the window stays open for the second pick.
 - **The board's damage items and buffs (Crucible).** With `Use the board's damage items and buffs:
-  damage on a pack once a fight, all of them in the final fight (Crucible only)`, **on by default**,
+  each in the fight where it does the most, all of them in the final fight (Crucible only)`, **on by default**,
   RSR throws a fang or Celestial Sand on your target: every one in the final fight, the most worth
-  first; in any other fight one, once it hits more enemies than your target. An enemy weak to its
+  first; in any other fight one that does at least as much there as in the best fight still to come (see "Crucible
+  items are spent over the whole board" and "Damage items go where they spare you the most HP"). An enemy weak to its
   element counts the measured weakness bonus more. In the final fight - the board's items are lost
   after the run - it first uses on you every potion or item that grants you a status (strength, magic,
   intensity, evasion, haste, TP, Life Siphon), never one that inflicts a status on you.
@@ -1761,8 +1850,8 @@ off.
   team one familiar at a time; nothing changes without the click, and you confirm the team yourself.
 - **Who rests with you at a Crucible campsite.** A rest shares its healing - alone you recover 90% of
   your HP, with one familiar each 45%, with two each 30%. With `Pick who rests with you at a Crucible
-  campsite (Crucible only)`, **on by default**, RSR selects familiars only when you still come out at
-  full HP, so you never come out worse than resting alone; then as many as bring them the most HP, up
+  campsite (Crucible only)`, **on by default**, RSR selects familiars while your HP after the rest still
+  carry the heaviest way to the next campsite (see "More familiars rest with you at a campsite"); then as many as bring them the most HP, up
   to what the campsite allows: those not fallen, not at full HP and not fed (resting ends a feed), the
   most hurt first. It reads the share from the game's prompt once it is open. A selection you change
   by hand stays; resting or leaving is your click. A window `RSR - Crucible campsite` now shows that
@@ -1788,15 +1877,14 @@ off.
 - **What to buy in a Crucible shop.** With `Recommend what to buy in a Crucible shop (Crucible only)`,
   **on by default**, a small window `RSR - Crucible shop` lists what to buy and why while a board's
   shop is open, safety first as far as your tokens and slots go: a second life while you hold none;
-  cover against each status of the board's fights that ends in death (Doom); protective and healing
-  gear, the choice that leaves you the most HP after a stretch of fights between campsites ending with
-  the heaviest - measured from your fights: the damage you took by kind, your own healing and the
-  fights between campsites - so the Ring of Curing goes ahead of armour where fights wear you down,
-  and armour ahead of it where a campsite comes before each fight; then cover against the board's
-  other statuses that cost safety (Paralysis, Poison); healing items; protective items. Never feed,
+  cover against each status of the board's fights that ends in death (Doom); cover against the board's
+  other statuses that cost safety (Paralysis, Poison); then, until a fight is measured, protective gear
+  by the effective HP it gives you, healing items, protective items, and from then on gear, healing
+  items and protective items together on one scale ("The shop weighs gear and items on one scale"). Never feed,
   never gear that harms you (such as Thunder Axe or Wind Mask). A piece that slows you says so. `Buy`
   buys the list row by row; when the game asks, your answer decides. Without the click RSR buys
-  nothing.
+  nothing. What the shop sells, and that it never sells for nothing, stands under "The shop sells for you
+  (Crucible)".
 - **Feed for the final fight.** Below the shop list the window recommends one feed for each familiar of
   RSR's plan for the final fight - healers and protectors first - from the feed on offer that suits its
   kin, by how much longer it keeps the familiar standing there: maximum HP, HP restored on eating,
@@ -1806,57 +1894,18 @@ off.
   feed it yourself.
 - **Snarl and Challenge are on by default (Crucible).** Without a tank the enemies attack only you,
   and your fall ends the run, while a fallen familiar costs only that familiar. `Use Snarl and
-  Challenge based on your HP and your familiar's HP (Crucible only)` is now **on by default**, still on
-  the last horn only. Challenge now also takes the damage back as soon as the familiar holds no more
-  HP than the largest hit a familiar took in this fight, so the next such hit does not fell it.
+  Challenge based on your HP and your familiar's HP (Crucible only)` is now **on by default**, and so is
+  `Only use Snarl and Challenge on Last Horn`: Snarl goes on the last horn only. Challenge comes on every
+  horn as soon as the familiar would fall before Challenge is ready again - by its measured loss while
+  holding, at least its largest hit in this fight - and you would stay above your HP floor, since a
+  fallen familiar misses every fight left on the board, and it
+  brings your target to you when the familiar holds it out of your reach. On the other horns no Snarl
+  relieves you afterwards, so that pull goes only while your HP carry the target until it dies.
 - **A familiar that covers you stays (Crucible).** After Snarl - pressed by you or by `Use Snarl and
   Challenge …` - the familiar takes all damage meant for you for 45 s. RSR no longer sends it off with
   Parting Blow, or with a Tempered Release after which it leaves, to call the next horn while that cover
   lasts; the cover ends with its time, with Challenge or with the familiar's fall. The next horn comes
   up to 45 s later. `DefenseTrace.log` notes the hold once per cover.
-
-- **Items and actions the game refuses in this place are no longer chosen.** RSR read only refusals of the moment –
-  recast, no item, a status. A potion usable only in its own content stood ready everywhere else: as a Beastmaster
-  without a healer, RSR chose the Pilgrim's Potion of Pilgrim's Traverse 17 times in five areas, every 2.5 s while your
-  HP fell, and it never healed. RSR now reads the game's refusals for a place – not usable here, only in PvP, not in PvP,
-  only in duels or Frontline – for every item and action. When the game still refuses an item, `DefenseTrace.log`
-  names the item, the area and the game's answer, once per item and area.
-- **An enemy that parries your side waits while another can be attacked.** A hit from a side an enemy's Directional
-  Parry guards deals nothing: on the first Crucible board twelve of your attacks on the bone knight from its front came
-  to 0 in 11 s. RSR now passes such an enemy over while you stand on a guarded side and another enemy can be attacked,
-  for every job; it stays a target when it is the only one, when it targets you, and for area attacks. You are not moved.
-- **Apokalypsis and Chelonian Gate run their full channel.** When you pressed either as a Blue Mage, RSR's next action
-  ended it ("Effect ends upon using another action or moving"). RSR now keeps them as it keeps the Machinist's
-  Flamethrower: Apokalypsis while an enemy stands within its range before you, Chelonian Gate while it stands. Healing,
-  defence, interrupts, cleanses, raises, provokes, knockback guards, Divine Cataract out of the gate and whatever you
-  press still go. Each such channel's end is written to `DefenseTrace.log` with how long it ran.
-- **Deep dungeon stones are read by their place in the dungeon's list.** A slot's value names the kind counted from 1 in
-  the dungeon's list of stones, not a row of a sheet. In Pilgrim's Traverse every slot read as nothing, so no incense was
-  ever burned when alone; in Heaven-on-High and Eureka Orthos the old reading matched only because their lists start
-  at 1. Pilgrim's Traverse: 1 Barkbalm, 2 Mazeroot, 3 Poisonfruit, measured in the owner's run.
-- **Reaper: Harvest Moon out of melee reach without Death's Design.** Upstream's new "Only use Harvest Moon on a target
-  with Death's Design" now holds only in melee reach. Out of it Harvest Moon is the ranged GCD of a Reaper who has to
-  keep away, and it no longer waits for a debuff that can only be applied in melee.
-- **An item counts as refused when the game refuses the quality RSR sends.** RSR blocked an item only when the game
-  refused both its normal and its high quality. An Ultra-Potion refused as normal ("You do not have that item.") passed
-  on the answer for a high quality you did not hold, and RSR chose it again in the same area – each try took a weave a
-  defence or another potion could have had. RSR now asks about the quality it sends, as for the Phoenix Down.
-- **A kill rule holds while the other enemy cannot be targeted.** Enemies that must fall together (the tablitaurs of
-  board 2, the lamias) or only after another (morpho and abaddon, the myconids while the mindflayer lives) counted only
-  while they could be targeted. The elder tablitaur cannot be targeted for 26 s of its Endless Swing; RSR let the
-  younger one go then and brought it to 176 HP before the elder came back, about 3 s from its fall and the elder's
-  enrage. Every enemy alive that has been targetable in the area now counts, targetable at the moment or not; the
-  invisible helpers that carry the tablitaurs' names (six with 44 HP in each fight) never were and do not count. The
-  trace says "it is gone" only when it is.
-- **The pair's reserve keeps the highest stream measured.** The reserve a member waits at is half the survivor's
-  window times your stream, read from the enemies' health histories. A history begins anew when its enemy regains
-  health, and the stream could fall from 155 to 12 HP per second in under a second: on board 2 the elder was released
-  at 526 HP, and the younger fell 0.85 s before the end of its Endless Slashes. The stream now keeps its highest value
-  while a member of the pair lives.
-- **The pair's reserve allows for the way to the survivor.** With the pair standing apart, the time to reach the
-  survivor came out of its window and the reserve did not cover it. The reserve is now your stream over half of what
-  is left of the window after the way: the distance less your job's range and the survivor's hitbox, at your speed –
-  BossModReborn's, else measured on your last movement of at least a GCD. A ranged job in reach has no way.
 - **A familiar left out after a fight goes before the next one.** A familiar that ended a fight without One with
   Nature stayed out until the next pull, left there by Parting Blow, and only the call after it brought a Release or
   Borrow. Out of combat, RSR now sends it away with the pet command Away – a retreat outside of combat starts no recast
@@ -1870,7 +1919,7 @@ off.
   at 6 and 7 %. The stage is the beast's own difficulty, and the best moment to mark is the last safe one at every
   stage, so no rule needs it. Two weaves and four chat lines per beast are free again; Capture is unchanged.
 - **Leaving a board is not a change of the horns by hand.** The game clears the horns after each fight on a board; RSR
-  saw the cleared horns on leaving as your change, wrote "battlehorns changed by hand to None" after every board and set
+  saw the cleared horns on leaving as your change, wrote "battlehorns changed by hand to ..." with empty horns after every board and set
   no familiars until the next fight ended, so a fight outside right after a board began with empty horns. RSR now
   follows the horns on the board without judging them.  Since 7.58 the game puts the horns from before the board
   back when you leave; that first change shows exactly them and is not taken as yours either.
@@ -1916,12 +1965,14 @@ off.
   as before, and once an item has gone everything does. Among safe ways the route takes the one with more points (an
   enemy space 250, an elite space 800), then, while the bonus stands, the one safe without items. The trace names when
   items are kept, when they go again and when the bonus falls.
-- **The team recommendation takes as few familiars as the score rewards and the board allows.** A team of 6 or 7, 4 or
-  5, or 1 to 3 familiars gives 1,250, 2,500 or 4,250 points ("In Unterzahl"); the recommendation filled every board to
-  its limit. RSR now learns per board what each use of a familiar cost, the largest seen for each rank, and recommends
-  the smallest of those sizes that holds every familiar it needs for the weaknesses, healing and interrupts and on
-  whose familiars but one every measured use fits, largest first, without one falling. Until a run on the board was measured it recommends the full team; the window says
-  which and why.
+- **The team size follows the board's measured runs.** A team of 6 or 7, 4 or 5, or 1 to 3 familiars gives 1,250,
+  2,500 or 4,250 points ("In Unterzahl"). Each board keeps its last five runs; a run counts as won only when its final
+  fight ends on the board with you alive. A size's odds are the share of those runs its fighters' health carries;
+  Score takes, among sizes winning more than half, the most points in a won run. Safe win starts from Score's team and
+  shrinks only to a size a finished run without a fall measured to carry; measured safe, it takes a one-kin team
+  measured safe too, or fills the places behind the core with familiars still below the level limit while the team
+  stays measured safe. The core is roles first, then the strongest hitter per weakness, then health. Until a run on
+  the board was measured it recommends the full team; the window and a trace line say which size and why.
 - **A team of one kin where one does as much.** A team of only one kin gives 750 points ("Freund der …"). Where the
   familiars of one kin hit every weakness of the board the mixed team hits, heal and protect as much and interrupt
   where it does, under the same size rule, the recommendation takes that team; levelling swaps only within the kin.
@@ -2019,14 +2070,8 @@ off.
   fight's other enemies, even when another of its kind had hit already: a second Aetheric Charge stood like an average
   enemy. It now counts with the danger its kind showed in this area - each enemy measured until it fell -; only enemies
   that stood in the target list count, not hidden helpers carrying a boss's name.
-- **The King Ahriman piece's hourglass is broken only when it is safe.** Breaking the final hourglass makes the roulette
-  needle's next beat fire Death along it, and its Doom kills; left alone, Death fires when its cast ends. RSR now puts
-  the hourglass before every other enemy, and once it is hit holds every attack on it - area attacks too - while a press
-  could break it on a beat that points into your half. It reads the needle's heading and beat from the game, measures the
-  round trip of your presses, and lets go when gear makes you immune to Doom, when the needle is not readable, or when
-  waiting would outlast the cast. Setting "Kill rules of known fights".
 - **The way window plans a flight.** With a Beastly Smokebomb held, the way window weighs fighting and fleeing at each
-  enemy space ahead and names the fight to flee ("Flee the fight at move 5 with a smoke bomb"); elites and bosses cannot
+  enemy space ahead and names the fight to flee ("Flee the fight at move N with a smoke bomb"); elites and bosses cannot
   be fled. While the Coward's Knife is worn it tells you to take the escape when offered. A treasure counts two items
   with the Thief's Knife. On the shop scale a smoke bomb counts the heaviest enemy fight on the way no bomb you hold
   covers, the Coward's Knife its chance on the others.
@@ -2078,51 +2123,6 @@ off.
   with its learned load (one never measured as heavy as your heaviest), plus what you miss now, less the healing you
   hold. Covers against the board's statuses that cost control or deal
   damage over time now come before this scale.
-- **Adds that run to their boss are met, not chased.** RSR recognises enemies that run to another enemy: in combat with
-  you, looking at none of you and closing in on the main enemy - which stays the main enemy while it cannot be targeted,
-  as the Ogre while its wisps march. An attacker running at you looks at you and is not taken for one. Where a kind
-  arrives and whether its arrival hits you, RSR learns from the first one that gets there. Of equally urgent enemies, the
-  one nearest to you comes first, so you meet the Ogre's wisps instead of running after the one that arrives next. Before
-  the first of them arrives and blows up - a GCD ahead once its kind's arrival is learned, as soon as it is seen running
-  before that - the Beastmaster snarls so the familiar's Cover takes the blast and its Vulnerability Up, unless the next
-  loss would fell the familiar.
-
-- **The AoE settings hold for every area that hits enemies.** Assize, Macrocosmos and Lord of Crowns deal damage to
-  all nearby enemies and count as attacks now, so `AoE usage` set to Off stops them and they spare an enemy no area may
-  touch, such as a sleeping one. `Don't pull new enemies with AoE` is asked by every area, those around you included
-  (Overpower, Total Eclipse, Holy and every other), and by a rotation that skips the minimum enemy count.
-- **Earthly Star no longer pulls new packs.** A friendly ground area that also damages enemies, such as Earthly Star,
-  is not placed where its area holds an enemy that is not fighting yet and that the pull guard protects. RSR moves it to
-  the party member spot that covers the most members and pulls nothing; with no such spot it waits. This holds for
-  every job and every rotation.
-- **Areas spare the enemies your engage setting does not attack.** With "Previously engaged targets (Non-Tanks)", or
-  the default in a party, no area reaches an enemy that is not fighting yet and that RSR would not attack itself; a
-  priority target, or an object RSR attacks anyway, stays in reach. With "All targets that are in range for any
-  abilities (Tanks/Autoduty)" only "Don't pull new enemies with AoE" decides.
-- **No fight opened while a ready check waits for an answer.** Out of combat and without a countdown, RSR attacks no
-  enemy that is not fighting yet while a party member has not answered a ready check - whatever the engage setting or
-  a priority rule allows. A countdown is the signal to pull. `DefenseTrace.log` writes "pull: RSR opened ..." whenever
-  RSR's own action opens a fight, with the engage setting, countdown and ready check. A ready check counts as open only
-  from its start message until "Ready check complete", the fight or a zone change, so a finished one no longer holds
-  your first attack for minutes.
-- **Why a tincture did not come.** When the rule holds a tincture in a fight, the trace says why, once per pull:
-  "Tincture usage" allows none in this content, none of your job's kind is in the bags, the one you hold is switched
-  off in the item list, or it waits for a later burst.
-- **Phantom Aim waits for your burst** (Occult Crescent, Phantom Ranger). With "Hold Phantom Aim for your burst while
-  that costs no use in the fight", **on by default**, it waits for your job's next burst when the time your target has
-  left gives the same number of Aims either way, so each lands in a burst and none is lost. RSR reads your burst from
-  where your rotation asks for the tincture, for every job, and learns its cadence in your fights; the tincture's own
-  rule reads the same. In a short fight, or before two bursts were seen in one fight, Aim goes as before.
-- **Aggro control of its own in deep dungeons.** Three options under Deep dungeon, **on by default**, leave every other
-  content as it was. *Heals that also deal damage don't pull new enemies:* Assize, Macrocosmos and Pneuma wait while
-  they would hit an enemy that is not fighting yet, except while a party member is about to die. *Damage doesn't pull
-  new enemies:* no area of yours reaches a resting enemy - the caster's Sleep included - and during a fight RSR picks no
-  resting enemy as a new target; the enemy you pull yourself stays your target. *Put further enemies that attack your
-  party to sleep:* a healer or caster whose party two or more enemies attack sleeps the ones nobody fights with Repose
-  or Sleep, renews a sleep just before it runs out while an awake enemy is fought, spares every sleeping enemy with its
-  areas and attacks it only when no awake enemy is left; a kind that resists is learned. A caster's Sleep goes on the
-  enemy whose area puts the most attackers to sleep and cuts short the fewest sleeps already running. "Don't pull new
-  enemies with AoE" also sees every resting enemy in an area now, not only those RSR would attack.
 - **Beastmaster combo chains longer than one combo.** With "Keep Rally and Rallying Cheer to carry a combo chain on",
   **on by default**, Rally and Rallying Cheer wait outside a chain while their stacks can still grow, and in a chain the
   one whose skill can then follow refills - Rallying Cheer for Trick, Rally for an axe - so that skill completes the
@@ -2143,19 +2143,12 @@ off.
   of it and what a critical hit adds, both measured from your own hits. The shop and treasure window name it; on the
   safety scale it counts for the enemy auto-attacks a faster team takes fewer of. Physical Damage Dealt on a feed no
   longer reads as damage of every kind.
-- **Phantom attacks wait for your burst on every job (Occult Crescent).** "Save Phantom Attacks for class specific
-  damage bonus?" held them only for jobs whose rotation states a burst window of its own; for 13 of 21 jobs it never
-  held. For those jobs the ready phantom abilities now wait for the burst RSR reads from where your rotation asks for
-  the tincture, when none of them loses a use over the time your target has left. The trace writes "phantom attacks:
-  held for the burst ...".
 - **A finisher on a pack (Beastmaster).** From level 50, on a pack that lives long enough for your TP to reach 250,
   the axes now wait and Brutal Rage or its kin hits every enemy around your target, when that is worth more than the
   axes and their combos. An axe hits one enemy with 4 potency per TP, a finisher every enemy within 6 yalms of the
   target with 1,200, and each combo is weighed with the damage your own combos dealt. Trick waits with the axes
   outside a chain, so it pairs with the finisher. In your runs no finisher came at all. Setting: "Hold the axes for a
   finisher on a pack while it is worth more", on by default. The trace writes "bst finisher: axes held ...".
-- **Reaper waits for Radiant Finale again.** "Perfectio on raid buffs" no longer missed the bard's Radiant Finale on
-  the party.
 - **Spoils after a fight (Crucible).** A window "RSR - Crucible spoils" now shows which spoils to take and why. It
   says "Take all" when everything fits and nothing costs more than it brings. It names a piece to leave when your
   slots are full, when you already wear it, when it would harm you, or when gear would cost the bonus Mit leeren
@@ -2181,7 +2174,9 @@ off.
 - **The shop sells for you (Crucible).** "Sell and buy" sells what the list sells, then buys; the game still asks before each
   sale, and RSR stops if it asks about another piece. In the last shop before the final fight, pieces that do nothing
   there, such as a spare Blessed Horn with every familiar alive, are sold without a purchase. An item is not sold
-  this way while Economic Ethos stands, and nothing is sold while Habitual Hoarder is at stake.
+  this way while Economic Ethos stands, and nothing is sold while Habitual Hoarder is at stake. A shop never sells a
+  piece it bought in the same visit, and the last shop sells a piece that could still act in the final fight without a
+  purchase only where the sale makes the tokens reach Rolling in Riches.
 - **The shop trades (Crucible).** A held piece can pay for a better offer in the same visit, several
   trades go in one visit, and several held pieces can be sold together for one or more
   purchases. In the last shop, trades also count for points.
@@ -2208,68 +2203,113 @@ off.
   too. RSR now uses a held Blessed Horn on it between fights, familiars of the final fight's
   plan first, and checks that the horn was taken. The shop buys a horn when a familiar is down,
   and keeps one while fights before the final fight remain.
-- **Challenge saves a familiar on every horn (Crucible).** With `Only use Snarl and Challenge on Last Horn`
-  on, Snarl and Challenge still take the hits off a familiar that the next hit would fell, on
-  every horn.
 - **New familiars level (Crucible).** A familiar that has never been in a run counts as rank 1 when you
   level, so a freshly caught one joins the team.
 - **The Crawling Piece first only while it binds you (Crucible).** "Crucible of the Unbroken - Siren logic" put the Crawling Piece
   ahead of every enemy all the time. Its bind lasts until it falls, so it still comes first while it holds you; unbound,
   the most dangerous enemy comes first, as everywhere else. The trace writes "crucible siren: bound - ..." once per bind.
-- **Burst buffs no longer run into a downtime.** Where BossMod's module predicts a downtime and its end, an own damage
-  buff waits for the boss to come back when the downtime would fall inside its window and waiting costs no use before
-  the target dies. Alone it waits for any such downtime; in a group only when the downtime begins within one GCD, as long
-  as RSR does not yet measure when the group's raid buffs come. The trace writes "downtime hold: ...".
-- **No charges lost when the boss dies.** A cooldown with charges that waits only so as not to waste them now goes when
-  the boss, the last enemy in range, will fall before its charges are full and before your next burst. Not for heals,
-  protection or movement. The trace writes "fight end: ... charges released".
-- **Area attacks count only who lives to be hit.** An enemy that dies, by its estimated time to kill, before an area
-  attack lands - its cast and the rest of the GCD - no longer counts toward the number of enemies the area needs. A
-  Holy III that would have landed on two, because the third fell during the cast, becomes Glare.
-- **Area attacks at a row of training dummies.** The dummies next to the one you hit counted as enemies not fighting
-  yet, so every area that grazed them waited: at the dummies in Living Memory the samurai left Ogi Namikiri and Zanshin
-  unused after Ikishoten and stood up to 28 s with auto-attacks only: with Zanshin ready but blocked, the samurai saved
-  its Kenki up to 100, and every combo weaponskill refused itself against the overflow. Now the Kenki above Zanshin's
-  cost is spent while Zanshin waits. A training dummy never fights and pulls nothing;
-  areas hit past it as at a single dummy. When no weaponskill or spell comes for longer than a GCD although one could,
-  the trace now writes "gcd idle: ..." with what was chosen and why each one was refused.
-- **A pull without a countdown is prepared like one with it.** Attacking an enemy in the open world, in a dungeon or at a
-  dummy, RSR now first uses what the rotation prepares at the end of a countdown, as long as it deals no damage and does
-  not move you: the samurai opens with Meikyo Shisui and then Gekko instead of Hakaze, the machinist with Reassemble, the
-  dancer with Standard Step. The first damaging weaponskill or spell follows. Not for the ninja. The trace writes
-  "pull prepared: ...".
-- **Melee: BossMod walks you into the side your next weaponskill needs.** When the next weaponskill needs rear or flank,
-  you stand elsewhere and True North does not cover it, RSR switches on BossMod's automatic movement with its positional
-  goal until that weaponskill is pressed: BossMod walks you 0.5 yalms inside the side by its own
-  pathfinding and stops. Not while BossMod's AI moves you, another BossMod preset is active, a gaze is due or the target
-  faces you. A hit while you are walked there, or a miss on the side, stops it for that target; a second one for the
-  area. Needs BossMod; it adds the BossMod preset RSR Positionals. Setting: "Move into positionals through BossMod", on by
-  default. The trace writes "positional move: ...".
-- **When an action cannot go, another one comes.** An action the game refuses when pressed - out of sight, a status that
-  forbids it, a target it cannot be used on - is left out of the choice until the game takes it again, so the rotation's
-  next action follows at once instead of the same press failing frame after frame. And when the rotation's own conditions
-  hold back every weaponskill or spell for longer than a GCD, the strongest one the game takes goes, with every safety
-  check kept: the samurai's Kenki stall at the dummy would have cost one GCD instead of 28 seconds. Not during mudras,
-  Ten Chi Jin or dance steps, not for limited jobs, not in PvP. The trace writes "dynamic rotation: ...".
-- **White mage: a lily while moving instead of an early Dia.** While you move and no spell can start, a lily (Afflatus
-  Rapture, else Afflatus Solace) now goes before Dia refreshed with time left, as long as two lilies are ready and no
-  raidwide is announced; one lily stays for healing. Lilies grow back on time, so this costs no heal over the fight and
-  each one brings Afflatus Misery a step closer. Setting: "Use a lily instead of an early Dia while moving", on by
-  default.
-- **Black mage: the fork's rules on the new rotation.** The black mage now plays upstream's new rotation, and it keeps
-  what the fork's did: when you move or no spell can start, Paradox, Xenoglossy or Foul, Thunder, Triplecast or
-  Swiftcast and a Firestarter Fire III in Astral Fire come before Scathe, also while BossMod's AI moves you or a
-  knockback runs; Foul only where it hits harder than Xenoglossy on the enemies it reaches; Addle in both defense
-  branches; Retrace on by default. Between two packs it refills Umbral Ice, hearts and MP with Umbral Soul. Its count of
-  enemies for Flare and Foul now uses RSR's one check for enemies not fighting yet: with "Don't pull new enemies with
-  AoE" on, an enemy casting at the ground or a row of training dummies no longer turns the area spells into single
-  target ones.
-- **Dragoon: Life Surge on Heavens' Thrust and Drakesbane in the burst.** Under Battle Litany both charges went to
-  whichever finisher came next, Wheeling Thrust or Lance Barrage included, while Heavens' Thrust and Drakesbane followed
-  in the same window. A lesser finisher now takes Life Surge only when Battle Litany ends before the next weaponskill.
-- **Distances read from the target being fought (Churin).** The Churin summoner measured Crimson Cyclone's reach, and the Churin
-  dark knight Disesteem's, from the target of their last use; before the first use that read as out of reach, and
-  Disesteem went at the first chance in the burst.
+
+## Blue Mage and the Masked Carnivale
+
+- **Masked Carnivale: control effects go where they work.** The stage data marks enemies *immune* to a control effect,
+  and RSR read it the other way round, holding back exactly the enemies it works on. Interrupts and the Vibe Check are
+  read from the stage guides, and the set adds a filler for an enemy no damaging spell can hurt.
+- **Blue Mage: Moon Flute only when it pays and is safe.** Moon Flute no longer goes again every time Waning Nocturne
+  ends. It goes when the damage it adds to what falls into Waxing Nocturne - the cooldown spells ready by then, one per
+  shared recast, read from their tooltips - is more than Waning costs; just before a fight ends it costs only its own
+  GCD. The burst abilities wait for it, Whistle and Tingle go before it when Triple Trident falls into the window, and
+  the wait ends once it would cost more than the window brings (for instance while you keep moving). New option "Moon
+  Flute only when it is safe…" (on by default): no Moon Flute under tank or healer mimicry, while a party member is in
+  danger, while your own health would fall too low over the window, or while BossModReborn announces a raidwide or a
+  tankbuster on you within it. Diamondback at the end of Waxing now goes only when your health would otherwise fall
+  that low during Waning; before, it ended every window early and rooted you.
+- **Blue Mage: fixed and percentage damage by value.** RSR measures the damage one point of potency deals on your own
+  hits. 1000 Needles, Launcher and Dimensional Shift go only where they deal more than Sonic Boom in the same time;
+  none of the fixed or lethal spells goes against an enemy of higher level, and an enemy kind they have been seen to do
+  nothing to is not tried again in the session. Missile now needs "Use Low Chance abilities", as its tooltip names a
+  low chance; Launcher, whose tooltip does not, no longer does.
+- **Blue Mage: fillers, enhancers and Knight's Tours.** Sonic Boom is the filler; another spell goes before it only
+  with more potency per second over the enemies it hits, and on one target without a longer cast. Perpetual Ray is no
+  filler. Whistle no longer goes before Song of Torment, where it was lost; Whistle and Tingle now go before Triple
+  Trident (Tingle never went before). The Knight's Tours now read Bind instead of Blind, and the cycle can begin: it
+  starts against an enemy kind not seen to resist Bind or Slow. Tatami-gaeshi now counts as a stun.
+- **Blue Mage: spell chains.** Conviction Marcato now follows the fourth Winged Reprobation while Winged Redemption
+  lasts (440 instead of 220; it was never cast). Bristle goes before Matra Magic under DPS mimicry. Peripheral Synthesis
+  goes only on a target without Lightheaded on which it last landed, and Mustard Bomb follows on the Lightheaded
+  target; before, Peripheral Synthesis went ahead of every filler. The Ram's Voice goes for Ultravibration only where
+  Ultravibration can kill the target. Where you already stand within Sharpened Knife's reach, Faze, Tatami-gaeshi or
+  Bomb Toss stun first. Level 5 Petrify joins the low-chance spells, and Level 5 Death and Petrify skip enemies whose
+  level is not a multiple of five. Saintly Beam learns undead enemy kinds from its own hits and then goes against them
+  on one target too.
+- **Blue Mage: the active set improves itself from your learned spells.** New option "Improve the Blue Mage set from
+  your learned spells" (on by default). Out of combat, without a target and while RSR is on, it adds Sonic Boom where it
+  is missing, the partners of spell chains one part of which is in your set (Whistle and Tingle with Triple Trident,
+  Conviction Marcato with Winged Reprobation, Ultravibration with the Ram's Voice, the other Knight's Tour, Mustard Bomb
+  with Peripheral Synthesis, Bristle with Matra Magic or Song of Torment), and damage spells with a recast from recast
+  groups your set lacks. It uses only free slots and plain fillers RSR does not cast at your level; damage cooldowns,
+  heals, defence, movement, mimicry, raises, interrupts and every spell with an additional effect stay, and a slot changes
+  only while its spell is ready. One slot at a time; each change is written to `DefenseTrace.log`. Once you change
+  your set yourself, and inside the Masked Carnivale, RSR leaves it alone for the session. Saved sets and hotbars are
+  not touched.
+- **A set per Masked Carnivale stage, on your click.** With the Carnivale briefing open as a Blue Mage,
+  the window `RSR - Masked Carnivale set` shows the spells Blue Academy's guide (mage.blue) names as
+  required and recommended for the chosen stage - the first one you have learned of each point, for a
+  filler example you lack a learned spell of the same element - and which are missing. `Apply` puts the
+  missing ones into your active set: free slots first, then from the last slot back the slots holding a
+  spell the guide does not name. Nothing changes without the click, and the set improver leaves the set
+  alone afterwards. The stage name shows beside the briefing's; two buttons switch the stage.
+- **Weaknesses and immunities of the Carnivale enemies count.** In the Masked Carnivale each filler is
+  weighed against Sonic Boom with what its target does to it, as the briefing lists it: nothing against
+  an immune enemy, double against a weak one. Against Zipacna (weak to water) RSR now casts Water Cannon
+  for 400 instead of Sonic Boom for 210; against an enemy immune to wind and weak to ice a learned ice
+  spell goes instead of Water Cannon at plain damage. The doubling is measured from your own hits once a
+  weak and a plain one have landed in the stage. `Don't use aspected actions on enemies immune to that
+  aspect` now also reads the attack type, so a physical spell no longer goes against an enemy immune to
+  it. The set window adds a filler for each element an enemy of the stage is weak to that the guide
+  does not name, and says which enemies are immune to a proposed spell.
+- **Apokalypsis and Chelonian Gate run their full channel.** When you pressed either as a Blue Mage, RSR's next action
+  ended it ("Effect ends upon using another action or moving"). RSR now keeps them as it keeps the Machinist's
+  Flamethrower: Apokalypsis while an enemy stands within its range before you, Chelonian Gate while it stands. Healing,
+  defence, interrupts, cleanses, raises, provokes, knockback guards, Divine Cataract out of the gate and whatever you
+  press still go. Each such channel's end is written to `DefenseTrace.log` with how long it ran.
+
+## Deep dungeons
+
+- **Transformed in a deep dungeon, RSR attacks with the form.** As Manticore, Succubus, Kuribu,
+  Dreadnaught or Bomb your job's actions are locked, and RSR used to do nothing until the form ended.
+  It now uses the form's attack the game allows - Pummel, Void Fire II, Heavenly Judge, Wrecking Ball
+  where enough enemies stand or Rotosmash, Big Burst - through the duty rotation "Deep Dungeon"
+  (`Use duty actions`). Rocky Roll, the Mudball's 25-yalm dash, goes only on a move-forward command.
+  Each transformation writes a line to `DefenseTrace.log` naming the attacks the game allowed.
+- **Alone in a deep dungeon, RSR uses the pomanders that keep you alive.** New option `Use the deep
+  dungeon's pomanders against bosses and in danger when alone`, on by default, for every job: Steel,
+  Strength and Haste against a boss - before the pull once it stands in sight, so their lock costs no
+  attack in the fight - and, when you are about to die, Raising while none is active, then Witching on
+  an enemy that attacks you within its 20 yalms, once until you have left that danger. Never in a party,
+  since the stock is shared. Before, Steel and Raising stayed in the stock while the boss hit and the run
+  ended. Each use and each refusal writes a line to `DefenseTrace.log`.
+- **Alone in a deep dungeon, RSR uses magicite, demiclones and incense.** New option `Use the deep
+  dungeon's magicite, demiclones and incense against bosses and in danger when alone`, on by default,
+  after the pomanders: when you are about to die, Inferno, Crag or Vortex Magicite - or Poisonfruit
+  Incense off a boss floor - so the floor's enemies fall and you stand invulnerable for 10 s; against a
+  boss in combat Elder Magicite or a demiclone (Unei, then Onion Knight, then Doga); Barkbalm Incense
+  before a boss pull, so you enter with double HP. Mazeroot stays with you. Which stone a slot holds is
+  read from the dungeon's status data, else from the game sheets; once per floor `DefenseTrace.log` notes
+  what each slot was read as.
+- **Deep dungeon stones are read by their place in the dungeon's list.** A slot's value names the kind counted from 1 in
+  the dungeon's list of stones, not a row of a sheet. In Pilgrim's Traverse every slot read as nothing, so no incense was
+  ever burned when alone; in Heaven-on-High and Eureka Orthos the old reading matched only because their lists start
+  at 1. Pilgrim's Traverse: 1 Barkbalm, 2 Mazeroot, 3 Poisonfruit, measured in the owner's run.
+- **Aggro control of its own in deep dungeons.** Three options under Deep dungeon, **on by default**, leave every other
+  content as it was. *Heals that also deal damage don't pull new enemies:* Assize, Macrocosmos and Pneuma wait while
+  they would hit an enemy that is not fighting yet, except while a party member is about to die. *Damage doesn't pull
+  new enemies:* no area of yours reaches a resting enemy - the caster's Sleep included - and during a fight RSR picks no
+  resting enemy as a new target; the enemy you pull yourself stays your target. *Put further enemies that attack your
+  party to sleep:* a healer or caster whose party two or more enemies attack sleeps the ones nobody fights with Repose
+  or Sleep, renews a sleep just before it runs out while an awake enemy is fought, spares every sleeping enemy with its
+  areas and attacks it only when no awake enemy is left; a kind that resists is learned. A caster's Sleep goes on the
+  enemy whose area puts the most attackers to sleep and cuts short the fewest sleeps already running. "Don't pull new
+  enemies with AoE" also sees every resting enemy in an area now, not only those RSR would attack.
 
 ## Seeing what the rules decide
 
@@ -2353,7 +2393,7 @@ off.
   full reasoning stays in the documentation.
 - **Item settings in one place.** The fork's potion and item settings stand with the game items under Item Usage.
 
-## Frame time
+## Frame time and stability
 
 RSR keeps only the visual effects it reads — the stack, spread and tankbuster markers and the lock-on
 markers — instead of every effect of every character, checks whether a status is your own without searching the object table per
@@ -2362,7 +2402,7 @@ alliance content, where 24 or 48 players' effects used to be walked several time
 
 **No crash from RSR's windows at a loading screen.** When RSR rebuilt its window fonts after a zone change - at
 character select or a teleport - a font still being drawn could already be released, and the game crashed in the
-control window. RSR uses RebornMaterial 7.5.7.5, which keeps each font until the frame is drawn.
+control window. RSR uses a RebornMaterial (7.5.7.5 or later) that keeps each font until the frame is drawn.
 
 - **Less stutter on the first pull of a session.** The first fight of a session held single frames for 21 to 64 ms,
   never with a garbage collection: .NET compiles each method on its first call, on the game's thread. RSR now compiles
@@ -2374,15 +2414,14 @@ control window. RSR uses RebornMaterial 7.5.7.5, which keeps each font until the
   serves both raise-protection checks. A store of held tankbuster help no longer grows over a session. The debug window
   no longer throws for an action id the sheet does not hold.
   The fork's own members of DataCenter, ObjectHelper, StatusHelper and CustomRotation_OtherInfo moved into partial files
-  per concept (for example `DataCenter.AreaDamage.cs`); no signature changed. Fork lines inside those upstream files went
-  from 7,088 to 1,431.
+  per concept (for example `DataCenter.AreaDamage.cs`); no signature changed.
 - **The cost line names the decision work the gate throws away.** After each fight: how many cycles, and how much of the
   rotation step's time, fell where nothing could be pressed anyway (a cast past the lead, the animation lock).
 - **No fault in RSR's code reaches the game.** Every hook RSR places runs only the game's original outside a guard that
   catches every fault, and reports a fault once per place ("hook fault"). Board windows of the Crucible are read
   through Dalamud's SafeMemory; a board whose way leads back no longer overflows the stack; taking over other tools'
   lock functions runs on the next frame instead of inside the game's action update.
-- **More code structure.** The fork's own members of 27 more upstream classes moved into partial files per concept; no
+- **More code structure.** The fork's own members of further upstream classes moved into partial files per concept; no
   signature changed.
 
 - **No crash at the first action after loading, nor at a figure that left the game.** Two lists built on start-up
@@ -2396,7 +2435,24 @@ control window. RSR uses RebornMaterial 7.5.7.5, which keeps each font until the
   damaging status skipped none; one without cast data ended the target update for that frame, so the raise, cleanse,
   provoke and interrupt targets stayed a frame old. It now reads only figures that carry cast data.
 
+## Defects of the original
+
+Defects of upstream's code that were costing something in the fight, fixed here:
+
+| Site | What happened in the fight |
+|---|---|
+| Black mage, Thunder | From level sync 92 a fresh area DoT was cut short on every cast |
+| Red mage, Impact | Impact never fired |
+| Reaper and Viper | Leg Sweep and Arm's Length were given up to the combo gate, and the role default then took them ungated anyway |
+| Nine dispatch overrides | Defensive and healing calls silently continued in the wrong chain |
+| Restricted DoT guard | Targets excluded from DoTs got them anyway |
+| Movement abilities | Double call, in the wrong order against the duty rotation |
+
 ## For rotation authors
+
+Release by release since 7.5.6.9+wsh1, every change to the public surface that a derived rotation has to act on - a
+public or protected member added, changed or removed, or behaviour of the base classes it inherits - stands in
+`CHANGELOG.md`. The standing picture:
 
 - `BeastmasterRotation` gains what the Crucible windows read: `CrucibleTreasureOffers` (each treasure offer as a
   `CrucibleOfferVerdict` with its verdict), `CrucibleTeamSizeNote` and `CrucibleRouteWhy`.
@@ -2417,49 +2473,15 @@ control window. RSR uses RebornMaterial 7.5.7.5, which keeps each font until the
   someone else is raising; the area heal flags rise ahead of an announced hit only when it endangers
   someone; `CustomRotation.TankbusterOnMe` asks whom BossModReborn's tankbuster hits;
   `DefensiveValues` reads four more mitigation phrasings and the trait-set reductions, and rates a status
-  by its own text. RotationSolver.Basic references ECommons 3.2.1.26 (see `CHANGELOG.md`).
+  by its own text.
 - `TargetType.Tankbuster` and `TargetType.BeAttacked` follow whom a tankbuster is aimed at;
   `CustomRotation.HelpTankbusterTarget` puts an action on another member a tankbuster is aimed at.
   `Configs.SleepToStopAreaCasts` and `SleepInterruptWatch` carry the sleep on an enemy's area cast.
-  `DataCenter.AnyLivingRaiser` counts the alliance under `RaiseType.AllOutOfDuty`. The members upstream
-  7.5.7.5 removed are listed in `CHANGELOG.md` under 7.5.7.6+wsh1.
+  `DataCenter.AnyLivingRaiser` counts the alliance under `RaiseType.AllOutOfDuty`.
 - `CanUse` refuses a defence aimed at the player with no effect radius while the hit that opened the
   defence does not reach him (`ProtectsOnlyYouAndTheHitMissesYou`), and a rated defence aimed at him
   while the tankbuster plan holds them (`HeldForTheInvulnerability`) — in a derived rotation as in the
   shipped ones.
-- 7.5.7.8+wsh1 (details in `CHANGELOG.md`): `DataCenter.AnyLivingHealer` and `UnhealedUnderAttack`;
-  `CustomRotation.GcdHealsAllowed`; `WhiteMageRotation.LiturgyTriggersLeft` also counts a learned series
-  whose first hit an enemy cast announces; an area share of 0 in
-  `OtherConfiguration.HostileCastingAreaPotential` is a landing measured without damage, no entry means
-  unrated; `TargetType.Tankbuster` and `TargetType.BeAttacked` prefer the least protected of several
-  targets; `SleepInterruptWatch` counts a stop only when no effect follows; `Configs.SwiftcastBuffer` and
-  `Configs.TargetColor` are removed.
-- 7.5.7.10+wsh1 (details in `CHANGELOG.md`): `CustomRotation.HotAgainstDotByJob` and `TryHotAgainstDot`,
-  `TargetType.HotAgainstDot` and `Configs.HotAgainstDot`; `ActionConfig.ShouldCheckTargetStatus` is back;
-  `UseBurstMedicine` refuses out of combat without a countdown; `SleepInterruptWatch` stops every cast known
-  to be stoppable; `PhoenixDownItem` waits for a cast it can finish; `TankbusterHelp` for a measured
-  tankbuster by its size; `TryChargedBarrierAtCap`, `FlamethrowerFits`, `BardRotation.SongDuration`,
-  `IsTimeToKillMeasured`, `MonkRotation.PerfectBalanceMaxStacks` and `RiddleOfFireDueWithinPerfectBalance`,
-  `CustomRotation.LastWeaponskillOnTarget`; `ICooldown.JustUsedAfter` is false for an action not used;
-  `Configs.Migrate` keeps stored values across a version change; RebornMaterial 7.5.7.2.
-- 7.5.7.13+wsh1 (details in `CHANGELOG.md`): `RotationSolver.Basic` is folded into `RotationSolver` (upstream 7.5.7.11),
-  `latest.zip` carries no `RotationSolver.Basic.dll`; no cast meets a learned status that damages every action
-  (`NoCastingStatus`, `ActionPenaltyCasts.json`); the single-target stretch asks the target the defense has chosen; area
-  hits are learned unmitigated (`AreaPotentialUnmitigated.json`) and read under the mitigation standing; every running
-  heal over time lowers the heal thresholds; the corrected time to kill is kept for enemies
-  (`CustomRotation.IsTimeToKillMeasured`, `LastWeaponskillOnTarget`), with `CustomRotation.HoldCostsUse`; damage keeps the
-  raise's MP (`Configs.KeepMpForRaise`); `CustomRotation.HitSeriesHitsLeft` and `MultiHitAhead` for every healer.
-
-**Defects of the original that were costing something in the fight:**
-
-| Site | What happened in the fight |
-|---|---|
-| Black mage, Thunder | From level sync 92 a fresh area DoT was cut short on every cast |
-| Red mage, Impact | Impact never fired |
-| Reaper and Viper | Leg Sweep and Arm's Length were given up to the combo gate, and the role default then took them ungated anyway |
-| Nine dispatch overrides | Defensive and healing calls silently continued in the wrong chain |
-| Restricted DoT guard | Targets excluded from DoTs got them anyway |
-| Movement abilities | Double call, in the wrong order against the duty rotation |
 - **latest.zip holds the plugin and nothing else.** The release package of 7.5.7.13+wsh1 also carried the build's source
   generator (5.7 MB, never loaded), and a local build packed whatever earlier builds had left in its output folder, such
   as the old RotationSolver.Basic.dll. The package is now made from a fixed list - the plugin, its manifest, ECommons

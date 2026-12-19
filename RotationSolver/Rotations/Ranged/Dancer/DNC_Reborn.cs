@@ -76,8 +76,8 @@ public sealed class DNC_Reborn : DancerRotation
 			return true;
 		}
 
-		// The partner is dead, weakened by a raise, or no longer the best choice (concept 15, V5):
-		// end the partnership so Closed Position below picks again.
+		// The partner is dead, weakened by a raise, or no longer the best choice (concept 01, DNC, "Tanzpartner neu
+		// wählen"): end the partnership so Closed Position below picks again.
 		if (DancePartnerNeedsChange(DancePartnerName) && EndingPvE.CanUse(out act))
 		{
 			return true;

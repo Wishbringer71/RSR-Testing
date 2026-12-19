@@ -1,6 +1,6 @@
 # BLM — Abhängigkeitsmatrix
 
-Erzeugt von `.github/scripts/audit/generate_action_matrix.py` am 2026-12-06; nicht von Hand bearbeiten. Methode und Grenzen: `docs/rotation-flow/14-action-dependency-matrix.md`.
+Erzeugt von `.github/scripts/audit/generate_action_matrix.py` am 2026-12-16; nicht von Hand bearbeiten. Methode und Grenzen: `docs/rotation-flow/14-action-dependency-matrix.md`.
 
 - Basisrotation: `BlackMageRotation`
 - Rotation: `RotationSolver/Rotations/Magical/BlackMage/BLM_Reborn.cs`
@@ -8,7 +8,7 @@ Erzeugt von `.github/scripts/audit/generate_action_matrix.py` am 2026-12-06; nic
 
 ## Nutzung
 
-direkt: 34 · nur gelesen: 6
+direkt: 40
 
 | Stufe | Aktion | Id | Art | Nutzung |
 |---|---|---|---|---|
@@ -36,18 +36,18 @@ direkt: 34 · nur gelesen: 6
 | Job | Freeze (`FreezePvE`) | 159 | Spell | direkt |
 | Job | High Blizzard II (`HighBlizzardIiPvE`) | 25795 | Spell | direkt |
 | Job | High Fire II (`HighFireIiPvE`) | 25794 | Spell | direkt |
-| Job | High Thunder (`HighThunderPvE`) | 36986 | Spell | nur gelesen |
-| Job | High Thunder II (`HighThunderIiPvE`) | 36987 | Spell | nur gelesen |
+| Job | High Thunder (`HighThunderPvE`) | 36986 | Spell | direkt |
+| Job | High Thunder II (`HighThunderIiPvE`) | 36987 | Spell | direkt |
 | Job | Ley Lines (`LeyLinesPvE`) | 3573 | Ability | direkt |
 | Job | Manafont (`ManafontPvE`) | 158 | Ability | direkt |
 | Job | Manaward (`ManawardPvE`) | 157 | Ability | direkt |
 | Job | Paradox (`ParadoxPvE`) | 25797 | Spell | direkt |
 | Job | Retrace (`RetracePvE`) | 36988 | Ability | direkt |
 | Job | Scathe (`ScathePvE`) | 156 | Spell | direkt |
-| Job | Thunder (`ThunderPvE`) | 144 | Spell | nur gelesen |
-| Job | Thunder II (`ThunderIiPvE`) | 7447 | Spell | nur gelesen |
-| Job | Thunder III (`ThunderIiiPvE`) | 153 | Spell | nur gelesen |
-| Job | Thunder IV (`ThunderIvPvE`) | 7420 | Spell | nur gelesen |
+| Job | Thunder (`ThunderPvE`) | 144 | Spell | direkt |
+| Job | Thunder II (`ThunderIiPvE`) | 7447 | Spell | direkt |
+| Job | Thunder III (`ThunderIiiPvE`) | 153 | Spell | direkt |
+| Job | Thunder IV (`ThunderIvPvE`) | 7420 | Spell | direkt |
 | Job | Transpose (`TransposePvE`) | 149 | Ability | direkt |
 | Job | Triplecast (`TriplecastPvE`) | 7421 | Ability | direkt |
 | Job | Umbral Soul (`UmbralSoulPvE`) | 16506 | Spell | direkt |
@@ -153,18 +153,11 @@ Der Wirktext lässt Werte aus, die eine Eigenschaft oder die Stufe setzt (Potenz
 
 ## Nicht in der Matrix: Limit Breaks
 
-Ohne Eintrag in `ActionId.resx` und ohne Wirktext; RSR castet keine PvE-Limit-Breaks (Konzept 05). `MeteorPvE`, `SkyshardPvE`, `StarstormPvE`
+Ohne Eintrag in `ActionId.resx` und ohne Wirktext; RSR wirkt den Limit Break der vollen Leiste nur ohne anderen Spieler in der Gruppe, über die Stufe, die das Spiel nennt, nicht über die Aktion je Job (Konzept 03, „Limit Break allein“). `MeteorPvE`, `SkyshardPvE`, `StarstormPvE`
 
 ## Nicht direkt genutzt
 
-Maschinelle Liste; die Bewertung je Eintrag steht im Konzept.
-
-- High Thunder (`HighThunderPvE`, Spell): nur gelesen
-- High Thunder II (`HighThunderIiPvE`, Spell): nur gelesen
-- Thunder (`ThunderPvE`, Spell): nur gelesen
-- Thunder II (`ThunderIiPvE`, Spell): nur gelesen
-- Thunder III (`ThunderIiiPvE`, Spell): nur gelesen
-- Thunder IV (`ThunderIvPvE`, Spell): nur gelesen
+keine
 
 ## Abgleich Wirktext ↔ Code
 

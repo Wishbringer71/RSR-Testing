@@ -139,10 +139,11 @@ public partial struct ActionTargetInfo(IBaseAction action)
 			}
 		}
 
-		// Enemies whose spikes damage their attackers (concept 03, A571) are candidates only of an action that removes one of
-		// their statuses - Quelling Wave on Blaze Spikes; every other action leaves them alone.
-		if (!action.Setting.IsFriendly && action.Setting.TargetStatusNeed is { Length: > 0 } && DataCenter.SpikedHostiles.Count > 0
-			&& !skipTargetStatusNeedCheck)
+		// Enemies whose spikes damage their attackers (concept 03, A571) are candidates only of an action that removes every
+		// one of their spikes (CanUseTo) - Quelling Wave on Blaze Spikes, also when used for its damage; every other action
+		// leaves them alone.
+		if (!action.Setting.IsFriendly && action.Setting.TargetStatusNeed is { Length: > 0 }
+			&& DataCenter.SpikedHostiles.Count > 0)
 		{
 			foreach (var spiked in DataCenter.SpikedHostiles.GetObjectInRadius(Range))
 			{
@@ -175,7 +176,7 @@ public partial struct ActionTargetInfo(IBaseAction action)
 		}
 
 		// A770: an action that turns the player to its target takes no target that would turn him into a gaze reaching him
-		// (concept 13, "Nicht in einen Blick drehen").
+		// (concept 03, "Nicht in einen Blick drehen").
 		// A789: melee actions carry range -1 in the sheet, 0 is around oneself; an action that moves the player to its target
 		// faces it until it lands, with or without NeedToFaceTarget (Thunderclap, Slither).
 		var moves = action.Action.AffectsPosition;
@@ -190,7 +191,7 @@ public partial struct ActionTargetInfo(IBaseAction action)
 			// A809: and the while the server keeps the facing after it goes off - its lock (a move's is in its cast time).
 			var keeps = moves ? 0f : ActionManagerEx.CurrentLockTweak?.AbilityWindow(action.ID) ?? 0f;
 
-			// A1007 (concept 13, "Blickrichtung halten vor einem Zwangsmarsch"): close before a march order or throw runs out,
+			// A1007 (concept 03, "Blickrichtung halten vor einem Zwangsmarsch"): close before a march order or throw runs out,
 			// and while the player marches, no target - the facing then is the direction of the march.
 			if (FacingHold.Holds(castTime, startsIn, keeps))
 			{
@@ -358,7 +359,10 @@ public partial struct ActionTargetInfo(IBaseAction action)
 		}
 		if (!IsTargetFriendly)
 		{
-			return tar.GameObjectId == Player.Object.GameObjectId || DataCenter.AllHostileTargetIds.Contains(tar.GameObjectId);
+			// Concept 03, "Gegner mit Stacheln": an enemy left alone for its spikes is not in the hostile list; an action
+			// that removes them still reaches it.
+			return tar.GameObjectId == Player.Object.GameObjectId || DataCenter.AllHostileTargetIds.Contains(tar.GameObjectId)
+				|| RemovesSpikesOf(tar);
 		}
 		else
 		{

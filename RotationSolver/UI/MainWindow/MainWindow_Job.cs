@@ -327,7 +327,7 @@ public partial class MainWindow
 					}
 
 					var isMatch = parentConfig is RotationConfigCombo parentCombo
-						? parentCombo.MatchesValue(parentCombo.Value, parentValueStr)
+						? parentCombo.MatchesValue(parentCombo.ShownValue, parentValueStr)
 						: parentConfig.Value != null
 							&& string.Equals(parentConfig.Value.Trim(), parentValueStr?.Trim(),
 								StringComparison.OrdinalIgnoreCase);
@@ -370,10 +370,11 @@ public partial class MainWindow
 
 	private static int SelectedComboIndex(RotationConfigCombo combo)
 	{
+		var shown = combo.ShownValue;
 		for (var i = 0; i < combo.DisplayValues.Length; i++)
 		{
-			if (combo.DisplayValues[i].Equals(combo.Value, StringComparison.OrdinalIgnoreCase)
-				|| combo.EnumNames[i].Equals(combo.Value, StringComparison.OrdinalIgnoreCase))
+			if (combo.DisplayValues[i].Equals(shown, StringComparison.OrdinalIgnoreCase)
+				|| combo.EnumNames[i].Equals(shown, StringComparison.OrdinalIgnoreCase))
 			{
 				return i;
 			}
@@ -392,7 +393,7 @@ public partial class MainWindow
 					var picked = M3Widgets.SegmentedButtons($"{id}_segmented", combo.Segments, index, controlWidth);
 					if (picked >= 0 && picked < combo.DisplayValues.Length)
 					{
-						combo.Value = combo.DisplayValues[picked];
+						combo.Value = combo.EnumNames[picked];
 					}
 
 					break;
@@ -404,7 +405,7 @@ public partial class MainWindow
 					var index = SelectedComboIndex(combo);
 					if (M3Widgets.Combo($"{id}_combo", ref index, names, controlWidth) && index < names.Length)
 					{
-						combo.Value = names[index];
+						combo.Value = combo.EnumNames[index];
 					}
 
 					break;

@@ -8,9 +8,10 @@ using FFXIVClientStructs.FFXIV.Component.GUI;
 namespace RotationSolver.Rotations.Limited.Beastmaster;
 
 /// <summary>
-/// K10 of the Crucible (concept 21, "K10 – Zwischen den Kämpfen", Campsite, A564): at a campsite RSR picks who rests with
-/// the player - familiars only when he still comes out at full HP, so he never comes out worse than resting alone; the
-/// number that brings the familiars the most HP, the most hurt standing, unfed ones. Resting stays his click.
+/// K10 of the Crucible (concept 21, "K10 – Zwischen den Kämpfen", Campsite, A564, A661): at a campsite RSR picks who rests
+/// with the player - familiars only while the player's HP after the rest still carry the heaviest way to the next campsite,
+/// each fight at its learned load, full HP where a fight on those ways was never measured; the number that brings the
+/// familiars the most HP, the most hurt standing, unfed ones. Resting stays the player's click.
 /// </summary>
 public partial class BeastmasterRotation
 {
@@ -272,8 +273,9 @@ public partial class BeastmasterRotation
 			hurt.Add((i, share, ShortForFinal((BeastmasterPet)pets[i].PetId, current[i]), (BeastmasterPet)pets[i].PetId, fills, misses));
 		}
 
-		// K11 stage 2 (A590): a familiar the final fight needs to heal or protect, short of HP for it, rests first; then the
-		// most a rest brings it (A669: all it misses where the rest fills it), then the least HP.
+		// K11 (concept 21, "Zähnefletschen und Campsite nach Bedarf", A590): a familiar the final fight needs to heal
+		// or protect, short of HP for it, rests first; then the most a rest brings it (A669: all it misses where the
+		// rest fills it), then the least HP.
 		var one = RestShare(1);
 		hurt.Sort((a, b) => a.Short != b.Short ? b.Short.CompareTo(a.Short)
 			: Brings(b, one).CompareTo(Brings(a, one)) is var byGain && byGain != 0 ? byGain : a.Share.CompareTo(b.Share));

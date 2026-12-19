@@ -51,10 +51,9 @@ public partial class DancerRotation
 	}
 
 	/// <summary>
-	/// Whether the current dance partnership should be ended so Closed Position can pick again
-	/// (concept 15, V5): while the partner is dead the partnership is lifted; while they
-	/// carry the weakness of a raise, whoever would deal the most damage is chosen again; and once it
-	/// has run out, the choice is made again.
+	/// Whether the current dance partnership should be ended so Closed Position can pick again (concept 01, DNC,
+	/// "Tanzpartner neu wählen"): while the partner is dead the partnership is lifted; while they carry the weakness of
+	/// a raise, whoever would deal the most damage is chosen again; and once it has run out, the choice is made again.
 	/// </summary>
 	/// <param name="namedPartner">The partner named in the rotation's settings. A partner by that name is
 	/// only replaced for death or weakness, never for a higher place in the priority list.</param>

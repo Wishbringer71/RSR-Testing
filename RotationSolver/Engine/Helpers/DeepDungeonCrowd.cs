@@ -1,3 +1,4 @@
+using Dalamud.Game.ClientState.Objects.SubKinds;
 using ECommons.DalamudServices;
 using ECommons.GameHelpers;
 
@@ -76,6 +77,7 @@ internal static class DeepDungeonCrowd
 		// the stop of a cast or by hand, on whatever id: until A1032 only the id of the last press was watched, and on
 		// 07.12.2026 two landings went unseen, so G7 marked nothing.
 		NoteOwnSleeps(allTargets);
+		NoteSleepCast(player);
 
 		_ = _party.Add(player.GameObjectId);
 		// A992: not what RSR targeted for the sleep itself - before each press it targets the next action's target, and the
@@ -128,9 +130,10 @@ internal static class DeepDungeonCrowd
 	}
 
 	/// <summary>
-	/// A sleep was pressed on <paramref name="targetId"/> - by the rule or by the player: held as pending for its cast time
-	/// and one GCD, the time its status needs to show, so the next GCD does not choose the enemy again. Called from
-	/// <c>BaseAction.Use</c>.
+	/// A sleep was pressed on <paramref name="targetId"/> through RSR - by the rule, by the stop of a cast or as a
+	/// press of the player's that RSR intercepted (one the game carries out without RSR: NoteSleepCast): held as pending
+	/// for its cast time and one GCD, the time its status needs to show, so the next GCD does not choose the enemy again.
+	/// Called from <c>BaseAction.Use</c>.
 	/// </summary>
 	internal static void RecordPress(uint actionId, ulong targetId, float castTime)
 	{
@@ -190,6 +193,37 @@ internal static class DeepDungeonCrowd
 		foreach (var id in _ownSleepGone)
 		{
 			_ = _ownSleep.Remove(id);
+		}
+	}
+
+	/// <summary>
+	/// Concept 23, "Nachsteuerung": a sleep the player casts holds its enemy as pressed until one GCD after the cast
+	/// ends, the time its status needs to show, so the next GCD does not choose that enemy again. A cast no press of
+	/// RSR's recorded - the game carried the press out without RSR - is traced here, since <see cref="RecordPress"/>
+	/// never saw it. Once a frame from <see cref="Update"/>.
+	/// </summary>
+	private static void NoteSleepCast(IPlayerCharacter player)
+	{
+		var target = player.CastTargetObjectId;
+		if (!player.IsCasting || target == 0 || !SleepInterruptWatch.IsSleepAction(player.CastActionId))
+		{
+			return;
+		}
+
+		var now = DateTime.Now;
+		if (target != _pendingId || now > _pendingUntil)
+		{
+			_pendingId = target;
+			if (Svc.Objects.SearchById(target) is IBattleChara enemy)
+			{
+				DefenseTrace.Line($"deep dungeon: sleep cast without RSR on {enemy.Name.TextValue} (kind {enemy.BaseId})");
+			}
+		}
+
+		var until = now.AddSeconds(DataCenter.DefaultGCDTotal);
+		if (until > _pendingUntil)
+		{
+			_pendingUntil = until;
 		}
 	}
 

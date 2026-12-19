@@ -26,7 +26,7 @@ internal static partial class DataCenter
 	}
 
 	/// <summary>
-	/// Concept 05, "Arenagrenzen ohne BossMod-Modul" (A934): whether vnavmesh's mesh lies under <paramref name="point"/> -
+	/// Concept 03, "Arenagrenzen ohne BossMod-Modul" (A934): whether vnavmesh's mesh lies under <paramref name="point"/> -
 	/// floor, not an abyss or a hole in the arena. Null when nothing can say: vnavmesh is not running or has no mesh for
 	/// this zone, or the player himself does not stand on the mesh, which then does not describe this arena (a platform a
 	/// phase brings). Floor farther below the point than <paramref name="heightReach"/> counts as none.

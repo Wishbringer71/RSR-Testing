@@ -105,7 +105,7 @@ public partial class BeastmasterRotation
 
 		// Step 2 (K15, A690, as at the treasure): while no beast gear has come in this run and the player carries the way to the
 		// final fight, gear stays - it would cost the bonus Mit leeren Händen.
-		if (owned.Count == 0 && CarriesToFinal(true, out var carried, out var heaviestWay))
+		if (NoGearBonusStands(owned.Count) && CarriesToFinal(true, out var carried, out var heaviestWay))
 		{
 			for (var i = open.Count - 1; i >= 0; i--)
 			{

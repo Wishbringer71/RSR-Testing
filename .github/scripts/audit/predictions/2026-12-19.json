@@ -1,0 +1,9 @@
+[
+ {
+  "id": "dash-refusal-names-landing-point",
+  "archive": "A1194",
+  "kind": "each",
+  "situation": "movement check: .+ held - the (dash to|way to|placed object|chosen spot)",
+  "match": "held - the (dash to .+ ends in a danger zone \\([0-9.,]+ y\\)|placed object lies in a danger zone|chosen spot lies in a danger zone)$"
+ }
+]

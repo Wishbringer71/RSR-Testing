@@ -170,7 +170,7 @@ public partial struct ActionTargetInfo
 		IEnumerable<IBattleChara> canTargets = GetCanTargets(skipStatusProvideCheck, skipTargetStatusNeedCheck, type, targetOverride, targetFilter);
 		var canAffects = GetCanAffects(skipStatusProvideCheck, skipTargetStatusNeedCheck, type, targetOverride);
 
-		// Concept 18, "Welches Ziel ein Sprung nimmt" (A961): a leap onto the target picks among those within "Only use
+		// Concept 03, "Abstand für Sprungangriffe" (A961): a leap onto the target picks among those within "Only use
 		// damaging gap closers within this distance" whenever one stands there, before the choice by targets hit. The
 		// targeting order alone took the dummy with the most HP, 6.7 or 14.8 yalms off, the rotation's check refused the
 		// leap there, and Stardiver missed 9 of 11 windows while the Dragoon stood in his own dummy's hitbox. With none
@@ -551,17 +551,19 @@ public partial struct ActionTargetInfo
 				// Standing at the target, the dash does not move the player, and there is nothing
 				// for this check to decide: a Summoner already at the boss (0 yalms) gains only damage
 				// from the gap closer and runs no risk.
-				// Asking whether the line to the target is safe measured a path that is never taken,
-				// and an area under the boss withheld the ability from a player already standing in
-				// it. Where he stands is a different question, and refusing the action does not
-				// answer it: he is already there.
+				// Asking about a landing point there would test the spot he already stands on, and an
+				// area under the boss withheld the ability from a player already standing in it. Where
+				// he stands is a different question, and refusing the action does not answer it: he is
+				// already there.
 				//
 				// 0 yalms means hitbox to hitbox, the distance the game shows (StandsAtTarget). This
 				// used to exempt only a player whose centre was inside the target's ring, and kept
 				// measuring a path shorter than his own hitbox when the rings merely touched. The
 				// Summoner's fallback block reads the same measure. As soon as any distance remains,
-				// the path to the hitbox edge is measured; how far a player may run up at all is the
-				// rotation's own setting (for the Summoner AddCrimsonCyclone and CrimsonCycloneDistance).
+				// the landing point at the hitbox edge is measured (BossModReborn tests the end point,
+				// not the way there; concept 03, "Sicherheit des Landepunkts"); how far a player may run
+				// up at all is the rotation's own setting (for the Summoner AddCrimsonCyclone and
+				// CrimsonCycloneDistance).
 				if (StandsAtTarget(target))
 				{
 					return (true, string.Empty, true);
@@ -572,16 +574,16 @@ public partial struct ActionTargetInfo
 				var finalDestination = target.Position - direction * target.HitboxRadius;
 				return DataCenter.IsDashSafe(playerPos, finalDestination)
 					? (true, string.Empty, true)
-					: (false, $"the dash to {target.Name} crosses a danger zone ({target.DistanceToPlayer():F1} y)", true);
+					: (false, $"the dash to {target.Name} ends in a danger zone ({target.DistanceToPlayer():F1} y)", true);
 
 			case SpecialActionType.ObjectBasedMovement:
 				return (DataCenter.IsDashSafe(playerPos, destination),
-					"the way to the placed object crosses a danger zone", true);
+					"the placed object lies in a danger zone", true);
 
 			case SpecialActionType.GroundTargetMove:
 				// The spot the area-move logic placed (FindTargetAreaMove) is where the move ends.
 				return WithoutFloor(destination, Vector3.Distance(playerPos, destination))
-					?? (DataCenter.IsDashSafe(playerPos, destination), "the way to the chosen spot crosses a danger zone", true);
+					?? (DataCenter.IsDashSafe(playerPos, destination), "the chosen spot lies in a danger zone", true);
 
 			case SpecialActionType.HostileAttackBackstep:
 				// The attack itself does not move the player towards the target; the backstep carries

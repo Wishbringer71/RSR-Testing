@@ -164,14 +164,39 @@ def self_test(identifiers):
     if check_against_game(entries, identifiers, lambda url: None) is not None:
         raise AssertionError('an unreachable xivapi was not told apart from a clean result')
 
+    # xivapi answers a sheet request with at most 100 rows; the rows past that were reported as
+    # names the game contradicts once the file held more than 100 actions. A fake with the same
+    # page size: one more confirmed name than a page passes, a contradicted one past the first page
+    # is reported.
+    one_per_row = {}
+    for name in sorted(identifiers):
+        one_per_row.setdefault(identifiers[name], name)
+    many = [one_per_row[row] for row in sorted(one_per_row)][:XIVAPI_PAGE + 1]
+    if len(many) == XIVAPI_PAGE + 1:
+        paged = {'entries': [{'de': 'N%d' % identifiers[k], 'en': k, 'identifier': k, 'kind': 'action',
+                              'source': 'user'} for k in many]}
+
+        def page_of(wrong_row=None):
+            def fake(url):
+                rows = [int(r) for r in url.split('rows=')[1].split('&')[0].split(',')][:XIVAPI_PAGE]
+                return {'rows': [{'row_id': r, 'fields': {'Name': 'X' if r == wrong_row else 'N%d' % r}}
+                                 for r in rows]}
+            return fake
+        if check_against_game(paged, identifiers, page_of()):
+            raise AssertionError('names beyond the first page of an answer were reported as contradicted')
+        if len(check_against_game(paged, identifiers, page_of(identifiers[many[-1]])) or []) != 1:
+            raise AssertionError('a contradicted name beyond the first page was not reported')
+
     print('self-test ok: sound entry accepted; unknown identifier, missing source, '
           'an inadmissible source and '
           'a clashing German name each caught; a game name confirmed, contradicted and unreachable '
-          'told apart')
+          'told apart, also beyond one answer page')
     print()
 
 
 API = 'https://v2.xivapi.com/api'
+# Rows per sheet answer: xivapi returns at most this many, whatever the rows parameter lists.
+XIVAPI_PAGE = 100
 
 
 def fetch_json(url):
@@ -202,10 +227,13 @@ def game_names(entries, identifiers, fetch=fetch_json):
         rows = sorted(set(wanted[kind].values()))
         if not rows:
             continue
-        answer = fetch(f'{API}/sheet/{sheet}?rows={",".join(map(str, rows))}&fields=Name&language=de')
-        if answer is None:
-            return None
-        by_row = {r['row_id']: r['fields'].get('Name', '') for r in answer.get('rows', [])}
+        by_row = {}
+        for start in range(0, len(rows), XIVAPI_PAGE):
+            page = rows[start:start + XIVAPI_PAGE]
+            answer = fetch(f'{API}/sheet/{sheet}?rows={",".join(map(str, page))}&fields=Name&language=de')
+            if answer is None:
+                return None
+            by_row.update({r['row_id']: r['fields'].get('Name', '') for r in answer.get('rows', [])})
         for i, row in wanted[kind].items():
             names[i] = by_row.get(row, '')
 

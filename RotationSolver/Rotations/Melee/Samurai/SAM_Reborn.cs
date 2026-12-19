@@ -131,7 +131,7 @@ public sealed partial class SAM_Reborn : SamuraiRotation
 		var isTargetBoss = CurrentTarget?.IsBossFromTTK() ?? false;
 		var isTargetDying = CurrentTarget?.IsDying() ?? false;
 
-		// Concept 14, "Samurai: Meikyo Shisui und Higanbana" (A962): The Balance's use. Meikyo no longer waits while Higanbana
+		// Concept 01, "Meikyo Shisui und Higanbana" (A962): The Balance's use. Meikyo no longer waits while Higanbana
 		// falls into its refresh window ("Higanbana refresh", GCDs) - Higanbana goes under Meikyo, Iaijutsu takes no stack.
 		// And when Higanbana is due while the Sen are not one and no combo is begun, Meikyo brings the Sen, the last charge
 		// included (The Balance calls it its "15 second rule"; no time is fixed here, the window is the refresh setting).
@@ -172,7 +172,7 @@ public sealed partial class SAM_Reborn : SamuraiRotation
 			}
 		}
 
-		// Concept 14, "Samurai: Kenki-Verklemmung" (A925): with Zanshin ready the spenders still go while Zanshin's cost
+		// Concept 01, "Kenki-Verklemmung" (A925): with Zanshin ready the spenders still go while Zanshin's cost
 		// stays after them. Held entirely, Kenki climbed to 100 whenever Zanshin could not go, every combo weaponskill
 		// refused itself against the overflow, and no GCD came until Zanshin Ready ran out.
 		if (!HasZanshinReady || Kenki >= ZanshinPvE.Action.PrimaryCostValue + HissatsuShintenPvE.Action.PrimaryCostValue)

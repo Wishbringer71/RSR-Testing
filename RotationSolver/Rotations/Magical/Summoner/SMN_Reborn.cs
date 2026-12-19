@@ -302,7 +302,7 @@ public sealed partial class SMN_Reborn : SummonerRotation
 	}
 
 	/// <summary>
-	/// Whether Lux Solaris should go out now - concept 08, "Wann Lux Solaris zündet", asked in
+	/// Whether Lux Solaris should go out now - concept 01, "Wann Lux Solaris zündet", asked in
 	/// its order: prohibitions, the radius, the heal landing in full, a member in
 	/// danger, and the expiry of Refulgent Lux.
 	/// </summary>
@@ -603,10 +603,13 @@ public sealed partial class SMN_Reborn : SummonerRotation
 				|| (SummonSolarBahamutPvE.EnoughLevel
 					&& SummonSolarBahamutPvE.Cooldown.WillHaveOneCharge(WeaponRemain)));
 
+		// Solar, Bahamut and Phoenix share one recast (cooldown group 10): "a big summon ready" holds before each of them, and
+		// only the one that opens the burst leaves the decision to the burst rule (concept 12, "Läuft Solar dem Buff davon").
+		var burstSummonReady = bigSummonReady && NextBigSummonIsBurst;
 		var mayFireSearingLight = burstInSolar
 			|| burstAboutToStart
-			|| SearingLightOnCooldownAlone(bigSummonReady)
-			|| SearingLightInAnyDemiAlone(bigSummonReady, inBigInvocation || demiAboutToStart)
+			|| SearingLightOnCooldownAlone(burstSummonReady)
+			|| SearingLightInAnyDemiAlone(burstSummonReady, inBigInvocation || demiAboutToStart)
 			|| (AnotherSummonerInParty
 				&& ((inBigInvocation && BurstPhaseHeldByAnother)
 					|| (AllSearingPhasesHeld && fallbackBlockIsWorthIt && !HasAnySearingLight)));
@@ -833,9 +836,10 @@ public sealed partial class SMN_Reborn : SummonerRotation
 				return true;
 			}
 
-			// Outside a demi it waited for a dying boss only. With other Summoners the charge falls back
-			// into a Titan or Ifrit block, the next demi is further off than Ruby's Glimmer lasts, and the
-			// action was lost with the status (xivanalysis: one Searing Flash per Searing Light, concept 16).
+			// Outside a demi it waited for a dying boss only. With other Summoners the charge falls back into a Titan
+			// or Ifrit block, the next demi is further off than Ruby's Glimmer lasts, and the action was lost with the
+			// status (xivanalysis: one Searing Flash per Searing Light; concept 01, SMN, "Searing Flash vor dem Ende
+			// von Ruby's Glimmer").
 			if (IsLastChanceBeforeStatusEnds(SearingFlashPvE, StatusID.RubysGlimmer))
 			{
 				return true;

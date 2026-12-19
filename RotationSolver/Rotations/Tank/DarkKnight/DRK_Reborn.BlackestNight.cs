@@ -47,20 +47,19 @@ public sealed partial class DRK_Reborn : DarkKnightRotation
 
 	private bool ShouldUseBlackestNightOnSelf()
 	{
-		// The free mitigations first. Both cost nothing but their cooldown and sit at or near the
-		// end of this path, so while The Blackest Night is off cooldown every opportunity goes to
-		// the 3000 MP action and the cheap ones only land once it happens to be unavailable. In a
-		// pull that ordering is backwards; against a tankbuster it does not matter, which is why
-		// this only gates the pull branch.
-		var reprisalDone = !ReprisalPvE.EnoughLevel
-			|| ReprisalPvE.Cooldown.IsCoolingDown
-			|| (HostileTarget?.HasStatus(false, StatusHelper.ReprisalStatus) ?? false);
-
-		// Arm's Length is the second one. "Done" means the same thing: either it cannot be cast, or
-		// it already is - a cooling-down Arm's Length is one that has been spent on this pull.
-		var armsLengthDone = !UseArmsLengthOnPull
-			|| !ArmsLengthPvE.EnoughLevel
-			|| ArmsLengthPvE.Cooldown.IsCoolingDown;
+		// Reprisal first. It costs nothing but its cooldown and sits near the end of this path, so while The Blackest Night
+		// is off cooldown every opportunity would go to the 3000 MP action and Reprisal would land only once the barrier is
+		// unavailable. In a pull that ordering is backwards; against a tankbuster it does not matter, which is why this only
+		// gates the pull branch. "Done" means Reprisal will not come before the barrier: its debuff lies, or it cannot be
+		// cast now (level, cooldown, switched off in RSR, refused by its own check). In this path the only rule that holds
+		// it while no barrier stands is the raidwide one, which needs a tankbuster on the player - and then the barrier goes
+		// on TankbusterOnMe anyway. A wait for a Reprisal that never comes would keep the barrier out of every pull (concept
+		// 10, "Reprisal zuerst").
+		// Arm's Length needs no such condition: it sits above the barrier in this path, so the path returns it first
+		// whenever it goes, and PackSlowed holds the barrier after it.
+		var reprisalDone = (HostileTarget?.HasStatus(false, StatusHelper.ReprisalStatus) ?? false)
+			|| HoldReprisalForRaidwide()
+			|| !ReprisalPvE.CanUse(out _, skipAoeCheck: true);
 
 		// In a pull the barrier has to stand on its own: a big mitigation running alongside drops
 		// the damage stream below the rate that spends it, a stun chain stops the stream outright,
@@ -70,7 +69,6 @@ public sealed partial class DRK_Reborn : DarkKnightRotation
 			&& !GroupStunRunning()
 			&& !PackSlowed()
 			&& reprisalDone
-			&& armsLengthDone
 			&& (!BlackestNightWaitsForStream || StreamWouldBreakBarrier());
 
 		return BlackestNightUsage switch

@@ -746,9 +746,9 @@ internal static partial class DataCenter
 
 	private static readonly FrozenSet<string> TankbusterPaths = FrozenSet.ToFrozenSet(
 	[
-		// Prefixes, matched with StartsWith: every tank marker ("tank_lockon", "tank_laser", ...) and
-		// every shared tank laser. A marker the prefix catches wrongly is learned away by
-		// TankbusterMarkerWatch (concept 15, V2).
+		// Prefixes, matched with StartsWith: every tank marker ("tank_lockon", "tank_laser", ...) and every shared tank
+		// laser. A marker the prefix catches wrongly is learned away by TankbusterMarkerWatch (concept 09,
+		// "Tankbuster-Marker: Erkennung und Negativliste").
 		"vfx/lockon/eff/tank",
 		"vfx/lockon/eff/sharelaser2tank",
 		"vfx/lockon/eff/x6fe_fan100_50_0t1",     // Necron Blue Shockwave - Cone Tankbuster

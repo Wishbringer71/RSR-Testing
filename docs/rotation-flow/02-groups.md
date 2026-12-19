@@ -1,7 +1,8 @@
 # 02 · Ablaufstruktur je Jobgruppe
 
-Aufbauend auf `01-jobs.md`. Diese Ebene zeigt pro Gruppe, was **gleich**,
-**ähnlich** und **unterschiedlich** ist. Hooks, Optionen und Voreinstellungen am 02.10.2026 aus dem Code gemessen. Farbcode in allen Diagrammen:
+**Leitfrage:** Was ist je Jobgruppe im Ablauf **gleich**, **ähnlich** und **unterschiedlich**, und welche Regeln gelten
+für eine ganze Rolle (Heiler, Tanks, Nahkämpfer, physische Fernkämpfer, Magier)? Aufbauend auf `01-jobs.md`. Hooks und
+Voreinstellungen der Tabellen am 16.12.2026 aus dem Code gemessen. Farbcode in allen Diagrammen:
 
 - durchgezogen = bei jedem Job der Gruppe vorhanden
 - gestrichelt = bei einigen Jobs der Gruppe vorhanden
@@ -21,7 +22,7 @@ flowchart TD
     E --> G[Job-Ressource]
     F --> G
     G --> H[AoE-Zweig]
-    H --> I[DoT-Kette]
+    H --> I[DoT-Kette<br/>Gelehrter: vor dem AoE-Zweig]
     I --> J[Filler-Level-Kette]
     J --> K[base.GeneralGCD]
 
@@ -32,35 +33,181 @@ flowchart TD
 
 ### Identisch in allen vier
 
-1. **Raise-Kurzschluss ganz oben.** `SwiftRaisePending`, je Datei privat und gleichlautend (`SwiftLogic` ist eine Einstellung
-   jeder Rotation), 13 Verwendungen (16.11.2026)
-   (jeder Heiler hat ihn zusätzlich in `HealSingleGCD` und `HealAreaGCD`). Der einzige Zweig, der die Methode verlässt, bevor
-   irgendeine Rotationsentscheidung fällt.
-2. **Reihenfolge AoE → DoT → Filler.** Ohne Ausnahme.
-3. **Filler ist immer eine Level-Kette** (Glare/Malefic/Dosis/Broil).
-4. **`CanHealSingleSpell`/`CanHealAreaSpell`** lesen dieselbe Methode, `base && GcdHealsAllowed(GCDHeal)`: Mit
+1. **Raise-Kurzschluss ganz oben.** `SwiftRaisePending` ist je Datei privat und gleichlautend definiert, weil
+   `SwiftLogic` eine Einstellung jeder Rotation ist; jeder Heiler prüft ihn zusätzlich in `HealSingleGCD` und
+   `HealAreaGCD`. Der einzige Zweig, der die Methode verlässt, bevor irgendeine Rotationsentscheidung fällt.
+2. **Filler ist immer eine Level-Kette** (Glare/Malefic/Dosis/Broil).
+3. **`CanHealSingleSpell`/`CanHealAreaSpell`** lesen dieselbe Methode, `base && GcdHealsAllowed(GCDHeal)`: Mit
    „Use GCDs to heal" aus gehen GCD-Heilungen, wenn kein anderer Heiler lebt oder ein Mitglied in der kritischen Klasse
-   steht – die universelle Schicht, der jede strategische Rückhaltung weicht (Konzept 08, A360). Paladin, Rotmagier und
-   Beschwörer lesen sie ebenso; bis A360 trugen alle sieben je eine wortgleiche Kopie ohne die Gefahrenausnahme.
+   steht – die universelle Schicht, der jede strategische Rückhaltung weicht (Konzept 18, „Sachstand“,
+   „Use GCDs to heal" weicht der Gefahr; A360). Paladin, Rotmagier und Beschwörer lesen sie ebenso, keiner trägt eine
+   eigene Kopie (A360: die wortgleichen Kopien je Job ließen die Gefahrenausnahme aus).
 
 ### Ähnlich, aber abweichend
 
 | | WHM | AST | SGE | SCH |
 |---|---|---|---|---|
-| Kurzschlüsse | 1 (Swift; Thin Air entfernt, A401) | 1 | 1 | 1 |
-| Sustain-Zweig in `GeneralGCD` | Regen | Aspected Benefic | **keiner** (entfernt, A5) | **keiner** |
-| Pflege auf dem Tank im Pull (`TryPullUpkeepOnTank`) | Regen | Aspected Benefic | Eukr. Diagnosis | **nicht gebaut** |
-| HP-Schwelle der Pflege | `RegenHeal` 0.3 | `AspectedBeneficHeal` 0.4 | keine (Konzept 15) | – |
-| `GCDHeal`-Default | **true** | **true** (A433) | false | **true** |
+| Kurzschlüsse | 1 (Raise mit Swiftcast) | 1 | 1 | 2 (dazu MP unter der Schwelle) |
+| Reihenfolge der Angriffe | AoE → DoT → Filler | AoE → DoT → Filler | AoE → DoT → Filler | DoT → Art of War → Filler |
+| Sustain-Zweig in `GeneralGCD` | Regen | Aspected Benefic | **keiner** | **keiner** |
+| Pflege auf dem Tank im Pull (`TryPullUpkeepOnTank`) | Regen | Aspected Benefic | Eukr. Diagnosis | **keine** (verworfen) |
+| Untergrenze der Pflege (nur darüber) | `RegenHeal` 0.3 | `AspectedBeneficHeal` 0.4 | keine | – |
+| `GCDHeal`-Default | **true** | **true** | false | **true** |
 | Ressourcenlogik in GeneralGCD | Lily | **keine** | Phlegma | MP-Schwelle |
 | Zweistufiger Cast | nein | nein | **ja** (Eukrasia) | nein |
 | Pet-Verwaltung | nein | nein | nein | **ja** (Eos) |
 
+Zu den Zeilen:
+- *Kurzschluss:* Jeder Heiler hat den einen, Raise mit Swiftcast; über das Hartwirken entscheidet allein der zentrale
+  Pfad (Konzept 11, „`HardCastRaiseType`“). Der Gelehrte hat einen zweiten: Unter seiner MP-Schwelle („Minimum MP before
+  prioritizing emergency healing and rezzing“, ab Werk 2000) greift er nicht mehr an, und der GCD geht an die Heilung
+  und Wiederbelebung der Basis. Im Kampf: Bei einem Beinahe-Wipe wirkt er keinen Broil, der das MP für die nächste
+  Wiederbelebung kostete.
+- *Reihenfolge der Angriffe:* Weißmagier, Astrologe und Weiser prüfen erst den Flächenangriff, dann den DoT, dann den
+  Filler. Der Gelehrte prüft je Stufe erst den DoT, und zwar nur, solange weniger Gegner nahe stehen, als Art of War
+  braucht, um ihn aufzuwiegen (`GetAoWBreakevenTargets`, verschoben um „Number of fewer mobs required to favor AoW spam
+  over Bio“); dann Art of War, dann den Filler. Im Kampf: Gegen ein Rudel unter dieser Zahl liegt Biolysis auf dem
+  Ziel, bevor Art of War fällt; ab ihr fällt nur Art of War.
+- *Sustain-Zweig:* Der Weise hat keinen eigenen; seine Barriere im Pull läuft über die gemeinsame Regel
+  `TryPullUpkeepOnTank` und wird nach seiner Vorgabe bei Ablauf und bei Verbrauch erneuert („Pflege auf dem Tank im
+  Pull“). Der Gelehrte hat weder Zweig noch Pflege im Pull; die Gründe und der verworfene Vorab-HoT über die Fee stehen
+  unter „Eine Regel für alle Heiler“, Zeile „Gelehrter“.
+- *Untergrenze der Pflege:* Die Pflege fällt nur, solange der Tank über der Schwelle steht; darunter geht eine Heilung
+  vor. Weißmagier 30 %, Astrologe 40 %. Der Weise hat keine Untergrenze (Grund: „Eine Regel für alle Heiler“, Zeile
+  „Weiser“).
+- *`GCDHeal` ab Werk:* Gründe je Heiler: Konzept 18, „Sachstand“ („Use GCDs to heal" weicht der Gefahr). Mit dem
+  Schalter aus heilt der Weise neben einem lebenden zweiten Heiler per GCD nur ein Mitglied in der kritischen Klasse
+  („Identisch in allen vier“, Punkt 4); warum er dort ab Werk aus steht, begründet kein Archiveintrag – offen (TODO,
+  „Weiser: „Use GCDs to heal“ ab Werk aus“).
+
+### Pflege auf dem Tank im Pull
+
+**Jeder Heiler mit einer Sofortaktion dafür hält Regen oder eine Barriere auf dem Tank, solange dieser sich einer Gruppe
+nähert oder sie bindet, und erneuert sie bei Ablauf und bei Verbrauch** (A184, A251). Weißmagier, Astrologe und Weiser
+pflegen; der Gelehrte hat keine Sofortbarriere und pflegt nicht. Die Idee stammt aus WrathCombo (Konzept 15,
+„V1: Vorbeugender HoT oder Schild auf den Tank im Pull“); Umfang, Erneuerung und Kriterium sind seine Vorgaben.
+
+#### Seine Angaben zur Pflege
+
+| Datum | Wortlaut | Einordnung |
+|---|---|---|
+| 27.09.2026 | „hatten wir doch schon mit dem hot des whm als standard vorhanden. schild bei schildheilern ist ebenso sinnvoll mit regelmäßiger erneuerung bei ablauf/verfall solange walltowall läuft. gleiche bedingungen wie bei whm hot. gibt es denn geringere instaschilde, die ohne aufwand erneuerbar sind, und die nicht overschilden?" | Hinweis (Weißmagier-Regen, am Code zu prüfen) und Vorgabe (Schildheiler: Schild mit Erneuerung bei Ablauf oder Verbrauch während Wall-to-Wall, Bedingungen wie beim Weißmagier-Regen), dazu eine Frage, beantwortet unter „Sofortaktionen der Heiler im Laufen“ |
+| 27.09.2026 | „beim konzept zum preschild und prehot: der whm kann während des laufens den hot erneuern. das laufen ist also wichtig, ebenso die zeitverlustfreie erneuerung. weiterhin kann der whm während des laufens auch einen dot wirken. wenn man also das auf schildheiler und astro ausweiten will: ist der hot des astros instawirkbar? hat der astro einen insta-schadensspell? haben die schildheiler instaschilde? da während des laufens MP regenerieren, können es sogar vorzugsweise MP-verbrauchende schilde sein, solange sie insta sind. haben die schildheiler insta-schadensspells? stehenbleiben ist erst am ende des wall-to-walls, da wo der whm dann holy casted. wenn die anderen heiler ebenfalls stuns haben, diese so wie beim whm nutzen. das alles ebenfalls im vollständigen kritischen loop bearbeiten." | Hinweis (der Weißmagier erneuert Regen und wirkt einen DoT im Laufen, am Code zu prüfen); Präzisierung seiner V1-Vorgabe: Kriterium ist das Wirken **im Laufen** ohne Zeitverlust, also nur Sofortaktionen; MP-verbrauchende Sofortschilde ausdrücklich zulässig; Stehenbleiben erst am Ende des Wall-to-Wall (wo der Weißmagier Holy wirkt); Betäubungen der anderen Heiler wie beim Weißmagier nutzen; dazu vier Fragen nach Sofort-HoT und Sofort-Schadenszauber (Astrologe) sowie Sofortschild und Sofort-Schadenszauber (Schildheiler); voller kritischer Loop |
+| 27.09.2026 | „beim gelehrten könnte evtl. die fee helfen? deren fähigkeiten mit prüfen im konzept" | Prüfauftrag: die Feen- und Seraph-Fähigkeiten des Gelehrten in die Pflege im Pull aufnehmen |
+| 27.09.2026 | „also hat der gelehrte doch über die fee auch einen hot. der wie beim astro oder whm genutzt werden kann. da heiler dem tank folgen, sollten die 30y nicht so schlimm sein. was ist mit dots beim schildheiler? instacastbar? überhaupt vorhanden?" | Vorschlag: Aetherpact/Fey Union als Pre-HoT des Gelehrten wie Regen und Aspected Benefic; seine Einschätzung der 30-y-Grenze ist im Loop zu prüfen (die Fee folgt dem Gelehrten, der Tank läuft im Wall-to-Wall voraus); dazu eine Frage nach DoTs der Schildheiler — Antwort in der Tabelle unter „Sofortaktionen der Heiler im Laufen“ |
+| 28.09.2026 | „punkt 2 ist uninteressant, da der heiler dem tank folgt" | Hinweis zur Spielweise (zur 30-y-Grenze von Fey Union): Der Heiler folgt dem Tank, die 30-y-Grenze der Fee trägt kein Argument gegen Aetherpact im Pull |
+| 03.10.2026 | „ein schild kann auf zwei arten verschwinden: zeitablauf und durch aufbrauchen durch eingehenden schaden. also ist verfall das zweite, da ablauf parallel genannt wurde" | Präzisierung seiner V1-Vorgabe: Erneuert wird bei Ablauf **und** beim Aufbrauchen durch Schaden. Umgesetzt (A251) |
+
+#### Sofortaktionen der Heiler im Laufen
+
+Job-Guide, abgerufen 27.09.2026 und 17.12.2026. Kriterium seiner Präzisierung ist das Wirken im Laufen, also „Instant".
+
+| Heiler | HoT oder Schild sofort | Schaden sofort | Betäubung |
+|---|---|---|---|
+| Weißmagier | Regen: sofort, 400 MP, 18 s; Göttlicher Segen (oGCD, Barriere 500 Potenz, 15 s, zwei Ladungen, 30 s) | Dia (DoT), Afflatus Misery, Glare IV | Holy, Holy III: 1,5 s Wirkzeit, Betäubung 4 s |
+| Astrologe | Aspected Benefic: sofort, 400 MP, Regen 15 s; Schild nur unter Neutral Sect; Celestial Intersection (oGCD, Heilung 200, als Wirkung der Lehre Barriere 200 % davon, 30 s, zwei Ladungen, 30 s) | Combust III (DoT, 400 MP); Macrocosmos (180 s); Gravity II hat 1,5 s Wirkzeit | keine |
+| Weiser | Eukrasia (sofort, Wiederaufnahme 1 s), dann Eukrasian Diagnosis: sofort, 800 MP, Schild 180 % der Heilung, nicht stapelbar mit Eukrasian Prognosis und Galvanize; Haima (oGCD, 120 s) | DoT Eukrasian Dosis I–III und Eukrasian Dyskrasia (Fläche), sofort über Eukrasia, 400 MP; Toxikon II (Addersting), Phlegma III (Ladungen), Dyskrasia II (Fläche) | keine |
+| Gelehrter | kein Sofortschild ohne Seraphism: Adloquium hat 2 s Wirkzeit; Manifestation (sofort, 900 MP, Heilung 360, Barriere 180 % davon) nur unter Seraphism, das nur im Kampf geht und 20 s wirkt (180 s Abklingzeit), vor dem ersten Treffer also nicht; Excogitation (oGCD, 45 s, greift bei 50 % HP) | Ruin II; DoT Bio, Bio II, Biolysis (alle sofort, 300–400 MP); Art of War II (Fläche) | keine |
+| Fee/Seraph (Gelehrter) | Whispering Dawn (oGCD, Gruppen-HoT 21 s, 60 s); Aetherpact/Fey Union (oGCD, HoT auf ein Ziel gegen Feenanzeige, endet, wenn das Ziel mehr als 30 y von der Fee entfernt ist); Embrace automatisch, nur Heilung; Seraph: Seraphic Veil automatisch mit Schild; Consolation (Seraph, oGCD, Gruppenheilung 250 und Barriere in gleicher Höhe, 30 s, zwei Ladungen, 30 s) | — | — |
+
+Die Rollenaktionen der Heiler (Repose, Esuna, Lucid Dreaming, Swiftcast, Surecast, Rescue) enthalten keine Betäubung;
+Repose ist Schlaf mit 2,5 s Wirkzeit. Swiftcast bleibt nach seiner Vorgabe für Wiederbelebungen.
+
+**Seine Frage nach geringeren Sofortschilden** („gibt es denn geringere instaschilde, die ohne aufwand erneuerbar sind,
+und die nicht overschilden?“): Ja. Göttlicher Segen (Weißmagier) und Celestial Intersection (Astrologe) sind oGCDs ohne
+MP mit zwei Ladungen und 30 s Wiederaufladung; sie kosten keinen GCD und erneuern sich über ihre Ladungen. Consolation
+ist eine Gruppenbarriere mit zwei Ladungen, nur solange Seraph steht; Haima steht in der Tabelle. In die Pull-Pflege
+kommen sie nicht als eigene Aktion: Eine Ladung an der Grenze geht ohnehin auf das Mitglied, das ein Gegner angreift
+und keine ihrer Barrieren trägt – im Pull der Tank (Konzept 08, „Die Stufen“, „Keine Ladung an der Grenze“). Die übrige
+Ladung gehört der Abwehr: Legte die Pflege auch sie, stünde der nächste Tankbuster ohne sie.
+
+#### Eine Regel für alle Heiler
+
+Eine Regel auf der Stufe „Heiler“ („Universell zuerst“, CLAUDE.md; A184): `TryPullUpkeepOnTank` in
+`CustomRotation_OtherInfo.Channels.cs`. Sie hält eine Sofort-Regen- oder Sofort-Barriereaktion auf dem Tank, solange er
+sich einer Gruppe nähert oder sie bindet (`TankApproachingMobGroup`: genug Gegner in 20 y um den Tank – dieselbe
+Zählvorgabe wie beim Weißmagier-Regen, seine Vorgabe „gleiche bedingungen wie bei whm hot“ –, nicht in Prüfungen und
+Raids), und erneuert sie, sobald der Status fehlt oder innerhalb der Auffrischfrist endet. Eine verbrauchte Barriere
+nimmt das Spiel vom Ziel; dieselbe Prüfung erneuert deshalb bei Ablauf wie bei Verbrauch. Nur die Aktion ist je Job
+verschieden. Die Regel gibt nie das MP aus, das die eigene Wiederbelebung braucht (Wirkkosten beider Aktionen aus den
+Aktionsdaten) — meine Ableitung aus seiner Vorgabe, Swiftcast für Wiederbelebungen zu halten: Die Pflege ist vorbeugend;
+fällt sie aus, heilen die übrigen Pfade den Treffer, wenn er kommt. Ein Toter, den der Heiler mangels MP nicht aufheben
+kann, fehlt dagegen sicher für den Rest des Kampfes, mit seinem Schaden und seiner Heilung.
+
+| Heiler | Aktion | Stand |
+|---|---|---|
+| Weißmagier | Regen, auch im Countdown | „Keep Regen on the tank through a pull", über die gemeinsame Regel |
+| Astrologe | Aspected Benefic | „Keep Aspected Benefic on the tank through a pull", über die gemeinsame Regel |
+| Weiser | Eukrasia + Eukrasian Diagnosis, beide sofort | „Keep Eukrasian Diagnosis on the tank through a pull", ab Werk **an** (A251: Er hat die Erneuerung bei Ablauf und Verfall ausdrücklich verlangt, Wortlaut unter „Seine Angaben zur Pflege“). Rang in der Eukrasia-Wahl: nach Flächen- und Einzelabwehr, vor den DoTs. Nicht gelegt, solange der Tank Galvanize oder Eukrasian Prognosis trägt (laut Wirktext nicht stapelbar): Der Tank trägt dann schon eine Barriere, und die Pflege hält eine, nicht die größte. Die Einzelabwehr dagegen sperrt nur Eukrasian Diagnosis und Galvanize (Upstream) und legt über eine Eukrasian Prognosis hinweg — richtig, weil die neuere Barriere des Weisen die ältere ganz ersetzt (Wiki „Eukrasian Diagnosis", Community-Quelle, nicht offiziell) und die der Diagnose größer ist (Heilung 300 × 180 % gegen 100 × 320–360 %, Job-Guide); vor einem Tankbuster ist das Zugewinn, kein verschenkter GCD. Keine Gesundheitsuntergrenze: Anders als Regen ist Eukrasian Diagnosis selbst der beste Sofort-GCD im Notfall. Außerhalb des Kampfs erst, wenn ein Gegner in Reichweite des Weisen ist — sonst nimmt die bestehende Eukrasia-Bereinigung den Status wieder ab. |
+| Gelehrter | kein Sofortschild (Adloquium 2 s Wirkzeit; Manifestation erst unter Seraphism, also erst im Kampf) | nicht gebaut: Stehenbleiben erst am Ende des Wall-to-Wall (seine Präzisierung). Sein Vorschlag Aetherpact/Fey Union als Vorab-HoT ist geprüft und nicht gebaut (A283): Aetherpact ist ein sofortiger oGCD, beim ersten Schaden kostet er im Pull keinen GCD, anders als Regen und Aspected Benefic, deren Vorab-Wirkung genau den GCD spart; vorab gewirkt verbraucht Fey Union je Takt 10 Feenanzeige an einem vollen Tank (Job-Guide: „Faerie Gauge is depleted by 10 periodically while HP is restored.“), während die Fee ohnehin mit Embrace auf Schaden antwortet. Weitere Gegenargumente: Jede andere Feenaktion (Whispering Dawn, Fey Illumination, Fey Blessing) beendet die Verbindung; Nachschub an Feenanzeige gibt es nur über Aetherflow-Aktionen, je +10. Die 30-y-Grenze zählt nicht, der Heiler folgt dem Tank (sein Hinweis). Ob die Fee während Fey Union Embrace aussetzt, ist nicht belegt. Er kollidiert zudem mit zwei bestehenden Einstellungstexten („Remove Aetherpact if … above 90 %", „Do not start Aetherpact if … above 80 %"), deren Zweck genau dieser Verbrauch an einem gesunden Ziel ist. |
+
+#### Was die Erneuerung im Kampf kostet
+
+*Schlussfolgerung, am Spiel nicht gemessen.* Regen wird kurz vor dem Ende seiner 18 s erneuert, innerhalb der
+Auffrischfrist. Eine Barriere bricht in einem großen Pull, sobald der Tank ihren Wert an Schaden nimmt. Bricht sie jeden
+GCD, gehen die GCDs des Weisen an sie: je Erneuerung Eukrasia (1 s) und Eukrasian Diagnosis (1,5 s), zusammen 2,5 s,
+so lange wie ein GCD, und 800 MP, nie unter die Wiederbelebungsreserve. **Das ist sein Wortlaut, nicht ein
+Nebeneffekt:** „erneuerung bei ablauf/verfall solange walltowall läuft" (27.09.2026) nennt beides, und „da während des
+laufens MP regenerieren, können es sogar vorzugsweise MP-verbrauchende schilde sein, solange sie insta sind" nimmt den
+MP-Preis an.
+- **Im Laufen** hat der Weise ohnehin nur Sofortaktionen; Dosis III mit Wirkzeit fällt dort nicht, die Erneuerung
+  verdrängt eine Sofortaktion.
+- **Beim Binden am Ende** läuft die Regel weiter. Meine Lesart seines Wortlauts: Das Stehenbleiben liegt am Ende des
+  Wall-to-Wall („stehenbleiben ist erst am ende des wall-to-walls"), gehört also noch zu ihm. Dort schlagen alle Gegner,
+  die Barriere bricht am häufigsten, und jede Erneuerung verdrängt einen Schadens-GCD: Dyskrasia II (Fläche um den
+  Weisen, 170 Potenz je Gegner, dazu 170 Heilung auf das Kardion-Ziel, Wirktext) oder Dosis III. Der Tank bekommt eine
+  Barriere von 540 (300 × 180 %) und 300 Heilung statt 170 Heilung; die Gruppe verliert je Erneuerung einen
+  Flächenschaden, und der Pull dauert länger. Die Barriere bricht nur, wenn der Tank ihren Wert an Schaden genommen
+  hat: Die Erneuerung folgt gemessenem Schaden, nicht einer Annahme. Wie lange das geht, begrenzt die MP-Reserve für
+  die Wiederbelebung.
+
+Die Entfernung vom 05.09.2026 (Konzept 06, „2.1 SGE-Sustain stand vor jedem Schaden und ohne MP-Reserve“) traf eine
+Barriere ohne Auftrag; seine Vorgabe ist dieser Auftrag. Deshalb ab Werk an (A251).
+
+#### Anforderungen und tragende Annahmen
+
+| # | Vorgabe | prüfbares Kriterium | Ort | Beleg | Messweg |
+|---|---|---|---|---|---|
+| H1 | Schild bei Schildheilern mit Erneuerung bei Ablauf und Verbrauch, solange das Wall-to-Wall läuft, Bedingungen wie beim Weißmagier-Regen (seine Vorgabe, 27.09.2026; Präzisierung 03.10.2026) | solange genug Gegner in 20 y um den Tank stehen und der Inhalt weder Prüfung noch Raid ist, trägt der Tank Regen, Aspected Benefic oder Eukrasian Diagnosis des Heilers; fehlt der Status oder endet er in der Auffrischfrist, erneuert der nächste GCD ihn | „Eine Regel für alle Heiler“ | A184, A251 (statisch) | Mitschnitt: Zeile 26 der Aktion vom Heiler auf den Tank vor dem ersten Treffer eines Pulls und nach jeder Zeile 30 derselben Barriere, solange der Pull läuft |
+| H2 | Nur was im Laufen ohne Zeitverlust geht (seine Präzisierung, 27.09.2026) | jede Aktion der Pflege ist ohne Wirkzeit | „Sofortaktionen der Heiler im Laufen“ | Job-Guide | Mitschnitt: Zeile 21 der Pflegeaktion ohne Zeile 20 davor |
+| H3 | Swiftcast und MP bleiben für Wiederbelebungen (meine Ableitung aus seiner Vorgabe zu Swiftcast) | die Pflege fällt nie, wenn danach die Wirkkosten der eigenen Wiederbelebung nicht mehr gedeckt sind | „Eine Regel für alle Heiler“ | statisch | keiner |
+
+**Tragende Annahmen**, je mit dem Lauf, der sie prüft:
+- *Gegnerzahl als Zeichen des Pulls (H1):* Genug Gegner in 20 y um den Tank heißen, dass ein Pull bevorsteht oder läuft.
+  Stimmt sie nicht – der Tank läuft an einem Rudel vorbei, ohne es zu ziehen –, gibt der Heiler GCDs und MP für eine
+  Pflege ohne Treffer aus; die Reserve der Wiederbelebung begrenzt es. Lauf: Mitschnitt, Pflegeaktion auf den Tank, ohne
+  dass ihn innerhalb ihrer Dauer ein Gegner trifft.
+- *Verbrauch wie Ablauf (H1):* Eine verbrauchte Barriere nimmt das Spiel vom Ziel, sodass die Frage, ob der Status
+  fehlt, Verbrauch und Ablauf gleich erkennt. Stimmt sie nicht, erneuert der Weise nur bei Ablauf. Lauf: Zeile 30 der
+  Eukrasian Diagnosis vor dem Ende ihrer Dauer, gefolgt von einer neuen Zeile 26.
+- *Kosten beim Binden (H1):* Schlussfolgerung, nicht gemessen („Was die Erneuerung im Kampf kostet“). Lauf: Zahl der
+  Eukrasian Diagnosis je Pull gegen die Zahl der Dyskrasia II im selben Pull.
+
+**Falsifikation.** *Kein Defekt:* Ohne die Regel trüge der Tank im Pull ohne Countdown keine Pflege, bis eine Heilregel
+nach dem ersten Treffer greift; ob das je einen Tod kostete, ist nicht gemessen. Die Regel steht als seine Vorgabe,
+nicht als Behebung eines gemessenen Fehlers. *Option falsch:* Beim Weisen kostet die Erneuerung beim Binden
+Schadens-GCDs; seine Vorgabe nimmt diesen Preis an („Was die Erneuerung im Kampf kostet“). Beim Gelehrten wäre
+Aetherpact ein Vorab-HoT; geprüft und verworfen (Zeile „Gelehrter“ der Tabelle). *Ausgeliefert, und nichts ändert sich:*
+in Prüfungen und Raids, mit weniger Gegnern als der Zählvorgabe, beim Gelehrten und mit MP unter der Reserve greift die
+Regel nicht.
+
+**Optionen.** (0) Nullvariante: keine Pflege – im Pull ohne Countdown trägt der Tank nichts, bis eine Heilregel nach dem
+ersten Treffer greift. (A) Gebaut: eine Sofortaktion je Heiler, erneuert bei Ablauf und bei Verbrauch, nie unter die
+Reserve der Wiederbelebung. (B) Erneuerung nur bei Ablauf: Nach dem ersten großen Treffer bliebe der Tank des Weisen bis
+zum Ablauf ohne Barriere; seine Präzisierung vom 03.10.2026 verlangt beides. (C) Aetherpact als Vorab-HoT des Gelehrten:
+geprüft und verworfen (Zeile „Gelehrter“ der Tabelle). (D) Erneuerung nur im Laufen, nicht beim Binden: spart die
+Schadens-GCDs des Weisen am Ende, gegen seinen Wortlaut, nach dem das Stehenbleiben zum Wall-to-Wall gehört. *Abwägung
+im Kampf:* (A) stärkt: Der Tank kommt mit Regen oder Barriere am Rudel an, und die Erneuerung folgt gemessenem Schaden.
+Schwäche: Beim Binden verdrängt jede Erneuerung des Weisen einen Schadens-GCD („Was die Erneuerung im Kampf kostet“).
+Chance: Im Laufen regeneriert MP. Bedrohung: Läuft der Tank an einem Rudel vorbei, ohne es zu ziehen, pflegt der Heiler
+ohne Treffer (tragende Annahme *Gegnerzahl als Zeichen des Pulls*). (0) lässt den ersten Treffer ungedeckt, (B) und (D)
+widersprechen seinen Angaben, (C) verbraucht Feenanzeige an einem vollen Tank. Es überwiegt (A).
+
 ### Wo die Gruppe wirklich auseinanderläuft
 
-Nur an drei Stellen: **Eukrasia-Vorstufe** (SGE), **Pet** (SCH) und
+Im Aufbau an drei Stellen: **Eukrasia-Vorstufe** (SGE), **Pet** (SCH) und
 **Kartenlogik** (AST, komplett außerhalb `GeneralGCD`). Alles andere ist
-dieselbe Leiter mit anderen Aktionsnamen.
+dieselbe Leiter mit anderen Aktionsnamen; die Unterschiede in Pflege und Voreinstellung stehen in der Tabelle.
 
 ---
 
@@ -89,12 +236,47 @@ flowchart TD
 2. **Ranged-Pull-Fallback am Ende von `GeneralGCD`**, direkt vor `base`, nur
    durch das eigene `CanUse` gegated: Tomahawk (WAR), Lightning Shot (GNB),
    Shield Lob (PLD), Unmend (DRK). Vier strukturgleiche Zeilen.
-3. **`AoeCount = 2`** für die AoE-Aggro-Aktion — bei allen vier explizit
-   überschrieben (globaler Default wäre 3).
-4. **Kein Raise; GCD-Heilung nur beim Paladin** (Clemency, `HealSingleGCD`).
-5. **Reflexion in Flächen- und Einzelabwehr** über `ShouldSustainMitigationDebuff` (00bc9c6f), am Tankbuster mit
-   `HoldReprisalForRaidwide` (A244).
-6. **`HasOwnArmsLengthPullRule`**: Abtausch im Pull nach der eigenen Regel, nie auf einen Boss (A236).
+3. **Flächen-Combo ab zwei Gegnern**: `AoeCount = 2` für Overpower, Unleash, Total Eclipse und Demon Slice, bei
+   allen vier ausdrücklich gesetzt (allgemeine Voreinstellung 3); je Aktion einstellbar über „Targets needed to use
+   this action“. Die Zahl ist eine Sicherheitsregel mit Preis:
+   - *Nutzen:* Jeder Füll-GCD trifft beide Gegner, und die Flächen-Aktionen tragen laut Wirktext zusätzliche
+     Feindseligkeit (Job-Guide, Patch 7.5: Overpower, Mythril Tempest, Total Eclipse, Prominence, Unleash, Stalwart
+     Soul, Demon Slice und Demon Slaughter mit erhöhter Feindseligkeit als Zusatzeffekt; die Einzelziel-Combos ohne
+     ihn). Weil die Ausgaben unter ihrer Lohn-Schwelle auf dem Ziel bleiben
+     („Ausgaben in der Fläche erst, wo sie mindestens so viel bringen“), ist die Combo bei zwei und drei Gegnern die
+     GCD-Quelle für Feindseligkeit am zweiten Gegner.
+   - *Preis gegen genau zwei Gegner*, Potenz je Füll-GCD nach den Wirktexten, Leisten und Folgeaktionen ungerechnet:
+     Krieger 250 statt 360 (Overpower 110 und Mythril Tempest 140 je Gegner gegen Heavy Swing 240, Maim 340, Storm's
+     Path 500), Dunkelritter 280 statt 387 (Unleash 120, Stalwart Soul 160 gegen Hard Slash 300, Syphon Strike 380,
+     Souleater 480), Revolverklinge 260 statt 380 (Demon Slice 100, Demon Slaughter 160 gegen Keen Edge 300, Brutal
+     Shell 380, Solid Barrel 460), Paladin 340 gegen 337 (Total Eclipse 120, Prominence 220 gegen Fast Blade 220, Riot
+     Blade 330, Royal Authority 460; die Atonement-Kette, die nur aus Royal Authority entsteht, ungerechnet).
+   - *Abweichung von der Referenz:* The Balance setzt die Flächen-Combo erst ab drei Zielen an (Warrior Basic Guide,
+     Zusammenfassung der Zielzahlen: bei zwei oder weniger Zielen Storm's Eye und Storm's Path; Gunbreaker Basic Guide:
+     Demon-Slaughter-Combo ab drei; beide Stand Patch 7.4, wörtlich gelesen 17.12.2026). Die Referenz rechnet auf
+     Schaden.
+   - *Maß der Wahrscheinlichkeit:* zwei Gegner in 5 y um den Tank.
+   - Die Bilanz gegen den Preis steht unter „Ausgaben in der Fläche erst, wo sie mindestens so viel bringen“,
+     *Optionen, Flächen-Combo ab zwei Gegnern*. Die Herkunft der Zahl ist nicht dokumentiert, die günstigere Bauart (C)
+     nicht gemessen; offen (TODO, „Tanks: Flächen-Combo ab zwei Gegnern“).
+4. **Kein Raise.** Die GCD-Heilung des Paladins steht unter „Wo die Gruppe auseinanderläuft“.
+5. **Reflexion in Flächen- und Einzelabwehr** nach der zentralen Regel für Gegner-Debuffs
+   (`ShouldSustainMitigationDebuff`), bei allen vier. Am Tankbuster wartet sie (`HoldReprisalForRaidwide`), wenn die
+   eigene große Minderung oder Schutzwall läuft und ein Raidwide nach deren Ende und vor Reflexions Bereitschaft
+   angesagt ist; sie weicht bei Gefährdungsklasse 1 (Konzept 08, „Gegner-Debuffs am Tankbuster und am Raidwide“; A244).
+6. **Abtausch (Arm’s Length) im Pull für seine Verlangsamung, nie auf einen Boss** (`ArmsLengthSlowsPull`, A194, A236):
+   Option „Use Arm's Length on a pull for its Slow", je Tank, ab Werk an. Abtausch mindert den Treffer nicht, der ihn
+   auslöst; sein Wert ist die Verlangsamung der folgenden Angriffe eines Rudels, und an einem Boss-Tankbuster bringt er
+   nichts (sein Hinweis vom 01.10.2026, Boss allein in der Arena). Ein Pull sind so viele Gegner in Reichweite wie die
+   globale Zahl „Use tank mitigation when this many enemies target you" der Abwehr (Dunkelritter: seine Barrierenzahl,
+   dazu die Barrierenrückhaltung); Bosse zählen nicht (`SlowableHostilesInRange`). Nicht, solange die Gruppe schon
+   verlangsamt ist, und nicht, solange BossModReborn einen Rückstoß nach Wirkende (6 s, Wirktext) und vor Ende der
+   Abklingzeit ankündigt (A212, A219); einen Rückstoß innerhalb der Wirkung deckt der Einsatz mit ab. Ohne Modul gibt es
+   keine Ankündigung: Abtausch fällt im Pull, und ein Rückstoß in den folgenden 120 s (Abklingzeit, Wirktext) trifft
+   ohne ihn – der Preis der Option in Inhalten ohne Modul. Die zentrale Rückfallstufe der Einzelabwehr wirkt ihn nur für
+   Rotationen ohne eigene Pull-Regel (`HasOwnArmsLengthPullRule`) und nur unter derselben Bedingung. Er kostet nur die
+   eigene Abklingzeit und wirkt bei jedem Tank gleich; eine Rückhaltung ist er nicht (Konzept 08,
+   „Die Abwehrsperren: allgemeine Schranke, Sonderregeln je Job“).
 
 ### Wo die Gruppe auseinanderläuft
 
@@ -104,81 +286,179 @@ flowchart TD
 | `HealSingleGCD` | ✓ Clemency | – | – | – |
 | `HealSingleAbility` | – | ✓ | ✓ | ✓ |
 | `MyInterruptGCD` | ✓ | – | – | – |
-| Configs | 16 | 17 | 12 | **3** |
+
+### Ansturm der Tanks im Kampf
+
+Ein Ansturm mit Ladungen geht bei jedem Tank im Kampf als Schaden nur hinter einer Option, ab Werk aus, und auch
+eingeschaltet nur gegen einen Boss (`IsBossFromIcon`, `IsBossFromTTK`); ohne sie bleibt er der Bewegung
+(`MoveForwardAbility`). Betroffen sind Intervene (Paladin, „Use Intervene for damage in combat“) und Onslaught (Krieger,
+„Use both stacks of Onslaught during burst while standing still“ und „… when its about to overcap …“); Trajectory
+(Revolverklinge) und Shadowstride (Dunkelritter) nutzen die Rotationen nur zur Bewegung.
+- *Grund* (seine Vorgabe, 20.11.2026, A954):
+  „warum werden bei tanks auch die anstürmeffekte im nahkampf als angriff genutzt? … gerade bei wall to wall pulls rennt doch der tank zur nächsten gruppe und nutzt dafür das heranspringen. das ist durch den verbrauch im kampf weg … wenn überhaupt, dann solche nutzungen im kampf als option, aber eben nicht per default an.“
+  Seine Präzisierung desselben Tages:
+  „bei kämpfen direkt beim endboss mag das manchmal klappen, da keine großen wege, aber nicht bei dungeon instanzen, ally-raid“.
+  Bis zum Tod eines Bosses folgt kein Rudel, für das die Ladung fehlen könnte.
+- *Im Kampf:* Im Burst fehlen dem Paladin bis zu zwei Intervene, dem Krieger bis zu drei Onslaught an Schaden (The
+  Balance gibt sie dort aus); dafür springt der Tank nach dem Rudel mit voller Ladung zum nächsten. Wer den Schaden am
+  Boss will, schaltet die Option ein (CLAUDE.md, „Spielweise“). Abgleich mit The Balance: Konzept 14, „Tanks“.
+
+*Optionen:* (0) Nullvariante: die Rotationen von Upstream, die den Ansturm im Kampf als Schaden ausgaben – im
+Wall-to-Wall fehlt die Ladung für den Weg zum nächsten Rudel. (A) Gebaut: Schaden nur hinter einer Option, ab Werk aus,
+eingeschaltet nur gegen einen Boss. (B) Die Option ohne Bossbedingung: eingeschaltet fehlte die Ladung im Dungeon wie in
+(0). (C) Ab Werk an gegen einen Boss: widerspricht seiner Vorgabe „nicht per default an“. *Abwägung im Kampf:* (A)
+stärkt: Der Tank springt nach jedem Rudel mit voller Ladung zum nächsten. Schwäche: Am Boss fehlen ab Werk bis zu zwei
+Intervene und drei Onslaught an Schaden. Chance: Wer den Schaden am Boss will, schaltet ihn ein. Bedrohung: [Schätzung:
+Ein Gegner, den die Lebensdauer allein als Boss führt (`IsBossFromTTK`), kann mitten in einem Rudel stehen;
+eingeschaltet ginge dort die Ladung.] (0) und (B) nehmen den Weg, (C) seine Voreinstellung. Es überwiegt (A).
+*Falsifikation:* (1) *Kein Defekt mit Upstreams Ansturm:* widerlegt durch seine Vorgabe und den Wall-to-Wall-Pull, für
+den die Ladung fehlt. (2) *Option falsch:* die Bedrohung, nicht gemessen. (3) *Ausgeliefert, und nichts ändert sich?*
+Bei der Revolverklinge und dem Dunkelritter, deren Rotationen den Ansturm schon nur zur Bewegung nutzen, und mit
+eingeschalteter Option gegen einen Boss.
+*Messweg:* Mitschnitt eines Dungeons mit Paladin oder Krieger: zwischen zwei Rudeln eine Zeile 21 von Intervene oder
+Onslaught auf einen Gegner des nächsten Rudels; mit der Option aus keine Zeile 21 davon auf ein Ziel, das schon in
+Nahkampfreichweite steht (Abstand aus Zeile 261).
 
 ### Ausgaben in der Fläche erst, wo sie mindestens so viel bringen
 
 **Sachstand:** Die Ausgabe-Aktionen von Krieger und Dunkelritter gehen in die Fläche erst, wo sie auf den Gegnern in
 ihrer Reichweite mindestens so viel Potenz bringen wie die Einzelversion auf einem – nach den Wirktexten des laufenden
 Patches (`CustomRotation.AreaWorthOver`, `ActionTooltip.AreaAtLeastSingle`; A473). Die Gegnerzahl der Aktion bleibt
-die Untergrenze („Number of targets needed to use this action"). Bei Gleichstand geht die Fläche: gleicher Schaden,
+die Untergrenze („Targets needed to use this action"). Bei Gleichstand geht die Fläche: gleicher Schaden,
 Feindseligkeit auf allen. Die Flächen-Combo (Overpower, Unleash, Total Eclipse, Demon Slice) bleibt bei 2 Gegnern für
-die Feindseligkeit (oben, „Identisch in allen vier").
+die Feindseligkeit („Identisch in allen vier").
 
-| Paar (Wirktext, Patch 7.5) | Lohnt ab | RSR vorher |
-|---|---|---|
-| Krieger: Decimate 180 gegen Fell Cleave 580 | 4 | 2 |
-| Krieger: Chaotic Cyclone 200 gegen Inner Chaos 700 (beide kritisch direkt) | 4 | 2 |
-| Krieger: Orogeny 150 gegen Upheaval 420 | 3 | 2 |
-| Krieger: Steel Cyclone 160 gegen Inner Beast 330 (unter Stufe 60) | 3 | 2 |
-| Dunkelritter: Quietus 240 gegen Bloodspiller 600 | 3 | 2 |
-| Dunkelritter: Flood of Shadow 160 gegen Edge of Shadow 460 (darunter Flood/Edge of Darkness 100/300) | 3 | 2 |
-| Dunkelritter: Impalement 300 gegen Torcleaver 820 (der stärkste Schritt der Delirium-Combo) | 3 | 2 |
+| Paar (Wirktext, Patch 7.5) | Lohnt ab |
+|---|---|
+| Krieger: Decimate 180 gegen Fell Cleave 580 | 4 |
+| Krieger: Chaotic Cyclone 200 gegen Inner Chaos 700 (beide kritisch direkt) | 4 |
+| Krieger: Orogeny 150 gegen Upheaval 420 | 3 |
+| Krieger: Chaotic Cyclone 200 (kritisch direkt) gegen Fell Cleave 580 (Stufe 72–79, vor Inner Chaos) | nach Potenz 3 |
+| Krieger: Steel Cyclone 160 gegen Fell Cleave 580 (Stufe 54–59) | 4 |
+| Krieger: Steel Cyclone 160 gegen Inner Beast 330 (Stufe 45–53) | 3 |
+| Dunkelritter: Quietus 240 gegen Bloodspiller 600 | 3 |
+| Dunkelritter: Flood of Shadow 160 gegen Edge of Shadow 460 (darunter Flood/Edge of Darkness 100/300) | 3 |
+| Dunkelritter: Impalement 300 gegen Torcleaver 820 (der stärkste Schritt der Delirium-Combo) | 3 |
+
+Die Stufen der Krieger-Zeilen folgen dem Job-Guide: Inner Beast wird mit Stufe 54 zu Fell Cleave, Steel Cyclone mit 60
+zu Decimate, Chaotic Cyclone kommt mit 72, Inner Chaos mit 80. Zwischen 72 und 79 steht ein sicher kritischer
+Direkttreffer gegen einen gewöhnlichen Treffer; der Vergleich aus den Wirktexten rechnet nur die Potenz. [Schätzung: Mit
+dem Faktor eines kritischen Direkttreffers, rund 1,75, läge der Gleichstand dort bei zwei Gegnern.] Offen (TODO,
+„Tanks: Flächen-Combo ab zwei Gegnern“).
 
 The Balance stimmt für den Krieger überein (Decimate und Chaotic Cyclone ab 4, Orogeny ab 3; Stand des Guides 7.4,
 27.12.2025, an 7.5 nicht angepasst – die Rechnung aus den Wirktexten von 7.5 kommt auf dieselben Zahlen). **Im Kampf:**
-Bei zwei oder drei Gegnern ging ein Teil jedes Inner Release und jeder Blut-Ausgabe in die Fläche und verlor Schaden –
-bei zwei Gegnern Decimate 360 statt Fell Cleave 580, Chaotic Cyclone 400 statt Inner Chaos 700. Die Feindseligkeit auf
-dem zweiten und dritten Gegner hält die Flächen-Combo. Ab der Zahl der Tabelle bleibt alles, wie es war.
+Unter der Zahl der Tabelle bleiben Inner Release und die Blut-Ausgaben auf dem Ziel – bei zwei Gegnern Fell Cleave 580
+statt Decimate 360, Inner Chaos 700 statt Chaotic Cyclone 400. Die Feindseligkeit auf dem zweiten und dritten Gegner
+hält die Flächen-Combo: Sie läuft zwischen den Ausgaben weiter, trifft jeden Gegner und trägt zusätzliche
+Feindseligkeit („Identisch in allen vier“, Punkt 3). *Preis:* Unter Inner Release gehen bis zu vier GCDs in Folge auf
+ein Ziel (drei Fell Cleave und Inner Chaos). [Schätzung: Die Haltung und die Flächen-Combo davor und danach halten die
+übrigen Gegner in dieser Zeit; gemessen ist es nicht.] Ab der Zahl der Tabelle gehen die Ausgaben in die Fläche.
 
-**Nicht geändert:** Paladin – Holy Circle und Holy Spirit sind unter Divine Might (250/500) und Requiescat (350/700),
-wo sie in der Rotation fallen, bei zwei Gegnern gleich stark; die Revolverklinge liegt seit A471 richtig (Fated Circle
-300 gegen Burst Strike 420, ab 2). Die Abyssal Drain des Dunkelritters vergleicht schon so (A391).
+**Ohne eigene Lohn-Schwelle:** Paladin – Holy Circle und Holy Spirit sind unter Divine Might (250/500) und Requiescat
+(350/700), wo sie in der Rotation fallen, bei zwei Gegnern gleich stark. Die Abyssal Drain des Dunkelritters vergleicht
+nach derselben Rechnung (A391). Die Revolverklinge folgt derselben Rechnung mit eigener Zählung im Pull (Fated Circle
+300 gegen Burst Strike 420, ab 2; Konzept 01, „GNB“, „Feindseligkeit im Pull: Patronen in der Fläche“).
 
-### Feindseligkeit im Pull: die Revolverklinge gibt ihre Patronen in der Fläche aus
+*Optionen, Lohn-Schwelle der Ausgaben:* (0) Nullvariante: Die Ausgaben bleiben immer auf dem Ziel – gegen fünf Gegner
+Fell Cleave 580 statt Decimate 900 und keine Feindseligkeit aus den Ausgaben auf den übrigen. (A) Eine feste Gegnerzahl
+je Aktion ohne Wirktext (allgemeine Voreinstellung 3): Decimate ginge bei drei Gegnern mit 540 statt Fell Cleave 580 und
+bliebe nach einem Patch, der die Potenzen verschiebt, auf der alten Zahl. (B) Gebaut: die Fläche ab der Gegnerzahl, bei
+der sie nach den Wirktexten mindestens die Einzelversion bringt, bei Gleichstand die Fläche. (C) Die Ausgaben in die
+Fläche ab zwei Gegnern, für die Feindseligkeit: bei zwei Gegnern 220 Potenz je Fell Cleave und 300 je Inner Chaos
+weniger. *Abwägung im Kampf:* (B) stärkt: Jede Ausgabe bringt den größeren Schaden, und ab der Schwelle trägt sie
+Feindseligkeit auf alle. Schwäche: Unter Inner Release gehen bis zu vier GCDs in Folge auf ein Ziel (*Preis*). Chance:
+Die Schwelle folgt den Wirktexten des laufenden Patches. Bedrohung: Zwischen Stufe 72 und 79 vergleicht sie einen sicher
+kritischen Direkttreffer nur nach Potenz und geht erst bei drei Gegnern in die Fläche, wo der Gleichstand bei zwei liegt
+(*Schätzung* in diesem Abschnitt). (0) verliert Schaden und Feindseligkeit ab der Schwelle, (A) verliert Schaden unter
+ihr und veraltet mit dem Patch, (C) zahlt Schaden für Feindseligkeit, die die Flächen-Combo schon trägt. Es überwiegt
+(B).
 
-**Sachstand:** Im Pull wirkt die Revolverklinge ihre Einzelzielaktionen nur noch, wo die Fläche nicht mehr bringt
-(A471): Eine Patrone geht auf Fated Circle statt Burst Strike, sobald dessen Gegnerzahl erreicht ist (ab Werk 2);
-Gnashing Fang beginnt nicht, wenn Fated Circle drei oder mehr Gegner erreicht; Sonic Break fällt nicht bei sechs und
-mehr, bei vier und fünf nur, wenn das Ziel nach seiner gemessenen Restzeit die ganze Wirkdauer des DoT lebt, bei drei
-die halbe. So steht es in der Referenz (The Balance, Gunbreaker Basic Guide, abgerufen 31.10.2026: „Use Fated Circle
-on 2 targets or more", „Stop using Gnashing Fang on 3 or more targets", „Use Sonic Break on up to 5 targets", bei 4
-Zielen nur mit voller, bei 3 mit halber Wirkdauer).
+*Optionen, Flächen-Combo ab zwei Gegnern* („Identisch in allen vier“, Punkt 3): (0) Nullvariante: die allgemeine
+Voreinstellung 3 – gegen zwei Gegner trägt beim Krieger und beim Dunkelritter kein GCD Feindseligkeit auf den zweiten,
+weil auch jede Ausgabe dort auf dem Ziel bleibt (Tabelle). (A) Gebaut: ab zwei bei allen vier. (B) Je Tank nach Potenz:
+der Paladin ab zwei (340 gegen 337), die übrigen ab drei wie die Referenz. (C) Ab zwei nur, solange ein Gegner in
+Reichweite der Combo nicht dich anvisiert, sonst ab drei: Die Zahl der Gegner, die dich anvisieren, liest RSR schon für
+die Abwehr (Punkt 6). *Abwägung im Kampf:* (A) stärkt: Jeder Füll-GCD trägt Feindseligkeit auf beide Gegner, bevor ein
+Damage Dealer sie zieht. Schwäche: der *Preis gegen genau zwei Gegner* (110, 107 und 120 Potenz je Füll-GCD). Chance:
+Die Gegnerzahl ist je Aktion einstellbar. Bedrohung: Zwei Gegner, die beide schon den Tank angreifen, kosten denselben
+Preis ohne Nutzen. (0) und (B) lassen den zweiten Gegner beim Krieger und beim Dunkelritter ohne Feindseligkeit aus
+GCDs. (C) zahlt den Preis nur, wo ein Gegner nicht auf dem Tank steht; ihr Preis: Wendet sich der zweite Gegner einem
+Damage Dealer zu, trifft er ihn, bis der nächste GCD des Tanks die Flächen-Combo wirkt. Es überwiegt (A), bis (C)
+gemessen ist: offen (TODO, „Tanks: Flächen-Combo ab zwei Gegnern“).
 
-**Der Hinweis.** Ein Bekannter, von ihm weitergegeben (31.10.2026): Unter RSR (Upstream) erzeuge die Revolverklinge
-bei Flächen und bei einzelnen Gegnern weniger Feindseligkeit als die anderen Tanks. Sein Zusatz, ebenfalls ein Hinweis
-(31.10.2026): „gerade bei wall to wall pulls, wenn die gunblade in die gegnergruppe rennt, dauert es gefühlt länger,
-dass sie bei allen gegnern aggro hat, als bei den anderen tankklassen. und beim weiterziehen zur nächsten gegnergruppe
-scheint sie schneller wieder die aggro zu verlieren, wenn die damagedealer beim laufen schaden auf die gegner machen."
+**Anforderungen und tragende Annahmen der Flächenregeln:**
 
-**Ursache am Code.** `GNB_Reborn.GeneralGCD` prüfte Burst Strike, die Gnashing-Fang-Kette (Gnashing Fang, Savage Claw,
-Wicked Talon) und Sonic Break vor Fated Circle und der Flächen-Combo, ohne die Gegner zu zählen. Unter No Mercy – im
-Pull fast immer gleich zu Beginn – gingen so etwa fünf bis sechs von acht GCDs auf einen einzigen Gegner (Schluss aus
-der Reihenfolge, nicht gemessen); die übrigen bekamen Feindseligkeit nur aus Double Down, Bow Shock und den
-Rand-Treffern von Reign of Beasts. Eine Aktion auf ein Ziel erzeugt nur bei diesem Ziel Feindseligkeit. Die anderen
-Tanks prüfen ihre Flächenversion zuerst: Krieger Chaotic Cyclone und Decimate vor Inner Chaos und Fell Cleave,
-Mythril Tempest vor Storm's Path; Paladin Holy Circle vor Holy Spirit, Prominence vor Royal Authority (seine
-Atonement-Kette entsteht nur aus Royal Authority, die er im Pull nicht wirkt); Dunkelritter Quietus vor Bloodspiller,
-Impalement vor Scarlet Delirium, Stalwart Soul vor Souleater. Die Revolverklinge war der Einzelfall der Gruppe, deshalb
-sitzt die Korrektur in ihrer Rotation, nicht in der Tankschicht.
+| # | Vorgabe | prüfbares Kriterium | Ort | Beleg | Messweg |
+|---|---|---|---|---|---|
+| F1 | Sicherheit vor Schaden (CLAUDE.md, „Spielweise“); die Regel ist meine Ableitung | Gegen zwei und mehr Gegner in Reichweite der Flächen-Combo wirken alle vier Tanks sie als Füll-GCD | „Identisch in allen vier“, Punkt 3 | Wirktexte (Feindseligkeit als Zusatzeffekt) | Mitschnitt eines Pulls: Zeile 22 der Flächen-Combo mit zwei Zielen, keine Zeile 21 der Einzelziel-Combo, solange zwei Gegner stehen |
+| F2 | Schaden, wo die Sicherheit es zulässt; die Regel ist meine Ableitung (A473) | Eine Ausgabe geht in die Fläche ab der Gegnerzahl der Tabelle, darunter auf das Ziel | dieser Abschnitt | Wirktexte des laufenden Patches | Mitschnitt: Zeile 22 der Flächenversion mit mindestens der Zahl der Tabelle als Ziele, Zeile 21 der Einzelversion bei weniger |
+| F3 | Sein Hinweis vom 31.10.2026 (Feindseligkeit der Revolverklinge im Pull) | Ab Stufe 72 geht eine Patrone gegen zwei Gegner auf Fated Circle, Gnashing Fang beginnt gegen drei nicht | Konzept 01, „GNB“, „Feindseligkeit im Pull: Patronen in der Fläche“ | The Balance, Wirktexte | Mitschnitt eines Pulls der Revolverklinge: Zeile 22 von Fated Circle, keine Zeile 21 von Gnashing Fang bei drei und mehr Gegnern |
 
-**Im Kampf.** Im Wall-to-wall-Pull trifft jede Patrone jetzt alle Gegner im Umkreis (Fated Circle und sein Folgeangriff
-Fated Brand), und ohne Gnashing-Fang-Kette bleiben die GCDs auf der Flächen-Combo: Die Gegner, an denen die Damage
-Dealer ziehen, bekommen von der Revolverklinge laufend Feindseligkeit, beim Hineinlaufen wie beim Weiterziehen. Gegen
-zwei Gegner bleibt Gnashing Fang; gegen einen ändert sich nichts. Schaden: nach der Referenz die bessere Wahl, also kein
-Preis. *Schwäche:* Die Gegner werden über Fated Circles Reichweite um die Revolverklinge gezählt; ein Rudel, das noch
-heranläuft, zählt erst, wenn es dort steht – dann beginnt Gnashing Fang womöglich auf dem ersten Gegner und läuft zu
-Ende. Gezählt wird über Demon Slice; ist es in der Aktionsliste abgeschaltet oder steht „AoE usage“ auf Off, zählt die
-Rotation keinen Gegner und wirkt wie vorher. *Bedrohung:* Wer die Gegnerzahl von Fated Circle hochsetzt, bekommt Burst
-Strike länger, wie er es einstellt. Ohne Fated Circle (unter Stufe 72) gilt die alte Reihenfolge.
+**Tragende Annahme (F1, F2):** *Die Flächen-Combo zwischen den Ausgaben hält die übrigen Gegner, während unter Inner
+Release bis zu vier GCDs auf ein Ziel gehen* (*Schätzung* unter *Preis*). Stimmt sie nicht, wendet sich ein Nebengegner
+in diesen GCDs einem Damage Dealer oder Heiler zu. Lauf: ein Mitschnitt eines Krieger-Pulls mit Inner Release.
+*Vorhersage:* bestätigt, wenn zwischen dem ersten und dem letzten Ziel-GCD unter Inner Release kein Nebengegner ein
+Mitglied außer dem Tank trifft (Zeile 21 oder 22, Quelle der Gegner, Ziel kein Tank); widerlegt, wenn einer es tut.
 
-Die frühere Spaltung bei Reflexion (Paladin und Krieger nur in der Einzelabwehr) ist aufgehoben (00bc9c6f).
-`HasHostileCountAoeMitigation` gibt es nicht mehr: Es setzte `DefenseArea` allein auf die Gegnerzahl und
-öffnete damit die ganze Abwehrkette (b8018cf0, Konzept 08).
+*Falsifikation:* (1) *Kein Defekt ohne die Regeln:* widerlegt an den Zahlen – ohne Lohn-Schwelle Decimate 360 gegen Fell
+Cleave 580 bei zwei Gegnern; ohne Flächen-Combo ab zwei keine Feindseligkeit aus GCDs auf dem zweiten Gegner. (2)
+*Option falsch:* (C) der Flächen-Combo kann denselben Schutz billiger tragen; offen mit Messung. Die Lohn-Schwelle
+zwischen Stufe 72 und 79 rechnet nur Potenz (Schätzung). (3) *Ausgeliefert, und nichts ändert sich?* Gegen einen Gegner,
+mit „AoE usage“ auf Off oder wenn die Gegnerzahl einer Aktion über ihrer Lohn-Schwelle eingestellt ist.
+
+### Ein Gegner auf einem Nicht-Tank, während Herausforderung abklingt
+
+*Was gilt (A1035):* Greift ein Gegner ein Mitglied an, das kein Tank ist, und steht er unter den Provozieren-Zielen
+(`DataCenter.ProvokeCandidates`, Konzept 03, „Unterbrechen, Betäuben, Provozieren: welcher Gegner“), während
+Herausforderung (Provoke) in diesem GCD nicht bereit wird, nimmt der Tank ihn mit seinem Fernangriff: Shield Lob
+(Paladin), Tomahawk (Krieger), Unmend (Dunkelritter), Lightning Shot (Revolverklinge). Ein Gegner, den RSR einem Co-Tank
+abnehmen soll (`TakesEnemyFromCoTank`), bleibt Herausforderung vorbehalten. Shield Lob, Tomahawk und Lightning Shot
+nehmen nur Ziele ab 3 y (`MeleeRangedAttack`); ein Gegner neben diesen Tanks bleibt ihren Nahkampf-GCDs. Unmend trägt
+den Typ nicht: Upstream nahm ihn am 31.05.2026 heraus (94f91a16e, laut Commit-Nachricht Anpassungen für Tests an der
+Puppe), im selben Commit wie die Eröffnung mit Unmend 1 s vor dem Pull; ohne den Typ fällt sie auch aus der
+Nahkampfreichweite, etwa an der Puppe. Im Kampf nimmt der Dunkelritter deshalb auch einen Gegner neben sich mit Unmend
+(150 Potenz, erhöhte Feindschaft) statt mit dem fälligen GCD; offen im TODO, „Fernangriff nach einem Sprung: Unmend,
+Sprung nach vorn ohne Nahkampf, Hell's Ingress“. Die Bedingung sitzt einmal für die Rolle
+(`CustomRotation.TankRangedPickUp`); jeder Tank nennt nur seinen Fernangriff (`ProvokeGCD`).
+*Spieldaten (xivapi v2, 09.12.2026, wörtlich gelesen):* alle vier Waffenfertigkeit oder Zauber mit 20 y Reichweite und
+`PreservesCombo` (die Kombo bricht nicht); Tomahawk:
+„Delivers a ranged attack with a potency of 150. Additional Effect: Increased enmity“.
+*Anlass:* Daedalus a6d3148 (08.12.2026, Werkzeugquelle, eine Notiz): ein Gegner auf einem Heiler bekam nicht den
+Fernangriff des Tanks. Am Code bestätigt: `ProvokeGCD` setzte außer dem Blaumagier keine Rotation um; der Fernangriff
+stand nur am Ende der GCD-Folge, ohne Ziel aus der Provozieren-Liste.
+*Optionen:* (0) Nullvariante: Bis Herausforderung zurück ist (bis 30 s), schlägt der Gegner den Heiler, außer er fällt.
+(a) Gewählt. (b) Auch bei bereiter Herausforderung: ein GCD Schaden weniger für eine Feindschaft, die Herausforderung
+allein schon an die Spitze setzt. (c) Den Gegner nur als Ziel der normalen GCD-Folge vorziehen: Nahkampf-GCDs erreichen
+ihn auf 20 y nicht, und der Tank müsste das Rudel verlassen.
+*Abwägung im Kampf:* Ein Rudel im Dungeon, einer der Gegner wendet sich dem Heiler zu, Herausforderung lief vor 10 s auf
+einen anderen. Mit (a) trifft ihn im nächsten GCD der Fernangriff mit erhöhter Feindschaft, und die Kombo läuft danach
+weiter. Der Fernangriff geht in jedem GCD erneut auf den Gegner, solange er einen Nicht-Tank angreift, unter den
+Provozieren-Zielen steht und Herausforderung in diesem GCD nicht bereit wird; die Spur schreibt je Gegner eine Zeile.
+Preis je GCD: ein GCD von 100 (Shield Lob) oder 150 Potenz (Tomahawk, Unmend, Lightning Shot; xivapi v2, 16.12.2026)
+statt des fälligen GCD – im Rudel statt eines Flächen-GCD auf alle Gegner, der auch deren Feindschaft hält; höchstens 12
+GCDs (30 s Abklingzeit von Herausforderung bei 2,5 s GCD). Nicht gewählt: nur ein Versuch je Gegner – hält der erste
+Treffer ihn nicht, bliebe er bis zu 30 s auf dem Heiler. Sicherheit vor Schaden: Der Heiler nimmt die Schläge eines
+Gegners bis 30 s lang, in der Wahrscheinlichkeit, dass er angegriffen wird – die misst die Liste selbst.
+*Gegenthesen:*
+- (1) „Ein Treffer holt den Gegner nicht zurück.“ Unbelegt in Zahlen; die Feindschaft eines Tanks in Haltung ist höher
+  als die der Heilung, und der Fernangriff kommt jeden GCD wieder, solange der Gegner auf dem Nicht-Tank steht. Die Spur
+  zeigt, ob er wechselt („tank ranged pick-up: …“, dann kein weiterer für ihn, bis er nicht mehr zu provozieren ist oder
+  die Frage einen GCD lang ruhte).
+- (2) „Der Tank verliert sein Rudel.“ Nein: Der Fernangriff bewegt ihn nicht, und die Kombo bleibt.
+- (3) Ausgeliefert, und nichts ändert sich: wenn „Provoke“ in den Statusflaggen aus ist (`AutoStatus.Provoke`); dann
+  gilt auch Herausforderung nicht.
+
+*Offen, mit Preis* (TODO, „Fernangriff des Tanks: ohne Haltung und mit zweitem Tank“): Die Widerlegung von Gegenthese
+(1) setzt die Haltung voraus; die Regel nennt sie nicht als Bedingung. Ohne Haltung – ein zweiter Tank, Haltung von Hand
+aus – hebt der Fernangriff die Feindschaft kaum, und er wiederholte sich bis zu 12 GCDs ohne Wirkung, während der Heiler
+weiter geschlagen wird. Die Lage „zwei Tanks in der Gruppe“ (Option „Provoke when there is another tank in the party“)
+behandelt der Abschnitt nicht. Konstruktion: den Fernangriff nur mit eigener Haltung; bei zwei Tanks dieselbe Option wie
+für Herausforderung.
 
 ---
 
-## Melee (DRG · MNK · NIN · RPR · SAM · VPR)
+## Nahkämpfer (DRG · MNK · NIN · RPR · SAM · VPR)
 
 ```mermaid
 flowchart TD
@@ -188,7 +468,7 @@ flowchart TD
     C --> D
     D --> E{Combo-Darstellung}
     E -- "DRG SAM NIN RPR" --> F[if-Kette]
-    E -- "VPR" --> G[switch über Status-Tupel]
+    E -- "VPR; RPR bei Enhanced-Status" --> G[switch über Status-Tupel]
     E -- "MNK" --> H[Formen-Automat]
     F --> I[AoE-Zweig]
     G --> I
@@ -202,40 +482,107 @@ flowchart TD
 
 ### Identisch in allen sechs
 
-1. **Feint-Sustain** über `ShouldSustainMitigationDebuff(StatusID.Feint)` in
-   `DefenseAreaAbility` **und** `DefenseSingleAbility` — eine Zeile pro Stelle, zwölf Stellen gesamt; beim Ninja
-   in der versiegelten `NinjaRotation`.
-2. **Ranged-Fallback am Ende** (Piercing Talon, Writhing Snap, Harpe …); der Mönch hat keinen.
-3. **`HealSingleAbility`** (Second Wind/Bloodbath) bei allen sechs.
+1. **Feint-Sustain** über `ShouldSustainMitigationDebuff(StatusID.Feint)` in `DefenseAreaAbility` **und**
+   `DefenseSingleAbility` bei jedem der sechs; beim Ninja in `NinjaRotation`, `DefenseAreaAbility` dort versiegelt.
+2. **`HealSingleAbility`** (Second Wind/Bloodbath) bei allen sechs; beim Mönch trägt `HealAreaAbility` dazu Earth's Reply (Flächenheilung, Potenz 300, nur unter Earth's
+   Rumination) und Mantra (+10 % empfangene Heilung für 15 s, heilt selbst nicht; xivapi 36944 und 65, 17.12.2026).
+
+### Bloodbath nur, wo getroffen wird
+
+Bloodbath wandelt nur ausgeteilten körperlichen Schaden in LP („Converts a portion of physical damage dealt into HP“,
+20 s) und bringt ohne Gegner in Reichweite nichts; fällt es dort, fehlt es danach 90 s, und beim Samurai beendet es
+Meditate (Konzept 01, SAM, „Meditate in der Pause“). Das gilt für jeden Nahkämpfer: Bloodbath lohnt nur, wo in seinen
+20 s getroffen wird. *Defekt* (TODO, „Blutbad ohne Gegner in Reichweite“): Heute fällt es auch ohne Gegner in
+Reichweite. Konstruktion: Bloodbath nur mit einem Gegner in Reichweite der eigenen Angriffe; Preis der Konstruktion:
+Kommt ein Gegner erst kurz danach heran, fällt Bloodbath einen Anlauf später.
 
 ### Wo die Gruppe auseinanderläuft
 
 | | DRG | MNK | NIN | RPR | SAM | VPR |
 |---|---|---|---|---|---|---|
 | `CountDownAction` | ✓ (Sprung zum Ziel) | ✓ (mit Sprung zum Ziel) | ✓ | ✓ | ✓ | ✓ (Sprung zum Ziel) |
-| `EmergencyAbility` | ✓ | ✓ | ✓ | **fehlt** | **fehlt** | ✓ |
+| `EmergencyAbility` | ✓ | ✓ | ✓ | – (keine job-eigene Notfallaktion) | – (keine job-eigene Notfallaktion) | ✓ |
 | `HealAreaAbility` | – | **✓** (Earth's Reply, Mantra) | – | – | – | – |
 | `HasOwnInterruptGate` | – | – | – | ✓ | – | ✓ |
-| Combo-Form | if-Kette | Automat | Automat | if-Kette | if-Kette | switch |
-| Trait-Duplikate (`if (X.EnoughLevel)` und `if (!X.EnoughLevel)`, 16.11.2026) | **7 Paare** | – | – | – | – | – |
+| Combo-Form | if-Kette | Automat | if-Kette | if-Kette | if-Kette | switch |
+| Trait-Duplikate (`if (X.EnoughLevel)` und `if (!X.EnoughLevel)`) | ✓ | – | – | – | – | – |
+| Ranged-Fallback am Ende (Piercing Talon, Writhing Snap, Harpe …) | ✓ | – | ✓ | ✓ | ✓ | ✓ |
 
-Der Mönch führt Second Wind und Bloodbath seit 4b3c9412 in `HealSingleAbility`; `HealAreaAbility` trägt seine
-Gruppenheilungen.
+### Der Sprung zum Ziel am Ende des Countdowns
+
+**Monk, Viper und Dragoon springen in der letzten halben Sekunde des Countdowns ans Ziel, wenn es außerhalb der
+Nahkampfreichweite steht; in Reichweite nicht** (`CustomRotation.PullGapCloser`, A347). Monk mit Thunderclap, Viper mit
+Slither, Dragoon mit Winged Glide; alle drei treffen nicht und bewegen nur. Einstellung
+„Dash to the target at the end of the countdown when out of melee range", ab Werk an. Nahkampfreichweite ist die
+Reichweite der ersten Waffenfertigkeit des Jobs aus dem Spiel (3 y), gemessen von Trefferkreis zu Trefferkreis wie die
+Anzeige des Spiels.
+
+- *Seine Angaben (25.10.2026):*
+  „Ich spiele bislang keinen monk, also weiß ich es nicht. Monk ist nahkämpfer, daher sollte er im angriffsrange stehen." – Hinweis. „Gerade wenn man Gegner explizit bei Wall-to-wall so anspringt, dass man mittig für aoe Angriffe rauskommt, kann es Sinn machen." – Vorschlag, geprüft unter „Sein Vorschlag Wall-to-wall“.
+- *Quellen:* The Balance, Viper-Opener (Patch 7.55): Slither bei −0,5 s. Gunbreaker:
+  „Trajectory can be used at -0.66s to replace Lightning Shot". Monk Basic Guide:
+  „uptime should be your top priority … how physically close you are to an enemy". Dragoon Basic Guide: Winged Glide
+  „does not deal damage so you can use it freely whenever you need to gapclose longer distances". Job-Guide 7.5:
+  Thunderclap und Slither „Rush to a targeted enemy's or party member's location.", Winged Glide
+  „Rush to a targeted enemy's location", 20 y (ActionTransient 25762, 34646, 36951, xivapi v2, 16.12.2026).
+- *Im Kampf* (`melee_gapcloser_model.py`; Laufgeschwindigkeit und Animationssperre nennt keine Quelle, gerechnet mit
+  5–7 y/s und 0,5–0,9 s): Steht er zum Pull 8 y entfernt, fällt die erste Waffenfertigkeit zu Fuß 0,8 s später, bei 12 y
+  1,5 s, bei 20 y 2,8 s; mit dem Sprung 0–0,4 s später. Knapp außerhalb der Reichweite, bis 4–6 y je nach Annahme,
+  kostet der Sprung bis 0,4 s mehr als die Schritte (Mitte der Annahmen 0,2 s); das Modell rechnet den Weg ab dem Pull,
+  ohne die Zeit, bis er losläuft. Upstreams Monk sprang auch in Reichweite – eine Ladung und bis 0,4 s Animationssperre
+  für nichts – und mit gesetztem Fokus auf einem Gruppenmitglied zu diesem; beides entfällt.
+- *Warum seine Regel zur Bewegung nicht dagegen steht:* Sie schließt aus, ihn für Schaden aus einer sicheren Position zu
+  holen. Zum Pull hat der Gegner noch nichts gewirkt, und die Position eines Nahkämpfers ist dann am Ziel (sein
+  Hinweis). Wer zum Pull bewusst Abstand hält – ein Gegner, der zum Kampfbeginn springt oder zurückstößt –, schaltet die
+  Einstellung ab. Vor dem Sprung prüft „Check where movement actions land" (ab Werk an) den Landepunkt gegen die
+  Gefahrenzonen von BossModReborn und den Boden von vnavmesh (Konzept 03, „Sicherheit des Landepunkts“, A934). *Offen,
+  mit Preis* (TODO, „Sprünge der Nahkämpfer: Landeseite am Pull, Wall-to-wall als Option“): Der Sprung endet am
+  Trefferkreis des Ziels auf der Seite, von der er kommt; am Pull ist das die Seite der wartenden Gruppe, vor dem Boss,
+  bis der Tank ihn dreht. Ohne Modul kennt die Landeprüfung keinen Frontalangriff, und zum Pull hat ein Modul noch keine
+  Gefahrenzone gemeldet. Preis: Ein Frontalangriff als erste Aktion des Bosses trifft den Nahkämpfer, der vorn gelandet
+  ist; wie oft Bosse so eröffnen, ist unbelegt.
+- *Nicht gebaut:* eine Schwelle an der Stelle, ab der der Sprung schneller ist als die Schritte. Sie bräuchte die
+  Laufgeschwindigkeit und die Animationssperre des Sprungs, die keine Quelle nennt; messen ließen sich beide erst aus
+  früheren Sprüngen und Wegen. Der Unterschied ist höchstens 0,4 s einmal je Pull, der Gewinn darüber Sekunden.
+- *Nicht einbezogen:* Samurai (Gyoten kostet 10 Kenki, zum Pull keine), Reaper (Hell's Ingress springt 15 y in
+  Blickrichtung, nicht zum Ziel), Ninja (Shukuchi zielt auf einen Ort), Tanks (ihr Pull ist eine eigene Regel:
+  Fernangriff kurz vor dem Pull, beim Dark Knight The Blackest Night und Unmend, Konzept 03,
+  „Countdown und Notfallslot“).
+
+**Sein Vorschlag Wall-to-wall: offen; RSR springt im Kampf nur auf seinen Befehl.** Ein Sprung auf einen Gegner eines
+gesammelten Rudels bringt die Flächenangriffe (5 y um den Spieler) an fast alle: Modell, 5 Gegner im Umkreis 4 y, im
+Mittel 4,6 bis 4,8 erreicht, beim Halt am ersten erreichbaren Gegner 2,5; der Sprung zum mittigsten Gegner bringt
+gegenüber dem eigenen Ziel nur bei lockeren Rudeln mehr (6 y: 4,1 gegen 3,4). Auf seinen Befehl (Vorwärtsbewegung)
+springt RSR zum Ziel und holt damit den Großteil. Automatisch im Kampf landet der Sprung wie am Pull auf der Seite, von
+der er kommt, vor Gegnern, die zum Tank schauen („Warum seine Regel zur Bewegung nicht dagegen steht“); wie oft
+Trash-Gruppen frontal angreifen, ist unbelegt. *Offen, mit Preis* (TODO,
+„Sprünge der Nahkämpfer: Landeseite am Pull, Wall-to-wall als Option“): Seine Sicherheitsregel trägt die Voreinstellung,
+nicht das Verwerfen: Wo ein Spieler Schaden gegen Sicherheit anders gewichten kann, wird die Wahl eine Option mit seiner
+Regel als Voreinstellung (CLAUDE.md, „Spielweise“); für Anstürme mit Ladungen im Kampf gilt ebenso
+„als Option, ab Werk aus“. Optionen: (0) nur auf Befehl (Nullvariante); (a) eine Option, ab Werk aus, für den Sprung in
+ein gebundenes Rudel, mit der Landeprüfung und dem Preis ohne Modul im Text der Option; (b) Verwerfen mit einem Grund,
+der nicht seine Regel ist. Im Kampf: Wer im Rudelzug mittig herauskommen will, hat ohne Option nur den Befehl, und beim
+Halt am ersten Gegner erreichen die Flächen im Modell 2,5 statt 4,6 bis 4,8 von 5 Gegnern.
 
 ### Positionals: wo stehen, wer bewegt, wann True North
 
-Geltender Stand (A819, A926): RSR wählt nach Stellung, wirft True North, wenn der nächste GCD sein Positional verfehlen
-würde oder der Spieler so knapp an der Grenze steht, dass das Spiel schon einmal anders geurteilt hat, und meldet die
-gebrauchte Seite nur, wo ein Schritt etwas bringt. Bewegen tut BossModReborn: mit seiner KI, sonst schaltet RSR
-sein Modul „Automatic movement“ für das Fenster der Seite ein („Bewegung in die Seite über BossMods Bewegungsmodul“).
+Geltender Stand (A819, A926, A928): RSR wählt nach Stellung, wirft True North, wenn der nächste GCD sein Positional
+verfehlen würde oder der Spieler so knapp an der Grenze steht, dass das Spiel schon einmal anders geurteilt hat (B3c),
+und meldet die gebrauchte Seite nur, wo ein Schritt etwas bringt (B3a). Bewegen tut BossModReborn: mit seiner KI, sonst
+schaltet RSR sein Modul „Automatic movement“ für das Fenster der Seite ein („Bewegung in die Seite über BossMods
+Bewegungsmodul“). Seine Vorgabe dazu: minimale Bewegung in die richtige Stellung (sein Vorschlag vom 15.11., seit dem
+19.11.2026 Vorgabe, A926). Sie ist die Ausnahme von „nichts, was ihn für Schaden aus einer sicheren Position holt“
+(seine Spielweise): Er hat die Bewegung selbst verlangt, als „Zittern“ an der Kante zwischen hinten und Flanke
+(43–47°), nicht als Lauf um das Ziel. Wo die gebaute Regel darüber hinausgeht, steht unter „Anforderungen“, P6.
 
 **Grundlagen**
-- *Geometrie:* Um die Mitte des Ziels liegen vier Sektoren zu 90°, bezogen auf seine Blickrichtung: vorn, zwei
-  Flanken, hinten. Die Grenze hinten/Flanke liegt 45° neben der Rückseite. Gemessen wird von der Mitte des Ziels zur
-  Mitte des Spielers. Belegt in vier Werkzeugen, übereinstimmend: RSR `FindEnemyPositional` (cos 45°), BossModReborn
+- *Geometrie:* Um die Mitte des Ziels liegen vier Sektoren zu 90°, bezogen auf seine Blickrichtung: vorn, zwei Flanken,
+  hinten. Die Grenze hinten/Flanke liegt 45° neben der Rückseite. Gemessen wird von der Mitte des Ziels zur Mitte des
+  Spielers. Belegt in vier Werkzeugen, übereinstimmend: RSR `FindEnemyPositional` (cos 45°), BossModReborn
   `AIHints.GoalSingleTarget` und `GoToPositional`, Avarice `Util` (90–135° Flanke, 135–180° hinten), Resonant. Dazu
   Gemeinschaftsquellen: Square-Enix-Forum („epicenter" des Zielkreises), akhmorning („Position = Mitte des Modells").
-  Kein Spielblatt nennt den Winkel.
+  Kein Spielblatt nennt den Winkel. An der Grenze hinten/Flanke der Trainingspuppe stimmt das Urteil des Spiels mit RSRs
+  45°-Grenze überein; Werte und Umfang: „Messung an der Puppe“.
 - *Wer Positionals hat (7.x):* alle sechs Nahkämpfer, jeder mit beiden Seiten
   (`ConfigurationHelper.ActionPositional`; consolegameswiki, Kategorie „Positional actions"; Avarice
   `PositionalPotencies`):
@@ -250,7 +597,11 @@ sein Modul „Automatic movement“ für das Fenster der Seite ein („Bewegung 
   | VPR | Hindsting Strike, Hindsbane Fang, Swiftskin's Coil | Flanksting Strike, Flanksbane Fang, Hunter's Coil |
 
   Die Regel sitzt auf der Ebene Nahkämpfer; keine Untergruppe weicht ab, Heiler, Tanks und Fernkämpfer haben keine.
-  Erfasst, nicht bearbeitet: Blaumagier (Goblin Punch, vorn) und Sonderinhalte (Lost Assassination).
+  Blaumagier, Goblin Punch (120 Potenz, 220 von vorn; unter Mighty Guard 220 und 320; xivapi v2, `ActionTransient`
+  34563, gelesen 17.12.2026): RSR meldet dafür keine Seite und bewegt nicht (meine Ableitung). Grund: Vorn stehen der
+  Tank und die Kegel des Gegners; ein Schritt dorthin holte ihn für den Bonus aus einer sicheren Stellung. Hält er den
+  Gegner selbst – allein oder unter Mighty Guard als Tank –, steht er ohnehin vorn, und der Bonus fällt von selbst.
+  True North hat der Blaumagier nicht. Erfasst, nicht bearbeitet: Sonderinhalte (Lost Assassination).
 - *Kein Positional:* Gegner mit `IsOmnidirectional` (BNpcBase) und Gegner unter Directional Disregard (Status 3808)
   werden von überall voll getroffen. So lesen es RSR (`HasPositional`), BossModReborn (`Actor.Omnidirectional`) und
   WrathCombo (`TargetNeedsPositionals`).
@@ -281,23 +632,46 @@ sein Modul „Automatic movement“ für das Fenster der Seite ein („Bewegung 
   - WrathCombo (a457838): „Dynamic True North" mit Ladungsrückhalt (`RPR_ST_TrueNorthDynamicHoldCharge`).
   - Splatoon zeichnet nur und ist kein Positionswerkzeug.
 - *Was RSR tut:*
-  - Wahl nach Stellung bei SAM, RPR, VPR und NIN: die Aktion, für die er gerade richtig steht, zuerst
-    (`CanHitPositional`). DRG und MNK folgen ihrer festen Folge.
+  - Wahl nach Stellung bei SAM, RPR, VPR und NIN: Unter Aktionen, die sonst gleich viel bringen, geht die zuerst,
+    für die er gerade richtig steht (`CanHitPositional`). DRG und MNK folgen ihrer festen Folge.
+    - *Rang gegenüber Verstärkungen* (Job-Guide, Patch 7.5): Eine Verstärkung der anderen Aktion geht der Stellung vor,
+      wo sie mindestens den Positionsbonus bringt. Schnitter: Gibbet und Gallows 500, von der Seite 560, verstärkt 560,
+      verstärkt von der Seite 620; jede gibt die Verstärkung der anderen. Steht er in der Flanke und trägt Enhanced
+      Gallows, bringen zwei GCDs nach Stellung zweimal Gibbet = 1120, nach Verstärkung Gallows 560 und danach Gibbet 620
+      = 1180. Viper: Das Gift erhöht den Abschluss um 100, die Seite um 60 (340, von der Seite 400). Welche Seite der
+      Abschluss braucht, legt der zweite Schritt der Combo fest – Hunter's Sting führt zu den beiden Abschlüssen von der
+      Flanke, Swiftskin's Sting zu den beiden von hinten; der vergiftete Abschluss von der falschen Seite bringt 440,
+      ein unvergifteter von der richtigen 400. Ninja: Aeolian Edge nur mit Kazematoi, Armor Crush nur bei höchstens 3
+      Kazematoi (er gibt 2, die Leiste fasst 5; Konzept 01, NIN, „Armor Crush nur bei höchstens 3 Kazematoi“); die
+      Stellung wählt nur dazwischen.
+    - Frei nach Stellung sind Gekko und Kasha sowie Hunter's Coil und Swiftskin's Coil: Beide fallen ohnehin, die
+      Reihenfolge kostet nichts.
+    - Die Rotationen halten diesen Rang (am Code bestimmt 19.12.2026). Der Schnitter wirkt mit einer der beiden
+      Verstärkungen die verstärkte Aktion, gleich wo er steht, und wählt nach Stellung nur mit beiden oder keiner
+      (`RPR_Reborn`, Gibbet und Gallows wie ihre Executioner-Fassungen). Die Viper wählt den Abschluss nach dem Gift und
+      den zweiten Schritt nach dem Gift des kommenden Abschlusses, ohne die Stellung zu lesen (`VPR_Reborn`).
   - True North im letzten Webfenster, wenn der nächste GCD sein Positional verfehlen würde
-    (`StateUpdater.ShouldAddPositional`, Option „AutoUseTrueNorth").
-  - Die Seite des nächsten GCD geht als `DesiredPositional` über IPC hinaus.
+    (`StateUpdater.ShouldAddPositional`, Option „Use True North“ unter „Use oGCD abilities“), dazu bei vollen Ladungen im
+    Unsicherheitsband (B3c).
+  - Die Seite des nächsten GCD geht als `DesiredPositional` über IPC hinaus, jeden Frame neu bestimmt und ohne Seite,
+    wo True North deckt oder das Ziel kein Positional hat (B3a).
+  - `PositionalWatch` misst das Urteil des Spiels je positionaler Aktion (B3b).
+  - `PositionalMove` schaltet BossMods Bewegungsmodul für das Fenster der Seite ein („Bewegung in die Seite über
+    BossMods Bewegungsmodul“).
 - *Wer sie liest:*
-  - BossModReborn bewegt den Spieler dorthin. Das tut ihre KI („Follow target", Schalter „Follow
-    RotationSolverReborn's desired positional", ab Werk an) oder ihr Modul „Misc AI: Goes to specified positional"
-    mit dem Kantenpuffer „Stand at positional edges", 0,5, 1,5 oder 3 y. Beide lesen RSRs Seite über
+  - BossModReborn bewegt den Spieler dorthin. Das tut ihre KI („Follow target", Schalter „Use Rotation Solver
+    Reborn's positional", Feld `FollowRSRDesiredPositional`, ab Werk an) oder ihr Modul
+    „Misc AI: Goes to specified positional" mit dem Kantenpuffer („Edge buffer“): an der Kante
+    („Stand at positional edges") oder 0,5, 1,5 oder 3 y nach innen (Namen und Werte an BossModReborn e124067,
+    16.12.2026). Beide lesen RSRs Seite über
     `RotationSolverReborn.ActionUpdater.DesiredPositionalChanged`; BossModReborn fragt `GetDesiredPositional` nur einmal
     beim eigenen Start (`BossMod/Framework/RSR.cs`, d73435e, 28.11.2026).
-  - *Erst seit Upstream b515647b7 (28.11.2026) kommt das Ereignis an (A985):* `EzIPC.Init` stand in einem statischen
-    Feldinitialisierer von `ActionUpdater`, vor den Initialisierern der Ereignisfelder (`= delegate { }`). `Init` setzt
-    den Auslöser per Reflexion (ECommons a097352, `EzIPC.cs`), der spätere Initialisierer überschrieb ihn. Bis dahin
-    kannte BossModReborn nur die Seite von seinem Start [Schätzung: „Any“, weil dann kein GCD ansteht]; mit „Follow
-    RotationSolverReborn's desired positional“ gingen ihre KI und ihr Modul in diese alte Seite oder, bei „Any“, in keine. Jetzt initialisiert ein statischer Konstruktor nach
-    allen Feldern. Andere Ereignisfelder mit eigenem Initialisierer gibt es im Fork nicht.
+  - Das Ereignis kommt mit Upstream b515647b7 (28.11.2026) an (A985): Ein statischer Konstruktor von `ActionUpdater`
+    ruft `EzIPC.Init` nach allen Feldinitialisierern. Stand der Aufruf in einem Feldinitialisierer, setzte `Init` den
+    Auslöser per Reflexion (ECommons a097352, `EzIPC.cs`), und der spätere Initialisierer des Ereignisfelds
+    (`= delegate { }`) überschrieb ihn; BossModReborn kannte dann nur die Seite von seinem Start [Schätzung: „Any“, weil
+    dann kein GCD ansteht]. Weitere Ereignisfelder mit eigenem Initialisierer hatte der Fork bei der Zählung am
+    28.11.2026 nicht (A985).
   - Ihre Navigation stellt Sicherheit vor Uptime vor Positional (`NavigationDecision`).
 
 **Die beste Stellung**
@@ -311,31 +685,125 @@ sein Modul „Automatic movement“ für das Fenster der Seite ein („Bewegung 
   kleine Drehung die Seite.
 - *Grenze 2:* Die Mechanik bestimmt den Platz (Schweif, Rückenkegel, Verteilung); Sicherheit geht vor.
 
-**Sein Vorschlag (15.11.2026): an der Grenze minimal „zittern“, damit er für die Rotation immer richtig steht**
+**Bewegung in die Seite über BossMods Bewegungsmodul (A928)**
 
-Optionen: N (wie heute), B1 RSR bewegt selbst, B2 BossModReborn bewegt nach RSRs Seite (besteht), B3 RSR schärft
-Seite und True North und misst das Urteil des Spiels, B4 nur Anzeige. Rückbau von B3: nichts wird gespeichert; ohne
-die Teile gilt N.
+*Was gilt (gebaut, A928, Ebene Nahkämpfer; `PositionalMove`, Option „Move into positionals through BossMod“ unter
+„Use oGCD abilities“, ab Werk an nach seiner Vorgabe zu Voreinstellungen – neue Regeln werden getestet; aus gilt N):*
+- *Fenster:* Im Kampf, außerhalb von PvP und mit der Rolle Nahkämpfer: Der nächste GCD ist positional, True North deckt
+  ihn nicht, sein Ziel hat ein Positional und dreht sich nicht mit ihm, und er steht nicht auf der gebrauchten Seite
+  (`FindEnemyPositional`, Mitte zu Mitte; dieser Grund geht nicht in die Spur). Ein offenes Fenster bleibt, auch wenn er
+  die Seite erreicht, bis zum Druck dieses GCD oder bis eine Bedingung fällt. *Dreht sich mit* heißt gemessen, nicht
+  angenommen (A948): Als drehend gilt ein Gegner, solange er ihn als Ziel hält und seine Blickrichtung sich geändert
+  hat, seit RSR ihn in diesem Gebiet zum ersten Mal als Ziel eines positionalen GCD sah (genauer Vergleich der
+  Blickrichtung; am Code bestimmt 19.12.2026). Hatte er sich bis dahin schon zu ihm gedreht und steht er still, zählt er
+  erst mit der nächsten Drehung als drehend. Das Halten als Ziel allein sperrt nicht: Die Trainingspuppe hält im Kampf
+  ihren Angreifer als Ziel (A818), dreht sich aber nie, und an ihr übt er Positionals. Dreht sich ein Gegner erst
+  während des Fensters mit, zählt er ab dann als drehend: Das laufende Fenster endet beim nächsten Blick auf die
+  Bedingung, und es öffnet keines, solange er ihn als Ziel hält – der Preis ist ein Schritt, den ein mitdrehender Gegner
+  einmal zunichtemacht. Hält der Gegner ihn nicht mehr als Ziel, öffnen wieder Fenster: Ein gezielter Zauber auf ihn
+  macht aus einem Boss keinen Gegner, der sich dauerhaft mitdreht. Ein positionaler oGCD, der vor diesem GCD ansteht
+  (Trick Attack), hält das Fenster zu, bis er gedrückt ist.
+- *Kein Höchstweg:* Das Fenster öffnet aus jeder Stellung außerhalb der gebrauchten Seite, auch von vorn, und es
+  bleibt offen, wenn sich das Ziel im Fenster zu einem anderen Spieler dreht. Von der Mitte vorn bis zur Grenze hinten
+  sind es 135°, bei 5 y Abstand 11,8 y Weg, bei 6 y/s rund 2 s – ein Lauf um das Ziel, kein Zittern an der Kante. Seine
+  Vorgabe verlangt die minimale Bewegung; ein Höchstweg fehlt („Anforderungen“, P1 und P6; TODO, „Bewegung in die
+  Seite: Höchstweg, Kampf ohne BossMod-Modul, Fehlschläge ohne Bezug zum Schritt“).
+- *Voraussetzungen*, in dieser Reihenfolge geprüft, der erste fehlende Grund geht einmal in die Spur („not now –
+  <Grund>“):
+  - kein Fehlschlag an diesem Ziel und kein zweiter in diesem Gebiet (Selbstkontrolle);
+  - das Ziel dreht sich nicht mit ihm;
+  - BossMod läuft und hat die Voreinstellung nicht abgelehnt;
+  - kein tödlicher Zähler läuft (dessen Bewegung hat Vorrang, Konzept 03,
+    „Tödlicher Zähler: BossMod führt dich zur Heilung“);
+  - BossMods KI ist in diesem Kampf nicht gegangen (A990: ab ihrem ersten Ziel bis Kampfende, Konzept 03,
+    „Bewegung über BossMods Voreinstellungen“, „Die KI in diesem Kampf“);
+  - kein Blick steht an (Konzept 03, „Anforderungen und tragende Annahmen (Blickwache)“, B6: im Standardmodus dreht
+    Gehen die Figur; ob BossMods Bewegung die Blickrichtung hält, ist unbelegt);
+  - kein Zwangsmarsch steht an (Konzept 03, „Blickrichtung halten vor einem Zwangsmarsch“);
+  - keine andere Voreinstellung von ihm ist aktiv.
+- *Im Fenster:* RSR legt einmal je Sitzung die Voreinstellung „RSR Positionals“ an („Automatic movement“: Ziel Pathfind;
+  „Goes to specified positional“: Kantenpuffer 0,5 y), setzt deren Seite als vorübergehende Strategie auf die des GCD
+  und aktiviert sie; am Ende des Fensters deaktiviert RSR sie wieder. Er bleibt danach stehen, wo er ist. Ab
+  BossModReborn 7.5.8.16 führt BossMods KI die Voreinstellung aus und schaltet sich dafür selbst ein, nur für das
+  Fenster; ihr Ziel zählt dann nicht als „die KI geht“ (Konzept 03, „Bewegung über BossMods Voreinstellungen“,
+  „BossModReborn ab 7.5.8.16“, A1054). Mit BossMods „Use Rotation Solver Reborn's positional“
+  (`AIConfig.FollowRSRDesiredPositional`, ab Werk an; BossModReborn 7a157cc, 13.12.2026) nimmt das Modul statt der
+  Strategie RSRs gemeldete Seite (`GoToPositional.Execute`); beide sind dieselbe, denn das Fenster nimmt seine Seite aus
+  `ActionUpdater.DesiredPositional`. Die Strategie trägt die Seite, wo er den Schalter abstellt. Ohne das Ereignis
+  („Wer sie liest“, A985) las das Modul die Seite von BossMods Start und blieb bei „Any“ untätig.
+- *Selbstkontrolle* (code.md, „Entscheidung zur Laufzeit“):
+  - Fehlschlag ist: Er stand beim Druck ohne True North auf der Seite, und das Spiel verfehlt trotzdem; oder ein
+    gegnerischer Treffer, der nicht die ganze Gruppe trifft (kein Raidwide), erreicht ihn im Fenster. Nicht: BossMod
+    hielt ihn an (Gefahr), er ging selbst, das Ziel drehte sich.
+  - Erster Fehlschlag: keine Fenster mehr für dieses Ziel. Zweiter im Gebiet: keine bis zum Gebietswechsel; dann gilt N.
+  - *Schwäche, der Treffer:* Er zählt auch, wenn er mit dem Schritt nichts zu tun hat – ein Verteil- oder
+    Sammelmarker, ein gezielter Zauber auf ihn, der Kegel eines Tankbusters. In einem Kampf mit häufigem gezieltem
+    Schaden stellt der erste solche Treffer die Bewegung für den Boss ab, der zweite für das Gebiet, und er verfehlt
+    wieder jedes Positional ohne Ladung.
+  - *Schwäche, das Verfehlen:* Der Server urteilt mit dem zuletzt gemeldeten Ort („Wann geurteilt wird“). Erreicht er
+    die Seite erst im letzten Meldetakt vor dem Druck, verfehlt das Spiel, und das zählt als Fehlschlag, obwohl der
+    Schritt richtig war. Eine Vorlaufzeit vor dem Druck verlangt das Fenster nicht.
+  - Beide Schwächen sind offen (TODO, „Bewegung in die Seite: Höchstweg, Kampf ohne BossMod-Modul, Fehlschläge ohne
+    Bezug zum Schritt“).
+  - Spur: „positional move: BossMod walks you to the <Seite> for <Aktion>“, „positional move: <Aktion> pressed <x>°
+    inside its side, true north yes/no - hit/miss/unknown“, „positional move: off for <Aktion> - <Grund>“, „positional
+    move: not now - <Grund>“ (einmal je Grund), „positional move: stopped for this target - <Grund>“ und „positional
+    move: stopped for this area - <Grund>, the second time“. Lehnt BossMod die Voreinstellung ab: „positional move:
+    BossMod refused the preset Name - its modules or options have other names now“ (Name: „RSR Positionals“). Hat BossMod keine
+    Preset-Schnittstelle (ältere Fassung), fragt RSR beim nächsten Fenster erneut.
+- *Absturz:* Bleibt „RSR Positionals“ aktiv, weil eine Sitzung ohne Schließen endete, schaltet RSR sie beim ersten Lauf
+  mit BossMod einmal ab (Spur: „positional move: Name was still active from an earlier session - switched off“, Name: „RSR Positionals“) – sonst wiche BossMod bis zum Abschalten von Hand selbständig aus.
+- *Lernregel (B3b):* urteilt nur über Drücke tief in einer Seite, nicht an der Grenze. Ein Urteil an der Grenze braucht
+  die Bewegung nicht: Mit 0,5 y Puffer steht er nicht an der Kante, und ein Urteil nach dem kleinsten gelernten Bonus
+  täuschte, wo ein Buff die Potenz ändert (Kazematoi).
 
-- *B1, RSR bewegt selbst* (die Gehrichtung ersetzen wie BossMods `MovementOverride`, oder Tasten senden):
+*Optionen:*
+- *N, True North allein:* an der Puppe ohne Ladung bei fast jedem zweiten Demolieren (Demolish, Action 66;
+  „Messung an der Puppe“).
+- *B1, RSR bewegt selbst* (eigener Hook auf die Gehsteuerung wie BossMods `MovementOverride`, oder Tasten senden):
   - Stärke: wirkt ohne BossMod.
-  - Schwächen:
-    - RSR hat keine Gefahrenkarte. Ein Schritt über die Grenze kann in eine Fläche führen oder unter Pyretic schaden.
-    - Der Schritt bricht Zauber und Kanäle: Iaijutsu, Harpe, Communio, Ten Chi Jin, Meditate.
-    - Er kämpft gegen BossMods KI und gegen seine eigene Bewegungstaste.
-  - Bedrohung: seine Vorgabe, nichts zu empfehlen, was ihn für Schaden aus einer sicheren Position holt; Konzept 13,
-    B6 („RSR dreht, bewegt aber nie").
-  - Bilanz (15.11.): verworfen. Am 19.11. erneut verworfen, mit anderem Grund: BossMods Bewegungsmodul leistet es ohne
-    eigenen Hook („Bewegung in die Seite über BossMods Bewegungsmodul“).
-- *B2, BossModReborn bewegt:*
-  - Stärke: genau sein Vorschlag. Mit „Stand at positional edges" geht BossMod nur über die Kante, und nur wo der
-    Platz sicher ist.
-  - Schwäche (a): Unter True North und vor einem Ziel ohne Positional meldete RSR trotzdem eine Seite.
+  - Schwächen: RSR hat keine Gefahrenkarte; ein Schritt über die Grenze kann in eine Fläche führen oder unter Pyretic
+    schaden. Der Weg reicht unbegrenzt bis um das Ziel herum; ein Treffer durch den Schritt wird nicht erkannt;
+    Sondermodi (Stillstand, Fehlleitung) sind nicht abgedeckt. Der Schritt bricht Zauber und Kanäle (Iaijutsu, Harpe,
+    Communio, Meditate; Ten Chi Jin endet laut Wirktext nicht durch Bewegung, Job-Guide, Patch 7.5). Er kämpft gegen
+    BossMods KI und gegen seine eigene Bewegungstaste. Dazu eine Signatur, die nach einem Patch eine falsche Funktion
+    treffen kann, eine Verkettung mit BossMods eigenem Hook und eine Nachbildung seiner Eingabeprüfung.
+  - Bedrohung: seine Vorgabe, nichts zu empfehlen, was ihn für Schaden aus einer sicheren Position holt; Konzept 03,
+    „Anforderungen und tragende Annahmen (Blickwache)“, B6 („Die Blickwache dreht, bewegt aber nie“).
+  - Bilanz: verworfen. Jede dieser Lücken ist in BossMods `MovementOverride` und `NormalMovement` gelöst; B1 baute nach,
+    was in seinem Spiel schon läuft, mit eigenem Absturzrisiko.
+- *B2a, BossMods KI:* bewegt, wenn er sie einschaltet; dann folgt sie RSRs Seite (`FollowRSRDesiredPositional`,
+  „Wer sie liest“).
+- *B2b, BossMods „Automatic movement“, von RSR nur im Fenster der Seite eingeschaltet:* Gewählt.
+  - Stärken: Gefahrenkarte und Wegsuche von BossMod; Sondermodi (Pyretic, Stillstand, Rückstoß) über „Special“;
+    Fehlleitung und Vorrang seiner Taste in BossMods Hook; das Ziel ist das nächste Stück der Seite mit 0,5 y Puffer –
+    ein Weg um die Kante, nicht um das Ziel. [Schätzung: BossMods Wegsuche nimmt das nächste Feld höchsten Werts, also
+    den kürzesten Weg in die Seite.]
+  - Schwächen: Nur mit BossMod; steht eine eigene Voreinstellung von ihm aktiv, fasst RSR sie nicht an (dann N). Im
+    Fenster weicht BossMods Wegsuche auch Flächen aus – eine Bewegung aus der Gefahr, nie in sie, soweit BossMods Karte
+    die Gefahr kennt („Tragende Annahmen“, T3).
+  - Bedrohung: BossMod ändert Namen von Modul, Spur oder Option; dann lehnt `Presets.Create` ab, die Spur schreibt es
+    einmal, und es gilt N.
+- *B3, RSR schärft Seite und True North und misst das Urteil des Spiels:* gebaut, gilt neben jeder Variante; im
+  Einzelnen unter „Seine Vorgabe: an der Grenze minimal „zittern“, damit er für die Rotation immer richtig steht“.
+- *B4, nur Anzeige:* zeigt, bewegt nicht. Avarice gibt es schon und liest RSRs Seite; RSR baut keine eigene.
+
+**Seine Vorgabe: an der Grenze minimal „zittern“, damit er für die Rotation immer richtig steht** (sein Vorschlag vom
+15.11.2026, seine Vorgabe seit dem 19.11.2026, A926)
+
+Die Optionen stehen unter „Bewegung in die Seite über BossMods Bewegungsmodul“, *Optionen*; hier B2 und B3 im Einzelnen.
+Rückbau von B3: nichts wird gespeichert; ohne die Teile gilt N.
+
+- *B2 (B2a und B2b), BossModReborn bewegt:*
+  - Stärke: genau seine Vorgabe. Das Modul geht nur bis in die Seite – mit „Stand at positional edges" bis an die Kante,
+    mit dem Puffer, den RSR setzt, 0,5 y darüber hinaus –, und nur wo BossMods Karte den Platz als sicher führt
+    („Tragende Annahmen“, T3).
+  - Schwäche (a), ohne B3a: Unter True North und vor einem Ziel ohne Positional meldet RSR eine Seite.
     - BossMods KI prüft True North nicht (`AIBehaviour`, nur das Modul prüft es) und läuft umsonst.
-    - Avarice zeigte eine Seite, die nichts bringt.
+    - Avarice zeigt eine Seite, die nichts bringt.
   - Schwäche (b): Genau an der Kante kann eine kleine Drehung des Ziels zwischen Drücken und Urteil die Seite kippen.
-    Ob das vorkommt, maß niemand.
-- *B3, RSR schärft Seite und True North* – beseitigt B2(a), macht B2(b) messbar und steuert nach:
+    Ob das vorkommt, ist unbelegt; B3b misst es.
+- *B3, RSR schärft Seite und True North* (gebaut) – beseitigt B2(a), macht B2(b) messbar und steuert nach:
   - *B3a:*
     - `DesiredPositional` meldet keine Seite, solange True North den nächsten GCD noch deckt oder das Ziel kein
       Positional hat. Der Wert wird jeden Frame neu bestimmt, nicht nur beim Wechsel des GCD.
@@ -361,14 +829,13 @@ die Teile gilt N.
     sie zurück ist.
   - Bedrohung: Ein Ausreißer – das Ziel dreht genau beim Drücken – weitet das Band für das Gebiet. Preis: True North
     bei vollen Ladungen öfter als nötig, nie die letzte Ladung.
-- *B4, nur Anzeige:* zeigt, bewegt nicht. Avarice gibt es schon und liest RSRs Seite; RSR baut keine eigene.
 - Abgleich: Sein Ziel ist „immer richtig stehen". B2 bewegt, B3 sorgt dafür, dass die Bewegung nur kommt, wo sie
   etwas bringt, und dass ein Fehlurteil an der Kante True North auslöst. Keine stille Verengung: Ohne BossMods
   Bewegung bleibt die Wahl nach Stellung, True North und B3c.
 
 **Sein Hinweis (15.11.2026): True North, wenn der Platz durch Gefahren belegt ist**
-- So wirkt die Regel schon. Steht er im letzten Webfenster nicht auf der Seite des nächsten GCD, wirft RSR True
-  North, solange eine Ladung da ist – ob die Fläche dort belegt ist oder aus einem anderen Grund.
+- So wirkt die Regel. Steht er im letzten Webfenster nicht auf der Seite des nächsten GCD, wirft RSR True North,
+  solange eine Ladung da ist – ob die Fläche dort belegt ist oder aus einem anderen Grund.
 - *Gegenthese:* Ladungen für belegte Flächen aufheben und ohne Gefahr nicht werfen (wie WrathCombos Ladungsrückhalt).
   Kampfbeispiel, DRG ohne Bewegung durch die KI:
   - Ohne Rückhalt: einmal ohne Gefahr zu spät, True North geht von 2 auf 1. Dann belegt eine Fläche den Rücken 12 s
@@ -376,13 +843,12 @@ die Teile gilt N.
   - Mit Rückhalt: der erste GCD verfehlt, die Fläche wird mit zwei Ladungen gedeckt.
   - Beide Wege kosten einen Fehlschlag. Der Rückhalt gewinnt nur bei einer Gefahr, die kurz nach einem Fehlwurf kommt
     und länger dauert als eine Wirkdauer. Er verliert in jedem Fall, in dem keine Gefahr folgt.
-- Bilanz: Ausgleich, kein Gewinn; nicht gebaut. Mit BossMods KI gibt es den Fall ohne Gefahr kaum, weil sie ihn vor
-  dem letzten Webfenster hinstellt.
+- Bilanz: Ausgleich, kein Gewinn; verworfen. Mit BossMods KI gibt es den Fall ohne Gefahr kaum, weil sie ihn vor dem
+  letzten Webfenster hinstellt.
 
-**Befund 19.11.2026: Niemand bewegte ihn (A926, A928)**
-- *Seine Rüge (19.11.2026):* „bei den positionals hatte ich dir eine klare vorgabe gegeben, mit dem hinweis auf zittern also
-  minimalste bewegungen in die richtige position. du meintest du kriegst das über befehle an bmr hin. also war das auch
-  gelogen.“ Seit dieser Rüge gilt sein Vorschlag vom 15.11. als *Vorgabe*: minimale Bewegung in die richtige Stellung.
+**Messung an der Puppe (seine Spur, 19.11.2026, Living Memory; A926)**
+- Weder BossMods KI noch eine Voreinstellung mit „Automatic movement“ war aktiv: Er stand still auf der Diagonale
+  hinten, 0,2° in der Flanke. Ohne `PositionalMove` bewegt ihn niemand.
 - *Am Quelltext (BossModReborn 8d5ff8e21, 15.11.2026):*
   - „Goes to specified positional“ (`GoToPositional`) legt nur ein Zielgebiet in die Hinweise (`GoalZones`), mit einem
     Kantenpuffer von 0, 0,5, 1,5 oder 3 y. Bewegt wird daraus von einem von zwei Wegen: der KI (`AIController`) oder dem
@@ -390,136 +856,90 @@ die Teile gilt N.
     Voreinstellung (Preset) steht.
   - Andere Plugins steuern Voreinstellungen über IPC: `Presets.Create`, `Presets.SetActive`, `Presets.ClearActive`,
     `Presets.GetActive`, `Presets.AddTransientStrategy`.
-  - Weder KI noch eine Voreinstellung mit „Automatic movement“ waren an der Puppe aktiv: Er stand still auf der Diagonale.
-  - Widerrufen (C235, C236): „BossMod bewegt ihn“ (15.11., ohne Prüfung der KI) und „ohne KI bewegt BossMod nie, keine
-    Schnittstelle nimmt einen Schritt an“ (A926; die unabhängige Prüfung fand das Modul und die Schnittstelle).
-- *Gemessen (seine Spur, 19.11.2026, Living Memory, Puppe):* Er stand still auf der Diagonale hinten, 0,2° in der Flanke.
-  - Monk: Demolieren zehnmal im Abstand von 17,6 bis 37 s, sechsmal mit True North (Treffer, 14 %) und viermal ohne (0 %,
-    verfehlt); Tigerpeitschenhieb bei +0,2° stets Treffer. True North lädt eine Ladung je 45 s; bei diesem Abstand
-    bleibt fast jedes zweite Demolieren ohne Ladung.
-  - Samurai: an derselben Stelle −0,1° vor der Flanke. Gekko bei +0,1° hinten stets 61 %; Kasha ohne True North dreimal
-    56 % gegen 61 % mit – verfehlt, aber als „unknown“ gelesen.
-  - *Geometrie bestätigt:* Das Spiel urteilt auf 0,1° genau wie RSR (45°-Grenze, Mitte zu Mitte). `ShouldAddPositional`
-    (`FindEnemyPositional`, cos 45°) und `PositionalWatch` (`SideMargin`) messen dieselbe Grenze. True North fehlte
-    allein an den Ladungen.
-- *Zweiter Befund:* Die Lernregel (B3b) urteilt nur über Drücke „tief“ in einer Seite; an der Kante blieb das Band 0,0°.
+- Monk: Demolieren (Demolish, Action 66) zehnmal im Abstand von 17,6 bis 37 s, sechsmal mit True North (Treffer, 14 %)
+  und viermal ohne (0 %, verfehlt); Tigerpeitschenhieb (Pouncing Coeurl, Action 36947) bei +0,2° stets Treffer. True
+  North lädt eine Ladung je 45 s; bei diesem Abstand bleibt fast jedes zweite Demolieren ohne Ladung.
+- Samurai: an derselben Stelle −0,1° vor der Flanke. Gekko bei +0,1° hinten stets 61 %; Kasha ohne True North dreimal
+  56 % gegen 61 % mit – verfehlt, aber als „unknown“ gelesen.
+- *Geometrie bestätigt:* Beide Urteile des Spiels stimmen mit RSRs Grenze überein (45°, Mitte zu Mitte): 0,2° in der
+  Flanke gilt als Flanke, 0,1° hinten als hinten. Die Grenze des Spiels liegt an dieser Stelle also höchstens 0,2°
+  neben RSRs; die drei anderen Grenzen und andere Ziele sind damit nicht gemessen. `ShouldAddPositional`
+  (`FindEnemyPositional`, cos 45°) und `PositionalWatch` (`SideMargin`) messen dieselbe Grenze. True North fehlte
+  allein an den Ladungen.
+- Die Lernregel (B3b) urteilt nur über Drücke „tief“ in einer Seite; an der Kante blieb das Band 0,0°.
 
-**Bewegung in die Seite über BossMods Bewegungsmodul (A928)**
+**Gegenthesen zur Bauart und ihre Antwort**
 
-*Optionen nach der unabhängigen Prüfung (A928):*
-- *N, True North allein:* an der Puppe ohne Ladung bei fast jedem zweiten Demolieren.
-- *B1, eigener Hook auf die Gehsteuerung:* ausgearbeitet in A926, von der Prüfung angegriffen mit drei Befunden hoher
-  Schwere: unbegrenzter Weg bis um das Ziel herum, keine Erkennung eines Treffers durch den Schritt, Sondermodi
-  (Stillstand, Fehlleitung) nicht abgedeckt; dazu eine Signatur, die nach einem Patch eine falsche Funktion treffen
-  kann, eine unfertige Verkettung mit BossMods eigenem Hook und Lücken in der Nachbildung seiner Eingabeprüfung. Jede
-  dieser Lücken ist in BossMods `MovementOverride` und `NormalMovement` schon gelöst. Verworfen: Es baute nach, was in
-  seinem Spiel schon läuft, mit eigenem Absturzrisiko.
-- *B2a, BossMods KI:* bewegt, wenn er sie einschaltet; dann folgt sie RSRs Seite (`FollowRSRDesiredPositional`), seit
-  Upstream b515647b7 wirklich (oben, „Wer sie liest“).
-- *B2b, BossMods „Automatic movement“, von RSR nur im Fenster der Seite eingeschaltet:* Gewählt.
-  - Stärken: Gefahrenkarte und Wegsuche von BossMod; Sondermodi (Pyretic, Stillstand, Rückstoß) über „Special“;
-    Fehlleitung und Vorrang seiner Taste in BossMods Hook; das Ziel ist das nächste Stück der Seite mit 0,5 y Puffer –
-    ein Weg um die Kante, nicht um das Ziel. [Schätzung: BossMods Wegsuche nimmt das nächste Feld höchsten Werts, also
-    den kürzesten Weg in die Seite.]
-  - Schwächen: Nur mit BossMod; steht eine eigene Voreinstellung von ihm aktiv, fasst RSR sie nicht an (dann N). Im
-    Fenster weicht BossMods Wegsuche auch Flächen aus – eine Bewegung aus der Gefahr, nie in sie.
-  - Bedrohung: BossMod ändert Namen von Modul, Spur oder Option; dann lehnt `Presets.Create` ab, die Spur schreibt es
-    einmal, und es gilt N.
-
-*Was gilt (gebaut, A928, Ebene Nahkämpfer; `PositionalMove`, Einstellung „Move into positionals through BossMod“):*
-- *Fenster:* Der nächste GCD ist positional, True North deckt ihn nicht, sein Ziel hat ein Positional und dreht sich
-  nicht mit ihm, und er steht nicht 0,5 y tief in der Seite. *Dreht sich mit* heißt gemessen, nicht angenommen (seine
-  Meldung 20.11.2026, A948: „positionals funktionieren immer noch nicht, es erfolgt keine bewegung, selbst wenn man direkt
-  bei 0y“): Es hält ihn als Ziel und seine Blickrichtung hat sich in diesem Gebiet seit dem ersten Sehen geändert. Bis
-  A948 sperrte schon das Halten als Ziel – die Trainingspuppe hält im Kampf ihren Angreifer als Ziel (A818), dreht sich aber nie;
-  die Sperre traf so genau den Ort, an dem er Positionals übt, und jede Spur schrieb „not now – the target faces you“.
-  Dreht sich ein Gegner erst während des Fensters mit, zählt er ab dann als drehend: Das laufende Fenster endet beim
-  nächsten Blick auf die Bedingung, und es öffnet für ihn keines mehr – der Preis ist ein Schritt, den ein
-  mitdrehender Gegner einmal zunichtemacht. Das Fenster endet
-  mit dem Druck dieses GCD oder wenn eine Bedingung fällt. Ein positionaler oGCD, der vor diesem GCD ansteht (Trick
-  Attack), hält das Fenster zu, bis er gedrückt ist.
-- *Voraussetzungen:* BossMod läuft, seine KI ist in diesem Kampf nicht gegangen (seit A990: ab ihrem ersten Ziel bis
-  Kampfende, Konzept 03, „Tödlicher Zähler“ – bis dahin öffnete das Fenster in jeder Lücke zwischen zwei Zielen der KI
-  und schloss 20 bis 50 ms später, seine Spur vom 23.11.2026), keine andere Voreinstellung ist aktiv und BossMod
-  hat seinen Plan nicht ausgesetzt (die für einen tödlichen Zähler nimmt Vorrang: Läuft einer, schließt das Fenster),
-  und kein Blick
-  steht an (Konzept 13, Blickwache: im Standardmodus dreht Gehen die Figur; ob BossMods Bewegung die Blickrichtung hält,
-  ist unbelegt).
-- *Im Fenster:* RSR legt einmal je Sitzung die Voreinstellung „RSR Positionals“ an („Automatic movement“: Ziel
-  Pathfind; „Goes to specified positional“: Kantenpuffer 0,5 y), setzt deren Seite als vorübergehende Strategie auf die
-  des GCD und aktiviert sie; am Ende des Fensters deaktiviert RSR sie wieder. Er bleibt danach stehen, wo er ist. Ab BossModReborn 7.5.8.16
-  führt BossMods KI die Voreinstellung aus und schaltet sich dafür selbst ein, nur für das Fenster; ihr Ziel zählt dann
-  nicht als „die KI geht“ (Konzept 03, „Tödlicher Zähler“, „BossModReborn ab 7.5.8.16“, A1054).
-  Mit BossMods „Follow RotationSolverReborn's desired positional“ (ab Werk an) nimmt das Modul statt der Strategie RSRs
-  gemeldete Seite (`GoToPositional.Execute`); beide sind dieselbe, denn das Fenster nimmt seine Seite aus
-  `ActionUpdater.DesiredPositional`. Die Strategie trägt die Seite, wo er den Schalter abstellt. Bis Upstream b515647b7
-  kam die gemeldete Seite nicht an (oben); das Modul las die Seite von BossMods Start und blieb bei „Any“ untätig – eine zweite Ursache seiner Meldung vom
-  20.11.2026, dass keine Bewegung erfolgt, neben der Sperre „the target faces you“ (A948, A985).
-- *Selbstkontrolle* (code.md, „Entscheidung zur Laufzeit“):
-  - Fehlschlag ist: Er kam auf der Seite an (beim Druck gemessen) und das Spiel verfehlt trotzdem; oder ein gegnerischer
-    Treffer, der nicht die ganze Gruppe trifft (kein Raidwide), erreicht ihn im Fenster. Nicht: BossMod hielt ihn an (Gefahr), er ging selbst, das Ziel drehte sich.
-  - Erster Fehlschlag: keine Fenster mehr für dieses Ziel. Zweiter im Gebiet: keine bis zum Gebietswechsel; dann gilt N.
-  - Spur: „positional move: BossMod walks you to the rear/flank for …“, „… pressed …° inside its side, true north
-    yes/no – hit/miss/unknown“, „off for … – …“, „not now – <Grund>“ (einmal je Grund), „stopped for this target/area –
-    …“. Hat BossMod keine Preset-Schnittstelle (ältere Fassung), fragt RSR beim nächsten Fenster erneut.
-- *Absturz:* Bleibt „RSR Positionals“ aktiv, weil eine Sitzung ohne Schließen endete, schaltet RSR sie beim ersten Lauf
-  mit BossMod einmal ab (Spur: „… was still active from an earlier session“) – sonst wiche BossMod bis zum Abschalten
-  von Hand selbständig aus.
-- *Option:* „Move into positionals through BossMod“ (Gruppe Positionals), ab Werk an (seine Vorgabe). Aus gilt N.
-- *Lernregel (B3b):* bleibt; die geplante Erweiterung an der Kante entfällt. Mit 0,5 y Puffer steht er nicht mehr an der
-  Kante, und ein Urteil nach dem kleinsten gelernten Bonus täuscht, wo ein Buff die Potenz ändert (Kazematoi).
-
-*Befunde der Prüfung und ihre Antwort:*
-
-| Befund | Antwort |
+| Gegenthese | Antwort |
 |---|---|
-| B1 Weg unbegrenzt | BossMods Ziel ist die nächste Stelle der Seite; Weg und Ort prüft seine Wegsuche |
-| B2 schädlicher Fehlschlag nicht erkannt | Treffer im Fenster zählt als Fehlschlag (Selbstkontrolle) |
-| B3 Stillstand, Fehlleitung fehlen | BossMods „Special“ und sein Hook decken sie |
-| B4 nur Endpunkt geprüft | BossMods Wegsuche plant über die Karte |
-| B5 Signatur nach Patch | kein eigener Hook |
-| B6 Modul und Schnittstelle übersehen | Grundlage dieser Fassung; C236 |
-| B7 Verkettung der Hooks | kein eigener Hook; KI und fremde Voreinstellung gehen vor |
-| B8 Lernregel mit Buffs | Erweiterung entfällt |
-| B9 Abbruch als Fehlschlag | nur Ankunft mit Verfehlen und Treffer im Fenster zählen |
-| B10 Anker nur positionaler Druck | Fenster hängt am nächsten GCD, nicht am vorigen Druck |
-| B11 Trick Attack | positionaler oGCD hält das Fenster zu |
-| B12 Abstand aus falschem Maß | Kantenpuffer 0,5 y wie BossMods Option; eine Drehung des Ziels deckt True North bei vollen Ladungen (B3c) |
-| B13 Rückstoß im Schritt | BossMods „Special“ |
-| B14 Eingabeprüfung | BossMods Hook |
-| B15 Zahlen und alter Stand | berichtigt in diesem Abschnitt |
+| E1 Weg unbegrenzt | BossMods Ziel ist die nächste Stelle der Seite; Weg und Ort prüft seine Wegsuche. Nicht behoben: Ein Höchstweg fehlt („Was gilt“, „Kein Höchstweg“) |
+| E2 schädlicher Fehlschlag nicht erkannt | Treffer im Fenster zählt als Fehlschlag (Selbstkontrolle) |
+| E3 Stillstand, Fehlleitung fehlen | BossMods „Special“ und sein Hook decken sie |
+| E4 nur Endpunkt geprüft | BossMods Wegsuche plant über die Karte |
+| E5 Signatur nach Patch | kein eigener Hook |
+| E6 Modul und Schnittstelle übersehen | Grundlage der Bauart (B2b) |
+| E7 Verkettung der Hooks | kein eigener Hook; KI und fremde Voreinstellung gehen vor |
+| E8 Ein Urteil der Lernregel an der Grenze täuscht unter Buffs | Die Lernregel urteilt nur tief in einer Seite („Lernregel (B3b)“) |
+| E9 Ein abgebrochenes Fenster zählte als Fehlschlag | Nur Verfehlen auf der Seite und Treffer im Fenster zählen |
+| E10 Das Fenster hinge am vorigen positionalen Druck | Es hängt am nächsten GCD |
+| E11 Trick Attack | positionaler oGCD hält das Fenster zu |
+| E12 Abstand aus falschem Maß | Kantenpuffer 0,5 y wie BossMods Option (bei 5 y Abstand 5,7°). Eine Drehung des Ziels über den Puffer hinaus verfehlt beim ersten Mal; erst danach deckt True North bei vollen Ladungen, weil das Band auf diesen Abstand gewachsen ist (B3c) |
+| E13 Rückstoß im Schritt | BossMods „Special“ |
+| E14 Eingabeprüfung | BossMods Hook |
 
-*Falsifikation:*
-- (1) *Kein Defekt:* widerlegt am Mitschnitt (viermal Demolieren mit 0 %, dreimal Kasha mit 56 %).
-- (2) *Option falsch:* BossMod bewegt ihn in eine Fläche, die es nicht kennt – derselbe Preis wie seine KI; die
-  Selbstkontrolle stellt nach einem Treffer im Fenster ab.
-- (3) *Ausgeliefert, nichts ändert sich – warum?* BossMod fehlt, eine eigene Voreinstellung ist aktiv, BossMod lehnt die
-  Voreinstellung ab, oder das Ziel sieht ihn an. Jeder Fall schreibt seinen Grund einmal in die Spur.
+**Falsifikation der Bewegung**
+- (1) *Kein Defekt:* widerlegt am Mitschnitt (viermal Demolieren mit 0 %, dreimal Kasha mit 56 %; „Messung an der
+  Puppe“).
+- (2) *Option falsch:* nicht widerlegt, sondern begrenzt. BossMod bewegt ihn in eine Fläche, die es nicht kennt; die
+  Selbstkontrolle stellt erst nach dem Treffer ab. Restpreis: ein Treffer je Ziel, zwei je Gebiet, in einer Fläche, die
+  BossMods Karte nicht führt – in schweren Inhalten kann ein Treffer töten. Der Vergleich mit BossMods KI trägt nicht:
+  Die KI schaltet er selbst ein, diese Bewegung ist ab Werk an. Die Hypothese steht als tragende Annahme T3.
+- (3) *Ausgeliefert, nichts ändert sich – warum?* Eine der Voraussetzungen fehlt (BossMod fehlt oder lehnt die
+  Voreinstellung ab, seine KI geht, eine eigene Voreinstellung ist aktiv, das Ziel dreht sich mit ihm), oder die
+  Selbstkontrolle hat für das Ziel oder das Gebiet abgestellt – auch nach einem Treffer oder Verfehlen ohne Bezug zum
+  Schritt („Selbstkontrolle“, Schwächen). Jeder Fall schreibt seinen Grund einmal in die Spur.
 
-*Anforderungen (seine Vorgaben → Kriterium → Ort → Beleg heute → Messweg):*
+**Anforderungen (seine Vorgaben → Kriterium → Ort → Beleg → Messweg)**
 
-| # | Vorgabe | prüfbares Kriterium | Ort | Beleg heute | Messweg |
+| # | Vorgabe | prüfbares Kriterium | Ort | Beleg | Messweg |
 |---|---|---|---|---|---|
-| P1 | Minimale Bewegung in die richtige Stellung (15.11., 19.11.) | Ziel ist die nächste Stelle der Seite mit 0,5 y Puffer; nach dem Fenster keine Bewegung | „Was gilt“, Fenster | BossMod-Quelltext | „positional move: … arrived“ |
-| P2 | Sicherheit vor Schaden | Weg und Ziel aus BossMods Gefahrenkarte; kein Fenster unter seiner KI oder fremden Voreinstellung | Voraussetzungen | BossMod-Quelltext | „positional move: … stopped“ |
-| P3 | Kein Supergau, im Spiel lernen (14.11.) | nach einem Fehlschlag kein Fenster für das Ziel, nach dem zweiten im Gebiet keines | Selbstkontrolle | statisch | „positional move: … off“ |
+| P1 | Minimale Bewegung in die richtige Stellung (15.11., 19.11.) | Ziel ist die nächste Stelle der Seite mit 0,5 y Puffer; nach dem Fenster keine Bewegung | „Was gilt“, Fenster | BossMod-Quelltext | „positional move: … pressed …° inside its side, true north no - hit“ |
+| P2 | Sicherheit vor Schaden | Weg und Ziel aus BossMods Gefahrenkarte; kein Fenster unter seiner KI oder fremden Voreinstellung | Voraussetzungen | BossMod-Quelltext | „positional move: not now - <Grund>“ mit „BossMod's AI walks you in this fight“ oder „your BossMod preset <Name> is active“ |
+| P3 | Kein Supergau, im Spiel lernen (14.11.) | nach einem Fehlschlag kein Fenster für das Ziel, nach dem zweiten im Gebiet keines | Selbstkontrolle | statisch | „positional move: stopped for this target/area - …“ |
 | P4 | Seine Taste geht vor (Spielweise) | Eingabe von ihm überstimmt BossMods Bewegung | BossMods Hook | BossMod-Quelltext | – |
 | P5 | Alle Nahkämpfer (Universell zuerst) | jeder GCD in `ActionPositional`; positionale oGCDs halten das Fenster | Fenster | Code | Zeilen bei MNK, SAM, DRG, RPR, VPR, NIN |
+| P6 | Nichts, was ihn für Schaden aus einer sicheren Position holt (Spielweise), mit P1 als seiner Ausnahme | Bewegung nur an der Kante, mit Höchstweg; nur wo die Sicherheit des Schritts belegt ist | Fenster, Voraussetzungen | nicht erfüllt: kein Höchstweg („Kein Höchstweg“), kein Modul des Kampfes verlangt (T3) | – (offen, TODO, „Bewegung in die Seite: Höchstweg, Kampf ohne BossMod-Modul, Fehlschläge ohne Bezug zum Schritt“) |
 
-*Tragende Annahmen:*
-- A1: Modul-, Spur- und Optionsnamen gelten in seinem BossMod wie in 8d5ff8e21. Prüfung: `Presets.Create` antwortet
-  „false“, die Spur schreibt es.
-- A2: Deaktivieren hält die Bewegung im selben Frame an. [Schätzung bis 7.5.8.15: BossMods Modul läuft nur aus der
-  aktiven Voreinstellung.] Ab 7.5.8.16 am Quelltext: `Presets.ClearActive` schaltet die von der Voreinstellung
-  eingeschaltete KI aus und leert ihr Ziel im selben Aufruf (`SwitchToIdle`, `Controller.Clear`). Prüfung: „positional move: … arrived“ gegen den Abstand beim Druck.
+P1 ist nur zum Teil erfüllt: Das Ziel ist die nächste Stelle der Seite, der Weg dorthin ist nicht begrenzt; der Messweg
+zeigt die Ankunft, nicht das Stehenbleiben nach dem Fenster (T2). P4 hat keinen Messweg; offen (TODO,
+„Bewegung in die Seite: Höchstweg, Kampf ohne BossMod-Modul, Fehlschläge ohne Bezug zum Schritt“).
+
+**Tragende Annahmen**
+- T1: Modul-, Spur- und Optionsnamen gelten in seinem BossMod wie in e124067 (16.12.2026). Prüfung: `Presets.Create`
+  antwortet „false“, die Spur schreibt „BossMod refused the preset“.
+- T2: Deaktivieren hält die Bewegung im selben Frame an. Bis BossModReborn 7.5.8.15 [Schätzung: BossMods Modul läuft nur
+  aus der aktiven Voreinstellung]; ab 7.5.8.16 am Quelltext: `Presets.ClearActive` schaltet die von der Voreinstellung
+  eingeschaltete KI aus und leert ihr Ziel im selben Aufruf (`SwitchToIdle`, `Controller.Clear`). Prüfung: unbelegt –
+  keine Spurzeile misst die Stellung nach dem Fenster, und deshalb gibt es keine Vorhersage; offen (TODO,
+  „Bewegung in die Seite: Höchstweg, Kampf ohne BossMod-Modul, Fehlschläge ohne Bezug zum Schritt“). Hält die Annahme
+  nicht, bewegt BossMod ihn nach dem Fenster weiter („Absturz“ nennt die Folge für eine verbliebene Voreinstellung).
+- T3: BossMods Karte führt die Gefahren am Weg. Sicher ist das nur mit dem Modul des Kampfes (Konzept 03,
+  „Tödlicher Zähler: BossMod führt dich zur Heilung“: die Mechanik kennt nur das Modul); was die Karte ohne Modul
+  enthält, ist unbelegt. Die Voraussetzungen verlangen kein Modul. Hält die Annahme nicht – neuer Inhalt, Sonderinhalt,
+  Kampf ohne Modul –, führt das Fenster ihn für den Positionsbonus 0,5 y und mehr über die Kante, etwa in einen
+  Rückenkegel; erst der Treffer stellt ab („Falsifikation der Bewegung“, 2). Prüfung: Spurzeile
+  „positional move: stopped for this target - …“ nach einem Treffer im Fenster. Offen (TODO,
+  „Bewegung in die Seite: Höchstweg, Kampf ohne BossMod-Modul, Fehlschläge ohne Bezug zum Schritt“).
 
 **Wechselwirkungen**
-- *Bewegungssperre beim Wirken (Konzept 03):* BossMods Gehen für Positionals fällt zwischen die GCDs. Die
-  Nahkämpfer wirken kaum (Iaijutsu, Harpe); dort hält BossMod über `MaxCastTime`.
-- *Blickwache (Konzept 13):* Sie dreht und bewegt nicht. True North dreht nichts.
-- *Avarice:* liest dasselbe Signal und zeigt unter True North jetzt keine Seite mehr.
+- *Bewegungssperre beim Wirken (Konzept 03, „Bewegungssperre beim Wirken und die KI von BossMod“):* BossMods Gehen für
+  Positionals fällt zwischen die GCDs. Die Nahkämpfer wirken kaum (Iaijutsu, Harpe); dort hält BossMod über
+  `MaxCastTime`.
+- *Blickwache (Konzept 03, „Anforderungen und tragende Annahmen (Blickwache)“):* Sie dreht und bewegt nicht. True North
+  dreht nichts.
+- *Avarice:* liest dasselbe Signal und zeigt unter True North keine Seite.
 
-**Falsifikation**
+**Falsifikation von B3**
 - *Kein Defekt:* B3a widerlegt die These am Code: Die KI lief unter True North umsonst (BossModReborn
   `AIBehaviour`). B3c ebenso: An der Kante bleibt ein Fehlurteil des Spiels ohne Antwort.
 - *Option falsch:* Das Band lerne aus Zufall. Dagegen: Nur ein Urteil des Spiels gegen RSRs Messung weitet es, und es
@@ -576,9 +996,9 @@ flowchart TD
 | `DispelAbility` | **✓** (Warden's Paean) | – | – |
 | `MoveForwardAbility` | – | – | ✓ (En Avant) |
 | `MoveBackAbility` | ✓ (Repelling Shot) | – | – |
-| Level-Ketten-Glieder | 2 | **12** | 0 |
 
-Die verbleibenden Unterschiede folgen den Aktionen, die nur ein Job hat (A7, 4b3c9412).
+Die Unterschiede folgen den Aktionen, die nur ein Job hat (Curing Waltz, Improvisation, Warden's Paean, En Avant,
+Repelling Shot).
 
 ---
 
@@ -587,7 +1007,7 @@ Die verbleibenden Unterschiede folgen den Aktionen, die nur ein Job hat (A7, 4b3
 ```mermaid
 flowchart TD
     A[GeneralGCD] --> B{Phasen-/Zustandsautomat}
-    B -- "BLM" --> C[InFireOrIce – ausgelagert]
+    B -- "BLM" --> C[Stufen: Haltung aus neutral, Fläche, Einzelziel, Bewegung]
     B -- "SMN" --> D[Bahamut / Phoenix / Solar]
     B -- "RDM" --> E[Mana-Balance]
     B -- "PCT" --> F[Motif / Muse]
@@ -610,16 +1030,13 @@ flowchart TD
 
 | | SMN | RDM | PCT | BLM |
 |---|---|---|---|---|
-| Automat liegt in | benannten Stufen (A4a) | `GeneralGCD` | benannten Stufen (A4a) | **privaten Methoden** |
-| Top-Level-Zweige vor A4a | 24 | 22 | 33 | **7** |
+| Automat liegt in | benannten Stufen (Konzept 04, „A4a · Zweige oberster Ebene zu benannten Stufen“) | `GeneralGCD` | benannten Stufen (ebenso) | benannten Stufen (`TryEnterStanceFromNeutral`, `TryAoeGCD`, `TrySingleTargetGCD`, `TryMovementFallbackGCD`; ohne Gegner in Reichweite `TryDowntimeMaintenance`) |
 | `HealSingleGCD` | ✓ | ✓ | – | – |
 | `RaiseGCD` | ✓ | ✓ | – | – |
 | `MoveForwardGCD` | ✓ | – | – | – |
-| Configs | 13 | 9 | 8 | 5 |
 
-BLM erreichte mit **7** Top-Level-Zweigen dieselbe fachliche Abdeckung, für die
-PCT **33** brauchte. Der Unterschied ist reine Ablauforganisation, nicht
-Job-Komplexität; A4a hat PCT und SMN deshalb in benannte Stufen zerlegt.
+SMN, PCT und BLM gliedern ihren Automaten in benannte Stufen, RDM führt ihn in `GeneralGCD`. Der Unterschied ist
+Ablauforganisation, nicht Job-Komplexität.
 
 ---
 
@@ -627,8 +1044,8 @@ Job-Komplexität; A4a hat PCT und SMN deshalb in benannte Stufen zerlegt.
 
 | Gruppe | gemeinsame Makrostruktur | echte Abweichungen | unbegründete Abweichungen |
 |---|---|---|---|
-| Heiler | Kurzschluss → Sustain → Ressource → AoE → DoT → Filler | Eukrasia, Pet, Karten | Gelehrter ohne Pflege im Pull (kein Sofortschild, Konzept 15) |
-| Tanks | Ressource → AoE/ST → Combo → Ranged-Fallback | – | Unverwundbarkeit an zwei Orten (Konzept 05) |
-| Melee | Burst → Combo → AoE → Ranged-Fallback | Mudra, Formen, Positionals | – (DRG, MNK und VPR haben seit 060b8fc82 den Sprung zum Ziel im Countdown, `04`, „Der Sprung zum Ziel am Ende des Countdowns“) |
+| Heiler | Kurzschluss → Sustain → Ressource → AoE → DoT → Filler (Gelehrter: DoT vor AoE, „Ähnlich, aber abweichend“) | Eukrasia, Pet, Karten; Gelehrter ohne Pflege im Pull („Pflege auf dem Tank im Pull“) | – |
+| Tanks | Ressource → AoE/ST → Combo → Ranged-Fallback | – | Unverwundbarkeit an zwei Orten (Konzept 05, „Zwei Ebenen der Dispatch-Overrides“) |
+| Nahkämpfer | Burst → Combo → AoE → Ranged-Fallback | Mudra, Formen, Positionals | – (DRG, MNK und VPR haben den Sprung zum Ziel im Countdown, 060b8fc82, „Der Sprung zum Ziel am Ende des Countdowns“) |
 | Phys. Ranged | DoT/Ressource → Burst → AoE/ST | Tänze (DNC) | – |
-| Mag. Ranged | Automat → Filler | Elementphasen | Automat mal ausgelagert, mal inline |
+| Mag. Ranged | Automat → Filler | Elementphasen | RDM führt den Automaten inline, die anderen drei in Stufen |

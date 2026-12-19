@@ -105,8 +105,8 @@ public sealed partial class WHM_Reborn : WhiteMageRotation
 	// a freshly raised member counts only hits after his protection, and it is not the first choice
 	// there - Tetragrammaton goes first where it covers what is missing.
 	//
-	// On by default: this implements a reported malfunction against the user's own requirement.
-	// Whoever wants the upstream behaviour back turns it off.
+	// On by default: a Benediction spent on a member the heals would have kept alive is missing for the next hit
+	// that would kill. Whoever wants the upstream behaviour back turns it off.
 	[RotationConfig(CombatType.PvE, Name = "Benediction only as the last resort",
 		Tooltip = "In a fight: Benediction only for a member the next hit would leave near death; Tetragrammaton first where it covers.\n"
 			+ "Adds up the measured hits a heal spell can no longer answer; an attacking enemy counts unmeasured; after a raise, only after the protection.\nOff: the health threshold alone decides.")]
@@ -165,15 +165,15 @@ public sealed partial class WHM_Reborn : WhiteMageRotation
 			+ "Holy goes into a well-slowed pack.")]
 	public int HoldHolyMinSlowedHostiles { get; set; } = 3;
 
-	// Holding the stun only pays while the incoming stream is still manageable - the user's bound on
-	// this rule. That bound is now measured rather than set: ObjectHelper.AnyPartyMemberFalling-
+	// Holding the stun only pays while the incoming stream is still manageable - the bound on
+	// this rule. That bound is measured rather than set: ObjectHelper.AnyPartyMemberFalling-
 	// WithinHealWindow asks whether anyone actually goes down inside the GCD the hold costs, which
 	// is what "manageable" means. A head count of enemies never was: a nine-enemy pull the healing
 	// keeps up with is where stretching the throttle pays most, and three enemies killing the tank
 	// is where it pays least.
 	//
-	// This sum stays as an optional ceiling on top, and defaults to 0 = off. Its old default was a
-	// figure I invented, sitting between two numbers the user had named; removing the setting
+	// This sum stays as an optional ceiling on top, and defaults to 0 = off: a set figure of enemy
+	// output measures the pack, not whether the party holds (A95). Removing the setting
 	// outright would discard a value already stored in user configuration.
 	[Range(0, 1200, ConfigUnitType.None, 100)]
 	[RotationConfig(CombatType.PvE, Name = "Extra cap on total enemy output", Parent = nameof(HoldHolyWhilePackSlowed),
@@ -720,15 +720,17 @@ public sealed partial class WHM_Reborn : WhiteMageRotation
 
 		if (AeroPvE.EnoughLevel)
 		{
-			if (DiaPvE.EnoughLevel && DiaPvE.CanUse(out act, skipStatusProvideCheck: DOTUpkeep))
+			// Put on again before it is due only while the filler heal would not heal (concept 03, "Ein DoT vor seiner Zeit").
+			var upkeep = DOTUpkeep && !FillerHealDue;
+			if (DiaPvE.EnoughLevel && DiaPvE.CanUse(out act, skipStatusProvideCheck: upkeep))
 			{
 				return true;
 			}
-			if (AeroIiPvE.EnoughLevel && !DiaPvE.EnoughLevel && AeroIiPvE.CanUse(out act, skipStatusProvideCheck: DOTUpkeep))
+			if (AeroIiPvE.EnoughLevel && !DiaPvE.EnoughLevel && AeroIiPvE.CanUse(out act, skipStatusProvideCheck: upkeep))
 			{
 				return true;
 			}
-			if (AeroPvE.EnoughLevel && !AeroIiPvE.EnoughLevel && AeroPvE.CanUse(out act, skipStatusProvideCheck: DOTUpkeep))
+			if (AeroPvE.EnoughLevel && !AeroIiPvE.EnoughLevel && AeroPvE.CanUse(out act, skipStatusProvideCheck: upkeep))
 			{
 				return true;
 			}

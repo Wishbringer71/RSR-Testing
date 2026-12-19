@@ -20,6 +20,7 @@ internal static class WarmUp
 	private static readonly object _lock = new();
 	private static readonly HashSet<Type> _prepared = [];
 	private static readonly List<Thread> _threads = [];
+	private static readonly Dictionary<string, (long Since, bool Done)> _groups = [];
 	private static CancellationTokenSource _cancel = new();
 
 	/// <summary>The core: every type of this library outside the windows and the rotations.</summary>
@@ -75,6 +76,52 @@ internal static class WarmUp
 		});
 	}
 
+	/// <summary>
+	/// The rotations of a job before the game's thread builds them: every rotation of the group with the classes it derives
+	/// from (concept 24, "Der erste Aufbau der Rotationen eines Jobs", A1071). The build reads their options and actions and
+	/// so runs nearly every method of the base classes for the first time; on the game's thread that stood the frame for
+	/// 0.45 s after a login and 1.1 s in a fight.
+	/// </summary>
+	/// <returns>Whether the group is compiled; <paramref name="since"/> is when its compile started.</returns>
+	public static bool Group(string what, Type[] rotations, out long since)
+	{
+		lock (_lock)
+		{
+			if (_groups.TryGetValue(what, out var state))
+			{
+				since = state.Since;
+				return state.Done;
+			}
+
+			since = Environment.TickCount64;
+			_groups[what] = (since, false);
+		}
+
+		Start($"the rotations of {what}", () =>
+		{
+			List<Type> types = [];
+			foreach (var rotation in rotations)
+			{
+				for (var type = rotation; type != null && type != typeof(object); type = type.BaseType)
+				{
+					types.Add(type);
+				}
+			}
+
+			return types;
+		}, () =>
+		{
+			lock (_lock)
+			{
+				if (_groups.TryGetValue(what, out var state))
+				{
+					_groups[what] = (state.Since, true);
+				}
+			}
+		});
+		return false;
+	}
+
 	/// <summary>Stops the threads still compiling; called when the plugin unloads.</summary>
 	public static void Dispose()
 	{
@@ -96,10 +143,11 @@ internal static class WarmUp
 			_cancel.Dispose();
 			_cancel = new CancellationTokenSource();
 			_prepared.Clear();
+			_groups.Clear();
 		}
 	}
 
-	private static void Start(string what, Func<List<Type>> select)
+	private static void Start(string what, Func<List<Type>> select, Action? done = null)
 	{
 		CancellationToken token;
 		lock (_lock)
@@ -107,7 +155,7 @@ internal static class WarmUp
 			token = _cancel.Token;
 		}
 
-		var thread = new Thread(() => Run(what, select, token))
+		var thread = new Thread(() => Run(what, select, token, done))
 		{
 			IsBackground = true,
 			Priority = ThreadPriority.BelowNormal,
@@ -123,7 +171,7 @@ internal static class WarmUp
 		thread.Start();
 	}
 
-	private static void Run(string what, Func<List<Type>> select, CancellationToken token)
+	private static void Run(string what, Func<List<Type>> select, CancellationToken token, Action? done)
 	{
 		try
 		{
@@ -184,6 +232,11 @@ internal static class WarmUp
 		catch (Exception ex)
 		{
 			PluginLog.Warning($"Warm-up of {what} stopped: {ex.Message}");
+		}
+		finally
+		{
+			// Also when it stopped: a build that waits on it then runs, compiling on the game's thread as before.
+			done?.Invoke();
 		}
 	}
 

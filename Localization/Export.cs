@@ -1,5 +1,5 @@
 #:project ../RotationSolver.SourceGenerators/RotationSolver.SourceGenerators.csproj
-#:package Microsoft.CodeAnalysis.CSharp@5.0.0
+#:package Microsoft.CodeAnalysis.CSharp@5.13.0
 
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;

@@ -7,7 +7,8 @@ using RebornMaterial;
 namespace RotationSolver.UI.Windows;
 
 /// <summary>
-/// The one frame of RSR's recommendation windows (Crucible team, shop, treasure, campsite, route; Masked Carnivale set):
+/// The one frame of RSR's recommendation windows (Crucible team, shop, treasure, spoils, campsite, route; Masked Carnivale
+/// set):
 /// the scheme of RebornMaterial pushed for the whole window, sections as cards, a recommended line with a chip, reasons
 /// and notes in the muted role, actions as Material buttons (concept 03, "Hilfsfenster", A633).
 ///

@@ -626,7 +626,7 @@ internal partial class Configs
 	// Damage areas only once the movement after a wall-to-wall pull stops: enemies move inside an area without leaving
 	// it, swap at its edge in a big pull and die, and a tank stops to
 	// pick up the next group and waits for his area attack before he moves on. A GCD in the area as the sign of a stop
-	// is a derivation, not shown in play yet, hence the switch (concept 04, A350-A353).
+	// is a derivation, not shown in play yet, hence the switch (concept 03, A350-A353).
 	[ConditionBool, UI("Lay damage areas only where the enemies stay",
 		Description = "In a fight: Salted Earth, Doton and Slipstream go down once the pack has stood in their "
 			+ "radius for a GCD.\nNot onto a group the tank is still pulling.\nOff: they go out as soon as you "
@@ -634,7 +634,7 @@ internal partial class Configs
 		Filter = AutoActionUsage)]
 	private static readonly bool _damageAreasWhereEnemiesStay = true;
 
-	// Concept 05, "Arenagrenzen ohne BossMod-Modul" (A934): on by default - safety before damage; the saved name stays.
+	// Concept 03, "Arenagrenzen ohne BossMod-Modul" (A934): on by default - safety before damage; the saved name stays.
 	[ConditionBool, UI("Check where movement actions land",
 		Description = "In a fight: before RSR moves you with an action, it asks BossModReborn's danger zones and "
 			+ "vnavmesh's floor.\nA jump into a zone or over an abyss stays out.\nOff: it jumps unchecked.",
@@ -762,9 +762,10 @@ internal partial class Configs
 	private static readonly bool _spreadTankAreaDefense = true;
 
 	[ConditionBool, UI("Spend only the mitigation a measured tankbuster needs",
-		Description = "In a fight: against a measured tankbuster, RSR spends the cheapest set of your mitigations "
-			+ "that lets you survive it and keeps the rest for the next.\nHealers keep single-target mitigation "
-			+ "off a tank who takes the hit safely.\nOff: mitigation is not chosen by the size of the hit.",
+		Description = "In a fight: against a measured tankbuster, RSR spends only the mitigation you need to survive "
+			+ "it; as a healer, none on a tank who survives it safely.\nA marker without a cast, or a cast only known to "
+			+ "target you, is planned for but holds nothing back except under a planned invulnerability.\nOff: "
+			+ "mitigation is not chosen by the size of the hit.",
 		Parent = nameof(UseAbility))]
 	private static readonly bool _holdMitigationUnderInvulnerability = true;
 
@@ -1237,7 +1238,7 @@ internal partial class Configs
 		PvEFilter = JobFilterType.Interrupt, PvPFilter = JobFilterType.NoJob)]
 	[Range(0, 3, ConfigUnitType.Seconds, 0.002f)]
 	// Default none: an interrupt that waits can miss its cast, and the setting exists to look less mechanical, not to
-	// play better (concept 11, A338). Upstream's old default of 0.5 to 1 s is cut to none on load (A500).
+	// play better (concept 18, "Tarnung: Zufallsverzögerungen", A338). Upstream's old default of 0.5 to 1 s is cut to none on load (A500).
 	public Vector2 InterruptDelay { get; set; } = new(0, 0);
 
 	[UI("Provoke delay range", Parent = nameof(AutoProvokeForTank),
@@ -1316,8 +1317,8 @@ internal partial class Configs
 	// of XivAlexander, NoClippy and BossMod's action tweaks without them.
 	[ConditionBool, UI("Remove lag-induced animation lock delay from instant casts",
 	Description = "In a fight: RSR takes the network round trip off each instant action's animation lock, so two "
-		+ "oGCDs fit between GCDs more often.\nHeld while XivAlexander, or NoClippy not taken over, runs.\nOff: "
-		+ "the full lock stays.",
+		+ "oGCDs fit between GCDs more often.\nHeld while XivAlexander runs, or NoClippy's compensation without being "
+		+ "taken over.\nOff: the full lock stays.",
 	Filter = Extra, Section = 1)]
 	private static readonly bool _removeAnimationLockDelay = true;
 

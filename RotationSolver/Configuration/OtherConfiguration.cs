@@ -32,9 +32,9 @@ internal sealed partial class OtherConfiguration
 	public static HashSet<uint> HostileCastingKnockback = [];
 
 	/// <summary>
-	/// Tankbuster marker paths the fight has shown not to be followed by a hit on the marked member
-	/// (concept 15, V2). Learned in play, never downloaded; a later hit after the same marker takes the
-	/// path out again. Paths are kept in lower case.
+	/// Tankbuster marker paths the fight has shown not to be followed by a hit on the marked member (concept 09,
+	/// "Tankbuster-Marker: Erkennung und Negativliste"). Learned in play, never downloaded; a later hit after the same
+	/// marker takes the path out again. Paths are kept in lower case.
 	/// </summary>
 	public static HashSet<string> TankbusterMarkerWithoutHit = [];
 
@@ -340,8 +340,8 @@ internal sealed partial class OtherConfiguration
 	internal static readonly object CrucibleSpoilsYieldGate = new();
 
 	/// <summary>
-	/// A1011 of the Crucible (concept 21, P7): what a board's result gave for the player's HP at the end - under key
-	/// (board &lt;&lt; 16) | HP the points they brought. Under <see cref="CrucibleHpPointsGate"/>.
+	/// A1011 of the Crucible (concept 21, "Gerade der LP-Punkte"): what a board's result gave for the player's HP at
+	/// the end - under key (board &lt;&lt; 16) | HP the points they brought. Under <see cref="CrucibleHpPointsGate"/>.
 	/// </summary>
 	internal static Dictionary<uint, int> CrucibleHpPoints = [];
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Damage areas and moving enemies: when a placed area should go out (concept 04, "Schadensflächen erst, wo die
+"""Damage areas and moving enemies: when a placed area should go out (concept 03, "Schadensflächen erst, wo die
 Gegner bleiben", A350-A353).
 
 Not a code scanner - a model calculator. For every class with damage areas: only once the movement after a

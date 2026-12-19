@@ -38,7 +38,7 @@ public partial class CustomRotation
 			return null;
 		}
 
-		// The channel locks hold "during AOE mitigations" (their setting text), as the ability path
+		// The channel locks hold while the mitigation "is up for AoE mitigation" (their setting text), as the ability path
 		// does: while the announced hit has not landed. Without that the GCD stayed held after the hit
 		// until some ability broke the channel - up to its full 18 s.
 		if (Service.Config.PldlockCasting && DataCenter.Job == Job.PLD && IsLastAction(ActionID.PassageOfArmsPvE) && StatusHelper.PlayerHasStatus(true, StatusID.PassageOfArms) && DataCenter.AreaHitPending)

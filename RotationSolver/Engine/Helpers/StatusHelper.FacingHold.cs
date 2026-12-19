@@ -2,7 +2,7 @@ using ECommons.DalamudServices;
 
 namespace RotationSolver.Engine.Helpers;
 
-/// <summary>How a status on the player binds its facing (concept 13, "Blickrichtung halten vor einem Zwangsmarsch", A1007).</summary>
+/// <summary>How a status on the player binds its facing (concept 03, "Blickrichtung halten vor einem Zwangsmarsch", A1007).</summary>
 internal enum FacingBound : byte
 {
 	None,

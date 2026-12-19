@@ -7,9 +7,9 @@
 /// </summary>
 public partial class BeastmasterRotation
 {
-	// K11 stage 2 (concept 21, A590): the familiars that heal or protect in the final fight's plan, as the last horn screen
-	// before another fight saw it, and the largest HP a use cost in the final fight, without a measure there on this board
-	// (A710) - written where the horns are planned.
+	// K11 (concept 21, "Zähnefletschen und Campsite nach Bedarf", A590): the familiars that heal or protect in the
+	// final fight's plan, as the last horn screen before another fight saw it, and the largest HP a use cost in the
+	// final fight, without a measure there on this board (A710) - written where the horns are planned.
 	internal static readonly HashSet<BeastmasterPet> FinalHealers = [];
 	internal static uint FinalLossPerUse;
 

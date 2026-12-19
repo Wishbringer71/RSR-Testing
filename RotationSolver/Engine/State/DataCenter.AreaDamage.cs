@@ -1192,7 +1192,7 @@ internal static partial class DataCenter
 	/// An announced area hit that has not landed yet: the area-defense signal, or a BossMod raidwide
 	/// still ahead inside the mitigation window - including the last moment before it, where the
 	/// signal already lets go. What the channel locks of Passage of Arms and Collective Unconscious
-	/// hold for ("during AOE mitigations").
+	/// hold for (while it "is up for AoE mitigation", their setting text).
 	/// </summary>
 	public static bool AreaHitPending => MergedStatus.HasFlag(AutoStatus.DefenseArea)
 		|| (InCombat && Service.Config.UseBmrTimeline && BMRNextRaidwideIn > 0f

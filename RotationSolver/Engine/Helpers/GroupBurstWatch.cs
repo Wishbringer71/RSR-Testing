@@ -20,6 +20,7 @@ internal static class GroupBurstWatch
 		internal uint Action;
 		internal float UsedAt;
 		internal float Recast;
+		internal bool OnEnemy;
 	}
 
 	private static readonly List<Use> _uses = [];
@@ -75,6 +76,27 @@ internal static class GroupBurstWatch
 			Sync();
 			return _uses.Count > 0;
 		}
+	}
+
+	/// <summary>
+	/// Concept 03, K6 (A1078): whether a raid buff another member was seen to set in this fight lies now on
+	/// <paramref name="player"/>, or - for one that raises the damage an enemy takes - on <paramref name="target"/>. Only
+	/// statuses seen as raid buffs count; the bard's songs, a five-second aura renewed on the members, were never among them
+	/// (A977). The first use of a buff counts already: it is observed from the effect that lays its status.
+	/// </summary>
+	internal static bool ActiveOn(IBattleChara? player, IBattleChara? target)
+	{
+		Sync();
+		foreach (var use in _uses)
+		{
+			var holder = use.OnEnemy ? target : player;
+			if (holder != null && holder.HasStatus(false, (StatusID)use.Status))
+			{
+				return true;
+			}
+		}
+
+		return false;
 	}
 
 	/// <summary>Every action effect: a raid buff of another member of the party, in combat.</summary>
@@ -140,6 +162,7 @@ internal static class GroupBurstWatch
 		known.UsedAt = now;
 		known.Action = action.RowId;
 		known.Status = status;
+		known.OnEnemy = onEnemy;
 
 		var next = NextIn;
 		var job = source.ClassJob.Value.Abbreviation.ExtractText();

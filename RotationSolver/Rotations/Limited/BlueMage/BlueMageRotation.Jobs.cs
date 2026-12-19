@@ -180,7 +180,7 @@ public partial class BlueMageRotation
 		}
 
 		var left = float.PositiveInfinity;
-		if (NumberOfHostilesInRange <= 1 && CurrentTarget is { } target && target.GetCorrectedTTK() is var ttk && !float.IsNaN(ttk) && ttk > 0f)
+		if (NumberOfHostilesInRange <= 1 && HostileTarget is { } target && target.GetCorrectedTTK() is var ttk && !float.IsNaN(ttk) && ttk > 0f)
 		{
 			left = ttk;
 		}
@@ -295,7 +295,7 @@ public partial class BlueMageRotation
 	/// <summary>
 	/// Whether a spell sharing its recast with Chelonian Gate - the Rose of Destruction, Ruby Dynamics - may take it: always,
 	/// except under tank mimicry with the gate in the set while a tankbuster on the player is announced within that recast;
-	/// then the gate keeps it for the hit (concept 01, "Gemeinsame Abklingzeit mit dem Schildkrötentor", A946). Without an
+	/// then the gate keeps it for the hit (concept 01, "Gemeinsame Abklingzeit mit der Barriere", A946). Without an
 	/// announcement the damage goes, and an unannounced buster meets the tank without the gate.
 	/// </summary>
 	/// <param name="spell">The spell that would take the shared recast.</param>
@@ -305,7 +305,7 @@ public partial class BlueMageRotation
 	}
 
 	/// <summary>
-	/// Whether Peat Pelt opens a Deep Clean for the tank (concept 01, "Matschkuchen und Reinemachen", A942): Deep Clean in
+	/// Whether Peat Pelt opens a Deep Clean for the tank (concept 01, "Mjam Mjam Matschkuchen und Großes Reinemachen", A942): Deep Clean in
 	/// the set and at level, Peat Pelt reaching more than one enemy, and Spick-and-span missing or ending before both land.
 	/// </summary>
 	/// <param name="pelt">Peat Pelt, asked after its <c>CanUse</c> chose its targets.</param>

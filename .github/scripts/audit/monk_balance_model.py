@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """The Monk against The Balance: Perfect Balance, Masterful Blitz and the Replies in MNK_Reborn's single-target loop
-(concept 14, "Vergleich mit The Balance", A412).
+(concept 01, "Perfect Balance und das Burstfenster", A412).
 
 Not a code scanner - a model calculator. The question: The Balance (Monk Basic Guide and Openers page, "Patch
 Applicable: 7.4", read 26.10.2026) builds every burst window from five rules - Riddle of Fire and Brotherhood on

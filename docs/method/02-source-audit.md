@@ -1,8 +1,9 @@
 # 02 · Prüfung des eigenen Quellcodes
 
 Sein Auftrag vom 12.11.2026: „den eigenen quellcodes des Plugins vollständig prüfen, inwieweit darin probleme
-existieren … alles in kompletten loops". Dieses Dokument hält fest, wie geprüft wird, was geprüft ist und was noch
-nicht – damit der Stand eine Kontextkomprimierung übersteht und „vollständig" messbar bleibt.
+existieren … alles in kompletten loops". Dieses Dokument hält fest, wie geprüft wurde und was geprüft ist – damit der
+Stand eine Kontextkomprimierung übersteht und „vollständig" messbar bleibt. Die Prüfung ist abgeschlossen (A728);
+offen ist nur, was als Eintrag im `TODO.md` steht.
 
 ## Umfang
 
@@ -14,7 +15,7 @@ Der Quelltext unter `RotationSolver/`, `RotationSolver.GameData/` und `RotationS
 ## Vorige Prüfungen
 
 - Tiefenprüfung vom 29.09.2026 (A220 bis A224: Abwehr, Heiler, Tanks, Schadensausteiler, Infrastruktur), Stand
-  ad73a6a5c. Seither kamen 906 Commits; fast der ganze Fork-Code im Umfang ist jünger (Beastmaster und Crucible,
+  ad73a6a5c. Bis zum 12.11.2026 kamen danach 906 Commits; fast der ganze Fork-Code im Umfang ist jünger (Beastmaster und Crucible,
   Tankbuster-Tabelle, Tankwechsel, Schlaf, DoT, Bewegungssperre, Tötungsregeln).
 - Je Vorhaben die Loops im Archiv; sie prüfen eine Regel, nicht die Datei.
 
@@ -30,7 +31,7 @@ Zwei Arten von Durchgang, weil sie Verschiedenes finden:
    entscheidet. Der Code von Upstream wird gelesen, wo Fork-Code auf ihm ruht.
 
 Jeder Befund wird am Artefakt belegt, kommt als eigener Eintrag ins `TODO.md` (oder wird im selben Zug im Loop
-behoben) und ins Archiv. Ein Durchgang ohne Befund steht mit Datum und Commit in der Tabelle unten.
+behoben) und ins Archiv. Ein Durchgang ohne Befund steht mit Datum und Commit in den Tabellen unter „Stand“.
 
 ### Fehlerklassen für den lesenden Durchgang
 
@@ -63,21 +64,28 @@ Aus den Befunden der bisherigen Loops; jede mit dem Fall, an dem sie auffiel.
 | Sammlung in der eigenen Aufzählung geändert | Musterdurchgang, 12.11.2026 | durch | 1 Treffer, falsch positiv (Kopie). |
 | Ereignis abonniert, nie abbestellt | Musterdurchgang, 12.11.2026 | durch | kein Treffer. |
 
-Dazu laufen bei jedem Commit die Prüfschritte der CI (`run_ci_checks.py`; 53 am 12.11.2026, 60 am 16.11.2026), darunter Struktur, Basisaufrufe,
-gelernte Dateien (geschrieben, gelesen, angezeigt), Blattsprache, feste Werte, Konzeptverweise.
+Dazu laufen vor jedem Push die Prüfschritte der CI im Pre-Push-Gate (`run_ci_checks.py` über `pre_push_gate.py`),
+darunter Struktur, Basisaufrufe, gelernte Dateien (geschrieben, gelesen, angezeigt), Blattsprache, feste Werte,
+Konzeptverweise.
 
 ### Lesender Durchgang (Fork-Code nach Bereich)
 
-Abgeschlossen am 12.11.2026 (A728): jeder Bereich gelesen, die Befunde unten; offen bleiben nur die als TODO geführten.
+Abgeschlossen am 12.11.2026 (A728): jeder Bereich gelesen, die Befunde unter „Befunde“; offen bleiben nur die als TODO
+geführten.
 
-Zeilen: gesamt / vom Fork hinzugefügt (12.11.2026). Stand: offen, in Arbeit, gelesen (Datum, Commit).
+Zeilen: gesamt / vom Fork hinzugefügt (12.11.2026). Stand: offen, in Arbeit, gelesen (Datum, Commit). Die Bereiche
+heißen nach dem Baum vom 12.11.2026. Seit Upstream c170c9cd5 (17.11.2026) liegt `Basic` unter `RotationSolver/`:
+Aktionen, Daten, Helfer und `DataCenter` unter `Engine/`, die Konfiguration unter `Configuration/`, die
+Rotationsbasis unter `Rotations/Core/` und den Jobordnern; die Rotationen aus `RebornRotations` und `ExtraRotations`
+(`Churin*`, `Beiruta*`, `RabbsBLM`) stehen in den Jobordnern unter `Rotations/<Rolle>/<Job>/`, die begrenzten Jobs unter
+`Rotations/Limited/`, die Inhaltsrotationen unter `Rotations/Duties/`.
 
 | Bereich | Dateien | Zeilen | Fork | Stand |
 |---|---|---|---|---|
 | `Basic/Helpers` | 51 | 22.094 | 15.663 | gelesen (12.11.2026): die Fork-Dateien ganz (A713 bis A726); in `StatusHelper`, `ObjectHelper`, `TargetFilter` die seit der Tiefenprüfung vom 29.09. neuen Abschnitte (ohne Befund; „Interrupt enemy casts" heißt im Code `InterruptibleMoreCheck` – aus bedeutet richtig „nicht unterbrechen") |
 | `Basic/Rotations` | 53 | 39.201 | 14.541 | gelesen (12.11.2026): alle Fork-Zeilen – die Beastmaster- und Crucible-Dateien (A714 bis A721), die Rotationsbasis `CustomRotation_*` (Tankbuster, Abwehr-Zurückhalten, OtherInfo, Fähigkeit, GCD, Limit Break, Gegenstände, Aufruf, Grundinfos), die Job-Grundlagen (Beschwörer, Blaumagier samt Carnivale-Set, Maschinist, Ninja, Tänzer, Weißmagier, Weiser, Mönch, Schwarzmagier) und `DeepDungeonRotation`; ohne weiteren Befund (`HostileOutputPercent` nimmt bei Addle den physischen Anteil – gewollt, der Strom eines Packs sind Auto-Angriffe) |
 | `Basic` (DataCenter u. a.) | 4 | 5.763 | 3.447 | gelesen (12.11.2026): alle 1.902 Fork-Zeilen von `DataCenter.cs` ohne Kommentare (ohne Befund; `ClosingSpeed` ergäbe bei zwei Lesungen im selben Bild null, wird aber je Bild einmal gelesen; die Beschreibung von `BMRIsMoving` auf BossModReborns Bedeutung gebracht), `Service.cs` |
-| `Basic/Configuration` | 24 | 6.357 | 3.309 | gelesen (12.11.2026, ohne Befund): `OtherConfiguration` (Laden, Zusammenführen, Sicherung), `OtherConfiguration.Revision` (Schichten; dazu das CI-Modell `revision_harness`), `LearnedLocks`, die Lesungsklassen; in `Configs.cs` die Voreinstellungen der neuen Schalter (aus ab Werk nur `HoldPotionsForTincture` – seine Regel –, `ShowDiagnosticsWindow`, `NoFallDamage` – A276); die Texte gegen den Code prüfen die CI-Schritte und je Regel ihr Loop |
+| `Basic/Configuration` | 24 | 6.357 | 3.309 | gelesen (12.11.2026, ohne Befund): `OtherConfiguration` (Laden, Zusammenführen, Sicherung), `OtherConfiguration.Revision` (Schichten; dazu das CI-Modell `revision_harness`), `LearnedLocks`, die Lesungsklassen; in `Configs.cs` die Voreinstellungen der neuen Schalter (aus ab Werk nur „Hold HP and MP potions for the tincture“ – seine Regel –, „Show Diagnostics Window“, „No fall damage“ – A276); die Texte gegen den Code prüfen die CI-Schritte und je Regel ihr Loop |
 | `RebornRotations/Limited Jobs` | 2 | 4.131 | 2.814 | `BST_Reborn.cs` gelesen (12.11.2026, 6ae686837; die Schleifen über `AllHostileTargets` ohne Nullprüfung sind kein Defekt, die Liste trägt konstruktionsbedingt keine leeren Einträge), `BLU_Reborn.cs` gelesen (12.11.2026, ohne Befund); dazu `Duty/DeepDungeonDefault`, `PhantomDefault`, `MonsterHunterDefault` |
 | `Basic/Actions` | 18 | 6.939 | 1.945 | gelesen (12.11.2026, ohne Befund): die Fork-Zeilen von `ActionTargetInfo` (bis Zeile 430 der kommentarlosen Fassung von 683; Rest Heilzielwahl gesondert gelesen), `ActionBasicInfo`, `BaseAction`, `HpPotionItem`, `BaseItem`, `PhoenixDownItem`; `IBaseAction`, `ActionSetting` sind Deklarationen |
 | `Updaters` | 16 | 5.186 | 1.801 | gelesen (12.11.2026): die Fork-Abschnitte von `TargetUpdater` (A727), `StateUpdater`, `CancelCastUpdater`, `BossModUpdater`, `MajorUpdater`, dazu `NoFallDamageUpdater` (A276, seine Entscheidung), `UpdateCost`, `BlueMageSetTrace` (Spur) |
@@ -90,7 +98,7 @@ Zeilen: gesamt / vom Fork hinzugefügt (12.11.2026). Stand: offen, in Arbeit, ge
 | `UI/ExtraWindows` | 18 | 5.894 | 663 | gelesen wie `UI/MainWindow` (12.11.2026, ohne Befund) |
 | `Helpers` | 4 | 544 | 447 | gelesen (12.11.2026, ohne Befund): `NoCastingStatusHelper`, `CrucibleWindowTrace`, `BestiaryTrace` (meldet alle Hörer und den Hook beim Entladen ab) |
 | `RebornRotations/Melee` | 6 | 4.560 | 447 | gelesen (12.11.2026, ohne Befund; dazu die Fork-Zeilen von `Ranged/MCH`, `BRD`, `DNC`) |
-| übrige (je unter 300 Fork-Zeilen) | 138 | 37.391 | 1.477 | gelesen (12.11.2026, ohne Befund): `Commands/RSCommands_Actions` (Reraise-Schutz, Abschalten beim Tod), `IPC/BMRZones_Reflection`, die IPC-Abonnenten, `RSCommands_BasicInfo`, die Generator-Änderungen; in `ExtraRotations` nur die zentral bedingten Zeilen (Churin außerhalb seines Profils) |
+| übrige (je unter 300 Fork-Zeilen) | 138 | 37.391 | 1.477 | gelesen (12.11.2026, ohne Befund): `Commands/RSCommands_Actions` (Reraise-Schutz, Abschalten beim Tod), `IPC/BMRZones_Reflection`, die IPC-Abonnenten, `RSCommands_BasicInfo`, die Generator-Änderungen; in `ExtraRotations` nur die zentral bedingten Zeilen (die übrigen Rotationen bearbeitet der Fork nur, wo sie mit seinen Änderungen verträglich sind; CLAUDE.md, „Nutzungsprofil“) |
 
 ### Befunde
 
@@ -113,7 +121,7 @@ Zeilen: gesamt / vom Fork hinzugefügt (12.11.2026). Stand: offen, in Arbeit, ge
 | Gemeldete eigene Heilung blieb ohne Ablauf vorgemerkt und nahm später fremde Heilung mit | F4 | `CrucibleBoard.FollowPlayerHp` | behoben, A720 |
 | Treffer der Begleiter über Sitzungen summiert, gegen die Erwartung von heute gehalten | F9 | `CrucibleBoard.LearnFamiliarHits` | behoben, A729 |
 | Last je Kampf im Crucible zählte nur Treffer, nicht die Ticks von Schaden über Zeit (Elitekampf Brett 1: rund die Hälfte fehlte) | F2 | `Watcher.ActorControlDetour`, `CrucibleBoard.RecordTaken` | behoben, A722 |
-| Gefahr je Sekunde eines Gegners ohne seinen Schaden über Zeit, entgegen Konzept 03 | F7 | `EnemyDanger`, `Watcher` | behoben, A723 |
+| Gefahr je Sekunde eines Gegners ohne seinen Schaden über Zeit, entgegen Konzept 03, „Zielart ohne Tank und Heiler“ | F7 | `EnemyDanger`, `Watcher` | behoben, A723 |
 | „Gegner läuft zu einem anderen Gegner" traf jeden, der auf den Spieler am Hauptgegner zulief; Ziel verlangte Anvisierbarkeit; Verschwinden am Kampfende als Ankunft gelernt (vier Fehlauslösungen von Zähnefletschen am 11.11.) | F6, F7, F12, F2 | `Approach`, `BST_Reborn` K9 | behoben, A724 (Modell `approach_model.py`) |
 | „Die Sperre hält BossMods KI nicht" galt nach einer Messung für die ganze Sitzung, gemessen an `Movement.IsMoving`, das auch zurückgehaltene Zauber meldet; ein Rückstoß im Kanal zählte als Schritt der KI | F12, F4 | `MovementLock.Note` | behoben, A725 |
 | „Im Rückstand" bei Figuren, die nur Heilung besiegt: die Rate ohne die schon Vollgeheilten – Nichtheiler sprangen ein, sobald die erste Figur fertig war | F7 | `HealToDefeat.UpdateDeadline` | behoben, A726 |

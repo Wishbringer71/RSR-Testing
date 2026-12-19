@@ -876,8 +876,8 @@ public partial class CustomRotation
 
 	/// <summary>
 	/// Whether the hostiles in combat last longer than <paramref name="time"/>: the time until the last of them falls
-	/// (<see cref="DataCenter.PackTimeToKill"/>, concept 14, "Das Ende der Gruppe", A591). True while no fall is measured
-	/// yet.
+	/// (<see cref="DataCenter.PackTimeToKill"/>, concept 03, "Das Ende der Gruppe", A591). True while no fall is
+	/// measured yet.
 	/// </summary>
 	/// <param name="time">Time</param>
 	/// <returns>Is Longer.</returns>

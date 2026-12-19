@@ -10,12 +10,12 @@ using FFXIVClientStructs.FFXIV.Client.Game.InstanceContent;
 namespace RotationSolver.Rotations.Limited.Beastmaster;
 
 /// <summary>
-/// K8 of the Crucible (concept 21, "Stufe 3: K8, Gegenstände des Bretts", A551 to A555): the board's items - healing below
-/// the player's HP potion line, a cure for poison or blindness, Reraise, Sandstill before a fight, the Beast Potion Kit
-/// against a boss, protection against an announced hit on the player or on a familiar about to fall, a serum or the Beast
-/// Remedy Kit against the fight's dangerous statuses, an absorber against an elemental hit, the Crucible Needle for a
-/// petrified familiar, more maximum HP against a boss, and the damage items - on a pack once a fight, freely in the final
-/// fight, whose items are lost after the run.
+/// K8 of the Crucible (concept 21, "K8: Gegenstände des Bretts", A551 to A555): the board's items - healing below the
+/// player's HP potion line, a cure for poison or blindness, Reraise, Sandstill before a fight, the Beast Potion Kit
+/// against a boss, protection against an announced hit on the player or on a familiar about to fall, a serum or the
+/// Beast Remedy Kit against the fight's dangerous statuses, an absorber against an elemental hit, the Crucible Needle
+/// for a petrified familiar, more maximum HP against a boss, and the damage items - on a pack once a fight, freely in
+/// the final fight, whose items are lost after the run.
 /// </summary>
 public partial class BeastmasterRotation
 {
@@ -686,10 +686,11 @@ public partial class BeastmasterRotation
 			}
 		}
 
-		// 7: the same protection for the familiar when it would fall before the next weave window (above); in the final fight
+		// 7: the same protection for the familiar as 6 against a hit announced on it - a known tankbuster or a measured aimed
+		// cast that calls for a defence - when it would fall before the next weave window (above); in the final fight
 		// against any announced hit.
 		if (slot < 0 && InCombat && familiar != null && !familiar.IsDead && familiar.CurrentHp > 0
-			&& DataCenter.IsTankbusterAimedAt(familiar)
+			&& HitAnnouncedOn(familiar)
 			&& (finalFight || (familiarLossAhead > 0 && familiar.CurrentHp <= familiarLossAhead)))
 		{
 			slot = Protection(crucible, familiar, out why, finalFight);
@@ -841,11 +842,11 @@ public partial class BeastmasterRotation
 		DefenseTrace.Line($"crucible item: {item.Name} {why}");
 	}
 
-	// A known tankbuster aimed at him (list, learned table, marker, BossModReborn naming him), or a measured aimed cast at him
-	// that calls for a defence (A540).
-	private static bool HitAnnouncedOn(IBattleChara player)
+	// A known tankbuster aimed at the character (list, learned table, marker, BossModReborn naming it), or a measured aimed
+	// cast at it that calls for a defence (A540) - for him (rule 6) and for the familiar (rule 7).
+	private static bool HitAnnouncedOn(IBattleChara chara)
 	{
-		return DataCenter.IsTankbusterAimedAt(player) || TankbusterHelp.AimedHitCallsForDefence(player, out _);
+		return DataCenter.IsTankbusterAimedAt(chara) || TankbusterHelp.AimedHitCallsForDefence(chara, out _);
 	}
 
 	// A704 (K15): whether the hit announced on him, or the area hit reaching him, would take him below `line` by its measured
@@ -1883,11 +1884,37 @@ public partial class BeastmasterRotation
 	// gear the run wears, or (A668, the shop's scale) the gear <paramref name="gear"/> it weighs; 0 for any other.
 	private static float HealShareOf(CrucibleItem item, List<CrucibleGear>? gear = null)
 	{
-		// A973: the Beast Tonic's own share - K8 takes it below the line (rule 1).
+		// A973: the Beast Tonic's own share - K8 takes it below the line (rule 1). A673: an untamed one lays a status on you
+		// and counts only where the gear makes you immune to it, as K8 takes it; no gear wards off Pollen.
 		return item.Kind == CrucibleItemKind.Heal ? item.Value
-			: item.Kind == CrucibleItemKind.MaxHp ? item.HealShare
+			: item.Kind == CrucibleItemKind.MaxHp ? (ResistsSelfStatus(item, gear) ? item.HealShare : 0f)
 			: item.HealShare > 0f && (gear != null ? Carries(gear, item.HealCarrying) : WearsGearNamed(item.HealCarrying))
 				? item.HealShare : 0f;
+	}
+
+	// A673: whether an item's status on you does not land - none to land, or the gear worn (or weighed, `gear`) makes you
+	// immune to it.
+	private static bool ResistsSelfStatus(CrucibleItem item, List<CrucibleGear>? gear)
+	{
+		if (item.SelfStatus.Length == 0)
+		{
+			return true;
+		}
+
+		if (gear == null)
+		{
+			return WornResists(item.SelfStatus);
+		}
+
+		foreach (var piece in gear)
+		{
+			if (GearResistsAilment(piece, item.SelfStatus))
+			{
+				return true;
+			}
+		}
+
+		return false;
 	}
 
 	// An item of kind in slot; asked for a heal, also an item that heals while a piece of beast gear the run wears is carried

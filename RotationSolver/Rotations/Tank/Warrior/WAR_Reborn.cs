@@ -29,7 +29,8 @@ public sealed partial class WAR_Reborn : WarriorRotation
 
 	[RotationConfig(CombatType.PvE, Name = "Keep Bloodwhetting for yourself when you need it",
 		Tooltip = "In a fight: Nascent Flash is not given away while you need Bloodwhetting yourself, for a "
-			+ "coming tankbuster or when you are about to die.\nA healer about to die still gets it.")]
+			+ "coming tankbuster or when you are about to die.\nA healer about to die still gets it, and so does "
+			+ "anyone about to die before an unmeasured tankbuster while you are not.")]
 	public bool HoldNascentFlashForOwnNeed { get; set; } = true;
 
 	[RotationConfig(CombatType.PvE, Name = "Use Nascent Flash on another party member a tankbuster is aimed at",
@@ -526,12 +527,8 @@ public sealed partial class WAR_Reborn : WarriorRotation
 	{
 		var healRatio = Math.Min(FlashHeal, NascentFlashPvE.Config.AutoHealRatio);
 
-		var held = false;
-		var warriorAboutToDie = false;
-		if (HoldNascentFlashForOwnNeed)
-		{
-			held = NeedsBloodwhettingHimself(out warriorAboutToDie);
-		}
+		// The same triage as every tank's help that costs him his own need (concept 09, "Die Triage").
+		var held = HoldNascentFlashForOwnNeed && NeedsBloodwhettingHimself();
 
 		// IsUnprotectedForHealing is CanBeHealed - true while NO invulnerability is up - with Living Dead not
 		// counted while its hold is off (A306): the candidate is unprotected. CanBeHealed read negated here, which let only the invulnerable through - Nascent Flash went to a tank under
@@ -541,7 +538,7 @@ public sealed partial class WAR_Reborn : WarriorRotation
 				&& t.IsUnprotectedForHealing()
 				&& !t.HasStatus(false, StatusHelper.HealingIneffectiveStatus)
 				&& (!healersOnly || t.IsJobCategory(JobRole.Healer))
-				&& (!held || WinsTriageOverWarrior(t, warriorAboutToDie)));
+				&& (!held || HelpWinsTriage(t)));
 	}
 	#endregion
 }

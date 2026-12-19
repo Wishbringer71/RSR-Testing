@@ -159,9 +159,8 @@ public partial class CustomRotation
 	/// </summary>
 	/// <remarks>
 	/// The Enhanced traits extend the three debuffs and change nothing else - not the reduction, which stays at each
-	/// debuff's base figure whatever the level (the user checked the Lodestone entry after this code had briefly priced
-	/// an end-game Reprisal at 15%; action 7535 states 10% and leaves only the duration blank, which is how the game
-	/// data marks a trait-modified figure). The duration used to be written in here as 10 s, 15 s from level 98 - the
+	/// debuff's base figure whatever the level (action 7535 states 10% for Reprisal and leaves only the duration blank,
+	/// which is how the game data marks a trait-modified figure; an end-game Reprisal priced at 15% was wrong). The duration used to be written in here as 10 s, 15 s from level 98 - the
 	/// same task <see cref="DefensiveValues.DurationOf"/> answers from the trait and the tooltip at the synced level
 	/// (A338).
 	/// </remarks>
@@ -212,9 +211,10 @@ public partial class CustomRotation
 	}
 
 	/// <summary>
-	/// Concept 14, "Ansturm der Tanks im Kampf" (A954): whether a tank's dash may go for damage - only at a boss, where no
-	/// pack follows before it dies; in a dungeon or an alliance raid the charge is kept for the way to the next pack. Asked
-	/// only behind the option that allows the damage use, off by default: the charge is kept for the way to a pack.
+	/// Concept 02, "Ansturm der Tanks im Kampf" (A954): whether a tank's dash may go for damage - only at a boss, where
+	/// no pack follows before it dies; in a dungeon or an alliance raid the charge is kept for the way to the next
+	/// pack. Asked only behind the option that allows the damage use, off by default: the charge is kept for the way to
+	/// a pack.
 	/// </summary>
 	protected static bool DashDamageTarget => HostileTarget is { } target && (target.IsBossFromIcon() || target.IsBossFromTTK());
 
@@ -269,7 +269,7 @@ public partial class CustomRotation
 	/// The melee's dash at the end of a countdown: in its last <see cref="PullDashLead"/> seconds, when the target - an
 	/// enemy - stands beyond the range of <paramref name="reach"/>, the job's opening weaponskill. So the first weaponskill
 	/// lands at the pull instead of after the walk there; in range, no charge and no animation lock is spent. Governed by
-	/// "Dash to the target at the end of the countdown when out of melee range" (concept 04, A347).
+	/// "Dash to the target at the end of the countdown when out of melee range" (concept 03, A347).
 	/// </summary>
 	/// <param name="remainTime">Seconds left on the countdown.</param>
 	/// <param name="dash">The job's target dash.</param>
@@ -298,7 +298,7 @@ public partial class CustomRotation
 	/// yet in combat in the area or within a tank's reach and a group picked up within that GCD - a tank stopping for the
 	/// next group. For every class with damage areas: only once the movement after a wall-to-wall pull stops, with enemies
 	/// moving inside an area, swaps in a big pull, deaths and the tank's stop to pick up the next group read as such
-	/// (concept 04, A350-A353).
+	/// (concept 03, A350-A353).
 	/// </summary>
 	/// <param name="area">The action that lays the area; its radius is the game's effect range.</param>
 	/// <param name="centre">Where the area is laid: the target of an area laid around it, none for one at the player's feet.</param>

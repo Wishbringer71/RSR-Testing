@@ -15,7 +15,7 @@ public partial class CustomRotation
 	/// <summary>
 	/// A pause in the fight: in combat, and no hostile within 25 yalms - nothing to strike, the boss
 	/// untargetable or gone. Read now, without BossModReborn; the predicted pause is
-	/// <see cref="BMRDowntimeWithin"/>. The universal half of the pause rule (concept 14); what a job
+	/// <see cref="BMRDowntimeWithin"/>. The universal half of the pause rule (concept 03, "Pause im Kampf"); what a job
 	/// does in the pause is its own rule.
 	/// </summary>
 	[Description("In combat without a hostile in 25 yalms")]
@@ -253,11 +253,12 @@ public partial class CustomRotation
 	}
 
 	/// <summary>
-	/// Whether the weaponskill chosen now is the last one that lands on the current target: the one after it could begin
-	/// only once the target has died - by its time to kill, corrected by how wrong the forecast has been lately, and only
-	/// while it is the last hostile in range, since another one there takes the next hit - or once the downtime
+	/// Whether the weaponskill chosen now is the last one that lands on the hostile target RSR attacks: the one after it
+	/// could begin only once the target has died - by its time to kill, corrected by how wrong the forecast has been lately,
+	/// and only while it is the last hostile in range, since another one there takes the next hit - or once the downtime
 	/// BossModReborn's timeline predicts has begun (<see cref="BMRDowntimeWithin"/>). Without that timeline a downtime is
-	/// known only when it has begun, too late for this (A413).
+	/// known only when it has begun, too late for this (A413). The game's target is not asked: a player may have another
+	/// enemy or a member selected.
 	/// </summary>
 	public static bool LastWeaponskillOnTarget
 	{
@@ -270,7 +271,7 @@ public partial class CustomRotation
 				return true;
 			}
 
-			return CurrentTarget is { } target && NumberOfHostilesInRange <= 1 && LastWeaponskillBefore(target, 0f);
+			return HostileTarget is { } target && NumberOfHostilesInRange <= 1 && LastWeaponskillBefore(target, 0f);
 		}
 	}
 
@@ -292,7 +293,8 @@ public partial class CustomRotation
 	/// <summary>
 	/// Whether holding <paramref name="action"/> for <paramref name="holdSeconds"/> lets all its charges stand full before the
 	/// hold ends: the recharge stops there, and every second at the maximum is recast lost that pushes each later use back.
-	/// Using one charge now leaves the next one back for the buff it waited for (concept 14, A604).
+	/// Using one charge now leaves the next one back for the buff it waited for (concept 03, "Eine Abklingzeit
+	/// wartet auf einen Buff nur, wo das keinen Einsatz kostet", A604).
 	/// </summary>
 	/// <param name="action">The charged action that would wait.</param>
 	/// <param name="holdSeconds">How long from now it would wait.</param>

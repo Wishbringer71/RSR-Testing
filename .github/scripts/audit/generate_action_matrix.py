@@ -23,6 +23,7 @@ What this cannot see, and says so in its output rather than guessing:
 Usage:
     generate_action_matrix.py          write docs/action-matrix/
     generate_action_matrix.py --check  exit 1 when the written files are out of date
+    any other argument prints this and writes nothing (exit 2)
 """
 
 import csv
@@ -664,7 +665,9 @@ def central_code():
 
 
 HELPER_DEF = re.compile(r"\b(?:protected|private|public|internal)\s+(?:static\s+)?bool\s+(\w+)\s*\(\s*out\s+IAction\?\s+act\s*\)\s*\{")
-LOCAL_ACTION = re.compile(r"\bvar\s+(\w+)\s*=\s*([^;]*\w+PvE(?:_\d+)?[^;]*);")
+# A local given an action: declared with it (`var sleep = ... SleepPvE;`) or assigned later in a branch
+# (`thunderAction = HighThunderPvE;` after `IBaseAction thunderAction;`). `==`, `!=`, `<=` and `>=` are no assignment.
+LOCAL_ACTION = re.compile(r"\b(\w+)\s*(?<![=!<>])=(?!=)\s*([^;]*\w+PvE(?:_\d+)?[^;]*);")
 
 
 def local_casts(code):
@@ -759,6 +762,8 @@ def analyse(job, actions, job_actions, traits, general_actions, central, central
 
     direct = set(CAST.findall(rotation_code)) | set(CAST.findall(base_outside))
     direct |= set(RETURNED.findall(rotation_code)) | set(RETURNED.findall(base_outside))
+    # A cast through a local of the rotation (BLM's thunderAction) is a cast like the central ones (A1076).
+    direct |= local_casts(rotation_code) | local_casts(base_outside)
     probed = (set(CANUSE.findall(rotation_code)) | set(CANUSE.findall(base_outside))) - direct
     direct |= {a for a in central if a in nodes}
     # A central helper a rotation calls casts for that job only (A943).
@@ -1107,8 +1112,9 @@ def render_markdown(job, result, actions, stamp):
 
     if result["limit_breaks"]:
         w("## Nicht in der Matrix: Limit Breaks\n\n")
-        w("Ohne Eintrag in `ActionId.resx` und ohne Wirktext; RSR castet keine PvE-Limit-Breaks "
-          "(Konzept 05). " + ", ".join(f"`{x}`" for x in result["limit_breaks"]) + "\n\n")
+        w("Ohne Eintrag in `ActionId.resx` und ohne Wirktext; RSR wirkt den Limit Break der vollen Leiste nur ohne "
+          "anderen Spieler in der Gruppe, über die Stufe, die das Spiel nennt, nicht über die Aktion je Job "
+          "(Konzept 03, „Limit Break allein“). " + ", ".join(f"`{x}`" for x in result["limit_breaks"]) + "\n\n")
 
     not_used = [i for i in result["nodes"] if usage[i].startswith(("ungenutzt", "nur "))]
     w("## Nicht direkt genutzt\n\n")
@@ -1152,8 +1158,20 @@ def render_csv(result, actions):
     return buf.getvalue()
 
 
+def mode_of(args):
+    """"write", "check", or None for anything else: an unknown argument writes nothing, because writing replaces
+    every matrix file and its date (a --help once rewrote all of them)."""
+    if not args:
+        return "write"
+    if args == ["--check"]:
+        return "check"
+    return None
+
+
 def self_test():
     import tempfile
+    assert mode_of([]) == "write" and mode_of(["--check"]) == "check", "the two modes are read"
+    assert mode_of(["--help"]) is None and mode_of(["--self-test"]) is None, "an unknown argument writes nothing"
     with tempfile.TemporaryDirectory() as folder:
         part_root = Path(folder)
         (part_root / "Foo.cs").write_text("AddlePvE.CanUse", encoding="utf-8")
@@ -1392,6 +1410,20 @@ def self_test():
     ''')
     if local_casts(reused) != {"SleepPvE"}:
         return f"a local name reused in another method lent its action: {sorted(local_casts(reused))}"
+    # A typed local assigned in branches (BLM's thunderAction) casts every action assigned to it; a bool local whose
+    # value only probes an action casts nothing, and neither does a comparison.
+    branches = strip_code('''
+        private bool T(out IAction? act)
+        {
+            IBaseAction thunder;
+            if (aoe) { thunder = HighThunderIiPvE; } else { thunder = ThunderPvE; }
+            bool ready = FirePvE.CanUse(out _);
+            if (x == BlizzardPvE) { }
+            return thunder.CanUse(out act);
+        }
+    ''')
+    if local_casts(branches) != {"HighThunderIiPvE", "ThunderPvE"}:
+        return f"a local assigned in branches was not read as cast, or more was: {sorted(local_casts(branches))}"
     return None
 
 
@@ -1432,6 +1464,10 @@ def generate():
 
 
 def main():
+    mode = mode_of(sys.argv[1:])
+    if mode is None:
+        print(__doc__.split("Usage:")[1].rstrip())
+        return 2
     failure = self_test()
     if failure:
         print(f"self-test failed: {failure}")
@@ -1439,7 +1475,7 @@ def main():
     print("self-test ok: combo, button change, shared recast, status need and grant, cost are read; "
           "comments and strings are not code; rule edges and base settings are read.")
     files = generate()
-    if "--check" in sys.argv:
+    if mode == "check":
         stale = [name for name, content in files.items()
                  if not (OUTPUT / name).exists()
                  or re.sub(r"\d{4}-\d{2}-\d{2}", "", (OUTPUT / name).read_text(encoding="utf-8"))

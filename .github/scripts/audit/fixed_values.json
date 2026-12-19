@@ -216,7 +216,7 @@
    ],
    "status": "exception",
    "loop": "A340",
-   "reason": "Enemy count that marks a dungeon pull, a player's judgement and a user setting: no sheet says how many enemies make a pull. The white mage's Regen is the reference of the healers' pre-pull rule (A184, concept 15, V1); its default and range are the ones the shield healers and the astrologian copy (A340)."
+   "reason": "Enemy count that marks a dungeon pull, a player's judgement and a user setting: no sheet says how many enemies make a pull. The white mage's Regen is the reference of the healers' pre-pull rule (A184, concept 02, \"Pflege auf dem Tank im Pull\"); its default and range are the ones the shield healers and the astrologian copy (A340)."
   },
   {
    "file": "RotationSolver/Rotations/Healer/Astrologian/AST_Reborn.cs",
@@ -226,7 +226,7 @@
    ],
    "status": "exception",
    "loop": "A340",
-   "reason": "Enemy count that marks a dungeon pull, a player's judgement and a user setting: no sheet says how many enemies make a pull. The white mage's Regen is the reference of the healers' pre-pull rule (A184, concept 15, V1); its default and range are the ones the shield healers and the astrologian copy (A340)."
+   "reason": "Enemy count that marks a dungeon pull, a player's judgement and a user setting: no sheet says how many enemies make a pull. The white mage's Regen is the reference of the healers' pre-pull rule (A184, concept 02, \"Pflege auf dem Tank im Pull\"); its default and range are the ones the shield healers and the astrologian copy (A340)."
   },
   {
    "file": "RotationSolver/Rotations/Healer/Astrologian/AST_Reborn.cs",
@@ -236,7 +236,7 @@
    ],
    "status": "exception",
    "loop": "A340",
-   "reason": "Enemy count that marks a dungeon pull, a player's judgement and a user setting: no sheet says how many enemies make a pull. The white mage's Regen is the reference of the healers' pre-pull rule (A184, concept 15, V1); its default and range are the ones the shield healers and the astrologian copy (A340)."
+   "reason": "Enemy count that marks a dungeon pull, a player's judgement and a user setting: no sheet says how many enemies make a pull. The white mage's Regen is the reference of the healers' pre-pull rule (A184, concept 02, \"Pflege auf dem Tank im Pull\"); its default and range are the ones the shield healers and the astrologian copy (A340)."
   },
   {
    "file": "RotationSolver/Rotations/Healer/Astrologian/AST_Reborn.cs",
@@ -246,7 +246,7 @@
    ],
    "status": "exception",
    "loop": "A340",
-   "reason": "Enemy count that marks a dungeon pull, a player's judgement and a user setting: no sheet says how many enemies make a pull. The white mage's Regen is the reference of the healers' pre-pull rule (A184, concept 15, V1); its default and range are the ones the shield healers and the astrologian copy (A340)."
+   "reason": "Enemy count that marks a dungeon pull, a player's judgement and a user setting: no sheet says how many enemies make a pull. The white mage's Regen is the reference of the healers' pre-pull rule (A184, concept 02, \"Pflege auf dem Tank im Pull\"); its default and range are the ones the shield healers and the astrologian copy (A340)."
   },
   {
    "file": "RotationSolver/Rotations/Healer/WhiteMage/WHM_Reborn.cs",
@@ -267,7 +267,7 @@
    ],
    "status": "exception",
    "loop": "A340",
-   "reason": "Enemy count that marks a dungeon pull, a player's judgement and a user setting: no sheet says how many enemies make a pull. The white mage's Regen is the reference of the healers' pre-pull rule (A184, concept 15, V1); its default and range are the ones the shield healers and the astrologian copy (A340)."
+   "reason": "Enemy count that marks a dungeon pull, a player's judgement and a user setting: no sheet says how many enemies make a pull. The white mage's Regen is the reference of the healers' pre-pull rule (A184, concept 02, \"Pflege auf dem Tank im Pull\"); its default and range are the ones the shield healers and the astrologian copy (A340)."
   },
   {
    "file": "RotationSolver/Rotations/Healer/WhiteMage/WHM_Reborn.cs",
@@ -277,7 +277,7 @@
    ],
    "status": "exception",
    "loop": "A340",
-   "reason": "Enemy count that marks a dungeon pull, a player's judgement and a user setting: no sheet says how many enemies make a pull. The white mage's Regen is the reference of the healers' pre-pull rule (A184, concept 15, V1); its default and range are the ones the shield healers and the astrologian copy (A340)."
+   "reason": "Enemy count that marks a dungeon pull, a player's judgement and a user setting: no sheet says how many enemies make a pull. The white mage's Regen is the reference of the healers' pre-pull rule (A184, concept 02, \"Pflege auf dem Tank im Pull\"); its default and range are the ones the shield healers and the astrologian copy (A340)."
   },
   {
    "file": "RotationSolver/Rotations/Healer/WhiteMage/WHM_Reborn.cs",
@@ -318,7 +318,7 @@
    ],
    "status": "exception",
    "loop": "A340",
-   "reason": "Enemy count that marks a dungeon pull, a player's judgement and a user setting: no sheet says how many enemies make a pull. The white mage's Regen is the reference of the healers' pre-pull rule (A184, concept 15, V1); its default and range are the ones the shield healers and the astrologian copy (A340)."
+   "reason": "Enemy count that marks a dungeon pull, a player's judgement and a user setting: no sheet says how many enemies make a pull. The white mage's Regen is the reference of the healers' pre-pull rule (A184, concept 02, \"Pflege auf dem Tank im Pull\"); its default and range are the ones the shield healers and the astrologian copy (A340)."
   },
   {
    "file": "RotationSolver/Rotations/Healer/WhiteMage/WHM_Reborn.cs",
@@ -328,7 +328,7 @@
    ],
    "status": "exception",
    "loop": "A340",
-   "reason": "Enemy count that marks a dungeon pull, a player's judgement and a user setting: no sheet says how many enemies make a pull. The white mage's Regen is the reference of the healers' pre-pull rule (A184, concept 15, V1); its default and range are the ones the shield healers and the astrologian copy (A340)."
+   "reason": "Enemy count that marks a dungeon pull, a player's judgement and a user setting: no sheet says how many enemies make a pull. The white mage's Regen is the reference of the healers' pre-pull rule (A184, concept 02, \"Pflege auf dem Tank im Pull\"); its default and range are the ones the shield healers and the astrologian copy (A340)."
   },
   {
    "file": "RotationSolver/Rotations/Healer/WhiteMage/WHM_Reborn.cs",
@@ -583,7 +583,7 @@
    ],
    "status": "exception",
    "loop": "A184",
-   "reason": "Enemy count that marks a dungeon pull, a player's judgement and a user setting; the owner's rule for shield healers is 'the same conditions as the white mage's Regen' (concept 15, V1), so the default and range are those of PreRegenMin*/PreAspectedBeneficMin*. Not derivable from game data: no sheet says how many enemies make a pull"
+   "reason": "Enemy count that marks a dungeon pull, a player's judgement and a user setting; the owner's rule for shield healers is 'the same conditions as the white mage's Regen' (concept 02, \"Pflege auf dem Tank im Pull\"), so the default and range are those of PreRegenMin*/PreAspectedBeneficMin*. Not derivable from game data: no sheet says how many enemies make a pull"
   },
   {
    "file": "RotationSolver/Rotations/Healer/Sage/SGE_Reborn.cs",
@@ -593,7 +593,7 @@
    ],
    "status": "exception",
    "loop": "A184",
-   "reason": "Enemy count that marks a dungeon pull, a player's judgement and a user setting; the owner's rule for shield healers is 'the same conditions as the white mage's Regen' (concept 15, V1), so the default and range are those of PreRegenMin*/PreAspectedBeneficMin*. Not derivable from game data: no sheet says how many enemies make a pull"
+   "reason": "Enemy count that marks a dungeon pull, a player's judgement and a user setting; the owner's rule for shield healers is 'the same conditions as the white mage's Regen' (concept 02, \"Pflege auf dem Tank im Pull\"), so the default and range are those of PreRegenMin*/PreAspectedBeneficMin*. Not derivable from game data: no sheet says how many enemies make a pull"
   },
   {
    "file": "RotationSolver/Rotations/Healer/Sage/SGE_Reborn.cs",
@@ -603,7 +603,7 @@
    ],
    "status": "exception",
    "loop": "A184",
-   "reason": "Enemy count that marks a dungeon pull, a player's judgement and a user setting; the owner's rule for shield healers is 'the same conditions as the white mage's Regen' (concept 15, V1), so the default and range are those of PreRegenMin*/PreAspectedBeneficMin*. Not derivable from game data: no sheet says how many enemies make a pull"
+   "reason": "Enemy count that marks a dungeon pull, a player's judgement and a user setting; the owner's rule for shield healers is 'the same conditions as the white mage's Regen' (concept 02, \"Pflege auf dem Tank im Pull\"), so the default and range are those of PreRegenMin*/PreAspectedBeneficMin*. Not derivable from game data: no sheet says how many enemies make a pull"
   },
   {
    "file": "RotationSolver/Rotations/Healer/Sage/SGE_Reborn.cs",
@@ -613,7 +613,7 @@
    ],
    "status": "exception",
    "loop": "A184",
-   "reason": "Enemy count that marks a dungeon pull, a player's judgement and a user setting; the owner's rule for shield healers is 'the same conditions as the white mage's Regen' (concept 15, V1), so the default and range are those of PreRegenMin*/PreAspectedBeneficMin*. Not derivable from game data: no sheet says how many enemies make a pull"
+   "reason": "Enemy count that marks a dungeon pull, a player's judgement and a user setting; the owner's rule for shield healers is 'the same conditions as the white mage's Regen' (concept 02, \"Pflege auf dem Tank im Pull\"), so the default and range are those of PreRegenMin*/PreAspectedBeneficMin*. Not derivable from game data: no sheet says how many enemies make a pull"
   },
   {
    "file": "RotationSolver/Rotations/Magical/RedMage/RedMageRotation.cs",
@@ -1494,7 +1494,7 @@
    ],
    "status": "exception",
    "loop": "A588",
-   "reason": "BNpcName rows of the younger and elder tablitaur piece (xivapi v2, 05.11.2026) and the Action row of Endless Slashes, the survivor's 9 s cast before a hit across the arena (Action 48214 Cast100ms 90; BossModReborn 27be42256: \"Enrage - if one dies before the other too early\"); identifiers of the game. Concept 01, K12."
+   "reason": "BNpcName rows of the younger and elder tablitaur piece (xivapi v2, 05.11.2026) and the Action row of Endless Slashes, the survivor's 9 s cast before a hit across the arena (Action 48214 Cast100ms 90; BossModReborn 27be42256: \"Enrage - if one dies before the other too early\"); identifiers of the game. Concept 21, K12."
   },
   {
    "file": "RotationSolver/Engine/Helpers/KillOrder.cs",
@@ -1505,7 +1505,7 @@
    ],
    "status": "exception",
    "loop": "A588",
-   "reason": "BNpcName row of the lamia piece and Action row of its Raise, a 10 s cast on a dead lamia (xivapi v2, 05.11.2026; BossModReborn 27be42256); identifiers of the game. Concept 01, K12."
+   "reason": "BNpcName row of the lamia piece and Action row of its Raise, a 10 s cast on a dead lamia (xivapi v2, 05.11.2026; BossModReborn 27be42256); identifiers of the game. Concept 21, K12."
   },
   {
    "file": "RotationSolver/Engine/Helpers/KillOrder.cs",
@@ -1516,7 +1516,7 @@
    ],
    "status": "exception",
    "loop": "A588",
-   "reason": "BNpcName rows of the morpho piece and the abaddon piece (xivapi v2, 05.11.2026); identifiers of the game. Concept 01, K12: a morpho's death confuses you while an abaddon lives (BossModReborn 27be42256, GluttonyCombo 1.0.4.305)."
+   "reason": "BNpcName rows of the morpho piece and the abaddon piece (xivapi v2, 05.11.2026); identifiers of the game. Concept 21, K12: a morpho's death confuses you while an abaddon lives (BossModReborn 27be42256, GluttonyCombo 1.0.4.305)."
   },
   {
    "file": "RotationSolver/Engine/Helpers/KillOrder.cs",
@@ -1527,7 +1527,7 @@
    ],
    "status": "exception",
    "loop": "A588",
-   "reason": "BNpcName rows of the abaddon piece and the morpho piece (xivapi v2, 05.11.2026); identifiers of the game. Concept 01, K12: the abaddon eats the morphos and must not fall before them."
+   "reason": "BNpcName rows of the abaddon piece and the morpho piece (xivapi v2, 05.11.2026); identifiers of the game. Concept 21, K12: the abaddon eats the morphos and must not fall before them."
   },
   {
    "file": "RotationSolver/Engine/Helpers/KillOrder.cs",
@@ -1537,7 +1537,7 @@
    ],
    "status": "exception",
    "loop": "A588",
-   "reason": "BNpcName row of the myconid piece (xivapi v2, 05.11.2026); an identifier of the game. Concept 01, K12."
+   "reason": "BNpcName row of the myconid piece (xivapi v2, 05.11.2026); an identifier of the game. Concept 21, K12."
   },
   {
    "file": "RotationSolver/Engine/Helpers/KillOrder.cs",
@@ -1547,7 +1547,7 @@
    ],
    "status": "exception",
    "loop": "A588",
-   "reason": "BNpcName row of the mindflayer piece (BossModReborn 27be42256 NameID 14633u, the Second Master's Board); an identifier of the game. Concept 01, K12."
+   "reason": "BNpcName row of the mindflayer piece (BossModReborn 27be42256 NameID 14633u, the Second Master's Board); an identifier of the game. Concept 21, K12."
   },
   {
    "file": "RotationSolver/Engine/Helpers/KillOrder.cs",
@@ -1557,7 +1557,7 @@
    ],
    "status": "exception",
    "loop": "A588",
-   "reason": "The event object of a Void Water III puddle (BossModReborn 27be42256: WaterPuddle = 0x1E9998, EventObj type); an identifier of the game. Concept 01, K12."
+   "reason": "The event object of a Void Water III puddle (BossModReborn 27be42256: WaterPuddle = 0x1E9998, EventObj type); an identifier of the game. Concept 21, K12."
   },
   {
    "file": "RotationSolver/Engine/Helpers/KillOrder.cs",
@@ -1567,7 +1567,7 @@
    ],
    "status": "exception",
    "loop": "A588",
-   "reason": "Action row of Void Water III, whose EffectRange (8 y in the sheet, xivapi v2, 05.11.2026) is read at runtime as the puddle's radius; an identifier of the game. Concept 01, K12."
+   "reason": "Action row of Void Water III, whose EffectRange (8 y in the sheet, xivapi v2, 05.11.2026) is read at runtime as the puddle's radius; an identifier of the game. Concept 21, K12."
   },
   {
    "file": "RotationSolver/Engine/Helpers/KillOrder.cs",
@@ -1577,7 +1577,7 @@
    ],
    "status": "exception",
    "loop": "A588",
-   "reason": "The event state of a spent water puddle, as BossModReborn 27be42256 filters it (MindFlayerPiece.GetVoidzones: EventState != 7); a value of the client no sheet states, taken from that tool source. Concept 01, K12."
+   "reason": "The event state of a spent water puddle, as BossModReborn 27be42256 filters it (MindFlayerPiece.GetVoidzones: EventState != 7); a value of the client no sheet states, taken from that tool source. Concept 21, K12."
   },
   {
    "file": "RotationSolver/Engine/Helpers/KillOrder.cs",
@@ -3214,6 +3214,26 @@
    "status": "exception",
    "loop": "A1062",
    "reason": "The runs kept per Crucible board for Score's odds (Z29): odd so a majority never ties, the smallest odd count above twice the spread threshold (SpreadRuns 2, A729) so a majority stands on more runs than that threshold; more would hold an earlier game version longer. A count of the store, chosen against that trade-off, not a figure of the game (A1062)."
+  },
+  {
+   "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs",
+   "code": "var worstClicks = 2 * Horns.Length;",
+   "values": [
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1188",
+   "reason": "Clicks the worst horn order needs on the Crucible horn screen: each horn cleared once and picked once (K6, 'Klicks'). A count of the toggle mechanics, not a figure of the game (A1188)."
+  },
+  {
+   "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs",
+   "code": "if (_hornScreenClicks >= 2 * worstClicks)",
+   "values": [
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1188",
+   "reason": "Click limit of the Crucible horn screen: twice the worst order, so clicks the screen swallows are covered and a screen that never takes a click still ends in a trace line instead of clicking on (K6, 'Klicks'). A margin chosen against that trade-off, not a figure of the game (A1188)."
   }
  ]
 }

@@ -188,28 +188,32 @@ public sealed partial class DRK_Reborn : DarkKnightRotation
 		// and The Blackest Night are no party tools and stay out of it.
 		var stretched = TankAreaDefenseStretched(DarkMissionaryPvE);
 
-		if (!burstHold && !stretched && DarkMissionaryPvE.CanUse(out act))
+		// Held while a barrier waits to be spent on any member: the party mitigation thins the stream on whoever
+		// carries it (concept 10, "Umfang der Sperre").
+		if (!burstHold && !stretched && !HoldMitigationForBarrier(true, false) && DarkMissionaryPvE.CanUse(out act))
 		{
 			return true;
 		}
 
 		// Held while a barrier waits to be spent - see HoldMitigationForBarrier. Reprisal takes 10%
 		// off the stream that has to break The Blackest Night within its seven seconds.
-		if (!burstHold && !stretched && !HoldMitigationForBarrier(true)
+		if (!burstHold && !stretched && !HoldMitigationForBarrier(true, false)
 			&& ShouldSustainMitigationDebuff(StatusHelper.ReprisalStatus)
 			&& ReprisalPvE.CanUse(out act, skipAoeCheck: true, skipStatusProvideCheck: true))
 		{
 			return true;
 		}
 
-		if (!burstHold && !stretched && !HoldMitigationForBarrier(true) && ReprisalPvE.CanUse(out act, skipAoeCheck: true))
+		if (!burstHold && !stretched && !HoldMitigationForBarrier(true, false) && ReprisalPvE.CanUse(out act, skipAoeCheck: true))
 		{
 			return true;
 		}
 
 		if (!IsLastAbility(false, OblationPvE))
 		{
-			if (!burstHold && OblationPvE.CanUse(out act, skipStatusProvideCheck: false, targetOverride: TargetType.Self))
+			// On the player it thins only the player's stream, so only the player's own barrier holds it.
+			if (!burstHold && !HoldMitigationForBarrier(false, true)
+				&& OblationPvE.CanUse(out act, skipStatusProvideCheck: false, targetOverride: TargetType.Self))
 			{
 				return true;
 			}
@@ -335,36 +339,6 @@ public sealed partial class DRK_Reborn : DarkKnightRotation
 		return stuns;
 	}
 
-	private bool BarrierWaitsToBeSpent()
-	{
-		if (NumberOfHostilesInRange < BlackestNightMinHostiles)
-		{
-			return false;
-		}
-
-		var party = DataCenter.PartyMembers;
-		if (party == null)
-		{
-			return false;
-		}
-
-		foreach (var member in party)
-		{
-			if (member == null)
-			{
-				continue;
-			}
-
-			if (member.HasStatus(false, StatusHelper.FullAbsorbRewardStatus)
-				&& !member.WillStatusEndGCD(1, 0, false, StatusHelper.FullAbsorbRewardStatus))
-			{
-				return true;
-			}
-		}
-
-		return false;
-	}
-
 	[RotationDesc(ActionID.OblationPvE, ActionID.ArmsLengthPvE, ActionID.TheBlackestNightPvE, ActionID.DarkMindPvE, ActionID.ShadowWallPvE, ActionID.ShadowedVigilPvE, ActionID.RampartPvE, ActionID.ReprisalPvE)]
 	protected override bool DefenseSingleAbility(IAction nextGCD, out IAction? act)
 	{
@@ -387,7 +361,8 @@ public sealed partial class DRK_Reborn : DarkKnightRotation
 		//10
 		if (!IsLastAbility(false, OblationPvE))
 		{
-			if (OblationPvE.CanUse(out act, usedUp: true, skipStatusProvideCheck: false, targetOverride: TargetType.Self))
+			if (!HoldMitigationForBarrier(false, true)
+				&& OblationPvE.CanUse(out act, usedUp: true, skipStatusProvideCheck: false, targetOverride: TargetType.Self))
 			{
 				return true;
 			}
@@ -411,7 +386,8 @@ public sealed partial class DRK_Reborn : DarkKnightRotation
 			return true;
 		}
 		//20
-		if (DarkMindPvE.CanUse(out act))
+		// Self mitigation like Oblation: held only for the player's own barrier.
+		if (!HoldMitigationForBarrier(false, true) && DarkMindPvE.CanUse(out act))
 		{
 			return true;
 		}
@@ -425,7 +401,7 @@ public sealed partial class DRK_Reborn : DarkKnightRotation
 		// Same hold as in the area path, and for the same reason: on a group pull the barrier's
 		// reward depends on the stream that Reprisal would thin. In a boss fight the condition is
 		// false by the hostile count, so a tankbuster keeps its mitigation.
-		if (!HoldMitigationForBarrier(false)
+		if (!HoldMitigationForBarrier(false, false)
 			&& !HoldReprisalForRaidwide()
 			&& ShouldSustainMitigationDebuff(StatusHelper.ReprisalStatus)
 			&& ReprisalPvE.CanUse(out act, skipAoeCheck: true, skipStatusProvideCheck: true))
@@ -433,7 +409,7 @@ public sealed partial class DRK_Reborn : DarkKnightRotation
 			return true;
 		}
 
-		if (!HoldReprisalForRaidwide() && !HoldMitigationForBarrier(false) && ReprisalPvE.CanUse(out act, skipAoeCheck: true))
+		if (!HoldReprisalForRaidwide() && !HoldMitigationForBarrier(false, false) && ReprisalPvE.CanUse(out act, skipAoeCheck: true))
 		{
 			return true;
 		}

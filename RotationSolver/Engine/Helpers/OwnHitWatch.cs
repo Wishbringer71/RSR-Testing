@@ -56,7 +56,7 @@ internal static class OwnHitWatch
 
 	/// <summary>
 	/// Until a weak hit beside a plain one has been measured: a weakness doubles the damage of its element (Blue Academy,
-	/// "Basics", a community source; the sheets state no figure). Concept 01, "Schwäche und Immunität der Stufe", A647.
+	/// "Basics", a community source; the sheets state no figure). Concept 22, "Schwäche und Immunität der Stufe", A647.
 	/// </summary>
 	private const float AssumedWeaknessFactor = 2f;
 

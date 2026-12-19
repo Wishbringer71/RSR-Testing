@@ -6,6 +6,12 @@
 		<LangVersion>latest</LangVersion>
 		<Nullable>enable</Nullable>
 
+		<!-- One Roslyn version for the compiler package RotationSolver builds with and the Microsoft.CodeAnalysis the
+		     source generator references: a generator that references a newer compiler than the one loading it does
+		     not run (CS9057). check_package_updates.py holds it at the newest stable release of both packages
+		     (concept 24, "Ein Source Generator, der nicht läuft", A1073). -->
+		<RoslynVersion>5.13.0</RoslynVersion>
+
 		<!-- Without these the assembly reports 1.0.0, because no project sets a version and that is
 		     the SDK default. The publish workflow passes AssemblyVersion, FileVersion and
 		     InformationalVersion from the pushed tag, so it overrides all of this; these values are

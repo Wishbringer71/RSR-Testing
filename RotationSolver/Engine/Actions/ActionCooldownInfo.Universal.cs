@@ -23,12 +23,14 @@ public readonly partial struct ActionCooldownInfo
 	/// <summary>
 	/// Concept 03, "F · Über den Augenblick hinaus", K2 (A916): charges kept for later go when the boss - the last enemy in
 	/// range - dies by its corrected time to kill before they would cap and before the own burst is due; kept, they would
-	/// be lost with the fight. Not for friendly actions, whose last charge waits for danger, nor for a fixed-distance move.
+	/// be lost with the fight. Not for friendly actions, whose last charge waits for danger, nor for any movement action,
+	/// damaging dashes included: their kept charge is the way to the next pack, and a boss halfway through a duty is not its
+	/// end. The boss is the enemy RSR attacks, not the game's target, which for a healer is often a member.
 	/// </summary>
 	private bool FightEndsBeforeKeptChargesGo()
 	{
 		if (_action.Setting.IsFriendly || _action.Setting.SpecialType != SpecialActionType.None
-			|| CustomRotation.NumberOfHostilesInRange > 1 || ECommons.DalamudServices.Svc.Targets.Target is not Dalamud.Game.ClientState.Objects.Types.IBattleChara target || !target.IsBossFromTTK())
+			|| CustomRotation.NumberOfHostilesInRange > 1 || DataCenter.HostileTarget is not { } target || !target.IsBossFromTTK())
 		{
 			return false;
 		}

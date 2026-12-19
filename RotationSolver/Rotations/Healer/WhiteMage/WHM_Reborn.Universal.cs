@@ -76,7 +76,7 @@ public sealed partial class WHM_Reborn : WhiteMageRotation
 	/// Nothing else is weighed. The held GCD goes to a DoT where one is due and to Glare otherwise;
 	/// the damage lost is not set against the stun, because keeping the party alive ranks above
 	/// dealing damage. Whether Holy is worth casting at all stays with Holy's own area check. The one
-	/// condition above every hold is the user's too: once nothing in the radius can be stunned any
+	/// condition above every hold applies here too: once nothing in the radius can be stunned any
 	/// more, there is nothing to stretch - and then no stun runs that a Holy could overwrite.
 	/// </remarks>
 	private bool ShouldStretchHolyStun()

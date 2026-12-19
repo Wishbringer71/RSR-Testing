@@ -97,6 +97,18 @@ public static partial class StatusHelper
 	}
 
 	/// <summary>
+	/// Whether the list of invulnerable statuses holds this one as invulnerability. Concept 03, "Stacheln sind keine
+	/// Unverwundbarkeit": spikes in the built-in list (Needles Out, Paralyzing and Blaze Spikes) leave the bearer open to
+	/// damage, and the spikes rule with its setting decides whether it is attacked; a status the player added counts as
+	/// added.
+	/// </summary>
+	internal static bool IsListedInvincible(uint statusId)
+	{
+		return OtherConfiguration.InvincibleStatus?.Contains(statusId) == true
+			&& (CounteredAttacks(statusId) == AttackKinds.None || Array.IndexOf(StatusLists.InvincibleStatus, statusId) < 0);
+	}
+
+	/// <summary>
 	/// Whether the next damage kills the bearer of this status, by its own text in the English status sheet: "Turned into
 	/// stone. Taking damage results in instant death." (Stone Curse 437, 1417, 4537, 5058; xivapi, 05.11.2026). Concept 03,
 	/// "Tötungsregeln" (A588). A sheet that cannot be read answers no.

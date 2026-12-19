@@ -82,6 +82,14 @@
       "note": "Level 92, upgrades Rachsucht: damage taken -40 %, 15 s."
     },
     {
+      "de": "Heilige Wacht",
+      "en": "Guardian",
+      "identifier": "GuardianPvE",
+      "kind": "action",
+      "source": "xivapi v2, language=de, Action 36920, 2026-12-18",
+      "note": "Paladin, upgrade of Sentinel (Action 36920, a player action). Other Action rows with this German name (37354, 40000 and more) are not player actions (Unwavering Guard)."
+    },
+    {
       "de": "Tiefschlag",
       "en": "Low Blow",
       "identifier": "LowBlowPvE",
@@ -671,7 +679,7 @@
       "identifier": "ChallengePvE",
       "kind": "action",
       "source": "xivapi v2 Action 46750, language=de, 2026-11-04",
-      "note": "Crucible only: you take the top of the enmity list for 30 s and the familiar's cover ends."
+      "note": "Crucible only: you take the top of the enmity list for 30 s (your status 'Erhöhte Feindseligkeit', Status 5586, measured in the ACT log of 2026-12-13) and the familiar's cover ends."
     },
     {
       "de": "Entfesseln",
@@ -742,6 +750,46 @@
       "kind": "action",
       "source": "xivapi v2 Action 44893, language=de, 2026-11-04",
       "note": "Rush onto the target, 300 around it within 6 y (A524). His own word on 04.11.2026."
+    },
+    {
+      "de": "Schildspalter",
+      "en": "Shieldsplitter",
+      "identifier": "ShieldsplitterPvE",
+      "kind": "action",
+      "source": "xivapi v2 Action 44885, language=de, 2026-12-18",
+      "note": "Third step of the axe combo; its range is the player's reach in the Crucible (concept 21, K9)."
+    },
+    {
+      "de": "Schmetteraxt",
+      "en": "Smash Axe",
+      "identifier": "SmashAxePvE",
+      "kind": "action",
+      "source": "xivapi v2 Action 44879, language=de, 2026-12-18",
+      "note": "First step of the axe combo (concept 21, K13 under the effects outside the scale)."
+    },
+    {
+      "de": "Klingenbiss",
+      "en": "Axeblade Bite",
+      "identifier": "AxebladeBitePvE",
+      "kind": "action",
+      "source": "xivapi v2 Action 44883, language=de, 2026-12-18",
+      "note": "Second step of the axe combo; grants 13 TP (concept 21, effects outside the scale)."
+    },
+    {
+      "de": "Hieblawine",
+      "en": "Avalanche Axe",
+      "identifier": "AvalancheAxePvE",
+      "kind": "action",
+      "source": "xivapi v2 Action 44884, language=de, 2026-12-18",
+      "note": "Spends the player's TP; its potency per TP prices TP gear (concept 21, effects outside the scale)."
+    },
+    {
+      "de": "Anspornen",
+      "en": "Rally",
+      "identifier": "RallyPvE",
+      "kind": "action",
+      "source": "xivapi v2 Action 44905, language=de, 2026-12-18",
+      "note": "Grants 40, 110 or 180 TP (concept 21, effects outside the scale)."
     },
     {
       "de": "Borgen",
@@ -1454,6 +1502,717 @@
       "kind": "action",
       "source": "game data, xivapi v2 Action 16480 language=de, 2026-11-21",
       "note": "Dragoon, leap onto the target (A960)."
+    },
+    {
+      "de": "Sternenkreuz",
+      "en": "Starcross",
+      "identifier": "StarcrossPvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 36956 language=de, 2026-12-18",
+      "note": "Dragoon, follow-up after Stardiver (concept 03, A961)."
+    },
+    {
+      "de": "Hochsprung",
+      "en": "High Jump",
+      "identifier": "HighJumpPvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 16478 language=de, 2026-12-18",
+      "note": "Dragoon, jump attack that returns to the starting position (concept 03, A961)."
+    },
+    {
+      "de": "Illusionssprung",
+      "en": "Mirage Dive",
+      "identifier": "MirageDivePvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 7399 language=de, 2026-12-18",
+      "note": "Dragoon, follow-up after High Jump (concept 03, A961)."
+    },
+    {
+      "de": "Makrokosmos",
+      "en": "Macrocosmos",
+      "identifier": "MacrocosmosPvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 25874 language=de, 2026-12-18",
+      "note": "Astrologian, damage to all nearby enemies and stored healing for the party (Konzept 03, \"Flächen, die Gegner treffen, und Gegner, die noch nicht kämpfen\")."
+    },
+    {
+      "de": "König der Kronen",
+      "en": "Lord of Crowns",
+      "identifier": "LordOfCrownsPvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 7444 language=de, 2026-12-18",
+      "note": "Astrologian card, damage to all nearby enemies."
+    },
+    {
+      "de": "Stellare Detonation",
+      "en": "Stellar Detonation",
+      "identifier": "StellarDetonationPvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 8324 language=de, 2026-12-18",
+      "note": "Astrologian, detonates the placed Earthly Star."
+    },
+    {
+      "de": "Irdischer Stern",
+      "en": "Earthly Star",
+      "identifier": "EarthlyStarPvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 7439 language=de, 2026-12-18",
+      "note": "Astrologian, ground-placed star that heals the party and damages enemies when it explodes."
+    },
+    {
+      "de": "Kahlrodung",
+      "en": "Overpower",
+      "identifier": "OverpowerPvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 41 language=de, 2026-12-18",
+      "note": "Warrior, area attack around you."
+    },
+    {
+      "de": "Eklipse",
+      "en": "Total Eclipse",
+      "identifier": "TotalEclipsePvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 7381 language=de, 2026-12-18",
+      "note": "Paladin, area attack around you."
+    },
+    {
+      "de": "Wildfeuer",
+      "en": "Wildfire",
+      "identifier": "WildfirePvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 2878 language=de, 2026-12-18",
+      "note": "Machinist, damage bomb on the target."
+    },
+    {
+      "de": "Geistesgegenwart",
+      "en": "Presence of Mind",
+      "identifier": "PresenceOfMindPvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 136 language=de, 2026-12-18",
+      "note": "White Mage, 20 % haste."
+    },
+    {
+      "de": "Arkaner Kreis",
+      "en": "Arcane Circle",
+      "identifier": "ArcaneCirclePvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 24405 language=de, 2026-12-18",
+      "note": "Reaper, party damage buff."
+    },
+    {
+      "de": "Brandschuss",
+      "en": "Blazing Shot",
+      "identifier": "BlazingShotPvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 36978 language=de, 2026-12-18",
+      "note": "Machinist, 1.5 s weaponskill under Hypercharge."
+    },
+    {
+      "de": "Bruderschaft",
+      "en": "Brotherhood",
+      "identifier": "BrotherhoodPvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 7396 language=de, 2026-12-18",
+      "note": "Monk, party buff, 120 s."
+    },
+    {
+      "de": "Ikishoten",
+      "en": "Ikishoten",
+      "identifier": "IkishotenPvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 16482 language=de, 2026-12-18",
+      "note": "Samurai, 120 s ability."
+    },
+    {
+      "de": "Sperrfeuer",
+      "en": "Barrage",
+      "identifier": "BarragePvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 107 language=de, 2026-12-18",
+      "note": "Bard, 120 s ability."
+    },
+    {
+      "de": "Ruinator",
+      "en": "Primal Ruination",
+      "identifier": "PrimalRuinationPvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 36925 language=de, 2026-12-18",
+      "note": "Warrior, follow-up of Primal Rend."
+    },
+    {
+      "de": "Sol-Bahamut-Beschwörung",
+      "en": "Summon Solar Bahamut",
+      "identifier": "SummonSolarBahamutPvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 36992 language=de, 2026-12-18",
+      "note": "Summoner, demi-summon at level 100."
+    },
+    {
+      "de": "Ley-Linien",
+      "en": "Ley Lines",
+      "identifier": "LeyLinesPvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 3573 language=de, 2026-12-18",
+      "note": "Black Mage, two charges."
+    },
+    {
+      "de": "Komplexe Choreographie",
+      "en": "Technical Step",
+      "identifier": "TechnicalStepPvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 15998 language=de, 2026-12-18",
+      "note": "Dancer, opens the technical dance."
+    },
+    {
+      "de": "Doppelschach",
+      "en": "Double Check",
+      "identifier": "DoubleCheckPvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 36979 language=de, 2026-12-18",
+      "note": "Machinist, three charges."
+    },
+    {
+      "de": "Schachmatt",
+      "en": "Checkmate",
+      "identifier": "CheckmatePvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 36980 language=de, 2026-12-18",
+      "note": "Machinist, three charges."
+    },
+    {
+      "de": "Regena",
+      "en": "Regen",
+      "identifier": "RegenPvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 137 language=de, 2026-12-18"
+    },
+    {
+      "de": "Vita",
+      "en": "Cure",
+      "identifier": "CurePvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 120 language=de, 2026-12-18"
+    },
+    {
+      "de": "Steinra",
+      "en": "Stone II",
+      "identifier": "StoneIiPvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 127 language=de, 2026-12-18"
+    },
+    {
+      "de": "Vitaga",
+      "en": "Cure III",
+      "identifier": "CureIiiPvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 131 language=de, 2026-12-18"
+    },
+    {
+      "de": "Lux Solaris",
+      "en": "Lux Solaris",
+      "identifier": "LuxSolarisPvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 36997 language=de, 2026-12-18"
+    },
+    {
+      "de": "Seraphenlehre",
+      "en": "Seraphism",
+      "identifier": "SeraphismPvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 37014 language=de, 2026-12-18"
+    },
+    {
+      "de": "Panhaima",
+      "en": "Panhaima",
+      "identifier": "PanhaimaPvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 24311 language=de, 2026-12-18"
+    },
+    {
+      "de": "Ultratrank",
+      "en": "Ultra-Potion",
+      "identifier": "47701",
+      "kind": "item",
+      "source": "game data, xivapi v2 Item 47701 language=de, 2026-12-18",
+      "note": "An item, not an action: the HP potion of the current expansion (Konzept 08, \"HP-Trank im Notfall\")."
+    },
+    {
+      "de": "Klartraum",
+      "en": "Lucid Dreaming",
+      "identifier": "LucidDreamingPvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 7562 language=de, 2026-12-18"
+    },
+    {
+      "de": "Schattenwand",
+      "en": "Shadow Wall",
+      "identifier": "ShadowWallPvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 3636 language=de, 2026-12-18"
+    },
+    {
+      "de": "Schwärzeste Nacht",
+      "en": "The Blackest Night",
+      "identifier": "TheBlackestNightPvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 7393 language=de, 2026-12-18"
+    },
+    {
+      "de": "Schiltron",
+      "en": "Sheltron",
+      "identifier": "SheltronPvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 3542 language=de, 2026-12-18"
+    },
+    {
+      "de": "Taktiker",
+      "en": "Tactician",
+      "identifier": "TacticianPvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 16889 language=de, 2026-12-18"
+    },
+    {
+      "de": "Schildschlag",
+      "en": "Shield Bash",
+      "identifier": "ShieldBashPvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 16 language=de, 2026-12-18"
+    },
+    {
+      "de": "Steinga",
+      "en": "Stone III",
+      "identifier": "StoneIiiPvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 3568 language=de, 2026-12-18"
+    },
+    {
+      "de": "Kurieren",
+      "en": "Succor",
+      "identifier": "SuccorPvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 186 language=de, 2026-12-18"
+    },
+    {
+      "de": "Karfunkel-Beschwörung",
+      "en": "Summon Carbuncle",
+      "identifier": "SummonCarbunclePvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 25798 language=de, 2026-12-18"
+    },
+    {
+      "de": "Benediktion",
+      "en": "Benediction",
+      "identifier": "BenedictionPvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 140 language=de, 2026-12-18"
+    },
+    {
+      "de": "Blutbad",
+      "en": "Bloodbath",
+      "identifier": "BloodbathPvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 7542 language=de, 2026-12-18",
+      "note": "Melee role action, drain on own damage."
+    },
+    {
+      "de": "Schwäre",
+      "en": "Fester",
+      "identifier": "FesterPvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 181 language=de, 2026-12-18",
+      "note": "Summoner, spends one Aetherflow stack."
+    },
+    {
+      "de": "Automaton DAME",
+      "en": "Automaton Queen",
+      "identifier": "AutomatonQueenPvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 16501 language=de, 2026-12-18",
+      "note": "Machinist, summoned with battery."
+    },
+    {
+      "de": "Energieentzug",
+      "en": "Energy Drain",
+      "identifier": "EnergyDrainPvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 16508 language=de, 2026-12-18",
+      "note": "Summoner, grants two Aetherflow stacks; shares its recast with Energy Siphon."
+    },
+    {
+      "de": "Energiesiphon",
+      "en": "Energy Siphon",
+      "identifier": "EnergySiphonPvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 16510 language=de, 2026-12-18",
+      "note": "Summoner, area form of Energy Drain."
+    },
+    {
+      "de": "Genji-Handschuhe",
+      "en": "Genji Gloves",
+      "identifier": "19",
+      "kind": "crucible_item",
+      "source": "xivapi v2, XBMItem row 19, language=de, 2026-12-18",
+      "note": "Crucible of the Unbroken gear (XBMItem); the shop example in concept 21, K8, rule 1."
+    },
+    {
+      "de": "Arzneibeutel",
+      "en": "Chemist's Satchel",
+      "identifier": "4",
+      "kind": "crucible_item",
+      "source": "xivapi v2, XBMItem row 4, language=de, 2026-12-18",
+      "note": "Crucible of the Unbroken gear (XBMItem); named in concept 21, K8, \"Über das Brett\" and \"Plätze über das Brett\"."
+    },
+    {
+      "de": "Verhexter Hut",
+      "en": "Hexed Hat",
+      "identifier": "5",
+      "kind": "crucible_item",
+      "source": "xivapi v2, XBMItem row 5, language=de, 2026-12-18",
+      "note": "Crucible of the Unbroken gear (XBMItem); named in concept 21, K8, \"Über das Brett\" and \"Plätze über das Brett\"."
+    },
+    {
+      "de": "Stahlrüstung",
+      "en": "Steel Armor",
+      "identifier": "6",
+      "kind": "crucible_item",
+      "source": "xivapi v2, XBMItem row 6, language=de, 2026-12-18",
+      "note": "Crucible of the Unbroken gear (XBMItem); named in concept 21, K8, \"Über das Brett\" and \"Plätze über das Brett\"."
+    },
+    {
+      "de": "Verdrehtes Stirnband",
+      "en": "Twisted Headband",
+      "identifier": "10",
+      "kind": "crucible_item",
+      "source": "xivapi v2, XBMItem row 10, language=de, 2026-12-18",
+      "note": "Crucible of the Unbroken gear (XBMItem); named in concept 21, K8, \"Über das Brett\" and \"Plätze über das Brett\"."
+    },
+    {
+      "de": "Eisschild",
+      "en": "Ice Shield",
+      "identifier": "14",
+      "kind": "crucible_item",
+      "source": "xivapi v2, XBMItem row 14, language=de, 2026-12-18",
+      "note": "Crucible of the Unbroken gear (XBMItem); named in concept 21, K8, \"Über das Brett\" and \"Plätze über das Brett\"."
+    },
+    {
+      "de": "Rote Schleife",
+      "en": "Crimson Ribbon",
+      "identifier": "18",
+      "kind": "crucible_item",
+      "source": "xivapi v2, XBMItem row 18, language=de, 2026-12-18",
+      "note": "Crucible of the Unbroken gear (XBMItem); named in concept 21, K8, \"Über das Brett\" and \"Plätze über das Brett\"."
+    },
+    {
+      "de": "Genji-Schild",
+      "en": "Genji Greatshield",
+      "identifier": "20",
+      "kind": "crucible_item",
+      "source": "xivapi v2, XBMItem row 20, language=de, 2026-12-18",
+      "note": "Crucible of the Unbroken gear (XBMItem); named in concept 21, K8, \"Über das Brett\" and \"Plätze über das Brett\"."
+    },
+    {
+      "de": "Genji-Rüstung",
+      "en": "Genji Armor",
+      "identifier": "21",
+      "kind": "crucible_item",
+      "source": "xivapi v2, XBMItem row 21, language=de, 2026-12-18",
+      "note": "Crucible of the Unbroken gear (XBMItem); named in concept 21, K8, \"Über das Brett\" and \"Plätze über das Brett\"."
+    },
+    {
+      "de": "Silberrandbinokel",
+      "en": "Silver Specs",
+      "identifier": "22",
+      "kind": "crucible_item",
+      "source": "xivapi v2, XBMItem row 22, language=de, 2026-12-18",
+      "note": "Crucible of the Unbroken gear (XBMItem); named in concept 21, K8, \"Über das Brett\" and \"Plätze über das Brett\"."
+    },
+    {
+      "de": "Engelsrobe",
+      "en": "Angel Robe",
+      "identifier": "23",
+      "kind": "crucible_item",
+      "source": "xivapi v2, XBMItem row 23, language=de, 2026-12-18",
+      "note": "Crucible of the Unbroken gear (XBMItem); named in concept 21, K8, \"Über das Brett\" and \"Plätze über das Brett\"."
+    },
+    {
+      "de": "Meisterschild",
+      "en": "Master Shield",
+      "identifier": "24",
+      "kind": "crucible_item",
+      "source": "xivapi v2, XBMItem row 24, language=de, 2026-12-18",
+      "note": "Crucible of the Unbroken gear (XBMItem); named in concept 21, K8, \"Über das Brett\" and \"Plätze über das Brett\"."
+    },
+    {
+      "de": "Dunkelkapuze",
+      "en": "Black Cowl",
+      "identifier": "26",
+      "kind": "crucible_item",
+      "source": "xivapi v2, XBMItem row 26, language=de, 2026-12-18",
+      "note": "Crucible of the Unbroken gear (XBMItem); named in concept 21, K8, \"Über das Brett\" and \"Plätze über das Brett\"."
+    },
+    {
+      "de": "Trugweste",
+      "en": "Mirage Vest",
+      "identifier": "28",
+      "kind": "crucible_item",
+      "source": "xivapi v2, XBMItem row 28, language=de, 2026-12-18",
+      "note": "Crucible of the Unbroken gear (XBMItem); named in concept 21, K8, \"Über das Brett\" and \"Plätze über das Brett\"."
+    },
+    {
+      "de": "Todesrüstung",
+      "en": "Soulreaper's Armor",
+      "identifier": "29",
+      "kind": "crucible_item",
+      "source": "xivapi v2, XBMItem row 29, language=de, 2026-12-18",
+      "note": "Crucible of the Unbroken gear (XBMItem); named in concept 21, K8, \"Über das Brett\" and \"Plätze über das Brett\"."
+    },
+    {
+      "de": "Rosenrüstung",
+      "en": "Briar Armor",
+      "identifier": "30",
+      "kind": "crucible_item",
+      "source": "xivapi v2, XBMItem row 30, language=de, 2026-12-18",
+      "note": "Crucible of the Unbroken gear (XBMItem); named in concept 21, K8, \"Über das Brett\" and \"Plätze über das Brett\"."
+    },
+    {
+      "de": "Feiglingsmesser",
+      "en": "Coward's Knife",
+      "identifier": "31",
+      "kind": "crucible_item",
+      "source": "xivapi v2, XBMItem row 31, language=de, 2026-12-18",
+      "note": "Crucible of the Unbroken gear (XBMItem); named in concept 21, K8, \"Über das Brett\" and \"Plätze über das Brett\"."
+    },
+    {
+      "de": "Schattenarmreif",
+      "en": "Umbral Wristlet",
+      "identifier": "34",
+      "kind": "crucible_item",
+      "source": "xivapi v2, XBMItem row 34, language=de, 2026-12-18",
+      "note": "Crucible of the Unbroken gear (XBMItem); named in concept 21, K8, \"Über das Brett\" and \"Plätze über das Brett\"."
+    },
+    {
+      "de": "Lichtmantel",
+      "en": "Astral Mantle",
+      "identifier": "35",
+      "kind": "crucible_item",
+      "source": "xivapi v2, XBMItem row 35, language=de, 2026-12-18",
+      "note": "Crucible of the Unbroken gear (XBMItem); named in concept 21, K8, \"Über das Brett\" and \"Plätze über das Brett\"."
+    },
+    {
+      "de": "Flammende Axt",
+      "en": "Flame-wreathed Axe",
+      "identifier": "38",
+      "kind": "crucible_item",
+      "source": "xivapi v2, XBMItem row 38, language=de, 2026-12-18",
+      "note": "Crucible of the Unbroken gear (XBMItem); named in concept 21, K8, \"Über das Brett\" and \"Plätze über das Brett\"."
+    },
+    {
+      "de": "Frostige Axt",
+      "en": "Icebitten Axe",
+      "identifier": "39",
+      "kind": "crucible_item",
+      "source": "xivapi v2, XBMItem row 39, language=de, 2026-12-18",
+      "note": "Crucible of the Unbroken gear (XBMItem); named in concept 21, K8, \"Über das Brett\" and \"Plätze über das Brett\"."
+    },
+    {
+      "de": "Ninja-Gewand",
+      "en": "Ninja Suit",
+      "identifier": "44",
+      "kind": "crucible_item",
+      "source": "xivapi v2, XBMItem row 44, language=de, 2026-12-18",
+      "note": "Crucible of the Unbroken gear (XBMItem); named in concept 21, K8, \"Über das Brett\" and \"Plätze über das Brett\"."
+    },
+    {
+      "de": "Windschild",
+      "en": "Wind Shield",
+      "identifier": "47",
+      "kind": "crucible_item",
+      "source": "xivapi v2, XBMItem row 47, language=de, 2026-12-18",
+      "note": "Crucible of the Unbroken gear (XBMItem); named in concept 21, K8, \"Über das Brett\" and \"Plätze über das Brett\"."
+    },
+    {
+      "de": "Bestienmesser",
+      "en": "Beastly Knife",
+      "identifier": "55",
+      "kind": "crucible_item",
+      "source": "xivapi v2, XBMItem row 55, language=de, 2026-12-18",
+      "note": "Crucible of the Unbroken gear (XBMItem); named in concept 21, K8, \"Über das Brett\" and \"Plätze über das Brett\"."
+    },
+    {
+      "de": "Diebesmesser",
+      "en": "Thief's Knife",
+      "identifier": "57",
+      "kind": "crucible_item",
+      "source": "xivapi v2, XBMItem row 57, language=de, 2026-12-18",
+      "note": "Crucible of the Unbroken gear (XBMItem); named in concept 21, K8, \"Über das Brett\" and \"Plätze über das Brett\"."
+    },
+    {
+      "de": "Diebesgewand",
+      "en": "Thief's Garb",
+      "identifier": "58",
+      "kind": "crucible_item",
+      "source": "xivapi v2, XBMItem row 58, language=de, 2026-12-18",
+      "note": "Crucible of the Unbroken gear (XBMItem); named in concept 21, K8, \"Über das Brett\" and \"Plätze über das Brett\"."
+    },
+    {
+      "de": "Diebeshandschuhe",
+      "en": "Thief's Gloves",
+      "identifier": "59",
+      "kind": "crucible_item",
+      "source": "xivapi v2, XBMItem row 59, language=de, 2026-12-18",
+      "note": "Crucible of the Unbroken gear (XBMItem); named in concept 21, K8, \"Über das Brett\" and \"Plätze über das Brett\"."
+    },
+    {
+      "de": "Diebesstiefel",
+      "en": "Thief's Boots",
+      "identifier": "60",
+      "kind": "crucible_item",
+      "source": "xivapi v2, XBMItem row 60, language=de, 2026-12-18",
+      "note": "Crucible of the Unbroken gear (XBMItem); named in concept 21, K8, \"Über das Brett\" and \"Plätze über das Brett\"."
+    },
+    {
+      "de": "Donnerrüstung",
+      "en": "Thunder Armor",
+      "identifier": "62",
+      "kind": "crucible_item",
+      "source": "xivapi v2, XBMItem row 62, language=de, 2026-12-18",
+      "note": "Crucible of the Unbroken gear (XBMItem); named in concept 21, K8, \"Über das Brett\" and \"Plätze über das Brett\"."
+    },
+    {
+      "de": "Schützender Schild",
+      "en": "Warded Shield",
+      "identifier": "63",
+      "kind": "crucible_item",
+      "source": "xivapi v2, XBMItem row 63, language=de, 2026-12-18",
+      "note": "Crucible of the Unbroken gear (XBMItem); named in concept 21, K8, \"Über das Brett\" and \"Plätze über das Brett\"."
+    },
+    {
+      "de": "Ring der Euphorie",
+      "en": "Spirited Ring",
+      "identifier": "70",
+      "kind": "crucible_item",
+      "source": "xivapi v2, XBMItem row 70, language=de, 2026-12-18",
+      "note": "Crucible of the Unbroken gear (XBMItem); named in concept 21, K8, \"Über das Brett\" and \"Plätze über das Brett\"."
+    },
+    {
+      "de": "Dämonische Rüstung",
+      "en": "Demonic Armor",
+      "identifier": "72",
+      "kind": "crucible_item",
+      "source": "xivapi v2, XBMItem row 72, language=de, 2026-12-18",
+      "note": "Crucible of the Unbroken gear (XBMItem); named in concept 21, K8, \"Über das Brett\" and \"Plätze über das Brett\"."
+    },
+    {
+      "de": "Rundschild",
+      "en": "Warrior's Buckler",
+      "identifier": "75",
+      "kind": "crucible_item",
+      "source": "xivapi v2, XBMItem row 75, language=de, 2026-12-18",
+      "note": "Crucible of the Unbroken gear (XBMItem); named in concept 21, K8, \"Über das Brett\" and \"Plätze über das Brett\"."
+    },
+    {
+      "de": "Bananen-Simulakrum",
+      "en": "Banana Simular",
+      "identifier": "150",
+      "kind": "crucible_item",
+      "source": "xivapi v2, XBMItem row 150, language=de, 2026-12-18",
+      "note": "Crucible of the Unbroken feed (XBMItem); named in concept 21, K8, \"Über das Brett\" and \"Plätze über das Brett\"."
+    },
+    {
+      "de": "Weihwasser-Simulakrum",
+      "en": "Magnum Water",
+      "identifier": "163",
+      "kind": "crucible_item",
+      "source": "xivapi v2, XBMItem row 163, language=de, 2026-12-18",
+      "note": "Crucible of the Unbroken feed (XBMItem); named in concept 21, K8, \"Über das Brett\" and \"Plätze über das Brett\"."
+    },
+    {
+      "de": "Lilien-Simulakrum",
+      "en": "Lily Simular",
+      "identifier": "166",
+      "kind": "crucible_item",
+      "source": "xivapi v2, XBMItem row 166, language=de, 2026-12-18",
+      "note": "Crucible of the Unbroken feed (XBMItem); named in concept 21, K8, \"Über das Brett\" and \"Plätze über das Brett\"."
+    },
+    {
+      "de": "Stimulanztrunk-Simulakrum",
+      "en": "Crucible Tonic",
+      "identifier": "175",
+      "kind": "crucible_item",
+      "source": "xivapi v2, XBMItem row 175, language=de, 2026-12-18",
+      "note": "Crucible of the Unbroken feed (XBMItem); named in concept 21, K8, \"Über das Brett\" and \"Plätze über das Brett\"."
+    },
+    {
+      "de": "Kopfsalat-Simulakrum",
+      "en": "Lettuce Simular",
+      "identifier": "178",
+      "kind": "crucible_item",
+      "source": "xivapi v2, XBMItem row 178, language=de, 2026-12-18",
+      "note": "Crucible of the Unbroken feed (XBMItem); named in concept 21, K8, \"Über das Brett\" and \"Plätze über das Brett\"."
+    },
+    {
+      "de": "Zitronen-Simulakrum",
+      "en": "Lemon Simular",
+      "identifier": "179",
+      "kind": "crucible_item",
+      "source": "xivapi v2, XBMItem row 179, language=de, 2026-12-18",
+      "note": "Crucible of the Unbroken feed (XBMItem); named in concept 21, K8, \"Über das Brett\" and \"Plätze über das Brett\"."
+    },
+    {
+      "de": "Stimulanzöl-Simulakrum",
+      "en": "Untaming Oil",
+      "identifier": "180",
+      "kind": "crucible_item",
+      "source": "xivapi v2, XBMItem row 180, language=de, 2026-12-18",
+      "note": "Crucible of the Unbroken feed (XBMItem); named in concept 21, K8, \"Über das Brett\" and \"Plätze über das Brett\"."
+    },
+    {
+      "de": "Tarantel-Simulakrum",
+      "en": "Tarantula Simular",
+      "identifier": "190",
+      "kind": "crucible_item",
+      "source": "xivapi v2, XBMItem row 190, language=de, 2026-12-18",
+      "note": "Crucible of the Unbroken feed (XBMItem); named in concept 21, K8, \"Über das Brett\" and \"Plätze über das Brett\"."
+    },
+    {
+      "de": "Lassi-Simulakrum",
+      "en": "Lassi Simular",
+      "identifier": "203",
+      "kind": "crucible_item",
+      "source": "xivapi v2, XBMItem row 203, language=de, 2026-12-18",
+      "note": "Crucible of the Unbroken feed (XBMItem); named in concept 21, K8, \"Über das Brett\" and \"Plätze über das Brett\"."
+    },
+    {
+      "de": "Einfache Choreographie",
+      "en": "Standard Step",
+      "identifier": "StandardStepPvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 15997 language=de, 2026-12-19",
+      "note": "Dancer, opens the standard dance; shares recast group 7 with Finishing Move (Konzept 03, \"Bereit, aber nicht genutzt\")."
+    },
+    {
+      "de": "Finalschritt",
+      "en": "Finishing Move",
+      "identifier": "FinishingMovePvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 36984 language=de, 2026-12-19",
+      "note": "Dancer, the upgrade of Standard Step in recast group 7 (Konzept 03, \"Bereit, aber nicht genutzt\")."
+    },
+    {
+      "de": "Bohrer",
+      "en": "Drill",
+      "identifier": "DrillPvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 16498 language=de, 2026-12-19",
+      "note": "Machinist, own recast group 5 beside the GCD (Konzept 03, \"Bereit, aber nicht genutzt\")."
+    },
+    {
+      "de": "Bioblaster",
+      "en": "Bioblaster",
+      "identifier": "BioblasterPvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 16499 language=de, 2026-12-19",
+      "note": "Machinist, shares recast group 5 with Drill (Konzept 03, \"Bereit, aber nicht genutzt\")."
     }
   ]
 }

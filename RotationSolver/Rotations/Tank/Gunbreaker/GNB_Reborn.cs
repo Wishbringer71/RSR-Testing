@@ -438,7 +438,7 @@ public sealed partial class GNB_Reborn : GunbreakerRotation
 		// Balance, Gunbreaker Basic Guide: Fated Circle on 2 targets or more, no Gnashing Fang on 3 or more, Sonic Break on
 		// up to 5 - at 4 only for its whole duration, at 3 for half of it). Before, Burst Strike, the Gnashing Fang chain
 		// and Sonic Break came ahead of the area whatever the count, and in a wall-to-wall pull most GCDs under No Mercy
-		// went into one enemy while the damage dealers drew the rest (concept 02, "Feindseligkeit im Pull"; A471).
+		// went into one enemy while the damage dealers drew the rest (concept 01, "Feindseligkeit im Pull"; A471).
 		var pack = EnemiesAroundMe();
 		var gnashingFangInPack = !FatedCirclePvE.EnoughLevel || pack < 3;
 

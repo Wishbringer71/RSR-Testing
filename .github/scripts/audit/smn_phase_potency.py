@@ -255,10 +255,10 @@ WEAVES_PER_GCD = 2
 
 # --- Ifrit ahead while the Cyclone may follow (question 4) -------------------
 #
-# A Favor ends with the next summon (concept 14, A462). Measured in an ACT log (Summoner, dungeons; game
-# distance from the combatant radius of line 261): the Cyclone was lost in 21 of 32 Ifrit phases the demi followed, and
-# Slipstream in 11 of 36 Garuda phases the demi followed against 7 of 33 a primal followed. Pulling Ifrit forward while
-# the Cyclone may go at once uses it at once and puts Garuda last.
+# A Favor ends with the next summon (concept 01, "Eine offene Gunst verfällt mit der nächsten Beschwörung", A462).
+# Measured in an ACT log (Summoner, dungeons; game distance from the combatant radius of line 261): the Cyclone was lost
+# in 21 of 32 Ifrit phases the demi followed, and Slipstream in 11 of 36 Garuda phases the demi followed against 7 of 33
+# a primal followed. Pulling Ifrit forward while the Cyclone may go at once uses it at once and puts Garuda last.
 LOG_20261026 = {
     'cyclone_lost_when_last': (21, 32),
     'slipstream_lost_when_last': (11, 36),

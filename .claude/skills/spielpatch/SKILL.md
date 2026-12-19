@@ -30,4 +30,4 @@ Aktionen oder Status nachzieht (seine Vorgabe, 31.10.2026).
    Spielpatch`); je Klasse die Änderungen notieren.
 2. Je Klasse: Code der Rotation und Basisschicht gegen die Änderung lesen, Konzept dazu, Stand von The Balance.
 3. Defekte und Optimierungen im vollen Loop (CLAUDE.md, „Loop"), Konzept vor Code.
-4. Ergebnis je Klasse im Archiv, offene Punkte ins TODO; Muster: der erste Eintrag zu diesem Skill.
+4. Ergebnis je Klasse im Archiv, offene Punkte ins TODO; Muster: A685 mit seinem Widerruf C180 (`archive.py show A685`).

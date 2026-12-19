@@ -3,8 +3,8 @@
  "sources": [
   {
    "repo": "aers/FFXIVClientStructs",
-   "commit": "7032db42d8ba803df288fd34d070a035c44abe85",
-   "date": "2026-12-14",
+   "commit": "c98ed9a8c7d1174bcde8ce2d425473e99f7f59ec",
+   "date": "2026-12-16",
    "use": "Client-API"
   },
   {
@@ -21,26 +21,26 @@
   },
   {
    "repo": "awgil/ffxiv_bossmod",
-   "commit": "0be4fc0c6033342b9a0e60d22173d415d2a18959",
-   "date": "2026-12-14",
+   "commit": "83cc0b9ee879bab77a9fa3bc37d87de633feeea9",
+   "date": "2026-12-16",
    "use": "BossMod (Original)"
   },
   {
    "repo": "BeirutaNa1na/RotationSolverReborn",
-   "commit": "aed18130c07f75761c9ec733156356a54c32786e",
-   "date": "2026-12-09",
+   "commit": "2141ce16d23910f49e538030695dafbb7a826177",
+   "date": "2026-12-16",
    "use": "Beiruta-Rotationen"
   },
   {
    "repo": "dajoey/lalalazy",
-   "commit": "4a9f85f4e99e9563b54aec2e4f94cad319c5b2ee",
-   "date": "2026-12-14",
+   "commit": "ef4f3e44569ca366b6ad069e29e09c90d2721f69",
+   "date": "2026-12-16",
    "use": "GluttonyCombo, LazyCrucible: Crucible-Aufzeichnungen, Sanduhr, Futter (A674, A679)"
   },
   {
    "repo": "FFXIV-CombatReborn/BossmodReborn",
-   "commit": "7a157cc18bafd99d133f6f8d35faf909a70e27b8",
-   "date": "2026-12-13",
+   "commit": "e124067459b88725080afa1bc9c8301c18d330a7",
+   "date": "2026-12-16",
    "use": "Crucible-Module, Mechaniken, Vertrag mit RSR (Konzept 21, Code.md), Blickliste GazeActions.g.cs (Konzept 13), Projektion in die 3D-Welt und Ringe im Modulcode (Konzept 13, A921)"
   },
   {
@@ -99,14 +99,14 @@
   },
   {
    "repo": "LTS-FFXIV/RebornMaterial",
-   "commit": "fbbaa4c46db4c0a0eb9484cc2dca53c8e916fbc2",
-   "date": "2026-12-14",
+   "commit": "35a90b204c8f729f3813cf9aac7485a2c26d8c4d",
+   "date": "2026-12-16",
    "use": "Oberfläche (Hilfsfenster)"
   },
   {
    "repo": "NightmareXIV/ECommons",
-   "commit": "0c175f096d40f4bb339835185d4dff2988848dc3",
-   "date": "2026-12-12",
+   "commit": "8669f3d44c113c54b0fa1e22f9338be6ad634c01",
+   "date": "2026-12-16",
    "use": "Client-API"
   },
   {
@@ -183,8 +183,8 @@
   },
   {
    "repo": "t3knical/DalamudPlugins",
-   "commit": "0d83cb26371275231b49f3f2b4b5d4a260737a93",
-   "date": "2026-12-13",
+   "commit": "c3665ad491f218fee4af281226d7d46b008c3cf0",
+   "date": "2026-12-16",
    "use": "Tekz-BossmodReborn-Fork (Zielvorrang je Kampf), BeastMasterHelper (A667)"
   },
   {
@@ -207,8 +207,8 @@
   },
   {
    "repo": "xivdev/EXDSchema",
-   "commit": "01386944cedc24d67b69949daca7a0cdf84b3eaf",
-   "date": "2026-09-09",
+   "commit": "2e0a4de4fad13888bce13030e23e3781915c0c36",
+   "date": "2026-12-16",
    "use": "Spaltennamen der Blätter"
   },
   {
@@ -231,21 +231,21 @@
   },
   {
    "repo": "priestkos/KosHome",
-   "commit": "0d53ed421fa5c1ebe71c939cf13b2b3689c527e3",
-   "date": "2026-12-09",
+   "commit": "826e7fb1ad91ece3ff0a04f88c19045168724ba2",
+   "date": "2026-12-16",
    "use": "PvP: Frontline-Strategie, FrontlineAdvisor als App darin (Konzept 25, Quellen; A1005)"
   },
   {
    "repo": "PunishXIV/Splatoon",
-   "commit": "3d64cc0c9a40bc16856e39ca357637a2c34c2367",
-   "date": "2026-12-09",
+   "commit": "076a448ea89046cf6a41281c792de959a938336d",
+   "date": "2026-12-16",
    "use": "Projection, IPC, Einstellungen der Projection (Konzept 13, A920, A921)"
   },
   {
    "repo": "awgil/ffxiv_navmesh",
    "commit": "38d2a24",
    "date": "2026-11-06",
-   "use": "vnavmesh: floor under a landing point (IPC), concept 05, A934"
+   "use": "vnavmesh: floor under a landing point (IPC), concept 03, A934"
   },
   {
    "repo": "baanderson40/unbroken-helper",
@@ -270,6 +270,18 @@
    "commit": "beef6940fc689cb8a83c867f09461c1a31cab3c1",
    "date": "2026-12-13",
    "use": "Jobsimulatoren aller Jobs samt Blaumagier: Potenzen, Ticks, Zeiten (Konzept 14, A1005)"
+  },
+  {
+   "repo": "xiv-gear-planner/gear-planner",
+   "commit": "23ad511336d61c5111037ce3f903987bfbe31016",
+   "date": "2026-12-18",
+   "use": "Formeln der Charakterwerte, Grenze je Gegenstand, Kappe bei Synchronisation, Materia-Löser (Konzept 26, A1171)"
+  },
+  {
+   "repo": "Kouzukii/ffxiv-characterstatus-refined",
+   "commit": "0e4b68c689ca8b66f1146bc5e39746597b43855d",
+   "date": "2026-12-18",
+   "use": "Stufenwerte und Stufen je Charakterwert im Charakterfenster (Konzept 26, A1171)"
   }
  ]
 }

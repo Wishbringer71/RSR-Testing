@@ -113,11 +113,12 @@ public partial class BeastmasterRotation
 	}
 
 	/// <summary>
-	/// A1011 (concept 21, P6): in the last shop before the final fight - no spoils to come before it - the gear that brings the
-	/// most points for <paramref name="tokens"/>: "Wettrüsten" once the pieces held and chosen fill every gear slot, and per
-	/// piece the points of its maximum HP at the end (the learned points a HP, P7, times your maximum HP times its share). A
-	/// choice is taken only above <paramref name="above"/> points - the no-spending bonus it would end. A1012 (review N1, N4):
-	/// no piece that slows you; every choice that fits the free slots is weighed, at a tie the cheaper.
+	/// A1011 (concept 21, "Punktephase im letzten Laden"): in the last shop before the final fight - no spoils to come
+	/// before it - the gear that brings the most points for <paramref name="tokens"/>: "Wettrüsten" once the pieces
+	/// held and chosen fill every gear slot, and per piece the points of its maximum HP at the end (the learned points
+	/// a HP times your maximum HP times its share). A choice is taken only above <paramref name="above"/> points - the
+	/// no-spending bonus it would end. A1012 (review N1, N4): no piece that slows you; every choice that fits the free
+	/// slots is weighed, at a tie the cheaper.
 	/// <paramref name="owned"/> grows with each pick.
 	/// </summary>
 	private static List<CrucibleShopPick> PointPicks(List<(int Row, ushort Item, int Price)> offers, int tokens,
@@ -210,7 +211,7 @@ public partial class BeastmasterRotation
 	/// way left (nothing on the scale, not a kept piece) for one with more maximum HP, while the points of the difference lie
 	/// above <paramref name="above"/> and the tokens with what the piece sells for pay it; one trade after the other against
 	/// what is then held. Walking Armory stays, the count of pieces does not change. Each trade waits for its sale
-	/// (<see cref="_shopSwaps"/>).
+	/// (<see cref="_shopSwaps"/>). Never sold: a piece bought in the open shop or chosen by an earlier trade here.
 	/// </summary>
 	private static List<CrucibleShopPick> PointTrades(List<(int Row, ushort Item, int Price)> offers, int tokens,
 		List<CrucibleGear> owned, List<ushort> heldItems, uint board, int above, out int spent)
@@ -227,6 +228,9 @@ public partial class BeastmasterRotation
 
 		var gear = CrucibleGearTable;
 		var taken = new HashSet<int>();
+		// Concept 21, "Nichts verkaufen, was eben gekauft wurde, und nichts ohne Ertrag": a piece bought in the open shop,
+		// or chosen by an earlier trade of this list, is never the one sold.
+		var chosen = new List<ushort>();
 		while (true)
 		{
 			var load = BoardLoad(owned, board, out var harms);
@@ -241,7 +245,8 @@ public partial class BeastmasterRotation
 				foreach (var drop in owned)
 				{
 					var dropId = GearIdOf(drop);
-					if (dropId == 0 || KeptPiece(dropId, harms) || HeldWorth(dropId, heldItems, owned, load) > 0f)
+					if (dropId == 0 || chosen.Contains(dropId) || !MaySellHere(dropId, heldItems, true) || KeptPiece(dropId, harms)
+						|| HeldWorth(dropId, heldItems, owned, load) > 0f)
 					{
 						continue;
 					}
@@ -262,6 +267,7 @@ public partial class BeastmasterRotation
 			}
 
 			_ = taken.Add(trade.Row);
+			chosen.Add(trade.Id);
 			_ = owned.Remove(trade.Drop);
 			owned.Add(trade.Piece);
 			spent += trade.Net;
@@ -385,6 +391,31 @@ public partial class BeastmasterRotation
 
 			return !_scoreRested;
 		}
+	}
+
+	private static int _scoreGearRun = -1;
+	private static bool _scoreGearTaken;
+
+	/// <summary>
+	/// K15 (A690): whether "Mit leeren Händen" (XBMScoreBonus row 13) still stands - no beast gear acquired in this run. Gear
+	/// listed once in the run gives the bonus up, even after it is sold: the bonus counts what was acquired, not what is
+	/// worn (concept 21, K15, "keine Ausrüstung").
+	/// </summary>
+	private static bool NoGearBonusStands(int gearHeld)
+	{
+		if (CrucibleBoard.Run != _scoreGearRun)
+		{
+			_scoreGearRun = CrucibleBoard.Run;
+			_scoreGearTaken = false;
+		}
+
+		if (gearHeld > 0 && !_scoreGearTaken)
+		{
+			_scoreGearTaken = true;
+			DefenseTrace.Line("crucible score: beast gear acquired in this run - the bonus Mit leeren Händen is gone");
+		}
+
+		return !_scoreGearTaken;
 	}
 
 	private static void NoteRestOffered()
@@ -545,7 +576,9 @@ public partial class BeastmasterRotation
 				: load is { } need
 					? $"crucible score: items go again - the heaviest way to the final fight, {need:P0}, is more than your {share:P0}"
 					: _scoreUnmeasured != 0
-						? $"crucible score: items go again - fight {_scoreUnmeasured} on the way, the final fight, was never measured on this board"
+						? CrucibleBoard.IsFinalBattle(_scoreUnmeasured)
+							? $"crucible score: items go again - fight {_scoreUnmeasured} on the way, the final fight, was never measured on this board"
+							: $"crucible score: items go again - fight {_scoreUnmeasured} on the way was never measured, nor any other on this board"
 						: "crucible score: items go again - where the run stands on the board is not known before its first fight is told");
 		}
 

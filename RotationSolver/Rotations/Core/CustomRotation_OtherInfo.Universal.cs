@@ -23,6 +23,16 @@ public partial class CustomRotation
 		&& (ActionBasicInfo.CastStartBlockedNow(false) || ActionBasicInfo.NoCastFitsNow());
 
 	/// <summary>
+	/// A damage window is open: a raid buff another member was seen to set in this fight lies on the player, or one that
+	/// raises the damage an enemy takes lies on the current target, or the player is under a tincture (Medicated). An ability
+	/// charge spent there hits harder by the buff; one kept for it waits at most until the charges would overflow (concept 03,
+	/// "K6", A1078). The player's own raid buff and the bard's songs do not count.
+	/// </summary>
+	[Description("Damage window open")]
+	public static bool DamageWindowOpen => StatusHelper.PlayerHasStatus(true, StatusID.Medicated)
+		|| GroupBurstWatch.ActiveOn(Player, CurrentTarget);
+
+	/// <summary>
 	/// Whether a melee job's ranged attack should wait because the player is closing on his target: reaching the range of
 	/// the combo starter in t seconds, waiting pays while t &lt; GCD * (1 - ranged potency / starter potency) - the whole
 	/// sequence shifts by t and loses t / GCD of a melee GCD at the end, while the first GCD lands as a melee hit instead of
@@ -52,6 +62,15 @@ public partial class CustomRotation
 	}
 
 	/// <summary>
+	/// Whether the filler heal ("Use GCD heals when there's nothing else to do") would heal now: the party's forecast
+	/// minimum lies under its line. A damage over time put on again before it is due yields to it - safety before
+	/// damage (concept 03, "Ein DoT vor seiner Zeit"); read by <see cref="DotWorthWhileCastBlocked"/> and the white mage's
+	/// early Dia.
+	/// </summary>
+	internal static bool FillerHealDue
+		=> Service.Config.HealWhenNothingTodo && DataCenter.ForecastMinHp(false) < Service.Config.HealWhenNothingTodoBelow;
+
+	/// <summary>
 	/// Whether a damage over time on <paramref name="target"/> is worth putting on again before it is due, because no spell
 	/// with a cast time can start (<see cref="CastStartBlocked"/>) and the GCD would otherwise stay empty. With R seconds left
 	/// of its duration D it pushes the next refresh back by D - R and so saves that share of a later filler; its MP net of
@@ -70,7 +89,7 @@ public partial class CustomRotation
 			return false;
 		}
 
-		if (Service.Config.HealWhenNothingTodo && DataCenter.ForecastMinHp(false) < Service.Config.HealWhenNothingTodoBelow)
+		if (FillerHealDue)
 		{
 			return false;
 		}

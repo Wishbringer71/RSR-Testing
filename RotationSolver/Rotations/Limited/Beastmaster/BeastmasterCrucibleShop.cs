@@ -233,6 +233,7 @@ public partial class BeastmasterRotation
 
 		var before = _gearSeen is { } seen && seen.Run == CrucibleBoard.Run ? seen.Gear : null;
 		_gearSeen = (CrucibleBoard.Run, gear, slots);
+		_ = NoGearBonusStands(gear.Count);
 
 		// A1016: the block strength worn, for the cut a block is measured with. A1026: the TP accumulation, TP recovery, rapid
 		// recast and critical hit power worn, for what the TP gains, recoveries and critical hits are measured with.
@@ -1520,7 +1521,7 @@ public partial class BeastmasterRotation
 			{
 				picks.Add(new CrucibleShopPick(row, ClientItemName(id, item.Name), price, $"heals {HealShareOf(item, owned):P0}"
 					+ (item.Kind == CrucibleItemKind.Heal && item.Allies ? " to you and allies" : string.Empty)
-					+ (item.Kind != CrucibleItemKind.Heal ? $" while you carry a {item.HealCarrying}" : string.Empty)));
+					+ (item.HealCarrying.Length > 0 ? $" while you carry a {item.HealCarrying}" : string.Empty)));
 			}
 		}
 

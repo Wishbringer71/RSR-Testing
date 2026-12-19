@@ -2,7 +2,7 @@
 # Runs the revision store's C# code outside the game against random runs of readings, saves, loads, patches, unreadable
 # versions and files, deletions by hand and sessions of an older RSR - the runs of learned_store_model.py, against the
 # code instead of the design (concept 13, "Stufe 1") - the locks of stage 4 against an oracle (Locks.cs), the damage over time per game version against one (Dot.cs), and the hits after a tankbuster marker per game version
-# against one (Markers.cs), and the keys a revision passes through unrevised (Passthrough.cs). Needs the .NET SDK 10 and Newtonsoft.Json from the Dalamud
+# against one (Markers.cs), and the keys a revision passes through unrevised (Passthrough.cs). Needs a .NET SDK that builds net10.0, the .NET 10 runtime and Newtonsoft.Json from the Dalamud
 # distribution (.github/scripts/cloud_build.sh --fetch); not part of the CI, which has neither on its check runner.
 #
 #   run.sh               the runs; fails on a broken check

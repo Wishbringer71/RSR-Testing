@@ -30,18 +30,20 @@ public partial class CustomRotation
 	}
 
 	/// <summary>
-	/// Whether holding <paramref name="action"/> for <paramref name="holdSeconds"/> costs it a use before the current
+	/// Whether holding <paramref name="action"/> for <paramref name="holdSeconds"/> costs it a use before the hostile
 	/// target dies: fewer of its recasts fit into the target's corrected time to kill after the hold than without it -
 	/// The Balance's test for aligning a cooldown with a buff ("Align with Embolden only if you're sure you won't lose a
 	/// use"). Asked only while the target is the last hostile in range, since otherwise the fight goes on after it; false
-	/// whenever no time to kill is measured, so the hold stays as it was (A464).
+	/// whenever no time to kill is measured, so the hold stays as it was (A464). The target is the enemy RSR attacks, not
+	/// the game's target: a healer's game target is often the member last healed, and a hold would then always count as
+	/// free (concept 03, "Eine Abklingzeit wartet auf einen Buff nur, wo das keinen Einsatz kostet").
 	/// </summary>
 	/// <param name="action">The cooldown that would wait.</param>
 	/// <param name="holdSeconds">How long from now it would wait.</param>
 	/// <returns>True when the hold loses a use before the target dies.</returns>
 	public static bool HoldCostsUse(IBaseAction action, float holdSeconds)
 	{
-		if (action == null || holdSeconds <= 0f || NumberOfHostilesInRange > 1 || CurrentTarget is not { } target)
+		if (action == null || holdSeconds <= 0f || NumberOfHostilesInRange > 1 || HostileTarget is not { } target)
 		{
 			return false;
 		}
@@ -66,13 +68,13 @@ public partial class CustomRotation
 	/// Whether <paramref name="buff"/> comes back only after the current target dies: its recast ends at or after the
 	/// target's corrected time to kill. A resource held for that buff is then held for nothing. Asked, like
 	/// <see cref="HoldCostsUse"/>, only while the target is the last hostile in range; false whenever no time to kill is
-	/// measured. Concept 14, "Rotmagier: Mana vor Embolden" (A966).
+	/// measured. Concept 01, "Mana vor Embolden" (A966).
 	/// </summary>
 	/// <param name="buff">The buff a resource waits for.</param>
 	/// <returns>True when the buff returns only after the target dies.</returns>
 	public static bool BuffReturnsAfterDeath(IBaseAction buff)
 	{
-		if (buff == null || NumberOfHostilesInRange > 1 || CurrentTarget is not { } target || buff.Cooldown.HasOneCharge)
+		if (buff == null || NumberOfHostilesInRange > 1 || HostileTarget is not { } target || buff.Cooldown.HasOneCharge)
 		{
 			return false;
 		}

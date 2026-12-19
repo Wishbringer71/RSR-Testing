@@ -27,6 +27,7 @@ which had no way of noticing a new job action.
 Usage:
     generate_defensive_values.py           write the C# file
     generate_defensive_values.py --check   report differences and exit 1 if any (used by CI)
+    any other argument prints this and writes nothing (exit 2)
 """
 
 import re
@@ -894,6 +895,9 @@ def self_test():
 
 
 def main():
+    if sys.argv[1:] not in ([], ["--check"]):
+        print(__doc__.split("Usage:")[1].rstrip())
+        return 2
     failure = self_test()
     if failure:
         print(f"self-test failed: {failure}")
@@ -928,7 +932,7 @@ def main():
         print("No reduction trait in trait_durations.json names an action of the sheets - the names have changed.")
         return 1
     rendered = render(table, durations, enmity, statuses, traits, trait_shares)
-    checking = "--check" in sys.argv
+    checking = sys.argv[1:] == ["--check"]
 
     if checking:
         if not OUTPUT.exists():

@@ -6,7 +6,7 @@ namespace RotationSolver.Engine.Helpers;
 /// Where the enemies have been over the player's last GCD, so a damage area can be laid where they stay: at least one
 /// has been inside it throughout that GCD, and no fewer are inside now than, of those still alive, were inside at its
 /// start; and the tank has gathered the pack - no enemy out of combat in the area or, in a duty, within a tank's area
-/// attack reach, none come into combat there within that GCD (concept 04, "Schadensflächen erst, wo die Gegner
+/// attack reach, none come into combat there within that GCD (concept 03, "Schadensflächen erst, wo die Gegner
 /// bleiben", A350-A354).
 /// </summary>
 /// <remarks>

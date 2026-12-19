@@ -372,8 +372,9 @@ public partial class BlackMageRotation
 
 	static partial void ModifyLeyLinesPvE(ref ActionSetting setting)
 	{
-		// Not while an enemy casts an area attack: the player may have to leave the circle for it (A386).
-		setting.ActionCheck = () => !IsMoving && !DataCenter.IsHostileCastingAOE;
+		// Not while an area attack is announced: the player may have to leave the circle for it (A386), however hard it
+		// hits - so the recognition, not IsHostileCastingAOE with its mitigation verdict (concept 13).
+		setting.ActionCheck = () => !IsMoving && !DataCenter.AreaHitAnnounced;
 		setting.StatusProvide = [StatusID.LeyLines];
 		setting.UnlockedByQuestID = 67215;
 		setting.IsFriendly = true;
@@ -586,7 +587,9 @@ public partial class BlackMageRotation
 
 	static partial void ModifyAetherialManipulationPvP(ref ActionSetting setting)
 	{
-		setting.SpecialType = SpecialActionType.FriendlyMovingForward;
+		// "Rush to a target's side" (effect text), an enemy or a party member, unlike the party-only PvE action (concept 25,
+		// "PvP: Bewegung", A756).
+		setting.SpecialType = SpecialActionType.HostileFriendlyMovingForward;
 	}
 
 	static partial void ModifyElementalWeavePvP(ref ActionSetting setting)

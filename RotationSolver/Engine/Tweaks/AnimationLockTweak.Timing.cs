@@ -57,7 +57,7 @@ public sealed unsafe partial class AnimationLockTweak
 
 	/// <summary>
 	/// The longest delay to the server's answer measured in this zone, in seconds; 0 before the first. The lead with which
-	/// RSR turns away from a gaze (concept 13, "Zeitraum und Wegdrehen", A774).
+	/// RSR turns away from a gaze (concept 03, "Zeitraum und Wegdrehen", A774).
 	/// </summary>
 	internal float DelayMost => _delayCount > 0 ? _delayMost : 0f;
 
@@ -126,9 +126,11 @@ public sealed unsafe partial class AnimationLockTweak
 	{
 		try
 		{
+			// NoClippy shortens only with its compensation on: saved off, nobody would shorten if RSR held too, and every
+			// instant would keep the full lock. Unknown counts as on; the packet check catches a cut made twice.
 			var found = XivAlexanderLoaded() ? "XivAlexander"
 				: _noClippyTakenOver ? null
-				: DataCenter.IsPluginLoaded("NoClippy", "NoClippy") ? "NoClippy" : null;
+				: DataCenter.IsPluginLoaded("NoClippy", "NoClippy") && NoClippyCompensation() != false ? "NoClippy" : null;
 			if (found != null && found != _conflictingTool)
 			{
 				DefenseTrace.Line($"animation lock reduction held: {found} shortens the lock itself; RSR weaves on what it leaves");
@@ -330,7 +332,8 @@ public sealed unsafe partial class AnimationLockTweak
 
 			// Only what NoClippy has on: "/noclippy on" afterwards must not switch on what the player had off. Read again
 			// every time, so a compensation switched on by hand is taken over again.
-			if (DataCenter.IsPluginLoaded("NoClippy", "NoClippy") && NoClippyCompensationOn() && Svc.Commands.ProcessCommand("/noclippy off"))
+			if (DataCenter.IsPluginLoaded("NoClippy", "NoClippy") && NoClippyCompensation() == true
+				&& Svc.Commands.ProcessCommand("/noclippy off"))
 			{
 				_noClippyTakenOver = true;
 				DefenseTrace.Line("took over NoClippy's animation lock compensation: off until RSR's is off or the plugin unloads");
@@ -356,8 +359,8 @@ public sealed unsafe partial class AnimationLockTweak
 	}
 
 	// NoClippy's saved switch for its compensation (EnableAnimLockComp in its configuration file beside RSR's); on when the
-	// file has no such entry, its default.
-	private static bool NoClippyCompensationOn()
+	// file has no such entry, its default; null when there is no file or it cannot be read.
+	private static bool? NoClippyCompensation()
 	{
 		try
 		{
@@ -365,7 +368,7 @@ public sealed unsafe partial class AnimationLockTweak
 			var file = folder == null ? null : new System.IO.FileInfo(System.IO.Path.Combine(folder.FullName, "NoClippy.json"));
 			if (file is not { Exists: true })
 			{
-				return false;
+				return null;
 			}
 
 			using var document = System.Text.Json.JsonDocument.Parse(System.IO.File.ReadAllText(file.FullName));
@@ -374,8 +377,9 @@ public sealed unsafe partial class AnimationLockTweak
 		}
 		catch (Exception)
 		{
-			// Unreadable: left alone; the packet check still holds RSR's cut if NoClippy changes the lock.
-			return false;
+			// Unreadable: not taken over, and RSR's cut held while NoClippy runs (concept 03,
+			// "Weben, Animationssperre und Latenz").
+			return null;
 		}
 	}
 

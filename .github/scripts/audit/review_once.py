@@ -6,8 +6,11 @@ rule in CLAUDE.md ("Prüfgrad": one round per concept, a further one only when i
 one's own fixes) stood in the text, and the text rule before it was misread once already (A812, C201): nine LLM review
 rounds on the gaze watch. So the round is counted here, where it starts.
 
-A call of the Agent tool whose prompt asks for a review (review, reviewer, Prüfer, Prüfung, Prüfrunde) must name the
-concept it reviews (docs/rotation-flow/<name>.md). Each named concept is counted with a fingerprint of its written
+A call of the Agent tool declares a review round in a line "Prüfrunde: docs/rotation-flow/<name>.md"; only the concepts
+on that line are checked and counted, a concept the prompt names as context is not. A prompt with review wording
+(review, reviewer, Prüfer, Prüfung, Prüfrunde) and neither that line nor "Keine Prüfrunde: <reason>" is refused: before
+A1084 such wording alone counted every concept the prompt named, wrote rounds that never took place and refused tasks
+for a concept they only measured against. Each declared concept is counted with a fingerprint of its written
 requirements: the table rows below the heading "*Anforderungen ...". A concept with a round recorded for the same
 fingerprint is refused; fixes after a review leave the requirements as they were, so checking one's own fixes is
 refused. A concept without written requirements is refused too - the round is made against them. The rounds stand in
@@ -34,12 +37,18 @@ ROOT = Path(__file__).resolve().parents[3]
 LEDGER = "review_rounds.json"
 REVIEW = re.compile(r"\b(review\w*|prüf(er|ung|runde)\w*)\b", re.IGNORECASE)
 CONCEPT = re.compile(r"docs/rotation-flow/[\w.-]+\.md")
-HEADING = re.compile(r"\*Anforderungen\b")
+# A heading that names "Anforderungen" ("## PvP: Anforderungen ...") or a line that begins with it emphasised
+# ("*Anforderungen:*", "**Anforderungen ..."); prose that only names the word starts no section.
+HEADING = re.compile(r"^\s*(?:#{1,6}\s.*\bAnforderungen\b|\*{1,2}Anforderungen\b)")
+# A round counts only for the concepts a prompt declares as reviewed; a concept named as context is neither counted nor
+# checked (A1084). Any other task with review wording says so.
+DECLARED = re.compile(r"^[ \t]*Prüfrunde:[ \t]*(.*)$", re.MULTILINE)
+NOT_A_ROUND = re.compile(r"^[ \t]*Keine Prüfrunde:[ \t]*\S", re.MULTILINE)
 
 
 def requirements(text):
-    """The fingerprint of a concept's written requirements: every table row (indented or not) below a heading
-    "*Anforderungen ...", up to the blank line after the table; None when the concept has none."""
+    """The fingerprint of a concept's written requirements: every table row (indented or not) below a heading or
+    emphasised line that names "Anforderungen" (see HEADING), up to the blank line after the table; None when the concept has none."""
     rows = []
     collecting = False
     for line in text.splitlines():
@@ -82,12 +91,17 @@ def decide(data, root):
         return None
     tool_input = data.get("tool_input") or {}
     prompt = f"{tool_input.get('description', '')}\n{tool_input.get('prompt', '')}"
-    if not REVIEW.search(prompt):
-        return None
-    concepts = sorted(set(CONCEPT.findall(prompt)))
+    declarations = DECLARED.findall(prompt)
+    if not declarations:
+        if not REVIEW.search(prompt) or NOT_A_ROUND.search(prompt):
+            return None
+        return ("This prompt uses review wording (A1084, concept 24, 'Zählung der Runden unabhängiger Prüfer'): declare it in a line of "
+                "its own - 'Prüfrunde: docs/rotation-flow/<name>.md' for an independent review round of that concept, "
+                "or 'Keine Prüfrunde: <reason>' for any other task. Only a declared concept is counted.")
+    concepts = sorted({c for line in declarations for c in CONCEPT.findall(line)})
     if not concepts:
         return ("Review rounds are counted per concept (CLAUDE.md, 'Prüfgrad'; A815): name the concept under review "
-                "as docs/rotation-flow/<name>.md in the prompt.")
+                "as docs/rotation-flow/<name>.md in the line 'Prüfrunde: ...'.")
     ledger = load(root)
     for concept in concepts:
         path = root / concept
@@ -118,44 +132,65 @@ def self_test():
                            "  |---|---|\n  | B1 | eins |\n\nText.\n",
                            encoding="utf-8")
         (root / "docs" / "rotation-flow" / "20-y.md").write_text("# Y\n\nkein Abschnitt\n", encoding="utf-8")
+        # A1190: a markdown heading starts the section too; prose naming the word does not.
+        headed = "# Z\n\n## PvP: Anforderungen und tragende Annahmen\n\n| # | Vorgabe |\n|---|---|\n| A1 | eins |\n\nText.\n"
+        if requirements(headed) is None:
+            failed.append("a table below a heading '## Anforderungen' counts as written requirements")
+        if requirements("# Z\n\nDie Anforderungen stehen unten.\n\n| # | Vorgabe |\n|---|---|\n| A1 | eins |\n") is not None:
+            failed.append("a table below prose that names the word is no requirement")
 
         def call(prompt, tool="Agent"):
             return decide({"tool_name": tool, "tool_input": {"description": "d", "prompt": prompt}}, root)
 
+        R = "\nPrüfrunde: docs/rotation-flow/13-x.md"
         if call("Summarise the file docs/rotation-flow/13-x.md") is not None:
             failed.append("an agent call that is no review goes through")
         if call("Review the gaze watch") is None:
             failed.append("a review without a named concept is refused")
-        if call("Independent reviewer of docs/rotation-flow/20-y.md") is None:
+        if call("Review the gaze watch\nPrüfrunde: the gaze watch") is None:
+            failed.append("a declared round without a concept path is refused")
+        if call("Independent reviewer\nPrüfrunde: docs/rotation-flow/20-y.md") is None:
             failed.append("a review of a concept without written requirements is refused")
-        if call("Independent reviewer of docs/rotation-flow/13-x.md") is not None:
+        # A1084: review wording that declares nothing is refused and writes nothing, whatever concept it names.
+        if call("Independent reviewer of docs/rotation-flow/13-x.md") is None:
+            failed.append("review wording without a declaration is refused")
+        if load(root):
+            failed.append("an undeclared call wrote the ledger")
+        if call("Independent reviewer of docs/rotation-flow/13-x.md" + R) is not None:
             failed.append("the first round of a concept goes through")
-        if call("Unabhängige Prüfung von docs/rotation-flow/13-x.md, siebte Runde") is None:
+        if call("Unabhängige Prüfung, siebte Runde" + R) is None:
             failed.append("a second round with unchanged requirements is refused")
+        # A1084: another task with review wording passes when it says so, and counts nothing.
+        if call("Rewrite docs/rotation-flow/13-x.md, replace the word Prüfrunde\nKeine Prüfrunde: a rewrite") is not None:
+            failed.append("a task declared as no round goes through")
         concept.write_text(concept.read_text(encoding="utf-8") + "\nA fix in the text below the table.\n",
                            encoding="utf-8")
-        if call("Review docs/rotation-flow/13-x.md after the fixes") is None:
+        if call("Review after the fixes" + R) is None:
             failed.append("a fix outside the requirements does not open another round")
         concept.write_text(concept.read_text(encoding="utf-8").replace("| B1 | eins |", "| B1 | eins |\n  | B2 | zwei |"),
                            encoding="utf-8")
-        if call("Review docs/rotation-flow/13-x.md for the new requirement") is not None:
-            failed.append("changed requirements open one more round")
-        if call("Review docs/rotation-flow/13-x.md once more") is None:
+        # A1084: a concept named as context (here one without requirements) is neither checked nor counted.
+        if call("Review for the new requirement; measure against docs/rotation-flow/20-y.md" + R) is not None:
+            failed.append("changed requirements open one more round, a context concept aside")
+        if "docs/rotation-flow/20-y.md" in load(root):
+            failed.append("a context concept was counted")
+        if call("Review once more" + R) is None:
             failed.append("that round is counted too")
         prose = concept.read_text(encoding="utf-8").replace("| a | b |", "| a | c |")
         concept.write_text(prose, encoding="utf-8")
-        if call("Review docs/rotation-flow/13-x.md, a table outside the requirements changed") is None:
+        if call("Review, a table outside the requirements changed" + R) is None:
             failed.append("a table under prose that names requirements is no requirement")
-        if call("Review docs/rotation-flow/13-x.md", tool="Bash") is not None:
+        if call("Review" + R, tool="Bash") is not None:
             failed.append("another tool is not refused")
         if len(load(root).get("docs/rotation-flow/13-x.md", [])) != 2:
             failed.append("the ledger holds the two rounds made")
     if failed:
         print("self-test FAILED: " + "; ".join(failed))
         return 1
-    print("self-test ok: a review without a named concept, of a concept without requirements and a second round for "
-          "the same requirements refused; other agent calls, the first round and a round after changed requirements "
-          "let through and counted")
+    print("self-test ok: a review without a named concept, of a concept without requirements, a second round for "
+          "the same requirements and review wording without a declaration refused; other agent calls, a task declared "
+          "as no round, the first round and a round after changed requirements let through; only declared concepts "
+          "counted")
     return 0
 
 

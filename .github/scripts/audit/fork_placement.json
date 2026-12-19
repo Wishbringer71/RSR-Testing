@@ -1,13 +1,9 @@
 {
- "comment": "Fork members that stood in files of upstream when check_fork_placement.py came in (A742). The list only shrinks: a new member goes into a partial file Name.Topic.cs.",
+ "comment": "Fork members that stood in files of upstream when check_fork_placement.py came in (A742). A new member goes into a partial file Name.Topic.cs; the list shrinks as members move and grows only when the check reaches files it did not read (A878).",
  "entries": [
   {
    "file": "RotationSolver.GameData/Program.cs",
    "member": "private static string? ResolveSqpackPath(string[] args)"
-  },
-  {
-   "file": "RotationSolver.SourceGenerators/Util.cs",
-   "member": "public static string CopyOfDefault(ITypeSymbol fieldType, string fieldTypeName, string variableName)"
   },
   {
    "file": "RotationSolver/Engine/Actions/ActionSetting.cs",
@@ -676,10 +672,6 @@
   {
    "file": "RotationSolver/Rotations/Tank/DarkKnight/DRK_Reborn.cs",
    "member": "private static bool StunsAroundCaster(Lumina.Excel.Sheets.Action action)"
-  },
-  {
-   "file": "RotationSolver/Rotations/Tank/DarkKnight/DRK_Reborn.cs",
-   "member": "private bool BarrierWaitsToBeSpent()"
   },
   {
    "file": "RotationSolver/Rotations/Tank/Paladin/PLD_Reborn.cs",

@@ -19,7 +19,7 @@ public sealed partial class WHM_Reborn : WhiteMageRotation
 	/// that runs, the stream is already thinned, and spending one of the pull's three stun
 	/// applications on it burns a budget that is gone for good: 4s, then 2s, then 1s, then immunity.
 	///
-	/// The measure is a head count over Holy's own radius, and both halves of it are the user's:
+	/// The measure is a head count over Holy's own radius, in two halves:
 	/// **more than half** the enemies in radius carry the slow, and at least
 	/// <see cref="HoldHolyMinSlowedHostiles"/> of them do. The share says the stream as a whole is
 	/// thinned rather than one straggler being clipped; the floor keeps a two-enemy remnant from
@@ -66,8 +66,8 @@ public sealed partial class WHM_Reborn : WhiteMageRotation
 		// enemy in radius is stunned or immune, there is no budget left to keep, and yielding the
 		// GCD trades an area cast for a single-target dot without buying anything at all.
 		//
-		// The user states it as the condition on every hold: only suspend Holy while the enemies can
-		// still be stunned by it, otherwise it is pointless. ShouldStretchHolyStun carried this from
+		// The condition on every hold: only suspend Holy while the enemies can
+		// still be stunned by it, otherwise it buys nothing. ShouldStretchHolyStun carried this from
 		// the start (A50); the two later holds did not, which is one cause in two places.
 		SurveyStuns(radius, out _, out var headroom);
 		if (!headroom)
@@ -98,9 +98,8 @@ public sealed partial class WHM_Reborn : WhiteMageRotation
 		// while somebody is going down stretches a throttle the party does not survive long enough
 		// to benefit from.
 		//
-		// Manageable is measured, not set. It used to be a number I invented - 600, sitting between
-		// two figures the user had called manageable and hopeless - and a head count of enemies was
-		// never the question anyway: a nine-enemy pull that the healing is keeping up with is
+		// Manageable is measured, not set (A95): neither a set figure of enemy output nor a head count
+		// of enemies is the question. A nine-enemy pull that the healing is keeping up with is
 		// exactly where stretching the throttle pays, and a three-enemy pull that is killing the
 		// tank is exactly where it does not. What decides is whether anyone actually falls inside
 		// the GCD this hold costs, which the health trend answers per member.
@@ -115,7 +114,7 @@ public sealed partial class WHM_Reborn : WhiteMageRotation
 
 		// The old sum is kept as an optional ceiling for whoever wants one, and defaults to off.
 		// Removing the setting outright would discard a value already stored in user configuration;
-		// leaving it at a figure I made up would keep deciding on it.
+		// a default above zero would keep deciding on a figure nobody measured.
 		if (HoldHolyMaxHostileOutput > 0)
 		{
 			_ = SurveyHostileOutput(radius, out var output);
@@ -174,18 +173,14 @@ public sealed partial class WHM_Reborn : WhiteMageRotation
 			return false;
 		}
 
-		// Group pulls only, by the user's qualification: in a boss fight the rule does not apply.
+		// Group pulls only: in a boss fight the rule does not apply.
 		// There the damage arrives as scripted single hits that break the barrier on their own
 		// whatever the stun does, so holding Holy would give up its damage for a reward that is not
-		// at risk. The same hostile count the stun stretch uses, rather than a second number.
-		if (NumberOfHostilesInRange < StretchHolyMinHostiles)
-		{
-			return false;
-		}
-
+		// at risk. Counted in Holy's radius, as the setting states: the stun reaches only what the
+		// cast hits, and enemies beyond it are no pack whose stream it would cut.
 		var radius = HolyIiiPvE.EnoughLevel ? HolyIiiPvE.Info.EffectRange : HolyPvE.Info.EffectRange;
-		_ = SurveyStuns(radius, out _, out _, out var headroom);
-		if (!headroom)
+		var inRadius = SurveyStuns(radius, out _, out _, out var headroom);
+		if (inRadius < StretchHolyMinHostiles || !headroom)
 		{
 			return false;
 		}

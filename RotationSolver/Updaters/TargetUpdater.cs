@@ -192,7 +192,8 @@ internal static partial class TargetUpdater
 		// Concept 03, "Tötungsregeln" (A588): which enemies a kill rule holds back, from every battle character - a held
 		// one leaves the list below, so the rules cannot read it.
 		KillOrder.Update(allTargets);
-		// Concept 23, "Gegnerkontrolle" (A836): the party and the enemies it fights, before a sleeper is held back.
+		// Concept 23, "Tiefe Gewölbe: Gegnerkontrolle" (A836): the party and the enemies it fights, before a sleeper is
+		// held back.
 		DeepDungeonCrowd.Update(allTargets);
 
 		foreach (var member in allTargets)
@@ -235,7 +236,8 @@ internal static partial class TargetUpdater
 							continue;
 						}
 
-						// Concept 23, "Gegnerkontrolle" (A834): a sleeping enemy waits while an awake one can be attacked.
+						// Concept 23, "Tiefe Gewölbe: Gegnerkontrolle" (A834): a sleeping enemy waits while an awake
+						// one can be attacked.
 						if (DeepDungeonCrowd.IsHeldAsleep(member))
 						{
 							restingHostiles.Add(member);
@@ -585,7 +587,7 @@ internal static partial class TargetUpdater
 			}
 		}
 
-		// H2 as its option text states it: "Raise non-Healers from bottom of party list to the top".
+		// H2 as its option text states it: "Raise non-healers from the bottom of the party list up".
 		// Healers keep the list order; the tank, off-healer and remaining lists turn.
 		if (Service.Config.H2)
 		{

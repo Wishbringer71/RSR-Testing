@@ -5,11 +5,23 @@
 		<SupportedOSPlatformVersion>10.0.17763.0</SupportedOSPlatformVersion>
 		<EnableWindowsTargeting>true</EnableWindowsTargeting>
 		<OutputPath>$(MSBuildThisFileDirectory)..\bin\$(Configuration)\</OutputPath>
+		<!-- A source generator or analyzer that does not load or run is reported as a warning only, buried under the
+		     thousands of errors its missing output causes (ActionID, StatusID, Configs, the Modify partials). As errors
+		     they name the cause (concept 24, "Ein Source Generator, der nicht läuft", A1071). -->
+		<WarningsAsErrors>$(WarningsAsErrors);CS8032;CS8784;CS8785;CS9057</WarningsAsErrors>
 	</PropertyGroup>
 
 	<ItemGroup>
-		<PackageReference Include="ECommons" Version="3.2.1.28" />
+		<PackageReference Include="ECommons" Version="3.2.1.30" />
 		<PackageReference Include="Microsoft.CodeAnalysis.BannedApiAnalyzers" Version="5.6.0">
+			<PrivateAssets>all</PrivateAssets>
+			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+		</PackageReference>
+		<!-- The compiler that loads the source generator must be at least the Microsoft.CodeAnalysis version the
+		     generator references (RoslynVersion, Directory.Build.props). Visual Studio and the SDK bring their own,
+		     often older one; this package makes every build use that version (concept 24,
+		     "Ein Source Generator, der nicht läuft", A1073). -->
+		<PackageReference Include="Microsoft.Net.Compilers.Toolset" Version="[$(RoslynVersion)]">
 			<PrivateAssets>all</PrivateAssets>
 			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
 		</PackageReference>

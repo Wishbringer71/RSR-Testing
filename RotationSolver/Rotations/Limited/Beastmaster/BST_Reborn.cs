@@ -53,15 +53,17 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 			+ "none of these.")]
 	private bool UseCrucibleSafetyItems { get; set; } = true;
 
-	[RotationConfig(CombatType.PvE, Name = "Use the board's damage items and buffs: damage on a pack once a fight, all of them in the final fight (Crucible only)",
-		Tooltip = "In a fight: on a board, a fang or Celestial Sand goes on a pack once a fight, and every "
-			+ "damage item and buff in the final fight.\nOff: RSR uses none of these.")]
+	// K8 of the Crucible (concept 21, "Schaden dorthin, wo er am meisten bringt", A664).
+	[RotationConfig(CombatType.PvE, Name = "Use the board's damage items and buffs: each in the fight where it does the most, all of them in the final fight (Crucible only)",
+		Tooltip = "In a fight: a fang or Celestial Sand goes on a pack doing at least as much as in any fight still to "
+			+ "come.\nEvery damage item and buff goes in the final fight.\nOff: RSR uses none of these.")]
 	private bool UseCrucibleDamageItems { get; set; } = true;
 
-	// K10 of the Crucible (concept 21, Campsite, A564): who rests with you; resting stays your click.
+	// K10 of the Crucible (concept 21, Campsite, A564, A661): who rests with you; resting stays your click.
 	[RotationConfig(CombatType.PvE, Name = "Pick who rests with you at a Crucible campsite (Crucible only)",
-		Tooltip = "In a fight: at a campsite, RSR selects the familiars that rest with you only while you still "
-			+ "come out at full HP, the most wounded first.\nResting stays your click.\nOff: RSR selects nobody.")]
+		Tooltip = "In a fight: at a campsite, RSR selects who rests with you, the most wounded first; resting stays your "
+			+ "click.\nIt selects only while your HP after the rest still carry the heaviest way to the next campsite; an "
+			+ "unmeasured fight needs full HP.\nOff: RSR selects nobody.")]
 	private bool PickCampsiteRest { get; set; } = true;
 
 	// K10 of the Crucible (concept 21, Laden, A569): what to buy in a shop; buying stays your click.
@@ -83,13 +85,14 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 			+ "and recommends the safe one that scores most.\nOff: no window.")]
 	private bool RecommendCrucibleRoute { get; set; } = true;
 
-	// K7, "Ziel des Laufs" (concept 21, A804, A806): three goals, chosen in the team window; the
-	// team follows them, the board plays safe, then for the highest score, under each. It replaces "Prefer familiars that lag
+	// K7, "Ziel des Laufs" (concept 21, A804, A806; Safe win Z28, A1060, A1062; Score Z29, A1062): three goals, chosen in
+	// the team window; the team follows them. It replaces "Prefer familiars that lag
 	// behind in rank" (A579, A796), whose "off" carries over as Score.
 	[RotationConfig(CombatType.PvE, Name = "Goal of a Crucible run (also the three buttons of the team window)",
-		Tooltip = "In a fight: Level gives familiars below the board's cap the places, Safe win the full team "
-			+ "that passes safely, Score the strongest few that are safe.\nUnder every goal, safety comes before "
-			+ "points.")]
+		Tooltip = "In a fight: nothing. Level gives the team's places to familiars below the board's cap.\nSafe win: the "
+			+ "highest-scoring team at a size measured to carry on this board, with familiars below the cap only while safe."
+			+ "\nScore: the size with the most points that would have won over half the board's counted runs; a risk Level and "
+			+ "Safe win avoid.")]
 	private CrucibleGoal CrucibleGoal { get; set; } = CrucibleGoal.Level;
 
 	// A804: "Prefer familiars that lag behind in rank" set off carries over as the goal Score, once.
@@ -525,8 +528,9 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 		// K9 rule 0 (concept 21, A1066): Snarl and Challenge each have their own recast (measured 14.12.2026, C252), so
 		// whoever holds after a swap holds until the other's counter is ready, plus the lead to the next weave window: the
 		// familiar until Challenge is ready again, you until Snarl is; on a horn where Snarl does not come, its whole recast.
-		// The loss in a window is the holder's measured rate over it, at least its largest hit in this fight. Rules 1 to 3: at your floor the familiar takes everything; Challenge when the familiar would fall and you
-		// would not, no Snarl onto a familiar that would fall; Snarl when you would not hold your window.
+		// The loss in a window is the holder's measured rate over it, at least its largest hit in this fight. Rules 1 to 3:
+		// at your floor the familiar takes everything; Challenge and no Snarl when the familiar would fall and you hold your
+		// window; Snarl when you would not hold it.
 		var lead = ObjectHelper.GetHealLeadTime();
 		var familiarWindow = ChallengePvE.Cooldown.RecastTimeRemainOneChargeRaw + lead;
 		var playerWindow = fallOnly ? SnarlPvE.Cooldown.RecastTimeOneChargeRaw : SnarlPvE.Cooldown.RecastTimeRemainOneChargeRaw + lead;
@@ -535,14 +539,16 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 		var nextHitFells = !playerCritical && familiarLoss > 0f && familiar!.CurrentHp <= familiarLoss;
 		var playerHoldsWindow = Player.CurrentHp - playerLoss > PlayerHpFloor * Player.MaxHp;
 		var why = playerCritical ? SnarlWhy.Floor : SnarlWhy.Situation;
-		if (nextHitFells)
+		// Rule 2 only while you hold your window; when you would not, rule 3 below takes it, even onto a familiar that falls.
+		if (nextHitFells && playerHoldsWindow)
 		{
 			shouldSnarl = false;
-			shouldChallenge = playerHoldsWindow;
+			shouldChallenge = true;
 		}
 		else if (fallOnly)
 		{
-			return !playerCritical && PullTarget(Player, familiar!, false, out act);
+			// No Snarl on this horn: rule 3 has nothing to give, and the pull (rule 4) only while the familiar would not fall.
+			return !playerCritical && !nextHitFells && PullTarget(Player, familiar!, false, out act);
 		}
 		else if (!playerCritical && !playerHoldsWindow)
 		{
@@ -570,20 +576,13 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 			}
 		}
 
-		// K11 stage 2 (A590): before the final fight, not on a familiar the final fight needs to heal or protect while its HP
-		// would not keep a loss for it - under Snarl it takes all that was yours, and only items and the campsite give it
-		// back; your HP its Tricks heal again there. Unless your HP are at the floor.
-		if (shouldSnarl && !playerCritical && IsInCrucible && CrucibleBoard.Fight != 0
-			&& !CrucibleBoard.IsFinalBattle(CrucibleBoard.Fight)
-			&& ShortForFinal(CurrentPet, familiar!.CurrentHp, LossPerUse(CrucibleBoard.Fight)))
+		// K11 (concept 21, "Zähnefletschen und Campsite nach Bedarf", A590): before the final fight, not on a familiar
+		// the final fight needs to heal or protect while its HP would not keep a loss for it - under Snarl it takes all
+		// that was yours, and only items and the campsite give it back; your HP its Tricks heal again there. Unless
+		// your HP are at the floor.
+		if (shouldSnarl && SparedForFinal(familiar!, playerCritical))
 		{
 			shouldSnarl = false;
-			if (_sparedForFinal != (CrucibleBoard.Fight, CurrentPet))
-			{
-				_sparedForFinal = (CrucibleBoard.Fight, CurrentPet);
-				DefenseTrace.Line($"beastmaster: no Snarl on {CurrentPet} at {familiar.CurrentHp} HP - the final fight needs it to "
-					+ $"heal or protect; a use costs up to {LossPerUse(CrucibleBoard.Fight)} HP here and {FinalLossPerUse} there");
-			}
 		}
 
 		// K9 rule 5: a Snarl by the situation waits while your target comes to you under Enmity Up - whoever provoked.
@@ -871,9 +870,12 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 			}
 		}
 
-		// this unbound usage is for UnnamedStatus_2552, special mech in crucible board 1 fight 1
-		// A582: not on a familiar that is leaving.
-		if (InCombat && !FamiliarLeaving)
+		// Status 2552 rides with the Bone Knight's Directional Parry in the first fight of the first board: attacks from
+		// its front deal 0 (A734), and Snarl turns it to the familiar (concept 21, K9 rule 3). Bound like every Snarl: the
+		// switch and its text ("Off: Snarl is never used", "On: Snarl only on the last horn"), and K11's spare for the
+		// final fight unless your HP are at the floor. A582: not on a familiar that is leaving.
+		if (InCombat && !FamiliarLeaving && FamiliarTankSwap && (!LasthornOnly || OnLastHorn) && Familiar is { } snarlFamiliar
+			&& Player != null && !SparedForFinal(snarlFamiliar, Player.GetHealthRatio() <= PlayerHpFloor))
 		{
 			if (SnarlPvE.CanUse(out act))
 			{
@@ -2342,10 +2344,10 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 		return new HornOption(pet, safe, fitting, damage, trickHeals, Interrupts: interrupts);
 	}
 
-	// K6 (concept 21, "Stufe 4: K6, Hörner im Hornfenster", A562): on a Crucible board the horn screen before each battle
-	// (AgentXBMPetParty active in mode 2). The team in screen order with its HP (SelectedPets, PetCurrentHealth), the chosen
-	// positions in horn order (SelectedPetIds), the battle about to start (the stage list's battle entry); a click on a
-	// team member sends [1, position] to the screen and toggles it (Daedalus 74659a6, recorded 22.10.2026).
+	// K6 (concept 21, "K6: Hörner im Hornfenster", A562): on a Crucible board the horn screen before each battle
+	// (AgentXBMPetParty active in mode 2). The team in screen order with its HP (SelectedPets, PetCurrentHealth), the
+	// chosen positions in horn order (SelectedPetIds), the battle about to start (the stage list's battle entry); a
+	// click on a team member sends [1, position] to the screen and toggles it (Daedalus 74659a6, recorded 22.10.2026).
 	private bool _hornScreenHeldByHand;
 	private int _hornScreenClicks;
 	private DateTime _hornScreenClickAt;
@@ -2499,7 +2501,9 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 			return;
 		}
 
-		if (_hornScreenClicks >= team.Length * Horns.Length)
+		// The worst order needs every horn cleared once and picked once; twice that covers clicks the screen swallows.
+		var worstClicks = 2 * Horns.Length;
+		if (_hornScreenClicks >= 2 * worstClicks)
 		{
 			if (plan != _hornScreenTraced)
 			{
@@ -2752,12 +2756,14 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 	// as large as the largest of the board would leave less than another such use for the final; as long as without them
 	// the horns fill and as many heal or protect as this fight requires. Else the one with the most HP comes back first.
 	// None before a use has been measured.
-	// K11 stage 3 (A643): the Soulkin familiars the reserve keeps for a later battle's interrupt, for the trace.
+	// K11 (concept 21, "Der einzige Unterbrecher für einen späteren Kampf", A643): the Soulkin familiars the reserve
+	// keeps for a later battle's interrupt, for the trace.
 	private static readonly HashSet<BeastmasterPet> InterrupterHeld = [];
 
-	// K11 stage 3 (A643): the only Soulkin familiar of the living team and its HP, when a horn spends One with Nature on
-	// Borrow, the battle about to start has no enemy kind seen casting interruptibly and a battle still reachable on the board
-	// has one (all the board's battles while its ways are unread); else null.
+	// K11 (concept 21, "Der einzige Unterbrecher für einen späteren Kampf", A643): the only Soulkin familiar of the
+	// living team and its HP, when a horn spends One with Nature on Borrow, the battle about to start has no enemy kind
+	// seen casting interruptibly and a battle still reachable on the board has one (all the board's battles while its
+	// ways are unread); else null.
 	private (BeastmasterPet Pet, uint Hp)? SoleInterrupterAhead(uint board,
 		List<(BeastmasterPet Pet, int Position, uint Hp, uint Full, int Rank)> candidates, CrucibleBoard.Enemy[] enemies)
 	{
@@ -2834,10 +2840,10 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 			}
 		}
 
-		// K11 stage 3 (concept 21, A643): the team's only Soulkin familiar - Soul Crush over Borrow, the board's only
-		// interrupt - when a battle still reachable has an enemy kind seen casting interruptibly and this one has none; by
-		// the same measure as the final fight's healers.
-		// The later battle is not known by its row: the largest loss of this session's uses stands for it.
+		// K11 (concept 21, "Der einzige Unterbrecher für einen späteren Kampf", A643): the team's only Soulkin familiar
+		// - Soul Crush over Borrow, the board's only interrupt - when a battle still reachable has an enemy kind seen
+		// casting interruptibly and this one has none; by the same measure as the final fight's healers. The later
+		// battle is not known by its row: the largest loss of this session's uses stands for it.
 		if (SoleInterrupterAhead(board, candidates, enemies) is { } soul
 			&& (soul.Hp < loss || soul.Hp - loss < Math.Max(loss, _largestLossPerUse))
 			&& !reserve.Exists(r => r.Pet == soul.Pet))

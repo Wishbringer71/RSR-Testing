@@ -15,8 +15,9 @@ public partial class CustomRotation
 		Svc.Objects.SearchById(enemy.TargetObjectId) is IBattleChara victim && !victim.IsJobCategory(JobRole.Tank);
 
 	/// <summary>
-	/// Concept 03, "Ein Gegner auf einem Nicht-Tank, während Provozieren abklingt" (A1035): a tank's ranged attack on an enemy
-	/// that attacks a member who is no tank, while Provoke does not come back within this GCD. The tank's own
+	/// Concept 02, "Ein Gegner auf einem Nicht-Tank, während Herausforderung abklingt" (A1035): a tank's ranged attack
+	/// on an enemy that attacks a member who is no tank, while Provoke does not come back within this GCD. The tank's
+	/// own
 	/// <c>ProvokeGCD</c> names its ranged attack; the target is the first provoke candidate in its reach that attacks such a
 	/// member - an enemy to be taken from a co-tank stays Provoke's. The ranged attacks keep the combo (sheet
 	/// <c>PreservesCombo</c>).

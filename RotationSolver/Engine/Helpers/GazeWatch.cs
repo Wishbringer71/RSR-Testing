@@ -13,7 +13,7 @@ using System.Text.RegularExpressions;
 namespace RotationSolver.Engine.Helpers;
 
 /// <summary>
-/// Gazes that reach the player, whether an action would look into one, and turning away before one lands (concept 13,
+/// Gazes that reach the player, whether an action would look into one, and turning away before one lands (concept 03,
 /// "Nicht in einen Blick drehen", "Zeitraum und Wegdrehen" and "Umkehrung und Auge zur Laufzeit", A770, A772, A774, A776).
 /// An action that needs to face its target turns the player towards it when pressed, and the player keeps that heading; a
 /// gaze hits whoever looks at its eye as it lands, an inverted gaze whoever looks away. Every gaze is an eye with a place,
@@ -388,7 +388,7 @@ internal static partial class GazeWatch
 			return null;
 		}
 
-		// A791: the server keeps an action's facing for a while after it (concept 13, "Richtung einer Aktion"), so the safe
+		// A791: the server keeps an action's facing for a while after it (concept 03, "Richtung einer Aktion"), so the safe
 		// facing is chosen against every gaze landing within the lead plus this action's lock.
 		_lastOrientedAction = DateTime.Now;
 		var horizon = ActionManagerEx.CurrentLockTweak?.AbilityWindow(actionId) ?? 0f;
@@ -497,7 +497,7 @@ internal static partial class GazeWatch
 		return !_failedAt.TryGetValue(learned, out var first) || (DateTime.Now - first).TotalSeconds > window;
 	}
 
-	// A783 (concept 13, "Lernen und gestufter Rückfall"): every gaze within the reach when RSR turned, chose a facing or
+	// A783 (concept 03, "Lernen und gestufter Rückfall"): every gaze within the reach when RSR turned, chose a facing or
 	// refused an action.
 	private static void Watch(List<Gazer> gazers, float reach)
 	{
@@ -629,7 +629,7 @@ internal static partial class GazeWatch
 	}
 
 	/// <summary>
-	/// The one rule of learning (A809, concept 13, "Lernen und gestufter Rückfall"), per gaze for the build: nothing learned
+	/// The one rule of learning (A809, concept 03, "Lernen und gestufter Rückfall"), per gaze for the build: nothing learned
 	/// yet - RSR only holds for it, or leaves it where the packet refutes RSR's eye and sense; only holding - a second hit
 	/// after the first's mechanic leaves it; left - stays left. What is learned is read here, never from the pending.
 	/// </summary>

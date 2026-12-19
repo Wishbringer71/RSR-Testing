@@ -24,8 +24,8 @@ public enum CrucibleGoal : byte
 }
 
 /// <summary>
-/// K7 of the Crucible (concept 21, "Stufe 4, zweiter Teil: K7, Kader auf Wunsch", A563): with the team screen open, the
-/// team RSR recommends for the board, and on request the steps that make the team that - one TogglePet at a time.
+/// K7 of the Crucible (concept 21, "K7: Kader auf Wunsch", A563): with the team screen open, the team RSR recommends
+/// for the board, and on request the steps that make the team that - one TogglePet at a time.
 /// </summary>
 public partial class BeastmasterRotation
 {
@@ -1032,7 +1032,8 @@ public partial class BeastmasterRotation
 	/// worth one above the board's rank first, then the higher true rank, then one in the team already. The
 	/// <paramref name="goal"/> (A804) decides the rest: under <see cref="CrucibleGoal.Level"/> familiars that lag behind
 	/// fill the team (A796), under <see cref="CrucibleGoal.Score"/> it shrinks for the score where the measured losses allow
-	/// it (A698, A699), under <see cref="CrucibleGoal.SafeWin"/> it stays at the board's size.
+	/// it (A698, A699, A1062), under <see cref="CrucibleGoal.SafeWin"/> it takes Score's team, smaller only to a size measured
+/// to carry, and strengthens it while it is not measured safe (Z28, A1060, A1062).
 	/// </summary>
 	internal static unsafe List<CrucibleTeamPick> RecommendCrucibleTeam(uint board, CrucibleGoal goal)
 	{
@@ -1271,7 +1272,8 @@ public partial class BeastmasterRotation
 	// a boss, then, where enemies cast interruptibly, a Soulkin, then one by one the familiar that hits the weakness of the
 	// most enemies not yet covered (each enemy of a weakness counts one, shared by the familiars already chosen that hit it);
 	// at equal worth one above the board's rank first, then below it the higher rank, then one in the team already. `core`
-	// counts up to the last pick that covers a weakness anew or is needed as a healer or interrupter (A698).
+	// counts up to the last pick that covers a weakness anew or fills a role the team needs - one of the heals or
+	// protections B5 wants before a boss, or the role of a kin (A698).
 	private static List<TeamCandidate> ChooseTeam(List<TeamCandidate> candidates, int size, Dictionary<uint, int> weight,
 		KinNeeds needs, List<BeastmasterPet> team, out int core, int lowFirstFrom = 0, int fightsFrom = 0,
 		HashSet<BeastmasterPet>? levelFirst = null, TeamHealth? health = null)

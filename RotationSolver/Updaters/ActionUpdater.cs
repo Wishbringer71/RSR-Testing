@@ -187,7 +187,7 @@ internal static partial class ActionUpdater
 			DataCenter.LastPullSeconds = pullSeconds;
 			// A fight joined at load is no pull whose length the next one here can go by (A1033): no territory, no length.
 			DataCenter.LastPullTerritoryId = joined ? 0 : DataCenter.Territory?.Id ?? 0;
-			// A809 (concept 13, "Kampfende"): a fight's gaze registrations end here, also with RSR off after a wipe.
+			// A809 (concept 03, "Kampfende"): a fight's gaze registrations end here, also with RSR off after a wipe.
 			GazeWatch.EndFight();
 			// A820 (concept 03, "Bereit, aber nicht genutzt"): which cooldowns stood ready in this fight and did not come.
 			BurstWatch.EndFight();

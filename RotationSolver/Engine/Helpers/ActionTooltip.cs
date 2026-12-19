@@ -357,7 +357,7 @@ internal static class ActionTooltip
 	/// The potency one hit of <paramref name="actionId"/> deals as its tooltip states it, with its positional met: the
 	/// highest of "a potency of 310" and "370 when executed from a target's flank"; with <paramref name="fury"/>, the
 	/// highest "Fury Potency" (Pouncing Coeurl's "Coeurl's Fury Potency: 460", "Flank Coeurl's Fury Potency: 520") where
-	/// the text states one. False when it states no potency. Concept 14, "Monk: Perfect Balance und das Burstfenster"
+	/// the text states one. False when it states no potency. Concept 01, "Perfect Balance und das Burstfenster"
 	/// (A963): the order of a Solar sequence.
 	/// </summary>
 	public static bool TryHitPotency(uint actionId, bool fury, out float potency)
@@ -467,7 +467,7 @@ internal static class ActionTooltip
 	/// <summary>
 	/// Whether <paramref name="actionId"/> lays a damage area as its own effect: an area that stays where it is laid and
 	/// damages "any enemies who enter" it - Salted Earth, Doton - and not as the additional effect of a hit, as Slipstream's
-	/// windstorm (concept 04, "Schadensflächen erst, wo die Gegner bleiben", A350).
+	/// windstorm (concept 03, "Schadensflächen erst, wo die Gegner bleiben", A350).
 	/// </summary>
 	public static bool LaysDamageArea(uint actionId)
 	{
