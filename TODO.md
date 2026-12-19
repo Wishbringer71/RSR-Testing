@@ -294,14 +294,6 @@ Ort: Verzögerung der Reinigung.
 Nächster Schritt: Loop zur Konstruktion im Konzept, dann Code.
 Konzept 18, „Tarnung: Zufallsverzögerungen“.
 
-### Crucible: Nachsteuerung der Hornwahl rechnet den Schwächentreffer des Auto-Angriffs heraus · N
-
-Ein Begleiter, der die Schwäche des Gegners mit seinem Auto-Angriff trifft, bekommt in der Nachsteuerung einen Faktor
-unter 1, auch wo die Schätzung stimmt; die Hornwahl setzt ihn seltener, obwohl er die Schwäche trifft.
-Ort: Nachsteuern der Hornwahl (K16) mit dem Zuschlag aus K1.
-Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
-Konzept 21, „K16 – Hornwahl lernt aus dem Kampf“.
-
 ### Crucible: Heilung am Ende gegen einen erhaltenen Gegenstandsbonus nach der gelernten Steigung · N
 
 Bei erhaltenem Gegenstandsbonus bleibt ein Heiltrank am Ende des Endkampfs liegen, obwohl seine LP-Punkte nach der

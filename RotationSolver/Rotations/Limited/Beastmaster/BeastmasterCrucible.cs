@@ -68,9 +68,11 @@ public partial class BeastmasterRotation
 	/// K1 over every source (concept 21, A586): the share of <paramref name="profile"/>'s damage whose source strikes
 	/// <paramref name="weakness"/> - its auto-attack, Trick and, on a horn that spends One with Nature on it
 	/// (<paramref name="release"/>), Tempered Release, each with its share of familiar damage (CrucibleBoard), over the
-	/// shares of the sources it has there, Parting Blow among them (it strikes no weakness). 0 for no weakness.
+	/// shares of the sources it has there, Parting Blow among them (it strikes no weakness). 0 for no weakness. With
+	/// <paramref name="measured"/>: only the sources K16 measures per potency, Trick and Release (concept 21, "K16 –
+	/// Hornwahl lernt aus dem Kampf").
 	/// </summary>
-	internal static float WeakShare(FamiliarProfile profile, uint weakness, bool release)
+	internal static float WeakShare(FamiliarProfile profile, uint weakness, bool release, bool measured = false)
 	{
 		if (weakness == 0)
 		{
@@ -78,8 +80,8 @@ public partial class BeastmasterRotation
 		}
 
 		var shares = CrucibleBoard.FamiliarDamageShares;
-		var all = shares.Auto + shares.Trick + shares.Parting + (release ? shares.Release : 0f);
-		var weak = (profile.AutoId != 0 && CrucibleBoard.ElementsOf(profile.AutoId).Contains(weakness) ? shares.Auto : 0f)
+		var all = (measured ? 0f : shares.Auto + shares.Parting) + shares.Trick + (release ? shares.Release : 0f);
+		var weak = (!measured && profile.AutoId != 0 && CrucibleBoard.ElementsOf(profile.AutoId).Contains(weakness) ? shares.Auto : 0f)
 			+ (CrucibleBoard.ElementsOf(profile.TrickId).Contains(weakness) ? shares.Trick : 0f)
 			+ (release && CrucibleBoard.ElementsOf(profile.ReleaseId).Contains(weakness) ? shares.Release : 0f);
 		return all > 0f ? weak / all : 0f;

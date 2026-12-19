@@ -164,6 +164,11 @@ What this release changes in the fight. For the whole distance from upstream, se
   first and the damage items waiting for more enemies expired with the board. Now damage, buff and tome items open
   as many GCDs before the end as all of them and the healing together, plus one for the item to land, and the healing
   keeps its window at the very end, where it counts for your HP.
+- **The horn choice learns from Trick and Release without misjudging auto-attack weaknesses.** The measured damage per
+  potency of a familiar's Trick and Release was set against an estimate that counted its auto-attack too: a familiar
+  whose auto-attack strikes the weakness came out about 8% low, one whose Trick strikes it about 8% high, even where
+  the estimate was right. The measurement now meets the estimate of the same two sources and corrects only their part
+  of the familiar's damage; the auto-attack and Parting Blow keep the estimate.
 
 - **Capture is blocked only by your own Interest Captured mark**, not by another player's.
 - **Rally and Rallying Cheer wait in a chain whose side follows anyway**, as the option text says; only full stacks

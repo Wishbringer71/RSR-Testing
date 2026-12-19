@@ -104,4 +104,73 @@ public sealed partial class BST_Reborn
 
 		return found ? (soul.Value.Pet, soul.Value.Hp, need) : null;
 	}
+
+	// K6, K14 (A662): a familiar as the horn choice weighs it on a board - its share of HP, synced rank, whether its HP
+	// outlast the largest loss of a use on this board, and its feed: damage times its feed's pace (damage dealt, haste,
+	// critical hit rate; A830), the loss times (1 - its Damage Taken). The same for the battle about to start and for the
+	// final fight's plan.
+	private HornOption BoardOption(BeastmasterPet pet, HornOrder horn, bool boss, int pack, CrucibleBoard.Enemy[] enemies,
+		uint hp, uint full, int rank, uint battle = 0)
+	{
+		var (dealt, taken) = FeedFactors(pet);
+		var option = Option(pet, horn, boss, pack, enemies, battle);
+		return option with
+		{
+			// K16 (A711, A1225): the part of the estimate its Trick and Release carry corrected by the familiar's measured
+			// damage per potency in this fight against what the estimate expects of those two, over the same ratio of the
+			// others measured there; its auto-attack and Parting Blow keep the estimate.
+			Damage = option.Damage * dealt * Corrected(MeasuredPart(pet, horn, enemies),
+				CrucibleBoard.FamiliarHitFactor(battle, pet, familiar => ExpectedPerPotency(familiar, enemies))),
+			Health = hp / (float)full,
+			Rank = rank,
+			Lasts = LossPerUse(battle) is var loss && (loss == 0u || hp > loss * taken),
+		};
+	}
+
+	// K16 (A711, A1225): the factor the estimate lays on the potency of a familiar's measured sources, Trick and Release,
+	// against these enemies - the weakness bonus on the share of those two that strikes each enemy's weakness; the
+	// auto-attack is not measured per potency and stays out of it.
+	private static float ExpectedPerPotency(BeastmasterPet pet, CrucibleBoard.Enemy[] enemies)
+	{
+		if (FamiliarOf(pet) is not { } familiar || enemies.Length == 0)
+		{
+			return 1f;
+		}
+
+		var weak = 0f;
+		foreach (var enemy in enemies)
+		{
+			weak += WeakShare(familiar, enemy.Weakness, true, measured: true);
+		}
+
+		return 1f + (CrucibleBoard.WeaknessBonus * weak / enemies.Length);
+	}
+
+	// K16 (A1225): the share of a familiar's estimated damage on this horn that its Trick and Release carry - their shares
+	// of familiar damage with the bonus of the weakness they strike, over all its sources with theirs (K1); 1 while the
+	// shares are unknown or there are no enemies to weigh.
+	private float MeasuredPart(BeastmasterPet pet, HornOrder horn, CrucibleBoard.Enemy[] enemies)
+	{
+		var shares = CrucibleBoard.FamiliarDamageShares;
+		var release = EffectiveNature(horn) == OneWithNatureOrder.Tempered;
+		var measured = shares.Trick + (release ? shares.Release : 0f);
+		var all = measured + shares.Auto + shares.Parting;
+		if (FamiliarOf(pet) is not { } familiar || enemies.Length == 0 || measured <= 0f || all <= 0f)
+		{
+			return 1f;
+		}
+
+		float weakMeasured = 0f, weakAll = 0f;
+		foreach (var enemy in enemies)
+		{
+			weakMeasured += WeakShare(familiar, enemy.Weakness, release, measured: true);
+			weakAll += WeakShare(familiar, enemy.Weakness, release);
+		}
+
+		var bonus = CrucibleBoard.WeaknessBonus;
+		return measured * (1f + (bonus * weakMeasured / enemies.Length)) / (all * (1f + (bonus * weakAll / enemies.Length)));
+	}
+
+	// K16 (A1225): the estimate with the measured factor on the part its measured sources carry, the rest as estimated.
+	private static float Corrected(float part, float factor) => (part * factor) + 1f - part;
 }

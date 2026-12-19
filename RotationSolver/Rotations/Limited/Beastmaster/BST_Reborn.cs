@@ -2519,44 +2519,6 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 		return candidates;
 	}
 
-	// K6, K14 (A662): a familiar as the horn choice weighs it on a board - its share of HP, synced rank, whether its HP
-	// outlast the largest loss of a use on this board, and its feed: damage times its feed's pace (damage dealt, haste,
-	// critical hit rate; A830), the loss times (1 - its Damage Taken). The same for the battle about to start and for the
-	// final fight's plan.
-	private HornOption BoardOption(BeastmasterPet pet, HornOrder horn, bool boss, int pack, CrucibleBoard.Enemy[] enemies,
-		uint hp, uint full, int rank, uint battle = 0)
-	{
-		var (dealt, taken) = FeedFactors(pet);
-		var option = Option(pet, horn, boss, pack, enemies, battle);
-		return option with
-		{
-			// K16 (A711): the estimate corrected by the familiar's measured damage per potency in this fight against what the
-			// estimate expects of it, over the same ratio of the others measured there.
-			Damage = option.Damage * dealt * CrucibleBoard.FamiliarHitFactor(battle, pet, familiar => ExpectedPerPotency(familiar, enemies)),
-			Health = hp / (float)full,
-			Rank = rank,
-			Lasts = LossPerUse(battle) is var loss && (loss == 0u || hp > loss * taken),
-		};
-	}
-
-	// K16 (A711): the factor the estimate lays on a familiar's potency against these enemies - the weakness bonus on the
-	// share of its damage that strikes each enemy's weakness, as Option counts it with its Release.
-	private static float ExpectedPerPotency(BeastmasterPet pet, CrucibleBoard.Enemy[] enemies)
-	{
-		if (FamiliarOf(pet) is not { } familiar || enemies.Length == 0)
-		{
-			return 1f;
-		}
-
-		var weak = 0f;
-		foreach (var enemy in enemies)
-		{
-			weak += WeakShare(familiar, enemy.Weakness, true);
-		}
-
-		return 1f + (CrucibleBoard.WeaknessBonus * weak / enemies.Length);
-	}
-
 	// K14 (A631, A662): the final fight's plan from these candidates - the choice its horn screen makes with them - for the
 	// campsite, the feed and the reserve (K11); false where the board has no final fight in the sheets. While a campsite can
 	// still come, every familiar counts as outlasting a use (its HP may yet be restored, and the plan says whom to restore);

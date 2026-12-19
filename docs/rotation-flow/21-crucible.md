@@ -5088,10 +5088,13 @@ an keinem Ausgang, und gleiche Werte entscheidet der Zufall der Reihenfolge.
   die Zeit zwischen erstem und letztem Treffer teilen und den besten Wert halten. Ein Begleiter, der nur für Entfesseln
   und Scheidenden Schlag kommt, läge weit über dem, der bleibt, und zwei Treffer kurz nacheinander ergäben beliebig
   hohe Werte – das Maß belohnte die Rolle, die B3 dem Begleiter mit der schwächeren Dressur gibt.
-- *Nachsteuern:* Die Schätzung rechnet je Begleiter Potenz mal einem Zuschlag für die Schwäche. Für jeden im Kampf
-  gemessenen Begleiter bildet RSR das Verhältnis gemessen zu geschätzt (Schaden je Potenz über dem Zuschlag der
-  Schätzung) und multipliziert die Schadenswertung eines Begleiters mit seinem Verhältnis über dem Mittel der
-  Verhältnisse aller dort gemessenen. Trifft die Schätzung, ist der Faktor 1; trifft ein Begleiter eine Schwäche, die
+- *Nachsteuern:* Die Schätzung rechnet je Begleiter Potenz mal einem Zuschlag für die Schwäche über alle Quellen (K1).
+  Gemessen sind nur Dressur und Entfesseln. Für jeden im Kampf gemessenen Begleiter bildet RSR deshalb das Verhältnis
+  gemessen zu geschätzt mit dem Zuschlag dieser beiden Quellen allein (Schaden je Potenz über 1 + Bonus × Anteil von
+  Dressur und Entfesseln, der die Schwäche trifft) und setzt es über das Mittel der Verhältnisse aller dort gemessenen.
+  Dieser Faktor wirkt nur auf den Teil der Schadenswertung, den Dressur und Entfesseln tragen – ihr Anteil am Schaden
+  des Begleiters (K1), je mit dem Zuschlag ihrer Schwächentreffer, über dem ganzen –; Auto-Angriff und Scheidender
+  Schlag behalten die Schätzung aus K1. Trifft die Schätzung, ist der Faktor 1; trifft ein Begleiter eine Schwäche, die
   sie ihm nicht anrechnet, oder steht er unter dem Rang des Bretts, weicht er ab. Je Begleiter zählen die Treffer
   seines jetzigen Rangs, sonst die des nächsten darunter („Gelernte Werte und der Rang der Begleiter"). Ungemessene
   behalten die Schätzung, ebenso ein Kampf mit nur einem gemessenen Begleiter. Sicherheit (übersteht einen Einsatz,
@@ -5100,13 +5103,18 @@ an keinem Ausgang, und gleiche Werte entscheidet der Zufall der Reihenfolge.
   Treffern schwankt der Faktor noch. Preis: In den ersten Läufen kann ein Begleiter mit Glück vorn liegen; jeder
   weitere Treffer zieht den Wert zum Mittel.
 - *Gegenthese 2 – Der Auto-Angriff fehlt:* Er hat keine Potenz im Blatt und wird nicht je Potenz gemessen; im Zuschlag
-  der Schätzung zählt er aber mit (*K1 über alle Schadensquellen*). Nicht widerlegt: Das Verhältnis teilt einen
-  Messwert ohne Auto-Angriff durch einen Zuschlag mit ihm. Ein Begleiter, dessen Schwächentreffer aus dem Auto-Angriff
-  kommt (Fliegenfalle gegen die Milben, Cu Sith gegen die Seelenlose), bekommt einen Faktor unter 1, auch wo die
-  Schätzung stimmt, und die Hornwahl setzt ihn seltener. *Offen, mit Preis* (TODO, „Crucible: Nachsteuerung der
-  Hornwahl rechnet den Schwächentreffer des Auto-Angriffs heraus“): Konstruktion: im Nenner nur der Zuschlag der
-  gemessenen Quellen (Dressur und Entfesseln), das Verhältnis nur auf deren Teil der Wertung, Auto-Angriff und
-  Scheidender Schlag mit der Schätzung aus K1; Preis: keiner im Kampf, nur ein zweiter Zuschlag in der Rechnung.
+  der Schätzung zählt er mit (*K1 über alle Schadensquellen*). Teilte das Verhältnis den Messwert ohne Auto-Angriff
+  durch den Zuschlag mit ihm, bekäme ein Begleiter, dessen Schwächentreffer aus dem Auto-Angriff kommt (Fliegenfalle
+  gegen die Milben, Cu Sith gegen die Seelenlose), einen Faktor unter 1, auch wo die Schätzung stimmt, und die
+  Hornwahl setzte ihn seltener. Ein Beispiel mit dem Rückfall der Anteile (*K1*): trifft nur der Auto-Angriff die
+  Schwäche, wäre der Zuschlag über alle Quellen 1 + Bonus × Anteil des Auto-Angriffs, der Messwert aber ohne ihn; sein
+  Verhältnis läge um diesen Zuschlag unter dem der anderen. Umgekehrt läge ein Begleiter, dessen Dressur die Schwäche
+  trifft, über dem der anderen: Der Zuschlag über alle Quellen verdünnt ihren Schwächentreffer mit den Anteilen von
+  Auto-Angriff und Scheidendem Schlag, der Messwert trägt ihn ganz. Widerlegt durch die Konstruktion unter *Nachsteuern*:
+  Zähler und Nenner zählen dieselben Quellen, und der gemessene Faktor trifft nur deren Teil der Wertung.
+  *Verbleibender Preis:* Der Nenner wiegt Dressur und Entfesseln nach ihren Anteilen über alle Begleiter (K1), auch
+  in einem Kampf, in dem ein Begleiter nur Dressur zeigte (ein Horn ohne Entfesseln). Haben beide dasselbe Element,
+  ist das ohne Folge; sonst verschiebt es den Nenner höchstens um den Bonus mal dem Anteil des Entfesselns.
 - *Gegenthese 3 (ausgeliefert, und nichts ändert sich):* Ein Begleiter, den RSR nie setzt, wird nie gemessen. Er
   behält die Schätzung, und wo sie gleichauf liegt, entscheidet die Reihenfolge.
 - *Optionen:* (0) Nullvariante: die Schätzung allein, ohne Messung – das Fehlerbild seiner Meldung: Die Läufe 2 und 3
@@ -5115,13 +5123,14 @@ an keinem Ausgang, und gleiche Werte entscheidet der Zufall der Reihenfolge.
   statt der Schätzung: Gemessene und ungemessene Begleiter stünden auf zwei Skalen; das Verhältnis über dem Mittel
   hält beide auf der Skala der Schätzung.
   *Abwägung im Kampf:* (B) stärkt: Ein Begleiter, der eine Schwäche trifft, die die Schätzung nicht kennt, steigt mit
-  jedem Treffer. Schwäche: Der Auto-Angriff fehlt in der Messung (*Gegenthese 2*). Chance: Ein Begleiter unter dem Rang
+  jedem Treffer. Schwäche: Der Auto-Angriff fehlt in der Messung; er behält die
+  Schätzung (*Gegenthese 2*). Chance: Ein Begleiter unter dem Rang
   des Bretts zeigt sich im Verhältnis. Bedrohung: Streuung nach wenigen Treffern (*Gegenthese 1*). (0) lässt bei
   gleichen Werten die Reihenfolge entscheiden, (A) belohnt die Rolle statt des Schadens, (C) mischt zwei Skalen. Es
   überwiegt (B).
   *Falsifikation:* (1) *Kein Defekt:* widerlegt durch die drei Läufe auf Brett 1
-  (*Im Kampf*). (2) *Option falsch:* *Gegenthese 1* (Preis in den ersten Läufen) und *Gegenthese 2* (nicht widerlegt,
-  TODO). (3) *Gegenthese 3*.
+  (*Im Kampf*). (2) *Option falsch:* *Gegenthese 1* (Preis in den ersten Läufen) und *Gegenthese 2* (widerlegt durch
+  die Konstruktion, Preis dort). (3) *Gegenthese 3*.
 - *Anzeige und Spur:* Reiter „Crucible familiars" unter den gelernten Werten (Kampf, Begleiter, Schaden je Potenz,
   gemessene Potenz); je Kampfende eine Zeile „crucible fight …: familiar damage per potency".
 - *Alle Brettläufe in seinen Mitschnitten (11.11. bis 05.12.2026, A1011):*

@@ -39119,6 +39119,27 @@ Stärkung zählt je Art getrennt“. Konzept 21, „Über das Brett“, *Gemeins
   widerlegt, wenn sie fehlen. Sie prüft, dass das gemeinsame Fenster läuft, nicht die Reihenfolge der Gegenstände.
 - *Prüfgrad:* statisch (Code), Compile, Prüfskripte; Laufzeit nicht beobachtet.
 
+### A1225 · Crucible: Nachsteuerung der Hornwahl nur über die gemessenen Quellen (19.12.2026)
+
+Auftrag „todo im vollen loop abarbeiten“, Beastmaster-Vorrang; TODO „Crucible: Nachsteuerung der Hornwahl rechnet den
+Schwächentreffer des Auto-Angriffs heraus“. Konzept 21, „K16 – Hornwahl lernt aus dem Kampf“, *Nachsteuern* und
+*Gegenthese 2*.
+- *Ursache am Code:* `ExpectedPerPotency` rechnete den Zuschlag der Schwäche über alle Quellen (`WeakShare` mit
+  Auto-Angriff und Scheidendem Schlag), gemessen werden je Potenz nur Dressur und Entfesseln; `BoardOption` legte den
+  Faktor auf die ganze Schadenswertung.
+- *Modell (Notizordner `k16/model.py`, Rückfallanteile 0,32/0,18/0,19/0,32, Bonus 0,27 und 0,5):* Verhältnis eines
+  Begleiters mit stimmender Schätzung bisher 0,92 (nur Auto-Angriff trifft die Schwäche), 1,08 (nur Dressur), 1,07
+  (alle Quellen), 1,00 (keine); bei Bonus 0,5: 0,86, 1,14, 1,12, 1,00. Neu in allen Fällen 1,00. Der Fehler wirkte
+  also in beide Richtungen, nicht nur gegen den Auto-Angriff.
+- *Umsetzung:* `WeakShare` mit `measured` (nur Dressur und Entfesseln); `ExpectedPerPotency` nutzt ihn;
+  `MeasuredPart` gibt den Anteil der Schätzung, den Dressur und Entfesseln tragen (Anteile aus K1 je mit dem Zuschlag
+  ihrer Schwächentreffer, Entfesseln nur auf einem Horn mit „Tempered“); `Corrected` legt den Faktor nur darauf.
+- *Verworfen:* Nullvariante; den Auto-Angriff je Treffer mitmessen (er hat keine Potenz im Blatt).
+- *Preis:* Der Nenner wiegt Dressur und Entfesseln nach ihren Anteilen über alle Begleiter, auch wo ein Begleiter nur
+  Dressur zeigte; ohne Folge bei gleichem Element.
+- *Prüfgrad:* statisch (Code), Modell, Compile, Prüfskripte; Laufzeit nicht beobachtet. Keine Vorhersage: Die Antwort
+  liegt in der Rechnung (Zähler und Nenner zählen dieselben Quellen), und keine Spurzeile trägt den Faktor.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
