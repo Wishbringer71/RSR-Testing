@@ -38008,6 +38008,92 @@ außerhalb der Grenzen der Unterbrechung“.
   den Gegnern der Regel“ (C280), der Code zählte ihn. Im ersten Entwurf des Konzepttexts zu 08-10 standen Lageverweise
   („folgender Absatz“) und ein Verweis auf eine Absatzmarke; vor dem Commit entfernt.
 
+### A1197 · Schritt 3: Code gegen Konzepte 15, 16, 18, 22, 23, 10 Funde geprüft (19.12.2026)
+
+Schritt 3 seines Auftrags vom 16.12.2026, am Stand 148cf8b5d: die Konzepte 15, 16, 18, 22 und 23 gegen den Code; jeden
+der 10 Funde (15-D1, 18-D2 bis 18-D5, 22-D6, 22-D7, 23-D8 bis 23-D10) habe ich selbst am Code geprüft und eingeordnet
+(K: das Konzept beschrieb den Code falsch, C: der Code wich vom Konzept oder vom Text der Einstellung ab). Konzept vor
+Code, je Fund in getrennten Aufrufen. Dazu drei Konzeptstellen in 22 und je eine in 11 und 13, die auf meinen
+Arbeitsschritt verwiesen („am Code prüft es Schritt 3“) statt den Sachstand zu nennen.
+- *Umfang:* Konzept 15, 16, 18, 22, 23 je ganz gegen den Code; Konzept 16 ohne Fund. Die fünf Verweise auf „Schritt 3“
+  in den Konzepten 11, 13 und 22 sind alle, die die Suche über `docs/` fand (`grep -rn "Schritt 3" docs/`, danach leer).
+  Die Verweise auf Schritt 3 in `TODO.md` stehen als nächste Schritte offener Punkte und bleiben, bis ihr Punkt
+  bearbeitet ist.
+- *K, 15-D1 Shake It Off:* Konzept 15 sagte, RSR warte nur ohne Damnation, Vengeance oder Bloodwhetting.
+  `WAR_Reborn.TankProtection.cs` hält ihn im Heilpfad dazu bei einem angekündigten Raidwide nach dem Ende seiner
+  Barriere und vor seiner Rückkehr (A245) und in jedem Pfad, solange der Plan eines gemessenen Tankbusters eine
+  Minderung braucht, die er aufhöbe, Raw Intuition und Thrill of Battle eingeschlossen, außer der Raidwide kostet die
+  Gruppe mehr (`HoldShakeItOffInHeal`, `ShakeItOffTakesNeeded`). Berichtigt mit Verweis auf Konzept 09, „Andere Pfade,
+  die dem Plan ein Glied nehmen“.
+- *K, 18-D2 bis 18-D4:* Konzept 18 zitierte die Beschriftung von `TargetHostileType` in einer älteren Fassung; jetzt
+  „All targets in range of any action (tanks, AutoDuty)“. Die Senkung der Heilschwellen durch einen vollen HoT ist nicht
+  einheitlich 10 Punkte: Zauber 65 auf 55 (Einzel und Fläche), Fähigkeit Einzel 70 auf 65, Fähigkeit Fläche 75 auf 55
+  (`Configs.cs`). Swiftcast für Schaden ab Werk nimmt nicht nur der Piktomant, auch der Schwarzmagier („Use Swiftcast +
+  Transpose for instant Blizzard III“, „Use Swiftcast for movement“); beide haben keine Wiederbelebung, die Rückhaltung
+  für die Wiederbelebung gilt deshalb nur für Jobs, die mit Swiftcast wiederbeleben, so steht es jetzt auch im Kriterium
+  der Anforderungstabelle.
+- *C, 18-D5 „Stop healing when enemies will die within“:* Der Text sagt „In combat, automatic healing stops when the
+  enemies' average time to kill is below this“, ohne Ausnahme für Heiler. `StateUpdater.CanUseHealAction` nahm Heiler
+  seit c6a0a40ce (05.09.2026) aus: Damals hing die Option unter `UseHealWhenNotAHealer`, und ohne Gefahrenausnahme fiel
+  der gemeldete Ausfall – der Weißmagier wirkte Sanctus, während der Tank unter 20 % stand. Upstream a1013370d änderte
+  später Text und Ort, der Ausschluss blieb. Der Text bindet; gebaut: die Sperre gilt für jede Rolle und weicht, sobald
+  `AreaDefenseDanger` Gefahr meldet (ein lebendes Mitglied in Gefährdungsklasse 1 oder ein angekündigter Flächentreffer,
+  der eines dorthin brächte). Im Kampf: Am Ende eines Rudels spart der Heiler GCDs und MP für Heilungen, die der Tod der
+  Gegner überflüssig macht; der gemeldete Ausfall kehrt nicht zurück, weil die Gefahr die Sperre aufhebt. Preis: Ein
+  Mitglied knapp über Gefährdungsklasse 1 bekommt am Rudelende keine Heilung, bis es hineinfällt oder die Gegner
+  sterben. Der TODO-Eintrag „Stop healing when enemies will die within: keine Gefahrenausnahme“ ist entfernt; Konzept 06
+  und 18 nachgezogen.
+- *K, 22-D6 und 22-D7:* Konzept 22 sagte, der Ersatz gelte nur für einen Füllzauber, der als Beispiel („such as“)
+  genannt ist, und „gelernt“ heiße freigeschaltet. `BlueMageCarnivaleSet` ersetzt den ersten Zauber jedes Füllpunkts,
+  auch eines Punkts, der eine Art nennt wie Stufe 6 („An AOE filler spell and a Lightning filler spell“, Electrogenesis;
+  Blue Academy 0f5aaf1, Führer 06, Zeile 13, Klon gegen seinen Remote gemessen); gelernt heißt `IsQuestUnlocked` und
+  `EnoughLevel`. Der Code war richtig. Das Zitat steht mit Quelle in `doc_quotes_foreign.json`, weil es nicht im Code
+  steht.
+- *K, Verweise auf den Arbeitsschritt:* Konzept 22 trug dreimal „am Code prüft es Schritt 3“, Konzept 11 (W5) „statisch
+  am Code (Schritt 3)“, Konzept 13 (F6) „ob `DefenseTrace.log` diesen Weg nennt, prüft Schritt 3“. Am Code geprüft und
+  als Sachstand gefasst: der Vorschlag (`Propose`) wie beschrieben; „Apply“ ersetzt vom letzten Platz an nur einen
+  Zauber, den weder ein Punkt der Stufe nennt noch der Vorschlag als Ersatz enthält (`FreeSlot` – das Konzept nannte den
+  Ersatz nicht); die Immunitätssperre liest Element und Angriffsart (`MaskedCarnivaleHelper.ResistanceTo`);
+  `HasLivingRaiser` zählt mit `healersOnly` nur Heiler ab `RaiseLevel`; der Weg des großen unterbrechbaren Casts
+  schreibt keine Zeile in `DefenseTrace.log`, die Flächenliste markiert die Aktion (`MitigatedInterruptibleCast`).
+- *K, 23-D8 Spur der Verlängerung:* Konzept 23 nannte als Messweg „deep dungeon: sleep renewed …“; die Spur schreibt
+  „deep dungeon: sleep chosen for X (kind …) with Y: …“ mit dem Grund „renewed, … s of its sleep left“
+  (`DeepDungeonCrowd.NoteChosen`). Berichtigt an beiden Stellen.
+- *C, 23-D9 Ausschlüsse der Verlängerung:* Konzept 23 verlangt für die Verlängerung dieselben Ausschlüsse wie für den
+  ersten Schlaf. Der Code prüfte bei der Verlängerung nur `CanSleep` (Grenze der Art, ruhende Gegner im Bereich, ein
+  noch nicht sichtbarer Druck), nicht `StaysAsleep`: kein Treffer eines Mitspielers in der letzten GCD-Länge, kein vor
+  Ablauf beendeter Schlaf von RSR in diesem Kampf (G7: „nicht erneut eingeschläfert“), kein Schaden über Zeit, nicht
+  sterbend. Nicht bekämpft gilt für jeden gehaltenen Schläfer schon durch `IsHeldAsleep`. Im Kampf: Legte der Spieler
+  einen Gegner von Hand schlafen, den G7 ausschließt, oder trug ein Schläfer einen DoT, verlängerte RSR den Schlaf, und
+  der GCD ging ohne Wirkung. Gebaut: die Verlängerung prüft `StaysAsleep` wie der erste Schlaf; Konzept 23 nennt die
+  Ausschlüsse jetzt einzeln.
+- *C, 23-D10 Druck ohne RSR:* Konzept 23 sagte, die Regel merke sich den Gegner eines Drucks „von ihr oder von ihm“ bis
+  sein Status erscheinen konnte, und jeder Druck stehe in der Spur. `DeepDungeonCrowd.RecordPress` läuft nur aus
+  `BaseAction.Use`, also für Drücke über RSR (Regel, Schlaf gegen ein Wirken, ein abgefangener Druck des Spielers). Ein
+  Druck, den das Spiel ohne RSR ausführt, galt nur während seines Wirkens als gedrückt (`IsPending` liest das eigene
+  Wirken), zwischen dem Ende des Wirkens und dem Erscheinen des Status nicht, und die Spur schrieb ihn nicht. Gebaut:
+  `NoteSleepCast` hält den Gegner eines eigenen Schlafwirkens bis einen GCD nach dessen Ende und schreibt ein Wirken,
+  das kein Druck über RSR vorgemerkt hat, als „deep dungeon: sleep cast without RSR on X (kind …)“. Im Kampf: Der
+  nächste GCD wählt den Gegner eines Schlafs von Hand nicht ein zweites Mal, bevor sein Status sichtbar ist.
+- *Prüfgrad:* Konzeptstellen statisch am Code gelesen; Build 0 Fehler (1 Warnung RS005, bestand vorher),
+  `run_ci_checks.py` 78 Schritte, 0 fehlgeschlagen. Laufzeitbeobachtung keine; für 18-D5 und 23-D9/D10 liegt kein
+  Mitschnitt mit dem neuen Build vor.
+- *Vorhersage:* (1) 18-D5, ACT-Mitschnitt, jeder Inhalt mit Rudeln, Heiler: Fällt die mittlere Zeit bis zum Tod des
+  Rudels unter 8 s, wirkt der Heiler keine automatische Heilung (Zeilen 21/22 seiner Id mit einer Heilaktion), außer ein
+  Mitglied steht dabei in Gefährdungsklasse 1 oder ein angekündigter Flächentreffer brächte eines dorthin; eine Heilung
+  bei vollen Mitgliedern am Rudelende widerlegt es. (2) 23-D10, `DefenseTrace.log` und ACT, Tiefe Gewölbe, Heiler oder
+  Magier mit Schlafregel: Auf eine Zeile „deep dungeon: sleep cast without RSR on X“ folgt binnen eines GCD nach dem
+  Ende des Wirkens kein zweiter Schlaf auf denselben Gegner (ACT 20/21); ein zweiter widerlegt es. (3) 23-D9: Keine
+  Zeile „sleep chosen for X … renewed“ für einen Gegner, den dieselbe Sitzung zuvor mit „sleep broken“ markiert hat.
+  Maschinenlesbar nicht eingetragen: Jede der drei verknüpft zwei Zeilen oder zwei Dateien, `evaluate_predictions.py`
+  urteilt je Zeile.
+- *Eigene Fehler:* Die Arbeitsliste ordnete 23-D9 und 23-D10 als Konzeptfehler (K) ein; erst die Prüfung gegen G7 und
+  gegen den Weg eines Drucks ohne RSR zeigte, dass der Code vom Konzept abwich. Fünf Verweise auf „Schritt 3“ standen
+  seit Schritt 1 in den Konzepten 11, 13 und 22, obwohl Verweise auf Arbeitsschritte im Konzept nicht stehen dürfen;
+  zwei davon gehörten zu Gruppen, die schon abgeschlossen waren (Konzept 13 in A1192, Konzept 11 in A1193), und blieben
+  dort unbemerkt. Der erste Lauf der Prüfungen schlug an D3 an (Zitat aus der Blue Academy ohne Eintrag), der erste
+  Build an einem fehlenden `using`; beide vor dem Commit behoben.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
@@ -38443,3 +38529,4 @@ geben den Stand vom 14.10.2026 wieder.
 | C278 | Konzept 03, Limit Break der Heiler (Stand 3c8cbf877): „im Spiel: „Raise at level 3"“ | Widerrufen in A1186: kein Spieltext; der Wirktext von Pulse of Life (208) sagt „including ones KO'd“. | Konzept 03, „Heiler“ im Limit Break |
 | C279 | Konzept 03, „Bewegungsaktionen: Landepunkt, Bewegungstyp, Zielwahl“, und TODO „Fernangriff nach einem Sprung: Unmend, Sprung nach vorn ohne Nahkampf, Hell's Ingress“ (Stand 9fa50ceef): „Unmend ist ohne Grund nicht markiert“ | Widerrufen in A1195: Upstream 94f91a16e (31.05.2026) nahm den Typ im selben Commit heraus, der die Eröffnung mit Unmend vor dem Pull einführte; ohne den Typ fällt sie auch aus der Nahkampfreichweite. | Konzept 03, „Bewegungsaktionen: Landepunkt, Bewegungstyp, Zielwahl“ |
 | C280 | Konzept 10, „Umfang der Sperre“ und „Die Gegenrichtung: der Weißmagier hält Sanctus zurück“ (Stand 8215d962d): die Sperre gelte, „solange die Barriere im Gruppenpull auf dem Dunkelritter steht“, und „Ein Boss zählt nicht zu den Gegnern der Regel“ | Widerrufen in A1196: Gesperrt wird bei einer Barriere auf jedem Mitglied, Abtausch, Oblation auf sich und Dark Mind nur bei der eigenen; die Sanctus-Sperre zählt Gegner im Wirkradius, ein Boss zählt dort mit |
+| C281 | Konzepte 15, 18, 22, 23 (Stand 148cf8b5d): RSR halte Shake It Off nur bei Damnation, Vengeance oder Bloodwhetting zurück; ein voller HoT senke jede Heilschwelle um 10 Punkte; nur der Piktomant nehme Swiftcast ab Werk für Schaden; der Ersatz in der Masked Carnivale gelte nur für ein Beispiel, gelernt heiße freigeschaltet; die Spur schreibe „sleep renewed“ und jeden Druck eines Schlafs | Widerrufen in A1197: Shake It Off hält auch für den Plan eines Tankbusters und vor einem Raidwide; die Senkung beträgt 10, 5 oder 20 Punkte je Art; auch der Schwarzmagier; Ersatz für den ersten Zauber jedes Füllpunkts, gelernt heißt freigeschaltet und auf Stufe; die Spur schreibt „sleep chosen … renewed“, und einen Druck ohne RSR schreibt sie erst seit A1197 |

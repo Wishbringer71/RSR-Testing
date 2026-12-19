@@ -174,8 +174,12 @@ public partial class CustomRotation
 
 				var left = sleeper.StatusTime(false, StatusID.Sleep);
 				// On an equal rest the lower id, as for a first sleep below: one sleep of the caster's lands on several at once.
+				// The exclusions of a first sleep hold here too (concept 23, G5): a sleeper hit by the party within the last
+				// GCD, one whose sleep of RSR's broke early this fight (G7), or one taking damage over time wakes before its
+				// renewed sleep runs out or is not to be slept again - the renewal would be a GCD without effect.
 				if (left <= 0f || left > renewBy || left > renewLeft
-					|| (left == renewLeft && renew != null && sleeper.GameObjectId > renew.GameObjectId) || !CanSleep(sleeper, sleep))
+					|| (left == renewLeft && renew != null && sleeper.GameObjectId > renew.GameObjectId)
+					|| !StaysAsleep(sleeper) || !CanSleep(sleeper, sleep))
 				{
 					continue;
 				}
@@ -248,8 +252,9 @@ public partial class CustomRotation
 		return true;
 	}
 
-	// Whether a sleep on this awake attacker holds: not fought (the next attack wakes it), not about to die, no damage over
-	// time (its next tick wakes it), and its kind can still be slept.
+	// Whether a sleep on this attacker, awake or renewed, holds: not fought (the next attack wakes it), not about to
+	// die, no damage over time (its next tick wakes it), not hit by the party within the last GCD and not woken early
+	// this fight (G7), and its kind can still be slept.
 	private static bool StaysAsleep(IBattleChara enemy)
 	{
 		return !DeepDungeonCrowd.IsFought(enemy) && !enemy.IsDying() && !DeepDungeonCrowd.TakesDamageOverTime(enemy)

@@ -516,8 +516,9 @@ Buff nur, wo das keinen Einsatz kostet“.
 
 ### Release-Text seit 7.5.8.25+wsh1 nicht fortgeschrieben · N
 
-`docs/fork-changes-since-last-release.md` nennt nur die Änderungen aus Schritt 3 zu Konzept 08 und 10; die
-Verhaltensänderungen der übrigen Gruppen von Schritt 3 (A1186 bis A1195) und der Arbeit davor fehlen. Im Kampf ändert
+`docs/fork-changes-since-last-release.md` nennt nur die Änderungen aus Schritt 3 zu den Konzepten 08, 10, 18 und
+23 (A1196, A1197); die Verhaltensänderungen der übrigen Gruppen von Schritt 3 (A1186 bis A1195) und der Arbeit davor
+fehlen. Im Kampf ändert
 das nichts, aber das nächste Release beschriebe sein Verhalten unvollständig.
 Ort: `docs/fork-changes-since-last-release.md`.
 Nächster Schritt: je Commit seit 31edb33e4 die Wirkung im Kampf erheben und eintragen; vor dem nächsten Release.
@@ -1672,14 +1673,6 @@ oder 0,5 bis 1 s je Fall kostet.
 Ort: „Stop casting when the target dies“.
 Nächster Schritt: in seinen Mitschnitten messen, dann Konzept.
 Konzept 18, „Tarnung: Zufallsverzögerungen“.
-
-### Stop healing when enemies will die within: keine Gefahrenausnahme · N
-
-Ein Tank oder Damage Dealer bei niedriger Gesundheit hält seine Selbstheilung zurück, solange die Gegner bald sterben,
-während sie weiter treffen; ohne lebenden Heiler kann er am Ende eines Rudels sterben.
-Ort: `StateUpdater`.
-Nächster Schritt: Loop zur Konstruktion im Konzept, Code in Schritt 3.
-Konzept 18, „Heilung“.
 
 ### Crucible: Gerufene enden mit dem Hauptgegner · N
 

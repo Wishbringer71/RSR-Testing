@@ -72,7 +72,7 @@ mit ihr mehr Zauber und Überheilung (Abschnitt „Heilung").
 | Eine Verzögerung ist wählbar nur unter der Schwelle, an der sie zu spät käme (seine Vorgabe, 03.11.2026) | Unterbrechung bei einem GCD Rest sofort; Provokation beim Gegner eines Mit-Tanks in Gefahr ohne Verzögerung, sonst höchstens bis zum ersten Treffer auf ein anderes Mitglied; Reinigung eines Zustands, der innerhalb eines GCD abläuft, sofort | „Tarnung: Zufallsverzögerungen“, „Unterbrechung und Provokation“ | A500 | unbelegt |
 | „es soll ja nicht großartig überheilt werden, die spieler sollen nie richtig in gefahr geraten“; Einstellungen belassen, wenn das neue Modell Probleme bereiten könnte (31.10.2026) | Keine Messregel ersetzt eine Heilschwelle, wenn sie in einer Lage Leben kostet oder eine höhere Sicherheit erzwingt, als er wählt | „Heilung“, *Im Modell* | A470 | `heal_policy_model.py` |
 | Der Text einer Einstellung bindet (`.claude/rules/code.md`, „Kausalität“) | Mit „Heal ahead of incoming damage“ an liest jede Heilschwelle der Heiler-Rotationen die Vorausschau | „Heilung“ | A182, A358 | `check_heal_threshold_forecast.py` in der CI |
-| Swiftcast bleibt für Wiederbelebungen bereit (CLAUDE.md, „Spielweise“; 03.11.2026) | Schaden nimmt Swiftcast nur auf ausdrückliche Wahl; jede solche Wahl ist ab Werk aus | „Swiftcast: Wiederbelebung oder Schaden“; Konzept 11 | A503 | Konzept 11, „Swiftcast bleibt für die Wiederbelebung bereit“ |
+| Swiftcast bleibt für Wiederbelebungen bereit (CLAUDE.md, „Spielweise“; 03.11.2026) | Bei jedem Job, der mit Swiftcast wiederbelebt, nimmt Schaden ihn nur auf ausdrückliche Wahl; jede solche Wahl ist ab Werk aus | „Swiftcast: Wiederbelebung oder Schaden“; Konzept 11 | A503 | Konzept 11, „Swiftcast bleibt für die Wiederbelebung bereit“ |
 | Sicherheit der Gruppe vor Schaden (CLAUDE.md, „Spielweise“) | „Engage settings“ bleibt seine Wahl, ab Werk die vorsichtige; keine Fläche zieht, was er nicht gezogen hat | „Ziele“ | A357, A358 | unbelegt |
 
 **Tragende Annahmen**
@@ -206,7 +206,7 @@ Sichtkegel, Übungspuppen: Absichten, die das Spiel nicht kennt.
   „Die Einstellung „Engage settings“ gilt auch für Flächen“). Ungebundene Gegner mitzuzählen hieße, mit der Fläche zu
   ziehen, was der Spieler nicht gezogen hat – ein zweites Rudel, eine Patrouille. Den Preis eines solchen Fehlgriffs
   trägt die Gruppe, der Gewinn wäre eine Fläche einen GCD früher; Sicherheit vor Schaden. *Gegenposition:* Upstream
-  beschriftet „All targets that are in range for any abilities (Tanks/Autoduty)" als Wahl für Tanks, und ein Tank im
+  beschriftet „All targets in range of any action (tanks, AutoDuty)“ als Wahl für Tanks, und ein Tank im
   Wall-to-Wall will jedes Rudel auf dem Weg. Nur weiß RSR nicht, welches Rudel er mitnehmen will – das Rudel vor der
   Bosstür, die Patrouille im Rücken –, also bleibt die Wahl je Job bei ihm, die Voreinstellung bei der vorsichtigen. Für
   Flächen gilt dieselbe Grenze: Einen Gegner, den RSR nach „Engage settings“ nicht angriffe, trifft auch keine Fläche;
@@ -279,14 +279,16 @@ Prüfung).
   Haltung“): Konstruktion: eine Haltung neben den Schwellen, ab Werk aus; Preis: eine weitere Einstellung, und ihr
   Vorteil gegen höhere Schwellen ist nur im Modell gemessen.
 - **Je Einstellung:** Die vier Startschwellen bleiben (Haltung gegen Treffer ohne Vorwarnung). Die HoT-Spalte bleibt: Ab
-  Werk senkt ein voller HoT die Schwelle um 10 Punkte, etwa ein Tick von Regena auf einem Damage Dealer (250 Potenz je
-  Tick; eine Heilung von 800 Potenz gab an seinem Abend vom 25.10. im Median 31 % der maximalen HP des Ziels). Eine
-  gemessene Anrechnung des Ticks gäbe für Regena dasselbe, für schwächere HoTs weniger, vor dem ersten Tick nichts; im
-  Kampf verschiebt das die Schwelle um wenige Punkte, nicht modelliert. „AoE heal HP spread" bleibt (eigener Punkt in
-  diesem Abschnitt). Fähigkeit vor Zauber bleibt: kostenlose Fähigkeiten schon über der Schwelle zu verbrauchen, ist
-  nicht billiger als höhere Schwellen (*Im Modell*). Die Rollenschwellen ordnen nur das Ziel (Konzept 07, „Die Rangfolge der Zielwahl“).
-  „When the lowest party HP is below" setzt dieselbe Haltung für die Füllheilung, wo kein Ziel angreifbar ist, und
-  begrenzt sie auf die Mitglieder darunter (Konzept 07, „Die Füllheilung: heilen, wenn nichts anderes zu tun ist“).
+  Werk senkt ein voller HoT die Schwelle der Zauber um 10 Punkte (Einzelziel 65 auf 55, Fläche 65 auf 55), die der
+  Fähigkeiten um 5 (Einzelziel 70 auf 65) und 20 (Fläche 75 auf 55); 10 Punkte sind etwa ein Tick von Regena auf einem
+  Damage Dealer (250 Potenz je Tick; eine Heilung von 800 Potenz gab an seinem Abend vom 25.10. im Median 31 % der
+  maximalen HP des Ziels). Eine gemessene Anrechnung des Ticks gäbe für Regena dasselbe, für schwächere HoTs weniger,
+  vor dem ersten Tick nichts; im Kampf verschiebt das die Schwelle um wenige Punkte, nicht modelliert. „AoE heal HP
+  spread" bleibt (eigener Punkt in diesem Abschnitt). Fähigkeit vor Zauber bleibt: kostenlose Fähigkeiten schon über der
+  Schwelle zu verbrauchen, ist nicht billiger als höhere Schwellen (*Im Modell*). Die Rollenschwellen ordnen nur das
+  Ziel (Konzept 07, „Die Rangfolge der Zielwahl“). „When the lowest party HP is below" setzt dieselbe Haltung für die
+  Füllheilung, wo kein Ziel angreifbar ist, und begrenzt sie auf die Mitglieder darunter (Konzept 07, „Die Füllheilung:
+  heilen, wenn nichts anderes zu tun ist“).
 - **Nicht gebaut, zu klein:** Die Lilie am Überlauf auf Afflatus solatii statt laetitiae, wo sie mehr heilt, hätte an
   seinen Abenden bis zum 31.10.2026 (A470) 0 und höchstens 4 % mehr wirksame Lilienheilung gebracht (nicht jede fiel am
   Überlauf). Eine Flächenheilung abzubrechen, wenn die Gruppe während des Wirkens anderweitig hochgeheilt wird, wie es
@@ -313,12 +315,16 @@ Prüfung).
   die wirksame Heilmenge – Fläche, wo sie mehr von dem heilt, was fehlt, als die Einzelheilung auf dem, dem am meisten
   fehlt – wählt im Modell in keiner Lage anders, auch nicht bei Treffern auf zwei bis sechs Mitglieder; sie bräuchte die
   gemessene Heilmenge beider Aktionen und vor der ersten Landung im Gebiet doch die Streuung. Nicht geändert.
-- **„Stop healing when enemies will die within"** gilt nur für Heilungen von Tanks und Damage Dealern (`StateUpdater`);
-  ein Heiler heilt unabhängig davon. Im Kampf hält sie bei niedriger Gesundheit eine Selbstheilung zurück, während die
-  Gegner weiter treffen; ein Tank ohne lebenden Heiler kann so am Ende eines Rudels sterben. Wie oft, ist unbelegt.
-  *Offen, mit Preis* (TODO, „Stop healing when enemies will die within: keine Gefahrenausnahme“): Konstruktion: dieselbe
-  Gefahrenausnahme wie bei „Use GCDs to heal“ – steht der Spieler in der kritischen Klasse, heilt er trotzdem; Preis:
-  am Ende eines Rudels eine Heilung, die der Tod der Gegner überflüssig gemacht hätte.
+- **„Stop healing when enemies will die within"** gilt für jede Rolle, wie ihr Text sagt („In combat, automatic healing
+  stops when the enemies' average time to kill is below this“): Sterben die Gegner im Mittel früher, heilt niemand mehr
+  automatisch (`StateUpdater.CanUseHealAction`, `PackTimeToKill`). Sie weicht wie jede strategische Rückhaltung bei
+  Gefahr: sobald ein lebendes Mitglied in Gefährdungsklasse 1 steht oder ein angekündigter Flächentreffer eines dorthin
+  brächte (`AreaDefenseDanger`, Konzept 08, „Die Stufen“). Grund: Am Ende eines Rudels spart sie dem Heiler GCDs und MP
+  für Heilungen, die der Tod der Gegner überflüssig macht; ohne die Ausnahme fiel sie früher in einen Ausfall, den er
+  gemeldet hat – der Weißmagier wirkte Sanctus, während der Tank unter 20 % stand, weil die mittlere Zeit bis zum Tod
+  des Rudels unter 8 s lag. Der Fork hatte die Heiler deshalb ausgenommen; das nahm dem Heiler die Ersparnis ganz und
+  widersprach dem Text. Preis: Ein Mitglied, das am Ende eines Rudels knapp über Gefährdungsklasse 1 steht, bekommt
+  keine Heilung, bis es hineinfällt oder die Gegner sterben.
 - **„Heal a target under an invulnerability only below this HP"** ist eine Haltung (wie tief ein Tank unter
   Unverwundbarkeit fallen darf); Living Dead folgt eigenen Regeln (Konzept 09, „Living Dead ist ein Zeitproblem, kein Zustandsproblem“).
 
@@ -409,9 +415,11 @@ falsch greift. Richtig so.
 - *Gegen seine Regel:* „Use GCDs to heal" aus ließ GCD-Heilungen neben einem lebenden zweiten Heiler auch für ein
   Mitglied weg, das gleich fällt – das Überleben hing am Verhalten eines anderen Spielers. Die Gefahrenausnahme heilt in
   der kritischen Klasse trotzdem (A360; „Sachstand“).
-- *Swiftcast:* Ab Werk verbrauchen ihn für Schaden nur die beiden Schalter des Piktomanten (Rainbow Drip, Motiv; er hat
-  keine Wiederbelebung). Der Rotmagier nimmt ihn nur mit „Use Swiftcast for damage", ab Werk aus (C150, A503). Die Rotations-Swiftcasts des Beschwörers sind ab Werk aus, die Heiler halten ihn mit „Swiftcast
-  restriction" für die Wiederbelebung, der Weißmagier die letzte Ladung von Thin Air.
+- *Swiftcast:* Ab Werk verbrauchen ihn für Schaden nur die Jobs ohne Wiederbelebung: der Piktomant mit zwei Schaltern
+  (Rainbow Drip, Motiv), der Schwarzmagier mit zweien („Use Swiftcast + Transpose for instant Blizzard III“, „Use
+  Swiftcast for movement“); für sie gilt die Rückhaltung für die Wiederbelebung nicht. Der Rotmagier nimmt ihn nur mit
+  „Use Swiftcast for damage", ab Werk aus (C150, A503). Die Rotations-Swiftcasts des Beschwörers sind ab Werk aus, die
+  Heiler halten ihn mit „Swiftcast restriction" für die Wiederbelebung, der Weißmagier die letzte Ladung von Thin Air.
 
 **Churin- und Beiruta-Rotationen: Einstellungstexte gegen ihren Code.** Sein Auftrag vom 20.11.2026
 („die 104 restlichen texte auch prüfen“), Stand 20.11.2026 (A936). Je Einstellung der 13 fremden Rotationen ihr Text

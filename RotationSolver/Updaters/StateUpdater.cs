@@ -10,13 +10,14 @@ internal static partial class StateUpdater
 
 	private static bool CanUseHealAction =>
 		DataCenter.IsPvP
-		// Job. AutoHealTimeToKill is a child option of UseHealWhenNotAHealer and only gates non-healers:
-		// a healer's heal flags must not switch off because the average time-to-kill of a trash pack
-		// dipped under eight seconds while the tank is still taking the hits.
+		// Job. "Stop healing when enemies will die within" holds for every role, as its text states, and yields like
+		// every strategic hold when a member is in the critical class or an announced hit would put one there: without
+		// that, a white mage cast Holy over a tank under 20 % because the pack's time to kill dipped under eight seconds
+		// (concept 18, "Heilung").
 		|| (Service.Config.AutoHeal
-			&& (DataCenter.Role == JobRole.Healer
-				|| (Service.Config.UseHealWhenNotAHealer
-					&& (!DataCenter.InCombat || CustomRotation.IsLongerThan(Service.Config.AutoHealTimeToKill))))
+			&& (DataCenter.Role == JobRole.Healer || Service.Config.UseHealWhenNotAHealer)
+			&& (!DataCenter.InCombat || CustomRotation.IsLongerThan(Service.Config.AutoHealTimeToKill)
+				|| CustomRotation.AreaDefenseDanger(out _))
 			&& (DataCenter.InCombat || Service.Config.HealOutOfCombat));
 
 	public static void UpdateState()

@@ -79,36 +79,38 @@ oder empfohlen nennt, und schreibt sie auf „Apply" ins aktive Set (A627).
   Academy nennt keine Lizenz. Die CI hält das Lesen mit einem Selbsttest und jede Nummer gegen das Blatt
   `AozActionTransient`.
 - *Die Zauber im Spiel:* Nummer → `AozActionTransient` (Spalte Number) → `AozAction.Action`; gelernt heißt, wie beim
-  Verbesserer, freigeschaltet (`IsQuestUnlocked`). Je Punkt gilt der erste gelernte der genannten Zauber. Ist ein
-  Füllzauber-Beispiel („such as") nicht gelernt, deckt ihn ein gelernter Zauber desselben Elements (`Action.Aspect`) und
-  derselben Abklinggruppe mit höchstens dessen Abklingzeit; eine Art („A Stun spell") deckt nur der genannte Zauber
-  (Stand des Baus mit A627; am Code prüft es Schritt 3). Was keiner deckt, zeigt das Fenster als fehlend mit den Namen.
-  *Defekt* (TODO, „Masked Carnivale: Ersatz für ein Beispiel nur nach Element und Abklinggruppe“): Element 7 (ohne
-  Element) tragen physische und magische Zauber. Stufe 32 verlangt „Filler physical spell, such as Goblin Punch“, weil
-  man beim Kreisen um Goldor nur Sofortzauber wirkt; Blutsauger (Magie, 2,0 s Wirkzeit) gehört zur selben Gruppe 58
-  (xivapi v2, `Action` 11395 und 34563, 17.12.2026), deckt den Punkt, und beim Kreisen fällt kein Schaden. Stufe 12
-  verlangt „A Stun spell, such as Faze“; ein anderer gelernter Stun gilt als fehlend. *Behebung:* Der Generator liest
-  „physical“, „magic“ und die Art des Punkts; ein Füllzauber deckt nur mit demselben Element, derselben Angriffsart
-  (physisch oder magisch, `AttackType`), derselben Abklinggruppe und höchstens derselben Wirkzeit, eine Art mit
-  derselben Wirkung. Preis: Einen Punkt, dessen Art der Generator nicht kennt, deckt nur der genannte Zauber.
+  Verbesserer, freigeschaltet (`IsQuestUnlocked`) und auf der Stufe des Spielers verfügbar (`EnoughLevel`). Je Punkt
+  gilt der erste gelernte der genannten Zauber. Ist der erste Zauber eines Füllpunkts nicht gelernt – genannt als
+  Beispiel („such as") oder als Zauber einer Art wie in Stufe 6 („An AOE filler spell and a Lightning filler spell“,
+  dazu Electrogenesis) –, deckt ihn ein gelernter Zauber desselben Elements (`Action.Aspect`) und derselben
+  Abklinggruppe mit höchstens dessen Abklingzeit; eine Art („A Stun spell") deckt nur der genannte Zauber
+  (`BlueMageCarnivaleSet.Propose`, A627). Was keiner deckt, zeigt das Fenster als fehlend mit den Namen. *Defekt* (TODO,
+  „Masked Carnivale: Ersatz für ein Beispiel nur nach Element und Abklinggruppe“): Element 7 (ohne Element) tragen
+  physische und magische Zauber. Stufe 32 verlangt „Filler physical spell, such as Goblin Punch“, weil man beim Kreisen
+  um Goldor nur Sofortzauber wirkt; Blutsauger (Magie, 2,0 s Wirkzeit) gehört zur selben Gruppe 58 (xivapi v2, `Action`
+  11395 und 34563, 17.12.2026), deckt den Punkt, und beim Kreisen fällt kein Schaden. Stufe 12 verlangt „A Stun spell,
+  such as Faze“; ein anderer gelernter Stun gilt als fehlend. *Behebung:* Der Generator liest „physical“, „magic“ und
+  die Art des Punkts; ein Füllzauber deckt nur mit demselben Element, derselben Angriffsart (physisch oder magisch,
+  `AttackType`), derselben Abklinggruppe und höchstens derselben Wirkzeit, eine Art mit derselben Wirkung. Preis: Einen
+  Punkt, dessen Art der Generator nicht kennt, deckt nur der genannte Zauber.
 - *Die Stufe:* der Eintrag, den die Einweisung gewählt hat (`AozContentData.SelectedContentIndex`, als Stufe Index + 1
   gelesen – ein Schluss), mit dem Namen der Stufe aus `ContentFinderCondition` (Inhaltstyp Masked Carnivale, nach Inhalt
   geordnet) in der Sprache des Clients, damit ein Fehlgriff neben dem Namen der Einweisung sichtbar ist; zwei Knöpfe
   wechseln die Stufe.
 - *Schreiben:* auf „Apply", außerhalb des Kampfes, nicht zwischen Gebieten, ein Platz je Bild über
   `AssignBlueMageActionToSlot` mit Rücklesen, wie der Verbesserer. Nötige Zauber zuerst, dann empfohlene; was schon im
-  Set steht, bleibt, wo es steht. Erst freie Plätze, dann vom letzten Platz an rückwärts jeder Platz, dessen Zauber kein
-  Punkt der Stufe nennt (Stand des Baus mit A627; am Code prüft es Schritt 3). Lehnt das Spiel einen Platz ab, hält das
-  Schreiben mit einer Meldung im Fenster an. „Apply“ gilt dem Verbesserer als Änderung des Spielers (A510; Abschnitt
-  „Masked Carnivale: die Stufe und ihre Gegner“), und das Set für die Stufe bleibt stehen. *Defekt* (TODO,
+  Set steht, bleibt, wo es steht. Erst freie Plätze, dann vom letzten Platz an rückwärts jeder Platz, dessen Zauber
+  weder ein Punkt der Stufe nennt noch der Vorschlag als Ersatz enthält (`FreeSlot`, A627). Lehnt das Spiel einen Platz
+  ab, hält das Schreiben mit einer Meldung im Fenster an. „Apply“ gilt dem Verbesserer als Änderung des Spielers (A510;
+  Abschnitt „Masked Carnivale: die Stufe und ihre Gegner“), und das Set für die Stufe bleibt stehen. *Defekt* (TODO,
   „Masked Carnivale: „Apply“ kann das Grundset ersetzen“): Die Führer setzen das Grundset der Grundlagenseite voraus und
   nennen es nicht – Äther-Mimikry (Heiler), ein Heilzauber, ein magischer und ein physischer Füllzauber, Spucksardine
-  (Blue Academy, „Basics“: „At minimum you should have these on your bar“;
-  „If a stage requires specific spells it will be mentioned on its guide page“). Steht auf Stufe 30 bei vollem Set
-  Vitakupo auf einem hinteren Platz, ersetzt „Apply“ ihn, und gegen Siegfried fehlt die Heilung. *Behebung:* Ersetzt
-  wird nur ein Platz, dessen Zauber weder ein Punkt der Stufe noch das Grundset nennt; je Art des Grundsets bleibt der
-  erste Zauber im Set geschützt, und das Fenster nennt vor „Apply“ jeden Zauber, der ersetzt würde. Preis: Bei einem
-  vollen Set aus Grundset und Punkten bleibt ein Punkt ohne Platz, und das Fenster sagt es.
+  (Blue Academy, „Basics“: „At minimum you should have these on your bar“; „If a stage requires specific spells it will
+  be mentioned on its guide page“). Steht auf Stufe 30 bei vollem Set Vitakupo auf einem hinteren Platz, ersetzt „Apply“
+  ihn, und gegen Siegfried fehlt die Heilung. *Behebung:* Ersetzt wird nur ein Platz, dessen Zauber weder ein Punkt der
+  Stufe noch das Grundset nennt; je Art des Grundsets bleibt der erste Zauber im Set geschützt, und das Fenster nennt
+  vor „Apply“ jeden Zauber, der ersetzt würde. Preis: Bei einem vollen Set aus Grundset und Punkten bleibt ein Punkt
+  ohne Platz, und das Fenster sagt es.
 - *Optionen zum Schreiben:* (0) Nullvariante: Das Fenster zeigt nur, er setzt jeden Zauber von Hand. (A) Der Satz
   ersetzt das Set ganz: Heilung und Grundset fielen heraus, wo die Führer sie voraussetzen. (B) Gebaut: Was im Set
   steht, bleibt; erst freie Plätze, dann vom letzten an jeder Platz, dessen Zauber kein Punkt nennt. (C) Wie (B), dazu
@@ -155,20 +157,19 @@ dem Kampf im Satz der Stufe (A647).
   Ziel einem Zauber schwächer gegenüber als Schallwelle (Schwäche gegen ihn, nicht gegen Wind), entfällt die Bedingung
   der gleichen Wirkzeit: Ein doppelter Treffer wiegt den kleineren Webraum auf; der Preis ist eine Fähigkeit, die einen
   GCD später gewoben wird. Gegen Zipacna geht Wasserkanone, gegen den Marshmallow ein gelernter Eiszauber im Set
-  (Rechnung unter *Grund, am Fall*). Die Immunitätssperre liest Element und Angriffsart; ihr Text
-  („immune to that aspect") meint den Zweck, keinen Schaden an einen immunen Gegner zu verschwenden. Sie sperrt auch
-  Spucksardine (Stich, xivapi v2 `Action` 11423), deren Zweck die Unterbrechung ist, und das Fenster nennt die Immunität
-  bei einem Unterbrechungspunkt wie bei jedem Punkt (*Vor dem Kampf, der Satz der Stufe*; Stand des Baus mit A647 und
-  A762, am Code prüft es Schritt 3). *Defekt* (TODO,
-  „Masked Carnivale: Immunitätssperre sperrt Spucksardine gegen stichimmune Gegner“): Die Schleime der Stufe 2 und
-  Guimauve (Stufe 9) sind gegen Stich immun und für Unterbrechung anfällig (Abschnitt „Übersicht der Stufen“), und ihre
-  Führer lassen Golden Tongue mit Spucksardine unterbrechen (Führer 02 und 09, 0f5aaf1); mit der Sperre (ab Werk an)
-  bleibt Golden Tongue ununterbrochen, obwohl der Satz der Stufe Spucksardine ins Set schreibt. *Behebung:* Eine Aktion,
-  deren Zweck eine Wirkung ohne Schaden ist, sperrt die Immunitätssperre nicht, solange der Gegner für diese Wirkung
-  anfällig ist; das Fenster nennt bei einem Unterbrechungspunkt keine Immunität gegen die Angriffsart. Tragende Annahme:
-  Das Spiel unterbricht einen stichimmunen Gegner; die Führer setzen es voraus, belegt ist es nicht (Messweg: Zähler der
-  Unterbrechungen gegen ein Ziel, das gegen Stich immun ist). Preis: Wirkt die Unterbrechung gegen ein immunes Ziel doch
-  nicht, kostet jeder Wurf einen GCD.
+  (Rechnung unter *Grund, am Fall*). Die Immunitätssperre liest Element und Angriffsart; ihr Text („immune to that
+  aspect") meint den Zweck, keinen Schaden an einen immunen Gegner zu verschwenden. Sie sperrt auch Spucksardine (Stich,
+  xivapi v2 `Action` 11423), deren Zweck die Unterbrechung ist, und das Fenster nennt die Immunität bei einem
+  Unterbrechungspunkt wie bei jedem Punkt (*Vor dem Kampf, der Satz der Stufe*; `MaskedCarnivaleHelper.ResistanceTo`,
+  A647, A762). *Defekt* (TODO, „Masked Carnivale: Immunitätssperre sperrt Spucksardine gegen stichimmune Gegner“): Die
+  Schleime der Stufe 2 und Guimauve (Stufe 9) sind gegen Stich immun und für Unterbrechung anfällig (Abschnitt
+  „Übersicht der Stufen“), und ihre Führer lassen Golden Tongue mit Spucksardine unterbrechen (Führer 02 und 09,
+  0f5aaf1); mit der Sperre (ab Werk an) bleibt Golden Tongue ununterbrochen, obwohl der Satz der Stufe Spucksardine ins
+  Set schreibt. *Behebung:* Eine Aktion, deren Zweck eine Wirkung ohne Schaden ist, sperrt die Immunitätssperre nicht,
+  solange der Gegner für diese Wirkung anfällig ist; das Fenster nennt bei einem Unterbrechungspunkt keine Immunität
+  gegen die Angriffsart. Tragende Annahme: Das Spiel unterbricht einen stichimmunen Gegner; die Führer setzen es voraus,
+  belegt ist es nicht (Messweg: Zähler der Unterbrechungen gegen ein Ziel, das gegen Stich immun ist). Preis: Wirkt die
+  Unterbrechung gegen ein immunes Ziel doch nicht, kostet jeder Wurf einen GCD.
 - *Grund, am Fall:* Ohne den Faktor vergleicht die Füllreihenfolge (Konzept 01, BLU, „Wert statt Reihenfolge“,
   *Füllreihenfolge (D5)*) jeden Füllzauber mit Schallwelle nach Potenz je Zeit, ohne das Ziel. Stufe 3, Zipacna (schwach
   gegen Wasser, immun gegen Erde): Wasserkanone (200, Wasser) verliert gegen Schallwelle (210, Wind), und die Regel

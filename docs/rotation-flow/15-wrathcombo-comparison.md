@@ -63,10 +63,13 @@ seiner Entscheidung, mit dem Grund je Punkt.
   Konzept 01, SGE, „Druochole vor der vierten Ladung Addersgall“).
 - *Shake It Off (Krieger):* im Selbstheilungspfad nur, wenn weder Thrill of Battle noch Damnation, Vengeance oder
   Bloodwhetting liegt (`safeToShakeItOff`); im Pfad für angekündigten Gruppenschaden ohne diese Prüfung. Bestätigt die
-  Aufhebung auch von Vengeance auf niedriger Stufe. RSR wartet ebenso nur ohne Damnation, Vengeance oder Bloodwhetting
-  (A245); Thrill of Battle hält ihn anders als bei WrathCombo nicht auf, weil die Barriere an der erhöhten
-  Maximalgesundheit bemessen wird und The Balance (Basic Guide, 01.10.2026) die Aufhebung als Gewinn wertet (Konzept 09,
-  „Krieger: die übrige Abwehr").
+  Aufhebung auch von Vengeance auf niedriger Stufe. RSR hält ihn im Heilpfad zurück, solange Damnation, Vengeance oder
+  Bloodwhetting liegt oder ein angekündigter Raidwide nach dem Ende seiner Barriere und vor seiner Rückkehr kommt
+  (A245); in jedem Pfad, solange der Plan eines gemessenen Tankbusters eine der Minderungen braucht, die er aufhöbe, Raw
+  Intuition und Thrill of Battle eingeschlossen, außer der angekündigte Raidwide kostet die Gruppe mehr als diesen Tank
+  (Konzept 09, „Andere Pfade, die dem Plan ein Glied nehmen“). Ein liegendes Thrill of Battle hält ihn anders als bei
+  WrathCombo sonst nicht auf, weil die Barriere an der erhöhten Maximalgesundheit bemessen wird und The Balance (Basic
+  Guide, 01.10.2026) die Aufhebung als Gewinn wertet (Konzept 09, „Krieger: die übrige Abwehr").
 - *Passage of Arms (Paladin):* Die Option „Block Combos for Passage of Arms" (`PLD_BlockForWings`) hält alle Kombos,
   solange der Kanal liegt, ohne Frage nach dem Treffer; beenden muss der Spieler. RSR hält bis zum Treffer, ab Werk an
   (A164, A250; Konzept 01, PLD, „Passage of Arms hält bis zum angekündigten Treffer“). Grund: Eine Sperre ohne Frage

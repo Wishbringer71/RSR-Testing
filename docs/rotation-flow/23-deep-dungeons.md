@@ -302,7 +302,7 @@ dort mit Flächen ziehen will, schaltet die Option ab.
 | G2 | „einmal für heilung (mit dem damit verbundenen Schaden)" | in den Gewölben trifft eine Aktion, die die Gruppe heilt und dabei Gegner trifft (Grundlagen, *Welche Aktionen heilen und treffen*), keinen Gegner, der noch nicht kämpft – außer ein Gruppenmitglied ist in der kritischen Klasse | *Heilung mit Schaden*, *Notfall* | A834, A1035 | Spur „deep dungeon: … waits" |
 | G3 | „einmal für Schaden (z.b. beim pullen, aber auch bei laufenden Kämpfen um adds zu vermeiden)" | in den Gewölben zieht keine Fläche RSRs einen Gegner, der noch nicht kämpft – Schaden wie Schlaf; im Kampf kein neues Ziel, das noch nicht kämpft; das Ziel des Pulls selbst bleibt | *Heilung mit Schaden*, *Schaden, Zielwahl* | A834, A837 | Spur „deep dungeon: … not a new target" |
 | G4 | „crowd Control von geaggroedent mobs durch sleep" (Vorschlag) | greifen in den Gewölben mehrere Gegner die Gruppe an (ihr Ziel ist ein Gruppenmitglied, allein der Spieler), legt ein Heiler oder Magier die schlafen, die nicht bekämpft werden – bekämpft ist das Ziel des Spielers und jedes Ziel eines Tanks der Gruppe (Präzisierung 16.11.2026); RSRs Flächen wecken sie nicht, und angegriffen werden sie erst, wenn kein wacher mehr steht | *Die Regeln im Einzelnen*, *Schlaf*, *Mitschläfer* | A834, A835, A836 | Spur „deep dungeon: sleep …" |
-| G5 | „Man kann Schlaf auch verlängern, hält nur kürzer. Am besten bevor er ausläuft." (Hinweis) | ein Schläfer, dessen Schlaf vor dem nächsten möglichen Schlaf ausliefe, wird erneut schlafen gelegt, solange ein wacher Gegner die Gruppe angreift und die Art nicht abgenutzt ist; nicht früher, weil die Verlängerung kürzer hält | *Verlängern (G5)* | A835, A837 | Spur „deep dungeon: sleep renewed …" |
+| G5 | „Man kann Schlaf auch verlängern, hält nur kürzer. Am besten bevor er ausläuft." (Hinweis) | ein Schläfer, dessen Schlaf vor dem nächsten möglichen Schlaf ausliefe, wird erneut schlafen gelegt, solange ein wacher Gegner die Gruppe angreift und die Art nicht abgenutzt ist; nicht früher, weil die Verlängerung kürzer hält | *Verlängern (G5)* | A835, A837 | Spur „deep dungeon: sleep chosen for X (kind …) with Y: …“ mit dem Grund „renewed, … s of its sleep left“ |
 | G6 | „dran denken, dass einige schlaf spells aoe sind. da sind dann sofort mehrere betäubt. also zielwahl eher mittig aller attackierenden gegner" (Hinweis und Vorschlag, 16.11.2026; „betäubt" meint hier eingeschläfert) | ein Schlaf mit Wirkbereich (Schlaf des Magiers, 5 y um das Ziel) geht auf den Gegner, dessen Kreis die meisten wachen Angreifer einschläfert, die danach schlafen bleiben; ein Schlaf ohne Wirkbereich (Schlummer) wählt ohne diese Zählung | *Die Regeln im Einzelnen*, *Schlaf*, darin *Schlaf mit Wirkbereich (G6)* | A846, A850 | Spur „deep dungeon: sleep chosen … N more asleep in its area“ |
 | G7 | „da casted der heiler immer wieder sleep, obwohl der tank aoe-attacken wirkt. also unnütz, da betäubung, aufhebung der betäubung, neue betäubung. dabei wird der aoe stun und die heilung vernachlässigt" (Meldung, 29.11.2026); dazu sein Vorschlag (30.11.2026): „einfach nur prüfen, ob schlaf vor ablauf des zählers beim gegner beendet wurde, das als gewollt markieren und nicht erneut versuchen" | kein Schlaf auf einen Gegner, den ein Mitspieler in der letzten GCD-Länge getroffen hat; ein Gegner, dessen Schlaf vor Ablauf endete, gilt bis Kampfende als gewollt bekämpft und wird nicht erneut eingeschläfert | *Selbstkontrolle des Schlafs* | A991, A994, A1001, A1008, A1032 | Spur „deep dungeon: … not slept" |
 
@@ -428,8 +428,12 @@ dort mit Flächen ziehen will, schaltet die Option ab.
   und ein GCD –, legt sie ihn erneut schlafen, den mit der kürzesten Restdauer zuerst, bei gleicher Restdauer – ein
   Schlaf des Magiers trifft mehrere zugleich – den mit der kleineren Id; vorher nicht, denn jede Verlängerung kostet vom
   Rest des alten Schlafs und hält kürzer. Nur solange ein wacher Gegner die Gruppe angreift: Ist keiner mehr da, wird
-  der Schläfer ohnehin das nächste Ziel. Dieselben Ausschlüsse wie beim ersten Schlaf (Grenze der Art, ruhende Gegner im
-  Bereich). Wacht er trotzdem auf, greift er an und zählt wieder als wacher Angreifer.
+  der Schläfer ohnehin das nächste Ziel. Dieselben Ausschlüsse wie beim ersten Schlaf: Seine Art ist noch schlafbar,
+  kein Mitspieler hat ihn in der letzten GCD-Länge getroffen, kein Schlaf von RSR endete an ihm in diesem Kampf vor
+  Ablauf („Selbstkontrolle des Schlafs“, G7), er trägt keinen Schaden über Zeit, er stirbt nicht gleich, und im Bereich
+  eines Schlafs mit Wirkbereich steht kein ruhender Gegner. Grund: Jeder dieser Gegner wacht vor Ablauf wieder auf, oder
+  G7 schließt ihn aus; die Verlängerung wäre ein GCD ohne Wirkung. Wacht er trotzdem auf, greift er an und zählt wieder
+  als wacher Angreifer.
 - Wer schläft, ob RSR, er oder ein Mitspieler ihn schlafen legte, trifft keine Fläche RSRs (`MustNotBeHit`), und er wird
   Ziel erst, wenn kein wacher Gegner mehr steht. Grund: Der Schlaf eines anderen hält denselben Zusatzgegner fern.
   *Ausnahme:* was bekämpft wird – das Ziel des Spielers und jedes Ziel eines Tanks. Schläft es mit ein, bleibt es Ziel,
@@ -452,7 +456,9 @@ dort mit Flächen ziehen will, schaltet die Option ab.
   liest sie. Ob ein gelandeter Schlaf hält, misst sie selbst („Selbstkontrolle des Schlafs“). Sie merkt sich den Gegner,
   auf den gerade ein Schlaf gedrückt wurde – von ihr oder von ihm –, bis sein Status erscheinen konnte (Wirkzeit plus
   ein GCD), damit der nächste GCD ihn nicht ein zweites Mal wählt. Ab dem Drücken, nicht ab der Wahl: sonst wählte der
-  nächste Frame vor dem Drücken einen anderen Gegner.
+  nächste Frame vor dem Drücken einen anderen Gegner. Über RSR geht ein Druck der Regel, der Schlaf gegen ein Wirken und
+  ein Druck des Spielers, den RSR abfängt; einen Druck, den das Spiel ohne RSR ausführt, erkennt sie an seinem Wirken
+  und hält den Gegner bis einen GCD nach dessen Ende.
 - *Das Ziel des Schlafs:* Ein Schlaf macht seinen Gegner nicht zum Ziel des Spielers, auch der Schlaf der Zusatzgegner;
   Regel, Grund am Mitschnitt aus Pilgers Pfad und Preis: Konzept 08, „Das Ziel des Schlafs“.
 - *Selbstkontrolle des Schlafs (G7, A991, A994):* *Was gilt:*
@@ -476,8 +482,10 @@ dort mit Flächen ziehen will, schaltet die Option ab.
       oder länger als im Bild davor (eine Erneuerung). Gleich, wer ihn drückte – die Regel, der Schlaf gegen ein Wirken
       (Konzept 08, „Ein gegnerisches Wirken stoppen“) oder er von Hand – und auf welche Id.
     - Als gedrückt gilt ein Gegner auch, solange der Spieler einen Schlaf auf ihn wirkt (eigenes Wirken mit seiner
-      Ziel-Id). Der nächste GCD wählt ihn dann nicht ein zweites Mal.
-    - Jeder Druck steht in der Spur: „deep dungeon: sleep pressed on <Gegner> (kind …)“.
+      Ziel-Id), und einen GCD nach dem Ende des Wirkens, bis sein Status erscheinen konnte. Der nächste GCD wählt ihn
+      dann nicht ein zweites Mal, auch nach einem Druck, den das Spiel ohne RSR ausführt.
+    - Jeder Druck steht in der Spur: über RSR „deep dungeon: sleep pressed on X (kind …)“, ein Wirken ohne Druck über
+      RSR „deep dungeon: sleep cast without RSR on X (kind …)“.
     *Grund:* Die eine Id des zuletzt gedrückten Schlafs genügt nicht, um die Landung zu messen. Am 07.12.2026 (Pilgers
     Pfad 91, Build c45e78fe5, Weißmagier) landete Schlummer zweimal auf dem Wallfahrt-Yateveo (ACT 20:02:13,9 und 16,5)
     und brach nach 0,4 s und 1,4 s; die Spur schrieb in der ganzen Sitzung kein „sleep landed“ bei 16 Wahlen, also
@@ -553,8 +561,8 @@ einem Schlaf auf ein anderes Ziel falsch; das Lernen trägt die Schlafwache („
   und die Regel versucht keinen vierten. *Preis:* In der Gruppe kann ein Mitspieler denselben Schläfer verlängern; dann
   geht ein GCD doppelt – die Regel sieht nur eigene Schlafe als laufend.
 - *Ausgeliefert, und die Verlängerung ändert nichts:* Über die Liste, in der kein Schläfer steht, fände sie ihr Ziel
-  nie; sie geht deshalb über das Regelziel (A837, „Zielen auf den Schläfer“), und die Spur „sleep chosen … renewed"
-  zeigt jede Verlängerung.
+  nie; sie geht deshalb über das Regelziel (A837, „Zielen auf den Schläfer“), und die Spur zeigt jede Verlängerung
+  mit dem Grund „renewed, … s of its sleep left“.
 - *Gegenthese (Schlaf kostet mehr, als er bringt):* Gegen zwei schwache Gegner wäre eine Fläche schneller. Die These
   gilt für Gegner, die gleich fallen – deshalb nimmt die Regel sie aus (`IsDying`). Für die übrigen widerlegt: Ein GCD
   Wirkzeit steht gegen bis zu 30 s, in denen einer statt zwei trifft; nach seiner Spielweise (Sicherheit vor Schaden,
