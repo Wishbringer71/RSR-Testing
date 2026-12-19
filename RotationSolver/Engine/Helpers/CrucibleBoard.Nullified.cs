@@ -64,10 +64,53 @@ internal static partial class CrucibleBoard
 	/// </summary>
 	internal static bool Nullified(IBattleChara player, uint attackType)
 	{
-		return AttackTypeKind.IsPhysical(attackType)
-			? StatusHelper.Carries(player, StatusHelper.NullifiesPhysicalHit)
+		return AttackTypeKind.IsPhysical(attackType) ? StatusHelper.Carries(player, StatusHelper.NullifiesPhysicalHit)
+			: AttackTypeKind.IsMagic(attackType) ? StatusHelper.Carries(player, StatusHelper.NullifiesMagicHit)
 			: StatusHelper.Carries(player, StatusHelper.NullifiesEveryHit);
 	}
+
+	// A1223 (concept 21, "Reflexion nach gemessener Rate"): the magic hits on the player under Reflect since RSR loaded -
+	// turned away (damage of 0 from an action that landed with damage in the same fight) and landed. Measured over 18 ACT
+	// logs (02.-16.12.2026): 0 of 19 turned away, magic auto-attacks under a standing Reflect and spells begun before it.
+	private static (int Turned, int Landed) _reflected;
+
+	/// <summary>
+	/// A1223: the share of the magic hits on the player under Reflect that it turned away, as measured since RSR loaded; 0
+	/// before the first. Reflect protects by this share only - the logs show it turning none away.
+	/// </summary>
+	internal static float ReflectRate => _reflected.Turned + _reflected.Landed > 0
+		? _reflected.Turned / (float)(_reflected.Turned + _reflected.Landed) : 0f;
+
+	/// <summary>
+	/// A1223: a magic hit of <paramref name="amount"/> on <paramref name="player"/> while Reflect stands on him - turned away
+	/// when it dealt 0 and its action landed with damage in this fight before, landed when it dealt damage; a hit of 0
+	/// without such a comparison does not count, as mechanics without damage arrive alike. Effect handler, game thread.
+	/// </summary>
+	internal static void NoteReflect(IBattleChara player, uint attackType, uint amount, uint action)
+	{
+		if (_fight == 0 || !AttackTypeKind.IsMagic(attackType) || !StatusHelper.Carries(player, StatusHelper.ReflectsMagic))
+		{
+			return;
+		}
+
+		if (amount > 0)
+		{
+			_reflected.Landed++;
+			return;
+		}
+
+		for (var outcome = HitOutcome.Plain; outcome <= HitOutcome.Parried; outcome++)
+		{
+			if (_landedByAction.TryGetValue((action, outcome), out var landed) && landed.Hits > 0 && landed.Sum > 0d)
+			{
+				_reflected.Turned++;
+				return;
+			}
+		}
+	}
+
+	private static string ReflectNote() => _reflected.Turned + _reflected.Landed == 0 ? string.Empty
+		: $"; reflect turned {_reflected.Turned} of {_reflected.Turned + _reflected.Landed} magic hits under it since RSR loaded";
 
 	/// <summary>
 	/// A1221: a hit on the player in a fight of the Crucible that a status on him nullified - into the fight's hits and load
@@ -150,8 +193,9 @@ internal static partial class CrucibleBoard
 	}
 
 	// A1221: the part of the trace line "crucible hits:" on the fight just ended.
-	private static string NullifiedNote() => _nullifiedSettled.Hits == 0 ? string.Empty
-		: $"; {_nullifiedSettled.Hits} hits on you nullified in this fight, {_nullifiedSettled.Counted} counted with {_nullifiedSettled.Amount:F0} HP estimated";
+	private static string NullifiedNote() => (_nullifiedSettled.Hits == 0 ? string.Empty
+		: $"; {_nullifiedSettled.Hits} hits on you nullified in this fight, {_nullifiedSettled.Counted} counted with {_nullifiedSettled.Amount:F0} HP estimated")
+		+ ReflectNote();
 
 	private static void ClearNullified()
 	{

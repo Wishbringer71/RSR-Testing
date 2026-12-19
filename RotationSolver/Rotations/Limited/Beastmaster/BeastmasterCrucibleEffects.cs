@@ -186,7 +186,7 @@ public partial class BeastmasterRotation
 			return 0f;
 		}
 
-		set = HashCode.Combine(set, nullifiedInLoad);
+		set = HashCode.Combine(set, nullifiedInLoad, CrucibleBoard.ReflectRate);
 
 		// A1022: the rates stage 2 weighs with change with each fight timed.
 		var key = ((object)hits, hits.Count + (CrucibleBoard.FightsTimed << 16), set);
@@ -260,6 +260,9 @@ public partial class BeastmasterRotation
 
 			if (hit.Kind == CrucibleBoard.HitKind.Magic)
 			{
+				// A1223: Reflect turns a magic hit away at its measured rate only; in a load that holds the turned hits
+				// already, not at all.
+				var reflectRate = nullifiedInLoad ? 0d : CrucibleBoard.ReflectRate;
 				var notReflected = 1d;
 				var stacks = 0d;
 				var cut = 0f;
@@ -268,7 +271,7 @@ public partial class BeastmasterRotation
 				{
 					if (proc.Effect == ProcEffect.NullMagic)
 					{
-						notReflected *= 1d - weight;
+						notReflected *= 1d - (weight * reflectRate);
 					}
 					else if (proc.Effect == ProcEffect.MagicCut)
 					{

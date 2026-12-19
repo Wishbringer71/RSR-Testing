@@ -134,6 +134,8 @@ public static partial class StatusHelper
 	/// Which attacks on its bearer this status nullifies, by its own text in the English status sheet: "Impervious to most
 	/// physical attacks" (Blink 4849) physical ones, "Impervious to most attacks" (Excellence 3301, 5463) every one. A hit
 	/// it nullified arrives as damage of 0 (concept 21, "Wirkungen außerhalb der Skala", "Aufgehobene Treffer", A1221).
+	/// A1223: "Reflecting magic back on its caster" (Reflect 2337) magic ones - whether it does is measured, not assumed
+	/// (concept 21, "Reflexion nach gemessener Rate").
 	/// None for any other status, and when the sheet cannot be read.
 	/// </summary>
 	internal static AttackKinds NullifiedAttacks(uint statusId)
@@ -151,6 +153,7 @@ public static partial class StatusHelper
 				var text = row.Description.ExtractText();
 				return text.Contains("Impervious to most physical attacks", StringComparison.Ordinal) ? AttackKinds.Physical
 					: text.Contains("Impervious to most attacks", StringComparison.Ordinal) ? AttackKinds.Any
+					: text.Contains("Reflecting magic", StringComparison.Ordinal) ? AttackKinds.Magic
 					: AttackKinds.None;
 			}
 			catch (Exception)
@@ -162,6 +165,12 @@ public static partial class StatusHelper
 
 	/// <summary>A1221: whether this status nullifies a physical hit on its bearer.</summary>
 	internal static bool NullifiesPhysicalHit(uint statusId) => (NullifiedAttacks(statusId) & AttackKinds.Physical) != 0;
+
+	/// <summary>A1223: whether this status turns a magic hit away from its bearer - Reflect, and every status nullifying any hit.</summary>
+	internal static bool NullifiesMagicHit(uint statusId) => (NullifiedAttacks(statusId) & AttackKinds.Magic) != 0;
+
+	/// <summary>A1223: whether this status turns magic away and nothing else - Reflect, whose rate is measured.</summary>
+	internal static bool ReflectsMagic(uint statusId) => NullifiedAttacks(statusId) == AttackKinds.Magic;
 
 	/// <summary>A1221: whether this status nullifies any hit on its bearer, magic and other kinds included.</summary>
 	internal static bool NullifiesEveryHit(uint statusId) => NullifiedAttacks(statusId) == AttackKinds.Any;

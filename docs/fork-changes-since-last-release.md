@@ -153,6 +153,12 @@ What this release changes in the fight. For the whole distance from upstream, se
   physical hits by the share of fights it stands in: all of them once it is on you (the status lasts the whole run),
   otherwise from the knife's escape chance and the fights measured between two camps, one stack. The shop line names
   that share.
+- **Reflect counts only as far as it is seen to work.** In the recorded fights it turned none of 19 magic hits away,
+  yet every magic hit under it counted as stopped: an announced spell met the Tome of Reflection instead of Crucible
+  Tannin and landed in full, and the shop bought the tome and weighed the Water Shield's Reflect as protection.
+  Reflect now protects at the share of magic hits it is measured to turn away (none until it does): the tannin goes
+  against a magic hit unless that share reaches its mitigation, a standing Reflect no longer holds it back, and the
+  shop buys the tome only once Reflect has worked.
 
 - **Capture is blocked only by your own Interest Captured mark**, not by another player's.
 - **Rally and Rallying Cheer wait in a chain whose side follows anyway**, as the option text says; only full stacks

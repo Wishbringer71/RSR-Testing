@@ -336,15 +336,6 @@ Ort: Nutzung des Horns außerhalb eines Kampfs (Horn der Rückkehr, Regel 1).
 Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
 Konzept 21, „Horn der Rückkehr“.
 
-### Crucible: Reflexion hebt in den Mitschnitten keinen magischen Treffer auf · N
-
-Unter Reflexion (Status 2337, „Reflecting magic back on its caster“) landeten in seinen Mitschnitten alle vier
-magischen Treffer (Donnerkeil 1035 LP, Gesang der Gemarterten dreimal); die Bewertung und die Wahl des Grimoires der
-Reflexion rechnen jeden magischen Treffer in ihrer Dauer als aufgehoben und wiegen sie damit zu hoch.
-Ort: Bewertung der Status bei Treffer und Block; Wahl der Schutzgegenstände.
-Nächster Schritt: Wirktexte und Mitschnitte auf die Angriffe prüfen, die Reflexion zurückwirft (Einzelziel, Fläche).
-Konzept 21, „Wirkungen außerhalb der Skala“.
-
 ### Crucible: Endfenster für Heilung, Schaden und Stärkung zählt je Art getrennt · N
 
 Hält er im Endkampf Heil-, Schadens- und Stärkungsgegenstände, beginnen ihre Fenster je nach eigener Zahl und teilen

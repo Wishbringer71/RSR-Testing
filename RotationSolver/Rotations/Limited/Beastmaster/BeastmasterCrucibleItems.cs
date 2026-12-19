@@ -917,9 +917,17 @@ public partial class BeastmasterRotation
 		bool finalFight)
 	{
 		why = string.Empty;
+
+		// A1223 (concept 21, "Reflexion nach gemessener Rate"): Reflect protects at its measured rate - it counts as the
+		// protection standing, and goes against a magic hit, only where that rate reaches what the best mitigation held
+		// takes off, or none is held.
+		var mitigate = MostOf(crucible, CrucibleItemKind.Mitigate);
+		var reflectWorth = mitigate < 0
+			|| (TryItem(crucible, mitigate, CrucibleItemKind.Mitigate, out var mitigation) && CrucibleBoard.ReflectRate >= mitigation.Value);
 		foreach (var (_, item) in CrucibleItems)
 		{
-			if (item.Kind is CrucibleItemKind.Mitigate or CrucibleItemKind.NullifyPhysical or CrucibleItemKind.ReflectMagic
+			if ((item.Kind is CrucibleItemKind.Mitigate or CrucibleItemKind.NullifyPhysical
+				|| (item.Kind == CrucibleItemKind.ReflectMagic && reflectWorth))
 				&& item.Status.Length > 0 && PlayerHasStatusNamed(chara, item.Status))
 			{
 				return -1;
@@ -932,13 +940,13 @@ public partial class BeastmasterRotation
 		// 18.11.2026. Not in an earlier fight: the planned protection waits there for the announced hit (A906 review).
 		var unannounced = !HitAnnouncedOn(chara);
 		var slot = AttackTypeKind.IsMagic(attackType)
-			? FirstOf(crucible, CrucibleItemKind.ReflectMagic)
+			? (reflectWorth ? FirstOf(crucible, CrucibleItemKind.ReflectMagic) : -1)
 			: AttackTypeKind.IsPhysical(attackType) || (finalFight && unannounced)
 				? FirstOf(crucible, CrucibleItemKind.NullifyPhysical)
 				: -1;
 		if (slot < 0)
 		{
-			slot = MostOf(crucible, CrucibleItemKind.Mitigate);
+			slot = mitigate;
 		}
 
 		why = finalFight && unannounced ? "an enemy attacks you - its auto-attack is physical" : $"against an announced hit (attack type {attackType})";
@@ -1827,8 +1835,9 @@ public partial class BeastmasterRotation
 		var held = 0;
 		for (var slot = 0; slot < crucible->Inventory.Length; slot++)
 		{
+			// A1223: Reflect plans as a protection only once it has turned a magic hit away.
 			if (TryItem(crucible, slot, CrucibleItemKind.Mitigate, out _) || TryItem(crucible, slot, CrucibleItemKind.NullifyPhysical, out _)
-				|| TryItem(crucible, slot, CrucibleItemKind.ReflectMagic, out _))
+				|| (CrucibleBoard.ReflectRate > 0f && TryItem(crucible, slot, CrucibleItemKind.ReflectMagic, out _)))
 			{
 				held++;
 			}

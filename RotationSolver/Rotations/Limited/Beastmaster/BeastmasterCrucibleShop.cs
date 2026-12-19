@@ -404,7 +404,8 @@ public partial class BeastmasterRotation
 		{
 			CrucibleItemKind.Mitigate => (item.Value * load.Heavy, (CrucibleBoard.HitKind?)null),
 			CrucibleItemKind.NullifyPhysical => (load.HeavyPhysical, CrucibleBoard.HitKind.Physical),
-			CrucibleItemKind.ReflectMagic => (load.HeavyMagic, CrucibleBoard.HitKind.Magic),
+			// A1223: Reflect at the share of magic hits it turned away, as measured.
+			CrucibleItemKind.ReflectMagic => (load.HeavyMagic * CrucibleBoard.ReflectRate, CrucibleBoard.HitKind.Magic),
 			_ => (0f, null),
 		};
 
@@ -1531,7 +1532,8 @@ public partial class BeastmasterRotation
 
 		// 6. Protective items by their share.
 		foreach (var (row, id, price) in ByValue(offers, o => items.TryGetValue(o.Item, out var item)
-			&& item.Kind is CrucibleItemKind.Mitigate or CrucibleItemKind.NullifyPhysical or CrucibleItemKind.ReflectMagic ? item.Value + 1f : 0f))
+			&& (item.Kind is CrucibleItemKind.Mitigate or CrucibleItemKind.NullifyPhysical
+				|| (item.Kind == CrucibleItemKind.ReflectMagic && CrucibleBoard.ReflectRate > 0f)) ? item.Value + 1f : 0f))
 		{
 			var item = items[id];
 			if (Take(row, price, false, true))
@@ -2205,7 +2207,8 @@ public partial class BeastmasterRotation
 					{
 						CrucibleItemKind.Mitigate => $"used once, {item.Value:P0} less damage{lasting}: ~{value:P0}, the {caught:P0} of your heaviest fight's damage that fell within it",
 						CrucibleItemKind.NullifyPhysical => $"used once, nullifies {stacks} physical hits{lasting}: ~{value:P0}, {caught:P0} of your heaviest fight's physical damage",
-						CrucibleItemKind.ReflectMagic => $"used once, reflects magic attacks{lasting}: ~{value:P0}, {caught:P0} of your heaviest fight's magic damage",
+						CrucibleItemKind.ReflectMagic => $"used once, reflects magic attacks{lasting}: ~{value:P0}, {caught:P0} of your heaviest fight's magic damage "
+							+ $"at the {CrucibleBoard.ReflectRate:P0} of magic hits Reflect turned away so far",
 						CrucibleItemKind.Reraise => "a second life (weighed before this scale)",
 						CrucibleItemKind.ReviveFamiliar => ReviveWhy(),
 						CrucibleItemKind.AutoPotion => restores > 0f

@@ -1891,12 +1891,15 @@ Einsatz über das ganze Brett: „Plätze über das Brett“.
      Treffer, der eine Abwehr verlangt (A540). Im Endkampf und in jedem nach Plan geschützten Kampf (K15, „Haushalt bis
      zum Endkampf", Regel 1; A829) auch, sobald ein Gegner dich angreift. Gegen einen
      physischen Treffer (`AttackType` 1 bis 4) das Grimoire der Unantastbarkeit, gegen einen magischen (5) das der
-     Reflexion, gegen eine andere Art das Bestien-Verhärtungsmittel. Greift ein Gegner dich an, ohne dass eine Art
+     Reflexion, wenn ihre gemessene Rate mindestens die Minderung des besten gehaltenen Verhärtungsmittels erreicht
+     oder keines gehalten ist, sonst das Verhärtungsmittel (*Reflexion nach gemessener Rate*), gegen eine andere Art
+     das Bestien-Verhärtungsmittel. Greift ein Gegner dich an, ohne dass eine Art
      angekündigt ist, gilt der Angriff im Endkampf als physisch (Auto-Angriffe sind physisch; Fall A908: das Grimoire
      lag in vier von acht Läufen bis zum Ende), also das Grimoire der Unantastbarkeit; in einem geplanten Kampf davor das
      Bestien-Verhärtungsmittel, und das Grimoire wartet dort auf den angekündigten Treffer, weil sonst Auto-Angriffe
      seine fünf Ladungen nehmen (K15, „Kein Gegenstand“). Fehlt das passende Mittel, das Bestien-Verhärtungsmittel.
-     Nicht, solange Tough Skin, Blink oder Reflect auf dir steht.
+     Nicht, solange Tough Skin oder Blink auf dir steht, oder Reflect unter der Bedingung, unter der Regel 6 das
+     Grimoire der Reflexion nähme.
   7. Für deinen Begleiter zuerst Heilung (A577; seine Meldung vom 05.11.2026: im Kampf kein Gegenstand, der die
      Begleiter heilt – die Einstellung verspricht „keep you and your familiar alive"): Hält er nicht mehr LP als er bis
      zum nächsten Webfenster verlieren kann – das Maß von K9, *Messung*, über einen GCD Vorlauf: der größte Treffer,
@@ -3453,7 +3456,8 @@ RSR führt sie, auch wo andere Werkzeuge es tun (seine Vorgabe vom 05.11.2026: S
      drittes Paralyse; Erstes Meisterbrett Gift und Paralyse, „poison resistance trivializes it"; Zweites Meisterbrett
      Paralyse, Verhängnis, Stein, „anti-paralysis mandatory"); die Blätter geben für jedes Brett mindestens diese.
   5. Heiltränke, der stärkste zuerst, bei Gleichstand der billigere.
-  6. Schutzgegenstände: Minderung nach ihrem Anteil, Abwehr physischer, Reflexion magischer Angriffe.
+  6. Schutzgegenstände: Minderung nach ihrem Anteil, Abwehr physischer, Reflexion magischer Angriffe, diese nur bei
+     gemessener Abwehr (*Reflexion nach gemessener Rate*).
   *Eine Skala, sobald ein Kampf gemessen ist (A659, A656):* Nach 1, 2 und 4 wählt RSR Ausrüstung, Heilgegenstände und
   Schutzgegenstände zusammen auf der Skala des Schatzes (K13, „Eine Skala für Ausrüstung und Gegenstände"): der Anteil
   deiner LP, den jedes Angebot über die Kämpfe bis zum Endgegner bringt. Den physischen, magischen und sonstigen Teil
@@ -4237,7 +4241,8 @@ und Endgegner, Ausweichen nur gegen den physischen Teil), dazu ihre Mehrheilung 
 („Increases HP recovery …" mal Vorrat). Die übrigen Kämpfe sind die auf dem kürzesten Weg zum Endgegner, der Endgegner
 eingeschlossen. Heilgegenstand: seine Heilung, mit der Mehrheilung deiner Ausrüstung, höchstens was du noch heilen
 kannst (K10, A659). Schützender Gegenstand (A668): was er im schwersten gemessenen Kampf abfängt, solange er steht – die
-Minderung ihren Anteil am Schaden im besten Fenster ihrer Dauer, die Reflexion den magischen Schaden darin, Blink die
+Minderung ihren Anteil am Schaden im besten Fenster ihrer Dauer, die Reflexion den magischen Schaden darin mal ihrer
+gemessenen Rate (*Reflexion nach gemessener Rate*), Blink die
 physischen Treffer in Folge, so viele wie Stapel, innerhalb seiner Dauer. Die Treffer misst RSR wie die Last (Zeit,
 Schaden, Angriffsart, in diesem Gebiet, sonst über alle Bretter seit dem Laden); ohne gemessene Treffer zählt der ganze
 Kampf. Dauer und Stapel liest RSR aus dem Wirktext („Duration: 60s", „Grants five stacks of Blink"). *Paare:*
@@ -5284,7 +5289,8 @@ fehlenden freien Platz nennt, ließe das bessere Stück liegen.
   - Status beim Block (Chance *p*) lösen je landendem Treffer mit *b* × *p* aus, Status bei einem Treffer mit *p*:
     - Blink hebt den nächsten physischen Treffer auf (120 s).
     - Steinhaut saugt 15 % deiner maximalen LP über die folgenden Treffer auf (60 s).
-    - Reflexion hebt die magischen Treffer in ihrer Dauer auf (60 s).
+    - Reflexion hebt die magischen Treffer in ihrer Dauer zu ihrer gemessenen Rate auf (60 s; *Reflexion nach
+      gemessener Rate*).
     - Magische Verwundbarkeit −5 % je Stapel, bis acht, senkt die magischen Treffer danach (60 s).
     - Rehabilitation heilt 3 % deiner maximalen LP je Takt (12 s), höchstens was du noch heilen kannst
       [unbelegt: Takt von 3 s, der Takt der Wirkungen über Zeit].
@@ -5497,6 +5503,51 @@ fehlenden freien Platz nennt, ließe das bessere Stück liegen.
       ob RSR die Statusliste im Effekt-Handler ebenso liest, ist unbelegt. *Tragende Annahme* mit Messweg: Die Spur
       „crucible hits:“ nennt je Kampf die aufgehobenen Treffer und ihren geschätzten Betrag; Vorhersage
       `crucible-nullified-hits-counted`.
+  - *Reflexion nach gemessener Rate (A1223):* Reflexion (Status 2337, vom Grimoire der Reflexion und beim Block vom
+    Wasserschild) wiegt mit dem Anteil *r* der magischen Treffer auf dich, die sie in diesem Spiel tatsächlich
+    abwehrte; vor dem ersten gemessenen Treffer ist *r* = 0. Sie ist kein angenommener Schutz mehr.
+    - *Befund an seinen 18 ACT-Mitschnitten (02.12.–16.12.2026, Umfang 18 von 18):* Fünf Fenster unter Reflexion (vier
+      zu 30 s, eines zu 60 s) mit 19 magischen Treffern auf dich; alle 19 landeten mit Schaden: 15 magische
+      Auto-Angriffe einer Aktion (50395), die ganz unter stehender Reflexion kamen, dreimal Gesang der Gemarterten
+      (Einzelziel, 4,7 s Wirkzeit) und einmal Donnerkeil (1035 LP). Ein fünfter Gesang traf statt deiner deinen
+      Begleiter, nicht den Zaubernden. Kein Treffer kam mit Betrag 0, keiner auf den Zaubernden zurück. In allen vier
+      Fällen eines Zaubers setzte RSR die Reflexion erst 0,7 bis 1,9 s nach dessen Wirkbeginn, nach Regel 6 (K8)
+      gegen den angekündigten Treffer.
+    - *Bisher:* Die Bewertung zählte jeden magischen Treffer im Fenster der Reflexion als aufgehoben (Wasserschild
+      beim Block), der Laden kaufte das Grimoire in Schritt 6 nach seinem Anteil am magischen Schaden, und Regel 6 nahm
+      es gegen einen angekündigten magischen Treffer vor dem Bestien-Verhärtungsmittel; solange Reflexion stand, ging
+      kein anderer Schutz. Im Kampf hieß das: Der angekündigte Zauber landete voll, wo Tough Skin 20 % genommen hätte,
+      und Wasserschild und Grimoire verdrängten im Laden Teile und Gegenstände, die wirklich schützen.
+    - *Regel:* *r* = abgewehrte / (abgewehrte + landende) magische Treffer auf dich, während ein Status steht, dessen
+      Wirktext Magie zurückwirft („Reflecting magic back on its caster“); abgewehrt heißt Betrag 0 bei einer Aktion,
+      die im selben Kampf schon mit Schaden landete (so wie *Aufgehobene Treffer*; ohne solchen Vergleich zählt der
+      Treffer nicht). Die Bewertung zählt einen magischen Treffer im Fenster der Reflexion zu *r* als aufgehoben; der
+      Laden wiegt das Grimoire mit *r* × seinem Anteil am magischen Schaden und kauft es nur bei *r* > 0. Regel 6 nimmt
+      gegen einen magischen Treffer das Grimoire nur, wenn *r* mindestens die Minderung des besten gehaltenen
+      Bestien-Verhärtungsmittels erreicht oder keines gehalten ist; sonst das Verhärtungsmittel. Stehende Reflexion
+      sperrt einen anderen Schutz nur unter derselben Bedingung. Ein abgewehrter Treffer geht wie ein aufgehobener in
+      Folge und Last; das Herausrechnen der Ausrüstung lässt Reflexion dann aus.
+    - *Optionen:* (0) Nullvariante: Folgen unter *Bisher*. (A) Reflexion fest mit 0: Ein fester Wert ohne Messung, und
+      wirkt sie doch gegen eine Angriffsart, die seine Mitschnitte nicht zeigen, bliebe das ungenutzt. (B) Gewählt:
+      gemessene Rate, Start 0. (C) Getrennte Raten für Auto-Angriffe und Zauber, für Zauber nur die vor Wirkbeginn
+      stehende Reflexion: trennt, was die Mitschnitte offenlassen; sie baut aber auf einem nie beobachteten Abwehrfall
+      auf, und für die Entscheidung von Regel 6 – Reflexion erst nach Wirkbeginn – zählt genau der gemessene Fall.
+    - *SWOT von B:* Stärke: Kein Schutz zählt, der im Kampf nicht wirkt; der angekündigte Zauber trifft auf Tough
+      Skin. Schwäche: Eine Rate über alle magischen Treffer. Wirkt Reflexion nur gegen Zauber, die nach ihr beginnen,
+      liegt *r* durch die Auto-Angriffe zu niedrig; Preis: Wasserschild und das vorab gesetzte Grimoire wiegen dann zu
+      wenig, also eher mehr Schutz durch andere Mittel, nicht weniger. Chance: Wirkt Reflexion irgendwo, steigt *r*
+      von selbst, und Regel 6 nimmt das Grimoire wieder. Bedrohung: Erscheint ein abgewehrter Treffer anders als mit
+      Betrag 0 (etwa gar nicht beim Spieler), bleibt *r* bei 0; das ist das Verhalten von A, also der sichere Fall.
+    - *Gegenthese:* „Reflexion muss vor dem Wirkbeginn stehen; Regel 6 kommt nur zu spät.“ Nicht widerlegt für Zauber:
+      Alle vier gemessenen Zauber begannen vor der Reflexion. Für Regel 6 ändert sie nichts, weil Regel 6 erst auf den
+      angekündigten Treffer reagiert, also immer nach Wirkbeginn; dort ist der Fall gemessen und *r* zählt ihn. Für die
+      15 Auto-Angriffe ist sie widerlegt: Sie kamen ganz unter stehender Reflexion. Wird ein Zauber unter vorab
+      stehender Reflexion abgewehrt, steigt *r* (Chance).
+    - *Falsifikation:* Kein Defekt? Widerlegt: 0 von 19 magischen Treffern abgewehrt, die Bewertung zählte alle. Option
+      falsch? Wird ein Treffer nach Wirkbeginn doch abgewehrt, zählt er zu *r*; B passt sich an. Ausgeliefert, und
+      nichts ändert sich? Bleibt *r* bei 0, nimmt Regel 6 das Verhärtungsmittel, und der Laden kauft kein Grimoire;
+      genau das verlangt der Befund. Messweg: Die Spur „crucible hits:“ nennt am Kampfende „reflect turned … of … magic
+      hits“, sobald ein magischer Treffer unter Reflexion gemessen ist; Vorhersage `crucible-reflect-rate-measured`.
   - *Feste Werte (Ausnahmen, A1016):* die Rückfälle 0,28 und 0,21 aus seinen Mitschnitten, bis zehn eigene Blöcke
     gemessen sind; drei ungeblockte Treffer einer Aktion als Vergleich für einen Block; der Takt von 3 s der
     Rehabilitation; der Faktor 2 beim Aufsaugen (der Treffer fällt weg und kommt als LP zurück).

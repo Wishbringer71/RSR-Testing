@@ -39073,6 +39073,34 @@ nicht gewogen“. Konzept 21, „Wirkungen außerhalb der Skala“, *Guerrilla T
 - *Prüfgrad:* statisch (Code, Wirktexte über xivapi v2), Compile, Prüfskripte; Laufzeit nicht beobachtet. Tragende
   Annahme: Du fliehst, wenn das Messer die Flucht anbietet [Schätzung].
 
+### A1223 · Crucible: Reflexion nach gemessener Rate (19.12.2026)
+
+Auftrag „todo im vollen loop abarbeiten“, Beastmaster-Vorrang; TODO „Crucible: Reflexion hebt in den Mitschnitten
+keinen magischen Treffer auf“. Konzept 21, „Wirkungen außerhalb der Skala“, *Reflexion nach gemessener Rate*.
+- *Messung (18 ACT-Mitschnitte 02.–16.12.2026, Umfang 18 von 18; Status 2337 auf dir):* fünf Fenster, 19 magische
+  Treffer auf dich, alle gelandet: 15 magische Auto-Angriffe (Aktion 50395, Angriffsart 5 laut xivapi v2) unter
+  stehender Reflexion, dreimal Gesang der Gemarterten (48563, Einzelziel, Wirkzeit 4,7 s), einmal Donnerkeil (48620).
+  Ein Gesang traf den Begleiter statt dich. Kein Betrag 0, kein Treffer auf den Zaubernden. In allen vier Zauberfällen
+  kam die Reflexion 0,7 bis 1,9 s nach Wirkbeginn (Regel 6 gegen den angekündigten Treffer).
+- *Ursache am Code:* `EventCover` zählte jeden magischen Treffer im Fenster als aufgehoben (Wasserschild),
+  `ProtectionValue` wog das Grimoire mit dem ganzen magischen Schaden in seinem Fenster, Schritt 6 des Ladens kaufte es
+  ohne Wert, `Protection` nahm es gegen einen magischen Treffer vor dem Verhärtungsmittel und sperrte jeden anderen
+  Schutz, solange Reflect stand; `ProtectionPlanned` zählte es als geplanten Schutz.
+- *Umsetzung:* `StatusHelper.NullifiedAttacks` liest „Reflecting magic“ als magisch (`NullifiesMagicHit`,
+  `ReflectsMagic`); `CrucibleBoard.NoteReflect` zählt im Effekt-Handler magische Treffer unter Reflect als abgewehrt
+  (Betrag 0 bei einer im Kampf schon landenden Aktion) oder gelandet; `ReflectRate` (0 ohne Messung). Bewertung,
+  Ladenwert, Schritt 6, Regel 6 (nur bei Rate ≥ Minderung des besten Verhärtungsmittels oder ohne eines),
+  Sperre durch stehende Reflexion und Schutzplanung lesen die Rate; ein abgewehrter Treffer geht wie ein aufgehobener
+  in Folge und Last, das Herausrechnen lässt Reflexion aus. Spur „crucible hits:“ nennt die Zählung.
+- *Verworfen:* Nullvariante; fest 0 (fester Wert ohne Messung); getrennte Raten für Auto-Angriffe und Zauber (baut auf
+  einem nie beobachteten Abwehrfall).
+- *Gegenthese offen für Zauber:* Reflexion muss vielleicht vor dem Wirkbeginn stehen; alle vier Zauber begannen davor.
+  Für Regel 6 ohne Folge (sie reagiert immer nach Wirkbeginn); die Rate steigt, sobald ein Abwehrfall vorkommt.
+- *Vorhersage:* `crucible-reflect-rate-measured` (die Zeile „crucible hits:“ trägt die Zählung, sobald ein magischer
+  Treffer unter Reflexion gemessen ist); widerlegt, wenn ein Mitschnitt magische Treffer unter Reflexion zeigt und die
+  Zeile die Zählung nicht trägt.
+- *Prüfgrad:* statisch (Code, xivapi v2), Mitschnittauswertung, Compile, Prüfskripte; Laufzeit nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
