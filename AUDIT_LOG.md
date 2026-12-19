@@ -38759,6 +38759,12 @@ Je bewegter Quelle die Commits seit dem ausgewerteten Stand am Diff gelesen (Klo
   ruft Spielzüge für Danshig Naadam aus; Quill14 mit Emote-Kanal. Weder Code noch Konzept 25 lesen die eigene
   Gesellschaft (Textsuche „Battalion“, „Gesellschaft“: nur der Quellenhinweis zu FrontlineAdvisor). Keine Wirkung.
 - *Prüfgrad:* statisch an den Diffs, Vertragsprüfung als Prüfskript. Danach `check_source_updates.py --record`.
+- *Eigener Fehler:* Ich erfasste BossmodReborn e5bdd0b6d, ohne die Blickliste neu zu erzeugen, obwohl Konzept 03
+  („Stand der Liste“) den Lauf des Generators mit jeder Erfassung verlangt; das Pre-Push-Gate wies den Push ab
+  (`gaze_actions.py --check`: Liste aus e12406745). Dieselbe Klasse wie A1054; die Prüfung griff vor dem Push.
+  Berichtigt: `GazeActions.g.cs` aus e5bdd0b6d erzeugt, ein Blick mehr: #3230 Seelenschauer (Wanderer's Palace (Hard),
+  Verhängnis; Wirk-Effekt 24, kein Blickname, xivapi v2) – RSR dreht dort jetzt weg. Konzept 03, „Stand der Liste“,
+  nachgezogen.
 
 ## B · Commit-Register (Fork vs. `upstream/main`)
 

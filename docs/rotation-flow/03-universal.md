@@ -5710,15 +5710,17 @@ Omen, keine Blicke (A773).
     nimmt ein Ziel nur, wenn innerhalb von 45° um das Ziel eine Richtung liegt, die das Auge innerhalb von 45° ansieht,
     also ein Ziel bis knapp 90° neben der Richtung des Wirkenden. Die gleichnamige Erweiterung gilt nicht für umgekehrte
     Blicke, weil ein Name dort zwei Bedeutungen haben kann.
-  - *Stand der Liste* (A1054): BossModReborn 078172423 (12.12.2026), 98 Blicke, 3 umgekehrte, 50 unsichere. Der
-    Generator läuft mit jeder Erfassung von BossModReborn in `source_versions.json`; `gaze_actions.py --check` weist in
-    der CI eine Liste aus einem anderen Stand ab. Grund: Die Liste blieb vom 13.11. bis 12.12. beim Stand 35a908ad7,
-    obwohl am 05.12. 30dea8fa2 als ausgewertet erfasst wurde. Dessen Module hätten netto 13 Blicke mehr geliefert.
-    Gegenüber 35a908ad7 führt 078172423 15 Blicke mehr, darunter #3499 (Angra Mainyu), `A22Forgall`, `Ex4RubyWeapon` und
-    #49434 (`KingAhrimanPiece`, Crucible). Einer fiel heraus: #7197 (`A36DiabolosHollow`), dessen Auge das Modul seitdem
-    selbst setzt (`GenericGaze`, unsicher). Im Kampf dreht RSR vor diesen 15 weg. Neu erkannt sind nur die, die weder
-    das Kennzeichen noch den Namen eines Blicks tragen; #3499 (Name) und #49434 (Kennzeichen 25, xivapi v2, 17.12.2026)
-    deckten beide schon.
+  - *Stand der Liste* (A1054, A1211): BossModReborn e5bdd0b6d (18.12.2026), 99 Blicke, 3 umgekehrte, 50 unsichere
+    (gezählt 19.12.2026). Der Generator läuft mit jeder Erfassung von BossModReborn in `source_versions.json`;
+    `gaze_actions.py --check` weist in der CI und im Pre-Push-Gate eine Liste aus einem anderen Stand ab. Grund: Ein
+    neuer Stand bringt Blicke, die RSR sonst nicht kennt. Die Liste blieb vom 13.11. bis 12.12. beim Stand 35a908ad7,
+    obwohl am 05.12. 30dea8fa2 als ausgewertet erfasst wurde; dessen Module hätten netto 13 Blicke mehr geliefert. Der
+    Stand 078172423 brachte 15 Blicke mehr, darunter #3499 (Angra Mainyu), `A22Forgall`, `Ex4RubyWeapon` und #49434
+    (`KingAhrimanPiece`, Crucible); #7197 (`A36DiabolosHollow`) fiel heraus, weil das Modul sein Auge seitdem selbst
+    setzt (`GenericGaze`, unsicher). e5bdd0b6d bringt #3230 Seelenschauer (Wanderer's Palace (Hard), Verhängnis): Das
+    Blatt führt den Wirk-Effekt 24, nicht 25, und der Name ist kein Blickname (xivapi v2, 19.12.2026); RSR dreht dort
+    jetzt weg. Neu erkannt sind nur Blicke, die weder das Kennzeichen noch den Namen eines Blicks tragen; #3499 (Name)
+    und #49434 (Kennzeichen 25, xivapi v2, 17.12.2026) deckten beide schon.
   - *Gegenthese (veraltet):* Ein neuer Kampf kommt erst mit dem nächsten Lauf des Generators. Bis dahin gelten das
     Kennzeichen und der Name.
 - *Was ohne die Regel schützt:* BossModReborn, wie unter *Was BossModReborn tut* („Richtig stehen und weiter treffen“):
