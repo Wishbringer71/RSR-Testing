@@ -1543,14 +1543,6 @@ Ort: „Stop casting when the target dies“.
 Nächster Schritt: in seinen Mitschnitten messen, dann Konzept.
 Konzept 18, „Tarnung: Zufallsverzögerungen“.
 
-### Crucible: Verkaufsrückfrage im deutschen Client · N
-
-„Sell and buy“ prüft die Rückfrage des Spiels an einem nur englisch belegten Wortlaut; im deutschen Client hält es
-bei jedem Verkauf an oder erkennt ein falsches Stück nicht.
-Ort: Verkauf im letzten Laden, Wahl (B) (A1027).
-Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
-Konzept 21, „Plätze über das Brett“.
-
 ### Crucible: Zufluss der Beute ohne Beuterate und ohne Mindestzahl an Fenstern · N
 
 Ohne Diebesausrüstung erwartet der Laden mehr Beute, als kommt, und kauft früh zu wenig Heilung; mit ihr kommt

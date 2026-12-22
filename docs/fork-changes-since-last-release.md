@@ -245,6 +245,7 @@ What this release changes in the fight. For the whole distance from upstream, se
   auto-attacks, or with nothing else, swung their worth in the shop to almost nothing or far too much.
 - **How much a weakness counts no longer swings with the first few hits.** A board's first pair of hits set it to anything
   from 11 to 35 %, and with it which familiar stays out longest; it now starts from the measured 27 %.
+- **"Sell and buy" tells potion grades apart.** A question about grade II passed as one about grade I.
 
 ## Deep dungeons
 

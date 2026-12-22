@@ -39560,6 +39560,17 @@ Schaden einstecken muss. Konzept 21, K8, *Stärkung nur, wo sie wirkt* (Z63); Ko
 - *Vorhersage* (von Hand, `DefenseTrace.log`): Die Zeile „a hit on a weakness deals … more, weighed as …“ nennt beim
   ersten Messwert ein Gewicht zwischen 25 und 29 %.
 
+### A1251 · Crucible: Verkaufsrückfrage im deutschen Client belegt, ineinander enthaltene Namen getrennt (22.12.2026)
+
+- *Anlass:* TODO „Crucible: Verkaufsrückfrage im deutschen Client“.
+- *Messung* (Spur vom 14.12. bis 22.12.2026, deutscher Client): 33 Verkäufe gesendet, 33 abgeschlossen, keiner an der
+  Rückfrage angehalten. Dass RSR bei jedem Verkauf anhält, ist widerlegt.
+- *Befund:* Der Vergleich suchte den Namen als Teiltext; im deutschen Blatt steckt er bei 28 Paaren in einem anderen
+  (Bestien-Heiltrank I in Bestien-Heiltrank II). Fragte das Spiel nach dem höheren Grad, fiel es nicht auf.
+- *Behebung:* `NamesPiece` in `BeastmasterCrucibleShop.cs` verlangt, dass kein längerer Name des Blatts, der diesen
+  enthält, in der Rückfrage steht. Konzept 21, „Plätze über das Brett“.
+- *Prüfgrad:* Spur, Compile, Prüfskripte; der getrennte Fall ist nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

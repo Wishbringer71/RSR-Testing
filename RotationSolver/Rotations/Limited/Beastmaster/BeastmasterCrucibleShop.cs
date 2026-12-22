@@ -665,7 +665,7 @@ public partial class BeastmasterRotation
 				{
 					_shopLastSell = sale with { At = DateTime.Now };
 					var asked = prompt->PromptText != null ? prompt->PromptText->NodeText.ToString() : string.Empty;
-					if (!asked.Contains(sale.Name, StringComparison.OrdinalIgnoreCase))
+					if (!NamesPiece(asked, sale.Name))
 					{
 						StopShop($"the game asks about another piece than {sale.Name} - answer No; stopped",
 							$"crucible shop: selling {sale.Name}, but the game asks \"{asked}\" - stopped");
@@ -693,6 +693,29 @@ public partial class BeastmasterRotation
 		{
 			// Coins and owned pieces are values of the same window, filled as late as the stock (above).
 		}
+	}
+
+	// A1251: whether the game's question names this piece and no other - the longest of the sheet's names in it is this one.
+	// The client's names lie within one another: a potion's grade I in its grade II, a tonic in its untamed kind.
+	private static bool NamesPiece(string asked, string name)
+	{
+		if (!asked.Contains(name, StringComparison.OrdinalIgnoreCase)
+			|| Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.XBMItem>() is not { } sheet)
+		{
+			return false;
+		}
+
+		foreach (var row in sheet)
+		{
+			var other = row.Unknown2.ExtractText();
+			if (other.Length > name.Length && other.Contains(name, StringComparison.OrdinalIgnoreCase)
+				&& asked.Contains(other, StringComparison.OrdinalIgnoreCase))
+			{
+				return false;
+			}
+		}
+
+		return true;
 	}
 
 	// A1027: ends the purchases and sales asked for, with the window's status and a trace line.

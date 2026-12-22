@@ -2678,7 +2678,7 @@ hält, rechnet mit ihm. Das betrifft Kauf, Beute, Schatz und Einsatz.
          - Zuerst die Verkäufe der Liste: der Vorrat, die Stücke eines Tauschs und die für die Beute.
          - Je Stück sucht RSR seinen Platz: beim Gegenstand im Inventar des Bretts, bei der Ausrüstung in der Liste
            des Ladens. Dann sendet RSR den Rückruf.
-         - Nennt die Rückfrage des Spiels das Stück nicht, hält RSR an und sagt es dir.
+         - Nennt die Rückfrage des Spiels das Stück nicht oder ein anderes, hält RSR an und sagt es dir.
          - Nach deinem „Ja“ prüft RSR, dass das Stück fehlt. Fehlt es nach einem GCD nicht, hält RSR an.
          - Danach kauft RSR die Käufe der Liste.
        - *Befund:* Im letzten Laden schützt RSR das Horn nicht mehr, sobald kein Begleiter liegt. Zum Verkauf riet der
@@ -2705,11 +2705,11 @@ hält, rechnet mit ihm. Das betrifft Kauf, Beute, Schatz und Einsatz.
            verkaufen, und das Horn blieb liegen.
          - (B) gewählt: Ein Klick verkauft und kauft. Die Rückfrage des Spiels bleibt bei dir. Schwäche: Der Platz k
            der Ausrüstung ist nur aus Daedalus belegt. Abgefangen: RSR liest die Rückfrage und hält an, wenn sie ein
-           anderes Stück nennt. *Offen, mit Preis* (TODO, „Crucible: Verkaufsrückfrage im deutschen Client“): Der
-           Wortlaut der Rückfrage ist nur englisch belegt (Daedalus), er spielt mit deutschem Client. Konstruktion:
-           RSR sucht in der Rückfrage den Namen des Stücks aus `XBMItem` in der Sprache des Clients, als ganzen Namen
-           (Bestien-Heiltrank I nicht in Bestien-Heiltrank II), und die Spur schreibt beim ersten Verkauf je Sitzung
-           den gelesenen Text. Preis: Bis der deutsche Wortlaut belegt ist, prüft RSR nur den Namen, nicht den Satz.
+           anderes Stück nennt (A1251). Verglichen wird der Name des Stücks aus `XBMItem` in der Sprache des Clients,
+           nicht der Satz. Es zählt der längste Name aus dem Blatt, der in der Rückfrage steht: Im deutschen Client
+           steckt Bestien-Heiltrank I in Bestien-Heiltrank II, Bestien-Ausdauermittel in Ungezähmte
+           Bestien-Ausdauermittel, bei 28 Paaren insgesamt. Belegt im deutschen Client: 33 von 33 Verkäufen gingen durch,
+           keiner hielt an der Rückfrage an (Spur vom 14.12. bis 22.12.2026).
          - (C) verkauft ohne deinen Wunsch und widerspricht dem Grundsatz des Ladens, nur auf Klick zu handeln (K10,
            *Laden, gebaut (A569)*, *Verworfen* (a) und (b)).
          - (D) verengt den Fall: Jedes Stück ohne Nutzen ist im letzten Laden gleich überflüssig (Universell zuerst).
@@ -2921,7 +2921,7 @@ hält, rechnet mit ihm. Das betrifft Kauf, Beute, Schatz und Einsatz.
   - *(6) Verkauf:*
     - *Stärke:* Wo ein Platz gebraucht wird, bringt ein Stück ohne Nutzen im Laden Marken statt nichts.
     - *Schwäche:* Ein verkauftes Stück fehlt den zehn Teilen am Ende (Sammelleidenschaft, zehn Ausrüstungsteile).
-    - *Bedrohung:* Der Rückfragetext ist nur englisch belegt.
+    - *Bedrohung:* Die Rückfrage nennt ein anderes Stück; RSR hält dann an (*Ausführung* oben).
     - *Konstruktion:* RSR empfiehlt Verkauf nur, wo ein Platz gebraucht wird; der Zufluss füllt ihn wieder. Verkaufen
       bleibt sein Klick im Spielfenster, wie das Abwerfen.
   - *(7) Verbund:* Er vereint die Stärken. Die Schwäche von (2) beseitigen drei Konstruktionen:
