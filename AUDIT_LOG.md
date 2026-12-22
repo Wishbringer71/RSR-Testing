@@ -39910,6 +39910,27 @@ Schaden einstecken muss. Konzept 21, K8, *Stärkung nur, wo sie wirkt* (Z63); Ko
 - *Vorhersage:* ACT-Mitschnitt mit gewählter Zielart, Job mit Einzelziel-oGCDs im Rudel: Bei drei oder mehr Gegnern nah
   beieinander gehen sie auf den mit den meisten LP, ab zweien auf den mit den wenigsten.
 
+### A1272 · Code-Review der Änderungen seit 9fe98c03d, Teil 1: Engine und Jobs (22.12.2026)
+
+- *Umfang:* jede geänderte C#-Datei außerhalb des Beastmasters zwischen 9fe98c03d und 30947fd06, gelesen von einem
+  unabhängigen Prüfer (LLM); jeder Befund danach am Code geprüft. Alle sechs trafen zu.
+- *Behoben:*
+  - Großer gemessener Blick öffnete die Gruppenminderung über den Weg für große unterbrechbare Casts, trotz A1266: Linderung
+    vor Petrifaction im letzten GCD. Jeder Weg fragt jetzt die Blickregel (`DataCenter.LargeAreaToMitigate`,
+    `BmrRaidwideIsSmallListedCast`, Selbstschutz).
+  - Einbruch des Gebiets (Anfreunden): Was ein Gegner verlor, bevor er sich dir zuwandte, und ein nur kurz angewählter
+    Gegner zählten mit. Gezählt wird ab dem Augenblick, in dem er zu deinem Kampf gehört.
+  - Verzögerung der Betäubung: ein Tiefschlag zwischen Treffer und Landung des Sanctus konnte als dessen Landung gelten und
+    die Verzögerung des ganzen Rudels verkürzen. Solche Gegner messen nicht mehr.
+  - Vierte Betäubung vor der Landung der ersten: galt als Ende der Immunität und setzte die Zählung zurück. Jetzt erst nach
+    drei gelandeten.
+  - Zeichenketten und ein Durchlauf je Frame ohne Anlass (Begründung einer kleinen Fläche, Deckel des Sanctus, `StunWatch`).
+  - Wiederherstellen einer Sicherung nach verweigertem Speichern: Die Sicherheitskopie nahm die alte Datei; jetzt den Stand
+    im Speicher.
+- *Prüfgrad:* Compile, Prüfskripte, Lesen; im Spiel nicht beobachtet.
+- *Vorhersage:* `DefenseTrace.log` in einem Kampf mit gelistetem Blick: keine Flächenabwehr, deren einzige Quelle der Blick
+  ist, auch nicht im letzten GCD (Vorhersage zu A1266).
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

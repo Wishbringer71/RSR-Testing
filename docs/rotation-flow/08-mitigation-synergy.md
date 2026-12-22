@@ -2594,7 +2594,14 @@ Statusliste. Gemessen an jedem Sanctus und Sanctga aller Weißmagier in 26 Mitsc
   zurück, das nichts mehr zu sparen hat: Solange kein Sanctus fällt, meldet auch niemand die Immunität.
 - **Zwei Anwendungen im Flug.** Kommt der zweite Treffer, bevor die erste Betäubung gelandet ist, bekommt er noch die
   volle Dauer (4 s, 4 s, dann 1 s). Die Länge richtet sich nach dem, was beim Treffer schon gelandet war; gezählt werden
-  beide.
+  beide. Schlägt eine vierte an, solange welche der ersten drei noch im Flug sind (mehrere Weißmagier im Allianzraid),
+  heißt das nicht, dass eine Immunität geendet hat: Neu gezählt wird erst, wenn drei gelandet sind oder eine Meldung die
+  Immunität gezeigt hat.
+- **Die Verzögerung misst nur die eigene Betäubung.** Trifft eine andere Aktion denselben Gegner, bevor die erste
+  Betäubung gelandet ist – Tiefschlag des Tanks in das frisch getroffene Rudel –, sagt die Statusliste nicht, wessen
+  Betäubung sie zuerst zeigt. Dieser Gegner misst dann weder die Verzögerung noch die Nummer der Anwendung; die übrigen des
+  Rudels messen sie. Sonst gälte eine zu kurze Verzögerung für das ganze Rudel, und der nächste Sanctus wartete einen GCD
+  zu lang.
 - **Die Zählung berichtigt sich an der Länge.** Erscheint die Betäubung in der Statusliste, nennt ihre volle Länge die
   Nummer der Anwendung (Grunddauer durch Länge). Gelesen wird sie im Augenblick der Landung; die Zeit seit dem Treffer
   gehört nicht dazu, sonst käme eine Betäubung von 2 s auf 4,4 s und gälte als erste.

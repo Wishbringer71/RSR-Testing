@@ -966,11 +966,11 @@ internal static partial class DataCenter
 			return true;
 		}
 
-		NoteMitigationSkipped(actionId, $"expected at {share:P0} under the mitigation standing, which leaves everybody above the area heal line");
+		NoteMitigationSkipped(actionId, "under the mitigation standing, which leaves everybody above the area heal line", share);
 		return false;
 	}
 
-	private static void NoteMitigationSkipped(uint actionId, string why)
+	private static void NoteMitigationSkipped(uint actionId, string why, float share = float.NaN)
 	{
 		// One trace line per cast, as the BossModReborn path writes one per prediction (NoteBmrRaidwideHeld): the
 		// predicate is asked every frame, so a skip less than a GCD after the last is the same cast. Without it a cast
@@ -979,7 +979,8 @@ internal static partial class DataCenter
 		if (!AreaMitigationSkipped.TryGetValue(actionId, out var last) || (now - last).TotalSeconds > DefaultGCDTotal)
 		{
 			var name = Service.GetSheet<Action>().GetRowOrDefault(actionId)?.Name.ExtractText() ?? "?";
-			DefenseTrace.Line($"area defence skipped: {name} #{actionId}, {why}");
+			DefenseTrace.Line($"area defence skipped: {name} #{actionId}, "
+				+ (float.IsNaN(share) ? why : $"expected at {share:P0} {why}"));
 		}
 
 		AreaMitigationSkipped[actionId] = now;
@@ -1156,9 +1157,19 @@ internal static partial class DataCenter
 		{
 			if (Svc.Objects.SearchById(cast.CasterId) is not IBattleChara caster || !caster.HasNativeState()
 				|| !caster.IsCasting || caster.CastActionId != cast.ActionId
-				|| !OtherConfiguration.HostileCastingArea.Contains(cast.ActionId)
-				|| !AreaShareNow(cast.ActionId, caster, out var share)
-				|| AreaShareCallsForMitigation(share))
+				|| !OtherConfiguration.HostileCastingArea.Contains(cast.ActionId))
+			{
+				return false;
+			}
+
+			// A gaze calls for no mitigation at any size (concept 13, "Gegen einen Blick keine Gruppenminderung").
+			if (GazeWatch.MissesWhoLooksAway(cast.ActionId))
+			{
+				actionId = actionId == 0 ? cast.ActionId : actionId;
+				continue;
+			}
+
+			if (!AreaShareNow(cast.ActionId, caster, out var share) || AreaShareCallsForMitigation(share))
 			{
 				return false;
 			}
@@ -1195,7 +1206,8 @@ internal static partial class DataCenter
 		_bmrRaidwideHeldTracedFor = _bmrRaidwideLandsAt;
 		var name = Service.GetSheet<Action>().GetRowOrDefault(actionId)?.Name.ExtractText() ?? "?";
 		DefenseTrace.Line($"area defence held: BossModReborn's raidwide in {BMRNextRaidwideIn:F1} s came with"
-			+ $" {name} #{actionId}, rated {share:P0}, which leaves everybody above the area heal line");
+			+ $" {name} #{actionId}, " + (GazeWatch.MissesWhoLooksAway(actionId) ? "a gaze, which misses whoever looks away"
+				: $"rated {share:P0}, which leaves everybody above the area heal line"));
 	}
 
 	/// <summary>

@@ -671,6 +671,11 @@ drehen“), öffnet keine Gruppenminderung (A1266): Wer wegsieht, nimmt nichts, 
 - *Bilanz:* Besser: Linderung, Reprisal, Addle und Feint bleiben für Treffer, denen niemand ausweichen kann. Schlechter:
   Wer in Petrifaction blickt, nimmt 66 % statt rund 60 %; das entscheidet nur bei LP zwischen beiden Werten. Einen Blick,
   den ein Paket in dieser Sitzung widerlegt hat, mindert RSR wie jede Fläche.
+- *Jeder Weg zur Gruppenminderung fragt sie:* der gelistete Cast, der große unterbrechbare
+  (`DataCenter.LargeAreaToMitigate`) und BossModReborns Vorhersage, solange der Blick noch gewirkt wird
+  (`BmrRaidwideIsSmallListedCast`); ebenso der Selbstschutz auf denselben Wegen. Fragte nur der erste, öffnete ein großer
+  gemessener Blick wie Petrifaction die Minderung im letzten GCD doch: Der zweite Weg liest nur den gemessenen Anteil. Die
+  Heilung vor dem Treffer fragt sie nicht (Option B).
 - *Grenzen:* Ein Blick, zu dem hingesehen werden muss, zählt nicht dazu; ihn verstehen nicht alle. „Skip mitigation for
   small area casts“ aus heißt weiter: Jeder gelistete Cast wird gemindert.
 - *Falsifikation:* Kein Defekt – die zwei Linderungen stehen in der Spur, der Treffer mit 0 %. Option falsch – ein Blick

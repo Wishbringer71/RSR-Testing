@@ -344,3 +344,7 @@ What this release changes in the fight. For the whole distance from upstream, se
   single-target attacks go to the enemy with the most HP, so the whole pack falls sooner; below that they go to the one with
   the least HP, so fewer enemies hit the tank. "Enough" is what your area attacks ask for. First in the list of a new
   configuration; an existing list stays as it is – add it under Target.
+- **Large gazes no longer raise party mitigation in the last GCD.** The rule that spares party mitigation for gaze attacks
+  missed large measured ones such as Petrifaction.
+- **Holy's stun hold is no longer misled** by another player's stun landing in between, nor by a fourth stun hitting before
+  the first has landed.

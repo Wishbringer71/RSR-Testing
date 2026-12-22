@@ -193,7 +193,7 @@ internal static partial class StateUpdater
 		// must not be switched off by it.
 		if (DataCenter.InCombat && Service.Config.UseAoeDefense
 			&& Service.Config.MitigateBigAreaCastsEvenIfInterruptible
-			&& DataCenter.IsHostileCastingLargeArea
+			&& DataCenter.LargeAreaToMitigate
 			&& !DataCenter.IsTyrantCastingSpecialIndicator())
 		{
 			// Recorded where the decision falls, not where the cast is recognised: with the setting

@@ -67,6 +67,9 @@ public static class StunWatch
 
 	private static readonly ConcurrentDictionary<ulong, Record> _records = new();
 
+	// Whether a stun is in flight on any enemy: only then is there something to watch each cycle.
+	private static bool _inFlight;
+
 	// Actions seen to stun in this session. Only these say anything by hitting without a stun.
 	private static readonly ConcurrentDictionary<uint, byte> _stunningActions = new();
 
@@ -129,15 +132,17 @@ public static class StunWatch
 			if (t.Applied)
 			{
 				var record = _records.GetOrAdd(t.Target, _ => new Record());
-				if (record.Immune || record.Applications >= StunsUntilImmune)
+				if (record.Immune || record.Landed >= StunsUntilImmune)
 				{
-					// It was used up and takes a stun again: the immunity is over and the count starts anew.
+					// It was used up and takes a stun again: the immunity is over and the count starts anew. Stuns still in
+					// flight have used nothing up yet - a fourth that hits before they land is put on as well.
 					record.Immune = false;
 					record.Landed = 0;
 					record.InFlight.Clear();
 				}
 
 				var chara = Svc.Objects.SearchById(t.Target) as IBattleChara;
+				_inFlight = true;
 				record.InFlight.Add(new Flight(actionId, now, baseLength, record.Landed, record.Landings,
 					record.InFlight.Count == 0 && chara != null && ListedStunLeft(chara) <= 0f));
 				if (chara is { NameId: not 0u })
@@ -160,16 +165,23 @@ public static class StunWatch
 	/// </summary>
 	internal static void Update()
 	{
-		if (_records.IsEmpty)
+		if (!DataCenter.InCombat)
+		{
+			if (_inFlight || !_records.IsEmpty)
+			{
+				_records.Clear();
+				_inFlight = false;
+			}
+
+			return;
+		}
+
+		if (!_inFlight)
 		{
 			return;
 		}
 
-		if (!DataCenter.InCombat)
-		{
-			_records.Clear();
-			return;
-		}
+		_inFlight = false;
 
 		var now = DateTime.Now;
 		foreach (var (id, record) in _records)
@@ -177,6 +189,7 @@ public static class StunWatch
 			if (record.InFlight.Count > 0)
 			{
 				Land(id, record, now);
+				_inFlight |= record.InFlight.Count > 0;
 			}
 		}
 	}
@@ -190,7 +203,7 @@ public static class StunWatch
 		var since = (float)(now - flight.Hit).TotalSeconds;
 		var listed = Svc.Objects.SearchById(id) is IBattleChara enemy ? ListedStunLeft(enemy) : 0f;
 
-		if (flight.Clear && listed > 0f)
+		if (flight.Clear && listed > 0f && SameActionInFlight(record))
 		{
 			// Rounded: the first sight may come a frame after the landing.
 			var number = flight.Base > 0f ? Math.Max(1, (int)MathF.Round(MathF.Log2(flight.Base / listed)) + 1) : record.Landed + 1;
@@ -208,6 +221,21 @@ public static class StunWatch
 
 		record.Landings++;
 		record.InFlight.RemoveAt(0);
+	}
+
+	// Another action's stun that hit since may be the one listed first; then neither the delay nor the count can be read
+	// from it.
+	private static bool SameActionInFlight(Record record)
+	{
+		for (var i = 1; i < record.InFlight.Count; i++)
+		{
+			if (record.InFlight[i].ActionId != record.InFlight[0].ActionId)
+			{
+				return false;
+			}
+		}
+
+		return true;
 	}
 
 	private static void NoteDelay(Flight flight, float delay)

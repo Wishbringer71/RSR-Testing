@@ -22,8 +22,10 @@ internal static partial class TimeToKillTracker
 		public uint MaxHp;
 		public bool Ended;
 
-		// A1259: it attacked your side or was your target. Only then does its fall tell how fast enemies fall to you here.
-		public bool Yours;
+		// A1259: it attacked your side, or is your target now. Only what it loses from then on tells how fast enemies fall
+		// to you here; -1 while it is neither.
+		public long YoursSince = -1;
+		public bool AttackedYourSide;
 	}
 
 	private static readonly Dictionary<ulong, History> _histories = [];
@@ -89,7 +91,7 @@ internal static partial class TimeToKillTracker
 			}
 
 			history.MaxHp = target.MaxHp;
-			history.Yours = history.Yours || target.FightsYourSide() || ECommons.GameHelpers.Player.Object?.TargetObjectId == id;
+			FollowSide(history, target, now);
 			if (history.FullTick >= 0 && now - history.FullTick > WindowMs)
 			{
 				history.FullTick = -1;

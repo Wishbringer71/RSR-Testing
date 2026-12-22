@@ -113,7 +113,7 @@ public sealed partial class WHM_Reborn : WhiteMageRotation
 			_ = SurveyHostileOutput(radius, out var output);
 			if (output > HoldHolyMaxHostileOutput)
 			{
-				return HoldForSlow($"released - enemy output above the set ceiling of {HoldHolyMaxHostileOutput}", false);
+				return HoldForSlow("released - enemy output above \"Extra cap on total enemy output\"", false);
 			}
 		}
 

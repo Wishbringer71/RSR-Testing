@@ -900,7 +900,8 @@ internal static partial class DataCenter
 				if (!h.IsCastInterruptible || !Service.Config.MitigateBigAreaCastsEvenIfInterruptible
 					|| !OtherConfiguration.HostileCastingArea.Contains(h.CastActionId)
 					|| !AreaShareNow(h.CastActionId, h, out var share)
-					|| share < LargeShieldShare)
+					|| share < LargeShieldShare
+					|| (Service.Config.SkipMitigationForSmallAreaCasts && GazeWatch.MissesWhoLooksAway(h.CastActionId)))
 				{
 					continue;
 				}

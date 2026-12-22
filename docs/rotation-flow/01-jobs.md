@@ -2529,9 +2529,11 @@ mit ihm anfreunden kann, und das Talent dann so einsetzen, dass es wahrscheinlic
     - *der des Gebiets:* der größte Einbruch in LP, den ein Gegner deines Kampfes in diesem Gebiet über eine so lange
       Spanne erlitten hat, seinen tödlichen Treffer eingeschlossen (die erste Abtastung nach dem Tod liest 0; der Körper
       liegt noch einen Moment), geteilt durch seine eigenen maximalen LP. Ein Gebietswechsel setzt ihn zurück. Zu deinem
-      Kampf gehört, wer dich, deine Gruppe oder deinen Begleiter angreift oder dein Ziel war (A1259). Grund: Zählte der
+      Kampf gehört ein Gegner ab dem Augenblick, in dem er dich, deine Gruppe oder deinen Begleiter angreift, und solange
+      er dein Ziel ist (A1259); gezählt wird nur, was er von da an verliert. Grund: Zählte der
       Gegner, den ein fremder Spieler daneben fällt (offene Welt, FATE), machte ein einziger solcher Kill bis zum
-      Gebietswechsel aus A2 ein „sofort markieren“ bei vollen LP, das unter „Verworfen“ ausgeschlossen ist. Schlägt ein
+      Gebietswechsel aus A2 ein „sofort markieren“ bei vollen LP, das unter „Verworfen“ ausgeschlossen ist. Dasselbe
+      gälte für den Gegner, der sich dir erst bei 20 % zuwendet, und für einen, den du einmal kurz angewählt hast. Schlägt ein
       Fremder auf deine Bestie ein, misst das ihr eigener Einbruch. Preis: Dein erster Kill im Gebiet hat dann wieder
       keinen Gebietswert (68 % statt 99 % rechtzeitig, unter „Warum der Einbruch des Gebiets“).
   - *Oder Restzeit:* Seine korrigierte Restzeit ist nicht länger als diese Spanne.

@@ -180,82 +180,88 @@ internal static partial class DataCenter
 	/// same coupling had already been found and removed from AreaCastIsWorthMitigating in the same
 	/// session; putting it straight back in a new property makes it a class, not a slip.</para>
 	/// </remarks>
-	public static bool IsHostileCastingLargeArea
+	public static bool IsHostileCastingLargeArea => LargeAreaCast(false);
+
+	/// <summary>
+	/// The same question asked for a mitigation, which spares a gaze where the size rule is on (concept 13, "Gegen einen
+	/// Blick keine Gruppenminderung").
+	/// </summary>
+	internal static bool LargeAreaToMitigate => LargeAreaCast(Service.Config.SkipMitigationForSmallAreaCasts);
+
+	private static bool LargeAreaCast(bool sparesGazes)
 	{
-		get
+		if (!InCombat)
 		{
-			if (!InCombat)
-			{
-				return false;
-			}
-
-			var targets = AreaCasters;
-			if (targets == null)
-			{
-				return false;
-			}
-
-			var actionSheet = Service.GetSheet<Action>();
-			if (actionSheet == null)
-			{
-				return false;
-			}
-
-			for (var i = 0; i < targets.Count; i++)
-			{
-				var h = targets[i];
-				try
-				{
-					if (h == null || !h.IsValid() || h.GameObjectId == 0 || !h.IsCasting || !IsAreaCastEnemy(h))
-					{
-						continue;
-					}
-
-					// The same one-GCD window IsHostileCastingBase uses at its far end, and for the
-					// same reason: answer shortly before the hit, not at the start of the cast. It
-					// also leaves the interrupt its chance - by this point it has happened or it will
-					// not happen at all.
-					var remaining = h.TotalCastTime - h.CurrentCastTime;
-					if (remaining <= 0f || remaining > GCDTime(1))
-					{
-						continue;
-					}
-
-					if (!OtherConfiguration.HostileCastingArea.Contains(h.CastActionId))
-					{
-						continue;
-					}
-
-					if (!AreaShareNow(h.CastActionId, h, out var share) || share < LargeShieldShare)
-					{
-						continue;
-					}
-
-					var action = actionSheet.GetRowOrDefault(h.CastActionId) ?? default;
-					if (action.RowId == 0 || !AreaCastReachesParty(h, action))
-					{
-						continue;
-					}
-
-					// Recorded here as well, and not only in AreaCastIsWorthMitigating, because this
-					// path never passes through it. Without this the healing rule would be blind to
-					// exactly the casts this property exists to catch: the defence would open and
-					// the heal would not - and the standing order is healing before mitigation.
-					_announcedAreaShare = share;
-					_announcedAreaShareConfirmed = OtherConfiguration.AreaShareConfirmed(h.CastActionId);
-					_announcedAreaShareTime = DateTime.Now;
-					_lastAnnouncedAreaAction = h.CastActionId;
-
-					return true;
-				}
-				catch (AccessViolationException ex)
-				{
-					PluginLog.Warning($"AccessViolation in IsHostileCastingLargeArea: {ex.Message}");
-				}
-			}
-
 			return false;
 		}
+
+		var targets = AreaCasters;
+		if (targets == null)
+		{
+			return false;
+		}
+
+		var actionSheet = Service.GetSheet<Action>();
+		if (actionSheet == null)
+		{
+			return false;
+		}
+
+		for (var i = 0; i < targets.Count; i++)
+		{
+			var h = targets[i];
+			try
+			{
+				if (h == null || !h.IsValid() || h.GameObjectId == 0 || !h.IsCasting || !IsAreaCastEnemy(h))
+				{
+					continue;
+				}
+
+				// The same one-GCD window IsHostileCastingBase uses at its far end, and for the
+				// same reason: answer shortly before the hit, not at the start of the cast. It
+				// also leaves the interrupt its chance - by this point it has happened or it will
+				// not happen at all.
+				var remaining = h.TotalCastTime - h.CurrentCastTime;
+				if (remaining <= 0f || remaining > GCDTime(1))
+				{
+					continue;
+				}
+
+				if (!OtherConfiguration.HostileCastingArea.Contains(h.CastActionId))
+				{
+					continue;
+				}
+
+				if (!AreaShareNow(h.CastActionId, h, out var share) || share < LargeShieldShare
+					|| (sparesGazes && GazeWatch.MissesWhoLooksAway(h.CastActionId)))
+				{
+					continue;
+				}
+
+				var action = actionSheet.GetRowOrDefault(h.CastActionId) ?? default;
+				if (action.RowId == 0 || !AreaCastReachesParty(h, action))
+				{
+					continue;
+				}
+
+				// Recorded here as well, and not only in AreaCastIsWorthMitigating, because this
+				// path never passes through it. Without this the healing rule would be blind to
+				// exactly the casts this property exists to catch: the defence would open and
+				// the heal would not - and the standing order is healing before mitigation.
+				_announcedAreaShare = share;
+				_announcedAreaShareConfirmed = OtherConfiguration.AreaShareConfirmed(h.CastActionId);
+				_announcedAreaShareTime = DateTime.Now;
+				_lastAnnouncedAreaAction = h.CastActionId;
+
+				return true;
+			}
+			catch (AccessViolationException ex)
+			{
+				PluginLog.Warning($"AccessViolation in IsHostileCastingLargeArea: {ex.Message}");
+			}
+		}
+
+		return false;
 	}
 
 	/// <summary>

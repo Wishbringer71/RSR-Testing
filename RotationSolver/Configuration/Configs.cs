@@ -264,7 +264,12 @@ internal partial class Configs : IPluginConfiguration, IM3Settings
 		}
 
 		var safetySavePath = Path.Combine(configDir, "RotationSolver_SafetySave.json");
-		if (File.Exists(Svc.PluginInterface.ConfigFile.FullName))
+		if (!SettingsFile.OnDisk)
+		{
+			// The file still holds the settings before the last save (A1233); the safety copy takes them from memory.
+			File.WriteAllText(safetySavePath, JsonConvert.SerializeObject(Service.Config, Formatting.Indented));
+		}
+		else if (File.Exists(Svc.PluginInterface.ConfigFile.FullName))
 		{
 			File.Copy(Svc.PluginInterface.ConfigFile.FullName, safetySavePath, true);
 		}
