@@ -436,6 +436,7 @@ internal static partial class DataCenter
 
 			if (Service.Config.TargetingTypes.Count == 0)
 			{
+				Service.Config.TargetingTypes.Add(TargetingType.HighHPInPacks);
 				Service.Config.TargetingTypes.Add(TargetingType.LowHP);
 				Service.Config.TargetingTypes.Add(TargetingType.HighHP);
 				Service.Config.TargetingTypes.Add(TargetingType.Small);

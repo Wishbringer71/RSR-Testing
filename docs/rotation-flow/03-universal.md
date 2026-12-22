@@ -1554,9 +1554,10 @@ tragen ihn alle, wird er in der Reihenfolge erneuert, in der er abläuft. Die Re
 mit DoT; keine Stufe darunter braucht eine eigene, weil die Frage für jeden DoT dieselbe ist.
 
 **Mit der Einstellung aus:** Den DoT erhalten ohnehin alle anwesenden Gegner; die Reihenfolge folgt der allgemeinen
-Zielart (`DataCenter.TargetingType`). Ab Werk ist das „Low HP" (der erste Eintrag der Standardliste): Der schwächste
+Zielart (`DataCenter.TargetingType`). Mit „Low HP" gilt: Der schwächste
 Gegner erhält den ersten DoT, der stärkste den letzten; auf ihm fehlt der DoT damit am längsten. Für direkte
-Einzelzielangriffe ohne DoT bleibt die Zielart, wie er sie wählt, außer die Aktion bringt eine eigene Sortierung mit
+Einzelzielangriffe ohne DoT bleibt die Zielart, wie er sie wählt (eine, die der Größe des Rudels folgt: „Einzelangriffe nach
+der Größe des Rudels“), außer die Aktion bringt eine eigene Sortierung mit
 (Upstream f1ef35ea1): Corps-a-corps des Rotmagiers springt auf den nächsten Gegner im Bewegungsradius statt auf den nach
 seiner Zielart, also den kürzesten Weg; die Sortierung der Aktion gilt nicht nur für Ziele in der Gruppe. Die
 DoT-Verteilung und ein Befehl gehen ihr vor. Bei Flächenangriffen spielt die Reihenfolge keine Rolle,
@@ -1637,8 +1638,61 @@ Darunter liegt nur ein Gegner, der gleich stirbt; dafür gibt es die Schwelle �
 Einzelzielangriffe ohne DoT gilt die gewählte Zielart; „Low HP" verkleinert den Pulk von unten, und der DoT tickt am
 längsten auf dem, der am längsten lebt. Beides ergänzt sich.
 
+**Wann der DoT statt der Fläche fallen sollte** (gemessen, 26 Mitschnitte, 1.481 Sanctus und Sanctga auf drei oder mehr
+Gegner): Der Gegner mit der höchsten Gesundheit ist in 1.345 Fällen (91 %) der, der am längsten lebt (± 3 s) – die
+Reihenfolge trägt. Ein DoT an der Stelle des Sanctus hätte selbst bei bekanntem Todeszeitpunkt nur in 149 Fällen mehr
+gebracht, zusammen 27.000 Potenz gegen 1,13 Millionen aus dem Sanctus (2,4 %), und nur 18 davon lagen hinter der
+Betäubungskette; vorher kostete er Betäubung. Im Rudel fällt der DoT deshalb nur in den GCDs, in denen keine Fläche fällt:
+beim Laufen, im Einschub, in einer Rückhaltung. Der Boss mit Gegnern um ihn ist der andere Fall (Konzept 08, „Aktionen mit
+doppelter Wirkung“).
+
 **Prüfgrad:** statisch (Code, Statustexte über xivapi v2); Compile. Im Kampf: Bei mehreren Gegnern zeigt sich die Regel
 daran, wer zuerst und wer zuletzt einen DoT trägt.
+
+## Einzelangriffe nach der Größe des Rudels
+
+**Sein Vorschlag (22.12.2026), geprüft:** Solange genug Gegner für Flächenangriffe stehen, sollen möglichst viele möglichst
+lange leben; stehen weniger, fällt zuerst der mit der geringsten Gesundheit. *Ergebnis:* kein Gedankenfehler. Beide Hälften
+tragen, jede mit einem anderen Grund.
+- *Genug Gegner:* Die Fläche nimmt allen gleich viel; wann der Kampf endet, bestimmt der Gegner mit der höchsten Gesundheit.
+  Ein Einzelangriff auf ihn verkürzt das Rudel, einer auf den schwächsten nur dessen Leben und die Flächenphase. Gerechnet
+  (Modell: 3 bis 10 Gegner, Gesundheit gleich bis ± 60 % gestreut, Einzelschaden der Gruppe so groß wie der Flächenschaden
+  je Gegner): Richtet die ganze Gruppe ihren Einzelschaden auf den stärksten statt auf den schwächsten, liegt das Rudel 9
+  bis 21 % früher. Nur einer von vieren: 2 bis 6 % früher. *Preis:* Alle Gegner stehen fast bis zuletzt, der Tank nimmt über
+  das Rudel mehr Schaden (ganze Gruppe 1 bis 19 %, einer allein 2 bis 4 %, am meisten bei drei Gegnern). Je Sekunde nimmt er
+  nie mehr als zu Beginn, wenn ohnehin alle stehen.
+- *Zu wenige:* Es gibt keine Flächenphase zu verlängern, und jede Reihenfolge braucht dieselbe Zeit. Der schwächste zuerst
+  spart Treffer: bei zwei Gegnern 25 % weniger Schaden am Tank als mit dem stärksten zuerst, bei ungleicher Gesundheit
+  (1.000 und 300) 38 %.
+
+**Geltende Regel** (Zielart „High HP in packs, else Low HP", in der Liste unter „Target“ als `HighHPInPacks`,
+`TargetingType.HighHPInPacks`): Einzelangriffe gehen auf die höchste
+Gesundheit in Punkten, solange genug Gegner für einen eigenen Flächenangriff beieinanderstehen, sonst auf die niedrigste.
+„Genug" ist nicht gesetzt, sondern abgelesen (`DataCenter.PackForAreaAttacks`): Es gibt einen eigenen, erlernten und
+eingeschalteten Flächen-GCD, und in seinem Radius um einen kämpfenden Gegner in Reichweite stehen so viele, wie er nach
+seiner Einstellung verlangt. Gegner, die noch nicht kämpfen, zählen nicht. Sind Flächenangriffe abgeschaltet oder auf Cleave
+gestellt, gilt immer die niedrigste.
+- *Ort:* die Zielart, in der zentralen Gegnerwahl, für alle Jobs. DoTs ordnet weiter „Wahl des DoT-Ziels“, Beastmaster und
+  Blaumagier ohne Tank und Heiler weiter „Zielart ohne Tank und Heiler“, in PvP gilt weiter „Low HP".
+- *Zielart statt Schalter:* Für Einzelangriffe gilt die gewählte Zielart (seine Präzisierung vom 16.10.2026). Eine Regel, die
+  sie überstimmt, höbe das auf; eine Zielart, die er wählt, führt es aus. In einer neuen Konfiguration steht sie als erste
+  der Liste, vor „Low HP"; eine bestehende Liste bleibt unverändert.
+
+**Optionen:** (0) Nullvariante, die gewählte feste Zielart: „Low HP" räumt größere Rudel langsamer, „High HP" und „High HP%"
+kosten bei zwei Gegnern Schaden am Tank. (A) Gebaut. (B) Ein Schalter, der jede Zielart unter der Schwelle auf „Low HP"
+stellt: nützt ohne sein Zutun, hebt aber seine Präzisierung auf. (C) „Genug" fest bei drei: falsch für Jobs, deren
+Flächenangriff ab zwei lohnt, und für jede geänderte Einstellung. *Stärke von (A):* beide Hälften ohne festen Wert.
+*Schwäche:* der Preis am Tank bei drei Gegnern. *Chance:* weniger Zauber auf Gegner, die mitten im Wirken fallen, solange das
+Rudel groß ist. *Bedrohung:* zwei Bosse, die gemeinsam fallen müssen – dort ist „Low HP" falsch, wie bisher, und „High HP"
+bleibt wählbar. Es überwiegt (A).
+
+**Falsifikation:** *Kein Defekt:* Die Zielarten trennen die beiden Lagen nicht; widerlegt an beiden Rechnungen. *Option
+falsch:* Bei drei Gegnern steht 2 % Zeit gegen 4 % Schaden am Tank, wenn nur einer sie nutzt. Das kippt sie nicht: Der
+Schaden je Sekunde bleibt unter dem Beginn des Rudels, den der Tank ohnehin übersteht, und ist er in Not, entscheidet die
+Heilung, nicht die Reihenfolge der Ziele. *Ausgeliefert, und nichts ändert sich:* wenn die Zielart nicht gewählt ist oder
+der Job im Rudel nur Flächen wirkt; der Heiler etwa merkt sie fast nur unter der Schwelle.
+
+**Prüfgrad:** Modell, Compile; im Kampf nicht beobachtet.
 
 ## Zielart ohne Tank und Heiler
 

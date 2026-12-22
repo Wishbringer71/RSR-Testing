@@ -28,6 +28,12 @@ answer this: with `Burst automatically` on (the default) it is always true.
 BossMod neither moving the player nor forbidding the spot, and no hit to dodge landing within a GCD. Ask it before a buff
 that raises damage for some seconds; it answers for this moment, not for the buff's whole time.
 
+### Added in RotationSolver: `TargetingType.HighHPInPacks`
+
+A new last value of `TargetingType`: the highest HP first while enough enemies stand together for one of the player's own
+area GCDs, the lowest HP first below that. The numbers of the other values are unchanged. It is the first entry of the
+target list of a new configuration.
+
 ### Behaviour change in RotationSolver: `SurveyStuns` and `StunWatch`
 
 `headroom` of `CustomRotation.SurveyStuns` is now true when an enemy in the radius can be stunned once more, whether or

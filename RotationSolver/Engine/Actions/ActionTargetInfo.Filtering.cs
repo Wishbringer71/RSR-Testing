@@ -1630,6 +1630,7 @@ public partial struct ActionTargetInfo
 		TargetingType.PvPHealers => TargetType.PvPHealers,
 		TargetingType.PvPTanks => TargetType.PvPTanks,
 		TargetingType.PvPDPS => TargetType.PvPDPS,
+		TargetingType.HighHPInPacks => DataCenter.PackForAreaAttacks ? TargetType.HighHP : TargetType.LowHP,
 		_ => TargetType.Big,
 	};
 

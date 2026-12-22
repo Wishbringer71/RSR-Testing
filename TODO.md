@@ -20,8 +20,7 @@ BossMod-Module) die Rotation des Beastmasters, die Wahl der Begleiter und den Ze
 (Beispiel seiner Beobachtung: der Raptor gegen Feuer, bevor feueranfällige Gegner da waren; A581).
 
 Nach dem Beastmaster-Block folgt „Upstream-Sync vom 22.12.2026 mit Analyse, Audit und
-Code-Review“ (sein Auftrag, 22.12.2026), dann „Zielwahl im Rudel: DoTs von hoher zu niedriger Gesundheit, darunter der
-Schwächste zuerst“ (sein Auftrag, 22.12.2026).
+Code-Review“ (sein Auftrag, 22.12.2026).
 
 Danach die technische Schuld, soweit ihre Auflösungsbedingung erfüllt ist; was auf Daten wartet, steht unter „Warten auf Daten oder Fremde“.
 
@@ -411,19 +410,6 @@ Nächster Schritt: Loop je Sperre über alle Inhalte (Wirkung einer zu frühen u
 Konzept 03, „Die korrigierte Restzeit der Gruppe“.
 
 ## Offene Arbeit
-
-### Zielwahl im Rudel: DoTs von hoher zu niedriger Gesundheit, darunter der Schwächste zuerst · N
-
-Sein Vorschlag (22.12.2026), auf Sinn zu prüfen: Stehen genug Gegner für Flächenangriffe, legt der Heiler in den
-Zwischen-GCDs DoTs von hoher zu niedriger Gesundheit und erneuert sie dann, damit möglichst lange viele Gegner leben und
-die Fläche viele trifft; stehen weniger, wird der mit der geringsten Gesundheit zuerst bekämpft. Seine Frage dazu, ob
-ein Gedankenfehler darin steckt.
-Dazu aus A1270: 194 von 15.958 eigenen Zaubern brach das Spiel ab, weil das Ziel während des Wirkens starb; ein Ziel, das
-den Zauber überlebt, hätte sie genutzt.
-Ort: Zielwahl der DoTs und der Einzelangriffe für alle Rollen (`ActionTargetInfo`), Heiler zuerst.
-Nächster Schritt: Ist-Verhalten am Code erheben; Modell mit Gesamtschaden, Pulldauer und Schaden auf den Tank, darin die
-Restlebenszeit gegen die Laufzeit des DoTs; Gegenprobe an den Mitschnitten; Antwort an ihn, dann Konzept und Code.
-Konzept 08, „Aktionen mit doppelter Wirkung“.
 
 ### Gemeldeter Schaden der Gruppe: Heilung liest die angezeigte Gesundheit · N
 
@@ -1056,6 +1042,14 @@ Trägt die ganze Streckung des Weißmagiers: Behielte der Server bei einer zweit
 die Dauern, kostete der Einschub je Kette einen Zauber ohne Deckung. Ort: Einschub nach dem Sanctus (`WHM_Reborn`,
 Schadenszweig). Nächster Schritt: die vorliegenden ACT-Mitschnitte mit Sanctus auf Zeilen 26 und 30 der Betäubung
 desselben Gegners auswerten, deren zweite Anwendung während der ersten landet. Konzept 08, „Grenzen der Begründung“.
+
+### Zielwahl: Ziel, das vor dem Einschlag des Zaubers stirbt · N
+
+194 von 15.958 eigenen Zaubern brach das Spiel ab, weil das Ziel während des Wirkens starb; je Fall ist die schon gewirkte
+Zeit verloren. Steht ein anderes Ziel in Reichweite, hätte es den Zauber genutzt.
+Ort: `ActionTargetInfo`, Reihenfolge der Gegner für Aktionen mit Wirkzeit.
+Nächster Schritt: ein Ziel, dessen geschätzte Restzeit unter der Wirkzeit liegt, hinter die anderen stellen; Irrtümer der
+Restzeit an den Mitschnitten auszählen. Konzept 03, „Einzelangriffe nach der Größe des Rudels“.
 
 ### Weißmagier: Dia in der Fläche nach der Betäubungskette · N
 

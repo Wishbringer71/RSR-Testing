@@ -39893,6 +39893,23 @@ Schaden einstecken muss. Konzept 21, K8, *Stärkung nur, wo sie wirkt* (Z63); Ko
   fand deshalb keinen Fall; gemessen ist gegen die Zeile mit 0 LP.
 - *Prüfgrad:* Laufzeitbeobachtung.
 
+### A1271 · Zielart nach der Größe des Rudels: höchste Gesundheit in der Flächenphase, darunter niedrigste (22.12.2026)
+
+- *Anlass:* sein Vorschlag vom 22.12.2026 zur Reihenfolge im Rudel und seine Frage, ob darin ein Gedankenfehler steckt.
+- *Befund:* keiner. Die DoT-Reihenfolge (höchste Gesundheit zuerst, dann nach Ablauf) gilt seit A295; der Gegner mit der
+  höchsten Gesundheit lebte in 1.345 von 1.481 Flächenzaubern am längsten. Einen DoT statt der Fläche zu wirken, brächte
+  2,4 % der Potenz des Sanctus und kostete meist Betäubung: verworfen.
+- *Einzelangriffe:* Keine der Zielarten trennte die beiden Lagen. Modell: in der Flächenphase räumt „stärkster zuerst“ 9 bis
+  21 % schneller (einer von vieren 2 bis 6 %) und kostet 1 bis 19 % mehr Schaden am Tank (2 bis 4 %); bei zwei Gegnern spart
+  „schwächster zuerst“ 25 bis 38 % Schaden am Tank ohne Zeitverlust.
+- *Gebaut:* Zielart `TargetingType.HighHPInPacks`, wählbar in der Liste, erste der Liste einer neuen Konfiguration; „genug
+  Gegner“ liest `DataCenter.PackForAreaAttacks` aus den eigenen Flächen-GCDs. Kein Eingriff in seine Liste, weil für
+  Einzelangriffe seine gewählte Zielart gilt (16.10.2026).
+- *Neu im TODO:* „Zielwahl: Ziel, das vor dem Einschlag des Zaubers stirbt“.
+- *Prüfgrad:* Modell, Messung an 26 Mitschnitten, Compile; im Kampf nicht beobachtet.
+- *Vorhersage:* ACT-Mitschnitt mit gewählter Zielart, Job mit Einzelziel-oGCDs im Rudel: Bei drei oder mehr Gegnern nah
+  beieinander gehen sie auf den mit den meisten LP, ab zweien auf den mit den wenigsten.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

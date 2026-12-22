@@ -340,3 +340,7 @@ What this release changes in the fight. For the whole distance from upstream, se
   Cyclone at yourself, which the game refused while nothing else could go), and it never takes an attack that would carry you to the target.
 - Dancer: changing a living dance partner now waits until the next Standard Step, Finishing Move or Technical Step is due. Ending takes
   Standard Finish and Devilment from the old partner at once, and a new one gets nothing before the next finish.
+- **Targeting: `HighHPInPacks` (High HP in packs, else Low HP).** While enough enemies stand together for one of your own area attacks,
+  single-target attacks go to the enemy with the most HP, so the whole pack falls sooner; below that they go to the one with
+  the least HP, so fewer enemies hit the tank. "Enough" is what your area attacks ask for. First in the list of a new
+  configuration; an existing list stays as it is – add it under Target.
