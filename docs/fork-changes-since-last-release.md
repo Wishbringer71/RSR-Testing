@@ -237,3 +237,7 @@ What this release changes in the fight. For the whole distance from upstream, se
   enemies in the hostile list, and the built-in list of invulnerable statuses held Blaze Spikes, Paralyzing Spikes and
   Needles Out. An action that removes every spike of an enemy now reaches it, also when used for its damage, and a
   spike status from the built-in list no longer counts as invulnerability; one you add yourself still does.
+- **The settings window shows this version's own option texts again in every language.** With
+  Dalamud set to German, French, Japanese, Korean or Traditional Chinese it showed the original plugin's English text for
+  twenty options whose behaviour or wording this version changed, and Simplified Chinese a translation of it. Such an
+  outdated text now gives way to the current one.

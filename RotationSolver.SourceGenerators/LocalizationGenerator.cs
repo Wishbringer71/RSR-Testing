@@ -250,6 +250,21 @@ public class LocalizationGenerator : IIncrementalGenerator
 				}
 			}
 
+			// A translation belongs to the English text it was made from, en.json. Where the code says something else by now,
+			// the table leaves the entry out and Loc.Get falls back to the code's text; so does a copy of the English text
+			// (concept 24, "Übersetzungen: nur, was zum heutigen Text gehört", A1229).
+			foreach (var table in tables.Values)
+			{
+				foreach (var key in table.Keys.ToList())
+				{
+					if (!current.TryGetValue(key, out var text) || !source.TryGetValue(key, out var translated)
+						|| text != translated || table[key] == text)
+					{
+						_ = table.Remove(key);
+					}
+				}
+			}
+
 			var removed = source.Keys.Count(key => !current.ContainsKey(key));
 
 			if (added + changed + removed > 0)

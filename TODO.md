@@ -465,11 +465,6 @@ Ohne geplante Aktion schreibt `BMRPlan_IPCSubscriber` alle paar Sekunden „raw 
 action(s)“ ins Protokoll und verdrängt darin die Zeilen, die einen Fehler zeigen. Nächster Schritt: nur eine Änderung
 des Ergebnisses protokollieren. Konzept 24.
 
-### Build-Warnung RS005: `Localization/en.json` ist veraltet · U
-
-Jeder Build meldet fehlende, geänderte und entfernte Schlüssel der englischen Vorlage. Nächster Schritt: klären, wer die
-Datei führt (Export, Crowdin von Upstream), und die Warnung an der Ursache beheben. Konzept 24.
-
 ## Offene Arbeit
 
 ### Dunkelritter: Edge of Shadow gibt MP erst ab der festen Schwelle 8500 frei · N

@@ -39212,6 +39212,26 @@ Auffüllens*; Konzept 01, MCH.
   Endheilungen nur „came after the end“ erscheint.
 - *Prüfgrad:* Modell an Mitschnitten, Compile, Prüfskripte; Laufzeit nicht beobachtet.
 
+### A1229 · Upstream f56e69907, Pakete, und Übersetzungen verdeckten geänderte Optionstexte (22.12.2026)
+
+Vorbedingung der Codearbeit (Skill `upstream-sync`); dazu die Build-Warnung RS005 aus seiner Build-Ausgabe.
+- *Upstream* (34cf31868 und chinesische Übersetzungen, Version 7.5.8.28), je Änderung bewertet:
+  - Der Befehl, der eine Zielart je Umlauf wechselt, beginnt mit der ersten Zielart der Liste statt der letzten, wie die
+    beiden anderen Umläufe. Im Kampf: Nach dem Einschalten zielt RSR nach deiner obersten Regel. Übernommen; der Fork
+    ändert die Stelle nicht.
+  - BossMod Reborn fällt aus der Liste unverträglicher Plugins; die Warnkarte und die Zeile im kopierten Bericht
+    entfallen. Der Fork arbeitet mit BossModReborn zusammen; keine Regel liest die Liste. Übernommen.
+  - RebornMaterial 7.5.8.24, ECommons 3.2.1.30.
+- *Pakete:* ECommons 3.2.1.31 (nur eine Erweiterungsmethode mehr), RebornMaterial 7.5.8.28 (Prüfungen gegen null und
+  nicht endliche Werte beim Zeichnen; Ablage für Deckkraft und Unschärfe je Fenster, von RSR nicht genutzt).
+- *Referenzen gegen Dalamud:* Selbsttest ok; RebornMaterial 433, ECommons 1.175, RotationSolver 1.783 Memberverweise, je
+  0 ungelöst.
+- *RS005:* Ursache und Regel in Konzept 24, „Übersetzungen: nur, was zum heutigen Text gehört“. Die Begründung in A1065,
+  zur Laufzeit gebe es für Deutsch keine Tabelle, galt bis 981639dba (14.12.2026); seitdem lieferte `de.json` Upstreams
+  englische Texte und verdeckte 20 geänderte Texte des Forks, bis heute unbemerkt.
+- *Prüfgrad:* Compile ohne Warnung; erzeugte Tabelle gegen die Dateien gehalten (1.033 chinesische Einträge erwartet und
+  erhalten, fünf Sprachen leer, 20 von 20 geänderten Texten ausgelassen); im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

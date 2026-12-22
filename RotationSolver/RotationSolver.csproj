@@ -11,6 +11,13 @@
 		<WarningsAsErrors>$(WarningsAsErrors);CS8032;CS8784;CS8785;CS9057</WarningsAsErrors>
 	</PropertyGroup>
 
+	<PropertyGroup>
+		<!-- RS005 asks for a new Localization/en.json. That file is the text upstream's translations were made from; the
+		     generator compares the code with it and leaves outdated translations out, so it stays as upstream has it
+		     (concept 24, "Übersetzungen: nur, was zum heutigen Text gehört", A1229). -->
+		<NoWarn>$(NoWarn);RS005</NoWarn>
+	</PropertyGroup>
+
 	<ItemGroup>
 		<PackageReference Include="ECommons" Version="3.2.1.31" />
 		<PackageReference Include="Microsoft.CodeAnalysis.BannedApiAnalyzers" Version="5.6.0">

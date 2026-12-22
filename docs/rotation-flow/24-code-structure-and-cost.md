@@ -736,6 +736,36 @@ anlegt.
 gebaut ist – für Nutzer eines fertigen Releases bis zum nächsten Release, bei einem eigenen Bau vor dem Update bis zum
 nächsten Bau; dasselbe gilt heute schon für jeden der übrigen ClientStructs-Zugriffe.
 
+### Übersetzungen: nur, was zum heutigen Text gehört
+
+*Sachstand:* Die Oberfläche zeigt eine Übersetzung nur, wenn der englische Text im Code noch der ist, aus dem übersetzt
+wurde. Weicht er ab, erscheint der englische Text des Codes.
+*Grund:* Der Text einer Einstellung sagt, was RSR im Kampf tut. `Localization/en.json` ist Upstreams Ausgangstext für
+Crowdin, die übrigen Dateien des Ordners sind die Übersetzungen daraus. Ändert der Fork einen Text, gehört die
+Übersetzung zum alten.
+*Befund (22.12.2026):* `de.json`, `fr.json`, `ja.json`, `ko.json` und `zh-Hant.json` tragen für jeden Schlüssel den
+englischen Text von Upstream; niemand hat sie übersetzt. Mit deutscher Dalamud-Sprache (`UiLanguage` ab Werk `Auto`)
+verdeckte diese Kopie 20 Texte, die der Fork geändert hat. Beispiele: Die Option zum Abfangen deiner Tastendrücke trug
+den Zusatz, sie gelte nur in PvE, obwohl der Fork auch in PvP eingreift; die Option zur Wiederbelebung mit Swiftcast
+sagte, ausgeschaltet werde Swiftcast nie dafür genutzt, obwohl ein laufendes vor dem Verfall doch in eine Wiederbelebung
+geht. In `zh-Hans.json` traf es dieselben Schlüssel, dort als Übersetzung des alten Texts.
+*Regel:* `LocalizationGenerator` nimmt einen Eintrag nur in die Tabelle einer Sprache auf, wenn der Schlüssel im Code
+steht, sein Text in `en.json` dem des Codes gleicht und die Übersetzung nicht der englische Text selbst ist.
+*`en.json` bleibt Upstreams Fassung.* Der Fork erzeugt sie nicht neu, weil sie das einzige Zeugnis davon ist, aus
+welchem Text übersetzt wurde: Neu erzeugt gliche jeder Eintrag dem Code, und die alten Übersetzungen stünden wieder da.
+Der Fork speist kein Crowdin. Die Warnung RS005, die das Neuerzeugen verlangt, ist deshalb im Projekt abgestellt
+(`NoWarn` in `RotationSolver.csproj`); was sie anzeigte, behandelt die Regel.
+*Optionen:* (0) Nullvariante: Warnung und falsche Texte bleiben. (1) `Export.cs` ausführen, wie die Warnung verlangt:
+Sie verschwindet bis zur nächsten Textänderung, die falschen Texte bleiben, und jede Änderung Upstreams an der Datei wird
+zum Konflikt. (2) `en.json` neu erzeugen und die veralteten Einträge aus jeder Sprachdatei löschen: richtig, aber jede
+neue Lieferung von Crowdin bringt sie zurück. (3) Gewählt: der Vergleich im Generator, ohne eine Datei von Upstream zu
+ändern.
+*Falsifikation:* Kein Defekt? Widerlegt am Vergleich der Dateien. Option falsch, weil ein Schlüssel, den der Fork neu
+einführt, nie übersetzt ist? Das galt vorher ebenso; der englische Text erscheint. Ausgeliefert, und nichts ändert sich?
+Geprüft an der erzeugten Tabelle: Die der fünf unübersetzten Sprachen ist leer, in der chinesischen fehlen die 20
+geänderten Einträge.
+*Preis:* Ein Text, den der Fork nur im Wortlaut geändert hat, steht im chinesischen Client englisch.
+
 ## Prüfmittel: was gemessen bleibt und was es kostet
 
 ### Ein Source Generator, der nicht läuft
