@@ -5,7 +5,8 @@ namespace RotationSolver.Engine.Helpers;
 
 /// <summary>
 /// K14 of the Crucible (concept 21, "K14 – Endkampf vorbereiten", A631): a board's spaces and the ways between them, from the sheets,
-/// and the last battle the player went into - the game keeps no current space anywhere a plugin reads.
+/// and where the run stands on them - the game keeps no current space anywhere a plugin reads: the horn screen names the battle,
+/// a campsite, shop or treasure opens its window, and the ground tells which of several spaces that fit it is.
 /// </summary>
 /// <remarks>
 /// The sheets carry no column names (EXDSchema has no XBM schemas); they are read raw as Daedalus c4a788f reads them, checked by
@@ -14,7 +15,7 @@ namespace RotationSolver.Engine.Helpers;
 /// XBMContentRandomStageEvent subrow); XBMContentStageEventMap the drawn board, rows of kind above 1 a way from one space to
 /// the next; XBMRandomStageEvent what a random space can turn out to be (kind, index).
 /// </remarks>
-internal static class CrucibleRoute
+internal static partial class CrucibleRoute
 {
 	internal enum Space : byte
 	{
@@ -110,7 +111,8 @@ internal static class CrucibleRoute
 	/// first such space on the ways on, over spaces whose window RSR did not see, never over a fixed fight, which the horn
 	/// screen would have named. Standing on a space of that kind already, only a window that opened anew moves it, and only
 	/// to the very next space. Where the ways on hold several such spaces - a fork whose ways both begin with that kind -
-	/// the window does not tell which: the run stays where it stands, both ways ahead, until the next fight tells (A715).
+	/// it is the one the player stands on (A1231); without the ground the run stays where it stands, both ways ahead, until
+	/// the next fight tells (A715).
 	/// Nothing changes when there is no such space.
 	/// </summary>
 	internal static void NoteSpace(Space kind, bool opened)
@@ -145,6 +147,15 @@ internal static class CrucibleRoute
 		if (found.Count == 0)
 		{
 			return;
+		}
+
+		if (found.Count == 1)
+		{
+			CheckGround(route, found[0], kind);
+		}
+		else if (StandingOn() is var on && found.Contains(on))
+		{
+			found = [on];
 		}
 
 		if (found.Count > 1)

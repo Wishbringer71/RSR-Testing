@@ -3234,6 +3234,26 @@
    "status": "exception",
    "loop": "A1188",
    "reason": "Click limit of the Crucible horn screen: twice the worst order, so clicks the screen swallows are covered and a screen that never takes a click still ends in a trace line instead of clicking on (K6, 'Klicks'). A margin chosen against that trade-off, not a figure of the game (A1188)."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/CrucibleRoute.Ground.cs",
+   "code": "var least = count > 1 ? gaps[count - 2] : float.MaxValue;",
+   "values": [
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1231",
+   "reason": "Counting, not a tuned value: n groups are cut at the n - 1 widest gaps, and the last of those in a list from zero has the index n - 2 (A1231)."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/CrucibleRoute.Ground.cs",
+   "code": "return least / 2f;",
+   "values": [
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1231",
+   "reason": "Geometry, not a tuned value: nearer than half the least distance between two spaces to one of them is nearer to it than to any other (A1231)."
   }
  ]
 }

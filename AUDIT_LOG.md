@@ -39252,6 +39252,27 @@ verschwindet immer, auch vor einem Kampf. Konzept 21, K15, *Merchant's Eye und T
   mehr bringt als vorher.
 - *Prüfgrad:* Mitschnitte und Spur, Compile; der Einsatz im Kampf ist im Spiel nicht beobachtet.
 
+### A1231 · Crucible: Wegfenster bot nach der Wahl weiter beide Abzweige an (22.12.2026)
+
+Seine Vorgabe vom 22.12.2026: Am Brett führt kein Weg zurück; nach der Wahl darf der andere Weg nicht mehr zur Wahl
+stehen. Konzept 21, K10, *Weg*, *Nur der Weg, der noch offen ist* und *Standort auf dem Boden* (Z62).
+- *Ursache:* RSR folgte dem Lauf nur über Fenster. Beginnen beide Abzweige mit derselben Feldart (Brett 4 nach dem ersten
+  Elitegegner, Brett 5 nach dem ersten und dem letzten Laden), passte das Fenster auf beide; der Lauf blieb auf der
+  Gabelung stehen, und das Fenster bot danach wieder beide an. Dazu stand es an jeder Gabelung, bis das nächste Feld
+  aufging, und kurz schon in der Arena vor der Lootauswahl.
+- *Behebung:* Standort aus den Bodenpunkten der Karte; Anzeige nur an der Gabelung; Selbstprüfung gegen die Fenster mit
+  Rückfall auf die alte Regel.
+- *Geprüft:* `crucible_route_model.py` mit der Regel GROUND: 0 Abweichungen auf allen Wegen aller fünf Bretter (NEW: 27
+  auf Brett 4, 180 auf Brett 5). An den Positionen seiner Mitschnitte auf Brett 3 ergibt jeder Lauf eine Folge
+  benachbarter Felder. Die Bodenpunkte selbst sind dabei aus dem Raster nachgebildet; das Lesen von `planmap.lgb` ist
+  hier nicht prüfbar, weil keine Spieldaten vorliegen (Beleg: Daedalus ee0fb359).
+- *Nicht belegt:* auf welchem Brett er es sah; Mitschnitte von Brett 4 und 5 liegen nicht vor.
+- *Zwei Zahlen im Code, beide 2:* der halbe kleinste Feldabstand als Reichweite eines Felds und der Index des letzten von
+  n − 1 Schnitten in einer Liste ab null. Beides ist Geometrie und Zählung, keine Größe des Spiels (`fixed_values.json`).
+- *Vorhersage:* `crucible-ground-read`, `crucible-ground-agrees`, `crucible-one-way-after-a-fork`. Widerlegt, wenn das
+  Wegfenster nach dem Verlassen der Gabelung noch beide Abzweige zeigt.
+- *Prüfgrad:* Modell, Mitschnitte, Compile; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

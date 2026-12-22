@@ -187,6 +187,10 @@ What this release changes in the fight. For the whole distance from upstream, se
 - **Merchant's Eye and Thief's Eye are used in the fight they pay for.** RSR used them right after a win, still in
   the arena; the way back to the board ends their status, so the next fight never paid twice the tokens or three times
   the loot. They now go during the fight, after everything that protects you.
+- **The route window drops the way you did not take.** There is no way back on a board. Where both ways of a fork began
+  with the same kind of space, RSR could not tell which one you took and kept offering both until the next fight. It now
+  reads the space you stand on from the board itself: the window closes when you leave the fork, and shop, campsite and
+  item advice count only the way you are on. It also waits until you are back on the board after a fight.
 
 - **Capture is blocked only by your own Interest Captured mark**, not by another player's.
 - **Rally and Rallying Cheer wait in a chain whose side follows anyway**, as the option text says; only full stacks

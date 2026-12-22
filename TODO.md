@@ -294,12 +294,6 @@ Ort: Verzögerung der Reinigung.
 Nächster Schritt: Loop zur Konstruktion im Konzept, dann Code.
 Konzept 18, „Tarnung: Zufallsverzögerungen“.
 
-### Crucible: Wegwahl bietet Felder an, die nach der Wahl nicht mehr erreichbar sind · N
-
-Seine Vorgabe (22.12.2026): Wer auf dem Brett einen Weg eingeschlagen hat, kann nicht zurück; die Anzeige darf den
-anderen Weg danach nicht mehr anbieten. Ort: `CrucibleRoute`, Anzeige der Wege. Nächster Schritt: Erreichbarkeit vom
-aktuellen Feld aus prüfen. Konzept 21, Wegwahl.
-
 ### Crucible: Schadens- und Abwehrbuffs ohne Rücksicht auf Erreichbarkeit und Gefahr · N
 
 Seine Vorgabe (22.12.2026): Schadensbuffs fallen, wenn du in ihrer Laufzeit Schaden austeilen kannst, Abwehrbuffs, wenn

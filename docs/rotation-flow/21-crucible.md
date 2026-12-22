@@ -224,6 +224,7 @@ Zeilen bekommen die nächste freie.
 | Z50 | „da wäre eine empfehlung hilfreich. eher links oder rechts gehen" und „solche empfehlungen gehören auch ingame rein" (Vorgaben, 07.11.) | an jeder Gabelung zeigt das Fenster je Abzweig seine Felder bis zum Zusammenlauf und empfiehlt einen, mit dem Grund gegen den anderen | K10, *Weg* | A632, A656 | Fenster „RSR - Crucible route" mit Grund |
 | Z51 | „warum wird die empfehlung vor dem kampf gegeben. der kampf kann doch noch den zustand von mir und meinen begleitern beeinflussen …" (Vorgabe, 07.11.) | der Weg erscheint erst, wenn das Feld erledigt ist | K10, *Weg*, *Wann* | A656 | Fenster erscheint nach dem Kampf |
 | Z52 | „route erst immer dann anzeigen, wenn bewegbar und nicht noch in schatzkiste oder bei händler …" und „… also warum fenster vor erfolgter lootauswahl?" (Vorgaben, 15.11.) | der Weg erscheint erst ohne offenes Fenster des Bretts und ohne festhaltenden Spielzustand | K10, *Weg*, *Wann* | A821 | Fenster erscheint nach Laden, Schatz und Beute |
+| Z62 | „wenn auf dem brett ein weg eingeschlagen wurde, dann kann man nicht mehr zurückgehen und den anderen weg nutzen“ (Vorgabe, 22.12.) | nach dem Verlassen der Gabelung bietet kein Fenster den anderen Abzweig an, und keine Rechnung zählt ihn als bevorstehend | K10, *Weg*, *Nur der Weg, der noch offen ist* | A1231 | Spur: nach einem Feld, das auf beide Abzweige passt, keine Zeile „crucible route: at move“ für die Gabelung davor |
 | Z10 | „mehrere züge im vorraus planen, theoretisch schon am anfang bis zum bosskampf. dann die planung nur an das tatsächliche ergebnis der kämpfe, des loots und des geschäfts anpassen. optimum erreichen“ (Präzisierung, 15.11.) | jede Entscheidung rechnet über den ganzen Weg bis einschließlich des Endkampfs und neu nach jedem Ergebnis; festgelegt wird nur die nächste | K10, *Vorausrechnung*; K15, *Haushalt bis zum Endkampf* | A829 | Spurzeilen je Entscheidung |
 | Z53 | „beim letzten rasten vor dem endgegnern im brett wäre eine empfehlung hilfreich, welche beiden begleiter man zum heilen auswählen sollte" (Vorschlag, 06.11.) | an der letzten Campsite empfiehlt das Fenster, wer für den Endkampf mitruht: zuerst die Heiler und Schützer aus dem Plan des Endkampfs, mit dem Anteil, mit dem du herauskommst; ruhen drückst du | K14, *Empfehlung an der Campsite* | A631 | Fenster „RSR - Crucible campsite" |
 
@@ -3648,16 +3649,17 @@ RSR führt sie, auch wo andere Werkzeuge es tun (seine Vorgabe vom 05.11.2026: S
   Art, bewegt ihn nur ein Fenster, das neu aufgeht, und nur auf das unmittelbar nächste Feld (Brett 3: Schatz, dann
   Zufallsfeld mit Schatz). Passen mehrere Felder – eine Gabelung, deren Abzweige beide mit dieser Art beginnen (Brett
   4 nach dem ersten Elitegegner: Schatz oder Zufallsfeld mit Schatz; Brett 5 nach dem ersten und dem letzten Laden) –,
-  sagt das Fenster nicht, welches: Der Lauf bleibt auf der Gabelung stehen, bis der nächste Kampf ihn setzt; gerechnet
-  wird solange über beide Abzweige, die schwerere Seite zählt. Gibt es kein solches Feld voraus, bleibt das letzte
-  bekannte. So folgt RSR dem Lauf Feld für Feld, ohne Position. Grund (Fall A715): Mit der Suche eines Kampfs nur
+  entscheidet dein Standort (*Standort auf dem Boden*). Ist er nicht lesbar, bleibt der Lauf auf der Gabelung stehen, bis der nächste
+  Kampf ihn setzt; gerechnet wird solange über beide Abzweige, die schwerere Seite zählt. Gibt es kein solches Feld voraus, bleibt das letzte
+  bekannte. Grund (Fall A715): Mit der Suche eines Kampfs nur
   unter den festen Kampffeldern und eines Fensters nur unter den unmittelbar nächsten Feldern, das erste passende,
   ließ ein Zufallskampf den Lauf auf dem Feld davor stehen – er zählte weiter als bevorstehend, eine Rast als noch
   möglich –, und an den drei Gabelungen mit Schatz auf beiden Seiten stand der Lauf je nach Abzweig auf dem falschen.
   Das Modell `crucible_route_model.py` geht jeden Weg jedes Bretts mit jedem Ausgang jedes Zufallsfelds: Die alte
   Regel stand auf den Brettern 2 bis 5 in 271 Fällen hinter einem schon geschlagenen Kampf und in 162 auf einem Feld,
   auf das der Lauf nie kam; die neue in keinem – sie steht auf den Brettern 4 und 5 an den mehrdeutigen Gabelungen
-  zurück (207 Fälle), nie hinter einem Kampf (gerechnet 12.11.2026). *Was gilt (A632, A656; seine Vorgaben vom
+  zurück (207 Fälle), nie hinter einem Kampf (gerechnet 12.11.2026); mit dem Standort bleibt sie in keinem Fall zurück
+  (gerechnet 22.12.2026). *Was gilt (A632, A656; seine Vorgaben vom
   07.11.2026 zu seinem Screenshot von Brett 1: „da wäre eine empfehlung hilfreich. eher links oder rechts gehen" und
   „solche empfehlungen gehören auch ingame rein"; seine Frage dazu:
   „aktuell bei fast vollen hp und keinen toten begleiter also eher die truhe als das camp. oder ist das camp besser?"):*
@@ -3690,6 +3692,31 @@ RSR führt sie, auch wo andere Werkzeuge es tun (seine Vorgabe vom 05.11.2026: S
     außerhalb der Liste bleibt offen (etwa ein Detailfenster), und das Spiel lässt dich dabei laufen – dann erscheint
     die Wegzeile daneben. Widerlegt, soweit es um die Rechnung geht: Die Liste nennt die Fenster, die ändern, womit
     der Weg rechnet (Kauf, Schatz, Beute, Rast); dass kein anderes Fenster des Bretts das tut, ist unbelegt.
+  - *Nur der Weg, der noch offen ist (A1231; Z62):* Das Fenster steht nur, solange du an der Gabelung stehst. Verlässt du
+    sie, verschwindet es, und auf dem gewählten Weg nennt es nur noch dessen eigene Gabelungen; der andere Abzweig zählt
+    ab dem nächsten Feld auch in Laden, Rast und Gegenständen nicht mehr als bevorstehend. Grund: Am Brett führt kein Weg
+    zurück. An den Gabelungen mit gleicher Feldart blieb RSR bis zum nächsten Kampf auf der Gabelung stehen und bot nach
+    dem Schatz oder Laden weiter beide Abzweige an.
+  - *Standort auf dem Boden (A1231):* Das Brett ist begehbar, und jedes Feld hat einen Punkt in den Geländedaten der
+    Karte (`planmap.lgb`, Ebenen `LVD_ROUTE…`; Werkzeugquelle: Daedalus ee0fb359, 12.12.2026, läuft danach alle fünf
+    Bretter). Die Spalten des gezeichneten Bretts sind die Ostwerte dieser Punkte, seine Zeilen ihre Südwerte. Du stehst
+    auf dem nächsten Feld, wenn du ihm näher bist als dem halben kleinsten Abstand zweier Felder; dann liegt kein
+    anderes näher. In der Arena stehst du auf keinem; das Wegfenster erscheint deshalb erst, wenn du nach dem Kampf
+    zurück auf dem Brett bist, nicht schon vor der Lootauswahl. Geprüft an seinen Mitschnitten vom 13. und 14.12.2026 (Brett 3):
+    Felder bei 700 West, die Abzweige 5 Yalm daneben, je Zug gut 8 Yalm nach Norden; an jeder der drei Gabelungen liegt
+    der begangene Abzweig auf der Seite, die der Plan zeichnet, und die Fenster gehen 1,5 bis 2 Yalm vor dem Feld auf.
+    - *Selbstprüfung:* Öffnet ein Fenster, und du stehst nach dem Boden auf einem Feld, das diese Art nicht sein kann,
+      widerspricht der Boden dem Spiel. RSR verwirft ihn dann für dieses Brett bis zum Neustart, schreibt es in die Spur
+      und folgt wieder nur den Fenstern; ebenso, wenn die Punkte nicht zu den Feldern passen.
+    - *Optionen:* (0) Nullvariante: beide Abzweige bis zum nächsten Kampf. (1) Bei mehreren passenden Feldern gar kein
+      Fenster: nichts Falsches, aber auch keine Empfehlung an der nächsten Gabelung (Brett 5). (2) Laufrichtung gegen
+      die Zeichnung des Plans: braucht keine Geländedaten, trennt aber auf Brett 5 den geraden vom schrägen Abzweig
+      nicht sicher, weil du bis 2 Yalm neben dem Feld losläufst. (3) Gewählt: Standort auf dem Boden, mit (0) als
+      Rückfall.
+    - *Falsifikation:* (1) *Kein Defekt, das Fenster schließt mit dem nächsten Feld:* gilt für Felder verschiedener Art,
+      nicht für gleiche. (2) *Option falsch, du willst nach ein paar Schritten doch umdrehen:* Kehrst du zur Gabelung
+      zurück, steht das Fenster wieder da. (3) *Ausgeliefert, und nichts ändert sich:* wenn die Geländedaten nicht
+      lesbar sind; dann sagt es die Spur („crucible route: … spaces on the ground“).
   - *Richtung:* aus dem gezeichneten Brett (`XBMContentStageEventMap`, Spalte 0 die Gitterspalte nach Osten, Spalte 1
     die Gitterzeile nach Süden, Zeilen der Art 1 das Feld selbst; Daedalus 2644cbe, 06.11.2026, liest sie so).
     Links, geradeaus oder rechts, gesehen vom Start zum Endgegner: das Vorzeichen des Kreuzprodukts der Brettrichtung

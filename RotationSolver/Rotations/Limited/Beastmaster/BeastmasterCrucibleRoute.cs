@@ -85,7 +85,9 @@ public partial class BeastmasterRotation
 		var at = CrucibleRoute.Current;
 		if (!hint || InCombat || boardWindowOpen || GenericHelpers.IsOccupied() || !CrucibleRoute.CurrentDone
 			|| CrucibleRoute.Map is not { } map || at < 0 || at >= map.Next.Length
-			|| map.Next[at].Count <= 1 || Player is not { MaxHp: > 0 } player)
+			|| map.Next[at].Count <= 1 || Player is not { MaxHp: > 0 } player
+			// A1231: no way back on a board - the hint stands while the player stands at the fork.
+			|| (CrucibleRoute.GroundKnown && CrucibleRoute.StandingOn() != at))
 		{
 			ClearRouteHint();
 			return;

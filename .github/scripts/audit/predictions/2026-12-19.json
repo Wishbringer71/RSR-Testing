@@ -160,6 +160,27 @@
   "match": "crucible tokens: [0-9]+ earned in [1-9][0-9]* fight\\(s\\) since the last shop, [0-9]+ of them with Merchant's Eye$"
  },
  {
+  "id": "crucible-ground-read",
+  "archive": "A1231",
+  "kind": "each",
+  "situation": "crucible route: board [1-5] - ",
+  "match": "crucible route: board [1-5] - [0-9]+ spaces on the ground"
+ },
+ {
+  "id": "crucible-ground-agrees",
+  "archive": "A1231",
+  "kind": "absent",
+  "situation": "crucible route: on the (Shop|Treasure|Campsite)",
+  "match": "the ground is not used on this board"
+ },
+ {
+  "id": "crucible-one-way-after-a-fork",
+  "archive": "A1231",
+  "kind": "absent",
+  "situation": "crucible route: on the (Shop|Treasure|Campsite)",
+  "match": "the run stays there, every way ahead counted"
+ },
+ {
   "id": "bell-follow-up-not-chosen",
   "archive": "A1207",
   "kind": "absent",
