@@ -54,13 +54,13 @@ public partial class BeastmasterRotation
 	// the status of the player's own its text names, which another item may grant first (A666: Spirit of the Breathtaker
 	// for the Tome of the Impervious and the Beast Potion Kit); and (A668) how long its status stands, how long while a piece
 	// of beast gear is carried and that piece ("When carrying an ice shield, duration increases to 90s"), the stacks it grants
-	// and the stacks more under the status it gains from.
+	// and the stacks more under the status it gains from; and whether it raises evasion, a protection rather than damage (A1232).
 	private readonly record struct CrucibleItem(CrucibleItemKind Kind, float Value, bool Allies, string Name, string Status = "",
 		uint Element = 0, float Radius = 0f, bool Knockback = false, string Afflicts = "", string BonusStatus = "",
 		float Bonus = 0f, bool RaisesMagic = false, uint LowersResist = 0, float HealShare = 0f, string HealCarrying = "",
 		string GainsFrom = "", float Duration = 0f, string LongerWith = "", float LongerDuration = 0f, int Stacks = 0,
 		int MoreStacks = 0, float AutoBelow = 0f, float Expires = 0f, float ExpiresWith = 0f, string SelfStatus = "",
-		bool ToMagic = false);
+		bool ToMagic = false, bool Evades = false);
 
 	// A678: a tome - "Ensures all attacks deal magic damage", "Ensures all attacks deliver physical damage".
 	private static readonly Regex ConvertText = new(@"^Ensures all attacks (?:deal|deliver) (?<kind>magic|physical) damage",
@@ -103,6 +103,10 @@ public partial class BeastmasterRotation
 	// and for which fight.
 	private static readonly HashSet<ushort> _damageWaitTraced = [];
 	private static (int Run, uint Fight) _damageWaitFight;
+
+	// A1232: the buffs whose wait the trace has named in this fight of this run, once each.
+	private static readonly HashSet<string> _buffWaitTraced = [];
+	private static (int Run, uint Fight) _buffWaitFight;
 	private static bool _heldTracedInCombat;
 	private static readonly List<(int Slot, string Status, uint Element)> _layers = [];
 	private static (uint Fight, bool Final) _heldTracedFight;
@@ -324,6 +328,7 @@ public partial class BeastmasterRotation
 				LongerDuration = longer.Success ? Seconds(longer) : 0f,
 				Stacks = StacksOf.Match(text) is { Success: true } stacks ? Count(stacks) : 0,
 				MoreStacks = MoreStacksOf.Match(text) is { Success: true } more ? Count(more) : 0,
+				Evades = text.Contains("Increases evasion", StringComparison.OrdinalIgnoreCase),
 			};
 
 			if (item.Kind != CrucibleItemKind.Buff)
@@ -784,7 +789,8 @@ public partial class BeastmasterRotation
 			for (var i = 0; i < crucible->Inventory.Length && slot < 0; i++)
 			{
 				if (TryItem(crucible, i, CrucibleItemKind.Convert, out var tome)
-					&& CrucibleBoard.TomeGain(tome.ToMagic) is var gain && (gain > 1f || (gain == null && ending)))
+					&& CrucibleBoard.TomeGain(tome.ToMagic) is var gain && (gain > 1f || (gain == null && ending))
+					&& BuffReaches(tome, player, out _))
 				{
 					slot = i;
 					on = player;
@@ -796,7 +802,7 @@ public partial class BeastmasterRotation
 
 		// 12: in the final fight every buff while its status does not stand, before the damage items it may raise; one that
 		// raises magic damage, while a damage item is held, only right before one goes (A665) - the damage waits for its
-		// enemies, and the buff lasts 15 s.
+		// enemies, and the buff lasts 15 s. A1232: one that runs out waits until its effect meets something (BuffReaches).
 		if (slot < 0 && damage && finalFight)
 		{
 			var holdsDamage = HeldCount(crucible, CrucibleItemKind.Damage) > 0;
@@ -805,11 +811,17 @@ public partial class BeastmasterRotation
 				if (TryItem(crucible, i, CrucibleItemKind.Buff, out var buff) && !PlayerHasStatusNamed(player, buff.Status)
 					&& (!buff.RaisesMagic || !holdsDamage || damageReady))
 				{
+					var reaches = string.Empty;
+					if (!(buff.RaisesMagic && holdsDamage) && !BuffReaches(buff, player, out reaches))
+					{
+						continue;
+					}
+
 					slot = i;
 					on = player;
 					why = buff.RaisesMagic && holdsDamage
 						? $"in the final fight, {buff.Status} right before the damage item it raises"
-						: $"in the final fight, {buff.Status}";
+						: $"in the final fight, {buff.Status}{reaches}";
 				}
 			}
 		}
@@ -875,9 +887,42 @@ public partial class BeastmasterRotation
 		DefenseTrace.Line($"crucible item: {item.Name} {why}");
 	}
 
+	// A1232 (concept 21, K8 "Stärkung nur, wo sie wirkt"): a buff that runs out goes once its effect meets something - one
+	// that raises evasion while an enemy attacks the player or a hit on him is announced, every other while he can strike.
+	// One without a stated duration (TP, a status until the fight ends) loses nothing by going at once.
+	private static bool BuffReaches(in CrucibleItem buff, IBattleChara player, out string why)
+	{
+		why = string.Empty;
+		if (buff.Duration <= 0f)
+		{
+			return true;
+		}
+
+		if (buff.Evades ? HitAnnouncedOn(player) || EnemyAttacks(player) : CanStrikeNow)
+		{
+			why = buff.Evades ? ", an enemy attacks you" : ", an enemy within reach";
+			return true;
+		}
+
+		var fight = (CrucibleBoard.Run, CrucibleBoard.Fight);
+		if (_buffWaitFight != fight)
+		{
+			_buffWaitFight = fight;
+			_buffWaitTraced.Clear();
+		}
+
+		if (_buffWaitTraced.Add(buff.Name))
+		{
+			DefenseTrace.Line($"crucible item: {buff.Name} "
+				+ (buff.Evades ? "waits: no enemy attacks you" : "waits: no enemy within reach, or you must leave your spot"));
+		}
+
+		return false;
+	}
+
 	// A known tankbuster aimed at the character (list, learned table, marker, BossModReborn naming it), or a measured aimed
 	// cast at it that calls for a defence (A540) - for him (rule 6) and for the familiar (rule 7).
-	private static bool HitAnnouncedOn(IBattleChara chara)
+	private protected static bool HitAnnouncedOn(IBattleChara chara)
 	{
 		return DataCenter.IsTankbusterAimedAt(chara) || TankbusterHelp.AimedHitCallsForDefence(chara, out _);
 	}
@@ -901,7 +946,7 @@ public partial class BeastmasterRotation
 		return false;
 	}
 
-	private static bool EnemyAttacks(IBattleChara chara)
+	private protected static bool EnemyAttacks(IBattleChara chara)
 	{
 		foreach (var hostile in DataCenter.AllHostileTargets)
 		{

@@ -187,6 +187,11 @@ What this release changes in the fight. For the whole distance from upstream, se
 - **Merchant's Eye and Thief's Eye are used in the fight they pay for.** RSR used them right after a win, still in
   the arena; the way back to the board ends their status, so the next fight never paid twice the tokens or three times
   the loot. They now go during the fight, after everything that protects you.
+- **Damage and protection buffs go when they do something.** In the final fight RSR drank every timed potion at once,
+  even while you ran to the enemy or out of an area. A potion that raises your damage now waits until an enemy stands
+  within your reach and you do not have to leave your spot; the evasion potion waits until an enemy attacks you. Beastskin
+  no longer goes the moment Borrow grants it but when you have to take damage - or for its critical hits before it runs
+  out.
 - **The route window drops the way you did not take.** There is no way back on a board. Where both ways of a fork began
   with the same kind of space, RSR could not tell which one you took and kept offering both until the next fight. It now
   reads the space you stand on from the board itself: the window closes when you leave the fork, and shop, campsite and

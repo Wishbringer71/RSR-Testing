@@ -831,6 +831,7 @@ es schon sind:
 | Rollen-Standards (Interrupt, Anti-Knockback, True North) | `CustomRotation_Ability` |
 | Mitigations-Sustain | `ShouldSustainMitigationDebuff` |
 | Pause im Kampf | `CustomRotation.InCombatPause` |
+| Zuschlagen können (Reichweite, kein Ausweichen) | `CustomRotation.CanStrikeNow` |
 | Arzneien (Tinktur, Heiltrank, Äther) | `CustomRotation_Items`, „Arzneien: Tinktur, Heiltrank, Äther“ |
 
 **Das Ziel einer Aktion stammt aus ihrem `CanUse`.** `CanUse` sucht das Ziel und legt es in `X.Target` ab; eine
@@ -857,6 +858,15 @@ Ziel (`CurrentTarget`); bei mehreren Gegnern kann die Zielwahl ein anderes nehme
 Yalm um das Ziel) das mit den meisten Gegnern im Kreis –, dann gilt der Abstand zum aktuellen Ziel, nicht zu dem der
 Aktion. Wo der Zweig Crimson Cyclone selbst wählt, liest er nach ihrem `CanUse`. Disesteem ist eine Linie von 10 Yalm
 (Job-Guide Dark Knight, 16.12.2026).
+
+**Zuschlagen können** (`CustomRotation.CanStrikeNow`, A1232): im Kampf steht ein Gegner in der Reichweite des Jobs (3 Yalm
+für Tanks und Nahkämpfer, sonst 25), BossMod bewegt dich nicht und verbietet deinen Platz nicht, und kein Treffer, dem du
+ausweichst, landet binnen eines GCD auf dir (dieselbe Gefahrfrage wie vor einem Zauber, `MovementLock.PreCastYields`). Ohne BossModReborn
+bleiben Reichweite und die Treffer, die RSR selbst sieht. Die Frage beantwortet nur den Augenblick; was in der Laufzeit
+eines Verstärkers noch kommt, sagt sie nicht. Leser: die Stärkungsmittel des Crucible (Konzept 21, K8, *Stärkung nur, wo
+sie wirkt*) und Biesthaut (Konzept 01, „Bestienkönnen nach Borgen“). Die eigenen Verstärker der übrigen Jobs lesen sie
+nicht: In der Gruppe verschiebt jedes Warten den Verstärker gegen die Raidbuffs der anderen, und ob ein GCD außer
+Reichweite mehr kostet als diese Verschiebung, ist nicht gerechnet (TODO, „Eigene Verstärker ohne Gegner in Reichweite“).
 
 **Pause im Kampf** (`CustomRotation.InCombatPause`, A162): im Kampf, kein Gegner in 25 Yalm; nichts zu schlagen. Ohne
 BossModReborn lesbar. Die vorhergesagte Pause liest `BMRDowntimeWithin`, nur mit Modul. Die Pause selbst ist eine Regel

@@ -25,6 +25,7 @@ Exit code 1 only for a reference that points nowhere.
 """
 import re
 import sys
+import tempfile
 from pathlib import Path
 
 CONCEPT_DIR = Path('docs/rotation-flow')
@@ -192,7 +193,9 @@ def selftest():
         raise AssertionError('the index would be counted as a concept')
 
     known = {'01-a.md', '02-b.md'}
-    probe = Path('_selftest_outside.md')
+    # Outside the working tree: the runner runs the checks side by side, and another one would read the probe.
+    directory = tempfile.TemporaryDirectory()
+    probe = Path(directory.name) / '_selftest_outside.md'
     probe.write_text('siehe `docs/rotation-flow/99-missing.md`\n'
                      'geplant: `docs/rotation-flow/98-later.md` - noch nicht angelegt\n'
                      'gut: `docs/rotation-flow/01-a.md`\n'
@@ -200,7 +203,7 @@ def selftest():
     try:
         broken, planned = check_outside(known, paths=(str(probe),))
     finally:
-        probe.unlink()
+        directory.cleanup()
     if not any(ref == '99-missing.md' for _, _, ref in broken):
         raise AssertionError('a dangling reference from a working document went unnoticed')
     if not any(ref == '98-later.md' for _, _, ref in planned):

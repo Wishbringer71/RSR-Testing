@@ -225,6 +225,7 @@ Zeilen bekommen die nächste freie.
 | Z51 | „warum wird die empfehlung vor dem kampf gegeben. der kampf kann doch noch den zustand von mir und meinen begleitern beeinflussen …" (Vorgabe, 07.11.) | der Weg erscheint erst, wenn das Feld erledigt ist | K10, *Weg*, *Wann* | A656 | Fenster erscheint nach dem Kampf |
 | Z52 | „route erst immer dann anzeigen, wenn bewegbar und nicht noch in schatzkiste oder bei händler …" und „… also warum fenster vor erfolgter lootauswahl?" (Vorgaben, 15.11.) | der Weg erscheint erst ohne offenes Fenster des Bretts und ohne festhaltenden Spielzustand | K10, *Weg*, *Wann* | A821 | Fenster erscheint nach Laden, Schatz und Beute |
 | Z62 | „wenn auf dem brett ein weg eingeschlagen wurde, dann kann man nicht mehr zurückgehen und den anderen weg nutzen“ (Vorgabe, 22.12.) | nach dem Verlassen der Gabelung bietet kein Fenster den anderen Abzweig an, und keine Rechnung zählt ihn als bevorstehend | K10, *Weg*, *Nur der Weg, der noch offen ist* | A1231 | Spur: nach einem Feld, das auf beide Abzweige passt, keine Zeile „crucible route: at move“ für die Gabelung davor |
+| Z63 | „auf dem brett bei den kämpfen sollten schadensbuffs und abwehrbuffs dann genommen werden, wenn man auch fähig ist, schaden auszuteilen oder man schaden einstecken muss“ (Vorgabe, 22.12.) | ein Mittel mit begrenzter Dauer, das deinen Schaden hebt, geht nur mit einem Gegner in Reichweite und ohne Ausweichen binnen eines GCD; eines, das Schaden senkt, nur gegen einen Angreifer oder angekündigten Treffer | K8, *Stärkung nur, wo sie wirkt*; Konzept 01, „Bestienkönnen nach Borgen“ | A1232 | Spur: jeder Einsatz im Endkampf nennt „an enemy within reach" oder „an enemy attacks you" |
 | Z10 | „mehrere züge im vorraus planen, theoretisch schon am anfang bis zum bosskampf. dann die planung nur an das tatsächliche ergebnis der kämpfe, des loots und des geschäfts anpassen. optimum erreichen“ (Präzisierung, 15.11.) | jede Entscheidung rechnet über den ganzen Weg bis einschließlich des Endkampfs und neu nach jedem Ergebnis; festgelegt wird nur die nächste | K10, *Vorausrechnung*; K15, *Haushalt bis zum Endkampf* | A829 | Spurzeilen je Entscheidung |
 | Z53 | „beim letzten rasten vor dem endgegnern im brett wäre eine empfehlung hilfreich, welche beiden begleiter man zum heilen auswählen sollte" (Vorschlag, 06.11.) | an der letzten Campsite empfiehlt das Fenster, wer für den Endkampf mitruht: zuerst die Heiler und Schützer aus dem Plan des Endkampfs, mit dem Anteil, mit dem du herauskommst; ruhen drückst du | K14, *Empfehlung an der Campsite* | A631 | Fenster „RSR - Crucible campsite" |
 
@@ -1994,7 +1995,8 @@ Einsatz über das ganze Brett: „Plätze über das Brett“.
       -Zauber-, -Aufbraus-, -Wendigkeits-, -Verkürzungs- und -Flinkheitsmittel, Bestien-Feder, Bestien-Blutsaugerserum,
       dazu die Ungezähmten Bestien-Stärkungs-, -Zauber-, -Aufbraus- und -Wendigkeitsmittel, soweit *Ungezähmte Mittel*
       sie zulässt), solange sein Status nicht steht, auf dich. Schutz-, Heil- und Resistenzmittel geben dir ebenfalls
-      einen Status, folgen aber ihren eigenen Regeln (1, 5, 6, 8, 9). Eines, das den magischen Schaden steigert
+      einen Status, folgen aber ihren eigenen Regeln (1, 5, 6, 8, 9). Wann im Endkampf es geht, hängt an seiner
+      Wirkung (*Stärkung nur, wo sie wirkt*). Eines, das den magischen Schaden steigert
       („Increases magic damage dealt", Bestien-Zaubermittel, 15 s), geht, solange du einen Schadensgegenstand hältst,
       erst unmittelbar vor ihm: wenn einer jetzt ginge (13), kommt zuerst das Mittel, im nächsten Zug der Gegenstand
       („Synergien", A665). Außerhalb des Endkampfs bleiben sie liegen: Ihr Wert für einen späteren Kampf ist nicht
@@ -2037,6 +2039,47 @@ Einsatz über das ganze Brett: „Plätze über das Brett“.
      den Gegner-LP (ein harmloser Boss mit vielen LP, gefährliche kleine Zusatzgegner). Dann zählt ein Treffer auf die
      kleinen zu wenig; die Zielwahl (K3) bringt sie ohnehin zuerst. (3) Ausgeliefert, und nichts ändert sich: Ohne gelernte
      Last eines Kampfes (vor seinem ersten Ende mit RSR) bleibt die Potenz.
+
+- *Stärkung nur, wo sie wirkt (zu 12; Z63; A1232):* Ein Mittel mit begrenzter Dauer geht im Endkampf erst, wenn seine
+  Wirkung etwas trifft:
+  - *Es hebt, was du austeilst* (Schaden, kritische Treffer, Wirk- und Abklingzeiten, Lebensentzug, die Zauberbücher):
+    wenn du zuschlagen kannst (`CanStrikeNow`, Konzept 03, „Zuschlagen können“) – ein Gegner steht in der Reichweite
+    deines Jobs, BossMod bewegt dich nicht und verbietet deinen Platz nicht, und kein Treffer, dem du ausweichst, landet
+    binnen eines GCD auf dir.
+  - *Es senkt, was du einsteckst* (Ausweichen: Bestien-Wendigkeitsmittel, auch das Ungezähmte): wenn du Schaden
+    einstecken musst – ein Gegner greift dich an, oder ein Treffer auf dich ist angekündigt (wie Regel 6).
+  - *Ohne Bedingung:* Mittel, deren Wirktext keine Dauer nennt. Die Bestien-Feder gibt 100 TP sofort, das
+    Bestien-Flinkheitsmittel gilt bis Kampfende und macht den Weg zum Gegner kürzer; Warten bringt bei beiden nichts.
+  - *Unmittelbar vor einem Schadensgegenstand:* Das Bestien-Zaubermittel folgt weiter allein dem Wurf, solange du einen
+    hältst: Er geht auf Entfernung und braucht den Platz am Gegner nicht.
+  - *Spur:* „waits: no enemy within reach, or you must leave your spot" oder „waits: no enemy attacks you", je Mittel
+    einmal im Kampf; beim Einsatz nennt der Grund „an enemy within reach" oder „an enemy attacks you".
+  - *Grund:* Ein Mittel von 15 s verliert mit jedem GCD, den du vor einer Fläche wegläufst, ein Sechstel seiner Wirkung;
+    danach kommt es kein zweites Mal. Warten kostet nichts, solange der Kampf länger dauert als das Mittel.
+  - *Gemessen (18 Mitschnitte, 22.12.2026):* Bestien-Stärkungs-, -Zauber- und -Verkürzungsmittel standen zehnmal; der
+    erste Schlag kam jedes Mal binnen 3 s, und je Sekunde landeten 0,83 bis 1,00 Treffer, einmal nur 0,40. Schutz
+    (Verhärtungsmittel, Unantastbarkeit) stand nie, ohne dass du Schaden nahmst; Reflexion einmal in vier Einsätzen. Den
+    Fall seiner Beobachtung zeigen diese Mitschnitte nicht; die alte Regel las weder Abstand noch Mechanik, er war also
+    möglich.
+  - *Optionen:* (0) Nullvariante: sofort zu Beginn des Endkampfs – das Mittel läuft auch, während du zum Gegner läufst
+    oder einer Fläche ausweichst. (A) Nur Reichweite – ein Mittel geht, während unter dir schon die Fläche liegt, vor der
+    du gleich wegläufst. (B) Gebaut: Reichweite und kein Verlassen des Platzes binnen eines GCD; Ausweichen nach
+    Gefahr. (C) Vorhersage, wie viel Schaden in der ganzen Laufzeit fällt – BossModReborns Module der Bretter
+    (078172423, 12.12.2026) kennen die verbotenen Plätze des Augenblicks, aber keinen Ablauf des Kampfs: Sie laufen in
+    einer einzigen Phase ohne Zeitleiste, sagen also keine Pause voraus. Eine solche Vorhersage hat damit keine Quelle.
+    *Abwägung im Kampf:* (B) stärkt: Die Laufzeit beginnt am Gegner. Schwäche: Eine Mechanik, die später in die Laufzeit
+    fällt, sieht sie nicht. Chance: Nach einer Ausweichbewegung beginnt das Mittel mit dem ersten Schlag. Bedrohung: Ein
+    Endkampf, in dem du nie an den Gegner kommst, lässt es liegen – dann hätte es auch nichts bewirkt. Es überwiegt (B).
+  - *Falsifikation:* (1) *Kein Defekt:* Die Mitschnitte zeigen keinen verlorenen Einsatz; seine Beobachtung und der Code,
+    der weder Abstand noch Mechanik las, widerlegen das. (2) *Option falsch, weil das Warten den Einsatz kostet:* Endet
+    der Kampf vor der ersten Gelegenheit, bleibt das Mittel liegen; ohne Schlag am Gegner war es wertlos. (3)
+    *Ausgeliefert, und nichts ändert sich?* Wenn du bei jedem Einsatz ohnehin am Gegner stehst, wie in den zehn gemessenen
+    Fällen.
+  - *Schutz (6) und mehr LP (11) bleiben.* Regel 6 verlangt schon einen angekündigten Treffer oder einen Gegner, der dich
+    angreift. Eine Grenze nach dem Abstand kommt nicht dazu: Mehrere Gegner der Bretter treffen aus 8 bis 26 Yalm
+    (Knochen-Bischof, Sahagin-Ebenbild), und der Schutz fehlte gegen sie. Das Bestien-Ausdauermittel gilt bis Kampfende,
+    früh ist dort besser als spät. Die Bestien-Heiltranksammlung (150 s) wirkt erst unter der Hälfte deiner LP und ist
+    gegen einen Boss eine Versicherung gegen den Treffer, den RSR nicht kommen sieht; sie wartet deshalb nicht.
 
 - *Wie:* `InstanceContentCrucibleOfTheUnbroken.UseItem` (FFXIVClientStructs, in Dalamuds Fassung vorhanden) wirkt auf
   das Soft- oder Hard-Ziel. RSR setzt das Soft-Ziel kurz auf dich, deinen Begleiter oder dein Gegnerziel und stellt es
@@ -2326,7 +2369,7 @@ nach dem Endkampf übrig ist, ist wertlos, außer für die Gegenstandsboni (*Der
     Diebeshandschuhen 90 s, Bestien-Aufbrausmittel mit Silberrandbinokel 60 statt 30 s, Bestien-Blutsaugerserum mit
     Dämonischer Rüstung 90 s, Grimoire der Reflexion mit Verhextem Hut 60 s, Bestien-Heiltranksammlung mit
     Diebesgewand 240 statt 150 s, Bestien-Feder mit Ring der Euphorie 250 statt 100 TP. Beim Einsatz liest keine Regel
-    die Dauer – Schutz geht gegen angekündigte Treffer, Stärkung im Endkampf zu Beginn –, die Wahl im Kampf ändert
+    die Dauer – Schutz geht gegen angekündigte Treffer, Stärkung im Endkampf, sobald sie wirkt –, die Wahl im Kampf ändert
     sich nicht. Im Laden und auf dem Schatzfeld zählt die Skala den Zuwachs bei den Schutzgegenständen –
     Bestien-Verhärtungsmittel mit Eisschild, Grimoire der Reflexion mit Verhextem Hut – und die drei Blink mehr, die
     das Bestien-Flinkheitsmittel dem Grimoire der Unantastbarkeit gibt (K13, A668); im Endkampf von Brett 1 lag im
@@ -2339,8 +2382,8 @@ nach dem Endkampf übrig ist, ist wertlos, außer für die Gegenstandsboni (*Der
     (Dämonische Rüstung und Stimulanztrunk-Simulakrum: High Wire bis vier Stapel, je +10 bis 15 % Schaden und −5 bis
     8 % erlittener Schaden, 60 bis 180 s; Weihwasser-Simulakrum: Rehabilitation, 3 % der maximalen LP in Abständen, 6 s,
     bis acht Stapel), bei einer Kombo mit Begleiterfertigkeit (Stimulanzöl-Simulakrum). Die Stärkungen der kritischen
-    Trefferquote und des Ausweichens tragen die ersten beiden; sie gehen im Endkampf zu Beginn und wirken so am
-    längsten – keine Änderung. Tötungsstapel machen schwache Gegner wertvoll: Ein Flächengegenstand, der drei
+    Trefferquote und des Ausweichens tragen die ersten beiden; sie gehen im Endkampf, sobald sie wirken – keine
+    eigene Regel. Tötungsstapel machen schwache Gegner wertvoll: Ein Flächengegenstand, der drei
     Schattenmilben tötet, gibt mit Dämonischer Rüstung drei Stapel High Wire (je −5 % erlittener Schaden, +10 %
     Schaden, 180 s, bis vier; Stimulanztrunk-Simulakrum für den Begleiter je −8 %, 60 s), Weihwasser-Simulakrum dem
     Begleiter Rehabilitation. *Was gilt (A677):* Trägst du Ausrüstung, die bei einer Tötung einen Stapel gibt, der
@@ -2375,7 +2418,7 @@ nach dem Endkampf übrig ist, ist wertlos, außer für die Gegenstandsboni (*Der
     Aspekt und damit die Schwäche behält, und wie er gegen die andere Abwehr wirkt; keine Quelle nennt es (Suche
     07.11.2026: consolegameswiki, icy-veins, GluttonyCombo führt die Bücher nur als Angriffsgegenstand). *Was gilt:*
     Ein Buch geht wie eine Stärkung nur im Endkampf (12). Hat RSR auf diesem Brett gemessen, dass es den Schaden hebt,
-    geht es zu Beginn, vor den Stärkungen – das Bestien-Zaubermittel trägt dann jeden Angriff; ungemessen geht es,
+    geht es zu Beginn, sobald du zuschlagen kannst (*Stärkung nur, wo sie wirkt*), vor den Stärkungen – das Bestien-Zaubermittel trägt dann jeden Angriff; ungemessen geht es,
     wenn der Endkampf endet (dieselbe Bedingung wie bei den Schadensgegenständen, 13): Danach verfiele es, und sein
     Einsatz misst; gemessen ohne Gewinn nie. *Messung:* Solange ein Buch wirkt, das RSR nahm, ist ein Treffer
     umgewandelt, wenn er in der Art des Buchs kommt und seine Aktion die andere hat. RSR teilt seinen Schaden je

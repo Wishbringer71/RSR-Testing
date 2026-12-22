@@ -39273,6 +39273,28 @@ stehen. Konzept 21, K10, *Weg*, *Nur der Weg, der noch offen ist* und *Standort 
   Wegfenster nach dem Verlassen der Gabelung noch beide Abzweige zeigt.
 - *Prüfgrad:* Modell, Mitschnitte, Compile; im Spiel nicht beobachtet.
 
+### A1232 · Crucible: Schadens- und Abwehrbuffs erst, wenn sie wirken (22.12.2026)
+
+Seine Vorgabe vom 22.12.2026: Auf dem Brett gehen Schadensbuffs, wenn man Schaden austeilen kann, Abwehrbuffs, wenn man
+Schaden einstecken muss. Konzept 21, K8, *Stärkung nur, wo sie wirkt* (Z63); Konzept 03, „Zuschlagen können“; Konzept 01,
+„Bestienkönnen nach Borgen“.
+- *Ursache:* Die Mittel gingen im Endkampf, sobald ihr Status nicht stand; Abstand und Mechanik las die Regel nicht.
+  Biesthaut ging mit dem Borgen, auch während der Begleiter die Gegner hielt.
+- *Behebung:* `CanStrikeNow` für alle Jobs; Schadensmittel mit begrenzter Dauer und die Zauberbücher warten darauf, das
+  Ausweichmittel und Biesthaut auf einen Angreifer oder angekündigten Treffer, Biesthaut am Ende der Kinship auf die
+  kritischen Treffer.
+- *Gemessen (18 Mitschnitte):* Biesthaut 27 Einsätze, gedeckter Schaden 3.450 LP, ab dem ersten Treffer 5.213 LP; in 10
+  Fällen vorher und in 11 nachher kein Schaden. Schadensmittel zehnmal, der erste Schlag immer binnen 3 s: Den gemeldeten
+  Fall enthalten die Mitschnitte nicht. Schutzmittel ohne erlittenen Schaden nur einmal (Reflexion).
+- *Nicht geändert:* Schutz nach Regel 6, Ausdauermittel, Heiltranksammlung, mit Grund im Konzept.
+- *Eigener Fehler:* Der erste Konzeptentwurf sagte, BossModReborn habe für die Bretter kein Modul. Es hat 43 (078172423);
+  richtig ist, dass sie keine Zeitleiste führen und deshalb keine Pause voraussagen. Berichtigt vor dem Code.
+- *Prüflauf (Beifang):* `run_ci_checks.py` führt die Schritte nebeneinander aus, je Prozessor einer; dafür schreibt der
+  Selbsttest von `check_concept_links.py` seine Probe nicht mehr in den Arbeitsbaum. Alle Schritte laufen weiter.
+- *Vorhersage:* `crucible-buff-where-it-works`, `crucible-evasion-under-attack`. Widerlegt, wenn ein Mittel mit begrenzter
+  Dauer im Endkampf ohne diesen Grund geht.
+- *Prüfgrad:* Mitschnitte (Biesthaut als Rechnung am alten Verlauf), Compile; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

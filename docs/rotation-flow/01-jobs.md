@@ -3819,8 +3819,24 @@ endet, bevor der GCD frei wird.
 - *Bestienkönnen nach Borgen* (seine Beobachtung vom 04.11.2026: „das jeweilige bestienkönnen habe ich auch nicht
   gesehen"; A524). Borgen gibt die Kinship der Familie des Begleiters; Bestienkönnen wird dann zur Aktion dieser Familie
   (Familie aus XBMPet, im Spiel Addon 17741–17748; deutsche Namen xivapi Action language=de):
-  - *Biesthaut* (Beastkin, etwa Opo-Opo, Büffel) und *Saatsäher* (Seedkin, etwa Fliegenfalle): sobald Borgen sie
-    freigibt, vor Schildansturm und Seelenschmerz; ist kein Begleiter draußen, geht der Ruf des nächsten Horns vor
+  - *Biesthaut* (Beastkin, etwa Opo-Opo, Büffel; −25 % physischer Schaden, +5 % kritisch, 30 s; Konzept 21, Z63; A1232): sobald du
+    Schaden einstecken musst – ein Gegner greift dich an, ein Treffer auf dich ist angekündigt oder ein Flächentreffer
+    erreicht dich. Kommt keiner, geht sie für die kritische Trefferquote, sobald du zuschlagen kannst (Konzept 03,
+    „Zuschlagen können“) und entweder die Kinship nur noch so lange steht, wie Biesthaut wirkt, oder das nächste Borgen
+    ansteht, das sie ersetzt.
+    - *Gemessen (27 Einsätze in 18 Mitschnitten, 22.12.2026):* Sofort gedrückt deckte sie 3.450 LP Schaden; vom ersten
+      Treffer an gerechnet wären es 5.213 gewesen, die Hälfte mehr. Die Kinship steht nach dem Abtreten des Begleiters
+      noch 90 s, Biesthaut nur 30 s; wer sofort drückt, verbraucht sie oft, während der Begleiter die Gegner hält.
+    - *Optionen:* (0) sofort: der Schutz läuft, während niemand dich angreift. (A) nur gegen angekündigte Treffer: Der
+      größte Teil deines Schadens sind Auto-Angriffe ohne Ankündigung. (B) gebaut.
+    - *Preis:* Die Abklingzeit des Bestienkönnens (90 s) beginnt später; steht das nächste Borgen vorher an, kommt das
+      Können des nächsten Begleiters entsprechend später. *Falsifikation:* (1) *Kein Defekt:* widerlegt durch die
+      Messung. (2) *Option falsch:* Der erste Treffer landet ohne Biesthaut, wenn der Gegner dich im selben Augenblick
+      zum Ziel nimmt; Preis: ein Auto-Angriff. (3) *Ausgeliefert, und nichts ändert sich?* Wo dich beim Borgen schon ein
+      Gegner angreift, geht sie wie zuvor sofort.
+  - *Saatsäher* (Seedkin, etwa Fliegenfalle; Gegner −10 % Schaden, Gift): sobald Borgen ihn freigibt, weil das Gift ab
+    dem ersten Augenblick Schaden macht.
+  - Beide gehen vor Schildansturm und Seelenschmerz; ist kein Begleiter draußen, geht der Ruf des nächsten Horns vor
     („Vorrang des Rufs“ unter B6; offen, TODO „Beastmaster: Heilung und Schutz hinter Schadens- und Rufregeln“). B2 und
     B5 zählen einen Seedkin auf einem Borgen-Horn als Schutz (A524).
   - *Schuppenpanzer* (Scalekin, etwa Raptor): nach B2.

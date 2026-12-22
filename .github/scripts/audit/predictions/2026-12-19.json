@@ -181,6 +181,20 @@
   "match": "the run stays there, every way ahead counted"
  },
  {
+  "id": "crucible-buff-where-it-works",
+  "archive": "A1232",
+  "kind": "each",
+  "situation": "crucible item: .+ in the final fight, (Liquid (Strength|Intensity)|Hasty Spirit|Life Siphon)",
+  "match": "crucible item: .+ in the final fight, .+, an enemy within reach$"
+ },
+ {
+  "id": "crucible-evasion-under-attack",
+  "archive": "A1232",
+  "kind": "each",
+  "situation": "crucible item: .+ in the final fight, Liquid Evasion",
+  "match": "crucible item: .+ in the final fight, Liquid Evasion, an enemy attacks you$"
+ },
+ {
   "id": "bell-follow-up-not-chosen",
   "archive": "A1207",
   "kind": "absent",

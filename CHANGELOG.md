@@ -22,6 +22,12 @@ was seen to set in this fight lies on the player, or one that raises the damage 
 target, or the player is Medicated. The player's own raid buffs and the bard's songs do not count. `IsBurst` does not
 answer this: with `Burst automatically` on (the default) it is always true.
 
+### Added in RotationSolver: `CustomRotation.CanStrikeNow`
+
+`public static bool CanStrikeNow` tells whether the player can strike now: in combat, a hostile within the job's range,
+BossMod neither moving the player nor forbidding the spot, and no hit to dodge landing within a GCD. Ask it before a buff
+that raises damage for some seconds; it answers for this moment, not for the buff's whole time.
+
 ## 7.5.8.25+wsh1
 
 No public or protected member of a public type was added, changed or removed. Four changes alter behaviour that a

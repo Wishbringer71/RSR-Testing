@@ -22,6 +22,14 @@ public partial class CustomRotation
 	public static bool InCombatPause => InCombat && !HasHostilesInMaxRange;
 
 	/// <summary>
+	/// Whether you can strike now: in combat, a hostile within your job's range, BossMod neither moving you nor forbidding
+	/// your spot, and no hit you dodge landing on you within a GCD. A buff that raises your damage for some seconds spends
+	/// them on nothing otherwise (concept 03, "Zuschlagen können"). It answers for this moment, not for the buff's whole time.
+	/// </summary>
+	[Description("In combat, a hostile in your range and no need to leave your spot")]
+	public static bool CanStrikeNow => InCombat && HasHostilesInRange && !MovementLock.PreCastYields(DataCenter.DefaultGCDTotal, out _);
+
+	/// <summary>
 	/// True in the last decision in which <paramref name="action"/> still goes off inside the window of
 	/// <paramref name="statusIDs"/>. Chosen now, it goes off when the GCD rolls; the next chance comes a
 	/// GCD after that, and by then the window would end before the action and its cast. For a rule that

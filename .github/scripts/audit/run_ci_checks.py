@@ -16,7 +16,13 @@ New files must be staged first: the scripts take their file lists from git's ind
 so a file git does not track yet is invisible to them, and the run would pass where the workflow on
 the commit fails (A886: a new setting without a tooltip passed here and failed on f6093e4ba). The
 runner refuses while such files exist.
+
+The steps run side by side, one per processor: none writes into the working tree or reads what another prints, their
+self-tests build their cases in temporary directories. Every step runs whatever another one finds, and the report keeps
+the workflow's order.
 """
+import concurrent.futures
+import os
 import pathlib
 import re
 import shlex
@@ -57,7 +63,33 @@ def changed_models(names, read=working_read):
     return [name for name in names if model_code_changed.changed(read, against, None, name)]
 
 
+def run_step(command):
+    result = subprocess.run(shlex.split(command), capture_output=True, text=True)
+    return result.returncode, result.stdout + result.stderr
+
+
+def run_all(commands, run=run_step, say=print):
+    """The commands that failed, in the order given; every one runs."""
+    failed = []
+    with concurrent.futures.ThreadPoolExecutor(max_workers=os.cpu_count() or 1) as pool:
+        for command, (code, output) in zip(commands, pool.map(run, commands)):
+            say(f'-- {command}')
+            if code != 0:
+                failed.append(command)
+                say(f'== FAILED: {command} (exit {code})')
+                say(output.strip()[-2000:])
+    return failed
+
+
 def self_test():
+    # Side by side: a failure is reported under its own step and stops no other one.
+    ran, said = [], []
+    def fake(command):
+        ran.append(command)
+        return (1, 'broken b') if command in ('b', 'd') else (0, 'fine')
+    assert run_all(['a', 'b', 'c', 'd'], fake, said.append) == ['b', 'd'], 'the failed steps are named, in order'
+    assert sorted(ran) == ['a', 'b', 'c', 'd'], 'a failure stops no other step'
+    assert said[:4] == ['-- a', '-- b', '== FAILED: b (exit 1)', 'broken b'], said
     sample = (
         "      - name: A\n        run: python3 .github/scripts/audit/check_a.py\n"
         "      - name: B\n        run: python3 .github/scripts/audit/check_b.py --check\n"
@@ -124,15 +156,7 @@ def main():
         print(f'skipped on request: {name}')
     found = [s for s in found if pathlib.Path(shlex.split(s)[1]).stem not in skip]
 
-    failed = []
-    for command in found:
-        print(f'-- {command}', flush=True)
-        result = subprocess.run(shlex.split(command), capture_output=True, text=True)
-        if result.returncode != 0:
-            failed.append(command)
-            print(f'== FAILED: {command} (exit {result.returncode})')
-            print((result.stdout + result.stderr).strip()[-2000:])
-
+    failed = run_all(found, say=lambda line: print(line, flush=True))
     print(f'{len(found)} workflow step(s) run, {len(failed)} failed.')
     return 1 if failed else 0
 

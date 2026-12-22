@@ -294,13 +294,6 @@ Ort: Verzögerung der Reinigung.
 Nächster Schritt: Loop zur Konstruktion im Konzept, dann Code.
 Konzept 18, „Tarnung: Zufallsverzögerungen“.
 
-### Crucible: Schadens- und Abwehrbuffs ohne Rücksicht auf Erreichbarkeit und Gefahr · N
-
-Seine Vorgabe (22.12.2026): Schadensbuffs fallen, wenn du in ihrer Laufzeit Schaden austeilen kannst, Abwehrbuffs, wenn
-du Schaden einstecken musst. Heute kann ein Schadensbuff laufen, während du wegen einer Mechanik vom Gegner wegläufst.
-Nächster Schritt: je Buff des Beastmasters (Fähigkeiten, Tränke) erheben, ob die Regel Reichweite, Mechanik und
-angekündigten Schaden liest. Konzept 21, K15 und K16.
-
 ### Crucible: Augentropfen gegen Blind kosten Sparsamkeit ohne Sicherheitsgewinn · N
 
 Ein Blind auf dem Spieler lässt die Augentropfen als unmittelbare Gefahr gehen und kostet Sparsamkeit (750), bei
@@ -1878,6 +1871,14 @@ DoT die Buffs seines Anwendens fest, tickt die letzte Auffrischung im Buff-Fenst
 Preis ist der abgeschnittene Rest des alten DoT. Ob DoTs in der laufenden Spielversion die Buffs beim Anwenden
 festhalten und ob der Gewinn den abgeschnittenen Rest übersteigt: unbelegt. Ebene: alle Jobs mit DoT (Konzept 03).
 Nächster Schritt: Mechanik an Spielquellen und The Balance belegen, Gewinn je Job rechnen, dann Konzept.
+
+### Eigene Verstärker ohne Gegner in Reichweite · N
+
+Ein Nahkämpfer, der wegen einer Mechanik vom Gegner wegläuft, zündet seinen Verstärker trotzdem; die ersten Sekunden
+treffen nichts. Allein kostet Warten nichts, in der Gruppe verschiebt es ihn gegen die Raidbuffs der anderen.
+Ort: `HeldForDowntime` in `BasicCheck`, `CanStrikeNow`.
+Nächster Schritt: im Modell zu den Pausen (`burst_downtime_model.py`) rechnen, ab welcher Wartezeit Halten verliert, dann
+die Regel für alle Jobs. Konzept 03, „Pause im Kampf“, *Zuschlagen können*.
 
 ## Technische Schuld
 
