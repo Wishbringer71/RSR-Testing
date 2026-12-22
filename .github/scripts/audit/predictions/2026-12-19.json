@@ -223,6 +223,13 @@
   "match": "Scaleskin: you are in danger$"
  },
  {
+  "id": "crucible-shop-search-complete",
+  "archive": "A1253",
+  "kind": "absent",
+  "situation": "crucible shop: [0-9]+ tokens, weighed against",
+  "match": "the search over purchases and sales ended after"
+ },
+ {
   "id": "bell-follow-up-not-chosen",
   "archive": "A1207",
   "kind": "absent",

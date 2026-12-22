@@ -3352,6 +3352,16 @@
    "status": "exception",
    "loop": "A1252",
    "reason": "Weight of the start values in windows: the variance of one window's items (0.74 squared) over that between the sessions' means (about 0.15 squared), 24, rounded."
+  },
+  {
+   "file": "RotationSolver/Rotations/Limited/Beastmaster/BeastmasterCrucibleShop.cs",
+   "code": "private const int ShopSearchLimit = 2000;",
+   "values": [
+    "2000"
+   ],
+   "status": "exception",
+   "loop": "A1253",
+   "reason": "Weighings the shop search may take: enough for 99% of simulated shops over 178 recorded shop views; about 80 took 1 ms in the trace, so the limit costs about 25 ms once per purchase in a menu."
   }
  ]
 }

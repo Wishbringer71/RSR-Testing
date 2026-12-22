@@ -2610,16 +2610,29 @@ hält, rechnet mit ihm. Das betrifft Kauf, Beute, Schatz und Einsatz.
        hinaus belegen, dann für fehlende Marken, das teuerste zuerst. Was nur für Marken nicht gehen darf (*Nie
        verkauft*), zählt mit seinem Erlös auch nicht in die Marken der Wahl. „Buy“ hält an, bis die Verkäufe getan
        sind; danach wiegt der Laden neu.
-       - *Optionen:* (0) belassen; (A) die Regel dieses Punkts; (B) Suche über alle Verkaufs- und Kaufkombinationen;
-         (C) auch Stücke mit Wert mitwägen. A gewählt, C ist der „Tausch mehrere gegen eins“ (A1015). B ist verworfen,
-         weil sie kombinatorisch wächst; dass A im Kampf gleich gut wählt, ist nicht gezeigt. *Offen, mit Preis*
-         (TODO, „Crucible: Verkaufsvorrat gierig statt über die Kombinationen gewählt“): Aufwand entscheidet nur
-         zwischen Lösungen, die im Kampf gleich gut sind. Konstruktion: B als beschränkte Suche (Verzweigen und
-         Begrenzen) über Vorrat und Angebote eines Ladens – höchstens zehn Plätze je Art, wenige Angebote –, gerechnet
-         nur bei geändertem Schlüssel der Liste; oder der Nachweis an seinen Spuren, dass A in jedem Laden dieselbe
-         Wahl trifft. Preis: Rechenzeit je Neurechnung; bis dahin kann A einen Satz Käufe verfehlen, der mehr
-         Sicherheit bringt.
-       - *SWOT von A:* Stärke: teure Angebote werden erreichbar (zwei Teile ohne Nutzen für einen Meisterschild),
+       - *Kaufwahl auf der Skala (A1253):* Welche Angebote und welche Verkäufe von Stücken mit Wert zusammen am meisten
+         bringen, bestimmt eine Suche mit Verzweigen und Begrenzen. Startpunkt ist die beste schrittweise Wahl (je Schritt
+         das Angebot mit dem höchsten Wert je Marke, von jedem ersten Angebot aus), sie kann also nie schlechter werden.
+         Jeder Zweig wiegt die übrigen Angebote gegen das neu, was er schon gewählt hat; er endet, wenn auch die restlichen
+         Marken zum besten Kurs die beste Wahl nicht mehr übertreffen. Ein verkauftes Stück zählt mit seinem Wert als
+         Verlust, mit seinem Preis als Marken und mit seinem Platz; verkaufbar ist, was der Tausch verkaufen darf (*Nie
+         verkauft*), und was nur für einen Platz gehen darf, bringt der Suche keine Marken. Käufe und behaltene
+         Gegenstände füllen nie mehr Plätze, als die Beute frei lässt oder vor dem Kauf belegt waren.
+         - *Messung* (Simulation über die Angebote und Marken seiner 178 Ladenansichten vom 14. bis 22.12.2026, Werte und
+           gehaltene Stücke zufällig gesetzt): Schrittweise Wahl mit anschließendem Tausch verfehlt die beste Kombination
+           in 41 % der Fälle, im Mittel um 6 %, im 95. Hundertstel um 40 % des Gewinns; die Käufe allein in 13 %. Die
+           Suche findet sie immer. Sie braucht im Median 78 Wägungen, in 95 % der Fälle höchstens 665. Eine
+           Neuberechnung mit rund 80 Wägungen dauerte in der Spur 1 ms.
+         - *Grenze:* 2.000 Wägungen (99 % der Fälle, [Schätzung: rund 25 ms, einmal je Kauf]); danach gilt die beste bis
+           dahin gefundene Wahl, und die Spur nennt es.
+         - *Annahme:* Je mehr gehalten wird, desto weniger bringt ein weiteres Stück. Wo zwei Stücke einander brauchen
+           (Seelenserum und purpurnes Band), kann die Begrenzung einen Zweig zu früh beenden; dann bleibt die
+           schrittweise Wahl.
+       - *Optionen:* (0) belassen; (A) nur der Vorrat und danach einzelne Tausche; (B) die Suche über Käufe und Verkäufe
+         zusammen; (C) auch Stücke mit Wert mitwägen. Gewählt B mit dem Vorrat davor: Stücke ohne Nutzen kosten nichts
+         und müssen nicht gesucht werden. C geht darin auf. Der „Tausch mehrere gegen eins“ (A1015) läuft danach weiter,
+         für die Käufe außerhalb der Skala.
+       - *SWOT:* Stärke: teure Angebote werden erreichbar (zwei Teile ohne Nutzen für einen Meisterschild),
          Plätze für mehrere Käufe frei. Schwäche: mehr Verkäufe von Hand. Chance: Der Erlös deckt die Heilung, die der
          Laden sonst nicht bezahlen konnte. Bedrohung: ein Stück, dessen Nutzen die Skala nicht zählt (Tempo jenseits
          der Auto-Angriffe), geht. Gemildert: Die Empfehlung nennt jedes Stück mit Grund.

@@ -437,8 +437,6 @@ public partial class BeastmasterRotation
 		}
 
 		var load = BoardLoad(owned, board, out var harms);
-		var items = CrucibleItems;
-		var lastShop = SpoilsAhead() is 0;
 		var armory = CrucibleBoard.BonusPoints(CrucibleBoard.ScoreBonus.WalkingArmory) > 0;
 		var itemBonus = ItemBonusAtStake;
 		var restGear = new List<CrucibleGear>(owned);
@@ -453,7 +451,7 @@ public partial class BeastmasterRotation
 		{
 			ushort least = 0;
 			var leastWorth = float.MaxValue;
-			foreach (var id in Sellable(isGear))
+			foreach (var id in SellablePieces(isGear, restGear, restHeld, harms))
 			{
 				var worth = HeldWorth(id, restHeld, restGear, load);
 				if (worth < leastWorth)
@@ -485,7 +483,7 @@ public partial class BeastmasterRotation
 					continue;
 				}
 
-				foreach (var id in Sellable(kind))
+				foreach (var id in SellablePieces(kind, restGear, restHeld, harms))
 				{
 					var pays = SellPriceOf(id);
 					if (pays <= 0)
@@ -517,37 +515,6 @@ public partial class BeastmasterRotation
 			? (drops, string.Join(", ", names), lost, scale[0].Value, proceeds, scale[0].Why)
 			: null;
 
-		// The held pieces of a kind that may be sold: no kept piece, no damage or buff item, in the last shop no piece that
-		// raises maximum HP.
-		List<ushort> Sellable(bool ofGear)
-		{
-			var ids = new List<ushort>();
-			if (ofGear)
-			{
-				foreach (var piece in restGear)
-				{
-					var id = GearIdOf(piece);
-					if (id != 0 && MaySellHere(id, restHeld, true) && !KeptPiece(id, harms) && !(lastShop && piece.MaxHp > 0f))
-					{
-						ids.Add(id);
-					}
-				}
-			}
-			else
-			{
-				foreach (var id in restHeld)
-				{
-					if (items.TryGetValue(id, out var item) && item.Kind is not (CrucibleItemKind.Damage or CrucibleItemKind.Buff)
-						&& !ids.Contains(id) && MaySellHere(id, restHeld, false) && !KeptPiece(id, harms))
-					{
-						ids.Add(id);
-					}
-				}
-			}
-
-			return ids;
-		}
-
 		void Take(ushort id, bool ofGear, float worth)
 		{
 			drops.Add(id);
@@ -563,6 +530,66 @@ public partial class BeastmasterRotation
 				_ = restHeld.Remove(id);
 			}
 		}
+	}
+
+	// The held pieces of a kind a shop may take, each once: no kept piece, no damage or buff item, in the last shop no piece
+	// that raises maximum HP.
+	private static List<ushort> SellablePieces(bool ofGear, List<CrucibleGear> restGear, List<ushort> restHeld, HashSet<uint> harms)
+	{
+		var ids = new List<ushort>();
+		if (ofGear)
+		{
+			var lastShop = SpoilsAhead() is 0;
+			foreach (var piece in restGear)
+			{
+				var id = GearIdOf(piece);
+				if (id != 0 && MaySellHere(id, restHeld, true) && !KeptPiece(id, harms) && !(lastShop && piece.MaxHp > 0f))
+				{
+					ids.Add(id);
+				}
+			}
+
+			return ids;
+		}
+
+		foreach (var id in restHeld)
+		{
+			if (CrucibleItems.TryGetValue(id, out var item) && item.Kind is not (CrucibleItemKind.Damage or CrucibleItemKind.Buff)
+				&& !ids.Contains(id) && MaySellHere(id, restHeld, false) && !KeptPiece(id, harms))
+			{
+				ids.Add(id);
+			}
+		}
+
+		return ids;
+	}
+
+	// A1253: every piece the search over purchases and sales may sell, and what it pays - nothing where the piece may go only
+	// for its slot (a gear piece while the bonus for gear counts, an item while an item bonus is at stake).
+	private static List<(ushort Id, bool Gear, int Pays)> SaleCandidates(List<CrucibleGear> owned, List<ushort> heldItems,
+		HashSet<uint> harms)
+	{
+		var candidates = new List<(ushort Id, bool Gear, int Pays)>();
+		var restGear = new List<CrucibleGear>(owned);
+		var restHeld = new List<ushort>(heldItems);
+		var gearForSlot = CrucibleBoard.BonusPoints(CrucibleBoard.ScoreBonus.WalkingArmory) > 0;
+		var itemForSlot = ItemBonusAtStake;
+		foreach (var id in SellablePieces(true, restGear, restHeld, harms))
+		{
+			candidates.Add((id, true, gearForSlot ? 0 : SellPriceOf(id)));
+		}
+
+		// Items may be held more than once.
+		while (SellablePieces(false, restGear, restHeld, harms) is { Count: > 0 } ids)
+		{
+			foreach (var id in ids)
+			{
+				candidates.Add((id, false, itemForSlot ? 0 : SellPriceOf(id)));
+				_ = restHeld.Remove(id);
+			}
+		}
+
+		return candidates;
 	}
 
 	/// <summary>A1009: the tokens a shop gives for <paramref name="id"/> (`XBMItem` SellPrice, Lumina Unknown12).</summary>

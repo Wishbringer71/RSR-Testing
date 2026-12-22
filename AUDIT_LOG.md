@@ -39584,6 +39584,23 @@ Schaden einstecken muss. Konzept 21, K8, *Stärkung nur, wo sie wirkt* (Z63); Ko
   wiegt im Laden 0, und die Zeile sagt es. Konzept 21, „Plätze über das Brett“.
 - *Prüfgrad:* Messung, Compile, Prüfskripte. Offen bleibt, ob die Beuterate die Güte der Stücke hebt.
 
+### A1253 · Crucible: Käufe und Verkäufe des Ladens als Kombination gesucht (22.12.2026)
+
+- *Anlass:* TODO „Crucible: Verkaufsvorrat gierig statt über die Kombinationen gewählt“.
+- *Messung* (Simulation über Angebote und Marken aus 178 Ladenansichten der Spur vom 14. bis 22.12.2026; Werte und
+  gehaltene Stücke zufällig): Die schrittweise Kaufwahl verfehlt das Beste in 13 % der Fälle; mit den Tauschen danach
+  fehlen in 41 % der Fälle im Mittel 6 % des Gewinns, im 95. Hundertstel 40 %.
+- *Befund:* Der Vorrat aus Stücken ohne Nutzen ist richtig gewählt; verloren geht die Kombination aus Käufen und dem
+  Verkauf von Stücken mit Wert.
+- *Behebung:* `ChooseOnScale` sucht nach der schrittweisen Wahl alle Sätze aus Käufen und Verkäufen, die noch mehr
+  bringen können (Verzweigen und Begrenzen, höchstens 2.000 Wägungen). `SaleCandidates` nennt, was verkauft werden darf;
+  die Verkäufe stehen vor den Käufen in der Liste. Konzept 21, „Plätze über das Brett“, 6.
+- *Verworfen:* gehaltene Stücke zuerst alle herausnehmen und zurückkaufen – zwei Stücke, die einander brauchen, hätten
+  dabei einzeln keinen Wert und gingen beide.
+- *Prüfgrad:* Simulation, Compile, Prüfskripte; im Spiel nicht beobachtet.
+- *Vorhersage:* Sucht der Laden, endet die Suche ohne Abbruch; die Zeile „the search over purchases and sales ended
+  after“ fehlt in der Spur. Ein Verkauf aus der Suche steht als „with it the shop brings … more in all“.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

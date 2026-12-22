@@ -248,6 +248,8 @@ What this release changes in the fight. For the whole distance from upstream, se
 - **"Sell and buy" tells potion grades apart.** A question about grade II passed as one about grade I.
 - **Thief's gear no longer counts its loot rate as healing.** In 23 fights with it worn, a fight brought as many pieces as
   without. The shop also keeps slots for spoils from the first run on, and one odd fight no longer decides how many.
+- **The shop now weighs purchases and sales together.** It used to pick one offer after another and trade afterwards; a
+  strong piece that needs a sale or two is no longer missed for smaller ones bought first.
 
 ## Deep dungeons
 

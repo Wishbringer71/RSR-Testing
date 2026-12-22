@@ -19,7 +19,7 @@ auswahl und das timing der beschwörung" – je Kampf aller fünf Bretter (Gegne
 BossMod-Module) die Rotation des Beastmasters, die Wahl der Begleiter und den Zeitpunkt ihres Aufrufs im Loop prüfen
 (Beispiel seiner Beobachtung: der Raptor gegen Feuer, bevor feueranfällige Gegner da waren; A581).
 
-Nach dem Beastmaster-Block folgt „Uploads vom 22.12.2026: acht ACT-Mitschnitte auswerten“ (sein Auftrag, 22.12.2026); was
+Nach dem Beastmaster-Block folgt „Uploads vom 22.12.2026: acht ACT-Mitschnitte und die Spur des Plugins auswerten“ (sein Auftrag, 22.12.2026); was
 sie zum Beastmaster zeigt, gehört in den Vorrang. Danach „Upstream-Sync vom 22.12.2026 mit Analyse, Audit und
 Code-Review“ (sein Auftrag, 22.12.2026).
 
@@ -421,12 +421,14 @@ Konzept 03, „Die korrigierte Restzeit der Gruppe“.
 
 ## Offene Arbeit
 
-### Uploads vom 22.12.2026: acht ACT-Mitschnitte auswerten · N
+### Uploads vom 22.12.2026: acht ACT-Mitschnitte und die Spur des Plugins auswerten · N
 
 Mitschnitte vom 16.12. (20:04), 18.12. (08:53 und 14:58), 19.12., 20.12. (10:14 und 15:58), 21.12. und 22.12.2026; was
 in diesen Kämpfen falsch lief, ist bis zur Auswertung unbekannt. Die zwei weiteren Dateien der Archive (15.12. und
-16.12., 16:25) sind ausgewertet.
-Nächster Schritt: Skill `upload-auswertung` über jeden Kampf aller acht Dateien, offene Messfragen dieser Liste daran
+16.12., 16:25) sind ausgewertet. Dazu sein Plugin-Ordner: `DefenseTrace.log` vom 14. bis 22.12.2026 und die gelernten
+Tabellen, bisher nur zu einzelnen Crucible-Fragen gelesen.
+Nächster Schritt: Skill `upload-auswertung` über jeden Kampf aller acht Dateien und die Spur (Vorhersagen,
+gelernte Tabellen), offene Messfragen dieser Liste daran
 beantworten, Befunde als eigene Punkte hier.
 Konzept: je Befund.
 
@@ -1542,14 +1544,6 @@ oder 0,5 bis 1 s je Fall kostet.
 Ort: „Stop casting when the target dies“.
 Nächster Schritt: in seinen Mitschnitten messen, dann Konzept.
 Konzept 18, „Tarnung: Zufallsverzögerungen“.
-
-### Crucible: Verkaufsvorrat gierig statt über die Kombinationen gewählt · N
-
-Der Laden wählt Verkäufe und Käufe Stück für Stück; ein Satz aus zwei Verkäufen und einem starken Teil samt Heilung,
-der mehr Sicherheit bringt, kann ihm entgehen.
-Ort: Verkaufbarer Vorrat, Optionen (A1014).
-Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
-Konzept 21, „Plätze über das Brett“.
 
 ### Crucible: Füllen ab der Levelgrenze, wo jeder Nachzügler an der Grenze von 255 steht · N
 

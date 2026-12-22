@@ -464,6 +464,12 @@ public partial class BeastmasterRotation
 	// A1011, A1013: the rows bought only after the sale of a held piece, with that piece's name.
 	private static readonly List<(int Row, string Sell)> _shopSwaps = [];
 
+	// A1253: the sales the search over purchases and sales chose, in this weighing.
+	private static readonly List<CrucibleSellAdvice> _scaleSales = [];
+
+	// The weighings after which the search ends with the best choice so far.
+	private const int ShopSearchLimit = 2000;
+
 	// A1014: the pieces of the pool the picks need sold - Buy waits for them.
 	private static List<string> _shopSales = [];
 
@@ -1073,6 +1079,7 @@ public partial class BeastmasterRotation
 				+ (SpoilsAhead() == null ? "the way is not read" : "no spoils before the final fight"));
 		_shopSwaps.Clear();
 		_shopTradeDrops.Clear();
+		_scaleSales.Clear();
 
 		// A1023: what a token buys on the scale in this shop - the best offer's value per token -, for the tokens a piece
 		// of beast gear earns more ("Territory Tokens Earned").
@@ -1195,7 +1202,13 @@ public partial class BeastmasterRotation
 
 		// A1014: of the pool, what the picks need - per kind the slots they take beyond those free, then the tokens they cost
 		// beyond those held, the best paid first; the rest stays held.
-		var sales = new List<CrucibleSellAdvice>();
+		var sales = new List<CrucibleSellAdvice>(_scaleSales);
+		foreach (var sale in _scaleSales)
+		{
+			tradeGear -= sale.Gear ? 1 : 0;
+			tradeItems -= sale.Gear ? 0 : 1;
+		}
+
 		var proceeds = 0;
 		if (pool.Count > 0)
 		{
@@ -1364,6 +1377,7 @@ public partial class BeastmasterRotation
 		var itemsHeld = heldItems.Count;
 		var gearHeld = owned.Count;
 		var spent = 0;
+		var saleTokens = 0;
 
 		// 1. A second life while none is held.
 		var life = false;
@@ -1485,7 +1499,7 @@ public partial class BeastmasterRotation
 		if (!oneScale && loads != null)
 		{
 			ChooseOnScale();
-			spentAll = spent;
+			spentAll = spent - saleTokens;
 			return picks;
 		}
 
@@ -1611,6 +1625,7 @@ public partial class BeastmasterRotation
 		void ChooseOnScale()
 		{
 			var bestPicks = new List<(int Row, ushort Item, int Price, float Value, string Why)>();
+			var bestSales = new List<(ushort Id, bool Gear, int Pays, float Worth)>();
 			var bestValue = 0f;
 			var bestCost = 0;
 			for (var seed = -1; seed < offers.Count; seed++)
@@ -1622,6 +1637,184 @@ public partial class BeastmasterRotation
 					bestValue = value;
 					bestCost = cost;
 				}
+			}
+
+			// A1253: the choice piece by piece misses the best set where a strong offer and a sale must go together. From it on,
+			// every set of purchases and sales that can still bring more is weighed.
+			var weighed = 0;
+			var candidates = SaleCandidates(owned, heldItems, harms);
+			// Purchases and kept items never fill more slots than the spoils leave free, or were taken before.
+			var itemLimit = Math.Max(itemSlots - itemReserve, itemsHeld);
+			var most = MostWithout(candidates);
+			SearchSales(0, new List<CrucibleGear>(owned), new List<ushort>(heldItems), budget - spent, gearSlots - gearHeld,
+				itemLimit - itemsHeld, 0f, []);
+			if (weighed >= ShopSearchLimit)
+			{
+				DefenseTrace.Line($"crucible shop: the search over purchases and sales ended after {weighed} weighings - the best found so far stands");
+			}
+
+			foreach (var sale in bestSales)
+			{
+				if (sale.Gear && gear.TryGetValue(sale.Id, out var soldPiece))
+				{
+					_ = owned.Remove(soldPiece);
+					gearHeld--;
+				}
+				else
+				{
+					_ = heldItems.Remove(sale.Id);
+					itemsHeld--;
+				}
+
+				budget += sale.Pays;
+				saleTokens += SellPriceOf(sale.Id);
+				_scaleSales.Add(new CrucibleSellAdvice(ClientItemName(sale.Id, EnglishItemName(sale.Id)), SellPriceOf(sale.Id),
+					$"with it the shop brings {bestValue:P0} more in all - it brings {sale.Worth:P0} itself", sale.Id, sale.Gear));
+			}
+
+			itemReserve = itemSlots - itemLimit;
+
+			// What each offer brings at most: against what is left without any piece that may be sold.
+			List<(float Value, int Price)> MostWithout(List<(ushort Id, bool Gear, int Pays)> without)
+			{
+				var set = new List<CrucibleGear>(owned);
+				var held = new List<ushort>(heldItems);
+				foreach (var (id, isGear, _) in without)
+				{
+					_ = isGear && gear.TryGetValue(id, out var piece) ? set.Remove(piece) : held.Remove(id);
+				}
+
+				var open = offers.FindAll(offer => !bought.Contains(offer.Row)
+					&& (gear.TryGetValue(offer.Item, out var piece) ? !piece.SelfHarm : items.ContainsKey(offer.Item)));
+				return ByRate(OfferScale(open, set, load, held, 0f), open);
+			}
+
+			List<(float Value, int Price)> ByRate(List<(int Row, ushort Item, float Value, string Why)> scale,
+				List<(int Row, ushort Item, int Price)> open)
+			{
+				var rates = new List<(float Value, int Price)>();
+				foreach (var (row, _, value, _) in scale)
+				{
+					if (value > 0f)
+					{
+						rates.Add((value, Math.Max(1, open.Find(offer => offer.Row == row).Price)));
+					}
+				}
+
+				rates.Sort(static (a, b) => (b.Value / b.Price).CompareTo(a.Value / a.Price));
+				return rates;
+			}
+
+			// The sales one after the other, those already decided before `from`: each with the purchases it allows, as long as
+			// the tokens of all left could still bring more than the best choice.
+			void SearchSales(int from, List<CrucibleGear> set, List<ushort> held, int tokens, int gearLeft, int itemsLeft, float lost,
+				List<(ushort Id, bool Gear, int Pays, float Worth)> sold)
+			{
+				SearchPurchases(set, held, 0f, tokens, gearLeft, itemsLeft, 0f, 0, [], [], lost, sold);
+				for (var i = from; i < candidates.Count && weighed < ShopSearchLimit; i++)
+				{
+					var payable = tokens;
+					for (var k = i; k < candidates.Count; k++)
+					{
+						payable += candidates[k].Pays;
+					}
+
+					if (AtMost(most, 0, payable) - lost <= bestValue)
+					{
+						return;
+					}
+
+					var (id, isGear, pays) = candidates[i];
+					var worth = HeldWorth(id, held, set, load);
+					weighed++;
+					if (AtMost(most, 0, payable) - lost - worth <= bestValue)
+					{
+						continue;
+					}
+
+					var restSet = new List<CrucibleGear>(set);
+					var restHeld = new List<ushort>(held);
+					_ = isGear && gear.TryGetValue(id, out var piece) ? restSet.Remove(piece) : restHeld.Remove(id);
+					SearchSales(i + 1, restSet, restHeld, tokens + pays, gearLeft + (isGear ? 1 : 0), itemsLeft + (isGear ? 0 : 1),
+						lost + worth, [.. sold, (id, isGear, pays, worth)]);
+				}
+			}
+
+			void SearchPurchases(List<CrucibleGear> set, List<ushort> held, float healed, int tokens, int gearLeft, int itemsLeft,
+				float total, int cost, List<(int Row, ushort Item, int Price, float Value, string Why)> chosen, HashSet<int> passed,
+				float lost, List<(ushort Id, bool Gear, int Pays, float Worth)> sold)
+			{
+				if (chosen.Count > 0 && total - lost > bestValue)
+				{
+					bestValue = total - lost;
+					bestCost = cost;
+					bestPicks = chosen;
+					bestSales = sold;
+				}
+
+				if (weighed >= ShopSearchLimit)
+				{
+					return;
+				}
+
+				var open = new List<(int Row, ushort Item, int Price)>();
+				foreach (var offer in offers)
+				{
+					if (!bought.Contains(offer.Row) && !passed.Contains(offer.Row) && offer.Price <= tokens
+						&& (gear.TryGetValue(offer.Item, out var piece) ? !piece.SelfHarm && gearLeft > 0
+							: items.ContainsKey(offer.Item) && itemsLeft > 0))
+					{
+						open.Add(offer);
+					}
+				}
+
+				if (open.Count == 0)
+				{
+					return;
+				}
+
+				weighed++;
+				var scale = OfferScale(open, set, load, held, healed);
+				scale.RemoveAll(static offer => offer.Value <= 0f);
+				scale.Sort((a, b) => (b.Value / Math.Max(1, PriceOf(b.Row))).CompareTo(a.Value / Math.Max(1, PriceOf(a.Row))));
+				var rates = ByRate(scale, open);
+				var out1 = new HashSet<int>(passed);
+				for (var i = 0; i < scale.Count; i++)
+				{
+					if (total - lost + AtMost(rates, i, tokens) <= bestValue)
+					{
+						return;
+					}
+
+					var (row, id, value, why) = scale[i];
+					var price = PriceOf(row);
+					_ = out1.Add(row);
+					var isGear = gear.TryGetValue(id, out var piece);
+					// An Auto-potion's healing counts against what is still needed; a healing item counts there as held.
+					var restores = !isGear && items.TryGetValue(id, out var item) && item.Kind == CrucibleItemKind.AutoPotion
+						&& HealShareOf(item, set) <= 0f ? value : 0f;
+					SearchPurchases(isGear ? [.. set, piece] : set, isGear ? held : [.. held, id], healed + restores, tokens - price,
+						gearLeft - (isGear ? 1 : 0), itemsLeft - (isGear ? 0 : 1), total + value, cost + price,
+						[.. chosen, (row, id, price, value, why)], [.. out1], lost, sold);
+				}
+			}
+
+			int PriceOf(int row)
+			{
+				return offers.Find(offer => offer.Row == row).Price;
+			}
+
+			// What the tokens bring at most from the offer `from` on, the last one in part.
+			static float AtMost(List<(float Value, int Price)> rates, int from, int tokens)
+			{
+				var sum = 0f;
+				for (var i = from; i < rates.Count && tokens > 0; i++)
+				{
+					sum += rates[i].Value * Math.Min(1f, tokens / (float)rates[i].Price);
+					tokens -= rates[i].Price;
+				}
+
+				return sum;
 			}
 
 			foreach (var (row, id, price, _, why) in bestPicks)
