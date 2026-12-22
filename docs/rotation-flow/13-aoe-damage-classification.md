@@ -620,8 +620,8 @@ keinen Innenradius nennt, ein auf ein Ziel gewirkter Zauber nur, wenn er auf ihn
   Schadensform – der Rückstoß ist ein Effekt der Aktion auf die Getroffenen (`ActionEffectType.Knockback` im
   Effekteintrag des Getroffenen, `Watcher`), wer außerhalb steht, wird nicht bewegt. *Ausgeliefert, und nichts ändert
   sich:* Der dritte Fall (Windurst) lief nicht über die Liste, sondern über die Winde: Am 14., 16., 18. und 19.12.2026 nannte die
-  Messzeile fünfmal das Ende von Siegel des Ostwinds oder des Westwinds auf ihm, das ihn versetzt; Surecast stand
-  dabei jeweils, bevor es endete, also zu Recht.
+  Messzeile fünfmal das Ende von Siegel des Ostwinds oder des Westwinds auf ihm, das ihn versetzt. Für die vier
+  vom 16. bis 19.12. liegt der Mitschnitt vor: Surecast stand jedes Mal, bevor es endete, also zu Recht.
 
 **Protokoll der Abwehrentscheidungen** (A208, A232; die Datei selbst: Konzept 03,
 „Die Protokolldatei `DefenseTrace.log`“): Jede Wahl der Abwehrkette — Flächen- und Einzelabwehr im Dispatch für alle

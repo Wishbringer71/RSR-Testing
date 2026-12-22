@@ -39956,6 +39956,20 @@ Schaden einstecken muss. Konzept 21, K8, *Stärkung nur, wo sie wirkt* (Z63); Ko
 - *Vorhersage:* `familiar-leaves-before-poison` (A1263) gilt weiter; `shop-trade-finds-its-slot`: Nach „crucible shop: sold …“
   steht nie „a trade, finds no slot free“.
 
+### A1274 · Upstream-Sync vom 22.12.2026 abgeschlossen; Zahlen aus A1270 nachgemessen (22.12.2026)
+
+- *Upstream:* kein ausstehender Commit gegen upstream/main (f56e69907, 20.12.2026); dessen Änderungen sind in A1229 je Änderung
+  mit ihren Synergien gewogen. Audit und Code-Review des seither Gebauten: A1272 (Engine, Jobs) und A1273 (Beastmaster),
+  dreizehn Defekte, alle behoben.
+- *Nachgemessen,* weil der Messweg im Eintrag A1270 fehlte:
+  - 15.958 eigene Wirkbeginne in 26 Mitschnitten vom 01. bis 22.12.2026 (Zeile 20): bestätigt.
+  - Radiant Aegis 88-mal in den Spuren vom 09. bis 22.12., 14-mal über die Einzelabwehr; davon zwölfmal ohne lebenden
+    Heiler, je einmal Vorhersage und Tankbuster-Marker: bestätigt.
+  - Windurst: fünf Spurzeilen vom 14. (eine), 16. (zwei), 18. und 19.12.: bestätigt. Dass der Rückstoßschutz jedes Mal
+    stand, war nur für vier belegt; vom 14.12. abends liegt kein Mitschnitt vor. Konzept 13 berichtigt.
+  - Zwei Builds (5b45834cd, 34201546a) in der Spur vom 18. bis 22.12.: bestätigt.
+- *Prüfgrad:* Zählung an Spur und Mitschnitt.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

@@ -19,9 +19,6 @@ auswahl und das timing der beschwörung" – je Kampf aller fünf Bretter (Gegne
 BossMod-Module) die Rotation des Beastmasters, die Wahl der Begleiter und den Zeitpunkt ihres Aufrufs im Loop prüfen
 (Beispiel seiner Beobachtung: der Raptor gegen Feuer, bevor feueranfällige Gegner da waren; A581).
 
-Nach dem Beastmaster-Block folgt „Upstream-Sync vom 22.12.2026 mit Analyse, Audit und
-Code-Review“ (sein Auftrag, 22.12.2026).
-
 Danach die technische Schuld, soweit ihre Auflösungsbedingung erfüllt ist; was auf Daten wartet, steht unter „Warten auf Daten oder Fremde“.
 
 Ablauf danach (sein Auftrag, 05.11.2026): „nach abarbeitung der aktuellen todo, alle restlichen todos abarbeiten, dann
@@ -420,14 +417,6 @@ Mitglieder, die laut Meldung schon verloren sind (26 Mitschnitte: 15 Heilungen n
 Ort: `GetPartyMemberHPRatio`, `ReportedDamage`.
 Nächster Schritt: Loop in Konzept 09, dann Code.
 Konzept 09, „Ein gemeldeter Treffer, der tötet“.
-
-### Upstream-Sync vom 22.12.2026 mit Analyse, Audit und Code-Review · N, R, U
-
-Neue Änderungen von Upstream fehlen im Branch, bis sie gemergt sind; was sie im Kampf ändern und welche Regel des Forks
-sie verbessern oder stören, ist bis dahin offen.
-Nächster Schritt: Skill `upstream-sync`, je Änderung voller Loop mit Synergien zu den Regeln des Forks, danach Audit,
-Code-Review, Fehlersuche und Behebung.
-Konzept: je Änderung.
 
 ### Dunkelritter: Edge of Shadow gibt MP erst ab der festen Schwelle 8500 frei · N
 
