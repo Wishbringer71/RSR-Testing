@@ -17,8 +17,8 @@ mit einander ausschließenden Bedingungen lesen („Ursache").
 Rest höchstens 45 % des GCD, oberhalb des gemessenen Fensters w; „Im späten Webfenster, nicht im ersten“), die
 Wiederbelebung geht als nächster GCD hinaus; dazwischen liegt höchstens dieser Rest. Bevor Spontaneität läuft, geht mit
 `RaisePlayerFirst` aus (Vorgabe) jede Heilung vor („Die zwei Einhängepunkte“). Läuft sie, halten die vier Heiler ihre
-Heil-GCDs zurück (`SwiftRaisePending`); Rotmagier und Beschwörer halten ihre GCD-Heilung nicht zurück, und der Status
-geht an Vercure oder Physick – ein Defekt („Zustand von Spontaneität“).
+Heil-GCDs zurück (`SwiftRaisePending`); bei Rotmagier und Beschwörer wartet die GCD-Heilung zentral
+(„Zustand von Spontaneität“).
 
 **Wer wann wiederbelebt.** Hartwirken nur, wenn keine Spontaneität mehr kommt, und in den Nur-Heiler-Modi nur, wenn
 außer dem Spieler kein Heiler lebt („Hartwirken wartet nur auf eine Spontaneität, die auch kommt“,
@@ -284,15 +284,30 @@ der nächste Zauber das Dualcast, und Verraise kommt mit einem späteren („Mit
 Swiftcast oder Dualcast erst dann in die Wiederbelebung, wenn er sonst ungenutzt abliefe“). Hartgewirkt wird Verraise
 nie: Es verlangt Dualcast (`ModifyVerraisePvE`, `StatusNeed`).
 
-Rotmagier und Beschwörer halten ihre GCD-Heilung bei laufendem Swiftcast oder Dualcast für die Wiederbelebung nicht
-zurück; die Sperre `SwiftRaisePending` haben nur die vier Heiler (Konzept 02, „Heiler (WHM · AST · SGE · SCH)“,
-„Identisch in allen vier“, Punkt 1). Gerade wenn sie wiederbeleben, ist der Heiler meist tot, und ihre GCD-Heilung geht,
-„wenn kein anderer Heiler lebt oder ein Mitglied in der kritischen Klasse steht“ (ebenda, Punkt 4). Mit
-`RaisePlayerFirst` aus nimmt dann Vercure oder Physick den Status, und Verraise braucht einen weiteren hartgewirkten
-Zauber, Resurrection wirkt 8 s oder wartet auf Swiftcast (*Defekt*, TODO,
-„Wiederbelebung: laufendes Swiftcast oder Dualcast geht bei Rotmagier und Beschwörer an die Heilung“: Konstruktion:
-läuft Swiftcast oder Dualcast für eine Wiederbelebung, nimmt sie den nächsten GCD bei jedem Job, der wiederbelebt; Preis
-der Konstruktion: die Heilung kommt einen GCD später).
+**Ein laufender Swiftcast oder Dualcast bleibt auch bei Rotmagier und Beschwörer für die Wiederbelebung** (A1279,
+`RunningSwiftHeldForRaise`). Gerade wenn sie wiederbeleben, ist der Heiler meist tot, und ihre GCD-Heilung ist
+freigegeben, weil kein anderer Heiler lebt oder ein Mitglied in der kritischen Klasse steht (Konzept 02, „Heiler (WHM ·
+AST · SGE · SCH)“, „Identisch in allen vier“, Punkt 4). Mit `RaisePlayerFirst` aus steht die Heilung vor der
+Wiederbelebung. Ohne Sperre nähme Vercure oder Physick den Status, der Tote bliebe beim Rotmagier einen hartgewirkten
+Zauber länger liegen, beim Beschwörer 8 s Wirkzeit oder bis zum nächsten Swiftcast.
+- *Regel:* Die selbst gewählte GCD-Heilung eines Wiederbelebers, der kein Heiler ist, wartet, wenn ein Status läuft oder
+  gerade gedrückt ist, er in die Wiederbelebung geht (`RunningSwiftGoesToRaise`) und die Wiederbelebung jetzt auch
+  ausgelöst würde. Hält die Rotation sie zurück – der Rotmagier im Burst mit `PreventRaising`, der Beschwörer unter Solar
+  Bahamut mit `SBRaise` aus –, bleibt die Heilung frei. Die Heilung kommt einen GCD später.
+- *Ausnahme Rotmagier und kritische Klasse:* Sein Dualcast kommt mit dem nächsten Zauber wieder. Steht ein Lebender in der
+  kritischen Klasse, geht Vercure zuerst, denn ein zweiter Toter kostet mehr als zwei GCD Verzug beim ersten. Beim
+  Beschwörer gilt sie nicht: Swiftcast kommt erst nach seiner Abklingzeit wieder.
+- *Heilen als Aufgabe:* Verlangt ein Gegner oder eine Figur Heilung bis zu einer Frist und schaffen es die Heiler nicht
+  (Konzept 07, A516), bleibt die Heilung frei; die versäumte Frist trifft die ganze Gruppe.
+- *Heilbefehl:* Drückt der Spieler selbst eine Heilung, geht sie. Die vier Heiler führen ihre eigene Sperre mit eigener
+  Option (`SwiftRaisePending`).
+- *Verworfen:* die Sperre in jede Rotation schreiben; sie fehlte dann in den fremden Rotationen beider Jobs und in jeder
+  neuen. Die Wiederbelebung immer vor jede Heilung stellen; das ist `RaisePlayerFirst`, eine eigene Option. Nichts tun;
+  der Status geht dann an eine kleine Heilung statt an ein stehendes Mitglied.
+- *Falsifikation:* Kein Defekt, weil Rotmagier und Beschwörer selten heilen? Die Freigabe fällt genau mit dem Tod des
+  Heilers zusammen, also mit dem Fall, in dem sie wiederbeleben. Option falsch, weil ein Verletzter in dem GCD stirbt? Wer
+  so nahe am Tod ist, steht in der kritischen Klasse und geht beim Rotmagier vor; beim Beschwörer bleibt dieser Preis.
+  Nichts ändert sich? Mit `RaisePlayerFirst` an stimmt das, dort steht die Wiederbelebung schon davor.
 
 **Mit der Einstellung aus geht ein laufender Swiftcast oder Dualcast erst dann in die Wiederbelebung, wenn er sonst
 ungenutzt abliefe** (seine Vorgabe, 03.11.2026: „bevor was verschwendet wird, ist es zu nutzen. das haben wir auch bei
@@ -1019,9 +1034,7 @@ die ab Werk aus oder anders stehen; eine Spielbeobachtung ist keine offene Aufga
 
 ## Offene Punkte
 
-In `TODO.md`: „Wiederbelebung: Tank zuerst nur bei zwei toten Tanks, auch in der leichten Gruppe“;
-„Wiederbelebung: laufendes Swiftcast oder Dualcast geht bei Rotmagier und Beschwörer an die Heilung“;
-„Hartwirk-Modi: Text sagt „while Swiftcast is on cooldown"“;
+In `TODO.md`: „Hartwirk-Modi: Text sagt „while Swiftcast is on cooldown"“;
 „Spontaneität für die Wiederbelebung, während ein Mitglied kritisch ist“;
 „Wiederbelebung anderer unter der eigenen Temporären Unverwundbarkeit“. Jeder Eintrag endet mit dem Abschnitt dieses
 Konzepts, den er betrifft.

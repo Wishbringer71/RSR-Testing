@@ -359,3 +359,5 @@ What this release changes in the fight. For the whole distance from upstream, se
   spent on him; one about to fall gets instant heals first and none with a cast.
 - **Heal target:** of several members about to die, the one with the least time left comes first; role only breaks a tie.
 - **Raise order:** when no tank of your party stands, a dead tank is raised before a dead healer, in light parties too.
+- **Red Mage, Summoner:** a running Swiftcast or Dualcast goes to the pending raise instead of Vercure or Physick. A Red
+  Mage still heals a party member about to die first, because Dualcast comes back with the next spell.

@@ -40023,6 +40023,18 @@ Schaden einstecken muss. Konzept 21, K8, *Stärkung nur, wo sie wirkt* (Z63); Ko
   Gruppe.
 - *Prüfgrad:* Compile, Prüfskripte; im Spiel nicht beobachtet.
 
+### A1279 · Rotmagier und Beschwörer: laufender Swiftcast oder Dualcast bleibt für die Wiederbelebung (22.12.2026)
+
+- *Defekt:* War der Heiler tot und `RaisePlayerFirst` aus, nahm Vercure oder Physick den Status, der für die
+  Wiederbelebung lief. Der Tote lag beim Rotmagier einen hartgewirkten Zauber länger, beim Beschwörer 8 s Wirkzeit oder bis
+  zum nächsten Swiftcast.
+- *Jetzt:* zentral (`RunningSwiftHeldForRaise`), für jeden Wiederbeleber außer den Heilern, die ihre eigene Sperre haben.
+  Frei bleibt die Heilung, wenn die Rotation die Wiederbelebung gerade zurückhält, bei einem Heilbefehl, vor der Frist einer
+  Figur, die nur Heilung besiegt, und beim Rotmagier für ein Mitglied in der kritischen Klasse, weil sein Dualcast mit dem
+  nächsten Zauber wiederkommt.
+- *Preis:* Die Heilung kommt einen GCD später.
+- *Prüfgrad:* Compile, Prüfskripte; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

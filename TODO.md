@@ -163,14 +163,6 @@ Ort: Zurückhaltung von Urflackern (`NeedsBloodwhettingHimself`).
 Nächster Schritt: Restzeit gegen Ende des Wirkens samt Wartezeit; dann Code.
 Konzept 09, „Krieger: Urimpuls für sich oder Urflackern für andere“.
 
-### Wiederbelebung: laufendes Swiftcast oder Dualcast geht bei Rotmagier und Beschwörer an die Heilung · N
-
-Ist der Heiler tot, nimmt Vercure oder Physick den Swiftcast oder das Dualcast, das für die Wiederbelebung lief, und
-der Tote steht einen GCD bis eine Abklingzeit später.
-Ort: GCD-Heilung von `RDM_Reborn` und `SMN_Reborn`, `SwiftRaisePending`.
-Nächster Schritt: Sperre auf allen Wiederbelebern; dann Code.
-Konzept 11, „Zustand von Spontaneität“.
-
 ### Hartwirk-Modi: Text sagt „while Swiftcast is on cooldown" · N
 
 Mit „Raise with Swiftcast or Dualcast" aus wird bei bereitem Swiftcast hart gewirkt; der Text der vier Hartwirk-Modi

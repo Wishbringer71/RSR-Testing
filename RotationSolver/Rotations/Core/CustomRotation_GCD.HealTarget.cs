@@ -97,12 +97,16 @@ public partial class CustomRotation
 			return false;
 		}
 
+		// A heal the player ordered goes; one chosen here leaves a running Swiftcast to the raise.
+		var swiftHeld = !DataCenter.CommandStatus.HasFlag(AutoStatus.HealSingleSpell)
+			&& !DataCenter.CommandStatus.HasFlag(AutoStatus.HealAreaSpell) && RunningSwiftHeldForRaise(true);
+
 		IBaseAction.CriticalHealTargets = _criticalMembers;
 		IBaseAction.AutoHealCheck = true;
 		try
 		{
-			if ((area && (ActiveDutyRotation?.HealAreaGCD(out act) == true || HealAreaGCD(out act)))
-				|| (single && (ActiveDutyRotation?.HealSingleGCD(out act) == true || HealSingleGCD(out act))))
+			if ((area && (ActiveDutyRotation?.HealAreaGCD(out act) == true || (!swiftHeld && HealAreaGCD(out act))))
+				|| (single && (ActiveDutyRotation?.HealSingleGCD(out act) == true || (!swiftHeld && HealSingleGCD(out act)))))
 			{
 				TraceCriticalHealGcd(act);
 				return true;
@@ -144,6 +148,35 @@ public partial class CustomRotation
 	}
 
 	private static bool CanCastHeals => !StatusHelper.PlayerHealingPunished();
+
+	/// <summary>
+	/// The GCD heal of a raiser who is no healer waits while the running Swiftcast or Dualcast goes to a raise that would
+	/// be chosen now (concept 11, "Zustand von Spontaneität", A1279); the healers carry their own lock with their own
+	/// option. A Red Mage gets Dualcast back with the next spell, so a member about to die is healed first, and a figure
+	/// only healing defeats is healed ahead of its deadline.
+	/// </summary>
+	/// <param name="critical">Whether the heal is for a member in the critical class.</param>
+	private bool RunningSwiftHeldForRaise(bool critical)
+	{
+		if (DataCenter.Role == JobRole.Healer || Raise == null || !DataCenter.MergedStatus.HasFlag(AutoStatus.Raise)
+			|| !(HasSwift || IsLastAction(ActionID.SwiftcastPvE)) || !RunningSwiftGoesToRaise
+			|| (critical && DataCenter.Job == Job.RDM) || HealToDefeat.CallsForNonHealer || !DataCenter.CanRaise())
+		{
+			return false;
+		}
+
+		// Whether the rotation would raise now: it may hold the raise back in its burst, and then the heal is free.
+		var target = IBaseAction.TargetOverride;
+		IBaseAction.TargetOverride = TargetType.Death;
+		try
+		{
+			return RaiseGCD(out var act) && act != null && act.ID == Raise.ID;
+		}
+		finally
+		{
+			IBaseAction.TargetOverride = target;
+		}
+	}
 
 	/// <summary>
 	/// Is the rotation still going to spend Swiftcast on the raise?

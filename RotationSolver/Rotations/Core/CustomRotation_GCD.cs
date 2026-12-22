@@ -211,7 +211,7 @@ public partial class CustomRotation
 					return act;
 				}
 
-				if (CanHealAreaSpell && CanCastHeals && HealAreaGCD(out var action))
+				if (CanHealAreaSpell && CanCastHeals && !RunningSwiftHeldForRaise(false) && HealAreaGCD(out var action))
 				{
 					return TraceForecastHeal(action, true);
 				}
@@ -243,7 +243,7 @@ public partial class CustomRotation
 					return act;
 				}
 
-				if (CanHealSingleSpell && CanCastHeals && HealSingleGCD(out var action))
+				if (CanHealSingleSpell && CanCastHeals && !RunningSwiftHeldForRaise(false) && HealSingleGCD(out var action))
 				{
 					return TraceForecastHeal(action, false);
 				}
