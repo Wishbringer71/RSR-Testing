@@ -39745,6 +39745,22 @@ Schaden einstecken muss. Konzept 21, K8, *Stärkung nur, wo sie wirkt* (Z63); Ko
 - *Vorhersage:* `familiar-leaves-before-poison`: Nach „before its poison fells it“ steht „was gone with … HP left“, nie
   „fell before it was gone“.
 
+### A1264 · Blickwache: Marker zum Weg- oder Hinsehen fällt mit dem Balken des Auges (22.12.2026)
+
+- *Anlass:* Vorhersage `gaze-no-hit-after-turn` (A801) an der Spur vom 14. bis 22.12.2026 in vier Fällen verfehlt. Zwei
+  davon sind der „No Look“-Marker des letzten Bosses des Windurst-Raids (Kataklystische Klinge, #49161, Folge #49163):
+  16.12. und 19.12., beide Male 1 LP. Die übrigen zwei (Erratischer Puls #49189, Verlorenes Paradies #15776) sind andere
+  Fälle.
+- *Ursache:* Der Marker läuft 7 s, der Balken des Wirkenden endet rund 0,2 s vor ihm, das Paket kommt 0,3 bis 0,4 s nach
+  dem Balken. RSR rechnete die Restzeit nach dem Marker und drehte damit 0,2 s zu spät.
+- *Messung:* sechs Abende, 63 Träger von „No Look“ mit bekannter Blickrichtung: 22 von 23 Getroffenen sahen höchstens 60°
+  neben den Wirkenden, 39 von 40 Verschonten mindestens 76°. Das Auge ist damit der Wirkende (Annahme T8).
+- *Folge:* Restzeit aus dem Balken des Auges, wo er höchstens um die gemessene Verzögerung vor dem Marker endet.
+- *Nebenbefund:* Vier Drehungen wurden im nächsten Bild zurückgenommen; drei Blicke gingen vorbei. Die Sperre dafür bleibt,
+  der Urheber ist unbelegt.
+- *Prüfgrad:* Messung am Mitschnitt, Compile. Dass die Drehung jetzt reicht, ist ein Schluss aus zwei Treffern.
+- *Vorhersage:* `gaze-marker-by-the-bar`: kein „hit despite RSR's facing“ durch einen Marker nach einer Drehung.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

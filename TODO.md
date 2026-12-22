@@ -1834,25 +1834,21 @@ Ort: Rückstoßerkennung.
 Auflösung: die Messzeile des Rückstoßwegs in `DefenseTrace.log` am nächsten Upload aus Windurst.
 Konzept 13, „Ein gelisteter Rückstoß zählt nur, wenn er den Spieler erreicht“.
 
-### Blickwache: Annahmen T3, T5, T8 ohne Vorhersage · N
+### Blickwache: Annahmen T3 und T5 ohne Vorhersage · N
 
-Drei tragende Annahmen der Blickwache haben keine Vorhersage: der Aktionskegel von 45° und von 75° beim Zauber (T3),
-dass jede ausgeführte Aktion durch `UseActionLocation` läuft (T5), und dass das Auge eines Markers der Wirkende ist,
-dessen Wirken mit dem Marker endet (T8). Stimmt eine nicht, dreht RSR in einen Blick oder vom echten Auge weg, bis der
+Zwei tragende Annahmen der Blickwache haben keine Vorhersage: der Aktionskegel von 45° und von 75° beim Zauber (T3), und
+dass jede ausgeführte Aktion durch `UseActionLocation` läuft (T5). Stimmt eine nicht, dreht RSR in einen Blick, bis der
 Rückfall nach einem Treffer greift.
 Ort: Blickwache.
-Auflösung: je Annahme eine Vorhersage in `predictions/`; T8 entscheidet erst ein Upload aus Windurst
-(Shinryu, Hollow King).
+Auflösung: je Annahme eine Vorhersage in `predictions/`.
 Konzept 03, „Anforderungen und tragende Annahmen (Blickwache)“.
 
-### Blickwache: Abstand aus Bewegung und Rückdrehung ohne Beobachtung · N
+### Blickwache: Abstand aus Bewegung ohne Beobachtung · N
 
-Zwei Mechaniken der Blickwache greifen nur in Bewegung oder neben einem zweiten Werkzeug, das dreht: der Zuschlag auf
-jeden gesperrten Bogen aus der Bewegung von Spieler und Auge, und die Sperre nach einer zurückgenommenen Drehung. Ihr
-Preis ist Sperre in genau diesen Lagen; ob sie im Spiel je greifen, ist unbelegt.
-Ort: Blickwache, gesperrte Bögen und „gaze: turn undone …“.
-Auflösung: Zeigt ein Upload mit Blicken weder eine Zeile „gaze: turn undone …“ noch einen Treffer in Bewegung, wird ihr
-Rückbau mit Bilanz geprüft.
+Eine Mechanik der Blickwache greift nur in Bewegung: der Zuschlag auf jeden gesperrten Bogen aus der Bewegung von Spieler
+und Auge. Ihr Preis ist Sperre in genau dieser Lage; ob sie im Spiel je greift, ist unbelegt.
+Ort: Blickwache, gesperrte Bögen.
+Auflösung: Zeigt ein Upload mit Blicken keinen Treffer in Bewegung, wird ihr Rückbau mit Bilanz geprüft.
 Konzept 03, „Anforderungen und tragende Annahmen (Blickwache)“.
 
 ### Radiant Aegis bei Tankbustern auf den Tank: Quelle der Abwehr · N

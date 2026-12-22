@@ -326,3 +326,5 @@ What this release changes in the fight. For the whole distance from upstream, se
 - **The log no longer repeats the BossMod plan every five seconds.** It names the planned actions when they change.
 - When a patch moves the hit after a tankbuster marker, RSR now relearns the time from a shift of more than 0.2 seconds
   (before: about 10 % of the delay), so the defence plan no longer ends before the hit.
+- Turning away from (or towards) the eye of a "no look" or "look" marker now follows the cast bar of the enemy behind it, about 0.2 s
+  earlier than the marker's own time, so the turn reaches the server before the gaze falls.

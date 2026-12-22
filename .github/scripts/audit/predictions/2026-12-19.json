@@ -279,6 +279,13 @@
   "match": "horn poison: .+ fell before it was gone"
  },
  {
+  "id": "gaze-marker-by-the-bar",
+  "archive": "A1264",
+  "kind": "absent",
+  "situation": "gaze: turned .+ by a marker to look",
+  "match": "gaze: hit (?:despite RSR's facing|again) by .+ by a marker to look"
+ },
+ {
   "id": "bell-follow-up-not-chosen",
   "archive": "A1207",
   "kind": "absent",

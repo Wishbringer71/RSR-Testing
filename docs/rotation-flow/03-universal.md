@@ -5834,8 +5834,22 @@ Omen, keine Blicke (A773).
       dem Pfad („7s“). Augen sind unter den Gegnern, deren Wirken mit dem Marker endet („Marker“ unter
       „Im Spiel auswerten und lernen“), die mit dem größten Trefferkreis: in Phase 1 Shinryu und sein Teil
       „ShinryuGroin“ (beide 25 y, beide wirken #49121/#49122), in Phase 2 der Hollow King (25 y). Liegen zwei Augen in
-      verschiedenen Richtungen, gilt jedes; bei „Look“ bleibt nur eine Richtung, die beide ansieht. *Schluss, unbelegt
-      am Mitschnitt:* Die Zeile „gaze: marker …“ nennt die gewählten Augen (A791).
+      verschiedenen Richtungen, gilt jedes; bei „Look“ bleibt nur eine Richtung, die beide ansieht. *Belegt* an den
+      Mitschnitten vom 02. bis 19.12.2026 (sechs Abende; je Träger des Markers der Winkel zwischen Blickrichtung und dem
+      Wirkenden beim Paket): Von 23 mit „No Look“ Getroffenen sahen 22 höchstens 60° neben ihn, von 40 Verschonten sahen
+      39 mindestens 76° daneben; mit „Look“ umgekehrt.
+    - *Zeitpunkt beim Marker:* Der Blick fällt mit dem Balkenende des Wirkenden, nicht mit dem Ende des Markers. Der
+      Marker läuft 7 s, der Balken endet 6,7 s nach dem Zauberbeginn und damit rund 0,2 s vor dem Marker; das Paket kommt
+      0,3 bis 0,4 s nach dem Balken, wie bei jedem Blick („Ende des Blicks“). RSR nimmt deshalb als Restzeit den Balken des
+      Auges, solange dessen Ende höchstens um die gemessene Verzögerung vor dem des Markers liegt; ohne Auge oder Messung
+      den Marker. *Grund:* Nach dem Marker gerechnet drehte RSR am 16.12.2026 erst 0,2 s vor dem Balkenende, und am 19.12.
+      drehte BossModReborn (0,5 s vor 7,1 s) ebenso spät, während RSR noch zurückhielt. Beide Male stand er auf 1 LP,
+      am 19.12. mit 60° Abstand, der bei rechtzeitiger Drehung reicht. *Bilanz:* Aktionen mit Richtung zum Auge ruhen
+      0,2 s früher, bei den wenigen Markern eines Kampfs; dafür kommt die Drehung beim Server an. *Falsifikation:* „Der Kegel ist
+      weiter als 45°“ – gegen 60° getroffen spricht, dass bei gewirkten Blicken 117 Ziele die Grenze bei 45° zeigen und
+      die Richtung hier erst 0,1 bis 0,2 s vor dem Balken wechselte; bleibt ein Treffer trotz rechtzeitiger Drehung,
+      stimmt der Schluss nicht (Vorhersage `gaze-marker-by-the-bar`). „Ausgeliefert, und nichts ändert sich“ – ohne
+      gemessene Verzögerung gilt weiter der Marker; gemessen wird sie an jedem Wirken des Gebiets.
     - Mitglied als Auge nach dem Statustext („petrifying attack in all directions“), ein normaler Blick vom Träger aus,
       solange der Träger nicht der Spieler ist und lebt.
     - *Unsicher:* Ids, die BossModReborn nur in selbst gebauten Blicken führt, zählen nicht als Blick, auch mit
@@ -5912,7 +5926,7 @@ seinen Mitschnitten und im Spiel zum Teil. Beobachtet ist am Tödlichen Strahl d
   Ginge die Aktion, liefe sie mit der Richtung auf das Auge. Preis: Ein eigener Druck auf den Wirkenden geht in diesem
   Zeitraum nicht; die Spur sagt es einmal je Blick („gaze: refused …“, mit dem Blick, der die Richtung nimmt, auch
   einem, der nur noch sperrt). Legt das Spiel RSRs Druck in die Warteschlange und weist RSR ihn bei der Ausführung ab,
-  zählt RSR ihn trotzdem als gedrückt (T5; TODO, „Blickwache: Annahmen T3, T5, T8 ohne Vorhersage“); da die Sperre der
+  zählt RSR ihn trotzdem als gedrückt (T5; TODO, „Blickwache: Annahmen T3 und T5 ohne Vorhersage“); da die Sperre der
   Ziele dieselben Blicke zählt, geschieht das nur, wenn sich die Lage zwischen Druck und Ausführung ändert. Mit
   „Turn away from gaze attacks“ aus und ohne gemessenen Vorlauf weist RSR nichts ab.
 - *Rand der Messung* (B4; A809): RSR wählt seine Richtung mit 1° Abstand zur Grenze von 45°. Gemessen: der letzte
@@ -6010,18 +6024,20 @@ seinen Mitschnitten und im Spiel zum Teil. Beobachtet ist am Tödlichen Strahl d
   Kennzeichen 25) kommt der Halt über BossModReborns Automatik auch ohne Modul, für #3499 erst ab BossModReborn
   7.5.8.16; wo er fehlt, schützt RSR selbst.
 - *Marker ohne Auge* (T8, A809): Findet ein Marker kein Wirken, das mit ihm endet, schreibt RSR das einmal
-  („gaze: marker … no eye found“); dann dreht das Spiel wie ohne die Regel. Wie das Fenster der Zuordnung liegen muss,
-  entscheidet erst ein Mitschnitt aus Windurst (TODO, „Blickwache: Annahmen T3, T5, T8 ohne Vorhersage“).
+  („gaze: marker … no eye found“); dann dreht das Spiel wie ohne die Regel. In der Spur vom 14. bis 22.12.2026 fand jeder
+  Marker sein Auge.
 - *Marker, Status, Mitglied als Auge* (B1; seine Hinweise zu Kefka und Windurst): Preis: Ein falsch zugeordnetes Auge
   dreht falsch, bis der Rückfall greift.
-- *Abstand aus Bewegung* und *Rückdrehung* (B4): Im Stand ohne Wirkung; ob sie im Spiel je greifen, ist unbelegt.
-  Anforderung: Beide schützen nur in Bewegung oder bei einem zweiten Werkzeug, und ihr Preis ist Sperre in genau diesen
-  Lagen. Sie bleiben, weil sie im Stand nichts kosten; zeigt die nächste Aufnahme keine „turn undone“-Zeile und keine
-  Treffer in Bewegung, sind sie Kandidaten zum Rückbau (TODO,
-  „Blickwache: Abstand aus Bewegung und Rückdrehung ohne Beobachtung“).
+- *Rückdrehung* (B4): In den Spuren vom 09. bis 22.12.2026 wurde die Drehung viermal im nächsten Bild zurückgenommen;
+  drei dieser Blicke gingen vorbei, der vierte ist der Marker vom 16.12., der aus dem Zeitpunkt oben traf. Die Sperre
+  bleibt. Wer zurückdreht, ist unbelegt; BossModReborn kann es, wenn man dort die Richtung nach einer Aktion
+  wiederherstellen lässt (ab Werk aus).
+- *Abstand aus Bewegung* (B4): Im Stand ohne Wirkung; ob er im Spiel je greift, ist unbelegt. Er schützt nur in Bewegung,
+  und sein Preis ist Sperre in genau dieser Lage. Er bleibt, weil er im Stand nichts kostet; zeigt keine Aufnahme einen
+  Treffer in Bewegung, ist er ein Kandidat zum Rückbau (TODO, „Blickwache: Abstand aus Bewegung ohne Beobachtung“).
 
 *Tragende Annahmen, je mit dem Lauf, der sie prüft* (ohne Vorhersage: TODO,
-„Blickwache: Annahmen T3, T5, T8 ohne Vorhersage“):
+„Blickwache: Annahmen T3 und T5 ohne Vorhersage“):
 
 | Nr. | Annahme | Beleg | Lauf | Vorhersage |
 |---|---|---|---|---|
@@ -6032,7 +6048,7 @@ seinen Mitschnitten und im Spiel zum Teil. Beobachtet ist am Tödlichen Strahl d
 | T5 | Jede ausgeführte Aktion läuft durch `UseActionLocation` | Code, Schluss | jede Aktion aus der Warteschlange | – |
 | T6 | Das Auge liegt am Wirkenden, außer bei Bodenzielen | Paketort (Zeile 263) = Wirkender | jeder Blick | `gaze-3499-landed-model` |
 | T7 | Ein nicht gelisteter Blick mit `VFX` 25 ist normal | von 60 gelisteten (Liste 8ad17f97f, 14.11.2026): 57 normal, 1 umgekehrt, 2 unsicher | Pilgers Pfad, Destrudo | `gaze-no-hit-after-turn` |
-| T8 | Das Auge eines Markers ist der Wirkende, dessen Wirken mit ihm endet | unbelegt, kein Mitschnitt | Windurst | – |
+| T8 | Das Auge eines Markers ist der Wirkende, dessen Wirken mit ihm endet; der Blick fällt mit dessen Balken | Auge an 63 Trägern gemessen, Zeitpunkt aus zwei Treffern geschlossen | Windurst | `gaze-marker-by-the-bar` |
 | T9 | Der Fehlschlag steht im Paket des Blicks | gemessen an #3499 | jeder Blick | `gaze-no-hit-after-turn` |
 
 ## Blickrichtung halten vor einem Zwangsmarsch

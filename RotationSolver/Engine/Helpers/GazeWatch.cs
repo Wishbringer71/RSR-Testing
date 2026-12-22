@@ -104,6 +104,9 @@ internal static partial class GazeWatch
 		public bool Inverted;
 		public float Duration;
 		public bool NoEyeTraced;
+
+		// A1264: when the bar of an eye's cast ends; the gaze falls with it, about 0.2 s before the marker's own time runs out.
+		public DateTime BarEnd = DateTime.MaxValue;
 		// The eyes' ids (A827): a marker outlives the frame its eyes were matched in.
 		public readonly List<ulong> Eyes = [];
 	}
@@ -1417,6 +1420,8 @@ internal static partial class GazeWatch
 				anyCasting |= Live(id) is { IsCasting: true };
 			}
 
+			var bar = float.MaxValue;
+
 			if (marker.Eyes.Count == 0 || (!anyCasting && left > tolerance))
 			{
 				_largest.Clear();
@@ -1443,6 +1448,7 @@ internal static partial class GazeWatch
 				if (_largest.Count > 0)
 				{
 					marker.Eyes.Clear();
+					marker.BarEnd = DateTime.MaxValue;
 					foreach (var eye in _largest)
 					{
 						marker.Eyes.Add(eye.GameObjectId);
@@ -1458,6 +1464,26 @@ internal static partial class GazeWatch
 				marker.NoEyeTraced = true;
 				DefenseTrace.Line($"gaze: marker to look {(marker.Inverted ? "at" : "away from")} {left:F1} s before it resolves - no eye found, no cast ends with it");
 			}
+
+			// A1264: only a bar that ends within the zone's delay before the marker is the gaze's own, and none without that delay.
+			foreach (var id in marker.Eyes)
+			{
+				if (_landingMost > 0f && Live(id) is { IsCasting: true } eye)
+				{
+					var remaining = eye.TotalCastTime - eye.CurrentCastTime;
+					if (left - remaining >= 0f && left - remaining <= _landingMost)
+					{
+						bar = Math.Min(bar, remaining);
+					}
+				}
+			}
+
+			if (bar < float.MaxValue)
+			{
+				marker.BarEnd = now.AddSeconds(bar);
+			}
+
+			left = Math.Clamp((float)(marker.BarEnd - now).TotalSeconds, 0f, left);
 
 			foreach (var id in marker.Eyes)
 			{
