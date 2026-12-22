@@ -39655,6 +39655,19 @@ Schaden einstecken muss. Konzept 21, K8, *Stärkung nur, wo sie wirkt* (Z63); Ko
 - *Vorhersage:* `horn-stretch-no-long-stand`: keine Zeile „horn stretch“ mit einem Stand ab 5 s bei bereitem Horn.
 - *Prüfgrad:* Compile und Messung; im Kampf offen.
 
+### A1258 · Beastmaster: Albtraum der Eichelbombe zählt als Aufhalten (22.12.2026)
+
+- *Anlass:* TODO „Beastmaster: Albtraum gegen einen gewöhnlichen Gegner“ (A1238): Hält er unter Treffern?
+- *Messung:* Am 20.12.2026 lag er (Status 423) 24,1 s auf zwei Trainingspuppen und lief ab, eine nahm darin 14 Treffer.
+- *Wen er trifft:* `XBMPet` führt Baumschrat und Schaf in derselben Zustandsspalte (Schlaf). 17 von 116 Gegnernamen der
+  Bretter wehren Schlaf nicht ab; alle vier Gegner, die Albtraum ganz abwehrten, wehren Schlaf ab.
+- *Gebaut:* Die Dressur zählt unter den Bedingungen von C1 als schützend (B2, B3, B5), geht in der Gefahr zuerst, und der
+  Scheidende Schlag wartet auf sie. `NightmareWatch` lernt je Gegnerart Treffer, Abwehr und ein vorzeitiges Ende.
+- *Verworfen:* am Pull ohne Gefahr zuerst rufen – die Dressur braucht 100 Begleiter-TP, die erst wachsen.
+- *Annahme:* Auf einem gewöhnlichen Gegner hält er wie auf der Trainingspuppe.
+- *Vorhersage:* `nightmare-holds-under-hits`: keine Zeile „nightmare on …: ended with … left“.
+- *Prüfgrad:* Compile und Messung; im Kampf offen.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

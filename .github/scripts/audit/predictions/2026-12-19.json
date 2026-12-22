@@ -244,6 +244,13 @@
   "match": "the longest stand without a call (?:[5-9]|[0-9]{2,})[,.][0-9] s"
  },
  {
+  "id": "nightmare-holds-under-hits",
+  "archive": "A1258",
+  "kind": "absent",
+  "situation": "nightmare on .+: landed",
+  "match": "nightmare on .+: ended with"
+ },
+ {
   "id": "bell-follow-up-not-chosen",
   "archive": "A1207",
   "kind": "absent",

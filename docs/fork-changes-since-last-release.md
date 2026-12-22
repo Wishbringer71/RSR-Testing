@@ -257,6 +257,9 @@ What this release changes in the fight. For the whole distance from upstream, se
   hit and starts no spell in that time; the horn's one-second cast was held the same way, for about six seconds before
   every area, even while you stood still. A broken horn costs no GCD, so it is now called. Parting Blow waits instead
   when you are likely to be walking at the moment the next familiar could be called.
+- The Treant's Acorn Bomb counts as protection: its Nightmare stops the target and every enemy around it for up to 30 s
+  and does not end when they are hit. In danger RSR calls the Treant and uses that Trick first against enemies it can
+  hold, on the boards by the resistance the game's sheet lists. RSR learns per kind of enemy where it does not work.
 
 ## Deep dungeons
 

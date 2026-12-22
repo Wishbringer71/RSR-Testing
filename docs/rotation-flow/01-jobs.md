@@ -3501,12 +3501,40 @@ situation" ordnet die bereiten Hörner nach Lage.
     - *Nicht gezählt:* Schlaf (Lullaby, Schaf) – der nächste Treffer weckt, und RSR greift weiter an
       (Gemeinschaftsquelle, Konzept 08, „Ein gegnerisches Wirken stoppen“). Lähmung (nur „sometimes"). Fesseln, Schwere,
       Rückstoß, Heranziehen – sie halten keinen Gegner auf, der schon an dir steht. Verhängnis und einstellige LP – nur
-      eine Chance. Stone Gaze (Kobra) – trifft nur das Ziel, also nie ein Rudel. Albtraum (Acorn Bomb, Baumschrat) –
-      eine Dressur auf das Ziel und alle Gegner um es, 30 s, bei jedem Einsatz ab 100 Begleiter-TP, also das einzige
-      Aufhalten, das nicht an One with Nature hängt; ob ein Treffer ihn beendet wie den Schlaf, ist unbelegt: Das
-      Statusblatt nennt es nicht, und alle drei Eichelbomben in den Mitschnitten (06.12.2026, zwei Bosse der Bretter)
-      wurden ganz abgewehrt. Bis das belegt ist, nicht gezählt: TODO, „Beastmaster: Albtraum gegen einen gewöhnlichen
-      Gegner“.
+      eine Chance. Stone Gaze (Kobra) – trifft nur das Ziel, also nie ein Rudel. Albtraum trägt
+      eine Dressur und zählt nach einer eigenen Regel („Albtraum der Dressur“).
+    - *Albtraum der Dressur zählt als Aufhalten* (Acorn Bomb, Baumschrat; A1258). Die Dressur legt bei jedem Einsatz ab
+      100 Begleiter-TP auf das Ziel und alle Gegner um es Albtraum (Status 423, handlungsunfähig, 30 s laut Wirktext). Sie ist
+      das einzige Aufhalten, das nicht an One with Nature hängt, also rund alle 7,5 s wieder bereit statt alle 90 s.
+      - *Belege:* Ein Treffer beendet ihn nicht: Am 20.12.2026 lag er 24,1 s auf zwei Trainingspuppen und lief dort ab,
+        eine davon nahm in dieser Zeit 14 Treffer. Wen er trifft, sagt auf den Brettern das Gegnerblatt: Einen eigenen Widerstand
+        führt es nicht, aber das Begleiterblatt (`XBMPet`) führt den Baumschrat in derselben Zustandsspalte wie das
+        Schaf (Schlaf), wie es die Tiefkühlung der Chimäre unter Versteinerung führt. 17 der 116 Gegnernamen der
+        Bretter widerstehen Schlaf nicht, darunter Gremlin, Keimling, Schaudermilbe, Sukkubus-Ritterin und Dämon; die vier
+        Gegner, die ihn in den Mitschnitten ganz abwehrten (Borgny, Baumschrat-, Flauros-Ebenbild, Blitz-Exergon),
+        widerstehen Schlaf.
+      - *Gilt:* In B2, B3 und B5 zählt der Baumschrat als schützend, wo seine Dressur jeden Angreifer erreicht, der noch
+        keinen Albtraum trägt, unter den Bedingungen von C1: kein Boss-Symbol, kein bekannter Widerstand (Blatt oder in
+        dieser Sitzung abgewehrt), mindestens zwei Angreifer oder einer, bei dem er belegt trifft (Blatt oder in dieser
+        Sitzung gelandet). In der Gefahr geht seine Dressur dann zuerst, wie eine heilende: vor Äxten und Abschluss, mit
+        Anfeuern, wenn dessen TP fehlen, und der Scheidende Schlag wartet auf sie. Tragen alle Angreifer Albtraum, zählt
+        er nicht mehr als schützend, und ein heilender Begleiter löst ihn ab, während sie stillstehen.
+      - *Im Kampf:* Zwei Gremlin-Ebenbilder schlagen auf dich ein, du fällst unter die Heilschwelle: Der Baumschrat
+        kommt, seine Dressur hält beide bis zu 30 s, und du schlägst weiter auf sie ein. *Bilanz:* Besser: kein Schaden
+        von ihnen in dieser Zeit, mehr als jede Betäubung (15 s) und je Einsatz erneuerbar. Schlechter: In der Gefahr
+        geht der Baumschrat vor einem Begleiter mit stärkerer Dressur; die Dressur wartet nicht auf die Kombo. Es
+        überwiegt der verhinderte Schaden, sicher auf den Brettern, wo das Blatt den Widerstand nennt.
+      - *Optionen:* (0) nicht zählen: verschenkt das längste Aufhalten im Spiel des Beastmasters. (A) auch am Pull ohne
+        Gefahr zuerst rufen: Die Dressur braucht 100 Begleiter-TP, die nach dem Ruf erst wachsen; bis dahin schlägt das
+        Rudel zu, und die Umstellung der Reihenfolge kostet Schaden. (B) gebaut.
+      - *Falsifikation:* (1) *Kein Defekt:* widerlegt, 17 Gegnerarten der Bretter und jedes gewöhnliche Rudel draußen
+        lassen sich so halten. (2) *Option falsch:* Endet er auf einem gewöhnlichen Gegner doch mit dem Treffer, kostet
+        die Regel einen Ruf und eine vorgezogene Dressur mit vollem Schaden; tragende Annahme, bisher nur an der
+        Trainingspuppe belegt. (3) *Ausgeliefert, und nichts ändert sich?* Ohne Baumschrat auf einem Horn, gegen Bosse
+        und gegen die 99 übrigen Arten.
+      - *Nachsteuerung:* Jede Abwehr und jeder Treffer lernt je Gegnerart für die Sitzung (`NightmareWatch`) und schlägt
+        das Blatt; verschwindet ein Albtraum, von dem noch mehr als ein GCD übrig war, obwohl der Gegner lebt, zählt die
+        Art als nicht zu halten. Jeder Fall schreibt eine Zeile „nightmare on …“.
   - *C2 – Elementarschutz zählt nicht als Schutz* (eine Lesart des Katalogs B1, kein eigener Schalter). Strut (Dodo:
     Erdschaden −15 %) und Formic Pheromones (Treiberameise: Wasser-, Erd- und Eisschaden −15 %) zählen nicht als Schutz,
     obwohl ihr Text „damage taken" nennt: Gegen physischen oder nicht-elementaren Schaden halten sie nichts ab, und
@@ -3557,8 +3585,7 @@ situation" ordnet die bereiten Hörner nach Lage.
       04.11.2026: Der Raptor verbrauchte Entfesseln, War Cry lag in der gemeinsamen Abklingzeit, er starb. (A) Gebaut:
       Aufhalten zählt als Schutz gegen ein Rudel von mindestens zwei Angreifern, am Pull zuerst. Dazu ein
       einzelner, wo belegt ist, dass es ihn trifft. (B) Gegen jeden Angreifer allein: verliert gegen verdeckt immune
-      Elitegegner den Ruf. (C) Schlaf und Albtraum mitzählen: Der nächste
-      Treffer weckt aus dem Schlaf, für den Albtraum ist es unbelegt. Stärke von (A): 15 s Betäubung des Rudels, bevor
+      Elitegegner den Ruf. (C) Schlaf mitzählen: Der nächste Treffer weckt. Stärke von (A): 15 s Betäubung des Rudels, bevor
       es Schaden macht; gerechnet mehr verhinderter Schaden als −20 % Verwundbarkeit über 48 s in jeder Gefahr von 10
       bis 60 s. Schwäche: Der Schaden aus dem Entfesseln des anderen Begleiters kommt später. Chance: `StunWatch` zeigt
       eine Immunität nach dem ersten Fehlschlag. Bedrohung: Eine verdeckt immune Elitegruppe kostet einen Ruf. Es

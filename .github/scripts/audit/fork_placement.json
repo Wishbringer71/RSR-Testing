@@ -871,14 +871,6 @@
   },
   {
    "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs",
-   "member": "private bool HornIsSafe(HornOrder horn)"
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs",
-   "member": "private bool SafeBy(FamiliarProfile familiar, OneWithNatureOrder nature, bool stops, bool releaseComes, bool borrowComes)"
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs",
    "member": "private HornOrder? FirstPackStopperReadyHorn()"
   },
   {

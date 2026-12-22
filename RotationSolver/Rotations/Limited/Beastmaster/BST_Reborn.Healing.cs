@@ -13,6 +13,35 @@ public sealed partial class BST_Reborn
 		Healing,
 	}
 
+	// Whether the familiar on `horn` heals or protects you, by what the player has: its Trick, or what the horn spends One
+	// with Nature on - and that only when it comes with the call (the recast reset of Battlehorn Mastery II and III, or
+	// the action not recasting), not up to 30 s later.
+	private bool HornIsSafe(HornOrder horn)
+	{
+		if (FamiliarOf(PetOnHorn(horn)) is not { } familiar)
+		{
+			return false;
+		}
+
+		// C1 (concept 01, A491): a Release that stops every enemy of a pack attacking you protects like one that lowers
+		// the damage you take.
+		return SafeBy(familiar, EffectiveNature(horn), StopsAttackers(familiar, CurrentTarget), TrickStopsAttackers(familiar, CurrentTarget),
+			BattlehornMasteryIiTrait.EnoughLevel || !TemperedReleasePvE.Cooldown.IsCoolingDown,
+			BattlehornMasteryIiiTrait.EnoughLevel || !BorrowPvE.Cooldown.IsCoolingDown);
+	}
+
+	// Whether `familiar` heals or protects you on a horn that spends One with Nature on `nature`: its Trick heals or holds the
+	// attackers off (`trickStops`), once the player has Trick, or the action the horn spends it on heals, protects, or holds the attackers off (`stops`), as far as that action comes with the call. One
+	// judgement for B2 in a fight and B5 before it.
+	private bool SafeBy(FamiliarProfile familiar, OneWithNatureOrder nature, bool stops, bool trickStops, bool releaseComes,
+		bool borrowComes)
+	{
+		return ((familiar.TrickHeals || trickStops) && TrickPvE.Info.EnoughLevelAndQuest())
+			|| (nature == OneWithNatureOrder.Tempered && releaseComes
+				&& (familiar.ReleaseHeals || familiar.ReleaseProtects || stops))
+			|| (nature == OneWithNatureOrder.Borrow && borrowComes && familiar.BorrowProtects);
+	}
+
 	private HornKept KeptOn(HornOrder horn)
 	{
 		return TrickHealsOnHorn(horn) ? HornKept.Healing
@@ -58,21 +87,28 @@ public sealed partial class BST_Reborn
 	private bool HealingTrickOwed => HornBySituation && ActiveBattlehorn != 0
 		&& ((InDanger && TrickHealsOnHorn((HornOrder)ActiveBattlehorn)) || HealerFamiliarHolds());
 
-	// The healing Trick owed goes as soon as it is ready - not behind the axes, their wait for the finisher or your TP -,
+	// A1258: the familiar out stops the enemies attacking you with its Trick, and you are in danger.
+	private bool StoppingTrickOwed => HornBySituation && ActiveBattlehorn != 0 && InDanger && TrickPvE.Info.EnoughLevelAndQuest()
+		&& FamiliarOf(CurrentPet) is { TrickStops: true } familiar && TrickStopsAttackers(familiar, CurrentTarget);
+
+	// The healing or stopping Trick owed goes as soon as it is ready - not behind the axes, their wait for the finisher or your TP -,
 	// and Rallying Cheer when its TP are what the Trick lacks.
 	private bool HealingTrickNow(out IAction? act)
 	{
 		act = null;
-		if (!HealingTrickOwed)
+		var stops = !HealingTrickOwed && StoppingTrickOwed;
+		if (!stops && !HealingTrickOwed)
 		{
 			return false;
 		}
+
+		var kind = stops ? "stopping" : "healing";
 
 		if (PetTPCount >= TrickTPNeed)
 		{
 			if (!IsLastAction(true, PartingBlowPvE) && TrickPvE.CanUse(out act, skipStatusNeed: true))
 			{
-				TraceHorn($"healing Trick of {CurrentPet} goes first: you need it, familiar TP {PetTPCount}");
+				TraceHorn($"{kind} Trick of {CurrentPet} goes first: you need it, familiar TP {PetTPCount}");
 				return true;
 			}
 
@@ -81,7 +117,7 @@ public sealed partial class BST_Reborn
 
 		if (PetTPCount + RallyingCheerTPRestore >= TrickTPNeed && RallyingCheerPvE.CanUse(out act))
 		{
-			TraceHorn($"Rallying Cheer for the healing Trick of {CurrentPet}: familiar TP {PetTPCount} + {RallyingCheerTPRestore}");
+			TraceHorn($"Rallying Cheer for the {kind} Trick of {CurrentPet}: familiar TP {PetTPCount} + {RallyingCheerTPRestore}");
 			return true;
 		}
 

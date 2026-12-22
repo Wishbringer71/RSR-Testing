@@ -42,6 +42,10 @@ public sealed record FamiliarProfile(BeastmasterPet Pet, uint TrickId, uint Rele
 	/// <summary>The elements whose damage the Tempered Release takes a share off for the party, a bit per <see cref="Aspect"/>
 	/// (concept 21, K5 stage 3, A1242).</summary>
 	internal byte ReleaseWardsElements { get; init; }
+
+	/// <summary>The Trick lays Nightmare on the target and the enemies around it, which stops them and does not end with a hit
+	/// (concept 01, C1, A1258).</summary>
+	internal bool TrickStops { get; init; }
 }
 
 public partial class BeastmasterRotation
@@ -107,7 +111,7 @@ public partial class BeastmasterRotation
 		_profiles[(byte)pet] = profile;
 		DefenseTrace.Line($"beastmaster familiar {pet} at level {level}: Trick {profile.TrickPotency:F0}"
 			+ $"{(profile.TrickRadius > 0f ? $" in {profile.TrickRadius:F0} y" : " single")}"
-			+ $"{(profile.TrickHeals ? ", Trick heals" : string.Empty)}, Release {profile.ReleasePotency:F0}"
+			+ $"{(profile.TrickHeals ? ", Trick heals" : string.Empty)}{(profile.TrickStops ? ", Trick stops" : string.Empty)}, Release {profile.ReleasePotency:F0}"
 			+ $"{(profile.ReleaseRadius > 0f ? $" in {profile.ReleaseRadius:F0} y" : " single")}"
 			+ $"{(profile.ReleaseHeals ? ", Release heals" : string.Empty)}"
 			+ $"{(profile.ReleaseProtects ? ", Release protects" : string.Empty)}{(profile.ReleaseRetreats ? ", Release retreats" : string.Empty)}"
@@ -251,8 +255,13 @@ public partial class BeastmasterRotation
 
 	// A1238: whether the stop of `profile` is known to land on `enemy`: by its row on a board, else by a stun that landed on
 	// its kind in this session.
-	private static bool StopKnownToLand(FamiliarProfile profile, IBattleChara enemy)
+	private static bool StopKnownToLand(FamiliarProfile profile, IBattleChara enemy, bool byTrick)
 	{
+		if (byTrick)
+		{
+			return TrickStopsKind(enemy) == true;
+		}
+
 		return CrucibleBoard.Resists(enemy.NameId, StopOf(profile)) is { } resists
 			? !resists
 			: profile.ReleaseStopsByStun && StunWatch.HasLandedOnKind(enemy);
@@ -292,6 +301,22 @@ public partial class BeastmasterRotation
 	}
 
 	/// <summary>
+	/// C1 of concept 01 (A1258): whether <paramref name="profile"/>'s Trick would stop with its Nightmare every enemy attacking
+	/// you that carries none yet, by the conditions of <see cref="StopsAttackers"/>.
+	/// </summary>
+	internal static bool TrickStopsAttackers(FamiliarProfile profile, IBattleChara? target)
+	{
+		return StopsPack(profile, target, false, false, byTrick: true);
+	}
+
+	// A1258: whether a Nightmare holds `enemy`'s kind: as this session has shown, else by its row on a board - the sheets file
+	// it under Sleep, as XBMPet does for the familiar that lays it. Null when neither says.
+	private static bool? TrickStopsKind(IBattleChara enemy)
+	{
+		return NightmareWatch.HoldsKind(enemy) ?? !CrucibleBoard.Resists(enemy.NameId, CrucibleBoard.Ailment.Sleep);
+	}
+
+	/// <summary>
 	/// <see cref="StopsAttackers"/> at the pull: with no tank alive beside the player, every enemy in combat counts, whomever
 	/// it targets in the first moments - it turns to him, nobody else holds it (concept 01, C1, A542).
 	/// </summary>
@@ -300,10 +325,11 @@ public partial class BeastmasterRotation
 		return StopsPack(profile, target, DataCenter.NoTankBeside, true);
 	}
 
-	private static bool StopsPack(FamiliarProfile profile, IBattleChara? target, bool anyInCombat, bool atPull)
+	private static bool StopsPack(FamiliarProfile profile, IBattleChara? target, bool anyInCombat, bool atPull, bool byTrick = false)
 	{
 		var player = Player;
-		if (!profile.ReleaseStops || profile.ReleaseRadius <= 0f || target == null || player == null)
+		var radius = byTrick ? profile.TrickRadius : profile.ReleaseRadius;
+		if (!(byTrick ? profile.TrickStops : profile.ReleaseStops) || radius <= 0f || target == null || player == null)
 		{
 			return false;
 		}
@@ -318,10 +344,17 @@ public partial class BeastmasterRotation
 				continue;
 			}
 
-			if (Vector3.Distance(hostile.Position, target.Position) - hostile.HitboxRadius > profile.ReleaseRadius
+			if (byTrick && hostile.HasStatus(false, StatusID.Nightmare))
+			{
+				continue;
+			}
+
+			if (Vector3.Distance(hostile.Position, target.Position) - hostile.HitboxRadius > radius
 				|| hostile.IsBossFromIcon()
-				|| (profile.ReleaseStopsByStun && (!StunWatch.CanStillBeStunned(hostile) || StunWatch.Applications(hostile) > 0))
-				|| CrucibleBoard.Resists(hostile.NameId, StopOf(profile)) == true)
+				|| (byTrick
+					? TrickStopsKind(hostile) == false
+					: (profile.ReleaseStopsByStun && (!StunWatch.CanStillBeStunned(hostile) || StunWatch.Applications(hostile) > 0))
+						|| CrucibleBoard.Resists(hostile.NameId, StopOf(profile)) == true))
 			{
 				return false;
 			}
@@ -330,7 +363,7 @@ public partial class BeastmasterRotation
 			last = hostile;
 		}
 
-		return attackers >= PackAttackers || (!atPull && last != null && StopKnownToLand(profile, last));
+		return attackers >= PackAttackers || (!atPull && last != null && StopKnownToLand(profile, last, byTrick));
 	}
 
 	/// <summary>
@@ -777,6 +810,7 @@ public partial class BeastmasterRotation
 			ReleaseLowersAccuracy: releaseText.Contains("accuracy by", StringComparison.Ordinal))
 		{
 			ReleaseWardsElements = DamageTakenElements(releaseText, out _),
+			TrickStops = trickText.Contains("with Nightmare", StringComparison.Ordinal),
 		};
 	}
 

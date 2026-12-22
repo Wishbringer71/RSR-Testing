@@ -89,6 +89,7 @@ internal static class MajorUpdater
 		Run("TankSwapWatch.Update", TankSwapWatch.Update);
 		Run("TankbusterForecast.Update", TankbusterForecast.Update);
 		Run("StunWatch.Update", StunWatch.Update);
+		Run("NightmareWatch.Update", NightmareWatch.Update);
 		Run("SleepInterruptWatch.Update", SleepInterruptWatch.Update);
 		Run("AreaDisplay.Update", AreaDisplay.Update);
 		// A928 (concept 02): after the rotation chose, BossMod's movement for the next GCD's side.

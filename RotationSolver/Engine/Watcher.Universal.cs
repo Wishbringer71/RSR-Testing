@@ -300,7 +300,12 @@ public static partial class Watcher
 			bool applied = false, resisted = false, damaged = false;
 			effect.ForEach(e =>
 			{
-				if (e.type == ActionEffectType.ApplyStatusEffectTarget && IsStun(e.value))
+				if (e.value == (uint)StatusID.Nightmare && e.type is (ActionEffectType.ApplyStatusEffectTarget
+					or ActionEffectType.FullResistStatus or ActionEffectType.FullResistStatus2))
+				{
+					NightmareWatch.Observe(effect.TargetID, e.type == ActionEffectType.ApplyStatusEffectTarget);
+				}
+				else if (e.type == ActionEffectType.ApplyStatusEffectTarget && IsStun(e.value))
 				{
 					applied = true;
 				}

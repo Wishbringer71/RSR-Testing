@@ -1982,11 +1982,6 @@ die die eigenen Aktionen sperren“.
   Auflösung: Zeilen „a kill by an item granted", „a hit the … tome converted" und die Flucht in einem Lauf, der diese
   Gegenstände hält; dann je Abweichung Loop. Konzept 21, K8 („Über das Brett", „Zauberbücher"), Weg.
 
-- **Beastmaster: Albtraum gegen einen gewöhnlichen Gegner** (A1238). *Im Kampf:* Hält der Albtraum der Eichelbombe
-  (Baumschrat, 30 s) auch unter Treffern, wäre er das einzige Aufhalten bei jeder Dressur, und RSR zählt ihn nicht als Schutz. Bisher
-  traf er nur zwei Bosse, die ihn ganz abwehrten. *Auflösung:* ein ACT-Mitschnitt mit einer Eichelbombe auf einen
-  gewöhnlichen Gegner: Endet der Status (Zeile 30) mit dem nächsten Treffer oder erst nach 30 s? *Konzept:* 01, C1.
-
 - **Beastmaster: Brettregeln, die noch kein Lauf brauchte** (Crucible-Strategien K1 bis K14,
   zuletzt A643, A644). Brett 2 lief am 08.11.2026 (A683): Die Tablitauren fielen gemeinsam, die Aetheric Charges zählten
   nach ihrer gemessenen Gefahr. Brett 3 lief am 21., 22. und 23.11.2026 (A973), ohne eine der Regeln unten zu

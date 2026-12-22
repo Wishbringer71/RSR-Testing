@@ -798,7 +798,7 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 		// B0: Parting Blow waits only for the use the horn spends One with Nature on - none on "Neither", none for an
 		// action the player has not got. B2: a familiar whose Trick heals you is not sent off while the danger lasts.
 		var waitsForNature = WaitsForNature(nature);
-		var keepForDanger = HealingTrickOwed;
+		var keepForDanger = HealingTrickOwed || StoppingTrickOwed;
 
 		// A530: a familiar that covers you after Snarl (Crucible) is not sent off for the cycle - it is taking the damage
 		// meant for you, and there the enemy attacks only you. The cover ends with its time, Challenge, or its fall.
@@ -1265,34 +1265,6 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 		}
 
 		return false;
-	}
-
-	// Whether the familiar on `horn` heals or protects you, by what the player has: its Trick, or what the horn spends One
-	// with Nature on - and that only when it comes with the call (the recast reset of Battlehorn Mastery II and III, or
-	// the action not recasting), not up to 30 s later.
-	private bool HornIsSafe(HornOrder horn)
-	{
-		if (FamiliarOf(PetOnHorn(horn)) is not { } familiar)
-		{
-			return false;
-		}
-
-		// C1 (concept 01, A491): a Release that stops every enemy of a pack attacking you protects like one that lowers
-		// the damage you take.
-		return SafeBy(familiar, EffectiveNature(horn), StopsAttackers(familiar, CurrentTarget),
-			BattlehornMasteryIiTrait.EnoughLevel || !TemperedReleasePvE.Cooldown.IsCoolingDown,
-			BattlehornMasteryIiiTrait.EnoughLevel || !BorrowPvE.Cooldown.IsCoolingDown);
-	}
-
-	// Whether `familiar` heals or protects you on a horn that spends One with Nature on `nature`: its Trick heals, once the
-	// player has Trick, or the action the horn spends it on heals, protects, or holds the attackers off (`stops`), as far as that action comes with the call. One
-	// judgement for B2 in a fight and B5 before it.
-	private bool SafeBy(FamiliarProfile familiar, OneWithNatureOrder nature, bool stops, bool releaseComes, bool borrowComes)
-	{
-		return (familiar.TrickHeals && TrickPvE.Info.EnoughLevelAndQuest())
-			|| (nature == OneWithNatureOrder.Tempered && releaseComes
-				&& (familiar.ReleaseHeals || familiar.ReleaseProtects || stops))
-			|| (nature == OneWithNatureOrder.Borrow && borrowComes && familiar.BorrowProtects);
 	}
 
 	// The first ready horn whose familiar's Tempered Release stops the pack coming at you, on a horn that spends One with

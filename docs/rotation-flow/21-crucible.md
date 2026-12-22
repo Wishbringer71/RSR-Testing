@@ -795,6 +795,10 @@ alles ab außer Poison, Blind oder Heavy.
     Sturzflut (`XBMBattleDetail`, xivapi v2, 22.12.2026) –, deshalb zählen die gesehenen Treffer mit; bis zum ersten
     zählt der Schutz dort nicht. Nennt das Blatt eine Aktion, die nicht fällt, kommt er nur, wo kein belegter da ist. (3) *Ausgeliefert, und nichts ändert sich?* Ohne Dodo und
     Treiberameise im Kader.
+- *Gebaut, Stufe 4 (A1258) – der Albtraum der Eichelbombe gegen Anfällige:* Das Gegnerblatt hat keine Spalte für
+  Albtraum; `XBMPet` führt den Baumschrat in derselben Zustandsspalte (Sleep) wie das Schaf. Seine Dressur zählt deshalb als stoppend,
+  wo kein Gegner des Kampfes (vor ihm) bzw. kein Angreifer (in ihm) Schlaf abwehrt, und was die Sitzung selbst zeigt,
+  schlägt das Blatt. Die Regel und ihre Belege: Konzept 01, C1, „Albtraum der Dressur zählt als Aufhalten“.
 - *Nicht gebaut, mit Grund:* Slow (Regurgitate, Bad Breath, Formic Pheromones), Paralysis (Pins and Nails, Charged
   Whisker, Bad Breath) und Blind ohne Zahl beziffert kein Text („Afflicts targets with Slow"; die Statustexte 9, 15,
   17 nennen keine Größe). Als Schutz gezählt, könnten sie einen Begleiter vom Horn drängen, der nachweislich heilt

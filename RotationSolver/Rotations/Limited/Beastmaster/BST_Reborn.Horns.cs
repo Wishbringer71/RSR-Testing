@@ -20,14 +20,15 @@ public sealed partial class BST_Reborn
 
 		var nature = EffectiveNature(horn);
 		var stops = !boss && familiar.ReleaseStops && familiar.ReleaseRadius > 0f && OpenToStop(familiar, battle);
-		var safe = SafeBy(familiar, nature, stops, releaseComes: true, borrowComes: true);
+		var trickStops = !boss && familiar.TrickStops && familiar.TrickRadius > 0f && OpenTo(battle, CrucibleBoard.Ailment.Sleep);
+		var safe = SafeBy(familiar, nature, stops, trickStops, releaseComes: true, borrowComes: true);
 		// K5 stages 2 and 3 (A644, A1239, A1242): a Release that lowers the enemies' accuracy by a stated figure, where none
 		// resists Blind, or that takes a share off an element one of them strikes with, fills a required place only where none
 		// that heals or protects does.
 		var partly = !safe && nature == OneWithNatureOrder.Tempered
 			&& ((familiar.ReleaseLowersAccuracy && OpenTo(battle, CrucibleBoard.Ailment.Blind)) || WardsElementOf(familiar, battle));
 		var trickHeals = familiar.TrickHeals && TrickPvE.Info.EnoughLevelAndQuest();
-		var fitting = safe && (boss ? trickHeals : stops && nature == OneWithNatureOrder.Tempered);
+		var fitting = safe && (boss ? trickHeals : trickStops || (stops && nature == OneWithNatureOrder.Tempered));
 		var damage = TrickPvE.Info.EnoughLevelAndQuest()
 			? (familiar.TrickPotency > 0f ? familiar.TrickPotency : 1f) * Hits(familiar.TrickRadius, boss, pack)
 			: 0f;
