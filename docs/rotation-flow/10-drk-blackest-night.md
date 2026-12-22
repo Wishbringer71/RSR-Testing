@@ -339,8 +339,8 @@ gelesen:
 - **Ein Mitspieler wirkt gerade eine Flächenbetäubung um sich** (A560: eine Aktion mit Wirkzeit und Wirkradius, nicht
   auf einen Punkt gezielt, deren Wirktext „Stun Duration" nennt – heute Sanctus und Sanctga), und das Rudel steht in
   deren Radius um ihn (Radius aus den Aktionsdaten, dieselbe Anteilsregel wie bei der Betäubung selbst: mindestens zwei
-  und mindestens die Hälfte der Gegner in Reichweite). Dann landet die nächste Betäubung mit dem Ende des Wirkens
-  (Wirkzeit, Erholzeit, Radius und Betäubungsdauer: Konzept 08, „Ein einziger Einschub genügt“).
+  und mindestens die Hälfte der Gegner in Reichweite). Dann landet die nächste Betäubung gut 2 s nach dem Ende des
+  Wirkens (Konzept 08, „Ein einziger Einschub genügt“).
 - **Höchstens einen globalen Cooldown nach dem Ende der Betäubung** — die Zeit, die der Weißmagier braucht,
   um mit seinem nächsten GCD das nächste Sanctus zu beginnen. Beginnt er es, trägt der erste Fall weiter.
 
@@ -349,17 +349,16 @@ Mit der dritten Betäubung oder der Immunität endet der Halt von selbst — „
 keinen eigenen Zähler. Immun heißt, was der Kampf zeigt (`StunWatch`, A272): Das Spiel führt die Abnahme
 nach jeder Anwendung nicht als Status.
 
-**Durchgerechnet** (GCD 2,5 s; die abnehmende Betäubungsdauer 4 s, 2 s, 1 s, dann Immunität: Die Halbierung
-bestätigt The Balance, die 45 s Immunität nennt es nicht, Konzept 08, „Die Aussetzregeln des Sanctus (Weißmagier)“):
+**Durchgerechnet** (GCD 2,5 s; Betäubung 4 s, 2 s, 1 s, dann Immunität; Landung im Median 2,4 s nach dem Treffer;
+Konzept 08, „Ein einziger Einschub genügt“; Zeiten ab dem Beginn des ersten Wirkens):
 
-| Lage | Lücke zwischen zwei Betäubungen | Getragen durch |
+| Lage | Betäubt | Getragen durch |
 |---|---|---|
-| Weißmagier wirkt Sanctus in Folge | 0,5 s vor der dritten Betäubung (6,0 bis 6,5 s nach dem ersten Wirkbeginn) | das sichtbare Wirken: Das dritte Sanctus läuft seit 5,0 s |
-| Weißmagier streckt die Betäubung (`StretchHolyStun`): Das nächste Sanctus landet erst nach ihrem Ende | 1,0 s (5,5 bis 6,5 s) und 0,5 s (8,5 bis 9,0 s) | das sichtbare Wirken: Sanctus läuft jeweils schon, wenn die Betäubung endet |
-| Weißmagier hört auf (Heilung, Wiederbelebung, Tod) | — | Freigabe nach höchstens einem GCD |
+| Vor der ersten Betäubung: Sanctus hat getroffen (1,5 s), die Betäubung landet bei 3,9 s | – | nichts: Der Halt liest die anfliegende Betäubung nicht (*offen*, TODO, „Dunkelritter: Barriere fällt in die anfliegende Betäubung“) |
+| Weißmagier wirkt Sanctus, mit oder ohne Einschub | 3,9 bis 7,9 s · 8,9 bis 10,9 s · 13,9 bis 14,9 s | Lücke 1,0 s: die GCD-Frist. Lücke 3,0 s: die GCD-Frist bis 13,4 s und das sichtbare Wirken von 12,5 bis 14,0 s |
+| Weißmagier hört auf (Heilung, Wiederbelebung, Tod) | – | Freigabe nach höchstens einem GCD |
 
-Die Zeiten folgen aus Wirkzeit 1,5 s, Erholzeit 2,5 s und den Betäubungsdauern (Konzept 08, „Ein einziger Einschub
-genügt“). Die GCD-Frist trägt nur die Abweichung davon: einen anderen GCD dazwischen, Bewegung.
+Gegner, deren Betäubung später landet (bis 2,9 s), schließen die zweite Lücke um 2 s früher.
 
 **Ausgeschlossen, mit Grund:**
 - *Eine feste Frist* (etwa drei Sekunden): zu lang, wo die Kette endet; eine feste Zahl ohne Ableitung.

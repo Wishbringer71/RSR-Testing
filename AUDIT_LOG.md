@@ -40132,6 +40132,23 @@ Schaden einstecken muss. Konzept 21, K8, *Stärkung nur, wo sie wirkt* (Z63); Ko
 - *Vorhersage:* `stop-moment-clear`: Jeder Ablauf eines solchen Status schreibt „stop moment passed“, und keine Zeile „hit you“
   nennt eine eigene Aktion in den 3 s davor.
 
+### A1285 · Einschub nach dem Sanctus: Spielregel gemessen, Nutzen neu begründet (22.12.2026)
+
+- *Anlass:* TODO „Sanctus-Streckung: Überschreibannahme der Betäubung am Mitschnitt prüfen“.
+- *Messung* (961 Ketten eines einzelnen Wirkers, 28 Mitschnitte): Eine kürzere Betäubung ersetzt eine länger laufende
+  nicht und verbraucht nichts. Trifft sie, bevor die vorige gelandet ist, bekommt sie deren Länge und verbraucht eine
+  Anwendung. Der Verzug bis zur Landung streut im Rudel (2,14 bis 2,93 s, im Wurf 0,53 s Median). Diese Regel sagt 3.238 von
+  3.409 Meldungen richtig voraus.
+- *Ergebnis:* Der Einschub bringt 7,8 statt 7,0 s Betäubung je Gegner (GCD 2,5 s), unter Presence of Mind 8,5 statt
+  8,0 s; bis rund 13 s nach dem ersten Wirkbeginn liegt er bis zu 0,4 s zurück. Über die Lebensdauern von 1.396 gefallenen
+  Gegnern (80 % über 13 s) bleiben 0,6 s Gewinn. Preis: einmal je Kette Sanctus gegen Glare. Die Regel bleibt, wie sie ist.
+- *Modell:* `stun_coverage.py` rechnet jetzt nach der gemessenen Regel, mit dem gemessenen Verzug und Prüffällen aus den
+  Mitschnitten; die alte Fassung ließ die Betäubung mit dem Treffer beginnen und jede Anwendung zählen.
+- *Nebenbefund:* Der Dunkelritter liest die anfliegende Betäubung nicht (TODO, „Dunkelritter: Barriere fällt in die
+  anfliegende Betäubung“).
+- *Nachgezogen:* Konzept 08 (Größenordnung, Einschub, Grenzen), Konzept 10 (Lückentabelle).
+- *Prüfgrad:* Mitschnitte und Modell; am Verhalten von RSR ändert sich nichts.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
@@ -40574,3 +40591,4 @@ geben den Stand vom 14.10.2026 wieder.
 | C285 | A1034 und Konzept 24, „Ursachen, nicht nur Symptome“ (Stand c6939ee9e): Die Ausnahme beim verweigerten Speichern sei nicht zu vermeiden, weil jede Prüfung, ob die Datei gehalten wird, selbst werfe; und Konzept 13: `Configs.Save` dürfe werfen, statt zu wiederholen | Widerrufen in A1233: `MoveFileExW` meldet die Verweigerung als Ergebnis; ein Wurf aus `Configs.Save` kostet alle RSR-Fenster oder beim Entladen die gelernten Tabellen |
 | C286 | A899 und Konzept 21, „Zusammengeführt“ (Stand 9319b8d4c): Ab Rang 8 ändere die Punktzahl die Erfahrung der Begleiter nicht | Widerrufen in A1254: Verglichen waren nur die Grundpunkte; mit Boni springt die Erfahrung je Wertungsstufe um rund 15 bis 25 % (37 Abrechnungen). |
 | C287 | A449 und Konzept 13, *Barriere* (Stand 1bfdb1fbf): Die Schadenszahl eines Treffers enthalte den Teil, den eine Barriere auffing | Widerrufen in A1281: Vier Treffer eines Mitschnitts trugen die Aussage. An 28 Mitschnitten fiel die Gesundheit in 6.208 teilweise geschluckten Treffern genau um den gemeldeten Betrag, in 8 weniger; ganz geschluckte melden null (5.638 zu 13). |
+| C288 | A849, Konzept 08: Ein zweiter Sanctus im GCD-Takt überschreibt den Rest der laufenden Betäubung; die Kette deckt 5,5 s ohne und 7,0 s mit Einschub | Eine kürzere Betäubung ersetzt eine länger laufende nicht. Der Verlust entsteht bei den Gegnern, die der zweite Sanctus vor der Landung der ersten Betäubung trifft: 7,0 s ohne, 7,8 s mit Einschub (A1285) |

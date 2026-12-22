@@ -953,13 +953,6 @@ Ort: `SleepDiminishing`.
 Nächster Schritt: Regel für eine Art ohne Eintrag festlegen, das Ende der Immunität lernen; dann Code.
 Konzept 08, „Erkennung“.
 
-### Sanctus-Streckung: Überschreibannahme der Betäubung am Mitschnitt prüfen · N
-
-Trägt die ganze Streckung des Weißmagiers: Behielte der Server bei einer zweiten Betäubung die längere oder addierte er
-die Dauern, kostete der Einschub je Kette einen Zauber ohne Deckung. Ort: Einschub nach dem Sanctus (`WHM_Reborn`,
-Schadenszweig). Nächster Schritt: die vorliegenden ACT-Mitschnitte mit Sanctus auf Zeilen 26 und 30 der Betäubung
-desselben Gegners auswerten, deren zweite Anwendung während der ersten landet. Konzept 08, „Grenzen der Begründung“.
-
 ### Zielwahl: Ziel, das vor dem Einschlag des Zaubers stirbt · N
 
 194 von 15.958 eigenen Zaubern brach das Spiel ab, weil das Ziel während des Wirkens starb; je Fall ist die schon gewirkte
@@ -993,6 +986,14 @@ Ort: `GetTTK`, `ScoreTtkForecast`, `GetCorrectedTTK`, `RecordedHP`.
 Nächster Schritt: Herkunft und Herleitung je Konstante; die Obergrenze im Heilmodell aus Toten gegen Heilzauber und
 Überheilung, gepaart gezählt; dann Code.
 Konzept 08, „Der Grenzwert gilt für den gesamten Schadenseingang“.
+
+### Dunkelritter: Barriere fällt in die anfliegende Betäubung · N
+
+Zwischen dem Treffer eines Sanctus und der Landung seiner Betäubung liegen 2,1 bis 2,9 s. In dieser Zeit wirkt niemand
+mehr, und kein Gegner trägt den Status: Schwärzeste Nacht geht hinaus, steht danach 4 s in einem betäubten Rudel und
+läuft ab, ohne aufgezehrt zu werden (3.000 MP ohne Dark Arts).
+Ort: `DRK_Reborn.GroupStunRunning`, `SurveyStuns` (zählt nur den Status, nicht `StunWatch.StunLeft`).
+Nächster Schritt: anfliegende Betäubungen mitzählen, an den Mitschnitten gegenprüfen. Konzept 10, „Keine Gruppenbetäubung“.
 
 ### Einschub nach dem Sanctus: fremde Betäubung verlängert ihn · N
 

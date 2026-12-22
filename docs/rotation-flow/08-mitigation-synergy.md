@@ -120,10 +120,10 @@ die Regel als gebaut, ohne Beobachtung im Spiel; „Modell“: an einem Rechenmo
   Schwellen laufen weiter. Lauf: die Selbstprüfung in jedem Frame bis zum Ende der Serie mit den Zeilen
   „held to its end“ und „was held, the party fell to …“; nach dem ersten Fehlschlag hält RSR für die Aktion nichts mehr
   zurück. Vorhersage zu A1206.
-- *Einschub (S1, V1):* Eine neue Betäubung ersetzt die laufende ab ihrer Landung mit ihrer kürzeren Dauer
-  („Grenzen der Begründung“). Stimmt sie nicht, kostet der Einschub je Kette einen Zauber ohne Deckung. Lauf: ein
-  ACT-Mitschnitt mit den Zeilen 26 und 30 der Betäubung desselben Gegners (TODO,
-  „Sanctus-Streckung: Überschreibannahme der Betäubung am Mitschnitt prüfen“).
+- *Einschub (S1, V1):* Ein sofort folgender Sanctus trifft einen Teil des Rudels, bevor dessen erste Betäubung gelandet
+  ist, und verbraucht dort eine Anwendung („Ein einziger Einschub genügt“); gemessen am 22.12.2026. Ändert ein Patch die
+  Regel des Spiels, kostet der Einschub je Kette einen Sanctus ohne Gewinn. Lauf: die Meldungen und Dauern der Betäubung
+  in einem ACT-Mitschnitt gegen `stun_coverage.py`.
 - *Vorausschau (R10):* Der Faktor aus tatsächlichem und vorhergesagtem Abfall, geglättet und auf 0,25 bis 4 begrenzt,
   korrigiert die Schätzung („Der Verbraucher: vorausberechnete Gesundheit statt zweiter Mechanismus“, Absatz
   „Die Schätzung prüft sich selbst“). Stimmt sie nicht, heilen alle Regeln, die die Vorausschau lesen, zu früh oder zu
@@ -2539,8 +2539,7 @@ Bedingung je Regel verschieden. Beim Einschub hält Sanctus nur, solange im Wirk
 gelandete Sanctus einen Gegner betäubt hat („Warum die Bedingung so lautet, wie sie lautet“). Beim Aussetzen bei fremder
 Drosselung, beim Aussetzen für The Blackest Night und in der Barrierenregel des Dunkelritters gilt `headroom` aus
 `SurveyStuns`: Mindestens ein Gegner im Wirkbereich kann noch einmal betäubt werden. Ob er gerade steht, ist dafür ohne
-Belang – ein betäubter Gegner mit Rest in seiner Kette ist betäubbar, und ein Sanctus in seine Betäubung nähme genau
-die Anwendung weg, die gespart werden soll. Der Einschub braucht das andere Maß, weil er fragt, wie lange die laufende
+Belang – ein betäubter Gegner mit Rest in seiner Kette ist betäubbar, und ein Sanctus, der ihn kurz vor dem Ende seiner Betäubung trifft, nähme genau die Anwendung weg, die gespart werden soll. Der Einschub braucht das andere Maß, weil er fragt, wie lange die laufende
 Betäubung noch trägt, nicht ob es eine weitere gibt. Woran die Betäubbarkeit gemessen wird: „Was der Kampf über die
 Betäubbarkeit zeigt“.
 
@@ -2554,9 +2553,7 @@ werden kann.
 **Bewältigbar wird gemessen, nicht gesetzt.** Die Frage lautet nicht „wie viele Gegner stehen da", sondern
 „hält die Gruppe“. `AnyPartyMemberFallingWithinHealWindow` beantwortet sie am Gesundheitsverlauf: Fällt ein Mitglied
 innerhalb der Zeit, die ein aufgeschobener Sanctus kostet — GCD-Rest plus ein GCD —, wird nicht ausgesetzt. Fällt
-niemand, wird ausgesetzt, gleich wie groß das Paket ist. Beim Einschub nach dem Sanctus fehlt die Schranke: Dort läuft
-die Betäubung bis zur Landung des nächsten Sanctus ohnehin, und ein sofortiger Sanctus drosselt nichts, er überschriebe
-sie.
+niemand, wird ausgesetzt, gleich wie groß das Paket ist. Beim Einschub nach dem Sanctus fehlt die Schranke: Dort läuft die Betäubung bis zur Landung des nächsten Sanctus ohnehin, und ein sofortiger Sanctus drosselt in dieser Zeit nichts zusätzlich.
 
 **Warum das die Gegnerzahl schlägt, am Spielgeschehen:** Neun Gegner, die ein Heiler im Griff hat, sind genau die Lage,
 in der das Strecken der Drosselung am meisten bringt — eine Schwelle auf die Gegnerleistung sperrte dort. Drei Gegner,
@@ -2688,8 +2685,7 @@ richtig — falsch war nur, sie über die Gegnerseite entscheiden zu lassen, wo 
 Frage beantwortet.
 
 **Die Betäubung bleibt aus der Bedingung heraus.** Sie wäre die stärkste Drosselung überhaupt — ein
-betäubter Gegner trägt null —, aber ihre Frage ist eine zeitliche: Die Betäubung dauert länger als
-der Recast, ein zweiter Sanctus überschriebe sie, statt sie zu verlängern. Eine Momentaufnahme kann
+betäubter Gegner trägt null —, aber ihre Frage ist eine zeitliche: Die Betäubung dauert länger als der Recast; ein zweiter Sanctus trifft in sie hinein und bleibt dort wirkungslos oder verbraucht seine Anwendung vorzeitig. Eine Momentaufnahme kann
 das nicht ausdrücken; sie sagt „betäubt, also nicht wirken", während die Streckung gerade **später
 wieder** betäuben will. Beide Regeln stehen deshalb nebeneinander und nicht ineinander.
 
@@ -2703,30 +2699,32 @@ ganze Gruppe.
 ### Die Größenordnung
 
 Die Betäubungsressource ist je Gegner **begrenzt**, nicht laufend nachwachsend: Erste Anwendung 4 s, zweite 2 s, dritte
-1 s, danach Immunität. The Balance bestätigt die Halbierung und die Summe (White Mage Basic Guide, 02.10.2026:
-„halving its duration with each application until they become temporarily immune to stun … the cumulative 7s of stun helps mitigate a significant amount of tank damage in trash pulls"); wie lange die Immunität hält, nennt es nicht, und die Regeln brauchen die Zahl nicht: `StunWatch` liest Anwendungen und Immunität aus dem Kampf (A272). Je Gegner sind damit **7 Sekunden Betäubung** bis zur Immunität zu verteilen [Schätzung: in einem Trash-Pull einmal, weil er kürzer ist als die Immunität]; die Frage lautet nicht, wie viele Zyklen man unterbringt, sondern wie man diese sieben Sekunden legt.
+1 s, danach Immunität. The Balance bestätigt die Halbierung und die Summe von 7 s (White Mage Basic Guide, 02.10.2026:
+„halving its duration with each application until they become temporarily immune to stun … the cumulative 7s of stun
+helps mitigate a significant amount of tank damage in trash pulls"); wie lange die Immunität hält, nennt es nicht, und
+die Regeln brauchen die Zahl nicht: `StunWatch` liest Anwendungen und Immunität aus dem Kampf (A272). Über 7 s kommt ein
+Gegner nur, wo ein Treffer noch die Dauer der vorigen Stufe bekommt, weil deren Betäubung beim Treffer nicht gelandet
+war („Zwei Anwendungen im Flug“). Die Frage lautet nicht, wie viele Zyklen man unterbringt, sondern wie man die
+Anwendungen legt.
 
-**Posten 1 — Ausnutzung der Dauern.** Ununterbrochenes Nachcasten deckt **5,5 s**, weil die zweite Anwendung landet,
-während die erste noch läuft, und deren Rest überschreibt; der Einschub nach dem ersten Sanctus legt sie ans Ende der
-ersten und nutzt die vollen **7 s** (Intervalle: „Ein einziger Einschub genügt“).
+**Posten 1 — Ausnutzung der Dauern.** Ununterbrochenes Nachcasten bringt je Gegner **7,0 s**, mit dem Einschub nach dem
+ersten Sanctus **7,8 s** (Herleitung: „Ein einziger Einschub genügt“).
 
 **Posten 2 — Entzerrung gegen fremde Mitigation.** Reprisal senkt den Gegnerschaden
 um 10 % für 15 s (unterhalb von Stufe 98 für 10 s), wert 1,5 betäubungsgleiche Sekunden je Gegner (unter Stufe 98:
-1,0). Liegt die Betäubung darin, ist für ihre Dauer der Reprisal-Anteil verloren: bei 5,5 s Betäubung 0,55, bei 7 s
-0,7.
+1,0). Liegt die Betäubung darin, ist für ihre Dauer der Reprisal-Anteil verloren: bei 7,0 s Betäubung 0,7, bei 7,8 s 0,78.
 
 | Stufe 100 | überlappend | entzerrt |
 |---|---|---|
-| Betäubungsdauer genutzt | 5,5 s | 7,0 s |
-| Reprisal-Anteil erhalten | 0,95 | 1,5 |
-| **Summe je Gegner** | **6,45** | **8,5** |
+| Betäubungsdauer genutzt | 7,0 s | 7,8 s |
+| Reprisal-Anteil erhalten | 0,8 | 1,5 |
+| **Summe je Gegner** | **7,8** | **9,3** |
 
-Unter Stufe 98: 5,5 + 0,45 = 5,95 gegen 7,0 + 1,0 = 8,0.
+Unter Stufe 98: 7,0 + 0,3 = 7,3 gegen 7,8 + 1,0 = 8,8.
 
-Posten 1 (1,5 s) ist damit mehr als doppelt so schwer wie Posten 2 (0,55 auf Stufe 100): Die Streckung trägt den
-Nutzen, die Abstimmung mit fremder Mitigation ist ein Zusatz. Modell, keine Messung —
-Annahmen: gleichmäßiger Schaden, stehender Kampf, alle Werkzeuge verfügbar,
-Nachcasten im GCD-Takt.
+Beide Posten sind etwa gleich schwer (0,8 und 0,7 s auf Stufe 100); den zweiten holt eine Regel nur, wenn das Warten
+nichts kostet, was mehr wert ist („Reflexion hält Sanctus nicht zurück“). Modell, keine Messung; Annahmen: gleichmäßiger
+Schaden, stehender Kampf, alle Werkzeuge verfügbar, Nachcasten im GCD-Takt.
 
 ### Die Gegnerzahl gibt den Ausschlag nicht
 
@@ -2754,13 +2752,7 @@ Die Aufgabe eines Heilers ist, Tank und Gruppe am Leben zu halten; Schaden ist
 wichtig, steht aber im Rang darunter. Die beiden Größen bilden eine **Rangordnung,
 keine Verrechnung**: erst Überleben sichern, dann Schaden maximieren.
 
-Daraus folgt eine Umkehrung der Beweislast. Die gestreckte Betäubung liefert mehr
-Deckung als das Nachcasten im GCD-Takt — 7 s gegen 5,5 s — und ist damit in einer
-Rangordnung mit Schadensvermeidung an erster Stelle die richtige Wahl, sobald sie anwendbar ist und das Rudel länger
-als rund 8 s nach Beginn des ersten Sanctus lebt. Bis dahin deckt die ungestreckte Folge bis zu 0,5 s mehr (Intervalle
-aus „Ein einziger Einschub genügt“: bis 6,0 s 4,5 gegen 4,0 s, bis 7,5 s 5,5 gegen 5,0 s, ab 8,0 s gleich, danach
-liegt die gestreckte vorn). Nicht die Streckung braucht eine Rechtfertigung, sondern
-ihr Unterlassen.
+Daraus folgt eine Umkehrung der Beweislast. Die gestreckte Betäubung liefert mehr Deckung als das Nachcasten im GCD-Takt – 7,8 s gegen 7,0 s je Gegner – und ist damit in einer Rangordnung mit Schadensvermeidung an erster Stelle die richtige Wahl, sobald sie anwendbar ist und ein Gegner länger als rund 13 s nach Beginn des ersten Sanctus lebt; bis dahin deckt die ungestreckte Folge bis zu 0,4 s mehr. 80 % der Gegner leben länger, und über ihre gemessenen Lebensdauern gemittelt bleiben 0,6 s Gewinn („Ein einziger Einschub genügt“). Nicht die Streckung braucht eine Rechtfertigung, sondern ihr Unterlassen.
 
 Zwei Einschränkungen stehen dagegen und dürfen nicht aufgelöst werden:
 
@@ -2786,13 +2778,11 @@ mangels Alternative gelandet ist — und wird dort über die Aussetzbedingungen 
 - **Die Übertragung auf weitere Aktionen:** im Tank- und Heilerprofil nur Abtausch, dessen Verlangsamung im Pull gelesen
   wird („Aktionen mit doppelter Wirkung“).
 - **Nicht belegt ist, dass der Nutzen im Spiel eintritt.** Die Rechnung ist ein Modell.
-- **Tragende Annahme** (sein Hinweis in seiner Vorgabe zum Einschub, „Der Einschub nach dem Sanctus“, A90; am Spiel
-  unbelegt): Eine neue Betäubung ersetzt die laufende ab ihrer Landung mit ihrer kürzeren Dauer. Behielte der Server die
-  längere oder addierte er die Dauern, brächte die Streckung keine Deckung und kostete den eingeschobenen Zauber je
-  Kette. *Lauf:* ein ACT-Mitschnitt, in dem ein Sanctus auf einen Gegner landet, dessen Betäubung noch läuft (ohne
-  Einschub, etwa mit ausgeschalteter Streckung oder von einem zweiten Weißmagier). *Vorhersage:* Die Betäubung endet
-  (Zeile 30) die Dauer der zweiten Anwendung nach deren Landung; endet sie mit dem Rest der ersten oder mit der Summe
-  beider, ist die Annahme widerlegt (TODO, „Sanctus-Streckung: Überschreibannahme der Betäubung am Mitschnitt prüfen“).
+- **Die Regel des Spiels, auf der sie steht, ist gemessen** (22.12.2026; „Was der Kampf über die Betäubbarkeit zeigt“,
+  „Ein einziger Einschub genügt“): Eine kürzere neue Betäubung ersetzt eine länger laufende nicht. Der Grund in seiner
+  Vorgabe, der zweite Sanctus überschriebe die laufende Betäubung, trifft so nicht zu; die Vorgabe trägt trotzdem, weil
+  der zweite Sanctus einen Teil des Rudels vor der Landung der ersten Betäubung trifft und dort eine Anwendung
+  verbraucht.
 
 ## Aktionen mit doppelter Wirkung
 
@@ -2833,11 +2823,11 @@ sieben Zielen bringt der Sanctus mehr als der DoT, 7 × 150 = 1050 gegen 935).
 
 ## Der Einschub nach dem Sanctus
 
-**Seine Vorgabe für den Einschub, ohne Ermessensspielraum:** Die Betäubung durch Sanctus hält vier
-Sekunden, seine Erholzeit beträgt zweieinhalb; ein sofort folgender zweiter Sanctus fiele mitten in
-die laufende Betäubung und überschriebe sie. Ein anderer Zauber dazwischen legt die zweite Betäubung
-ans Ende der ersten. Darüber steht seine Bedingung für jede Aussetzregel: ausgesetzt wird nur,
-solange die Gegner überhaupt noch betäubt werden können (A90).
+**Seine Vorgabe für den Einschub, ohne Ermessensspielraum:** Die Betäubung durch Sanctus hält vier Sekunden, seine
+Erholzeit beträgt zweieinhalb; ein sofort folgender zweiter Sanctus fiele mitten in die laufende Betäubung und
+überschriebe sie. Ein anderer Zauber dazwischen legt die zweite Betäubung ans Ende der ersten. (Was der zweite Sanctus
+im Spiel bewirkt, ist gemessen: „Ein einziger Einschub genügt“.) Darüber steht seine Bedingung für jede Aussetzregel:
+ausgesetzt wird nur, solange die Gegner überhaupt noch betäubt werden können (A90).
 
 > Unmittelbar nach einem Sanctus geht der nächste GCD an einen anderen Zauber, wenn die Betäubung
 > dieses Sanctus noch liefe, sobald ein jetzt begonnener zweiter Sanctus landet.
@@ -2853,21 +2843,49 @@ Dunkelritters — stehen in „Die Aussetzregeln des Sanctus (Weißmagier)“ un
 
 ### Ein einziger Einschub genügt
 
-Sanctus hat eine Wirkzeit, und die Betäubung beginnt, wo der Zauber landet. Sanctus und Sanctga wirken
-1,5 s bei 2,5 s Erholzeit (Blatt `Action`, #139 und #25860, `Cast100ms` 15, `Recast100ms` 25; xivapi,
-16.11.2026). Mit Betäubungsdauern von 4 / 2 / 1 s:
+Sanctus und Sanctga wirken 1,5 s bei 2,5 s Erholzeit (Blatt `Action`, #139 und #25860, `Cast100ms` 15, `Recast100ms` 25;
+xivapi, 16.11.2026), und die Betäubung landet erst danach. Was ein Treffer bewirkt, entscheidet das Spiel im Augenblick
+des Treffers (gemessen an 961 Ketten eines einzelnen Wirkers in 28 Mitschnitten, 22.12.2026):
 
-| Verlauf | Betäubungsdeckung | Eingeschobene GCDs |
-|---|---|---|
-| ohne Einschub | **5,5 s** (1,5–6,0 · 6,5–7,5) | 0 |
-| Einschub, solange die Betäubung den nächsten Sanctus überdauert | **7,0 s** (1,5–5,5 · 6,5–8,5 · 9,0–10,0) | 1 |
-| Einschub, solange irgendeine Betäubung läuft | **7,0 s** (1,5–5,5 · 9,0–11,0 · 14,0–15,0) | 3 |
+- *Länge:* 4 s, halbiert je Betäubung, die bis dahin gelandet ist; nach drei gelandeten ist der Gegner immun.
+- *Läuft noch eine längere Betäubung,* bleibt der Treffer ohne Wirkung und verbraucht nichts. Der nächste legt wieder
+  an, mit der Dauer, die vor ihm gegolten hätte.
+- *Ist die vorige noch nicht gelandet,* wird die neue mit der Länge der vorigen angelegt und verbraucht eine Anwendung.
+  Beide liegen fast übereinander.
+- *Verzug vom Treffer bis zur Landung:* 2,14 bis 2,93 s (5. bis 95. Perzentil), Median 2,41 s. Die Gegner eines Rudels
+  landen nicht zugleich: Innerhalb eines Wurfs liegen im Median 0,53 s zwischen dem ersten und dem letzten.
 
-Nach der zweiten Anwendung (2 s) landet der nächste Sanctus ohnehin erst nach deren Ende; ein
-Einschub dort kostet einen GCD und bringt nichts. Unter Presence of Mind (GCD 2,0 s, Wirkzeit 1,2 s)
-liefert die Regel lückenlose Deckung von 1,2 bis 8,2 s, ebenfalls mit einem Einschub. Die Zahlen stammen
-aus `.github/scripts/audit/stun_coverage.py` (Aufruf mit GCD und Wirkzeit), das die Regel GCD für
-GCD simuliert und einen Selbsttest trägt.
+Diese vier Sätze sagen die Meldung von 3.238 der 3.409 Treffer dieser Ketten richtig voraus; die übrigen liegen dort, wo
+Treffer und Landung fast zusammenfallen oder der Verzug in der Kette wechselte.
+
+Der zweite Sanctus im GCD-Takt trifft 2,5 s nach dem ersten und damit mitten in diese Streuung: 43 % der Gegner sind
+noch nicht betäubt und verlieren eine Anwendung, unter Presence of Mind (2,0 s) alle. Bei den übrigen bleibt er ohne
+Wirkung; dort ist die Deckung mit und ohne Einschub in jedem Zeitfenster gleich. Je Gegner im Mittel über den gemessenen
+Verzug, Zeit ab Beginn des ersten Wirkens:
+
+| Betäubte Sekunden bis | 8 s | 10 s | 12 s | 14 s | 16 s und länger |
+|---|---|---|---|---|---|
+| Sanctus auf Sanctus (GCD 2,5 s) | 3,9 | 5,5 | 6,4 | 6,5 | **7,0** |
+| ein Zauber dazwischen | 3,9 | 5,1 | 6,1 | 6,9 | **7,8** |
+
+Bei GCD 2,4 s sind es 7,2 gegen 8,1 s, unter Presence of Mind (GCD 2,0 s, Wirkzeit 1,2 s) 8,0 gegen 8,5 s. Die Zahlen
+stammen aus `.github/scripts/audit/stun_coverage.py` (Aufruf mit GCD und Wirkzeit), das die Regel GCD für GCD simuliert
+und einen Selbsttest an Folgen aus den Mitschnitten trägt.
+
+Ob der spätere Gewinn ankommt, hängt an der Lebensdauer. Gemessen an 1.396 gefallenen Gegnern aus Rudeln ab drei Zielen:
+Ab dem Beginn des ersten Sanctus leben sie im Median 23 s, 80 % länger als 13 s. Bis zum Fall jedes einzelnen gerechnet,
+bringt der Einschub 6,9 statt 6,3 s (GCD 2,5 s), 7,15 statt 6,45 s (2,4 s) und 7,4 statt 7,2 s (Presence of Mind).
+
+Nach der zweiten Anwendung (2 s) landet der nächste Sanctus ohnehin erst nach deren Ende; ein Einschub dort kostet einen
+GCD und bringt nichts. *Preis des einen Einschubs:* ein Sanctus gegen einen Glare oder den fälligen DoT, bei drei Zielen
+100 Potenz, bei sechs 550, einmal je Kette.
+
+*Gegenthesen.* (1) „Der Grund der Vorgabe ist widerlegt, also entfällt sie.“ Der Grund ja, der Nutzen nicht: Er kommt
+bei 43 % der Gegner und unter Presence of Mind bei allen, über die gemessenen Lebensdauern gemittelt. (2) „Dann halte
+Sanctus nur, wo er vor der Landung träfe.“ Das liefe auf dieselbe Regel hinaus: In einem Rudel ist fast immer ein Gegner
+dabei, dessen Betäubung noch nicht gelandet ist, und ob einer dabei ist, zeigt erst die Landung, die nach der
+Entscheidung kommt. (3) „Frühe Betäubung ist mehr wert, weil dann noch alle leben.“ Eingerechnet: Die Lebensdauern
+zählen jeden Gegner nur bis zu seinem Fall.
 
 ### Warum die Bedingung so lautet, wie sie lautet
 
@@ -2878,13 +2896,11 @@ Verlängern kann sie ihn: Direkt nach einem Sanctus misst die Regel die längste
 überdauert eine fremde die Landung, hält Sanctus einen GCD, obwohl die eigene Betäubung des Rudels vorher endet, und das
 Rudel steht bis zu einen GCD länger unbetäubt (*Offen, mit Preis*, TODO,
 „Einschub nach dem Sanctus: fremde Betäubung verlängert ihn“: Konstruktion: gemessen wird die längste Betäubung, die der
-zuletzt gelandete Sanctus gelegt hat; Preis: der nächste Sanctus fiele in die fremde Betäubung des einen Gegners und
-überschriebe sie, falls eine Betäubung jede andere überschreibt – unbelegt).
+zuletzt gelandete Sanctus gelegt hat; Preis: keiner; trifft der nächste Sanctus in die länger laufende fremde Betäubung, bleibt er bei diesem Gegner ohne Wirkung und verbraucht nichts).
 
 **Gegen die Landung, nicht gegen null.** Die Restzeit der Betäubung wird mit der Zeit verglichen,
 bis die Betäubung eines jetzt begonnenen Sanctus landet: Rest des GCD plus Wirkzeit (`GetCastTime`, angepasst, also
-mit Presence of Mind) plus die gemessene Verzögerung (`StunWatch.LandingDelay`). Gemessen wird die längste laufende Betäubung im Wirkradius — überschrieben
-würde jede, die die Landung überdauert.
+mit Presence of Mind) plus die gemessene Verzögerung (`StunWatch.LandingDelay`). Gemessen wird die längste laufende Betäubung im Wirkradius.
 
 **Die Betäubung, die noch nicht in der Statusliste steht.** Zwischen der Landung eines Sanctus und dem nächsten freien
 GCD liegt nur eine Sekunde (Erholzeit 2,5 s weniger Wirkzeit 1,5 s), unter Presence of Mind 0,8 s; kommt die Statusliste
@@ -2919,8 +2935,7 @@ Projekt etablierten Muster zusammen.
 - *Mindestzahl `StretchHolyMinHostiles`* für die Streckung — Sanctus prüft seine Zielzahl selbst. Die Einstellung gilt
   nur für das Aussetzen bei der Barriere des Dunkelritters.
 
-**Gegen die Landung statt gegen einen GCD.** Die Bedingung „Restzeit der Betäubung > ein GCD“ liefert mit Wirkzeit 1,5 s
-und Erholzeit 2,5 s im Modell dieselbe Deckung (7,0 s, ein Einschub). Gefragt wird gegen die Landung, weil das die Frage
+**Gegen die Landung statt gegen einen GCD.** Die Bedingung „Restzeit der Betäubung > ein GCD“ liefert mit Wirkzeit 1,5 s und Erholzeit 2,5 s ebenfalls einen Einschub an derselben Stelle. Gefragt wird gegen die Landung, weil das die Frage
 seiner Vorgabe ist und unter jeder Wirkzeit stimmt, auch unter Presence of Mind.
 
 
@@ -2943,8 +2958,7 @@ Die Regeln dieses Konzepts nutzen diese Bausteine:
 
 ## Ausgeschlossen
 
-**Nullvariante.** Ausgeschlossen: Die Betäubung überlappte weiter (5,5 statt 7 s je Kette), und der DoT bliebe in der
-Fläche unerreichbar.
+**Nullvariante.** Ausgeschlossen: Ein Teil des Rudels verlöre weiter eine Anwendung (7,0 statt 7,8 s je Gegner), und der DoT bliebe in der Fläche unerreichbar.
 
 **Je Rotation einzeln umsetzen.** Ausgeschlossen: Verstößt gegen die
 Defektklassen-Regel; dasselbe Muster altert je Datei getrennt.
