@@ -1026,7 +1026,7 @@ public partial struct ActionTargetInfo
 		{
 			IBattleChara? critical = null;
 			var criticalHp = uint.MaxValue;
-			var criticalRole = int.MaxValue;
+			var criticalOrder = (Late: true, Time: float.MaxValue, Role: int.MaxValue);
 			foreach (var o in objs)
 			{
 				if (o.IsDead || o.HasStatus(false, StatusHelper.HealingIneffectiveStatus))
@@ -1041,12 +1041,14 @@ public partial struct ActionTargetInfo
 				}
 
 				var hp = o.GetForecastEffectiveHp(instant);
-				var role = TieBreakRank(o);
-				if (critical == null || hp < criticalHp || (hp == criticalHp && role < criticalRole))
+				// At no points left the forecast has cut the time off: the shorter one first, then the role (concept 08, A1277).
+				var (late, time) = hp == 0 ? o.LastMoments(instant) : default;
+				var order = (Late: late, Time: time, Role: TieBreakRank(o));
+				if (critical == null || hp < criticalHp || (hp == criticalHp && order.CompareTo(criticalOrder) < 0))
 				{
 					critical = o;
 					criticalHp = hp;
-					criticalRole = role;
+					criticalOrder = order;
 				}
 			}
 

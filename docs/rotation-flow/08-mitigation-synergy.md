@@ -2425,14 +2425,22 @@ Heilers; wie oft er fällt, ist unbelegt. Die Vorausschau wächst mit der Steilh
 | Tank 90 %, korrigierte Restzeit 6 s (Anteil 0,375 → 34 %) | Heilung fällt erst bei 45 % real, rund 3 s später | Heilung fällt sofort — ein GCD Vorsprung |
 | Tank 44 %, Restzeit 20 s (→ 36 %) · Schwarzmagier 48 %, Restzeit 4 s (→ 3 %) | Tank-Kurzschluss greift bei 44 ≤ 45, der Magier stirbt | Der Magier fällt mit 3 % in die kritische Rangstufe und wird davor abgefangen |
 | Gruppe stabil bei 80 %, kein Nettoabfall | — | — (identisch) |
-| Zwei Mitglieder, beide Restzeit unter der Vorlaufzeit (Anteil 0) | — | Beide auf 0 Punkten; es entscheidet die Rolle: Heiler vor Tank vor Schadensausteiler |
+| Zwei Mitglieder, beide Restzeit unter der Vorlaufzeit (Anteil 0) | — | Beide auf 0 Punkten; es entscheidet die kürzere Restzeit, erst bei gleicher die Rolle: Heiler vor Tank vor Schadensausteiler |
 
-Die letzte Zeile wendet die Rangfolge des Auftraggebers an, die er **bei gleicher Gefährdung** haben will. Der Anteil 0
-schneidet die Restzeit aber ab: Ein Schadensausteiler mit 0,3 s und ein Tank mit 3,7 s stehen beide auf 0 Punkten, und
-die Rolle wählt den Tank, obwohl der Schadensausteiler zuerst stirbt und der Tank Zeit für eine zweite Heilung hätte
-(*Offen*, TODO, „Heilzielwahl: Anteil 0 schneidet die Restzeit ab“: Konstruktion: unter der Vorlaufzeit entscheidet
-zuerst die kürzere korrigierte Restzeit, erst bei gleicher die Rolle; wer vor der Landung jeder Heilung fällt, scheidet
-aus; sie kostet im Kampf nichts).
+**Unter 0 Punkten entscheidet die Zeit** (A1277). Seine Rangfolge der Rollen gilt **bei gleicher Gefährdung**. Der Anteil 0
+sagt nur, dass beide vor der Landung fallen, nicht wer zuerst: Ein Schadensausteiler mit 0,8 s und ein Tank mit 3,7 s
+stehen beide auf 0 Punkten. Nach der Rolle ginge die Heilung an den Tank, der Zeit für eine zweite hätte, und der
+Schadensausteiler stürbe. Die Reihenfolge bei 0 Punkten (`CriticalMember`):
+1. Wer durch einen gemeldeten Treffer fällt (Konzept 07, „Der gemeldete Treffer“), weil seine Zeit am kürzesten ist.
+2. Die übrigen nach korrigierter Restzeit, die kürzeste zuerst, bei gleicher nach der Rolle.
+3. Wer fällt, bevor die Heilung überhaupt beginnen kann: vor dem Ende des laufenden GCD, bei einer Sofortheilung vor dem
+   Ende der Ausführungssperre und eines laufenden Zaubers.
+- *Ausgeschlossen:* Gruppe 3 ganz ausnehmen. Die Restzeit ist eine Schätzung; steht niemand sonst in der kritischen Klasse,
+  ist die Heilung bei ihm richtig. Hinter den anderen kostet sie niemanden.
+- *Falsifikation:* Kein Defekt, weil zwei zugleich unter der Vorlaufzeit selten sind? Selten, aber es ist der Augenblick, in
+  dem die Wahl über ein Leben entscheidet. Option falsch, weil die Schätzung bei kurzen Zeiten streut? Dann gleicht die
+  Wahl zwischen zwei nahen Werten einem Los, wie vorher die Rolle; bei weit auseinander liegenden trägt sie. Nichts ändert
+  sich? Bei einem kritischen Mitglied stimmt das.
 
 **Zwei benannte Ungenauigkeiten.**
 

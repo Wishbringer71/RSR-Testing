@@ -651,7 +651,7 @@ Gesundheitswerte darin sind vorausberechnet (`GetForecast*`, hinter `HealAheadOf
 
 | Rang | Bedingung | Ordnung |
 |---|---|---|
-| 1 | Gefährdungsklasse 1 (Klassentabelle in „Gefährdungsklassen statt einer Kette von Kurzschlüssen“): ungeschützt, effektive Gesundheit ≤ `HealthForDyingTanks` | absolute effektive Punkte, bei Gleichstand Heiler vor Tank vor Schadensausteiler |
+| 1 | Gefährdungsklasse 1 (Klassentabelle in „Gefährdungsklassen statt einer Kette von Kurzschlüssen“): ungeschützt, effektive Gesundheit ≤ `HealthForDyingTanks` | absolute effektive Punkte; bei 0 Punkten die kürzere Restzeit (Konzept 08, „Der Verbraucher: vorausberechnete Gesundheit statt zweiter Mechanismus“); bei Gleichstand Heiler vor Tank vor Schadensausteiler |
 | 2 | der Spieler selbst | ≤ `HealthSelfRatio` (0,40) |
 | 3a | mit `HealTargetByDanger` (ab Werk an): Klassen 2 und 3 (`DangerClassTarget`) | siehe „Gefährdungsklassen statt einer Kette von Kurzschlüssen“ |
 | 3b | ohne: Heiler ≤ `HealthHealerRatio` (0,40), dann Tank ≤ `HealthTankRatio` (0,45), dann niedrigster Prozentsatz | — |

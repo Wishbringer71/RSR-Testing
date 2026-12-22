@@ -40005,6 +40005,15 @@ Schaden einstecken muss. Konzept 21, K8, *Stärkung nur, wo sie wirkt* (Z63); Ko
 - *Vorhersage:* `party-reported-death-seen`: In einer Sitzung mit gemessener Wartezeit steht „reported death: <Schaden> on
   <Job> at …“. `reported-death-ends`: Kein Ausgang nach 10 s oder mehr; sonst endet ein Eintrag nicht.
 
+### A1277 · Heilzielwahl: bei 0 vorausberechneten Punkten entscheidet die Restzeit vor der Rolle (22.12.2026)
+
+- *Defekt:* Fallen zwei Mitglieder vor der Landung einer Heilung, liest die Vorausschau beide mit 0 Punkten, und die Rolle
+  entschied: Ein Schadensausteiler mit 0,8 s verlor gegen einen Tank mit 3,7 s, der Zeit für eine zweite Heilung hatte.
+- *Jetzt:* Bei 0 Punkten zuerst, wer durch einen gemeldeten Treffer fällt, dann die kürzere korrigierte Restzeit, dann die
+  Rolle; wer fällt, bevor die Heilung beginnen kann, steht hinter den anderen, ist aber nicht ausgenommen, weil die
+  Restzeit eine Schätzung ist.
+- *Prüfgrad:* Compile, Prüfskripte; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

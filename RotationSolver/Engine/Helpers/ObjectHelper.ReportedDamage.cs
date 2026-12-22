@@ -51,6 +51,23 @@ public static partial class ObjectHelper
 	}
 
 	/// <summary>
+	/// How long a member the forecast reads at no points has left, to order several of them (concept 08, "Der Verbraucher:
+	/// vorausberechnete Gesundheit statt zweiter Mechanismus", A1277): none under a reported hit, else the corrected time to
+	/// death; late where he falls before a heal of this kind can even begin.
+	/// </summary>
+	internal static (bool Late, float Time) LastMoments(this IBattleChara member, bool instant)
+	{
+		if (member.FallsToReportedHit())
+		{
+			return (false, 0f);
+		}
+
+		var ttk = member.GetCorrectedTTK();
+		return float.IsNaN(ttk) ? (false, float.MaxValue)
+			: (ttk < (instant ? GetInstantHealLeadTime() : DataCenter.DefaultGCDRemain), ttk);
+	}
+
+	/// <summary>
 	/// <see cref="GetEffectiveHp"/> after the reported damage. The report has the barrier taken off already, so nothing of the
 	/// barrier is left to count behind a hit that got through it.
 	/// </summary>

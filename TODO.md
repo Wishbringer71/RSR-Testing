@@ -128,14 +128,6 @@ Ort: Rückhaltung der Gegner-Debuffs (`HoldReprisalForRaidwide`), Bedingung „g
 Nächster Schritt: Bedingung „gedeckt“ am Getroffenen lesen, auf der Ebene aller Rollen; dann Code.
 Konzept 08, „Gegner-Debuffs am Tankbuster und am Raidwide“.
 
-### Heilzielwahl: Anteil 0 schneidet die Restzeit ab · N
-
-Stehen zwei Mitglieder unter der Vorlaufzeit, entscheidet die Rolle statt der Restzeit: Ein Schadensausteiler mit
-0,3 s verliert gegen einen Tank mit 3,7 s und stirbt, obwohl der Tank Zeit für eine zweite Heilung hätte.
-Ort: Vorausschau in der Heilzielwahl (`GetForecastEffectiveHp`, `FindHealTarget`).
-Nächster Schritt: unter der Vorlaufzeit nach korrigierter Restzeit ordnen, wer vor jeder Landung fällt, ausnehmen; dann Code.
-Konzept 08, „Der Verbraucher: vorausberechnete Gesundheit statt zweiter Mechanismus“.
-
 ### Heilung vor Minderung: Minderung ohne Bedingung, dass die Heilung nicht reicht · N
 
 Minderungen fallen auch, wo die Heilung den Fall aufgehalten hätte, und fehlen danach der Streckung; seine Vorgabe
