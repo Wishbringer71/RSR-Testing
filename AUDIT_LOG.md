@@ -40149,6 +40149,17 @@ Schaden einstecken muss. Konzept 21, K8, *Stärkung nur, wo sie wirkt* (Z63); Ko
 - *Nachgezogen:* Konzept 08 (Größenordnung, Einschub, Grenzen), Konzept 10 (Lückentabelle).
 - *Prüfgrad:* Mitschnitte und Modell; am Verhalten von RSR ändert sich nichts.
 
+### A1286 · Dunkelritter: Schwärzeste Nacht wartet auch auf eine anfliegende Betäubung (22.12.2026)
+
+- *Anlass:* Nebenbefund aus A1285: Zwischen dem Treffer eines Sanctus und der Landung seiner Betäubung liegen 2,1 bis
+  2,9 s; in dieser Zeit sah die Regel weder ein Wirken noch einen betäubten Gegner und gab die Barriere frei.
+- *Messung* (281 Barrieren aller Dunkelritter, 28 Mitschnitte): 6 fielen in dieses Fenster, 4 davon liefen ab (sonst 98
+  von 246). Je Fall 3.000 MP ohne Dark Arts.
+- *Jetzt:* `SurveyStuns` zählt einen Gegner ab dem Treffer als betäubt (`StunWatch.StunLeft`). Einziger Leser der Zahl ist
+  `DRK_Reborn.GroupStunRunning`; Tankbuster und niedrige Gesundheit gehen am Halt vorbei.
+- *Preis:* Die Barriere kommt bis zu 7 s später; solange steht das Rudel für 4 s davon still.
+- *Prüfgrad:* Mitschnitte, Compile, Prüfskripte; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

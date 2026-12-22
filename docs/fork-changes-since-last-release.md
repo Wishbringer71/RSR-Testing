@@ -9,6 +9,8 @@ What this release changes in the fight. For the whole distance from upstream, se
   waits to be spent, Dark Missionary now waits as Reprisal already did (barrier on any party member); Oblation on
   yourself and Dark Mind wait while the barrier is on you. Arm's Length for its slow now waits only for a barrier on
   you: it slows only what hits you, so a barrier on another member no longer leaves your own pack unslowed.
+- **The Blackest Night also waits for a stun on its way.** Holy's stun lands 2 to 3 s after the hit. A barrier put
+  up in between stood in a stopped pack and mostly ran out, costing 3000 MP without Dark Arts.
 
 ## Summoner
 

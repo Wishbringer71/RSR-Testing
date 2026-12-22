@@ -255,7 +255,8 @@ public sealed partial class DRK_Reborn : DarkKnightRotation
 	/// look at the same enemies; a wider radius would count enemies that are not hitting anyone.
 	/// </para>
 	/// <para>
-	/// Between two casts of Holy the stun lapses for a moment. The hold carries across that gap
+	/// A stun counts from its hit: it lands 2 to 3 s later, and a barrier put up in between would stand
+	/// in a stopped pack for most of its 7 s. Between two casts of Holy the stun lapses for a moment. The hold carries across that gap
 	/// only while the next stun can be seen coming (concept 10, A215): for one global cooldown after
 	/// the stun ended - the time the white mage needs to begin the next Holy with his next GCD - and
 	/// for as long as a party member is casting Holy or Holy III with this pack in its radius. A gap

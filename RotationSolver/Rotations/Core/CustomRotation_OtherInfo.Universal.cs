@@ -148,7 +148,7 @@ public partial class CustomRotation
 	/// the hostiles inside the radius are stunned.
 	/// </summary>
 	/// <param name="stunnedCount">
-	/// How many are stunned right now. The count is what separates an area stun from a single-target
+	/// How many are stunned, a stun that has hit and not landed yet included. The count is what separates an area stun from a single-target
 	/// one: Holy stops everything within its radius, while Low Blow, Shield Bash and Leg Sweep stop
 	/// exactly one enemy while the rest of a pull keeps hitting. A rule that reacts to "the damage
 	/// stream is interrupted" has to read the share, not the presence, of stunned enemies.
@@ -213,7 +213,8 @@ public partial class CustomRotation
 		public void Count(IBattleChara hostile)
 		{
 			// Any source counts: a stun applied by the tank protects just as well as our own.
-			if (hostile.HasStatus(false, StatusHelper.StunStatus))
+			// One that has hit and not landed yet counts as well: the enemy stops 2 to 3 s later (StunWatch, A1286).
+			if (hostile.HasStatus(false, StatusHelper.StunStatus) || StunWatch.StunLeft(hostile) > 0f)
 			{
 				Stunned++;
 			}

@@ -987,14 +987,6 @@ Nächster Schritt: Herkunft und Herleitung je Konstante; die Obergrenze im Heilm
 Überheilung, gepaart gezählt; dann Code.
 Konzept 08, „Der Grenzwert gilt für den gesamten Schadenseingang“.
 
-### Dunkelritter: Barriere fällt in die anfliegende Betäubung · N
-
-Zwischen dem Treffer eines Sanctus und der Landung seiner Betäubung liegen 2,1 bis 2,9 s. In dieser Zeit wirkt niemand
-mehr, und kein Gegner trägt den Status: Schwärzeste Nacht geht hinaus, steht danach 4 s in einem betäubten Rudel und
-läuft ab, ohne aufgezehrt zu werden (3.000 MP ohne Dark Arts).
-Ort: `DRK_Reborn.GroupStunRunning`, `SurveyStuns` (zählt nur den Status, nicht `StunWatch.StunLeft`).
-Nächster Schritt: anfliegende Betäubungen mitzählen, an den Mitschnitten gegenprüfen. Konzept 10, „Keine Gruppenbetäubung“.
-
 ### Einschub nach dem Sanctus: fremde Betäubung verlängert ihn · N
 
 Überdauert eine fremde Betäubung auf einem Gegner die Landung des nächsten Sanctus, hält Sanctus einen GCD, obwohl die
