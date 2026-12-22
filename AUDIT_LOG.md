@@ -39537,6 +39537,17 @@ Schaden einstecken muss. Konzept 21, K8, *Stärkung nur, wo sie wirkt* (Z63); Ko
 - *Vorhersage* (von Hand, `DefenseTrace.log`): In der ersten Zeile „crucible pace:“ nach einem Kampf liegt der
   Auto-Anteil zwischen 35 und 47 %; Werte wie 9 % oder 87 % kommen dort nicht mehr vor.
 
+### A1249 · Crucible: Bewegungstempo bleibt bei 1/(1 + Tempo), eine Messung im Lauf wäre Zufall (22.12.2026)
+
+- *Anlass:* TODO „Crucible: Bewegungstempo ohne Messung im Kampf gewogen“.
+- *Messung* (26 ACT-Mitschnitte mit Spur, Kämpfe ab 8 s): Schaden aus benannten Aktionen je Minute mit Mystischen
+  Schuhen gegen ohne: Brett 3 0,54 (90 %: 0,37 bis 0,74), Erstes Meisterbrett 0,90 (0,54 bis 1,42); das Modell sagt 0,67.
+  Zehn Kämpfe ohne Unterschied streuen zwischen 0,69 und 1,39.
+- *Entscheidung:* Code unverändert. Die im TODO vorgesehene Messung über die Sitzung ist verworfen, weil ein Lauf zu wenige
+  Kämpfe hat, um eine Wirkung dieser Größe vom Zufall zu trennen. Die Spanne bleibt als Annahme im Konzept 21, *TP,
+  Abklingzeit, Krit-Stärke und Bewegung*.
+- *Prüfgrad:* Messung mit Bootstrap; −20 % Bewegungstempo bleibt ungemessen (zwei Kämpfe).
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

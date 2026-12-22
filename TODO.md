@@ -1543,14 +1543,6 @@ Ort: „Stop casting when the target dies“.
 Nächster Schritt: in seinen Mitschnitten messen, dann Konzept.
 Konzept 18, „Tarnung: Zufallsverzögerungen“.
 
-### Crucible: Bewegungstempo ohne Messung im Kampf gewogen · N
-
-Die Mystischen Schuhe wiegen so viel wie −17,6 % erlittener Schaden, Genji-Rüstung und Streitaxt kosten 13 % Last,
-beides auf einer Schätzung aus zwei Brettern, die keine Messung im Kampf korrigiert.
-Ort: Skala für Ausrüstung, Stufe 4.
-Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
-Konzept 21, „Wirkungen außerhalb der Skala“.
-
 ### Crucible: Schwächezuschlag mit kritischen und gestärkten Treffern gemessen · N
 
 Kritische Treffer und zeitweise Schadensstärkungen gehen in das Verhältnis ein; treffen sie schwache und andere Gegner

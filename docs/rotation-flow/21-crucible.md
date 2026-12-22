@@ -5673,14 +5673,16 @@ fehlenden freien Platz nennt, ließe das bessere Stück liegen.
         Bewegungstempo). Ein langsamerer Satz trägt damit mehr Last, ein schnellerer weniger.
     - *SWOT:* Stärke: Jede Wirkung steht auf einer Messung aus seinen Läufen und im Kampf. Schwäche: Bewegung und
       Erholungsrate stehen auf wenigen Läufen. Chance: Die Messung im Kampf korrigiert die Erholungsrate (ab fünf
-      erwarteten Erholungen). Die Bewegung korrigiert keine Messung: Sie zählt fest mit 1/(1 + Bewegungstempo), auf
-      einer Schätzung aus zwei Brettern, und −20 % ist ungemessen. Mit 52,9 % deiner Last aus benannten Aktionen
-      wiegen die Mystischen Schuhe so viel wie „Damage Taken −17,6 %“, Genji-Rüstung und Streitaxt kosten 13 % Last
-      (meine Rechnung aus den Anteilen unter *Anteile im Tempo: Anfangswert und eigene Messung*). *Offen, mit Preis* (TODO,
-      „Crucible: Bewegungstempo ohne Messung im Kampf gewogen“): Konstruktion: benannte Treffer je Minute mit und ohne
-      getragenes Bewegungstempo je Brett über die Sitzung messen, mit dem Rückfall 1/(1 + Bewegungstempo) bis zu einer
-      Mindestzahl Minuten. Preis: bis zu dieser Mindestzahl wie heute. Bedrohung: Spielt er später mit mehr Erfahrung,
-      rechnet das Modell die Bewegung zu hoch; die Bewegung wiegt aber nur den Teil der Last aus benannten Aktionen.
+      erwarteten Erholungen). Die Bewegung zählt fest mit 1/(1 + Bewegungstempo), bei +50 % also 0,67 (A1249). In den 26
+      Mitschnitten mit Spur (22.12.2026), je Kampfminute mit gegen ohne die Schuhe: benannte Treffer auf Brett 3 0,35
+      (20 gegen 58 Kämpfe; 90-%-Bereich 0,21 bis 0,53), auf dem Ersten Meisterbrett 0,56 (6 gegen 141; 0,36 bis 0,87);
+      Schaden daraus 0,54 (0,37 bis 0,74) und 0,90 (0,54 bis 1,42). Die 0,67 liegen beim Schaden in beiden Bereichen;
+      der Schaden zählt, weil die Treffer, die bleiben, die schweren sind. −20 % ist weiter kaum gemessen (zwei Kämpfe).
+      Bei 40 % Auto-Anteil wiegen die Mystischen Schuhe so viel wie „Damage Taken −20 %“, Genji-Rüstung und Streitaxt
+      kosten 15 % Last. Verworfen: eine Messung im Lauf, die den Wert korrigiert. Zehn Kämpfe derselben Bretter ohne
+      jeden Unterschied in der Ausrüstung streuen gegen dreißig andere schon zwischen 0,69 und 1,39; eine
+      Korrektur folgte dem Zufall und kaufte oder verkaufte die Schuhe nach ihm. Bedrohung: Mit mehr Erfahrung weichst
+      du auch ohne Schuhe aus; das Modell wiegt sie dann zu hoch, aber nur auf der Last, die dann noch gemessen wird.
     - *Gegenthese:* „Der Schaden je TP aus der Hieblawine unterschätzt die Instinktaktionen bei 250 TP.“ Zutreffend
       für Rudel, in denen die Äxte warten (A889). Der Wert ist eine Untergrenze; er überschätzt keinen Kauf.
     - *Falsifikation, ausgeliefert und nichts ändert sich?* Ohne Kampf seit dem Laden fehlen TP und Nutzungen; dann
