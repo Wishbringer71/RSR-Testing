@@ -173,12 +173,18 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 		// Not while Snarl has the familiar taking your damage (Crucible): then it is the one sparing you.
 		HornOrder? swapTo = null;
 		var why = "you are in danger";
+		var brings = "heals, protects or stops your attackers";
 		if (HornBySituation && InCombat && ActiveBattlehorn != 0 && !HornIsSafe((HornOrder)ActiveBattlehorn)
 			&& !StatusHelper.PlayerHasStatus(false, StatusID.Covered_2413))
 		{
 			if (InDanger && FirstSafeReadyHorn() is { } ready)
 			{
 				swapTo = ready;
+			}
+			else if (InDanger && KeptOn((HornOrder)ActiveBattlehorn) == HornKept.Neither && FirstAccuracyHornInstead() is { } weaker)
+			{
+				swapTo = weaker;
+				brings = "lowers your attackers' accuracy";
 			}
 			// Not in danger yet, so the familiar out first spends its One with Nature - unless its Release is the retreat.
 			else if ((!WaitsForNature(EffectiveNature((HornOrder)ActiveBattlehorn))
@@ -198,14 +204,14 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 				&& EffectiveNature((HornOrder)ActiveBattlehorn) == OneWithNatureOrder.Tempered && TemperedReleaseNow(out act))
 			{
 				TraceHorn($"{(HornOrder)ActiveBattlehorn} ({CurrentPet}) leaves by its Release: {why}, {safe}"
-					+ $" ({PetOnHorn(safe)}) heals, protects or stops your attackers");
+					+ $" ({PetOnHorn(safe)}) {brings}");
 				return true;
 			}
 
 			if (PartingBlowPvE.CanUse(out act))
 			{
 				TraceHorn($"{(HornOrder)ActiveBattlehorn} ({CurrentPet}) leaves by Parting Blow: {why}, {safe}"
-					+ $" ({PetOnHorn(safe)}) heals, protects or stops your attackers");
+					+ $" ({PetOnHorn(safe)}) {brings}");
 				return true;
 			}
 		}
@@ -1273,15 +1279,13 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 
 		// C1 (concept 01, A491): a Release that stops every enemy of a pack attacking you protects like one that lowers
 		// the damage you take.
-		// K5 stage 2 (A644): one that lowers their accuracy by a stated figure, where it lands, too.
-		return SafeBy(familiar, EffectiveNature(horn), StopsAttackers(familiar, CurrentTarget) || LowersAttackersAccuracy(familiar),
+		return SafeBy(familiar, EffectiveNature(horn), StopsAttackers(familiar, CurrentTarget),
 			BattlehornMasteryIiTrait.EnoughLevel || !TemperedReleasePvE.Cooldown.IsCoolingDown,
 			BattlehornMasteryIiiTrait.EnoughLevel || !BorrowPvE.Cooldown.IsCoolingDown);
 	}
 
 	// Whether `familiar` heals or protects you on a horn that spends One with Nature on `nature`: its Trick heals, once the
-	// player has Trick, or the action the horn spends it on heals, protects, or holds the attackers off (`stops`: stops
-	// them, or lowers their accuracy by a stated figure - K5 stage 2, A644), as far as that action comes with the call. One
+	// player has Trick, or the action the horn spends it on heals, protects, or holds the attackers off (`stops`), as far as that action comes with the call. One
 	// judgement for B2 in a fight and B5 before it.
 	private bool SafeBy(FamiliarProfile familiar, OneWithNatureOrder nature, bool stops, bool releaseComes, bool borrowComes)
 	{
@@ -1357,6 +1361,11 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 			// A636: one that heals or protects is back within a GCD - another called now would be sent off for it at once,
 			// its horn spent for a second.
 			return false;
+		}
+		else if (InDanger && FirstAccuracyHornInstead() is { } weaker)
+		{
+			chosen = weaker;
+			why = AccuracyReason;
 		}
 		else if (InCombat && FirstPackStopperReadyHorn() is { } stopper)
 		{
@@ -1438,7 +1447,7 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 		// W1 keeps a horn's 1 s cast out of the next GCD; a horn called in danger may run into it (A486): a fraction of a
 		// GCD against the healing or protecting familiar up to a GCD sooner.
 		var clipping = IBaseAction.IgnoreClipping;
-		IBaseAction.IgnoreClipping = clipping || why == DangerReason;
+		IBaseAction.IgnoreClipping = clipping || why is DangerReason or AccuracyReason;
 		bool pressed;
 		try
 		{
@@ -1807,17 +1816,20 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 	// A familiar on a horn, as the choice weighs it; on a Crucible board with the share of its HP left (1 elsewhere).
 	// A637: `Lasts` - its HP stand above the largest loss of one use measured on this board (always outside the Crucible).
 	private readonly record struct HornOption(BeastmasterPet Pet, bool Safe, bool Fitting, float Damage, bool TrickHeals,
-		float Health = 1f, int Rank = 0, bool Interrupts = false, bool Lasts = true);
+		float Health = 1f, int Rank = 0, bool Interrupts = false, bool Lasts = true, bool LowersAccuracy = false);
 
 	// The order of the choice (concept 01, B5): the required familiars that heal or protect; among them the kind that
 	// covers this fight best; the most damage; after a danger in this area more that heal or protect; his familiars on
 	// their horns; more that heal or protect; more whose Trick heals. A637: before the damage, more that outlast a use.
 	private readonly record struct HornPlanScore(int Required, int Fitting, float Damage, int SafeAfterDanger, int Kept,
-		int Safe, int TrickHeals, float Health, int Rank = 0, int Interrupt = 0, int Lasting = 0) : IComparable<HornPlanScore>
+		int Safe, int TrickHeals, float Health, int Rank = 0, int Interrupt = 0, int Lasting = 0,
+		int Accuracy = 0) : IComparable<HornPlanScore>
 	{
 		public int CompareTo(HornPlanScore other)
 		{
 			var order = Required.CompareTo(other.Required);
+			// C4 (A1239): a required place none that heals or protects fills goes to one that lowers the enemies' accuracy.
+			order = order != 0 ? order : Accuracy.CompareTo(other.Accuracy);
 			order = order != 0 ? order : Fitting.CompareTo(other.Fitting);
 			// K4 (A587): before a fight with an enemy kind seen casting interruptibly, a Soul Crush ready to stop it.
 			order = order != 0 ? order : Interrupt.CompareTo(other.Interrupt);
@@ -2763,10 +2775,11 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 		var fitting = (a.Fitting ? 1 : 0) + (b.Fitting ? 1 : 0) + (c.Fitting ? 1 : 0);
 		var kept = (a.Pet == current[I] ? 1 : 0) + (b.Pet == current[II] ? 1 : 0) + (c.Pet == current[III] ? 1 : 0);
 		var healers = (a.TrickHeals ? 1 : 0) + (b.TrickHeals ? 1 : 0) + (c.TrickHeals ? 1 : 0);
+		var accuracy = (a.LowersAccuracy && a.Lasts ? 1 : 0) + (b.LowersAccuracy && b.Lasts ? 1 : 0) + (c.LowersAccuracy && c.Lasts ? 1 : 0);
 		var interrupts = a.Interrupts || b.Interrupts || c.Interrupts ? 1 : 0;
 		return new HornPlanScore(Math.Min(safe, required), required > 0 ? Math.Min(fitting, 1) : 0,
 			a.Damage + b.Damage + c.Damage, _dangerInArea ? safe : 0, kept, safe, healers, a.Health + b.Health + c.Health,
-			a.Rank + b.Rank + c.Rank, interrupts, lasting);
+			a.Rank + b.Rank + c.Rank, interrupts, lasting, Math.Min(accuracy, Math.Max(0, required - safe)));
 	}
 	#endregion
 

@@ -39398,6 +39398,20 @@ Schaden einstecken muss. Konzept 21, K8, *Stärkung nur, wo sie wirkt* (Z63); Ko
   you“. Von Hand: In der Gefahr mit heilendem Begleiter steht „healing Trick of … goes first“; am ACT-Mitschnitt trifft
   dich in den 15 s eines Schuppenpanzers öfter Magie als in drei von 13 Fällen.
 
+### A1239 · Beastmaster: gesenkte Treffsicherheit zählt erst, wo kein Begleiter heilt, schützt oder stoppt (22.12.2026)
+
+- *Anlass:* TODO „Beastmaster: gesenkte Treffsicherheit zählt gleichrangig als Schutz“.
+- *Befund:* Sticky Tongue und Ultrasonics (−10 % Treffsicherheit, Schaden dagegen unbelegt) galten in B2, B5 und im
+  Hornfenster als gleich gut wie ein Entfesseln, das jeden Treffer mindert; bei zwei bereiten Hörnern entschied die
+  eingestellte Reihenfolge.
+- *Behebung:* Rang `HornKept.LowersAccuracy` zwischen „weder noch“ und „schützt“ (`BST_Reborn.Healing.cs`); in der Gefahr
+  kommt ein solcher Begleiter nur, wenn keiner, der heilt, schützt oder stoppt, bereit ist oder binnen eines GCD
+  zurückkommt; in der Belegung füllt er nur einen verlangten Platz, den keiner von ihnen füllt
+  (`HornPlanScore.Accuracy`). Konzept 01, C4; Konzept 21, K5, Stufe 2.
+- *Prüfgrad:* Compile, Prüfskripte; Laufzeit offen.
+- *Vorhersage* (von Hand, `DefenseTrace.log`): Einer Zeile „called: … it lowers your attackers' accuracy“ geht im selben
+  Augenblick kein bereites Horn voraus, dessen Begleiter heilt oder schützt.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

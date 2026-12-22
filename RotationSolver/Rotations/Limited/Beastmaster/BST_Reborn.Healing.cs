@@ -8,14 +8,49 @@ public sealed partial class BST_Reborn
 	private enum HornKept : byte
 	{
 		Neither,
+		LowersAccuracy,
 		Protecting,
 		Healing,
 	}
 
 	private HornKept KeptOn(HornOrder horn)
 	{
-		return TrickHealsOnHorn(horn) ? HornKept.Healing : HornIsSafe(horn) ? HornKept.Protecting : HornKept.Neither;
+		return TrickHealsOnHorn(horn) ? HornKept.Healing
+			: HornIsSafe(horn) ? HornKept.Protecting
+			: LowersAccuracyOnHorn(horn) ? HornKept.LowersAccuracy
+			: HornKept.Neither;
 	}
+
+	// C4 (A644, A1239): the horn's Release comes with the call and lowers the attackers' accuracy by a stated figure, where
+	// it lands. How much damage that keeps off no source says, so it counts only where nothing that heals or protects does.
+	private bool LowersAccuracyOnHorn(HornOrder horn)
+	{
+		return FamiliarOf(PetOnHorn(horn)) is { } familiar && EffectiveNature(horn) == OneWithNatureOrder.Tempered
+			&& (BattlehornMasteryIiTrait.EnoughLevel || !TemperedReleasePvE.Cooldown.IsCoolingDown)
+			&& LowersAttackersAccuracy(familiar);
+	}
+
+	// C4 in danger: the first ready horn that lowers the attackers' accuracy, while none that heals or protects is ready or
+	// back within a GCD.
+	private HornOrder? FirstAccuracyHornInstead()
+	{
+		if (FirstSafeReadyHorn() != null || SafeHornReadyWithin(DataCenter.DefaultGCDTotal))
+		{
+			return null;
+		}
+
+		foreach (var horn in ConfiguredHornOrder())
+		{
+			if (HornReady(horn) && LowersAccuracyOnHorn(horn))
+			{
+				return horn;
+			}
+		}
+
+		return null;
+	}
+
+	private const string AccuracyReason = "you are in danger, it lowers your attackers' accuracy and none that heals or protects is ready";
 
 	// The familiar out heals you with its Trick, and you need it: you are in danger, or without it you would fall before
 	// relief comes (A636).

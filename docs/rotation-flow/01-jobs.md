@@ -3519,17 +3519,24 @@ situation" ordnet die bereiten Hörner nach Lage.
     dann draußen, oder B2 schickt ihn für einen sicheren Begleiter weg. Preis: der Schadensbonus kommt später.
   - *C4 – Gesenkte Treffsicherheit zählt als Schutz, wo sie beziffert ist* (A644). Zwei Entfesseln nennen eine Zahl:
     Sticky Tongue (Karpfenkröte, „Reduces target's accuracy by 10%", 44996) und Ultrasonics (Fledermaus,
-    „Reduces targets' accuracy by 10%", 44972; ActionTransient, xivapi v2, 07.11.2026). Ein solches Entfesseln zählt in
-    B2 und B5 wie eines, das schützt: Die getroffenen Gegner treffen laut Wirktext um 10 % schlechter. Im Crucible nur
-    gegen Gegner, die Blind nicht abwehren (Konzept 21, „K5 – Zustände“, Stufe 2). Wie viel Schaden das abhält, nennt
-    keine Quelle: Gesenkte Treffsicherheit mindert nur Angriffe, die verfehlen können, und höchstens um ihren Anteil; ob
-    Flächen und Zauber der Gegner verfehlen können, ist unbelegt. Eine Schadensminderung wie Water Wall (magische
-    Verwundbarkeit −20 %) mindert jeden Treffer ihrer Art. *Im Kampf:* Steht in der Gefahr vor einem Rudel kein
-    Begleiter bereit, der heilt, schützt oder stoppt, nimmt die Wahl einen mit Ultrasonics oder Sticky Tongue als den
-    verlangten schützenden; ohne C4 zählte er nur mit seinem Schaden, und das Horn bliebe ohne Schutz. *Offen, mit
-    Preis* (TODO, „Beastmaster: gesenkte Treffsicherheit zählt gleichrangig als Schutz“): Konstruktion: Sie zählt in B2,
-    B5 und im Hornfenster des Crucible erst, wo kein Begleiter bereit ist, der heilt, schützt oder stoppt; Preis:
-    keiner, wo sie der einzige Schutz ist, sonst kommt ihr Begleiter nach dem schützenden.
+    „Reduces targets' accuracy by 10%", 44972; ActionTransient, xivapi v2, 07.11.2026). Die getroffenen Gegner treffen
+    laut Wirktext um 10 % schlechter; wie viel Schaden das abhält, nennt keine Quelle: Es mindert nur Angriffe, die
+    verfehlen können, und höchstens um ihren Anteil; ob Flächen und Zauber der Gegner verfehlen können, ist unbelegt.
+    Eine Schadensminderung wie Water Wall (magische Verwundbarkeit −20 %) mindert jeden Treffer ihrer Art. Ein solches
+    Entfesseln steht deshalb zwischen „schützt“ und „schützt nicht“ (A1239): In B2 kommt sein Begleiter, wenn keiner, der
+    heilt, schützt oder stoppt, bereit ist oder binnen eines GCD zurückkommt; in B5 und im Hornfenster des Crucible
+    füllt er einen verlangten schützenden Platz nur, wo keiner von ihnen dafür da ist; in B3 bleibt bei gleichem Wert
+    zuerst der heilende, dann der schützende, dann er. Im Crucible zählt es nur gegen Gegner, die Blind nicht abwehren
+    (Konzept 21, „K5 – Zustände“, Stufe 2).
+    - *Im Kampf:* Zwei Hörner sind in der Gefahr bereit, Karpfenkröte und ein Begleiter mit Water Wall, die Karpfenkröte
+      steht in der Reihenfolge vorn. Gleichrangig gezählt kam sie, und du nahmst jeden Zauber ungemindert; jetzt kommt
+      der schützende. Ist nur sie bereit, kommt sie weiter.
+    - *Optionen:* (0) gleichrangig: verdrängt belegten Schutz durch unbelegten. (A) gar nicht zählen: In der Gefahr ohne
+      anderen Schutz entschiede der Schaden. (B) gebaut. *Preis:* keiner, wo sie der einzige Schutz ist, sonst kommt ihr
+      Begleiter nach dem schützenden. *Falsifikation:* (1) *Kein Defekt:* widerlegt, wo beide bereit sind. (2) *Option
+      falsch:* Hielten 10 % Treffsicherheit mehr ab als der andere Schutz, stünde sie zu Recht vorn; gegen −20 % auf
+      jeden Treffer kann sie das nicht, gegen eine Barriere nur in einem langen Kampf. (3) *Ausgeliefert, und nichts
+      ändert sich?* Ohne Karpfenkröte und Fledermaus; die Fledermaus zählt ab Stufe 8 über ihre heilende Dressur.
   - *Unverändert, mit Grund:*
     - Gruppenstärkung (King's Will, Frozen Heart, Scamper) und Verwundbarkeit oder Resistenz am Gegner: zeitlich
       ausrichten bringt zwischen −1,8 und +1,3 % (B4, verworfen).

@@ -225,6 +225,8 @@ What this release changes in the fight. For the whole distance from upstream, se
 - **Scaleskin waits for magic.** Its barrier takes magic only; it now goes when a magic hit reaches you or an enemy
   attacking you is known to hit with magic, instead of at any attack.
 - **A stunning familiar also protects against a single enemy** when that enemy is known to be open to it.
+- **Lowered accuracy ranks below real protection.** A familiar whose release only lowers the enemies' accuracy is called in
+  danger, or put on a horn for safety, only when none that heals, protects or stops the enemies is available.
 
 ## Deep dungeons
 

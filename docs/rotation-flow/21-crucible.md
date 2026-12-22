@@ -766,7 +766,7 @@ alles ab außer Poison, Blind oder Heavy.
   die gelernte Immunität (`StunWatch`). *Gegenthese 2:* Das Blatt irrt. Die gelernte Immunität bleibt daneben; ein
   Gegner, den das Blatt offen nennt und der doch abwehrt, fällt nach dem ersten Versuch heraus.
 - *Gebaut, Stufe 2 (A644) – gesenkte Treffsicherheit nur gegen Anfällige:* Sticky Tongue und Ultrasonics zählen in B2,
-  B5 und im Hornfenster (K6) wie ein Entfesseln, das schützt (Konzept 01,
+  B5 und im Hornfenster (K6) nach einem Entfesseln, das schützt, und vor einem ohne Schutz (A1239; Konzept 01,
   „C4 – Gesenkte Treffsicherheit zählt als Schutz, wo sie beziffert ist“; `XBMPet` führt beide Begleiter als
   `InflictsBlind`). Im Crucible zählt es nur, wenn kein Gegner des Kampfes (vor ihm) bzw. keiner der kämpfenden Gegner
   (in ihm) laut `BNpcResist` Blind abwehrt. *Im Kampf:* Vor einem Rudel aus Gegnern, die Blind nicht abwehren, und

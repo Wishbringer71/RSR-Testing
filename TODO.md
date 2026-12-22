@@ -1530,14 +1530,6 @@ Ort: Kaderempfehlung im Crucible (K7, Gattungen aus BossModReborn).
 Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
 Konzept 21, „K7 – Kader vor dem Brett“.
 
-### Beastmaster: gesenkte Treffsicherheit zählt gleichrangig als Schutz · N
-
-Ultrasonics und Sticky Tongue zählen in der Hornwahl wie ein Schutzentfesseln, obwohl unbelegt ist, wie viel Schaden
-10 % Treffsicherheit abhält; sie können einen Begleiter verdrängen, der jeden Treffer seiner Art mindert.
-Ort: Hornwahl des Beastmaster (B2, B5) und Hornfenster im Crucible (K5, Stufe 2).
-Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
-Konzept 01, „C4 – Gesenkte Treffsicherheit zählt als Schutz, wo sie beziffert ist“; Konzept 21, „K5 – Zustände“.
-
 ### Crucible: Elementarschutz nach den Aktionen des Blatts · N
 
 Formic Pheromones und Strut zählen im Crucible nie als Schutz, obwohl das Blatt die Aktionen jedes Gegners nennt und
