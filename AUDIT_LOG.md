@@ -39319,6 +39319,20 @@ Schaden einstecken muss. Konzept 21, K8, *Stärkung nur, wo sie wirkt* (Z63); Ko
   `save-refused-ends` (danach „written on attempt …“). Nicht wirksam wäre: „exception: UnauthorizedAccessException“ neben
   einer verweigerten Speicherung.
 
+### A1234 · Crucible: Augentropfen unter einem Gegenstandsbonus nur ohne getragenen Weg oder als Heilung (22.12.2026)
+
+- *Anlass:* TODO „Crucible: Augentropfen gegen Blind kosten Sparsamkeit ohne Sicherheitsgewinn“.
+- *Befund am Code:* Der Schritt gegen Blind fragte nicht nach dem Gegenstandsbonus; er kostete 750 Punkte, bei zehn
+  gehaltenen Gegenständen 1.750, für höchstens 15 s bessere Trefferquote. Wirktext (`XBMItem` 83 und 85, xivapi v2): Augentropfen
+  und Gegengift heilen 25 % „upon success“, also nur, solange der Zustand steht; RSR zählte diese Heilung nirgends.
+- *Gemessen:* Blind (5381, 5389) zwölfmal in 18 Mitschnitten bis 16.12.2026, je 15 s, nie auf dem Spieler.
+- *Behebung:* Augentropfen gehen unter einem Bonus wie Schaden und Stärkung (`NonSafetyItemsGo`); unter der
+  Trankschwelle heilt ein Mittel, dessen Zustand steht, vor dem Heilgegenstand (`CureThatHeals`), wenn es über die Schwelle
+  hebt oder keiner da ist. Konzept 21, K8 Regel 2, K15 „Kein Gegenstand“.
+- *Prüfgrad:* Compile, Prüfskripte; der Fall steht in keinem Mitschnitt.
+- *Vorhersage (von Hand):* Zwischen „crucible score: items kept for …“ und „items go again“ steht kein Einsatz mit „against
+  blindness“; nicht wirksam wäre ein solcher Einsatz dort.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

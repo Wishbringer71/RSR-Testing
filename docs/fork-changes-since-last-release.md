@@ -206,6 +206,9 @@ What this release changes in the fight. For the whole distance from upstream, se
   piece bought in the open shop or chosen by an earlier trade of the same list.
 - **Item rule 7 protects the familiar against a measured aimed hit too**, and gear sold off no longer revives an
   empty-handed bonus already lost.
+- **Eye drops no longer cost the score's item bonus for nothing.** Blind only lowers your accuracy; while an item bonus
+  stands and you carry the way, the drops stay. Below your potion line they heal a quarter of your HP while Blind stands,
+  and an antidote does while Poison stands, so that cure now goes before a healing item that still works later.
 
 ## Deep dungeons
 

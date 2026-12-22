@@ -294,14 +294,6 @@ Ort: Verzögerung der Reinigung.
 Nächster Schritt: Loop zur Konstruktion im Konzept, dann Code.
 Konzept 18, „Tarnung: Zufallsverzögerungen“.
 
-### Crucible: Augentropfen gegen Blind kosten Sparsamkeit ohne Sicherheitsgewinn · N
-
-Ein Blind auf dem Spieler lässt die Augentropfen als unmittelbare Gefahr gehen und kostet Sparsamkeit (750), bei
-zehn gehaltenen Gegenständen auch Sammelleidenschaft, obwohl Blind nur die Trefferquote senkt.
-Ort: Gegenstandsschritt, unmittelbare Gefahr (K15, „Kein Gegenstand“).
-Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
-Konzept 21, „K15 – Punkte der Bewertung“.
-
 ### Crucible: Horn der Rückkehr verwirkt Sparsamkeit ohne Abwägung · N
 
 Fällt ein Schadensbegleiter, während Sparsamkeit steht und der Weg getragen ist, belebt RSR ihn mit dem Horn und

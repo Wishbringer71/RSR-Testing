@@ -117,7 +117,7 @@ public partial class BeastmasterRotation
 		RegexOptions.CultureInvariant);
 	private static readonly Regex GrantsReraise = new(@"^Grants Reraise to self\..*?(?<share>\d+)% chance of automatic revival",
 		RegexOptions.CultureInvariant | RegexOptions.Singleline);
-	private static readonly Regex Cures = new(@"^Instantly cures most instances of (?<ailment>poison|blindness) for self",
+	private static readonly Regex Cures = new(@"^Instantly cures most instances of (?<ailment>poison|blindness) for self(?: or familiar, restoring (?<share>\d+)% of maximum HP upon success)?",
 		RegexOptions.CultureInvariant);
 	private static readonly Regex GrantsStatus = new(@"^Grants (?:\w+ stacks of )?(?<status>[A-Z][\w' -]*?) to self(?: or familiar)?\.",
 		RegexOptions.CultureInvariant);
@@ -242,7 +242,7 @@ public partial class BeastmasterRotation
 			else if (Cures.Match(text) is { Success: true } cure)
 			{
 				items[id] = new CrucibleItem(cure.Groups["ailment"].Value == "poison" ? CrucibleItemKind.CurePoison
-					: CrucibleItemKind.CureBlindness, 0f, false, name);
+					: CrucibleItemKind.CureBlindness, Share(cure, out var cureHeals) ? cureHeals : 0f, false, name);
 			}
 			else if (GrantsStatus.Match(text) is { Success: true } grants && ProtectionKind(text, out var kind, out var mitigates))
 			{
@@ -583,8 +583,13 @@ public partial class BeastmasterRotation
 
 		if (InCombat && hp < line)
 		{
-			slot = BestHeal(crucible, hp, line, withTonic: true);
-			why = $"at {hp:P0} HP (line {line:P0})";
+			slot = CureThatHeals(crucible, player, hp, line, out var cures);
+			if (slot < 0)
+			{
+				slot = BestHeal(crucible, hp, line, withTonic: true);
+			}
+
+			why = $"at {hp:P0} HP (line {line:P0}){cures}";
 		}
 
 		// A695 (K15): just before the final fight ends, the familiar out to full while every other one of the team is -
@@ -639,7 +644,8 @@ public partial class BeastmasterRotation
 			why = "against poison";
 		}
 
-		if (slot < 0 && InCombat && PlayerHasStatusNamed(player, "Blind"))
+		// A1234: Blind lowers only the player's accuracy - under an item bonus its cure waits like damage and buffs.
+		if (slot < 0 && InCombat && PlayerHasStatusNamed(player, "Blind") && NonSafetyItemsGo(player))
 		{
 			slot = FirstOf(crucible, CrucibleItemKind.CureBlindness);
 			why = "against blindness";
@@ -1921,6 +1927,27 @@ public partial class BeastmasterRotation
 		}
 
 		return best;
+	}
+
+	// K8, rule 2 (A1234): the cure for an ailment on the player heals only while the ailment stands - below the line it goes
+	// before a healing item, which still heals later, where it lifts to the line or none is held.
+	private static unsafe int CureThatHeals(InstanceContentCrucibleOfTheUnbroken* crucible, IBattleChara player, float hp, float line,
+		out string cures)
+	{
+		cures = string.Empty;
+		for (var slot = 0; slot < crucible->Inventory.Length; slot++)
+		{
+			var ailment = TryItem(crucible, slot, CrucibleItemKind.CurePoison, out var item) ? "Poison"
+				: TryItem(crucible, slot, CrucibleItemKind.CureBlindness, out item) ? "Blind" : string.Empty;
+			if (ailment.Length > 0 && item.Value > 0f && PlayerHasStatusNamed(player, ailment)
+				&& (hp + item.Value >= line || BestHeal(crucible, hp, line, withTonic: true) < 0))
+			{
+				cures = $", {ailment} stands on you: its cure heals {item.Value:P0}";
+				return slot;
+			}
+		}
+
+		return -1;
 	}
 
 	// A577: the healing items held, any of them - the last one stays for the player.

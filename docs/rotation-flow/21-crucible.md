@@ -1791,7 +1791,8 @@ Einsatz über das ganze Brett: „Plätze über das Brett“.
   - Sand der Zeit („Grants Sandstill to self … Returns you to the moment combat commences upon incapacitation", nur
     außerhalb des Kampfes).
   - Bestien-Heiltranksammlung („Auto-potion: Restores 40% of HP automatically when HP falls below 50%", 150 s).
-  - Bestien-Gegengift und Bestien-Augentropfen (heilen Gift und Blindheit und 25 % LP).
+  - Bestien-Gegengift und Bestien-Augentropfen (`XBMItem` 83, 85) heilen Gift und Blindheit und 25 % LP, die LP aber nur,
+    wenn sie den Zustand beseitigen – also nur, solange er steht.
   - Schutz: Bestien-Verhärtungsmittel („Grants Tough Skin to self or familiar … Reduces damage taken by 20%", 60 s),
     Grimoire der Unantastbarkeit („five stacks of Blink … Nullifies most physical attacks", 120 s), Grimoire der
     Reflexion („Grants Reflect … Reflects most magic attacks back at the caster", 30 s).
@@ -1834,7 +1835,7 @@ Einsatz über das ganze Brett: „Plätze über das Brett“.
   Ob die Bestien-Heilmittelsammlung einen davon heilt, sagt keine Quelle („status ailment", unbelegt).
 - *Wann, einer zur Zeit, in dieser Reihenfolge* (erste Einstellung, außer 12 und 13). Solange ein Gegenstandsbonus auf
   dem Spiel steht und du den Weg bis einschließlich Endkampf trägst, gilt jede Regel nur, wo sie unmittelbare Gefahr
-  abwendet (K15, „Kein Gegenstand“): Heilung unter der Trankschwelle, Mittel gegen Gift und Blindheit, Schutz und
+  abwendet (K15, „Kein Gegenstand“): Heilung unter der Trankschwelle, Mittel gegen Gift, Schutz und
   Elementschutz gegen einen angekündigten Treffer, der dich unter die Trankschwelle brächte, Heilung und Schutz des
   Begleiters, der vor dem nächsten Webfenster fiele, und der Wurf, der ihn dann rettet (13, *Der Begleiter vor dem
   Wert*, *Unter einem Gegenstandsbonus*). Schaden, Stärkung und Heilung, die keiner mehr braucht, gehen dann
@@ -1876,7 +1877,11 @@ Einsatz über das ganze Brett: „Plätze über das Brett“.
      Schatz zählen sie (eine Skala, K13); die Beute nimmt sie, solange Plätze frei sind. *Preis:* Das Blutsaugerserum
      (10 % des eigenen Schadens als LP, 60 s) bleibt ohne Heilwert: Wie viel es heilt, hängt an deinem Schaden in den
      60 s, und K8 setzt es nicht gezielt gegen eine Gefahr ein (unbelegt, welcher Anteil dabei herauskäme).
-  2. Im Kampf gegen Gift oder Blindheit auf dir das passende Mittel.
+  2. Im Kampf gegen Gift oder Blindheit auf dir das passende Mittel (A1234): Gift kostet LP, sein Mittel geht sofort. Blind
+     senkt nur deine Trefferquote; die Augentropfen gehen sofort, solange kein Gegenstandsbonus auf dem Spiel steht, sonst
+     wie Schaden und Stärkung. Unter der Trankschwelle heilt ein Mittel, dessen Zustand auf dir steht, seine 25 % und
+     geht vor dem Heilgegenstand, wenn es über die Schwelle hebt oder keiner da ist: Es taugt nur jetzt, der
+     Heilgegenstand auch später.
   3. Steht kein Reraise, die stärkere Bestien-Lebensfeder, im Kampf und außerhalb. Ihr Wirktext nennt keine Dauer, also
      gilt sie bis zu einem Fall. Geht Reraise, ohne dass du fielst, schreibt die Spur das, und von da an kommt eine
      Lebensfeder nur noch gegen einen Boss. Als gegangen zählt nur, was RSR im selben Lauf lückenlos gesehen hat (A714):
@@ -4806,15 +4811,22 @@ ohne Ausrüstung.
     trägt er beide Bretter erst vor dem Endkampf – dort entfallen Rast, Futter und Käufe; mehr ändert sich, sobald
     seine Begleiter den Rang des Bretts erreichen.
 - *Kein Gegenstand (750; „Sparsamkeit", `XBMScoreBonus` 15, gebaut A689):*
-  - *Unmittelbare Gefahr* geht vor und bleibt ungeschmälert: Heilung unter der Trankschwelle, Mittel gegen Gift und
-    Blindheit, Schutz gegen einen angekündigten Treffer, der ihn unter die Trankschwelle brächte, Heilung und Schutz
+  - *Unmittelbare Gefahr* geht vor und bleibt ungeschmälert: Heilung unter der Trankschwelle, Mittel gegen Gift,
+    Schutz gegen einen angekündigten Treffer, der ihn unter die Trankschwelle brächte, Heilung und Schutz
     des Begleiters, der vor dem nächsten Webfenster fiele. Blind (Status 5381, 5389:
     „Encroaching darkness is lowering accuracy.“) senkt nur deine Trefferquote und gefährdet niemanden; der Laden
-    führt es deshalb nicht als Sicherheitszustand (K10, „Laden, gebaut“). *Offen, mit Preis* (TODO,
-    „Crucible: Augentropfen gegen Blind kosten Sparsamkeit ohne Sicherheitsgewinn“): Konstruktion: Augentropfen gegen
-    Blind gehen bei erhaltenem Bonus nur wie Schaden und Stärkung, wenn belegt ist, dass er den Weg nicht trägt; ihre
-    Heilung von 25 % deckt die Heilung unter der Trankschwelle. Preis: Unter Blind verfehlen deine Angriffe öfter, der
-    Kampf dauert länger, und du nimmst länger Treffer; wie viel, nennt keine Quelle.
+    führt es deshalb nicht als Sicherheitszustand (K10, „Laden, gebaut“). Augentropfen
+    gehen deshalb bei erhaltenem Bonus nur wie Schaden und Stärkung, wenn belegt ist, dass er den Weg nicht trägt, oder
+    unter der Trankschwelle als Heilung (A1234; K8, Regel 2).
+    *Optionen:* (0) sofort gegen Blind – kostet 750, bei zehn gehaltenen Gegenständen 1.750 Punkte für höchstens 15 s
+    bessere Trefferquote. (A) unter dem Bonus nie – unter der Trankschwelle verschenkt es eine Heilung von 25 %, und ein
+    Heiltrank, der später noch taugte, ginge an ihrer Stelle. (B) gewählt.
+    *Im Kampf:* In den 18 Mitschnitten bis 16.12.2026 stand Blind (5381, 5389) zwölfmal, immer 15 s lang, vom Lakhamu-Ebenbild
+    und nie auf dem Spieler; der Fall ist selten. Preis: Unter Blind verfehlen
+    deine Angriffe öfter, und der Kampf dauert länger; wie viel, nennt keine Quelle.
+    *Falsifikation:* Kein Defekt? Widerlegt – der Schritt fragte nicht nach dem Bonus. Option falsch? Trägt er den Weg
+    nicht, gehen die Tropfen wie bisher; trägt er ihn, deckt die Trankschwelle den längeren Kampf. Ausgeliefert, und
+    nichts ändert sich? Solange nur Begleiter geblendet werden, ja.
   - *Wann ein angekündigter Treffer Gefahr ist (A704):* Solange ein Gegenstandsbonus auf dem Spiel steht und er den
     Weg trägt, gehen Schutz (Schritt 6) und Elementschutz (Schritt 9) nur, wenn der Treffer nach seiner gemessenen
     Größe – gezielt: die Tabelle gezielter Treffer (`AimedHitLeaves`, A540), Fläche: der angekündigte Anteil
