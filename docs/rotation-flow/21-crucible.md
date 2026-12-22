@@ -2128,7 +2128,8 @@ nach dem Endkampf übrig ist, ist wertlos, außer für die Gegenstandsboni (*Der
   wartet, geht dann) öffnet so viele GCDs vor dem Ende, wie Heil-, Schadens-, Stärkungs- und Grimoire-Gegenstände
   zusammen gehalten werden, plus einen für das Eintreffen; das der Heilung bleibt bei ihren eigenen GCDs plus einem.
   Damit gehen Schaden und Stärkung in den GCDs vor der Heilung, und die Heilung zuletzt, weil sie in den LP am Ende
-  zählt. Beide messen das Ende an derselben Größe: der Zeit, bis der letzte Gegner im Kampf fällt (`PackTimeToKill`);
+  zählt. Beide messen das Ende an derselben Größe: der Zeit, bis der letzte Gegner im Kampf fällt, korrigiert um den
+  gemessenen Fehler der Vorhersage je Gegner (`PackTimeToKillCorrected`, Konzept 03, *Die korrigierte Restzeit der Gruppe*);
   ist sie unbekannt, öffnet das Fenster für Schaden und Stärkung an der Zeit des Gegners mit den meisten LP, das der
   Heilung nicht. *Bisher* zählte jedes Fenster nur seine eigenen Gegenstände und maß das Ende an je einer anderen Größe:
   Hielt er drei Heil- und drei Schadensgegenstände, öffneten beide rund vier GCDs vor dem Ende, die Heilung kam in der
@@ -4872,7 +4873,12 @@ ohne Ausrüstung.
     nach dem Kampf wertlos, und ein zu frühes Auffüllen kostet nur einen Gegenstand, wenn danach ein Treffer kommt –
     der nächste füllt wieder auf. Darum beginnt das Auffüllen so viele GCDs vor dem Ende, wie Heilgegenstände da sind,
     plus einen für das Eintreffen (`FinalFightEndsWithin`): mit einem Gegenstand zwei GCDs, mit drei vier. Steht ein
-    Gegenstandsbonus, geht im letzten GCD nichts (*Auffüllen*, A712). *Gegenthese:* Ein Treffer nach dem frühen
+    Gegenstandsbonus, geht im letzten GCD nichts (*Auffüllen*, A712). Das Ende misst die korrigierte Restzeit der
+    Gruppe (Konzept 03, *Die korrigierte Restzeit der Gruppe*, A1228): Mit der unkorrigierten öffnete das Fenster in
+    fünf von elf Endkämpfen von Brett 3 erst unter 1 s vor dem Ende, weil ihre Rate über 30 s die langsameren
+    Abschnitte des Bosses mitträgt; am 13.12.2026 ging der Trank zweimal bei vorhergesagten 3,6 s, und der Kampf endete
+    0,02 und 0,09 s danach. Mit der korrigierten öffnete es im Modell in einem der elf zu spät und in drei mehr als einen
+    GCD zu früh. *Gegenthese:* Ein Treffer nach dem frühen
     Auffüllen senkt die LP wieder. Dann füllt der nächste Gegenstand auf; ist keiner mehr da, fehlen die 250 wie ohne
     Vorlauf, die LP-Punkte bleiben höher. *Vorhersage:* nach seinem nächsten Lauf mit übrigem Heilgegenstand und ohne
     Bonus „Unversehrter Bändiger" in der Abrechnung. *Vorrang des Begleiters im Vorlauf (A910):* Der Vorlauf beginnt
@@ -4914,8 +4920,8 @@ ohne Ausrüstung.
     Quote nach dem Wert allein: Bei 2 von 5 verspäteten Heilungen verlöre sie den Bonus in zwei von fünf Läufen ohne
     Gegenwert. (B) Gewählt: Wert mal gemessener Quote. (C) Die Quote über Sitzungen speichern: Sie wirkte ab dem ersten
     Lauf, braucht aber eine weitere gelernte Datei samt Anzeige; die Quote hängt am Fehler der Restzeit-Vorhersage, den
-    der TODO-Punkt „Crucible: Restzeit am Ende des Endkampfs überschätzt“ angeht, und eine gespeicherte Quote trüge
-    dessen alten Fehler weiter. *Falsifikation:* Kein Defekt? Widerlegt an der Rechnung unter *Bisher*. Option falsch?
+    die korrigierte Restzeit der Gruppe senkt (Konzept 03, *Die korrigierte Restzeit der Gruppe*, A1228), und eine
+    gespeicherte Quote trüge den alten Fehler weiter. *Falsifikation:* Kein Defekt? Widerlegt an der Rechnung unter *Bisher*. Option falsch?
     Die Gegenthese: Ein Treffer nach der Heilung senkt die LP am Ende wieder, der Wert ist zu hoch. Im Vorlauf füllt der
     nächste Gegenstand nach, solange einer bleibt; ohne ihn zählt die Heilung nur bis zum Treffer. Teilweise widerlegt;
     Preis: der Teil der LP, den ein Treffer nach dem letzten Gegenstand nimmt. Ausgeliefert, und nichts ändert sich?
@@ -4961,8 +4967,8 @@ ohne Ausrüstung.
     gezählt 3 / 6 = 0,5) brächte er 500 gegen 750 und bliebe liegen. *Falsifikation:* Kein Defekt? Widerlegt: Bei der
     gemessenen Rate von 3 / 5 brachte der Gegenstand im Mittel 600 Punkte und kostete 750, also 150 weniger je Lauf, in
     dem er ging. Option falsch? Die
-    Gegenthese: Die Quote mischt Heilungen des Vorlaufs mit dieser späteren; Preis oben, Abhilfe über den TODO-Punkt
-    „Crucible: Restzeit am Ende des Endkampfs überschätzt“. Ausgeliefert, und nichts ändert sich? Ohne Lauf ohne Bonus
+    Gegenthese: Die Quote mischt Heilungen des Vorlaufs mit dieser späteren; Preis oben. Die korrigierte Restzeit der
+    Gruppe (Konzept 03, A1228) lässt beide früher gehen und hebt die Quote. Ausgeliefert, und nichts ändert sich? Ohne Lauf ohne Bonus
     in der Sitzung bleibt die Quote ungemessen und der Gegenstand liegen; die Spurzeile des Gegenstands („the score's
     bonus for all familiars at full HP“) nennt unter einem Bonus den Wert, wenn er geht (Vorhersage
     `crucible-selfless-worth`).

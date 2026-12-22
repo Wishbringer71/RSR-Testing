@@ -42,6 +42,7 @@ internal static partial class DataCenter
 
 			var health = 0f;
 			var fall = 0f;
+			var corrected = 0f;
 			var targets = AllHostileTargets;
 			for (int i = 0, n = targets.Count; i < n; i++)
 			{
@@ -56,13 +57,32 @@ internal static partial class DataCenter
 				if (!float.IsNaN(rate) && rate > 0f)
 				{
 					fall += rate * hostile.MaxHp;
+					corrected += rate * hostile.GetTtkBias() * hostile.MaxHp;
 				}
 			}
 
 			_packTTKKnown = fall > 0f;
 			_packTTK = _packTTKKnown ? health / fall : float.PositiveInfinity;
+			_packTTKCorrected = _packTTKKnown && corrected > 0f ? health / corrected : float.PositiveInfinity;
 			_packTTKCacheTick = now;
 			return _packTTK;
+		}
+	}
+
+	/// <summary>
+	/// Concept 03, "Die korrigierte Restzeit der Gruppe" (A1228): <see cref="PackTimeToKill"/> with each hostile's fall
+	/// multiplied by how far its own forecast has been off (<see cref="ObjectHelper.GetTtkBias"/>, 1 where none is measured).
+	/// The 30 s fit behind the rate carries the slower stretches before a fall, so close to it the uncorrected time ran long:
+	/// with 1 to 8 s left, a median 1.28 to 1.49 times the time left over 2,134 enemies, this one 0.86 to 0.94. Read where
+	/// acting too late loses the effect and acting early costs little; it errs short more often than the uncorrected one,
+	/// so readers that draw safety from a long rest keep that one. Known when <see cref="IsPackTimeToKillKnown"/> is.
+	/// </summary>
+	internal static float PackTimeToKillCorrected
+	{
+		get
+		{
+			_ = PackTimeToKill;
+			return _packTTKCorrected;
 		}
 	}
 
@@ -146,6 +166,8 @@ internal static partial class DataCenter
 
 	// Fields only this part reads; they read no other static at start, so no order binds them to another file (concept 24).
 	private static float _packTTK = float.PositiveInfinity;
+
+	private static float _packTTKCorrected = float.PositiveInfinity;
 
 	private static long _packTTKCacheTick = long.MinValue;
 

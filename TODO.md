@@ -294,14 +294,26 @@ Ort: Verzögerung der Reinigung.
 Nächster Schritt: Loop zur Konstruktion im Konzept, dann Code.
 Konzept 18, „Tarnung: Zufallsverzögerungen“.
 
-### Crucible: Restzeit am Ende des Endkampfs überschätzt · N
+### Crucible: Auge des Händlers und Auge des Diebs gehen nach dem Sieg und verfallen · N
 
-Im Endkampf von Brett 3 endete der Kampf in vier von fünf Läufen mit Heilung im Vorlauf 2,6 bis 3,6 s vor der
-vorhergesagten Restzeit (13.12.2026: zweimal 3,6 s vorhergesagt, Ende 0,05 s nach dem Trank); der Trank kam zweimal zu
-spät, je Lauf fehlten „Unversehrter Bändiger“ und die LP-Punkte der Heilung.
-Ort: `PackTimeToKill` im Endfenster (Vorlauf des Auffüllens, Gemeinsames Endfenster).
-Nächster Schritt: Fehler der Restzeit am Kampfende messen und das Endfenster danach nachsteuern; Konzept, dann Code.
-Konzept 21, „Vorlauf des Auffüllens“.
+RSR setzt beide Augen erst nach dem gewonnenen Kampf ein, noch in der Arena; ihr Status (Talerregen, Fette Beute) fällt
+beim Wechsel auf das Brett weg, in allen 15 Einsätzen seiner Mitschnitte und unabhängig davon, ob ein Kampf, eine Truhe
+oder ein Laden folgt. Kein Kampf bringt doppelte Taler oder dreifache Beute. Ort: `BeastmasterCrucibleItems.cs`,
+Regel A908. Nächster Schritt: Einsatz in der Arena vor dem Ende des Kampfs, der zählen soll.
+Konzept 21, K15, „Merchant's Eye und Thief's Eye“.
+
+### Crucible: Wegwahl bietet Felder an, die nach der Wahl nicht mehr erreichbar sind · N
+
+Seine Vorgabe (22.12.2026): Wer auf dem Brett einen Weg eingeschlagen hat, kann nicht zurück; die Anzeige darf den
+anderen Weg danach nicht mehr anbieten. Ort: `CrucibleRoute`, Anzeige der Wege. Nächster Schritt: Erreichbarkeit vom
+aktuellen Feld aus prüfen. Konzept 21, Wegwahl.
+
+### Crucible: Schadens- und Abwehrbuffs ohne Rücksicht auf Erreichbarkeit und Gefahr · N
+
+Seine Vorgabe (22.12.2026): Schadensbuffs fallen, wenn du in ihrer Laufzeit Schaden austeilen kannst, Abwehrbuffs, wenn
+du Schaden einstecken musst. Heute kann ein Schadensbuff laufen, während du wegen einer Mechanik vom Gegner wegläufst.
+Nächster Schritt: je Buff des Beastmasters (Fähigkeiten, Tränke) erheben, ob die Regel Reichweite, Mechanik und
+angekündigten Schaden liest. Konzept 21, K15 und K16.
 
 ### Crucible: Augentropfen gegen Blind kosten Sparsamkeit ohne Sicherheitsgewinn · N
 
@@ -429,6 +441,34 @@ erwartet Auslösungen, die nicht kommen. Ort: `HitSeries.RecordHit`, Aufruf in `
 Eintrag des Effekts unterscheiden, ob Gesundheit verloren ging, und nur dann als Auslösung zählen; der Gesamtschaden der
 Serie zählt den Treffer weiter. Konzept 08, „Reaktive Gruppenheilung in eine Trefferserie: Glockenspiel, Makrokosmos,
 Panhaima, Seraphenlehre“, *Die Serie, wie die Glocke sie zählt*.
+
+### Restzeit-Sperren: korrigierte oder unkorrigierte Restzeit der Gruppe · N
+
+Die Sperren „lebt länger als“ (Restzeit-Sperre jeder Aktion, Doton, Flamethrower, das Halten der Äxte) lesen die
+unkorrigierte Restzeit der Gruppe; außerhalb des Crucible liegt sie bei 8 bis 30 s im Median das 1,36- bis 1,47-Fache
+zu lang, und eine Aktion mit langer Wirkung geht noch, wenn die Gruppe vorher fällt. Im Crucible liegt sie dort näher
+als die korrigierte.
+Ort: `BaseAction.IsTimeToKillValid`, `DotonOutlived`, Flamethrower, `HoldsAxesForFinisher`.
+Nächster Schritt: Loop je Sperre über alle Inhalte (Wirkung einer zu frühen und einer zu späten Sperre), dann Code.
+Konzept 03, „Die korrigierte Restzeit der Gruppe“.
+
+### Gelernte Tabellen: Speichern scheitert an verweigertem Zugriff · N
+
+`OtherConfiguration.WriteFile` scheiterte am Umbenennen der Zwischendatei von `CrucibleFightLoadsByRank.json`
+(`UnauthorizedAccessException`, sein Protokoll); hält der Fehler an, geht das Gelernte dieses Kampfs verloren.
+Nächster Schritt: gleichzeitige Schreibvorgänge auf dieselbe Datei und den Wiederholungsweg prüfen.
+Konzept 24.
+
+### Protokoll: BMRPlan-Abfrage schreibt zwei Zeilen je Abfrage ohne Inhalt · N
+
+Ohne geplante Aktion schreibt `BMRPlan_IPCSubscriber` alle paar Sekunden „raw result: []“ und „Deserialized 0 planned
+action(s)“ ins Protokoll und verdrängt darin die Zeilen, die einen Fehler zeigen. Nächster Schritt: nur eine Änderung
+des Ergebnisses protokollieren. Konzept 24.
+
+### Build-Warnung RS005: `Localization/en.json` ist veraltet · U
+
+Jeder Build meldet fehlende, geänderte und entfernte Schlüssel der englischen Vorlage. Nächster Schritt: klären, wer die
+Datei führt (Export, Crowdin von Upstream), und die Warnung an der Ursache beheben. Konzept 24.
 
 ## Offene Arbeit
 

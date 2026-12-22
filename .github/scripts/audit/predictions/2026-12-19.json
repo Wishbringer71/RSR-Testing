@@ -133,6 +133,19 @@
   "match": "crucible item: .+ the score's bonus for all familiars at full HP, worth [0-9]+ against the item bonus of [1-9][0-9]*$"
  },
  {
+  "id": "crucible-end-time-corrected",
+  "archive": "A1228",
+  "kind": "each",
+  "situation": "crucible item: .+ the final fight ends in .+, it brings you from",
+  "match": "the final fight ends in \\S+ s \\(uncorrected \\S+ s\\), it brings you from"
+ },
+ {
+  "id": "crucible-end-heal-arrives",
+  "archive": "A1228",
+  "kind": "present",
+  "match": "crucible item: the healing in the final fight's end window arrived"
+ },
+ {
   "id": "bell-follow-up-not-chosen",
   "archive": "A1207",
   "kind": "absent",

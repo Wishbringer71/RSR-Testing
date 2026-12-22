@@ -6418,7 +6418,9 @@ Unverwundbarkeit, ein Kanal –, lohnt nur, solange es etwas zu treffen gibt.
 - **Leser:** die Restzeit-Sperre jeder Aktion („Time to kill needed to use this action", `BaseAction`), `IsLongerThan`
   (Ninja, die Heilsperre am Kampfende), Doton, Flamethrower, die Bereitschaft der Unverwundbarkeit; beim Maschinisten
   die Königin und Queen Overdrive (Konzept 01, MCH, „Die Königin auf einer fallenden Gruppe“ und
-  „Queen Overdrive vor einer Pause und vor dem Fall der Gruppe“). Sie lesen nicht den Mittelwert der Restzeiten aller
+  „Queen Overdrive vor einer Pause und vor dem Fall der Gruppe“), im Crucible die Endfenster der Gegenstände und
+  Schlussstich vor dem Fall. Queen Overdrive vor dem Fall und die Endfenster lesen die korrigierte Restzeit (*Die
+  korrigierte Restzeit der Gruppe*), die übrigen die unkorrigierte. Sie lesen nicht den Mittelwert der Restzeiten aller
   Gegner (`AverageTTK`, Upstream; A591). Der Mittelwert beantwortet „wann fällt der durchschnittliche Gegner", nicht
   „wann fällt der letzte":
   - Ein Gegner ohne gemessenen Verlust fehlt im Mittel. Schlägt der Maschinist einen Gegner aus einer Gruppe an, gilt
@@ -6434,6 +6436,59 @@ Unverwundbarkeit, ein Kanal –, lohnt nur, solange es etwas zu treffen gibt.
   liegen Mittel und Restzeit der Gruppe beieinander.
 - *Verworfen* (A591): eine LP-Schwelle des stärksten Gegners (Daedalus), ein fester Wert; den Mittelwert behalten und
   nur die Königin umstellen – sein Fehler träfe weiter jeden anderen Leser.
+
+**Die korrigierte Restzeit der Gruppe** (A1228). Kurz vor dem Fall ist die Restzeit der Gruppe zu lang: Die Rate ist eine
+Gerade über die LP-Anteile der letzten 30 s und trägt die langsameren Abschnitte davor – Wirkphasen des Bosses, Phasen ohne
+Treffer, den schwächeren Anfang –, während der Schaden am Ende in großen Treffern fällt.
+- **Befund** (Modell über seine ACT-Mitschnitte vom 01. bis 16.12.2026: 2.134 Gegner über
+  5.000 LP, deren LP 0 erreichen, LP aus Zeile 37 im Sekundentakt, Rate und Korrekturfaktor gerechnet wie in RSR): Bei 1
+  bis 8 s wirklicher Restzeit sagt die unkorrigierte Restzeit im Median das 1,28- bis 1,49-Fache der wirklichen voraus,
+  die je Gegner mit seinem Faktor korrigierte (Konzept 08, „Die Schätzung prüft sich selbst“: wie schnell seine LP
+  wirklich fielen, gemessen an der Vorhersage eine Sekunde vorher) das 0,86- bis 0,94-Fache. In den elf Endkämpfen von
+  Brett 3 öffnete ein Fenster von zwei GCDs (ein Heilgegenstand im Crucible) mit der unkorrigierten Restzeit in fünf
+  erst unter 1 s vor dem Fall, mit der korrigierten in einem. Im Spiel am 13.12.2026: zweimal ging der letzte Trank bei
+  vorhergesagten 3,6 s, der Kampf endete 0,02 und 0,09 s danach (Spur gegen Mitschnitt, die Uhren 1,7 s versetzt), die
+  Heilung kam nicht mehr an.
+- **Regel:** `DataCenter.PackTimeToKillCorrected` teilt die LP aller Gegner der Gruppe durch ihren gemeinsamen Verlust
+  je Sekunde, jeder mit dem Korrekturfaktor seiner Vorhersage (`GetTtkBias`) multipliziert. Bekannt, wenn die
+  Restzeit der Gruppe bekannt ist. Ein Gegner ohne gemessenen Faktor zählt mit 1.
+- **Welcher Leser welche Restzeit liest, entscheidet die Richtung, in der sein Irrtum schadet:**
+  - *Wer vor dem Fall handeln muss* – zu spät geht die Wirkung ganz verloren, zu früh kostet sie wenig –, liest die
+    korrigierte: die Endfenster der Gegenstände im Crucible (Konzept 21, *Vorlauf des Auffüllens*, *Gemeinsames
+    Endfenster*, *Unversehrte Bestien*) und Queen Overdrive im letzten GCD vor dem Fall der Gruppe (Konzept 01, MCH).
+    Alle fragen nach dem Ende in wenigen GCDs, dem Bereich, in dem der Befund gilt.
+  - *Wer aus einem langen Rest Sicherheit zieht*, liest die unkorrigierte, weil sie im Median die längere ist und eine zu
+    kurze dort Leben kostet: der heilende Begleiter bleibt, bis Entlastung kommt, und ein heilender Begleiter kommt,
+    solange du vorher fielest (Konzept 01, BST, „Entlastung“); die Bereitschaft der Unverwundbarkeit; `IsLongerThan`
+    mit der Heilsperre am Kampfende. Ebenso Schlussstich vor dem Fall der Gruppe (A624): Er vergleicht mit Abklingzeiten
+    von mehreren zehn Sekunden, und eine zu kurze Restzeit ließe dich dort ohne Begleiter und seine Deckung kämpfen.
+  - *Die Sperren „lebt länger als“* (die Restzeit-Sperre jeder Aktion, Doton, Flamethrower, das Halten der Äxte) bleiben
+    bei der unkorrigierten, bis ihr eigener Loop entschieden hat: Über 8 bis 30 s wirklicher Restzeit liegt im Crucible
+    die unkorrigierte näher (Median 1,07 bis 1,10 gegen 0,71), in den übrigen Inhalten die korrigierte (0,92 bis 0,96
+    gegen 1,36 bis 1,47). TODO „Restzeit-Sperren: korrigierte oder unkorrigierte Restzeit der Gruppe“.
+- *Preis:* Die korrigierte streut stärker nach unten: In einem von zehn Takten bei 1 bis 8 s sagt sie weniger als die
+  Hälfte der wirklichen Restzeit (10-%-Quantil 0,26 bis 0,47, die unkorrigierte 0,46 bis 0,69). Ein Endfenster öffnet
+  dann früher; in drei der elf Endkämpfe mehr als einen GCD früher als nötig. Ohne Gegenstandsbonus kostet das einen
+  Gegenstand, den nach dem Kampf nichts mehr braucht, und ein Treffer danach senkt die aufgefüllten LP wieder; unter
+  einem Bonus wiegt die gemessene Ankunftsquote (Konzept 21, „Gegen einen erhaltenen Gegenstandsbonus“). Queen
+  Overdrive einen GCD zu früh kostet die letzten Angriffe der Königin; zu spät kostete den Abschluss ganz.
+- *Optionen:* (0) Nullvariante: Endfenster öffnen zu spät, Folge unter *Befund*. (1) Die korrigierte für jeden Leser:
+  verworfen, weil die Sicherheitsleser dann eine zu kurze Entlastung läsen und die Sperren im Crucible schlechter würden.
+  (2) Gewählt: die korrigierte für die Leser, die vor dem Fall handeln müssen. (3) Ein eigener, je Brett aus dem
+  Kampfende gelernter Faktor: verworfen, weil er die vorhandene Korrektur doppelt, die sich je Gegner jede Sekunde
+  nachsteuert und ab dem ersten Kampf wirkt; ein eigener Faktor bräuchte erst Läufe. (4) Ein fester Zuschlag auf die
+  Fenster: ein fester Wert ohne Herleitung (`code.md`, „Keine festen Werte“). (5) Der größte Fall eines Gegners im
+  Gebiet über die Spanne des Fensters (`TimeToKillTracker.AreaFall`): beantwortet „kann der Kampf so schnell enden“
+  über alle Gegner des Gebiets, den Tötungsstoß der Adds eingeschlossen, nicht „wann endet dieser“; nicht gemessen,
+  verworfen, weil er über das Ende dieses Kampfs nichts sagt.
+- *Falsifikation:* (1) *Kein Defekt:* widerlegt durch den Befund und die zwei Läufe vom 13.12.2026. (2) *Option falsch –
+  ein großer Treffer setzt den Faktor auf 4 und die Restzeit auf ein Viertel:* Der Fall liegt im Modell, das den Faktor
+  wie RSR rechnet; der Median bleibt 0,86 bis 0,94. *Das Modell ist nicht RSR:* Es tastet die LP aus den Netzzeilen ab,
+  RSR die LP im Speicher, beide im Sekundentakt; an den vier Endheilungen vom 13.12.2026 lag die unkorrigierte Restzeit
+  des Modells bei 4,3, 6,2, rund 5 und 1,7 s gegen 3,6, 3,6, 7,1 und 4,5 s in der Spur – gleiche Größenordnung, die
+  Abtastung verschiebt den Zeitpunkt um bis zu eine Sekunde. Tragende Annahme, geprüft im nächsten Lauf (Vorhersage
+  in A1228). (3) *Ausgeliefert, und nichts ändert sich:* Bleibt der Faktor der Endgegner nahe 1, sind beide gleich, und
+  die Endfenster öffnen wie bisher; die Spurzeile der Gegenstände nennt deshalb beide Werte.
 
 ### Eine Abklingzeit wartet auf einen Buff nur, wo das keinen Einsatz kostet
 

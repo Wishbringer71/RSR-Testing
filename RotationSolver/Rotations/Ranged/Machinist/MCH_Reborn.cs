@@ -89,9 +89,10 @@ public sealed class MCH_Reborn : MachinistRotation
 		// Concept 01, "Queen Overdrive vor einer Pause und vor dem Fall der Gruppe" (A591): the same finisher in the
 		// last GCD before the pack falls, when the queen would outlive it - her automatic one comes "immediately before
 		// shutting down" and then hits nothing. The action's time-to-kill lock (16 s) is skipped: it refused the
-		// finisher exactly when it was needed.
-		if (InCombat && IsRobotActive && DataCenter.IsPackTimeToKillKnown && DataCenter.PackTimeToKill <= DataCenter.DefaultGCDTotal
-			&& DataCenter.PackTimeToKill < SummonTime && RookOverdrivePvE.CanUse(out act, skipTTKCheck: true))
+		// finisher exactly when it was needed. A1228: by the pack's time corrected for each enemy's measured error (concept
+		// 03, "Die korrigierte Restzeit der Gruppe") - the uncorrected one ran long just before the fall.
+		if (InCombat && IsRobotActive && DataCenter.IsPackTimeToKillKnown && DataCenter.PackTimeToKillCorrected <= DataCenter.DefaultGCDTotal
+			&& DataCenter.PackTimeToKillCorrected < SummonTime && RookOverdrivePvE.CanUse(out act, skipTTKCheck: true))
 		{
 			return true;
 		}

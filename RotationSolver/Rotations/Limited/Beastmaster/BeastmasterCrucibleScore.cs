@@ -51,10 +51,11 @@ public partial class BeastmasterRotation
 
 	/// <summary>
 	/// K15 (A695): the final fight's last enemy falls before the next GCD by the time-to-kill forecast - what the score counts
-	/// at the end is decided now.
+	/// at the end is decided now. A1228: by the forecast corrected for each enemy's measured error (concept 03, "Die
+	/// korrigierte Restzeit der Gruppe"); the uncorrected one ran long just before the fall, and the window opened late.
 	/// </summary>
 	private static bool FinalFightEndsNow => InCombat && CrucibleBoard.IsFinalFight && DataCenter.IsPackTimeToKillKnown
-		&& DataCenter.PackTimeToKill <= DataCenter.DefaultGCDTotal;
+		&& DataCenter.PackTimeToKillCorrected <= DataCenter.DefaultGCDTotal;
 
 	/// <summary>
 	/// K15 (A908): the final fight ends within as many GCDs as healing items are held, plus one for the item to land - the
@@ -62,7 +63,7 @@ public partial class BeastmasterRotation
 	/// worthless after the fight; one that comes too late cost "Unversehrter Bändiger" in three measured runs.
 	/// </summary>
 	private static bool FinalFightEndsWithin(int healItems) => InCombat && CrucibleBoard.IsFinalFight && DataCenter.IsPackTimeToKillKnown
-		&& DataCenter.PackTimeToKill <= DataCenter.DefaultGCDTotal * (healItems + 1);
+		&& DataCenter.PackTimeToKillCorrected <= DataCenter.DefaultGCDTotal * (healItems + 1);
 
 	/// <summary>
 	/// K11 (A585): what each familiar last left a fight with, beside what the team agent showed for it then; filled by the

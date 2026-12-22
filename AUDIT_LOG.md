@@ -39189,6 +39189,29 @@ ohne Ankunftswahrscheinlichkeit ein“. Konzept 21, K15, *Unversehrte Bestien*.
   unter einem Bonus ohne Wert erscheint.
 - *Prüfgrad:* statisch, Compile, Prüfskripte; Laufzeit nicht beobachtet.
 
+### A1228 · Restzeit der Gruppe kurz vor dem Fall: korrigiert für die Leser, die vorher handeln (22.12.2026)
+
+Auftrag „todo im vollen loop abarbeiten“, Beastmaster-Vorrang; TODO „Crucible: Restzeit am Ende des Endkampfs
+überschätzt“. Konzept 03, „Die korrigierte Restzeit der Gruppe“; Konzept 21, *Gemeinsames Endfenster*, *Vorlauf des
+Auffüllens*; Konzept 01, MCH.
+- *Ursache am Code:* `PackTimeToKill` teilt die LP der Gruppe durch die Rate aus der 30-s-Geraden, ohne den
+  Korrekturfaktor je Gegner (`GetTtkBias`), den die Restzeit des einzelnen Gegners nutzt.
+- *Messung:* Modell über die ACT-Mitschnitte vom 01. bis 16.12.2026, Umfang: 2.134 Gegner über 5.000 LP, deren LP 0
+  erreichen (104 im Crucible, 2.030 in anderen Inhalten); Median Vorhersage durch Wirklichkeit. 1–4 s: Crucible 1,49
+  unkorrigiert, 0,94 korrigiert, übrige 1,29 und 0,92; 4–8 s: 1,28 und 0,86, übrige 1,29 und 0,91; 8–30 s: 1,07 bis 1,10
+  und 0,71, übrige 1,36 bis 1,47 und 0,92 bis 0,96. Elf Endkämpfe auf Brett 3, Fenster von zwei GCDs: unter 1 s vor dem
+  Ende geöffnet unkorrigiert fünf, korrigiert einer; mehr als einen GCD zu früh korrigiert drei.
+- *Widerlegte Hypothese:* „Der Kampf endet per Skript, bevor die LP 0 erreichen“: Die LP-Meldungen (Zeile 37) fallen
+  durch Treffer auf 0; Zeile 21 zeigt nur den Stand vor dem Treffer. Bei Guttler standen 435 LP, der ausstehende Treffer
+  nahm 974.
+- *Umsetzung:* `DataCenter.PackTimeToKillCorrected`; Leser `FinalFightEndsNow`, `FinalFightEndsWithin`,
+  `FinalFightEnding` und Queen Overdrive vor dem Fall. Die Sicherheitsleser und die Sperren bleiben bei der
+  unkorrigierten; die Sperren stehen als eigener Punkt im TODO.
+- *Vorhersage:* `crucible-end-time-corrected` (die Spurzeile des Auffüllens nennt beide Restzeiten) und
+  `crucible-end-heal-arrives` (mindestens eine Heilung im Endfenster kommt an); widerlegt, wenn im nächsten Lauf mit
+  Endheilungen nur „came after the end“ erscheint.
+- *Prüfgrad:* Modell an Mitschnitten, Compile, Prüfskripte; Laufzeit nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

@@ -594,8 +594,8 @@ public partial class BeastmasterRotation
 			{
 				slot = lift;
 				on = fieldPet;
-				why = $"for {fieldPet.Name} at {fieldPet.CurrentHp} HP, the final fight ends in {DataCenter.PackTimeToKill:F1} s "
-					+ "and every other familiar stands at full - the score's bonus for all familiars at full HP"
+				why = $"for {fieldPet.Name} at {fieldPet.CurrentHp} HP, the final fight ends in {DataCenter.PackTimeToKillCorrected:F1} s "
+					+ $"(uncorrected {DataCenter.PackTimeToKill:F1} s) and every other familiar stands at full - the score's bonus for all familiars at full HP"
 					+ (ItemBonusAtStake ? $", worth {familiarWorth:F0} against the item bonus of {ItemBonusPointsAtStake}" : string.Empty);
 			}
 		}
@@ -1345,7 +1345,8 @@ public partial class BeastmasterRotation
 	// the last enemy fighting falls, else the corrected time to kill of the enemy with the most HP fighting, the one it ends
 	// with; not while both are unknown. A1224 (concept 21, "Gemeinsames Endfenster"): the healing held shares these GCDs and
 	// goes last - its own window opens its count of GCDs before the end -, so this window opens that many GCDs earlier, and
-	// one more for the item to land. held: the items counted.
+	// one more for the item to land. held: the items counted. A1228: the pack's time corrected for each enemy's measured
+	// error, as the heal's window (concept 03, "Die korrigierte Restzeit der Gruppe").
 	private static unsafe bool FinalFightEnding(InstanceContentCrucibleOfTheUnbroken* crucible, out int held)
 	{
 		held = 0;
@@ -1361,7 +1362,7 @@ public partial class BeastmasterRotation
 		var window = (held + 1) * DataCenter.DefaultGCDTotal;
 		if (DataCenter.IsPackTimeToKillKnown)
 		{
-			return DataCenter.PackTimeToKill <= window;
+			return DataCenter.PackTimeToKillCorrected <= window;
 		}
 
 		IBattleChara? last = null;
@@ -1714,7 +1715,8 @@ public partial class BeastmasterRotation
 
 			if (full >= 0)
 			{
-				why = $"the final fight ends in {DataCenter.PackTimeToKill:F1} s, it brings you from {1f - missing:P0} to full "
+				why = $"the final fight ends in {DataCenter.PackTimeToKillCorrected:F1} s (uncorrected {DataCenter.PackTimeToKill:F1} s), "
+					+ $"it brings you from {1f - missing:P0} to full "
 					+ "for the score" + (worth > 0f ? $" - worth {worth:F0} against the item bonus of {ItemBonusPointsAtStake}" : string.Empty);
 				return full;
 			}

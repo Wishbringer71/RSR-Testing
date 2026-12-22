@@ -1047,7 +1047,10 @@ einem Blazing Shot — fünf freie Überhitzungs-Schüsse wiegen mehr. Gesperrt 
 
 **Queen Overdrive vor einer Pause und vor dem Fall der Gruppe.** RSR drückt Queen Overdrive (darunter Rook Overdrive) im
 letzten GCD vor einer vorhergesagten Pause, wenn die Königin sonst erst in der Pause endet, und im letzten GCD vor dem
-Fall der Gruppe, wenn sie länger liefe, als die Gruppe lebt (Konzept 03, „Das Ende der Gruppe“). Ihr Wirktext: Ungewirkt
+Fall der Gruppe, wenn sie länger liefe, als die Gruppe lebt (Konzept 03, „Das Ende der Gruppe“; gemessen an der
+korrigierten Restzeit, *Die korrigierte Restzeit der Gruppe*: Die unkorrigierte war in 1 bis 8 s vor dem Fall im Median
+um 28 bis 49 % zu lang; mit ihr fiele der letzte GCD vor dem Fall oft danach [Schätzung: am Maschinisten nicht gemessen]).
+Ihr Wirktext: Ungewirkt
 fällt der Abschluss „automatically immediately before shutting down" – in der Pause oder nach dem Fall der Gruppe trifft
 er nichts. Die Restzeit-Sperre der Aktion (16 s, Upstream) gilt dafür nicht: Sie verweigerte den Abschluss genau dann,
 wenn er nötig ist. Die Pause ist nur mit BossMod-Modul vorhergesagt; ohne Vorhersage ist sie erst bekannt, wenn sie

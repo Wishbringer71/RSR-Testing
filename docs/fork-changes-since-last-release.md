@@ -79,6 +79,8 @@ What this release changes in the fight. For the whole distance from upstream, se
   or under a tincture, and otherwise only when all charges would be full within this GCD and the next.
 - **Flamethrower waits for any announced area attack**, also one too small to mitigate: the rule asks whether you may
   have to move, not how hard the hit lands.
+- **Queen Overdrive before the last enemy falls** goes by the corrected forecast of the group's end; the old one ran
+  long in the last seconds, so the finisher could come too late to land.
 
 ## Black Mage
 
@@ -178,6 +180,10 @@ What this release changes in the fight. For the whole distance from upstream, se
   whenever its 1,000 points beat the 750 of the item bonus, though two of five heals in that window came after the
   end. Under an item bonus it now goes only where its points times the measured arrival of such heals outweigh the
   bonus, and the largest heal is held back for the familiar only then.
+- **The end of the final fight is seen in time.** The forecast that opens the end window for healing and damage items
+  used the average damage of the last 30 seconds and came out about 1.5 times too long in the last four seconds, so
+  some of these items went as the last enemy fell. It now uses the forecast corrected by how far off earlier ones were
+  for the same enemy; measured over 104 enemies of the boards it lands at 0.9 of the time that was left.
 
 - **Capture is blocked only by your own Interest Captured mark**, not by another player's.
 - **Rally and Rallying Cheer wait in a chain whose side follows anyway**, as the option text says; only full stacks
