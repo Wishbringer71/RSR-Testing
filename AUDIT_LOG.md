@@ -39601,6 +39601,18 @@ Schaden einstecken muss. Konzept 21, K8, *Stärkung nur, wo sie wirkt* (Z63); Ko
 - *Vorhersage:* Sucht der Laden, endet die Suche ohne Abbruch; die Zeile „the search over purchases and sales ended
   after“ fehlt in der Spur. Ein Verkauf aus der Suche steht als „with it the shop brings … more in all“.
 
+### A1254 · Crucible: Erfahrung hängt an der Wertungsstufe, kein Füllen über der Levelgrenze (22.12.2026)
+
+- *Anlass:* TODO „Crucible: Füllen ab der Levelgrenze, wo jeder Nachzügler an der Grenze von 255 steht“.
+- *Messung* (37 Abrechnungen seiner Spuren vom 05. bis 21.12.2026): Die Erfahrung je Begleiter springt mit der
+  Wertungsstufe der Gesamtpunktzahl (Erstes Meisterbrett am Cap: 55, 68, 80, 93; Brett 3: 95, 110) und bleibt in ihr
+  gleich. Drei Ränge unter dem Cap gibt es das 1,25-fache, vier darunter das 1,5-fache.
+- *Befund:* A899 verglich nur die Grundpunkte und schloss, die Punktzahl ändere ab Rang 8 nichts (C286).
+- *Entscheidung:* kein Füllen über der Levelgrenze. Die Grenze von 255 erreicht ein Kader nur mit drei bis sieben
+  Nachzüglern; dort bringt der kleine Kader 1.250 bis 4.250 Punkte für In Unterzahl, und seine Entscheidung vom
+  19.11.2026 nimmt über dem Cap niemanden mit. Kein Code.
+- *Prüfgrad:* Messung an der Spur.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
@@ -40041,3 +40053,4 @@ geben den Stand vom 14.10.2026 wieder.
 | C283 | A628, A629 und Konzept 03, „Von Hand gedrückt“ (Stand 10f221e6c): sein Teraflare auf Shinryu (Unreal) beginne und breche ab; der Abbruch komme von BossMods KI, BossMods Wurfabbruch oder RSRs Spiegel davon | Widerrufen in A1203: Kein Wurf begann; das Spiel schloss den Zielkreis bei jeder Aktion von RSR, bevor geklickt war |
 | C284 | A1203 und Konzept 03, „Zielkreis von Hand“ (Stand 8a873b13c): nur neue Drücke schlössen den Kreis, die Notfallheilung sei die einzige nötige Ausnahme, Salted Earth und Doton seien Bodenaktionen mit Kreis, „request sent“ belege den Wurf | Widerrufen in A1204: Eine eingereihte Aktion schließt den Kreis ebenso; auch andere Lebensretter gehen vorbei; beide Aktionen haben kein Bodenziel; nur „cast of it“ belegt den Wurf |
 | C285 | A1034 und Konzept 24, „Ursachen, nicht nur Symptome“ (Stand c6939ee9e): Die Ausnahme beim verweigerten Speichern sei nicht zu vermeiden, weil jede Prüfung, ob die Datei gehalten wird, selbst werfe; und Konzept 13: `Configs.Save` dürfe werfen, statt zu wiederholen | Widerrufen in A1233: `MoveFileExW` meldet die Verweigerung als Ergebnis; ein Wurf aus `Configs.Save` kostet alle RSR-Fenster oder beim Entladen die gelernten Tabellen |
+| C286 | A899 und Konzept 21, „Zusammengeführt“ (Stand 9319b8d4c): Ab Rang 8 ändere die Punktzahl die Erfahrung der Begleiter nicht | Widerrufen in A1254: Verglichen waren nur die Grundpunkte; mit Boni springt die Erfahrung je Wertungsstufe um rund 15 bis 25 % (37 Abrechnungen). |

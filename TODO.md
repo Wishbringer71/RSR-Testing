@@ -1545,14 +1545,6 @@ Ort: „Stop casting when the target dies“.
 Nächster Schritt: in seinen Mitschnitten messen, dann Konzept.
 Konzept 18, „Tarnung: Zufallsverzögerungen“.
 
-### Crucible: Füllen ab der Levelgrenze, wo jeder Nachzügler an der Grenze von 255 steht · N
-
-Unter Level bleiben Plätze leer, die Begleiter ab der Levelgrenze ohne Kosten für die Nachzügler füllen könnten, wo
-jeder Nachzügler ohnehin die Grenze von 255 je Lauf erreicht; Reserve und Erfahrung der Gefüllten fallen weg.
-Ort: Gegenposition (b) unter „Zusammengeführt“.
-Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
-Konzept 21, „Leveln“.
-
 ### Masked Carnivale: Kontrollketten gegen die anfälligen Hauptgegner der Stufen 6 und 24 nicht gewogen · N
 
 Auf Stufe 6 sind die Katoblepas für Bind und Slow anfällig und nicht mit dem Vibe Check zu lösen, auf Stufe 24 der

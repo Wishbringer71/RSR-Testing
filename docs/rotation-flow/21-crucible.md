@@ -1089,10 +1089,10 @@ und je Gattung, die eine Mechanik des Bretts verlangt, ein Begleiter (*Gattungen
       Ziel eine Reihenfolge und ein Auffüllen* (Zeile Level): an die Stelle des Platzes mit den wenigsten LP der
       rangniedrigste außerhalb, der mehr LP hat, zuerst ein Nachzügler, dann einer ab der Levelgrenze; einen
       Rollenträger nur einer derselben Rolle.
-    - *Größe:* Gibt es keinen Begleiter unter 25 mehr, gilt die Größe nach *Nach dem Höchstrang*. Die Punktzahl änderte
-      die Erfahrung ab Rang 8 nicht („Zusammengeführt"); unter Level bringt eine Stufe In Unterzahl also keine
-      Erfahrung, und die Größe folgt allein den Begleitern bis zum Cap (seine Wertung:
-      „viele begleiter mitnehmen lohnt für das leveln").
+    - *Größe:* Gibt es keinen Begleiter unter 25 mehr, gilt die Größe nach *Nach dem Höchstrang*. Eine Stufe In
+      Unterzahl hebt die Wertungsstufe um höchstens eine und damit die Erfahrung des Kaders um höchstens 25 %
+      („Zusammengeführt“, *Wertungsstufe*), kostet aber die halbe Reserve; die Größe folgt deshalb allein den Begleitern
+      bis zum Cap (seine Wertung: „viele begleiter mitnehmen lohnt für das leveln").
     - *Einstellung:* das Ziel des Laufs „Level" (*Ziel des Laufs*), ab Werk. Score nimmt keinen Nachzügler; Safe win
       nimmt Nachzügler nur auf Plätze hinter dem Kern und hinter der kleinsten tragenden Zahl, und nur solange der Kader
       gemessen ungefährdet bleibt (Z27, Z28; *Geltender Stand, Safe win*).
@@ -1110,8 +1110,8 @@ und je Gattung, die eine Mechanik des Bretts verlangt, ein Begleiter (*Gattungen
     „bei leveln haben die niedrigsten begleiter vorrang, ausser wichtige gründe sprechen dagegen. wichtig sind sie nur, wenn sonst das erfolgreiche bewältigen des brettes in frage gestellt ist"
     und „also die summe aller niedrigen begleiter".
   - *Mechanik der Erfahrung:* Jeder Begleiter im Kader eines Laufs bekommt Erfahrung, mit oder ohne Horn (sein Hinweis);
-    die Begleiter-EP hängen am Rang gegenüber dem Brett und an der Größe des Kaders, ab Rang 8 nicht an der Punktzahl
-    (gemessen, *Zusammengeführt*, *Messung*; consolegameswiki nennt die Punktzahl), höchstens 255 je Begleiter und Lauf
+    die Begleiter-EP hängen am Rang gegenüber dem Brett, an der Größe des Kaders und an der Wertungsstufe der
+    Gesamtpunktzahl (gemessen, *Zusammengeführt*, *Messung*; consolegameswiki nennt die Punktzahl), höchstens 255 je Begleiter und Lauf
     (CrucibleSux, nach dem Wiki zu 7.56, Werkzeugquelle), 100 je Rang (Daedalus, Bestiarium „21/100"); der Rang reicht
     bis 25. Das Spiel gleicht nur nach unten an: Wer über dem Synchronrang des Bretts steht (`IsPetOverSyncedRank`),
     kämpft mit ihm, wer darunter steht, mit dem eigenen. Synchronrang (Cap) und empfohlener Rang je Brett: *Angebotene
@@ -1181,17 +1181,20 @@ und je Gattung, die eine Mechanik des Bretts verlangt, ein Begleiter (*Gattungen
       - *Rang gegenüber dem Brett:* Brett 2 (Cap 10), 12 Begleiter: Rang 8 bis 10 je 121, Rang 11 60, Rang 12 24. Brett 1
         (Cap 5), 10 Begleiter: Rang 11 und 12 je 22. Brett 3 (Cap 15), 14 Begleiter: Rang 11 142, Rang 12 118. Am Cap
         bekommt ein Begleiter so viel wie knapp darunter (Brett 2: Rang 8 bis 10 je 121), einen Rang darüber die Hälfte,
-        zwei darüber ein Fünftel, weit darüber kaum etwas. Unter dem Cap ist der Betrag nicht überall gleich: Rang 6
-        und 7
-        bekamen mehr als 121 (*Punktzahl*), auf Brett 3 Rang 11 mehr als Rang 12. Ob er unter dem Cap mit dem Rang sinkt
-        oder an der Punktzahl hängt: weiß nicht (*Punktzahl*). Derselbe Rang 11 bekam auf Brett 3 142, auf Brett 2 60,
-        auf Brett 1 22. „Voller Teil“ heißt im Folgenden der Betrag am Cap.
+        zwei darüber ein Fünftel, weit darüber kaum etwas. Mehr als zwei Ränge unter
+        dem Cap bekommt er mehr: drei darunter das 1,25-fache, vier darunter das 1,5-fache (Meisterbrett 1, Cap 20:
+        Rang 18 bis 20 je 80, Rang 17 100; Rang 16 102 neben Rang 17 85; Brett 3, Cap 15: 95 am Cap, Rang 12 118, Rang
+        11 142). „Voller Teil“ heißt im Folgenden der Betrag am Cap.
       - *Größe:* Brett 2, Rang 12: 24 bei 12 Begleitern, 48 bei 6. Die Summe über den Kader blieb gleich (12 × 24 =
         6 × 48) [Schätzung: Teilung durch die Größe auch auf den anderen Rängen; belegt an diesem einen Paar].
-      - *Punktzahl:* Ab Rang 8 änderte sie nichts: Rang 9 bekam bei 10.051 und bei 8.703 Punkten je 121, Rang 10 bei
-        9.996 und bei 9.424 je 121. Rang 6 und 7 bekamen bei mehr Punkten mehr (Rang 6: 225 bei 9.696, 195 bei 9.166;
-        Rang 7: 166 bei 9.671, 142 bei 9.166). Woran das liegt: weiß nicht; es fehlen Läufe mit gleichem Rang unter 8
-        und verschiedener Punktzahl.
+      - *Wertungsstufe (A1254):* Der Betrag springt mit der Stufe, die das Ergebnisfenster für die Gesamtpunktzahl samt
+        Boni nennt, und bleibt innerhalb einer Stufe gleich (37 Abrechnungen vom 05. bis 21.12.2026, keine Abweichung).
+        Am Cap: Erstes Meisterbrett, zwölf Begleiter: „Exzellent“ 55 (9.050 bis 10.356 Punkte), „Brillant“ 68 (10.785
+        bis 11.995), „Elitär“ 80 (12.012 bis 12.845), „Meisterlich“ 93 (14.132 bis 14.898). Brett 3, 14 Begleiter:
+        „Elitär“ 95 (11.053 bis 12.485), „Meisterlich“ 110 (13.188); einen Rang über dem Cap „Brillant“ 36 (10.328),
+        „Elitär“ 42. Eine Stufe bringt jedem Begleiter also rund 15 bis 25 % mehr. Die Grundpunkte allein sagen das
+        nicht: Zwei Läufe mit 8.985 und 8.578 Grundpunkten lagen wegen der Boni in verschiedenen Stufen. Boni und Leveln
+        ziehen damit in dieselbe Richtung; unter jedem Ziel hält RSR die Boni, die der Weg ohne Gefahr hergibt (K15).
       - *Obergrenze:* Dreimal genau 255: zweimal Rang 1 auf 3 (Balken 0 auf 55, zwei Aufstiege), einmal Rang 3 auf 6
         (55 auf 10, drei Aufstiege); bei 100 je Rang ergibt beides 255 [Schätzung: jeder Rang hat einen Balken von 100
         Einheiten, und 255 je Begleiter und Lauf ist eine
@@ -1205,7 +1208,9 @@ und je Gattung, die eine Mechanik des Bretts verlangt, ein Begleiter (*Gattungen
          stehen, bis er auf Brett 3 als Ersatz levelt. Die Grenze im Code (A822) bleibt.
       2. *Größe – „weniger begleiter, mehr erfahrung je begleiter" (Hauptkriterium) und Option C „so wenige wie sicher"
          gegen „lieber 12 begleiter halbe erfahrung als 6 begleiter volle erfahrung":* Gemessen verteilt die Größe nur,
-         die Summe über den Kader bleibt gleich. Weniger Begleiter mehren die Erfahrung nicht, sie häufen sie auf wenige.
+         die Summe über den Kader bleibt in derselben Wertungsstufe gleich. Weniger Begleiter häufen sie auf wenige; mehr
+         wird es nur, wo In Unterzahl (1.250 bei 6 oder 7) den Lauf eine Stufe hebt, um höchstens 25 %, mit halber
+         Reserve.
          Für den ganzen Kader, gleichmäßig, nimmt RSR deshalb alle bis zum Cap mit, wie er entschieden hat; von Option C
          bleibt „die niedrigsten zuerst".
       3. *Füllen – „alle hinzugefügten begleiter bekommen erfahrung" (18.11.) gegen „alle unter obergrenze" (19.11.):*
@@ -1231,14 +1236,13 @@ und je Gattung, die eine Mechanik des Bretts verlangt, ein Begleiter (*Gattungen
       Kaders an ihr, kostet ein Füller ab der Levelgrenze sie nichts und bringt selbst Erfahrung und Reserve, und seine
       Vorgabe vom 18.11. („alle hinzugefügten begleiter bekommen erfahrung“) trüge dort. Bei 121 je Begleiter auf
       Brett 2
-      tritt das bei höchstens fünf Begleitern ein (121 × 12 / 255 ≈ 5,7: 290 bei fünf, 242 bei sechs); bei niedrigen
-      Rängen mit mehr (Rang 6 bekam 225, *Punktzahl*) [Schätzung: mit der Teilung durch die Größe wie am Paar Rang 12
-      schon bei zehn Begleitern, 12 × 225 / 255 ≈ 10,6; die Größe des Laufs mit 225 ist nicht genannt]. *Offen, mit
-      Preis* (TODO, „Crucible: Füllen ab der Levelgrenze, wo jeder Nachzügler an der Grenze von 255 steht“):
-      Konstruktion: Die Abrechnung lehrt je Brett und Abstand des Rangs zum Cap den Betrag mal
-      Größe, wo er unter 255 blieb; Level füllt ab der Levelgrenze, solange jeder Nachzügler nach dieser Summe an 255
-      bleibt, und ungelernt nicht; Preis: eine gelernte Tabelle mehr, und bis sie trägt, bleibt es beim Füllen nur gegen
-      Gefährdung. (c) *Auf einem höheren Brett levelt der
+      tritt das bei höchstens fünf Begleitern ein (121 × 12 / 255 ≈ 5,7), auf Brett 3 am Cap bei fünf bis sechs, vier
+      Ränge darunter bei sieben (142 × 14 / 255 ≈ 7,8), auf dem Ersten Meisterbrett bei drei bis vier. *Verworfen
+      (A1254):* Gerade dort bringt der kleine Kader Punkte für In Unterzahl (1.250 bei 6 oder 7, 2.500 bei 4 oder 5,
+      4.250 bei höchstens 3), die mit dem Füllen verfallen; der Gefüllte bekommt die Hälfte und weniger und levelt auf
+      dem Brett besser, zu dessen Cap er passt; und seine Entscheidung vom 19.11. („alle unter obergrenze des aktuellen
+      brettes“) nimmt über dem Cap niemanden mit. Reserve, die fehlt, füllt die Gefährdung schon. *Preis:* In diesen
+      seltenen Läufen bekommen die Begleiter ab der Levelgrenze nichts (auf Brett 2 rund 60 je Begleiter und Lauf). (c) *Auf einem höheren Brett levelt der
       Kader schneller, als RSR es wählt:* Ja, darum der Hinweis (Punkt 5); das Brett wählt er.
     - *Falsifikation:* (1) *Kein Defekt:* Für den Kader stimmt das – die Regel nimmt jeden bis zum Cap mit (A806); der
       Hinweis auf das nächste Brett ergänzt sie. (2) *Option falsch – die Größe mehrt die Erfahrung doch:* Dann läge 6 ×
