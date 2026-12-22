@@ -40091,6 +40091,25 @@ Schaden einstecken muss. Konzept 21, K8, *Stärkung nur, wo sie wirkt* (Z63); Ko
   A1267 bis A1281 lagen in keinem gespielten Build.
 - *Prüfgrad:* Spur und Mitschnitt gelesen.
 
+### A1283 · „Stop everything!“ hält erst zu seinem Zeitpunkt (22.12.2026)
+
+- *Anlass:* TODO „BossModReborns „Stop everything!“: RSR hält über die ganze Dauer des Status an“; gemessen in A1282: als
+  Weißmagier 16,2 s, 10,7 s und 14,0 s ohne jede Aktion, ein Mitglied fiel dabei auf 26 %.
+- *Ursache:* Druck und Auto-Angriff sperrten, sobald BossModReborn den Modus Pyretic meldete (Upstream f198646b8 und
+  beb4f9337). BossModReborn meldet ihn ab dem Vorstatus und nennt den Zeitpunkt, ab dem Handeln schadet, dazu; ihn las nur
+  die Regel aus A439.
+- *Geprüft:* jede Stelle in BossModReborns Modulen (e5bdd0b, 18.12.2026), die den Modus setzt, mit dem Wirktext ihres Status.
+  Der Zeitpunkt ist der Ablauf eines Vorstatus oder das Ende eines Wirkens; wo der liegende Status straft, steht er auf
+  jetzt oder RSR sperrt über den Status selbst (Pyretic, Motion Tracker). Offen bleibt Scathach (Shadow Links).
+- *Jetzt:* Die Sperre über den Typ entfällt. Gehalten wird ein Zauber, der dann noch liefe, und eine sofort wirkende Aktion
+  oder ein Auto-Angriff, deren Animationssperre dann noch liefe, dazu alles ab dem Zeitpunkt.
+- *Verworfen:* Nullvariante, feste Sekunde wie BossModReborn, den Modus nicht lesen (Konzept 03, „BossModReborns „Stop
+  everything!“ zu seinem Zeitpunkt“).
+- *Prüfgrad:* Mitschnitt, Quelltext, Compile, Prüfskripte; im Spiel nicht beobachtet, von keinem zweiten Prüfer gelesen.
+- *Vorhersage:* `stop-mode-held-near`: Jede Zeile „held for BossMod's stop mode“ nennt höchstens 9,9 s bis zum Zeitpunkt
+  (nur eine lange Wiederbelebung hält so früh, alles andere unter 3 s), und unter einem Vorstatus steht keine Pause der
+  ganzen Dauer mehr in den Zeilen „gcd idle“.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

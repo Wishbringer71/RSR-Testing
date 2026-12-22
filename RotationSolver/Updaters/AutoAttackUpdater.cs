@@ -84,12 +84,8 @@ namespace RotationSolver.Updaters
 		{
 			try
 			{
-				if (DataCenter.BMRSpecialModeType == SpecialMode.Pyretic)
-				{
-					return true;
-				}
-
-				// An auto-attack is an action too; none in the last moment before such a status lands (A439).
+				// An auto-attack is an action too; none in the last moment before such a status lands (A439), nor from there on
+				// while BossMod asks to stop everything (A1283).
 				if (ActionPenaltyWatch.WouldMeetLanding(0f))
 				{
 					return true;

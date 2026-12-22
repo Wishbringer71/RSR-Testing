@@ -7,7 +7,8 @@ namespace RotationSolver.Engine.Helpers;
 /// <summary>
 /// When a status that damages every action - Pyretic, Causality - will land on the player: from the enemy casts whose
 /// landing has laid one on a party member before, learned in play, and from BossModReborn's imminent special mode
-/// (concept 03, "Status, unter denen nicht gehandelt werden soll", A439).
+/// (concept 03, "Status, unter denen nicht gehandelt werden soll", A439). That mode, "Stop everything!", is given from the
+/// status that announces it on, with the moment from which acting does harm; until then the player acts (A1283).
 /// </summary>
 /// <remarks>
 /// The status is no warning: it comes with the hit, and an action still under way at that moment takes its damage at
@@ -328,22 +329,43 @@ internal static class ActionPenaltyWatch
 			}
 		}
 
-		if (DataCenter.BMRSpecialModeType == SpecialMode.Pyretic && DataCenter.BMRSpecialModeIn < float.MaxValue)
+		return Math.Min(best, StopModeIn());
+	}
+
+	/// <summary>
+	/// Seconds until acting does harm under BossModReborn's "Stop everything!"; 0 once that moment has passed or cannot be
+	/// read while the mode is given; <see cref="float.MaxValue"/> without the mode (A1283).
+	/// </summary>
+	private static float StopModeIn()
+	{
+		if (DataCenter.BMRSpecialModeType != SpecialMode.Pyretic)
 		{
-			best = Math.Min(best, Math.Max(0f, DataCenter.BMRSpecialModeIn));
+			return float.MaxValue;
 		}
 
-		return best;
+		// A passed moment arrives as "none" (BossModUpdater.NormalizeTimer), and so does an unreadable one.
+		return DataCenter.BMRSpecialModeIn < float.MaxValue ? Math.Max(0f, DataCenter.BMRSpecialModeIn) : 0f;
 	}
 
 	/// <summary>
 	/// Whether an action that takes <paramref name="castTime"/> seconds, pressed now, would still be under way when such a
-	/// status lands on the player - with the measured time a press needs to reach the server before its snapshot.
+	/// status lands on the player - with the measured time a press needs to reach the server before its snapshot. Under
+	/// BossModReborn's "Stop everything!" an action without a cast is under way for its animation lock: at the end of an
+	/// Acceleration Bomb the state at that moment counts, not the press.
 	/// </summary>
-	internal static bool WouldMeetLanding(float castTime)
+	/// <param name="castTime">The cast time, or what is left of it; 0 for an action without a cast and an auto-attack.</param>
+	/// <param name="actionId">The action, for its own animation lock; 0 for the general one.</param>
+	internal static bool WouldMeetLanding(float castTime, uint actionId = 0)
 	{
 		var landsIn = LandsOnPlayerIn();
-		return landsIn < float.MaxValue && castTime + Math.Max(0f, TankbusterForecast.RoundTrip) >= landsIn;
+		if (landsIn == float.MaxValue)
+		{
+			return false;
+		}
+
+		var roundTrip = Math.Max(0f, TankbusterForecast.RoundTrip);
+		return castTime + roundTrip >= landsIn
+			|| (castTime <= 0f && ActionHelper.AbilityWindowFor(actionId) + roundTrip >= StopModeIn());
 	}
 
 	/// <summary>One trace line per coming landing, when a press, a cast or an auto-attack is held for it.</summary>
@@ -363,7 +385,8 @@ internal static class ActionPenaltyWatch
 		}
 
 		_tracedLanding = landing;
-		DefenseTrace.Line($"held for a status that damages every action: {what}, it lands in {landsIn:F1} s"
+		DefenseTrace.Line((StopModeIn() <= landsIn ? "held for BossMod's stop mode" : "held for a status that damages every action")
+			+ $": {what}, it lands in {landsIn:F1} s"
 			+ $" (round trip {Math.Max(0f, TankbusterForecast.RoundTrip):F2} s)");
 	}
 

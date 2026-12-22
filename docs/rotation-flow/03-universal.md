@@ -442,16 +442,9 @@ zwei Arten, und RSR behandelt sie getrennt (A338):
   „Blickrichtung halten vor einem Zwangsmarsch“ anders (TODO,
   „Blickrichtung beim Ablauf: No-Casting-Fall (b) und Zwangsmarsch-Halten abgleichen“); (c) Buyer's Remorse (4342): Der
   Wirktext nennt keine Wirkung, sie ist unbelegt.
-- Auto-Angriffe ruhen, solange irgendein gelisteter Status liegt. Daneben sperren eigene Wege Druck und Auto-Angriffe
-  für die ganze Dauer: Motion Tracker und BossModReborns Sondermodus Pyretic (`RSCommands_Actions.DoAction`,
-  `AutoAttackUpdater`). Den Sondermodus liest RSR dort ohne seinen Zeitpunkt: Er sperrt, sobald BossModReborn ihn meldet.
-  BossModReborns Komponente `StayMove` („Stop everything!“) meldet ihn in vielen Modulen ab dem Erhalt des Status, mit
-  dessen Ablauf als Zeitpunkt – Acceleration Bomb in Vanguard und im Gewölbe Oneiron, Authority's Hold bei der Ewigen
-  Königin, Motion Tracker im Clyteum (Quelltext e5bdd0b vom 18.12.2026). BossModReborn selbst hält eine Aktion erst,
-  wenn sie nicht bis 1,0 s vor diesem Zeitpunkt ausgeführt ist (`PyreticThreshold`, dazu die Verzögerung der Aktion,
-  `ActionManagerEx`). `ActionPenaltyWatch` liest den Zeitpunkt („Vor der Landung“); die Sperre über den Typ allein hält
-  RSR dagegen über die ganze Dauer des Status an (TODO, „BossModReborns „Stop everything!“: RSR hält über die ganze
-  Dauer des Status an“).
+- Auto-Angriffe ruhen, solange irgendein gelisteter Status liegt. Daneben sperrt Motion Tracker Druck und Auto-Angriffe
+  für seine ganze Dauer (`RSCommands_Actions.DoAction`, `AutoAttackUpdater`); BossModReborns Sondermodus Pyretic
+  („Stop everything!“) sperrt sie erst zu seinem Zeitpunkt („BossModReborns „Stop everything!“ zu seinem Zeitpunkt“).
 
 Im Kampf: Unter einem gelisteten Status der ersten Art steht RSR, wie der Text der Liste sagt und wie die Mechanik es
 verlangt, auch ohne BossModReborn-Modul. Ein Heiler heilt in dieser Zeit nicht; jede Heilung kostete ihn selbst Leben.
@@ -500,8 +493,8 @@ in PvP liegt.
   Liste steht – auf ihn oder in einer Gestalt, die ihn erreicht (`DataCenter.CastReachesPlayer`). Verschwindet der Balken
   mindestens eine Aktualisierung vor seinem Ende, war das Wirken gestoppt (unterbrochen, Wirker tot) und landet nicht.
   Endet er an seinem Ende, gilt die Landung als sofort, bis sie gesehen ist oder einen GCD danach ausbleibt; ein dort
-  abgebrochenes Wirken ist von einer späten Landung nicht zu unterscheiden. Dazu BossModReborns bevorstehender Sondermodus Pyretic
-  (`Hints.SpecialModeIn`).
+  abgebrochenes Wirken ist von einer späten Landung nicht zu unterscheiden. Dazu BossModReborns Sondermodus Pyretic
+  (`Hints.SpecialModeIn`; „BossModReborns „Stop everything!“ zu seinem Zeitpunkt“).
 - *Entscheiden:* Gemessen wird mit der Laufzeit eines Drucks bis zum Server (`TankbusterForecast.RoundTrip`). Kein Zauber
   wird gewählt, der bei der Landung noch liefe (`ActionBasicInfo.NeedsCasting`, Wirkzeit nach Zaubertempo und
   Spontaneität). Kein Druck, dessen Aktion samt Wirkzeit dann noch liefe (ein GCD wird vor seinem Druck gewählt, und die
@@ -519,8 +512,7 @@ und ein Wirken auf ihn, das erst am Balkenende abbricht, hält bis einen GCD dan
 dreimal ihm: einmal gelandet, einmal am Balkenende abgebrochen, einmal nach 1,8 s unterbrochen – das gibt sofort frei.
 
 Grenzen: Die erste Landung eines unbekannten Wirkens trifft ungehindert, wenn kein BossModReborn-Modul den Sondermodus
-meldet; gelernt wird aus ihr, auch auf einem Mitglied. Im Quelltext von BossModReborn (ae64e33 vom 20.10.2026, am
-29.10.2026 der Stand des Remotes) setzt ein einziges Modul `SpecialMode.Pyretic` (Cloud of Darkness, Chaotic); die
+meldet; gelernt wird aus ihr, auch auf einem Mitglied. Den Sondermodus melden nur Module, deren Kampf ihn kennt; die
 Module von Pilgers Pfad kennen „Heißes Herz“ nicht. Die Liste „No-casting debuffs“ ist der Schalter: Ein Status, der aus
 ihr entfernt wird, wird weder gelernt noch erwartet; eine eigene Option gibt es nicht, weil die Regel einen belegten Tod
 behebt.
@@ -532,6 +524,44 @@ die eigene Wirkzeit nicht, ein Zauber, der davor beginnt, wird im Fenster abgebr
 
 Die Liste lädt aus Upstreams Repository und nur, wenn die Datei im Konfigurationsordner fehlt oder die Liste
 zurückgesetzt wird; ein neuer Eintrag von Upstream erreicht eine bestehende Datei nicht von selbst.
+
+**BossModReborns „Stop everything!“ zu seinem Zeitpunkt.** Gilt für alle Jobs, solange BossModReborn läuft und ein Modul
+den Kampf kennt. BossModReborn meldet zu „Stop everything!“ (Komponente `StayMove`) den Modus Pyretic und den Zeitpunkt,
+ab dem Handeln schadet. RSR handelt bis dahin weiter und hält erst, was dann noch liefe:
+- *Zauber:* Wirkzeit und Laufzeit bis zum Server reichen bis an den Zeitpunkt. Ein solcher Zauber beginnt nicht, ein
+  laufender wird abgebrochen; an seine Stelle tritt eine sofort wirkende Aktion, wo der Job eine hat.
+- *Sofort wirkende Aktion und Auto-Angriff:* ihre Animationssperre, gemessen je Aktion (`ActionHelper.AbilityWindowFor`),
+  und die Laufzeit reichen bis an den Zeitpunkt. Die Sperre zählt mit, weil unter einer Beschleunigungsbombe der Zustand
+  im Augenblick des Ablaufs entscheidet und unbelegt ist, ob eine auslaufende Animation dort als Handeln zählt.
+- *Ab dem Zeitpunkt,* und wenn BossModReborn keinen lesbaren nennt, ruht alles, bis der Modus endet.
+
+*Grund.* Der Modus kommt mit dem Status, nicht mit der Gefahr. Fast alle Stellen in BossModReborns Modulen, die ihn setzen
+(alle gelesen, Quelltext e5bdd0b vom 18.12.2026), nennen den Ablauf eines Vorstatus oder das Ende eines Wirkens:
+Acceleration Bomb, Boiling, Heatstroke und Arcane Fever (alle drei „become Pyretic when this effect expires“), Extreme
+Caution, Authority's Hold, Churning. Schadet dagegen schon der liegende Status, setzt das Modul den Zeitpunkt auf jetzt
+(Warrior of Light, Fünfköpfiger Drache), oder RSR sperrt über den Status selbst: Pyretic in O4N Exdeath über die Liste,
+Motion Tracker im Clyteum über die eigene Sperre. Bei Scathach (Shadow Links) nennt das Modul den Ablauf, der Wirktext
+keine Strafe für Handeln; ob dort schon der liegende Status straft, ist unbelegt.
+
+*Im Kampf* (Mitschnitt vom 22.12.2026, er als Weißmagier): Unter der Beschleunigungsbombe bei Zeromus (18 s) stand er 16,2 s
+ohne Zauber, Fähigkeit und Auto-Angriff, unter Schicksal des Eifers bei Althyk und Nymeia (10 und 20 s) 10,7 und 14,0 s, und
+ein Mitglied fiel dabei auf 26 %. Mit der Regel ruht er nur noch das Ende [Schätzung: ein bis drei Sekunden je Fall, dazu
+die 2 s Pyretisch bei Althyk und Nymeia]; die übrige Zeit heilt und schadet er wie sonst.
+
+*Verworfen:* über die ganze Dauer halten (Nullvariante, der gemessene Verlust); eine feste Sekunde vor dem Zeitpunkt wie
+BossModReborns `PyreticThreshold`, weil sie die eigene Wirkzeit nicht kennt; den Modus nicht lesen, weil die Vorstatus
+von Pyretic nicht in der Liste „No-casting debuffs“ stehen und RSR dann in Pyretic hineinhandelte.
+
+*Gegenthesen.* (1) „Der Zeitpunkt kann falsch sein.“ BossModReborns eigener Halt steht auf derselben Zahl
+(`ActionManagerEx`). Wird er kürzer gesetzt (Althyk und Nymeia, ein Vorstatus von 20 s auf 1,7 s Rest), kommt der neue
+Zeitpunkt mit der nächsten Aktualisierung, und ein laufender Zauber wird abgebrochen. (2) „Wer länger stillsteht, bewegt
+sich beim Ablauf nicht.“ Bewegung hält RSR ohnehin nicht; am 22.12.2026 traf die Bombe ihn trotz 16 s ohne Aktion. Seine
+Blickrichtung änderte sich in den letzten zwei Sekunden um 0,009 rad; ob das der Auslöser war, ist unbelegt. (3) „Der
+gelistete Status sperrt ohnehin.“ Bei der Beschleunigungsbombe nur in den letzten 3 s, bei den Vorstatus von Pyretic nie.
+
+*Bilanz:* Heilung, Schutz und Schaden laufen in der Vorwarnzeit weiter. Preis: Liegt BossModReborns Zeitpunkt um mehr als
+Sperre und Laufzeit zu spät, fällt eine Aktion in die Strafe.
+*Messweg:* `DefenseTrace.log` nennt je Fall, wie lange vor dem Zeitpunkt der Halt begann (Vorhersage `stop-mode-held-near`).
 
 **Status, die die eigenen Aktionen sperren** (Upstream, `StatusHelper.LocksActions`, ausgewertet A971). Trägt der
 Spieler einen Status, dessen Zeile im Statusblatt `LockActions` setzt oder dessen eigener Wirktext im englischen Blatt

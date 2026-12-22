@@ -365,3 +365,6 @@ What this release changes in the fight. For the whole distance from upstream, se
   raidwides and tankbusters learned behind shields looked half their size, and mitigation or an invulnerability could stay
   out. RSR now adds what the barrier lost. Values learned before keep protecting, but save no mitigation until one new clean
   reading confirms them.
+- **BossMod's call to stop no longer stops you from the first second.** When BossMod announces a moment at which acting does
+  harm - Acceleration Bomb, a status that turns into Pyretic - RSR stood still from the announcement on, up to 18 s without a
+  heal or an attack. It now acts until that moment and holds only what would still be under way then.

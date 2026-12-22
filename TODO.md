@@ -26,9 +26,8 @@ konzeptverbesserungen durchgehen, audit, codereview. dann wieder todo abarbeiten
 der Beastmaster-Vorrang, dann jeder übrige Punkt dieser Liste, dann die Konzepte auf Verbesserungen, ein Audit und ein
 Code-Review; was diese finden, kommt wieder hierher und in dieselbe Reihenfolge, jeder Schritt im vollständigen Loop.
 
-Aus den Aufträgen vom 16. und 19.12.2026 offen: „BossModReborns „Stop everything!“: RSR hält über die ganze Dauer des
-Status an“ und „No-casting debuffs: nur gelistete Status, Wirkung beim Ablauf, 3 s und Auto-Angriffe“ (Wirkung im
-Kampf, nach ihr eingereiht), zuletzt „Konzept 20, D3: „steht im Code“ lässt die Richtung der Prüfung offen“ (ohne
+Aus den Aufträgen vom 16. und 19.12.2026 offen: „No-casting debuffs: nur gelistete Status, Wirkung beim Ablauf, 3 s und
+Auto-Angriffe“ (Wirkung im Kampf, nach ihr eingereiht), zuletzt „Konzept 20, D3: „steht im Code“ lässt die Richtung der Prüfung offen“ (ohne
 Wirkung im Kampf).
 
 ## Defekte
@@ -410,15 +409,6 @@ Die Beschreibung von D3 („Jeder zitierte englische Text ab drei Wörtern steht
 Zitate im Code; D3 prüft aber Texte des Plugins, die ein Konzept wiedergibt (Option, Tooltip, Spurzeile), gegen die
 Literale des Codes ohne Kommentare, und berichtigt wird das Konzept. Ohne Wirkung im Kampf. Nächster Schritt: Wortlaut
 und Richtung der Berichtigung in Konzept 20, „Aktualität der Dokumente“, D3, festschreiben.
-
-### BossModReborns „Stop everything!“: RSR hält über die ganze Dauer des Status an · N
-
-Meldet BossModReborn den Sondermodus Pyretic (Komponente `StayMove`, etwa Acceleration Bomb in Vanguard, Authority's
-Hold bei der Ewigen Königin, Motion Tracker im Clyteum), drückt RSR nichts und schaltet die Auto-Angriffe ab, vom Erhalt
-des Status bis zu seinem Ablauf, statt erst, wenn eine Aktion nicht mehr vor dem Ablauf fertig wird; Schaden und Heilung
-fehlen über die ganze Dauer. Ort: `RSCommands_Actions.DoAction`, `AutoAttackUpdater.PlayerHasNoCastingStatus` (Prüfung
-nur des Typs). Nächster Schritt: Loop zur Sperre nach dem Zeitpunkt des Modus (wie `ActionPenaltyWatch.WouldMeetLanding`)
-und zum Halt ab dem Zeitpunkt, mit Nullvariante. Konzept 03, „Status, unter denen nicht gehandelt werden soll“.
 
 ### Beschwörer: Searing Flash außerhalb der Demi erst nach Searing Light · N
 

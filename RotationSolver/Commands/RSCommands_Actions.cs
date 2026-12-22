@@ -106,15 +106,9 @@ namespace RotationSolver.Commands
 			// Nor when the action would still be under way as such a status lands: a GCD is chosen ahead of its press, and the
 			// landing has come closer since (A439).
 			if (player != null
-				&& ActionPenaltyWatch.WouldMeetLanding(nextAction is IBaseAction pressed ? pressed.Info.CastTime : 0f))
+				&& ActionPenaltyWatch.WouldMeetLanding(nextAction is IBaseAction pressed ? pressed.Info.CastTime : 0f, nextAction.AdjustedID))
 			{
 				ActionPenaltyWatch.NoteHold($"no press of {nextAction.Name}");
-				return;
-			}
-
-			if (DataCenter.BMRSpecialModeType == SpecialMode.Pyretic)
-			{
-				PluginLog.Verbose("Player has Pyretic special mode active, skipping action use to avoid potential issues.");
 				return;
 			}
 

@@ -342,6 +342,13 @@
   "match": "[1-9]\\d*\\s?% (of max HP )?absorbed by a barrier"
  },
  {
+  "id": "stop-mode-held-near",
+  "archive": "A1283",
+  "kind": "each",
+  "situation": "held for BossMod's stop mode",
+  "match": "it lands in [0-9][.,][0-9] s"
+ },
+ {
   "id": "bell-follow-up-not-chosen",
   "archive": "A1207",
   "kind": "absent",
