@@ -877,9 +877,8 @@ ohne Wirken in der Entscheidungszeile, darunter vor Blitzga und Blitzbogen, die 
   wenn einer ihn erklärt (Konzept 13, „Was gemessen wird“, A454). Eine Aktion, die schon die ganze Gruppe traf, bestätigt den Marker, wird
   aber nicht gelernt (Raidwide-Regel, A337). Folgt beim nächsten Mal eine andere Aktion, ersetzt sie den Eintrag;
   dieselbe Aktion behält die kürzere Zeit, damit eine danach getaktete Abwehr eher früh als spät kommt. Über
-  Spielversionen widerlegt nach Konzept 13, „Stufe 6: Senken der nur schützend gelesenen Speicher“ (Markertreffer);
-  Toleranz und Zahl der Messungen sind nicht hergeleitet (*Offen*, TODO,
-  „Toleranz für Markerverzug und Crucible-Last ohne Herleitung“).
+  Spielversionen widerlegt nach Konzept 13, „Stufe 6: Senken der nur schützend gelesenen Speicher“ (Markertreffer), sobald drei Messungen in Folge um
+  mehr als 0,2 s später kommen und zusammenpassen.
 - **Genutzt** (`TankbusterForecast`, `Learned`): Steht ein nicht verworfener Marker auf dir, kommt kein Wirken auf dich
   zu und hat die Tabelle die gelernte Aktion gemessen, gilt sie als Tankbuster auf dich, fällig nach der gelernten Zeit
   ab dem Erscheinen des Markers. Gerechnet wird ohne Debuffs am Gegner – der Treffer kann von einem Helfer kommen, den

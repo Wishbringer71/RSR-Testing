@@ -22,6 +22,10 @@ internal partial class OtherConfiguration
 	// A layer of the old file falls only by a steady drop over this many clean readings (concept 13, A482).
 	private const int SteadyReadings = 3;
 
+	// The scatter of a marker's delay to its hit, in seconds (concept 13, "Stufe 6", A1262): where the hit follows at a set
+	// time it is at most 0.14 s, at 5 s as at 13 s; markers before several hits scatter by 0.31 s and more.
+	private const float MarkerDelayScatter = 0.2f;
+
 	/// <summary>A copy of a learned store taken under its lock, for the save that runs beside the game thread.</summary>
 	private static Dictionary<uint, T> CopyUnder<T>(object gate, Dictionary<uint, T> store)
 	{
@@ -129,7 +133,7 @@ internal partial class OtherConfiguration
 			return true;
 		}
 
-		if (delay <= known.Delay * Roll)
+		if (delay <= known.Delay + MarkerDelayScatter)
 		{
 			var changed = false;
 			if (delay < known.Delay)
@@ -176,7 +180,7 @@ internal partial class OtherConfiguration
 			known.LaterLongest = Math.Max(known.LaterLongest, delay);
 		}
 
-		if (known.LaterReadings >= SteadyReadings && known.LaterLongest <= known.LaterShortest * Roll)
+		if (known.LaterReadings >= SteadyReadings && known.LaterLongest <= known.LaterShortest + MarkerDelayScatter)
 		{
 			refuted = $"tankbuster marker {key}: hit #{actionId} {known.Delay:F1} s after it, taken over from game"
 				+ $" {known.Game ?? "unknown"}, refuted by {known.LaterReadings} later reading(s) in game {game}; now {known.LaterShortest:F1} s";

@@ -3372,6 +3372,16 @@
    "status": "exception",
    "loop": "A1255",
    "reason": "Mean HP share the poison of a fight takes: 5.2 % over 24 fights with Keimling-Ebenbild, 2.6 % over 30 with Borgny in 26 logs."
+  },
+  {
+   "file": "RotationSolver/Configuration/OtherConfiguration.Revision.cs",
+   "code": "private const float MarkerDelayScatter = 0.2f;",
+   "values": [
+    "0.2"
+   ],
+   "status": "exception",
+   "loop": "A1262",
+   "reason": "Scatter of the delay from a marker to its hit: 119 of 145 pairs of marker and action scatter by at most 0.14 s, the next by 0.31 s (26 logs up to 2026-12-22); a property of network and client tick the game gives no value for."
   }
  ]
 }

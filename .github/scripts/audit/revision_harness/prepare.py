@@ -67,8 +67,10 @@ MUTANTS = [
     # counted for a refutation; readings that scatter refute; a confirming reading keeps the gathered later ones; the
     # longest of them becomes the delay; a refutation after one reading.
     ('if (game == null || game == known.Game)', 'if (game == null)'),
-    ('&& known.LaterLongest <= known.LaterShortest * Roll)', ')'),
+    ('&& known.LaterLongest <= known.LaterShortest + MarkerDelayScatter)', ')'),
     ('if (known.LaterReadings > 0 || known.LaterGame != null)', 'if (false)'),
+    # The delay's tolerance back as a share: a hit laid 0.4 s later would count as the old delay (A1262).
+    ('delay <= known.Delay + MarkerDelayScatter', 'delay <= known.Delay * Roll'),
     ('known.Delay = known.LaterShortest;', 'known.Delay = known.LaterLongest;'),
     ('if (known.LaterReadings >= SteadyReadings', 'if (known.LaterReadings >= 1'),
     # A file held by another program at load (concept 13, "Die Werte und ihr Schutz"): the store written over all the

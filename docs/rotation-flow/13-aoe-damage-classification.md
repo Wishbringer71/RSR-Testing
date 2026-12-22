@@ -1815,7 +1815,7 @@ begründet.
 | Schwelle der Größenregel | 25 % | `learned_revision_model.py` | Die gerechneten Anteile gelten für diese Schwelle; für andere nicht gerechnet |
 | Beobachtete Casts nach dem Versionssprung | 12 | `learned_revision_model.py` | ebenso |
 | Verzug vom Marker zum Treffer | fest an derselben Stelle eines Kampfes | [Schätzung: Marker und Wirken kommen aus demselben Ablauf des Kampfes] („Stufe 6: Senken der nur schützend gelesenen Speicher“, Falsifikation) | Drei späte Messungen in Folge ersetzen den Verzug; der nächste frühe Treffer kommt gegen einen Plan auf die späte Zeit und bestätigt sofort wieder den kürzeren |
-| Streuung des Markerverzugs | unter der Toleranz eines Schadenswurfs | unbelegt („Stufe 6: Senken der nur schützend gelesenen Speicher“, *Toleranz ohne Herleitung*) | Rauschen allein ersetzt den Verzug, oder ein echter neuer Verzug ersetzt ihn nie |
+| Streuung des Markerverzugs | höchstens 0,2 s | gemessen („Stufe 6: Senken der nur schützend gelesenen Speicher“, *Toleranz des Verzugs*) | Rauschen allein ersetzt den Verzug, oder ein echter neuer Verzug ersetzt ihn nie |
 | Eine Landung legt einen Status, den das Mitglied schon trägt, neu | – | unbelegt („Stufe 7: Gelernte Listen außerhalb der Schadenstabellen“, *Schädliche Casts*) | Zwei Casts kurz nacheinander widerlegen eine Aktion, die ihren Status legt; bis zur nächsten Landung mit ihm wird sie nicht gestoppt |
 | Gegner legen einen Status selten nur mit einer Wahrscheinlichkeit | selten | [Schätzung] („Stufe 7: Gelernte Listen außerhalb der Schadenstabellen“, Falsifikation) | Zwei Landungen ohne ihn widerlegen einen Eintrag aus der Zeit vor den Sichtungen beim ersten Kontakt |
 
@@ -2718,9 +2718,9 @@ gleichbleibender Abfall für die Markertreffer.
     Tankbusters enden vor dem Treffer; eine geplante Unverwundbarkeit, die noch aussteht, kommt nicht, es bleibt die
     Abwehr des Markers. Zu lang – der Plan hält die Staffelung unter einer Unverwundbarkeit zurück, die zu spät kommt.
   - *Regel:* Der Eintrag trägt die Spielversion, in der sein Verzug zuletzt bestätigt wurde. Eine Messung derselben
-    Aktion, die nicht um mehr als die Toleranz später kommt, bestätigt ihn: Die laufende Version wird seine, der kürzere
+    Aktion, die nicht um mehr als 0,2 s später kommt (*Toleranz des Verzugs*), bestätigt ihn: Die laufende Version wird seine, der kürzere
     Verzug bleibt, und gesammelte spätere Messungen verfallen. Kommen in einer anderen Version drei Messungen in Folge
-    später als der Verzug mal Toleranz und untereinander innerhalb der Toleranz (der gleichbleibende Abfall der Stufe 3
+    um mehr als 0,2 s später als der Verzug und untereinander innerhalb von 0,2 s (der gleichbleibende Abfall der Stufe 3
     im Kehrwert: kürzer ist höher), ersetzt ihr kürzester den Verzug, mit der Zeile „tankbuster marker …: … refuted …“.
     Ein späterer Treffer in der bestätigten Version ändert nichts. Die gesammelten Messungen stehen in der Datei, weil
     drei Kämpfe mit dem Marker selten in eine Sitzung fallen.
@@ -2728,27 +2728,36 @@ gleichbleibender Abfall für die Markertreffer.
     sein [Schätzung: Netzverzögerung, die auf Seite des Clients gemessen wird]. Ohne lesbare Spielversion widerlegt
     nichts; ein Eintrag einer alten Datei ohne Version gilt als aus einer früheren.
   - *Preis:* Legt ein Patch einen Treffer später, braucht die neue Version drei Kämpfe mit dem Marker; bis dahin endet
-    der Plan vor dem Treffer. Streut der neue Verzug über die Toleranz (*Toleranz*; bei 6 s gut 0,6 s), bleibt der alte
-    für die ganze Version. Der kürzere Verzug ist dabei die gefährliche Seite der Erkennung: Er schließt Plan und
+    der Plan vor dem Treffer. Streuen drei neue Messungen in Folge um mehr als 0,2 s, bleibt der alte
+    Verzug, bis drei zusammenpassen. Der kürzere Verzug ist dabei die gefährliche Seite der Erkennung: Er schließt Plan und
     Erkennung vor einem später kommenden Treffer (*Gefahr in beiden Richtungen*). Dasselbe gilt innerhalb einer Version:
-    Ein Treffer, der bis zur Toleranz später kommt, bestätigt den kürzeren Verzug und fällt doch nach dem Ende des
+    Ein Treffer, der bis zu 0,2 s später kommt, bestätigt den kürzeren Verzug und fällt doch nach dem Ende des
     Plans. *Defekt* (TODO, „Markertreffer: Plan endet mit dem kürzesten Verzug“): Konstruktion: zwei Zeiten je Eintrag –
     der kürzeste Verzug sagt, wann die Abwehr stehen muss, der längste gemessene derselben Aktion, wie lange Plan und
     Erkennung offen bleiben; ein späterer Treffer hebt ihn sofort (Höchstwert). Preis der Konstruktion: Kündigt der
     Marker diesmal keinen Treffer an, bleibt der Plan um den Unterschied der beiden Zeiten länger offen, und eine
     geplante Unverwundbarkeit hält die Staffelung so lange zurück [Schätzung: Sekundenbruchteile bis wenige Sekunden;
     eine Unverwundbarkeit hält 10 s].
-  - *Toleranz ohne Herleitung:* Die Toleranz (*Toleranz*) ist das Verhältnis eines Schadenswurfs, die Zahl drei stammt
-    aus dem Modell der Flächentabelle. Für einen Verzug in Sekunden gibt es keinen Schadenswurf, und seine Streuung ist
-    nicht gemessen. Streut er stärker als die Toleranz, kann Rauschen allein drei späte Messungen bringen und den Verzug
-    ersetzen, und ein echter neuer Verzug, dessen Messungen untereinander über die Toleranz streuen, ersetzt ihn nie;
-    streut er viel schwächer, erkennt die Toleranz einen kleinen echten Unterschied nicht. Dasselbe gilt für die
-    Crucible-Last je Rangstufe (Konzept 21, „Gelernte Werte und der Rang der Begleiter“, Punkt *Über Spielversionen*),
-    die nach Kader, Gegnerwahl und Kampfdauer streut. *Offen, mit Preis* (TODO,
-    „Toleranz für Markerverzug und Crucible-Last ohne Herleitung“): Konstruktion: Toleranz und Mindestzahl je Größe aus
-    ihrer gemessenen Streuung herleiten – den Markerverzug aus den Verzügen derselben Aktion und desselben Markers in
-    seinen Spuren, die Crucible-Last aus den Läufen einer Rangstufe in einer Version –, wie für die Seriendauern (Median
-    2,8 %); Preis: bis genug Messungen vorliegen, gilt die geschätzte Toleranz.
+  - *Toleranz des Verzugs* (A1262): 0,2 s, nicht ein Anteil. Gemessen an 26 Mitschnitten bis zum 22.12.2026 (je Marker
+    auf einem Mitglied der erste Treffer eines Gegners, 145 Paare aus Marker und Aktion mit mindestens drei Messungen und
+    einem mittleren Verzug über 1 s): Bei 119 Paaren streut der Verzug um höchstens 0,14 s, im Median um 0,02 s, bei 5 s
+    wie bei 13 s; das nächste Paar streut um 0,31 s, die übrigen bis 11 s. 0,2 s trennt beide Gruppen. Die Streuung hängt am Netz und am Takt des Clients, nicht an der
+    Länge. Ein Anteil von 10,5 % ließe bei 13 s einen Treffer 1,4 s später als Bestätigung gelten. Wo der Verzug
+    weiter streut, steht der Marker vor mehreren Treffern (Verteilen, Reihenfolge der Ziele).
+    *Zahl drei:* Bei festem Verzug genügte eine Messung; drei schützen den Marker vor mehreren Treffern, dessen späte
+    zufällig in Folge kommen, denn sie müssen dann auch untereinander auf 0,2 s passen. *Optionen:* (0) der Anteil des
+    Schadenswurfs. (A) gebaut. (B) die Toleranz je Eintrag aus seinen eigenen Messungen: Wo er fest ist, kommt dieselbe
+    Zahl heraus, wo er streut, eine zu weite. *Falsifikation:* (1) *Kein Defekt:* widerlegt, ein um 0,4 s verlegter
+    Treffer galt bei 5 s als bestätigt. (2) *Option falsch* bei schlechter Verbindung: Streut sie über 0,2 s, zählen
+    späte Messungen, aber drei in Folge müssen zusammenpassen, und der nächste frühe Treffer bestätigt sofort wieder.
+    (3) *Ausgeliefert, und nichts ändert sich?* Bis ein Patch einen Treffer verlegt.
+  - *Toleranz der Crucible-Last* (Konzept 21, „Gelernte Werte und der Rang der Begleiter“, Punkt *Über
+    Spielversionen*): Der Schadenswurf bleibt. Gemessen in seinem Stand vom 22.12.2026: 184 Werte je Rangstufe mit
+    mindestens drei Läufen (Last, Nettoverlust, Senke), der höchste Lauf im Median rund das 2- bis 2,5-Fache des
+    niedrigsten, keiner innerhalb des Wurfs. Der gleichbleibende Abfall senkt hier also nichts fälschlich; Werte mit
+    gezählten Läufen senkt Regel 5, die gleiche Streuung verlangt und keine enge. *Preis:* Ein Wert der alten Datei
+    fällt nach einem entschärfenden Patch praktisch nie; diese Werte stehen auf Rangstufen, über die seine Begleiter
+    hinausgewachsen sind (Rangstufen bis 21, gemessen wird inzwischen bis 32).
 - *Im Kampf:* Schwächt ein Patch eine Serie von sechs auf vier Treffer, erwartet die Glocke nach der Senkung nicht mehr
   sechs; gesenkt wird nach so vielen sauberen Serien, wie Regel 5 oder 5b verlangt (Abschnitt „Die Regeln“), bei einem
   Wert aus der alten Datei nach dem gleichbleibenden Abfall (Absatz

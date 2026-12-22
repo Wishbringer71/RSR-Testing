@@ -1403,14 +1403,6 @@ Ort: Schlüssel der Markertreffer (Gebiet und Pfad).
 Nächster Schritt: Schlüssel um den Wirkenden erweitern; dann Code.
 Konzept 13, „Stufe 6: Senken der nur schützend gelesenen Speicher“.
 
-### Toleranz für Markerverzug und Crucible-Last ohne Herleitung · N
-
-Markerverzug und Crucible-Last werden mit der Toleranz eines Schadenswurfs und der Zahl drei aus der Flächentabelle
-widerlegt; Rauschen kann einen richtigen Wert ersetzen oder ein echter neuer Wert ihn nie.
-Ort: Widerlegung der Markertreffer und der Crucible-Werte je Rangstufe.
-Nächster Schritt: Toleranz und Mindestzahl je Größe aus der gemessenen Streuung herleiten; dann Code.
-Konzept 13, „Stufe 6: Senken der nur schützend gelesenen Speicher“.
-
 ### Flächentabelle: Serien aus der alten Datei sinken nie · N
 
 Eine Flächenserie, deren Wert aus der alten Datei stammt, behält nach einem abschwächenden Patch für immer ihren alten

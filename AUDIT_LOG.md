@@ -39714,6 +39714,20 @@ Schaden einstecken muss. Konzept 21, K8, *Stärkung nur, wo sie wirkt* (Z63); Ko
 - *Vorhersage:* `final-sting-late`: In der Zeile „releases before the pack falls in … s“ steht eine Fallzeit unter 20 s.
 - *Prüfgrad:* Messung und Compile; im Kampf offen.
 
+### A1262 · Markerverzug: Toleranz 0,2 s aus der gemessenen Streuung; Crucible-Last behält den Schadenswurf (22.12.2026)
+
+- *Anlass:* TODO „Toleranz für Markerverzug und Crucible-Last ohne Herleitung“ (Konzept 13, Stufe 6).
+- *Messung Marker:* 145 Paare aus Marker und Aktion mit mindestens drei Messungen in 26 Mitschnitten: 119 streuen um
+  höchstens 0,14 s, unabhängig von der Länge des Verzugs, das nächste um 0,31 s.
+- *Folge:* `MeasureMarkerHit` vergleicht mit 0,2 s statt mit 10,5 %. Verlegt ein Patch einen Treffer um 0,4 s nach
+  hinten, galt der alte Verzug bei 5 s bisher als bestätigt, und der Plan endete vor dem Treffer; jetzt ersetzen ihn drei
+  zusammenpassende Messungen.
+- *Messung Crucible:* 184 Werte je Rangstufe mit mindestens drei Läufen, keiner innerhalb eines Schadenswurfs. Der
+  gleichbleibende Abfall senkt dort nichts fälschlich; die Regel bleibt.
+- *Prüfmittel:* Testprogramm der Revisionen um drei Fälle und einen eingesetzten Defekt erweitert.
+- *Prüfgrad:* Messung, Testprogramm, Compile. Im Kampf sichtbar erst, wenn ein Patch einen Treffer verlegt; deshalb keine
+  Vorhersage.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

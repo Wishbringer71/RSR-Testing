@@ -5288,12 +5288,12 @@ Nettoverlust und Senke (`CrucibleFightNet`), der Verlust der Begleiter je Lauf, 
     tragen die Werte ohnehin, sobald gemessen. Bedrohung: Die Werte aus der Datei vor den Revisionen haben keine
     Spielversion und gelten als Schichten aus der alten Datei (Konzept 13, Absatz
     „Für die Einträge aus der alten Datei gilt nur der gleichbleibende Abfall“) – drei gleichbleibend niedrigere Läufe
-    derselben Stufe (Spanne höchstens die Toleranz, die hier ohne Herleitung ist: Konzept 13,
-    „Stufe 6: Senken der nur schützend gelesenen Speicher“, *Toleranz ohne Herleitung*) senken einen davon schon in
+    derselben Stufe (Spanne höchstens ein Schadenswurf: Konzept 13,
+    „Stufe 6: Senken der nur schützend gelesenen Speicher“, *Toleranz der Crucible-Last*) senken einen davon schon in
     dieser Version. Das ist die Absicht der Rangstufen (ein schwerer Lauf eines schwächeren Kaders derselben Stufe,
     *Gegenthese 2*) und der Preis: Ein seltener schwerer Lauf, der in drei ruhigen nicht vorkommt, fehlt dann der
-    Planung bis zum nächsten seiner Art, der sofort hebt. Wie oft Crucible-Läufe so gleichmäßig sind, ist [Schätzung:
-    selten, weil Kader und Felder wechseln].
+    Planung bis zum nächsten seiner Art, der sofort hebt. So gleichmäßig war in seinem Stand vom 22.12.2026 keiner von 184
+    Werten mit mindestens drei Läufen.
   - *Falsifikation:* *Option falsch:* Ein stärkerer Kader auf derselben Stufe (Mittel abgerundet) misst weniger, ohne
     dass ein Patch kam; er senkt nach Regel 5 nur, wenn die laufende Version mindestens so viele Läufe mit ähnlicher
     Streuung zählt wie die alte, und nach dem gleichbleibenden Abfall nur nach drei Läufen in der Toleranz – wie in
