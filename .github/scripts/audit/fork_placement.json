@@ -462,10 +462,6 @@
    "member": "private static uint _offByDeathTerritory;"
   },
   {
-   "file": "RotationSolver/Engine/Helpers/NoCastingStatusHelper.cs",
-   "member": "internal static bool DamagesEveryAction(uint statusId)"
-  },
-  {
    "file": "RotationSolver/Integrations/IPC/BMRInfo_IPCSubscriber.cs",
    "member": "internal static readonly Func<float>? MaxCastTime;"
   },

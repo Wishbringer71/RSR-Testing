@@ -84,8 +84,8 @@ namespace RotationSolver.Updaters
 		{
 			try
 			{
-				// An auto-attack is an action too; none in the last moment before such a status lands (A439), nor from there on
-				// while BossMod asks to stop everything (A1283).
+				// An auto-attack is an action too: none under a status that damages every action, none in the last moment before
+				// acting does harm (A439, A1283, A1284).
 				if (ActionPenaltyWatch.WouldMeetLanding(0f))
 				{
 					return true;
@@ -96,12 +96,7 @@ namespace RotationSolver.Updaters
 					return false;
 				}
 
-				if (StatusHelper.PlayerHasStatus(false, StatusID.MotionTracker))
-				{
-					return true;
-				}
-
-				return NoCastingStatusHelper.PlayerHasNoCastingStatus(out _);
+				return StatusHelper.PlayerHasStatus(false, StatusID.MotionTracker);
 			}
 			catch (Exception ex)
 			{

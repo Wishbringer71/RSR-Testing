@@ -116,9 +116,6 @@ jede, die ein Konzept nennt. Die Bestandsaufnahme umfasst Fork, Upstream und all
      Astrologe, Gelehrtem und Tänzer haben Heilfähigkeiten, die dort genauso früher gehen.
    - Abfangen eigener Tastendrücke: gilt in PvP („PvP: Abfangen eigener Tastendrücke“).
 3. *Ohne technischen Grund, nicht aufgehoben:*
-   - Upstreams Sperren über den liegenden Status (`NoCastingStatus`; Druck und Abbruch) nehmen PvP aus. Im Kampf ohne
-     Folge, solange kein Status ihrer Liste in PvP vorkommt (Konzept 03,
-     „Status, unter denen nicht gehandelt werden soll“); eine Aufhebung brächte nur eine Fork-Zeile in Upstreams Datei.
    - Der Ausweg der dynamischen Rotation aus einer Selbstsperre (D2; Konzept 03,
      „Dynamische Rotation: geht eine Aktion nicht, kommt eine Alternative“): offen (TODO,
      „Dynamische Rotation: Ausweg in anhaltender Selbstsperre, Ausnahmen ohne Grund, Einstellungen der Rotation“). In PvP

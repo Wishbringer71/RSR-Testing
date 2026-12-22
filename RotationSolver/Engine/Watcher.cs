@@ -210,6 +210,8 @@ public static partial class Watcher
 			DeepDungeonCrowd.ObservePartyHit(set, playerObject.GameObjectId);
 			// A landing that lays a status damaging every action teaches its action, from any source (A439).
 			ActionPenaltyWatch.ObserveLanding(set);
+			// A1284: whether the end of a status that forbids acting hit the player, and whether an action of his was close to it.
+			NoCastingStatusHelper.ObserveHitOnSelf(set, playerObject.GameObjectId);
 			// A783: whether a gaze RSR turned for still harmed the player.
 			GazeWatch.ObserveLanding(set);
 			// Concept 03, "Arenagrenzen ohne BossMod-Modul" (A935): a death wall's ring on a party member, the first contact with the arena's edge.

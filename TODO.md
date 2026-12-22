@@ -26,8 +26,7 @@ konzeptverbesserungen durchgehen, audit, codereview. dann wieder todo abarbeiten
 der Beastmaster-Vorrang, dann jeder übrige Punkt dieser Liste, dann die Konzepte auf Verbesserungen, ein Audit und ein
 Code-Review; was diese finden, kommt wieder hierher und in dieselbe Reihenfolge, jeder Schritt im vollständigen Loop.
 
-Aus den Aufträgen vom 16. und 19.12.2026 offen: „No-casting debuffs: nur gelistete Status, Wirkung beim Ablauf, 3 s und
-Auto-Angriffe“ (Wirkung im Kampf, nach ihr eingereiht), zuletzt „Konzept 20, D3: „steht im Code“ lässt die Richtung der Prüfung offen“ (ohne
+Aus den Aufträgen vom 16. und 19.12.2026 offen: zuletzt „Konzept 20, D3: „steht im Code“ lässt die Richtung der Prüfung offen“ (ohne
 Wirkung im Kampf).
 
 ## Defekte
@@ -515,16 +514,6 @@ den Schildansturm auf das Rudel. Upstream (8f258dbc5) gibt ohne Begleiter drauß
 die sonst verfiele; das gehört in dieselbe Frage. Im Kampf: nach einem Rudel keine Ladung für den Weg. Nächster Schritt:
 Vorlage an ihn nach dem Loop (Problem, Empfehlung, Begründung, Plateau), nach Abarbeitung des TODO. Konzept 01,
 Beastmaster, W5.
-
-### No-casting debuffs: nur gelistete Status, Wirkung beim Ablauf, 3 s und Auto-Angriffe · N
-
-Unter der nicht gelisteten Pyretic-Zeile (und unter Causality bei einer Liste von vor Upstream 42cb3a7dd) drückt RSR
-weiter, und jede Aktion kostet Leben; unter Extreme Caution gibt die Sperre den Druck mit dem Ende des Status frei, ab
-dem laut Wirktext gestraft wird; die 3 s und das Ruhen der Auto-Angriffe über die ganze Dauer sind nicht hergeleitet.
-Die 3 s gelten ohne die Wirkzeit der Aktion: Ein Zauber, der nicht mehr fertig wird, beginnt und wird abgebrochen, einer,
-der fertig würde, wird abgebrochen – je Fall ein GCD (gemessen an Wiederbeleben und Glare III, Dezember 2026).
-Nächster Schritt: Loop zur Erkennung der ersten Art an jedem getragenen Status, zur Sperre nach dem Ende und zu den
-Upstream-Werten. Konzept 03, „Status, unter denen nicht gehandelt werden soll“.
 
 ### Heiler: Ein DoT vor seiner Zeit – MP statt Restzeit, Gelehrter · N
 

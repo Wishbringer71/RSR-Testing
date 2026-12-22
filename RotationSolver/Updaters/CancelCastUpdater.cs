@@ -48,14 +48,9 @@ internal static partial class CancelCastUpdater
 		// already up. Both casts and their target are on screen, the party list shows them side by side.
 		var raiseLandsFirstElsewhere = RaiseLandsFirstElsewhere(player, castTarget);
 
-		// Cancel if a NoCastingStatus is about to resolve - same window and PvP exemption as DoAction, which still starts casts outside of it -
-		// or at once under one that damages every action, which DoAction does not act under at all (A338)
-		var hasNoCastingStatus = !DataCenter.IsPvP
-			&& NoCastingStatusHelper.PlayerHasNoCastingStatus(out var noCastingRemaining, out var damagesEveryAction)
-			&& (damagesEveryAction || noCastingRemaining < NoCastingStatusHelper.ResolveWindow);
-
-		// Cancel a cast that would still be under way when a status that damages every action lands on the player (A439).
-		var castMeetsPenalty = ActionPenaltyWatch.WouldMeetLanding(player.TotalCastTime - player.CurrentCastTime);
+		// Cancel a cast that would still be under way when acting does harm: a status that damages every action lies or lands,
+		// or the end of a carried one punishes acting (A439, A1284).
+		var castMeetsPenalty = ActionPenaltyWatch.WouldMeetLanding(player.TotalCastTime - player.CurrentCastTime, running: true);
 		if (castMeetsPenalty)
 		{
 			ActionPenaltyWatch.NoteHold("own cast cancelled");
@@ -71,15 +66,15 @@ internal static partial class CancelCastUpdater
 		var bmrForceCancelCast = Service.Config.UseBmrTimeline
 			&& (DataCenter.BMRForceCancelCast || DataCenter.BMRForceCancelCastAI);
 
-		if (stopForDeadTarget || hasNoCastingStatus || castMeetsPenalty || tarHasRaise || raiseLandsFirstElsewhere || tarHasGuard || bmrForceCancelCast || ShouldStopHealing(player, castTarget))
+		if (stopForDeadTarget || castMeetsPenalty || tarHasRaise || raiseLandsFirstElsewhere || tarHasGuard || bmrForceCancelCast || ShouldStopHealing(player, castTarget))
 		{
 			var uiState = UIState.Instance();
 			if (uiState != null)
 			{
 				uiState->Hotbar.CancelCast();
 				OwnCancelAt = DateTime.Now;
-				TraceCancel(player, stopForDeadTarget ? "target dead" : hasNoCastingStatus ? "no-casting status resolves"
-					: castMeetsPenalty ? "a status that damages every action lands" : tarHasRaise ? "target already raised"
+				TraceCancel(player, stopForDeadTarget ? "target dead"
+					: castMeetsPenalty ? "acting does harm before it ends" : tarHasRaise ? "target already raised"
 					: raiseLandsFirstElsewhere ? "another raise lands first" : tarHasGuard ? "target under Guard"
 					: bmrForceCancelCast ? "BossMod asks to cancel (mechanic or its AI)" : "heal no longer needed");
 			}

@@ -13,8 +13,8 @@ namespace RotationSolver.Engine.Helpers;
 /// <remarks>
 /// The status is no warning: it comes with the hit, and an action still under way at that moment takes its damage at
 /// once. "Heißes Herz" (#43322) killed the player that way while a Slipstream begun 0.8 s before the landing was still
-/// casting (26.10.2026), and six minutes earlier a party member - whose landing would have taught it. The rules that hold
-/// while the status lies read the status; this one answers the time before it. Recognition only: the press gate, the
+/// casting (26.10.2026), and six minutes earlier a party member - whose landing would have taught it. <see cref="NoCastingStatusHelper"/>
+/// reads the statuses the player carries; this adds the time before one lies. Recognition only: the press gate, the
 /// cast check, the cast cancel and the auto-attack hold decide with <see cref="WouldMeetLanding"/>.
 /// </remarks>
 internal static class ActionPenaltyWatch
@@ -63,11 +63,13 @@ internal static class ActionPenaltyWatch
 	}
 
 	/// <summary>
-	/// Follows the casts of learned actions whose status is still listed, every enemy-side figure included - the helpers
+	/// Follows the casts of learned actions whose status the player has not taken off the list, every enemy-side figure included - the helpers
 	/// that resolve many of them.
 	/// </summary>
 	internal static void Update()
 	{
+		// Read once per update, so the end of a carried status is seen whether or not anything is about to be pressed.
+		_ = NoCastingStatusHelper.Stop;
 		var player = Player.Object;
 		if (player == null || !DataCenter.InCombat)
 		{
@@ -88,7 +90,7 @@ internal static class ActionPenaltyWatch
 					// A1028: the whole table holds figures without cast info (A291) - read only those that carry it.
 					if (obj is not IBattleChara caster || !caster.HasNativeState() || !caster.IsCasting || !caster.IsEnemySideFigure()
 						|| !OtherConfiguration.ActionPenaltyCasts.TryGetValue(caster.CastActionId, out var status)
-						|| !OtherConfiguration.NoCastingStatus.Contains(status)
+						|| NoCastingStatusHelper.TakenOffTheList(status)
 						|| SightingRules.IsRefuted(OtherConfiguration.ActionPenaltySightings, caster.CastActionId))
 					{
 						continue;
@@ -203,7 +205,7 @@ internal static class ActionPenaltyWatch
 			effect.ForEach(entry =>
 			{
 				if (entry.type == ActionEffectType.ApplyStatusEffectTarget && entry.value != 0
-					&& OtherConfiguration.NoCastingStatus.Contains(entry.value) && NoCastingStatusHelper.DamagesEveryAction(entry.value))
+					&& NoCastingStatusHelper.DamagesEveryAction(entry.value) && !NoCastingStatusHelper.TakenOffTheList(entry.value))
 				{
 					laid = entry.value;
 				}
@@ -306,8 +308,9 @@ internal static class ActionPenaltyWatch
 	}
 
 	/// <summary>
-	/// Seconds until the earliest landing on the player of a status that damages every action; 0 while a cast has ended and
-	/// its landing has not been seen; <see cref="float.MaxValue"/> when none is coming.
+	/// Seconds until acting does harm: the earliest landing on the player of a status that damages every action (0 while a
+	/// cast has ended and its landing has not been seen), a status he carries, or BossModReborn's "Stop everything!";
+	/// <see cref="float.MaxValue"/> when none is coming.
 	/// </summary>
 	internal static float LandsOnPlayerIn()
 	{
@@ -329,8 +332,14 @@ internal static class ActionPenaltyWatch
 			}
 		}
 
-		return Math.Min(best, StopModeIn());
+		return Math.Min(best, Math.Min(StopIn(), NoCastingStatusHelper.Stop.Window));
 	}
+
+	/// <summary>
+	/// Seconds until acting does harm: under a status the player carries (<see cref="NoCastingStatusHelper.Stop"/>) or under
+	/// BossModReborn's "Stop everything!", whichever is sooner; <see cref="float.MaxValue"/> for neither.
+	/// </summary>
+	private static float StopIn() => Math.Min(NoCastingStatusHelper.Stop.Harm, StopModeIn());
 
 	/// <summary>
 	/// Seconds until acting does harm under BossModReborn's "Stop everything!"; 0 once that moment has passed or cannot be
@@ -348,14 +357,15 @@ internal static class ActionPenaltyWatch
 	}
 
 	/// <summary>
-	/// Whether an action that takes <paramref name="castTime"/> seconds, pressed now, would still be under way when such a
-	/// status lands on the player - with the measured time a press needs to reach the server before its snapshot. Under
-	/// BossModReborn's "Stop everything!" an action without a cast is under way for its animation lock: at the end of an
-	/// Acceleration Bomb the state at that moment counts, not the press.
+	/// Whether an action that takes <paramref name="castTime"/> seconds, pressed now, would still be under way when acting
+	/// does harm - with the measured time a press needs to reach the server before its snapshot. At the end of a carried
+	/// status or of BossModReborn's "Stop everything!" the state at that moment counts, not the press - an action that
+	/// landed 0.09 s before set an Acceleration Bomb off - so there it is under way for its animation lock too.
 	/// </summary>
 	/// <param name="castTime">The cast time, or what is left of it; 0 for an action without a cast and an auto-attack.</param>
 	/// <param name="actionId">The action, for its own animation lock; 0 for the general one.</param>
-	internal static bool WouldMeetLanding(float castTime, uint actionId = 0)
+	/// <param name="running">A cast already running: its lock does not count, so a wavering round trip breaks none that fitted.</param>
+	internal static bool WouldMeetLanding(float castTime, uint actionId = 0, bool running = false)
 	{
 		var landsIn = LandsOnPlayerIn();
 		if (landsIn == float.MaxValue)
@@ -363,9 +373,9 @@ internal static class ActionPenaltyWatch
 			return false;
 		}
 
-		var roundTrip = Math.Max(0f, TankbusterForecast.RoundTrip);
-		return castTime + roundTrip >= landsIn
-			|| (castTime <= 0f && ActionHelper.AbilityWindowFor(actionId) + roundTrip >= StopModeIn());
+		var sent = castTime + Math.Max(0f, TankbusterForecast.RoundTrip);
+		return sent >= landsIn
+			|| (!running && sent + ActionHelper.AbilityWindowFor(castTime > 0f ? 0 : actionId) >= StopIn());
 	}
 
 	/// <summary>One trace line per coming landing, when a press, a cast or an auto-attack is held for it.</summary>
@@ -385,7 +395,9 @@ internal static class ActionPenaltyWatch
 		}
 
 		_tracedLanding = landing;
-		DefenseTrace.Line((StopModeIn() <= landsIn ? "held for BossMod's stop mode" : "held for a status that damages every action")
+		DefenseTrace.Line((StopModeIn() <= landsIn ? "held for BossMod's stop mode"
+				: Math.Min(StopIn(), NoCastingStatusHelper.Stop.Window) <= landsIn ? "held for a status you carry"
+				: "held for a status that damages every action")
 			+ $": {what}, it lands in {landsIn:F1} s"
 			+ $" (round trip {Math.Max(0f, TankbusterForecast.RoundTrip):F2} s)");
 	}

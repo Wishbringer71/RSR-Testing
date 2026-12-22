@@ -40110,6 +40110,28 @@ Schaden einstecken muss. Konzept 21, K8, *Stärkung nur, wo sie wirkt* (Z63); Ko
   (nur eine lange Wiederbelebung hält so früh, alles andere unter 3 s), und unter einem Vorstatus steht keine Pause der
   ganzen Dauer mehr in den Zeilen „gcd idle“.
 
+### A1284 · Stillhalten unter „No-casting debuffs“: nach dem Wirktext statt fester 3 s (22.12.2026)
+
+- *Anlass:* TODO „No-casting debuffs: nur gelistete Status, Wirkung beim Ablauf, 3 s und Auto-Angriffe“.
+- *Messung* (22.12.2026, Beschleunigungsbombe bei Zeromus, acht Träger): letzte Aktion 0,89 s vor dem Ablauf ohne Treffer,
+  0,09 s davor mit Treffer; vier weitere (2,2 bis 3,0 s) und ein Träger ohne Aktion ohne Treffer; er selbst ohne Aktion
+  getroffen, während er sich um 0,009 rad drehte. Der Ablauf kommt auf 0,05 s genau (16 Bomben, 89 Zellen, 28 Mitschnitte).
+- *Jetzt:* RSR ordnet jeden getragenen Status nach seinem englischen Wirktext ein: Schaden bei jeder Aktion (keine Aktion),
+  ein Augenblick, in dem Handeln schadet (gehalten wird, was dann mit Wirkzeit, Animationssperre und Laufzeit noch
+  liefe), übrige gelistete (letzte 3 s, ohne Zauber, die hineinragen). Die ersten beiden gelten auch ungelistet: sieben
+  Zeilen, darunter Authority's Hold, Churning und die vier Vorstatus von Pyretic. Auto-Angriffe ruhen nur noch in diesen
+  Fenstern. Eine Restzeit, die auf null gelaufen ist, gilt als fällig statt als endlos. Die Ausnahme für PvP entfällt.
+- *Selbstprüfung:* Trifft ihn der Ablauf mit einer eigenen Aktion in den 3 s davor, gelten für diesen Status wieder 3 s.
+- *Berichtigt:* Konzept 03 nannte die Liste nur beim Fehlen ihrer Datei ladbar; sie besteht aus der eingebauten und seinen
+  Änderungen, ein neuer Eintrag von Upstream kommt also an. Seine Liste entspricht der eingebauten.
+- *Verworfen:* feste 3 s (Nullvariante), die fehlenden Zeilen nur eintragen, BossModReborns feste Sekunde (Konzept 03,
+  „Status, unter denen nicht gehandelt werden soll“).
+- *Grenze:* zwischen 0,09 und 0,89 s vor dem Ablauf ist nichts gemessen; wie lange Extreme Caution nach dem Ende straft,
+  ist unbelegt.
+- *Prüfgrad:* Mitschnitte, Blatt, Compile, Prüfskripte; im Spiel nicht beobachtet, von keinem zweiten Prüfer gelesen.
+- *Vorhersage:* `stop-moment-clear`: Jeder Ablauf eines solchen Status schreibt „stop moment passed“, und keine Zeile „hit you“
+  nennt eine eigene Aktion in den 3 s davor.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

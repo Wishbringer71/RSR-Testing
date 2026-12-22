@@ -87,24 +87,9 @@ namespace RotationSolver.Commands
 			}
 
 			var player = Player.Object;
-			if (player != null && !DataCenter.IsPvP
-				&& NoCastingStatusHelper.PlayerHasNoCastingStatus(out var minStatusTime, out var damagesEveryAction))
-			{
-				// Pyretic, Causality: every action costs health for as long as the status lasts, so none goes out (A338).
-				if (damagesEveryAction)
-				{
-					return;
-				}
-
-				var remainingCastTime = player.TotalCastTime - player.CurrentCastTime;
-				if (minStatusTime > remainingCastTime && minStatusTime < NoCastingStatusHelper.ResolveWindow)
-				{
-					return;
-				}
-			}
-
-			// Nor when the action would still be under way as such a status lands: a GCD is chosen ahead of its press, and the
-			// landing has come closer since (A439).
+			// None under a status that damages every action, nor one that would still be under way when such a status lands or
+			// when the end of a carried one punishes acting: a GCD is chosen ahead of its press, and that moment has come closer
+			// since (concept 03, "Status, unter denen nicht gehandelt werden soll", A439, A1284).
 			if (player != null
 				&& ActionPenaltyWatch.WouldMeetLanding(nextAction is IBaseAction pressed ? pressed.Info.CastTime : 0f, nextAction.AdjustedID))
 			{

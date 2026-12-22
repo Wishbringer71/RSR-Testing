@@ -418,83 +418,85 @@ Beide Ketten sind **fest verdrahtet** und für alle Jobs gleich. Daraus folgt:
 
 ### Status, unter denen nicht gehandelt werden soll („No-casting debuffs")
 
-Die Liste `OtherConfiguration.NoCastingStatus` hat in der Oberfläche den Text „Do not take action if you have one of
-these debuffs". Ihr Leser ist nicht die NoCasting-Sperre der Slot-Kette (die hängt an der Stopp-Liste gegnerischer
-Casts), sondern der Druck selbst (`RSCommands_Actions`, `CancelCastUpdater`, `AutoAttackUpdater`). Die Liste enthält
-zwei Arten, und RSR behandelt sie getrennt (A338):
-- *Schaden bei jeder Aktion* (in der eingebauten Liste `StatusLists.NoCastingStatus` alle sechs Fassungen von Pyretic
-  und, seit Upstream 42cb3a7dd, Causality, 514; gezählt am 19.12.2026): kein Druck, solange der Status liegt, und ein
-  laufender Zauber wird abgebrochen. Die Art erkennt RSR am eigenen Wirktext des Status im englischen Blatt des Clients,
-  gleich welche Sprache er zeigt: „with every action" oder „each time an action". Im Statusblatt trifft das sieben
-  Zeilen: Pyretic sechsmal (639, 960, 1049, 1133, 1599, 3522) und Causality (514) (xivapi v2, 16.12.2026;
-  `NoCastingStatusHelper.DamagesEveryAction`). Kein Feld der Blätter trennt die Arten. Die Erkennung ordnet nur ein, was
-  in der Liste steht; nimmt der Spieler eine Zeile aus seiner Liste, gilt sie nicht.
-- *Wirkung beim Ablauf* (Acceleration Bomb, Extreme Caution, Glossomorph, Flesh Forward und Back, Directed Grotesquerie,
-  Buyer's Remorse): kein Druck und Abbruch erst, wenn der Status in weniger als 3 s endet
-  (`NoCastingStatusHelper.ResolveWindow`, Upstream); ein Status ohne Restzeit zählt als endlos und sperrt so nie. Die
-  Wirktexte (xivapi v2, 16.12.2026) teilen die Art in drei Fälle, die die Sperre verschieden schützt: (a) Strafe für
-  Handeln oder Bewegen beim Ablauf – Acceleration Bomb („Any movement when effect wears off will result in detonation“)
-  und Extreme Caution (1132, 1269:
-  „A penalty will be assessed for any action, auto-attack, or movement taken after status ends“, also nach dem Ende,
-  nicht davor); (b) Wirkung in Blickrichtung beim Ablauf – Glossomorph (3314), Flesh Forward und Back (4747, 4748,
-  Rückstoß) und Directed Grotesquerie (4751, „will spray in the indicated direction“): Hier schützt die Sperre, weil
-  eine Aktion die Figur zu ihrem Ziel dreht; Marschbefehle, die ebenso beim Ablauf in Blickrichtung wirken, hält
-  „Blickrichtung halten vor einem Zwangsmarsch“ anders (TODO,
-  „Blickrichtung beim Ablauf: No-Casting-Fall (b) und Zwangsmarsch-Halten abgleichen“); (c) Buyer's Remorse (4342): Der
-  Wirktext nennt keine Wirkung, sie ist unbelegt.
-- Auto-Angriffe ruhen, solange irgendein gelisteter Status liegt. Daneben sperrt Motion Tracker Druck und Auto-Angriffe
-  für seine ganze Dauer (`RSCommands_Actions.DoAction`, `AutoAttackUpdater`); BossModReborns Sondermodus Pyretic
-  („Stop everything!“) sperrt sie erst zu seinem Zeitpunkt („BossModReborns „Stop everything!“ zu seinem Zeitpunkt“).
+Die Liste `OtherConfiguration.NoCastingStatus` heißt in der Oberfläche „No-casting debuffs“ mit dem Text „Don't act
+while you have any of these debuffs“. Ihr Leser ist nicht die NoCasting-Sperre der Slot-Kette (die hängt an der
+Stopp-Liste gegnerischer Casts), sondern der Druck selbst, der Abbruch eines laufenden Zaubers und der Auto-Angriff
+(`RSCommands_Actions`, `CancelCastUpdater`, `AutoAttackUpdater`); dazu wählt die Rotation keinen Zauber, den die Sperre
+träfe (`ActionBasicInfo`). Alle fragen dieselbe Stelle (`ActionPenaltyWatch.WouldMeetLanding`), in PvE und PvP.
 
-Im Kampf: Unter einem gelisteten Status der ersten Art steht RSR, wie der Text der Liste sagt und wie die Mechanik es
-verlangt, auch ohne BossModReborn-Modul. Ein Heiler heilt in dieser Zeit nicht; jede Heilung kostete ihn selbst Leben.
-Das gilt während der ganzen Dauer des Status, nicht erst in seinen letzten 3 s, und ebenso unter Causality und den
-Fassungen ohne Restzeit (A338).
+RSR ordnet jeden getragenen Status nach seinem Wirktext im englischen Blatt des Clients ein, gleich welche Sprache er
+zeigt (`NoCastingStatusHelper`; alle 5.850 Zeilen des Statusblatts durchsucht, xivapi v2, 22.12.2026):
+- *Schaden bei jeder Aktion* („with every action“, „each time an action“): Pyretic sechsmal (639, 960, 1049, 1133, 1599,
+  3522) und Causality (514). Kein Druck, kein Auto-Angriff, solange der Status liegt; ein laufender Zauber wird
+  abgebrochen.
+- *Ein Augenblick, in dem Handeln schadet:* „Any movement when effect wears off will result in detonation“ (Acceleration
+  Bomb siebenmal, Authority's Hold 4130), „if moving when the effect wears off“ (Churning 1270), „Will become Pyretic
+  when this effect expires“ (Boiling 2898 und 4140, Heatstroke 4141, Arcane Fever 3387) und „A penalty will be assessed
+  for any action, auto-attack, or movement taken after status ends“ (Extreme Caution 1132, 1269). RSR handelt bis zu
+  diesem Augenblick und hält, was dann noch liefe: jede Aktion mit ihrer Animationssperre, einen Zauber dazu mit seiner
+  Wirkzeit, je mit der Laufzeit bis zum Server – dieselbe Rechnung wie unter „BossModReborns „Stop everything!“ zu
+  seinem Zeitpunkt“.
+- *Übrige gelistete Status* (Glossomorph, Flesh Forward und Back, Directed Grotesquerie, Buyer's Remorse und was der
+  Spieler selbst einträgt): gehalten wird in den letzten 3 s (`ResolveWindow`, Upstreams Zahl). Bei den ersten drei geht
+  die Wirkung in Blickrichtung, und eine Aktion dreht die Figur zu ihrem Ziel; die Zeit zum Ausrichten danach ist
+  unbelegt (TODO, „Blickrichtung beim Ablauf: No-Casting-Fall (b) und Zwangsmarsch-Halten abgleichen“). Ein Zauber, der
+  nicht vor diesem Fenster endet, beginnt nicht; einer, der vorher endet, läuft zu Ende.
 
-*Offen, mit Preis* (TODO, „No-casting debuffs: nur gelistete Status, Wirkung beim Ablauf, 3 s und Auto-Angriffe“):
-- Unter der nicht gelisteten Pyretic-Zeile drückt RSR weiter, und jede Aktion kostet Leben (am 26.10.2026 rund 1,03 Mio.
-  je Treffer unter #960). Wer den Konfigurationsordner schon vor Upstream 42cb3a7dd hatte, hat auch Causality nicht in
-  der Datei, weil die Liste nur lädt, wenn die Datei fehlt oder die Liste zurückgesetzt wird. Für die Status, die die
-  eigenen Aktionen sperren, ist die Erkennung über den Text dagegen die allgemeine Regel, unabhängig von einer Liste
-  („Status, die die eigenen Aktionen sperren“); für diese Art fehlt der Grund für den Unterschied. Konstruktion: die
-  erste Art an jedem Status erkennen, den der Spieler trägt, gelistet oder nicht; die Liste bleibt das Tor für die
-  zweite Art, die kein Text von den übrigen Status trennt.
-- Unter Extreme Caution gibt die Sperre den Druck mit dem Ende des Status frei, laut Wirktext der Augenblick, ab dem
-  jede Aktion bestraft wird. Ob das Spiel so straft, ist unbelegt; Messweg ist ein Mitschnitt mit dem Status.
-- Die 3 s sind Upstreams feste Zahl, nicht hergeleitet, und gelten für jede Aktion gleich, ohne ihre Wirkzeit. Gemessen
-  in allen 16 ACT-Mitschnitten seiner Uploads vom 01. bis 16.12.2026 (jedes Fenster eines gelisteten Status auf ihm): Ein
-  Zauber, der vor der Grenze beginnt und nicht vor dem Ablauf endet, startet und wird an der Grenze abgebrochen
-  (Wiederbeleben, 7,6 s, 3,8 s vor dem Ende von Vorstoßzellen, 06.12.2026); ein Zauber, der vor dem Ablauf fertig wäre,
-  wird abgebrochen (Glare III, 1,4 s, 3,1 und 2,9 s vor dem Ende von Rückstoßzellen, 02. und 06.12.2026 – fertig 1,5 bis
-  1,7 s vor dem Ablauf). Je Fall geht ein GCD verloren. Die Statusdauer im Mitschnitt ist genau die angegebene
-  (Vorstoß- und Rückstoßzellen 7,0 s, Gelenkte Sprengzellen 32,0 s, Pyretisch 3,0 s): Der Ablauf ist auf den Vorlauf
-  eines Drucks genau bekannt. Für Fall (b) ist die Blickrichtung beim Ablauf der Grund, nicht die Aktion selbst: Eine
-  Aktion auf ein anderes Ziel dreht die Figur, und der Spieler braucht danach Zeit, sich wieder auszurichten; wie viel,
-  ist unbelegt.
-- Das Ruhen der Auto-Angriffe über die ganze Dauer ist Upstreams Bauart ohne Grund im Konzept. Preis: Unter einer
-  Acceleration Bomb von 15 s und mehr fehlen einem Nahkämpfer die Auto-Angriffe der ganzen Dauer, obwohl nur der Ablauf
-  zählt.
+Die ersten beiden Arten gelten auch für einen Status, der nicht auf der Liste steht: Sieben Zeilen der zweiten Art
+stehen nicht in der eingebauten Liste (die Acceleration Bomb 4144, Authority's Hold, Churning und die vier Vorstatus von
+Pyretic; Stand 22.12.2026), und ohne BossModReborn-Modul liefe RSR dort in die Strafe. Entfernt der Spieler eine
+eingebaute Zeile, gilt sie für ihn nicht. Die Liste setzt sich aus der eingebauten und seinen Änderungen zusammen
+(`ListChanges`); ein neuer Eintrag von Upstream erreicht deshalb jeden, der ihn nicht entfernt hat.
+
+Ein Status ohne Restzeit zählt als endlos und hält in der zweiten und dritten Art nie. Hat RSR seine Restzeit vorher
+ablaufen sehen, bedeutet null dagegen „jetzt fällig“, und die Sperre hält, bis das Spiel ihn entfernt. Motion Tracker
+(5191) sperrt für seine ganze Dauer (Upstream).
+
+*Grund für die Rechnung statt fester 3 s.* Gemessen an der Beschleunigungsbombe bei Zeromus (22.12.2026, acht Träger, 18
+s): Ein Mitglied, dessen sofort wirkende Aktion 0,89 s vor dem Ablauf ankam, blieb unversehrt, ebenso vier mit der
+letzten Aktion 2,2 bis 3,0 s davor und eines ohne; getroffen wurde eines, dessen Aktion 0,09 s vor dem Ablauf ankam. Der
+achte Träger wurde ohne jede Aktion getroffen, während er sich um 0,009 rad drehte. Der Ablauf kommt auf 0,05 s genau
+zur angegebenen Dauer (16 Bomben und 89 Zellen, alle Mitschnitte vom 01. bis 22.12.2026). Ein Zauber, der die 3 s überragt, wurde
+bisher begonnen und abgebrochen (Wiederbeleben, 06.12.2026), einer, der vorher fertig wäre, ebenfalls (Glare III, 02.
+und 06.12.2026): je Fall ein GCD. Auto-Angriffe ruhten über die ganze Dauer jedes gelisteten Status, bei einer Bombe von
+18 s also 18 s.
+
+*Selbstprüfung im Kampf.* Trifft ihn im Augenblick des Ablaufs ein Schaden aus ihm selbst und lag seine letzte eigene
+Aktion weniger als 3 s davor, war die Rechnung zu knapp: Für diesen Status hält RSR bis zum Ende der Sitzung wieder die
+3 s. Lag keine Aktion darin, war es Bewegung, und nichts ändert sich. Jeder Ablauf schreibt eine Zeile ins
+`DefenseTrace.log` mit dem Abstand der letzten Aktion.
+
+*Gegenthesen.* (1) „Eine Beobachtung bei 0,89 s belegt den Bereich darunter nicht.“ Richtig: Zwischen 0,09 und 0,89 s
+ist nichts gemessen; gehalten wird ab Animationssperre und Laufzeit [Schätzung: 0,65 bis 0,8 s]. Dafür steht die
+Selbstprüfung. (2) „Extreme Caution straft *nach* dem Ende.“ Wie lange, ist unbelegt; RSR und BossModReborn geben mit
+dem Ende frei. Messweg ist ein Mitschnitt mit dem Status. (3) „Churning straft nur Bewegung.“ Die Bombe sagt dasselbe
+und straft auch die Aktion; der Preis der Vorsicht ist höchstens ein GCD.
+
+*Bilanz:* Unter Bomben fehlen am Ende rund ein statt zwei GCDs und Auto-Angriffe nur für diese Zeit; unter den Vorstatus
+von Pyretic und Authority's Hold hält RSR jetzt auch ohne Modul. Preis: der ungemessene Bereich unter 0,89 s, begrenzt
+auf einen Treffer je Status und Sitzung.
+
+*Verworfen:* feste 3 s für alles (Nullvariante); die fehlenden Zeilen in die eingebaute Liste eintragen, weil die
+nächste neue Fassung wieder fehlte; BossModReborns feste Sekunde, weil sie die Wirkzeit nicht kennt.
 
 **Vor der Landung** (A439). Ein Status, der jede Aktion bestraft, kommt mit dem Treffer, und eine Aktion, die in diesem
 Augenblick noch läuft, nimmt den Schaden sofort; die Sperren über den liegenden Status kommen dafür zu spät.
-`ActionPenaltyWatch` beantwortet die Zeit davor, für alle Jobs, in PvE und PvP (A755): Kein Status der Liste kommt in PvP
-vor (alle aus PvE-Bosskämpfen, xivapi v2 am 13.11.2026), eine Ausnahme schränkte nichts ein und hätte keinen
-technischen Grund. Upstreams Sperren über den liegenden Status (Druck und Abbruch) nehmen PvP dagegen aus
-(`DataCenter.IsPvP` in `RSCommands_Actions` und `CancelCastUpdater`); im Kampf ohne Folge, solange kein Status der Liste
-in PvP liegt.
-- *Lernen:* Legt die Landung eines Wirkens einem Gruppenmitglied oder ihm einen solchen Status der Liste an (Effektart
+`ActionPenaltyWatch` beantwortet die Zeit davor, für alle Jobs, in PvE und PvP (A755): Kein Status der Liste kommt in
+PvP vor (alle aus PvE-Bosskämpfen, xivapi v2 am 13.11.2026), eine Ausnahme schränkte nichts ein und hätte keinen
+technischen Grund.
+- *Lernen:* Legt die Landung eines Wirkens einem Gruppenmitglied oder ihm einen solchen Status an (Effektart
   „Status auf Ziel“ mit der Status-Id, erkannt über `DamagesEveryAction`), ist das Wirken gelernt, gleich auf
   wen es fiel. `ActionPenaltyCasts.json` hält je Aktion den gelegten Status, über alle Sitzungen, gespeichert wie die
   übrigen gelernten Tabellen (Zusammenführung mit der Datei, nie ungeladen geschrieben, unlesbar als `.corrupt` beiseite).
   Die erste Sichtung schreibt „learned: …“ ins `DefenseTrace.log`, die Kopfzeile zählt die Einträge.
 - *Widerlegen:* nach Konzept 13, „Stufe 4: Sperren nach Regel 6“, „4c – Pyretisch-Wirken“; die Zählungen hält
   `ActionPenaltySightings.json`.
-- *Erkennen:* Jede gegnerische Figur, Helfer eingeschlossen, die ein gelerntes Wirken castet, dessen Status noch in der
-  Liste steht – auf ihn oder in einer Gestalt, die ihn erreicht (`DataCenter.CastReachesPlayer`). Verschwindet der Balken
-  mindestens eine Aktualisierung vor seinem Ende, war das Wirken gestoppt (unterbrochen, Wirker tot) und landet nicht.
-  Endet er an seinem Ende, gilt die Landung als sofort, bis sie gesehen ist oder einen GCD danach ausbleibt; ein dort
-  abgebrochenes Wirken ist von einer späten Landung nicht zu unterscheiden. Dazu BossModReborns Sondermodus Pyretic
-  (`Hints.SpecialModeIn`; „BossModReborns „Stop everything!“ zu seinem Zeitpunkt“).
+- *Erkennen:* Jede gegnerische Figur, Helfer eingeschlossen, die ein gelerntes Wirken castet, dessen Status der Spieler
+  nicht aus der Liste entfernt hat – auf ihn oder in einer Gestalt, die ihn erreicht (`DataCenter.CastReachesPlayer`).
+  Verschwindet der Balken mindestens eine Aktualisierung vor seinem Ende, war das Wirken gestoppt (unterbrochen, Wirker
+  tot) und landet nicht. Endet er an seinem Ende, gilt die Landung als sofort, bis sie gesehen ist oder einen GCD danach
+  ausbleibt; ein dort abgebrochenes Wirken ist von einer späten Landung nicht zu unterscheiden. Dazu BossModReborns
+  Sondermodus Pyretic (`Hints.SpecialModeIn`; „BossModReborns „Stop everything!“ zu seinem Zeitpunkt“).
 - *Entscheiden:* Gemessen wird mit der Laufzeit eines Drucks bis zum Server (`TankbusterForecast.RoundTrip`). Kein Zauber
   wird gewählt, der bei der Landung noch liefe (`ActionBasicInfo.NeedsCasting`, Wirkzeit nach Zaubertempo und
   Spontaneität). Kein Druck, dessen Aktion samt Wirkzeit dann noch liefe (ein GCD wird vor seinem Druck gewählt, und die
@@ -513,26 +515,24 @@ dreimal ihm: einmal gelandet, einmal am Balkenende abgebrochen, einmal nach 1,8 
 
 Grenzen: Die erste Landung eines unbekannten Wirkens trifft ungehindert, wenn kein BossModReborn-Modul den Sondermodus
 meldet; gelernt wird aus ihr, auch auf einem Mitglied. Den Sondermodus melden nur Module, deren Kampf ihn kennt; die
-Module von Pilgers Pfad kennen „Heißes Herz“ nicht. Die Liste „No-casting debuffs“ ist der Schalter: Ein Status, der aus
-ihr entfernt wird, wird weder gelernt noch erwartet; eine eigene Option gibt es nicht, weil die Regel einen belegten Tod
-behebt.
+Module von Pilgers Pfad kennen „Heißes Herz“ nicht. Die Liste „No-casting debuffs“ ist der Schalter: Ein eingebauter Status, den der Spieler aus ihr entfernt, wird weder gelernt noch erwartet; eine eigene Option gibt es nicht, weil die Regel einen belegten Tod behebt.
 
 Ausgeschlossen: die Stoppliste gegnerischer Casts (`DataCenter.IsHostileStop`, ab Werk aus, von Hand gepflegt; sie
 hielte jede Aktion für die ganze Wirkdauer, auch sofort wirkende und solche, die vorher fertig sind); ein festes Fenster vor
 der Landung wie `PyreticThreshold` in BossMod (ffxiv_bossmod, ab Werk 1,0 s, Stand 4707e49c2 vom 28.10.2026): Es kennt
 die eigene Wirkzeit nicht, ein Zauber, der davor beginnt, wird im Fenster abgebrochen, und sein GCD ist verloren.
 
-Die Liste lädt aus Upstreams Repository und nur, wenn die Datei im Konfigurationsordner fehlt oder die Liste
-zurückgesetzt wird; ein neuer Eintrag von Upstream erreicht eine bestehende Datei nicht von selbst.
-
 **BossModReborns „Stop everything!“ zu seinem Zeitpunkt.** Gilt für alle Jobs, solange BossModReborn läuft und ein Modul
 den Kampf kennt. BossModReborn meldet zu „Stop everything!“ (Komponente `StayMove`) den Modus Pyretic und den Zeitpunkt,
 ab dem Handeln schadet. RSR handelt bis dahin weiter und hält erst, was dann noch liefe:
-- *Zauber:* Wirkzeit und Laufzeit bis zum Server reichen bis an den Zeitpunkt. Ein solcher Zauber beginnt nicht, ein
-  laufender wird abgebrochen; an seine Stelle tritt eine sofort wirkende Aktion, wo der Job eine hat.
-- *Sofort wirkende Aktion und Auto-Angriff:* ihre Animationssperre, gemessen je Aktion (`ActionHelper.AbilityWindowFor`),
-  und die Laufzeit reichen bis an den Zeitpunkt. Die Sperre zählt mit, weil unter einer Beschleunigungsbombe der Zustand
-  im Augenblick des Ablaufs entscheidet und unbelegt ist, ob eine auslaufende Animation dort als Handeln zählt.
+- *Zauber:* Er beginnt nicht, wenn Wirkzeit, eine Animationssperre und die Laufzeit bis zum Server an den Zeitpunkt
+  reichen; an seine Stelle tritt eine sofort wirkende Aktion, wo der Job eine hat. Ein laufender wird abgebrochen, wenn
+  er selbst noch liefe; die Sperre zählt dabei nicht, damit eine schwankende Laufzeit keinen Zauber abbricht, der eben
+  noch passte.
+- *Sofort wirkende Aktion und Auto-Angriff:* ihre Animationssperre, gemessen je Aktion
+  (`ActionHelper.AbilityWindowFor`), und die Laufzeit reichen bis an den Zeitpunkt. Die Sperre zählt mit, weil unter
+  einer Beschleunigungsbombe der Zustand im Augenblick des Ablaufs entscheidet: Eine Aktion, die 0,09 s vorher ankam,
+  löste sie aus („Status, unter denen nicht gehandelt werden soll“).
 - *Ab dem Zeitpunkt,* und wenn BossModReborn keinen lesbaren nennt, ruht alles, bis der Modus endet.
 
 *Grund.* Der Modus kommt mit dem Status, nicht mit der Gefahr. Fast alle Stellen in BossModReborns Modulen, die ihn setzen
@@ -549,15 +549,13 @@ ein Mitglied fiel dabei auf 26 %. Mit der Regel ruht er nur noch das Ende [Schä
 die 2 s Pyretisch bei Althyk und Nymeia]; die übrige Zeit heilt und schadet er wie sonst.
 
 *Verworfen:* über die ganze Dauer halten (Nullvariante, der gemessene Verlust); eine feste Sekunde vor dem Zeitpunkt wie
-BossModReborns `PyreticThreshold`, weil sie die eigene Wirkzeit nicht kennt; den Modus nicht lesen, weil die Vorstatus
-von Pyretic nicht in der Liste „No-casting debuffs“ stehen und RSR dann in Pyretic hineinhandelte.
+BossModReborns `PyreticThreshold`, weil sie die eigene Wirkzeit nicht kennt; den Modus nicht lesen, weil Wirken, Marker und Zonen, die Handeln bestrafen, keinen Status mit Wirktext tragen.
 
 *Gegenthesen.* (1) „Der Zeitpunkt kann falsch sein.“ BossModReborns eigener Halt steht auf derselben Zahl
 (`ActionManagerEx`). Wird er kürzer gesetzt (Althyk und Nymeia, ein Vorstatus von 20 s auf 1,7 s Rest), kommt der neue
 Zeitpunkt mit der nächsten Aktualisierung, und ein laufender Zauber wird abgebrochen. (2) „Wer länger stillsteht, bewegt
 sich beim Ablauf nicht.“ Bewegung hält RSR ohnehin nicht; am 22.12.2026 traf die Bombe ihn trotz 16 s ohne Aktion. Seine
-Blickrichtung änderte sich in den letzten zwei Sekunden um 0,009 rad; ob das der Auslöser war, ist unbelegt. (3) „Der
-gelistete Status sperrt ohnehin.“ Bei der Beschleunigungsbombe nur in den letzten 3 s, bei den Vorstatus von Pyretic nie.
+Blickrichtung änderte sich in den letzten zwei Sekunden um 0,009 rad; ob das der Auslöser war, ist unbelegt. (3) „Der Wirktext sagt es ohnehin.“ Nicht für ein Wirken, das Pyretic erst legt, einen Marker (Shinryu Paradox) oder eine Zone (Clyteum); dort kennt nur das Modul den Augenblick.
 
 *Bilanz:* Heilung, Schutz und Schaden laufen in der Vorwarnzeit weiter. Preis: Liegt BossModReborns Zeitpunkt um mehr als
 Sperre und Laufzeit zu spät, fällt eine Aktion in die Strafe.

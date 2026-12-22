@@ -368,3 +368,8 @@ What this release changes in the fight. For the whole distance from upstream, se
 - **BossMod's call to stop no longer stops you from the first second.** When BossMod announces a moment at which acting does
   harm - Acceleration Bomb, a status that turns into Pyretic - RSR stood still from the announcement on, up to 18 s without a
   heal or an attack. It now acts until that moment and holds only what would still be under way then.
+- **Statuses that forbid acting hold you only as long as they must.** Under Acceleration Bomb and its kind RSR stopped 3 s
+  before the end, broke off casts that would have fitted and kept auto-attacks off for the whole status. It now goes by the
+  status's own text: nothing goes out under Pyretic, and before a bomb runs out only what would still be under way. This also
+  covers statuses missing from the "No-casting debuffs" list, such as those that turn into Pyretic. If a bomb hits you after
+  an action of yours, RSR goes back to 3 s for that status.
