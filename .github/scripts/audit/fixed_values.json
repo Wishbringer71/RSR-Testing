@@ -3272,6 +3272,26 @@
    "status": "exception",
    "loop": "A1233",
    "reason": "Counting, not a tuned value: the first attempt ran on the game thread (A1233)."
+  },
+  {
+   "file": "RotationSolver/Rotations/Limited/Beastmaster/BeastmasterCrucibleEffects.cs",
+   "code": "private const int StackSamples = 16;",
+   "values": [
+    "16"
+   ],
+   "status": "exception",
+   "loop": "A1247",
+   "reason": "Points of a numerical average over a fight, no game value: against a simulation in nine cases the mean stacks are within 0.11 with it."
+  },
+  {
+   "file": "RotationSolver/Rotations/Limited/Beastmaster/BeastmasterCrucibleEffects.cs",
+   "code": "var expected = perSecond * length * (sample + 0.5d) / StackSamples;",
+   "values": [
+    "0.5"
+   ],
+   "status": "exception",
+   "loop": "A1247",
+   "reason": "The middle of each sample of the same average, mathematics and no game value."
   }
  ]
 }

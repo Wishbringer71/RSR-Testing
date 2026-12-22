@@ -341,12 +341,15 @@ public partial class BeastmasterRotation
 					switch (proc.Effect)
 					{
 						case ProcEffect.Shield:
+							// A second Stoneskin takes the first one's place.
+							Renew(proc.Effect, hit.At, chance, 1d - chance);
 							active.Add((proc, hit.At, chance * proc.Share * maxHp));
 							break;
 						case ProcEffect.Regen:
 							saved += chance * proc.Share * maxHp * Math.Floor(proc.Duration / RegenTickSeconds);
 							break;
 						case ProcEffect.NullPhysical or ProcEffect.NullMagic or ProcEffect.MagicCut:
+							Renew(proc.Effect, hit.At, chance, 1d);
 							active.Add((proc, hit.At, chance));
 							break;
 					}
@@ -361,6 +364,18 @@ public partial class BeastmasterRotation
 		void Expire(double now)
 		{
 			_ = active.RemoveAll(entry => entry.Proc.Duration > 0f && now - entry.At > entry.Proc.Duration);
+		}
+
+		// A1247: a new stack renews the duration of those standing, as far as its chance goes; what of them stays is `kept`.
+		void Renew(ProcEffect effect, double now, double chance, double kept)
+		{
+			for (var i = 0; i < active.Count; i++)
+			{
+				if (active[i].Proc.Effect == effect)
+				{
+					active[i] = active[i] with { At = active[i].At + (chance * (now - active[i].At)), Weight = active[i].Weight * kept };
+				}
+			}
 		}
 
 		void Consume(ProcEffect effect, double amount)
@@ -396,11 +411,46 @@ public partial class BeastmasterRotation
 		{
 			ProcTrigger.Kill => Math.Min(CrucibleBoard.EnemiesPerFight(CrucibleBoard.CurrentBoard) * proc.Chance, proc.MaxStacks),
 			ProcTrigger.Flee => FleeShare(proc),
-			ProcTrigger.Crit or ProcTrigger.Combo or ProcTrigger.Evade => proc.MaxStacks > 1
-				? Math.Min(perSecond * proc.Duration, proc.MaxStacks)
-				: Math.Min(1d, perSecond * proc.Duration),
+			ProcTrigger.Crit or ProcTrigger.Combo or ProcTrigger.Evade => MeanStacks(perSecond, proc.Duration,
+				Math.Max(1, proc.MaxStacks), CrucibleBoard.MeanFightSeconds),
 			_ => 0d,
 		};
+	}
+
+	// The points of a fight MeanStacks averages over: finer changes nothing a weighing shows.
+	private const int StackSamples = 16;
+
+	/// <summary>
+	/// A1247: the mean number of stacks over a fight of <paramref name="length"/> seconds, granted at a rate per second, none
+	/// standing at its start. Every stack renews the duration of all of them, as the logs show, so k stand at a time when k
+	/// were granted by then and each came before the one before it ran out - the smaller of the two chances, within 0.11
+	/// stacks of a simulation. The rate times the duration counted neither the start of the fight nor the renewal.
+	/// </summary>
+	internal static double MeanStacks(double perSecond, double duration, int maxStacks, double length)
+	{
+		if (perSecond <= 0d || duration <= 0d || length <= 0d)
+		{
+			return 0d;
+		}
+
+		var renewed = 1d - Math.Exp(-perSecond * duration);
+		var sum = 0d;
+		for (var sample = 0; sample < StackSamples; sample++)
+		{
+			var expected = perSecond * length * (sample + 0.5d) / StackSamples;
+			var exactly = Math.Exp(-expected);
+			var fewer = exactly;
+			var chain = 1d;
+			for (var stack = 1; stack <= maxStacks; stack++)
+			{
+				chain *= renewed;
+				sum += Math.Min(Math.Max(0d, 1d - fewer), chain);
+				exactly *= expected / stack;
+				fewer += exactly;
+			}
+		}
+
+		return sum / StackSamples;
 	}
 
 	/// <summary>

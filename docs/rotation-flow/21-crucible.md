@@ -5535,11 +5535,13 @@ fehlenden freien Platz nennt, ließe das bessere Stück liegen.
     - Rehabilitation heilt 3 % deiner maximalen LP je Takt (12 s), höchstens was du noch heilen kannst
       [unbelegt: Takt von 3 s, der Takt der Wirkungen über Zeit].
     Die Wahrscheinlichkeit, dass eine Wirkung zum Treffer *i* steht, ist 1 − (1 − Auslöserate)^(Treffer in ihrer
-    Dauer davor); bei Blink und Steinhaut zieht der Verbrauch ab. Wie viele Stapel einer stapelnden Wirkung
-    (Schützender Schild, bis acht) zum Treffer stehen, legt die Formel nicht fest: Sie gibt nur, ob einer steht.
-    *Offen, mit Preis* (TODO, „Crucible: Bewertung zählt keine Stapel des Schützenden Schilds“): Konstruktion: Die
-    erwarteten Stapel zum Treffer *i* sind die Auslösungen in ihrer Dauer davor, höchstens acht. Preis: Bis dahin wiegt
-    der Schild je nach Lesart 5 oder bis 40 % auf die magischen Treffer. Excellence („Nullifies most attacks“) hebt
+    Dauer davor); bei Blink und Steinhaut zieht der Verbrauch ab. *Stapel (A1247):* Eine stapelnde Wirkung
+    (Schützender Schild, bis acht) zählt mit den erwarteten Stapeln zum Treffer *i*: den Auslösungen davor, höchstens
+    so viele, wie der Text nennt. Jeder neue Stapel erneuert die Dauer aller: In den Mitschnitten vom 20.12.2026 standen
+    vier Stapel „Schaden +“ (30 s) noch 30 s nach dem letzten, der erste kam 49 s vorher. Die Stapel fallen deshalb erst
+    zusammen, wenn eine ganze Dauer lang keiner dazukommt. Steinhaut stapelt nicht: Eine zweite ersetzt die erste (zwei
+    Auslösungen im Abstand von 3 s, ein Ablauf). Mit rund 20 Blocks im schwersten Kampf stehen beim Schützenden Schild
+    nach dem ersten Drittel alle acht, also bis 40 % auf die magischen Treffer. Excellence („Nullifies most attacks“) hebt
     einen Treffer in seinem Fenster ganz auf: Alle 4 Treffer unter Exzellenz in seinen Mitschnitten kamen mit Betrag 0
     an, physische wie magische (*Aufgehobene Treffer*); die Bewertung zählt jeden Treffer im Fenster als aufgehoben.
     Welche Angriffe „most“ ausnimmt, ist unbelegt; Preis: Excellence wiegt um diese Ausnahmen zu viel.
@@ -5549,12 +5551,18 @@ fehlenden freien Platz nennt, ließe das bessere Stück liegen.
       Die Tötungen je Kampf liest RSR aus dem Blatt: die Gegner, die jeder Kampf des Bretts listet. Die von Beginn an
       Kämpfenden müssen fallen, damit der Kampf endet; gerufene Gegner kommen dazu, wenn sie vor dem Hauptgegner
       fallen – mit ihm verschwinden sie (K3, Gegenthese 3 zur Reihenfolge nach Smith) –, das Blatt zählt sie nicht.
-    - *Bewertet je Treffer der Folge:*
+    - *Bewertet je Treffer der Folge.* Stapel aus einer Rate (A1247): Die mittlere Zahl der Stapel über einen Kampf
+      ist die Summe über *k* bis zur Höchstzahl, dass zum Zeitpunkt *t* mindestens *k* stehen, gemittelt über die gemessene
+      Kampfdauer: das Kleinere aus „bis *t* gab es *k* Auslösungen“ (Poisson mit Rate × *t*) und „*k*-mal hintereinander
+      kam die nächste vor Ablauf“ ((1 − e^(−Rate × Dauer))^*k*). Gegen eine Simulation in neun Fällen (Rate 0,01 bis
+      0,2 je s, Dauer 30 bis 180 s) weicht das höchstens um 0,11 Stapel ab. Rate × Dauer allein zählte weder den Anlauf ab
+      Kampfbeginn noch die Erneuerung: Bei Donnerrüstung (Rate 0,0125) kämen 2,25 statt 0,6 Stapel heraus, beim
+      Bestienmesser (0,0625) 1,9 statt 2,5.
       - High Wire (−5 % erlittener Schaden je Stapel, bis vier, 180 s): Bei Tötungen (Dämonische Rüstung) stehen
         [Schätzung: so viele Stapel wie Gegner je Kampf, höchstens vier] – 180 s reichen über den Kampf und den Weg zum
-        nächsten. Bei Krits (Donnerrüstung, 5 %) stehen deine Krits je Sekunde × 5 % × 180 s Stapel, höchstens vier.
-      - Excellence nach jeder Kombo (Heldenkrone, „Nullifies most attacks“, 9 s): Ein Treffer fällt mit der
-        Wahrscheinlichkeit Kombos je Sekunde × 9 s in ein solches Fenster, höchstens 1. Heldenkrone und die Teile mit
+        nächsten. Bei Krits (Donnerrüstung, 5 %) gilt die Rate deine Krits je Sekunde × 5 %. Preis: Aus dem Kampf davor mitgebrachte Stapel zählen nicht.
+      - Excellence nach jeder Kombo (Heldenkrone, „Nullifies most attacks“, 9 s): Ein Treffer fällt mit dem
+        Zeitanteil in ein solches Fenster, den die Rate Kombos je Sekunde und 9 s Dauer ergeben (eine Stapelstufe). Heldenkrone und die Teile mit
         TP-Erholung tragen denselben Auslöser („upon completing a combo with a beastmaster instinctual skill“) und
         zählen dieselbe Menge, alle sieben Kombo-Aktionen (44910 bis 44916; A1246): Der Text nimmt keine aus, und die
         Wirktexte der Äxte nennen jede Folge zweier Instinktfähigkeiten eine Kombo. Gemessen ist Exzellenz nach jeder
@@ -5603,8 +5611,8 @@ fehlenden freien Platz nennt, ließe das bessere Stück liegen.
         Sekunde × 240 × gemessener Schaden je Potenz, geteilt durch deinen Schaden je Sekunde.
       - Gegenschaden (Rosenrüstung, 360 Potenz je physischem Treffer auf dich): physische Treffer je Sekunde aus der
         Trefferfolge des schwersten Kampfs, ebenso gerechnet.
-      - Schaden-hoch-Stapel bei Krit (Bestienmesser): Krits je Sekunde × Chance × Dauer Stapel, höchstens acht, je +3 %.
-      - Hast-Stapel beim Ausweichen (Ninja-Gewand): deine ausgewichenen Treffer je Sekunde × Dauer, höchstens fünf, je
+      - Schaden-hoch-Stapel bei Krit (Bestienmesser): Rate Krits je Sekunde × Chance, höchstens acht Stapel, je +3 %.
+      - Hast-Stapel beim Ausweichen (Ninja-Gewand): Rate deine ausgewichenen Treffer je Sekunde, höchstens fünf Stapel, je
         2 % Hast. Gemessen wird das Ausweichen am Effekt „Miss“ eines Treffers auf dich.
       - Excellence (+10 %) und High Wire (+10 % je Stapel): derselbe Anteil und dieselben Stapel wie beim Schutz.
     - *Ertrag:* Beuterate +X %: X × die Heilung, die die Beute bis zum Endkampf erwarten lässt (A1009). Marken +X %:

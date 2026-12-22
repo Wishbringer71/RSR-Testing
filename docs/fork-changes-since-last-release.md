@@ -239,6 +239,8 @@ What this release changes in the fight. For the whole distance from upstream, se
   back; those knockbacks cost next to no HP, and the place now goes to a familiar that helps or to a smaller team's bonus.
 - **TP recovery on beast gear is weighed at its full stated chance.** It counted for less than half of it until enough
   recoveries were measured, so the shop undervalued such pieces.
+- **Stacking effects of beast gear are weighed as the game stacks them.** Each new stack renews all of them, and none stand
+  when a fight begins: Thunder Armor counted for too much, Beastly Knife for too little.
 
 ## Deep dungeons
 

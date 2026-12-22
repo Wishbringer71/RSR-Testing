@@ -39508,6 +39508,19 @@ Schaden einstecken muss. Konzept 21, K8, *Stärkung nur, wo sie wirkt* (Z63); Ko
 - *Vorhersage* (von Hand, `DefenseTrace.log`): Die Ladenzeile eines Teils mit TP-Erholung nennt „the chance as stated“,
   nach fünf erwarteten Erholungen eine gemessene Rate zwischen 0,5 und 1,5 mal der Erwartung.
 
+### A1247 · Crucible: Stapel wie im Spiel gezählt – jeder neue erneuert die Dauer aller (22.12.2026)
+
+- *Anlass:* TODO „Crucible: Bewertung zählt keine Stapel des Schützenden Schilds“.
+- *Befund:* Der Code summierte die Stapel beim Schützenden Schild schon; das Konzept sagte das Gegenteil. Falsch war die
+  Dauer: Jeder Stapel lief für sich ab, und bei Stapeln aus einer Rate (Krit, Kombo, Ausweichen) galt Rate × Dauer, ohne
+  Anlauf ab Kampfbeginn und ohne Erneuerung. Donnerrüstung wog mit 2,25 statt rund 0,6 Stapeln (bei 0,0125 je s, 100 s).
+  Eine zweite Steinhaut zählte zusätzlich zur ersten.
+- *Messung:* „Schaden +“ und „Hast +“ in den Mitschnitten vom 20. und 21.12.2026: volle Dauer bei jedem Stapel, Ablauf
+  aller 30 s nach dem letzten; zwei Steinhäute im Abstand von 3 s, ein Ablauf.
+- *Behebung:* `MeanStacks`, `Renew` in `BeastmasterCrucibleEffects.cs`; Konzept 21, *Bewertung*. Die Formel weicht von
+  einer Simulation in neun Fällen höchstens 0,11 Stapel ab.
+- *Prüfgrad:* Messung, Simulation, Compile, Prüfskripte. Die Wirkung zeigt sich nur in der Reihung der Teile im Laden.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

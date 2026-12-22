@@ -1543,14 +1543,6 @@ Ort: „Stop casting when the target dies“.
 Nächster Schritt: in seinen Mitschnitten messen, dann Konzept.
 Konzept 18, „Tarnung: Zufallsverzögerungen“.
 
-### Crucible: Bewertung zählt keine Stapel des Schützenden Schilds · N
-
-Wie viele Stapel des Schützenden Schilds zum Treffer stehen, legt die Bewertung nicht fest; der Schild wiegt je nach
-Lesart 5 oder bis 40 % auf die magischen Treffer.
-Ort: Bewertung der Status bei Treffer und Block.
-Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
-Konzept 21, „Wirkungen außerhalb der Skala“.
-
 ### Crucible: Bewegungstempo ohne Messung im Kampf gewogen · N
 
 Die Mystischen Schuhe wiegen so viel wie −17,6 % erlittener Schaden, Genji-Rüstung und Streitaxt kosten 13 % Last,
