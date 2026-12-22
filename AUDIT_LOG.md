@@ -39364,6 +39364,21 @@ Schaden einstecken muss. Konzept 21, K8, *Stärkung nur, wo sie wirkt* (Z63); Ko
   „Snarl: you would lose …“, danach „stays: it covers you after Snarl“. Nicht wirksam: ein Tod des Spielers bei
   stehendem Begleiter und bereitem Zähnefletschen ohne eine dieser Zeilen (am Mitschnitt, von Hand).
 
+### A1237 · Crucible: der letzte Gegner vom Kampfbeginn zählt mit der Gefahr seiner Gerufenen (22.12.2026)
+
+- *Anlass:* TODO „Crucible: Gerufene enden mit dem Hauptgegner“.
+- *Gemessen* (18 Mitschnitte bis 16.12.2026, Bretter 2 und 3): Wer erst mehr als einen GCD nach Kampfbeginn anvisierbar
+  wurde und beim Fall des größten Gegners vom Kampfbeginn noch lebte, wirkte danach nicht mehr (97 Gegner, letzte Aktion
+  spätestens 2,0 s davor), und der Kampf endete binnen 0,5 s. Ausnahme: acht Ganzstark-Bömbchen im Kampf gegen Losfrox, solange
+  Töffelchen lebte. Das Erscheinen in der Welt trennt nicht: Die Kaktor-Ebenbilder stehen vor dem Kampf da und werden nach
+  6,9 s anvisierbar.
+- *Behebung:* `EnemyDanger.Summons.cs`: Der letzte lebende Gegner vom Kampfbeginn trägt in `Priority` die Gefahr aller
+  übrigen in der Gegnerliste. Selbstkontrolle: Überlebt ein Gerufener ihn um einen GCD, entfällt das für seine Art in
+  diesem Gebiet. Konzept 21, K3, Gegenthese 3.
+- *Prüfgrad:* Compile, Prüfskripte, Prämisse am Mitschnitt gemessen; die Bretter 1, 4 und 5 sind nicht gemessen.
+- *Vorhersage* `crucible-summons-end-with-starter` (2026-12-19.json): keine Zeile „outlived the last enemy“ nach einer Zeile
+  „its fall ends … summoned with it“.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

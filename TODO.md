@@ -1532,14 +1532,6 @@ Ort: „Stop casting when the target dies“.
 Nächster Schritt: in seinen Mitschnitten messen, dann Konzept.
 Konzept 18, „Tarnung: Zufallsverzögerungen“.
 
-### Crucible: Gerufene enden mit dem Hauptgegner · N
-
-Fällt der Hauptgegner, verschwinden die Gegner, die er im Kampf gerufen hat; die Zielreihenfolge rechnet ihren Schaden
-bis zu ihrem eigenen Fall und schlägt sie zuerst, auch wenn der Hauptgegner gleich fiele und sie mitnähme.
-Ort: Zielreihenfolge des Beastmaster im Crucible (K3).
-Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
-Konzept 21, „K3 – Wen RSR angreift: größter Nutzen für den Kampf und das Brett“.
-
 ### Crucible: Rückstoßrolle im Kader ohne belegten Schaden · N
 
 Die Kaderwahl hält einen Unhold für jeden Rückstoß, den BossModReborn nennt, auch wo der Stoß folgenlos bleibt; unter

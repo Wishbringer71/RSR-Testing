@@ -17,7 +17,7 @@ namespace RotationSolver.Engine.Helpers;
 ///
 /// <para>The rate is recorded on the game thread by the effect handler and read there by the target selection.</para>
 /// </remarks>
-internal static class EnemyDanger
+internal static partial class EnemyDanger
 {
 	private sealed class Record
 	{
@@ -78,6 +78,7 @@ internal static class EnemyDanger
 	/// <summary>A674: the hostile targets of this update - each one with a record stands in the list now.</summary>
 	internal static void Seen(List<IBattleChara> hostiles)
 	{
+		FollowSummons(hostiles);
 		if (_bySource.Count == 0)
 		{
 			return;
@@ -274,6 +275,20 @@ internal static class EnemyDanger
 			return known.Priority;
 		}
 
+		// K3 of the Crucible (A1237): the last starter's fall ends its summons' danger too.
+		var rate = OwnDanger(enemy, out uncertainty);
+		AddSummons(enemy, ref rate, ref uncertainty);
+
+		// K3 of the Crucible (concept 21, A549): its fall comes sooner by the weakness bonus on the share of damage hitting it.
+		var fallsIn = Math.Max(1u, enemy.CurrentHp) / CrucibleBoard.FallSpeedup(enemy.NameId);
+		var priority = rate <= 0f ? 0f : rate / fallsIn;
+		cache[enemy.GameObjectId] = (priority, uncertainty);
+		return priority;
+	}
+
+	// The enemy's own danger per second - measured, else its kind's, else estimated - and its relative uncertainty.
+	private static float OwnDanger(IBattleChara enemy, out float uncertainty)
+	{
 		var rate = Rate(enemy, out var hits, out var announced);
 		uncertainty = announced || hits == 0 ? 0f : 1f / MathF.Sqrt(hits);
 
@@ -292,11 +307,7 @@ internal static class EnemyDanger
 			uncertainty = 1f / MathF.Sqrt(basis);
 		}
 
-		// K3 of the Crucible (concept 21, A549): its fall comes sooner by the weakness bonus on the share of damage hitting it.
-		var fallsIn = Math.Max(1u, enemy.CurrentHp) / CrucibleBoard.FallSpeedup(enemy.NameId);
-		var priority = rate <= 0f ? 0f : rate / fallsIn;
-		cache[enemy.GameObjectId] = (priority, uncertainty);
-		return priority;
+		return rate;
 	}
 
 	private static readonly FrameCached<Dictionary<ulong, (float Priority, float Uncertainty)>> _priorities = new(() => []);
@@ -398,6 +409,7 @@ internal static class EnemyDanger
 		var estimated = rate <= 0f && Estimate(lead, out rate, out basis);
 		DefenseTrace.Line($"targeting by danger: {lead.Name.TextValue} first, {rate:F1} HP per second over {lead.CurrentHp} HP"
 			+ $" ({hits} hit(s) measured{(announced ? ", an announced hit counted" : string.Empty)}"
-			+ $"{(estimated ? $", estimated from the other enemies' {basis} hit(s)" : string.Empty)})");
+			+ $"{(estimated ? $", estimated from the other enemies' {basis} hit(s)" : string.Empty)}"
+			+ $"{SummonsNote(lead)})");
 	}
 }

@@ -215,6 +215,9 @@ What this release changes in the fight. For the whole distance from upstream, se
 - **Snarl saves you on every horn.** With `Only use Snarl and Challenge on Last Horn` on, an earlier horn gave no Snarl at
   all, not even at your HP floor or before an enemy blows up next to you. Those now come on every horn; the setting limits
   only the swap by the HP settings.
+- **The last enemy from a fight's start counts with everyone it called.** In the Crucible summoned enemies are gone with it,
+  so once it is nearly down it is attacked before them and takes them along. If one ever outlives it, that enemy goes
+  back to the old order.
 
 ## Deep dungeons
 

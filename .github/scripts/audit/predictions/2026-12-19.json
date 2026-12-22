@@ -209,6 +209,13 @@
   "match": "save: .+ written on attempt [2-9] of [0-9]+"
  },
  {
+  "id": "crucible-summons-end-with-starter",
+  "archive": "A1237",
+  "kind": "absent",
+  "situation": "targeting by danger: .+; its fall ends [0-9]+ summoned with it",
+  "match": "outlived the last enemy from the fight's start"
+ },
+ {
   "id": "bell-follow-up-not-chosen",
   "archive": "A1207",
   "kind": "absent",

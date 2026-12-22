@@ -403,14 +403,29 @@ Kampf ruft oder erweckt, der verschwindet dagegen mit ihm, mit seinen LP: drei K
 0,4 s nach dem letzten Treffer auf das Kavaliers-Ebenbild (06.12.), ein erweckter Zombie mit 877 von 1.344 LP mit dem
 Leerenmagus (02.12.), die Schattenmilben mit vollen LP am Kampfende (11.11.2026, A724). Für die von Beginn an Kämpfenden
 trägt die Regel von Smith also; für die Gerufenen nicht ganz, denn ihr Schaden endet mit dem früheren aus ihrem eigenen
-Fall und dem des Hauptgegners. *Offen, mit Preis* (TODO, „Crucible: Gerufene enden mit dem Hauptgegner“): Konstruktion:
-Der Hauptgegner zählt mit seiner Gefahr und der aller Gerufenen, die noch leben, weil sein Fall auch ihren Schaden
-beendet; die Gerufenen zählen unverändert. Für einen Gerufenen ist das genau die Reihenfolge mit dem kleinsten Schaden
-bis zum Kampfende: Er fällt zuerst, wenn seine Gefahr mal der Zeit bis zum Fall des Hauptgegners größer ist als die
-Summe beider Gefahren mal seiner eigenen Zeit bis zum Fall; für mehrere Gerufene [Schätzung: eine Näherung]. Im Kampf:
-Hat die Seelenlose beim Ruf nur noch wenige Sekunden, fällt sie vor den Sukkubi und nimmt sie mit. Preis: Als gerufen
-gilt, wer erst im Kampf erscheint; ein von Beginn an Kämpfender, der spät ins Bild kommt, zählte fälschlich dazu
-[Schätzung: selten]. *Gegenthese 4 (sein Grund zu A525, „weniger gegner machen weniger schaden"):* trägt die Regel – sie
+Fall und dem des Hauptgegners. *Was gilt (A1237):* Lebt von den Gegnern, die
+seit Kampfbeginn da sind, nur noch einer, ist er der Hauptgegner, und alle übrigen sind gerufen. Er zählt dann mit seiner
+Gefahr und der aller Gerufenen, die noch leben, weil sein Fall auch ihren Schaden beendet; die Gerufenen zählen
+unverändert mit ihrer eigenen. Für einen Gerufenen ist das genau die Reihenfolge mit dem kleinsten Schaden bis zum
+Kampfende: Er fällt zuerst, wenn seine Gefahr mal der Zeit bis zum Fall des Hauptgegners größer ist als die Summe
+beider Gefahren mal seiner eigenen Zeit bis zum Fall; für mehrere eine Näherung, die höchstens den Schaden des einen in
+der Zeit des anderen übersieht. Als gerufen gilt, wer erst mehr als einen GCD nach Kampfbeginn unter den angreifbaren
+Gegnern steht. Das Erscheinen in der Welt taugt dafür nicht: Die Kaktor-Ebenbilder stehen vor dem Kampf da und werden erst
+nach 6,9 s anvisierbar. *Gemessen* (18 Mitschnitte bis 16.12.2026, Bretter 2 und 3): Standen beim Fall des Hauptgegners
+Gerufene noch, wirkte und schlug keiner von 97 danach noch zu, und der Kampf endete binnen 0,5 s; die Ausnahme sind acht
+Ganzstark-Bömbchen im Kampf gegen Losfrox, die 7 s später noch schlugen, weil Töffelchen, seit Kampfbeginn da, weiterlebte –
+deshalb gilt die Regel nur für den letzten von ihnen. Im Kampf: Steht das Kavaliers-Ebenbild
+kurz vor dem Fall, geht es vor den Knochen-Bischöfen und nimmt sie mit; ruft es sie bei vollen LP, fallen sie zuerst wie
+bisher. *Optionen:* (0) jeder bis zu seinem eigenen Fall – der Kampf dauert um die LP der Gerufenen länger. (A) der
+Hauptgegner immer zuerst – bei vollen LP des Hauptgegners schlagen die Gerufenen den ganzen Kampf lang. (B) gewählt. *SWOT:*
+Stärke: weniger Schaden bis zum Kampfende, ohne Schwelle. Schwäche: Lebt noch ein Montisaurus-Ei oder ein anderer
+harmloser Gegner vom Kampfbeginn, bleibt es bei der alten Reihenfolge. Chance: kürzere Kämpfe. Bedrohung: ein Kampf, dessen
+Gerufene den Hauptgegner überleben (Bretter 1, 4 und 5 sind nicht gemessen) – Selbstkontrolle: Steht einen GCD nach
+dem Fall des letzten Gegners vom Kampfbeginn noch ein Gerufener, gilt die Regel für diesen Hauptgegner in diesem Gebiet
+nicht mehr. *Falsifikation:* Kein Defekt? Widerlegt, die Gerufenen enden nachweislich mit ihm. Option falsch? Nur für mehrere
+Gerufene ungenau, nie schlechter als (0) um mehr als den genannten Rest. Ausgeliefert, und nichts ändert sich? Wenn der
+Hauptgegner beim Ruf viele LP hat, ist das richtig so; die Zeile „targeting by danger: …“ nennt sonst die mitgezählten
+Gerufenen. *Gegenthese 4 (sein Grund zu A525, „weniger gegner machen weniger schaden"):* trägt die Regel – sie
 rechnet genau diesen Schaden, statt ihn über die LP zu schätzen. *Gegner, die zu einem Verbündeten laufen* (A660; sein
 Hinweis vom 07.11.2026:
 „die irrlichter kommen von aussen aus vier richtungen und fliegen auf den mittigen oger zu. wenn sie ihn erreichen, entsteht schaden beim spieler. also muss der spieler zu den irrlichtern rennen. oder es muss ein aoe (falls vorhanden) gezündet werden, der alle irrlichter zusammen trifft, wenn sie gerade nah genug beieinander sind, aber noch weit genug weg vom oger").
