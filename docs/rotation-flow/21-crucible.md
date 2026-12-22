@@ -2628,6 +2628,12 @@ hält, rechnet mit ihm. Das betrifft Kauf, Beute, Schatz und Einsatz.
            in 41 % der Fälle, im Mittel um 6 %, im 95. Hundertstel um 40 % des Gewinns; die Käufe allein in 13 %. Die
            Suche findet sie immer. Sie braucht im Median 78 Wägungen, in 95 % der Fälle höchstens 665. Eine
            Neuberechnung mit rund 80 Wägungen dauerte in der Spur 1 ms.
+         - *Der Klick führt die Wahl ganz aus:* Verkauft sie ein Stück, sind ihre Käufe Tauschzeilen des Klicks („Nichts
+           verkaufen, was eben gekauft wurde …“). Der Verkauf macht einen Platz frei, und die danach neu gerechnete Liste
+           hält ihn für die Beute zurück oder nennt einen weiteren Verkauf dafür; ohne diese Bindung wäre das Stück fort
+           und nichts gekauft.
+         - *Was dieselbe Rechnung schon kauft, verkauft sie nicht:* Ein Teil der Punktephase steht für die Suche nicht zum
+           Verkauf. Sonst nennt die Liste dasselbe Stück als Kauf und als Verkauf, und der Klick bleibt daran stehen.
          - *Grenze:* 2.000 Wägungen (99 % der Fälle, [Schätzung: rund 25 ms, einmal je Kauf]); danach gilt die beste bis
            dahin gefundene Wahl, und die Spur nennt es.
          - *Annahme:* Je mehr gehalten wird, desto weniger bringt ein weiteres Stück. Wo zwei Stücke einander brauchen
@@ -2752,7 +2758,9 @@ hält, rechnet mit ihm. Das betrifft Kauf, Beute, Schatz und Einsatz.
            Rechnung. Empfiehlt die Liste die Zeile dann nicht mehr, lässt RSR sie aus, schreibt
            „crucible shop: row N left out - …“ und kauft die nächste. Ausgenommen ist eine Tauschzeile des Klicks: Ihr
            Stück ging vor den Käufen, und die Liste, mit dem freien Platz neu gerechnet, kann ihn anders füllen; ohne
-           sie wäre es verkauft und nichts gekauft.
+           sie wäre es verkauft und nichts gekauft. Tauschzeilen kauft RSR zuerst, vor den übrigen, und sobald ein Platz
+           ihrer Art frei ist auch dann, wenn die neue Liste weitere Verkäufe nennt; ohne freien Platz hält der Klick an,
+           weil das Spiel sonst fragt, was dafür weichen soll.
          - Was im offenen Laden gekauft wurde, je Stück gezählt, steht in keinem Verkaufsweg (*Nie verkauft*). Ein
            älteres Stück desselben Gegenstands bleibt verkäuflich.
          - Im letzten Laden geht ohne Kauf weiter, was im Endkampf nicht wirken kann. Ein Stück, das dort wirken kann,
@@ -4737,7 +4745,9 @@ seine Heiler fallen.
 - *Bewertung und Regeln:*
   1. *Nutzung:* Auf dem Brett, außerhalb eines Kampfs, setzt RSR ein gehaltenes Horn auf einen gefallenen Begleiter
      des Teams. Gefallen heißt: Er fiel in seinem letzten Einsatz dieses Laufs, oder der Teamagent zeigt ihn mit 0 LP.
-     Zuerst einer aus dem Plan des Endkampfs, dann der nächste in der Reihenfolge des Teams.
+     Zuerst einer aus dem Plan des Endkampfs, dann der nächste in der Reihenfolge des Teams. Laden, Schatz und Nutzung
+     fragen dabei jeden Gefallenen, nicht nur den ersten: Liegt vor dem gefallenen Heiler ein Schadensbegleiter, den der
+     Gegenstandsbonus zurückhält, gilt das Horn dem Heiler.
      - Selbstprüfung: Ist das Horn nach einer Sekunde noch im Platz, gilt der Versuch als abgewiesen. RSR versucht es
        für diesen Begleiter im Lauf nicht noch einmal und schreibt es in die Spur.
      - *Unter einem Gegenstandsbonus* (A1235): Das Horn ist ein Bändigerutensil (`XBMItem` 96, Typ „Crucible Item“); seine

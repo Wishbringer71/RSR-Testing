@@ -10,6 +10,9 @@ public sealed partial class BST_Reborn
 	// fell all the same.
 	private static BeastmasterPet _poisonSent = BeastmasterPet.None;
 	private static bool _poisonFell;
+	private static bool _poisonGoing;
+	private static uint _poisonHp;
+	private static DateTime _poisonTick = DateTime.MinValue;
 	private static float _poisonLeadAdded;
 
 	// What the ticks take from the familiar before it could be gone, if it is sent off a GCD later: one GCD to the next weave
@@ -44,38 +47,63 @@ public sealed partial class BST_Reborn
 			return false;
 		}
 
+		if (_poisonSent == CurrentPet)
+		{
+			return true;
+		}
+
 		_poisonSent = CurrentPet;
 		_poisonFell = false;
+		_poisonGoing = false;
+		_poisonHp = familiar.CurrentHp;
+		_poisonTick = FamiliarDot.Last.At;
 		TraceHorn($"{(HornOrder)ActiveBattlehorn} ({CurrentPet}) leaves by {(release ? "its Release" : "Parting Blow")} before its poison fells it: "
 			+ $"{familiar.CurrentHp} HP, {loss} before it could be gone a GCD later{(ReplacementHornReady ? string.Empty : ", no other horn ready")}");
 		return true;
 	}
 
-	// Once the familiar this rule sent off is gone: whether it was seen dead on its way out, or the team list shows 0 HP for it.
-	private static void CheckPoisonRetreat()
+	// Whether the poison felled the familiar this rule sent off after all: a tick that took at least what it had last. That it reads
+	// as dead says nothing - every familiar does from being sent off until it is gone (A637).
+	private static void CheckPoisonRetreat(bool leaving)
 	{
 		if (_poisonSent == BeastmasterPet.None)
 		{
 			return;
 		}
 
-		if (ActiveBattlehorn != 0)
+		if (ActiveBattlehorn != 0 && CurrentPet == _poisonSent)
 		{
-			_poisonFell |= CurrentPet == _poisonSent && Familiar is { IsDead: true };
+			var (at, amount) = FamiliarDot.Last;
+			if (at != _poisonTick)
+			{
+				_poisonTick = at;
+				_poisonFell |= amount >= _poisonHp;
+			}
+
+			if (Familiar is { CurrentHp: > 0 and var hp })
+			{
+				_poisonHp = hp;
+			}
+
+			_poisonGoing |= leaving;
+
+			// Proposed, not used, and no longer due: a cure or the end of the poison.
+			if (!_poisonGoing && !_poisonFell && PoisonBeforeGone < _poisonHp)
+			{
+				_poisonSent = BeastmasterPet.None;
+			}
+
 			return;
 		}
 
-		if (AgentHealth(_poisonSent) is { } listed)
+		if (_poisonFell)
 		{
-			var left = _poisonFell ? 0u : listed;
-			if (left == 0u)
-			{
-				_poisonLeadAdded += DataCenter.DefaultGCDTotal;
-			}
-
-			DefenseTrace.Line(left == 0u
-				? $"horn poison: {_poisonSent} fell before it was gone - sent off {_poisonLeadAdded:F1} s earlier from now on"
-				: $"horn poison: {_poisonSent} was gone with {left} HP left");
+			_poisonLeadAdded += DataCenter.DefaultGCDTotal;
+			DefenseTrace.Line($"horn poison: {_poisonSent} fell before it was gone - sent off {_poisonLeadAdded:F1} s earlier from now on");
+		}
+		else if (_poisonGoing)
+		{
+			DefenseTrace.Line($"horn poison: {_poisonSent} was gone with {_poisonHp} HP left");
 		}
 
 		_poisonSent = BeastmasterPet.None;

@@ -234,7 +234,7 @@ public partial class BeastmasterRotation
 	/// <summary>
 	/// A1061 (concept 21, "Nichts verkaufen, was eben gekauft wurde"): whether a held copy of <paramref name="id"/> may be sold
 	/// in the open shop - not while every copy held was bought in it: a piece bought and sold in one visit was the wrong
-	/// purchase. A piece of gear is held once.
+	/// purchase. What this weighing already chose to buy counts as bought (A1273). A piece of gear is held once.
 	/// </summary>
 	private static bool MaySellHere(ushort id, List<ushort> heldItems, bool gear)
 	{

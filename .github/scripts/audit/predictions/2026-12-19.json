@@ -314,6 +314,13 @@
   "match": "dynamic rotation: (?:Lichtstrom|Astral Flow) instead of none"
  },
  {
+  "id": "shop-trade-finds-its-slot",
+  "archive": "A1273",
+  "kind": "absent",
+  "situation": "crucible shop: sold ",
+  "match": "crucible shop: row \\d+, a trade, finds no slot free"
+ },
+ {
   "id": "bell-follow-up-not-chosen",
   "archive": "A1207",
   "kind": "absent",

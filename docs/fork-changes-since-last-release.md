@@ -272,6 +272,10 @@ What this release changes in the fight. For the whole distance from upstream, se
 - The finisher on a pack counts only the enemies that live until your TP are full.
 - A familiar poisoned so badly that it would fall is now sent off before that, so it stays available for the rest of the board; the
   Beast Potion counts the poison where no other horn is ready.
+- **Shop: "Sell and buy" now buys what it sold for.** A sale could free a slot that was then kept for spoils, and the purchase
+  was dropped.
+- **Familiars sent off before poison fells them** are no longer counted as fallen, which made every later one leave earlier.
+- **Blessed Horn:** a fallen healer is found behind another fallen familiar the item bonus keeps the horn from.
 
 ## Deep dungeons
 

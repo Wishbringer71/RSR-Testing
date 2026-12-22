@@ -10,6 +10,9 @@ internal static class FamiliarDot
 	private static uint _amount;
 	private static DateTime _at = DateTime.MinValue;
 
+	/// <summary>The last tick on your familiar: when, and what it took.</summary>
+	internal static (DateTime At, uint Amount) Last => (_at, _amount);
+
 	/// <summary>An aggregated damage-over-time tick on <paramref name="entityId"/>; kept while it is your familiar.</summary>
 	internal static void Record(uint entityId, uint amount)
 	{

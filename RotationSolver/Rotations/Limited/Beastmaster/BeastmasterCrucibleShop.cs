@@ -479,6 +479,11 @@ public partial class BeastmasterRotation
 	// A1061: the rows of the click that were trades - bought even when the list, weighed again after their sale, drops them.
 	private static readonly List<int> _clickTrades = [];
 
+	// A1273: the rows of a scale choice that sells a piece as well - trades of the click like the swaps - and the slots free of
+	// each kind as last read.
+	private static readonly List<int> _scaleTradeRows = [];
+	private static (int Items, int Gear) _shopSlotsFree;
+
 	// A1027: the held pieces a trade of the list sells first - row, kind and name, for "Sell and buy".
 	private static readonly List<(ushort Id, bool Gear, string Name)> _shopTradeDrops = [];
 
@@ -592,6 +597,13 @@ public partial class BeastmasterRotation
 			_clickTrades.Add(row);
 		}
 
+		_clickTrades.AddRange(_scaleTradeRows);
+
+		// The trades first: their slot and tokens came from their sales, and once they are bought the list weighed again is
+		// the one of the click.
+		var others = rows.FindAll(static row => !_clickTrades.Contains(row));
+		_ = rows.RemoveAll(static row => !_clickTrades.Contains(row));
+		rows.AddRange(others);
 		_sellWanted = sells;
 		_shopLastSell = null;
 		_shopWanted = rows;
@@ -722,6 +734,21 @@ public partial class BeastmasterRotation
 		}
 
 		return true;
+	}
+
+	// A1273: what this weighing chose to buy is not sold by it as well (MaySellHere).
+	private static void NoteChosen(List<(int Row, ushort Item, int Price)> offers, List<CrucibleShopPick> picks)
+	{
+		foreach (var pick in picks)
+		{
+			foreach (var (row, id, _) in offers)
+			{
+				if (row == pick.Row)
+				{
+					_boughtHere.Add(id);
+				}
+			}
+		}
 	}
 
 	// A1027: ends the purchases and sales asked for, with the window's status and a trace line.
@@ -913,7 +940,16 @@ public partial class BeastmasterRotation
 
 		// A1011: a trade waits for its sale - bought with no slot free, the game asks what to part with, and on 05.12.2026 the
 		// Ring of Sacrifice went for a shield.
-		if (_shopSales.Count > 0)
+		// A trade of the click whose slot is free has had its sale: another one the list names now is for other purchases.
+		var trade = _clickTrades.Contains(row);
+		var slotFree = CrucibleGearTable.ContainsKey((ushort)stock[row].Item) ? _shopSlotsFree.Gear > 0 : _shopSlotsFree.Items > 0;
+		if (trade && !slotFree)
+		{
+			StopShop("no slot free for the trade - make room, then Buy again", $"crucible shop: row {row}, a trade, finds no slot free - stopped");
+			return;
+		}
+
+		if (!trade && _shopSales.Count > 0)
 		{
 			_shopWanted = null;
 			CrucibleShopStatus = $"sell {string.Join(", ", _shopSales)} in the shop first, then Buy again";
@@ -921,7 +957,7 @@ public partial class BeastmasterRotation
 			return;
 		}
 
-		if (_shopSwaps.Find(trade => trade.Row == row) is { Sell: { Length: > 0 } } swap)
+		if (!trade && _shopSwaps.Find(swapped => swapped.Row == row) is { Sell: { Length: > 0 } } swap)
 		{
 			_shopWanted = null;
 			CrucibleShopStatus = $"sell {swap.Sell} in the shop first, then Buy again";
@@ -995,6 +1031,8 @@ public partial class BeastmasterRotation
 			}
 		}
 
+		_shopSlotsFree = (itemSlots - heldItems.Count, gearSlots - seen.Count);
+
 		// Weighed again only when something it weighs has changed: tokens, purchases, what is held, the board, the fights.
 		var board = AgentXBMStageDetailList.Instance() is var stages && stages != null ? stages->ContentId : 0;
 		var loads = CrucibleBoard.Loads;
@@ -1021,6 +1059,7 @@ public partial class BeastmasterRotation
 		_shopKey = key;
 
 
+		var boughtBefore = _boughtHere.Count;
 		var offers = new List<(int Row, ushort Item, int Price)>();
 		for (var r = 0; r < stock.Count; r++)
 		{
@@ -1080,6 +1119,7 @@ public partial class BeastmasterRotation
 		_shopSwaps.Clear();
 		_shopTradeDrops.Clear();
 		_scaleSales.Clear();
+		_scaleTradeRows.Clear();
 
 		// A1023: what a token buys on the scale in this shop - the best offer's value per token -, for the tokens a piece
 		// of beast gear earns more ("Territory Tokens Earned").
@@ -1104,11 +1144,13 @@ public partial class BeastmasterRotation
 		{
 			picks = RankOffers(offers, budget, int.MaxValue, owned, gearSlots, heldItems, itemSlots, board, out var coverSpent,
 				deathCoverOnly: keepSpending, keep: keepSpending ? 0 : keepTokens, itemReserve: itemReserve, lifeAndCoverOnly: true);
+			NoteChosen(offers, picks);
 			var rest = Without(offers, picks);
 			var points = PointPicks(rest, budget - coverSpent - keepTokens, owned, gearSlots, heldItems, board,
-				coinStands && coverSpent == 0 ? coinPoints : 0, poolGear, out var pointSpent);
+				coinStands && picks.Count == 0 ? coinPoints : 0, poolGear, out var pointSpent);
 			spent = coverSpent + pointSpent;
 			picks.AddRange(points);
+			NoteChosen(offers, points);
 			if (!keepSpending || points.Count > 0)
 			{
 				keepSpending = false;
@@ -1121,10 +1163,11 @@ public partial class BeastmasterRotation
 		{
 			picks = RankOffers(offers, budget, int.MaxValue, owned, gearSlots, heldItems, itemSlots, board, out spent,
 				deathCoverOnly: keepSpending, keep: keepSpending ? 0 : keepTokens, itemReserve: itemReserve);
+			NoteChosen(offers, picks);
 			if (!keepSpending)
 			{
 				picks.AddRange(PointPicks(Without(offers, picks), budget - spent - keepTokens, owned, gearSlots, heldItems, board,
-					coinStands && spent == 0 ? coinPoints : 0, poolGear, out var lateSpent));
+					coinStands && picks.Count == 0 ? coinPoints : 0, poolGear, out var lateSpent));
 				spent += lateSpent;
 			}
 		}
@@ -1137,6 +1180,8 @@ public partial class BeastmasterRotation
 		int tradeItems = 0, tradeGear = 0;
 		if (!keepSpending)
 		{
+			_boughtHere.RemoveRange(boughtBefore, _boughtHere.Count - boughtBefore);
+			NoteChosen(offers, picks);
 			var tradeTaken = new HashSet<int>();
 			while (true)
 			{
@@ -1170,6 +1215,7 @@ public partial class BeastmasterRotation
 					$"{chosen.Why}; sell {chosen.Names} (+{paid} tokens) first - "
 					+ (chosen.Drops.Count > 1 ? "they bring" : "it brings") + $" {chosen.Lost:P0} against {chosen.Worth:P0}"));
 				spent += chosen.Net;
+				_boughtHere.Add(chosen.Id);
 				_shopSwaps.Add((chosen.Row, chosen.Names));
 				foreach (var drop in chosen.Drops)
 				{
@@ -1414,7 +1460,7 @@ public partial class BeastmasterRotation
 
 		// A1019: a fallen familiar back, first after a second life - it misses every fight left without the horn.
 		// A1235: not one that would stay unused for the item bonus (ReviveGoes).
-		if (!deathCoverOnly && FallenFamiliars() is { Count: > 0 } down && Player is { } buyer && ReviveGoes(buyer, down[0]))
+		if (!deathCoverOnly && ReviveNext() is var fallen && fallen != BeastmasterPet.None)
 		{
 			var hornHeld = false;
 			foreach (var id in heldItems)
@@ -1428,7 +1474,7 @@ public partial class BeastmasterRotation
 					&& Take(row, price, false))
 				{
 					picks.Add(new CrucibleShopPick(row, ClientItemName(id, item.Name), price,
-						$"revives {down[0]}, fallen in this run - it misses every fight left without it"));
+						$"revives {fallen}, fallen in this run - it misses every fight left without it"));
 					heldItems.Add(id);
 					hornHeld = true;
 				}
@@ -1830,6 +1876,11 @@ public partial class BeastmasterRotation
 					else
 					{
 						heldItems.Add(id);
+					}
+
+					if (bestSales.Count > 0)
+					{
+						_scaleTradeRows.Add(row);
 					}
 
 					picks.Add(new CrucibleShopPick(row, ClientItemName(id, EnglishItemName(id)), price, why

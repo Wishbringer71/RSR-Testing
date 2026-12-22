@@ -17,7 +17,7 @@ public partial class BeastmasterRotation
 	// A1235: those of them that healed or protected in the final fight's plan when they fell - the plan is made anew without
 	// them at the next horn screen. The familiar the horn was last kept from, so the trace says it once.
 	private static readonly HashSet<BeastmasterPet> _fallenHealers = [];
-	private static BeastmasterPet _reviveKept = BeastmasterPet.None;
+	private static readonly HashSet<BeastmasterPet> _reviveKept = [];
 	private static int _fallenRun = -1;
 
 	// The last use of a horn - its slot, item and familiar, and when - until its slot shows another item.
@@ -51,7 +51,7 @@ public partial class BeastmasterRotation
 			_fallen.Clear();
 			_reviveRefused.Clear();
 			_fallenHealers.Clear();
-			_reviveKept = BeastmasterPet.None;
+			_reviveKept.Clear();
 		}
 	}
 
@@ -63,6 +63,23 @@ public partial class BeastmasterRotation
 	/// </summary>
 	private static bool ReviveGoes(IBattleChara player, BeastmasterPet pet)
 		=> !KeepsNoItemBonus(player) || _fallenHealers.Contains(pet) || FinalHealers.Contains(pet) || TeamAlive() < ThreeHorns.Length;
+
+	// The fallen familiar the next horn goes to, asked of each one in the order of their use; none while each is kept from it.
+	private static BeastmasterPet ReviveNext()
+	{
+		if (Player is { } player)
+		{
+			foreach (var pet in FallenFamiliars())
+			{
+				if (!_reviveRefused.Contains(pet) && ReviveGoes(player, pet))
+				{
+					return pet;
+				}
+			}
+		}
+
+		return BeastmasterPet.None;
+	}
 
 	private static unsafe int TeamAlive()
 	{
@@ -179,9 +196,8 @@ public partial class BeastmasterRotation
 
 			if (!ReviveGoes(player, pet))
 			{
-				if (_reviveKept != pet)
+				if (_reviveKept.Add(pet))
 				{
-					_reviveKept = pet;
 					DefenseTrace.Line($"crucible horn: kept from {pet}, fallen in this run - its use costs {ItemBonusPointsAtStake} points, you "
 						+ $"carry the way and {TeamAlive()} familiars stand");
 				}
@@ -202,9 +218,9 @@ public partial class BeastmasterRotation
 		var down = FallenFamiliars();
 		if (down.Count > 0)
 		{
-			if (Player is { } player && !ReviveGoes(player, down[0]))
+			if (Player != null && ReviveNext() == BeastmasterPet.None)
 			{
-				return $"kept: {down[0]} fell, but a use costs the score's item bonus while you carry the way without it";
+				return $"kept: {string.Join(", ", down)} fell, but a use costs the score's item bonus while you carry the way without it";
 			}
 
 			return $"revives {string.Join(", ", down)}, fallen in this run - used on the board before the next fight";

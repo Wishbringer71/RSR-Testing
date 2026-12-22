@@ -39931,6 +39931,31 @@ Schaden einstecken muss. Konzept 21, K8, *Stärkung nur, wo sie wirkt* (Z63); Ko
 - *Vorhersage:* `DefenseTrace.log` in einem Kampf mit gelistetem Blick: keine Flächenabwehr, deren einzige Quelle der Blick
   ist, auch nicht im letzten GCD (Vorhersage zu A1266).
 
+### A1273 · Code-Review der Änderungen seit 9fe98c03d, Teil 2: Beastmaster und Crucible (22.12.2026)
+
+- *Umfang:* jeder Hunk jeder geänderten Beastmaster- und Crucible-Datei zwischen 9fe98c03d und 30947fd06, gelesen von einem
+  unabhängigen Prüfer (LLM); jeder Befund danach am Code geprüft. Alle sieben trafen zu.
+- *Behoben:*
+  - Laden (hoch, seit A1253): „Sell and buy“ verkaufte ein Stück mit Wert für einen Kauf; danach galt der frei gewordene
+    Platz als Rücklage für Beute, der Kauf fiel aus der Liste, oder die Liste nannte den nächsten Verkauf. Das Stück war fort
+    und nichts gekauft. Die Käufe einer solchen Wahl sind jetzt Tauschzeilen des Klicks, gehen zuerst und brauchen nur
+    einen freien Platz.
+  - Gift (hoch, seit A1263): Ein fortgeschickter Begleiter liest als tot, bis er verschwunden ist (A637). Jeder gelungene
+    Rückzug galt deshalb als Fall und zog jeden weiteren um einen GCD vor, ohne Grenze. Als Fall zählt jetzt nur ein Tick, der
+    mindestens die letzten LP nimmt; ein nur vorgeschlagener, nicht gefallener Schlag wird nicht beurteilt.
+  - Letzter Laden: Ein Teil der Punktephase konnte in derselben Liste Kauf und Verkauf sein, und jeder Klick blieb daran
+    stehen. Was die Rechnung kauft, verkauft sie nicht.
+  - Horn der Rückkehr: Laden und Text fragten nur den ersten Gefallenen; ein gefallener Heiler hinter einem
+    Schadensbegleiter bekam keines. Jetzt jeder der Reihe nach, wie bei der Nutzung.
+  - Zwei Spurzeilen je Frame bei zwei Gefallenen, die der Bonus zurückhält; jetzt eine je Begleiter und Lauf.
+  - Schutzplan: Nach einem verbrauchten Schutz wog RSR den laufenden Kampf mit den LP mitten im Kampf gegen die anderen mit
+    vollen LP. Jetzt mit den LP, mit denen er begann (`CrucibleBoard.FightEntryHp`).
+  - Geizhals: Ein Kauf, den ein Verkauf genau bezahlte, galt als keiner.
+- *Offen geblieben:* nichts. Die Dauer der Suche im Laden steht als Schätzung in Konzept 21.
+- *Prüfgrad:* Compile, Prüfskripte, Lesen; im Spiel nicht gelaufen. Die Korrekturen sah kein zweiter Prüfer.
+- *Vorhersage:* `familiar-leaves-before-poison` (A1263) gilt weiter; `shop-trade-finds-its-slot`: Nach „crucible shop: sold …“
+  steht nie „a trade, finds no slot free“.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

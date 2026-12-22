@@ -1994,7 +1994,7 @@ public partial class BeastmasterRotation
 		// (A832: the search allocates, and this runs in every frame an enemy attacks him).
 		var now = DateTime.Now;
 		if (battle == 0 || held == 0 || (now - _protectionPlanAsked).TotalSeconds < DataCenter.DefaultGCDTotal
-			|| Player is not { MaxHp: > 0 } player || WeightOf(battle, player.CurrentHp / (float)player.MaxHp) is not { } here)
+			|| Player is not { MaxHp: > 0 } player || WeightOf(battle, CrucibleBoard.FightEntryHp ?? player.CurrentHp / (float)player.MaxHp) is not { } here)
 		{
 			return false;
 		}

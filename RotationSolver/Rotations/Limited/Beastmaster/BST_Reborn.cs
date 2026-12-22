@@ -1428,7 +1428,7 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 		FollowFamiliarHits(FamiliarLeaving);
 		FollowEnmity();
 		FollowRelief();
-		CheckPoisonRetreat();
+		CheckPoisonRetreat(FamiliarLeaving);
 		RetreatBeforeNextFight();
 		if ((UseCrucibleSafetyItems || UseCrucibleDamageItems) && DataCenter.State)
 		{

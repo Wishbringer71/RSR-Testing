@@ -332,6 +332,11 @@ internal static partial class CrucibleBoard
 
 	private static uint _fightStartHp;
 
+	/// <summary>The share of the player's HP the fight in progress was entered with; null outside one.</summary>
+	internal static float? FightEntryHp => _fightStartHp > 0 && Player.Object is { MaxHp: > 0u } player
+		? Math.Min(1f, _fightStartHp / (float)player.MaxHp)
+		: null;
+
 	// A1022 (concept 21, "Wirkungen außerhalb der Skala", stage 2): when the fight in progress was told; the seconds of the
 	// fights ended since RSR loaded and how many; the player's critical hits and his uses per action in them (one use per
 	// action within a GCD, however many it hits).

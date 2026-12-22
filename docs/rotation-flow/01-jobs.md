@@ -3762,6 +3762,10 @@ situation" ordnet die bereiten Hörner nach Lage.
     und auch, während er dich nach Zähnefletschen deckt: Die Deckung endete wenige Sekunden später mit seinem Fall. Nur
     zwei Dinge gehen vor: eine bereite Dressur, die dich in der Gefahr heilt oder deine Angreifer stoppt, und seine
     Deckung, solange du an deiner LP-Grenze stehst (Konzept 21, K9 Regel 1).
+  - *Nachsteuerung:* Fällt der Fortgeschickte doch noch am Gift, geht der nächste einen GCD früher, für den Rest der
+    Sitzung. Als Fall zählt nur ein Tick, der mindestens so viel nimmt, wie er zuletzt noch hatte. Dass die Figur tot
+    liest, zählt nicht: Das tut jeder Begleiter vom Fortschicken bis zu seinem Verschwinden (Konzept 21, K11, „Abtreten
+    ist kein Fall“); jeder gelungene Rückzug hätte den nächsten sonst um einen GCD vorgezogen, ohne Grenze.
   - *Gemessen* (alle Mitschnitte bis 22.12.2026, Bretter 1 bis 5): 717 gerufene Begleiter, 12 gefallen, 4 davon an
     Schaden über Zeit, alle am 20. und 21.12. auf Brett 4 (Poison und Toxicosis der Morbol-, Ochu- und Aasbrühen-Kämpfe,
     rund 80 bis 230 LP alle 3 s). In drei der vier Fälle hatte Provozieren (K9 Regel 2) den Gegner schon weggenommen;
