@@ -3065,17 +3065,6 @@
   },
   {
    "file": "RotationSolver/Engine/Helpers/CrucibleBoard.cs",
-   "code": "private const float RecoveryRateFallback = 10f / 22.75f;",
-   "values": [
-    "10",
-    "22.75"
-   ],
-   "status": "exception",
-   "loop": "A1026",
-   "reason": "Recoveries seen against those the stated chance let expect in his ACT logs of 11.11.-06.12.2026 (10 in 22.75). A fallback from measurement until five own expected recoveries (A1026)."
-  },
-  {
-   "file": "RotationSolver/Engine/Helpers/CrucibleBoard.cs",
    "code": "private const double RecoveriesMeasured = 5d;",
    "values": [
     "5"
@@ -3093,17 +3082,6 @@
    "status": "exception",
    "loop": "A1026",
    "reason": "Critical hits with critical hit power worn after which its gain per point counts - a statistical floor, not a game value (A1026)."
-  },
-  {
-   "file": "RotationSolver/Engine/Helpers/CrucibleBoard.cs",
-   "code": "internal static readonly uint[] IntentionalCombos = [44914, 44915];",
-   "values": [
-    "44914",
-    "44915"
-   ],
-   "status": "exception",
-   "loop": "A1026",
-   "reason": "Action rows of Intentional Combo: Sunstrider and Moonstalker (xivapi v2), identities the source generator lists no enum entry for, as ComboActions (A889, A1026)."
   },
   {
    "file": "RotationSolver/Engine/Helpers/CrucibleBoard.cs",

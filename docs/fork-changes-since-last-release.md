@@ -237,6 +237,8 @@ What this release changes in the fight. For the whole distance from upstream, se
   that would take you below your potion threshold, else for the one that deals the most damage, usually the final fight.
 - **No team place is kept for knockbacks.** The recommended team no longer reserves a Vilekin for enemies that push you
   back; those knockbacks cost next to no HP, and the place now goes to a familiar that helps or to a smaller team's bonus.
+- **TP recovery on beast gear is weighed at its full stated chance.** It counted for less than half of it until enough
+  recoveries were measured, so the shop undervalued such pieces.
 
 ## Deep dungeons
 

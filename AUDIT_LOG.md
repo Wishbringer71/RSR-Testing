@@ -39493,6 +39493,21 @@ Schaden einstecken muss. Konzept 21, K8, *Stärkung nur, wo sie wirkt* (Z63); Ko
 - *Prüfgrad:* Messung, Compile, Prüfskripte.
 - *Vorhersage* (von Hand, Teamfenster): Die Begründung nennt keinen Begleiter wegen eines Rückstoßes.
 
+### A1246 · Crucible: Exzellenz und TP-Erholung zählen dieselben Kombos, die Erholung nach der Chance des Wirktexts (22.12.2026)
+
+- *Anlass:* TODO „Crucible: Kombo-Auslöser zählen für Excellence und TP-Erholung verschiedene Mengen“.
+- *Messung* (24 ACT-Mitschnitte): Exzellenz kam nach 8 von 8 Intendierten Kombos mit getragener Heldenkrone. Jede Kombo
+  mit Treffer sendet zwei Pakete, das erste ohne Wirkung, das mit dem Schaden rund 2,1 s später.
+- *Befund:* Der Rückfall der TP-Erholung (10 von 22,8 erwarteten, A1026) zählte die Pakete, nicht die Kombos: 141 Pakete
+  sind rund 70 Kombos, erwartet waren 11,4 Erholungen. RSR selbst zählt am Schaden und damit richtig; der Rückfall
+  halbierte die Wirkung der Teile bis zu fünf eigenen erwarteten Erholungen.
+- *Behebung:* Beide Wirkungen lesen `BST_Reborn.ComboActions`; vor der eigenen Messung gilt die Chance des Wirktexts;
+  `RecoveryRateFallback` und `IntentionalCombos` entfallen. Konzept 21, *Auslöser außerhalb der Treffer* und *TP,
+  Abklingzeit, Krit-Stärke und Bewegung*.
+- *Prüfgrad:* Messung, Compile, Prüfskripte.
+- *Vorhersage* (von Hand, `DefenseTrace.log`): Die Ladenzeile eines Teils mit TP-Erholung nennt „the chance as stated“,
+  nach fünf erwarteten Erholungen eine gemessene Rate zwischen 0,5 und 1,5 mal der Erwartung.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

@@ -350,30 +350,26 @@ internal static partial class CrucibleBoard
 	// A1026 (concept 21, "Wirkungen außerhalb der Skala", stage 4): the player's TP gains in fights by size, each taken back to
 	// what it is without the TP accumulation worn; the TP recovered after an Intentional Combo against the recoveries the
 	// chance worn let expect; his hits; his crits with critical hit power worn apart from the others. A recovery gives 100
-	// TP (measured: every one of ten, 125 with +25 % TP accumulation), and until five are expected the rate stands at the
-	// measured 10 of 22.75 expected - fallbacks from measurement, not game values.
+	// TP (measured: every one of ten, 125 with +25 % TP accumulation), and until five are expected the stated chance
+	// holds: 10 recoveries over about 70 combos in the ACT logs against 11.4 expected (A1246).
 	private static int _tpLast = -1;
 	private static DateTime _tpLastAt;
 	private static readonly Dictionary<int, int> _tpGains = [];
 	private static int _tpRecoveries;
 	private static double _tpRecoveriesExpected;
-	private static DateTime _intentionalAt = DateTime.MinValue;
+	private static DateTime _comboAt = DateTime.MinValue;
 	private static int _playerHits;
 	private static readonly Dictionary<uint, (double Crit, int Crits, double Plain, int Plains)> _critPowered = [];
 	private static double _critPowerWorn;
 	private static int _critPowerCrits;
 	internal const int TPRecovered = 100;
-	private const float RecoveryRateFallback = 10f / 22.75f;
 	private const double RecoveriesMeasured = 5d;
 	private const int PoweredCritsMeasured = 10;
-
-	/// <summary>A1026: the Intentional Combos (Sunstrider, Moonstalker), after which the gear's chance recovers TP.</summary>
-	internal static readonly uint[] IntentionalCombos = [44914, 44915];
 
 	/// <summary>A1026: the TP accumulation the gear worn adds (0.25 for +25 %), set where the gear held is read.</summary>
 	internal static float WornTPAccumulation { get; set; }
 
-	/// <summary>A1026: the chance to recover TP after an Intentional Combo the gear worn gives.</summary>
+	/// <summary>A1026: the chance to recover TP after a combo the gear worn gives.</summary>
 	internal static float WornTPRecover { get; set; }
 
 	/// <summary>A1026: the rapid recast the gear worn gives.</summary>
@@ -389,7 +385,7 @@ internal static partial class CrucibleBoard
 		if (_fight != 0 && _tpLast >= 0 && tp > _tpLast && (now - _tpLastAt).TotalSeconds <= DataCenter.DefaultGCDTotal)
 		{
 			// A recovery is the exact amount with the accumulation worn - Rally's 110 and 180 are not -, within a GCD of an
-			// Intentional Combo, whichever the game reports first; until the combo is seen it counts as a gain.
+			// combo, whichever the game reports first; until the combo is seen it counts as a gain.
 			var gain = tp - _tpLast;
 			var bare = (int)Math.Round(gain / (1d + WornTPAccumulation));
 			_tpGains[bare] = _tpGains.GetValueOrDefault(bare) + 1;
@@ -406,17 +402,17 @@ internal static partial class CrucibleBoard
 	/// <summary>A1026: what a recovery gives with <paramref name="accumulation"/>, rounded down as every TP gain.</summary>
 	internal static int RecoveryAmount(float accumulation) => (int)Math.Floor((TPRecovered * (1d + accumulation)) + TPRounding);
 
-	// A1026: a gain of a recovery's size and an Intentional Combo within a GCD of each other - the gain moves to the recoveries.
+	// A1026: a gain of a recovery's size and a combo within a GCD of each other - the gain moves to the recoveries.
 	private static void TakeRecovery()
 	{
-		if (_recoveryLike.At != DateTime.MinValue && _intentionalAt != DateTime.MinValue
-			&& Math.Abs((_recoveryLike.At - _intentionalAt).TotalSeconds) <= DataCenter.DefaultGCDTotal
+		if (_recoveryLike.At != DateTime.MinValue && _comboAt != DateTime.MinValue
+			&& Math.Abs((_recoveryLike.At - _comboAt).TotalSeconds) <= DataCenter.DefaultGCDTotal
 			&& _tpGains.GetValueOrDefault(_recoveryLike.Bare) > 0)
 		{
 			_tpGains[_recoveryLike.Bare]--;
 			_tpRecoveries++;
 			_recoveryLike = (DateTime.MinValue, 0);
-			_intentionalAt = DateTime.MinValue;
+			_comboAt = DateTime.MinValue;
 		}
 	}
 
@@ -443,15 +439,15 @@ internal static partial class CrucibleBoard
 	// A1026: what keeps 15 x 1.2 at 18 against the float's last digit - far below one TP.
 	private const double TPRounding = 1e-6;
 
-	/// <summary>A1026: the recoveries seen against those the chance worn let expect - measured after five, else the fallback.</summary>
+	/// <summary>A1026: the recoveries seen against those the chance worn let expect - measured after five, else the chance as stated.</summary>
 	internal static float TPRecoveryRate => _tpRecoveriesExpected >= RecoveriesMeasured
 		? (float)(_tpRecoveries / _tpRecoveriesExpected)
-		: RecoveryRateFallback;
+		: 1f;
 
 	/// <summary>A1026: what <see cref="TPRecoveryRate"/> stands on, for the shop's line.</summary>
 	internal static string TPRecoveryMeasured => _tpRecoveriesExpected >= RecoveriesMeasured
 		? $"{_tpRecoveries} in {_tpRecoveriesExpected:0.0} expected since RSR loaded"
-		: "fallback: 10 in 22.8 expected in your logs";
+		: "the chance as stated, until five are expected";
 
 	/// <summary>A1026: the share of the player's own hits that were critical; 0 before one.</summary>
 	internal static float PlayerCritRate => _playerHits > 0 ? _playerCrits / (float)_playerHits : 0f;
@@ -2329,10 +2325,10 @@ internal static partial class CrucibleBoard
 		{
 			used.Uses++;
 
-			// A1026: an Intentional Combo - the worn chance to recover TP after it.
-			if (Array.IndexOf(IntentionalCombos, action) >= 0)
+			// A1026, A1246: a combo, any of the seven, as for Excellence - the worn chance to recover TP after it.
+			if (Array.IndexOf(Rotations.Limited.Beastmaster.BST_Reborn.ComboActions, action) >= 0)
 			{
-				_intentionalAt = now;
+				_comboAt = now;
 				_tpRecoveriesExpected += WornTPRecover;
 				TakeRecovery();
 			}

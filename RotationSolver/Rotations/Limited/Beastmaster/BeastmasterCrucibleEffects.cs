@@ -551,7 +551,7 @@ public partial class BeastmasterRotation
 		return accumulation <= 0f && recover <= 0f ? 0d : TPPerSecondOf(accumulation, recover) - TPPerSecondOf(0f, 0f);
 
 		static double TPPerSecondOf(float accumulation, float recover)
-			=> CrucibleBoard.TPGainPerSecond(accumulation) + (CrucibleBoard.UsesPerSecond(CrucibleBoard.IntentionalCombos) * recover
+			=> CrucibleBoard.TPGainPerSecond(accumulation) + (CrucibleBoard.UsesPerSecond(BST_Reborn.ComboActions) * recover
 				* CrucibleBoard.TPRecoveryRate * CrucibleBoard.RecoveryAmount(accumulation));
 	}
 

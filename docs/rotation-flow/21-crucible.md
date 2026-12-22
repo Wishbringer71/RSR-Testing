@@ -5555,14 +5555,12 @@ fehlenden freien Platz nennt, ließe das bessere Stück liegen.
         nächsten. Bei Krits (Donnerrüstung, 5 %) stehen deine Krits je Sekunde × 5 % × 180 s Stapel, höchstens vier.
       - Excellence nach jeder Kombo (Heldenkrone, „Nullifies most attacks“, 9 s): Ein Treffer fällt mit der
         Wahrscheinlichkeit Kombos je Sekunde × 9 s in ein solches Fenster, höchstens 1. Heldenkrone und die Teile mit
-        TP-Erholung tragen denselben Auslöser („upon completing a combo with a beastmaster instinctual skill“); hier
-        zählen alle sieben Kombo-Aktionen, bei der TP-Erholung (*TP, Abklingzeit, Krit-Stärke und Bewegung*) nur die
-        Intendierten (44914, 44915), an denen sie gemessen ist. Die Instinktiven Kombos (44910 bis 44913, englisch
-        „Instinctual Combo“) tragen das Wort des Wirktexts; welche Menge auslöst, ist unbelegt. *Offen, mit Preis*
-        (TODO, „Crucible: Kombo-Auslöser zählen für Excellence und TP-Erholung verschiedene Mengen“): Konstruktion:
-        eine Menge für alle Teile mit diesem Auslöser, gelernt je Kombo-Art aus den Auslösungen mit getragenem Teil;
-        bis dahin die Menge, an der die TP-Erholung gemessen ist. Preis: Bis zur Messung wiegt die Heldenkrone zu
-        wenig, falls auch die übrigen Kombos auslösen.
+        TP-Erholung tragen denselben Auslöser („upon completing a combo with a beastmaster instinctual skill“) und
+        zählen dieselbe Menge, alle sieben Kombo-Aktionen (44910 bis 44916; A1246): Der Text nimmt keine aus, und die
+        Wirktexte der Äxte nennen jede Folge zweier Instinktfähigkeiten eine Kombo. Gemessen ist Exzellenz nach jeder
+        der 8 Intendierten Kombos mit getragener Krone (drei Läufe, ACT); eine andere Kombo kam mit Krone nicht vor.
+        Preis: Lösen die Instinktiven und die Umfassende nicht aus, wiegen beide Teile um deren Anteil zu viel, 26 von
+        rund 420 Kombos in 24 Mitschnitten, etwa 6 %.
       - Rehabilitation bei Krit (Kaiserinnenspange, 2 %): Krits je Sekunde × 2 % × Kampfdauer Auslösungen, je 3 % deiner
         maximalen LP je Takt.
     - *Guerrilla Tactics nach einer Flucht* (Feiglingsmesser, `XBMItem` 31; A1222): Das Messer bietet auf einem
@@ -5624,9 +5622,10 @@ fehlenden freien Platz nennt, ließe das bessere Stück liegen.
         13 und 15, Anspornen 50 und 137 statt 40 und 110. Mit +5 % (Dämonische Rüstung) bleiben 13 und 15, aus 40
         werden 42. Die TP des Begleiters bleiben gleich.
       - TP-Erholung gibt nach einer Intendierten Kombo (Sonnenhatz, Mondpirsch) 100 TP, mit +25 % TP-Aufbau 125. Ohne
-        ein solches Teil: nie (0 von 658 Intendierten Kombos). Mit: zehnmal in 141; nach der Chance im Wirktext wären
-        es 22,8 gewesen. Belegt ist der Betrag; die Rate liegt bei 0,44 der genannten Chance [Schätzung: zu wenige
-        Fälle für die Ursache].
+        ein solches Teil: nie. Mit: zehnmal in 141 Paketen Intendierter Kombos. Das Spiel sendet je Kombo zwei Pakete,
+        das erste ohne Wirkung und das mit dem Schaden rund 2,1 s später (A1246: 24 Mitschnitte, so bei jeder Kombo mit
+        Treffer), es waren also rund 70 Kombos. Nach der Chance im Wirktext wären das 11,4 Erholungen; 10 passen dazu.
+        RSR zählt eine Kombo an ihrem Schaden und damit einmal.
       - Schnelle Wiederkehr verkürzt die Abklingzeit von Fähigkeiten. Zu sehen ist das am kürzesten Abstand zweier
         Nutzungen einer Fähigkeit, die wenigstens einmal sofort bei Bereitschaft ging: Scheidender Schlag mit +25 %
         7,5 s statt 10 s; Zähnefletschen mit +15 % 12,8 s statt 15 s (Blatt 15 s), obwohl RSR es nach LP setzt (K9) –
@@ -5647,9 +5646,9 @@ fehlenden freien Platz nennt, ließe das bessere Stück liegen.
       - TP: Was ein TP bringt, ist die Potenz der Hieblawine je TP ihrer Kosten, wie in Konzept 01,
         „Die Rotation als Ganzes: Wann die TP in Äxte gehen und wann in den Abschluss“. RSR zählt im Kampf jeden
         TP-Gewinn, auf den Wert ohne getragenen TP-Aufbau zurückgerechnet. Die TP je Sekunde eines Satzes sind die
-        Gewinne mit seinem TP-Aufbau, abgerundet wie im Spiel, und die Erholungen: Intendierte Kombos je Sekunde ×
-        Chance × gemessene Rate × 100 TP mit TP-Aufbau. Bis zu fünf erwarteten Erholungen gilt die Rate 0,44 aus
-        seinen Mitschnitten. Was der Satz mehr bringt als keine TP-Ausrüstung, geht mit dem Schaden je Potenz und
+        Gewinne mit seinem TP-Aufbau, abgerundet wie im Spiel, und die Erholungen: Kombos je Sekunde ×
+        Chance × gemessene Rate × 100 TP mit TP-Aufbau. Bis zu fünf erwarteten Erholungen gilt die Chance des Wirktexts
+        (Rate 1). Was der Satz mehr bringt als keine TP-Ausrüstung, geht mit dem Schaden je Potenz und
         deinem Schaden je Sekunde ins Tempo.
       - Schnelle Wiederkehr: Für jede eigene Fähigkeit mit Schaden und Abklingzeit zählt RSR die Nutzungen je Sekunde
         und rechnet, wie weit sie an ihrer Abklingzeit hängt (Nutzungen je Sekunde × Abklingzeit mit getragener

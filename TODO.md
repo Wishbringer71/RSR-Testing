@@ -1543,14 +1543,6 @@ Ort: „Stop casting when the target dies“.
 Nächster Schritt: in seinen Mitschnitten messen, dann Konzept.
 Konzept 18, „Tarnung: Zufallsverzögerungen“.
 
-### Crucible: Kombo-Auslöser zählen für Excellence und TP-Erholung verschiedene Mengen · N
-
-Heldenkrone und die Teile mit TP-Erholung haben denselben Auslöser, die Skala zählt ihn verschieden; eines der
-beiden Teile wiegt falsch, und welche Kombos auslösen, ist unbelegt.
-Ort: Skala für Ausrüstung, Stufen 2 und 4.
-Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
-Konzept 21, „Wirkungen außerhalb der Skala“.
-
 ### Crucible: Bewertung zählt keine Stapel des Schützenden Schilds · N
 
 Wie viele Stapel des Schützenden Schilds zum Treffer stehen, legt die Bewertung nicht fest; der Schild wiegt je nach
