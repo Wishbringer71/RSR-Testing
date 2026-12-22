@@ -1540,14 +1540,6 @@ Ort: Zielreihenfolge des Beastmaster im Crucible (K3).
 Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
 Konzept 21, „K3 – Wen RSR angreift: größter Nutzen für den Kampf und das Brett“.
 
-### Crucible: Untergrenze und Ankunftsregel nur ohne bereites Horn · N
-
-Ab Werk kommt Zähnefletschen nur, wenn kein anderes Horn bereit ist; steht eines bereit, deckt dich der Begleiter an
-deiner Untergrenze und vor einer Irrlicht-Explosion nicht, und ein weiterer Treffer kann den Lauf beenden.
-Ort: Zähnefletschen des Beastmaster im Crucible (K9, Regeln 1 und 3; K3, Ankunftsregel).
-Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
-Konzept 21, „K9 – Feindseligkeit: wer die Treffer nimmt und wo gekämpft wird“.
-
 ### Crucible: Rückstoßrolle im Kader ohne belegten Schaden · N
 
 Die Kaderwahl hält einen Unhold für jeden Rückstoß, den BossModReborn nennt, auch wo der Stoß folgenlos bleibt; unter

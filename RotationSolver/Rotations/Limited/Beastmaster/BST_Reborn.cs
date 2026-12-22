@@ -109,10 +109,11 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 	private bool FamiliarTankSwap { get; set; } = true;
 
 	[RotationConfig(CombatType.PvE, Name = "Only use Snarl and Challenge on Last Horn", Parent = nameof(FamiliarTankSwap),
-		Tooltip = "On: Snarl only on the last horn. Challenge comes on every horn as soon as the familiar would fall and you would not - "
-			+ "a fallen familiar misses every fight left on the board -, and to bring your target to you when the familiar holds it "
-			+ "out of your reach. On the other horns no Snarl relieves you afterwards: you hold that target until it dies, so it is "
-			+ "brought only while your HP carry that.")]
+		Tooltip = "On: Snarl by the settings below only on the last horn. On every horn Snarl comes when your HP are at the floor or "
+			+ "would fall to it before Snarl is ready again, and when an enemy is about to blow up; Challenge as soon as the familiar "
+			+ "would fall and you would not - a fallen familiar misses every fight left on the board -, and to bring your target to "
+			+ "you when the familiar holds it out of your reach. On the other horns you then hold that target until it dies, so it "
+			+ "is brought only while your HP carry that.")]
 	private bool LasthornOnly { get; set; } = true;
 
 	[RotationConfig(CombatType.PvE, Name = "How to decide who takes damage", Parent = nameof(FamiliarTankSwap))]
@@ -218,16 +219,9 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 
 		if (InCombat && FamiliarTankSwap)
 		{
-			if (!LasthornOnly || OnLastHorn)
-			{
-				if (FamiliarTankSwapAbility(false, out act))
-				{
-					return true;
-				}
-			}
-			// A1021 (concept 21, K9): on every horn, Challenge when the familiar would fall and you would not - a fallen
-			// familiar misses the rest of the board -, and the pull of your target (rule 4, A1066); Snarl stays on the last horn.
-			else if (FamiliarTankSwapAbility(true, out act))
+			// A1021, A1236 (concept 21, K9): on an earlier horn only what has to be - Snarl when you would fall or an enemy
+			// blows up, Challenge when the familiar would, the pull of your target; the swap by the settings on the last horn.
+			if (FamiliarTankSwapAbility(LasthornOnly && !OnLastHorn, out act))
 			{
 				return true;
 			}
@@ -479,9 +473,9 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 		return stream;
 	}
 
-	// `fallOnly` (A1021): Snarl does not come on this horn - only the Challenge that saves a familiar the next loss would
-	// fell, and the pull of your target (K9 rule 4, A1066).
-	private bool FamiliarTankSwapAbility(bool fallOnly, out IAction? act)
+	// `needOnly` (A1021, A1236): no swap by the situation on this horn (K9 rule 6) - Snarl only for your floor, your window or
+	// an enemy about to blow up, Challenge only for a familiar the next loss would fell and for the pull of your target.
+	private bool FamiliarTankSwapAbility(bool needOnly, out IAction? act)
 	{
 		act = null;
 
@@ -499,7 +493,12 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 
 		bool shouldSnarl;
 		bool shouldChallenge;
-		if (TankSwap == TankSwapMode.Dynamic)
+		if (needOnly)
+		{
+			shouldSnarl = playerCritical;
+			shouldChallenge = false;
+		}
+		else if (TankSwap == TankSwapMode.Dynamic)
 		{
 			shouldSnarl = playerCritical || familiarHp >= playerHp;
 			shouldChallenge = !playerCritical && playerHp > familiarHp + DynamicSwapMargin;
@@ -512,13 +511,13 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 
 		// K9 rule 0 (concept 21, A1066): Snarl and Challenge each have their own recast (measured 14.12.2026, C252), so
 		// whoever holds after a swap holds until the other's counter is ready, plus the lead to the next weave window: the
-		// familiar until Challenge is ready again, you until Snarl is; on a horn where Snarl does not come, its whole recast.
+		// familiar until Challenge is ready again, you until Snarl is, on every horn (rule 3 comes on each).
 		// The loss in a window is the holder's measured rate over it, at least its largest hit in this fight. Rules 1 to 3:
 		// at your floor the familiar takes everything; Challenge and no Snarl when the familiar would fall and you hold your
 		// window; Snarl when you would not hold it.
 		var lead = ObjectHelper.GetHealLeadTime();
 		var familiarWindow = ChallengePvE.Cooldown.RecastTimeRemainOneChargeRaw + lead;
-		var playerWindow = fallOnly ? SnarlPvE.Cooldown.RecastTimeOneChargeRaw : SnarlPvE.Cooldown.RecastTimeRemainOneChargeRaw + lead;
+		var playerWindow = SnarlPvE.Cooldown.RecastTimeRemainOneChargeRaw + lead;
 		// A1218: at least what the attackers of both take together in a GCD - a swap takes them along.
 		var familiarLoss = Math.Max(Math.Max(HoldingRate(_familiarHeldLoss, _familiarHeldSeconds) * familiarWindow, _familiarLargestHit),
 			HitBurst.Sum(false, familiar!.GameObjectId, Player.GameObjectId));
@@ -532,11 +531,6 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 		{
 			shouldSnarl = false;
 			shouldChallenge = true;
-		}
-		else if (fallOnly)
-		{
-			// No Snarl on this horn: rule 3 has nothing to give, and the pull (rule 4) only while the familiar would not fall.
-			return !playerCritical && !nextHitFells && PullTarget(Player, familiar!, false, out act);
 		}
 		else if (!playerCritical && !playerHoldsWindow)
 		{
@@ -628,7 +622,7 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 		}
 
 		// K9 rule 4: the pull of your target, while the familiar would not fall; PullTarget checks your window after it.
-		return !playerCritical && !nextHitFells && PullTarget(Player, familiar!, true, out act);
+		return !playerCritical && !nextHitFells && PullTarget(Player, familiar!, !needOnly, out act);
 	}
 	#endregion
 
@@ -861,7 +855,7 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 
 		// Status 2552 rides with the Bone Knight's Directional Parry in the first fight of the first board: attacks from
 		// its front deal 0 (A734), and Snarl turns it to the familiar (concept 21, K9 rule 3). Bound like every Snarl: the
-		// switch and its text ("Off: Snarl is never used", "On: Snarl only on the last horn"), and K11's spare for the
+		// switch and its text ("Off: Snarl is never used"), the limit to the last horn, and K11's spare for the
 		// final fight unless your HP are at the floor. A582: not on a familiar that is leaving.
 		if (InCombat && !FamiliarLeaving && FamiliarTankSwap && (!LasthornOnly || OnLastHorn) && Familiar is { } snarlFamiliar
 			&& Player != null && !SparedForFinal(snarlFamiliar, Player.GetHealthRatio() <= PlayerHpFloor))

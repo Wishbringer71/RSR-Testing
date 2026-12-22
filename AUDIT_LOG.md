@@ -39348,6 +39348,22 @@ Schaden einstecken muss. Konzept 21, K8, *Stärkung nur, wo sie wirkt* (Z63); Ko
   kleines Team, „crucible horn: used on …“; nicht wirksam wäre „used on“ für einen Schadensbegleiter, während „items kept
   for …“ gilt. Von Hand zu prüfen, weil die Lage aus zwei Zeilen besteht.
 
+### A1236 · Crucible: notwendiges Zähnefletschen auf jedem Horn (22.12.2026)
+
+- *Anlass:* TODO „Crucible: Untergrenze und Ankunftsregel nur ohne bereites Horn“.
+- *Befund am Code:* Mit „Only use Snarl and Challenge on Last Horn“ (ab Werk an, Upstream 07f9f7daf) kamen auf früheren
+  Hörnern nur Provozieren und das Heranholen; an der Untergrenze und vor einer Irrlicht-Explosion trug der Spieler selbst.
+- *Behebung:* `FamiliarTankSwapAbility(needOnly)`: Untergrenze, Fenster (Regel 3) und Ankunftsregel auf jedem Horn; nur
+  Schutz nach Lage und das Zähnefletschen gegen Status 2552 folgen der Einstellung. Das Fenster des Spielers rechnet
+  überall bis zur Bereitschaft von Zähnefletschen, weil Regel 3 jetzt überall ablöst. Einstellungstext berichtigt.
+  Konzept 21, K9, Regel 1; Konzept 01, R1.
+- *Geprüft:* Wechselwirkung mit B2 – der Wechsel zu einem schützenden Begleiter steht im Code vor dem Zähnefletschen und
+  geht vor; unter Deckung bleibt der Begleiter (A530).
+- *Prüfgrad:* Compile, Prüfskripte; in den Spuren bis 16.12.2026 steht kein Zähnefletschen nach Regel 1 oder 3.
+- *Vorhersage:* Fallen die LP auf einem früheren Horn an die Untergrenze, nennt die Spur „Snarl: your HP at the floor“ oder
+  „Snarl: you would lose …“, danach „stays: it covers you after Snarl“. Nicht wirksam: ein Tod des Spielers bei
+  stehendem Begleiter und bereitem Zähnefletschen ohne eine dieser Zeilen (am Mitschnitt, von Hand).
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

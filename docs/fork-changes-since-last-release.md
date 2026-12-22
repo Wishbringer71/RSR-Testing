@@ -212,6 +212,9 @@ What this release changes in the fight. For the whole distance from upstream, se
 - **A Blessed Horn no longer costs the item bonus for a familiar the team replaces.** While an item bonus stands and you
   carry the way, the horn goes only to a healer of the final fight or when fewer familiars stand than there are horns.
   The shop and the treasure offer it on the same terms.
+- **Snarl saves you on every horn.** With `Only use Snarl and Challenge on Last Horn` on, an earlier horn gave no Snarl at
+  all, not even at your HP floor or before an enemy blows up next to you. Those now come on every horn; the setting limits
+  only the swap by the HP settings.
 
 ## Deep dungeons
 

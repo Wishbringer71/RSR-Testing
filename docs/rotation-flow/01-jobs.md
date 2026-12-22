@@ -3133,7 +3133,8 @@ situation" ordnet die bereiten Hörner nach Lage.
     - *Gilt:* RSR setzt beide nur, wenn ein anderes Horn mit einem Begleiter bereit ist. Ist die Belegung nicht lesbar
       (alle drei Plätze leer, obwohl einer draußen ist), zählt jedes andere bereite Horn. Schlussstich wartet dann,
       Vespula kämpft weiter und geht, sobald ein anderes Horn bereit ist; der Scheidende Schlag wartet ohnehin auf
-      Entfesseln. „Only use Snarl and Challenge on Last Horn" liest dieselbe Frage: der letzte Begleiter heißt, kein
+      Entfesseln. „Only use Snarl and Challenge on Last Horn" (sie begrenzt nur
+      Zähnefletschen ohne Not, Konzept 21, K9) liest dieselbe Frage: der letzte Begleiter heißt, kein
       anderes Horn ist bereit.
     - *Gilt im Endkampf eines Bretts (A624):* Fällt die Gruppe, bevor ein anderes Horn bereit wird – die gemessene Zeit,
       bis der letzte Gegner im Kampf fällt (`DataCenter.PackTimeToKill`, Konzept 03, „Das Ende der Gruppe“), gegen die

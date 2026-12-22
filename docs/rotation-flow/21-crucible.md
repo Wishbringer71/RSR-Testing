@@ -3050,7 +3050,7 @@ Jobs, Rolle) bleibt deshalb leer (CLAUDE.md, „Universell zuerst“).
 
   | Vorgabe | Kriterium | Stelle | Beleg | Messweg |
   |---|---|---|---|---|
-  | Sicherheit vor Schaden (CLAUDE.md, „Spielweise“); Optionstext „If one of you has to die, it will be the familiar“ | An deiner Untergrenze trägt der Begleiter alles, auch bis zu seinem Fall – auf einem Horn mit Zähnefletschen (ab Werk nur das letzte; auf den anderen nur Provozieren nach 2, und Heranholen nur, wenn du bis zum Tod des Ziels hältst) | 1 | A550 | Spur „Snarl: … your HP at the floor“ |
+  | Sicherheit vor Schaden (CLAUDE.md, „Spielweise“); Optionstext „If one of you has to die, it will be the familiar“ | An deiner Untergrenze trägt der Begleiter alles, auch bis zu seinem Fall, auf jedem Horn | 1 | A550, A1236 | Spur „Snarl: … your HP at the floor“ |
   | Ein Begleiter fehlt für den Rest des Bretts (A1021) | Provozieren, bevor sein Verlust bis zur Bereitschaft von Provozieren ihn fällt, wenn du deinen hältst | 2 | 06.12.2026, drei gefallene Begleiter im Sirenen-Kampf | „Challenge: …“, kein „crucible horn: … fell“ |
   | „wenn ich vom gegner aufgrund flächenschaden weg muss, sollte er mir folgen“ (14.12.2026) | Hält der Begleiter dein Ziel und stehst du einen GCD außer Reichweite, ohne näherzukommen, holt Provozieren es zu dir – wenn du es bis zu der Ablöse hältst, die danach wirklich kommt | 0, 4 | Catblepus 17:39:05 bis 17:39:27 | „pull-in: … arrived after … s“ |
   | „danach kann gerne sofort wieder der begleiter die aggro haben, falls notwendig oder besser“ | Nach der Ankunft gilt wieder Schutz nach Lage; notwendig (1, 3) sofort, auch vorher | 5, 6 | – | „Snarl: …“ nach „arrived“ |
@@ -3070,9 +3070,10 @@ Jobs, Rolle) bleibt deshalb leer (CLAUDE.md, „Universell zuerst“).
   (d) Nach Zähnefletschen läuft der Gegner zum Begleiter (Mechanik 1); auf ihr hält 6 Zähnefletschen zurück. Wo sie
   nicht trägt, fängt sie die Selbstkontrolle von 6 nach dem ersten Zähnefletschen auf diese Art.
 - *Was gilt* (eine Entscheidung je Bild, im Crucible mit Begleiter draußen, in dieser Reihenfolge). Ab Werk kommt
-  Zähnefletschen – nach 1, 3, 6 und der Ankunftsregel (K3, „Gegner, die zu einem Verbündeten laufen“, (2)) – nur, wenn
-  kein anderes Horn bereit ist („Only use Snarl and Challenge on Last Horn“; was „letztes Horn“ heißt: Konzept 01,
-  „R1 – Abtreten nur mit Ersatz“); Provozieren nach 2 und 4 kommt auf jedem Horn, nach 4 mit dem Fenster aus 0:
+  Zähnefletschen nach Lage (6) und gegen Status 2552 nur, wenn kein anderes Horn bereit ist („Only use Snarl and
+  Challenge on Last Horn“; was „letztes Horn“ heißt: Konzept 01, „R1 – Abtreten nur mit Ersatz“). Notwendiges
+  Zähnefletschen – nach 1, 3 und der Ankunftsregel (K3, „Gegner, die zu einem Verbündeten laufen“, (2)) – und
+  Provozieren nach 2 und 4 kommen auf jedem Horn, nach 4 mit dem Fenster aus 0:
   0. *Fenster:* Wer nach einem Wechsel hält, hält bis zu der Ablöse, die dann wirklich kommt. Der Begleiter hält, bis
      Provozieren wieder bereit ist, plus Vorlauf (`GetHealLeadTime`, ein GCD und die Zeit bis zum nächsten
      Webfenster); Provozieren nach 2 hängt nicht davon ab, wo jemand steht. Du hältst nach Provozieren nach 2 oder
@@ -3080,26 +3081,37 @@ Jobs, Rolle) bleibt deshalb leer (CLAUDE.md, „Universell zuerst“).
      gleich wo der Gegner steht. Nach einem Heranholen (4) kommt die Ablöse nach Lage nur, wenn 6 sie durchlässt:
      Steht der Begleiter in deiner Reichweite von dir, hältst du bis zur Ankunft plus Vorlauf (Zähnefletschen ist dann
      bereit, 4 verlangt es); sonst lässt 6 kein Zähnefletschen durch, und du hältst bis zum Tod des Ziels (korrigierte
-     Zeit bis zum Tod, `GetCorrectedTTK`; unbekannt: kein Heranholen). Ebenso auf einem Horn, auf dem kein
-     Zähnefletschen kommt („Only use Snarl and Challenge on Last Horn“). Der Verlust in einem Fenster ist der größere
-     aus gemessener Rate beim Halten mal Fenster und größtem Treffer dieses Kampfs („Messung“). Für Provozieren nach 2
-     auf einem Horn ohne Zähnefletschen gilt dessen volle Abklingzeit (A1021) – ohne Provozieren fiele der Begleiter;
-     der Preis ist, dass du danach ohne Ablöse hältst wie bei jedem Gegner, der dich von sich aus angreift. *Warum
+     Zeit bis zum Tod, `GetCorrectedTTK`; unbekannt: kein Heranholen). Ebenso auf einem Horn, auf dem Zähnefletschen
+     nach Lage nicht kommt („Only use Snarl and Challenge on Last Horn“). Der Verlust in einem Fenster ist der größere
+     aus gemessener Rate beim Halten mal Fenster und größtem Treffer dieses Kampfs („Messung“). *Warum
      nicht bis Zähnefletschen bereit ist, auch nach dem Heranholen:* Dann holt RSR heran, solange deine LP einen
      Vorlauf über der Untergrenze tragen; steht der Begleiter weit weg, hält 6 die Ablöse zurück, und 3 schickt den
      Gegner kurz nach der Ankunft zurück – beide Aktionen verbraucht, kaum ein Schlag gelandet, die Deckung während
      des Laufs verloren (A1066).
   1. *Untergrenze:* Stehen deine LP an der Untergrenze (`PlayerHpFloor`, Einstellung „Your HP floor: at or below this the familiar takes all
      damage, even if it dies“, ab Werk 30 % deiner LP; erreicht bei LP gleich oder darunter), trägt der Begleiter alles (Zähnefletschen), auch bis zu seinem Fall – dein Fall beendet den Lauf, seiner
-     kostet ihn. Ab Werk nur ohne bereites anderes Horn (Einleitung von „Was gilt“); steht eines bereit, trägst du an
-     der Untergrenze selbst, ebenso unter 3 und vor einer Ankunft. *Offen, mit Preis* (TODO,
-     „Crucible: Untergrenze und Ankunftsregel nur ohne bereites Horn“): Konstruktion: 1, 3 und die Ankunftsregel auf
-     jedem Horn, die Einstellung begrenzt nur 6; Preis: Der deckende Begleiter bleibt draußen (A530), das nächste Horn
-     kommt bis zu 45 s später, mit ihm sein Entfesseln oder Borrow.
+     kostet ihn. Das gilt auf jedem Horn (A1236); ist ein
+     schützender oder heilender Begleiter auf einem anderen Horn bereit, geht in der Gefahr der Wechsel zu ihm vor
+     (Konzept 01, „B2 – Gefahr zuerst“).
+     - *Optionen:* (0) 1, 3 und die Ankunftsregel nur auf dem letzten Horn – an der Untergrenze trügst du selbst weiter,
+       obwohl der Begleiter volle LP hat, und der nächste Treffer kann den Lauf beenden. (A) die Einstellung ab Werk aus –
+       auch Zähnefletschen nach Lage käme auf jedem Horn, der deckende Begleiter bliebe laufend draußen (*Zyklus und
+       Deckung*), und jedes weitere Horn käme später, ohne dass du in Gefahr bist. (B) gewählt: Notwendiges auf jedem
+       Horn, nur Schutz nach Lage folgt der Einstellung.
+     - *SWOT:* Stärke: Deine LP fallen nicht unter die Untergrenze, solange ein Begleiter steht und Zähnefletschen bereit
+       ist. Schwäche: Der Begleiter bleibt bis zum Ende der Deckung draußen, das nächste Horn kommt so viel später, mit
+       ihm sein Entfesseln oder Borrow; nur in Fenstern, in denen du sonst fielest. Chance: 2 rechnet deinen Verlust bis
+       zur Bereitschaft von Zähnefletschen statt über die volle Abklingzeit und rettet damit den Begleiter öfter.
+       Bedrohung: Ein Begleiter fällt an deiner Stelle (250 Punkte, *Boni*) – dein Fall kostet den Lauf. Überwiegt.
+     - *Falsifikation:* Kein Defekt, weil der Hornwechsel dich schützt? Widerlegt: Er schützt nur, wenn der nächste
+       Begleiter heilt oder schützt, sonst nimmt dir niemand die Treffer. Option falsch, weil Zähnefletschen und
+       Provozieren sich abwechseln und beide Vorräte leeren? Widerlegt: Provozieren nach 2 verlangt, dass du dein Fenster
+       über der Untergrenze hältst, 1 und 3 das Gegenteil. Ausgeliefert, und nichts ändert sich? Nur, wenn deine LP
+       auf früheren Hörnern nie knapp werden; in den Spuren bis 16.12.2026 steht kein Zähnefletschen nach 1 oder 3.
   2. *Fall des Begleiters:* Würde ihn sein Verlust im Fenster fällen und hältst du deins über der Untergrenze,
      Provozieren, auf jedem Horn (A1021); kein Zähnefletschen auf ihn. Hältst du deins nicht, gilt 3.
   3. *Du hältst dein Fenster nicht:* Zähnefletschen, gleich wo der Gegner dann steht – Sicherheit vor Schaden.
-     Ebenso die Ankunftsregel (Zähnefletschen vor einer Explosion) und das Zähnefletschen gegen Status 2552 im ersten Kampf des ersten Bretts: Der Knochenritter pariert dort gut 20 s jeden Angriff von vorn mit 0 Schaden (A734), Zähnefletschen dreht ihn zum Begleiter, und du triffst seinen Rücken. Es folgt der Einstellung wie jedes Zähnefletschen („Off: Snarl is never used“, „On: Snarl only on the last horn“; ihr Text bindet) und der Sperre für den Endkampf (K11). Preis ab Werk: Auf einem früheren Horn bleibt die Parade stehen. Hat der Ritter dich im Visier, stehst du vor ihm, und deine Angriffe treffen mit 0, bis sie endet; nur die des Begleiters schaden ihm. Hat er dich nicht im Visier, greift RSR solange einen anderen angreifbaren Gegner an (Konzept 03, „Gegner, die deine Seite pariert“). Die Sicherheit ändert sich nicht: Ohne Zähnefletschen hältst du ihn wie jeden Gegner nach K9.
+     Ebenso die Ankunftsregel (Zähnefletschen vor einer Explosion). Ein weiteres Zähnefletschen gilt Status 2552 im ersten Kampf des ersten Bretts: Der Knochenritter pariert dort gut 20 s jeden Angriff von vorn mit 0 Schaden (A734), Zähnefletschen dreht ihn zum Begleiter, und du triffst seinen Rücken. Es folgt den Einstellungen wie Zähnefletschen nach Lage („Off: Snarl is never used“; auf früheren Hörnern sperrt es die Einstellung zum letzten Horn; ihr Text bindet) und der Sperre für den Endkampf (K11). Preis ab Werk: Auf einem früheren Horn bleibt die Parade stehen. Hat der Ritter dich im Visier, stehst du vor ihm, und deine Angriffe treffen mit 0, bis sie endet; nur die des Begleiters schaden ihm. Hat er dich nicht im Visier, greift RSR solange einen anderen angreifbaren Gegner an (Konzept 03, „Gegner, die deine Seite pariert“). Die Sicherheit ändert sich nicht: Ohne Zähnefletschen hältst du ihn wie jeden Gegner nach K9.
   4. *Heranholen:* Hält der Begleiter dein Ziel, stehst du seit einem GCD außerhalb deiner Reichweite und bist ihm in
      dieser Zeit nicht nähergekommen, Provozieren. Nur wenn du das Fenster des Heranholens (0) hältst, Zähnefletschen
      bis zur Ankunft bereit ist oder auf diesem Horn ohnehin nicht kommt, und die Art des Gegners in diesem Gebiet
@@ -3294,7 +3306,8 @@ Jobs, Rolle) bleibt deshalb leer (CLAUDE.md, „Universell zuerst“).
   eines GCD selbst zurückgehst (dann soll nichts geschehen) und wenn der Begleiter nicht folgt (dann deckt er nach
   der Ankunft nicht, und der Gegner bleibt bei dir).
 - *Gegenthese:* Upstream wollte Zähnefletschen und Provozieren nur beim letzten Horn (07f9f7daf). Teilweise
-  widerlegt: Zähnefletschen schiebt Schaden auf den Begleiter und bleibt ab Werk dort; Provozieren schützt ihn (2) oder
+  widerlegt: Zähnefletschen nach Lage hält den Begleiter draußen und bleibt ab Werk dort; wo du sonst fielest, geht
+  Sicherheit vor (A1236). Provozieren schützt ihn (2) oder
   holt den Gegner (4) und ist auf jedem Horn ohne Preis für die anderen Hörner.
 
 ### K10 – Zwischen den Kämpfen (Campsite, Laden, Weg, Rauchbombe)
