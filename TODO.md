@@ -1543,14 +1543,6 @@ Ort: „Stop casting when the target dies“.
 Nächster Schritt: in seinen Mitschnitten messen, dann Konzept.
 Konzept 18, „Tarnung: Zufallsverzögerungen“.
 
-### Crucible: Rückstoßrolle im Kader ohne belegten Schaden · N
-
-Die Kaderwahl hält einen Unhold für jeden Rückstoß, den BossModReborn nennt, auch wo der Stoß folgenlos bleibt; unter
-„Score“ kostet der Platz eine Bonusstufe der Teamgröße oder den Bonus des Teams einer Gattung.
-Ort: Kaderempfehlung im Crucible (K7, Gattungen aus BossModReborn).
-Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
-Konzept 21, „K7 – Kader vor dem Brett“.
-
 ### Crucible: Kombo-Auslöser zählen für Excellence und TP-Erholung verschiedene Mengen · N
 
 Heldenkrone und die Teile mit TP-Erholung haben denselben Auslöser, die Skala zählt ihn verschieden; eines der

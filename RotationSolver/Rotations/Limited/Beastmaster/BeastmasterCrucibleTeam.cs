@@ -1621,7 +1621,7 @@ public partial class BeastmasterRotation
 	}
 
 	// K7 (A971): the kin a board asks for, first the one most of its enemies name - from BossModReborn's preferred kinships of
-	// its opponents (each with the mechanic it answers), and a Soulkin where RSR saw an enemy of the board cast interruptibly.
+	// its opponents (each with the mechanic it answers; knockbacks left out), and a Soulkin where RSR saw an enemy of the board cast interruptibly.
 	internal sealed class KinNeeds
 	{
 		internal static readonly KinNeeds None = new([], []);
@@ -1655,7 +1655,9 @@ public partial class BeastmasterRotation
 				foreach (var kinship in opponent.Kinships)
 				{
 					var kin = (BeastmasterKinType)kinship.Kinship;
-					if (kin is BeastmasterKinType.None || !Enum.IsDefined(kin))
+					// A1245: no place for a Vilekin against a knockback - 113 of them in 225 fights cost at most 2 % HP in the 5 s
+					// after, and Vileskin, which needs its familiar borrowed at that moment, was never used.
+					if (kin is BeastmasterKinType.None or BeastmasterKinType.Vilekin || !Enum.IsDefined(kin))
 					{
 						continue;
 					}

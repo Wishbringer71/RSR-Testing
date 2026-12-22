@@ -945,7 +945,7 @@ und je Gattung, die eine Mechanik des Bretts verlangt, ein Begleiter (*Gattungen
   ein (`InterruptAbility`, `DispelAbility`, `AntiKnockbackAbility`, Quelling Wave über ihre Statusbedingung). *Regel:*
   Eine Gattung, die BossModReborn für einen Gegner des Bretts nennt (Brett über `XBMContent` →
   `ContentFinderCondition`, wie BossModReborns Gruppe), ist eine Rolle wie der Unterbrecher: nach den Heilern ein
-  Begleiter je verlangter Gattung, in der Reihenfolge, wie viele Gegner des Bretts sie nennen; der Seelen-Begleiter
+  Begleiter je verlangter Gattung außer den Unholden (*Rückstöße*), in der Reihenfolge, wie viele Gegner des Bretts sie nennen; der Seelen-Begleiter
   kommt auch ohne BossModReborn, sobald RSR ein unterbrechbares Wirken gesehen hat. Jede Rolle zählt zum Kern, eine
   Rolle wird nur mit derselben Gattung getauscht, und ein Team einer Gattung entfällt, wo das gemischte eine Rolle
   anderer Gattung hält – wie beim Unterbrecher (K4). Die Begründung im Teamfenster nennt beim Träger der Rolle die
@@ -962,20 +962,21 @@ und je Gattung, die eine Mechanik des Bretts verlangt, ein Begleiter (*Gattungen
   und Asche (Pas de Seul, Bone Bishop, Banemite, Piscodemon); ohne die Rollen käme der Seelen-Begleiter erst nach
   einer Sichtung und Welle oder Asche nur, wenn sie eine Schwäche träfen. Mit ihnen reinigt im ersten Lauf ein
   Aschen-Begleiter das Gift von Venom Web, und ein Wellen-Begleiter nimmt Damage Up, wenn Fanaticism durchgeht. Die
-  übrigen vier Bretter nennen alle vier Gattungen. *Preis:* bis zu vier Plätze im Kern; unter „Score“ ist das kleinste
+  übrigen vier Bretter nennen alle vier Gattungen. *Preis:* bis zu drei Plätze im Kern; unter „Score“ ist das kleinste
   sichere Team damit größer (weniger In-Unterzahl-Bonus), und ein Team einer Gattung kommt auf Brettern mit mehreren
   verlangten Gattungen nicht mehr in Frage (750 Punkte); unter „Level“ behält jede Rolle ihren Begleiter auch über der
-  Obergrenze des Bretts, bis zu vier Plätze weniger für Nachzügler, die leveln. Sicherheit vor Punkten, nach seiner
+  Obergrenze des Bretts, bis zu drei Plätze weniger für Nachzügler, die leveln. Sicherheit vor Punkten, nach seiner
   Regel gewichtet mit der Wahrscheinlichkeit: Die genannten Mechaniken stehen im Ablauf des Gegners, sie kommen in
-  jedem Kampf; dass sie schaden, ist für die Unterbrechungen, die Buffs und das Gift belegt, für die Rückstöße nicht
-  (Gegenthese 1). *Gegenthese 1 (kein Gewinn):* Ein Rückstoß ohne Wand oder Fläche dahinter kostet nichts. Hält
-  teilweise: Ob jeder der genannten Rückstöße schadet, ist unbelegt; BossModReborn nennt den Grund, nicht die Folge.
-  Der Platz kostet unter „Level“ und „Safe win“ höchstens eine Schwächenabdeckung, die der Rest des Teams meist
-  mitträgt [Schätzung: bei 10 bis 15 Plätzen und neun Schwächenarten]; unter „Score“ dazu Punkte (Preis). *Offen, mit
-  Preis* (TODO, „Crucible: Rückstoßrolle im Kader ohne belegten Schaden“): Konstruktion: Die Rolle der Unholde zählt
-  nur für eine Gegnerart, deren Rückstoß dir in einem Lauf geschadet hat (nach dem Stoß ein Treffer oder eine
-  Schwächung), gelernt wie die unterbrechbaren Arten (K4); Preis: Im ersten Lauf gegen eine solche Art fehlt der
-  Unhold, und ihr Rückstoß trifft dich einmal. *Gegenthese 2:* Ohne BossModReborn oder mit einer Fassung ohne die
+  jedem Kampf; dass sie schaden, ist für die Unterbrechungen, die Buffs und das Gift belegt. *Rückstöße (A1245):* Die Unholde
+  zählen nicht als Rolle, auch wo BossModReborn sie nennt. In 24 ACT-Mitschnitten von den Brettern (225 Kämpfe) trafen
+  dich 113 Rückstöße von 13 Gegnern; in den 5 s danach verlorst du je Gegner im Mittel höchstens 2 % deiner LP, und kein
+  Rückstoß endete in deinem Tod. Gezieferpanzer, der ihn aufhebt, fiel in keinem der Kämpfe: Er braucht einen gerufenen
+  Unhold auf einem Horn mit Borgen und muss danach noch nicht verbraucht sein. *Optionen:* (0) die Rolle behalten – ein
+  Platz im Kader, unter „Score“ eine Bonusstufe der Teamgröße oder der Bonus des Teams einer Gattung, ohne gemessenen
+  Nutzen; (A) die Rolle je Gegnerart lernen, deren Rückstoß geschadet hat – ohne einen Fall gibt es nichts zu lernen;
+  (B) keine Rolle – gewählt. *Preis:* Auf dem zweiten Brett ist ein Rückstoß gemessen, auf dem zweiten Meisterbrett
+  keiner; schadet dort einer, fehlt der Unhold. Ein Unhold, der aus anderem Grund im Team steht, setzt Gezieferpanzer
+  weiter gegen einen angekündigten Rückstoß ein. *Gegenthese 2:* Ohne BossModReborn oder mit einer Fassung ohne die
   Schnittstelle wählt RSR ohne die Gattungsrollen. *Gegenthese 3 (ausgeliefert, und nichts ändert sich):* Fehlt ihm
   ein Begleiter der Gattung, gibt es die Rolle nicht; die Wahl übernimmt er selbst (Option C). *Ausgeschlossen:* die
   Liste nur anzeigen (Upstreams Weg): Sie bliebe neben einer Empfehlung stehen, die sie nicht kennt.

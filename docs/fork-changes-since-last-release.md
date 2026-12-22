@@ -235,6 +235,8 @@ What this release changes in the fight. For the whole distance from upstream, se
   protection against enemies that strike with those elements, when no familiar that heals or protects is available.
 - **Protective items go where they catch the most.** With no item bonus at stake, a held protective item is saved for a fight
   that would take you below your potion threshold, else for the one that deals the most damage, usually the final fight.
+- **No team place is kept for knockbacks.** The recommended team no longer reserves a Vilekin for enemies that push you
+  back; those knockbacks cost next to no HP, and the place now goes to a familiar that helps or to a smaller team's bonus.
 
 ## Deep dungeons
 

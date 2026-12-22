@@ -39481,6 +39481,18 @@ Schaden einstecken muss. Konzept 21, K8, *Stärkung nur, wo sie wirkt* (Z63); Ko
   berichtigt.
 - *Prüfgrad:* Messung an Spur und Mitschnitten.
 
+### A1245 · Crucible: kein Platz im Kader für einen Unhold gegen Rückstöße (22.12.2026)
+
+- *Anlass:* TODO „Crucible: Rückstoßrolle im Kader ohne belegten Schaden“.
+- *Messung* (24 ACT-Mitschnitte, 225 Kämpfe auf den Brettern; Effektart 31 im Treffer, BossModReborns
+  `ActionEffectType.Knockback`): 113 Rückstöße von 13 Gegnern, Verlust in den 5 s danach je Gegner im Mittel höchstens
+  2 % der LP, kein Tod. Gezieferpanzer (44897) 0 Einsätze.
+- *Behebung:* `KinNeeds.Of` nimmt die Gattung der Unholde nicht als Rolle auf. Konzept 21, K7.
+- *Verworfen:* die Rolle je Gegnerart lernen; ohne einen schädlichen Fall lernt sie nichts.
+- *Grenze:* Brett 2 mit einem Rückstoß, das zweite Meisterbrett mit keinem gemessen.
+- *Prüfgrad:* Messung, Compile, Prüfskripte.
+- *Vorhersage* (von Hand, Teamfenster): Die Begründung nennt keinen Begleiter wegen eines Rückstoßes.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
