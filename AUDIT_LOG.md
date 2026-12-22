@@ -39439,6 +39439,23 @@ Schaden einstecken muss. Konzept 21, K8, *Stärkung nur, wo sie wirkt* (Z63); Ko
 - *Vorhersage* (von Hand, `DefenseTrace.log`): „crucible campsite: rest with …“ nennt einen Gefütterten ohne Lilie und
   ohne Lassi nur mit LP unter dem größten gemessenen Einsatzverlust der Kämpfe voraus.
 
+### A1242 · Crucible: Strut und Formic Pheromones zählen gegen Gegner ihres Elements (22.12.2026)
+
+- *Anlass:* TODO „Crucible: Elementarschutz nach den Aktionen des Blatts“.
+- *Befund:* Die beiden Entfesseln (−15 % Erde bzw. Wasser, Erde, Eis für 60 s) zählten nie als Schutz. Gemessen an 24
+  ACT-Mitschnitten (421 Kämpfe auf den Brettern, 312 mit über 200 Schaden auf den Spieler): in 43 Kämpfen über 30 %
+  Erdschaden, in 66 Wasser, Erde oder Eis; vom Golem- und vom Lakhamu-Ebenbild kam nur Erdschaden.
+- *Belege:* `Action.Aspect` und das Element im Treffer nutzen dieselben Zahlen (Feuer 1 bis Wasser 6, an sechs Aktionen
+  geprüft). `XBMBattleDetail` nennt je Gegner höchstens zwei Aktionen; beim Sahagin-Ebenbild fehlt das Wasser, das 70 %
+  seines Schadens ausmacht.
+- *Behebung:* Rang wie die gesenkte Treffsicherheit (A1239), wo eine Blattaktion eines Gegners das Element trägt oder ein
+  Treffer seiner Art auf den Spieler es in dieser Sitzung trug (`CrucibleBoard.Elements.cs`, `BST_Reborn.Elements.cs`,
+  `HornKept.WardsPartly`). Außerhalb des Crucible unverändert. Konzept 21, K5, Stufe 3; Konzept 01, C2.
+- *Prüfgrad:* Compile, Prüfskripte, Messung an Mitschnitten; Wirkung im Kampf offen.
+- *Vorhersage* (von Hand, `DefenseTrace.log`; ersetzt die Vorhersage aus A1239, deren Wortlaut die Spur nicht mehr
+  schreibt): Einer Zeile „called: … it keeps off a part of the damage“ geht im selben Augenblick kein bereites Horn voraus,
+  dessen Begleiter heilt oder schützt; nennt sie Dodo oder Treiberameise, kämpft ein Gegner mit deren Element.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

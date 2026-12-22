@@ -772,6 +772,28 @@ alles ab außer Poison, Blind oder Heavy.
   (in ihm) laut `BNpcResist` Blind abwehrt. *Im Kampf:* Vor einem Rudel aus Gegnern, die Blind nicht abwehren, und
   einer Gefahr im Gebiet setzt das Hornfenster einen Begleiter mit Ultrasonics als den verlangten schützenden, wenn
   keiner da ist, der heilt, schützt oder stoppt; gegen ein Rudel, das Blind abwehrt, zählt er nur mit seinem Schaden.
+- *Gebaut, Stufe 3 (A1242) – Elementarschutz nach den Aktionen des Blatts:* Strut (Erdschaden −15 %, 60 s) und Formic
+  Pheromones (Wasser-, Erd- und Eisschaden −15 %, 60 s; beide heben ihn „occasionally“ ganz auf; Wirktexte 44946 und
+  45008, xivapi v2, 22.12.2026) zählen, wo eine im Blatt genannte Aktion eines Gegners des Kampfes (vor ihm) bzw. eines
+  der kämpfenden Gegner (in ihm) eines ihrer Elemente trägt oder ein Treffer dieser Gegnerart auf dich es in dieser
+  Sitzung trug. Rang wie die gesenkte Treffsicherheit (Stufe 2; Konzept 01,
+  C4): nach jedem, der heilt, schützt oder stoppt, vor einem ohne Schutz.
+  - *Beleg der Zuordnung:* Die Treffer in den ACT-Mitschnitten tragen das Element im selben Zahlenwert wie das Blatt:
+    Feuer 1, Eis 2, Wind 3, Stein 4, Donnerkeil 5, Aqua 6 (Aktionen 48622, 48621, 48624, 50930, 48620, 48626;
+    22.12.2026).
+  - *Messung (421 Kämpfe, 312 mit mehr als 200 Schaden auf dich):* In 43 Kämpfen waren über 30 % des Schadens Erde, in
+    66 Wasser, Erde oder Eis. Vom Golem- und vom Lakhamu-Ebenbild kam nur Erdschaden (25 und 19 Kämpfe), vom
+    Sahagin-Ebenbild 70 % Wasser, vom Frostdrachen-Ebenbild 49 % Eis.
+  - *Im Kampf:* Gegen das Golem-Ebenbild nimmt dir der Dodo mindestens 15 % jedes Treffers ab. Bisher zählte er dort
+    wie ein Begleiter ohne Schutz.
+  - *Optionen:* (0) nie zählen – lässt diesen Schutz liegen. (A) gleichrangig mit Water Wall – verdrängte gegen einen
+    Gegner, der nur mit einer von zwei Aktionen Erde wirkt, einen Schutz, der jeden Zauber mindert. (B) gebaut.
+    *Preis:* Gegen einen reinen Erdgegner steht der Dodo hinter Water Wall, obwohl er dort fast so viel abhält.
+  - *Falsifikation:* (1) *Kein Defekt:* widerlegt an der Messung. (2) *Option falsch, weil das Blatt je Gegner nur zwei
+    Aktionen nennt:* Trifft zu, wo die Elementaraktion fehlt – beim Sahagin-Ebenbild nennt das Blatt weder Aqua noch
+    Sturzflut (`XBMBattleDetail`, xivapi v2, 22.12.2026) –, deshalb zählen die gesehenen Treffer mit; bis zum ersten
+    zählt der Schutz dort nicht. Nennt das Blatt eine Aktion, die nicht fällt, kommt er nur, wo kein belegter da ist. (3) *Ausgeliefert, und nichts ändert sich?* Ohne Dodo und
+    Treiberameise im Kader.
 - *Nicht gebaut, mit Grund:* Slow (Regurgitate, Bad Breath, Formic Pheromones), Paralysis (Pins and Nails, Charged
   Whisker, Bad Breath) und Blind ohne Zahl beziffert kein Text („Afflicts targets with Slow"; die Statustexte 9, 15,
   17 nennen keine Größe). Als Schutz gezählt, könnten sie einen Begleiter vom Horn drängen, der nachweislich heilt
@@ -779,10 +801,7 @@ alles ab außer Poison, Blind oder Heavy.
   Pheromones und Strut mindern Elementschaden und zählen außerhalb des Crucible nicht als Schutz (Konzept 01,
   „C2 – Elementarschutz zählt nicht als Schutz“). Im Crucible nennt das Blatt je Gegner seine zwei Aktionen
   (`XBMBattleDetail`), und das Aktionsblatt führt je Aktion ein Element (`Action.Aspect`, xivapi v2, 17.12.2026).
-  *Offen, mit Preis* (TODO, „Crucible: Elementarschutz nach den Aktionen des Blatts“): Konstruktion: Formic Pheromones
-  und Strut zählen im Crucible als Schutz, wo eine Aktion eines Gegners des Kampfes das Element trägt, das sie
-  mindern; Preis: Wie die Werte von `Aspect` den Elementen zugeordnet sind und ob die zwei Aktionen des Blatts alles
-  sind, was ein Gegner wirkt, ist unbelegt. Sleep endet am nächsten Schaden, den die Flächen des Beastmaster sofort
+  Im Crucible zählen sie deshalb als halber Schutz (*Gebaut, Stufe 3*). Sleep endet am nächsten Schaden, den die Flächen des Beastmaster sofort
   setzen; Death (Curse und Blighted Bouquet: „Small chance to afflict targets with Doom"; Tail Screw:
   „Small chance to reduce enemy HP to a single digit"; Wirktexte 45014, 45032, 45030, xivapi v2, 18.12.2026; nicht
   gegen Gegner höherer Stufe) ist ein zufälliger Fall des Gegners, also Schaden. Poison, Heavy und Bind schützen nicht: Gift ist Schaden, Gewicht und Fessel halten nur die Bewegung.

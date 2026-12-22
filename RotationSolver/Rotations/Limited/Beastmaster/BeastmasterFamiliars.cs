@@ -37,7 +37,12 @@ namespace RotationSolver.Rotations.Limited.Beastmaster;
 public sealed record FamiliarProfile(BeastmasterPet Pet, uint TrickId, uint ReleaseId, float TrickRadius, float TrickPotency,
 	bool TrickHeals, bool ReleaseHeals, bool ReleaseProtects, bool ReleaseRetreats, bool ReleaseStops, bool ReleaseStopsByStun,
 	float ReleaseRadius, float ReleasePotency, bool ReleaseHurtsParty, bool BorrowProtects, StatusID TrickHeart, uint AutoId = 0,
-	bool ReleaseLowersAccuracy = false);
+	bool ReleaseLowersAccuracy = false)
+{
+	/// <summary>The elements whose damage the Tempered Release takes a share off for the party, a bit per <see cref="Aspect"/>
+	/// (concept 21, K5 stage 3, A1242).</summary>
+	internal byte ReleaseWardsElements { get; init; }
+}
 
 public partial class BeastmasterRotation
 {
@@ -769,7 +774,10 @@ public partial class BeastmasterRotation
 			BorrowProtects: Protects(borrowText, string.Empty),
 			TrickHeart: HeartOf(trickText),
 			AutoId: row.AutoId,
-			ReleaseLowersAccuracy: releaseText.Contains("accuracy by", StringComparison.Ordinal));
+			ReleaseLowersAccuracy: releaseText.Contains("accuracy by", StringComparison.Ordinal))
+		{
+			ReleaseWardsElements = DamageTakenElements(releaseText, out _),
+		};
 	}
 
 	// How often an action strikes as its tooltip words it ("a sixfold slashing physical attack"), 1 when it says nothing.
@@ -818,40 +826,49 @@ public partial class BeastmasterRotation
 		}
 
 		return (text.Contains("vulnerability by", StringComparison.Ordinal) && text.Contains("reducing", StringComparison.Ordinal))
-			|| GeneralDamageTaken(text)
+			|| LowersAllDamageTaken(text)
 			|| text.Contains("absorbs", StringComparison.Ordinal)
 			|| text.Contains("Reduces damage dealt", StringComparison.Ordinal);
 	}
 
 	// C2 (concept 01, A491): a lower "damage taken" protects only when its clause names no element. Strut (earth) and
-	// Formic Pheromones (water, earth and ice) keep nothing off physical or non-elemental damage, and no sheet says which
-	// element an enemy uses; they counted as protection, so B2 could call one in a danger for nothing.
+	// Formic Pheromones (water, earth and ice) keep nothing off physical or non-elemental damage. On a board the enemies'
+	// elements are known, and there they count for those (concept 21, K5 stage 3, A1242). In the order of Aspect, from Fire.
 	private static readonly string[] Elements = ["fire", "ice", "wind", "earth", "lightning", "water"];
 
-	private static bool GeneralDamageTaken(string text)
+	private static bool LowersAllDamageTaken(string text)
+	{
+		_ = DamageTakenElements(text, out var general);
+		return general;
+	}
+
+	// The elements whose "damage taken" the text lowers, a bit per Aspect; `general` when it lowers it without naming one.
+	private static byte DamageTakenElements(string text, out bool general)
 	{
 		const string Taken = "damage taken";
 		const string Reduction = "educ";
+		var elements = (byte)0;
+		general = false;
 		var at = text.IndexOf(Taken, StringComparison.Ordinal);
 		while (at >= 0)
 		{
 			var start = Math.Max(text.LastIndexOf(Reduction, at, StringComparison.Ordinal), 0);
 			var clause = text[start..at];
-			var named = false;
-			foreach (var element in Elements)
+			var named = (byte)0;
+			for (var i = 0; i < Elements.Length; i++)
 			{
-				named |= clause.Contains(element, StringComparison.OrdinalIgnoreCase);
+				if (clause.Contains(Elements[i], StringComparison.OrdinalIgnoreCase))
+				{
+					named |= CrucibleBoard.ElementBit((byte)((int)Aspect.Fire + i));
+				}
 			}
 
-			if (!named)
-			{
-				return true;
-			}
-
+			general |= named == 0;
+			elements |= named;
 			at = text.IndexOf(Taken, at + Taken.Length, StringComparison.Ordinal);
 		}
 
-		return false;
+		return elements;
 	}
 
 	// The action Beast Mode becomes for a kin's Kinship (Borrow's effect text).

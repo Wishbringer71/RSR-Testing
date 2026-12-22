@@ -8,7 +8,7 @@ public sealed partial class BST_Reborn
 	private enum HornKept : byte
 	{
 		Neither,
-		LowersAccuracy,
+		WardsPartly,
 		Protecting,
 		Healing,
 	}
@@ -17,22 +17,23 @@ public sealed partial class BST_Reborn
 	{
 		return TrickHealsOnHorn(horn) ? HornKept.Healing
 			: HornIsSafe(horn) ? HornKept.Protecting
-			: LowersAccuracyOnHorn(horn) ? HornKept.LowersAccuracy
+			: WardsPartlyOnHorn(horn) ? HornKept.WardsPartly
 			: HornKept.Neither;
 	}
 
-	// C4 (A644, A1239): the horn's Release comes with the call and lowers the attackers' accuracy by a stated figure, where
-	// it lands. How much damage that keeps off no source says, so it counts only where nothing that heals or protects does.
-	private bool LowersAccuracyOnHorn(HornOrder horn)
+	// C4 (A644, A1239, A1242): the horn's Release comes with the call and keeps off a part of the damage no source puts a
+	// figure on: it lowers the attackers' accuracy, where that lands, or on a board takes 15 % off an element one of them
+	// strikes with. So it counts only where nothing that heals or protects does.
+	private bool WardsPartlyOnHorn(HornOrder horn)
 	{
 		return FamiliarOf(PetOnHorn(horn)) is { } familiar && EffectiveNature(horn) == OneWithNatureOrder.Tempered
 			&& (BattlehornMasteryIiTrait.EnoughLevel || !TemperedReleasePvE.Cooldown.IsCoolingDown)
-			&& LowersAttackersAccuracy(familiar);
+			&& (LowersAttackersAccuracy(familiar) || WardsAttackersElement(familiar));
 	}
 
-	// C4 in danger: the first ready horn that lowers the attackers' accuracy, while none that heals or protects is ready or
+	// C4 in danger: the first ready horn that keeps off a part of the damage, while none that heals or protects is ready or
 	// back within a GCD.
-	private HornOrder? FirstAccuracyHornInstead()
+	private HornOrder? FirstPartlyWardingHorn()
 	{
 		if (FirstSafeReadyHorn() != null || SafeHornReadyWithin(DataCenter.DefaultGCDTotal))
 		{
@@ -41,7 +42,7 @@ public sealed partial class BST_Reborn
 
 		foreach (var horn in ConfiguredHornOrder())
 		{
-			if (HornReady(horn) && LowersAccuracyOnHorn(horn))
+			if (HornReady(horn) && WardsPartlyOnHorn(horn))
 			{
 				return horn;
 			}
@@ -50,7 +51,7 @@ public sealed partial class BST_Reborn
 		return null;
 	}
 
-	private const string AccuracyReason = "you are in danger, it lowers your attackers' accuracy and none that heals or protects is ready";
+	private const string PartlyReason = "you are in danger, it keeps off a part of the damage and none that heals or protects is ready";
 
 	// The familiar out heals you with its Trick, and you need it: you are in danger, or without it you would fall before
 	// relief comes (A636).

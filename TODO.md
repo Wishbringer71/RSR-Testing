@@ -19,6 +19,10 @@ auswahl und das timing der beschwörung" – je Kampf aller fünf Bretter (Gegne
 BossMod-Module) die Rotation des Beastmasters, die Wahl der Begleiter und den Zeitpunkt ihres Aufrufs im Loop prüfen
 (Beispiel seiner Beobachtung: der Raptor gegen Feuer, bevor feueranfällige Gegner da waren; A581).
 
+Nach dem Beastmaster-Block folgt „Uploads vom 22.12.2026: acht ACT-Mitschnitte auswerten“ (sein Auftrag, 22.12.2026); was
+sie zum Beastmaster zeigt, gehört in den Vorrang. Danach „Upstream-Sync vom 22.12.2026 mit Analyse, Audit und
+Code-Review“ (sein Auftrag, 22.12.2026).
+
 Danach die technische Schuld, soweit ihre Auflösungsbedingung erfüllt ist; was auf Daten wartet, steht unter „Warten auf Daten oder Fremde“.
 
 Ablauf danach (sein Auftrag, 05.11.2026): „nach abarbeitung der aktuellen todo, alle restlichen todos abarbeiten, dann
@@ -416,6 +420,23 @@ Nächster Schritt: Loop je Sperre über alle Inhalte (Wirkung einer zu frühen u
 Konzept 03, „Die korrigierte Restzeit der Gruppe“.
 
 ## Offene Arbeit
+
+### Uploads vom 22.12.2026: acht ACT-Mitschnitte auswerten · N
+
+Mitschnitte vom 16.12. (20:04), 18.12. (08:53 und 14:58), 19.12., 20.12. (10:14 und 15:58), 21.12. und 22.12.2026; was
+in diesen Kämpfen falsch lief, ist bis zur Auswertung unbekannt. Die zwei weiteren Dateien der Archive (15.12. und
+16.12., 16:25) sind ausgewertet.
+Nächster Schritt: Skill `upload-auswertung` über jeden Kampf aller acht Dateien, offene Messfragen dieser Liste daran
+beantworten, Befunde als eigene Punkte hier.
+Konzept: je Befund.
+
+### Upstream-Sync vom 22.12.2026 mit Analyse, Audit und Code-Review · N, R, U
+
+Neue Änderungen von Upstream fehlen im Branch, bis sie gemergt sind; was sie im Kampf ändern und welche Regel des Forks
+sie verbessern oder stören, ist bis dahin offen.
+Nächster Schritt: Skill `upstream-sync`, je Änderung voller Loop mit Synergien zu den Regeln des Forks, danach Audit,
+Code-Review, Fehlersuche und Behebung.
+Konzept: je Änderung.
 
 ### Dunkelritter: Edge of Shadow gibt MP erst ab der festen Schwelle 8500 frei · N
 
@@ -1529,14 +1550,6 @@ Die Kaderwahl hält einen Unhold für jeden Rückstoß, den BossModReborn nennt,
 Ort: Kaderempfehlung im Crucible (K7, Gattungen aus BossModReborn).
 Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
 Konzept 21, „K7 – Kader vor dem Brett“.
-
-### Crucible: Elementarschutz nach den Aktionen des Blatts · N
-
-Formic Pheromones und Strut zählen im Crucible nie als Schutz, obwohl das Blatt die Aktionen jedes Gegners nennt und
-das Aktionsblatt ihr Element; gegen Wasser-, Erd- oder Eiszauber bleibt dieser Schutz ungezählt.
-Ort: Hornwahl des Beastmaster im Crucible (C2, K5).
-Nächster Schritt: Zuordnung von `Action.Aspect` belegen, Konstruktion im Konzept prüfen, dann Code.
-Konzept 21, „K5 – Zustände“.
 
 ### Crucible: Schutz nach Plan wiegt die Senke statt des Fangwerts · N
 

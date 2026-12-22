@@ -52,6 +52,8 @@ public static partial class Watcher
 					// A1016: with whether he blocked or parried it and its aspect (the upper half of the second parameter, as K1 reads it).
 					// A1221: damage of 0 under a status that nullifies it is a hit Blink or Excellence took away, not one that missed.
 					var amount = FullAmount(damage);
+					// A1242: the element this kind of enemy strikes with, for a familiar's protection against it.
+					CrucibleBoard.NoteElement((set.Source as IBattleChara)?.NameId ?? 0u, CrucibleBoard.AspectOf(damage));
 					// A1223: whether Reflect turned a magic hit away is measured here, before the hit counts.
 					CrucibleBoard.NoteReflect(player, action.AttackType.RowId, amount, action.RowId);
 					if (amount == 0 && CrucibleBoard.Nullified(player, action.AttackType.RowId))

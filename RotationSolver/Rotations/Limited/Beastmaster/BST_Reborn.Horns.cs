@@ -21,10 +21,11 @@ public sealed partial class BST_Reborn
 		var nature = EffectiveNature(horn);
 		var stops = !boss && familiar.ReleaseStops && familiar.ReleaseRadius > 0f && OpenToStop(familiar, battle);
 		var safe = SafeBy(familiar, nature, stops, releaseComes: true, borrowComes: true);
-		// K5 stage 2 (A644, A1239): a Release that lowers the enemies' accuracy by a stated figure, where none resists Blind,
-		// fills a required place only where none that heals or protects does.
-		var blinds = !safe && nature == OneWithNatureOrder.Tempered && familiar.ReleaseLowersAccuracy
-			&& OpenTo(battle, CrucibleBoard.Ailment.Blind);
+		// K5 stages 2 and 3 (A644, A1239, A1242): a Release that lowers the enemies' accuracy by a stated figure, where none
+		// resists Blind, or that takes a share off an element one of them strikes with, fills a required place only where none
+		// that heals or protects does.
+		var partly = !safe && nature == OneWithNatureOrder.Tempered
+			&& ((familiar.ReleaseLowersAccuracy && OpenTo(battle, CrucibleBoard.Ailment.Blind)) || WardsElementOf(familiar, battle));
 		var trickHeals = familiar.TrickHeals && TrickPvE.Info.EnoughLevelAndQuest();
 		var fitting = safe && (boss ? trickHeals : stops && nature == OneWithNatureOrder.Tempered);
 		var damage = TrickPvE.Info.EnoughLevelAndQuest()
@@ -52,7 +53,7 @@ public sealed partial class BST_Reborn
 		// interrupts - worth it before a battle with an interrupt, learned or named by BossModReborn.
 		var interrupts = nature == OneWithNatureOrder.Borrow && KinOf(pet) == BeastmasterKinType.Soulkin
 			&& CrucibleBoard.CastsInterruptibly(battleRow);
-		return new HornOption(pet, safe, fitting, damage, trickHeals, Interrupts: interrupts, LowersAccuracy: blinds);
+		return new HornOption(pet, safe, fitting, damage, trickHeals, Interrupts: interrupts, WardsPartly: partly);
 	}
 
 	// K11 (concept 21, "Der einzige Unterbrecher für einen späteren Kampf", A643, A1215): the only Soulkin familiar of the

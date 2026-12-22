@@ -3511,8 +3511,8 @@ situation" ordnet die bereiten Hörner nach Lage.
     Erdschaden −15 %) und Formic Pheromones (Treiberameise: Wasser-, Erd- und Eisschaden −15 %) zählen nicht als Schutz,
     obwohl ihr Text „damage taken" nennt: Gegen physischen oder nicht-elementaren Schaden halten sie nichts ab, und
     welches Element ein Gegner nutzt, sagt außerhalb des Crucible kein Blatt im Voraus. Im Crucible nennt das Blatt die
-    Aktionen jedes Gegners; ob Strut und Formic Pheromones dort zählen, ist offen: Konzept 21, K5, TODO
-    „Crucible: Elementarschutz nach den Aktionen des Blatts“. „damage taken" zählt nur, wenn der Satz kein Element
+    Aktionen jedes Gegners; dort zählen sie, wo eine davon ihr Element trägt, im Rang der gesenkten Treffsicherheit (C4;
+    Konzept 21, „K5 – Zustände“, Stufe 3). „damage taken" zählt nur, wenn der Satz kein Element
     nennt. Smoldering Scales (magische Verwundbarkeit −20 %) und Beastskin (physischer Schaden −25 %) bleiben Schutz.
   - *C3 – Kein Schaden für dich in der Gefahr.* Hypodermic Hustle (Kaktor) gibt der Gruppe +20 % Schaden, „but inflicts
     damage over time"; wie viel, nennt kein Text. Solange du in Gefahr bist, wartet dieses Entfesseln. Der Kaktor bleibt

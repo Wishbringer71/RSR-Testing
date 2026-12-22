@@ -231,6 +231,8 @@ What this release changes in the fight. For the whole distance from upstream, se
   on the way ahead, instead of only the raw damage of each fight, as long as you stay above your potion threshold.
 - **A fed familiar about to fall rests at a campsite.** Until now a fed one never rested without a Lassi or Lily Simular; now
   it does where its next use could fell it and the rest lifts it out of that danger.
+- **Elemental protection counts on the boards.** Strut (earth) and Formic Pheromones (water, earth, ice) are now used as
+  protection against enemies that strike with those elements, when no familiar that heals or protects is available.
 
 ## Deep dungeons
 

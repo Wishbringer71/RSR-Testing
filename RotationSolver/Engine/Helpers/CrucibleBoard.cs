@@ -24,10 +24,11 @@ internal static partial class CrucibleBoard
 {
 	/// <summary>
 	/// One enemy of a fight: its name as the game's objects carry it, its weakness, its sheet ratings - strength and
-	/// intelligence, and its physical and magic resistance grades (A582) - and its row of BNpcResist (K5, A589).
+	/// intelligence, and its physical and magic resistance grades (A582) -, its row of BNpcResist (K5, A589) and the
+	/// elements of the actions the sheet names (K5, A1242).
 	/// </summary>
 	internal readonly record struct Enemy(uint NameId, uint Weakness, byte Strength, byte Intelligence, byte PhysResistance,
-		byte MagResistance, uint Resist = 0);
+		byte MagResistance, uint Resist = 0, byte Elements = 0);
 
 	/// <summary>
 	/// The statuses BNpcResist states a resistance to, in its order (EXDSchema latest, 05.11.2026: ResistsSlow to
@@ -1031,7 +1032,7 @@ internal static partial class CrucibleBoard
 				if (enemy.Unknown0 != 0)
 				{
 					enemies.Add(new Enemy(enemy.Unknown0, enemy.Unknown10, enemy.Unknown5, enemy.Unknown6, enemy.Unknown7,
-						enemy.Unknown8, enemy.Unknown4));
+						enemy.Unknown8, enemy.Unknown4, ElementsOnSheet(actions, enemy.Unknown2, enemy.Unknown3)));
 					AddAilment(enemy.Unknown2);
 					AddAilment(enemy.Unknown3);
 				}
