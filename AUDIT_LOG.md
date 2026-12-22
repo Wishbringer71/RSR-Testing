@@ -40066,6 +40066,31 @@ Schaden einstecken muss. Konzept 21, K8, *Stärkung nur, wo sie wirkt* (Z63); Ko
   by a barrier“ mit einem Anteil über null. „not confirmed“ bleibt die Ausnahme; steht es bei den meisten Mitgliedern
   außer dir, führt der Client die Liste für sie nicht.
 
+### A1282 · Auswertung der Uploads vom 22.12.2026, 20:47 (22.12.2026)
+
+- *Umfang:* zwei Mitschnitte und ein Plugin-Ordner. Der erste Mitschnitt (10:57 bis 13:07) war schon in A1270 enthalten; neu
+  sind der zweite (14:23 bis 19:11) und die Spur von 14:24 bis 19:11 (Builds 5449026fd, A1258, und 7803b6ff3, A1266): 47
+  Kämpfe als Weißmagier und Schnitter, darunter Shinryu (Unreal), Zeromus, Euphrosyne, Suzaku.
+- *Hauptbefund:* Als Heiler stand er dreimal ganz still, ohne Zauber, Sofortheilung und Auto-Angriff: 16,2 s bei Zeromus unter
+  der Beschleunigungsbombe (18 s), 10,7 und 14,0 s bei Althyk und Nymeia unter Schicksal des Eifers (10 und 20 s, danach
+  2 s Pyretisch). In der dritten Pause fiel ein Mitglied auf 26 %. Das ist der TODO-Punkt „BossModReborns „Stop
+  everything!““, der damit einen gemessenen Fall hat und als nächster bearbeitet wird. Die Bombe traf ihn trotzdem (und einen
+  zweiten von acht); RSR drückte bis dahin nichts, die Ursache steht nicht in der Spur.
+- *Belegt den Defekt aus A1281:* „Großer Knall“ (#35587) wurde unter zwei Gruppenschilden mit 3 % statt übernommener 46 %
+  als sauber gemessen, der Tankbuster #46464 mit 4 % statt 46 %.
+- *Gruppentode:* Shinryu, 16:19: zwei Tote, danach friert „Eissturm“ die ganze Gruppe 12 s ein, „Supernova“ trifft sie mit
+  42 % – eingefroren nimmt das Spiel keine Aktion an. Suzaku, 18:23: „Asche zu Asche“ (70 %) und „Schreie der Verdammten“
+  (45 %) binnen 0,4 s, beide noch ungemessen; Vollkommener Ablass lief. Beide Kämpfe gelangen im nächsten Versuch.
+- *Eigene Mitglieder in Euphrosyne:* 13 Todeszeilen, die geprüften durch vermeidbare Treffer unter Erhöhter Verwundbarkeit;
+  Benediktion und Tetragrammaton kamen an.
+- *Tabellen:* keine fehlt, keine Zeile ging verloren; ein übernommener Wert (#46466) sank nach drei sauberen Messungen
+  richtig von 35 auf 30 %.
+- *Vorhersagen:* 4 FAIL, alle schon als falsch gefasst benannt (`bst-chain-carried`, `crucible-end-heal-arrives` ohne
+  Crucible-Lauf, `last-resort-unlisted-area-frees` bei einem Zauber ohne Namen) oder mangels Gelegenheit
+  (`positional-move-arrives`: ein einziger Druck, mit Wahrer Norden). `gaze-not-mitigated` (A1266) eingetroffen.
+  A1267 bis A1281 lagen in keinem gespielten Build.
+- *Prüfgrad:* Spur und Mitschnitt gelesen.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

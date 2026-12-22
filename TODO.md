@@ -367,12 +367,6 @@ Konzept 03, „Die korrigierte Restzeit der Gruppe“.
 
 ## Offene Arbeit
 
-### Uploads vom 22.12.2026, 20:47: Mitschnitte und Plugin-Ordner auswerten · N
-
-Ein Archiv mit ACT-Mitschnitten und eines mit seinem RotationSolver-Ordner liegen vor und sind nicht ausgewertet.
-Nächster Schritt: Skill `upload-auswertung`; neue Dateien gegen die schon ausgewerteten abgrenzen, Vorhersagen prüfen, je
-Befund ein Eintrag hier. Archiv A1270 (voriger Upload).
-
 ### Dunkelritter: Edge of Shadow gibt MP erst ab der festen Schwelle 8500 frei · N
 
 Außerhalb des Bursts und ohne Dark Arts geht Edge of Shadow erst ab 8500 MP; die Zahl hat keine Herleitung aus dem Spiel.
