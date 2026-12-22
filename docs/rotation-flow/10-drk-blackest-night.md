@@ -80,7 +80,7 @@ Konzept, dem Beleg und dem Weg, auf dem eine Sitzung sie bestätigt oder widerle
 | V1 | Steht die Barriere im Gruppenpull, keine Schadensminderung (seine Vorgabe) | solange The Blackest Night im Gruppenpull auf einem Mitglied steht, fällt Reflexion nicht, Dark Missionary ebenso nicht; solange sie auf dem Dunkelritter selbst steht, fallen auch Abtausch für seinen Slow, Oblation auf sich und Dark Mind nicht (die Minderungen anderer Jobs auf dem Träger offen, TODO, „The Blackest Night im Pull: Sperre für jede Minderung, offene Lagen“); große Minderung und Schutzwall nach der Regel des Überlebens; die Schranke bei Gefährdungsklasse 1 hebt die Sperre auf | „Umfang der Sperre“ | Wirktext 7393: Dark Arts nur bei vollständigem Verbrauch | „broke (Dark Arts)“ gegen ausgelaufene Barrieren, je Zeile mit Strom und Gegnerzahl |
 | V2 | Im Wall-to-Wall allein und erst ab mehr als drei Gegnern (seine Klarstellung, 10.09.2026) | der Pull-Zweig verlangt `BlackestNightMinHostiles` (ab Werk 4) Gegner und keine große Minderung | „Die sechs Bedingungen des Pull-Zweigs“ | A47 | Gegnerzahl in der Zeile je Barriere |
 | V3 | Beim Tankbuster ist alles richtig (dieselbe Klarstellung) | beim Tankbuster gilt keine der sechs Bedingungen; einen gemessenen entscheidet der Plan des geringsten Mittels | „Sachstand“ | Konzept 09, „Gemessener Tankbuster: das geringste Mittel“ | Plan-Zeilen nach Konzept 09, „Gemessener Tankbuster: das geringste Mittel“ |
-| V4 | Beim Weißmagier keine Betäubung durch Sanctus, solange die Barriere steht (seine Vorgabe) | Sanctus wartet, solange ein Tank im Gruppenpull The Blackest Night trägt, die Barriere die Wirkzeit überdauert und ein Gegner im Wirkbereich weder betäubt noch immun ist | „Die Gegenrichtung: der Weißmagier hält Sanctus zurück“ | Wirktexte 139 und 25860 | keiner |
+| V4 | Beim Weißmagier keine Betäubung durch Sanctus, solange die Barriere steht (seine Vorgabe) | Sanctus wartet, solange ein Tank im Gruppenpull The Blackest Night trägt, die Barriere die Landung der Betäubung überdauert und ein Gegner im Wirkbereich noch einmal betäubt werden kann | „Die Gegenrichtung: der Weißmagier hält Sanctus zurück“ | Wirktexte 139 und 25860 | keiner |
 | V5 | Heilung vor Minderung (seine Vorgabe für alle Jobs, Konzept 08, „Antwort“) | unter der Barriere fällt keine Minderung, die den Strom drosselt; die Heilung bleibt frei | „Vorgabe des Auftraggebers“ | Wirktext 7393 | keiner |
 | V6 | Ein Einstellungstext bindet (A157) | der Party-Zweig greift nur mit `BlackLantern` | „Warum Party-Zweig und Selbstschutz eigene Bedingungen brauchen“ | Optionstext | keiner |
 | V7 | Sicherheit vor Schaden, gewichtet mit der Wahrscheinlichkeit (Spielweise) | ein Mitglied unter Temporärer Unverwundbarkeit zählt im Party-Zweig wie jedes andere | „Der Party-Zweig und der Wiederbelebte“ | Mitschnitt vom 09.12.2026: 49 Fenster, Median 21 % | ACT, Zeile 26 (Vorhersage dort) |
@@ -124,8 +124,7 @@ falsch* (eine andere wäre besser), *ausgeliefert, und nichts ändert sich – w
 - *Gegenrichtung (V4).* Kein Defekt: widerlegt – betäubt der Weißmagier das Rudel unter der Barriere, steht der Strom,
   und sie läuft aus. Option falsch: Sanctus ist sein einziger Flächenzauber ohne Vorbedingung; der Preis ist
   Einzelzielschaden für höchstens die 7 s der Barriere, begrenzt durch die zwei Grenzen der Regel. Nichts ändert sich:
-  ohne Weißmagier unter RSR, und wenn das ganze Rudel schon betäubt ist (*Defekt*, TODO,
-  „Spielraum der Betäubung: ein betäubter Gegner zählt als nicht mehr betäubbar“). Nullvariante:
+  ohne Weißmagier unter RSR, und wenn die Betäubungskette des Rudels schon aufgebraucht ist. Nullvariante:
   `HoldHolyForBlackestNight` aus.
 - *Party-Zweig und Wiederbelebter (V6, V7):* „Der Party-Zweig und der Wiederbelebte“, Falsifikation dort.
 
@@ -333,7 +332,7 @@ mindestens die Hälfte der Gegner in Reichweite. Gemessen wird über die Jobreic
 denn beide Bedingungen beantworten dieselbe Frage.
 
 **Über die Lücke zwischen zwei Sanctus trägt der Halt, solange die nächste Betäubung sichtbar kommt** (A215), und nur
-solange im Wirkbereich ein Gegner weder betäubt noch immun ist (`headroom`). Zwei Fälle, beide aus dem Spielzustand
+solange im Wirkbereich ein Gegner noch einmal betäubt werden kann (`headroom`). Zwei Fälle, beide aus dem Spielzustand
 gelesen:
 
 - **Ein Mitspieler wirkt gerade eine Flächenbetäubung um sich** (A560: eine Aktion mit Wirkzeit und Wirkradius, nicht
@@ -345,7 +344,7 @@ gelesen:
   um mit seinem nächsten GCD das nächste Sanctus zu beginnen. Beginnt er es, trägt der erste Fall weiter.
 
 Beginnt in dieser Frist kein Sanctus, ist die Kette zu Ende oder unterbrochen, und die Barriere ist frei.
-Mit der Immunität endet der Halt von selbst — „zurückhalten, bis die Betäubungen nicht mehr wirken" braucht
+Mit der dritten Betäubung oder der Immunität endet der Halt von selbst — „zurückhalten, bis die Betäubungen nicht mehr wirken" braucht
 keinen eigenen Zähler. Immun heißt, was der Kampf zeigt (`StunWatch`, A272): Das Spiel führt die Abnahme
 nach jeder Anwendung nicht als Status.
 
@@ -497,8 +496,8 @@ Wirktexte 37009 und 16535); ein zurückgehaltener GCD fällt sonst auf Einzelzie
 
 | Grenze | Wirkung |
 |---|---|
-| nur solange im Wirkbereich ein Gegner weder betäubt noch immun ist (`headroom`, Konzept 08, „Wozu die Aussetzbedingungen da sind“) | mit der Betäubungsimmunität endet die Rückhaltung für den Rest des Pulls. Steht das ganze Rudel in einer laufenden Betäubung, endet sie ebenfalls, und der nächste Sanctus überschreibt die Betäubung und nimmt der Barriere den Strom (*Defekt*, TODO, „Spielraum der Betäubung: ein betäubter Gegner zählt als nicht mehr betäubbar“) |
-| nur solange die Barriere die Wirkzeit überdauert (`WillStatusEnd` gegen `Info.CastTime`) | eine auslaufende Barriere ist kein Wartegrund |
+| nur solange im Wirkbereich ein Gegner noch einmal betäubt werden kann (`headroom`, Konzept 08, „Was der Kampf über die Betäubbarkeit zeigt“) | nach der dritten Betäubung oder der gemeldeten Immunität endet die Rückhaltung für den Rest des Pulls; ein Rudel, das gerade steht und noch einmal betäubt werden kann, hält Sanctus zurück |
+| nur solange die Barriere die Landung der Betäubung überdauert (GCD-Rest, Wirkzeit und gemessene Verzögerung, Konzept 08, „Wozu die Aussetzbedingungen da sind“) | eine auslaufende Barriere ist kein Wartegrund: Sanctus geht gut 2 s vor ihrem Ende wieder hinaus und betäubt danach |
 
 Die Regel steht hinter `HoldHolyForBlackestNight`, ab Werk an (der im Kampf sinnvollere Wert, seine Vorgabe vom 29.09.2026). `StatusHelper.FullAbsorbRewardStatus`
 führt nur The Blackest Night: Jede andere Barriere ist reiner Schutz, bei dem ein unverbrauchter Rest
@@ -695,5 +694,4 @@ Optionen, die Aufrufe und die Erkennung einer laufenden Gruppenbetäubung (`Grou
 ## Offene Punkte
 
 In `TODO.md`: „The Blackest Night im Pull: Sperre für jede Minderung, offene Lagen“;
-„Spielraum der Betäubung: ein betäubter Gegner zählt als nicht mehr betäubbar“;
 „Heilung vor Minderung: Minderung ohne Bedingung, dass die Heilung nicht reicht“.

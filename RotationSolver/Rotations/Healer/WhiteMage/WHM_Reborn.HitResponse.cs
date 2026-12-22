@@ -54,43 +54,37 @@ public sealed partial class WHM_Reborn : WhiteMageRotation
 	{
 		if (!HoldHolyWhilePackSlowed)
 		{
-			_holySlowHold = "off";
-			return false;
+			return HoldForSlow("off", false);
 		}
 
 		var holy = HolyIiiPvE.EnoughLevel ? HolyIiiPvE : HolyPvE;
 		var radius = holy.Info.EffectRange;
 
-		// No enemy left that this cast could stun, no reason to hold it back. The point of holding
-		// is to keep the stun budget for a moment when the stream is not already thinned; once every
-		// enemy in radius is stunned or immune, there is no budget left to keep, and yielding the
-		// GCD trades an area cast for a single-target dot without buying anything at all.
-		//
-		// The condition on every hold: only suspend Holy while the enemies can
-		// still be stunned by it, otherwise it buys nothing. ShouldStretchHolyStun carried this from
-		// the start (A50); the two later holds did not, which is one cause in two places.
-		SurveyStuns(radius, out _, out var headroom);
-		if (!headroom)
-		{
-			_holySlowHold = "released - nothing in radius can be stunned any more";
-			return false;
-		}
-
-		var inRange = SurveyHostileStatus(radius, StatusHelper.SlowStatus, out var slowed);
+		// Counted at the moment the stun would land, not now: it comes more than two seconds after the cast
+		// ends, so a Holy begun in the slow's last seconds stuns right behind it (concept 08, A1267).
+		var inRange = SurveyHostileStatus(radius, StatusHelper.SlowStatus, HolyStunLandsIn(holy), out var slowed);
 
 		// Nothing in radius says nothing at all - not "no slow".
 		if (inRange == 0 || slowed < HoldHolyMinSlowedHostiles)
 		{
-			_holySlowHold = "not held - too few slowed in radius";
-			return false;
+			return HoldForSlow("not held - too few slowed in radius when the stun lands", false);
 		}
 
 		// Strictly more than half, so a slow on exactly half the pack is not enough: 3 of 5 holds,
 		// 3 of 6 does not, 4 of 6 does.
 		if (slowed * 2 <= inRange)
 		{
-			_holySlowHold = "not held - half or fewer slowed in radius";
-			return false;
+			return HoldForSlow("not held - half or fewer slowed in radius when the stun lands", false);
+		}
+
+		// The condition on every hold: only suspend Holy while some enemy in radius can be stunned once
+		// more. Holding keeps a stun for a moment when the stream is not already thinned; once every
+		// chain is used up there is nothing left to keep, and yielding the GCD trades an area cast for
+		// a single-target dot without buying anything at all.
+		SurveyStuns(radius, out _, out var headroom);
+		if (!headroom)
+		{
+			return HoldForSlow("released - nothing in radius can be stunned any more", false);
 		}
 
 		// And only while what is left is still manageable. The share says the stream is being
@@ -108,8 +102,7 @@ public sealed partial class WHM_Reborn : WhiteMageRotation
 		// party being held steady never trips this however large the pack.
 		if (ObjectHelper.AnyPartyMemberFallingWithinHealWindow())
 		{
-			_holySlowHold = "released - a party member is falling";
-			return false;
+			return HoldForSlow("released - a party member is falling", false);
 		}
 
 		// The old sum is kept as an optional ceiling for whoever wants one, and defaults to off.
@@ -120,14 +113,43 @@ public sealed partial class WHM_Reborn : WhiteMageRotation
 			_ = SurveyHostileOutput(radius, out var output);
 			if (output > HoldHolyMaxHostileOutput)
 			{
-				_holySlowHold = "released - enemy output above the set ceiling";
-				return false;
+				return HoldForSlow($"released - enemy output above the set ceiling of {HoldHolyMaxHostileOutput}", false);
 			}
 		}
 
-		_holySlowHold = "held - pack slowed";
-		return true;
+		return HoldForSlow("held - pack slowed", true);
 	}
+
+	// The time until a Holy begun with the next GCD has its stun on the enemies: the GCD, the cast, and the delay the
+	// session has measured between the hit and the stun.
+	private static float HolyStunLandsIn(IBaseAction holy) => holy.Info.NeededStatusMargin + StunWatch.LandingDelay(holy.ID);
+
+	// Asked every frame; the trace gets a line when a hold begins, when it ends and why, and when something other than the
+	// slow itself releases Holy into a slowed pack - the cap above all, which no other line shows. An answer that swings
+	// back within a GCD writes nothing, or a member on the edge of falling would fill the trace.
+	private bool HoldForSlow(string outcome, bool hold)
+	{
+		if (outcome != _holySlowHold)
+		{
+			var now = DateTime.Now;
+			if ((hold || _holdsForSlow || outcome.StartsWith("released", StringComparison.Ordinal)) && outcome != _slowTraced
+				&& (outcome != _slowTracedBefore || (now - _slowTracedAt).TotalSeconds > DataCenter.DefaultGCDTotal))
+			{
+				DefenseTrace.Line("White Mage, Holy and the slow: " + outcome);
+				(_slowTracedBefore, _slowTraced, _slowTracedAt) = (_slowTraced, outcome, now);
+			}
+
+			_holySlowHold = outcome;
+		}
+
+		_holdsForSlow = hold;
+		return hold;
+	}
+
+	private bool _holdsForSlow;
+	private string? _slowTraced;
+	private string? _slowTracedBefore;
+	private DateTime _slowTracedAt;
 
 	/// <inheritdoc/>
 	public override void DisplayRotationStatus()
@@ -168,18 +190,28 @@ public sealed partial class WHM_Reborn : WhiteMageRotation
 	/// </remarks>
 	private bool ShouldHoldHolyForBarrier()
 	{
-		if (!HoldHolyForBlackestNight)
+		var hold = HoldHolyForBlackestNight && BarrierOutlastsHolyStun();
+		if (hold != _holdsForBarrier)
 		{
-			return false;
+			DefenseTrace.Line("White Mage, Holy and The Blackest Night: "
+				+ (hold ? "held - the barrier outlasts the landing of the stun" : "free again"));
+			_holdsForBarrier = hold;
 		}
 
+		return hold;
+	}
+
+	private bool _holdsForBarrier;
+
+	private bool BarrierOutlastsHolyStun()
+	{
 		// Group pulls only: in a boss fight the rule does not apply.
 		// There the damage arrives as scripted single hits that break the barrier on their own
 		// whatever the stun does, so holding Holy would give up its damage for a reward that is not
 		// at risk. Counted in Holy's radius, as the setting states: the stun reaches only what the
 		// cast hits, and enemies beyond it are no pack whose stream it would cut.
-		var radius = HolyIiiPvE.EnoughLevel ? HolyIiiPvE.Info.EffectRange : HolyPvE.Info.EffectRange;
-		var inRadius = SurveyStuns(radius, out _, out _, out var headroom);
+		var holy = HolyIiiPvE.EnoughLevel ? HolyIiiPvE : HolyPvE;
+		var inRadius = SurveyStuns(holy.Info.EffectRange, out _, out _, out var headroom);
 		if (inRadius < StretchHolyMinHostiles || !headroom)
 		{
 			return false;
@@ -191,7 +223,7 @@ public sealed partial class WHM_Reborn : WhiteMageRotation
 			return false;
 		}
 
-		var cast = HolyIiiPvE.EnoughLevel ? HolyIiiPvE.Info.CastTime : HolyPvE.Info.CastTime;
+		var lands = HolyStunLandsIn(holy);
 		foreach (var member in party)
 		{
 			if (member == null || !member.IsJobCategory(JobRole.Tank))
@@ -201,7 +233,7 @@ public sealed partial class WHM_Reborn : WhiteMageRotation
 
 			// isFromSelf false: the barrier belongs to the dark knight, not to this healer.
 			if (member.HasStatus(false, StatusHelper.FullAbsorbRewardStatus)
-				&& !member.WillStatusEnd(cast, false, StatusHelper.FullAbsorbRewardStatus))
+				&& !member.WillStatusEnd(lands, false, StatusHelper.FullAbsorbRewardStatus))
 			{
 				return true;
 			}

@@ -135,10 +135,9 @@ public partial class CustomRotation
 	/// </param>
 	/// <param name="allStunned">True when every hostile inside the radius is currently stunned.</param>
 	/// <param name="headroom">
-	/// True when at least one of them is not stunned and could still be stunned
-	/// (<see cref="StunWatch.CanStillBeStunned"/>). The game shows the halving of repeated stuns as no
-	/// status, so the immunity it ends in is what the fight has shown: a stun reported as resisted, or
-	/// a stunning action that hit without stunning (A272).
+	/// True when at least one of them could be stunned once more (<see cref="StunWatch.CanStillBeStunned"/>), whether
+	/// or not it is stunned now: a stun put into a running one spends an application all the same. The game shows the
+	/// halving of repeated stuns as no status, so the end of the chain is what the fight has shown (A272, A1267).
 	/// </param>
 	/// <returns>How many hostiles were inside the radius. Zero means neither flag says anything.</returns>
 	protected static int SurveyStuns(float radius, out bool allStunned, out bool headroom)
@@ -218,10 +217,8 @@ public partial class CustomRotation
 			{
 				Stunned++;
 			}
-			else if (StunWatch.CanStillBeStunned(hostile))
-			{
-				Headroom = true;
-			}
+
+			Headroom |= StunWatch.CanStillBeStunned(hostile);
 		}
 	}
 
@@ -232,14 +229,14 @@ public partial class CustomRotation
 		public void Count(IBattleChara hostile) => Output += HostileOutputPercent(hostile);
 	}
 
-	private struct StatusTally(StatusID[] statuses) : IHostileTally
+	private struct StatusTally(StatusID[] statuses, float outlasts) : IHostileTally
 	{
 		public int Carrying;
 
 		public void Count(IBattleChara hostile)
 		{
 			// Any source counts, as with stuns: what matters is the state of the enemy, not who put it there.
-			if (hostile.HasStatus(false, statuses))
+			if (hostile.HasStatus(false, statuses) && (outlasts <= 0f || !hostile.WillStatusEnd(outlasts, false, statuses)))
 			{
 				Carrying++;
 			}
@@ -377,8 +374,15 @@ public partial class CustomRotation
 	/// <param name="carrying">How many hostiles inside the radius carry one.</param>
 	/// <returns>How many hostiles were inside the radius. Zero means the count says nothing.</returns>
 	protected static int SurveyHostileStatus(float radius, StatusID[] statuses, out int carrying)
+		=> SurveyHostileStatus(radius, statuses, 0f, out carrying);
+
+	/// <summary>
+	/// As <see cref="SurveyHostileStatus(float, StatusID[], out int)"/>, counting only a status that still runs
+	/// <paramref name="outlasts"/> seconds from now: for a rule whose action takes effect that much later.
+	/// </summary>
+	private protected static int SurveyHostileStatus(float radius, StatusID[] statuses, float outlasts, out int carrying)
 	{
-		var tally = new StatusTally(statuses);
+		var tally = new StatusTally(statuses, outlasts);
 		var inRange = SurveyHostiles(radius, ref tally);
 		carrying = tally.Carrying;
 		return inRange;

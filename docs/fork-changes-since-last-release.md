@@ -333,3 +333,6 @@ What this release changes in the fight. For the whole distance from upstream, se
   ground never counts by name.
 - "Skip mitigation for small area casts" now covers gaze attacks: whoever looks away takes nothing, so Temperance, Reprisal, Addle and
   the like no longer go out for one.
+- White Mage: Holy now also waits for The Blackest Night and for Arm's Length while the pack already stands in a stun, and it goes out
+  again about two seconds before the barrier or the Slow ends, so its stun lands right behind it. After three stuns on every enemy it is
+  no longer held back.

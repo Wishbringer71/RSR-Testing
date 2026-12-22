@@ -300,6 +300,13 @@
   "match": "area defence -> .+ \\| flags DefenseArea \\| cast [^|]+#(?:41082|50102) by [^|]+\\| area hit"
  },
  {
+  "id": "holy-slow-hold-reasoned",
+  "archive": "A1267",
+  "kind": "present",
+  "situation": "White Mage, Holy and the slow:",
+  "match": "Holy and the slow: (?:held - pack slowed|released - )"
+ },
+ {
   "id": "bell-follow-up-not-chosen",
   "archive": "A1207",
   "kind": "absent",

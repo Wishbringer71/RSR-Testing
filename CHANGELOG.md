@@ -28,6 +28,13 @@ answer this: with `Burst automatically` on (the default) it is always true.
 BossMod neither moving the player nor forbidding the spot, and no hit to dodge landing within a GCD. Ask it before a buff
 that raises damage for some seconds; it answers for this moment, not for the buff's whole time.
 
+### Behaviour change in RotationSolver: `SurveyStuns` and `StunWatch`
+
+`headroom` of `CustomRotation.SurveyStuns` is now true when an enemy in the radius can be stunned once more, whether or
+not it is stunned at the moment; before, a stunned enemy did not count. `StunWatch.CanStillBeStunned` answers no once
+three stuns have hit an enemy, and a stun the game reports as without effect no longer counts as immunity.
+`StunWatch.StunLeft` includes the time a stun still takes to land, and `StunWatch.Applications` counts stuns in flight.
+
 ## 7.5.8.25+wsh1
 
 No public or protected member of a public type was added, changed or removed. Four changes alter behaviour that a

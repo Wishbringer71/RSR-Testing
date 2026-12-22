@@ -39793,6 +39793,32 @@ Schaden einstecken muss. Konzept 21, K8, *Stärkung nur, wo sie wirkt* (Z63); Ko
 - *Prüfgrad:* Messung, Compile; Laufzeit offen.
 - *Vorhersage:* `gaze-not-mitigated`: keine Flächenabwehr-Aktion auf Tachi: Gekko oder Petrifaction #50102.
 
+### A1267 · Sanctus: Betäubbarkeit am Kampf gemessen, Rückhaltung bis zur Landung der Betäubung (22.12.2026)
+
+- *Anlass:* seine Frage vom 22.12.2026, ob Sanctga The Blackest Night, Abtausch und Reflexion noch beachtet; TODO
+  „Spielraum der Betäubung: ein betäubter Gegner zählt als nicht mehr betäubbar“.
+- *Messung (26 Mitschnitte):* 1.480 eigene Sanctga ab drei Gegnern. Unter einer Barriere 23, davon 7 mit Betäubung, 2
+  mit Landung in der Barriere (05.12. 11:40:32, 12.12. 12:11:04). In ein mehrheitlich verlangsamtes Rudel 58, davon 40
+  mit Betäubung, 35 dieser 40 über einer Gegnerleistung von 300.
+- *Ursachen:* (1) In seiner Konfiguration vom 16.12.2026 steht „Extra cap on total enemy output“ auf 300; damit gibt
+  der Deckel fast jedes verlangsamte Rudel frei. Seine Einstellung, nicht geändert. (2) Ein betäubter Gegner zählte
+  nicht als betäubbar. (3) Effektart 20 („ohne Wirkung“, 613 Treffer, immer unter laufender Betäubung) las RSR als
+  Treffer ohne Betäubung und damit als Immunität. (4) Die Zahl der Anwendungen wurde aus Restzeit plus Zeit seit dem
+  Treffer berechnet; mit 2,4 s bis zur Landung ergab das stets die erste. (5) Beide Rückhaltungen fragten nach dem Ende
+  des Wirkens statt nach der Landung.
+- *Folge:* Konzept 08, „Was der Kampf über die Betäubbarkeit zeigt“ und „Wozu die Aussetzbedingungen da sind“; Konzept
+  10, „Die Gegenrichtung: der Weißmagier hält Sanctus zurück“. `StunWatch` neu gefasst, `headroom` heißt noch einmal
+  betäubbar, die Restzeit von Verlangsamung und Barriere gilt gegen die Landung. Leser mit geprüft: Barrierenregel des
+  Dunkelritters, Zauberstopp, Blaumagier, Beastmaster.
+- *Reflexion:* nie gebaut, bleibt so: Der Gewinn ist höchstens 0,7 s Gegnerstrom, der Preis hebt ihn auf (Konzept 08,
+  „Reflexion hält Sanctus nicht zurück“).
+- *Berichtigt:* A272 hielt fest, das Spiel melde nicht jeden immunen Gegner; über 12.417 Treffer von Sanctus trug jeder
+  eine Meldung, der vermeintliche Rest war Effektart 20.
+- *Gegenprobe:* Zählung in 998 von 12.403 Treffern falsch, vorher in 1.926.
+- *Prüfgrad:* Messung, Nachrechnung der Zählung an den Mitschnitten, Compile; Laufzeit offen.
+- *Vorhersage:* `holy-slow-hold-reasoned`: In einem Pull mit Abtausch und Weißmagier steht je verlangsamtem Rudel eine
+  Zeile mit „held“ oder dem Grund der Freigabe; mit dem Deckel auf 300 nennt sie den Deckel.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

@@ -286,7 +286,8 @@ public static partial class Watcher
 	}
 
 	// What a set did to stuns, target by target, for StunWatch: a stun put on, a stun the game reports as
-	// fully resisted, and damage - an action that stunned before and now only damages has met immunity.
+	// fully resisted, one it reports as without effect while a longer stun runs, and damage - an action that
+	// stunned before and now only damages has met immunity.
 	private static void ObserveStuns(ActionEffectSet set)
 	{
 		if (set.Action is not { } action || set.TargetEffects.Length == 0)
@@ -297,7 +298,7 @@ public static partial class Watcher
 		List<StunWatch.Observation>? found = null;
 		foreach (var effect in set.TargetEffects)
 		{
-			bool applied = false, resisted = false, damaged = false;
+			bool applied = false, resisted = false, outlasted = false, damaged = false;
 			effect.ForEach(e =>
 			{
 				if (e.value == (uint)StatusID.Nightmare && e.type is (ActionEffectType.ApplyStatusEffectTarget
@@ -316,6 +317,10 @@ public static partial class Watcher
 				{
 					resisted = true;
 				}
+				else if (e.type == ActionEffectType.StatusNoEffect && IsStun(e.value))
+				{
+					outlasted = true;
+				}
 				else if (IsDamageEntry(e.type))
 				{
 					damaged = true;
@@ -324,7 +329,7 @@ public static partial class Watcher
 
 			if (applied || resisted || damaged)
 			{
-				(found ??= []).Add(new StunWatch.Observation(effect.TargetID, applied, resisted, damaged));
+				(found ??= []).Add(new StunWatch.Observation(effect.TargetID, applied, resisted, outlasted, damaged));
 			}
 		}
 

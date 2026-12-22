@@ -3382,6 +3382,16 @@
    "status": "exception",
    "loop": "A1262",
    "reason": "Scatter of the delay from a marker to its hit: 119 of 145 pairs of marker and action scatter by at most 0.14 s, the next by 0.31 s (26 logs up to 2026-12-22); a property of network and client tick the game gives no value for."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/StunWatch.cs",
+   "code": "private const int StunsUntilImmune = 3;",
+   "values": [
+    "3"
+   ],
+   "status": "exception",
+   "loop": "A1267",
+   "reason": "The game states neither the count nor the immunity; after a landed stun of 1 s, the third of Holy's, 1,579 of 1,581 further hits over 26 logs were resisted, and The Balance sums the chain to 4 + 2 + 1 s. A stun that lands all the same starts the count anew."
   }
  ]
 }

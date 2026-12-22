@@ -21,7 +21,8 @@ BossMod-Module) die Rotation des Beastmasters, die Wahl der Begleiter und den Ze
 
 Nach dem Beastmaster-Block folgt „Uploads vom 22.12.2026: acht ACT-Mitschnitte und die Spur des Plugins auswerten“ (sein Auftrag, 22.12.2026); was
 sie zum Beastmaster zeigt, gehört in den Vorrang. Danach „Upstream-Sync vom 22.12.2026 mit Analyse, Audit und
-Code-Review“ (sein Auftrag, 22.12.2026).
+Code-Review“ (sein Auftrag, 22.12.2026), dann „Zielwahl im Rudel: DoTs von hoher zu niedriger Gesundheit, darunter der
+Schwächste zuerst“ (sein Auftrag, 22.12.2026).
 
 Danach die technische Schuld, soweit ihre Auflösungsbedingung erfüllt ist; was auf Daten wartet, steht unter „Warten auf Daten oder Fremde“.
 
@@ -131,15 +132,6 @@ trotzdem an den Tankbuster, und der folgende Raidwide trifft jedes Mitglied ohne
 Ort: Rückhaltung der Gegner-Debuffs (`HoldReprisalForRaidwide`), Bedingung „gedeckt“.
 Nächster Schritt: Bedingung „gedeckt“ am Getroffenen lesen, auf der Ebene aller Rollen; dann Code.
 Konzept 08, „Gegner-Debuffs am Tankbuster und am Raidwide“.
-
-### Spielraum der Betäubung: ein betäubter Gegner zählt als nicht mehr betäubbar · N
-
-Steht ein verlangsamtes Rudel oder ein Rudel unter The Blackest Night ganz in einer Betäubung, endet die Rückhaltung
-von Sanctus; der nächste Sanctus fällt in die laufende Betäubung, überschreibt sie und nimmt der Barriere den Strom.
-Ort: `SurveyStuns` (`headroom`), `ShouldHoldHolyWhilePackSlowed`, `ShouldHoldHolyForBarrier`, Barrierenregel des
-Dunkelritters.
-Nächster Schritt: Spielraum als „mindestens ein Gegner im Wirkbereich nicht immun“ messen; dann Code.
-Konzept 08, „Wozu die Aussetzbedingungen da sind“; Konzept 10, „Die Gegenrichtung: der Weißmagier hält Sanctus zurück“.
 
 ### Heilzielwahl: Anteil 0 schneidet die Restzeit ab · N
 
@@ -420,6 +412,27 @@ Nächster Schritt: Loop je Sperre über alle Inhalte (Wirkung einer zu frühen u
 Konzept 03, „Die korrigierte Restzeit der Gruppe“.
 
 ## Offene Arbeit
+
+### Zielwahl im Rudel: DoTs von hoher zu niedriger Gesundheit, darunter der Schwächste zuerst · N
+
+Sein Vorschlag (22.12.2026), auf Sinn zu prüfen: Stehen genug Gegner für Flächenangriffe, legt der Heiler in den
+Zwischen-GCDs DoTs von hoher zu niedriger Gesundheit und erneuert sie dann, damit möglichst lange viele Gegner leben und
+die Fläche viele trifft; stehen weniger, wird der mit der geringsten Gesundheit zuerst bekämpft. Seine Frage dazu, ob
+ein Gedankenfehler darin steckt.
+Ort: Zielwahl der DoTs und der Einzelangriffe für alle Rollen (`ActionTargetInfo`), Heiler zuerst.
+Nächster Schritt: Ist-Verhalten am Code erheben; Modell mit Gesamtschaden, Pulldauer und Schaden auf den Tank, darin die
+Restlebenszeit gegen die Laufzeit des DoTs; Gegenprobe an den Mitschnitten; Antwort an ihn, dann Konzept und Code.
+Konzept 08, „Aktionen mit doppelter Wirkung“.
+
+### Gemeldeter Schaden der Gruppe: Heilung liest die angezeigte Gesundheit · N
+
+Ein Treffer auf ein Mitglied ist im Median 0,58 s vor dem Fall seiner angezeigten Gesundheit gemeldet; RSR liest die
+Meldung nur für den Spieler selbst. Die Heilung kommt um diese Zeit später, und Benediktion oder eine Lilie gehen an
+Mitglieder, die laut Meldung schon verloren sind (26 Mitschnitte: 15 Heilungen nach einem gemeldeten tödlichen Treffer,
+5 davon retteten, 10 nicht).
+Ort: `GetPartyMemberHPRatio`, `ReportedDamage`.
+Nächster Schritt: Loop in Konzept 09, dann Code.
+Konzept 09, „Ein gemeldeter Treffer, der tötet“.
 
 ### Uploads vom 22.12.2026: acht ACT-Mitschnitte und die Spur des Plugins auswerten · N
 

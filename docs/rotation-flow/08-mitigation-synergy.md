@@ -47,7 +47,7 @@ Beobachter ist dafür nicht nötig; die Regeln, die darauf aufsetzen, erben die 
 | Messung: `SurveyStuns`, `SurveyHostileStatus`, `StatusHelper.StunStatus` und `SlowStatus` | umgesetzt in `CustomRotation_OtherInfo` und `StatusHelper` |
 | Aussetzbedingung aus dem **Betäubungsgrund**, hinter `StretchHolyStun` (Standard an) | umgesetzt (`WHM_Reborn.ShouldStretchHolyStun`) |
 | Aussetzbedingung aus dem **Mitigationsgrund** — eine fremde Minderung trägt bereits | umgesetzt (`WHM_Reborn.ShouldHoldHolyWhilePackSlowed`, Standard an) |
-| **Stunbarkeit** als Bedingung über allen drei Aussetzregeln | umgesetzt (`headroom` aus `SurveyStuns`; bei der Streckung laufende oder frische Betäubung aus `WHM_Reborn.LongestStunInRadius`); Defekt: ein betäubter, noch nicht immuner Gegner zählt nicht als betäubbar – steht ein Rudel ganz in einer Betäubung, endet die Rückhaltung, und der nächste Sanctus überschreibt die Betäubung (TODO, „Spielraum der Betäubung: ein betäubter Gegner zählt als nicht mehr betäubbar“; „Wozu die Aussetzbedingungen da sind“) |
+| **Stunbarkeit** als Bedingung über allen drei Aussetzregeln | umgesetzt (`headroom` aus `SurveyStuns`: mindestens ein Gegner im Wirkbereich kann nach allem, was der Kampf gezeigt hat, noch einmal betäubt werden, auch einer, der gerade steht; bei der Streckung laufende oder frische Betäubung aus `WHM_Reborn.LongestStunInRadius`; „Wozu die Aussetzbedingungen da sind“) |
 | **Heilung vor Minderung** (Vorgabe 2) | die Reihenfolge im Einschiebeplatz umgesetzt (Heilung vor Abwehr); die Bedingung „gemindert nur, wo die Heilung nicht reicht“ fehlt außer unter The Blackest Night (TODO, „Heilung vor Minderung: Minderung ohne Bedingung, dass die Heilung nicht reicht“; „Der Verbraucher: vorausberechnete Gesundheit statt zweiter Mechanismus“) |
 | Aussetzbedingung als **Anteil** der verlangsamten Gegner, mit Mindestzahl | umgesetzt (`HoldHolyMinSlowedHostiles`, Standard 3) |
 | **Schranke** der Aussetzregel: der Rest muss bewältigbar sein | umgesetzt und **gemessen statt gesetzt**: `AnyPartyMemberFallingWithinHealWindow`; `HoldHolyMaxHostileOutput` bleibt als optionaler Deckel, Standard 0 = aus |
@@ -78,7 +78,7 @@ die Regel als gebaut, ohne Beobachtung im Spiel; „Modell“: an einem Rechenmo
 | V1 | Strecken statt stapeln (A90) | nach einer Auslöseraktion ruht die übrige eigene Abwehr, bis deren Wirkung ausläuft; der Weißmagier schiebt nach einem Sanctus einen anderen Zauber ein, solange dessen Betäubung noch liefe | „Die Stufen“, Zeile „Streckungsbaustein“; „Der Einschub nach dem Sanctus“ | umgesetzt; Größenordnung als Modell („Warum die Streckung richtig ist“) | keiner für die Streckung der Abwehr; Einschub siehe S1 |
 | V2 | Heilung vor Minderung | im selben Einschiebeplatz geht die Heilfähigkeit vor der Abwehr; unter The Blackest Night keine Minderung; gemindert wird nur, wo die Heilung nicht reicht | „Der Verbraucher: vorausberechnete Gesundheit statt zweiter Mechanismus“, Absatz „Heilung vor Minderung gilt im selben Platz“ | Reihenfolge umgesetzt; die Bedingung „nur, wo die Heilung nicht reicht“ fehlt (TODO, „Heilung vor Minderung: Minderung ohne Bedingung, dass die Heilung nicht reicht“) | keiner |
 | V3 | Die Barriere zählt im Zähler, nicht im Nenner | die Überlebensfrage rechnet die Barriere ein, die Heilschwelle nicht | Absatz „Eine Barriere gehört in den Zähler, nicht in den Nenner“ | umgesetzt | keiner |
-| V4 | Ausgesetzt wird nur bei Stunbarkeit (A90) | jede Aussetzregel des Sanctus gilt nur, solange ein Gegner im Wirkbereich noch betäubt werden kann | „Die Aussetzregeln des Sanctus (Weißmagier)“ | umgesetzt; Defekt: ein betäubter, noch nicht immuner Gegner zählt als nicht mehr betäubbar (TODO, „Spielraum der Betäubung: ein betäubter Gegner zählt als nicht mehr betäubbar“) | keiner außer der Zeile zum Einschub (S1) |
+| V4 | Ausgesetzt wird nur bei Stunbarkeit (A90) | jede Aussetzregel des Sanctus gilt nur, solange ein Gegner im Wirkbereich noch betäubt werden kann | „Die Aussetzregeln des Sanctus (Weißmagier)“ | umgesetzt; ein gerade betäubter Gegner zählt als betäubbar, solange seine Kette nicht aufgebraucht ist | keiner außer der Zeile zum Einschub (S1) |
 | V5 | Das Mittel nach der Größe des Treffers, nicht nach seiner Verfügbarkeit | der Anteil des Mittels erreicht den Anteil des Treffers, ohne ihn zu übertreffen; für Flächen zurückgebaut, weil kein Job zwei Barrieren zur Wahl hält (A118); für Tankbuster trägt es der Plan des Tanks | „Die Antwort auf einen eingehenden Treffer“; Konzept 09, „Gemessener Tankbuster: das geringste Mittel“ | umgesetzt für Tankbuster | Konzept 09 |
 
 *Die übrigen Regeln:*
@@ -2529,18 +2529,11 @@ strecken und nichts mehr zu sparen - dann ist das Aussetzen sinnfrei und kostet 
 Bedingung je Regel verschieden. Beim Einschub hält Sanctus nur, solange im Wirkradius eine Betäubung läuft oder der eben
 gelandete Sanctus einen Gegner betäubt hat („Warum die Bedingung so lautet, wie sie lautet“). Beim Aussetzen bei fremder
 Drosselung, beim Aussetzen für The Blackest Night und in der Barrierenregel des Dunkelritters gilt `headroom` aus
-`SurveyStuns`: Mindestens ein Gegner im Wirkbereich ist weder betäubt noch immun. Der Einschub braucht das andere Maß,
-weil er eine laufende Betäubung streckt: Unmittelbar nach einem Sanctus, der alle betäubt hat, ist `headroom` falsch,
-und der Einschub griffe in der Lage, für die er gebaut ist, nie. Bei den anderen Regeln weicht `headroom` von seiner
-Bedingung ab: Ein betäubter, noch nicht immuner Gegner kann weiter betäubt werden, zählt aber nicht. Steht ein
-verlangsamtes Rudel oder ein Rudel unter der Barriere ganz in einer Betäubung, endet die Rückhaltung, und der nächste
-Sanctus fällt in die laufende Betäubung, die er überschreibt (*Offen, mit Preis*, TODO,
-„Spielraum der Betäubung: ein betäubter Gegner zählt als nicht mehr betäubbar“: Konstruktion: Spielraum heißt,
-mindestens ein Gegner im Wirkbereich ist nicht immun; Preis: der Flächenzauber wartet, bis die laufende Betäubung endet
-– das ist der Zweck der Rückhaltung). Immun heißt, was der Kampf gezeigt hat (`StunWatch`, A272): eine Betäubung, die
-das Spiel als widerstanden meldet, oder eine betäubende Aktion, die traf, ohne zu betäuben. Die Abnahme nach jeder
-Anwendung zeigt das Spiel nicht als Status; „Stun Resistance" (39, 1349) ist die Dauerimmunität bestimmter Gegner
-(xivapi).
+`SurveyStuns`: Mindestens ein Gegner im Wirkbereich kann noch einmal betäubt werden. Ob er gerade steht, ist dafür ohne
+Belang – ein betäubter Gegner mit Rest in seiner Kette ist betäubbar, und ein Sanctus in seine Betäubung nähme genau
+die Anwendung weg, die gespart werden soll. Der Einschub braucht das andere Maß, weil er fragt, wie lange die laufende
+Betäubung noch trägt, nicht ob es eine weitere gibt. Woran die Betäubbarkeit gemessen wird: „Was der Kampf über die
+Betäubbarkeit zeigt“.
 
 **Zweite Bedingung beim Aussetzen bei fremder Drosselung: der verbleibende Strom muss bewältigbar sein.** Der Anteil
 sagt, dass gedrosselt wird - er sagt nicht, dass der Rest durchzuheilen ist. Drei Gegner bei voller Leistung trägt ein
@@ -2561,8 +2554,82 @@ in der das Strecken der Drosselung am meisten bringt — eine Schwelle auf die G
 die den Tank umbringen, sind die Lage, in der es nichts bringt — eine solche Schwelle gäbe dort frei. Das Maß wiese in
 beiden Fällen in die falsche Richtung, weil es die Gegnerseite misst statt der eigenen.
 
+**Gefragt wird, wann die Betäubung landet, nicht wann der Zauber beginnt.** Zwischen dem Ende des Zaubers und der
+Betäubung liegen gemessen 2,41 s im Median (5. bis 95. Perzentil 2,14 bis 2,93 s; 26 Mitschnitte, alle Weißmagier). Ein
+Sanctus, der begonnen wird, solange Verlangsamung oder Barriere noch laufen, betäubt also erst GCD-Rest, Wirkzeit und
+diese Verzögerung später. Beide Rückhaltungen vergleichen deshalb die Restzeit dessen, worauf sie warten, mit diesem
+Zeitpunkt: Ein Gegner zählt als verlangsamt, wenn seine Verlangsamung die Landung überdauert, und eine Barriere hält
+Sanctus nur, wenn sie die Landung überdauert. *Wirkung:* Der Flächenzauber kommt gut zwei Sekunden früher zurück, meist
+einen GCD, und die Betäubung schließt an das Ende der Verlangsamung an, statt eine Lücke mit vollem Schadensstrom zu
+lassen. Die Verzögerung misst `StunWatch.LandingDelay` in der laufenden Sitzung je Aktion (kürzeste Landung unter den
+Zielen des letzten Zaubers); vor der ersten Messung zählt sie null, dann wartet Sanctus wie ohne sie bis zum Ende des
+Wirkens. *Preis:* Landet eine Betäubung früher als zuletzt gemessen, fallen bis zu 0,8 s von ihr in den Rest der
+Verlangsamung.
+
 *Der Deckel:* Die beiden Eckwerte stammen vom Auftraggeber (300 tragbar, 900 aussichtslos); ein Wert dazwischen ist kein
 Messergebnis. Deckel und Grund, warum er bleibt: „Die Aussetzbedingung ist ein Anteil, mit Schranke“.
+
+### Was der Kampf über die Betäubbarkeit zeigt
+
+Die Abnahme nach jeder Anwendung zeigt das Spiel nicht als Status; „Stun Resistance" (39, 1349) ist die Dauerimmunität
+bestimmter Gegner (xivapi). Sichtbar ist sie an der Meldung jedes Treffers und an der Länge der Betäubung in der
+Statusliste. Gemessen an jedem Sanctus und Sanctga aller Weißmagier in 26 Mitschnitten (12.417 Treffer auf Gegner,
+22.12.2026), jede Meldung trägt genau einen Eintrag zur Betäubung:
+
+| Meldung des Spiels | Treffer | Bedeutung | Folge in `StunWatch` |
+|---|---|---|---|
+| Status angelegt (Effektart 14) | 3.739 | die Betäubung kommt | eine Anwendung mehr |
+| Status widerstanden (55) | 8.051 | immun | immun, bis wieder eine anschlägt |
+| Status ohne Wirkung (20) | 613 | eine laufende Betäubung ist länger als die neue; bei jedem dieser Treffer lief eine | nichts: Die Anwendung zählt nicht, der Gegner ist nicht immun |
+| Ziel unverwundbar (7) | 14 | keine Aussage | nichts |
+
+- **„Ohne Wirkung“ ist keine Immunität.** Nach einem solchen Treffer legte der nächste Sanctus wieder an, und zwar mit
+  der Dauer, die vor ihm gegolten hätte (4 s, wirkungslos, 2 s). Läse die Regel diese Meldung als „traf, ohne zu
+  betäuben“, gälte ein ganzes Rudel als immun, sobald ein zweiter Sanctus in die erste Betäubung fällt, und Sanctga wäre
+  für den Rest der Verlangsamung und der Barriere frei.
+- **Nach der dritten Betäubung ist Schluss.** Auf eine gelandete Betäubung von 1 s folgte in 1.579 von 1.581 Treffern
+  „widerstanden“; der späteste lag 34,6 s danach. Die Kette ist damit nach drei Anwendungen aufgebraucht (4 + 2 + 1 s;
+  dieselbe Summe nennt The Balance, „Die Größenordnung“), und `StunWatch.CanStillBeStunned` verneint ab der dritten,
+  ohne erst einen Sanctus daran zu verlieren. Ohne diese Zählung hielte die Regel ein verlangsamtes Rudel weiter
+  zurück, das nichts mehr zu sparen hat: Solange kein Sanctus fällt, meldet auch niemand die Immunität.
+- **Zwei Anwendungen im Flug.** Kommt der zweite Treffer, bevor die erste Betäubung gelandet ist, bekommt er noch die
+  volle Dauer (4 s, 4 s, dann 1 s). Die Länge richtet sich nach dem, was beim Treffer schon gelandet war; gezählt werden
+  beide.
+- **Die Zählung berichtigt sich an der Länge.** Erscheint die Betäubung in der Statusliste, nennt ihre volle Länge die
+  Nummer der Anwendung (Grunddauer durch Länge). Gelesen wird sie im Augenblick der Landung; die Zeit seit dem Treffer
+  gehört nicht dazu, sonst käme eine Betäubung von 2 s auf 4,4 s und gälte als erste.
+
+*Gegenprobe über dieselben Mitschnitte:* Vor jedem Treffer gefragt, ob er noch betäubt, irrt die Zählung in 998 von
+12.403 Fällen; die Lesart „alles außer angelegt ist immun“ irrt in 1.926. Die falsche Immunität, die eine Rückhaltung zu
+früh beendet, sinkt von 535 auf 250 Fälle – übrig bleiben Gegner, deren Immunität geendet hatte.
+
+*Falsifikation.* (1) *Kein Defekt:* Widerlegt – von 58 eigenen Sanctga in ein mehrheitlich verlangsamtes Rudel legten 40
+eine Betäubung an, von 23 unter einer Barriere 7. (2) *Die Zählung sperrt zu früh, weil die Immunität endet:* Dann hält
+sie Sanctga nur nicht mehr zurück; er fällt, und schlägt er an, beginnt die Zählung neu. (3) *Ausgeliefert, und nichts
+ändert sich:* Ja, solange der Deckel „Extra cap on total enemy output“ auf einem Wert steht, den jedes Rudel
+überschreitet: 35 der 40 Fälle lagen über 300 („Die Aussetzbedingung ist ein Anteil, mit Schranke“). Die Spur nennt je
+Rückhaltung Beginn, Ende und Grund, auch die Freigabe durch den Deckel.
+
+### Reflexion hält Sanctus nicht zurück
+
+Eine Regel wie bei der Verlangsamung – Sanctus wartet, solange das Rudel Reprisal trägt – gibt es nicht, weil sie im
+Kampf nichts brächte:
+
+- *Nutzen, im besten Fall:* Reprisal nimmt 10 % des Schadens. Die ganze Kette von 7 s darin kostet 0,7 s vollen
+  Gegnerstrom; mehr ist durch Warten nicht zu gewinnen.
+- *Preis:* Der Weißmagier trägt gemessen 18 % des Gruppenschadens im Pull (Median aus 598 Fenstern von 10 s ab einem
+  Sanctga auf mindestens drei Ziele, 20 % bei fünf Zielen). Fünf Gegner, 15 s gehalten, Dia auf jeden, dann Glare, bei
+  25 s Restdauer des Rudels: rund 20 % seines Schadens weniger, der Pull dauert rund 0,6 s länger [Schätzung:
+  Blattpotenzen 150 je Ziel, 85 je Dia-Schlag, 350; gleichmäßiger Verlauf]. Das hebt den Gewinn auf.
+- *Dazu verliert das Warten Wirkung:* Die Betäubung ist so viel wert, wie Gegner noch stehen. Fällt in den 15 s einer
+  von fünf, trägt die spätere Kette 20 % weniger – doppelt so viel, wie Reprisal nimmt. Stirbt das Rudel vor dem Ende
+  der Kette, verfällt der Rest ganz.
+- *Gegenthese:* Dieselbe Rechnung träfe die Verlangsamung. Sie nimmt mit rund 17 % der Angriffsrate mehr als die Hälfte
+  mehr als Reprisal, und das Warten dort ist seine Vorgabe; der Vergleich zeigt, dass Reprisal darunter liegt, nicht
+  dass die Verlangsamung falsch ist.
+
+Von 1.480 eigenen Sanctga auf mindestens drei Gegner fielen 237 in ein Rudel, das mehrheitlich Reprisal trug; 132 davon
+legten eine Betäubung an. Das ist gewollt.
 
 ### Die Aussetzbedingung ist ein Anteil, mit Schranke
 
@@ -2599,7 +2666,8 @@ unverändert, was sie immer gemessen haben; ihre Faktoren stammen aus den Wirkte
 Nicht-Minderung über die Angriffsrate umgerechnet (C57).
 
 *Warum sie nicht ganz entfällt:* Sie ist eine gespeicherte Nutzereinstellung. Sie zu entfernen
-verwürfe einen Wert, den der Auftraggeber möglicherweise gesetzt hat, und die Rechnung selbst ist
+verwürfe einen gesetzten Wert – in seiner Konfiguration vom 16.12.2026 steht 300, womit die Rückhaltung ab vier
+Gegnern praktisch nie greift („Was der Kampf über die Betäubbarkeit zeigt“) –, und die Rechnung selbst ist
 richtig — falsch war nur, sie über die Gegnerseite entscheiden zu lassen, wo die eigene Seite die
 Frage beantwortet.
 
@@ -2798,16 +2866,18 @@ zuletzt gelandete Sanctus gelegt hat; Preis: der nächste Sanctus fiele in die f
 überschriebe sie, falls eine Betäubung jede andere überschreibt – unbelegt).
 
 **Gegen die Landung, nicht gegen null.** Die Restzeit der Betäubung wird mit der Zeit verglichen,
-bis ein jetzt begonnener Sanctus landet: Rest des GCD plus Wirkzeit (`GetCastTime`, angepasst, also
-mit Presence of Mind). Gemessen wird die längste laufende Betäubung im Wirkradius — überschrieben
+bis die Betäubung eines jetzt begonnenen Sanctus landet: Rest des GCD plus Wirkzeit (`GetCastTime`, angepasst, also
+mit Presence of Mind) plus die gemessene Verzögerung (`StunWatch.LandingDelay`). Gemessen wird die längste laufende Betäubung im Wirkradius — überschrieben
 würde jede, die die Landung überdauert.
 
 **Die Betäubung, die noch nicht in der Statusliste steht.** Zwischen der Landung eines Sanctus und dem nächsten freien
 GCD liegt nur eine Sekunde (Erholzeit 2,5 s weniger Wirkzeit 1,5 s), unter Presence of Mind 0,8 s; kommt die Statusliste
 der Gegner verzögert, steht seine Betäubung dann womöglich noch nicht darin. Die Effektmeldung des Sanctus sagt aber
 schon, wen er betäubt hat: `StunWatch` zählt je Gegner die Anwendungen und rechnet die gerade gelandete mit der Dauer
-aus dem Wirktext (`DefensiveValues.DurationOf`, Sanctus 4 s), halbiert je vorheriger Anwendung („Die Größenordnung“).
-Sobald die Betäubung in der Statusliste steht, gilt deren Restzeit, und ihre volle Länge korrigiert die Zählung.
+aus dem Wirktext (`DefensiveValues.DurationOf`, Sanctus 4 s), halbiert je gelandeter Anwendung („Die Größenordnung“),
+und mit der gemessenen Zeit bis zur Landung. Sobald die Betäubung in der Statusliste steht, gilt deren Restzeit
+(„Was der Kampf über die Betäubbarkeit zeigt“). Die Verzögerung steht auf beiden Seiten des Vergleichs: Auch der
+nächste Sanctus betäubt erst so viel später.
 
 **Seine Bedingung über allem.** Läuft im Radius keine Betäubung und hat der eben gelandete Sanctus
 niemanden betäubt, gibt es nichts zu strecken; Sanctus geht hinaus (A272). Grund: Gälte ein Gegner ohne

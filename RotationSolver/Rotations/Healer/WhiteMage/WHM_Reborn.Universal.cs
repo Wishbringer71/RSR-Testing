@@ -59,8 +59,8 @@ public sealed partial class WHM_Reborn : WhiteMageRotation
 	/// seven seconds per pull, about 5.5s of them when recast on cooldown.
 	///
 	/// The question is whether a Holy started now would land while the last one's stun still runs.
-	/// Holy has a cast time and stuns where the cast lands, so the stun is compared with the time to
-	/// that landing, not with zero: after the 2s application the next cast lands after the stun
+	/// Holy has a cast time and its stun comes a measured while after the cast lands (StunWatch), so the
+	/// running stun is compared with the time to the next one, not with zero: after the 2s application the next cast lands after the stun
 	/// anyway, and holding there would spend a GCD for nothing. That yields exactly one GCD per pull
 	/// at any GCD length, Presence of Mind included (.github/scripts/audit/stun_coverage.py with a
 	/// cast time).
@@ -96,7 +96,7 @@ public sealed partial class WHM_Reborn : WhiteMageRotation
 		var holy = HolyIiiPvE.EnoughLevel ? HolyIiiPvE : HolyPvE;
 		var radius = holy.Info.EffectRange;
 		var stunLasts = LongestStunInRadius(radius, out var application);
-		var lands = WeaponRemain + ((ActionID)holy.ID).GetCastTime();
+		var lands = WeaponRemain + ((ActionID)holy.ID).GetCastTime() + StunWatch.LandingDelay(holy.ID);
 
 		// Each outcome is written to DefenseTrace.log with its reason: a second Holy went out at once,
 		// and which case let it through is not readable from the code.
@@ -108,11 +108,11 @@ public sealed partial class WHM_Reborn : WhiteMageRotation
 
 		if (stunLasts <= lands)
 		{
-			TraceStretch($"not held: the stun ends in {stunLasts:F1}s, before a Holy cast now lands in {lands:F1}s");
+			TraceStretch($"not held: the stun ends in {stunLasts:F1}s, before the stun of a Holy cast now lands in {lands:F1}s");
 			return false;
 		}
 
-		TraceStretch($"held: the stun runs {stunLasts:F1}s (application {application}), a Holy cast now would land inside it in {lands:F1}s");
+		TraceStretch($"held: the stun runs {stunLasts:F1}s (application {application}), that of a Holy cast now would land inside it in {lands:F1}s");
 		return true;
 	}
 
