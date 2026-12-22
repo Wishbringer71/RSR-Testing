@@ -40170,6 +40170,21 @@ Schaden einstecken muss. Konzept 21, K8, *Stärkung nur, wo sie wirkt* (Z63); Ko
   verbraucht nichts (A1285).
 - *Prüfgrad:* Compile, Prüfskripte; die Spielregel am Mitschnitt gemessen, der Fall selbst im Spiel nicht beobachtet.
 
+### A1288 · Fälliger DoT vor dem Flächenzauber (22.12.2026)
+
+- *Anlass:* TODO „Weißmagier: Dia in der Fläche nach der Betäubungskette“; der Astrologe und der Weise von Stufe 72 bis 81
+  hatten dieselbe Lücke.
+- *Defekt:* Ab drei Gegnern nahm Sanctus (Gravity, Dyskrasia) jeden GCD; der DoT lief auch auf einem Boss mit zwei
+  Begleitern aus und kam nicht wieder.
+- *Messung* (28 Mitschnitte, alle Weißmagier und Astrologen, mit dem wirklichen Tod statt der Schätzung): 94 von 1.338
+  Sanctus nach der Betäubungskette und 10 von 204 Gravity wären ein DoT; Höchstgewinn 0,9 und 0,75 % ihres
+  Flächenschadens.
+- *Jetzt:* `DotPlanner.BeatsArea` vergleicht Direkttreffer und Ticks des fälligen DoTs mit der Potenz des Flächenzaubers
+  mal seinen Getroffenen. Beim Weißmagier nur, solange im Wirkradius keine Betäubung mehr landen kann. Ohne geschätzte
+  Restzeit nur auf einem Boss.
+- *Verworfen:* der DoT-Block vor dem Flächenblock, eine feste Zielzahl (Konzept 03, „Fälliger DoT vor dem Flächenzauber“).
+- *Prüfgrad:* Mitschnitte, Blatt, Compile, Prüfskripte; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

@@ -166,4 +166,18 @@ public sealed partial class WHM_Reborn : WhiteMageRotation
 		_lastStretchTraceAt = now;
 		DefenseTrace.Line("White Mage, Holy stretch " + outcome);
 	}
+
+	/// <summary>
+	/// The due damage over time ahead of Holy, where it brings more than Holy on everything in its radius - and only while
+	/// no enemy there can be stunned any more: a stun still to land is protection and goes first (concept 08, "Aktionen mit
+	/// doppelter Wirkung", A1288).
+	/// </summary>
+	private bool DotGoesBeforeHoly(out IAction? act)
+	{
+		act = null;
+		var holy = HolyIiiPvE.EnoughLevel ? HolyIiiPvE : HolyPvE;
+		SurveyStuns(holy.Info.EffectRange, out _, out var headroom);
+		var dot = DiaPvE.EnoughLevel ? DiaPvE : AeroIiPvE.EnoughLevel ? AeroIiPvE : AeroPvE;
+		return !headroom && DotPlanner.BeatsArea(dot, holy) && dot.CanUse(out act);
+	}
 }

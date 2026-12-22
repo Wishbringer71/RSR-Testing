@@ -158,7 +158,8 @@ GeneralGCD
   ├ 2  Ressource      Afflatus Misery / Rapture (Lily-Overcap)
   ├ 3  Burst          Glare IV
   ├ 4  Ressource      Confession-Ablauf
-  ├ 5  AoE            Holy-Zweig
+  ├ 5  AoE            Holy-Zweig; ohne mögliche Betäubung fälliger DoT zuerst, wo er mehr bringt
+                      (Konzept 03, „Fälliger DoT vor dem Flächenzauber“)
   ├ 6  DoT            Aero-Kette
   ├ 7  Level-Kette    Glare III → Glare → Stone IV → Stone III → Stone II → Stone
   ├ 8  Ressource      Lily-Downtime-Verbrauch
@@ -204,7 +205,8 @@ GeneralGCD
   ├ 1  Abwehr         Macrocosmos in eine gelernte Trefferserie, auch ohne Flag der Flächenabwehr
                       (Konzept 08, A468; Einstellungen MultiHitRestrict, MacrocosmosOnSeries)
   ├ 2  Sustain        TrySustainAspectedBeneficOnTank
-  ├ 3  AoE            Gravity II → Gravity          (Level-Kette)
+  ├ 3  AoE            Gravity II → Gravity          (Level-Kette);
+                      fälliger DoT zuerst, wo er mehr bringt (Konzept 03, „Fälliger DoT vor dem Flächenzauber“)
   ├ 4  DoT            Combust III → II → Combust    (Level-Kette)
   ├ 5  Filler         Fall Malefic → IV → III → II → Malefic  (Level-Kette)
   └ 6  Bewegung       Combust vor seiner Zeit, wenn kein Zauber startbar ist (Konzept 03,
@@ -234,7 +236,8 @@ GeneralGCD
   ├ 2  Zustand        Party-/Tank-Scan (Pneuma)
   ├ 3  Ressource      Phlegma (Ladungs-Overcap, in Bewegung auch die letzte), nicht unter Eukrasia
   ├ 4  Bewegung       Toxikon bei IsMoving; Eukrasian Dosis vor ihrer Zeit als Eukrasia-Ziel, wenn kein Zauber startbar ist (A603)
-  ├ 5  AoE            Eukrasian Dyskrasia → Dyskrasia
+  ├ 5  AoE            Eukrasian Dyskrasia → Dyskrasia;
+                      fälliger DoT zuerst, wo er mehr bringt (Konzept 03, „Fälliger DoT vor dem Flächenzauber“)
   ├ 6  DoT            Eukrasian Dosis III → II → Dosis  (Level-Kette)
   ├ 7  Filler         Dosis
   └ 8  Leerlauf       Eukrasia außerhalb Kampf / ohne Ziel, Anti-Brick

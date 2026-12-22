@@ -2814,20 +2814,16 @@ Gelesen wird sie für den Abtausch im Pull (A194, A236). Die übrigen Treffer de
 Paralyze III) und Eureka (die Logos-Aktionen Paralyze L und Paralyze L III, Blatt `EurekaMagiaAction`, xivapi
 06.11.2026) – Inhalte, die er nicht genannt hat; sie sind erfasst statt bearbeitet (CLAUDE.md, „Nutzungsprofil").
 
-Zweite, unabhängig belegte Fundstelle: Im Schadenszweig steht der Sanctus-Block
-**vor** dem DoT-Block. Ohne Einschub griffe Sanctus, sobald `AoeCount = 3` erfüllt ist,
-und der DoT würde nie gesetzt — bei einem Boss mit zwei Adds liefe nie Dia. Dass das nicht
-gewollt ist, zeigt der DoT selbst: `ModifyDiaPvE` (`WhiteMageRotation.cs`)
-setzt `TargetStatusProvide` gegen Nachlegen und `IsRestrictedDOT` gegen ungeeignete
-Ziele, seit Upstream 3c6ce9ee2 dazu die Potenzen für den DoT-Planer — alle Vorkehrungen
-liefen bei AoE ins Leere, weil der Zweig nicht erreicht würde. Der GCD nach einem Sanctus fällt deshalb auf den
-fälligen DoT (A231, „Der Einschub nach dem Sanctus“). Das löst den Fall nur einmal je Betäubungskette: Nach der Kette
-ist das Rudel immun, ein Boss meist von Beginn an, und Sanctus fällt jeden GCD; Dia läuft auf dem Boss nach 30 s aus und
-wird nicht erneuert. Je 30 s fehlen dann 935 Potenz Dia (85 plus zehn Ticks zu 85, Blatt `Action` #16532) gegen einen
-Sanctus mehr (450 bei drei Zielen); The Balance verlangt Dia auf dem Boss, solange er länger als 15 s lebt (White Mage
-Basic Guide, 17.12.2026) (*Offen, mit Preis*, TODO, „Weißmagier: Dia in der Fläche nach der Betäubungskette“:
-Konstruktion: der fällige DoT geht vor Sanctus, solange im Wirkradius keine Betäubung mehr landen kann; Preis: ab
-sieben Zielen bringt der Sanctus mehr als der DoT, 7 × 150 = 1050 gegen 935).
+Zweite, unabhängig belegte Fundstelle: Im Schadenszweig steht der Sanctus-Block **vor** dem DoT-Block. Ohne Einschub
+griffe Sanctus, sobald `AoeCount = 3` erfüllt ist, und der DoT würde nie gesetzt — bei einem Boss mit zwei Adds liefe
+nie Dia. Dass das nicht gewollt ist, zeigt der DoT selbst: `ModifyDiaPvE` (`WhiteMageRotation.cs`) setzt
+`TargetStatusProvide` gegen Nachlegen und `IsRestrictedDOT` gegen ungeeignete Ziele, seit Upstream 3c6ce9ee2 dazu die
+Potenzen für den DoT-Planer — alle Vorkehrungen liefen bei AoE ins Leere, weil der Zweig nicht erreicht würde. Der GCD
+nach einem Sanctus fällt deshalb auf den fälligen DoT (A231, „Der Einschub nach dem Sanctus“). Das löst den Fall nur
+einmal je Betäubungskette: Nach der Kette ist das Rudel immun, ein Boss meist von Beginn an, und Sanctus fällt jeden
+GCD; Dia läuft auf dem Boss nach 30 s aus und wird nicht erneuert. Dafür geht der fällige DoT vor Sanctus, sobald im
+Wirkradius keine Betäubung mehr landen kann und er mehr bringt als der Sanctus auf alle Getroffenen (Konzept 03,
+„Fälliger DoT vor dem Flächenzauber“). Solange noch eine landen kann, geht Sanctus vor: Schutz vor Schaden.
 
 ## Der Einschub nach dem Sanctus
 
@@ -2985,9 +2981,9 @@ löst die ganze Kette aus.
 eine Verzögerung der Schadensvermeidung zugunsten von Schaden, also die Umkehrung des Vorrangs, der dieses Konzept
 trägt. Zusätzlich wäre die Verschiebung der teuerste Teil im Upstream-Merge. Der Sanctus-Block bleibt, wo er ist, und
 bekommt eine Aussetzbedingung; der vorhandene DoT-Block darunter fängt den freigewordenen GCD auf. Ausgeschlossen ist
-nur das unbedingte Vorziehen; ein DoT vor Sanctus, solange keine Betäubung mehr landen kann, verzögert keine (TODO,
-„Weißmagier: Dia in der Fläche nach der Betäubungskette“). Der Merge-Aufwand bleibt damit bei den Optionen und der
-Aussetzbedingung in `WHM_Reborn.cs` („Betroffene“, Upstream-Pflege).
+nur das unbedingte Vorziehen; ein DoT vor Sanctus, solange keine Betäubung mehr landen kann, verzögert keine („Aktionen
+mit doppelter Wirkung“). Der Merge-Aufwand bleibt damit bei den Optionen und der Aussetzbedingung in `WHM_Reborn.cs`
+(„Betroffene“, Upstream-Pflege).
 
 **Sanctus in den Verteidigungszweig verschieben.** Ausgeschlossen aus demselben
 Grund: durch die Aussetzbedingung überflüssig.

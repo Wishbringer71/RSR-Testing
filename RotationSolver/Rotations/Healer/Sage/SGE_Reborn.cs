@@ -984,6 +984,12 @@ public sealed partial class SGE_Reborn : SageRotation
 			return true;
 		}
 
+		if (!HasEukrasia && DyskrasiaPvE.EnoughLevel && DotPlanner.BeatsArea(EukrasianDosisAtLevel, DyskrasiaPvE)
+			&& (DoEukrasianDosisIii(out act) || DoEukrasianDosisIi(out act) || DoEukrasianDosis(out act)))
+		{
+			return true;
+		}
+
 		if (DyskrasiaPvE.CanUse(out act))
 		{
 			return true;

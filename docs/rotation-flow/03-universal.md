@@ -1631,6 +1631,29 @@ Restzeit unter einem GCD, fehlt der DoT dort je neuem Gegner ohne DoT höchstens
 Gegnern außerhalb einer Fläche zwei. Kandidat für die Erneuerung ist er bei einem DoT ohne Planer erst, wenn er in
 höchstens zwei GCDs ausläuft (Voreinstellung), mit Planer auf dem letzten GCD ohne Tickverlust.
 
+**Fälliger DoT vor dem Flächenzauber** (Weißmagier, Astrologe, Weiser; `DotPlanner.BeatsArea`). Ab drei Gegnern nimmt
+der Flächenzauber jeden GCD, und der DoT läuft auch auf einem Boss mit zwei Begleitern aus. Ist er auf seinem Ziel
+fällig, geht er vor, wenn Direkttreffer und Ticks bis zum geschätzten Tod mehr bringen als der Flächenzauber auf alle,
+die er träfe: volle 30 s Dia (935) gegen Sanctga (150 je Ziel) bis sechs Ziele, volle 30 s Combust III (700)
+gegen Gravity II (140 je Ziel) bis vier. Die Potenz des Flächenzaubers steht im Spielblatt, die Zahl der
+Getroffenen in seiner Zielwahl. Beim Weißmagier nur, solange im Wirkradius keine Betäubung mehr landen kann (Konzept 08,
+„Aktionen mit doppelter Wirkung“).
+- *Wo die Zeit bis zum Tod nicht geschätzt ist,* gilt das nur für einen Boss: Zu Beginn eines Rudels gibt es keine
+  Schätzung, und der Planer rechnete dort mit der vollen Laufzeit.
+- *Höchstgewinn, gemessen* an allen Weißmagiern und Astrologen in 28 Mitschnitten (22.12.2026), mit dem wirklichen Tod
+  statt der Schätzung: 94 von 1.338 Sanctus nach der Betäubungskette und 10 von 204 Gravity wären ein DoT, das
+  sind 0,9 und 0,75 % ihres Flächenschadens. Im gewöhnlichen Rudel ändert sich also fast nichts; bei Boss und zwei
+  Begleitern bringt jede Erneuerung bis zu 485 Potenz.
+- *Preis:* Ist die Restzeit überschätzt, bringt der eine GCD weniger als der Flächenzauber; bei einem Ziel, das sofort
+  stirbt, fehlt der ganze.
+- *Weiser:* Eukrasia und Eukrasian Dosis kosten zusammen einen GCD (1,0 s und 1,5 s). Bis Stufe 71 bringt der DoT
+  höchstens 400 Potenz und verliert ab drei Zielen gegen Dyskrasia (160 je Ziel); von 72 bis 81 bringt er 600 und
+  gewinnt bei genau drei; ab 82 trägt Eukrasian Dyskrasia den DoT auf alle. Die Rechnung ist dieselbe, die Stufen folgen
+  aus ihr.
+- *Gelehrter:* vergleicht schon selbst nach der Zahl der Ziele, mit eigener Einstellung (`GetAoWBreakevenTargets`).
+- *Verworfen:* der DoT-Block vor dem Flächenblock (setzte den DoT auch bei acht Gegnern), eine feste Zielzahl (hinge an
+  Stufe und Restzeit).
+
 **Kein DoT auf Gegner, die bald sterben – gemessen** (seine Frage, 17.11.2026: „gerade bei mehreren gegnern ist doch die
 nutzung dot schneller, oder?“, und sein Einwand: „wenn alle denken, dass der gegner bald stirbt und ihre aktionen
 einstellen, wird er nie sterben“). `DotPlanner` setzt den DoT nur, wenn Direkttreffer und Ticks bis zum geschätzten Tod

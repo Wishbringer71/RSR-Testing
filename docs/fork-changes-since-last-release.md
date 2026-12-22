@@ -53,6 +53,9 @@ What this release changes in the fight. For the whole distance from upstream, se
   and a wave of such casts could kill the tank while Benediction was held; every cast now counts, an unlisted one that
   reaches the member as unmeasured, and a release by a cast holds until a GCD after its bar ends, so the hit that
   follows still frees the heal.
+- **Healers keep their damage over time on a boss with adds.** With three or more enemies Holy, Gravity and, from level 72
+  to 81, Dyskrasia took every GCD, and the boss lost Dia, Combust or Eukrasian Dosis for good. The due damage over time now
+  goes first where it brings more than the area spell would on everything it hits. A Holy that can still stun goes first.
 
 ## White Mage
 

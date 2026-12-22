@@ -637,6 +637,11 @@ public sealed partial class WHM_Reborn : WhiteMageRotation
 		if (HolyPvE.EnoughLevel && !ShouldStretchHolyStun() && !ShouldHoldHolyForBarrier()
 			&& !ShouldHoldHolyWhilePackSlowed())
 		{
+			if (DotGoesBeforeHoly(out act))
+			{
+				return true;
+			}
+
 			if (HolyIiiPvE.EnoughLevel && HolyIiiPvE.CanUse(out act))
 			{
 				return true;

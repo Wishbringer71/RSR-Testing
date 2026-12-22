@@ -961,13 +961,6 @@ Ort: `ActionTargetInfo`, Reihenfolge der Gegner für Aktionen mit Wirkzeit.
 Nächster Schritt: ein Ziel, dessen geschätzte Restzeit unter der Wirkzeit liegt, hinter die anderen stellen; Irrtümer der
 Restzeit an den Mitschnitten auszählen. Konzept 03, „Einzelangriffe nach der Größe des Rudels“.
 
-### Weißmagier: Dia in der Fläche nach der Betäubungskette · N
-
-Nach der Betäubungskette fällt Sanctus jeden GCD; Dia läuft auf dem Boss aus und wird nicht erneuert, je 30 s rund 935
-Potenz gegen einen Sanctus mehr. Ort: Schadenszweig von `WHM_Reborn` (Sanctus-Block vor dem DoT-Block). Nächster
-Schritt: fälligen DoT vor Sanctus, solange keine Betäubung mehr landen kann; dann Code. Konzept 08,
-„Aktionen mit doppelter Wirkung“.
-
 ### Vorausschau: Vorlauf der GCD-Heilung mit vollem GCD statt Wirkzeit · N
 
 Sofortheilungen wie Afflatus Solace fallen bis zu einen GCD früher, als der Verlauf verlangt, und fehlen danach einem

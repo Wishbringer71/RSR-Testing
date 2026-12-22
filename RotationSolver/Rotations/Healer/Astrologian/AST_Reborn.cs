@@ -685,6 +685,13 @@ public sealed partial class AST_Reborn : AstrologianRotation
 			return true;
 		}
 
+		var dueCombust = CombustIiiPvE.EnoughLevel ? CombustIiiPvE : CombustIiPvE.EnoughLevel ? CombustIiPvE : CombustPvE;
+		if (GravityPvE.EnoughLevel && DotPlanner.BeatsArea(dueCombust, GravityIiPvE.EnoughLevel ? GravityIiPvE : GravityPvE)
+			&& dueCombust.CanUse(out act))
+		{
+			return true;
+		}
+
 		if (GravityIiPvE.EnoughLevel && GravityIiPvE.CanUse(out act))
 		{
 			return true;
