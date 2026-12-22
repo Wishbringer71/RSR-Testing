@@ -1528,6 +1528,7 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 			{
 				DefenseTrace.Line($"horn relief: {(now - _noneOutSince).TotalSeconds:F1} s without a familiar until "
 					+ $"{(HornOrder)ActiveBattlehorn} ({CurrentPet}) came{StretchDetail(now)}");
+				TraceLongestStand(now);
 			}
 
 			_noneOutSince = DateTime.MinValue;
@@ -1537,7 +1538,8 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 
 	// B6: whether the familiar that follows can be called as soon as the one out is gone - the retreat ends before the
 	// call window of the next GCD closes (the GCD's rest, a whole GCD, less the horn's cast time and the window kept free
-	// ahead of the GCD), and a cast could begin now. Asked for the cycle's retreats only, never in danger. The window
+	// ahead of the GCD), a cast could begin now, and the player is not walking off a hit by then (his measured lead, moved
+	// ahead by the time the retreat takes). Asked for the cycle's retreats only, never in danger. The window
 	// holds only while a GCD rolls - without one the horn is called whenever the familiar is gone - and for one GCD at
 	// most: where the next GCD's first window does not fit either (a shorter GCD under haste), waiting gains nothing.
 	private bool ReliefCanFollow()
@@ -1559,6 +1561,10 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 		if (!horn.Info.CastCouldStartNow)
 		{
 			why = "a horn's cast cannot begin now (you are moving, or your spot is in danger)";
+		}
+		else if (DataCenter.NoPoslock && MoveForecast.WalksWithin(_leaveSeconds, _leaveSeconds + horn.Info.CastTime))
+		{
+			why = "by your measured lead you step off the next hit when its successor could be called";
 		}
 		else if (missesWindow && (now - _windowHoldSince).TotalSeconds <= WeaponTotal)
 		{

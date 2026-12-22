@@ -1982,14 +1982,6 @@ die die eigenen Aktionen sperren“.
   Auflösung: Zeilen „a kill by an item granted", „a hit the … tome converted" und die Flucht in einem Lauf, der diese
   Gegenstände hält; dann je Abweichung Loop. Konzept 21, K8 („Über das Brett", „Zauberbücher"), Weg.
 
-- **Beastmaster: nach dem Fall des Begleiters kein Horn mehr** (A973, A975). *Im Kampf:* Am 21.11.2026 auf Brett 3 kam
-  nach dem Fall des Geists zweimal kein Begleiter mehr (18 und 19 s bis zu seinem Tod), obwohl zwei Hörner bereit waren
-  und er stillstand; kein Ruf begann zu wirken. Die Ursache zeigt die Spur nicht. *Gebaut (A975):* die Zeile „horn
-  relief: … | a horn ready …, chosen …, of that with the gate closed …; calls begun …“ für jede Strecke ohne Begleiter
-  über einen GCD, auch ohne Ankunft. *Auflösung:* sein nächster Lauf mit einer solchen Strecke: „chosen 0 s“ – die Wahl
-  lehnt ab (Gründe in „ready but unused“); gewählt, Tor zu – das Drücken wartet; gewählt, Tor offen, kein Ruf – Spiel oder
-  Server („the server rejected …“); dann Loop an der Stelle. *Konzept:* 01, B6 „Wo der Ruf ausbleibt“ und W1.
-
 - **Beastmaster: Albtraum gegen einen gewöhnlichen Gegner** (A1238). *Im Kampf:* Hält der Albtraum der Eichelbombe
   (Baumschrat, 30 s) auch unter Treffern, wäre er das einzige Aufhalten bei jeder Dressur, und RSR zählt ihn nicht als Schutz. Bisher
   traf er nur zwei Bosse, die ihn ganz abwehrten. *Auflösung:* ein ACT-Mitschnitt mit einer Eichelbombe auf einen

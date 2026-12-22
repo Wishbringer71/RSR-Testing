@@ -61,6 +61,17 @@ internal static class MoveForecast
 		return _mustLeaveIn < float.MaxValue && castTime > _mustLeaveIn - Lead;
 	}
 
+	/// <summary>
+	/// Whether the player is likely walking off a hit during the span that begins in <paramref name="from"/> seconds and ends
+	/// in <paramref name="to"/>: the hit lands after the span begins, and he steps off by his measured lead before it ends.
+	/// A hit that lands before the span is over by then. For a cast that is due later (the Beastmaster's relief, concept 01, B6).
+	/// </summary>
+	internal static bool WalksWithin(float from, float to)
+	{
+		Observe();
+		return _mustLeaveIn < float.MaxValue && _mustLeaveIn > from && to > _mustLeaveIn - Lead;
+	}
+
 	// Seconds until a hit that reaches the player lands: RSR's certain one, or BossMod's zone on his spot.
 	private static float MustLeaveIn()
 	{

@@ -237,6 +237,13 @@
   "match": "Paralysis, which this board inflicts"
  },
  {
+  "id": "horn-stretch-no-long-stand",
+  "archive": "A1257",
+  "kind": "absent",
+  "situation": "horn stretch: with a horn ready",
+  "match": "the longest stand without a call (?:[5-9]|[0-9]{2,})[,.][0-9] s"
+ },
+ {
   "id": "bell-follow-up-not-chosen",
   "archive": "A1207",
   "kind": "absent",

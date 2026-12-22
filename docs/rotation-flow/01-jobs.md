@@ -3634,24 +3634,46 @@ situation" ordnet die bereiten Hörner nach Lage.
     fiel schon früh im GCD – dann bleibt es bei 2,5 s; einen Ruf ohne Abtreten sperrt das Spiel („Mechanik“).
   - *Messmittel:* Je Abtreten des Zyklus schreibt RSR, wie lange der Begleiter bis zum Verschwinden brauchte und wie
     lange danach kein Begleiter draußen war; hält die Regel den Schlag, eine Zeile mit dem Grund, einmal je Halt.
-  - *Wo der Ruf ausbleibt (A975):* *Anforderung:* Am 21.11.2026 auf Brett 3 kam nach dem Fall des Geists zweimal kein
-    Begleiter mehr, 18 und 19 s bis zu seinem Tod, obwohl Gigantoad und Lamb auf bereiten Hörnern standen und er
-    stillstand; kein Ruf begann zu wirken (ACT, Zeile 20). W1 verspricht höchstens einen GCD Verzug. Die Spur zeigt
-    nicht, woran es lag: Die Ablehnungen der Hörner zählt sie nur über den ganzen Kampf (Animationssperre,
-    `CastRunsIntoGCD`), eine Ablehnung durch das Spiel nur einmal je Kampf, eine Ablehnung des Servers gab es in diesem
-    Build noch nicht als Zeile (A971). Ohne Messung bleibt jede Behebung eine Vermutung; der Schaden ist ein Begleiter,
-    der 18 s fehlt, und mit ihm das Ziel der nächsten Deckung. *Bauart:* Die Ablöse misst ohnehin die Strecke ohne
-    Begleiter; sie beginnt auch, wenn der Begleiter fällt (nicht nur beim Fortschicken), und zu Kampfbeginn ohne
-    Begleiter – ein ausbleibender erster Ruf kostet dasselbe –, dann mit „from the pull“ in der Zeile, damit die
-    Auswertung der Ablöse sie nicht mitzählt (Code-Review A980). Sie zählt je Frame, ob ein Horn mit Begleiter bereit
-    ist, ob die Rotation es als nächste Aktion gewählt hat, ob das Tor zum Drücken dabei zu ist (vom laufenden Zauber
-    bleibt mehr als der Vorlauf, oder die Animationssperre läuft; `ActionUpdater.GateClosedByCastOrLock` mit den
-    Bedingungen von `CanDoAction`) und wie oft ein Ruf zu wirken beginnt. Ist die Strecke länger als ein GCD, steht das
-    am Ende in ihrer Zeile – auch wenn kein Begleiter mehr kommt (Kampfende, eigener Fall). *Auswertung:* „chosen 0 s"
-    bei bereitem Horn heißt, die Wahl lehnt ab – die Gründe nennt die Zeile „ready but unused"; gewählt, aber das Tor
-    zu, heißt, das Drücken wartet; gewählt, Tor offen und kein Wirkbeginn heißt, das Spiel oder der Server nimmt den Ruf
-    nicht („the server rejected …", A971). Kosten je Frame: ein Vergleich und drei Abfragen, nur ohne Begleiter im
-    Kampf.
+  - *Wo der Ruf ausbleibt (A975, A1257):* *Gemessen* (Spuren und Mitschnitte vom 14. bis 22.12.2026): 334 Strecken ohne
+    Begleiter im Kampf, im Median 0,9 s, 34 davon länger als 5 s, die längste 19,8 s. In diesen langen Strecken war ein
+    Horn rund drei Viertel der Zeit bereit, und die Wahl lehnte es ab (chosen 0 s bis auf Bruchteile; Teilgrund
+    `BasicCheck:Casting`: ein Wirkvorgang kann jetzt nicht beginnen). Meist lief er: Flächen im Endkampf, das Gargoyle- und
+    das Frostdrachen-Ebenbild. In höchstens rund 59 von 233 s mit bereitem Horn stand er dabei, etwa 6,5 s am Stück gegen
+    das Golem-Ebenbild (21.12., 14:35). Dort hielt den Ruf, was für Zauber gebaut ist: der gelernte Vorlauf vor dem
+    eigenen Gehen (Konzept 03, „Zauberbeginn vor dem eigenen Gehen: gelernter Vorlauf und Pause“). Sein Median lag in
+    diesen Sitzungen bei 5,2 bis 5,3 s, also begann in den letzten 6,3 s vor jeder Fläche an seinem Ort kein Horn, obwohl
+    die Wirkzeit 1 s ist [Schätzung: dieselbe Sperre erklärt die beiden Strecken vom 21.11.2026 auf Brett 3, 18 und 19 s
+    im Stand mit bereitem Horn bis zu seinem Tod; die Spur nennt den Teilgrund dort nicht].
+    - *Gilt:* Der Vorlauf hält den Hornruf nicht mehr zurück. *Bilanz:* Besser wird jede Strecke im Stand vor einer Fläche:
+      Der Begleiter kommt bis zu 6 s früher, schlägt zu, zieht Gegner und kann heilen. Schlechter wird, dass mehr Rufe
+      durch sein Gehen brechen (bisher 22 von rund 510); ein Abbruch kostet höchstens 1 s, in der keine andere Fähigkeit
+      geht, keinen GCD und kein Horn. Der Begleiter überwiegt.
+    - *Der Zyklus fragt nach dem Zeitpunkt des Rufs, nicht nach jetzt:* Der Scheidende Schlag des Zyklus wartet, wenn er
+      nach seinem gemessenen Vorlauf gerade dann ginge, wenn der Ruf fällig ist – der Begleiter ist erst nach der
+      gemessenen Abtretzeit (rund 2,1 s) fort. Gehalten wird, wenn die Landung nach dem Abtreten kommt und vor
+      „Abtreten plus Wirkzeit plus Vorlauf“; landet sie vorher, steht er zum Ruf wieder. Das Fenster ist so lang wie das
+      alte (Vorlauf plus Wirkzeit, rund 6,2 s), nur um die Abtretzeit verschoben; der Zyklus wartet also nicht länger,
+      sondern an der richtigen Stelle.
+    - *Verworfen:* (0) nichts ändern – die Sperre schützt hier nichts, was der Abbruch kostet. (a) Den Schlag halten,
+      wenn er in den letzten Sekunden lief: trennt nicht (lange Lücken nach 14 % dieser Schläge gegen 8 % der übrigen bei
+      4 s Rückblick; 47 bis 84 Schläge zu halten, um 6 bis 10 lange Lücken zu treffen). (b) Den Vorlauf nur kürzen: Jede
+      Länge ohne Schaden beim Abbruch ist eine Sperre ohne Grund.
+    - *Falsifikation:* Kein Defekt – widerlegt durch die Standzeit mit bereitem Horn. Option falsch, weil der Ruf im
+      Gehen bricht – ein Abbruch kostet keinen GCD. Ausgeliefert, und nichts ändert sich: Den größeren Teil der langen
+      Strecken lief er wirklich; dort kann kein Horn wirken, und die Lücke bleibt. *Annahme:* Im Stand hielt der Vorlauf
+      und nicht BossMods Wirkgrenze (12 Episoden für Kampfhorn I in derselben Spur). *Messweg:* die Zeile unten.
+    - *Messmittel:* Die Ablöse misst jede Strecke ohne Begleiter; sie beginnt auch, wenn der Begleiter fällt, und zu
+      Kampfbeginn ohne Begleiter – ein ausbleibender erster Ruf kostet dasselbe –, dann mit „from the pull“ in der Zeile,
+      damit die Auswertung der Ablöse sie nicht mitzählt (A980). Sie zählt je Frame, ob ein Horn mit Begleiter bereit ist,
+      wie lange er dabei am Stück stand, ob die Rotation es als nächste Aktion gewählt hat, ob das Tor zum Drücken dabei zu ist (vom
+      laufenden Zauber bleibt mehr als der Vorlauf, oder die Animationssperre läuft; `ActionUpdater.GateClosedByCastOrLock`
+      mit den Bedingungen von `CanDoAction`) und wie oft ein Ruf zu wirken beginnt. Ist die Strecke länger als ein GCD,
+      steht das am Ende in ihrer Zeile – auch wenn kein Begleiter mehr kommt (Kampfende, eigener Fall). *Auswertung:*
+      „chosen 0 s“ bei bereitem Horn heißt, die Wahl lehnt ab; ob im Laufen oder im Stand, sagt die Zeile „horn stretch“
+      daneben mit dem längsten Stand am Stück bei bereitem Horn ohne Ruf (bis zu einem GCD plus Fenster nach W1 ist es das
+      Warten auf das nächste Ruffenster, darüber hält eine Sperre). Gewählt, aber das Tor zu, heißt, das Drücken wartet; gewählt, Tor offen und kein Wirkbeginn heißt,
+      das Spiel oder der Server nimmt den Ruf nicht („the server rejected …“, A971). Kosten je Frame: ein Vergleich und
+      vier Abfragen, nur ohne Begleiter im Kampf.
   - *Vorrang des Rufs (A800):* Ist kein Begleiter draußen, geht der Ruf des nächsten Horns vor jede andere Fähigkeit;
     davor bleibt nur Schutz in der Gefahr (Scaleskin, B2). *Gemessen (sein Lauf vom 14.11.2026, Brett 2):* Nach dem
     Abtreten kam der Nachfolger 0,9 s später, wo keine andere Fähigkeit dazwischenkam, und 3,1 bis 3,4 s später, wo RSR

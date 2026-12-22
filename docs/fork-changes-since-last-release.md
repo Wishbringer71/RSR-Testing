@@ -253,6 +253,10 @@ What this release changes in the fight. For the whole distance from upstream, se
 - **The shop no longer pays up front for protection from Paralysis and Poison.** In 51 measured fights Paralysis cost
   tenths of a second, yet Genji Gloves were bought against it for 1,190 tokens. Poison now counts with the HP it takes,
   about 4% a fight; only statuses that take control or kill are covered before everything else.
+- The battlehorn is no longer held back in the seconds before an area hits your spot. RSR learns how early you walk off a
+  hit and starts no spell in that time; the horn's one-second cast was held the same way, for about six seconds before
+  every area, even while you stood still. A broken horn costs no GCD, so it is now called. Parting Blow waits instead
+  when you are likely to be walking at the moment the next familiar could be called.
 
 ## Deep dungeons
 

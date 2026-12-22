@@ -39638,6 +39638,23 @@ Schaden einstecken muss. Konzept 21, K8, *Stärkung nur, wo sie wirkt* (Z63); Ko
 - *Ergebnis:* beobachtet, die Regel trägt. Kein Code.
 - *Prüfgrad:* Laufzeitbeobachtung an der Spur.
 
+### A1257 · Beastmaster: der gelernte Vorlauf sperrt den Hornruf nicht mehr (22.12.2026)
+
+- *Anlass:* TODO „Beastmaster: nach dem Fall des Begleiters kein Horn mehr“ (A973, A975).
+- *Messung* (Spuren und Mitschnitte vom 14. bis 22.12.2026): 334 Strecken ohne Begleiter im Kampf, Median 0,9 s, 34 über
+  5 s, längste 19,8 s; in den langen war ein Horn rund drei Viertel der Zeit bereit, gewählt wurde es nicht (Teilgrund
+  `BasicCheck:Casting`). Meist lief der Spieler; höchstens rund 59 von 233 s stand er dabei.
+- *Ursache im Stand* [Schätzung, aus Code und Messwert]: `MoveForecast` (A880) hält jede Wirkzeit zurück, die in
+  „Landung minus gelernter Vorlauf“ reicht. Der Median lag bei 5,2 bis 5,3 s, also kein Horn in den letzten 6,3 s vor
+  jeder Fläche am Ort. Für Zauber gebaut, weil ihr Abbruch den GCD kostet; ein gebrochener Hornruf kostet keinen.
+- *Behebung:* Eine Fähigkeit, deren Wirkzeit zwischen zwei GCDs passt, ist vom Vorlauf ausgenommen
+  (`CastsBetweenGcds`). Der Schlag des Zyklus fragt den Vorlauf für den Zeitpunkt des Rufs (`MoveForecast.WalksWithin`),
+  weil der Begleiter erst nach rund 2,1 s fort ist. Verworfen: Halten nach dem Laufen der letzten Sekunden – es trennt
+  lange von kurzen Lücken nicht (14 gegen 8 %).
+- *Preis:* mehr gebrochene Rufe (bisher 22 von rund 510), je höchstens 1 s ohne andere Fähigkeit.
+- *Vorhersage:* `horn-stretch-no-long-stand`: keine Zeile „horn stretch“ mit einem Stand ab 5 s bei bereitem Horn.
+- *Prüfgrad:* Compile und Messung; im Kampf offen.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

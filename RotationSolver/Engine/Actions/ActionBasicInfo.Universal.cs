@@ -24,6 +24,13 @@ public readonly partial struct ActionBasicInfo
 	internal bool CastCouldStartNow => !NeedsCasting(false);
 
 	/// <summary>
+	/// Whether this is an ability whose cast time fits between two GCDs (in PvE the battlehorns, 1 s). Walking that breaks it
+	/// costs no GCD and leaves the ability ready, so the learned forecast of the player's walking does not hold it back
+	/// (concept 03, "Zauberbeginn vor dem eigenen Gehen").
+	/// </summary>
+	private bool CastsBetweenGcds => !IsRealGCD && CastTime < DataCenter.DefaultGCDTotal;
+
+	/// <summary>
 	/// Whether BossMod needs the player to move before a cast of this length could end (<c>Hints.MaxCastTime</c>: "maximal
 	/// time we can spend casting before we need to move"). It is set from the AI's leeway on its path by BossMod's movement
 	/// module, and to zero while a knockback is pending, while casts are held, or under an instants-only cast strategy; a

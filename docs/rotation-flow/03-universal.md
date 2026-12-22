@@ -4867,6 +4867,12 @@ party member in danger before an announced hit and no other party mitigation is 
   keine Wartezeit). Einen Zauber, den RSR selbst abbrach (`CancelCastUpdater`), zählt sie nicht als gebrochen (A883). BossMods KI hält dafür fest 0,5 s (`CastSettleHold`); hier ist es dein gemessenes Maß.
 - *Eingabe:* Drückst du eine Bewegungstaste, sieht BossMod das vor der Bewegung der Figur (`Movement.IsMoveRequested`);
   ohne Sperre beginnt dann kein Zauber.
+- *Nicht für eine Fähigkeit mit Wirkzeit, die zwischen zwei GCDs passt* (kürzer als ein GCD; in PvE nur die Kampfhörner,
+  1 s): Der Vorlauf hält einen Zauber zurück, weil ein gebrochener den GCD und die verstrichene Wirkzeit kostet. Ein
+  gebrochener Hornruf kostet nichts davon – der GCD rollt weiter, das Horn bleibt bereit –, ein zurückgehaltener lässt
+  den Kampf ohne Begleiter. Laufen, Rückstoß, BossMods Wirkgrenze und ein Treffer vor dem Ende der Wirkzeit halten ihn
+  weiter zurück (Konzept 01, B6, „Wo der Ruf ausbleibt“). Das Elixir in PvP (4,5 s) ist länger als ein GCD und bleibt
+  unter der Regel.
 Passt so kein Zauber, gehen die Sofortzauber (C6). Je gebrochenem Zauber eine Spurzeile „cast broken by moving“ mit
 Aktion, Zeit im Zauber, gelerntem Vorlauf und gelernter Pause; je neuem Lernwert „move forecast“.
 
@@ -5100,7 +5106,7 @@ stehen blieb, widerlegt sie nicht, weil die Freigabe niemanden zum Gehen zwingt.
 | Sicherheit der Gruppe vor Schaden (CLAUDE.md, „Spielweise“); Optionstext „It never holds you in danger“ (bindet) | Die Sperre hält nie, solange BossMod eine Fläche auf deinen Ort legt oder RSR einen Treffer, dem nur ein Schritt entgeht, vor dem Zauberende sieht; die Löse-Taste gibt sie immer frei | „Bewegungssperre beim Wirken und die KI von BossMod“, *Zauber* | A649 bis A652 | Spurzeile je Freigabe (*Spurzeilen*) |
 | dieselbe | Ein Kanal hält gegen die KI nur, bis Gehen nötig wird; Waffengang hält in Gefahr nur unter seinen Bedingungen | *Kanäle* | A649 bis A652 | Spurzeile je Freigabe |
 | dieselbe | Kein Kanal aus der Liste beginnt, wenn ein Schritt ihn beendete, bevor er etwas trägt | *Kanalbeginn* | A649 bis A652 | Spurzeile je Episode, ob die Figur ging, während die Sperre hielt |
-| Seine Vorgabe vom 18.11.2026 („da ist sicherheit wichtiger als dmg“) | Ohne Bewegungssperre beginnt kein Zauber, der nach „Landung minus dein Vorlauf“ endet; nach einem gebrochenen Zauber keiner, bevor du dein Maß gestanden hast | „Zauberbeginn vor dem eigenen Gehen: gelernter Vorlauf und Pause“ | A880, A883, A989 | „cast broken by moving“, „move forecast“; *Vorhersage* dort |
+| Seine Vorgabe vom 18.11.2026 („da ist sicherheit wichtiger als dmg“) | Ohne Bewegungssperre beginnt kein Zauber, der nach „Landung minus dein Vorlauf“ endet (ausgenommen eine Fähigkeit, deren Wirkzeit zwischen zwei GCDs passt: ihr Abbruch kostet keinen GCD); nach einem gebrochenen Zauber keiner, bevor du dein Maß gestanden hast | „Zauberbeginn vor dem eigenen Gehen: gelernter Vorlauf und Pause“ | A880, A883, A989 | „cast broken by moving“, „move forecast“; *Vorhersage* dort |
 
 **Tragende Annahmen**
 - Die Sperre des Spiels hält auch BossMods Gehen an (Schluss aus `MovementOverride`, nicht gemessen). Prüft: die
