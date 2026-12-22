@@ -650,6 +650,31 @@ einen Zauberbeginn zurück. Ein Blick mit großem Kreis erreicht die ganze Grupp
 dreht, wenn die Aktion das verlangt (`NeedToFaceTarget`). Davor schützt die Regel für alle Jobs in Konzept 03,
 „Blickangriffe: nicht in einen Blick drehen“.
 
+### Gegen einen Blick keine Gruppenminderung
+
+Ein gelisteter Flächencast, den die Blickwache als Blick führt (Konzept 03, „Blickangriffe: nicht in einen Blick
+drehen“), öffnet keine Gruppenminderung (A1266): Wer wegsieht, nimmt nichts, und den Spieler dreht RSR selbst weg.
+- *Schaden ohne die Regel:* Gegen Tachi: Gekko des Erzengels GK (#41082) gingen am 19.12.2026 zweimal Vollkommener
+  Ablass und Linderung, sobald der Cast lief; der Blick traf keinen mit nennenswertem Schaden, und Linderung fehlte 120 s
+  für den nächsten Raidwide. Der gelernte Wert von 1 % half nicht, weil eine einzige Messung unter Minderung nicht als
+  bestätigt gilt.
+- *Messung* (26 Mitschnitte bis 22.12.2026, zwölf Blicke): Zehn der zwölf richteten nie Schaden an, nur
+  einen Status, den keine Minderung schwächt. Tachi: Gekko nahm höchstens rund 1 %. Allein Petrifaction der
+  Medusa-Schwarmsängerin (#50102) schlägt zu, im Median 66 % der maximalen LP, höchstens 92 %, und nur bei 22 von 143 Treffern der
+  Meldung, denen, die hinsahen.
+- *Optionen:* (0) Nullvariante. (A) Gebaut. (B) Blicke aus der gelernten Flächenliste nehmen: Dann fehlte auch die
+  Heilung vor dem Treffer, die einem Mitglied unter 66 % hilft, das hinsieht. (C) Gemessenen Anteil mit der Trefferquote
+  gewichten: braucht je Blick mehrere Auslösungen und kommt im Beispiel zum selben Ergebnis (15 % von 66 % sind 10 %).
+- *Bilanz:* Besser: Linderung, Reprisal, Addle und Feint bleiben für Treffer, denen niemand ausweichen kann. Schlechter:
+  Wer in Petrifaction blickt, nimmt 66 % statt rund 60 %; das entscheidet nur bei LP zwischen beiden Werten. Einen Blick,
+  den ein Paket in dieser Sitzung widerlegt hat, mindert RSR wie jede Fläche.
+- *Grenzen:* Ein Blick, zu dem hingesehen werden muss, zählt nicht dazu; ihn verstehen nicht alle. „Skip mitigation for
+  small area casts“ aus heißt weiter: Jeder gelistete Cast wird gemindert.
+- *Falsifikation:* Kein Defekt – die zwei Linderungen stehen in der Spur, der Treffer mit 0 %. Option falsch – ein Blick
+  mit unausweichlichem Schaden unter derselben Id; unter den zwölf gemessenen keiner, und ein Treffer trotz Wegdrehens
+  widerlegt ihn. Nichts ändert sich – #41082 steht in der Liste der Blickwache, und Flächenflagge und Selbstschutz lesen
+  dieselbe Entscheidung.
+
 ## Wen die Unterdrückung erreicht
 
 Erhoben am Code (16.12.2026): `AreaCastIsWorthMitigating` sitzt in `IsHostileCastingArea`, und über
@@ -1093,8 +1118,7 @@ dagegen hat er nicht erkannt: Kreis 30 ohne Omen, Blicke Kreis 30 und 50 ohne Om
 Raidwides. Was ein Blick ist, steht in keinem Feld der Aktion; BossModReborn erkennt ihn am Modul.
 - *Im Kampf:* Vor dem Kreis der Hunde in Dun Scaith geht eine Gruppenminderung nur, wenn im letzten GCD der Spieler
   oder zwei Mitglieder darin stehen. Steht der Heiler darin, startet er dort kein Limit Break mehr, solange ein anderes Mitglied
-  draußen steht. Vor einem Blick bleibt die Minderung: Seine Form erreicht alle. Wer hinsieht, wird getroffen, und ob
-  jemand hinsieht, weiß RSR nicht.
+  draußen steht. Vor einem Blick geht keine Gruppenminderung („Gegen einen Blick keine Gruppenminderung“).
 - *Preis:* Ein Raidwide, dessen Form ein lebendes Mitglied nicht erreicht, etwa einen Fernkämpfer jenseits von
   Reichweite 30, gilt in den Sperren als ausweichbar. Limit Break und langer Kanal warten dann bis nach dem Treffer, so
   wie bei jedem ungelisteten Cast, der den Spieler erreicht. Die Raidwides, die ein Modul ohne Komponente listet,

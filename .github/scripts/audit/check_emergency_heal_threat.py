@@ -307,6 +307,8 @@ AREA_TOGGLE_DECL = re.compile(
 # record that it withheld a mitigation, and something has to show it. Either half alone leaves the
 # effect unobservable, and nothing fails when one is lost.
 AREA_PROBE_WRITE = re.compile(r'AreaMitigationSkipped\[actionId\]\s*=')
+AREA_PROBE_NOTE = re.compile(r'\bNoteMitigationSkipped\(actionId,')
+AREA_PROBE_HELPER = re.compile(r'void\s+NoteMitigationSkipped\s*\(')
 AREA_PROBE_READ = re.compile(r'DataCenter\.AreaMitigationSkipped')
 
 HOLD_METHOD = re.compile(r'bool\s+ShouldHoldHolyWhilePackSlowed\s*\(')
@@ -412,7 +414,13 @@ def check_area_worth(text):
     if AREA_DYING_THRESHOLD.search(rule) is not None:
         problems.append('the comparison is back on HealthForDyingTanks, which practically never '
                         'fires - a thirty percent hit leaves a full player at seventy')
-    if AREA_PROBE_WRITE.search(body) is None:
+    # Every "do not mitigate" records itself, in place or through NoteMitigationSkipped, whose body is then read: one
+    # record somewhere in the method does not cover a second branch that withholds.
+    helper = body_of(text, AREA_PROBE_HELPER) or ''
+    note_writes = AREA_PROBE_WRITE.search(helper) is not None
+    withheld = body.split('return false;')[:-1]
+    if not withheld or not all(
+            AREA_PROBE_WRITE.search(part) or (note_writes and AREA_PROBE_NOTE.search(part)) for part in withheld):
         problems.append('the decision no longer records that it withheld a mitigation: whether the '
                         'rule ever fires becomes unobservable in play')
 
@@ -817,6 +825,27 @@ def self_test():
     if not any('no longer records that it withheld' in p for p in check_area_worth(
             good_area.replace('AreaMitigationSkipped[actionId] = DateTime.Now;\n', ''))):
         raise AssertionError('a decision that withholds mitigation unobservably went unnoticed')
+
+    helper_area = good_area.replace(
+        'AreaMitigationSkipped[actionId] = DateTime.Now;', 'NoteMitigationSkipped(actionId, "small");').replace(
+        "var threshold", """if (IsGaze(actionId))
+            {
+                NoteMitigationSkipped(actionId, "gaze");
+                return false;
+            }
+            var threshold""") + '''
+        private static void NoteMitigationSkipped(uint actionId, string why)
+        {
+            AreaMitigationSkipped[actionId] = DateTime.Now;
+        }
+    '''
+    if check_area_worth(helper_area):
+        raise AssertionError('two withholding branches recording through the helper were rejected: %s'
+                             % check_area_worth(helper_area))
+    for defect in ('NoteMitigationSkipped(actionId, "gaze");', 'NoteMitigationSkipped(actionId, "small");',
+                   'AreaMitigationSkipped[actionId] = DateTime.Now;'):
+        if not any('no longer records that it withheld' in p for p in check_area_worth(helper_area.replace(defect, ''))):
+            raise AssertionError('a withholding branch without its record went unnoticed: %s' % defect)
 
     now_area = good_area.replace('AreaCastIsWorthMitigating(act.RowId);', 'AreaCastIsWorthMitigating(act.RowId, h);') \
         .replace('AreaCastIsWorthMitigating(uint actionId)', 'AreaCastIsWorthMitigating(uint actionId, IBattleChara caster)') \

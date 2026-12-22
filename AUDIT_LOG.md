@@ -39776,6 +39776,23 @@ Schaden einstecken muss. Konzept 21, K8, *Stärkung nur, wo sie wirkt* (Z63); Ko
 - *Prüfgrad:* Blatt, Module, Mitschnitt, Selbsttest, Compile.
 - *Vorhersage:* `gaze-not-by-name-alone`: keine Blickzeile zu #49189, #15776 oder #45637.
 
+### A1266 · Flächenabwehr: gegen einen Blick keine Gruppenminderung (22.12.2026)
+
+- *Anlass:* Spur und Mitschnitt vom 19.12.2026: Gegen Tachi: Gekko des Erzengels GK (#41082, ein Blick) gingen um
+  12:55 und 12:58 je Vollkommener Ablass und Linderung hinaus; der Treffer nahm 0 %.
+- *Ursache:* Die Flächenliste führt den Blick (Form: Kreis 50 um den Wirkenden), und sein gelernter Wert von 0,7 % galt
+  als unbestätigt, also wie ungemessen. Die Aussage in Konzept 13, vor einem Blick bleibe die Minderung, war meine
+  Setzung ohne Messung.
+- *Messung:* 26 Mitschnitte, zwölf Blicke: Zehn ohne jeden Schaden, Tachi: Gekko höchstens 0,8 %, Petrifaction (#50102)
+  im Median 66 % bei 22 von 143 Getroffenen.
+- *Folge:* `GazeWatch.MissesWhoLooksAway` in `AreaCastIsWorthMitigating` (Konzept 13, „Gegen einen Blick keine
+  Gruppenminderung“); ein in der Sitzung widerlegter Blick wird gemindert wie jede Fläche; die Heilung vor dem Treffer
+  bleibt.
+- *Prüfmittel:* `check_emergency_heal_threat.py` verlangt den Eintrag jetzt vor jedem Auslassen einer Minderung, auch über
+  `NoteMitigationSkipped`; vorher genügte einer irgendwo in der Entscheidung, und ein zweiter Zweig ohne Eintrag fiel nicht auf.
+- *Prüfgrad:* Messung, Compile; Laufzeit offen.
+- *Vorhersage:* `gaze-not-mitigated`: keine Flächenabwehr-Aktion auf Tachi: Gekko oder Petrifaction #50102.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

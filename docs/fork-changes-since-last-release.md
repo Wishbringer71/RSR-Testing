@@ -331,3 +331,5 @@ What this release changes in the fight. For the whole distance from upstream, se
 - Attacks that only share a gaze's name - Erratic Blaster of the Crucible's Flauros, Paradise Lost of Eden Prime, Headlight of Doomtrain -
   no longer make RSR turn away or hold actions; the list comes from BossModReborn's modules, and an attack that draws its area on the
   ground never counts by name.
+- "Skip mitigation for small area casts" now covers gaze attacks: whoever looks away takes nothing, so Temperance, Reprisal, Addle and
+  the like no longer go out for one.

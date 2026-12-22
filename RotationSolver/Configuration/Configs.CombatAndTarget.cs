@@ -1036,7 +1036,7 @@ internal partial class Configs
 	[UI("Skip mitigation for small area casts",
 		Description = "In a fight: a measured area cast that leaves everybody above the healing line raises no party "
 			+ "mitigation, so Reprisal and Addle wait for a real hit.\nAn unmeasured cast is mitigated as "
-			+ "before.\nOff: every listed cast is mitigated.",
+			+ "before; a gaze attack, which misses whoever looks away, is not.\nOff: every listed cast is mitigated.",
 		Filter = HealingActionCondition, Section = 1)]
 	public bool SkipMitigationForSmallAreaCasts { get; set; } = true;
 

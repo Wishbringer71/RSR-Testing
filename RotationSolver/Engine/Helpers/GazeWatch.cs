@@ -844,7 +844,19 @@ internal static partial class GazeWatch
 	// What a failure is learned under: the gaze itself - a cast's row, a marker's kind, a status's id. A809 (seventh
 	// review, M1): not the cast's name - Angra Mainyu, the Crucible's Ahriman and Destrudo share "Mortal Gaze", and a
 	// failure on one released the others. A helper's twin is judged by the same packet and learns under its own row.
-	private static ulong LearnKey(Gazer gazer) => (ulong)(uint)HashCode.Combine(gazer.From, gazer.Id);
+	private static ulong LearnKey(Gazer gazer) => LearnKey(gazer.From, gazer.Id);
+
+	private static ulong LearnKey(Origin from, uint id) => (ulong)(uint)HashCode.Combine(from, id);
+
+	/// <summary>
+	/// Whether a cast of this action misses whoever looks away (concept 13, "Gegen einen Blick keine Gruppenminderung",
+	/// A1266): one read as a gaze, unless a packet of this session refuted that reading.
+	/// </summary>
+	internal static bool MissesWhoLooksAway(uint actionId)
+	{
+		return KindOf(actionId) == Kind.Gaze
+			&& (!_distrusted.TryGetValue(LearnKey(Origin.Cast, actionId), out var holdOnly) || holdOnly);
+	}
 
 	private static string ActionName(uint actionId)
 	{

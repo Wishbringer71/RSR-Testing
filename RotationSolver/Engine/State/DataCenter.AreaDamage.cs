@@ -940,6 +940,13 @@ internal static partial class DataCenter
 			return true;
 		}
 
+		// Concept 13, "Gegen einen Blick keine Gruppenminderung" (A1266): who looks away takes nothing, and RSR turns the player.
+		if (GazeWatch.MissesWhoLooksAway(actionId))
+		{
+			NoteMitigationSkipped(actionId, "a gaze, which misses whoever looks away");
+			return false;
+		}
+
 		// Unrated: behave exactly as before. A rating of 0 is a landing measured without damage (A366), a small cast.
 		if (!AreaShareNow(actionId, caster, out var share))
 		{
@@ -959,6 +966,12 @@ internal static partial class DataCenter
 			return true;
 		}
 
+		NoteMitigationSkipped(actionId, $"expected at {share:P0} under the mitigation standing, which leaves everybody above the area heal line");
+		return false;
+	}
+
+	private static void NoteMitigationSkipped(uint actionId, string why)
+	{
 		// One trace line per cast, as the BossModReborn path writes one per prediction (NoteBmrRaidwideHeld): the
 		// predicate is asked every frame, so a skip less than a GCD after the last is the same cast. Without it a cast
 		// the size rule let through and one the recognition never saw looked alike in the trace of 18.-22.10.2026 (A334).
@@ -966,12 +979,10 @@ internal static partial class DataCenter
 		if (!AreaMitigationSkipped.TryGetValue(actionId, out var last) || (now - last).TotalSeconds > DefaultGCDTotal)
 		{
 			var name = Service.GetSheet<Action>().GetRowOrDefault(actionId)?.Name.ExtractText() ?? "?";
-			DefenseTrace.Line($"area defence skipped: {name} #{actionId}, expected at {share:P0} under the mitigation standing,"
-				+ " which leaves everybody above the area heal line");
+			DefenseTrace.Line($"area defence skipped: {name} #{actionId}, {why}");
 		}
 
 		AreaMitigationSkipped[actionId] = now;
-		return false;
 	}
 
 	/// <summary>
