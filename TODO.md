@@ -1112,22 +1112,6 @@ Ort: `TankbusterForecast.NextOnPlayerIn`.
 Nächster Schritt: Grenze aus der Streuung der gemessenen Abstände ableiten; dann Code.
 Konzept 08, „Ohne Heiler: den eigenen Tod hinauszögern“.
 
-### Gemeldeter Treffer: Unverwundbarkeit auch bei kleinem Überschuss · N
-
-Übersteigt ein gemeldeter Treffer LP und Barriere nur knapp, verbraucht der Tank seine Unverwundbarkeit (240 bis
-420 s), wo ein kürzeres eigenes Mittel ihn vielleicht getragen hätte.
-Ort: `CustomRotation.InvulnerabilityAgainstReportedDeath`.
-Nächster Schritt: am Mitschnitt messen, ob ein nach der Meldung gedrücktes Mittel vor dem Zufügen landet; dann Code.
-Konzept 09, „Ein gemeldeter Treffer, der tötet“.
-
-### Gemeldeter Treffer: Ende eines nie bestätigten Eintrags · N
-
-Ob ein nie zugefügter gemeldeter Treffer nach dem Größeren aus GCD und gemessenem Maximum endet oder ab der ersten
-Messung nach dem Maximum allein, entscheidet, ob ein früher Eintrag vor seinem Zufügen verfällt.
-Ort: `ReportedDamage`.
-Nächster Schritt: Code gegen das Größere aus beiden.
-Konzept 09, „Ein gemeldeter Treffer, der tötet“.
-
 ### Urflackern im Pull: Urimpuls fehlt dem Krieger · N
 
 Im Pull geht Urflackern an ein nicht kritisches Mitglied unter der Heilschwelle, und Urimpuls fehlt dem Krieger 25 s

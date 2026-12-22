@@ -63,7 +63,7 @@ geprüft, nicht im Spiel beobachtet; „Modell“: gegen ein Modell der Regel, n
 | E1 | Sicherheit vor Schaden; sein Protokoll vom 01.10.2026 (große Minderung zu spät, beide auf einen Tankbuster) | vor einem vorhergesagten Tankbuster ohne Messung fällt die große Minderung oder Schutzwall vor den kurzen, nicht beide | „Die große Minderung zuerst“; „Je vorhergesagtem Tankbuster eine große Minderung oder Schutzwall“ | Protokoll vom 01.10.2026; The Balance | keiner |
 | E2 | Strecken statt verdoppeln, solange die Gruppe hält (sein Grundsatz, Konzept 08, „Wozu die Aussetzbedingungen da sind“) | nach Reflexion oder dem Gruppenwerkzeug wartet das andere, solange das erste wirkt, außer ein Mitglied steht in Gefährdungsklasse 1 oder käme dorthin | „Reflexion und Gruppenwerkzeug wechseln sich über eine Folge von Raidwides ab“ | Protokoll vom 01.10.2026 | keiner |
 | O1 | Ohne Heiler den eigenen Tod hinauszögern (Konzept 08, „Ohne Heiler: den eigenen Tod hinauszögern“) | ohne lebenden Heiler entfallen Pull-Rückhaltung, feste Staffel und die Reserve des Plans; unter einer Unverwundbarkeit bleibt zurückgehalten | „Ohne Heiler: der Tank“ | Modell `tank_pull_defense_model.py` | keiner |
-| M1 | Sicherheit vor Schaden | erreicht gemeldeter, noch nicht zugefügter Schaden LP samt Barriere, geht die Unverwundbarkeit vor jeder anderen Notfähigkeit | „Ein gemeldeter Treffer, der tötet“ | 690 Treffer, Mitschnitte 25.10.–05.11.2026 | Entscheidungszeile mit gemeldetem Schaden, LP und Barriere; je Sitzung die wachsende längste Wartezeit |
+| M1 | Sicherheit vor Schaden | erreicht gemeldeter, noch nicht zugefügter Schaden die LP, geht die Unverwundbarkeit vor jeder anderen Notfähigkeit | „Ein gemeldeter Treffer, der tötet“ | 690 Treffer, Mitschnitte 25.10.–05.11.2026 | Entscheidungszeile mit gemeldetem Schaden und LP; je Sitzung die wachsende längste Wartezeit |
 
 *Hilfe für andere* (Krieger und alle Tanks):
 
@@ -112,7 +112,7 @@ geprüft, nicht im Spiel beobachtet; „Modell“: gegen ein Modell der Regel, n
   nicht, geht ein Druck an der Frist ins Leere oder die Unverwundbarkeit über die Meldung kommt zu spät. Lauf:
   „round trip … s“ und die Entscheidungszeile der Meldung gegen das Zufügen im Mitschnitt.
 - *Gemeldeter Treffer (M1):* Die Unverwundbarkeit, nach der Meldung gedrückt, ist vor dem Zufügen beim Server (Median
-  0,58 s, kürzest 0,18 s). Stimmt sie nicht, kostet die Regel nichts außer dem Druck; der Tank fällt wie ohne sie.
+  0,58 s, kürzest 0,18 s); ihr Status steht mit der Aktion, nicht erst nach deren Verzug. Stimmt sie nicht, kostet die Regel nichts außer dem Druck; der Tank fällt wie ohne sie.
 - *Wirkender ist der Gegner mit dem Debuff (P4):* Ob ein Debuff auf dem Boss den Treffer eines Helfers mindert, ist
   unbelegt; für einen Helfer zählt er nicht (TODO, „Tankbuster eines Helfers: Reflexion als Glied des Plans“).
 - *Ziel eines Wirkens (F1, T5):* Ein gezieltes Wirken trifft das Ziel, das es beim Wirkbeginn hatte (BossModReborn,
@@ -167,9 +167,8 @@ falsch* (eine andere wäre besser), *ausgeliefert, und nichts ändert sich – w
   Option falsch: stirbt der Heiler vor dem ersten Tankbuster und sagt kein Modul ihn voraus, findet der erste weniger
   bereit (66,8 statt 80,9 s), noch über dem Wert ohne die Regel. Nichts ändert sich: solange ein Heiler lebt.
 - *Gemeldeter Treffer.* Kein Defekt: widerlegt – ein Treffer, der die Notschwelle in einem Schritt überspringt, tötet
-  ohne die Regel („Im Kampf“ unter „Ein gemeldeter Treffer, der tötet“). Option falsch: ein Fehlauslöser verbraucht die
-  Unverwundbarkeit; ein eigenes sofortiges Mittel für einen kleinen Überschuss ist offen (TODO,
-  „Gemeldeter Treffer: Unverwundbarkeit auch bei kleinem Überschuss“). Nichts ändert sich: unter einer Animations- oder
+  ohne die Regel („Im Kampf“ unter „Ein gemeldeter Treffer, der tötet“). Option falsch: ein kürzeres eigenes Mittel trüge
+  einen kleinen Überschuss – widerlegt, es landet im Median erst mit dem Treffer („Warum kein kürzeres Mittel“). Nichts ändert sich: unter einer Animations- oder
   Fertigkeitensperre, oder wenn der Druck nach dem Zufügen ankommt – tragende Annahme.
 - *Urflackern.* Kein Defekt: widerlegt – ohne Zurückhaltung ginge Urflackern an ein Mitglied, während der Krieger
   Urimpuls für einen angekündigten Tankbuster braucht (seine Vorgabe). Option falsch: ein kritischer Schadensausteiler
@@ -1179,8 +1178,8 @@ nichts zurückhält.
 
 ## Ein gemeldeter Treffer, der tötet
 
-**Sachstand** (A617). Erreicht der Schaden, den das Spiel auf dem Tank schon gemeldet, aber noch nicht zugefügt hat, seine
-LP samt Barriere, drückt RSR die Unverwundbarkeit seines Jobs – Holmgang, Living Dead, Hallowed Ground, Superbolide –
+**Sachstand** (A617, A1275). Erreicht der Schaden, den das Spiel auf dem Tank schon gemeldet, aber noch nicht zugefügt hat,
+seine LP, drückt RSR die Unverwundbarkeit seines Jobs – Holmgang, Living Dead, Hallowed Ground, Superbolide –
 sofort, vor jeder anderen Notfähigkeit (`CustomRotation.InvulnerabilityAgainstReportedDeath`, Option „Use the
 invulnerability when damage already reported would kill you", ab Werk an). Der Plan für gemessene Tankbuster und die
 Notschwelle „Use invulnerability below this HP" bleiben, wie sie sind.
@@ -1191,21 +1190,29 @@ Notschwelle „Use invulnerability below this HP" bleiben, wie sie sind.
   `TargetConfirmed`, sobald das Ergebnis eintrifft; ClientStructs 0adb2e5, 06.11.2026, Werkzeugquelle). RSR liest dort
   die Einträge auf dem Spieler (`ReportedDamage`): Schaden, geblockter und parierter Schaden, nicht der auf die Quelle
   zurückfallende Teil; große Werte wie ECommons (`Damage`, mit dem Multiplikator).
-- *Warum die Unverwundbarkeit noch wirkt:* Holmgangs Untergrenze zählt beim Zufügen, nicht beim Snapshot (Abschnitt
-  „Mechanik (Belege)“); BossModReborns Tank-KI drückt Holmgang und Living Dead in genau dieser Lage und lässt Hallowed
-  Ground und Superbolide aus, weil diese den Treffer nach der Meldung nicht mehr abfingen (`xan/AI/Tank.cs` `AutoMit`,
-  27be422, Werkzeugquelle, vom Spiel unbelegt). RSR drückt alle vier: Der Auslöser ist ein Tod, gegen den kein anderes
-  Mittel sicher hilft, weil unbelegt ist, ob eine Heilung oder Barriere, nach der Meldung gedrückt, vor dem Zufügen
-  landet (*Offen, mit Preis*, TODO, „Gemeldeter Treffer: Unverwundbarkeit auch bei kleinem Überschuss“: Konstruktion:
-  deckt ein eigenes sofortiges Mittel den Überschuss – Kampfrausch (+20 % maximale LP, aufgefüllt, 90 s), Äquilibrium
-  (1200 Potenz, 60 s), The Blackest Night auf sich (25 % der maximalen LP als Barriere, 15 s) – und zeigt
-  `DefenseTrace.log`, dass ein so gedrücktes Mittel vor dem Zufügen landet, nimmt RSR es statt der Unverwundbarkeit, die
-  240 bis 420 s fehlt; Preis: landet es doch danach, stirbt der Tank, den die Unverwundbarkeit gerettet hätte). Fängt
+- *Die Meldung nennt den Schaden nach Abzug der Barriere:* An 4.765 Treffern auf Mitglieder mit laufender Barriere
+  (26 Mitschnitte, 01.–22.12.2026) fielen beim Zufügen in 4.580 die LP allein um den gemeldeten Wert, in 34 LP und Barriere
+  zusammen; ein Treffer, den die Barriere ganz fängt, ist mit null gemeldet (6.541 von 7.031
+  mit null gemeldeten Treffern lagen auf einer Barriere). Deshalb zählen nur die LP, gegen die gemeldete
+  Summe und als Zeichen, dass ein Eintrag zugefügt ist. Mit der Barriere dazugerechnet fiele ein Tank unter The Blackest
+  Night an jedem Treffer, dessen Rest zwischen LP und LP samt Barriere liegt, ohne dass die Regel griffe.
+- *Warum die Unverwundbarkeit noch wirkt:* Der Status von Holmgang, Hallowed Ground, Superbolide und Living Dead
+  steht im selben Augenblick wie die Aktion (22, 19, 9 und 8 Einsätze derselben Mitschnitte, jedes Mal 0,0 s). Holmgangs Untergrenze zählt beim
+  Zufügen, nicht beim Snapshot (Abschnitt „Mechanik (Belege)“); BossModReborns Tank-KI drückt Holmgang und Living Dead in
+  genau dieser Lage und lässt Hallowed Ground und Superbolide aus, weil diese den Treffer nach der Meldung nicht mehr
+  abfingen (`xan/AI/Tank.cs` `AutoMit`, 27be422, Werkzeugquelle, vom Spiel unbelegt). RSR drückt alle vier: Der Auslöser
+  ist ein Tod, gegen den kein anderes Mittel verlässlich hilft.
+- *Warum kein kürzeres Mittel,* auch wenn der Überschuss klein ist: The Blackest Night (219 Einsätze), Äquilibrium (130)
+  und die LP aus Kampfrausch (140) kommen 0,62 s nach der Aktion an (5. bis 95. Perzentil 0,62 bis 0,67 s); bei Kampfrausch steht nur die
+  höhere Maximalgesundheit sofort. Der Treffer kommt im Median nach 0,62 s, bei tödlichen Treffern auf die Gruppe ebenso.
+  Im Augenblick der Meldung gedrückt, käme das Mittel in 64 % der tödlichen Treffer rechtzeitig, nach 0,1 s in 31 %, nach
+  0,2 s in 22 %; und wer es drückt, dem fehlt für die Unverwundbarkeit die Ausführungssperre von rund 0,6 s. Gegen einen
+  toten Tank, der meist den Kampf kostet, wiegen 240 bis 420 s Abklingzeit weniger. Fängt
   die Unverwundbarkeit ihn ab, lebt der Tank, unter Living Dead nur, wenn die Heilung in Walking Dead seine maximalen LP
   erreicht (Abschnitt „Living Dead ist ein Zeitproblem, kein Zustandsproblem“); tut sie es nicht, kostet sie nur ihre
   Abklingzeit für die Zeit nach der Wiederbelebung. Superbolide senkt die LP um die Hälfte der maximalen (Tabelle
   „Die Abwehr der vier Tanks“); bei einem tödlichen Treffer ist der Unterschied der beiden Wirktexte ohne Belang.
-- *Wie lange ein Eintrag zählt:* von seinem ersten Sehen, bis das Spiel ihn bestätigt oder LP und Barriere seitdem um
+- *Wie lange ein Eintrag zählt:* von seinem ersten Sehen, bis das Spiel ihn bestätigt oder die LP seitdem um
   ihn gefallen sind – die zweite Prüfung trägt die Regel auch, wenn die Markierung des Clients (nur durch ClientStructs
   belegt) ausbliebe; ohne sie zählte jeder Treffer ein ganzes Fenster und addierte sich zum nächsten. Wird er nie
   zugefügt – Schaden über den Tod hinaus, unter einer Unverwundbarkeit, ganz in einer Barriere (BossModReborn:
@@ -1214,16 +1221,16 @@ Notschwelle „Use invulnerability below this HP" bleiben, wie sie sind.
   Messung verlängert nur darüber hinaus, weil ein kleines frühes Maximum – nach wenigen Treffern um 0,6 s – einen
   Eintrag vor seinem Zufügen beendete und zwei Treffer, die sich erst zusammen zum Tod addieren, nicht mehr zusammen
   zählten. Das Größere aus beiden gilt auch nach der ersten Messung. *Preis:* Ein nie zugefügter Treffer zählt bis zu
-  einem GCD und addiert sich zu einem folgenden; die Regel löst dann früher aus. Ob der Code nach der ersten Messung das
-  Maximum allein nimmt, ist unbelegt (*Offen*, TODO, „Gemeldeter Treffer: Ende eines nie bestätigten Eintrags“). Ein
+  einem GCD und addiert sich zu einem folgenden; die Regel löst dann früher aus. 434 von 34.089
+  Treffern auf Mitglieder blieben ohne Bestätigung (1,3 %, mehr als die Hälfte automatische Angriffe). Ein
   Eintrag, der zugefügt ist, misst seine Wartezeit einmal und zählt danach nicht mehr, solange das Spiel ihn noch führt
   (A634): Neu gemessen in jedem Durchlauf, wüchse die längste Wartezeit um einen Durchlauf je Durchlauf, und ein nie
   zugefügter Treffer zählte so lange als ausstehend. Was beim Laden, nach einem Tod oder einem Gebietswechsel schon im
   Speicher steht, zählt nicht: Die Sequenz des Servers steigt, ein neuer Treffer liegt über allen, die vorher im
   Speicher standen.
 - *Was nicht gegengerechnet wird:* gemeldete Heilungen. Ob sie vor oder nach dem Treffer zugefügt werden, sagt die
-  Meldung nicht, und eine Heilung danach rettet nicht. Die Barriere zählt (`ShieldPercentage` der Maximalgesundheit),
-  weil sie den Treffer beim Zufügen auffängt; zieht die Meldung sie schon ab, löst die Regel zu spät aus, nie zu früh.
+  Meldung nicht, und eine Heilung danach rettet nicht. Eine
+  Barriere, die nach der Meldung hinzukommt, zählt ebenso wenig (0,62 s, siehe oben).
 - *Im Kampf:* Ein Krieger bei 25 % LP nimmt einen ungemessenen Treffer über 30 %; die Meldung kommt 0,6 s vor dem
   Abzug. *Ohne die Regel* ginge Holmgang erst unter 15 % angezeigter LP, die dieser eine Treffer überspringt – er
   fällt. Eine Welle von Einzelangriffen dagegen wird nacheinander zugefügt; dazwischen zeigt das Spiel LP unter 15 %,
@@ -1233,16 +1240,15 @@ Notschwelle „Use invulnerability below this HP" bleiben, wie sie sind.
   dann Minderungen, und reichen sie nicht, kommt dieser Treffer ohne. Der Tankwechsel nach einem Tankbuster (Abschnitt
   „Tankwechsel") rechnet mit der Unverwundbarkeit nur, wenn sie bereit ist, und bleibt davon unberührt. Bei der
   Revolverklinge kostet ein Fehlauslöser zudem die Hälfte der maximalen LP (Superbolide, englischer Wirktext), die die
-  Heiler füllen müssen. Eine Barriere, die die Meldung schon abzieht, löst keinen Fehlauslöser aus: Sie zählt dann
-  doppelt, und die Regel löst später aus, nie früher.
+  Heiler füllen müssen.
 - *Grenzen:* Unter einer Animations- oder Fertigkeitensperre geht nichts; der Druck muss beim Server sein, bevor der
   Schaden zugefügt wird (Median 0,58 s, kürzest 0,18 s), und ob er es ist, sagt erst der nächste Mitschnitt. Nur der
   Spieler: Die Unverwundbarkeit eines Tanks wirkt auf ihn selbst.
-- *Messmittel:* `DefenseTrace.log` schreibt die Entscheidung mit gemeldetem Schaden, LP und Barriere, und je Sitzung,
+- *Messmittel:* `DefenseTrace.log` schreibt die Entscheidung mit gemeldetem Schaden und LP, und je Sitzung,
   wenn die gemessene längste Wartezeit wächst.
 - *Universell:* Die Regel steht für die Rolle Tank an einer Stelle; jede Unverwundbarkeit ist die des Jobs
-  (`Invulnerability`). Andere Rollen haben keine Unverwundbarkeit; ob ihre sofortige Selbstheilung (Second Wind)
-  oder ein eigener Schild einen gemeldeten Treffer noch abfängt, ist so unbelegt wie bei den Tanks.
+  (`Invulnerability`). Andere Rollen haben keine Unverwundbarkeit; ihre sofortige Selbstheilung (Second Wind)
+  oder ein eigener Schild kommt so spät an wie bei den Tanks.
 
 ## Krieger: Urimpuls für sich oder Urflackern für andere
 

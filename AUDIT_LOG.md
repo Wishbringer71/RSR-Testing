@@ -39970,6 +39970,23 @@ Schaden einstecken muss. Konzept 21, K8, *Stärkung nur, wo sie wirkt* (Z63); Ko
   - Zwei Builds (5b45834cd, 34201546a) in der Spur vom 18. bis 22.12.: bestätigt.
 - *Prüfgrad:* Zählung an Spur und Mitschnitt.
 
+### A1275 · Gemeldeter tödlicher Treffer: Barriere doppelt gezählt; kürzere Mittel und Ende eines Eintrags entschieden (22.12.2026)
+
+- *Defekt (seit A617):* Die Regel hielt den gemeldeten Schaden gegen LP samt Barriere. Die Meldung nennt aber, was die
+  Barriere übrig lässt: An 4.765 Treffern auf Mitglieder mit Barriere (26 Mitschnitte, 01.–22.12.2026) fielen in 4.580 die
+  LP allein um den gemeldeten Wert, in 34 beides zusammen; 6.541 von 7.031 mit null gemeldeten Treffern lagen auf einer
+  Barriere. Ein Tank unter The Blackest Night fiel deshalb an jedem Treffer, dessen Rest zwischen LP und LP samt Barriere
+  lag, ohne dass die Unverwundbarkeit ging. Jetzt zählen nur die LP, auch als Zeichen, dass ein Eintrag zugefügt ist.
+- *TODO „Unverwundbarkeit auch bei kleinem Überschuss“, entschieden:* bleibt bei der Unverwundbarkeit. Holmgang, Hallowed
+  Ground, Superbolide und Living Dead stehen mit der Aktion (58 Einsätze, jedes Mal 0,0 s); The Blackest Night, Äquilibrium
+  und die LP aus Kampfrausch kommen nach 0,62 s an (489 Einsätze), der Treffer im Median ebenso.
+- *TODO „Ende eines nie bestätigten Eintrags“, behoben:* Das Fenster ist das Größere aus GCD und längster gemessener
+  Wartezeit; der Code nahm nach der ersten Messung das Maximum allein und ließ einen frühen Eintrag vor dem Zufügen fallen.
+- *Falsifikation:* Kein Defekt – die elf vorliegenden Spuren zeigen keine Auslösung, der Fall ist selten, sein Preis ein
+  toter Tank. Option falsch – ein Fehlauslöser: Eine Barriere, die nach der Meldung hinzukommt, kommt meist zu spät. Nichts
+  ändert sich – ohne Barriere und nach einem Treffer mit langer Wartezeit stimmt das; unter Barriere greift sie nun.
+- *Prüfgrad:* Messung an Mitschnitten, Compile, Prüfskripte; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

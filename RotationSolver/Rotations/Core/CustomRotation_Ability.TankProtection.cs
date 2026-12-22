@@ -63,7 +63,7 @@ public partial class CustomRotation
 
 	/// <summary>
 	/// Concept 09, "Ein gemeldeter Treffer, der tötet" (A617): the damage the game has reported on the tank and not yet
-	/// taken (<see cref="ReportedDamage"/>) reaches his HP and barrier - his invulnerability goes now, in the moment between
+	/// taken (<see cref="ReportedDamage"/>), which is what his barrier leaves of it, reaches his HP - his invulnerability goes now, in the moment between
 	/// the report and the damage, ahead of every other emergency action. Heals on their way are not counted: a heal that
 	/// lands after the hit saves nobody.
 	/// </summary>
@@ -77,13 +77,12 @@ public partial class CustomRotation
 		}
 
 		var reported = ReportedDamage.Pending;
-		var barrier = player.GetObjectShield();
-		if (reported == 0 || reported < player.CurrentHp + barrier || !invulnerability.CanUse(out act))
+		if (reported == 0 || reported < player.CurrentHp || !invulnerability.CanUse(out act))
 		{
 			return false;
 		}
 
-		DefenseTrace.Decision($"reported damage {reported} reaches your {player.CurrentHp} HP and {barrier} barrier before it lands", act);
+		DefenseTrace.Decision($"reported damage {reported} reaches your {player.CurrentHp} HP before it lands", act);
 		LifeSavingAhead = act;
 		return true;
 	}

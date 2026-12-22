@@ -352,3 +352,5 @@ What this release changes in the fight. For the whole distance from upstream, se
   missed large measured ones such as Petrifaction.
 - **Holy's stun hold is no longer misled** by another player's stun landing in between, nor by a fourth stun hitting before
   the first has landed.
+- **Tank invulnerability against reported damage** now fires behind a barrier too. The game reports what the barrier leaves of
+  a hit, so the damage is held against HP alone.

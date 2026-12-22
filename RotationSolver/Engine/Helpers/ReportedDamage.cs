@@ -15,9 +15,12 @@ namespace RotationSolver.Engine.Helpers;
 /// once its result arrives (<c>BattleChara.ActionEffectHandler.IncomingEffects</c>, <c>TargetConfirmed</c>; ClientStructs
 /// 0adb2e5). This reads that list for the player.</para>
 ///
-/// <para>An entry counts until the game confirms it or the player's health and barrier have fallen by it since it was first
-/// seen. One that never lands - damage past death, under an invulnerability, all of it in a barrier - ends after the longest
-/// wait from report to damage measured in this session, a GCD before the first. What stood in the list when
+/// <para>The report names what is left after the barrier: over 4,765 hits on members behind one, the health alone fell by it in
+/// 4,580 (A1275). So it is held against the health, never against health and barrier.</para>
+///
+/// <para>An entry counts until the game confirms it or the player's health has fallen by it since it was first
+/// seen. One that never lands - damage past death, under an invulnerability - ends after a GCD, or after the longest
+/// wait from report to damage measured in this session where that is longer. What stood in the list when
 /// the reading began - on loading, after a death, in a new area - never counts: the server's sequence only rises.</para>
 ///
 /// <para>This answers what is on its way; what to do about it is the tank rule's
@@ -25,11 +28,11 @@ namespace RotationSolver.Engine.Helpers;
 /// </remarks>
 internal static unsafe class ReportedDamage
 {
-	// When each unconfirmed entry was first seen, and the player's health and barrier then: its landing is a fall by its amount.
-	private readonly record struct Seen(long Tick, long EffectiveHp);
+	// When each unconfirmed entry was first seen, and the player's health then: its landing is a fall by its amount.
+	private readonly record struct Seen(long Tick, long Hp);
 
 	private static readonly Dictionary<uint, Seen> _firstSeen = [];
-	// Entries that have landed by the fall of health and barrier, kept until the list drops them: measured once, never again
+	// Entries that have landed by the fall of health, kept until the list drops them: measured once, never again
 	// counted (measured every frame, the longest wait grew by a frame at a time to 100 s, A634).
 	private static readonly HashSet<uint> _landed = [];
 	private static readonly HashSet<uint> _present = [];
@@ -73,8 +76,9 @@ internal static unsafe class ReportedDamage
 		}
 
 		var now = Environment.TickCount64;
-		long effectiveHp = player.CurrentHp + player.GetObjectShield();
-		var window = _longestWaitMs > 0 ? _longestWaitMs : (long)TimeSpan.FromSeconds(DataCenter.DefaultGCDTotal).TotalMilliseconds;
+		long hp = player.CurrentHp;
+		// Never below a GCD: a small early maximum would end an entry before it lands.
+		var window = Math.Max(_longestWaitMs, (long)TimeSpan.FromSeconds(DataCenter.DefaultGCDTotal).TotalMilliseconds);
 		_present.Clear();
 		foreach (ref readonly var entry in handler->IncomingEffects)
 		{
@@ -110,13 +114,13 @@ internal static unsafe class ReportedDamage
 			_ = _present.Add(sequence);
 			if (!_firstSeen.TryGetValue(sequence, out var first))
 			{
-				first = new Seen(now, effectiveHp);
+				first = new Seen(now, hp);
 				_firstSeen[sequence] = first;
 			}
 
-			// Health and barrier have fallen by it since it was first seen: it has landed, whether or not the confirmation flag
+			// The health has fallen by it since it was first seen: it has landed, whether or not the confirmation flag
 			// was set - what counts on the flag alone would linger a whole window and add itself to the next hit.
-			if (effectiveHp + amount <= first.EffectiveHp)
+			if (hp + amount <= first.Hp)
 			{
 				MeasureWait(now - first.Tick);
 				_ = _firstSeen.Remove(sequence);
