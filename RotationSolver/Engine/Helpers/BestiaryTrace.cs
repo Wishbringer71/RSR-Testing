@@ -38,6 +38,7 @@ internal static class BestiaryTrace
 	private static StreamWriter? _writer;
 	// The listeners of an open Bestiary are registered: kept apart from the writer, which a failed write closes early.
 	private static bool _listening;
+	private static bool _openedThisSession;
 	private static string _horns = string.Empty;
 	private static bool _inCombat;
 
@@ -79,7 +80,9 @@ internal static class BestiaryTrace
 
 			try
 			{
-				_writer = new StreamWriter(FilePath, true, Utf8) { AutoFlush = true };
+				// A1260: the first opening after the plugin loaded begins the file anew, so it holds one session.
+				_writer = new StreamWriter(FilePath, _openedThisSession, Utf8) { AutoFlush = true };
+				_openedThisSession = true;
 			}
 			catch (Exception ex)
 			{

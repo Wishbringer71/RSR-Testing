@@ -122,9 +122,6 @@ nicht, und RSR schreibt keine Zeile dazu.
   Prüft: Pakte nach Kills in der Gruppe, aus denselben Spurzeilen.
 - Der Wert 5 in Spalte 10 von `BNpcBase` heißt anfreundbar (WrathCombo, Bedeutung unbelegt). Prüft: gehäuftes „no pact“
   derselben Art.
-- Jede Fläche eines Begleiters trifft das ganze Rudel (B5, *Flächen, tragende Annahme*). Prüft: je Zeile 22 einer
-  Begleiter-Fläche die Zahl der Ziele gegen die Gegner im Kampf; TODO,
-  „Beastmaster: offene Lagen bei der Hornbelegung“.
 - Der Begleiterbefehl „Lauf" schickt den Begleiter fort (Werkzeugquellen). Prüft: die Selbstmessung
   „Away did not retreat“.
 - Die Kombofaktoren 1,2, 1,5 und 2,0 und die Kettenfaktoren bis 3,0 (Community-Wiki). Prüft: Schaden der Kombos je
@@ -2723,10 +2720,23 @@ eingearbeitet werden, situationsbezogen"; A487, A488, A522):
     1,5 s sechsmal abwechselnd Vespula und Raptor (Rudel aus einem, dann aus zwei Gegnern; A523). Es entscheidet der
     Gegner mit dem kleinsten Abstand: Ein Boss weiter hinten ändert nichts, solange ein Gegner ohne Symbol näher steht;
     nach dem Rudel plant RSR neu. Preis: Folgt der Boss ohne Pause auf das Rudel, steht die Rudel-Belegung.
-    - *Flächen, tragende Annahme:* Jede Fläche zählt das ganze Rudel, wie im Modell. Das setzt voraus, dass jemand das
-      Rudel sammelt; allein und ohne Tank, wie in seinen Kämpfen als Beastmaster meist, trifft ein Kreis von 3 y um das
-      Ziel (Fireball, Cursed Sphere) ein bis zwei Gegner, einer von 8 y (Stone Throw) oder 18 y (Meteor) mehr, und eine
-      Fläche um den Begleiter trifft, was bei ihm steht. B5 setzt sie dennoch gleich. Offen: TODO, „Beastmaster: offene Lagen bei der Hornbelegung“.
+    - *Flächen treffen nicht das ganze Rudel* (A1260): B5 und das Hornfenster des Crucible rechnen eine Fläche als
+      Treffer auf das Ziel und den gemessenen Anteil der übrigen Gegner. RSR misst ihn an jeder Dressur und jedem
+      Entfesseln mit Fläche: getroffene Gegner gegen die, die gerade gegen dich, deine Gruppe oder deinen Begleiter
+      kämpfen, je Radius; ein Radius mit wenigen Einsätzen lehnt sich an den Anteil aller Flächen an, und vor dem ersten
+      Einsatz gilt das ganze Rudel.
+      - *Messung* (26 Mitschnitte bis zum 22.12.2026, nur Bretter, Kämpfe mit mindestens zwei Gegnern): Ein Radius von
+        8 y traf bei zwei Gegnern im Mittel 1,17 (41 Einsätze), bei dreien 1,85 (26), bei vieren 2,60 (10); 12 y traf bei
+        dreien 1,89 (9); Meteor (18 y) traf 5,75 von 6,00 (4).
+      - *Im Kampf:* Vor drei Gegnern zählte Entfesseln des Raptors (1.000 in 12 y) 3.000 und schlug Final Sting der
+        Vespula (2.000 auf ein Ziel); erwartet sind rund 1.900. Jetzt steht der Begleiter auf dem Horn, der dort mehr
+        Schaden macht. Heilen, Schützen und Aufhalten gehen weiter vor.
+      - *Optionen:* (0) das ganze Rudel – überschätzt Flächen um das Anderthalbfache und mehr. (A) aus den Orten der
+        Gegner vor dem Kampf rechnen – auf den Brettern stehen sie noch nicht, und das Rudel verschiebt sich mit dem
+        Kampf. (B) gebaut. *Preis:* Der Anteil gilt je Sitzung; bis zu den ersten Einsätzen bleibt die alte Schätzung.
+      - *Falsifikation:* (1) *Kein Defekt:* widerlegt an der Messung. (2) *Option falsch:* In einer Gruppe mit Tank trifft
+        eine Fläche mehr; dann misst RSR dort mehr. (3) *Ausgeliefert, und nichts ändert sich?* Gegen Bosse, gegen einen
+        einzelnen Gegner und wo ein Begleiter wegen Heilung oder Schutz gesetzt wird.
     - *Beleg zum Boss-Symbol:* Die drei Bosse der Kupferglocken-Mine tragen Rang 6, 6 und 2 (Kottos, BNpcBase 14460;
       Zorniger Ichor, 14448; Gyges der Große, 14537), ihre Gegner davor 0 (14449, 1401, 1421; xivapi v2, 04.11.2026). In
       seinem Mitschnitt vom 02.11.2026 standen die Bosse 13 bis 30 s vor dem ersten Treffer in der Objektliste.
@@ -2751,12 +2761,15 @@ eingearbeitet werden, situationsbezogen"; A487, A488, A522):
       „Gefahrgebiete des Beastmasters“): Eine Widerlegung bräuchte ruhige Kämpfe im Gebiet, und die macht der
       zusätzliche Begleiter selbst – der Messwert hinge von dem ab, was die Regel steuert; ihn wegzulassen, um zu
       messen, setzte dich der Gefahr aus, gegen die er steht. Preis: ein Begleiter mehr, der heilt oder schützt, in
-      einem Gebiet, das ein Patch entschärfte, bis du es überstufst. Offen: Auf Stufe 50, der Höchststufe des
-      Beastmasters, und unter Stufensynchronisation gibt es kein Überstufen; eine Gefahr dort gilt in diesem Gebiet für
-      immer, auch nach besserer Ausrüstung oder in einer Gruppe mit Heiler, und kostet vor jedem Rudel einen
-      Schadensbegleiter. Löschen kann sie nur der Spieler, indem er `DangerousAreas.json` von Hand löscht; der Reiter
-      „Dangerous areas“ zeigt sie nur (Konzept 13, Regel 10; seine Vorgabe A173: kein Knopf dafür). TODO,
-      „Beastmaster: offene Lagen bei der Hornbelegung“.
+      einem Gebiet, das ein Patch entschärfte, bis du es überstufst. Auf Stufe 50, der Höchststufe des
+      Beastmasters, und unter Stufensynchronisation gibt es kein Überstufen; eine Gefahr dort gilt in diesem Gebiet
+      weiter, auch nach besserer Ausrüstung oder in einer Gruppe mit Heiler, und kostet vor jedem Rudel den Platz eines
+      Schadensbegleiters. *Bleibt so, mit Grund* (A1260): Von den acht gemerkten Gebieten seines Stands vom 22.12.2026
+      tragen nur zwei Bretter des Crucible Stufe 50, und dort kehrt die Gefahr mit jedem Lauf wieder; die sechs übrigen
+      sind überstuft oder Bretter niedrigerer Stufe. Ein Verfall nach gestiegenen maximalen LP brauchte eine zweite
+      gelernte Tabelle für eine Lage, die nicht vorkam, und ein Futter höbe die Gefahr auf. Löschen kann sie der Spieler
+      mit `DangerousAreas.json`; der Reiter „Dangerous areas“ zeigt sie nur (Konzept 13, Regel 10; seine Vorgabe A173: kein
+      Knopf dafür).
       - *Im Kampf vorher:* Am 06.11.2026 betrat er Sägerschrei um 18:04; die ersten drei Kämpfe gingen ohne verlangten
         sicheren Begleiter (18:04:16: Worm, Raptor, Cu Sith), im dritten trat um 18:05:31 die Gefahr ein, ab da einer vor
         jedem Rudel und drei vor jedem Boss. Am 04.11.2026 war er schon einmal dort und starb gegen die
@@ -2796,11 +2809,12 @@ eingearbeitet werden, situationsbezogen"; A487, A488, A522):
     des Kampfes bringt den nächsten mit One with Nature. Ein Rückzug außerhalb des Kampfes setzt keine Abklingzeit
     („Retreat outside of combat will not affect recast timer", Wirktext 44881; Ruf 1 s, außerhalb 2 s Abklingzeit).
     - *Bedingungen:* RSR an; nicht im Kampf; du lebst und wirkst nicht. Ein Ruf gibt One with Nature (Battlehorn
-      Mastery, Stufe 18), sonst brächte der neue Ruf nichts. Offen: Der zweite Zweck des Rückzugs, ein freies Horn für
-      B5, gilt auch unter Stufe 18, und dort kostet der Rückzug nichts (unter Stufe 10 gibt es nur ein Horn, und kein
-      Scheidender Schlag schickt seinen Begleiter fort, R1; außerhalb des Kampfes keine Abklingzeit); auf Stufe 8 bis 17
-      geht er sonst mit dem Begleiter des letzten Rudels in einen Boss, obwohl B5 einen heilenden setzen würde. TODO,
-      „Beastmaster: offene Lagen bei der Hornbelegung“. Der Begleiter draußen ist nicht der deiner
+      Mastery, Stufe 18), sonst brächte der neue Ruf nichts. Unter Stufe 18 gilt nur
+      der zweite Zweck, ein freies Horn für B5 (A1260): Kommt ein Boss, heilt die Dressur des Begleiters draußen nicht und
+      hast du einen, dessen Dressur heilt, geht der Begleiter draußen einmal je Kampf mit „Lauf“ fort. Sonst ginge er auf
+      Stufe 8 bis 17 in den Boss, obwohl B5 einen heilenden setzt (unter Stufe 10 gibt es nur ein Horn, und kein
+      Scheidender Schlag schickt seinen Begleiter fort, R1). Preis: seine gesammelten Begleiter-TP, höchstens eine Dressur;
+      vor einem Rudel bleibt er deshalb draußen. Der Begleiter draußen ist nicht der deiner
       Kinship (`KinshipBattlehorn`): Ihr Ablauf steht still, solange er draußen ist, und sein Horn neu zu rufen nähme
       sie (BossMods BST-Rotation von xan, awgil/ffxiv_bossmod 6e410ef8b, 03.11.2026, Werkzeugquelle). Keine Zuweisung
       wartet auf den Server, er tritt nicht schon ab. Das Spiel nimmt den Befehl an
@@ -2959,8 +2973,8 @@ wenn das buch auf ist, und deaktivieren, wenn es geschlossen wurde"; A488):
 - *Wann:* vom Öffnen des Bestienbuchs (`XBMMonsterNotebook` aufgebaut oder gezeigt) bis zum Schließen (abgebaut oder
   verborgen). Sonst schreibt sie nichts; keine Option, sie kostet nur, solange das Buch offen ist. Ihr erster Zweck, den
   Befehl der Hornzuweisung zu finden, ist erfüllt („Der Befehl“); sie bleibt als Messmittel, falls ein Patch den Befehl
-  ändert; ihr Preis ist eine Datei, die bei jedem Öffnen des Buchs wächst und die nichts begrenzt. Offen, ob sie bleibt,
-  in welcher Grenze: TODO, „Beastmaster: offene Lagen bei der Hornbelegung“.
+  ändert; die Datei beginnt mit jedem Laden des Plugins neu und hält so nur die laufende Sitzung (A1260) – für einen
+  geänderten Befehl zählt die letzte.
 - *Was, je Zeile mit Uhrzeit, Kampfstatus und den drei Hornplätzen (Nummer im Buch und Begleiter):*
   - jedes Ereignis, das ein Agent empfängt (Agent, Art, alle Werte) – das ist der Rückruf, den ein Klick im Buch oder
     im Menü auslöst;
@@ -3038,8 +3052,11 @@ Beastmaster noch, nicht alle Fähigkeiten stehen am Anfang zur Verfügung.
   automatischen Angriffen und dem Ätherstoß (Stufe 8) und aus Rallying Cheer.
 - *Entfesseln* (30 s) und *Borrow* (30 s): je Begleiter verschieden („Die 50 Begleiter“). Beide geben ab Stufe 44 und 46 Lingering
   Vantage für 60 s: Ein Scheidender Schlag in dieser Zeit trifft mit 1.500 statt 1.000 (Trait 749, 750). Bleibt der
-  Begleiter länger – langer Einsatz im Zyklus, Gefahr, Deckung –, verfällt es, und der Schlag trifft mit 1.000; ob
-  Entfesseln oder Borrow im langen Einsatz erst in den letzten 60 s vor dem Abtreten gehen, ist offen: TODO, „Beastmaster: offene Lagen bei der Hornbelegung“.
+  Begleiter länger – langer Einsatz im Zyklus, Gefahr, Deckung –, verfällt es, und der Schlag trifft mit 1.000. *Hingenommen* (A1260): In 26
+  Mitschnitten bis zum 22.12.2026 trafen 129 von 160 Scheidenden Schlägen mit dem Bonus, 13 kamen 3 bis 26 s nach seinem
+  Verfall, 18 ohne ihn. Entfesseln oder Borrow bis in die letzten 60 s vor dem Abtreten zu halten, brächte höchstens 500
+  je dieser 13 Schläge und kostete Schutz, Aufhalten und Schaden am Kampfbeginn; die Restdauer eines Einsatzes ist
+  vorher unbekannt.
   Borrow gibt die Kinship seiner Familie für 90 s; ihr Ablauf steht still, solange der Begleiter draußen ist.
   Abklingzeit des Beast Mode je Familie: Beastskin, Vileskin, Seedsower, Scaleskin 90 s; Scouring Ash 60 s; Soul Crush
   30 s; Cloud Skim 3 s; Quelling Wave ist ein Zauber im GCD (2,5 s; xivapi 44896 bis 44903, 16.12.2026).

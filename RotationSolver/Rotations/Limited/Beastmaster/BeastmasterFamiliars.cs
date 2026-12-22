@@ -526,7 +526,7 @@ public partial class BeastmasterRotation
 	/// the lower health it holds now: its corrected time to kill is within what remains of the running weaponskill, one more
 	/// and the landing. Once per enemy, and not where the game has not taken one in this session.
 	/// </summary>
-	public static bool SecondCaptureDue(IBattleChara target)
+	internal static bool SecondCaptureDue(IBattleChara target)
 	{
 		if (target == null || _captureRenews == false || !_captureWatch.TryGetValue(target.GameObjectId, out var watch)
 			|| !watch.Marked || watch.SecondAt != default)

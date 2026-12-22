@@ -931,22 +931,6 @@
   },
   {
    "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs",
-   "member": "private static bool _awayFailed;"
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs",
-   "member": "private byte _awayHorn;"
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs",
-   "member": "private DateTime _awaySentAt;"
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs",
-   "member": "private void RetreatBeforeNextFight()"
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs",
    "member": "protected override void UpdateServices()"
   },
   {
@@ -1108,10 +1092,6 @@
   {
    "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs",
    "member": "private HashSet<BeastmasterPet> HeldForFinal(uint board, List<(BeastmasterPet Pet, int Position, uint Hp, uint Full, int Rank)> candidates,"
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs",
-   "member": "private static int Hits(float radius, bool boss, int pack)"
   },
   {
    "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs",

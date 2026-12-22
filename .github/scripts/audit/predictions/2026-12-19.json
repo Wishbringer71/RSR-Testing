@@ -258,6 +258,13 @@
   "match": "second Capture on .+: its mark did not run anew"
  },
  {
+  "id": "familiar-area-share",
+  "archive": "A1260",
+  "kind": "present",
+  "situation": "familiar area .+ enemies",
+  "match": "share of the others counted now \\d{1,2}\\s?%"
+ },
+ {
   "id": "bell-follow-up-not-chosen",
   "archive": "A1207",
   "kind": "absent",

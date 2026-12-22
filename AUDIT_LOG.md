@@ -39683,6 +39683,20 @@ Schaden einstecken muss. Konzept 21, K8, *Stärkung nur, wo sie wirkt* (Z63); Ko
 - *Vorhersage:* `second-capture-renews`: „second Capture on …: its mark runs anew“; Gegenprobe „did not run anew“.
 - *Prüfgrad:* Compile und Modell; im Spiel offen.
 
+### A1260 · Beastmaster: Hornbelegung – Flächen nach gemessenen Treffern, Rückzug vor dem Boss, drei Lagen entschieden (22.12.2026)
+
+- *Anlass:* TODO „Beastmaster: offene Lagen bei der Hornbelegung“ (fünf Lagen in Konzept 01).
+- *Flächen:* Bisher zählte jede Fläche das ganze Rudel. Gemessen an 26 Mitschnitten (Bretter, ab zwei Gegnern): 8 y traf bei
+  drei Gegnern im Mittel 1,85, 12 y 1,89. `FamiliarAreas` misst den Anteil der übrigen Gegner je Radius in der Sitzung;
+  B5 und das Hornfenster rechnen damit.
+- *Rückzug unter Stufe 18:* Vor einem Boss geht ein Begleiter ohne heilende Dressur einmal mit „Lauf“ fort, wenn ein
+  heilender da ist.
+- *Gefahr auf Stufe 50:* bleibt. Von acht gemerkten Gebieten tragen nur zwei Bretter Stufe 50.
+- *Lingering Vantage:* hingenommen. 129 von 160 Scheidenden Schlägen trafen mit dem Bonus, 13 kurz nach seinem Verfall.
+- *Bestienbuch-Spur:* beginnt mit jedem Laden des Plugins neu.
+- *Vorhersage:* `familiar-area-share`: Zeilen „familiar area … share of the others counted now“ mit einem Anteil unter 100 %.
+- *Prüfgrad:* Messung und Compile; im Kampf offen.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

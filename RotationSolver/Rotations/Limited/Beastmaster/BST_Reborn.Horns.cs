@@ -57,6 +57,111 @@ public sealed partial class BST_Reborn
 		return new HornOption(pet, safe, fitting, damage, trickHeals, Interrupts: interrupts, WardsPartly: partly);
 	}
 
+	// The enemies an action reaches in the next fight: one for a single target or a boss, else the target and the measured
+	// share of the others (A1260).
+	private static float Hits(float radius, bool boss, int pack)
+	{
+		return radius <= 0f || boss ? 1f : 1f + ((pack - 1) * FamiliarAreas.ShareOfOthers(radius));
+	}
+
+	// A681 (concept 01, B5 "Rückzug vor dem nächsten Kampf"): a familiar left out after a fight without One with Nature goes
+	// by Away out of combat - a retreat there costs no recast - and the call out of combat brings the next one with it, so
+	// the next pull opens with a Release or Borrow instead of a Parting Blow and B5 sets all three horns. Not for the
+	// familiar of your Kinship (it stands still while that one is out, and a new call of its horn takes it); where a call
+	// gives no One with Nature, only for a familiar that heals before a boss (GivesWayToHealer). RSR measures the command itself: a familiar still out a GCD after it ends it for the
+	// session.
+	private static bool _awayFailed;
+	private byte _awayHorn;
+	private DateTime _awaySentAt;
+
+	private void RetreatBeforeNextFight()
+	{
+		if (InCombat)
+		{
+			_awayForHealer = false;
+		}
+
+		if (_awayHorn != 0)
+		{
+			if (ActiveBattlehorn != _awayHorn)
+			{
+				TraceHorn($"beastmaster: Away retreated the familiar of {(HornOrder)_awayHorn} after {(DateTime.Now - _awaySentAt).TotalSeconds:F2} s");
+				_awayHorn = 0;
+			}
+			else if (InCombat)
+			{
+				// A pull right after the command: the fight, not the command, may have kept the familiar; no verdict.
+				_awayHorn = 0;
+			}
+			else if ((DateTime.Now - _awaySentAt).TotalSeconds >= DataCenter.DefaultGCDTotal)
+			{
+				_awayFailed = true;
+				DefenseTrace.Line($"beastmaster: Away did not retreat {CurrentPet} ({(HornOrder)_awayHorn}) within a GCD - RSR does not send it again this session; it leaves by Parting Blow at the next pull");
+				_awayHorn = 0;
+			}
+
+			return;
+		}
+
+		// A683: not on a board - its horn screen sets the horns before every fight and the familiar out goes with it.
+		if (_awayFailed || !DataCenter.State || InCombat || IsInCrucible || ActiveBattlehorn == 0 || HasOneWithNature
+			|| ActiveBattlehorn == KinshipBattlehorn || BattlehornAssignmentPending
+			|| Player is not { IsDead: false } player || player.IsCasting)
+		{
+			return;
+		}
+
+		var forHealer = !BattlehornMasteryTrait.EnoughLevel;
+		if (forHealer && !GivesWayToHealer())
+		{
+			return;
+		}
+
+		var status = AwayStatus;
+		if (status != 0)
+		{
+			if (_awayRefusals.Add(status))
+			{
+				DefenseTrace.Line($"beastmaster: the game refuses Away (status {status}) - {CurrentPet} stays out until Parting Blow at the next pull");
+			}
+
+			return;
+		}
+
+		if (SendAway())
+		{
+			_awayHorn = ActiveBattlehorn;
+			_awaySentAt = DateTime.Now;
+			_awayForHealer = forHealer;
+			TraceHorn($"{(HornOrder)_awayHorn} ({CurrentPet}) retreats before the next fight (Away): "
+				+ (forHealer ? "a boss comes and a familiar whose Trick heals takes its place"
+					: "it has no One with Nature, a call out of combat brings it and costs no recast"));
+		}
+	}
+
+	// A1260: below the level at which a call gives One with Nature, a familiar out goes only for its horn: a boss comes, its
+	// Trick does not heal, and another of yours has one that does. Once between two fights.
+	private bool _awayForHealer;
+
+	private bool GivesWayToHealer()
+	{
+		if (_awayForHealer || !HornsBetweenFights || NextEnemy() is not { } next || !next.IsBossFromIcon()
+			|| !TrickPvE.Info.EnoughLevelAndQuest() || FamiliarOf(CurrentPet) is not { TrickHeals: false })
+		{
+			return false;
+		}
+
+		foreach (var pet in Pets)
+		{
+			if (pet != BeastmasterPet.None && FamiliarUnlocked(pet) == true && FamiliarOf(pet) is { TrickHeals: true })
+			{
+				return true;
+			}
+		}
+
+		return false;
+	}
+
 	// K11 (concept 21, "Der einzige Unterbrecher für einen späteren Kampf", A643, A1215): the only Soulkin familiar of the
 	// living team and its HP, when a horn spends One with Nature on Borrow, the battle about to start has no interrupt
 	// and a battle still reachable on the board has one (all the board's battles while its ways are unread) - with what a
