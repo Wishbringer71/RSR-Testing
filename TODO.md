@@ -163,14 +163,6 @@ Ort: Zurückhaltung von Urflackern (`NeedsBloodwhettingHimself`).
 Nächster Schritt: Restzeit gegen Ende des Wirkens samt Wartezeit; dann Code.
 Konzept 09, „Krieger: Urimpuls für sich oder Urflackern für andere“.
 
-### Wiederbelebung: Tank zuerst nur bei zwei toten Tanks, auch in der leichten Gruppe · N
-
-Im 4er-Dungeon und in der 4er-Prüfung wird nach dem Tod des einzigen Tanks zuerst der Heiler aufgehoben, während niemand
-den Gegner hält.
-Ort: `GetPriorityDeathTarget` (`deathTanks.Count > 1`).
-Nächster Schritt: Staffel nach lebendem Tank in der Gruppe des Toten; dann Code.
-Konzept 11, „Zielauswahl und `RaiseType`“.
-
 ### Wiederbelebung: laufendes Swiftcast oder Dualcast geht bei Rotmagier und Beschwörer an die Heilung · N
 
 Ist der Heiler tot, nimmt Vercure oder Physick den Swiftcast oder das Dualcast, das für die Wiederbelebung lief, und

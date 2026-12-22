@@ -43,7 +43,7 @@ der Tod es ausgeschaltet hat („Nach der eigenen Wiederbelebung“).
 | W4 | Die Regeln der Einstellungstexte sind einzuhalten (seine Vorgabe) | Hartwirk-Modi, `H2`, „Raise with Swiftcast or Dualcast" aus und „Turn off when you die" tun, was ihr Text sagt; jede Abweichung steht als Defekt | „`HardCastRaiseType`“, „`H2` folgt seinem Optionstext“, „Mit der Einstellung aus geht ein laufender Swiftcast oder Dualcast erst dann in die Wiederbelebung, wenn er sonst ungenutzt abliefe“ | A145, A504 | statisch am Text |
 | W5 | Die Nur-Heiler-Modi warten auf Heiler und auf sonst niemanden (seine Vorgabe) | `AnyLivingRaiser` zählt in diesen Modi nur Heiler ab der Stufe ihrer Wiederbelebung | „Der zweite Halbsatz der Optionstexte, der von toten Heilern spricht, zählt Heiler, nicht Rezzer — Vorgabe des Auftraggebers.“, „Die Bezugsmenge: wer gilt als lebender Rezzer“ | A84, A86 | statisch am Code: `DataCenter.HasLivingRaiser` mit `healersOnly` zählt nur Heiler ab `RaiseLevel` |
 | W6 | Eine Phönixfeder fliegt, wenn niemand mehr wiederbeleben kann (seine Vorgabe) | Feder nur, wenn in der Bezugsmenge kein Rezzer ab seiner Stufe lebt; nicht in Bewegung, nicht vor einem Tankbuster auf ihn, nicht wenn er vor dem Ende der Wirkzeit fällt | „Die Phönixfeder“ | A372 | Wartezeilen der Feder in `DefenseTrace.log` |
-| W7 | Ein Tank hält Aggro; der Nebenheiler wird vor dem Tank aufgehoben, solange einer den Gegner hält (seine Vorgabe, 25.09.2026, präzisiert) | Zuerst ein Tank, wenn in der Gruppe des Toten kein Tank lebt, sonst der Heiler vor dem toten Tank | „Vorgabe des Auftraggebers (25.09.2026)“ | C36 | in der leichten Gruppe verfehlt (Defekt); ACT: Reihenfolge der Wiederbelebungen |
+| W7 | Ein Tank hält Aggro; der Nebenheiler wird vor dem Tank aufgehoben, solange einer den Gegner hält (seine Vorgabe, 25.09.2026, präzisiert) | Zuerst ein Tank, wenn in der eigenen Gruppe keiner steht, sonst der Heiler vor dem toten Tank | „Vorgabe des Auftraggebers (25.09.2026)“ | C36, A1278 | ACT: Reihenfolge der Wiederbelebungen |
 | W8 | Bevor etwas verschwendet wird, ist es zu nutzen (seine Vorgabe, 03.11.2026) | Mit „Raise with Swiftcast or Dualcast" aus geht ein laufender Status nur dann in die Wiederbelebung, wenn der nächste GCD seine letzte Gelegenheit ist | „Mit der Einstellung aus geht ein laufender Swiftcast oder Dualcast erst dann in die Wiederbelebung, wenn er sonst ungenutzt abliefe“ | A504 | ACT: kein Swiftcast-Status, der ungenutzt abläuft (Zeile 30 ohne vorausgehenden Zauber) |
 | W9 | Sicherheit vor Schaden (Spielweise), nach der eigenen Wiederbelebung | Der Schutz der Temporären Unverwundbarkeit geht nur für Heilung oder Abwehr auf, und nur, wenn kein angekündigter Treffer in ihm landet | „Nach der eigenen Wiederbelebung“, Bedingungen 2 bis 4 | A539 | Zeilen „raise protection given up for …" und „raise protection kept for …" |
 | W10 | Der Text von „Turn off when you die" bindet (seine Vorgabe) | Wieder an nur nach einem Aus durch den Tod, im selben Kampf und in derselben Zone | „Wieder an nach der Wiederbelebung“ | A539 | Zeilen „RSR off: you died in combat …" und „RSR on again (<Art>): raised in combat" |
@@ -656,18 +656,25 @@ Zwei Lücken bleiben:
 ohne Doppelzählung hinzu, weil die Allianzliste die eigene Gruppe nie enthält (`TargetUpdater.UpdateLists`: Allianz erst
 im `else` nach `IsParty`, gelesen 16.11.2026); die eigene Menge `deathPartyIds` dafür hat Upstream mit 8eba51387
 entfernt (Stand 16.11.2026). `GetPriorityDeathTarget` staffelt Tank, Heiler, Ersatzrezzer und Übrige, für jeden, der
-wiederbelebt, auch für die Feder. In der Vollgruppe folgt die Staffel seiner Vorgabe vom 25.09.2026; in der leichten
-Gruppe verfehlt sie sie („Vorgabe des Auftraggebers (25.09.2026)“, Defekt).
+wiederbelebt, auch für die Feder. Die Staffel folgt seiner Vorgabe vom 25.09.2026 („Vorgabe des Auftraggebers
+(25.09.2026)“).
 
 **Vorgabe des Auftraggebers (25.09.2026):** „der nebenheiler soll den hauptheiler vor dem tank rezzen", präzisiert: „ein
 tank sollte aggro halten. heiler rezzen ist wichtig, aber wenn man in der zeit selbst totgeschlagen wird, bringt das
-nichts." Die Staffel fragt, wie viele Tanks tot sind (`deathTanks.Count > 1`, Upstream, C36): Ist mehr als einer tot,
-zuerst ein Tank, sonst der Heiler vor dem toten Tank. In der Vollgruppe mit zwei Tanks ist das dasselbe wie „kein Tank
-lebt“. In der leichten Gruppe (4er-Dungeon, 4er-Prüfung) gibt es einen Tank; stirbt er, geht der Heiler vor ihn, obwohl
-niemand den Gegner hält – gegen seine Präzisierung. Unbelegt ist, ob unter den Allianzmodi tote Tanks anderer
-Allianzgruppen mitzählen. (*Defekt*, TODO, „Wiederbelebung: Tank zuerst nur bei zwei toten Tanks, auch in der leichten
-Gruppe“: Konstruktion: die Staffel fragt, ob in der Gruppe des Toten noch ein Tank lebt – lebt einer, geht der Heiler
-vor den toten Tank, sonst zuerst ein Tank; Preis der Konstruktion: keiner im Kampf).
+nichts." Die Staffel fragt deshalb, ob in seiner Gruppe noch ein Tank den Gegner hält (A1278,
+`NoTankHoldsForTheParty`): Liegt ein Tank der Gruppe und steht keiner mehr, zuerst er, sonst der Heiler vor dem toten Tank.
+Ein Tank, der schon wiederbelebt ist und nur noch annehmen muss, zählt als stehend.
+- *Im Kampf:* Im 4er-Dungeon stirbt der einzige Tank und ein zweiter Wiederbeleber steht neben dem toten Heiler. Der Tank
+  steht zuerst auf und nimmt den Gegner von dem, der wiederbelebt. In der Vollgruppe mit einem toten Tank und einem toten
+  Heiler bleibt der Heiler zuerst.
+- *Tote Tanks anderer Allianzgruppen* zählen nicht für die Frage: Den Gegner hält dort ein Tank irgendeiner Gruppe, und die
+  Allianzliste nennt die Gruppe eines Toten nicht. Sie kommen nach den Heilern.
+- *Ausgeschlossen:* nach der Zahl der toten Tanks fragen (`deathTanks.Count > 1`, Upstream, C36). In der Vollgruppe ist das
+  dasselbe; in der leichten Gruppe ging der Heiler vor den einzigen Tank, und unter den Allianzmodi ging ein Tank vor den
+  Heiler der eigenen Gruppe, sobald irgendwo zwei lagen.
+- *Falsifikation:* Kein Defekt, weil im Dungeon nur ein Heiler wiederbelebt und nicht selbst tot sein kann? Beschwörer und
+  Rotmagier beleben dort beide wieder, ebenso die Phönixfeder. Option falsch, weil der Tank nach dem Aufstehen schwach ist?
+  Er hält trotzdem den Gegner, den sonst niemand hält. Nichts ändert sich? Bei einem Toten stimmt das.
 
 **Abgleich (02.10.2026):** Das consolegameswiki, „Healer Guide" (Gemeinschaftsquelle), nennt dieselbe Ordnung:
 „If both tanks are KO'd, raise a tank first. If both tanks are alive, raise your co-healer", danach Rotmagier und

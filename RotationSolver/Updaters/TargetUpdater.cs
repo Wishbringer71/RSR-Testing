@@ -606,9 +606,9 @@ internal static partial class TargetUpdater
 			return deathHealers[0];
 		}
 
-		if (deathTanks.Count > 1)
+		if (deathTanks.Count > 0 && NoTankHoldsForTheParty(deathTanks, out var ownTank))
 		{
-			return deathTanks[0];
+			return ownTank;
 		}
 
 		return deathHealers.Count > 0

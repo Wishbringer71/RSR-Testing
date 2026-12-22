@@ -358,3 +358,4 @@ What this release changes in the fight. For the whole distance from upstream, se
   reported and not yet taken, a median 0.6 s earlier than the HP bar. A member hit for more than his maximum HP gets no heal
   spent on him; one about to fall gets instant heals first and none with a cast.
 - **Heal target:** of several members about to die, the one with the least time left comes first; role only breaks a tie.
+- **Raise order:** when no tank of your party stands, a dead tank is raised before a dead healer, in light parties too.

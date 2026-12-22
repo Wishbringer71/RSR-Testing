@@ -40014,6 +40014,15 @@ Schaden einstecken muss. Konzept 21, K8, *Stärkung nur, wo sie wirkt* (Z63); Ko
   Restzeit eine Schätzung ist.
 - *Prüfgrad:* Compile, Prüfskripte; im Spiel nicht beobachtet.
 
+### A1278 · Wiederbelebung: der einzige Tank der Gruppe vor dem Heiler (22.12.2026)
+
+- *Defekt:* Der Tank kam nur vor dem Heiler, wenn mehr als ein Tank tot war. Im 4er-Dungeon und in der 4er-Prüfung ging der
+  Heiler vor den einzigen Tank, und niemand hielt den Gegner – gegen seine Vorgabe vom 25.09.2026.
+- *Jetzt:* Liegt ein Tank der eigenen Gruppe und steht keiner mehr, zuerst er. Ein schon wiederbelebter, der nur noch
+  annehmen muss, zählt als stehend. Tote Tanks anderer Allianzgruppen ziehen ihn nicht mehr vor den Heiler der eigenen
+  Gruppe.
+- *Prüfgrad:* Compile, Prüfskripte; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
