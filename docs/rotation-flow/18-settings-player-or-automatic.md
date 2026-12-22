@@ -79,9 +79,6 @@ mit ihr mehr Zauber und Überheilung (Abschnitt „Heilung").
 - Treffer ohne Vorwarnung kommen so oft, wie das Modell sie zieht. Unbelegt; davon hängt ab, ob die festen Schwellen
   oder um 10 bis 20 Punkte höhere die bessere Voreinstellung wären. Prüft: nichts; deshalb bleibt die Wahl seine
   („Heilung“).
-- Das Spiel bricht einen Zauber auf ein Ziel, das während des Wirkens stirbt, nicht selbst ab. Unbelegt; davon hängt ab,
-  ob „Stop casting delay range“ etwas kostet. Prüft: seine Mitschnitte (TODO, „Zauber auf ein Ziel, das während des
-  Wirkens stirbt“).
 - Eine Lücke zwischen zwei Rudeln ist meist kürzer als die Spannen der Entprellungen. Unbelegt (TODO, „Einstellungen mit
   fester Zahl für eine Größe zur Laufzeit“).
 
@@ -155,7 +152,7 @@ dort nicht, wo Warten etwas kostet:
 | „Dispel delay range", „Auto-target delay range" | 0 bis 0 s | schon so. Die Reinigung wartet nie über die Schwelle, an der sie zu spät käme: Ein gefährlicher Zustand, der innerhalb eines GCD abläuft (Verhängnis und ähnliche), wird sofort gereinigt (A500, Klasse zu seiner Vorgabe für Unterbrechung und Provokation). Esuna ist ein GCD; der nächste freie GCD kann einen GCD entfernt sein, und eine Reinigung, die erst bei einem GCD Rest zu warten aufhört, landet dann bei 0 s Rest oder danach. *Offen, mit Preis* (TODO, „Reinigung: Verzögerung endet erst einen GCD vor Ablauf“): Konstruktion: Die Verzögerung endet, sobald der Zustand innerhalb von zwei GCDs abläuft; Preis: Mit einer gewählten Verzögerung wartet die Reinigung bei solchen Zuständen einen GCD kürzer, als er gewählt hat |
 | „Downtime healing delay range" | 0,5 bis 1 s; Laufzeitgröße, offen (Absatz unter der Tabelle) | sie entprellt „nichts zu tun": Ein Augenblick ohne Ziel – ein Rudel stirbt, das nächste ist noch nicht gewählt – löste sonst eine Füllheilung statt des nächsten Angriffs aus (Upstream 5b16e58ed, „fix: add delay for heal when nothing to do") |
 | „Out of combat delay range" | 2 bis 3 s; Laufzeitgröße, offen (Absatz unter der Tabelle) | sie entprellt das Kampfende für Sprint und Peloton; zwischen zwei Rudeln fällt der Kampfzustand kurz ab |
-| „Stop casting delay range" | 0,5 bis 1 s, bleibt | nur mit „Stop casting when the target dies" (ab Werk aus); ob das Spiel einen Zauber auf ein totes Ziel ohnehin abbricht, ist nicht belegt – ohne Beleg kein Eingriff. Bricht es ab, ist die Einstellung ohne Wirkung; bricht es nicht ab, kostet die Verzögerung 0,5 bis 1 s je Fall. Messweg: seine Mitschnitte, ein Wirken, dessen Ziel vor dem Ende stirbt, und ob danach eine Effektzeile oder ein Abbruch folgt (TODO, „Zauber auf ein Ziel, das während des Wirkens stirbt“) |
+| „Stop casting delay range" | 0,5 bis 1 s, bleibt | nur mit „Stop casting when the target dies" (ab Werk aus); beide ohne Wirkung: Stirbt das Ziel mitten im Wirken, bricht das Spiel den Zauber selbst ab, im Median 0,1 s nach dem Tod (134 von 134 Zaubern, deren Ziel mehr als 0,7 s vor dem Ende starb; 26 Mitschnitte, 22.12.2026). In den letzten 0,7 s geht der Zauber noch durch. Eine Verzögerung von mindestens 0,5 s läuft damit immer hinter dem Abbruch des Spiels her. Beide stammen von Upstream und bleiben, weil sie im Kampf nichts kosten |
 | „Delay between clicks" | 0,1 bis 0,2 s, bleibt | kürzer als die Animationssperre jeder Aktion (das Spiel sperrt nach einer Aktion länger, als die Spanne höchstens erlaubt, 0,25 s): kein Preis im Kampf |
 | Tastendrücke je Aktion | fest 2 bis 3 | simulierte Tastendrücke auf der Leiste, kein Einfluss auf die Aktion; die Einstellung „Presses per action" hat Upstream entfernt (f1ef35ea1) |
 

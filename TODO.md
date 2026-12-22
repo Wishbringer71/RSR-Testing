@@ -19,8 +19,7 @@ auswahl und das timing der beschwörung" – je Kampf aller fünf Bretter (Gegne
 BossMod-Module) die Rotation des Beastmasters, die Wahl der Begleiter und den Zeitpunkt ihres Aufrufs im Loop prüfen
 (Beispiel seiner Beobachtung: der Raptor gegen Feuer, bevor feueranfällige Gegner da waren; A581).
 
-Nach dem Beastmaster-Block folgt „Uploads vom 22.12.2026: acht ACT-Mitschnitte und die Spur des Plugins auswerten“ (sein Auftrag, 22.12.2026); was
-sie zum Beastmaster zeigt, gehört in den Vorrang. Danach „Upstream-Sync vom 22.12.2026 mit Analyse, Audit und
+Nach dem Beastmaster-Block folgt „Upstream-Sync vom 22.12.2026 mit Analyse, Audit und
 Code-Review“ (sein Auftrag, 22.12.2026), dann „Zielwahl im Rudel: DoTs von hoher zu niedriger Gesundheit, darunter der
 Schwächste zuerst“ (sein Auftrag, 22.12.2026).
 
@@ -419,6 +418,8 @@ Sein Vorschlag (22.12.2026), auf Sinn zu prüfen: Stehen genug Gegner für Fläc
 Zwischen-GCDs DoTs von hoher zu niedriger Gesundheit und erneuert sie dann, damit möglichst lange viele Gegner leben und
 die Fläche viele trifft; stehen weniger, wird der mit der geringsten Gesundheit zuerst bekämpft. Seine Frage dazu, ob
 ein Gedankenfehler darin steckt.
+Dazu aus A1270: 194 von 15.958 eigenen Zaubern brach das Spiel ab, weil das Ziel während des Wirkens starb; ein Ziel, das
+den Zauber überlebt, hätte sie genutzt.
 Ort: Zielwahl der DoTs und der Einzelangriffe für alle Rollen (`ActionTargetInfo`), Heiler zuerst.
 Nächster Schritt: Ist-Verhalten am Code erheben; Modell mit Gesamtschaden, Pulldauer und Schaden auf den Tank, darin die
 Restlebenszeit gegen die Laufzeit des DoTs; Gegenprobe an den Mitschnitten; Antwort an ihn, dann Konzept und Code.
@@ -433,17 +434,6 @@ Mitglieder, die laut Meldung schon verloren sind (26 Mitschnitte: 15 Heilungen n
 Ort: `GetPartyMemberHPRatio`, `ReportedDamage`.
 Nächster Schritt: Loop in Konzept 09, dann Code.
 Konzept 09, „Ein gemeldeter Treffer, der tötet“.
-
-### Uploads vom 22.12.2026: acht ACT-Mitschnitte und die Spur des Plugins auswerten · N
-
-Mitschnitte vom 16.12. (20:04), 18.12. (08:53 und 14:58), 19.12., 20.12. (10:14 und 15:58), 21.12. und 22.12.2026; was
-in diesen Kämpfen falsch lief, ist bis zur Auswertung unbekannt. Die zwei weiteren Dateien der Archive (15.12. und
-16.12., 16:25) sind ausgewertet. Dazu sein Plugin-Ordner: `DefenseTrace.log` vom 14. bis 22.12.2026 und die gelernten
-Tabellen, bisher nur zu einzelnen Crucible-Fragen gelesen.
-Nächster Schritt: Skill `upload-auswertung` über jeden Kampf aller acht Dateien und die Spur (Vorhersagen,
-gelernte Tabellen), offene Messfragen dieser Liste daran
-beantworten, Befunde als eigene Punkte hier.
-Konzept: je Befund.
 
 ### Upstream-Sync vom 22.12.2026 mit Analyse, Audit und Code-Review · N, R, U
 
@@ -1497,14 +1487,6 @@ Ort: die genannten Einstellungen und ihre Leser.
 Nächster Schritt: je Einstellung den Nachteil der Automatik bestimmen, Loop zur Konstruktion im Konzept, dann Code.
 Konzept 18, „Ziele“, „Tarnung: Zufallsverzögerungen“, „Wiederbelebung, Verbrauchsgüter, MP“, „Takt“.
 
-### Zauber auf ein Ziel, das während des Wirkens stirbt · N
-
-Ob das Spiel einen solchen Zauber abbricht, ist unbelegt; davon hängt ab, ob „Stop casting when the target dies“ wirkt
-oder 0,5 bis 1 s je Fall kostet.
-Ort: „Stop casting when the target dies“.
-Nächster Schritt: in seinen Mitschnitten messen, dann Konzept.
-Konzept 18, „Tarnung: Zufallsverzögerungen“.
-
 ### Masked Carnivale: Kontrollketten gegen die anfälligen Hauptgegner der Stufen 6 und 24 nicht gewogen · N
 
 Auf Stufe 6 sind die Katoblepas für Bind und Slow anfällig und nicht mit dem Vibe Check zu lösen, auf Stufe 24 der
@@ -1652,15 +1634,6 @@ Die Sonderfälle für M10S, M11S, Orbonne, Lakshmi und Lich in `DataCenter` sind
 geprüft (Konzept 19, Zeile „`DataCenter`, inhaltlich“). Nächster Schritt: je Sonderfall das BossMod-Modul und, wo
 vorhanden, einen FFLogs-Report des Kampfes dagegenhalten; was nicht stimmt, als Defekt erfassen.
 
-### Occult Crescent: Aufnahme in die Flächenliste ungeprüft · N
-
-Bis zum 17.10.2026 stand aus Occult Crescent kein Cast in der Flächenliste. Bleibt ein Raidwide dort ungelistet, öffnet
-er keine Abwehr über die Liste, wird nicht gemessen und sperrt Limit Break und Kanal bei jedem Wirken.
-Ort: Aufnahme in die Flächenliste, Gruppengröße.
-Nächster Schritt: die vorhandenen Uploads aus Kreszentia auf die Zeile „party of …“ und auf Aufnahmen prüfen; fehlt ein
-solcher Kampf darin, unter „Warten auf Daten“.
-Konzept 13, „`Record enemy AoE actions` und die Gruppengröße gelten nur der Aufnahme in die Liste, nicht der Messung“.
-
 ### DoT vor dem Ende fremder Raidbuffs auffrischen
 
 Die Original-BossMod (awgil/ffxiv_bossmod, 7a76de0d vom 16.12.2026, Heiler von xan) frischt Aero/Dia und Bio im
@@ -1790,14 +1763,14 @@ Ort: Guard in `TryPvPEmergency`.
 Auflösung: ein ACT-Mitschnitt einer PvP-Partie mit Guard; die Vorhersage steht im Konzept.
 Konzept 25, „PvP: Anforderungen und tragende Annahmen“.
 
-### Generator unter Visual Studio 2026: Build mit RoslynVersion 5.13 unbelegt · N
+### Occult Crescent: Aufnahme in die Flächenliste ungeprüft · N
 
-Ob sein Build in Visual Studio 2026 mit dem Compilerpaket den Generator lädt, ist nicht gemessen; lädt er ihn nicht,
-baut RSR bei ihm nicht, und er spielt einen älteren Stand.
-Ort: `Directory.Build.props` (`RoslynVersion`), `RotationSolver.csproj` (Compilerpaket).
-Auflösung: ein Build bei ihm ohne CS9057 – etwa die Kopfzeile eines `DefenseTrace.log` mit einem Build-Commit ab
-c17aa9fe4 –, oder ein Protokoll mit CS9057.
-Konzept 24, „Ein Source Generator, der nicht läuft“.
+Bis zum 17.10.2026 stand aus Occult Crescent kein Cast in der Flächenliste. Bleibt ein Raidwide dort ungelistet, öffnet
+er keine Abwehr über die Liste, wird nicht gemessen und sperrt Limit Break und Kanal bei jedem Wirken.
+Ort: Aufnahme in die Flächenliste, Gruppengröße.
+Auflösung: ein Upload aus Kreszentia – Zeile „party of …“ und Aufnahmen in die Liste; in den Uploads vom 01. bis
+22.12.2026 kommt der Inhalt nicht vor.
+Konzept 13, „`Record enemy AoE actions` und die Gruppengröße gelten nur der Aufnahme in die Liste, nicht der Messung“.
 
 ### Beschwörer: Miasma-Nova und Schmerzensflare am nächsten Mitschnitt · N
 
@@ -1820,15 +1793,6 @@ Auflösung: je Annahme eine Vorhersage in `predictions/`, ausgewertet am nächst
 unterbrechbaren Casts und Rudeln.
 Konzept 13, „Anforderungen und tragende Annahmen“.
 
-### Rückstoßschutz in Windurst: Weg unbelegt · N
-
-Am 10. oder 11.11.2026 ging in Windurst Surecast auf einen Rückstoß ohne gelisteten Zauber; ob die Winde oder BossMods
-Zeitleiste ihn auslösten, sagt kein Protokoll. Löst ein Weg Rückstoßschutz aus, der ihn nicht erreicht, fehlt die
-Abklingzeit beim nächsten Rückstoß, der ihn trifft.
-Ort: Rückstoßerkennung.
-Auflösung: die Messzeile des Rückstoßwegs in `DefenseTrace.log` am nächsten Upload aus Windurst.
-Konzept 13, „Ein gelisteter Rückstoß zählt nur, wenn er den Spieler erreicht“.
-
 ### Blickwache: Annahmen T3 und T5 ohne Vorhersage · N
 
 Zwei tragende Annahmen der Blickwache haben keine Vorhersage: der Aktionskegel von 45° und von 75° beim Zauber (T3), und
@@ -1845,15 +1809,6 @@ und Auge. Ihr Preis ist Sperre in genau dieser Lage; ob sie im Spiel je greift, 
 Ort: Blickwache, gesperrte Bögen.
 Auflösung: Zeigt ein Upload mit Blicken keinen Treffer in Bewegung, wird ihr Rückbau mit Bilanz geprüft.
 Konzept 03, „Anforderungen und tragende Annahmen (Blickwache)“.
-
-### Radiant Aegis bei Tankbustern auf den Tank: Quelle der Abwehr · N
-
-Radiant Aegis fiel bei Tankbustern auf den Tank, auch weit weg (seine Meldung, 28. und 29.09.2026); welche Quelle die
-Abwehr öffnete – Form, Marker oder eine BossModReborn-Vorhersage –, ist offen. Im Kampf fehlt die Ladung dann beim
-nächsten Raidwide. Ort: Abwehrpfade im Dispatch; `AreaHitReachesPlayer`, `SingleHitReachesPlayer`. Auflösung: seine
-`DefenseTrace.log` seit dem 30.09.2026 und jede neue auf Radiant Aegis bei einem Tankbuster auf einen anderen
-durchsehen; die Quellenzeile nennt den Pfad. Danach entfallen die Zeilen zur Quelle der Einzelabwehr. Konzept 13,
-„Anlass, seine Beobachtung zu Radiant Aegis“.
 
 ### Tankwechsel: Geste des Co-Tanks als Effektsatz · N
 
@@ -1876,12 +1831,10 @@ keiner, solange es nur die Erklärung betrifft; stimmt sie für Schachmatt nicht
 unentdeckt. Auflösung: eine Puppensitzung mit Wechsel auf den Maschinisten nach einem Job, der Gruppe 16 nutzt, mit
 Messzeile. Konzept 03, „Bereit, aber nicht genutzt“.
 
-### Status mit `LockActions`: Träger von Fey Union, Aktionen unter Unlimited, Earthen Accord, Resonant · N
+### Status mit `LockActions`: Aktionen unter Unlimited, Earthen Accord, Resonant · N
 
-Trüge der Gelehrte Fey Union (1222) selbst, stünde RSR, solange die Verbindung läuft, und der Heiler heilte nicht; unter
-Unlimited, Earthen Accord und Resonant ist unbelegt, ob das Spiel Aktionen annimmt, die RSR dann zurückhält. Auflösung:
-ein Mitschnitt mit Aetherpact (Zeile 26, Status 1222 und sein Ziel) und mit einem der drei Status. Konzept 03, „Status,
-die die eigenen Aktionen sperren“.
+Unter Unlimited, Earthen Accord und Resonant ist unbelegt, ob das Spiel Aktionen annimmt, die RSR dann zurückhält.
+Auflösung: ein Mitschnitt mit einem der drei Status. Konzept 03, „Status, die die eigenen Aktionen sperren“.
 
 - **Lumina: `ExtractText` veraltet** (A971). *Im Kampf:* nichts; der Build bricht an jeder Stelle, die `ExtractText` ruft, sobald Dalamud die
   Lumina-Fassung ab 88c106d (24.11.2026) liefert, und ohne Build kein Plugin. *Auflösung:* mit dieser Dalamud-Fassung

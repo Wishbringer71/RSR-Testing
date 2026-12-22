@@ -554,11 +554,9 @@ Preoccupied, Affixed, Restricted Access – unter ihnen nimmt das Spiel ohnehin 
 Status, unter dem das Spiel doch Aktionen annimmt, hielte RSR an. Für „Unlimited“ (2781), „Earthen Accord“ (778) und
 „Resonant“ (1438) ist unbelegt, ob das Spiel darunter eigene oder Inhaltsaktionen annimmt. Unter den 23 steht auch Fey
 Union (1222, „Allowing regeneration of HP over time.“) aus dem Aetherpact des Gelehrten
-(„Orders faerie to execute Fey Union with target party member“, Job-Guide Scholar, 16.12.2026). Wer ihn trägt, ist
-unbelegt: Trüge ihn der Gelehrte selbst, stünde RSR, solange die Verbindung läuft, und der Heiler heilte nicht
-[Schätzung: Der Status liegt auf der Fee, dann ohne Folge] (TODO,
-„Status mit `LockActions`: Träger von Fey Union, Aktionen unter Unlimited, Earthen Accord, Resonant“). *Messweg (Fey
-Union):* ein Mitschnitt mit Aetherpact, Zeile 26 mit Status 1222 und ihrem Ziel.
+(„Orders faerie to execute Fey Union with target party member“, Job-Guide Scholar, 16.12.2026). Ihn trägt
+die Fee, nicht der Gelehrte (28 von 28 Verbindungen in 26 Mitschnitten, 22.12.2026); er hält RSR also nicht an. Zu den
+drei anderen: TODO, „Status mit `LockActions`: Aktionen unter Unlimited, Earthen Accord, Resonant“.
 *Messweg (Status ohne Restzeit):* Sperrt ein Status ohne Restzeit, schreibt RSR einmal je Status und Gebiet
 „actions held by a status without an end: …“ ins `DefenseTrace.log`; in einem Inhalt, in dem er dabei handeln konnte,
 zeigt die Zeile den Status, der aus der Regel fällt.

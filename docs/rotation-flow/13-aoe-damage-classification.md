@@ -436,9 +436,11 @@ Corundum auf das Tankbuster-Ziel, Nascent Flash. Ein Befehl des Spielers (Makro 
 
 **Anlass, seine Beobachtung zu Radiant Aegis (28.09.2026, erneut 29.09.2026):** Radiant Aegis fällt bei Tankbustern auf
 den Tank, auch wenn er weit weg steht. Welche Quelle in seinem Fall die Abwehr öffnete – die Form, ein Marker (Stack-
-und Spread-Marker ohne Abstand) oder BossModReborn (ein Modul, das einen Tankbuster als Raidwide meldet) –, ist offen
-(TODO, „Radiant Aegis bei Tankbustern auf den Tank: Quelle der Abwehr“). Jede der drei Quellen prüft der Selbstschutz
-zentral; welche öffnete, schreibt `DefenseTrace.log` („Protokoll der Abwehrentscheidungen“) samt der Angabe, ob der
+und Spread-Marker ohne Abstand) oder BossModReborn (ein Modul, das einen Tankbuster als Raidwide meldet) –, lässt sich
+nicht mehr feststellen; der Fall kommt nicht mehr vor: In den Spuren vom 09. bis 22.12.2026 fiel Radiant Aegis 88-mal,
+davon 14-mal über die Einzelabwehr, und jedes Mal erreichte der Treffer ihn selbst – zwölfmal, weil kein Heiler mehr lebte
+und ein Gegner ihn angriff, je einmal bei einem Tankbuster-Marker und einer Vorhersage auf ihn. Jede der drei Quellen prüft
+der Selbstschutz zentral; welche öffnete, schreibt `DefenseTrace.log` („Protokoll der Abwehrentscheidungen“) samt der Angabe, ob der
 Treffer ihn erreicht.
 
 **Selbst gemessen, ob ein gelisteter Cast den Spieler erreicht (A205, Option
@@ -617,8 +619,9 @@ keinen Innenradius nennt, ein auf ein Ziel gewirkter Zauber nur, wenn er auf ihn
 - *Falsifikation:* *Kein Defekt:* widerlegt an Ground and Pound. *Option falsch:* Ein Rückstoß wirkt weiter als seine
   Schadensform – der Rückstoß ist ein Effekt der Aktion auf die Getroffenen (`ActionEffectType.Knockback` im
   Effekteintrag des Getroffenen, `Watcher`), wer außerhalb steht, wird nicht bewegt. *Ausgeliefert, und nichts ändert
-  sich:* Der dritte Fall (Windurst) lief nicht über die Liste; welcher Weg es war, zeigt die Messzeile am nächsten
-  Upload aus Windurst (TODO, „Rückstoßschutz in Windurst: Weg unbelegt“).
+  sich:* Der dritte Fall (Windurst) lief nicht über die Liste, sondern über die Winde: Am 14., 16., 18. und 19.12.2026 nannte die
+  Messzeile fünfmal das Ende von Siegel des Ostwinds oder des Westwinds auf ihm, das ihn versetzt; Surecast stand
+  dabei jeweils, bevor es endete, also zu Recht.
 
 **Protokoll der Abwehrentscheidungen** (A208, A232; die Datei selbst: Konzept 03,
 „Die Protokolldatei `DefenseTrace.log`“): Jede Wahl der Abwehrkette — Flächen- und Einzelabwehr im Dispatch für alle

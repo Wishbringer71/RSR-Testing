@@ -39858,6 +39858,41 @@ Schaden einstecken muss. Konzept 21, K8, *Stärkung nur, wo sie wirkt* (Z63); Ko
   GCDs Abstand zum nächsten Standard Step, Finishing Move oder Technical Step, wenn der Partner Standard Finish trug;
   widerlegt durch einen solchen Fall.
 
+### A1270 · Uploads vom 22.12.2026: acht Mitschnitte, Spur und Tabellen, allgemeine Auswertung (22.12.2026)
+
+- *Umfang:* Mitschnitte 8 von 8 (16. bis 22.12.2026), dazu die 18 früheren als Vergleich; Spur 23 von 23 Sitzungen
+  (0 bis 8 schon in A1067 und A1071), 44.511 Zeilen, 333 Zeilenarten, davon 58 neu und alle gesichtet; Tabellen 80 von 80
+  gegen die vorige Fassung, nur plausible Zuwächse; Tode der eigenen Gruppe 102 von 102.
+- *Vorhersagen:* 97 bestätigt, 48 offen, 20 noch nicht im gespielten Build, 19 mit Fehlzeilen. Kein Fehlschlag zeigt einen
+  unbekannten Regeldefekt:
+  - Schon als falsch gefasst benannt (A1058, A1067, A1071): pull-held-names-enemy, bst-chain-carried,
+    series-revisions-head, crucible-revisions-head, crucible-tp-weighed, crucible-challenge-saves-familiar.
+  - Neu als falsch gefasst: out-of-combat-heal-line-form (27 Zeilen in der Form der Ruhezone aus A1010),
+    crucible-movement-weighed, crucible-nullified-hits-counted (17 Zeilen mit dem Zusatz zur Reflexion),
+    crucible-pull-arrives (die Ankunft ist beobachtet), last-resort-unlisted-area-frees (Zauber ohne Namen),
+    bst-horn-refused-by-condition und bst-axe-refused-by-condition (die Liste der Gründe ist unvollständig),
+    team-true-ranks (die Situation trifft auch die Zeile zum Wechsel des Ziels, die keine Mitglieder nennt),
+    crucible-team-names-played-goal (er wechselte das Ziel, bevor ein Kader gewählt wurde).
+  - exception-none: die Ausnahme vom 14. und 15.12.2026, behoben mit A1071. last-resort-cover-held: zwei Treffer im selben
+    Augenblick, zusammen über den LP des Mitglieds. crucible-snarl-leaves-you: acht von neun, danach griff die
+    Selbstkorrektur. gaze-no-hit-after-turn: vier Treffer, erklärt und behoben in A1264 und A1265.
+- *Tode:* 101 Mitglieder und er selbst einmal. 39 durch mehrere Treffer zugleich, 29 unter 2,5 s nach dem ersten Treffer,
+  23 durch einen Treffer über den maximalen LP, sechs mindestens 2,5 s lang tief, vier ohne Treffer, einer ohne Heilerjob.
+  In keinem Fall griff RSR an, während ein erreichbares späteres Opfer unter 40 % stand.
+- *Daraus behoben:* A1264 bis A1269; offen als eigener Punkt „Gemeldeter Schaden der Gruppe“.
+- *Offene Messfragen, beantwortet:*
+  - Stirbt das Ziel während des Wirkens, bricht das Spiel den Zauber selbst ab, im Median 0,1 s nach dem Tod (134 von 134,
+    wenn mehr als 0,7 s fehlten); „Stop casting when the target dies“ ist ohne Wirkung (Konzept 18).
+  - Feenbund (Fey Union) trägt die Fee, 28 von 28 (Konzept 03).
+  - Sein Visual Studio 2026 baut mit RoslynVersion 5.13: zwei Builds ab c17aa9fe4 in der Spur (Konzept 24).
+  - Der Rückstoßschutz in Windurst geht auf die ablaufenden Winde, fünfmal zu Recht (Konzept 13).
+  - Radiant Aegis: 88 Einsätze, keiner für einen Treffer, der nur einen anderen erreichte (Konzept 13). Die Quellenzeilen
+    der Einzelabwehr bleiben entgegen dem TODO-Text: Sie trugen diese Auswertung und die zu A1266.
+  - Occult Crescent kommt in keinem Upload vom 01. bis 22.12.2026 vor; der Punkt wartet auf Daten.
+- *Eigene Fehler dabei:* Die erste Messung der sterbenden Ziele las die Todeszeile, die ACT 2,0 s nach 0 LP schreibt, und
+  fand deshalb keinen Fall; gemessen ist gegen die Zeile mit 0 LP.
+- *Prüfgrad:* Laufzeitbeobachtung.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

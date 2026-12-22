@@ -850,9 +850,9 @@ Projektdatei in Visual Studio, ist unbelegt.
 das der Generator gebaut wird, und `Microsoft.Net.Compilers.Toolset`, dessen Compiler `RotationSolver.csproj` statt des
 mitgebrachten von Visual Studio oder SDK nutzt. Der Compiler, der den Generator lädt, hat damit überall genau die
 Fassung, auf die der Generator verweist: mit SDK 11.0.101 (eigener Compiler 5.12), mit SDK 10.0.405 (5.9) und in der CI;
-in Visual Studio 2026 (eigener Compiler 5.12) unbelegt: Das Paket wählt unter dem MSBuild von Visual Studio seinen
-eigenen Compiler (`Microsoft.Net.Compilers.Toolset.props`) [Schätzung: also ebenso]; offen (TODO,
-„Generator unter Visual Studio 2026: Build mit RoslynVersion 5.13 unbelegt“). Die Klammern halten beide genau; fehlt
+in Visual Studio 2026 (eigener Compiler 5.12) ebenso: Das Paket wählt unter dem MSBuild von Visual Studio seinen
+eigenen Compiler (`Microsoft.Net.Compilers.Toolset.props`), und seine Spur vom 18. bis 22.12.2026 trägt zwei Builds mit
+dieser Einstellung (5b45834cd, 34201546a), die ohne laufenden Generator nicht entstanden wären. Die Klammern halten beide genau; fehlt
 eine in den Paketquellen, bricht die Wiederherstellung mit NU1102, statt still eine andere zu nehmen. Welche Fassung
 gilt, hält „Abhängigkeiten auf dem neuesten Stand“. Gemessen (15.12.2026): Mit `RoslynVersion` 5.13.0 baut der Baum mit
 SDK 10 in Release und mit SDK 11 in Release und Debug ohne Fehler, `csc.dll` kommt aus dem Paket, der Generator verweist
