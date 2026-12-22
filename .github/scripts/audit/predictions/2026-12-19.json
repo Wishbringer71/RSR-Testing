@@ -265,6 +265,13 @@
   "match": "share of the others counted now \\d{1,2}\\s?%"
  },
  {
+  "id": "final-sting-late",
+  "archive": "A1261",
+  "kind": "each",
+  "situation": "releases before the pack falls in",
+  "match": "falls in 1?\\d[.,]\\d s"
+ },
+ {
   "id": "bell-follow-up-not-chosen",
   "archive": "A1207",
   "kind": "absent",

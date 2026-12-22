@@ -590,14 +590,6 @@ größerer Schild bliebe in jedem Lauf unbemerkt. Nächster Schritt: beim Abglei
 selbst nachsteuern kann oder eine Zeile im `DefenseTrace.log` braucht. Konzept 01, „Anforderungen und tragende
 Annahmen“.
 
-### Beastmaster: Schaden in den Regeln der Hörner und des Abschlusses · N
-
-Schlussstich geht im Endkampf sofort, nicht spät mit Reserve (bis rund 66 s ohne Begleiter); W1 ist ohne Messung des
-Begleiterschadens entschieden; neun Dressuren (450 bis 1.500) verlieren beim Verteilen der TP; der Abschluss zählt die
-Gegner von jetzt, nicht die, die nach dem Warten leben; die Mischform der Hörner ist mit der gemessenen Sturzrate nicht
-neu bewertet. Im Kampf: bis rund 3.200 Potenz je Endkampf, Abschlüsse auf weniger Gegner als gerechnet. Nächster
-Schritt: je Lage Loop mit Rechnung, W1 an den Mitschnitten vom 11. und 14.11.2026 messen. Konzept 01, Beastmaster.
-
 ### Beastmaster: Schildansturm mit Ladungen gegen die Vorgabe zu Anstürmen der Tanks · N
 
 Der Schildansturm geht ab Werk mit jeder Ladung als Schaden; seine Vorgabe vom 20.11.2026 lässt Anstürme mit Ladungen

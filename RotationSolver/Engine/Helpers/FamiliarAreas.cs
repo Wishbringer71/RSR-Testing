@@ -5,7 +5,8 @@ namespace RotationSolver.Engine.Helpers;
 
 /// <summary>
 /// Concept 01, B5 "Flächen treffen nicht das ganze Rudel" (A1260): which share of the other enemies fighting your side an
-/// area of the familiar reaches beside its target, measured with every Trick and Tempered Release of this session.
+/// area of the familiar reaches beside its target, measured with every Trick and Tempered Release of this session; and how
+/// long its Release takes to come.
 /// </summary>
 internal static class FamiliarAreas
 {
@@ -17,14 +18,42 @@ internal static class FamiliarAreas
 
 	private static readonly Dictionary<float, Reach> _byRadius = [];
 	private static Reach _all;
+	private static DateTime _releasedAt = DateTime.MinValue;
+
+	/// <summary>
+	/// The longest time of this session from Tempered Release to the familiar's action, in seconds - it may have to run
+	/// there first; 0 while none has been measured (concept 01, R1, A1261).
+	/// </summary>
+	internal static float LongestReleaseDelay { get; private set; }
 
 	/// <summary>Counts one action of the player's familiar. Called by the effect handler with every set.</summary>
 	internal static void Observe(ActionEffectSet set, ulong playerId)
 	{
-		if (set.Action is not { } action || set.Source is not IBattleChara source || source.OwnerId != playerId
+		if (set.Action is not { } action || set.Source is not IBattleChara source)
+		{
+			return;
+		}
+
+		if (source.GameObjectId == playerId)
+		{
+			if (action.RowId is (uint)ActionID.TemperedReleasePvE or (uint)ActionID.TemperedReleasePvE_47092)
+			{
+				_releasedAt = DateTime.Now;
+			}
+
+			return;
+		}
+
+		if (source.OwnerId != playerId
 			|| BeastmasterRotation.FamiliarOf(BeastmasterRotation.CurrentPet) is not { } familiar)
 		{
 			return;
+		}
+
+		if (action.RowId == familiar.ReleaseId && _releasedAt != DateTime.MinValue)
+		{
+			LongestReleaseDelay = Math.Max(LongestReleaseDelay, (float)(DateTime.Now - _releasedAt).TotalSeconds);
+			_releasedAt = DateTime.MinValue;
 		}
 
 		var radius = action.RowId == familiar.TrickId ? familiar.TrickRadius

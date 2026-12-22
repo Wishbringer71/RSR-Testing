@@ -807,10 +807,6 @@
   },
   {
    "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs",
-   "member": "private bool CallNextHorn(out IAction? act)"
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs",
    "member": "protected override bool InterruptAbility(IAction nextGCD, out IAction? act)"
   },
   {
@@ -880,10 +876,6 @@
   {
    "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs",
    "member": "private HornOrder? FirstHornForEnemiesThatCame()"
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs",
-   "member": "private bool SituationalHorn(out IAction? act)"
   },
   {
    "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs",

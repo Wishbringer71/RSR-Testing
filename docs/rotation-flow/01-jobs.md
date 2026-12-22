@@ -130,8 +130,6 @@ nicht, und RSR schreibt keine Zeile dazu.
   seinen ACT-Mitschnitten; gemessen ist nur der Wert bei rund 100 TP.
 - Die Kombo eines Abschlusses trifft nur das Ziel (unbelegt). Prüft: die ACT-Zeile des ersten Abschlusses; in seinen
   Läufen gab es keinen.
-- W1: 0,5 s eigener GCD bringt mehr als 1,6 s Begleiter; die Schätzung unter W1 spricht dagegen. Prüft: Schaden des
-  Begleiters je Sekunde aus den Mitschnitten; nicht ausgewertet.
 - C1: Ein Treffer beendet Betäubung, Versteinerung und Tiefkühlung nicht (unbelegt). Prüft: nach Zeile 26 eines dieser
   Status keine Zeile 30 vor ihrer Dauer, obwohl Zeilen 21 auf den Gegner fallen.
 - Kardia: Die gemessene Gefahr je Sekunde (`EnemyDanger.Rate`) trennt die Gegner, vor dem ersten Treffer ihre maximalen
@@ -3169,16 +3167,16 @@ situation" ordnet die bereiten Hörner nach Lage.
     - *Gilt im Endkampf eines Bretts (A624):* Fällt die Gruppe, bevor ein anderes Horn bereit wird – die gemessene Zeit,
       bis der letzte Gegner im Kampf fällt (`DataCenter.PackTimeToKill`, Konzept 03, „Das Ende der Gruppe“), gegen die
       Restzeit der Abklingzeiten der übrigen Hörner (`BeastmasterRotation.ReplacementHornReadyWithin`) –, geht
-      Schlussstich sofort, außer die Vespula deckt dich nach Zähnefletschen. Nach dem Endkampf endet das Brett, kein
-      Horn wird mehr gebraucht (`CrucibleBoard.IsFinalFight`, wie bei den Gegenständen des Bretts). *Offen, mit Preis:*
-      „Sofort“ heißt, sobald die Bedingung gilt, gleich wie lange der Kampf noch dauert. Bis die Gruppe fällt, kämpft er
-      dann ohne Begleiter – ohne Dressur, Kombo und Deckung, auf dem Brett bis zu rund 66 s –, und Schlussstich trifft
-      mit dem unteren Wert (2.000 bei vollen LP des Ziels, bis 3.000 bei leeren). Beispiel mit den Annahmen des Konzepts
-      (Dressur 500 alle 7,5 s): Endet der Endkampf 60 s nach Kampfbeginn und gilt die Bedingung ab rund 12 s, fehlen
-      rund 48 s Begleiter, etwa sechs Dressuren, rund 3.200 Potenz *[Schätzung]*. Die Konstruktion dagegen: abtreten,
-      sobald die gemessene Fallzeit der Gruppe unter die längste gemessene Zeit vom Entfesseln bis zur Aktion des
-      Begleiters sinkt, plus einen GCD (bis 10,8 s, „Nicht gebaut – Schlussstich erst im letzten GCD vor dem Fall“).
-      TODO, „Beastmaster: Schaden in den Regeln der Hörner und des Abschlusses“.
+      Schlussstich, außer die Vespula deckt dich nach Zähnefletschen – aber spät (A1261): sobald die Fallzeit der Gruppe
+      unter die längste Zeit sinkt, die ein Begleiter in dieser Sitzung vom Entfesseln bis zu seiner Aktion brauchte,
+      plus einen GCD. Nach dem Endkampf endet das Brett, kein Horn wird mehr gebraucht (`CrucibleBoard.IsFinalFight`, wie
+      bei den Gegenständen des Bretts). *Grund:* Sofort abgetreten kämpfst du bis zum Fall ohne Begleiter – ohne
+      Dressur, Kombo und Deckung, auf dem Brett bis zu rund 66 s –, und Schlussstich trifft mit dem unteren Wert (2.000
+      bei vollen LP des Ziels, bis 3.000 bei leeren). Gemessen macht der Begleiter draußen im Mittel 405 Schaden je
+      Sekunde (W1); 48 s ohne ihn kosten rund 19.000 Schaden. *Reserve:* Muss er erst hinlaufen, vergehen bis zu 10,8 s
+      (229 Fälle, 25.10.–05.11.2026); die gemessene Zeit deckt das, sobald es in der Sitzung einmal vorkam. *Preis:* Vor
+      dem ersten gemessenen Entfesseln geht er sofort; fällt die Gruppe schneller als geschätzt, verfällt Schlussstich
+      (2.000 bis 3.000 Potenz).
     - *Außerhalb des Endkampfs hält R1 weiter, mit Grund:* Abtreten im Kampf startet die 90 s des Horns, außerhalb
       nicht. Die Pausen zwischen seinen Kämpfen als Beastmaster waren kurz (04. und 05.11.2026: Median 7 s, 90 % unter
       75 s, 338 Pausen); das Horn fehlte dann in den nächsten Kämpfen, und ein Begleiter bringt in 60 s mehr als
@@ -3191,8 +3189,8 @@ situation" ordnet die bereiten Hörner nach Lage.
       ganzen Zyklus der Hörner; die Potenz steigt um höchstens 1.000 über den LP-Anteil, der in der Zeit fällt. Beispiel
       Seelenlose (19.617 LP, in seinem Mitschnitt rund 60 s): 10 s Halten bringen etwa 170 Potenz und schieben den
       nächsten Begleiter um 10 s – bei drei Einsätzen zu je rund 2.500 Potenz in 90 s rund 830. Die Empfehlung trifft
-      dort zu, wo die Vespula der letzte Begleiter des Kampfes ist, im Endkampf eines Bretts; dort geht Schlussstich
-      heute sofort, nicht spät (offen unter „Gilt im Endkampf eines Bretts“).
+      dort zu, wo die Vespula der letzte Begleiter des Kampfes ist, im Endkampf eines Bretts; dort wartet
+      Schlussstich („Gilt im Endkampf eines Bretts“).
     - *Nicht gebaut – Schlussstich erst im letzten GCD vor dem Fall* (wie Queen Overdrive, A591): Vom Entfesseln bis zur
       Aktion des Begleiters vergingen in seinen Mitschnitten im Median 0,09 s, bei 8 % über 2,5 s, bis 10,8 s, wenn er
       erst hinlaufen muss (229 Fälle, 25.10.–05.11.2026); im letzten GCD ginge jeder zwölfte verloren. Die Konstruktion
@@ -3208,18 +3206,17 @@ situation" ordnet die bereiten Hörner nach Lage.
       Scheidender Schlag.
     - *Optionen:* (0) Nullvariante: abtreten ohne Ersatz, wie unter *Ohne R1* – meldet das Spiel das Horn des Begleiters
       draußen als bereit, stündest du bis zu 90 s ohne Begleiter, ohne Heilung aus ihm. (A) Gebaut: abtreten nur mit
-      bereitem anderen Horn, im Endkampf eines Bretts Schlussstich sofort. (B) Halten bis zu niedrigen LP, solange
+      bereitem anderen Horn, im Endkampf eines Bretts Schlussstich nach (D). (B) Halten bis zu niedrigen LP, solange
       Ersatz bereit ist (*Nicht gebaut*): 10 s Halten bringen etwa 170 Potenz und kosten den nächsten Begleiter 10 s,
       rund 830 in 90 s. (C) Schlussstich im letzten GCD vor dem Fall: jeder zwölfte ginge verloren. (D) Im Endkampf
       abtreten, sobald die gemessene Fallzeit unter die längste gemessene Zeit vom Entfesseln bis zur Aktion des
-      Begleiters plus einen GCD sinkt (unter *Gilt im Endkampf eines Bretts*, offen). *Abwägung im Kampf:* (A) stärkt:
+      Begleiters plus einen GCD sinkt (gebaut, *Gilt im Endkampf eines Bretts*). *Abwägung im Kampf:* (A) stärkt:
       Der Begleiter kämpft weiter, bis ein Ersatz bereit ist, und sein Horn bleibt für den nächsten Kampf frei, weil
       außerhalb des Kampfes keine Abklingzeit beginnt. Schwäche: Am Ende eines Kampfes bleibt der Scheidende Schlag ohne
       Ersatz aus; von 21 Vespula-Einsätzen endeten 4 ohne Schlussstich. Chance: Die Restzeit der Hörner kommt aus dem
-      Spiel, nicht aus einer Zahl. Bedrohung: Gegner, die erst noch kommen, kennt die Fallzeit nicht; das „sofort“ im
-      Endkampf kostet bis rund 3.200 Potenz *[Schätzung]*. (0) riskiert die Strecke ohne Begleiter und damit Heilung und
-      Deckung, (B) verliert netto rund 660 Potenz je 90 s, (C) jeden zwölften Schlussstich. Es überwiegt (A); (D)
-      ersetzt das „sofort“, sobald es gebaut ist. *Falsifikation:* (1) *Kein Defekt ohne R1:* für Schlussstich widerlegt
+      Spiel, nicht aus einer Zahl. Bedrohung: Gegner, die erst noch kommen, kennt die Fallzeit nicht. (0) riskiert die Strecke ohne Begleiter und damit Heilung und
+      Deckung, (B) verliert netto rund 660 Potenz je 90 s, (C) jeden zwölften Schlussstich. Es überwiegt (A), im
+      Endkampf (D). *Falsifikation:* (1) *Kein Defekt ohne R1:* für Schlussstich widerlegt
       – er lässt den Begleiter laut Wirktext abtreten, und die Abklingzeit des Horns beginnt erst mit dem Rückzug; für
       den Scheidenden Schlag unbelegt, ob das Spiel das Horn draußen als bereit meldet, und R1 kostet dort nur den Preis
       unter *Preis*. (2) *Option falsch:* Halten außerhalb des Endkampfs kostet; widerlegt an den gemessenen Pausen
@@ -3484,8 +3481,9 @@ situation" ordnet die bereiten Hörner nach Lage.
       - Der Preis ist sicher, der Gewinn hängt an seltenen Lagen: Begleiter fielen in 3,6 % der Kämpfe
         („Was er bringt“), und die Gefahr im fünften Kampf auf Brett 1 stand das Schaf (Lamb) bereit, als B2 rief. Gegen
         den Vorrat (14 bis 35 % Preis in jedem Kampf) wiegt das nicht auf *[Schätzung]*; für die Mischform (3,7 bis 4,5
-        %) ist der Gewinn mit dieser Rate nicht gerechnet – offen, TODO,
-        „Beastmaster: Schaden in den Regeln der Hörner und des Abschlusses“. Nicht gebaut.
+        %) auch nicht: Ein Nachfolger steht in 20 Prozentpunkten der Zeit mehr bereit, bei 3,6 % Stürzen je Kampf also in
+        0,7 % der Kämpfe zusätzlich. Selbst wenn er jedes Mal den ganzen Schaden der Begleiter rettete (gemessen gut ein
+        Drittel des Gesamtschadens, W1), brächte das rund 0,3 % gegen 3,7 bis 4,5 % sicheren Verlust. Nicht gebaut.
     - *Gegenthesen:* Kein Gewinn durch den Takt – gerechnet bestätigt. Option falsch – die Mischform ist die einzige
       Verteilung ohne Verlust beim Pull; ihr Nutzen liegt in den Lagen, die B2 und B5 abdecken. Ausgeliefert, und nichts
       ändert sich: entfällt, nichts ausgeliefert.
@@ -3641,8 +3639,7 @@ situation" ordnet die bereiten Hörner nach Lage.
   - *Mechanik:* Nach dem Scheidenden Schlag braucht der Begleiter rund 2,25 s, bis er fort ist (gemessen 11.11.2026 an drei
     Ablösen: Schlag im Mitschnitt, „out None" im Protokoll 2,25 bis 2,28 s später). Erst dann nimmt das Spiel den Ruf des
     nächsten Horns, eine Fähigkeit mit 1,0 s Wirkzeit (Action 44881, 44892, 44894: Cast100ms 10, xivapi v2). RSR beginnt
-    sie nur, wo ihr Ende vor dem Fenster liegt, das vor dem GCD frei bleibt (W1, A486: GCD-Rest weniger Wirkzeit über
-    `ActionHelper.AbilityClipWindow`), und nur, wo ein Wirkvorgang beginnen kann – nicht im Laufen ohne Bewegungssperre.
+    sie nur vor dem Fenster, das vor dem GCD frei bleibt (`ActionHelper.AbilityClipWindow`), und nur, wo ein Wirkvorgang beginnen kann – nicht im Laufen ohne Bewegungssperre.
     Ein Ruf eines anderen Horns, solange ein Begleiter draußen ist, kommt in seinen Mitschnitten nicht vor (0 von 77
     Rufen am 11.11.2026): Das Spiel sperrt jedes Horn, solange ein Begleiter steht oder abzieht
     (Teilgrund `BasicCheck:GameStatus`, Spuren vom 05. und 06.12.2026).
@@ -3658,7 +3655,7 @@ situation" ordnet die bereiten Hörner nach Lage.
     beginnen könnte (Laufen ohne Sperre, Gefahr am Platz unter der Sperre, BossMods Wirkgrenze). (d) Die Bewegungssperre
     für den Ruf: trägt ihn schon, wo „Lock movement while casting" an ist (der Ruf ist ein Wirkvorgang); ab Werk aus,
     seine Entscheidung (A651). (e) Ruf eines anderen Horns ohne Schlag: ausgeschlossen, das Spiel sperrt ihn
-    („Mechanik“); er verschenkte zudem den Schlag (1.000 Potenz auf Ziel und Umstehende). (f) Der Ruf im späten Fenster des GCD: schiebt den nächsten GCD (W1).
+    („Mechanik“); er verschenkte zudem den Schlag (1.000 Potenz auf Ziel und Umstehende). (f) Der Ruf im späten Fenster des GCD: schiebt den nächsten GCD; für einen Ruf, der ohnehin mitten im GCD fällig wird, gilt das (W1), der Schlag des Zyklus wartet lieber mit dem Begleiter draußen.
   - *Abwägung im Kampf:* (b) *Stärken:* Der Ruf kommt zum selben Zeitpunkt wie ohne die Regel (der nächste GCD plus sein
     Fenster), der Begleiter draußen bleibt bis dahin rund 1,6 s länger und schlägt weiter zu; die Zeit ohne Begleiter
     sinkt bei den späten Schlägen im Stand (9 von 51, 18 %) von 4,1 auf 2,5 s; bei den späten im Laufen trägt (c). *Schwächen:* Sein Horn beginnt die Erholung bis zu einen GCD später (sie
@@ -3727,7 +3724,7 @@ situation" ordnet die bereiten Hörner nach Lage.
       mit den Bedingungen von `CanDoAction`) und wie oft ein Ruf zu wirken beginnt. Ist die Strecke länger als ein GCD,
       steht das am Ende in ihrer Zeile – auch wenn kein Begleiter mehr kommt (Kampfende, eigener Fall). *Auswertung:*
       „chosen 0 s“ bei bereitem Horn heißt, die Wahl lehnt ab; ob im Laufen oder im Stand, sagt die Zeile „horn stretch“
-      daneben mit dem längsten Stand am Stück bei bereitem Horn ohne Ruf (bis zu einem GCD plus Fenster nach W1 ist es das
+      daneben mit dem längsten Stand am Stück bei bereitem Horn ohne Ruf (bis zum Fenster vor dem GCD ist es das
       Warten auf das nächste Ruffenster, darüber hält eine Sperre). Gewählt, aber das Tor zu, heißt, das Drücken wartet; gewählt, Tor offen und kein Wirkbeginn heißt,
       das Spiel oder der Server nimmt den Ruf nicht („the server rejected …“, A971). Kosten je Frame: ein Vergleich und
       vier Abfragen, nur ohne Begleiter im Kampf.
@@ -3853,21 +3850,16 @@ Fähigkeiten in den Fähigkeitspfaden. Zwischen zwei GCDs gilt die Webregel alle
 endet, bevor der GCD frei wird.
 
 *Befunde und was gilt:*
-- *W1 – Kampfhorn verschiebt den GCD.* Die Webregel rechnet mit der Animationssperre einer Fähigkeit; die Wirkzeit eines
-  Horns (1 s) liegt darüber. Ohne eigene Grenze verschöbe ein Horn, 0,6 s vor dem GCD gerufen, den GCD um 0,4 s, am Rand
-  des Fensters um 0,5 s – gegen den Zweck des Fensters („so an ability does not clip it"). *Gilt:* die Grenze für
-  Fähigkeiten mit Wirkzeit (Konzept 03, „Weben, Animationssperre und Latenz“, *Webregel*); in PvE trifft sie nur die
-  Hörner. *Ausnahme:* Ruft B2 in der Gefahr ein Horn, das heilt oder schützt, darf es in den GCD laufen – Sicherheit vor
-  Schaden: bis zu eine halbe Sekunde GCD gegen bis zu einen GCD früher Heilung. *Preis:* Ein Horn, das im zweiten
-  Webfenster fällig wird, kommt nach dem nächsten GCD, der Begleiter bis zu einem GCD später. Ob der Begleiter in dieser
-  Zeit mehr bringt als der verschobene GCD, ist unbelegt: Die Blätter nennen keinen Wert für seine automatischen
-  Angriffe, und aus seinen Mitschnitten mit Beastmaster-Kämpfen (11. und 14.11.2026) ist der Schaden des Begleiters je
-  Sekunde nicht ausgewertet. Die Gegenrechnung: Bei den späten Schlägen im Stand (9 von 51, B6) fehlt der Begleiter
-  1,6 s länger (4,1 statt 2,5 s), um höchstens 0,5 s GCD zu sparen (rund 0,2 GCD, bei 420 Potenz je GCD rund 85 Potenz);
-  mit den Annahmen des Modells (Dressur 500 alle 7,5 s, rund 67 Potenz je Sekunde, ohne automatische Angriffe und
-  Kombos) sind 1,6 s Begleiter mindestens rund 107 Potenz *[Schätzung]*. Die Regel folgt der bestehenden Absicht, dass
-  eine Fähigkeit den GCD nicht verschiebt; sie ist eine tragende Annahme, Messweg: Schaden des Begleiters je Sekunde aus
-  den Mitschnitten gegen 0,5 s eigenen GCD. TODO, „Beastmaster: Schaden in den Regeln der Hörner und des Abschlusses“.
+- *W1 – Kampfhorn vor dem GCD.* Ein Horn hat 1 s Wirkzeit. Beginnt es spät im Webfenster, schiebt es den GCD um bis zu
+  eine halbe Sekunde auf. *Gilt* (A1261): Das Horn geht trotzdem, sobald es fällig ist; die Grenze für Fähigkeiten mit
+  Wirkzeit (Konzept 03, „Weben, Animationssperre und Latenz“, *Webregel*) gilt für die Hörner nicht. *Grund, gemessen*
+  (78 Kämpfe auf den Brettern in 26 Mitschnitten bis zum 22.12.2026, 7.742 s): Der Begleiter draußen macht im Mittel 405
+  Schaden je Sekunde, die eigenen GCDs 272 – ohne Fähigkeiten und automatische Angriffe, die ein Horn nicht aufschiebt.
+  Wartet das Horn bis nach dem GCD, fehlt der Begleiter bis zu 1,6 s länger: rund 650 Schaden gegen höchstens 136 für
+  den aufgeschobenen GCD. Es trifft Rufe, die mitten im GCD fällig werden: ein Horn wird bereit, der Begleiter fiel, du
+  bleibst nach dem Laufen stehen. Die Ablöse des Zyklus schiebt weiter keinen GCD auf: Ihr Schlag fällt so, dass der Ruf
+  in das nächste Fenster passt (B6), und bis dahin kämpft der Begleiter. Unmittelbar vor dem GCD (`AbilityClipWindow`)
+  beginnt auch das Horn nicht. *Preis:* bis zu eine halbe Sekunde GCD je spätem Ruf.
 - *W2 – Ansturm ohne Abstandsgrenze.* Shield Charge, Brutal Rage und Hawkish Talons gingen auf jeden Abstand bis 20 und
   25 y. Das widerspricht dem Text der Einstellung „Only use damaging gap closers within this distance" (Text der
   Einstellung, bindet). Im Kampf: Steht er für eine Mechanik 15 y vom Boss, trägt ihn Brutal Rage bei 250 TP zurück in
@@ -3996,24 +3988,19 @@ Werkzeugquelle, nur gelesen):
   Charge zurückgehalten: ohne Begründung in der Quelle, nicht übernommen. Einen Grund für das Zurückhalten nennt seit
   dem 20.11.2026 seine Vorgabe zu Anstürmen der Tanks (offen unter W5).
 
-*Gegenhypothesen:* Kein Defekt bei W1? Der Rhythmus aus Beginn plus Wirkzeit ist Rechnung, kein Mitschnitt; ein Horn am
-Beginn des Fensters verschiebt nichts und bleibt erlaubt. W2 falsch, weil der Ansturm Schaden bringt? Den Wert hat Risen
+*Gegenhypothesen:* W1 steht unter „Optionen und Abwägung“. W2 falsch, weil der Ansturm Schaden bringt? Den Wert hat Risen
 Fall ohne Ansturm; nur Hawkish Talons über 10 y wartet. Ausgeliefert, und nichts ändert sich? Steht er im Nahkampf, ändert
 W2 nichts; die Wahl von W3 schreibt keine Zeile, sie ist ohne Bewegung gleichwertig.
 
 *Optionen und Abwägung im Kampf je Befund:*
-- *W1:* (0) Nullvariante: Die Webregel rechnet nur mit der Animationssperre; ein Horn 0,6 s vor dem GCD verschiebt ihn
-  um 0,4 s, am Rand des Fensters um 0,5 s. (A) Gebaut: die Grenze für Fähigkeiten mit Wirkzeit, mit der Ausnahme für B2
-  in der Gefahr. (B) Das Horn darf immer in den GCD laufen: Der Begleiter kommt bis zu einen GCD früher. Stärke von (A):
-  kein verschobener GCD. Schwäche: Bei den späten Schlägen im Stand fehlt der Begleiter 1,6 s länger. Chance: Die
-  Messung des Begleiterschadens entscheidet. Bedrohung: Nach der Schätzung unter W1 verliert (A): höchstens rund 85
-  Potenz gesparter GCD gegen mindestens rund 107 Potenz Begleiter je spätem Schlag *[Schätzung, mit den Annahmen des
-  Modells]*. Die Absicht „so an ability does not clip it“ steht in einem Kommentar des Codes, nicht im Text einer
-  Einstellung, und bindet deshalb nicht. Die Bilanz spricht nach der Schätzung für (B); (A) gilt, bis die Messung im
-  TODO „Beastmaster: Schaden in den Regeln der Hörner und des Abschlusses“ vorliegt, weil beide Zahlen auf ungemessenen
-  Werten ruhen (Dressur 500 alle 7,5 s, Schaden des Begleiters). Für die Sicherheit sind beide gleich: Die Ausnahme für
-  B2 gilt in beiden. *Falsifikation:* (1) *Kein Defekt:* unter „Gegenhypothesen“. (2) *Option falsch:* die Bedrohung,
-  offen. (3) *Ausgeliefert, und nichts ändert sich?* Wo jedes Horn am Beginn des Fensters fällig wird.
+- *W1:* (0) Die Grenze für Fähigkeiten mit Wirkzeit gilt auch für Hörner, außer in der Gefahr: kein aufgeschobener GCD,
+  aber der Begleiter fehlt bei späten Rufen bis zu 1,6 s länger. (A) Gebaut: Das Horn darf immer in den GCD laufen. (B) Die
+  Grenze je Begleiter nach dessen gemessenem Schaden: Der Unterschied zwischen beiden Seiten ist rund fünffach, eine
+  Wahl je Begleiter änderte nichts. *Abwägung:* (A) gewinnt bis zu rund 510 Schaden je spätem Ruf außerhalb der Ablöse.
+  *Falsifikation:* (1) *Kein Defekt:* widerlegt an der Messung. (2) *Option falsch,* weil der Begleiter draußen auch
+  einmalige Aktionen (Entfesseln) enthält, die nur einmal je Einsatz kommen? Früher gerufen, beginnt auch seine
+  Erholung früher, der ganze Zyklus rückt vor; und selbst der halbe Wert überwiegt noch. (3) *Ausgeliefert, und nichts
+  ändert sich?* Wo jedes Horn am Beginn des Fensters fällig wird.
 - *W2:* (0) Nullvariante: Ansturm auf jeden Abstand bis 20 und 25 y – er widerspricht dem Text der Einstellung, der
   bindet; keine Wahl. (A) Gebaut. Stärke: kein Ansturm aus einer Stelle, an die er ausgewichen ist. Schwäche: Hawkish
   Talons wartet über 10 y. Chance: Risen Fall bringt denselben Wert ohne Ansturm. Bedrohung: Der Landepunkt wird nur
@@ -4088,9 +4075,10 @@ Rampant-Begleiter ist Gale auch in fester Reihenfolge die richtige Axt; ohne Kat
   heilenden Begleiters freigibt (B2, „Heilung und Schutz vor Schaden und TP“).
 - Wie viele TP Rally und Rallying Cheer geben, liest RSR je Aktion aus dem Wirktext der laufenden Fassung
   (`ActionTooltip`, `RestoredByStacks`).
-- *Offen, mit Preis:* Bei den neun Begleitern, deren Dressur von 450 auf 1.500 steigt, verliert das Verteilen der
-  Begleiter-TP ab drei bis vier getroffenen Gegnern (unter „Falsifikation“, (2)); die Regel gilt für sie dennoch. TODO,
-  „Beastmaster: Schaden in den Regeln der Hörner und des Abschlusses“.
+- *Auch für die neun Begleiter, deren Dressur von 450 auf 1.500 steigt* (A1261): Sammeln brächte bei ihnen erst ab drei
+  bis vier getroffenen Gegnern mehr (unter „Falsifikation“, (2)). Ihre Dressuren reichen höchstens 9 y, eine trifft ein
+  einzelnes Ziel; gemessen trifft eine Fläche von 8 y bei drei Gegnern 1,85, bei vieren 2,60 (B5, *Flächen treffen nicht
+  das ganze Rudel*).
 
 *Grund:* Mechanik unter „Was der Beastmaster hat“ (Äxte, Dressur, Kombos, Rally und Rallying Cheer).
 - *Werkzeugquelle* (Community-Wiki „Beastmaster", abgerufen 18.11.2026; kein Wirktext nennt Beträge): Die Kombo zählt
@@ -4125,7 +4113,7 @@ Rampant-Begleiter ist Gale auch in fester Reihenfolge die richtige Axt; ohne Kat
   dazwischen linear angenommen). Für die neun Dressuren von 450 bis 1.500 hält die Gegenthese: Je 250 Begleiter-TP
   bringt Sammeln 375 Potenz je getroffenem Gegner mehr und kostet 1,5 Kombos; ab drei bis vier Gegnern (K rund 715 bis
   920, „Die Rotation als Ganzes: Wann die TP in Äxte gehen und wann in den Abschluss“) überwiegt das Sammeln
-  *[Schätzung]*. Die Regel gilt für sie dennoch (unter *Was gilt*). (3) Ausgeliefert, und nichts ändert sich? Wenn Rally
+  *[Schätzung]*. So viele treffen sie in Rudeln bis vier Gegner nicht (unter *Was gilt*). (3) Ausgeliefert, und nichts ändert sich? Wenn Rally
   und Cheer nie bereit sind, solange ein Herz steht – die Spur zeigt es: „bst chain: …" je Auffüllen in einer Kette mit
   der Kettenzahl; die Vorhersage dazu steht in `predictions/2026-11-18.json`.
 
@@ -4141,11 +4129,12 @@ Abschlüsse gibt):
   also K rund 715 bis 920) lohnt das ab zwei Gegnern, knapp; ab K über 933 erst ab drei *[Schätzung]*. Die Zahlen kommen aus den Wirktexten der laufenden
   Fassung (Potenz, TP-Kosten), K aus der Messung; vor der ersten gemessenen Kombo gilt die Regel nicht.
 - *Zeit:* Nur wenn das Rudel länger lebt (`PackTimeToKill`) als die TP bis 250 brauchen, beim gemessenen TP-Gewinn je
-  Sekunde. Sonst gingen Äxte verloren, und das Rudel fiele ohne Abschluss. *Offen, mit Preis:* n zählt die Gegner um das
-  Ziel im Augenblick der Entscheidung; der Abschluss trifft die, die nach dem Warten noch leben. Ein Rudel fällt
-  nacheinander: Im Beispiel unter „Im Kampf“ leben nach 40 s noch einer bis zwei *[Schätzung]*, der Abschluss bringt dann
-  1.200 bis 2.400 statt 3.600, und jede übersprungene Axt war eine Kombo. Die Konstruktion dagegen: n zählt nur Gegner,
-  deren eigene gemessene Fallzeit länger ist als die Zeit bis 250 TP. TODO, „Beastmaster: Schaden in den Regeln der Hörner und des Abschlusses“.
+  Sekunde. Sonst gingen Äxte verloren, und das Rudel fiele ohne Abschluss.
+- *Gezählte Gegner* (A1261): n zählt nur Gegner im Umkreis, deren eigene gemessene Fallzeit länger ist als die Zeit bis
+  250 TP; ein Gegner ohne Messung zählt mit. Ein Rudel fällt nacheinander: Leben nach 40 s von dreien noch einer bis zwei
+  *[Schätzung]*, bringt der Abschluss 1.200 bis 2.400 statt 3.600, und jede übersprungene Axt war eine Kombo. *Preis:* Die
+  Fallzeit nimmt an, dass der Schaden sich weiter verteilt wie bisher; konzentriert sich die Gruppe auf ein Ziel, leben
+  die übrigen länger, und eine Axt geht, wo der Abschluss mehr gebracht hätte.
 - *Während des Wartens* wartet auch die Dressur, damit sie sich mit dem Abschluss zur Kombo paart, außer die TP des
   Begleiters stehen voll (250) – dann ginge mehr verloren. Eine heilende Dressur wartet in der Gefahr nicht (B2, „Heilung und Schutz vor Schaden
   und TP“); die Äxte warten weiter.

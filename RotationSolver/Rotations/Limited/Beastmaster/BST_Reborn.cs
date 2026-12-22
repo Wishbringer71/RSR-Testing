@@ -224,7 +224,7 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 
 		// A800 (concept 01, B6 "Vorrang des Rufs"): with no familiar out, the next horn's call goes before the abilities for
 		// damage and TP - Rally and Gale Axe took its window, and the next familiar came a GCD later (3.4 s against 0.9 s).
-		if (InCombat && CallNextHorn(out act))
+		if (InCombat && CallNextHornNow(out act))
 		{
 			return true;
 		}
@@ -770,9 +770,12 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 		// C3 (A491): a Release that deals damage over time to the party (Hypodermic Hustle) waits while you are in danger.
 		// A530: and one after which the familiar leaves waits while it covers you after Snarl, as Parting Blow does below.
 		// A624: in a board's final fight it goes before the pack falls when no other familiar could follow before then -
-		// held, it was lost, and after the final fight no horn is needed.
+		// held, it was lost, and after the final fight no horn is needed. A1261: as late as the longest Release of this
+		// session took to come, plus a GCD - the familiar fights until then; at once while none has been measured.
 		var releaseBeforeFall = ReleaseRetreatsFamiliar && InCombat && IsInCrucible && CrucibleBoard.IsFinalFight
-			&& DataCenter.IsPackTimeToKillKnown && !ReplacementHornReadyWithin(DataCenter.PackTimeToKill);
+			&& DataCenter.IsPackTimeToKillKnown && !ReplacementHornReadyWithin(DataCenter.PackTimeToKill)
+			&& (FamiliarAreas.LongestReleaseDelay <= 0f
+				|| DataCenter.PackTimeToKill <= FamiliarAreas.LongestReleaseDelay + DataCenter.DefaultGCDTotal);
 		if (nature == OneWithNatureOrder.Tempered
 			&& (!ReleaseRetreatsFamiliar
 				|| (((ReplacementHornReady && ReliefCanFollow()) || releaseBeforeFall) && !IsCoveredByFamiliar))
@@ -883,80 +886,12 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 			}
 		}
 
-		if (CallNextHorn(out act))
+		if (CallNextHornNow(out act))
 		{
 			return true;
 		}
 
 		return base.GeneralAbility(nextGCD, out act);
-	}
-
-	// The call of the next horn while no familiar is out - by the situation (B1 to B5), else in horn order.
-	private bool CallNextHorn(out IAction? act)
-	{
-		act = null;
-		// B5: while an assignment waits for the server, no horn is called, so a call never brings the familiar it replaces.
-		var assigning = BattlehornAssignmentPending;
-		if (ActiveBattlehorn == 0 && !assigning && HornBySituation && SituationalHorn(out act))
-		{
-			return true;
-		}
-
-		if (ActiveBattlehorn == 0 && !assigning)
-		{
-			act = null;
-
-			if (FirstHorn switch
-			{
-				HornOrder.FirstBattlehorn => FirstBattlehornPvE.CanUse(out act),
-				HornOrder.SecondBattlehorn => SecondBattlehornPvE.CanUse(out act),
-				HornOrder.ThirdBattlehorn => ThirdBattlehornPvE.CanUse(out act),
-				_ => false,
-			})
-			{
-				return true;
-			}
-
-			if (SecondHorn switch
-			{
-				HornOrder.FirstBattlehorn => FirstBattlehornPvE.CanUse(out act),
-				HornOrder.SecondBattlehorn => SecondBattlehornPvE.CanUse(out act),
-				HornOrder.ThirdBattlehorn => ThirdBattlehornPvE.CanUse(out act),
-				_ => false,
-			})
-			{
-				return true;
-			}
-
-			if (ThirdHorn switch
-			{
-				HornOrder.FirstBattlehorn => FirstBattlehornPvE.CanUse(out act),
-				HornOrder.SecondBattlehorn => SecondBattlehornPvE.CanUse(out act),
-				HornOrder.ThirdBattlehorn => ThirdBattlehornPvE.CanUse(out act),
-				_ => false,
-			})
-			{
-				return true;
-			}
-
-			// Horn order fallback if the above fails for some reason
-			if (FirstBattlehornPvE.CanUse(out act))
-			{
-				return true;
-			}
-
-			if (SecondBattlehornPvE.CanUse(out act))
-			{
-				return true;
-			}
-
-			if (ThirdBattlehornPvE.CanUse(out act))
-			{
-				return true;
-			}
-		}
-
-		return false;
 	}
 
 	protected override bool DefenseSingleAbility(IAction nextGCD, out IAction? act)
@@ -1317,132 +1252,6 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 		return null;
 	}
 
-	private bool SituationalHorn(out IAction? act)
-	{
-		act = null;
-		HornOrder? chosen = null;
-		var why = string.Empty;
-		// B2 (A636): the danger counts before the pull too - on a board your HP does not return between fights.
-		if (InDanger && FirstSafeReadyHorn() is { } safe)
-		{
-			chosen = safe;
-			why = DangerReason;
-		}
-		else if (InDanger && SafeHornReadyWithin(DataCenter.DefaultGCDTotal))
-		{
-			// A636: one that heals or protects is back within a GCD - another called now would be sent off for it at once,
-			// its horn spent for a second.
-			return false;
-		}
-		else if (InDanger && FirstPartlyWardingHorn() is { } weaker)
-		{
-			chosen = weaker;
-			why = PartlyReason;
-		}
-		else if (InCombat && FirstPackStopperReadyHorn() is { } stopper)
-		{
-			// C1 at the pull (A542): a pack comes at you and nobody holds it; the familiar whose Release stops it comes
-			// first, before any danger, while its Release still finds the pack fresh and no other Release has taken the
-			// shared recast. On 04.11.2026 the Raptor came first by the configured order, its Release went for damage, and
-			// War Cry lay in the recast when the danger came 1.5 s later.
-			chosen = stopper;
-			why = "a pack comes at you and nobody holds it, its Release stops it";
-		}
-		else if (InCombat && HealingHornWhileFalling(out var fallsIn) is { } healing)
-		{
-			// B2 (A639): one healing familiar follows another - B3 below would put it last at equal value, after a short
-			// stint of another familiar without healing.
-			chosen = healing;
-			why = $"without healing you fall in {fallsIn:F1} s, before the enemies; its Trick heals";
-		}
-		else if (InCombat && FirstHornForEnemiesThatCame() is { } came)
-		{
-			// K2 (concept 21, A548): enemies that came later are here, and a ready familiar hits their weakness.
-			chosen = came;
-			why = "enemies that came later are weak to it";
-		}
-		else
-		{
-			var bestValue = float.MaxValue;
-			var bestKept = HornKept.Healing;
-			var ready = 0;
-			var hasTrick = TrickPvE.Info.EnoughLevelAndQuest();
-
-			// K2 (A548): a familiar that hits only enemies still to come waits for them, while another horn is ready.
-			var anotherReady = false;
-			foreach (var horn in ConfiguredHornOrder())
-			{
-				if (HornReady(horn) && FamiliarOf(PetOnHorn(horn)) is { } candidate && !HitsOnlyEnemiesToCome(candidate))
-				{
-					anotherReady = true;
-					break;
-				}
-			}
-
-			foreach (var horn in ConfiguredHornOrder())
-			{
-				if (!HornReady(horn) || PetOnHorn(horn) == BeastmasterPet.None)
-				{
-					continue;
-				}
-
-				if (FamiliarOf(PetOnHorn(horn)) is not { } familiar)
-				{
-					return false;
-				}
-
-				if (anotherReady && HitsOnlyEnemiesToCome(familiar))
-				{
-					continue;
-				}
-
-				ready++;
-				// Before the player has Trick no familiar brings one: all alike, the configured order decides.
-				var value = hasTrick ? TrickValue(familiar, CurrentTarget, EffectiveNature(horn) == OneWithNatureOrder.Tempered) : 0f;
-				var kept = KeptOn(horn);
-				if (value < bestValue || (value == bestValue && kept < bestKept))
-				{
-					bestValue = value;
-					bestKept = kept;
-					chosen = horn;
-				}
-			}
-
-			why = ready > 1 ? $"its Trick brings least here ({bestValue:F0}), the best stays last" : "the only horn ready";
-		}
-
-		if (chosen is not { } call)
-		{
-			return false;
-		}
-
-		// W1 keeps a horn's 1 s cast out of the next GCD; a horn called in danger may run into it (A486): a fraction of a
-		// GCD against the healing or protecting familiar up to a GCD sooner.
-		var clipping = IBaseAction.IgnoreClipping;
-		IBaseAction.IgnoreClipping = clipping || why is DangerReason or PartlyReason;
-		bool pressed;
-		try
-		{
-			pressed = call switch
-			{
-				HornOrder.FirstBattlehorn => FirstBattlehornPvE.CanUse(out act),
-				HornOrder.SecondBattlehorn => SecondBattlehornPvE.CanUse(out act),
-				HornOrder.ThirdBattlehorn => ThirdBattlehornPvE.CanUse(out act),
-				_ => false,
-			};
-		}
-		finally
-		{
-			IBaseAction.IgnoreClipping = clipping;
-		}
-		if (pressed)
-		{
-			TraceHorn($"{call} ({PetOnHorn(call)}) called: {why}");
-		}
-
-		return pressed;
-	}
-
 	private const string DangerReason = "you are in danger, it heals, protects or stops your attackers";
 
 	// B6 (concept 01, A708): how long a familiar sent off took to be gone - the longest of this session -, when the one
@@ -1509,7 +1318,7 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 
 
 	// B6: whether the familiar that follows can be called as soon as the one out is gone - the retreat ends before the
-	// call window of the next GCD closes (the GCD's rest, a whole GCD, less the horn's cast time and the window kept free
+	// call window of the next GCD closes that pushes no GCD back (the GCD's rest, a whole GCD, less the horn's cast time and the window kept free
 	// ahead of the GCD), a cast could begin now, and the player is not walking off a hit by then (his measured lead, moved
 	// ahead by the time the retreat takes). Asked for the cycle's retreats only, never in danger. The window
 	// holds only while a GCD rolls - without one the horn is called whenever the familiar is gone - and for one GCD at

@@ -139,6 +139,204 @@ public sealed partial class BST_Reborn
 		}
 	}
 
+	// W1 (concept 01, A1261): a horn's 1 s cast may run into the next GCD. The familiar out deals more per second than the
+	// player's GCDs, so the GCD pushed back by up to half a second costs less than a familiar up to 1.6 s later.
+	private bool CallNextHornNow(out IAction? act)
+	{
+		var clipping = IBaseAction.IgnoreClipping;
+		IBaseAction.IgnoreClipping = true;
+		try
+		{
+			return CallNextHorn(out act);
+		}
+		finally
+		{
+			IBaseAction.IgnoreClipping = clipping;
+		}
+	}
+
+	// The call of the next horn while no familiar is out - by the situation (B1 to B5), else in horn order.
+	private bool CallNextHorn(out IAction? act)
+	{
+		act = null;
+		// B5: while an assignment waits for the server, no horn is called, so a call never brings the familiar it replaces.
+		var assigning = BattlehornAssignmentPending;
+		if (ActiveBattlehorn == 0 && !assigning && HornBySituation && SituationalHorn(out act))
+		{
+			return true;
+		}
+
+		if (ActiveBattlehorn == 0 && !assigning)
+		{
+			act = null;
+
+			if (FirstHorn switch
+			{
+				HornOrder.FirstBattlehorn => FirstBattlehornPvE.CanUse(out act),
+				HornOrder.SecondBattlehorn => SecondBattlehornPvE.CanUse(out act),
+				HornOrder.ThirdBattlehorn => ThirdBattlehornPvE.CanUse(out act),
+				_ => false,
+			})
+			{
+				return true;
+			}
+
+			if (SecondHorn switch
+			{
+				HornOrder.FirstBattlehorn => FirstBattlehornPvE.CanUse(out act),
+				HornOrder.SecondBattlehorn => SecondBattlehornPvE.CanUse(out act),
+				HornOrder.ThirdBattlehorn => ThirdBattlehornPvE.CanUse(out act),
+				_ => false,
+			})
+			{
+				return true;
+			}
+
+			if (ThirdHorn switch
+			{
+				HornOrder.FirstBattlehorn => FirstBattlehornPvE.CanUse(out act),
+				HornOrder.SecondBattlehorn => SecondBattlehornPvE.CanUse(out act),
+				HornOrder.ThirdBattlehorn => ThirdBattlehornPvE.CanUse(out act),
+				_ => false,
+			})
+			{
+				return true;
+			}
+
+			// Horn order fallback if the above fails for some reason
+			if (FirstBattlehornPvE.CanUse(out act))
+			{
+				return true;
+			}
+
+			if (SecondBattlehornPvE.CanUse(out act))
+			{
+				return true;
+			}
+
+			if (ThirdBattlehornPvE.CanUse(out act))
+			{
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	private bool SituationalHorn(out IAction? act)
+	{
+		act = null;
+		HornOrder? chosen = null;
+		var why = string.Empty;
+		// B2 (A636): the danger counts before the pull too - on a board your HP does not return between fights.
+		if (InDanger && FirstSafeReadyHorn() is { } safe)
+		{
+			chosen = safe;
+			why = DangerReason;
+		}
+		else if (InDanger && SafeHornReadyWithin(DataCenter.DefaultGCDTotal))
+		{
+			// A636: one that heals or protects is back within a GCD - another called now would be sent off for it at once,
+			// its horn spent for a second.
+			return false;
+		}
+		else if (InDanger && FirstPartlyWardingHorn() is { } weaker)
+		{
+			chosen = weaker;
+			why = PartlyReason;
+		}
+		else if (InCombat && FirstPackStopperReadyHorn() is { } stopper)
+		{
+			// C1 at the pull (A542): a pack comes at you and nobody holds it; the familiar whose Release stops it comes
+			// first, before any danger, while its Release still finds the pack fresh and no other Release has taken the
+			// shared recast. On 04.11.2026 the Raptor came first by the configured order, its Release went for damage, and
+			// War Cry lay in the recast when the danger came 1.5 s later.
+			chosen = stopper;
+			why = "a pack comes at you and nobody holds it, its Release stops it";
+		}
+		else if (InCombat && HealingHornWhileFalling(out var fallsIn) is { } healing)
+		{
+			// B2 (A639): one healing familiar follows another - B3 below would put it last at equal value, after a short
+			// stint of another familiar without healing.
+			chosen = healing;
+			why = $"without healing you fall in {fallsIn:F1} s, before the enemies; its Trick heals";
+		}
+		else if (InCombat && FirstHornForEnemiesThatCame() is { } came)
+		{
+			// K2 (concept 21, A548): enemies that came later are here, and a ready familiar hits their weakness.
+			chosen = came;
+			why = "enemies that came later are weak to it";
+		}
+		else
+		{
+			var bestValue = float.MaxValue;
+			var bestKept = HornKept.Healing;
+			var ready = 0;
+			var hasTrick = TrickPvE.Info.EnoughLevelAndQuest();
+
+			// K2 (A548): a familiar that hits only enemies still to come waits for them, while another horn is ready.
+			var anotherReady = false;
+			foreach (var horn in ConfiguredHornOrder())
+			{
+				if (HornReady(horn) && FamiliarOf(PetOnHorn(horn)) is { } candidate && !HitsOnlyEnemiesToCome(candidate))
+				{
+					anotherReady = true;
+					break;
+				}
+			}
+
+			foreach (var horn in ConfiguredHornOrder())
+			{
+				if (!HornReady(horn) || PetOnHorn(horn) == BeastmasterPet.None)
+				{
+					continue;
+				}
+
+				if (FamiliarOf(PetOnHorn(horn)) is not { } familiar)
+				{
+					return false;
+				}
+
+				if (anotherReady && HitsOnlyEnemiesToCome(familiar))
+				{
+					continue;
+				}
+
+				ready++;
+				// Before the player has Trick no familiar brings one: all alike, the configured order decides.
+				var value = hasTrick ? TrickValue(familiar, CurrentTarget, EffectiveNature(horn) == OneWithNatureOrder.Tempered) : 0f;
+				var kept = KeptOn(horn);
+				if (value < bestValue || (value == bestValue && kept < bestKept))
+				{
+					bestValue = value;
+					bestKept = kept;
+					chosen = horn;
+				}
+			}
+
+			why = ready > 1 ? $"its Trick brings least here ({bestValue:F0}), the best stays last" : "the only horn ready";
+		}
+
+		if (chosen is not { } call)
+		{
+			return false;
+		}
+
+		var pressed = call switch
+		{
+			HornOrder.FirstBattlehorn => FirstBattlehornPvE.CanUse(out act),
+			HornOrder.SecondBattlehorn => SecondBattlehornPvE.CanUse(out act),
+			HornOrder.ThirdBattlehorn => ThirdBattlehornPvE.CanUse(out act),
+			_ => false,
+		};
+		if (pressed)
+		{
+			TraceHorn($"{call} ({PetOnHorn(call)}) called: {why}");
+		}
+
+		return pressed;
+	}
+
 	// A1260: below the level at which a call gives One with Nature, a familiar out goes only for its horn: a boss comes, its
 	// Trick does not heal, and another of yours has one that does. Once between two fights.
 	private bool _awayForHealer;

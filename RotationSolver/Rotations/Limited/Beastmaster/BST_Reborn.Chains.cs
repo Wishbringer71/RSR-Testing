@@ -110,7 +110,7 @@ public sealed partial class BST_Reborn
 
 	/// <summary>
 	/// Whether the axes wait for the finisher at a full gauge: from level 50, on a pack whose enemies around the target
-	/// the finisher reaches (n), where F·n + K &gt; a·Full + (Full/Need)·K - F the finisher's potency, a an axe's potency
+	/// the finisher reaches and that live until the gauge is full (n), where F·n + K &gt; a·Full + (Full/Need)·K - F the finisher's potency, a an axe's potency
 	/// per TP, K a combo's measured worth in potency - and the pack lives longer than the TP need to fill.
 	/// </summary>
 	private bool HoldsAxesForFinisher()
@@ -134,10 +134,10 @@ public sealed partial class BST_Reborn
 			return false;
 		}
 
-		var enemies = EnemiesAround(target, BrutalRagePvE.Info.EffectRange);
+		var fillIn = (full - TPCount) / tpRate;
+		var enemies = EnemiesAround(target, BrutalRagePvE.Info.EffectRange, fillIn);
 		var withFinisher = (finisher * enemies) + combo;
 		var withAxes = (axe / need * full) + ((float)full / need * combo);
-		var fillIn = (full - TPCount) / tpRate;
 		if (withFinisher <= withAxes || fillIn >= DataCenter.PackTimeToKill)
 		{
 			_finisherHoldWritten = false;
@@ -164,14 +164,20 @@ public sealed partial class BST_Reborn
 	}
 
 	// Enemies the finisher's circle around the target reaches: the target and every hostile within the radius of it,
-	// counted to the hitbox's edge as the game counts an area.
-	private static int EnemiesAround(IBattleChara target, float radius)
+	// counted to the hitbox's edge as the game counts an area - those still alive when the gauge is full (A1261); one whose
+	// fall is not measured counts.
+	private static int EnemiesAround(IBattleChara target, float radius, float livingPast)
 	{
 		var count = 0;
 		var hostiles = DataCenter.AllHostileTargets;
 		for (int i = 0, n = hostiles.Count; i < n; i++)
 		{
 			var hostile = hostiles[i];
+			if (hostile.GetCorrectedTTK() < livingPast)
+			{
+				continue;
+			}
+
 			var dx = hostile.Position.X - target.Position.X;
 			var dz = hostile.Position.Z - target.Position.Z;
 			if (hostile.GameObjectId == target.GameObjectId || MathF.Sqrt((dx * dx) + (dz * dz)) - hostile.HitboxRadius <= radius)

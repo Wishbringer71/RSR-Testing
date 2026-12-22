@@ -266,6 +266,10 @@ What this release changes in the fight. For the whole distance from upstream, se
 - RSR now measures how many enemies the area attacks of your familiars really hit and picks the familiars for the horns by
   that. Before, every area counted as hitting the whole pack, which put area familiars ahead of stronger single hits.
 - Below level 18, a familiar without a healing Trick leaves before a boss when you have one that heals.
+- A battlehorn no longer waits for the next GCD when it comes up late: the familiar out deals more than the fraction of a
+  GCD it costs.
+- In a board's final fight, Final Sting now waits until shortly before the pack falls, so the Vespula fights on until then.
+- The finisher on a pack counts only the enemies that live until your TP are full.
 
 ## Deep dungeons
 

@@ -39697,6 +39697,23 @@ Schaden einstecken muss. Konzept 21, K8, *Stärkung nur, wo sie wirkt* (Z63); Ko
 - *Vorhersage:* `familiar-area-share`: Zeilen „familiar area … share of the others counted now“ mit einem Anteil unter 100 %.
 - *Prüfgrad:* Messung und Compile; im Kampf offen.
 
+### A1261 · Beastmaster: Hornruf in den GCD, Schlussstich spät im Endkampf, Abschluss zählt die Überlebenden (22.12.2026)
+
+- *Anlass:* TODO „Beastmaster: Schaden in den Regeln der Hörner und des Abschlusses“ (fünf Lagen, Konzept 01).
+- *Messung:* 78 Kämpfe auf den Brettern in 26 Mitschnitten, 7.742 s: Begleiter draußen 405 Schaden je Sekunde, eigene GCDs
+  272, alles Eigene 470. Der Begleiter stand in 61 % der Zeit draußen und machte 34 % des Schadens.
+- *Hornruf (W1):* Ein Horn wartet nicht mehr auf den nächsten GCD (bis zu 1,6 s Begleiter gegen höchstens 0,5 s GCD, rund
+  650 gegen 136 Schaden). Die Ablöse des Zyklus bleibt, wie sie war.
+- *Schlussstich im Endkampf:* geht erst, wenn die Fallzeit der Gruppe unter die längste in der Sitzung gemessene Zeit vom
+  Entfesseln bis zur Aktion plus einen GCD sinkt (`FamiliarAreas.LongestReleaseDelay`); ohne Messung sofort wie bisher.
+- *Abschluss:* zählt nur Gegner, die bis zu vollen TP leben.
+- *Neun Dressuren (450 bis 1.500):* bleiben beim Verteilen der TP. Sie reichen höchstens 9 y und treffen weniger als die
+  drei bis vier Gegner, ab denen Sammeln lohnt.
+- *Mischform der Hörner:* nicht gebaut. Bei 3,6 % Stürzen je Kampf bringt sie höchstens rund 0,3 % gegen 3,7 bis 4,5 %
+  Verlust.
+- *Vorhersage:* `final-sting-late`: In der Zeile „releases before the pack falls in … s“ steht eine Fallzeit unter 20 s.
+- *Prüfgrad:* Messung und Compile; im Kampf offen.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

@@ -3594,8 +3594,8 @@ Zeile schreibt. Welche Zeilen eine Regel schreibt, steht in ihrem Konzept (die A
     Aktion in PvE und PvP; in PvE haben nur die Hörner des Beastmasters eine solche Wirkzeit (1 s; Abfrage über alle
     Aktionen, 02.11.2026). Eine Wirkzeit ab der Länge des GCD endet nie vor dem Fenster; die Grenze hielte sie für immer
     zurück und gilt für sie nicht – das betrifft nur das Elixier in PvP (4,5 s, A755). Läuft kein GCD, oder fand RSR
-    keinen, gilt die Grenze nicht, weil dann auch das Fenster nicht gilt. Ausnahmen in der Gefahr stehen beim Job
-    (Beastmaster: Konzept 01, „W1 – Kampfhorn verschiebt den GCD“).
+    keinen, gilt die Grenze nicht, weil dann auch das Fenster nicht gilt. Die Hörner nimmt der Beastmaster aus,
+    weil sein Begleiter mehr bringt als der Aufschub kostet (Konzept 01, „W1 – Kampfhorn vor dem GCD“).
   - „Action ahead“ bleibt der Vorlauf, ab dem RSR den GCD meldet. Eine Fähigkeit, die nach der Messung noch passt, geht
     auch danach. Dreifach webt RSR also genau dann, wenn es passt.
 - *Andere Werkzeuge* („Take over BossMod's and NoClippy's animation lock functions“, ab Werk an): Solange RSRs Verkürzung
