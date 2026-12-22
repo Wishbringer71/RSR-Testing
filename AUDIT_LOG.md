@@ -39630,6 +39630,14 @@ Schaden einstecken muss. Konzept 21, K8, *Stärkung nur, wo sie wirkt* (Z63); Ko
 - *Prüfgrad:* Messung, Compile, Prüfskripte; im Spiel nicht beobachtet.
 - *Vorhersage:* Keine Kaufzeile nennt mehr „Paralysis, which this board inflicts“.
 
+### A1256 · Crucible: kein im selben Laden gekauftes Stück verkauft (22.12.2026)
+
+- *Anlass:* TODO „Crucible: kein im selben Laden gekauftes Stück verkauft – am nächsten Upload prüfen“ (A1061).
+- *Messung* (Spur vom 14. bis 22.12.2026): 50 Läden mit Handel, 33 Verkäufe. Acht Verkäufe folgten auf einen Kauf im
+  selben Laden; keines der verkauften Stücke war dort gekauft.
+- *Ergebnis:* beobachtet, die Regel trägt. Kein Code.
+- *Prüfgrad:* Laufzeitbeobachtung an der Spur.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

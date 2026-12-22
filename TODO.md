@@ -1830,16 +1830,6 @@ Auflösung: ein Build bei ihm ohne CS9057 – etwa die Kopfzeile eines `DefenseT
 c17aa9fe4 –, oder ein Protokoll mit CS9057.
 Konzept 24, „Ein Source Generator, der nicht läuft“.
 
-### Crucible: kein im selben Laden gekauftes Stück verkauft – am nächsten Upload prüfen · N
-
-Ob „Sell and buy“ ein im selben Laden gekauftes Stück nie wieder verkauft, prüft keine Vorhersage; die Zeilenform zeigt
-es nicht. Trifft es nicht zu, zahlt er Marken für ein Stück und bekommt nur den Verkaufspreis zurück, mit zwei
-Rückfragen mehr.
-Ort: Verkaufswege des Ladens (Vorrat, Tausch, Verkauf für die Beute, letzter Laden).
-Auflösung: die Spur des nächsten Uploads mit einem Laden; je „crucible shop: sold X“ kein „bought row“ desselben
-Stücks im selben Laden davor.
-Konzept 21, K8, „Nichts verkaufen, was eben gekauft wurde, und nichts ohne Ertrag“.
-
 ### Beschwörer: Miasma-Nova und Schmerzensflare am nächsten Mitschnitt · N
 
 Ob das Ende des Wartens auf das Zwei-Minuten-Fenster seine Meldung behebt, der Beschwörer nutze Miasma-Nova und

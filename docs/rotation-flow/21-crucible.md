@@ -2826,9 +2826,10 @@ hält, rechnet mit ihm. Das betrifft Kauf, Beute, Schatz und Einsatz.
            nach dem Kauf, der Verkaufsrat zur gekauften Sammlung eine Millisekunde danach).
        - *Vorhersage:* `crucible-shop-left-out-line-form` (Form der Zeile) und `crucible-last-shop-sale-reason` (jeder
          Verkauf im letzten Laden ohne Kauf nennt seinen Grund: wirkt nicht im Endkampf oder erreicht Talerregen).
-         Dass kein im selben Laden gekauftes Stück verkauft wird, prüft keine Zeilenform (TODO,
-         „Crucible: kein im selben Laden gekauftes Stück verkauft – am nächsten Upload prüfen“): je
-         „crucible shop: sold X“ kein „bought row“ desselben Stücks im selben Laden davor.
+         Dass kein im selben Laden gekauftes Stück verkauft wird, prüft keine Zeilenform; gemessen wird es je
+         „crucible shop: sold X“ daran, dass kein „bought row“ desselben Stücks im selben Laden davor steht. *Gemessen*
+         an der Spur vom 14. bis 22.12.2026: 50 Läden mit Handel, 33 Verkäufe, davon 8 nach einem Kauf im selben
+         Laden, keiner davon ein dort gekauftes Stück (A1256).
      - *Gegenthese zum Verkauf:* Ein Teil ohne Wert auf der Skala kann im Endkampf doch nützen (Block, Blink, Tempo).
        Teilweise widerlegt: Die Skala wiegt das Tempo, soweit es deine Last senkt (A830); Block, Aufsaugen und Status
        nach einem Ereignis wiegt sie ebenfalls (A1017, „Wirkungen außerhalb der Skala“); was sie nicht wiegt, nennt
