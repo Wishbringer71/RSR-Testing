@@ -260,6 +260,7 @@ public static partial class Watcher
 
 				// How dangerous it is: its damage on the party, and its heals on other enemies (concept 03, A541).
 				RecordEnemyDanger(set, striker, playerObject);
+				RecordAbsorbed(set, striker, playerObject);
 				// Concept 08 (A995): whether its cast harmed beyond the hit, for the stop of its next cast.
 				ObserveHarmfulCast(set, striker, playerObject);
 
@@ -326,7 +327,8 @@ public static partial class Watcher
 
 							counted = TankbusterTable.Record(marked, struck, source,
 								DamageShareOn(set, effect.TargetID, Math.Max(1u, struck.MaxHp)),
-								struck.IsJobCategory(JobRole.Tank) ? StatusesAppliedTo(set, effect.TargetID) : _noStatuses, isTankbuster, reached);
+								struck.IsJobCategory(JobRole.Tank) ? StatusesAppliedTo(set, effect.TargetID) : _noStatuses, isTankbuster, reached,
+								AbsorbedDamage.Follow(set, struck));
 						}
 
 						// Marker and tank swap read the table under the id the series lies under, the cast's where one explains
@@ -387,6 +389,8 @@ public static partial class Watcher
 					}
 					HitSeries.RecordHit(marked.RowId, hitShare, UnmitigatedShare(hitShare, marked.RowId, playerObject, source),
 						DamagedPartyMembers(set) > 1);
+					AddAbsorbedToSeriesAndSwap(set, playerObject, source, marked.RowId,
+						tankbusterForPlayer != 0 ? tankbusterForPlayer : marked.RowId, hitShare);
 				}
 
 				// Before the source filter below: the follow-up often comes from an untargetable helper.
@@ -524,18 +528,9 @@ public static partial class Watcher
 						partyById[pm.GameObjectId] = pm;
 					}
 
-					// The hardest this action has been seen to hit anyone in this set, as a share of
-					// that member's maximum HP. The share does not age with item level or content
-					// sync the way an amount would, and the highest share belongs to whoever is worst
-					// off against it - which is what a decision about mitigating it would ask.
-					var shares = new Dictionary<ulong, float>();
-					var beyondHealth = 0;
-					var hardestBeyond = 0f;
-					var vulnerableMeasured = false;
-
-					// Damage entries on party members, and those of them at zero on a member who carried no barrier.
-					var damageEntries = 0;
-					var zeroWithoutBarrier = 0;
+					// What the action takes from each member, as a share of his maximum HP: it does not age with item
+					// level or content sync the way an amount would, and the highest belongs to whoever is worst off.
+					var landing = new AreaLanding(set.Action!.Value, set.Action!.Value.RowId, battle);
 
 					foreach (var effect in set.TargetEffects)
 					{
@@ -560,30 +555,7 @@ public static partial class Watcher
 							reachedMembers++;
 						}
 
-						damageEntries++;
-						if (!landed && member.GetObjectShield() == 0)
-						{
-							zeroWithoutBarrier++;
-						}
-
-						// Only a real amount measures anything. A barrier makes no zero - the figure carries what it
-						// absorbed (A449) -, so a zero entry is a hit that did nothing; with no barrier on anyone reached
-						// (zeroWithoutBarrier below) the action is read as dealing nothing. For the intake above a zero
-						// counts with the flag only, as before. Nor does a hit beyond the member's whole health and barrier (TryAreaShare):
-						// it says the member missed the mechanic, not how hard the cast hits the rest.
-						if (landed && member.MaxHp > 0)
-						{
-							if (TryAreaShare(FullAmount(damageEffect), member, set.Action!.Value.RowId, battle, out var share))
-							{
-								shares[member.GameObjectId] = Math.Max(shares.GetValueOrDefault(member.GameObjectId), share);
-								vulnerableMeasured |= member.CarriesVulnerabilityUp();
-							}
-							else
-							{
-								beyondHealth++;
-								hardestBeyond = Math.Max(hardestBeyond, (float)FullAmount(damageEffect) / member.MaxHp);
-							}
-						}
+						NoteAreaHit(landing, set, member, FullAmount(damageEffect), battle);
 					}
 
 					if (intakeOpen && reachedMembers == partyMemberCount
@@ -592,61 +564,13 @@ public static partial class Watcher
 						_ = OtherConfiguration.SaveHostileCastingArea();
 					}
 
-					// A listed action is rated by its series (SeriesShare); an unlisted one is not measured at all.
-					var seriesSpan = 0f;
-					var highestShare = OtherConfiguration.HostileCastingArea.Contains(set.Action!.Value.RowId)
-						? SeriesShare(set.Action!.Value.RowId, shares, battle, out seriesSpan) : 0f;
-
-					// Recording how hard it hits. DataCenter.AreaCastIsWorthMitigating reads this, and
-					// the store is what carries a reading past the end of a session: without it every
-					// login would start from nothing and a fight progged over several evenings would
-					// never leave the unrated state. In repeated content one clear rates it.
-					//
-					// Two conditions, and they are deliberately not the intake's. First, the id has
-					// to be a known area action already: the strict "every member was hit" test is
-					// right for deciding what belongs in the list and wrong for measuring one, since
-					// a raidwide with a member dead, invulnerable or out of range would throw the
-					// reading away - in exactly the hard fights where it matters most. Second, every
-					// reading goes to the table's revisions, which give the readers the highest one
-					// (concept 13, "Stufe 1"). The mitigation the effect texts rate is divided out
-					// (TryAreaShare); what they do not rate leaves a reading low - a barrier does not, its part is in the figure (A449) -,
-					// and the highest value ever seen is the one a hit under less of it brings.
-					// The line above said "measured" before the amount was known; say what the reading
-					// was, or that there was none.
-					// Above the level the content syncs to or in an unrestricted party (A466), every reading is smaller than in sync and would rate the action too
-					// small for the synced runs after it: none is stored, a rating of 0 neither (A452).
-					var outOfContentSync = DataCenter.OutOfContentSync;
-					if (damageRatio > 0f && OtherConfiguration.HostileCastingArea.Contains(set.Action!.Value.RowId))
+					// A listed action is rated by its series, an unlisted one is not measured at all. Whether every member
+					// was hit is the intake's question, not the reading's: a raidwide with a member dead, invulnerable or
+					// out of range would throw the reading away in exactly the hard fights where it matters most.
+					if (OtherConfiguration.HostileCastingArea.Contains(set.Action!.Value.RowId))
 					{
-						if (highestShare > 0f && outOfContentSync)
-						{
-							DataCenter.RecordAreaMeasurementOutcome(set.Action!.Value.RowId,
-								$"not measured - {DataCenter.OutOfContentSyncReason}", $" ({highestShare:P0} of max HP unmitigated)");
-						}
-						else if (highestShare > 0f)
-						{
-							DataCenter.RecordAreaMeasurementOutcome(set.Action!.Value.RowId, "measured",
-								$" at {highestShare:P0} of max HP unmitigated");
-						}
-						else if (beyondHealth > 0)
-						{
-							DataCenter.RecordAreaMeasurementOutcome(set.Action!.Value.RowId,
-								"not measured - every hit beyond max HP and barrier");
-						}
-						else
-						{
-							DataCenter.RecordAreaMeasurementOutcome(set.Action!.Value.RowId,
-								"not measured - no amount read from a party member");
-						}
-					}
-
-					// What the measurement left out, so a trace shows the kill mechanic beside the reading
-					// the cast was given instead.
-					if (beyondHealth > 0 && OtherConfiguration.HostileCastingArea.Contains(set.Action!.Value.RowId))
-					{
-						DefenseTrace.Line($"area cast {set.Action!.Value.Name.ExtractText()} #{set.Action!.Value.RowId}:"
-							+ $" {beyondHealth} hit beyond max HP and barrier (up to {hardestBeyond:P0}) not measured,"
-							+ $" measured {highestShare:P0} unmitigated");
+						landing.HurtPlayer = damageRatio > 0f;
+						SubmitAreaLanding(landing);
 					}
 
 					// Whether this landing reached the player (A205). Recorded apart from the setting that
@@ -692,29 +616,6 @@ public static partial class Watcher
 							+ $" ({damagedMembers} party members reached)");
 					}
 
-					if (highestShare > 0f && !outOfContentSync && OtherConfiguration.HostileCastingArea.Contains(set.Action!.Value.RowId))
-					{
-						// Every reading, not only an increase: the revisions count it in its game version and keep the
-						// highest for the readers, as written here before (concept 13, "Stufe 1").
-						var id = set.Action!.Value.RowId;
-						OtherConfiguration.MeasureAreaShare(id, highestShare, IsCleanAreaReading(battle, vulnerableMeasured));
-						RecordAreaSeriesSpan(id, seriesSpan);
-						MarkMeasuredUnmitigated(id);
-					}
-					else if (highestShare == 0f && !outOfContentSync && beyondHealth == 0 && zeroWithoutBarrier > 1 && zeroWithoutBarrier == damageEntries
-						&& OtherConfiguration.HostileCastingArea.Contains(set.Action!.Value.RowId)
-						&& !OtherConfiguration.HostileCastingAreaPotential.ContainsKey(set.Action!.Value.RowId))
-					{
-						// A landing that dealt nothing to members nobody shielded: zero here is not a hit something
-						// absorbed but an action without damage - Impakt (#36794, Eliminator) put a damage entry of
-						// zero on all four, and unrated it drew Temperance at every cast (A366). Rated 0, it is a small cast; a later landing with damage raises it, as any rating.
-						var id = set.Action!.Value.RowId;
-						OtherConfiguration.MeasureAreaShare(id, 0f, IsCleanAreaReading(battle, false));
-						MarkMeasuredUnmitigated(id);
-						DataCenter.RecordAreaMeasurementOutcome(id, "measured", $" at no damage on {zeroWithoutBarrier} party members without a barrier");
-						DefenseTrace.Line($"area cast {set.Action!.Value.Name.ExtractText()} #{id}: no damage on {zeroWithoutBarrier}"
-							+ " party members without a barrier - rated 0 %");
-					}
 				}
 			}
 		}

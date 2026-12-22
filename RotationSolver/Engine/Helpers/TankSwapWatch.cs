@@ -848,6 +848,21 @@ internal static class TankSwapWatch
 	}
 
 	/// <summary>
+	/// The whole of a tankbuster recorded on the player, <paramref name="share"/> of his maximum HP, once it is known what his
+	/// barrier took of it: a repeat may find no barrier (A1281).
+	/// </summary>
+	internal static void RaiseHardestShare(uint actionId, float share)
+	{
+		lock (_gate)
+		{
+			if (_hardestShare.TryGetValue(actionId, out var hardest) && share > hardest)
+			{
+				_hardestShare[actionId] = share;
+			}
+		}
+	}
+
+	/// <summary>
 	/// What a repeat of the last tankbuster is expected to take from <paramref name="target"/>: the higher
 	/// of the hardest share measured on the player this fight and the learned table's prediction for this
 	/// target under the mitigation standing now (<see cref="TankbusterTable"/>, carried across sessions

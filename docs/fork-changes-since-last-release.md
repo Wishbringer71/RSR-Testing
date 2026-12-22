@@ -361,3 +361,7 @@ What this release changes in the fight. For the whole distance from upstream, se
 - **Raise order:** when no tank of your party stands, a dead tank is raised before a dead healer, in light parties too.
 - **Red Mage, Summoner:** a running Swiftcast or Dualcast goes to the pending raise instead of Vercure or Physick. A Red
   Mage still heals a party member about to die first, because Dualcast comes back with the next spell.
+- **Learned damage counts what a barrier absorbed.** The game reports only the part of a hit that got through a barrier, so
+  raidwides and tankbusters learned behind shields looked half their size, and mitigation or an invulnerability could stay
+  out. RSR now adds what the barrier lost. Values learned before keep protecting, but save no mitigation until one new clean
+  reading confirms them.

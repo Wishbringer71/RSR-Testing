@@ -174,8 +174,9 @@ Der **gestaffelte Pull** verlangt sechs Dinge gleichzeitig:
 **Die letzte Bedingung misst, was die Gegnerzahl nur annimmt** (A340). Ob vier Gegner 25 % in 7 s erreichen, hängt an
 ihrer Stärke, an Stufe und Synchronisation; niemand prüfte es. Gelesen wird die Schadensaufzeichnung des Effekt-Handlers
 (`DataCenter.DamageTakenWithin`, über `AddDamageRec`, Upstream seit 2023): der Anteil der Maximalgesundheit, den
-gegnerische Aktionen in der Wirkdauer der Barriere nahmen, nach der Minderung, die stand – genau das, was die Barriere
-getroffen hätte. Beide Zahlen kommen aus dem Wirktext. Der Preis: Am Pullbeginn wartet die Barriere, bis 7 s Strom
+gegnerische Aktionen in der Wirkdauer der Barriere nahmen, nach der Minderung, die stand, samt dem, was eine andere
+Barriere davon schluckte (Konzept 13, „Der geschluckte Teil eines Treffers“) – genau das, was die Barriere getroffen
+hätte. Beide Zahlen kommen aus dem Wirktext. Der Preis: Am Pullbeginn wartet die Barriere, bis 7 s Strom
 gemessen sind; fiel Abtausch für seinen Slow, wartet sie bis zum Ende der Verlangsamung („Der Ablauf eines Pulls“). Der
 Notfall bei niedriger Gesundheit wartet auf nichts. Die Messung liest die vergangenen 7 s und schließt auf die nächsten;
 das ist eine tragende Annahme, keine Garantie („Anforderungen und tragende Annahmen“). `DefenseTrace.log` schreibt je

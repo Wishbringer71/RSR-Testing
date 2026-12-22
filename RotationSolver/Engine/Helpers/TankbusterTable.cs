@@ -18,8 +18,8 @@ namespace RotationSolver.Engine.Helpers;
 /// (a status not tied to an action, a trait figure below the trait's level) is not divided out, so the
 /// unmitigated figure is at most underestimated, and every later hit can only raise it; and a status
 /// that only shares an action's name (its heal over time) carries no figure, so nothing is divided out
-/// twice. A barrier needs no dividing out: the game's damage figure carries the part it absorbed (ACT
-/// logs of 26.10.2026, A449). An underestimate means a defensive that does not fire - the behaviour before
+/// twice. What a barrier took is added once the hit is applied (<see cref="AbsorbedDamage"/>, A1281); a series in which
+/// that stays open is not stored. An underestimate means a defensive that does not fire - the behaviour before
 /// the table.</para>
 ///
 /// <para>Detection only: nothing here decides. Readers are the tank swap
@@ -93,6 +93,9 @@ internal static class TankbusterTable
 		public bool AimedOnly { get; set; }
 		public string? Spoiled { get; set; }
 		public bool Incomplete { get; set; }
+
+		// Hits whose absorbed part is still to be known: stored only after them (A1281).
+		public int Waiting { get; set; }
 
 		// On a member who is no tank: stored in the table of aimed hits, not here (A540).
 		public required bool NonTank { get; init; }
@@ -189,17 +192,21 @@ internal static class TankbusterTable
 	}
 
 	/// <summary>
-	/// Stores the series still open - out of combat they are complete - and forgets the casts followed by
+	/// Stores the series still open - out of combat they are complete, but for a hit whose absorbed part is still to be
+	/// known - and forgets the casts followed by
 	/// <see cref="UpdateCasts"/>, with the rest of the target lists.
 	/// </summary>
 	internal static void ClearCasts()
 	{
-		foreach (var series in _series)
+		for (var i = _series.Count - 1; i >= 0; i--)
 		{
-			Store(series);
+			if (_series[i].Waiting == 0)
+			{
+				Store(_series[i]);
+				_series.RemoveAt(i);
+			}
 		}
 
-		_series.Clear();
 		_casts.Clear();
 	}
 
@@ -222,7 +229,7 @@ internal static class TankbusterTable
 	{
 		for (var i = _series.Count - 1; i >= 0; i--)
 		{
-			if (!_series[i].Open(now))
+			if (_series[i].Waiting == 0 && !_series[i].Open(now))
 			{
 				Store(_series[i]);
 				_series.RemoveAt(i);
@@ -391,11 +398,12 @@ internal static class TankbusterTable
 	/// (concept 13, "Ein Tankbuster ist der Cast samt seiner Treffer", A454). <paramref name="appliedByHit"/>: the statuses this very hit put on the target - a
 	/// vulnerability among them, or one an earlier hit of the series laid, came with the tankbuster and did not raise it,
 	/// so it does not count as one the target carried (whether the game has already applied it when the effect arrives is
-	/// not established).
+	/// not established). <paramref name="barrier"/>: the hit whose absorbed part is still to be known, null when the share is
+	/// the whole of it.
 	/// </summary>
 	/// <returns>The id the hit counts under, zero when it is no tankbuster.</returns>
 	public static uint Record(Lumina.Excel.Sheets.Action hit, IBattleChara target, IBattleChara source, float share,
-		List<uint> appliedByHit, bool listedOrMarked, int reached)
+		List<uint> appliedByHit, bool listedOrMarked, int reached, AbsorbedDamage.Hit? barrier)
 	{
 		// MayCount was asked about this very hit just before, unless list or marker name it.
 		var known = !listedOrMarked && _checked.Source == source.GameObjectId && _checked.Target == target.GameObjectId
@@ -481,8 +489,8 @@ internal static class TankbusterTable
 
 		// Nothing arrived: a hit turned away by invulnerability or evasion. Zero says that something stopped it, not that the
 		// action is harmless; the series' sum would only be a lower bound, under which the plan holds back the rest of the
-		// defence, so it is not stored. A barrier makes no zero: the figure carries what it absorbed (A449).
-		if (share <= 0f)
+		// defence, so it is not stored. A zero on a member behind a barrier is a hit the barrier took (A1281).
+		if (share <= 0f && barrier is not { HadBarrier: true })
 		{
 			series.Incomplete = true;
 			return key;
@@ -518,8 +526,23 @@ internal static class TankbusterTable
 
 		// A share of a raised maximum (Thrill of Battle, Great Nebula, Protraction) is a share of the larger pool; scaled
 		// back to the unraised maximum, as every plan reads it (concept 13). Each hit is scaled back by what stood at it.
-		var unmitigated = share * (1f + MaxHpRaise(target)) / factor;
+		var scale = (1f + MaxHpRaise(target)) / factor;
+		var unmitigated = share * scale;
 		series.Sum += unmitigated;
+		if (barrier != null)
+		{
+			var open = series;
+			open.Waiting++;
+			barrier.Then(taken =>
+			{
+				open.Waiting--;
+				open.Sum += taken.Share * scale;
+				open.Incomplete |= !taken.Exact;
+				DefenseTrace.Line($"{measured}: {name} #{hit.RowId}{asKey} on {open.TargetName}, {taken.Share:P0} of max HP absorbed"
+					+ $" by a barrier{(taken.Exact ? string.Empty : ", not confirmed")}, together {open.Sum:P0} unmitigated");
+			});
+		}
+
 		DefenseTrace.Line($"{measured}: {name} #{hit.RowId}{asKey} on {target.Name.TextValue} for {share:P0} of max HP{via},"
 			+ $" mitigation factor {factor:F2}, unmitigated {unmitigated:P0}"
 			+ (series.Hits > 1 ? $", hit {series.Hits} of its series, together {series.Sum:P0} over {(series.Last - series.First).TotalSeconds:F1} s" : string.Empty)
@@ -538,7 +561,7 @@ internal static class TankbusterTable
 		{
 			if (series.Sum > 0f || series.Spoiled != null)
 			{
-				DefenseTrace.Line(what + " - not stored, " + (series.Spoiled ?? "a hit was turned away"));
+				DefenseTrace.Line(what + " - not stored, " + (series.Spoiled ?? "a hit was turned away or its absorbed part not confirmed"));
 			}
 
 			return;

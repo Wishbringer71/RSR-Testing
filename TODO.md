@@ -355,15 +355,6 @@ anderen Gegner oder ein Gruppenmitglied angewählt, richten sich Ressourcen und 
 Schritt: je Rotation im Loop, ob die Stelle das Ziel der Aktion meint. Konzept 03, „Eine Abklingzeit wartet auf einen
 Buff nur, wo das keinen Einsatz kostet“.
 
-### Trefferserie: ein ganz geschluckter Treffer zählt als Auslösung · N
-
-Ein Treffer, den eine Barriere ganz schluckt, löst Glockenspiel nicht aus; `HitSeries` zählt ihn dennoch, weil der
-Betrag eines geschluckten Treffers über null liegt. Die gelernte Zahl der Auslösungen liegt dann zu hoch, und die Glocke
-erwartet Auslösungen, die nicht kommen. Ort: `HitSeries.RecordHit`, Aufruf in `Watcher.cs`. Nächster Schritt: am
-Eintrag des Effekts unterscheiden, ob Gesundheit verloren ging, und nur dann als Auslösung zählen; der Gesamtschaden der
-Serie zählt den Treffer weiter. Konzept 08, „Reaktive Gruppenheilung in eine Trefferserie: Glockenspiel, Makrokosmos,
-Panhaima, Seraphenlehre“, *Die Serie, wie die Glocke sie zählt*.
-
 ### Restzeit-Sperren: korrigierte oder unkorrigierte Restzeit der Gruppe · N
 
 Die Sperren „lebt länger als“ (Restzeit-Sperre jeder Aktion, Doton, Flamethrower, das Halten der Äxte) lesen die

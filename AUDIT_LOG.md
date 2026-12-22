@@ -40043,6 +40043,29 @@ Schaden einstecken muss. Konzept 21, K8, *Stärkung nur, wo sie wirkt* (Z63); Ko
 - *Jetzt:* Die Beschreibung von „Hard-cast raise“ nennt es einmal für alle vier Modi. Das Verhalten ist unverändert.
 - *Prüfgrad:* Compile, Prüfskripte.
 
+### A1281 · Gelernte Schadenswerte zählen mit, was eine Barriere schluckte (22.12.2026)
+
+- *Anlass:* TODO „Trefferserie: ein ganz geschluckter Treffer zählt als Auslösung“. Seine Prämisse, die Schadenszahl
+  enthalte den geschluckten Teil, stammt aus A449 und ist falsch (C287).
+- *Messung* (18.350 zugefügte Treffer von Gegnern auf Gruppenmitglieder, 28 Mitschnitte vom 01. bis 22.12.2026):
+  Teilweise geschluckt fiel die Gesundheit in 6.208 Treffern um genau den gemeldeten Betrag, in 8 um ihn weniger der
+  Barriere; ganz geschluckt meldeten 5.638 null, 13 ihren vollen Betrag. Geschluckt war im Median 45 % des Treffers.
+- *Wirkung bisher:* Flächen-, Tankbuster- und Serienwerte, unter Schilden gelernt, lagen im Median bei der Hälfte und galten
+  als sauber: Minderung und Unverwundbarkeit konnten ausbleiben, ein richtiger älterer Wert konnte sinken.
+- *Jetzt:* `AbsorbedDamage` verfolgt jeden Treffer bis zum Zufügen; geschluckt ist die Barriere bei der Meldung weniger der
+  danach. Gegenprobe an 368 Treffern: Verhältnis zu Mitgliedern ohne Barriere derselben Landung 0,98 statt 0,50. Der Teil
+  zählt in den vier Schadenstabellen, der Gefahr je Gegner, dem Tragen durch Heilung über Zeit, dem Strom für The Blackest
+  Night und dem Tankwechsel. Die Serie der Glocke zählt ihn nicht als Auslösung, wohl im Gesamtschaden. Die alten Werte
+  gelten als übernommen (Messverfahren 2): Sie schützen, sparen aber bis zur nächsten sauberen Messung nichts ein.
+- *Verworfen:* gemeldeter Betrag allein, Messungen unter Barriere auslassen, Barriere bei der Meldung ganz dazuzählen,
+  gemeldeter Betrag als unsaubere Untergrenze; Gründe und Werte: Konzept 13, „Der geschluckte Teil eines Treffers“.
+- *Grenze:* Dass der Client die Liste gemeldeter Effekte für fremde Mitglieder führt, belegt nur BossModReborns Quelltext;
+  sonst wird jede solche Messung zur unsauberen Untergrenze.
+- *Prüfgrad:* Messung an Mitschnitten, Compile, Prüfskripte; im Spiel nicht beobachtet, von keinem zweiten Prüfer gelesen.
+- *Vorhersage:* `absorbed-part-seen`: In einer Sitzung mit gelisteten Flächen oder Tankbustern unter Schilden steht „absorbed
+  by a barrier“ mit einem Anteil über null. „not confirmed“ bleibt die Ausnahme; steht es bei den meisten Mitgliedern
+  außer dir, führt der Client die Liste für sie nicht.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
@@ -40484,3 +40507,4 @@ geben den Stand vom 14.10.2026 wieder.
 | C284 | A1203 und Konzept 03, „Zielkreis von Hand“ (Stand 8a873b13c): nur neue Drücke schlössen den Kreis, die Notfallheilung sei die einzige nötige Ausnahme, Salted Earth und Doton seien Bodenaktionen mit Kreis, „request sent“ belege den Wurf | Widerrufen in A1204: Eine eingereihte Aktion schließt den Kreis ebenso; auch andere Lebensretter gehen vorbei; beide Aktionen haben kein Bodenziel; nur „cast of it“ belegt den Wurf |
 | C285 | A1034 und Konzept 24, „Ursachen, nicht nur Symptome“ (Stand c6939ee9e): Die Ausnahme beim verweigerten Speichern sei nicht zu vermeiden, weil jede Prüfung, ob die Datei gehalten wird, selbst werfe; und Konzept 13: `Configs.Save` dürfe werfen, statt zu wiederholen | Widerrufen in A1233: `MoveFileExW` meldet die Verweigerung als Ergebnis; ein Wurf aus `Configs.Save` kostet alle RSR-Fenster oder beim Entladen die gelernten Tabellen |
 | C286 | A899 und Konzept 21, „Zusammengeführt“ (Stand 9319b8d4c): Ab Rang 8 ändere die Punktzahl die Erfahrung der Begleiter nicht | Widerrufen in A1254: Verglichen waren nur die Grundpunkte; mit Boni springt die Erfahrung je Wertungsstufe um rund 15 bis 25 % (37 Abrechnungen). |
+| C287 | A449 und Konzept 13, *Barriere* (Stand 1bfdb1fbf): Die Schadenszahl eines Treffers enthalte den Teil, den eine Barriere auffing | Widerrufen in A1281: Vier Treffer eines Mitschnitts trugen die Aussage. An 28 Mitschnitten fiel die Gesundheit in 6.208 teilweise geschluckten Treffern genau um den gemeldeten Betrag, in 8 weniger; ganz geschluckte melden null (5.638 zu 13). |

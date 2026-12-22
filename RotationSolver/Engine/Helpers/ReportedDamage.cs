@@ -50,6 +50,31 @@ internal static unsafe class ReportedDamage
 	}
 
 	/// <summary>
+	/// How long an entry may stay unconfirmed: the longest wait measured in this session, never below a GCD - a small early
+	/// maximum would end an entry before it lands.
+	/// </summary>
+	internal static long LongestWaitMs => Math.Max(_longestWaitMs, (long)TimeSpan.FromSeconds(DataCenter.DefaultGCDTotal).TotalMilliseconds);
+
+	/// <summary>Where the effect of <paramref name="sequence"/> stands in the client's list of <paramref name="who"/>.</summary>
+	internal static ReportState StateOf(IBattleChara who, uint sequence)
+	{
+		if (who.Address == nint.Zero)
+		{
+			return ReportState.Missing;
+		}
+
+		foreach (ref readonly var entry in who.Struct()->ActionEffectHandler.IncomingEffects)
+		{
+			if (entry.GlobalSequence == sequence)
+			{
+				return entry.TargetConfirmed ? ReportState.Confirmed : ReportState.Open;
+			}
+		}
+
+		return ReportState.Missing;
+	}
+
+	/// <summary>
 	/// Reads the client's list once per frame, on the game thread; the party's too where its list was read this frame
 	/// (<paramref name="party"/>), as an older one may name a member who is gone.
 	/// </summary>
@@ -163,8 +188,7 @@ internal static unsafe class ReportedDamage
 
 			var now = Environment.TickCount64;
 			long hp = who.CurrentHp;
-			// Never below a GCD: a small early maximum would end an entry before it lands.
-			var window = Math.Max(_longestWaitMs, (long)TimeSpan.FromSeconds(DataCenter.DefaultGCDTotal).TotalMilliseconds);
+			var window = LongestWaitMs;
 			_present.Clear();
 			foreach (ref readonly var entry in handler->IncomingEffects)
 			{
@@ -291,4 +315,17 @@ internal static unsafe class ReportedDamage
 
 		return sum;
 	}
+}
+
+/// <summary>Where a reported effect stands in the client's list (<see cref="ReportedDamage.StateOf"/>).</summary>
+internal enum ReportState
+{
+	/// <summary>Not in the list: not entered yet, or overwritten.</summary>
+	Missing,
+
+	/// <summary>Reported, its result still to come.</summary>
+	Open,
+
+	/// <summary>Its result has arrived.</summary>
+	Confirmed,
 }

@@ -1707,7 +1707,8 @@ Gegner eine Schätzung („Ungemessene Gegner“): die gemessene Gefahr seiner A
 gemessenen Gegner des Kampfs; hat noch kein Gegner getroffen und hat keine Art einen Wert, ordnet im Crucible das Blatt,
 sonst die LP in Punkten, wenigste zuerst. Seine eingestellte Zielart gilt dann nicht, auch ohne Option.
 - *Gefahr je Sekunde eines Gegners* (`EnemyDanger.Rate`): der Schaden, den er der Gruppe – ihm, den Mitgliedern und
-  seinem Begleiter – in diesem Kampf zugefügt hat, geteilt durch die Zeit seit seinem ersten Treffer (mindestens ein
+  seinem Begleiter – in diesem Kampf zugefügt hat, samt dem, was Barrieren davon schluckten (Konzept 13, „Der
+  geschluckte Teil eines Treffers“), geteilt durch die Zeit seit seinem ersten Treffer (mindestens ein
   GCD), Auto-Attacken eingeschlossen; dazu ein angekündigter Treffer, sofort: ein Zauber auf ihn oder einer, der ihn
   erreicht, mit seiner gelernten Größe (Tabelle gezielter Treffer, Flächentabelle), verteilt auf die Restzeit des
   Zaubers; bei einem Gegner, der andere Gegner heilt, dazu der Schaden, den die Geheilten in der gewonnenen Zeit machen:

@@ -335,6 +335,13 @@
   "match": "reported death: \\w+ (?:died|lived) after \\d{5,} ms"
  },
  {
+  "id": "absorbed-part-seen",
+  "archive": "A1281",
+  "kind": "present",
+  "situation": "(area cast .+ measured|tankbuster measured)",
+  "match": "[1-9]\\d*\\s?% (of max HP )?absorbed by a barrier"
+ },
+ {
   "id": "bell-follow-up-not-chosen",
   "archive": "A1207",
   "kind": "absent",

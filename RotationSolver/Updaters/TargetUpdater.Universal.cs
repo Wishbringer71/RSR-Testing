@@ -7,6 +7,14 @@ namespace RotationSolver.Updaters;
 
 internal static partial class TargetUpdater
 {
+	// What the game has reported and not yet applied: the damage on its way, and what barriers took of the hits applied
+	// since (concept 13, "Der geschluckte Teil eines Treffers", A1281).
+	private static void UpdateReportedDamage(bool party)
+	{
+		ReportedDamage.Update(party);
+		AbsorbedDamage.Update();
+	}
+
 	// Per enemy the provoke waits for: the member it turned to, and since when (A500). Per enemy since every action chooses
 	// among all of them (A612); one shared record would restart with each enemy read and never see a strike.
 	private static readonly Dictionary<ulong, (ulong Member, DateTime Since)> _provokeTurns = [];

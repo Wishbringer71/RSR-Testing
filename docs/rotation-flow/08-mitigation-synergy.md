@@ -637,8 +637,9 @@ Abklingzeit 180 s.
     nach dem vorigen kamen und die Glocke nicht auslösen – sie schaden der Gruppe ebenso. Gespeichert als Anteil seiner
     maximalen Gesundheit und ungemindert wie die Flächentabelle: jeder Treffer geteilt durch das, was die Minderung auf
     ihm und auf dem Angreifer beim Eintreffen nach den Wirktexten durchließ, und auf seine maximale Gesundheit ohne
-    Erhöhung umgerechnet (Konzept 13, „Antwort“, *Erwarteter Anteil*). Eine Minderung ohne Wert im Wirktext und eine Barriere
-    werden nicht herausgerechnet; der Wert liegt dann zu niedrig, bis eine Serie unter weniger Schutz ihn hebt.
+    Erhöhung umgerechnet (Konzept 13, „Antwort“, *Erwarteter Anteil*). Was eine Barriere
+    schluckte, zählt mit (Konzept 13, „Der geschluckte Teil eines Treffers“). Eine Minderung ohne Wert im Wirktext wird
+    nicht herausgerechnet; der Wert liegt dann zu niedrig, bis eine Serie unter weniger Schutz ihn hebt.
     Gelernt wird der Höchstwert über alle Sitzungen, nur steigend (`HitSeriesShareOnPlayer.json`, mit Schichten je
     Spielversion wie Anzahl und Abstand); übertrifft eine laufende Serie ihn, steigt er sofort, noch in der Serie. Der
     Rest einer laufenden Serie ist der gelernte Gesamtschaden weniger dem, was sie schon gebracht hat; der Rest einer
@@ -716,9 +717,9 @@ Abklingzeit 180 s.
   nur steigend; das erste Treffen lehrt. Eine Serie auf ihm allein zählt nicht – die Glocke heilt die Gruppe. Ein
   Treffer, den eine Barriere ganz schluckt, löst die Glocke nicht aus
   („The healing blossom will not heal if damage is entirely absorbed by barriers", Fan-Wiki consolegameswiki, gelesen
-  25.10.2026) und zählt deshalb nicht als Auslösung; `HitSeries` zählt ihn bisher doch (TODO,
-  „Trefferserie: ein ganz geschluckter Treffer zählt als Auslösung“). In den Gesamtschaden der Serie geht er ein: Ohne
-  die Barriere hätte er die Gruppe getroffen (*Die Menge der Serie*). Die meisten Serien in seinen Kämpfen sind Sofortaktionen ohne Wirkzeit, die die
+  25.10.2026) und zählt deshalb nicht als Auslösung: Das Spiel meldet ihn mit null, und `HitSeries` zählt nur Treffer mit
+  Betrag (A1281). In den Gesamtschaden der Serie geht er ein: Ohne die Barriere hätte er die Gruppe getroffen (*Die Menge
+  der Serie*). Die meisten Serien in seinen Kämpfen sind Sofortaktionen ohne Wirkzeit, die die
   Flächentabelle gar nicht misst (Konzept 13, „Serien kleiner Einschläge"); für sie bleibt der erste Treffer der
   früheste Zeitpunkt. Unter Stufe 90 gibt es die Glocke nicht (Job-Guide); dort ändert keine Regel zu ihr etwas.
 - *Erkennen und speichern* (seine Frage vom 25.10.2026, wie solche Mechaniken als anwendbar abgelegt werden): Das tut

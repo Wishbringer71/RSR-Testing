@@ -3402,6 +3402,26 @@
    "status": "exception",
    "loop": "A1276",
    "reason": "A share in percent, the unit of GetEffectiveHpPercent beside it: a conversion, no value of the game."
+  },
+  {
+   "file": "RotationSolver/Configuration/OtherConfiguration.cs",
+   "code": "private const int DamageMethod = 2;",
+   "values": [
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1281",
+   "reason": "Number of the measuring method of the learned damage tables, not a game value: raised by one when what a reading means changes, so an older reading confirms nothing."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/AbsorbedDamage.cs",
+   "code": "Share = absorbed / 100f;",
+   "values": [
+    "100"
+   ],
+   "status": "exception",
+   "loop": "A1281",
+   "reason": "Unit conversion, not a game value: the client gives a barrier in whole per cent of the maximum HP, the tables hold shares."
   }
  ]
 }

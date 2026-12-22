@@ -46,7 +46,7 @@ internal static partial class TargetUpdater
 		_lastAutoOnTargetTick = long.MinValue;
 		RefreshTargets();
 		// Damage reported and not yet taken, every frame, so its waits are measured in and out of combat (A617).
-		ReportedDamage.Update(true);
+		UpdateReportedDamage(true);
 	}
 
 	internal static void UpdateTargetsForAutoOn()
@@ -55,12 +55,12 @@ internal static partial class TargetUpdater
 		if (!DataCenter.InCombat && _lastAutoOnTargetTick != long.MinValue && now - _lastAutoOnTargetTick < AutoOnTargetIntervalMs)
 		{
 			// The player's own every frame here too, ahead of the throttle (A617).
-			ReportedDamage.Update(false);
+			UpdateReportedDamage(false);
 			return;
 		}
 
 		RefreshTargets();
-		ReportedDamage.Update(true);
+		UpdateReportedDamage(true);
 		_lastAutoOnTargetTick = now;
 	}
 

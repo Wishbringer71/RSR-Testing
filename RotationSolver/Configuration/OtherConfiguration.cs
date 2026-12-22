@@ -971,14 +971,18 @@ internal sealed partial class OtherConfiguration
 
 	// Declared before Files, which takes them: static fields start in the order they stand in a file. The method number
 	// is raised with every change to what a stored value means (concept 13, rule 1); 1 is the method since stage 1.
-	private static readonly RevisedStore<float> AreaRevision = new(nameof(HostileCastingAreaPotential), 1, Math.Max,
+	// The measuring method of the stores that hold damage: 2 since what a barrier took counts with the hit (concept 13, "Der
+	// geschluckte Teil eines Treffers", A1281). A reading of method 1 may be half the hit, so it protects and confirms nothing.
+	private const int DamageMethod = 2;
+
+	private static readonly RevisedStore<float> AreaRevision = new(nameof(HostileCastingAreaPotential), DamageMethod, Math.Max,
 		IsValidAreaShare, share => share, () => HostileCastingAreaPotential, null, "area table");
 
-	private static readonly RevisedStore<TankbusterReading> TankbusterRevision = new(nameof(TankbusterPotential), 1,
+	private static readonly RevisedStore<TankbusterReading> TankbusterRevision = new(nameof(TankbusterPotential), DamageMethod,
 		TankbusterReading.Higher, TankbusterReading.IsValid, reading => reading.Unmitigated > 0f ? reading.Unmitigated : null,
 		() => TankbusterPotential, TankbusterPotentialGate, "tankbuster table");
 
-	private static readonly RevisedStore<TankbusterReading> AimedHitRevision = new(nameof(AimedHitPotential), 1,
+	private static readonly RevisedStore<TankbusterReading> AimedHitRevision = new(nameof(AimedHitPotential), DamageMethod,
 		TankbusterReading.Higher, TankbusterReading.IsValid, reading => reading.Unmitigated > 0f ? reading.Unmitigated : null,
 		() => AimedHitPotential, AimedHitPotentialGate, "aimed hit table");
 
@@ -991,7 +995,7 @@ internal sealed partial class OtherConfiguration
 	private static readonly RevisedStore<int> HitSeriesGapRevision = new(nameof(HitSeriesGapOnPlayer), 1, Math.Max,
 		gap => gap > 0, gap => gap, () => HitSeriesGapOnPlayer, HitSeriesGate, "hit series gap");
 
-	private static readonly RevisedStore<float> HitSeriesShareRevision = new(nameof(HitSeriesShareOnPlayer), 1, Math.Max,
+	private static readonly RevisedStore<float> HitSeriesShareRevision = new(nameof(HitSeriesShareOnPlayer), DamageMethod, Math.Max,
 		share => float.IsFinite(share) && share > 0f, share => share, () => HitSeriesShareOnPlayer, HitSeriesGate,
 		"hit series damage");
 

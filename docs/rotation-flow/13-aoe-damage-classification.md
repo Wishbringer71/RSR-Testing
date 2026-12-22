@@ -131,8 +131,8 @@ einen abgeschalteten Baustein als unwirksamen gemeldet.
 | F9 | Sein Auftrag vom 04.10.2026: eine Tankbuster-Liste mit Auswertung im Spiel wie für Flächen, „beim speichern nicht die gleichen fehler“ (A258, A259) | Je Tankbuster-Cast liegen die Summe aller Treffer auf einen Tank, ungemindert und unter Verwundbarkeit getrennt, und die Dauer der Serie ab; kein Weg, auf dem die Flächentabelle Werte verlor, verliert sie hier | „Die Tankbuster-Tabelle“; „Die Werte und ihr Schutz“ | A259, A454 | `TankbusterPotential.json`; `DefenseTrace.log` „tankbuster measured: … stored“ |
 | F10 | Seine Präzisierungen zur Tabelle: Das Zurücksetzen der Liste lässt die Erfahrungswerte stehen (A99); verworfen wird von Hand, ohne Knopf im Spiel (A173) | „Reset AOE List“ und „Reset RSR Plugin Settings“ lassen die Werte; kein Knopf im Spiel löscht eine gelernte Tabelle | „Die Werte und ihr Schutz“ | A99, A173 | `HostileCastingAreaPotential.json` vor und nach „Reset AOE List“ |
 
-Meine Ableitungen aus F1: die Serie als ein Angriff (A349, A480), die Grenze bei der ganzen Gesundheit samt Barriere
-(A298), null ohne Barriere als Wert 0 (A366) und die Erkennung ohne Entscheidung (C72). Sie bestimmen, was als Anteil
+Meine Ableitungen aus F1: die Serie als ein Angriff (A349, A480), die Grenze bei der ganzen Gesundheit
+(A298), der geschluckte Teil eines Treffers als Teil seines Werts (A1281), null ohne Barriere als Wert 0 (A366) und die Erkennung ohne Entscheidung (C72). Sie bestimmen, was als Anteil
 abgelegt wird und wer ihn liest.
 
 Meine Ableitungen aus F9: die Serie eines Tankbusters als ein Treffer (A454), der Ausschluss von Treffern auf
@@ -1032,8 +1032,8 @@ nur steigen, und jeder Anstieg wirkt beim nächsten Verbrauch sofort; senken kan
 Versionswechsel (Abschnitt „Stufe 3: Senken nach Regel 5, 5b und gleichbleibendem Abfall“).
 
 **Gemessen wird nur ein Treffer, den das Mitglied überleben kann; abgelegt wird höchstens seine ganze
-Maximalgesundheit** (A298, `Watcher.TryAreaShare`). Ein Treffer, der die ganze Gesundheit samt der Barriere
-erreicht, die das Mitglied beim Treffer trägt, tötet aus voller Gesundheit, was immer Heilung und Minderung tun.
+Maximalgesundheit** (A298, `Watcher.NoteAreaHit`). Ein Treffer, dessen gemeldeter Betrag die ganze Gesundheit
+erreicht, tötet aus voller Gesundheit und durch jede stehende Barriere, was immer Heilung und Minderung tun.
 Er sagt nicht, wie hart der Cast die Gruppe trifft, sondern dass dieses Mitglied die Mechanik verfehlt hat.
 Belege aus seinen Protokollen: Megatod (#6090, Forgall) traf ihn ohne Debuff mit 941 % der Maximalgesundheit und
 mit Debuff 41 Sekunden später mit 10 % (DefenseTrace cf840808); Nekrotische Gefahr (#40646, Forschungsleiter
@@ -1043,16 +1043,13 @@ schadensfläche entsteht. heilung dagegen ist unmöglich." Gespeichert hielt der
 und jeder Leser nahm den Cast für einen tödlichen Raidwide: Vorausheilung, sobald jemandem Gesundheit fehlte,
 weichende Rückhaltungen, Minderung, und der Tankbuster-Plan zählte die Gruppe als tot. Ein solcher Treffer zählt
 weiter für die Aufnahme in die Liste und für „hat dich erreicht", nicht für den Anteil; `DefenseTrace.log` nennt
-ihn („hit beyond max HP and barrier … not measured"). Ein Treffer, den das Mitglied nur hinter seiner Barriere
+ihn („hit beyond max HP … not measured"). Ein Treffer, den das Mitglied nur hinter seiner Barriere
 überlebt, wird als ganze Maximalgesundheit abgelegt: Er nimmt ihm alles, was Heilung herstellen kann, und weil
 kein abgelegter Wert darüber liegt, erkennt das Laden einen älteren.
 
-- *Barriere:* gelesen, wenn der Effekt eintrifft. Das ist das Einrasten der Aktion; angerechnet wird der Schaden
-  danach (cactbot LogGuide, Zeile 37). Eine Barriere zählt, wenn sie in diesem Moment steht, eine danach gelegte
-  nicht (Community-Anleitungen, keine Spielquelle). Der Betrag des Spiels enthält den von ihr aufgefangenen Teil:
-  In seinen ACT-Mitschnitten vom 26.10.2026 tragen vier Treffer, die ganz in einer Barriere aufgingen, ihren vollen
-  Betrag, während die LP des Getroffenen gleich blieben und die Barriere um ihn fiel (Zeile 21 gegen Zeile 37 derselben
-  Sequenz; dazu teilweise aufgefangene mit einem Betrag über dem LP-Verlust, A449). Die Grenze ist damit genau.
+- *Barriere:* Der gemeldete Betrag ist der Teil hinter ihr (Abschnitt „Der geschluckte Teil eines Treffers“). Die Grenze
+  vergleicht ihn deshalb mit der Maximalgesundheit allein: Wer sie hinter seiner Barriere noch ganz verliert, stirbt aus
+  voller Gesundheit.
 - *Ein Cast, den niemand überlebt,* bleibt unbewertet, und unbewertet heißt mindern wie vor der Tabelle. Eine
   Kennzeichnung „Mechanik, nicht mindern" ist verworfen: Ein Raidwide, der alle nur mangels Minderung tötete,
   würde danach nicht mehr gemindert, tötete im nächsten Versuch wieder und würde nie gemessen.
@@ -1068,22 +1065,21 @@ kein abgelegter Wert darüber liegt, erkennt das Laden einen älteren.
 
 **Ein Schadenseintrag ohne Betrag wird nicht gemessen.** Der Lernpfad (`Watcher`) zählt einen Treffer für die
 Aufnahme, wenn `FullAmount(damageEffect) > 0 || (damageEffect.param0 & 6) == 6`; die zweite Hälfte zählt einen
-Treffer, bei dem kein Betrag ankam. Gemessen wird nur, wo ein Betrag ankam. *Die genaue Bedeutung dieses Flags ist hier
-nicht belegbar* und wird nicht behauptet — sicher ist nur, dass `value` dann nicht der Einschlag ist. Ein Treffer, den
-eine Barriere ganz auffängt, ist kein solcher Fall: Er trägt seinen vollen Betrag (Absatz „Gemessen wird nur ein
-Treffer, den das Mitglied überleben kann", Punkt „Barriere", A449) und wird gemessen wie jeder andere. Für die
+Treffer, bei dem kein Betrag ankam. Gemessen wird nur, wo Schaden ankam: an der Gesundheit oder an einer Barriere. *Die genaue Bedeutung dieses Flags
+ist hier nicht belegbar* und wird nicht behauptet — sicher ist nur, dass `value` dann nicht der Einschlag ist. Ein
+Treffer, den eine Barriere ganz auffängt, meldet null; sein Wert ist, was die Barriere beim Zufügen verliert (Abschnitt
+„Der geschluckte Teil eines Treffers“). Für die
 **Aufnahme** zählt ein Eintrag ohne Betrag weiter, wie Upstream es führt: mit dem Flag. Ein Mitglied unter
 Unverwundbarkeit trägt gar keinen Schadenseintrag, sondern die Effektart „unverwundbar"; es zählt für die Aufnahme als
 erreicht, ebenso Ausweichen und Widerstand (`Watcher.ReachedTarget`, A452). Sonst käme ein Raidwide, der landet,
 während ein Tank unter Hallowed Ground oder Superbolide steht, bei dieser Landung nicht in die Liste – ein Tankbuster,
 den ein Patch zur Fläche machte, bekäme beim nächsten Cast noch einmal den Tankbuster-Plan (sein zweiter Prüffall).
 
-**Null ohne Barriere ist kein Schaden** (A366). Trägt jedes erreichte Mitglied einen Schadenseintrag von null und keines
-eine Barriere (`GetObjectShield`), hat nichts den Treffer geschluckt: Die Aktion macht keinen Schaden. Eine gelistete,
-noch unbewertete Aktion bekommt dann den Wert 0 – ab zwei erreichten Mitgliedern, damit ein Einzelner nicht für die
-Gruppe spricht. Ungeschützt geschluckt wird nichts; Unverwundbarkeit, Ausweichen und Widerstand kommen als eigene
-Effektarten, nicht als Schadenseintrag. Auch eine Barriere macht aus einem Treffer keine Null (A449); die Bedingung
-„keine Barriere" lässt eine solche Aktion nur unbewertet, also gemindert, wo eine stand – die sichere Richtung. Anlass:
+**Null ohne Verlust ist kein Schaden** (A366, A1281). Trägt jedes erreichte Mitglied einen Schadenseintrag von null und
+verliert beim Zufügen keines einen Teil seiner Barriere, macht die Aktion keinen Schaden. Eine gelistete, noch
+unbewertete Aktion bekommt dann den Wert 0 – ab zwei erreichten Mitgliedern, damit ein Einzelner nicht für die Gruppe
+spricht. Unverwundbarkeit, Ausweichen und Widerstand kommen als eigene Effektarten, nicht als Schadenseintrag. Bleibt
+offen, ob eine Barriere fiel, bleibt die Aktion unbewertet, also gemindert – die sichere Richtung. Anlass:
 Impakt (#36794, Eliminator in Alexandria) traf am 25.10.2026 alle vier mit null und blieb unbewertet;
 „unbewertet heißt mindern" gab bei jedem Cast Linderung aus. Mit 0 ist es ein kleiner Cast, den
 „Skip mitigation for small area casts" auslässt; trifft er später mit Schaden, hebt die Höchstwertregel den Wert wie
@@ -1186,6 +1182,60 @@ ergäbe sonst „alles entfernt“ in der Änderungsdatei, und jeder spätere St
 Änderungsdatei wird als `.corrupt` beiseitegelegt; dann gilt die eingebaute Liste. Liegt beim Start noch die alte Datei
 mit der ganzen Liste, wird sie einmal übernommen: Seine Ergänzungen (auch aufgezeichnete Ids) bleiben, Entfernungen
 nicht, und die alte Datei wird gelöscht (Upstreams Migration).
+
+### Der geschluckte Teil eines Treffers
+
+**Der gemeldete Betrag eines Treffers ist, was hinter der Barriere übrig bleibt; gemessen wird der ganze Treffer.**
+Gegnerische Treffer auf Gruppenmitglieder in 28 Mitschnitten vom 01. bis 22.12.2026, die Meldung gegen das Zufügen
+derselben Sequenz (A1281): Fing eine Barriere einen Teil auf, fiel die Gesundheit in 6.208 Treffern genau um den
+gemeldeten Betrag, in 8 um den Betrag weniger der Barriere, 77 passen zu keinem von beiden. Fing sie alles auf, meldeten
+5.638 null und 13 ihren vollen Betrag. Der geschluckte Teil war im Median 45 % des Treffers, in jedem zehnten 85 % und
+mehr. Ohne ihn liegt ein gelernter Wert unter einer Heilergruppe mit Schilden bei der Hälfte des Treffers, und genau
+diese Messung sähe sauber aus: Sie dürfte Schutz einsparen und einen richtigen älteren Wert senken.
+
+- *Rechnung:* Barriere beim Eintreffen der Meldung, weniger dem, was früher gemeldete, noch offene Treffer davon nehmen,
+  weniger der Barriere nach dem Zufügen, nie unter null. Zugefügt ist ein Treffer, sobald der Client ihn in seiner Liste
+  gemeldeter Effekte bestätigt, der Eintrag nach dem ersten Sehen verschwindet oder die Gesundheit um den Betrag gefallen
+  ist (dieselbe Liste wie Konzept 07, „Der gemeldete Treffer“). Die Barriere zeigt das Spiel in ganzen Prozent der
+  maximalen Gesundheit; genauer ist der geschluckte Teil nicht.
+- *Gegenprobe:* 368 Treffer auf Mitglieder mit Barriere, je gegen die Mitglieder derselben Landung ohne Barriere
+  gehalten: Der gemeldete Betrag allein ergibt im Median 0,50 des Vergleichswerts, die Rechnung 0,98.
+- *Wer ihn mitzählt:* die Flächentabelle, die Tankbuster-Tabelle, die Tabelle gezielter Treffer, der Gesamtschaden einer
+  Trefferserie, die Gefahr je Gegner, der größte Treffer für das Tragen durch einen Heilung-über-Zeit-Effekt, der
+  Schadensstrom für The Blackest Night und der Tankwechsel („würde eine Wiederholung töten“). Die Anzahl einer Serie zählt
+  ihn nicht: Die Glocke löst ein ganz geschluckter Treffer nicht aus (Konzept 08, *Die Serie, wie die Glocke sie zählt*).
+  Bei seinen gemeldeten Werten bleiben der gemeldete tödliche Treffer (Konzept 09) und der größte Stoß im Crucible: Beide
+  fragen, was die Gesundheit verliert.
+- *Zeitpunkt:* Eine Landung, von der ein Teil noch offen ist, wird erst nach dem Zufügen abgelegt, im Median 0,62 s später,
+  Landungen derselben Aktion in ihrer Reihenfolge. Ein Leser sieht den Wert also beim nächsten Cast, wie bisher.
+- *Meldet ein Treffer null und verliert die Barriere dabei kein angezeigtes Prozent,* war er kleiner als die Anzeige: Er zählt
+  mit null. Nur ohne Barriere gilt eine gemeldete Null in einer Tankbuster-Serie als aufgehaltener Treffer.
+- *Bleibt ein Teil offen* – das Spiel bestätigt nicht innerhalb der längsten gemessenen Wartezeit, mindestens eines GCDs,
+  oder eine neue Barriere kam dazwischen (10 der 368) –, gilt, was die Barriere nachweislich verlor. Der Wert ist dann eine
+  Untergrenze: Die Fläche nimmt ihn als unsaubere Messung, die hebt und nichts bestätigt; die Tankbuster-Serie wird nicht
+  abgelegt.
+
+*Verworfen:* (0) nur der gemeldete Betrag: halbe Werte, die als sauber gelten. (1) Eine Messung unter Barriere
+auslassen: In 848 von 2.552 Flächenlandungen traf keine ein Mitglied ohne Barriere, und Tanks tragen beim Tankbuster fast
+immer eine; die Tabellen blieben dort leer, und die Rolle ohne Barriere entschiede, was gelernt wird. (2) Die Barriere beim
+Eintreffen ganz dazuzählen: in 740 von 7.936 Treffern zu viel, im Median 8 % der maximalen Gesundheit, und weil der
+Höchstwert bleibt, setzte je Aktion der eine Fehlgriff den Wert; ganz geschluckte Treffer blieben ungemessen. (3) Der
+gemeldete Betrag als unsaubere Untergrenze: spart nichts falsch ein, hält aber einen tödlichen Tankbuster unter Schilden
+für überlebbar, und die Unverwundbarkeit bliebe aus.
+
+*Bilanz:* Besser werden die Fälle, in denen heute zu wenig kommt – ein Raidwide, den die Gruppe beim Lernen hinter
+Schilden nahm, gilt nicht mehr als klein, und ein Tankbuster, der ohne Barriere tötet, zieht die Unverwundbarkeit.
+Schlechter: Alle bisherigen Werte der vier Schadenstabellen stammen aus dem alten Verfahren und gelten als übernommen
+(Messverfahren 2, Regel 4): Sie schützen weiter, sparen aber erst nach der nächsten sauberen Messung ein, je Aktion eine
+Landung mit vollem Schutz. Läuft eine Barriere in der Zeit zwischen Meldung und Zufügen von selbst ab, zählt sie als
+geschluckt; der Wert liegt dann zu hoch, die schützende Richtung.
+
+*Falsifikation.* Kein Defekt? Widerlegt an 6.208 zu 8. Option falsch? Die Rechnung hängt daran, dass der Client seine Liste
+auch für andere Mitglieder führt; das belegt nur der Quelltext von BossModReborn. Stimmt es nicht, bleibt jeder ihrer
+Treffer bis zur Frist offen und zählt mit dem, was die Barriere bis dahin verlor, als unsauber – zu niedrig wird nichts, was
+einspart. Ausgeliefert, und nichts ändert sich? Eine Gruppe ohne Schilde misst wie bisher. *Vorhersage:* In einer Sitzung
+mit Schilden steht in `DefenseTrace.log` „absorbed by a barrier“ mit einem Anteil über null, und „not confirmed“ bleibt die
+Ausnahme.
 
 ## Der Maßstab: der gemessene Anteil, mit belegter Obergrenze
 
@@ -1507,7 +1557,8 @@ gesicherten Weg wie die Flächentabelle.
   schon gesetzt hat, ist nicht belegt; die Ausnahme macht die Frage gegenstandslos.
 - **Null zählt nicht:** Ein Treffer ohne Schaden – Unverwundbarkeit, Ausweichen – sagt, dass etwas ihn aufhielt,
   nicht, dass er harmlos ist; eine Serie mit ihm wird nicht abgelegt (Absatz „Ein Tankbuster ist der Cast samt seiner
-  Treffer"). Eine Barriere gehört nicht dazu: Ein Treffer, den sie ganz auffängt, trägt seinen vollen Betrag (A449).
+  Treffer"). Meldet ein Treffer null, weil eine Barriere ihn ganz auffing, zählt, was sie dabei verlor (Abschnitt „Der
+  geschluckte Teil eines Treffers“).
 
 **Fehler nur nach unten:**
 - Eine Minderung, die kein Text beziffert (unverknüpfter Status, Merkmalswert unterhalb der Merkmalsstufe), wird nicht herausgerechnet.
@@ -1665,7 +1716,7 @@ ihrem Grund im Protokoll.
 
 ## Grenzen der Messung
 
-**Gemessen unter Minderung: zurückgerechnet, soweit die Wirktexte sie beziffern** (A441, `Watcher.TryAreaShare`). Der
+**Gemessen unter Minderung: zurückgerechnet, soweit die Wirktexte sie beziffern** (A441, `Watcher.NoteAreaHit`). Der
 Anteil eines Mitglieds wird durch das geteilt, was die Minderung beim Einschlag durchließ – auf ihm und auf dem Wirker
 nach Schadensart, mit den Werten der Tankbuster-Tabelle (`TankbusterTable.MitigationFactor`, `DefensiveValues`) –, auf
 seine maximalen LP ohne Erhöhung umgerechnet und höchstens als ganze Maximalgesundheit abgelegt. Gelesen wird er unter
@@ -1680,8 +1731,8 @@ es nur einzelne Status aufzählt; die Wirktextwerte der Tankbuster-Tabelle bezif
 nennt (A441).
 
 Was bleibt, korrigiert sich: Eine Minderung, die kein Wirktext beziffert, wird nicht herausgerechnet; der Wert fällt zu
-klein aus, und der nächste Treffer unter weniger davon hebt ihn. Eine Barriere braucht keine Rückrechnung
-(„Gemessen wird nur ein Treffer, den das Mitglied überleben kann“, *Barriere*). Eine Messung über der Stufe des Inhalts
+klein aus, und der nächste Treffer unter weniger davon hebt ihn. Was eine Barriere schluckte, kommt vor der
+Rückrechnung dazu (Abschnitt „Der geschluckte Teil eines Treffers“). Eine Messung über der Stufe des Inhalts
 wird nicht abgelegt (Abschnitt „Ohne Stufensynchronisation: nicht abgelegt“). Ein Wert ohne Eintrag in
 `OtherConfiguration.AreaPotentialUnmitigated` stammt aus dem Messverfahren ohne Rückrechnung: Er ist der Treffer, wie er
 ankam, oft unter Minderung, denn RSR mindert eine unbewertete Aktion, und ihre erste Messung ist deshalb meist
@@ -1714,7 +1765,7 @@ beantwortet, **ob** dieser Einschlag jemanden in Gefahr bringt. Prozentuale Mind
 großem Schaden am stärksten, also dort, wo die Rechnung sie auslöst.
 
 **Ein verfehlter, aber überlebbarer Treffer bewertet den Cast zu hoch.** Außen vor bleibt nur der Treffer, der die ganze
-Gesundheit samt Barriere erreicht (A298). Wer eine Mechanik verfehlt und überlebt – zu weit innen bei Nekrotische
+Gesundheit erreicht (A298). Wer eine Mechanik verfehlt und überlebt – zu weit innen bei Nekrotische
 Gefahr, deren Schaden zum Rand hin abfällt, oder zu nah am Einschlag von Bestialisches Brüllen, das BossModReborn als
 Raidwide und zugleich als Fläche von 25 Yalm um den Einschlag führt –, setzt den Anteil mit seinem Treffer; die Gruppe
 bekommt dann Vorausheilung und Minderung für einen Treffer, den ein gut Stehender nicht braucht. Fehlerrichtung sicher.
@@ -1888,12 +1939,14 @@ schlafbar macht, für immer gesperrt.
    zeigt den Preis, wenn das nicht geführt wird: Alte Flächenwerte wurden ein zweites Mal gemindert gelesen.
    A454 (die Treffer eines Casts als Summe statt jedes Treffers einzeln) ändert die Bedeutung ohne Entwertung: Ein
    alter Wert unter der Id eines Casts ist einer seiner Treffer, also eine Untergrenze, und die erste Serie hebt ihn.
+   A1281 (der geschluckte Teil zählt mit) entwertet als Bestätigung: Ein alter Wert kann unter einer Barriere gemessen
+   und halb so groß sein, ohne dass man es ihm ansieht.
 3. *Eine Änderung am Server ohne neue Clientversion:* von hier nicht erkennbar. Gedeckt nur in der Richtung, in der der
    Höchstwert sich selbst hebt.
 4. *Messfehler in einer Version, nach unten:* ein Stack mit mehr Teilenden als sonst, eine Minderung, die kein
    Wirktext beziffert. Eine Messung über der Stufe des Inhalts oder in einer Gruppe ohne Beschränkung wird nicht
-   abgelegt (A452, A466). Eine Barriere gehört nicht dazu: Die Schadenszahl enthält, was
-   sie auffing (A449).
+   abgelegt (A452, A466). Was eine Barriere auffing, zählt mit; bleibt es offen, ist die Messung unsauber oder entfällt
+   (Abschnitt „Der geschluckte Teil eines Treffers“).
 5. *Messfehler in einer Version, nach oben:* Schadensplus des Gegners (in der Tankbuster-Tabelle nicht abgelegt),
    Verwundbarkeit (dort getrennt geführt), eine verfehlte, aber überlebte Mechanik. Ein Treffer über der ganzen
    Gesundheit ist in der Flächentabelle ein Fehlschlag (A298), in der Tankbuster-Tabelle die gesuchte Auskunft.
@@ -1982,8 +2035,8 @@ Wert Schutz einsparen.
 
 **2. Eintrag.** Je Eintrag zwei Schichten, die laufende und die übernommene, je mit: Revision, höchster Messung, Zahl
 der Messungen, Zahl der sauberen Messungen, niedrigster und höchster sauberer Messung. *Sauber* heißt: ohne Schadensplus
-am Gegner und ohne Verwundbarkeit auf dem Gemessenen – beides verfälscht nach oben und weitet sonst die Streuung, an der
-Regel 5 die Varianten einer Aktion erkennt. Eine Barriere macht eine Messung nicht unsauber (A449); eine Messung ohne
+am Gegner, ohne Verwundbarkeit auf dem Gemessenen – beides verfälscht nach oben und weitet sonst die Streuung, an der
+Regel 5 die Varianten einer Aktion erkennt –, und ohne einen geschluckten Teil, der offen blieb. Eine Messung ohne
 Stufensynchronisation wird gar nicht abgelegt (Regel 8). Dazu ein dritter Platz für einen widerlegten Wert (gelöscht
 wird er nicht, nur nicht mehr gelesen) und der Name des Wirkenden (Blattzeile, für die Anzeige; den Aktionsspeichern,
 deren Schlüssel die Aktion ist, fehlt er, Abschnitt „Stufe 5: Anzeige (Regel 10)“). Mehr Schichten entstehen nicht: Ein
@@ -2183,7 +2236,8 @@ Dawntrail und folgende), verbunden; lesbar nur, wenn der Hauptteil aus Ziffern u
 Feld aus, das nach einer Verschiebung Fremdes liest – es hielte sonst jeden Patch für keinen. Ein Platz der
 Erweiterungen, der keine Version hält, bleibt außen vor: Der Hauptteil zeigt einen Patch auch allein, und ein
 ungenutzter Platz darf die Version nicht auf Dauer unlesbar machen.
-Messverfahren je Speicher: 1 ab Stufe 1. Werte der alten Datei tragen die Revision „unbekannt" (leere Spielversion,
+Messverfahren je Speicher: 1 ab Stufe 1; 2 für die vier Schadenstabellen (Fläche, Tankbuster, gezielte Treffer,
+Gesamtschaden der Trefferserie), seit der geschluckte Teil mitzählt (A1281). Werte der alten Datei tragen die Revision „unbekannt" (leere Spielversion,
 Verfahren 0).
 
 **Messung: jede, nicht nur eine Erhöhung.** Jeder Schreiber meldet
@@ -2986,7 +3040,8 @@ tödlich, und dort, wo eine Minderung ihn abgefangen hätte.
   Bearbeitung, nicht ihre Richtung. Einsparend ist nach einem Versionssprung ohnehin alles übernommen (Regel 4);
   schützend darf er nichts wegnehmen (Beispiel 2, die erste Unverwundbarkeit); hinzufügen könnte er nur eine
   Unverwundbarkeit auf Verdacht.
-- *Sauber heißt ohne Barriere:* widerlegt, die Schadenszahl enthält, was die Barriere auffing (A449).
+- *Sauber heißt ohne Barriere:* nicht nötig, weil der geschluckte Teil gemessen wird; in einer Gruppe mit Schilden
+  bestätigte sonst kaum eine Landung einen Wert (Abschnitt „Der geschluckte Teil eines Treffers“).
 - *Messung ohne Synchronisation ablegen und nur einsparend übergehen:* Begründung in Regel 8.
 - *Revision je Gebiet:* Das Spiel sagt nicht, welchen Inhalt ein Patch berührt.
 - *Ein Knopf „nach Patch neu prüfen":* Die Revision erkennt den Patch selbst (A173).
@@ -3010,10 +3065,9 @@ tödlich, und dort, wo eine Minderung ihn abgefangen hätte.
   Sprung je Start und hält alles im Zustand übernommen – schützend, und im Protokoll sichtbar. Im Spiel belegt (A475):
   Vor dem Login ist das Feld nicht lesbar, und die Tabellen laden ohne Version; jede Messung liest sie neu, nach dem
   Login ist sie lesbar, und Messungen gibt es erst im Spiel.
-- *„Der Beleg zur Barriere sind vier Treffer aus einem Abend."* Zutreffend; sie sind eindeutig – die LP blieben
-  unverändert, der gemeldete Betrag war nicht null –, und die teilweise aufgefangenen zeigen dasselbe. Irrt der
-  Beleg, fiele eine Messung unter Barriere zu klein aus: Das ist der Fehler, den Regel 5 mit ihrer Zahl und Streuung
-  ohnehin abfängt, und der Höchstwert hebt ihn mit dem nächsten Treffer ohne Barriere.
+- *„Der geschluckte Teil hängt an einer Liste des Clients, die für andere Mitglieder nur ein fremdes Werkzeug belegt."*
+  Zutreffend; führt der Client sie nicht, wird aus jeder solchen Messung eine unsaubere Untergrenze (Abschnitt „Der
+  geschluckte Teil eines Treffers“, *Falsifikation*), und nichts Falsches spart Schutz ein.
 - *„Ein Schlafversuch auf eine immune Art kostet einen Heil-GCD."* Nur wo kein Heilen fällig ist und niemand in
   Gefährdungsklasse 1 steht; sonst kostet er Schaden, nicht Leben.
 - *„Ein eigenes Format je Speicher ist viel Code; jeder Fehler darin gefährdet alle gelernten Werte."* Zutreffend; daher

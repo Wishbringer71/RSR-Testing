@@ -75,6 +75,22 @@ internal static partial class EnemyDanger
 		record.Last = DateTime.Now;
 	}
 
+	/// <summary>
+	/// What a barrier took of a hit already recorded, or the whole of one it swallowed (<paramref name="swallowed"/>), which
+	/// the game reported as zero (concept 13, "Der geschluckte Teil eines Treffers", A1281).
+	/// </summary>
+	internal static void AddAbsorbed(ulong source, uint amount, bool swallowed)
+	{
+		if (swallowed || !_bySource.TryGetValue(source, out var record))
+		{
+			RecordHit(source, amount);
+		}
+		else if (DataCenter.InCombat)
+		{
+			record.Damage += amount;
+		}
+	}
+
 	/// <summary>A674: the hostile targets of this update - each one with a record stands in the list now.</summary>
 	internal static void Seen(List<IBattleChara> hostiles)
 	{

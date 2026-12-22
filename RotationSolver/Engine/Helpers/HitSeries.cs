@@ -62,7 +62,7 @@ internal static class HitSeries
 	/// handler on the game thread.
 	/// </summary>
 	/// <param name="actionId">The enemy action.</param>
-	/// <param name="hitShare">The share of the player's maximum HP the hit took; zero when it did not damage him.</param>
+	/// <param name="hitShare">The share of the player's maximum HP the hit took; zero when it did not reach his health.</param>
 	/// <param name="unmitigatedShare">The same share unmitigated, as the area table stores a hit.</param>
 	/// <param name="damagedOthers">Whether it damaged at least one other party member.</param>
 	internal static void RecordHit(uint actionId, float hitShare, float unmitigatedShare, bool damagedOthers)
@@ -79,7 +79,13 @@ internal static class HitSeries
 		if (_open.TryGetValue(actionId, out var series))
 		{
 			series.Share += share;
-			if ((now - series.LastCounted).TotalSeconds >= TriggerSpacingSeconds)
+			if (series.Counted == 0)
+			{
+				// Opened by a hit a barrier swallowed: this is the first that triggers the bell.
+				series.Counted = 1;
+				series.LastCounted = now;
+			}
+			else if ((now - series.LastCounted).TotalSeconds >= TriggerSpacingSeconds)
 			{
 				var gap = now - series.LastCounted;
 				if (gap > series.LongestGap)
@@ -96,6 +102,34 @@ internal static class HitSeries
 		}
 
 		_open[actionId] = new Series { First = now, LastCounted = now, Counted = 1, Share = share };
+	}
+
+	/// <summary>
+	/// What the player's barrier took of a hit of <paramref name="actionId"/> that reached another member too, unmitigated
+	/// like the rest of the series' damage, once it is known (A1281). A hit swallowed whole triggers no bell and is not
+	/// counted, but its damage belongs to the series: without the barrier the party had taken it.
+	/// </summary>
+	/// <param name="actionId">The enemy action.</param>
+	/// <param name="at">When the hit was reported.</param>
+	/// <param name="unmitigatedShare">The absorbed share of his maximum HP, unmitigated.</param>
+	internal static void AddAbsorbed(uint actionId, DateTime at, float unmitigatedShare)
+	{
+		var window = Window;
+		if (unmitigatedShare <= 0f || window <= 0f)
+		{
+			return;
+		}
+
+		CloseEnded(DateTime.Now, window);
+		var share = Math.Min(1f, unmitigatedShare);
+		if (_open.TryGetValue(actionId, out var series))
+		{
+			series.Share += share;
+			Rise(actionId, series);
+			return;
+		}
+
+		_open[actionId] = new Series { First = at, LastCounted = at, Share = share };
 	}
 
 	// A rise in the middle of a series - more hits, a longer gap or more damage than the figures say - raises the figures at
