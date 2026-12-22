@@ -660,6 +660,7 @@ public static partial class ObjectHelper
 		threshold = 0f;
 		if ((DataCenter.IsInWindurst && StatusHelper.HasStatus(battleChara, false, StatusID.HpRecoveryDown))
 			|| battleChara.HasStatus(false, StatusHelper.HealingIneffectiveStatus)
+			|| battleChara.IsLostToReportedHit()
 			|| battleChara.IsHeldForDeathTrigger())
 		{
 			return false;

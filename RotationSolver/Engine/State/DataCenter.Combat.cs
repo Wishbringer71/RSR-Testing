@@ -76,7 +76,7 @@ internal static partial class DataCenter
 		if (!InEffectTime || !HealHP.TryGetValue(id, out var healedHp))
 		{
 			_lastHp[id] = member.CurrentHp;
-			return (float)member.CurrentHp / member.MaxHp;
+			return member.RatioAfterReportedDamage(member.CurrentHp);
 		}
 
 		var currentHp = member.CurrentHp;
@@ -88,12 +88,12 @@ internal static partial class DataCenter
 			{
 				_ = HealHP.Remove(id);
 				_lastHp[id] = currentHp;
-				return (float)currentHp / member.MaxHp;
+				return member.RatioAfterReportedDamage(currentHp);
 			}
 
 			_lastHp[id] = lastHp;
 
-			return Math.Min(1, (healedHp + currentHp) / (float)member.MaxHp);
+			return member.RatioAfterReportedDamage(healedHp + currentHp);
 		}
 
 		return (float)currentHp / member.MaxHp;

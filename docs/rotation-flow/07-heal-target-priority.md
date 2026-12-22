@@ -985,6 +985,49 @@ Strom trifft (Konzept 08, „Der Verbraucher: vorausberechnete Gesundheit statt 
 Schwellen das sind, die der Inhaltsrotationen eingeschlossen, wie weit jede vorausblickt und welche Gruppenwerte die
 Flächenschwellen lesen, trägt Konzept 08, „Der Verbraucher: vorausberechnete Gesundheit statt zweiter Mechanismus“.
 
+### Der gemeldete Treffer
+
+**Sachstand** (A1276). Das Spiel meldet einen Treffer im Median 0,62 s, bevor die LP fallen (33.551 Treffer auf Mitglieder,
+26 Mitschnitte vom 01. bis 22.12.2026; 5. bis 95. Perzentil 0,26 bis 1,42 s). Die Heilung rechnet ihn ein, sobald er
+gemeldet ist: Ihre Gesundheit eines Mitglieds ist die angezeigte, plus die eigene Heilung im Flug, minus der gemeldete,
+noch nicht zugefügte Schaden (`GetPartyMemberHPRatio`, `ReportedDamage`). Das gehört zu „Heal ahead of incoming damage“;
+mit der Option aus zählt die angezeigte. Den Eintrag selbst – wann er beginnt, endet und warum die Barriere schon
+abgezogen ist – trägt Konzept 09, „Ein gemeldeter Treffer, der tötet“.
+- *Warum er zählt:* Ein gemeldeter Treffer ist keine Vorhersage. Von 34.089 Meldungen auf Mitglieder blieben 434 (1,3 %)
+  ohne Bestätigung. Die Vorausschau über den Verlauf sieht ihn erst, wenn die LP gefallen sind.
+- *Tötet er* – erreicht er die LP –, sind zwei Fälle zu trennen:
+  - *Er erreicht die maximalen LP:* Keine Heilung hält das Mitglied; 177 von 179 starben. RSR behandelt es wie einen Toten:
+    kein Heilziel, keine kritische Klasse, kein Anteil am Gruppenwert (`IsLostToReportedHit`).
+  - *Er liegt darunter:* 48 von 178 überlebten. Eine Heilung ohne Wirkzeit landet nach 0,53 s (Afflatus Solace,
+    Tetragrammaton) oder 0,62 s (Benediktion). Im Augenblick der Meldung gedrückt, kommt sie in 71 oder 64 % der tödlichen
+    Treffer vor dem Schaden an, nach 0,1 s in 46 oder 31 %, nach 0,2 s in 34 oder 22 %. Das Mitglied steht deshalb für
+    sofortige Heilungen an der Spitze; eine Heilung mit Wirkzeit nimmt es nicht als Ziel (`FallsToReportedHit`), weil sie
+    nach dem Treffer landet und das Spiel sie mit dem Tod des Ziels abbricht.
+  - Ein Mitglied unter einer Unverwundbarkeit ist weder das eine noch das andere.
+- *Der letzte Ausweg* liest einen tödlichen gemeldeten Treffer als den nächsten Schaden: Was fehlt, ist sein Überschuss samt
+  der Linie der kritischen Klasse. Deckt Tetragrammaton oder das Gegenstück des Jobs ihn, geht es zuerst; es ist billiger
+  und landet 0,09 s früher als Benediktion. Stirbt das Mitglied trotzdem, zählt das nicht als Fehlschlag der günstigeren
+  Heilung: Sie kam zu spät, nicht zu klein (`CoveredBy`).
+- *Ausgeschlossen:*
+  - Nichts tun: Jede Heilung nach einem Treffer beginnt um die 0,62 s später; beginnt in dieser Zeit ein GCD – bei 2,5 s in
+    einem von vier Fällen –, kommt sie einen ganzen GCD später. In den Mitschnitten gingen 15 eigene Heilungen an ein
+    Mitglied nach einem gemeldeten tödlichen Treffer, 10 davon umsonst, darunter Benediktionen.
+  - Das Mitglied ab einem Alter der Meldung aufgeben: verlangt eine feste Zahl, und selbst nach 0,5 s kommt eine Heilung noch
+    in 12 % rechtzeitig. Eine vergebliche Tetragrammaton kostet 60 s Abklingzeit, ein Toter eine Wiederbelebung und die
+    Schwäche danach.
+  - Die Frist je Aktion lernen: Innerhalb derselben Aktion streut sie um 0,27 s (Median der Spanne vom 10. zum 90.
+    Perzentil), so viel wie der Unterschied, den sie entscheiden sollte.
+- *Falsifikation:* Kein Defekt? Die 10 vergeblichen Heilungen widerlegen es. Option falsch, weil eine fremde Heilung dem
+  Treffer zuvorkommt? Dann fällt eine Heilung zu viel; der Schaden kommt trotzdem. Nichts ändert sich? Bei einem Treffer, der
+  niemanden unter eine Schwelle bringt, stimmt das; sonst beginnt die Heilung mit der Meldung.
+- *Preis:* Ein nie bestätigter Eintrag senkt die Gesundheit bis zu einem GCD, höchstens bis zur längsten gemessenen
+  Wartezeit, und kann eine Heilung zu viel auslösen.
+- *Tragende Annahme:* Der Client führt die Meldungen für jedes Mitglied wie für den Spieler, samt der Bestätigung.
+  BossModReborn liest sie so (`WorldStateGameSync`, e5bdd0b6d, Werkzeugquelle). Ohne die Bestätigung endet der Eintrag, wenn
+  die LP um ihn gefallen sind. Lauf, der es prüft: „reported death“ in `DefenseTrace.log`.
+- *Messmittel:* Je tödlich gemeldetem Treffer auf ein Mitglied eine Zeile mit Rolle, Schaden und LP und eine mit dem Ausgang
+  und der Zeit bis dahin.
+
 ## Die Zielüberschreibung hebt die ganze Rangfolge auf
 
 **Die ganze Rangfolge gilt nur, solange eine Aktion `FindHealTarget` überhaupt erreicht.** Ein

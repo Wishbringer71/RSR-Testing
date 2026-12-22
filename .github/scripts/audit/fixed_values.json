@@ -3392,6 +3392,16 @@
    "status": "exception",
    "loop": "A1267",
    "reason": "The game states neither the count nor the immunity; after a landed stun of 1 s, the third of Holy's, 1,579 of 1,581 further hits over 26 logs were resisted, and The Balance sums the chain to 4 + 2 + 1 s. A stun that lands all the same starts the count anew."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/ObjectHelper.HealTarget.cs",
+   "code": ": battleChara.GetEffectiveHpAfterReport() * 100f / battleChara.MaxHp;",
+   "values": [
+    "100"
+   ],
+   "status": "exception",
+   "loop": "A1276",
+   "reason": "A share in percent, the unit of GetEffectiveHpPercent beside it: a conversion, no value of the game."
   }
  ]
 }

@@ -148,9 +148,16 @@ internal static partial class DataCenter
 		castLandsIn = -1f;
 		_lastResortRelied.Clear();
 		_lastResortUnlisted = default;
-		if (member == null || member.IsDead || member.MaxHp == 0)
+		if (member == null || member.IsDead || member.MaxHp == 0 || member.IsLostToReportedHit())
 		{
 			return false;
+		}
+
+		// A reported hit that reaches his health is the next damage, of known size (concept 07, "Der gemeldete Treffer").
+		if (member.FallsToReportedHit())
+		{
+			deficit = Service.Config.HealthForDyingTanks + ((member.ReportedLoss() - member.CurrentHp) / (float)member.MaxHp);
+			return true;
 		}
 
 		var reach = DefaultGCDRemain + DefaultGCDTotal;

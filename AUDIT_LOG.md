@@ -39987,6 +39987,24 @@ Schaden einstecken muss. Konzept 21, K8, *Stärkung nur, wo sie wirkt* (Z63); Ko
   ändert sich – ohne Barriere und nach einem Treffer mit langer Wartezeit stimmt das; unter Barriere greift sie nun.
 - *Prüfgrad:* Messung an Mitschnitten, Compile, Prüfskripte; im Spiel nicht beobachtet.
 
+### A1276 · Die Heilung rechnet den gemeldeten Schaden der Gruppe ein (22.12.2026)
+
+- *Lage:* Das Spiel meldet einen Treffer im Median 0,62 s, bevor die LP fallen (33.551 Treffer, 26 Mitschnitte vom
+  01. bis 22.12.2026). RSR las die Meldung nur für die Unverwundbarkeit des Tanks. Heilungen begannen erst mit dem Fall der
+  LP, und zehn eigene Heilungen, darunter Benediktionen, gingen an Mitglieder, die laut Meldung schon verloren waren.
+- *Jetzt:* `ReportedDamage` liest die Liste jedes Gruppenmitglieds. Unter „Heal ahead of incoming damage“ ist die
+  Gesundheit eines Mitglieds die angezeigte, plus eigene Heilung im Flug, minus Gemeldetes. Erreicht das Gemeldete die
+  maximalen LP (177 von 179 starben), bekommt das Mitglied keine Heilung. Darunter steht es für sofortige Heilungen an der
+  Spitze, eine mit Wirkzeit nimmt es nicht als Ziel. Der letzte Ausweg liest den Treffer als den nächsten Schaden; eine
+  günstigere Heilung, die zu spät kommt, gilt nicht als zu klein.
+- *Ausgeschlossen:* Nullvariante, Aufgabe ab einem Alter der Meldung, gelernte Frist je Aktion; Gründe und Werte: Konzept
+  07, „Der gemeldete Treffer“.
+- *Grenze:* 48 von 178 überlebten einen gemeldeten tödlichen Treffer unter ihren maximalen LP; wie viele RSR mehr rettet, ist
+  unbelegt. Dass der Client die Liste für fremde Mitglieder samt Bestätigung führt, belegt nur BossModReborns Quelltext.
+- *Prüfgrad:* Messung an Mitschnitten, Compile, Prüfskripte; im Spiel nicht beobachtet, von keinem zweiten Prüfer gelesen.
+- *Vorhersage:* `party-reported-death-seen`: In einer Sitzung mit gemessener Wartezeit steht „reported death: <Schaden> on
+  <Job> at …“. `reported-death-ends`: Kein Ausgang nach 10 s oder mehr; sonst endet ein Eintrag nicht.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

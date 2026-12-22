@@ -1188,7 +1188,7 @@ Notschwelle „Use invulnerability below this HP" bleiben, wie sie sind.
   Sequenz) lagen dazwischen im Median 0,58 s, bei 95 % höchstens 1,34 s, kürzest 0,18 s, längstens 3,6 s. Der Client
   führt die gemeldeten Treffer je Charakter (`BattleChara.ActionEffectHandler.IncomingEffects`, 32 Plätze;
   `TargetConfirmed`, sobald das Ergebnis eintrifft; ClientStructs 0adb2e5, 06.11.2026, Werkzeugquelle). RSR liest dort
-  die Einträge auf dem Spieler (`ReportedDamage`): Schaden, geblockter und parierter Schaden, nicht der auf die Quelle
+  die Einträge auf dem Spieler und auf jedem Gruppenmitglied (`ReportedDamage`): Schaden, geblockter und parierter Schaden, nicht der auf die Quelle
   zurückfallende Teil; große Werte wie ECommons (`Damage`, mit dem Multiplikator).
 - *Die Meldung nennt den Schaden nach Abzug der Barriere:* An 4.765 Treffern auf Mitglieder mit laufender Barriere
   (26 Mitschnitte, 01.–22.12.2026) fielen beim Zufügen in 4.580 die LP allein um den gemeldeten Wert, in 34 LP und Barriere
@@ -1248,7 +1248,8 @@ Notschwelle „Use invulnerability below this HP" bleiben, wie sie sind.
   wenn die gemessene längste Wartezeit wächst.
 - *Universell:* Die Regel steht für die Rolle Tank an einer Stelle; jede Unverwundbarkeit ist die des Jobs
   (`Invulnerability`). Andere Rollen haben keine Unverwundbarkeit; ihre sofortige Selbstheilung (Second Wind)
-  oder ein eigener Schild kommt so spät an wie bei den Tanks.
+  oder ein eigener Schild kommt so spät an wie bei den Tanks. Was die Heilung der Gruppe aus der Meldung liest, steht in
+  Konzept 07, „Der gemeldete Treffer“.
 
 ## Krieger: Urimpuls für sich oder Urflackern für andere
 

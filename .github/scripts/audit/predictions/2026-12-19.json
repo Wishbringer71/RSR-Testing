@@ -321,6 +321,20 @@
   "match": "crucible shop: row \\d+, a trade, finds no slot free"
  },
  {
+  "id": "party-reported-death-seen",
+  "archive": "A1276",
+  "kind": "present",
+  "situation": "reported damage: the longest wait",
+  "match": "reported death: \\d+ on \\w+ at \\d+ of \\d+ HP"
+ },
+ {
+  "id": "reported-death-ends",
+  "archive": "A1276",
+  "kind": "absent",
+  "situation": "reported death: ",
+  "match": "reported death: \\w+ (?:died|lived) after \\d{5,} ms"
+ },
+ {
   "id": "bell-follow-up-not-chosen",
   "archive": "A1207",
   "kind": "absent",

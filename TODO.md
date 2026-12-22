@@ -408,16 +408,6 @@ Konzept 03, „Die korrigierte Restzeit der Gruppe“.
 
 ## Offene Arbeit
 
-### Gemeldeter Schaden der Gruppe: Heilung liest die angezeigte Gesundheit · N
-
-Ein Treffer auf ein Mitglied ist im Median 0,58 s vor dem Fall seiner angezeigten Gesundheit gemeldet; RSR liest die
-Meldung nur für den Spieler selbst. Die Heilung kommt um diese Zeit später, und Benediktion oder eine Lilie gehen an
-Mitglieder, die laut Meldung schon verloren sind (26 Mitschnitte: 15 Heilungen nach einem gemeldeten tödlichen Treffer,
-5 davon retteten, 10 nicht).
-Ort: `GetPartyMemberHPRatio`, `ReportedDamage`.
-Nächster Schritt: Loop in Konzept 09, dann Code.
-Konzept 09, „Ein gemeldeter Treffer, der tötet“.
-
 ### Dunkelritter: Edge of Shadow gibt MP erst ab der festen Schwelle 8500 frei · N
 
 Außerhalb des Bursts und ohne Dark Arts geht Edge of Shadow erst ab 8500 MP; die Zahl hat keine Herleitung aus dem Spiel.

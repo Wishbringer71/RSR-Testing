@@ -658,7 +658,8 @@ public partial struct ActionTargetInfo
 				// flag is out of this action's range, the bearer is the only candidate left.
 				//
 				// The self short-cut below bypasses this set and carries the same check of its own.
-				if (o.IsHeldForDeathTrigger())
+				// A member the reported hit takes whatever is healed (concept 07, A1276) stays out here for the same reason.
+				if (o.IsHeldForDeathTrigger() || o.IsLostToReportedHit())
 				{
 					continue;
 				}

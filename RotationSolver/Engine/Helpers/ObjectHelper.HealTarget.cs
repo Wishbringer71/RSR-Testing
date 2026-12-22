@@ -40,6 +40,7 @@ public static partial class ObjectHelper
 	internal static bool IsInCriticalClass(this IBattleChara battleChara, bool unprotected)
 	{
 		return unprotected
+			&& !battleChara.IsLostToReportedHit()
 			&& battleChara.GetForecastEffectiveHpPercent() <= Service.Config.HealthForDyingTanks * 100f;
 	}
 
@@ -48,7 +49,10 @@ public static partial class ObjectHelper
 	/// </summary>
 	internal static int GetForecastEffectiveHpPercent(this IBattleChara battleChara)
 	{
-		return (int)(battleChara.GetEffectiveHpPercent() * battleChara.GetForecastSurvivingShare());
+		var percent = battleChara.ReportedLoss() == 0 || battleChara.MaxHp == 0
+			? battleChara.GetEffectiveHpPercent()
+			: battleChara.GetEffectiveHpAfterReport() * 100f / battleChara.MaxHp;
+		return (int)(percent * battleChara.GetForecastSurvivingShare());
 	}
 
 	/// <summary>

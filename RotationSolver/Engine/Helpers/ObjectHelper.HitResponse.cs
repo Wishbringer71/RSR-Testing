@@ -173,7 +173,12 @@ public static partial class ObjectHelper
 			return false;
 		}
 
-		LastResortHeal.NoteCovered(member, heal.ID, cover, shortfall);
+		// Against a hit already reported it can come too late, which says nothing about its size (concept 07, A1276).
+		if (!member.FallsToReportedHit())
+		{
+			LastResortHeal.NoteCovered(member, heal.ID, cover, shortfall);
+		}
+
 		return true;
 	}
 
@@ -220,6 +225,6 @@ public static partial class ObjectHelper
 	/// </summary>
 	internal static uint GetForecastEffectiveHp(this IBattleChara battleChara, bool instant = false)
 	{
-		return (uint)(battleChara.GetEffectiveHp() * battleChara.GetForecastSurvivingShare(instant));
+		return (uint)(battleChara.GetEffectiveHpAfterReport() * battleChara.GetForecastSurvivingShare(instant));
 	}
 }

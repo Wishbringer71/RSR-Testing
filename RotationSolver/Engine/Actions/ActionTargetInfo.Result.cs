@@ -146,7 +146,7 @@ public partial struct ActionTargetInfo
 			var anyInNeed = false;
 			foreach (var member in inRadius)
 			{
-				if (member.IsHeldForDeathTrigger() || member.WalkingDeadCarriedBySelfHeal(out _))
+				if (member.IsHeldForDeathTrigger() || member.IsLostToReportedHit() || member.WalkingDeadCarriedBySelfHeal(out _))
 				{
 					continue;
 				}
@@ -188,6 +188,12 @@ public partial struct ActionTargetInfo
 		if (type == TargetType.Heal && canTargets is List<IBattleChara> healCandidates && !GrantsSingleHot())
 		{
 			_ = healCandidates.RemoveAll(member => member.WalkingDeadCarriedBySelfHeal(out _));
+		}
+
+		// A heal with a cast lands after the hit already reported and is broken off by the target's death (concept 07, A1276).
+		if (type == TargetType.Heal && canTargets is List<IBattleChara> livingPast && action.Info.CastTime > 0f)
+		{
+			_ = livingPast.RemoveAll(static member => member.FallsToReportedHit());
 		}
 
 		if (canTargets == null || canAffects == null)

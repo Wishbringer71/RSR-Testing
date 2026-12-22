@@ -354,3 +354,6 @@ What this release changes in the fight. For the whole distance from upstream, se
   the first has landed.
 - **Tank invulnerability against reported damage** now fires behind a barrier too. The game reports what the barrier leaves of
   a hit, so the damage is held against HP alone.
+- **Healing reads damage the game has already reported.** Under `Heal ahead of incoming damage`, a member's HP counts the hits
+  reported and not yet taken, a median 0.6 s earlier than the HP bar. A member hit for more than his maximum HP gets no heal
+  spent on him; one about to fall gets instant heals first and none with a cast.
