@@ -174,7 +174,8 @@ public partial class BeastmasterRotation
 	}
 
 	/// <summary>
-	/// A1009: the pieces that never stand to be dropped or sold - a second life, cover against a status of the board's fights,
+	/// A1009: the pieces that never stand to be dropped or sold - a second life, cover against a status of the board's fights
+	/// that takes control or kills,
 	/// Reraise and Sandstill: the shop's steps 1, 2 and 4.
 	/// </summary>
 	private static bool KeptPiece(ushort id, HashSet<uint> harms)

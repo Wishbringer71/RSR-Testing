@@ -559,7 +559,7 @@ public partial class BeastmasterRotation
 
 	/// <summary>
 	/// A1061: whether a piece can still act in the final fight - gear while worn, an item that heals, protects or raises HP
-	/// in a fight. Not a cure or serum (a kept one is never in the pool: the board inflicts its status), a smoke bomb, the
+	/// in a fight. Not a cure or serum (one the scale gives a worth is never in the pool), a smoke bomb, the
 	/// Blessed Horn (between fights only), or an item for tokens or spoils.
 	/// </summary>
 	private static bool ActsInFinalFight(ushort id, bool gear)
@@ -946,7 +946,7 @@ public partial class BeastmasterRotation
 	/// K10 (A569, A570): the purchases, safety first, while tokens and slots last: a second life while none is held; cover
 	/// against each status of the board's fights that ends in death; protective and healing gear by the HP the player comes
 	/// out with from a stretch of fights that ends with the heaviest; cover against the other statuses of the board's fights
-	/// that cost safety; healing items, the strongest first; protective items. Never feed, never gear that inflicts a status
+	/// that take control; healing items, the strongest first; protective items. Never feed, never gear that inflicts a status
 	/// on its bearer, nothing for damage.
 	/// </summary>
 	private static unsafe void RecommendPurchases(ReaderXBMContentsItemShop reader, List<ReaderXBMContentsItemShop.StockEntry> stock)
@@ -1447,8 +1447,9 @@ public partial class BeastmasterRotation
 			return picks;
 		}
 
-		// 4 (A659: before the HP scale). Against each other status of the board's fights that costs safety - control, actions
-		// prevented, damage over time: what HP and mitigation do not stop; the scale weighs only HP.
+		// 4 (A659: before the HP scale). Against each other status of the board's fights that takes control: what HP and
+		// mitigation do not stop; the scale weighs only HP. A1255: Paralysis costs tenths of a second a fight and is bought
+		// against by nothing; Poison is weighed on the scale.
 		CoverStatuses(false);
 
 		// A1011, A1012 (review M1): the last shop's points come after a second life and the covers of steps 2 and 4.
@@ -2078,7 +2079,7 @@ public partial class BeastmasterRotation
 
 	/// <summary>
 	/// The load of the board's fights for <paramref name="owned"/> (K10 step 3), from their enemies' sheet strength against
-	/// intelligence - every fight of the Crucible while the board is not known -, and the statuses that cost safety in the
+	/// intelligence - every fight of the Crucible while the board is not known -, and the statuses that take control or kill in the
 	/// fights still reachable on the way (A1011: a serum against the Catoblepas of fight 17 was kept on a way without it); all
 	/// of the board's while the way is not read.
 	/// </summary>
@@ -2103,7 +2104,7 @@ public partial class BeastmasterRotation
 
 			if (ahead is not { Count: > 0 } || ahead.Contains(fight))
 			{
-				harms.UnionWith(CrucibleBoard.HarmsOf(fight));
+				harms.UnionWith(CrucibleBoard.DangersOf(fight));
 			}
 		}
 
@@ -2367,7 +2368,13 @@ public partial class BeastmasterRotation
 						+ $"at {_valuePerToken:P2} a token: ~{bought:P0}");
 				}
 
-				var value = prevented + healing + curing + healingEnabled + extended + restHealing + escaped + bought;
+				var poison = GearResistsAilment(piece, PoisonName) && !CoversPoison(owned, heldItems) ? PoisonAhead() : 0f;
+				if (poison > 0f)
+				{
+					parts.Add($"keeps poison off you: ~{poison:P0} on the way");
+				}
+
+				var value = prevented + healing + curing + healingEnabled + extended + restHealing + escaped + bought + poison;
 				if (value <= 0f)
 				{
 					parts.Add(now.Mean <= 0f && now.Heavy <= 0f
@@ -2412,6 +2419,13 @@ public partial class BeastmasterRotation
 				var spares = item.Kind == CrucibleItemKind.Escape && bombsHeld < enemyLoads.Count ? enemyLoads[bombsHeld] : 0f;
 				var value = heals > 0f ? Math.Min(full, healLine) : protects > 0f ? Math.Min(protects, guardLine)
 					: restores > 0f ? restores : spares > 0f ? Math.Min(spares, spareLine) : gives;
+				// A1255: a serum against poison keeps one fight's off; an antidote heals in a fight that poisons you.
+				var ward = value > 0f ? 0f
+					: item.Kind == CrucibleItemKind.ResistAilment && PoisonName.Contains(item.Status, StringComparison.OrdinalIgnoreCase)
+						&& item.Status.Length > 0 && !CoversPoison(owned, heldItems) ? Math.Min(PoisonShare, PoisonAhead())
+					: item.Kind == CrucibleItemKind.CurePoison && !HoldsKind(heldItems, CrucibleItemKind.CurePoison) && PoisonAhead() > 0f
+						? Math.Min(item.Value * (1f + now.Recovery), healLine) : 0f;
+				value += ward;
 				var lasting = seconds < double.MaxValue ? $" for {seconds:0} s" : string.Empty;
 				result.Add((row, id, value, heals > 0f
 					? (value < full
@@ -2434,6 +2448,8 @@ public partial class BeastmasterRotation
 						CrucibleItemKind.Escape => spares > 0f
 							? $"flee the heaviest enemy fight on the way that no smoke bomb you hold covers (the way window names it): ~{value:P0}"
 							: "no enemy fight left on the way that the smoke bombs you hold do not cover",
+						CrucibleItemKind.ResistAilment when ward > 0f => $"keeps the poison of a fight on the way off you: ~{ward:P0}",
+						CrucibleItemKind.CurePoison when ward > 0f => $"cures the poison of a fight on the way and heals ~{ward:P0}",
 						_ => $"no HP on this scale ({item.Kind.ToString().ToLowerInvariant()})",
 					}));
 			}
@@ -2497,6 +2513,63 @@ public partial class BeastmasterRotation
 		var heavyMagic = taken * load.HeavyMagic * magic / hp;
 		return (taken * ((load.Physical * physical) + (load.Magic * magic) + load.Other) / hp,
 			heavyPhysical + heavyMagic + (taken * load.HeavyOther / hp), heavyPhysical, heavyMagic, recovery);
+	}
+
+	// A1255: the share of the player's maximum HP the poison of a fight whose enemies inflict it takes: 5.2 % on average over 24
+	// fights with Keimling-Ebenbild, 2.6 % over 30 with Borgny. Measured from the logs, not a game value.
+	private const float PoisonShare = 0.04f;
+	private const string PoisonName = "Poison";
+
+	// The poison on the way that meets the most fights inflicting it, as a share of the player's maximum HP; 0 while no way is read.
+	private static float PoisonAhead()
+	{
+		return CrucibleRoute.WorstAhead(false, static battle =>
+		{
+			foreach (var harm in CrucibleBoard.HarmsOf(battle))
+			{
+				if (StatusName(harm).Contains(PoisonName, StringComparison.OrdinalIgnoreCase))
+				{
+					return PoisonShare;
+				}
+			}
+
+			return 0f;
+		}) ?? 0f;
+	}
+
+	private static bool CoversPoison(List<CrucibleGear> gear, List<ushort> heldItems)
+	{
+		foreach (var piece in gear)
+		{
+			if (GearResistsAilment(piece, PoisonName))
+			{
+				return true;
+			}
+		}
+
+		foreach (var id in heldItems)
+		{
+			if (CrucibleItems.TryGetValue(id, out var item) && item.Kind == CrucibleItemKind.ResistAilment && item.Status.Length > 0
+				&& PoisonName.Contains(item.Status, StringComparison.OrdinalIgnoreCase))
+			{
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	private static bool HoldsKind(List<ushort> heldItems, CrucibleItemKind kind)
+	{
+		foreach (var id in heldItems)
+		{
+			if (CrucibleItems.TryGetValue(id, out var item) && item.Kind == kind)
+			{
+				return true;
+			}
+		}
+
+		return false;
 	}
 
 	// What a piece of gear does that the scale does not measure, from its English effect text: a stat of its own name other

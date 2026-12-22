@@ -1025,8 +1025,7 @@ public partial class BeastmasterRotation
 		return slot;
 	}
 
-	// 8: the serum that names a status of the fight not yet covered in it - every status the shop buys a serum against
-	// (HarmsOf: also those that only cost safety, A1011: Guttler's Thunderbolt paralysed him with the Antiparalysis Soul
+	// 8: the serum that names a status of the fight not yet covered in it (HarmsOf: also those that only cost safety, A1011: Guttler's Thunderbolt paralysed him with the Antiparalysis Soul
 	// Serum held, as Paralysis locks nothing for good) -, else the Beast Remedy Kit while no Auto-remedy stands and a
 	// dangerous status is left that it was not seen to leave uncured.
 	// A status that locks nothing for good (Paralysis) is not worth an item bonus K8 keeps (keepNoItem): the serum goes

@@ -201,7 +201,7 @@ Zeilen bekommen die nächste freie.
 | Z47 | „bei rückstoßeffekt wird einer der gegner ins aus geschleudert, die anderen sind vom effekt zu weit entfernt. somit war der effekt wahrscheinlich zu früh." (Hinweis, 07.11.) | ein Gegenstand mit Rückstoß geht nur, wenn er jeden Gegner trifft, der gerade kämpft; im Endkampf spätestens vor dessen Ende | „Über das Brett“, *Rückstoß*; *Zeitpunkt im Kampf* | A664, A665 | Mitschnitt: getroffene Gegner je Wurf |
 | Z18 | „in die planung vorrat, nutzung über das gesamte brett ist auch das inventarlimit an verbrauchsgegenständen und an equipement zu berücksichtigen“ (Vorgabe, 05.12.) | K8 macht unter Platzdruck mit dem kleinsten Heilgegenstand ohne Überheilen Platz; ein freier Ausrüstungsplatz gilt nur, solange kein Fenster zehn listet | „Plätze über das Brett“, *Was gilt (Verbund)*; `SpareHeal`, `ReadHoldings` | A1009 | Spur „crucible item: … makes room …“ |
 | Z22 | wie Z21 | überzählige Heilung geht im Endkampf erst im Fenster vor seinem Ende; unter der Trankschwelle heilt Regel 1 sofort | „Über das Brett“, *Heilung, die keiner mehr braucht*; `SpareHeal` | A1011 | Spur „crucible item: … the final fight ends in …“ |
-| Z23 | „wofür waren die immunitätstränke am ende gedacht?“ (Frage, 05.12.) | K8 setzt ein Serum gegen jeden Zustand des laufenden Kampfes, gegen den der Laden es kauft; Laden, Tausch und Verkauf lesen die Kämpfe auf dem Weg | K8, *Wann, einer zur Zeit, in dieser Reihenfolge*, Regel 8; `AgainstAilments`, `BoardLoad` | A1011 | Spur „crucible item: … against … in this fight“ |
+| Z23 | „wofür waren die immunitätstränke am ende gedacht?“ (Frage, 05.12.) | K8 setzt jedes gehaltene Serum gegen einen Zustand des laufenden Kampfes ein; Laden, Tausch und Verkauf lesen die Kämpfe auf dem Weg | K8, *Wann, einer zur Zeit, in dieser Reihenfolge*, Regel 8; `AgainstAilments`, `BoardLoad` | A1011 | Spur „crucible item: … against … in this fight“ |
 | Z25 | „ebenso jeden kampf … analysieren …, dabei auch die adds des gegners beachten“ (05.12.) | ein Schadensgegenstand geht sofort, wenn die Gegner in seiner Reichweite deinen Begleiter schneller töten, als sie fallen, und der Wurf so viele tötet, dass er die übrigen überlebt | „Über das Brett“, *Schaden dorthin, wo er am meisten bringt*; `DamageItem` | A1011 | Spur „crucible item: … saves …“ |
 
 *Plätze, Laden und Verkauf („Plätze über das Brett“, K10):*
@@ -2010,26 +2010,21 @@ Einsatz über das ganze Brett: „Plätze über das Brett“.
      nach dem Trank. Nicht widerlegt; das Maß lernt mit jedem Treffer dazu, und der Schutz danach greift bei
      angekündigten Treffern.
   8. Gegen die Zustände des Kampfes, sobald er erkannt ist: das Serum, dessen Text den Status nennt, gegen jeden
-     Zustand, den das Blatt einem seiner Gegner gibt und gegen den der Laden es kaufen würde (`HarmsOf`; je Status
-     einmal im Kampf; A1011). Ein Serum, das mit deiner Ausrüstung als Heilung zählt (Rote Schleife), geht nur gegen
-     einen gefährlichen Status, weil der Wegtest es als Heilung rechnet (A1012). Gegen einen gefährlichen Status ohne
-     passendes Serum die Bestien-Heilmittelsammlung, solange kein Auto-remedy steht. Gegenthese: Ein Serum gegen
-     Paralyse kostet einen Gegenstand für einen Zustand, der nur manchmal sperrt. Nicht widerlegt: Dass der Laden es
-     kauft, belegt nicht, dass es sich lohnt; die Regel sorgt nur dafür, dass Kauf und Einsatz derselben Liste folgen
-     und ein gekauftes Serum nicht ungenutzt liegt. *Offen, mit Preis* (TODO,
-     „Crucible: Serum gegen Zustände, die nur manchmal sperren, vor der Skala nicht gewogen“): ein Platz und seine
-     Marken je Serum gegen Paralyse, wo ein Heilgegenstand mehr gebracht hätte.
-     *Optionen (P2):* (0) Kauf und Einsatz nach zwei Listen – der Fall vom 05.12.2026: Das Antiparalyse-Serum lag gegen
-     Guttler ungenutzt (K8, „Zwei Läufe auf Brett 3“, *Seren*). (A) Der Laden kauft nur nach der Liste des Einsatzes
-     (Zustände, die sperren oder töten): Gegen Zustände, die nur Sicherheit kosten, kauft er kein Serum. (B) Gebaut:
-     der Einsatz folgt der Liste des Kaufs.
-     *Abwägung im Kampf:* (B) stärkt: Ein gekauftes Serum liegt nicht ungenutzt. Schwäche: Gegen Paralyse kostet es
-     einen Gegenstand für einen Zustand, der nur manchmal sperrt (Gegenthese). Chance: Kauf und Einsatz folgen einer
-     Liste. Bedrohung: Diese Liste wiegt den Zustand nicht gegen die Skala (*Offen, mit Preis*). (0) lässt Seren liegen,
-     (A) kauft gegen Zustände, die nur Sicherheit kosten, keines. Es überwiegt (B).
-     *Falsifikation:* (1) *Kein Defekt:* widerlegt durch den Fall. (2) *Option
-     falsch:* die Gegenthese dieser Regel, offen mit Preis. (3) *Ausgeliefert, und nichts ändert sich?* Ohne Serum im
-     Fach oder ohne erkannten Kampf.
+     Zustand, den das Blatt einem seiner Gegner gibt und der sperrt, tötet, nur manchmal sperrt oder Schaden über Zeit
+     macht (`HarmsOf`; je Status einmal im Kampf; A1011). Der Laden kauft nach einer engeren Liste (K10, *Laden*,
+     Schritt 4); was er kauft oder was die Beute bringt, setzt diese Regel ein. Ein Serum, das mit deiner Ausrüstung als
+     Heilung zählt (Rote Schleife), geht nur gegen einen gefährlichen Status, weil der Wegtest es als Heilung rechnet
+     (A1012). Gegen einen gefährlichen Status ohne passendes Serum die Bestien-Heilmittelsammlung, solange kein
+     Auto-remedy steht.
+     *Optionen (P2):* (0) Der Einsatz kennt nur Zustände, die sperren oder töten – der Fall vom 05.12.2026: Das
+     Antiparalyse-Serum lag gegen Guttler ungenutzt (K8, „Zwei Läufe auf Brett 3“, *Seren*). (A) Gebaut: Der Einsatz
+     nimmt jedes gehaltene Serum gegen einen Zustand des Kampfes. Er kostet nichts, was der Laden noch werten würde: Ein
+     Serum gegen Paralyse bringt auf der Skala nichts, eines gegen Gift seinen Anteil in genau diesem Kampf.
+     *Falsifikation:* (1) *Kein Defekt:* widerlegt durch den Fall. (2) *Option falsch – das Serum fehlt einem späteren
+     Kampf:* Es wirkt 180 oder 300 s, und die Marken eines verkauften Serums (110 im Laden) wiegen weniger als der
+     Schutz jetzt. Zwei Kämpfe mit demselben Zustand gibt es auf Brett 1 (Gift: Kampf 4 und der Endkampf), auf Brett 4
+     und auf Brett 5; dort deckt es den früheren, und beide zählen gleich viel. (3) *Ausgeliefert, und nichts ändert sich?* Ohne Serum im Fach oder ohne
+     erkannten Kampf.
   9. Gegen einen Treffer mit Element: Ist ein Treffer auf dich angekündigt (wie 6) oder erreicht dich ein Flächentreffer
      (`DataCenter.AreaHitReachesPlayer`), und trägt ein laufender Cast dabei ein Element (`CrucibleBoard.ElementsOf`,
      wie K1), das Resistenzmittel dieses Elements mit der höheren Chance, solange sein Status nicht steht. Es wirkt
@@ -2578,7 +2573,7 @@ hält, rechnet mit ihm. Das betrifft Kauf, Beute, Schatz und Einsatz.
        Endkampf voll, und er warf ab.
   4. *Tausch:* Ist kein Platz der Art frei, misst RSR ein Angebot (Beute, Schatz, Laden) am gehaltenen Stück derselben
      Art, das auf der Skala des Schatzes am wenigsten bringt. Beide werden gegen das übrige Gehaltene gewertet.
-     - Nie zum Tausch steht ein zweites Leben, ein Gegenstand mit Reraise, Sand der Zeit oder ein Schutz gegen einen Zustand, den ein noch erreichbarer Kampf setzt (K11, *Noch erreichbar*). Das sind die Schritte 1, 2 und 4; Sand der Zeit ist wie ein zweites Leben eine Versicherung gegen den Fall. Ebenso nie das Horn der Rückkehr, solange ein Begleiter gefallen ist oder vor dem Endkampf noch ein Kampf liegt (*Horn der Rückkehr*, Regel 3), und kein Gegenstand, den die Tabelle der Crucible-Gegenstände nicht kennt: Sein Wert ist unbekannt, und ein Abwurf ließe sich nicht zurücknehmen. Ein Schutz gegen
+     - Nie zum Tausch steht ein zweites Leben, ein Gegenstand mit Reraise, Sand der Zeit oder ein Schutz gegen einen Zustand, der dir die Kontrolle nimmt oder dich tötet und den ein noch erreichbarer Kampf setzt (K11, *Noch erreichbar*). Das sind die Schritte 1, 2 und 4; Sand der Zeit ist wie ein zweites Leben eine Versicherung gegen den Fall. Ebenso nie das Horn der Rückkehr, solange ein Begleiter gefallen ist oder vor dem Endkampf noch ein Kampf liegt (*Horn der Rückkehr*, Regel 3), und kein Gegenstand, den die Tabelle der Crucible-Gegenstände nicht kennt: Sein Wert ist unbekannt, und ein Abwurf ließe sich nicht zurücknehmen. Ein Schutz gegen
        einen Zustand, den kein erreichbarer Kampf mehr setzt, wirkt nicht mehr und steht wie jedes Stück ohne Wert zum
        Tausch.
      - Bringt das Angebot mehr, nennt die Empfehlung den Grund der Wahl und danach „drop Name when the game asks - it brings X against Y“ (X und Y: der Wert des abgeworfenen Stücks und des Angebots auf der Skala). Im Laden steht der Kauf als
@@ -3009,7 +3004,7 @@ sein Hinweis:
 - *Was gilt (Behebung):* Jede Behebung steht an der Regel, die sie trägt:
   - P1, *Zustände der noch erreichbaren Kämpfe:* K11, *Noch erreichbar*; im Laden die Schritte 2 und 4 (K10, *Laden,
     gebaut (A569)*).
-  - P2, *Seren gegen jeden Zustand, gegen den der Laden sie kauft:* K8, *Wann, einer zur Zeit, in dieser Reihenfolge*,
+  - P2, *Jedes gehaltene Serum gegen einen Zustand des Kampfes:* K8, *Wann, einer zur Zeit, in dieser Reihenfolge*,
     Regel 8.
   - P3, *Zufluss nur mit Platz:* „Plätze über das Brett“, *Was gilt (Verbund)*, 1, *Nur was einen Platz hält*.
   - P4, *„Buy“ vor dem Tausch:* „Plätze über das Brett“, *Was gilt (Verbund)*, 6, *Erlös und mehrere Tausche*.
@@ -3592,13 +3587,10 @@ RSR führt sie, auch wo andere Werkzeuge es tun (seine Vorgabe vom 05.11.2026: S
      größten Gewinn je Marke; von allen so gefundenen Auswahlen gilt die beste, bei Gleichstand die billigere. Die
      Zeile nennt, was das Stück an Bewegung oder Aktionstempo kostet (Genji Armor: Bewegung −20 %; Ice Shield: Slow
      +10 %), gegengerechnet mit deiner übrigen Ausrüstung (Mystic Boots: Bewegung +50 %).
-  4. Gegen jeden übrigen Zustand der noch erreichbaren Kämpfe (K11, *Noch erreichbar*), der dich die Sicherheit kostet
-     – er nimmt dir die Kontrolle, verhindert Aktionen, auch nur manchmal (Paralyse, Status 5382 und 5388:
-     „sometimes preventing the execution of actions"), oder fügt Schaden über Zeit zu (Gift, 5140 und 5141) –, eine
-     Resistenz oder ein Serum, sofern nichts Gehaltenes ihn deckt. Blind (5381, 5389) nicht: Es senkt nur deine
-     Trefferquote. Daedalus 74659a6 führt dieselben Zustände je Brett aus einem Brettführer (zweites Brett Verhängnis;
-     drittes Paralyse; Erstes Meisterbrett Gift und Paralyse, „poison resistance trivializes it"; Zweites Meisterbrett
-     Paralyse, Verhängnis, Stein, „anti-paralysis mandatory"); die Blätter geben für jedes Brett mindestens diese.
+  4. Gegen jeden übrigen Zustand der noch erreichbaren Kämpfe (K11, *Noch erreichbar*), der dir die Kontrolle nimmt
+     (Versteinerung, Albtraum, Verwirrung, Hysterie), eine Resistenz oder ein Serum, sofern nichts Gehaltenes ihn deckt.
+     Blind (5381, 5389) nicht: Es senkt nur deine Trefferquote. Paralyse und Gift nicht hier, sondern nach ihrer
+     gemessenen Wirkung (*Zustände, die nur manchmal sperren oder Schaden machen*).
   5. Heiltränke, der stärkste zuerst, bei Gleichstand der billigere.
   6. Schutzgegenstände: Minderung nach ihrem Anteil, Abwehr physischer, Reflexion magischer Angriffe, diese nur bei
      gemessener Abwehr (*Reflexion nach gemessener Rate*).
@@ -3661,9 +3653,40 @@ RSR führt sie, auch wo andere Werkzeuge es tun (seine Vorgabe vom 05.11.2026: S
   vergleicht Abzweige, und eine volle Leiste vor dem Endkampf verlangt die Rast davor, wie die Campsite es ohnehin
   tut; der Laden kauft Heilung bis zur Obergrenze der Marken. (3) *Ausgeliefert, und nichts ändert sich:* auf einem
   Brett, dessen Endkampf schon gemessen ist; dort gilt seine Last.
-  *Warum die Zustände vor der Skala (A659):* 4 deckt, was LP und Minderung nicht abfangen – Kontrolle, verhinderte
-  Aktionen, Schaden über Zeit, der dich auch bei vollen LP weiter trifft; die Skala wiegt nur LP. Fall A659: Mit 3 vor
-  4 ging eine Rüstung mit wenigen Prozent einem Paralyse-Serum vor, wenn die Marken nicht für beides reichten.
+  *Warum Zustände mit Kontrollverlust vor der Skala (A659):* Schritt 4 deckt, was LP und Minderung nicht abfangen: Wer
+  nicht handeln kann, heilt, schützt und weicht nicht. Die Skala wiegt nur LP.
+  *Zustände, die nur manchmal sperren oder Schaden machen (A1255):* Paralyse („sometimes preventing the execution of
+  actions“, 5382, 5388) und Gift (5140, 5141) nehmen dir die Kontrolle nicht; ihr Preis ist in LP messbar.
+  - *Paralyse* bringt auf der Skala nichts. Gemessen in 26 ACT-Mitschnitten bis zum 22.12.2026: 8 Paralysen in 51
+    Kämpfen, deren Gegner sie zufügen, zusammen 1 bis 3 s je Kampf (Zweites Meisterbrett: ein Kampf, 15 s). Unter
+    Paralyse lagen zwischen zwei Waffenfertigkeiten im Mittel 2,77 s statt 2,50 s (27 gegen 358 Abstände), also rund
+    10 % weniger Aktionen (Abstände über 4 s nicht gezählt: Laufen und Pausen). Das sind Zehntelsekunden je Kampf. Selbst
+    wenn sie den ganzen Kampf stünde, dauerte er ein Zehntel länger und kostete ein Zehntel seiner Last mehr – bei einer
+    Last von einer vollen Leiste so viel, wie der kleinste Trank heilt.
+  - *Gift* zählt mit 4 % deiner LP je Kampf, dessen Gegner es zufügen: gemessen 5,2 % im Mittel gegen das
+    Keimling-Ebenbild (24 Kämpfe, 43 Vergiftungen, höchstens 26 %) und 2,6 % gegen Borgny (30 Kämpfe). Eine Resistenz
+    aus Ausrüstung zählt es über den schwersten Weg bis zum Endkampf, ein Serum einmal (180 oder 300 s, ein Kampf);
+    trägst oder hältst du schon einen Schutz dagegen, nichts. Ein Gegengift zählt seine Heilung (25 %), solange ein
+    solcher Kampf vor dir liegt: K8 nimmt es, sobald Gift auf dir steht.
+  - *Tausch und Verkauf* folgen derselben Wertung: Unverkäuflich ist nur, was gegen Kontrollverlust oder Tod schützt.
+  - *Optionen:* (0) Beide vor der Skala kaufen. Am 14. und 18.12.2026 nannte die Liste die Genji-Handschuhe für 1.190
+    Marken als Schutz gegen Paralyse, am 20.12.2026 ein Serum für 110; die Handschuhe kosten so viel wie mehrere
+    Heilgegenstände, gegen einen Verlust von Zehntelsekunden. (A) Beide streichen: Gift kostet auf dem Ersten Meisterbrett
+    in bis zu drei Kämpfen je 4 %, das ist messbar. (B) Den Verlust je Kampf lernen: dieselbe Entscheidung mit einer
+    weiteren gespeicherten Tabelle, verfälscht durch jeden getragenen Schutz. (C) Gebaut: Paralyse ohne Wert, Gift mit
+    seinem gemessenen Anteil auf der Skala.
+  - *Abwägung im Kampf:* (C) stärkt: Marken gehen an Heilung und Rüstung, die jeden Kampf wirken. Schwäche: Eine
+    Paralyse kann genau die Aktion treffen, die dich schützt; sie kommt dann einen Moment später, bei rund 10 % und 1
+    bis 3 s je Kampf in weniger als einem von hundert Fällen je Aktion. Chance: Die Handschuhe zählen weiter mit ihrem
+    Schaden (+12 %). Bedrohung: ein Kampf des Zweiten Meisterbretts mit dauernder Paralyse; ihr Höchstpreis ist oben
+    beziffert. Es überwiegt (C).
+  - *Falsifikation:* (1) *Kein Defekt – Daedalus nennt Schutz gegen Paralyse auf dem Zweiten Meisterbrett zwingend und
+    Giftschutz auf dem Ersten entscheidend* (74659a6, Brettführer, Werkzeugquelle): Für das Erste widerlegt die Messung
+    die Größe (4 % je Kampf). Für das Zweite liegt nur ein Kampf vor; er stützt die Behauptung nicht, und der
+    Höchstpreis begrenzt den Irrtum. (2) *Option falsch – die Messung enthält Kämpfe mit getragenem Schutz:* möglich,
+    die Mitschnitte zeigen die Ausrüstung nicht. Der Höchstpreis der Paralyse hängt nicht davon ab. (3) *Ausgeliefert,
+    und nichts ändert sich:* wo der Laden weder Resistenz noch Serum anbietet, oder wo ein solches Stück auch auf der
+    Skala gewinnt.
   *Gegenthese (Vorrat für spätere Läden):* Marken, die jetzt in Tränke gehen, fehlen einem besseren Angebot später.
   Teilweise beantwortet (A1009): Der Laden kauft Gegenstände der Skala nur in die Plätze, die der erwartete Zufluss
   der Beute frei lässt, und zieht dessen Heilung vom Bedarf ab („Plätze über das Brett“). Die Marken gehen damit öfter
@@ -3694,8 +3717,8 @@ RSR führt sie, auch wo andere Werkzeuge es tun (seine Vorgabe vom 05.11.2026: S
   (d) Auch nach der Messung nur nach wirksamen LP (A569): Sie sehen den einzelnen Treffer, nicht die Heilung am
   Kampfende und die Heilgegenstände über die übrigen Kämpfe; die Skala zählt beides in LP-Anteilen. (e) Daedalus'
   feste Gewichte je Wert (Maximum HP 1,0, Damage Taken 1,5, Ring of Curing 1,2 je Prozent): Zahlen ohne Herleitung,
-  blind für den gemessenen Schaden. (f) Nur Zustände, die Kontrolle nehmen oder töten: Paralyse und Gift fehlten, die
-  Daedalus' Brettführer für drei Bretter verlangt.
+  blind für den gemessenen Schaden. (f) Paralyse und Gift wie Kontrollverlust vor der Skala kaufen: Ihr
+  gemessener Preis liegt unter dem eines kleinen Tranks (*Zustände, die nur manchmal sperren oder Schaden machen*).
   *Gegenthese 1:* Genji Armor (+30 % LP, −20 % erlittener Schaden) verlangsamt dich um 20 %; eine Fläche, der du sonst
   entkämst, trifft dich. Widerlegt bis auf einen Fall: Der Weg aus der Fläche dauert ein Viertel länger; das ändert
   nur etwas, wenn du ihn mit weniger als einem Viertel deiner Wegzeit ohne die Rüstung Vorsprung geschafft hättest.
@@ -4393,7 +4416,7 @@ Schatzfeld bietet einen Gegenstand aus einem halbzufälligen Vorrat zur Wahl, ke
 als `XBMItem`-Zeile an den Feldwerten 6 + 5·i, gewählt wird mit dem Rückruf `[2, i]`, geschlossen mit `[0]`; nach einer
 Wahl mit Diebesmesser bleibt es offen (Daedalus 74659a6, `CrucibleAutoPilot.TakeTreasure` und `CrucibleAutoPilotRules`,
 Feldnotiz 25.10.2026; Werkzeugquelle aus dem Spielbetrieb). *Wahl:* dieselbe Rangfolge wie im Laden (K10,
-„Laden, gebaut“), mit Preis null und einer Wahl je Klick. Also: ein zweites Leben, solange keins gehalten wird; ist ein Begleiter des Teams gefallen und hält der Lauf kein Horn, das Horn der Rückkehr (*Horn der Rückkehr*, Regel 2); Schutz gegen einen Zustand des Bretts, der im Tod endet; Schutz gegen die übrigen Zustände des Bretts. Danach vor der ersten Messung das Ausrüstungsstück, das nach der Skala des Ladens am meisten LP nach der Strecke lässt, bei Gleichstand die meisten effektiven LP, dann Heilgegenstände, dann schützende Gegenstände; ab der ersten Messung alle Angebote auf einer Skala, den LP, die jedes über die Kämpfe bis zum Endkampf bringt (A656). Bringt kein Angebot Sicherheit, ein Gegenstand für Schaden oder Stärkung (K8
+„Laden, gebaut“), mit Preis null und einer Wahl je Klick. Also: ein zweites Leben, solange keins gehalten wird; ist ein Begleiter des Teams gefallen und hält der Lauf kein Horn, das Horn der Rückkehr (*Horn der Rückkehr*, Regel 2); Schutz gegen einen Zustand des Bretts, der im Tod endet; Schutz gegen die übrigen Zustände des Bretts, die dir die Kontrolle nehmen. Danach vor der ersten Messung das Ausrüstungsstück, das nach der Skala des Ladens am meisten LP nach der Strecke lässt, bei Gleichstand die meisten effektiven LP, dann Heilgegenstände, dann schützende Gegenstände; ab der ersten Messung alle Angebote auf einer Skala, den LP, die jedes über die Kämpfe bis zum Endkampf bringt (A656). Bringt kein Angebot Sicherheit, ein Gegenstand für Schaden oder Stärkung (K8
 setzt sie im Endkampf ein), sonst Ausrüstung, die dir nicht schadet. Ausrüstung, die dir einen Zustand zufügt, nie. *Was
 gehalten wird:* die Gegenstände aus dem Inventar des Bretts; die Ausrüstung, wie sie das zuletzt aufgefrischte Fenster
 des Bretts zeigt, das sie führt (A808; K10, „Laden, gebaut“, *Woher RSR weiß, was du trägst*). Ein freier
@@ -5526,7 +5549,7 @@ fehlenden freien Platz nennt, ließe das bessere Stück liegen.
 - *Was die Ladenzeile nennt (A1017):* je Teil die gemessene Grundlage seiner Wirkungen (`EffectBasis`): Blockanteil
   und Blockminderung, den Anteil des Elements beim Aufsaugen, die Rate jedes Auslösers; was davon nicht gewogen ist,
   mit Grund (Krit-Stärke, bis zehn Krits mit ihr gemessen sind). Danach steht als „not weighed: …“ jeder Wert der Form „Name +N %“, den keine Leseregel kennt
-  (`UncountedEffects`); Resistenzen nennt sie nicht, weil die Schritte 2 und 4 des Ladens sie wiegen.
+  (`UncountedEffects`); Resistenzen nennt sie nicht, weil die Schritte 2 und 4 des Ladens und der Anteil des Gifts sie wiegen.
 - *Optionen (A1016):* (0) Nullvariante: Teile, deren Wirkungen die Skala nicht kennt, stehen bei 0 und gehen als
   „ohne Nutzen“ für Marken oder im Tausch weg (*Warum gewogen statt nur genannt*). (A) Solche Teile vor Verkauf und
   Tausch schützen, ohne sie zu wiegen. (B) Jede Wirkung aus dem Wirktext belegen, zur Laufzeit messen und auf der

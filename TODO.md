@@ -590,15 +590,6 @@ größerer Schild bliebe in jedem Lauf unbemerkt. Nächster Schritt: beim Abglei
 selbst nachsteuern kann oder eine Zeile im `DefenseTrace.log` braucht. Konzept 01, „Anforderungen und tragende
 Annahmen“.
 
-### Crucible: Serum gegen Zustände, die nur manchmal sperren, vor der Skala nicht gewogen · N
-
-Der Laden kauft in Schritt 4 Seren gegen Zustände, die nur manchmal sperren (Paralyse), vor der Skala, und K8 setzt sie
-ein (K8, Regel 8). Ob dieser Schutz einen Platz und seine Marken vor einem Heilgegenstand verdient, ist nicht gewogen.
-Im Kampf: je Serum gegen Paralyse ein Platz und seine Marken, wo ein Heilgegenstand mehr gebracht hätte, oder ohne Serum
-eine gesperrte Aktion in einem Kampf mit Paralyse. Nächster Schritt: den Anteil gesperrter Aktionen unter Paralyse an
-seinen Mitschnitten messen und gegen den Wert eines Heilgegenstands auf der Skala wiegen. Konzept 21, K8, *Wann, einer
-zur Zeit, in dieser Reihenfolge*, Regel 8.
-
 ### Beastmaster: offene Lagen beim Anfreunden und bei der Hornbelegung · N
 
 Konzept 01 nennt offene Lagen: Der Einbruch des Gebiets zählt Kills fremder Spieler und macht A2 dann zu „sofort

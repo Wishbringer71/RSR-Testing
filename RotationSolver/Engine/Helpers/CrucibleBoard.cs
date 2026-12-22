@@ -97,7 +97,7 @@ internal static partial class CrucibleBoard
 	private static readonly Dictionary<uint, List<uint>> _boardFights = [];
 	private static readonly Dictionary<uint, HashSet<uint>> _fightAilments = [];
 
-	// K10 shop (A570): per fight the statuses its enemies' actions inflict that cost safety - the dangerous ones above, and
+	// K8, rule 8 (A570): per fight the statuses its enemies' actions inflict that cost safety - the dangerous ones above, and
 	// those that prevent actions only sometimes (Paralysis) or deal damage over time (Poison).
 	private static readonly Dictionary<uint, HashSet<uint>> _fightHarms = [];
 	private static readonly Dictionary<uint, HashSet<uint>> _actionElements = [];
@@ -774,7 +774,17 @@ internal static partial class CrucibleBoard
 		: [];
 
 	/// <summary>
-	/// K10 shop (A570): the statuses the fight in XBMBattleDetail row <paramref name="battleRow"/> inflicts that cost safety:
+	/// K10 shop, step 4 (A1255): the statuses the fight in XBMBattleDetail row <paramref name="battleRow"/> inflicts that take
+	/// control from their target or end in death - what neither HP nor mitigation covers.
+	/// </summary>
+	internal static IReadOnlyCollection<uint> DangersOf(uint battleRow)
+	{
+		_ = Fights;
+		return _fightAilments.TryGetValue(battleRow, out var ailments) ? ailments : [];
+	}
+
+	/// <summary>
+	/// K8, rule 8 (A570): the statuses the fight in XBMBattleDetail row <paramref name="battleRow"/> inflicts that cost safety:
 	/// the dangerous ones, and those that prevent actions only sometimes or deal damage over time.
 	/// </summary>
 	internal static IReadOnlyCollection<uint> HarmsOf(uint battleRow)

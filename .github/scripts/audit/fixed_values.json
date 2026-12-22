@@ -3362,6 +3362,16 @@
    "status": "exception",
    "loop": "A1253",
    "reason": "Weighings the shop search may take: enough for 99% of simulated shops over 178 recorded shop views; about 80 took 1 ms in the trace, so the limit costs about 25 ms once per purchase in a menu."
+  },
+  {
+   "file": "RotationSolver/Rotations/Limited/Beastmaster/BeastmasterCrucibleShop.cs",
+   "code": "private const float PoisonShare = 0.04f;",
+   "values": [
+    "0.04f"
+   ],
+   "status": "exception",
+   "loop": "A1255",
+   "reason": "Mean HP share the poison of a fight takes: 5.2 % over 24 fights with Keimling-Ebenbild, 2.6 % over 30 with Borgny in 26 logs."
   }
  ]
 }

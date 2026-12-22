@@ -230,6 +230,13 @@
   "match": "the search over purchases and sales ended after"
  },
  {
+  "id": "crucible-shop-no-paralysis-cover",
+  "archive": "A1255",
+  "kind": "absent",
+  "situation": "crucible shop: [0-9]+ tokens, weighed against",
+  "match": "Paralysis, which this board inflicts"
+ },
+ {
   "id": "bell-follow-up-not-chosen",
   "archive": "A1207",
   "kind": "absent",

@@ -39613,6 +39613,23 @@ Schaden einstecken muss. Konzept 21, K8, *Stärkung nur, wo sie wirkt* (Z63); Ko
   19.11.2026 nimmt über dem Cap niemanden mit. Kein Code.
 - *Prüfgrad:* Messung an der Spur.
 
+### A1255 · Crucible: Schutz gegen Paralyse und Gift nach gemessener Wirkung (22.12.2026)
+
+- *Anlass:* TODO „Crucible: Serum gegen Zustände, die nur manchmal sperren, vor der Skala nicht gewogen“.
+- *Messung* (26 ACT-Mitschnitte): 8 Paralysen in 51 Kämpfen, deren Gegner sie zufügen, 1 bis 3 s je Kampf; darunter
+  2,77 s statt 2,50 s zwischen zwei Waffenfertigkeiten (27 gegen 358 Abstände bis 4 s). Gift: 5,2 % der LP je Kampf
+  gegen das Keimling-Ebenbild (24 Kämpfe, höchstens 26 %), 2,6 % gegen Borgny (30 Kämpfe).
+- *Befund:* Der Laden kaufte beides vor der Skala; die Spur nennt zweimal Genji-Handschuhe für 1.190 Marken als Schutz
+  gegen Paralyse.
+- *Behebung:* Vor der Skala stehen nur Zustände, die die Kontrolle nehmen oder töten (`CrucibleBoard.DangersOf`,
+  `BoardLoad`); Tausch und Verkauf lesen dieselbe Liste. Gift zählt auf der Skala 4 % je Kampf auf dem Weg
+  (`PoisonShare`, `PoisonAhead`), ein Gegengift seine Heilung. K8 setzt gehaltene Seren weiter gegen jeden Zustand ein.
+  Konzept 21, K10, *Zustände, die nur manchmal sperren oder Schaden machen*, und K8, Regel 8.
+- *Verworfen:* den Verlust je Kampf lernen – getragener Schutz verfälscht die Messung, und die Entscheidung bliebe
+  dieselbe. *Offen:* das Zweite Meisterbrett mit nur einem Kampf in den Daten; Höchstpreis ein Zehntel der Kampflast.
+- *Prüfgrad:* Messung, Compile, Prüfskripte; im Spiel nicht beobachtet.
+- *Vorhersage:* Keine Kaufzeile nennt mehr „Paralysis, which this board inflicts“.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

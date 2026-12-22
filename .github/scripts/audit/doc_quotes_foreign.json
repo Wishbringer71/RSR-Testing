@@ -260,7 +260,6 @@
   "only one effect": "Wirktexte der Blaumagier-Aktionen, xivapi v2 (20.11.2026, Konzept 01)",
   "ordinary GCD 2,35 s (spell), weaponskill 2,50 s": "Spurzeile eines früheren Builds, Upload 17.11.2026 (Konzept 03, A877)",
   "pet cover will not take it": "Daedalus nach icy-veins, Atomic Ray der Durga (Konzept 21)",
-  "poison resistance trivializes it": "Daedalus 74659a6, Brettführer (Konzept 21)",
   "position yourself in the centre of the mobs": "Kommentar in MNK_Reborn.cs zu Perfect Balance; D3 liest den Code ohne Kommentare (Konzept 03)",
   "potential issues with PvE LB being incorrectly activated": "Commit-Nachricht Upstream 54fba5714, 23.08.2025 (Konzept 03, Limit Break)",
   "prevent actions when Transcendent": "Upstream-Commit b90750d63 (12.11.2025, Konzept 11)",

@@ -250,6 +250,9 @@ What this release changes in the fight. For the whole distance from upstream, se
   without. The shop also keeps slots for spoils from the first run on, and one odd fight no longer decides how many.
 - **The shop now weighs purchases and sales together.** It used to pick one offer after another and trade afterwards; a
   strong piece that needs a sale or two is no longer missed for smaller ones bought first.
+- **The shop no longer pays up front for protection from Paralysis and Poison.** In 51 measured fights Paralysis cost
+  tenths of a second, yet Genji Gloves were bought against it for 1,190 tokens. Poison now counts with the HP it takes,
+  about 4% a fight; only statuses that take control or kill are covered before everything else.
 
 ## Deep dungeons
 
