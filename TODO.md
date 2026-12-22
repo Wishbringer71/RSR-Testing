@@ -294,14 +294,6 @@ Ort: Verzögerung der Reinigung.
 Nächster Schritt: Loop zur Konstruktion im Konzept, dann Code.
 Konzept 18, „Tarnung: Zufallsverzögerungen“.
 
-### Crucible: Auge des Händlers und Auge des Diebs gehen nach dem Sieg und verfallen · N
-
-RSR setzt beide Augen erst nach dem gewonnenen Kampf ein, noch in der Arena; ihr Status (Talerregen, Fette Beute) fällt
-beim Wechsel auf das Brett weg, in allen 15 Einsätzen seiner Mitschnitte und unabhängig davon, ob ein Kampf, eine Truhe
-oder ein Laden folgt. Kein Kampf bringt doppelte Taler oder dreifache Beute. Ort: `BeastmasterCrucibleItems.cs`,
-Regel A908. Nächster Schritt: Einsatz in der Arena vor dem Ende des Kampfs, der zählen soll.
-Konzept 21, K15, „Merchant's Eye und Thief's Eye“.
-
 ### Crucible: Wegwahl bietet Felder an, die nach der Wahl nicht mehr erreichbar sind · N
 
 Seine Vorgabe (22.12.2026): Wer auf dem Brett einen Weg eingeschlagen hat, kann nicht zurück; die Anzeige darf den

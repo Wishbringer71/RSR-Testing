@@ -591,6 +591,8 @@ public partial class BeastmasterRotation
 	// K15 (A829, rule 2): the tokens the shop showed last in this run and the fights the run had ended by then; by board, the
 	// least tokens a fight earned between two shops of one run over the session.
 	private static (int Run, int Tokens, int Fights) _tokensSeen = (-1, 0, 0);
+	// A1230: the fights since the last shop in which Merchant's Eye was used.
+	private static int _tokenBoostedFights;
 	private static readonly Dictionary<uint, float> _tokenIncome = [];
 	// A1031: what the Talerregen line said last in which run - written again in each run's first shop and on each change.
 	private static (int Run, string State) _richesTraced = (-1, string.Empty);
@@ -609,9 +611,16 @@ public partial class BeastmasterRotation
 		if (_tokensSeen.Run == run && fights > _tokensSeen.Fights && tokens >= _tokensSeen.Tokens)
 		{
 			// Review A830: the least earned a fight between two shops - treasure and random spaces make the mean too large.
-			var each = (tokens - _tokensSeen.Tokens) / (float)(fights - _tokensSeen.Fights);
+			// A1230: a fight won under Merchant's Eye paid twice, so it counts as two.
+			var each = (tokens - _tokensSeen.Tokens) / (float)(fights - _tokensSeen.Fights + _tokenBoostedFights);
 			_tokenIncome[board] = _tokenIncome.TryGetValue(board, out var known) ? Math.Min(known, each) : each;
-			DefenseTrace.Line($"crucible tokens: {tokens - _tokensSeen.Tokens} earned in {fights - _tokensSeen.Fights} fight(s) since the last shop");
+			DefenseTrace.Line($"crucible tokens: {tokens - _tokensSeen.Tokens} earned in {fights - _tokensSeen.Fights} fight(s) since the last shop, "
+				+ $"{_tokenBoostedFights} of them with Merchant's Eye");
+		}
+
+		if (_tokensSeen.Run != run || fights > _tokensSeen.Fights)
+		{
+			_tokenBoostedFights = 0;
 		}
 
 		_tokensSeen = (run, tokens, fights);

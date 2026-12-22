@@ -146,6 +146,20 @@
   "match": "crucible item: the healing in the final fight's end window arrived"
  },
  {
+  "id": "crucible-eyes-in-the-fight",
+  "archive": "A1230",
+  "kind": "each",
+  "situation": "crucible item: (Merchant's|Thief's) Eye ",
+  "match": "crucible item: (Merchant's|Thief's) Eye for (this|the final) fight: (twice its tokens|three times its loot)"
+ },
+ {
+  "id": "crucible-token-line-counts-eyes",
+  "archive": "A1230",
+  "kind": "each",
+  "situation": "crucible tokens: [0-9]+ earned",
+  "match": "crucible tokens: [0-9]+ earned in [1-9][0-9]* fight\\(s\\) since the last shop, [0-9]+ of them with Merchant's Eye$"
+ },
+ {
   "id": "bell-follow-up-not-chosen",
   "archive": "A1207",
   "kind": "absent",

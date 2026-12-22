@@ -184,6 +184,9 @@ What this release changes in the fight. For the whole distance from upstream, se
   used the average damage of the last 30 seconds and came out about 1.5 times too long in the last four seconds, so
   some of these items went as the last enemy fell. It now uses the forecast corrected by how far off earlier ones were
   for the same enemy; measured over 104 enemies of the boards it lands at 0.9 of the time that was left.
+- **Merchant's Eye and Thief's Eye are used in the fight they pay for.** RSR used them right after a win, still in
+  the arena; the way back to the board ends their status, so the next fight never paid twice the tokens or three times
+  the loot. They now go during the fight, after everything that protects you.
 
 - **Capture is blocked only by your own Interest Captured mark**, not by another player's.
 - **Rally and Rallying Cheer wait in a chain whose side follows anyway**, as the option text says; only full stacks

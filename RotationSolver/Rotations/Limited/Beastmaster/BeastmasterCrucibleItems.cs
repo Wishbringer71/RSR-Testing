@@ -652,29 +652,6 @@ public partial class BeastmasterRotation
 			why = "before the next fight, no Sandstill stands";
 		}
 
-		// A908: before the next fight, the items that pay off in it - Merchant's Eye doubles its tokens (for the shop, and
-		// before the final fight for Talerregen where the board gives it), Thief's Eye triples its loot (not before the final
-		// fight: its spoils end with the run). Once each per fight; not while an item bonus is kept.
-		// They protect nothing: while an item bonus is at stake they wait like damage and buffs (NonSafetyItemsGo).
-		if (slot < 0 && !keepNoItem && !InCombat && NonSafetyItemsGo(player))
-		{
-			var next = (CrucibleBoard.Run, CrucibleBoard.UpcomingBattle());
-			var final = next.Item2 != 0 && CrucibleBoard.IsFinalBattle(next.Item2);
-			if (next.Item2 != 0 && _tokenBoostFor != next && (!final || CrucibleBoard.BonusPoints(CrucibleBoard.ScoreBonus.RollingInRiches) > 0)
-				&& FirstOf(crucible, CrucibleItemKind.TokenBoost) is >= 0 and var tokens)
-			{
-				slot = tokens;
-				_tokenBoostFor = next;
-				why = final ? "before the final fight: twice its tokens, for Talerregen" : "before the next fight: twice its tokens";
-			}
-			else if (next.Item2 != 0 && !final && _lootBoostFor != next && FirstOf(crucible, CrucibleItemKind.LootBoost) is >= 0 and var loot)
-			{
-				slot = loot;
-				_lootBoostFor = next;
-				why = "before the next fight: three times its loot";
-			}
-		}
-
 		if (slot < 0 && !keepNoItem && InCombat && bossFighting && !PlayerHasStatusNamed(player, "Auto-potion"))
 		{
 			slot = FirstOf(crucible, CrucibleItemKind.AutoPotion);
@@ -761,6 +738,33 @@ public partial class BeastmasterRotation
 					slot = i;
 					why = $"against a boss, no {raise.Status} stands";
 				}
+			}
+		}
+
+		// 11, then (A908, A1230): the items that pay off with the fight's win - Merchant's Eye doubles its tokens (for the shop,
+		// and in the final fight for Talerregen where the board gives it), Thief's Eye triples its loot (not in the final
+		// fight: its spoils end with the run). In the fight itself: the way back to the board ends both statuses, so one used
+		// after a win is gone before the next fight. Once each per fight; not while an item bonus is kept. They protect
+		// nothing: every step above goes first, and while an item bonus is at stake they wait like damage and buffs
+		// (NonSafetyItemsGo).
+		if (slot < 0 && !keepNoItem && InCombat && CrucibleBoard.Fight is not 0 and var fight && NonSafetyItemsGo(player))
+		{
+			var here = (CrucibleBoard.Run, fight);
+			if (_tokenBoostFor != here && (!finalFight || CrucibleBoard.BonusPoints(CrucibleBoard.ScoreBonus.RollingInRiches) > 0)
+				&& FirstOf(crucible, CrucibleItemKind.TokenBoost) is >= 0 and var tokens)
+			{
+				slot = tokens;
+				on = player;
+				_tokenBoostFor = here;
+				_tokenBoostedFights++;
+				why = finalFight ? "for the final fight: twice its tokens, for Talerregen" : "for this fight: twice its tokens";
+			}
+			else if (!finalFight && _lootBoostFor != here && FirstOf(crucible, CrucibleItemKind.LootBoost) is >= 0 and var loot)
+			{
+				slot = loot;
+				on = player;
+				_lootBoostFor = here;
+				why = "for this fight: three times its loot";
 			}
 		}
 

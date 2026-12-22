@@ -39232,6 +39232,26 @@ Vorbedingung der Codearbeit (Skill `upstream-sync`); dazu die Build-Warnung RS00
 - *Prüfgrad:* Compile ohne Warnung; erzeugte Tabelle gegen die Dateien gehalten (1.033 chinesische Einträge erwartet und
   erhalten, fünf Sprachen leer, 20 von 20 geänderten Texten ausgelassen); im Spiel nicht beobachtet.
 
+### A1230 · Crucible: Auge des Händlers und Auge des Diebs verfielen in jedem Einsatz (22.12.2026)
+
+Seine Frage, ob Talerregen auf dem Brett ungenutzt verschwindet, wenn das nächste Feld kein Kampf ist. Antwort: Es
+verschwindet immer, auch vor einem Kampf. Konzept 21, K15, *Merchant's Eye und Thief's Eye*.
+- *Messung:* alle 18 vorliegenden ACT-Mitschnitte; darin 15 Einsätze (8 Auge des Händlers, 7 Auge des Diebs) vom 02. bis
+  14.12.2026. Jeder Status (4856 Talerregen, 4855 Fette Beute) endet 3,2 bis 3,4 s nach seinem Beginn, 1,5 bis 2,0 s
+  nach dem Kartenwechsel von der Arena auf das Brett. An den Statuslisten der folgenden Kämpfe vom 07. und 13.12. steht
+  er nicht mehr. Marken am 13.12.2026: 1.194 aus drei Kämpfen mit einem Einsatz davor, 1.177 aus drei ohne.
+- *Ursache:* A908 setzte die Augen außerhalb des Kampfs ein, solange die Brettwahl einen Kampf nennt. Das traf nur die
+  Sekunden nach dem Sieg, noch in der Arena: `InCombat` ist dort schon falsch, auf dem Brett sind die Gegenstände
+  gesperrt. Die Vorhersage aus A908 prüfte den Einsatz, nicht die Wirkung, und galt deshalb als erfüllt.
+- *Umsetzung:* Einsatz im erkannten Kampf, nach allen schützenden Schritten; ein Kampf mit Auge des Händlers zählt für
+  den gemessenen Markenertrag doppelt; die Markenzeile nennt die Zahl dieser Kämpfe.
+- *Geprüft, ob andere Gegenstände denselben Fehler tragen:* Sand der Zeit geht ebenso außerhalb des Kampfs; sein Status
+  (1306) steht in den Statuslisten nach dem Wechsel weiter und im nächsten Kampf noch, also kein Defekt.
+- *Vorhersage:* `crucible-eyes-in-the-fight`, `crucible-token-line-counts-eyes`; im Mitschnitt steht der Status bis zum
+  Sieg, und der Kampf bringt deutlich mehr Marken als seine Nachbarn. Widerlegt, wenn ein Kampf unter Talerregen nicht
+  mehr bringt als vorher.
+- *Prüfgrad:* Mitschnitte und Spur, Compile; der Einsatz im Kampf ist im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

@@ -2098,7 +2098,7 @@ Einsatz über das ganze Brett: „Plätze über das Brett“.
     solange ein Gegenstandsbonus auf dem Spiel steht, jede Regel, die keine unmittelbare Gefahr abwendet (K15, „Kein
     Gegenstand“).
 - *Andernorts geregelt:* die Ungezähmten Mittel (K8, „Ungezähmte Mittel", A673), das Horn der Rückkehr
-  („Horn der Rückkehr", A1019), Merchant's Eye und Thief's Eye (K15, „Merchant's Eye und Thief's Eye", A908), die
+  („Horn der Rückkehr", A1019), Merchant's Eye und Thief's Eye (K15, „Merchant's Eye und Thief's Eye", A1230), die
   Grimoires der Zauberschmiede und des Stahlstachels (K8, „Zauberbücher", A678), die Bestien-Rauchbombe (K10, „Flucht",
   A671).
 
@@ -2455,7 +2455,7 @@ hält, rechnet mit ihm. Das betrifft Kauf, Beute, Schatz und Einsatz.
        auf dem kürzesten Weg ohne den Endkampf, `CrucibleRoute.FightsAhead`.
      - *Nur was einen Platz hält (A1011):* Der Zufluss der Beute zählt nur Gegenstände, die einen Platz halten; Augen,
        Sand der Zeit und Reraiser zählen nie als Platz. Wann K8 sie nimmt, regeln die Regeln 3 und 4 unter K8, *Wann,
-       einer zur Zeit, in dieser Reihenfolge*, und K15, *Merchant's Eye und Thief's Eye (A908)* und *Versicherungen ohne
+       einer zur Zeit, in dieser Reihenfolge*, und K15, *Merchant's Eye und Thief's Eye (A908, A1230)* und *Versicherungen ohne
        Gefahr*. Hält K8 sie zurück, um einen Gegenstandsbonus zu wahren, belegen sie einen Platz, den der Laden nicht
        frei hält; Preis: ein Platz zu wenig.
      - Vor dem ersten gezählten Fenster oder ohne gelesenen Weg gilt kein Zufluss: Der Laden kauft in alle freien
@@ -4653,7 +4653,7 @@ ohne Ausrüstung.
   - *Regel 2 – Talerregen im Laden:* Vergibt das Brett Talerregen, hält der Laden so viele Marken, dass du ohne
     weiteren Kauf mit 2.000 endest – deine Marken jetzt plus, was die Kämpfe bis zum Endkampf auf dem kürzesten Weg
     bringen (je Kampf der kleinste Ertrag, der zwischen zwei Läden desselben Laufs gemessen wurde – Schatz und
-    Zufallsfelder machen ihn sonst zu groß; der Endkampf zählt nicht) –, solange du den Weg mit LP und gehaltener
+    Zufallsfelder machen ihn sonst zu groß; ein Kampf mit Merchant's Eye zählt als zwei; der Endkampf zählt nicht) –, solange du den Weg mit LP und gehaltener
     Heilung trägst wie bei Geizhals. Kauft der Laden, dann nur aus dem Überschuss darüber; der Schutz gegen einen
     Zustand, der unabhängig von den LP tötet, geht wie bei Geizhals aus allen Marken. Ein zweites Leben (Opferring,
     Bestien-Lebensfeder) kauft er unter dem Rest nur aus dem Überschuss: Es ist eine Versicherung ohne Gefahr, solange
@@ -4979,25 +4979,41 @@ ohne Ausrüstung.
     750 (*Unversehrte Bestien*). (3) Ausgeliefert, und nichts ändert sich: Kein Heilgegenstand ist am Ende übrig, weil
     die übrige Heilung ihn vorher ohne Überheilung nahm. Die LP-Punkte sind dieselben (*Auffüllen*: Anfangs-LP plus
     jede Heilung minus jeder Schaden); nur die 250 fehlen, wenn kein Gegenstand bis 100 % übrig bleibt.
-- *Merchant's Eye und Thief's Eye (A908):* Auge des Händlers und Auge des Diebs – „Doubles the territory tokens earned for the next enemy space cleared" und
-  „Triples the loot drop rate for the next enemy space cleared", je 30 min (XBMItem 101 und 100, xivapi v2, 19.11.2026).
-  Grund (Fall A908): Ohne Regel für beide lagen sie in fünf seiner acht Läufe vom 18.11.2026 am Ende ungenutzt.
-  - *Regel:* Vor dem nächsten Kampf – außerhalb des Kampfes, solange die Brettwahl den nächsten Kampf nennt
-    (`UpcomingBattle`) – geht Merchant's Eye, vor dem Endkampf nur, wo das Brett Talerregen vergibt (mindestens 2.000
-    Marken am Ende, 500 Punkte; nicht Brett 1). Thief's Eye geht vor jedem Kampf außer dem Endkampf: Seine Beute endet
-    mit dem Lauf. Ob der Endkampf Marken gibt, ist unbelegt (Messweg: deine Marken vor und nach dem Endkampf); Regel 2
-    rechnet ihn deshalb nicht zum Ertrag, und Merchant's Eye geht vor ihm trotzdem, weil es nach dem Lauf wertlos ist
-    und ohne Gegenstandsbonus nichts kostet. Je Kampf eines von jedem, weil ihr Status keinen Namen im Wirktext hat. Nicht, solange ein
-    Gegenstandsbonus gehalten wird (Sparsamkeit, Sammelleidenschaft; `KeepsNoItemBonus`), und wie Schaden und
-    Stärkung nur, wo ein Gegenstandsbonus nicht auf dem Spiel steht oder der Weg als nicht getragen gilt
-    (`NonSafetyItemsGo`, A910): Die Augen schützen nichts. „Je Kampf“ heißt je Lauf und Kampf, weil die Zeile eines
-    Kampfes im nächsten Lauf wiederkehrt (A910). Welche Gegenstände RSR als Augen erkannt hat, nennt die Spur einmal je
-    Sitzung beim Lesen der Gegenstände („crucible items read: …").
-  - *Gegenthese 1 – Ein späterer Kampf bringt mehr:* Wie viele Marken oder wie viel Beute ein Kampf gibt, liest RSR
-    nicht vorab. Früher genutzt, wirkt das Auge, bevor ein Laden oder Schatz kommt; liegen bleiben kostet sicher.
-  - *Gegenthese 2 – Die Brettwahl ist nicht offen:* Dann nennt `UpcomingBattle` keinen Kampf, und das Auge wartet bis
-    zur nächsten Wahl eines Feldes. *Vorhersage:* „before the next fight: twice its tokens" bzw. „three times its loot"
-    in der Spur seines nächsten Laufs, der ein Auge hält; widerlegt, wenn ein Auge am Ende wieder übrig ist.
+- *Merchant's Eye und Thief's Eye (A908, A1230):* Auge des Händlers und Auge des Diebs verdoppeln die Bestientaler und
+  verdreifachen die Beuterate des nächsten gewonnenen Kampfs (XBMItem 101 und 100; ihre Status heißen Talerregen, 4856,
+  und Fette Beute, 4855; xivapi v2, 22.12.2026). Sie lassen sich nur in der Arena einsetzen („Can only be used on
+  Crucible battlegrounds“).
+  - *Regel:* Ein Auge geht im laufenden Kampf, sobald RSR ihn erkannt hat und kein Schutz und keine Heilung den Platz
+    braucht: Merchant's Eye in jedem Kampf, im Endkampf nur, wo das Brett den Bonus Talerregen vergibt (mindestens 2.000
+    Marken am Ende, 500 Punkte; nicht Brett 1); Thief's Eye in jedem Kampf außer dem Endkampf, weil dessen Beute mit dem
+    Lauf endet. Je Kampf eines von jedem. Nicht, solange ein Gegenstandsbonus gehalten wird (Sparsamkeit,
+    Sammelleidenschaft; `KeepsNoItemBonus`), und wie Schaden und Stärkung nur, wo ein Gegenstandsbonus nicht auf dem
+    Spiel steht oder der Weg als nicht getragen gilt (`NonSafetyItemsGo`, A910): Die Augen schützen nichts. Ob der
+    Endkampf Marken gibt, ist unbelegt; Regel 2 rechnet ihn deshalb nicht zum Ertrag, und Merchant's Eye geht in ihm
+    trotzdem, weil es nach dem Lauf wertlos ist und ohne Gegenstandsbonus nichts kostet.
+  - *Grund:* Der Rückweg aus der Arena auf das Brett löscht beide Status. In allen 15 Einsätzen seiner Mitschnitte vom
+    02. bis 14.12.2026 fiel der Status 3,2 bis 3,4 s nach seinem Beginn, 1,5 bis 2,0 s nach dem Wechsel auf das Brett,
+    und stand im nächsten Kampf in keiner Statusliste mehr – gleich, ob ein Kampf, ein Lager oder ein Laden folgte.
+    RSR hatte sie jeweils nach dem Sieg eingesetzt, noch in der Arena, für den nächsten Kampf. Das Auge des Händlers vom
+    13.12.2026 brachte nichts: 1.194 Marken aus den drei Kämpfen danach gegen 1.177 aus den drei davor.
+  - *Marken je Kampf:* Ein Kampf mit Merchant's Eye zählt für den gemessenen Ertrag doppelt (Regel 2), sonst hielte der
+    Laden Marken für einen Ertrag, den ein Kampf ohne Auge nicht bringt.
+  - *Optionen:* (0) Nullvariante: Jedes Auge verfällt. (1) Einsatz auf dem Brett vor dem Kampf: Das Spiel lässt ihn dort
+    nicht zu. (2) Einsatz in der Arena vor dem ersten Angriff: gleiche Wirkung, aber RSR müsste die Arena vor dem Kampf
+    von der nach dem Sieg trennen; genau diese Verwechslung war der Fehler. (3) Gewählt: im Kampf. (4) Einsatz erst am
+    Ende des Kampfs, wenn der Sieg feststeht: spart das Auge bei einer Niederlage, mit der der Lauf ohnehin endet, und
+    verfehlt den Sieg, wenn die Restzeit zu lang geschätzt ist.
+  - *Falsifikation:* (1) *Kein Defekt, die Wirkung gilt ohne Status weiter:* widerlegt an den Marken vom 13.12.2026.
+    (2) *Option falsch, ein im Kampf eingesetztes Auge gilt erst für den nächsten Kampf:* Die Statustexte nennen den
+    nächsten siegreichen Kampf („The next victorious battle“), also den nächsten Sieg, nicht den nächsten Beginn; gälte
+    es anders, könnte das Auge nie wirken, weil der Status den Rückweg nicht übersteht. Gemessen ist es nicht: tragende
+    Annahme. (3) *Ausgeliefert, und nichts ändert sich:* wenn ein Gegenstandsbonus gehalten wird; dann bleiben die Augen
+    mit Absicht liegen.
+  - *Messung:* Die Spur nennt den Einsatz „for this fight“ und die Marken seit dem letzten Laden samt der Zahl der Kämpfe
+    mit Merchant's Eye. Welche Gegenstände RSR als Augen erkannt hat, nennt sie einmal je Sitzung („crucible items
+    read: …“).
+  - *Gegenthese – Ein späterer Kampf bringt mehr:* Wie viele Marken oder wie viel Beute ein Kampf gibt, liest RSR nicht
+    vorab. Früher genutzt, wirkt das Auge, bevor ein Laden oder Schatz kommt; liegen bleiben kostet sicher.
 - *Nicht hier:* Teamgröße und Gattung (bis 4.250 und 750) gehören zum Kader (K7, „Teamgröße nach Punkten", „Team aus
   einer Gattung").
 - *Gegenthese 1 – Die schwerste gelernte Last unterschätzt den nächsten Lauf:* Ein Kampf kann schwerer werden als je
