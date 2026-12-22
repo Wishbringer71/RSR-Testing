@@ -5397,9 +5397,31 @@ BossModReborn kein Modul. Der einzige Blick war „Tödlicher Blick“ des Geruf
 25). Er traf zweimal einen Spieler mit Verhängnis und blieb 14-mal ohne Wirkung. „Starren“ (#44354), „Honigsüße
 Front/Linke/Rechte“ (#44356 bis #44358, Kegel 30 Yalm) und „Vielsagender Glanz“ (#44783, Kreis 6 Yalm) sind Flächen mit
 Omen, keine Blicke (A773).
+- *Nur der Name* (A1265): 37 gegnerische Aktionen ohne Marke heißen wie ein Blick, 15 davon mit Balken (Aktionsblatt,
+  xivapi v2, 22.12.2026). Zwölf der 15 sind andere Angriffe: Erratic Blaster des Flauros-Ebenbilds (#49189, Tankbuster mit
+  Paralyse auf ein Ziel), Paradise Lost bei Prim-Eden und Guardian (Kreise mit 6 y, Raidwides), Soul Douse (Stack),
+  Absolute Terror (Rechteck), Headlight (Bodenfläche). Für sie drehte RSR ihn weg, hielt Aktionen auf den Gegner zurück und
+  lernte aus dem Treffer, der ihn auch abgewandt trifft, ein falsches Urteil. *Gemessen:* Erratischer Puls traf am
+  21.12.2026 den Begleiter mit Paralyse bei 66° Abstand zum Wirkenden, ein Blick endet bei 45°; Verlorenes Paradies traf am
+  selben Abend zwei Spieler im Kreis, einer davon abgewandt.
+  - *Regel:* Der Name zählt nicht, wo die Aktion eine Bodenanzeige trägt – sie sagt dann, wo der Angriff trifft –, und
+    nicht, wo ein Modul sie als Fläche, Tankbuster, Raidwide oder Stack führt. Die Liste erzeugt `gaze_actions.py` aus den
+    Modulen und nimmt gleichnamige Aktionen desselben Moduls ohne Blick mit (den sichtbaren Balken des Gegners, dessen
+    Helfer trifft) sowie Zwillinge mit gleichem Namen, gleicher Form, Reichweite und Wirkzeit (dieselbe Mechanik in anderer
+    Schwierigkeit).
+  - *Optionen:* (0) Nullvariante: falsches Wegdrehen, bis der gestufte Rückfall greift, in jeder Sitzung neu. (A) Gebaut.
+    (B) Den Namen gar nicht zählen: Dann fehlen Demon Eye (#50023), Indolent Will (#10468) und der Balken von Mortal Gaze
+    (#48152), die nur er erkennt. (C) Nur die Bodenanzeige: lässt acht der zwölf stehen.
+  - *Bilanz:* Elf der zwölf Fehlgriffe entfallen, kein Blick geht verloren. *Bleibt:* Paradise Lost, der Kampfabbruch in
+    Futures Rewritten (#40328, dort tötet er ohnehin), und neue Inhalte ohne Modul und ohne Bodenanzeige; für sie bleibt der
+    gestufte Rückfall.
+  - *Falsifikation:* „Ein Modul irrt und der Angriff ist doch ein Blick“ – dann trifft er ihn wie ohne die Blickwache, bis
+    das Modul berichtigt ist; mit Kennzeichen 25 zählt er unabhängig vom Modul. „Nichts ändert sich“ – die zwei Drehungen
+    der Spur (#49189, #15776) fallen beide unter die Regel.
 - *Was ein Blick ist:* eine Aktion mit dem Blick-Kennzeichen des Blatts (`VFX` 25, wie BossMod), eine Aktion, die
   BossModReborns Kampfmodule als Blick führen (A772, „Blicke ohne Kennzeichen, aus BossModReborns Modulen“), oder eine
-  gegnerische Aktion ohne eigene Wirkmarke (`VFX` 0) mit demselben Namen wie eine dieser beiden. Eine gleichnamige
+  gegnerische Aktion ohne eigene Wirkmarke (`VFX` 0) mit demselben Namen wie eine dieser beiden, sofern sie keine
+  Bodenanzeige trägt (`Omen`) und kein BossModReborn-Modul sie als anderen Angriff führt („Nur der Name“ unten). Eine gleichnamige
   Aktion mit einer anderen eigenen Wirkmarke ist kein Blick (A846): Am Blatt gezählt (xivapi v2, 17.12.2026): 230
   Aktionen tragen das Kennzeichen, keine davon eine Spieleraktion, unter 93 Namen. 100 gegnerische Aktionen heißen wie
   eine davon und tragen es nicht: 55 mit einer anderen eigenen Marke, alle mit Wirkzeit, und 45 ohne Marke, 22 davon mit
@@ -5409,7 +5431,7 @@ Omen, keine Blicke (A773).
   danach jeden Getroffenen mit Verhängnis zur leuchtenden Plattform, `MortalRay`, und als Unterbrechungshinweis), Hex
   Eye bei Cerberus (#1914, Kreis), Shifting Light (#9818, Raidwide). Über den Namen hielt RSR beim Taurus Aktionen
   zurück und drehte ihn weg; der Strahl traf ihn trotzdem mit Verhängnis, wie jeden (sein Upload vom 16.11.2026, Brett
-  2). Die 45 ohne Marke bleiben Blicke, darunter die Helferfassungen von „Mortal Gaze“, „Hex Eye“, „Petrifaction“ und
+  2). Von den 45 ohne Marke bleiben Blicke, was „Nur der Name“ nicht ausnimmt, darunter die Helferfassungen von „Mortal Gaze“, „Hex Eye“, „Petrifaction“ und
   „Evil Eye“. Die Namen liest RSR einmal im Hintergrund, am englischen Blatt; bis dahin zählt das Kennzeichen. Scheitert
   das Lesen, versucht RSR es nach dem nächsten Gebietswechsel erneut, statt die Sitzung ohne Namen zu bleiben. Was
   BossModReborn nur in selbst gebauten Blicken führt, zählt nicht; Status, Kopfmarker und umgekehrte Namen ergänzen die

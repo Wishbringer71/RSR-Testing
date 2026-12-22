@@ -163,7 +163,6 @@
  "ShouldKickstartCharge": "Daedalus, Werkzeugquelle (Konzept 14)",
  "ShouldUseHyperchargeST": "WrathCombo (Konzept 15)",
  "ShowPositionals": "BossModReborn 7a157cc (13.12.2026), BossMod/Automation/Planner/PlanWindow.cs",
- "SimpleAOEs": "BossModReborn 7a157cc (13.12.2026), BossMod/Encounters/Components/GenericAOEs.cs",
  "SingleTargetCast": "BossModReborn 7a157cc (13.12.2026), BossMod/Encounters/Components/UnavoidableDamage.cs",
  "SmartRotationTweak": "BossModReborn 7a157cc (13.12.2026), BossMod/Game/ActionManagerEx.cs",
  "StartAreaTargetingMode": "ffxiv_dx11.exe 2026.11.25, Funktionsname aus FFXIVClientStructs ida/data.yml a437db3 (19.12.2026)",

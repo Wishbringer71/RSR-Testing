@@ -1557,7 +1557,7 @@ internal static partial class GazeWatch
 			return known;
 		}
 
-		if (GazeActions.Unsure.Contains(actionId))
+		if (GazeActions.Unsure.Contains(actionId) || GazeActions.Others.Contains(actionId))
 		{
 			return _kinds[actionId] = Kind.None;
 		}
@@ -1582,8 +1582,9 @@ internal static partial class GazeWatch
 		{
 			var name = action.Name.ExtractText();
 			// A846: the name speaks only for a namesake without a cast mark of its own, as a helper's is. One with another
-			// mark is a different attack - Mortal Ray (#48143) is a raidwide with Doom to both BossMods, not a gaze.
-			var unmarked = action.VFX.RowId == 0;
+			// mark is a different attack - Mortal Ray (#48143) is a raidwide with Doom to both BossMods, not a gaze. A1265: nor
+			// does it speak for one that draws its area on the ground (Omen).
+			var unmarked = action.VFX.RowId == 0 && action.Omen.RowId == 0;
 			kind = (action.VFX.RowId == GazeCastVfx && (texts == null || !texts.InvertedAll.Contains(name)))
 				|| (unmarked && texts != null && texts.GazeNames.Contains(name)) ? Kind.Gaze
 				: unmarked && texts != null && texts.InvertedNames.Contains(name) ? Kind.Inverted

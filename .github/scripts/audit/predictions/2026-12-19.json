@@ -286,6 +286,13 @@
   "match": "gaze: hit (?:despite RSR's facing|again) by .+ by a marker to look"
  },
  {
+  "id": "gaze-not-by-name-alone",
+  "archive": "A1265",
+  "kind": "absent",
+  "situation": "gaze: ",
+  "match": "gaze: .+#(?:49189|15776|45637) "
+ },
+ {
   "id": "bell-follow-up-not-chosen",
   "archive": "A1207",
   "kind": "absent",

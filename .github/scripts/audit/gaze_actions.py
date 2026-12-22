@@ -13,6 +13,11 @@ the gaze mark or a gaze's name. A class that inverts nothing and puts the eye wh
 `OnCastStarted`, without a module setting) gives its cast ids to `Gazes`. RSR places the eye at the caster, at the cast's
 location only for a ground-targeted action; the packet's place is the caster's for these (concept 13, A786, A789).
 
+`Others` (A1265) are the enemy actions without a cast mark that carry a gaze's name but are another attack: a module reads
+the id with a component for areas, single targets, raidwides or stacks. With it go the ids of the same module and sheet
+name - the visible bar whose helper hits - unless one of that name there is a gaze, and twins on the sheet with the same
+name, shape, range and cast time (the mechanic in another difficulty). A component that only counts casts says nothing.
+
   generate <BossmodReborn checkout>   writes RotationSolver/Engine/Data/Resources/GazeActions.g.cs.
   --check       the file in the tree: ids ascending and unique, none in both lists, every id an enemy action of the
                 Action sheet (xivapi v2; skipped when xivapi cannot be reached), and written from the BossModReborn
@@ -22,6 +27,7 @@ location only for a ground-targeted action; the packet's place is the caster's f
 
 Usage: python3 .github/scripts/audit/gaze_actions.py generate <bmr> | --check | --self-test
 """
+import itertools
 import json
 import re
 import subprocess
@@ -41,7 +47,12 @@ AID_REF = re.compile(r'\(uint\)AID\.(\w+)')
 LIST = re.compile(r'internal static readonly HashSet<uint> (\w+) =\s*\[([0-9, \n\t]*)\];')
 GENERIC = re.compile(r'class (\w+)\([^)]*\)\s*:\s*Components\.GenericGaze\b')
 NEXT_CLASS = re.compile(r'\n(?:(?:sealed|public|internal|abstract|private)\s+)*class \w+')
-LISTS = ('Gazes', 'Inverted', 'Unsure')
+LISTS = ('Gazes', 'Inverted', 'Unsure', 'Others')
+COMPONENT = re.compile(r'Components\.(\w+)\(\s*module\s*,\s*(\[.*?\]|\(uint\)AID\.\w+)', re.S)
+# Components that say nothing about what the attack is, and the gaze ones.
+SAYS_NOTHING = {'CastGaze', 'CastGazes', 'GenericGaze', 'CastCounter', 'CastCounterMulti', 'CastHint', 'CastHints'}
+SHEET_FIELDS = 'Name,VFX@as(raw),Omen@as(raw),CastType,EffectRange,Cast100ms,IsPlayerAction'
+GAZE_VFX = 25
 
 
 def aid_values(texts):
@@ -112,6 +123,66 @@ def read_modules(texts):
     return gazes, inverse, unsure, unknown
 
 
+def other_attacks(texts, values):
+    """The ids the module reads with a component for another kind of attack."""
+    found = set()
+    for text in texts:
+        for component, names in COMPONENT.findall(text):
+            if component not in SAYS_NOTHING:
+                found |= {values[n] for n in AID_REF.findall(names) if n in values}
+    return found
+
+
+def namesakes(modules, rows, gazes, inverse, unsure):
+    """The enemy actions without a cast mark and listed nowhere that share a gaze's name and are another attack.
+    `modules`: (every id of a module directory's enums, the ids it reads as another attack)."""
+    listed = gazes | inverse | unsure
+
+    def marked(n):
+        return rows[n]['VFX@as(raw)'] == GAZE_VFX or n in gazes or n in inverse
+
+    names = {row['Name'] for n, row in rows.items() if row['Name'] and not row['IsPlayerAction'] and n not in unsure and marked(n)}
+    candidates = {n for n, row in rows.items() if row['Name'] in names and not row['IsPlayerAction']
+                  and row['VFX@as(raw)'] == 0 and n not in listed}
+    found = set()
+    for ids, others in modules:
+        named = {n for n in ids if n in rows}
+        for name in {rows[n]['Name'] for n in others & candidates}:
+            same = {n for n in named if rows[n]['Name'] == name}
+            if not any(marked(n) or n in unsure for n in same):
+                found |= same & candidates
+
+    def shape(n):
+        return tuple(rows[n][k] for k in ('Name', 'CastType', 'EffectRange', 'Cast100ms'))
+
+    shapes = {shape(n) for n in found if rows[n]['Cast100ms']}
+    return found | {n for n in candidates if shape(n) in shapes}
+
+
+def sheet(fetch):
+    """Every row of the Action sheet with the fields `namesakes` reads; None where a page cannot be read."""
+    rows, after = {}, 0
+    while True:
+        answer = fetch(f'{API}/sheet/Action?limit=500&after={after}&language=en&fields={SHEET_FIELDS}')
+        if answer is None:
+            return None
+        page = answer.get('rows', [])
+        if not page:
+            return rows
+        for row in page:
+            rows[row['row_id']] = row['fields']
+        after = page[-1]['row_id']
+
+
+def modules_of(bmr):
+    found = []
+    for directory in sorted({p.parent for p in (bmr / 'BossMod/Modules').rglob('*.cs')}):
+        texts = [p.read_text(encoding='utf-8', errors='replace') for p in sorted(directory.glob('*.cs'))]
+        values = aid_values(texts)
+        found.append((set(values.values()), other_attacks(texts, values)))
+    return found
+
+
 def collect(bmr):
     gazes, inverse, unsure, unknown = set(), set(), set(), []
     for directory in sorted({p.parent for p in (bmr / 'BossMod/Modules').rglob('*.cs')}):
@@ -124,7 +195,7 @@ def collect(bmr):
     return gazes - inverse, inverse, unsure - gazes - inverse, unknown
 
 
-def render(gazes, inverse, unsure, source):
+def render(gazes, inverse, unsure, others, source):
     def block(name, ids, doc):
         lines = [f'\t/// <summary>{doc}</summary>', f'\tinternal static readonly HashSet<uint> {name} =', '\t[']
         ordered = sorted(ids)
@@ -152,6 +223,8 @@ def render(gazes, inverse, unsure, source):
     lines.append('')
     lines += block('Unsure', unsure, 'Ids the modules use only in gazes they build at runtime (eye elsewhere, inversion '
                    'by icon, status or animation): no gaze for RSR.')
+    lines.append('')
+    lines += block('Others', others, 'Attacks of another kind that only share a gaze\'s name (A1265): no gaze for RSR.')
     lines.append('}')
     return '\n'.join(lines) + '\n'
 
@@ -184,7 +257,7 @@ def problems(lists, rows):
                     found.append(f'{name}: {n} is no row of the Action sheet')
                 elif row.get('IsPlayerAction'):
                     found.append(f'{name}: {n} is a player action')
-    for a, b in (('Gazes', 'Inverted'), ('Gazes', 'Unsure'), ('Inverted', 'Unsure')):
+    for a, b in itertools.combinations(LISTS, 2):
         both = set(lists.get(a, [])) & set(lists.get(b, []))
         if both:
             found.append(f'in {a} and {b}: {sorted(both)}')
@@ -225,7 +298,7 @@ def sheet_rows(ids, fetch):
 def check(fetch=fetch_json):
     text = OUT.read_text(encoding='utf-8')
     lists = parse_generated(text)
-    ids = set(lists.get('Gazes', [])) | set(lists.get('Inverted', []))  # Unsure holds helper rows without a name too
+    ids = set(lists.get('Gazes', [])) | set(lists.get('Inverted', [])) | set(lists.get('Others', []))  # Unsure holds helper rows without a name too
     rows = sheet_rows(ids, fetch)
     found = problems(lists, rows) + stale(text, json.loads(VERSIONS.read_text(encoding='utf-8')))
     for p in found:
@@ -234,7 +307,7 @@ def check(fetch=fetch_json):
         print('xivapi is not reachable: the ids were not held against the Action sheet this run.')
     if not found:
         print(f'{OUT.relative_to(ROOT)}: {len(lists["Gazes"])} gaze(s), {len(lists["Inverted"])} inverted, '
-              f'{len(lists["Unsure"])} unsure'
+              f'{len(lists["Unsure"])} unsure, {len(lists["Others"])} namesake(s) of another kind'
               + ('' if rows is None else ', every id an enemy action of the Action sheet') + '.')
     return 1 if found else 0
 
@@ -269,14 +342,39 @@ def self_test():
     enums = 'public enum AID : uint\n{\n    Split = 7,\n}\n'
     user = 'class G(BossModule module) : Components.CastGaze(module, (uint)AID.Split, range: 20f);\n'
     assert read_modules([enums, user])[0] == {7}
-    text = render({29821, 29828}, {40000}, {50}, 'test')
-    assert parse_generated(text) == {'Gazes': [29821, 29828], 'Inverted': [40000], 'Unsure': [50]}, parse_generated(text)
-    assert problems({'Gazes': [2, 1], 'Inverted': [], 'Unsure': []}, None) == ['Gazes: not ascending and unique']
-    assert problems({'Gazes': [1], 'Inverted': [1], 'Unsure': []}, None) == ['in Gazes and Inverted: [1]']
-    assert problems({'Gazes': [1], 'Inverted': [], 'Unsure': [1]}, None) == ['in Gazes and Unsure: [1]']
-    assert problems({'Gazes': [1], 'Inverted': []}, None) == ['Unsure: list missing']
-    assert problems({'Gazes': [5], 'Inverted': [], 'Unsure': []}, {5: {'IsPlayerAction': True}}) == ['Gazes: 5 is a player action']
-    assert problems({'Gazes': [6], 'Inverted': [], 'Unsure': []}, {}) == ['Gazes: 6 is no row of the Action sheet']
+    text = render({29821, 29828}, {40000}, {50}, {60}, 'test')
+    assert parse_generated(text) == {'Gazes': [29821, 29828], 'Inverted': [40000], 'Unsure': [50], 'Others': [60]}, parse_generated(text)
+    assert problems({'Gazes': [2, 1], 'Inverted': [], 'Unsure': [], 'Others': []}, None) == ['Gazes: not ascending and unique']
+    assert problems({'Gazes': [1], 'Inverted': [1], 'Unsure': [], 'Others': []}, None) == ['in Gazes and Inverted: [1]']
+    assert problems({'Gazes': [1], 'Inverted': [], 'Unsure': [1], 'Others': []}, None) == ['in Gazes and Unsure: [1]']
+    assert problems({'Gazes': [1], 'Inverted': [], 'Unsure': [], 'Others': [1]}, None) == ['in Gazes and Others: [1]']
+    assert problems({'Gazes': [1], 'Inverted': [], 'Others': []}, None) == ['Unsure: list missing']
+    assert problems({'Gazes': [5], 'Inverted': [], 'Unsure': [], 'Others': []}, {5: {'IsPlayerAction': True}}) == ['Gazes: 5 is a player action']
+    assert problems({'Gazes': [6], 'Inverted': [], 'Unsure': [], 'Others': []}, {}) == ['Gazes: 6 is no row of the Action sheet']
+
+    def row(name, vfx=0, kind=1, reach=0, cast=50, player=False):
+        return {'Name': name, 'VFX@as(raw)': vfx, 'Omen@as(raw)': 0, 'CastType': kind, 'EffectRange': reach, 'Cast100ms': cast,
+                'IsPlayerAction': player}
+
+    code = ('sealed class P(BossModule module) : Components.SimpleAOEs(module, (uint)AID.Fall, 6f);\n'
+            'sealed class Q(BossModule module) : Components.RaidwideCasts(module, [(uint)AID.Fall2, (uint)AID.Wrath]);\n'
+            'sealed class S(BossModule module) : Components.CastCounter(module, (uint)AID.Count);\n'
+            'sealed class T(BossModule module) : Components.CastGaze(module, (uint)AID.Stare);\n')
+    names = {'Fall': 100, 'Fall2': 101, 'Wrath': 102, 'Count': 103, 'Stare': 104}
+    assert other_attacks([code], names) == {100, 101, 102}
+    rows = {1: row('Eye', 25), 2: row('Mark', 25), 3: row('Lone', 25), 4: row('Glare', 25), 5: row('Own', 25),
+            10: row('Eye', kind=2, reach=6), 11: row('Eye'), 12: row('Eye', kind=2, reach=6), 13: row('Eye', kind=2, reach=9),
+            20: row('Mark', kind=2, reach=6), 21: row('Mark'), 22: row('Mark', 25), 30: row('Lone'),
+            40: row('Glare', 7), 41: row('Elsewhere'), 50: row('Own', player=True), 51: row('Own')}
+    modules = [({10, 11}, {10}), ({20, 21, 22}, {20}), ({30}, set()), ({40, 41}, {40, 41}), ({50, 51}, {51})]
+    # The attack, its bar and its twin; not another shape, not beside a gaze of the name, not where only counted, not a
+    # marked one, no other name, no player action.
+    assert namesakes(modules, rows, set(), set(), set()) == {10, 11, 12, 51}, namesakes(modules, rows, set(), set(), set())
+    assert namesakes(modules, rows, {11}, set(), set()) == {51}
+    assert namesakes(modules, rows, set(), set(), {10}) == {51}
+    pages = {0: {'rows': [{'row_id': 7, 'fields': row('A')}]}, 7: {'rows': []}}
+    assert sheet(lambda url: pages[int(re.search(r'after=(\d+)', url)[1])]) == {7: row('A')}
+    assert sheet(lambda url: None) is None
     head = '// Written by .github/scripts/audit/gaze_actions.py from FFXIV-CombatReborn/BossmodReborn 078172423 2026-12-12;'
     entry = {'sources': [{'repo': 'FFXIV-CombatReborn/BossmodReborn', 'commit': '078172423' + '0' * 31}]}
     assert stale(head, entry) == []
@@ -289,7 +387,9 @@ def self_test():
           'their ids, inverted by name or position; unknown names are reported; a module\'s own gaze class gives its '
           'ids as unsure, or as gazes when it inverts nothing and places the eye at the cast without a setting; the '
           'file round-trips; disorder, overlap of any two lists, a missing list, player actions and missing rows are '
-          'reported; a file from another BossModReborn commit than the recorded one is reported, the same one not')
+          'reported; a file from another BossModReborn commit than the recorded one is reported, the same one not; a '
+          'namesake another component reads counts as another attack with its bar and its twin, never beside a gaze of '
+          'that name, with a mark of its own, or where a module only counts it')
     return 0
 
 
@@ -305,8 +405,14 @@ def main(argv):
         gazes, inverse, unsure, unknown = collect(bmr)
         for u in unknown:
             print(f'unresolved action, left out: {u}')
-        OUT.write_text(render(gazes, inverse, unsure, f'FFXIV-CombatReborn/BossmodReborn {commit}'), encoding='utf-8')
-        print(f'{OUT.relative_to(ROOT)}: {len(gazes)} gaze(s), {len(inverse)} inverted, {len(unsure)} unsure')
+        rows = sheet(fetch_json)
+        if rows is None:
+            print('xivapi is not reachable: nothing written.')
+            return 1
+        others = namesakes(modules_of(bmr), rows, gazes, inverse, unsure)
+        OUT.write_text(render(gazes, inverse, unsure, others, f'FFXIV-CombatReborn/BossmodReborn {commit}'), encoding='utf-8')
+        print(f'{OUT.relative_to(ROOT)}: {len(gazes)} gaze(s), {len(inverse)} inverted, {len(unsure)} unsure, '
+              f'{len(others)} namesake(s) of another kind')
         return 0
     print(__doc__)
     return 2

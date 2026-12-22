@@ -328,3 +328,6 @@ What this release changes in the fight. For the whole distance from upstream, se
   (before: about 10 % of the delay), so the defence plan no longer ends before the hit.
 - Turning away from (or towards) the eye of a "no look" or "look" marker now follows the cast bar of the enemy behind it, about 0.2 s
   earlier than the marker's own time, so the turn reaches the server before the gaze falls.
+- Attacks that only share a gaze's name - Erratic Blaster of the Crucible's Flauros, Paradise Lost of Eden Prime, Headlight of Doomtrain -
+  no longer make RSR turn away or hold actions; the list comes from BossModReborn's modules, and an attack that draws its area on the
+  ground never counts by name.

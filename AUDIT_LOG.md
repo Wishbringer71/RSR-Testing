@@ -39761,6 +39761,21 @@ Schaden einstecken muss. Konzept 21, K8, *Stärkung nur, wo sie wirkt* (Z63); Ko
 - *Prüfgrad:* Messung am Mitschnitt, Compile. Dass die Drehung jetzt reicht, ist ein Schluss aus zwei Treffern.
 - *Vorhersage:* `gaze-marker-by-the-bar`: kein „hit despite RSR's facing“ durch einen Marker nach einer Drehung.
 
+### A1265 · Blickwache: Angriffe, die nur den Namen eines Blicks tragen (22.12.2026)
+
+- *Anlass:* die zwei übrigen Fälle der Vorhersage `gaze-no-hit-after-turn` (A801) in der Spur vom 21.12.2026: Erratischer
+  Puls des Flauros-Ebenbilds (#49189) und Verlorenes Paradies von Prim-Eden (#15776).
+- *Ursache:* Beide zählten über den Namen als Blick (gleichnamige Aktionen mit Kennzeichen 25). BossModReborn führt #49189
+  als Tankbuster mit Paralyse, #15776 als Kreis mit 6 y. Gemessen: #49189 traf den Begleiter bei 66° Abstand.
+- *Umfang:* Aktionsblatt vollständig (51.500 Zeilen ab #1): 37 gegnerische Aktionen ohne Marke mit dem Namen eines Blicks, 15 mit
+  Balken, davon 12 andere Angriffe.
+- *Folge:* Liste `Others` in `gaze_actions.py` (10 Aktionen, aus den Modulen erzeugt, samt sichtbarem Balken und
+  Zwillingen) und die Bedingung, dass eine Aktion mit Bodenanzeige nicht über den Namen zählt (#45637). Elf der zwölf
+  entfallen; offen bleibt #40328, ein Kampfabbruch.
+- *Vorhersage A801:* Alle vier Fehlschläge sind damit erklärt: zwei Zeitpunkt des Markers (A1264), zwei keine Blicke.
+- *Prüfgrad:* Blatt, Module, Mitschnitt, Selbsttest, Compile.
+- *Vorhersage:* `gaze-not-by-name-alone`: keine Blickzeile zu #49189, #15776 oder #45637.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
