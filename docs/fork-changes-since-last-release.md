@@ -260,6 +260,9 @@ What this release changes in the fight. For the whole distance from upstream, se
 - The Treant's Acorn Bomb counts as protection: its Nightmare stops the target and every enemy around it for up to 30 s
   and does not end when they are hit. In danger RSR calls the Treant and uses that Trick first against enemies it can
   hold, on the boards by the resistance the game's sheet lists. RSR learns per kind of enemy where it does not work.
+- Capture goes once more on a marked beast just before it falls, at the lower HP it has then; the first, safe mark stays
+  as it was. If the game does not take the second one, RSR stops using it for the session.
+- Kills by other players nearby no longer make RSR mark a beast at full HP.
 
 ## Deep dungeons
 

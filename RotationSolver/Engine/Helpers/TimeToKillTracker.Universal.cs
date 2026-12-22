@@ -11,7 +11,7 @@ internal static partial class TimeToKillTracker
 	// A527: every fall this sample shows against the earlier ones of the same enemy, and against its last full health.
 	private static void LearnFall(History history, long now, float ratio)
 	{
-		if (history.MaxHp == 0)
+		if (history.MaxHp == 0 || !history.Yours)
 		{
 			return;
 		}

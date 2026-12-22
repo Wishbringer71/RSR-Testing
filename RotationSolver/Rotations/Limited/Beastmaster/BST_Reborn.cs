@@ -2775,14 +2775,16 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 		// A1, A2 (concept 01, A487, A525, A527): Capture first, on the last weaponskill whose mark is sure to arrive before
 		// a familiar you lack falls. Out of combat only on the enemy RSR attacks anyway, so it pulls no other: trash that
 		// falls within a weaponskill is marked with the pull.
-		if (CaptureFamiliars && CapturePvE.CanUse(out act)
+		if (CaptureFamiliars && CaptureOwed(out act)
 			&& (InCombat || (CurrentTarget is { } attacked && CapturePvE.Target.Target?.GameObjectId == attacked.GameObjectId)))
 		{
 			var why = string.Empty;
 			if (CapturePvE.Target.Target is { } marked)
 			{
 				CaptureAimed(marked);
-				_ = CaptureNow(marked, out why);
+				why = marked.HasStatus(true, StatusID.InterestCaptured)
+					? $"second Capture on the marked, it holds {marked.GetHealthRatio():P1}"
+					: CaptureNow(marked, out var due) ? due : string.Empty;
 			}
 
 			// A530: the choice repeats every frame until the weaponskill goes and its figures move with it; one line per

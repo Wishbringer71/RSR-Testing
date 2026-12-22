@@ -251,6 +251,13 @@
   "match": "nightmare on .+: ended with"
  },
  {
+  "id": "second-capture-renews",
+  "archive": "A1259",
+  "kind": "absent",
+  "situation": "second Capture on .+: its mark",
+  "match": "second Capture on .+: its mark did not run anew"
+ },
+ {
   "id": "bell-follow-up-not-chosen",
   "archive": "A1207",
   "kind": "absent",

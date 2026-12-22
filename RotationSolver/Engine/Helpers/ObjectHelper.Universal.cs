@@ -21,6 +21,17 @@ namespace RotationSolver.Engine.Helpers;
 public static partial class ObjectHelper
 {
 	/// <summary>
+	/// Whether an enemy attacks you, your party or what you command - not one another player fights beside you in the open
+	/// world.
+	/// </summary>
+	internal static bool FightsYourSide(this IBattleChara hostile)
+	{
+		var player = Player.Object;
+		return player != null && Svc.Objects.SearchById(hostile.TargetObjectId) is IBattleChara target
+			&& (target.GameObjectId == player.GameObjectId || target.OwnerId == player.GameObjectId || target.IsParty());
+	}
+
+	/// <summary>
 	/// Hitbox-to-hitbox distance of two figures on the ground plane, as the game measures action range: tank protection
 	/// (who stands in reach of an attacker) and the Beastmaster's enmity rules in the Crucible (concept 21, K9).
 	/// </summary>

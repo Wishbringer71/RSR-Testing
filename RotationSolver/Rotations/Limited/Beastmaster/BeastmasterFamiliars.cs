@@ -437,12 +437,13 @@ public partial class BeastmasterRotation
 	/// A1 and A2 of concept 01 ("Was gilt beim Anfreunden", A487, A525): <paramref name="target"/> can become a familiar
 	/// the player has not got, is not marked by the player, not above his level, the game would take Capture on it - and
 	/// waiting for the next weaponskill could let it fall before that mark arrives (<see cref="CaptureNow"/>), so the mark
-	/// is sure to land at the least HP that allows it.
+	/// is sure to land at the least HP that allows it. One marked already is due once more before it falls
+	/// (<see cref="SecondCaptureDue"/>).
 	/// </summary>
 	public static unsafe bool CaptureDue(IBattleChara target)
 	{
 		var player = Player;
-		if (player == null || target.Level > player.Level || target.HasStatus(true, StatusID.InterestCaptured))
+		if (player == null || target.Level > player.Level)
 		{
 			return false;
 		}
@@ -454,7 +455,7 @@ public partial class BeastmasterRotation
 		}
 
 		// A2 (A525): now, when waiting for the next weaponskill could let it fall before that mark arrives.
-		if (!CaptureNow(target, out _))
+		if (target.HasStatus(true, StatusID.InterestCaptured) ? !SecondCaptureDue(target) : !CaptureNow(target, out _))
 		{
 			return false;
 		}
@@ -516,10 +517,69 @@ public partial class BeastmasterRotation
 		return false;
 	}
 
+	// A1259: whether the game took a second Capture on a marked enemy - its mark ran from the full time again; null until one
+	// was seen in this session.
+	private static bool? _captureRenews;
+
+	/// <summary>
+	/// Concept 01, "Zweites Anfreunden" (A1259): whether <paramref name="target"/>, marked by you, is due one more Capture at
+	/// the lower health it holds now: its corrected time to kill is within what remains of the running weaponskill, one more
+	/// and the landing. Once per enemy, and not where the game has not taken one in this session.
+	/// </summary>
+	public static bool SecondCaptureDue(IBattleChara target)
+	{
+		if (target == null || _captureRenews == false || !_captureWatch.TryGetValue(target.GameObjectId, out var watch)
+			|| !watch.Marked || watch.SecondAt != default)
+		{
+			return false;
+		}
+
+		var ttk = target.GetCorrectedTTK();
+		return !float.IsNaN(ttk) && ttk <= WeaponRemain + WeaponTotal + CaptureLanding;
+	}
+
+	// Follows a second Capture on a marked enemy: when it was pressed, and whether the mark ran from the full time again.
+	private static CaptureWatch FollowSecondCapture(IBattleChara hostile, CaptureWatch watch)
+	{
+		var left = hostile.StatusTime(true, StatusID.InterestCaptured);
+		var now = DateTime.Now;
+		var pressed = CapturePressedWithinGcd() ? now.AddSeconds(-DataCenter.DefaultGCDElapsed) : default;
+		if (!watch.Marked)
+		{
+			return watch with { MarkLeft = left, MarkPressedAt = pressed };
+		}
+
+		if (watch.SecondAt == default)
+		{
+			// A press of its own, not the one that laid the mark.
+			return pressed != default && pressed > watch.MarkPressedAt.AddSeconds(CaptureLanding)
+				? watch with { SecondAt = pressed }
+				: watch with { MarkLeft = left };
+		}
+
+		if (!watch.SecondJudged && left > watch.MarkLeft)
+		{
+			_captureRenews = true;
+			DefenseTrace.Line($"second Capture on {watch.Name} ({watch.Pet}): its mark runs anew ({watch.MarkLeft:F1} -> {left:F1} s) "
+				+ $"at {hostile.GetHealthRatio():P1} HP");
+			return watch with { SecondJudged = true };
+		}
+
+		if (!watch.SecondJudged && (now - watch.SecondAt).TotalSeconds > DataCenter.DefaultGCDTotal)
+		{
+			_captureRenews ??= false;
+			DefenseTrace.Line($"second Capture on {watch.Name} ({watch.Pet}): its mark did not run anew ({left:F1} s left)"
+				+ (_captureRenews == false ? " - no more second Captures in this session" : string.Empty));
+			return watch with { SecondJudged = true };
+		}
+
+		return watch;
+	}
+
 	// An enemy in combat that would be a familiar the player lacks, followed until it falls (A2's trace, A523); when RSR
 	// last chose Capture on it (A528).
 	private readonly record struct CaptureWatch(string Name, BeastmasterPet Pet, bool Aimed, DateTime AimedAt, bool Marked,
-		float Ttk);
+		float Ttk, float MarkLeft = 0f, DateTime MarkPressedAt = default, DateTime SecondAt = default, bool SecondJudged = false);
 
 	private static readonly Dictionary<ulong, CaptureWatch> _captureWatch = [];
 	private static readonly HashSet<ulong> _captureSeen = [];
@@ -611,6 +671,11 @@ public partial class BeastmasterRotation
 				DefenseTrace.Line($"Capture: mark on {watch.Name} ({watch.Pet}) {_captureLanding:F2} s after the press "
 					+ (byRsr ? "by RSR" : "by hand") + $", {hostile.GetHealthRatio():P1} HP - the next Capture counts "
 					+ "this landing");
+			}
+
+			if (marked)
+			{
+				watch = FollowSecondCapture(hostile, watch);
 			}
 
 			_captureWatch[id] = watch with { Marked = watch.Marked || marked, Ttk = hostile.GetCorrectedTTK() };
@@ -1052,18 +1117,10 @@ public partial class BeastmasterRotation
 	/// </summary>
 	public static int EnemiesFighting()
 	{
-		var player = Player;
-		if (player == null)
-		{
-			return 0;
-		}
-
 		var count = 0;
 		foreach (var hostile in DataCenter.AllHostileTargets)
 		{
-			if (hostile != null && !hostile.IsDead && hostile.InCombat()
-				&& Svc.Objects.SearchById(hostile.TargetObjectId) is IBattleChara target
-				&& (target.GameObjectId == player.GameObjectId || target.OwnerId == player.GameObjectId || target.IsParty()))
+			if (hostile != null && !hostile.IsDead && hostile.InCombat() && hostile.FightsYourSide())
 			{
 				count++;
 			}

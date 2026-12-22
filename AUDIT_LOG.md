@@ -39668,6 +39668,21 @@ Schaden einstecken muss. Konzept 21, K8, *Stärkung nur, wo sie wirkt* (Z63); Ko
 - *Vorhersage:* `nightmare-holds-under-hits`: keine Zeile „nightmare on …: ended with … left“.
 - *Prüfgrad:* Compile und Messung; im Kampf offen.
 
+### A1259 · Beastmaster: Anfreunden – fremde Kills, zweite Markierung, keine Sperre je Art (22.12.2026)
+
+- *Anlass:* TODO „Beastmaster: offene Lagen beim Anfreunden und bei der Hornbelegung“, die drei Lagen des Anfreundens.
+- *Fremde Kills:* `TimeToKillTracker` lernte den größten Einbruch des Gebiets an jedem Gegner der Liste. Er zählt jetzt nur,
+  wer dich, deine Gruppe oder deinen Begleiter angriff oder dein Ziel war.
+- *Zweite Markierung:* Die sichere Markierung bleibt; ist die Restzeit der markierten Bestie nicht länger als Rest des GCD,
+  ein GCD und Landezeit, geht Anfreunden einmal erneut. Modell (4.000 Kills je Kurs): LP beim Markieren im Mittel
+  9 bis 16 % → 7 bis 10 %, bei umgekehrt proportionaler Chance das 1,4- bis 2,4-fache. Nimmt das Spiel es nicht an, lässt
+  RSR es für die Sitzung.
+- *Keine Sperre je Art:* Eine Art ohne Pakt ist nicht beobachtet; die Sperre träfe die seltene Bestie mit kleiner Chance.
+- *Daten:* In den Spuren seit dem 05.12.2026 steht keine Zeile „Capture:“; ihm fehlte an keinem Gegner ein Begleiter. Für
+  ihn ändert sich deshalb derzeit nichts.
+- *Vorhersage:* `second-capture-renews`: „second Capture on …: its mark runs anew“; Gegenprobe „did not run anew“.
+- *Prüfgrad:* Compile und Modell; im Spiel offen.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

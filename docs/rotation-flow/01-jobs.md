@@ -124,7 +124,7 @@ nicht, und RSR schreibt keine Zeile dazu.
   derselben Art.
 - Jede Fläche eines Begleiters trifft das ganze Rudel (B5, *Flächen, tragende Annahme*). Prüft: je Zeile 22 einer
   Begleiter-Fläche die Zahl der Ziele gegen die Gegner im Kampf; TODO,
-  „Beastmaster: offene Lagen beim Anfreunden und bei der Hornbelegung“.
+  „Beastmaster: offene Lagen bei der Hornbelegung“.
 - Der Begleiterbefehl „Lauf" schickt den Begleiter fort (Werkzeugquellen). Prüft: die Selbstmessung
   „Away did not retreat“.
 - Die Kombofaktoren 1,2, 1,5 und 2,0 und die Kettenfaktoren bis 3,0 (Community-Wiki). Prüft: Schaden der Kombos je
@@ -2507,7 +2507,7 @@ mit ihm anfreunden kann, und das Talent dann so einsetzen, dass es wahrscheinlic
 
 **Was gilt beim Anfreunden** (Option „Capture familiars you do not have yet", ab Werk an; A487):
 - *A1 – Wen:* einen Gegner, der nach den Blättern ein Begleiter ist („Was eine Bestie ist, sagen die Blätter“), den du nach `XBMManager` noch nicht hast,
-  der nicht schon von dir markiert ist (Interest Captured, 4626, von dir gelegt; die Markierung eines anderen
+  der nicht schon von dir markiert ist (Ausnahme: das Nachmarkieren unter „Zweites Anfreunden“; Interest Captured, 4626, von dir gelegt; die Markierung eines anderen
   Beastmasters zählt nicht, denn die Chance ist je Spieler getrennt und verlangt das eigene Anfreunden – consolegameswiki,
   „Beastmaster“, Gemeinschaftsquelle, ungeprüft, gelesen 16.12.2026), nicht über deiner Stufe steht und höchstens 10 y entfernt
   ist; solange du nicht schon einen markierst (Capturing Interest, 4624, auf dir). Beide Status legst du selbst: In seinem Mitschnitt vom 07.12.2026 trägt jede ihrer Zeilen den Spieler als Quelle, Capturing Interest auch als Ziel; deshalb zählt die Rotation nur Status aus deiner Quelle. Hat das Spiel die Liste noch nicht geladen
@@ -2523,12 +2523,14 @@ mit ihm anfreunden kann, und das Talent dann so einsetzen, dass es wahrscheinlic
     - *seiner:* aus seiner Gesundheitshistorie (die letzten 30 s, einmal je Sekunde abgetastet, `TimeToKillTracker`),
       beginnend mit der letzten Abtastung bei vollen LP, seine LP in diesem Augenblick als jüngster Wert. Ist sie kürzer
       als die Spanne, gilt der Einbruch seit dieser vollen Abtastung, auf die Spanne hochgerechnet.
-    - *der des Gebiets:* der größte Einbruch in LP, den irgendein Gegner in diesem Gebiet über eine so lange Spanne
-      erlitten hat, seinen tödlichen Treffer eingeschlossen (die erste Abtastung nach dem Tod liest 0; der Körper liegt
-      noch einen Moment), geteilt durch seine eigenen maximalen LP. Ein Gebietswechsel setzt ihn zurück.
-      Offen: „Irgendein Gegner“ schließt Gegner ein, die ein fremder Spieler daneben tötet (offene Welt, FATE). Ein
-      einziger solcher Kill macht bis zum Gebietswechsel aus A2 ein „sofort markieren“ bei vollen LP, das unter
-      „Verworfen“ ausgeschlossen ist; B5 grenzt dieselben Gegner aus („Was als Nächstes kommt“). TODO, „Beastmaster: offene Lagen beim Anfreunden und bei der Hornbelegung“.
+    - *der des Gebiets:* der größte Einbruch in LP, den ein Gegner deines Kampfes in diesem Gebiet über eine so lange
+      Spanne erlitten hat, seinen tödlichen Treffer eingeschlossen (die erste Abtastung nach dem Tod liest 0; der Körper
+      liegt noch einen Moment), geteilt durch seine eigenen maximalen LP. Ein Gebietswechsel setzt ihn zurück. Zu deinem
+      Kampf gehört, wer dich, deine Gruppe oder deinen Begleiter angreift oder dein Ziel war (A1259). Grund: Zählte der
+      Gegner, den ein fremder Spieler daneben fällt (offene Welt, FATE), machte ein einziger solcher Kill bis zum
+      Gebietswechsel aus A2 ein „sofort markieren“ bei vollen LP, das unter „Verworfen“ ausgeschlossen ist. Schlägt ein
+      Fremder auf deine Bestie ein, misst das ihr eigener Einbruch. Preis: Dein erster Kill im Gebiet hat dann wieder
+      keinen Gebietswert (68 % statt 99 % rechtzeitig, unter „Warum der Einbruch des Gebiets“).
   - *Oder Restzeit:* Seine korrigierte Restzeit ist nicht länger als diese Spanne.
   - Keine untere Grenze: Auch eine Markierung, die vielleicht zu spät kommt, geht noch. Weil Anfreunden nicht tötet, geht
     es auch bei 1 LP. Anfreunden steht vor jeder anderen Waffenfertigkeit der Rotation; außerhalb des Kampfes nur auf das
@@ -2619,18 +2621,27 @@ mit ihm anfreunden kann, und das Talent dann so einsetzen, dass es wahrscheinlic
     Markierungen braucht eine Art mit rund 7 % Wahrscheinlichkeit fünf oder mehr Versuche; unter zehn Arten ist eine
     solche zu erwarten).
 - *Zweites Anfreunden:* ein zweites Anfreunden auf eine schon von dir markierte Bestie, bei weniger LP. A1 schließt
-  markierte Bestien aus. consolegameswiki rät dazu („Beastmaster", Tipps:
+  markierte Bestien sonst aus. consolegameswiki rät dazu („Beastmaster", Tipps:
   „use Capture again to get a better chance before finishing it off"; Gemeinschaftsquelle, ungeprüft); der Wirktext,
   eorzeantavern und ffxiv-offduty sagen nichts dazu (04.11.2026).
   - *Gemessen:* Der Client sperrt es nicht: Am 08.11.2026 gab `GetActionStatus` für beide markierten Chimären Status 0
     zurück (A683). Ob der Server die Markierung erneuert und die LP neu festhält, ist damit nicht gemessen.
   - *Am einzelnen Versuch nicht messbar:* Die Markierung trägt keinen Wert (Statusparameter 0 bei 100 und bei 12,5 %
     LP), der Wurf ist unsichtbar; nur die Zahl der Pakte über viele Versuche trennt die Fälle.
-  - *Offen, mit TODO:* A2 sicher markieren und mit dem letzten GCD vor dem Fall (Restzeit-Regel) nachmarkieren. Sie
-    verliert in keinem der drei Fälle mehr als einen GCD (100 statt 160 bis 600): Hält das Spiel die erste LP fest,
-    bleibt die Chance von A2; setzt es sie neu, gilt die niedrigere LP; kommt die zweite zu spät, steht die erste. Sie
-    trägt damit den Nutzen beider Seiten der Abwägung unter „Der Preis“ und bleibt bei seiner Vorgabe, sicher zu
-    markieren. TODO, „Beastmaster: offene Lagen beim Anfreunden und bei der Hornbelegung“.
+  - *Gebaut – sicher markieren, dann nachmarkieren* (A1259): A2 markiert wie bisher. Ist die korrigierte Restzeit der
+    markierten Bestie danach nicht länger als die Spanne (Rest des GCD, ein GCD, Landezeit), geht Anfreunden einmal
+    erneut auf sie. *Im Kampf:* Eine Chimäre trägt die Markierung von 15 % LP; bei rund 7 % geht die zweite.
+    - *Bilanz* (Modell der Kurse von `bst_capture_model.py`, 4.000 Kills je Kurs, 22.12.2026): Die zweite kommt bei 24 bis
+      75 % der Kills vor dem Fall an und senkt die LP beim Markieren im Mittel von 9 bis 16 % auf 7 bis 10 %. Setzt das
+      Spiel die LP neu und ist die Chance umgekehrt proportional zu ihnen, steigt sie auf das 1,4- bis 2,4-fache. Preis:
+      ein GCD mit 100 statt 160 bis 600, einmal je markierter Bestie.
+    - *Falsifikation:* (1) *Kein Defekt:* Hält das Spiel die erste LP fest, bringt sie nichts und kostet den einen GCD;
+      die Chance von A2 bleibt. (2) *Option falsch:* Löschte ein zweites Anfreunden die erste Markierung, bevor die neue
+      ankommt, verlöre ein Fall dazwischen den Pakt; unbelegt, der Client lässt es zu. Ein Status, der erneut gelegt wird,
+      läuft im Spiel sonst durch. (3) *Ausgeliefert, und nichts ändert sich?* Wer alle Begleiter hat, sieht nichts davon.
+    - *Nachsteuerung:* Springt der Ablauf der Markierung nach dem zweiten Anfreunden nicht zurück, obwohl die Bestie einen
+      GCD später noch steht, nimmt das Spiel es nicht an, und RSR unterlässt es für die Sitzung. Beides steht in der Spur
+      („second Capture on …“).
 - *Weg ohne Kampf* (ffxiv-offduty und consolegameswiki, Gemeinschaftsquellen, ungeprüft; consolegameswiki, 16.12.2026:
   „players may obtain Kornago Gourds by exchanging reward items from the Crucible of the Unbroken. Using these will
   unlock a new beast without needing to capture it“): Bestien, die nur in einem Inhalt vorkommen, gibt es gegen
@@ -2639,8 +2650,10 @@ mit ihm anfreunden kann, und das Talent dann so einsetzen, dass es wahrscheinlic
   - Bedeutet die 5 etwas anderes, versucht RSR es an Gegnern ohne Pakt. Nach consolegameswiki („Capture can still be
     used to deal damage against enemies that cannot be captured“, Gemeinschaftsquelle, 16.12.2026) lehnt das Spiel das
     nicht ab; es kostet dann bei jedem Kill dieser Art mindestens einen GCD, dauerhaft. Erkennbar an der Zeile „no
-    pact“, die sich für dieselbe Art häuft. Eine Sperre je Art nach einer hergeleiteten Zahl erfolgloser Kills ist
-    offen: TODO, „Beastmaster: offene Lagen beim Anfreunden und bei der Hornbelegung“.
+    pact“, die sich für dieselbe Art häuft. *Keine Sperre je Art* nach einer Zahl erfolgloser Kills (A1259): Eine Art
+    ohne Pakt ist nicht beobachtet (am 04.11.2026 kam jede markierte Art zum Pakt, nach bis zu fünf Markierungen), und
+    keine Zahl trennt sie von einer Art mit kleiner Chance. Die Sperre träfe also die seltene, schwere Bestie, und
+    Anfreunden hat Vorrang; der Preis ohne sie ist ein GCD je Kill einer Art, die es nach den Blättern nicht gibt.
   - *Kein Defekt?* Die Restzeit-Regel (A523) hätte am 04.11.2026 um 11:52 vielleicht rechtzeitig markiert; sie kam nicht
     zum Zug, weil er Anfreunden um 11:52:46 selbst drückte.
     Der gemessene Schaden am Ichor war aber stoßweise (Höchstwert über 4 s gut das Doppelte des Mittels), und dort
@@ -2713,7 +2726,7 @@ eingearbeitet werden, situationsbezogen"; A487, A488, A522):
     - *Flächen, tragende Annahme:* Jede Fläche zählt das ganze Rudel, wie im Modell. Das setzt voraus, dass jemand das
       Rudel sammelt; allein und ohne Tank, wie in seinen Kämpfen als Beastmaster meist, trifft ein Kreis von 3 y um das
       Ziel (Fireball, Cursed Sphere) ein bis zwei Gegner, einer von 8 y (Stone Throw) oder 18 y (Meteor) mehr, und eine
-      Fläche um den Begleiter trifft, was bei ihm steht. B5 setzt sie dennoch gleich. Offen: TODO, „Beastmaster: offene Lagen beim Anfreunden und bei der Hornbelegung“.
+      Fläche um den Begleiter trifft, was bei ihm steht. B5 setzt sie dennoch gleich. Offen: TODO, „Beastmaster: offene Lagen bei der Hornbelegung“.
     - *Beleg zum Boss-Symbol:* Die drei Bosse der Kupferglocken-Mine tragen Rang 6, 6 und 2 (Kottos, BNpcBase 14460;
       Zorniger Ichor, 14448; Gyges der Große, 14537), ihre Gegner davor 0 (14449, 1401, 1421; xivapi v2, 04.11.2026). In
       seinem Mitschnitt vom 02.11.2026 standen die Bosse 13 bis 30 s vor dem ersten Treffer in der Objektliste.
@@ -2743,7 +2756,7 @@ eingearbeitet werden, situationsbezogen"; A487, A488, A522):
       immer, auch nach besserer Ausrüstung oder in einer Gruppe mit Heiler, und kostet vor jedem Rudel einen
       Schadensbegleiter. Löschen kann sie nur der Spieler, indem er `DangerousAreas.json` von Hand löscht; der Reiter
       „Dangerous areas“ zeigt sie nur (Konzept 13, Regel 10; seine Vorgabe A173: kein Knopf dafür). TODO,
-      „Beastmaster: offene Lagen beim Anfreunden und bei der Hornbelegung“.
+      „Beastmaster: offene Lagen bei der Hornbelegung“.
       - *Im Kampf vorher:* Am 06.11.2026 betrat er Sägerschrei um 18:04; die ersten drei Kämpfe gingen ohne verlangten
         sicheren Begleiter (18:04:16: Worm, Raptor, Cu Sith), im dritten trat um 18:05:31 die Gefahr ein, ab da einer vor
         jedem Rudel und drei vor jedem Boss. Am 04.11.2026 war er schon einmal dort und starb gegen die
@@ -2787,7 +2800,7 @@ eingearbeitet werden, situationsbezogen"; A487, A488, A522):
       B5, gilt auch unter Stufe 18, und dort kostet der Rückzug nichts (unter Stufe 10 gibt es nur ein Horn, und kein
       Scheidender Schlag schickt seinen Begleiter fort, R1; außerhalb des Kampfes keine Abklingzeit); auf Stufe 8 bis 17
       geht er sonst mit dem Begleiter des letzten Rudels in einen Boss, obwohl B5 einen heilenden setzen würde. TODO,
-      „Beastmaster: offene Lagen beim Anfreunden und bei der Hornbelegung“. Der Begleiter draußen ist nicht der deiner
+      „Beastmaster: offene Lagen bei der Hornbelegung“. Der Begleiter draußen ist nicht der deiner
       Kinship (`KinshipBattlehorn`): Ihr Ablauf steht still, solange er draußen ist, und sein Horn neu zu rufen nähme
       sie (BossMods BST-Rotation von xan, awgil/ffxiv_bossmod 6e410ef8b, 03.11.2026, Werkzeugquelle). Keine Zuweisung
       wartet auf den Server, er tritt nicht schon ab. Das Spiel nimmt den Befehl an
@@ -2947,7 +2960,7 @@ wenn das buch auf ist, und deaktivieren, wenn es geschlossen wurde"; A488):
   verborgen). Sonst schreibt sie nichts; keine Option, sie kostet nur, solange das Buch offen ist. Ihr erster Zweck, den
   Befehl der Hornzuweisung zu finden, ist erfüllt („Der Befehl“); sie bleibt als Messmittel, falls ein Patch den Befehl
   ändert; ihr Preis ist eine Datei, die bei jedem Öffnen des Buchs wächst und die nichts begrenzt. Offen, ob sie bleibt,
-  in welcher Grenze: TODO, „Beastmaster: offene Lagen beim Anfreunden und bei der Hornbelegung“.
+  in welcher Grenze: TODO, „Beastmaster: offene Lagen bei der Hornbelegung“.
 - *Was, je Zeile mit Uhrzeit, Kampfstatus und den drei Hornplätzen (Nummer im Buch und Begleiter):*
   - jedes Ereignis, das ein Agent empfängt (Agent, Art, alle Werte) – das ist der Rückruf, den ein Klick im Buch oder
     im Menü auslöst;
@@ -3026,7 +3039,7 @@ Beastmaster noch, nicht alle Fähigkeiten stehen am Anfang zur Verfügung.
 - *Entfesseln* (30 s) und *Borrow* (30 s): je Begleiter verschieden („Die 50 Begleiter“). Beide geben ab Stufe 44 und 46 Lingering
   Vantage für 60 s: Ein Scheidender Schlag in dieser Zeit trifft mit 1.500 statt 1.000 (Trait 749, 750). Bleibt der
   Begleiter länger – langer Einsatz im Zyklus, Gefahr, Deckung –, verfällt es, und der Schlag trifft mit 1.000; ob
-  Entfesseln oder Borrow im langen Einsatz erst in den letzten 60 s vor dem Abtreten gehen, ist offen: TODO, „Beastmaster: offene Lagen beim Anfreunden und bei der Hornbelegung“.
+  Entfesseln oder Borrow im langen Einsatz erst in den letzten 60 s vor dem Abtreten gehen, ist offen: TODO, „Beastmaster: offene Lagen bei der Hornbelegung“.
   Borrow gibt die Kinship seiner Familie für 90 s; ihr Ablauf steht still, solange der Begleiter draußen ist.
   Abklingzeit des Beast Mode je Familie: Beastskin, Vileskin, Seedsower, Scaleskin 90 s; Scouring Ash 60 s; Soul Crush
   30 s; Cloud Skim 3 s; Quelling Wave ist ein Zauber im GCD (2,5 s; xivapi 44896 bis 44903, 16.12.2026).

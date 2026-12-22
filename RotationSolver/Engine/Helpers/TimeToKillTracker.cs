@@ -21,6 +21,9 @@ internal static partial class TimeToKillTracker
 		public long FullTick = -1;
 		public uint MaxHp;
 		public bool Ended;
+
+		// A1259: it attacked your side or was your target. Only then does its fall tell how fast enemies fall to you here.
+		public bool Yours;
 	}
 
 	private static readonly Dictionary<ulong, History> _histories = [];
@@ -29,7 +32,7 @@ internal static partial class TimeToKillTracker
 	private static readonly Dictionary<ulong, long> _lastFull = [];
 	private static readonly HashSet<ulong> _seen = [];
 
-	// A527: the largest fall in points any enemy of this area took between two samples, by their distance in sampling
+	// A527: the largest fall in points any enemy of your fights in this area took between two samples, by their distance in sampling
 	// intervals (the index), the killing blow included. The area's own measure of how fast its enemies can fall.
 	private static readonly List<float> _areaFall = [];
 	private static long _lastRecord = -1;
@@ -86,6 +89,7 @@ internal static partial class TimeToKillTracker
 			}
 
 			history.MaxHp = target.MaxHp;
+			history.Yours = history.Yours || target.FightsYourSide() || ECommons.GameHelpers.Player.Object?.TargetObjectId == id;
 			if (history.FullTick >= 0 && now - history.FullTick > WindowMs)
 			{
 				history.FullTick = -1;

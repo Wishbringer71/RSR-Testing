@@ -590,14 +590,11 @@ größerer Schild bliebe in jedem Lauf unbemerkt. Nächster Schritt: beim Abglei
 selbst nachsteuern kann oder eine Zeile im `DefenseTrace.log` braucht. Konzept 01, „Anforderungen und tragende
 Annahmen“.
 
-### Beastmaster: offene Lagen beim Anfreunden und bei der Hornbelegung · N
+### Beastmaster: offene Lagen bei der Hornbelegung · N
 
-Konzept 01 nennt offene Lagen: Der Einbruch des Gebiets zählt Kills fremder Spieler und macht A2 dann zu „sofort
-markieren“; sichere Markierung mit Nachmarkierung vor dem Fall ist nicht geprüft; ohne Pakt erneut markierte Arten
-kosten je Kill einen GCD; B5 zählt jede Fläche wie ein gesammeltes Rudel; der Rückzug unter Stufe 18 fehlt, obwohl er
+Konzept 01 nennt offene Lagen: B5 zählt jede Fläche wie ein gesammeltes Rudel; der Rückzug unter Stufe 18 fehlt, obwohl er
 B5 das Horn freimacht; eine Gefahr auf Stufe 50 gilt im Gebiet für immer; Lingering Vantage (60 s) verfällt im langen
-Einsatz; die Aufzeichnung des Bestienbuchs wächst ohne Grenze. Im Kampf: Markierung bei vollen LP, weniger Pakte,
-Schadensbegleiter fehlen, 500 weniger je Scheidendem Schlag. Nächster Schritt: je Lage Loop mit Rechnung und Modell,
+Einsatz; die Aufzeichnung des Bestienbuchs wächst ohne Grenze. Im Kampf: Schadensbegleiter fehlen, 500 weniger je Scheidendem Schlag. Nächster Schritt: je Lage Loop mit Rechnung und Modell,
 gegen den Code. Konzept 01, Beastmaster.
 
 ### Beastmaster: Schaden in den Regeln der Hörner und des Abschlusses · N
@@ -1989,7 +1986,6 @@ die die eigenen Aktionen sperren“.
   BossMod-Module, Daedalus' Feldnotizen, GluttonyCombos Aufzeichnungen):
   - Tötungsregeln für Lamien, Morpho und Abaddon, Myconid in der Pfütze und die Sanduhr des Todes beim
     Königs-Ahriman-Ebenbild (A675);
-  - der Gegenangriff nach Angriffsart;
   - die Eier des Zu.
 
   Auflösung: `DefenseTrace.log` und ACT-Mitschnitt seines ersten Laufs auf einem dieser Bretter, mit den Zeilen
