@@ -151,8 +151,8 @@ internal static partial class CrucibleBoard
 
 	// A830: the player's own damage on the enemies since RSR loaded - all of it and its physical and magic parts by the attack
 	// type of each hit -, and per action his critical and his plain hits, for his share of the team's damage and what a
-	// critical hit adds. Until measured, as measured in two Crucible sessions: 68 % of the team's damage was the player's,
-	// a critical hit dealt 1.42 times a plain one - fallbacks from measurement, not game values.
+	// critical hit adds. As measured in 26 Crucible logs 67 % of the team's damage was the player's, and
+	// until measured a critical hit deals 1.42 times a plain one - from measurement, not game values.
 	private static double _playerDamage, _playerPhysical, _playerMagic;
 	private static uint _largestOwnHit;
 	private static uint _largestHitArea;
@@ -167,12 +167,16 @@ internal static partial class CrucibleBoard
 	// one part of his load a faster team provably shortens - since RSR loaded.
 	private static double _familiarPhysical, _familiarMagic, _takenAll, _takenAuto;
 	private static readonly Dictionary<uint, (double Crit, int Crits, double Plain, int Plains)> _critByAction = [];
-	private const float PlayerShareFallback = 0.68f;
+	private const float PlayerShareStart = 0.67f;
 	private const float CritGainFallback = 0.42f;
 
-	// A830: until measured, the share of the player's damage taken that came from enemy auto-attacks, as measured on board 2
-	// (3,239 of 5,631) - a fallback from measurement, not a game value.
-	private const float AutoTakenFallback = 0.57f;
+	// A1248: the share of the player's damage taken that came from enemy auto-attacks, over 26 Crucible logs (146,433 of
+	// 363,708) - from measurement, not a game value.
+	private const float AutoTakenStart = 0.40f;
+
+	// A1248: the fights the two shares measured in the logs weigh against the player's own. Over 12 sessions this foretold the
+	// rest of a session better than the own fights alone, which swing from 0 to 100 % after a first fight.
+	private const int ShareStartFights = 8;
 
 	// The game's mark of a critical hit in an effect's first parameter (ACT's effect flags 0x2000, measured 15.11.2026).
 	private const byte CriticalHitMark = 0x20;
@@ -2354,7 +2358,7 @@ internal static partial class CrucibleBoard
 	/// A830: what the team's pace is weighed with - the player's share of the team's damage, the physical part of his
 	/// own damage and of the familiars', what a critical hit of his adds over a plain one (per action, weighted by its
 	/// critical hits), and the share of the player's damage taken that came from enemy auto-attacks; measured since RSR
-	/// loaded, else from the log of 15.11.2026.
+	/// loaded, the two shares held against their start values (A1248).
 	/// </summary>
 	internal static (float Share, float Physical, float FamiliarPhysical, float CritGain, float Auto) PaceBasis
 	{
@@ -2396,13 +2400,20 @@ internal static partial class CrucibleBoard
 	{
 		var familiarTyped = _familiarPhysical + _familiarMagic;
 		var familiar = _familiarAuto + _familiarTrick + _familiarRelease + _familiarOther;
-		var share = _playerDamage > 0d ? (float)(_playerDamage / (_playerDamage + familiar)) : PlayerShareFallback;
+		var share = _playerDamage > 0d ? SettledShare(_playerDamage / (_playerDamage + familiar), PlayerShareStart) : PlayerShareStart;
 		var typed = _playerPhysical + _playerMagic;
 		var physical = typed > 0d ? (float)(_playerPhysical / typed) : 1f;
 		var (gain, weight) = CritGainOf(_critByAction);
 
 		return (share, physical, familiarTyped > 0d ? (float)(_familiarPhysical / familiarTyped) : physical,
-			weight > 0 ? (float)(gain / weight) : CritGainFallback, _takenAll > 0d ? (float)(_takenAuto / _takenAll) : AutoTakenFallback);
+			weight > 0 ? (float)(gain / weight) : CritGainFallback, _takenAll > 0d ? SettledShare(_takenAuto / _takenAll, AutoTakenStart) : AutoTakenStart);
+	}
+
+	// A1248: a share measured over the fights since RSR loaded, held against its start value.
+	private static float SettledShare(double measured, float start)
+	{
+		var fights = Math.Max(1, _fightsTimed);
+		return (float)(((measured * fights) + (start * ShareStartFights)) / (fights + ShareStartFights));
 	}
 
 	private static void RecordFamiliarDamage(Lumina.Excel.Sheets.Action action, uint amount)
@@ -2856,6 +2867,7 @@ internal static partial class CrucibleBoard
 		{
 			_foughtSeconds += (DateTime.Now - _fightToldAt).TotalSeconds;
 			_fightsTimed++;
+			_paceHits++;
 			_fightToldAt = DateTime.MinValue;
 		}
 

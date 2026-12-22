@@ -241,6 +241,8 @@ What this release changes in the fight. For the whole distance from upstream, se
   recoveries were measured, so the shop undervalued such pieces.
 - **Stacking effects of beast gear are weighed as the game stacks them.** Each new stack renews all of them, and none stand
   when a fight begins: Thunder Armor counted for too much, Beastly Knife for too little.
+- **Haste, damage and movement speed on beast gear are weighed steadily from the first fight.** One fight without enemy
+  auto-attacks, or with nothing else, swung their worth in the shop to almost nothing or far too much.
 
 ## Deep dungeons
 

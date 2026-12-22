@@ -4469,8 +4469,8 @@ gemessenen Last zählt die Rangfolge unter *Wahl*.
     · Krit-Mehrschaden) / (1 − Hast) / (1 + Verlangsamung); Stücke multiplizieren wie die Abwehr (meine Ableitung).
     Der Begleiterfaktor zählt nur Stücke, die auch auf ihn wirken, mit seinem eigenen physischen Anteil. Auf der Skala
     von Laden und Schatz senkt das Tempo nur den Teil deiner gemessenen Last, der aus Auto-Angriffen kommt (gemessen
-    je Sitzung; der Rückfall vor der ersten Messung steht unter „Wirkungen außerhalb der Skala“, *Ausweichen ist
-    Schadensminderung*): Last mal (1 − Anteil + Anteil / Tempo). Beispiel: Tempo 1,1 bei 57 % senkt die Last um 5 %,
+    und mit einem Anfangswert gemittelt, „Wirkungen außerhalb der Skala“, *Anteile im Tempo: Anfangswert und
+    eigene Messung*): Last mal (1 − Anteil + Anteil / Tempo). Beispiel: Tempo 1,1 bei 55 % senkt die Last um 5 %,
     so viel wie „Damage Taken −5 %". Das Fenster nennt bei jedem Angriffsstück sein Tempo.
   - *Futter im Tempo:* Futter mit „Damage Dealt", physischem oder magischem Schaden, Kritrate oder Hast macht den
     Begleiter, der es frisst, schneller – mit demselben Faktor wie ein Ausrüstungsstück, auf den physischen Anteil der
@@ -4504,9 +4504,10 @@ gemessenen Last zählt die Rangfolge unter *Wahl*.
     Quelle und kein Mitschnitt (Bosse wechseln an LP-Schwellen, und jede Mechanik kommt trotzdem).
   - *Was RSR selbst misst (Z15):* deinen Anteil am Teamschaden, deinen und den physischen Anteil der Begleiter
     (Angriffsart jedes Treffers), den Krit-Mehrschaden (je Aktion kritische gegen gewöhnliche Treffer, Kennzeichen im
-    Treffer) und den Anteil der Auto-Angriffe an deiner Last – laufend, über die Sitzung. Bis zur ersten Messung
-    gelten die Werte aus seinem Mitschnitt (68 %, 42 %; physisch: alle gemessenen Waffenkünste physisch; der
-    Auto-Anteil unter „Wirkungen außerhalb der Skala“, *Ausweichen ist Schadensminderung*).
+    Treffer) und den Anteil der Auto-Angriffe an deiner Last – laufend, über die Sitzung. Dein Anteil
+    und der Auto-Anteil starten beim Mittel der Mitschnitte und gehen mit jedem Kampf in die eigene Messung über
+    („Wirkungen außerhalb der Skala“, *Anteile im Tempo: Anfangswert und eigene Messung*). Bis zur ersten Messung
+    gelten sonst: Krit-Mehrschaden 42 %, alle Waffenkünste physisch.
   - *Nicht im Test des Wegs, an der Campsite und in den gelernten Lasten:* Diese Rechnungen halten Schutz, Rast,
     Futter und Käufe zurück (K15). Sie rechnen mit den gemessenen Lasten je Kampf und Rang (A729) – stärkere Begleiter
     senken die Gefahr dort über die Messung, nicht über eine Annahme.
@@ -5453,20 +5454,23 @@ fehlenden freien Platz nennt, ließe das bessere Stück liegen.
   (A1017, A1022). Zweites Leben und Resistenzen wiegt sie nicht, weil die Schritte 1, 2 und 4 des Ladens (K10,
   „Laden, gebaut“) sie vorher setzen.
 - *Ausweichen ist Schadensminderung und zählt.* Ein ausgewichener Treffer richtet nichts an; die Skala nimmt den Wert
-  als Anteil der physischen Treffer, denen du entgehst. Gemessen an deinen 19 ACT-Mitschnitten des Crucible
-  (11.11.–05.12.2026), Treffer von Gegnern auf dich, die Ausrüstung je Zeitpunkt aus „crucible gear held“ deiner
-  Spuren: Auto-Angriffe mit getragenem Ausweichen (im Mittel 10,1 %) zu 8,5 % ausgewichen (47 von 555), ohne zu 0,4 %
-  (3 von 738); Magie mit getragenem Ausweichen 0 von 189. Benannte physische Aktionen trafen dich mit Ausweichen nur
-  fünfmal; ob es dort wirkt, ist unbelegt. Ihr Anteil an deinem Schaden ist klein: Auto-Angriffe 47,1 %, Magie 44,5 %,
-  benannte physische Aktionen 8,4 %. Getragenes Ausweichen von im Mittel 10,1 % hob den Anteil ausgewichener
-  Auto-Angriffe um 8,1 Punkte (8,5 gegen 0,4 %), also um rund 0,8 des Nennwerts; die Skala nimmt den Nennwert. Der
-  Rückfall des Auto-Anteils im Tempo (K13, *Tempo: Angriffswerte auf derselben Skala*; 57 %) stammt aus zwei
-  Mitschnitten eines Bretts vom 15.11.2026; über alle 19 sind es 47,1 %. *Offen, mit Preis* (TODO,
-  „Crucible: Skala nimmt Nennwert und alten Rückfall statt der eigenen Messung“): Konstruktion: Ausweichen mit dem
-  gemessenen Faktor (ausgewichener Anteil mit gegen ohne, geteilt durch das getragene Ausweichen), Rückfall 0,8; der
-  Auto-Anteil vor der ersten Messung 47 % aus den 19 Mitschnitten. Preis: Der Faktor steht auf 555 Auto-Angriffen mit
-  Ausweichen; vor der ersten Messung wiegt ein Ausweichteil rund ein Fünftel, ein Angriffsteil rund ein Sechstel
-  weniger als heute.
+  als Anteil der physischen Treffer, denen du entgehst, zum Nennwert. Gemessen an 26 ACT-Mitschnitten des Crucible
+  (Stand 22.12.2026), Treffer von Gegnern auf dich, die Ausrüstung je Zeitpunkt aus „crucible gear held“ der Spuren:
+  Physische Auto-Angriffe mit getragenem Ausweichen gingen 57 von 845 Mal fehl, der Nennwert ließ 64 erwarten; ohne
+  getragenes Ausweichen 3 von 471. Magische Auto-Angriffe (Angriffsart 5, etwa `Action` 50395) gingen mit getragenem
+  Ausweichen 0 von 160 Mal fehl, erwartet waren beim Nennwert 14: Auf Magie wirkt es nicht. Ein gemeinsamer Faktor von
+  rund 0,8 über alle Auto-Angriffe wäre deshalb falsch: Er mischte beide Arten, und die Skala rechnet magische
+  Auto-Angriffe schon zur Magie. Benannte physische Aktionen gingen mit Ausweichen 5 von 49 Mal fehl, ohne 3 von 43;
+  ob es dort wirkt, ist unbelegt.
+- *Anteile im Tempo: Anfangswert und eigene Messung (A1248).* Dein Schaden im Crucible kam über die 26 Mitschnitte zu
+  40 % aus Auto-Angriffen, zu 48 % aus Magie und zu 12 % aus benannten physischen Aktionen. Der Auto-Anteil schwankt
+  je Sitzung zwischen 17 und 87 %, je Kampf noch stärker; dein Anteil am Schaden des Teams liegt je Sitzung zwischen 56
+  und 73 % (gesamt 67 %). Beide Anteile gelten deshalb als Mittel aus dem Anfangswert (Auto 40 %, dein Anteil 67 %) mit
+  dem Gewicht von acht Kämpfen und den eigenen Kämpfen seit dem Laden. Gemessen an 12 Sitzungen, Vorhersage auf den Rest
+  der Sitzung, der Anfangswert aus den jeweils anderen Sitzungen: Allein die eigenen Kämpfe verfehlten den Auto-Anteil im
+  Mittel um 17,0 Punkte (nach höchstens drei Kämpfen 29,5), mit acht Kämpfen Gewicht um 14,8 (16,1); deinen Anteil um 6,7
+  (11,8) gegen 5,3 (5,6). Verworfen: nur der Anfangswert (beim Auto-Anteil 16,5, er lernt deine Bretter nie) und nur die
+  eigene Messung (nach einem Kampf ohne Auto-Angriffe wögen Hast und Schaden als Schutz fast nichts).
 - *Außerhalb der Faktoren* (gewogen über *Messung* und *Bewertung* dieses Abschnitts), über alle 75 Teile der Ausrüstung in `XBMItem` (xivapi v2, englisch und deutsch, gelesen
   06.12.2026); Umfang: 75 von 75 Wirktexten, je Text jede Zeile gegen die Leseregeln des Codes gehalten:
   - Schutz: Blockstärke (Wasserschild, Kraftschild, Genji-Schild, Meisterschild, Flammenschild, Rundschild);
@@ -5672,7 +5676,7 @@ fehlenden freien Platz nennt, ließe das bessere Stück liegen.
       erwarteten Erholungen). Die Bewegung korrigiert keine Messung: Sie zählt fest mit 1/(1 + Bewegungstempo), auf
       einer Schätzung aus zwei Brettern, und −20 % ist ungemessen. Mit 52,9 % deiner Last aus benannten Aktionen
       wiegen die Mystischen Schuhe so viel wie „Damage Taken −17,6 %“, Genji-Rüstung und Streitaxt kosten 13 % Last
-      (meine Rechnung aus den Anteilen unter *Ausweichen ist Schadensminderung*). *Offen, mit Preis* (TODO,
+      (meine Rechnung aus den Anteilen unter *Anteile im Tempo: Anfangswert und eigene Messung*). *Offen, mit Preis* (TODO,
       „Crucible: Bewegungstempo ohne Messung im Kampf gewogen“): Konstruktion: benannte Treffer je Minute mit und ohne
       getragenes Bewegungstempo je Brett über die Sitzung messen, mit dem Rückfall 1/(1 + Bewegungstempo) bis zu einer
       Mindestzahl Minuten. Preis: bis zu dieser Mindestzahl wie heute. Bedrohung: Spielt er später mit mehr Erfahrung,

@@ -1551,15 +1551,6 @@ Ort: Skala für Ausrüstung, Stufe 4.
 Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
 Konzept 21, „Wirkungen außerhalb der Skala“.
 
-### Crucible: Skala nimmt Nennwert und alten Rückfall statt der eigenen Messung · N
-
-Ausweichen zählt mit dem Nennwert, gemessen wirkte es zu rund 0,8; der Auto-Anteil vor der ersten Messung ist 57 %
-statt der über 19 Mitschnitte gemessenen 47,1 %. Ausweich- und Angriffsteile wiegen um ein Fünftel bis ein Sechstel
-zu hoch.
-Ort: Skala für Ausrüstung, Ausweichen und Tempo.
-Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
-Konzept 21, „Wirkungen außerhalb der Skala“.
-
 ### Crucible: Schwächezuschlag mit kritischen und gestärkten Treffern gemessen · N
 
 Kritische Treffer und zeitweise Schadensstärkungen gehen in das Verhältnis ein; treffen sie schwache und andere Gegner

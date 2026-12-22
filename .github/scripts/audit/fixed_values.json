@@ -2064,16 +2064,6 @@
   },
   {
    "file": "RotationSolver/Engine/Helpers/CrucibleBoard.cs",
-   "code": "private const float PlayerShareFallback = 0.68f;",
-   "values": [
-    "0.68"
-   ],
-   "status": "exception",
-   "loop": "A830",
-   "reason": "Fallback from measurement until RSR has seen the player's own hits: his share of the team's damage on the enemies in his ACT logs of 15.11.2026 (Crucible, two sessions: 369,979 his, 177,261 his familiars'). Replaced by the measured share with his first hit (A830)."
-  },
-  {
-   "file": "RotationSolver/Engine/Helpers/CrucibleBoard.cs",
    "code": "private const float CritGainFallback = 0.42f;",
    "values": [
     "0.42"
@@ -2091,16 +2081,6 @@
    "status": "exception",
    "loop": "A830",
    "reason": "The game's mark of a critical hit in an action effect's first parameter (ACT's effect flags 0x2000; damage of critical hits 1.4 times the plain ones in his logs of 15.11.2026): a bit of the game's layout, not a figure (A830)."
-  },
-  {
-   "file": "RotationSolver/Engine/Helpers/CrucibleBoard.cs",
-   "code": "private const float AutoTakenFallback = 0.57f;",
-   "values": [
-    "0.57"
-   ],
-   "status": "exception",
-   "loop": "A830",
-   "reason": "Fallback from measurement until RSR has seen a hit on the player: the share of his damage taken in the Crucible that came from enemy auto-attacks (ActionCategory Auto-attack) in his ACT logs of 15.11.2026, board 2: 3,239 of 5,631. Replaced by the measured share (A830)."
   },
   {
    "file": "RotationSolver/Engine/Helpers/CrucibleBoard.cs",
@@ -3292,6 +3272,36 @@
    "status": "exception",
    "loop": "A1247",
    "reason": "The middle of each sample of the same average, mathematics and no game value."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/CrucibleBoard.cs",
+   "code": "private const float PlayerShareStart = 0.67f;",
+   "values": [
+    "0.67"
+   ],
+   "status": "exception",
+   "loop": "A1248",
+   "reason": "The player's share of the team's damage on the enemies over 26 Crucible logs, 233 fights: 66.7 %. A start value, blended with the own fights since RSR loaded."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/CrucibleBoard.cs",
+   "code": "private const float AutoTakenStart = 0.40f;",
+   "values": [
+    "0.40"
+   ],
+   "status": "exception",
+   "loop": "A1248",
+   "reason": "The share of the player's damage taken from enemy auto-attacks (ActionCategory Auto-attack) over 26 Crucible logs: 146,433 of 363,708. A start value, blended with the own fights since RSR loaded."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/CrucibleBoard.cs",
+   "code": "private const int ShareStartFights = 8;",
+   "values": [
+    "8"
+   ],
+   "status": "exception",
+   "loop": "A1248",
+   "reason": "Weight of the two start values in fights: over 12 sessions, start value from the other sessions, 8 foretold the rest of a session best of 0, 0.5, 1, 2, 4 and 8 (auto share off by 14.8 points against 17.0 with the own fights alone, player share 5.3 against 6.7)."
   }
  ]
 }

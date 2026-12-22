@@ -39521,6 +39521,22 @@ Schaden einstecken muss. Konzept 21, K8, *Stärkung nur, wo sie wirkt* (Z63); Ko
   einer Simulation in neun Fällen höchstens 0,11 Stapel ab.
 - *Prüfgrad:* Messung, Simulation, Compile, Prüfskripte. Die Wirkung zeigt sich nur in der Reihung der Teile im Laden.
 
+### A1248 · Crucible: Ausweichen bleibt beim Nennwert, die Anteile im Tempo starten beim Mittel aus 26 Mitschnitten (22.12.2026)
+
+- *Anlass:* TODO „Crucible: Skala nimmt Nennwert und alten Rückfall statt der eigenen Messung“.
+- *Messung* (26 ACT-Mitschnitte, 1.545 Auto-Angriffe auf den Spieler): Mit getragenem Ausweichen gingen physische
+  Auto-Angriffe 57 von 845 Mal fehl (erwartet 64), magische 0 von 160 (erwartet 14). Die rund 0,8 des Nennwerts aus A1016
+  mischten beide Arten; die im TODO vorgesehene Dämpfung entfällt, die Skala rechnet magische Auto-Angriffe zur
+  Magie.
+- *Befund:* Der Auto-Anteil galt ab dem ersten Treffer allein aus der eigenen Sitzung und lag nach höchstens drei Kämpfen
+  im Mittel 29,5 Punkte daneben; dein Anteil am Teamschaden 11,8.
+- *Behebung:* `SettledShare` in `CrucibleBoard.cs`: Anfangswert (40 %, 67 %) mit dem Gewicht von acht Kämpfen, dazu die
+  eigenen. Konzept 21, *Anteile im Tempo: Anfangswert und eigene Messung*. Preis: Weicht eine Sitzung dauerhaft ab,
+  folgt der Anteil ihr langsamer.
+- *Prüfgrad:* Messung, Vorhersagevergleich über 12 Sitzungen, Compile, Prüfskripte.
+- *Vorhersage* (von Hand, `DefenseTrace.log`): In der ersten Zeile „crucible pace:“ nach einem Kampf liegt der
+  Auto-Anteil zwischen 35 und 47 %; Werte wie 9 % oder 87 % kommen dort nicht mehr vor.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
