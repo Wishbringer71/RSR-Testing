@@ -62,6 +62,7 @@ Startwerte (ohne sie fällt RSR nach dem Laden ganz aus). „Unbelegt“ heißt:
 | K13 | Meine Ableitung aus einem Schaden an seinem lokalen Stand (29.11.2026) | Keine Prüfung, die das Gate startet, schreibt in das pushende Repository | „Pre-Push-Gate: keine Prüfung schreibt in das pushende Repository“ | A986 | `gitenv.py --self-test` |
 | K14 | CLAUDE.md, „Zustand messen“ | Der Sitzungsbrief nennt jeden Remote-Branch, den `origin/main` ganz enthält, oder ausdrücklich keinen | „Zustand der Remote-Branches“ | A1082 | Selbsttest von `check_sync_state.py` |
 | K15 | CLAUDE.md, „Prüfgrad“ | Eine Prüferrunde je Konzept und Anforderungen, gezählt nur für das ausdrücklich erklärte Konzept | „Zählung der Runden unabhängiger Prüfer“ | A815, A1084 | Selbsttest von `review_once.py` |
+| K16 | Meine Ableitung aus K6 und K7 (seine Meldung vom 22.12.2026) | Ein verweigertes Schreiben einer Datei wirft nicht: Es wird wiederholt, die Fenster bleiben, das Entladen läuft zu Ende | „Schreiben von Dateien: verweigert ist kein Fehler“ | A1233 | Vorhersagen „save-refused-without-exception“, „save-refused-ends“ |
 
 **Tragende Annahmen**, je mit dem, was geschieht, wenn sie nicht stimmt, und dem Lauf, der sie prüft:
 - *Dalamud fängt eine Ausnahme aus einem Detour nicht ab:* Der Detour wird direkt als Funktionszeiger aufgerufen; belegt
@@ -581,12 +582,8 @@ gemeldeten und der verworfenen Ausnahmen in die Kostenzeile; Preis: eine Zeitmes
 
 *Sicherheit:* Der Melder fängt alles selbst ab und ruft sich nicht erneut auf (eine Ausnahme im Melder würde sonst
 wieder gemeldet). *Vorhersage* („exception-none", `predictions/2026-11-14.json`): In einer Sitzung mit Kampf steht keine
-Zeile „exception:"; steht eine, ist sie eine Ursache zum Beseitigen. Ausgenommen ist eine Ursache außerhalb von RSR, die
-RSR an derselben Stelle selbst behandelt und deren Ausgang die Spur nennt: das verweigerte Verschieben beim Speichern,
-weil ein anderes Programm die eben geschriebene Datei hält (`OtherConfiguration.WriteFile`, Konzept 13,
-„Die Werte und ihr Schutz“). Ohne Ausnahme wäre sie nicht zu vermeiden: Jede Prüfung, ob die Datei gehalten wird, wirft
-selbst. Ihr Ausgang hat eine eigene Vorhersage („save-retry-ends“, A1034): Auf jeden Neuversuch folgt
-„written on attempt …“.
+Zeile „exception:"; steht eine, ist sie eine Ursache zum Beseitigen. Eine verweigerte Speicherung steht nicht mehr darin
+(„Schreiben von Dateien: verweigert ist kein Fehler“).
 
 *Kein Fehler ohne Fehler* (A988): Eine Fehlerzeile, die RSR schreiben lässt, obwohl nichts fehlt, ist dieselbe falsche
 Spur von der anderen Seite. Fall (sein Protokoll, 29.11.2026, in allen acht Sitzungen): Beim Start meldete Dalamud
@@ -630,6 +627,60 @@ das leistet Upstreams Fassung (ab85a41d0, 30.11.2026) ohne Fork-Zeile (A998).
   Anfragen (`AnimationLockTweak.NoteAnswer`) ist so groß wie die gesendeten Anfragen ohne Antwort.
 - *Threads, Hooks beim Entladen, Arithmetik mit Startwerten:* ohne Befund (WarmUp-Thread in `try`, Abbruch über Token;
   jeder Hook wird beim Entladen freigegeben; `AddMargins` war die einzige ungeprüfte Rechnung mit einem Startwert).
+
+### Schreiben von Dateien: verweigert ist kein Fehler
+
+*Lage:* RSR schreibt eine Datei zuerst neben die alte und legt sie dann darüber. Hält ein anderes Programm die alte oder
+die neue Datei gerade offen – unter Windows etwa Virenscanner oder Indexer –, verweigert Windows das Ersetzen. In seinen
+Spuren bis zum 16.12.2026 steht das dreimal mit Ausgang (`HitSeriesOnPlayer.json`, `TankbusterPotential.json`,
+`HarmfulCastSightings.json`), jedes Mal schrieb der zweite Versuch nach einer Sekunde. RSR selbst hält die Datei nicht:
+Schreiben, Zurücklesen und Sicherung eines Speichers laufen nacheinander auf einem Thread unter seiner Sperre, und je
+Datei schreibt nur einer.
+
+*Was daran falsch war:*
+- *Die gelernten Tabellen* verloren nichts, aber `File.Move` meldet die Verweigerung als Ausnahme. `ExceptionTrace` schrieb
+  sie mit Stapel als Fehler ins Dalamud-Protokoll: eine Fehlerzeile ohne Fehler (*Kein Fehler ohne Fehler*).
+- *Die Einstellungen* (`Configs.Save`) schreiben im Spielthread, ohne zweiten Versuch, und ließen die Ausnahme durch. Wo
+  gespeichert wird, bestimmt, was sie kostet: Beim Zeichnen (jeder Klick in einem RSR-Fenster) ersetzt Dalamud alle
+  Fenster des Plugins durch sein Fehlerfenster, bis man dort den neuen Versuch drückt (Dalamud, `UiBuilder`); aus einer
+  Rotation fällt der Durchlauf aus; beim Entladen brach `DisposeAsync` an dieser Stelle ab – die gelernten Tabellen der
+  Sitzung wurden nicht geschrieben, und was danach abzuhängen war, blieb hängen. In seinen Spuren steht dieser Fall
+  nicht; die Ursache ist dieselbe und trifft jede Datei.
+
+*Optionen:* (0) Nullvariante – die Fenster fallen weiter aus, und das Protokoll zeigt Fehler, die keine sind. (1) Die
+Ausnahme fangen und wiederholen – hält die Fenster, aber `ExceptionTrace` sieht jede Ausnahme auch vor dem Fangen und
+meldet sie weiter. (2) Die Stelle im Melder ausnehmen – dann bliebe dort auch ein echter Fehler unsichtbar. (3) Vorher
+prüfen, ob die Datei frei ist – zwischen Prüfung und Ersetzen kann sie belegt werden, und die Prüfung wirft selbst.
+(4) Gewählt: Ersetzen über die Windows-Funktion `MoveFileExW`; sie gibt eine Verweigerung als Ergebnis zurück. Eine
+Stelle für alle Dateien (`FileReplace.TryWrite`).
+
+*Regel:*
+- Gelernte Tabellen und Listen: dreimal im Abstand von einer Sekunde auf ihrem Thread; scheitert auch der letzte Versuch,
+  bleibt das Gelernte im Speicher, und das nächste Speichern schreibt es ganz (Konzept 13, „Die Werte und ihr Schutz“).
+- Einstellungen: ein Versuch im Spielthread, damit das Bild nicht steht; verweigert, wiederholt ihn ein Pool-Thread
+  zweimal im Abstand von einer Sekunde (`SettingsFile`). Ein neueres Speichern löst den ausstehenden Versuch ab, damit
+  kein älterer Stand über den neueren kommt; die Sperre gilt für alle Fassungen des Einstellungsobjekts, weil das
+  Wiederherstellen einer Sicherung es ersetzt. Das Entladen wartet auf den ausstehenden Versuch.
+- *Sicherung der Einstellungen:* Steht ein Versuch noch aus, läge in der Sicherungsdatei der alte Stand; RSR sagt dann,
+  dass die Sicherung nicht angelegt wurde, statt sie zu bestätigen.
+- Die Spur nennt jede Verweigerung mit Dateiname und Windows-Fehlernummer und den Ausgang; ins Dalamud-Protokoll kommt
+  nur der endgültige Fehlschlag als Warnung.
+
+*Bilanz:* Besser: Kein Klick kostet mehr die Fenster, das Entladen läuft zu Ende, ein roter Eintrag im Protokoll ist
+wieder ein Fehler. Schlechter: nichts gegenüber vorher; eine Einstellung kann bei einem Absturz innerhalb der bis zu
+zwei Sekunden eines ausstehenden Versuchs verloren gehen, vorher war sie in dieser Lage immer verloren.
+
+*Falsifikation:*
+- *Kein Defekt?* Für die gelernten Tabellen nur eine falsche Fehlerzeile; für die Einstellungen am Code belegt, im Spiel
+  nicht beobachtet.
+- *Falsche Option?* Eine Platte ohne Platz oder ein fehlender Ordner wirft weiter beim Schreiben der Zwischendatei; das
+  wird gefangen, wiederholt und bleibt als Ausnahme gemeldet, weil es ein Fehler ist.
+- *Ausgeliefert, und nichts ändert sich?* Hält ein Programm die Datei länger als zwei Sekunden, bleibt es beim Stand auf
+  der Platte, bis das nächste Speichern sie erreicht; die Zeile mit „NOT written“ zeigt es.
+
+*Protokollzeilen je Abfrage* (A1233): Die Abfrage des BossMod-Plans schrieb alle fünf Sekunden zwei Zeilen, auch ohne
+geplante Aktion, und schob die Zeilen mit Inhalt aus dem Protokoll. Sie schreibt nur, wenn sich die geplanten Aktionen
+ändern (`BMRPlan_IPCSubscriber`); der rohe Text steht nur bei einem Lesefehler.
 
 ### Analyzer auf Fork-Zeilen
 

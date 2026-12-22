@@ -1821,9 +1821,8 @@ internal sealed partial class OtherConfiguration
 		_loadedStores[name] = true;
 	}
 
-	// Upstream c79f584a5: one writer at a time per file, and a temporary file of its own for each attempt - two saves of one
-	// store on two pool threads wrote the same ".tmp" before. The fork keeps its answer (whether the file was written) and
-	// its retry on access denied, which another program holding the file just written causes.
+	// One writer at a time per file (upstream c79f584a5). The answer says whether the file was written; an attempt refused by
+	// another program that holds the file is made again (FileReplace).
 	private static readonly System.Collections.Concurrent.ConcurrentDictionary<string, Lock> _fileLocks = new(StringComparer.OrdinalIgnoreCase);
 
 	private static bool WriteFile(string path, string json)
@@ -1831,56 +1830,32 @@ internal sealed partial class OtherConfiguration
 		var fileLock = _fileLocks.GetOrAdd(path, static _ => new Lock());
 		lock (fileLock)
 		{
-			const int retryCount = 3;
-			for (var i = 0; i < retryCount; i++)
+			// Every caller writes on a pool thread, so the pause holds no frame.
+			for (var attempt = 1; ; attempt++)
 			{
-				var tempPath = $"{path}.{Guid.NewGuid():N}.tmp";
-				try
+				if (FileReplace.TryWrite(path, json, out var refusal))
 				{
-					File.WriteAllText(tempPath, json);
-					File.Move(tempPath, path, true);
-					// A1034 (concept 24): the outcome of a retry, so the trace says whether the store reached its file.
-					if (i > 0)
+					// The outcome of a retry, so the trace says whether the store reached its file (A1034).
+					if (attempt > 1)
 					{
-						DefenseTrace.Line($"save: {Path.GetFileName(path)} written on attempt {i + 1} of {retryCount}");
+						FileReplace.TraceWritten(path, attempt);
 					}
 
 					return true;
 				}
-				// Access denied on the move is mostly another program holding the file just written - on Windows a virus
-				// scanner or the indexer - and passes like a sharing violation; without a retry the save was lost (upload of
-				// 16.11.2026: a kind learned immune to sleep missing from its store). Every caller writes on a pool thread.
-				catch (Exception ex) when ((ex is IOException or UnauthorizedAccessException) && i < retryCount - 1)
+
+				FileReplace.TraceRefused(path, attempt, refusal);
+				if (attempt == FileReplace.Attempts)
 				{
-					PluginLog.Warning($"Failed to save the file to {path}. Retrying in 1s...: {ex.Message}");
-					// The file name only: the path holds the Windows user's folder.
-					DefenseTrace.Line($"save: {Path.GetFileName(path)} - {ex.GetType().Name} on attempt {i + 1} of {retryCount}, retry in 1 s");
-					Thread.Sleep(1000);
-				}
-				catch (Exception ex)
-				{
-					PluginLog.Warning($"Failed to save the file to {path}: {ex.Message}");
+					PluginLog.Warning($"Failed to save the file to {path}: {refusal}");
 					// What was learned stays in memory: the next save of this store, or the one at unload, writes all of it.
-					DefenseTrace.Line($"save: {Path.GetFileName(path)} NOT written on attempt {i + 1} of {retryCount} ({ex.GetType().Name}: "
-						+ $"{ex.Message}) - kept in memory, written with the next save of this store or at unload");
+					DefenseTrace.Line($"save: {Path.GetFileName(path)} NOT written ({refusal}) - kept in memory, written with the next "
+						+ "save of this store or at unload");
 					return false;
 				}
-				finally
-				{
-					if (File.Exists(tempPath))
-					{
-						try
-						{
-							File.Delete(tempPath);
-						}
-						catch
-						{
-						}
-					}
-				}
+
+				Thread.Sleep(FileReplace.PauseMs);
 			}
 		}
-
-		return false;
 	}
 }

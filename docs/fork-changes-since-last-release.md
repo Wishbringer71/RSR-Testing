@@ -253,3 +253,8 @@ What this release changes in the fight. For the whole distance from upstream, se
   Dalamud set to German, French, Japanese, Korean or Traditional Chinese it showed the original plugin's English text for
   twenty options whose behaviour or wording this version changed, and Simplified Chinese a translation of it. Such an
   outdated text now gives way to the current one.
+- **A settings file held by another program no longer takes the windows down.** A virus scanner or the indexer can hold a
+  file for a moment, and Windows then refuses to replace it. For the settings that ended in an error window in place of
+  every window of the plugin, and at unload it left out the learned tables. The save is now tried again in the background,
+  and the log no longer shows an error for a refusal the next attempt cures.
+- **The log no longer repeats the BossMod plan every five seconds.** It names the planned actions when they change.

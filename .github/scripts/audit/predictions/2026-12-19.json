@@ -195,6 +195,20 @@
   "match": "crucible item: .+ in the final fight, Liquid Evasion, an enemy attacks you$"
  },
  {
+  "id": "save-refused-without-exception",
+  "archive": "A1233",
+  "kind": "absent",
+  "situation": "save: .+ refused on attempt [0-9]+",
+  "match": "exception: (UnauthorizedAccessException|IOException) in RotationSolver\\.Configuration\\."
+ },
+ {
+  "id": "save-refused-ends",
+  "archive": "A1233",
+  "kind": "present",
+  "situation": "save: .+ refused on attempt 1 of [0-9]+",
+  "match": "save: .+ written on attempt [2-9] of [0-9]+"
+ },
+ {
   "id": "bell-follow-up-not-chosen",
   "archive": "A1207",
   "kind": "absent",

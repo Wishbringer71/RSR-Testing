@@ -431,19 +431,6 @@ Ort: `BaseAction.IsTimeToKillValid`, `DotonOutlived`, Flamethrower, `HoldsAxesFo
 Nächster Schritt: Loop je Sperre über alle Inhalte (Wirkung einer zu frühen und einer zu späten Sperre), dann Code.
 Konzept 03, „Die korrigierte Restzeit der Gruppe“.
 
-### Gelernte Tabellen: Speichern scheitert an verweigertem Zugriff · N
-
-`OtherConfiguration.WriteFile` scheiterte am Umbenennen der Zwischendatei von `CrucibleFightLoadsByRank.json`
-(`UnauthorizedAccessException`, sein Protokoll); hält der Fehler an, geht das Gelernte dieses Kampfs verloren.
-Nächster Schritt: gleichzeitige Schreibvorgänge auf dieselbe Datei und den Wiederholungsweg prüfen.
-Konzept 24.
-
-### Protokoll: BMRPlan-Abfrage schreibt zwei Zeilen je Abfrage ohne Inhalt · N
-
-Ohne geplante Aktion schreibt `BMRPlan_IPCSubscriber` alle paar Sekunden „raw result: []“ und „Deserialized 0 planned
-action(s)“ ins Protokoll und verdrängt darin die Zeilen, die einen Fehler zeigen. Nächster Schritt: nur eine Änderung
-des Ergebnisses protokollieren. Konzept 24.
-
 ## Offene Arbeit
 
 ### Dunkelritter: Edge of Shadow gibt MP erst ab der festen Schwelle 8500 frei · N

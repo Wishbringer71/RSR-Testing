@@ -3254,6 +3254,46 @@
    "status": "exception",
    "loop": "A1231",
    "reason": "Geometry, not a tuned value: nearer than half the least distance between two spaces to one of them is nearer to it than to any other (A1231)."
+  },
+  {
+   "file": "RotationSolver/Configuration/FileReplace.cs",
+   "code": "internal const int Attempts = 3;",
+   "values": [
+    "3"
+   ],
+   "status": "exception",
+   "loop": "A1233",
+   "reason": "Upstream's own number of attempts of WriteFile, moved here: no figure of the game. In every refusal with an outcome in the traces up to 16.12.2026 (three) the second attempt wrote the file (A1233)."
+  },
+  {
+   "file": "RotationSolver/Configuration/FileReplace.cs",
+   "code": "internal const int PauseMs = 1000;",
+   "values": [
+    "1000"
+   ],
+   "status": "exception",
+   "loop": "A1233",
+   "reason": "Upstream's own pause between two attempts of WriteFile, moved here: how long another program holds a file is no figure of the game, and one second was enough in every refusal traced (A1233)."
+  },
+  {
+   "file": "RotationSolver/Configuration/FileReplace.cs",
+   "code": "private const uint ReplaceExisting = 0x1; // MOVEFILE_REPLACE_EXISTING",
+   "values": [
+    "0x1"
+   ],
+   "status": "exception",
+   "loop": "A1233",
+   "reason": "Flag of the Windows function MoveFileEx, fixed by its interface (A1233)."
+  },
+  {
+   "file": "RotationSolver/Configuration/SettingsFile.cs",
+   "code": "for (var attempt = 2; attempt <= FileReplace.Attempts; attempt++)",
+   "values": [
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1233",
+   "reason": "Counting, not a tuned value: the first attempt ran on the game thread (A1233)."
   }
  ]
 }

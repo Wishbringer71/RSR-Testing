@@ -158,26 +158,8 @@ internal partial class Configs : IPluginConfiguration, IM3Settings
 #endif
 		lock (_saveLock)
 		{
-			var path = Svc.PluginInterface.ConfigFile.FullName;
-			var tempPath = $"{path}.{Guid.NewGuid():N}.tmp";
-			try
-			{
-				File.WriteAllText(tempPath, JsonConvert.SerializeObject(this, Formatting.Indented));
-				File.Move(tempPath, path, true);
-			}
-			finally
-			{
-				if (File.Exists(tempPath))
-				{
-					try
-					{
-						File.Delete(tempPath);
-					}
-					catch
-					{
-					}
-				}
-			}
+			// A1233: a file another program holds must not throw into the window or step that saves (concept 24).
+			SettingsFile.Write(Svc.PluginInterface.ConfigFile.FullName, JsonConvert.SerializeObject(this, Formatting.Indented));
 		}
 	}
 
@@ -237,6 +219,13 @@ internal partial class Configs : IPluginConfiguration, IM3Settings
 	public void Backup()
 	{
 		Save();
+		if (!SettingsFile.OnDisk)
+		{
+			// The file still holds the settings before this save (A1233).
+			Svc.Toasts.ShowNormal("Configs not backed up: another program holds the settings file. Try again in a moment.");
+			return;
+		}
+
 		File.Copy(Svc.PluginInterface.ConfigFile.FullName, Svc.PluginInterface.ConfigFile.Directory + "\\RotationSolver_Backup.json", true);
 		Svc.Toasts.ShowNormal("Configs backed up.");
 	}

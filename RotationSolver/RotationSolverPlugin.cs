@@ -573,6 +573,7 @@ public sealed partial class RotationSolverPlugin : IAsyncDalamudPlugin
 		Wrath_IPCSubscriber.Dispose();
 
 		await saveLists;
+		await SettingsFile.Retry;
 
 		ECommonsMain.Dispose();
 	}

@@ -39295,6 +39295,30 @@ Schaden einstecken muss. Konzept 21, K8, *Stärkung nur, wo sie wirkt* (Z63); Ko
   Dauer im Endkampf ohne diesen Grund geht.
 - *Prüfgrad:* Mitschnitte (Biesthaut als Rechnung am alten Verlauf), Compile; im Spiel nicht beobachtet.
 
+### A1233 · Verweigertes Schreiben: Ergebnis statt Ausnahme, auch für die Einstellungen; BossMod-Plan nur bei Änderung im Protokoll (22.12.2026)
+
+- *Anlass:* sein Protokollausschnitt vom 22.12.2026: `UnauthorizedAccessException` in `OtherConfiguration.WriteFile` beim
+  Speichern von `CrucibleFightLoadsByRank.json`, dazu alle fünf Sekunden zwei Zeilen der BossMod-Plan-Abfrage.
+- *Gemessen:* In den Spuren bis 16.12.2026 drei verweigerte Speicherungen, alle beim zweiten Versuch geschrieben. RSR hält
+  die Datei nicht selbst (Schreiben, Zurücklesen, Sicherung unter einer Sperre auf einem Thread). Verloren ging nichts;
+  falsch war die Fehlerzeile mit Stapel.
+- *Klasse:* Alle Stellen, die eine Datei ersetzen: `WriteFile` und `Configs.Save`. `Configs.Save` läuft im Spielthread, hatte
+  keinen zweiten Versuch und warf: beim Zeichnen das Fehlerfenster von Dalamud statt aller RSR-Fenster (`UiBuilder`,
+  `hasErrorWindow`), beim Entladen kein Speichern der gelernten Tabellen und kein Rest des Abhängens. Am Code belegt, in
+  den Spuren nicht beobachtet.
+- *Berichtigt:* A1034 nannte die Ausnahme unvermeidbar, weil jede Prüfung selbst werfe. Falsch: `MoveFileExW` meldet die
+  Verweigerung als Ergebnis.
+- *Behebung:* `FileReplace.TryWrite` (ein Versuch, wirft nicht), `WriteFile` dreimal damit, `SettingsFile` einmal im
+  Spielthread und zweimal auf einem Pool-Thread; ein neueres Speichern löst den ausstehenden Versuch ab, das Entladen wartet
+  auf ihn; `Backup` bestätigt keine Sicherung eines alten Stands. `BMRPlan_IPCSubscriber.Log.cs`: eine Zeile je Änderung der
+  geplanten Aktionen. Konzept 24, „Schreiben von Dateien: verweigert ist kein Fehler“, K16; Konzept 13, Tabelle.
+- *Feste Werte:* drei Versuche und eine Sekunde Pause stammen aus Upstreams `WriteFile`; keine Größe des Spiels, und in
+  allen drei Fällen reichte der zweite Versuch.
+- *Prüfgrad:* Compile, Prüfskripte; der Windows-Aufruf ist unter Linux nicht ausgeführt.
+- *Vorhersage:* `save-refused-without-exception` (nach „refused on attempt …“ keine Ausnahme aus der Konfiguration),
+  `save-refused-ends` (danach „written on attempt …“). Nicht wirksam wäre: „exception: UnauthorizedAccessException“ neben
+  einer verweigerten Speicherung.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
@@ -39734,3 +39758,4 @@ geben den Stand vom 14.10.2026 wieder.
 | C282 | Konzept 03 (Stand 4751d0f9a) und A571: Heil-, Abwehr-, Bewegungs- und Rückzugsslots hätten zwei Eingänge; ChurinDRK lese vor `CanUse` das aktuelle Ziel; Ergebnis der Einstellungen je Job sei B; Quelling Wave erreiche Gegner mit Stacheln (Gegenthese 3 widerlegt); ob Magitek Field gemieden wird, beantworteten die Muster nicht; die Spur schreibe je Gegner und Zustand eine Zeile; der Unterschied von `LaysDamageArea` und `LeavesDamageArea` sei unbelegt | Widerrufen in A1198: zwei Eingänge nur die Heilslots; ChurinDRK liest nach `CanUse`; Ergebnis C wie Upstream; Quelling Wave erreichte sie nie (CanUseTo, Unverwundbarkeitsliste), seit A1198 gebaut; Magitek Field wird gemieden; je Gegner eine Zeile; `LaysDamageArea` nimmt die Zusatzwirkung eines Treffers aus |
 | C283 | A628, A629 und Konzept 03, „Von Hand gedrückt“ (Stand 10f221e6c): sein Teraflare auf Shinryu (Unreal) beginne und breche ab; der Abbruch komme von BossMods KI, BossMods Wurfabbruch oder RSRs Spiegel davon | Widerrufen in A1203: Kein Wurf begann; das Spiel schloss den Zielkreis bei jeder Aktion von RSR, bevor geklickt war |
 | C284 | A1203 und Konzept 03, „Zielkreis von Hand“ (Stand 8a873b13c): nur neue Drücke schlössen den Kreis, die Notfallheilung sei die einzige nötige Ausnahme, Salted Earth und Doton seien Bodenaktionen mit Kreis, „request sent“ belege den Wurf | Widerrufen in A1204: Eine eingereihte Aktion schließt den Kreis ebenso; auch andere Lebensretter gehen vorbei; beide Aktionen haben kein Bodenziel; nur „cast of it“ belegt den Wurf |
+| C285 | A1034 und Konzept 24, „Ursachen, nicht nur Symptome“ (Stand c6939ee9e): Die Ausnahme beim verweigerten Speichern sei nicht zu vermeiden, weil jede Prüfung, ob die Datei gehalten wird, selbst werfe; und Konzept 13: `Configs.Save` dürfe werfen, statt zu wiederholen | Widerrufen in A1233: `MoveFileExW` meldet die Verweigerung als Ergebnis; ein Wurf aus `Configs.Save` kostet alle RSR-Fenster oder beim Entladen die gelernten Tabellen |
