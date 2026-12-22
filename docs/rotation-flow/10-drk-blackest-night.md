@@ -332,13 +332,13 @@ mindestens die Hälfte der Gegner in Reichweite. Gemessen wird über die Jobreic
 (`DataCenter.JobRange`, für Tanks drei Yalm) — dieselbe Menge, über die auch die Gegnerzahl zählt,
 denn beide Bedingungen beantworten dieselbe Frage.
 
-**Eine Betäubung zählt ab dem Treffer, nicht erst ab der Statusliste.** Zwischen beidem liegen 2,1 bis 2,9 s (Konzept 08,
-„Ein einziger Einschub genügt“). Eine Barriere, die in dieser Zeit fällt, hat 2,4 s Strom, dann 4 s keinen und danach
-0,6 s; in 28 Mitschnitten (22.12.2026) liefen von 6 solchen Barrieren 4 ab, von den 246 ohne Betäubung 98. Gezählt wird
-deshalb `StunWatch.StunLeft`: die Restzeit in der Statusliste oder die Zeit bis zum Ende der anfliegenden Betäubung.
-*Gegenthese:* „In diesen 2,4 s schlägt das Rudel zu, und die Barriere fehlt.“ Sie fehlt höchstens bis zum Ende der
-Betäubung und fängt danach den vollen Strom; gegen einen Tankbuster und (je nach Strategie) bei niedriger Gesundheit gilt der
-Halt nicht.
+**Eine Betäubung zählt ab dem Treffer, nicht erst ab der Statusliste.** Zwischen beidem liegen 2,1 bis 2,9 s (Konzept
+08, „Ein einziger Einschub genügt“). Eine Barriere, die in dieser Zeit fällt, hat 2,4 s Strom, dann 4 s keinen und
+danach 0,6 s; in 28 Mitschnitten (22.12.2026) liefen von 6 solchen Barrieren 4 ab, von den 246 ohne Betäubung 98.
+Gezählt wird deshalb `StunWatch.StunLeft`: die Restzeit in der Statusliste oder die Zeit bis zum Ende der anfliegenden
+Betäubung. *Gegenthese:* „In diesen 2,4 s schlägt das Rudel zu, und die Barriere fehlt.“ Sie fehlt höchstens bis zum
+Ende der Betäubung und fängt danach den vollen Strom; gegen einen Tankbuster und (je nach Strategie) bei niedriger
+Gesundheit gilt der Halt nicht.
 
 **Über die Lücke zwischen zwei Sanctus trägt der Halt, solange die nächste Betäubung sichtbar kommt** (A215), und nur
 solange im Wirkbereich ein Gegner noch einmal betäubt werden kann (`headroom`). Zwei Fälle, beide aus dem Spielzustand

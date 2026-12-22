@@ -987,14 +987,6 @@ Nächster Schritt: Herkunft und Herleitung je Konstante; die Obergrenze im Heilm
 Überheilung, gepaart gezählt; dann Code.
 Konzept 08, „Der Grenzwert gilt für den gesamten Schadenseingang“.
 
-### Einschub nach dem Sanctus: fremde Betäubung verlängert ihn · N
-
-Überdauert eine fremde Betäubung auf einem Gegner die Landung des nächsten Sanctus, hält Sanctus einen GCD, obwohl die
-eigene Betäubung des Rudels vorher endet; das Rudel steht bis zu einen GCD länger unbetäubt.
-Ort: `WHM_Reborn.LongestStunInRadius`, `ShouldStretchHolyStun`.
-Nächster Schritt: nur die Betäubung des zuletzt gelandeten Sanctus messen; dann Code.
-Konzept 08, „Warum die Bedingung so lautet, wie sie lautet“.
-
 ### Totenerweckung als Deckung: Bündel zurückgehalten, Walking Dead in Kauf genommen · N
 
 Steht Totenerweckung, hält der Plan jedes Bündel zurück; der Tank fällt auf 0 und stirbt, wenn er in 10 s keine Heilung

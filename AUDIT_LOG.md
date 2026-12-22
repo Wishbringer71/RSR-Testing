@@ -40160,6 +40160,16 @@ Schaden einstecken muss. Konzept 21, K8, *Stärkung nur, wo sie wirkt* (Z63); Ko
 - *Preis:* Die Barriere kommt bis zu 7 s später; solange steht das Rudel für 4 s davon still.
 - *Prüfgrad:* Mitschnitte, Compile, Prüfskripte; im Spiel nicht beobachtet.
 
+### A1287 · Einschub nach dem Sanctus: nur die Betäubung von Sanctus zählt (22.12.2026)
+
+- *Anlass:* TODO „Einschub nach dem Sanctus: fremde Betäubung verlängert ihn“.
+- *Defekt:* Direkt nach einem Sanctus maß die Regel die längste Betäubung im Wirkradius, gleich von wem. Stand ein Gegner
+  länger betäubt (Tiefschlag, 5 s), wartete Sanctus einen GCD, obwohl das übrige Rudel vorher wieder zuschlug.
+- *Jetzt:* `StunWatch.StunLeftBy` liest nur Betäubungen von Sanctus und Sanctga, anfliegende und gelandete.
+- *Preis:* keiner. Trifft der nächste Sanctus in die fremde, länger laufende Betäubung, bleibt er dort ohne Wirkung und
+  verbraucht nichts (A1285).
+- *Prüfgrad:* Compile, Prüfskripte; die Spielregel am Mitschnitt gemessen, der Fall selbst im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

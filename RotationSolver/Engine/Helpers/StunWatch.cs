@@ -40,6 +40,8 @@ public static class StunWatch
 		// Stuns seen landing, never corrected: which landings an application still in flight has missed.
 		public int Landings;
 		public bool Immune;
+		// The action whose stun landed last: whose stun the status list shows.
+		public uint LastLanded;
 		public readonly List<Flight> InFlight = [];
 
 		public int Applications => Landed + InFlight.Count;
@@ -219,6 +221,7 @@ public static class StunWatch
 			return;
 		}
 
+		record.LastLanded = flight.ActionId;
 		record.Landings++;
 		record.InFlight.RemoveAt(0);
 	}
@@ -274,6 +277,32 @@ public static class StunWatch
 		{
 			var flight = record.InFlight[i];
 			left = Math.Max(left, LandingDelay(flight.ActionId) + flight.Length - (float)(now - flight.Hit).TotalSeconds);
+		}
+
+		return left;
+	}
+
+	/// <summary>As <see cref="StunLeft"/>, but only a stun that <paramref name="first"/> or <paramref name="second"/> put on.</summary>
+	/// <param name="enemy">The enemy.</param>
+	/// <param name="first">The stunning action.</param>
+	/// <param name="second">Its upgrade.</param>
+	/// <returns>Seconds.</returns>
+	internal static float StunLeftBy(IBattleChara enemy, uint first, uint second)
+	{
+		if (enemy == null || !_records.TryGetValue(enemy.GameObjectId, out var record))
+		{
+			return 0f;
+		}
+
+		var left = record.LastLanded == first || record.LastLanded == second ? ListedStunLeft(enemy) : 0f;
+		var now = DateTime.Now;
+		for (var i = 0; i < record.InFlight.Count; i++)
+		{
+			var flight = record.InFlight[i];
+			if (flight.ActionId == first || flight.ActionId == second)
+			{
+				left = Math.Max(left, LandingDelay(flight.ActionId) + flight.Length - (float)(now - flight.Hit).TotalSeconds);
+			}
 		}
 
 		return left;

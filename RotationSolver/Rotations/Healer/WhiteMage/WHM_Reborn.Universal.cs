@@ -48,22 +48,20 @@ public sealed partial class WHM_Reborn : WhiteMageRotation
 	}
 
 	/// <summary>
-	/// Whether this GCD should go to something other than Holy so the stun is not overwritten while
-	/// it still runs.
+	/// Whether this GCD should go to something other than Holy because the stun of the last one outlasts the
+	/// landing of the next.
 	/// </summary>
 	/// <remarks>
-	/// Without room for discretion: a stun from Holy lasts four seconds and its
-	/// recast is two and a half, so a second Holy cast straight away lands inside the running stun
-	/// and overwrites it instead of extending it. Another spell in between puts the second stun at
-	/// the end of the first. A stun lasts 4s, then 2s, then 1s, after which the target is immune -
-	/// seven seconds per pull, about 5.5s of them when recast on cooldown.
+	/// A stun from Holy lasts four seconds and its recast is two and a half. A second Holy cast straight away hits
+	/// part of the pack before the first stun has landed there (it lands 2.1 to 2.9 s after the hit): on those enemies
+	/// it runs alongside the first and uses up one of three stuns; on the others it does nothing. Another spell in
+	/// between puts the second stun after the first: 7.8 instead of 7.0 s per enemy at a 2.5 s recast (28 logs,
+	/// concept 08, A1285; .github/scripts/audit/stun_coverage.py).
 	///
 	/// The question is whether a Holy started now would land while the last one's stun still runs.
 	/// Holy has a cast time and its stun comes a measured while after the cast lands (StunWatch), so the
 	/// running stun is compared with the time to the next one, not with zero: after the 2s application the next cast lands after the stun
-	/// anyway, and holding there would spend a GCD for nothing. That yields exactly one GCD per pull
-	/// at any GCD length, Presence of Mind included (.github/scripts/audit/stun_coverage.py with a
-	/// cast time).
+	/// anyway, and holding there would spend a GCD for nothing. That yields exactly one GCD per pull.
 	///
 	/// The stun of a Holy that has just finished casting may not be in the enemies' status lists yet
 	/// when the next GCD is chosen - the next GCD is free one second after the cast lands (cast 1.5 s,
@@ -77,7 +75,8 @@ public sealed partial class WHM_Reborn : WhiteMageRotation
 	/// the damage lost is not set against the stun, because keeping the party alive ranks above
 	/// dealing damage. Whether Holy is worth casting at all stays with Holy's own area check. The one
 	/// condition above every hold applies here too: once nothing in the radius can be stunned any
-	/// more, there is nothing to stretch - and then no stun runs that a Holy could overwrite.
+	/// more, there is nothing to stretch. Only stuns that Holy put on are read: a longer one of a tank on a single
+	/// enemy would hold Holy while the rest of the pack already moves again.
 	/// </remarks>
 	private bool ShouldStretchHolyStun()
 	{
@@ -95,14 +94,14 @@ public sealed partial class WHM_Reborn : WhiteMageRotation
 
 		var holy = HolyIiiPvE.EnoughLevel ? HolyIiiPvE : HolyPvE;
 		var radius = holy.Info.EffectRange;
-		var stunLasts = LongestStunInRadius(radius, out var application);
+		var stunLasts = LongestHolyStunInRadius(radius, out var application);
 		var lands = WeaponRemain + ((ActionID)holy.ID).GetCastTime() + StunWatch.LandingDelay(holy.ID);
 
 		// Each outcome is written to DefenseTrace.log with its reason: a second Holy went out at once,
 		// and which case let it through is not readable from the code.
 		if (stunLasts <= 0)
 		{
-			TraceStretch("not held: nothing in Holy's radius is stunned");
+			TraceStretch("not held: the last Holy stunned nothing in its radius");
 			return false;
 		}
 
@@ -117,12 +116,12 @@ public sealed partial class WHM_Reborn : WhiteMageRotation
 	}
 
 	/// <summary>
-	/// The longest stun still running on a hostile inside the radius, from any source, including one
-	/// that has landed and is not in its status list yet (<see cref="StunWatch.StunLeft"/>).
+	/// The longest stun of a Holy still running on a hostile inside the radius, including one that has hit and
+	/// not landed yet (<see cref="StunWatch.StunLeftBy"/>).
 	/// </summary>
 	/// <param name="radius">How far around the player hostiles are counted, in yalms.</param>
 	/// <param name="application">Which application of a stun the longest one is, zero when unknown.</param>
-	private static float LongestStunInRadius(float radius, out int application)
+	private float LongestHolyStunInRadius(float radius, out int application)
 	{
 		application = 0;
 		var longest = 0f;
@@ -140,7 +139,7 @@ public sealed partial class WHM_Reborn : WhiteMageRotation
 				continue;
 			}
 
-			var left = StunWatch.StunLeft(hostile);
+			var left = StunWatch.StunLeftBy(hostile, HolyPvE.ID, HolyIiiPvE.ID);
 			if (left > longest)
 			{
 				longest = left;

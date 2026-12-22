@@ -67,6 +67,8 @@ What this release changes in the fight. For the whole distance from upstream, se
 - **BeirutaWHM no longer hard-casts Raise just because Thin Air is up.** Its own raise branch cast Raise for eight
   seconds under Thin Air whatever `Hard-cast raise` allowed, also with no hard cast at all and while a second healer
   was alive; the central raise path now decides for it as for every other rotation.
+- **Another player's stun no longer holds Holy.** A tank's longer stun on one enemy made Holy wait a GCD while the rest of
+  the pack was already moving again. Only the stuns Holy put on count now.
 
 ## Raise
 
