@@ -233,6 +233,8 @@ What this release changes in the fight. For the whole distance from upstream, se
   it does where its next use could fell it and the rest lifts it out of that danger.
 - **Elemental protection counts on the boards.** Strut (earth) and Formic Pheromones (water, earth, ice) are now used as
   protection against enemies that strike with those elements, when no familiar that heals or protects is available.
+- **Protective items go where they catch the most.** With no item bonus at stake, a held protective item is saved for a fight
+  that would take you below your potion threshold, else for the one that deals the most damage, usually the final fight.
 
 ## Deep dungeons
 

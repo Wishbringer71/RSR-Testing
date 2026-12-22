@@ -1551,15 +1551,6 @@ Ort: Kaderempfehlung im Crucible (K7, Gattungen aus BossModReborn).
 Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
 Konzept 21, „K7 – Kader vor dem Brett“.
 
-### Crucible: Schutz nach Plan wiegt die Senke statt des Fangwerts · N
-
-Ohne Gegenstandsbonus geht ein gehaltener Schutzgegenstand in den Kampf mit der tiefsten Senke; auf Brett 1 in
-Kampf 3 (roh 22 %) statt im Endkampf (roh 60 %), wo er mehr als doppelt so viel abfinge. Die Sicherheit ist nicht
-berührt.
-Ort: Schutz nach Plan im Gegenstandsschritt (K15, „Regel 1 – Schutz nach Plan“).
-Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
-Konzept 21, „K15 – Punkte der Bewertung“.
-
 ### Crucible: Kombo-Auslöser zählen für Excellence und TP-Erholung verschiedene Mengen · N
 
 Heldenkrone und die Teile mit TP-Erholung haben denselben Auslöser, die Skala zählt ihn verschieden; eines der

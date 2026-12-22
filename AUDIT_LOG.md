@@ -39456,6 +39456,18 @@ Schaden einstecken muss. Konzept 21, K8, *Stärkung nur, wo sie wirkt* (Z63); Ko
   schreibt): Einer Zeile „called: … it keeps off a part of the damage“ geht im selben Augenblick kein bereites Horn voraus,
   dessen Begleiter heilt oder schützt; nennt sie Dodo oder Treiberameise, kämpft ein Gegner mit deren Element.
 
+### A1243 · Crucible: Schutz nach Plan – gefährliche Kämpfe zuerst, sonst der mit der höchsten rohen Last (22.12.2026)
+
+- *Anlass:* TODO „Crucible: Schutz nach Plan wiegt die Senke statt des Fangwerts“.
+- *Befund:* `ProtectionPlanned` ordnete die Kämpfe allein nach der tiefsten Senke, die die Heilung der Begleiter schon
+  abzieht. Auf Brett 1 ging ein einzelner Schutzgegenstand in Kampf 3 (roh 22 %) statt in den Endkampf (roh 60 %).
+- *Behebung:* `WeightOf`: Ein Kampf, dessen Senke mit der Trankschwelle über deinen LP liegt, vor jedem anderen, nach der
+  Senke; die übrigen nach der rohen Last. Konzept 21, K15, Regel 1.
+- *Prüfgrad:* Compile, Prüfskripte; Laufzeit offen.
+- *Vorhersage* (von Hand, `DefenseTrace.log`): Mit einem Schutzgegenstand ohne Gegenstandsbonus nennt „crucible item:
+  fight … is a planned fight“ auf Brett 1 den Endkampf mit „raw damage“, nicht Kampf 3, solange dessen Senke plus
+  Trankschwelle unter den LP zu Beginn liegt.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

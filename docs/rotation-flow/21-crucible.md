@@ -4771,24 +4771,30 @@ ohne Ausrüstung.
     Rest am Ende ist nichts wert. Mehr Einsatz ohne Wirkung bringt aber auch nichts: Ein Grimoire, solange dich nichts
     trifft, fängt nichts.
   - *Regel 1 – Schutz nach Plan (K8 Schritt 6):* Steht kein Gegenstandsbonus auf dem Spiel (oder trägt er den Weg
-    nicht), gehört ein gehaltener Schutzgegenstand in die Kämpfe, in denen du am tiefsten fällst, mit mehreren in die
-    schwersten der verbleibenden; der Endkampf ist darunter, solange er der schwerste ist. Ein Kampf ist geplant, wenn
-    auf dem Weg voraus mit den meisten schwereren Kämpfen (gelernte tiefste Senke, A709; ungemessen gilt schwerer; ein
+    nicht), gehört ein gehaltener Schutzgegenstand zuerst in die Kämpfe, in denen du unter die Trankschwelle fällst,
+    danach in die, in denen er am meisten abfängt (A1243). *Schwerer* ist ein Kampf danach so: Ein gefährlicher – seine
+    gelernte tiefste Senke (A709) plus die Trankschwelle übersteigt deine LP, im laufenden Kampf die von jetzt, voraus
+    volle – vor jedem ungefährlichen; unter gefährlichen der mit der tieferen Senke; unter ungefährlichen der mit der
+    höheren rohen Last (K10, *Last je Kampf*). Ein Kampf ist geplant, wenn
+    auf dem Weg voraus mit den meisten schwereren Kämpfen (ungemessen gilt schwerer; ein
     Zufallsfeld zählt einmal, wenn einer seiner Kämpfe schwerer ist) weniger solche Kämpfe liegen, als
     Schutzgegenstände gehalten werden – gezählt je Weg, nicht über alle Abzweige zusammen (A830). In einem geplanten
     Kampf geht der Schutz gegen einen angekündigten Treffer auf dich und, sobald ein Gegner dich angreift, das
     mindernde Mittel; welches Mittel gegen welche Angriffsart geht, auch ohne angekündigte Art, regelt K8 Schritt 6
     („K8: Gegenstände des Bretts“). Ein ungemessener laufender Kampf ist nicht geplant. Neu gerechnet wird mit jedem
     Kampf; sind die Wege noch nicht gelesen, höchstens einmal je GCD (A832: sonst legte jedes Bild im Kampf eine Suche
-    an). *Warum die Senke:* Sie misst, wo du ohne den Schutz am tiefsten fällst, mit der Heilung der Begleiter. Der
-    Laden wertet denselben Gegenstand dagegen nach dem, was er im besten Fenster seiner Dauer abfängt, am rohen
-    Schaden (K13, „Eine Skala für Ausrüstung und Gegenstände“). Auf Brett 1 (*Woran ein leichtes Brett feststeht*,
-    Modell) liegt die Senke in Kampf 3 und 5 bei 23 %, im Endkampf bei 12 %, roh 22, 21 und 60 %: Mit einem Gegenstand
-    ist Kampf 3 geplant, und der Schutz fängt dort weniger als die Hälfte dessen, was er im Endkampf fangen könnte.
-    Die Sicherheit berührt das nicht; alle drei Senken liegen weit über der Trankschwelle. *Offen, mit Preis* (TODO,
-    „Crucible: Schutz nach Plan wiegt die Senke statt des Fangwerts“): Konstruktion: nach der Senke geplant nur, wo
-    eine Senke mit der Trankschwelle deine LP übersteigt (Gefahr); sonst nach dem Fangwert wie im Laden. Preis: zwei
-    Maße in einer Regel; ein Kampf knapp unter der Grenze bekommt den Schutz nach dem Fangwert.
+    an). *Warum zwei Maße:* Die Senke misst, wo du ohne den Schutz am tiefsten fällst, mit der Heilung der
+    Begleiter; sie zeigt Gefahr. Die rohe Last misst, was dich trifft, also was der Schutz abfangen kann. *Im Kampf:* Auf
+    Brett 1 (*Woran ein leichtes Brett feststeht*, Modell) liegt die Senke in Kampf 3 und 5 bei 23 %, im Endkampf bei
+    12 %, roh 22, 21 und 60 %. Keiner ist gefährlich; ein einzelnes Grimoire geht deshalb im Endkampf und fängt dort mehr
+    als doppelt so viel ab wie in Kampf 3, wohin es nach der Senke allein gegangen wäre. Gehst du mit 55 % LP in Kampf 3,
+    liegt seine Senke mit einer Trankschwelle von 40 % darüber: Dann ist er gefährlich und bekommt den Schutz.
+    *Optionen:* (0) nur die Senke – verschenkt den Schutz in einem Kampf, den die Begleiter ohnehin heilen. (A) nur die
+    rohe Last – ließe dich in einem gefährlichen Kampf ohne ihn. (B) gebaut. *Preis:* Die rohe Last wächst mit der Dauer
+    des Kampfs, der Schutz wirkt nur ein Fenster lang; zwei Kämpfe mit gleicher Last und verschiedener Dauer trennt sie
+    nicht. *Falsifikation:* (1) *Kein Defekt:* widerlegt an Brett 1. (2) *Option falsch:* Fällst du vor dem Endkampf,
+    fängt der aufgehobene Schutz nichts – dagegen steht der Vorrang der gefährlichen Kämpfe. (3) *Ausgeliefert, und
+    nichts ändert sich?* Solange ein Gegenstandsbonus auf dem Spiel steht oder die Kämpfe ungemessen sind.
   - *Regel 2 – Talerregen im Laden:* Vergibt das Brett Talerregen, hält der Laden so viele Marken, dass du ohne
     weiteren Kauf mit 2.000 endest – deine Marken jetzt plus, was die Kämpfe bis zum Endkampf auf dem kürzesten Weg
     bringen (je Kampf der kleinste Ertrag, der zwischen zwei Läden desselben Laufs gemessen wurde – Schatz und

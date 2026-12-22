@@ -1967,8 +1967,8 @@ public partial class BeastmasterRotation
 
 	/// <summary>
 	/// K15 (A829, rule 1): whether the fight in progress is one the protective items held are planned for - on the way ahead
-	/// with the most battles heavier than it, by the learned deepest dip (A709; one never measured counts heavier), there are
-	/// fewer of them than such items are held. A fight not measured yet is not planned. Weighed again when the run, the fight
+	/// with the most battles heavier than it (<see cref="WeightOf"/>; one never measured counts heavier), there are fewer of
+	/// them than such items are held. A fight not measured yet is not planned. Weighed again when the run, the fight
 	/// or the items held change.
 	/// </summary>
 	private static unsafe bool ProtectionPlanned(InstanceContentCrucibleOfTheUnbroken* crucible)
@@ -1995,13 +1995,13 @@ public partial class BeastmasterRotation
 		// (A832: the search allocates, and this runs in every frame an enemy attacks him).
 		var now = DateTime.Now;
 		if (battle == 0 || held == 0 || (now - _protectionPlanAsked).TotalSeconds < DataCenter.DefaultGCDTotal
-			|| CrucibleBoard.DipLoad(battle) is not { } here)
+			|| Player is not { MaxHp: > 0 } player || WeightOf(battle, player.CurrentHp / (float)player.MaxHp) is not { } here)
 		{
 			return false;
 		}
 
 		_protectionPlanAsked = now;
-		_protectionPlanDip = here;
+		_protectionPlanWeight = here;
 		if (CrucibleRoute.MostAhead(HeavierThanPlanned) is not { } heavier)
 		{
 			return false;
@@ -2010,16 +2010,32 @@ public partial class BeastmasterRotation
 		_protectionPlanKey = key;
 		_protectionPlanned = heavier < held;
 		DefenseTrace.Line($"crucible item: fight {battle} {(_protectionPlanned ? "is" : "is not")} a planned fight for the {held} "
-			+ $"protective item(s) held - {heavier} fight(s) on the heaviest way ahead are heavier than its {here:P0}");
+			+ $"protective item(s) held - {heavier} fight(s) on the heaviest way ahead are heavier than its {here.Weight:P0} "
+			+ (here.Dangerous ? "below the potion line" : "raw damage"));
 		return _protectionPlanned;
 	}
 
 	private static (int Run, uint Battle, int Held) _protectionPlanKey;
 	private static DateTime _protectionPlanAsked = DateTime.MinValue;
-	private static float _protectionPlanDip;
+	private static (bool Dangerous, float Weight) _protectionPlanWeight;
 
-	// A832: a battle heavier than the fight being weighed - its learned dip above it, or never measured; one delegate.
-	private static readonly Func<uint, bool> HeavierThanPlanned = static other => CrucibleBoard.DipLoad(other) is not { } dip || dip > _protectionPlanDip;
+	// A1243: what a protective item is worth in a battle entered with `hp` of the player's HP: a battle whose deepest dip takes
+	// him below his potion line before any that does not, by that dip; one of the others by the raw damage it deals, which
+	// is what the item can catch. Null before the battle was measured.
+	private static (bool Dangerous, float Weight)? WeightOf(uint battle, float hp)
+	{
+		if (CrucibleBoard.DipLoad(battle) is not { } bare || LoadNow(battle) is not { } raw)
+		{
+			return null;
+		}
+
+		var dip = WornShare(bare);
+		return dip + Service.Config.UseHpPotionsPercent > hp ? (true, dip) : (false, raw);
+	}
+
+	// A832: a battle heavier than the fight being weighed, entered with full HP, or never measured; one delegate.
+	private static readonly Func<uint, bool> HeavierThanPlanned = static other => WeightOf(other, 1f) is not { } weight
+		|| (weight.Dangerous != _protectionPlanWeight.Dangerous ? weight.Dangerous : weight.Weight > _protectionPlanWeight.Weight);
 	private static bool _protectionPlanned;
 
 	private static unsafe int FirstOf(InstanceContentCrucibleOfTheUnbroken* crucible, CrucibleItemKind kind)
