@@ -51,6 +51,24 @@ public partial class DancerRotation
 	}
 
 	/// <summary>
+	/// Whether a change now would only take from <paramref name="partner"/>: Ending removes this dancer's Standard Finish and
+	/// Devilment from them at once (measured, 21 of 21), and a new partner gets neither damage nor Esprit before the next
+	/// Standard Finish or Devilment. So it waits for the last two weave windows before the dance - two, because Ending and
+	/// Closed Position both have to fit, and a dance without a partner gives its finish to nobody.
+	/// </summary>
+	private bool PartnerKeepsBuffs(IBattleChara partner)
+	{
+		if (partner.HasStatus(true, StatusID.Devilment))
+		{
+			return true;
+		}
+
+		return partner.HasStatus(true, StatusID.StandardFinish, StatusID.StandardFinish_2105)
+			&& !StandardStepPvE.Cooldown.WillHaveOneChargeGCD(1)
+			&& !(IsBurst && TechnicalStepPvE.EnoughLevel && TechnicalStepPvE.Cooldown.WillHaveOneChargeGCD(1));
+	}
+
+	/// <summary>
 	/// Whether the current dance partnership should be ended so Closed Position can pick again (concept 01, DNC,
 	/// "Tanzpartner neu wählen"): while the partner is dead the partnership is lifted; while they carry the weakness of
 	/// a raise, whoever would deal the most damage is chosen again; and once it has run out, the choice is made again.
@@ -61,7 +79,8 @@ public partial class DancerRotation
 	/// "Who deals the most damage" is the dance partner priority list, the same order the first choice
 	/// reads. Ending for a replacement waits until Closed Position is ready again (30 s recast): ended
 	/// earlier, the buffs would go to nobody until then. Death ends it at once - the buffs are lost on a
-	/// dead partner anyway. Never while dancing, so the finish still reaches the partner.
+	/// dead partner anyway. Never while dancing, so the finish still reaches the partner. A living partner keeps what
+	/// Ending would take until the next finish or Devilment is due (<see cref="PartnerKeepsBuffs"/>, A1269).
 	/// </remarks>
 	protected bool DancePartnerNeedsChange(string namedPartner)
 	{
@@ -76,7 +95,7 @@ public partial class DancerRotation
 			return true;
 		}
 
-		if (ClosedPositionPvE.Cooldown.IsCoolingDown)
+		if (ClosedPositionPvE.Cooldown.IsCoolingDown || PartnerKeepsBuffs(partner))
 		{
 			return false;
 		}

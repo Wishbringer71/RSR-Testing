@@ -1202,23 +1202,31 @@ Closed Position: trifft sie zu, fällt Ending, und Closed Position wählt über 
 - **Zeitpunkt:** Für einen Wechsel erst, wenn Closed Position bereit ist (30 s Abklingzeit, Job-Guide) — sonst
   hätte der Tänzer bis dahin keinen Partner. Nie während eines Tanzes, damit das Finish den Partner noch
   erreicht. Ending hat 1 s Abklingzeit.
-- **Was Ending dem alten Partner nimmt:** Ob Ending Standard Finish und Devilment auf dem alten Partner beendet, sagen
-  die Wirktexte nicht (Ending: „Ends dance with your partner.“; Closed Position: „Effect ends upon reuse.“; Job-Guide,
-  17.12.2026); unbelegt. Beendet es sie, kostet ein Wechsel direkt nach einem Standard Finish oder in Devilment den
-  alten Partner seinen Bonus, und der neue hat ihn bis zum nächsten Finish nicht; ein Wechsel kurz vor dem nächsten
-  Standard Step verlöre nichts. Für den Tod gilt das nicht, ein Toter trägt nichts. *Offen, mit Preis* (TODO, „Tänzer:
-  Partnerwechsel gegen Standard Finish und Devilment des alten Partners“): Konstruktion: Ein Wechsel ohne Tod fällt
-  kurz vor dem nächsten Standard Finish und nicht während Devilment; Preis: Bis dahin trägt ein geschwächter Partner die
-  Buffs weiter, und ein stärkeres Mitglied bekommt sie später.
+- **Was Ending dem alten Partner nimmt:** Ending beendet auf dem alten Partner im selben Augenblick Standard Finish
+  (2105) und Devilment (1825); Technical Finish behält er. Der Tänzer selbst behält alles. Gemessen an 27 Ending in
+  26 Mitschnitten (22.12.2026): Von 19 laufenden Standard Finish mit 8 bis 59 s Rest und zwei Devilment mit 11 und 19 s
+  Rest endeten alle, von drei Technical Finish keines.
+- **Wechsel eines lebenden Partners kurz vor dem nächsten Standard Finish (A1269):** Trägt der alte Partner Standard
+  Finish oder Devilment von diesem Tänzer, wartet der Wechsel, bis Standard Step spätestens mit dem übernächsten GCD
+  bereit ist (im Burst auch Technical Step, weil Devilment ihm folgt und den Partner mitnimmt), und bis Devilment
+  abgelaufen ist. Trägt er beides nicht – nach einer Wiederbelebung immer –, wechselt der
+  Tänzer sofort. Grund: Der neue Partner hat bis zum nächsten Standard Finish ohnehin nichts, weder den Schadensbonus
+  noch Esprit für den Tänzer (beides gibt Standard Finish, Wirktext 16003, xivapi v2, 22.12.2026); ein früherer Wechsel nimmt dem alten also nur seinen Rest weg, ohne dass jemand etwas
+  bekommt. Finishing Move teilt die Abklingzeit mit Standard Step und zählt deshalb mit. Preis: Curing Waltz heilt bis
+  dahin um den alten Partner; sonst keiner, der
+  Wechsel kommt höchstens 30 s später, aber der neue Partner bekommt sein erstes Standard Finish zum selben Zeitpunkt.
+  Zwei Einschiebefenster statt einem, damit Ending und Closed Position beide vor dem Tanz fallen; ein Tanz ohne Partner
+  gäbe Standard Finish niemandem.
 - *Optionen:* (0) Nullvariante: kein Neuwählen – ein toter oder geschwächter Partner bleibt Partner, und Standard Finish
   und Devilment gehen an ihn. (A) Gebaut: seine Vorgabe, mit Wechsel bei Tod, Schwäche und nach der Schwäche. (B) Nur
   beim Tod: widerspricht seiner Vorgabe, während der Schwäche neu zu bewerten. (C) Ein Wechsel ohne Tod erst kurz vor
-  dem nächsten Standard Finish: offen (*Was Ending dem alten Partner nimmt*). *Abwägung im Kampf:* (A) stärkt: Die Buffs
-  liegen auf dem stärksten verfügbaren Mitglied. Schwäche: Ob Ending dem alten Partner Standard Finish und Devilment
-  nimmt, ist unbelegt. Chance: Die Grenze von 30 y verhindert Wahlen, die das Spiel ablehnt. Bedrohung: ein zweiter
+  dem nächsten Standard Finish: gebaut, als Zeitpunkt von (A). *Abwägung im Kampf:* (A) stärkt: Die Buffs
+  liegen auf dem stärksten verfügbaren Mitglied. Schwäche, dass Ending dem alten Partner Standard Finish und Devilment
+  nimmt: durch (C) beseitigt. Chance: Die Grenze von 30 y verhindert Wahlen, die das Spiel ablehnt. Bedrohung: ein zweiter
   Tänzer (ausgeschlossen unter *Verfügbar*). (0) gibt die Buffs einem Toten oder Geschwächten, (B) dem Geschwächten. Es
-  überwiegt (A); (C) bleibt offen im TODO. *Falsifikation:* (1) *Kein Defekt:* widerlegt durch seine Vorgabe. (2)
-  *Option falsch:* die Schwäche, offen. (3) *Ausgeliefert, und nichts ändert sich?* Solange der Partner lebt und keine
+  überwiegt (A) mit (C). *Falsifikation:* (1) *Kein Defekt:* widerlegt durch seine Vorgabe. (2)
+  *Option falsch:* Der Wechsel wartete, obwohl der neue Partner früher Nutzen hätte; widerlegt, weil Closed Position ohne
+  Standard Finish keinen Schadensbonus und keinen Esprit gibt. (3) *Ausgeliefert, und nichts ändert sich?* Solange der Partner lebt und keine
   Schwäche trägt, mit einem namentlich gewählten Partner außer bei Tod oder Schwäche und ohne Mitglied in 30 y.
 
 **Folge im Kampf:** Nach der Wiederbelebung des Partners gehen Standard Finish und Devilment an ein anderes

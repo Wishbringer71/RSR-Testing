@@ -39840,6 +39840,24 @@ Schaden einstecken muss. Konzept 21, K8, *Stärkung nur, wo sie wirkt* (Z63); Ko
 - *Prüfgrad:* Messung an der Spur, Compile; Laufzeit offen.
 - *Vorhersage:* `dynamic-no-astral-flow`: keine Zeile „dynamic rotation: Lichtstrom instead of none“.
 
+### A1269 · Tänzer: Der Partnerwechsel wartet auf das nächste Standard Finish (22.12.2026)
+
+- *Anlass:* TODO-Punkt; ob Ending dem alten Partner Standard Finish und Devilment nimmt, war unbelegt.
+- *Messung:* 27 Ending in 26 Mitschnitten, alle von anderen Tänzern: 19 von 19 laufenden Standard Finish (2105, Rest 8 bis
+  59 s) und zwei von zwei Devilment (Rest 11 und 19 s) endeten auf dem alten Partner binnen 0,1 s; drei von drei Technical
+  Finish blieben. Der Tänzer selbst verlor nur Closed Position. Der neue Partner bekam sein erstes Standard Finish 5 bis
+  74 s nach dem Wechsel.
+- *Folge:* `PartnerKeepsBuffs` in `DancePartnerNeedsChange`: Trägt der lebende Partner Standard Finish, fällt Ending erst,
+  wenn Standard Step (im Burst auch Technical Step) spätestens mit dem übernächsten GCD bereit ist; unter Devilment gar
+  nicht. Ohne beides und beim Tod sofort wie bisher.
+- *Bilanz:* Der alte Partner behält bis zu 30 s lang 5 % Schaden; der neue verliert nichts, weil Bonus und Esprit erst mit
+  dem Finish kommen. Seine Vorgabe vom 27.09.2026 (bei Tod aufheben, nach der Schwäche neu bewerten) bleibt; geändert ist
+  nur der Zeitpunkt innerhalb eines Standard Finish.
+- *Prüfgrad:* Messung an fremden Tänzern, Compile; Laufzeit offen.
+- *Vorhersage (ACT, von Hand):* In einem Mitschnitt mit ihm als Tänzer hat kein Ending bei lebendem Partner mehr als zwei
+  GCDs Abstand zum nächsten Standard Step, Finishing Move oder Technical Step, wenn der Partner Standard Finish trug;
+  widerlegt durch einen solchen Fall.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

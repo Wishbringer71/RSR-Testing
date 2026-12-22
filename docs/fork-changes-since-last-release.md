@@ -338,3 +338,5 @@ What this release changes in the fight. For the whole distance from upstream, se
   no longer held back.
 - When a rotation chose no GCD, the fallback no longer presses a button that shows another action (a Summoner's Astral Flow sent Crimson
   Cyclone at yourself, which the game refused while nothing else could go), and it never takes an attack that would carry you to the target.
+- Dancer: changing a living dance partner now waits until the next Standard Step, Finishing Move or Technical Step is due. Ending takes
+  Standard Finish and Devilment from the old partner at once, and a new one gets nothing before the next finish.

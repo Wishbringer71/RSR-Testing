@@ -1473,15 +1473,6 @@ Ort: `TankbusterMarkerWatch`.
 Nächster Schritt: Loop zur Konstruktion im Konzept, dann Code.
 Konzept 09, „Tankbuster-Marker: Erkennung und Negativliste“.
 
-### Tänzer: Partnerwechsel gegen Standard Finish und Devilment des alten Partners · N
-
-Ob Ending dem alten Partner Standard Finish und Devilment nimmt, ist unbelegt; wenn ja, kostet ein Wechsel direkt nach
-einem Finish oder in Devilment den Bonus bis zum nächsten Finish.
-Ort: `DancerRotation.DancePartnerNeedsChange`.
-Nächster Schritt: Statuszeilen des alten Partners beim Ending in einem Mitschnitt mit Tänzer messen, dann Loop zur
-Konstruktion im Konzept, dann Code.
-Konzept 01, DNC, „Tanzpartner neu wählen“.
-
 ### Heilung: „Heilen, wo die Heilung ganz trifft“ als wählbare Haltung · N
 
 Wer die Gruppe voller halten will, bekommt mit um 20 Punkte höheren Schwellen dieselbe Sicherheit wie mit der Messregel,

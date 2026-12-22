@@ -4023,9 +4023,8 @@ annimmt (D2).
   daraus die Regel „Grundlage jedes Burstfensters: das Raster der Gruppe“.
 - *Gegenthese 2 („D2 kann einen zurückgehaltenen Burst-GCD außerhalb des Fensters zünden“):* Möglich, weil D2 ohne
   `ActionCheck` fragt. Er greift aber erst nach einem ganzen freien GCD; ein verlorener GCD kostet immer, ein
-  verschobener Burst-GCD nur seinen Aufschlag. Am 20.11.2026 nicht eingetreten; die 16 Auslösungen vom 21. bis
-  25.11.2026 sind darauf nicht geprüft (TODO,
-  „Dynamische Rotation: Auslösungen des Auswegs und Perfect Balance auswerten“). Die Vorhersage
+  verschobener Burst-GCD nur seinen Aufschlag. Am 20.11.2026 nicht eingetreten, ebenso in keiner der 34 Auslösungen vom
+  09. bis 22.12.2026 („Dynamische Rotation“, *Welche Aktion der Ausweg fragt*). Die Vorhersage
   `dynamic-fallback-line-form` zeigt jeden Einsatz mit Namen.
 
 **Grundlagen**
