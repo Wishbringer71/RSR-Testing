@@ -28,4 +28,94 @@ public sealed partial class BST_Reborn
 				&& CanStrikeNow;
 		}
 	}
+
+	// A1238: Scaleskin's barrier takes magic only and stands 15 s on a 90 s recast, so it goes once magic reaches you: a
+	// magic cast aimed at you or whose area reaches you, or an enemy attacking you whose kind has hit you with magic in this
+	// area. A hit announced without a kind counts as magic while no physical cast explains it.
+	private static bool ScaleskinReaches
+	{
+		get
+		{
+			if (Player is not { } player)
+			{
+				return false;
+			}
+
+			var area = DataCenter.AreaHitReachesPlayer;
+			var physical = false;
+			var casters = DataCenter.AreaCasters;
+			for (var i = 0; i < casters.Count; i++)
+			{
+				if (casters[i] is { IsCasting: true } caster && (area || caster.CastTargetObjectId == player.GameObjectId)
+					&& Service.GetSheet<Lumina.Excel.Sheets.Action>()?.GetRowOrDefault(caster.CastActionId) is { } action)
+				{
+					if (AttackTypeKind.IsMagic(action.AttackType.RowId))
+					{
+						return true;
+					}
+
+					physical |= AttackTypeKind.IsPhysical(action.AttackType.RowId);
+				}
+			}
+
+			foreach (var hostile in DataCenter.AllHostileTargets)
+			{
+				if (hostile != null && !hostile.IsDead && hostile.TargetObjectId == player.GameObjectId
+					&& HitBurst.HitsPlayerWithMagic(hostile))
+				{
+					return true;
+				}
+			}
+
+			return !physical && (area || HitAnnouncedOn(player) || DataCenter.BMRTankbusterReachesPlayer);
+		}
+	}
+
+	// B6 "Vorrang des Rufs" (A1238): what goes before the call of the next horn while no familiar is out - in danger
+	// Beastskin, and the Beast Mode actions whose moment the enemy sets: against a knockback, on a cast that can be
+	// interrupted, to cleanse. Their kinship runs on after the familiar left, so the need falls into that very gap.
+	private bool BeforeTheCall(out IAction? act)
+	{
+		act = null;
+		if (ActiveBattlehorn != 0)
+		{
+			return false;
+		}
+
+		if (HornBySituation && InDanger && BeastskinReaches && BeastskinPvE.CanUse(out act))
+		{
+			TraceHorn("Beastskin before the call: you are in danger");
+			return true;
+		}
+
+		if (DataCenter.MergedStatus.HasFlag(AutoStatus.AntiKnockback) && VileskinPvE.CanUse(out act))
+		{
+			TraceHorn("Vileskin before the call: a knockback is announced");
+			return true;
+		}
+
+		var wasFor = IBaseAction.TargetOverride;
+		try
+		{
+			IBaseAction.TargetOverride = TargetType.Interrupt;
+			if (DataCenter.MergedStatus.HasFlag(AutoStatus.Interrupt) && SoulCrushPvE.CanUse(out act))
+			{
+				TraceHorn("Soul Crush before the call: a cast can be interrupted");
+				return true;
+			}
+
+			IBaseAction.TargetOverride = TargetType.Dispel;
+			if (DataCenter.MergedStatus.HasFlag(AutoStatus.Dispel) && ScouringAshPvE.CanUse(out act))
+			{
+				TraceHorn("Scouring Ash before the call: a status can be removed");
+				return true;
+			}
+		}
+		finally
+		{
+			IBaseAction.TargetOverride = wasFor;
+		}
+
+		return false;
+	}
 }

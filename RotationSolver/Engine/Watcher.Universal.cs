@@ -29,7 +29,8 @@ public static partial class Watcher
 					// Concept 21, K9, "Messung" (A1218): per enemy, the most it took within a GCD from the player or his own objects.
 					if (StatusHelper.IsPlayerOrOwned(effect.TargetID, player.GameObjectId))
 					{
-						HitBurst.Record(effect.TargetID == player.GameObjectId, source.GameObjectId, FullAmount(damage));
+						HitBurst.Record(effect.TargetID == player.GameObjectId, source.GameObjectId, FullAmount(damage),
+							AttackTypeKind.IsMagic(damage.AttackType));
 					}
 				}
 

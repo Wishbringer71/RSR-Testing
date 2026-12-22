@@ -39379,6 +39379,25 @@ Schaden einstecken muss. Konzept 21, K8, *Stärkung nur, wo sie wirkt* (Z63); Ko
 - *Vorhersage* `crucible-summons-end-with-starter` (2026-12-19.json): keine Zeile „outlived the last enemy“ nach einer Zeile
   „its fall ends … summoned with it“.
 
+### A1238 · Beastmaster: Heilung und Schutz gehen vor Schaden, TP und Ruf (22.12.2026)
+
+- *Anlass:* TODO „Beastmaster: Heilung und Schutz hinter Schadens- und Rufregeln“.
+- *Gemessen* (18 Mitschnitte bis 16.12.2026): 13 Einsätze des Schuppenpanzers; in seinen 15 s traf dreimal Magie, viermal
+  nur physischer Schaden, sechsmal nichts. Ohne lebenden Heiler öffnete jeder Angriff die Abwehr (`UnhealedUnderAttack`).
+  Drei Eichelbomben auf zwei Bosse: der Albtraum jedes Mal ganz abgewehrt (Effekt 55); ob ein Treffer ihn beendet, bleibt
+  unbelegt, die Websuche fand nur Quellen zu FFXI.
+- *Behebung:* `BST_Reborn.Healing.cs`: Die heilende Dressur geht in der Gefahr oder unter der Regel aus A636 vor den Äxten
+  und dem Abschluss, Rallying Cheer dafür auch ohne Kette; bei gleichem Wert bleibt der heilende Begleiter vor dem nur
+  schützenden. `BST_Reborn.BeastMode.cs`: Scaleskin nur, wenn Magie dich erreicht (`HitBurst.HitsPlayerWithMagic`); vor
+  dem Ruf gehen Beastskin in der Gefahr, Vileskin, Soul Crush und Scouring Ash. `BeastmasterFamiliars.cs`: Ein Angreifer
+  allein zählt für das Aufhalten, wo belegt ist, dass es ihn trifft (Blatt des Bretts, `StunWatch.HasLandedOnKind`).
+  Konzept 01, B2, B3, B6 und C1.
+- *Offen:* Albtraum gegen einen gewöhnlichen Gegner, TODO unter „Warten auf Daten oder Fremde“.
+- *Prüfgrad:* Compile, Prüfskripte; Laufzeit offen.
+- *Vorhersage* `bst-scaleskin-only-magic` (2026-12-19.json): keine Zeile „Scaleskin: you are in danger“ ohne „magic hits
+  you“. Von Hand: In der Gefahr mit heilendem Begleiter steht „healing Trick of … goes first“; am ACT-Mitschnitt trifft
+  dich in den 15 s eines Schuppenpanzers öfter Magie als in drei von 13 Fällen.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

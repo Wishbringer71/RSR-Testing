@@ -27,11 +27,14 @@ internal static class HitBurst
 	private static readonly Dictionary<(bool OnPlayer, uint Kind), uint> _byKind = [];
 	private static uint _byKindIn;
 
+	// The kinds that hit the player with magic in this area (concept 01, Scaleskin, A1238).
+	private static readonly HashSet<uint> _magicKinds = [];
+
 	/// <summary>
 	/// An enemy's hit on the player (<paramref name="onPlayer"/>) or on one of his own objects, for
-	/// <paramref name="amount"/> HP. Effect handler.
+	/// <paramref name="amount"/> HP, <paramref name="magic"/> when the packet marks it as magic. Effect handler.
 	/// </summary>
-	internal static void Record(bool onPlayer, ulong source, uint amount)
+	internal static void Record(bool onPlayer, ulong source, uint amount, bool magic)
 	{
 		var window = DataCenter.DefaultGCDTotal;
 		if (amount == 0 || !DataCenter.InCombat || window <= 0f)
@@ -43,6 +46,7 @@ internal static class HitBurst
 		{
 			// Content of another level deals other damage under the same name.
 			_byKind.Clear();
+			_magicKinds.Clear();
 			_byKindIn = DataCenter.TerritoryID;
 		}
 
@@ -50,6 +54,11 @@ internal static class HitBurst
 		{
 			record = new Source { Kind = Svc.Objects.SearchById(source) is IBattleChara chara ? chara.NameId : 0u };
 			_bySource[(onPlayer, source)] = record;
+		}
+
+		if (magic && onPlayer && record.Kind != 0u)
+		{
+			_magicKinds.Add(record.Kind);
 		}
 
 		var now = DateTime.Now;
@@ -78,6 +87,12 @@ internal static class HitBurst
 		var kind = enemy.NameId != 0u && _byKindIn == DataCenter.TerritoryID
 			&& _byKind.TryGetValue((onPlayer, enemy.NameId), out var known) ? known : 0u;
 		return Math.Max(own, kind);
+	}
+
+	/// <summary>Whether <paramref name="enemy"/>'s kind has hit the player with magic in this area.</summary>
+	internal static bool HitsPlayerWithMagic(IBattleChara enemy)
+	{
+		return _byKindIn == DataCenter.TerritoryID && _magicKinds.Contains(enemy.NameId);
 	}
 
 	/// <summary>

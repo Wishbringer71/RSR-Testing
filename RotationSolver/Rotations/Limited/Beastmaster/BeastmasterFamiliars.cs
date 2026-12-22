@@ -239,9 +239,19 @@ public partial class BeastmasterRotation
 		return potency * Math.Max(1f, hits);
 	}
 
-	// C1 counts a stopping Release only against a pack (concept 01, A491): one attacker alone is the elite or boss case,
-	// where an immunity the game does not show would leave the danger without protection.
+	// C1 counts a stopping Release against a pack (concept 01, A491): one attacker alone is the elite or boss case, where an
+	// immunity the game does not show would leave the danger without protection - it counts only where the stop is known to
+	// land on it (A1238).
 	private const int PackAttackers = 2;
+
+	// A1238: whether the stop of `profile` is known to land on `enemy`: by its row on a board, else by a stun that landed on
+	// its kind in this session.
+	private static bool StopKnownToLand(FamiliarProfile profile, IBattleChara enemy)
+	{
+		return CrucibleBoard.Resists(enemy.NameId, StopOf(profile)) is { } resists
+			? !resists
+			: profile.ReleaseStopsByStun && StunWatch.HasLandedOnKind(enemy);
+	}
 
 	/// <summary>
 	/// C1 of concept 01 (A491): whether <paramref name="profile"/>'s Tempered Release would stop every enemy attacking you -
@@ -273,7 +283,7 @@ public partial class BeastmasterRotation
 
 	public static bool StopsAttackers(FamiliarProfile profile, IBattleChara? target)
 	{
-		return StopsPack(profile, target, false);
+		return StopsPack(profile, target, false, false);
 	}
 
 	/// <summary>
@@ -282,10 +292,10 @@ public partial class BeastmasterRotation
 	/// </summary>
 	public static bool StopsPackComingAtYou(FamiliarProfile profile, IBattleChara? target)
 	{
-		return StopsPack(profile, target, DataCenter.NoTankBeside);
+		return StopsPack(profile, target, DataCenter.NoTankBeside, true);
 	}
 
-	private static bool StopsPack(FamiliarProfile profile, IBattleChara? target, bool anyInCombat)
+	private static bool StopsPack(FamiliarProfile profile, IBattleChara? target, bool anyInCombat, bool atPull)
 	{
 		var player = Player;
 		if (!profile.ReleaseStops || profile.ReleaseRadius <= 0f || target == null || player == null)
@@ -294,6 +304,7 @@ public partial class BeastmasterRotation
 		}
 
 		var attackers = 0;
+		IBattleChara? last = null;
 		foreach (var hostile in DataCenter.AllHostileTargets)
 		{
 			if (hostile == null || hostile.IsDead || !hostile.InCombat()
@@ -311,9 +322,10 @@ public partial class BeastmasterRotation
 			}
 
 			attackers++;
+			last = hostile;
 		}
 
-		return attackers >= PackAttackers;
+		return attackers >= PackAttackers || (!atPull && last != null && StopKnownToLand(profile, last));
 	}
 
 	/// <summary>

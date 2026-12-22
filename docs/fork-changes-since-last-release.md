@@ -218,6 +218,13 @@ What this release changes in the fight. For the whole distance from upstream, se
 - **The last enemy from a fight's start counts with everyone it called.** In the Crucible summoned enemies are gone with it,
   so once it is nearly down it is attacked before them and takes them along. If one ever outlives it, that enemy goes
   back to the old order.
+- **Healing and protection go before damage in danger.** A familiar's healing Trick no longer waits for the axes, a
+  finisher or a combo chain while you are in danger, and Rallying Cheer fills up its TP for it. With no familiar out,
+  Beastskin in danger, Vileskin against a knockback, Soul Crush on an interruptible cast and Scouring Ash to cleanse go
+  before the next horn. Of two equally strong familiars, the one that heals stays out longest.
+- **Scaleskin waits for magic.** Its barrier takes magic only; it now goes when a magic hit reaches you or an enemy
+  attacking you is known to hit with magic, instead of at any attack.
+- **A stunning familiar also protects against a single enemy** when that enemy is known to be open to it.
 
 ## Deep dungeons
 

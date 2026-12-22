@@ -161,9 +161,9 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 	protected override bool EmergencyAbility(IAction nextGCD, out IAction? act)
 	{
 		// B2: in danger the barrier Borrow left you goes up at once, not only for an announced hit.
-		if (HornBySituation && InCombat && InDanger && ScaleskinPvE.CanUse(out act))
+		if (HornBySituation && InCombat && InDanger && ScaleskinReaches && ScaleskinPvE.CanUse(out act))
 		{
-			TraceHorn("Scaleskin: you are in danger");
+			TraceHorn("Scaleskin: you are in danger, magic hits you");
 			return true;
 		}
 
@@ -210,8 +210,14 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 			}
 		}
 
-		// A800 (concept 01, B6 "Vorrang des Rufs"): with no familiar out, the next horn's call goes before every other ability -
-		// Beastskin, Rally and Gale Axe took its window, and the next familiar came a GCD later (3.4 s against 0.9 s).
+		// A1238: a healing Trick owed in danger goes before the axes, and before the call below what the enemy sets the time of.
+		if (InCombat && (HealingTrickNow(out act) || BeforeTheCall(out act)))
+		{
+			return true;
+		}
+
+		// A800 (concept 01, B6 "Vorrang des Rufs"): with no familiar out, the next horn's call goes before the abilities for
+		// damage and TP - Rally and Gale Axe took its window, and the next familiar came a GCD later (3.4 s against 0.9 s).
 		if (InCombat && CallNextHorn(out act))
 		{
 			return true;
@@ -786,8 +792,7 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 		// B0: Parting Blow waits only for the use the horn spends One with Nature on - none on "Neither", none for an
 		// action the player has not got. B2: a familiar whose Trick heals you is not sent off while the danger lasts.
 		var waitsForNature = WaitsForNature(nature);
-		var keepForDanger = HornBySituation && ActiveBattlehorn != 0
-			&& ((InDanger && TrickHealsOnHorn((HornOrder)ActiveBattlehorn)) || HealerFamiliarHolds());
+		var keepForDanger = HealingTrickOwed;
 
 		// A530: a familiar that covers you after Snarl (Crucible) is not sent off for the cycle - it is taking the damage
 		// meant for you, and there the enemy attacks only you. The cover ends with its time, Challenge, or its fall.
@@ -950,7 +955,7 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 
 	protected override bool DefenseSingleAbility(IAction nextGCD, out IAction? act)
 	{
-		if (InCombat)
+		if (InCombat && ScaleskinReaches)
 		{
 			if (ScaleskinPvE.CanUse(out act))
 			{
@@ -963,7 +968,7 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 
 	protected override bool DefenseAreaAbility(IAction nextGCD, out IAction? act)
 	{
-		if (InCombat)
+		if (InCombat && ScaleskinReaches)
 		{
 			if (ScaleskinPvE.CanUse(out act))
 			{
@@ -1319,7 +1324,7 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 
 	// B2 and B3 of concept 01: in danger a familiar that heals or protects; otherwise the one whose Trick brings least
 	// against the enemies around the target first, so the best stays last; at equal value one that heals or protects
-	// stays, then the configured order. A horn without a familiar does not count (B0). Without a catalog, or with no
+	// stays, of those one whose Trick heals (A1238), then the configured order. A horn without a familiar does not count (B0). Without a catalog, or with no
 	// horn ready, the configured order below decides.
 	// K2 (concept 21, A548): the first ready horn, in the configured order, whose familiar hits the weakness of an enemy that
 	// came after the fight began.
@@ -1378,7 +1383,7 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 		else
 		{
 			var bestValue = float.MaxValue;
-			var bestSafe = true;
+			var bestKept = HornKept.Healing;
 			var ready = 0;
 			var hasTrick = TrickPvE.Info.EnoughLevelAndQuest();
 
@@ -1413,11 +1418,11 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 				ready++;
 				// Before the player has Trick no familiar brings one: all alike, the configured order decides.
 				var value = hasTrick ? TrickValue(familiar, CurrentTarget, EffectiveNature(horn) == OneWithNatureOrder.Tempered) : 0f;
-				var isSafe = HornIsSafe(horn);
-				if (value < bestValue || (value == bestValue && bestSafe && !isSafe))
+				var kept = KeptOn(horn);
+				if (value < bestValue || (value == bestValue && kept < bestKept))
 				{
 					bestValue = value;
-					bestSafe = isSafe;
+					bestKept = kept;
 					chosen = horn;
 				}
 			}

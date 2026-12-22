@@ -3236,11 +3236,35 @@ situation" ordnet die bereiten Hörner nach Lage.
     Heilung kommt nur, solange er draußen ist. Was Entfesseln oder Borrow bringt, läuft nach dem Rückzug weiter
     („Was der Beastmaster hat“); ein Begleiter, der so schützt, geht wie im Zyklus, und der nächste Ruf ist wieder
     einer, der heilt oder schützt.
-  - Scaleskin (Barriere gegen Magie) setzt RSR in der Gefahr sofort ein, sonst nur für einen angekündigten Treffer oder
-    ohne Heiler. *Offen:* „Ohne Heiler“ ist mehrdeutig. Als eigene Bedingung ginge Scaleskin beim Beastmaster, der meist
-    ohne Heiler kämpft, immer sofort, und die Barriere (8 % der LP gegen Magie, 15 s, Abklingzeit 90 s) verfiele ohne
-    magischen Treffer; als Zusatz zum angekündigten Treffer nicht. TODO,
-    „Beastmaster: Heilung und Schutz hinter Schadens- und Rufregeln“. Beastskin und Seedsower:
+  - *Heilung und Schutz vor Schaden und TP* (A1238). In der Gefahr, oder solange die Regel „Der heilende Begleiter
+    bleibt, solange du ohne ihn vor der Entlastung fällst“ ihn draußen hält, geht seine heilende Dressur, sobald sie
+    bereit ist: vor den Äxten, auch während diese auf einen Abschluss warten, und ohne auf deine TP zu warten. Fehlen
+    dem Begleiter TP und bringt Rallying Cheer sie auf 100, geht zuerst Rallying Cheer, auch außerhalb einer Kette.
+    - *Im Kampf:* Ohne Heiler ist diese Dressur deine einzige Heilung. Vorher wartete sie im Rudel, bis der Abschluss
+      bereit war (rund 40 s, rund 900 bis 1.900 LP bei der Fledermaus *[Schätzung]*).
+    - *Optionen:* (0) Heilung wartet mit dem Schaden: Sie kommt erst nach der Gefahr, für die B2 ihren Begleiter rief.
+      (A) Heilende Dressur immer sofort, auch ohne Gefahr: verliert die Kombo mit dem Abschluss, ohne dass jemand die
+      Heilung braucht. (B) gebaut: nur in der Gefahr oder unter der Regel, die den Begleiter hält.
+    - *Preis:* Der Abschluss verliert dort seine Kombo mit der Dressur, und ein Stapel von Rallying Cheer geht ohne
+      Kette weg. *Falsifikation:* (1) *Kein Defekt:* widerlegt, B2 ruft den Begleiter wegen dieser Heilung. (2) *Option
+      falsch:* Die Dressur steigt mit den TP; bei den neun, die überproportional steigen, bringt sie bei 100 TP je TP
+      ein Viertel weniger Heilung – dafür jetzt, und die nächste folgt früher. (3) *Ausgeliefert, und nichts ändert
+      sich?* Mit einem lebenden Heiler oder ohne heilenden Begleiter auf den Hörnern.
+  - *Scaleskin* (Barriere gegen Magie über 8 % deiner LP, 15 s, Abklingzeit 90 s; verbraucht gibt sie 85 TP) geht nur,
+    wenn Magie dich erreicht (A1238): Ein magischer Zauber zielt auf dich oder seine Fläche erreicht dich, oder ein
+    Gegner, der dich angreift, gehört zu einer Art, die dich in diesem Gebiet schon magisch traf. Ein angekündigter oder
+    von BossMod vorhergesagter Treffer, dessen Art niemand nennt, zählt als magisch, solange kein physischer Zauber ihn
+    erklärt. In der Gefahr geht sie dann vor allem anderen, sonst mit der Abwehr.
+    - *Gemessen (13 Einsätze vom 05. bis 13.12.2026):* In den 15 s der Barriere traf dich dreimal Magie (209 bis 323
+      Schaden), viermal nur physischer Schaden, sechsmal nichts. Ohne lebenden Heiler öffnete jeder Angriff auf dich
+      die Abwehr, und die Barriere ging sofort.
+    - *Optionen:* (0) sofort: zehn von 13 Barrieren verfielen. (A) nur gegen angekündigte Treffer: Magische
+      Auto-Angriffe kündigt nichts an. (B) gebaut.
+    - *Preis:* Der erste magische Treffer einer noch unbekannten Art landet ohne Barriere. *Falsifikation:* (1) *Kein
+      Defekt:* widerlegt durch die Messung. (2) *Option falsch:* Die Kinship steht nach dem Abtreten noch 90 s; kommt
+      darin keine Magie, verfällt die Barriere ungenutzt – ohne Verlust, weil sie nichts abgehalten hätte. (3)
+      *Ausgeliefert, und nichts ändert sich?* Wo dich ein magischer Angreifer schon beschäftigt, geht sie wie zuvor.
+    Beastskin und Seedsower:
     „Bestienkönnen nach Borgen“.
   - *Messgröße der Wahrscheinlichkeit:* deine vorausberechnete Gesundheit (`GetForecastHealthRatio`, sofort landend wie
     bei Second Wind), also die gemessene Schadensrate.
@@ -3339,11 +3363,9 @@ situation" ordnet die bereiten Hörner nach Lage.
   - Wert der Dressur = Treffer × Attacke-Wert; Treffer: 1 bei Einzelziel, sonst die Gegner im Kampf im Wirkradius um
     das Ziel, mindestens das Ziel. Eine ungezogene Gruppe daneben zählt nicht.
   - Bei gleichem Wert behält ein Begleiter, der heilt oder schützt, den langen Einsatz; danach die eingestellte
-    Reihenfolge. *Offen:* Zwischen einem, der heilt, und einem, der nur schützt, entscheidet die Reihenfolge. Die
-    Heilung wirkt nur, solange er draußen ist, der Schutz aus Entfesseln oder Borrow auch nach dem Rückzug (B2); der
-    heilende gehörte zuerst auf den langen Einsatz. TODO,
-    „Beastmaster: Heilung und Schutz hinter Schadens- und Rufregeln“. Gegen einen Gegner bliebe dann meist der heilende,
-    ohne Schaden zu kosten.
+    Reihenfolge. Von zweien, die beide heilen oder schützen, bleibt der, dessen Dressur heilt (A1238): Seine Heilung wirkt
+    nur, solange er draußen ist, der Schutz aus Entfesseln oder Borrow auch nach dem Rückzug (B2). Gegen einen Gegner
+    bleibt dann meist der heilende, ohne Schaden zu kosten.
   - *Kein Nachfolger auf Vorrat* (sein Vorschlag vom 06.11.2026: „Drei Begleiter, zeitlich so verteilt, dass immer ein
     Begleiter als Nachfolger gerufen werden kann. Nicht dass alle drei Begleiter kurz hintereinander gerufen und sofort
     wieder weggeschickt werden. Bringt das was, oder hat es Nachteile?"; Einordnung: Vorschlag, Prüfaufgabe; A639). Der
@@ -3463,20 +3485,28 @@ situation" ordnet die bereiten Hörner nach Lage.
       Abklingzeit die Ablöse den Büffel um rund 3 s verzögert. Mit dem Büffel zuerst betäubt War Cry das Rudel 15 s,
       bevor es Schaden macht. Preis: der Schaden aus dem Entfesseln des anderen Begleiters kommt später. Mit Tank zählt
       nur, wer dich anvisiert.
-    - *Ein Angreifer allein zählt nicht.* Das ist der Fall des Elitegegners oder Bosses (seine drei Tode vom 02.11.2026,
-      A489). Ist der Gegner immun, ohne dass das Spiel es zeigt, stünde die Gefahr ohne Schutz da, und der heilende
-      Begleiter käme zu spät. *Offen:* Die Begründung trennt nicht. Das Verhältnis unter „Gerechnet“ hängt nicht an der
-      Zahl der Angreifer; einen Boss schließt schon die Bedingung „Boss-Symbol“ aus, eine gezeigte Immunität
-      `StunWatch`, und eine verdeckte Immunität kostet bei einem Rudel wie bei einem einzelnen Gegner einen Ruf
-      („Gegenhypothesen“ unter C). Gegen einen einzelnen starken, nicht immunen Gegner ruft RSR den Begleiter, der
-      aufhält, deshalb nicht bevorzugt. TODO, „Beastmaster: Heilung und Schutz hinter Schadens- und Rufregeln“.
+    - *Ein Angreifer allein zählt nur, wenn belegt ist, dass das Aufhalten ihn trifft* (A1238): Auf einem Brett sagt das
+      sein Widerstand im Blatt, sonst eine Betäubung, die in dieser Sitzung schon auf einem Gegner derselben Art
+      landete (`StunWatch`); für Versteinerung und Tiefkühlung gibt es außerhalb der Bretter keinen solchen Beleg.
+      - *Warum überhaupt:* 15 s Aufhalten verhindern bei einem Angreifer denselben Anteil seines Schadens wie bei dreien;
+        das Verhältnis unter „Gerechnet“ hängt nicht an der Zahl. *Warum nicht ohne Beleg:* Ein Gegner allein ist der
+        Fall des Elitegegners oder Bosses (drei Tode vom 02.11.2026, A489). Ist er verdeckt immun, steht die Gefahr ohne
+        Schutz da, weil kein zweiter Angreifer die Betäubung nimmt, und der heilende Begleiter kommt zu spät.
+      - *Optionen:* (0) nie: Gegen einen starken Gegner, den man betäuben kann, bleiben 15 s Schutz ungenutzt. (A)
+        immer: verliert gegen den verdeckt immunen Elitegegner den Ruf in der Gefahr. (B) gebaut.
+      - *Preis:* Beim ersten Gegner einer Art ohne Blatt bleibt es beim heilenden oder schützenden Begleiter. Am Pull
+        („Am Pull zuerst“) zählt weiter nur ein Rudel: Ohne Gefahr kostet die Umstellung der Reihenfolge Schaden und
+        verhindert den eines einzelnen Gegners. *Ausgeliefert, und nichts ändert sich?* Ohne Büffel, Ziz oder Chimäre
+        auf einem Horn, und wo der einzelne Gegner ein Boss ist.
     - *Nicht gezählt:* Schlaf (Lullaby, Schaf) – der nächste Treffer weckt, und RSR greift weiter an
       (Gemeinschaftsquelle, Konzept 08, „Ein gegnerisches Wirken stoppen“). Lähmung (nur „sometimes"). Fesseln, Schwere,
       Rückstoß, Heranziehen – sie halten keinen Gegner auf, der schon an dir steht. Verhängnis und einstellige LP – nur
       eine Chance. Stone Gaze (Kobra) – trifft nur das Ziel, also nie ein Rudel. Albtraum (Acorn Bomb, Baumschrat) –
       eine Dressur auf das Ziel und alle Gegner um es, 30 s, bei jedem Einsatz ab 100 Begleiter-TP, also das einzige
-      Aufhalten, das nicht an One with Nature hängt; ob ein Treffer ihn beendet wie den Schlaf, ist unbelegt. Bis das
-      belegt ist, nicht gezählt, offen: TODO, „Beastmaster: Heilung und Schutz hinter Schadens- und Rufregeln“.
+      Aufhalten, das nicht an One with Nature hängt; ob ein Treffer ihn beendet wie den Schlaf, ist unbelegt: Das
+      Statusblatt nennt es nicht, und alle drei Eichelbomben in den Mitschnitten (06.12.2026, zwei Bosse der Bretter)
+      wurden ganz abgewehrt. Bis das belegt ist, nicht gezählt: TODO, „Beastmaster: Albtraum gegen einen gewöhnlichen
+      Gegner“.
   - *C2 – Elementarschutz zählt nicht als Schutz* (eine Lesart des Katalogs B1, kein eigener Schalter). Strut (Dodo:
     Erdschaden −15 %) und Formic Pheromones (Treiberameise: Wasser-, Erd- und Eisschaden −15 %) zählen nicht als Schutz,
     obwohl ihr Text „damage taken" nennt: Gegen physischen oder nicht-elementaren Schaden halten sie nichts ab, und
@@ -3518,8 +3548,9 @@ situation" ordnet die bereiten Hörner nach Lage.
   - *Optionen und Abwägung im Kampf:*
     - *C1:* (0) Nullvariante: Aufhalten zählt nicht; die Wahl folgt dem Schaden und der Reihenfolge – so im Südwald am
       04.11.2026: Der Raptor verbrauchte Entfesseln, War Cry lag in der gemeinsamen Abklingzeit, er starb. (A) Gebaut:
-      Aufhalten zählt als Schutz gegen ein Rudel von mindestens zwei Angreifern, am Pull zuerst. (B) Auch gegen einen
-      Angreifer allein (*Ein Angreifer allein zählt nicht*, offen). (C) Schlaf und Albtraum mitzählen: Der nächste
+      Aufhalten zählt als Schutz gegen ein Rudel von mindestens zwei Angreifern, am Pull zuerst. Dazu ein
+      einzelner, wo belegt ist, dass es ihn trifft. (B) Gegen jeden Angreifer allein: verliert gegen verdeckt immune
+      Elitegegner den Ruf. (C) Schlaf und Albtraum mitzählen: Der nächste
       Treffer weckt aus dem Schlaf, für den Albtraum ist es unbelegt. Stärke von (A): 15 s Betäubung des Rudels, bevor
       es Schaden macht; gerechnet mehr verhinderter Schaden als −20 % Verwundbarkeit über 48 s in jeder Gefahr von 10
       bis 60 s. Schwäche: Der Schaden aus dem Entfesseln des anderen Begleiters kommt später. Chance: `StunWatch` zeigt
@@ -3624,14 +3655,13 @@ situation" ordnet die bereiten Hörner nach Lage.
     *Preis:* Beastskin (30 s, solange die Kinship steht) und die TP-Fähigkeiten (Rally, Rallying Cheer: 120 s, ab Stufe
     42 und 48 90 s) kommen ein Fenster später; Gale Axe verschiebt sich um ein Fenster. *Gegenthese:* Beastskin schützt
     dich in der Lücke. Widerlegt nur im Crucible nach Zähnefletschen: Dort zieht der zurückkehrende Begleiter die Gegner
-    von dir weg. Außerhalb zieht er niemanden weg („Tanken“), und die Gegenthese hält. *Offen, mit Preis:* In der Gefahr
-    steht Beastskin (physischer Schaden −25 %, 30 s) hinter dem Ruf, Scaleskin nicht, ohne Grund für den Unterschied;
-    ebenso die Fähigkeiten, deren Zeitpunkt der Gegner setzt – Gezieferpanzer gegen einen angekündigten Rückstoß,
-    Seelenschmerz zum Unterbrechen, Läuternde Asche zum Reinigen. Ihre Kinship läuft nach dem Rückzug des Begleiters
-    weiter; die Lage tritt also genau ohne Begleiter auf, und ein Fenster später kann der Rückstoß schon getroffen, die
-    Wirkzeit des Gegners schon geendet haben. Die Konstruktion dagegen: Vor dem Ruf bleiben Schutz in der Gefahr und die
-    Fähigkeiten mit dem Zeitpunkt des Gegners; der Ruf geht vor Schadens- und TP-Fähigkeiten. TODO,
-    „Beastmaster: Heilung und Schutz hinter Schadens- und Rufregeln“.
+    von dir weg. Außerhalb zieht er niemanden weg („Tanken“), und die Gegenthese hält. Deshalb gehen vor dem Ruf (A1238): in der
+    Gefahr Beastskin, sobald du Schaden einstecken musst (physischer Schaden −25 %, 30 s), wie Scaleskin gegen Magie;
+    und die Fähigkeiten, deren Zeitpunkt der Gegner setzt – Gezieferpanzer gegen einen angekündigten Rückstoß,
+    Seelenschmerz auf einen Zauber, der sich unterbrechen lässt, Läuternde Asche zum Reinigen. Ihre Kinship läuft nach dem Rückzug des
+    Begleiters weiter; die Lage tritt also genau ohne Begleiter auf, und ein Fenster später hat der Rückstoß schon
+    getroffen oder die Wirkzeit des Gegners geendet. Vor Schadens- und TP-Fähigkeiten geht weiter der Ruf. *Preis:* In
+    diesen Lagen kommt der nächste Begleiter ein Fenster später.
 - Jede Wahl und jeder Wechsel aus Gefahr schreibt eine Zeile ins `DefenseTrace.log`: Horn, Begleiter, Grund.
 - *Zustandszeile* (A489): Sobald sich ändert, was diese Regeln und das Anfreunden lesen, schreibt RSR eine Zeile
   „beastmaster state": Begleiter der drei Hörner, wie RSR sie liest; das Horn draußen; die Optionen
@@ -3838,7 +3868,7 @@ endet, bevor der GCD frei wird.
   - *Saatsäher* (Seedkin, etwa Fliegenfalle; Gegner −10 % Schaden, Gift): sobald Borgen ihn freigibt, weil das Gift ab
     dem ersten Augenblick Schaden macht.
   - Beide gehen vor Schildansturm und Seelenschmerz; ist kein Begleiter draußen, geht der Ruf des nächsten Horns vor
-    („Vorrang des Rufs“ unter B6; offen, TODO „Beastmaster: Heilung und Schutz hinter Schadens- und Rufregeln“). B2 und
+    („Vorrang des Rufs“ unter B6, dort auch, was in der Gefahr vor ihm geht). B2 und
     B5 zählen einen Seedkin auf einem Borgen-Horn als Schutz (A524).
   - *Schuppenpanzer* (Scalekin, etwa Raptor): nach B2.
   - *Seelenschmerz* (Soulkin): nach W4.
@@ -3968,9 +3998,8 @@ Rampant-Begleiter ist Gale auch in fester Reihenfolge die richtige Axt; ohne Kat
   bereit sind. Die folgende Fertigkeit schließt die nächste Kombo. Kann die Dressur oder eine Axt ohnehin folgen, wartet der Auffüller: Vorher eingesetzt, gingen seine TP in diese eine Fertigkeit statt in eine weitere Kombo.
 - *Sonst* – außerhalb einer Kette und in einer Kette, die keiner der beiden trägt – warten beide, außer ihre Stapel sind voll (drei): Dann ginge der Stapel der nächsten Kombo verloren, und sie füllen sofort auf, sobald ihre TP die Seite auf 100 bis 250 heben (darüber verfiele der Rest); Rally so nur unter Stufe 50.
 - *Rally ab Stufe 50* geht, wenn drei Mastered Instinct stehen und Sunstrider oder Moonstalker leuchtet, gleich ob eine Kette steht: 40 + 3 · 70 = 250 TP für den Abschluss, der die Kombo zu Universality schließt.
-- *Offen, mit Preis:* Hebt Rallying Cheer die TP eines Begleiters, dessen Dressur heilt, auf 100, brächte es die Heilung sofort; ohne Kette, die es trägt, wartet es auch in der Gefahr (B2) und unter der
-  Regel „Der heilende Begleiter bleibt, solange du ohne ihn vor der Entlastung fällst“. Die Heilung kommt dann erst,
-  wenn die TP des Begleiters von selbst 100 erreichen. TODO, „Beastmaster: Heilung und Schutz hinter Schadens- und Rufregeln“.
+- *Für die Heilung ohne Kette:* In der Gefahr geht Rallying Cheer auch außerhalb einer Kette, wenn es die Dressur eines
+  heilenden Begleiters freigibt (B2, „Heilung und Schutz vor Schaden und TP“).
 - Wie viele TP Rally und Rallying Cheer geben, liest RSR je Aktion aus dem Wirktext der laufenden Fassung
   (`ActionTooltip`, `RestoredByStacks`).
 - *Offen, mit Preis:* Bei den neun Begleitern, deren Dressur von 450 auf 1.500 steigt, verliert das Verteilen der
@@ -4032,13 +4061,8 @@ Abschlüsse gibt):
   1.200 bis 2.400 statt 3.600, und jede übersprungene Axt war eine Kombo. Die Konstruktion dagegen: n zählt nur Gegner,
   deren eigene gemessene Fallzeit länger ist als die Zeit bis 250 TP. TODO, „Beastmaster: Schaden in den Regeln der Hörner und des Abschlusses“.
 - *Während des Wartens* wartet auch die Dressur, damit sie sich mit dem Abschluss zur Kombo paart, außer die TP des
-  Begleiters stehen voll (250) – dann ginge mehr verloren. *Offen, mit Preis:* Heilt die Dressur des Begleiters draußen
-  (Fledermaus, Schleim; „Was der Beastmaster hat“), hält das Warten seine Heilung zurück, bis 250 TP stehen (im Beispiel
-  unter „Im Kampf“ rund 40 s) – auch in der Gefahr (B2) und solange die Regel „Der heilende Begleiter bleibt, solange du
-  ohne ihn vor der Entlastung fällst“ ihn hält. Ohne Heiler ist sie seine einzige Heilung (Fledermaus rund 23 bis 47 LP
-  je Sekunde, in 40 s rund 900 bis 1.900 LP). Die Heilung geht nicht verloren, sie kommt mit der größeren Dressur
-  später. Die Konstruktion dagegen: In der Gefahr oder unter dieser Regel geht die heilende Dressur sofort, die Äxte
-  warten weiter. TODO, „Beastmaster: Heilung und Schutz hinter Schadens- und Rufregeln“.
+  Begleiters stehen voll (250) – dann ginge mehr verloren. Eine heilende Dressur wartet in der Gefahr nicht (B2, „Heilung und Schutz vor Schaden
+  und TP“); die Äxte warten weiter.
 - *Im Kampf* (Brett 3, drei Gegner im Kreis um das Ziel, 60 s Lebenszeit, ab 100 TP; von 0 TP brauchte der Abschluss
   rund 67 s, länger als das Rudel lebt): Ohne die Regel alle 27 s eine Axt (400) mit Kombo, je Ziel nur eines. Mit ihr
   nach etwa 40 s ein Abschluss: 1.200 auf alle drei und eine Kombo, 3.600 + K statt 1.000 + 2,5 · K aus denselben TP

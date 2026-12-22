@@ -216,6 +216,13 @@
   "match": "outlived the last enemy from the fight's start"
  },
  {
+  "id": "bst-scaleskin-only-magic",
+  "archive": "A1238",
+  "kind": "absent",
+  "situation": "Scaleskin: you are in danger",
+  "match": "Scaleskin: you are in danger$"
+ },
+ {
   "id": "bell-follow-up-not-chosen",
   "archive": "A1207",
   "kind": "absent",

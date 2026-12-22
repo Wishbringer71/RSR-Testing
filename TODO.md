@@ -586,16 +586,6 @@ Einsatz; die Aufzeichnung des Bestienbuchs wächst ohne Grenze. Im Kampf: Markie
 Schadensbegleiter fehlen, 500 weniger je Scheidendem Schlag. Nächster Schritt: je Lage Loop mit Rechnung und Modell,
 gegen den Code. Konzept 01, Beastmaster.
 
-### Beastmaster: Heilung und Schutz hinter Schadens- und Rufregeln · N
-
-Ohne Heiler hält RSR die heilende Dressur hinter dem Abschluss und Rallying Cheer außerhalb einer Kette zurück, auch in
-der Gefahr; der Ruf ohne Begleiter geht vor Beastskin, Gezieferpanzer, Seelenschmerz und Läuternde Asche; Scaleskin
-„ohne Heiler“ ist mehrdeutig; bei gleichem Wert entscheidet zwischen heilendem und schützendem Begleiter die
-Reihenfolge; Albtraum aus der Dressur und ein einzelner starker Angreifer zählen nicht für das Aufhalten. Im Kampf:
-Heilung bis rund 40 s später, ein Rückstoß oder eine Wirkzeit des Gegners ein Fenster zu spät, eine Barriere ohne
-Treffer verbraucht. Nächster Schritt: je Lage Loop mit Rechnung, Albtraum an einer Quelle belegen; gegen
-den Code. Konzept 01, Beastmaster.
-
 ### Beastmaster: Schaden in den Regeln der Hörner und des Abschlusses · N
 
 Schlussstich geht im Endkampf sofort, nicht spät mit Reserve (bis rund 66 s ohne Begleiter); W1 ist ohne Messung des
@@ -2125,6 +2115,11 @@ die die eigenen Aktionen sperren“.
   über einen GCD, auch ohne Ankunft. *Auflösung:* sein nächster Lauf mit einer solchen Strecke: „chosen 0 s“ – die Wahl
   lehnt ab (Gründe in „ready but unused“); gewählt, Tor zu – das Drücken wartet; gewählt, Tor offen, kein Ruf – Spiel oder
   Server („the server rejected …“); dann Loop an der Stelle. *Konzept:* 01, B6 „Wo der Ruf ausbleibt“ und W1.
+
+- **Beastmaster: Albtraum gegen einen gewöhnlichen Gegner** (A1238). *Im Kampf:* Hält der Albtraum der Eichelbombe
+  (Baumschrat, 30 s) auch unter Treffern, wäre er das einzige Aufhalten bei jeder Dressur, und RSR zählt ihn nicht als Schutz. Bisher
+  traf er nur zwei Bosse, die ihn ganz abwehrten. *Auflösung:* ein ACT-Mitschnitt mit einer Eichelbombe auf einen
+  gewöhnlichen Gegner: Endet der Status (Zeile 30) mit dem nächsten Treffer oder erst nach 30 s? *Konzept:* 01, C1.
 
 - **Beastmaster: Brettregeln, die noch kein Lauf brauchte** (Crucible-Strategien K1 bis K14,
   zuletzt A643, A644). Brett 2 lief am 08.11.2026 (A683): Die Tablitauren fielen gemeinsam, die Aetheric Charges zählten

@@ -1,4 +1,5 @@
 using System.Collections.Concurrent;
+using ECommons.DalamudServices;
 
 namespace RotationSolver.Engine.Helpers;
 
@@ -49,6 +50,9 @@ public static class StunWatch
 
 	// Actions seen to stun in this session. Only these say anything by hitting without a stun.
 	private static readonly ConcurrentDictionary<uint, byte> _stunningActions = new();
+
+	// The kinds (NameId) a stun landed on in this session.
+	private static readonly ConcurrentDictionary<uint, byte> _stunnedKinds = new();
 
 	/// <summary>
 	/// Records what one action set did to stuns. Called by the effect handler for every set.
@@ -101,6 +105,10 @@ public static class StunWatch
 				// Halved with each application (The Balance): the n-th lasts base * 2^-(n-1).
 				record.LastExpected = baseLength > 0f ? MathF.ScaleB(baseLength, 1 - record.Applications) : 0f;
 				record.LengthSeen = false;
+				if (Svc.Objects.SearchById(t.Target) is IBattleChara { NameId: not 0u } chara)
+				{
+					_stunnedKinds[chara.NameId] = 0;
+				}
 			}
 			else if (t.Resisted || t.Damaged)
 			{
@@ -182,6 +190,12 @@ public static class StunWatch
 
 		return !_records.TryGetValue(enemy.GameObjectId, out var record) || !record.Immune;
 	}
+
+	/// <summary>Whether a stun has landed on an enemy of <paramref name="enemy"/>'s kind in this session.</summary>
+	/// <param name="enemy">The enemy.</param>
+	/// <returns>True once one landed.</returns>
+	internal static bool HasLandedOnKind(IBattleChara enemy)
+		=> _stunnedKinds.ContainsKey(enemy.NameId);
 
 	/// <summary>How many stuns have landed on <paramref name="enemy"/> since it was last immune.</summary>
 	/// <param name="enemy">The enemy.</param>
