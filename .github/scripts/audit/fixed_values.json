@@ -3312,6 +3312,46 @@
    "status": "exception",
    "loop": "A1250",
    "reason": "Weight of the start value in pairs of hits: over ten sessions a session's bonus missed the pooled others by 8.0 points alone, by 5.3, 4.4, 3.6 and 2.8 with 5, 10, 20 and 50 pairs."
+  },
+  {
+   "file": "RotationSolver/Rotations/Limited/Beastmaster/BeastmasterCrucibleSlots.cs",
+   "code": "private const float SpoilsItemsStart = 1.24f;",
+   "values": [
+    "1.24"
+   ],
+   "status": "exception",
+   "loop": "A1252",
+   "reason": "Mean of one fight's spoils over 178 windows in ten sessions on three boards (trace, 05.12.-21.12.2026). A start value, blended with the windows counted."
+  },
+  {
+   "file": "RotationSolver/Rotations/Limited/Beastmaster/BeastmasterCrucibleSlots.cs",
+   "code": "private const float SpoilsGearStart = 0.72f;",
+   "values": [
+    "0.72"
+   ],
+   "status": "exception",
+   "loop": "A1252",
+   "reason": "Mean of one fight's spoils over 178 windows in ten sessions on three boards (trace, 05.12.-21.12.2026). A start value, blended with the windows counted."
+  },
+  {
+   "file": "RotationSolver/Rotations/Limited/Beastmaster/BeastmasterCrucibleSlots.cs",
+   "code": "private const float SpoilsHealStart = 0.13f;",
+   "values": [
+    "0.13"
+   ],
+   "status": "exception",
+   "loop": "A1252",
+   "reason": "Mean of one fight's spoils over 178 windows in ten sessions on three boards (trace, 05.12.-21.12.2026). A start value, blended with the windows counted."
+  },
+  {
+   "file": "RotationSolver/Rotations/Limited/Beastmaster/BeastmasterCrucibleSlots.cs",
+   "code": "private const int SpoilsStartWindows = 20;",
+   "values": [
+    "20"
+   ],
+   "status": "exception",
+   "loop": "A1252",
+   "reason": "Weight of the start values in windows: the variance of one window's items (0.74 squared) over that between the sessions' means (about 0.15 squared), 24, rounded."
   }
  ]
 }

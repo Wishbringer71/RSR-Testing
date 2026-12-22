@@ -1070,7 +1070,7 @@ public partial class BeastmasterRotation
 				+ $"counted) - {itemsFree - itemReserve} slot(s) for items bought; {Math.Max(0, gearSlots - owned.Count)} gear slot(s) "
 				+ $"free, ~{inflow.Gear:0.0} piece(s) expected"
 			: $"crucible slots: {itemsFree} item slot(s) free - no slot kept for spoils: "
-				+ (SpoilsYield() == null ? "no spoils counted yet" : SpoilsAhead() == null ? "the way is not read" : "no spoils before the final fight"));
+				+ (SpoilsAhead() == null ? "the way is not read" : "no spoils before the final fight"));
 		_shopSwaps.Clear();
 		_shopTradeDrops.Clear();
 
@@ -2157,16 +2157,15 @@ public partial class BeastmasterRotation
 					parts.Add($"a {piece.RestItem} at each of the {rests} campsite(s) on every way, the weakest counted: ~{restHealing:P0}");
 				}
 
-				// A1023 (stage 3): the yield - the healing more spoils bring before the final fight, the tokens more fights
-				// earn before the last shop at what a token bought in the last weighing.
-				var inflow = SpoilsInflow();
-				var looted = piece.LootRate > 0f ? Math.Min(piece.LootRate * inflow.Heal, healable) : 0f;
+				// A1023 (stage 3): the yield - the tokens more fights earn before the last shop at what a token bought in the
+				// last weighing.
 				var perFight = _tokenIncome.TryGetValue(CrucibleBoard.CurrentBoard, out var income) ? income : 0f;
 				var moreTokens = piece.TokenRate * perFight * (SpoilsAhead() ?? 0);
 				var bought = moreTokens * _valuePerToken;
-				if (looted > 0f || piece.LootRate > 0f)
+				// A1252: 23 fights with loot rate worn brought 2.6 pieces each, 140 without it 2.5.
+				if (piece.LootRate > 0f)
 				{
-					parts.Add($"loot {piece.LootRate:+0%}: ~{looted:P0} of your HP in healing from {inflow.Spoils} spoils before the final fight");
+					parts.Add($"loot {piece.LootRate:+0%}: counts nothing - with it worn the logs show no more pieces a fight");
 				}
 
 				if (piece.TokenRate > 0f)
@@ -2175,7 +2174,7 @@ public partial class BeastmasterRotation
 						+ $"at {_valuePerToken:P2} a token: ~{bought:P0}");
 				}
 
-				var value = prevented + healing + curing + healingEnabled + extended + restHealing + escaped + looted + bought;
+				var value = prevented + healing + curing + healingEnabled + extended + restHealing + escaped + bought;
 				if (value <= 0f)
 				{
 					parts.Add(now.Mean <= 0f && now.Heavy <= 0f

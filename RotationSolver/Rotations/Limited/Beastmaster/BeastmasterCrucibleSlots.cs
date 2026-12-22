@@ -123,12 +123,37 @@ public partial class BeastmasterRotation
 	/// </summary>
 	private static int? SpoilsAhead() => CrucibleRoute.FightsAhead() is { } ahead ? Math.Max(0, ahead.Normal + ahead.Heavy - 1) : null;
 
-	/// <summary>A1009: the items, gear and healing the spoils bring before the final fight; nothing before the first counted.</summary>
+	// A1252: the mean of a fight's spoils over 178 fights on three boards, and the fights it weighs against the own count: one
+	// window's items scatter by 0.74 around their mean, the means of ten sessions by about 0.15. From measurement, not game values.
+	private const float SpoilsItemsStart = 1.24f;
+	private const float SpoilsGearStart = 0.72f;
+	private const float SpoilsHealStart = 0.13f;
+	private const int SpoilsStartWindows = 20;
+
+	/// <summary>A1252: what one fight's spoils are expected to bring - the own mean, held against the start values.</summary>
+	private static (float Items, float Gear, float Heal) ExpectedSpoils()
+	{
+		if (SpoilsYield() is not { } mean)
+		{
+			return (SpoilsItemsStart, SpoilsGearStart, SpoilsHealStart);
+		}
+
+		return (Settled(mean.Items, SpoilsItemsStart), Settled(mean.Gear, SpoilsGearStart), Settled(mean.Heal, SpoilsHealStart));
+
+		float Settled(float own, float start)
+			=> ((own * mean.Windows) + (start * SpoilsStartWindows)) / (mean.Windows + SpoilsStartWindows);
+	}
+
+	/// <summary>A1009: the items, gear and healing the spoils bring before the final fight; nothing while the way is not read.</summary>
 	private static (float Items, float Gear, float Heal, int Spoils) SpoilsInflow()
 	{
-		return SpoilsYield() is { } mean && SpoilsAhead() is { } spoils
-			? (mean.Items * spoils, mean.Gear * spoils, mean.Heal * spoils, spoils)
-			: (0f, 0f, 0f, 0);
+		if (SpoilsAhead() is not { } spoils)
+		{
+			return (0f, 0f, 0f, 0);
+		}
+
+		var (items, gear, heal) = ExpectedSpoils();
+		return (items * spoils, gear * spoils, heal * spoils, spoils);
 	}
 
 	/// <summary>
@@ -138,19 +163,13 @@ public partial class BeastmasterRotation
 	private static unsafe bool SlotsShortForSpoils(InstanceContentCrucibleOfTheUnbroken* crucible, out int free, out float spoils)
 	{
 		free = 0;
-		spoils = 0f;
-		if (SpoilsYield() is not { } mean)
-		{
-			return false;
-		}
-
 		for (var i = 0; i < crucible->Inventory.Length; i++)
 		{
 			free += crucible->Inventory[i].ItemId == 0 ? 1 : 0;
 		}
 
 		// The way is walked only when the slots are short - it is the costly part, and this runs every frame in a fight.
-		spoils = mean.Items;
+		spoils = ExpectedSpoils().Items;
 		return free < spoils && SpoilsAhead() is > 0;
 	}
 

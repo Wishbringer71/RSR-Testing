@@ -2543,17 +2543,21 @@ hält, rechnet mit ihm. Das betrifft Kauf, Beute, Schatz und Einsatz.
        einer zur Zeit, in dieser Reihenfolge*, und K15, *Merchant's Eye und Thief's Eye (A908, A1230)* und *Versicherungen ohne
        Gefahr*. Hält K8 sie zurück, um einen Gegenstandsbonus zu wahren, belegen sie einen Platz, den der Laden nicht
        frei hält; Preis: ein Platz zu wenig.
-     - Vor dem ersten gezählten Fenster oder ohne gelesenen Weg gilt kein Zufluss: Der Laden kauft in alle freien
-       Plätze und zieht vom Heilbedarf des schwersten Wegs nur die gehaltene und die gewählte Heilung ab.
-     - *Offen, mit Preis* (TODO, „Crucible: Zufluss der Beute ohne Beuterate und ohne Mindestzahl an Fenstern“): Das
-       Mittel je Fenster trennt nicht, ob du Ausrüstung mit Beuterate trägst (Diebesgewand +80 %, Diebeshandschuhe
-       +70 %, Diebesstiefel +40 %; `XBMItem` 58 bis 60), und gilt schon nach einem gezählten Fenster. Am 05.12.2026
-       erwartete der Laden nach zwei Fenstern 7,5 Gegenstände, gekommen sind 3; ein Teil der Abweichung waren sofort
-       verbrauchte Gegenstände, die nach *Nur was einen Platz hält* nicht als Platz zählen, der Rest zeigt, was ein
-       Mittel aus zwei Fenstern wert ist (*Zufluss der Beute (A1009)*). Konstruktion: der Zufluss getrennt nach der
-       getragenen Beuterate gelernt und mit der laufenden angewandt; unter einer Mindestzahl gezählter Fenster je
-       Klasse kein Zufluss. Preis: Bis eine Klasse gezählt ist, kauft der Laden ohne Zufluss in alle freien Plätze,
-       auch in die, die die Beute füllen könnte; die Mindestzahl ist noch herzuleiten.
+     - *Anfangswert (A1252):* Das Mittel je Fenster gilt gegen 1,24 Gegenstände, 0,72 Ausrüstungsteile und 13 % Heilung
+       gehalten, mit dem Gewicht von 20 Fenstern. Das ist das Mittel aus 178 Fenstern in zehn Sitzungen auf drei Brettern
+       (05. bis 21.12.2026). Je Sitzung lagen die Gegenstände zwischen 0,8 und 1,4 und die Ausrüstung zwischen 0,6 und
+       0,8; ein einzelnes Fenster streut mit 0,74 und 0,45. So hält der Laden auch vor dem ersten gezählten Fenster
+       Plätze frei, und ein einzelnes Fenster kippt die Erwartung nicht. Preis: Die Heilung der Beute liegt auf Brett 3
+       eher bei 0 bis 8 %, auf dem Ersten Meisterbrett bei 17 bis 20 %; der Anfangswert liegt dazwischen, bis eigene
+       Fenster überwiegen.
+     - Ohne gelesenen Weg gilt kein Zufluss: Der Laden kauft in alle freien Plätze und zieht vom Heilbedarf des
+       schwersten Wegs nur die gehaltene und die gewählte Heilung ab.
+     - *Beuterate ohne messbare Wirkung (A1252):* Diebesgewand (+80 %), Diebeshandschuhe (+70 %) und Diebesstiefel
+       (+40 %; `XBMItem` 58 bis 60) erhöhen dem Text nach die Beuterate. In 23 Fenstern mit ihnen (im Mittel +58 %) lagen
+       2,6 Stücke, in 140 ohne sie 2,5; bei voller Wirkung wären es 4,0. Meist liegen drei Stücke im Fenster (90 von
+       140), vier nur in 5 von 163. Der Zufluss trennt deshalb nicht nach der getragenen Beuterate, und die Skala wiegt
+       sie mit 0; die übrigen Werte dieser Teile (Schaden, LP, Hast, Ausweichen) zählen weiter. Verworfen: nach der
+       Beuterate getrennt zu lernen (teilt die Fenster für einen Unterschied, den es nicht zeigt).
   2. *Laden:*
      - Heilung zählt nur den Bedarf, den die gehaltene, die gewählte und die erwartete Heilung nicht decken.
      - Gegenstände der Skala und der Schritte 3, 5 und 6 kauft er nur in die Plätze, die nach dem erwarteten Zufluss
@@ -5620,7 +5624,7 @@ fehlenden freien Platz nennt, ließe das bessere Stück liegen.
       - Hast-Stapel beim Ausweichen (Ninja-Gewand): Rate deine ausgewichenen Treffer je Sekunde, höchstens fünf Stapel, je
         2 % Hast. Gemessen wird das Ausweichen am Effekt „Miss“ eines Treffers auf dich.
       - Excellence (+10 %) und High Wire (+10 % je Stapel): derselbe Anteil und dieselben Stapel wie beim Schutz.
-    - *Ertrag:* Beuterate +X %: X × die Heilung, die die Beute bis zum Endkampf erwarten lässt (A1009). Marken +X %:
+    - *Ertrag:* Beuterate: 0 („Plätze über das Brett“, *Beuterate ohne messbare Wirkung*). Marken +X %:
       X × deine gemessenen Marken je Kampf × die Kämpfe bis zum letzten Laden, bewertet mit dem Wert je Marke der
       letzten Ladenwahl.
     - Krit-Stärke, TP-Erholung, TP-Aufbau, Schnelle Wiederkehr und Bewegungstempo stehen unter *TP, Abklingzeit,

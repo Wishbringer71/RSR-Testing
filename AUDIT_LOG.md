@@ -39571,6 +39571,19 @@ Schaden einstecken muss. Konzept 21, K8, *Stärkung nur, wo sie wirkt* (Z63); Ko
   enthält, in der Rückfrage steht. Konzept 21, „Plätze über das Brett“.
 - *Prüfgrad:* Spur, Compile, Prüfskripte; der getrennte Fall ist nicht beobachtet.
 
+### A1252 · Crucible: Beuterate ohne messbare Wirkung, Zufluss der Beute mit Anfangswert (22.12.2026)
+
+- *Anlass:* TODO „Crucible: Zufluss der Beute ohne Beuterate und ohne Mindestzahl an Fenstern“.
+- *Messung* (Spuren vom 05. bis 21.12.2026, 178 Beutefenster): Mit Diebesausrüstung (im Mittel +58 % Beuterate) 2,6
+  Stücke je Kampf (23), ohne 2,5 (140), bei voller Wirkung wären es 4,0. Ohne Beuterate-Unterschied je Sitzung 0,8 bis
+  1,4 Gegenstände und 0,6 bis 0,8 Ausrüstungsteile.
+- *Befund:* Die im TODO vorgesehene Trennung nach Beuterate stützt sich auf eine Wirkung, die nicht zu sehen ist. Der
+  Laden rechnete sie sogar als Heilung (Beuterate × erwartete Heilung). Ein einzelnes Fenster galt als Mittel, vor dem
+  ersten hielt der Laden keinen Platz frei.
+- *Behebung:* `ExpectedSpoils` hält das eigene Mittel gegen Anfangswerte mit dem Gewicht von 20 Fenstern; die Beuterate
+  wiegt im Laden 0, und die Zeile sagt es. Konzept 21, „Plätze über das Brett“.
+- *Prüfgrad:* Messung, Compile, Prüfskripte. Offen bleibt, ob die Beuterate die Güte der Stücke hebt.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

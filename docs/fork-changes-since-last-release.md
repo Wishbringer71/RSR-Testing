@@ -246,6 +246,8 @@ What this release changes in the fight. For the whole distance from upstream, se
 - **How much a weakness counts no longer swings with the first few hits.** A board's first pair of hits set it to anything
   from 11 to 35 %, and with it which familiar stays out longest; it now starts from the measured 27 %.
 - **"Sell and buy" tells potion grades apart.** A question about grade II passed as one about grade I.
+- **Thief's gear no longer counts its loot rate as healing.** In 23 fights with it worn, a fight brought as many pieces as
+  without. The shop also keeps slots for spoils from the first run on, and one odd fight no longer decides how many.
 
 ## Deep dungeons
 
