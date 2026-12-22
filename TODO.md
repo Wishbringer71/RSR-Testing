@@ -1538,14 +1538,6 @@ Ort: Hornwahl des Beastmaster im Crucible (C2, K5).
 Nächster Schritt: Zuordnung von `Action.Aspect` belegen, Konstruktion im Konzept prüfen, dann Code.
 Konzept 21, „K5 – Zustände“.
 
-### Crucible: gefütterter Begleiter ruht nur mit Lassi oder Lilie · N
-
-Ein gefütterter Begleiter mit wenig LP ruht nicht mit, wenn er weder Lassi noch Lilie aß, auch wo ihn die Rast weit
-über seine LP mit Futter hebt; er geht ungeheilt in den nächsten Kampf.
-Ort: Vorauswahl der Campsite (K10, „Futter an der Rast“).
-Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
-Konzept 21, „K10 – Zwischen den Kämpfen (Campsite, Laden, Weg, Rauchbombe)“.
-
 ### Crucible: Schutz nach Plan wiegt die Senke statt des Fangwerts · N
 
 Ohne Gegenstandsbonus geht ein gehaltener Schutzgegenstand in den Kampf mit der tiefsten Senke; auf Brett 1 in

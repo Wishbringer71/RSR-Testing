@@ -229,6 +229,8 @@ What this release changes in the fight. For the whole distance from upstream, se
   danger, or put on a horn for safety, only when none that heals, protects or stops the enemies is available.
 - **Familiars rest with you more often before a heavy fight.** The campsite now also counts how much your familiars heal you
   on the way ahead, instead of only the raw damage of each fight, as long as you stay above your potion threshold.
+- **A fed familiar about to fall rests at a campsite.** Until now a fed one never rested without a Lassi or Lily Simular; now
+  it does where its next use could fell it and the rest lifts it out of that danger.
 
 ## Deep dungeons
 

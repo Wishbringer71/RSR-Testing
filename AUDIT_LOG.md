@@ -39425,6 +39425,20 @@ Schaden einstecken muss. Konzept 21, K8, *Stärkung nur, wo sie wirkt* (Z63); Ko
 - *Vorhersage* (von Hand, `DefenseTrace.log`): An der letzten Rast von Brett 1 nennt „crucible campsite: … asks for“ mit
   einer Trankschwelle von 40 % höchstens rund 52 statt 60 %, solange die gelernten Werte gelten.
 
+### A1241 · Crucible: ein gefütterter Begleiter ruht, wo ihn sonst der nächste Einsatz fällen kann (22.12.2026)
+
+- *Anlass:* TODO „Crucible: gefütterter Begleiter ruht nur mit Lassi oder Lilie“.
+- *Befund:* `BeastmasterCrucibleCamp` überging jeden Gefütterten ohne Lassi- oder Lilien-Simulakrum, auch bei 5 % LP; er
+  ging ungeheilt weiter und blieb vom Horn oder fiel.
+- *Behebung:* Er ruht, wenn seine LP den größten Verlust eines Einsatzes in den Kämpfen voraus
+  (`LargestUseLossAhead`) nicht überstehen und nach der Rast ohne Futter überstehen. Die im TODO genannte Schwelle
+  „jede Zunahme der wirksamen LP“ ist verworfen: Sie gäbe Schadensfutter bei 80 % LP für LP her, die kein Einsatz
+  verlangt. Weil der Anteil mit jedem Teilnehmer sinkt, wählt RSR für jede Zahl Ruhender neu. Der Hinweis im Laden zum
+  Futter vor einer Campsite sagt es. Konzept 21, K10, „Futter an der Rast“.
+- *Prüfgrad:* Compile, Prüfskripte; Laufzeit offen.
+- *Vorhersage* (von Hand, `DefenseTrace.log`): „crucible campsite: rest with …“ nennt einen Gefütterten ohne Lilie und
+  ohne Lassi nur mit LP unter dem größten gemessenen Einsatzverlust der Kämpfe voraus.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

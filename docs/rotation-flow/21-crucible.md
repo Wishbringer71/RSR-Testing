@@ -3366,7 +3366,10 @@ RSR führt sie, auch wo andere Werkzeuge es tun (seine Vorgabe vom 05.11.2026: S
   „Satiety is reset and feed bonuses are lost if the familiar is restored at a campsite space, unless if they have been fed a Lily Simular"),
   füllt ihn die Rast ganz statt des Anteils. Ohne Lilie ruht er nur, wenn er danach mehr wirksame LP hat als jetzt –
   volle LP ohne sein Futter gegen seine LP jetzt durch den Schadensfaktor seines Futters (erlittener Schaden) –, denn
-  sein Futter endet mit der Rast. Jeder andere Gefütterte ohne Lilie ruht nicht. Ob ein Begleiter, den die Rast ganz
+  sein Futter endet mit der Rast. Jeder andere Gefütterte ohne Lilie ruht nur, um nicht zu fallen (A1241): wenn seine
+  LP den größten Verlust eines Einsatzes in den Kämpfen voraus nicht überstehen und nach der Rast ohne Futter
+  überstehen. Was die Rast ihm bringt, zählt dann als LP danach weniger seine wirksamen LP jetzt; reicht der Anteil bei
+  einer Zahl Ruhender nicht über die Grenze, ruht er dort nicht mit. Ob ein Begleiter, den die Rast ganz
   füllt, den Anteil der übrigen mitteilt, ist unbelegt: RSR rechnet deinen Anteil, als teile er mit (er zählt in n),
   und liest das Angebot des Spiels, als teile er nicht (der kleinere Gesamtanteil) – beides gibt dir eher zu wenig
   Rast als zu viel. Grund (Fall A669): Ohne diese Regel ruhte kein Gefütterter, auch keiner mit Lilie, deren einziger
@@ -3452,16 +3455,14 @@ RSR führt sie, auch wo andere Werkzeuge es tun (seine Vorgabe vom 05.11.2026: S
   es wieder; die Begleiter ruhen dort seltener mit. Der Reiter „Crucible fights" zeigt den Wert; die Datei löschst du
   von Hand, wenn du anders spielst. *Gegenthese 2:* Der am meisten verletzte ist nicht unbedingt der, den ein späterer
   Kampf braucht – das beantwortet erst K11 („Was die Sonde zeigt“). *Gegenthese 3:* Ein gefütterter Begleiter mit
-  wenig LP bleibt draußen, obwohl die Rast ihn retten könnte. Nicht widerlegt: Den Lassi-Begleiter wiegt die Regel
-  nach seinen wirksamen LP und lässt außer Acht, was das Futter an Schaden gibt; derselbe Vergleich trüge für jeden
-  Gefütterten, mit seinem Anteil an der Rast statt voller LP, ist für ihn aber nicht gebaut. *Offen, mit Preis* (TODO,
-  „Crucible: gefütterter Begleiter ruht nur mit Lassi oder Lilie“): Konstruktion: Ein Gefütterter ohne Lilie ruht,
-  wenn seine LP nach der Rast ohne Futter (mit Lassi voll, sonst jetzt plus sein Anteil, höchstens voll) seine LP
-  jetzt durch den Schadensfaktor seines Futters übersteigen; Preis: der Schaden aus seinem Futter, wie beim
-  Lassi-Begleiter. Bis dahin geht ein Gefütterter mit wenig LP ungeheilt in den nächsten Kampf, wenn du ihn nicht von
-  Hand dazunimmst. Beispiel: G2 Primafodder (maximale LP +30 %), der Begleiter bei 5 % davon, ein Lager für zwei auf
-  Brett 1 gibt ihm 30 % seiner LP ohne Futter – danach 36,5 % statt jetzt 6,5 % seiner LP ohne Futter (meine
-  Rechnung).
+  wenig LP bleibt draußen, obwohl die Rast ihn retten könnte. Widerlegt (A1241): Er ruht, wenn der
+  nächste Einsatz ihn sonst fällen kann und die Rast ihn darüber hebt (*Futter an der Rast*). *Im Kampf:* Ein Begleiter
+  mit G2 Primafodder (maximale LP +30 %) steht bei 5 % davon, also 6,5 % seiner LP ohne Futter; ein Lager für zwei auf
+  Brett 1 gibt ihm 30 %, danach 36,5 % (meine Rechnung). Kostet ein Einsatz 25 %, bliebe er mit 6,5 % für den Rest des
+  Bretts vom Horn oder fiele; mit 36,5 % kommt er wieder. *Verworfen:* ruhen, sobald die wirksamen LP steigen – ein
+  Begleiter mit Schadensfutter bei 80 % gäbe es für 20 % LP her, die kein Einsatz verlangt. *Preis:* Schaden und
+  Schutz aus dem Futter eines Begleiters, der sonst nicht kämpfte. *Ausgeliefert, und nichts ändert sich?* Solange kein
+  Verlust eines Einsatzes gemessen ist: Dann ist die Gefahr unbelegt, und das Futter bleibt.
   *Nullvariante:* RSR wählt nichts vor (Einstellung aus), du wählst selbst; beim Öffnen steht dann der ganze Kader in
   der Auswahl (Daedalus, im Spielbetrieb). Sie war der Stand bis zu seiner Vorgabe vom 05.11.2026 (Spielerlebnis vor
   der Umsetzung, A564) und bleibt als Stellung der Einstellung.
@@ -4595,7 +4596,7 @@ seine Heiler fallen.
   an der Campsite und kommt der Laden ohne Kampf danach (Brett 1: Zug 7 Campsite, Zug 8 Laden), sieht RSR seine Plätze
   noch belegt, bis das Fenster wieder steht. Nicht widerlegt, Preis benannt: Die Ladenliste empfiehlt ihm dann zu
   wenig; beim Füttern liest RSR die Plätze neu und nennt ihn. RSR lässt einen Gefütterten nur mit Lilien- oder
-  Lassi-Simulakrum ruhen (K10, „Campsite“, *Futter an der Rast*); mit Lassi nur, wenn er danach mehr wirksame LP hat,
+  Lassi-Simulakrum ruhen oder um nicht zu fallen (K10, „Campsite“, *Futter an der Rast*); mit Lassi nur, wenn er danach mehr wirksame LP hat,
   und dann endet sein Futter, und die Plätze sind frei. *Gegenthese (maximale LP):* „Maximum HP +X %" hebt die
   aktuellen LP nicht mit; gerechnet wird ohne. Beleg: sein Mitschnitt vom 07.11.2026: Kaktor stand vor dem
   Frischkäse-Simulakrum (+50 % maximale LP, 26 % beim Fressen) auf 550/550 und danach auf 763/823 – die LP bleiben,

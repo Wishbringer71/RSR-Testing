@@ -227,7 +227,8 @@ public partial class BeastmasterRotation
 			return;
 		}
 
-		var hurt = new List<(int Position, float Share, bool Short, BeastmasterPet Pet, bool Fills, float Need)>();
+		var hurt = new List<Resting>();
+		var useLoss = LargestUseLossAhead();
 		for (var i = 0; i < pets.Length && i < current.Length && i < max.Length; i++)
 		{
 			// The window's rows carry the feed; they are read only where their HP is the team's at the same position.
@@ -244,11 +245,6 @@ public partial class BeastmasterRotation
 				continue;
 			}
 
-			// A669: a fed one loses its feed unless a Lily Simular keeps it; a rest fills one fed a Lassi Simular, and without
-			// the Lily it rests only to more effective HP than now - full HP without its feed against its HP now through the
-			// damage its feed takes off.
-			var share = current[i] / (float)max[i];
-			var misses = 1f - share;
 			var fed = new List<ushort>();
 			foreach (var entry in rows[i].FedItems)
 			{
@@ -259,35 +255,23 @@ public partial class BeastmasterRotation
 			}
 
 			var (keeps, fills, feedHp, feedTaken) = FeedAtRest(fed.ToArray());
-			if (rows[i].FedCurrent > 0 && !keeps)
-			{
-				var bare = max[i] / Math.Max(feedHp, float.Epsilon);
-				if (!fills || bare <= current[i] / Math.Max(feedTaken, float.Epsilon))
-				{
-					continue;
-				}
-
-				misses = (bare - current[i]) / max[i];
-			}
-
-			hurt.Add((i, share, ShortForFinal((BeastmasterPet)pets[i].PetId, current[i]), (BeastmasterPet)pets[i].PetId, fills, misses));
+			var full = keeps || rows[i].FedCurrent == 0 ? max[i] : max[i] / Math.Max(feedHp, float.Epsilon);
+			hurt.Add(new Resting(i, (BeastmasterPet)pets[i].PetId, ShortForFinal((BeastmasterPet)pets[i].PetId, current[i]),
+				current[i], max[i], full, fills, rows[i].FedCurrent > 0 && !keeps, feedTaken));
 		}
 
-		// K11 (concept 21, "Zähnefletschen und Campsite nach Bedarf", A590): a familiar the final fight needs to heal
-		// or protect, short of HP for it, rests first; then the most a rest brings it (A669: all it misses where the
-		// rest fills it), then the least HP.
-		var one = RestShare(1);
-		hurt.Sort((a, b) => a.Short != b.Short ? b.Short.CompareTo(a.Short)
-			: Brings(b, one).CompareTo(Brings(a, one)) is var byGain && byGain != 0 ? byGain : a.Share.CompareTo(b.Share));
+		// As many as the player's HP after the rest allow and the campsite takes, chosen anew for each number: what each gets
+		// falls with everyone who joins, and with it who gains by resting.
 		var self = player.CurrentHp / (float)player.MaxHp;
 		var resting = 0;
 		var bestGain = 0f;
+		var wanted = new List<int>();
 		_campsiteLimit ??= CrucibleRoute.CampsiteLimit();
 		var need = StretchNeed();
 		for (var n = 1; n <= hurt.Count && (_campsiteLimit is not { } limit || n <= limit); n++)
 		{
 			var share = RestShare(n);
-			if (!Carries(self + share, need))
+			if (!Carries(self + share, need) || RestedBy(hurt, share, useLoss) is not { } able || able.Count < n)
 			{
 				continue;
 			}
@@ -295,31 +279,31 @@ public partial class BeastmasterRotation
 			var gain = 0f;
 			for (var i = 0; i < n; i++)
 			{
-				gain += Brings(hurt[i], share);
+				gain += able[i].Brings(share, useLoss);
 			}
 
 			if (gain > bestGain)
 			{
 				bestGain = gain;
 				resting = n;
+				wanted.Clear();
+				for (var i = 0; i < n; i++)
+				{
+					wanted.Add(able[i].Position);
+				}
 			}
 		}
 
-		var wanted = new List<int>();
-		for (var i = 0; i < resting; i++)
-		{
-			wanted.Add(hurt[i].Position);
-		}
-
+		hurt = RestedBy(hurt, RestShare(1), useLoss);
 		CrucibleCampSummary = resting > 0
 			? $"RSR selects {DescribeResting(pets, wanted, current, max)} - {Outcome(self + RestShare(resting), need)}"
 			: hurt.Count == 0
-				? "RSR selects nobody - no familiar here is standing, short of HP and able to rest without losing its feed for less"
+				? "RSR selects nobody - no familiar here is standing, short of HP and gains by a rest what its feed is worth"
 				: $"RSR selects nobody - {Shortfall(self, need)}";
 		var ranked = new List<(int Position, float Share, bool Short, BeastmasterPet Pet)>(hurt.Count);
 		foreach (var familiar in hurt)
 		{
-			ranked.Add((familiar.Position, familiar.Share, familiar.Short, familiar.Pet));
+			ranked.Add((familiar.Position, familiar.Now / familiar.Max, familiar.Short, familiar.Pet));
 		}
 
 		RecommendForFinal(ranked, self);
@@ -368,7 +352,7 @@ public partial class BeastmasterRotation
 					? $"crucible campsite: rest with {resting} ({DescribeResting(pets, wanted, current, max)}) - "
 						+ $"{Outcome(self + RestShare(resting), need)}, {RestShare(resting):P0} each brings them {bestGain:P0} of their HP in all"
 					: hurt.Count == 0
-						? "crucible campsite: rest alone - no familiar here is standing, short of HP and able to rest without losing its feed for less"
+						? "crucible campsite: rest alone - no familiar here is standing, short of HP and gains by a rest what its feed is worth"
 						: _campsiteLimit == 0
 							? "crucible campsite: rest alone - this campsite takes no familiar"
 							: $"crucible campsite: rest alone - {Shortfall(self, need)} ({RestShare(1):P0} each)");
@@ -395,13 +379,64 @@ public partial class BeastmasterRotation
 			CrucibleCampSummary = why;
 			DefenseTrace.Line(why);
 		}
+	}
 
-		// What a rest brings a familiar, as a share of its HP: all it misses where the rest fills it (A669), else the share
-		// each gets, at most what it misses.
-		static float Brings((int Position, float Share, bool Short, BeastmasterPet Pet, bool Fills, float Need) familiar, float each)
+	// A hurt familiar at the campsite: its HP and maximum now, the maximum a rest leaves it (without its feed, unless a Lily
+	// Simular keeps it), whether the rest fills it (Lassi Simular), whether it loses its feed there and the damage that
+	// feed takes off.
+	private readonly record struct Resting(int Position, BeastmasterPet Pet, bool Short, float Now, float Max, float FullAfter,
+		bool Fills, bool LosesFeed, float FeedTaken)
+	{
+		// What a rest of `each` of its HP brings it, as a share of its maximum now; 0 where it should not rest. One that loses
+		// its feed is weighed by its effective HP now, and without the Lassi Simular rests only so as not to fall: where
+		// the costliest use ahead (`useLoss`) could fell it now and no more after the rest (A669, A1241).
+		public float Brings(float each, float useLoss)
 		{
-			return familiar.Fills ? familiar.Need : Math.Min(familiar.Need, each);
+			var after = Fills ? FullAfter : Math.Min(FullAfter, Now + (each * FullAfter));
+			if (!LosesFeed)
+			{
+				return (after - Now) / Max;
+			}
+
+			return Fills || (Now <= useLoss * FeedTaken && after > useLoss)
+				? Math.Max(0f, after - (Now / Math.Max(FeedTaken, float.Epsilon))) / Max
+				: 0f;
 		}
+	}
+
+	// The familiars a rest of `each` brings something, in K11's order (concept 21, A590): one the final fight needs and that is short of HP
+	// for it, then the most a rest brings, then the least HP.
+	private static List<Resting> RestedBy(List<Resting> hurt, float each, float useLoss)
+	{
+		var able = new List<Resting>(hurt.Count);
+		foreach (var familiar in hurt)
+		{
+			if (familiar.Brings(each, useLoss) > 0f)
+			{
+				able.Add(familiar);
+			}
+		}
+
+		able.Sort((a, b) => a.Short != b.Short ? b.Short.CompareTo(a.Short)
+			: b.Brings(each, useLoss).CompareTo(a.Brings(each, useLoss)) is var byGain && byGain != 0 ? byGain
+			: (a.Now / a.Max).CompareTo(b.Now / b.Max));
+		return able;
+	}
+
+	// The most HP a use of a familiar has cost in a fight that can still come, the final fight's included; 0 before any was
+	// measured.
+	private static float LargestUseLossAhead()
+	{
+		var largest = FinalLossPerUse;
+		if (CrucibleRoute.BattlesAhead() is { } ahead)
+		{
+			foreach (var battle in ahead)
+			{
+				largest = Math.Max(largest, CrucibleBoard.UseLossIn(battle) ?? 0u);
+			}
+		}
+
+		return largest;
 	}
 
 	/// <summary>

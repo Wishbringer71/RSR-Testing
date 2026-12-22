@@ -2919,7 +2919,7 @@ public partial class BeastmasterRotation
 		CrucibleFeedNote = why + CrucibleRoute.CampsiteAfterShop() switch
 		{
 			false => "No campsite can come before the final fight: the feed lasts into it.",
-			true => "A campsite can still come: a fed familiar that rests there loses its feed (RSR does not rest a fed one; Lily Simular keeps it).",
+			true => "A campsite can still come: a fed familiar that rests there loses its feed (RSR rests a fed one only where its next use could fell it; Lily Simular keeps it).",
 			_ => "Where this shop stands on the board is not known: a fed familiar that rests at a later campsite loses its feed.",
 		};
 	}
