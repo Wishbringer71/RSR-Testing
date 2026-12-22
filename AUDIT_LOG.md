@@ -40035,6 +40035,14 @@ Schaden einstecken muss. Konzept 21, K8, *Stärkung nur, wo sie wirkt* (Z63); Ko
 - *Preis:* Die Heilung kommt einen GCD später.
 - *Prüfgrad:* Compile, Prüfskripte; im Spiel nicht beobachtet.
 
+### A1280 · Hartwirk-Modi: die Einstellung nennt den Fall ohne kommenden Swiftcast (22.12.2026)
+
+- *Defekt:* Die vier Hartwirk-Modi sprechen nur von der Abklingzeit. Ist „Raise with Swiftcast or Dualcast“ aus oder
+  Swiftcast nicht gelernt, wirkt RSR auch bei bereitem Swiftcast hart – im Kampf richtig, weil Swiftcast dann nie kommt,
+  vom Text aber nicht gesagt.
+- *Jetzt:* Die Beschreibung von „Hard-cast raise“ nennt es einmal für alle vier Modi. Das Verhalten ist unverändert.
+- *Prüfgrad:* Compile, Prüfskripte.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

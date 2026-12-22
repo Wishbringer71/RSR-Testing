@@ -163,14 +163,6 @@ Ort: Zurückhaltung von Urflackern (`NeedsBloodwhettingHimself`).
 Nächster Schritt: Restzeit gegen Ende des Wirkens samt Wartezeit; dann Code.
 Konzept 09, „Krieger: Urimpuls für sich oder Urflackern für andere“.
 
-### Hartwirk-Modi: Text sagt „while Swiftcast is on cooldown" · N
-
-Mit „Raise with Swiftcast or Dualcast" aus wird bei bereitem Swiftcast hart gewirkt; der Text der vier Hartwirk-Modi
-sagt das nicht.
-Ort: Text von `HardCastRaiseType`.
-Nächster Schritt: Text ergänzen; dann Code.
-Konzept 11, „`HardCastRaiseType`“.
-
 ### Searing Light mit zweitem Beschwörer: Solar läuft dem Buff davon · N
 
 Bei GCD unter 2,50 s und einem zweiten Beschwörer, der nicht im eigenen Solar-Fenster zündet, wartet der Buff je

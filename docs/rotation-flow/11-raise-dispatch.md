@@ -459,20 +459,17 @@ Spontaneität in Erholung ist, und damit genau die Abwägung entfernt, die dem W
 | Wert | Optionstext | Code prüft | Bewertung |
 |---|---|---|---|
 | `NoHardCast` | nicht hart wirken | kein Zweig | stimmig |
-| `HardCastNormal` | „Raise while Swiftcast is on cooldown" | „kommt Spontaneität noch" | weicht ab: hartgewirkt auch bei bereitem Swiftcast, wenn „Raise with Swiftcast or Dualcast" aus oder Swiftcast nicht gelernt ist |
-| `HardCastSwiftCooldown` | „Raise while Swiftcast's cooldown is longer than the Raise cast time" | die Abwägung; ohne kommenden Swiftcast keine | weicht ab wie `HardCastNormal` |
-| `HardCastOnlyHealer` | „Raise while Swiftcast is on cooldown and the other healers are dead" | Vorbehalt „kommt Spontaneität noch“ und Heiler-Bedingung | weicht ab wie `HardCastNormal` |
-| `HardCastOnlyHealerSwiftCooldown` | „Raise while Swiftcast's cooldown is longer than the Raise cast time and the other healers are dead" | beides | weicht ab wie `HardCastNormal` |
+| `HardCastNormal` | „Raise while Swiftcast is on cooldown" | „kommt Spontaneität noch" | stimmig mit der Beschreibung der Einstellung: hartgewirkt auch bei bereitem Swiftcast, wenn „Raise with Swiftcast or Dualcast" aus oder Swiftcast nicht gelernt ist |
+| `HardCastSwiftCooldown` | „Raise while Swiftcast's cooldown is longer than the Raise cast time" | die Abwägung; ohne kommenden Swiftcast keine | wie `HardCastNormal` |
+| `HardCastOnlyHealer` | „Raise while Swiftcast is on cooldown and the other healers are dead" | Vorbehalt „kommt Spontaneität noch“ und Heiler-Bedingung | wie `HardCastNormal` |
+| `HardCastOnlyHealerSwiftCooldown` | „Raise while Swiftcast's cooldown is longer than the Raise cast time and the other healers are dead" | beides | wie `HardCastNormal` |
 
 Das Verhalten ist im Kampf richtig („Zustand von Spontaneität“,
 „Hartwirken wartet nur auf eine Spontaneität, die auch kommt“): Mit der Einstellung aus kommt Swiftcast für die
-Wiederbelebung nie, und an seiner Abklingzeit zu hängen hieße, niemanden aufzuheben. Der Text sagt es nicht, und seine
-Vorgabe verlangt, die Regeln der Einstellungstexte einzuhalten (*Defekt*, TODO,
-„Hartwirk-Modi: Text sagt „while Swiftcast is on cooldown"“: Konstruktion: der Text der vier Modi nennt den Fall
-„or always when ‘Raise with Swiftcast or Dualcast’ is off or Swiftcast is not learned“; Preis der Konstruktion: keiner
-im Kampf).
-
-
+Wiederbelebung nie, und an seiner Abklingzeit zu hängen hieße, niemanden aufzuheben. Die vier Optionstexte sprechen nur
+von der Abklingzeit; den Fall, in dem Swiftcast nicht kommt, nennt die Beschreibung der Einstellung „Hard-cast raise“ an
+einer Stelle für alle vier (A1280). Verworfen: den Satz in jeden der vier Texte schreiben – sie werden dreizeilig, und ihre
+Übersetzungen fielen aus.
 
 **Keine Rotation entscheidet daneben selbst über das Hartwirken (A401).** Der Weißmagier gab mit Thin Air und gesetztem
 Wiederbelebungs-Flag in `GeneralGCD` das Ergebnis seines `RaiseGCD` zurück: Er wirkte Raise acht Sekunden lang hart,
@@ -1034,7 +1031,7 @@ die ab Werk aus oder anders stehen; eine Spielbeobachtung ist keine offene Aufga
 
 ## Offene Punkte
 
-In `TODO.md`: „Hartwirk-Modi: Text sagt „while Swiftcast is on cooldown"“;
+In `TODO.md`:
 „Spontaneität für die Wiederbelebung, während ein Mitglied kritisch ist“;
 „Wiederbelebung anderer unter der eigenen Temporären Unverwundbarkeit“. Jeder Eintrag endet mit dem Abschnitt dieses
 Konzepts, den er betrifft.

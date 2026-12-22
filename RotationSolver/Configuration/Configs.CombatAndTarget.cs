@@ -1150,7 +1150,9 @@ internal partial class Configs
 		Filter = RaiseActionCondition)]
 	private static readonly bool _raisePlayerBySwift = true;
 
-	[JobConfig, UI("Hard-cast raise",
+	[JobConfig, UI("Hard-cast raise", Description = "Where Swiftcast is not going to a raise at all - \"Raise with Swiftcast or "
+		+ "Dualcast\" is off, or Swiftcast is not learned yet - RSR does not wait for its cooldown: the choices below then "
+		+ "hard-cast even while Swiftcast is ready. The choices that name the other healers still wait until they are dead.",
 		Filter = RaiseActionCondition)]
 	private readonly HardCastRaiseType _HardCastRaiseType = HardCastRaiseType.HardCastNormal;
 
