@@ -39412,6 +39412,19 @@ Schaden einstecken muss. Konzept 21, K8, *Stärkung nur, wo sie wirkt* (Z63); Ko
 - *Vorhersage* (von Hand, `DefenseTrace.log`): Einer Zeile „called: … it lowers your attackers' accuracy“ geht im selben
   Augenblick kein bereites Horn voraus, dessen Begleiter heilt oder schützt.
 
+### A1240 · Crucible: die Rast rechnet mit dem kleineren von roher Last und Bedarf plus Trankschwelle (22.12.2026)
+
+- *Anlass:* TODO „Crucible: Rast rechnet mit der rohen Last statt mit Nettoverlust und Senke“.
+- *Befund:* `StretchNeed` zählte jeden Kampf mit seinem Rohschaden ohne die Heilung der Begleiter; auf Brett 1 stand der
+  Endkampf mit 60 %, seine gemessene Senke bei 12 %. An der letzten Rast ruhte der Endkampf-Heiler deshalb seltener mit.
+  Die im TODO genannte Umstellung allein auf Nettoverlust und Senke wäre mit Trankschwelle vor den Kämpfen 3 und 5
+  strenger als die rohe Last gewesen (63 gegen 43 %) und ohne sie ohne Abstand zum Tod; verworfen.
+- *Behebung:* Rohe Last und Bedarf plus Trankschwelle genügen je allein; es gilt der kleinere (`SmallerNeed`), an der Rast
+  und in der Wegempfehlung. Ein nie gemessener Kampf verlangt weiter volle LP. Konzept 21, K10.
+- *Prüfgrad:* Compile, Prüfskripte; Laufzeit offen. Wirkt nur, wo die Trankschwelle klein genug ist (Brett 1: unter 48 %).
+- *Vorhersage* (von Hand, `DefenseTrace.log`): An der letzten Rast von Brett 1 nennt „crucible campsite: … asks for“ mit
+  einer Trankschwelle von 40 % höchstens rund 52 statt 60 %, solange die gelernten Werte gelten.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

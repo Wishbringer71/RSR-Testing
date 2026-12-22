@@ -1546,15 +1546,6 @@ Ort: Vorauswahl der Campsite (K10, „Futter an der Rast“).
 Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
 Konzept 21, „K10 – Zwischen den Kämpfen (Campsite, Laden, Weg, Rauchbombe)“.
 
-### Crucible: Rast rechnet mit der rohen Last statt mit Nettoverlust und Senke · N
-
-Die Vorauswahl der Campsite rechnet die Strecke mit dem Schaden ohne die Heilung der Begleiter; auf Brett 1 lag die
-Last des Endkampfs so beim Fünffachen des gemessenen Verlusts. Begleiter ruhen seltener mit, und ein Endkampf-Heiler
-geht mit weniger LP in den Endkampf.
-Ort: Vorauswahl der Campsite (K10, „Last je Kampf“).
-Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
-Konzept 21, „K10 – Zwischen den Kämpfen (Campsite, Laden, Weg, Rauchbombe)“.
-
 ### Crucible: Schutz nach Plan wiegt die Senke statt des Fangwerts · N
 
 Ohne Gegenstandsbonus geht ein gehaltener Schutzgegenstand in den Kampf mit der tiefsten Senke; auf Brett 1 in

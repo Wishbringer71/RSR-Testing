@@ -458,7 +458,7 @@ public partial class BeastmasterRotation
 					}
 
 					var resting = 0;
-					var need = CrucibleRoute.WorstAhead(index, true, true, LoadNow);
+					var need = StretchNeed(index);
 					for (var n = 1; n <= limit && n <= team; n++)
 					{
 						if (Carries(state.Player + RestShare(n), need))

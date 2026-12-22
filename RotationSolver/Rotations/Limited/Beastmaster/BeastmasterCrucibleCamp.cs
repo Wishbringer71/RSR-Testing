@@ -405,13 +405,25 @@ public partial class BeastmasterRotation
 	}
 
 	/// <summary>
-	/// K10 (A661): the heaviest way from where the run stands to the next campsite - the final fight included on a way
-	/// without one -, each fight with the heaviest damage it ever dealt the player, with the gear worn now; null where a fight
-	/// on those ways was never measured or the board's ways are unknown.
+	/// K10 (A661, A1240): the HP the heaviest way from where the run stands to the next campsite asks for - the final fight
+	/// included on a way without one. The smaller of two that each suffice: every fight with the heaviest damage it ever
+	/// dealt the player, which carries him with nobody healing him, or its net loss and deepest dip above the potion line,
+	/// which counts the familiars' healing. Null where a fight on those ways was never measured or the ways are unknown.
 	/// </summary>
 	internal static float? StretchNeed()
 	{
-		return CrucibleRoute.WorstAhead(true, LoadNow);
+		return SmallerNeed(CrucibleRoute.WorstAhead(true, LoadNow), CrucibleRoute.WorstNeedAhead(true, NeedNow));
+	}
+
+	/// <summary>As <see cref="StretchNeed()"/>, from the finished space <paramref name="from"/> of the board, for the way ahead.</summary>
+	internal static float? StretchNeed(int from)
+	{
+		return SmallerNeed(CrucibleRoute.WorstAhead(from, true, true, LoadNow), CrucibleRoute.WorstNeedAhead(from, true, true, NeedNow));
+	}
+
+	private static float? SmallerNeed(float? raw, float? healed)
+	{
+		return raw is { } load && healed is { } need ? Math.Min(load, need + Service.Config.UseHpPotionsPercent) : raw;
 	}
 
 	/// <summary>
@@ -436,16 +448,16 @@ public partial class BeastmasterRotation
 	{
 		return after >= 1f
 			? "you come out at full HP"
-			: $"you come out at {after:P0}, above the {need ?? 1f:P0} the heaviest way to the next rest can cost you";
+			: $"you come out at {after:P0}, above the {need ?? 1f:P0} the heaviest way to the next rest asks for";
 	}
 
 	private static string Shortfall(float self, float? need)
 	{
 		var one = Math.Min(1f, self + RestShare(1));
 		return need is { } stretch && stretch < 1f
-			? $"with a familiar you would come out at {one:P0}, not above the {stretch:P0} the heaviest way to the next rest can cost you"
+			? $"with a familiar you would come out at {one:P0}, not above the {stretch:P0} the heaviest way to the next rest asks for"
 			: $"with a familiar you would come out at {one:P0}, not full - "
-				+ (need == null ? "a fight on the ways to the next rest was never measured with RSR" : "the way to the next rest can cost a full bar");
+				+ (need == null ? "a fight on the ways to the next rest was never measured with RSR" : "the way to the next rest asks for a full bar");
 	}
 
 	/// <summary>

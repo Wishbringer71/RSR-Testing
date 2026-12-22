@@ -3349,8 +3349,11 @@ RSR führt sie, auch wo andere Werkzeuge es tun (seine Vorgabe vom 05.11.2026: S
   wählt niemanden vor (K15, Bonus „Nicht gerastet“, *Lager*). Sonst wählt RSR vor, ruhen (`[3]`) oder gehen drückst
   du. Begleiter ruhen mit, solange deine LP nach der Rast die schwerste Strecke bis zur nächsten Rast tragen (A661;
   seine Meldung vom 07.11.2026, *Im Kampf*): Auf jedem Weg von hier zählt RSR die Kämpfe bis zur nächsten Campsite –
-  auf einem Weg ohne sie bis einschließlich des Endkampfs –, jeden mit dem schwersten Schaden, den er dir je gemacht
-  hat (*Last je Kampf*), und nimmt den schwersten Weg. Ein Zufallsfeld zählt mit seinem schwersten möglichen Kampf und
+  auf einem Weg ohne sie bis einschließlich des Endkampfs – und nimmt den schwersten Weg. Was er verlangt, ist die
+  kleinere von zwei Größen, die beide allein genügen (A1240): die *rohe Last*, jeder Kampf mit dem schwersten Schaden,
+  den er dir je gemacht hat (*Last je Kampf*) – mit ihr stehst du die Strecke durch, auch wenn dich niemand heilt –,
+  oder der *Bedarf* aus Nettoverlust und tiefster Senke je Kampf plus deine Trankschwelle (K15, „Woran ein leichtes
+  Brett feststeht“, *Der Test*) – mit ihm bleibst du mit der Heilung der Begleiter über der Schwelle. Ein Zufallsfeld zählt mit seinem schwersten möglichen Kampf und
   nie als Campsite. Liegen deine LP nach der Rast darüber, darf deine Rast kürzer ausfallen als allein; kennt RSR
   einen Kampf auf diesen Wegen noch nicht oder kennt es die Wege nicht, musst du voll herauskommen. Unter dieser
   Bedingung die Zahl, die den Begleitern zusammen die meisten LP-Anteile bringt (Summe der Anteile ihrer maximalen LP,
@@ -3433,14 +3436,17 @@ RSR führt sie, auch wo andere Werkzeuge es tun (seine Vorgabe vom 05.11.2026: S
   seinem schwersten Lauf, zusammen also schwerer als jeder einzelne Lauf. *Gegenthese A661-2:* Du nimmst den
   leichteren Weg. Dann war die Bedingung strenger als nötig; ein Begleiter ruht dann nicht mit, wo es der leichtere
   Weg erlaubt hätte – Preis klein, Richtung sicher. *Gegenthese A661-3:* Die Begleiter heilen dich im Kampf; der
-  gelernte Schaden ist ohne deren Heilung gerechnet und überschätzt also, was du verlierst. Nicht widerlegt: Der Weg
+  gelernte Schaden ist ohne deren Heilung gerechnet und überschätzt also, was du verlierst. Widerlegt (A1240): Der Weg
   rechnet deshalb mit Nettoverlust und
-  Senke, die die Heilung der Begleiter einschließen (Weg, *Felder*, A721); die Rast rechnet mit der rohen Last.
-  *Offen, mit Preis* (TODO, „Crucible: Rast rechnet mit der rohen Last statt mit Nettoverlust und Senke“): Die rohe
-  Last des Endkampfs liegt weit über seinem gemessenen Verlust (Weg, *Felder*); an der letzten Rast ruht ein Begleiter
-  deshalb seltener mit, und ein Endkampf-Heiler geht mit weniger LP in den Endkampf. Konstruktion: die Strecke mit
-  Nettoverlust und Senke je Kampf wie der Weg, die rohe Last nur, wo beide ungemessen sind; Preis: Fällt die Heilung
-  der Begleiter aus, weil ein Heiler fällt, kommst du tiefer an als gerechnet. *Gegenthese A661-4:* Ein Kampf, in dem
+  Senke, die die Heilung der Begleiter einschließen (Weg, *Felder*, A721), und die Rast nimmt diesen Bedarf plus Trankschwelle, wo er kleiner ist als die
+  rohe Last. *Im Kampf:* Auf Brett 1 lag die rohe Last des Endkampfs bei 60 %, seine Senke bei 12 % (K15); mit einer
+  Trankschwelle von 40 % verlangt die letzte Rast 52 statt 60 %. Kommst du mit einem Begleiter auf 55 %, ruht der
+  Endkampf-Heiler mit und geht mit bis zu 45 % seiner LP mehr in den Endkampf. *Verworfen:* nur der Bedarf mit
+  Trankschwelle – vor den Kämpfen 3 und 5 (Senke 23 %, roh 22 und 21 %) verlangte er 63 statt 43 %, und Begleiter
+  ruhten dort seltener als mit der rohen Last, die dich schon ohne jede Heilung trägt; nur der Bedarf ohne
+  Trankschwelle – ein Treffer über dem je gemessenen tötete dich. *Preis:* Fällt die Heilung der Begleiter aus, weil
+  ein Heiler fällt, kommst du tiefer an als gerechnet; der Abstand ist dann die Trankschwelle, unter der der
+  Heilgegenstand geht (K8). *Gegenthese A661-4:* Ein Kampf, in dem
   du fielst, steht mit dem Schaden bis zu deinem Fall in der Datei, also mit rund einer vollen Leiste; jede Strecke
   über ihn verlangt danach volle LP. Nicht widerlegt, Preis benannt: Ein Kampf, der dich einmal ganz geleert hat, kann
   es wieder; die Begleiter ruhen dort seltener mit. Der Reiter „Crucible fights" zeigt den Wert; die Datei löschst du
@@ -3460,7 +3466,7 @@ RSR führt sie, auch wo andere Werkzeuge es tun (seine Vorgabe vom 05.11.2026: S
   der Auswahl (Daedalus, im Spielbetrieb). Sie war der Stand bis zu seiner Vorgabe vom 05.11.2026 (Spielerlebnis vor
   der Umsetzung, A564) und bleibt als Stellung der Einstellung.
   *Abwägung im Kampf:* Die gebaute Wahl stärkt die Begleiter, die die Rast am meisten heilt, solange deine LP danach die
-  Strecke bis zur nächsten Rast tragen. Schwäche: Sie rechnet mit der rohen Last (*Offen, mit Preis*). Chance: Jede
+  Strecke bis zur nächsten Rast tragen. Schwäche: Fällt ein Heiler, trägt nur noch die Trankschwelle (*Gegenthese A661-3*). Chance: Jede
   Lesung des Anteils und jeder gemessene Kampf schärft die Strecke. Bedrohung: Ein Brett, das weniger Rast gibt als 90
   %, bis zu seiner ersten Lesung (*Anteil der Rast*). (0) teilt die Rast auf den ganzen Kader, (a), (c) und (d) setzen
   eine Grenze ohne die Strecke, (b) und (e) unterschätzen den Endkampf, (f) verlangt LP über die nächste Rast hinaus. Es
@@ -3468,8 +3474,10 @@ RSR führt sie, auch wo andere Werkzeuge es tun (seine Vorgabe vom 05.11.2026: S
   *Falsifikation:* (1) *Kein Defekt ohne Vorauswahl:*
   widerlegt – ruhen alle mit, teilt die Rast ihren Anteil auf alle (*Mechanik*), und du gehst mit weniger LP in den
   nächsten Kampf, gleich ob die Strecke sie verlangt; eine Wahl ohne die Strecke führte in Daedalus' Feldfall vom
-  25.10.2026 in den Tod (*Verworfen* (a)). (2) *Option falsch:* die rohe Last statt Nettoverlust und Senke und ein
-  Kampf, in dem du fielst – nicht widerlegt, mit Preis unter *Gegenthese A661-3* und *Gegenthese A661-4*.
+  25.10.2026 in den Tod (*Verworfen* (a)). (2) *Option falsch:* ein Heiler, der in der Strecke
+  fällt, und ein Kampf, in dem du fielst – nicht widerlegt, mit Preis unter *Gegenthese A661-3* und *Gegenthese
+  A661-4*. Mit einer Trankschwelle von 50 % (ab Werk) bleibt auf Brett 1 die rohe Last die kleinere Größe (60 gegen
+  62 %); dort ändert der Bedarf nichts.
   (3) *Ausgeliefert, und nichts ändert sich?* Wenn die LP im Fenster nicht mit denen des Agenten übereinstimmen (RSR
   wählt nichts), wenn du die Auswahl danach von Hand änderst, oder auf einem Brett, dessen Kämpfe RSR noch nicht
   kennt – dann ruhst du allein und kommst voll heraus.
@@ -4819,7 +4827,7 @@ ohne Ausrüstung.
     den Test unbekannt (sichere Seite, *Grundsatz*). `CarriesToFinal` rechnet so; Sparsamkeit, Sammelleidenschaft,
     Geizhals, Mit leeren Händen, Schlaflose Nächte und Heilfasten lesen es. Die Teamgröße liest die Einsätze der
     Begleiter (K7). Die Wegempfehlung rechnet mit denselben beiden Größen (A721; K10, „Weg", Felder). Die rohe Last
-    (A661) bleibt für die Rast nach K10, den Laden und die Heilung, die kein Kampf mehr braucht, wo sie Mittel
+    (A661) bleibt für die Rast nach K10, wo sie kleiner ist, für den Laden und die Heilung, die kein Kampf mehr braucht, wo sie Mittel
     dosiert: Sie rechnet ohne die Heilung der Begleiter und hält deshalb eher zu viel Heilung vor als zu wenig – der
     Preis sind Marken und ungenutzte Heilgegenstände am Ende, nicht LP.
   - *Ausgeschlossen – die rohe Last als Test (A706):* Sie summiert je Kampf den rohen Schaden am Spieler (`LearnLoad`);

@@ -487,7 +487,11 @@ internal static partial class CrucibleRoute
 		return WorstNeedAhead(_current, _done, toCampsite, load);
 	}
 
-	private static float? WorstNeedAhead(int from, bool fromDone, bool toCampsite, Func<uint, (float Through, float Peak)?> load)
+	/// <summary>
+	/// As <see cref="WorstNeedAhead(bool, Func{uint, ValueTuple{float, float}?})"/>, from space <paramref name="from"/> of the
+	/// board, counting that space itself unless <paramref name="fromDone"/>.
+	/// </summary>
+	internal static float? WorstNeedAhead(int from, bool fromDone, bool toCampsite, Func<uint, (float Through, float Peak)?> load)
 	{
 		if (_lastBattle.Board == 0 || !Boards.TryGetValue(_lastBattle.Board, out var route) || route.Next == null
 			|| from < 0 || from >= route.Nodes.Length)
