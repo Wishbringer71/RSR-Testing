@@ -336,3 +336,5 @@ What this release changes in the fight. For the whole distance from upstream, se
 - White Mage: Holy now also waits for The Blackest Night and for Arm's Length while the pack already stands in a stun, and it goes out
   again about two seconds before the barrier or the Slow ends, so its stun lands right behind it. After three stuns on every enemy it is
   no longer held back.
+- When a rotation chose no GCD, the fallback no longer presses a button that shows another action (a Summoner's Astral Flow sent Crimson
+  Cyclone at yourself, which the game refused while nothing else could go), and it never takes an attack that would carry you to the target.

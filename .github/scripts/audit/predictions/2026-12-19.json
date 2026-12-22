@@ -307,6 +307,13 @@
   "match": "Holy and the slow: (?:held - pack slowed|released - )"
  },
  {
+  "id": "dynamic-no-astral-flow",
+  "archive": "A1268",
+  "kind": "absent",
+  "situation": "dynamic rotation: ",
+  "match": "dynamic rotation: (?:Lichtstrom|Astral Flow) instead of none"
+ },
+ {
   "id": "bell-follow-up-not-chosen",
   "archive": "A1207",
   "kind": "absent",

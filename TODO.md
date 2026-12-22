@@ -852,15 +852,6 @@ Self-destruct; eine Bedingung der Rotation, die eine ihrer Einstellungen liest, 
 Sperre, beim Beastmaster 18 s ohne Horn. Nächster Schritt: Loop zu den Konstruktionen im Konzept. Konzept 03,
 „Dynamische Rotation“.
 
-### Dynamische Rotation: Auslösungen des Auswegs und Perfect Balance auswerten · N
-
-Der Ausweg griff vom 21. bis 25.11.2026 16-mal, spätestens nach 5,4 s ohne GCD, über dem Kriterium von höchstens einem
-leeren GCD, sofern keine zentrale Prüfung hielt; welcher Job, welche Prüfung und ob die gewählten GCDs richtig waren,
-ist nicht ausgewertet. Ob Perfect Balance zu den Abläufen gehört, die ein fremder GCD verfälscht, ist ungeprüft. Im
-Kampf: ein leerer GCD mehr je Auslösung oder ein Burst-GCD außerhalb des Fensters; unter Perfect Balance ein Chakra
-nach der falschen Form. Nächster Schritt: jede Zeile „instead of none“ gegen Job, laufende Prüfung und Ablauf
-auswerten, an den Spuren dieser Tage, soweit sie vorliegen, und an jeder neuen. Konzept 03, „Dynamische Rotation“.
-
 ### Bereit, aber nicht genutzt: ‚not asked‘ trennt Nichtfragen und Ablehnung nach CanUse nicht · N
 
 Die Messzeile nennt „not asked“ auch, wenn `CanUse` zusagte und die Rotation die Aktion danach verwarf. Im Kampf: Ein

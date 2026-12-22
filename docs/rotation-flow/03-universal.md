@@ -4068,10 +4068,20 @@ annimmt (D2).
   misst) und wählt die Rotation keinen, fragt RSR die eigenen Schadens-GCDs der Rotation (mit im Wirktext genannter
   Potenz) ohne deren eigene Bedingungen (`ActionCheck`, `RotationCheck`), aber mit jeder zentralen Prüfung (Ziel,
   Reichweite, Blick, Kanal, Bewegung, Rudel, Wiederbelebungsschutz, Spielstatus) und nimmt den mit der höchsten
-  genannten Potenz, den das Spiel für sein Ziel annimmt. Im nächsten GCD fragt RSR wieder zuerst die Rotation. Gemessen
-  in sieben Sitzungen vom 21. bis 25.11.2026: 16 Auslösungen, die späteste nach 5,4 s ohne GCD – mehr als zwei GCDs von
-  2,5 s und damit über R2, sofern keine zentrale Prüfung hielt (A973). Welcher Job, welche Prüfung und ob die gewählten
-  GCDs richtig waren, ist offen (TODO, „Dynamische Rotation: Auslösungen des Auswegs und Perfect Balance auswerten“).
+  genannten Potenz, den das Spiel für sein Ziel annimmt. Im nächsten GCD fragt RSR wieder zuerst die Rotation.
+- *Welche Aktion der Ausweg fragt (A1268):* Zeigt der Knopf einer Aktion gerade eine andere, für die die Rotation eine
+  eigene Aktion führt, übergeht der Ausweg den Knopf und fragt nur diese andere. Grund: Gedrückt wird, was der Knopf
+  zeigt, geprüft würde aber mit Ziel, Wirkzeit und Sprungprüfung des Knopfs. Beim Beschwörer steht Lichtstrom (Astral
+  Flow, 25822: Ziel ist er selbst, ohne Wirkzeit) unter Ifrits Gunst für Zinnober-Zyklon (Crimson Cyclone, 25835: Sprung
+  zum Gegner). Der Ausweg las dessen Potenz, bestand alle Prüfungen des Knopfs und schickte den Sprung mit ihm selbst als
+  Ziel; das Spiel lehnte ihn jedes Mal ab, und kein anderer GCD kam an die Reihe. Gemessen in den Spuren vom 09. bis
+  22.12.2026: 31 von 34 Auslösungen, alle beim Ausweichen des Beschwörers, während die Sprungprüfung Zinnober-Zyklon
+  selbst wegen einer Gefahrenzone zurückhielt.
+- *Kein Sprung aus dem Ausweg (A1268):* Eine Aktion, die den Spieler bewegt, nimmt der Ausweg nur, wenn er schon am Ziel
+  steht (0 Yalm) und sie ihn nicht bewegt. Grund: Wie weit ein Sprung gehen darf, steht in den Einstellungen der Rotation
+  (beim Beschwörer 3 Yalm, darüber nur mit eingeschaltetem Schalter), und der Ausweg fragt sie nicht; er holte den
+  Spieler sonst für Schaden aus einer sicheren Position (seine Vorgabe, CLAUDE.md, „Spielweise“). Preis: Steht er
+  innerhalb der erlaubten Distanz, aber nicht am Ziel, und die Rotation wählt den Sprung nicht, bleibt dieser GCD leer.
   Eine Aktion, die der Spieler abgeschaltet hat, bleibt auch im Ausweg aus: Die Prüfung auf den Schalter der Aktion
   (`IsActionEnabled`) gehört zu den zentralen und läuft vor den Bedingungen der Rotation. Übergangen wird dagegen jede
   Bedingung der Rotation (`ActionCheck`, `RotationCheck`), auch eine, die eine Einstellung der Rotation liest; so kann
@@ -4138,10 +4148,9 @@ annimmt (D2).
   Ausweg, der nur nach einer Selbstsperre greift, genügt das; der Kombo-Zuschlag fehlt in der Ordnung.] Preis: In einer
   anhaltenden Sperre wiederholt der Ausweg den Kombo-Beginn mit der höchsten ersten Potenz.
 - A3: Die Liste der Abläufe, die ein fremder GCD zerstört oder verfälscht (Mudra, Ten Chi Jin, Schritte), ist
-  vollständig. Ungeprüfter Kandidat: Perfect Balance – ein fremder GCD verbraucht einen Stapel und setzt ein Chakra nach
-  der Form, die er wechselt, nicht nach dem Blitz, den die Rotation plante [Schätzung]. Lauf: jede Zeile
-  „instead of none“ unter einem laufenden Ablauf (TODO,
-  „Dynamische Rotation: Auslösungen des Auswegs und Perfect Balance auswerten“).
+  vollständig. Perfect Balance gehört nicht hinein: Ein fremder GCD verbraucht dort einen Stapel und setzt ein Chakra
+  nach seiner Form, drei Chakren tragen aber in jeder Mischung einen Blitz; ohne Ausweg liefe Perfect Balance (20 s) in
+  einer Selbstsperre ab, und kein Blitz käme. Lauf: jede Zeile „instead of none“ unter einem laufenden Ablauf.
 
 *Messweg:* „dynamic rotation: <Aktion> refused by the game on <Ziel> (<Grund>) - left out until the game takes it“,
 „dynamic rotation: <Aktion> taken again“, „dynamic rotation: <Aktion> instead of none - no GCD for <s> s“.

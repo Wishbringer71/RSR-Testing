@@ -39819,6 +39819,27 @@ Schaden einstecken muss. Konzept 21, K8, *Stärkung nur, wo sie wirkt* (Z63); Ko
 - *Vorhersage:* `holy-slow-hold-reasoned`: In einem Pull mit Abtausch und Weißmagier steht je verlangsamtem Rudel eine
   Zeile mit „held“ oder dem Grund der Freigabe; mit dem Deckel auf 300 nennt sie den Deckel.
 
+### A1268 · Ausweg aus dem Leerlauf: Sprung auf sich selbst statt eines GCDs (22.12.2026)
+
+- *Anlass:* TODO-Punkt, die Zeilen „instead of none“ gegen Job und Ablauf auszuwerten; dazu die Uploads vom 22.12.2026.
+- *Messung:* 34 Auslösungen in den Spuren vom 09. bis 22.12.2026: 31 Lichtstrom (Astral Flow, 25822, Beschwörer), je
+  eine Windra, Sanctus, Afflatus miseriae. Zu jeder Lichtstrom-Zeile steht die GCD-Lücke daneben, 2,7 bis 9,2 s, immer beim
+  Ausweichen in der Ifrit-Phase; Rubin-Ritus brauchte Stehen, Zinnober-Zyklon hielt die Sprungprüfung wegen einer
+  Gefahrenzone.
+- *Ursache:* Der Knopf Lichtstrom zeigt unter Ifrits Gunst Zinnober-Zyklon. Der Ausweg nahm dessen Potenz, prüfte aber
+  mit Ziel (er selbst), Wirkzeit und Sprungprüfung des Knopfs und schickte den Sprung mit ihm als Ziel. Das Spiel lehnte
+  ohne Grund ab, deshalb sperrte ihn auch D1 nicht, und er stand jeder Alternative im Weg.
+- *Zweiter Fund:* Der Ausweg fragt die Einstellung der Rotation zur Sprungweite nicht und hätte Zinnober-Zyklon selbst
+  aus jeder Entfernung bis 25 Yalm nehmen können, sobald die Sprungprüfung ihn freigab.
+- *Folge:* `ShowsAnotherOwnAction` übergeht den Knopf zugunsten der eigenen Aktion, die er zeigt; `Leaps` nimmt eine
+  Aktion, die den Spieler bewegt, nur am Ziel (Konzept 03, „Dynamische Rotation“). Für alle Jobs an einer Stelle.
+- *Perfect Balance:* bleibt im Ausweg; drei Chakren tragen in jeder Mischung einen Blitz, ohne Ausweg liefe der Status
+  in einer Selbstsperre ab.
+- *Bilanz:* Die Lücken selbst bleiben, wo beim Ausweichen kein Sofortzauber da ist; das ist der TODO-Punkt K4. Weg ist
+  ein Sprung, den nur die Ablehnung des Spiels verhinderte.
+- *Prüfgrad:* Messung an der Spur, Compile; Laufzeit offen.
+- *Vorhersage:* `dynamic-no-astral-flow`: keine Zeile „dynamic rotation: Lichtstrom instead of none“.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
