@@ -1584,14 +1584,6 @@ Ort: Skala für Ausrüstung, Ausweichen und Tempo.
 Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
 Konzept 21, „Wirkungen außerhalb der Skala“.
 
-### Crucible: K2 hält ein Horn nur, solange ein anderes bereit ist · N
-
-Steht ein Begleiter draußen und ist kein anderes Horn bereit, kommt der für spätere Gegner gehaltene und ersetzt
-ihn; gegen die erwarteten Gegner fehlt er dann.
-Ort: Hornwahl nach Lage (K2, gebaut).
-Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
-Konzept 21, „Crucible of the Unbroken: Bretter und Kämpfe“.
-
 ### Crucible: Schwächezuschlag mit kritischen und gestärkten Treffern gemessen · N
 
 Kritische Treffer und zeitweise Schadensstärkungen gehen in das Verhältnis ein; treffen sie schwache und andere Gegner

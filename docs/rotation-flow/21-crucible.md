@@ -321,8 +321,8 @@ schwachen Begleiter vor einen starken. Es überwiegt (B).
 (sein Vorschlag, Beispiel Seelenlose). Das Blatt nennt je Kampf alle Gegner; wer zu Beginn fehlt, kommt später. Trifft
 ein bereiter Begleiter deren Schwäche und keinen der Anwesenden, ruft RSR ihn nicht im Zyklus, sondern sobald sie
 erscheinen. Gehalten wird nur, solange ein anderes, nicht gehaltenes Horn bereit ist; steht ein Begleiter draußen und
-ist kein anderes Horn bereit, kommt der gehaltene und ersetzt ihn („K2, gebaut“; enger als die Falsifikation es
-verlangt, TODO „Crucible: K2 hält ein Horn nur, solange ein anderes bereit ist“). Wen RSR dann angreift, ordnet K3
+ist kein anderes Horn bereit, kommt der gehaltene als letzter der drei und bleibt, bis das erste Horn zurück ist –
+meist über das Erscheinen der Gerufenen hinweg (*Abwägung im Kampf*). Wen RSR dann angreift, ordnet K3
 („Was gilt“). *Beleg:* Am 04.11.2026 um 19:48 kam der Raptor (Entfesseln Feuer) 8 s nach Kampfbeginn und ging 6 s
 später; sein Feuer traf die Seelenlose (Stich). Die drei feuerschwachen Sukkubi erschienen 45 s nach Beginn, alle Hörner
 klangen ab. *Stärke:* die Gegner, die den Boss stärken oder dich zusätzlich treffen, fallen früher. *Schwäche:* das
@@ -336,23 +336,25 @@ Durga, Medusa, Flauros.
 *Optionen für K2:* (0) Nullvariante: Der Zyklus ruft jeden bereiten Begleiter; der Feuer-Begleiter geht gegen
 Anwesende ohne Schwäche und ist abgeklungen, wenn die Sukkubi erscheinen (*Beleg*, 04.11.2026). (A) Halten, solange ein
 anderes, nicht gehaltenes Horn bereit ist – gebaut. (B) Halten, solange ein anderer Begleiter draußen steht oder ein
-anderes Horn bereit ist – verlangt die Falsifikation (TODO „Crucible: K2 hält ein Horn nur, solange ein anderes bereit
-ist“). (C) Halten bis zum Erscheinen, gleich was sonst bereit ist – verworfen: Ohne Begleiter draußen fehlen Dressur,
-Kombo und Heilung sofort, der Zuschlag gegen die Adds später nur vielleicht. *Abwägung im Kampf:* (0) bringt jeden
-Einsatz sofort und verliert den Zuschlag gegen die gerufenen Gegner, die den Boss stärken oder dich zusätzlich treffen;
-(A) ersetzt einen Begleiter draußen durch den gehaltenen, sobald kein anderes Horn bereit ist, und verliert den
-Zuschlag dann wie (0); (B) hält auch dann, solange einer draußen steht, und verliert höchstens dessen Ablöse; (C) kann
-dich ohne Begleiter lassen. Es überwiegt (B): Unter (A) und (B) hält ein Begleiter draußen die Sicherheit, und (B)
-behält den Zuschlag öfter.
+anderes Horn bereit ist – verworfen. (C) Halten bis zum Erscheinen, gleich was sonst bereit ist – verworfen: Ohne
+Begleiter draußen fehlen Dressur, Kombo und Heilung sofort, der Zuschlag gegen die Adds später nur vielleicht.
+*Abwägung im Kampf:* (0) bringt jeden Einsatz sofort und schickt den Feuer-Begleiter womöglich zuerst: Er geht nach
+rund 10 s, und die Gerufenen treffen auf keinen, der ihre Schwäche hat. (A) macht ihn zum letzten der drei. Gemessen in
+der Spur vom 14. bis 22.12.2026 kam ein gehaltener Begleiter als einziges bereites Horn rund 18 s nach Kampfbeginn und
+blieb im Median 70 s (15 Fälle; ein gewöhnlicher Einsatz 19 s). Die Gerufenen erscheinen nach 24 ACT-Mitschnitten (225
+Kämpfe, 216 Gerufene) im Median nach 34 s, drei Viertel der Erschienenen bis 62 s: Er steht also draußen, wenn sie
+kommen, und Dressur wie Autoangriffe treffen ihre Schwäche. (B) gewönne darüber hinaus nur, dass auch sein Entfesseln
+erst auf sie fällt: +27 % eines Entfesselns, wo sie erscheinen (79 %), gegen das ganze Entfesseln, wo sie ausbleiben
+(21 %) – ein Nullsummenspiel –, und verschöbe dazu die Rückkehr des Horns, dessen Begleiter solange draußen bliebe. (C)
+kann dich ohne Begleiter lassen. Es überwiegt (A).
 
 *Falsifikation von K1 und K2:* *Kein Defekt*, weil das erste Brett zweimal ohne Tod fiel? Widerlegt: Das gelang mit Gegenständen und
 Zähnefletschen von seiner Hand; die Meisterbretter haben Rang 20 und 25 und Gegner ohne Schwäche. *Option falsch?* K1
 rechnet bis zur ersten Messung mit +27 % aus seinen Mitschnitten; ein falscher Wert verschiebt nur, welcher Begleiter
 den langen Einsatz bekommt („K1 bis K3 zur Laufzeit: Zuschlag und Reihenfolge“, *Gegenthese 2 (Rückfall)*). K2 kann ein
 Horn umsonst halten, wenn ein gerufener Gegner nie erscheint oder der Kampf vorher endet. Gehalten wird deshalb nur,
-solange ein anderer Begleiter draußen steht oder ein anderes Horn bereit ist; ist das gehaltene das einzige und keiner
-draußen, ruft RSR es: Ohne Begleiter fehlen Dressur, Kombo und Heilung sofort, der Zuschlag gegen die Adds später nur
-vielleicht. Die gebaute Regel hält enger (*K2, gebaut*, dort offen mit Preis). *Ausgeliefert, und nichts ändert sich?*
+solange ein anderes Horn bereit ist; ist das gehaltene das einzige, ruft RSR es: Länger zu halten bringt nichts
+(*Abwägung im Kampf*, Option B). *Ausgeliefert, und nichts ändert sich?*
 Liest Lumina die XBM-Spalten anders als das Schema (wie bei `XBMPet`, Spalte `Unknown4`), fehlen Schwäche und
 Gegnerliste still; RSR schreibt deshalb beim Betreten, ob es die Daten des Bretts gelesen hat.
 
@@ -544,9 +546,7 @@ Gebiet.
 - *K2, gebaut:* In der Hornwahl nach Lage (B3, unter „Choose the battlehorn by the situation") wird ein bereites Horn im
   Zyklus übersprungen, dessen Begleiter die Schwäche eines kommenden Gegners trifft und keine der Anwesenden. Das gilt
   nur, solange ein anderes, nicht gehaltenes Horn bereit ist; sonst kommt er und ersetzt einen Begleiter draußen.
-  *Offen, mit Preis* (TODO, „Crucible: K2 hält ein Horn nur, solange ein anderes bereit ist“): Gelten soll die Bedingung
-  der *Falsifikation* unter K11 – gehalten, solange ein anderer Begleiter draußen steht oder ein anderes Horn bereit
-  ist. Preis: Tritt der Begleiter draußen ab, ruft RSR den gehaltenen erst dann. Erscheint ein Kommender, dessen
+  Warum nicht länger: „K2 – Horn für spätere Gegner aufheben“, *Abwägung im Kampf*. Erscheint ein Kommender, dessen
   Schwäche ein bereiter Begleiter trifft, wird dieser zuerst gerufen – nach Gefahr (Konzept 01, „B2 – Gefahr zuerst“)
   und dem Aufhalten eines Rudels (Konzept 01, „C1 – Aufhalten zählt als Schutz gegen ein Rudel“). Eine Zeile nennt das
   Halten einmal je Kampf und Horn und den Ruf.

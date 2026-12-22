@@ -39468,6 +39468,19 @@ Schaden einstecken muss. Konzept 21, K8, *Stärkung nur, wo sie wirkt* (Z63); Ko
   fight … is a planned fight“ auf Brett 1 den Endkampf mit „raw damage“, nicht Kampf 3, solange dessen Senke plus
   Trankschwelle unter den LP zu Beginn liegt.
 
+### A1244 · Crucible: K2 hält ein Horn weiter nur, solange ein anderes bereit ist (22.12.2026)
+
+- *Anlass:* TODO „Crucible: K2 hält ein Horn nur, solange ein anderes bereit ist“; das Konzept verlangte das längere
+  Halten, solange ein Begleiter draußen steht.
+- *Messung:* Spur 14. bis 22.12.2026: 28 Rufe gehaltener Begleiter, davon 15 als einziges bereites Horn, rund 18 s nach
+  Kampfbeginn, Einsatz im Median 70 s (übrige 484 Einsätze 19 s). 24 ACT-Mitschnitte, 225 Kämpfe über 20 s: 216
+  Gerufene, 46 davon nie erschienen, die übrigen im Median nach 34 s, drei Viertel bis 62 s.
+- *Ergebnis:* Der gehaltene Begleiter steht mit der gebauten Regel draußen, wenn die Gerufenen kommen. Längeres Halten
+  gewönne nur den Zuschlag auf sein Entfesseln (0,79 × 27 % = 21 %) und verlöre das ganze Entfesseln, wo sie ausbleiben
+  (21 %), dazu die frühere Rückkehr des anderen Horns. Code unverändert; die Konzeptstelle in 21, K2, war falsch und ist
+  berichtigt.
+- *Prüfgrad:* Messung an Spur und Mitschnitten.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
