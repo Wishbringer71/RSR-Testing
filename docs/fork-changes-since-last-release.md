@@ -270,6 +270,8 @@ What this release changes in the fight. For the whole distance from upstream, se
   GCD it costs.
 - In a board's final fight, Final Sting now waits until shortly before the pack falls, so the Vespula fights on until then.
 - The finisher on a pack counts only the enemies that live until your TP are full.
+- A familiar poisoned so badly that it would fall is now sent off before that, so it stays available for the rest of the board; the
+  Beast Potion counts the poison where no other horn is ready.
 
 ## Deep dungeons
 

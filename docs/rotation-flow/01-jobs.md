@@ -3745,6 +3745,42 @@ situation" ordnet die bereiten Hörner nach Lage.
     Begleiters weiter; die Lage tritt also genau ohne Begleiter auf, und ein Fenster später hat der Rückstoß schon
     getroffen oder die Wirkzeit des Gegners geendet. Vor Schadens- und TP-Fähigkeiten geht weiter der Ruf. *Preis:* In
     diesen Lagen kommt der nächste Begleiter ein Fenster später.
+- *B7 – Der Begleiter geht, bevor ihn Schaden über Zeit fällt* (A1263; meine Ableitung aus „Sicherheit vor Schaden“):
+  - *Gilt:* Nehmen die Ticks des laufenden Schadens über Zeit dem Begleiter alle LP, bevor er später noch fort wäre –
+    gerechnet über einen GCD bis zum nächsten Webfenster plus die gemessene Abtretzeit (B6) –, geht er jetzt, durch den Scheidenden
+    Schlag oder das Entfesseln, nach dem er abtritt. Ohne die Haltegründe des Zyklus (B6), auch ohne bereites Ersatzhorn
+    und auch, während er dich nach Zähnefletschen deckt: Die Deckung endete wenige Sekunden später mit seinem Fall. Nur
+    zwei Dinge gehen vor: eine bereite Dressur, die dich in der Gefahr heilt oder deine Angreifer stoppt, und seine
+    Deckung, solange du an deiner LP-Grenze stehst (Konzept 21, K9 Regel 1).
+  - *Gemessen* (alle Mitschnitte bis 22.12.2026, Bretter 1 bis 5): 717 gerufene Begleiter, 12 gefallen, 4 davon an
+    Schaden über Zeit, alle am 20. und 21.12. auf Brett 4 (Poison und Toxicosis der Morbol-, Ochu- und Aasbrühen-Kämpfe,
+    rund 80 bis 230 LP alle 3 s). In drei der vier Fälle hatte Provozieren (K9 Regel 2) den Gegner schon weggenommen;
+    gegen das Gift hilft es nicht. Zweimal war ein anderes Horn bereit, und B6 hielt den Schlag, um den Ruf ins Fenster
+    zu legen; darunter fiel der Begleiter. 29 andere gingen höchstens 8 s nach einem Tick und lebten weiter; der
+    früheste kam nach 49 s zurück, ohne Tick (Riesenwurm ging mit 662 LP bei 224 je Tick).
+  - *Über alle 65 Einsätze mit solchen Ticks gerechnet:* Die Regel greift in sechs. Vier davon sind die vier Gefallenen;
+    die zwei übrigen gingen ohnehin 5 und 9 s später im Zyklus, mit einem Tick Rest. Kein Begleiter ginge, der sonst
+    länger gekämpft hätte.
+  - *Warum:* Ein gefallener Begleiter fehlt in jedem weiteren Kampf des Bretts, bis eine Segenshupe ihn zurückholt, und
+    kostet den Bonus dafür, dass keiner fiel; ein abgetretener schlägt zum Abschied noch zu und kommt mit seinen LP
+    wieder. Fort ist er in beiden Fällen, nur wenige Sekunden früher.
+  - *Optionen:* (0) Nullvariante: er fällt. (A) gebaut. (B) Ein fester LP-Anteil, unter dem er geht – ein vergifteter mit
+    vielen LP ginge zu früh, einer mit starkem Gift zu spät. (C) Auch gegen Angriffe: nein, dagegen wirkt Provozieren; nach
+    ihm fiel in der Spur vom 14. bis 22.12. nur einer an einem Angriff (Ausradieren, schon im Wirken, 1.099 LP auf
+    einmal), den auch das Abtreten nicht mehr vermied. (D) Immer zuerst der Heiltrank: Er kostet einen Gegenstand, wo das
+    Abtreten nichts kostet; er bleibt der Weg, wo kein anderes Horn bereit ist (Konzept 21, Gegenstände, Regel 7).
+  - *SWOT:* *Stärke:* Der Schaden ist sicher und auf den Tick genau bekannt, die Regel spekuliert nicht. *Schwäche:* Ein
+    noch nicht verbrauchtes Eins mit der Natur geht verloren, das fällt mit dem Fall ebenso weg; ohne Ersatzhorn
+    greifen die Gegner dich ein paar Sekunden früher an. *Chance:* Das nächste Horn kommt früher. *Bedrohung:* Eine
+    Heilung hätte ihn noch gerettet – von selbst kommt keine: Bei allen 380 gemessenen Ticks lag „LP-Regeneration
+    unwirksam“ auf ihm. Überwiegt klar.
+  - *Falsifikation:* *Kein Defekt:* widerlegt an vier Fällen. *Option falsch:* Das Gift läuft nach dem Abtreten weiter –
+    29 Abgetretene lebten. *Ausgeliefert, und nichts ändert sich:* Der Schlag kann nicht fallen, weil kein Ziel in
+    Reichweite ist; dann fällt er wie bisher. *Annahme:* Während des Abtretens (rund 2,1 s) tickt das Gift weiter; stimmt
+    sie nicht, geht er höchstens einen Tick zu früh.
+  - *Nachsteuerung:* Zeigt die Kaderliste nach dem Abtreten 0 LP, kam der Schlag zu spät; RSR rechnet dann für den Rest
+    der Sitzung einen GCD mehr Vorlauf.
+  - *Ebene:* Begleiter hat nur der Beastmaster; Brett und Außenwelt gleich.
 - Jede Wahl und jeder Wechsel aus Gefahr schreibt eine Zeile ins `DefenseTrace.log`: Horn, Begleiter, Grund.
 - *Zustandszeile* (A489): Sobald sich ändert, was diese Regeln und das Anfreunden lesen, schreibt RSR eine Zeile
   „beastmaster state": Begleiter der drei Hörner, wie RSR sie liest; das Horn draußen; die Optionen

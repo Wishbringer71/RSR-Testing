@@ -217,7 +217,7 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 		}
 
 		// A1238: a healing Trick owed in danger goes before the axes, and before the call below what the enemy sets the time of.
-		if (InCombat && (HealingTrickNow(out act) || BeforeTheCall(out act)))
+		if (InCombat && (HealingTrickNow(out act) || LeaveBeforePoison(out act) || BeforeTheCall(out act)))
 		{
 			return true;
 		}
@@ -1428,10 +1428,12 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 		FollowFamiliarHits(FamiliarLeaving);
 		FollowEnmity();
 		FollowRelief();
+		CheckPoisonRetreat();
 		RetreatBeforeNextFight();
 		if ((UseCrucibleSafetyItems || UseCrucibleDamageItems) && DataCenter.State)
 		{
-			UseCrucibleItems(Service.Config.UseHpPotionsPercent, FamiliarLossAhead(Familiar), FamiliarLossAhead(Familiar, true), UseCrucibleSafetyItems,
+			UseCrucibleItems(Service.Config.UseHpPotionsPercent, FamiliarLossAhead(Familiar),
+				Math.Max(FamiliarLossAhead(Familiar, true), PoisonForPotion), UseCrucibleSafetyItems,
 				UseCrucibleDamageItems);
 		}
 		// A1019: a fallen familiar revived on the board, between fights.

@@ -1955,7 +1955,9 @@ Einsatz über das ganze Brett: „Plätze über das Brett“.
      Begleiter heilt – die Einstellung verspricht „keep you and your familiar alive"): Hält er nicht mehr LP als er bis
      zum nächsten Webfenster verlieren kann – das Maß von K9, *Messung*, über einen GCD Vorlauf: der größte Treffer,
      den er in diesem Kampf nahm, und, solange die Gegner ihn angreifen, sein gemessener Verlust je Sekunde beim Halten
-     (A642) und die Summe der Angreifer (A1218), das Größte –,
+     (A642) und die Summe der Angreifer (A1218), das Größte, und wo kein anderes Horn bereit ist, auch die
+     Ticks des Schadens über Zeit, die ihn fällten, bevor er abtreten kann (A1263; mit bereitem Horn tritt er
+     stattdessen ab: Konzept 01, B7) –,
      vor seinem ersten Treffer im Kampf der größte Einzeltreffer eines Begleiters auf
      diesem Brett (A658), vor jeder Messung unter „Use HP potions below this HP" als Anteil seiner LP, gelesen wie die
      Einstellung sie liest (vorhergesagte Gesundheit, Konzept 03, A641; A1219), der

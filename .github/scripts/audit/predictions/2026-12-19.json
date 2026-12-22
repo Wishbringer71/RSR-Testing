@@ -272,6 +272,13 @@
   "match": "falls in 1?\\d[.,]\\d s"
  },
  {
+  "id": "familiar-leaves-before-poison",
+  "archive": "A1263",
+  "kind": "absent",
+  "situation": "horn poison: ",
+  "match": "horn poison: .+ fell before it was gone"
+ },
+ {
   "id": "bell-follow-up-not-chosen",
   "archive": "A1207",
   "kind": "absent",

@@ -84,6 +84,10 @@ public static partial class Watcher
 			{
 				DotTickTracker.RecordTick(entityId, Environment.TickCount64);
 				DotOnParty.RecordDotTick(entityId, p1, p2);
+				if (p1 == 0)
+				{
+					FamiliarDot.Record(entityId, p2);
+				}
 
 				// Concept 03 (A723): the tick of the one damage over time a member carries is its layer's damage on the party.
 				if (p1 == 0 && p2 != 0 && DotOnParty.TryOnlySource(entityId, out var layer))

@@ -39728,6 +39728,23 @@ Schaden einstecken muss. Konzept 21, K8, *Stärkung nur, wo sie wirkt* (Z63); Ko
 - *Prüfgrad:* Messung, Testprogramm, Compile. Im Kampf sichtbar erst, wenn ein Patch einen Treffer verlegt; deshalb keine
   Vorhersage.
 
+### A1263 · Beastmaster: Ein vergifteter Begleiter tritt ab, bevor das Gift ihn fällt (22.12.2026)
+
+- *Anlass:* Vorhersage `crucible-challenge-saves-familiar` (A1021) an der Spur vom 14. bis 22.12.2026 gescheitert. Sie
+  ist sitzungsweit gefasst (A1058, dort als fehlerhaft benannt); von Hand ausgewertet fielen nach einem Provozieren zu
+  ihrer Rettung vier Begleiter: Schleim, Morbol und Kapgeier an Schaden über Zeit, Salamander an einem schon laufenden
+  Wirken.
+- *Messung:* 717 gerufene Begleiter in allen Mitschnitten, 12 gefallen, 4 davon an Schaden über Zeit (Brett 4, 20. und
+  21.12.). In zwei Fällen war ein anderes Horn bereit, und die Regel zur Ablöse (B6) hielt den Scheidenden Schlag für
+  das nächste Ruffenster zurück.
+- *Folge:* Konzept 01, B7. RSR rechnet die Ticks bis zum Abtreten hoch und schickt ihn vorher fort, ohne die Haltegründe
+  des Zyklus. Der Heiltrank zählt das Gift mit, wo kein anderes Horn bereit ist (Konzept 21, Regel 7).
+- *Nachgerechnet:* 65 Einsätze mit solchen Ticks; die Regel greift in 6, darunter alle vier Gefallenen, und nimmt keinen
+  heraus, der länger gekämpft hätte.
+- *Prüfgrad:* Messung am Mitschnitt, Rechnung, Compile. Im Spiel nicht gelaufen.
+- *Vorhersage:* `familiar-leaves-before-poison`: Nach „before its poison fells it“ steht „was gone with … HP left“, nie
+  „fell before it was gone“.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
