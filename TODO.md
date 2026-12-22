@@ -1543,13 +1543,6 @@ Ort: „Stop casting when the target dies“.
 Nächster Schritt: in seinen Mitschnitten messen, dann Konzept.
 Konzept 18, „Tarnung: Zufallsverzögerungen“.
 
-### Crucible: Schwächezuschlag mit kritischen und gestärkten Treffern gemessen · N
-
-Kritische Treffer und zeitweise Schadensstärkungen gehen in das Verhältnis ein; treffen sie schwache und andere Gegner
-ungleich, verschiebt sich der Zuschlag und damit, welcher Begleiter den langen Einsatz bekommt. Ort: K1, Zuschlag
-gemessen, Gegenthese 3. Nächster Schritt: Konstruktion im Konzept prüfen, dann Code. Konzept 21,
-„K1 bis K3 zur Laufzeit: Zuschlag und Reihenfolge“.
-
 ### Crucible: Verkaufsrückfrage im deutschen Client · N
 
 „Sell and buy“ prüft die Rückfrage des Spiels an einem nur englisch belegten Wortlaut; im deutschen Client hält es

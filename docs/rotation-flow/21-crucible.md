@@ -586,11 +586,13 @@ Gebiet.
     Crucible sie trägt, ist unbelegt). So fallen Stärke und Rang des Begleiters und die Abwehr der Gegner heraus. Die
     Abwehr wiegt: Derselbe Auto-Angriff des Schleims traf die Terrormilbe (Abwehrstufe 2) mit 57, die Seelenlose
     (Abwehrstufe 5) mit 37.
-  - Der Zuschlag ist das Mittel der Verhältnisse, gewichtet nach der kleineren Zahl der Treffer.
-  - *Bis zur ersten Messung auf dem Brett* gilt +27 %: gemessen in seinen Mitschnitten vom 04. und 05.11.2026 an 18
+  - Der Zuschlag ist das Mittel der Verhältnisse, gewichtet nach der kleineren Zahl der Treffer, gehalten gegen den
+    Anfangswert +27 % mit dem Gewicht von 50 Paaren (A1250).
+  - *Der Anfangswert* +27 %: gemessen in seinen Mitschnitten vom 04. und 05.11.2026 an 18
     Paaren gleicher Abwehrstufe, gewichtet 1,271 (Hiebe auf das Pisco-Dämonen-Ebenbild gegen die Knochen +26 bis +30 %,
     Schildansturm als Schlag auf die Knochen gegen das Pisco +28 bis +30 %, Eis der Fliegenfalle auf die Terrormilbe
-    gegen den Oger +26 %; A582). Ein Rückfall, keine Spielangabe; die Messung des Bretts ersetzt ihn.
+    gegen den Oger +26 %; A582). Eine Messung, keine Spielangabe. Über zehn Sitzungen auf drei Brettern (26 Mitschnitte, Stand
+    22.12.2026) lagen die Werte mit vielen Paaren dicht dabei: +26 % (805 Paare), +33 % (408), +24 % (99).
   - Eine Zeile nennt den ersten Messwert je Brett.
   - *Warum neu gefasst* (A582): Auf Brett 1 maß RSR am 05.11.2026 in fünf Kämpfen keinen Zuschlag. Die Äxte galten ohne
     Angriffsart, die Dressuren haben keine feste Potenz, die Auto-Angriffe keine im Text; übrig blieben einige
@@ -612,18 +614,17 @@ Gebiet.
 - *Gegenthese 1 (Abwehr):* Die Abwehr schwacher und anderer Gegner unterscheidet sich und verzerrt den Zuschlag.
   Widerlegt (A582): Verglichen wird nur innerhalb derselben Abwehrstufe; die 18 Paare streuen von 1,21 bis 1,40,
   physisch wie magisch.
-- *Gegenthese 2 (Rückfall):* Der Wert von Brett 1 (Stufe 30) gilt auf anderen Brettern nicht. Unbelegt; die Messung des
-  Bretts ersetzt ihn, sobald eine Aktion einen schwachen und einen gleich gepanzerten anderen Gegner getroffen hat –
-  deine Äxte tun das in jedem Brett, das neben einem hiebschwachen
-  Gegner einen anderen derselben Abwehrstufe führt. Bis dahin verschiebt ein falscher Wert nur,
-  welcher Begleiter den langen Einsatz bekommt und welcher Gegner zuerst fällt; Schutz und Heilung wählt B2 vorher.
+- *Gegenthese 2 (Anfangswert):* Der Wert von Brett 1 (Stufe 30) gilt auf anderen Brettern nicht. Widerlegt für Brett 2,
+  Brett 3 und das Erste Meisterbrett durch die Messung oben. Weicht ein anderes Brett ab, wiegt seine Messung ab 50
+  Paaren mehr als der Anfangswert.
 - *Gegenthese 3 (Störgrößen):* Das Verhältnis gleicht Stärke, Rang und Abwehr aus, nicht was sich zwischen zwei Treffern
   ändert: kritische Treffer und zeitweise Schadensstärkungen (Bestien-Stärkungsmittel +30 %, High Wire +10 bis 15 % je
   Stapel, Guerrilla Tactics +18 %). Treffen sie schwache und andere Gegner ungleich oft, verschieben sie den Zuschlag.
-  Nicht widerlegt. *Offen, mit Preis* (TODO, „Crucible: Schwächezuschlag mit kritischen und gestärkten Treffern
-  gemessen“): Konstruktion: verglichen werden nur Treffer ohne kritischen Treffer und ohne zeitweise Schadensstärkung auf
-  dir oder dem Begleiter. Preis: weniger Paare je Brett, der Rückfall gilt länger; ein falscher Zuschlag verschiebt nur,
-  welcher Begleiter den langen Einsatz bekommt.
+  Zutreffend, aber klein: Ohne kritische und direkte Treffer verfehlte der Wert einer Sitzung den der anderen im Mittel
+  um 6,9 Punkte, mit ihnen um 8,0. Der Fehler kommt aus der Zahl: Sitzungen mit höchstens 16 Paaren maßen +9 bis +27 %.
+  Verworfen: nur Treffer ohne Krit und ohne Stärkung zu vergleichen (kostet rund 60 % der Paare). Gegen den Anfangswert
+  mit 50 Paaren gehalten sinkt der Fehler auf 2,8 Punkte. Preis: Ein Brett mit wirklich anderem Zuschlag wird erst
+  mit vielen Paaren erkannt.
 - *Ausgeliefert, und nichts ändert sich?* Wählen die Hörner und das Ziel ohnehin den Schwächentreffer, ändert der Zuschlag
   nichts. Auf Brett 1 änderte er drei Rufe und eine Hornbelegung („Warum neu gefasst"). Fehlt auf einem Brett jedes gleich gepanzerte
   Paar, bleibt der Rückfall; die Zeile zum ersten Messwert fehlt dann.

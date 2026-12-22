@@ -39548,6 +39548,18 @@ Schaden einstecken muss. Konzept 21, K8, *Stärkung nur, wo sie wirkt* (Z63); Ko
   Abklingzeit, Krit-Stärke und Bewegung*.
 - *Prüfgrad:* Messung mit Bootstrap; −20 % Bewegungstempo bleibt ungemessen (zwei Kämpfe).
 
+### A1250 · Crucible: Schwächezuschlag gegen den Anfangswert gehalten statt nach dem ersten Trefferpaar ersetzt (22.12.2026)
+
+- *Anlass:* TODO „Crucible: Schwächezuschlag mit kritischen und gestärkten Treffern gemessen“.
+- *Messung* (26 ACT-Mitschnitte, zehn Sitzungen mit Paaren): Kritische und direkte Treffer verschieben den Zuschlag kaum
+  (Fehler einer Sitzung gegen die anderen 8,0 Punkte mit, 6,9 ohne sie). Sitzungen mit höchstens 16 Paaren maßen +9 bis
+  +27 %, die mit den meisten +24 bis +33 %. In der Spur galten ab dem ersten Paar 11, 12, 16, 29 oder 35 %.
+- *Behebung:* `WeaknessBonus` hält die Messung gegen +27 % mit dem Gewicht von 50 Paaren (Fehler 2,8 Punkte). Der im TODO
+  vorgesehene Ausschluss kritischer Treffer ist verworfen. Konzept 21, *K1, Zuschlag gemessen*, Gegenthesen 2 und 3.
+- *Prüfgrad:* Messung, Compile, Prüfskripte.
+- *Vorhersage* (von Hand, `DefenseTrace.log`): Die Zeile „a hit on a weakness deals … more, weighed as …“ nennt beim
+  ersten Messwert ein Gewicht zwischen 25 und 29 %.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

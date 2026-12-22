@@ -1433,13 +1433,13 @@
   },
   {
    "file": "RotationSolver/Engine/Helpers/CrucibleBoard.cs",
-   "code": "private const float WeaknessBonusFallback = 0.27f;",
+   "code": "private const float WeaknessBonusStart = 0.27f;",
    "values": [
     "0.27f"
    ],
    "status": "exception",
    "loop": "A582",
-   "reason": "The Crucible's weakness bonus as measured in his ACT logs of 04 and 05.11.2026 (first board): 18 pairs of one action on a weak and an equally armoured other enemy (same PhysResistance or MagResistance grade in XBMBattleDetail), medians of plain hits, weighted 1.271 (range 1.21-1.40, physical and magic alike). No source states the bonus. A fallback from measurement until the board measures its own (WeaknessBonus), not a game value; the measurement replaces it."
+   "reason": "The Crucible's weakness bonus as measured in his ACT logs of 04 and 05.11.2026 (first board): 18 pairs of one action on a weak and an equally armoured other enemy (same PhysResistance or MagResistance grade in XBMBattleDetail), medians of plain hits, weighted 1.271 (range 1.21-1.40, physical and magic alike). No source states the bonus. A start value from measurement, not a game value, held against what the board measures (WeaknessBonus, A1250); over 26 logs the sessions with many pairs measured 24 to 33 %."
   },
   {
    "file": "RotationSolver/Engine/Helpers/CrucibleBoard.cs",
@@ -3302,6 +3302,16 @@
    "status": "exception",
    "loop": "A1248",
    "reason": "Weight of the two start values in fights: over 12 sessions, start value from the other sessions, 8 foretold the rest of a session best of 0, 0.5, 1, 2, 4 and 8 (auto share off by 14.8 points against 17.0 with the own fights alone, player share 5.3 against 6.7)."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/CrucibleBoard.cs",
+   "code": "private const int WeaknessStartPairs = 50;",
+   "values": [
+    "50"
+   ],
+   "status": "exception",
+   "loop": "A1250",
+   "reason": "Weight of the start value in pairs of hits: over ten sessions a session's bonus missed the pooled others by 8.0 points alone, by 5.3, 4.4, 3.6 and 2.8 with 5, 10, 20 and 50 pairs."
   }
  ]
 }

@@ -243,6 +243,8 @@ What this release changes in the fight. For the whole distance from upstream, se
   when a fight begins: Thunder Armor counted for too much, Beastly Knife for too little.
 - **Haste, damage and movement speed on beast gear are weighed steadily from the first fight.** One fight without enemy
   auto-attacks, or with nothing else, swung their worth in the shop to almost nothing or far too much.
+- **How much a weakness counts no longer swings with the first few hits.** A board's first pair of hits set it to anything
+  from 11 to 35 %, and with it which familiar stays out longest; it now starts from the measured 27 %.
 
 ## Deep dungeons
 

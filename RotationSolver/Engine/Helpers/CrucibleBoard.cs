@@ -121,8 +121,13 @@ internal static partial class CrucibleBoard
 	private const int AspectShift = 4;
 
 	// A582: the weakness bonus measured in 18 pairs of enemies of one resistance grade on the
-	// first board, weighted 1.271 -, until this board measures its own. A fallback from measurement, not a game value.
-	private const float WeaknessBonusFallback = 0.27f;
+	// first board, weighted 1.271 -, held against what this board
+	// measures. From measurement, not a game value.
+	private const float WeaknessBonusStart = 0.27f;
+
+	// A1250: the pairs the start value weighs against the board's own. A session with few pairs measured 9 to 27 %, those with
+	// many 24 to 33 %; with 50 a session's value misses the others' by 3 points instead of 8.
+	private const int WeaknessStartPairs = 50;
 	private static readonly Dictionary<byte, HashSet<uint>> _hitElements = [];
 
 	// A586: the familiars' damage by source since RSR loaded - auto-attack, Trick, Tempered Release, the rest (Parting Blow's
@@ -1827,7 +1832,7 @@ internal static partial class CrucibleBoard
 		if (!_bonusTraced && MeasuredWeaknessBonus is { } measured)
 		{
 			_bonusTraced = true;
-			DefenseTrace.Line($"crucible: a hit on a weakness deals {measured:P0} more, first measured on action {action.RowId}");
+			DefenseTrace.Line($"crucible: a hit on a weakness deals {measured.Bonus:P0} more, weighed as {WeaknessBonus:P0}, first measured on action {action.RowId}");
 		}
 	}
 
@@ -3355,17 +3360,29 @@ internal static partial class CrucibleBoard
 	}
 
 	/// <summary>
-	/// K1 (A549, A582): how much more a hit on a weakness deals on this board - measured where this board has measured it,
-	/// else the measured fallback. 0 outside the Crucible.
+	/// K1 (A549, A582): how much more a hit on a weakness deals on this board - what this board has measured, held against the
+	/// start value by the pairs behind it (A1250). 0 outside the Crucible before a measurement.
 	/// </summary>
-	internal static float WeaknessBonus => MeasuredWeaknessBonus ?? (DataCenter.IsInCrucible ? WeaknessBonusFallback : 0f);
+	internal static float WeaknessBonus
+	{
+		get
+		{
+			if (MeasuredWeaknessBonus is not { } measured)
+			{
+				return DataCenter.IsInCrucible ? WeaknessBonusStart : 0f;
+			}
+
+			return ((measured.Bonus * measured.Pairs) + (WeaknessBonusStart * WeaknessStartPairs))
+				/ (measured.Pairs + WeaknessStartPairs);
+		}
+	}
 
 	/// <summary>
 	/// K1 (A549, A582): the weakness bonus measured in this area - per action and resistance grade that hit both a weakness
 	/// and an enemy of that grade without it, the mean damage per potency on the weakness against the rest, weighted by the
-	/// smaller of the two counts; null until one has.
+	/// smaller of the two counts, and that weight in all, the pairs behind it; null until one has.
 	/// </summary>
-	internal static float? MeasuredWeaknessBonus
+	internal static (float Bonus, int Pairs)? MeasuredWeaknessBonus
 	{
 		get
 		{
@@ -3375,7 +3392,7 @@ internal static partial class CrucibleBoard
 			}
 
 			double weighted = 0d;
-			double weights = 0d;
+			var pairs = 0;
 			foreach (var (_, sums) in _perPotency)
 			{
 				if (sums.WeakHits == 0 || sums.OtherHits == 0 || sums.Other <= 0d)
@@ -3386,10 +3403,10 @@ internal static partial class CrucibleBoard
 				var ratio = sums.Weak / sums.WeakHits / (sums.Other / sums.OtherHits);
 				var weight = Math.Min(sums.WeakHits, sums.OtherHits);
 				weighted += ratio * weight;
-				weights += weight;
+				pairs += weight;
 			}
 
-			return weights > 0d ? Math.Max(0f, (float)(weighted / weights) - 1f) : null;
+			return pairs > 0 ? (Math.Max(0f, (float)(weighted / pairs) - 1f), pairs) : null;
 		}
 	}
 
