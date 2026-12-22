@@ -39333,6 +39333,21 @@ Schaden einstecken muss. Konzept 21, K8, *Stärkung nur, wo sie wirkt* (Z63); Ko
 - *Vorhersage (von Hand):* Zwischen „crucible score: items kept for …“ und „items go again“ steht kein Einsatz mit „against
   blindness“; nicht wirksam wäre ein solcher Einsatz dort.
 
+### A1235 · Crucible: Horn der Rückkehr unter einem Gegenstandsbonus nur, wo die Sicherheit am Gefallenen hängt (22.12.2026)
+
+- *Anlass:* TODO „Crucible: Horn der Rückkehr verwirkt Sparsamkeit ohne Abwägung“.
+- *Befund am Code:* `ReviveFallenFamiliar` fragte nur, ob ein Begleiter gefallen ist und ein Horn im Inventar liegt; der
+  Einsatz kostete Sparsamkeit (750), bei zehn gehaltenen Gegenständen auch Sammelleidenschaft (1.000).
+- *Behebung:* `ReviveGoes`: unter einem Bonus und mit getragenem Weg nur für einen Heiler aus dem Plan des Endkampfs oder
+  wenn weniger Begleiter leben, als es Hörner gibt. Laden, Schatz und Beute nehmen das Horn nur, wo es dann auch ginge. Der
+  Heiler wird beim Fall vermerkt (`_fallenHealers`), weil der nächste Plan ihn nicht mehr nennt. Konzept 21, „Horn der
+  Rückkehr“, Regeln 1 und 2.
+- *Gemessen:* ein gefallener Begleiter in den Spuren bis 16.12.2026 (Fliegenfalle), dort ohne Horn.
+- *Prüfgrad:* Compile, Prüfskripte; Laufzeit offen.
+- *Vorhersage:* Die Spur nennt unter stehendem Bonus „crucible horn: kept from …“ oder, für einen Heiler oder ein zu
+  kleines Team, „crucible horn: used on …“; nicht wirksam wäre „used on“ für einen Schadensbegleiter, während „items kept
+  for …“ gilt. Von Hand zu prüfen, weil die Lage aus zwei Zeilen besteht.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

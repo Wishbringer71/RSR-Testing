@@ -294,14 +294,6 @@ Ort: Verzögerung der Reinigung.
 Nächster Schritt: Loop zur Konstruktion im Konzept, dann Code.
 Konzept 18, „Tarnung: Zufallsverzögerungen“.
 
-### Crucible: Horn der Rückkehr verwirkt Sparsamkeit ohne Abwägung · N
-
-Fällt ein Schadensbegleiter, während Sparsamkeit steht und der Weg getragen ist, belebt RSR ihn mit dem Horn und
-verliert 750 Punkte, ohne dass die Sicherheit steigt.
-Ort: Nutzung des Horns außerhalb eines Kampfs (Horn der Rückkehr, Regel 1).
-Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
-Konzept 21, „Horn der Rückkehr“.
-
 ### Masked Carnivale: Immunitätssperre sperrt Spucksardine gegen stichimmune Gegner · N
 
 Mit der Immunitätssperre (ab Werk an) unterbricht RSR Golden Tongue der Schleime auf Stufe 2 und Guimauves auf Stufe 9

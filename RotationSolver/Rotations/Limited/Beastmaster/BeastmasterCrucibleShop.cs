@@ -1376,7 +1376,8 @@ public partial class BeastmasterRotation
 		}
 
 		// A1019: a fallen familiar back, first after a second life - it misses every fight left without the horn.
-		if (!deathCoverOnly && FallenFamiliars() is { Count: > 0 } down)
+		// A1235: not one that would stay unused for the item bonus (ReviveGoes).
+		if (!deathCoverOnly && FallenFamiliars() is { Count: > 0 } down && Player is { } buyer && ReviveGoes(buyer, down[0]))
 		{
 			var hornHeld = false;
 			foreach (var id in heldItems)

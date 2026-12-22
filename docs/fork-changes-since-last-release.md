@@ -209,6 +209,9 @@ What this release changes in the fight. For the whole distance from upstream, se
 - **Eye drops no longer cost the score's item bonus for nothing.** Blind only lowers your accuracy; while an item bonus
   stands and you carry the way, the drops stay. Below your potion line they heal a quarter of your HP while Blind stands,
   and an antidote does while Poison stands, so that cure now goes before a healing item that still works later.
+- **A Blessed Horn no longer costs the item bonus for a familiar the team replaces.** While an item bonus stands and you
+  carry the way, the horn goes only to a healer of the final fight or when fewer familiars stand than there are horns.
+  The shop and the treasure offer it on the same terms.
 
 ## Deep dungeons
 

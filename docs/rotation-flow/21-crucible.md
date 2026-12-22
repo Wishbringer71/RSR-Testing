@@ -4630,17 +4630,25 @@ seine Heiler fallen.
      Zuerst einer aus dem Plan des Endkampfs, dann der nächste in der Reihenfolge des Teams.
      - Selbstprüfung: Ist das Horn nach einer Sekunde noch im Platz, gilt der Versuch als abgewiesen. RSR versucht es
        für diesen Begleiter im Lauf nicht noch einmal und schreibt es in die Spur.
-     - Eine Bedingung zu den Gegenstandsboni hat die Nutzung nicht: Das Horn ist ein Bändigerutensil (`XBMItem` 96,
-       Typ „Crucible Item“), seine Nutzung verwirkt Sparsamkeit („Das Brett abschließen, ohne ein Bändigerutensil zu
-       benutzen“, `XBMScoreBonus` 15) und nimmt einen der zehn Gegenstände für Sammelleidenschaft; Regel 3 hält das
-       Horn dagegen, solange Sparsamkeit steht. *Offen, mit Preis* (TODO, „Crucible: Horn der Rückkehr verwirkt
-       Sparsamkeit ohne Abwägung“): Konstruktion: Solange ein Gegenstandsbonus gehalten wird, geht das Horn nach dem
-       Grundsatz von K15 nur, wo der Lauf ohne den Begleiter nicht sicher ist – er ist im Plan des Endkampfs Heiler,
-       und der schwächste Endkampfheiler übersteht ohne ihn keinen Einsatz, oder der Weg ist ohne ihn nicht getragen;
-       sonst bleibt es liegen. Preis: Ein gefallener Schadensbegleiter fehlt für den Rest des Bretts, und die Kämpfe
-       dauern länger.
+     - *Unter einem Gegenstandsbonus* (A1235): Das Horn ist ein Bändigerutensil (`XBMItem` 96, Typ „Crucible Item“); seine
+       Nutzung verwirkt Sparsamkeit (750) und nimmt einen der zehn Gegenstände für Sammelleidenschaft (1.000). Solange ein
+       Gegenstandsbonus steht und er den Weg bis einschließlich Endkampf trägt, geht das Horn deshalb nur, wo der Fall die
+       Grundlage dieses Tests nimmt: Der Gefallene war im Plan des Endkampfs Heiler – die gelernten Verluste enthalten
+       seine Heilung –, oder es leben weniger Begleiter, als es Hörner gibt – ein Horn bliebe leer, solange die anderen
+       abklingen. Sonst bleibt es liegen, und das Team ruft den nächsten statt des Gefallenen. Trägt er den Weg nicht
+       mehr oder ist der Bonus gefallen, geht es beim nächsten Halt auf dem Brett; geprüft wird je Bild.
+       *Optionen:* (0) immer beleben – 750 bis 1.750 Punkte für einen Schadensbegleiter, den das Team ersetzt. (A) unter
+       dem Bonus nie – ein gefallener Heiler fehlte im Endkampf, dem schwersten Kampf des Bretts, während der Test ihn
+       noch mitrechnet. (B) nur, wenn kein anderer Endkampfheiler mehr einen Einsatz hätte – verworfen: Was der Ersatz
+       heilt, ist an diesem Brett nicht gemessen. (C) gewählt.
+       *Bilanz:* Besser: Der Bonus bleibt, wo die Sicherheit nicht am Gefallenen hängt. Schlechter: Der Ersatz macht
+       weniger Schaden, die Kämpfe dauern länger. Wird der Weg dadurch zu schwer, hebt der Test die Sperre auf.
+       *Falsifikation:* Kein Defekt? Widerlegt am Code – die Nutzung fragte nur nach dem Gefallenen. Option falsch? „Keine
+       Verluste“ sinkt mit dem Fall von 1.000 auf 750, ob mit Horn oder ohne; ob die Belebung das zurücknimmt, ist
+       unbelegt. Ausgeliefert, und nichts ändert sich? Bis zum 16.12.2026 fiel in seinen Spuren ein Begleiter; der Fall
+       ist selten, und nur ein Lauf mit Horn und stehendem Bonus zeigt die Zeile „crucible horn: kept …“.
   2. *Kauf und Schatz:* Ist ein Begleiter des Teams gefallen und hält der Lauf kein Horn, nimmt der Laden das Horn als
-     erstes nach einem zweiten Leben, nicht, solange Geizhals steht und du den Weg trägst (K15); der Schatz und die Beute ebenso als erstes nach einem zweiten Leben, ohne diesen Vorbehalt, weil sie keine Marken kosten (dieselbe Rangfolge, `RankOffers`). Grund für das zweite Leben zuerst: Deine LP sind der Lauf, ein gefallener Begleiter ist ein Horn. Preis: Bietet ein Schatz beides und hält der Lauf kein zweites Leben, kommt der Begleiter erst mit dem nächsten Angebot eines Horns zurück und fehlt bis dahin in jedem Kampf.
+     erstes nach einem zweiten Leben, nicht, solange Geizhals steht und du den Weg trägst (K15), und nicht, solange Regel 1 es wegen eines Gegenstandsbonus nicht nutzte – 300 Marken lägen dann ungenutzt im Inventar; der Schatz und die Beute ebenso als erstes nach einem zweiten Leben, ohne den Vorbehalt zu Geizhals, weil sie keine Marken kosten (dieselbe Rangfolge, `RankOffers`); hält Regel 1 das Horn zurück, geht dort der nächste Gegenstand vor. Grund für das zweite Leben zuerst: Deine LP sind der Lauf, ein gefallener Begleiter ist ein Horn. Preis: Bietet ein Schatz beides und hält der Lauf kein zweites Leben, kommt der Begleiter erst mit dem nächsten Angebot eines Horns zurück und fehlt bis dahin in jedem Kampf.
   3. *Halten und Verkaufen:* Gehalten wird das Horn, solange ein Begleiter gefallen ist oder vor dem Endkampf noch ein
      Kampf liegt, in dem einer fallen kann. Im letzten Laden ohne gefallenen Begleiter kann es nichts mehr bewirken:
      Es hat dann den Wert 0 und geht mit dem verkaufbaren Vorrat – den Stücken ohne Nutzen auf dem restlichen Weg

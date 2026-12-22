@@ -13,6 +13,11 @@ public partial class BeastmasterRotation
 	// The familiars of this run that fell in a use and were not revived since; those the game refused the horn for.
 	private static readonly HashSet<BeastmasterPet> _fallen = [];
 	private static readonly HashSet<BeastmasterPet> _reviveRefused = [];
+
+	// A1235: those of them that healed or protected in the final fight's plan when they fell - the plan is made anew without
+	// them at the next horn screen. The familiar the horn was last kept from, so the trace says it once.
+	private static readonly HashSet<BeastmasterPet> _fallenHealers = [];
+	private static BeastmasterPet _reviveKept = BeastmasterPet.None;
 	private static int _fallenRun = -1;
 
 	// The last use of a horn - its slot, item and familiar, and when - until its slot shows another item.
@@ -29,6 +34,11 @@ public partial class BeastmasterRotation
 		if (pet != BeastmasterPet.None && _fallen.Add(pet))
 		{
 			CrucibleBoard.RecordFamiliarFall();
+			if (FinalHealers.Contains(pet))
+			{
+				_ = _fallenHealers.Add(pet);
+			}
+
 			DefenseTrace.Line($"crucible horn: {pet} fell - it misses every fight left until a Blessed Horn revives it");
 		}
 	}
@@ -40,7 +50,39 @@ public partial class BeastmasterRotation
 			_fallenRun = CrucibleBoard.Run;
 			_fallen.Clear();
 			_reviveRefused.Clear();
+			_fallenHealers.Clear();
+			_reviveKept = BeastmasterPet.None;
 		}
+	}
+
+	/// <summary>
+	/// A1235 (concept 21, "Horn der Rückkehr", rule 1): whether a horn goes to <paramref name="pet"/>. Its use costs the item
+	/// bonus of the score, so while one stands and the player carries the way to the final fight, only a fall that takes the
+	/// ground from that weighing frees it: a healer of the final fight, whose healing the learned losses contain, or fewer
+	/// familiars alive than there are horns.
+	/// </summary>
+	private static bool ReviveGoes(IBattleChara player, BeastmasterPet pet)
+		=> !KeepsNoItemBonus(player) || _fallenHealers.Contains(pet) || FinalHealers.Contains(pet) || TeamAlive() < ThreeHorns.Length;
+
+	private static unsafe int TeamAlive()
+	{
+		var party = AgentXBMPetParty.Instance();
+		if (party == null)
+		{
+			return 0;
+		}
+
+		var alive = 0;
+		var down = FallenFamiliars();
+		foreach (var member in party->SelectedPets.AsSpan())
+		{
+			if (member.PetId != 0 && !down.Contains((BeastmasterPet)member.PetId))
+			{
+				alive++;
+			}
+		}
+
+		return alive;
 	}
 
 	/// <summary>
@@ -78,7 +120,7 @@ public partial class BeastmasterRotation
 	/// </summary>
 	internal static unsafe void ReviveFallenFamiliar()
 	{
-		if (!DataCenter.IsInCrucible || CrucibleBoard.Fight != 0 || CrucibleBoard.FinalFightOver || Player is not { IsDead: false })
+		if (!DataCenter.IsInCrucible || CrucibleBoard.Fight != 0 || CrucibleBoard.FinalFightOver || Player is not { IsDead: false } player)
 		{
 			return;
 		}
@@ -97,6 +139,7 @@ public partial class BeastmasterRotation
 			if (crucible->Inventory[_reviveTried.Slot].ItemId != _reviveTried.Item)
 			{
 				_ = _fallen.Remove(_reviveTried.Pet);
+				_ = _fallenHealers.Remove(_reviveTried.Pet);
 				DefenseTrace.Line($"crucible horn: revived {_reviveTried.Pet} - the horn is gone from slot {_reviveTried.Slot}");
 			}
 			else if ((DateTime.Now - _reviveTried.At).TotalSeconds < ReviveAnswerSeconds)
@@ -134,6 +177,18 @@ public partial class BeastmasterRotation
 				continue;
 			}
 
+			if (!ReviveGoes(player, pet))
+			{
+				if (_reviveKept != pet)
+				{
+					_reviveKept = pet;
+					DefenseTrace.Line($"crucible horn: kept from {pet}, fallen in this run - its use costs {ItemBonusPointsAtStake} points, you "
+						+ $"carry the way and {TeamAlive()} familiars stand");
+				}
+
+				continue;
+			}
+
 			_reviveTried = (slot, crucible->Inventory[slot].ItemId, pet, DateTime.Now);
 			crucible->UseItem((uint)slot, (int)pet);
 			DefenseTrace.Line($"crucible horn: used on {pet}, fallen in this run{(FinalTeam.Contains(pet) ? ", in the final fight's plan" : string.Empty)}");
@@ -147,6 +202,11 @@ public partial class BeastmasterRotation
 		var down = FallenFamiliars();
 		if (down.Count > 0)
 		{
+			if (Player is { } player && !ReviveGoes(player, down[0]))
+			{
+				return $"kept: {down[0]} fell, but a use costs the score's item bonus while you carry the way without it";
+			}
+
 			return $"revives {string.Join(", ", down)}, fallen in this run - used on the board before the next fight";
 		}
 
