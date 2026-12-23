@@ -2391,8 +2391,11 @@ wenn ja: ein Rückwurf, so selten wie ein solcher Gegner im Radius.
 
 ## Flächen, die Gegner treffen, und Gegner, die noch nicht kämpfen
 
-*Was gilt (A826):* Eine Aktion, die Gegner um dich trifft, ist ein Angriff, auch wenn sie dazu heilt: „AoE usage: Off"
-sperrt sie, und „Don't pull new enemies with AoE" lässt sie nicht los, solange ihr Wirkgebiet einen Gegner einschließt,
+*Was gilt (A826, A1425):* Eine Aktion, die Gegner um dich trifft, ist ein Angriff, auch wenn sie dazu heilt. „AoE usage: Off"
+sperrt jede solche Fläche, außer sie heilt auch die Gruppe (Assise, Makrokosmos, Pneuma): Die geht weiter, solange ihr Wirkgebiet
+keinen Gegner einschließt, der noch nicht kämpft, gleich wie „Don't pull new enemies with AoE" steht (in den Tiefen Gewölben nicht, solange ein Mitglied in der kritischen Klasse
+steht). „Don't pull new enemies
+with AoE" lässt jede Fläche nicht los, solange ihr Wirkgebiet einen Gegner einschließt,
 der noch nicht kämpft: der weder ein Ziel hält noch im Kampf steht (das Kampfkennzeichen seiner Figur,
 `ObjectHelper.InCombat`; `DataCenter.NotFightingYet`, für die Flächen, die Zielwahl und die Schlafregel gleich). Eine
 Trainingspuppe kämpft nie „noch nicht“ („Trainingspuppen kämpfen nie und ziehen nichts“). Beides gilt für jede Fläche –
@@ -2474,25 +2477,22 @@ Flächen- und Kegelangriffe wie an einer einzelnen Puppe. *Folge:* Ohne Zanshin 
 Kombo-Schlag sperrte sich gegen den Überlauf – 28 s und 16 s ohne GCD (Konzept 01, SAM,
 „Kenki-Verklemmung, wenn Zanshin bereit ist und nicht gehen kann“, A925).
 
-*Im Kampf:* Mit „AoE usage: Off" kommen Assise und Makrokosmos nicht; ein Weißmagier verliert ihre Heilung und das MP,
-ein Astrologe die gespeicherte Heilung von Makrokosmos – der Preis, den der Schalter nennt. Mit „Don't pull new enemies"
+*Im Kampf:* Mit „AoE usage: Off" gehen Assise, Makrokosmos und Pneuma am Boss wie sonst; steht ein ruhender Gegner in ihrem
+Wirkgebiet, bleiben sie aus. Der Irdische Stern hält es ebenso. Mit „Don't pull new enemies"
 wartet jede Fläche um dich, bis die Gegner in ihrem Wirkgebiet kämpfen; ein Tank, der mit einer Fläche ansammeln will,
 lässt den Schalter aus (ab Werk aus). Einen schlafenden Gegner schützt die Fläche nur, wenn er eine Stopp-Markierung
 trägt oder in den Tiefen Gewölben schläft, solange dort die Schlafoption an ist – gleich, wer ihn schlafen legte
 (Konzept 23, A834, A835). Ohne Markierung weckt Assise auch einen Schlafenden (C209).
 
 *Gegenthese 1 (Assise ist eine Heilung):* Ihr Heilanteil ginge mit der Sperre verloren. Für „Don't pull new enemies"
-widerlegt: Eine Heilung, die einen neuen Pack zieht, kostet mehr LP, als sie bringt. Für „AoE usage: Off" nicht
-widerlegt: Im Bosskampf ohne ruhenden Gegner zieht nichts, und mit „Off" entfallen trotzdem Assise (Heilpotenz 400) und
-Makrokosmos (heilt 50 % des in 15 s erlittenen Schadens und Potenz 200; Wirktexte 3571, 25874, xivapi v2, 16.12.2026).
-Seine Meldung zählt Assise zu den Flächen, die der Schalter abschaltet, und nennt als Zweck, keine neuen Gegner zu
-ziehen.
-*Offen, mit Preis* (TODO, „AoE usage: Off – Heilungen mit Schaden gegen Gruppenheilungen in Konzept 07“): Ein Astrologe
-mit „Off“ verliert Makrokosmos vor einem Raidwide, und die Gruppe nimmt den Schaden ungeheilt. Für den Irdischen Stern
-verwirft derselbe Abschnitt genau das (Optionen, (a)), und Konzept 07 („Unter „Cleave" und „Off" gehen Gruppenheilungen
-und Gruppenminderungen wie unter „Full"“) sagt für Gruppenheilungen das Gegenteil dieser Stelle. Konstruktion: Eine
-Aktion, die Gegner trifft und die Gruppe heilt, geht unter „Off" weiter, wenn ihr Wirkgebiet keinen Gegner einschließt,
-den eine Sperre schützt; sonst den Grund nennen, warum der Preis für Makrokosmos gilt und für den Stern nicht.
+widerlegt: Eine Heilung, die einen neuen Pack zieht, kostet mehr LP, als sie bringt. Für „AoE usage: Off" hält sie, wo kein
+ruhender Gegner getroffen würde (A1425): Dort zieht nichts, und die Sperre kostete Assise (Heilpotenz 400, MP) und Makrokosmos
+(heilt 50 % des in 15 s erlittenen Schadens und Potenz 200; Wirktexte 3571, 25874, xivapi v2, 16.12.2026) vor einem Raidwide. Der
+Text der Einstellung nimmt Heilungen der Gruppe aus, und seine Meldung nennt als Zweck, keine neuen Gegner zu ziehen; die
+Regel oben erfüllt beides.
+*Optionen (A1425):* (0) Sperre wie bei jeder Fläche: Preis wie eben. (a) Heilungen mit Schaden ganz freigeben: Sie zögen neue
+Gegner, der Anlass der Meldung. (b) Gebaut. *Preis:* Wer mit „Off" bewusst jeden Schaden an Nebenzielen vermeidet, etwa damit ein
+kämpfender Gegner nicht fällt, bekommt ihn von diesen drei; Stopp-Markierung, Tötungsregeln und gehaltene Schläfer schützen weiter.
 *Gegenthese 2 (ein Gegner ohne Ziel kämpft doch):* Ein Gegner kann im Kampf kurz kein Ziel halten (Wirken auf den Boden,
 Phasenwechsel), und die Fläche wartete dann. *Widerlegt (A833):* Als „kämpft noch nicht" gilt ein Gegner nur, wenn er
 weder ein Ziel hält noch im Kampf steht (das Kampfkennzeichen seiner Figur, `ObjectHelper.InCombat`) – für die Flächen,
@@ -2508,9 +2508,8 @@ die Zielwahl und die Schlafregel gleich (`DataCenter.NotFightingYet`).
   geht nicht, weil sie als Angriff mindestens einen Gegner verlangt – sie wird in RSRs Rotation nur als Angriff
   gedrückt, die Heilung entgeht nicht.
 - *Übervorsichtig wäre:* einen kämpfenden Gegner ohne Ziel als „kämpft noch nicht“ zu zählen (Gegenthese 2, A833).
-- *Nicht übervorsichtig:* „AoE usage: Off" sperrt Assise ganz – das fragte seine Meldung
-  („zählt nicht zu den aoes, die man ausschalten kann"). Für die Gegnerkontrolle trifft „Don't pull new enemies" genau
-  den Fall; „AoE usage: Off" verzichtet auf jede Fläche. Gegner, die das Spiel aneinander bindet (sie greifen gemeinsam
+- *„AoE usage: Off":* sperrt Assise, sobald sie einen ruhenden Gegner träfe – das fragte seine Meldung
+  („zählt nicht zu den aoes, die man ausschalten kann"). Gegner, die das Spiel aneinander bindet (sie greifen gemeinsam
   an), zieht ein Treffer auf einen von ihnen mit, auch außerhalb der 20 y – das erkennt RSR nicht.
 *Gegenthese 3 (ausgeliefert, und nichts ändert sich):* Der Wirktext einer betroffenen Aktion lautet anders. Für die
 genannten mit „Deals …“ widerlegt am Blatt. Nicht widerlegt für Aktionen mit anderem Wortlaut: Einfaches Finale,
@@ -2544,7 +2543,7 @@ eine Bedingung mehr in der bestehenden Suche.
 ist, etwa beim Heiler statt am Tank vor dem nächsten Rudel; nur wo jeder Punkt zieht, wartet er, und die Heilung trägt
 dann der Rest des Heilers. Ein gezogenes Rudel,
 das auf dem Heiler landet, kostet mehr als ein späterer Stern (Sicherheit vor Schaden). Mit dem Schalter aus gilt die Sperre
-nicht, wie für jede Fläche.
+nicht, wie für jede Fläche, außer unter „AoE usage: Off" (A1425).
 *Gegenthesen:* (1) „Ein Gegner wandert nach dem Legen in den Kreis.“ Abwendbar (A1055): Die Stellare Detonation löst den Stern aus, bevor der Gegner im Kreis ist („Ein Gegner, der in den liegenden Stern läuft“). (2) „Die Stellare Detonation
 zieht.“ Sie löst nur früher aus, was ohnehin explodiert; steht ein ungezogener Gegner schon im Kreis, zieht sie ihn nur
 früher, darum wartet sie dann. (3) Ausgeliefert, und nichts ändert sich: wenn der Wirktext keine Potenz nennt; der
@@ -2682,7 +2681,7 @@ Wirkung auf den Angriff: RSR hebt es nach 0,14 s wieder auf („Use Unhide“), 
 | Sicherheit vor Schaden (CLAUDE.md, „Spielweise“) | Kein Angriff, den ein Rückwurf trifft, solange der Gegner steht; Bannen geht vor Meiden | „Gegner mit Stacheln“ | A571, A588; Daedalus 74659a6 | `DefenseTrace.log`, je gemiedenem Gegner eine Zeile „target: … left alone“ |
 | Nichts, was dich für Schaden aus einer sicheren Position holt (CLAUDE.md, „Spielweise“) | Kein Schlag in eine geschützte Seite, solange ein anderer Gegner erreichbar ist, und nichts mit Abklingzeit oder Leistenkosten; keine Bewegung | „Gegner, die deine Seite pariert“ | A734, A1422; 30 Mitschnitte, 393 Treffer | ACT: Effektart 06 auf Angriffen des Spielers gegen einen Gegner mit Status 680 |
 | Der Text einer Einstellung bindet (`code.md`); Sicherheit vor Schaden | Keine Fläche trifft einen Gegner mit Stacheln, Stopp-Markierung, ein Ei des Zu oder einen, den eine Tötungsregel zurückhält | „Gegner, die keine Fläche treffen darf“ | A572 | ACT: keine Zeile 22 einer Fläche des Spielers trifft einen Gegner mit dem Status der Stacheln (Zeile 26 ohne Zeile 30), mit einem Zielmarker (Zeile 29), ein Ei des Zu oder einen, den eine Tötungsregel zurückhält |
-| Keine neuen Gegner durch Assise (seine Meldung und sein Ziel, 15.11.2026) | „AoE usage: Off“ sperrt jede Fläche, die Gegner trifft; „Don't pull new enemies with AoE“ lässt keine los, die einen Gegner trifft, der noch nicht kämpft | „Flächen, die Gegner treffen, und Gegner, die noch nicht kämpfen“ | A826, A832, A833 | ACT: keine Zeile 22 einer Fläche des Spielers trifft einen Gegner, der vorher weder ein Mitglied traf noch getroffen wurde (Zeilen 21 und 22); ob „AoE usage“ aus war, zeigt der Mitschnitt nicht |
+| Keine neuen Gegner durch Assise (seine Meldung und sein Ziel, 15.11.2026) | „AoE usage: Off“ sperrt jede Fläche, die Gegner trifft, eine mit Gruppenheilung dort, wo sie einen ruhenden Gegner träfe; „Don't pull new enemies with AoE“ lässt keine los, die einen Gegner trifft, der noch nicht kämpft | „Flächen, die Gegner treffen, und Gegner, die noch nicht kämpfen“ | A826, A832, A833, A1425 | ACT: keine Zeile 22 einer Fläche des Spielers trifft einen Gegner, der vorher weder ein Mitglied traf noch getroffen wurde (Zeilen 21 und 22); ob „AoE usage“ aus war, zeigt der Mitschnitt nicht |
 | keine eigene; Daedalus a6d3148 und ac7d09c1 | Kein Irdischer Stern zieht ein Rudel, das noch nicht kämpft | „Eine Fläche, die an anderem Ort Schaden macht“; „Ein Gegner, der in den liegenden Stern läuft“ | A1035, A1055 | `DefenseTrace.log` „earthly star set off early“ und „earthly star went off with an enemy not fighting yet in reach“; Vorhersage `earthly-star-no-pull-after-rule` |
 | Der Text einer Einstellung bindet; seine Einstellung „Previously engaged targets (non-tanks)“ (18.11.2026) | Ein Gegner im Kampf mit dir oder der Gruppe bleibt Ziel, auch ohne eigenes Ziel; keine Fläche trifft einen, den RSR nicht angriffe | „„Previously engaged“ heißt: schon im Kampf mit dir oder der Gruppe“; „Die Einstellung „Engage settings“ gilt auch für Flächen“ | A976, A884 | `DefenseTrace.log` „gcd idle“ mit `NoTarget` (Vorhersage in A976) |
 | Seine Meldungen an der Puppenreihe (19. und 20.11.2026) | Flächen an der Puppenreihe wie an einer Puppe; Einzelzielangriffe nur auf die anvisierte Puppe; kein Stillstand nach dem Fallenlassen | „Trainingspuppen kämpfen nie und ziehen nichts“; „Welche Puppe dein Kampf ist“; „Die Puppe lässt dich fallen“ | A923, A948, A956 | ACT: GCD-Lücken an der Puppe; nächste Aktion binnen eines GCD nach dem Fallenlassen |

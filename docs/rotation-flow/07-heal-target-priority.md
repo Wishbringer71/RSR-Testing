@@ -706,9 +706,9 @@ der Heilschwelle verlangt. Über diesen Zweig fällt sie, sobald im Radius genug
   Konzept 03, „Flächen, die Gegner treffen, und Gegner, die noch nicht kämpfen“, A833). `NoNewHostiles` bleibt deshalb
   eine Regel für Angriffe, auch für den Schadensteil einer Heilung, die Gegner trifft (Assise, Makrokosmos, A826).
 - Die AoE-Einstellung (Full/Cleave/Off) gilt nur Angriffen, seine Lesart (A147): Unter „Cleave" und „Off" gehen
-  Gruppenheilungen und Gruppenminderungen wie unter „Full". Konzept 03, „Flächen, die Gegner treffen, und Gegner, die noch nicht kämpfen“, sperrt dagegen Assise und Makrokosmos unter
-  „Off“, weil sie Gegner treffen; den Abgleich beider Lesarten führt das TODO
-  („AoE usage: Off – Heilungen mit Schaden gegen Gruppenheilungen in Konzept 07“).
+  Gruppenheilungen und Gruppenminderungen wie unter „Full". Assise, Makrokosmos und
+  Pneuma, die auch Gegner treffen, warten unter „Off“ nur, solange sie einen Gegner träfen, der noch nicht kämpft (Konzept 03,
+  „Flächen, die Gegner treffen, und Gegner, die noch nicht kämpfen“, A1425).
 - Ob überhaupt geheilt wird, entscheidet weiter die Flagge. Deren Streuungsbedingung hält die Flagge
   unten, wenn ein einzelner Spieler getroffen ist — für den teuren Flächenzauber eines Heilers richtig,
   kein Defekt (A117).

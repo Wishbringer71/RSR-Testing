@@ -37,16 +37,17 @@ internal static partial class DataCenter
 	/// critical class (a death there ends the run, the pulled enemy comes seconds later), and the one for damage; elsewhere
 	/// "Don't pull new enemies with AoE" (concept 23, "Tiefe Gewölbe: Gegnerkontrolle", A834, A837). The content's own option goes first:
 	/// with both deciding, the general one held a heal back in the very danger the deep dungeon option lets it go.
+	/// A1425: under "AoE usage: Off" a heal that also deals damage goes on, and spares such an enemy whatever these say.
 	/// </summary>
 	internal static bool GuardsAgainstPull(bool healsToo)
 	{
 		if (!IsInDeepDungeons)
 		{
-			return Service.Config.NoNewHostiles;
+			return Service.Config.NoNewHostiles || (healsToo && Service.Config.AoEType == ConfigTypes.AoEType.Off);
 		}
 
 		return healsToo
-			? Service.Config.DeepDungeonNoPullHeals && !DeepDungeonCrowd.PartyInDanger()
+			? (Service.Config.DeepDungeonNoPullHeals || Service.Config.AoEType == ConfigTypes.AoEType.Off) && !DeepDungeonCrowd.PartyInDanger()
 			: Service.Config.DeepDungeonNoPullDamage;
 	}
 

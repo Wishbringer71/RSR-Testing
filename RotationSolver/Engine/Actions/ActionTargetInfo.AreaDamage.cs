@@ -39,6 +39,14 @@ public partial struct ActionTargetInfo
 		return false;
 	}
 
+	/// <summary>
+	/// Concept 03, "Flächen, die Gegner treffen, und Gegner, die noch nicht kämpfen" (A1425): whether "AoE usage: Off" keeps
+	/// this action back - every area attack but one that also heals the party (Assize, Macrocosmos, Pneuma), which goes where
+	/// it hits no enemy that is not fighting yet.
+	/// </summary>
+	private readonly bool BarredByAoEOff
+		=> Service.Config.AoEType == ConfigTypes.AoEType.Off && !action.Setting.IsFriendly && !ActionTooltip.HealsToo(action.ID);
+
 	private readonly bool PullsAround(IBattleChara centre, bool aroundPlayer)
 	{
 		var healsToo = ActionTooltip.HealsToo(action.ID);

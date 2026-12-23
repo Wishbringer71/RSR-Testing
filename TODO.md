@@ -236,13 +236,6 @@ Wechselt die Ersatzrotation, liest eine andere Rotation die Werte unter dem leer
 Benediktion-Schwelle), ohne Spurzeile. Nächster Schritt: Loop zum Schreiben unter dem vollen Typnamen. Konzept 03,
 „Jede Rotation ihre eigenen Werte“.
 
-### AoE usage: Off – Heilungen mit Schaden gegen Gruppenheilungen in Konzept 07 · N
-
-Mit „AoE usage: Off“ entfallen Assise und Makrokosmos auch im Bosskampf ohne ruhenden Gegner; Konzept 07 lässt
-Gruppenheilungen unter „Off“ zu, Konzept 03 sperrt diese. Nächster Schritt: Loop zur Konstruktion „geht weiter, wenn
-das Wirkgebiet keinen geschützten Gegner einschließt“, beide Konzepte angleichen. Konzept 03, „Flächen, die Gegner
-treffen, und Gegner, die noch nicht kämpfen“; Konzept 07, „Flächenheilungen um den Wirkenden messen den Bedarf an den Getroffenen“.
-
 ### Dragoon: Piercing Talon im Opener für ein Ziel, das vor dem Pull nicht erreichbar ist · N
 
 Ein Ziel, das erst mit dem Pull anwählbar wird, trifft der Dragoon erst nach dem Weg zu Fuß; The Balance führt dafür

@@ -67,7 +67,7 @@ public partial struct ActionTargetInfo
 
 		if (Range == 0 && EffectRange > 0 && !IsSingleTarget && !IsTargetArea && !action.Setting.IsFriendly)
 		{
-			if (Service.Config.AoEType == AoEType.Off)
+			if (BarredByAoEOff)
 			{
 				return null;
 			}
@@ -204,7 +204,7 @@ public partial struct ActionTargetInfo
 			return null;
 		}
 
-		if (!action.Setting.IsFriendly && Service.Config.AoEType == AoEType.Off && !IsSingleTarget)
+		if (BarredByAoEOff && !IsSingleTarget)
 		{
 			return null;
 		}

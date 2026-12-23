@@ -481,7 +481,6 @@
   "From Clipboard": "クリップボードから",
   "From Self": "自分から",
   "Full target usage": "全員を対象に使う",
-  "Full: Use all available AoE actions.\nCleave: Use only AoE actions that need just one target, such as cleaves.\nOff: Do not use any AoE actions.\nAttacks only: heals and other actions on the party are not affected.": "Full：使用可能なAoEをすべて使います。\nCleave：前方範囲など、対象が1体でも使えるAoEだけを使います。\nOff：AoEを一切使いません。\n対象は攻撃だけです。回復など、パーティへのアクションには影響しません。",
   "Futures Rewritten (Ultimate) - Crystal of Darkness logic": "絶もうひとつの未来 - Crystal of Darknessのロジック",
   "GCD bar height": "GCDバーの高さ",
   "GCDs left on the DoT or status when it is reapplied": "DoTやステータスを更新するときの残りGCD数",
@@ -2770,5 +2769,6 @@
   "Predicted mitigation held for the small cast it came with, this session: {0} action(s); no longer held after a larger hit: {1}": "予測による軽減を、予測と同時に始まった小さな詠唱のために待ったアクション（このセッション）：{0}件、より大きな攻撃を受けて待つのをやめたもの：{1}件",
   "In a fight: as White Mage or Astrologian, a heal over time goes on whoever an enemy's damage over time would take below the heal threshold.\nThe strength of each damage over time is learned per area; announced hits of known size count too.\nOff: heals over time follow the thresholds alone.": "実戦での動作：白魔道士または占星術師のとき、敵のDoTで回復のしきい値を下回る見込みのメンバーにHoTを使います。\n各DoTの強さをエリアごとに学習し、威力が判明している予告攻撃も計算に含めます。\nオフ：HoTもしきい値だけに従います。",
   "In a fight: before RSR moves you with an action, it asks BossModReborn for danger zones, and the game and vnavmesh for the floor.\nA jump into a zone or over an abyss stays out.\nOff: it jumps unchecked.": "実戦での動作：RSRがアクションで自分を移動させる前に、BossModRebornの危険範囲と、ゲーム本体およびvnavmeshの床を確認します。\n危険範囲の中や奈落へは飛び込みません。\nオフ：確認せずに飛び込みます。",
-  "In a fight: actions that turn you wait while you march and just before a march order, throw or attack along your facing ends.\nRSR does not turn you. Unless BossMod's AI moves you, the wait starts one GCD earlier, so you have time to turn.\nOff: such actions turn you as usual.": "戦闘中：強制移動の間と、移動命令、または向いている方向への吹き飛ばしや攻撃が切れる直前は、向きを変えるアクションを待機します。\nRSRが向きを変えることはありません。BossModのAIが移動させている場合を除き、向きを直す時間を取るため、待機は1GCD早く始まります。\nオフ：これらのアクションは通常どおり向きを変えます。"
+  "In a fight: actions that turn you wait while you march and just before a march order, throw or attack along your facing ends.\nRSR does not turn you. Unless BossMod's AI moves you, the wait starts one GCD earlier, so you have time to turn.\nOff: such actions turn you as usual.": "戦闘中：強制移動の間と、移動命令、または向いている方向への吹き飛ばしや攻撃が切れる直前は、向きを変えるアクションを待機します。\nRSRが向きを変えることはありません。BossModのAIが移動させている場合を除き、向きを直す時間を取るため、待機は1GCD早く始まります。\nオフ：これらのアクションは通常どおり向きを変えます。",
+  "Full: Use all available AoE actions.\nCleave: Use only AoE actions that need just one target, such as cleaves.\nOff: Do not use any AoE actions.\nAttacks only: heals and other actions on the party are not affected. With Off, a heal that also deals damage spares enemies that are not fighting yet.": "Full：使用可能なAoEをすべて使います。\nCleave：前方範囲など、対象が1体でも使えるAoEだけを使います。\nOff：AoEを一切使いません。\n対象は攻撃だけです。回復など、パーティへのアクションには影響しません。Offのとき、ダメージも与える回復は、まだ戦っていない敵を巻き込みません。"
 }

@@ -34,7 +34,7 @@ public partial struct ActionTargetInfo
 			yield break;
 		}
 
-		if (!action.Setting.IsFriendly && Service.Config.AoEType == AoEType.Off)
+		if (BarredByAoEOff)
 		{
 			yield break;
 		}

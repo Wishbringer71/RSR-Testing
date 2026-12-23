@@ -105,6 +105,7 @@ recorded cases his own attacks brought most of the healing Walking Dead asks for
   and the hit together would take below the heal threshold gets the heal over time before the hit instead of after it.
 - Party mitigation takes turns only on small area attacks. Before one that takes 25 % of max HP or more, as measured, every ready
   tool goes out: White Mage, Astrologian and the tanks no longer hold the second one back. Scholar and Sage now take turns too.
+- "AoE usage: Off" no longer keeps Assize, Macrocosmos and Pneuma back in a boss fight: they heal the party and go, as long as they would hit no enemy that is not fighting yet - also with "Don't pull new enemies with AoE" off. Earthly Star spares such enemies there too.
 
 ## White Mage
 

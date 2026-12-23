@@ -481,7 +481,6 @@
   "From Clipboard": "從剪貼簿",
   "From Self": "來自自己",
   "Full target usage": "可用於所有目標",
-  "Full: Use all available AoE actions.\nCleave: Use only AoE actions that need just one target, such as cleaves.\nOff: Do not use any AoE actions.\nAttacks only: heals and other actions on the party are not affected.": "完整：使用所有可用的 AoE 技能。\n順劈：只使用僅需一個目標的 AoE 技能，例如順劈類。\n關閉：不使用任何 AoE 技能。\n僅限攻擊：治療與其他對小隊使用的技能不受影響。",
   "Futures Rewritten (Ultimate) - Crystal of Darkness logic": "Futures Rewritten (Ultimate) - Crystal of Darkness 邏輯",
   "GCD bar height": "GCD 進度條高度",
   "GCDs left on the DoT or status when it is reapplied": "重新施加時，DoT 或狀態剩餘的 GCD 數",
@@ -2770,5 +2769,6 @@
   "Predicted mitigation held for the small cast it came with, this session: {0} action(s); no longer held after a larger hit: {1}": "為與預測同時開始的輕微詠唱而保留減傷，本次連線：{0} 個技能；受到更重的攻擊後不再保留：{1}",
   "In a fight: as White Mage or Astrologian, a heal over time goes on whoever an enemy's damage over time would take below the heal threshold.\nThe strength of each damage over time is learned per area; announced hits of known size count too.\nOff: heals over time follow the thresholds alone.": "戰鬥中：你是白魔道士或占星術師時，若敵人的 DoT 會讓某人降到治療門檻以下，就對他使用 HoT。\n每種 DoT 的強度會依區域學習；已知威力的預告攻擊也會計入。\n關閉：HoT 只依門檻使用。",
   "In a fight: before RSR moves you with an action, it asks BossModReborn for danger zones, and the game and vnavmesh for the floor.\nA jump into a zone or over an abyss stays out.\nOff: it jumps unchecked.": "戰鬥中：RSR 在用技能移動你之前，會向 BossModReborn 查詢危險區域，並向遊戲本身與 vnavmesh 查詢地面。\n會跳進危險區域或跳到深淵上方時不使用。\n關閉：不檢查就跳。",
-  "In a fight: actions that turn you wait while you march and just before a march order, throw or attack along your facing ends.\nRSR does not turn you. Unless BossMod's AI moves you, the wait starts one GCD earlier, so you have time to turn.\nOff: such actions turn you as usual.": "戰鬥中：強制移動期間，以及移動命令、朝面向方向的擊飛或攻擊即將到時前，會使你轉向的技能將等待。\nRSR 不會替你轉向。除非由 BossMod 的 AI 移動你，否則會提前一個 GCD 開始等待，讓你有時間轉向。\n關閉：此類技能照常使你轉向。"
+  "In a fight: actions that turn you wait while you march and just before a march order, throw or attack along your facing ends.\nRSR does not turn you. Unless BossMod's AI moves you, the wait starts one GCD earlier, so you have time to turn.\nOff: such actions turn you as usual.": "戰鬥中：強制移動期間，以及移動命令、朝面向方向的擊飛或攻擊即將到時前，會使你轉向的技能將等待。\nRSR 不會替你轉向。除非由 BossMod 的 AI 移動你，否則會提前一個 GCD 開始等待，讓你有時間轉向。\n關閉：此類技能照常使你轉向。",
+  "Full: Use all available AoE actions.\nCleave: Use only AoE actions that need just one target, such as cleaves.\nOff: Do not use any AoE actions.\nAttacks only: heals and other actions on the party are not affected. With Off, a heal that also deals damage spares enemies that are not fighting yet.": "完整：使用所有可用的 AoE 技能。\n順劈：只使用僅需一個目標的 AoE 技能，例如順劈類。\n關閉：不使用任何 AoE 技能。\n僅限攻擊：治療與其他對小隊使用的技能不受影響。關閉時，附帶傷害的治療會避開尚未進入戰鬥的敵人。"
 }

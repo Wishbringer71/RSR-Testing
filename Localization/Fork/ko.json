@@ -481,7 +481,6 @@
   "From Clipboard": "클립보드에서",
   "From Self": "자신이 건 것",
   "Full target usage": "모든 대상에게 사용",
-  "Full: Use all available AoE actions.\nCleave: Use only AoE actions that need just one target, such as cleaves.\nOff: Do not use any AoE actions.\nAttacks only: heals and other actions on the party are not affected.": "Full: 사용 가능한 모든 AoE 기술을 사용합니다.\nCleave: 부채꼴 공격처럼 대상 하나만 있으면 되는 AoE 기술만 사용합니다.\nOff: AoE 기술을 사용하지 않습니다.\n공격에만 적용: 회복 등 파티에 쓰는 기술에는 영향을 주지 않습니다.",
   "Futures Rewritten (Ultimate) - Crystal of Darkness logic": "절 또 하나의 미래 - 어둠의 수정 로직",
   "GCD bar height": "GCD 막대 높이",
   "GCDs left on the DoT or status when it is reapplied": "DoT나 상태 효과를 다시 걸 때 남아 있는 GCD 수",
@@ -2770,5 +2769,6 @@
   "Predicted mitigation held for the small cast it came with, this session: {0} action(s); no longer held after a larger hit: {1}": "예측과 함께 시작된 약한 시전 때문에 피해 감소 기술을 미룸, 이번 세션: 기술 {0}개, 더 강한 공격 이후 더는 미루지 않음: {1}개",
   "In a fight: as White Mage or Astrologian, a heal over time goes on whoever an enemy's damage over time would take below the heal threshold.\nThe strength of each damage over time is learned per area; announced hits of known size count too.\nOff: heals over time follow the thresholds alone.": "전투 중: 백마도사나 점성술사로서, 적의 DoT 때문에 회복 기준 아래로 떨어질 파티원에게 HoT를 사용합니다.\n각 DoT의 세기는 지역별로 학습하며, 위력이 알려진 예고 공격도 함께 계산합니다.\n꺼짐: HoT는 기준만 따릅니다.",
   "In a fight: before RSR moves you with an action, it asks BossModReborn for danger zones, and the game and vnavmesh for the floor.\nA jump into a zone or over an abyss stays out.\nOff: it jumps unchecked.": "전투 중: RSR이 기술로 자신을 이동시키기 전에 BossModReborn의 위험 구역과 게임 및 vnavmesh의 지면을 확인합니다.\n위험 구역이나 낭떠러지로 뛰어드는 기술은 사용하지 않습니다.\n꺼짐: 확인 없이 뛰어듭니다.",
-  "In a fight: actions that turn you wait while you march and just before a march order, throw or attack along your facing ends.\nRSR does not turn you. Unless BossMod's AI moves you, the wait starts one GCD earlier, so you have time to turn.\nOff: such actions turn you as usual.": "전투 중: 강제 이동 중이거나, 이동 명령 또는 바라보는 방향으로의 밀려남이나 공격이 끝나기 직전에는 방향을 돌리는 기술이 대기합니다.\nRSR이 방향을 바꾸지는 않습니다. BossMod의 AI가 이동시키는 경우가 아니면, 방향을 돌릴 시간을 위해 1 GCD 일찍 대기합니다.\n꺼짐: 이런 기술이 평소처럼 방향을 돌립니다."
+  "In a fight: actions that turn you wait while you march and just before a march order, throw or attack along your facing ends.\nRSR does not turn you. Unless BossMod's AI moves you, the wait starts one GCD earlier, so you have time to turn.\nOff: such actions turn you as usual.": "전투 중: 강제 이동 중이거나, 이동 명령 또는 바라보는 방향으로의 밀려남이나 공격이 끝나기 직전에는 방향을 돌리는 기술이 대기합니다.\nRSR이 방향을 바꾸지는 않습니다. BossMod의 AI가 이동시키는 경우가 아니면, 방향을 돌릴 시간을 위해 1 GCD 일찍 대기합니다.\n꺼짐: 이런 기술이 평소처럼 방향을 돌립니다.",
+  "Full: Use all available AoE actions.\nCleave: Use only AoE actions that need just one target, such as cleaves.\nOff: Do not use any AoE actions.\nAttacks only: heals and other actions on the party are not affected. With Off, a heal that also deals damage spares enemies that are not fighting yet.": "Full: 사용 가능한 모든 AoE 기술을 사용합니다.\nCleave: 부채꼴 공격처럼 대상 하나만 있으면 되는 AoE 기술만 사용합니다.\nOff: AoE 기술을 사용하지 않습니다.\n공격에만 적용: 회복 등 파티에 쓰는 기술에는 영향을 주지 않습니다. Off에서는 피해도 주는 회복 기술이 아직 전투 중이 아닌 적을 피합니다."
 }

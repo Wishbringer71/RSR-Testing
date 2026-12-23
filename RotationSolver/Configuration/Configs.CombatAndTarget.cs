@@ -79,11 +79,12 @@ internal partial class Configs
 	/// - Cleave: Use only single-target AoE actions.
 	/// - Off: Do not use any AoE actions.
 	///
-	/// Attacks only: heals and other actions on the party are not affected.
+	/// Attacks only: heals and other actions on the party are not affected. With Off, a heal that also deals damage
+	/// (Assize, Macrocosmos, Pneuma) spares enemies that are not fighting yet.
 	/// </markdown>
 	[Node("auto.actionusage")]
 	[UI("AoE usage",
-	Description = "Full: Use all available AoE actions.\nCleave: Use only AoE actions that need just one target, such as cleaves.\nOff: Do not use any AoE actions.\nAttacks only: heals and other actions on the party are not affected.",
+	Description = "Full: Use all available AoE actions.\nCleave: Use only AoE actions that need just one target, such as cleaves.\nOff: Do not use any AoE actions.\nAttacks only: heals and other actions on the party are not affected. With Off, a heal that also deals damage spares enemies that are not fighting yet.",
 	Filter = AutoActionUsage, Section = 1)]
 	public AoEType AoEType { get; set; } = AoEType.Full;
 

@@ -42117,6 +42117,24 @@ diesem Zustand, heute Leviathan.
 
 **Prüfgrad:** ein Mitschnitt mit einem Treffer, Code, Compile. Die sechs anderen Fernangriffe sind daraus geschlossen.
 
+**Frage:** Muss „AoE usage: Off“ Assise und Makrokosmos auch am Boss sperren?
+
+**Befund:** Nein. Der Optionstext nimmt Heilungen der Gruppe aus, und die Meldung vom 15.11.2026 nennt als Zweck, keine neuen Gegner
+zu ziehen. Am Boss ohne ruhenden Gegner kostete die Sperre die Heilung von Assise und ihr MP, dazu Makrokosmos vor einem Raidwide.
+Konzept 03 und Konzept 07 widersprachen sich.
+
+**Optionen:** (0) weiter sperren. (a) ganz freigeben: zieht neue Gegner, der Anlass der Meldung. (b) Gebaut: Unter „Off“ gehen Flächen,
+die auch die Gruppe heilen (Assise, Makrokosmos, Pneuma), solange sie keinen Gegner treffen, der noch nicht kämpft, gleich wie
+„Don't pull new enemies with AoE“ steht. Der Irdische Stern hält es ebenso; in den Tiefen Gewölben geht die Heilung weiter vor,
+solange ein Mitglied in der kritischen Klasse steht.
+
+**Falsifikation:** Kein Defekt, weil „Off“ jede Fläche meint? Derselbe Text nimmt Heilungen aus. Option falsch, weil sie doch zieht? Die
+Prüfung ist dieselbe, die „Don't pull new enemies with AoE“ trägt. Ändert sich nichts? Nur mit „Off“; ab Werk „Full“.
+
+**Preis:** Wer mit „Off“ Schaden an kämpfenden Nebenzielen vermeiden will, bekommt ihn von diesen drei.
+
+**Prüfgrad:** Code, Wirktexte, Compile; im Spiel nicht beobachtet. Übersetzungen ohne Muttersprachler.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
