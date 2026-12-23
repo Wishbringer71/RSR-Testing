@@ -15,6 +15,13 @@ are not reconstructed here.
 
 ## Unreleased
 
+### Changed in RotationSolver: the base class moves the player in PvP
+
+`MoveForwardAbility`, `MoveBackAbility` and `MoveForwardGCD` of `CustomRotation` now cast the job's own movement action in
+PvP, chosen by its `SpecialActionType`; in PvE they do nothing as before. The default PvP rotations of Samurai, Dragoon,
+Summoner and Viper no longer override them. A derived PvP rotation that ends its override with `return base...` gets the
+move as its last choice and needs no entry of its own.
+
 ### New in RotationSolver: `AttackTarget`
 
 `AttackTarget` on `CustomRotation`: your target in the game where that is an enemy, else the living enemy the rotation last
