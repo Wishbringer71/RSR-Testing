@@ -681,9 +681,8 @@ public static partial class ObjectHelper
 	/// as CanBeHealed.
 	/// </para>
 	/// <para>
-	/// The readers that ask whether a hit can kill him now keep CanBeHealed: the co-tank provoke, which
-	/// does not pull the enemy off a tank under Living Dead (451d9e90), and the own tankbuster cooldowns.
-	/// The setting speaks of healing.
+	/// The readers that ask whether a hit can kill him now keep CanBeHealed: the own tankbuster cooldowns. Taking the
+	/// enemy from a co-tank in danger reads it as healing does, except under a tankbuster aimed at him (A1364).
 	/// </para>
 	/// </summary>
 	/// <remarks>
@@ -781,7 +780,8 @@ public static partial class ObjectHelper
 	/// Two readings, both of the co-tank the enemy attacks:
 	/// <list type="bullet">
 	/// <item>At the HP the user set for a tank in danger, unless he rides an invulnerability (Superbolide leaves him
-	/// at 1 HP on purpose), and not while the player himself is in danger after a tankbuster: the enemy comes back
+	/// at 1 HP on purpose; Living Dead counts as one only where healing is held back for it, or while a tankbuster is aimed
+	/// at him), and not while the player himself is in danger after a tankbuster: the enemy comes back
 	/// only once his debuff and his critical state are over.</item>
 	/// <item>What <see cref="TankSwapWatch"/> names to be taken: he shirked to the player, or BossModReborn announces
 	/// the next tankbuster and he would take it vulnerable or not survive it - before its target is fixed.</item>
@@ -805,7 +805,7 @@ public static partial class ObjectHelper
 			&& !IsOutsider(holder)
 			&& !holder.IsDead
 			&& holder.GameObjectId != Player.Object?.GameObjectId
-			&& holder.CanBeHealed()
+			&& (holder.CanBeHealed() || (holder.IsUnprotectedForHealing() && !DataCenter.IsTankbusterAimedAt(holder)))
 			&& holder.GetEffectiveHpPercent() <= Service.Config.HealthForDyingTanks * 100f
 			&& !TankSwapWatch.PlayerInDanger;
 	}

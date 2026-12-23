@@ -41326,6 +41326,12 @@ an einem Treffer, den beide überlebt hätten. Beim anderen Tank galt die Übern
 - *Nachgezogen:* Konzept 09 sagte an einer Stelle noch, ein nur von BossModReborn angekündigter Tankbuster nenne dem anderen Tank keine Hilfe (seit A1357 falsch).
 - *Prüfgrad:* Code, Wirktexte, Compile; im Spiel nicht beobachtet, kein zweiter Prüfer.
 
+„Take the enemy from a co-tank in danger“ ließ den Gegner bei einem Dunkelritter unter Living Dead (seit 451d9e90), auch wo die Heilung den Status nicht als Schutz zählt.
+Nach einer Notrettung fiel er mit dem nächsten Schlag auf 0 und schuldete Walking Dead seine vollen maximalen LP.
+- *Behoben:* Die Rettung liest Living Dead wie die Heilung (`IsUnprotectedForHealing`), außer ein Tankbuster ist auf ihn angesagt; dafür kann er es gewählt haben.
+- *Preis:* Wer Walking Dead ohne angesagten Treffer sucht, verliert den Auslöser und lebt.
+- *Prüfgrad:* Code, Wirktext 3638, Compile; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

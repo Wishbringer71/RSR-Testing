@@ -2579,15 +2579,19 @@ Katastrophe, und Walking Dead verlangt danach die volle Maximalgesundheit an Hei
 
 `HealthProtectedRatio` gilt damit für Living Dead in keiner Stellung, nur für die übrigen Invulnerabilitäten der Liste
 (Holmgang, Superbolide, Hallowed Ground); seine Beschreibung sagt das. Die Leser, die fragen, ob ein Treffer ihn jetzt
-töten kann, lesen weiter `CanBeHealed`: der Provoke des Co-Tanks, der den Gegner nicht von einem Tank unter Living Dead
-zieht (`451d9e90`), und die eigenen Tankbuster-Cooldowns (`TankbusterOnMeWithin`, Tankbuster-Plan). Die Rettung des
-Co-Tanks wertet Living Dead damit als Schutz, die Heilung mit der Option aus nicht: Ein Dunkelritter, dessen Living Dead
-die Notrettung war, wird weiter geschlagen, fällt auf 0 und muss Walking Dead überstehen. Für die Rettung spricht, dass
-er den Tod als Auslöser gewählt haben kann und eine Übernahme den nächsten Treffer auf dich lenkt; der Text von
-`WithholdHealingForLivingDead` spricht nur von Heilung, die Rettung folgt ihm deshalb nicht (*Offen, mit Preis*, TODO,
-„Rettung des Co-Tanks unter Living Dead“: Konstruktion: die Rettung folgt der Stellung von
-`WithholdHealingForLivingDead` – an wie heute, aus nimmt sie ihm den Gegner unter `HealthForDyingTanks` ab; Preis: mit
-der Option aus nimmst du einem Dunkelritter, der den Weg über Walking Dead gewählt hat, den nächsten Treffer).
+töten kann, lesen weiter `CanBeHealed`: die eigenen Tankbuster-Cooldowns (`TankbusterOnMeWithin`, Tankbuster-Plan).
+
+**Die Rettung des Co-Tanks liest Living Dead wie die Heilung (A1364).** Zählt es für die Heilung nicht als Schutz – die Option ist aus, oder mit ihr
+an ist die Heilmenge für Walking Dead nicht gesichert –, nimmst du ihm den Gegner unter `HealthForDyingTanks` ab wie jedem anderen Tank.
+- *Im Kampf:* Der Dunkelritter steht nach einem Treffer bei 10 % und hat Living Dead als Notrettung gezündet. Bleibt der Boss auf ihm, fällt er mit dem
+  nächsten Schlag auf 0, und die Gruppe schuldet ihm in 10 s seine vollen maximalen LP, sonst stirbt er. Mit der Übernahme heilt ihn die
+  Gruppe von 10 % aus.
+- *Nicht unter einem Tankbuster auf ihn:* Ist einer angesagt (`IsTankbusterAimedAt`), bleibt der Gegner bei ihm. Dafür kann er Living Dead gewählt haben; den
+  Treffer lenkt die Übernahme meist nicht mehr um, und dich träfe der nächste einer Serie ohne Vorbereitung.
+- *Preis:* Hat er den Weg über Walking Dead ohne angesagten Treffer gewählt, nimmst du ihm den Auslöser; Living Dead läuft ab, er lebt.
+- *Falsifikation:* (1) *Kein Defekt:* Der Status hält ihn 10 s am Leben; danach verlangt Walking Dead mehr Heilung, als die Rettung kostet. (2) *Option
+  falsch:* Zwei Tanks zerren am Boss; die Übernahme gilt nur unter der Sterbe-Schwelle und ruht, solange du selbst in Gefahr bist. (3) *Ausgeliefert, und
+  nichts ändert sich:* ohne zweiten Tank, mit „Take the enemy from a co-tank in danger“ aus oder wenn er sofort von über der Schwelle auf 0 fällt.
 
 **Fall 1b: zurückgehalten wird nur, wo die Heilmenge für Walking Dead gesichert ist** (A1324,
 `StatusHelper.WalkingDeadIsSecured`). Gesichert ist sie, wenn alles zutrifft:

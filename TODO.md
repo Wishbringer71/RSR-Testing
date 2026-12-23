@@ -638,14 +638,6 @@ Ort: `ObjectHelper.CanProvoke`, Fall B.
 Nächster Schritt: Aktion des angekündigten Treffers oder höchster gemessener des Gegners; dann Code.
 Konzept 09, „Die andere Seite: den Gegner einem Co-Tank in Gefahr abnehmen“.
 
-### Rettung des Co-Tanks unter Living Dead · N
-
-Ein Dunkelritter, dessen Living Dead die Notrettung war, wird weiter geschlagen und muss Walking Dead überstehen, auch
-wenn die Heilung Living Dead mit der Option aus nicht als Schutz wertet.
-Ort: `ObjectHelper.CanProvoke`, `CanBeHealed`.
-Nächster Schritt: Rettung an `WithholdHealingForLivingDead` binden; dann Code.
-Konzept 09, „Die Living-Dead-Rückhaltung“.
-
 ### Spontaneität für die Wiederbelebung, während ein Mitglied kritisch ist · N
 
 Fällt Spontaneität für die Wiederbelebung, halten die Heiler ihre Heil-GCDs zurück, auch wenn ein Mitglied in der
