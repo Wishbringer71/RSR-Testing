@@ -561,3 +561,5 @@ turn you away from the real one. Now only a cast that ends with the marker count
   measured as a big hit.
 - The learned damage of an area attack that hits several times is now measured by the whole series once it is over. After a
   patch that weakens such an attack, its figure can come down again and stops costing a party mitigation at every cast.
+- "Check where movement actions land" also asks the game itself whether there is floor: leaps onto a target, dashes and backsteps
+  stay out over an arena section that broke away, without vnavmesh and right up to the edge.

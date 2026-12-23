@@ -17,7 +17,7 @@ public partial struct ActionTargetInfo
 			return false;
 		}
 
-		if (TryGetGroundPosition(target.Position, Range, player, out place) && HitsFrom(place, target))
+		if (TryGetGroundPosition(target.Position, Range, player, out place, true) && HitsFrom(place, target))
 		{
 			return true;
 		}
@@ -26,12 +26,13 @@ public partial struct ActionTargetInfo
 		towardsPlayer.Y = 0;
 		var distance = towardsPlayer.Length();
 		return distance > target.HitboxRadius
-			&& TryGetGroundPosition(target.Position + (towardsPlayer * (target.HitboxRadius / distance)), Range, player, out place)
+			&& TryGetGroundPosition(target.Position + (towardsPlayer * (target.HitboxRadius / distance)), Range, player, out place, true)
 			&& HitsFrom(place, target);
 	}
 
+	// Without the height: the floor under a hovering enemy lies below it, up to the depth the placement looks (A1408).
 	private readonly bool HitsFrom(Vector3 place, IBattleChara target)
 	{
-		return Vector3.Distance(place, target.Position) - target.HitboxRadius <= EffectRange;
+		return FlatDistance(place, target.Position) - target.HitboxRadius <= EffectRange;
 	}
 }

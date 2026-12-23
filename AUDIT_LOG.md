@@ -41805,6 +41805,27 @@ nach dem HoT kommt, kennt der Pfad nicht.
 **Prüfgrad:** Compile, Prüfskripte, Rechnung mit angenommenen Tickgrößen. Im Spiel nicht beobachtet; kein Muttersprachler hat
 die Übersetzungen gelesen.
 
+**Anlass:** Upstream 7.5.8.30 (cdcf6e3c2): Bodenflächen nicht auf weggebrochenen Boden.
+
+**Bewertung:** Übernommen und erweitert. Upstreams Signatur am Client vom 19.12.2026 geprüft: eine Fundstelle (0x866510); sie
+fragt vier Materialarten und einen aktiven Bereich an der Stelle ab und schreibt nichts.
+
+**Synergie:** Der Boden am Landepunkt einer Bewegungsaktion fragt jetzt zuerst den Client (`ObjectHelper.GroundAt`), dann
+vnavmesh. Damit sind zwei Lücken des TODO-Punkts „Bewegungsaktionen“ geschlossen: der letzte halbe Yalm vor einer Kante, in
+dem vnavmesh schweigt, und der ungeprüfte Boden am Ende eines Sprungs auf ein Ziel.
+
+**Abweichung von Upstream:** Eine Gegenprobe am eigenen Standort (`GroundReadable`); findet der Strahl dort keinen Boden, gilt die
+Prüfung nicht. Upstream legte in diesem Fall keine Bodenheilung mehr, auch nicht auf den Spieler.
+
+**Dazu:** Unter Gegnern mit gleich vielen Treffern fallen die ohne gültigen Punkt vor der Wahl weg (vorher fiel die Aktion ganz
+aus); ein schwebender Gegner wird waagerecht gemessen, der Boden darf bis zu 10 Yalm tiefer liegen (Upstreams Grenze).
+
+**Preis:** Boden, den der Strahl nur am Landepunkt nicht trifft, kostet einen Sprung.
+
+*Vorhersage:* `no-leap-held-on-solid-floor`.
+
+**Prüfgrad:** Compile, Prüfskripte, Client disassembliert. Im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

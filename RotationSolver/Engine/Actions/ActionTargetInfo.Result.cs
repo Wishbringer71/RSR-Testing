@@ -341,7 +341,14 @@ public partial struct ActionTargetInfo
 		}
 
 		List<IBattleChara> tiedAnchors = [.. GetMostCanTargetObjects(canTargets, canAffects, aoeCount)];
-		_ = tiedAnchors.RemoveAll(static t => !ObjectHelper.TrySnapToGround(t.Position, out _, below: HostileGroundDepth));
+		for (var i = tiedAnchors.Count - 1; i >= 0; i--)
+		{
+			if (!TryPlaceOnHostile(tiedAnchors[i], out _))
+			{
+				tiedAnchors.RemoveAt(i);
+			}
+		}
+
 		if (tiedAnchors.Count == 0)
 		{
 			return null;
@@ -361,7 +368,7 @@ public partial struct ActionTargetInfo
 		List<IBattleChara> affectedTargets = [];
 		foreach (var t in canAffects)
 		{
-			if (Vector3.Distance(place, t.Position) - t.HitboxRadius <= EffectRange)
+			if (FlatDistance(place, t.Position) - t.HitboxRadius <= EffectRange)
 			{
 				affectedTargets.Add(t);
 			}
@@ -587,9 +594,10 @@ public partial struct ActionTargetInfo
 				var toTarget = target.Position - playerPos;
 				var direction = toTarget / toTarget.Length();
 				var finalDestination = target.Position - direction * target.HitboxRadius;
-				return DataCenter.IsDashSafe(playerPos, finalDestination)
-					? (true, string.Empty, true)
-					: (false, $"the dash to {target.Name} ends in a danger zone ({target.DistanceToPlayer():F1} y)", true);
+				return WithoutGround(finalDestination, toTarget.Length())
+					?? (DataCenter.IsDashSafe(playerPos, finalDestination)
+						? (true, string.Empty, true)
+						: (false, $"the dash to {target.Name} ends in a danger zone ({target.DistanceToPlayer():F1} y)", true));
 
 			case SpecialActionType.ObjectBasedMovement:
 				return (DataCenter.IsDashSafe(playerPos, destination),
@@ -836,9 +844,9 @@ public partial struct ActionTargetInfo
 
 	private readonly TargetResult? PlaceOnSelf(IEnumerable<IBattleChara> canAffects, IPlayerCharacter player)
 	{
-		return ObjectHelper.TrySnapToGround(player.Position, out var ground)
-			? new TargetResult(player, [.. GetAffectsVector(ground, canAffects)], ground)
-			: null;
+		// Without upstream's refusal where the ray finds no floor: he stands on one, so the ray is what fails (A1408).
+		var ground = ObjectHelper.SnapToGround(player.Position);
+		return new TargetResult(player, [.. GetAffectsVector(ground, canAffects)], ground);
 	}
 
 	private readonly TargetResult? FindTargetAreaTank(float range, IEnumerable<IBattleChara> canAffects, IPlayerCharacter player)
@@ -939,7 +947,7 @@ public partial struct ActionTargetInfo
 		return MathF.Sqrt((dx * dx) + (dz * dz));
 	}
 
-	private static bool TryGetGroundPosition(Vector3 desired, float range, IPlayerCharacter player, out Vector3 position)
+	private static bool TryGetGroundPosition(Vector3 desired, float range, IPlayerCharacter player, out Vector3 position, bool hostile = false)
 	{
 		var playerPos = player.Position;
 		var maxDistance = MathF.Max(0, range - GroundRangeMargin);
@@ -950,7 +958,10 @@ public partial struct ActionTargetInfo
 			desired = playerPos + ((desired - playerPos) * scale);
 		}
 
-		return ObjectHelper.TrySnapToGround(desired, out position)
+		var ground = hostile
+			? ObjectHelper.TrySnapToGround(desired, out position, below: HostileGroundDepth)
+			: ObjectHelper.TrySnapToGround(desired, out position);
+		return (ground || !ObjectHelper.GroundReadable)
 			&& float.IsFinite(position.X) && float.IsFinite(position.Y) && float.IsFinite(position.Z)
 			&& MathF.Abs(position.Y - playerPos.Y) <= range
 			&& ObjectHelper.CanSeePosition(position);

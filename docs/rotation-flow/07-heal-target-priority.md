@@ -732,7 +732,7 @@ Gleichstand bleibt die übliche Stelle, unter mehreren gleich guten die, um die 
 
 **Jede Stelle hält vor dem Spiel (Upstream 7.5.8.11, 513ed3739, ausgewertet A971):** Die übliche Stelle und jede
 Stelle an einem Mitglied werden auf die Reichweite weniger einen halben Yalm gekürzt, auf den Boden gelegt (ein Strahl
-2,5 Yalm über bis 6 Yalm unter dem Punkt), und eine Stelle gilt nur, wenn ihr Höhenunterschied zum Spieler die Reichweite
+2,5 Yalm über bis 6 Yalm unter dem Punkt), und eine Stelle gilt nur, wenn dort Boden liegt (Konzept 03, *Fehlender Boden*), ihr Höhenunterschied zum Spieler die Reichweite
 nicht übersteigt und der Spieler sie sieht (Strahl von Augenhöhe). „Place them on the party tank when there is one“ nimmt zuerst einen
 Tank in Haltung, dann einen ohne, und nur, wenn die gekürzte Stelle ihn noch deckt. Lehnt der Server eine Bodenfläche
 trotzdem ab (Konzept 03, „Was das Spiel hier ablehnt“), geht sie 5 s lang auf den Wirker. Im Kampf: Ohne diese Prüfung

@@ -760,8 +760,8 @@ internal partial class Configs
 	// Concept 03, "Arenagrenzen ohne BossMod-Modul" (A934): on by default - safety before damage; the saved name stays.
 	[Node("auto.actionusage")]
 	[ConditionBool, UI("Check where movement actions land",
-		Description = "In a fight: before RSR moves you with an action, it asks BossModReborn's danger zones and "
-			+ "vnavmesh's floor.\nA jump into a zone or over an abyss stays out.\nOff: it jumps unchecked.",
+		Description = "In a fight: before RSR moves you with an action, it asks BossModReborn for danger zones, "
+			+ "and the game and vnavmesh for the floor.\nA jump into a zone or over an abyss stays out.\nOff: it jumps unchecked.",
 		Filter = AutoActionUsage)]
 	private static readonly bool _bmrSafetyCheckAuto = true;
 

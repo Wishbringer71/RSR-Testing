@@ -461,6 +461,13 @@
   "match": "heal over time against damage over time: .*announced hits \\d+"
  },
  {
+  "id": "no-leap-held-on-solid-floor",
+  "archive": "A1408",
+  "kind": "absent",
+  "situation": "movement check: ",
+  "match": "movement check: .* it lands where there is no floor"
+ },
+ {
   "id": "bell-follow-up-not-chosen",
   "archive": "A1207",
   "kind": "absent",

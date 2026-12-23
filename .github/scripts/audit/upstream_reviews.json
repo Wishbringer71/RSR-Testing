@@ -9138,6 +9138,34 @@
      "where": "A1297"
     }
    ]
+  },
+  "cdcf6e3c2ae922003fc143d990e7145dac3c8bdf": {
+   "units": [
+    {
+     "files": [
+      "RotationSolver/Engine/Actions/ActionTargetInfo.Result.cs",
+      "RotationSolver/Engine/Helpers/ObjectHelper.CombatAndGeometry.cs",
+      "RotationSolver/Engine/Service.cs"
+     ],
+     "goal": "Bodenflächen sollen nicht auf ein Stück Arena gelegt werden, das weggebrochen ist: Das Spiel lehnt sie dort ab, und die Aktion blockiert das Webfenster.",
+     "fork": "Der Fork legte Flächen auf den Boden, den ein Strahl trifft; die Kollision eines weggebrochenen Stücks bleibt stehen und galt weiter als Boden. Die Wahl unter Gegnern mit gleich vielen Treffern bleibt die des Forks.",
+     "better": "Upstream fragt den Client, ob das Stück abgeschaltet ist. Die Funktion ist am Client vom 19.12.2026 gelesen: eine Fundstelle, reine Abfrage. Das ist genauer als jede eigene Regel und ist übernommen.",
+     "synergy": "Dieselbe Frage prüft jetzt den Landepunkt jeder Bewegungsaktion, auch des Sprungs auf ein Ziel, ohne vnavmesh und bis an die Kante. Eine Gegenprobe am eigenen Standort nimmt der Prüfung ihren Fehlalarm; Upstream ließe sonst jede Bodenheilung aus.",
+     "counter": "Für Upstreams Fassung ohne Gegenprobe spricht ihre Kürze; der Strahl nutzt aber dieselbe Materialmaske wie die Sichtlinie, und ob jeder Boden sie trägt, ist unbelegt.",
+     "concepts": [
+      "03 „Was das Spiel hier ablehnt“",
+      "03 „Bewegungsaktionen: Landepunkt, Bewegungstyp, Zielwahl“"
+     ],
+     "verdict": "verbessert",
+     "where": "A1408"
+    },
+    {
+     "files": [
+      "RotationSolver/Changelog/changelog.json"
+     ],
+     "mechanical": "Nur Upstreams Änderungstext, am Diff gelesen; das Fenster zeigt ihn als Upstreams Notizen (Konzept 03, „Hilfsfenster“)."
+    }
+   ]
   }
  }
 }

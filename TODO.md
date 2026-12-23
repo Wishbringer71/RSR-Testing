@@ -324,13 +324,11 @@ Die Messzeile nennt „not asked“ auch, wenn `CanUse` zusagte und die Rotation
 fehlender Burst hinter einer Prüfung nach `CanUse` bleibt unerklärt. Nächster Schritt: eigene Angabe „accepted, not
 taken“ im Loop. Konzept 03, „Bereit, aber nicht genutzt“.
 
-### Bewegungsaktionen: Zeit der Fläche am Landepunkt, Rand des Netzes, Sprung auf ein Ziel, Ort ohne Kandidaten · N
+### Bewegungsaktionen: Zeit der Fläche am Landepunkt, Ort ohne Kandidaten · N
 
 BossModReborn sperrt einen Landepunkt in jeder Zone gleich, auch in einer, die erst nach der Zone am Standort trifft;
-im letzten halben Yalm vor einer Kante gilt jeder Landepunkt als sicher; der Boden am Ende eines Sprungs auf ein Ziel
-ist ungeprüft; der Ort am Boden ohne Kandidaten ist unbestimmt, und steht der entfernteste Kandidat in einer Fläche,
-bleibt der Befehl aus, obwohl ein näherer sicher wäre; ob vnavmesh das Netz einer Instanz vor dem ersten Sprung fertig
-hat, ist offen. Im Kampf: ein Treffer statt eines Sprungs aus der Fläche, ein Rücksprung über die Kante. Nächster
+der Ort am Boden ohne Kandidaten ist unbestimmt, und steht der entfernteste Kandidat in einer Fläche, bleibt der Befehl
+aus, obwohl ein näherer sicher wäre. Im Kampf: ein Treffer statt eines Sprungs aus der Fläche. Nächster
 Schritt: Konstruktionen (C) des Konzepts (Zeit der Fläche am Landepunkt aus RSRs Treffertest für einen Punkt; Ort am Boden) und
 die übrigen offenen Stellen. Konzept 03, „Bewegungsaktionen: Landepunkt, Bewegungstyp, Zielwahl“.
 

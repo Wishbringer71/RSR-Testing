@@ -3274,8 +3274,23 @@ Aktion (beim Blaumagier Feather Rain und Eruption) jeden Frame erneut und hält 
 prüft das seit 513ed3739 für Heilflächen: Punkt in Reichweite ziehen, auf den Boden setzen, Sicht prüfen. Dieselbe
 Prüfung gilt jetzt für Gegner (`ActionTargetInfo.TryPlaceOnHostile`): zuerst der Mittelpunkt des Gegners, dann der Rand
 seines Trefferkreises auf der Seite des Spielers, etwa bei einem Boss außerhalb der Plattform. Der Punkt gilt nur, wenn
-die Fläche den Gegner von dort noch trifft; sonst fällt die Aktion weg und das Fenster ist frei. Bewegungen mit Bodenziel
+die Fläche den Gegner von dort noch trifft; sonst fällt die Aktion weg und das Fenster ist frei. Gemessen wird das
+waagerecht, weil der Boden unter einem schwebenden Gegner bis zu 10 Yalm tiefer liegen darf (Upstreams Grenze,
+7.5.8.30) *[Schätzung: Das Spiel misst Flächen ohne Höhe, wie BossModReborn sie führt]*. Haben mehrere Gegner gleich viele Treffer,
+fallen die ohne gültigen Punkt weg, bevor RSR unter ihnen wählt. Bewegungen mit Bodenziel
 setzen ihr Ziel auf den Boden dort statt auf die eigene Höhe, damit ein Hang sie nicht verhindert.
+
+*Fehlender Boden* (Upstream 7.5.8.30, cdcf6e3c2; A1408): Bricht in einer Arena ein Stück Boden weg, bleibt seine
+Kollision stehen, und ein Strahl nach unten trifft sie weiter. Ob es gerade abgeschaltet ist, sagt der Client selbst
+(`Service.IsFloorDisabled`). Gelesen am Client vom 19.12.2026: Die Signatur trifft genau eine Funktion; sie prüft vier
+Materialarten, sucht an der Stelle einen Bereich dieser Art und fragt, ob er aktiv ist; sie schreibt nichts. Eine Bodenfläche geht
+nicht auf einen Punkt ohne Boden oder mit abgeschaltetem, weil das Spiel sie dort nicht annimmt; sie geht an die nächste
+Stelle der Reihenfolge.
+- *Gegenprobe am eigenen Standort* (`ObjectHelper.GroundReadable`): Der Spieler steht auf Boden. Findet derselbe
+  Strahl unter ihm keinen oder einen abgeschalteten, liest er diese Arena falsch; dann gilt jeder Punkt wie ohne die Prüfung.
+  Upstream prüft ohne Gegenprobe und legt dann auch auf den Spieler selbst nichts: In einer solchen Arena fiele jede
+  Bodenheilung aus. Auf den Spieler selbst geht sie im Fork immer.
+- *Preis:* Hat allein der gewählte Punkt eine Kollision, die der Strahl nicht trifft, geht die Fläche an die nächste Stelle.
 
 *Optionen und Abwägung im Kampf:* (0) Nullvariante: nur Gründe des Augenblicks – der Wallfahrt-Trank 17-mal in fünf
 Gebieten gewählt, jeder Versuch ein Webfenster. (A) Gebaut: die Ortsgründe des Spiels für die Fassung, die RSR schickt.
@@ -4588,7 +4603,7 @@ Welche Aktion eines Jobs bewegt und wo sie verdrahtet ist, steht in Konzept 05, 
 Bewegungsaktion darf.
 
 **Sicherheit des Landepunkts (A313, A498, A934).** Mit „Check where movement actions land" (ab Werk an) fragt RSR vor
-jeder Bewegungsaktion BossModReborn, ob sie in einer Gefahrenzone endet, und vnavmesh, ob am Landepunkt Boden liegt
+jeder Bewegungsaktion BossModReborn, ob sie in einer Gefahrenzone endet, und den Client und vnavmesh, ob am Landepunkt Boden liegt
 (`ActionTargetInfo.CheckMovementSafety`; je Aktion abschaltbar mit
 „Skip the check where this movement action lands (BossModReborn, vnavmesh)", `SkipPositionSafetyCheck`).
 
@@ -4603,8 +4618,8 @@ bleibt aus wie einer in eine, die sofort trifft.
 
 Den Landepunkt gibt RSR je Art der Bewegung vor:
 - Sprung auf ein Ziel: der Rand seiner Trefferfläche auf der Linie zum Spieler, gefragt mit
-  `Hints.IsDashSafe(Spieler, Rand)`; steht der Spieler schon dort (0 Yalm), nichts zu prüfen. Den Boden dort prüft RSR
-  nicht (Arenagrenzen ohne BossMod-Modul, *Entscheidung*).
+  `Hints.IsDashSafe(Spieler, Rand)`, dazu der Boden dort nach dem Client; steht der Spieler schon dort (0 Yalm), nichts
+  zu prüfen.
 - fester Sprung entlang der Blickrichtung: gefragt mit `Hints.IsFixedDashSafe(Weite, rückwärts)`; BossModReborn rechnet
   den Landepunkt aus seiner Kopie von Position und Blickrichtung, RSR denselben Punkt für die Bodenprüfung. Die Weite
   stammt aus dem Wirktext (`ActionSetting.BackstepDistance`) – Hell's Ingress und Smudge („Quickly dash 15 yalms
@@ -4624,8 +4639,7 @@ Den Landepunkt gibt RSR je Art der Bewegung vor:
 - Bewegung an einen Ort am Boden: der Ort, den die Zielwahl gesetzt hat („Bewegung zu einem Ort am Boden“), gefragt mit
   `Hints.IsDashSafe`, dazu die Bodenprüfung.
 
-*Offen, mit Preis* (TODO, „Bewegungsaktionen: Zeit der Fläche am Landepunkt, Rand des Netzes, Sprung auf ein Ziel, Ort
-ohne Kandidaten“): BossModReborn wertet jede Zone am Landepunkt gleich, auch eine, die erst nach der Zone am Standort
+*Offen, mit Preis* (TODO, „Bewegungsaktionen: Zeit der Fläche am Landepunkt, Ort ohne Kandidaten“): BossModReborn wertet jede Zone am Landepunkt gleich, auch eine, die erst nach der Zone am Standort
 trifft. Steht der Spieler in einer Fläche und liegt der Landepunkt in einer zweiten, die später trifft, bleibt der
 Sprung aus, der ihn vor dem früheren Treffer rettet. Eine Zeit je Punkt gibt BossModReborn über seine Schnittstelle
 nicht heraus (`Hints.ForbiddenZonesNextActivation` nennt nur die früheste aller Zonen). Die Flächen, die gerade gewirkt werden, kennt RSRs eigener Treffertest mit ihrer Form (`DataCenter.AreaShapeReaches`: Kreis, Linie, Kegel, Ring), ihre Restzeit das laufende Wirken, heute für ein Gruppenmitglied, nicht für einen Punkt; eine Fläche ohne Wirkung, die nur BossModReborn aus dem Modul kennt, kennt er nicht. Konstruktion (C) unten. Preis bis dahin: Ein zurückgehaltener Sprung aus einer Fläche
@@ -4649,8 +4663,7 @@ kostet ihren Treffer, nicht nur einen Sprung.
   liegt oder in einer, die später trifft als die am Standort. Sie bringt den Nutzen von A, die Flucht aus der Fläche,
   auch in die später treffende Fläche, und sperrt den Sprung in einen früheren Treffer; der Preis von B, der Treffer
   unterwegs, bleibt nur, falls der Server unterwegs trifft.
-- *Abwägung:* (C) überwiegt; offen im TODO, „Bewegungsaktionen: Zeit der Fläche am Landepunkt, Rand des Netzes, Sprung
-  auf ein Ziel, Ort ohne Kandidaten“. Ein ausgebliebener Sprung kostet einen Moment am Ziel, ein Sprung in die Fläche
+- *Abwägung:* (C) überwiegt; offen im TODO, „Bewegungsaktionen: Zeit der Fläche am Landepunkt, Ort ohne Kandidaten“. Ein ausgebliebener Sprung kostet einen Moment am Ziel, ein Sprung in die Fläche
   ihren Treffer; deshalb wiegt die Flucht aus der Fläche schwerer als ein verschobener Sprung.
 - *Falsifikation:* (1) Kein Defekt? Widerlegt am Fall A498. (2) Option falsch? (C) wäre falsch, wenn der Server
   unterwegs trifft; dann gälte für eine Fläche, die während des Flugs trifft, der Weg. Prüft: im ACT-Mitschnitt ein
@@ -4679,11 +4692,12 @@ ohne bmr? über das gelände? über vnavmesh? konzept im vollen kritischen loop 
 *Sachstand.* Es gilt die Prüfung aus „Sicherheit des Landepunkts“ (gespeichert als `BmrSafetyCheckAuto`). BossModReborn
 antwortet aus der Arena seines Moduls; ohne Modul gilt seine Vorgabe, ein Quadrat von 30 Yalm Halbbreite um den Spieler
 (`AIHints.DefaultBounds`, 8d5ff8e21), und ohne BossModReborn ist jeder Landepunkt für diese Frage sicher
-(`DataCenter.IsFixedDashSafe`). Den Abgrund und das Loch im Boden kennt die Bodenprüfung über vnavmesh, mit und ohne
-Modul (`DataCenter.FloorAt`): Ein Landepunkt ohne Boden gilt als unsicher, ein unbekannter (kein vnavmesh, kein Netz,
-der Spieler selbst nicht auf dem Netz) als sicher. Im Kampf: Ohne Modul springt Elusive Jump, Hell's Egress,
+(`DataCenter.IsFixedDashSafe`). Den Abgrund und das Loch im Boden kennt die Bodenprüfung, mit und ohne Modul
+(`DataCenter.FloorAt`), aus zwei Quellen. Zuerst der Client (O5): ein Strahl nach unten und die Frage, ob das getroffene
+Bodenstück abgeschaltet ist („Was das Spiel hier ablehnt“, *Fehlender Boden*). Danach das Netz von vnavmesh. Sagt eine der
+beiden, dass Boden fehlt, gilt der Landepunkt als unsicher; antwortet keine, als sicher. Im Kampf: Ohne Modul springt Elusive Jump, Hell's Egress,
 Displacement, Repelling Shot oder Hissatsu: Yaten rückwärts, En Avant, Smudge oder Aetherial Shift vorwärts nicht über
-eine Kante, unter der vnavmesh keinen Boden kennt; eine Todeswand ohne Modul kennt keine der beiden Prüfungen (O3; TODO,
+eine Kante, unter der eine der beiden keinen Boden kennt; eine Todeswand ohne Modul kennt keine der beiden Prüfungen (O3; TODO,
 „Todeswand ohne BossMod-Modul lernen“). Rückstöße betrifft das nicht: Arm's Length und Surecast gehen auf jeden
 gelisteten Rückstoß, der den Spieler erreicht (Konzept 13,
 „Ein gelisteter Rückstoß zählt nur, wenn er den Spieler erreicht“, A701).
@@ -4713,6 +4727,8 @@ gelisteten Rückstoß, der den Spieler erreicht (Konzept 13,
 - *O3 Todeswand lernen:* trifft eine namenlose Ringaktion ohne Wirkzeit und ohne Omen ein Mitglied, liegt der Rand
   innerhalb seines Abstands zur Quelle; Mitglieder, die sie nicht traf, liegen innen. Je Gebiet gelernt.
 - *O4 Ohne Modul in einem Bosskampf kein fester Sprung.*
+- *O5 Boden über den Client:* ein Strahl vom Landepunkt nach unten, so tief, wie der Sprung weit ist, und
+  `Service.IsFloorDisabled` für das getroffene Stück; zuvor dieselbe Frage am eigenen Standort (`GroundReadable`).
 
 *Abwägung im Kampf.*
 - *O1:* Stärke: Jeder Sprung eines Moduls geht nicht mehr in eine angekündigte Fläche oder über den Rand. Schwäche: Ein
@@ -4726,13 +4742,17 @@ gelisteten Rückstoß, der den Spieler erreicht (Konzept 13,
   folgt aber auch: Steht der Spieler selbst im letzten halben Yalm vor einer Kante, liegt unter ihm kein Netz, die
   Gegenprobe schlägt fehl, und jeder Landepunkt gilt als unbekannt und damit sicher – gerade in der Stellung, in der
   ein Rücksprung über die Kante am wahrscheinlichsten ist (unbelegt, ob `IsPointOnMesh` waagerecht eine Toleranz hat).
-  Ebenso fehlt der Wert der halben Höhe der Abfrage und die Lage Rampe oder Treppe. *Offen, mit Preis* (TODO, „Bewegungsaktionen: Zeit der Fläche am Landepunkt, Rand des Netzes, Sprung auf ein Ziel, Ort ohne Kandidaten“):
-  Konstruktion – liegt unter dem Spieler kein Netz, sucht die Gegenprobe den nächsten Netzpunkt im Umkreis des
-  Agentenradius; die halbe Höhe hergeleitet aus der größten Stufe, die ein Sprung überwindet.
+  In dieser Stellung antwortet O5, dessen Boden bis an die Kante reicht.
 - *O3:* Stärke: kennt die Todeswand nach dem ersten Treffer. Schwäche: der erste Treffer, und in seinen Mitschnitten
   trat die Lage nie ein; ein Ring ohne Wirkzeit ist auch manche gewöhnliche Mechanik (Bedrohung: falsch gelernter Rand
   sperrt Sprünge in der Mitte). Ohne einen beobachteten Fall fehlt die Anforderung, an der sich die Regel messen ließe.
 - *O4:* Jeder Sprung fiele auch auf sicherem Boden weg, ohne dass dort ein Rand bekannt ist.
+- *O5:* Stärke: braucht weder vnavmesh noch ein Modul, gilt bis an die Kante und kennt Boden, der erst im Kampf wegbricht oder
+  zurückkommt; das Netz von vnavmesh entsteht beim Gebietswechsel und führt solche Stücke starr als Loch. Schwäche: Boden,
+  den der Strahl nicht trifft, während er den unter dem Spieler trifft, sperrt einen Sprung; Preis ist der Sprung, nicht
+  ein Leben. Chance: Auch ein Sprung auf ein Ziel lässt sich so prüfen, wo das Netz unter einem Boss auf einem Podest
+  fehlen kann und deshalb nicht gefragt wird. Bedrohung: Ein Patch verschiebt die Funktion; dann bleibt nur die Frage nach dem
+  Strahl, und ein weggebrochenes Stück gilt wieder als Boden.
 
 *Antithesen.* (1) *Kein Defekt:* Er springt selten, BossModReborn hat für fast jeden Inhalt seines Profils ein Modul –
 widerlegt für die Lage mit abgeschalteter Prüfung: Dann fragt RSR auch mit Modul nicht; deshalb steht sie ab Werk an.
@@ -4740,16 +4760,14 @@ widerlegt für die Lage mit abgeschalteter Prüfung: Dann fragt RSR auch mit Mod
 Standort. (3) *Ausgeliefert, und nichts ändert sich:* Ohne vnavmesh oder ohne Netz für das Gebiet antwortet O2 nicht.
 Bei ihm läuft vnavmesh und lädt beim Gebietswechsel sein Netz (Dalamud-Protokoll vom 16.11.2026,
 „Starting transition … to 'ffxiv/…'“); offen bleibt, ob es das Netz einer Instanz rechtzeitig fertig hat – bis dahin
-antwortet es „nicht bereit“, und es gilt O1 allein (TODO,
-„Bewegungsaktionen: Zeit der Fläche am Landepunkt, Rand des Netzes, Sprung auf ein Ziel, Ort ohne Kandidaten“). Eine Todeswand ohne Modul bleibt unbekannt (O3; TODO, „Todeswand ohne BossMod-Modul lernen“).
+antwortet es „nicht bereit“, und es gelten O1 und O5. Eine Todeswand ohne Modul bleibt unbekannt (O3; TODO, „Todeswand ohne BossMod-Modul lernen“).
 
-*Entscheidung.* O1 und O2 zusammen, O3 als offene Arbeit mit Auflösungsbedingung: der erste beobachtete Treffer einer
+*Entscheidung.* O1, O2 und O5 zusammen, O3 als offene Arbeit mit Auflösungsbedingung: der erste beobachtete Treffer einer
 Todeswand ohne Modul. Umgesetzt wie unter *Sachstand* beschrieben. Geprüft werden auf Boden der feste Sprung, der
-Rücksprung vom Ziel und der Ort am Boden; ein Sprung auf ein Ziel nicht, mit der Begründung, er ende bei dem, der auf
-dem Boden steht. Diese Prämisse ist unbelegt – ein Gegner kann neben der Plattform stehen oder über einer Lücke schweben
-–, und den Landepunkt am Rand seiner Trefferfläche rechnet RSR ebenso selbst („Sicherheit des Landepunkts“, Sprung auf
-ein Ziel) (offen,
-„Bewegungsaktionen: Zeit der Fläche am Landepunkt, Rand des Netzes, Sprung auf ein Ziel, Ort ohne Kandidaten“).
+Rücksprung vom Ziel, der Ort am Boden und der Sprung auf ein Ziel, dieser am Rand der Trefferfläche und nur nach O5: Ein
+Gegner kann neben der Plattform stehen oder über einer Lücke schweben. *Im Kampf:* Sternensturz oder ein anderer
+Sprung auf einen Boss, dessen Trefferfläche über weggebrochenem Boden endet, bleibt aus,
+bis der Boss über Boden steht.
 
 *Am Effekt, an Textur oder Mesh erkennen?* (sein Hinweis und Vorschlag vom 20.11.2026: „meist enteht in der
 anfangsphase dort ein vfx, um den rand optisch anzuzeigen oder die texturbeschaffenheit oder meshes sind ort anders
@@ -4791,9 +4809,9 @@ einige haben sonderformen“; A935.)
 
 | Anforderung | Kriterium | Stelle | Beleg | Messweg |
 |---|---|---|---|---|
-| Kein Sprung von RSR über einen Abgrund | Landepunkt ohne Netz → abgelehnt | `ActionTargetInfo.MovementSafety`, `DataCenter.FloorAt` | vnavmesh `IsPointOnMesh` | Spurzeile „… lands where vnavmesh has no floor“ |
+| Kein Sprung von RSR über einen Abgrund | Landepunkt ohne Boden nach dem Client oder ohne Netz → abgelehnt | `ActionTargetInfo.MovementSafety`, `DataCenter.FloorAt` | Client vom 19.12.2026, vnavmesh `IsPointOnMesh` | Spurzeile „movement check: … held - …“ mit dem Grund „lands where there is no floor“ |
 | Jede Ablehnung lesbar, ohne Flut | je Aktion und Grund eine Zeile je Gebiet, auch wenn mehrere Sprünge im selben Frame abgelehnt werden | `ActionTargetInfo.TraceRefusal` | – | Spurzeile „movement check: … held - …“ |
-| Kein falscher Abbruch auf unbekanntem Boden | Spieler nicht auf dem Netz → keine Antwort | `DataCenter.FloorAt` | Gegenprobe | keine Ablehnung aus diesem Grund, wo er steht |
+| Kein falscher Abbruch auf unbekanntem Boden | eigener Standort ohne Boden oder nicht auf dem Netz → diese Quelle schweigt | `DataCenter.FloorAt` | Gegenprobe | keine Ablehnung aus diesem Grund, wo er steht |
 | Prüfung ab Werk | Schalter an | `Configs.CombatAndTarget` | seine Regel „Sicherheit vor Schaden“ | Einstellungsfenster |
 
 **Welche Aktion bewegt, sagen die Blätter** (`Action.AffectsPosition`). `check_movement_types.py` hält jede Aktion des
@@ -4843,7 +4861,7 @@ Shukuchi (Ninja) und Cloud Skim (Beastmaster, alle fünf Fassungen) bewegen den 
   possible with ground-targeted movement actions" (ab Werk aus) liegt er in voller Reichweite in Blickrichtung oder zur
   Bildschirmmitte („Aim movement actions at the screen center"). Sonst liegt er beim entferntesten Mitspieler oder Gegner
   im Kegel vor ihm („Movement target angle"), in Reichweite der Aktion. Was ab Werk geschieht, wenn niemand im Kegel
-  steht, und ob ein Gegner zählt, der noch nicht kämpft, sagt das Konzept nicht (offen, „Bewegungsaktionen: Zeit der Fläche am Landepunkt, Rand des Netzes, Sprung auf ein Ziel, Ort ohne Kandidaten“; Konstruktion – ohne
+  steht, und ob ein Gegner zählt, der noch nicht kämpft, sagt das Konzept nicht (offen, „Bewegungsaktionen: Zeit der Fläche am Landepunkt, Ort ohne Kandidaten“; Konstruktion – ohne
   Kandidaten volle Reichweite in Blickrichtung wie mit der Option; Kandidaten sind Mitspieler und Gegner im Kampf). Der Ort selbst wird geprüft (`MovementSafety`, wie beim Objekt-Sprung). Drückt er die Aktion selbst, fängt RSR sie nicht ab
   (`ActionQueueManager`): Den Ort, den er setzt, ersetzte sonst die Zielwahl.
 - *Die Grenze im Kegel:* Die Zielwahl für Bewegung liest „Only use damaging gap closers within this distance" (ab Werk
@@ -4867,7 +4885,7 @@ Shukuchi (Ninja) und Cloud Skim (Beastmaster, alle fünf Fassungen) bewegen den 
   ohne BossMod-Modul“).
 - (C) Konstruktion: Kandidaten sind Mitspieler und Gegner im Kampf; es gilt der entfernteste, dessen Weg die Prüfung
   besteht; ohne Kandidaten volle Reichweite in Blickrichtung wie (B). Sie bringt den Bezug von A und die Weite von B und
-  beseitigt die Bedrohung von A. Überwiegt; offen im TODO, „Bewegungsaktionen: Zeit der Fläche am Landepunkt, Rand des Netzes, Sprung auf ein Ziel, Ort ohne Kandidaten“.
+  beseitigt die Bedrohung von A. Überwiegt; offen im TODO, „Bewegungsaktionen: Zeit der Fläche am Landepunkt, Ort ohne Kandidaten“.
 - *Falsifikation:* (1) Kein Defekt? Widerlegt am Fall A520. (2) Option falsch? Wäre sie, wenn „Move Forward“ einen
   festen Weg in Blickrichtung meint und kein Ziel; dann gälte B immer. Dagegen: Der Text der Zielwahl für Bewegung nennt
   den Kegel als Zielwahl, und B bleibt als Option für den, der es so will. (3) Ausgeliefert, und nichts ändert sich?
@@ -5047,7 +5065,7 @@ abseits zu stehen; der Verlust ist ein verschobener oder einzelner verlorener An
 
 | Vorgabe | Kriterium | Konzeptstelle | Beleg | Messweg |
 |---|---|---|---|---|
-| Sicherheit der Gruppe vor Schaden (CLAUDE.md, „Spielweise“) | Keine Bewegungsaktion von RSR endet in einer angekündigten Fläche oder über einer Kante, die BossModReborn oder vnavmesh kennt | „Sicherheit des Landepunkts“, „Arenagrenzen ohne BossMod-Modul“ | A313, A498, A934 | „movement check: … held - …“ |
+| Sicherheit der Gruppe vor Schaden (CLAUDE.md, „Spielweise“) | Keine Bewegungsaktion von RSR endet in einer angekündigten Fläche oder über einer Kante, die BossModReborn, der Client oder vnavmesh kennt | „Sicherheit des Landepunkts“, „Arenagrenzen ohne BossMod-Modul“ | A313, A498, A934 | „movement check: … held - …“ |
 | dieselbe; Blaumagier und Inhaltsaktionen in seinem Profil (A519) | Jede Aktion mit `AffectsPosition` trägt einen Bewegungstyp | „Welche Aktion bewegt, sagen die Blätter“ | A174, A519 | `check_movement_types.py` in der CI |
 | Nichts empfehlen, was ihn für Schaden aus einer sicheren Position holt (CLAUDE.md, „Spielweise“); der Text einer Einstellung bindet (code.md, „Kausalität“) | Ein Sprungangriff geht ohne Vorwärts-Befehl, eigenen Druck, Countdown oder Gefahrenschalter nur innerhalb der Grenze „Only use damaging gap closers within this distance“; steht dort ein Ziel, springt er auf eines davon | „Welche Aktion bewegt, sagen die Blätter“, *Es gilt*; „Abstand für Sprungangriffe“ | A358, A519, A961 | Vorhersage A961: Sternensturz in jedem Fenster von Drachengeist auf die Puppe, an der er steht |
 | Der Text einer Einstellung bindet (code.md, „Kausalität“) | Auf den Bewegungsbefehl begrenzt nur die Reichweite der Aktion den Ort am Boden; drückt er die Aktion selbst, fängt RSR sie nicht ab | „Bewegung zu einem Ort am Boden“ | A520 | ACT-Mitschnitt: Position nach Böse Ahnung, Shukuchi oder Cloud Skim (Quelle x/y der nächsten eigenen Zeile 21) gegen Reichweite und Kandidaten |
@@ -5055,13 +5073,10 @@ abseits zu stehen; der Verlust ist ein verschobener oder einzelner verlorener An
 | keine eigene | Das Aktionsfenster zeigt dieselbe Prüfung, die im Kampf entscheidet | „Eine Prüfung, zwei Leser“ | A465, A498 | Aktionsfenster gegen „movement check“ |
 
 **Tragende Annahmen**
-- Ein Sprung auf ein Ziel endet auf Boden, weil das Ziel dort steht. Unbelegt: Ein Gegner kann neben der Plattform
-  stehen oder über einer Lücke schweben. Prüft: im ACT-Mitschnitt ein Tod (Zeile 25) kurz nach einem eigenen Sprung auf
-  ein Ziel; offen im TODO,
-  „Bewegungsaktionen: Zeit der Fläche am Landepunkt, Rand des Netzes, Sprung auf ein Ziel, Ort ohne Kandidaten“.
-- `IsPointOnMesh` hat waagerecht keine Toleranz, und das Netz endet einen halben Yalm vor der Kante. Unbelegt; davon
-  hängt ab, ob die Gegenprobe am eigenen Standort im letzten halben Yalm vor einer Kante versagt (O2).
-- vnavmesh hat das Netz einer Instanz fertig, bevor der erste Sprung fällt. Unbelegt; bis dahin gilt O1 allein.
+- Der Strahl trifft jeden Boden, auf dem man stehen kann (Materialmaske 0x4000, dieselbe wie bei der Sichtlinie).
+  Unbelegt; trifft er ihn unter dem Spieler nicht, schweigt die Prüfung, trifft er ihn nur am Landepunkt nicht, bleibt ein
+  Sprung aus. Prüft: die Spurzeile „movement check: … held - …“ in Arenen ohne Kante.
+- vnavmesh hat das Netz einer Instanz fertig, bevor der erste Sprung fällt. Unbelegt; bis dahin gelten O1 und O5.
 - Er steht abseits seines Ziels meist wegen einer Mechanik. Unbelegt; davon hängt die *Bilanz im Kampf* in „Abstand
   für Sprungangriffe“ ab: Steht er ohne Gefahr abseits, kostet die Grenze einen verschobenen Angriff ohne Nutzen.
 - Eine Todeswand trifft mit einer namenlosen Ringaktion ohne Wirkzeit aus der Mitte (4 von 4 Ringen in seinen
