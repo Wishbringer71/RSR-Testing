@@ -236,12 +236,6 @@ Wechselt die Ersatzrotation, liest eine andere Rotation die Werte unter dem leer
 Benediktion-Schwelle), ohne Spurzeile. Nächster Schritt: Loop zum Schreiben unter dem vollen Typnamen. Konzept 03,
 „Jede Rotation ihre eigenen Werte“.
 
-### Tank im Rudel: Fläche um sich trotz eines Gegners, den keine Fläche treffen darf · N
-
-Ein einziger Gegner mit Stacheln, Stopp-Markierung oder Tötungsregel im Radius sperrt jede Fläche um den Tank; der Rest
-des Rudels geht auf die Gruppe. Nächster Schritt: Bilanz je Lage (Rückwurf auf den Tank gegen ein Rudel auf der
-Gruppe), Loop. Konzept 03, „Gegner, die keine Fläche treffen darf“.
-
 ### AoE usage: Off – Heilungen mit Schaden gegen Gruppenheilungen in Konzept 07 · N
 
 Mit „AoE usage: Off“ entfallen Assise und Makrokosmos auch im Bosskampf ohne ruhenden Gegner; Konzept 07 lässt

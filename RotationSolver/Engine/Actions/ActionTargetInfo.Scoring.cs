@@ -109,9 +109,11 @@ public partial struct ActionTargetInfo
 			}
 		}
 
+		// A1423: a tank's area around himself may take the spikes along to fetch a loose pack back.
+		var recalls = caught.Count == 0 && countering.Count > 0 && RecallsLoosePack(centre);
 		foreach (var enemy in countering)
 		{
-			if (enemy != null && enemy.GameObjectId != centre.GameObjectId && TurnedBackBy(enemy) && GetCanTarget(centre, enemy))
+			if (!recalls && enemy != null && enemy.GameObjectId != centre.GameObjectId && TurnedBackBy(enemy) && GetCanTarget(centre, enemy))
 			{
 				caught.Add(enemy);
 			}

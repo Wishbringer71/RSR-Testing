@@ -503,6 +503,13 @@
   "match": "Directional Parry let attacks through in full"
  },
  {
+  "id": "tank-area-fetches-loose-pack",
+  "archive": "A1423",
+  "kind": "present",
+  "situation": "tank area: hits an enemy with spikes to fetch",
+  "match": "tank area: .* came back to you"
+ },
+ {
   "id": "bell-follow-up-not-chosen",
   "archive": "A1207",
   "kind": "absent",

@@ -42075,6 +42075,30 @@ auf dem anderen Ziel neu, kostet das einen GCD.
 
 *Vorhersage:* Nach „parries the side you stand on“ steht in der Protokolldatei keine Zeile „no longer passed over“.
 
+**Frage:** Soll der Tank seine Fläche um sich auslassen, wenn ein Gegner mit Stacheln darin steht?
+
+**Befund:** Ja, solange er alle Gegner hält. Schlägt aber ein Gegner des Rudels auf ein Mitglied, das kein Tank ist, verliert die Gruppe
+mehr als der Rückwurf kostet: gemessen 4 % der LP des Tanks (ein Fall, The Whorleater, schwer, 09.12.2026). Vorkommen: Be Gu
+(Pharos Sirius, schwer) trug 9,3 s lang „Shocking Counter“, während seine Zusatzgegner Heiler und Rotmagier trafen; dazu
+gewöhnliche Gegner mit Blaze Spikes in drei Tiefen Gewölben.
+
+**Optionen:** (0) immer sperren. (A) Sperre für Tanks ganz aufheben: Der Tank nimmt bei jeder Fläche einen Rückwurf, auch wenn er
+alle hält. (B) Gebaut: nur mit Haltung, nur für einen losen Gegner im Wirkgebiet, nicht in der kritischen Klasse, höchstens zwei
+Flächen je losem Gegner.
+
+**Nicht ausgenommen:** Stopp-Markierung (ihr Einstellungstext bindet), Tötungsregeln und Eier (Crucible, ohne Tank), gehaltene
+Schläfer.
+
+**Falsifikation:** Kein Defekt, weil „Herausforderung“ und der Fernangriff reichen? Beide holen je einen Gegner. Option falsch, weil der
+Rückwurf den Tank fällt? Die kritische Klasse sperrt. Ändert sich nichts? Selten; die Lage braucht Stacheln und einen losen Gegner.
+
+**Eigener Fehler:** Der erste Konzepttext ordnete den Rückwurf von 4 % einem Schwarzmagier zu; er traf den Fernangriff eines
+Revolverklingen-Tanks. Vor dem Commit berichtigt.
+
+**Prüfgrad:** Mitschnitt, Code, Compile. Im Spiel nicht beobachtet, kein zweiter Prüfer.
+
+*Vorhersage:* Nach einer Zeile „hits an enemy with spikes to fetch“ folgt „came back to you“.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

@@ -2144,6 +2144,12 @@ nur für physische Fernkämpfer und 477 nur für Magier und Heiler. Ice Spikes 1
 „deal ice damage to the attacking opponent" nach „physical damage"; das Muster erfasst sie seit A1335, physisch, und
 trifft am ganzen Statusblatt (5850 Zeilen, xivapi v2) sonst nichts Neues.
 
+*Rückwurf, gemessen* (The Whorleater, schwer, 09.12.2026, alle Spieler): Der Zustand 477 warf jeden der elf Zauber zurück, die
+trafen (Beschwörer, Weißmagier), und keinen von 196 physischen Treffern. Der Zustand 478 warf 22 von 22 Treffern des Tänzers
+zurück, auch den Auto-Angriff, und keinen von 64 Zaubern (Schwarzmagier, Beschwörer, Gelehrter) und 95 Nahkampftreffern
+(Samurai, Revolverklinge). Ein Rückwurf kostete Tänzer, Beschwörer und Weißmagier 8 bis 9 % ihrer maximalen LP, den Tank bei
+seinem einzigen 4 %.
+
 *Unbelegt:* ob eine Aktion ohne Schaden den Rückwurf auslöst. Die Texte nennen Schaden („damage dealt by …“, „upon taking
 damage“) oder nur Angreifer („to attackers“). Preis, wenn ja: ein Rückwurf je Spott, Unterbrechung oder Schwächung, gegen
 einen Gegner am Heiler, einen durchgehenden Zauber oder zehn Prozent mehr Schaden an der Gruppe.
@@ -2160,7 +2166,7 @@ sperrte dazu den Kopf für Magier. (2) „Option falsch, der Wert im Blatt ist u
 Gegner, die irgendeine Art zurückwerfen, sähe Holy Spirit den Gegner weiter nur in der Gegnerliste; die Zielprüfung jeder
 Aktion und die Flächenprüfung lesen diese Liste, der Spott nimmt seine Kandidaten auch aus den Gegnern mit Stacheln.
 
-: Quelling Wave des Beastmaster auf Blaze Spikes und
+*Bannen:* Eine Aktion, die genau diesen Zustand entfernt (Quelling Wave des Beastmaster auf Blaze Spikes und
 Needles Out), darf ihn wählen; Bannen geht vor Meiden, weil es die Stacheln für alle beendet. Sie erreicht ihn, obwohl
 er nicht in der Gegnerliste steht: Die Prüfung, ob eine Aktion ein Ziel erreicht, lässt einen Gegner mit Stacheln zu,
 wenn die Aktion jeden seiner Zustände entfernt, die ihre eigene Art zurückwerfen (`ActionTargetInfo.TurnedBackBy`);
@@ -2332,14 +2338,24 @@ Gegner, die nur unverwundbar sind, gehören nicht dazu: Sie zu treffen kostet ni
 Fläche durch. Eine Fläche mit anderem Mittelpunkt kostet Schaden; eine Fläche, die wartet, dazu die Kampfzeit, in der
 die übrigen Gegner weiter angreifen.
 
-*Offen, mit Preis* (TODO, „Tank im Rudel: Fläche um sich trotz eines Gegners, den keine Fläche treffen darf“): Für einen
-Tank ist die Fläche um ihn das Mittel, die Feindseligkeit eines Rudels zu halten, und um ihn gibt es keinen anderen
-Mittelpunkt. Ein einziger Gegner im Radius mit Stacheln, Stopp-Markierung oder einer Tötungsregel sperrt jede Fläche um
-den Tank; die übrigen Gegner des Rudels gehen auf Heiler und Schadensklassen. Wie oft Gegner in Gruppeninhalten Stacheln
-oder einen Rückwurf tragen, belegt „Gegner mit Stacheln“ nur für Leviathan (The Whorleater, Hard, Extreme, Unreal); die
-übrigen dort genannten Gegner stehen im Crucible. Konstruktion: für den Tank die Bilanz je Lage – Rückwurf auf ihn gegen
-ein Rudel auf der Gruppe – und danach die Fläche um ihn zulassen, wo der Rückwurf weniger kostet; bei Stopp-Markierung
-bindet der Text der Einstellung.
+*Ausnahme: der Tank holt ein loses Rudel zurück (A1423).* Für einen Tank ist die Fläche das Mittel, die Feindseligkeit mehrerer
+Gegner zu halten, und um ihn gibt es keinen anderen Mittelpunkt. Seine Fläche um sich darf darum einen Gegner mit Stacheln mittreffen,
+wenn alles davon gilt:
+- Seine Haltung ist an.
+- Im Wirkgebiet steht ein Gegner, der gerade ein Mitglied angreift, das kein Tank ist.
+- Der Tank ist nicht in der kritischen Klasse; der Rückwurf fällte ihn sonst.
+- Der Eingriff wirkt: Greift derselbe Gegner nach zwei solchen Flächen immer noch das Mitglied an, gilt für ihn wieder die
+  Sperre. Beides steht in der Protokolldatei.
+Hält der Tank alle Gegner, bleibt die Fläche gesperrt, und er greift die übrigen einzeln an.
+
+*Abwägung:* Die Fläche kostet den Tank einen Rückwurf, gemessen 4 % seiner maximalen LP (ein Fall). Ohne sie schlagen die losen Gegner auf Heiler und Schadensklassen,
+bis der Tank jeden einzeln geholt hat; „Herausforderung“ holt nur einen.
+*Wo es vorkommt:* Be Gu (Pharos Sirius, schwer) trug am 06.12.2026 für 9,3 s „Shocking Counter“; in dieser Zeit trafen seine
+Zusatzgegner Heiler und Rotmagier. In drei Tiefen Gewölben tragen gewöhnliche Gegner Blaze Spikes (Zustandslisten in
+BossModReborn e5bdd0b6d, Werkzeugquelle).
+*Nicht ausgenommen* sind die anderen Gegner der Liste: Bei der Stopp-Markierung bindet der Text der Einstellung. Tötungsregeln und
+Eier gelten im Crucible, wo kein Tank spielt. Ein gehaltener Schläfer in den Tiefen Gewölben bleibt liegen: Ihn zu wecken gäbe dem
+Rudel einen Gegner dazu, statt einen zurückzuholen.
 
 *Verworfen:* (a) Nur das Ziel ausschließen (A571): Jede Fläche trifft weiter. (b) Flächen ganz sperren, solange
 ein solcher Gegner lebt: Auch eine Fläche weit weg von ihm entfiele.
@@ -2347,12 +2363,12 @@ ein solcher Gegner lebt: Auch eine Fläche weit weg von ihm entfiele.
 *Optionen und Abwägung im Kampf:* (0) Nullvariante: Nur das Ziel ausschließen, wie (a) – jede Fläche trifft weiter, ein
 Rückwurf der Stacheln trifft dich, eine markierte Puppe oder ein Schläfer wacht auf. (A) Gebaut: Die Fläche sucht einen
 anderen Mittelpunkt oder wartet. (B) Flächen sperren, solange ein solcher Gegner lebt, wie (b). (C) Für den Tank die
-Fläche um ihn nach der Bilanz je Lage (die Konstruktion unter *Offen, mit Preis*). Stärke von (A): kein Treffer auf
+Fläche, wenn ein Gegner des Rudels lose ist (gebaut, *Ausnahme* oben). Stärke von (A): kein Treffer auf
 einen Gegner, den RSR nicht angreifen darf, bei jeder Form. Schwäche: Ein anderer Mittelpunkt kostet Schaden, Warten
 Kampfzeit. Chance: Dieselbe Liste dient Stacheln, Stopp-Markierung, Eiern und Tötungsregeln. Bedrohung: der Tank im
 Rudel, dessen Fläche um ihn keinen anderen Mittelpunkt hat. (0) löst den Rückwurf oder den Bruch der Einstellung aus,
-(B) verliert auch die Flächen weit weg. Für Schadensklassen und Heiler überwiegt (A); für den Tank überwiegt (C), offen,
-bis die Bilanz gerechnet ist.
+(B) verliert auch die Flächen weit weg. Für Schadensklassen und Heiler überwiegt (A); für den Tank überwiegt (A) mit
+der Ausnahme (C).
 
 *Gegenthese 1:* Ein Gegner wandert in die Fläche, nachdem sie ausgelöst ist. Nicht abwendbar: RSR prüft beim Auslösen;
 eine Fläche mit Wirkzeit trifft, wer bei ihrem Ende darin steht. Preis: ein Treffer, so selten wie ein Gegner, der in der

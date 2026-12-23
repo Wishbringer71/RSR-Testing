@@ -195,6 +195,7 @@ two misses in a row.
 - **Tankbuster markers are learned per boss.** Bosses of one dungeon often share the same marker, and the tank prepared for the previous boss's hit: its size and its timing. Each boss now keeps its own entry.
 - **The ranged attack on an enemy hitting the healer needs your stance.** Without it, a second tank kept throwing at that enemy for up to twelve GCDs and never pulled it off.
 - **Paladin: Passage of Arms protects the party even when you have to walk.** Its mitigation lies on the party for five seconds from the press on, so RSR now starts it for a raidwide in that time even if you stand in an area. With "Lock movement while casting", it holds you in danger only when that decides whether a member survives.
+- A tank's area attack around himself no longer waits for an enemy with spikes while another enemy it would hit is attacking a member who is no tank. It needs his stance, stops when his own HP are critical, and is tried at most twice per loose enemy.
 
 ## Beastmaster (The Masked Crucible)
 

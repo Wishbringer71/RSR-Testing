@@ -705,6 +705,20 @@ public static partial class Watcher
 			}
 		}
 
+		if (DataCenter.Role == JobRole.Tank && DataCenter.CounteringHostiles.Count > 0 && action.IsRealGCD())
+		{
+			List<IBattleChara> hit = [];
+			foreach (var effect in set.TargetEffects)
+			{
+				if (HasDamage(effect) && Svc.Objects.SearchById(effect.TargetID) is IBattleChara enemy)
+				{
+					hit.Add(enemy);
+				}
+			}
+
+			LoosePack.NoteArea(hit);
+		}
+
 		foreach (var effect in set.TargetEffects)
 		{
 			if (effect.TargetID == mainId && TryGetDamageEntry(effect, out var entry))
