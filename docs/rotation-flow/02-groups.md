@@ -256,8 +256,8 @@ flowchart TD
      Schaden.
    - *Maß der Wahrscheinlichkeit:* zwei Gegner in 5 y um den Tank.
    - Die Bilanz gegen den Preis steht unter „Ausgaben in der Fläche erst, wo sie mindestens so viel bringen“,
-     *Optionen, Flächen-Combo ab zwei Gegnern*. Die Herkunft der Zahl ist nicht dokumentiert, die günstigere Bauart (C)
-     nicht gemessen; offen (TODO, „Tanks: Flächen-Combo ab zwei Gegnern“).
+     *Optionen, Flächen-Combo ab zwei Gegnern*. Die Zahl stammt aus Upstreams Vorgänger (24.02.2024), ohne Begründung
+     dort; sie bleibt aus den Gründen dieser Bilanz.
 4. **Kein Raise.** Die GCD-Heilung des Paladins steht unter „Wo die Gruppe auseinanderläuft“.
 5. **Reflexion in Flächen- und Einzelabwehr** nach der zentralen Regel für Gegner-Debuffs
    (`ShouldSustainMitigationDebuff`), bei allen vier. Am Tankbuster wartet sie (`KeepsEnemyDebuffForRaidwide`, für jede Rolle), wenn
@@ -336,7 +336,7 @@ die Feindseligkeit („Identisch in allen vier").
 | Krieger: Decimate 180 gegen Fell Cleave 580 | 4 |
 | Krieger: Chaotic Cyclone 200 gegen Inner Chaos 700 (beide kritisch direkt) | 4 |
 | Krieger: Orogeny 150 gegen Upheaval 420 | 3 |
-| Krieger: Chaotic Cyclone 200 (kritisch direkt) gegen Fell Cleave 580 (Stufe 72–79, vor Inner Chaos) | nach Potenz 3 |
+| Krieger: Chaotic Cyclone 200 (kritisch direkt) gegen Fell Cleave 580 (Stufe 72–79, vor Inner Chaos) | 2 |
 | Krieger: Steel Cyclone 160 gegen Fell Cleave 580 (Stufe 54–59) | 4 |
 | Krieger: Steel Cyclone 160 gegen Inner Beast 330 (Stufe 45–53) | 3 |
 | Dunkelritter: Quietus 240 gegen Bloodspiller 600 | 3 |
@@ -345,9 +345,10 @@ die Feindseligkeit („Identisch in allen vier").
 
 Die Stufen der Krieger-Zeilen folgen dem Job-Guide: Inner Beast wird mit Stufe 54 zu Fell Cleave, Steel Cyclone mit 60
 zu Decimate, Chaotic Cyclone kommt mit 72, Inner Chaos mit 80. Zwischen 72 und 79 steht ein sicher kritischer
-Direkttreffer gegen einen gewöhnlichen Treffer; der Vergleich aus den Wirktexten rechnet nur die Potenz. [Schätzung: Mit
-dem Faktor eines kritischen Direkttreffers, rund 1,75, läge der Gleichstand dort bei zwei Gegnern.] Offen (TODO,
-„Tanks: Flächen-Combo ab zwei Gegnern“).
+Direkttreffer gegen einen gewöhnlichen Treffer. [Schätzung: Er bringt rund das 1,6- bis 1,75-Fache eines Durchschnittstreffers; bei zwei
+Gegnern genügt das 1,45-Fache (580 gegen 400).] Deshalb geht Chaotic Cyclone dort ab der Gegnerzahl der Aktion (ab Werk 2), ohne
+Vergleich der bloßen Potenz, und trifft dabei beide Gegner (A1427). Bereit ist die Aktion, sobald sich Decimate in sie verwandelt; Fell
+Cleave verwandelt sich erst ab Stufe 80 in Inner Chaos und sagt darunter nichts über sie.
 
 The Balance stimmt für den Krieger überein (Decimate und Chaotic Cyclone ab 4, Orogeny ab 3; Stand des Guides 7.4,
 27.12.2025, an 7.5 nicht angepasst – die Rechnung aus den Wirktexten von 7.5 kommt auf dieselben Zahlen). **Im Kampf:**
@@ -371,9 +372,8 @@ der sie nach den Wirktexten mindestens die Einzelversion bringt, bei Gleichstand
 Fläche ab zwei Gegnern, für die Feindseligkeit: bei zwei Gegnern 220 Potenz je Fell Cleave und 300 je Inner Chaos
 weniger. *Abwägung im Kampf:* (B) stärkt: Jede Ausgabe bringt den größeren Schaden, und ab der Schwelle trägt sie
 Feindseligkeit auf alle. Schwäche: Unter Inner Release gehen bis zu vier GCDs in Folge auf ein Ziel (*Preis*). Chance:
-Die Schwelle folgt den Wirktexten des laufenden Patches. Bedrohung: Zwischen Stufe 72 und 79 vergleicht sie einen sicher
-kritischen Direkttreffer nur nach Potenz und geht erst bei drei Gegnern in die Fläche, wo der Gleichstand bei zwei liegt
-(*Schätzung* in diesem Abschnitt). (0) verliert Schaden und Feindseligkeit ab der Schwelle, (A) verliert Schaden unter
+Die Schwelle folgt den Wirktexten des laufenden Patches. Bedrohung: Sie vergleicht nur Potenz; wo eine Seite sicher
+kritisch trifft und die andere nicht (Stufe 72–79), gilt sie deshalb nicht. (0) verliert Schaden und Feindseligkeit ab der Schwelle, (A) verliert Schaden unter
 ihr und veraltet mit dem Patch, (C) zahlt Schaden für Feindseligkeit, die die Flächen-Combo schon trägt. Es überwiegt
 (B).
 
@@ -387,8 +387,12 @@ Damage Dealer sie zieht. Schwäche: der *Preis gegen genau zwei Gegner* (110, 10
 Die Gegnerzahl ist je Aktion einstellbar. Bedrohung: Zwei Gegner, die beide schon den Tank angreifen, kosten denselben
 Preis ohne Nutzen. (0) und (B) lassen den zweiten Gegner beim Krieger und beim Dunkelritter ohne Feindseligkeit aus
 GCDs. (C) zahlt den Preis nur, wo ein Gegner nicht auf dem Tank steht; ihr Preis: Wendet sich der zweite Gegner einem
-Damage Dealer zu, trifft er ihn, bis der nächste GCD des Tanks die Flächen-Combo wirkt. Es überwiegt (A), bis (C)
-gemessen ist: offen (TODO, „Tanks: Flächen-Combo ab zwei Gegnern“).
+Damage Dealer zu, trifft er ihn, bis der nächste GCD des Tanks die Flächen-Combo wirkt. *Messung (30 Mitschnitte, Gruppen aus vier):*
+Genau zwei Gegner traf die Flächen-Combo in 4 bis 14 % der Combo-GCDs eines Tanks (Revolverklinge 45 von 1.109, Dunkelritter unter RSR
+51 von 766, Krieger 147 von 1.890, Paladin 98 von 694). (C) brächte dem Dunkelritter dort 107 Potenz je GCD, [Schätzung: rund ein Prozent
+seines Schadens, zwei Promille des Schadens der Gruppe]. Dafür endeten nach dem zweiten Treffer alle weiteren auf dem zweiten Gegner,
+und das Risiko, ihn zu verlieren, sinkt mit jedem Treffer weiter („Ein Gegner, den der Tank erst einmal getroffen hat, geht vor den
+Einzelzielketten“, Tabelle). Es überwiegt (A).
 
 ### Ein Gegner, den der Tank erst einmal getroffen hat, geht vor den Einzelzielketten
 
@@ -455,8 +459,8 @@ Mitglied außer dem Tank trifft (Zeile 21 oder 22, Quelle der Gegner, Ziel kein 
 
 *Falsifikation:* (1) *Kein Defekt ohne die Regeln:* widerlegt an den Zahlen – ohne Lohn-Schwelle Decimate 360 gegen Fell
 Cleave 580 bei zwei Gegnern; ohne Flächen-Combo ab zwei keine Feindseligkeit aus GCDs auf dem zweiten Gegner. (2)
-*Option falsch:* (C) der Flächen-Combo kann denselben Schutz billiger tragen; offen mit Messung. Die Lohn-Schwelle
-zwischen Stufe 72 und 79 rechnet nur Potenz (Schätzung). (3) *Ausgeliefert, und nichts ändert sich?* Gegen einen Gegner,
+*Option falsch:* (C) der Flächen-Combo spart zwei Promille des Schadens der Gruppe und nimmt dem zweiten Gegner die
+weiteren Treffer. (3) *Ausgeliefert, und nichts ändert sich?* Gegen einen Gegner,
 mit „AoE usage“ auf Off oder wenn die Gegnerzahl einer Aktion über ihrer Lohn-Schwelle eingestellt ist.
 
 ### Ein Gegner auf einem Nicht-Tank, während Herausforderung abklingt

@@ -42151,6 +42151,19 @@ Verlust, weil darin nur ein Dunkelritter unter RSR spielte.
 *Vorhersage:* `tank-area-first-second-hit`: Im Dungeon als Tank schreibt `DefenseTrace.log` „enmity: area first“ zuerst mit null, dann mit
 einem Treffer; steht dort derselbe Gegner fortlaufend mit null Treffern, zählt RSR die Treffer nicht.
 
+*Frage:* Lohnt die Flächen-Combo der Tanks gegen genau zwei Gegner, und was gilt für Chaotic Cyclone zwischen Stufe 72 und 79?
+*Messung:* Genau zwei Gegner traf die Flächen-Combo in 45 von 1.109 (Revolverklinge), 51 von 766 (Dunkelritter unter RSR), 147 von 1.890
+(Krieger) und 98 von 694 (Paladin) Combo-GCDs. Einzelziel-Combos brächten dort rund ein Prozent des Tankschadens (Schätzung) und nähmen dem
+zweiten Gegner die weiteren Treffer: bleibt bei zwei. Herkunft der Zahl: Upstreams Vorgänger, 083b25b17 vom 24.02.2024.
+*Defekt:* `ModifyChaoticCyclonePvE` fragte, ob Fell Cleave sich in Inner Chaos verwandelt hat (seit e86a2c023, 08.01.2025); das geschieht erst
+ab Stufe 80. Zwischen 72 und 79 kam Chaotic Cyclone in WAR_Reborn nur als verwandeltes Decimate ab drei Gegnern, in einer fremden Rotation
+gar nicht. Jetzt fragt sie Decimate, und die Aktion geht dort ab zwei Gegnern: 400 Potenz sicher kritisch gegen 580 gewöhnlich.
+*Klassensuche:* Alle übrigen Freigaben, die die Verwandlung einer anderen Aktion lesen, geprüft. Verwandt ist nur der Beschwörer auf
+Stufe 58 und 59 (Astral Impulse wird an Deathflare erkannt, das ab 60 kommt); dort geht nichts verloren, weil sich Ruin III laut
+Wirktext selbst verwandelt.
+*Preis:* keiner gefunden.
+*Prüfgrad:* Wirktexte, Compile, Prüfskripte; kein Mitschnitt eines Kriegers unter RSR, im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

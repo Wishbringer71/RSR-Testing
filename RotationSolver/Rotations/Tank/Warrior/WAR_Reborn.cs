@@ -392,7 +392,9 @@ public sealed partial class WAR_Reborn : WarriorRotation
 			// Each spender's area version only where it deals at least the single one on the enemies it reaches, by their
 			// tooltips (concept 02, "Ausgaben in der Fläche erst, wo sie mindestens so viel bringen"; A473): Decimate and
 			// Chaotic Cyclone from 4, Orogeny and Steel Cyclone from 3 at patch 7.5, each AoE count the lower bound.
-			if (ChaoticCyclonePvE.CanUse(out act) && AreaWorthOver(ChaoticCyclonePvE, InnerChaosPvE))
+			// Below Inner Chaos it stands against Fell Cleave, a common hit against its sure critical direct one: worth it from
+			// its own count of enemies, 2 by default (A1427).
+			if (ChaoticCyclonePvE.CanUse(out act) && (!InnerChaosPvE.EnoughLevel || AreaWorthOver(ChaoticCyclonePvE, InnerChaosPvE)))
 			{
 				return true;
 			}

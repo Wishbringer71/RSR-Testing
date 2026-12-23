@@ -81,17 +81,6 @@ bei Treffern, die die alte Stellung nicht genommen hätte, Vorlaufzeit von einem
 nach dem Fenster (tragende Annahme T2); ein Messweg für P4 (seine Eingabe überstimmt BossMods Bewegung). Konzept 02,
 „Anforderungen“ P1, P4 und P6, „Tragende Annahmen“.
 
-### Tanks: Flächen-Combo ab zwei Gegnern · N
-
-Alle vier Tanks wirken ihre Flächen-Combo ab zwei Gegnern, die Referenz ab drei. Im Kampf: Gegen genau zwei Gegner
-kostet das je Füll-GCD 110 (Krieger), 107 (Dunkelritter) und 120 (Revolverklinge) Potenz, beim Paladin nichts, und hält
-dafür den zweiten Gegner; der Preis fällt auch, wo beide schon den Tank angreifen. Nächster Schritt: Herkunft der Zahl
-messen (Upstream oder Fork, Datum); Bauart (C) – ab zwei nur, solange ein Gegner nicht den Tank anvisiert – am
-Mitschnitt gegen ihren Preis messen (Treffer eines Nebengegners auf einen Damage Dealer nach seiner Abwendung); für den
-Krieger zwischen Stufe 72 und 79 den sicher kritischen Direkttreffer von Chaotic Cyclone in die Lohn-Schwelle rechnen.
-Konzept 02, „Identisch in allen vier“ (Tanks), Punkt 3, und „Ausgaben in der Fläche erst, wo sie mindestens so viel
-bringen“.
-
 ### Blaumagier: geteilte Abklingzeiten, Rückstoß und Schaden über Zeit im Fenster · N
 
 Konzept 01 nennt für den Blaumagier offene Lagen: Matra-Magie nimmt unter Tank- und Heiler-Mimikry Drachenkraft und
