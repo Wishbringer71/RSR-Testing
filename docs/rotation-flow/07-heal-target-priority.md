@@ -1989,7 +1989,7 @@ eigenen Daten des Spiels erkannt:
 |---|---|---|---|
 | **tötet am Ende** | Symbol von Verhängnis (215503, sechs Doom-Zeilen) oder Wirktext mit „KO" (Necrosis 2965, Throttle 700; xivapi, 05.11.2026) | Doom (910, 3364, 4594), Necrosis (2965) | vor jeder Heilung – sie rettet ein Leben; nur der Heilung eines Mitglieds der kritischen Klasse weicht sie, solange danach noch Zeit für jede tödliche Reinigung bleibt (A1365) |
 | **schlägt beim Ablauf um** (A574) | Wirktext nennt, was beim Ablauf oder ohne Reinigung folgt: „When this effect expires …", „… when effect expires", „If not cured …", „… before it detonates" (xivapi, 05.11.2026) | Freezing 2251 (dann Deep Freeze), Half-asleep 3022 (dann Sleep), Nymian Plague 785 (Verwandlung), Aetherochemical Bomb 723 (detoniert) | vor jeder Heilung, solange kein Mitglied in der kritischen Klasse steht – dessen Heilung rettet jetzt ein Leben, die Reinigung erst beim Ablauf; läuft er innerhalb eines GCD ab, ohne die eingestellte Reinigungsverzögerung (Konzept 18, „Tarnung: Zufallsverzögerungen“), der kritischen Klasse weicht er weiter; die Rücklage der Wiederbelebung bleibt |
-| **Schaden über Zeit** | Wirktext „damage over time" (derselbe Erkenner wie Konzept 08, „Schaden über Zeit: HoT gegen DoT“) | Bleeding (273), Poison (2104), Concussion (3521) | liegt er, solange ein Gegner in Reichweite ist, auf mehr als einem Mitglied und hat der Job einen Gruppen-HoT, nie – dann antwortet die Heilung über Zeit für die Gruppe (Weißmagier, Astrologe: Konzept 08, „Schaden über Zeit: HoT gegen DoT“; Gelehrter, Weiser: ihre Fähigkeiten über die Heilschwellen); auf einem einzigen Mitglied, ohne Gegner in Reichweite oder ohne Gruppen-HoT wie die übrigen |
+| **Schaden über Zeit** | Wirktext „damage over time" (derselbe Erkenner wie Konzept 08, „Schaden über Zeit: HoT gegen DoT“) | Bleeding (273), Poison (2104), Concussion (3521) | liegt er, solange ein Gegner in Reichweite ist, auf mehr als einem Mitglied und antwortet der Gruppen-HoT des Jobs rechtzeitig („Wann der Gruppen-HoT des Jobs die Reinigung ersetzt“), nie – dann antwortet die Heilung über Zeit für die Gruppe (Weißmagier, Astrologe: Konzept 08, „Schaden über Zeit: HoT gegen DoT“; Gelehrter, Weiser: ihre Fähigkeiten über die Heilschwellen); auf einem einzigen Mitglied, ohne Gegner in Reichweite oder ohne rechtzeitigen Gruppen-HoT wie die übrigen |
 | **übrige** | alles andere auf der Liste „Dispellable debuffs" | Stun, Sleep, Silence, Paralysis, Bind, Slow (561 u. a.), Blind | am angegriffenen Tank nach „Kontrollverlust am Tank“, sonst nur ohne Heil- und Abwehranlass und nur mit Mana über der Rücklage der Wiederbelebung |
 
 *Was keine Reinigung nimmt, nimmt volle Heilung (A573):* Sagt der englische Wirktext „Effect dissipates once fully
@@ -2032,16 +2032,27 @@ Die Dringlichkeit – ein Zustand, der innerhalb von zwei GCDs abläuft, geht oh
 „Tarnung: Zufallsverzögerungen“) – gilt für jeden Reiniger, auch den Barden, nur für die ersten beiden Arten: Was nicht
 tötet und nicht umschlägt, endet nur.
 
-„Gruppen-HoT des Jobs" heißt auf seiner Stufe gelernt: Medica II oder III (Weißmagier), Aspected Helios oder Helios
-Conjunction (Astrologe), Whispering Dawn mit der Fee (Gelehrter), Physis oder Physis II (Weiser). Gelernt reicht in zwei
-Lagen nicht: Beim Weißmagier und Astrologen antwortet der HoT nur mit eingeschalteter
-„Heal over time against an enemy's damage over time" (ab Werk an, Konzept 08, „Schaden über Zeit: HoT gegen DoT“), und
-Whispering Dawn und Physis sind Fähigkeiten mit 60 s Abklingzeit (xivapi v2, Action 16537, 24288). Ist die Option aus
-oder die Fähigkeit nicht bereit, bekommt ein DoT auf der Gruppe weder Reinigung noch gezielten HoT; die Heilschwellen
-fangen ihn erst, wenn die LP fallen. *Offen, mit Preis* (TODO,
-„Reinigung: Gruppen-HoT ausgeschaltet oder nicht bereit“): Konstruktion: Gruppen-HoT heißt gelernt und eingeschaltet
-(Weißmagier, Astrologe) oder bereit innerhalb der Restdauer des DoTs (Gelehrter, Weiser), sonst gilt der DoT wie die
-übrigen; Preis: eine Reinigung für einen DoT, den kurz darauf ein HoT getragen hätte.
+**Wann der Gruppen-HoT des Jobs die Reinigung ersetzt (A1371).** Er muss antworten, bevor die Reinigungen fertig wären.
+- *Weißmagier und Astrologe* – Medica II oder III, Aspected Helios oder Helios Conjunction, auf der Stufe gelernt und
+  nicht abgeschaltet: solange RSR ihn gegen den DoT wirkt. Dazu stehen „Heal over time against an enemy's damage over
+  time“ (ab Werk an, Konzept 08, „Schaden über Zeit: HoT gegen DoT“) und die automatische Heilung an, und die Rotation
+  erlaubt GCD-Heilungen auf die Gruppe.
+- *Gelehrter und Weiser* – Whispering Dawn mit der Fee, Physis oder Physis II, Fähigkeiten mit 60 s Abklingzeit (xivapi
+  v2, Action 16537, 24288): solange ihr HoT läuft, oder wenn sie bereit sind, bevor der DoT endet und bevor je Träger
+  ein GCD vergangen ist. So lange bräuchten die Reinigungen.
+- *Sonst* gilt der DoT wie die übrigen Zustände: Reinigung, wenn weder Heilung noch Abwehr ansteht und das Mana über
+  der Rücklage der Wiederbelebung liegt.
+- *Im Kampf:* Der Weiser setzt Physis II auf einen Raidwide, 25 s später liegt eine Blutung auf dreien. Physis II fehlt
+  noch 35 s. Galt „gelernt“ als Antwort, tickte die Blutung auf allen dreien, bis die LP die Heilschwelle erreichten. Mit
+  der Regel reinigt er sie in drei GCDs, solange niemand Heilung braucht.
+- *Optionen:* „gelernt“ genügt (Nullvariante): lässt die Lage oben offen. Immer reinigen, wenn der HoT nicht sofort geht:
+  kostet acht GCDs für acht Träger, obwohl der HoT nach zwei GCDs käme. „Bereit vor dem Ende des DoTs“ ohne die Frist je
+  Träger: Bei 20 s DoT und 18 s Abklingzeit tickte er 18 s ohne Antwort.
+- *Preis:* Eine Reinigung für einen DoT, den kurz darauf ein HoT getragen hätte, kostet einen Schadens-GCD je Träger.
+- *Falsifikation:* (1) *Kein Defekt:* Die Heilschwellen fangen den DoT auf. Ja, aber erst nach dem Schaden, und mit
+  Heilungen, die mehr kosten als die Reinigung zu Beginn. (2) *Option falsch:* Der DoT kommt gleich wieder, die Reinigung
+  verpufft. Sie geht nur, wenn nichts anderes ansteht, und kostet dann höchstens Schaden. (3) *Ausgeliefert, und nichts
+  ändert sich:* beim Weißmagier und Astrologen mit den Vorgaben ab Werk, gewollt.
 
 **Kontrollverlust am Tank (A1366).** Hält ein Zustand einen Tank von seinen Aktionen ab, während ihn ein Gegner angreift, steht seine
 Reinigung wie die zweite Art vor jeder Heilung außer der eines Mitglieds der kritischen Klasse.
@@ -2091,7 +2102,7 @@ am Odin-Kampf 22 Esuna für 8.800 MP, drei davon, während ein Mitglied bei 0 % 
 **Gegenthesen.**
 - *Ein Zustand, der nur Zeit kostet, darf hinter jeder Heilung warten.* Für den Tank, den ein Gegner angreift, gilt das
   nicht (Abschnitt „Kontrollverlust am Tank“): Seine fehlende Minderung nimmt der Gruppe mehr als ein GCD Heilung gibt.
-- *Ein Schaden über Zeit auf zwei Mitgliedern, und der Job hat (auf dieser Stufe) keinen Gruppen-HoT:* Zwei Reinigungen
+- *Ein Schaden über Zeit auf zwei Mitgliedern, und kein Gruppen-HoT des Jobs antwortet:* Zwei Reinigungen
   wären billiger als das Durchheilen. Widerlegt durch die Tabelle: Ohne Gruppen-HoT gilt der DoT wie die übrigen und
   wird gereinigt, sobald nichts ansteht. Ebenso ohne Gegner in Reichweite, wo kein GCD gegen Schaden steht.
 - *Unter Mana-Not fällt die Reinigung einer Betäubung oder eines Schlafs bei einem anderen Mitglied weg.* Nicht

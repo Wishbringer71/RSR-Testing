@@ -474,12 +474,6 @@ einen Grund dafür nennt weder Konzept noch Archiv. Ort: `CancelCastUpdater`, `H
 Schritt: Loop (Abbruch wie jede Heilung gegen die abgelaufene Wirkzeit), dann Code. Konzept 07, „Die
 Füllheilung: heilen, wenn nichts anderes zu tun ist“.
 
-### Reinigung: Gruppen-HoT ausgeschaltet oder nicht bereit · N
-
-Ist „Heal over time against an enemy's damage over time" aus oder Whispering Dawn bzw. Physis nicht bereit, bekommt ein
-DoT auf der Gruppe weder Reinigung noch gezielten HoT. Ort: `CustomRotation.HasGroupHealOverTime`. Nächster Schritt:
-Loop zur Konstruktion im Konzept, dann Code. Konzept 07, „Reinigung oder Heilung“.
-
 ### Streckung: Gelehrter und Weiser · N
 
 Gelehrter und Weiser strecken nicht; ihre Gruppenmittel fallen auf denselben Treffer, und der nächste Raidwide steht

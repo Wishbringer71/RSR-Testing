@@ -248,10 +248,24 @@ public partial class CustomRotation
 	}
 
 	/// <summary>
-	/// Whether the job has, at its level, a heal over time for the party - the answer to a damage over time on several
-	/// members, which a healer then does not cleanse one by one (concept 07, "Reinigung oder Heilung", A565).
+	/// Whether the job's heal over time for the party answers a damage over time on several members within
+	/// <paramref name="window"/> seconds, so that the healer does not cleanse them one by one (concept 07, "Wann der
+	/// Gruppen-HoT des Jobs die Reinigung ersetzt", A565, A1371).
 	/// </summary>
-	internal virtual bool HasGroupHealOverTime => false;
+	internal virtual bool GroupHealOverTimeAnswers(float window) => false;
+
+	/// <summary>A GCD heal over time answers while RSR casts it against a damage over time (<see cref="HotAgainstDot"/>).</summary>
+	private protected bool GcdHotAnswers(IBaseAction hot)
+	{
+		return hot.EnoughLevel && hot.IsEnabled && Service.Config.HotAgainstDot && Service.Config.AutoHeal && CanHealAreaSpell;
+	}
+
+	/// <summary>An ability answers while its heal over time runs, or once it is back within <paramref name="window"/>.</summary>
+	private protected static bool AbilityHotAnswers(IBaseAction hot, float window)
+	{
+		return hot.EnoughLevel && hot.IsEnabled
+			&& (hot.Cooldown.WillHaveOneCharge(window) || hot.Cooldown.RecastTimeElapsedRaw < DefensiveValues.DurationOf(hot.ID));
+	}
 
 	/// <summary>
 	/// <paramref name="group"/> where more than one member within its reach needs a heal over time against an enemy's

@@ -12,17 +12,16 @@ internal static partial class TargetUpdater
 	/// runs out - goes before every heal, except that it yields to a member of the critical class while every such cleanse
 	/// still fits in after that heal (A1365); one that turns into something worse when it runs out (A574) before every heal
 	/// while no member stands in the critical class, and so does one that keeps an attacked tank from his actions (A1366). Anything else only while no heal or defence is asked for, the listed (dangerous)
-	/// first; and a damage over time borne by more than one member, while an enemy is in reach and the job has a heal over
-	/// time for the party, not at all - that heal answers it. The MP a raise needs is kept in the
+	/// first; and a damage over time borne by more than one member, while an enemy is in reach and the job's heal over time
+	/// for the party comes before the cleanses would be through, not at all - that heal answers it (A1371). The MP a raise needs is kept in the
 	/// action's own check (ActionBasicInfo.LeavesMpForRaise).
 	/// </summary>
 	private static IBattleChara? HealerDispelTarget(List<IBattleChara> candidates, bool nothingAsked)
 	{
-		var spreadDotsWait = DataCenter.HasHostilesInRange
-			&& DataCenter.CurrentRotation is RotationSolver.Rotations.CustomRotation { HasGroupHealOverTime: true };
+		var rotation = DataCenter.HasHostilesInRange ? DataCenter.CurrentRotation as RotationSolver.Rotations.CustomRotation : null;
 		_dotBearers.Clear();
 		var minRemaining = 1 + DataCenter.DefaultGCDRemain;
-		if (spreadDotsWait)
+		if (rotation != null)
 		{
 			foreach (var member in DataCenter.PartyMembers)
 			{
@@ -64,7 +63,10 @@ internal static partial class TargetUpdater
 					continue;
 				}
 
-				if (spreadDotsWait && _dotBearers.GetValueOrDefault(status.StatusId) > 1)
+				// One GCD per bearer is what the cleanses would take; a status that shows no time left has no end.
+				var bearers = _dotBearers.GetValueOrDefault(status.StatusId);
+				if (bearers > 1 && rotation!.GroupHealOverTimeAnswers(Math.Min(bearers * DataCenter.DefaultGCDTotal,
+					status.RemainingTime > 0f ? status.RemainingTime : float.MaxValue)))
 				{
 					continue;
 				}

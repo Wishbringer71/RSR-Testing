@@ -306,10 +306,6 @@
    "member": "protected override bool HotAgainstDotByJob(out IAction? act)"
   },
   {
-   "file": "RotationSolver/Rotations/Healer/Astrologian/AstrologianRotation.cs",
-   "member": "internal override bool HasGroupHealOverTime => AspectedHeliosPvE.EnoughLevel || HeliosConjunctionPvE.EnoughLevel;"
-  },
-  {
    "file": "RotationSolver/Rotations/Ranged/Bard/BardRotation.cs",
    "member": "protected static float SongDuration(IBaseAction song)"
   },
@@ -364,14 +360,6 @@
   {
    "file": "RotationSolver/Rotations/Melee/Reaper/ReaperRotation.cs",
    "member": "protected static bool SoulsowFitsThePause => InCombatPause"
-  },
-  {
-   "file": "RotationSolver/Rotations/Healer/Sage/SageRotation.cs",
-   "member": "internal override bool HasGroupHealOverTime => PhysisPvE.EnoughLevel || PhysisIiPvE.EnoughLevel;"
-  },
-  {
-   "file": "RotationSolver/Rotations/Healer/Scholar/ScholarRotation.cs",
-   "member": "internal override bool HasGroupHealOverTime => WhisperingDawnPvE.EnoughLevel && DataCenter.HasPet();"
   },
   {
    "file": "RotationSolver/Rotations/Magical/Summoner/SummonerRotation.cs",

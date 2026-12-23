@@ -41366,6 +41366,11 @@ Geprüft, ob ein gelisteter Flächencast, der nur ihn trifft, Gruppenminderungen
 - *Verworfen:* Öffnen erst ab zwei erreichten Mitgliedern; verfehlt die Zählung eine Instanz, fehlt der Gruppe die Minderung.
 - *Prüfgrad:* Messung an seinen Spuren und Code; für Savage gilt nur die Begründung aus der Aufnahme der Liste.
 
+Lag ein Schaden über Zeit auf mehreren Mitgliedern, reinigte kein Heiler ihn, sobald sein Job einen Gruppen-HoT gelernt hatte, auch wenn der auf Abklingzeit lag oder abgeschaltet war.
+- *Behoben:* Der HoT ersetzt die Reinigung nur, wenn er läuft oder kommt, bevor die Reinigungen fertig wären (ein GCD je Träger) und der DoT endet. Beim Weißmagier und Astrologen muss „Heal over time against an enemy's damage over time“ an sein.
+- *Preis:* je Reinigung ein Schadens-GCD, nur ohne Heil- und Abwehranlass.
+- *Prüfgrad:* Code, Compile; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
