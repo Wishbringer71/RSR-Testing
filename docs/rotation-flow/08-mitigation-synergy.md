@@ -2051,12 +2051,12 @@ Belege abgerufen 18.10.2026 (xivapi v2, Blätter `Action` und `Status`, englisch
     schädlichen Status legte (dann nur auf ein einzelnes Ziel, aus demselben Grund) oder einen Gegner stärkte oder
     heilte (in jeder Form) – gelernt in `HarmfulEnemyCasts` („Andere schädliche Wirkungen");
 - für den Schlaf: ohne Sleep Resistance, nicht von einer gespeicherten widerstehenden Art, in diesem Kampf seltener
-  eingeschläfert, als seine Art vor einem Widerstand vertrug (für eine Art ohne eigenen Eintrag legt dieses Konzept
-  nicht fest, welcher Eintrag gilt: *Offen*, TODO, „Schlaf: Abnutzung bei einer Art ohne eigenen Eintrag und nach dem
-  Ende der Immunität“), und nicht gerade von einem Schlaf
+  eingeschläfert, als seine Art vor einem Widerstand vertrug, und nicht gerade von einem Schlaf
   getroffen (sein Status zeigt sich erst später; am 21.10.2026 gingen zwei Schlafe auf dasselbe Wirken). Gezählt wird
   jeder Schlaf auf den Gegner, wer ihn auch wirkte; und seine Aktion ist nicht als vom Schlaf nicht stoppbar
-  gespeichert („Gespeichertes Wissen“). Für die Betäubung gilt diese Sperre nicht: Eine Betäubung bricht auch ein Wirken ab, das unter
+  gespeichert („Gespeichertes Wissen“). Eine Art ohne eigenen Eintrag nimmt die niedrigste Grenze, die eine andere Art
+  gezeigt hat, soweit sie über dem liegt, was sie selbst schon vertrug: Die Abnutzung gehört dem Spiel, nicht der Art. Hat
+  noch keine Art widerstanden, sperrt nichts; der erste Widerstand kostet einen GCD und lehrt die Grenze. Für die Betäubung gilt diese Sperre nicht: Eine Betäubung bricht auch ein Wirken ab, das unter
   Schlaf weiterläuft (`IsCastWorthStopping` ohne, `IsCastToStop` mit der Sperre).
 
 ### Entscheidung
@@ -2306,9 +2306,12 @@ Wirkung einmal gesehen hat und die Zeit reicht. Messweg: die Zeile „learned: �
 - *Betäubung erschöpft:* Nach wiederholter Betäubung ist ein Gegner vorübergehend immun (`StunWatch`); dann bleibt der
   Schlaf.
 - *Lange Kämpfe:* Die Abnutzung endet nach einer Weile wieder; die Regel sperrt den Gegner trotzdem bis zum Kampfende,
-  weil die Dauer unbelegt ist. Das kostet je Ende der Immunität (Gemeinschaftsquellen: 30 bis 60 s) die Schlafe, die
-  der Gegner danach wieder vertrüge – nur auf einem Nicht-Boss, der so lange lebt (*Offen*, TODO, „Schlaf: Abnutzung bei
-  einer Art ohne eigenen Eintrag und nach dem Ende der Immunität“).
+  weil ihre Dauer für den Schlaf unbelegt ist. *Gemessen* (30 Mitschnitte): Schlaf landete auf 16 Gegnern, auf einem davon
+  dreimal (30, 15 und 7 s), auf keinem öfter. Einen Widerstand hatte bis 16.12.2026 keine Art gelehrt. Die Sperre traf
+  also noch nie. An der Betäubung, die getrennt zählt, war die Dauer nach bis zu 40 s Pause noch verkürzt und nach 104 s
+  einmal wieder voll. Ein Gegner müsste demnach alle Schlafe bekommen haben und danach noch mindestens 40 s leben, ohne
+  Boss zu sein. *Preis:* In diesem Fall fehlen die Schlafe, die er wieder vertrüge. Eine Frist für neue Versuche ist
+  deshalb nicht gebaut; ihr erster Irrtum kostete denselben GCD, den sie sparen soll.
 - *Wiederholtes Wirken:* Wirkt der geweckte Gegner erneut, kostet jeder Abbruch wieder einen GCD.
 - *Gewählt, aber nicht gewirkt:* Die Wahl gilt nur für den Augenblick; bewegt er sich danach oder fällt ein Mitglied in
   die kritische Klasse, geht der GCD anders – beides gewollt. Ein oGCD schließt das Fenster nicht: Ein bereiter GCD geht

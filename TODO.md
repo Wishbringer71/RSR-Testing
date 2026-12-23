@@ -403,14 +403,6 @@ Ort: proaktive Ebene der Abwehr.
 Nächster Schritt: BossModReborn-Module und Guides auf periodische Treffer ohne Wirkbalken erheben, dann entscheiden.
 Konzept 08, „Die proaktive Schicht hängt fast vollständig an BossModReborn“.
 
-### Schlaf: Abnutzung bei einer Art ohne eigenen Eintrag und nach dem Ende der Immunität · N
-
-Für eine Art ohne eigenen Eintrag ist offen, nach wie vielen Schlafen sie ruht; nach dem Ende der Immunität bleibt ein
-Gegner bis zum Kampfende gesperrt und verliert die Schlafe, die er wieder vertrüge.
-Ort: `SleepDiminishing`.
-Nächster Schritt: Regel für eine Art ohne Eintrag festlegen, das Ende der Immunität lernen; dann Code.
-Konzept 08, „Erkennung“.
-
 ### Totenerweckung als Deckung: Bündel zurückgehalten, Walking Dead in Kauf genommen · N
 
 Steht Totenerweckung, hält der Plan jedes Bündel zurück; der Tank fällt auf 0 und stirbt, wenn er in 10 s keine Heilung

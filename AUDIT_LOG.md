@@ -41971,6 +41971,19 @@ Verworfen, neu gezählt an Zeile 37 und 39.
 
 **Prüfgrad:** Mitschnitte. Die Restzeit ist aus den Trefferzeilen nachgerechnet, nicht aus RSRs eigener Reihe.
 
+**Fragen:** Welche Grenze gilt für eine Art ohne eigenen Eintrag? Soll ein Gegner nach dem Ende der Immunität wieder schlafen?
+
+**Erste Frage, am Code gelesen:** Der Code beantwortet sie schon (`SleepLockRules.LimitFor`): die niedrigste Grenze einer anderen
+Art, soweit sie über dem liegt, was diese Art schon vertrug; ohne jede Grenze sperrt nichts. Das Konzept nannte es offen.
+
+**Zweite Frage, gemessen** (30 Mitschnitte): Schlaf auf 16 Gegnern, zwölfmal einer, dreimal zwei, einmal drei (30, 15, 7 s).
+Die Tabelle der gelernten Grenzen war am 16.12.2026 leer. Betäubungen: verkürzt bis 40 s nach der vorigen, nach 104 s einmal
+wieder voll; dazwischen liegt kein lesbarer Fall.
+
+**Entscheidung:** nicht gebaut. Kein Plugin-Code. Konzept 08 fortgeschrieben.
+
+**Prüfgrad:** Code gelesen, Mitschnitte. Unbelegt: wann die Abnutzung des Schlafs endet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
