@@ -4061,10 +4061,8 @@ endet, bevor der GCD frei wird.
     3 y nimmt RSR den, dessen 6 y die meisten Gegner erreichen: die Mitte der Gruppe. Bei Gleichstand ordnet die Zielart
     (ohne Tank und Heiler: wenigste LP, Konzept 03, „Zielart ohne Tank und Heiler“). Der Landepunkt wird gegen bekannte Gefahrenflächen geprüft
     (BossModReborn), bei 0 y nicht.
-  - *Abweichung, offen:* Mit der Einstellung 0 y engt die Einengung der Sprungziele (Konzept 03,
-    „Abstand für Sprungangriffe“) den Schildansturm auf das berührte Ziel ein, statt die Mitte der Gruppe zu wählen; am
-    Rand des Rudels trifft er weniger Gegner. TODO,
-    „Schildansturm: die Einengung der Sprungziele übergeht Entscheidung B“.
+  - Die Einengung der Sprungziele auf die zentrale Grenze (Konzept 03, „Abstand für Sprungangriffe“) gilt für ihn nicht:
+    Auch mit der Einstellung 0 y wählt er unter allen bis 3 y (A1340).
   - *Warum vorn:* Er stand als letzte Angriffsfähigkeit hinter allem, was nach Sekunden wiederkommt: Dressur (3 s),
     Äxte (5 s), Entfesseln, Borgen, Scheidender Schlag. In den Trash-Kämpfen seines Laufs (5 bis 15 s) blieb ihm kaum
     ein Platz (Schluss aus dem Code).

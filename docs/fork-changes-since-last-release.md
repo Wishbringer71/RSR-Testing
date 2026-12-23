@@ -322,6 +322,7 @@ two misses in a row.
   was dropped.
 - **Familiars sent off before poison fells them** are no longer counted as fallen, which made every later one leave earlier.
 - **Blessed Horn:** a fallen healer is found behind another fallen familiar the item bonus keeps the horn from.
+- **Shield Charge picks the middle of the pack again.** With "Only use damaging gap closers within this distance" at 0, it went to the enemy you touch, even at the edge of the pack. It has its own reach of 3 yalms and now picks the enemy there whose 6 yalms cover the most others.
 
 ## Deep dungeons
 

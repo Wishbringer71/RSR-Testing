@@ -1398,6 +1398,7 @@ public partial class BeastmasterRotation
 		// (A358). The rush within 3 y (A525) and decision B on Shield Charge (A529): up to the job's melee range whatever
 		// "Only use damaging gap closers within this distance" says, never farther - unless the player presses it himself, moves forward by command or counts down.
 		setting.SpecialType = SpecialActionType.HostileMovingAttack;
+		setting.HasOwnLeapBound = true;
 		setting.CanTarget = static t => (t?.DistanceToPlayer() ?? float.MaxValue) <= DataCenter.JobRange
 			|| GapCloserAllowed(t, DataCenter.JobRange, ActionID.ShieldChargePvE);
 		setting.IsFriendly = false;

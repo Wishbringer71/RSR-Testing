@@ -175,7 +175,8 @@ public partial struct ActionTargetInfo
 		// targeting order alone took the dummy with the most HP, 6.7 or 14.8 yalms off, the rotation's check refused the
 		// leap there, and Stardiver missed 9 of 11 windows while the Dragoon stood in his own dummy's hitbox. With none
 		// within, all stay: a rotation's switch for leaps at any range and its own check after CanUse keep their say.
-		if (action.Setting.SpecialType == SpecialActionType.HostileMovingAttack)
+		// Not a leap that holds its own distance (A1340).
+		if (action.Setting.SpecialType == SpecialActionType.HostileMovingAttack && !action.Setting.HasOwnLeapBound)
 		{
 			canTargets = WithinGapCloserBound(canTargets, (ActionID)action.ID);
 		}

@@ -41065,6 +41065,17 @@ Median deiner Vorläufe.
   in Gefahr durch dein Gehen, der nach dem fünften Wert begann (Zeile „cast broken by moving“ mit Zeit im Zauber über
   2,5 s); steht eine solche Zeile da, während ein Treffer mit bekannter Landung bevorstand, ist die Schwelle widerlegt.
 
+Mit der Einstellung 0 y für Sprungangriffe nahm der Schildansturm das berührte Ziel statt des Gegners bis 3 y, dessen 6 y die
+meisten erreichen (seine Entscheidung B, A529).
+- *Ursache:* Die Einengung der Sprungziele auf die zentrale Grenze (A961) kam nach Entscheidung B und kannte keine Aktion
+  mit eigener Grenze.
+- *Behoben:* Der Schildansturm nennt seine eigene Grenze (`ActionSetting.HasOwnLeapBound`), die Einengung lässt ihn aus. Für
+  jeden anderen Sprung ändert sich nichts.
+- *Prüfgrad:* Code, Compile, Prüfskripte; im Spiel nicht beobachtet.
+- *Vorhersage:* In `DefenseTrace.log` nennt die Zeile „Shield Charge on … enemies in its reach“ in einem Rudel, das
+  dichter als 6 y steht, so viele Gegner, wie in 6 y um den mittleren stehen; mit der Einstellung 0 y vorher nur die um den
+  berührten.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

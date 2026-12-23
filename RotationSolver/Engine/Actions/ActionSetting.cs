@@ -136,6 +136,13 @@ public class ActionSetting
 	internal SpecialActionType SpecialType { get; set; }
 
 	/// <summary>
+	/// Whether a leap onto the target holds a distance of its own in <see cref="CanTarget"/> instead of "Only use damaging
+	/// gap closers within this distance": its targets are not narrowed to that setting first (concept 03, "Abstand für
+	/// Sprungangriffe", A1340).
+	/// </summary>
+	internal bool HasOwnLeapBound { get; set; } = false;
+
+	/// <summary>
 	/// For <see cref="SpecialActionType.ObjectBasedMovement"/> actions: the DataId of the
 	/// in-world object that marks the destination (e.g. Ley Lines for BetweenTheLines,
 	/// Hell's Gate for Regress). The safety check will look for an object owned by the

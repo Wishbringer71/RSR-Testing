@@ -72,14 +72,6 @@ Ort: Generator der Aktionsmatrix.
 Nächster Schritt: allgemeine Kanalhaltung als Sperre führen, die Formel von Phantom Flurry erkennen.
 Konzept 14, „Was die Matrix enthält“.
 
-### Schildansturm: die Einengung der Sprungziele übergeht Entscheidung B · N
-
-Mit seiner Einstellung 0 y engt die Einengung der Sprungziele den Schildansturm auf das berührte Ziel ein, statt unter
-den Gegnern bis 3 y die Mitte der Gruppe zu wählen; am Rand des Rudels trifft er weniger Gegner.
-Ort: Einengung der Sprungziele (`ActionTargetInfo`), Schildansturm des Beastmasters.
-Nächster Schritt: Code.
-Konzept 03, „Abstand für Sprungangriffe“; Konzept 01, W5.
-
 ### Masked Carnivale: Immunitätssperre sperrt Spucksardine gegen stichimmune Gegner · N
 
 Mit der Immunitätssperre (ab Werk an) unterbricht RSR Golden Tongue der Schleime auf Stufe 2 und Guimauves auf Stufe 9

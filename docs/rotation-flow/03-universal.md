@@ -4933,9 +4933,14 @@ Countdown und sein eigener Druck heben sie auf wie die Grenze selbst (`GapCloser
 Blaumagiers, des Beastmasters und der Phantomjobs tragen die Grenze zusätzlich als Zielfilter; für sie ändert sich
 nichts. Der Schildansturm des Beastmasters gehört nicht unter die Einengung: Nach seiner Entscheidung B (04.11.2026;
 Konzept 01, W5; A529) wählt er nach eigener Grenze unter den Gegnern bis zur Nahkampfreichweite den, dessen 6 y die
-meisten Gegner erreichen – die Mitte der Gruppe –, unabhängig von der zentralen Grenze, und nie weiter. Mit seiner
-Einstellung 0 y nimmt ihm die Einengung diese Wahl und gibt ihm das berührte Ziel, auch am Rand des Rudels – weniger
-Treffer zu je 300 Potenz. Defekt (TODO, „Schildansturm: die Einengung der Sprungziele übergeht Entscheidung B“).
+meisten Gegner erreichen – die Mitte der Gruppe –, unabhängig von der zentralen Grenze, und nie weiter. Eine Aktion mit eigener Grenze sagt das an
+sich selbst (`ActionSetting.HasOwnLeapBound`), und die Einengung lässt ihre Ziele, wie ihr Zielfilter sie lässt (A1340).
+Ohne das gäbe ihm die Einengung mit seiner Einstellung 0 y das berührte Ziel, auch am Rand des Rudels: Steht er bei vier
+Gegnern am äußeren und erreichen dessen 6 y nur zwei, ginge der Ansturm auf zwei statt auf vier, 600 Potenz weniger.
+*Optionen:* (0) so lassen – bricht seine Entscheidung B; (1) die Einengung für jede Aktion mit Zielfilter weglassen –
+gleichwertig für alle heutigen, aber eine stille Kopplung zweier Bedingungen, die ein Filter aus anderem Grund bräche;
+(2) die Aktion nennt ihre Grenze selbst – gewählt. *Preis:* derselbe wie der von Entscheidung B, bis zu 3 y Weg ins Rudel;
+der Landepunkt wird gegen bekannte Flächen geprüft.
 
 *Optionen* (A358, A961):
 - (0) Nullvariante: Die Grenze steht nur in der Zielwahl der Vorstöße. Intervene springt aus bis zu 20 Yalm auf sein
