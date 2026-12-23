@@ -529,6 +529,19 @@ Kein `EmergencyAbility`-Override in der Reborn-Datei; Holmgang liegt in der Basi
 (`WarriorRotation.EmergencyAbility`, Konzept 05, „Zwei Ebenen der Dispatch-Overrides“). Die Selbstheilungen
 (Bloodwhetting, Thrill of Battle, Equilibrium) laufen über `HealSingleAbility`; die Abwehr steht in Konzept 09.
 
+**Orogeny im Pull ab Surging Tempest** (A1359). Die ersten vier GCDs hält die Rotation die Webeplätze für den Opener frei; Upheaval
+und Onslaught warten bis dahin. Orogeny wartet nicht, wo es mehr bringt als Upheaval (ab drei Gegnern): In dieser Zeit
+geht es, sobald Surging Tempest liegt (10 % mehr Schaden); danach wie bisher ohne diese Bedingung.
+- *Im Kampf:* Im Rudel liegt Surging Tempest mit dem zweiten GCD (Overpower, Mythril Tempest) oder noch aus dem vorigen Pull. Orogeny
+  fällt dann zwei bis drei GCDs früher, und seine 30 s Abklingzeit beginnt früher: Bei acht Gegnern sind das 1200 Potenz, in jedem Pull, der
+  dadurch eine Nutzung mehr fasst [Schätzung: bei gleichverteilter Pulldauer jeder vierte bis sechste].
+- *Warum es für einen Gegner bleibt:* Der Opener von The Balance setzt Upheaval nach Inner Release; dort gilt die Sperre weiter.
+- *Optionen:* (0) Nullvariante; (A) die Sperre ganz streichen: Onslaught und Upheaval fielen im Opener vor die Gruppenbuffs; (B) gebaut.
+- *Falsifikation:* (1) *Kein Defekt:* Die Sperre fragt die Zeit, nicht das Rudel. (2) *Option falsch:* Eine Abwehr wird vor den
+  Angriffsfähigkeiten gefragt und verliert keinen Platz; Inner Release steht im selben Durchlauf davor. (3) *Ausgeliefert, und nichts ändert
+  sich:* wenn Orogeny beim Pull noch abklingt. Kein Mitschnitt als Krieger liegt vor. Die gleiche Lage beim Dunkelritter: Konzept 10,
+  „Der MP-Haushalt: Edge und Flood of Shadow“.
+
 ### DRK
 
 ```

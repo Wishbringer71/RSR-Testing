@@ -153,14 +153,19 @@ public sealed partial class WAR_Reborn : WarriorRotation
 			}
 		}
 
-		if (CombatElapsedLessGCD(4))
-		{
-			return false;
-		}
-
-		if (OrogenyPvE.CanUse(out act) && AreaWorthOver(OrogenyPvE, UpheavalPvE))
+		// The opener keeps its weaves free for the group's buffs. Orogeny in a pack does not wait for them once Surging Tempest
+		// stands: from the second GCD on, or from the pull before (concept 01, WAR, A1359).
+		var opener = CombatElapsedLessGCD(4);
+		if ((!opener || StatusHelper.PlayerHasStatus(true, StatusID.SurgingTempest))
+			&& OrogenyPvE.CanUse(out act) && AreaWorthOver(OrogenyPvE, UpheavalPvE))
 		{
 			return true;
+		}
+
+		if (opener)
+		{
+			act = null;
+			return false;
 		}
 
 		if (UpheavalPvE.CanUse(out act))

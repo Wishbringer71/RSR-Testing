@@ -42,6 +42,7 @@ about to run out before the tankbuster landed, and the Warrior stood there witho
 counts only when it outlasts every tankbuster being cast at you.
 - Level 68 to 81: Shake It Off no longer goes out as a single-target heal while Raw Intuition is up, which it would
   dispel for 2 % more barrier. It still goes when someone is about to die.
+- **Warrior: Orogeny no longer waits out an opener in a pack.** Upheaval, Onslaught and Orogeny were held for the first four GCDs of every fight. Where Orogeny out-damages Upheaval, from three enemies on, it now goes as soon as Surging Tempest is up.
 
 ## Healers
 

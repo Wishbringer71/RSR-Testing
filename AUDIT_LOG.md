@@ -41278,6 +41278,15 @@ Die Frage war, ob die feste Schwelle von 8500 MP für Edge und Flood of Shadow t
 - *Prüfgrad:* Mitschnitte, Wirktexte, Compile, Prüfskripte; im Spiel nicht beobachtet.
 - *Vorhersage* (ACT): Erste Edge oder Flood je Pull spätestens rund 5 s nach der ersten eigenen Aktion, wenn die MP voll sind oder Darkside fehlt.
 
+Gefunden mit A1358 als gleiche Stelle: Die Reborn-Rotation des Kriegers hielt Orogeny wie Upheaval und Onslaught in den ersten vier GCDs
+jedes Kampfs zurück, auch im Rudel, wo es keinen Opener mit Gruppenbuffs gibt.
+- *Behoben:* Orogeny geht dort, wo es mehr bringt als Upheaval (ab drei Gegnern), sobald Surging Tempest liegt. Ein Gegner: unverändert.
+- *Klasse:* `CombatElapsedLessGCD` in allen Reborn-Rotationen gelesen. Paladin und Revolverklinge haben keine solche Sperre; Mönch, Samurai und Schnitter
+  halten einzelne Burst-Fähigkeiten, der Weißmagier nur im Opener für High-End.
+- *Eigener Fehler:* Der erste Entwurf sagte, die Basisrotation verlange für Orogeny Surging Tempest; das gilt nur für Upheaval. Vor dem Commit
+  berichtigt, die Bedingung steht jetzt in der Rotation.
+- *Prüfgrad:* Code, Wirktexte, Compile, Prüfskripte; kein Mitschnitt als Krieger, im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

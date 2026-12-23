@@ -4144,6 +4144,16 @@
    "status": "exception",
    "loop": "A1358",
    "reason": "The same line as in CheckDarkSide, moved into the first GCDs of a fight: Edge adds 30 s up to 60 s, so three GCDs early lose nothing and leave three weave slots before Darkside ends."
+  },
+  {
+   "file": "RotationSolver/Rotations/Tank/Warrior/WAR_Reborn.cs",
+   "code": "var opener = CombatElapsedLessGCD(4);",
+   "values": [
+    "4"
+   ],
+   "status": "exception",
+   "loop": "A1359",
+   "reason": "Unchanged from Upstream: the opener's first four GCDs end with Storm's Eye, which grants Surging Tempest on one target."
   }
  ]
 }
