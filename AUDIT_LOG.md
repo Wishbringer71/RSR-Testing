@@ -40806,6 +40806,20 @@ in keiner Sprache eingepflegt.
   gelerntem Treffer; beim nächsten Auftreten gilt der Marker weiter als Tankbuster.
 - *Prüfgrad:* Messung an Mitschnitten, Wirkkette am Code, Compile, Prüfskripte; im Spiel nicht beobachtet.
 
+### A1323 · Die Reinigungsverzögerung endet zwei GCDs vor Ablauf (23.12.2026)
+
+- *Anlass:* TODO. Mit „Dispel delay range“ über 0 endete das Warten bei einem Zustand, der am Ende tötet oder umschlägt,
+  erst bei einem GCD Rest.
+- *Ursache:* Esuna braucht den nächsten freien GCD und ihre Wirkzeit; RSR verwirft einen Zustand als nicht mehr erreichbar,
+  wenn sein Rest höchstens der Rest des GCD plus eine Sekunde ist (`StatusHelper.CanDispel`). Bei einem GCD Rest blieb nur
+  die Lage, in der der nächste GCD binnen 1,5 s frei war.
+- *Behebung:* Schwelle zwei GCDs (`TargetUpdater.GetDispelTarget`); Text der Einstellung in sechs Sprachen.
+- *Verworfen:* die Nullvariante (Verhängnis tötet mit eingestellter Verzögerung); die genaue Rechnung aus Rest des GCD und
+  Wirkzeit – sie gäbe im Grenzfall so spät frei, dass Esuna erst beim Ablauf landet.
+- *Gegenthese:* Ab Werk steht die Verzögerung auf 0; dort ändert sich nichts. Mit eigener Verzögerung wirkt die Reinigung
+  bei solchen Zuständen einen GCD früher, also weniger zufällig.
+- *Prüfgrad:* Rechnung, Wirkkette am Code, Compile, Prüfskripte; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

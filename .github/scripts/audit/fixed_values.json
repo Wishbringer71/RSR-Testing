@@ -3945,6 +3945,16 @@
    "status": "exception",
    "loop": "A1317",
    "reason": "The natural regeneration in combat, 1 % of maximum HP per tick (measured, A545): what a member gets without a heal, so less than that decides nothing. Measured shares lie far from it on both sides: a heal of 40 % brings 0.8 % at 2 % let through and 8 % at 20 %."
+  },
+  {
+   "file": "RotationSolver/Updaters/TargetUpdater.cs",
+   "code": "if (!dispelNow.Contains(person) && DangerousStatusEndsWithin(person, 2 * DataCenter.DefaultGCDTotal))",
+   "values": [
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1323",
+   "reason": "Esuna is a GCD with a cast: the next free GCD can be one whole GCD away, the second one is left for casting and landing. With one, the cleanse was dropped as out of reach unless the next GCD came within 1.5 s."
   }
  ]
 }

@@ -1077,7 +1077,7 @@
   "RSR has helped you by clicking actions {0:N0} times.": "RSR 已替你點擊技能 {0:N0} 次。",
   "RSR is built for general combat. In Savage and Ultimate content, expect to tune it by hand.\n\nUse it with care there.": "RSR 是為一般戰鬥設計的。在零式與絕境戰內容中，需要你手動調整。\n\n在那裡請謹慎使用。",
   "RSR keeps the Burst state on, so rotations use their burst abilities as soon as they're ready. Turn this off to time burst yourself with the Burst special state.": "RSR 會讓爆發狀態保持開啟，因此循環會在爆發技能可用時立刻使用。若想用爆發特殊狀態自行掌握爆發時機，請關閉此項。",
-  "RSR waits a random time in this range before dispelling.\nIn a fight: never past the point where it could come too late - a dangerous status that runs out within a GCD is cleansed at once.": "RSR 驅散前會在此範圍內隨機等待一段時間。\n戰鬥中：絕不會等到可能來不及的時候——會在 1 個 GCD 內到期的危險狀態會立刻清除。",
+  "RSR waits a random time in this range before dispelling.\nIn a fight: never past the point where it could come too late - a dangerous status that runs out within two GCDs is cleansed at once.": "RSR 驅散前會在此範圍內隨機等待一段時間。\n戰鬥中：絕不會等到可能來不及的時候——會在 2 個 GCD 內到期的危險狀態會立刻清除。",
   "RSR waits a random time in this range before raising.": "RSR 復活前會在此範圍內隨機等待一段時間。",
   "RSR waits a random time in this range between using actions. It also spaces out the simulated hotbar presses.": "RSR 在每次使用技能之間，會在此範圍內隨機等待一段時間。模擬按下快速鍵列的間隔也依此而定。",
   "RSR works best with Legacy Type movement settings.": "RSR 搭配「傳統」移動方式的效果最好。",

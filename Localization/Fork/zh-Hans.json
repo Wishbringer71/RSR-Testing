@@ -553,7 +553,7 @@
   "Provoke delay range": "挑衅延迟范围",
   "PvP": "PvP",
   "RSR is built for general combat. In Savage and Ultimate content, expect to tune it by hand.\n\nUse it with care there.": "RSR 面向一般战斗设计。在零式和绝境战内容中，需要你手动调整设置。\n\n在这些内容中请谨慎使用。",
-  "RSR waits a random time in this range before dispelling.\nIn a fight: never past the point where it could come too late - a dangerous status that runs out within a GCD is cleansed at once.": "RSR 在驱散前会在此范围内随机等待一段时间。\n战斗中：绝不会等到可能来不及的时候——会在一个 GCD 内结束的危险状态会立即解除。",
+  "RSR waits a random time in this range before dispelling.\nIn a fight: never past the point where it could come too late - a dangerous status that runs out within two GCDs is cleansed at once.": "RSR 在驱散前会在此范围内随机等待一段时间。\n战斗中：绝不会等到可能来不及的时候——会在两个 GCD 内结束的危险状态会立即解除。",
   "RSR works best with Legacy Type movement settings.": "RSR 在“传统”移动设置下效果最佳。",
   "Raise party members and alliance supports.": "复活小队成员以及团队中的坦克和治疗职业。",
   "Raise while in solar bahamut": "烈日龙神期间复活",

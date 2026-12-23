@@ -152,14 +152,6 @@ Ort: Einengung der Sprungziele (`ActionTargetInfo`), Schildansturm des Beastmast
 Nächster Schritt: Code.
 Konzept 03, „Abstand für Sprungangriffe“; Konzept 01, W5.
 
-### Reinigung: Verzögerung endet erst einen GCD vor Ablauf · N
-
-Mit „Dispel delay range“ über 0 hört die Reinigung eines gefährlichen Zustands erst bei einem GCD Rest zu warten auf;
-liegt der nächste freie GCD so weit weg, landet Esuna zu spät, und Verhängnis tötet.
-Ort: Verzögerung der Reinigung.
-Nächster Schritt: Loop zur Konstruktion im Konzept, dann Code.
-Konzept 18, „Tarnung: Zufallsverzögerungen“.
-
 ### Masked Carnivale: Immunitätssperre sperrt Spucksardine gegen stichimmune Gegner · N
 
 Mit der Immunitätssperre (ab Werk an) unterbricht RSR Golden Tongue der Schleime auf Stufe 2 und Guimauves auf Stufe 9

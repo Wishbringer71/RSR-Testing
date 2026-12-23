@@ -1324,8 +1324,8 @@ internal partial class Configs
 	[Node("auto.actionusage")]
 	[UI("Dispel delay range",
 		Description = "RSR waits a random time in this range before dispelling.\n"
-			+ "In a fight: never past the point where it could come too late - a dangerous status that runs out within a "
-			+ "GCD is cleansed at once.",
+			+ "In a fight: never past the point where it could come too late - a dangerous status that runs out within "
+			+ "two GCDs is cleansed at once.",
 		Filter = AutoActionUsage, Section = 4, Order = 1,
 		PvEFilter = JobFilterType.Dispel, PvPFilter = JobFilterType.NoJob)]
 	[Range(0, 10, ConfigUnitType.Seconds, 0.002f)]

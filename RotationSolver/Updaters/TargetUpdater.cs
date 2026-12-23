@@ -632,8 +632,9 @@ internal static partial class TargetUpdater
 
 			_dispelPartyTargets.Delay(weakenPeople);
 
-			// The delay never outlasts the point where the cleanse could come too late (A500): a dangerous status
-			// that runs out within a GCD - Doom and its kind - is cleansed at once, as an interrupt goes with one GCD left.
+			// The delay never outlasts the point where the cleanse could come too late (A500, A1323): a dangerous status
+			// that runs out within two GCDs - Doom and its kind - is cleansed at once. Two, because Esuna is a GCD with a
+			// cast: the next free one can be a whole GCD away, and the second is left for casting and landing.
 			var dispelNow = _urgentDispel;
 			dispelNow.Clear();
 			foreach (var person in _dispelPartyTargets)
@@ -643,7 +644,7 @@ internal static partial class TargetUpdater
 
 			foreach (var person in weakenPeople)
 			{
-				if (!dispelNow.Contains(person) && DangerousStatusEndsWithin(person, DataCenter.DefaultGCDTotal))
+				if (!dispelNow.Contains(person) && DangerousStatusEndsWithin(person, 2 * DataCenter.DefaultGCDTotal))
 				{
 					dispelNow.Add(person);
 				}

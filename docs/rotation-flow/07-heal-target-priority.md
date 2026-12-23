@@ -1967,7 +1967,7 @@ Abbruch führte das Spiel aber nur einmal aus.
 **Wen es betrifft:** die Heiler (Weißmagier, Gelehrter, Astrologe, Weiser) und der Druide als Klasse vor dem Weißmagier:
 Ihre Reinigung Esuna ist ein GCD und kostet 400 MP, sie steht also gegen eine Heilung und gegen deren Mana. Der Barde
 reinigt mit Warden's Paean, einer Fähigkeit ohne Mana, die keinem GCD den Platz nimmt; für ihn gelten die Gründe dieses
-Abschnitts nicht, nur die Dringlichkeit eines Zustands, der innerhalb eines GCD abläuft (Konzept 18,
+Abschnitts nicht, nur die Dringlichkeit eines Zustands, der innerhalb von zwei GCDs abläuft (Konzept 18,
 „Tarnung: Zufallsverzögerungen“). Der Blaumagier reinigt mit Exuviation, einem Zauber (GCD, 200 MP), der alle in der
 Nähe heilt (50 Potenz, 300 unter Aetheric Mimicry: Healer) und bei jedem einen schädlichen Effekt entfernt (xivapi v2,
 Action 18318, 17.12.2026). Ohne Aetheric Mimicry: Healer gelten für ihn die Gründe dieses Abschnitts wie für die Heiler,
@@ -2018,7 +2018,7 @@ nur, wenn weder Heilung noch Abwehr ansteht, auch wenn kein Gegner in Reichweite
 Heilung.
 
 Die Rücklage ist die der Einstellung „Keep the MP a raise needs" (ab Werk an, A469); ihr Text nennt auch die Reinigung.
-Die Dringlichkeit – ein Zustand, der innerhalb eines GCD abläuft, geht ohne die eingestellte Verzögerung (Konzept 18,
+Die Dringlichkeit – ein Zustand, der innerhalb von zwei GCDs abläuft, geht ohne die eingestellte Verzögerung (Konzept 18,
 „Tarnung: Zufallsverzögerungen“) – gilt für jeden Reiniger, auch den Barden, nur für die ersten beiden Arten: Was nicht
 tötet und nicht umschlägt, endet nur.
 

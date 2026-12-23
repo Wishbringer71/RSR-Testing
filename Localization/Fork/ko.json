@@ -1077,7 +1077,7 @@
   "RSR has helped you by clicking actions {0:N0} times.": "RSR이 지금까지 {0:N0}번 기술을 대신 클릭했습니다.",
   "RSR is built for general combat. In Savage and Ultimate content, expect to tune it by hand.\n\nUse it with care there.": "RSR은 일반적인 전투에 맞춰 만들어졌습니다. 영웅 레이드와 절 레이드에서는 직접 세부 조정해야 할 수 있습니다.\n\n그런 곳에서는 주의해서 사용하십시오.",
   "RSR keeps the Burst state on, so rotations use their burst abilities as soon as they're ready. Turn this off to time burst yourself with the Burst special state.": "RSR이 버스트 상태를 계속 켜 두어 로테이션이 버스트 기술을 준비되는 대로 사용합니다. 버스트 특수 상태로 시점을 직접 정하려면 끄십시오.",
-  "RSR waits a random time in this range before dispelling.\nIn a fight: never past the point where it could come too late - a dangerous status that runs out within a GCD is cleansed at once.": "RSR은 디버프를 해제하기 전에 이 범위 안에서 무작위로 기다립니다.\n전투 중: 너무 늦어질 수 있으면 더 기다리지 않습니다. 1 GCD 안에 끝나는 위험한 상태는 즉시 해제합니다.",
+  "RSR waits a random time in this range before dispelling.\nIn a fight: never past the point where it could come too late - a dangerous status that runs out within two GCDs is cleansed at once.": "RSR은 디버프를 해제하기 전에 이 범위 안에서 무작위로 기다립니다.\n전투 중: 너무 늦어질 수 있으면 더 기다리지 않습니다. 2 GCD 안에 끝나는 위험한 상태는 즉시 해제합니다.",
   "RSR waits a random time in this range before raising.": "RSR은 부활하기 전에 이 범위 안에서 무작위로 기다립니다.",
   "RSR waits a random time in this range between using actions. It also spaces out the simulated hotbar presses.": "RSR은 기술을 사용할 때마다 이 범위 안에서 무작위로 기다립니다. 단축바 누름 표시의 간격에도 적용됩니다.",
   "RSR works best with Legacy Type movement settings.": "RSR은 이동 설정이 Legacy Type일 때 가장 잘 작동합니다.",

@@ -1077,7 +1077,7 @@
   "RSR has helped you by clicking actions {0:N0} times.": "RSRはこれまでに{0:N0}回、アクションのクリックを代行しました。",
   "RSR is built for general combat. In Savage and Ultimate content, expect to tune it by hand.\n\nUse it with care there.": "RSRは一般的な戦闘向けに作られています。零式や絶では、手動での調整が必要です。\n\nこれらのコンテンツでは注意して使ってください。",
   "RSR keeps the Burst state on, so rotations use their burst abilities as soon as they're ready. Turn this off to time burst yourself with the Burst special state.": "RSRがバースト状態を維持するため、ローテーションはバーストのアビリティを使用可能になり次第使います。特殊状態の「バースト」でタイミングを自分で決めたい場合はオフにします。",
-  "RSR waits a random time in this range before dispelling.\nIn a fight: never past the point where it could come too late - a dangerous status that runs out within a GCD is cleansed at once.": "RSRは解除する前に、この範囲のランダムな時間だけ待ちます。\n実戦での動作：手遅れになるほどは待ちません。1 GCD以内に切れる危険なステータスはすぐに解除します。",
+  "RSR waits a random time in this range before dispelling.\nIn a fight: never past the point where it could come too late - a dangerous status that runs out within two GCDs is cleansed at once.": "RSRは解除する前に、この範囲のランダムな時間だけ待ちます。\n実戦での動作：手遅れになるほどは待ちません。2 GCD以内に切れる危険なステータスはすぐに解除します。",
   "RSR waits a random time in this range before raising.": "RSRは蘇生する前に、この範囲のランダムな時間だけ待ちます。",
   "RSR waits a random time in this range between using actions. It also spaces out the simulated hotbar presses.": "RSRはアクションの間に、この範囲のランダムな時間だけ待ちます。ホットバーの擬似クリックの間隔も空きます。",
   "RSR works best with Legacy Type movement settings.": "RSRは、移動設定がレガシータイプのときに最もよく動作します。",

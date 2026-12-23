@@ -74,6 +74,8 @@ measures the rest: when less than natural regeneration arrives, the next heal go
 **"Stop single-target GCD heals once the target is above the threshold (Experimental)" stops only for the healing of
 others.** With another healer's regen on the target it also stopped when natural regeneration lifted the target just over
 the threshold. The cast now ends only when the target would still need it without what others healed.
+**A dispel delay no longer lets Doom run out.** With "Dispel delay range" above 0, RSR stopped waiting one GCD before a deadly
+status ended, often too late for Esuna to land. It now stops waiting two GCDs before.
 
 ## White Mage
 
