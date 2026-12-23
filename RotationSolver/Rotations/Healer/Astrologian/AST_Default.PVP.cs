@@ -27,12 +27,12 @@ public class AST_DefaultPVP : AstrologianRotation
 			return true;
 		}
 
-		if (Player?.GetHealthRatio() < 0.6 && LadyOfCrownsPvP.CanUse(out action))
+		if (Player?.GetForecastHealthRatio(true) < HealthSingleAbility && LadyOfCrownsPvP.CanUse(out action))
 		{
 			return true;
 		}
 
-		if (Player?.GetHealthRatio() < 0.6 && MicrocosmosPvP.CanUse(out action))
+		if (Player?.GetForecastHealthRatio(true) < HealthSingleAbility && MicrocosmosPvP.CanUse(out action))
 		{
 			return true;
 		}

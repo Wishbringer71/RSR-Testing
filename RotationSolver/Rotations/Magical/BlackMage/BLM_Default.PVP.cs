@@ -87,6 +87,8 @@ public class BLM_DefaultPVP : BlackMageRotation
 			return true;
 		}
 
+		// The health now, not the forecast: the game reads it as the spell goes, and only below half it heals for twice the
+		// damage (concept 25, "PvP: Prüfmittel", A1347).
 		if (XenoglossyPvP.CanUse(out action, usedUp: true)
 			&& (Player?.GetHealthRatio() < XenoglossyLowHP || Player?.GetHealthRatio() > XenoglossyHighHP))
 		{

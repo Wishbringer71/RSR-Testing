@@ -47,15 +47,6 @@ Bewegungsaktionen liegen nicht in `MoveForwardAbility` oder `MoveBackAbility` de
 RSR nie. Ort: `<JOB>_Default.PVP.cs`. Nächster Schritt: je Job die Bewegungsaktion im Loop verdrahten, mit den Grenzen
 aus Konzept 25 für Anstürme. Konzept 05, „Bewegungsfähigkeiten“, „In PvP“.
 
-### PvP: Selbstheilungen lesen die angezeigte statt der vorhergesagten Gesundheit · N
-
-Lady of Crowns und Microcosmos (Astrologe), Earth's Reply (Mönch), Meisui (Ninja) und Xenoglossy (Schwarzmagier)
-vergleichen in PvP die angezeigte Gesundheit; bei fallender Gesundheit heilen sie einen GCD später, als der Text von
-„Heal ahead of incoming damage“ verspricht. Ort: `AST_Default.PVP.cs`, `MNK_Default.PVP.cs`, `NIN_Default.PVP.cs`,
-`BLM_Default.PVP.cs`, `check_heal_threshold_forecast.py`. Nächster Schritt: die fünf Stellen auf
-`GetForecastHealthRatio(true)` umstellen (die festen Schwellen 60 % und 50 % dabei nach `fixed_values.json` oder aus dem
-Spiel), das Prüfskript auf die PvP-Rotationen ausdehnen, mit Regressionsfall. Konzept 25, „PvP: Prüfmittel“.
-
 ### Anzeige der gelernten Tabellen: Wirkender und Gebiet fehlen · N
 
 Die Reiter der Aktionsspeicher zeigen keinen Wirkenden und kein Gebiet, die Regel 10 und seine Prüffrage verlangen; er

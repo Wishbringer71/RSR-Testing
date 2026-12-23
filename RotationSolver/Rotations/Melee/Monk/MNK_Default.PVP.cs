@@ -36,7 +36,7 @@ public sealed class MNK_DefaultPvP : MonkRotation
 			}
 		}
 
-		if (Player?.GetHealthRatio() <= EarthsReplyPercent && StatusHelper.PlayerHasStatus(true, StatusID.EarthResonance))
+		if (Player?.GetForecastHealthRatio(true) <= EarthsReplyPercent && StatusHelper.PlayerHasStatus(true, StatusID.EarthResonance))
 		{
 			if (EarthsReplyPvP.CanUse(out action, usedUp: true, skipAoeCheck: true, skipStatusNeed: true))
 			{

@@ -130,6 +130,7 @@ recorded cases his own attacks brought most of the healing Walking Dead asks for
 - **Dark Knights under Undead Redemption and Gunbreakers in Relentless Rush are targets again.** Both counted as invulnerable, though damage reaches them. RSR now attacks a Dark Knight under Undead Redemption when nobody else is in reach - others first, as he cannot die for its 10 s - and never spends a finishing Limit Break on him.
 - **Purify frees you from Bind when you ask for a move.** With "Use Purify on Bind" off, a move command or a pressed action that Bind blocks now brings Purify first, then the move. Without your command Bind runs out, as its MP heals more through Recuperate.
 - **Tanks no longer punt your party's target away with Full Swing.** Its 30-yalm knockback now goes against an enemy who attacks a player about to die (you included), one it kills, one under Guard whom a ranged party member still reaches afterwards, or one who cannot be pushed. Your own press goes on anyone.
+- **Self-heals in PvP follow your thresholds and your forecast health.** Lady of Crowns, Microcosmos and Meisui went at fixed values, Earth's Reply by the health shown now. Meisui now goes below your single heal threshold for spells (65% by default, 50% before).
 
 ## Blue Mage
 

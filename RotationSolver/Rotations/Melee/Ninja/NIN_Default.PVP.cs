@@ -90,7 +90,7 @@ public sealed class NIN_DefaultPvP : NinjaRotation
 			return true;
 		}
 
-		if (Player?.GetHealthRatio() < .5)
+		if (Player?.GetForecastHealthRatio() < Service.Config.HealthSingleSpell)
 		{
 			if (MeisuiPvP.CanUse(out action))
 			{

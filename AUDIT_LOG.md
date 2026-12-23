@@ -41133,6 +41133,17 @@ Nahkämpfer.
   hätte nie gegriffen.
 - *Prüfgrad:* Wirktexte, Code, Compile, Prüfskripte. Kein PvP-Mitschnitt.
 
+Fünf Selbstheilungen in PvP verglichen die angezeigte Gesundheit, drei davon mit einer festen Zahl.
+- *Behoben:* Lady of Crowns und Microcosmos (Astrologe) gegen „Einzelheilung, Fähigkeiten“, Meisui (Ninja) gegen
+  „Einzelheilung, Zauber“ (ab Werk 65 statt fest 50 %), Earth's Reply (Mönch) gegen seine Einstellung, alle mit der
+  vorhergesagten Gesundheit.
+- *Kein Defekt, anders als im TODO:* Xenoglossy (Schwarzmagier) liest zu Recht die Gesundheit von jetzt; das Spiel heilt
+  erst unter 50 % mit 200 % des Schadens. Die Heilflaggen gelten in PvP für jeden Job, der Astrologe heilte ab Werk schon
+  unter 70 %; die feste Schwelle überging nur eine niedriger eingestellte.
+- *Prüfmittel:* `check_heal_threshold_forecast.py` liest die PvP-Rotationen mit, dort auch Vergleiche mit einer Zahl; am
+  Stand davor schlägt es an allen vier Stellen an.
+- *Prüfgrad:* Wirktexte, Code, Compile, Prüfskripte.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

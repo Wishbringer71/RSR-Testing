@@ -559,21 +559,25 @@ braucht 90 bis 135 s (Phalanx 135 s, Mesotes 120 s, Sky High 90 s, Eventide 105 
 Was die Prüfskripte in PvP erfassen (A756):
 - `check_movement_types.py` misst auch die PvP-Aktionen mit `AffectsPosition`. PvP-Elusive Jump (29494) trägt das
   Merkmal nicht und liegt damit außerhalb der Messung.
-- `check_setting_tooltips.py` prüft auch die Einstellungen der PvP-Rotationen. Die übrigen (`check_channel_locks.py`,
-  `check_heal_threshold_forecast.py`, `generate_action_matrix.py`) bleiben bei PvE: Kanäle gibt es in PvP nicht (alle
+- `check_setting_tooltips.py` prüft auch die Einstellungen der PvP-Rotationen. `check_channel_locks.py`
+  und `generate_action_matrix.py` bleiben bei PvE: Kanäle gibt es in PvP nicht (alle
   PvP-Wirkzeiten liegen bei höchstens 2,5 s – Comet und 3000-tonze Missile der Maschine je 2,5 s – oder sind das Elixir
-  mit 4,5 s; Aktionsblatt, 17.12.2026), die Heilschwellen der PvP-Rotationen nimmt `check_heal_threshold_forecast.py`
-  aus, obwohl PvP in seinem Profil liegt, und die Matrix vergleicht PvE-Rotationen mit The Balance.
+  mit 4,5 s; Aktionsblatt, 17.12.2026), und die Matrix vergleicht PvE-Rotationen mit The Balance.
 
-*Heilschwellen der PvP-Rotationen* (am Code gelesen 19.12.2026): Fünf Selbstheilungen vergleichen die Gesundheit, die
-jetzt angezeigt wird, nicht die vorhergesagte – Lady of Crowns und Microcosmos des Astrologen unter 60 %, Earth's Reply
-des Mönchs unter seiner Einstellung `EarthsReplyPercent`, Meisui des Ninja unter 50 % und Xenoglossy des Schwarzmagiers
-unter seiner unteren Schwelle (`AST_Default.PVP.cs`, `MNK_Default.PVP.cs`, `NIN_Default.PVP.cs`, `BLM_Default.PVP.cs`).
-Der Text von „Heal ahead of incoming damage“ bindet jede Heilschwelle an die Gesundheit beim Eintreffen der Heilung; in
-PvP heilen diese Rotationen deshalb bei fallender Gesundheit einen GCD später als versprochen (*Defekt*, TODO, „PvP:
-Selbstheilungen lesen die angezeigte statt der vorhergesagten Gesundheit“). Keine Heilschwellen sind die übrigen
-Vergleiche: Smite, Perfectio und der Burst des Pictomancers lesen das Ziel, Guardian, Riddle of Earth und Tempera Coat
-sind Minderung oder Schild, Bloodbath zählt wie in PvE nicht als Heilung.
+*Heilschwellen der PvP-Rotationen (A1347):* Der Text von „Heal ahead of incoming damage“ bindet jede Heilschwelle an die
+Gesundheit beim Eintreffen der Heilung, auch in PvP. Lady of Crowns und Microcosmos (Astrologe) gehen unter deiner Schwelle
+für Einzelheilung durch Fähigkeiten, Meisui (Ninja) unter der für Zauber, Earth's Reply (Mönch) unter seiner eigenen
+Einstellung – jede gegen die vorhergesagte Gesundheit. Die Heilflaggen gelten in PvP für jeden Job; eine zweite, fest
+eingetragene Schwelle daneben überging eine niedriger eingestellte. Meisui kommt damit ab Werk bei 65 statt 50 %: Seine
+Heilung (8.000 sofort, 5.000 über 12 s) passt dort ganz hinein.
+*Preis:* Three Mudra (zwei Ladungen, 15 s) trägt ein Ninjutsu; das des Schadens fällt früher aus. Die Schwelle ist deine.
+Zwei Aktionen lesen mit Absicht die Gesundheit von jetzt, weil das Spiel bei der Ausführung danach rechnet: Xenoglossy
+(Schwarzmagier) heilt erst unter 50 % um 200 % des Schadens, darüber um 50 % – nach der Vorhersage gewirkt, träfe es noch
+darüber und verschenkte die Heilung –, und Impalement (Dunkelritter) wird stärker, je weniger LP du hast.
+Keine Heilschwellen sind die übrigen Vergleiche: Smite, Perfectio und der Burst des Pictomancers lesen das Ziel, Guardian,
+Riddle of Earth, Heart of Corundum und Tempera Coat sind Minderung oder Schild, Bloodbath zählt wie in PvE nicht als Heilung.
+`check_heal_threshold_forecast.py` hält das in jeder mitgelieferten PvP-Rotation: Ein Vergleich deiner angezeigten Gesundheit
+mit einer Heilschwelle oder einer festen Zahl schlägt an, außer an den genannten Aktionen.
 
 ## PvP: Quellen
 
