@@ -5,7 +5,7 @@ The store's own file, the locks of stage 4 (LearnedLocks.cs) and the damage over
 as they are, except ReadGameVersion: it reads the game's memory, which outside the game is no memory at all. The store's
 own file brings the check for a file kept unread. Every store declared in OtherConfiguration.cs is written to Stores.cs
 with its table and gate, so a store added there needs no copy in Stubs.cs (A878); its file reader goes to Files.cs as it
-stands there, so the harness reads files as the plugin does. With --mutant N, one of the defects the store is built
+stands there, with what it opens and parses with, so the harness reads files as the plugin does. With --mutant N, one of the defects the store is built
 against is put in (MUTANTS), for the self-test.
 
 Usage: prepare.py <build directory> [--mutant N]
@@ -79,27 +79,53 @@ MUTANTS = [
     ('if (value != null || !existed || !File.Exists(path))', 'if (true)'),
 ]
 
-# The methods of OtherConfiguration.cs the harness takes as they are; the kept-unread check comes with Revision.cs.
-FILE_METHODS = ('\tprivate static T? ReadFile<T>(string path) where T : class\n',)
+# The members of OtherConfiguration and of FileReplace the harness takes as they are, each with its file; the kept-unread
+# check comes with Revision.cs. The writer stays a stand-in (Stubs.cs): FileReplace writes through the Windows kernel.
+LIST_MEMBERS = (
+    ('OtherConfiguration.cs', '\tprivate static T? ReadFile<T>(string path) where T : class\n'),
+    ('OtherConfiguration.cs', '\tprivate static bool IsListEnvelope(string text)\n'),
+    ('OtherConfiguration.cs', '\tprivate const int ListFileVersion = '),
+    ('OtherConfiguration.ListFiles.cs', '\tprivate static T? ParseList<T>(string text) where T : class\n'),
+)
+REPLACE_MEMBERS = (
+    ('FileReplace.cs', '\tprivate const int Attempts = '),
+    ('FileReplace.cs', '\tprivate const int PauseMs = '),
+    ('FileReplace.cs', '\tinternal static string? ReadText(string path)\n'),
+)
 
 
-def method(config, signature):
-    """The method that starts with <signature>, its doc comment included, up to its closing brace at one tab."""
-    start = config.index(signature)
-    doc = config.rfind('\n\n', 0, start) + 2
-    if not config[doc:start].lstrip('\t').startswith('///'):
-        doc = start
-    return config[doc:config.index('\n\t}\n', start) + 4]
+def member(source, signature):
+    """The member that starts with <signature>, its doc comment included: up to its closing brace at one tab, or to the
+    semicolon that ends it where it has no block body."""
+    assert source.count(signature) == 1, f'{signature.strip()!r} stands {source.count(signature)} times in its file'
+    start = source.index(signature)
+    doc = start
+    while source.rfind('\t///', 0, doc) == source.rfind('\n', 0, doc - 1) + 1 and source[:doc].endswith('\n'):
+        doc = source.rfind('\t///', 0, doc)
+    rest = source[start + len(signature.rstrip('\n')):]
+    end = '\n\t}\n' if rest.startswith('\n\t{\n') else ';\n'
+    return source[doc:source.index(end, start) + len(end)]
 
 
-def files_file(config):
-    lines = ['// Written by prepare.py from OtherConfiguration.cs.', 'using ECommons.Logging;', '',
-             'namespace RotationSolver.Configuration', '{', '\tinternal partial class OtherConfiguration', '\t{']
-    for signature in FILE_METHODS:
-        lines.append('\t' + method(config, signature).rstrip('\n').replace('\n\t', '\n\t\t'))
-        lines.append('')
-    lines += ['\t}', '}', '']
-    return '\n'.join(lines)
+def read_source(name):
+    return (SOURCE / name).read_text(encoding='utf-8-sig').replace('\r\n', '\n')
+
+
+def files_file():
+    lines = ['// Written by prepare.py from OtherConfiguration.cs, OtherConfiguration.ListFiles.cs and FileReplace.cs.',
+             'using ECommons.Logging;', 'using Newtonsoft.Json.Linq;', '', 'namespace RotationSolver.Configuration', '{']
+    for head, members in (('\tinternal partial class OtherConfiguration', LIST_MEMBERS),
+                          ('\tinternal static class FileReplace', REPLACE_MEMBERS)):
+        lines += [head, '\t{']
+        for name, signature in members:
+            lines += ['\t' + member(read_source(name), signature).rstrip('\n').replace('\n\t', '\n\t\t'), '']
+        lines += ['\t}', '']
+    lines += ['}', '']
+    text = '\n'.join(lines)
+    # The pause gives another program time to let go of the file; the harness holds it itself, so waiting shows nothing.
+    pause = re.compile(r'(const int PauseMs = )\d+;')
+    assert len(pause.findall(text)) == 1, 'the pause between two attempts to read a file is not found'
+    return pause.sub(r'\g<1>0;', text)
 
 
 def stores(config):
@@ -119,6 +145,10 @@ def stores_file(config):
     assert len(found) >= 3, f'{len(found)} stores found in OtherConfiguration.cs - the declaration pattern changed'
     lines = ['// Written by prepare.py from OtherConfiguration.cs.', 'namespace RotationSolver.Configuration', '{',
              '\tinternal partial class OtherConfiguration', '\t{']
+    # The constants a declaration names, such as the method number of the damage tables (A1281).
+    for name, constant in re.findall(r'^\t(?:private|internal) (const \w+ (\w+) = [^;]+;)$', config, re.M):
+        if any(re.search(rf'\b{constant}\b', decl) for decl, *_ in found):
+            lines.append(f'\t\tprivate {name}')
     gates = set()
     for decl, value, table, gate in found:
         lines.append(f'\t\tinternal static Dictionary<uint, {value}> {table} = [];')
@@ -147,20 +177,36 @@ def self_test():
     shared = config + ('\tprivate static readonly RevisedStore<int> CRevision = new(nameof(C), 1, Math.Max,\n'
                        '\t\tc => c > 1, c => c, () => C, BGate, "c table");\n')
     assert stores_file(shared).count('object BGate') == 1, 'a gate two stores share is declared twice'
+    named = shared.replace('nameof(C), 1,', 'nameof(C), Method,') + '\tprivate const int Method = 2;\n\tprivate const int Other = 3;\n'
+    assert 'const int Method = 2;' in stores_file(named) and 'int Other =' not in stores_file(named), \
+        'the constant a store names comes with it, no other'
     text = stores_file((SOURCE / 'OtherConfiguration.cs').read_text(encoding='utf-8-sig'))
     assert 'AimedHitPotentialGate' in text and 'TankbusterRevision' in text, 'the stores of the plugin are found'
     sample = ('\tprivate static void A()\n\t{\n\t}\n\n\t/// <summary>B.</summary>\n'
               '\tprivate static bool B()\n\t{\n\t\treturn true;\n\t}\n\n\tprivate static void C()\n\t{\n\t}\n')
-    taken = method(sample, '\tprivate static bool B()\n')
+    taken = member(sample, '\tprivate static bool B()\n')
     assert taken.startswith('\t/// <summary>B.') and taken.endswith('\t}\n') and 'C()' not in taken and 'A()' not in taken, \
         f'a method is taken with its doc comment and nothing after it: {taken!r}'
-    files = files_file((SOURCE / 'OtherConfiguration.cs').read_text(encoding='utf-8-sig'))
+    sample = '/// <summary>The class.</summary>\nclass X\n{\n\t/// <summary>D.</summary>\n\tprivate static bool D(string s)\n\t\t=> s.Length > 1\n\t\t\t&& s[0] == 1;\n\n\tprivate int E;\n'
+    taken = member(sample, '\tprivate static bool D(string s)\n')
+    assert taken.startswith('\t/// <summary>D.') and taken.endswith('== 1;\n'), f'a member without a block body: {taken!r}'
+    try:
+        member(sample, '\tprivate static bool F()\n')
+    except AssertionError:
+        pass
+    else:
+        raise AssertionError('a member that is gone must not pass')
+    files = files_file()
     revision = (SOURCE / 'OtherConfiguration.Revision.cs').read_text(encoding='utf-8-sig')
     assert 'Thread.Sleep' in files and 'bool KeptUnread(' not in files, 'the file reader of the plugin is taken, once'
     assert 'bool KeptUnread(' in revision and 'AddSystemWarning' in revision, \
         'the kept-unread check of the plugin comes with Revision.cs'
+    places = [read_source(name) for name in ('OtherConfiguration.Revision.cs', 'DotReading.cs', 'LearnedLocks.cs')] + [files]
+    for number, (before, _) in enumerate(MUTANTS):
+        assert any(before in place for place in places), \
+            f'mutant {number}: "{before}" is no longer in the store, its files, the locks or DotReading - update MUTANTS'
     print('self-test ok: stores, tables and gates are taken from OtherConfiguration.cs; a shared gate is declared once; '
-          'the file reader and the kept-unread check are taken as the plugin has them')
+          'the file reader and the kept-unread check are taken as the plugin has them; every defect of the mutant run still has its place')
     return 0
 
 
@@ -181,7 +227,7 @@ def main():
     end = text.index('\tprivate static bool IsVersionText')
     text = text[:start] + '\tprivate static string? ReadGameVersion() => Harness.Game;\n\n' + text[end:]
     config = (SOURCE / 'OtherConfiguration.cs').read_text(encoding='utf-8-sig')
-    files = files_file(config)
+    files = files_file()
     if mutant is not None:
         before, after = MUTANTS[mutant]
         if before in text:

@@ -40185,6 +40185,27 @@ Schaden einstecken muss. Konzept 21, K8, *Stärkung nur, wo sie wirkt* (Z63); Ko
 - *Verworfen:* der DoT-Block vor dem Flächenblock, eine feste Zielzahl (Konzept 03, „Fälliger DoT vor dem Flächenzauber“).
 - *Prüfgrad:* Mitschnitte, Blatt, Compile, Prüfskripte; im Spiel nicht beobachtet.
 
+### A1289 · Upstream 7.5.8.29 im Arbeits-Branch: neue Ablage der Einstellungen (23.12.2026)
+
+- *Anlass:* Upstream ca082b2f2: Einstellungen als Baum mit Bereichen, gespeichert wird nur Abweichendes, Befehl
+  `/rotation cfg`, Zugriff für andere Plugins, Reihenfolge der nummerierten Gegner in Schatzkammern.
+- *Übernommen:* Upstreams Ablage für Einstellungen und Listen; die Schreib- und Lesewiederholung des Forks sitzt darunter
+  (`FileReplace.Write`, `FileReplace.ReadText`), `SettingsFile` entfällt. Die gelernten Tabellen behalten ihr Format, damit
+  eine ältere Fassung sie liest. Alte `.json.bak` der Marker- und Sperrspeicher bleiben ungelesen liegen.
+- *Behoben an Upstreams Ablage:* Eine Datei anderer Version setzte alles zurück, jetzt behält jede Einstellung ihren Wert;
+  eine beim Start gehaltene Datei ohne `.bak` hätte die Voreinstellungen über alles gelegt; „Backup“ kopierte die Datei
+  statt des Standes im Speicher. Seine Datei vom 16.12.2026: 422 Werte, keiner geändert.
+- *Nicht übernommen:* Swiftcast für die Wiederbelebung schon ab dem Tod statt am Ende des GCD. Upstream fehlt das späte
+  Webfenster des Forks; hier fiele er früher, ohne dass die Wiederbelebung früher käme (Konzept 11).
+- *Bewertet, unverändert:* Nummerierte Gegner gelten als immun, solange einer mit kleinerer Nummer lebt, auch für Flächen –
+  das ist der Zweck der Reihenfolge. Der Fork-Eintrag zur Aquapolis im TODO ist nachgeführt. Speichern kostet im
+  Spielthread höchstens rund 30 ms, gebündelt statt je Klick.
+- *Prüfmittel:* `settingscheck` neu in Gate und CI. `revision_harness` baute seit A1281 nicht mehr (Konstante
+  `DamageMethod` fehlte), unbemerkt, weil nur von Hand gestartet; repariert, in 6 statt 20 s, jetzt im Gate; alle 32
+  eingebauten Fehler werden erkannt.
+- *Prüfgrad:* Compile, Prüfskripte, `settingscheck`, `revision_harness`, refscan (0 unaufgelöst); die Windows-Aufrufe und
+  der erste Start im Spiel sind nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

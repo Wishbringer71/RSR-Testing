@@ -132,11 +132,14 @@ Kreis um das Ziel der nächsten Aktion und verlor ihren Leser mit der Zeichenbib
 Funktion ohne Bedarf: Ein Angriffsziel setzt RSR als Spielziel, das das Spiel selbst markiert; BossModReborn zeichnet
 die Mechaniken; wen RSR mit einer Abwehr bedient, schreibt `DefenseTrace.log`.
 
-**Gespeicherte Werte bei einem Versionswechsel** (`Configs.Migrate`, A389): Bei einem Versionswechsel behält jede
-Einstellung, die es noch gibt, ihren Wert, und die alte Datei bleibt als Kopie liegen. Gespeichert ist der Wert, nicht
-die Vorgabe: Eine Korrektur, die einen Vorgabewert ändert, erreicht gespeicherte Konfigurationen nur über einen eigenen
-Schritt der Fork-Zählung `ForkVersion` in `Configs.Migrate` (Beispiel: die Verzögerungen von Unterbrechung und
-Provokation, „Tarnung: Zufallsverzögerungen“).
+**Gespeicherte Werte bei einem Versionswechsel:** Gespeichert wird nur, was von der Vorgabe abweicht oder einmal von Hand
+gesetzt wurde (Upstreams Ablage seit 7.5.8.29); eine geänderte Vorgabe erreicht deshalb jeden, der die Einstellung nie
+anfasste. Beim ersten Start mit dieser Ablage wird die alte Datei übernommen: Jede Einstellung, die es noch gibt, behält
+ihren Wert, welche Version die Datei auch trägt, und die alte bleibt als Kopie liegen (`Configs.Migrate`, A389; Upstream
+setzt eine Datei anderer Version ganz zurück). Die Schritte der Fork-Zählung `ForkVersion` gelten nur für eine solche
+alte Datei (Beispiel: die Verzögerungen von Unterbrechung und Provokation, „Tarnung: Zufallsverzögerungen“). Danach
+bekommt eine umbenannte Einstellung ihren alten Namen als Zusatz (`FormerKeys`), ein umgedeuteter Wert einen Schritt in
+seinem Bereich.
 
 ### Tarnung: Zufallsverzögerungen
 

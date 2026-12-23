@@ -1136,7 +1136,7 @@ public partial struct ActionTargetInfo
 			}
 
 			var highPriorityHostiles = new List<IBattleChara>();
-			var bestIconPriority = int.MaxValue;
+			var bestOrder = int.MaxValue;
 			foreach (var b in battleChara)
 			{
 				if (!ObjectHelper.IsTopPriorityHostile(b) && !ObjectHelper.IsTopPriorityNamedHostile(b))
@@ -1144,15 +1144,15 @@ public partial struct ActionTargetInfo
 					continue;
 				}
 
-				var iconPriority = ObjectHelper.GetNamePlateIconPriority(b.GetNamePlateIcon());
-				if (iconPriority > bestIconPriority)
+				var order = b.GetTopPriorityOrder();
+				if (order > bestOrder)
 				{
 					continue;
 				}
 
-				if (iconPriority < bestIconPriority)
+				if (order < bestOrder)
 				{
-					bestIconPriority = iconPriority;
+					bestOrder = order;
 					highPriorityHostiles.Clear();
 				}
 

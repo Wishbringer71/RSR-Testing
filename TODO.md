@@ -1566,7 +1566,7 @@ Fehler in die gefährliche Richtung. *Auflösung:* eine Quelle für die Aufteilu
 *Konzept:* 08.
 
 ### Die Aquapolis fehlt in der Zielpriorisierung der Schatzkarten-Dungeons · N, U
-`IsInTheAquapolis` ohne Zweig in `TreasureDungeonPrio`. Außerhalb seines Profils. *Auflösung:* die Vorrang-Gegner aus
+Upstreams Liste der Gegner, die nach einer Weile verschwinden (`TimedTreasureMobs`), nennt keinen aus der Aquapolis; die nummerierten Gegner gehen dort wie überall zuerst. Außerhalb seines Profils. *Auflösung:* die Vorrang-Gegner aus
 den Spieldaten des Gebiets. *Konzept:* 03, „Inhalt eines Gebiets".
 
 ### Doppelte Zustandswahl in den Zustandskommandos · N

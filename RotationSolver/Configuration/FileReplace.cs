@@ -1,3 +1,4 @@
+using ECommons.Logging;
 using System.Runtime.InteropServices;
 
 namespace RotationSolver.Configuration;
@@ -6,19 +7,101 @@ namespace RotationSolver.Configuration;
 /// Concept 24, "Schreiben von Dateien: verweigert ist kein Fehler" (A1233): writes a file beside the old one and puts it in
 /// its place. On Windows a virus scanner or the indexer that holds either file has the replacement refused for a moment.
 /// <see cref="File.Move(string, string, bool)"/> throws then, and <see cref="ExceptionTrace"/> reports every exception of
-/// RSR as an error; MoveFileEx answers with an error code, so a refusal that the next attempt cures stays no error.
+/// RSR as an error; MoveFileEx answers with an error code, so a refusal that the next attempt cures stays no error. The one
+/// way of every file RSR keeps: settings, lists and learned tables.
 /// </summary>
 internal static partial class FileReplace
 {
 	/// <summary>How often a file is written before the save counts as failed, and the pause between two attempts.</summary>
-	internal const int Attempts = 3;
-	internal const int PauseMs = 1000;
+	private const int Attempts = 3;
+	private const int PauseMs = 1000;
 
 	private const uint ReplaceExisting = 0x1; // MOVEFILE_REPLACE_EXISTING
 
 	[LibraryImport("kernel32.dll", EntryPoint = "MoveFileExW", SetLastError = true, StringMarshalling = StringMarshalling.Utf16)]
 	[return: MarshalAs(UnmanagedType.Bool)]
 	private static partial bool MoveFileEx(string existing, string target, uint flags);
+
+	[LibraryImport("kernel32.dll", EntryPoint = "CopyFileW", SetLastError = true, StringMarshalling = StringMarshalling.Utf16)]
+	[return: MarshalAs(UnmanagedType.Bool)]
+	private static partial bool CopyFile(string existing, string target, [MarshalAs(UnmanagedType.Bool)] bool failIfExists);
+
+	/// <summary>
+	/// Writes a file, an attempt refused by another program made again after a pause: only on a pool thread, where the pause
+	/// holds no frame. After the last one the state stays in memory, and the next save writes all of it.
+	/// </summary>
+	/// <param name="path">The file to replace or create.</param>
+	/// <param name="text">Its whole new content.</param>
+	/// <param name="keepCopies">
+	/// Whether the state before stays beside it as <c>.bak</c> and this one as <c>.standard.json</c> (upstream's settings store
+	/// and lists). The old file is copied, not renamed away: a crash in between would leave none.
+	/// </param>
+	/// <returns>Whether the file holds the text now.</returns>
+	internal static bool Write(string path, string text, bool keepCopies = false)
+	{
+		for (var attempt = 1; ; attempt++)
+		{
+			// Without a file there, or with the copy itself held, the last copy stays; the write does not hang on it.
+			_ = keepCopies && attempt == 1 && File.Exists(path) && CopyFile(path, ConfigFiles.BackupPath(path), false);
+			if (TryWrite(path, text, out var refusal))
+			{
+				if (attempt > 1)
+				{
+					TraceWritten(path, attempt);
+				}
+
+				if (keepCopies && !TryWrite(ConfigFiles.StandardCopyPath(path), text, out var copyRefusal))
+				{
+					DefenseTrace.Line($"save: the copy of {Path.GetFileName(path)} not written ({copyRefusal})");
+				}
+
+				return true;
+			}
+
+			TraceRefused(path, attempt, refusal);
+			if (attempt == Attempts)
+			{
+				PluginLog.Warning($"Failed to save the file to {path}: {refusal}");
+				DefenseTrace.Line($"save: {Path.GetFileName(path)} NOT written ({refusal}) - kept in memory, written with the next save");
+				return false;
+			}
+
+			Thread.Sleep(PauseMs);
+		}
+	}
+
+	/// <summary>
+	/// The content of a file, or none where there is none. Another program holding it denies the read as it denies the
+	/// write: tried again after the same pause. Still denied, the answer is none with the file still in its place, and
+	/// whoever asks must not write over it this session.
+	/// </summary>
+	internal static string? ReadText(string path)
+	{
+		for (var attempt = 1; File.Exists(path); attempt++)
+		{
+			try
+			{
+				return File.ReadAllText(path);
+			}
+			catch (Exception ex) when (ex is FileNotFoundException or DirectoryNotFoundException)
+			{
+				return null;
+			}
+			catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+			{
+				if (attempt == Attempts)
+				{
+					PluginLog.Warning($"Could not open {path}, left as it is: {ex.Message}");
+					return null;
+				}
+
+				PluginLog.Warning($"Failed to open {path}. Retrying in 1s...: {ex.Message}");
+				Thread.Sleep(PauseMs);
+			}
+		}
+
+		return null;
+	}
 
 	/// <summary>Writes <paramref name="text"/> to <paramref name="path"/> in one attempt.</summary>
 	/// <param name="path">The file to replace or create.</param>
@@ -60,9 +143,9 @@ internal static partial class FileReplace
 	}
 
 	/// <summary>The trace line of a refused attempt, and of the one that ended it.</summary>
-	internal static void TraceRefused(string path, int attempt, string refusal)
+	private static void TraceRefused(string path, int attempt, string refusal)
 		=> DefenseTrace.Line($"save: {Path.GetFileName(path)} refused on attempt {attempt} of {Attempts} ({refusal})");
 
-	internal static void TraceWritten(string path, int attempt)
+	private static void TraceWritten(string path, int attempt)
 		=> DefenseTrace.Line($"save: {Path.GetFileName(path)} written on attempt {attempt} of {Attempts}");
 }

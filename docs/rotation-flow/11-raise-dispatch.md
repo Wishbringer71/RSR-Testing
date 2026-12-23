@@ -185,14 +185,17 @@ eingeführt mit 05e109580), kostete in seinen Mitschnitten vom 10. und 11.11.202
   gewirkt (World of Darkness 18:19:41: 8,0 s statt rund 1 s).
 
 Der Zweig feuert im späten Webfenster (`CanLateWeave`: Rest höchstens 45 % des GCD, Webzeit reicht, keine
-Animationssperre). Die Wiederbelebung kommt mit dem nächsten GCD so früh wie mit dem ersten Webfenster – wann im
+Animationssperre). Der GCD-Pfad (`RaiseSpell`) nennt Swiftcast erst in den letzten 0,5 s des GCD: Upstream nennt ihn
+dort seit 7.5.8.29 ab dem Tod, weil ihm dieser Zweig fehlt. Hier hielte das jede andere Fähigkeit für eine vor
+Swiftcast statt vor dem nächsten Zauber, und Swiftcast fiele ins erste Fenster; schneller käme die Wiederbelebung nicht.
+Die Grenze bleibt deshalb. Die Wiederbelebung kommt mit dem nächsten GCD so früh wie mit dem ersten Webfenster – wann im
 laufenden GCD Swiftcast fällt, ändert ihren Zeitpunkt nicht –, das erste Fenster bleibt für Ex Machina, das die
 Wiederbelebung dann mitnimmt, und die Spanne, in der ein anderer zuvorkommt, schrumpft von fast einem GCD auf höchstens
 45 % davon. *Gegenthese 2 – Option falsch:* Ein anderes oGCD nimmt das späte Fenster. Widerlegt: `EmergencyAbility`
 steht vor allen übrigen Fähigkeiten des Spielers, der Zweig gewinnt das erste Bild im späten Fenster. *Preis:* Ein GCD
 mit langer Wirkzeit lässt das späte Fenster erst nach dem Wirken offen; dort fällt Swiftcast sofort danach. Bleibt nach
 dem Wirken nur die Einschiebesperre – 2 s Wirkzeit bei 2,5 s GCD (Cure II, Medica II, Jolt III) –, öffnet sich keines,
-und Swiftcast wartet auf den nächsten kürzeren GCD; das galt mit dem ersten Fenster ebenso.
+und der GCD-Pfad setzt Swiftcast am Ende des GCD statt des nächsten Zaubers („Wechselwirkungen“).
 - *Wechselwirkungen:* Ex Machina des Weißmagiers (`WHM_Reborn`, erstes Fenster bei anstehender Wiederbelebung) und jede
   andere Fähigkeit behalten das erste Fenster; die Wiederbelebung nimmt Ex Machina mit. Belegen zwei frühe Fähigkeiten
   das Fenster so, dass die Animationssperre der zweiten über das späte Fenster reicht, setzt der GCD-Pfad Swiftcast

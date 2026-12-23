@@ -31,7 +31,7 @@ Run every script from the repository root.
 | The pre-push gate and the CI's selection | `pre_push_gate.py`, `run_ci_checks.py`, `build_inputs.py`, `model_code_changed.py` | Decide what a push or a workflow run checks and builds. |
 | Shared modules | `layout.py`, `classfile.py`, `resx_doc.py`, `cli_args.py`, `gitenv.py`, `hook_io.py` | Imported by the scripts above: where each kind of code lives, a class file with its partial parts, the effect texts of the generated sheets, command-line options, git without the hook's repository, hook input. |
 | Data | `*.json`, `regel.sha256`, `predictions/` | Read by the scripts named: the German action names (`check_action_names.py`), the foreign identifiers and quotes the documents may name (`check_concept_identifiers.py`, `check_doc_currency.py`), the accepted fixed values (`check_fixed_values.py`), the fork members still in upstream's files (`check_fork_placement.py`), the review rounds (`review_once.py`), the evaluated sources (`check_source_updates.py`), the trait durations (`generate_defensive_values.py`), the REGEL's checksum (`check_rule_files.py`), the predictions per upload (`evaluate_predictions.py`). |
-| `revision_harness/` | `run.sh`, `prepare.py`, C# sources | Runs the learned tables' revision store as C# outside the game; needs a .NET SDK and Dalamud's Newtonsoft.Json, so it is not part of the CI (`run.sh`, header). |
+| `revision_harness/` | `run.sh`, `prepare.py`, C# sources | Runs the learned tables' revision store as C# outside the game; needs a .NET SDK and Dalamud's Newtonsoft.Json, so the pre-push gate runs it and the CI does not (`run.sh`, header). |
 
 ## Scans
 

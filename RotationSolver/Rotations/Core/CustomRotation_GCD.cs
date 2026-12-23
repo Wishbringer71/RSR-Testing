@@ -529,6 +529,9 @@ public partial class CustomRotation
 						return false;
 					}
 
+					// Only at the end of the GCD (concept 11, "Im späten Webfenster, nicht im ersten"): named earlier, Swiftcast
+					// would be the next GCD for every ability that reads it, and go in the first weave window instead of the late
+					// one kept for it. Upstream names it from the death on, having no such window.
 					if (Service.Config.RaisePlayerBySwift && !SwiftcastPvE.Cooldown.IsCoolingDown && WeaponRemain <= 0.5f && SwiftcastPvE.CanUse(out act))
 					{
 						return true;

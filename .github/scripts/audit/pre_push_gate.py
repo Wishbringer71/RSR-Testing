@@ -11,7 +11,7 @@ What the CI had that a local run lacks is a clean checkout of exactly the pushed
 unless every pushed commit is the checked-out HEAD and the working tree is clean - tracked, staged and untracked alike -
 so the tree it checks is the commit it lets through. Then: every check (run_ci_checks.py; on main without
 check_release_note, whose text lives in the working branch until it merges), the plugin build with the CI's compiler
-switches (cloud_build.sh), the commit the build names (check_build_commit.sh), latest.zip, and the game-data generator
+switches (cloud_build.sh), the commit the build names (check_build_commit.sh), its settings store (settingscheck), the store of the learned tables (revision_harness), latest.zip, and the game-data generator
 when the push changes it. The self-tests of the compiler switches run only in the CI (concept 24, option 7).
 
 Only in a tree that has run_ci_checks.py: check_commit_identity.py pushes through the same hook from constructed
@@ -117,6 +117,9 @@ def main(argv):
         steps[0] += ['--skip', 'check_release_note']
     steps.append(['bash', '.github/scripts/cloud_build.sh'])
     steps.append(['bash', '.github/scripts/check_build_commit.sh'])
+    steps.append(['bash', '.github/tools/settingscheck/run.sh'])
+    # Outside the gate the harness failed to build unnoticed after a change to the stores, twice (A878, A1289).
+    steps.append(['bash', '.github/scripts/audit/revision_harness/run.sh'])
     steps.append([sys.executable, '.github/scripts/audit/check_plugin_zip.py', 'bin/Release/RotationSolver/latest.zip'])
     if touches_generator(found, git):
         steps.append(['bash', '.github/scripts/cloud_build.sh', '--generator'])

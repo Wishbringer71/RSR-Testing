@@ -887,7 +887,7 @@
    "reason": "Default of the line a tank's big mitigation waits for in a pull - the owner's posture, which the setting leaves to him. No sheet states it; chosen in tank_pull_defense_model.py, where 30 % had the fewest deaths or least time under 30 % against 15, 45 and 65 % (A359)."
   },
   {
-   "file": "RotationSolver/Configuration/Configs.cs",
+   "file": "RotationSolver/Configuration/Configs.Migration.cs",
    "code": "var oldDefault = new Vector2(0.5f, 1f);",
    "values": [
     "0.5"
@@ -3215,7 +3215,7 @@
   },
   {
    "file": "RotationSolver/Configuration/FileReplace.cs",
-   "code": "internal const int Attempts = 3;",
+   "code": "private const int Attempts = 3;",
    "values": [
     "3"
    ],
@@ -3225,7 +3225,7 @@
   },
   {
    "file": "RotationSolver/Configuration/FileReplace.cs",
-   "code": "internal const int PauseMs = 1000;",
+   "code": "private const int PauseMs = 1000;",
    "values": [
     "1000"
    ],
@@ -3242,16 +3242,6 @@
    "status": "exception",
    "loop": "A1233",
    "reason": "Flag of the Windows function MoveFileEx, fixed by its interface (A1233)."
-  },
-  {
-   "file": "RotationSolver/Configuration/SettingsFile.cs",
-   "code": "for (var attempt = 2; attempt <= FileReplace.Attempts; attempt++)",
-   "values": [
-    "2"
-   ],
-   "status": "exception",
-   "loop": "A1233",
-   "reason": "Counting, not a tuned value: the first attempt ran on the game thread (A1233)."
   },
   {
    "file": "RotationSolver/Rotations/Limited/Beastmaster/BeastmasterCrucibleEffects.cs",

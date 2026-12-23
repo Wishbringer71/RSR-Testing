@@ -1,6 +1,6 @@
 // What the revision store takes from the plugin, outside the game: the log, the trace, the system warning, the file path,
 // the JSON settings and the file writer of OtherConfiguration. The file reader and the check for a file kept unread come
-// from OtherConfiguration.cs itself (prepare.py writes Files.cs). Harness.Game stands in for the game version.
+// from the plugin itself (prepare.py writes Files.cs). Harness.Game stands in for the game version.
 using Newtonsoft.Json.Converters;
 
 namespace ECommons.Logging

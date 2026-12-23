@@ -63,6 +63,8 @@ Startwerte (ohne sie fällt RSR nach dem Laden ganz aus). „Unbelegt“ heißt:
 | K14 | CLAUDE.md, „Zustand messen“ | Der Sitzungsbrief nennt jeden Remote-Branch, den `origin/main` ganz enthält, oder ausdrücklich keinen | „Zustand der Remote-Branches“ | A1082 | Selbsttest von `check_sync_state.py` |
 | K15 | CLAUDE.md, „Prüfgrad“ | Eine Prüferrunde je Konzept und Anforderungen, gezählt nur für das ausdrücklich erklärte Konzept | „Zählung der Runden unabhängiger Prüfer“ | A815, A1084 | Selbsttest von `review_once.py` |
 | K16 | Meine Ableitung aus K6 und K7 (seine Meldung vom 22.12.2026) | Ein verweigertes Schreiben einer Datei wirft nicht: Es wird wiederholt, die Fenster bleiben, das Entladen läuft zu Ende | „Schreiben von Dateien: verweigert ist kein Fehler“ | A1233 | Vorhersagen „save-refused-without-exception“, „save-refused-ends“ |
+| K17 | Meine Ableitung aus Upstreams neuer Ablage (7.5.8.29) | Kein Start mit lauter Voreinstellungen, weil einer Einstellung der Bereich fehlt; keine Übernahme verliert einen Wert | „Schreiben von Dateien: verweigert ist kein Fehler“, „Jede Einstellung braucht einen Bereich“ | A1289 | `settingscheck` mit Selbsttest, in Gate und CI |
+| K18 | Meine Ableitung: Das Testprogramm der gelernten Tabellen baute zweimal unbemerkt nicht (A878, A1289) | Was der Kampf lehrt, übersteht Speichern, Laden und Spielversionen, geprüft am Code jedes Pushs | Konzept 13, „Stufe 1: Speicher, Übernahme, Sicherung“ | A1289 | `revision_harness` im Gate |
 
 **Tragende Annahmen**, je mit dem, was geschieht, wenn sie nicht stimmt, und dem Lauf, der sie prüft:
 - *Dalamud fängt eine Ausnahme aus einem Detour nicht ab:* Der Detour wird direkt als Funktionszeiger aufgerufen; belegt
@@ -634,47 +636,64 @@ das leistet Upstreams Fassung (ab85a41d0, 30.11.2026) ohne Fork-Zeile (A998).
 die neue Datei gerade offen – unter Windows etwa Virenscanner oder Indexer –, verweigert Windows das Ersetzen. In seinen
 Spuren bis zum 16.12.2026 steht das dreimal mit Ausgang (`HitSeriesOnPlayer.json`, `TankbusterPotential.json`,
 `HarmfulCastSightings.json`), jedes Mal schrieb der zweite Versuch nach einer Sekunde. RSR selbst hält die Datei nicht:
-Schreiben, Zurücklesen und Sicherung eines Speichers laufen nacheinander auf einem Thread unter seiner Sperre, und je
-Datei schreibt nur einer.
+Schreiben und Zurücklesen eines Speichers laufen nacheinander auf einem Thread unter seiner Sperre, und je Datei
+schreibt nur einer.
 
-*Was daran falsch war:*
-- *Die gelernten Tabellen* verloren nichts, aber `File.Move` meldet die Verweigerung als Ausnahme. `ExceptionTrace` schrieb
-  sie mit Stapel als Fehler ins Dalamud-Protokoll: eine Fehlerzeile ohne Fehler (*Kein Fehler ohne Fehler*).
-- *Die Einstellungen* (`Configs.Save`) schreiben im Spielthread, ohne zweiten Versuch, und ließen die Ausnahme durch. Wo
-  gespeichert wird, bestimmt, was sie kostet: Beim Zeichnen (jeder Klick in einem RSR-Fenster) ersetzt Dalamud alle
-  Fenster des Plugins durch sein Fehlerfenster, bis man dort den neuen Versuch drückt (Dalamud, `UiBuilder`); aus einer
-  Rotation fällt der Durchlauf aus; beim Entladen brach `DisposeAsync` an dieser Stelle ab – die gelernten Tabellen der
-  Sitzung wurden nicht geschrieben, und was danach abzuhängen war, blieb hängen. In seinen Spuren steht dieser Fall
-  nicht; die Ursache ist dieselbe und trifft jede Datei.
+*Drei Arten von Dateien, ein Schreibweg:*
+- *Einstellungen* (`RotationSolver.json`): Upstreams Ablage (7.5.8.29, `ConfigStore`). Eine Änderung wird im Spielthread
+  nur vermerkt; 250 ms nach der letzten, spätestens nach 2 s, geht der ganze Stand als Text an einen Pool-Thread, der ihn
+  schreibt. Eine Ausnahme beim Schreiben erreicht damit weder ein Fenster noch eine Rotation noch das Entladen. Vorher
+  schrieb jeder Klick die Datei im Spielthread, und eine Verweigerung ersetzte alle Fenster durch Dalamuds Fehlerfenster
+  oder brach das Entladen vor den gelernten Tabellen ab.
+- *Listen, die Upstream auch führt oder die ihnen gleichen* (`SetList`, `OrderList`, `LocalFile`): Upstreams Format, eine
+  Hülle aus Formatnummer und Daten; vor jedem Ersetzen bleibt der vorige Stand als `.bak`, der neue liegt zusätzlich als
+  `.standard.json`. Schreibt eine Fassung vor 7.5.8.29 die Datei neu, erkennt das nächste Laden das an der fehlenden
+  Hülle, holt den eigenen letzten Stand zurück und hebt die fremde Datei auf.
+- *Gelernte Tabellen* (`LearnedFile`, `RevisedStore`): das eigene Format ohne Hülle (Konzept 13, „Stufe 1: Speicher,
+  Übernahme, Sicherung“). Sie gibt es nur im Fork, sie tragen ihre Formatnummer selbst, und eine ältere Fassung liest
+  darin alles Gelernte; mit der Hülle begänne sie leer.
 
-*Optionen:* (0) Nullvariante – die Fenster fallen weiter aus, und das Protokoll zeigt Fehler, die keine sind. (1) Die
-Ausnahme fangen und wiederholen – hält die Fenster, aber `ExceptionTrace` sieht jede Ausnahme auch vor dem Fangen und
-meldet sie weiter. (2) Die Stelle im Melder ausnehmen – dann bliebe dort auch ein echter Fehler unsichtbar. (3) Vorher
-prüfen, ob die Datei frei ist – zwischen Prüfung und Ersetzen kann sie belegt werden, und die Prüfung wirft selbst.
-(4) Gewählt: Ersetzen über die Windows-Funktion `MoveFileExW`; sie gibt eine Verweigerung als Ergebnis zurück. Eine
-Stelle für alle Dateien (`FileReplace.TryWrite`).
+*Optionen für die Verweigerung:* (0) Upstreams Fassung – die Einstellungen werden nach einer Verweigerung erst mit der
+nächsten Änderung geschrieben, beim Entladen gar nicht, und jede Verweigerung steht als Fehler im Protokoll. (1) Die
+Ausnahme fangen und wiederholen – `ExceptionTrace` sieht jede Ausnahme auch vor dem Fangen und meldet sie weiter. (2) Die
+Stelle im Melder ausnehmen – dann bliebe dort auch ein echter Fehler unsichtbar. (3) Vorher prüfen, ob die Datei frei
+ist – zwischen Prüfen und Ersetzen kann sie jemand öffnen. (4) Gewählt: kopieren und ersetzen über die
+Windows-Funktionen `CopyFileW` und `MoveFileExW`; sie geben eine Verweigerung als Ergebnis zurück. Eine Stelle für alle
+drei Arten (`FileReplace.Write`).
 
 *Regel:*
-- Gelernte Tabellen und Listen: dreimal im Abstand von einer Sekunde auf ihrem Thread; scheitert auch der letzte Versuch,
-  bleibt das Gelernte im Speicher, und das nächste Speichern schreibt es ganz (Konzept 13, „Die Werte und ihr Schutz“).
-- Einstellungen: ein Versuch im Spielthread, damit das Bild nicht steht; verweigert, wiederholt ihn ein Pool-Thread
-  zweimal im Abstand von einer Sekunde (`SettingsFile`). Ein neueres Speichern löst den ausstehenden Versuch ab, damit
-  kein älterer Stand über den neueren kommt; die Sperre gilt für alle Fassungen des Einstellungsobjekts, weil das
-  Wiederherstellen einer Sicherung es ersetzt. Das Entladen wartet auf den ausstehenden Versuch.
-- *Sicherung der Einstellungen:* Steht ein Versuch noch aus, läge in der Sicherungsdatei der alte Stand; RSR sagt dann,
-  dass die Sicherung nicht angelegt wurde, statt sie zu bestätigen.
+- Jede Datei: dreimal im Abstand von einer Sekunde, immer auf einem Pool-Thread. Scheitert auch der letzte Versuch,
+  bleibt der Stand im Speicher, und das nächste Speichern schreibt ihn ganz (Konzept 13, „Die Werte und ihr Schutz“).
+- Beim Laden dasselbe: Eine gehaltene Datei wird dreimal gelesen. Bleibt sie unlesbar und an ihrem Platz, wird sie in
+  dieser Sitzung nicht geschrieben; die Einstellungen kommen dann aus der Kopie des
+  letzten geschriebenen Standes, sonst aus der des vorigen, und gelten nur für die Sitzung.
+  Ohne das legte die neue Ablage bei der ersten gehaltenen Datei ohne `.bak` die Voreinstellungen über alles Eingestellte.
+- Eine fehlende Liste bleibt gelöscht; ihre `.bak` bringt sie nicht zurück (Konzept 13, Regel 7). Eine unlesbare fällt
+  auf den letzten geschriebenen Stand zurück (`.standard.json`), dann auf den vorigen (`.bak`).
+- *Sicherung der Einstellungen:* „Backup“ und die Kopie vor dem Wiederherstellen schreiben den Stand aus dem Speicher,
+  nicht die Datei; steht ein Schreiben noch aus, hielte die Datei den alten Stand. Scheitert das Schreiben der Kopie,
+  sagt RSR es, statt sie zu bestätigen.
 - Die Spur nennt jede Verweigerung mit Dateiname und Windows-Fehlernummer und den Ausgang; ins Dalamud-Protokoll kommt
   nur der endgültige Fehlschlag als Warnung.
 
-*Bilanz:* Besser: Kein Klick kostet mehr die Fenster, das Entladen läuft zu Ende, ein roter Eintrag im Protokoll ist
-wieder ein Fehler. Schlechter: nichts gegenüber vorher; eine Einstellung kann bei einem Absturz innerhalb der bis zu
-zwei Sekunden eines ausstehenden Versuchs verloren gehen, vorher war sie in dieser Lage immer verloren.
+*Jede Einstellung braucht einen Bereich.* Die neue Ablage ordnet jede Einstellung einem Bereich zu (`Node`) und wirft beim
+Start, wenn einer fehlt; dann gelten für die Sitzung lauter Voreinstellungen, und nichts wird gespeichert. Der Build
+merkt das nicht. `settingscheck` lädt deshalb in Gate und CI das fertige Plugin außerhalb des Spiels: Jede Einstellung hat
+ihren Bereich, jede Voreinstellung liegt in ihrem Wertebereich – sonst zöge das Laden sie hinein –, eine Datei der früheren
+Ablage mit verstellten Werten kommt vollständig an, und Schreiben und Lesen ergeben denselben Stand. Mit einer Datei als
+Argument vergleicht es deren Werte vor und nach der Übernahme.
+
+*Bilanz:* Besser: Kein Klick kostet mehr die Fenster oder ein Schreiben im Spielthread, das Entladen läuft zu Ende, ein
+roter Eintrag im Protokoll ist wieder ein Fehler; eine Korrektur einer Voreinstellung erreicht jeden, der sie nie
+geändert hat (Konzept 18, „Gespeicherte Werte bei einem Versionswechsel“). Schlechter: Bei einem Absturz fehlt eine
+Änderung der letzten höchstens 2 s, dazu die Zeit eines ausstehenden Versuchs; ein Stand mehr je Liste auf der Platte.
 
 *Falsifikation:*
 - *Kein Defekt?* Für die gelernten Tabellen nur eine falsche Fehlerzeile; für die Einstellungen am Code belegt, im Spiel
   nicht beobachtet.
 - *Falsche Option?* Eine Platte ohne Platz oder ein fehlender Ordner wirft weiter beim Schreiben der Zwischendatei; das
-  wird gefangen, wiederholt und bleibt als Ausnahme gemeldet, weil es ein Fehler ist.
+  wird gefangen, wiederholt und bleibt als Ausnahme gemeldet, weil es ein Fehler ist. Reißt ein Absturz das Kopieren nach
+  `.bak` ab, ist nur diese Kopie unvollständig, die Datei selbst steht noch.
 - *Ausgeliefert, und nichts ändert sich?* Hält ein Programm die Datei länger als zwei Sekunden, bleibt es beim Stand auf
   der Platte, bis das nächste Speichern sie erreicht; die Zeile mit „NOT written“ zeigt es.
 
@@ -1075,7 +1094,7 @@ brauchen unter 30 s; sie aufzublähen ist nicht die Ursache.
     eines dazu: einen sauberen Checkout genau des gepushten Commits. Ohne ihn kann ein Stand, der nur lokal besteht,
     eine Prüfung grün machen (A891: eine ungetrackte Datei).
   - Das Pre-Push-Gate (`pre_push_gate.py`, aus `.githooks/pre-push`) bringt das hierher. Es lässt nur `HEAD` aus einem
-    sauberen Arbeitsbaum durch, dann alle Prüfungen samt den Modellen nach Option 8 (`model_code_changed.py`, für Gate und CI ein Ort; Vergleichsbasis im Gate ist der Stand des Remote-Branches, sonst `HEAD`), den Build mit den Schaltern der CI (`cloud_build.sh`, ebenso ein Ort), die Commit-Kennung in der Baugruppe (`check_build_commit.sh`, ebenso), `latest.zip` und den Generator, wenn der Push ihn ändert. Die Selbsttests der Compilerschalter (Option 5) laufen nur in der CI. Preis: Ändert ein Push die Proben oder die Compilerfassung, prüft erst der nächste GitHub-Lauf, ob die Schalter greifen; spätestens der Lauf vor dem Release, weil er ohne Vorstand alle Proben startet. Bis dahin kann eine Warnung, die ein Schalter fangen sollte, unbemerkt durch den Build gehen. Auf `main` lässt es `check_release_note` aus:
+    sauberen Arbeitsbaum durch, dann alle Prüfungen samt den Modellen nach Option 8 (`model_code_changed.py`, für Gate und CI ein Ort; Vergleichsbasis im Gate ist der Stand des Remote-Branches, sonst `HEAD`), den Build mit den Schaltern der CI (`cloud_build.sh`, ebenso ein Ort), die Commit-Kennung in der Baugruppe (`check_build_commit.sh`, ebenso), die Ablage der Einstellungen (`settingscheck`), die gelernten Tabellen (`revision_harness`), `latest.zip` und den Generator, wenn der Push ihn ändert. Die Selbsttests der Compilerschalter (Option 5) laufen nur in der CI. Preis: Ändert ein Push die Proben oder die Compilerfassung, prüft erst der nächste GitHub-Lauf, ob die Schalter greifen; spätestens der Lauf vor dem Release, weil er ohne Vorstand alle Proben startet. Bis dahin kann eine Warnung, die ein Schalter fangen sollte, unbemerkt durch den Build gehen. Auf `main` lässt es `check_release_note` aus:
     Dort steht nach einem Release bis zum nächsten Merge der Text des vorigen. Was es vor Schreibzugriffen seiner
     Prüfungen schützt, steht unter „Pre-Push-Gate: keine Prüfung schreibt in das pushende Repository“.
   - `build.yaml` läuft danach beim Öffnen, Wiedereröffnen und Fertigmelden eines PR und auf Anforderung vor jedem

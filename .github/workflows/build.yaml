@@ -673,6 +673,13 @@ jobs:
         if: ${{ !cancelled() && steps.inputs.outputs.build == 'true' }}
         run: bash .github/scripts/check_build_commit.sh
 
+      # A setting without a node compiles and costs every setting at the next start; the script runs the store of the
+      # built plugin and carries a file of the old format through it. The same script runs in the pre-push gate.
+      - name: Check the settings store of the built plugin
+        if: ${{ !cancelled() && steps.inputs.outputs.build == 'true' }}
+        run: |
+          bash .github/tools/settingscheck/run.sh
+
       # The generator is in the solution and in no build. Nothing referenced it, so a compile error
       # in it reached the user instead of the CI - a missing `using Lumina` for LuminaOptions did
       # exactly that. It needs the game files to *run*, not to compile, so building it here costs a

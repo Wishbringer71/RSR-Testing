@@ -508,66 +508,20 @@ internal sealed partial class OtherConfiguration
 
 			var path = FilePath;
 			var json = Serialize();
-			return () => WriteFile(path, json);
+			return () => WriteList(path, json);
 		}
 	}
-	private sealed class LocalFile<T>(string name, Func<T> get, Action<T> set, bool backup = false) : ListFile(name) where T : class, new()
+	private sealed class LocalFile<T>(string name, Func<T> get, Action<T> set) : ListFile(name) where T : class, new()
 	{
-		private readonly object _gate = new();
-
 		public override string FilePath => GetFilePath(Name);
 
 		public override void Load()
 		{
-			var path = FilePath;
-			var existed = File.Exists(path);
-			var value = ReadFile<T>(path);
-			var kept = KeptUnread(Name, path, existed, value);
-
-			// There but unreadable, set aside as .corrupt or kept where it is: the last copy that was read back after a
-			// save (concept 13, "Stufe 4"). A missing file is not replaced by it - the file was deleted, and that
-			// stands (rule 7).
-			if (value == null && backup && existed)
-			{
-				value = ReadFile<T>(path + ".bak");
-			}
-
-			set(value ?? new T());
+			set(ReadList<T>(Name, FilePath, out var kept) ?? new T());
 			if (!kept)
 			{
 				MarkLoaded(Name);
 			}
-		}
-
-		public override Action PrepareWrite()
-		{
-			var write = base.PrepareWrite();
-			if (!backup)
-			{
-				return write;
-			}
-
-			var path = FilePath;
-			return () =>
-			{
-				lock (_gate)
-				{
-					write();
-
-					// The backup a later load falls back to: only a copy that reads back.
-					try
-					{
-						if (File.Exists(path) && JsonConvert.DeserializeObject<T>(File.ReadAllText(path), DeserializerSettings) != null)
-						{
-							File.Copy(path, path + ".bak", true);
-						}
-					}
-					catch (Exception ex)
-					{
-						PluginLog.Warning($"Could not copy {Name} as its backup: {ex.Message}");
-					}
-				}
-			};
 		}
 
 		public override void Reset() => set(new T());
@@ -585,10 +539,7 @@ internal sealed partial class OtherConfiguration
 
 		public override void Load()
 		{
-			var path = FilePath;
-			var existed = File.Exists(path);
-			var read = ReadFile<TChanges>(path);
-			var kept = KeptUnread(Name, path, existed, read);
+			var read = ReadList<TChanges>(Name, FilePath, out var kept);
 			var changes = read ?? (kept ? null : MigrateLegacyFile());
 			set(changes == null ? Copy(BuiltIn) : Apply(BuiltIn, changes));
 			if (!kept)
@@ -626,7 +577,7 @@ internal sealed partial class OtherConfiguration
 			var changes = Migrate(BuiltIn, legacy);
 			if (changes != null)
 			{
-				WriteFile(FilePath, JsonConvert.SerializeObject(changes, Formatting.Indented, SerializerSettings));
+				WriteList(FilePath, JsonConvert.SerializeObject(changes, Formatting.Indented, SerializerSettings));
 				if (!File.Exists(FilePath))
 				{
 					return changes;
@@ -1149,20 +1100,15 @@ internal sealed partial class OtherConfiguration
 		new SetList(nameof(NoCastingStatus), StatusLists.NoCastingStatus, () => NoCastingStatus, v => NoCastingStatus = v),
 		new SetList(nameof(HostileCastingKnockback), ActionLists.HostileCastingKnockback, () => HostileCastingKnockback, v => HostileCastingKnockback = v),
 		// Learned in play, like the damage tables: no built-in list.
-		// The lock and marker stores carry a backup (concept 13, "Stufe 4"): an unreadable TankbusterMarkerHits would lose the hit
-		// measured after a marker.
-		new LocalFile<HashSet<string>>(nameof(TankbusterMarkerWithoutHit), () => TankbusterMarkerWithoutHit, v => TankbusterMarkerWithoutHit = v,
-			backup: true),
+		new LocalFile<HashSet<string>>(nameof(TankbusterMarkerWithoutHit), () => TankbusterMarkerWithoutHit, v => TankbusterMarkerWithoutHit = v),
 		new LocalFile<Dictionary<string, string>>(nameof(TankbusterMarkerWithoutHitGame), () => TankbusterMarkerWithoutHitGame,
-			v => TankbusterMarkerWithoutHitGame = v, backup: true),
-		new LocalFile<Dictionary<string, TankbusterMarkerHit>>(nameof(TankbusterMarkerHits), () => TankbusterMarkerHits, v => TankbusterMarkerHits = v,
-			backup: true),
-		new LocalFile<SleepLockMarks>(nameof(SleepLocks), CopySleepLocks, v => { lock (SleepStoreGate) { SleepLocks = v.Whole(); } },
-			backup: true),
+			v => TankbusterMarkerWithoutHitGame = v),
+		new LocalFile<Dictionary<string, TankbusterMarkerHit>>(nameof(TankbusterMarkerHits), () => TankbusterMarkerHits, v => TankbusterMarkerHits = v),
+		new LocalFile<SleepLockMarks>(nameof(SleepLocks), CopySleepLocks, v => { lock (SleepStoreGate) { SleepLocks = v.Whole(); } }),
 		new LocalFile<Dictionary<uint, Sighting>>(nameof(ActionPenaltySightings), CopyPenaltySightings,
-			v => { lock (ActionPenaltyGate) { ActionPenaltySightings = SightingRules.Whole(v); } }, backup: true),
+			v => { lock (ActionPenaltyGate) { ActionPenaltySightings = SightingRules.Whole(v); } }),
 		new LocalFile<Dictionary<uint, Sighting>>(nameof(HarmfulCastSightings), CopyHarmfulCastSightings,
-			v => { lock (HarmfulCastsGate) { HarmfulCastSightings = SightingRules.Whole(v); } }, backup: true),
+			v => { lock (HarmfulCastsGate) { HarmfulCastSightings = SightingRules.Whole(v); } }),
 		new SetList(nameof(HostileCastingStop), ActionLists.HostileCastingStop, () => HostileCastingStop, v => HostileCastingStop = v, 3715, 3719, 3720, 3721, 3722),
 		new LocalFile<Dictionary<uint, List<string>>>(nameof(NorthHornWeaknessRecords), () => NorthHornWeaknessRecords, v => NorthHornWeaknessRecords = v),
 		new LocalFile<Dictionary<uint, List<string>>>(nameof(SouthHornWeaknessRecords), () => SouthHornWeaknessRecords, v => SouthHornWeaknessRecords = v),
@@ -1735,47 +1681,24 @@ internal sealed partial class OtherConfiguration
 		return name.Length == 0 ? directory : Path.Combine(directory, $"{name}.json");
 	}
 
+	private const int ListFileVersion = 1;
+
+	private static bool IsListEnvelope(string text)
+		=> Newtonsoft.Json.Linq.JToken.Parse(text) is Newtonsoft.Json.Linq.JObject { Count: 2 } envelope
+			&& envelope["Version"] is { Type: Newtonsoft.Json.Linq.JTokenType.Integer } && envelope["Data"] != null;
+
 	private static T? ReadFile<T>(string path) where T : class
 	{
-		// Another program holding the file - on Windows a virus scanner or the indexer - denies the read as it denies
-		// the move of a save: retried like the write (concept 13, "Die Werte und ihr Schutz"). Still denied, the file
-		// is left where it is, and the caller sees it there and unread (KeptUnread): that store is not written this
-		// session.
-		const int retryCount = 3;
-		string text;
-		for (var i = 0; ; i++)
+		// Denied by another program, the file is left where it is, and the caller sees it there and unread (KeptUnread): that
+		// store is not written this session (concept 13, "Die Werte und ihr Schutz").
+		if (FileReplace.ReadText(path) is not { } text)
 		{
-			if (!File.Exists(path))
-			{
-				return null;
-			}
-
-			try
-			{
-				text = File.ReadAllText(path);
-				break;
-			}
-			catch (Exception ex) when (ex is FileNotFoundException or DirectoryNotFoundException)
-			{
-				return null;
-			}
-			catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
-			{
-				if (i < retryCount - 1)
-				{
-					PluginLog.Warning($"Failed to open {path}. Retrying in 1s...: {ex.Message}");
-					Thread.Sleep(1000);
-					continue;
-				}
-
-				PluginLog.Warning($"Could not open {path}, left as it is: {ex.Message}");
-				return null;
-			}
+			return null;
 		}
 
 		try
 		{
-			return JsonConvert.DeserializeObject<T>(text, DeserializerSettings);
+			return ParseList<T>(text);
 		}
 		catch (Exception ex)
 		{
@@ -1825,41 +1748,15 @@ internal sealed partial class OtherConfiguration
 		_loadedStores[name] = true;
 	}
 
-	// One writer at a time per file (upstream c79f584a5). The answer says whether the file was written; an attempt refused by
-	// another program that holds the file is made again (FileReplace).
+	// One writer at a time per file (upstream c79f584a5), always on a pool thread. The answer says whether the file was
+	// written; what was learned stays in memory otherwise, and the next save, or the one at unload, writes all of it.
 	private static readonly System.Collections.Concurrent.ConcurrentDictionary<string, Lock> _fileLocks = new(StringComparer.OrdinalIgnoreCase);
 
-	private static bool WriteFile(string path, string json)
+	private static bool WriteFile(string path, string json, bool keepCopies = false)
 	{
-		var fileLock = _fileLocks.GetOrAdd(path, static _ => new Lock());
-		lock (fileLock)
+		lock (_fileLocks.GetOrAdd(path, static _ => new Lock()))
 		{
-			// Every caller writes on a pool thread, so the pause holds no frame.
-			for (var attempt = 1; ; attempt++)
-			{
-				if (FileReplace.TryWrite(path, json, out var refusal))
-				{
-					// The outcome of a retry, so the trace says whether the store reached its file (A1034).
-					if (attempt > 1)
-					{
-						FileReplace.TraceWritten(path, attempt);
-					}
-
-					return true;
-				}
-
-				FileReplace.TraceRefused(path, attempt, refusal);
-				if (attempt == FileReplace.Attempts)
-				{
-					PluginLog.Warning($"Failed to save the file to {path}: {refusal}");
-					// What was learned stays in memory: the next save of this store, or the one at unload, writes all of it.
-					DefenseTrace.Line($"save: {Path.GetFileName(path)} NOT written ({refusal}) - kept in memory, written with the next "
-						+ "save of this store or at unload");
-					return false;
-				}
-
-				Thread.Sleep(FileReplace.PauseMs);
-			}
+			return FileReplace.Write(path, json, keepCopies);
 		}
 	}
 }
