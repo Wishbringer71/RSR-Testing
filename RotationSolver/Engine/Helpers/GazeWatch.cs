@@ -1156,6 +1156,18 @@ internal static partial class GazeWatch
 	/// <summary>Whether a gaze on the player is due: walking turns the figure (concept 02, A928).</summary>
 	internal static bool AnyPending() => Gazers().Count > 0;
 
+	/// <summary>Seconds until the next gaze on the player lands; float.MaxValue without one (concept 03, A1396).</summary>
+	internal static float LandsIn()
+	{
+		var next = float.MaxValue;
+		foreach (var gazer in Gazers())
+		{
+			next = Math.Min(next, gazer.Left);
+		}
+
+		return next;
+	}
+
 	// Every gaze on the player with its eye and the seconds left, once per frame.
 	private static List<Gazer> Gazers()
 	{

@@ -135,14 +135,15 @@ public readonly partial struct ActionBasicInfo
 
 	/// <summary>
 	/// Whether no spell with a cast time may start now, whatever the spell: no-casting is commanded, a knockback runs, the
-	/// player moves without the movement lock, or BossMod's AI moves or cancels. The Swiftcast-type statuses are checked by
+	/// player moves without the movement lock, BossMod walks him to the end of a death counter, or its AI moves or cancels. The Swiftcast-type statuses are checked by
 	/// the caller (concept 03, "C6").
 	/// </summary>
 	internal static bool CastStartBlockedNow(bool skipCastingCheck)
 		=> DataCenter.SpecialType == SpecialCommandType.NoCasting
 			|| (DateTime.Now > DataCenter.KnockbackStart && DateTime.Now < DataCenter.KnockbackFinished)
 			|| (DataCenter.NoPoslock && (DataCenter.IsMoving || DataCenter.BMRMoveRequested) && !skipCastingCheck)
-			|| DataCenter.BMRForceCancelCast || DataCenter.BMRForceCancelCastAI || DataCenter.BMRIsMoving;
+			|| DataCenter.BMRForceCancelCast || DataCenter.BMRForceCancelCastAI || DataCenter.BMRIsMoving
+			|| DeathCounterMove.HoldsCasts;
 
 	/// <summary>
 	/// The part of <see cref="BasicCheck"/> that refused last, as a fixed string <c>BasicCheck:&lt;part&gt;</c>, for the reason

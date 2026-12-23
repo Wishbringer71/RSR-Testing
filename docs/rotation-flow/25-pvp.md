@@ -120,9 +120,6 @@ jede, die ein Konzept nennt. Die Bestandsaufnahme umfasst Fork, Upstream und all
      „Dynamische Rotation: geht eine Aktion nicht, kommt eine Alternative“): offen (TODO,
      „Dynamische Rotation: Ausweg in anhaltender Selbstsperre, Ausnahmen ohne Grund, Einstellungen der Rotation“). In PvP
      bleibt eine Selbstsperre der Rotation bis zu ihrem Ende ein Stillstand.
-   - Die Bewegung zum Ende eines tödlichen Zählers (Konzept 03, „Tödlicher Zähler: BossMod führt dich zur Heilung“):
-     offen (TODO, „Tödlicher Zähler: True Walking Dead, Blick nach dem ersten Fehlschlag, Zauber im Fenster, PvP“)
-     [Schätzung: Kein PvP-Inhalt legt einen solchen Zähler; dann ist die Ausnahme ohne Folge].
    - Kein Trank in PvP (Konzept 03, „Arzneien: Tinktur, Heiltrank, Äther“), die Sperre der Heilung außerhalb des Kampfes
      gilt nicht in PvP (Konzept 07, „Heilung außerhalb des Kampfes“), und nach dem eigenen Tod schaltet
      „Turn back on when you are raised in combat“ RSR in PvP nicht wieder an, dort gilt eine eigene Einstellung (Konzept

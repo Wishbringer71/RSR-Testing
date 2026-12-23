@@ -5572,14 +5572,12 @@ dort: auf einer der vier Kacheln um die Mitte, die in vier Schritten zu je 2 s a
 *Grundlagen:*
 - *Was ein tödlicher Zähler ist:* Das Spielblatt beschreibt 22 Status mit „… death when (the) counter reaches zero“
   (xivapi v2, `Status`, englisch, 29.11.2026; dazu „Zombification when …“ und ein Söldnervertrag, die nicht töten).
-  Zwei enden beim Heilen auf volle LP („dissipates once fully healed“, 1769 und 5473); diesen Weg geht RSRs Heilung
-  schon (`DoomNeedHealing`, A573). Einer endet, wenn Heilung insgesamt die maximalen LP erreicht (2303, True Walking
-  Dead: „Effect dissipates upon being healed by an amount that totals your maximum HP“, xivapi, 17.12.2026). Den
-  erkennt RSRs Heilung nicht, und er zählt hier mit, obwohl ihn Heilung beendet – gegen D3 und gegen den Grund, aus dem
-  bannbare Zähler ausgenommen sind (die Bewegung brächte dort nur ihren Preis). *Offen, mit Preis* (TODO, „Tödlicher Zähler: True Walking Dead, Blick nach dem ersten Fehlschlag, Zauber im Fenster, PvP“):
-  Konstruktion – 2303 ausnehmen und seinen Träger heilen, bis der Status endet, auch über volle LP hinaus, nach Konzept 07, „Reinigung oder Heilung“ (*Was keine Reinigung nimmt, nimmt volle Heilung*). Preis bis dahin: Trägt er 2303, führt BossMod ihn zu einer
-  Zielzone des Moduls, und der Zähler endet nur durch Heilung, die RSR nicht ansteuert. Von den übrigen 19 lassen sich sechs bannen (`CanDispel`),
-  dreizehn nicht: Diese heilt nur eine Mechanik des Kampfes, oder nichts.
+  Drei beendet Heilung: 1769 und 5473 bei vollen LP („dissipates once fully healed“), 2303 (True Walking Dead), sobald
+  die Heilung insgesamt die maximalen LP erreicht (Wirktexte xivapi, 17.12.2026). Diesen Weg geht RSRs Heilung
+  (`DoomNeedHealing`, Konzept 07, „Reinigung oder Heilung“); er zählt hier nicht. True Walking Dead legt der Krieger des
+  Lichts auf alle (BossModReborn e5bdd0b6d, 18.12.2026, Status-Id 2303 in den Modulen der Prüfung und der Extrem-Prüfung); seine Module führen dafür
+  keinen Ort. Von den übrigen 19 lassen sich sechs bannen (`CanDispel`), dreizehn nicht: Diese heilt nur eine Mechanik
+  des Kampfes, oder nichts.
 - *Wer die Mechanik kennt:* nur das Modul des Kampfes. BossModReborn beschreibt sie seinen Modulen je eigen: beim Taurus
   Zielzonen auf den Kacheln (Gewicht 10, auf einer ladenden 50), bei Shinryu (Unreal) eine umgekehrte Verbotszone,
   bei D112 einen bannbaren Status. Sein Bewegungsmodul (`NormalMovement`, „Destination: Pathfind“) geht zum Ort
@@ -5627,12 +5625,9 @@ Strecke und die Ladezeit (beim Taurus rund 8 s abseits) und nur, solange der Zä
 *Was gilt (A990, Ebene alle; `DeathCounterMove`, Einstellung „Move to end a death counter through BossMod“):*
 - *Fenster:* Auf dir läuft ein Status, dessen englischer Wirktext „death when“ und „counter reaches zero“ nennt, außer
   einem, den Heilen beendet („Grundlagen“), und einem, den Esuna bannt (`CanDispel`, sechs Zeilen; A990): Den bannt der
-  Heiler. Bleiben 14 Zeilen, darunter 5421 und 2303 (zu 2303 offen: „Grundlagen“; TODO
-  „Tödlicher Zähler: True Walking Dead, Blick nach dem ersten Fehlschlag, Zauber im Fenster, PvP“). Du bist im Kampf,
-  RSR spielt, nicht im PvP. Der Ausschluss von PvP hat keinen technischen Grund; nach seiner Vorgabe vom 13.11.2026
-  bleibt eine Einschränkung in PvP nur, wenn sie technisch nötig ist (offen,
-  „Tödlicher Zähler: True Walking Dead, Blick nach dem ersten Fehlschlag, Zauber im Fenster, PvP“; [Schätzung: Kein
-  PvP-Inhalt legt einen dieser Zähler, dann ist die Bedingung ohne Wirkung]).
+  Heiler. Bleiben 13 Zeilen, darunter 5421. Du bist im Kampf, und RSR spielt. PvP ist nicht ausgenommen (A1396), weil
+  kein technischer Grund dafür besteht [Schätzung: Kein PvP-Inhalt legt einen dieser Zähler, dann ist die Regel dort
+  ohne Wirkung].
 - *Voraussetzungen:* BossMod läuft, seine KI ist in diesem Kampf nicht gegangen (sie geht dann selbst zur Heilung, mit
   denselben Zonen), keine Voreinstellung von dir ist aktiv (die von RSR zählen nicht als deine), und für diesen Status
   in diesem Gebiet ist die Bewegung nicht abgeschaltet (Selbstkontrolle). Wann die KI als gehend gilt:
@@ -5676,13 +5671,38 @@ Strecke und die Ladezeit (beim Taurus rund 8 s abseits) und nur, solange der Zä
 - *Im Fenster:* RSR legt einmal je Sitzung die Voreinstellung „RSR Death Counter“ an („Automatic movement“: Ziel Pathfind)
   und aktiviert sie; das Positional-Fenster schließt solange („a death counter runs“). Endet der Zähler oder eine
   Bedingung, deaktiviert RSR sie wieder; du bleibst stehen, wo du bist.
-- *Zauber:* Bewegt BossMod dich, beginnt RSR keinen Zauber (`Movement.IsMoving`, `CastStartBlockedNow`). Ein laufender
-  Zauber hält BossMods Weg zur Zielzone an, bis er endet (Zielzonen liest die Wegsuche nicht während eines Zaubers).
-- *Blicke:* Die Bewegung wartet nicht auf einen anstehenden Blick. Gehen dreht die Figur („Anforderungen und tragende Annahmen (Blickwache)“, B6), und ein Blick,
-  auf den du zuläufst, trifft dich. Von Hand fällt derselbe Preis in dasselbe Fenster, nur wählt er dort den Augenblick
-  des Schritts selbst. Beim Taurus legt der Blick des Ahriman ein weiteres Verhängnis; ob es den laufenden Zähler
-  verkürzt und wie lange es läuft, ist unbelegt. Die Positional-Bewegung
-  wartet dagegen, denn sie geht für Schaden.
+- *Zauber (A1396):* Zielzonen liest BossMods Wegsuche nur, solange die Figur nicht zaubert (`NavigationDecision.Build`,
+  BossModReborn e5bdd0b6d, 18.12.2026); sie rechnet neben dem Spielthread, das Ergebnis gilt frühestens beim nächsten
+  Bild. RSR legt den nächsten Zauber aber schon vor dem Ende des laufenden in die Warteschlange. Reiht sich Zauber an
+  Zauber (Wirkzeit nahe dem GCD oder darüber: Schwarzmagier, Rotmagier, ein gewirktes Wiederbeleben mit 8 s), entsteht
+  kein Bild ohne Zauber, BossMod nennt nie ein Ziel, und der Zähler tötet. Deshalb beginnt im Fenster kein Zauber mit
+  Wirkzeit,
+  - solange BossMod ein Ziel hat (`AI.IsNavigating`) oder RSR für einen Blick steht („Blicke“). Das Ziel entfällt, sobald die Figur auf dem besten Platz steht; dort
+    zaubert sie weiter, etwa auf einer ladenden Kachel. Mit „Lock movement while casting“ hielte ein Zauber sie sonst
+    unterwegs fest.
+  - bevor BossMod nach dem letzten Zauber oder nach dem Beginn des Fensters antworten konnte: drei Bilder (Auftrag,
+    Rechnung, Übernahme). *Nachsteuerung:* Nennt BossMod ein Ziel erst, während der danach begonnene Zauber schon läuft,
+    kam die Antwort zu spät, und die Frist wächst um ein Bild je solchem Zauber, höchstens auf einen GCD. Gehalten wird
+    hier nur der Druck, nicht die Wahl: Sonst fiele die Rotation für drei Bilder auf einen schwächeren Sofort-GCD zurück.
+  Sofort-GCDs und Fähigkeiten gehen weiter; eine Wiederbelebung mit Spontaneität auch. *Verworfen:* kein Zauber mit
+  Wirkzeit im ganzen Fenster – ohne Zielzone im Modul stünde ein Magier oder Heiler bis zu 25 s ohne Zauber, für nichts.
+  Ebenso BossMods eigene Zaubervorgabe der Voreinstellung (`Cast`): Sie sperrt erst, wenn schon ein Ziel da ist, und
+  bricht für eine Fläche, der noch Zeit bleibt, einen Zauber ab oder hält ihn in ihr fest. *Preis:* je Zauber im Fenster
+  drei Bilder (bei 60 Bildern je Sekunde 0,05 s); auf dem Weg heilt ein Heiler nur mit Sofortzaubern und Fähigkeiten.
+- *Blicke (A1396):* Gehen dreht die Figur („Anforderungen und tragende Annahmen (Blickwache)“, B6), und ein Blick, auf den
+  du zuläufst, trifft dich; beim Taurus legt der Blick des Ahriman ein weiteres Verhängnis (ob es den laufenden Zähler
+  verkürzt, ist unbelegt). Einen Blick, den BossMod kennt, übernimmt es selbst: 0,5 s vor der Landung lässt es jede
+  Bewegung fallen (`AIBehaviour.Execute`, `gazeImminent`), und die Blickwache dreht dich dann weg. Einen Blick, den nur RSR
+  kennt (gelernt, Marker, Liste), kennt BossMod nicht. Deshalb schaltet RSR seine Voreinstellung für den gemessenen
+  Vorlauf der Blickwache aus (`GazeWatch.MeasuredLead`) und danach wieder ein – vom ersten Mal an, nicht erst nach einem
+  Fehlschlag. Nicht, wenn nach der Pause die Zeit bis zum Ablauf nicht mehr für den Weg reicht (Weg nach BossMods Ziel und
+  deinem Lauftempo): Der Zähler tötet sicher, der Blick nicht. Schaltet RSR seine Voreinstellung ab, kann BossMod sein Ziel
+  noch ein Bild lang melden; es gilt nicht als Weg der KI, bis BossMod einmal kein Ziel meldet – sonst hielte RSR die KI für
+  gehend und führte dich im ganzen Kampf nicht mehr. *Verworfen:* bis
+  zur Landung jedes anstehenden Blicks stehen (N nach dem ersten Fehlschlag) – ein Blick mit 5 s Wirkzeit nähme 5 s Weg
+  für einen Drehmoment von Sekundenbruchteilen. *Preis:* die Dauer des Vorlaufs. Ohne Messung der Laufzeit im Gebiet
+  entfällt die Pause, und es bleibt bei BossMods eigener. Führt BossMods KI selbst (Modus vorübergehend auf „Full“),
+  greift nur BossMods Regel. Die Positional-Bewegung wartet jeden anstehenden Blick ab, denn sie geht für Schaden.
 - *Selbstkontrolle* (code.md, „Entscheidung zur Laufzeit“):
   - Urteil: Endet der Status, den RSR führte, wartet das Urteil seine letzte Restzeit und einen GCD ab. Stirbst du in
     dieser Zeit oder vorher, während der Zähler zuletzt höchstens einen GCD zeigte, ist es ein Fehlschlag; sonst ist er
@@ -5694,15 +5714,12 @@ Strecke und die Ladezeit (beim Taurus rund 8 s abseits) und nur, solange der Zä
     zwei solche Tode hätten die Bewegung für den Status bis zum Gebietswechsel abgeschaltet.
   - Ein zweiter Zähler mit weniger Restzeit wechselt nicht, für welchen RSR geht: Die Bewegung läuft, bis der erste endet.
   - Die Bewegung führt aus Flächen, nicht hinein; darum bleibt sie nach dem ersten Fehlschlag. Nach dem zweiten für
-    diesen Status in diesem Gebiet ist sie für ihn bis zum Gebietswechsel aus; dann gilt N. Bei falscher Annahme kostet
-    sie aber mehr als Schaden: Sie dreht die Figur in einen anstehenden Blick („Blicke“), und nach dem ersten Fehlschlag
-    gibt eine Regel jeden Eingriff auf, der bei falscher Annahme schaden kann (code.md, „Entscheidung zur Laufzeit“).
-    *Offen, mit Preis* (TODO, „Tödlicher Zähler: True Walking Dead, Blick nach dem ersten Fehlschlag, Zauber im Fenster, PvP“): Konstruktion – steht ein Blick an (Blickliste, „Blickangriffe: nicht in einen Blick drehen“), gilt nach dem ersten
-    Fehlschlag für diesen Status im Gebiet N; ohne anstehenden Blick bleibt die Bewegung bis zum zweiten. Preis bis
-    dahin: Nach einem ersten Ablauf führt RSR ihn beim nächsten Zähler wieder los, auch in einen Blick.
+    diesen Status in diesem Gebiet ist sie für ihn bis zum Gebietswechsel aus; dann gilt N. Was bei falscher Annahme mehr
+    als Schaden kostet, der Schritt in einen Blick, ist vom ersten Mal an ausgeschlossen („Blicke“).
   - Spur: „death counter move: <Status> runs, <s> left – BossMod walks you“, „… ended after <s> s, <s> left (cleansed)“,
     „… ran out while BossMod walked you“, „… you died with <s> left – not the counter“, „off for <Status> – <Grund>“,
-    „not now – <Grund>“ (einmal je Grund).
+    „not now – <Grund>“ (einmal je Grund), „… stands for a gaze, <s> left“ (je Pause), „… BossMod answered during a cast -
+    casts wait <n> frames“ (je Nachsteuerung).
 - *Absturz:* Bleibt „RSR Death Counter“ aktiv, schaltet RSR sie beim ersten Lauf mit BossMod einmal ab, wie die
   Positional-Voreinstellung.
 - *Option:* „Move to end a death counter through BossMod“, ab Werk an (D5). Aus gilt N.
@@ -5713,14 +5730,9 @@ Strecke und die Ladezeit (beim Taurus rund 8 s abseits) und nur, solange der Zä
   seine Taste vor).
 - *2 – Option falsch:* (a) „BossMods Wegsuche findet die Kachel nicht.“ Sie geht zur Zielzone höchsten Werts. Ob sie
   in 25 s ankommt, hängt am Weg; das misst die Selbstkontrolle (Erfolg oder Ablauf). (b) „Ein Zauber hält ihn fest.“
-  RSR beginnt keinen, solange BossMod gehen will; ein laufender endet in höchstens seiner Wirkzeit. Das trägt nur zum
-  Teil: Während eines Zaubers bildet die Wegsuche kein Ziel, BossMod will dann nicht gehen, und RSR drückt den nächsten
-  Zauber mit seinem Vorlauf vor dem Ende des laufenden. Folgen lange Zauber aufeinander, entsteht kein Bild ohne Zauber,
-  in dem BossMod ein Ziel bildet [Schätzung: betrifft Zauber mit einer Wirkzeit nahe dem GCD oder darüber, etwa
-  Wiederbeleben mit 8 s]. *Offen, mit Preis* (TODO, „Tödlicher Zähler: True Walking Dead, Blick nach dem ersten Fehlschlag, Zauber im Fenster, PvP“): Konstruktion – solange das Fenster offen ist, beginnt RSR
-  keinen Zauber mit Wirkzeit; Sofort-GCDs und Fähigkeiten gehen weiter. Preis bis dahin: Ein Heiler beginnt bei
-  laufendem Zähler ein Wiederbeleben, und BossMod führt ihn erst danach los. (c) „Die Regel
-  folgt jeder Zielzone, nicht nur der Heilung.“ Bestätigt (A990): BossMods Bewegungsmodul setzt selbst
+  RSR beginnt im Fenster keinen, bevor BossMod antworten konnte, und keinen, solange es gehen will („Zauber“); ein
+  laufender endet in höchstens seiner Wirkzeit.
+  (c) „Die Regel folgt jeder Zielzone, nicht nur der Heilung.“ Bestätigt (A990): BossMods Bewegungsmodul setzt selbst
   Zielzonen – zu einem Ziel, mit dem du interagieren sollst (Gewicht 100), und für einen Tank, den ein Gegner mit
   Wunschposition angreift, zu dieser Position (`NormalMovement`) –, und das Modul des Kampfes setzt sie für andere
   Mechaniken (beim Taurus die Ecken für Ray of Ignorance). Ohne Modul weicht die Wegsuche den Flächen aus, die

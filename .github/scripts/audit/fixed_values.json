@@ -4204,6 +4204,16 @@
    "status": "exception",
    "loop": "A1392",
    "reason": "Duration of Arms Up measured in 30 logs: 5.0 s in all 529 readings; no sheet of the game names it."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/DeathCounterMove.cs",
+   "code": "private const int ShortestReply = 3;",
+   "values": [
+    3
+   ],
+   "status": "exception",
+   "loop": "A1396",
+   "reason": "frames BossMod needs for a way: one asks, one computes beside the game thread, one takes the answer; grows by one when an answer shows only during the next cast"
   }
  ]
 }

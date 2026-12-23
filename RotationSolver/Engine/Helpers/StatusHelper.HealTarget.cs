@@ -277,7 +277,8 @@ public static partial class StatusHelper
 	/// <summary>
 	/// Concept 07, "Reinigung oder Heilung" (A573): whether this status ends only once its bearer is fully healed, by its
 	/// own text in the English status sheet ("Effect dissipates once fully healed": Doom 1769 and 5473, Gradual
-	/// Petrification 1628, Accretion 1604; xivapi, 05.11.2026). A sheet that cannot be read answers no.
+	/// Petrification 1628, Accretion 1604; "… upon being healed by an amount that totals your maximum HP": True Walking Dead
+	/// 2303, A1396; xivapi, 23.12.2026). A sheet that cannot be read answers no.
 	/// </summary>
 	internal static bool EndsWhenFullyHealed(uint statusId)
 	{
@@ -286,8 +287,14 @@ public static partial class StatusHelper
 			try
 			{
 				var sheet = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Status>(Dalamud.Game.ClientLanguage.English);
-				return sheet != null && sheet.TryGetRow(key, out var row)
-					&& row.Description.ExtractText().Contains("dissipates once fully healed", StringComparison.OrdinalIgnoreCase);
+				if (sheet == null || !sheet.TryGetRow(key, out var row))
+				{
+					return false;
+				}
+
+				var text = row.Description.ExtractText();
+				return text.Contains("dissipates once fully healed", StringComparison.OrdinalIgnoreCase)
+					|| text.Contains("dissipates upon being healed", StringComparison.OrdinalIgnoreCase);
 			}
 			catch (Exception)
 			{
@@ -301,7 +308,7 @@ public static partial class StatusHelper
 	/// <summary>
 	/// Concept 03, "Tödlicher Zähler" (A990): a status whose English text says the counter kills when it reaches zero -
 	/// 22 rows of the sheet on 29.11.2026, Doom among them - that Esuna cannot end (<c>CanDispel</c>) and healing to full HP
-	/// does not end (RSR's healing takes those, <see cref="EndsWhenFullyHealed"/>): 14 rows.
+	/// does not end (RSR's healing takes those, <see cref="EndsWhenFullyHealed"/>): 13 rows.
 	/// </summary>
 	internal static bool IsDeathCounter(uint statusId)
 	{

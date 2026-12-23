@@ -426,6 +426,13 @@
   "match": "ImprovisationPvE ended after [0-9.,]+ s \\| last action ImprovisedFinishPvE"
  },
  {
+  "id": "death-counter-gaze-pause-resumes",
+  "archive": "A1396",
+  "kind": "present",
+  "situation": "death counter move: .+ stands for a gaze, [0-9]+[,.][0-9]+ s left$",
+  "match": "death counter move: (.+ runs, [0-9]+[,.][0-9] s left - BossMod walks you|off for .+)"
+ },
+ {
   "id": "bell-follow-up-not-chosen",
   "archive": "A1207",
   "kind": "absent",

@@ -815,7 +815,7 @@ public partial class CustomRotation
 			}
 		}
 
-		if (Role is JobRole.Melee or JobRole.RangedPhysical && StatusHelper.PlayerHasStatus(false, StatusHelper.DoomHealStatus)
+		if (Role is JobRole.Melee or JobRole.RangedPhysical && StatusHelper.PlayerDoomNeedHealing()
 			&& SecondWindPvE.CanUse(out act))
 		{
 			return true;

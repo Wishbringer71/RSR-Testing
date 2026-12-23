@@ -310,13 +310,6 @@ mit RSR später, ohne belegten Grund für die Grenze. Nächster Schritt: Verhalt
 
 Vor der ersten Antwort auf eine Sofortaktion im Gebiet rechnet die Webregel mit 0,5 s statt der üblichen 0,6 s; eine Fähigkeit in dieser Lücke verschiebt den GCD um bis zu 0,1 s plus Rest, höchstens einmal je Gebiet (vor allem Magier nach einem gewirkten Opener). Nächster Schritt: Loop zum Fenster des vorigen Gebiets bis zur ersten Messung. Konzept 03, „Weben, Animationssperre und Latenz“.
 
-### Tödlicher Zähler: True Walking Dead, Blick nach dem ersten Fehlschlag, Zauber im Fenster, PvP · N
-
-True Walking Dead endet durch Heilung, zählt aber zur Bewegung, und RSRs Heilung steuert es nicht an; nach dem ersten
-Fehlschlag führt die Bewegung auch in einen anstehenden Blick; lange Zauber im Fenster halten BossMods Weg an; PvP ist
-ohne technischen Grund ausgenommen. Nächster Schritt: Loop zu den Konstruktionen im Konzept. Konzept 03, „Tödlicher
-Zähler: BossMod führt dich zur Heilung“.
-
 ### Dynamische Rotation: Ausweg in anhaltender Selbstsperre, Ausnahmen ohne Grund, Einstellungen der Rotation · N
 
 Hält eine Rotation sich selbst an, füllt der Ausweg nur etwa jeden zweiten GCD-Platz und wiederholt den Kombo-Beginn;

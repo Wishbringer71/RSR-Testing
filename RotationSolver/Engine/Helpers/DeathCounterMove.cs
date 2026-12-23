@@ -42,8 +42,32 @@ internal static class DeathCounterMove
 	private static uint _modeAskedFor;
 	private static string? _modeLentFrom;
 
+	// A1396: BossMod reads its goal zones only while the player is not casting, and computes the way beside the game thread:
+	// one frame asks, one computes, one takes the answer. RSR's updates come at most once a frame, so counting them never
+	// counts too few. An answer that shows only after the next cast has begun came later, and the wait grows by one.
+	private const int ShortestReply = 3;
+	private static int _reply = ShortestReply, _castFree, _castRuns;
+	private static bool _lateAnswerCounted;
+
+	// The gaze pause, and how long the way was when the walk was last seen under way.
+	private static bool _standsForGaze;
+	private static float _wayLeft;
+
 	// RSR acts for a counter: its preset walks the player or it set BossMod's AI to full movement.
 	private static bool Acting => _status != 0;
+
+	/// <summary>
+	/// No spell with a cast time starts now (concept 03, "Tödlicher Zähler", A1396): BossMod has a way to the cure, and a
+	/// cast would hold the player on it, or he stands for a gaze and walks on right after it.
+	/// </summary>
+	internal static bool HoldsCasts => Acting && (_standsForGaze || DataCenter.BMRIsNavigating);
+
+	/// <summary>
+	/// Whether the press of this spell waits for BossMod's answer: cast upon cast leaves no frame without one, and BossMod
+	/// would never find the way (A1396). Only the press waits, a few frames; the rotation's choice stays.
+	/// </summary>
+	internal static bool AwaitsWay(IAction? action)
+		=> Acting && _castFree < _reply && action is IBaseAction { Info.CastTime: > 0f };
 
 	/// <summary>RSR's own preset walks the player now; the positional move gives way while it does.</summary>
 	internal static bool Active { get; private set; }
@@ -62,6 +86,7 @@ internal static class DeathCounterMove
 		}
 
 		var player = Player.Object;
+		CountCastFree(player);
 		JudgeDue(player);
 		var (status, left) = player == null ? (0u, 0f) : Running(player);
 		if (Acting && player == null)
@@ -105,7 +130,6 @@ internal static class DeathCounterMove
 		var why = !Service.Config.MoveToEndDeathCounter ? "the option is off"
 			: !DataCenter.IsActivated() ? "RSR does not play"
 			: !DataCenter.InCombat ? "not in combat"
-			: DataCenter.IsPvP ? "PvP"
 			: _off.Contains(status) ? $"off for {StatusHelper.StatusNameOf(status)} in this area - it ran out twice"
 			: !BMRInfo_IPCSubscriber.IsEnabled ? "BossMod is not running"
 			: string.Empty;
@@ -124,6 +148,7 @@ internal static class DeathCounterMove
 			: string.Empty;
 		if (why.Length > 0)
 		{
+			_standsForGaze = false;
 			if (lent)
 			{
 				ClosePreset();
@@ -137,7 +162,56 @@ internal static class DeathCounterMove
 			return;
 		}
 
+		if (StandsForGaze(left))
+		{
+			ClosePreset();
+			return;
+		}
+
 		Open(status, left);
+	}
+
+	// Walking turns the player, and BossMod drops its movement only for the gazes it knows: RSR's own preset rests for the
+	// lead in which the gaze watch turns him away (A1396). Not where the counter would run out on the rest of the way - it
+	// kills for certain. Without a measured lead there is nothing to time the rest by.
+	private static bool StandsForGaze(float left)
+	{
+		if (Active && DataCenter.BMRIsNavigating)
+		{
+			_wayLeft = MovementLock.WalkToAiDestination();
+		}
+
+		var gaze = GazeWatch.LandsIn();
+		var lead = GazeWatch.MeasuredLead();
+		var stands = !float.IsInfinity(lead) && gaze <= lead && left - gaze > _wayLeft;
+		if (stands && !_standsForGaze && Active)
+		{
+			DefenseTrace.Line($"death counter move: {_statusName} stands for a gaze, {gaze:F2} s left");
+		}
+
+		return _standsForGaze = stands;
+	}
+
+	private static void CountCastFree(IBattleChara? player)
+	{
+		if (player is not { IsCasting: true })
+		{
+			_castRuns = 0;
+			_lateAnswerCounted = false;
+			_castFree = Math.Min(_castFree + 1, _reply);
+			return;
+		}
+
+		_castRuns++;
+		_castFree = 0;
+		var frame = AnimationLockTweak.MeanFrameTime;
+		if (Active && !_lateAnswerCounted && _castRuns <= _reply && DataCenter.BMRIsNavigating
+			&& frame > 0f && _reply * frame < DataCenter.DefaultGCDTotal)
+		{
+			_lateAnswerCounted = true;
+			_reply++;
+			DefenseTrace.Line($"death counter move: BossMod answered during a cast - casts wait {_reply} frames");
+		}
 	}
 
 	internal static void AreaChanged()
@@ -239,6 +313,7 @@ internal static class DeathCounterMove
 		}
 
 		Active = true;
+		_castFree = 0;
 		Begin(status, left);
 		DefenseTrace.Line($"death counter move: {_statusName} runs, {left:F1} s left - BossMod walks you");
 	}
@@ -249,6 +324,8 @@ internal static class DeathCounterMove
 		if (!Acting)
 		{
 			(_status, _statusName, _left, _openedAt) = (status, StatusHelper.StatusNameOf(status), left, DateTime.Now);
+			// What BossMod last answered was asked before RSR acted.
+			(_castFree, _wayLeft) = (0, 0f);
 			_tracedWhyNot = null;
 		}
 	}
@@ -347,6 +424,7 @@ internal static class DeathCounterMove
 		ClosePreset();
 		GiveModeBack();
 		_status = 0;
+		_standsForGaze = false;
 		DefenseTrace.Line($"death counter move: off for {_statusName} - {why}");
 	}
 

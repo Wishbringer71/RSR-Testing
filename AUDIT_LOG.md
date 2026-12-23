@@ -41554,6 +41554,32 @@ Das ursprüngliche BossMod liest RSR nicht (`IsReady("BossModReborn")`); das Kon
 
 **Prüfgrad:** Compile und Quelltext von EzIPC (Kopie in einem fremden Repository, nicht die ausgelieferte Fassung).
 
+**Anlass:** TODO „Tödlicher Zähler: True Walking Dead, Blick nach dem ersten Fehlschlag, Zauber im Fenster, PvP“.
+
+**Befund und Änderung:**
+- *True Walking Dead (2303):* endet, sobald die Heilung insgesamt die maximalen LP erreicht. RSR erkannte es nicht und hätte
+  den Träger bewegt statt geheilt. Jetzt zählt es wie Doom 1769: Er gilt als bei 1 %, bis der Status weg ist. Legt der Krieger
+  des Lichts auf alle (BossModReborn e5bdd0b6d). Second Wind geht beim eigenen Träger für jeden solchen Zustand, nicht nur
+  für Upstreams Liste.
+- *Blick:* Das TODO wollte nach dem ersten Fehlschlag bis zur Landung stehen. Nicht gebaut, denn BossMod lässt die Bewegung
+  0,5 s vor jedem Blick fallen, den es kennt (`AIBehaviour`). Für Blicke, die nur RSR kennt, ruht RSRs Voreinstellung jetzt
+  im gemessenen Vorlauf der Blickwache, vom ersten Mal an; nicht, wenn der Zähler sonst auf dem Restweg abläuft.
+- *Zauber:* BossMod liest Zielzonen nur ohne laufenden Zauber und rechnet neben dem Spielthread. Bei Zauber an Zauber fand
+  es nie einen Weg. Jetzt wartet der Druck drei Bilder nach jedem Zauber und jeder Zauberbeginn, solange BossMod ein Ziel
+  hat; die Frist wächst, wenn eine Antwort erst während des nächsten Zaubers kommt.
+- *PvP:* nicht mehr ausgenommen.
+- *Dabei gefunden:* Schaltet RSR seine Voreinstellung ab, kann BossMod sein Ziel ein Bild lang weiter melden; RSR hielt
+  dann BossMods KI für den ganzen Kampf für gehend und führte nicht mehr, auch nicht in Positionals. Das Ziel zählt jetzt
+  erst wieder, nachdem BossMod einmal keines meldete. Ob das im Spiel vorkam, ist unbelegt (hängt an der Reihenfolge der
+  Plugins je Bild).
+
+**Preis:** drei Bilder je Zauber im Fenster; auf dem Weg heilt ein Heiler nur mit Sofortzaubern und Fähigkeiten; am Blick die
+Dauer des Vorlaufs.
+
+**Prüfgrad:** Compile, Prüfskripte, Quelltext von BossModReborn. Im Spiel nicht beobachtet.
+
+*Vorhersage:* `death-counter-gaze-pause-resumes`: Nach „stands for a gaze“ folgt wieder „BossMod walks you“ oder das Ende.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

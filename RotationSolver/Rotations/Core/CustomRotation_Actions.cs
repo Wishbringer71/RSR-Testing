@@ -51,7 +51,7 @@ public partial class CustomRotation
 
 	static partial void ModifySecondWindPvE(ref ActionSetting setting)
 	{
-		setting.ActionCheck = () => ((Player?.GetForecastHealthRatio(true) < Service.Config.HealthSingleAbility) || StatusHelper.PlayerHasStatus(false, StatusHelper.DoomHealStatus)) && InCombat;
+		setting.ActionCheck = () => ((Player?.GetForecastHealthRatio(true) < Service.Config.HealthSingleAbility) || StatusHelper.PlayerDoomNeedHealing()) && InCombat;
 	}
 
 	static partial void ModifyRampartPvE(ref ActionSetting setting)

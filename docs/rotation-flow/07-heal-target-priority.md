@@ -2013,10 +2013,15 @@ eigenen Daten des Spiels erkannt:
 | **Schaden über Zeit** | Wirktext „damage over time" (derselbe Erkenner wie Konzept 08, „Schaden über Zeit: HoT gegen DoT“) | Bleeding (273), Poison (2104), Concussion (3521) | liegt er, solange ein Gegner in Reichweite ist, auf mehr als einem Mitglied und antwortet der Gruppen-HoT des Jobs rechtzeitig („Wann der Gruppen-HoT des Jobs die Reinigung ersetzt“), nie – dann antwortet die Heilung über Zeit für die Gruppe (Weißmagier, Astrologe: Konzept 08, „Schaden über Zeit: HoT gegen DoT“; Gelehrter, Weiser: ihre Fähigkeiten über die Heilschwellen); auf einem einzigen Mitglied, ohne Gegner in Reichweite oder ohne rechtzeitigen Gruppen-HoT wie die übrigen |
 | **übrige** | alles andere auf der Liste „Dispellable debuffs" | Stun, Sleep, Silence, Paralysis, Bind, Slow (561 u. a.), Blind | am angegriffenen Tank nach „Kontrollverlust am Tank“, sonst nur ohne Heil- und Abwehranlass und nur mit Mana über der Rücklage der Wiederbelebung |
 
-*Was keine Reinigung nimmt, nimmt volle Heilung (A573):* Sagt der englische Wirktext „Effect dissipates once fully
-healed", endet der Zustand erst bei vollen LP und ist nicht reinigbar (`CanDispel` nein). RSR heilt seinen Träger, als
-stünde er bei 1 %, bis er voll ist (`DoomNeedHealing`: Gesundheitsanteil 0,01, Heilflaggen) – für Upstreams
-Liste Doom 1769 und 5473 und für jeden Zustand mit diesem Text: auch Gradual Petrification 1628 (wird zu Stein) und
+*Was keine Reinigung nimmt, nimmt volle Heilung (A573, A1396):* Sagt der englische Wirktext „Effect dissipates once fully
+healed", endet der Zustand erst bei vollen LP und ist nicht reinigbar (`CanDispel` nein). Dasselbe gilt für True Walking
+Dead 2303, das endet, sobald die Heilung insgesamt die maximalen LP erreicht („dissipates upon being healed by an amount
+that totals your maximum HP“): Der Krieger des Lichts legt es auf alle, im Extrem mit 1 LP und 12 s (Suchtreffer
+consolegameswiki, 23.12.2026, nur als Zusammenfassung gelesen). Fällt dazwischen Schaden, sind volle LP nicht das Maß,
+sondern der Status: Geheilt wird, bis er weg ist, auch bei vollen LP. RSR heilt den Träger, als
+stünde er bei 1 %, solange er den Zustand trägt (`DoomNeedHealing`: Gesundheitsanteil 0,01, Heilflaggen; ab zwei Trägern
+die Flächenheilung). Bei Nahkämpfern und physischen Fernkämpfern, die ihn selbst tragen, geht Second Wind sofort. Das
+gilt für Upstreams Liste Doom 1769 und 5473 und für jeden Zustand mit diesem Text: auch Gradual Petrification 1628 (wird zu Stein) und
 Accretion 1604 (senkt jede Heilung; xivapi v2, 05.11.2026). Daedalus 74659a6 führt dieselbe Regel als Liste („Doomed
 (it clears only at 100%)"; ein Spieler starb zweimal bei 83 bis 85 % an seinem Verhängnis, während der Heiler Schaden
 wirkte). Seine Liste nennt dazu Doom 910 und 2976: 910 ist reinigbar (erste Art der Tabelle), für 2976 sagt das Blatt nichts

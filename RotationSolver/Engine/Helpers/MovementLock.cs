@@ -375,7 +375,7 @@ internal static class MovementLock
 	}
 
 	// Seconds the AI needs to its destination at the speed it reads; zero when either is unknown.
-	private static float WalkToAiDestination()
+	internal static float WalkToAiDestination()
 	{
 		var player = Player.Object;
 		if (player == null || DataCenter.BMRNaviTargetPos is not { } target || DataCenter.BMRPlayerSpeed <= 0f)

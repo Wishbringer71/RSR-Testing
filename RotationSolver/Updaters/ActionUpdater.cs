@@ -358,7 +358,7 @@ internal static partial class ActionUpdater
 		}
 
 		// One condition for the press and for its measurement (A744): a change to it reaches both.
-		if (GateClosedByCastOrLock())
+		if (GateClosedByCastOrLock() || DeathCounterMove.AwaitsWay(NextAction))
 		{
 			return false;
 		}
