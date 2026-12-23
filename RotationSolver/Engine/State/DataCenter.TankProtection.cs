@@ -280,6 +280,57 @@ internal static partial class DataCenter
 			return false;
 		}
 
+		if (!TryGetAimedTankbuster(member, out actionId, out var attacker, out var remaining))
+		{
+			return false;
+		}
+
+		// What mitigates the hit has to stand until the series' last hit (concept 09, "H_S", A454).
+		var horizon = remaining + DefaultGCDTotal + TankbusterTable.SeriesSpan(actionId);
+		share = TankbusterTable.PredictedShare(actionId, member, attacker, horizon);
+		if (share <= 0f)
+		{
+			return false;
+		}
+
+		var maxHp = (float)member.MaxHp;
+		left = (member.CurrentHp / maxHp) + TankbusterForecast.BarrierAt(member, horizon, maxHp) - share;
+		return true;
+	}
+
+	/// <summary>
+	/// How often over <paramref name="member"/> has what the tankbuster aimed at him takes: his HP and the barrier that
+	/// stands at the hit, over the measured hit under his mitigation and the attacker's, as in the tankbuster plan. Below one
+	/// it kills him. A hit the table has not measured counts as his whole maximum HP, the same for everyone. Of several
+	/// members aimed at, the help goes to the lowest (concept 09, "Hilfe für das Ziel eines Tankbusters", A1314).
+	/// </summary>
+	internal static float TankbusterReserve(IBattleChara member)
+	{
+		if (member.MaxHp == 0)
+		{
+			return float.MaxValue;
+		}
+
+		_ = TryGetAimedTankbuster(member, out var actionId, out var attacker, out var remaining);
+		var horizon = remaining + DefaultGCDTotal + TankbusterTable.SeriesSpan(actionId);
+		var share = TankbusterTable.PredictedShare(actionId, member, attacker, horizon);
+		if (share <= 0f)
+		{
+			share = TankbusterTable.MitigationFactor(actionId, member, attacker, horizon) / (1f + TankbusterTable.MaxHpRaise(member, horizon));
+		}
+
+		var maxHp = (float)member.MaxHp;
+		var has = (member.CurrentHp / maxHp) + TankbusterForecast.BarrierAt(member, horizon, maxHp);
+		return share > 0f ? has / share : float.MaxValue;
+	}
+
+	// The one tankbuster aimed at this member, cast at him or by his marker, or the hit learned after the marker; false
+	// without one and where several are.
+	private static bool TryGetAimedTankbuster(IBattleChara member, out uint actionId, out IBattleChara? attacker, out float remaining)
+	{
+		actionId = 0;
+		attacker = null;
+		remaining = 0f;
 		var id = member.GameObjectId;
 		bool marked;
 		lock (_tankbusterLock)
@@ -287,8 +338,6 @@ internal static partial class DataCenter
 			marked = TankbusterTargetIds.Contains(id);
 		}
 
-		IBattleChara? attacker = null;
-		var remaining = 0f;
 		var hits = 0;
 		var casters = AreaCasters;
 		if (casters != null)
@@ -317,22 +366,15 @@ internal static partial class DataCenter
 			remaining = learnedIn;
 		}
 
-		if (hits != 1)
+		if (hits == 1)
 		{
-			return false;
+			return true;
 		}
 
-		// What mitigates the hit has to stand until the series' last hit (concept 09, "H_S", A454).
-		var horizon = remaining + DefaultGCDTotal + TankbusterTable.SeriesSpan(actionId);
-		share = TankbusterTable.PredictedShare(actionId, member, attacker, horizon);
-		if (share <= 0f)
-		{
-			return false;
-		}
-
-		var maxHp = (float)member.MaxHp;
-		left = (member.CurrentHp / maxHp) + TankbusterForecast.BarrierAt(member, horizon, maxHp) - share;
-		return true;
+		actionId = 0;
+		attacker = null;
+		remaining = 0f;
+		return false;
 	}
 
 	// Whether this object is a party member other than the one with exceptId: a cast aimed at him is his.

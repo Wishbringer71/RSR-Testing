@@ -445,3 +445,6 @@ the predicted size of the hit, the plan for a tankbuster and the learned damage 
 **Area attacks that keep hitting others but not you get your party mitigation again.** With "Skip area defence for casts
 that missed you" a cleave on the tank and the melee never opened Sacred Soil, Reprisal or Addle for someone standing clear
 of it. A cast that missed you but hit two others last time now counts; shields that protect only you stay in reserve.
+**On a double tankbuster the help goes to the tank it is more likely to kill.** RSR counted the protective effects on
+each tank, so one under Damnation got the help before one under Rampart and Intervention, who takes more. It now compares
+health, barrier and mitigation with the hit itself.

@@ -1763,15 +1763,15 @@ Pull-Regel sie veralten.
   Wasserschleier auf einen Tank unter Heiligem Boden. In seinen Protokollen trugen 96 von 118 Entscheidungen der
   Einzelabwehr mit Tankbuster-Quelle auch eine solche Vorhersage (gemessen 26.10.2026). Heilpfad, Flächenabwehr und die
   befohlene Einzelabwehr behalten den Ersatz.
-- Zielt ein Tankbuster auf mehrere (ein doppelter Tankbuster auf beide Tanks), geht die Hilfe an das Ziel, auf dem die
-  wenigsten schadensmindernden Wirkungen stehen – Minderung mit Wirktextwert oder Barriere, von wem auch immer
-  (`LeastProtected`, A364); bei Gleichstand nach der Gesundheit. Gezählt wird die Zahl der Wirkungen, nicht ihre Stärke:
-  Verdammnis (−40 %) zählt wie Intervention (−10 %), und ein Tank mit Schutzwall und Intervention (zusammen 28 %) gilt
-  als besser geschützt als einer mit Verdammnis allein (*Defekt*, TODO,
-  „Doppelter Tankbuster: Hilfe nach der Zahl der Wirkungen statt nach dem Schutz“: Konstruktion: das Ziel mit dem
-  geringsten Schutz, gerechnet wie im Plan – Produkt der Minderungen, die bis zum Einschlag stehen, und Barriere als
-  Anteil der maximalen LP (Abschnitt „Die Rechnung“); Preis der Konstruktion: keiner im Kampf, die Werte liegen mit dem
-  Wirktextwert vor). Nach der Gesundheit allein ginge alle Hilfe an denselben: Im Protokoll vom 25.10.2026 setzte ein
+- Zielt ein Tankbuster auf mehrere (ein doppelter Tankbuster auf beide Tanks), geht die Hilfe an den, dem der Treffer am
+  nächsten ans Leben geht (`LeastProtected`, A1314): das kleinste Verhältnis aus dem, was er hat – LP und Barriere, die bis
+  zum Einschlag steht –, zu dem, was ihn erreicht – die gemessene ungeminderte Höhe mal seine Minderungen und die auf dem
+  Gegner, wie in der Rechnung des Plans („Die Rechnung“; `DataCenter.TankbusterReserve`). Eine ungemessene Höhe zählt für
+  alle gleich als ein Treffer über die ganzen maximalen LP, weil ein angekündigter Tankbuster ohne Messung als möglicherweise
+  tödlich gilt. *Beispiel:* Beide Tanks stehen voll, der eine unter Verdammnis (−40 %), der andere unter Schutzwall und
+  Intervention (zusammen −28 %): Der erste hält das 1,67-Fache seiner LP aus, der zweite das 1,39-Fache; die Hilfe geht an
+  den zweiten. Nach der Zahl der Wirkungen ginge sie an den ersten. Steht der erste nur noch bei 70 % LP (1,17), geht sie
+  an ihn. Nach der Gesundheit allein ginge alle Hilfe an denselben: Im Protokoll vom 25.10.2026 setzte ein
   Weißmagier Göttlichen Segen und Wasserschleier auf einen Tank, dessen Treffer die Barriere ganz nahm, während der
   andere 74 % seiner LP nahm. Du selbst bleibst zuerst. Die Streckung des Heilers fragt das gewählte Ziel (Konzept 08,
   „Die Abwehrsperren: allgemeine Schranke, Sonderregeln je Job“, A440): Nach dem Segen auf den einen geht Wasserschleier

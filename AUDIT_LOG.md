@@ -40669,6 +40669,19 @@ in keiner Sprache eingepflegt.
   Zeitpunkt wartet Urflackern für andere, solange er steht, außer das andere Mitglied ist stärker gefährdet.
 - *Prüfgrad:* Wirkkette am Code, Compile, Prüfskripte; im Spiel nicht beobachtet.
 
+### A1314 · Doppelter Tankbuster: Die Hilfe geht an den, den der Treffer eher tötet (23.12.2026)
+
+- *Anlass:* TODO-Defekt. Zielte ein Tankbuster auf beide Tanks, zählte RSR die Schutzwirkungen: Verdammnis (−40 %) galt
+  weniger als Schutzwall und Intervention (zusammen −28 %), und die Hilfe ging an den besser geschützten.
+- *Behebung:* Gewählt wird das kleinste Verhältnis aus LP und stehender Barriere zu dem, was den Tank erreicht – die
+  gemessene Höhe mal alle Minderungen bis zum Einschlag, wie im Tankbuster-Plan (`DataCenter.TankbusterReserve`). Ohne
+  Messung zählt für alle dieselbe Höhe. Über den Vorschlag im TODO (nur Schutz) hinaus zählen die LP mit: Ein Tank bei
+  70 % unter starker Minderung kann näher am Tod sein als ein voller unter schwacher.
+- *Gegenthese:* Dann ginge wieder alle Hilfe an denselben (Fall A364). Widerlegt: Jede Hilfe hebt sein Verhältnis, und
+  die nächste geht an den anderen, sobald er schlechter steht.
+- *Umfang:* jede Hilfe auf ein Tankbuster-Ziel, Heiler wie Tanks.
+- *Prüfgrad:* Wirkkette am Code, Compile, Prüfskripte; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

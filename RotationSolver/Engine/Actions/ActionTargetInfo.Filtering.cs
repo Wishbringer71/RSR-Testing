@@ -1452,11 +1452,10 @@ public partial struct ActionTargetInfo
 			return others.Count > 0 ? others[0] : null;
 		}
 
-		// Of several members a tankbuster is aimed at, those standing with the fewest damage-reducing effects - a rated
-		// mitigation (DefensiveValues.MitigationByStatusId) or a barrier (StatusHelper.ShieldStatus), from anyone.
-		// Without it every help went to the same one of them, by health: with two tanks under one double tankbuster
-		// a White Mage put Divine Benison and Aquaveil on one tank, whose hit the barrier took whole, while the other
-		// took 74 % of his HP under a vulnerability (A364). One member, or all equal: as given.
+		// Of several members a tankbuster is aimed at, the one it comes closest to killing (DataCenter.TankbusterReserve): his
+		// health, barrier and mitigation against the hit. By health alone every help went to the same one: with two tanks
+		// under one double tankbuster a White Mage put Divine Benison and Aquaveil on one tank, whose hit the barrier took
+		// whole, while the other took 74 % of his HP under a vulnerability (A364). One member, or all equal: as given.
 		static List<IBattleChara> LeastProtected(List<IBattleChara> aimedAt)
 		{
 			if (aimedAt.Count <= 1)
@@ -1464,40 +1463,24 @@ public partial struct ActionTargetInfo
 				return aimedAt;
 			}
 
-			var fewest = int.MaxValue;
+			var lowest = float.MaxValue;
 			List<IBattleChara> least = [];
 			foreach (var t in aimedAt)
 			{
-				var count = ProtectionsOn(t);
-				if (count < fewest)
+				var reserve = DataCenter.TankbusterReserve(t);
+				if (reserve < lowest)
 				{
-					fewest = count;
+					lowest = reserve;
 					least.Clear();
 				}
 
-				if (count == fewest)
+				if (reserve <= lowest)
 				{
 					least.Add(t);
 				}
 			}
 
 			return least;
-		}
-
-		static int ProtectionsOn(IBattleChara member)
-		{
-			var count = 0;
-			foreach (ref readonly var status in member.GetStatuses())
-			{
-				if (status.StatusId != 0
-					&& (DefensiveValues.MitigationByStatusId.ContainsKey(status.StatusId)
-						|| Array.IndexOf(StatusHelper.ShieldStatus, (StatusID)status.StatusId) >= 0))
-				{
-					count++;
-				}
-			}
-
-			return count;
 		}
 	}
 

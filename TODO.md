@@ -127,14 +127,6 @@ Nächster Schritt: am Code messen, welche Minderung gegen den laufenden Strom oh
 die Vorausschau; dann Code.
 Konzept 08, „Der Verbraucher: vorausberechnete Gesundheit statt zweiter Mechanismus“.
 
-### Doppelter Tankbuster: Hilfe nach der Zahl der Wirkungen statt nach dem Schutz · N
-
-Bei einem Tankbuster auf beide Tanks geht die Hilfe an den Tank mit einer großen Minderung statt an den mit zwei
-kleinen, die zusammen weniger schützen.
-Ort: `LeastProtected`.
-Nächster Schritt: Schutz rechnen wie im Plan; dann Code.
-Konzept 09, „Hilfe für das Ziel eines Tankbusters“.
-
 ### Searing Light mit zweitem Beschwörer: Solar läuft dem Buff davon · N
 
 Bei GCD unter 2,50 s und einem zweiten Beschwörer, der nicht im eigenen Solar-Fenster zündet, wartet der Buff je
