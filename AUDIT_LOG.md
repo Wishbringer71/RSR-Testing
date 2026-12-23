@@ -41858,6 +41858,26 @@ verhindern beide 0 bis 1,5 % weniger Schaden.
 
 **Prüfgrad:** Modell an gemessenen Treffern, ohne LP-Verlauf und mit 8 % je Barriere.
 
+**Frage:** Zeigt die Zahl hinter „fan“ im Omen den Winkel des Treffers?
+
+**Messung** (BossModReborn e5bdd0b6d, 18.12.2026; Blätter über xivapi, 23.12.2026): 1.188 Kegelaktionen, deren Modul Form und
+Aktion in einer Zeile nennt; 761 mit Zahl im Omen, 756 gleich. Vier Aktionen (#1903, #2102, #2131, #2132) baut das Modul
+mit 120° statt 90°.
+
+**Defekt:** Die Zahl ist nicht immer ein Winkel. „fan01“ bis „fan03“ nummerieren die Zeichnung, „fan28m60“ nennt 28 Yalm.
+RSR las Kegel von 1 bis 3°, die niemanden treffen, bei Concurrent Field (#42521, Underkeep, 50° im Modul), sechs Zeilen
+Silent Torrent, drei Great Typhoon und zwei namenlosen Zeilen, und 28° statt 60° bei Champion's Circuit (#42107, #42109).
+Dort fehlten Selbstschutz, Flächenabwehr, Heilung vor dem Treffer und die Sperre des Zauberbeginns.
+
+**Behoben:** `FanAngle` nimmt solche Zahlen nicht als Winkel; die Aktion zählt als Kreis.
+
+**Preis:** Wer neben dem Kegel steht, gilt auch als getroffen. Bei den vier alten Aktionen bleibt der Rand zwischen 45 und
+60° ungeschützt.
+
+*Vorhersage:* `numbered-cone-reaches-player`.
+
+**Prüfgrad:** Abgleich mit Modulcode, Compile, Prüfskripte. Im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

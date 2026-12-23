@@ -178,7 +178,7 @@ Wiederbelebung und die Rückkehr nach ihrem Ende.
 
 ## V6: Kerachole über Sacred Soil
 
-**Offen, nicht gebaut:** Kerachole fällt, wenn die Abwehr- oder Heilregel es verlangt, auch über einer
+**Geprüft, nicht gebaut (A1410):** Kerachole fällt, wenn die Abwehr- oder Heilregel es verlangt, auch über einer
 liegenden Sacred Soil. **These (WrathCombo):** Der Weise legt Kerachole nicht, solange Sacred Soil eines
 Gelehrten liegt; die Gruppenminderung zweier Heiler verteilt sich so auf zwei Treffer.
 
@@ -187,31 +187,13 @@ Regen 100 Potenz und 7 % MP, kostet 1 Addersgall; nicht stapelbar nur mit Tauroc
 Fläche mit 15 y Radius, in der Gruppenmitglieder 90 % des Schadens erleiden, 15 s, dazu Regen. Addersgall: ein
 Stapel alle 20 s, höchstens 3. Beide sind verschiedene Status und stapeln: zusammen −19 %.
 
-**Die These ist ein Fall der Heilerregel, keine Sonderregel des Weisen** („Universell zuerst“, Stufe „Heiler“). Eine
-gemessene fremde Gruppenminderung anderer Familie löst die eigene Streckung nicht aus: Gerechnet über 1.076 Raidwides
-hebt sich der Nutzen gegen den Preis auf (Konzept 08, „Was die Sperren im Spiel bewirken“, Punkt „Zusammenspiel mit
-anderen Klassen“).
-Für dieses Paar heißt
-das: Liegen zwei Raidwides mehr als 15 s und weniger als 30 s auseinander, bekommt der erste −19 % und der zweite von
-beiden Heilern nichts; gestreckt bekäme jeder −10 %. Ist der zweite der größere, steht er ungemindert.
-
-**Gegenthesen, geprüft** (seine Vorgabe: im vollen Loop Antithese aufstellen und versuchen zu widerlegen):
-- *Die Fläche deckt nicht dieselben Mitglieder.* Hält: Sacred Soil wirkt nur auf den, der darin steht, Kerachole auf
-  alle in 30 y um den Weisen. Eine Lösung misst deshalb die Minderung auf den Mitgliedern, nicht die liegende Fläche.
-- *Das Zurückhalten kostet zu viel.* Widerlegt: Es verschiebt Regen und MP-Rückgabe von Kerachole um bis zu 15 s.
-  Addersgall läuft dabei nicht über: Bei drei Stapeln fällt Druochole vor dem nächsten (Konzept 01, SGE,
-  „Druochole vor der vierten Ladung Addersgall“).
-- *Die Regel hängt am Verhalten des Gelehrten.* Widerlegt: Zurückgehaltenes Kerachole liegt sicher auf dem nächsten
-  Treffer, gleich was der Gelehrte tut; von ihm hängt nur ab, ob dieser Treffer zusätzlich Sacred Soil bekommt. Die
-  Entscheidung liest einen gemessenen Zustand.
-- *Zwei Heiler mit RSR sperren sich gegenseitig, und keiner legt.* Widerlegt [Schluss aus der Konstruktion, nicht
-  gebaut]: Zurückgehalten wird nur hinter einer gemessenen, schon liegenden fremden Minderung; wer zuerst legt, legt,
-  und nur der zweite wartet.
-- *Zwei große Treffer kurz hintereinander.* Hält: Die Bewertung der Größe (Konzept 13,
-  „Was die Bewertung im Kampf ändert“) lässt nur einen als klein gemessenen Treffer ohne Abwehr (die Größe misst die
-  Schadenstabelle, A185); zwei große Treffer kurz hintereinander trennt sie nicht. Liegt die fremde Minderung nur kurz,
-  kommt die eigene einen Treffer zu spät, den die Schranke nicht fängt – der Preis der Streckung in Konzept 08,
-  „Was die Sperren im Spiel bewirken“.
+**Die These ist ein Fall der Heilerregel, keine Sonderregel des Weisen** („Universell zuerst“, Stufe „Heiler“): Soll eine
+gemessene fremde Gruppenminderung anderer Familie die eigene Streckung auslösen wie eine eigene? Gerechnet über 1.076
+gemessene Raidwides stehen damit 6 bis 9 Treffer weniger ohne jedes Mittel der beiden Heiler, und zusammen verhindern sie
+0 bis 1,5 % weniger Schaden; Nutzen und Preis heben sich auf (Konzept 08, „Was die Sperren im Spiel bewirken“, Punkt
+„Zusammenspiel mit anderen Klassen“). Für dieses Paar: Liegen zwei kleine Raidwides mehr als 15 s und weniger als 30 s
+auseinander, bekommt der erste −19 % und der zweite von beiden nichts; das sind die 6 bis 9 Treffer. Vor einem großen
+Treffer gehen ohnehin beide („Gestreckt wird vor kleinen Treffern, gestapelt vor großen“).
 
 ## Nicht übernommen, mit Grund
 

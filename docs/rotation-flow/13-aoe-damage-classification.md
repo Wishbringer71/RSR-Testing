@@ -153,8 +153,8 @@ Wirkrichtung und der Ort aus dem Client (A766), die gleichnamigen Treffer mehrte
 Messung, ob ein Cast ihn erreichte (A205, A272). Sie bestimmen, wen ein Treffer erreicht.
 
 **Tragende Annahmen**, je mit dem, was geschieht, wenn sie nicht stimmt, und dem Lauf, der sie prüft:
-- *Das Omen zeigt die Form des Treffers* (Ringe am Modulcode von BossModReborn belegt, A922; Kegel nur an dessen
-  Kommentarzeilen, die aus demselben Omen geschrieben sind, also nicht unabhängig, „Warum die Form so gemessen wird“).
+- *Das Omen zeigt die Form des Treffers* (am Modulcode von BossModReborn belegt: Ringe A922, Kegel A1411 mit vier
+  Ausnahmen, „Warum die Form so gemessen wird“).
   Stimmt es nicht, fehlt am Rand der Schutz, wo der Server weiter trifft; die Flächentabelle lernt die Größe, nicht die
   Form. *Vorhersage:* In `DefenseTrace.log` folgt auf eine Quellenzeile mit „area hit reaches you False“ keine Landung
   desselben Casts mit „reached you True“; folgt eine, ist die Annahme für diese Aktion widerlegt.
@@ -317,8 +317,20 @@ Ring mit den Zahlen 20 und 10. Abgeglichen an allen Aktionen, deren Form BossMod
 eine Reichweite mit eingerechnetem Trefferkreis oder einen halben Winkel bei einem Omen `er_gl_fan…`. Unabhängig ist
 dieser Abgleich nicht: Die Kommentare schreibt BossModReborns Analysewerkzeug aus demselben Blatt, den Winkel aus
 demselben Omen (`AbilityInfo.DetermineConeAngle`, 7a157cc, 13.12.2026, Werkzeugquelle). Er zeigt, dass RSR das Blatt
-liest wie dieses Werkzeug, nicht dass das Omen den Winkel des Treffers zeigt; das belegt erst der Modulcode.
-*Offen* (TODO, „Kegelform: Winkel aus dem Omen am Modulcode gegenprüfen“). Beim Ring belegt der Modulcode, wie die
+liest wie dieses Werkzeug, nicht dass das Omen den Winkel des Treffers zeigt; das belegt der Modulcode
+(BossModReborn e5bdd0b6d, 18.12.2026, A1411): Von 1.188 Kegelaktionen, deren Modul die Form selbst baut und die Aktion
+dabei nennt, tragen 761 eine Zahl hinter „fan“; bei 756 ist sie der Winkel des Moduls. Bei vier Aktionen älterer Verliese
+(#1903, #2102, #2131, #2132) baut das Modul 120° statt der 90° des Omens. *Preis:* Wer dort 45 bis 60° neben der
+Mittellinie steht, gilt als nicht getroffen. Die fünfte ist die erste der zwei Schreibweisen, in denen die Zahl kein Winkel ist:
+- *Laufende Nummer:* zwei Ziffern mit führender Null („x6d7_fan02de_0a1“). Das trägt etwa Concurrent Field (#42521,
+  Underkeep) mit 50° im Modul; dazu sechs Zeilen Silent Torrent und drei Great Typhoon. Als Winkel gelesen, trifft
+  der Kegel niemanden.
+- *Länge:* eine Zahl vor einem „m“ („x6r8_b4_fan28m60_16_01k1“, Champion's Circuit, #42107 und #42109): Reichweite 28,
+  Winkel 60°.
+
+In beiden Fällen liest RSR keinen Winkel; der Kegel oder Ringsektor zählt dann als Kreis. *Im Kampf:* Vor Concurrent
+Field steht der Selbstschutz bereit, und ein Zauberbeginn wartet, bis die Figur draußen ist. *Preis:* Wer neben dem Kegel
+steht, gilt auch als getroffen. Beim Ring belegt der Modulcode, wie die
 Zahlen gelten (BossModReborn 8d5ff8e21, 19.11.2026, A922): Von 120 Ringen mit Ziffern im Omen nennen 105 im Omen die
 Reichweite selbst, dann sind beide Lesarten gleich. In den zehn übrigen liegt der Außenrand auf der Reichweite, der
 Innenradius achtmal als Anteil (Zahl mal Reichweite durch Pfadreichweite), zweimal als die Zahl selbst (Blazing Ring:
@@ -331,8 +343,8 @@ getroffen, der Fehler liegt auf der Seite des Schutzes. Ebenso zählt der größ
   hinausführt (`CastCertainlyDodgeable`). Wer vor einem Kegel der Art 3, an einer Linie der Art 4 oder in einem Kreis
   der Art 5 steht, gilt auch im Saum des Trefferkreises als getroffen und bekommt dort den Schutz.
 - *Gegenthese 1 – Das Omen zeigt nicht die Trefferform:* Die Anzeige und der Treffer des Servers können abweichen. Für
-  Ringe widerlegt am Modulcode von BossModReborn, dessen Module aus Mitschnitten gebaut sind (A922); RSR nimmt den
-  kleineren Innenradius. Für Kegel offen: Ihr Abgleich lief an Kommentarzeilen aus demselben Omen. *Preis:* Wo der
+  Ringe und Kegel widerlegt am Modulcode von BossModReborn, dessen Module aus Mitschnitten gebaut sind (A922, A1411);
+  RSR nimmt den kleineren Innenradius. *Preis:* Wo der
   Server weiter trifft als das Omen, fehlt der Schutz für den Rand; dort bleibt der gelernte Treffer (`HitSeries`, die
   Flächentabelle) unberührt.
 - *Gegenthese 2 – Der Kegel dreht sich mit dem Wirkenden:* Ein Gegner kann sich während des Wirkens drehen. Gefragt wird

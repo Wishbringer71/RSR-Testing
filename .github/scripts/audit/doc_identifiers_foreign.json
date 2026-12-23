@@ -15,7 +15,6 @@
  "AIHints.GoalSingleTarget": "BossModReborn 7a157cc (13.12.2026), BossMod/Encounters/AIHints.cs",
  "AIHintsBuilder": "BossModReborn 7a157cc (13.12.2026), BossMod/Encounters/AIHintsBuilder.cs",
  "AIPresetModules": "BossModReborn 7a157cc (13.12.2026), BossMod/Automation/Movement/AIPresetModules.cs",
- "AOEShapeCone": "BossModReborn 7a157cc (13.12.2026), BossMod/Encounters/AOEShapes.cs",
  "AbilityInfo.DetermineConeAngle": "BossModReborn 7a157cc (13.12.2026), BossMod/Replay/Analysis/AbilityInfo.cs",
  "AccessViolationException": ".NET, System.AccessViolationException (Microsoft Learn); ein Zugriffsfehler in fremdem Speicher erreicht keinen Fang",
  "ActionDrivenForcedMarch": "BossModReborn 7a157cc (13.12.2026), BossMod/Encounters/Components/ForcedMarch.cs",

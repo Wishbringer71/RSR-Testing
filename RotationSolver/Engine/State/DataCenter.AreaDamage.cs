@@ -1385,7 +1385,7 @@ internal static partial class DataCenter
 		return _omenShapes.GetOrAdd(act.RowId, _ =>
 		{
 			var path = act.Omen.ValueNullable?.Path.ExtractText() ?? string.Empty;
-			var degrees = DigitsAfter(path, "fan", out var angle) ? angle : 0;
+			var degrees = FanAngle(path);
 			var inner = 0f;
 			foreach (var key in RingKeys)
 			{
@@ -1404,6 +1404,29 @@ internal static partial class DataCenter
 
 			return (degrees, inner);
 		});
+	}
+
+	// The angle a cone's omen names after "fan". Two digits with a leading zero number the drawing ("x6d7_fan02de" is a cone
+	// of 50 degrees), and a number before an "m" is a length ("fan28m60"): both read as an angle would let the cone miss
+	// everyone. 0, a full circle, where no angle can be read (A1411).
+	private static int FanAngle(string path)
+	{
+		const string key = "fan";
+		if (!DigitsAfter(path, key, out var angle))
+		{
+			return 0;
+		}
+
+		var start = path.IndexOf(key, StringComparison.Ordinal) + key.Length;
+		var end = start;
+		while (end < path.Length && char.IsAsciiDigit(path[end]))
+		{
+			end++;
+		}
+
+		var numbersTheDrawing = end - start <= 2 && path[start] == '0';
+		var isLength = end < path.Length && path[end] == 'm';
+		return numbersTheDrawing || isLength ? 0 : angle;
 	}
 
 	private static float HorizontalDistance(Vector3 a, Vector3 b)

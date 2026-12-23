@@ -565,3 +565,5 @@ turn you away from the real one. Now only a cast that ends with the marker count
   patch that weakens such an attack, its figure can come down again and stops costing a party mitigation at every cast.
 - "Check where movement actions land" also asks the game itself whether there is floor: leaps onto a target, dashes and backsteps
   stay out over an arena section that broke away, without vnavmesh and right up to the edge.
+- Some cone attacks were read as one to three degrees wide and never counted as hitting you, for instance Concurrent Field in the
+  Underkeep. Your defenses and the hold on starting a cast now answer them.

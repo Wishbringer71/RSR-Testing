@@ -4224,6 +4224,16 @@
    "status": "exception",
    "loop": "A1397",
    "reason": "more than a single target: a hit on two members is no longer one aimed at one of them, the same reading as the area list (A218)"
+  },
+  {
+   "file": "RotationSolver/Engine/State/DataCenter.AreaDamage.cs",
+   "code": "var numbersTheDrawing = end - start <= 2 && path[start] == '0';",
+   "values": [
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1411",
+   "reason": "the notation of the omen names: an angle is padded to three digits or has no leading zero, a drawing number is padded to two"
   }
  ]
 }

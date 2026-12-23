@@ -475,6 +475,13 @@
   "match": "rated ([4-9][0-9]|1[0-9][0-9])\\D{0,2}% .*holding: .*(Temperance or Liturgy|Macrocosmos or Collective Unconscious|party mitigation) still in effect \\(area\\)"
  },
  {
+  "id": "numbered-cone-reaches-player",
+  "archive": "A1411",
+  "kind": "present",
+  "situation": "#(42521|42107|42109|4994[678]|49998|49999|50000) ",
+  "match": "#(42521|42107|42109|4994[678]|49998|49999|50000) .*reaches you True"
+ },
+ {
   "id": "bell-follow-up-not-chosen",
   "archive": "A1207",
   "kind": "absent",

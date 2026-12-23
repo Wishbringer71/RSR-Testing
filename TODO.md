@@ -499,15 +499,6 @@ Ort: Blickwache, Wahl der Richtung.
 Nächster Schritt: den Rand aus der gemessenen Unschärfe ableiten; dann Code.
 Konzept 03, „Blickangriffe: nicht in einen Blick drehen“.
 
-### Kegelform: Winkel aus dem Omen am Modulcode gegenprüfen · N
-
-Zeigt das Omen eines Kegels nicht den Winkel des Treffers, zählt RSR Mitglieder am Rand als nicht getroffen;
-Selbstschutz, Flächenabwehr und die Sperre des Zauberbeginns fehlen dort.
-Ort: Formprüfung der Kegel, Winkel aus dem Omen.
-Nächster Schritt: je Kegelaktion mit „fan“ im Omen den Winkel im Modulcode von BossModReborn (`AOEShapeCone`) mit dem
-Omen vergleichen, wie bei den Ringen (A922).
-Konzept 13, „Wen ein gelisteter Flächencast erreicht“.
-
 ### Flächenanzeige: Abstimmung mit BossMods Anzeige in der Welt · N
 
 In einem Kampf mit BossMod-Modul und dessen Anzeige in der Welt zeichnet RSR womöglich auch die Flächen nicht, die das
