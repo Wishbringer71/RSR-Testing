@@ -30,6 +30,7 @@ What this release changes in the fight. For the whole distance from upstream, se
 - **Empyreal Arrow is used on cooldown while a song plays.** It waited until Raging Strikes was on cooldown and more
   than 15 seconds from ready; with the burst off, Raging Strikes is never pressed and Empyreal Arrow never came. With
   its 15-second recast nearly every wait cost a use.
+- **Dancer: Improvisation starts only where its barrier follows.** The next GCD or the next step ended the dance before Improvised Finish, and the party got the regen without the barrier of 5% of maximum HP. RSR now starts Improvisation in the first weave slot and while you stand, unless a party member is about to die - then at once. A danger zone that comes after the finish no longer holds it back. Flamethrower, Phantom Flurry, Apokalypsis and Chelonian Gate no longer start while you walk, where the next step ended them.
 
 ## Warrior and Gunbreaker
 

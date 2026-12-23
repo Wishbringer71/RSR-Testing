@@ -1330,8 +1330,10 @@ Gruppenmitglied, bis die Schwäche endet; danach zurück an den ersten. Ein neue
 erst mit dem nächsten Standard Finish.
 
 **Improvisation schließt sofort ab** (`DNC_Reborn`). RSR beginnt Improvisation für die Heilung nach einem Treffer und
-schließt den Tanz sofort mit Improvised Finish ab: 5 % Barriere für 30 s für die Gruppe in 8 y (0 Stapel, Job-Guide);
-verloren geht höchstens der Rest eines GCDs Regen, den die nächste Aktion ohnehin beendet hätte. Improvised Finish ruft
+schließt den Tanz sofort mit Improvised Finish ab: 5 % Barriere für 30 s für die Gruppe in 8 y (0 Stapel, Job-Guide).
+Verloren geht nichts: Das Regen läuft nach dem Abschluss 15 s weiter (26 von 27 früh beendeten Tänzen in 30 Mitschnitten).
+RSR beginnt sie nur, wo der Abschluss vor dem nächsten GCD noch passt und die Figur steht, außer ein Mitglied steht in
+der kritischen Klasse (Konzept 03, „Bewegungssperre beim Wirken und die KI von BossMod“). Improvised Finish ruft
 `DNC_Reborn` eigens, weil `ImprovisationPvE` den gewechselten Knopf sperrt (Konzept 14, „Antwort“).
 - *Ausgeschlossen: Stapel vor einem angekündigten Treffer aufbauen (A320).* Die Barriere wächst je Stapel um einen
   Prozentpunkt der maximalen LP, der vierte um zwei (6, 7, 8, 10 %); ein Stapel kostet drei Sekunden ohne jede Aktion

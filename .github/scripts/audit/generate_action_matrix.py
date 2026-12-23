@@ -396,11 +396,12 @@ def central_channel_locks():
 
 def kept_channels(code):
     """The channels every action's check keeps (`DataCenter.KeptChannels`, concept 03, "Kanäle halten, solange sie
-    nützen"): {action: whether only while an enemy stands before the player}."""
+    nützen"): {action: whether only while an enemy stands before the player}. An entry whose last field is false is only
+    traced and holds nothing."""
     table = re.search(r"\bKeptChannels =\s*\[(.*?)\n\s*\];", code, re.S)
     return {} if table is None else {
         m.group(1): m.group(2) == "true"
-        for m in re.finditer(r"\(ActionID\.(\w+PvE), StatusID\.\w+, (true|false)\)", table.group(1))}
+        for m in re.finditer(r"\(ActionID\.(\w+PvE), StatusID\.\w+, (true|false), true\)", table.group(1))}
 
 
 def channel_hold(ident, locks, kept):
@@ -1302,9 +1303,10 @@ def self_test():
                                              "(including facing a different direction).") \
             or ("channel", None) in interplay_of("Effect ends upon use of any action other than Sprint, or upon reuse."):
         return "a channel that spares its own second press was missed, or an effect that allows moving read as one"
-    kept = kept_channels("\tprivate static readonly (ActionID Action, StatusID Status, bool N)[] KeptChannels =\n\t[\n"
-                         "\t\t(ActionID.FlamethrowerPvE, StatusID.Flamethrower, true),\n"
-                         "\t\t(ActionID.ChelonianGatePvE, StatusID.ChelonianGate, false),\n\t];\n")
+    kept = kept_channels("\tprivate static readonly (ActionID Action, StatusID Status, bool N, bool K)[] KeptChannels =\n\t[\n"
+                         "\t\t(ActionID.FlamethrowerPvE, StatusID.Flamethrower, true, true),\n"
+                         "\t\t(ActionID.ChelonianGatePvE, StatusID.ChelonianGate, false, true),\n"
+                         "\t\t(ActionID.ImprovisationPvE, StatusID.Improvisation, false, false),\n\t];\n")
     if kept != {"FlamethrowerPvE": True, "ChelonianGatePvE": False}:
         return f"the kept channels misread: {kept}"
     flurry = {"PhantomFlurryPvE": [("BlulockCasting", True, "GCD", False)]}

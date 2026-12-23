@@ -190,8 +190,8 @@ internal partial class Configs
 
 	[Node("extra")]
 	[UI("", Action = ActionID.ImprovisationPvE,
-		Description = "Holds you still while Improvisation runs, so a step does not end it - another action still does. It lets go when danger reaches your spot before the channel ends - BossMod forbids the spot, or RSR sees a hit only a "
-		+ "step avoids. BossMod's AI walking only for position does not end it.\nIn a fight: the dance keeps healing you and the party nearby and gathers Rising Rhythm until the next action ends it, instead of breaking at BossMod's first positioning step.",
+		Description = "Holds you still while Improvisation runs, so a step does not end it before Improvised Finish gives its barrier. It lets go when danger reaches your spot before that - BossMod forbids the spot, or RSR sees a hit only a "
+		+ "step avoids. BossMod's AI walking only for position does not end it.\nIn a fight: you and the party nearby get the barrier of 5% of maximum HP that a step would lose; the regen stays either way.",
 		Parent = nameof(PoslockCasting))]
 	public bool PosImprovisation { get; set; } = true;
 

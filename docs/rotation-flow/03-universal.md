@@ -5109,7 +5109,8 @@ party member in danger before an announced hit and no other party mitigation is 
     die vor dem Ende seines Zwecks plus dem Weg zum Ziel der KI aktiv wird (`AI.NaviTargetPos`, `AI.PlayerSpeed`), oder
     sobald ein Treffer aus RSRs Erkennung ansteht; sie wartet nicht bis kurz vor der Aktivierung.
     Der Zweck eines Gruppenschutzes wie Waffengang endet mit dem angekündigten Gruppentreffer (BossMods Raidwide oder
-    ein gelisteter Flächenzauber im Wirken), der eines anderen Kanals mit seiner Restzeit.
+    ein gelisteter Flächenzauber im Wirken), der von Tanzimprovisation mit ihrem Abschluss, der eines anderen Kanals mit
+    seiner Restzeit.
     Die Aktivierung je Ort liest RSR aus BossMods Flächenliste (`AIHints.ForbiddenZones`: Form und Aktivierung je
     Fläche, über `DalamudReflector`), sonst gilt die früheste Fläche überhaupt (`Hints.ForbiddenZonesNextActivation`).
   - *Waffengang hält in Gefahr* nur, wenn das Bleiben ein Leben rettet (A1392): Ein Gruppentreffer steht aus
@@ -5129,17 +5130,23 @@ party member in danger before an announced hit and no other party mitigation is 
     Gruppenwerkzeug wechseln sich über eine Folge von Raidwides ab“).
   - *Preis:* Ist die Flächentabelle zu klein, geht der Paladin, und das Mitglied stirbt an einem Treffer, den die 15 %
     abgewendet hätten. Heilt jemand das Mitglied bis zum Treffer, blieb er umsonst in der Fläche.
-  - *Numinosum und Tanzimprovisation* halten so nicht. Die Minderung des Numinosums (Status 849, 10 s) vergibt das
+  - *Numinosum* hält so nicht. Die Minderung des Numinosums (Status 849, 10 s) vergibt das
     Wirken einmal, und sie bleibt nach dem Abbruch (Konzept 14, „Wo Angriff die Abwehr beendet: die Kanäle“); der Kanal
     erneuert danach nur das Regen im Ring. Was das Regen nach dem Gang nicht mehr heilt, heilt RSRs Heilung nach den LP.
-    Tanzimprovisation trägt mehr als ihr Regen: Nur solange sie läuft, lässt sich Improvised Finish wirken, eine
-    Barriere von 5 % (ohne Stapel) bis 10 % (4 Stapel Rising Rhythm, einer je 3 s) der maximalen LP auf dem Tänzer und
-    der Gruppe in der Nähe für 30 s (Wirktexte 16014 und 25789, xivapi, 17.12.2026). `DNC_Reborn` schließt sie sofort ab
-    (Konzept 14, „Wo Angriff die Abwehr beendet: die Kanäle“). Ein Schritt vor dem Abschluss beendet sie ohne Barriere;
-    eine Barriere verhindert Schaden, den keine spätere Heilung ungeschehen macht. *Offen, mit Preis* (TODO,
-    „Tanzimprovisation in Gefahr: Improvised Finish vor dem Schritt“): Konstruktion – vor der Freigabe in Gefahr wirkt
-    RSR Improvised Finish mit den erreichten Stapeln, dann geht die Figur. Preis bis dahin: Gibt die Sperre den Tänzer
-    vor dem Abschluss frei, verliert die Gruppe dessen Barriere.
+    Tanzimprovisation: nächster Punkt.
+  - *Tanzimprovisation hält bis zum Abschluss* (A1394). Ihr Regen liegt mit dem Druck auf der Gruppe und bleibt nach dem Abbruch:
+    Endete der Kanal binnen 3 s, lief das Regen auf dem Tänzer in 26 von 27 Fällen trotzdem 15 s (43 Tanzimprovisationen in 30
+    Mitschnitten). Der Kanal trägt nur die Barriere von Improvised Finish – 5 % (ohne Stapel) bis 10 % (4 Stapel Rising
+    Rhythm, einer je 3 s) der maximalen LP auf dem Tänzer und der Gruppe in 8 Yalm für 30 s (Wirktexte 16014 und 25789,
+    xivapi, 17.12.2026) –, denn Improvised Finish lässt sich nur wirken, solange er läuft. RSR schließt sofort ab, sobald
+    die Ausführungssperre endet; in den Mitschnitten kam der früheste Abschluss 0,75 s nach dem Druck, und in 9 von 43
+    Fällen beendete ein Schritt den Tanz ohne Barriere, fünfmal binnen einer Sekunde. Der Zweck des Kanals endet deshalb mit dem
+    Abschluss, eine gemessene Ausführungssperre nach dem Druck, nicht nach 15 s. Daraus folgt:
+    - *Freigabe:* Mit gehender KI gibt die Sperre nur für eine Fläche oder einen Treffer frei, der vor dem Abschluss plus dem
+      Weg kommt. Kommt er später, wirkt RSR erst Improvised Finish, dann geht die Figur. Kommt er früher, geht sie sofort:
+      5 % Barriere wiegen den Treffer nicht auf. Früher als mit dem Ende der Ausführungssperre nimmt das Spiel keinen
+      Abschluss an; eine weitere Beschleunigung gibt es nicht.
+    - *Beginn:* siehe *Kanalbeginn*.
   - *Meditieren* hält nur gegen die KI und nur, solange BossMods Zeitleiste die Pause länger anzeigt als den Weg zum
     Ziel der KI (`Timeline.NextDowntimeEndIn`): RSR wirkt es nur in einer Pause ohne Gegner in Reichweite
     (`InCombatPause`), und das Kenki ist dann gewonnen, ohne dass der Samurai zu spät kommt. Ohne bekanntes Pausenende,
@@ -5156,7 +5163,27 @@ party member in danger before an announced hit and no other party mitigation is 
   auch, wenn unter dem Paladin eine Fläche in 8 s folgt. Landet der Raidwide binnen 5 s nach dem Druck, beginnt er immer (A1392):
   Arms Up liegt mit dem Druck und deckt ihn, auch wenn der Paladin sofort aus einer Fläche geht. Landet er später, beginnt
   Waffengang vor einer Fläche unter ihm nicht, denn der Schritt nähme die Minderung vorher weg. Numinosum beginnt immer: Seine
-  Minderung bleibt nach dem Abbruch.
+  Minderung bleibt nach dem Abbruch. Im Gehen, wo die Sperre dich nicht anhält, beginnt keiner der übrigen Kanäle: Der nächste
+  Schritt beendet ihn, und seine Abklingzeit ist verbraucht (A1394). Waffengang ist ausgenommen, weil Arms Up mit dem Druck
+  liegt.
+- *Tanzimprovisation beginnt, wo ihr Abschluss noch geht* (A1394), mit und ohne Sperre: Bis zum nächsten GCD müssen beide passen,
+  Tanzimprovisation und Improvised Finish, denn der GCD beendet den Tanz. Als zweiter Einschub oder zwischen Tanzschritten
+  passt der Abschluss nicht, und die Gruppe bekäme das Regen ohne die Barriere; RSR beginnt sie dann mit dem ersten Einschub
+  des nächsten GCDs. Eine Fläche unter dem Tänzer hält sie nur auf, wenn sie vor dem Abschluss aktiv wird, nicht mehr jede innerhalb von 15 s.
+  Steht ein Mitglied in der kritischen Klasse, beginnt sie in jeder Lage: Dann zählt das Regen sofort.
+  - *Optionen:* (0) wie bisher – das Regen kommt sofort, die Barriere geht im zweiten Einschub verloren, und eine Fläche
+    in 14 s hält beides zurück. (A) Abschluss vor der Freigabe erzwingen – nicht baubar, er geht schon beim ersten
+    Zeitpunkt, den das Spiel zulässt. (B) Zweck bis zum Abschluss, Beginn nur mit Platz für ihn. (C) immer sofort beginnen,
+    weil das Regen bleibt – verschenkt die Barriere bei jedem Schritt.
+  - *Bilanz von (B):* Stärke: 5 % der maximalen LP als Barriere auf jedem Mitglied in 8 Yalm für 30 s, die bisher im zweiten
+    Einschub und beim Gehen fehlte. Schwäche: Das Regen kommt bis zu einen GCD später, beim Gehen, sobald die Figur steht. Chance:
+    Flächen in mehr als einer Sekunde halten Regen und Barriere nicht mehr auf. Bedrohung: Wer durchgehend geht, bekommt
+    sie erst im Stand oder mit einem Mitglied in der kritischen Klasse; Curing Waltz geht im Gehen und steht in der Reihenfolge davor. Es überwiegt (B).
+  - *Falsifikation:* (1) *Kein Defekt:* widerlegt, weil jede weitere Aktion den Tanz beendet und RSR nach jeder Fähigkeit
+    den fälligen GCD drückt. (2) *Option falsch, das Regen ist wichtiger als die Barriere:* Es kommt höchstens einen GCD
+    später und läuft dann ebenso 15 s; ist jemand kritisch, wartet es nicht. (3) *Ausgeliefert, und nichts ändert sich:*
+    wenn RSR sie immer im ersten Einschub wählt; dann war nichts verloren. Die Spurzeile „ImprovisationPvE ended after …“ nennt je Tanz,
+    ob der Abschluss ging.
 - *Zauberbeginn:* Keinen Zauber über BossMods Wurfzeitgrenze (A649); passt kein Zauber des Jobs, gilt „kein Zauber
   startbar" für C6 (A650).
 - *BossMod ohne diese Schnittstellen:* Ältere Fassungen von BossModReborn laufen nach Dalamud-Änderungen und

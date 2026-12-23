@@ -41520,6 +41520,26 @@ Beim Bau von A1392 gefunden: Arms Up stand nicht in `MitigationByStatusId`; `Mit
 - *Eigener Fehler:* A286 prüfte nur Status, die heißen wie ihre Aktion; A1392 ging hinaus, ohne den Wert von Arms Up nachzuschlagen.
 - *Prüfgrad:* Messung, Generatorprüfung, Compile; im Spiel nicht beobachtet.
 
+**Anlass:** TODO „Tanzimprovisation in Gefahr: Improvised Finish vor dem Schritt“.
+
+**Befund** (30 Mitschnitte, 43 Tanzimprovisationen anderer Tänzer): 27 mit Improvised Finish, der früheste 0,75 s nach dem Druck; neun
+beendete ein Schritt ohne Barriere, fünf davon binnen einer Sekunde; sieben beendete eine andere Aktion. Das Regen lief auf dem
+Tänzer in 26 von 27 früh beendeten Tänzen 15 s weiter. Die TODO-Konstruktion – vor der Freigabe Improvised Finish wirken – ist nicht
+baubar, weil RSR den Abschluss schon zum ersten möglichen Zeitpunkt drückt. Dabei gefunden: (1) Der Zweck des Kanals
+galt mit 15 s statt mit dem Abschluss; eine Fläche in 14 s hielt Regen und Barriere zurück. (2) Im zweiten Einschub passte
+der Abschluss nicht mehr vor den GCD, und der GCD beendete den Tanz ohne Barriere. (3) Kanäle begannen auch im Gehen,
+wo der nächste Schritt sie beendet.
+
+**Geändert:** `MovementLock.Channel.Finish`; `PurposeLeft` endet dort mit der gemessenen Ausführungssperre;
+`ChannelStartBarred` verlangt Platz für beide Einschübe, hält Kanäle ohne Gruppenminderung im Gehen zurück, solange die Sperre die Figur nicht
+anhält, und lässt Tanzimprovisation in jeder Lage zu, wenn ein Mitglied in der kritischen Klasse steht. Tooltip in sechs Sprachen.
+Konzept 01 und 14 nannten das Regen als beendet; berichtigt.
+
+**Preis:** Das Regen kommt bis zu einen GCD später, beim Gehen erst im Stand.
+
+**Prüfgrad:** Compile, Prüfskripte, Auszählung. Im Spiel nicht beobachtet; kein Muttersprachler hat die Texte gelesen.
+Vorhersage `improvisation-ends-with-its-finish`.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

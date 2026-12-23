@@ -115,12 +115,14 @@ internal static partial class DataCenter
 		return actionId == (uint)ActionID.DivineCataractPvE && StatusHelper.PlayerHasStatus(true, StatusID.ChelonianGate);
 	}
 
-	// A733: the kept channels - the action, its status, and whether it is of use only while an enemy stands before him.
-	private static readonly (ActionID Action, StatusID Status, bool NeedsEnemyBefore)[] KeptChannels =
+	// A733: the kept channels - the action, its status, and whether it is of use only while an enemy stands before him. One
+	// not kept is only traced: whether Improvisation ended by its finish or by a step (A1394).
+	private static readonly (ActionID Action, StatusID Status, bool NeedsEnemyBefore, bool Kept)[] KeptChannels =
 	[
-		(ActionID.FlamethrowerPvE, StatusID.Flamethrower, true),
-		(ActionID.ApokalypsisPvE, StatusID.Apokalypsis, true),
-		(ActionID.ChelonianGatePvE, StatusID.ChelonianGate, false),
+		(ActionID.FlamethrowerPvE, StatusID.Flamethrower, true, true),
+		(ActionID.ApokalypsisPvE, StatusID.Apokalypsis, true, true),
+		(ActionID.ChelonianGatePvE, StatusID.ChelonianGate, false, true),
+		(ActionID.ImprovisationPvE, StatusID.Improvisation, false, false),
 	];
 
 	// When each kept channel was first and last seen running; sized from KeptChannels, so they stand after it in this file
@@ -135,7 +137,7 @@ internal static partial class DataCenter
 		var kept = false;
 		for (var i = 0; i < KeptChannels.Length; i++)
 		{
-			var (action, status, needsEnemyBefore) = KeptChannels[i];
+			var (action, status, needsEnemyBefore, keeps) = KeptChannels[i];
 			var channel = Player.Object != null && StatusHelper.PlayerHasStatus(true, status);
 			if (channel)
 			{
@@ -152,7 +154,7 @@ internal static partial class DataCenter
 				_channelSince[i] = DateTime.MinValue;
 			}
 
-			if (!channel || IsMoving)
+			if (!channel || !keeps || IsMoving)
 			{
 				continue;
 			}

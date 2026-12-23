@@ -419,6 +419,13 @@
   "match": "follow-up of #(50158|37846|45353|29352):"
  },
  {
+  "id": "improvisation-ends-with-its-finish",
+  "archive": "A1394",
+  "kind": "present",
+  "situation": "ImprovisationPvE ended after",
+  "match": "ImprovisationPvE ended after [0-9.,]+ s \\| last action ImprovisedFinishPvE"
+ },
+ {
   "id": "bell-follow-up-not-chosen",
   "archive": "A1207",
   "kind": "absent",

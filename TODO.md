@@ -310,12 +310,6 @@ mit RSR später, ohne belegten Grund für die Grenze. Nächster Schritt: Verhalt
 
 Vor der ersten Antwort auf eine Sofortaktion im Gebiet rechnet die Webregel mit 0,5 s statt der üblichen 0,6 s; eine Fähigkeit in dieser Lücke verschiebt den GCD um bis zu 0,1 s plus Rest, höchstens einmal je Gebiet (vor allem Magier nach einem gewirkten Opener). Nächster Schritt: Loop zum Fenster des vorigen Gebiets bis zur ersten Messung. Konzept 03, „Weben, Animationssperre und Latenz“.
 
-### Tanzimprovisation in Gefahr: Improvised Finish vor dem Schritt · N
-
-Gibt die Sperre den Tänzer in Gefahr frei, beendet der Schritt die Improvisation, und die Gruppe verliert die Barriere
-von Improvised Finish (5 bis 10 % der maximalen LP). Nächster Schritt: Loop zur Konstruktion im Konzept. Konzept 03,
-„Bewegungssperre beim Wirken und die KI von BossMod“.
-
 ### BossMod-Schnittstellen: fehlende Funktion als ‚BossMod sagt nichts‘ · N
 
 Fehlt einem anderen oder künftigen BossMod eine gelesene Funktion, liefert sie „Grenze 0 s“ oder „kein Ort sicher“:

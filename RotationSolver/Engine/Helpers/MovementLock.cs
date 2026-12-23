@@ -16,11 +16,13 @@ internal static class MovementLock
 	/// <summary>
 	/// A channel that ends upon moving: the status it keeps on the player; the party mitigation that lasts only while it runs
 	/// (Passage of Arms' Arms Up - Collective Unconscious' reduction is given once by the cast and outlasts a break, its ring
-	/// and Improvisation keep only a regen); the party mitigations of the same job that replace it for an announced hit;
-	/// whether it only fills a pause (Meditate); and whether its main effect outlasts a break (Collective Unconscious).
+	/// keeps only a regen); the party mitigations of the same job that replace it for an announced hit;
+	/// whether it only fills a pause (Meditate); whether its main effect outlasts a break (Collective Unconscious); and the
+	/// action that is all the channel is for, pressed as soon as the lock ends (Improvised Finish - Improvisation's regen
+	/// stays after a break, its barrier needs the running dance; A1394).
 	/// </summary>
 	internal readonly record struct Channel(ActionID Action, StatusID Self, StatusID? Party, ActionID[] Replacements,
-		bool PauseFiller, bool OutlastsBreak, Func<bool> Ticked);
+		bool PauseFiller, bool OutlastsBreak, Func<bool> Ticked, ActionID? Finish = null);
 
 	// How long Arms Up lies on the party from the press on, also when the channel ends at once: 5.0 s in all 529 readings
 	// of 30 logs, renewed every 3 s while the channel runs. The game's sheets name no duration.
@@ -36,7 +38,8 @@ internal static class MovementLock
 			false, false, () => Service.Config.PosPassageOfArms),
 		new(ActionID.CollectiveUnconsciousPvE, StatusID.CollectiveUnconscious_848, null, [], false, true,
 			() => Service.Config.PosCollectiveUnconscious),
-		new(ActionID.ImprovisationPvE, StatusID.Improvisation, null, [], false, false, () => Service.Config.PosImprovisation),
+		new(ActionID.ImprovisationPvE, StatusID.Improvisation, null, [], false, false, () => Service.Config.PosImprovisation,
+			ActionID.ImprovisedFinishPvE),
 		new(ActionID.FlamethrowerPvE, StatusID.Flamethrower, null, [], false, false, () => Service.Config.PosFlameThrower),
 		new(ActionID.MeditatePvE, StatusID.Meditate, null, [], true, false, () => Service.Config.PosMeditate),
 		new(ActionID.PhantomFlurryPvE, StatusID.PhantomFlurry, null, [], false, false, () => Service.Config.PosPhantomFlurry),
@@ -111,6 +114,28 @@ internal static class MovementLock
 			if (channel.Party is not null && AnnouncedPartyHitIn(out _) <= ArmsUpSeconds)
 			{
 				return false;
+			}
+
+			// Improvisation's regen stays after a break, and a member in the critical class needs it at once.
+			if (channel.Finish is { } finish)
+			{
+				if (MemberCritical())
+				{
+					return false;
+				}
+
+				// The next GCD ends the channel, so its finish has to fit before it.
+				var gcd = DataCenter.DefaultGCDRemain;
+				if (gcd > 0f && gcd <= PurposeLeft(channel, float.MaxValue) + ActionHelper.AbilityWindowFor((uint)finish))
+				{
+					return true;
+				}
+			}
+
+			// The next step of a walking player ends it at once, unless the lock stops him for it.
+			if (channel.Party is null && DataCenter.IsMoving && (DataCenter.NoPoslock || !channel.Ticked()))
+			{
+				return true;
 			}
 
 			var duration = DefensiveValues.DurationByActionId.TryGetValue(actionId, out var seconds) ? seconds : float.MaxValue;
@@ -222,16 +247,31 @@ internal static class MovementLock
 
 		if (!DataCenter.BMRIsNavigating)
 		{
-			return Danger(left, out reason);
+			return Danger(channel.Finish is null ? left : PurposeLeft(channel, left), out reason);
 		}
 
 		return AiMustMove(PurposeLeft(channel, left), out reason) && !HoldsForParty(channel);
 	}
 
-	// How long a channel still has to stand to pay off: a party mitigation up to the announced party hit it is for, the
-	// rest for what remains of them.
+	// How long a channel still has to stand to pay off: a party mitigation up to the announced party hit it is for, one with
+	// a finish until its own animation lock lets that go, the rest for what remains of them.
 	private static float PurposeLeft(in Channel channel, float left)
-		=> channel.Party is not null ? Math.Min(left, AnnouncedPartyHitIn(out _)) : left;
+		=> channel.Party is not null ? Math.Min(left, AnnouncedPartyHitIn(out _))
+			: channel.Finish is not null ? Math.Min(left, ActionHelper.AbilityWindowFor((uint)channel.Action))
+			: left;
+
+	private static bool MemberCritical()
+	{
+		foreach (var member in DataCenter.PartyMembers)
+		{
+			if (member != null && !member.IsDead && member.MaxHp > 0 && member.IsInCriticalClass())
+			{
+				return true;
+			}
+		}
+
+		return false;
+	}
 
 	// Seconds until the next announced hit on the party: BossMod's raidwide, or a listed area cast under way - a helper's
 	// too (A750). The caster is that of the first such cast unless BossMod names a raidwide more than a GCD before it.
