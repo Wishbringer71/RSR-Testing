@@ -9,7 +9,8 @@ public sealed partial class GNB_Reborn : GunbreakerRotation
 	[RotationConfig(CombatType.PvE, Name = "Use Arm's Length on a pull for its Slow",
 		Tooltip = "In a fight: on a pack attacking you, bosses not counted, Arm's Length goes for its Slow, "
 			+ "delaying every attacker's swings and casts for fifteen seconds.\nNot when BossModReborn announces "
-			+ "a knockback it must be kept for.")]
+			+ "a knockback it must be kept for.\nIt waits while \"Hold mitigation in a pull until your health needs it\" "
+			+ "keeps it back.")]
 	public bool UseArmsLengthOnPull { get; set; } = true;
 
 	[RotationConfig(CombatType.PvE, Name = "How to use Aurora")]
@@ -173,8 +174,8 @@ public sealed partial class GNB_Reborn : GunbreakerRotation
 			return true;
 		}
 
-		//10
-		if (CamouflagePvE.CanUse(out act))
+		//10, in a pull once the measured fall needs it (A1331)
+		if (!BigMitigationHeldInPull(CamouflagePvE) && CamouflagePvE.CanUse(out act))
 		{
 			return true;
 		}

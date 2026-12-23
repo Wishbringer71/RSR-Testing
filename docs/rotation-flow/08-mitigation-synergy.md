@@ -19,8 +19,8 @@ wie **lange**: Die Drosselung kauft die Zeit, in der der eigene Schaden die Gegn
 1. **Strecken statt stapeln.** Fällt alles zugleich, ist die Drosselung nach Sekunden verbraucht, und der volle Strom
    trifft eine unverändert große Gruppe („Warum die Streckung richtig ist“).
 2. **Heilung vor Minderung.** Wo der Strom zu groß wird, ist zuerst zu heilen; gemindert wird, wo die Heilung nicht
-   reicht. Gesichert sind die Reihenfolge im selben Platz und der Verzicht auf Minderung unter The Blackest Night; die
-   Bedingung „nur wo die Heilung nicht reicht“ fehlt
+   reicht. Gesichert ist beides: die Reihenfolge im selben Platz, und gegen den laufenden Strom eines Pulls wartet jede
+   Minderung außer der kurzen, bis der Verlauf nach aller Heilung sie braucht
    („Der Verbraucher: vorausberechnete Gesundheit statt zweiter Mechanismus“, Absatz
    „Heilung vor Minderung gilt im selben Platz“).
 3. **Die Barriere zählt im Zähler, nicht im Nenner:** Sie drosselt nichts, bewertet aber, ob der Träger überlebt und ob
@@ -48,7 +48,7 @@ Beobachter ist dafür nicht nötig; die Regeln, die darauf aufsetzen, erben die 
 | Aussetzbedingung aus dem **Betäubungsgrund**, hinter `StretchHolyStun` (Standard an) | umgesetzt (`WHM_Reborn.ShouldStretchHolyStun`) |
 | Aussetzbedingung aus dem **Mitigationsgrund** — eine fremde Minderung trägt bereits | umgesetzt (`WHM_Reborn.ShouldHoldHolyWhilePackSlowed`, Standard an) |
 | **Stunbarkeit** als Bedingung über allen drei Aussetzregeln | umgesetzt (`headroom` aus `SurveyStuns`: mindestens ein Gegner im Wirkbereich kann nach allem, was der Kampf gezeigt hat, noch einmal betäubt werden, auch einer, der gerade steht; bei der Streckung laufende oder frische Betäubung aus `WHM_Reborn.LongestStunInRadius`; „Wozu die Aussetzbedingungen da sind“) |
-| **Heilung vor Minderung** (Vorgabe 2) | die Reihenfolge im Einschiebeplatz umgesetzt (Heilung vor Abwehr); die Bedingung „gemindert nur, wo die Heilung nicht reicht“ fehlt außer unter The Blackest Night (TODO, „Heilung vor Minderung: Minderung ohne Bedingung, dass die Heilung nicht reicht“; „Der Verbraucher: vorausberechnete Gesundheit statt zweiter Mechanismus“) |
+| **Heilung vor Minderung** (Vorgabe 2) | umgesetzt: die Reihenfolge im Einschiebeplatz (Heilung vor Abwehr), dazu die Bedingung „gemindert nur, wo die Heilung nicht reicht“ für jede Minderung der Tanks im Pull außer der kurzen (`BigMitigationHeldInPull`; „Der Verbraucher: vorausberechnete Gesundheit statt zweiter Mechanismus“) |
 | Aussetzbedingung als **Anteil** der verlangsamten Gegner, mit Mindestzahl | umgesetzt (`HoldHolyMinSlowedHostiles`, Standard 3) |
 | **Schranke** der Aussetzregel: der Rest muss bewältigbar sein | umgesetzt und **gemessen statt gesetzt**: `AnyPartyMemberFallingWithinHealWindow`; `HoldHolyMaxHostileOutput` bleibt als optionaler Deckel, Standard 0 = aus |
 | **Schadensrate je Gruppenmitglied**, netto nach allem | umgesetzt: die Gruppe steht in `RecordedHP`, `GetTTK` antwortet für sie |
@@ -76,7 +76,7 @@ die Regel als gebaut, ohne Beobachtung im Spiel; „Modell“: an einem Rechenmo
 | # | Vorgabe | prüfbares Kriterium | Ort | Beleg | Messweg |
 |---|---|---|---|---|---|
 | V1 | Strecken statt stapeln (A90) | nach einer Auslöseraktion ruht die übrige eigene Abwehr, bis deren Wirkung ausläuft; der Weißmagier schiebt nach einem Sanctus einen anderen Zauber ein, solange dessen Betäubung noch liefe | „Die Stufen“, Zeile „Streckungsbaustein“; „Der Einschub nach dem Sanctus“ | umgesetzt; Größenordnung als Modell („Warum die Streckung richtig ist“) | keiner für die Streckung der Abwehr; Einschub siehe S1 |
-| V2 | Heilung vor Minderung | im selben Einschiebeplatz geht die Heilfähigkeit vor der Abwehr; unter The Blackest Night keine Minderung; gemindert wird nur, wo die Heilung nicht reicht | „Der Verbraucher: vorausberechnete Gesundheit statt zweiter Mechanismus“, Absatz „Heilung vor Minderung gilt im selben Platz“ | Reihenfolge umgesetzt; die Bedingung „nur, wo die Heilung nicht reicht“ fehlt (TODO, „Heilung vor Minderung: Minderung ohne Bedingung, dass die Heilung nicht reicht“) | keiner |
+| V2 | Heilung vor Minderung | im selben Einschiebeplatz geht die Heilfähigkeit vor der Abwehr; unter The Blackest Night keine Minderung; im Pull geht eine Minderung außer der kurzen erst, wenn die Gesundheit nach aller Heilung innerhalb ihrer Wirkdauer unter die eingestellte Linie fiele | „Der Verbraucher: vorausberechnete Gesundheit statt zweiter Mechanismus“, Absatz „Heilung vor Minderung gilt im selben Platz“; Konzept 09, „Die Abwehr im Pull“ | umgesetzt (A1331); Modell `tank_pull_defense_model.py` | keiner; die Selbstkorrektur der Zeit bis zum Tod steuert nach |
 | V3 | Die Barriere zählt im Zähler, nicht im Nenner | die Überlebensfrage rechnet die Barriere ein, die Heilschwelle nicht | Absatz „Eine Barriere gehört in den Zähler, nicht in den Nenner“ | umgesetzt | keiner |
 | V4 | Ausgesetzt wird nur bei Stunbarkeit (A90) | jede Aussetzregel des Sanctus gilt nur, solange ein Gegner im Wirkbereich noch betäubt werden kann | „Die Aussetzregeln des Sanctus (Weißmagier)“ | umgesetzt; ein gerade betäubter Gegner zählt als betäubbar, solange seine Kette nicht aufgebraucht ist | keiner außer der Zeile zum Einschub (S1) |
 | V5 | Das Mittel nach der Größe des Treffers, nicht nach seiner Verfügbarkeit | der Anteil des Mittels erreicht den Anteil des Treffers, ohne ihn zu übertreffen; für Flächen zurückgebaut, weil kein Job zwei Barrieren zur Wahl hält (A118); für Tankbuster trägt es der Plan des Tanks | „Die Antwort auf einen eingehenden Treffer“; Konzept 09, „Gemessener Tankbuster: das geringste Mittel“ | umgesetzt für Tankbuster | Konzept 09 |
@@ -611,9 +611,9 @@ Heilpfad.
 **Die Heil-oGCD nimmt den ersten Einschiebeplatz, die Minderung den nächsten (A140).** Die Regel setzt auch
 `HealAreaAbility`, und der Dispatch fragt Heil-Fähigkeiten vor `DefenseArea`. Das ist Vorgabe 2 in der Reihenfolge, die
 sie verlangt: Die Vorausheilung fällt nur, wenn der Treffer jemanden gefährden würde — genau der Fall, in dem zuerst zu
-heilen ist. Gesichert ist damit die Reihenfolge im Platz, nicht die Bedingung
-„gemindert nur, wo die Heilung nicht reicht“ (TODO,
-„Heilung vor Minderung: Minderung ohne Bedingung, dass die Heilung nicht reicht“). Die Minderung eines großen Treffers
+heilen ist. Gesichert ist damit die Reihenfolge im Platz; die Bedingung „gemindert nur, wo die Heilung nicht reicht“
+gilt dem laufenden Strom, nicht dem angekündigten Treffer, vor dem gemindert werden muss
+(„Der Verbraucher: vorausberechnete Gesundheit statt zweiter Mechanismus“). Die Minderung eines großen Treffers
 verliert dabei keinen Weg, nur einen Platz: Ein angekündigter Cast läuft in der Regel über mehrere GCDs, also über
 mehrere Einschiebeplätze. **Verdrängt** wird sie nur, wenn die Ankündigung kürzer ist als ein GCD; für diese Lage steht
 die BossModReborn-Vorhersage bereit, die vor dem Cast mindert. Schluss aus Zweigreihenfolge und Castdauer, im Spiel
@@ -2611,19 +2611,23 @@ wird während der Barriere keine Minderung gewirkt, damit der Schild möglichst 
 Träger soll den Strom also **abbekommen** und ihn zugleich **überleben**, und das geht allein über die Heilung: Jede
 Minderung nimmt genau den Strom weg, der den Schild brechen soll, eine Heilung nimmt ihm nichts.
 
-**Heilung vor Minderung gilt im selben Platz; dass nur gemindert wird, wo die Heilung nicht reicht, ist nicht
-gesichert.** Seine Vorgabe verlangt bei überschrittenem Grenzwert zuerst die Heilung und die Minderung erst, wo die
+**Heilung vor Minderung gilt im selben Platz und, im Pull, als Bedingung.** Seine Vorgabe verlangt bei überschrittenem Grenzwert zuerst die Heilung und die Minderung erst, wo die
 Heilung nicht reicht. In beiden Dispatch-Pfaden steht die Heilung vor der Verteidigung
 (`HealAreaAbility`/`HealSingleAbility` vor `DefenseAreaAbility`/`DefenseSingleAbility`, im GCD-Pfad ebenso): Sind beide
-Zustände gesetzt, gewinnt im selben Platz die Heilung. Dass gemindert wird, nur wo die Heilung nicht reicht, folgt
-daraus nicht: Im nächsten Platz fällt die Minderung trotzdem, und eine Bedingung, die vor einer Minderung fragt, ob die
-Heilung den Fall aufhält, beschreiben die Konzepte nicht. Gesichert ist die Vorgabe nur unter The Blackest Night (keine
-Minderung während der Barriere; Konzept 10, „Vorgabe des Auftraggebers“). Wird gemindert, wo die Heilung gereicht hätte,
-steht die Minderung danach nicht zur Streckung bereit (Vorgabe 1 „Strecken statt stapeln“, „Antwort“) (*Offen, mit
-Preis*, TODO, „Heilung vor Minderung: Minderung ohne Bedingung, dass die Heilung nicht reicht“: Konstruktion: eine
-Minderung gegen den laufenden Strom fällt erst, wenn die Vorausschau zeigt, dass die Heilung den Fall nicht aufhält;
-angekündigte Treffer und Tankbuster bleiben ausgenommen, weil dort vor dem Treffer gemindert wird; Preis: kippt der
-Verlauf erst nach der Heilung, fällt die Minderung einen Platz später).
+Zustände gesetzt, gewinnt im selben Platz die Heilung. Im nächsten Platz fiele die Minderung trotzdem; dort trägt die
+Bedingung. Wo sie gilt, folgt daraus, was die Abwehr öffnet:
+- *Angekündigter Treffer* (Raidwide, Tankbuster): keine Bedingung an die Heilung, weil vor dem Treffer gemindert werden
+  muss; ob er eine Minderung lohnt, entscheidet seine Größe („Die Antwort auf einen eingehenden Treffer“).
+- *Laufender Strom*: Ihn beantwortet nur die Pull-Regel der Tanks. Große Minderung, Schutzwall, Abtausch, Reflexion und
+  die mittleren Abklingzeiten warten, bis die Gesundheit beim gemessenen Verlauf innerhalb ihrer Wirkdauer unter die
+  Linie fiele. Der Verlauf ist netto nach jeder Heilung; er fällt erst dann so weit, wenn die Heilung nicht reicht.
+  Konstruktion, Modell und Bilanz: Konzept 09, „Die Abwehr im Pull“.
+- *Kurze Minderung* (Urimpuls, Herz des Korunds, Heiliges Schiltron, The Blackest Night): ohne Bedingung. Sie ist nach 15
+  bis 25 s wieder da und fehlt deshalb keinem späteren Moment; gehalten kostet sie den Heiler im Modell 5 bis 6 % mehr
+  GCD-Heilungen und spart keinen Toten.
+- *Kein Heiler lebt*: keine Bedingung, weil keine Heilung kommt („Ohne Heiler: den eigenen Tod hinauszögern“).
+Unter The Blackest Night gilt die Vorgabe strenger: keine Minderung während der Barriere (Konzept 10, „Vorgabe des
+Auftraggebers“).
 
 ## Die Aussetzregeln des Sanctus (Weißmagier)
 

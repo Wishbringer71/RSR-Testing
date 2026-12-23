@@ -8,9 +8,9 @@
 - **Gemessener Tankbuster:** das billigste Bündel eigener Abwehr, mit dem der Tank ihn übersteht; die
   Unverwundbarkeit nur, wenn keines reicht; „alles" nur, wenn auch sie nicht verfügbar ist. Was der Plan nicht
   braucht, hält RSR auf allen Pfaden zurück. Zwei Optionen, ab Werk an.
-- **Pull:** Die Gegnerzahl öffnet die Einzelabwehr; kurze Minderung, Abtausch und Reflexion fallen sofort, die große
-  Minderung und Schutzwall erst, wenn seine Gesundheit beim gemessenen Verlauf innerhalb ihrer Wirkdauer unter die
-  eingestellte Linie fiele (ab Werk 30 %). Option, ab Werk an (Abschnitt „Die Abwehr im Pull").
+- **Pull:** Die Gegnerzahl öffnet die Einzelabwehr; die kurze Minderung fällt sofort, jede andere – große Minderung,
+  Schutzwall, Reflexion, Abtausch, mittlere Abklingzeiten – erst, wenn seine Gesundheit beim gemessenen Verlauf
+  innerhalb ihrer Wirkdauer unter die eingestellte Linie fiele (ab Werk 30 %). Option, ab Werk an (Abschnitt „Die Abwehr im Pull").
 - **Kein Heiler lebt:** In diesem Kampf stellt niemand mehr her, was er verliert; jede Sekunde, die er länger lebt, ist
   Zeit für eine Phönixfeder oder eine Wiederbelebung. Für jede Rolle öffnet die Einzelabwehr, und eine Minderung wartet
   nur auf den nächsten fälligen Tankbuster (Konzept 08, „Ohne Heiler: den eigenen Tod hinauszögern“); beim Tank
@@ -59,7 +59,7 @@ geprüft, nicht im Spiel beobachtet; „Modell“: gegen ein Modell der Regel, n
 
 | # | Vorgabe | prüfbares Kriterium | Ort | Beleg | Messweg |
 |---|---|---|---|---|---|
-| U1 | Sicherheit vor Schaden, gewichtet; die Linie ist seine Haltung (Einstellung) | hat allein der Pull die Einzelabwehr geöffnet, gehen große Minderung und Schutzwall erst, wenn die Gesundheit beim gemessenen Verlauf innerhalb ihrer Wirkdauer unter die eingestellte Linie fiele; ein bekannter Tankbuster, eine Tankbuster-Vorhersage von BossModReborn, sein Befehl und die kritische Klasse heben die Rückhaltung auf | „Die Abwehr im Pull“ | Modell `tank_pull_defense_model.py` | keiner; die Selbstkorrektur der Zeit bis zum Tod (`ScoreTtkForecast`) steuert nach |
+| U1 | Sicherheit vor Schaden, gewichtet; die Linie ist seine Haltung (Einstellung) | hat allein der Pull die Einzelabwehr geöffnet, gehen große Minderung, Schutzwall, Reflexion, Abtausch und die mittleren Abklingzeiten erst, wenn die Gesundheit beim gemessenen Verlauf innerhalb ihrer Wirkdauer unter die eingestellte Linie fiele; ein bekannter Tankbuster, eine Tankbuster-Vorhersage von BossModReborn, sein Befehl und die kritische Klasse heben die Rückhaltung auf | „Die Abwehr im Pull“ | Modell `tank_pull_defense_model.py` | keiner; die Selbstkorrektur der Zeit bis zum Tod (`ScoreTtkForecast`) steuert nach |
 | E1 | Sicherheit vor Schaden; sein Protokoll vom 01.10.2026 (große Minderung zu spät, beide auf einen Tankbuster) | vor einem vorhergesagten Tankbuster ohne Messung fällt die große Minderung oder Schutzwall vor den kurzen, nicht beide | „Die große Minderung zuerst“; „Je vorhergesagtem Tankbuster eine große Minderung oder Schutzwall“ | Protokoll vom 01.10.2026; The Balance | keiner |
 | E2 | Strecken statt verdoppeln, solange die Gruppe hält (sein Grundsatz, Konzept 08, „Wozu die Aussetzbedingungen da sind“) | nach Reflexion oder dem Gruppenwerkzeug wartet das andere, solange das erste wirkt, außer ein Mitglied steht in Gefährdungsklasse 1 oder käme dorthin | „Reflexion und Gruppenwerkzeug wechseln sich über eine Folge von Raidwides ab“ | Protokoll vom 01.10.2026 | keiner |
 | O1 | Ohne Heiler den eigenen Tod hinauszögern (Konzept 08, „Ohne Heiler: den eigenen Tod hinauszögern“) | ohne lebenden Heiler entfallen Pull-Rückhaltung, feste Staffel und die Reserve des Plans; unter einer Unverwundbarkeit bleibt zurückgehalten | „Ohne Heiler: der Tank“ | Modell `tank_pull_defense_model.py` | keiner |
@@ -156,14 +156,14 @@ falsch* (eine andere wäre besser), *ausgeliefert, und nichts ändert sich – w
   Punkt 4); sie berührt nur Stufe 3, weil jedes Bündel über die Linie führen muss – hält als Annahme. Nichts ändert
   sich: beim ersten Wirken einer Aktion, ohne Messung, mit beiden Optionen aus, neben einem zweiten Wirken oder einer
   BossModReborn-Vorhersage vor ihm hält der Plan nichts zurück; die Plan-Zeilen zeigen, wo er greift.
-- *Pull.* Kein Defekt: widerlegt – im Modell ohne Rückhaltung 19 statt 5 Tote im Grundfall. Option falsch: die Linie ab
+- *Pull.* Kein Defekt: widerlegt – im Modell ohne Rückhaltung 11,0 statt 3,2 Tote je 100 Läufe im Grundfall. Option falsch: die Linie ab
   Werk liegt nicht beim Minimum der Toten (TODO, „Pull-Rückhaltung: Linie ab Werk nicht beim Minimum der Toten“). Nichts
   ändert sich: an einem Boss mit bekanntem Tankbuster gilt die feste Staffel; die Rückhaltung wirkt nur in Pulls.
 - *Ohne Messung.* Kein Defekt: widerlegt – sein Protokoll vom 01.10.2026 zeigt Treffer von 85 % ohne Abwehr nach
   Tankbustern mit beiden großen. Option falsch: ein Treffer nahe der Maximalgesundheit braucht beide; ohne Messung kennt
   RSR die Höhe nicht, der Rückfall ist die Unverwundbarkeit über die Meldung. Nichts ändert sich: ohne Vorhersage
   greifen die Zweige nicht, dann staffelt die Zeitregel.
-- *Ohne Heiler.* Kein Defekt: widerlegt – im Modell stirbt der Tank im großen Pull in 142 statt 133 von 400 Pulls.
+- *Ohne Heiler.* Kein Defekt: widerlegt – im Modell stirbt der Tank im großen Pull in 109 statt 102 von 400 Pulls.
   Option falsch: stirbt der Heiler vor dem ersten Tankbuster und sagt kein Modul ihn voraus, findet der erste weniger
   bereit (66,8 statt 80,9 s), noch über dem Wert ohne die Regel. Nichts ändert sich: solange ein Heiler lebt.
 - *Gemeldeter Treffer.* Kein Defekt: widerlegt – ein Treffer, der die Notschwelle in einem Schritt überspringt, tötet
@@ -961,14 +961,19 @@ einen davon hat er selbst angegriffen, ein Gegner hat ihn in diesem Kampf getrof
 08, „Ohne Heiler: den eigenen Tod hinauszögern“, Punkt 1: zwei Trainingspuppen halten ihn als Ziel und treffen nie), und
 seine Gesundheit liegt höchstens bei „Use tank mitigation below this HP" (ab Werk 100 %, also immer); nur diese
 Pull-Regel liest den Pegel, eine Minderung vor einem Tankbuster geht bei jeder Gesundheit, weil sie vor dem Treffer
-liegen muss. Wie viele Gegner sonst in der Nähe stehen, zählt nicht (A393). Kurze Minderung, Abtausch und Reflexion
-fallen sofort. Die große Minderung – Guardian oder Sentinel, Damnation oder Vengeance, Shadowed Vigil oder Shadow Wall,
-Great Nebula oder Nebula – und Schutzwall warten, bis seine Gesundheit beim gemessenen Netto-Verlauf innerhalb ihrer
-eigenen Wirkdauer unter „Health the big mitigation waits for" (ab Werk 30 %) fiele
+liegen muss. Wie viele Gegner sonst in der Nähe stehen, zählt nicht (A393). Nur die kurze Minderung (Sheltron und
+Holy Sheltron, Raw Intuition und Bloodwhetting, Heart of Stone und Heart of Corundum) fällt sofort; The Blackest Night
+folgt Konzept 10. Die große Minderung – Guardian oder Sentinel, Damnation oder Vengeance, Shadowed Vigil oder Shadow Wall,
+Great Nebula oder Nebula –, Schutzwall, Reflexion, Abtausch für seinen Slow und die mittleren Abklingzeiten (Camouflage,
+Bulwark, Dark Mind, Oblation auf sich) warten, bis seine Gesundheit beim gemessenen Netto-Verlauf innerhalb ihrer
+eigenen Wirkdauer unter „Health your mitigation waits for" (ab Werk 30 %) fiele
 (`CustomRotation.BigMitigationHeldInPull`, `GetHealthRatioIn` mit der selbstkorrigierten Zeit bis zum Tod; Wirkdauer aus
-den Wirktexten). Vor dem ersten Verlauf eines Pulls – die ersten 2,5 s – warten sie auch. Danach geht jede, sobald sie
+den Wirktexten, bei Abtausch die 15 s der Verlangsamung, nicht die 6 s des Rückstoßschutzes). Kampfrausch hat seine eigene
+Verlaufsregel. Reflexion hält eine zentrale Stelle (`BaseAction.CanUse`) für jede Rotation zurück, weil auch andere Regeln
+fragen, ob sie jetzt fiele: Eine gehaltene Reflexion zählt für The Blackest Night als erledigt, und die Barriere wartet
+nicht auf sie. Vor dem ersten Verlauf eines Pulls – die ersten 2,5 s – warten sie auch. Danach geht jede, sobald sie
 gebraucht wird; feste Abstände gibt es dann nicht, sie schließen einander nur über ihren Status aus. Option
-„Hold the big mitigation and Rampart in a pull until your health needs them", ab Werk an.
+„Hold mitigation in a pull until your health needs it", ab Werk an.
 
 Die Rückhaltung gilt nur, wenn allein der Pull die Abwehr geöffnet hat. Ein bekannter Tankbuster auf ihn oder den
 anderen Tank – Marker, Wirken aus der Tankbuster-Liste oder der gemessenen Tabelle –, eine Tankbuster-Vorhersage von
@@ -991,25 +996,33 @@ Revolverklinge rufen sie mit ihren Aktionen auf.
 **Warum.** Die Gegnerzahl sagt, dass ein Pull da ist, nicht, ob er die großen Abklingzeiten braucht – zwei schwache
 Gegner kosteten eine große Minderung, die beim nächsten großen Pull fehlte. Ob ein Pull bewältigbar ist, misst der
 Verlauf, netto nach jeder Heilung und Minderung (Konzept 08, „Wozu die Aussetzbedingungen da sind“, Absatz
-„Bewältigbar wird gemessen, nicht gesetzt“). Die Gegnerzahl bleibt der Vorbote für das, was vor dem ersten Treffer
-fallen muss und wenig kostet: kurze Minderung, Abtausch, Reflexion. Die Linie ist seine Haltung – wie nah am Rand er die
+„Bewältigbar wird gemessen, nicht gesetzt“). Die Gegnerzahl bleibt der Vorbote für das, was nach 15 bis 25 s wieder da
+ist: die kurze Minderung. Reflexion (60 s), die mittleren (60 bis 90 s) und Abtausch (120 s) sind das nicht: Sofort
+gewirkt laufen sie nebeneinander in den ersten 15 s eines Pulls ab, den sein Heiler oft trägt, und fehlen, wenn der
+Verlauf kippt – entgegen „Strecken statt stapeln“ und „Heilung vor Minderung“ (Konzept 08, „Antwort“). Die Linie ist seine Haltung – wie nah am Rand er die
 großen Abklingzeiten zurückhält –, also eine Einstellung; die Laufzeit urteilt, ob die Lage sie erreicht (Konzept 18,
 „Haltung mit Laufzeiturteil").
 
 **Modell** (`tank_pull_defense_model.py`, Regelkreis: ein Heiler heilt nach der Vorausschau, der Tank antwortet nach der
-Regel; je Fall 100 zufällige Dungeon-Läufe zu 20 Pulls – kleine Rudel, Wall-to-Wall-Pulls von 6 bis 12 Gegnern,
-einzelne starke Gegner; Summen, gerechnet am 25.10.2026):
+Regel; je Fall 600 zufällige Dungeon-Läufe zu 20 Pulls – kleine Rudel, Wall-to-Wall-Pulls von 6 bis 12 Gegnern,
+einzelne starke Gegner; je 100 Läufe, gerechnet am 23.12.2026; die mittlere Abklingzeit als eine zu 15 % für 15 s alle
+90 s). „Große“ ist die Rückhaltung nur für große Minderung und Schutzwall, „alle“ die gebaute für alles außer der kurzen
+Minderung, „auch kurze“ hält auch diese:
 
-| Fall | ohne Rückhaltung: Tote / s unter 30 % | mit Rückhaltung: Tote / s unter 30 % | große + Schutzwall ohne / mit | GCD-Heilungen ohne / mit |
+| Fall | ohne: Tote / s unter 30 % / GCD-Heilungen | große | alle (gebaut) | auch kurze |
 |---|---|---|---|---|
-| Grundfall | 19 / 506 | 5 / 180 | 1161 / 783 | 5824 / 5845 |
-| 25 % mehr Schaden | 147 / 2086 | 83 / 1292 | 1161 / 929 | 7696 / 7687 |
-| schwächerer Heiler | 78 / 1584 | 36 / 948 | 1161 / 863 | 7086 / 7167 |
-| großer Pull, die ersten 4 s doppelt hart | 64 / 1352 | 27 / 768 | 1161 / 846 | 6872 / 6826 |
+| Grundfall | 11,0 / 455 / 5887 | 3,2 / 177 / 5970 | 3,2 / 110 / 6125 | 3,2 / 144 / 6496 |
+| 25 % mehr Schaden | 136,3 / 2000 / 7781 | 68,5 / 1312 / 7824 | 55,2 / 1007 / 7915 | 55,3 / 1175 / 8315 |
+| schwächerer Heiler | 66,2 / 1534 / 7186 | 28,8 / 909 / 7270 | 20,5 / 567 / 7324 | 20,7 / 640 / 7758 |
+| großer Pull, die ersten 4 s doppelt hart | 48,0 / 1343 / 7004 | 24,7 / 833 / 6965 | 21,2 / 725 / 7060 | 25,0 / 1260 / 7446 |
 
-In den ersten 5 s eines großen Pulls ist die Zeit unter 30 % gleich (harter Auftakt: 72 s wie ohne Rückhaltung): Die Rückhaltung
-kostet den Auftakt nichts, weil dort die kurzen Mittel fallen und der Verlauf nach 2,5 s steht. Die Linie, gerechnet im
-Grundfall: 15 % – 3 Tote, 248 s; 30 % – 5 Tote, 180 s; 45 % – 8, 274; 65 % – 13, 355. Je tiefer die Linie, desto mehr
+Gegen „große“ sterben unter „alle“ in denselben Läufen weniger (je 100 Läufe, ± Standardfehler): 13,3 ± 3,5 bei mehr
+Schaden, 8,3 ± 2,4 beim schwächeren Heiler, 3,5 ± 2,1 beim harten Auftakt, im Grundfall kein Unterschied. Bei 10 und
+15 % Linie liegt „alle“ in jedem der vier Fälle vorn (im Grundfall innerhalb der Streuung). Der Preis: 0,7 bis 2,6 % mehr GCD-Heilungen, und beim harten Auftakt steht er in den ersten 5 s
+der großen Pulls 116 statt 74 s je 100 Läufe unter 30 %.
+
+Die Linie, gerechnet im Grundfall über 100 Läufe nur mit großer Minderung und Schutzwall: 15 % – 3 Tote, 248 s; 30 % –
+5 Tote, 180 s; 45 % – 8, 274; 65 % – 13, 355. Je tiefer die Linie, desto mehr
 Abklingzeit bleibt für den Moment, in dem sie gebraucht wird; bei 15 % steht er schon länger tief und der Heiler heilt
 mehr. Die Voreinstellung 30 % ist damit nicht der Wert mit den wenigsten Toten: Gewählt war sie nach der kürzesten Zeit
 unter 30 % (A359, meine Ableitung), und dieses Maß bevorzugt eine Linie bei 30 %, weil eine tiefere den Tank per Bauart
@@ -1020,9 +1033,11 @@ mit den wenigsten Toten, nach Streuung über die Läufe; Preis: der Tank steht l
 
 **Bilanz im Kampf.** *Stärke:* Ein Rudel, durch das ihn sein Heiler trägt, kostet keine große Abklingzeit; der
 Wall-to-Wall-Pull danach hat sie. Fällt er schnell, kommt sie, sobald der Verlauf es zeigt, und die zweite ohne Wartezeit
-nach der ersten. *Schwäche:* Die ersten 2,5 s eines Pulls ohne große Minderung; im Modell ohne Folge, weil die kurzen
-Mittel dort liegen. Leicht mehr GCD-Heilungen des Heilers (0,4 % im Grundfall, 1,1 % beim
-schwächeren Heiler). *Chance:* Ein menschlicher Heiler, der
+nach der ersten; Reflexion, Abtausch und die mittlere liegen dann über dem Fall statt über dem Auftakt. *Schwäche:* Die
+ersten 2,5 s eines Pulls nur mit der kurzen Minderung; bei hartem Auftakt steht er dort länger tief (Modell). Mehr
+GCD-Heilungen des Heilers, höchstens 4 % gegenüber der Regel ohne Rückhaltung (Grundfall), also so viele Angriffe
+weniger. In einem Pull, den der Heiler ganz trägt, bleiben die Mittel ungenutzt; sie hätten dort nichts entschieden.
+*Chance:* Ein menschlicher Heiler, der
 spät heilt, löst sie über den Verlauf früher aus – die Regel misst das Ergebnis, nicht seine Absicht. *Bedrohung:* Ein
 Rudel, das in den ersten Sekunden sehr hart zuschlägt (Zauber aller Gegner zugleich); gerechnet als doppelter Auftakt,
 dort nicht schlechter als ohne Rückhaltung, mit der Gefahrenklasse als Netz. *Überwiegt:* der Nutzen, deutlich – weniger Tote und
@@ -1037,11 +1052,16 @@ Pull über die Zahl hinaus braucht, misst der Verlauf. *Ein zusätzlicher Auslö
 Verlauf fällt): im Modell in jedem Fall schlechter, weil er Abklingzeiten an einzelnen starken Gegnern verbraucht, die
 der Heiler trägt. *Die große sofort ab sechs Gegnern:* im harten Auftakt etwas besser (24 statt 27 Tote), sonst gleich
 oder schlechter; die Sechs leitet sich aus nichts ab. *Die feste Staffel unter der Rückhaltung behalten:* im Modell nur
-Kosten (Grundfall 10 statt 5 Tote). *Die mittleren Abklingzeiten* (Camouflage, Dark Mind, Bulwark, Kampfrausch): nicht
-modelliert, also nicht einbezogen; Kampfrausch hat seine eigene Verlaufsregel.
+Kosten (Grundfall 10 statt 5 Tote je 100 Läufe). *Auch die kurze Minderung halten:* kein Toter weniger, beim harten
+Auftakt mehr, und der Heiler heilt 5 bis 6 % mehr (Tabelle). *Reflexion oder Abtausch an ihren Aufrufstellen halten:* The
+Blackest Night fragt, ob Reflexion jetzt fiele, und wartete auf eine, die gehalten wird – der Grund für die zentrale Stelle.
+*Abtausch sofort lassen, weil er den Weißmagier Sanctus aufsparen lässt* (Konzept 08, „Die Aussetzregeln des Sanctus
+(Weißmagier)“): Ohne ihn beginnt die Betäubungskette sofort und trägt den Auftakt, den der gehaltene Abtausch sonst
+deckte; er folgt, wenn der Verlauf nach der Kette kippt. Die Drosselungen bleiben nacheinander, in anderer Reihenfolge
+(Schluss aus beiden Regeln, im Modell nicht enthalten).
 
 **Grenzen.** Das Modell trägt Annahmen ohne Quelle (Schaden je Gegner, Heiler nach Vorausschau, Pullmischung); keine
-Selbstheilung des Tanks, keine Barrieren. Die Richtung hielt in allen vier Fällen. *Prüfgrad:* Modell mit Selbsttest,
+Selbstheilung des Tanks, keine Barrieren, keine Betäubung durch den Heiler. Die Richtung hielt in allen vier Fällen. *Prüfgrad:* Modell mit Selbsttest,
 statisch, Compile; im Spiel nicht beobachtet. Messmittel ist die Selbstkorrektur der Zeit bis zum Tod
 (`ScoreTtkForecast`), auf der die Rückhaltung urteilt.
 
@@ -1148,9 +1168,10 @@ und ihn als Ziel hält, und eine Minderung wartet nur auf den nächsten fällige
    „Totenerweckung als Deckung: Bündel zurückgehalten, Walking Dead in Kauf genommen“).
 
 **Modell** (`tank_pull_defense_model.py`, Abschnitt ohne Heiler; der Heiler stirbt zu einem zufälligen Zeitpunkt des
-Kampfs; Selbstheilung des Tanks pauschal 15 % alle 25 s unter 75 %, Unverwundbarkeit bei 15 %; gerechnet am 25.10.2026).
-*Großer Pull*, Heiler stirbt in den ersten 60 %, 400 Pulls: Der Tank stirbt ohne die Regel in 142, mit ihr in 133, mit
-Staffel statt ohne in 163; die Regel rettet ihn in 9 Pulls, in denen er ohne sie stirbt, und verliert ihn in keinem, den
+Kampfs; Selbstheilung des Tanks pauschal 15 % alle 25 s unter 75 %, Unverwundbarkeit bei 15 %; der Pull gerechnet am
+23.12.2026, der Boss am 25.10.2026).
+*Großer Pull*, Heiler stirbt in den ersten 60 %, 400 Pulls: Der Tank stirbt ohne die Regel in 109, mit ihr in 102, mit
+Staffel statt ohne in 132; die Regel rettet ihn in 7 Pulls, in denen er ohne sie stirbt, und verliert ihn in keinem, den
 er ohne sie übersteht.
 *Boss*, Sekunden, die er nach dem Heiler lebt, je 200 Kämpfe:
 
@@ -1501,7 +1522,8 @@ getroffen). Je Einwebeplatz fällt die erste passende Fähigkeit in dieser Reihe
    kurzen (A241). Schutzwall nur, wenn die große Minderung nicht läuft und nicht eben fiel (A243): je Tankbuster eine
    der beiden.
 2. **Abtausch** auf einem Rudel gewöhnlicher Gegner für den Slow, Bosse nicht mitgezählt, mit „Use Arm's Length on a
-   pull for its Slow" (ab Werk an; nicht, wenn BossModReborn einen Rückstoß ankündigt, für den er bleiben muss; A236).
+   pull for its Slow" (ab Werk an; nicht, wenn BossModReborn einen Rückstoß ankündigt, für den er bleiben muss; A236),
+   im Pull erst, wenn der gemessene Verlauf ihn braucht („Die Abwehr im Pull“).
    *Richtig:* Er mindert den Treffer nicht, der ihn auslöst; auf einen Tankbuster fällt er nicht.
 3. **Urimpuls/Urinstinkt** mit „single enemies" (ab Werk an, A237) oder mehr als zwei Gegnern. *Richtig:* Er ist der
    Kern jedes Stapels und heilt im Pull je Treffer.

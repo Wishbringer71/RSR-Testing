@@ -500,32 +500,49 @@ public partial class CustomRotation
 	/// No healer alive, with "Without a living healer, spend your defence to stay alive longer" on: nothing restores what
 	/// the player loses, so neither the pull hold below nor the fixed spacing of the big mitigation and Rampart keeps
 	/// anything - a tool goes once it is back before the next tankbuster on him is due (BaseAction,
-	/// "KeptForTheNextTankbuster"). In the model the tank lives through 9 of 400 big pulls he died in before, and none
+	/// "KeptForTheNextTankbuster"). In the model the tank lives through 7 of 400 big pulls he died in before, and none
 	/// the other way (A361, tank_pull_defense_model.py).
 	/// </summary>
 	private static bool DefenceSpentWithoutHealer =>
 		Service.Config.SpendDefenceWithoutHealer && !DataCenter.AnyLivingHealer(false);
 
 	/// <summary>
-	/// Whether the tank's big mitigation or Rampart waits in a pull: "Hold the big mitigation and Rampart in a pull until
-	/// your health needs them" is on, the defence stands open by the pull alone, and the player's health, at the rate
-	/// measured net of every heal and mitigation, stays at or above "Health the big mitigation waits for" through
-	/// <paramref name="mitigation"/>'s own duration. Before a pull has a rate, it waits. A strategic hold, so it yields
-	/// while the player or a tank is in danger (<see cref="HoldSingleDefense"/>). Modelled in
-	/// tank_pull_defense_model.py (concept 09, "Die Abwehr im Pull", A359).
+	/// Whether a tank's mitigation waits in a pull: "Hold mitigation in a pull until your health needs it" is on, the
+	/// defence stands open by the pull alone, and the player's health, at the rate measured net of every heal and
+	/// mitigation, stays at or above "Health your mitigation waits for" through <paramref name="mitigation"/>'s own
+	/// duration. Healing comes before mitigation: what the healer carries costs no cooldown, and what he does not is
+	/// answered by one that is still there. Before a pull has a rate, it waits. A strategic hold, so it yields while the
+	/// player or a tank is in danger (<see cref="HoldSingleDefense"/>).
 	/// </summary>
-	/// <param name="mitigation">The big mitigation or Rampart.</param>
+	/// <remarks>
+	/// For the big mitigation, Rampart, Arm's Length for its Slow, the mid cooldowns of 60 to 90 s and, through
+	/// <see cref="EnemyDebuffHeldInPull"/>, Reprisal. Not for the short mitigation: it is back within 25 s, so holding it
+	/// saved no death in the model and cost the healer 5 to 6 % more GCD heals. In tank_pull_defense_model.py holding the
+	/// rest as well as the big one and Rampart costs fewer deaths wherever the pull presses the healer (concept 09, "Die
+	/// Abwehr im Pull", A359, A1331).
+	/// </remarks>
+	/// <param name="mitigation">The mitigation.</param>
+	/// <param name="lasts">How long the effect meant lasts, where it is not the first one its text states; 0 reads the
+	/// action's own duration.</param>
 	/// <returns>True while it waits.</returns>
-	protected static bool BigMitigationHeldInPull(IBaseAction mitigation)
+	protected static bool BigMitigationHeldInPull(IBaseAction mitigation, float lasts = 0f)
 	{
 		if (!Service.Config.HoldBigTankMitigationInPull || !PullDefenseOnly || Player == null || DefenceSpentWithoutHealer)
 		{
 			return false;
 		}
 
-		var heading = Player.GetHealthRatioIn(DefensiveValues.DurationOf(mitigation.ID));
-		return HoldSingleDefense(heading >= Service.Config.HoldBigTankMitigationBelow, "pull: big mitigation waits for the measured fall");
+		var heading = Player.GetHealthRatioIn(lasts > 0f ? lasts : DebuffDurationOfAction(mitigation.ID));
+		return HoldSingleDefense(heading >= Service.Config.HoldBigTankMitigationBelow, "pull: mitigation waits for the measured fall");
 	}
+
+	/// <summary>
+	/// The same hold for a debuff that lowers what the enemies deal, Reprisal. Asked in <c>CanUse</c>, not where a rotation
+	/// presses it: The Blackest Night waits for a Reprisal that would go now, and a held one must not keep the barrier
+	/// out of the pull (concept 10, "Reprisal zuerst").
+	/// </summary>
+	internal static bool EnemyDebuffHeldInPull(IBaseAction action)
+		=> OnlyLowersWhatEnemiesDeal(action) && BigMitigationHeldInPull(action);
 
 	/// <summary>
 	/// The tank's big mitigation - <paramref name="upgraded"/> once learned, else <paramref name="big"/> - and Rampart

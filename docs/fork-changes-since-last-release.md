@@ -147,6 +147,11 @@ planned invulnerability now stay ready until then, using the seconds the marker 
 **One missing hit no longer costs a known tankbuster marker its defence.** When a marker brought no hit once, for example at
 a phase change, RSR ignored it the next time. A marker that has brought a hit in the area before is now ignored only after
 two misses in a row.
+- **Healing before mitigation in a pull**: Reprisal, Arm's Length for its Slow, Camouflage, Bulwark, Dark Mind and
+  Oblation on yourself now wait like the big mitigation and Rampart, until your health, net of every heal, is heading below
+  your line. Your short mitigation still goes at once. In the model the tank dies about a fifth to a quarter less often
+  when a pull presses the healer; the healer casts 1 to 3 % more heals. The settings are now called "Hold mitigation in a
+  pull until your health needs it" and "Health your mitigation waits for"; your values stay.
 
 ## Beastmaster (The Masked Crucible)
 

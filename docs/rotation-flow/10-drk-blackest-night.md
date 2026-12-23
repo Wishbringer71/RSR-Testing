@@ -26,9 +26,8 @@ dort allein stehen und erst ab mehr als drei Gegnern kommen.
 **Die Sperre setzt unter der Barriere die Rangregel „Heilung vor Minderung“ durch** (seine Vorgabe für alle Jobs,
 Konzept 08, „Fünf Vorgaben des Auftraggebers ordnen alles Weitere“, Vorgabe 2). Der Träger soll den Strom
 **abbekommen**, damit der Schild aufgezehrt wird, und ihn **überleben**; beides zugleich geht allein über die Heilung,
-weil jede Minderung genau den Strom wegnimmt, der den Schild brechen soll. Außerhalb der Barriere ist die Rangregel
-nicht gesichert: Die Heilung gewinnt im Dispatch nur denselben Platz, im nächsten fällt die Minderung trotzdem
-(*Defekt*, TODO, „Heilung vor Minderung: Minderung ohne Bedingung, dass die Heilung nicht reicht“).
+weil jede Minderung genau den Strom wegnimmt, der den Schild brechen soll. Außerhalb der Barriere wartet im Pull jede
+seiner Minderungen, bis der Verlauf nach aller Heilung sie braucht (Konzept 09, „Die Abwehr im Pull“).
 
 **Heilung ist davon ausdrücklich nicht betroffen.** Eine Barriere absorbiert Schaden, bevor er die HP erreicht; weder
 ein HoT noch eine direkte Heilung steht dem Aufzehren im Weg, und ein Träger, der vorher stirbt, bekommt gar kein Dark
@@ -262,7 +261,7 @@ Vorgabe; dass vier Gegner die Verbrauchsrate erreichen (rund 0,9 % je Gegner und
 selbst misst die sechste Bedingung („Sachstand“); die Zahl bleibt als seine Untergrenze.
 
 **Keine große Minderung.** Seine Vorgabe verlangt, dass die Barriere im Pull allein steht. In der harten Fassung —
-keine andere Verteidigung darf laufen — käme sie kaum: Im Pull fallen die kurzen Minderungen sofort und die großen
+keine andere Verteidigung darf laufen — käme sie kaum, wo der Strom groß ist: Im Pull fallen alle übrigen Minderungen
 nach Bedarf (Konzept 09, „Die Abwehr im Pull“). Die Dauern, jede Fähigkeit einmal gewirkt:
 
 | Fähigkeit | Dauer | Minderung |
@@ -411,8 +410,10 @@ zählt („Keine große Minderung“).
 
 Gegen einen Tankbuster ist die Rangfolge gleichgültig, weil dort eine einzelne Gelegenheit entscheidet — deshalb gilt
 auch diese Bedingung nur im Pull-Zweig. „Erledigt“ heißt: Reflexion fällt jetzt nicht mehr vor der Barriere. Im
-Einzelpfad hält sie bei fehlender Barriere nur der angekündigte Raidwide zurück, und der verlangt einen Tankbuster auf
-dem Dunkelritter, unter dem die Barriere ohnehin über `TankbusterOnMe` fällt; jede andere Lage, in der Reflexion jetzt
+Einzelpfad halten sie bei fehlender Barriere der angekündigte Raidwide zurück – er verlangt einen Tankbuster auf
+dem Dunkelritter, unter dem die Barriere ohnehin über `TankbusterOnMe` fällt – und im Pull der gemessene Verlauf
+(Konzept 09, „Die Abwehr im Pull“). Eine so gehaltene Reflexion zählt als erledigt: Die Barriere geht dann vor ihr und
+steht allein, wie seine Vorgabe es im Pull verlangt. Jede andere Lage, in der Reflexion jetzt
 nicht wirkbar ist (in RSR abgeschaltet oder sonst von ihrem `CanUse` abgewiesen), zählt als erledigt. Im Kampf: Wer
 Reflexion in RSR abschaltet, bekommt die Barriere im Pull über diesen Zweig, statt nur im Notfall unter der
 Gesundheitsschwelle.
@@ -421,7 +422,8 @@ Gesundheitsschwelle.
 (`ShouldUseArmsLengthOnPull`): Fällt er, gibt der Pfad ihn zurück, bevor er die Barriere erreicht; danach hält die
 Verlangsamung sie („Keine verlangsamte Gruppe“). Eine eigene Bedingung „Abtausch erledigt“ (Option aus, Stufe,
 Abklingzeit) ordnete nichts, was der Pfad nicht schon ordnet, und hielte die Barriere, solange Abtausch bereit liegt und
-nicht fällt: bei einem Rückstoß, den BossModReborn ankündigt und für den Abtausch bleibt, bei weniger verlangsambaren
+nicht fällt: solange der gemessene Verlauf ihn im Pull nicht braucht, bei einem Rückstoß, den BossModReborn ankündigt und
+für den Abtausch bleibt, bei weniger verlangsambaren
 Gegnern als `BlackestNightMinHostiles` oder mit Abtausch in RSR abgeschaltet. In diesen Lagen käme die Barriere über den
 Pull-Zweig nie; der Zweig trägt sie deshalb nicht (A1196).
 
@@ -451,20 +453,18 @@ Verlangsamung — eine der beiden Bedingungen, die **aufschieben statt auszuschl
 
 ### Der Ablauf eines Pulls
 
-Mit den Regeln ab Werk, einem Weißmagier und Abtausch für seinen Slow stehen die Werkzeuge nacheinander, nicht
-nebeneinander:
+Mit den Regeln ab Werk und einem Weißmagier stehen die Werkzeuge nacheinander, nicht nebeneinander:
 
 | Abschnitt | Was läuft | Barriere über den Pull-Zweig |
 |---|---|---|
-| Das Rudel steht | Reflexion und kurze Minderung fallen sofort, Abtausch für den Slow (Konzept 09, „Die Abwehr im Pull“) | wartet auf Messung und Verlangsamung |
-| 15 s Verlangsamung je Gegner, ab seinem Treffer in den 6 s von Abtausch – auf dem Rudel also bis zu 21 s | der Weißmagier hält Sanctus zurück („Die Gegenrichtung: der Weißmagier hält Sanctus zurück“) | wartet |
-| danach rund 10 s | Sanctus-Kette bis zur Immunität (Betäubung 4, 2, 1 s; Konzept 08, „Die Aussetzregeln des Sanctus (Weißmagier)“) | wartet |
-| danach | der Strom läuft ungedrosselt | fällt, sobald 7 s Strom 25 % erreichen |
+| Das Rudel steht, rund 10 s | Sanctus-Kette bis zur Immunität (Betäubung 4, 2, 1 s; Konzept 08, „Die Aussetzregeln des Sanctus (Weißmagier)“) | wartet |
+| danach | der Strom läuft ungedrosselt; Reflexion, Abtausch, die mittleren und großen Minderungen warten auf den Verlauf (Konzept 09, „Die Abwehr im Pull“) | fällt, sobald 7 s Strom 25 % erreichen |
+| der Verlauf führt unter die Linie | Abtausch für den Slow, dann je nach Bedarf die übrigen; der Weißmagier hält Sanctus zurück, solange das Rudel verlangsamt ist („Die Gegenrichtung: der Weißmagier hält Sanctus zurück“) | wartet, bis die Verlangsamung endet – 15 s je Gegner ab seinem Treffer in den 6 s von Abtausch, auf dem Rudel bis zu 21 s |
 
-Ohne Weißmagier entfällt die dritte Zeile, ohne Abtausch die zweite; ohne beide fällt die Barriere, sobald die
-Messung trägt, frühestens 7 s nach dem ersten Treffer. Mit beiden kommt sie über den Pull-Zweig erst rund 30 bis 40 s
-nach dem Stehen des Rudels [Schätzung: 15 bis 21 s Verlangsamung, rund 10 s Kette, dazu bis zu 7 s, bis die Messung
-keine betäubten Sekunden mehr enthält]. In einem kürzeren Pull kommt sie über diesen Zweig nicht; es bleibt der
+Ohne Weißmagier entfällt die erste Zeile; dann fällt die Barriere, sobald die Messung trägt, frühestens 7 s nach dem
+ersten Treffer, mit ihm rund 10 bis 17 s nach dem Stehen des Rudels [Schätzung: rund 10 s Kette, dazu bis zu 7 s, bis die
+Messung keine betäubten Sekunden mehr enthält]. Führt der Verlauf vorher unter die Linie, gehen Abtausch und die
+Minderungen vor: Überleben geht vor Dark Arts. In einem kürzeren Pull kommt sie über diesen Zweig nicht; es bleibt der
 Notfall unter der Gesundheitsschwelle. Die Dauer seiner Pulls ist nicht gemessen; `DefenseTrace.log` nennt je Barriere
 den Zeitpunkt, den Strom davor und die Gegnerzahl.
 
@@ -705,5 +705,4 @@ Optionen, die Aufrufe und die Erkennung einer laufenden Gruppenbetäubung (`Grou
 
 ## Offene Punkte
 
-In `TODO.md`: „The Blackest Night im Pull: Sperre für jede Minderung, offene Lagen“;
-„Heilung vor Minderung: Minderung ohne Bedingung, dass die Heilung nicht reicht“.
+In `TODO.md`: „The Blackest Night im Pull: Sperre für jede Minderung, offene Lagen“.

@@ -173,7 +173,8 @@ public partial class CustomRotation
 	/// count towards the pull: the Slow is for the stream of an ordinary pack, and on a boss alone the
 	/// rule cast it to no effect (A236). Duration from
 	/// the effect text, cooldown from the action data. Without a module there is no announcement, and
-	/// the anti-knockback use stays reactive as before.
+	/// the anti-knockback use stays reactive as before. In a pull it waits for the measured fall like every mitigation
+	/// but the short one, over the seconds its Slow lasts (<see cref="BigMitigationHeldInPull"/>, A1331).
 	/// </remarks>
 	protected bool ArmsLengthSlowsPull(bool enabled, int minimumHostiles)
 		=> enabled
@@ -182,7 +183,8 @@ public partial class CustomRotation
 			&& !PackSlowed()
 			&& !(Service.Config.UseBmrTimeline && BMRKnockbackIn is > 0f and < float.MaxValue
 				&& BMRKnockbackIn > DefensiveValues.DurationOf((uint)ActionID.ArmsLengthPvE)
-				&& BMRKnockbackIn <= ArmsLengthPvE.Cooldown.RecastTimeOneChargeRaw);
+				&& BMRKnockbackIn <= ArmsLengthPvE.Cooldown.RecastTimeOneChargeRaw)
+			&& !BigMitigationHeldInPull(ArmsLengthPvE, ArmsLengthSlowSeconds);
 
 	/// <summary>
 	/// A single-target barrier with charges that sits at its last charge: onto the member an enemy is attacking, where
@@ -375,11 +377,17 @@ public partial class CustomRotation
 	/// </remarks>
 	internal static bool KeepsEnemyDebuffForRaidwide(IBaseAction action)
 	{
-		var value = DefensiveValues.For(action.ID);
-		return (value.EnemyPhysical > 0f || value.EnemyMagical > 0f) && value.Self <= 0f
+		return OnlyLowersWhatEnemiesDeal(action)
 			&& RaidwideAfterEffectBeforeRecast(action, DebuffDurationOfAction(action.ID))
 			&& TankbusterHelp.EveryTankbusterIsCovered()
 			&& HoldSingleDefense(true, $"{action.Name} kept for the announced raidwide");
+	}
+
+	// Reprisal, Feint, Addle, Dismantle: a debuff on the enemy and nothing on the bearer.
+	private static bool OnlyLowersWhatEnemiesDeal(IBaseAction action)
+	{
+		var value = DefensiveValues.For(action.ID);
+		return (value.EnemyPhysical > 0f || value.EnemyMagical > 0f) && value.Self <= 0f;
 	}
 
 	/// <summary>

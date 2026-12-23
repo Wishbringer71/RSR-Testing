@@ -874,7 +874,7 @@
    ],
    "status": "exception",
    "loop": "A359",
-   "reason": "Slider step of a health share the owner sets (\"Health the big mitigation waits for\"); a step of the settings window, not a figure of the game (A359)."
+   "reason": "Slider step of a health share the owner sets (\"Health your mitigation waits for\"); a step of the settings window, not a figure of the game (A359)."
   },
   {
    "file": "RotationSolver/Configuration/Configs.CombatAndTarget.cs",

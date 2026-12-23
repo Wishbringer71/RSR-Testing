@@ -21,6 +21,9 @@ Rules compared:
            own duration - the count still opens the short one, Arm's Length and Reprisal at once
   HOLD6    HOLD, but with at least six enemies on him the big one and Rampart go at once as before
   HOLDNS   HOLD without the stagger - the measured fall alone decides when the second big tool goes; built (A359)
+  HOLDALL  HOLDNS, and Reprisal, Arm's Length and the mid cooldown wait for the measured fall too, each within its own
+           duration - the count still opens the short one at once; built (A1331)
+  HOLDSHRT HOLDALL, and the short one waits too
 
 Without a healer (A361): the party's healer has died in this fight, and
 nobody heals until it ends - a dead player can return to the duty's start only once nobody is in combat (Return), so
@@ -51,14 +54,16 @@ Measured over random dungeon runs (twenty pulls with walks between them; small p
 6-12, single strong enemies): deaths, seconds below 30 %, seconds below 30 % in the first 5 s of a big pull, big
 mitigations and Ramparts spent, and the healer's GCD heals (each a damage GCD he does not cast). Four cases: the base,
 25 % more damage, a weaker healer (GCD heal 14 %), and big pulls whose first 4 s hit twice as hard. And a sweep of the
-hold line for HOLDNS.
+hold line for HOLDALL.
 
 ASSUMPTIONS, not from a source - the conclusions are only as good as these: an enemy auto-attacks for 0.6-1.2 % of
 the tank's health per second through his stance, a single strong one for 2-4 %; a pack dies between half and all of
 12 + 2.5 s per enemy; walks of 8-20 s; one weave slot each 1.25 s. Mitigation values from the effect texts (concept
 09): short 15 % for 8 s every 25 s, big 40 % for 15 s every 120 s, Rampart 20 % for 20 s every 90 s, Reprisal 10 % for
-15 s every 60 s, Arm's Length's Slow 20 % for 15 s every 120 s, all on whatever is on him at the press. Tank self-heals,
-barriers and the mid cooldowns (60-90 s, such as Camouflage, Dark Mind, Bulwark) are not modelled.
+15 s every 60 s, Arm's Length's Slow 20 % for 15 s every 120 s, all on whatever is on him at the press. The mid cooldown
+stands for Camouflage (10 % and half the attacks parried, 20 s every 90 s), Bulwark (every attack blocked, 10 s every
+90 s), Dark Mind (10 % physical, 20 % magical, 10 s every 60 s) and Oblation (10 % for 10 s, two charges of 60 s) as one
+of 15 % for 15 s every 90 s. Tank self-heals and barriers are not modelled.
 
 Usage: python3 .github/scripts/audit/tank_pull_defense_model.py [runs]
 """
@@ -82,7 +87,7 @@ OGCD_RECAST = 20.0
 ANIMATION_LOCK = 0.6
 WEAVE = 1.25
 AUTO_DEFENSE_NUMBER = 2
-HOLD_LINE = 0.30  # the shipped default of "Health the big mitigation waits for" (A359)
+HOLD_LINE = 0.30  # the shipped default of "Health your mitigation waits for" (A359)
 
 TOOLS = {
     # name: (reduction, duration, recast)
@@ -91,8 +96,10 @@ TOOLS = {
     "rampart": (0.20, 20.0, 90.0),
     "reprisal": (0.10, 15.0, 60.0),
     "arms": (0.20, 15.0, 120.0),
+    "mid": (0.15, 15.0, 90.0),
 }
-RULES = ("COUNT", "COUNTNS", "ADD", "HOLD", "HOLD6", "HOLDNS")
+RULES = ("COUNT", "COUNTNS", "ADD", "HOLD", "HOLD6", "HOLDNS", "HOLDALL", "HOLDSHRT")
+UNSTAGGERED = ("COUNTNS", "HOLDNS", "HOLDALL", "HOLDSHRT", "FREE")
 SELF_HEAL = (0.15, 25.0, 0.75)  # amount, recast, below this health - assumption, without a healer only
 INVULNERABILITY = (10.0, 300.0, 0.15)  # duration, recast, drawn at this health ("HealthForDyingTanks")
 BUSTER_CAST = 5.0
@@ -147,7 +154,7 @@ class Tank:
 
     def factor(self, t, enemy):
         f = 1.0
-        for k in ("short", "big", "rampart"):
+        for k in ("short", "big", "rampart", "mid"):
             if self.active(k, t):
                 f *= 1 - TOOLS[k][0]
         if self.active("reprisal", t) and enemy in self.reprised:
@@ -173,7 +180,8 @@ def decide(rule, tank, fc, r, t, alive_ids, count, line=HOLD_LINE):
     if not (by_count or add):
         return None
     hold = rule.startswith("HOLD") and not (rule == "HOLD6" and count >= 6)
-    stagger = not (rule.endswith("NS") or rule == "FREE")
+    stagger = rule not in UNSTAGGERED
+    waits = {"HOLDALL": ("arms", "mid", "reprisal"), "HOLDSHRT": ("arms", "mid", "reprisal", "short")}.get(rule, ())
 
     def ready(k):
         return t >= tank.ready[k] and not tank.active(k, t)
@@ -181,17 +189,22 @@ def decide(rule, tank, fc, r, t, alive_ids, count, line=HOLD_LINE):
     def needed(k):
         return not hold or falls_within(fc, r, TOOLS[k][1], line)
 
-    if count >= AUTO_DEFENSE_NUMBER and ready("arms"):
+    def goes(k):
+        return ready(k) and (k not in waits or needed(k))
+
+    if count >= AUTO_DEFENSE_NUMBER and goes("arms"):
         return "arms"
-    if ready("short"):
+    if goes("short"):
         return "short"
+    if goes("mid"):
+        return "mid"
     if ready("big") and not tank.active("rampart", t) and needed("big") \
             and (not stagger or t >= tank.ready["rampart"] or t - tank.used_at["rampart"] > 60):
         return "big"
     if ready("rampart") and not tank.active("big", t) and needed("rampart") \
             and (not stagger or t - tank.used_at["big"] > 30):
         return "rampart"
-    if alive_ids and ready("reprisal"):
+    if alive_ids and goes("reprisal"):
         return "reprisal"
     return None
 
@@ -270,8 +283,8 @@ def single_pull(rule, seed, scale=1.0):
         if step % round(1 / DT) == 0:
             fc.sample(round(t), r)
         healer = t < died
-        after = {"TODAY": "HOLDNS", "STAG": "COUNT"}.get(rule, "FREE")
-        choice = decide("HOLDNS" if healer else after, tank, fc, r, t, [e for e, _ in alive], len(alive))
+        after = {"TODAY": "HOLDALL", "STAG": "COUNT"}.get(rule, "FREE")
+        choice = decide("HOLDALL" if healer else after, tank, fc, r, t, [e for e, _ in alive], len(alive))
         if choice:
             tank.press(choice, t, [e for e, _ in alive])
         if healer:
@@ -426,6 +439,10 @@ def self_test():
     assert {"big", "rampart"} & set(pull("COUNT", steady, 2)), "the old rule spends a big mitigation on two enemies"
     assert not {"big", "rampart"} & set(pull("HOLDNS", steady, 2)), "the hold keeps them while the health holds"
     assert "big" in pull("HOLDNS", falling, 2), "the hold releases the big one once the fall would cross the line"
+    assert pull("HOLDNS", steady, 2)[:3] == ["arms", "short", "mid"] and "reprisal" in pull("HOLDNS", steady, 2), \
+        "under HOLDNS a pull that holds still spends Arm's Length, the mid cooldown and Reprisal at once"
+    assert set(pull("HOLDALL", steady, 2)) == {"short"}, "under HOLDALL a pull that holds costs only the short one"
+    assert {"arms", "mid", "big"} <= set(pull("HOLDALL", falling, 2)), "a fall across the line releases the rest"
     assert pull("COUNT", steady, 1) == [], "one enemy does not open the old rule"
     assert {"big", "rampart"} <= set(pull("HOLDNS", falling, 8)) or "big" in pull("HOLDNS", falling, 8), \
         "a falling tank in a big pull gets the big one"
@@ -441,7 +458,7 @@ def self_test():
     assert boss_fight("BUILT", 1, case="none") > boss_fight("TODAY", 1, case="none"), \
         "without tankbusters the defence against the auto-attacks lengthens his life"
     print("self-test ok: the old rule spends a big mitigation on a steady pull of two and the hold none; a fall that "
-          "would cross the line releases it; one enemy opens only ADD; without a healer FREE spends both, the plan takes "
+          "would cross the line releases it, and under HOLDALL the rest with it; one enemy opens only ADD; without a healer FREE spends both, the plan takes "
           "the cheapest set, and against a boss without tankbusters BUILT outlives TODAY")
 
 
@@ -473,10 +490,11 @@ def main():
             mean = sum(diff) / len(diff)
             se = math.sqrt(sum((x - mean) ** 2 for x in diff) / (len(diff) - 1) / len(diff))
             print(f"  {rule:8s} {sum(lives) / len(lives):6.1f}  {mean:+6.1f} against TODAY (standard error {se:.1f})")
-    print(f"\nHOLDNS by the hold line, base, {runs} runs\n{header}")
-    for line in (0.15, 0.30, 0.45, 0.65):
-        d, below, opening, spent, heals = total("HOLDNS", runs, line=line)
-        print(f"  {line:<8.2f} {d:6d} {below:8.1f} {opening:6.1f} {spent:12d} {heals:10d}")
+    for name, case in CASES:
+        print(f"\nHOLDALL by the hold line, {name}, {runs} runs\n{header}")
+        for line in (0.05, 0.10, 0.15, 0.20, 0.30, 0.45):
+            d, below, opening, spent, heals = total("HOLDALL", runs, line=line, **case)
+            print(f"  {line:<8.2f} {d:6d} {below:8.1f} {opening:6.1f} {spent:12d} {heals:10d}")
 
 
 if __name__ == "__main__":

@@ -50,7 +50,8 @@ public sealed partial class DRK_Reborn : DarkKnightRotation
 	[RotationConfig(CombatType.PvE, Name = "Use Arm's Length on a pull for its Slow",
 		Tooltip = "In a fight: on a pack attacking you, bosses not counted, Arm's Length goes for its Slow, "
 			+ "delaying every attacker's swings and casts for fifteen seconds.\nNot when BossModReborn announces "
-			+ "a knockback it must be kept for.")]
+			+ "a knockback it must be kept for.\nIt waits while \"Hold mitigation in a pull until your health needs it\" "
+			+ "keeps it back.")]
 	private bool UseArmsLengthOnPull { get; set; } = true;
 
 	[RotationConfig(CombatType.PvE, Name = "In a pull, use The Blackest Night only once the damage you take would break it",
@@ -363,7 +364,7 @@ public sealed partial class DRK_Reborn : DarkKnightRotation
 		//10
 		if (!IsLastAbility(false, OblationPvE))
 		{
-			if (!HoldMitigationForBarrier(false, true)
+			if (!HoldMitigationForBarrier(false, true) && !BigMitigationHeldInPull(OblationPvE)
 				&& OblationPvE.CanUse(out act, usedUp: true, skipStatusProvideCheck: false, targetOverride: TargetType.Self))
 			{
 				return true;
@@ -373,7 +374,7 @@ public sealed partial class DRK_Reborn : DarkKnightRotation
 		// Arm's Length before the barrier, for the same reason Reprisal goes before it: it costs
 		// nothing but its cooldown. Its Slow +20% lands on every enemy that strikes, and the slow
 		// delays auto-attacks as well as casts, so in a standing pack it throttles the whole stream
-		// for 15s. The plugin only ever used this action as knockback protection.
+		// for 15s. In a pull it waits for the measured fall (ArmsLengthSlowsPull).
 		if (ShouldUseArmsLengthOnPull() && ArmsLengthPvE.CanUse(out act))
 		{
 			return true;
@@ -388,8 +389,9 @@ public sealed partial class DRK_Reborn : DarkKnightRotation
 			return true;
 		}
 		//20
-		// Self mitigation like Oblation: held only for the player's own barrier.
-		if (!HoldMitigationForBarrier(false, true) && DarkMindPvE.CanUse(out act))
+		// Self mitigation like Oblation: held only for the player's own barrier, and in a pull until the measured fall
+		// needs it (A1331).
+		if (!HoldMitigationForBarrier(false, true) && !BigMitigationHeldInPull(DarkMindPvE) && DarkMindPvE.CanUse(out act))
 		{
 			return true;
 		}

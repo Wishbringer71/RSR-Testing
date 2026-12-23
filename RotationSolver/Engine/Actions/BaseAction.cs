@@ -314,6 +314,14 @@ public partial class BaseAction : IBaseAction
 			return ActionTracer.Reject(this, "KeptForTheRaidwide");
 		}
 
+		// In a pull such a debuff waits, like every mitigation but the short one, until the player's measured fall needs it
+		// (concept 09, "Die Abwehr im Pull", A1331).
+		if (IBaseAction.SelfProtectionHitsMe != null && !IBaseAction.ForceEnable && !IBaseAction.AreaDefenceRunning
+			&& !IBaseAction.HealPathRunning && !IBaseAction.CommandedDefenceRunning && CustomRotation.EnemyDebuffHeldInPull(this))
+		{
+			return ActionTracer.Reject(this, "WaitsForTheMeasuredFall");
+		}
+
 		// While a kept channel runs - Flamethrower, Apokalypsis, Chelonian Gate - any other action ends it (effect texts). What
 		// a safety path asks for - a heal, the defence, an interrupt, a cleanse, a raise, a provoke, a knockback guard -, the
 		// channel's follow-up and what the player presses still go: safety comes first (A380, A733).

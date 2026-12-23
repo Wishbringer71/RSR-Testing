@@ -749,9 +749,9 @@ the low 16 bits only, and a raidwide that hit a tank harder than that could be r
 - **Pull mitigation counts what attacks you.** `Use tank mitigation when this many enemies target you`
   opens the pull defence whenever that many enemies within 3 yalms target you and you have attacked one of
   them; unpulled packs nearby, casters at range or the other tank's adds no longer keep it shut.
-- **The big mitigation waits in a pull until your health needs it** — `Hold the big mitigation and
-  Rampart in a pull until your health needs them`, **on by default**, with `Health the big mitigation
-  waits for` (30 %). Your short mitigation, Arm's Length and Reprisal go at once; the big mitigation and
+- **The big mitigation waits in a pull until your health needs it** — `Hold mitigation in
+  a pull until your health needs it`, **on by default**, with `Health your
+  mitigation waits for` (30 %). Your short mitigation, Arm's Length and Reprisal go at once; the big mitigation and
   Rampart wait until your health, at the rate measured net of every heal and mitigation, would fall below
   that line within their duration, and then each goes as soon as it is needed. A tankbuster, a cast aimed
   at you, a BossModReborn tankbuster and danger to you or a tank open them as before; a trash mob's spell

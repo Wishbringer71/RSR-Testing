@@ -15,6 +15,14 @@ are not reconstructed here.
 
 ## Unreleased
 
+### Changed in RotationSolver: `BigMitigationHeldInPull` takes the length of the effect meant; Reprisal is held centrally
+
+`BigMitigationHeldInPull(mitigation, lasts = 0)` on `CustomRotation`: `lasts` names the seconds of the effect the hold is
+about where it is not the first one the text states, as Arm's Length's Slow. In the single defence of a pull a debuff that
+only lowers what the enemies deal (Reprisal) now answers false in `CanUse` until the measured fall needs it, for every tank
+rotation, and `ArmsLengthSlowsPull` does the same. A derived rotation that presses Camouflage, Bulwark, Dark Mind or
+Oblation on itself gets the hold by asking `BigMitigationHeldInPull` first.
+
 ### Removed in RotationSolver: `CustomRotation.HoldReprisalForRaidwide`
 
 The rule now stands in `CanUse` for every rotation and for every debuff on the enemy (Reprisal, Feint, Addle, Dismantle):

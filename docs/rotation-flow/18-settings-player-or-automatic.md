@@ -34,8 +34,8 @@ sind, die durch routinen und ingame auswertungen besser geregelt werden können.
   (TODO, „Einstellungen mit fester Zahl für eine Größe zur Laufzeit“) –, und die Einstellungen von PvP, des Masked
   Carnivale, des Blaumagiers und des Beastmasters (TODO,
   „Einstellungen von PvP, Masked Carnivale, Blaumagier und Beastmaster einordnen“).
-- **Die Pull-Abwehr der Tanks liest den gemessenen Verlauf.** Die Gegnerzahl öffnet sie weiter, die große
-  Minderung und Schutzwall warten aber, bis der Verlauf sie braucht (Konzept 09, „Die Abwehr im Pull").
+- **Die Pull-Abwehr der Tanks liest den gemessenen Verlauf.** Die Gegnerzahl öffnet sie weiter, jede Minderung außer
+  der kurzen wartet aber, bis der Verlauf sie braucht (Konzept 09, „Die Abwehr im Pull").
 - **„Engage settings" bleibt seine Entscheidung** (der erste belegte Fall des Auftrags: Konzept 03,
   „Schadensflächen erst, wo die Gegner bleiben“, A357): Wen RSR angreift, entscheidet, welche Gruppe gezogen wird – im
   Dungeon die Frage, ob ein zweites Rudel mitkommt.
@@ -359,9 +359,9 @@ Gruppenwerkzeuge (Konzept 08, „Warum die Streckung richtig ist“), „Place t
 für Bodenflächen (Konzept 07, „Bodenflächen dort, wo die Gruppe steht“).
 
 - **Pull-Abwehr: Gegnerzahl als Vorbote, der Verlauf für die großen Abklingzeiten.**
-  „Use tank mitigation when this many enemies target you", „Health the big mitigation waits for" und
+  „Use tank mitigation when this many enemies target you", „Health your mitigation waits for" und
   „Use tank mitigation below this HP" sind eine Haltung mit Laufzeiturteil wie die Heilschwellen: Die Einstellung sagt,
-  wie nah am Rand er die großen Abklingzeiten zurückhält, der gemessene Verlauf urteilt, ob die Lage sie erreicht.
+  wie nah am Rand er die Abklingzeiten zurückhält, der gemessene Verlauf urteilt, ob die Lage sie erreicht.
   Regel, Voreinstellungen und Modell: Konzept 09, „Die Abwehr im Pull“.
 - **Ohne Heiler.** „Without a living healer, spend your defence to stay alive longer" (ab Werk an) ist eine Regel, die
   selbst urteilt: Lebt kein Heiler, öffnet die Einzelabwehr bei jedem Angriff auf ihn, und eine Minderung geht, sobald

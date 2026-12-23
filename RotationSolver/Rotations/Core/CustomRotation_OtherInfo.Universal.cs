@@ -257,6 +257,17 @@ public partial class CustomRotation
 
 	private static float? _slowDelayIncrease;
 
+	/// <summary>
+	/// How long Arm's Length's Slow lasts on an enemy that struck: the second duration its effect text states, after the
+	/// one of the knockback guard. A text that cannot be read answers the guard's duration.
+	/// </summary>
+	private static float ArmsLengthSlowSeconds => _armsLengthSlowSeconds
+		??= ActionTooltip.TrySecondStatedDuration((uint)ActionID.ArmsLengthPvE, out var seconds)
+			? seconds
+			: DefensiveValues.DurationOf((uint)ActionID.ArmsLengthPvE);
+
+	private static float? _armsLengthSlowSeconds;
+
 	private static float StatedSlow(ActionID action)
 	{
 		if (ActionTooltip.TryStated((uint)action, StatedSlowPercent, out var percent))

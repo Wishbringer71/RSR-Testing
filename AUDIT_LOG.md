@@ -40912,6 +40912,34 @@ in keiner Sprache eingepflegt.
   kein fremder Searing Light läuft.
 - *Prüfgrad:* Compile, Prüfskripte, Notizrechnung; im Spiel nicht beobachtet, kein Mitschnitt mit zwei Beschwörern.
 
+### A1331 · Heilung vor Minderung: im Pull wartet jede Minderung der Tanks außer der kurzen auf den gemessenen Verlauf (23.12.2026)
+
+- *Befund:* Gegen den laufenden Strom, ohne angekündigten Treffer, öffnet nur die Pull-Regel der Tanks die Einzelabwehr
+  (dazu die Regel ohne lebenden Heiler, für die keine Heilung zu bedenken ist). Große Minderung und Schutzwall warteten
+  dort seit A359 auf den Verlauf nach aller Heilung; Reflexion, Abtausch, Camouflage, Bulwark, Dark Mind und Oblation
+  auf sich fielen sofort, nebeneinander, in den ersten Sekunden jedes Pulls ab zwei Gegnern.
+- *Modell* (`tank_pull_defense_model.py`, um eine mittlere Abklingzeit und zwei Regeln erweitert, 600 Läufe je Fall, Tote
+  je 100 Läufe, vorher / jetzt): Grundfall 3,2 / 3,2; 25 % mehr Schaden 68,5 / 55,2; schwächerer Heiler 28,8 / 20,5;
+  harter Auftakt 24,7 / 21,2. GCD-Heilungen +0,7 bis +2,6 %. Bei Linien von 10 und 15 % dieselbe Richtung.
+- *Entscheidung:* Alle Minderungen außer der kurzen warten. Die kurze nicht: nach höchstens 25 s wieder da; gehalten kein
+  Toter weniger, 5 bis 6 % mehr GCD-Heilungen. Verworfen: Nullvariante (Tabelle); Reflexion an ihren acht Aufrufstellen
+  halten – The Blackest Night fragt, ob Reflexion jetzt fiele, und käme in keinem Pull mehr, solange sie gehalten wird.
+- *Umsetzung:* `BigMitigationHeldInPull` mit der Dauer der gemeinten Wirkung (Abtausch: 15 s Verlangsamung aus dem
+  Wirktext, nicht 6 s Rückstoßschutz); Reflexion zentral in `BaseAction.CanUse` (`EnemyDebuffHeldInPull`); Abtausch in
+  `ArmsLengthSlowsPull`; die mittleren an ihren vier Stellen. Unter Stufe 98 nennt nur das Merkmal Reflexions Dauer; dort
+  gelten seine 15 s, sonst wartete sie, bis die Gesundheit schon unter der Linie steht. Option und Linie heißen jetzt
+  „Hold mitigation in a pull until your health needs it“ und „Health your mitigation waits for“; gespeicherte Werte
+  bleiben, der Name in der Datei ist unverändert.
+- *Falsifikation:* Kein Defekt – widerlegt (Modell). Option falsch – die Gegenthese „Abtausch sofort, er spart dem
+  Weißmagier Sanctus auf“ ordnet die Drosselungen nur anders: zuerst die Betäubungskette, danach Abtausch nach Bedarf. Nichts
+  ändert sich – wo der Heiler den Pull trägt, bleiben die Mittel liegen; dort hätten sie nichts entschieden.
+- *Preis:* Bei hartem Auftakt steht der Tank in den ersten 5 s länger unter 30 % (116 statt 74 s je 100 Läufe zu 20 Pulls);
+  der Heiler heilt etwas mehr und greift so viel weniger an.
+- *Vorhersage:* `pull-mitigation-waits`: In einem Pull steht „pull: mitigation waits for the measured fall“ in der Spur.
+  Widerlegt wäre die Regel, wenn Reflexion (#7535) in der ersten Sekunde eines Pulls ohne Tankbuster aus der Einzelabwehr
+  fällt, während der Tank voll steht.
+- *Prüfgrad:* Modell mit Selbsttest, Compile, Prüfskripte; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

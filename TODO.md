@@ -79,15 +79,6 @@ den drei Konstruktionen, dann Code. Konzept 03, „Gegner mit Stacheln“.
 dazu Karte des Astrologen, Gruppe aus zwei und „Burst automatically“ aus unbeschrieben. Ort: `MCH_Reborn`,
 `DamageWindowOpen`. Nächster Schritt: die 253 Einsätze vom 09.12.2026 ohne die Lieder nachzählen (Ausgangswert der Vorhersage), Lademodell mit Überhitzung, Loop zur Konstruktion, dann Code. Konzept 01, „MCH“, „Ladungen für das Fenster der Gruppe und den Trank“.
 
-### Heilung vor Minderung: Minderung ohne Bedingung, dass die Heilung nicht reicht · N
-
-Minderungen fallen auch, wo die Heilung den Fall aufgehalten hätte, und fehlen danach der Streckung; seine Vorgabe
-„Heilung vor Minderung“ ist nur unter The Blackest Night gesichert.
-Ort: Abwehrzweige (`DefenseSingleAbility`, `DefenseAreaAbility`) und die Minderungsregeln der Tanks.
-Nächster Schritt: am Code messen, welche Minderung gegen den laufenden Strom ohne diese Bedingung fällt; Bedingung über
-die Vorausschau; dann Code.
-Konzept 08, „Der Verbraucher: vorausberechnete Gesundheit statt zweiter Mechanismus“.
-
 ### Anzeige der gelernten Tabellen: Wirkender und Gebiet fehlen · N
 
 Die Reiter der Aktionsspeicher zeigen keinen Wirkenden und kein Gebiet, die Regel 10 und seine Prüffrage verlangen; er

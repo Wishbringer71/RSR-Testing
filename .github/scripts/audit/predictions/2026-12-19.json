@@ -377,6 +377,13 @@
   "match": "BMR raidwide in ([0-9][.,]\\d+|none).*holding: .*kept for the announced raidwide"
  },
  {
+  "id": "pull-mitigation-waits",
+  "archive": "A1331",
+  "kind": "present",
+  "situation": "pull on you: at least [0-9]+ enemies",
+  "match": "holding: .*pull: mitigation waits for the measured fall"
+ },
+ {
   "id": "bell-follow-up-not-chosen",
   "archive": "A1207",
   "kind": "absent",

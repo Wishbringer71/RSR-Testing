@@ -822,21 +822,21 @@ internal partial class Configs
 		PvEFilter = JobFilterType.Tank)]
 	private readonly float _healthForAutoDefense = 1;
 
-	// The enemy count says a pull has come, not whether it needs the big cooldowns; the measured fall says that,
-	// net of every heal and mitigation (concept 09, "Die Abwehr im Pull"). In the closed-loop model
-	// (tank_pull_defense_model.py) holding them until the fall would cross 30 % within their duration, without the old
-	// 60 s / 30 s stagger, had the fewest deaths and the least time under 30 % in every case, the opening of a big pull
-	// no worse than before (A359). On by default, as it did best in every case of the model.
+	// The enemy count says a pull has come, not whether it needs the cooldowns; the measured fall says that, net of every
+	// heal and mitigation (concept 09, "Die Abwehr im Pull"). In the closed-loop model (tank_pull_defense_model.py)
+	// holding all but the short one until the fall would cross the line within their duration, without the old
+	// 60 s / 30 s stagger, had the fewest deaths and the least time under 30 % in every case (A359, A1331), so it is on
+	// by default. Its price: up to 4 % more GCD heals, and with a hard opening he stands lower in its first seconds.
 	[Node("auto.actionusage")]
-	[ConditionBool, UI("Hold the big mitigation and Rampart in a pull until your health needs them",
-		Description = "In a fight: in a pull, the big mitigation and Rampart wait until your falling HP needs them; "
-			+ "short mitigation and Reprisal go at once.\nNot while you or a tank is in danger.\nOff: they go at "
-			+ "the start of every big pull, 60 and 30 s apart.",
+	[ConditionBool, UI("Hold mitigation in a pull until your health needs it",
+		Description = "In a fight: in a pull, every mitigation but your short one waits until your falling HP needs it, "
+			+ "Reprisal and Arm's Length included.\nNot while you or a tank is in danger.\nOff: all of it goes at "
+			+ "the start of every pull, Rampart and the big one 60 and 30 s apart.",
 		Parent = nameof(UseDefenseAbility), PvEFilter = JobFilterType.Tank)]
 	private static readonly bool _holdBigTankMitigationInPull = true;
 
 	[Node("auto.actionusage")]
-	[UI("Health the big mitigation waits for", Parent = nameof(HoldBigTankMitigationInPull),
+	[UI("Health your mitigation waits for", Parent = nameof(HoldBigTankMitigationInPull),
 		PvEFilter = JobFilterType.Tank)]
 	[Range(0, 1, ConfigUnitType.Percent, 0.01f)]
 	public float HoldBigTankMitigationBelow { get; set; } = 0.3f;

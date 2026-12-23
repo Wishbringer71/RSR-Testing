@@ -275,8 +275,8 @@ flowchart TD
    keine Ankündigung: Abtausch fällt im Pull, und ein Rückstoß in den folgenden 120 s (Abklingzeit, Wirktext) trifft
    ohne ihn – der Preis der Option in Inhalten ohne Modul. Die zentrale Rückfallstufe der Einzelabwehr wirkt ihn nur für
    Rotationen ohne eigene Pull-Regel (`HasOwnArmsLengthPullRule`) und nur unter derselben Bedingung. Er kostet nur die
-   eigene Abklingzeit und wirkt bei jedem Tank gleich; eine Rückhaltung ist er nicht (Konzept 08,
-   „Die Abwehrsperren: allgemeine Schranke, Sonderregeln je Job“).
+   eigene Abklingzeit, 120 s; deshalb geht er im Pull erst, wenn der gemessene Verlauf ihn braucht, wie jede Minderung
+   außer der kurzen (Konzept 09, „Die Abwehr im Pull“).
 
 ### Wo die Gruppe auseinanderläuft
 
