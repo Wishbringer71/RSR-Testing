@@ -510,6 +510,13 @@
   "match": "tank area: .* came back to you"
  },
  {
+  "id": "tank-area-first-second-hit",
+  "archive": "A1426",
+  "kind": "present",
+  "situation": "enmity: area first",
+  "match": "enmity: area first .* has 1 hits of yours and attacks you"
+ },
+ {
   "id": "bell-follow-up-not-chosen",
   "archive": "A1207",
   "kind": "absent",

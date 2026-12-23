@@ -332,7 +332,13 @@ public partial class CustomRotation
 					return act;
 				}
 
-				if (GeneralGCD(out var action))
+				var chose = GeneralGCD(out var action);
+				if (AreaForEscapingEnemy(chose ? action : null, out var area))
+				{
+					return area;
+				}
+
+				if (chose)
 				{
 					return action;
 				}

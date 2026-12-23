@@ -42135,6 +42135,22 @@ Prüfung ist dieselbe, die „Don't pull new enemies with AoE“ trägt. Ändert
 
 **Prüfgrad:** Code, Wirktexte, Compile; im Spiel nicht beobachtet. Übersetzungen ohne Muttersprachler.
 
+*Frage:* Verlieren die Tanks Gegner an Heiler und Damage Dealer, weil ihre ersten GCDs unter dem Verstärker auf einen Gegner gehen, und was
+gilt für die Revolverklinge unter Stufe 72?
+*Messung:* 30 Mitschnitte, Gruppen aus vier mit einem Tank, 1.644 Gegner, 53 Abwendungen: nach einem Treffer des Tanks 26 von 750, nach
+zweien 11 von 770, nach dreien 7 von 705; in fünf Dungeons ab Stufe 80 19 von 294, 5 von 306, 2 von 290. Je Tank: Revolverklinge 21 von
+281, Paladin 18 von 272, Krieger 9 von 605, Dunkelritter 5 von 486. Kein Verlust an einem Gegner, der allein kämpfte.
+*Gebaut:* Verfehlt die gewählte Aktion einen Gegner, der zu entgleiten droht (greift einen Nicht-Tank an, oder steht auf dem Tank mit
+höchstens einem Treffer), wirkt der Tank seine Flächen-Combo (`CustomRotation.AreaForEscapingEnemy`, `LoosePack.MayEscape`). Revolverklinge
+unter Stufe 72: Gnashing-Fang-Kette und Burst Strike nur, wo sie nach den Wirktexten mehr bringen als die Flächen-Combo.
+*Preis:* bis zu zwei GCDs Verzug der Einzelzielausgaben je Rudel und beim Erscheinen von Zusatzgegnern.
+*Eigene Fehler, vor dem Commit berichtigt:* Der erste Konzeptentwurf griff nach dem Verhältnis fremden zum eigenen Schaden, nannte Nenner
+aller Dungeons für die ab Stufe 80 und 19 statt 20 Fälle; die Trefferzahl allein trägt die Regel.
+*Prüfgrad:* Messung, Compile, Prüfskripte; im Spiel nicht beobachtet, kein zweiter Prüfer. Unter RSR enthält kein Mitschnitt einen
+Verlust, weil darin nur ein Dunkelritter unter RSR spielte.
+*Vorhersage:* `tank-area-first-second-hit`: Im Dungeon als Tank schreibt `DefenseTrace.log` „enmity: area first“ zuerst mit null, dann mit
+einem Treffer; steht dort derselbe Gegner fortlaufend mit null Treffern, zählt RSR die Treffer nicht.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

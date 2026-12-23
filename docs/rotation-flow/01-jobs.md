@@ -600,7 +600,7 @@ zu Sonic Break sind aus den Wirktexten nicht hergeleitet; sie stehen als Zahlen 
 **Der Hinweis.** Ein Bekannter, von ihm weitergegeben (31.10.2026): Unter RSR (Upstream) erzeuge die Revolverklinge bei
 Flächen und bei einzelnen Gegnern weniger Feindseligkeit als die anderen Tanks. Sein Zusatz, ebenfalls ein Hinweis
 (31.10.2026):
-„gerade bei wall to wall pulls, wenn die gunblade in die gegnergruppe rennt, dauert es gefühlt länger, dass sie bei allen gegnern aggro hat, als bei den anderen tankklassen. und beim weiterziehen zur nächsten gegnergruppe scheint sie schneller wieder die aggro zu verlieren, wenn die damagedealer beim laufen schaden auf die gegner machen." Der Teil „bei einzelnen Gegnern“ des Bekannten ist weder erklärt noch behoben: Am einzelnen Gegner folgt die Feindseligkeit dem Schaden und der Haltung, und Royal Guard trägt denselben Wirktext wie die Haltungen der drei anderen Tanks („Significantly increases enmity generation“, Job-Guide). RSR hält Royal Guard wie die Haltungen der anderen Tanks, auch nach dem eigenen Tod und nach einer Stufensynchronisation; aus bleibt sie nur, solange ein anderer lebender Tank der Gruppe eine Haltung trägt, was es in einem Dungeon mit einem Tank nicht gibt (Konzept 09, „Tankwechsel nach einem Tankbuster: Geteiltes Leid auf den anderen Tank“, „Wechselwirkungen und Lagen“; am Code bestimmt 19.12.2026). Die Haltung erklärt den Teil also nicht. Eine Ursache für diesen Teil ist nicht belegt; offen (TODO, „Revolverklinge: Feindseligkeit unter Stufe 72 und am einzelnen Gegner“).
+„gerade bei wall to wall pulls, wenn die gunblade in die gegnergruppe rennt, dauert es gefühlt länger, dass sie bei allen gegnern aggro hat, als bei den anderen tankklassen. und beim weiterziehen zur nächsten gegnergruppe scheint sie schneller wieder die aggro zu verlieren, wenn die damagedealer beim laufen schaden auf die gegner machen." Der Teil „bei einzelnen Gegnern“ des Bekannten ist weder erklärt noch behoben: Am einzelnen Gegner folgt die Feindseligkeit dem Schaden und der Haltung, und Royal Guard trägt denselben Wirktext wie die Haltungen der drei anderen Tanks („Significantly increases enmity generation“, Job-Guide). RSR hält Royal Guard wie die Haltungen der anderen Tanks, auch nach dem eigenen Tod und nach einer Stufensynchronisation; aus bleibt sie nur, solange ein anderer lebender Tank der Gruppe eine Haltung trägt, was es in einem Dungeon mit einem Tank nicht gibt (Konzept 09, „Tankwechsel nach einem Tankbuster: Geteiltes Leid auf den anderen Tank“, „Wechselwirkungen und Lagen“; am Code bestimmt 19.12.2026). Die Haltung erklärt den Teil also nicht. Gemessen ist er auch nicht: Von 53 Gegnern, die sich in 30 Mitschnitten vom Tank abwandten, kämpfte keiner allein (Konzept 02, „Ein Gegner, den der Tank erst einmal getroffen hat, geht vor den Einzelzielketten“). Der Teil bleibt ein unbestätigter Hinweis, aus dem keine Regel folgt.
 
 **Ursache am Code.** `GNB_Reborn.GeneralGCD` prüfte Burst Strike, die Gnashing-Fang-Kette (Gnashing Fang, Savage Claw,
 Wicked Talon) und Sonic Break vor Fated Circle und der Flächen-Combo, ohne die Gegner zu zählen. Unter No Mercy – im
@@ -627,12 +627,17 @@ und die Gnashing-Fang-Kette stehen dann vor der Flächen-Combo. Ist die Restzeit
 aus dem Wirktext nicht lesbar, fällt Sonic Break bei drei bis fünf Gegnern wie ohne Zählung (`SonicBreakWorthIn`).
 *Bedrohung:* Wer die Gegnerzahl von Fated Circle hochsetzt, bekommt Burst Strike länger, wie er es einstellt.
 
-*Unter Stufe 72 (ohne Fated Circle)* zählt die Rotation die Gegner nur für Sonic Break: Burst Strike (ab Stufe 30) und die Gnashing-Fang-Kette (ab 60) stehen vor der Flächen-Combo; Sonic Break (ab 54) fällt wie ab Stufe 72 bei mehr als fünf Gegnern aus und bei drei bis fünf nach der Restzeit des Ziels (`SonicBreakWorthIn`). In stufensynchronen Dungeons bis Stufe 71 besteht
-das Fehlerbild des Hinweises damit fort. Der Schaden spricht dort länger für die Kette als ab Stufe 72: ohne
-Continuation (Stufe 60–69) 1500 Potenz auf einem Gegner in drei GCDs gegen 130 je Gegner und GCD aus der Flächen-Combo,
-also 1170 bei drei und 1560 bei vier Gegnern; mit Continuation (Stufe 70–71) 2280 gegen dieselben Werte. Die Abwägung
-der Feindseligkeit auf allen Gegnern gegen diesen Schaden ist für diese Stufen nicht getroffen; offen (TODO,
-„Revolverklinge: Feindseligkeit unter Stufe 72 und am einzelnen Gegner“).
+*Unter Stufe 72 (ohne Fated Circle, A1426):* Zuerst trifft die Flächen-Combo jeden Gegner in Reichweite zweimal (Konzept 02, „Ein
+Gegner, den der Tank erst einmal getroffen hat, geht vor den Einzelzielketten“). Danach entscheidet der Schaden nach den Wirktexten
+des laufenden Patches, bei Gleichstand die Fläche; bei 7.5:
+- Die Gnashing-Fang-Kette bringt ohne Continuation (Stufe 60–69) 1500 Potenz in drei GCDs, die Flächen-Combo 130 je Gegner und GCD,
+  also 1170 bei drei und 1560 bei vier Gegnern: Die Kette beginnt bis drei Gegner.
+- Mit Continuation (Stufe 70–71) stehen 2280 gegen 1950 bei fünf und 2340 bei sechs: bis fünf Gegner.
+- Burst Strike (420) steht gegen 390 bei drei und 520 bei vier Gegnern: bis drei. Bei mehr bleibt die Patrone für das Ende des Rudels.
+- Sonic Break (ab 54) fällt wie ab Stufe 72 (`SonicBreakWorthIn`).
+
+*Preis:* Bei vollem Patronenvorrat verfällt die Patrone aus Demon Slaughter; im Rudel ab vier Gegnern bringt jeder GCD der
+Flächen-Combo trotzdem mehr als Burst Strike.
 
 *Optionen:* (0) Nullvariante: Upstreams Reihenfolge ohne Zählung (*Ursache am Code*) – im Pull gehen die meisten GCDs
 unter No Mercy auf einen Gegner. (A) Gebaut: die Zahlen der Referenz (Fated Circle ab zwei, Gnashing Fang nicht ab drei,
@@ -650,7 +655,7 @@ Feindseligkeit auf zweien gegen 240 Potenz, (C) baut eine allgemeine Stelle für
 *Falsifikation:* (1) *Kein Defekt:* widerlegt durch die Ursache am Code – Burst Strike, die Gnashing-Fang-Kette und
 Sonic Break standen ohne Zählung vor der Fläche, und eine Aktion auf ein Ziel erzeugt nur dort Feindseligkeit. (2)
 *Option falsch:* Der Gleichstand bei drei Gegnern hängt am Wert der neuen Patrone, der eine *Schätzung* ist; ohne ihn
-läge er zwischen drei und vier. (3) *Ausgeliefert, und nichts ändert sich?* Unter Stufe 72 (ohne Fated Circle), gegen
+läge er zwischen drei und vier. (3) *Ausgeliefert, und nichts ändert sich?* Gegen
 einen Gegner, mit Demon Slice abgeschaltet oder „AoE usage“ auf Off, und gegen ein Rudel, das noch heranläuft.
 
 

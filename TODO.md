@@ -81,16 +81,6 @@ bei Treffern, die die alte Stellung nicht genommen hätte, Vorlaufzeit von einem
 nach dem Fenster (tragende Annahme T2); ein Messweg für P4 (seine Eingabe überstimmt BossMods Bewegung). Konzept 02,
 „Anforderungen“ P1, P4 und P6, „Tragende Annahmen“.
 
-### Revolverklinge: Feindseligkeit unter Stufe 72 und am einzelnen Gegner · N
-
-Unter Stufe 72 zählt die Rotation die Gegner nicht: Burst Strike, Sonic Break und die Gnashing-Fang-Kette stehen vor der
-Flächen-Combo. Im Kampf: In stufensynchronen Dungeons bis Stufe 71 gehen unter No Mercy die meisten GCDs auf einen
-Gegner, die übrigen laufen zu Heiler und Schadensausteilern – sein Hinweis vom 31.10.2026 besteht dort fort. Der Teil
-„bei einzelnen Gegnern“ des Hinweises hat keine belegte Ursache. Royal Guard hält RSR in jeder Lage eines Dungeons; sie
-erklärt den Teil nicht. Nächster Schritt: Loop für Stufe 30 bis 71: Gegner zählen und ab drei die Kette nicht beginnen,
-gegen den Preis (Stufe 60–69: 1500 gegen 1170 Potenz bei drei Gegnern; 70–71: 2280). Konzept 01, „GNB“, „Feindseligkeit
-im Pull: Patronen in der Fläche“.
-
 ### Tanks: Flächen-Combo ab zwei Gegnern · N
 
 Alle vier Tanks wirken ihre Flächen-Combo ab zwei Gegnern, die Referenz ab drei. Im Kampf: Gegen genau zwei Gegner

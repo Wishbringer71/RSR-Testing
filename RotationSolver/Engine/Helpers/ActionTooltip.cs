@@ -23,6 +23,7 @@ internal static class ActionTooltip
 	private static readonly Dictionary<(Regex Pattern, uint ActionId, int Level), float> _statedFigures = [];
 	private static readonly object _gate = new();
 
+	private static readonly Regex StatedComboPotency = new(@"Combo Potency: (?<value>\d[\d,]*)", RegexOptions.Compiled);
 	private static readonly Regex StatedPotency = new(@"potency of (?<value>\d[\d,]*)", RegexOptions.Compiled);
 	private static readonly Regex StatedCurePotency = new(@"Cure Potency: (?<value>\d[\d,]*)", RegexOptions.Compiled);
 	private static readonly Regex StatedHealerCurePotency = new(@"[Cc]ure potency is increased to (?<value>\d[\d,]*) when you are under", RegexOptions.Compiled);
@@ -236,6 +237,15 @@ internal static class ActionTooltip
 	public static bool TryStatedPotency(uint actionId, out float potency)
 	{
 		return TryStated(actionId, StatedPotency, out potency);
+	}
+
+	/// <summary>
+	/// The potency <paramref name="actionId"/> deals as the next step of its combo ("Combo Potency: 160"); false when the text
+	/// states none (A1426).
+	/// </summary>
+	public static bool TryStatedComboPotency(uint actionId, out float potency)
+	{
+		return TryStated(actionId, StatedComboPotency, out potency);
 	}
 
 	/// <summary>

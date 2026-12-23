@@ -705,7 +705,7 @@ public static partial class Watcher
 			}
 		}
 
-		if (DataCenter.Role == JobRole.Tank && DataCenter.CounteringHostiles.Count > 0 && action.IsRealGCD())
+		if (DataCenter.Role == JobRole.Tank && !DataCenter.IsPvP)
 		{
 			List<IBattleChara> hit = [];
 			foreach (var effect in set.TargetEffects)
@@ -716,7 +716,11 @@ public static partial class Watcher
 				}
 			}
 
-			LoosePack.NoteArea(hit);
+			LoosePack.NoteHits(hit);
+			if (action.EffectRange > 0 && action.IsRealGCD())
+			{
+				LoosePack.NoteArea(hit);
+			}
 		}
 
 		foreach (var effect in set.TargetEffects)

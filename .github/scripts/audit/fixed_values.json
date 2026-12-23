@@ -969,7 +969,7 @@
   },
   {
    "file": "RotationSolver/Rotations/Tank/Gunbreaker/GNB_Reborn.cs",
-   "code": "var gnashingFangInPack = !FatedCirclePvE.EnoughLevel || pack < 3;",
+   "code": "var gnashingFangInPack = FatedCirclePvE.EnoughLevel ? pack < 3 : ChainOutdamagesAreaCombo(pack);",
    "values": [
     "3"
    ],

@@ -355,8 +355,8 @@ Unter der Zahl der Tabelle bleiben Inner Release und die Blut-Ausgaben auf dem Z
 statt Decimate 360, Inner Chaos 700 statt Chaotic Cyclone 400. Die Feindseligkeit auf dem zweiten und dritten Gegner
 hält die Flächen-Combo: Sie läuft zwischen den Ausgaben weiter, trifft jeden Gegner und trägt zusätzliche
 Feindseligkeit („Identisch in allen vier“, Punkt 3). *Preis:* Unter Inner Release gehen bis zu vier GCDs in Folge auf
-ein Ziel (drei Fell Cleave und Inner Chaos). [Schätzung: Die Haltung und die Flächen-Combo davor und danach halten die
-übrigen Gegner in dieser Zeit; gemessen ist es nicht.] Ab der Zahl der Tabelle gehen die Ausgaben in die Fläche.
+ein Ziel (drei Fell Cleave und Inner Chaos). Vorher trifft er jeden Gegner in Reichweite zweimal („Ein
+Gegner, den der Tank erst einmal getroffen hat, geht vor den Einzelzielketten“). Ab der Zahl der Tabelle gehen die Ausgaben in die Fläche.
 
 **Ohne eigene Lohn-Schwelle:** Paladin – Holy Circle und Holy Spirit sind unter Divine Might (250/500) und Requiescat
 (350/700), wo sie in der Rotation fallen, bei zwei Gegnern gleich stark. Die Abyssal Drain des Dunkelritters vergleicht
@@ -390,6 +390,54 @@ GCDs. (C) zahlt den Preis nur, wo ein Gegner nicht auf dem Tank steht; ihr Preis
 Damage Dealer zu, trifft er ihn, bis der nächste GCD des Tanks die Flächen-Combo wirkt. Es überwiegt (A), bis (C)
 gemessen ist: offen (TODO, „Tanks: Flächen-Combo ab zwei Gegnern“).
 
+### Ein Gegner, den der Tank erst einmal getroffen hat, geht vor den Einzelzielketten
+
+**Was gilt (A1426):** Droht ein Gegner im Kampf dem Tank zu entgleiten und würde die gewählte Aktion ihn verfehlen, wirkt der
+Tank stattdessen seine Flächen-Combo, wenn sie ihn erreicht. Ein Gegner droht zu entgleiten, wenn
+- er ein Mitglied der Gruppe angreift, das kein Tank ist, solange nicht schon zwei Flächen des Tanks ihn ohne Wirkung trafen, oder
+- er den Tank angreift und dieser ihn in diesem Kampf höchstens einmal getroffen hat (Autoangriffe nicht mitgezählt).
+
+Ein Gegner auf einem anderen Tank zählt nicht. Die Regel gilt für alle vier Tanks und jede Rotation, nur mit der eigenen Haltung und
+nur mit einem weiteren Mitglied in der Gruppe. Eine Aktion, die ihn selbst mittrifft (Confiteor, Holy Circle, Double Down, Decimate,
+Quietus), bleibt. Eine begonnene Gnashing-Fang- oder Reign-Kette läuft zu Ende, und unter Inner Release, Berserk, Delirium und
+Requiescat wartet die Flächen-Combo, sobald ein weiterer GCD eine Ladung verfallen ließe.
+
+*Messung (30 Mitschnitte, Gruppen aus vier mit einem Tank, 1.644 Gegner mit Autoangriffen):* 53-mal wandte sich ein Gegner nach
+Autoangriffen auf den Tank einem anderen Mitglied zu, je nach Zahl der Treffer, die der Tank bis dahin auf ihm hatte:
+
+| Treffer des Tanks | alle Dungeons: verloren von | fünf Dungeons ab Stufe 80 mit Verlusten: verloren von |
+|---|---|---|
+| 1 | 26 von 750 | 19 von 294 |
+| 2 | 11 von 770 | 5 von 306 |
+| 3 | 7 von 705 | 2 von 290 |
+| 4 | 2 von 617 | 1 von 248 |
+
+Der zweite Treffer senkt das Risiko in den fünf Dungeons auf ein Viertel, der dritte spart noch einmal einen von hundert Gegnern und
+kostete in jedem Rudel einen weiteren GCD; deshalb zwei. Je Tank: Revolverklinge 21 von 281, Paladin 18 von 272, Krieger 9 von 605,
+Dunkelritter 5 von 486. Unter RSR spielte darin nur ein Dunkelritter: null von 160. Keiner der 53 Verluste fiel auf einen Gegner, der
+allein kämpfte. *Grenzen der Messung:* Treffer zählen dort mit Autoangriffen; ob die anderen Tanks ihre Haltung trugen, ist nicht
+geprüft; die Ursache eines Wechsels (Schaden, Heilung, Mechanik) ist je Fall nicht getrennt.
+
+*Im Kampf:* Der Krieger wirft gegen zwei oder drei Gegner unter Inner Release nicht mehr vier GCDs auf einen, bevor er die anderen
+zweimal getroffen hat; ebenso der Dunkelritter mit der Delirium-Kette, der Paladin mit Goring Blade und die Revolverklinge mit
+Gnashing Fang. *Preis:* Zu Beginn eines Rudels rückt eine Einzelzielausgabe um bis zu zwei GCDs nach hinten, und ruft ein Boss
+Zusatzgegner, gehen bis zu zwei GCDs in die Fläche.
+
+*Optionen:* (0) Nullvariante: Die ersten GCDs unter dem Verstärker gehen auf einen Gegner. (A) Nur für die Revolverklinge, an der der
+Hinweis auffiel: Der Krieger hat dieselbe Lücke unter Inner Release. (B) Zusätzlich ab dem zehnfachen fremden Schaden eingreifen: Von
+den Verlusten in den fünf Dungeons lagen 26 von 29 bei höchstens zwei Treffern; das Verhältnis fände kaum weitere und verlangte eine
+Buchführung über den Schaden aller. (C) Gebaut. (D) Dazu ein Fernangriff auf jeden Gegner außerhalb der Fläche: kostet je Gegner einen
+GCD; „Ein Gegner auf einem Nicht-Tank, während Herausforderung abklingt“ holt ihn, sobald er sich abwendet.
+*Abwägung im Kampf:* (C) stärkt: Heiler und Damage Dealer bekommen seltener einen Gegner. Schwäche: der *Preis*. Chance: Die Regel
+sitzt vor jeder Rotation, auch einer fremden. Bedrohung: Ein Gegner, der aus einer Mechanik heraus ein Mitglied verfolgt, dreht auf
+keine Fläche; nach zweien gibt die Regel ihn auf.
+*Falsifikation:* (1) *Kein Defekt?* Unter RSR ist kein Verlust gemessen, aber nur an einem Dunkelritter, dem Tank mit den wenigsten
+Verlusten; für die Revolverklinge, den mit den meisten, liegt der Hinweis vor (Konzept 01, „GNB“). (2) *Option falsch?* Die Treffer
+des Tanks wären dann ohne Einfluss auf das Risiko; die Tabelle zeigt das Gegenteil. (3) *Es ändert sich nichts?* Ab vier Gegnern gehen
+Krieger und Dunkelritter schon ohne die Regel in die Fläche; sie wirkt bei zwei und drei, beim Paladin und bei der Revolverklinge.
+*Nachsteuerung:* Wendet sich ein Gegner nach zwei Treffern doch ab, holt ihn die erste Bedingung mit dem nächsten GCD; die
+Protokolldatei schreibt jeden Eingriff und jeden solchen Verlust.
+
 **Anforderungen und tragende Annahmen der Flächenregeln:**
 
 | # | Vorgabe | prüfbares Kriterium | Ort | Beleg | Messweg |
@@ -397,6 +445,7 @@ gemessen ist: offen (TODO, „Tanks: Flächen-Combo ab zwei Gegnern“).
 | F1 | Sicherheit vor Schaden (CLAUDE.md, „Spielweise“); die Regel ist meine Ableitung | Gegen zwei und mehr Gegner in Reichweite der Flächen-Combo wirken alle vier Tanks sie als Füll-GCD | „Identisch in allen vier“, Punkt 3 | Wirktexte (Feindseligkeit als Zusatzeffekt) | Mitschnitt eines Pulls: Zeile 22 der Flächen-Combo mit zwei Zielen, keine Zeile 21 der Einzelziel-Combo, solange zwei Gegner stehen |
 | F2 | Schaden, wo die Sicherheit es zulässt; die Regel ist meine Ableitung (A473) | Eine Ausgabe geht in die Fläche ab der Gegnerzahl der Tabelle, darunter auf das Ziel | dieser Abschnitt | Wirktexte des laufenden Patches | Mitschnitt: Zeile 22 der Flächenversion mit mindestens der Zahl der Tabelle als Ziele, Zeile 21 der Einzelversion bei weniger |
 | F3 | Sein Hinweis vom 31.10.2026 (Feindseligkeit der Revolverklinge im Pull) | Ab Stufe 72 geht eine Patrone gegen zwei Gegner auf Fated Circle, Gnashing Fang beginnt gegen drei nicht | Konzept 01, „GNB“, „Feindseligkeit im Pull: Patronen in der Fläche“ | The Balance, Wirktexte | Mitschnitt eines Pulls der Revolverklinge: Zeile 22 von Fated Circle, keine Zeile 21 von Gnashing Fang bei drei und mehr Gegnern |
+| F4 | Sein Hinweis vom 31.10.2026, auf alle Tanks übertragen; Sicherheit vor Schaden | Jeder Gegner in Reichweite der Flächen-Combo, der auf dem Tank steht, hat zwei Treffer von ihm, bevor eine Einzelzielaktion ihn auslässt | „Ein Gegner, den der Tank erst einmal getroffen hat, geht vor den Einzelzielketten“ | Messung an 30 Mitschnitten | Protokollzeile „enmity: area first“, danach keine Zeile „turned to a member“ für diesen Gegner |
 
 **Tragende Annahme (F1, F2):** *Die Flächen-Combo zwischen den Ausgaben hält die übrigen Gegner, während unter Inner
 Release bis zu vier GCDs auf ein Ziel gehen* (*Schätzung* unter *Preis*). Stimmt sie nicht, wendet sich ein Nebengegner

@@ -197,6 +197,7 @@ two misses in a row.
 - **The ranged attack on an enemy hitting the healer needs your stance.** Without it, a second tank kept throwing at that enemy for up to twelve GCDs and never pulled it off.
 - **Paladin: Passage of Arms protects the party even when you have to walk.** Its mitigation lies on the party for five seconds from the press on, so RSR now starts it for a raidwide in that time even if you stand in an area. With "Lock movement while casting", it holds you in danger only when that decides whether a member survives.
 - A tank's area attack around himself no longer waits for an enemy with spikes while another enemy it would hit is attacking a member who is no tank. It needs his stance, stops when his own HP are critical, and is tried at most twice per loose enemy.
+- All four tanks hit every enemy around them twice before single-target chains: when the chosen weaponskill would miss an enemy that attacks a member who is no tank, or one the tank has hit at most once, the area combo goes first. Actions that hit it anyway stay, and a running Gnashing Fang chain or expiring stacks of Inner Release, Delirium or Requiescat are not interrupted. Below level 72 the Gunbreaker also uses the Gnashing Fang chain and Burst Strike in a pack only where they deal more than the Demon Slice combo.
 
 ## Beastmaster (The Masked Crucible)
 

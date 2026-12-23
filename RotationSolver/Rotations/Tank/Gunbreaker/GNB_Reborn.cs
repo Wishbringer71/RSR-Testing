@@ -445,7 +445,7 @@ public sealed partial class GNB_Reborn : GunbreakerRotation
 		// and Sonic Break came ahead of the area whatever the count, and in a wall-to-wall pull most GCDs under No Mercy
 		// went into one enemy while the damage dealers drew the rest (concept 01, "Feindseligkeit im Pull"; A471).
 		var pack = EnemiesAroundMe();
-		var gnashingFangInPack = !FatedCirclePvE.EnoughLevel || pack < 3;
+		var gnashingFangInPack = FatedCirclePvE.EnoughLevel ? pack < 3 : ChainOutdamagesAreaCombo(pack);
 
 		// Sonic Break and Reign of Beasts wait for No Mercy below. Should No Mercy pass without room for
 		// them (a window without a GCD, downtime), Ready to Break or Ready to Reign would run out unused;
@@ -464,7 +464,7 @@ public sealed partial class GNB_Reborn : GunbreakerRotation
 			return true;
 		}
 
-		if (CartridgeSpender(out act))
+		if (CartridgeSpender(pack, out act))
 		{
 			if (IsAmmoCapped && BloodfestPvE.EnoughLevel && NoMercyPvE.Cooldown.WillHaveOneChargeGCD(1))
 			{
@@ -536,7 +536,7 @@ public sealed partial class GNB_Reborn : GunbreakerRotation
 			}
 		}
 
-		if (CartridgeSpender(out act))
+		if (CartridgeSpender(pack, out act))
 		{
 			if (Ammo > 3 && OvercappedAmmo() > 0)
 			{

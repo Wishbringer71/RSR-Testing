@@ -301,6 +301,7 @@ internal static partial class TargetUpdater
 		// A1422: who parries the player's side stays in the list - the defence, interrupts and Provoke read it -, and each
 		// attack asks for itself.
 		ParryWatch.Update(hostileTargets);
+		LoosePack.Update();
 		DeepDungeonCrowd.JudgeSleeps();
 		if (spikedHostiles.Count == 0)
 		{
