@@ -187,10 +187,10 @@ Regen 100 Potenz und 7 % MP, kostet 1 Addersgall; nicht stapelbar nur mit Tauroc
 Fläche mit 15 y Radius, in der Gruppenmitglieder 90 % des Schadens erleiden, 15 s, dazu Regen. Addersgall: ein
 Stapel alle 20 s, höchstens 3. Beide sind verschiedene Status und stapeln: zusammen −19 %.
 
-**Die These ist ein Fall der Heilerregel, keine Sonderregel des Weisen** („Universell zuerst“, Stufe „Heiler“). Ob eine
-gemessene fremde Gruppenminderung anderer Familie die eigene Streckung auslöst wie eine eigene, ist für alle Heiler und
-in beide Richtungen offen; Fall, Konstruktion und Preis stehen in Konzept 08, „Was die Sperren im Spiel bewirken“, Punkt
-„Zusammenspiel mit anderen Klassen“ (TODO, „Streckung: fremde Gruppenminderung anderer Familie“).
+**Die These ist ein Fall der Heilerregel, keine Sonderregel des Weisen** („Universell zuerst“, Stufe „Heiler“). Eine
+gemessene fremde Gruppenminderung anderer Familie löst die eigene Streckung nicht aus: Gerechnet über 1.076 Raidwides
+hebt sich der Nutzen gegen den Preis auf (Konzept 08, „Was die Sperren im Spiel bewirken“, Punkt „Zusammenspiel mit
+anderen Klassen“).
 Für dieses Paar heißt
 das: Liegen zwei Raidwides mehr als 15 s und weniger als 30 s auseinander, bekommt der erste −19 % und der zweite von
 beiden Heilern nichts; gestreckt bekäme jeder −10 %. Ist der zweite der größere, steht er ungemindert.

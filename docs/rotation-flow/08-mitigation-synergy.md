@@ -319,11 +319,12 @@ Nicht-Heiler-Einstellungen.
     letzten Einschub vor dem Treffer.
   - Zwei Heiler mit RSR antworten auf dasselbe Signal im selben Moment. Die Streckung verteilt nur die eigenen Mittel
     über die Zeit; eine fremde Gruppenminderung anderer Familie (Sacred Soil, Kerachole neben Linderung) löst sie nicht
-    aus, gleich ob ein Mensch oder RSR sie legte. Preis: In einer Gruppe mit zwei Heilern fallen beide Heilerminderungen
-    auf den ersten Raidwide, und der zweite steht ohne sie, gegen Vorgabe 1 („Strecken statt stapeln“). *Offen, mit
-    Preis* (TODO, „Streckung: fremde Gruppenminderung anderer Familie“): Konstruktion: Eine gemessene fremde
-    Gruppenminderung auf dem Spieler gilt für die eigene Streckung wie eine eigene; Preis: Liegt die fremde nur kurz,
-    kommt die eigene einen Treffer zu spät, den die Schranke nicht fängt.
+    aus, gleich ob ein Mensch oder RSR sie legte. Gerechnet mit den 1.076 Raidwides aus
+    „Gestreckt wird vor kleinen Treffern, gestapelt vor großen“ und vier Paaren von Heilern, beide mit der Streckung nach
+    Treffergröße: Zählte die fremde Minderung wie eine eigene, stünden 6 bis 9 Treffer weniger ohne jedes Mittel
+    der beiden (79 bis 82 statt 88 bis 90), und zusammen verhinderten sie 0 bis 1,5 % weniger Schaden; die Summe der Quadrate
+    bleibt gleich oder sinkt um höchstens 1,1 %. Der Unterschied hebt sich auf, und die Regel hinge am Verhalten eines
+    anderen Spielers. Deshalb nicht gebaut. Preis: diese 6 bis 9 Treffer.
 
 ### Gestreckt wird vor kleinen Treffern, gestapelt vor großen
 

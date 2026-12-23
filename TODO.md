@@ -407,12 +407,6 @@ Schnitter liest eine Id-Liste statt `DamageWindowOpen`. Im Kampf: ein Verstärke
 Statusänderung sieht der Schnitter den Burst der Gruppe nicht. Nächster Schritt: Nachmessung an der Spur vom 21. bis
 25.11.2026, Loop zur Liste. Konzept 03, „K3 – Fenster der Gruppe am Spiel messen“.
 
-### Streckung: fremde Gruppenminderung anderer Familie · N
-
-Mit zwei Heilern fallen beide Heilerminderungen auf den ersten Raidwide, der zweite steht ohne sie. Ort:
-Streckungsbaustein. Nächster Schritt: Loop zur Konstruktion im Konzept, dann Code. Konzept 08, „Was die
-Sperren im Spiel bewirken“.
-
 ### Periodische Treffer ohne Wirkbalken: Erhebung über alle Inhalte · N
 
 Die Entscheidung gegen eine Vorhersage periodischer Spitzen ruht nur auf seinen Mitschnitten; kommen solche Treffer ohne

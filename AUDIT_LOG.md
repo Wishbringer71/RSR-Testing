@@ -41848,6 +41848,16 @@ Tanks. Gelehrter und Weiser strecken jetzt mit. Damit tut die Tank-Option, was i
 
 **Prüfgrad:** Messung mit Modell, Compile, Prüfskripte. Im Spiel nicht beobachtet.
 
+**Frage:** Soll die Gruppenminderung des anderen Heilers die eigene Streckung auslösen wie eine eigene?
+
+**Messung:** Dieselben 1.076 Raidwides wie A1409, vier Heilerpaare (Weißmagier und Gelehrter, Weiser und Weißmagier, Astrologe
+und Weiser, Astrologe und Gelehrter). Mit der fremden Minderung stehen 6 bis 9 Treffer weniger ohne Mittel, zusammen
+verhindern beide 0 bis 1,5 % weniger Schaden.
+
+**Entscheidung:** nicht gebaut. Kein Plugin-Code. Konzept 08 und 15 fortgeschrieben.
+
+**Prüfgrad:** Modell an gemessenen Treffern, ohne LP-Verlauf und mit 8 % je Barriere.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
