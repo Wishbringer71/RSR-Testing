@@ -1097,6 +1097,10 @@ vorkommen. Option falsch, weil eine Antwort falsch oder oberflächlich sein kann
 Skript; sichtbar wird, dass sie dasteht, woran sie gemessen ist und was dagegen spricht. Ausgeliefert, und nichts ändert
 sich? Ein Eintrag „Fork bleibt“ für alles bestünde die Prüfung; dagegen stehen die Pflicht zum stärksten Gegenargument und
 das Verbot gleicher Sätze.
+*Sammeleintrag:* Ein Commit aus dem Rückstand darf auf die Bewertung eines anderen verweisen (`with`), wenn diese jede
+seiner geänderten Dateien trägt – die Lieferungen desselben Übersetzungsdienstes, die Fassungen desselben Pakets.
+Vierundzwanzigmal derselbe Satz mit anderer Sprache wäre keine Bewertung. Ein neuer Commit darf es nicht: Er bekäme
+sonst das Urteil über einen Inhalt, den es zur Zeit des Urteils nicht gab.
 *Rückstand:* Commits aus der Zeit vor dem Register bestehen nur, solange `TODO.md` ihre Neubewertung nennt; ein neuer
 Commit kommt nie in den Rückstand.
 *Preis:* Arbeit je Upstream-Commit vor dem Push des Arbeits-Branch. `main` ist ausgenommen, weil es Upstream erst

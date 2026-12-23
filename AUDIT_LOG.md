@@ -40471,6 +40471,26 @@ in keiner Sprache eingepflegt.
 - *Vorhersage:* ACT, Weiser ab Stufe 66 im Rudel: nach einer aufgezehrten Eukrasian Diagnosis folgt 24304 oder 24316
   im Stand, solange zwei Ziele beieinander stehen. Widerlegt, wenn dort Dyskrasia fällt, obwohl ein Stich da ist.
 
+### A1303 · Neubewertung aller Upstream-Commits seit Beginn des Forks abgeschlossen (23.12.2026)
+
+- *Anlass:* sein Auftrag, jede vergangene Upstream-Änderung neu zu bewerten: ob sie besser ist, welche Synergie sie bringt,
+  was sie am eigenen Konzept verbessert. Bis dahin war oft nur gefragt, ob sie stört.
+- *Umfang:* Commits 129 von 129. Je Commit steht im Register `upstream_reviews.json`, was Upstream erreichen will, wie der
+  Fork es löst, was besser ist, welche Synergie entsteht und das stärkste Gegenargument; 24 Lieferungen des
+  Übersetzungsdienstes teilen sich eine Bewertung.
+- *Entwurf und Prüfung:* Die Bewertungen von 78 Commits entwarfen Hilfsagenten. Am Code nachgeprüft sind jeder Fund, aus dem
+  eine Änderung folgte, und alle 41 Urteile „Fork bleibt“; bei den Urteilen „übernommen“ und „verbessert“ ohne
+  Änderung ist der Text des Agenten nicht einzeln nachgelesen. Die übrigen 51 Commits sind am Diff bewertet.
+- *Ergebnis im Kampf:* A1291 bis A1302. Aus dieser letzten Runde: Der Schnitter spart Shroud für ein Fenster, das der
+  Boss nicht mehr erlebt (TODO „Gesparte Leisten verfallen mit dem Tod des Bosses“); K2 gab am Kampfende nur
+  Ladungen frei.
+- *Offen aus der Neubewertung:* Fristen nach der Ortszeit des Rechners, Einzelabwehr für andere, Flächenheilung neben Stern
+  und Makrokosmos, die Leisten – je ein eigener Eintrag im TODO.
+- *Prüfung:* `check_upstream_reviews.py` kennt den Sammeleintrag; ein neuer Commit darf ihn nicht nutzen (Selbsttest, beide
+  Seiten). Ob eine Antwort stimmt, prüft das Skript nicht.
+- *Beim Schreiben berichtigt:* vier Bewertungen standen zuerst aus dem Gedächtnis da und widersprachen dem Diff oder A743
+  (Causality, Shroud, Searing Light unter Stufe 100, der gestrichene Schalter für Resurrection).
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

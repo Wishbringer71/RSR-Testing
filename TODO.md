@@ -26,9 +26,8 @@ konzeptverbesserungen durchgehen, audit, codereview. dann wieder todo abarbeiten
 der Beastmaster-Vorrang, dann jeder übrige Punkt dieser Liste, dann die Konzepte auf Verbesserungen, ein Audit und ein
 Code-Review; was diese finden, kommt wieder hierher und in dieselbe Reihenfolge, jeder Schritt im vollständigen Loop.
 
-Vor den übrigen Punkten (sein Auftrag, 23.12.2026): „Wenn du die nicht beachtet hast, hast du alle vergangenen
-Änderungen im upstream neu zu bewerten. Im vollen Loop“ – „Upstream-Änderungen seit Beginn des Forks neu bewerten“ und
-„Oberfläche: fest im Code stehende Fenstertexte bleiben englisch“.
+Vor den übrigen Punkten, aus seinem Auftrag vom 23.12.2026 zu den Upstream-Änderungen: „Gesparte Leisten verfallen mit
+dem Tod des Bosses“ und „Oberfläche: fest im Code stehende Fenstertexte bleiben englisch“.
 
 Aus den Aufträgen vom 16. und 19.12.2026 offen: zuletzt „Konzept 20, D3: „steht im Code“ lässt die Richtung der Prüfung offen“ (ohne
 Wirkung im Kampf).
@@ -367,6 +366,13 @@ Ort: `BaseAction.IsTimeToKillValid`, `DotonOutlived`, Flamethrower, `HoldsAxesFo
 Nächster Schritt: Loop je Sperre über alle Inhalte (Wirkung einer zu frühen und einer zu späten Sperre), dann Code.
 Konzept 03, „Die korrigierte Restzeit der Gruppe“.
 
+### Gesparte Leisten verfallen mit dem Tod des Bosses · N
+Der Schnitter spart 50 oder mehr Shroud für Arcane Circle, auch wenn der Boss vorher fällt; ein ganzer Enshroud verfällt.
+Am Kampfende gehen bisher nur gesparte Ladungen (K2) und das Mana des Rotmagiers. *Ort:* `RPR_Reborn.AttackAbility`,
+`VPR_Reborn` (Reawaken), dann jede Leiste, die auf ein eigenes Fenster wartet. *Schritt:* je Job, was er wofür spart und
+was am Ende verfällt; dann `BuffReturnsAfterDeath`. *Konzept:* 03, „Eine Abklingzeit wartet auf einen Buff nur, wo das
+keinen Einsatz kostet“, 14.
+
 ## Offene Arbeit
 
 ### Flächenheilung neben Irdischem Stern oder Makrokosmos des anderen Heilers · N
@@ -383,12 +389,6 @@ Hilfsfenster zeigen in jeder Sprache Englisch. Ort: `FirstStartTutorialWindow`, 
 Nächster Schritt: im Loop klären, ob der Generator Aufrufe mit festem Text sammeln kann, statt jeden Text in eine
 Aufzählung umzuziehen; dann übersetzen und die Texte nachziehen, die auf solche Knöpfe verweisen.
 Konzept 24, „Übersetzungen: jeder heutige Text in jeder Sprache“.
-
-### Upstream-Änderungen seit Beginn des Forks neu bewerten · N, R
-Jeder gemergte Upstream-Commit im vollen Loop: Ist er besser als der Weg des Forks, welche Synergie, was am Konzept?
-Eintrag je Commit in `upstream_reviews.json`; `check_upstream_reviews.py --open` nennt die offenen. *Schritt:* vom ältesten
-an; was einen Gewinn bringt, wird im selben Zug gebaut oder eigener Eintrag hier. *Konzept:* 24, „Bewertung jeder
-Upstream-Änderung“.
 
 ### Dunkelritter: Edge of Shadow gibt MP erst ab der festen Schwelle 8500 frei · N
 
@@ -1595,7 +1595,8 @@ Fehler in die gefährliche Richtung. *Auflösung:* eine Quelle für die Aufteilu
 
 ### Die Aquapolis fehlt in der Zielpriorisierung der Schatzkarten-Dungeons · N, U
 Upstreams Liste der Gegner, die nach einer Weile verschwinden (`TimedTreasureMobs`), nennt keinen aus der Aquapolis; die nummerierten Gegner gehen dort wie überall zuerst. Außerhalb seines Profils. *Auflösung:* die Vorrang-Gegner aus
-den Spieldaten des Gebiets. *Konzept:* 03, „Inhalt eines Gebiets".
+den Spieldaten des Gebiets; im selben Zug die Flächenprüfung von `KillOrder` für die nummerierten Gegner nutzen, damit
+keine Fläche einen späteren vor dem früheren fällt. *Konzept:* 03, „Inhalt eines Gebiets".
 
 ### Doppelte Zustandswahl in den Zustandskommandos · N
 `AdjustStateType` und die fünf `Cycle*`-Methoden lösen dieselbe Aufgabe; `DTRAllAuto` mit `ToggleAuto` kollabiert auf

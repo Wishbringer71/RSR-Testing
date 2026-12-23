@@ -15,6 +15,9 @@ A commit is split into units, each with the files it covers. Checked per commit 
   better one) in a sentence of its own: a bare "none" is no answer, and the same sentence in two units is a copy;
 - each unit names the concept sections it was held against, and they exist;
 - the result names its archive entry or its TODO title, and it exists.
+A commit of the backlog may point to another's evaluation instead ("with"), when the units there cover every file it
+changes: deliveries of one translation service, versions of one package. A later commit may not - its content did not
+exist when the evaluation was written.
 A unit marked "mechanical" (moved, renamed, generated, packages, version) says instead how that was established; only such
 a unit may name a whole folder tree.
 
@@ -116,7 +119,13 @@ def findings(commits, changed, older, register, titles, archive, todo):
                 found.append(f'{commit[:9]}: merged without an evaluation')
             continue
         units = entry.get('units', [])
-        for number, unit in enumerate(units, 1):
+        if 'with' in entry:
+            units = reviews.get(entry['with'], {}).get('units', [])
+            if entry.get('units') or not units:
+                found.append(f'{commit[:9]}: "with" stands for units of its own and names an evaluation that has some')
+            elif commit not in older:
+                found.append(f'{commit[:9]}: merged after the check existed, so it needs an evaluation of its own')
+        for number, unit in enumerate(entry.get('units', []), 1):
             found += [f'{commit[:9]}, unit {number}: {text}' for text in unit_findings(unit, titles, archive, todo, said)]
         patterns = [pattern for unit in units for pattern in unit.get('files', [])]
         missed = [path for path in changed(commit) if not any(covers(pattern, path) for pattern in patterns)]
@@ -160,8 +169,19 @@ def self_test():
     assert run({'files': ['a/**'], 'mechanical': 'only moved: git finds every file at 100 % similarity'}) == ([], [])
     assert run({'files': ['a/**'], 'mechanical': 'moved'})[0], 'mechanical without how that was established'
     assert run(units=[good, dict(good)])[0], 'the same answers for two units are a copy'
+
+    def run_with(commit, entry, touched='a/x.cs'):
+        return findings([commit, 'full'], {commit: [touched], 'full': ['a/x.cs']}.get, {'old'},
+                        {'reviews': {'full': {'units': [good]}, commit: entry}, 'backlog_title': 'Backlog'}, titles, archive,
+                        todo)[0]
+
+    assert not run_with('old', {'with': 'full'}), 'an old delivery may share the evaluation that covers its files'
+    assert run_with('new', {'with': 'full'}), 'a later one may not'
+    assert run_with('old', {'with': 'full'}, touched='b/y.cs'), 'a file the shared evaluation does not cover'
+    assert run_with('old', {'with': 'nowhere'}), 'an evaluation that does not exist'
+    assert run_with('old', {'with': 'full', 'units': [good]}), 'both at once'
     print('self-test ok: a commit without an evaluation, a bare "none", a copy, an uncovered file, an unknown concept, '
-          'archive or TODO entry are refused; a full unit, a founded mechanical one and the named backlog pass')
+          'archive or TODO entry and a later commit pointing to an older evaluation are refused; a full unit, a founded mechanical one and the named backlog pass')
     return 0
 
 
