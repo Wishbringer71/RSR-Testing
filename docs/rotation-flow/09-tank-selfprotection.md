@@ -1435,12 +1435,15 @@ Einstellung: „Most in danger of dying first …" (`ByDanger`) — die Heilziel
   Vorausschau liest ihn (mit „Heal ahead of incoming damage" an).
 - *Ein Nascent Glint eines anderen Kriegers* sperrt das Ziel (`TargetStatusProvide`).
 - *Unverwundbare* sind ausgeschlossen (Filter), *Heilung wirkungslos* (`HealingIneffectiveStatus`: Mounted, Fluch des
-  Drachen, Chaoserde; Konzept 07, „Heilziele außerhalb der Gruppe: Figuren, die nur Einzelheilung besiegt“, A516) ebenfalls — in allen vier Zielwahlen. Ausgeschlossen sind damit auch Minderung
-  und Barriere; ob sie unter Fluch des Drachen und Chaoserde wirken, ist unbelegt. Wirken sie, verliert das Ziel sie
-  umsonst, anders als unter `HpRecoveryDown` (*Offen, mit Preis*, TODO,
-  „Urflackern: Ziele unter wirkungsloser Heilung ausgeschlossen“: Konstruktion: unter Fluch des Drachen und Chaoserde
-  Kandidat wie unter `HpRecoveryDown`, nach Gefährdung, nachdem belegt ist, dass die Barriere dort entsteht; Preis: der
-  Heilanteil verfällt an diesem Ziel).
+  Drachen, Chaoserde; Konzept 07, „Heilziele außerhalb der Gruppe: Figuren, die nur Einzelheilung besiegt“, A516) ebenfalls — in allen vier Zielwahlen.
+  - *Minderung und Barriere wirken unter Fluch des Drachen trotzdem:* In einem Mitschnitt vom 09.12.2026 hob Stem the Tide
+    die Barriere eines Verfluchten von 0 auf 7 %; Divine Veil und Radiant Aegis wirkten in anderen Kämpfen ebenso.
+  - *Warum er kein Ziel wird:* Von 72 Trägern in 30 Mitschnitten starb keiner, und nur zwei fielen unter die Schwelle von
+    60 % (9 % und 42 %). Der Heilanteil verfiele an ihm, und Urflackern nähme dem Krieger Urimpuls.
+  - *Wo der Schutz zählt, bekommt er ihn:* Gilt ihm ein Tankbuster, geht die Hilfe an ihn (Abschnitt „Hilfe für das Ziel
+    eines Tankbusters“); dieser Weg fragt nicht nach der Heilung.
+  - *Chaoserde* lässt den Träger mit 1 LP stehen, wenn ein Treffer ihn töten würde (Wirktext 1605); *Mounted* hebt auch
+    andere günstige Wirkungen auf (Wirktext 1420). Dort hilft Urflackern nicht.
 
 **Debuffs:**
 - *Beim Ziel:* Doom zählt als 1 % Gesundheit und steht damit vorn — gegen Verhängnis hilft nur der Heilanteil von

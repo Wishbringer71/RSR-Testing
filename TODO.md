@@ -551,14 +551,6 @@ Ort: Zustand Z1 und Invariante 2 des Tankbuster-Plans, Abwehr ohne Heiler.
 Nächster Schritt: Vorlage an ihn im Loop ausarbeiten (seine Präzisierung zu „alles“ gegen die Rangordnung); dann Code.
 Konzept 09, „Die Zustände je Wirken“.
 
-### Urflackern: Ziele unter wirkungsloser Heilung ausgeschlossen · N
-
-Unter Fluch des Drachen und Chaoserde bekommt ein Mitglied kein Urflackern, obwohl Minderung und Barriere dort wirken
-könnten.
-Ort: Zielfilter von Urflackern, `HealingIneffectiveStatus`.
-Nächster Schritt: am Spiel belegen, ob die Barriere dort entsteht; dann Code.
-Konzept 09, „Krieger: Urimpuls für sich oder Urflackern für andere“.
-
 ### Searing Light: Ausweichen in den Ifrit-Block ohne Anlauf · N
 
 Sind alle Burstphasen von anderen belegt und steht der Beschwörer nicht am Ziel, wartet die Ladung auf den

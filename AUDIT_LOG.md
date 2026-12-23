@@ -41473,6 +41473,12 @@ Die Rücklage der gemeinsam fallenden Gegner (Tablitauren, Lamien) ist ein halbe
 - *Vorhersage:* Die Zeile „kill rule: … must fall with … under your largest hit here“ erscheint nur, wo Rücklage und Treffer so stehen; sie ist deshalb keine Pflichtzeile.
 - *Prüfgrad:* Rechnung am Lauf vom 11.11.2026, Compile; im Spiel nicht beobachtet.
 
+Offen war, ob Minderung und Barriere von Urflackern unter Fluch des Drachen wirken und das Ziel sie umsonst verliert.
+- *Gemessen (30 Mitschnitte):* Sie wirken: Stem the Tide hob die Barriere eines Verfluchten von 0 auf 7 %. Von 72 Trägern des Status 1419 starb keiner; zwei fielen unter 60 %.
+- *Wirktexte:* Chaoserde (1605) endet mit 1 LP statt mit dem Tod, Mounted (1420) hebt günstige Wirkungen auf.
+- *Entscheidung:* kein Code. Der Heilanteil verfiele, und dem Krieger fehlte Urimpuls; für einen Tankbuster auf den Verfluchten geht die Hilfe schon.
+- *Prüfgrad:* Messung und Wirktexte.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
