@@ -109,14 +109,6 @@ Mit einem fremden HoT auf dem Ziel bricht ein Einzelheilzauber auch ab, wenn die
 hebt; es steht dann knapp darüber ohne das Polster der Heilung, gegen den Text der Option. Ort:
 `CancelCastUpdater.ShouldStopHealing`. Nächster Schritt: Bedingung „ohne die fremde Heilung noch Bedarf“, dann Code. Konzept 07, „Einen Heilzauber abbrechen, den andere überflüssig gemacht haben“.
 
-### Burst-Rückhaltung der Tanks vor einem angekündigten Treffer · N
-
-Dunkelritter und Revolverklinge halten Dunkler Bote, Wackeres Herz und Reflexion im Burstfenster auch vor einem
-angekündigten Raidwide, der niemanden in Klasse 1 bringt; die Gruppe nimmt rund 10 % mehr magischen Schaden für einen
-Gewinn im Promillebereich, gegen seine Spielweise. Ort: `HoldAreaDefense`, Burstfenster der beiden Tanks. Nächster
-Schritt: Halten nur ohne angekündigten Treffer, Option für Schaden ab Werk aus, dann Code. Konzept 08, „Was
-die Sperren im Spiel bewirken“.
-
 ### Rückhaltung der Gegner-Debuffs: Deckung des anderen Tanks und der Schadensausteiler nicht gelesen · N
 
 Trägt der andere Tank beim Tankbuster seine große Minderung, Schutzwall oder eine Unverwundbarkeit, oder ein

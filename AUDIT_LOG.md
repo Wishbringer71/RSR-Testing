@@ -40578,6 +40578,25 @@ in keiner Sprache eingepflegt.
   Standardfehler; der Lauf ohne Angabe nutzt denselben Vergleich mit 80 Kämpfen und dauert halb so lang.
 - *Prüfgrad:* Modell; Code des Plugins unverändert.
 
+### A1309 · Rückhaltung für Schaden: der letzte Einschub vor dem Treffer gehört der Abwehr (23.12.2026)
+
+- *Anlass:* TODO-Defekt zu Dunkelritter und Revolverklinge. Die Klasse reicht weiter: Maschinist, Schnitter, Viper,
+  Samurai und Dragoon halten auf dieselbe Weise, und der Pfad, in dem sie halten, öffnet fast nur für einen angekündigten
+  Treffer. Die Rückhaltung verwarf also genau die Treffer, für die die Abwehr da ist.
+- *Messung (zwölf Spuren, Dezember 2026):* 79 Lagen mit offener Flächenabwehr und einer solchen Rückhaltung (Maschinist
+  30, Schnitter 30, Dunkelritter 19); in 20 davon steht „nichts gewählt“ noch in der letzten Sekunde vor dem Treffer,
+  darunter Diamantenstaub (Shinryu, 89 % ungemindert). Die Spur schreibt nur Änderungen; ob in der letzten halben Sekunde
+  noch etwas fiel, ist daraus nicht zu lesen.
+- *Behebung:* Die Rückhaltung hält, solange vor dem Treffer noch ein späterer Einschub frei ist; der letzte gehört der
+  Abwehr. Der Handbefehl wartet nie. Der Vorschlag im TODO – eine Option für Schaden, ab Werk aus – entfällt: Schutz und
+  Einschub vertragen sich. Konzept 08, „Rückhaltung für Schaden: der letzte Einschub gehört der Abwehr“.
+- *Umfang:* 21 Aufrufstellen in sieben Jobs. Die Rückhaltungen, die keinen Einschub für Schaden freihalten, sind
+  unverändert.
+- *Prüfgrad:* Wirkkette am Code, Compile, Prüfskripte, Spurauszählung des Fehlers; im Spiel nicht beobachtet.
+- *Vorhersage:* In keiner Zeile „area defence open“ mit einem BossModReborn-Raidwide in weniger als einer Sekunde steht
+  unter „holding:“ noch eine Schadensrückhaltung von Maschinist, Schnitter, Dunkelritter oder Revolverklinge
+  (`damage-hold-frees-last-weave`). Steht dort eine, hält die Regel zu lange.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

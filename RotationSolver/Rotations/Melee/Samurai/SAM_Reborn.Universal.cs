@@ -44,7 +44,7 @@ public sealed partial class SAM_Reborn : SamuraiRotation
 
 		// A tankbuster cast at us is the one hit Third Eye / Tengentsu exist for. Zanshin's weave yields as above, here
 		// when the samurai or a tank is in danger.
-		if (!HoldSingleDefense(HasZanshinReady, ZanshinHoldRule))
+		if (!HoldSingleDefenseForDamage(HasZanshinReady, ZanshinHoldRule))
 		{
 			if (FeintPvE.CanUse(out act))
 			{

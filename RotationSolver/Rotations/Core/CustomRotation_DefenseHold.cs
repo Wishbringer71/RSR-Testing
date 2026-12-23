@@ -53,6 +53,58 @@ public partial class CustomRotation
 	}
 
 	/// <summary>
+	/// <see cref="HoldAreaDefense"/> for a hold that keeps a weave free for damage: it delays the defence and never drops
+	/// it. It stands only while a later weave is still free before the announced hit; the last one belongs to the defence
+	/// (concept 08, "Rückhaltung für Schaden: der letzte Einschub gehört der Abwehr").
+	/// </summary>
+	/// <param name="wanted">The job rule's own verdict that the defense should wait.</param>
+	/// <param name="rule">What the hold is, in a few words, for the diagnostics window.</param>
+	/// <returns>True while the hold stands.</returns>
+	protected static bool HoldAreaDefenseForDamage(bool wanted, string rule)
+	{
+		if (wanted && !LaterWeaveWithin(DataCenter.AreaDefenseOpenFor))
+		{
+			return Record("area", rule, false, LastWeaveReason);
+		}
+
+		return HoldAreaDefense(wanted, rule);
+	}
+
+	/// <summary>
+	/// <see cref="HoldSingleDefense"/> for a hold that keeps a weave free for damage, with the same limit as
+	/// <see cref="HoldAreaDefenseForDamage"/>. A pull without a tankbuster has no last weave: there the hold yields to
+	/// danger alone.
+	/// </summary>
+	/// <param name="wanted">The job rule's own verdict that the defense should wait.</param>
+	/// <param name="rule">What the hold is, in a few words, for the diagnostics window.</param>
+	/// <returns>True while the hold stands.</returns>
+	protected static bool HoldSingleDefenseForDamage(bool wanted, string rule)
+	{
+		if (wanted && !LaterWeaveWithin(DataCenter.SingleDefenseOpenFor))
+		{
+			return Record("single", rule, false, LastWeaveReason);
+		}
+
+		return HoldSingleDefense(wanted, rule);
+	}
+
+	private const string LastWeaveReason = "the last weave before the announced hit";
+
+	// The next weave opens after the coming GCD: its cast, where it has one, then the measured spacing of two presses, and
+	// that spacing once more for an ability that goes ahead of the defence there. Before the first measurement no later
+	// weave is counted on.
+	private static bool LaterWeaveWithin(float openFor)
+	{
+		if (openFor == float.MaxValue)
+		{
+			return true;
+		}
+
+		var spacing = TankbusterForecast.PressSpacing;
+		return spacing > 0f && openFor > WeaponRemain + (NextGCDAction?.Info.CastTime ?? 0f) + spacing + spacing;
+	}
+
+	/// <summary>
 	/// Whether a strategic hold of a heal the player casts on itself stands; it yields when the
 	/// player is in the critical class. The same universal layer as the defense holds, for the one
 	/// member such a heal can reach.

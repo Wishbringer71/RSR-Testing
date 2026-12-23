@@ -73,7 +73,7 @@ public sealed partial class SAM_Reborn : SamuraiRotation
 
 		// Zanshin's weave comes first - a preference, so on the universal layer: it yields when the party is in danger,
 		// as every strategic hold of a protective action does (concept 08, A409).
-		if (!HoldAreaDefense(HasZanshinReady, ZanshinHoldRule))
+		if (!HoldAreaDefenseForDamage(HasZanshinReady, ZanshinHoldRule))
 		{
 			if (FeintPvE.CanUse(out act))
 			{
@@ -105,7 +105,7 @@ public sealed partial class SAM_Reborn : SamuraiRotation
 		// The threshold is Tengentsu's and Third Eye's, as its text says. Feint protects the party and goes on the
 		// defence paths, for an announced or measured hit, as for every other job; spent here on the samurai's own low
 		// health, it was gone for the next raidwide (A408).
-		if (Player?.GetHealthRatio() <= TengentsuHealth && !HoldSingleDefense(HasZanshinReady, ZanshinHoldRule))
+		if (Player?.GetHealthRatio() <= TengentsuHealth && !HoldSingleDefenseForDamage(HasZanshinReady, ZanshinHoldRule))
 		{
 			if (TengentsuPvE.CanUse(out act))
 			{

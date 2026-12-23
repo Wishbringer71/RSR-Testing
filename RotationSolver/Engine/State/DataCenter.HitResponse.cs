@@ -23,6 +23,88 @@ namespace RotationSolver.Engine.State;
 
 internal static partial class DataCenter
 {
+	private static readonly FrameCached<float> _areaDefenseOpenFor = new(FindAreaDefenseOpenFor);
+	private static readonly FrameCached<float> _singleDefenseOpenFor = new(FindSingleDefenseOpenFor);
+
+	/// <summary>
+	/// Seconds the area defence still stays open for the earliest announced hit (concept 08, "Rückhaltung für Schaden: der
+	/// letzte Einschub gehört der Abwehr"): zero where the time of the hit is unknown or the player asked for the defence
+	/// himself, <see cref="float.MaxValue"/> while it does not stand open.
+	/// </summary>
+	internal static float AreaDefenseOpenFor => _areaDefenseOpenFor.Value;
+
+	/// <summary>
+	/// The same for the single-target defence; <see cref="float.MaxValue"/> also where only a pull or an attack on a player
+	/// without a living healer opens it, which has no moment it is for.
+	/// </summary>
+	internal static float SingleDefenseOpenFor => _singleDefenseOpenFor.Value;
+
+	private static float FindAreaDefenseOpenFor()
+	{
+		if (!MergedStatus.HasFlag(AutoStatus.DefenseArea))
+		{
+			return float.MaxValue;
+		}
+
+		// A marker names no time.
+		if (CommandStatus.HasFlag(AutoStatus.DefenseArea) || IsCastingAreaVfx())
+		{
+			return 0f;
+		}
+
+		var predicted = Service.Config.UseBmrTimeline && BMRNextRaidwideIn > 0f
+			&& BMRNextRaidwideIn <= Service.Config.BMRRaidwideMitWindow;
+		var open = predicted ? PressDeadline(BMRNextRaidwideIn) : float.MaxValue;
+		var casters = AreaCasters;
+		for (var i = 0; casters != null && i < casters.Count; i++)
+		{
+			var h = casters[i];
+			if (h != null && h.IsValid() && h.IsCasting && OtherConfiguration.HostileCastingArea.Contains(h.CastActionId))
+			{
+				open = Math.Min(open, CastWindowLeft(h, predicted || h.IsCastInterruptible));
+			}
+		}
+
+		return open == float.MaxValue ? 0f : open;
+	}
+
+	private static float FindSingleDefenseOpenFor()
+	{
+		if (!MergedStatus.HasFlag(AutoStatus.DefenseSingle))
+		{
+			return float.MaxValue;
+		}
+
+		if (CommandStatus.HasFlag(AutoStatus.DefenseSingle) || IsCastingTankVfx() || IsTankbusterVfxOnPlayer())
+		{
+			return 0f;
+		}
+
+		var predicted = BMRTankbusterImminent;
+		var open = predicted ? PressDeadline(BMRNextTankbusterIn) : float.MaxValue;
+		var casters = AreaCasters;
+		for (var i = 0; casters != null && i < casters.Count; i++)
+		{
+			var h = casters[i];
+			if (h != null && h.IsValid() && h.IsCasting && IsCastingTankbuster(h))
+			{
+				open = Math.Min(open, CastWindowLeft(h, predicted));
+			}
+		}
+
+		return open < float.MaxValue || TankPullOnPlayer || UnhealedUnderAttack ? open : 0f;
+	}
+
+	// The cast recognition lets go one GCD before the cast ends (IsHostileCastingBase). Beside a prediction, or for a large
+	// interruptible cast, the defence stays open until a press no longer arrives in time.
+	private static float CastWindowLeft(IBattleChara caster, bool untilHit)
+	{
+		var left = caster.TotalCastTime - caster.CurrentCastTime;
+		return untilHit ? PressDeadline(left) : Math.Max(0f, left - DefaultGCDTotal);
+	}
+
+	private static float PressDeadline(float hitIn) => Math.Max(0f, hitIn - Math.Max(0f, TankbusterForecast.RoundTrip));
+
 	/// <summary>
 	/// Whether to heal before the announced area hit lands: it would leave an unprotected member in the critical
 	/// class (<see cref="AnnouncedHitDropsUnprotectedBelow"/> at <c>HealthForDyingTanks</c>), and that member has

@@ -216,6 +216,7 @@ Rückhaltung ein Job überhaupt kennt, bleibt seine Sonderregel.** Gebaut in
 | Stufe | Regel | Warum hier |
 |---|---|---|
 | alle | **Schranke:** Eine Rückhaltung weicht bei Gefährdungsklasse 1 (`ObjectHelper.IsInCriticalClass`: ungeschützt, vorausgerechnete effektive Gesundheit auf oder unter `HealthForDyingTanks`, Konzept 07, „Gefährdungsklassen statt einer Kette von Kurzschlüssen“). Flächenabwehr: irgendein lebendes Mitglied dort, oder der angekündigte, gemessene Flächentreffer brächte ein ungeschütztes dorthin. Einzelabwehr: der Spieler selbst oder ein Tank dort | Konzept 09 verlangt es für den Tank („Rangordnung“: „Jede Rückhaltung wird erst geprüft, wenn Stufe 1 gesichert ist.“); der Grund gilt für jede Rolle |
+| alle | **Eine Rückhaltung für Schaden verschiebt die Abwehr, sie streicht sie nicht** (`HoldAreaDefenseForDamage`, `HoldSingleDefenseForDamage`, A1309): Sie hält nur, solange vor dem angekündigten Treffer noch ein späterer Einschub frei ist; im letzten Einschub geht die Abwehr vor. Der Handbefehl des Spielers wartet nie. Einzelheiten: „Rückhaltung für Schaden: der letzte Einschub gehört der Abwehr“ | die Abwehrpfade öffnen fast nur für einen angekündigten Treffer; eine Rückhaltung ohne diese Grenze verwirft genau ihn. Gilt für Tanks und Schadensausteiler gleich |
 | alle | **Kein Heiler lebt** (`DataCenter.AnyLivingHealer`, A361): Die Einzelabwehr öffnet, sobald ein Gegner den Spieler angreift; eine Minderung auf ihn geht, sobald sie bis zum nächsten fälligen Tankbuster wieder bereit ist; Pull-Rückhaltung, Staffel und die Reserve des Tankbuster-Plans entfallen (Abschnitt „Ohne Heiler: den eigenen Tod hinauszögern“; für den Tank Konzept 09, „Ohne Heiler: der Tank“). Option „Without a living healer, spend your defence to stay alive longer“, ab Werk an | ohne Heilung bleibt jeder Treffer; was eine Rückhaltung spart, setzt eine Heilung voraus, die nicht kommt – das gilt für jeden, der angegriffen wird |
 | alle | **Streckungsbaustein:** Nach einer Auslöseraktion ruht die übrige eigene Abwehr, bis die Wirkung laut Wirktext ausläuft (die Dauer, die zur Minderung gehört), gezählt ab dem Einsatz laut Aktionsprotokoll. In der Flächenabwehr endet sie früher, sobald die Wirkung beim Spieler fehlt: ein positiver Status vom Namen der Aktion, einen GCD nach dem Druck (eine verbrauchte Barriere, Glockenspiel nach dem zweiten Druck; A340); Reflexion liegt auf dem Gegner und behält ihre Dauer. In der Einzelabwehr gilt sie je Ziel (A440): Gefragt wird, nachdem die Abwehr ihr Ziel gewählt hat, und sie hält nur, solange dieses Ziel die Wirkung trägt, ebenso am Status vom Namen der Aktion gelesen; einen GCD nach dem Druck, bevor der Status sichtbar sein kann, und für einen Auslöser ohne solchen Status hält sie für jedes Ziel, weil das Aktionsprotokoll kein Ziel führt. Hält der Auslöser noch eine Ladung (gelesen an seiner Wiederaufladegruppe, nicht am Knopf), streckt er nicht | ein Mechanismus für Weißmagier und Astrologe statt je Job mit festen Zahlen. Je Ziel, weil ohne Ziel gefragt nach Göttlichem Segen auf den einen Tank Wasserschleier auch für den anderen Tank desselben Tankbusters wartet („Bittere Ernte“, Zoraal Ja, A419): Die Zielwahl gibt bei zwei Zielen dem weniger geschützten den Vorrang (`LeastProtected`, der Segen zählt als Barriere), die Streckung hielte ihn zurück |
 | Heiler | **Keine Ladung an der Grenze** (`TryChargedBarrierAtCap`, A376): Eine Einzelbarriere mit Ladungen, die an ihrer letzten Ladung steht, geht auf das Mitglied, das ein Gegner angreift, wo keine ihrer Barrieren liegt – Göttlicher Segen (Weißmagier), Celestial Intersection (Astrologe). An der Grenze ruht die Wiederaufladung; die Treffer auf den Angegriffenen verbrauchen die Barriere. Die übrige Ladung gehört der Abwehr: Die Einzelabwehr fragt beide mit `usedUp`, die Einzelheilung des Weißmagiers nicht (A419) – sonst stünde der Segen nach jeder Ausgabe an der Grenze für einen Tankbuster gesperrt, bis er wieder voll ist. Keine Streckung auf dieser Stufe: nur Weißmagier und Astrologe strecken, Gelehrter und Weiser nicht. *Im Kampf:* eine Barriere von 500 Potenz mehr je 30 s, solange der Tank angegriffen wird; die zweite Ladung bleibt für die Gefahr, und weil ein Auslöser mit einer Ladung zurück nicht streckt, hält die Barriere den Wasserschleier für einen Tankbuster danach nicht zurück. Ohne die Regel ruhten beide Ladungen, solange niemand in Gefahr steht, und die Wiederaufladung stünde still. The Balance (White Mage Basic Guide): „Try to not let this overcap on charges - you're almost always guaranteed to get value out of this just slapping it on the tank for autos." | Die Ladungsregel gilt für jeden Heiler mit einer solchen Barriere, und Gelehrter und Weiser haben keine. Sie verträgt sich mit der Streckung, weil ein Auslöser mit einer Ladung zurück nicht streckt. Ob Gelehrter und Weiser strecken, ist nicht entschieden: „ohne belegten Nutzen“ gilt für die Streckung des Weißmagiers ebenso und trennt nicht. *Offen, mit Preis* (TODO, „Streckung: Gelehrter und Weiser“): Konstruktion: dieselbe Streckung mit ihren Auslösern und Wirkdauern; Preis: Ein Werkzeug mit 30 s Abklingzeit (Sacred Soil, Kerachole), das hinter einer Streckung wartet, verliert Einsätze, wenn die Treffer dichter kommen als die Streckung |
@@ -308,20 +309,13 @@ Nicht-Heiler-Einstellungen.
   - Der Zweck ist Schaden in den 20 s der Gruppenbuffs. Größenordnung (Überschlag, nicht gemessen):
     rund 0,3 % des Dunkelritter-Schadens je zwei Minuten, falls ein Edge of Shadow dadurch aus den
     Buffs fällt.
-  - Gegen seine Spielweise gewogen: Diese Rückhaltung hält Dunkler Bote (5 % physisch, 10 % magisch, 15 s, Abklingzeit
-    90 s), Wackeres Herz und Reflexion auch vor einem angekündigten Raidwide, solange er niemanden in Klasse 1 brächte –
-    die Gruppe nimmt dann rund 10 % mehr magischen Schaden für einen Gewinn im Promillebereich. Aus demselben Grund
-    steht die Burst-Einstellung von Barde, Pictomancer und Tänzer ab Werk aus (Absatz „Barde, Pictomancer, Tänzer“); die
-    Begründung trennt die Fälle nicht. *Offen, mit Preis* (TODO,
-    „Burst-Rückhaltung der Tanks vor einem angekündigten Treffer“): Konstruktion: Dunkelritter und Revolverklinge halten
-    ihre Gruppenminderungen im Burstfenster nur ohne angekündigten oder gemessenen Flächentreffer, eine Option für
-    Schaden ab Werk aus; Preis: rund 0,3 % Schaden des Dunkelritters je zwei Minuten, wenn ein Raidwide ins Fenster
-    fällt [Schätzung: Überschlag im Punkt „Der Zweck ist Schaden in den 20 s der Gruppenbuffs“, für die Revolverklinge
-    ungerechnet].
+  - Die Rückhaltung verschiebt Dunkler Bote, Wackeres Herz und Reflexion innerhalb des Fensters, das der angekündigte
+    Raidwide lässt, und gibt den letzten Einschub davor frei (Abschnitt „Rückhaltung für Schaden: der letzte Einschub
+    gehört der Abwehr“).
 - **Zusammenspiel mit anderen Klassen:**
   - Keine Sonderregel liest eine andere Klasse.
-  - Mit Dunkelritter und Revolverklinge, beide mit RSR, gibt im gemeinsamen Burst keiner der beiden
-    Tanks Gruppenminderung, außer die Schranke greift.
+  - Mit Dunkelritter und Revolverklinge, beide mit RSR, geben im gemeinsamen Burst beide ihre Gruppenminderung im
+    letzten Einschub vor dem Treffer.
   - Zwei Heiler mit RSR antworten auf dasselbe Signal im selben Moment. Die Streckung verteilt nur die eigenen Mittel
     über die Zeit; eine fremde Gruppenminderung anderer Familie (Sacred Soil, Kerachole neben Linderung) löst sie nicht
     aus, gleich ob ein Mensch oder RSR sie legte. Preis: In einer Gruppe mit zwei Heilern fallen beide Heilerminderungen
@@ -329,6 +323,61 @@ Nicht-Heiler-Einstellungen.
     Preis* (TODO, „Streckung: fremde Gruppenminderung anderer Familie“): Konstruktion: Eine gemessene fremde
     Gruppenminderung auf dem Spieler gilt für die eigene Streckung wie eine eigene; Preis: Liegt die fremde nur kurz,
     kommt die eigene einen Treffer zu spät, den die Schranke nicht fängt.
+
+### Rückhaltung für Schaden: der letzte Einschub gehört der Abwehr
+
+**Eine Rückhaltung, die einen Einschub für Schaden freihält, verschiebt die Abwehr bis zum letzten Einschub vor dem
+angekündigten Treffer und gibt sie dort frei.** Sie gilt für Dunkelritter, Revolverklinge, Maschinist, Dragoon, Viper,
+Schnitter und Samurai (Tabelle „Die Sonderregeln je Job“).
+
+*Der Fehler davor:* Die Flächenabwehr öffnet nur für einen angekündigten Treffer (`AutoStatus.DefenseArea`), die
+Einzelabwehr für einen Tankbuster, einen Pull oder ohne lebenden Heiler. Eine Rückhaltung, die in diesem Pfad ohne Blick
+auf den Treffer hält, verwirft damit fast nur angekündigte Treffer. In zwölf Spuren aus dem Dezember 2026 stand die
+Flächenabwehr in 79 Lagen offen, während eine solche Rückhaltung hielt: Maschinist 30, Schnitter 30, Dunkelritter 19.
+In 20 davon stand noch in der letzten Sekunde vor dem Treffer „nichts gewählt“ in der Spur, darunter Diamantenstaub von
+Shinryu mit 89 % ungeminderter Gesundheit, während der Maschinist Taktiker für Wildfire zurückhielt. Seine Rückhaltung
+stand auch dann, wenn Wildfire nur bereit war, also außerhalb jedes Schadensfensters.
+
+*Die Regel:*
+- **Wie lange der Pfad noch offen steht,** sagt der früheste angekündigte Treffer: bei einem Zauber der Rest seiner
+  Wirkzeit abzüglich eines GCD, weil die Erkennung dort schließt (`IsHostileCastingBase`); bei einer Vorhersage von
+  BossModReborn und bei einem großen unterbrechbaren Zauber bis zum Zeitpunkt des Treffers abzüglich der gemessenen
+  Laufzeit eines Drucks zum Server. Ein Marker nennt keinen Zeitpunkt: Der Pfad gilt als gleich zu Ende.
+- **Wann der nächste Einschub kommt:** nach dem nächsten GCD, dazu dessen Wirkzeit, wo er eine hat, und zweimal der
+  gemessene Abstand zweier Drucke (`TankbusterForecast.PressSpacing`) – einmal für den GCD selbst, einmal für eine
+  Fähigkeit, die der Abwehr dort zuvorkommt. Vor der ersten Messung wartet die Abwehr nicht.
+- Reicht die offene Zeit nicht bis dahin, ist der jetzige Einschub der letzte, und die Abwehr geht vor. Sonst geht der
+  Schaden zuerst.
+- Ein Pull ohne Tankbuster hat keinen letzten Einschub; dort hält die Rückhaltung wie zuvor und weicht der Schranke.
+- Der Handbefehl für Flächen- oder Einzelabwehr wartet nie auf Schaden.
+- Die Schranke (Gefährdungsklasse 1) gilt daneben weiter und öffnet früher.
+
+*Im Kampf:* Bei fünf Sekunden Vorwarnung (Voreinstellung „Area mitigation lead time“) gehen zuerst die Schadensfähigkeiten, und
+Reflexion, Dunkler Bote, Wackeres Herz, Taktiker, Zerlegen oder Zermürben fallen ein bis zwei GCDs später, immer vor dem
+Treffer. Bei einem Zauber öffnet der Pfad einen GCD lang; steht er zu Beginn eines GCD offen, geht die Abwehr sofort,
+in dessen zweiter Hälfte wartet sie auf den nächsten.
+
+*Abwägung:*
+
+| Option | Stärke | Schwäche |
+|---|---|---|
+| Nullvariante: halten, bis jemand in Gefährdungsklasse 1 käme | Schaden im Promillebereich (Überschlag beim Dunkelritter) | jeder überlebbare Raidwide im Burst trifft ungemindert; was danach folgt, trifft eine geschwächte Gruppe |
+| Rückhaltungen streichen | die Abwehr geht im ersten Einschub | Schaden verliert den Einschub auch dort, wo danach noch einer frei war |
+| Option für Schaden, ab Werk aus | überlässt die Wahl dem Spieler | eine Wahl mit einem Preis auf jeder Seite, die es nicht braucht |
+| **letzter Einschub gehört der Abwehr** (gewählt) | Schutz wie ohne Rückhaltung; der Schaden behält jeden Einschub, neben dem ein zweiter frei ist; die Minderung beginnt näher am Treffer und deckt mehr von dem, was danach kommt | verschiebt BossModReborn die Vorhersage nach vorn, während die Abwehr wartet, fehlt sie bei diesem Treffer – vorher fehlte sie bei jedem |
+
+*Falsifikation:*
+- *Kein Defekt, weil die Schranke greift:* widerlegt, sie fragt nach Gefährdungsklasse 1, und in 20 Lagen fiel bis in
+  die letzte Sekunde nichts.
+- *Der spätere Einschub kommt nicht:* Ohne Ziel in Reichweite läuft kein GCD, jeder Moment ist ein Einschub, und die
+  Rechnung endet bei zwei Druckabständen vor Schluss. Wer nach dem Einschub betäubt wird, verliert die Abwehr; das trifft
+  auch die Fassung ohne Rückhaltung, wenn sie den Druck nicht mehr absetzt.
+- *Ausgeliefert, und nichts ändert sich:* Die Spur nennt die Rückhaltungen in „holding:“; nach der Änderung steht dort
+  keine von ihnen mehr in der letzten Sekunde vor einem angekündigten Treffer (Vorhersage zu A1309).
+
+*Ausgenommen:* Rückhaltungen, die keinen Einschub für Schaden freihalten – die Streckungen, die wartende Barriere des
+Dunkelritters (Konzept 10), Abschütteln (Konzept 09), die große Abwehr im Pull –, und die Burst-Einstellung von Barde,
+Pictomancer und Tänzer, deren Text ohne Ausnahme gilt.
 
 ### Warum die Schranke so misst
 
@@ -400,7 +449,7 @@ wahrscheinlich ist. Die Regeln dieses Konzepts messen das so:
 | Einzelabwehr (`AutoStatus.DefenseSingle`) | ein Zauber auf einen Tank (Tankbuster), ein Tankbuster-Marker auf einem Mitglied der Gruppe – beim Tank auch auf dem anderen Tank, dem seine Hilfe gilt (Konzept 09, „Hilfe für das Ziel eines Tankbusters", A328) – oder ein BossMod-Tankbuster im Fenster; beim Heiler für einen unbekannten Zauber nur, wenn der Wirkende der einzige Angreifer seines Ziels oder ein Boss ist (Konzept 09, „Wann die Einzelabwehr der Heiler öffnet“) |
 | Heilung vor dem angekündigten Treffer | ein angekündigter, gemessener Treffer brächte ein ungeschütztes Mitglied mit fehlender Gesundheit in Gefährdungsklasse 1 — dieselbe Linie wie die Schranke |
 | Schranke der Rückhaltungen | Gefährdungsklasse 1 jetzt, oder ein angekündigter, gemessener Treffer brächte ein ungeschütztes Mitglied dorthin |
-| Burst-Rückhaltungen („Die Sonderregeln je Job“) | keine eigene: Sie halten ohne Blick auf die Wahrscheinlichkeit und weichen nur der Schranke |
+| Rückhaltungen für Schaden („Die Sonderregeln je Job“) | der angekündigte Treffer selbst: Sie halten, solange vor ihm noch ein späterer Einschub frei ist, und weichen im letzten; ohne bekannten Zeitpunkt (Marker) sofort |
 | Streckung | nach einer Minderung (Linderung, Vollkommener Ablass, Collective Unconscious): sie liegt noch – in der Einzelabwehr auf dem gewählten Ziel – und trägt den nächsten Treffer, bis sie ausläuft oder verbraucht ist. Nach einer reaktiven Heilung (Glockenspiel, Macrocosmos): der nächste Treffer trifft voll, die Heilung folgt (Glockenspiel mit dem Treffer, Macrocosmos beim Ablauf oder mit Microcosmos); zulässig nach Vorgabe 2, solange die Heilung reicht, gemessen an der Schranke. Preis: ein Treffer zwischen Schaden und Rückheilung ohne Minderung |
 | Kanalsperre (Paladin, Astrologe) | der angekündigte Treffer steht noch aus (`DataCenter.AreaHitPending`); danach löst sie (Konzept 01, PLD, „Passage of Arms hält bis zum angekündigten Treffer“, und AST, „Collective Unconscious ohne Sperre ab Werk“) |
 

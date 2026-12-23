@@ -107,15 +107,15 @@ public sealed partial class GNB_Reborn : GunbreakerRotation
 	protected override bool DefenseAreaAbility(IAction nextGCD, out IAction? act)
 	{
 		// Gunbreaker special rules: the weave before the No Mercy opener and the No Mercy window keep
-		// their slots for damage. On the universal layer, so both yield when the party is in danger
-		// (concept 08, "Die Abwehrsperren").
-		if (HoldAreaDefense(nextGCD.IsTheSameTo(false, (ActionID)GnashingFangPvE.ID) && !NoMercyPvE.Cooldown.IsCoolingDown,
+		// their slots for damage while a later weave is free before the hit; both yield when the party is in danger
+		// (concept 08, "Rückhaltung für Schaden: der letzte Einschub gehört der Abwehr").
+		if (HoldAreaDefenseForDamage(nextGCD.IsTheSameTo(false, (ActionID)GnashingFangPvE.ID) && !NoMercyPvE.Cooldown.IsCoolingDown,
 			"Gunbreaker: No Mercy opener next"))
 		{
 			return base.DefenseAreaAbility(nextGCD, out act);
 		}
 
-		var noMercyHold = HoldAreaDefense(HasNoMercy, "Gunbreaker: No Mercy window");
+		var noMercyHold = HoldAreaDefenseForDamage(HasNoMercy, "Gunbreaker: No Mercy window");
 
 		// Tanks' stage: Reprisal and the party tool take turns over a run of area attacks (concept 09, rule 9).
 		noMercyHold |= TankAreaDefenseStretched(HeartOfLightPvE);
@@ -143,9 +143,9 @@ public sealed partial class GNB_Reborn : GunbreakerRotation
 	[RotationDesc(ActionID.HeartOfStonePvE, ActionID.NebulaPvE, ActionID.RampartPvE, ActionID.CamouflagePvE, ActionID.ReprisalPvE)]
 	protected override bool DefenseSingleAbility(IAction nextGCD, out IAction? act)
 	{
-		// The same opener hold for the tank's own defence; on the universal layer it yields when the
-		// tank itself, the player or another tank is in the critical class.
-		if (HoldSingleDefense(nextGCD.IsTheSameTo(false, (ActionID)GnashingFangPvE.ID) && !NoMercyPvE.Cooldown.IsCoolingDown,
+		// The same opener hold for the tank's own defence; it yields in the last weave before a tankbuster, and when the
+		// player or another tank is in the critical class.
+		if (HoldSingleDefenseForDamage(nextGCD.IsTheSameTo(false, (ActionID)GnashingFangPvE.ID) && !NoMercyPvE.Cooldown.IsCoolingDown,
 			"Gunbreaker: No Mercy opener next"))
 		{
 			return base.DefenseSingleAbility(nextGCD, out act);

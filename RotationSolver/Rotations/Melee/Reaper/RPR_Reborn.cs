@@ -135,14 +135,14 @@ public sealed class RPR_Reborn : ReaperRotation
 		// slots come round only once per resource cycle - a Reaper special rule on the universal layer,
 		// so it gives way when the party is in danger (A409).
 		if (EnoughWeaveTime
-			&& !HoldAreaDefense(GluttonyPvE.CanUse(out _, skipAoeCheck: true) || EnshroudPvE.CanUse(out _), ResourceSlotHoldRule)
+			&& !HoldAreaDefenseForDamage(GluttonyPvE.CanUse(out _, skipAoeCheck: true) || EnshroudPvE.CanUse(out _), ResourceSlotHoldRule)
 			&& ShouldSustainMitigationDebuff(StatusID.Feint)
 			&& FeintPvE.CanUse(out act, skipStatusProvideCheck: true))
 		{
 			return true;
 		}
 
-		if (!HoldAreaDefense(!NotInActiveCombo, ComboHoldRule) && FeintPvE.CanUse(out act))
+		if (!HoldAreaDefenseForDamage(!NotInActiveCombo, ComboHoldRule) && FeintPvE.CanUse(out act))
 		{
 			return true;
 		}
@@ -153,7 +153,7 @@ public sealed class RPR_Reborn : ReaperRotation
 	[RotationDesc(ActionID.ArcaneCrestPvE, ActionID.FeintPvE)]
 	protected override bool DefenseSingleAbility(IAction nextGCD, out IAction? act)
 	{
-		var comboHold = HoldSingleDefense(!NotInActiveCombo, ComboHoldRule);
+		var comboHold = HoldSingleDefenseForDamage(!NotInActiveCombo, ComboHoldRule);
 		if (!comboHold && ArcaneCrestPvE.CanUse(out act))
 		{
 			return true;
@@ -162,7 +162,7 @@ public sealed class RPR_Reborn : ReaperRotation
 		// EnoughWeaveTime is a clip-risk check; the Gluttony/Enshroud slot-guard is a hold on the universal layer and
 		// gives way when the reaper or a tank is in the critical class (A409).
 		if (EnoughWeaveTime
-			&& !HoldSingleDefense(GluttonyPvE.CanUse(out _, skipAoeCheck: true) || EnshroudPvE.CanUse(out _), ResourceSlotHoldRule)
+			&& !HoldSingleDefenseForDamage(GluttonyPvE.CanUse(out _, skipAoeCheck: true) || EnshroudPvE.CanUse(out _), ResourceSlotHoldRule)
 			&& ShouldSustainMitigationDebuff(StatusID.Feint)
 			&& FeintPvE.CanUse(out act, skipStatusProvideCheck: true))
 		{

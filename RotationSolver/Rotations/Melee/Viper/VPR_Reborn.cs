@@ -248,14 +248,14 @@ public sealed partial class VPR_Reborn : ViperRotation
 		// during burst only, since that one weave slot carries real burst-alignment cost - a Viper
 		// special rule on the universal layer, so it gives way when the party is in danger.
 		if (EnoughWeaveTime
-			&& !HoldAreaDefense(IsBurst && SerpentsIrePvE.CanUse(out _), "Viper: Serpent's Ire slot in burst")
+			&& !HoldAreaDefenseForDamage(IsBurst && SerpentsIrePvE.CanUse(out _), "Viper: Serpent's Ire slot in burst")
 			&& ShouldSustainMitigationDebuff(StatusID.Feint)
 			&& FeintPvE.CanUse(out act, skipStatusProvideCheck: true))
 		{
 			return true;
 		}
 
-		if (!HoldAreaDefense(!NoAbilityReady, FollowUpHoldRule) && FeintPvE.CanUse(out act))
+		if (!HoldAreaDefenseForDamage(!NoAbilityReady, FollowUpHoldRule) && FeintPvE.CanUse(out act))
 		{
 			return true;
 		}

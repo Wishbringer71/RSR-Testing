@@ -178,7 +178,7 @@ public sealed class MCH_Reborn : MachinistRotation
 	protected override bool DefenseAreaAbility(IAction nextGCD, out IAction? act)
 	{
 		if ((!MultiTact || (MultiTact && NumberOfAllHostilesInMaxRange > 1))
-			&& !HoldAreaDefense(IsOverheated || BurstWeaveSlotContested, "Machinist: Overheat or burst weave slot")
+			&& !HoldAreaDefenseForDamage(IsOverheated || BurstWeaveSlotContested, "Machinist: Overheat or burst weave slot")
 			&& BMRShouldRefreshBefore(BMRRaidwideIn, TacticianPvE)
 			&& TacticianPvE.CanUse(out act, skipStatusProvideCheck: true))
 		{
@@ -188,7 +188,7 @@ public sealed class MCH_Reborn : MachinistRotation
 		// Machinist special rule: Overheat, Wildfire and Full Metal Field keep their weave slots for
 		// damage. On the universal layer, so it yields when the party is in danger (concept 08,
 		// "Die Abwehrsperren").
-		if (HoldAreaDefense(IsOverheated || HasWildfire || HasFullMetalMachinist || (WildfirePvE.EnoughLevel && WildfirePvE.Cooldown.HasOneCharge),
+		if (HoldAreaDefenseForDamage(IsOverheated || HasWildfire || HasFullMetalMachinist || (WildfirePvE.EnoughLevel && WildfirePvE.Cooldown.HasOneCharge),
 			"Machinist: Overheat or Wildfire window"))
 		{
 			return base.DefenseAreaAbility(nextGCD, out act);
@@ -219,7 +219,7 @@ public sealed class MCH_Reborn : MachinistRotation
 	protected override bool DefenseSingleAbility(IAction nextGCD, out IAction? act)
 	{
 		if ((!MultiTact || (MultiTact && NumberOfAllHostilesInMaxRange > 1))
-			&& !HoldSingleDefense(IsOverheated || BurstWeaveSlotContested, "Machinist: Overheat or burst weave slot")
+			&& !HoldSingleDefenseForDamage(IsOverheated || BurstWeaveSlotContested, "Machinist: Overheat or burst weave slot")
 			&& BMRShouldRefreshBefore(BMRTankbusterIn, TacticianPvE)
 			&& TacticianPvE.CanUse(out act, skipStatusProvideCheck: true))
 		{
@@ -228,7 +228,7 @@ public sealed class MCH_Reborn : MachinistRotation
 
 		// A tankbuster actually cast at us, with no BMR to time it: the 10% is the only lever there is.
 		if ((!MultiTact || (MultiTact && NumberOfAllHostilesInMaxRange > 1))
-			&& !HoldSingleDefense(IsOverheated || BurstWeaveSlotContested, "Machinist: Overheat or burst weave slot")
+			&& !HoldSingleDefenseForDamage(IsOverheated || BurstWeaveSlotContested, "Machinist: Overheat or burst weave slot")
 			&& TacticianPvE.CanUse(out act))
 		{
 			return true;

@@ -432,3 +432,7 @@ What this release changes in the fight. For the whole distance from upstream, se
 - **Ground-targeted attacks on a large enemy** at the edge of the range are placed where they still hit, instead of being refused by the game over and over (Blue Mage: Feather Rain, Eruption).
 - **Delubrum Reginae (Savage):** the duty rotation now loads there.
 - **Saved gauge no longer dies with the boss.** When the burst a gauge is saved for only comes back after the last boss falls, the gauge now goes at once: Shroud, Serpent Offerings, Soul Voice, Esprit and feathers, cartridges, Blood, Heat, Kenki, Ninki, the astrologian's cards and Lord of Crowns, and Comet in Black. The black mage spends its Polyglot in the last GCDs. This holds in trials, eight-player raids and at the last boss of a dungeon; at any other boss the gauge is kept for the next pack.
+**Mitigation held back for damage now goes out before the hit.** Dark Knight, Gunbreaker, Machinist, Reaper, Viper,
+Samurai and Dragoon kept weaves free for their burst and skipped Reprisal, Dark Missionary, Heart of Light, Tactician,
+Dismantle or Feint for an announced hit altogether. They now wait only while a later weave is still free before it; the
+last one belongs to the mitigation. A defence you ask for by command never waits.

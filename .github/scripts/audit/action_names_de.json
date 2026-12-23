@@ -1765,6 +1765,13 @@
       "source": "game data, xivapi v2 Action 3542 language=de, 2026-12-18"
     },
     {
+      "de": "Zerlegen",
+      "en": "Dismantle",
+      "identifier": "DismantlePvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 2887 language=de, 2026-12-23"
+    },
+    {
       "de": "Taktiker",
       "en": "Tactician",
       "identifier": "TacticianPvE",

@@ -15,6 +15,12 @@ are not reconstructed here.
 
 ## Unreleased
 
+### Added in RotationSolver: `HoldAreaDefenseForDamage`, `HoldSingleDefenseForDamage`
+
+Both on `CustomRotation`, beside `HoldAreaDefense` and `HoldSingleDefense`, for a hold that keeps a weave free for damage:
+it stands only while a later weave is still free before the announced hit and leaves the last one to the defence. The older
+two are unchanged and stay right for a hold that is about the defence itself, such as spreading it over several hits.
+
 ### Added in RotationSolver: `Phrase`; changed: the reasons of the Crucible and Masked Carnivale windows
 
 `RotationSolver.Engine.Localization.Phrase` is a text for two readers: `ToString()` gives it in English for the log,

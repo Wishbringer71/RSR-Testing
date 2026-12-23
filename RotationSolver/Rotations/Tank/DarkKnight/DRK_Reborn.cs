@@ -180,9 +180,10 @@ public sealed partial class DRK_Reborn : DarkKnightRotation
 			}
 		}
 
-		// Dark knight special rule: the burst window keeps its weave slots and MP for damage. On the
-		// universal layer, so it yields when the party is in danger (concept 08, "Die Abwehrsperren").
-		var burstHold = HoldAreaDefense(InTwoMIsBurst, "Dark Knight: burst window");
+		// Dark knight special rule: the burst window keeps its weave slots for damage while a later weave is free before the
+		// hit; it yields when the party is in danger (concept 08, "Rückhaltung für Schaden: der letzte Einschub gehört der
+		// Abwehr").
+		var burstHold = HoldAreaDefenseForDamage(InTwoMIsBurst, "Dark Knight: burst window");
 
 		// Tanks' stage: Reprisal and the party tool take turns over a run of area attacks (concept 09, rule 9); Oblation
 		// and The Blackest Night are no party tools and stay out of it.
