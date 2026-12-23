@@ -1547,6 +1547,13 @@ die Regel für alle Jobs. Konzept 03, „Pause im Kampf“, *Zuschlagen können*
 
 Ohne Wirkung im Kampf oder bewusst eingegangen; je Kosten und Auflösungsbedingung.
 
+### Fristen im Kampf laufen nach der Ortszeit des Rechners · N, U
+Beide, Upstream und Fork, messen Dauern mit `DateTime.Now`. Stellt Windows im Herbst um 3 Uhr zurück, während du kämpfst,
+gelten Sperren und „gerade benutzt“ bis zu einer Stunde zu lange. *Kosten der Behebung:* jede Stelle zugleich umstellen
+und die alte Form im Build sperren – eine übersehene Mischung wäre ganzjährig um ein bis zwei Stunden falsch –, dazu jede
+Stelle in Upstreams Dateien, die jeder Merge wieder berührt. *Auflösung:* wenn Upstream seine Stellen umstellt (begonnen
+mit 5c0ae7580), im selben Zug alle des Forks. *Konzept:* 24.
+
 ### D3: ein englischer Eigenname in deutscher Prosa macht ein Zitat „deutsch“
 `check_doc_currency.py` zählt ein Zitat als deutsch, wenn die Hälfte seiner Wörter in deutscher Prosa der Dokumente
 und nicht im Code steht. Steht ein Spielname wie „Shinryu's Domain“ ohne Anführungszeichen in einem Konzept, gilt das
@@ -1591,7 +1598,7 @@ den Spieldaten des Gebiets. *Konzept:* 03, „Inhalt eines Gebiets".
 ### Doppelte Zustandswahl in den Zustandskommandos · N
 `AdjustStateType` und die fünf `Cycle*`-Methoden lösen dieselbe Aufgabe; `DTRAllAuto` mit `ToggleAuto` kollabiert auf
 zwei Zustände. *Auflösung:* erst mit Laufzeitbeobachtung des Zustandsautomaten; `DTRType` und `CycleType` sind
-Ordinalvertrag. `AutodutyUpdateState` dupliziert `UpdateState` und löst sich mit. *Konzept:* 03.
+Ordinalvertrag. *Konzept:* 03.
 
 ### Zwei Werte des Dunkelritters hängen nicht an ihrer Strategie · N
 `BlackestNightMinHostiles` und `BlackestNightHealthRatio` erscheinen ohne `Parent`; `ParentValue` kennt nur einen Wert.

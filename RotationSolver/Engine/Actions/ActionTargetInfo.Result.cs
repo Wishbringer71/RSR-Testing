@@ -349,10 +349,15 @@ public partial struct ActionTargetInfo
 		var target = FindTargetByType(tiedAnchors, action.Setting.TargetType, action.Config.AutoHealRatio,
 			action.Setting.SpecialType, targetOverride, false) ?? tiedAnchors[0];
 
+		if (!TryPlaceOnHostile(target, out var place))
+		{
+			return null;
+		}
+
 		List<IBattleChara> affectedTargets = [];
 		foreach (var t in canAffects)
 		{
-			if (Vector3.Distance(target.Position, t.Position) - t.HitboxRadius <= EffectRange)
+			if (Vector3.Distance(place, t.Position) - t.HitboxRadius <= EffectRange)
 			{
 				affectedTargets.Add(t);
 			}
@@ -363,7 +368,7 @@ public partial struct ActionTargetInfo
 		{
 			affectedTargetsArray[i] = affectedTargets[i];
 		}
-		return new TargetResult(target, affectedTargetsArray, target.Position);
+		return new TargetResult(target, affectedTargetsArray, place);
 	}
 
 	private readonly TargetResult? FindTargetAreaMove(float range, TargetType targetOverride)
@@ -401,7 +406,7 @@ public partial struct ActionTargetInfo
 					}
 
 					tar = tar / length * range;
-					var dest1 = new Vector3(pPosition.X + tar.X, pPosition.Y, pPosition.Z + tar.Z);
+					var dest1 = ObjectHelper.SnapToGround(new Vector3(pPosition.X + tar.X, pPosition.Y, pPosition.Z + tar.Z));
 					if (ShouldCheckMoveSafety() && !CheckMovementSafety(dest1))
 					{
 						return null;
@@ -413,7 +418,7 @@ public partial struct ActionTargetInfo
 			else
 			{
 				var rotation = Player.Object.Rotation;
-				var dest2 = new Vector3(pPosition.X + ((float)Math.Sin(rotation) * range), pPosition.Y, pPosition.Z + ((float)Math.Cos(rotation) * range));
+				var dest2 = ObjectHelper.SnapToGround(new Vector3(pPosition.X + ((float)Math.Sin(rotation) * range), pPosition.Y, pPosition.Z + ((float)Math.Cos(rotation) * range)));
 				if (ShouldCheckMoveSafety() && !CheckMovementSafety(dest2))
 				{
 					return null;

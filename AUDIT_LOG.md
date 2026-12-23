@@ -40421,6 +40421,22 @@ in keiner Sprache eingepflegt.
 - *Prüfgrad:* Compile, Prüfskripte; keine der Anzeigen im Spiel gesehen; die Nummer hoher Qualität auf der Leiste ist
   erschlossen, nicht belegt.
 
+### A1300 · Neubewertung der Upstream-Commits, achter Teil: Bodenziele, Release-Lauf, tote Zweige (23.12.2026)
+- *Anlass:* Funde der Hilfsagenten zu 513ed3739, c79f584a5, efb356b8d, 1106078bc, 5c0ae7580; am Code nachgeprüft.
+- *Bodenziele auf Gegner:* der Standort des Gegners ging ungeprüft hinaus; ein großer Boss am Rand der Reichweite ließ das
+  Spiel ablehnen, und RSR versuchte es weiter. Jetzt Reichweite, Boden und Sicht wie bei Heilflächen, sonst der Rand des
+  Trefferkreises (Konzept 03, „Was das Spiel hier ablehnt“). Bewegungen mit Bodenziel landen auf dem Boden.
+- *Delubrum Reginae (episch), Gebiet 937:* fehlte in der Gebietsliste der Bozja-Aktionen; die Inhaltsrotation lud dort
+  nicht. Blatt TerritoryType, xivapi v2, 23.12.2026. Upstream hatte mit efb356b8d nur das normale (936) ergänzt.
+- *Release-Lauf:* Der Tag stand als Text im Skript und wurde nur am Ende geprüft; jetzt Umgebungsvariable und volles
+  Muster. Kein Angriffsweg von außen (nur mit Schreibrecht erreichbar).
+- *Tote Zweige:* vier Fänge von `AccessViolationException` – .NET reicht einen Zugriffsfehler in fremdem Speicher nicht an
+  einen Fang weiter, der Prozess endet –, sie täuschten Schutz vor; dazu ein unerreichbarer Hyosho-Ranryu-Zweig.
+- *Widerlegt:* Ein Agent hielt das Beastmaster-Symbol 93098 für einen Zahlendreher. Die Spieldaten (7.58) enthalten 93098
+  und keines der Symbole 91187 bis 94187; für Damage Dealer liest RSR die rote Reihe, Upstreams Wert ist richtig.
+- *Nicht umgesetzt:* Zeitmessung nach Weltzeit (TODO „Fristen im Kampf laufen nach der Ortszeit des Rechners“).
+- *Prüfgrad:* Compile, Prüfskripte; der Release-Lauf ist nicht gelaufen, das Bodenziel im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

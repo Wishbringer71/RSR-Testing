@@ -3562,6 +3562,19 @@
    "status": "exception",
    "loop": "A1299",
    "reason": "half of the free space, centring the seconds on the icon"
+  },
+  {
+   "file": "RotationSolver/Rotations/Duties/BozjaRotation.cs",
+   "code": "[DutyTerritory(920, 936, 937, 975)] // 920: Bozjan Southern Front, 936: Delubrum Reginae, 937: its Savage, 975: Zadnor",
+   "values": [
+    "920",
+    "936",
+    "937",
+    "975"
+   ],
+   "status": "exception",
+   "loop": "A1300",
+   "reason": "territory ids of the duties whose actions the class holds, from the sheet TerritoryType (xivapi v2, 23.12.2026); identities, not measures"
   }
  ]
 }

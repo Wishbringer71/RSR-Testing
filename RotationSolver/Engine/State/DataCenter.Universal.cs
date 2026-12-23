@@ -489,17 +489,10 @@ internal static partial class DataCenter
 				continue;
 			}
 
-			try
+			var hp = GetPartyMemberHPRatio(member);
+			if (hp > 0)
 			{
-				var hp = GetPartyMemberHPRatio(member);
-				if (hp > 0)
-				{
-					_forecastHpBuffer[count++] = HealReduction.Restorable(member, hp * member.GetForecastSurvivingShare(instant));
-				}
-			}
-			catch (AccessViolationException ex)
-			{
-				PluginLog.Error($"AccessViolationException in forecast party HP computation: {ex.Message}");
+				_forecastHpBuffer[count++] = HealReduction.Restorable(member, hp * member.GetForecastSurvivingShare(instant));
 			}
 		}
 

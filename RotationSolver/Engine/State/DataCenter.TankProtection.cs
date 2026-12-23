@@ -37,21 +37,14 @@ internal static partial class DataCenter
 
 		foreach (var s in VfxDataQueue)
 		{
-			try
+			if (s.ObjectId != objectId || string.IsNullOrEmpty(s.Path))
 			{
-				if (s.ObjectId != objectId || string.IsNullOrEmpty(s.Path))
-				{
-					continue;
-				}
-
-				if (IsTankbusterMarkerPath(s.Path) && !IsFalsifiedTankbusterMarker(s.Path))
-				{
-					return true;
-				}
+				continue;
 			}
-			catch (AccessViolationException ex)
+
+			if (IsTankbusterMarkerPath(s.Path) && !IsFalsifiedTankbusterMarker(s.Path))
 			{
-				PluginLog.Warning($"AccessViolation in IsTankbusterVfxOn while scanning VFX: {ex.Message}");
+				return true;
 			}
 		}
 		return false;
@@ -156,33 +149,26 @@ internal static partial class DataCenter
 
 			foreach (var s in VfxDataQueue)
 			{
-				try
+				// The path first: the learned list is looked up in lower case, a new string per effect.
+				if (string.IsNullOrEmpty(s.Path) || !IsTankbusterMarkerPath(s.Path) || IsFalsifiedTankbusterMarker(s.Path))
 				{
-					// The path first: the learned list is looked up in lower case, a new string per effect.
-					if (string.IsNullOrEmpty(s.Path) || !IsTankbusterMarkerPath(s.Path) || IsFalsifiedTankbusterMarker(s.Path))
-					{
-						continue;
-					}
-
-					// Against the party, a handful of members, not the object table, which is searched in full for
-					// every id (A325).
-					for (var i = 0; i < party.Count; i++)
-					{
-						var member = party[i];
-						if (member.GameObjectId == s.ObjectId)
-						{
-							if (!member.IsDead && !TankbusterTargetIds.Contains(member.GameObjectId))
-							{
-								TankbusterTargetIds.Add(member.GameObjectId);
-							}
-
-							break;
-						}
-					}
+					continue;
 				}
-				catch (AccessViolationException ex)
+
+				// Against the party, a handful of members, not the object table, which is searched in full for
+				// every id (A325).
+				for (var i = 0; i < party.Count; i++)
 				{
-					PluginLog.Warning($"AccessViolation in UpdateTankbusterTargets while scanning VFX: {ex.Message}");
+					var member = party[i];
+					if (member.GameObjectId == s.ObjectId)
+					{
+						if (!member.IsDead && !TankbusterTargetIds.Contains(member.GameObjectId))
+						{
+							TankbusterTargetIds.Add(member.GameObjectId);
+						}
+
+						break;
+					}
 				}
 			}
 		}

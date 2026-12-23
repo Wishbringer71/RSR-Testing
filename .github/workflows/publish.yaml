@@ -30,11 +30,15 @@ jobs:
           submodules: true
           
       - name: Get Environment Variables
+        # As environment variables, never pasted into the script: a tag with a quote in it would otherwise run as code.
+        env:
+          INPUT_TAG: ${{ inputs.tag }}
+          EVENT_NAME: ${{ github.event_name }}
         run: |
           # On a tag push the name comes from the ref; on a manual run it comes from the input.
-          $tag = "${{ inputs.tag }}"
+          $tag = $Env:INPUT_TAG
           if (-not $tag) {
-            $tag = "${{ github.ref }}" -replace 'refs/tags/', ''
+            $tag = $Env:GITHUB_REF_NAME
           }
           # AssemblyVersion and FileVersion must be purely numeric (CS7034), so a fork tag such as
           # 7.5.5.41+wsh1 keeps its suffix only in the informational version, which is what the
@@ -46,7 +50,7 @@ jobs:
           # identity RotationSolverReborn.Basic 7.5.5.41 and was indistinguishable from it in a local
           # feed. A "-wsh1" label is part of the identity and survives. It stays SemVer 1.0 compliant
           # because it contains no dot, so older clients can still see it.
-          if ($tag -notmatch '\+wsh\d+$') {
+          if ($tag -notmatch '\A\d+\.\d+\.\d+\.\d+\+wsh\d+\z') {
             throw "Tag '$tag' does not follow <upstream>+wsh<n>; without the suffix the package would ship under the upstream identity. Retag before publishing."
           }
           $packageVersion = $tag -replace '\+', '-'
@@ -54,7 +58,7 @@ jobs:
           # A tag push cannot land on a tag that already exists - git refuses it. A manual run can,
           # and action-gh-release would then quietly update the existing release instead of
           # creating one, so the same version would ship twice under one name.
-          if ("${{ github.event_name }}" -eq 'workflow_dispatch') {
+          if ($Env:EVENT_NAME -eq 'workflow_dispatch') {
             $existing = git ls-remote --tags origin "refs/tags/$tag"
             if ($existing) {
               throw "Tag '$tag' already exists. Pick the next number rather than republishing over it."

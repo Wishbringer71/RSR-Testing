@@ -3,7 +3,7 @@
 /// <summary>
 /// The bozja action.
 /// </summary>
-[DutyTerritory(920, 936, 975)]
+[DutyTerritory(920, 936, 937, 975)] // 920: Bozjan Southern Front, 936: Delubrum Reginae, 937: its Savage, 975: Zadnor
 public abstract class BozjaRotation : DutyRotation
 {
 }

@@ -17,6 +17,7 @@
  "AIPresetModules": "BossModReborn 7a157cc (13.12.2026), BossMod/Automation/Movement/AIPresetModules.cs",
  "AOEShapeCone": "BossModReborn 7a157cc (13.12.2026), BossMod/Encounters/AOEShapes.cs",
  "AbilityInfo.DetermineConeAngle": "BossModReborn 7a157cc (13.12.2026), BossMod/Replay/Analysis/AbilityInfo.cs",
+ "AccessViolationException": ".NET, System.AccessViolationException (Microsoft Learn); ein Zugriffsfehler in fremdem Speicher erreicht keinen Fang",
  "ActionDrivenForcedMarch": "BossModReborn 7a157cc (13.12.2026), BossMod/Encounters/Components/ForcedMarch.cs",
  "ActionEffect.AtSource": "BossModReborn 7a157cc (13.12.2026), BossMod/World/ActionEffect.cs",
  "ActionManager.SetBlueMageActions": "FFXIVClientStructs.dll der Dalamud-Verteilung, Typ oder Member",

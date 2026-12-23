@@ -490,10 +490,6 @@ public sealed partial class NIN_Reborn : NinjaRotation
 			{
 				SetNinjutsu(GokaMekkyakuPvE);
 			}
-			else if (canHyosho)
-			{
-				SetNinjutsu(HyoshoRanryuPvE);
-			}
 			else if (canKaton)
 			{
 				SetNinjutsu(KatonPvE);

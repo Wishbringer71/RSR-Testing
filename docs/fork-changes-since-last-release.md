@@ -424,3 +424,5 @@ What this release changes in the fight. For the whole distance from upstream, se
 - **"Use the game's cooldown overlay"** works on the Control window again, and teaching mode highlights high-quality potions.
 - **"Reset everything"** first copies your settings to `RotationSolver_SafetySave.json`, and does nothing if it cannot.
 - With no RSR window open, nothing is drawn any more, which saves a little time each frame.
+- **Ground-targeted attacks on a large enemy** at the edge of the range are placed where they still hit, instead of being refused by the game over and over (Blue Mage: Feather Rain, Eruption).
+- **Delubrum Reginae (Savage):** the duty rotation now loads there.

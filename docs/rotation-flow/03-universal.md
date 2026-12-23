@@ -3179,6 +3179,16 @@ ablehnt, und lässt Bodenziele aus. Beides ergänzt sich ohne Doppelung. RSR sch
 Aktion, Meldung und Gebiet ins `DefenseTrace.log` („the server rejected …“). Ob ein solcher Fall auch bei Aktionen auf
 ein Ziel vorkommt und eine Regel braucht, zeigt erst diese Zeile; ohne sie ist die Lage unbelegt.
 
+*Bodenziele auf Gegner* (A1300): Ob ein Gegner in Reichweite ist, misst RSR bis zu seinem Trefferkreis; ein Bodenziel
+misst das Spiel bis zu dem Punkt, den es bekommt *[Schätzung: so gebaut ist auch Upstreams Prüfung für Heilflächen]*.
+Steht ein großer Boss am Rand der Reichweite, ist sein Mittelpunkt zu weit, das Spiel lehnt ab, und RSR versucht dieselbe
+Aktion (beim Blaumagier Feather Rain und Eruption) jeden Frame erneut und hält damit das Webfenster besetzt. Upstream
+prüft das seit 513ed3739 für Heilflächen: Punkt in Reichweite ziehen, auf den Boden setzen, Sicht prüfen. Dieselbe
+Prüfung gilt jetzt für Gegner (`ActionTargetInfo.TryPlaceOnHostile`): zuerst der Mittelpunkt des Gegners, dann der Rand
+seines Trefferkreises auf der Seite des Spielers, etwa bei einem Boss außerhalb der Plattform. Der Punkt gilt nur, wenn
+die Fläche den Gegner von dort noch trifft; sonst fällt die Aktion weg und das Fenster ist frei. Bewegungen mit Bodenziel
+setzen ihr Ziel auf den Boden dort statt auf die eigene Höhe, damit ein Hang sie nicht verhindert.
+
 *Optionen und Abwägung im Kampf:* (0) Nullvariante: nur Gründe des Augenblicks – der Wallfahrt-Trank 17-mal in fünf
 Gebieten gewählt, jeder Versuch ein Webfenster. (A) Gebaut: die Ortsgründe des Spiels für die Fassung, die RSR schickt.
 (B) Eine eigene Liste der Gegenstände je Inhalt: Sie veraltete mit jedem Patch und wüsste nichts, was das Spiel nicht
