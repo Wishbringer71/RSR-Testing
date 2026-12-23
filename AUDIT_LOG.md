@@ -41388,6 +41388,13 @@ Sagt BossModReborn einen Tankbuster dicht hinter einem Raidwide an, gehört die 
 - *Prüfgrad:* Code, Compile, Auszählung; im Spiel nicht beobachtet.
 - *Vorhersage:* Auf „taken for the other tank's“ folgt keine Zeile „taken for the other tank's hit you“.
 
+Unter Holmgang und unter 30 % LP sperrte die Reborn-Rotation jede Einzelabwehr bis zum letzten Augenblick; der erste Treffer danach traf den Krieger nahe 1 LP ohne Minderung.
+- *Behoben:* An der Linie „Use invulnerability below this HP“ wartet die Minderung, bis Holmgang binnen eines GCDs endet, und geht dann. Verdammnis und Urimpuls decken so die Zeit danach.
+- *Die 30 %* sind durch die Einstellung ersetzt, unter der Holmgang selbst fällt. Darüber gelten die gewöhnlichen Regeln.
+- *Preis:* Verdammnis fehlt dem nächsten Tankbuster bis zu 120 s.
+- *Umfang:* Nur der Krieger hatte diese Sperre; die anderen drei Tanks gelesen, keine solche Stelle.
+- *Prüfgrad:* Code und Compile; kein Mitschnitt als Krieger vorhanden, im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

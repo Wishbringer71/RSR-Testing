@@ -588,14 +588,6 @@ Ort: Zielfilter von Urflackern, `HealingIneffectiveStatus`.
 Nächster Schritt: am Spiel belegen, ob die Barriere dort entsteht; dann Code.
 Konzept 09, „Krieger: Urimpuls für sich oder Urflackern für andere“.
 
-### Krieger: unter Holmgang und unter 30 % keine Einzelabwehr · N
-
-Endet Holmgang bei 1 LP, trifft das Rudel den Krieger ohne Verdammnis und Schutzwall, weil sie unter Holmgang nicht
-fielen; die 30 % sind ohne Herleitung.
-Ort: `WAR_Reborn.DefenseSingleAbility`.
-Nächster Schritt: Minderung, deren Wirkdauer Holmgangs Ende überdauert, nach dem Verlauf zulassen; dann Code.
-Konzept 09, „Wie RSR sie nutzt, und was davon richtig ist“.
-
 ### Geteiltes Leid: Resistenzsenkung zählt nicht als Verwundbarkeit · N
 
 Legt ein Tankbuster eine Resistenzsenkung statt einer Verwundbarkeit, bleibt Geteiltes Leid aus, und der zweite,

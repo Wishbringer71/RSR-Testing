@@ -287,7 +287,7 @@ public sealed partial class WAR_Reborn : WarriorRotation
 	{
 		act = null;
 
-		if (StatusHelper.PlayerHasStatus(true, StatusID.Holmgang_409) && Player?.GetHealthRatio() < 0.3f)
+		if (HoldMitigationUnderHolmgang())
 		{
 			return false;
 		}

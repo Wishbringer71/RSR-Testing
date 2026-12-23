@@ -109,6 +109,16 @@ public sealed partial class WAR_Reborn : WarriorRotation
 		return (DataCenter.BMRTankbusterHitsPlayer ?? true) && !TankbusterForecast.PlayerInvulnerableThrough(BMRTankbusterIn + DataCenter.DefaultGCDTotal);
 	}
 
+	// Holmgang keeps the health above zero, so at its floor a mitigation spares nothing: it waits until Holmgang ends
+	// within a GCD, and its duration covers the time after, when he stands near 1 HP (concept 09, A1374). The line is the
+	// one Holmgang itself goes at.
+	private static bool HoldMitigationUnderHolmgang()
+	{
+		return StatusHelper.PlayerHasStatus(true, StatusID.Holmgang_409)
+			&& Player?.GetHealthRatio() <= Service.Config.HealthForDyingTanks
+			&& !StatusHelper.PlayerWillStatusEnd(DataCenter.DefaultGCDTotal, true, StatusID.Holmgang_409);
+	}
+
 	// Nascent Flash on another member a tankbuster is aimed at: while he needs Bloodwhetting himself, only on a
 	// member who wins the triage, as for the heal path.
 	private bool NascentFlashForTankbuster(out IAction? act)

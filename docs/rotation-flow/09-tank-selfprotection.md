@@ -1527,12 +1527,20 @@ auf ihn (Marker, gelisteter Zauber, Vorhersage innerhalb von „Tankbuster mitig
 ab Werk 3 s) und für einen Pull (`TankPullOnPlayer`: mindestens „Use tank mitigation when this many enemies target you" Gegner auf ihm in 3 Yalm, er wird
 getroffen). Je Einwebeplatz fällt die erste passende Fähigkeit in dieser Reihenfolge:
 
-0. Unter **Holmgang** und unter 30 % Gesundheit fällt nichts weiter (Upstream, ohne Herleitung der 30 %). *Falsch:*
-   Holmgang hält die LP 10 s über 0; danach steht der Krieger nahe 1 LP im laufenden Schaden, und Verdammnis (15 s) oder
-   Schutzwall (20 s), unter Holmgang gedrückt, wirkten über sein Ende hinaus (*Offen, mit Preis*, TODO,
-   „Krieger: unter Holmgang und unter 30 % keine Einzelabwehr“: Konstruktion: eine Minderung fällt unter Holmgang, wenn
-   ihre Wirkdauer sein Ende überdauert und der gemessene Verlauf sie danach braucht; die 30 % hergeleitet oder ersetzt;
-   Preis: sie fehlt dem nächsten Tankbuster, 90 bis 120 s).
+0. Unter **Holmgang** und an der Linie „Use invulnerability below this HP“ (ab Werk 15 %) wartet jede Minderung, bis
+   Holmgang binnen eines GCDs endet; dann geht sie nach der Reihenfolge darunter (A1374). Holmgang hält die LP über 0:
+   Solange sie am Boden liegen, verschont eine Minderung nichts. Danach steht der Krieger nahe 1 LP im laufenden Schaden,
+   und dort braucht er sie.
+   - *Im Kampf:* Im Pull fällt er auf 1 LP, Holmgang läuft 10 s. In den letzten 2,5 s gehen Verdammnis und Urimpuls, und
+     ihre 15 und 8 s liegen fast ganz hinter Holmgangs Ende.
+   - *Optionen:* (0) bis zum Ende sperren: Die erste Minderung käme nach dem ersten Treffer, den er mit 1 LP nicht
+     überlebt. (A) sofort: bis zu 10 von 15 s ohne Wirkung. (B) im letzten GCD: gewählt; derselbe Vorlauf, mit dem der
+     Plan ein fehlendes Glied freigibt.
+   - *Preis:* Hat der Heiler ihn bis dahin aufgefüllt, liegt er über der Linie, und es gelten die gewöhnlichen Regeln.
+     Sonst fehlt Verdammnis dem nächsten Tankbuster, bis zu 120 s; ohne sie stirbt er vorher.
+   - *Falsifikation:* *Kein Defekt?* Nur, wenn der Heiler ihn sicher füllt; das ist eine Annahme über andere. *Option
+     falsch?* Mit 1 LP tötet ihn auch ein geminderter Treffer, wenn keine Heilung kommt; mit ihr überlebt er eher.
+     *Ausgeliefert, und nichts ändert sich?* Ohne offene Einzelabwehr, etwa ohne Pull und ohne Tankbuster.
 1. **Verdammnis/Rachsucht**, dann **Schutzwall** für einen von BossModReborn vorhergesagten Tankbuster, vor allen
    kurzen (A241). Schutzwall nur, wenn die große Minderung nicht läuft und nicht eben fiel (A243): je Tankbuster eine
    der beiden.
