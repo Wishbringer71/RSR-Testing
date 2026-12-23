@@ -30,7 +30,7 @@ namespace RotationSolver.Engine.Helpers;
 /// <para>Detection and decision are kept apart: this records what the fight showed; the readers of the
 /// list decide what to do about it.</para>
 /// </remarks>
-internal static class TankbusterMarkerWatch
+internal static partial class TankbusterMarkerWatch
 {
 	private sealed class Watch
 	{
@@ -40,6 +40,9 @@ internal static class TankbusterMarkerWatch
 		// The list entry: the area the marker appeared in and its path (DataCenter.TankbusterMarkerKey).
 		public required string Key { get; init; }
 		public required DateTime Seen { get; init; }
+
+		// The seconds the marker's own path names until its hit, zero where it names none.
+		public required float Named { get; init; }
 		public required DateTime CastEnds { get; set; }
 		public DateTime? LeftQueue { get; set; }
 		public bool Hit { get; set; }
@@ -87,6 +90,7 @@ internal static class TankbusterMarkerWatch
 				Path = vfx.Path.ToLowerInvariant(),
 				Key = DataCenter.TankbusterMarkerKey(vfx.Path),
 				Seen = vfx.Time,
+				Named = NamedSeconds(vfx.Path),
 				CastEnds = now + TimeSpan.FromSeconds(LongestEnemyCastRemaining()),
 			});
 		}
@@ -192,9 +196,66 @@ internal static class TankbusterMarkerWatch
 		return changed;
 	}
 
+	// The seconds in a marker's path: "tank_lockonae_6m_8s_01x", "tank_laser_7sec_lockon01p", "tank_lockon04_7sk1",
+	// "sharelaser2tank5sec_c0k1". A radius ("6m") is none.
+	[System.Text.RegularExpressions.GeneratedRegex(@"(?<=[a-z_])(?<seconds>\d{1,2})s(?:ec|k\d|_)", System.Text.RegularExpressions.RegexOptions.IgnoreCase)]
+	private static partial System.Text.RegularExpressions.Regex SecondsInPath();
+
+	private static float NamedSeconds(string path)
+		=> SecondsInPath().Match(path) is { Success: true } match
+			&& float.TryParse(match.Groups["seconds"].Value, System.Globalization.CultureInfo.InvariantCulture, out var seconds)
+			? seconds
+			: 0f;
+
+	/// <summary>
+	/// Whether a tankbuster marker on a party member still announces its hit after <paramref name="usual"/> seconds, the time
+	/// any marker is kept: until the hit has come, at most until one GCD past the longest of that time, the seconds its path
+	/// names and the longest delay measured after it in this area (concept 09, "Wie lange ein Marker gilt", A1321: 226 of 483
+	/// hits after such markers came later than five seconds). The queue keeps it that long, so recognition, plan, help and
+	/// watch all see it.
+	/// </summary>
+	public static bool StillDue(VfxNewData vfx, double usual)
+	{
+		foreach (var watch in _open)
+		{
+			if (!IsOf(watch, vfx))
+			{
+				continue;
+			}
+
+			var until = Math.Max(usual, watch.Named);
+			if (OtherConfiguration.TankbusterMarkerHits.TryGetValue(watch.Key, out var hit))
+			{
+				until = Math.Max(until, hit.Latest);
+			}
+
+			return !watch.Hit && vfx.TimeDuration.TotalSeconds <= until + DataCenter.DefaultGCDTotal;
+		}
+
+		return false;
+	}
+
+	private static bool IsOf(Watch watch, VfxNewData vfx)
+		=> watch.Target == vfx.ObjectId && watch.Seen == vfx.Time
+			&& string.Equals(watch.Path, vfx.Path, StringComparison.OrdinalIgnoreCase);
+
+	private static bool HasLanded(VfxNewData vfx)
+	{
+		foreach (var watch in _open)
+		{
+			if (IsOf(watch, vfx))
+			{
+				return watch.Hit;
+			}
+		}
+
+		return false;
+	}
+
 	/// <summary>
 	/// The hit learned for a tankbuster marker standing on <paramref name="objectId"/> (not on the list of markers without
-	/// a hit), with the seconds left until it by the learned time - the marker whose hit comes first when several stand.
+	/// a hit), with the seconds left until it by the shortest learned time - the marker whose hit comes first when several
+	/// stand. From then until the longest learned time none are left: the hit is due any moment (A1321). None once it landed.
 	/// For the tank plan when no cast comes with the marker (concept 09, A340).
 	/// </summary>
 	public static bool LearnedHitOn(ulong objectId, out uint actionId, out float remaining, out float delay)
@@ -218,7 +279,13 @@ internal static class TankbusterMarkerWatch
 				continue;
 			}
 
-			var left = hit.Delay - (float)(now - vfx.Time).TotalSeconds;
+			var stood = (float)(now - vfx.Time).TotalSeconds;
+			if (stood > hit.Latest || HasLanded(vfx))
+			{
+				continue;
+			}
+
+			var left = Math.Max(0f, hit.Delay - stood);
 			if (left < remaining)
 			{
 				actionId = hit.ActionId;
@@ -276,8 +343,7 @@ internal static class TankbusterMarkerWatch
 	{
 		foreach (var watch in _open)
 		{
-			if (watch.Target == vfx.ObjectId && watch.Seen == vfx.Time
-				&& string.Equals(watch.Path, vfx.Path, StringComparison.OrdinalIgnoreCase))
+			if (IsOf(watch, vfx))
 			{
 				return true;
 			}
@@ -290,8 +356,7 @@ internal static class TankbusterMarkerWatch
 	{
 		foreach (var vfx in queue)
 		{
-			if (vfx.ObjectId == watch.Target && vfx.Time == watch.Seen
-				&& string.Equals(vfx.Path, watch.Path, StringComparison.OrdinalIgnoreCase))
+			if (IsOf(watch, vfx))
 			{
 				return true;
 			}

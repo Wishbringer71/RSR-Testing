@@ -393,7 +393,7 @@ internal static partial class DataCenter
 			}
 		}
 
-		if (hits == 0 && marked && TankbusterMarkerWatch.LearnedHitOn(id, out var learned, out var learnedIn, out _) && learnedIn > 0f)
+		if (hits == 0 && marked && TankbusterMarkerWatch.LearnedHitOn(id, out var learned, out var learnedIn, out _))
 		{
 			hits = 1;
 			actionId = learned;

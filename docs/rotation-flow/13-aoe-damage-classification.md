@@ -2810,31 +2810,27 @@ gleichbleibender Abfall für die Markertreffer.
   „Ein Marker ohne Wirken“, Punkt „Gelernt“); die Zusammenführung der Revision nimmt je Eintrag das Höhere zweier Werte
   ohne Reihenfolge, und eine Ersetzung ist keine Höhe. Ein Schlüssel aus Gebiet, Pfad und Aktion trüge mehrere Aktionen
   je Marker, und der Leser müsste je Bild unter ihnen wählen – mehr Bau, ohne dass die Widerlegung besser würde.
-  - *Gefahr in beiden Richtungen* (Konzept 09, „Ein Marker ohne Wirken“, Punkt „Genutzt“): Zu kurz – nach Ablauf der
-    gelernten Zeit liefert `TankbusterMarkerWatch.LearnedHitOn` keinen Rest über null mehr, Plan und Erkennung des
-    Tankbusters enden vor dem Treffer; eine geplante Unverwundbarkeit, die noch aussteht, kommt nicht, es bleibt die
-    Abwehr des Markers. Zu lang – der Plan hält die Staffelung unter einer Unverwundbarkeit zurück, die zu spät kommt.
+  - *Gefahr in beiden Richtungen* (Konzept 09, „Ein Marker ohne Wirken“, Punkt „Genutzt“): Zu kurz – endet der Plan mit
+    der gelernten Zeit, endet er vor dem Treffer; eine geplante Unverwundbarkeit, die noch aussteht, kommt nicht, es bleibt
+    die Abwehr des Markers. Zu lang – der Plan hält die Staffelung unter einer Unverwundbarkeit zurück, die zu spät kommt.
   - *Regel:* Der Eintrag trägt die Spielversion, in der sein Verzug zuletzt bestätigt wurde. Eine Messung derselben
     Aktion, die nicht um mehr als 0,2 s später kommt (*Toleranz des Verzugs*), bestätigt ihn: Die laufende Version wird seine, der kürzere
     Verzug bleibt, und gesammelte spätere Messungen verfallen. Kommen in einer anderen Version drei Messungen in Folge
     um mehr als 0,2 s später als der Verzug und untereinander innerhalb von 0,2 s (der gleichbleibende Abfall der Stufe 3
     im Kehrwert: kürzer ist höher), ersetzt ihr kürzester den Verzug, mit der Zeile „tankbuster marker …: … refuted …“.
-    Ein späterer Treffer in der bestätigten Version ändert nichts. Die gesammelten Messungen stehen in der Datei, weil
+    Ein späterer Treffer in der bestätigten Version ändert den kürzesten Verzug nicht. Die gesammelten Messungen stehen in der Datei, weil
     drei Kämpfe mit dem Marker selten in eine Sitzung fallen.
   - *Nicht eine Messung allein* (wie (a)): Zu lang kostet Schutz (*Gefahr in beiden Richtungen*), und eine einzelne Messung kann zufällig spät
     sein [Schätzung: Netzverzögerung, die auf Seite des Clients gemessen wird]. Ohne lesbare Spielversion widerlegt
     nichts; ein Eintrag einer alten Datei ohne Version gilt als aus einer früheren.
-  - *Preis:* Legt ein Patch einen Treffer später, braucht die neue Version drei Kämpfe mit dem Marker; bis dahin endet
-    der Plan vor dem Treffer. Streuen drei neue Messungen in Folge um mehr als 0,2 s, bleibt der alte
-    Verzug, bis drei zusammenpassen. Der kürzere Verzug ist dabei die gefährliche Seite der Erkennung: Er schließt Plan und
-    Erkennung vor einem später kommenden Treffer (*Gefahr in beiden Richtungen*). Dasselbe gilt innerhalb einer Version:
-    Ein Treffer, der bis zu 0,2 s später kommt, bestätigt den kürzeren Verzug und fällt doch nach dem Ende des
-    Plans. *Defekt* (TODO, „Markertreffer: Plan endet mit dem kürzesten Verzug“): Konstruktion: zwei Zeiten je Eintrag –
-    der kürzeste Verzug sagt, wann die Abwehr stehen muss, der längste gemessene derselben Aktion, wie lange Plan und
-    Erkennung offen bleiben; ein späterer Treffer hebt ihn sofort (Höchstwert). Preis der Konstruktion: Kündigt der
-    Marker diesmal keinen Treffer an, bleibt der Plan um den Unterschied der beiden Zeiten länger offen, und eine
-    geplante Unverwundbarkeit hält die Staffelung so lange zurück [Schätzung: Sekundenbruchteile bis wenige Sekunden;
-    eine Unverwundbarkeit hält 10 s].
+  - *Preis:* Legt ein Patch einen Treffer später, braucht die neue Version drei Kämpfe mit dem Marker; bis dahin gilt
+    der Treffer ab dem alten Verzug als jeden Augenblick fällig, und die Abwehr fällt so viel früher, wie er später liegt. Streuen drei neue Messungen in Folge um mehr als 0,2 s, bleibt der alte
+    Verzug, bis drei zusammenpassen. Der kürzere Verzug wäre allein die
+    gefährliche Seite der Erkennung: Er schlösse Plan und Erkennung vor einem später kommenden Treffer (*Gefahr in beiden
+    Richtungen*). Deshalb trägt der Eintrag zwei Zeiten (A1321): Der kürzeste Verzug sagt, wann die Abwehr stehen muss, der
+    längste gemessene derselben Aktion, wie lange der Plan offen bleibt. Ein späterer Treffer hebt den längsten sofort, in
+    jeder Version; gesenkt wird er nur mit dem Wechsel der Aktion. *Preis:* Folgt dem Marker diesmal kein Treffer, bleibt
+    der Plan um den Unterschied der beiden Zeiten länger offen – bei 119 von 145 gemessenen Paaren höchstens 0,14 s.
   - *Toleranz des Verzugs* (A1262): 0,2 s, nicht ein Anteil. Gemessen an 26 Mitschnitten bis zum 22.12.2026 (je Marker
     auf einem Mitglied der erste Treffer eines Gegners, 145 Paare aus Marker und Aktion mit mindestens drei Messungen und
     einem mittleren Verzug über 1 s): Bei 119 Paaren streut der Verzug um höchstens 0,14 s, im Median um 0,02 s, bei 5 s

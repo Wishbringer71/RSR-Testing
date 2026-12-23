@@ -118,7 +118,7 @@ internal partial class OtherConfiguration
 	/// One hit of <paramref name="actionId"/> <paramref name="delay"/> seconds after the tankbuster marker of
 	/// <paramref name="key"/> into <see cref="TankbusterMarkerHits"/> (concept 09, A340; concept 13, "Stufe 6",
 	/// Markertreffer). Another action than stored replaces the entry. The same action confirms the stored delay unless it
-	/// comes later by more than the tolerance; the shorter delay stays. In another game version, three readings in a row
+	/// comes later by more than the tolerance; the shorter delay stays, and the longest is kept beside it. In another game version, three readings in a row
 	/// later than that and within the tolerance of each other refute it - the steady drop of stage 3, with the delay's
 	/// reciprocal as the figure -, and the shortest of them becomes the delay. Returns whether the entry changed;
 	/// <paramref name="refuted"/> is the trace line of a refutation.
@@ -129,13 +129,16 @@ internal partial class OtherConfiguration
 		var game = GameVersion;
 		if (!TankbusterMarkerHits.TryGetValue(key, out var known) || known.ActionId != actionId)
 		{
-			TankbusterMarkerHits[key] = new TankbusterMarkerHit { ActionId = actionId, Delay = delay, Game = game };
+			TankbusterMarkerHits[key] = new TankbusterMarkerHit { ActionId = actionId, Delay = delay, Longest = delay, Game = game };
 			return true;
 		}
 
+		// The end of the plan follows every later hit at once, in any version; when the defence has to stand follows below.
+		var changed = delay > known.Latest;
+		known.Longest = Math.Max(known.Latest, delay);
+
 		if (delay <= known.Delay + MarkerDelayScatter)
 		{
-			var changed = false;
 			if (delay < known.Delay)
 			{
 				known.Delay = delay;
@@ -163,7 +166,7 @@ internal partial class OtherConfiguration
 		// Later beyond the tolerance: in the version that confirmed the delay it changes nothing - the shorter one stays.
 		if (game == null || game == known.Game)
 		{
-			return false;
+			return changed;
 		}
 
 		if (known.LaterGame != game)

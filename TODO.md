@@ -113,14 +113,6 @@ Ort: Zündausdruck in `SMN_Reborn.AttackAbility`, `SearingLightOnCooldownAlone`,
 Nächster Schritt: Bedingung für jeden Beschwörer, Phasenbuch nur für die Wahl der Burstphase; dann Code.
 Konzept 12, „Ein Beschwörer: Zündung vor der Burst-Beschwörung“.
 
-### Markertreffer: Plan endet mit dem kürzesten Verzug · N
-
-Kommt der Treffer nach einem Marker ohne Wirken später als der kürzeste gelernte Verzug – innerhalb der Toleranz oder
-nach einem Patch –, enden Plan und Erkennung vor ihm; eine geplante Unverwundbarkeit kommt nicht.
-Ort: `TankbusterMarkerWatch.LearnedHitOn`, Eintrag der Markertreffer.
-Nächster Schritt: zwei Zeiten je Eintrag, der kürzeste für die Abwehr, der längste für das Ende; dann Code.
-Konzept 13, „Stufe 6: Senken der nur schützend gelesenen Speicher“; Konzept 09, „Ein Marker ohne Wirken“.
-
 ### Anzeige der gelernten Tabellen: Wirkender und Gebiet fehlen · N
 
 Die Reiter der Aktionsspeicher zeigen keinen Wirkenden und kein Gebiet, die Regel 10 und seine Prüffrage verlangen; er
@@ -151,15 +143,6 @@ nicht als Kanal; wer sie liest, erhält für vier Kanäle eine falsche Sperre.
 Ort: Generator der Aktionsmatrix.
 Nächster Schritt: allgemeine Kanalhaltung als Sperre führen, die Formel von Phantom Flurry erkennen.
 Konzept 14, „Was die Matrix enthält“.
-
-### Negativliste der Tankbuster-Marker: ein später Tankbuster bleibt gelistet · N
-
-Ein Tankbuster, dessen Treffer stets später als fünf Sekunden plus ein GCD nach dem Marker kommt und dessen Zauber nicht
-läuft, solange der Marker steht, wird widerlegt und bleibt es; der Markierte verliert bei jedem Auftreten im Gebiet die
-Abwehr, die nur am Marker hängt.
-Ort: `TankbusterMarkerWatch`.
-Nächster Schritt: Loop zur Konstruktion im Konzept, dann Code.
-Konzept 09, „Tankbuster-Marker: Erkennung und Negativliste“.
 
 ### Schildansturm: die Einengung der Sprungziele übergeht Entscheidung B · N
 

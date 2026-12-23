@@ -16,6 +16,16 @@ internal sealed class TankbusterMarkerHit
 	public float Delay { get; set; }
 
 	/// <summary>
+	/// The longest time to the hit seen for this action, in seconds: until then the plan stays open for it (concept 09,
+	/// "Ein Marker ohne Wirken", A1321). Zero in a file from before it was kept; read it through <see cref="Latest"/>.
+	/// </summary>
+	public float Longest { get; set; }
+
+	/// <summary>Seconds after the marker until which its hit can still come: never before <see cref="Delay"/>.</summary>
+	[Newtonsoft.Json.JsonIgnore]
+	public float Latest => Math.Max(Delay, Longest);
+
+	/// <summary>
 	/// The game version in which <see cref="Delay"/> was last confirmed; null for an entry from a file before stage 6 or
 	/// a version that could not be read (concept 13, "Stufe 6", Markertreffer).
 	/// </summary>

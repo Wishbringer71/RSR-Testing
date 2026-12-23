@@ -129,6 +129,9 @@ the threshold. The cast now ends only when the target would still need it withou
 - **An enemy of your own FATE attacking a party member is provoked again.** With `Provoke any enemy not on the Don't
   provoke list` off, RSR provoked no enemy of the FATE you take part in at all, not even one on your healer; it now
   treats them like any other enemy: one on a party member is taken, one on another player is left to them.
+**A tankbuster marker now counts until its hit lands.** It was forgotten after five seconds, but in 30 recorded evenings
+226 of 483 hits after such markers came later, up to 3.5 seconds after that. The defence, the help for the marked member and a
+planned invulnerability now stay ready until then, using the seconds the marker names and what RSR measured before.
 
 ## Beastmaster (The Masked Crucible)
 

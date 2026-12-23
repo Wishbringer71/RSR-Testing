@@ -394,7 +394,7 @@ internal static class MajorUpdater
 			try
 			{
 				var keepFor = vfx.Duration >= 0.5f ? vfx.Duration : 5.0;
-				if (vfx.TimeDuration.TotalSeconds <= keepFor)
+				if (vfx.TimeDuration.TotalSeconds <= keepFor || TankbusterMarkerWatch.StillDue(vfx, keepFor))
 				{
 					_vfxRemaining.Add(vfx);
 				}

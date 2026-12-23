@@ -18,6 +18,7 @@ static class MarkerHarness
 	{
 		public uint Action;
 		public float Delay;
+		public float Longest;
 		public string? Confirmed;
 		// The later readings of one other version in a row, since the last one that confirmed.
 		public string? LaterIn;
@@ -31,12 +32,14 @@ static class MarkerHarness
 				// Another action: the marker announced something else; it starts over.
 				Action = action;
 				Delay = delay;
+				Longest = delay;
 				Confirmed = game;
 				LaterIn = null;
 				Later = [];
 				return;
 			}
 
+			Longest = Math.Max(Longest, delay);
 			var later = delay > Delay + Tolerance;
 			if (!later)
 			{
@@ -125,7 +128,7 @@ static class MarkerHarness
 
 		if (failures.Count == 0)
 		{
-			Console.WriteLine($"{Cases.Length} marker cases and {runs} marker runs ({refuted} refutations): ACTION, DELAY, VERSION, LATER, ROUND TRIP hold on the C# store");
+			Console.WriteLine($"{Cases.Length} marker cases and {runs} marker runs ({refuted} refutations): ACTION, DELAY, LONGEST, VERSION, LATER, ROUND TRIP hold on the C# store");
 			return 0;
 		}
 
@@ -193,6 +196,10 @@ static class MarkerHarness
 			else if (entry.Delay != oracle.Delay)
 			{
 				found.Add("DELAY: the entry's delay differs from the concept");
+			}
+			else if (entry.Latest != oracle.Longest)
+			{
+				found.Add("LONGEST: the entry does not keep the longest delay of its action");
 			}
 			else if (entry.Game != oracle.Confirmed)
 			{

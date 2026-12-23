@@ -137,9 +137,8 @@ geprüft, nicht im Spiel beobachtet; „Modell“: gegen ein Modell der Regel, n
   Richtung hielt in allen gerechneten Fällen („Grenzen“ der beiden Abschnitte).
 - *Marker ohne Treffer im Fenster (N1):* Ein Tankbustermarker, auf dessen Markierten bis zum Ende der Beobachtung keine
   gegnerische Aktion trifft, kündigt in diesem Gebiet keinen Tankbuster an. Stimmt sie nicht – der Treffer kommt nach
-  dem Fenster („Grenze“ unter „Tankbuster-Marker: Erkennung und Negativliste“) oder der Fehlschlag war einmalig –, fehlt
-  dem Markierten bei den nächsten Auftreten die Abwehr, die nur am Marker hängt (TODO,
-  „Negativliste der Tankbuster-Marker: ein später Tankbuster bleibt gelistet“ und
+  dem Fenster („Wie lange ein Marker gilt“ unter „Tankbuster-Marker: Erkennung und Negativliste“, *Restrisiko*) oder der
+  Fehlschlag war einmalig –, fehlt dem Markierten bei den nächsten Auftreten die Abwehr, die nur am Marker hängt (TODO,
   „Negativliste der Tankbuster-Marker: ein Fehlschlag listet einen bestätigten Marker“). Lauf: keiner zählt es.
 - *Je Gebiet (N1):* Derselbe Markerpfad kann in einem Kampf einen Tankbuster ankündigen und in einem anderen keinen
   Treffer auf dem Markierten; ein solcher Kampf ist nicht belegt. Die sechs Wechsel zwischen bestätigt und verworfen in
@@ -757,8 +756,7 @@ Risiko"; die Neurechnung gibt sie zurück, wenn die Heilung vor dem Ziehen kommt
   `HealthForDyingTanks`. Die Vorhersage nennt keine Aktion, und beim ersten Auftreten ist nichts gemessen – mehr als die
   reaktive Unverwundbarkeit gibt es dort ohne Annahme nicht. Ein Marker neben dem zielosen Wirken einer gemessenen
   Aktion ist geplant (Erkennung, A308), ein Marker ganz ohne Wirken mit dem gelernten Treffer (Abschnitt
-  „Ein Marker ohne Wirken“). Die Marker-Zeit ist die der Warteschlange (fünf Sekunden für einen Marker auf einem
-  Gruppenmitglied, Upstream; nicht dessen eigene Restwirkzeit, A334); ein Cast, der erst danach beginnt, wird ihm nicht
+  „Ein Marker ohne Wirken“). Wie lange der Marker gilt, steht unter „Tankbuster-Marker: Erkennung und Negativliste“; ein Cast, der erst danach beginnt, wird ihm nicht
   zugerechnet.
 - *Tankwechsel:* hält bei bereiter Unverwundbarkeit, die RSR für jeden nächsten Treffer nutzen würde
   (`CustomRotation.InvulnerabilityUsable`).
@@ -815,8 +813,7 @@ kommen `share_1` und der Sammelmarker aus San d'Oria: The Second Walk dazu. Die 
   späteren Auftreten desselben Markers im selben Gebiet einen Treffer, nimmt sie den Eintrag wieder heraus. Ein Eintrag
   aus einem einmaligen Fehlschlag – Phasenwechsel, abgebrochener Zauber – kostet so eine ausgelassene Abwehr beim
   nächsten Auftreten und korrigiert sich dann; deshalb genügt eine Beobachtung, und es gibt keine feste Zahl. Das gilt
-  nur, wo der nächste Treffer wieder ins Fenster fällt; einen Tankbuster, dessen Treffer stets danach kommt, behandelt
-  der Absatz „Grenze“ dieses Abschnitts. Ein einzelner Fehlschlag listet auch einen Marker, den Treffer im selben Gebiet
+  nur, wo der nächste Treffer wieder ins Fenster fällt („Wie lange ein Marker gilt“ in diesem Abschnitt, *Restrisiko*). Ein einzelner Fehlschlag listet auch einen Marker, den Treffer im selben Gebiet
   und derselben Spielversion schon bestätigt haben; beim nächsten Auftreten bekommt der Markierte keine Abwehr, die nur
   am Marker hängt, in Savage oder Extreme ein ungeminderter Tankbuster. *Offen, mit Preis* (TODO,
   „Negativliste der Tankbuster-Marker: ein Fehlschlag listet einen bestätigten Marker“): Konstruktion: Gelistet wird ein
@@ -833,8 +830,8 @@ kommen `share_1` und der Sammelmarker aus San d'Oria: The Second Walk dazu. Die 
   bestätigen, er bleibt Tankbuster — der Fehler liegt auf der sicheren Seite. Es zählen nicht nur Zauber, die schon beim
   Erscheinen liefen: Sonst lag ein Zauber, der erst nach dem Marker begann, außerhalb des Fensters (A211). Belegter Fall
   (BossModReborn, Kam'lanaut, Princely Blow): Marker, 0,3 s später beginnt der sichtbare Cast des Bosses (8,0 s), der
-  Treffer des unsichtbaren Helfers kommt 8,3 s nach dem Marker. Ein Fenster aus fünf Sekunden Warteschlange plus ein GCD
-  schlösse die Beobachtung vorher, und ein echter Tankbuster würde widerlegt.
+  Treffer des unsichtbaren Helfers kommt 8,3 s nach dem Marker. Ein Fenster aus fünf Sekunden plus einem GCD
+  schlösse die Beobachtung vorher, und ein echter Tankbuster würde widerlegt; sein Pfad nennt „8sec“.
 - **Ohne Urteil verworfen:** Das markierte Mitglied ist beim Ende tot oder nicht mehr in der Gruppe; der Kampf
   endet vorher.
 - **Speicherung:** `TankbusterMarkerWithoutHit.json` im Konfigurationsordner, kein Download. Die frühere Datei
@@ -846,20 +843,30 @@ kommen `share_1` und der Sammelmarker aus San d'Oria: The Second Walk dazu. Die 
   Spielthread, geschrieben wird eine dort gezogene Kopie, auch im Gesamtspeichern (A224). Zurücksetzen: Datei löschen
   (`.claude/rules/code.md`, „Keine Funktion ohne Bedarf“).
 
-**Grenze:** Die Warteschlange hält einen Marker auf einem Gruppenmitglied fünf Sekunden (bestehender Wert in
-`MajorUpdater` für eine unbekannte Dauer). Als Dauer übernimmt sie die Restwirkzeit der Figur, auf der der Effekt
-liegt, nur bei einer gegnerischen Figur, die den Angriff selbst wirkt (`Service.ActorVfxCreateDetour`), nicht beim
-markierten Mitglied, dessen Zauber sein eigener ist (A334): Sonst zählte ein Marker auf einem Heiler mit 1,5 s
-Restwirkzeit 1,5 s statt fünf, für die Abwehr und für diese Beobachtung. Ein Tankbuster, der später als fünf
-Sekunden plus ein GCD nach dem Marker fällt und dessen Zauber weder von einem Gegner noch von einem Helfer läuft,
-solange der Marker steht, würde fälschlich widerlegt und bliebe es: Sein Treffer fällt bei jedem Auftreten wieder nach
-dem Fenster, und ein Treffer nach dem Fenster nimmt den Eintrag nicht heraus. Er verliert in diesem Gebiet und dieser
-Spielversion bei jedem Auftreten die Abwehr, die nur am Marker hängt. Ob es solche Tankbuster gibt, ist nicht belegt.
-*Offen, mit Preis* (TODO, „Negativliste der Tankbuster-Marker: ein später Tankbuster bleibt gelistet“): Konstruktion:
-Für einen gelisteten Pfad hält die Beobachtung, bis ein Zauber eines Gegners oder Helfers den Markierten als einziges
-Ziel trifft, längstens bis zum Kampfende, und dieser Treffer nimmt den Eintrag heraus; Preis: Ein Einzelzielzauber
-anderer Herkunft auf den Markierten streicht einen zu Recht gelisteten Pfad, und das nächste Auftreten kostet eine
-überflüssige Abwehr, bis die Beobachtung ihn wieder listet.
+**Wie lange ein Marker gilt** (A1321): bis sein Treffer kommt, längstens die größte von drei Zeiten plus ein GCD –
+fünf Sekunden (Upstreams Wert für eine unbekannte Dauer, `MajorUpdater`), die Sekunden, die sein Pfad nennt
+(`tank_lockonae_6m_8s_01x`, `tank_laser_7sec_lockon01p`, `tank_lockon04_7sk1`), und der längste im Gebiet nach ihm
+gemessene Verzug. Bis dahin steht er in der Warteschlange, aus der Erkennung, Plan, Hilfe und Beobachtung lesen
+(`TankbusterMarkerWatch.StillDue`). Nach seinem Treffer bleibt er nur noch bis zu den fünf Sekunden.
+- *Gemessen* an 30 Mitschnitten (522 Tankbustermarker auf Spielern, 483 mit einem gegnerischen Treffer binnen 20 s): 226
+  Treffer kamen später als fünf Sekunden, 13 später als 7,5 s. Die Dauer im Pfad trifft zu: „5s“ 4,7 bis 6,2 s, „6s“
+  5,5 s, „7s“ 7,0 bis 8,0 s, „8s“ 8,3 bis 8,5 s [Schätzung: der erste Treffer einer Aktion ohne Auto-Attacke ist der des
+  Markers; eine Aktion mit 11 bis 17 s nach einem „8s“-Marker ist eine andere].
+- *Warum:* Galt der Marker nur fünf Sekunden, endeten Abwehr, Hilfe und Plan bei fast der Hälfte vor dem Treffer, bei
+  einem „8s“-Marker mehr als drei Sekunden vorher; eine Unverwundbarkeit, die erst kurz vor dem Treffer fällt, kam dann
+  nicht. Und ein Marker, dessen Treffer nach fünf Sekunden plus einem GCD kam, ohne dass ein Zauber lief, wurde
+  widerlegt und blieb es.
+- *Preis:* Ein Marker, dem kein Treffer folgt, hält die Abwehr bis zu einem GCD länger offen als ohne diese Regel (bei
+  „8s“ bis zu drei Sekunden dazu). Wiederholt sich das, steht er auf der Negativliste.
+- *Verworfen:* die Beobachtung eines gelisteten Markers bis zum nächsten Einzelzielzauber auf den Markierten offen zu
+  halten. Ein Zauber anderer Herkunft striche einen zu Recht gelisteten Pfad; die Dauer aus Pfad und Messung braucht das
+  nicht.
+- *Restrisiko:* Ein Marker ohne Sekunden im Pfad, dessen Treffer stets später als fünf Sekunden und zwei GCDs kommt und
+  dessen Zauber nicht läuft, solange er steht, würde widerlegt und bliebe es. Unter den 483 ist keiner belegt.
+- Die Restwirkzeit der Figur, auf der der Effekt liegt, gilt als Dauer nur bei einer gegnerischen Figur, die den Angriff
+  selbst wirkt (`Service.ActorVfxCreateDetour`), nicht beim markierten Mitglied, dessen Zauber sein eigener ist (A334):
+  Sonst zählte ein Marker auf einem Heiler mit 1,5 s Restwirkzeit 1,5 s statt fünf.
+
 ### Ein Marker ohne Wirken
 
 **Ein Tankbustermarker auf dir, zu dem kein Wirken kommt, wird mit dem Treffer geplant, der demselben Marker im selben
@@ -873,7 +880,8 @@ ohne Wirken in der Entscheidungszeile, darunter vor Blitzga und Blitzbogen, die 
   vom Erscheinen des Markers bis zu ihm – als Aktion die Id, unter der die Tabelle seine Serie ablegt, die des Casts,
   wenn einer ihn erklärt (Konzept 13, „Was gemessen wird“, A454). Eine Aktion, die schon die ganze Gruppe traf, bestätigt den Marker, wird
   aber nicht gelernt (Raidwide-Regel, A337). Folgt beim nächsten Mal eine andere Aktion, ersetzt sie den Eintrag;
-  dieselbe Aktion behält die kürzere Zeit, damit eine danach getaktete Abwehr eher früh als spät kommt. Über
+  dieselbe Aktion behält die kürzeste Zeit, damit eine danach getaktete Abwehr eher früh als spät kommt, und die längste
+  für das Ende des Plans. Über
   Spielversionen widerlegt nach Konzept 13, „Stufe 6: Senken der nur schützend gelesenen Speicher“ (Markertreffer), sobald drei Messungen in Folge um
   mehr als 0,2 s später kommen und zusammenpassen.
 - **Genutzt** (`TankbusterForecast`, `Learned`): Steht ein nicht verworfener Marker auf dir, kommt kein Wirken auf dich
@@ -881,9 +889,10 @@ ohne Wirken in der Entscheidungszeile, darunter vor Blitzga und Blitzbogen, die 
   ab dem Erscheinen des Markers. Gerechnet wird ohne Debuffs am Gegner – wer trifft, ist vor dem Treffer nicht bekannt, und
   dein Ziel muss es nicht sein –; Reprisal und Ähnliches zählen nicht und werden nicht geplant. Der Plan wählt
   Bündel oder Unverwundbarkeit wie sonst, mit Summe und Dauer der Serie, die unter der gelernten Aktion liegt (Konzept
-  13, A454). Ohne Ziel des Spielers oder nach Ablauf der gelernten Zeit kein Plan. Die gelernte Zeit ist der kürzeste
-  Verzug; kommt der Treffer später, enden Plan und Erkennung vor ihm (*Defekt*, TODO,
-  „Markertreffer: Plan endet mit dem kürzesten Verzug“). Zeigen zwei Bosse eines Gebiets denselben Marker, plant der
+  13, A454). Ohne Ziel des Spielers oder ohne Treffer nach dem längsten gemessenen Verzug kein Plan. Fällig ist
+  der Treffer nach dem kürzesten gemessenen Verzug derselben Aktion, und offen bleibt der Plan bis zum längsten; dazwischen
+  gilt der Treffer als jeden Augenblick fällig (A1321). Eine Unverwundbarkeit, die bis dahin nicht fiel, geht dann sofort.
+  Wer nur den kürzesten Verzug kennt, beendet den Plan vor jedem Treffer, der später kommt. Zeigen zwei Bosse eines Gebiets denselben Marker, plant der
   Tank den nächsten mit Aktion, Verzug und Schaden des zuletzt gesehenen; der Plan endet zu früh oder die
   Unverwundbarkeit kommt zu spät (*Offen*, TODO, „Markertreffer: mehrere Bosse eines Gebiets mit demselben Marker“).
 - **Zurückgehalten wird nur unter der geplanten Unverwundbarkeit,** die jeden Treffer abhält. Ein Bündel hält die

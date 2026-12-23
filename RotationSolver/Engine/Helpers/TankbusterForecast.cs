@@ -820,13 +820,6 @@ internal static class TankbusterForecast
 			return;
 		}
 
-		// Past the learned time the hit is due any moment, or the marker announced something else this time: nothing to
-		// plan for, and the defence of the marker goes on as without a plan.
-		if (remaining <= 0f)
-		{
-			return;
-		}
-
 		var span = TankbusterTable.SeriesSpan(id);
 		var horizon = remaining + gcd + span;
 		var predicted = TankbusterTable.PredictedShare(id, player, null, horizon);

@@ -40771,6 +40771,26 @@ in keiner Sprache eingepflegt.
   bis auf wenige Zehntelsekunden mit dem Marker endet; sonst steht „no eye found“.
 - *Prüfgrad:* Wirkkette am Code, Compile, Prüfskripte; im Spiel nicht beobachtet.
 
+### A1321 · Ein Tankbustermarker gilt, bis sein Treffer kommt (23.12.2026)
+
+- *Anlass:* zwei TODO-Defekte: Der Plan zu einem Marker ohne Wirken endete mit dem kürzesten gelernten Verzug, und ein
+  Marker, dessen Treffer nach fünf Sekunden plus einem GCD kam, wurde widerlegt.
+- *Ursache, weiter als im TODO:* Upstreams Warteschlange hält einen Marker fünf Sekunden; Erkennung, Hilfe, Plan und
+  Beobachtung lesen sie. Gemessen an 30 Mitschnitten (522 Tankbustermarker auf Spielern, 483 mit einem Treffer binnen
+  20 s): 226 Treffer kamen später als fünf Sekunden, 13 später als 7,5 s. Nennt der Pfad Sekunden, stimmen sie.
+- *Behebung:* Ein Marker bleibt bis zu seinem Treffer stehen, längstens die größte Zeit aus fünf Sekunden, den Sekunden
+  seines Pfads und dem längsten gemessenen Verzug, plus einen GCD (`TankbusterMarkerWatch.StillDue`). Der Speicher trägt den
+  längsten Verzug neben dem kürzesten (`TankbusterMarkerHit.Longest`); zwischen beiden gilt der Treffer als jeden Augenblick
+  fällig.
+- *Verworfen:* die Beobachtung gelisteter Marker bis zum nächsten Einzelzielzauber offen zu halten (ein fremder Zauber
+  striche einen richtigen Eintrag).
+- *Gegenthese:* Ohne Treffer bleibt die Abwehr bis zu einem GCD länger offen, bei „8s“ rund drei Sekunden mehr. 39 von 522
+  Markern hatten keinen; die Negativliste nimmt den Wiederholungsfall heraus.
+- *Prüfmittel:* `revision_harness` hält den längsten Verzug gegen das Orakel.
+- *Vorhersage:* In `DefenseTrace.log` steht bei einem Marker mit gelerntem Treffer nach mehr als fünf Sekunden „tankbuster
+  coming at you (learned from the marker on you)“, und der Treffer danach schreibt nicht „no cast taken for it“.
+- *Prüfgrad:* Messung an Mitschnitten, Wirkkette am Code, Compile, Prüfskripte; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
