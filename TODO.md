@@ -693,14 +693,6 @@ Ort: Flächenanzeige, Sperrliste der Projection.
 Nächster Schritt: diese Kegel wie die falschen Ringe in Splatoons Sperrliste eintragen; dann Code.
 Konzept 13, „Flächenanzeige: eine richtige Anzeige je Wirken (Spiel, BossMod, Splatoon, RSR)“.
 
-### Gezielte Treffer auf Nicht-Tanks: LP-Vorrat des Jobs · N
-
-Hat ein gezielter Zauber bisher nur einen Nahkämpfer getroffen, unterschätzt sein Anteil den Treffer für Fernkämpfer,
-Magier und Heiler um bis zu rund 10 %; ein Treffer knapp über dem Anteil eines großen Schildes bleibt dort ungemindert.
-Ort: Tabelle der gezielten Treffer auf Nicht-Tanks, Leser `AimedHitLeaves`.
-Nächster Schritt: Anteil mit dem Verhältnis der LP-Modifikatoren der Jobs umrechnen; dann Code.
-Konzept 13, „Die Tankbuster-Tabelle“.
-
 ### Kein Raidwide: gelieferte Einträge und ein Tank-Kegel auf alle vier · N
 
 Steht ein Tankbuster in der gelieferten Flächenliste oder traf ein Tank-Kegel einmal alle vier einer Vierergruppe,

@@ -41415,6 +41415,12 @@ Ein Raidwide, den die Flächenliste nie aufnimmt (Aufnahme aus, Kreszentia allei
 - *Preis:* Eine Fläche ohne Rand, deren Schaden mit dem Abstand sinkt, zählt nach dem ersten überlebten Treffer als unausweichlich, wie eine gelistete.
 - *Prüfgrad:* Code und Compile; im Spiel nicht beobachtet, kein Mitschnitt aus Kreszentia.
 
+Die Tabelle gezielter Treffer hielt den Anteil an den LP dessen, der getroffen wurde. Ein Wert vom Dragoon unterschätzte den Treffer für Magier und Heiler um knapp 10 %.
+- *Behoben:* Abgelegt wird der Anteil für den Vorrat des Weißmagiers, gelesen für den des nächsten Ziels; das Verhältnis kommt aus dem Jobblatt.
+- *Beispiel:* 23 % am Dragoon sind 25,2 % am Magier; der Treffer erreicht damit die Größe eines großen Schildes und wird gemindert.
+- *Preis:* Ein früher an einem Nahkämpfer gemessener Wert liest sich für Nahkämpfer bis zur nächsten sauberen Landung bis 9 % zu klein. Ausrüstung und Rüstung bleiben ungerechnet.
+- *Prüfgrad:* Jobblatt über xivapi gelesen (23.12.2026), Code und Compile; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

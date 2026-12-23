@@ -100,6 +100,9 @@ internal static class TankbusterTable
 		// On a member who is no tank: stored in the table of aimed hits, not here (A540).
 		public required bool NonTank { get; init; }
 
+		// How large the struck job's HP pool is against the one the aimed hits are stored for (HpPool).
+		public required float Pool { get; init; }
+
 		public bool Open(DateTime now) => now <= Last.AddSeconds(Window);
 	}
 
@@ -470,6 +473,7 @@ internal static class TankbusterTable
 				First = now,
 				AimedOnly = true,
 				NonTank = !tank,
+				Pool = HpPool(target),
 			};
 			_series.Add(series);
 		}
@@ -612,13 +616,13 @@ internal static class TankbusterTable
 		{
 			_ = OtherConfiguration.AimedHitPotential.TryGetValue(series.Key, out var reading);
 			var before = reading == null ? 0f : series.Vulnerable ? reading.UnderVulnerability : reading.Unmitigated;
-			raised = series.Sum > before;
+			raised = series.Sum * series.Pool > before;
 		}
 
 		OtherConfiguration.MeasureAimedHit(series.Key, new TankbusterReading
 		{
-			Unmitigated = series.Vulnerable ? 0f : series.Sum,
-			UnderVulnerability = series.Vulnerable ? series.Sum : 0f,
+			Unmitigated = series.Vulnerable ? 0f : series.Sum * series.Pool,
+			UnderVulnerability = series.Vulnerable ? series.Sum * series.Pool : 0f,
 			AimedOnly = true,
 			Span = span,
 		}, !series.Vulnerable);
@@ -652,7 +656,17 @@ internal static class TankbusterTable
 		var unmitigated = target.CarriesVulnerabilityUp() && reading.UnderVulnerability > 0f
 			? reading.UnderVulnerability
 			: reading.Unmitigated;
-		return unmitigated * MitigationFactor(actionId, target, attacker) / (1f + MaxHpRaise(target));
+		return unmitigated * MitigationFactor(actionId, target, attacker) / ((1f + MaxHpRaise(target)) * HpPool(target));
+	}
+
+	// The maximum HP modifier of the member's job against White Mage's, both from the job sheet: the same hit is a smaller
+	// share of a Dragoon's pool than of a mage's. Aimed hits are stored for White Mage's pool and read for the member's own,
+	// so one measured on a melee is not read too small for a healer (concept 13, "Auf einen Nicht-Tank gezielt", A1378).
+	private static float HpPool(IBattleChara member)
+	{
+		var own = member.ClassJob.ValueNullable?.ModifierHitPoints ?? 0;
+		var healer = Service.GetSheet<Lumina.Excel.Sheets.ClassJob>().GetRowOrDefault((uint)ECommons.ExcelServices.Job.WHM)?.ModifierHitPoints ?? 0;
+		return own > 0 && healer > 0 ? own / (float)healer : 1f;
 	}
 
 	// The least window a series stays open: the unhastened global cooldown by the sheet of a plain weaponskill, or the

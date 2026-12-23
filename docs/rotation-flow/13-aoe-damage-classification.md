@@ -1713,22 +1713,21 @@ rechnen für Tanks (A312). Form (`TankbusterReading`), Revision über Spielversi
 - *Grenzen:* Beim ersten Mal ist die Größe unbekannt, und nichts öffnet; ab der ersten sauberen Landung gilt sie, auch
   im selben Kampf. Die Tabelle hält je Aktion den höchsten Anteil über alle Nicht-Tanks. Die Jobs haben verschieden
   große LP-Vorräte (Modifikator der Maximal-LP im Jobblatt: Dragoon und Schnitter 115, Viper 111, Mönch 110, Samurai
-  109, Ninja 108, alle Fernkämpfer, Magier und Heiler 105). Ein Wert vom Magier überschätzt den Treffer für den
-  Nahkämpfer, die sichere Richtung. Hat die Aktion bisher nur einen Nahkämpfer getroffen, unterschätzt sein Anteil den
-  Treffer für Fernkämpfer, Magier und Heiler um bis zu rund 10 % seines Werts (23 % am Dragoon sind rund 25,2 % am
-  Magier; Vitalität der Ausrüstung nicht gerechnet), die gefährliche Richtung: Ein Treffer knapp über dem Anteil eines
-  großen Schildes bleibt dort ungemindert, solange das Mitglied nach dem unterschätzten Wert über der
-  Einzelheilungslinie bleibt. *Offen, mit Preis* (TODO, „Gezielte Treffer auf Nicht-Tanks: LP-Vorrat des Jobs“):
-  Konstruktion: den Anteil mit dem Verhältnis der LP-Modifikatoren von gemessenem und gelesenem Job umrechnen; Preis:
-  Unterschiede der Vitalität aus der Ausrüstung bleiben ungerechnet. Zwei Zauber auf ihn zugleich (in M4 um 18:34:00, je
+  109, Ninja 108, alle Fernkämpfer, Magier und Heiler 105). Derselbe Treffer ist deshalb für den
+  Dragoon ein kleinerer Anteil als für den Magier: 23 % am Dragoon sind 25,2 % am Magier. Abgelegt wird der Anteil auf
+  den Vorrat des Weißmagiers umgerechnet, gelesen auf den Vorrat des Mitglieds, das der nächste Cast trifft (A1378;
+  Modifikatoren aus dem Jobblatt des Clients). So mindert der Magier den Treffer, den bisher nur ein Nahkämpfer nahm, und
+  der Dragoon verbraucht nichts für einen, der ihm weniger nimmt.
+  *Verworfen:* den Wert nur beim Ablegen umrechnen und roh lesen – für Nahkämpfer bis 10 % zu groß, eine Abklingzeit zu
+  viel. *Preis:* Ein Wert, der vor A1378 an einem Nahkämpfer gemessen wurde, gilt als am Weißmagier gemessen und liest
+  sich bis zur nächsten sauberen Landung für Nahkämpfer bis 9 % zu klein; die Vitalität der Ausrüstung und die Rüstung je
+  Job bleiben ungerechnet. Bei Tanks (Modifikator 140, Krieger 145) beträgt der Unterschied höchstens 3,6 % des Werts und
+  bleibt ungerechnet. Zwei Zauber auf ihn zugleich (in M4 um 18:34:00, je
   zwei Ziele) werden nicht gelernt. Ein unterbrechbarer Zauber öffnet nichts, wie überall im Flag
   (`IsHostileCastingBase`); gelernt wird er trotzdem.
 - *Falsifikation:* Kein Defekt – widerlegt durch M4 (60 % gezielt, keine Minderung). Option falsch – die stärkste
-  Gegenposition ist die Unterschätzung für einen Job mit kleinerem LP-Vorrat (*Grenzen* dieses Abschnitts). Sie hält in
-  diesem Umfang: Ein Treffer bis rund 10 % über dem gemessenen Anteil bleibt ungemindert, wo er knapp über dem
-  Schild-Anteil liegt, und die Einzelheilungslinie greift nur mit dem unterschätzten Wert; deshalb steht sie dort als
-  offen mit Preis. Die Gegenrichtung, die Überschätzung, kostet eine Abklingzeit bei einem Treffer knapp unter dem
-  Schild-Anteil, kein Leben. Ausgeliefert, und nichts ändert sich – (1) beim ersten Treffer eines Zaubers, der in keiner
+  Gegenposition ist die Unterschätzung für einen Job mit kleinerem LP-Vorrat; die Umrechnung über den Modifikator des
+  Jobs beseitigt sie bis auf Ausrüstung und Rüstung (*Grenzen* dieses Abschnitts). Ausgeliefert, und nichts ändert sich – (1) beim ersten Treffer eines Zaubers, der in keiner
   Datei steht; (2) bei einem Job ohne Einzelabwehr für sich (dann bleibt die Hilfe des Heilers); (3) wenn RSR aus ist –
   der Effekt-Handler misst trotzdem, nur die Zuordnung zum Cast fehlt dann, und der Treffer bleibt ungelernt (wie beim
   Tank).
