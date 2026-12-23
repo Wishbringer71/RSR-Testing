@@ -61,7 +61,7 @@ geprüft, nicht im Spiel beobachtet; „Modell“: gegen ein Modell der Regel, n
 |---|---|---|---|---|---|
 | U1 | Sicherheit vor Schaden, gewichtet; die Linie ist seine Haltung (Einstellung) | hat allein der Pull die Einzelabwehr geöffnet, gehen große Minderung, Schutzwall, Reflexion, Abtausch und die mittleren Abklingzeiten erst, wenn die Gesundheit beim gemessenen Verlauf innerhalb ihrer Wirkdauer unter die eingestellte Linie fiele; ein bekannter Tankbuster, eine Tankbuster-Vorhersage von BossModReborn, sein Befehl und die kritische Klasse heben die Rückhaltung auf | „Die Abwehr im Pull“ | Modell `tank_pull_defense_model.py` | keiner; die Selbstkorrektur der Zeit bis zum Tod (`ScoreTtkForecast`) steuert nach |
 | E1 | Sicherheit vor Schaden; sein Protokoll vom 01.10.2026 (große Minderung zu spät, beide auf einen Tankbuster) | vor einem vorhergesagten Tankbuster ohne Messung fällt die große Minderung oder Schutzwall vor den kurzen, nicht beide | „Die große Minderung zuerst“; „Je vorhergesagtem Tankbuster eine große Minderung oder Schutzwall“ | Protokoll vom 01.10.2026; The Balance | keiner |
-| E2 | Strecken statt verdoppeln, solange die Gruppe hält (sein Grundsatz, Konzept 08, „Wozu die Aussetzbedingungen da sind“) | nach Reflexion oder dem Gruppenwerkzeug wartet das andere, solange das erste wirkt, außer ein Mitglied steht in Gefährdungsklasse 1 oder käme dorthin | „Reflexion und Gruppenwerkzeug wechseln sich über eine Folge von Raidwides ab“ | Protokoll vom 01.10.2026 | keiner |
+| E2 | Strecken statt verdoppeln, solange die Gruppe hält (sein Grundsatz, Konzept 08, „Wozu die Aussetzbedingungen da sind“) | nach Reflexion oder dem Gruppenwerkzeug wartet das andere, solange das erste wirkt, außer der angekündigte Treffer nimmt mindestens, was ein großer Schild schluckt, oder ein Mitglied steht in Gefährdungsklasse 1 oder käme dorthin | „Reflexion und Gruppenwerkzeug wechseln sich über eine Folge von Raidwides ab“ | Protokoll vom 01.10.2026 | keiner |
 | O1 | Ohne Heiler den eigenen Tod hinauszögern (Konzept 08, „Ohne Heiler: den eigenen Tod hinauszögern“) | ohne lebenden Heiler entfallen Pull-Rückhaltung, feste Staffel und die Reserve des Plans; unter einer Unverwundbarkeit bleibt zurückgehalten | „Ohne Heiler: der Tank“ | Modell `tank_pull_defense_model.py` | keiner |
 | M1 | Sicherheit vor Schaden | erreicht gemeldeter, noch nicht zugefügter Schaden die LP, geht die Unverwundbarkeit vor jeder anderen Notfähigkeit | „Ein gemeldeter Treffer, der tötet“ | 690 Treffer, Mitschnitte 25.10.–05.11.2026 | Entscheidungszeile mit gemeldetem Schaden und LP; je Sitzung die wachsende längste Wartezeit |
 
@@ -1165,8 +1165,9 @@ Reihenfolge zu ändern. Die Zahlen 30 und 60 sind feste Werte ohne Herleitung un
 **Sachstand** (`TankAreaDefenseStretched`, A340). Nach Reflexion oder dem Gruppenwerkzeug des Jobs – Heiliger Quell und
 Waffengang, Abschütteln, Dunkler Bote, Wackeres Herz – wartet das andere, solange das erste wirkt: eine Minderung für
 die Dauer aus dem Wirktext, eine Barriere, bis sie verbraucht ist (fehlt ihr Status beim Tank einen GCD nach dem Druck).
-Beide gehen zusammen, wenn ein Mitglied in Gefährdungsklasse 1 steht oder der angekündigte Treffer, wie gemessen, ein
-ungeschütztes dorthin brächte – die Schranke der allgemeinen Streckung (Konzept 08,
+Beide gehen zusammen, wenn der angekündigte Treffer, wie gemessen, mindestens nimmt, was ein großer Schild schluckt
+(Konzept 08, „Gestreckt wird vor kleinen Treffern, gestapelt vor großen“), ein Mitglied in Gefährdungsklasse 1 steht oder
+der Treffer ein ungeschütztes dorthin brächte – die Schranke der allgemeinen Streckung (Konzept 08,
 „Die Abwehrsperren: allgemeine Schranke, Sonderregeln je Job“, „Die Stufen“). Option
 „Spread Reprisal and the party mitigation over a run of area attacks", ab Werk an.
 - *Ohne die Regel* wirkt jede der vier Rotationen das Gruppenwerkzeug und im nächsten Einwebeplatz Reflexion, beide auf
@@ -1174,7 +1175,7 @@ ungeschütztes dorthin brächte – die Schranke der allgemeinen Streckung (Konz
 - *Referenz:* The Balance stapelt beide für einen großen Treffer und verteilt sie über mehrere. Die Größe misst die
   Flächentabelle, gelesen unter der Minderung, die beim Einschlag noch steht (Konzept 08,
   „Warum die Schranke so misst“); ob ein großer Treffer nach dem ersten Werkzeug noch das zweite bekommt, entscheidet
-  damit, ob ihr Rest ein ungeschütztes Mitglied in Gefährdungsklasse 1 brächte. Sein Grundsatz (Konzept 08,
+  damit, ob ihr Rest noch groß ist oder ein ungeschütztes Mitglied in Gefährdungsklasse 1 brächte. Sein Grundsatz (Konzept 08,
   „Wozu die Aussetzbedingungen da sind"): die Dauer der Drosselung zählt, strecken statt verdoppeln, solange die Gruppe
   hält.
 - *Im Kampf:* Zwei Raidwides kurz nacheinander bekommen je ein Werkzeug statt der erste beide und der zweite keines. Ein

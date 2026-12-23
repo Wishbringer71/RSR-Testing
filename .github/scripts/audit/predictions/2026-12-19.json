@@ -468,6 +468,13 @@
   "match": "movement check: .* it lands where there is no floor"
  },
  {
+  "id": "stretched-area-defense-spares-large-hits",
+  "archive": "A1409",
+  "kind": "absent",
+  "situation": "holding: ",
+  "match": "rated ([4-9][0-9]|1[0-9][0-9])\\D{0,2}% .*holding: .*(Temperance or Liturgy|Macrocosmos or Collective Unconscious|party mitigation) still in effect \\(area\\)"
+ },
+ {
   "id": "bell-follow-up-not-chosen",
   "archive": "A1207",
   "kind": "absent",

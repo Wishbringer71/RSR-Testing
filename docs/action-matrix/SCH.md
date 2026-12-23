@@ -118,10 +118,20 @@ direkt: 46 · ungenutzt: 3 · über andere Aktion: 2
 | Energy Drain | Regel prüft | Aetherflow |
 | Energy Drain | Regel prüft | Dissipation |
 | Excogitation | Regel prüft | Recitation |
+| Expedient | Regel sperrt vorher | Fey Illumination |
+| Expedient | Regel sperrt vorher | Sacred Soil |
+| Fey Illumination | Regel sperrt vorher | Expedient |
+| Fey Illumination | Regel sperrt vorher | Sacred Soil |
 | Ruin | Regel prüft | Art of War |
 | Ruin | Regel prüft | Bio II |
+| Seraphism | Regel sperrt vorher | Expedient |
+| Seraphism | Regel sperrt vorher | Fey Illumination |
+| Seraphism | Regel sperrt vorher | Sacred Soil |
 | Seraphism | Regel prüft | Summon Seraph |
+| Summon Seraph | Regel sperrt vorher | Expedient |
 | Summon Seraph | Regel prüft | Fey Blessing |
+| Summon Seraph | Regel sperrt vorher | Fey Illumination |
+| Summon Seraph | Regel sperrt vorher | Sacred Soil |
 | Summon Seraph | Regel prüft | Whispering Dawn |
 
 ## Wechselwirkungen und Zeit

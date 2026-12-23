@@ -103,6 +103,8 @@ recorded cases his own attacks brought most of the healing Walking Dead asks for
   there is nothing else to do, judged by their own line, and for heals begun shortly after an idle moment.
 - "Heal over time against an enemy's damage over time" now counts announced hits of known size: a member the damage over time
   and the hit together would take below the heal threshold gets the heal over time before the hit instead of after it.
+- Party mitigation takes turns only on small area attacks. Before one that takes 25 % of max HP or more, as measured, every ready
+  tool goes out: White Mage, Astrologian and the tanks no longer hold the second one back. Scholar and Sage now take turns too.
 
 ## White Mage
 

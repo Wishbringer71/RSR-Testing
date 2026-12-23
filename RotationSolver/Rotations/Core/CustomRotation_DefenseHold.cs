@@ -180,14 +180,23 @@ public partial class CustomRotation
 	/// <summary>
 	/// The stretching of a job's own defense: after one of <paramref name="triggers"/> the rest waits
 	/// until that trigger's effect has run out, so two hits in a row both get something instead of
-	/// the first getting everything. Area scope; yields like <see cref="HoldAreaDefense"/>.
+	/// the first getting everything. Area scope; yields like <see cref="HoldAreaDefense"/>, and to a hit that takes at least
+	/// what a large shield absorbs: held back from it, a tool often waits until the first one is ready again, and a fifth of
+	/// the mitigation is lost (concept 08, "Gestreckt wird vor kleinen Treffern, gestapelt vor großen", A1409).
 	/// </summary>
 	/// <param name="rule">What the hold is, in a few words, for the diagnostics window.</param>
 	/// <param name="triggers">The actions after which the job's area defense waits.</param>
 	/// <returns>True while the stretch holds.</returns>
 	protected static bool AreaDefenseStretched(string rule, params IBaseAction[] triggers)
 	{
-		return HoldAreaDefense(AnyTriggerInEffect(triggers, true), rule);
+		if (!AnyTriggerInEffect(triggers, true))
+		{
+			return false;
+		}
+
+		return DataCenter.AnnouncedHitIsLarge
+			? Record("area", rule, false, $"the announced cast takes {DataCenter.AnnouncedAreaShare:P0} of max HP as measured, a large hit")
+			: HoldAreaDefense(true, rule);
 	}
 
 	/// <summary>

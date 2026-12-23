@@ -190,8 +190,8 @@ Stapel alle 20 s, höchstens 3. Beide sind verschiedene Status und stapeln: zusa
 **Die These ist ein Fall der Heilerregel, keine Sonderregel des Weisen** („Universell zuerst“, Stufe „Heiler“). Ob eine
 gemessene fremde Gruppenminderung anderer Familie die eigene Streckung auslöst wie eine eigene, ist für alle Heiler und
 in beide Richtungen offen; Fall, Konstruktion und Preis stehen in Konzept 08, „Was die Sperren im Spiel bewirken“, Punkt
-„Zusammenspiel mit anderen Klassen“ (TODO, „Streckung: fremde Gruppenminderung anderer Familie“), und ob Gelehrter und
-Weiser überhaupt strecken, in Konzept 08, „Die Stufen“ (TODO, „Streckung: Gelehrter und Weiser“). Für dieses Paar heißt
+„Zusammenspiel mit anderen Klassen“ (TODO, „Streckung: fremde Gruppenminderung anderer Familie“).
+Für dieses Paar heißt
 das: Liegen zwei Raidwides mehr als 15 s und weniger als 30 s auseinander, bekommt der erste −19 % und der zweite von
 beiden Heilern nichts; gestreckt bekäme jeder −10 %. Ist der zweite der größere, steht er ungemindert.
 

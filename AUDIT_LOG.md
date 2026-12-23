@@ -41826,6 +41826,28 @@ aus); ein schwebender Gegner wird waagerecht gemessen, der Boden darf bis zu 10 
 
 **Prüfgrad:** Compile, Prüfskripte, Client disassembliert. Im Spiel nicht beobachtet.
 
+**Frage:** Sollen Gelehrter und Weiser ihre Gruppenmittel strecken wie Weißmagier und Astrologe?
+
+**Messung:** 1.076 Raidwides aus 30 Mitschnitten in 260 Folgen, je Job die Mittel mit ihren Wirktextwerten nachgerechnet
+(Tabelle: Konzept 08, „Gestreckt wird vor kleinen Treffern, gestapelt vor großen“). Die Streckung, wie Weißmagier,
+Astrologe und die Tanks sie hatten, gab erst bei Lebensgefahr nach und verhinderte rund ein Fünftel weniger Schaden als
+Stapeln (Weißmagier 42,3 gegen 52,8 ganze LP-Balken). Gibt sie schon vor einem Treffer nach, der mindestens nimmt, was ein
+großer Schild schluckt (25 %), ist sie in jeder Zahl mindestens so gut wie Stapeln, und weniger Treffer stehen ohne Mittel
+(Gelehrter 119 statt 157).
+
+In zwölf Spuren hielt die Streckung des Weißmagiers in 182 von 200 Lagen vor einem Wirken mit mindestens 28 %.
+
+**Geändert:** `AreaDefenseStretched` weicht vor einem gemessenen großen Treffer, für alle Leser: Weißmagier, Astrologe, vier
+Tanks. Gelehrter und Weiser strecken jetzt mit. Damit tut die Tank-Option, was ihr Text sagt („A big hit … gets both“).
+
+**Preis:** Folgt auf einen großen Treffer binnen der Abklingzeit ein zweiter, steht er ohne die gestapelten Mittel.
+
+**Grenzen:** Das Modell führt die LP zwischen den Treffern nicht und nimmt Barrieren mit 8 % an; kein epischer Raid.
+
+*Vorhersage:* `stretched-area-defense-spares-large-hits`.
+
+**Prüfgrad:** Messung mit Modell, Compile, Prüfskripte. Im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

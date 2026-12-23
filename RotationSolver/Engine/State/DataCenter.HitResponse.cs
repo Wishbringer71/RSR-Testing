@@ -694,4 +694,10 @@ internal static partial class DataCenter
 
 		return string.Join(" | ", parts);
 	}
+
+	/// <summary>
+	/// Whether the announced area hit takes at least what a large shield absorbs, under the mitigation that stands when it
+	/// lands. False for a hit never measured (concept 08, "Gestreckt wird vor kleinen Treffern, gestapelt vor großen").
+	/// </summary>
+	internal static bool AnnouncedHitIsLarge => AnnouncedAreaShare >= LargeShieldShare;
 }

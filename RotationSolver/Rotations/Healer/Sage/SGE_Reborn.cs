@@ -269,6 +269,11 @@ public sealed partial class SGE_Reborn : SageRotation
 	[RotationDesc(ActionID.PanhaimaPvE, ActionID.KeracholePvE, ActionID.HolosPvE)]
 	protected override bool DefenseAreaAbility(IAction nextGCD, out IAction? act)
 	{
+		if (AreaDefenseStretched("Sage: party mitigation still in effect", KeracholePvE, PanhaimaPvE, HolosPvE))
+		{
+			return base.DefenseAreaAbility(nextGCD, out act);
+		}
+
 		if (!PanhaimaPvE.Cooldown.IsCoolingDown)
 		{
 			if (PhysisIiPvE.CanUse(out act))

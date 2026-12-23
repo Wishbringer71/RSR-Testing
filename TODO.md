@@ -407,13 +407,6 @@ Schnitter liest eine Id-Liste statt `DamageWindowOpen`. Im Kampf: ein Verstärke
 Statusänderung sieht der Schnitter den Burst der Gruppe nicht. Nächster Schritt: Nachmessung an der Spur vom 21. bis
 25.11.2026, Loop zur Liste. Konzept 03, „K3 – Fenster der Gruppe am Spiel messen“.
 
-### Streckung: Gelehrter und Weiser · N
-
-Gelehrter und Weiser strecken nicht; ihre Gruppenmittel fallen auf denselben Treffer, und der nächste Raidwide steht
-ohne sie. Der Grund im Konzept trennt sie nicht von Weißmagier und Astrologe. Ort: Streckungsbaustein
-(`AreaDefenseStretched`). Nächster Schritt: Loop zur Konstruktion im Konzept, dann Code. Konzept 08, „Die
-Stufen“.
-
 ### Streckung: fremde Gruppenminderung anderer Familie · N
 
 Mit zwei Heilern fallen beide Heilerminderungen auf den ersten Raidwide, der zweite steht ohne sie. Ort:

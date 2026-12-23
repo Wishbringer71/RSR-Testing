@@ -15,6 +15,9 @@ are not reconstructed here.
 
 ## Unreleased
 
+`CustomRotation.AreaDefenseStretched` (and `TankAreaDefenseStretched` with it) also lets the rest of the area defense go
+when the announced hit takes at least what a large shield absorbs, as measured. Before, only danger to a member ended it.
+
 ### New in RotationSolver: `ActionTooltip.CareKind.Amplify`
 
 `ActionTooltip.CareOf` answers `Amplify` for an action that only strengthens a heal to come (Zoe, Krasis, Soteria, Synastry,

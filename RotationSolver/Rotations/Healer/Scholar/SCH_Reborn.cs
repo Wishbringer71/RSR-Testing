@@ -448,6 +448,12 @@ public sealed partial class SCH_Reborn : ScholarRotation
 			return true;
 		}
 
+		// Not above: Consolation's charges end with Seraph, and Deployment Tactics needs the shield that stands now.
+		if (AreaDefenseStretched("Scholar: party mitigation still in effect", SacredSoilPvE, ExpedientPvE, FeyIlluminationPvE))
+		{
+			return base.DefenseAreaAbility(nextGCD, out act);
+		}
+
 		// It's always good as a defensive ability
 		if (ShouldUseSacredSoil(out act))
 		{
