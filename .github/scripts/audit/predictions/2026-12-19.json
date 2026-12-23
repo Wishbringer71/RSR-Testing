@@ -447,6 +447,13 @@
   "match": "area hits together: .+ #4646[67] at "
  },
  {
+  "id": "area-series-measured-whole",
+  "archive": "A1401",
+  "kind": "present",
+  "situation": "area series .* #\\d+: hits [0-9.,]+ s after its first landing",
+  "match": "area series .* #\\d+: over, .* in all - one clean reading"
+ },
+ {
   "id": "bell-follow-up-not-chosen",
   "archive": "A1207",
   "kind": "absent",

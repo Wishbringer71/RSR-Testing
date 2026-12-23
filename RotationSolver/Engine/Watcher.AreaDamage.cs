@@ -190,7 +190,7 @@ public static partial class Watcher
 		var clean = IsCleanAreaReading(landing);
 		if (highest > 0f && !landing.OutOfSync)
 		{
-			OtherConfiguration.MeasureAreaShare(id, highest, clean);
+			OtherConfiguration.MeasureAreaShare(id, highest, NoteSeriesReading(id, highest, clean));
 			RecordAreaSeriesSpan(id, span);
 			MarkMeasuredUnmitigated(id);
 		}
@@ -321,6 +321,87 @@ public static partial class Watcher
 
 		// Whether its landings were measured (RecordAreaSeriesSpan): only then is its whole span a reading when it ends.
 		public bool Measured;
+
+		// How far apart two landings of it lie at most: the action's cast time.
+		public float CastSeconds;
+
+		// The sum of the member it took the most from, whether every landing measured so far was clean, and whether that sum is
+		// still owed as a reading at its end (NoteSeriesReading).
+		public float Highest;
+		public bool Clean = true;
+		public bool Owed;
+	}
+
+	// Whether a landing goes in as a clean reading at once. A running sum of a series does not: it raises the figure, and
+	// counted clean it would spread the readings so far that no rule could ever lower a weakened series. The whole series goes
+	// in clean when it ends (CloseAreaSeries). A single landing of an action not known as a series is its own whole
+	// (concept 13, "Stufe 3", Flächenserien, A1401).
+	private static bool NoteSeriesReading(uint listed, float sum, bool clean)
+	{
+		if (!_areaSeries.TryGetValue(listed, out var series))
+		{
+			return clean;
+		}
+
+		series.Highest = Math.Max(series.Highest, sum);
+		series.Clean &= clean;
+		series.Owed |= series.Last > series.First || OtherConfiguration.AreaSeriesSpan.ContainsKey(listed);
+		return clean && !series.Owed;
+	}
+
+	private static void CloseAreaSeries(uint listed, AreaSeries series)
+	{
+		if (!series.Measured)
+		{
+			return;
+		}
+
+		if (series.Last > series.First)
+		{
+			OtherConfiguration.MeasureAreaSeriesSpan(listed, (float)(series.Last - series.First).TotalSeconds, true);
+		}
+
+		if (series.Owed && series.Clean)
+		{
+			OtherConfiguration.MeasureAreaShare(listed, series.Highest, true);
+			DefenseTrace.Line($"area series {DataCenter.ActionName(listed)} #{listed}: over, {series.Highest:P0} in all - one clean reading");
+		}
+	}
+
+	/// <summary>
+	/// Closes every area series whose last landing lies further back than the action's cast time: nothing can follow it any
+	/// more. Asked every frame, so the last series of a fight is measured too. One with a landing whose absorbed part is still
+	/// open waits for it.
+	/// </summary>
+	internal static void CloseEndedAreaSeries()
+	{
+		if (_areaSeries.Count == 0)
+		{
+			return;
+		}
+
+		var now = DateTime.Now;
+		foreach (var (listed, series) in _areaSeries)
+		{
+			if ((now - series.Last).TotalSeconds > series.CastSeconds && !HasOpenLanding(listed))
+			{
+				_ = _areaSeries.Remove(listed);
+				CloseAreaSeries(listed, series);
+			}
+		}
+	}
+
+	private static bool HasOpenLanding(uint listed)
+	{
+		foreach (var landing in _areaLandings)
+		{
+			if (landing.Listed == listed)
+			{
+				return true;
+			}
+		}
+
+		return false;
 	}
 
 	// The span is the time from the series' first landing to this one: how long after its first hit the series still hits.
@@ -341,13 +422,13 @@ public static partial class Watcher
 
 		if (fresh)
 		{
-			// The series before is whole: its span is one clean reading (concept 13, "Stufe 6", A1047).
-			if (series is { Measured: true } && series.Last > series.First)
+			// The series before is whole: its span and its sum are one clean reading each (concept 13, "Stufe 6", A1047).
+			if (series != null)
 			{
-				OtherConfiguration.MeasureAreaSeriesSpan(listed, (float)(series.Last - series.First).TotalSeconds, true);
+				CloseAreaSeries(listed, series);
 			}
 
-			series = new AreaSeries { First = now };
+			series = new AreaSeries { First = now, CastSeconds = castSeconds };
 			_areaSeries[listed] = series;
 		}
 

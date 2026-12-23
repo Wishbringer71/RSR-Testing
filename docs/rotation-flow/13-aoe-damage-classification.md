@@ -2379,12 +2379,9 @@ Ohne das bliebe nach einem Patch jede unveränderte Aktion übernommen, bis ein 
   übernommenen lockert es sie (eine Widerlegung braucht dann eine saubere Messung weniger); tritt es bei einer Aktion in
   jeder Version gleich auf, heben sich beide auf. Die Bewertung 0 einer schadenlosen Aktion ist eine saubere Messung von
   0 – anders als ein Tankbuster-Treffer, den eine Unverwundbarkeit aufhielt („Null zählt nicht") –, und sie kommt nur
-  als erste: Folgt ihr doch Schaden, weitet sie die Streuung und hemmt die Senkung. Einheit ist die Landung, bei einer
-  Serie (A349) also die laufende Summe: Teilsummen weiten `Low` und erhöhen `Count`: In der übernommenen Schicht hemmt
-  das die Senkung (5b greift nie, Regel 5 verlangt mehr Landungen); in der laufenden erfüllt es Zahl und Streuung von
-  Regel 5 früher, und die Senkung hält dann nur noch deren dritte Bedingung, der Höchstwert – die volle Summe – um mehr
-  als einen Wurf unter dem alten. Stufe 3 behält die Landung als Einheit (A492, Abschnitt
-  „Stufe 3: Senken nach Regel 5, 5b und gleichbleibendem Abfall“, Lagen).
+  als erste: Folgt ihr doch Schaden, weitet sie die Streuung und hemmt die Senkung. Einheit ist die Landung; bei einer
+  Serie (A349) heben ihre laufenden Summen den Wert sofort, unsauber, und ihr Endstand geht als eine saubere Messung ein,
+  wenn sie endet (A1401, „Stufe 3: Senken nach Regel 5, 5b und gleichbleibendem Abfall“, Lagen, *Flächenserien*).
 - *Tankbuster:* jede abgelegte Serie (A454) mit ihrer Summe, ihrer Dauer und „nur als Wirken auf das Ziel". Sauber, wenn
   sie nicht unter einer Verwundbarkeit lag; eine unter Schadensplus wird gar nicht abgelegt. `Low` und `High` aus der
   Summe.
@@ -2469,8 +2466,7 @@ schlug an, nichts ging in Quarantäne.
 - *„Zwei Dateien je Speicher verdoppeln die Fehlerstellen."* Die alte läuft über den unveränderten Weg und kann nur
   steigen. Die neue prüfen Invarianten bei jedem Speichern und das Modell. Bleibt: Er setzt einen Speicher nur zurück,
   wenn er beide Dateien löscht.
-- *„Die Landung als Einheit misst bei Serien Teilsummen."* Wirkt in Stufe 1 nicht; in den Regeln 5 und 5b nur hemmend,
-  also im Preis von Abklingzeiten, nicht von Leben.
+- *„Eine Serie misst Teilsummen."* Sie heben nur; sauber zählt ihr Endstand (Stufe 3, Lagen, *Flächenserien*).
 - *„Zwei Spielclients mit demselben Konfigurationsordner zählen gegeneinander."* Die Zusammenführung nimmt je Zählung
   die höhere, eine Zählung des anderen Clients kann so fehlen: in der laufenden Schicht hemmt das die Senkung, in der
   übernommenen lockert es sie um wenige Messungen. Von hier nicht zu unterscheiden; selten.
@@ -2628,19 +2624,26 @@ Einträge.
   Messungen wie die alten (5); einer aus der alten Datei, der streut, nie in dieser Version („Preis“).
 - *Unlesbare Spielversion:* Keine Messung kommt in die laufende Schicht, also senkt nichts.
 - *Ohne Stufensynchronisation* wird nichts abgelegt (Regel 8), also senkt nichts.
-- *Flächenserien* (A349): Abgelegt wird jede Landung mit der laufenden Summe, die Teilsummen weiten die Streuung. Regel
-  5b und der gleichbleibende Abfall senken eine Serie deshalb nie. Regel 5 senkt sie erst, wenn die laufende Version so
-  viele Landungen sah wie die übernommene und ihre volle Summe um mehr als einen Wurf darunter liegt. Verworfen ist die
-  Serie als Einheit der Messung: Ein neues Messverfahren ließe jede Flächenzahl bis zu ihrer nächsten Landung
-  unbestätigt – je kleinem Raidwide eine Gruppenminderung mehr. Ein Serienende gibt es: Stufe 6 erkennt es an derselben
-  Aktion, die nach einer Wirkzeit wieder landet. Preis der Landung als Einheit: Eine Flächenserie aus der alten Datei
-  sinkt nie, auch nach einem Patch, der sie abschwächt – der gleichbleibende Abfall braucht drei Messungen innerhalb
-  eines Wurfs, die Teilsummen streuen weiter, und Regel 5 gilt für solche Schichten nicht. Das widerspricht seinem
-  Auftrag („nicht dauerhaft unwidersprochen“) und kostet je Cast eine Gruppenminderung, die sie nicht mehr braucht.
-  *Offen, mit Preis* (TODO, „Flächentabelle: Serien aus der alten Datei sinken nie“): Konstruktion: nur den Endstand
-  einer Serie (Serienende wie in Stufe 6) als saubere Messung führen, die Teilsummen als unsaubere – sie heben weiter
-  sofort –, ohne die Bedeutung des Werts und damit das Messverfahren zu ändern; Preis: Die letzte Serie je Aktion und
-  Sitzung zählt nicht sauber, die Widerlegung kommt eine Serie später.
+- *Flächenserien* (A349, A1401): Eine Aktion, die schon als Serie bekannt ist (`AreaSeriesSpan`), legt jede laufende Summe
+  als unsaubere Messung ab: Sie hebt den Wert sofort, zählt aber weder zur Streuung noch für eine Widerlegung. Endet die
+  Serie, geht ihr Endstand als eine saubere Messung ein, wenn jede ihrer Landungen sauber war. Sie endet, wenn seit ihrer
+  letzten Landung mehr als ihre Wirkzeit vergangen ist oder derselbe anvisierbare Gegner sie neu wirkt; mit ihr endet die
+  Messung ihrer Dauer (Stufe 6). So senken die Regeln 5, 5b und der gleichbleibende Abfall eine Serie wie
+  einen einzelnen Treffer, auch eine aus der alten Datei.
+  *Bedarf:* In seinen Tabellen vom 16.12.2026 stehen 522 Flächenaktionen, 46 davon als Serie; zehn der 46 tragen einen
+  Wert aus der alten Datei. Mit Teilsummen als sauberen Messungen lag die Streuung solcher Einträge bei einem Vielfachen
+  eines Wurfs (Beispiel: 4 % bis 84 %), und keine Senkregel griff je.
+  *Verworfen:* ein neues Messverfahren mit der Serie als Einheit – jede Flächenzahl gälte bis zu ihrer nächsten Landung als
+  unbestätigt, je kleinem Raidwide eine Gruppenminderung mehr; die Nullvariante – ein abgeschwächter Angriff behielte seinen
+  alten Wert für immer.
+  *Preis:* Eine bekannte Serie gilt in einer neuen Spielversion erst nach ihrem Ende als bestätigt, nicht schon nach ihrem
+  ersten Treffer; bis dahin wird sie gemindert. Der erste Treffer einer noch unbekannten Serie ist eine saubere Messung und
+  weitet die Streuung ihrer ersten Schicht. Bricht der Tod des Gegners eine Serie ab, zählt ihr kleinerer Endstand mit; er
+  weitet die Streuung und hemmt die Senkung.
+  *Falsifikation:* „Kein Defekt“ widerlegen die zehn Einträge. „Option falsch“: Ein zu früh beendeter Endstand könnte falsch
+  senken – er allein nicht, weil der gleichbleibende Abfall drei Messungen innerhalb eines Wurfs verlangt und der nächste
+  volle Treffer wieder hebt. „Ausgeliefert, und nichts ändert sich“: So ist es, bis ein Patch eine Serie abschwächt; vorher
+  zeigt sich nur, dass eine saubere Messung je Serie dazukommt.
 
 **Preis.** Der Preis der Senkregeln steht im Abschnitt „Die Regeln“: für Einträge der alten Datei unter
 „Für die Einträge aus der alten Datei gilt nur der gleichbleibende Abfall“, Punkt *Preis*; für den Stack, dessen alte
@@ -2925,10 +2928,10 @@ Abfall, je Serie eine saubere Messung am Ende. (c) Abklingen mit der Zeit. (d) N
 
 **Entscheidung:** (b) für die drei Speicher mit Zahlenschlüssel (Serie, Pause, Dauer der Flächenserie), sein
 gleichbleibender Abfall für die Markertreffer.
-- *Was eine saubere Messung ist:* eine ganze Serie. Endet sie (die Glocke: ihr Fenster ist abgelaufen; die Fläche: dieselbe
-  Aktion landet nach einer Wirkzeit wieder), geht ihr Endstand ein – die Zahl der Treffer, die längste Pause, die Dauer.
-  Teilstände senkten nie: Bei der Fläche weiten sie die Streuung so, dass 5b und der gleichbleibende Abfall nie greifen
-  (Stufe 3, „Flächenserien“), und die Werte aus der alten Datei blieben für immer.
+- *Was eine saubere Messung ist:* eine ganze Serie. Endet sie (die Glocke: ihr Fenster ist abgelaufen; die Fläche: seit der
+  letzten Landung ist mehr als ihre Wirkzeit vergangen), geht ihr Endstand ein – die Zahl der Treffer, die längste Pause, die Dauer.
+  Teilstände als saubere Messungen senkten nie: Sie weiten die Streuung so, dass 5b und der gleichbleibende Abfall nie
+  greifen, und die Werte aus der alten Datei blieben für immer.
 - *Steigen sofort:* Übersteigt ein Teilstand mitten in der Serie den gezeigten Wert, hebt er ihn sofort, als unsaubere
   Messung – sie zählt nicht zur Streuung und nicht für eine Widerlegung, hebt aber den Wert.
 - *Toleranz:* das Verhältnis eines Schadenswurfs (1,05 / 0,95, rund 10,5 %) wie in Stufe 3. Für Zahlen der Treffer heißt

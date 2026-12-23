@@ -13,6 +13,7 @@ internal static partial class TargetUpdater
 	{
 		ReportedDamage.Update(party);
 		AbsorbedDamage.Update();
+		Watcher.CloseEndedAreaSeries();
 	}
 
 	// Per enemy the provoke waits for: the member it turned to, and since when (A500). Per enemy since every action chooses

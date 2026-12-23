@@ -553,3 +553,5 @@ turn you away from the real one. Now only a cast that ends with the marker count
 - An area cast shorter than two GCDs is now answered: the party mitigation and healing ahead get the first GCD of the cast,
   as long as the press still lands before the hit. Before, a listed cast of up to one GCD opened them only once it had been
   measured as a big hit.
+- The learned damage of an area attack that hits several times is now measured by the whole series once it is over. After a
+  patch that weakens such an attack, its figure can come down again and stops costing a party mitigation at every cast.

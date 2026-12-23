@@ -216,6 +216,6 @@ internal static partial class DataCenter
 		_heldLandedAt = float.NaN;
 	}
 
-	private static string ActionName(uint actionId)
+	internal static string ActionName(uint actionId)
 		=> $"{Service.GetSheet<Action>().GetRowOrDefault(actionId)?.Name.ExtractText() ?? "?"} #{actionId}";
 }

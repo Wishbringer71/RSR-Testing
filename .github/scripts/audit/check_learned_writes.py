@@ -65,8 +65,17 @@ SERIES_MEASURES = (
     (HIT_SERIES, 'the series closed when its window passed', re.compile(
         r'if\s*\(\s*_open\.Remove\(id,\s*out\s+var\s+ended\)\s*\)\s*\{\s*Close\(id,\s*ended\);')),
     (AREA_SERIES, 'the whole area series span measured clean at its end', re.compile(
-        r'if\s*\(\s*fresh\s*\)\s*\{.*?MeasureAreaSeriesSpan\(listed,[^;]*,\s*true\).*?series\s*=\s*new\s+AreaSeries',
+        r'void\s+CloseAreaSeries\([^)]*\)\s*\{(?:(?!\bstatic\b).)*?MeasureAreaSeriesSpan\(listed,[^;]*,\s*true\)', re.S)),
+    (AREA_SERIES, 'the whole sum of an area series measured clean at its end', re.compile(
+        r'void\s+CloseAreaSeries\([^)]*\)\s*\{(?:(?!\bstatic\b).)*?series\.Owed\s*&&\s*series\.Clean\s*\)\s*\{\s*'
+        r'OtherConfiguration\.MeasureAreaShare\(listed,\s*series\.Highest,\s*true\)', re.S)),
+    (AREA_SERIES, 'a running sum of an area series measured unclean', re.compile(
+        r'MeasureAreaShare\(id,\s*highest,\s*NoteSeriesReading\(id,\s*highest,\s*clean\)\).*?return\s+clean\s*&&\s*!series\.Owed;',
         re.S)),
+    (AREA_SERIES, 'an area series closed when the next one starts', re.compile(
+        r'if\s*\(\s*fresh\s*\)\s*\{.*?CloseAreaSeries\(listed,\s*series\);.*?series\s*=\s*new\s+AreaSeries', re.S)),
+    (AREA_SERIES, 'an area series closed once nothing can follow it', re.compile(
+        r'_areaSeries\.Remove\(listed\);\s*CloseAreaSeries\(listed,\s*series\);')),
     (AREA_SERIES, 'the rise of an area series span measured unclean', re.compile(
         r'MeasureAreaSeriesSpan\(actionId,\s*span,\s*false\)')),
 ) + tuple(item for table, revision in SERIES_STORES for item in (
@@ -178,9 +187,21 @@ def self_test():
                 if (series.Counted > 1) { OtherConfiguration.MeasureHitSeries(actionId, series.Counted, Milliseconds(series.LongestGap), series.Share, true); }
             }''',
         AREA_SERIES: '''
+            OtherConfiguration.MeasureAreaShare(id, highest, NoteSeriesReading(id, highest, clean));
+            private static bool NoteSeriesReading(uint listed, float sum, bool clean) { return clean && !series.Owed; }
+            private static void CloseAreaSeries(uint listed, AreaSeries series)
+            {
+                if (series.Last > series.First) { OtherConfiguration.MeasureAreaSeriesSpan(listed, span, true); }
+                if (series.Owed && series.Clean) { OtherConfiguration.MeasureAreaShare(listed, series.Highest, true); }
+            }
+            internal static void CloseEndedAreaSeries()
+            {
+                _ = _areaSeries.Remove(listed);
+                CloseAreaSeries(listed, series);
+            }
             if (fresh)
             {
-                if (series is { Measured: true }) { OtherConfiguration.MeasureAreaSeriesSpan(listed, span, true); }
+                if (series != null) { CloseAreaSeries(listed, series); }
                 series = new AreaSeries { First = now };
             }
             OtherConfiguration.MeasureAreaSeriesSpan(actionId, span, false);''',
@@ -280,6 +301,12 @@ def self_test():
         (HIT_SERIES, 'Close(id, ended);', '', 'the series closed when its window passed'),
         (AREA_SERIES, 'MeasureAreaSeriesSpan(listed, span, true)', 'MeasureAreaSeriesSpan(listed, span, false)',
          'the whole area series span measured clean at its end'),
+        (AREA_SERIES, 'MeasureAreaShare(listed, series.Highest, true)', 'MeasureAreaShare(listed, series.Highest, false)',
+         'the whole sum of an area series measured clean at its end'),
+        (AREA_SERIES, 'NoteSeriesReading(id, highest, clean));', 'clean);', 'a running sum of an area series measured unclean'),
+        (AREA_SERIES, 'return clean && !series.Owed;', 'return clean;', 'a running sum of an area series measured unclean'),
+        (AREA_SERIES, 'if (series != null) { CloseAreaSeries(listed, series); }', '', 'an area series closed when the next one starts'),
+        (AREA_SERIES, '_ = _areaSeries.Remove(listed);', '', 'an area series closed once nothing can follow it'),
         (AREA_SERIES, 'MeasureAreaSeriesSpan(actionId, span, false)', 'MeasureAreaSeriesSpan(actionId, span, true)',
          'the rise of an area series span measured unclean'),
         (STORE, 'revision: HitSeriesGapRevision)', ')', 'the learned file of HitSeriesGapOnPlayer loaded through its revision'),

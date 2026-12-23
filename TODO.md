@@ -568,14 +568,6 @@ Ort: Flächenanzeige, Sperrliste der Projection.
 Nächster Schritt: diese Kegel wie die falschen Ringe in Splatoons Sperrliste eintragen; dann Code.
 Konzept 13, „Flächenanzeige: eine richtige Anzeige je Wirken (Spiel, BossMod, Splatoon, RSR)“.
 
-### Flächentabelle: Serien aus der alten Datei sinken nie · N
-
-Eine Flächenserie, deren Wert aus der alten Datei stammt, behält nach einem abschwächenden Patch für immer ihren alten
-Anteil und kostet je Cast eine Gruppenminderung.
-Ort: Messung der Flächentabelle, saubere und unsaubere Messungen.
-Nächster Schritt: nur den Endstand einer Serie sauber führen, Teilsummen unsauber; dann Code.
-Konzept 13, „Stufe 3: Senken nach Regel 5, 5b und gleichbleibendem Abfall“.
-
 ### Flächentabelle: Güte des gelernten Anteils innerhalb einer Version ungeprüft · N
 
 Ein Anteil, den eine Barriere zu niedrig hielt, lässt Minderung aus, bis ein härterer Treffer ihn hebt; einer, den ein

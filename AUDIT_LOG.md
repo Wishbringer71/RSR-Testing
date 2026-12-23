@@ -41676,6 +41676,29 @@ Stufensynchronisation: nicht abgelegt“.
 
 **Prüfgrad:** Text des Clients über xivapi, Lesen des Codes. Kein Plugin-Code geändert.
 
+**Anlass:** TODO „Flächentabelle: Serien aus der alten Datei sinken nie“.
+
+**Befund:** Jede Landung einer Flächenserie ging mit der laufenden Summe als saubere Messung ein. Die Teilsummen weiteten die
+Streuung der Schicht, und weder Regel 5b noch der gleichbleibende Abfall konnten eine Serie je senken. An seinen Tabellen vom
+16.12.2026: 522 Flächenaktionen, 46 als Serie, zehn davon mit einem Wert aus der alten Datei.
+
+**Änderung:** Die laufende Summe einer bekannten Serie ist eine unsaubere Messung (`NoteSeriesReading`); der Endstand geht
+sauber ein, sobald seit der letzten Landung mehr als die Wirkzeit vergangen ist oder derselbe Gegner sie neu wirkt
+(`CloseAreaSeries`, `CloseEndedAreaSeries`, je Frame gefragt). Damit zählt auch die Dauer der letzten Serie eines Kampfes; sie
+ging bis dahin erst mit der nächsten Serie derselben Aktion ein und fehlte je Sitzung einmal.
+
+**Berichtigt:** Die Konstruktion im TODO nannte als Preis, dass die letzte Serie je Aktion und Sitzung nicht zählt. Die
+Abfrage je Frame beseitigt ihn.
+
+**Preis:** Eine bekannte Serie gilt nach einer neuen Spielversion erst nach ihrem Ende als bestätigt und wird bis dahin
+gemindert.
+
+*Vorhersage:* `area-series-measured-whole` – nach einer Flächenserie steht in `DefenseTrace.log` eine Zeile mit ihrem
+Endstand als sauberer Messung.
+
+**Prüfgrad:** Compile, Prüfskripte (`check_learned_writes.py` mit fünf neuen Fehlerfällen), Zählung in seinen Tabellen. Im
+Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
