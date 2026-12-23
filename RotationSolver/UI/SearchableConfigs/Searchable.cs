@@ -308,7 +308,7 @@ internal abstract class Searchable(PropertyInfo property) : ISearchable
 		}
 	}
 
-	private static float GutterSize => 22f * Scale;
+	internal static float GutterSize => 22f * Scale;
 
 
 	protected string? OverrideOwner => Setting is { } setting && ConfigStore.Instance is { } store ? store.OverrideOwner(setting) : null;

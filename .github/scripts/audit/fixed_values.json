@@ -3531,6 +3531,16 @@
    "status": "exception",
    "loop": "A1295",
    "reason": "Identities of the Ghimlyt Dark: its territory, the Schola colossus rubricatus (BNpcName) and Self-detonate (Action), each read from its sheet through xivapi v2 on 23.12.2026; no tunables."
+  },
+  {
+   "file": "RotationSolver/UI/SearchableConfigs/Searchable.cs",
+   "code": "internal static float GutterSize => 22f * Scale;",
+   "values": [
+    "22"
+   ],
+   "status": "exception",
+   "loop": "A1297",
+   "reason": "Upstream's width of the reset column of a settings row; the fork changed only its visibility, so the rotation options keep the same column."
   }
  ]
 }

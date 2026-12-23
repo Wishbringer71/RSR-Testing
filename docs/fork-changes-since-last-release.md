@@ -406,3 +406,12 @@ What this release changes in the fight. For the whole distance from upstream, se
 - **Smaller rotation fixes.** Blue Mage uses Angel's Snack ahead of the weaker party heals. Bard keeps your set song time from Army's Paeon to Mage's Ballad. White Mage's Asylum option for single heals works while you move, as its text says, where the enemies stay put. Dark Knight's Shadowstride opener leaves in the last half second and only at a target out of reach. Viper picks the coil for the side you stand on, not the side you stood on earlier.
 - **Rotation settings survive a renamed or newly picked rotation.** Picking the rotation you were already running, or picking one again after the plugin's rotations moved, no longer resets its options to their defaults. Options of duty rotations (Occult Crescent, Bozja, variant dungeons) set before that move are read again.
 - **"Stop single-target GCD heals once the target is above the threshold (Experimental)"** now also covers the Blue Mage's Pom Cure and the phantom jobs' Occult Cure II and Bozja's Lost Cure.
+- **The settings are translated.** German, French, Japanese, Korean and Traditional Chinese were English throughout;
+  Simplified Chinese lacked nearly half of the texts and had wrong action names in others. Every setting, note, menu and
+  hint now has a text in all six languages, the options of the rotations with their notes and choices included. Action,
+  status and duty names are those of the game client where its data is available. The introduction shown at the first start
+  and some buttons are still English. RSR follows Dalamud's language unless you choose another one.
+- **Rotation options show when they differ from their default.** One click on the mark resets the option, and the message
+  after it offers to undo that, as with every other setting. The notes of duty rotation options are shown as well.
+- **A game patch no longer switches No fall damage off for good.** When RSR cannot find the function in a new game version,
+  the setting is held off for that session only and applies again once it can.

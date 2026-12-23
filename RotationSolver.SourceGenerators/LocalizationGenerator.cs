@@ -7,7 +7,7 @@ using System.Text;
 namespace RotationSolver.SourceGenerators;
 
 [Generator(LanguageNames.CSharp)]
-public class LocalizationGenerator : IIncrementalGenerator
+public partial class LocalizationGenerator : IIncrementalGenerator
 {
 	public const string SourceLanguage = "en";
 
@@ -31,6 +31,14 @@ public class LocalizationGenerator : IIncrementalGenerator
 		"RS007",
 		"Invalid localization file",
 		"Localization file '{0}' could not be read: {1}",
+		"Localization",
+		DiagnosticSeverity.Warning,
+		true);
+
+	private static readonly DiagnosticDescriptor IncompleteDescriptor = new(
+		"RS008",
+		"Localization incomplete",
+		"Localization/Fork/{0}.json: {1}",
 		"Localization",
 		DiagnosticSeverity.Warning,
 		true);
@@ -113,6 +121,11 @@ public class LocalizationGenerator : IIncrementalGenerator
 			static (node, _) => node is VariableDeclaratorSyntax or PropertyDeclarationSyntax,
 			static (ctx, _) => IsGenerated(ctx.TargetNode) ? EntryList.Empty : Extract(ctx.TargetSymbol)).Collect();
 
+		var rotationOptions = context.SyntaxProvider.ForAttributeWithMetadataName(
+			LocalizationKeys.RotationConfigAttribute,
+			static (node, _) => node is PropertyDeclarationSyntax,
+			static (ctx, _) => IsGenerated(ctx.TargetNode) ? EntryList.Empty : Extract(ctx.TargetSymbol)).Collect();
+
 		var enumNames = context.SyntaxProvider.ForAttributeWithMetadataName(
 			LocalizationKeys.LocalizedNamesAttribute,
 			static (node, _) => node is EnumDeclarationSyntax,
@@ -126,12 +139,12 @@ public class LocalizationGenerator : IIncrementalGenerator
 				text.GetText(token)?.ToString() ?? string.Empty))
 			.Collect();
 
-		var combined = descriptions.Combine(uiMembers).Combine(enumNames).Combine(files);
+		var combined = descriptions.Combine(uiMembers.Combine(rotationOptions)).Combine(enumNames).Combine(files);
 
 		context.RegisterSourceOutput(combined, static (spc, data) =>
 		{
-			var (((descriptionLists, uiLists), nameLists), localizationFiles) = data;
-			Execute(spc, descriptionLists, uiLists, nameLists, localizationFiles);
+			var (((descriptionLists, (uiLists, optionLists)), nameLists), localizationFiles) = data;
+			Execute(spc, descriptionLists, uiLists.AddRange(optionLists), nameLists, localizationFiles);
 		});
 	}
 
@@ -143,7 +156,7 @@ public class LocalizationGenerator : IIncrementalGenerator
 		}
 
 		var directory = System.IO.Path.GetFileName(System.IO.Path.GetDirectoryName(path) ?? string.Empty);
-		return string.Equals(directory, "Localization", StringComparison.OrdinalIgnoreCase);
+		return string.Equals(directory, "Localization", StringComparison.OrdinalIgnoreCase) || IsForkFile(path);
 	}
 
 	private static bool IsGenerated(SyntaxNode node)
@@ -200,6 +213,7 @@ public class LocalizationGenerator : IIncrementalGenerator
 		ImmutableArray<LocalizationFile> localizationFiles)
 	{
 		var tables = new SortedDictionary<string, Dictionary<string, string>>(StringComparer.Ordinal);
+		var byText = new SortedDictionary<string, Dictionary<string, string>>(StringComparer.Ordinal);
 		Dictionary<string, string>? source = null;
 
 		foreach (var file in localizationFiles)
@@ -215,7 +229,11 @@ public class LocalizationGenerator : IIncrementalGenerator
 				continue;
 			}
 
-			if (file.Code == SourceLanguage)
+			if (IsForkFile(file.Path))
+			{
+				byText[file.Code] = parsed;
+			}
+			else if (file.Code == SourceLanguage)
 			{
 				source = parsed;
 			}
@@ -252,7 +270,7 @@ public class LocalizationGenerator : IIncrementalGenerator
 
 			// A translation belongs to the English text it was made from, en.json. Where the code says something else by now,
 			// the table leaves the entry out and Loc.Get falls back to the code's text; so does a copy of the English text
-			// (concept 24, "Übersetzungen: nur, was zum heutigen Text gehört", A1229).
+			// (concept 24, "Übersetzungen: jeder heutige Text in jeder Sprache", A1229).
 			foreach (var table in tables.Values)
 			{
 				foreach (var key in table.Keys.ToList())
@@ -262,6 +280,19 @@ public class LocalizationGenerator : IIncrementalGenerator
 					{
 						_ = table.Remove(key);
 					}
+				}
+			}
+
+			foreach (var own in byText)
+			{
+				if (!tables.TryGetValue(own.Key, out var table))
+				{
+					tables[own.Key] = table = new Dictionary<string, string>(StringComparer.Ordinal);
+				}
+
+				if (AddOwn(table, own.Value, current) is { } incomplete)
+				{
+					context.ReportDiagnostic(Diagnostic.Create(IncompleteDescriptor, Location.None, own.Key, incomplete));
 				}
 			}
 

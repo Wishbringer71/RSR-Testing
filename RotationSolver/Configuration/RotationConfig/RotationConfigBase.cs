@@ -25,7 +25,7 @@ internal abstract partial class RotationConfigBase : IRotationConfig
 	/// <summary>
 	/// Gets the display name of the configuration.
 	/// </summary>
-	public string DisplayName { get; }
+	public string DisplayName => Translated(_property, _displayName, nameof(RotationConfigAttribute.Name));
 
 	/// <summary>
 	/// Gets the combat type of the configuration.
@@ -120,7 +120,7 @@ internal abstract partial class RotationConfigBase : IRotationConfig
 		var attr = property.GetCustomAttribute<RotationConfigAttribute>();
 		if (attr != null)
 		{
-			DisplayName = attr.Name;
+			_displayName = attr.Name;
 			Type = attr.Type;
 			Parent = attr.Parent;
 
@@ -139,7 +139,7 @@ internal abstract partial class RotationConfigBase : IRotationConfig
 		}
 		else
 		{
-			DisplayName = Name;
+			_displayName = Name;
 			Type = CombatType.None;
 			Parent = string.Empty;
 		}
@@ -159,7 +159,7 @@ internal abstract partial class RotationConfigBase : IRotationConfig
 		var attr = property.GetCustomAttribute<RotationConfigAttribute>();
 		if (attr != null)
 		{
-			DisplayName = attr.Name;
+			_displayName = attr.Name;
 			Type = attr.Type;
 			PhantomJob = attr.PhantomJob;
 			Parent = attr.Parent;
@@ -179,7 +179,7 @@ internal abstract partial class RotationConfigBase : IRotationConfig
 		}
 		else
 		{
-			DisplayName = Name;
+			_displayName = Name;
 			Type = CombatType.None;
 			Parent = string.Empty;
 		}

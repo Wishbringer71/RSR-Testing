@@ -4,6 +4,20 @@ namespace RotationSolver.Configuration.RotationConfig;
 
 internal abstract partial class RotationConfigBase
 {
+	private readonly string _displayName;
+
+	private protected PropertyInfo Property => _property;
+
+	/// <summary>
+	/// An option's text in the language of the window, <paramref name="part"/> naming the attribute's member. A rotation of
+	/// another assembly shows its own text: one of the same class name would take a translation that is not its own
+	/// (concept 24, "Übersetzungen: jeder heutige Text in jeder Sprache").
+	/// </summary>
+	internal static string Translated(PropertyInfo property, string english, string part)
+		=> property.DeclaringType is { } owner && owner.Assembly == typeof(RotationConfigBase).Assembly
+			? Loc.Get($"{Loc.TypeKey(owner)}.{property.Name}.{part}", english)
+			: english;
+
 	/// <summary>
 	/// The key this rotation's settings are stored under for the player's job: the choice when it names this rotation;
 	/// the empty choice when nothing is chosen and this is the rotation that then runs - where the settings of a player

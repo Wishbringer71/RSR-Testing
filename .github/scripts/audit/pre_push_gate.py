@@ -112,10 +112,15 @@ def main(argv):
     if not found:
         return 0
 
+    # Without the hook's GIT_DIR (A986): from a linked worktree it is absolute, and every self-test that builds its own
+    # repository with git -C wrote into the one pushing. The checks find the repository from root, where they run.
+    env = gitenv.repository_free()
     steps = [[sys.executable, '.github/scripts/audit/run_ci_checks.py']]
     if any(remote_ref == 'refs/heads/main' for _, _, remote_ref, _ in found):
         # main takes upstream in first; its evaluation is written in the working branch (concept 24).
         steps[0] += ['--skip', 'check_release_note', '--skip', 'check_upstream_reviews']
+        # Upstream's new texts get their translations there too (cloud_build.sh).
+        env['RSR_TEXTS_MAY_LACK_TRANSLATION'] = '1'
     steps.append(['bash', '.github/scripts/cloud_build.sh'])
     steps.append(['bash', '.github/scripts/check_build_commit.sh'])
     steps.append(['bash', '.github/tools/settingscheck/run.sh'])
@@ -124,9 +129,6 @@ def main(argv):
     steps.append([sys.executable, '.github/scripts/audit/check_plugin_zip.py', 'bin/Release/RotationSolver/latest.zip'])
     if touches_generator(found, git):
         steps.append(['bash', '.github/scripts/cloud_build.sh', '--generator'])
-    # Without the hook's GIT_DIR (A986): from a linked worktree it is absolute, and every self-test that builds its own
-    # repository with git -C wrote into the one pushing. The checks find the repository from root, where they run.
-    env = gitenv.repository_free()
     for step in steps:
         print(f'pre-push gate: {" ".join(step[1:] if step[0] == sys.executable else step)}', file=sys.stderr, flush=True)
         if subprocess.run(step, cwd=root, env=env).returncode != 0:

@@ -51,5 +51,10 @@ if [ "${1:-}" = "--generator" ]; then
 		-warnaserror:CS0618,CS0612,CS0419,CS1570,CS1571,CS1572,CS1573,CS1574,CS1734
 	exit
 fi
+# RS008: a text of today without a translation (concept 24, "Übersetzungen: jeder heutige Text in jeder Sprache"). main
+# takes upstream's new texts in before they are translated in the working branch; there it stays a warning.
+dotnet run Localization/Fork/SelfTest.cs
+translations=",RS008"
+[ -n "${RSR_TEXTS_MAY_LACK_TRANSLATION:-}" ] && translations=""
 dotnet build -c Release RotationSolver/RotationSolver.csproj "-p:SolutionDir=$root/" -nologo -v q \
-	-warnaserror:CS0618,CS0612,RS0030,CS0419,CS1570,CS1571,CS1572,CS1573,CS1574,CS1734,CS8600,CS8601,CS8602,CS8603,CS8604
+	-warnaserror:CS0618,CS0612,RS0030,CS0419,CS1570,CS1571,CS1572,CS1573,CS1574,CS1734,CS8600,CS8601,CS8602,CS8603,CS8604$translations

@@ -40352,6 +40352,36 @@ Schaden einstecken muss. Konzept 21, K8, *Stärkung nur, wo sie wirkt* (Z63); Ko
 Dateien, die sie beim Lesen einer Einstellung aufrufen (`RotationConfigBase.cs`, `RotationConfigBase.Universal.cs`):
 Das Commit-Skript ließ deren Ordner aus, weil dort eine unfertige Änderung lag, und nichts verglich den Commit mit dem
 gebauten Arbeitsbaum. Bis zum Folgecommit wirkte die Behebung nicht.
+
+### A1297 · Oberfläche in sechs Sprachen; Rücksetz-Symbol der Rotationsoptionen; „No fall damage“ behält die Wahl (23.12.2026)
+
+Anlass: Die Übersetzungen von Upstream waren im Fork nie auf Richtigkeit geprüft, fehlende nie ergänzt, die Texte des Forks
+in keiner Sprache eingepflegt.
+- *Befund:* `de.json`, `fr.json`, `ja.json`, `ko.json`, `zh-Hant.json` trugen nur den englischen Text; Upstream hat allein
+  ins vereinfachte Chinesisch übersetzt. A1229 hatte die englischen Kopien unschädlich gemacht, die Lücke aber nicht
+  gefüllt. Namen, Hinweise und Auswahltexte der Rotationsoptionen erfasste die Übersetzung nicht.
+- *Umfang:* erfasst 1812 von 1812 verschiedenen Texten (1980 Schlüssel) je Sprache: Deutsch, Französisch, Japanisch,
+  Koreanisch, traditionelles Chinesisch ganz neu; im vereinfachten Chinesisch 838 ergänzt, 976 von Upstream gegen den
+  heutigen Text gelesen und 88 davon berichtigt (falsche Aktions-, Status- und Inhaltsnamen, eine fehlende Bedingung,
+  überholte Aussagen). Nicht erfasst: Texte, die Fenster fest im Code zeichnen (neuer TODO-Eintrag).
+- *Entwurf:* Hilfsagenten übersetzten; geprüft sind je Text mechanisch Platzhalter, Zeilenumbrüche, Zahlen und Befehle, die
+  Spielnamen gegen die Blätter (de, fr, ja über xivapi v2, zh-Hans über die Datenblätter; für Koreanisch und traditionelles
+  Chinesisch nur, wo ein Beleg vorlag, sonst bleibt der englische Name). Deutsch ist von einem zweiten Durchgang ganz und
+  danach an 130 zufälligen Texten erneut gegengelesen (kein Fehler in der Stichprobe); im Koreanischen fehlt der zweite
+  Durchgang für rund 720 Texte. Kein Muttersprachler hat eine der Dateien gelesen.
+- *Bauart:* `Localization/Fork/<Sprache>.json` mit dem englischen Text als Schlüssel; RS008 sperrt im Build jeden Text ohne
+  Übersetzung, jeden Eintrag ohne Text und jeden verlorenen Platzhalter, `main` ausgenommen. Selbsttest
+  `Localization/Fork/SelfTest.cs`; die Sperre ist an einer absichtlichen Lücke im Koreanischen gemessen (Build bricht ab).
+- *Dazu:* Rotationsoptionen zeigen die Abweichung vom Vorgabewert und setzen mit einem Klick zurück, mit „Undo“ (Upstream
+  7.5.8.29 gab das nur den allgemeinen Einstellungen); ihre Hinweise erscheinen auch bei Inhaltsrotationen. „No fall damage“
+  schaltete A276 nach einem Spielpatch dauerhaft ab; jetzt gilt die Abschaltung nur für die Sitzung, die Wahl bleibt
+  gespeichert. Drei Tipps nannten Schalter, die es nicht mehr gibt („Show on CD Window“, „Intercepted“ als reine
+  PvE-Funktion, „Reset and Update“); sie beschreiben jetzt die vorhandenen.
+- *Nicht geändert:* Tippfehler in Upstreams englischen Texten: Jede Berichtigung ist eine Zeile mehr gegen Upstream, und die
+  Übersetzungen tragen sie nicht.
+- Konzept 24, „Übersetzungen: jeder heutige Text in jeder Sprache“; 18, „Rotationseinstellungen“.
+- *Prüfgrad:* Compile, Selbsttest, Prüfskripte; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

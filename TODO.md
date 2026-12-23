@@ -369,17 +369,20 @@ Konzept 03, „Die korrigierte Restzeit der Gruppe“.
 
 ## Offene Arbeit
 
+### Oberfläche: fest im Code stehende Fenstertexte bleiben englisch · N
+
+Die Einführung beim ersten Start, die Knöpfe und Rubriken der Listen, der Seiten Aktionen und Gelernt und Teile der
+Hilfsfenster zeigen in jeder Sprache Englisch. Ort: `FirstStartTutorialWindow`, `MainWindow_List`, `MainWindow_Actions`,
+`MainWindow_Learned`, weitere Fenster unter `RotationSolver/UI`; das Diagnosefenster bleibt ausgenommen.
+Nächster Schritt: im Loop klären, ob der Generator Aufrufe mit festem Text sammeln kann, statt jeden Text in eine
+Aufzählung umzuziehen; dann übersetzen und die Texte nachziehen, die auf solche Knöpfe verweisen.
+Konzept 24, „Übersetzungen: jeder heutige Text in jeder Sprache“.
+
 ### Upstream-Änderungen seit Beginn des Forks neu bewerten · N, R
 Jeder gemergte Upstream-Commit im vollen Loop: Ist er besser als der Weg des Forks, welche Synergie, was am Konzept?
 Eintrag je Commit in `upstream_reviews.json`; `check_upstream_reviews.py --open` nennt die offenen. *Schritt:* vom ältesten
 an; was einen Gewinn bringt, wird im selben Zug gebaut oder eigener Eintrag hier. *Konzept:* 24, „Bewertung jeder
 Upstream-Änderung“.
-
-### Oberfläche: Übersetzungen fehlen · N
-Deutsch, Französisch, Japanisch, Koreanisch und traditionelles Chinesisch zeigen nur Englisch; die neuen und geänderten
-Texte des Forks fehlen in jeder Sprache; die Optionen der Rotationen und viele Fenstertexte erfasst die Übersetzung gar
-nicht. *Schritt:* Konzept, dann Deutsch zuerst (seine Sprache), dazu Prüfung auf Vollständigkeit, Platzhalter und
-Spielnamen; danach das vereinfachte Chinesisch auf Richtigkeit. *Konzept:* 24, „Übersetzungen“.
 
 ### Dunkelritter: Edge of Shadow gibt MP erst ab der festen Schwelle 8500 frei · N
 

@@ -663,7 +663,10 @@ jobs:
 
       - name: Build Plugin
         if: ${{ !cancelled() && steps.inputs.outputs.build == 'true' }}
-        # The same script and switches as the pre-push gate (A895): one place for both.
+        # The same script and switches as the pre-push gate (A895): one place for both. main takes upstream's new texts in
+        # before they are translated (concept 24).
+        env:
+          RSR_TEXTS_MAY_LACK_TRANSLATION: ${{ github.ref == 'refs/heads/main' && '1' || '' }}
         run: bash .github/scripts/cloud_build.sh
 
       # latest.zip holds the plugin and nothing else: the packager zips every file of the output folder unless

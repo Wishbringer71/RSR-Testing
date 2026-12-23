@@ -50,7 +50,9 @@ foreach (var key in conflicts)
 	Console.Error.WriteLine($"Warning: '{key}' has different English text in more than one place.");
 }
 
-var outputPath = Path.Combine(root, "Localization", "en.json");
+// A path as argument writes the texts of today there: the fork's translations are made from them, and en.json stays as
+// upstream has it (concept 24, "Übersetzungen: jeder heutige Text in jeder Sprache").
+var outputPath = args.Length > 0 ? args[0] : Path.Combine(root, "Localization", "en.json");
 File.WriteAllText(outputPath, FlatJson.Write(entries), new UTF8Encoding(false));
 Console.WriteLine($"Wrote {entries.Count} strings to {outputPath}");
 return 0;

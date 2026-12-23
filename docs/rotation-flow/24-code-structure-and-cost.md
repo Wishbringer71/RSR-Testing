@@ -807,35 +807,57 @@ anlegt.
 gebaut ist – für Nutzer eines fertigen Releases bis zum nächsten Release, bei einem eigenen Bau vor dem Update bis zum
 nächsten Bau; dasselbe gilt heute schon für jeden der übrigen ClientStructs-Zugriffe.
 
-### Übersetzungen: nur, was zum heutigen Text gehört
+### Übersetzungen: jeder heutige Text in jeder Sprache
 
-*Sachstand:* Die Oberfläche zeigt eine Übersetzung nur, wenn der englische Text im Code noch der ist, aus dem übersetzt
-wurde. Weicht er ab, erscheint der englische Text des Codes.
-*Grund:* Der Text einer Einstellung sagt, was RSR im Kampf tut. `Localization/en.json` ist Upstreams Ausgangstext für
-Crowdin, die übrigen Dateien des Ordners sind die Übersetzungen daraus. Ändert der Fork einen Text, gehört die
-Übersetzung zum alten.
-*Befund (22.12.2026):* `de.json`, `fr.json`, `ja.json`, `ko.json` und `zh-Hant.json` tragen für jeden Schlüssel den
-englischen Text von Upstream; niemand hat sie übersetzt. Mit deutscher Dalamud-Sprache (`UiLanguage` ab Werk `Auto`)
-verdeckte diese Kopie 20 Texte, die der Fork geändert hat. Beispiele: Die Option zum Abfangen deiner Tastendrücke trug
-den Zusatz, sie gelte nur in PvE, obwohl der Fork auch in PvP eingreift; die Option zur Wiederbelebung mit Swiftcast
-sagte, ausgeschaltet werde Swiftcast nie dafür genutzt, obwohl ein laufendes vor dem Verfall doch in eine Wiederbelebung
-geht. In `zh-Hans.json` traf es dieselben Schlüssel, dort als Übersetzung des alten Texts.
-*Regel:* `LocalizationGenerator` nimmt einen Eintrag nur in die Tabelle einer Sprache auf, wenn der Schlüssel im Code
-steht, sein Text in `en.json` dem des Codes gleicht und die Übersetzung nicht der englische Text selbst ist.
-*`en.json` bleibt Upstreams Fassung.* Der Fork erzeugt sie nicht neu, weil sie das einzige Zeugnis davon ist, aus
-welchem Text übersetzt wurde: Neu erzeugt gliche jeder Eintrag dem Code, und die alten Übersetzungen stünden wieder da.
-Der Fork speist kein Crowdin. Die Warnung RS005, die das Neuerzeugen verlangt, ist deshalb im Projekt abgestellt
-(`NoWarn` in `RotationSolver.csproj`); was sie anzeigte, behandelt die Regel.
-*Optionen:* (0) Nullvariante: Warnung und falsche Texte bleiben. (1) `Export.cs` ausführen, wie die Warnung verlangt:
-Sie verschwindet bis zur nächsten Textänderung, die falschen Texte bleiben, und jede Änderung Upstreams an der Datei wird
-zum Konflikt. (2) `en.json` neu erzeugen und die veralteten Einträge aus jeder Sprachdatei löschen: richtig, aber jede
-neue Lieferung von Crowdin bringt sie zurück. (3) Gewählt: der Vergleich im Generator, ohne eine Datei von Upstream zu
-ändern.
-*Falsifikation:* Kein Defekt? Widerlegt am Vergleich der Dateien. Option falsch, weil ein Schlüssel, den der Fork neu
-einführt, nie übersetzt ist? Das galt vorher ebenso; der englische Text erscheint. Ausgeliefert, und nichts ändert sich?
-Geprüft an der erzeugten Tabelle: Die der fünf unübersetzten Sprachen ist leer, in der chinesischen fehlen die 20
-geänderten Einträge.
-*Preis:* Ein Text, den der Fork nur im Wortlaut geändert hat, steht im chinesischen Client englisch.
+*Sachstand:* Die Oberfläche zeigt eine Übersetzung nur, wenn sie zum heutigen englischen Text im Code gehört. Zwei Quellen
+liefern sie: `Localization/<Sprache>.json` von Upstream, geführt nach Schlüssel, und `Localization/Fork/<Sprache>.json` des
+Forks, geführt nach dem englischen Text selbst. Der Fork deckt, was Upstream nicht übersetzt hat, was er geändert oder
+neu geschrieben hat und was an Upstreams Übersetzung falsch ist; sein Eintrag geht vor.
+*Grund:* Der Text einer Einstellung sagt, was RSR im Kampf tut. Wer ihn nicht versteht oder die Übersetzung eines alten
+Textes liest, stellt etwas anderes ein, als er meint.
+*Befund (22. und 23.12.2026):* `de.json`, `fr.json`, `ja.json`, `ko.json` und `zh-Hant.json` tragen für jeden Schlüssel den
+englischen Text; niemand hat sie übersetzt. Die Namen der Rotationsoptionen und ihre Hinweise erfasste die Übersetzung
+gar nicht, ebenso fest im Code stehende Fenstertexte. Mit deutscher Dalamud-Sprache (`UiLanguage` ab Werk `Auto`) verdeckte
+die englische Kopie außerdem 20 vom Fork geänderte Texte.
+*Regel:*
+- `LocalizationGenerator` nimmt einen Eintrag von Upstream nur auf, wenn der Schlüssel im Code steht, sein Text in
+  `en.json` dem des Codes gleicht und die Übersetzung nicht der englische Text selbst ist.
+- Darüber legt er den Eintrag des Forks, dessen Schlüssel der heutige englische Text ist. Ändert sich der Text, passt der
+  Eintrag nicht mehr, und die Prüfung verlangt einen neuen; eine alte Übersetzung kann nicht stehen bleiben. Derselbe Text
+  an mehreren Stellen braucht einen Eintrag.
+- Die Warnung RS008 nennt je Sprache, wie viele Texte keine Übersetzung haben, wie viele Einträge zu keinem Text mehr
+  gehören und wo Platzhalter (`{0}`) oder Zeilenumbrüche abweichen. `cloud_build.sh` macht sie zum Fehler und lässt davor
+  ihren Selbsttest laufen (`Localization/Fork/SelfTest.cs`); ausgenommen ist `main`, das Upstreams neue Texte erst
+  aufnimmt (`RSR_TEXTS_MAY_LACK_TRANSLATION`, gesetzt vom Pre-Push-Gate und von `build.yaml`). Ob eine Übersetzung den
+  Text richtig wiedergibt, prüft sie nicht; das leistet nur das Gegenlesen.
+- Optionen der Rotationen (`RotationConfig`, Name und Hinweis) sind Texte wie jede Einstellung, mit dem Schlüssel aus Typ
+  und Eigenschaft. Eine Rotation aus einer fremden Bibliothek zeigt ihren eigenen Text, weil eine gleichnamige sonst eine
+  Übersetzung bekäme, die nicht zu ihr gehört.
+- Spielbegriffe – Aktionen, Status, Inhalte – tragen den Namen des Clients dieser Sprache aus den Spielblättern; gibt es
+  für eine Sprache kein zugängliches Blatt, bleibt der englische Name stehen, wo kein Beleg vorliegt. Ein erfundener Name
+  wäre im Spiel nicht zu finden.
+*`en.json` bleibt Upstreams Fassung,* weil sie das einzige Zeugnis davon ist, aus welchem Text Upstream übersetzt hat: Neu
+erzeugt gliche jeder Eintrag dem Code, und die alten Übersetzungen stünden wieder da. Es bezeugt den Text, nicht die
+Richtigkeit: 88 chinesische Einträge zu unverändertem Text waren falsch oder überholt (falsche Aktionsnamen, eine
+fehlende Bedingung) und stehen berichtigt in der Datei des Forks. Die Warnung RS005, die das
+Neuerzeugen verlangt, ist deshalb im Projekt abgestellt (`NoWarn` in `RotationSolver.csproj`); was sie anzeigte, behandeln
+Regel und RS008. Der Fork speist kein Crowdin.
+*Optionen:* (0) Nullvariante: fünf Sprachen bleiben englisch. (1) Die Dateien von Upstream füllen: Jede Lieferung von
+Crowdin überschreibt sie oder wird zum Konflikt, und Fork-Texte haben dort keinen Schlüssel. (2) Eigene Dateien nach
+Schlüssel, dazu der englische Text zum Vergleich: braucht zwei Angaben je Eintrag und eine Prüfung mehr; gleiche Texte
+stünden mehrfach. (3) Gewählt: eigene Dateien nach dem englischen Text. Der Text ist zugleich Schlüssel und Zeugnis, woraus
+übersetzt wurde, und Upstreams Dateien bleiben unberührt. (4) Übersetzung zur Laufzeit durch einen Dienst: schickte Texte
+nach außen und bräuchte Netz.
+*Falsifikation:* Kein Defekt? Widerlegt am Vergleich der Dateien. Option falsch, weil eine falsche Übersetzung schlechter ist
+als der englische Text? Das gilt für jeden Eintrag einzeln; deshalb Namen nur aus Blättern, Platzhalter geprüft, jede
+Sprache gegen den englischen Text gegengelesen. Ausgeliefert, und nichts ändert sich? Es wirkt nur, wenn die Dalamud-Sprache
+oder `UiLanguage` auf der Sprache steht; geprüft an der erzeugten Tabelle.
+*Preis:* Jeder neue oder geänderte Text braucht vor dem Push einen Eintrag je Sprache. Kein Muttersprachler hat die
+Übersetzungen gelesen; ein holpriger Satz bleibt möglich. Längere Namen brechen in ihrer Zeile um, und ein Bedienelement,
+neben dem zu wenig Platz bleibt, rückt darunter (`M3SettingRow.Begin` in RebornMaterial).
+*Noch englisch:* Texte, die Fenster fest im Code zeichnen statt über `Loc` – die Einführung beim ersten Start, die Knöpfe
+der Listen, Teile der Hilfsfenster. TODO, „Oberfläche: fest im Code stehende Fenstertexte bleiben englisch“. Das
+Diagnosefenster bleibt es dauerhaft: Seine Zeilen nennen Bezeichner des Codes.
 
 ## Prüfmittel: was gemessen bleibt und was es kostet
 

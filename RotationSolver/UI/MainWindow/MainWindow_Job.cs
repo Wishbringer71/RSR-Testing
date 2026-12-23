@@ -229,22 +229,22 @@ public partial class MainWindow
 		return ShouldShowRotationConfigInternal(config, configSet, _visitingConfigs);
 	}
 
-	private static readonly Dictionary<(Type RotationType, string ConfigName), string?> _attributeTooltips = [];
+	private static readonly Dictionary<(Type RotationType, string ConfigName), (PropertyInfo Option, string Text)?> _attributeTooltips = [];
 	private static readonly Dictionary<Type, PropertyInfo?> _tooltipProperties = [];
 
-	private static string? GetRotationConfigTooltip(ICustomRotation rotation, IRotationConfig config)
+	private static string? GetRotationConfigTooltip(object rotation, IRotationConfig config)
 	{
 		var attributeKey = (rotation.GetType(), config.Name);
-		if (!_attributeTooltips.TryGetValue(attributeKey, out var tooltip))
+		if (!_attributeTooltips.TryGetValue(attributeKey, out var option))
 		{
-			tooltip = attributeKey.Item1.GetProperty(config.Name, BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
-				?.GetCustomAttribute<RotationConfigAttribute>()?.Tooltip;
-			_attributeTooltips[attributeKey] = tooltip;
+			var property = attributeKey.Item1.GetProperty(config.Name, BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
+			option = property?.GetCustomAttribute<RotationConfigAttribute>()?.Tooltip is { Length: > 0 } text ? (property, text) : null;
+			_attributeTooltips[attributeKey] = option;
 		}
 
-		if (!string.IsNullOrEmpty(tooltip))
+		if (option is { } own)
 		{
-			return tooltip;
+			return RotationConfigBase.Translated(own.Option, own.Text, nameof(RotationConfigAttribute.Tooltip));
 		}
 
 		var configType = config.GetType();
@@ -356,11 +356,11 @@ public partial class MainWindow
 		};
 
 		static float SegmentedWidth(RotationConfigCombo combo) =>
-			MathF.Min(M3Widgets.SegmentedWidth(combo.Segments), M3SettingRow.MaxControlWidth());
+			MathF.Min(M3Widgets.SegmentedWidth(combo.Shown.Segments), M3SettingRow.MaxControlWidth());
 
 		static float ComboWidth(RotationConfigCombo combo)
 		{
-			var names = combo.DisplayValues;
+			var names = combo.Shown.Names;
 			var index = SelectedComboIndex(combo);
 			var label = index < names.Length ? names[index] : string.Empty;
 			return MathF.Min(MathF.Max(M3Widgets.ComboWidthFor(label), Searchable.DRAG_WIDTH * Scale),
@@ -390,7 +390,7 @@ public partial class MainWindow
 			case RotationConfigCombo combo when combo.IsSegmented:
 				{
 					var index = SelectedComboIndex(combo);
-					var picked = M3Widgets.SegmentedButtons($"{id}_segmented", combo.Segments, index, controlWidth);
+					var picked = M3Widgets.SegmentedButtons($"{id}_segmented", combo.Shown.Segments, index, controlWidth);
 					if (picked >= 0 && picked < combo.DisplayValues.Length)
 					{
 						combo.Value = combo.EnumNames[picked];
@@ -401,7 +401,7 @@ public partial class MainWindow
 
 			case RotationConfigCombo combo:
 				{
-					var names = combo.DisplayValues;
+					var names = combo.Shown.Names;
 					var index = SelectedComboIndex(combo);
 					if (M3Widgets.Combo($"{id}_combo", ref index, names, controlWidth) && index < names.Length)
 					{

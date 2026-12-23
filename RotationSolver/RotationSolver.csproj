@@ -14,7 +14,7 @@
 	<PropertyGroup>
 		<!-- RS005 asks for a new Localization/en.json. That file is the text upstream's translations were made from; the
 		     generator compares the code with it and leaves outdated translations out, so it stays as upstream has it
-		     (concept 24, "Übersetzungen: nur, was zum heutigen Text gehört", A1229). -->
+		     (concept 24, "Übersetzungen: jeder heutige Text in jeder Sprache", A1229). -->
 		<NoWarn>$(NoWarn);RS005</NoWarn>
 	</PropertyGroup>
 
@@ -38,6 +38,7 @@
 		<ProjectReference Include="..\RotationSolver.SourceGenerators\RotationSolver.SourceGenerators.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
 		<AdditionalFiles Include="..\BannedSymbols.txt" />
 		<AdditionalFiles Include="..\Localization\*.json" />
+		<AdditionalFiles Include="..\Localization\Fork\*.json" />
 	</ItemGroup>
 
 	<ItemGroup>
