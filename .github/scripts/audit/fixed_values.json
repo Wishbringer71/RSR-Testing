@@ -3905,6 +3905,26 @@
    "status": "exception",
    "loop": "A1306",
    "reason": "Initial capacity of a buffer that grows by itself; it changes no result."
+  },
+  {
+   "file": "RotationSolver/Engine/Watcher.AreaDamage.cs",
+   "code": "if (!reachedPlayer && damagedMembers >= 2)",
+   "values": [
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1312",
+   "reason": "Two reached members are more than a single target: the threshold DataCenter.AreaCastReachesParty uses for the same question (A218)."
+  },
+  {
+   "file": "RotationSolver/Engine/Watcher.AreaDamage.cs",
+   "code": "if (damaged >= 2)",
+   "values": [
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1312",
+   "reason": "Two reached members are more than a single target: the threshold DataCenter.AreaCastReachesParty uses for the same question (A218)."
   }
  ]
 }

@@ -40639,6 +40639,22 @@ in keiner Sprache eingepflegt.
 - *Nicht gerechnet:* die Tiefe von 240 Proben, weil die Kämpfe des Modells kürzer sind.
 - *Prüfgrad:* Modell mit angenommenen Treffer- und Heilgrößen, Selbsttest; keine Beobachtung im Spiel.
 
+### A1312 · Eine Fläche, die nur andere trifft, bekommt wieder Gruppenminderung (23.12.2026)
+
+- *Anlass:* TODO-Defekt: „Skip area defence for casts that missed you“ schloss die ganze Flächenabwehr für einen Cast, der
+  ihn zuletzt verfehlte. Traf er Tank und Nahkämpfer, legte ein Heiler dahinter ihnen nie wieder Sacred Soil.
+- *Messung (zwölf Spuren, Dezember 2026):* 278 von 2.095 Landungen gelisteter Casts verfehlten ihn. 18 davon trafen
+  mindestens zwei andere, und die nächste Landung derselben Aktion tat es in neun von zehn Fällen wieder. 255 trafen
+  niemanden, danach 142 von 148 wieder niemanden.
+- *Behebung:* Gemerkt wird je Aktion auch, ob die letzte Landung mindestens zwei andere traf; dann steht die Flagge. Der
+  Vorschlag im TODO, allein die Form zu fragen, hätte die Abwehr bei jedem Wind-up wieder geöffnet, der niemanden trifft.
+  Der Selbstschutz (Radiant Aegis, Tengentsu, Einzelabwehr der Schadensausteiler) bleibt in dieser Lage aus: Er fragt
+  unter der Option jetzt ebenfalls die letzte Landung. Der Text der Option nennt die Ausnahme, in sechs Sprachen.
+- *Prüfgrad:* Spurauszählung, Wirkkette am Code, Compile, Prüfskripte; im Spiel nicht beobachtet.
+- *Vorhersage:* Eine Quellenzeile mit „last landing reached you False but two others“ zeigt eine solche Lage; darauf darf
+  bei bereiter Gruppenminderung eine Zeile „area defence“ mit einer Aktion folgen. Von Hand zu prüfen, weil die Bereitschaft
+  nicht in derselben Zeile steht.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

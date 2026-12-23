@@ -93,10 +93,16 @@ internal static partial class DataCenter
 
 	/// <summary>
 	/// Whether the last landing of each listed area cast reached the player, for this session. Written
-	/// by the effect handler, read by <see cref="IsAnyHostileCastingAreaReachingMe"/> under
+	/// by the effect handler, read by <see cref="LastLandingMissedPlayer"/> under
 	/// "Skip area defence for casts that missed you" (A205).
 	/// </summary>
 	internal static readonly ConcurrentDictionary<uint, bool> AreaCastReachedPlayer = new();
+
+	/// <summary>
+	/// The listed area casts whose last landing missed the player and hit at least two party members, for this session. Of
+	/// ten such landings nine hit two others again the next time (concept 13, "Wen ein gelisteter Flächencast erreicht", A1312).
+	/// </summary>
+	internal static readonly ConcurrentDictionary<uint, byte> AreaCastReachedOthers = new();
 
 	#region BossModReborn Timeline Integration
 	private static readonly FrameCached<bool> _bmrEnabled = new(() => IsPluginLoaded("BossModReborn", "BossModReborn"), 1000);

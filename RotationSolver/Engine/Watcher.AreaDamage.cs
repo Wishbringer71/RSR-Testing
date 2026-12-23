@@ -368,6 +368,20 @@ public static partial class Watcher
 
 	private static readonly List<(ulong Target, uint Amount)> _ownHeals = [];
 
+	// Whether a landing that missed the player hit at least two others - more than a single target, as in
+	// DataCenter.AreaCastReachesParty.
+	private static void NoteReachedOthers(uint actionId, bool reachedPlayer, int damagedMembers)
+	{
+		if (!reachedPlayer && damagedMembers >= 2)
+		{
+			DataCenter.AreaCastReachedOthers[actionId] = 0;
+		}
+		else
+		{
+			_ = DataCenter.AreaCastReachedOthers.TryRemove(actionId, out _);
+		}
+	}
+
 	/// <summary>
 	/// Reads a same-named hit after an empty landing as that landing: whether it reached the player, for
 	/// "Skip area defence for casts that missed you", and how hard it hit, for the damage table.
@@ -407,6 +421,11 @@ public static partial class Watcher
 		if (hitPlayer && !player.IsDead)
 		{
 			DataCenter.AreaCastReachedPlayer[listed] = true;
+		}
+
+		if (damaged >= 2)
+		{
+			NoteReachedOthers(listed, hitPlayer, damaged);
 		}
 
 		var landing = new AreaLanding(action, listed, set.Source as IBattleChara) { ReachedPlayer = hitPlayer, Damaged = damaged };

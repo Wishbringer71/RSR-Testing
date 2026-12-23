@@ -151,14 +151,6 @@ Ort: Zündausdruck in `SMN_Reborn.AttackAbility`, `SearingLightOnCooldownAlone`,
 Nächster Schritt: Bedingung für jeden Beschwörer, Phasenbuch nur für die Wahl der Burstphase; dann Code.
 Konzept 12, „Ein Beschwörer: Zündung vor der Burst-Beschwörung“.
 
-### Flächenabwehr: „Skip area defence for casts that missed you“ nimmt Casts aus der Gruppenfrage · N
-
-Ein Cast, der ihn zuletzt verfehlte, öffnet seine Flächenabwehr nicht mehr, auch wenn er mindestens zwei andere
-Mitglieder trifft; ein Heiler hinter einem Frontalkegel legt für Tank und Nahkämpfer keine Gruppenminderung.
-Ort: `IsHostileCastingAOEForMyDefense`, `DataCenter.AreaCastReachedPlayer`.
-Nächster Schritt: Option nur auf den Zweig „erreicht den Spieler“; dann Code.
-Konzept 13, „Wen ein gelisteter Flächencast erreicht“.
-
 ### Blickmarker ohne gemessene Verzögerung: jeder Wirkende gilt als Auge · N
 
 Kommt ein Blickmarker, bevor im Gebiet eine Verzögerung vom Balkenende bis zum Paket gemessen ist, gilt jeder wirkende

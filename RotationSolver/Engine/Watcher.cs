@@ -597,6 +597,7 @@ public static partial class Watcher
 						// A landing that reached nobody in the party carried no hit; if one comes, it comes as
 						// a same-named action, and that one settles both records (RecordFollowUpOfEmptyLanding).
 						var damagedMembers = DamagedPartyMembers(set);
+						NoteReachedOthers(set.Action!.Value.RowId, reachedPlayer, damagedMembers);
 						var landedName = set.Action!.Value.Name.ExtractText();
 						lock (_emptyLandingByName)
 						{

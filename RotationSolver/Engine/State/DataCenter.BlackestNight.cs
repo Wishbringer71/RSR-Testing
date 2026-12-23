@@ -114,16 +114,16 @@ internal static partial class DataCenter
 	/// <summary>
 	/// <see cref="IsHostileCastingAOE"/> for the player's own area defence: under "Skip area defence for
 	/// casts that missed you", a listed cast whose last landing left the living player untouched does
-	/// not count (A205). Only the defence flag reads this; every other reader keeps the party's view.
+	/// not count (A205), unless it hit two others: the flag opens party mitigation, and they need it (A1312).
+	/// Only the defence flag reads this; every other reader keeps the party's view.
 	/// </summary>
 	public static bool IsHostileCastingAOEForMyDefense =>
 		!Service.Config.SkipAreaCastsThatMissedMe
 			? IsHostileCastingAOE
-			: InCombat && (IsCastingAreaVfx() || (AllHostileTargets != null && IsAnyHostileCastingAreaReachingMe()));
+			: InCombat && (IsCastingAreaVfx() || (AllHostileTargets != null && IsAnyHostileCastingAreaForMyDefense()));
 
-	private static bool IsAnyHostileCastingAreaReachingMe()
+	private static bool IsAnyHostileCastingAreaForMyDefense()
 	{
-		var playerId = Player.Object?.GameObjectId ?? 0;
 		var casters = AreaCasters;
 		for (var i = 0; i < casters.Count; i++)
 		{
@@ -133,9 +133,7 @@ internal static partial class DataCenter
 				continue;
 			}
 
-			// A cast aimed at the player reaches him by definition, whatever happened last time.
-			if (h.CastTargetObjectId == playerId
-				|| !AreaCastReachedPlayer.TryGetValue(h.CastActionId, out var reached) || reached)
+			if (!LastLandingMissedPlayer(h) || AreaCastReachedOthers.ContainsKey(h.CastActionId))
 			{
 				return true;
 			}

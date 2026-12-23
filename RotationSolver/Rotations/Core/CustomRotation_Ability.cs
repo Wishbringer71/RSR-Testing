@@ -332,7 +332,7 @@ public partial class CustomRotation
 			// A command from the player is not second-guessed; the automatic flag asks for the party,
 			// so the actions that protect only the player ask whether the hit reaches him (A233).
 			IBaseAction.SelfProtectionHitsMe = DataCenter.CommandStatus.HasFlag(AutoStatus.DefenseArea)
-				|| DataCenter.AreaHitReachesPlayer;
+				|| DataCenter.AreaHitReachesPlayerForDefense;
 			IBaseAction.AreaDefenceRunning = true;
 			DefenseTrace.BeginPath();
 			if (ActiveDutyRotation?.DefenseAreaAbility(nextGCD, out act) == true)
@@ -345,7 +345,7 @@ public partial class CustomRotation
 			// A damage dealer's single-target defence protects only himself, so under the area flag -
 			// which asks whether the party is hit - it runs only when the hit reaches him (A218).
 			if (DefenseAreaAbility(nextGCD, out act) || (role is JobRole.Melee or JobRole.RangedPhysical or JobRole.RangedMagical
-				&& DataCenter.AreaHitReachesPlayer && DefenseSingleAbility(nextGCD, out act)))
+				&& DataCenter.AreaHitReachesPlayerForDefense && DefenseSingleAbility(nextGCD, out act)))
 			{
 				IBaseAction.SelfProtectionHitsMe = null;
 				IBaseAction.AreaDefenceRunning = false;

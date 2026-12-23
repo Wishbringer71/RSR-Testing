@@ -447,16 +447,24 @@ Treffer ihn erreicht.
 „Skip area defence for casts that missed you", ab Werk an):** Der Effekt-Handler hält je gelisteter Aktion fest, ob ihre
 letzte Landung dem lebenden Spieler einen Treffer brachte: Schaden jeder Höhe, auch geblockt, pariert oder von einer
 Barriere geschluckt, oder einen Treffer, den Unverwundbarkeit, Ausweichen oder Widerstand abwies (Effektarten 1–3, 5–7
-und teilweise Unverwundbarkeit, nicht nur Art 3; A211). Mit der Option zählt ein Cast, der ihn zuletzt verfehlte, nicht
-für seine Flächenabwehr — ausgewichen oder auf jemand anderen zentriert —, bis er ihn wieder trifft; ein auf ihn
-gewirkter Cast zählt immer. Nur die Abwehrflagge liest es (`IsHostileCastingAOEForMyDefense`); Vorab-Heilung und
-Gefährdungsprüfung behalten die Sicht der Gruppe. Damit nimmt die Option den Cast aus der ganzen Flagge, auch aus ihrer
-Gruppenfrage („Die Flagge fragt nach der Gruppe“): Ein Frontalkegel auf Tank und zwei Nahkämpfer, der den Gelehrten
-dahinter nie trifft, bekommt von ihm nie Sacred Soil oder Expedient – genau die Lage, mit der „die Hälfte der Gruppe“
-verworfen ist. *Defekt* (TODO, „Flächenabwehr: „Skip area defence for casts that missed you“ nimmt Casts aus der
-Gruppenfrage“: Konstruktion: die Option wirkt nur auf den Zweig „erreicht den Spieler“, die Gruppenfrage bleibt; Preis
-der Konstruktion: keiner gegenüber der Absicht, nur weniger gesparte Abwehr bei Casts, die mindestens zwei andere
-treffen). Der Messwert gilt je Sitzung.
+und teilweise Unverwundbarkeit, nicht nur Art 3; A211). Dazu hält er fest, ob
+die Landung mindestens zwei andere Mitglieder traf. Mit der Option öffnet ein Cast, der ihn zuletzt verfehlte, seine
+Flächenabwehr nicht — ausgewichen oder auf jemand anderen zentriert —, bis er ihn wieder trifft, außer er traf dabei
+mindestens zwei andere: Dann steht die Flagge für die Gruppe (A1312). Ein auf ihn gewirkter Cast zählt immer. Nur die
+Abwehr liest es (`IsHostileCastingAOEForMyDefense`); Vorab-Heilung und Gefährdungsprüfung behalten die Sicht der Gruppe.
+
+*Warum die Landung und nicht nur die Form:* Trifft ein Frontalkegel Tank und zwei Nahkämpfer, der Gelehrte dahinter aber
+nie, brauchen die drei Sacred Soil oder Expedient von ihm. In zwölf Spuren vom Dezember 2026 verfehlten 278 von 2.095
+Landungen gelisteter Casts ihn; 18 davon trafen mindestens zwei andere (Schlangenpeitsche, Abyssalriss, Äthermodynamik,
+Hammerschlag und weitere), und bei der nächsten Landung derselben Aktion war es in neun von zehn Fällen wieder so. 255
+trafen niemanden, 142 von 148 danach wieder niemanden: Für sie bleibt die Abwehr geschlossen, wie die Option es will.
+Die Form allein sagt das nicht; sie nennt auch Wind-ups, die niemanden treffen, gruppenweit.
+
+*Selbstschutz bleibt zu:* Steht die Flagge für andere, obwohl der Cast ihn zuletzt verfehlte, gehen nur Aktionen, die die
+Gruppe schützen; Radiant Aegis, Tengentsu und die Einzelabwehr der Schadensausteiler fragen unter der Option auch, ob ein
+Cast ihn zuletzt traf (`DataCenter.AreaHitReachesPlayerForDefense`). *Verworfen:* die Option streichen – sie spart bei den
+255 leeren Landungen je eine Abklingzeit; die Gruppenfrage allein an der Form – sie öffnete die Abwehr bei jedem Wind-up
+wieder. *Preis:* Wechselt eine Aktion ihr Ziel, fällt einmal eine Gruppenminderung ohne Treffer. Der Messwert gilt je Sitzung.
 
 **Eine Landung, die niemanden aus der Gruppe traf, trägt keinen Treffer** (A272). Zehn gelistete Aktionen landen in
 seinen Protokollen vom 04.–10.10.2026 auf dem Wirkenden selbst (`CastType` 1, `EffectRange` 0;

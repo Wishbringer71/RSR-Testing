@@ -1094,6 +1094,105 @@ internal static partial class DataCenter
 	}
 
 	/// <summary>
+	/// Whether the area hit that opens the area defence reaches the player himself - the question for
+	/// the actions that protect only him (concept 13, A218). The flag asks for the party; Radiant Aegis
+	/// spent on a tankbuster circle around the tank protected nobody it was hitting.
+	/// </summary>
+	/// <remarks>
+	/// Sources, read without side effects: a stack marker (a stack involves everyone who stacks), a
+	/// spread marker on the player, a listed area cast within its landing window that reaches him -
+	/// rated worth mitigating, or unrated - interruptible ones included under "mitigate big area casts
+	/// even if interruptible", and a BossModReborn raidwide inside the mitigation window, unless its own list of
+	/// whom it hits leaves him out (A273).
+	/// </remarks>
+	public static bool AreaHitReachesPlayer => FindAreaHitOnPlayer(false);
+
+	/// <summary>
+	/// The same for what the area defence spends on the player himself: under "Skip area defence for casts that missed you" a
+	/// cast that missed him last time does not count, also where the flag stands for the others it hits (concept 13, A1312).
+	/// </summary>
+	internal static bool AreaHitReachesPlayerForDefense => FindAreaHitOnPlayer(Service.Config.SkipAreaCastsThatMissedMe);
+
+	private static bool FindAreaHitOnPlayer(bool skipMissed)
+	{
+		if (!InCombat || Player.Object == null)
+		{
+			return false;
+		}
+
+		if (IsAreaVfxReachingPlayer())
+		{
+			return true;
+		}
+
+		// Unless the prediction names whom it hits and leaves him out (A273).
+		if (BMRRaidwideHitsPlayer ?? true)
+		{
+			if (Service.Config.UseBmrTimeline && BMRNextRaidwideIn <= Service.Config.BMRRaidwideMitWindow
+				&& PressReachesBeforeSnapshot(BMRNextRaidwideIn))
+			{
+				return true;
+			}
+		}
+
+		var targets = AreaCasters;
+		if (targets == null)
+		{
+			return false;
+		}
+
+		var actionSheet = Service.GetSheet<Action>();
+		for (var i = 0; i < targets.Count; i++)
+		{
+			var h = targets[i];
+			if (h == null || !h.IsValid() || !h.IsCasting || (skipMissed && LastLandingMissedPlayer(h)))
+			{
+				continue;
+			}
+
+			// The same recognition the flag uses, asked of the player instead of the party.
+			if (IsHostileCastingBase(h, act => OtherConfiguration.HostileCastingArea.Contains(act.RowId)
+				&& AreaCastCanReachPlayer(h, act)
+				&& AreaCastIsWorthMitigating(act.RowId, h)))
+			{
+				return true;
+			}
+
+			// The large interruptible cast, as IsHostileCastingLargeArea recognises it, without its
+			// recording.
+			if (!h.IsCastInterruptible || !Service.Config.MitigateBigAreaCastsEvenIfInterruptible
+				|| !OtherConfiguration.HostileCastingArea.Contains(h.CastActionId)
+				|| !AreaShareNow(h.CastActionId, h, out var share)
+				|| share < LargeShieldShare
+				|| (Service.Config.SkipMitigationForSmallAreaCasts && GazeWatch.MissesWhoLooksAway(h.CastActionId)))
+			{
+				continue;
+			}
+
+			var remaining = h.TotalCastTime - h.CurrentCastTime;
+			if (remaining <= 0f || remaining > GCDTime(1))
+			{
+				continue;
+			}
+
+			var action = actionSheet.GetRowOrDefault(h.CastActionId) ?? default;
+			if (action.RowId != 0 && AreaCastCanReachPlayer(h, action))
+			{
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	// A cast aimed at the player reaches him by definition, whatever happened last time.
+	private static bool LastLandingMissedPlayer(IBattleChara h)
+	{
+		return h.CastTargetObjectId != (Player.Object?.GameObjectId ?? 0)
+			&& AreaCastReachedPlayer.TryGetValue(h.CastActionId, out var reached) && !reached;
+	}
+
+	/// <summary>
 	/// Whether the enemy cast <paramref name="h"/> is casting reaches the player, from the shape the game data gives it -
 	/// listed or not. Read by <see cref="HitSeries"/> for the first hit of a series that is announced by a cast.
 	/// </summary>

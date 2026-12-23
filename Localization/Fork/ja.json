@@ -680,7 +680,6 @@
   "In a fight: against a measured tankbuster, RSR spends only the mitigation you need to survive it; as a healer, none on a tank who survives it safely.\nA marker without a cast, or a cast only known to target you, is planned for but holds nothing back except under a planned invulnerability.\nOff: mitigation is not chosen by the size of the hit.": "実戦での動作：計測済みのタンク強攻撃に対し、生き残るのに必要な軽減だけを使います。ヒーラーのときは、安全に生き残れるタンクには使いません。\n詠唱のないマーカーや、自分を狙うことしか分からない詠唱にも備えますが、無敵技の使用予定がある場合を除き、それを理由に軽減を控えることはありません。\nオフ：攻撃の大きさに応じた軽減の選択をしません。",
   "In a fight: alone in a deep dungeon, Steel, Strength and Haste go against a boss, and Raising, then Witching, when you are about to die.\nNever in a party, where the inventory is shared.": "実戦での動作：ディープダンジョンに1人でいるとき、ボスに魔土器:防御強化、魔土器:自己強化、魔土器:ヘイストを使い、戦闘不能寸前なら魔土器:リレイズ、次に魔土器:形態変化を使います。\n持ち物を共有するパーティでは使いません。",
   "In a fight: alone in a deep dungeon, a magicite or incense that clears the floor saves you from dying; Elder Magicite, demiclones and Barkbalm go against bosses.\nNever in a party.": "実戦での動作：ディープダンジョンに1人でいるとき、戦闘不能を防ぐために、フロアを一掃する魔石や香を使います。オーディンの魔石、デミクローン、Barkbalmはボスに使います。\nパーティでは使いません。",
-  "In a fight: an area cast that missed you last time does not open your area defence; once it reaches you, it counts again.\nOff: every listed cast that can reach you opens it.": "実戦での動作：前回自分に当たらなかった範囲攻撃の詠唱では、範囲防御を使いません。再び自分に届いたら、また対象にします。\nオフ：リストにあり、自分に届く可能性のある詠唱すべてで使います。",
   "In a fight: an enemy you can befriend and do not have yet gets Capture with the last weaponskill whose mark lands before it falls.\nIt costs one weaponskill per attempt.\nOff: Capture is never used.": "実戦での動作：仲間にできてまだ持っていない敵に、倒れる前に印が付く最後のウェポンスキルとして「とらえる」を使います。\n1回試すごとにウェポンスキル1回分を消費します。\nオフ：「とらえる」は使いません。",
   "In a fight: an interruptible area cast also gets area mitigation when its measured damage is at least the largest barrier and it lands within a GCD.\nOff: interruptible casts get none, as someone is expected to interrupt them.": "実戦での動作：中断可能な範囲攻撃の詠唱でも、計測済みダメージが最大のバリア以上で、1 GCD以内に着弾する場合は範囲軽減を使います。\nオフ：誰かが中断すると想定し、中断可能な詠唱には軽減を使いません。",
   "In a fight: as Red Mage, Paladin or Summoner you help heal figures only healing defeats, like Shinryu's Reiryu, when the healing coming is not enough in time.\nOff: you keep attacking.": "実戦での動作：赤魔道士、ナイト、召喚士のとき、ShinryuのReiryuのように回復でしか倒せない対象の回復が時間内に足りない場合、回復を手伝います。\nオフ：攻撃を続けます。",
@@ -2744,5 +2743,6 @@
   "{0}; drop {1} when the game asks - it brings {2:P0} against {3:P0}": "{0}；ゲームに確認されたら{1}を手放す - その効果は{2:P0}、こちらは{3:P0}",
   "{0}; sell {1} (+{2} tokens) first - it brings {3:P0} against {4:P0}": "{0}；先に{1}を売る（ビーストコイン+{2}枚） - その効果は{3:P0}、こちらは{4:P0}",
   "{0}; sell {1} (+{2} tokens) first - they bring {3:P0} against {4:P0}": "{0}；先に{1}を売る（ビーストコイン+{2}枚） - それらの効果は合計{3:P0}、こちらは{4:P0}",
-  "{0}; {1} more": "{0}；ほか{1}件"
+  "{0}; {1} more": "{0}；ほか{1}件",
+  "In a fight: an area cast that missed you last time opens your area defence only if it hit two others, until it reaches you.\nOff: every listed cast that can reach you or the party opens it.": "実戦での動作：前回自分に当たらなかった範囲攻撃の詠唱では、ほかの2人に当たっていた場合を除き、範囲防御を使いません。再び自分に届いたら、また対象にします。\nオフ：リストにあり、自分またはパーティに届く可能性のある詠唱すべてで使います。"
 }

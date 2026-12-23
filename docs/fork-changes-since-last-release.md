@@ -439,3 +439,6 @@ last one belongs to the mitigation. A defence you ask for by command never waits
 **Reprisal, Addle and Feint on a boss now count for the hits of its invisible helpers.** Many raidwides and some
 tankbusters are cast by a helper you cannot target. The logs show that a debuff on the boss reduces them just as much, so
 the predicted size of the hit, the plan for a tankbuster and the learned damage figures now include it.
+**Area attacks that keep hitting others but not you get your party mitigation again.** With "Skip area defence for casts
+that missed you" a cleave on the tank and the melee never opened Sacred Soil, Reprisal or Addle for someone standing clear
+of it. A cast that missed you but hit two others last time now counts; shields that protect only you stay in reserve.

@@ -1261,12 +1261,12 @@ internal partial class Configs
 	// everyone once. The resolution the TODO named was an observation in play; the fight can measure
 	// it instead (A205): when a listed cast lands and leaves no damage entry on the living player, it
 	// did not reach him, and the next cast of it opens no area defence for him - until one does reach
-	// him again. On by default, as it spends no defence on a hit that misses; the risk is a cast dodged
+	// him again, or unless it hit two others, who need the party mitigation. On by default, as it spends no defence on a hit that misses; the risk is a cast dodged
 	// last time and not dodged now, met without the area defence.
 	[Node("healing")]
 	[UI("Skip area defence for casts that missed you",
-		Description = "In a fight: an area cast that missed you last time does not open your area defence; once it "
-			+ "reaches you, it counts again.\nOff: every listed cast that can reach you opens it.",
+		Description = "In a fight: an area cast that missed you last time opens your area defence only if it hit two "
+			+ "others, until it reaches you.\nOff: every listed cast that can reach you or the party opens it.",
 		Filter = HealingActionCondition, Section = 1)]
 	public bool SkipAreaCastsThatMissedMe { get; set; } = true;
 
