@@ -293,12 +293,6 @@ sein Vorschlag Wall-to-wall ist mit seiner Sicherheitsregel verworfen statt als 
 Schritt: Loop mit Optionen (0), (a), (b) und dem Preis am Pull. Konzept 02, „Der Sprung zum Ziel am Ende des
 Countdowns“.
 
-### Tötungsregel 2: Rücklage kleiner als ein Treffer · N
-
-Ist ein einzelner Treffer größer als die Rücklage L, fällt ein Mitglied von über L direkt, während das andere noch voll
-steht, und dessen Aktion beginnt. Nächster Schritt: Loop zur Rücklage „mindestens der größte gemessene Einzelverlust“,
-mit Bilanz. Konzept 03, „Tötungsregeln: zuerst, gemeinsam, erst danach“.
-
 ### Fernangriff des Tanks: ohne Haltung und mit zweitem Tank · N
 
 Ohne Haltung hebt der Fernangriff die Feindschaft kaum und wiederholt sich bis zu 12 GCDs ohne Wirkung, während der

@@ -2936,12 +2936,24 @@ Arena räumt, oder Wiederbelebung des Gefallenen –, muss so fallen, dass der L
   solange ein anderes lebendes Mitglied mehr als die L dieses Paars hat. Haben alle höchstens L, hält RSR keines mehr;
   die Zielart ordnet. Fällt dann eines, hat jeder Überlebende höchstens L: Bei gleichem Strom liegt er nach dem Weg
   T und (W − T)/2. Das setzt voraus, dass ein Mitglied auf dem Weg nach unten im Bereich „höchstens L“ ankommt.
-  *Offen, mit Preis* (TODO, „Tötungsregel 2: Rücklage kleiner als ein Treffer“): Schaden fällt in Treffern. Ist ein
-  Treffer größer als L, fällt ein Mitglied von über L direkt, während das andere noch voll steht. Im Lauf vom 11.11.2026
-  ist L mit dem Höchstwert 155 LP/s und W = 9 s höchstens 698 LP; das Jüngere verlor dort rund 570 LP/s, ein GCD dieses
-  Stroms sind rund 1.400 LP. Konstruktion: die Rücklage mindestens so groß wie der größte in diesem Kampf gemessene
-  einzelne LP-Verlust eines Mitglieds zwischen zwei Abtastungen – zurückzuhalten ist ein Mitglied, sobald der nächste
-  Treffer es fällen kann.
+  Das leistet der nächste Punkt.
+- *Ein Treffer größer als L (A1386).* Schaden fällt in Treffern: Von über L fällt ein Mitglied direkt, während das andere
+  noch voll steht. Deshalb hält RSR ein Mitglied auch, sobald dein größter Treffer in diesem Gebiet es fällen könnte
+  (`CrucibleBoard.LargestOwnHit`) und ein anderes um mehr als L voller ist.
+  - *Im Kampf:* Im Lauf vom 11.11.2026 ist L mit dem Höchstwert 155 LP/s und W = 9 s höchstens 698 LP; das Jüngere verlor
+    dort rund 570 LP/s, ein GCD dieses Stroms sind rund 1.400 LP. Steht das Jüngere bei 1.200 und das Ältere bei 4.000
+    LP, wechselst du jetzt zum Älteren und kommst zurück, sobald es höchstens 1.898 LP hat; ohne den Punkt nahm der
+    nächste Treffer das Jüngere, und das Ältere begann mit 4.000 LP den Endlos-Schlag.
+  - *Am Ende* hat der Überlebende höchstens deinen größten Treffer und L dazu. Das liegt im Fenster, wo dein Strom
+    richtig gemessen ist: L ist dann das halbe Fenster und größer als ein Treffer; der Punkt greift nur, wo der Strom zu
+    klein gemessen oder der Weg lang ist.
+  - *Warum die Spanne L:* Ohne sie wechselte das Ziel unterhalb deines größten Treffers mit jedem Treffer.
+  - *Nie beide:* Gehalten wird nur, wer weniger LP hat als der andere; das vollste Mitglied bleibt immer frei.
+  - *Preis:* ein oder zwei Wechsel mehr, wo der Punkt greift; und ist das vollere gerade nicht anwählbar, wartest du beim
+    anderen früher als bei L. Ein Treffer deines Begleiters zählt nicht in den größten Treffer; ist er größer als
+    deiner, kann er das Mitglied noch fällen.
+  - *Verworfen – die Rücklage selbst auf den größten Treffer heben:* Ein seltener großer Treffer, größer als die vollen
+    LP beider, höbe L über beide; dann hielte die Regel keines mehr, und ihr Schutz fiele ganz weg.
 - *Weg T (A730):* die Zeit, die du vom Gefallenen zum Überlebenden brauchst – ihr Abstand, weniger der Reichweite
   deines Jobs (`DataCenter.JobRange`) und des Trefferkreises des Überlebenden, geteilt durch deine Laufgeschwindigkeit;
   0, wo der Überlebende schon in Reichweite steht, also für Fernkämpfer fast immer. Die Geschwindigkeit liefert
@@ -3004,8 +3016,8 @@ und das zurückgehaltene fiele doch.
 beginnt der Überlebende seinen Endlos-Schlag; der versteinerte cyclops piece steht wieder auf und deckt die Arena mit
 Flächen ein. (A) Gebaut: Regeln 1 bis 3. Dazu die Verworfenen (a) bis (d). Stärke von (A): Die Reihenfolge folgt dem
 Fenster aus dem Blatt und dem eigenen gemessenen Schaden, mit und ohne BossModReborn. Schwäche: zwei Zielwechsel je
-Gruppe, der Kampf dauert um Wechsel und Weg länger. Chance: Konzept 21, K12 führt die Lagen je Kampf. Bedrohung: eine
-Rücklage kleiner als ein Treffer (offen unter *Rücklage*) und ein Begleiter, der 4 bis 6 s bis zum neuen Ziel braucht.
+Gruppe, der Kampf dauert um Wechsel und Weg länger. Chance: Konzept 21, K12 führt die Lagen je Kampf. Bedrohung: ein
+Treffer, größer als jeder bisher in diesem Gebiet, und ein Begleiter, der 4 bis 6 s bis zum neuen Ziel braucht.
 (0) lässt die Aktion des Überlebenden zu, (a) bis (d) haben keinen Weg ohne BossModReborn oder keinen Bezug zum Fenster.
 Es überwiegt (A).
 

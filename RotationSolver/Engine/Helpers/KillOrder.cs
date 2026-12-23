@@ -301,7 +301,10 @@ internal static class KillOrder
 		}
 	}
 
-	// Rule 2: every member at or below the reserve waits while another living member stands above it.
+	// Rule 2: every member at or below the reserve waits while another living member stands above it, and one the player's
+	// largest hit here could fell waits while another is fuller by more than the reserve (A1386): damage comes in hits, and
+	// from above the reserve a hit larger than it fells the one while the other stands full. Either way the held one has
+	// less health than the other, so the fullest is always free.
 	private static void HoldTogether(int group)
 	{
 		var (nameIds, survivorAction) = FallTogether[group];
@@ -357,16 +360,23 @@ internal static class KillOrder
 				var way = WaySeconds(member, other);
 				var left = window - way;
 				var reserve = stream * left * ReserveShareOfWindow;
-				if (left <= 0f || member.CurrentHp > reserve)
+				if (left <= 0f)
 				{
 					continue;
 				}
 
 				// A683: also while the other cannot be targeted or hit - it begins its action when this one falls all the same.
-				if (other.CurrentHp > reserve)
+				if (member.CurrentHp <= reserve && other.CurrentHp > reserve)
 				{
 					Add(member, true, $"must fall with {other.Name.TextValue} ({other.CurrentHp} HP): held at {member.CurrentHp} HP, "
 						+ $"reserve {reserve:F0} HP = {stream:F0} HP/s over half of {window:F1} s less a way of {way:F1} s");
+					break;
+				}
+
+				if (member.CurrentHp <= CrucibleBoard.LargestOwnHit && other.CurrentHp > member.CurrentHp + reserve)
+				{
+					Add(member, true, $"must fall with {other.Name.TextValue} ({other.CurrentHp} HP): held at {member.CurrentHp} HP, "
+						+ $"under your largest hit here {CrucibleBoard.LargestOwnHit}, reserve {reserve:F0} HP");
 					break;
 				}
 			}

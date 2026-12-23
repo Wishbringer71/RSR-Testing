@@ -354,6 +354,7 @@ two misses in a row.
 - **Familiars sent off before poison fells them** are no longer counted as fallen, which made every later one leave earlier.
 - **Blessed Horn:** a fallen healer is found behind another fallen familiar the item bonus keeps the horn from.
 - **Shield Charge picks the middle of the pack again.** With "Only use damaging gap closers within this distance" at 0, it went to the enemy you touch, even at the edge of the pack. It has its own reach of 3 yalms and now picks the enemy there whose 6 yalms cover the most others.
+- **Paired enemies fall together even when your hits are large.** With "Kill rules of known fights" on, RSR now also spares the weaker of two such enemies once your largest hit on this board could fell it while the other is far fuller. Before, one big hit could kill the first and set off the other's enrage.
 
 ## Deep dungeons
 

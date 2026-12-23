@@ -41466,6 +41466,13 @@ Die Prämisse des Punkts trägt nicht: BossModReborn kündigt keinen Stun an.
 - *Ergebnis:* kein Code. Konzept 09, „Spielerweite Sperre und Frist“.
 - *Prüfgrad:* Quelltext und Messung; ein epischer Raid ist nicht in den Mitschnitten.
 
+Die Rücklage der gemeinsam fallenden Gegner (Tablitauren, Lamien) ist ein halbes Fenster des gemessenen Stroms. Ist der Strom zu klein gemessen oder der Weg lang, ist ein Treffer größer als sie, und ein Mitglied fiel von über der Rücklage, während das andere voll stand.
+- *Gebaut:* RSR hält ein Mitglied auch, sobald der größte eigene Treffer in diesem Gebiet es fällen könnte und ein anderes um mehr als die Rücklage voller ist (`KillOrder.HoldTogether`).
+- *Verworfen:* die Rücklage selbst auf den größten Treffer heben, wie das TODO es vorsah; ein seltener Treffer über den vollen LP beider höbe die Regel ganz auf.
+- *Preis:* ein oder zwei Zielwechsel mehr; ist das vollere gerade nicht anwählbar, wartet RSR beim anderen früher. Treffer des Begleiters zählen nicht mit.
+- *Vorhersage:* Die Zeile „kill rule: … must fall with … under your largest hit here“ erscheint nur, wo Rücklage und Treffer so stehen; sie ist deshalb keine Pflichtzeile.
+- *Prüfgrad:* Rechnung am Lauf vom 11.11.2026, Compile; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
