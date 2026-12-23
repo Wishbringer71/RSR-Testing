@@ -2027,7 +2027,7 @@ begründet.
 | Beobachtete Casts nach dem Versionssprung | 12 | `learned_revision_model.py` | ebenso |
 | Verzug vom Marker zum Treffer | fest an derselben Stelle eines Kampfes | [Schätzung: Marker und Wirken kommen aus demselben Ablauf des Kampfes] („Stufe 6: Senken der nur schützend gelesenen Speicher“, Falsifikation) | Drei späte Messungen in Folge ersetzen den Verzug; der nächste frühe Treffer kommt gegen einen Plan auf die späte Zeit und bestätigt sofort wieder den kürzeren |
 | Streuung des Markerverzugs | höchstens 0,2 s | gemessen („Stufe 6: Senken der nur schützend gelesenen Speicher“, *Toleranz des Verzugs*) | Rauschen allein ersetzt den Verzug, oder ein echter neuer Verzug ersetzt ihn nie |
-| Eine Landung legt einen Status, den das Mitglied schon trägt, neu | – | unbelegt („Stufe 7: Gelernte Listen außerhalb der Schadenstabellen“, *Schädliche Casts*) | Zwei Casts kurz nacheinander widerlegen eine Aktion, die ihren Status legt; bis zur nächsten Landung mit ihm wird sie nicht gestoppt |
+| Eine Landung legt einen Status, den das Mitglied schon trägt, neu | 2.264 von 2.344 Treffern | gemessen („Stufe 7: Gelernte Listen außerhalb der Schadenstabellen“, *Schädliche Casts*) | Zwei Casts kurz nacheinander widerlegen eine Aktion, die ihren Status legt; bis zur nächsten Landung mit ihm wird sie nicht gestoppt |
 | Gegner legen einen Status selten nur mit einer Wahrscheinlichkeit | selten | [Schätzung] („Stufe 7: Gelernte Listen außerhalb der Schadenstabellen“, Falsifikation) | Zwei Landungen ohne ihn widerlegen einen Eintrag aus der Zeit vor den Sichtungen beim ersten Kontakt |
 
 ### Bestand
@@ -3058,14 +3058,13 @@ Tabelle; die festen Listen von Upstream mit eingebautem Inhalt und die Einstellu
     davon – für einen schädlichen Status ein Mitglied oder eines deiner Objekte, für Stärken oder Heilen eines Gegners
     irgendein Ziel, weil ein Status auf dem Wirkenden mit dem Eintrag jedes Ziels kommt. Eine Landung, die nur einen
     Gegner erreicht, widerlegt also keinen Status auf Mitgliedern; ein Wirken, das nur einen Gegner stärkt, lässt sich
-    widerlegen. Ein Mitglied, das den gelernten Status beim Eintreffen schon trug, zählt nach dieser Regel als erreicht,
-    anders als bei 4c („das Ziel trug den gelernten nicht schon“). Legt das Spiel einen liegenden Status nicht neu
-    (unbelegt), zählt die Landung als eine ohne Merkmal, und zwei Casts kurz nacheinander – etwa von zwei Gegnern eines
-    Rudels – widerlegen eine Aktion, die ihren Status legt; bis zur nächsten Landung mit ihm wird sie nicht mehr
-    gestoppt.
-    *Offen, mit Preis* (TODO, „Schädliche Casts: Landung auf einem Mitglied, das den Status schon trägt“): Konstruktion:
-    ein solches Mitglied zählt nicht als erreicht, wie bei 4c; Preis: Eine Aktion, die nur Mitglieder mit dem Status
-    trifft, lässt sich in dieser Lage nicht widerlegen. Ein Mitglied gilt nur als erreicht, wo der Treffer Schaden
+    widerlegen. Ein Mitglied, das den gelernten Status beim Eintreffen schon trug, zählt als erreicht, anders als bei 4c
+    („das Ziel trug den gelernten nicht schon“): Das Spiel meldet einen schon liegenden Status bei der nächsten Landung
+    erneut. In 30 Mitschnitten bis 22.12.2026 stand er in 2.264 von 2.344 Treffern von Gegnern, deren Ziel ihn schon trug,
+    wieder in der Wirkung (A1403); 62 der 80 ohne ihn kamen von zwei Aktionen. Zwei Casts kurz nacheinander zeigen den
+    Status also beide. Verworfen: ein solches Mitglied nicht als erreicht zu zählen – eine Aktion, die nur Mitglieder mit
+    dem Status trifft, ließe sich dann nicht widerlegen, gegen einen Fall, den die Messung nicht zeigt. Ein Mitglied gilt
+    nur als erreicht, wo der Treffer Schaden
     machte: Hielt eine Unverwundbarkeit, ein Ausweichen oder ein Widerstand ihn ab, kann das auch den Status abgehalten
     haben. Preis: Eine Aktion ohne Schaden, die nur einen Status auf Mitglieder legt, lässt sich so nicht widerlegen.
     Ein gestopptes Wirken landet nicht und zählt nicht.

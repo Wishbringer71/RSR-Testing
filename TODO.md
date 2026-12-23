@@ -571,14 +571,6 @@ Nächster Schritt: gespeicherten Anteil gegen den beobachteten halten und den Fe
 Schranken der Senkregeln; dann Code.
 Konzept 13, „Was der gemessene Anteil im Kampf trägt“.
 
-### Schädliche Casts: Landung auf einem Mitglied, das den Status schon trägt · N
-
-Zwei Casts kurz nacheinander können eine Aktion widerlegen, die ihren Status legt, wenn er beim zweiten schon liegt;
-danach wird sie nicht mehr gestoppt.
-Ort: Sichtungen der schädlichen Casts.
-Nächster Schritt: ein Mitglied mit dem gelernten Status nicht als erreicht zählen; dann Code.
-Konzept 13, „Stufe 7: Gelernte Listen außerhalb der Schadenstabellen“.
-
 ### Rotmagier: Manaleiter vor Embolden ohne Herleitung · N
 
 Die Schwellen 60, 70, 90 und ihre Grenzen 80, 40, 15 s sind feste Werte; ändern sich GCD, Embolden oder Kosten, wartet

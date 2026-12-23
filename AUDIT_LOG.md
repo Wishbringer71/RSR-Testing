@@ -41714,6 +41714,20 @@ sicheren Seite: eine Heilung zu früh.
 
 **Prüfgrad:** Auszählung der Mitschnitte. Kein Plugin-Code geändert.
 
+**Anlass:** TODO „Schädliche Casts: Landung auf einem Mitglied, das den Status schon trägt“.
+
+**Befund:** kein Defekt. Die tragende Annahme, das Spiel lege einen liegenden Status nicht neu, war als unbelegt geführt und
+ist widerlegt.
+
+**Messung:** 30 Mitschnitte bis 22.12.2026, Zeilen 21/22 von Gegnern auf Spieler, Statuslage aus den Zeilen 26/30: 2.344
+Treffer, deren Ziel einen Status der Aktion schon trug, 2.264 davon meldeten ihn erneut. Von den 80 ohne ihn stammen 62 von
+zwei Aktionen (#870 mit 47, #3306 mit 15). Nicht getrennt ist, ob dort ein anderer Teil derselben Aktion traf.
+
+**Entscheidung:** Nullvariante. Kein Plugin-Code geändert. Konzept 13, „Stufe 7: Gelernte Listen außerhalb der
+Schadenstabellen“, *Schädliche Casts*, und Tabelle der Annahmen.
+
+**Prüfgrad:** Auszählung der Mitschnitte.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
