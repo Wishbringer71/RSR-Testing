@@ -101,7 +101,7 @@ geprüft, nicht im Spiel beobachtet („Grenzen des Nachweises“).
 | E5 | Seine Hinweise vom 03.11. und 17.11.2026 zu den Reiryu | jede Figur, die nur Einzelheilung besiegt, ist Ziel einer Einzelheilung ohne HoT, nach Klasse 1 und vor allen anderen; Nichtheiler nur, wenn die Frist ohne sie nicht reicht | „Heilziele außerhalb der Gruppe: Figuren, die nur Einzelheilung besiegt“ | Erkennung im Spiel beobachtet (Upload vom 17.11.2026); Heilerpfad statisch | Zeilen je erkannter Figur, je Einsprung der Nichtheiler und je Wellenende |
 | E6 | Das Mittel richtet sich nach der Gefahr; kein Mana für Heilung, die nicht ankommt | eine Flächenheilung zählt bei einem Träger einer Heilsenkung nur das Defizit, das Heilung bei ihm schließen kann | „Heilung, die nur geschwächt ankommt“ | Befund in Windurst, 03.11.2026; statisch | „heal reduction: …“ |
 | E7 | Der Text der Einstellung bindet | ein Einzelheilzauber bricht nur ab, wenn seit Beginn Heilung eines anderen gelandet ist und das Ziel die Heilung nicht mehr braucht | „Einen Heilzauber abbrechen, den andere überflüssig gemacht haben“ | Mitschnitt vom 04.11.2026; statisch | „heal stopped“, „heal kept“ |
-| E8 | Das Mittel richtet sich nach der Gefahr; sein Hinweis vom 05.11.2026 zur Blutung | eine Reinigung geht nur vor einer Heilung, wenn sie selbst ein Leben rettet oder einen Umschlag verhindert, und weicht dann der kritischen Klasse | „Reinigung oder Heilung“ | Odin-Kampf, Upload vom 05.11.2026; statisch | keine Spurzeile: unbelegt, ob eine Rotation an der zentralen Reinigungswahl vorbei reinigt |
+| E8 | Das Mittel richtet sich nach der Gefahr; sein Hinweis vom 05.11.2026 zur Blutung | eine Reinigung geht nur vor einer Heilung, wenn sie selbst ein Leben rettet, einen Umschlag verhindert oder dem angegriffenen Tank seine Aktionen zurückgibt, und weicht dann der kritischen Klasse | „Reinigung oder Heilung“ | Odin-Kampf, Upload vom 05.11.2026; statisch | keine Spurzeile: unbelegt, ob eine Rotation an der zentralen Reinigungswahl vorbei reinigt |
 | E9 | Oberstes Ziel ist das Überleben der Gruppe | eine Flächenheilung um den Wirkenden misst ihren Bedarf an den Mitgliedern in ihrem Radius, nicht am Wirkenden | „Flächenheilungen um den Wirkenden messen den Bedarf an den Getroffenen“ | statisch | keiner |
 | E10 | Sicherheit vor Schaden | eine freundliche Bodenfläche geht an die Stelle, die mehr Mitglieder deckt, nie an eine mit weniger | „Bodenflächen dort, wo die Gruppe steht“ | statisch | keiner |
 | E11 | Heilungen nach Heilschwelle und Umfang beurteilen, manaeffizient, ohne die Fähigkeiten für spontane Heilungen sinnlos zu verbrauchen (seine Vorgabe, 16.12.2026) | ein Heilzauber auf ein Mitglied über der Schwelle seiner Aktion nur, wenn die Vorausschau es beim Eintreffen darunter sieht; eine Heilfähigkeit nur unter ihrer Schwelle; eine Heilung, die unabhängig vom Bedarf fällt, nur, wo sie nichts kostet | „Heilungen über der Schwelle“ | Mitschnitt vom 16.12.2026, alle 258 Heilwürfe; Modell `heal_policy_model.py --sample-cap` | „heal on forecast -> …“; „critical heal GCD -> …“ mit Gesundheit und Faktor; für die großen Gruppenheilungen in eine Serie „hit series … called light“, „held to its end“ und „was held, the party fell to …“ (Konzept 08, R11) |
@@ -1990,7 +1990,7 @@ eigenen Daten des Spiels erkannt:
 | **tötet am Ende** | Symbol von Verhängnis (215503, sechs Doom-Zeilen) oder Wirktext mit „KO" (Necrosis 2965, Throttle 700; xivapi, 05.11.2026) | Doom (910, 3364, 4594), Necrosis (2965) | vor jeder Heilung – sie rettet ein Leben; nur der Heilung eines Mitglieds der kritischen Klasse weicht sie, solange danach noch Zeit für jede tödliche Reinigung bleibt (A1365) |
 | **schlägt beim Ablauf um** (A574) | Wirktext nennt, was beim Ablauf oder ohne Reinigung folgt: „When this effect expires …", „… when effect expires", „If not cured …", „… before it detonates" (xivapi, 05.11.2026) | Freezing 2251 (dann Deep Freeze), Half-asleep 3022 (dann Sleep), Nymian Plague 785 (Verwandlung), Aetherochemical Bomb 723 (detoniert) | vor jeder Heilung, solange kein Mitglied in der kritischen Klasse steht – dessen Heilung rettet jetzt ein Leben, die Reinigung erst beim Ablauf; läuft er innerhalb eines GCD ab, ohne die eingestellte Reinigungsverzögerung (Konzept 18, „Tarnung: Zufallsverzögerungen“), der kritischen Klasse weicht er weiter; die Rücklage der Wiederbelebung bleibt |
 | **Schaden über Zeit** | Wirktext „damage over time" (derselbe Erkenner wie Konzept 08, „Schaden über Zeit: HoT gegen DoT“) | Bleeding (273), Poison (2104), Concussion (3521) | liegt er, solange ein Gegner in Reichweite ist, auf mehr als einem Mitglied und hat der Job einen Gruppen-HoT, nie – dann antwortet die Heilung über Zeit für die Gruppe (Weißmagier, Astrologe: Konzept 08, „Schaden über Zeit: HoT gegen DoT“; Gelehrter, Weiser: ihre Fähigkeiten über die Heilschwellen); auf einem einzigen Mitglied, ohne Gegner in Reichweite oder ohne Gruppen-HoT wie die übrigen |
-| **übrige** | alles andere auf der Liste „Dispellable debuffs" | Stun, Sleep, Silence, Paralysis, Bind, Slow (561 u. a.), Blind | nur ohne Heil- und Abwehranlass und nur mit Mana über der Rücklage der Wiederbelebung |
+| **übrige** | alles andere auf der Liste „Dispellable debuffs" | Stun, Sleep, Silence, Paralysis, Bind, Slow (561 u. a.), Blind | am angegriffenen Tank nach „Kontrollverlust am Tank“, sonst nur ohne Heil- und Abwehranlass und nur mit Mana über der Rücklage der Wiederbelebung |
 
 *Was keine Reinigung nimmt, nimmt volle Heilung (A573):* Sagt der englische Wirktext „Effect dissipates once fully
 healed", endet der Zustand erst bei vollen LP und ist nicht reinigbar (`CanDispel` nein). RSR heilt seinen Träger, als
@@ -2043,6 +2043,23 @@ fangen ihn erst, wenn die LP fallen. *Offen, mit Preis* (TODO,
 (Weißmagier, Astrologe) oder bereit innerhalb der Restdauer des DoTs (Gelehrter, Weiser), sonst gilt der DoT wie die
 übrigen; Preis: eine Reinigung für einen DoT, den kurz darauf ein HoT getragen hätte.
 
+**Kontrollverlust am Tank (A1366).** Hält ein Zustand einen Tank von seinen Aktionen ab, während ihn ein Gegner angreift, steht seine
+Reinigung wie die zweite Art vor jeder Heilung außer der eines Mitglieds der kritischen Klasse.
+- *Im Kampf:* Im großen Pull steht durchgehend ein Heilanlass. Hinter ihm wartete der Tank die ganze Betäubung oder
+  Paralyse ab, ohne eine Minderung zu drücken; mit der Reinigung drückt er sie einen GCD später wieder.
+- *Erkannt am Wirktext:* „unable to execute actions“, „unable to act“, „preventing the execution of actions“, „preventing
+  the use of any actions“. Unter den reinigbaren Zuständen sind das Stun, Paralysis, Concussion 997 und 3513, Silence
+  1347, Petrification 1511, Deep Freeze 3219, Terror 3942 und Miracle of Nature 3085 (xivapi v2, alle 5850 Zeilen des
+  Statusblatts, 23.12.2026). Schlaf und Nightmare zählen nicht: Den Tank, den ein Gegner schlägt, weckt der nächste Treffer.
+- *Nur, wenn sie ihm etwas bringt:* Nach der Reinigung bliebe vom Zustand noch mindestens ein GCD; einen kürzeren Rest
+  sitzt er ab, und der GCD heilt.
+- *Die Rücklage der Wiederbelebung bleibt,* wie bei der zweiten Art.
+- *Preis:* ein GCD Heilung später für ein Mitglied unter der Heilschwelle, aber über der kritischen Linie, das einen GCD warten kann.
+- *Falsifikation:* (1) *Kein Defekt:* Die Heilung trägt den Tank durch die Betäubung; im Pull kostet jede fehlende
+  Minderung danach mehr Heilung als den einen GCD. (2) *Option falsch:* Die Reinigung für jedes Mitglied vorziehen – einem
+  Damage Dealer fehlt nur Schaden, einem Heiler hilft der andere; beide bleiben unter den übrigen. (3) *Ausgeliefert, und
+  nichts ändert sich:* bei Betäubungen unter zwei GCDs, bei nicht reinigbaren (Stun 2656) und ohne Mana über der Rücklage.
+
 **Belegt am Odin-Kampf (sein Upload vom 05.11.2026, Weißmagier, stufensynchron 50, acht Mitglieder):**
 Odin legt mit Einherjar (39 bis 41 % auf alle acht) Bleeding für 30 s auf jeden, mit anderen Angriffen Slow für 10 s.
 Beide stehen auf Upstreams Standardliste gefährlicher Zustände (Slow seit 30.04.2023, Bleeding seit 07.01.2025; seit
@@ -2072,14 +2089,8 @@ Merkmal „reinigenswert" für Zustände außerhalb der Liste. (d) Nichts änder
 am Odin-Kampf 22 Esuna für 8.800 MP, drei davon, während ein Mitglied bei 0 % Vorausschau stand.
 
 **Gegenthesen.**
-- *Ein betäubter Tank wartet auf seine Reinigung, solange zugleich jemand Heilung braucht.* Nicht widerlegt, Preis
-  benannt: Er wartet nicht einen GCD, sondern bis weder Heil- noch Abwehranlass besteht – im großen Pull mit
-  durchgehendem Heilbedarf die ganze Dauer einer Betäubung oder Paralyse, und so lange fehlen ihm Aktionen, auch
-  Minderungen. Ein Mitglied in der kritischen Klasse stirbt am nächsten Treffer, eines nur unter der Heilschwelle kann
-  einen GCD warten; diese Unterscheidung trifft die Tabelle für die übrigen Zustände nicht. *Offen, mit Preis* (TODO,
-  „Reinigung: Kontrollverlust am Tank hinter jeder Heilung“): Konstruktion: Betäubung und Paralyse am Tank, der die
-  Aggro hält, weichen wie die zweite Art nur der kritischen Klasse; Preis: ein GCD Heilung für ein Mitglied unter der
-  Heilschwelle, aber über der kritischen Linie.
+- *Ein Zustand, der nur Zeit kostet, darf hinter jeder Heilung warten.* Für den Tank, den ein Gegner angreift, gilt das
+  nicht (Abschnitt „Kontrollverlust am Tank“): Seine fehlende Minderung nimmt der Gruppe mehr als ein GCD Heilung gibt.
 - *Ein Schaden über Zeit auf zwei Mitgliedern, und der Job hat (auf dieser Stufe) keinen Gruppen-HoT:* Zwei Reinigungen
   wären billiger als das Durchheilen. Widerlegt durch die Tabelle: Ohne Gruppen-HoT gilt der DoT wie die übrigen und
   wird gereinigt, sobald nichts ansteht. Ebenso ohne Gegner in Reichweite, wo kein GCD gegen Schaden steht.

@@ -11,7 +11,7 @@ internal static partial class TargetUpdater
 	/// A healer's cleanse (concept 07, "Reinigung oder Heilung", A565): one that saves a life - a status that kills when it
 	/// runs out - goes before every heal, except that it yields to a member of the critical class while every such cleanse
 	/// still fits in after that heal (A1365); one that turns into something worse when it runs out (A574) before every heal
-	/// while no member stands in the critical class. Anything else only while no heal or defence is asked for, the listed (dangerous)
+	/// while no member stands in the critical class, and so does one that keeps an attacked tank from his actions (A1366). Anything else only while no heal or defence is asked for, the listed (dangerous)
 	/// first; and a damage over time borne by more than one member, while an enemy is in reach and the job has a heal over
 	/// time for the party, not at all - that heal answers it. The MP a raise needs is kept in the
 	/// action's own check (ActionBasicInfo.LeavesMpForRaise).
@@ -48,6 +48,7 @@ internal static partial class TargetUpdater
 		{
 			bool kills = false, turnsWorse = false, isListed = false, any = false;
 			var killsIn = float.MaxValue;
+			var attackedTank = person.IsJobCategory(JobRole.Tank) && TankSwapWatch.AnyAttacking(person);
 			foreach (ref readonly var status in person.GetStatuses())
 			{
 				if (!StatusHelper.CanDispel(status, minRemaining))
@@ -70,7 +71,10 @@ internal static partial class TargetUpdater
 
 				any = true;
 				isListed |= StatusHelper.IsDangerous(status, minRemaining);
-				turnsWorse |= StatusHelper.TurnsWorseOnExpiry((StatusID)status.StatusId);
+				// Worth the GCD only where at least one GCD of the status is left once the cleanse has landed.
+				turnsWorse |= StatusHelper.TurnsWorseOnExpiry((StatusID)status.StatusId)
+					|| (attackedTank && status.RemainingTime >= minRemaining + DataCenter.DefaultGCDTotal
+						&& StatusHelper.HoldsActionsUntilCleansed((StatusID)status.StatusId));
 			}
 
 			var dist = ObjectHelper.DistanceToPlayer(person);

@@ -29,6 +29,38 @@ public static partial class StatusHelper
 		});
 	}
 
+	private static readonly System.Collections.Concurrent.ConcurrentDictionary<uint, bool> _holdsActions = new();
+	private static readonly System.Text.RegularExpressions.Regex HeldWording = new("unable to (execute actions|act\\b)|preventing the (execution of|use of any) actions",
+		System.Text.RegularExpressions.RegexOptions.IgnoreCase | System.Text.RegularExpressions.RegexOptions.CultureInvariant);
+	private static readonly System.Text.RegularExpressions.Regex AsleepWording = new("drowsiness|sleep", System.Text.RegularExpressions.RegexOptions.IgnoreCase | System.Text.RegularExpressions.RegexOptions.CultureInvariant);
+
+	/// <summary>
+	/// Concept 07, "Reinigung oder Heilung" (A1366): whether this status keeps its bearer from his actions, by its own text in
+	/// the English status sheet - a stun, a paralysis, a petrification. A sleep answers no: the next hit wakes him. A sheet
+	/// that cannot be read answers no.
+	/// </summary>
+	internal static bool HoldsActionsUntilCleansed(StatusID statusId)
+	{
+		return _holdsActions.GetOrAdd((uint)statusId, static key =>
+		{
+			try
+			{
+				var sheet = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Status>(Dalamud.Game.ClientLanguage.English);
+				if (sheet == null || !sheet.TryGetRow(key, out var row))
+				{
+					return false;
+				}
+
+				var text = row.Description.ExtractText();
+				return HeldWording.IsMatch(text) && !AsleepWording.IsMatch(text);
+			}
+			catch (Exception)
+			{
+				return false;
+			}
+		});
+	}
+
 	/// <summary>
 	/// Whether this status kills its bearer when it runs out, by its own text in the English status sheet: "Certain death
 	/// when counter reaches zero." (Doom, six rows), "... decay will result in KO." (Necrosis), "KO is imminent."

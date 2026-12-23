@@ -474,12 +474,6 @@ einen Grund dafür nennt weder Konzept noch Archiv. Ort: `CancelCastUpdater`, `H
 Schritt: Loop (Abbruch wie jede Heilung gegen die abgelaufene Wirkzeit), dann Code. Konzept 07, „Die
 Füllheilung: heilen, wenn nichts anderes zu tun ist“.
 
-### Reinigung: Kontrollverlust am Tank hinter jeder Heilung · N
-
-Eine Betäubung oder Paralyse am Tank bleibt ungereinigt, solange irgendwer unter der Heilschwelle steht, im großen Pull
-oft bis zu ihrem Ende; dem Tank fehlen so lange Aktionen, auch Minderungen. Ort: `HealerDispelTarget`. Nächster
-Schritt: Loop zur Konstruktion im Konzept, dann Code. Konzept 07, „Reinigung oder Heilung“.
-
 ### Reinigung: Gruppen-HoT ausgeschaltet oder nicht bereit · N
 
 Ist „Heal over time against an enemy's damage over time" aus oder Whispering Dawn bzw. Physis nicht bereit, bekommt ein

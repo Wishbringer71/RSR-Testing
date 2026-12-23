@@ -41337,6 +41337,12 @@ Ein Zustand, der am Ende tötet (Verhängnis), ging bei Heilern vor jeder Heilun
 - *Preis:* Eine aufgeschobene Reinigung hat nur noch einen GCD Reserve.
 - *Prüfgrad:* Code, Compile; im Spiel nicht beobachtet.
 
+Ein betäubter oder gelähmter Tank wartete auf seine Reinigung, bis weder Heilung noch Abwehr anstand; im großen Pull also die ganze Dauer, ohne eine Minderung drücken zu können.
+- *Behoben:* Greift ihn ein Gegner an und bliebe nach der Reinigung noch ein GCD des Zustands, geht sie vor jede Heilung außer der eines Mitglieds der kritischen Klasse. Erkannt am Wirktext (5850 Statuszeilen gelesen); Schlaf zählt nicht.
+- *Preis:* ein GCD Heilung später für ein Mitglied unter der Heilschwelle.
+- *Unbelegt:* dass ein Treffer auch einen schlafenden Spieler weckt; der Wirktext sagt es nicht.
+- *Prüfgrad:* Code, Statusblatt, Compile; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
