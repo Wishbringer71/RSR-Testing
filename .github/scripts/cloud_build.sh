@@ -54,6 +54,9 @@ fi
 # RS008: a text of today without a translation (concept 24, "Übersetzungen: jeder heutige Text in jeder Sprache"). main
 # takes upstream's new texts in before they are translated in the working branch; there it stays a warning.
 dotnet run Localization/Fork/SelfTest.cs
+# RS010: a start value that depends on the order in which the build lists the files (concept 24, "Prüfungen der Struktur
+# und Messung im Kampf"). An error in every build, the player's included; the self-test keeps the rule itself honest.
+dotnet run .github/tools/initorder/SelfTest.cs
 translations=",RS008"
 [ -n "${RSR_TEXTS_MAY_LACK_TRANSLATION:-}" ] && translations=""
 dotnet build -c Release RotationSolver/RotationSolver.csproj "-p:SolutionDir=$root/" -nologo -v q \

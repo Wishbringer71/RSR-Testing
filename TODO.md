@@ -97,14 +97,6 @@ Ort: Schreiben des Satzes.
 Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
 Konzept 22, „Satz je Stufe aus den Stufenführern“.
 
-### Startwerte über Teildateien: unter Windows ungeprüft · N
-
-Liest ein statischer Startwert über eine Teildatei hinweg und ist nur die Reihenfolge unter Windows falsch, sind Gate
-und CI grün, und bei ihm fällt nach dem Laden die Klasse aus, bei `DataCenter` oder `StatusHelper` RSR als Ganzes.
-Ort: Sperre CS8600 bis CS8604 nur unter Linux; Syntaxmessung der Startwerte einmalig.
-Nächster Schritt: Konstruktion im Konzept prüfen, dann Code. Konzept 24,
-„Prüfungen der Struktur und Messung im Kampf“.
-
 ### PvP: Guard unter Hardened Scales und Schutz-Limit-Break an der Guard-Schwelle · N
 
 Eine Viper unter Hardened Scales nimmt an der Guard-Schwelle 50 % statt 1 % des Schadens, weil Guard dort ausgelassen

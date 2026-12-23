@@ -74,10 +74,9 @@ Startwerte (ohne sie fällt RSR nach dem Laden ganz aus). „Unbelegt“ heißt:
   Werkzeugquellen, „Fehlertoleranz: Code, den das Spiel aufruft“). Stimmt es nicht, beendet eine Ausnahme in einem
   Schritt von RSR das Spiel. Lauf: eine Zeile „exception:“ in einer Sitzung, die danach weiterläuft.
 - *Die Startwerte über Teildateien laufen in der Reihenfolge, in der der Build die Dateien aufzählt, und die
-  unterscheidet sich zwischen Windows und Linux* (gemessen 18.11.2026, `Configs.DutiesAndPvP.cs`). Stimmt die
-  Windows-Reihenfolge an einer Stelle nicht mit der unter Linux geprüften überein, liest dort ein Startwert vor seiner
-  Belegung, ohne dass Gate oder CI anschlagen (TODO, „Startwerte über Teildateien: unter Windows ungeprüft“). Lauf:
-  unbelegt; [Schätzung: ein Ausfall im Typinitialisierer stünde als „exception:“ in der Spur].
+  unterscheidet sich zwischen Windows und Linux* (gemessen 18.11.2026, `Configs.DutiesAndPvP.cs`). Stimmt es nicht,
+  kostet das nichts: Kein Startwert hängt mehr an einer Reihenfolge der Dateien, der Compiler weist ihn ab (RS010,
+  „Prüfungen der Struktur und Messung im Kampf“).
 - *Die Ruckler am ersten Pull und beim ersten Aufbau der Rotationen sind überwiegend Übersetzung, nicht das erste Lesen
   der Blätter:* für den Pull im Spiel bestätigt (A765), für den Aufbau unbelegt (A1071). Stimmt es für den Aufbau nicht,
   bleibt das stehende Bild, und die Zeile „rotations of … built on the game thread“ zeigt wenig Übersetzung; dann folgt
@@ -423,8 +422,8 @@ Rotation müsste den neuen Typ nennen, und die öffentlichen Signaturen sind Ver
 großer, rein verschiebender Commit je Runde; ein Sync, der zeitgleich neben einem verschobenen Block ändert, kann einmal
 einen Konflikt bringen. *Falsifikation:* Kein Defekt? Widerlegt: Der Sync 7.5.8.4 brachte zwölf Konflikte allein in
 `StatusHelper.Tables.cs`, der Datei mit den meisten Fork-Feldern (A853). Option falsch? Die Teildateien machten die
-Reihenfolge der Startwerte offen; eingetreten beim Fall `KeptChannels`, gehalten durch die Grenze und die Sperre CS8600
-bis CS8604 („Prüfungen der Struktur und Messung im Kampf“). Ausgeliefert, und nichts ändert sich? Wenn neue Fork-Member
+Reihenfolge der Startwerte offen; eingetreten beim Fall `KeptChannels`, gehalten durch die Grenze und die Sperren RS010 und
+CS8600 bis CS8604 („Prüfungen der Struktur und Messung im Kampf“). Ausgeliefert, und nichts ändert sich? Wenn neue Fork-Member
 wieder in Upstreams Dateien landen; dagegen `check_fork_placement.py`.
 
 *Umfang* (Runden A740, A746, A749, A825; Zeilenzahlen je Runde im Archiv): `DataCenter` in `DataCenter.AreaDamage.cs`
@@ -1360,15 +1359,25 @@ wenigen Sekunden, gegen einen Schaden an seinen Branches.
   `windows-latest`) baut ohne sie, und sein Build in Visual Studio trägt sie nicht (gemessen an den Workflows,
   17.12.2026). Die Reihenfolge der Teildateien unterscheidet sich zwischen den Systemen
   („Fork-Code in eigenen Teildateien“).
-  *Offen, mit Preis* (TODO, „Startwerte über Teildateien: unter Windows ungeprüft“): Liest ein Startwert über eine
-  Teildatei hinweg und ist nur die Windows-Reihenfolge falsch, sind Gate und CI grün, und bei ihm fällt nach dem Laden
-  die Klasse aus, bei `DataCenter` oder `StatusHelper` RSR als Ganzes. Konstruktion: Die Syntaxmessung wird ein
-  Prüfskript im Gate, das die Grenze unter „Fork-Code in eigenen Teildateien“ ohne jede Reihenfolge sperrt (kein
-  Startwert liest ein statisches Mitglied einer anderen Teildatei oder eines, das in derselben Datei hinter ihm steht)
-  und Werttypen und Methodenaufrufe mit erfasst; das deckt beide Systeme und beide Lücken des Compilers. Verworfen ist
-  die Sperre zusätzlich in `publish.yaml`: Sie fände den Fehler erst beim Release, nach seinen Builds vor dem Spielen.
-  Preis: ein Prüfskript mit Syntaxbaum über alle statischen Mitglieder; ein Lesen über einen Delegaten, der im Startwert
-  aufgerufen wird, oder über Reflexion sieht auch es nicht.
+- Die Grenze der Startwerte („Fork-Code in eigenen Teildateien“) hält der Compiler selbst (RS010, A1342). *Wogegen:* Ein
+  Startwert, der über eine Teildatei hinweg liest und nur in der Reihenfolge von Windows falsch steht, ist im Gate und in
+  der CI grün; bei ihm fällt nach dem Laden die Klasse aus, bei `DataCenter` oder `StatusHelper` RSR als Ganzes, oder eine
+  Schwelle steht still auf 0. *Regel:* Der Startwert eines statischen Mitglieds liest kein statisches Mitglied mit
+  Startwert derselben Klasse, das in einer anderen Datei oder in derselben hinter ihm steht – unmittelbar oder über
+  Methoden, Eigenschaften und Konstruktoren dieses Projekts, die er aufruft. Ein Lambda oder eine Methodengruppe zählt
+  nicht, weil sie erst bei ihrem Aufruf liest, eine Konstante auch nicht. Die Regel kennt keine Reihenfolge der Dateien
+  und gilt deshalb auf beiden Systemen; sie erfasst Werttypen und Methodenaufrufe, die CS8600 bis CS8604 nicht sehen.
+  *Optionen:* (0) nur die Sperre CS8600 bis CS8604 – prüft allein die Reihenfolge von Linux; (1) sie zusätzlich in
+  `publish.yaml` – findet den Fehler erst beim Release, nach seinen Builds vor dem Spielen; (2) ein Prüfskript über den
+  Syntaxbaum im Gate – ohne Bindung der Namen an ihre Deklaration, also mit Fehlalarmen bei gleichen Namen; (3) ein
+  Analyzer im vorhandenen Generatorprojekt – bindet Namen wie der Compiler, läuft bei jedem Build auch bei ihm, braucht
+  kein neues Paket. Gewählt: (3), als Fehler, weil die Regel nur von diesem Projekt abhängt und nicht von einer
+  Dalamud-Fassung. *Falsifikation:* kein Defekt – widerlegt durch den Sync c170c9cd5; Option falsch – ein erlaubter
+  Startwert könnte anschlagen, den hebt ein Umzug in dieselbe Datei auf, die Regel verlangt ihn ohnehin; ausgeliefert ohne
+  Wirkung – der Selbsttest baut je Fall einen Verstoß und verlangt die Meldung.
+  *Stand:* kein Verstoß im heutigen Code; ein Probeverstoß im Plugin über zwei Dateien brach den Build ab (23.12.2026).
+  *Preis:* 0,5 s der Analysezeit je Build (von 6,9 s aller Analyzer, gemessen am 23.12.2026). Ein Aufruf über eine Schnittstelle, eine
+  überschriebene Methode, einen Delegaten oder Reflexion wird nicht verfolgt.
 - Nach jedem Kampf die Kostenzeile mit Übersetzungszeit; nach dem Laden und jedem Rotationswechsel die Zeile „warm-up".
   Ein langsamster Durchlauf über einem Frame mit wenig Übersetzungszeit ist der nächste Befund.
 - Analyzer und Klonsuche wie unter „Ausgangsstand der Codebasis“ (Befehle im Archiv, A739), bei jedem Audit neu.

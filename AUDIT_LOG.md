@@ -41083,6 +41083,16 @@ Dalamud-Verteilung wurde nicht auf fehlende Member geprüft; ein solcher wirft e
 - *Stand:* ECommons, RebornMaterial und RotationSolver ohne fehlenden Member (23.12.2026).
 - *Prüfgrad:* Lauf mit Selbsttest hier; der Schritt in `build.yaml` ist auf GitHub noch nicht gelaufen.
 
+Ob ein statischer Startwert über eine Teildatei hinweg liest, prüfte nur der Compiler unter Linux in dessen Dateireihenfolge;
+Windows reiht anders. Ein Fehler dort fiele erst nach dem Laden auf, bei `DataCenter` oder `StatusHelper` als Ausfall von RSR.
+- *Behoben:* Ein Analyzer im Generatorprojekt (RS010) weist jeden Startwert ab, der einen anderen derselben Klasse aus einer
+  anderen Datei oder einer späteren Zeile liest, auch über Methoden, Eigenschaften und Konstruktoren. Er läuft in jedem
+  Build, auch in Visual Studio und im Release-Lauf. Verworfen: ein Prüfskript über den Syntaxbaum (bindet Namen nicht), die
+  Sperre CS8600 bis CS8604 in `publish.yaml` (fände es erst beim Release).
+- *Befund:* kein Verstoß im heutigen Code.
+- *Prüfgrad:* Selbsttest mit 21 Fällen beider Seiten (in `cloud_build.sh`), Probeverstoß im Plugin brach den Build ab. Unter
+  Windows nicht gebaut; die Regel fragt keine Reihenfolge ab.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
