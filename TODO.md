@@ -135,14 +135,6 @@ Ort: `LeastProtected`.
 Nächster Schritt: Schutz rechnen wie im Plan; dann Code.
 Konzept 09, „Hilfe für das Ziel eines Tankbusters“.
 
-### Urflackern: Unverwundbarkeit, die vor dem Zufügen endet, gilt als Deckung · N
-
-Läuft Holmgang zwischen Wirkbeginn und Zufügen des Tankbusters ab, gibt der Krieger Urflackern ab und steht ohne
-Urimpuls und ohne Untergrenze am Treffer.
-Ort: Zurückhaltung von Urflackern (`NeedsBloodwhettingHimself`).
-Nächster Schritt: Restzeit gegen Ende des Wirkens samt Wartezeit; dann Code.
-Konzept 09, „Krieger: Urimpuls für sich oder Urflackern für andere“.
-
 ### Searing Light mit zweitem Beschwörer: Solar läuft dem Buff davon · N
 
 Bei GCD unter 2,50 s und einem zweiten Beschwörer, der nicht im eigenen Solar-Fenster zündet, wartet der Buff je

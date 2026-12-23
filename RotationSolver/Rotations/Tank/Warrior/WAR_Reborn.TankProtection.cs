@@ -59,7 +59,7 @@ public sealed partial class WAR_Reborn : WarriorRotation
 	/// The healing is not what he keeps - Nascent Flash heals him with every weaponskill as Bloodwhetting
 	/// does (effect text) - but the damage reduction and the barrier. How hard the tankbuster hits is not
 	/// known (BossModReborn gives no amount, nothing measures it), so an announced one on him counts as
-	/// possibly lethal, unless an invulnerability covers him while it is cast. Beyond the window in which
+	/// possibly lethal, unless an invulnerability covers him until it lands. Beyond the window in which
 	/// BossModReborn names who is hit, it is taken to be his while his target has him targeted (an
 	/// inference: some hit the second in enmity).
 	/// </remarks>
@@ -94,7 +94,7 @@ public sealed partial class WAR_Reborn : WarriorRotation
 
 		if (DataCenter.IsHostileCastingTankBusterAtMe)
 		{
-			return player.CanBeHealed();
+			return !TankbusterForecast.PlayerInvulnerableThroughEveryCast();
 		}
 
 		if (!BMRTankbusterWithin(NascentFlashPvE.Cooldown.RecastTimeOneChargeRaw))
@@ -103,9 +103,10 @@ public sealed partial class WAR_Reborn : WarriorRotation
 		}
 
 		// BossModReborn names who is hit only inside its mitigation window; further ahead, the one who has
-		// the enemy's attention is taken to get it. An invulnerability that lasts until the hit lands already decides it
+		// the enemy's attention is taken to get it. An invulnerability that lasts until the hit lands, a GCD after its cast
+		// at most as in the plan, already decides it
 		// (concept 09, "Ist er mit Bestehendem wegsteckbar?").
-		return (DataCenter.BMRTankbusterHitsPlayer ?? true) && !TankbusterForecast.PlayerInvulnerableThrough(BMRTankbusterIn);
+		return (DataCenter.BMRTankbusterHitsPlayer ?? true) && !TankbusterForecast.PlayerInvulnerableThrough(BMRTankbusterIn + DataCenter.DefaultGCDTotal);
 	}
 
 	// Nascent Flash on another member a tankbuster is aimed at: while he needs Bloodwhetting himself, only on a

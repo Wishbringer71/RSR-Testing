@@ -178,6 +178,24 @@ internal static class TankbusterForecast
 	}
 
 	/// <summary>
+	/// Whether an invulnerability on the player outlasts every tankbuster now cast at him, each until its last hit
+	/// (<see cref="Cast.Horizon"/>). False without a cast: a marker alone names no time, and the hit can come after the
+	/// invulnerability has ended (concept 09, "Krieger: Urimpuls für sich oder Urflackern für andere", A1313).
+	/// </summary>
+	public static bool PlayerInvulnerableThroughEveryCast()
+	{
+		foreach (var cast in _casts)
+		{
+			if (!PlayerInvulnerableThrough(cast.Horizon))
+			{
+				return false;
+			}
+		}
+
+		return _casts.Count > 0;
+	}
+
+	/// <summary>
 	/// RSR executed one of the player's actions (<c>BaseAction.Use</c> succeeded). Called on the game thread.
 	/// </summary>
 	public static void RecordOwnPress(uint actionId, ulong targetId)

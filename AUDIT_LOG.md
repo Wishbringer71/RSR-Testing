@@ -40655,6 +40655,20 @@ in keiner Sprache eingepflegt.
   bei bereiter Gruppenminderung eine Zeile „area defence“ mit einer Aktion folgen. Von Hand zu prüfen, weil die Bereitschaft
   nicht in derselben Zeile steht.
 
+### A1313 · Krieger: Holmgang zählt nur, wenn er bis zum Treffer steht (23.12.2026)
+
+- *Anlass:* TODO-Defekt. Während ein ungemessener Tankbuster auf den Krieger gewirkt wurde, galt jede Unverwundbarkeit
+  mit mehr als zwei GCDs Rest als Deckung. Endete Holmgang vor dem Zufügen, war Urflackern schon an ein anderes Mitglied
+  gegangen und Urimpuls mit ihm auf Abklingzeit.
+- *Behebung:* Die Unverwundbarkeit muss jeden Tankbuster überdauern, der auf ihn gewirkt wird, mit demselben Horizont wie
+  im Plan (Rest des Wirkens, ein GCD, Dauer der Serie). Bei einer BossModReborn-Vorhersage zählt derselbe GCD. Ein Marker
+  ohne bekannten Zeitpunkt gilt als ungedeckt. Konzept 09, „Bewertung nach seinen Kriterien“.
+- *Gleichartige Stellen:* `CanBeHealed` fragen sonst nur Heilpfade, für die zwei GCDs das Richtige sind, und die
+  Übernahme vom anderen Tank, die den Treffer schon über `ImperviousThrough` rechnet.
+- *Bilanz:* besser: Der Krieger behält Urimpuls für den Treffer, der ihn sonst tötet. Schlechter: Unter einem Marker ohne
+  Zeitpunkt wartet Urflackern für andere, solange er steht, außer das andere Mitglied ist stärker gefährdet.
+- *Prüfgrad:* Wirkkette am Code, Compile, Prüfskripte; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

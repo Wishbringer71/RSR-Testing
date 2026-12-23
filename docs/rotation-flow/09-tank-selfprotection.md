@@ -1313,10 +1313,12 @@ und seine Höhe ist unbekannt — nach seiner Spielweise geht dann die Sicherhei
 **Ist er mit Bestehendem wegsteckbar?** Mit Messung beantwortet es der Plan. Ohne Höhe nur in einem Fall entscheidbar,
 und der ist vollständig: Liegt eine Unverwundbarkeit (Holmgang, oder jede andere aus `NoNeedHealingStatus`) auf dem
 Krieger und steht sie bis zum Zufügen des Tankbusters, kann er ihn nicht töten. Holmgangs Untergrenze zählt beim
-Zufügen; endet er zwischen Wirkbeginn und Zufügen, tötet der Treffer (*Defekt*, TODO,
-„Urflackern: Unverwundbarkeit, die vor dem Zufügen endet, gilt als Deckung“: Konstruktion: die Unverwundbarkeit zählt
-nur, wenn ihre Restzeit das Ende des Wirkens samt der Wartezeit bis zum Zufügen überdauert; Preis der Konstruktion:
-keiner im Kampf, Urflackern wartet dann nur in dieser Lage). Schilde, laufende Minderungen, HoTs und die Heiler senken
+Zufügen; endet er zwischen Wirkbeginn und Zufügen, tötet der Treffer. Die Unverwundbarkeit zählt deshalb nur, wenn sie
+jeden Tankbuster überdauert, der gerade auf ihn gewirkt wird: Rest des Wirkens, ein GCD bis zum Zufügen und die Dauer der
+Serie – derselbe Horizont wie im Plan („Die Rechnung“, H_S; `TankbusterForecast.PlayerInvulnerableThroughEveryCast`,
+A1313). Für eine BossModReborn-Vorhersage gilt ihr Zeitpunkt samt demselben GCD. Steht nur ein Marker ohne bekannten
+Zeitpunkt da, zählt sie nicht: Der Treffer kann nach ihrem Ende kommen, und Urflackern wartet dann höchstens, bis der
+Marker weg ist. Schilde, laufende Minderungen, HoTs und die Heiler senken
 den Treffer oder füllen nach; ob das genügt, hängt an der Höhe, die fehlt.
 
 **Wird Bloodwhetting für den Tankbuster überhaupt gewirkt?** Das ist die Frage, die der Code beantworten kann, und

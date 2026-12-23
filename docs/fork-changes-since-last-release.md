@@ -33,6 +33,9 @@ What this release changes in the fight. For the whole distance from upstream, se
   and Heart of Corundum, held for your own need, went without a measured tankbuster only to a healer or another tank;
   a damage dealer about to die got neither. A healer about to die still always gets it. A
   BossMod tankbuster you outlast under an invulnerability no longer holds Nascent Flash for yourself.
+**Holmgang covers a tankbuster only if it lasts until the hit.** Nascent Flash went to someone else while Holmgang was
+about to run out before the tankbuster landed, and the Warrior stood there without Bloodwhetting. The invulnerability now
+counts only when it outlasts every tankbuster being cast at you.
 
 ## Healers
 
