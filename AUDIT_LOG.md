@@ -41441,6 +41441,12 @@ Ohne lebenden Heiler hält RSR Minderungen für einen ausbleibenden Tankbuster b
 - *Entscheidung:* Kein Code geändert.
 - *Prüfgrad:* Modell mit Selbsttest; Selbstheilung und Bosswerte bleiben Annahmen.
 
+Offen war, ob ein Tankbuster, der in der Flächenliste steht, dauerhaft Plan, Tankwechsel und Unverwundbarkeit verliert.
+- *Gemessen:* 30 Mitschnitte; 283 gelistete Aktionen trafen 1.637-mal mindestens vier Ziele, keine traf je allein einen Tank. Die zwei doppelt gelieferten Ids (Dread Wind, Light of Judgment) sind nach dem Aktionsblatt Raidwides mit 50 und 100 y um den Wirkenden.
+- *Entscheidung:* Kein Code. Die im TODO genannte Konstruktion „die Tankbuster-Liste geht vor“ hätte zwei Raidwides zu Tankbustern gemacht; das Entfernen nach einem Einzeltreffer hätte keinen beobachteten Fall behoben.
+- *Bleibt:* Ein Tank-Kegel, der in einer Vierergruppe einmal alle vier trifft, käme in die Liste und bekäme nur die Abwehr eines unbewerteten Tankbusters.
+- *Prüfgrad:* Messung an Mitschnitten, Aktionsblatt; epische Raids kommen in den Mitschnitten nicht vor.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

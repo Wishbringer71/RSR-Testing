@@ -669,16 +669,6 @@ Ort: Flächenanzeige, Sperrliste der Projection.
 Nächster Schritt: diese Kegel wie die falschen Ringe in Splatoons Sperrliste eintragen; dann Code.
 Konzept 13, „Flächenanzeige: eine richtige Anzeige je Wirken (Spiel, BossMod, Splatoon, RSR)“.
 
-### Kein Raidwide: gelieferte Einträge und ein Tank-Kegel auf alle vier · N
-
-Steht ein Tankbuster in der gelieferten Flächenliste oder traf ein Tank-Kegel einmal alle vier einer Vierergruppe,
-übergeht jeder Tankbuster-Leser seinen Wert auf Dauer; ein tödlicher Tankbuster verliert Plan, Tankwechsel und
-Unverwundbarkeit.
-Ort: Einordnung als Raidwide in der Tankbuster-Tabelle.
-Nächster Schritt: Ids der Tankbuster-Liste ausnehmen und die Einordnung bei einem späteren Treffer auf nur einen Tank
-aufheben; dann Code.
-Konzept 13, „Die Tankbuster-Tabelle“.
-
 ### Tiefe Gewölbe: Messung mit starker Ausrüstung einsparend gelesen · N
 
 Mit starker Gewölbe-Ausrüstung gemessen, gilt ein Flächen- oder Tankbuster-Wert im nächsten Speicherstand mit schwacher

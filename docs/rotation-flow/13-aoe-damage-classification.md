@@ -1571,17 +1571,19 @@ gesicherten Weg wie die Flächentabelle.
       sicheren Seite). Was die Datei davon schon hält, bleibt dort, weil ein Speichern mit ihr zusammenführt und nie
       entfernt; jeder Leser übergeht es (`IsLearned`, `PredictedShare`). Ein Raidwide, der noch nicht in der Liste
       steht, kommt beim ersten Mal noch hinein und wird übergangen, sobald die Liste ihn aufnimmt.
-  - *Was die Liste belegt:* Ein Eintrag, den RSR selbst aufgenommen hat, traf jedes Mitglied einer Gruppe ab vier. Die
-    gelieferten Einträge (Abschnitt „Die mitgelieferten Listen: Upstream und cactbot“) sind hier nicht gemessen; cactbot
-    sagt sie als Raidwide an, und dass einer davon zugleich ein Tankbuster ist, ist unbelegt [Schätzung: selten]. Ein
-    Tank-Kegel, in dem in einer Vierergruppe alle vier standen, kommt ebenso in die Liste („Record enemy AoE actions“ an),
-    und die Liste entfernt nie:
-    Ab dann übergeht jeder Tankbuster-Leser seinen Wert, und ein tödlicher Tankbuster verliert Plan, Tankwechsel und
-    Unverwundbarkeit; der Tank bekommt nur die Abwehr eines unbewerteten Tankbusters. *Offen, mit Preis* (TODO, „Kein
-    Raidwide: gelieferte Einträge und ein Tank-Kegel auf alle vier“): Konstruktion: Eine Id, die zugleich in der
-    Tankbuster-Liste steht, bleibt Tankbuster, und ein späterer Treffer auf nur einen Tank hebt die Einordnung als
-    Raidwide für diese Aktion wieder auf; Preis: Ein Raidwide, der einmal nur einen Tank erreicht – die übrigen tot oder
-    außer Reichweite –, käme wieder als Tankbuster in die Tabelle, der Fall, den dieser Absatz verhindert.
+  - *Was die Liste belegt:* Ein Eintrag, den RSR selbst aufgenommen hat, traf jedes Mitglied einer Gruppe ab vier; die
+    gelieferten Einträge sagt cactbot als Raidwide an oder führt Upstream. Gemessen an 30 Mitschnitten (A1382): 283
+    gelistete Aktionen trafen zusammen 1.637-mal mindestens vier Ziele, und keine traf je allein einen Tank. Darin
+    liegen Dungeons, Allianzraids und Prüfungen bis Extreme und Unreal, kein epischer Raid. Zwei
+    Aktionen stehen auf beiden gelieferten Listen, Dread Wind (#23470, 50 y um den Wirkenden) und Light of Judgment
+    (#50722, 100 y); beide sind nach dem Aktionsblatt Raidwides, und die Flächenliste entscheidet dort richtig.
+  - *Was bleibt:* Ein Tank-Kegel, in dem in einer Vierergruppe einmal alle vier standen, käme in die Liste („Record
+    enemy AoE actions“ an). Ab dann bekäme der Tank gegen ihn die Abwehr eines unbewerteten Tankbusters statt des
+    Plans, bis der Eintrag in den Listen entfernt wird. Eine Regel, die ihn bei einem späteren Einzeltreffer selbst
+    entfernt, ist nicht gebaut: Der Fall kam in keinem Mitschnitt vor, und sie griffe in die Liste ein, an der die
+    Gruppenminderung hängt.
+  - *Die Tankbuster-Liste vor die Flächenliste stellen* scheidet aus: Sie machte die beiden doppelt geführten Raidwides
+    zu Tankbustern.
 - **Zurückgerechnet auf ungemindert:** Der gemessene Anteil wird durch die Minderung geteilt, die beim Einschlag
   stand.
   - Auf dem Getroffenen zählt sein eigener Anteil, auf dem Angreifer der Anteil nach Schadensart: physisch für
