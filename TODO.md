@@ -39,16 +39,6 @@ Liegt der Irdische Stern oder Makrokosmos eines zweiten Heilers, heilt RSR die G
 ist ein Teil überheilt. Ort: Heilflagge der Fläche (`ShouldHealArea`). Nächster Schritt: an den Mitschnitten messen, wie
 oft beides zusammentrifft und wie viel überheilt, dann entscheiden. Konzept 08, „Heilung vor Minderung“.
 
-### Dunkelritter: Edge of Shadow gibt MP erst ab der festen Schwelle 8500 frei · N
-
-Außerhalb des Bursts und ohne Dark Arts geht Edge of Shadow erst ab 8500 MP; die Zahl hat keine Herleitung aus dem Spiel.
-Liegt sie zu hoch, laufen MP aus Blood Weapon und der natürlichen Erholung über; liegt sie zu niedrig, fehlt die
-Rücklage für The Blackest Night.
-Ort: `DRK_Reborn.CheckDarkSide`.
-Nächster Schritt: die Schwelle aus dem MP-Zuwachs bis zum nächsten Webeplatz und der Obergrenze der MP herleiten, im
-Loop gegen die Rücklage für The Blackest Night.
-Konzept 10, „Opener und gespeicherte Stufen“.
-
 ### Sperrstatus ohne Ende: Plan und Rotation lesen ihn verschieden · N
 
 Ein Status, der jede Aktion sperrt und keine Restzeit nennt, gilt im Tankbuster-Plan als jetzt endend, in der Sperre

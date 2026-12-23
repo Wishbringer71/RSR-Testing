@@ -41266,6 +41266,18 @@ den eigenen Platz.
 - *Prüfgrad:* Code, Quelltext, Compile, Prüfskripte; im Spiel nicht beobachtet.
 - *Vorhersage:* `bmr-names-other-tank-gets-help`.
 
+Die Frage war, ob die feste Schwelle von 8500 MP für Edge und Flood of Shadow trägt.
+- *Sie trägt:* Ein GCD bringt höchstens 1400 MP (600 Combo, 600 Blood Weapon, 200 Erholung; 5.217 eigene Aktionen vom 12. und 13.12.2026);
+  unter 8600 läuft nichts über. Höher darf sie nicht liegen, tiefer nimmt sie dem Burst Edges.
+- *Gefunden an denselben Mitschnitten:* Am Kampfbeginn galt sie nicht. Die ersten vier GCDs ging Edge nur nach Hard Slash oder Unmend. In 19 von
+  35 Pulls kam die erste Edge oder Flood später als 5 s, 15 standen über 5 s auf vollen MP, fünf schlugen mehr als zwei Aktionen ohne
+  Darkside.
+- *Behoben:* Fehlt Darkside oder laufen die MP über, geht sie auch in den ersten vier GCDs. Vor drei und mehr Gegnern ist die erste Ausgabe
+  Flood statt Edge (bei acht 1280 gegen 460 Potenz), unter Stufe 74 gibt es sie jetzt überhaupt.
+- *Nicht gebaut:* eine Schwelle je nächstem GCD; ihr Gewinn liegt unter einem Promille.
+- *Prüfgrad:* Mitschnitte, Wirktexte, Compile, Prüfskripte; im Spiel nicht beobachtet.
+- *Vorhersage* (ACT): Erste Edge oder Flood je Pull spätestens rund 5 s nach der ersten eigenen Aktion, wenn die MP voll sind oder Darkside fehlt.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

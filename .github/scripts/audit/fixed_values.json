@@ -4124,6 +4124,26 @@
    "status": "exception",
    "loop": "A1357",
    "reason": "Bits 1 to 7 of BossModReborn's party mask: its PartyState fixes slot 0 for the player and a party of eight (MaxPartySize = 8); a contract of its interface, not a figure of the game."
+  },
+  {
+   "file": "RotationSolver/Rotations/Tank/DarkKnight/DRK_Reborn.BlackestNight.cs",
+   "code": "private static bool MpOverflowsNextGcd => CurrentMp >= 8500;",
+   "values": [
+    "8500"
+   ],
+   "status": "exception",
+   "loop": "A1358",
+   "reason": "10,000 MP less the most one GCD brings: 600 (Syphon Strike, Stalwart Soul) + 600 (Blood Weapon) + 200 (recovery) = 1400, measured on 5,217 own actions of 12 and 13 December 2026; the tooltips state \"Restores MP\" without a figure, so the client offers none to read."
+  },
+  {
+   "file": "RotationSolver/Rotations/Tank/DarkKnight/DRK_Reborn.BlackestNight.cs",
+   "code": "private bool DarksideOrMpRunsOut => InCombat && (MpOverflowsNextGcd || (DarkSideEndAfterGCD(3) && EdgeKeepsBlackestNightMp));",
+   "values": [
+    "3"
+   ],
+   "status": "exception",
+   "loop": "A1358",
+   "reason": "The same line as in CheckDarkSide, moved into the first GCDs of a fight: Edge adds 30 s up to 60 s, so three GCDs early lose nothing and leave three weave slots before Darkside ends."
   }
  ]
 }

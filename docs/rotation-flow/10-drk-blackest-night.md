@@ -612,10 +612,42 @@ Verhalten ist von Upstream übernommen und unterscheidet die Fälle nicht; das K
 **Namen**, nicht als Ordinalzahlen (`RotationConfigBase`, `TryParseEnum`) — die Reihenfolge der Stufen ist frei, ihre
 Bezeichner sind Vertrag. Ein gespeicherter Name, den das Enum nicht mehr kennt, fällt auf die Voreinstellung der
 Eigenschaft zurück (Upstream 6840fe963, 7.5.8.22); eine umbenannte Stufe verliert also die Wahl des Spielers, nicht mehr
-als das. Den MP-Haushalt führt `CheckDarkSide`: Edge gibt MP oberhalb von 8500 frei (eine Setzung ohne Herleitung aus
-dem Spiel, seit Upstream 2d2f5ade7 vom 15.02.2023); im Burst und gegen das Auslaufen von Darkside nur, solange danach
-die Kosten von The Blackest Night übrig bleiben („Keep at least 3000 MP", beide Kosten aus dem Spiel, A406), mit Dark
-Arts immer. Den Fall „Dark Arts liegt an, während die Barriere noch läuft" behandelt es selbst.
+als das.
+
+### Der MP-Haushalt: Edge und Flood of Shadow
+
+`CheckDarkSide` gibt Edge oder Flood of Shadow frei: im Burst und gegen das Auslaufen von Darkside, solange danach die Kosten
+von The Blackest Night übrig bleiben („Keep at least 3000 MP", beide Kosten aus dem Spiel, A406), mit Dark Arts im Burst oder
+solange die Barriere noch läuft, und außerhalb des Bursts ab 8500 MP.
+
+**8500 ist die Grenze des Überlaufs.** Ein GCD bringt höchstens 1400 MP: 600 aus Syphon Strike oder Stalwart Soul, 600 aus einem Stapel
+Blood Weapon, 200 aus der natürlichen Erholung (gemessen an 5.217 eigenen Aktionen als Dunkelritter, 12. und 13.12.2026; die
+Wirktexte nennen keine Zahl). Von den vollen 10.000 MP bleiben 8.600: Darunter läuft bis zum nächsten Webeplatz nichts über. Höher
+darf die Schwelle also nicht liegen. Tiefer kostet sie: Jede Edge außerhalb des Bursts fehlt unter den Gruppenbuffs. Für The Blackest
+Night bleiben nach der Ausgabe 5500 MP, fast zwei Barrieren. Eine Schwelle je nächstem GCD (9.800 vor einem ohne Zuwachs) nähme
+höchstens 1.300 MP mehr in den Burst, 0,43 Edge je Fenster – unter einem Promille des Schadens; sie bleibt aus.
+
+**Am Kampfbeginn gilt dieselbe Rechnung (A1358).** Die ersten vier GCDs hält die Rotation ihre Webeplätze für den Opener frei, und
+nur nach Hard Slash oder Unmend ging eine Edge. Ein Pull, der mit Unleash, einem laufenden Combo-Schritt oder Quietus beginnt, bekam bis
+rund 10 s keine. Jetzt gehen Edge oder Flood auch in dieser Zeit, sobald Darkside fehlt oder binnen drei GCDs endet oder die MP überlaufen;
+Dark Arts und der Burst-Grund warten wie bisher auf den fünften GCD.
+- *Gemessen* (12. und 13.12.2026, 35 Pulls mit mindestens zwölf eigenen Aktionen): In 19 kam die erste Edge oder Flood später als 5 s nach der ersten
+  eigenen Aktion; 15 standen in den ersten 10 s länger als 5 s auf vollen MP; fünf schlugen mehr als zwei Aktionen ohne Darkside.
+- *Im Kampf:* Acht Gegner, Beginn mit Unleash bei vollen MP: Eine Flood trifft im ersten Webeplatz alle acht (8 × 160) und legt
+  Darkside, das jeden folgenden Treffer um 10 % hebt. Bisher kam sie vier GCDs später, und in der Zeit verfielen bis 1.900 MP (zwei
+  Combo-Schritte zu 600, dreimal 200), 0,6 Flood oder rund 800 Potenz auf acht Gegner.
+- *Fläche im ersten Webeplatz:* Die Ausgabe nach Hard Slash oder Unmend nahm immer Edge, auch vor einem Rudel, wo Flood ab drei Gegnern mehr
+  bringt (480 gegen 460, bei acht 1280), und unter Stufe 74 nichts, weil es dort Edge of Shadow nicht gibt. Sie wählt jetzt wie die
+  übrige Rotation.
+- *Boss-Opener:* unverändert. Nach dem ersten GCD geht Edge und legt Darkside für 30 s; danach stehen höchstens 7.000 MP, bis zum
+  vierten GCD kommen 600 und die Erholung dazu (zusammen höchstens 8.200), und keiner der beiden Gründe trifft zu.
+- *Optionen:* (0) Nullvariante. (A) Die Sperre der ersten vier GCDs streichen: Dann fielen auch Salted Earth, Shadowbringer und Carve and Spit vor die
+  Gruppenbuffs des Openers. (B) Jeden Flächen-GCD in die Liste nach Hard Slash und Unmend aufnehmen: hängt weiter an der letzten Aktion, und
+  eine Herausforderung nach Unmend nimmt ihr den Anlass. (C) Gebaut: nach dem Grund der Ausgabe.
+- *Falsifikation:* (1) *Kein Defekt:* Lag Darkside noch aus dem vorigen Pull (in 27 der 35 über die ganzen ersten 10 s), fehlte nur der Überlauf. (2) *Option falsch:* Flood nimmt
+  einen Webeplatz, den am Pull eine Abwehr braucht; die Abwehr wird vor den Angriffsfähigkeiten gefragt, nur die Ausgabe nach Hard Slash oder
+  Unmend steht wie bisher davor. (3) *Ausgeliefert, und nichts ändert sich:* wenn schon der erste GCD Hard Slash oder Unmend war und nur ein
+  Gegner steht. *Messweg:* ACT, Abstand der ersten Edge oder Flood zur ersten eigenen Aktion je Pull.
 
 ### Referenzen
 

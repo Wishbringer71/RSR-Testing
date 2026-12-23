@@ -133,7 +133,7 @@ public sealed partial class DRK_Reborn : DarkKnightRotation
 	{
 		if (CombatElapsedLessGCD(3) && (IsLastAction(false, UnmendPvE) || IsLastAction(false, HardSlashPvE)))
 		{
-			if (EdgeOfShadowPvE.CanUse(out act))
+			if (EdgeOrFlood(out act))
 			{
 				return true;
 			}
@@ -464,23 +464,12 @@ public sealed partial class DRK_Reborn : DarkKnightRotation
 
 		if (CombatElapsedLessGCD(4))
 		{
-			return base.AttackAbility(nextGCD, out act);
+			return (DarksideOrMpRunsOut && EdgeOrFlood(out act)) || base.AttackAbility(nextGCD, out act);
 		}
 
-		if (CheckDarkSide)
+		if (CheckDarkSide && EdgeOrFlood(out act))
 		{
-			// Flood of Darkness, or Flood of Shadow where it has replaced it, only where it deals at least Edge on the enemies
-			// it reaches - from 3 at patch 7.5 (concept 02, "Ausgaben in der Fläche erst, wo sie mindestens so viel bringen";
-			// A473). Its AoE count stays the lower bound.
-			if (FloodOfDarknessPvE.CanUse(out act) && AreaWorthOver(FloodOfDarknessPvE, EdgeOfDarknessPvE))
-			{
-				return true;
-			}
-
-			if (EdgeOfDarknessPvE.CanUse(out act))
-			{
-				return true;
-			}
+			return true;
 		}
 
 		if (!IsMoving && SaltedEarthPvE.CanUse(out act, skipAoeCheck: true))
@@ -653,7 +642,7 @@ public sealed partial class DRK_Reborn : DarkKnightRotation
 				return true;
 			}
 
-			return CurrentMp >= 8500;
+			return MpOverflowsNextGcd;
 		}
 	}
 	#endregion

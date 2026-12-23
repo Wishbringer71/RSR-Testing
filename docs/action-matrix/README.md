@@ -11,7 +11,7 @@ Erzeugt am 2026-12-23 von `.github/scripts/audit/generate_action_matrix.py`. Met
 | [BST](BST.md) (begrenzter Job) | 48 | 33 | 8 | 0 | 1 | 6 | 2 | 1 | 0 | 0 |
 | [DNC](DNC.md) | 48 | 40 | 6 | 0 | 0 | 2 | 12 | 1 | 0 | 0 |
 | [DRG](DRG.md) | 40 | 40 | 0 | 0 | 0 | 0 | 16 | 0 | 0 | 0 |
-| [DRK](DRK.md) | 43 | 41 | 1 | 0 | 0 | 1 | 7 | 0 | 4 | 0 |
+| [DRK](DRK.md) | 43 | 40 | 2 | 0 | 0 | 1 | 7 | 0 | 4 | 0 |
 | [GNB](GNB.md) | 46 | 44 | 0 | 0 | 1 | 1 | 13 | 0 | 0 | 0 |
 | [MCH](MCH.md) | 46 | 37 | 1 | 0 | 0 | 8 | 8 | 2 | 0 | 0 |
 | [MNK](MNK.md) | 48 | 46 | 1 | 0 | 1 | 0 | 10 | 0 | 0 | 0 |

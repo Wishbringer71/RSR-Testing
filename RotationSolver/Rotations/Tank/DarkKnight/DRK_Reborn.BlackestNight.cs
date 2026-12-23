@@ -113,4 +113,21 @@ public sealed partial class DRK_Reborn : DarkKnightRotation
 	// tankbuster (A406).
 	private bool EdgeKeepsBlackestNightMp => !TheBlackestNight || HasDarkArts
 		|| CurrentMp >= TheBlackestNightPvE.Info.MPNeed + EdgeOfDarknessPvE.Info.MPNeed;
+
+	// The most one GCD brings is 1400 MP: 600 from Syphon Strike or Stalwart Soul, 600 from a stack of Blood Weapon, 200 from
+	// the natural recovery (measured, 12./13.12.2026; the tooltips state no figure). Below this line nothing runs over
+	// before the next weave slot, above it an Edge is lost. Lower would spend MP the burst wants (concept 10, "Der MP-Haushalt").
+	private static bool MpOverflowsNextGcd => CurrentMp >= 8500;
+
+	// The two reasons to spend MP in the first GCDs of a fight as well, where the other weaves wait for the opener's buffs.
+	private bool DarksideOrMpRunsOut => InCombat && (MpOverflowsNextGcd || (DarkSideEndAfterGCD(3) && EdgeKeepsBlackestNightMp));
+
+	// Flood of Darkness, or Flood of Shadow where it has replaced it, only where it deals at least Edge on the enemies it
+	// reaches - from 3 at patch 7.5 (concept 02, "Ausgaben in der Fläche erst, wo sie mindestens so viel bringen"; A473). Its
+	// AoE count stays the lower bound.
+	private bool EdgeOrFlood(out IAction? act)
+	{
+		return (FloodOfDarknessPvE.CanUse(out act) && AreaWorthOver(FloodOfDarknessPvE, EdgeOfDarknessPvE))
+			|| EdgeOfDarknessPvE.CanUse(out act);
+	}
 }
