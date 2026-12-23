@@ -134,8 +134,9 @@ internal partial class OtherConfiguration
 		}
 
 		// The end of the plan follows every later hit at once, in any version; when the defence has to stand follows below.
-		var changed = delay > known.Latest;
+		var changed = delay > known.Latest || known.Missed;
 		known.Longest = Math.Max(known.Latest, delay);
+		known.Missed = false;
 
 		if (delay <= known.Delay + MarkerDelayScatter)
 		{

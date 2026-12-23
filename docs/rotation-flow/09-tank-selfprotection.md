@@ -79,7 +79,7 @@ geprüft, nicht im Spiel beobachtet; „Modell“: gegen ein Modell der Regel, n
 
 | # | Vorgabe | prüfbares Kriterium | Ort | Beleg | Messweg |
 |---|---|---|---|---|---|
-| N1 | Negativliste im Spiel aufbauen, wenn ein Marker nachträglich als Tankbuster widerlegt ist (seine Vorgabe, 27.09.2026) | ein Marker, auf dessen Markierten bis zum Ende der Beobachtung keine gegnerische Aktion trifft, steht danach für Gebiet und Spielversion auf der Liste, und die Erkennung überspringt ihn; ein späterer Treffer im Fenster nimmt ihn heraus | „Negativliste“, Punkte „Beobachtung“ bis „Wann eine Beobachtung endet“ | A189, A211, A334, A340; Protokoll vom 23.10.2026 | teilweise: eine Pfadzeile nennt einen gelisteten Marker in ihren Quellen als „tankbuster marker (falsified)“ (`DescribeDefenseSources`); das Listen selbst und das Herausnehmen schreiben keine Zeile |
+| N1 | Negativliste im Spiel aufbauen, wenn ein Marker nachträglich als Tankbuster widerlegt ist (seine Vorgabe, 27.09.2026) | ein Marker, auf dessen Markierten bis zum Ende der Beobachtung keine gegnerische Aktion trifft, steht danach für Gebiet und Spielversion auf der Liste – hat RSR einen Treffer nach ihm gelernt, erst beim zweiten Mal in Folge (A1322) –, und die Erkennung überspringt ihn; ein späterer Treffer im Fenster nimmt ihn heraus | „Negativliste“, Punkte „Beobachtung“ bis „Wann eine Beobachtung endet“ | A189, A211, A334, A340; Protokoll vom 23.10.2026 | teilweise: eine Pfadzeile nennt einen gelisteten Marker in ihren Quellen als „tankbuster marker (falsified)“ (`DescribeDefenseSources`); das Listen selbst und das Herausnehmen schreiben keine Zeile |
 | N2 | Sicher speichern, „nicht das gleiche debakel wie mit schadenstabelle bei aoe“ (dieselbe Vorgabe) | nie geschrieben, wenn nicht geladen; atomar über eine Temporärdatei; eine unlesbare Datei beiseitegelegt; geschrieben nur eine im Spielthread gezogene Kopie | „Negativliste“, Punkt „Speicherung“ | A224 (statisch) | keiner |
 
 *Tankwechsel* (Ort: „Tankwechsel nach einem Tankbuster: Geteiltes Leid auf den anderen Tank“ und
@@ -137,9 +137,9 @@ geprüft, nicht im Spiel beobachtet; „Modell“: gegen ein Modell der Regel, n
   Richtung hielt in allen gerechneten Fällen („Grenzen“ der beiden Abschnitte).
 - *Marker ohne Treffer im Fenster (N1):* Ein Tankbustermarker, auf dessen Markierten bis zum Ende der Beobachtung keine
   gegnerische Aktion trifft, kündigt in diesem Gebiet keinen Tankbuster an. Stimmt sie nicht – der Treffer kommt nach
-  dem Fenster („Wie lange ein Marker gilt“ unter „Tankbuster-Marker: Erkennung und Negativliste“, *Restrisiko*) oder der
-  Fehlschlag war einmalig –, fehlt dem Markierten bei den nächsten Auftreten die Abwehr, die nur am Marker hängt (TODO,
-  „Negativliste der Tankbuster-Marker: ein Fehlschlag listet einen bestätigten Marker“). Lauf: keiner zählt es.
+  dem Fenster („Wie lange ein Marker gilt“ unter „Tankbuster-Marker: Erkennung und Negativliste“, *Restrisiko*) oder zwei
+  einmalige Fehlschläge folgten aufeinander –, fehlt dem Markierten bei den nächsten Auftreten die Abwehr, die nur am
+  Marker hängt. Lauf: keiner zählt es.
 - *Je Gebiet (N1):* Derselbe Markerpfad kann in einem Kampf einen Tankbuster ankündigen und in einem anderen keinen
   Treffer auf dem Markierten; ein solcher Kampf ist nicht belegt. Die sechs Wechsel zwischen bestätigt und verworfen in
   seinen Protokollen vom 23.10.2026, mit denen die Teilung eingeführt wurde (A338), hatten andere Ursachen: Treffer
@@ -194,8 +194,8 @@ falsch* (eine andere wäre besser), *ausgeliefert, und nichts ändert sich – w
   unter „Phase 2: Walking Dead“).
 - *Negativliste der Marker.* Kein Defekt: offen – ob ein Marker ohne folgenden Tankbuster vorkommt, für den die Liste
   eine Abwehr spart, zeigt kein Lauf; ohne Liste kostete jeder solche Marker bei jedem Auftreten eine Abwehr. Option
-  falsch: eine Beobachtung genügt zum Listen, ohne Zählschwelle; hält als Preis (TODO,
-  „Negativliste der Tankbuster-Marker: ein Fehlschlag listet einen bestätigten Marker“). Nichts ändert sich: Wo jeder
+  falsch: widerlegt – ein einmaliger Fehlschlag listet keinen Marker mehr, dem im Gebiet schon ein Treffer folgte
+  (A1322). Nichts ändert sich: Wo jeder
   Marker einen Treffer ins Fenster bringt, bleibt die Liste leer; einen Tankbuster ohne Marker berührt sie nicht.
 
 ## Rangordnung
@@ -812,16 +812,18 @@ kommen `share_1` und der Sammelmarker aus San d'Oria: The Second Walk dazu. Die 
 - **Selbstkorrektur statt Zählschwelle:** Die Beobachtung läuft für gelistete Pfade weiter; bestätigt sie bei einem
   späteren Auftreten desselben Markers im selben Gebiet einen Treffer, nimmt sie den Eintrag wieder heraus. Ein Eintrag
   aus einem einmaligen Fehlschlag – Phasenwechsel, abgebrochener Zauber – kostet so eine ausgelassene Abwehr beim
-  nächsten Auftreten und korrigiert sich dann; deshalb genügt eine Beobachtung, und es gibt keine feste Zahl. Das gilt
-  nur, wo der nächste Treffer wieder ins Fenster fällt („Wie lange ein Marker gilt“ in diesem Abschnitt, *Restrisiko*). Ein einzelner Fehlschlag listet auch einen Marker, den Treffer im selben Gebiet
-  und derselben Spielversion schon bestätigt haben; beim nächsten Auftreten bekommt der Markierte keine Abwehr, die nur
-  am Marker hängt, in Savage oder Extreme ein ungeminderter Tankbuster. *Offen, mit Preis* (TODO,
-  „Negativliste der Tankbuster-Marker: ein Fehlschlag listet einen bestätigten Marker“): Konstruktion: Gelistet wird ein
-  Pfad nur, solange er in diesem Gebiet und dieser Spielversion nie bestätigt wurde; Preis: Hat fremder Schaden im
-  Fenster einen Marker einmal bestätigt, der keinen Tankbuster ankündigt, bleibt er dort Tankbuster, und jedes Auftreten
-  kostet eine überflüssige Abwehr. Ein Eintrag sperrt nur in der Spielversion, in der der Marker ohne Treffer blieb; aus
-  einer früheren Version übernommen, gilt der Marker wieder als Tankbuster (`DataCenter.MarkerLockHolds`; Konzept 13,
-  „Stufe 4: Sperren nach Regel 6“).
+  nächsten Auftreten und korrigiert sich dann; deshalb genügt eine Beobachtung, wo dem Marker im Gebiet noch nie ein
+  Treffer folgte. Das gilt nur, wo der nächste Treffer wieder ins Fenster fällt („Wie lange ein Marker gilt“ in diesem
+  Abschnitt, *Restrisiko*). Hat RSR dagegen schon gelernt, welcher Treffer dem Marker im Gebiet folgt, listet ihn erst
+  ein zweiter Fehlschlag in Folge (A1322): Der erste wird am gelernten Treffer vermerkt, und jeder Treffer löscht den
+  Vermerk. Grund: Von 522 Tankbustermarkern in 30 Mitschnitten blieben 39 ohne Treffer, fast alle von Pfaden, denen
+  sonst einer folgt [Schätzung: Phasenwechsel, abgebrochener Zauber, Tod des Bosses]; listete schon einer, bekäme der Markierte
+  beim nächsten Auftreten keine Abwehr, die nur am Marker hängt, in Savage oder Extreme ein ungeminderter Tankbuster.
+  *Verworfen:* einen einmal bestätigten Pfad nie zu listen – fremder Schaden im Fenster hielte einen Marker ohne
+  Tankbuster dann für immer in der Erkennung; mit dem zweiten Fehlschlag kostet er eine überflüssige Abwehr, dann ist er
+  gelistet. *Preis:* Fallen zwei Fehlschläge in Folge, gilt das Verhalten eines Fehlschlags. Ein Eintrag sperrt nur in
+  der Spielversion, in der der Marker ohne Treffer blieb; aus einer früheren Version übernommen, gilt der Marker wieder
+  als Tankbuster (`DataCenter.MarkerLockHolds`; Konzept 13, „Stufe 4: Sperren nach Regel 6“).
 - **Wann eine Beobachtung endet:** wenn der Marker die VFX-Warteschlange verlassen hat — dieselbe Warteschlange, aus der
   die Entscheidung liest — und jeder gegnerische Zauber, der lief, solange der Marker stand, geendet hat, plus ein GCD
   für das Eintreffen. Gezählt werden die anvisierbaren Gegner und die unsichtbaren Helfer, was diese auch wirken

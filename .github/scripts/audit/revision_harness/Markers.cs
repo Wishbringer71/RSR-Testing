@@ -128,7 +128,7 @@ static class MarkerHarness
 
 		if (failures.Count == 0)
 		{
-			Console.WriteLine($"{Cases.Length} marker cases and {runs} marker runs ({refuted} refutations): ACTION, DELAY, LONGEST, VERSION, LATER, ROUND TRIP hold on the C# store");
+			Console.WriteLine($"{Cases.Length} marker cases and {runs} marker runs ({refuted} refutations): ACTION, DELAY, LONGEST, MISSED, VERSION, LATER, ROUND TRIP hold on the C# store");
 			return 0;
 		}
 
@@ -168,6 +168,12 @@ static class MarkerHarness
 			var jitter = ((float)rng.NextDouble() - 0.5f) * 0.24f;
 			var outlier = rng.NextDouble() < lateShare ? 1.4f : 1f;
 			var delay = (baseDelay * outlier) + jitter;
+			// A miss before this hit: any hit, whatever its action or delay, clears it.
+			if (rng.NextDouble() < 0.2 && OtherConfiguration.TankbusterMarkerHits.TryGetValue(Key, out var missed))
+			{
+				missed.Missed = true;
+			}
+
 			OtherConfiguration.MeasureMarkerHit(Key, action, delay, out var line);
 			var before = oracle.Refutations;
 			oracle.Read(action, delay, game);
@@ -196,6 +202,10 @@ static class MarkerHarness
 			else if (entry.Delay != oracle.Delay)
 			{
 				found.Add("DELAY: the entry's delay differs from the concept");
+			}
+			else if (entry.Missed)
+			{
+				found.Add("MISSED: a hit leaves the note of a miss standing");
 			}
 			else if (entry.Latest != oracle.Longest)
 			{

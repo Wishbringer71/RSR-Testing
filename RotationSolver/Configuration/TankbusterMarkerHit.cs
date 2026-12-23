@@ -26,6 +26,12 @@ internal sealed class TankbusterMarkerHit
 	public float Latest => Math.Max(Delay, Longest);
 
 	/// <summary>
+	/// The marker's last appearance here brought no hit. One such miss is a phase change or a broken cast; a second in a row
+	/// puts the marker on the list of those without a hit (concept 09, "Selbstkorrektur statt Zählschwelle", A1322).
+	/// </summary>
+	public bool Missed { get; set; }
+
+	/// <summary>
 	/// The game version in which <see cref="Delay"/> was last confirmed; null for an entry from a file before stage 6 or
 	/// a version that could not be read (concept 13, "Stufe 6", Markertreffer).
 	/// </summary>

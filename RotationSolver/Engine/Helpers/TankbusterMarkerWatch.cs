@@ -15,7 +15,9 @@ namespace RotationSolver.Engine.Helpers;
 ///
 /// <para>The watch keeps running for listed paths: a later hit after the same marker takes the path off
 /// the list again. A wrong entry therefore costs one missed mitigation, on the next occurrence, and
-/// then corrects itself. That is the reason a single observation is enough and no count is needed.</para>
+/// then corrects itself. That is the reason a single observation is enough where no hit has followed the marker in the
+/// area yet. Where one has, the first miss is only noted and a second in a row lists it (A1322): 39 of 522 markers in 30
+/// recorded evenings brought no hit, nearly all of paths that usually bring one.</para>
 ///
 /// <para>When a watch closes: once the marker has left the VFX queue - the queue decides how long a
 /// marker counts as announcing a hit, and the decision reads the same queue - and every enemy cast that
@@ -155,6 +157,15 @@ internal static partial class TankbusterMarkerWatch
 			_open.RemoveAt(i);
 			if (Svc.Objects.SearchById(watch.Target) is IBattleChara target && !target.IsDead && target.IsParty())
 			{
+				// A marker a hit has followed here before: the first miss is noted, the second in a row lists it (A1322).
+				if (OtherConfiguration.TankbusterMarkerHits.TryGetValue(watch.Key, out var before) && !before.Missed)
+				{
+					before.Missed = true;
+					learned = true;
+					DefenseTrace.Line($"tankbuster marker {watch.Key}: no hit this time, still taken for one");
+					continue;
+				}
+
 				changed |= OtherConfiguration.TankbusterMarkerWithoutHit.Add(watch.Key);
 				// Stage 4a (concept 13): locked in the version that saw it; unread, it stays taken over and does not hold.
 				if (OtherConfiguration.GameVersion is { } game

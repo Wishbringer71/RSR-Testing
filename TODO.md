@@ -1200,14 +1200,6 @@ erreichen; Motive malen, bevor eine Muse voll steht; Rainbow Drip, wenn der Boss
 Nächster Schritt: die Guides der drei Jobs lesen und gegen die Konzeptstellen halten; dann Code.
 Konzept 14, „Tanks“ und „Schadensausteiler: Ressourcen und Buffs“.
 
-### Negativliste der Tankbuster-Marker: ein Fehlschlag listet einen bestätigten Marker · N
-
-Ein Fehlschlag nach einem Phasenwechsel oder abgebrochenen Zauber listet einen Marker, den Treffer im Gebiet schon
-bestätigt haben; beim nächsten Auftreten bekommt der Markierte keine markerbasierte Abwehr.
-Ort: `TankbusterMarkerWatch`.
-Nächster Schritt: Loop zur Konstruktion im Konzept, dann Code.
-Konzept 09, „Tankbuster-Marker: Erkennung und Negativliste“.
-
 ### Heilung: „Heilen, wo die Heilung ganz trifft“ als wählbare Haltung · N
 
 Wer die Gruppe voller halten will, bekommt mit um 20 Punkte höheren Schwellen dieselbe Sicherheit wie mit der Messregel,

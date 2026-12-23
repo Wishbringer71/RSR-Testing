@@ -40791,6 +40791,21 @@ in keiner Sprache eingepflegt.
   coming at you (learned from the marker on you)“, und der Treffer danach schreibt nicht „no cast taken for it“.
 - *Prüfgrad:* Messung an Mitschnitten, Wirkkette am Code, Compile, Prüfskripte; im Spiel nicht beobachtet.
 
+### A1322 · Ein bewährter Tankbustermarker kommt erst beim zweiten Fehlschlag in Folge auf die Negativliste (23.12.2026)
+
+- *Anlass:* TODO. Blieb einem Marker einmal der Treffer aus, stand er auf der Liste, auch wenn ihm im selben Gebiet schon
+  Treffer gefolgt waren; beim nächsten Auftreten fehlte die Abwehr, die nur am Marker hängt. In 30 Mitschnitten blieben 39
+  von 522 Markern ohne Treffer.
+- *Behebung:* Der erste Fehlschlag wird am gelernten Treffer vermerkt (`TankbusterMarkerHit.Missed`), der zweite in Folge
+  listet; jeder Treffer löscht den Vermerk. Ohne gelernten Treffer listet weiter der erste.
+- *Verworfen:* einen einmal bestätigten Marker nie zu listen. Fremder Schaden im Fenster hielte einen Marker ohne Tankbuster
+  für immer in der Erkennung.
+- *Gegenthese:* Kündigt der Marker wirklich nichts an, kostet er einmal mehr eine überflüssige Abwehr.
+- *Prüfmittel:* `revision_harness` prüft, dass jeder Treffer den Vermerk löscht.
+- *Vorhersage:* „tankbuster marker …: no hit this time, still taken for one“ steht in `DefenseTrace.log` nur für Marker mit
+  gelerntem Treffer; beim nächsten Auftreten gilt der Marker weiter als Tankbuster.
+- *Prüfgrad:* Messung an Mitschnitten, Wirkkette am Code, Compile, Prüfskripte; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

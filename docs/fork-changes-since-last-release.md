@@ -132,6 +132,9 @@ the threshold. The cast now ends only when the target would still need it withou
 **A tankbuster marker now counts until its hit lands.** It was forgotten after five seconds, but in 30 recorded evenings
 226 of 483 hits after such markers came later, up to 3.5 seconds after that. The defence, the help for the marked member and a
 planned invulnerability now stay ready until then, using the seconds the marker names and what RSR measured before.
+**One missing hit no longer costs a known tankbuster marker its defence.** When a marker brought no hit once, for example at
+a phase change, RSR ignored it the next time. A marker that has brought a hit in the area before is now ignored only after
+two misses in a row.
 
 ## Beastmaster (The Masked Crucible)
 
