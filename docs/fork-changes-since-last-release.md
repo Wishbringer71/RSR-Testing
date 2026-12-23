@@ -60,6 +60,7 @@ What this release changes in the fight. For the whole distance from upstream, se
 - **Scholar:** Energy Drain starts one GCD per remaining stack before Aetherflow or Dissipation instead of always two.
 - **Sage:** Krasis now also goes on the tank ahead of Taurochole and Druochole, below "Health threshold tank party member needs to use Krasis", unless the tank is about to fall.
 - **White Mage:** in high-end duties, Afflatus Misery no longer waits for a buff window that will not come before the target dies.
+- **Scholar:** on a boss, Baneful Impaction waits for your party's raid buffs, at the latest until Chain Stratagem runs out. A damage over time keeps the buffs it was applied under.
 
 ## White Mage
 

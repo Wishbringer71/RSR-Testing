@@ -40437,6 +40437,21 @@ in keiner Sprache eingepflegt.
 - *Nicht umgesetzt:* Zeitmessung nach Weltzeit (TODO „Fristen im Kampf laufen nach der Ortszeit des Rechners“).
 - *Prüfgrad:* Compile, Prüfskripte; der Release-Lauf ist nicht gelaufen, das Bodenziel im Spiel nicht beobachtet.
 
+### A1301 · Neubewertung der Upstream-Commits, neunter Teil: „Fork bleibt“ nachgeprüft (23.12.2026)
+- *Umfang:* 41 von 41 Teilen, in denen der Entwurf des Hilfsagenten den Weg des Forks für besser hielt; je Teil Ziel,
+  Begründung und stärkster Einwand gelesen, die zweifelhaften am Code. 40 tragen, einer nicht.
+- *Widerlegt – Gelehrter, Baneful Impaction (5307993f4):* Der Entwurf begründete den sofortigen Einsatz damit, dass der
+  DoT 15 s in die Buffs hineinlaufe. Ein DoT behält aber die Buffs vom Auftragen. Upstreams Gedanke (`BeirutaSCH`: 5 s
+  später) ist richtig, seine feste Zeit nicht; jetzt wartet der Einsatz am Boss auf die Buffs der Gruppe, längstens
+  bis Chain Stratagem ausläuft (Konzept 01, „Baneful Impaction unter den Gruppenbuffs“).
+- *Bestätigt nach Prüfung:* Radiant Aegis bei vollen Ladungen ohne Anlass (8153eea2c): Der Dauereinsatz war als Defekt
+  gemeldet, weil der Schild ohne Gefahr fiel (Teil A, „SMN Radiant Aegis“). GCD-Länge in Phasen kurzer GCDs (c79f584a5):
+  das Spiel nennt sie, Upstreams 1,8 s sind geraten.
+- *Prüfgrad:* Compile, Prüfskripte; im Spiel nicht beobachtet.
+- *Vorhersage:* ACT, Gelehrter ab Stufe 92 in einer Gruppe mit Buffs: Aktion 37012 folgt auf 7436 erst, wenn die Buffs
+  der Gruppe liegen, spätestens rund 18 s danach; allein folgt sie im nächsten Einschub. Widerlegt, wenn sie in der
+  Gruppe mit Buffs regelmäßig binnen 2 s folgt.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

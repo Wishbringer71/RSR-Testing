@@ -402,6 +402,22 @@ Annahmen“). (0) verschwendet die Abklingzeit, (B) wartet zu oft, wenn das Erse
 die Bedrohung, unbelegt. (3) *Ausgeliefert, und nichts ändert sich?* Wenn kein Mitglied einen Galvanize trägt oder
 keines in 30 y um das Ziel steht.
 
+**Baneful Impaction unter den Gruppenbuffs (A1301).** Ein DoT behält die Buffs, die beim Auftragen liegen *[Schätzung:
+bekannte Regel des Spiels, der Wirktext nennt sie nicht]*; Baneful Impaction (140 Potenz je 3 s, 15 s, also 700) wirkte
+am Boss sofort nach Chain Stratagem, meist bevor die Buffs der Gruppe stehen. The Balance und Icy Veins raten zum Einsatz
+unter den Gruppenbuffs (23.12.2026, nur als Suchzusammenfassung gelesen).
+- *Was gilt* (`SCH_Reborn.BanefulImpactionDue`): Am Boss geht es, sobald alle Buffs und Debuffs liegen, die diese Gruppe
+  hat (`HasBuffs`); spätestens, wenn das eigene Chain Stratagem ausläuft, damit wenigstens dieses noch wirkt; sofort,
+  wenn das Ziel stirbt, bevor ein später Einsatz ausliefe. Allein oder in einer Gruppe ohne eigene Buffs zählt nur Chain
+  Stratagem, und nichts wartet. Das Rudel (mehr als drei Ziele) wartet nicht.
+- *Optionen:* (0) sofort: verschenkt die Buffs, die ein bis drei GCDs später kommen. (1) Fester Aufschub von 5 s wie
+  `BeirutaSCH`: trifft eine Gruppe, die im Takt drückt, sonst weder Buffs noch den frühesten Zeitpunkt. (2) Gewählt: der
+  Zustand selbst; ein Spätzünder in der Gruppe kostet höchstens den Rest von Chain Stratagem.
+- *Bilanz:* der Gewinn ist der Anteil der Gruppenbuffs an 700 Potenz alle zwei Minuten, klein, aber ohne Preis: Der DoT
+  läuft in jedem Fall ganz durch, und Impact Imminent (30 s) überdauert Chain Stratagem (20 s).
+- *Falsifikation:* (1) *Kein Defekt?* Nur, wenn DoTs sich laufend anpassten. (2) *Falsch,* weil ein Mitglied seinen Buff
+  nie drückt? Dann entscheidet das Ende von Chain Stratagem. (3) *Ändert nichts?* Allein ja, und das ist gewollt.
+
 **Kritisches Adloquium vor einem vorhergesagten Raidwide verbreiten (A1298).** Sagt BossModReborn einen Raidwide voraus,
 liegen Recitation und Deployment Tactics bereit und ist die Zeit ausreichend, geht statt Concitation ein kritisches
 Adloquium auf den Gelehrten selbst, und Deployment Tactics verbreitet dessen Galvanize.
