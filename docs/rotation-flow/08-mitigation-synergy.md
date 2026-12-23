@@ -485,10 +485,9 @@ Rolle:
    „KeptForTheNextTankbuster"). Fällig ist der nächste Tankbuster nach der Vorhersage von BossModReborn, sonst nach dem
    Abstand in diesem Kampf: letzter Treffer plus kürzester Abstand, der vom Kampfbeginn bis zum ersten eingerechnet
    (`TankbusterForecast.NextOnPlayerIn`, gefüttert aus `Watcher`). Ohne Tankbuster in diesem Kampf ist keiner fällig,
-   und nichts wartet; blieb er zwei Abstände lang aus, gilt der Kampf als weitergegangen. Die Zahl 2 ist eine Setzung
-   ohne Herleitung, als Ausnahme von „Keine festen Werte“ eingetragen (A361): zu klein, gibt RSR nach einer Phase ohne
-   Tankbuster die Reserve zu früh frei; zu groß, hält es Minderungen für einen Tankbuster zurück, der nicht mehr kommt
-   (*Offen*, TODO, „Ohne Heiler: Grenze „zwei Abstände“ ohne Herleitung“). Öffnet ein Tankbuster selbst die Abwehr – ein
+   und nichts wartet; blieb er zwei Abstände lang aus, gilt der Kampf als weitergegangen. Mit zwei Abständen lebt er im
+   Modell am längsten; Grenzen aus der Streuung der Abstände sind schlechter (Konzept 09, „Ohne Heiler: der Tank“,
+   *Die Grenze von zwei Abständen*). Öffnet ein Tankbuster selbst die Abwehr – ein
    bekannter auf ihn oder einen Tank (Marker, Liste, gemessene Tabelle), Vorhersage, sein Befehl
    (`DataCenter.TankbusterOpensDefence`) –, gilt diese Prüfung nicht: Was dann geht, ist für diesen Treffer.
 
@@ -528,8 +527,8 @@ denselben Kosten.
 Spielers, nach seiner Regel nie ein tragender Grund; eine Feder in fremder Tasche ist unsichtbar; und bis ein
 Wiederbelebter heilt, vergehen Wirken, Annehmen und Schwäche. *Trash und Boss getrennt behandeln:* seine Angabe, eine
 Regel je Kampf; im Pull ist kein Tankbuster fällig, also greift dort nichts zurück. *Die Abwehr öffnen ohne Prüfung auf
-den nächsten Tankbuster:* beim Tank mit Tankbustern schlechter als nur die Reserve aufzuheben (72,5 statt 79,4 s im
-Modell, Konzept 09, „Ohne Heiler: der Tank“). *Die Pulls eines Dungeons als eine Kette mit dauerhaft totem Heiler
+den nächsten Tankbuster:* beim Tank mit regelmäßigen Tankbustern lebt er 70 statt 81 s, mit gemessenen Abständen gleich lang
+(Modell, Konzept 09, „Ohne Heiler: der Tank“). *Die Pulls eines Dungeons als eine Kette mit dauerhaft totem Heiler
 rechnen* und die Pull-Rückhaltung deshalb unverändert lassen: Auf seinen Hinweis ist jeder Pull für sich zu rechnen
 (A361). *Flächenabwehr:* unverändert – das Strecken verteilt Abdeckung auf mehrere Treffer, was ohne Heiler ebenso gilt,
 und „Skip mitigation for small area casts" misst den Treffer an der Gesundheit der Mitglieder (`HitDropsBelow`), mindert

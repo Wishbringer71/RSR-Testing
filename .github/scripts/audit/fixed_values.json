@@ -924,7 +924,7 @@
    ],
    "status": "exception",
    "loop": "A361",
-   "reason": "Two of the shortest gaps between tankbusters on the player in this fight without one: the fight has moved on (a phase without them), and nothing is kept for one any more. One gap overdue still counts as one due now - a late tankbuster is the likelier reading. The game states no spacing of an encounter's tankbusters; the count of gaps is the rule's own threshold, its cost named in A361: after a phase change the auto-attacks meet held mitigation for at most one more gap."
+   "reason": "Two of the shortest gaps between tankbusters on the player in this fight without one: the fight has moved on (a phase without them), and nothing is kept for one any more. One gap overdue still counts as one due now - a late tankbuster is the likelier reading. The game states no spacing of an encounter's tankbusters; the count of gaps is the rule's own threshold, two of them outlive 1.5, 1.75, 2.5 and every limit taken from the spread of the fight in tank_pull_defense_model.py --limits (A1381): after a phase change the auto-attacks meet held mitigation for at most one more gap."
   },
   {
    "file": "RotationSolver/Engine/Helpers/ActionHelper.Timing.cs",

@@ -41434,6 +41434,13 @@ Ob ein Tank des Duty Support als Tank erkannt wird, hing daran, dass die Figur i
 - *Messmittel:* `DefenseTrace.log`, Zeile „party NPC … role read from the party list“.
 - *Prüfgrad:* Strukturen am Quelltext von FFXIVClientStructs gelesen, Compile; dass die Liste einen NPC unter seiner Figuren-Id führt, belegt nur der Quelltext eines anderen Rotationswerkzeugs. Im Spiel nicht beobachtet.
 
+Ohne lebenden Heiler hält RSR Minderungen für einen ausbleibenden Tankbuster bis zum Doppelten des kürzesten Abstands zurück; die Zahl 2 war nicht hergeleitet.
+- *Gemessen:* 30 Mitschnitte, 110 Kämpfe mit 200 Tankbustern auf ihn; der nächste kam in 41 % der Fälle später als nach dem Doppelten des bis dahin kürzesten Abstands.
+- *Gerechnet:* `tank_pull_defense_model.py --limits 1500`, regelmäßige und gemessene Abstände, große und kleine Treffer. In der Summe lebt er mit 2 am längsten; 1,75 und 2,5 liegen dicht daneben, Grenzen aus der Streuung des Kampfs dahinter, nie halten verliert gegen regelmäßige Tankbuster bis 11 s.
+- *Berichtigt:* Der frühere Vergleich „Öffnen ohne Prüfung“ rechnete nur diese Fassung mit der Staffel, die gebaute Regel ohne; mit gleicher Bedingung sind es 70 statt 81 s, die Entscheidung bleibt.
+- *Entscheidung:* Kein Code geändert.
+- *Prüfgrad:* Modell mit Selbsttest; Selbstheilung und Bosswerte bleiben Annahmen.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

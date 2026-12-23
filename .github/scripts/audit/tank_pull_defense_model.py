@@ -40,6 +40,7 @@ Rules there:
   TODAY    as before A361; at a tankbuster the plan presses the cheapest set of the ready tools that leaves him above
            15 % (the invulnerability line) and holds the rest while the cast runs
   PLAN     the plan's hold lifted: the rest goes on the tankbuster too, by the stagger
+  SPEND    OPEN without the stagger, the fair counterpart of BUILT
   OPEN     PLAN, and the defence opens while the enemy attacks him, by the stagger
   BUILT    PLAN, and the defence opens while the enemy attacks him; no hold and no stagger, but a tool goes only once
            its recast is over before the next tankbuster is due - the last one plus the shortest gap seen in this
@@ -106,6 +107,25 @@ UNSTAGGERED = ("COUNTNS", "HOLDNS", "HOLDALL", "HOLDSHRT", "FREE")
 SELF_HEAL = (0.15, 25.0, 0.75)  # amount, recast, below this health - assumption, without a healer only
 INVULNERABILITY = (10.0, 300.0, 0.15)  # duration, recast, drawn at this health ("HealthForDyingTanks")
 BUSTER_CAST = 5.0
+# Tankbusters on the tank in 104 fights of more than 60 s from 30 recordings of December 2026: seconds from the start of
+# the fight to each, the last number the length of the fight.
+MEASURED = [
+    (28, 301), (48, 116), (76, 107), (57, 147, 180), (529, 576, 680), (457, 505, 555, 661), (577, 625, 675, 770),
+    (473, 521, 571, 639), (492, 543, 645), (28, 301), (48, 116), (76, 107), (57, 147, 180), (529, 576, 680),
+    (457, 505, 555, 661), (577, 625, 675, 770), (28, 301), (48, 116), (76, 107), (57, 147, 180), (529, 576, 680),
+    (457, 505, 555, 661), (577, 625, 675, 770), (68, 117, 132), (75, 143), (106, 204), (11, 87, 123),
+    (11, 85, 130, 189), (48, 115), (77, 107), (56, 146, 161), (39, 105, 155), (47, 123, 133), (60, 169, 200),
+    (47, 116), (76, 106), (55, 145, 168), (15, 83, 268, 334, 383), (57, 94), (9, 53, 93, 98), (23, 86, 213, 363),
+    (22, 65, 292, 360), (346, 392, 499), (47, 129), (77, 126), (56, 146, 187), (45, 204, 433, 438), (47, 114),
+    (76, 116), (55, 145, 160), (98, 138), (50, 131, 139), (62, 110, 128), (12, 111, 133), (22, 88, 173), (49, 98),
+    (78, 100), (57, 147, 148), (9, 83, 149), (30, 146), (21, 191, 235, 258), (81, 301), (94, 334), (48, 135, 139),
+    (76, 134), (56, 146, 211), (12, 66, 283, 327), (12, 66, 287, 298), (25, 320, 422), (47, 129), (77, 118),
+    (56, 146, 177), (60, 109, 161), (12, 111, 169), (21, 87, 225), (17, 47, 68), (48, 113), (76, 116), (56, 147, 179),
+    (14, 206, 262), (32, 166, 273), (17, 47, 68), (48, 113), (76, 116), (56, 147, 179), (14, 206, 262),
+    (32, 166, 273), (115, 140), (18, 82, 142), (497, 545, 595, 658), (477, 526), (478, 526, 576, 652), (47, 134, 139),
+    (77, 139), (56, 146, 217), (146, 248), (9, 62, 64), (10, 63, 461), (32, 54, 63), (13, 60, 256, 335, 357),
+    (14, 136, 139), (18, 135, 189), (479, 527, 577, 632), (462, 511, 561, 620),
+]
 BOSS_RULES = ("TODAY", "PLAN", "OPEN", "BUILT", "KNOW")
 
 
@@ -335,16 +355,39 @@ def cheapest_set(tank, t, r, size, ready_tools):
     return None if best is None else best[1]
 
 
-def boss_fight(rule, seed, scale=1.0, case="mid"):
+def measured_hits(rng):
+    """Tankbuster times over more than 720 s, measured fights strung together."""
+    out, start = [], 0.0
+    while start < 720.0:
+        *hits, length = rng.choice(MEASURED)
+        out += [start + h for h in hits]
+        start += length
+    return out
+
+
+def held_for(rule, gaps):
+    """How long after the last tankbuster a mitigation is still kept for an overdue one: "X<n>" - n times the shortest
+    gap, "LONGEST" - the longest one, "SPREAD" - the longest and the span between both; every other rule twice."""
+    if rule == "LONGEST":
+        return max(gaps)
+    if rule == "SPREAD":
+        return 2 * max(gaps) - min(gaps)
+    return (float(rule[1:]) if rule.startswith("X") else 2.0) * min(gaps)
+
+
+def boss_fight(rule, seed, scale=1.0, case="mid", measured=False, share=(0.35, 0.60)):
     """Seconds the tank lives after the healer's death against one boss, up to 600. case: "mid" - the healer dies
-    40-120 s into the fight, its tankbusters before known; "pull" - before the first one; "none" - no tankbusters."""
+    40-120 s into the fight, its tankbusters before known; "pull" - before the first one; "none" - no tankbusters.
+    measured: the tankbusters come at measured times instead of every 30-45 s."""
     rng = random.Random(seed)
     dps = scale * rng.uniform(0.010, 0.020)
     died = rng.uniform(40.0, 120.0) if case == "mid" else 0.0
     hits = []
     t = 20.0 - died
-    while case != "none" and t < 600.0:
-        hits.append((t, scale * rng.uniform(0.35, 0.60)))
+    if measured:
+        hits = [(at - died, scale * rng.uniform(*share)) for at in measured_hits(rng)]
+    while not measured and case != "none" and t < 600.0:
+        hits.append((t, scale * rng.uniform(*share)))
         t += rng.uniform(30.0, 45.0)
     tank = Tank()
     r = 1.0
@@ -394,16 +437,16 @@ def boss_fight(rule, seed, scale=1.0, case="mid"):
                     break
             if choice is None and not (rule == "TODAY" and plan is not None):
                 choice = next((k for k in order if ready(k) and not excluded(k) and (not stagger or staggered(k))), None)
-        elif rule in ("OPEN", "BUILT", "KNOW"):
+        elif rule in ("OPEN", "BUILT", "KNOW", "SPEND", *LIMITS):
             if rule == "KNOW":
                 due = next((hit for hit, _ in hits if hit > t), float("inf"))
             else:
                 seen = [hit for hit, _ in hits if hit <= t]
                 gaps = [b - a for a, b in zip([-died] + seen[:-1], seen)]
                 due = seen[-1] + min(gaps) if seen else float("inf")
-                due = float("inf") if seen and t - seen[-1] > 2 * min(gaps) else due
+                due = float("inf") if seen and t - seen[-1] > held_for(rule, gaps) else due
             for k in order:
-                back = rule == "OPEN" or t + TOOLS[k][2] <= due - (TOOLS[k][1] - GCD)
+                back = rule in ("OPEN", "SPEND") or t + TOOLS[k][2] <= due - (TOOLS[k][1] - GCD)
                 if ready(k) and not excluded(k) and back and (not stagger or staggered(k)):
                     choice = k
                     break
@@ -426,6 +469,9 @@ CASES = [
     ("weaker healer (GCD heal 14 %)", {"heal_gcd": 0.14}),
     ("big pulls hit twice as hard for 4 s", {"spike": True}),
 ]
+
+# The rules compared for how long an overdue tankbuster is waited for, all without the stagger; X2 is BUILT.
+LIMITS = ("X1.5", "X1.75", "X2", "X2.5", "LONGEST", "SPREAD")
 
 BOSS_CASES = [
     ("healer dies 40-120 s in", {"case": "mid"}),
@@ -480,13 +526,38 @@ def self_test():
     assert cheapest_set(tank, 0.0, 0.2, 0.60, ["short", "rampart"]) is None, "no set survives: the invulnerability's case"
     assert boss_fight("BUILT", 1, case="none") > boss_fight("TODAY", 1, case="none"), \
         "without tankbusters the defence against the auto-attacks lengthens his life"
+    assert [held_for(r, [30.0, 40.0]) for r in ("BUILT", "X1.5", "LONGEST", "SPREAD")] == [60.0, 45.0, 40.0, 50.0], \
+        "each rule waits its own time for an overdue tankbuster"
+    assert boss_fight("X2", 3) == boss_fight("BUILT", 3), "X2 is the rule built"
+    regular = [sum(boss_fight(r, seed) for seed in range(40)) for r in ("SPEND", "X2")]
+    assert regular[0] < regular[1], "against regular tankbusters keeping the mitigation outlives spending it"
+    times = measured_hits(random.Random(1))
+    assert times == sorted(times) and times[-1] > 600.0, "the measured fights follow one another"
     print("self-test ok: the old rule spends a big mitigation on a steady pull of two and the hold none; a fall that "
           "would cross the line releases it, and under HOLDALL the rest with it; the net lifts the hold in the critical class; one enemy opens only ADD; without a healer FREE spends both, the plan takes "
           "the cheapest set, and against a boss without tankbusters BUILT outlives TODAY")
 
 
+def limits(runs):
+    """Seconds he lives after the healer, by how long an overdue tankbuster is waited for (concept 09)."""
+    rules = ("SPEND",) + LIMITS
+    print(f"{'':34s}" + "".join(f"{r:>9s}" for r in rules))
+    for measured in (False, True):
+        for share in ((0.35, 0.60), (0.20, 0.40)):
+            for case in ("mid", "pull"):
+                name = f"{'measured' if measured else 'regular'}, {share[0]:.0%}-{share[1]:.0%}, {case}"
+                lives = [sum(boss_fight(r, s, case=case, measured=measured, share=share) for s in range(runs)) / runs
+                         for r in rules]
+                print(f"{name:34s}" + "".join(f"{x:9.1f}" for x in lives))
+
+
 def main():
     self_test()
+    if "--self-test" in sys.argv:
+        return
+    if "--limits" in sys.argv:
+        limits(int(sys.argv[-1]) if sys.argv[-1].isdigit() else 300)
+        return
     runs = int(sys.argv[1]) if len(sys.argv) > 1 else 100
     header = f"  {'rule':8s} {'deaths':>6s} {'s<30%':>8s} {'open':>6s} {'big+rampart':>12s} {'GCD heals':>10s}"
     for name, case in CASES:

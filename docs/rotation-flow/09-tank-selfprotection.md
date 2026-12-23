@@ -1190,12 +1190,35 @@ Staffel statt ohne in 132; die Regel rettet ihn in 7 Pulls, in denen er ohne sie
 er ohne sie übersteht.
 *Boss*, Sekunden, die er nach dem Heiler lebt, je 200 Kämpfe:
 
-| Fall | ohne die Regel | Plan ohne Reserve | dazu Öffnen ohne Prüfung | die Regel | mit bekanntem nächstem Tankbuster |
+| Fall | ohne die Regel | Plan ohne Reserve | dazu Öffnen ohne Prüfung, mit Staffel | die Regel | mit bekanntem nächstem Tankbuster |
 |---|---|---|---|---|---|
 | Heiler stirbt nach 40–120 s | 62,1 | 79,4 | 72,5 | 79,4 (+28 %) | 79,7 |
 | dasselbe, 25 % mehr Schaden | 48,9 | 63,3 | 57,5 | 63,3 | 63,6 |
 | Heiler stirbt vor dem ersten Tankbuster | 62,4 | 80,9 | 62,6 | 66,8 | 80,9 |
 | Boss ohne Tankbuster | 135,8 | 135,8 | 183,3 | 185,9 (+37 %) | 185,9 |
+
+*Die Grenze von zwei Abständen* (A1381). Bleibt der nächste Tankbuster aus, hält RSR die Minderungen noch bis zum
+Doppelten des kürzesten Abstands dieses Kampfs. Gemessen an 30 Mitschnitten (110 Kämpfe mit 200 Tankbustern auf ihn):
+Die Abstände sind unregelmäßig; der nächste kam in 41 % der Fälle später als nach dem Doppelten des bis dahin kürzesten.
+Gerechnet mit gleicher Staffel für alle Regeln, je 1500 Kämpfe, gezogen aus den 104 über 60 s; Sekunden, die er nach dem Heiler lebt („regelmäßig“: alle 30–45 s;
+„gemessen“: die Abstände der Mitschnitte; Treffer 35–60 % oder 20–40 % seiner LP; Heiler stirbt nach 40–120 s oder zu
+Beginn):
+
+| Abstände, Treffer, Heiler stirbt | nie halten | 1,5 | 1,75 | **2** | 2,5 | längster Abstand | längster + Spanne |
+|---|---|---|---|---|---|---|---|
+| regelmäßig, groß, im Kampf | 70,3 | 77,9 | 80,0 | 81,0 | 81,0 | 80,1 | 80,5 |
+| regelmäßig, groß, zu Beginn | 65,8 | 65,0 | 65,8 | 66,2 | 66,2 | 63,7 | 63,7 |
+| regelmäßig, klein, im Kampf | 89,6 | 95,8 | 97,3 | 98,2 | 98,2 | 97,5 | 97,7 |
+| regelmäßig, klein, zu Beginn | 87,5 | 85,2 | 86,7 | 87,2 | 87,2 | 83,2 | 83,2 |
+| gemessen, groß, im Kampf | 131,1 | 131,9 | 131,5 | 131,2 | 130,8 | 130,7 | 130,0 |
+| gemessen, groß, zu Beginn | 117,7 | 115,3 | 115,3 | 115,4 | 114,6 | 115,5 | 115,4 |
+| gemessen, klein, im Kampf | 145,6 | 143,8 | 143,1 | 142,6 | 141,8 | 142,4 | 141,5 |
+| gemessen, klein, zu Beginn | 136,4 | 133,2 | 133,1 | 132,8 | 132,0 | 133,7 | 133,2 |
+
+In der Summe steht 2 vorn, 1,75 und 2,5 dicht dahinter. *Nie halten* gewinnt bei unregelmäßigen Tankbustern höchstens
+4 s und verliert bei regelmäßigen bis 11 s. Grenzen aus der Streuung des laufenden Kampfs verlieren, weil er nach ein
+oder zwei Tankbustern keine Streuung kennt (`tank_pull_defense_model.py --limits`). *Preis der 2:* Kommt nach einer Phase keiner mehr, treffen ihn die
+Autoattacken noch einen Abstand lang ohne die lange Minderung.
 
 Gerechnet vor der Bedingung „getroffen“ (A818): Im Modell öffnet die Abwehr, sobald ein Gegner ihn als Ziel hat; im
 Kampf erst nach dem ersten Treffer eines Gegners. [Schätzung: Die Werte ändern sich wenig, weil die Bedingung nur den

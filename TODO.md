@@ -565,13 +565,6 @@ Ort: Druckplätze und Frist des Plans.
 Nächster Schritt: Abwägung Fenster gegen Zeitpunkt des Stuns; dann Code.
 Konzept 09, „Spielerweite Sperre und Frist“.
 
-### Ohne Heiler: Grenze „zwei Abstände“ ohne Herleitung · N
-
-Nach zwei ausgebliebenen Tankbuster-Abständen gilt der Kampf als weitergegangen; die Zahl ist nicht hergeleitet.
-Ort: `TankbusterForecast.NextOnPlayerIn`.
-Nächster Schritt: Grenze aus der Streuung der gemessenen Abstände ableiten; dann Code.
-Konzept 08, „Ohne Heiler: den eigenen Tod hinauszögern“.
-
 ### Urflackern im Pull: Urimpuls fehlt dem Krieger · N
 
 Im Pull geht Urflackern an ein nicht kritisches Mitglied unter der Heilschwelle, und Urimpuls fehlt dem Krieger 25 s
