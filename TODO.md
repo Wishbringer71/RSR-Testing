@@ -647,14 +647,6 @@ Ort: Lesen der gelernten Werte in den Tiefen Gewölben.
 Nächster Schritt: dort gemessene Werte nur schützend lesen; dann Code.
 Konzept 13, „Die Tankbuster-Tabelle“.
 
-### Markertreffer: mehrere Bosse eines Gebiets mit demselben Marker · N
-
-Zeigen zwei Bosse eines Gebiets denselben Marker-Pfad, plant der Tank den nächsten mit Aktion, Verzug und Schaden des
-zuletzt gesehenen; der Plan endet zu früh oder die Unverwundbarkeit kommt zu spät.
-Ort: Schlüssel der Markertreffer (Gebiet und Pfad).
-Nächster Schritt: Schlüssel um den Wirkenden erweitern; dann Code.
-Konzept 13, „Stufe 6: Senken der nur schützend gelesenen Speicher“.
-
 ### Flächentabelle: Serien aus der alten Datei sinken nie · N
 
 Eine Flächenserie, deren Wert aus der alten Datei stammt, behält nach einem abschwächenden Patch für immer ihren alten

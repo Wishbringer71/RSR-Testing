@@ -6,7 +6,7 @@ namespace RotationSolver.Engine.Helpers;
 /// negative list built in play once a marker is falsified as a tankbuster after the fact, stored safely.
 /// </summary>
 /// <remarks>
-/// <para>Every marker that the tankbuster paths catch on a party member opens a watch, for the area it appears in:
+/// <para>Every marker that the tankbuster paths catch on a party member opens a watch, for the area and boss it appears at:
 /// one path serves many fights (DataCenter.TankbusterMarkerKey, A338). An enemy action
 /// that reaches the marked member - damage of any amount, blocked, parried or swallowed by a barrier,
 /// or a hit turned away by invulnerability or evasion; auto-attacks excluded - confirms it. A watch that closes without such a hit falsifies the path, and it goes on
@@ -39,7 +39,7 @@ internal static partial class TankbusterMarkerWatch
 		public required ulong Target { get; init; }
 		public required string Path { get; init; }
 
-		// The list entry: the area the marker appeared in and its path (DataCenter.TankbusterMarkerKey).
+		// The list entry: the area the marker appeared in, its path and the boss then (DataCenter.TankbusterMarkerKey).
 		public required string Key { get; init; }
 		public required DateTime Seen { get; init; }
 
@@ -158,7 +158,7 @@ internal static partial class TankbusterMarkerWatch
 			if (Svc.Objects.SearchById(watch.Target) is IBattleChara target && !target.IsDead && target.IsParty())
 			{
 				// A marker a hit has followed here before: the first miss is noted, the second in a row lists it (A1322).
-				if (OtherConfiguration.TankbusterMarkerHits.TryGetValue(watch.Key, out var before) && !before.Missed)
+				if (DataCenter.TryGetMarkerHit(watch.Key, out var before) && !before.Missed)
 				{
 					before.Missed = true;
 					learned = true;
@@ -235,7 +235,7 @@ internal static partial class TankbusterMarkerWatch
 			}
 
 			var until = Math.Max(usual, watch.Named);
-			if (OtherConfiguration.TankbusterMarkerHits.TryGetValue(watch.Key, out var hit))
+			if (DataCenter.TryGetMarkerHit(watch.Key, out var hit))
 			{
 				until = Math.Max(until, hit.Latest);
 			}
@@ -249,6 +249,20 @@ internal static partial class TankbusterMarkerWatch
 	private static bool IsOf(Watch watch, VfxNewData vfx)
 		=> watch.Target == vfx.ObjectId && watch.Seen == vfx.Time
 			&& string.Equals(watch.Path, vfx.Path, StringComparison.OrdinalIgnoreCase);
+
+	// The entry the marker's watch was opened under - the boss of that moment -, else the one it would open now.
+	private static string KeyOf(VfxNewData vfx)
+	{
+		foreach (var watch in _open)
+		{
+			if (IsOf(watch, vfx))
+			{
+				return watch.Key;
+			}
+		}
+
+		return DataCenter.TankbusterMarkerKey(vfx.Path);
+	}
 
 	private static bool HasLanded(VfxNewData vfx)
 	{
@@ -283,9 +297,13 @@ internal static partial class TankbusterMarkerWatch
 		var now = DateTime.Now;
 		foreach (var vfx in queue)
 		{
-			if (vfx.ObjectId != objectId || string.IsNullOrEmpty(vfx.Path) || !DataCenter.IsTankbusterMarkerPath(vfx.Path)
-				|| DataCenter.IsFalsifiedTankbusterMarker(vfx.Path)
-				|| !OtherConfiguration.TankbusterMarkerHits.TryGetValue(DataCenter.TankbusterMarkerKey(vfx.Path), out var hit))
+			if (vfx.ObjectId != objectId || string.IsNullOrEmpty(vfx.Path) || !DataCenter.IsTankbusterMarkerPath(vfx.Path))
+			{
+				continue;
+			}
+
+			var key = KeyOf(vfx);
+			if (DataCenter.MarkerLockHolds(key) || !DataCenter.TryGetMarkerHit(key, out var hit))
 			{
 				continue;
 			}

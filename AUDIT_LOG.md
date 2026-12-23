@@ -41479,6 +41479,13 @@ Offen war, ob Minderung und Barriere von Urflackern unter Fluch des Drachen wirk
 - *Entscheidung:* kein Code. Der Heilanteil verfiele, und dem Krieger fehlte Urimpuls; für einen Tankbuster auf den Verfluchten geht die Hilfe schon.
 - *Prüfgrad:* Messung und Wirktexte.
 
+Der gelernte Treffer nach einem Tankbustermarker galt je Gebiet und Marker-Pfad. Mehrere Bosse eines Gebiets nutzen denselben Pfad; der Tank plante dann mit Aktion, Verzug und Schaden des vorigen Bosses.
+- *Gemessen (30 Mitschnitte):* 24 von 64 Paaren aus Gebiet und Pfad kündigten verschiedene Aktionen an, meist die verschiedener Bosse; vor 83 von 412 Treffern stand der Eintrag einer anderen Aktion.
+- *Gebaut:* Der Schlüssel nennt dazu den angreifbaren Gegner mit den meisten maximalen LP (`TankbusterMarkerKey`), auch auf der Negativliste. Ein Eintrag ohne Gegner aus einer älteren Datei gilt, bis der Boss seinen eigenen hat (`TryGetMarkerHit`).
+- *Verworfen:* der Gegner, der den Markierten angreift (Vorschlag im TODO); ein Marker liegt auch auf Mitgliedern, die niemand angreift.
+- *Preis:* Jeder Boss lernt für sich; ein Marker ohne Treffer kostet je Boss einmal eine Abwehr.
+- *Prüfgrad:* Messung, Compile, Prüfrahmen der Markertreffer; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

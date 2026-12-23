@@ -2955,14 +2955,8 @@ ersetzen sie ihn, und der nächste frühe Treffer kommt gegen einen Plan auf die
 womöglich zu spät, einmal: Er bestätigt sofort wieder den kürzeren Verzug. Nicht widerlegt, weil die Zeit vom Marker zum
 Treffer an derselben Stelle eines Kampfes fest ist [Schätzung: Marker und Wirken kommen aus demselben Ablauf des
 Kampfes]. Preis, falls doch: ein Treffer gegen den späten Plan je drei späte in Folge. *Option falsch, zweite Lage:*
-Verschiedene Bosse eines Gebiets teilen den Schlüssel. Zeigen sie denselben Marker-Pfad, ersetzt der Treffer des einen den
-Eintrag des anderen, und der nächste Boss wird mit fremder Aktion und fremdem Verzug geplant: zu kurz endet der Plan vor
-dem Treffer, zu lang kommt eine Unverwundbarkeit zu spät, und das Bündel richtet sich nach dem fremden Schaden; drei
-Messungen derselben Aktion in Folge kommen dann selten zustande. Das hält; wie oft Bosse eines Gebiets einen Pfad teilen,
-ist unbelegt. *Offen, mit Preis* (TODO, „Markertreffer: mehrere Bosse eines Gebiets mit demselben Marker“): Konstruktion:
-den Schlüssel um den Wirkenden erweitern – den Gegner, dessen Ziel der Markierte beim Erscheinen des Markers ist –, sodass
-jeder Boss seinen Eintrag behält; Preis: Bringt ein Helfer den Treffer, muss der Leser ihn dem Boss zuordnen
-[Schätzung: über den Namen, wie bei der Tankbuster-Serie]. Eine Widerlegung zeigt die Zeile
+Zwei Bosse eines Gebiets zeigen denselben Marker-Pfad. Dagegen gehört der Gegner zum Schlüssel (Konzept 09, „Ein Marker
+ohne Wirken“, *Der Boss gehört zum Schlüssel*, A1388): Jeder Boss behält Aktion, Verzug und Zählung für sich. Eine Widerlegung zeigt die Zeile
 „tankbuster marker …: … refuted …“.
 
 **Prüfmittel.** Die Klasse `RevisedStore` prüft der Prüfrahmen (`revision_harness/run.sh`) unabhängig vom Speicher;

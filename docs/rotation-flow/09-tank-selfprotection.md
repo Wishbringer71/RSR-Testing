@@ -802,7 +802,8 @@ kommen `share_1` und der Sammelmarker aus San d'Oria: The Second Walk dazu. Die 
   „Tankwechsel nach einem Tankbuster: Geteiltes Leid auf den anderen Tank“), und sie lernt, welcher Treffer dem Marker
   folgte (`TankbusterMarkerHits`, „Ein Marker ohne Wirken“). Es zählt nicht nur die Effektart „Damage": Sonst widerlegte
   ein unter Sheltron geblockter oder unter Hallowed Ground abgewiesener Tankbuster seinen Marker (A211).
-- **Je Gebiet, nicht je Pfad:** Ein Eintrag ist Gebiet und Pfad (`DataCenter.TankbusterMarkerKey`). Derselbe Pfad dient
+- **Je Gebiet und Boss, nicht je Pfad:** Ein Eintrag ist Gebiet, Pfad und Boss (`DataCenter.TankbusterMarkerKey`; „Ein
+  Marker ohne Wirken“, *Der Boss gehört zum Schlüssel*). Derselbe Pfad dient
   in vielen Kämpfen (`tank_lockon02k1` am 23.10.2026 vor Blitzbogen, Goldene Klauen, Deftige Dachtel, Magieschock β und
   Energetische Ballung); kündigt er in einem Kampf keinen Treffer auf dem Markierten an, nimmt der Eintrag ihn nur
   diesem Gebiet. Dass es solche Kämpfe gibt, ist eine tragende Annahme ohne belegten Fall
@@ -887,7 +888,7 @@ Gesundheit in einem Schritt überspringt. In seinem Protokoll vom 23.10.2026 (He
 ohne Wirken in der Entscheidungszeile, darunter vor Blitzga und Blitzbogen, die danach gemessen wurden.
 
 - **Gelernt** (`TankbusterMarkerWatch`, `TankbusterMarkerHits.json`, kein Download): Bestätigt ein Treffer einen Marker
-  auf einem Gruppenmitglied, gleich welchem, merkt RSR für Gebiet und Pfad die Aktion des ersten Treffers und die Zeit
+  auf einem Gruppenmitglied, gleich welchem, merkt RSR für Gebiet, Pfad und Boss die Aktion des ersten Treffers und die Zeit
   vom Erscheinen des Markers bis zu ihm – als Aktion die Id, unter der die Tabelle seine Serie ablegt, die des Casts,
   wenn einer ihn erklärt (Konzept 13, „Was gemessen wird“, A454). Eine Aktion, die schon die ganze Gruppe traf, bestätigt den Marker, wird
   aber nicht gelernt (Raidwide-Regel, A337). Folgt beim nächsten Mal eine andere Aktion, ersetzt sie den Eintrag;
@@ -903,9 +904,22 @@ ohne Wirken in der Entscheidungszeile, darunter vor Blitzga und Blitzbogen, die 
   13, A454). Ohne Ziel des Spielers oder ohne Treffer nach dem längsten gemessenen Verzug kein Plan. Fällig ist
   der Treffer nach dem kürzesten gemessenen Verzug derselben Aktion, und offen bleibt der Plan bis zum längsten; dazwischen
   gilt der Treffer als jeden Augenblick fällig (A1321). Eine Unverwundbarkeit, die bis dahin nicht fiel, geht dann sofort.
-  Wer nur den kürzesten Verzug kennt, beendet den Plan vor jedem Treffer, der später kommt. Zeigen zwei Bosse eines Gebiets denselben Marker, plant der
-  Tank den nächsten mit Aktion, Verzug und Schaden des zuletzt gesehenen; der Plan endet zu früh oder die
-  Unverwundbarkeit kommt zu spät (*Offen*, TODO, „Markertreffer: mehrere Bosse eines Gebiets mit demselben Marker“).
+  Wer nur den kürzesten Verzug kennt, beendet den Plan vor jedem Treffer, der später kommt. 
+- **Der Boss gehört zum Schlüssel** (A1388): Ein Eintrag gilt für Gebiet, Pfad und den Gegner mit den meisten maximalen
+  LP unter den Angreifbaren, während der Marker erscheint (Namenszeile, sprachunabhängig).
+  - *Im Kampf:* In 30 Mitschnitten kündigte derselbe Marker in 24 von 64 Paaren aus Gebiet und Pfad verschiedene Aktionen
+    an, meist die von verschiedenen Bossen: in Mistwake Goldene Klauen und Blitzbogen, 20- und 10-mal; in the Tower at
+    Paradigm's Breach vier. Vor 83 von 412 Treffern stand der Eintrag einer anderen Aktion, und der Tank plante mit deren
+    Schaden und Verzug: in Windurst mit 5,1 statt 6,2 s.
+  - *Warum die meisten LP und nicht der Gegner, der den Markierten angreift:* Den Treffer bringt oft ein Helfer, und ein
+    Marker kann auf dem liegen, den gerade niemand angreift. Zwei Bosse zugleich (Hänsel und Gretel) teilen einen
+    Eintrag; ihre Treffer kamen gleich spät.
+  - *Dieselbe Trennung gilt für die Negativliste:* Ein Marker, dem bei einem Boss nichts folgt, bleibt beim nächsten ein
+    Tankbuster.
+  - *Preis:* Jeder Boss lernt für sich: Sein erster Marker hat noch keinen gelernten Treffer, und ein Marker ohne Treffer
+    kostet je Boss einmal eine Abwehr. Ein Eintrag ohne Gegner aus einer älteren Datei gilt weiter für jeden Boss, bis
+    dieser seinen eigenen hat; auf der Negativliste zählt er nicht mehr. Kündigt ein Boss mit einem Marker zwei Aktionen
+    an (Promathia: Komet und Meteor, beide nach 5,1 s), gilt weiter die zuletzt gesehene.
 - **Zurückgehalten wird nur unter der geplanten Unverwundbarkeit,** die jeden Treffer abhält. Ein Bündel hält die
   Staffelung nicht zurück: Kündigt der Marker diesmal einen anderen Treffer an, ließe ein Bündel für den gelernten den
   Tank mit weniger als der Abwehr des Markers. Damit gibt RSR hier mehr aus, als „Spend only the mitigation a measured

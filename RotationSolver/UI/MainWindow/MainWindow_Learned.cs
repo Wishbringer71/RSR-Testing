@@ -806,6 +806,9 @@ public partial class MainWindow
 			var split = key.IndexOf(':');
 			var area = split > 0 && uint.TryParse(key[..split], out var territory) ? $"{AreaName(territory)} ({territory})" : Loc.Text("any (old entry, passed over)");
 			var path = split > 0 ? key[(split + 1)..] : key;
+			var mark = path.LastIndexOf(DataCenter.MarkerBossMark);
+			var boss = mark > 0 && uint.TryParse(path[(mark + 1)..], out var nameId) ? CrucibleBoard.EnemyName(nameId) : string.Empty;
+			path = mark > 0 ? $"{path[..mark]} - {boss}" : path;
 			var locked = !OtherConfiguration.TankbusterMarkerWithoutHit.Contains(key) ? "-"
 				: DataCenter.MarkerLockHolds(key, trace: false) ? Loc.Text("no tankbuster: holds in this game version")
 				: game == null ? Loc.Text("taken over: game version not readable, counts as a tankbuster")

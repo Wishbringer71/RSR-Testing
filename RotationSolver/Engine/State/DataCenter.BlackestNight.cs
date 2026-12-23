@@ -65,13 +65,57 @@ internal static partial class DataCenter
 	internal static bool IsFalsifiedTankbusterMarker(string path) => MarkerLockHolds(TankbusterMarkerKey(path));
 
 	/// <summary>
-	/// The entry of a marker in <see cref="OtherConfiguration.TankbusterMarkerWithoutHit"/>: the area and the path. One
+	/// The entry of a marker in <see cref="OtherConfiguration.TankbusterMarkerWithoutHit"/> and
+	/// <see cref="OtherConfiguration.TankbusterMarkerHits"/>: the area, the path and the boss of the moment (A1388: in 24 of
+	/// 64 pairs of area and path, one marker came before different tankbusters, mostly of different bosses). One
 	/// path serves many fights - `tank_lockon02k1` came before five different tankbusters on 23.10.2026 - and a fight in
 	/// which it announces no hit on the marked member would otherwise take it from all the others (A338, A340). An entry
 	/// of the path alone, from before, matches no area and is passed over: the marker counts as a tankbuster again until
 	/// a fight in the area shows otherwise.
 	/// </summary>
-	internal static string TankbusterMarkerKey(string path) => $"{TerritoryID}:{path.ToLowerInvariant()}";
+	internal static string TankbusterMarkerKey(string path)
+	{
+		var key = $"{TerritoryID}:{path.ToLowerInvariant()}";
+		return _markerBoss.Value is var boss && boss != 0 ? $"{key}{MarkerBossMark}{boss}" : key;
+	}
+
+	// Between the path and the name row of the boss in a marker's key; no path holds it.
+	internal const char MarkerBossMark = '@';
+
+	// The name row of the attackable enemy with the most maximum HP, 0 with none: whose fight the marker belongs to. Not the
+	// one who hits - a helper often does - and not the one attacking the marked member, whom nobody may be attacking.
+	private static readonly FrameCached<uint> _markerBoss = new(FindMarkerBoss);
+
+	private static uint FindMarkerBoss()
+	{
+		var name = 0u;
+		var most = 0u;
+		foreach (var hostile in AllHostileTargets)
+		{
+			if (hostile != null && hostile.IsValid() && !hostile.IsDead && hostile.MaxHp > most)
+			{
+				most = hostile.MaxHp;
+				name = hostile.NameId;
+			}
+		}
+
+		return name;
+	}
+
+	/// <summary>
+	/// What followed the marker of <paramref name="key"/>: the boss's own entry, else one without a boss from a file older
+	/// than A1388, which holds for every boss of the area until he has his own.
+	/// </summary>
+	internal static bool TryGetMarkerHit(string key, [System.Diagnostics.CodeAnalysis.NotNullWhen(true)] out TankbusterMarkerHit? hit)
+	{
+		if (OtherConfiguration.TankbusterMarkerHits.TryGetValue(key, out hit))
+		{
+			return true;
+		}
+
+		var mark = key.LastIndexOf(MarkerBossMark);
+		return mark > 0 && OtherConfiguration.TankbusterMarkerHits.TryGetValue(key[..mark], out hit);
+	}
 
 	public static bool IsHostileCastingAOE => _isHostileCastingAoe.Value;
 
