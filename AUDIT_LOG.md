@@ -41216,6 +41216,20 @@ Unterbrechen; Golden Tongue der Schleime (Stufe 2) und Guimauves (Stufe 9) ging 
   widerlegt durch „did nothing to the cast of“.
 - *Prüfgrad:* Wirktexte, Blatt, Mitschnitte, Compile, Prüfskripte; im Spiel nicht beobachtet.
 
+Nennt ein Stufenführer einen Zauber nur als Beispiel („such as“) und ist er nicht gelernt, wählte das Fenster einen Ersatz nach Element
+und Abklinggruppe: für den physischen Sofort-Füllzauber der Stufe 32 etwa Blutsauger (Magie, 2,0 s), mit dem beim Kreisen um Goldor
+kein Schaden fällt; ein anderer Betäubungszauber als Verwirrung (Stufe 12) galt als fehlend.
+- *Behoben:* Der Generator liest die Art des Punkts (Füllzauber, Betäubung, Heilung, physische Fähigkeiten) und sein Beispiel; der
+  Ersatz hat Element oder Schadensart, Abklinggruppe und, wo das Beispiel sofort wirkt, keine Wirkzeit. Eine unbekannte Art meldet der
+  Generator. Stand 0f5aaf1: 100 Punkte in 32 Stufen, keine unbekannte Art.
+- *Dabei behoben:* (1) Selbstzerstörung und Schlussstich waren als Füllzauber wählbar; nach Potenz je Zeit gewann Selbstzerstörung
+  gegen jeden feueranfälligen Gegner. (2) Die Punkte des Fensters standen seit A1306 englisch da, entgegen dessen Aussage „257 von 257
+  Sätzen“; jetzt in sechs Sprachen. (3) Deutsche Gegnernamen zeigten Beugungsmarken („recht[a] Klaue“), 9 von 62 der Maskerade; eine
+  Stelle (`EnemyNames`) für alle Fenster.
+- *Paketoberfläche:* `CarnivalePick.Text` ist ein `Phrase`.
+- *Prüfgrad:* Führer, Wirktexte und Blätter gelesen, Selbsttest des Generators, Compile, Prüfskripte; das Fenster im Spiel nicht
+  gesehen, die Übersetzungen ohne Muttersprachler.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

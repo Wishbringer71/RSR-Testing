@@ -12,7 +12,7 @@ Weg, auf dem ein Lauf sie bestätigt oder widerlegt. „Unbelegt“ heißt: Das 
 
 | Nr. | Vorgabe | prüfbares Kriterium | Konzeptstelle | Beleg | Messweg |
 |---|---|---|---|---|---|
-| M1 | Seine Frage (03.11.2026), ob ein Set vor dem Betreten so aus bekannten Zaubern optimiert werden kann, dass es die besten Gewinnchancen hat | Das Fenster nennt für die gewählte Stufe jeden Punkt der Führer und jeden Mechanik-, Schwäche- und Abdeckungspunkt mit dem gelernten Zauber, der ihn deckt, oder als fehlend; „Apply“ schreibt die Punkte nur auf seinen Klick und ersetzt keinen Zauber des Grundsets | „Satz je Stufe aus den Stufenführern“, „Zauber für die Mechanik aus dem Fließtext der Führer“, „Jeder Gegner braucht einen Zauber, der ihn trifft“, „Schwäche und Immunität der Stufe“, *Vor dem Kampf, der Satz der Stufe* | A627, A647, A762 | unbelegt; zwei Abweichungen stehen als Defekt (*Die Zauber im Spiel*, *Schreiben*) |
+| M1 | Seine Frage (03.11.2026), ob ein Set vor dem Betreten so aus bekannten Zaubern optimiert werden kann, dass es die besten Gewinnchancen hat | Das Fenster nennt für die gewählte Stufe jeden Punkt der Führer und jeden Mechanik-, Schwäche- und Abdeckungspunkt mit dem gelernten Zauber, der ihn deckt, oder als fehlend; „Apply“ schreibt die Punkte nur auf seinen Klick und ersetzt keinen Zauber des Grundsets | „Satz je Stufe aus den Stufenführern“, „Zauber für die Mechanik aus dem Fließtext der Führer“, „Jeder Gegner braucht einen Zauber, der ihn trifft“, „Schwäche und Immunität der Stufe“, *Vor dem Kampf, der Satz der Stufe* | A627, A647, A762 | unbelegt; eine Abweichung steht als Defekt (*Schreiben*) |
 | M2 | Sein Set bleibt seins (meine Ableitung, A510) | Ohne seinen Klick ändert RSR das Set im Masked Carnivale nicht | „Masked Carnivale: die Stufe und ihre Gegner“ | A510 | unbelegt |
 | M3 | „nutze alle gelernten spells optimal aus, suche synergieeffekte“ (03.11.2026; Konzept 01, „Anforderungen und tragende Annahmen“) | Gegen ein Ziel mit Schwäche geht der gelernte Füllzauber seiner Schwäche, wo er mehr Schaden je GCD bringt als Schallwelle; gegen ein immunes Ziel geht kein Zauber dieses Elements oder dieser Angriffsart | „Schwäche und Immunität der Stufe“, *Im Kampf* | A647 | Schwächefaktor über `OwnHitWatch` (*Messung*) |
 | M4 | keine eigene; der Text der Einstellung ist der Maßstab (`.claude/rules/archiv-todo.md`: Defekt ist, was vom Einstellungstext abweicht) | Eine Kontrollsperre greift nur gegen einen Gegner, den das Blatt als immun führt; die Immunitätssperre sperrt keine Unterbrechung gegen einen dafür anfälligen Gegner | „Die Kontrollfelder bedeuten Immunität“, „Schwäche und Immunität der Stufe“, *Im Kampf* | A762, A1127 | erste Hälfte unbelegt; zweite: „interrupt on an immune enemy“ im `DefenseTrace.log` (A1353) |
@@ -81,19 +81,32 @@ oder empfohlen nennt, und schreibt sie auf „Apply" ins aktive Set (A627).
   `AozActionTransient`.
 - *Die Zauber im Spiel:* Nummer → `AozActionTransient` (Spalte Number) → `AozAction.Action`; gelernt heißt, wie beim
   Verbesserer, freigeschaltet (`IsQuestUnlocked`) und auf der Stufe des Spielers verfügbar (`EnoughLevel`). Je Punkt
-  gilt der erste gelernte der genannten Zauber. Ist der erste Zauber eines Füllpunkts nicht gelernt – genannt als
-  Beispiel („such as") oder als Zauber einer Art wie in Stufe 6 („An AOE filler spell and a Lightning filler spell“,
-  dazu Electrogenesis) –, deckt ihn ein gelernter Zauber desselben Elements (`Action.Aspect`) und derselben
-  Abklinggruppe mit höchstens dessen Abklingzeit; eine Art („A Stun spell") deckt nur der genannte Zauber
-  (`BlueMageCarnivaleSet.Propose`, A627). Was keiner deckt, zeigt das Fenster als fehlend mit den Namen. *Defekt* (TODO,
-  „Masked Carnivale: Ersatz für ein Beispiel nur nach Element und Abklinggruppe“): Element 7 (ohne Element) tragen
-  physische und magische Zauber. Stufe 32 verlangt „Filler physical spell, such as Goblin Punch“, weil man beim Kreisen
-  um Goldor nur Sofortzauber wirkt; Blutsauger (Magie, 2,0 s Wirkzeit) gehört zur selben Gruppe 58 (xivapi v2, `Action`
-  11395 und 34563, 17.12.2026), deckt den Punkt, und beim Kreisen fällt kein Schaden. Stufe 12 verlangt „A Stun spell,
-  such as Faze“; ein anderer gelernter Stun gilt als fehlend. *Behebung:* Der Generator liest „physical“, „magic“ und
-  die Art des Punkts; ein Füllzauber deckt nur mit demselben Element, derselben Angriffsart (physisch oder magisch,
-  `AttackType`), derselben Abklinggruppe und höchstens derselben Wirkzeit, eine Art mit derselben Wirkung. Preis: Einen
-  Punkt, dessen Art der Generator nicht kennt, deckt nur der genannte Zauber.
+  gilt der erste gelernte der genannten Zauber. Ist keiner gelernt und nennt der Punkt eine Art, deckt ihn ein gelernter Zauber derselben Art
+  (*Ersatz derselben Art*). Was keiner deckt, zeigt das Fenster als fehlend mit den Namen.
+- *Ersatz derselben Art* (`BlueMageCarnivaleSet.StandIn`, A1354): Der Generator liest die Art des Punkts und den Zauber, der sie
+  zeigt – den ersten nach „such as“, sonst den ersten des Punkts. Ein Zauber, der ihn selbst außer Gefecht setzt
+  (Selbstzerstörung, Schlussstich), ist nie Ersatz.
+  - *Füllzauber* („filler“): Schaden im Wirktext, dieselbe Abklinggruppe, höchstens dieselbe Abklingzeit, dasselbe Element; ohne
+    Element auch dieselbe Schadensart (physisch oder magisch). Zeigt der Punkt einen Sofortzauber, muss der Ersatz einer
+    sein. Gewählt wird die meiste Potenz je Zeit, zuerst unter denen im Set.
+  - *Betäubung* („Stun spell“): der Betäubungszauber mit der längsten Betäubung.
+  - *Heilung* („healing spell“): ein Heilzauber ohne eigene Abklingzeit und ohne Schaden, mit der meisten Heilpotenz.
+  - *Physische Fähigkeiten* („physical OGCD“): jede gelernte, denn der Führer der Stufe 32 will so viele wie möglich.
+  - Eine Art, die der Generator nicht kennt, deckt nur ein genannter Zauber; er meldet sie beim Erzeugen. Am Stand 0f5aaf1 ist das
+    keine; „death spells“ (Stufe 5) steht ohne „such as“ und nennt 1000 Nadeln und Verhängnis selbst.
+  - *Im Kampf:* Stufe 32 verlangt „Filler physical spell, such as Goblin Punch“, weil man beim Kreisen um Goldor nur Sofortzauber
+    wirkt und er sich gegen Magie immun macht. Blutsauger (Magie, 2,0 s Wirkzeit) hat dieselbe Abklinggruppe und
+    dasselbe leere Element; als Ersatz fiele beim Kreisen kein Schaden. Jetzt meldet das Fenster Goblingruß als fehlend: Der
+    einzige andere physische Sofortzauber ist Spucksardine mit Potenz 10, und sie steht als eigener Punkt da. Stufe 12
+    verlangt eine Betäubung, etwa Verwirrung; ein gelernter Bombenwurf deckt sie. Stufe 28 nennt Heiligenstrahl oder
+    einen Feuer-Füllzauber; ohne beide Beispiele kommt jetzt ein Feuerzauber statt irgendeines Zaubers ohne Element.
+  - *Optionen:* (0) Nullvariante: nur Element und Abklinggruppe, mit den drei Fehlgriffen oben. (a) Nur genannte Zauber: Wer
+    Wasserkanone nicht hat, bekäme trotz gelernter Proteische Welle keinen Wasserzauber. (b) Je Stufe eine Handliste:
+    veraltet mit dem nächsten Zauber. (c) Gewählt: die Art aus dem Führer, der Ersatz aus Wirktext und Blatt.
+  - *Falsifikation:* *Kein Defekt, er hat alle Zauber:* Dann ändert sich nur bei den physischen Fähigkeiten etwas; das
+    Fenster ist für den da, dem welche fehlen. *Option falsch, der Ersatz ist schlechter als keiner:* Er steht mit dem Namen
+    des Vorbilds im Fenster und kommt nur auf seinen Klick ins Set. *Nichts ändert sich:* wenn der genannte Zauber gelernt
+    ist.
 - *Die Stufe:* der Eintrag, den die Einweisung gewählt hat (`AozContentData.SelectedContentIndex`, als Stufe Index + 1
   gelesen – ein Schluss), mit dem Namen der Stufe aus `ContentFinderCondition` (Inhaltstyp Masked Carnivale, nach Inhalt
   geordnet) in der Sprache des Clients, damit ein Fehlgriff neben dem Namen der Einweisung sichtbar ist; zwei Knöpfe
@@ -131,7 +144,7 @@ oder empfohlen nennt, und schreibt sie auf „Apply" ins aktive Set (A627).
   Mechanik- und Abdeckungspunkte, geschrieben nur auf seinen Klick. (C) Ohne Klick schreiben: verworfen, sein Set bleibt
   seins (M2).
 - *Abwägung im Kampf:* (B) stärkt: Jede Stufe beginnt mit den Zaubern, die der Führer nötig nennt, und das Fenster
-  nennt, was fehlt. Schwäche: zwei Abweichungen als Defekt (*Die Zauber im Spiel*, *Schreiben*). Chance: Ein neuer
+  nennt, was fehlt. Schwäche: eine Abweichung als Defekt (*Schreiben*). Chance: Ein neuer
   Führer kommt mit dem nächsten Lauf des Generators. Bedrohung: Der Führer veraltet (*Gegenthese 1*). (0) hängt an
   seinem Nachschlagen – übersieht er Eerie Soundwave, ist Stufe 26 nicht zu gewinnen (*Im Kampf*); (A) verfehlt die
   Mechanik; (C) nimmt ihm sein Set. Es überwiegt (B).

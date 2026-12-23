@@ -329,6 +329,9 @@ internal static class ActionTooltip
 	/// <summary>Whether the tooltip of <paramref name="actionId"/> says it interrupts its target (Flying Sardine).</summary>
 	public static bool InterruptsTarget(uint actionId) => Text(actionId).Contains("Interrupts target", StringComparison.Ordinal);
 
+	/// <summary>Whether the tooltip of <paramref name="actionId"/> says it takes the player down (Self-destruct, Final Sting).</summary>
+	public static bool IncapacitatesSelf(uint actionId) => Text(actionId).Contains("incapacitating self", StringComparison.Ordinal);
+
 	/// <summary>
 	/// Whether the tooltip of <paramref name="actionId"/> says it sets a crowd control Purify lifts on its target ("Additional
 	/// Effect: Stun", Bind, Heavy, Silence, Deep Freeze, or Miracle of Nature's "Forcibly transforms target") - which a

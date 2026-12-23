@@ -2747,5 +2747,21 @@
   "In a fight: on a pack attacking you, bosses not counted, Arm's Length goes for its Slow, delaying every attacker's swings and casts for fifteen seconds.\nNot when BossModReborn announces a knockback it must be kept for.\nIt waits while \"Hold mitigation in a pull until your health needs it\" keeps it back.": "実戦での動作：自分を攻撃している敵集団（ボスは数えない）にスロウを付けるため、アームズレングスを使います。攻撃してくる敵全員のオートアタックと詠唱を15秒間遅らせます。\nBossModRebornがノックバックを予告し、それに備えて残す必要があるときは使いません。\n「まとめ中、HPが減って必要になるまで防御バフを温存する」で温存している間は使いません。",
   "In a fight: Purify lifts every Bind at once, for its full MP cost.\nOff: only for your move command, or for an action you press that Bind blocks.": "実戦での動作：バインドを受けるたびに、MPを全額消費して浄化ですぐに解除します。\nオフ：移動コマンドを出したとき、またはバインド中に使えないアクションを自分で押したときだけ解除します。",
   "Enemy": "敵",
-  "In a fight: a spell is held back from an enemy immune to its element or attack type.\nAn interrupt still stops a cast, and a spell that deals no damage still goes out.\nOff: spells go at immune enemies too and deal nothing.": "戦闘中：属性または攻撃タイプに免疫を持つ敵には、その魔法を使いません。\n詠唱の中断は引き続き行い、ダメージのない魔法も使います。\nオフ：免疫のある敵にも魔法を使い、ダメージは入りません。"
+  "In a fight: a spell is held back from an enemy immune to its element or attack type.\nAn interrupt still stops a cast, and a spell that deals no damage still goes out.\nOff: spells go at immune enemies too and deal nothing.": "戦闘中：属性または攻撃タイプに免疫を持つ敵には、その魔法を使いません。\n詠唱の中断は引き続き行い、ダメージのない魔法も使います。\nオフ：免疫のある敵にも魔法を使い、ダメージは入りません。",
+  "{0} or {1}": "{0}または{1}",
+  "{0} (for {1})": "{0}（{1}の代わり）",
+  "not learned: {0}": "未習得：{0}",
+  " (an example; another of its kind does too)": "（一例。同種の魔法でも可）",
+  "not learned: a spell that hurts {0} (act {1}), immune to every damaging spell of the set": "未習得：{0}（第{1}幕）に効く魔法。セット内の攻撃魔法はすべて無効",
+  "{0} - hurts {1} (act {2}), immune to every damaging spell of the set": "{0} - {1}（第{2}幕）に有効。セット内の攻撃魔法はすべて無効",
+  "not learned: a spell of the element {0}, which {1} is weak to": "未習得：{0}属性の魔法。{1}の弱点",
+  "{0} - element {1}, which {2} is weak to": "{0} - {1}属性。{2}の弱点",
+  "{0} (act {1})": "{0}（第{1}幕）",
+  "fire": "火",
+  "ice": "氷",
+  "wind": "風",
+  "earth": "土",
+  "lightning": "雷",
+  "water": "水",
+  " - immune: {0}": " - 無効：{0}"
 }

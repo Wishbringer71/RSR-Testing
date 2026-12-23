@@ -1894,5 +1894,21 @@
   "In a fight: on a pack attacking you, bosses not counted, Arm's Length goes for its Slow, delaying every attacker's swings and casts for fifteen seconds.\nNot when BossModReborn announces a knockback it must be kept for.\nIt waits while \"Hold mitigation in a pull until your health needs it\" keeps it back.": "战斗中：面对攻击你的怪群（不计 Boss），为其减速效果使用亲疏自行，使所有攻击者的普攻和咏唱变慢，持续十五秒。\n如果 BossModReborn 预告了必须为其保留的击退，则不使用。\n在“拉怪时保留减伤，直到 HP 需要”保留期间会等待。",
   "In a fight: Purify lifts every Bind at once, for its full MP cost.\nOff: only for your move command, or for an action you press that Bind blocks.": "战斗中：每次受到束缚都会立即使用净化解除，并消耗其全部魔力。\n关闭：仅在你下达移动指令，或按下被束缚封锁的技能时才解除。",
   "Enemy": "敌人",
-  "In a fight: a spell is held back from an enemy immune to its element or attack type.\nAn interrupt still stops a cast, and a spell that deals no damage still goes out.\nOff: spells go at immune enemies too and deal nothing.": "战斗中：敌人免疫该魔法的属性或攻击类型时，不使用该魔法。\n打断仍会中止咏唱，不造成伤害的魔法也照常使用。\n关闭：对免疫的敌人也会使用魔法，但不造成伤害。"
+  "In a fight: a spell is held back from an enemy immune to its element or attack type.\nAn interrupt still stops a cast, and a spell that deals no damage still goes out.\nOff: spells go at immune enemies too and deal nothing.": "战斗中：敌人免疫该魔法的属性或攻击类型时，不使用该魔法。\n打断仍会中止咏唱，不造成伤害的魔法也照常使用。\n关闭：对免疫的敌人也会使用魔法，但不造成伤害。",
+  "{0} or {1}": "{0}或{1}",
+  "{0} (for {1})": "{0}（代替{1}）",
+  "not learned: {0}": "未习得：{0}",
+  " (an example; another of its kind does too)": "（仅为示例，同类的其他魔法也可以）",
+  "not learned: a spell that hurts {0} (act {1}), immune to every damaging spell of the set": "未习得：能伤害{0}（第{1}幕）的魔法，它免疫当前套组中的所有伤害魔法",
+  "{0} - hurts {1} (act {2}), immune to every damaging spell of the set": "{0} - 能伤害{1}（第{2}幕），它免疫当前套组中的所有伤害魔法",
+  "not learned: a spell of the element {0}, which {1} is weak to": "未习得：{0}属性魔法，{1}的弱点",
+  "{0} - element {1}, which {2} is weak to": "{0} - {1}属性，{2}的弱点",
+  "{0} (act {1})": "{0}（第{1}幕）",
+  "fire": "火",
+  "ice": "冰",
+  "wind": "风",
+  "earth": "土",
+  "lightning": "雷",
+  "water": "水",
+  " - immune: {0}": " - 免疫：{0}"
 }

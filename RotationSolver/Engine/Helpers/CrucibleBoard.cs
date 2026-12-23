@@ -3454,7 +3454,7 @@ internal static partial class CrucibleBoard
 	internal static string EnemyName(uint nameId)
 	{
 		return Service.GetSheet<Lumina.Excel.Sheets.BNpcName>()?.GetRowOrDefault(nameId) is { } row
-			? row.Singular.ExtractText()
+			? EnemyNames.Shown(row)
 			: $"#{nameId}";
 	}
 

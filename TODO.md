@@ -31,14 +31,6 @@ Wirkung im Kampf).
 
 ## Defekte
 
-### Masked Carnivale: Ersatz für ein Beispiel nur nach Element und Abklinggruppe · N
-
-Stufe 32: „Apply“ deckt den nötigen physischen Sofort-Füllzauber mit einem magischen oder einem mit Wirkzeit; beim
-Kreisen um Goldor fällt kein Schaden. Stufe 12: Ein gelernter Stun, der nicht Faze ist, gilt als fehlend.
-Ort: Deckung eines Punkts im Satz der Stufe.
-Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
-Konzept 22, „Satz je Stufe aus den Stufenführern“.
-
 ### Masked Carnivale: „Apply“ kann das Grundset ersetzen · N
 
 Bei vollem Set ersetzt „Apply“ von hinten jeden Zauber, den die Stufe nicht nennt, auch Heilung, Äther-Mimikry oder

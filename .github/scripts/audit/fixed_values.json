@@ -4094,6 +4094,26 @@
    "status": "exception",
    "loop": "A1353",
    "reason": "The number of the game's effect kind for a stopped cast, an identifier, not a size: 68 of 68 reports on casting enemies in 27 recordings carried 0x4C."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/EnemyNames.cs",
+   "code": "var article = gender switch { 1 => \"die\", 2 => \"das\", _ => \"der\" };",
+   "values": [
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1354",
+   "reason": "The German sheet's number for a noun's gender (0 masculine, 1 feminine, 2 neuter), an identifier, not a size; checked on nine names with their gender (2 for 'kämpferisch[a] System', xivapi v2, 23.12.2026)."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/EnemyNames.cs",
+   "code": "var ending = name.Contains(\"[t]\", StringComparison.Ordinal) ? \"e\" : gender switch { 1 => \"e\", 2 => \"es\", _ => \"er\" };",
+   "values": [
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1354",
+   "reason": "The German sheet's number for a noun's gender (0 masculine, 1 feminine, 2 neuter), an identifier, not a size; checked on nine names with their gender (2 for 'kämpferisch[a] System', xivapi v2, 23.12.2026)."
   }
  ]
 }

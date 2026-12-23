@@ -61,7 +61,7 @@ former text: in `BeastmasterRotation` `CrucibleRouteWhy`, `CrucibleRouteBasis`, 
 `CrucibleFeedNote`, `CrucibleGoalWhyNot`, `CrucibleTeamSizeNote`, `CrucibleTeamStatus` and the `out` parameter of
 `CanStartCrucibleBoard`; in the records `CrucibleRouteOption` (`Way`, `Outcome`), `CrucibleOfferVerdict` (`Verdict`),
 `CrucibleCampPick`, `CrucibleShopPick`, `CrucibleSellAdvice`, `CrucibleFeedPick` and `CrucibleTeamPick` (`Why`); in `BlueMageRotation`
-`CarnivaleStatus`.
+`CarnivaleStatus`, and `Text` of the record `CarnivalePick`.
 
 ### Added in RotationSolver: `CustomRotation.DamageWindowOpen`
 

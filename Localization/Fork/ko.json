@@ -2747,5 +2747,21 @@
   "In a fight: on a pack attacking you, bosses not counted, Arm's Length goes for its Slow, delaying every attacker's swings and casts for fifteen seconds.\nNot when BossModReborn announces a knockback it must be kept for.\nIt waits while \"Hold mitigation in a pull until your health needs it\" keeps it back.": "전투 중: 자신을 공격하는 적 무리(보스 제외)에게 둔화를 걸기 위해 거리 유지를 사용하여, 15초 동안 모든 공격자의 자동 공격과 시전을 늦춥니다.\nBossModReborn이 거리 유지를 남겨 두어야 할 넉백을 예고하면 사용하지 않습니다.\n\"몰이 중 HP가 떨어져 필요할 때까지 피해 감소 기술 아껴 두기\" 설정으로 아껴 두는 동안에는 기다립니다.",
   "In a fight: Purify lifts every Bind at once, for its full MP cost.\nOff: only for your move command, or for an action you press that Bind blocks.": "전투 중: 속박에 걸릴 때마다 MP를 전부 지불하고 정화로 즉시 해제합니다.\n끄면: 이동 명령을 내렸을 때나 속박 때문에 쓸 수 없는 기술을 직접 눌렀을 때만 해제합니다.",
   "Enemy": "적",
-  "In a fight: a spell is held back from an enemy immune to its element or attack type.\nAn interrupt still stops a cast, and a spell that deals no damage still goes out.\nOff: spells go at immune enemies too and deal nothing.": "전투 중: 속성이나 공격 유형에 면역인 적에게는 해당 마법을 사용하지 않습니다.\n시전 차단은 계속 사용하며, 피해가 없는 마법도 계속 사용합니다.\n끔: 면역인 적에게도 마법을 사용하며 피해를 주지 못합니다."
+  "In a fight: a spell is held back from an enemy immune to its element or attack type.\nAn interrupt still stops a cast, and a spell that deals no damage still goes out.\nOff: spells go at immune enemies too and deal nothing.": "전투 중: 속성이나 공격 유형에 면역인 적에게는 해당 마법을 사용하지 않습니다.\n시전 차단은 계속 사용하며, 피해가 없는 마법도 계속 사용합니다.\n끔: 면역인 적에게도 마법을 사용하며 피해를 주지 못합니다.",
+  "{0} or {1}": "{0} 또는 {1}",
+  "{0} (for {1})": "{0} ({1} 대신)",
+  "not learned: {0}": "미습득: {0}",
+  " (an example; another of its kind does too)": " (예시. 같은 종류의 다른 마법도 가능)",
+  "not learned: a spell that hurts {0} (act {1}), immune to every damaging spell of the set": "미습득: {0}({1}막)에게 통하는 마법. 세트의 모든 공격 마법에 면역",
+  "{0} - hurts {1} (act {2}), immune to every damaging spell of the set": "{0} - {1}({2}막)에게 통함. 세트의 모든 공격 마법에 면역",
+  "not learned: a spell of the element {0}, which {1} is weak to": "미습득: {0} 속성 마법. {1}의 약점",
+  "{0} - element {1}, which {2} is weak to": "{0} - {1} 속성. {2}의 약점",
+  "{0} (act {1})": "{0}({1}막)",
+  "fire": "불",
+  "ice": "얼음",
+  "wind": "바람",
+  "earth": "땅",
+  "lightning": "번개",
+  "water": "물",
+  " - immune: {0}": " - 면역: {0}"
 }

@@ -922,8 +922,13 @@ und an `DefenseTrace.log`. Das Fenster soll die Sprache des Spielers zeigen; das
 - *Namen aus dem Spiel*, die RSR englisch führt – Begleiter, Element, Status und Gegenstände aus Wirktexten –, stehen im
   Protokoll englisch und im Fenster so, wie der Client sie schreibt (`Phrase.Named`). Angebote des Ladens und die Boni
   der Wertung stehen in beiden, wie der Client sie nennt; die Vorhersagen lesen sie im Protokoll des deutschen Clients.
+- *Beugung deutscher Gegnernamen* (A1354): Das deutsche Blatt schreibt die Endung als Marke, „recht[a] Klaue“, und der Client
+  setzt sie im Satz ein. Die ersten 15.000 Namen tragen rund 5.000 solcher Marken (xivapi v2, 23.12.2026), in der Großen Maskerade 9 von 62.
+  Ein Fenster zeigt den ersten Fall: `[a]` wird nach dem Geschlecht des Blatts (`Pronoun`) zu „er“, „e“, „es“, hinter dem
+  Artikel zu „e“; `[t]` wird der Artikel, „Gogo der Mime“; `[p]` entfällt. Eine Stelle für alle Fenster: `EnemyNames.Shown`.
+  Andere Sprachen tragen solche Marken nicht; das Protokoll liest denselben Namen.
 - *Umfang:* Weg, Zelt, Futter, Schatz, Beute, Laden mit Verkäufen und Maßstab, Formation mit Größe, Ziel und Status,
-  Brettstart, Karneval-Status. Englisch bleiben darin die Gründe, mit denen BossModReborn eine Gattung verlangt, und
+  Brettstart, Karneval-Status und die Punkte des Karnevalfensters. Englisch bleiben darin die Gründe, mit denen BossModReborn eine Gattung verlangt, und
   Wirkungen eines Gegenstands, die RSR nicht wägt: Beide kommen als fertiger englischer Text
   an. Die Gründe für eine Aktion im Kampf stehen nur im Protokoll und bleiben Zeichenketten.
 - *Kosten:* Der Satz wird erst gebildet, wenn ihn jemand liest. Die Suche nach dem besten Einkauf bewertet viele

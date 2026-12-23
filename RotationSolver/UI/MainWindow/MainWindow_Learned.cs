@@ -413,7 +413,7 @@ public partial class MainWindow
 		var names = ECommons.DalamudServices.Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.BNpcName>();
 		foreach (var (kind, fights) in kinds)
 		{
-			var name = names?.GetRowOrDefault(kind) is { } row ? row.Singular.ExtractText() : string.Empty;
+			var name = names?.GetRowOrDefault(kind) is { } row ? EnemyNames.Shown(row) : string.Empty;
 			rows.Add([name.Length > 0 ? $"{name} ({kind})" : Loc.Text("name {0}", kind), fights.ToString()]);
 		}
 

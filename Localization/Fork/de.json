@@ -2747,5 +2747,21 @@
   "In a fight: on a pack attacking you, bosses not counted, Arm's Length goes for its Slow, delaying every attacker's swings and casts for fifteen seconds.\nNot when BossModReborn announces a knockback it must be kept for.\nIt waits while \"Hold mitigation in a pull until your health needs it\" keeps it back.": "Im Kampf: Greift dich ein Rudel an, Bosse nicht mitgezählt, kommt Abtausch wegen Gemach und verzögert fünfzehn Sekunden lang die Schläge und Casts jedes Angreifers.\nNicht, wenn BossModReborn einen Rückstoß ankündigt, für den es aufgehoben werden muss.\nWartet, solange „Schadensminderung im Pull zurückhalten, bis deine LP sie brauchen“ es zurückhält.",
   "In a fight: Purify lifts every Bind at once, for its full MP cost.\nOff: only for your move command, or for an action you press that Bind blocks.": "Im Kampf: Purifikation löst jede Fessel sofort, für ihre vollen MP-Kosten.\nAus: nur für deinen Bewegungsbefehl oder für eine von dir gedrückte Aktion, die Fessel sperrt.",
   "Enemy": "Gegner",
-  "In a fight: a spell is held back from an enemy immune to its element or attack type.\nAn interrupt still stops a cast, and a spell that deals no damage still goes out.\nOff: spells go at immune enemies too and deal nothing.": "Im Kampf: Ein Zauber bleibt aus gegen einen Gegner, der gegen sein Element oder seine Angriffsart immun ist.\nEine Unterbrechung stoppt weiter einen Zauber, und ein Zauber ohne Schaden geht weiter.\nAus: Zauber gehen auch auf immune Gegner und richten nichts an."
+  "In a fight: a spell is held back from an enemy immune to its element or attack type.\nAn interrupt still stops a cast, and a spell that deals no damage still goes out.\nOff: spells go at immune enemies too and deal nothing.": "Im Kampf: Ein Zauber bleibt aus gegen einen Gegner, der gegen sein Element oder seine Angriffsart immun ist.\nEine Unterbrechung stoppt weiter einen Zauber, und ein Zauber ohne Schaden geht weiter.\nAus: Zauber gehen auch auf immune Gegner und richten nichts an.",
+  "{0} or {1}": "{0} oder {1}",
+  "{0} (for {1})": "{0} (statt {1})",
+  "not learned: {0}": "nicht erlernt: {0}",
+  " (an example; another of its kind does too)": " (ein Beispiel; ein anderer dieser Art geht auch)",
+  "not learned: a spell that hurts {0} (act {1}), immune to every damaging spell of the set": "nicht erlernt: ein Zauber, der {0} (Akt {1}) verletzt – immun gegen jeden Schadenszauber des Sets",
+  "{0} - hurts {1} (act {2}), immune to every damaging spell of the set": "{0} – verletzt {1} (Akt {2}), immun gegen jeden Schadenszauber des Sets",
+  "not learned: a spell of the element {0}, which {1} is weak to": "nicht erlernt: ein Zauber des Elements {0}; Schwäche von {1}",
+  "{0} - element {1}, which {2} is weak to": "{0} – Element {1}, Schwäche von {2}",
+  "{0} (act {1})": "{0} (Akt {1})",
+  "fire": "Feuer",
+  "ice": "Eis",
+  "wind": "Wind",
+  "earth": "Erde",
+  "lightning": "Blitz",
+  "water": "Wasser",
+  " - immune: {0}": " – immun: {0}"
 }
