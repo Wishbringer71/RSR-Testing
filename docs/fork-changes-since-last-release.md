@@ -65,6 +65,9 @@ counts only when it outlasts every tankbuster being cast at you.
 - **White Mage:** in high-end duties, Afflatus Misery no longer waits for a buff window that will not come before the target dies.
 - **Scholar:** on a boss, Baneful Impaction waits for your party's raid buffs, at the latest until Chain Stratagem runs out. A damage over time keeps the buffs it was applied under.
 - **Sage:** Toxikon goes in place of Dyskrasia or Dosis wherever it deals more, which is on every pack of two or more. It used to be kept for movement only, and the Addersting your barriers earned went to waste. On a single target it goes with a full gauge while your own barrier stands.
+**Area heals stop when a debuff lets almost nothing through, now in Windurst too.** The HP Recovery Down of The Third
+Walk was not recognised, and several area heals went to members on whom 1 to 2 % arrived. RSR now reads every status that
+lowers the healing you receive; the first area heal measures it, the next ones count only what still arrives.
 
 ## White Mage
 

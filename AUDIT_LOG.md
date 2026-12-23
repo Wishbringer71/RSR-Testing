@@ -40682,6 +40682,17 @@ in keiner Sprache eingepflegt.
 - *Umfang:* jede Hilfe auf ein Tankbuster-Ziel, Heiler wie Tanks.
 - *Prüfgrad:* Wirkkette am Code, Compile, Prüfskripte; im Spiel nicht beobachtet.
 
+### A1315 · Geschwächte Heilung: „Heilung -“ aus Windurst wird erkannt (23.12.2026)
+
+- *Anlass:* TODO-Defekt. Die Regel aus A544 zählt bei einer Flächenheilung nur, was bei einem Mitglied unter einer
+  Heilsenkung ankommt. Den Status, an dem sie gefunden wurde (2852, „Healing effects received are reduced.“), traf ihr
+  Suchmuster nie: In Windurst gingen die Flächenheilungen weiter an Mitglieder, bei denen 1 bis 2 % ankamen.
+- *Behebung:* Das Muster liest die Aussage über die erhaltene Heilung, nicht einzelne Wörter. Gemessen an allen 5850
+  englischen Statustexten: 51 statt 43 Treffer; neu 2852, „Unheilbar“ (1488, 2398) und sieben weitere; Göttlicher Schleier
+  (726) und Notfalltaktik (792) fallen heraus, weil „reduc“ dort den Schaden meint.
+- *Wirkung:* Die erste Flächenheilung misst den Durchlass, die folgenden entfallen, wenn sie dort nichts schließen.
+- *Prüfgrad:* Muster an den Wirktexten ausgeführt, Compile, Prüfskripte; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

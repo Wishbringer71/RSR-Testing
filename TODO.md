@@ -96,13 +96,6 @@ Abklingzeit). Ort: `ChooseLastResort` mit `CheaperHealCover`, Gelehrter. Nächst
 (Weise Voraussicht als die günstigere, wenn Raffinesse sonst verfiele), dann Code. Konzept 07, „Die günstigere
 Sofortheilung je Heiler“.
 
-### Geschwächte Heilung: „Heilung -“ (2852) nicht erkannt · N
-
-Die Erkennungsmuster („HP recovery … reduced", „reducing HP recovery", „nullified") treffen den Wirktext von 2852
-(„Healing effects received are reduced.") nicht; die Flächenheilung zählt die Träger in Windurst weiter mit ihrem
-ganzen Defizit, die Behebung greift im Fall ihres eigenen Befunds nicht. Ort: Erkennung in `HealReduction`. Nächster
-Schritt: Muster nach dem Konzept, dann Code. Konzept 07, „Heilung, die nur geschwächt ankommt“.
-
 ### Heilabbruch: fremde Heilung, die den Übertritt nicht bewirkt · N
 
 Mit einem fremden HoT auf dem Ziel bricht ein Einzelheilzauber auch ab, wenn die Regeneration das Ziel über die Schwelle

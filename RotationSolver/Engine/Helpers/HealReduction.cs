@@ -1,4 +1,6 @@
-﻿using ECommons.DalamudServices;
+﻿using System.Text.RegularExpressions;
+
+using ECommons.DalamudServices;
 
 namespace RotationSolver.Engine.Helpers;
 
@@ -7,7 +9,7 @@ namespace RotationSolver.Engine.Helpers;
 /// and the deficit healing can still close on him (concept 07, "Heilung, die nur geschwächt ankommt", A544).
 /// </summary>
 /// <remarks>
-/// <para>The status sheet names over thirty such statuses ("HP recovery is reduced", "reducing HP recovery", "nullified"),
+/// <para>The status sheet names some fifty such statuses ("HP recovery is reduced", "Healing effects received are reduced"),
 /// most without a figure. Their figure is measured on the player's own area heals: what reached a bearer against the
 /// smallest of what the same heal brought, in the same set, to the members carrying none of them. Unmeasured, the full heal
 /// is assumed - healing as before.</para>
@@ -16,7 +18,7 @@ namespace RotationSolver.Engine.Helpers;
 /// to cast it. A single heal, the emergency heal and the critical class keep the true deficit - a member healing reaches
 /// less needs more of it, not later.</para>
 /// </remarks>
-internal static class HealReduction
+internal static partial class HealReduction
 {
 	private static HashSet<uint>? _reducing;
 	private static readonly Dictionary<uint, (double Sum, int Count)> _measured = [];
@@ -26,6 +28,14 @@ internal static class HealReduction
 
 	/// <summary>The statuses whose text says HP recovery is lowered or nullified, read once from the status sheet.</summary>
 	internal static HashSet<uint> ReducingStatuses => _reducing ??= BuildReducing();
+
+	// What a status says of the healing its bearer receives, in one sentence: "HP recovery via healing magic is reduced",
+	// "Healing effects received are reduced", "All HP restoration is nullified". Not the potency of the heals he casts
+	// ("potency of all HP restoration actions"), nor a sentence whose "reducing" is about damage (A1315).
+	[GeneratedRegex(@"(?:hp recovery|hp recovered|hp restoration(?! actions)|hp restored by|healing effects received)"
+		+ @"(?:(?! increased)[^.])*? (?:is|are) (?:reduced|nullified)|reducing hp recovery",
+		RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
+	private static partial Regex LowersHealingReceived();
 
 	private static HashSet<uint> BuildReducing()
 	{
@@ -46,9 +56,7 @@ internal static class HealReduction
 				continue;
 			}
 
-			var lower = text.ToLowerInvariant();
-			if (lower.Contains("hp recovery") && !lower.Contains("increased")
-				&& (lower.Contains("reduc") || lower.Contains("nullif")))
+			if (LowersHealingReceived().IsMatch(text))
 			{
 				_ = result.Add(row.RowId);
 			}
