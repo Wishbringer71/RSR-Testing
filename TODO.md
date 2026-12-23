@@ -538,14 +538,6 @@ Ort: Aufschub des Baus der Rotationen eines Jobs.
 Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
 Konzept 24, „Der erste Aufbau der Rotationen eines Jobs“.
 
-### Fehlertoleranz: Feldlesung über einen Nullzeiger außerhalb des try · N
-
-Liest ein Detour außerhalb des try ein Feld über einen Zeiger der Spielstruktur, der in einer Lage `null` ist, endet das
-Spiel mitten im Kampf; die Regel erlaubte das.
-Ort: Detours, Prüfmittel der Hook-Fangstellen.
-Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
-Konzept 24, „Fehlertoleranz: Code, den das Spiel aufruft“.
-
 ### ExceptionTrace: Kosten fremder Ausnahmen ungemessen · N
 
 Wirft ein fremdes Plugin je Bild, erhebt RSRs Melder je Bild einen Stapel; diese Framezeit sieht keine Kostenzeile.

@@ -507,12 +507,16 @@ wird je Stelle einmal je Sitzung geschrieben, ins Dalamud-Protokoll mit Stapel u
 „hook fault: <Stelle> …" (`HookFault.Report`); danach läuft das Spiel ohne RSRs Teil an dieser Stelle weiter. Über einen
 ungültigen Zeiger ungleich `null` hilft kein try (Klasse 2).
 
-*Offen, mit Preis* (TODO, „Fehlertoleranz: Feldlesung über einen Nullzeiger außerhalb des try“): Die Erlaubnis für
-Parameter deckt auch eine Feldlesung über einen Parameter, der auf eine Spielstruktur zeigt (`self->Feld`). Ist er in
-einer Lage `null`, wirft die Lesung eine `NullReferenceException` – derselbe Mechanismus wie bei Dalamuds Gettern
-(*Ausnahmen beim Lesen einer Figur*) –, sie verlässt den Detour, und das Spiel endet. Konstruktion: Eine Feldlesung über
-einen Zeiger der Spielstruktur steht im try oder hinter einer Prüfung auf `null` im selben Ausdruck, ausgenommen der
-Zeiger auf das eigene Objekt der Funktion, den das Spiel beim Aufruf übergibt. Preis: eine Prüfung je gelesenem Zeiger.
+*Lesen über einen Zeiger* (A1418): Ein Feld einer Spielstruktur, ein Element und ein dereferenzierter Zeiger stehen im try wie
+jeder Aufruf. Ist der Zeiger `null`, wirft die Lesung eine `NullReferenceException` – derselbe Mechanismus wie bei Dalamuds
+Gettern (*Ausnahmen beim Lesen einer Figur*) –, sie verließe den Detour, und das Spiel endete. Ausgenommen ist nur ein Feld des
+Objekts, auf dem das Spiel die Funktion aufruft, also des ersten Parameters: Wäre es `null`, scheiterte schon die
+Originalfunktion. Außerhalb eines try liest RSR nur zweimal `self->LastUsedActionSequence`, beide über dieses Objekt.
+
+*Der Originalaufruf im try* (A1418): Der Abfang eines eigenen Tastendrucks (`UseActionDetour`) reicht den Druck in sieben Lagen
+unverändert weiter. Jede verlässt dafür zuerst den try-Block; der eine Originalaufruf steht dahinter. Stünde er darin, finge RSR
+die Ausnahme eines anderen Plugins ab und riefe die Funktion noch einmal auf: Derselbe Tastendruck ginge zweimal an das Spiel.
+*Wahrscheinlichkeit:* gering; beobachtet ist kein Fall. *Preis:* sieben geänderte Zeilen in einer Datei von Upstream.
 
 *Ausnahmen beim Lesen einer Figur* (Klasse 4, im Schritt eines Frames): Dalamuds Getter einer Figur lesen die
 Spielstruktur ohne Prüfung. `StatusList` ist nie `null`; Dalamud legt die Liste um `GetStatusManager()` an und liest bei
@@ -544,7 +548,8 @@ Schnittstellen und Delegaten ist ohne Compiler unvollständig, und eine Lücke b
 in das try – doppelter Aufruf der Spielfunktion („Gewählt für Klasse 1“). (4) Rückbau: die Hooks des Forks entfernen –
 nimmt die Blickwache, die Zeitmessung der Aktionen und den Ausgleich der Bildrate.
 *Prüfmittel:* `check_hook_guards.py` (CI) findet die Detours an ihrer Anmeldung (`HookFrom…`, `[EzHook(…, nameof(…))]`),
-nicht an ihrem Namen; ein angemeldeter Detour ohne gefundenen Rumpf schlägt an. Selbsttest gegen konstruierte Fehler.
+nicht an ihrem Namen; ein angemeldeter Detour ohne gefundenen Rumpf schlägt an, ebenso eine Lesung über einen anderen Zeiger als
+das eigene Objekt außerhalb eines try und ein Originalaufruf in einem try, der jede Ausnahme fängt. Selbsttest gegen konstruierte Fehler.
 *Falsifikation.* Kein Defekt? Widerlegt: A793 und der ungeschützte Aufruf im Bild-Hook. Option falsch? Ein abgefangener
 Fehler lässt einen halben Zustand zurück – geprüft je Detour: die Blickrichtung stellt ein eigenes, geschütztes
 `finally` zurück, der Bildratenausgleich wird im `finally` beendet, die übrigen schreiben nur eigene Messungen.

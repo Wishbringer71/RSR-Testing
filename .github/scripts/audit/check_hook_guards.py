@@ -10,13 +10,13 @@ the one line that failed left the next one open: the action manager's frame deto
 fork change in any callee reaches the game through them.
 
 What may stand outside a guarded try in a detour body: the original call (`hook!.Original(...)`, `hook?.Original`),
-locals, parameters, literals, pointer field reads (`self->Field`), `return`. A field read through a null pointer does
-throw a NullReferenceException that leaves the detour; this check lets it pass (open defect, TODO "Fehlertoleranz:
-Feldlesung über einen Nullzeiger außerhalb des try", concept 24). Anything
-that runs code - a call, a constructor, a member or property access other than `.Original` - stands inside a `try`
-whose `catch` takes every exception (`catch`, `catch (Exception ...)`), or inside a `catch`. A `finally` is not
-guarded: what it runs gets a try of its own. The original call is left out of the try on purpose: inside it, an
-exception from another plugin's detour further down the chain would be caught and the call made a second time.
+locals, parameters, literals, a field of the object the game calls the function on (the first parameter,
+`self->Field`: null there would fail in the original function itself), `return`. Anything that runs code - a call, a
+constructor, a member or property access other than `.Original` - and any read through another pointer or an index,
+which throws when the pointer is null, stands inside a `try` whose `catch` takes every exception (`catch`,
+`catch (Exception ...)`), or inside a `catch`. A `finally` is not guarded: what it runs gets a try of its own. The
+original call stands outside such a try (A1418): inside it, an exception from another plugin's detour further down the
+chain would be caught and the call made a second time - the same key press sent to the game twice.
 
 Detours are found where they are registered - `HookFrom...<T>(..., Name)` and `[EzHook(..., nameof(Name))]` - not by
 their name; a registered detour whose body is not found fails the check, so a renamed method cannot drop out quietly.
@@ -42,6 +42,10 @@ KEYWORDS = {'if', 'while', 'for', 'foreach', 'switch', 'catch', 'using', 'lock',
 CALL = re.compile(r'(?<![\w.])(\w+)\s*(?:<[\w\s,<>?*]*>)?\s*\(')
 MEMBER = re.compile(r'(?:\?|!)?\.\s*(\w+)')
 NEW = re.compile(r'\bnew\b')
+ARROW = re.compile(r'(\w+|[)\]])\s*->')
+DEREFERENCE = re.compile(r'(?:[=(,!&|+\-{};?:]|\breturn)\s*\*\s*[\w(]')
+INDEX = re.compile(r'[\w)]\s*\[(?!\s*[\],])')
+ORIGINAL_CALL = re.compile(r'\.\s*Original\s*(?:!|\?)?\s*(?:\.\s*Invoke\s*)?\(')
 DECLARATION = re.compile(r'\s*(?:(?:public|private|internal|protected|static|unsafe|override|virtual|async|extern|sealed)\s+)*'
                          r'[\w<>\[\],.*?]+')
 
@@ -59,7 +63,8 @@ def detours(code):
 
 
 def body(code, name):
-    """(start, end) of the method body of `name` in stripped code: the braces, or `=> ...;`. None if not found."""
+    """(start, end, first parameter) of the method body of `name` in stripped code: the braces, or `=> ...;`. None if
+    not found."""
     for match in re.finditer(r'[\w>\]\*?]\s+' + re.escape(name) + r'\s*\(', code):
         line_start = code.rfind('\n', 0, match.start()) + 1
         if not DECLARATION.fullmatch(code[line_start:match.start() + 1]):
@@ -73,11 +78,13 @@ def body(code, name):
                 if depth == 0:
                     break
             i += 1
+        first = re.search(r'(\w+)\s*$', code[match.end():i].split(',')[0])
+        own = first.group(1) if first else ''
         rest = code[i + 1:]
         lead = len(rest) - len(rest.lstrip())
         start = i + 1 + lead
         if code.startswith('=>', start):
-            return start + 2, code.index(';', start) + 1
+            return start + 2, code.index(';', start) + 1, own
         if not code.startswith('{', start):
             continue
         depth, j = 0, start
@@ -87,7 +94,7 @@ def body(code, name):
             elif code[j] == '}':
                 depth -= 1
                 if depth == 0:
-                    return start + 1, j
+                    return start + 1, j, own
             j += 1
     return None
 
@@ -126,8 +133,9 @@ def guarded_spans(text):
     return guarded
 
 
-def offences(text):
-    """(offset, what) for code that runs outside a guarded try in a detour body."""
+def offences(text, own):
+    """(offset, what) for code that runs outside a guarded try in a detour body, and for an original call inside one;
+    `own` is the parameter that names the object the game calls the function on."""
     guarded = guarded_spans(text)
     def inside(position):
         return any(start <= position < end for start, end in guarded)
@@ -147,7 +155,19 @@ def offences(text):
     for match in NEW.finditer(text):
         if not inside(match.start()):
             found.append((match.start(), 'constructor'))
+    for match in ARROW.finditer(text):
+        if match.group(1) != own and not inside(match.start()):
+            found.append((match.start(), f'read through {match.group(1)}->'))
+    for match in list(DEREFERENCE.finditer(text)) + list(INDEX.finditer(text)):
+        if not inside(match.start()):
+            found.append((match.start(), 'read through a pointer or an index'))
     return found
+
+
+def caught_originals(text):
+    """Offsets of original calls inside a try that catches every exception, or inside a catch."""
+    guarded = guarded_spans(text)
+    return [m.start() for m in ORIGINAL_CALL.finditer(text) if any(start <= m.start() < end for start, end in guarded)]
 
 
 def check_text(raw, path='<text>'):
@@ -159,22 +179,25 @@ def check_text(raw, path='<text>'):
         if span is None:
             problems.append(f'{path}: detour {name} is registered, but its body was not found')
             continue
-        start, end = span
-        for offset, what in offences(code[start:end]):
+        start, end, own = span
+        for offset, what in offences(code[start:end], own):
             line = code.count('\n', 0, start + offset) + 1
             problems.append(f'{path}:{line}: {name}: {what} runs outside a try that catches every exception')
+        for offset in caught_originals(code[start:end]):
+            line = code.count('\n', 0, start + offset) + 1
+            problems.append(f'{path}:{line}: {name}: the original call stands inside a try that catches every exception')
     return problems
 
 
 def self_test():
     head = 'class C { void Init() { _h = Svc.Hook.HookFromAddress<D>(addr, MyDetour); }\n'
-    good = head + '''private bool MyDetour(int a, Foo* self)
+    good = head + '''private bool MyDetour(Foo* self, int a)
 {
     var prev = self->Seq;
     uint? facing = null;
     try { facing = Gaze.Prepare(a); } catch (Exception ex) { PluginLog.Warning($"x {ex}"); }
     bool result;
-    try { result = _h!.Original(a, self); }
+    try { result = _h!.Original(self, a); }
     finally { try { Gaze.Restore(facing); } catch { } }
     if (self->Seq == prev) { return result; }
     try { Tweak.Note(self->Seq); } catch (Exception ex) when (ex is not null) { Log(ex); }
@@ -183,6 +206,20 @@ def self_test():
     assert check_text(good) == [], check_text(good)
     native = head + 'private bool MyDetour(Foo* self) { var g = self->GetGroup(1); return _h!.Original(self); }}'
     assert any('GetGroup' in p for p in check_text(native)), 'a native method call can run other plugins\' detours'
+    other = head + 'private bool MyDetour(Foo* self, Bar* header) { var s = header->Sequence; return _h!.Original(self, header); }}'
+    assert any('header->' in p for p in check_text(other)), 'a read through another pointer can be null'
+    deep = head + 'private bool MyDetour(Foo* self) { var s = self->Inner->Value; return _h!.Original(self); }}'
+    assert any('Inner->' in p for p in check_text(deep)), 'a pointer held by the own object can be null'
+    star = head + 'private bool MyDetour(Foo* self, int* place) { var s = *place; return _h!.Original(self, place); }}'
+    assert any('pointer or an index' in p for p in check_text(star)), 'a dereference is a read too'
+    index = head + 'private bool MyDetour(Foo* self, int* list) { if (list[0] == 1) { return false; } return _h!.Original(self, list); }}'
+    assert any('pointer or an index' in p for p in check_text(index)), 'an element is a read too'
+    safe = head + 'private bool MyDetour(Foo* self, Bar* header) { int* p = null; int s = 0; try { s = header->Sequence; } catch { } return _h!.Original(self, header); }}'
+    assert check_text(safe) == [], check_text(safe)
+    caught = head + 'private bool MyDetour(int a) { try { if (Other(a)) { return _h.Original(a); } } catch (Exception ex) { Log(ex); } return _h!.Original(a); }}'
+    assert sum('original call' in p for p in check_text(caught)) == 1, 'an original call whose fault is caught runs twice'
+    asked = head + 'private bool MyDetour(int a) { try { if (_h?.Original != null) { goto pass; } } catch (Exception ex) { Log(ex); } pass: return _h!.Original(a); }}'
+    assert check_text(asked) == [], check_text(asked)
     unguarded = head + 'private bool MyDetour(int a) { Tweak.Start(a); return _h!.Original(a); }}'
     assert any('.Start' in p for p in check_text(unguarded)), 'a call before any try is found'
     in_finally = head + 'private bool MyDetour(int a) { try { return _h!.Original(a); } finally { Gaze.Restore(a); } }}'
@@ -202,8 +239,9 @@ def self_test():
     commented = head + 'private bool MyDetour(int a) { // Tweak.Start(a);\n var s = "Player.Available()"; return _h!.Original(a); }}'
     assert check_text(commented) == [], 'comments and strings are no code'
     print('self-test ok: calls, property reads and constructors outside a guarded try are found; a finally and a narrow '
-          'catch do not guard; the original call, pointer reads, comments and strings pass; EzHook registrations are '
-          'read; a registered detour without a body fails')
+          'catch do not guard; a read through a pointer other than the own object and an original call whose fault would '
+          'be caught are found; the original call outside, comments and strings pass; EzHook registrations are read; a '
+          'registered detour without a body fails')
 
 
 def main(argv):
@@ -224,7 +262,7 @@ def main(argv):
         print('\n'.join(problems))
         print(f'{len(problems)} place(s) where a fault would reach the game (concept 24, "Fehlertoleranz", A794)')
         return 1
-    print(f'ok: {count} hook detours run nothing but the original call outside a guarded try')
+    print(f'ok: {count} hook detours run nothing but the original call outside a guarded try, and that call never inside one')
     return 0
 
 

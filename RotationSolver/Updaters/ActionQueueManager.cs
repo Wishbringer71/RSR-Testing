@@ -112,6 +112,8 @@ namespace RotationSolver.Updaters
 				HookFault.Report("ActionQueueManager.UseAction: condition", ex);
 			}
 
+			// Concept 24, "Fehlertoleranz" (A1418): a press passed on leaves the try first. Inside it, another plugin's fault in
+			// the original call would be caught and the call made again - one key press, two actions.
 			if (intercept)
 			{
 				try
@@ -124,13 +126,13 @@ namespace RotationSolver.Updaters
 						{
 							if (adjustedActionId == RSCommands.CurrentAction.AdjustedID)
 							{
-								return _useActionHook.Original(actionManager, actionType, actionID, targetObjectID, param, useType, pvp, isGroundTarget);
+								goto passOn;
 							}
 						}
 
 						if (adjustedActionId == 7419 && _useActionHook?.Original != null)
 						{
-							return _useActionHook.Original(actionManager, actionType, actionID, targetObjectID, param, useType, pvp, isGroundTarget);
+							goto passOn;
 						}
 
 						if (ShouldInterceptAction(adjustedActionId))
@@ -146,7 +148,7 @@ namespace RotationSolver.Updaters
 							if (matchingAction is IBaseAction { Setting.SpecialType: SpecialActionType.GroundTargetMove }
 								&& _useActionHook?.Original != null)
 							{
-								return _useActionHook.Original(actionManager, actionType, actionID, targetObjectID, param, useType, pvp, isGroundTarget);
+								goto passOn;
 							}
 
 							if (matchingAction != null && !BlackListedInterceptActionsContains((ActionID)matchingAction.ID))
@@ -161,14 +163,14 @@ namespace RotationSolver.Updaters
 									{
 										if (Service.Config.InterceptPassing)
 										{
-											return _useActionHook.Original(actionManager, actionType, actionID, targetObjectID, param, useType, pvp, isGroundTarget);
+											goto passOn;
 										}
 									}
 									else if (!CanInterceptAction(matchingAction))
 									{
 										if (Service.Config.InterceptPassing)
 										{
-											return _useActionHook.Original(actionManager, actionType, actionID, targetObjectID, param, useType, pvp, isGroundTarget);
+											goto passOn;
 										}
 									}
 									else if (matchingAction is IBaseAction baseMovAction && baseMovAction.Setting.SpecialType == SpecialActionType.ObjectBasedMovement && Service.Config.BmrSafetyCheckIntercept)
@@ -188,7 +190,7 @@ namespace RotationSolver.Updaters
 										HandleInterceptedAction(matchingAction, actionID, pressedTarget);
 										if (Service.Config.InterceptPassing)
 										{
-											return _useActionHook.Original(actionManager, actionType, actionID, targetObjectID, param, useType, pvp, isGroundTarget);
+											goto passOn;
 										}
 										return false;
 									}
@@ -197,7 +199,7 @@ namespace RotationSolver.Updaters
 								{
 									if (_useActionHook?.Original != null)
 									{
-										return _useActionHook.Original(actionManager, actionType, actionID, targetObjectID, param, useType, pvp, isGroundTarget);
+										goto passOn;
 									}
 								}
 							}
@@ -210,6 +212,7 @@ namespace RotationSolver.Updaters
 				}
 			}
 
+		passOn:
 			if (_useActionHook?.Original != null)
 			{
 				return _useActionHook.Original(actionManager, actionType, actionID, targetObjectID, param, useType, pvp, isGroundTarget);

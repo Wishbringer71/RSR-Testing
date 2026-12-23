@@ -41984,6 +41984,27 @@ wieder voll; dazwischen liegt kein lesbarer Fall.
 
 **Prüfgrad:** Code gelesen, Mitschnitte. Unbelegt: wann die Abnutzung des Schlafs endet.
 
+**Frage:** Liest ein Detour außerhalb eines try über einen Zeiger, der `null` sein kann? Eine solche Lesung beendete das Spiel mitten
+im Kampf.
+
+**Befund:** Nein. Von den acht angemeldeten Detours liest nur `UseActionLocationDetour` außerhalb eines try, zweimal
+`self->LastUsedActionSequence`, beide über das eigene Objekt der Funktion. Die Prüfung hätte eine andere Lesung durchgelassen.
+
+**Nebenbefund:** `UseActionDetour` (Upstream) rief die Originalfunktion siebenmal in einem try auf, der jede Ausnahme fängt. Warf
+ein anderes Plugin dort, lief der Aufruf danach ein zweites Mal: ein Tastendruck, zwei Aktionen. Konzept 24 verlangt den Aufruf
+außerhalb; die Prüfung sah nicht danach.
+
+**Entscheidung:** (0) Nur das Konzept berichtigen: Die nächste Fork-Zeile öffnete die Klasse wieder. (1) Gebaut: Die Prüfung weist
+jede Lesung über einen anderen Zeiger als das eigene Objekt und jeden abgefangenen Originalaufruf ab; `UseActionDetour`
+verlässt den try-Block, bevor er weiterreicht. (2) Den Rumpf in eine eigene Funktion ziehen: dieselbe Wirkung, aber der ganze
+Block von Upstream wanderte.
+
+**Falsifikation:** Ohne Fehler eines anderen Plugins ändert sich nichts; jede der sieben Lagen erreicht denselben Aufruf mit denselben
+Argumenten. Gewollt: Es ist eine Absicherung.
+
+**Prüfgrad:** Selbsttest mit je einem Fall für beide Seiten; die Prüfung schlug am Stand davor siebenmal an; Compile. Im Spiel
+nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
