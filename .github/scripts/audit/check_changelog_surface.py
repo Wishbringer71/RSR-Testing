@@ -107,6 +107,12 @@ def counts(lines, i):
     return public and not sealed
 
 
+def as_declared(line):
+    """The line without `partial` on a type: splitting a type into files changes nothing a rotation can derive from."""
+    s = line.strip()
+    return s.replace("partial ", "", 1) if NAME_OF_TYPE.search(s) and "partial" in (modifiers(s) or []) else s
+
+
 def surface_changes(old_text, new_text, upstream_text, merged_text=None):
     """(sign, stripped line, name) for each surface line the fork added (+) or removed (-) in one file.
 
@@ -114,19 +120,19 @@ def surface_changes(old_text, new_text, upstream_text, merged_text=None):
     either carries is upstream's - upstream may have changed it again since the merge; a removed line is the fork's while
     the merged upstream state still has it."""
     old, new = old_text.splitlines(), new_text.splitlines()
-    merged = collections.Counter(l.strip() for l in (upstream_text if merged_text is None else merged_text).splitlines())
-    up = collections.Counter(l.strip() for l in upstream_text.splitlines()) | merged
-    old_count = collections.Counter(l.strip() for l in old)
-    new_count = collections.Counter(l.strip() for l in new)
+    merged = collections.Counter(as_declared(l) for l in (upstream_text if merged_text is None else merged_text).splitlines())
+    up = collections.Counter(as_declared(l) for l in upstream_text.splitlines()) | merged
+    old_count = collections.Counter(as_declared(l) for l in old)
+    new_count = collections.Counter(as_declared(l) for l in new)
     out = []
     for i, line in enumerate(new):
-        s = line.strip()
+        s = as_declared(line)
         if new_count[s] > old_count[s] and counts(new, i) and up[s] < new_count[s]:
             out.append(("+", s, declared_name(s)))
             new_count[s] -= 1
-    new_count = collections.Counter(l.strip() for l in new)
+    new_count = collections.Counter(as_declared(l) for l in new)
     for i, line in enumerate(old):
-        s = line.strip()
+        s = as_declared(line)
         if old_count[s] > new_count[s] and counts(old, i) and merged[s] >= old_count[s]:
             out.append(("-", s, declared_name(s)))
             old_count[s] -= 1
@@ -231,6 +237,14 @@ def self_test():
         errors.append("a line from the merged upstream state was counted as the fork's")
     if ("+", "Locked") not in {(c[0], c[2]) for c in surface_changes(old, newer, upstream, upstream)}:
         errors.append("a fork line in neither upstream state was not counted")
+    # A type split into files stays the same type; a type that is gone, or turned internal, is a removal.
+    whole = "namespace R;\n\npublic static class Queue\n{\n\tpublic static void Enable() { }\n}\n"
+    split = whole.replace("static class", "static partial class")
+    if surface_changes(whole, split, whole) or surface_changes(split, whole, split):
+        errors.append("a type split into files was counted as a change")
+    for gone in ("namespace R;\n", split.replace("public static partial class", "internal static partial class")):
+        if ("-", "Queue") not in {(c[0], c[2]) for c in surface_changes(whole, gone, whole)}:
+            errors.append("a removed public type was not counted")
     # A member moved to another file cancels out.
     moved = net([("-", "public static bool M => true;", "M"), ("+", "public static bool M => true;", "M")])
     if moved:

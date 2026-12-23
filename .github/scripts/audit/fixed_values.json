@@ -3449,16 +3449,6 @@
    "status": "exception",
    "loop": "A1291",
    "reason": "The middle of a rectangle; geometry, not a tunable."
-  },
-  {
-   "file": "RotationSolver/UI/SearchableConfigs/Searchable.cs",
-   "code": "internal static float GutterSize => 22f * Scale;",
-   "values": [
-    "22"
-   ],
-   "status": "exception",
-   "loop": "A1292",
-   "reason": "Upstream's width of the reset column of a settings row; the fork changed only its visibility, so the rotation options keep the same column."
   }
  ]
 }
