@@ -40837,6 +40837,17 @@ in keiner Sprache eingepflegt.
   „living dead: healing goes on, …“ mit dem Grund. Ab Werk ist die Option aus; dann steht nichts.
 - *Prüfgrad:* Messung an Mitschnitten, Wirkkette am Code, Compile, Prüfskripte; im Spiel nicht beobachtet.
 
+### A1325 · Living Dead: Der Vorlauf gibt frei, sobald ihn nichts mehr töten kann (23.12.2026)
+
+- *Anlass:* TODO, bei A1324 an derselben Stelle. Unter `HealthForDyingTanks` hielt die Rückhaltung bis zum Ablauf von
+  Living Dead, auch wenn ihn niemand mehr angriff; danach stand er bis zu zwei GCDs sterblich und ungeheilt.
+- *Behebung:* In den letzten zwei GCDs hält sie unter der Schwelle nur noch, solange ein Gegner ihn angreift, eine Fläche
+  gewirkt wird oder BossModReborn eine vor dem Ablauf ansagt (`StatusHelper.DeathStillLikely`).
+- *Verworfen:* ohne Bedingung freizugeben; an der Schadensrate zu messen (Lücke zwischen zwei Autoangriffen).
+- *Gegenthese:* Greift ihn danach wieder jemand an, ist der Auslöser weggeheilt; er steht dann mit mehr LP da.
+- *Prüfgrad:* Wirkkette am Code, Compile, Prüfskripte; nur mit „Withhold healing under Living Dead“ an, im Spiel nicht
+  beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

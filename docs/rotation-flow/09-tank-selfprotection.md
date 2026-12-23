@@ -97,7 +97,7 @@ geprüft, nicht im Spiel beobachtet; „Modell“: gegen ein Modell der Regel, n
 
 | # | Vorgabe | prüfbares Kriterium | Ort | Beleg | Messweg |
 |---|---|---|---|---|---|
-| L1 | Stufe 1 vor Stufe 2 (Rangordnung) | mit `WithholdHealingForLivingDead` an keine Heilung des Trägers im Todesfenster; es endet zwei GCDs vor Ablauf, außer der Träger steht auf oder unter `HealthForDyingTanks` | „Living Dead ist ein Zeitproblem, kein Zustandsproblem“; „Die Living-Dead-Rückhaltung“ | Fallmatrix, statisch | keiner |
+| L1 | Stufe 1 vor Stufe 2 (Rangordnung) | mit `WithholdHealingForLivingDead` an keine Heilung des Trägers im Todesfenster; es endet zwei GCDs vor Ablauf, außer der Träger steht auf oder unter `HealthForDyingTanks` und ihn greift noch jemand an oder eine Fläche kommt (A1325) | „Living Dead ist ein Zeitproblem, kein Zustandsproblem“; „Die Living-Dead-Rückhaltung“ | Fallmatrix, statisch | keiner |
 | L2 | Wer die Heilmenge für Phase 2 nicht aufbringen kann, darf den Weg über den Tod nicht einschlagen (Rangordnung) | Fall 1b: ohne gesicherte Heilkapazität keine Rückhaltung | „Lagen und richtige Handlung“, Fall 1b; „Die Living-Dead-Rückhaltung“, *Fall 1b* | Messung an drei Walking Dead, statisch (A1324) | Zeile „living dead: healing goes on“ mit Grund |
 | L3 | Walking Dead: am Anfang nur leicht mit einem HoT unterstützen, voll erst, wenn der Timer ausläuft oder er es nicht schafft (seine Vorgabe, 25.09.2026) | solange `WalkingDeadCarriedBySelfHeal` gilt, nimmt ihn keine Heilaktion ohne HoT als Ziel; volle Unterstützung bei einem der fünf Auslöser | „Phase 2: Walking Dead“ | Wirktext 3638; statisch | keiner |
 | L4 | Mit der Option aus wird der Träger geheilt wie ein Ungeschützter (A306) | `IsUnprotectedForHealing` zählt Living Dead mit der Option aus nicht als Schutz | „Die Living-Dead-Rückhaltung“, „Der Hebel ist die Option, nicht der Grenzwert“ | statisch | keiner |
@@ -2628,16 +2628,17 @@ einen gewöhnlichen GCD der eigenen Art rechnet, `ActionManagerHelper.GetDefault
 verkürzen Schnelligkeit und Zaubertempo den Vorlauf mit. Gegen die zehn Sekunden von Living Dead (`ActionId.resx`,
 Aktion 3638) ist es rund die halbe Phase.
 
-**Der Vorlauf greift unter `HealthForDyingTanks` nicht** (Fall 1e; Regel und Grund unter
+**Der Vorlauf greift unter `HealthForDyingTanks` nicht, solange der Tod noch kommen kann** (Fall 1e; Regel und Grund unter
 „Living Dead ist ein Zeitproblem, kein Zustandsproblem“).
 
-**Preis unter der Linie:** Unter `HealthForDyingTanks` gibt es keinen Vorlauf. Kommt der Tod doch nicht – etwa weil der
-Schadensstrom vor dem Ablauf abreißt –, beginnt die Heilung erst mit dem Ablauf und landet bis zu zwei GCDs später; so
-lange steht der Träger auf höchstens `HealthForDyingTanks`, sterblich und ungeheilt. Getragen wird der Preis, weil der
-Vorlauf darüber den Auslöser wegheilen würde (Fall 1e; *Offen, mit Preis*, TODO,
-„Living Dead unter der Sterbe-Schwelle: Freigabe, wenn der Schadensstrom abreißt“: Konstruktion: greift kein Gegner ihn
-mehr an oder ist keiner anvisierbar, gibt der Vorlauf auch unter der Linie frei; Preis: setzt der Strom im Vorlauf
-wieder ein, ist der Auslöser weggeheilt).
+**Unter der Linie gibt der Vorlauf frei, sobald ihn nichts mehr töten kann** (A1325): Greift ihn kein Gegner mehr an und
+kommt keine Fläche, ist der Tod nicht zu erwarten, und die Heilung beginnt im Vorlauf wie über der Linie; sonst begänne
+sie erst mit dem Ablauf, landete bis zu zwei GCDs später, und so lange stünde er auf höchstens `HealthForDyingTanks`,
+sterblich und ungeheilt. Eine Fläche zählt, wenn ein Gegner sie wirkt oder BossModReborn sie vor dem Ablauf ansagt. Steht
+kein Gegner mehr in seiner Reichweite, endet die Rückhaltung schon vorher (Fall 1b). *Preis:* Greift ihn im Vorlauf wieder
+jemand an, ist der Auslöser weggeheilt; er hat dann volle LP statt Walking Dead. *Verworfen:* ohne Bedingung im Vorlauf
+freizugeben – das heilte den Auslöser weg, während er kommt (Fall 1e); an der Schadensrate der letzten Sekunden zu messen
+– ein Angriff alle drei Sekunden liest sich zwischen zwei Treffern als Ende.
 
 Ein kürzerer Vorlauf senkt den Preis weiter, lässt die Heilung aber nach Ablauf landen,
 wenn der Tank bereits ungeschützt ist. Eine Fähigkeit ohne Wirkzeit würde beides lösen

@@ -725,7 +725,7 @@ internal static class TankSwapWatch
 		return count == 1 ? only : null;
 	}
 
-	private static bool AnyAttacking(IBattleChara holder)
+	internal static bool AnyAttacking(IBattleChara holder)
 	{
 		foreach (var hostile in DataCenter.AllHostileTargets)
 		{

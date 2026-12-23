@@ -927,14 +927,6 @@ Ort: `ObjectHelper.CanProvoke`, `CanBeHealed`.
 Nächster Schritt: Rettung an `WithholdHealingForLivingDead` binden; dann Code.
 Konzept 09, „Die Living-Dead-Rückhaltung“.
 
-### Living Dead unter der Sterbe-Schwelle: Freigabe, wenn der Schadensstrom abreißt · N
-
-Reißt der Schaden unter `HealthForDyingTanks` vor dem Ablauf von Living Dead ab, steht der Träger nach dem Ablauf bis
-zu zwei GCDs sterblich und ungeheilt.
-Ort: Living-Dead-Rückhaltung, Vorlauf.
-Nächster Schritt: Freigabe ohne angreifenden Gegner; dann Code.
-Konzept 09, „Grenzen der Living-Dead-Regel“.
-
 ### Spontaneität für die Wiederbelebung, während ein Mitglied kritisch ist · N
 
 Fällt Spontaneität für die Wiederbelebung, halten die Heiler ihre Heil-GCDs zurück, auch wenn ein Mitglied in der

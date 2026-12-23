@@ -213,7 +213,7 @@ public static partial class StatusHelper
 	public static bool InDeathTriggerWindow(this IBattleChara battleChara)
 	{
 		return battleChara.HasStatus(false, DeathTriggeredStatus)
-			&& (DeathStillLikely(battleChara.GetHealthRatio())
+			&& (DeathStillLikely(battleChara, battleChara.GetHealthRatio())
 				|| !battleChara.WillStatusEndGCD(DeathTriggerLeadGCDs, 0, false, DeathTriggeredStatus));
 	}
 
@@ -221,7 +221,7 @@ public static partial class StatusHelper
 	public static bool PlayerInDeathTriggerWindow()
 	{
 		return PlayerHasStatus(false, DeathTriggeredStatus)
-			&& (DeathStillLikely(ObjectHelper.GetPlayerHealthRatio())
+			&& ((Player.Object is { } player && DeathStillLikely(player, ObjectHelper.GetPlayerHealthRatio()))
 				|| !PlayerWillStatusEndGCD(DeathTriggerLeadGCDs, 0, false, DeathTriggeredStatus));
 	}
 

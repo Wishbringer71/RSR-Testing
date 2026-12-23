@@ -214,9 +214,16 @@ public static partial class StatusHelper
 	/// and the bearer is an ordinary heal target again. What he cannot do is be healed over the
 	/// threshold while the trigger is still reachable.
 	/// </summary>
-	private static bool DeathStillLikely(float healthRatio)
+	/// <remarks>
+	/// Below that value the lead time still releases once nothing can bring the zero any more (concept 09, "Grenzen der
+	/// Living-Dead-Regel", A1325): no enemy attacks him, none casts at the party's area, and BossModReborn announces no
+	/// raidwide before Living Dead ends. Held on, the heal would start with the lapse and land up to two GCDs later.
+	/// </remarks>
+	private static bool DeathStillLikely(IBattleChara bearer, float healthRatio)
 	{
-		return Service.Config != null && healthRatio <= Service.Config.HealthForDyingTanks;
+		return Service.Config != null && healthRatio <= Service.Config.HealthForDyingTanks
+			&& (TankSwapWatch.AnyAttacking(bearer) || DataCenter.IsHostileCastingAOE
+				|| DataCenter.BMRNextRaidwideIn <= bearer.StatusTime(false, DeathTriggeredStatus));
 	}
 
 	private static HashSet<uint>? _amnesiaIds;
