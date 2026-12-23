@@ -4234,6 +4234,36 @@
    "status": "exception",
    "loop": "A1411",
    "reason": "the notation of the omen names: an angle is padded to three digits or has no leading zero, a drawing number is padded to two"
+  },
+  {
+   "file": "RotationSolver/Engine/Actions/ActionTargetInfo.Cone.cs",
+   "code": "ActionID.QuickNockPvE or ActionID.LadonsbitePvE or ActionID.FlamethrowerPvE => MathF.PI / 4,",
+   "values": [
+    "4"
+   ],
+   "status": "exception",
+   "loop": "A1412",
+   "reason": "no sheet and no action text gives the width of a player cone; 265 enemies hit in 30 logs, one beyond 45 degrees; BossMod e1da3f58 uses 45"
+  },
+  {
+   "file": "RotationSolver/Engine/Actions/ActionTargetInfo.Cone.cs",
+   "code": "or ActionID.LemuresScythePvE => MathF.PI / 2,",
+   "values": [
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1412",
+   "reason": "no sheet and no action text gives the width of a player cone; 9 of 87 enemies hit stood beyond 60 degrees; BossMod e1da3f58 uses 90"
+  },
+  {
+   "file": "RotationSolver/Engine/Actions/ActionTargetInfo.Cone.cs",
+   "code": "_ => MathF.PI / 3,",
+   "values": [
+    "3"
+   ],
+   "status": "exception",
+   "loop": "A1412",
+   "reason": "no sheet and no action text gives the width of a player cone; Machinist cones: 15 of 778 enemies hit beyond 45 degrees, 5 beyond 60; BossMod e1da3f58 uses 60"
   }
  ]
 }

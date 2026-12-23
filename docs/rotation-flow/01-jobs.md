@@ -1248,8 +1248,8 @@ hält RSR nach Konzept 03, „Kanäle halten, solange sie nützen“.
   Ladung bereit ist“), und vor dem Kanal stehen die großen Abklingzeiten, in deren Weaves die sechs Ladungen vom
   Kampfbeginn fallen. Nach dem letzten Einsatz fehlen je Aktion mindestens 60 s bis zur vollen Zahl, der Kanal dauert 10.
   Während des Kanals wartet auch Automaton Queen; Batterie verfällt dabei nicht, weil der Kanal keine einbringt.
-- *Grenzen, bewusst hingenommen:* Der Halbwinkel des Kegels ist der, den die Zielwahl für alle Kegel nimmt (60°); das
-  Spiel nennt ihn nicht. Auf zwei Gegnern mit nutzbarer Leiste ist der Gewinn null – die Regel tauscht dort Gleiches
+- *Grenzen, bewusst hingenommen:* Der Kegel zählt mit 90° (Konzept 03, „Der Winkel eines Kegels“), belegt nur durch
+  BossMod; das Spiel nennt ihn nicht. Auf zwei Gegnern mit nutzbarer Leiste ist der Gewinn null – die Regel tauscht dort Gleiches
   gegen Gleiches und gewinnt erst, wo die Leiste verfiele oder mehr Gegner stehen.
 - *Verworfen* (A380): die 11 s des Guides, weil er sie nicht herleitet und das Spiel die Dauer im Wirktext nennt; eine
   Sperre für alle Kanäle aus derselben Erkennung, weil Meditate, Improvisation, Passage of Arms und Collective

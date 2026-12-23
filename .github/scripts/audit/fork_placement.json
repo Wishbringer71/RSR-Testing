@@ -66,14 +66,6 @@
    "member": "private readonly bool HitsUntouchable(IBattleChara centre)"
   },
   {
-   "file": "RotationSolver/Engine/Actions/ActionTargetInfo.Scoring.cs",
-   "member": "private static bool InFacingCone(Vector3 faceVec, Vector3 toTargetUnit)"
-  },
-  {
-   "file": "RotationSolver/Engine/Actions/ActionTargetInfo.Scoring.cs",
-   "member": "internal static bool HostileInFacingCone(float range)"
-  },
-  {
    "file": "RotationSolver/Engine/Actions/BaseItem.cs",
    "member": "private unsafe bool UseItem()"
   },

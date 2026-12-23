@@ -160,7 +160,7 @@ internal static partial class DataCenter
 			}
 
 			var range = Service.GetSheet<Action>().GetRowOrDefault((uint)action)?.EffectRange ?? 0;
-			kept |= !needsEnemyBefore || ActionTargetInfo.HostileInFacingCone(range);
+			kept |= !needsEnemyBefore || ActionTargetInfo.HostileInFacingCone((uint)action, range);
 		}
 
 		return kept;

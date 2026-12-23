@@ -41878,6 +41878,29 @@ Dort fehlten Selbstschutz, Flächenabwehr, Heilung vor dem Treffer und die Sperr
 
 **Prüfgrad:** Abgleich mit Modulcode, Compile, Prüfskripte. Im Spiel nicht beobachtet.
 
+**Frage:** Treffen alle eigenen Kegel 120°, wie die Zielwahl sie zählt?
+
+**Messung** (30 ACT-Mitschnitte, 23.12.2026; nur Einsätze, bei denen die Figur zum Hauptziel sah; Winkel zum Hauptziel
+abzüglich des Trefferkreises aus Modell und Größe des Gegners): Quick Nock und Ladonsbite 265 Getroffene, einer weiter als
+45° (51°), der nächste bei 44°. Vier Kegel des Maschinisten 778 Getroffene, 15 weiter als 45°, 5 weiter als 60°. Fünf
+Kegel des Schnitters 87 Getroffene, 16 weiter als 45°, 9 weiter als 60°. Übrige Jobs 72 Getroffene ohne Widerspruch zu 60°.
+
+**Quellen:** BossMod e1da3f58 (06.12.2026, Autorotation): Barde 45°, Schnitter 90°, sonst 60°, Flamethrower 45°. Forenbeitrag
+im offiziellen Forum (Dezember 2021, über ein Abrufwerkzeug gelesen): Grim Swathe und Guillotine 180°. Kein Blatt führt den
+Winkel.
+
+**Behoben:** `ConeHalfAngle` je Aktion, eine Geometrie `InCone` für Zielwahl, Blickrichtung und laufende Kanäle; der
+Trefferkreis zählt jetzt auch bei Kegeln ohne Ziel mit.
+
+**Wirkung:** Der Barde nimmt die Fläche nicht mehr auf zwei Gegner, von denen sie einen trifft; der Schnitter zählt
+seitliche Gegner mit und hält die Fläche zurück, wo sie einen träfe, der noch nicht kämpft oder nicht getroffen werden darf.
+
+**Unbelegt:** Dokumori und die PvP-Fassungen (bleiben bei 120°); Flamethrower nur durch BossMod.
+
+**Prüfgrad:** Messung an Mitschnitten, Compile, Prüfskripte. Im Spiel nicht beobachtet; die Treffer eines Kegels stehen
+nicht in der Spur, eine Vorhersage dort ist deshalb nicht ablesbar. Im nächsten Mitschnitt zeigt dieselbe Messung, ob der
+Barde mit Quick Nock oder Ladonsbite seltener nur einen Gegner trifft.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

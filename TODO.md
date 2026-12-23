@@ -205,12 +205,6 @@ Mit RSR aus und automatischem Start aus baut niemand die Gegnerliste; der Beastm
 Belegung des letzten Kampfes in den Bosskampf. Nächster Schritt: Loop, ob `UpdateServices` die Liste für einen Dienst,
 der sie braucht, selbst bauen lässt. Konzept 03, „Vierte Invariante“.
 
-### Kegel: Halbwinkel 60° für alle Kegel ungeprüft · N
-
-Ist ein Kegel enger oder weiter als 120°, zählt RSR falsch und wählt Fläche oder Einzelziel zur falschen Zeit.
-Nächster Schritt: Winkel je Aktion an Blättern und Werkzeugquellen (BossMod) erheben. Konzept 03, C3, „Die Gestalt der
-Zählung im Zielsystem“.
-
 ### Tinktur: laufende Extreme-Prüfung ohne High-End-Kennzeichen · N
 
 Mit „nur High-End“ (ab Werk) trinkt RSR in der laufenden Extreme-Prüfung keine Tinktur, obwohl sie angleicht und die

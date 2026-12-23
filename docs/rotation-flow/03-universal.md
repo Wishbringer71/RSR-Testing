@@ -742,8 +742,8 @@ vergleicht die Potenzen aus den Tooltips. Für einen Angriff zählt dabei nur ei
 Wie Samurai, Dunkelritter und Monk zählen und wo die Zählung des Monk von der Regel abweicht, steht bei ihnen in Konzept
 01 („SAM“, „DRK“, „MNK“). Viper und Blaumagier zählen nicht selbst (nur „ein Gegner in Reichweite").
 
-**Die Gestalt der Zählung im Zielsystem:** Ein Kreis zählt um das Ziel, ein Kegel vom Spieler zum Ziel hin (Halbwinkel
-60° für alle Kegel), eine Linie mit Ziel vom Spieler zum Ziel hin, so breit wie ihr `XAxisModifier` – der
+**Die Gestalt der Zählung im Zielsystem:** Ein Kreis zählt um das Ziel, ein Kegel vom Spieler zum Ziel hin (Winkel
+je Aktion, unten), eine Linie mit Ziel vom Spieler zum Ziel hin, so breit wie ihr `XAxisModifier` – der
 Einsatz dreht den Spieler zum Ziel, und BossMods Autorotation misst sie ebenso (A399). Eine Gestalt ohne Ziel, die der
 Spieler vor sich wirft (Reichweite 0: Flamethrower, Surpanakha, Apokalypsis), zählt in seiner Blickrichtung. Betroffen
 von der Linie ist jede Aktion mit `CastType` 4 und einer Reichweite über 0, bei allen Jobs; Beispiele (Aktionsblatt,
@@ -751,10 +751,40 @@ xivapi v2, 16.12.2026): Doom Spike, Sonic Thrust und Coerthan Torment (Dragoon),
 (Barde), Shadowbringer und Disesteem (Dunkelritter), Enlightenment (Monk), Pneuma (Weiser). Mit gleicher AoE-Zahl nimmt
 die Zielwahl das Ziel, dessen Linie die meisten trifft.
 
-*Offen, Kegel* (TODO, „Kegel: Halbwinkel 60° für alle Kegel ungeprüft“): Die 60° sind eine feste Zahl ohne Herleitung.
-Der Job-Guide nennt keinen Winkel („in a cone before you“, Fuga, 16.12.2026); ob ein Blatt oder eine Werkzeugquelle
-(BossMod) ihn je Aktion führt, ist nicht gesucht. Ist ein Kegel enger, zählt RSR Gegner mit, die er nicht trifft, und
-wählt die Fläche auf zu wenigen; ist er weiter, bleibt es zu lang beim Einzelziel.
+**Der Winkel eines Kegels** (A1412) ist die Breite, in der die Aktion trifft: 90° bei Quick Nock, Ladonsbite und
+Flamethrower, 180° bei Grim Swathe, Guillotine, Executioner's Guillotine, Grim Reaping und Lemure's Scythe, 120° bei
+allen übrigen. Der Trefferkreis des Gegners zählt mit: Steht sein Mittelpunkt daneben, trifft der Kegel ihn, sobald er
+in ihn hineinragt.
+
+*Beleg:* Kein Blatt führt den Winkel (die Spalte Omen ist bei eigenen Aktionen leer), und der Job-Guide nennt ihn nicht.
+Gemessen ist er an 30 ACT-Mitschnitten (23.12.2026): der Winkel zwischen Hauptziel und jedem weiteren Getroffenen, abzüglich
+des Trefferkreises (Radius des Modells mal Größe des Gegners), nur Einsätze, bei denen die Figur zum Hauptziel sah.
+
+| Aktionen | Getroffene | davon weiter als 45° | weiter als 60° | BossMod, Halbwinkel |
+|---|---|---|---|---|
+| Quick Nock, Ladonsbite | 265 | 1 (51°; der nächste bei 44°) | 0 | 45° (zwei Rotationen) |
+| Spread Shot, Scattergun, Auto Crossbow, Bioblaster | 778 | 15 | 5 | 60° (in einer Rotation auch 45°) |
+| fünf Kegel des Schnitters | 87 | 16 | 9 | 90° (zwei Rotationen) |
+
+Ein Forenbeitrag aus dem Dezember 2021 nennt für Grim Swathe und Guillotine ebenfalls 180°. BossMod (e1da3f58,
+06.12.2026) rechnet Tänzer, Samurai, Rotmagier, Blaumagier und Beastmaster mit 60° Halbwinkel; die Mitschnitte
+widersprechen dort nicht, tragen aber nur 72 Getroffene. *Grenze:* Flamethrower ist nur durch zwei Rotationen von BossMod
+belegt, Dokumori und die PvP-Fassungen durch nichts; sie bleiben bei 120°.
+
+*Im Kampf:* Der Barde nimmt die Fläche nicht mehr auf zwei Gegner, von denen sie nur einen trifft. Der Schnitter nimmt sie
+auch, wenn Gegner links und rechts von ihm stehen, und lässt sie, wo sie seitlich einen Gegner träfe, der noch nicht
+kämpft oder nicht getroffen werden darf. *Bilanz:* Quick Nock auf einen statt zwei Gegner kostet den Barden den
+Unterschied zum Einzelzauber; der Schnitter weckte seitlich stehende Gegner, die RSR nicht sah.
+
+*Optionen:* (0) 120° für alle – falsch bei Barde und Schnitter. (A) Eine Zahl für alle, 90° oder 180° – verschiebt den
+Fehler nur. (B) Der Winkel im Spiel aus den Treffern gelernt – die Breite ändert sich nicht, und ein Rudel, das am
+Kegelrand steht, ist selten; zu viel Mechanik. (C) Gebaut: eine Tabelle an einer Stelle, 120° für jede Aktion, die sie nicht
+nennt.
+*Gegenthesen:* (1) „Die Messung zeigt nur, wo Gegner standen“ – widerlegt durch den Vergleich: Beim Maschinisten stehen
+Getroffene zwischen 45 und 60°, beim Barden bei ähnlicher Reichweite und Lage bis auf einen keiner. (2) „Der Schnitter
+trifft nur scheinbar seitlich, weil die Gegner sich bewegen“ – der Anteil über 60° ist 10 % gegen 0,6 % beim Maschinisten,
+in derselben Auswertung. (3) „Ausgeliefert, und nichts ändert sich“ – stimmt, wo alle Gegner auf einem Haufen stehen; es
+ändert sich im verstreuten Rudel.
 
 ### C4 · Ranged-Fallback am Ende von `GeneralGCD`
 

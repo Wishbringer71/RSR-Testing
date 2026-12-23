@@ -148,50 +148,6 @@ public partial struct ActionTargetInfo
 		return count;
 	}
 
-	private const double _alpha = Math.PI / 3;
-	private static readonly float SinAlpha = (float)Math.Sin(_alpha);
-	private static readonly double CosAlpha = Math.Cos(_alpha);
-
-	// The cone test of a cone cast from the player: the direction to the enemy, flat and unit length, lies within the
-	// half-angle of his facing.
-	private static bool InFacingCone(Vector3 faceVec, Vector3 toTargetUnit)
-	{
-		return Vector3.Dot(faceVec, toTargetUnit) >= (float)CosAlpha;
-	}
-
-	/// <summary>
-	/// Whether a hostile stands within <paramref name="range"/> of the player and in the cone before him, as the targeting
-	/// of a cone cast from the player counts it - for a running channel that still reaches someone (A380).
-	/// </summary>
-	internal static bool HostileInFacingCone(float range)
-	{
-		if (Player.Object is not { } player)
-		{
-			return false;
-		}
-
-		var faceVec = Vector3.Normalize(player.GetFaceVector());
-		faceVec.Y = 0;
-		var hostiles = DataCenter.AllHostileTargets;
-		for (var i = 0; i < hostiles.Count; i++)
-		{
-			if (hostiles[i] is not { } h || h.DistanceToPlayer() > range)
-			{
-				continue;
-			}
-
-			var toTarget = h.Position - player.Position;
-			toTarget.Y = 0;
-			var dist = toTarget.Length();
-			if (dist == 0 || InFacingCone(faceVec, toTarget / dist))
-			{
-				return true;
-			}
-		}
-
-		return false;
-	}
-
 	private readonly bool GetCanTarget(IBattleChara target, IBattleChara subTarget)
 	{
 		var player = Player.Object;
@@ -233,16 +189,7 @@ public partial struct ActionTargetInfo
 							return true;
 						}
 
-						var faceN = face / faceLen;
-						var tdirAdj = tdir + faceN * (subRadius / SinAlpha);
-						var tlen = tdirAdj.Length();
-						if (tlen <= 0.001f)
-						{
-							return true;
-						}
-
-						var cos = Vector3.Dot(faceN, tdirAdj) / tlen;
-						return cos >= CosAlpha;
+						return InCone(action.ID, face / faceLen, tdir, subRadius);
 					}
 
 				case CastType.StraightLine:
@@ -284,18 +231,7 @@ public partial struct ActionTargetInfo
 						return false;
 					}
 
-					var dirN = dir / dirLen;
-
-					var tdirAdj = tdir + dirN * (subRadius / SinAlpha);
-
-					var tlen = tdirAdj.Length();
-					if (tlen <= 0.001f)
-					{
-						return true;
-					}
-
-					var cos = Vector3.Dot(dir, tdirAdj) / (dirLen * tlen);
-					return cos >= CosAlpha;
+					return InCone(action.ID, dir / dirLen, tdir, subRadius);
 				}
 
 			case CastType.StraightLine:

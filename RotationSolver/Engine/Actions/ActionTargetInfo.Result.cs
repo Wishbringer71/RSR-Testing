@@ -1019,7 +1019,7 @@ public partial struct ActionTargetInfo
 
 			if (castType == CastType.Cone)
 			{
-				if (InFacingCone(faceVec, toTarget / dist))
+				if (InCone(action.ID, faceVec, toTarget, t.HitboxRadius))
 				{
 					result.Add(t);
 				}

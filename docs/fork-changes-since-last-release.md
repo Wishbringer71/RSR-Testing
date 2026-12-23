@@ -567,3 +567,6 @@ turn you away from the real one. Now only a cast that ends with the marker count
   stay out over an arena section that broke away, without vnavmesh and right up to the edge.
 - Some cone attacks were read as one to three degrees wide and never counted as hitting you, for instance Concurrent Field in the
   Underkeep. Your defenses and the hold on starting a cast now answer them.
+- The width of your cone attacks is now the one the game uses: 90 degrees for the Bard and for Flamethrower, 180 degrees for the
+  Reaper, 120 degrees for the rest. The Bard no longer uses the area attack on two enemies of which it hits one, and the Reaper
+  counts the enemies beside you, also the ones an attack must not pull.
