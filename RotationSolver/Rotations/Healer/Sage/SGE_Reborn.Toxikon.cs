@@ -17,8 +17,8 @@ public sealed partial class SGE_Reborn : SageRotation
 	private bool ToxikonOver(IBaseAction filler, ref IAction? act)
 	{
 		if (HasEukrasia || !ToxikonPvE.CanUse(out var toxikon)
-			|| !ActionTooltip.TryPotencyOn(ToxikonPvE.AdjustedID, ToxikonPvE.Target.AffectedTargets?.Length ?? 0, out var gain)
-			|| !ActionTooltip.TryPotencyOn(filler.AdjustedID, filler.Target.AffectedTargets?.Length ?? 0, out var given))
+			|| !ActionTooltip.TryPotencyOn(ToxikonPvE.AdjustedID, TargetsHit(ToxikonPvE), out var gain)
+			|| !ActionTooltip.TryPotencyOn(filler.AdjustedID, TargetsHit(filler), out var given))
 		{
 			return true;
 		}
@@ -30,6 +30,10 @@ public sealed partial class SGE_Reborn : SageRotation
 
 		return true;
 	}
+
+	/// <summary>A single-target action lists no affected enemies and hits its target.</summary>
+	private static int TargetsHit(IBaseAction action) =>
+		action.Target.AffectedTargets is { Length: > 0 } hit ? hit.Length : 1;
 
 	private static bool OwnBarrierStands()
 	{

@@ -40465,6 +40465,8 @@ in keiner Sprache eingepflegt.
   dreien), verdrängt aber einen GCD, der Palette und Farbe füllt; nach Abzug beider bleiben rund 70 Potenz bei drei
   Zielen, 10 bei vier, darüber ein Verlust. Upstreams übrige Bausteine dort (Hämmer für das Fenster, Musen kurz vor der
   vollen Ladung, Leerlauf für Starry Muse) stehen im TODO-Eintrag „Abgleich mit The Balance: ungeprüfte Punkte“.
+- *Eigener Fehler, im Folge-Commit berichtigt:* Der Vergleich mit Dosis lief zuerst ins Leere, weil ein
+  Einzelziel-Zauber keine Getroffenen führt; Toxikon ersetzte so nur Dyskrasia.
 - *Prüfgrad:* Rechnung aus Wirktexten, Compile, Prüfskripte; im Spiel nicht beobachtet.
 - *Vorhersage:* ACT, Weiser ab Stufe 66 im Rudel: nach einer aufgezehrten Eukrasian Diagnosis folgt 24304 oder 24316
   im Stand, solange zwei Ziele beieinander stehen. Widerlegt, wenn dort Dyskrasia fällt, obwohl ein Stich da ist.

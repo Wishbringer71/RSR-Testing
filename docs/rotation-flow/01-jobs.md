@@ -282,7 +282,8 @@ Tank hält, verfiel jeder weitere.
   acht 1710 gegen 1360. Unter Stufe 82 (300/150 gegen 160) führt Toxikon bis vierzehn Ziele.
 - *Was gilt* (`SGE_Reborn.ToxikonOver`): Anstelle von Dyskrasia oder Dosis geht Toxikon, sobald es auf die Ziele, die es
   trifft, mehr Potenz bringt. Bei Gleichstand – ein Ziel, ab Stufe 82 – nur mit drei Stichen, solange die eigene
-  Barriere auf einem Mitglied steht: Ihr Verzehr gäbe sonst keinen Stich mehr. Die DoTs gehen vor.
+  Barriere auf einem Mitglied steht: Ihr Verzehr gäbe sonst keinen Stich mehr. Die DoTs gehen vor. Ein Einzelziel-Zauber führt in RSR
+  keine Liste der Getroffenen (`TargetResult.AffectedTargets` ist leer); Dosis zählt deshalb als ein Ziel.
 - *Rücklage für das Laufen:* keine im Rudel. Ein im Laufen gesparter Stich bringt am Boss 380 statt nichts oder 210 mehr
   als Dyskrasia II, im Rudel 230 bis 350 mehr und sofort; und das Rudel füllt nach. Am einzelnen Ziel bleiben zwei Stiche
   für das Laufen liegen.
