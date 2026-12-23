@@ -693,15 +693,6 @@ Ort: Flächenanzeige, Sperrliste der Projection.
 Nächster Schritt: diese Kegel wie die falschen Ringe in Splatoons Sperrliste eintragen; dann Code.
 Konzept 13, „Flächenanzeige: eine richtige Anzeige je Wirken (Spiel, BossMod, Splatoon, RSR)“.
 
-### Sperren vor Limit Break und Kanal: ungelisteter Cast, der alle erreicht · N
-
-Ein Raidwide, der nie in die Flächenliste kommt (Option aus, Gruppe unter vier, Kreszentia allein), gilt bei jedem Wirken
-als ausweichbar; Limit Break, langer Kanal und Zauberbeginn warten jedes Mal bis nach dem Treffer.
-Ort: `CastingEnemies`, `FirstDodgeableWithin`, `CertainDodgeableWithin`.
-Nächster Schritt: die Formprüfung „erreicht jedes lebende Mitglied“ auch für ungelistete Casts.
-Konzept 13, „Was nur ein Schritt vermeidet, liest jeden wirkenden Gegner, gelistet oder nicht“; Konzept 03, „Limit
-Break allein“, „Ausweichen in der Sperre (Tank, Heiler)“.
-
 ### Gezielte Treffer auf Nicht-Tanks: LP-Vorrat des Jobs · N
 
 Hat ein gezielter Zauber bisher nur einen Nahkämpfer getroffen, unterschätzt sein Anteil den Treffer für Fernkämpfer,

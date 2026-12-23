@@ -600,19 +600,31 @@ Gegnerliste allein allen vier Fragen unsichtbar.
 - *Gegenthese – ein ungelisteter Raidwide eines Helfers sperrt das Limit Break:* Das gilt bis zu seinem ersten Treffer,
   wenn er dann in die Liste kommt („Record enemy AoE actions“ an, Gruppe ab vier); danach sagt die Form „erreicht alle“,
   und er sperrt nicht mehr (Abschnitt „Raidwide oder ausweichbare Fläche“). Für einen ungelisteten Cast eines
-  anvisierbaren Bosses gilt es ebenso. Bleibt er ungelistet – Option aus, Gruppe unter vier, Kreszentia allein –, sperrt
-  er bei jedem Wirken; *Preis:* Limit Break, Kanal und Zauberbeginn warten dann jedes Mal bis nach dem Treffer. *Offen,
-  mit Preis* (TODO, „Sperren vor Limit Break und Kanal: ungelisteter Cast, der alle erreicht“): Konstruktion: dieselbe
-  Formprüfung wie bei einer gelisteten Fläche auch für ungelistete Casts – erreicht die Form des Blatts jedes lebende
-  Mitglied, gilt der Cast als unausweichlich; Preis: derselbe wie bei gelisteten Flächen, eine Fläche, in der gerade
-  alle stehen, gilt als unausweichlich.
+  anvisierbaren Bosses gilt es ebenso. Bleibt er ungelistet – Option aus, Gruppe unter vier, Kreszentia allein –, gilt der
+  nächste Punkt.
+- *Ungelistet und unausweichlich* (A1377): Ein ungelisteter Cast hält Limit Break, Kanal und die Sperre der Bewegung nicht
+  mehr auf, wenn zwei Bedingungen zusammen gelten:
+  - *Er traf den Spieler in dieser Sitzung schon, ohne ihn zu töten.* Das ersetzt den Beleg, den sonst die Liste gibt.
+    Beim ersten Auftreten wird gewartet: Eine Fläche, vor der nur ein Sichtschutz rettet, hat dieselbe große Form.
+  - *Niemand kommt mehr hinaus.* Die Form ist ein Kreis, und der Weg bis zu seinem Rand ist länger, als der Spieler in der
+    Restzeit läuft (Geschwindigkeit wie in der Fallreihenfolge, von BossModReborn oder gemessen); oder das Blatt nennt
+    keine Reichweite, dann trifft er alle. Kegel, Ringe und Linien haben einen nahen Rand und zählen weiter als ausweichbar.
+  - *Im Kampf:* Allein in Kreszentia wirkt ein Boss alle 40 s einen Raidwide mit 60 y und 5 s Wirkzeit. Der Rand liegt
+    50 y entfernt, der Spieler läuft rund 30 y. Ab dem zweiten Mal wartet das Limit Break nicht mehr.
+  - *Optionen:* (0) weiter warten: bei jedem Wirken ein verspäteter Limit Break. (A) „erreicht jedes lebende Mitglied“:
+    Stehen alle dicht beisammen in einem kleinen Kreis, gälte er als unausweichlich, und das Limit Break hielte den Spieler
+    darin fest; allein gibt es kein Mitglied zum Vergleich. (B) Treffer und Weg zum Rand: gewählt, trägt auch allein.
+  - *Preis:* Eine Fläche ohne Rand, deren Schaden mit dem Abstand sinkt, zählt nach dem ersten überlebten Treffer als
+    unausweichlich, wie eine gelistete. Ohne bekannte Geschwindigkeit bleibt es beim Warten.
+  - *Falsifikation:* *Kein Defekt?* Vier Mitspieler und die Aufzeichnung decken den Fall, allein deckt ihn nichts. *Option
+    falsch?* Der kleine Kreis scheitert am Weg, der Sichtschutz am ersten Auftreten und am tödlichen Treffer.
+    *Ausgeliefert, und nichts ändert sich?* In Gruppen ab vier mit Aufzeichnung, dort greift die Liste.
 - *Kosten:* Der Durchlauf über die Objekttabelle läuft ohnehin jedes Bild; hinzu kommt ein Eintrag je wirkender Figur.
   Die drei Sammlungen (`AreaCasters`, `AreaCastHelperIds`, `CastingEnemies`) werden je Bild geleert und wiederverwendet;
   der Durchlauf legt keine davon je Bild neu an (A750; Konzept 24, „Speicher“).
 - *Falsifikation:* Nullvariante ist die Gegnerliste allein. *Kein Defekt:* widerlegt – ohne Modul blieben Helferflächen,
   die meisten Flächen eines Bosskampfs, allen vier Fragen unsichtbar, und ein Heiler startete in ihnen ein Limit Break.
-  *Option falsch:* die Gegenthese des ungelisteten Raidwides; sie hält, bis die Aktion in der Liste steht, und steht
-  deshalb offen mit Preis. *Ausgeliefert, und nichts ändert sich:* bei einem Wirkenden, der weder in der Gegnerliste
+  *Option falsch:* die Gegenthese des ungelisteten Raidwides; sie hält nur für sein erstes Auftreten. *Ausgeliefert, und nichts ändert sich:* bei einem Wirkenden, der weder in der Gegnerliste
   steht noch eine Figur der Gegnerseite ist; er bleibt allen vier Fragen unsichtbar.
 
 **Ein gelisteter Rückstoß zählt nur, wenn er den Spieler erreicht** (A701, alle Rollen: Surecast und Arm's Length, 120 s

@@ -579,6 +579,32 @@ internal static partial class DataCenter
 	}
 
 	/// <summary>
+	/// Whether the player cannot walk out of the area of this cast in <paramref name="left"/> seconds: a circle whose edge is
+	/// farther than he runs in that time, or a cast without an effect range, which reaches everyone. False for every other
+	/// shape - a cone, a ring and a line have a near edge - and without a known speed (concept 13, "Ungelistet und
+	/// unausweichlich", A1377).
+	/// </summary>
+	internal static bool CastCannotBeLeft(IBattleChara h, float left)
+	{
+		if (Player.Object is not { } player || !TryGetCastAction(h, out var act)
+			|| ((CastType)act.CastType == CastType.Targeted && act.Range > 0))
+		{
+			return false;
+		}
+
+		if (act.EffectRange == 0)
+		{
+			return true;
+		}
+
+		// Only a plain circle: of the other types the shape gives a full circle where the omen names no angle or inner circle.
+		var speed = KillOrder.OwnSpeed;
+		return speed > 0f && (CastType)act.CastType is CastType.Circle or CastType.Unknown5
+			&& PlainAreaShape(h, act) is { Line: false } shape
+			&& shape.Reach + player.HitboxRadius - HorizontalDistance(player.Position, shape.Centre) > speed * left;
+	}
+
+	/// <summary>
 	/// Whether a listed area cast reaches <paramref name="member"/>, from the shape the game data gives it.
 	/// </summary>
 	/// <remarks>

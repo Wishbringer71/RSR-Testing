@@ -118,7 +118,21 @@ internal static class RaiseProtection
 		return FirstCastWhere(remaining, static (h, player, left, remaining) => left <= remaining && h.CastTargetObjectId != player
 			&& (OtherConfiguration.HostileCastingArea.Contains(h.CastActionId)
 				? DataCenter.CastCertainlyDodgeable(h)
-				: DataCenter.CastReachesPlayer(h)));
+				: DataCenter.CastReachesPlayer(h) && !(_survived.Contains(h.CastActionId) && DataCenter.CastCannotBeLeft(h, left))));
+	}
+
+	// Actions that hit the player this session without killing him: for a cast the area list does not hold - recording off,
+	// fewer than four members, alone - the evidence the list gives elsewhere (concept 13, "Ungelistet und unausweichlich",
+	// A1377). A first cast still counts as avoidable: what only cover saves from has the same large shape.
+	private static readonly HashSet<uint> _survived = [];
+
+	/// <summary>Notes that <paramref name="actionId"/> hit the player for <paramref name="share"/> of his maximum HP.</summary>
+	internal static void NoteHitOnPlayer(uint actionId, float share)
+	{
+		if (Player.Object is { IsDead: false } player && share * player.MaxHp < player.CurrentHp + player.GetObjectShield())
+		{
+			_ = _survived.Add(actionId);
+		}
 	}
 
 	// Unless the prediction names whom it hits and leaves him out (A273).

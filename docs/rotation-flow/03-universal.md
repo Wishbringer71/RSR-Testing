@@ -3428,15 +3428,15 @@ nicht. Die Flächenliste nimmt auf, was die ganze Gruppe traf; ob sich die Fläc
 Form im Moment (Konzept 13, „Raidwide oder ausweichbare Fläche“, A750). Ein ungelisteter Cast zählt schon, wenn seine
 Form sie erreicht. Das trägt, solange die Flächenliste aufnimmt: Ein Gruppentreffer stünde dann in ihr. Für gelistete
 Flächen ist die Formfrage die richtige: Nach den Modulen von BossModReborn sind fast alle aufgenommenen Flächen
-Gruppentreffer (Zählung und Ausnahmen in Konzept 13, „Raidwide oder ausweichbare Fläche“). *Offen, mit Preis* (TODO,
-„Sperren vor Limit Break und Kanal: ungelisteter Cast, der alle erreicht“): Nimmt die Liste nicht auf – Aufnahme
-ausgeschaltet, Kreszentia allein –, gilt ein ungelisteter Raidwide bei jedem Wirken als ausweichbar, und das Limit Break
-wartet jedes Mal bis nach dem Treffer; eine Gruppe unter vier hat keine Leiste und betrifft das Limit Break nicht.
+Gruppentreffer (Zählung und Ausnahmen in Konzept 13, „Raidwide oder ausweichbare Fläche“). Nimmt die Liste nicht auf –
+Aufnahme ausgeschaltet, Kreszentia allein –, sperrt ein ungelisteter Cast nicht mehr, sobald er sie einmal traf, ohne zu
+töten, und der Rand seines Kreises weiter weg liegt, als sie in der Restzeit läuft (Konzept 13, „Was nur ein Schritt
+vermeidet, liest jeden wirkenden Gegner, gelistet oder nicht“, A1377).
 - *Im Kampf:* Steht der Heiler im gelisteten Kreis der Hunde in Dun Scaith und ein anderes Mitglied draußen, startet er
   keinen langen Kanal; ohne diese Prüfung und ohne Modul von BossMod stünde er darin. Für das Limit Break tritt die Lage
   dort nicht ein: Dun Scaith ist ein Allianzraid ohne Duty Support, und die Regel gilt nur ohne anderen Spieler.
 - *Preis:* Erreicht ein Raidwide ein lebendes Mitglied nicht, etwa einen Fernkämpfer jenseits von Reichweite 30, wartet
-  das Limit Break bis nach dem Treffer. So geht RSR mit jedem ungelisteten Cast um, der den Spieler erreicht.
+  das Limit Break bis nach dem Treffer. So geht RSR auch mit dem ersten Auftreten eines ungelisteten Casts um, der den Spieler erreicht.
   Dasselbe gilt für einen gelisteten Stack auf einem anderen Mitglied, in dem er schon steht, solange ein Drittes noch
   draußen ist: Das Limit Break wartet einen Stack ab, so wie bei einem ungelisteten Stack-Cast und einem
   Stack-Marker auf ihm. Allein, ohne zweites Mitglied, bleibt eine gelistete Fläche unausweichlich.

@@ -373,6 +373,7 @@ public static partial class Watcher
 
 				if (hitPlayer)
 				{
+					RaiseProtection.NoteHitOnPlayer(marked.RowId, hitShare);
 					DefenseTrace.Line($"hit you: {marked.Name.ExtractText()} #{marked.RowId} from {source.Name.TextValue}"
 						+ $" for {hitShare:P0} of max HP, {set.TargetEffects.Length} targets"
 						+ (!markedForPlayer ? string.Empty

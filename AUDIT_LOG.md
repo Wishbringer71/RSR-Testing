@@ -41409,6 +41409,12 @@ Eine Fläche ab 25 % erwartetem Anteil öffnete jede Gruppenminderung, auch wenn
 - *Preis:* Verbraucht ein Vortreffer den Schild nach der letzten Druckfrist, fehlt die Minderung.
 - *Prüfgrad:* Code und Compile; im Spiel nicht beobachtet.
 
+Ein Raidwide, den die Flächenliste nie aufnimmt (Aufnahme aus, Kreszentia allein), hielt Limit Break und langen Kanal bei jedem Wirken bis nach dem Treffer auf.
+- *Behoben:* Hat er den Spieler in dieser Sitzung schon getroffen, ohne ihn zu töten, und läuft niemand in der Restzeit aus seinem Kreis, sperrt er nicht mehr.
+- *Verworfen:* die Formfrage „erreicht jedes lebende Mitglied“ aus dem TODO. Stehen alle in einem kleinen Kreis, hätte das Limit Break den Spieler darin festgehalten; allein fehlt ihr das Mitglied zum Vergleich.
+- *Preis:* Eine Fläche ohne Rand, deren Schaden mit dem Abstand sinkt, zählt nach dem ersten überlebten Treffer als unausweichlich, wie eine gelistete.
+- *Prüfgrad:* Code und Compile; im Spiel nicht beobachtet, kein Mitschnitt aus Kreszentia.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
