@@ -40195,8 +40195,9 @@ Schaden einstecken muss. Konzept 21, K8, *Stärkung nur, wo sie wirkt* (Z63); Ko
 - *Behoben an Upstreams Ablage:* Eine Datei anderer Version setzte alles zurück, jetzt behält jede Einstellung ihren Wert;
   eine beim Start gehaltene Datei ohne `.bak` hätte die Voreinstellungen über alles gelegt; „Backup“ kopierte die Datei
   statt des Standes im Speicher. Seine Datei vom 16.12.2026: 422 Werte, keiner geändert.
-- *Nicht übernommen:* Swiftcast für die Wiederbelebung schon ab dem Tod statt am Ende des GCD. Upstream fehlt das späte
-  Webfenster des Forks; hier fiele er früher, ohne dass die Wiederbelebung früher käme (Konzept 11).
+- *Swiftcast für die Wiederbelebung:* Upstream nennt ihn im GCD-Pfad ab dem Tod statt in den letzten 0,5 s. Im Fork
+  fiele er damit früher, ohne dass die Wiederbelebung früher käme; aus Upstreams Änderung folgt aber, dass die feste
+  Grenze keinen Grund hat. Es gilt jetzt das gemessene Fenster (Konzept 11, „Die Regel“).
 - *Bewertet, unverändert:* Nummerierte Gegner gelten als immun, solange einer mit kleinerer Nummer lebt, auch für Flächen –
   das ist der Zweck der Reihenfolge. Der Fork-Eintrag zur Aquapolis im TODO ist nachgeführt. Speichern kostet im
   Spielthread höchstens rund 30 ms, gebündelt statt je Klick.

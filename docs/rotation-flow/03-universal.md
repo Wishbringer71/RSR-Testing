@@ -3976,8 +3976,8 @@ des Medians kommen (Sperren über 0,6 s, die mittlere Abweichung, mit der die We
   echten GCD-Rest und lässt einen Weave aus, der nicht passt.
 
 **Angenommene Sekunden im Code** (Durchsicht 17.11.2026): `RPR_Reborn` hält Sacrificium, solange Arkaner Kreis (Arcane Circle) binnen 2,5 s bereit wird – ein Zeitfenster
-bis zum Buff, kein GCD (unter Enshroud läuft der GCD mit 1,5 s; C227); die Raise-Regel mit Swiftcast lässt 0,5 s Rest zu
-(Konzept 11, „Die zwei Einhängepunkte“); `DPSTaken` polstert die Zeitspanne um 2,5 s (Upstream, kein GCD).
+bis zum Buff, kein GCD (unter Enshroud läuft der GCD mit 1,5 s; C227); die Raise-Regel mit Swiftcast nennt Swiftcast als GCD, sobald keine Fähigkeit mehr davor passt
+(Konzept 11, „Die Regel“); `DPSTaken` polstert die Zeitspanne um 2,5 s (Upstream, kein GCD).
 
 **Rotationen:** Feste Sekundenschwellen in den Reborn-Rotationen (Abklingzeit und Statusdauer): Die von 9 s an richten
 Fähigkeiten an Buff-Fenstern von 60 oder 120 s aus und hängen am Tempo nicht. Die von 1 bis 6 s (etwa „wird

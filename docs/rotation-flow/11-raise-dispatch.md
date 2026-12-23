@@ -185,10 +185,13 @@ eingeführt mit 05e109580), kostete in seinen Mitschnitten vom 10. und 11.11.202
   gewirkt (World of Darkness 18:19:41: 8,0 s statt rund 1 s).
 
 Der Zweig feuert im späten Webfenster (`CanLateWeave`: Rest höchstens 45 % des GCD, Webzeit reicht, keine
-Animationssperre). Der GCD-Pfad (`RaiseSpell`) nennt Swiftcast erst in den letzten 0,5 s des GCD: Upstream nennt ihn
-dort seit 7.5.8.29 ab dem Tod, weil ihm dieser Zweig fehlt. Hier hielte das jede andere Fähigkeit für eine vor
-Swiftcast statt vor dem nächsten Zauber, und Swiftcast fiele ins erste Fenster; schneller käme die Wiederbelebung nicht.
-Die Grenze bleibt deshalb. Die Wiederbelebung kommt mit dem nächsten GCD so früh wie mit dem ersten Webfenster – wann im
+Animationssperre). Der GCD-Pfad (`RaiseSpell`) nennt Swiftcast erst, wenn vor dem GCD keine Fähigkeit mehr passt
+(`ActionHelper.AbilityClipWindow`, das gemessene Fenster w). Upstream nennt ihn dort seit 7.5.8.29 ab dem Tod, weil eine
+feste Grenze von 0,5 s mit der Ausführungssperre zusammenfiel und Swiftcast nie hinausging („Ursache“). Dasselbe Ziel
+erreicht hier das späte Webfenster. Ab dem Tod genannt, fiele Swiftcast in jedes Fenster, das keine andere Fähigkeit
+braucht, meist ins erste: Die Wiederbelebung käme nicht früher, und die gemessenen Verluste an andere Heiler kehrten
+zurück; außerdem hielte jede Fähigkeit, die auf den nächsten Zauber schaut, Swiftcast für ihn. Aus Upstreams Änderung
+folgt aber, dass die feste Grenze keinen Grund hat; deshalb gilt das gemessene Fenster. Die Wiederbelebung kommt mit dem nächsten GCD so früh wie mit dem ersten Webfenster – wann im
 laufenden GCD Swiftcast fällt, ändert ihren Zeitpunkt nicht –, das erste Fenster bleibt für Ex Machina, das die
 Wiederbelebung dann mitnimmt, und die Spanne, in der ein anderer zuvorkommt, schrumpft von fast einem GCD auf höchstens
 45 % davon. *Gegenthese 2 – Option falsch:* Ein anderes oGCD nimmt das späte Fenster. Widerlegt: `EmergencyAbility`
@@ -199,9 +202,8 @@ und der GCD-Pfad setzt Swiftcast am Ende des GCD statt des nächsten Zaubers (�
 - *Wechselwirkungen:* Ex Machina des Weißmagiers (`WHM_Reborn`, erstes Fenster bei anstehender Wiederbelebung) und jede
   andere Fähigkeit behalten das erste Fenster; die Wiederbelebung nimmt Ex Machina mit. Belegen zwei frühe Fähigkeiten
   das Fenster so, dass die Animationssperre der zweiten über das späte Fenster reicht, setzt der GCD-Pfad Swiftcast
-  selbst, sobald höchstens 0,5 s des GCD übrig sind (`RaiseSpell`); ausgeführt wird er nur oberhalb des gemessenen
-  Fensters w oder am Punkt 0 („Ursache“). Ist w kleiner als 0,5 s, folgt die Wiederbelebung mit einem kurzen Versatz;
-  ist w 0,5 s oder mehr, greift der Rückfall nur am Punkt 0, und die Wiederbelebung kommt einen GCD später. Beim Rotmagier geht Dualcast vor Swiftcast und
+  selbst, sobald keine Fähigkeit mehr vor den GCD passt (`RaiseSpell`); ausgeführt wird er am Punkt 0, und die
+  Wiederbelebung folgt nach seiner Ausführungssperre, rund 0,6 s später als ein ungestörter GCD. Beim Rotmagier geht Dualcast vor Swiftcast und
   berührt den Zweig nicht.
 - *Gegenthese 1 – kein Defekt:* widerlegt an den drei Fällen mit belegtem erstem Fenster und den fünf fremden
   Sofort-Wiederbelebungen in der Spanne bis zum nächsten GCD (Mitschnitte vom 10. und 11.11.2026,
