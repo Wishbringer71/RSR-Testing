@@ -3,6 +3,45 @@ namespace RotationSolver.Rotations.Ranged.Dancer;
 
 public partial class DancerRotation
 {
+	// Concept 03, "Flächen, die Gegner treffen, und Gegner, die noch nicht kämpfen", Tanzabschlüsse (A1428). No finish while
+	// it would reach an enemy it has to spare; no dance begins then either, because it could not be ended. Every finish
+	// reaches the same 15 yalms, so the standard one answers for the dance. In a countdown the dance begins all the same.
+	private static bool FinishMayLand
+		=> DataCenter.CurrentRotation is not DancerRotation dancer || !dancer.DoubleStandardFinishPvE.TargetInfo.FinishHitsSpared();
+
+	private static bool DanceMayBegin => Service.CountDownTime > 0 || FinishMayLand;
+
+	static partial void ModifyStandardStepPvE(ref ActionSetting setting)
+	{
+		setting.ActionCheck = () => DanceMayBegin;
+	}
+
+	// Tillana and Finishing Move hold nobody in the dance: they wait for an enemy in their reach, and go without one only
+	// with the last GCD their status leaves, for the Esprit and the buff they still give.
+	private static bool FinishHitsOrRunsOut(StatusID ready)
+	{
+		if (!FinishMayLand)
+		{
+			return false;
+		}
+
+		if (DataCenter.CurrentRotation is not DancerRotation dancer || StatusHelper.PlayerWillStatusEndGCD(1, 0, true, ready))
+		{
+			return true;
+		}
+
+		var reach = dancer.FinishingMovePvE.TargetInfo.EffectRange;
+		foreach (var enemy in DataCenter.AllHostileTargets)
+		{
+			if (enemy is { IsDead: false } && enemy.DistanceToPlayer() <= reach)
+			{
+				return true;
+			}
+		}
+
+		return false;
+	}
+
 	// The statuses that make a member a poor partner - the same set the partner choice skips
 	// (ActionTargetInfo.FindDancePartner): Weakness and Brink of Death after a raise, and Damage Down.
 	private static bool IsHamperedPartner(IBattleChara member)

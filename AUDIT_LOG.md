@@ -41038,6 +41038,8 @@ in keiner Sprache eingepflegt.
 - *Prüfmittel:* `check_setting_names.py` wies einen mit drei Punkten abgekürzten Einstellungsnamen am Ende ab, weil es
   Schlusspunkte vor der Suche nach der Auslassung entfernte; berichtigt, mit Fall und Gegenfall im Selbsttest.
 
+### A1338 · Bewegungssperre: jeder Kopfmarker gibt frei (23.12.2026)
+
 „Lock movement while casting" verspricht, dich nie in Gefahr zu halten, gab aber nur bei einer Fläche an deinem Ort, einem
 ausweichbaren Zauber und den gelisteten Markern frei.
 - *Befund:* 27 Mitschnitte, 687 Kopfmarker auf ihm: 538 in keiner Liste, die Verteilliste traf drei. Von den 562 mit Treffer
@@ -41052,6 +41054,8 @@ ausweichbaren Zauber und den gelisteten Markern frei.
 - *Vorhersage:* Mit eingeschalteter Option steht in `DefenseTrace.log` vor einem Verteilen eine Freigabezeile mit „a marker
   stands on you“; bleibt sie bei einem Marker auf dir während eines eigenen Zaubers aus, ist die Regel widerlegt.
 
+### A1339 · Zauberbeginn vor dem eigenen Gehen: Verlust eines Abbruchs gegen eine Sofortaktion (23.12.2026)
+
 Mit eingeschalteter Bewegungssperre hielt RSR in Gefahr keinen Zauber zurück, den dein Gehen bricht; ohne sie entschied der
 Median deiner Vorläufe.
 - *Behoben:* Die Regel gilt überall, wo die Sperre dich nicht hält (`MovementLock.LetsWalk`). Ein Zauber beginnt, solange
@@ -41065,6 +41069,8 @@ Median deiner Vorläufe.
   in Gefahr durch dein Gehen, der nach dem fünften Wert begann (Zeile „cast broken by moving“ mit Zeit im Zauber über
   2,5 s); steht eine solche Zeile da, während ein Treffer mit bekannter Landung bevorstand, ist die Schwelle widerlegt.
 
+### A1340 · Schildansturm von der Einengung der Sprünge ausgenommen (23.12.2026)
+
 Mit der Einstellung 0 y für Sprungangriffe nahm der Schildansturm das berührte Ziel statt des Gegners bis 3 y, dessen 6 y die
 meisten erreichen (seine Entscheidung B, A529).
 - *Ursache:* Die Einengung der Sprungziele auf die zentrale Grenze (A961) kam nach Entscheidung B und kannte keine Aktion
@@ -41076,12 +41082,16 @@ meisten erreichen (seine Entscheidung B, A529).
   dichter als 6 y steht, so viele Gegner, wie in 6 y um den mittleren stehen; mit der Einstellung 0 y vorher nur die um den
   berührten.
 
+### A1341 · refscan läuft bei jedem Push (23.12.2026)
+
 Eine neue Fassung von ECommons, RebornMaterial oder Dalamud.NET.Sdk über das Prüfskript der Abhängigkeiten oder eine neue
 Dalamud-Verteilung wurde nicht auf fehlende Member geprüft; ein solcher wirft erst im Spiel.
 - *Befund:* Der Grund gegen einen Lauf bei jedem Push – die Kosten – war nie gemessen. Er kostet 4,8 s.
 - *Behoben:* `refscan` läuft nach jedem Build im Pre-Push-Gate und in `build.yaml`. Ein festgehaltener Prüfstand entfällt.
 - *Stand:* ECommons, RebornMaterial und RotationSolver ohne fehlenden Member (23.12.2026).
 - *Prüfgrad:* Lauf mit Selbsttest hier; der Schritt in `build.yaml` ist auf GitHub noch nicht gelaufen.
+
+### A1342 · Startwerte über Teildateien: Analyzer RS010 (23.12.2026)
 
 Ob ein statischer Startwert über eine Teildatei hinweg liest, prüfte nur der Compiler unter Linux in dessen Dateireihenfolge;
 Windows reiht anders. Ein Fehler dort fiele erst nach dem Laden auf, bei `DataCenter` oder `StatusHelper` als Ausfall von RSR.
@@ -41092,6 +41102,8 @@ Windows reiht anders. Ein Fehler dort fiele erst nach dem Laden auf, bei `DataCe
 - *Befund:* kein Verstoß im heutigen Code.
 - *Prüfgrad:* Selbsttest mit 21 Fällen beider Seiten (in `cloud_build.sh`), Probeverstoß im Plugin brach den Build ab. Unter
   Windows nicht gebaut; die Regel fragt keine Reihenfolge ab.
+
+### A1343 · PvP: Guard vor einem schützenden Limit Break (23.12.2026)
 
 Eine Viper bekam unter Hardened Scales nie Guard, und ein Schutz-Limit-Break ging immer vor Guard, auch an einer hohen
 Schwelle, wo Guard allein reicht.
@@ -41105,6 +41117,8 @@ Schwelle, wo Guard allein reicht.
 - *Prüfgrad:* Wirktexte, Code, Compile, Prüfskripte. Kein PvP-Mitschnitt; ob das Spiel Guard unter Hardened Scales annimmt,
   ist unbelegt.
 
+### A1344 · PvP: Undead Redemption ist keine Unverwundbarkeit (23.12.2026)
+
 RSR ließ in PvP einen Dunkelritter unter Undead Redemption (10 s) und eine Revolverklinge unter Relentless Rush (4 s) aus, weil
 beide in Upstreams Liste der Unverwundbarkeiten standen. Keiner der Wirktexte sagt das: Der erste hält die LP über 0, der zweite
 mindert den Schaden um 25 %.
@@ -41115,6 +41129,8 @@ mindert den Schaden um 25 %.
   (Upstream, ohne Aussage zum Schaden).
 - *Prüfgrad:* Wirktexte, Code, Compile, Prüfskripte. Kein PvP-Mitschnitt.
 
+### A1345 · PvP: Purify löst Bind für eine verlangte Bewegung (23.12.2026)
+
 Verlangte der Spieler in PvP unter Bind (2 bis 3 s) eine Bewegung, lehnte das Spiel sie ab, und RSR löste Bind nicht.
 - *Behoben:* Purify geht für einen Bewegungsbefehl und für eine abgefangene eigene Aktion, deren Wirktext sie unter Bind
   verbietet (`PurifyForCommandedMove`), solange Bind länger hält als die Sperre nach Purify. „Use Purify on Bind“ an löst wie
@@ -41122,6 +41138,8 @@ Verlangte der Spieler in PvP unter Bind (2 bis 3 s) eine Bewegung, lehnte das Sp
 - *Verworfen:* Lösen ohne Befehl in einer gegnerischen Fläche. Ein Takt Salted Earth sind 5.000 Potenz; Recuperate heilt für
   dasselbe MP 16.000 und geht unter Bind.
 - *Prüfgrad:* Wirktexte, Code, Compile, Prüfskripte. Kein PvP-Mitschnitt.
+
+### A1346 · PvP: Full Swing nur, wo sein Rückstoß nützt (23.12.2026)
 
 Full Swing ging in PvP bei allen vier Tanks, sobald es bereit war, und stieß das Ziel 30 y weit aus der Reichweite der
 Nahkämpfer.
@@ -41132,6 +41150,8 @@ Nahkämpfer.
 - *Eigener Fehler vor dem Commit:* Das Suchmuster für die Weite trug nicht den Gruppennamen, den `TryStated` liest; Fall 3
   hätte nie gegriffen.
 - *Prüfgrad:* Wirktexte, Code, Compile, Prüfskripte. Kein PvP-Mitschnitt.
+
+### A1347 · PvP: Selbstheilungen lesen die vorhergesagte Gesundheit (23.12.2026)
 
 Fünf Selbstheilungen in PvP verglichen die angezeigte Gesundheit, drei davon mit einer festen Zahl.
 - *Behoben:* Lady of Crowns und Microcosmos (Astrologe) gegen „Einzelheilung, Fähigkeiten“, Meisui (Ninja) gegen
@@ -41144,6 +41164,8 @@ Fünf Selbstheilungen in PvP verglichen die angezeigte Gesundheit, drei davon mi
   Stand davor schlägt es an allen vier Stellen an.
 - *Prüfgrad:* Wirktexte, Code, Compile, Prüfskripte.
 
+### A1348 · PvP: Limit Breaks im Kreis um dich folgen „AoE Count“ (23.12.2026)
+
 Relentless Rush, Tenebrae Lemurum, Contradance, Celestial River und Seraphism gingen, sobald ein Gegner im Radius stand;
 ihre Einstellung „AoE Count“ (ab Werk 3) blieb ohne Wirkung.
 - *Behoben:* Der Weg „Kreis um dich“ verlangt die eingestellte Gegnerzahl; ihre Vorgabe steht jetzt auf 1. Ab Werk ändert
@@ -41153,6 +41175,8 @@ ihre Einstellung „AoE Count“ (ab Werk 3) blieb ohne Wirkung.
 - *Eigener Fehler:* Der Code entstand vor der Konzeptstelle, weil der Konzeptbefehl abgewiesen wurde und der Codebefehl
   im selben Zug lief; die Stelle kam vor dem Commit nach.
 - *Prüfgrad:* Aktionsblatt, Code, Compile, Prüfskripte.
+
+### A1349 · PvP: Bewegungsbefehle bei jedem Job (23.12.2026)
 
 Auf „Move Forward“ und „Move Back“ bewegte RSR in PvP nur Dragoon, Samurai und Beschwörer.
 - *Behoben:* Die Basis aller Rotationen (`PvPCommandedMove`) wählt die Bewegungsaktion nach ihrer Bewegungsart: vor bei
@@ -41165,6 +41189,8 @@ Auf „Move Forward“ und „Move Back“ bewegte RSR in PvP nur Dragoon, Samur
   25; widerlegt, wenn trotz Ladung und Ziel nichts geht oder der Sprung vom Blick weg führt.
 - *Prüfgrad:* Aktionsblatt, Wirktexte, Code, Compile, Prüfskripte; kein PvP-Mitschnitt.
 
+### A1350 · Gelernte Tabellen nennen Gegner und Gebiet jeder Aktion (23.12.2026)
+
 Die acht Reiter der gelernten Tabellen, deren Zeilen gegnerische Aktionen sind, nannten weder Gegner noch Gebiet.
 - *Behoben:* Neben der Aktion stehen der Gegner, der sie zuletzt wirkte, und das Gebiet; das Suchfeld findet auch über
   beide. Abgelegt in einer Datei für alle neun Speicher (`LearnedActionSources.json`), geschrieben am Kampfende.
@@ -41175,6 +41201,8 @@ Die acht Reiter der gelernten Tabellen, deren Zeilen gegnerische Aktionen sind, 
   Aktion und dem Gebiet des Kampfes vor; widerlegt, wenn sie fehlt oder ein anderes Gebiet nennt.
 - *Prüfgrad:* Code, Compile, Prüfskripte; Anzeige nicht im Spiel gesehen.
 
+### A1351 · Aktionsmatrix: was jeden gehaltenen Kanal schützt (23.12.2026)
+
 Die erzeugte Aktionsmatrix nannte Flamethrower, Apokalypsis und Chelonian Gate „keine Aktionssperre“ und führte Phantom
 Flurry nicht als Kanal. Das Verhalten im Kampf war richtig, die Auskunft darüber falsch.
 - *Behoben:* Der Generator liest die allgemeine Kanalhaltung (`DataCenter.KeptChannels`) und erkennt die Kanalformel, die
@@ -41183,6 +41211,8 @@ Flurry nicht als Kanal. Das Verhalten im Kampf war richtig, die Auskunft darübe
 - *Absicherung:* Findet der Generator die Tabelle der Kanalhaltung nicht, bricht er ab, statt wieder „keine“ zu schreiben;
   Selbsttest für beide Seiten.
 - *Prüfgrad:* Prüfskript, alle Wirktexte mit „Effect ends upon“ gelesen; kein Code des Plugins geändert.
+
+### A1352 · Pyretic bei Althyk und Nymeia: beschleunigter Statusablauf (23.12.2026)
 
 Seine Meldung vom 23.12.2026: Euphrosyne, zweiter Boss (Althyk und Nymeia) – die Zeit bis Pyretisch ist erst lang und
 wird dann verkürzt, die Figur steht die ganze Zeit still.
@@ -41201,6 +41231,8 @@ wird dann verkürzt, die Figur steht die ganze Zeit still.
   widerlegt durch „countdown not sped up“. Dazu bleibt `stop-mode-held-near`.
 - *Prüfgrad:* Mitschnitt, Blatt, Quelltext, Compile, Prüfskripte; im Spiel nicht beobachtet, von keinem zweiten Prüfer gelesen.
 
+### A1353 · Masked Carnivale: Unterbrechung trotz Immunitätssperre (23.12.2026)
+
 Mit der Immunitätssperre (ab Werk an) warf RSR Spucksardine nie auf einen gegen Stich immunen Gegner, auch nicht zum
 Unterbrechen; Golden Tongue der Schleime (Stufe 2) und Guimauves (Stufe 9) ging durch.
 - *Behoben:* Die Sperre gilt Zaubern, die Schaden machen sollen. Spucksardine geht auf einen unterbrechbaren Zauber, und ein
@@ -41216,6 +41248,8 @@ Unterbrechen; Golden Tongue der Schleime (Stufe 2) und Guimauves (Stufe 9) ging 
   widerlegt durch „did nothing to the cast of“.
 - *Prüfgrad:* Wirktexte, Blatt, Mitschnitte, Compile, Prüfskripte; im Spiel nicht beobachtet.
 
+### A1354 · Masked Carnivale: Ersatz für einen Beispielzauber derselben Art (23.12.2026)
+
 Nennt ein Stufenführer einen Zauber nur als Beispiel („such as“) und ist er nicht gelernt, wählte das Fenster einen Ersatz nach Element
 und Abklinggruppe: für den physischen Sofort-Füllzauber der Stufe 32 etwa Blutsauger (Magie, 2,0 s), mit dem beim Kreisen um Goldor
 kein Schaden fällt; ein anderer Betäubungszauber als Verwirrung (Stufe 12) galt als fehlend.
@@ -41230,6 +41264,8 @@ kein Schaden fällt; ein anderer Betäubungszauber als Verwirrung (Stufe 12) gal
 - *Prüfgrad:* Führer, Wirktexte und Blätter gelesen, Selbsttest des Generators, Compile, Prüfskripte; das Fenster im Spiel nicht
   gesehen, die Übersetzungen ohne Muttersprachler.
 
+### A1355 · Masked Carnivale: „Apply“ behält das Grundset (23.12.2026)
+
 „Apply“ schrieb bei vollem Set vom letzten Platz an über jeden Zauber, den die Stufe nicht nennt, auch über Heilzauber, Äther-Mimikry
 und Spucksardine, die die Führer voraussetzen, ohne sie zu nennen.
 - *Behoben:* Jede der fünf Arten des Grundsets (Mimikry, Heilung, magischer und physischer Füllzauber, Unterbrechung), die kein Punkt der
@@ -41242,6 +41278,8 @@ und Spucksardine, die die Führer voraussetzen, ohne sie zu nennen.
 - *Prüfgrad:* Grundlagenseite und Führer gelesen, Compile, Prüfskripte; das Fenster im Spiel nicht gesehen, die Übersetzungen ohne
   Muttersprachler.
 
+### A1356 · Blaumagier: Spucksardine vor den Betäubungszaubern (23.12.2026)
+
 Zum Unterbrechen wirkte der Blaumagier Bombenwurf und Verwirrung (je 2 s Wirkzeit) vor Spucksardine, auch gegen betäubungsimmune
 Gegner und ohne zu prüfen, ob die Betäubung vor dem Ende des Zaubers landet; 17 der 27 unterbrechbaren Gegner der Maskerade sind
 immun.
@@ -41252,6 +41290,8 @@ immun.
 - *Unbelegt:* ob Perpetueller Strahl, der Betäubungswiderstand ignoriert, auch Immune betäubt; RSR behandelt ihn wie die übrigen.
 - *Prüfgrad:* Wirktexte, Blatt, Code, Compile, Prüfskripte; im Spiel nicht beobachtet. Die Zeile „stop a cast -> …“ im `DefenseTrace.log`
   nennt jeden Stopp.
+
+### A1357 · Hilfe für den anderen Tank bei einem nur von BossModReborn angesagten Tankbuster (23.12.2026)
 
 Sagte nur BossModReborn einen Tankbuster auf den anderen Tank an, bekam er von einem Tank keine Hilfe: Die Erkennung las aus der Maske nur
 den eigenen Platz.
@@ -41266,6 +41306,8 @@ den eigenen Platz.
 - *Prüfgrad:* Code, Quelltext, Compile, Prüfskripte; im Spiel nicht beobachtet.
 - *Vorhersage:* `bmr-names-other-tank-gets-help`.
 
+### A1358 · Dunkelritter: MP und Darkside am Anfang eines Pulls (23.12.2026)
+
 Die Frage war, ob die feste Schwelle von 8500 MP für Edge und Flood of Shadow trägt.
 - *Sie trägt:* Ein GCD bringt höchstens 1400 MP (600 Combo, 600 Blood Weapon, 200 Erholung; 5.217 eigene Aktionen vom 12. und 13.12.2026);
   unter 8600 läuft nichts über. Höher darf sie nicht liegen, tiefer nimmt sie dem Burst Edges.
@@ -41278,6 +41320,8 @@ Die Frage war, ob die feste Schwelle von 8500 MP für Edge und Flood of Shadow t
 - *Prüfgrad:* Mitschnitte, Wirktexte, Compile, Prüfskripte; im Spiel nicht beobachtet.
 - *Vorhersage* (ACT): Erste Edge oder Flood je Pull spätestens rund 5 s nach der ersten eigenen Aktion, wenn die MP voll sind oder Darkside fehlt.
 
+### A1359 · Krieger: Orogenie im Rudel, sobald Surging Tempest liegt (23.12.2026)
+
 Gefunden mit A1358 als gleiche Stelle: Die Reborn-Rotation des Kriegers hielt Orogeny wie Upheaval und Onslaught in den ersten vier GCDs
 jedes Kampfs zurück, auch im Rudel, wo es keinen Opener mit Gruppenbuffs gibt.
 - *Behoben:* Orogeny geht dort, wo es mehr bringt als Upheaval (ab drei Gegnern), sobald Surging Tempest liegt. Ein Gegner: unverändert.
@@ -41287,6 +41331,8 @@ jedes Kampfs zurück, auch im Rudel, wo es keinen Opener mit Gruppenbuffs gibt.
   berichtigt, die Bedingung steht jetzt in der Rotation.
 - *Prüfgrad:* Code, Wirktexte, Compile, Prüfskripte; kein Mitschnitt als Krieger, im Spiel nicht beobachtet.
 
+### A1360 · Sperrstatus ohne Ende: Plan und Rotation widersprechen sich nicht (23.12.2026)
+
 Die zwei Lesarten eines Sperrstatus ohne Restzeit sind kein Widerspruch.
 - *Am Code:* `PlayerAbilitiesLocked` übernimmt die Restzeit 0, der Tankbuster-Plan rechnet also mit „endet jetzt“. Gedrückt wird unter dem Status
   nichts: `ActionUpdater.CanDoAction` fragt `PlayerHasLockActions` vor jedem Druck, auch vor dem des Plans.
@@ -41295,6 +41341,8 @@ Die zwei Lesarten eines Sperrstatus ohne Restzeit sind kein Widerspruch.
 - *Belege in zwölf Spuren:* einmal ein Status ohne Ende (Außer Gefecht, 1284, 09.12.2026), kein Tankbuster dabei.
 - Kein Code geändert; Konzepte 03 und 09 tragen den Grund. *Prüfgrad:* Code gelesen, Spuren durchsucht.
 
+### A1361 · Weiser: „Use GCDs to heal“ ab Werk an (23.12.2026)
+
 - *Herkunft:* Die Option des Weisen steht seit Upstreams erster Fassung (141f9b27a, 23.11.2024, und davor) auf aus, ohne genannten Grund; A433 ließ sie stehen,
   weil „Heal over time against an enemy's damage over time“ sie beim Weisen nicht liest – das beantwortet nur jene Regel, nicht die Voreinstellung.
 - *Im Kampf:* Aus wartete ein Mitglied unter den Heilschwellen neben einem zweiten Heiler auf einen GCD des Weisen, bis es in der kritischen Klasse stand.
@@ -41302,6 +41350,8 @@ Die zwei Lesarten eines Sperrstatus ohne Restzeit sind kein Widerspruch.
 - *Falsifikation:* Kein Defekt – der andere heilt ja; sein Verhalten trägt keinen Grund. Option falsch – der Weise heilt vor allem mit
   Fähigkeiten; die gehen weiter zuerst. Nichts ändert sich – wer die Option selbst gestellt hat, behält seinen Wert.
 - *Prüfgrad:* Code und Heilmodell (Konzept 18), Compile; im Spiel nicht beobachtet.
+
+### A1362 · Kardion folgt der Aggro auf jedes Mitglied (23.12.2026)
 
 Kardion folgte der Aggro nur unter Tanks (A567). Schlugen die Gegner auf einen Heiler oder Schadensausteiler, während ein Tank lebte, heilte es nach der
 Liste den Tank, den niemand schlug.
@@ -41313,6 +41363,8 @@ Liste den Tank, den niemand schlug.
 - *Falsifikation:* Kein Defekt – die Heilschwellen fangen ihn; ohne Kardion kostet das GCDs, die Kardion umsonst leistet. Option falsch – Hin und Her; ein GCD
   Bestätigung und die Ausnahme oben. Nichts ändert sich – solange der Tank die Gegner hält, richtig so.
 - *Prüfgrad:* Code, Wirktexte, Compile; kein Mitschnitt mit dieser Lage geprüft, im Spiel nicht beobachtet.
+
+### A1363 · Triage: die eigene Unverwundbarkeit gibt Hilfe für ein Mitglied frei (23.12.2026)
 
 Brauchte der Tankbuster-Plan das Glied, das auch einem kritischen Schadensausteiler hülfe, behielt der Tank es, obwohl seine Unverwundbarkeit bereitstand; der andere starb
 an einem Treffer, den beide überlebt hätten. Beim anderen Tank galt die Übernahme schon.
@@ -41326,22 +41378,30 @@ an einem Treffer, den beide überlebt hätten. Beim anderen Tank galt die Übern
 - *Nachgezogen:* Konzept 09 sagte an einer Stelle noch, ein nur von BossModReborn angekündigter Tankbuster nenne dem anderen Tank keine Hilfe (seit A1357 falsch).
 - *Prüfgrad:* Code, Wirktexte, Compile; im Spiel nicht beobachtet, kein zweiter Prüfer.
 
+### A1364 · Rettung des Co-Tanks unter Totenerweckung (23.12.2026)
+
 „Take the enemy from a co-tank in danger“ ließ den Gegner bei einem Dunkelritter unter Living Dead (seit 451d9e90), auch wo die Heilung den Status nicht als Schutz zählt.
 Nach einer Notrettung fiel er mit dem nächsten Schlag auf 0 und schuldete Walking Dead seine vollen maximalen LP.
 - *Behoben:* Die Rettung liest Living Dead wie die Heilung (`IsUnprotectedForHealing`), außer ein Tankbuster ist auf ihn angesagt; dafür kann er es gewählt haben.
 - *Preis:* Wer Walking Dead ohne angesagten Treffer sucht, verliert den Auslöser und lebt.
 - *Prüfgrad:* Code, Wirktext 3638, Compile; im Spiel nicht beobachtet.
 
+### A1365 · Reinigung von Tödlichem weicht einem Mitglied der kritischen Klasse (23.12.2026)
+
 Ein Zustand, der am Ende tötet (Verhängnis), ging bei Heilern vor jeder Heilung, auch mit 12 s Restzeit neben einem Mitglied der kritischen Klasse; unter mehreren Trägern nahm RSR den nächsten statt den mit der kürzesten Zeit.
 - *Behoben:* Die Reinigung weicht der kritischen Klasse, solange je Träger ein GCD und einer als Reserve bleibt; zuerst kommt der mit der kürzesten Restzeit.
 - *Preis:* Eine aufgeschobene Reinigung hat nur noch einen GCD Reserve.
 - *Prüfgrad:* Code, Compile; im Spiel nicht beobachtet.
+
+### A1366 · Reinigung eines betäubten Tanks vor gewöhnlichen Heilungen (23.12.2026)
 
 Ein betäubter oder gelähmter Tank wartete auf seine Reinigung, bis weder Heilung noch Abwehr anstand; im großen Pull also die ganze Dauer, ohne eine Minderung drücken zu können.
 - *Behoben:* Greift ihn ein Gegner an und bliebe nach der Reinigung noch ein GCD des Zustands, geht sie vor jede Heilung außer der eines Mitglieds der kritischen Klasse. Erkannt am Wirktext (5850 Statuszeilen gelesen); Schlaf zählt nicht.
 - *Preis:* ein GCD Heilung später für ein Mitglied unter der Heilschwelle.
 - *Unbelegt:* dass ein Treffer auch einen schlafenden Spieler weckt; der Wirktext sagt es nicht.
 - *Prüfgrad:* Code, Statusblatt, Compile; im Spiel nicht beobachtet.
+
+### A1367 · Co-Tank in Gefahr: Rechnung gegen den härtesten bekannten Tankbuster (23.12.2026)
 
 „Take the enemy from a co-tank in danger“ rechnete gegen den Tankbuster, mit dem der Gegner in diesem Kampf zuletzt traf; vor dem ersten und vor einem härteren blieb die Übernahme still.
 - *Behoben:* Es zählt der härteste gemessene Tankbuster dieses Gegners, gefunden über Name und Gebiet (Speicher aus A1350), auch wenn eine unsichtbare Kopie des Bosses ihn austeilt.
@@ -41350,15 +41410,21 @@ Ein betäubter oder gelähmter Tank wartete auf seine Reinigung, bis weder Heilu
 - *Grenze:* Einträge ohne Namen des Gegners (vor A1350 gelernt) zählen erst, wenn die Aktion wieder vorkommt.
 - *Prüfgrad:* Code, Compile; im Spiel nicht beobachtet.
 
+### A1368 · Spontaneität wartet hinter einer lebensrettenden Heilung (23.12.2026)
+
 Spontaneität fiel für eine Wiederbelebung auch, wenn der nächste GCD ein Mitglied der kritischen Klasse geheilt hätte; mit ihr halten die Heiler ihre Heil-GCDs zurück, und diese Heilung fiel aus.
 - *Behoben:* Erreicht der nächste GCD als Heilung ein Mitglied der kritischen Klasse (`SavesALife`), wartet Spontaneität; ausgenommen „raise first“ und sein Wiederbelebungsbefehl.
 - *Preis:* Der Tote steht einen oder mehrere GCDs später auf.
 - *Prüfgrad:* Code, Compile; im Spiel nicht beobachtet.
 
+### A1369 · Wiederbelebung anderer unter der eigenen Temporären Unverwundbarkeit (23.12.2026)
+
 Ein frisch aufgehobener Heiler wartete unter Temporärer Unverwundbarkeit bis zu 5 s mit der nächsten Wiederbelebung, auch wenn kein angekündigter Treffer darin landete.
 - *Behoben:* Solange kein angekündigter Treffer in ihr landet, gehen Wiederbelebung, Phönixfeder und Spontaneität dafür sofort. Der Text von „Heal and protect yourself while the raise protection lasts“ sagt es, sechs Sprachen.
 - *Preis:* ein unangekündigter Treffer im Rest des Fensters (7 von 208 gemessenen Fenstern).
 - *Prüfgrad:* Code, Compile, Messung aus A539; im Spiel nicht beobachtet; Übersetzungen ohne Muttersprachler.
+
+### A1370 · Einzeltreffer eines Flächencasts öffnet weiter Gruppenminderungen (23.12.2026)
 
 Geprüft, ob ein gelisteter Flächencast, der nur ihn trifft, Gruppenminderungen verbraucht. Kein Code geändert.
 - *Messung:* zwölf Spuren, 1 224 Landungen gelisteter Casts, fünf auf ihn allein, alle fünf ohne Gruppe gespielt (Seiryu, Byakko). In einer Gruppe: keine.
@@ -41366,10 +41432,14 @@ Geprüft, ob ein gelisteter Flächencast, der nur ihn trifft, Gruppenminderungen
 - *Verworfen:* Öffnen erst ab zwei erreichten Mitgliedern; verfehlt die Zählung eine Instanz, fehlt der Gruppe die Minderung.
 - *Prüfgrad:* Messung an seinen Spuren und Code; für Savage gilt nur die Begründung aus der Aufnahme der Liste.
 
+### A1371 · Reinigung verteilter DoTs ohne antwortenden Gruppen-HoT (23.12.2026)
+
 Lag ein Schaden über Zeit auf mehreren Mitgliedern, reinigte kein Heiler ihn, sobald sein Job einen Gruppen-HoT gelernt hatte, auch wenn der auf Abklingzeit lag oder abgeschaltet war.
 - *Behoben:* Der HoT ersetzt die Reinigung nur, wenn er läuft oder kommt, bevor die Reinigungen fertig wären (ein GCD je Träger) und der DoT endet. Beim Weißmagier und Astrologen muss „Heal over time against an enemy's damage over time“ an sein.
 - *Preis:* je Reinigung ein Schadens-GCD, nur ohne Heil- und Abwehranlass.
 - *Prüfgrad:* Code, Compile; im Spiel nicht beobachtet.
+
+### A1372 · Herz des Korunds auf ein Mitglied der kritischen Klasse (23.12.2026)
 
 Geprüft, wer einem Damage Dealer der kritischen Klasse mit einem Einzelmittel hilft.
 - *Heiler:* kein Defekt. Göttlicher Segen, Celestial Intersection, Taurochole, Haima und Excogitation stehen im Heilpfad und gehen auf ihn; fehlen ihm LP, auch vor einem angekündigten Flächentreffer.
@@ -41378,6 +41448,8 @@ Geprüft, wer einem Damage Dealer der kritischen Klasse mit einem Einzelmittel h
 - *Preis:* 25 s ohne Herz für den Tank; vor einem Tankbuster auf ihn entscheidet die Triage.
 - *Messfehler:* Der erste Lauf fragte Status 2688 statt 2685 ab; verworfen und mit der Nummer aus dem Statusblatt wiederholt.
 - *Prüfgrad:* Code, Compile, Messung der Auslösung; der Einsatz im Spiel nicht beobachtet.
+
+### A1373 · Tankbuster mit unbekannter Maske: wessen er ist (23.12.2026)
 
 Sagt BossModReborn einen Tankbuster dicht hinter einem Raidwide an, gehört die Maske zum Raidwide, und der Tank setzte Verdammnis und Schutzwall auch für den Treffer auf den anderen Tank ein.
 - *Häufigkeit:* zwölf Spuren, 569 Abwehrzeilen im Fenster, in 70 davon war die Maske unbekannt.
@@ -41388,12 +41460,16 @@ Sagt BossModReborn einen Tankbuster dicht hinter einem Raidwide an, gehört die 
 - *Prüfgrad:* Code, Compile, Auszählung; im Spiel nicht beobachtet.
 - *Vorhersage:* Auf „taken for the other tank's“ folgt keine Zeile „taken for the other tank's hit you“.
 
+### A1374 · Krieger: Minderung im letzten GCD von Holmgang (23.12.2026)
+
 Unter Holmgang und unter 30 % LP sperrte die Reborn-Rotation jede Einzelabwehr bis zum letzten Augenblick; der erste Treffer danach traf den Krieger nahe 1 LP ohne Minderung.
 - *Behoben:* An der Linie „Use invulnerability below this HP“ wartet die Minderung, bis Holmgang binnen eines GCDs endet, und geht dann. Verdammnis und Urimpuls decken so die Zeit danach.
 - *Die 30 %* sind durch die Einstellung ersetzt, unter der Holmgang selbst fällt. Darüber gelten die gewöhnlichen Regeln.
 - *Preis:* Verdammnis fehlt dem nächsten Tankbuster bis zu 120 s.
 - *Umfang:* Nur der Krieger hatte diese Sperre; die anderen drei Tanks gelesen, keine solche Stelle.
 - *Prüfgrad:* Code und Compile; kein Mitschnitt als Krieger vorhanden, im Spiel nicht beobachtet.
+
+### A1375 · Tankbuster-Serie: Fenster unabhängig vom Job (23.12.2026)
 
 Ob mehrere Treffer eines Tankbusters als eine Serie zählen, hing am GCD des Jobs, mit dem er sie sah.
 - *Wirkung:* Knallregen trifft alle 2,14 s; ein Mönch mit 2,0 s GCD zerlegte ihn in sechs Einzeltreffer, und die Tabelle führte einen Treffer statt der Summe von 85 %.
@@ -41402,6 +41478,8 @@ Ob mehrere Treffer eines Tankbusters als eine Serie zählen, hing am GCD des Job
 - *Preis:* Zwei Einsätze ohne Balken binnen 2,5 s verschmelzen für einen schnellen Job öfter; das bringt mehr Abwehr.
 - *Prüfgrad:* Code und Compile; im Spiel nicht beobachtet.
 
+### A1376 · Flächengröße: stehende Barriere abgezogen (23.12.2026)
+
 Eine Fläche ab 25 % erwartetem Anteil öffnete jede Gruppenminderung, auch wenn Schilde auf allen den Treffer schon auffingen.
 - *Behoben:* Vom Anteil geht je Mitglied die Barriere ab, deren Status den letzten Treffer überdauern. Maßgeblich ist das Mitglied mit dem kleinsten Schild.
 - *Sicherung:* Darunter fragt die zweite Stufe weiter, ob jemand unter die Heilschwelle der Fläche fiele.
@@ -41409,17 +41487,23 @@ Eine Fläche ab 25 % erwartetem Anteil öffnete jede Gruppenminderung, auch wenn
 - *Preis:* Verbraucht ein Vortreffer den Schild nach der letzten Druckfrist, fehlt die Minderung.
 - *Prüfgrad:* Code und Compile; im Spiel nicht beobachtet.
 
+### A1377 · Limit Break und Kanal: ein ungelisteter Raidwide hält nicht mehr auf (23.12.2026)
+
 Ein Raidwide, den die Flächenliste nie aufnimmt (Aufnahme aus, Kreszentia allein), hielt Limit Break und langen Kanal bei jedem Wirken bis nach dem Treffer auf.
 - *Behoben:* Hat er den Spieler in dieser Sitzung schon getroffen, ohne ihn zu töten, und läuft niemand in der Restzeit aus seinem Kreis, sperrt er nicht mehr.
 - *Verworfen:* die Formfrage „erreicht jedes lebende Mitglied“ aus dem TODO. Stehen alle in einem kleinen Kreis, hätte das Limit Break den Spieler darin festgehalten; allein fehlt ihr das Mitglied zum Vergleich.
 - *Preis:* Eine Fläche ohne Rand, deren Schaden mit dem Abstand sinkt, zählt nach dem ersten überlebten Treffer als unausweichlich, wie eine gelistete.
 - *Prüfgrad:* Code und Compile; im Spiel nicht beobachtet, kein Mitschnitt aus Kreszentia.
 
+### A1378 · Gezielte Treffer: Umrechnung auf den LP-Vorrat des Jobs (23.12.2026)
+
 Die Tabelle gezielter Treffer hielt den Anteil an den LP dessen, der getroffen wurde. Ein Wert vom Dragoon unterschätzte den Treffer für Magier und Heiler um knapp 10 %.
 - *Behoben:* Abgelegt wird der Anteil für den Vorrat des Weißmagiers, gelesen für den des nächsten Ziels; das Verhältnis kommt aus dem Jobblatt.
 - *Beispiel:* 23 % am Dragoon sind 25,2 % am Magier; der Treffer erreicht damit die Größe eines großen Schildes und wird gemindert.
 - *Preis:* Ein früher an einem Nahkämpfer gemessener Wert liest sich für Nahkämpfer bis zur nächsten sauberen Landung bis 9 % zu klein. Ausrüstung und Rüstung bleiben ungerechnet.
 - *Prüfgrad:* Jobblatt über xivapi gelesen (23.12.2026), Code und Compile; im Spiel nicht beobachtet.
+
+### A1379 · Tankwechsel: Resistenzsenkung durch einen Tankbuster zählt (23.12.2026)
 
 Legt ein Boss mit dem Tankbuster eine Resistenzsenkung statt einer Verwundbarkeit, blieb Geteiltes Leid aus, und ein Co-Tank mit derselben Senkung galt als sicherer Empfänger.
 - *Beleg:* Module von BossModReborn (e12406745): Susano (Extreme) und Twintania legen sie selbst; bei DMU steht der Tankbuster dabei.
@@ -41428,11 +41512,15 @@ Legt ein Boss mit dem Tankbuster eine Resistenzsenkung statt einer Verwundbarkei
 - *Preis:* Trifft der nächste Tankbuster mit einer anderen Art, wechselt RSR einmal zu oft.
 - *Prüfgrad:* Code und Compile; in seinen Mitschnitten kommt kein solcher Tankbuster vor, im Spiel nicht beobachtet.
 
+### A1380 · Duty Support: Job aus der Gruppenliste (23.12.2026)
+
 Ob ein Tank des Duty Support als Tank erkannt wird, hing daran, dass die Figur ihren Job selbst trägt. Trägt sie keinen, galt die Gruppe als ohne Tank, und jeder angesagte Tankbuster mit fremder Maske öffnete die Einzelabwehr der Schadensausteiler.
 - *Gemessen:* In 30 Mitschnitten tragen verbündete NPCs in Geschichtsinhalten ihren Job an der Figur; ein Duty Support kommt darin nicht vor.
 - *Gebaut:* Nennt die Figur keinen Job, liest RSR ihn aus der Gruppenliste des Clients. Trägt sie ihn, ändert sich nichts.
 - *Messmittel:* `DefenseTrace.log`, Zeile „party NPC … role read from the party list“.
 - *Prüfgrad:* Strukturen am Quelltext von FFXIVClientStructs gelesen, Compile; dass die Liste einen NPC unter seiner Figuren-Id führt, belegt nur der Quelltext eines anderen Rotationswerkzeugs. Im Spiel nicht beobachtet.
+
+### A1381 · Ohne Heiler: Grenze für einen ausbleibenden Tankbuster (23.12.2026)
 
 Ohne lebenden Heiler hält RSR Minderungen für einen ausbleibenden Tankbuster bis zum Doppelten des kürzesten Abstands zurück; die Zahl 2 war nicht hergeleitet.
 - *Gemessen:* 30 Mitschnitte, 110 Kämpfe mit 200 Tankbustern auf ihn; der nächste kam in 41 % der Fälle später als nach dem Doppelten des bis dahin kürzesten Abstands.
@@ -41441,11 +41529,15 @@ Ohne lebenden Heiler hält RSR Minderungen für einen ausbleibenden Tankbuster b
 - *Entscheidung:* Kein Code geändert.
 - *Prüfgrad:* Modell mit Selbsttest; Selbstheilung und Bosswerte bleiben Annahmen.
 
+### A1382 · Gelistete Flächen sind keine Tankbuster (23.12.2026)
+
 Offen war, ob ein Tankbuster, der in der Flächenliste steht, dauerhaft Plan, Tankwechsel und Unverwundbarkeit verliert.
 - *Gemessen:* 30 Mitschnitte; 283 gelistete Aktionen trafen 1.637-mal mindestens vier Ziele, keine traf je allein einen Tank. Die zwei doppelt gelieferten Ids (Dread Wind, Light of Judgment) sind nach dem Aktionsblatt Raidwides mit 50 und 100 y um den Wirkenden.
 - *Entscheidung:* Kein Code. Die im TODO genannte Konstruktion „die Tankbuster-Liste geht vor“ hätte zwei Raidwides zu Tankbustern gemacht; das Entfernen nach einem Einzeltreffer hätte keinen beobachteten Fall behoben.
 - *Bleibt:* Ein Tank-Kegel, der in einer Vierergruppe einmal alle vier trifft, käme in die Liste und bekäme nur die Abwehr eines unbewerteten Tankbusters.
 - *Prüfgrad:* Messung an Mitschnitten, Aktionsblatt; epische Raids kommen in den Mitschnitten nicht vor.
+
+### A1383 · Flächenangriffe in zwei Teilen zählen zusammen (23.12.2026)
 
 Viele Flächen landen in zwei Teilen: der gelistete Cast und kurz danach eine gleichnamige Aktion ohne Wirkzeit. Traf schon der Cast, zählte der zweite Teil nicht, und der Angriff stand zu klein in der Tabelle.
 - *Berichtigt:* Die Annahme des TODO, solche Treffer messe die Tabelle gar nicht, gilt nur noch zum Teil: Landet der Cast leer, werden sie seit A272 gemessen (30 Mitschnitte: 64 von 64 Fällen haben diese Form).
@@ -41455,16 +41547,22 @@ Viele Flächen landen in zwei Teilen: der gelistete Cast und kurz danach eine gl
 - *Vorhersage:* In `DefenseTrace.log` folgt auf „area cast landed: Super-Sanctus #50158“ eine Zeile „follow-up of #50158“.
 - *Prüfgrad:* Messung an Mitschnitten, Compile; im Spiel nicht beobachtet.
 
+### A1384 · Krieger behält Urimpuls für den eigenen Pull (23.12.2026)
+
 Im Pull ging Urflackern über den Heilpfad, der vor der Einzelabwehr läuft, an ein nicht kritisches Mitglied unter der Schwelle; Urimpuls teilt seine Abklingzeit und fehlte dem Krieger 25 s gegen alle Gegner des Pulls.
 - *Gebaut:* Ein Pull auf ihn, für den die Einzelabwehr Urimpuls wirken würde, zählt als eigener Bedarf wie ein Tankbuster (`NeedsBloodwhettingHimself`). Ein kritischer Heiler gewinnt dagegen immer, jedes andere kritische Mitglied, solange der Krieger nicht selbst kritisch ist und kein gemessener Tankbuster läuft. Unter einer Unverwundbarkeit, die Urimpuls überdauert, besteht der Bedarf nicht.
 - *Preis:* Ein nicht kritisches Mitglied hängt bis nach dem Pull am Heiler.
 - *Prüfgrad:* Wirktexte, Compile; kein Mitschnitt als Krieger, im Spiel nicht beobachtet; die Übersetzungen hat kein Muttersprachler gelesen.
+
+### A1385 · Tankbuster-Plan: kein Druck vor einem Stun, weil nichts ihn ansagt (23.12.2026)
 
 Die Prämisse des Punkts trägt nicht: BossModReborn kündigt keinen Stun an.
 - *Quelle:* Alle Schnittstellen von BossModReborn (`IPCProvider`, e5bdd0b6d, 18.12.2026) gelesen; keine nennt einen Stun, die Sondermodi sind Pyretic, Stillstand, Frost und Irreführung.
 - *Messung:* 30 Mitschnitte, 178 verschiedene Tankbuster-Casts auf Spieler, keiner mit einem Status auf dem Ziel, der Aktionen sperrt; dieselbe Abfrage fand in denselben Mitschnitten 397 Einträge „Stun“ und 583 „Down for the Count“ auf Spielern.
 - *Ergebnis:* kein Code. Konzept 09, „Spielerweite Sperre und Frist“.
 - *Prüfgrad:* Quelltext und Messung; ein epischer Raid ist nicht in den Mitschnitten.
+
+### A1386 · Gemeinsam fallende Gegner: Halten vor dem Treffer, der einen fällen könnte (23.12.2026)
 
 Die Rücklage der gemeinsam fallenden Gegner (Tablitauren, Lamien) ist ein halbes Fenster des gemessenen Stroms. Ist der Strom zu klein gemessen oder der Weg lang, ist ein Treffer größer als sie, und ein Mitglied fiel von über der Rücklage, während das andere voll stand.
 - *Gebaut:* RSR hält ein Mitglied auch, sobald der größte eigene Treffer in diesem Gebiet es fällen könnte und ein anderes um mehr als die Rücklage voller ist (`KillOrder.HoldTogether`).
@@ -41473,11 +41571,15 @@ Die Rücklage der gemeinsam fallenden Gegner (Tablitauren, Lamien) ist ein halbe
 - *Vorhersage:* Die Zeile „kill rule: … must fall with … under your largest hit here“ erscheint nur, wo Rücklage und Treffer so stehen; sie ist deshalb keine Pflichtzeile.
 - *Prüfgrad:* Rechnung am Lauf vom 11.11.2026, Compile; im Spiel nicht beobachtet.
 
+### A1387 · Urflackern: Mitglieder unter wirkungsloser Heilung bleiben ausgenommen (23.12.2026)
+
 Offen war, ob Minderung und Barriere von Urflackern unter Fluch des Drachen wirken und das Ziel sie umsonst verliert.
 - *Gemessen (30 Mitschnitte):* Sie wirken: Stem the Tide hob die Barriere eines Verfluchten von 0 auf 7 %. Von 72 Trägern des Status 1419 starb keiner; zwei fielen unter 60 %.
 - *Wirktexte:* Chaoserde (1605) endet mit 1 LP statt mit dem Tod, Mounted (1420) hebt günstige Wirkungen auf.
 - *Entscheidung:* kein Code. Der Heilanteil verfiele, und dem Krieger fehlte Urimpuls; für einen Tankbuster auf den Verfluchten geht die Hilfe schon.
 - *Prüfgrad:* Messung und Wirktexte.
+
+### A1388 · Treffer nach einem Tankbustermarker gelten je Boss (23.12.2026)
 
 Der gelernte Treffer nach einem Tankbustermarker galt je Gebiet und Marker-Pfad. Mehrere Bosse eines Gebiets nutzen denselben Pfad; der Tank plante dann mit Aktion, Verzug und Schaden des vorigen Bosses.
 - *Gemessen (30 Mitschnitte):* 24 von 64 Paaren aus Gebiet und Pfad kündigten verschiedene Aktionen an, meist die verschiedener Bosse; vor 83 von 412 Treffern stand der Eintrag einer anderen Aktion.
@@ -41486,17 +41588,23 @@ Der gelernte Treffer nach einem Tankbustermarker galt je Gebiet und Marker-Pfad.
 - *Preis:* Jeder Boss lernt für sich; ein Marker ohne Treffer kostet je Boss einmal eine Abwehr.
 - *Prüfgrad:* Messung, Compile, Prüfrahmen der Markertreffer; im Spiel nicht beobachtet.
 
+### A1389 · Flächenheilung neben dem Irdischen Stern eines anderen bleibt (23.12.2026)
+
 Offen war, ob RSR die Gruppe trotz des Irdischen Sterns oder Makrokosmos eines anderen Astrologen sofort heilen soll.
 - *Gemessen (30 Mitschnitte):* 208 fremde Sterne, 88 % Überheilung; in 57 Fällen ging binnen 5 s eine eigene Flächenheilung voraus, davon vier Heilzauber mit Mana (sonst Afflatus Rapture und Assize).
 - *Entscheidung:* kein Code. Warten spart vier Schadens-GCDs und lässt die Gruppe länger tief stehen.
 - *Grenze:* Die Heilung der elf Mikrokosmen steht nicht im gelesenen Aktionseffekt.
 - *Prüfgrad:* Messung.
 
+### A1390 · Fernangriff des Tanks auf lose Gegner nur mit eigener Haltung (23.12.2026)
+
 Greift ein Gegner den Heiler an und klingt Herausforderung ab, nimmt der Tank ihn mit dem Fernangriff – auch ohne Haltung, bis zu zwölf GCDs ohne Wirkung auf die Feindschaft.
 - *Gebaut:* Der Fernangriff verlangt die eigene Haltung (`TankRangedPickUp`).
 - *Zwei Tanks:* kein Defekt. Die Provozieren-Liste folgt schon „Provoke when there is another tank in the party“, und der Fernangriff liest nur sie.
 - *Verworfen:* die Haltung dafür annehmen; mit zwei Haltungen wandert auch der Boss.
 - *Prüfgrad:* statisch, Compile; im Spiel nicht beobachtet.
+
+### A1391 · Tötungsreihenfolge: angekündigter Treffer zählt nur, wenn er sich verhindern lässt (23.12.2026)
 
 In den letzten Sekunden jedes gegnerischen Zaubers sprangen die Einzelzielangriffe des Beastmasters und des Blaumagiers allein auf den Wirker, auch wenn er vor dem Zauberende nicht fallen konnte.
 - *Gebaut:* In der Reihenfolge der Ziele zählt ein angekündigter Treffer nur, wenn der Wirker mit dem ganzen Schaden, den die Gegner gerade verlieren, vor dem Zauberende fällt (`CanFallBeforeCastEnds`). Danach zählt er als gemessener Schaden.
@@ -41505,12 +41613,16 @@ In den letzten Sekunden jedes gegnerischen Zaubers sprangen die Einzelzielangrif
 - *Preis:* Flächenschaden zählt mehrfach, der Wirker gilt dann zu oft als erreichbar, wie vorher.
 - *Prüfgrad:* statisch, Compile; im Spiel nicht beobachtet.
 
+### A1392 · Waffengang: die fünf Sekunden von Arms Up gerechnet (23.12.2026)
+
 In einer Fläche hielt die Bewegungssperre den Paladin für einen Gruppentreffer im Kanal, auch wo die Gruppe durch sein Bleiben nichts gewann, und Waffengang begann nicht, wenn vor dem Raidwide eine Fläche unter ihm lag.
 - *Gemessen (30 Mitschnitte, 64 Waffengänge):* Arms Up liegt mit dem Druck auf der Gruppe und dauert 5,0 s (529 Meldungen), alle 3 s erneuert, auch wenn der Kanal nach 0,2 s endete.
 - *Gebaut:* Halten nur, wenn der Treffer nach der Restzeit von Arms Up landet und, wo er gemessen ist, die 15 % über das Leben des Mitglieds entscheiden (`MitigationDecidesLife`). Reflexion gilt nur als Ersatz, wenn am Ziel der KI ein Gegner in ihrer Reichweite steht. Landet der Raidwide binnen 5 s, beginnt Waffengang immer.
 - *Preis:* Ist die Flächentabelle zu klein, geht der Paladin, und die 15 % fehlen.
 - *Umfang:* Das Halten wirkt nur mit „Lock movement while casting“ (ab Werk aus); der Beginn gilt immer.
 - *Prüfgrad:* Messung, Compile; im Spiel nicht beobachtet.
+
+### A1393 · Minderungen, die in der Tabelle fehlten (23.12.2026)
 
 Beim Bau von A1392 gefunden: Arms Up stand nicht in `MitigationByStatusId`; `MitigationDecidesLife` antwortete deshalb immer mit Ja (Halten wie vor A1392). Die Prüfung auf dieselbe Klasse fand weitere Status ohne Wert.
 - *Gemessen (30 Mitschnitte):* 2.792 von 51.536 Treffern auf Mitglieder landeten unter mindestens einem davon: Sacred Soil 1.765, Arms Up 310, Clarity of Corundum 273, Knight's Resolve 261, Stem the Flow 249, Tengentsu's Foresight 50, Nascent Glint 44, Shield Wall 5. 313 von 1.816 Aktionen trafen so mindestens einmal, zehn immer.
@@ -41519,6 +41631,8 @@ Beim Bau von A1392 gefunden: Arms Up stand nicht in `MitigationByStatusId`; `Mit
 - *Unbelegt:* der Wert für Land Waker, Dark Force und Gunmetal Soul (Text im Blatt leer; dritte Stufe wie Last Bastion).
 - *Eigener Fehler:* A286 prüfte nur Status, die heißen wie ihre Aktion; A1392 ging hinaus, ohne den Wert von Arms Up nachzuschlagen.
 - *Prüfgrad:* Messung, Generatorprüfung, Compile; im Spiel nicht beobachtet.
+
+### A1394 · Tanzimprovisation beginnt nur, wo ihr Finale noch passt (23.12.2026)
 
 **Anlass:** TODO „Tanzimprovisation in Gefahr: Improvised Finish vor dem Schritt“.
 
@@ -41540,6 +41654,8 @@ Konzept 01 und 14 nannten das Regen als beendet; berichtigt.
 **Prüfgrad:** Compile, Prüfskripte, Auszählung. Im Spiel nicht beobachtet; kein Muttersprachler hat die Texte gelesen.
 Vorhersage `improvisation-ends-with-its-finish`.
 
+### A1395 · Fehlende Funktion von BossModReborn gilt als keine Aussage (23.12.2026)
+
 **Anlass:** TODO „BossMod-Schnittstellen: fehlende Funktion als ‚BossMod sagt nichts‘“.
 
 **Befund:** `BMRInfo_IPCSubscriber` wird mit `SafeWrapper.AnyException` eingebunden; der Wrapper fängt den Fehler einer fehlenden Funktion und liefert
@@ -41553,6 +41669,8 @@ Das ursprüngliche BossMod liest RSR nicht (`IsReady("BossModReborn")`); das Kon
 (e5bdd0b6d, 18.12.2026); es greift, wenn eine künftige Fassung eine davon umbenennt.
 
 **Prüfgrad:** Compile und Quelltext von EzIPC (Kopie in einem fremden Repository, nicht die ausgelieferte Fassung).
+
+### A1396 · Tödlicher Zähler: True Walking Dead geheilt, BossMod findet den Weg (23.12.2026)
 
 **Anlass:** TODO „Tödlicher Zähler: True Walking Dead, Blick nach dem ersten Fehlschlag, Zauber im Fenster, PvP“.
 
@@ -41579,6 +41697,8 @@ Dauer des Vorlaufs.
 **Prüfgrad:** Compile, Prüfskripte, Quelltext von BossModReborn. Im Spiel nicht beobachtet.
 
 *Vorhersage:* `death-counter-gaze-pause-resumes`: Nach „stands for a gaze“ folgt wieder „BossMod walks you“ oder das Ende.
+
+### A1397 · Zurückhaltung nur für den kleinen Cast der Vorhersage (23.12.2026)
 
 **Anlass:** TODO „Zurückhaltung bei kleinem Cast: Erfolgsmaß, Abbruch und Sonde“ und „… proaktive Zuordnung über den
 Beginn“. Beide in einem Durchgang, weil das Erfolgsmaß die Zuordnung beurteilt und mit ihr wechselt.
@@ -41610,6 +41730,8 @@ Beginnen zwei Casts zusammen und landen nacheinander, zählen sie zu groß.
 *Vorhersage:* `small-cast-hold-not-refuted`: Nach „… held: BossModReborn's raidwide … came with …“ steht nie „small-cast hold
 refuted“; steht es doch, war die Zuordnung bei dieser Aktion falsch, und RSR hält dort nicht mehr.
 
+### A1398 · Verschiedene Flächen, die zusammen landen, zählen zusammen (23.12.2026)
+
 **Anlass:** TODO „Flächenabwehr: zwei kleine Casts, die zusammen landen“, gefunden mit A1397.
 
 **Befund:**
@@ -41639,6 +41761,8 @@ zusammen“.
 *Vorhersage:* `area-hits-together-noted`: Wirken zwei Gegner Brodelnder Kampfgeist (#46466, #46467) zugleich, steht „area hits
 together: …“ in der Spur; fehlt die Zeile dort, greift die Regel nicht.
 
+### A1399 · Flächencasts unter zwei GCDs bekommen ein Fenster (23.12.2026)
+
 **Anlass:** TODO „Vorfilter: Zeitfenster an kurzen gelisteten Casts nachzählen“.
 
 **Befund:** `IsHostileCastingBase` antwortet, solange der Balken noch einen bis zwei GCDs läuft. Ein gelisteter Cast bis zu
@@ -41662,6 +41786,8 @@ unterbrechbare Cast“.
 
 **Prüfgrad:** Compile, Prüfskripte, Auszählung der Mitschnitte. Im Spiel nicht beobachtet.
 
+### A1400 · Tiefe Gewölbe: Messungen mit starker Ausrüstung bleiben gültig (23.12.2026)
+
 **Anlass:** TODO „Tiefe Gewölbe: Messung mit starker Ausrüstung einsparend gelesen“.
 
 **Befund:** kein Defekt in der genannten Lage. Der nächste Speicherstand beginnt nicht mit schwacher Ausrüstung: Der
@@ -41675,6 +41801,8 @@ zu klein, danach hält die Tabelle den höheren. Um wie viel, ist unbelegt.
 Stufensynchronisation: nicht abgelegt“.
 
 **Prüfgrad:** Text des Clients über xivapi, Lesen des Codes. Kein Plugin-Code geändert.
+
+### A1401 · Flächenserien: sauber gemessen am Endstand (23.12.2026)
 
 **Anlass:** TODO „Flächentabelle: Serien aus der alten Datei sinken nie“.
 
@@ -41699,6 +41827,8 @@ Endstand als sauberer Messung.
 **Prüfgrad:** Compile, Prüfskripte (`check_learned_writes.py` mit fünf neuen Fehlerfällen), Zählung in seinen Tabellen. Im
 Spiel nicht beobachtet.
 
+### A1402 · Laufender HoT: volle Wirkung bleibt bei 15 s (23.12.2026)
+
 **Anlass:** TODO „Laufender HoT: Schwellensenkung über pauschal 15 s“.
 
 **Befund:** kein Defekt. Die vorgeschlagene Konstruktion (Restzeit geteilt durch die Laufzeit aus dem Wirktext) misst das
@@ -41714,6 +41844,8 @@ sicheren Seite: eine Heilung zu früh.
 
 **Prüfgrad:** Auszählung der Mitschnitte. Kein Plugin-Code geändert.
 
+### A1403 · Schädliche Casts auf Träger desselben Status: kein Defekt (23.12.2026)
+
 **Anlass:** TODO „Schädliche Casts: Landung auf einem Mitglied, das den Status schon trägt“.
 
 **Befund:** kein Defekt. Die tragende Annahme, das Spiel lege einen liegenden Status nicht neu, war als unbelegt geführt und
@@ -41727,6 +41859,8 @@ zwei Aktionen (#870 mit 47, #3306 mit 15). Nicht getrennt ist, ob dort ein ander
 Schadenstabellen“, *Schädliche Casts*, und Tabelle der Annahmen.
 
 **Prüfgrad:** Auszählung der Mitschnitte.
+
+### A1404 · Gelernter Flächenanteil sinkt innerhalb einer Version nicht (23.12.2026)
 
 **Anlass:** TODO „Flächentabelle: Güte des gelernten Anteils innerhalb einer Version ungeprüft“.
 
@@ -41742,6 +41876,8 @@ dedupliziert nach Aktion, Wirkendem und Sekunde des Wirkbeginns.
 Kampf trägt“. Kein Plugin-Code geändert.
 
 **Prüfgrad:** Auszählung der Mitschnitte, Lesen des Codes.
+
+### A1405 · Außerhalb des Kampfes warten auch Verstärker einer Heilung (23.12.2026)
 
 **Anlass:** TODO „Heilsperre ohne Gegner: Verstärker der Heilung“.
 
@@ -41761,6 +41897,8 @@ Verstärker dort nicht als Rettung zählt. Über den TODO-Punkt hinaus erfasst: 
 
 **Prüfgrad:** Compile, Prüfskripte, Wirktexte aller Aktionen in `ActionId.resx` nach den Worten durchsucht, die acht Texte
 wörtlich über xivapi gelesen. Im Spiel nicht beobachtet.
+
+### A1406 · Füllheilung bricht ab wie jede andere Einzelheilung (23.12.2026)
 
 **Anlass:** TODO „Füllheilung: Abbruch, wenn das Ziel während des Wirkens hochgeheilt wird“.
 
@@ -41782,6 +41920,8 @@ Schnittstelle ist und abgeleitete Rotationen sie lesen dürfen.
 wenn nach einem solchen Zauber das Ziel durch andere über Linie und Schwelle steht und die Zeile fehlt.
 
 **Prüfgrad:** Compile, Prüfskripte, Lesen des Codes. Im Spiel nicht beobachtet.
+
+### A1407 · HoT gegen DoT: angekündigte Treffer mitgerechnet (23.12.2026)
 
 **Anlass:** TODO „HoT gegen DoT: angekündigter Treffer in Frage 1 nicht gerechnet“.
 
@@ -41805,6 +41945,8 @@ nach dem HoT kommt, kennt der Pfad nicht.
 **Prüfgrad:** Compile, Prüfskripte, Rechnung mit angenommenen Tickgrößen. Im Spiel nicht beobachtet; kein Muttersprachler hat
 die Übersetzungen gelesen.
 
+### A1408 · Upstream 7.5.8.30: Boden unter Bodenflächen und Sprüngen (23.12.2026)
+
 **Anlass:** Upstream 7.5.8.30 (cdcf6e3c2): Bodenflächen nicht auf weggebrochenen Boden.
 
 **Bewertung:** Übernommen und erweitert. Upstreams Signatur am Client vom 19.12.2026 geprüft: eine Fundstelle (0x866510); sie
@@ -41825,6 +41967,8 @@ aus); ein schwebender Gegner wird waagerecht gemessen, der Boden darf bis zu 10 
 *Vorhersage:* `no-leap-held-on-solid-floor`.
 
 **Prüfgrad:** Compile, Prüfskripte, Client disassembliert. Im Spiel nicht beobachtet.
+
+### A1409 · Gruppenminderungen strecken nur vor kleinen Treffern (23.12.2026)
 
 **Frage:** Sollen Gelehrter und Weiser ihre Gruppenmittel strecken wie Weißmagier und Astrologe?
 
@@ -41848,6 +41992,8 @@ Tanks. Gelehrter und Weiser strecken jetzt mit. Damit tut die Tank-Option, was i
 
 **Prüfgrad:** Messung mit Modell, Compile, Prüfskripte. Im Spiel nicht beobachtet.
 
+### A1410 · Fremde Gruppenminderung löst die eigene Streckung nicht aus (23.12.2026)
+
 **Frage:** Soll die Gruppenminderung des anderen Heilers die eigene Streckung auslösen wie eine eigene?
 
 **Messung:** Dieselben 1.076 Raidwides wie A1409, vier Heilerpaare (Weißmagier und Gelehrter, Weiser und Weißmagier, Astrologe
@@ -41857,6 +42003,8 @@ verhindern beide 0 bis 1,5 % weniger Schaden.
 **Entscheidung:** nicht gebaut. Kein Plugin-Code. Konzept 08 und 15 fortgeschrieben.
 
 **Prüfgrad:** Modell an gemessenen Treffern, ohne LP-Verlauf und mit 8 % je Barriere.
+
+### A1411 · Gegnerische Kegel: Zahl der Zeichnung ist kein Winkel (23.12.2026)
 
 **Frage:** Zeigt die Zahl hinter „fan“ im Omen den Winkel des Treffers?
 
@@ -41877,6 +42025,8 @@ Dort fehlten Selbstschutz, Flächenabwehr, Heilung vor dem Treffer und die Sperr
 *Vorhersage:* `numbered-cone-reaches-player`.
 
 **Prüfgrad:** Abgleich mit Modulcode, Compile, Prüfskripte. Im Spiel nicht beobachtet.
+
+### A1412 · Eigene Kegel mit ihrer eigenen Breite (23.12.2026)
 
 **Frage:** Treffen alle eigenen Kegel 120°, wie die Zielwahl sie zählt?
 
@@ -41900,6 +42050,8 @@ seitliche Gegner mit und hält die Fläche zurück, wo sie einen träfe, der noc
 **Prüfgrad:** Messung an Mitschnitten, Compile, Prüfskripte. Im Spiel nicht beobachtet; die Treffer eines Kegels stehen
 nicht in der Spur, eine Vorhersage dort ist deshalb nicht ablesbar. Im nächsten Mitschnitt zeigt dieselbe Messung, ob der
 Barde mit Quick Nock oder Ladonsbite seltener nur einen Gegner trifft.
+
+### A1413 · Blickrichtung für jeden Status, dessen Ende sie liest (23.12.2026)
 
 **Frage:** Welche Regel gilt für einen Status, dessen Wirkung beim Ablauf aus der Blickrichtung geht?
 
@@ -41927,6 +42079,8 @@ bewegt BossMods KI die Figur, entfällt der Zuschlag. Ist die Option aus, gelten
 **Prüfgrad:** Statusblatt, Modulcode, Mitschnitte für einen Kampf, Compile, Prüfskripte. Im Spiel nicht beobachtet; die
 Übersetzungen hat kein Muttersprachler gelesen.
 
+### A1414 · Ob ein Toter in Sicht ist, urteilt das Spiel (23.12.2026)
+
 **Frage:** Wird ein Toter belebt, den das Spiel beleben ließe, RSRs Strahl aber verdeckt sieht?
 
 **Defekt:** Nein. Die Totenliste fragte den Strahl. Ein Toter, den nur der Strahl sah, stand umgekehrt als nächster an, die
@@ -41945,6 +42099,8 @@ entscheidet der Strahl wie bisher.
 
 **Prüfgrad:** Spuren, Aktionsblatt, Compile, Prüfskripte. Im Spiel nicht beobachtet.
 
+### A1415 · Stopp schädlicher Wirkungen: kein Filter für Zusatzgegner (23.12.2026)
+
 **Frage:** Kostet der Stopp eines Wirkens, das nur eine kurze Verwundbarkeit legt, GCDs ohne Nutzen?
 
 **Messung** (30 Mitschnitte; Reichweite der Wirkung aus dem Aktionsblatt, Rang aus BNpcBase, xivapi v2, 23.12.2026): 51
@@ -41957,6 +42113,8 @@ legten nur Kummer, der allein den erlittenen Schaden hebt; sie kamen vom Gremlin
 **Preis:** Ein Gegner, der mit jedem Wirken nur eine folgenlose Verwundbarkeit legt, kostet weiter je Wirken einen GCD.
 
 **Prüfgrad:** Mitschnitte und Spielblätter. Savage und epische Raids fehlen darin.
+
+### A1416 · Ziel, das vor dem Einschlag fällt, behält seinen Platz (23.12.2026)
 
 **Frage:** Soll ein Ziel, das vor dem Ende der Wirkzeit fällt, hinter die anderen rücken?
 
@@ -41971,6 +42129,8 @@ Verworfen, neu gezählt an Zeile 37 und 39.
 
 **Prüfgrad:** Mitschnitte. Die Restzeit ist aus den Trefferzeilen nachgerechnet, nicht aus RSRs eigener Reihe.
 
+### A1417 · Schlaf: Grenzen einer neuen Art und nach der Immunität (23.12.2026)
+
 **Fragen:** Welche Grenze gilt für eine Art ohne eigenen Eintrag? Soll ein Gegner nach dem Ende der Immunität wieder schlafen?
 
 **Erste Frage, am Code gelesen:** Der Code beantwortet sie schon (`SleepLockRules.LimitFor`): die niedrigste Grenze einer anderen
@@ -41983,6 +42143,8 @@ wieder voll; dazwischen liegt kein lesbarer Fall.
 **Entscheidung:** nicht gebaut. Kein Plugin-Code. Konzept 08 fortgeschrieben.
 
 **Prüfgrad:** Code gelesen, Mitschnitte. Unbelegt: wann die Abnutzung des Schlafs endet.
+
+### A1418 · Ein gefangener Fehler sendet keinen Tastendruck doppelt (23.12.2026)
 
 **Frage:** Liest ein Detour außerhalb eines try über einen Zeiger, der `null` sein kann? Eine solche Lesung beendete das Spiel mitten
 im Kampf.
@@ -42005,6 +42167,8 @@ Argumenten. Gewollt: Es ist eine Absicherung.
 **Prüfgrad:** Selbsttest mit je einem Fall für beide Seiten; die Prüfung schlug am Stand davor siebenmal an; Compile. Im Spiel
 nicht beobachtet.
 
+### A1419 · Thordan (Unreal): seine Blicke zählen als Blicke (23.12.2026)
+
 **Frage:** Steht das Auge bei Thordans Blick und bei Break IV dort, wo RSR es annimmt, beim Wirkenden?
 
 **Befund:** Ja. Jede dieser Aktionen ist ein Kreis ohne Bodenziel, und das Spiel legt ihn um den Wirkenden. BossModReborn (e5bdd0b6d)
@@ -42025,6 +42189,8 @@ Ein Blick mit Umkehrung, Versatz oder fremdem Auge bleibt unsicher, je mit Fall 
 
 **Prüfgrad:** Quelltext der Module, Spielblatt, Mitschnitte für die Bauart, Selbsttest. Diese Kämpfe enthält kein Mitschnitt.
 
+### A1420 · Blickwache: Rand bleibt bei 1° (23.12.2026)
+
 **Frage:** Soll der Abstand zur Grenze eines Blicks von 1° auf die gemessenen 0,4° sinken?
 
 **Entscheidung:** Nein. Der Rand entscheidet nur, ob ein Ziel angreifbar bleibt, das 0,4° bis 1° neben dem Auge steht. Das ist bei
@@ -42035,6 +42201,8 @@ außen liegt; ihre äußere Schranke ruht auf einem einzigen Verschonten bei 45,
 Jeder Lernschritt nach unten müsste einen Treffer riskieren.
 
 **Prüfgrad:** Code gelesen, gerechnet. Kein Plugin-Code. Konzept 03 fortgeschrieben.
+
+### A1421 · Feldoperationen zählen bei „Previously engaged“ als Instanz (23.12.2026)
 
 **Frage:** Greift RSR in Kreszentia, Eureka und Bozja die Gegner Fremder an, weil dort die Regel für Instanzen gilt?
 
@@ -42047,6 +42215,8 @@ kommst, dessen Boss gerade auf sich selbst wirkt. Gewonnen wäre nur ein Angriff
 dieselben Sekunden kein Ziel hat.
 
 **Prüfgrad:** Code gelesen. Kein Mitschnitt aus einer Feldoperation. Kein Plugin-Code. Konzept 03 fortgeschrieben.
+
+### A1422 · Gerichtete Parade: nichts mit Kosten in die geschützte Seite (23.12.2026)
 
 **Frage:** Was tut RSR an einem Gegner mit Gerichteter Parade, der dich im Visier hat, oder wenn der andere Gegner weiter weg steht?
 
@@ -42075,6 +42245,8 @@ auf dem anderen Ziel neu, kostet das einen GCD.
 
 *Vorhersage:* Nach „parries the side you stand on“ steht in der Protokolldatei keine Zeile „no longer passed over“.
 
+### A1423 · Tank holt ein loses Rudel trotz Stacheln (23.12.2026)
+
 **Frage:** Soll der Tank seine Fläche um sich auslassen, wenn ein Gegner mit Stacheln darin steht?
 
 **Befund:** Ja, solange er alle Gegner hält. Schlägt aber ein Gegner des Rudels auf ein Mitglied, das kein Tank ist, verliert die Gruppe
@@ -42099,6 +42271,8 @@ Revolverklingen-Tanks. Vor dem Commit berichtigt.
 
 *Vorhersage:* Nach einer Zeile „hits an enemy with spikes to fetch“ folgt „came back to you“.
 
+### A1424 · Fernangriffe der Tanks und Nahkämpfer zählen als „aus der Ferne“ (23.12.2026)
+
 **Frage:** Wirft ein Gegner, der „Fernangriffe“ zurückwirft, auch den Fernangriff eines Tanks oder Nahkämpfers zurück?
 
 **Gemessen** (The Whorleater, schwer, 09.12.2026, alle Spieler): Der Zustand 478 warf 22 von 22 Treffern des Tänzers und den einzigen
@@ -42116,6 +42290,8 @@ Einstellung „Do not attack enemies whose spikes damage their attackers“ sagt
 diesem Zustand, heute Leviathan.
 
 **Prüfgrad:** ein Mitschnitt mit einem Treffer, Code, Compile. Die sechs anderen Fernangriffe sind daraus geschlossen.
+
+### A1425 · „AoE usage: Off“ schont Heilungen mit Schaden (23.12.2026)
 
 **Frage:** Muss „AoE usage: Off“ Assise und Makrokosmos auch am Boss sperren?
 
@@ -42135,6 +42311,8 @@ Prüfung ist dieselbe, die „Don't pull new enemies with AoE“ trägt. Ändert
 
 **Prüfgrad:** Code, Wirktexte, Compile; im Spiel nicht beobachtet. Übersetzungen ohne Muttersprachler.
 
+### A1426 · Tanks treffen jeden Gegner zweimal vor den Einzelzielketten (23.12.2026)
+
 *Frage:* Verlieren die Tanks Gegner an Heiler und Damage Dealer, weil ihre ersten GCDs unter dem Verstärker auf einen Gegner gehen, und was
 gilt für die Revolverklinge unter Stufe 72?
 *Messung:* 30 Mitschnitte, Gruppen aus vier mit einem Tank, 1.644 Gegner, 53 Abwendungen: nach einem Treffer des Tanks 26 von 750, nach
@@ -42151,6 +42329,8 @@ Verlust, weil darin nur ein Dunkelritter unter RSR spielte.
 *Vorhersage:* `tank-area-first-second-hit`: Im Dungeon als Tank schreibt `DefenseTrace.log` „enmity: area first“ zuerst mit null, dann mit
 einem Treffer; steht dort derselbe Gegner fortlaufend mit null Treffern, zählt RSR die Treffer nicht.
 
+### A1427 · Krieger: Chaotic Cyclone ab Stufe 72, Flächen-Combo ab zwei Gegnern (23.12.2026)
+
 *Frage:* Lohnt die Flächen-Combo der Tanks gegen genau zwei Gegner, und was gilt für Chaotic Cyclone zwischen Stufe 72 und 79?
 *Messung:* Genau zwei Gegner traf die Flächen-Combo in 45 von 1.109 (Revolverklinge), 51 von 766 (Dunkelritter unter RSR), 147 von 1.890
 (Krieger) und 98 von 694 (Paladin) Combo-GCDs. Einzelziel-Combos brächten dort rund ein Prozent des Tankschadens (Schätzung) und nähmen dem
@@ -42163,6 +42343,23 @@ Stufe 58 und 59 (Astral Impulse wird an Deathflare erkannt, das ab 60 kommt); do
 Wirktext selbst verwandelt.
 *Preis:* keiner gefunden.
 *Prüfgrad:* Wirktexte, Compile, Prüfskripte; kein Mitschnitt eines Kriegers unter RSR, im Spiel nicht beobachtet.
+
+### A1428 · Tanzabschlüsse des Tänzers verschonen ruhende Gegner und warten auf einen in Reichweite (23.12.2026)
+
+Einfaches Finale, Komplexes Finale, Tillana und Finalschritt des Tänzers treffen jeden Gegner in 15 y, zählen als
+freundlich und umgingen damit den Schutz ruhender Gegner („Don't pull new enemies with AoE“, „AoE usage: Off“, Angriffseinstellung) und
+unberührbarer Gegner. *Prämisse des TODO teils widerlegt:* Tenka Goken und seine Folgeaktionen führt ihre Einstellung schon als Angriff
+(alle 3.406 Aktionen mit Wirktext gelesen, xivapi v2, 23.12.2026). *Gebaut:* `ActionTargetInfo.FinishHitsSpared` fragt vor jedem Finale;
+hält es zurück, beginnt außerhalb des Countdowns auch kein Tanz. Der gerade angegriffene Gegner zählt nicht. Dazu warten Tillana und
+Finalschritt auf einen Gegner in 15 y und gehen ohne ihn erst mit dem letzten GCD ihres Status. *Messung* (30 Mitschnitte, fremde Tänzer):
+ohne getroffenen Gegner 33 von 519 Finalschritten, 11 von 332 Tillana, 61 von 855 Einfachen und 15 von 344 Komplexen Finales. *Verworfen:*
+Einstufung als Angriff (sperrt unter „Off“ das Finale und hält den Tänzer im Tanz). *Preis:* Kommt ein ruhender Gegner während des Tanzes
+in Reichweite, kann der Tanz verfallen; ein wartender Finalschritt hält die nächste Einfache Choreographie auf. *Prüfgrad:* Compile und
+Messung; im Spiel nicht beobachtet, kein Tänzer-Mitschnitt unter RSR.
+*Vorhersage:* `dance-finish-spares-resting-pack`.
+*Prüfmittel (eigener Fehler):* Die Einträge A1338 bis A1427 standen ohne Überschrift im Archiv; `archive.py` fand keinen davon, und D6 sah
+keine Lücke, weil sie nur Überschriften vergleicht. Überschriften nachgetragen; `check_doc_currency.py` meldet jetzt jede in einem Dokument
+genannte Nummer oberhalb der letzten Überschrift (am Stand davor 15 Dokumente).
 
 ## B · Commit-Register (Fork vs. `upstream/main`)
 

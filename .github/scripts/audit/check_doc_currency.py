@@ -81,6 +81,7 @@ BLOCK_START = re.compile(r"\s*(?:$|#|\||[-*+] |\d+\. |>|```)")
 HEADING = re.compile(r"^### A(\d+) · (.+)$")
 DATED = re.compile(r"\([^()]*\d{2}\.\d{2}\.\d{4}[^()]*\)\s*$")
 REVOKED = re.compile(r"^\| C(\d+) \|")
+CITED = re.compile(r"\bA(\d{3,4})\b")
 
 
 def tracked(root):
@@ -420,6 +421,14 @@ def check(root):
                 if n != last_c + 1:
                     found["D6"].append(f"AUDIT_LOG.md:{number}: C{n} follows C{last_c}")
                 last_c = n
+        # An entry written without its heading leaves no gap between headings, but the documents cite its number; one
+        # finding per document, at the first such line.
+        for doc in docs:
+            for number, line in enumerate(texts[doc].split("\n"), 1):
+                beyond = [int(n) for n in CITED.findall(line) if int(n) > last_a]
+                if beyond:
+                    found["D6"].append(f"{doc}:{number}: A{beyond[0]} is cited, the archive's last heading is A{last_a}")
+                    break
     return found
 
 
@@ -497,7 +506,7 @@ def self_test():
         (root / "RotationSolver" / "Engine" / "Ids.resx").write_text(
             "<root><data name=\"A\"><value>/// &lt;para&gt;Enters the trance and summons the wyrm.&lt;/para&gt;\n"
             "/// &lt;para&gt;The wyrm will strike on its own.&lt;/para&gt;</value></data></root>\n", encoding="utf-8")
-        (root / "TODO.md").write_text("# TODO\n\n### Take movement actions when asked · N, U\n", encoding="utf-8")
+        (root / "TODO.md").write_text("# TODO\n\n### Take movement actions when asked · N, U\n\nBuilt (A101).\n", encoding="utf-8")
         (root / "AUDIT_LOG.md").write_text("### A1 · Erster (01.01.2026)\n### A3 · Dritter\n| C1 | x |\n| C3 | y |\n",
                                            encoding="utf-8")
         subprocess.run(["git", "-C", str(root), "add", "-A"], check=True)
@@ -524,8 +533,8 @@ def self_test():
             "'Bis A592' and 'erste Fassung' are found; a range 'A85 bis A104' and a quoted example are not":
                 lines["D5"] == [7, 8],
             "the closed archive document 06 is exempt": not any("06-fork-audit" in x for v in found.values() for x in v),
-            "an archive gap, an undated heading and a revocation gap are found":
-                len(found["D6"]) == 3 and any("A3 follows A1" in x for x in found["D6"])
+            "an archive gap, an undated heading, a revocation gap and a cited number without a heading are found":
+                len(found["D6"]) == 5 and any(x.startswith("TODO.md:5: A101 is cited") for x in found["D6"]) and any("A3 follows A1" in x for x in found["D6"])
                 and any("no date" in x for x in found["D6"]) and any("C3 follows C1" in x for x in found["D6"]),
         }
         failed = [name for name, ok in cases.items() if not ok]

@@ -153,15 +153,6 @@ ein Gegner mit Schwäche je nach Fassung vor oder nach einem gleich gefährliche
 Raise. Nächster Schritt: am Code (`EnemyDanger`, `DataCenter.DangerFirstAlone`) feststellen, was gebaut ist, und beide
 Konzepte auf eine Fassung bringen. Konzept 03, „Zielart ohne Tank und Heiler“; Konzept 21, K3.
 
-### Flächen um dich: Tanzabschlüsse und Tenka Goken außerhalb der Einstufung als Angriff · N
-
-Einfaches Finale, Komplexes Finale, Tillana und Finalschritt (Tänzer, 15 y) und Tenka Goken (Samurai, 8 y) treffen
-Gegner um dich, ihr Wirktext beginnt mit „Delivers an attack“. Fallen sie unter die Einstufung als freundlich, sperren
-„AoE usage: Off“, „Don't pull new enemies with AoE“, Stacheln, Stopp-Markierung und Tötungsregeln sie nicht. Im Kampf:
-Ein Einfaches Finale in der Pull-Vorbereitung erreicht jeden ruhenden Gegner in 15 y. Nächster Schritt: am Code
-klären, ob eine weitere Bedingung Waffenfertigkeiten ausnimmt; sonst das Muster der Einstufung um „Delivers an attack …
-to all nearby enemies“ erweitern. Konzept 03, „Flächen, die Gegner treffen, und Gegner, die noch nicht kämpfen“.
-
 ### Irdischer Stern: Vorhersage ohne widerlegenden Fall, Spurzeile ohne Abstand und Bewegung · N
 
 Die Vorhersage `earthly-star-no-pull-after-rule` gilt als erfüllt, solange jede Gegenzeile als nicht abgedeckter Fall

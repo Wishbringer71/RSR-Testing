@@ -13,6 +13,10 @@ public partial class CustomRotation
 		{
 			action.Setting.IsFriendly = false;
 		}
+
+		// The Dancer's finishes stay friendly - they end the dance and give their buff without an enemy -, but spare what an
+		// area attack spares (concept 03, A1428).
+		action.Setting.SparesLikeAnAttack = action.Setting.IsFriendly && ActionTooltip.DeliversAttackAround(action.ID);
 	}
 
 	#region Role Actions

@@ -269,6 +269,12 @@ public partial class BaseAction : IBaseAction
 			return ActionTracer.Reject(this, "PullsNewEnemies");
 		}
 
+		// A1428 (same section): a Dancer's finish counts as friendly and hits every enemy around him.
+		if (Setting.IsFriendly && Setting.SparesLikeAnAttack && TargetInfo.FinishHitsSpared())
+		{
+			return ActionTracer.Reject(this, "HitsSparedEnemies");
+		}
+
 		// A930 (concept 03, "Dynamische Rotation", D1): what the game refused on this target waits until the game takes it.
 		if (!TargetInfo.IsTargetArea
 			&& DynamicRotation.StillRefused(this, PreviewTarget.Value.Target?.GameObjectId ?? Player.Object?.GameObjectId ?? 0))

@@ -4284,6 +4284,16 @@
    "status": "exception",
    "loop": "A1422",
    "reason": "The game's number for MP in the cost column of the Action sheet (Dia, Blizzard III); an identity, no threshold."
+  },
+  {
+   "file": "RotationSolver/Rotations/Ranged/Dancer/DancerRotation.cs",
+   "code": "setting.ActionCheck = () => Esprit <= 50 && TillanaPvEReady && FinishHitsOrRunsOut(StatusID.FlourishingFinish);",
+   "values": [
+    50
+   ],
+   "status": "exception",
+   "loop": "A1428",
+   "reason": "Tillana adds 50 Esprit (effect text) to a gauge of 100: above 50 part of it would be lost"
   }
  ]
 }

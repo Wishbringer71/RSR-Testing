@@ -65,6 +65,9 @@ internal static class ActionTooltip
 	// healed there.
 	private static readonly Regex DamagesAllNearby = new(@"(?:^|\.\s)Deals [^.]*damage[^.]*to all nearby enemies", RegexOptions.Compiled | RegexOptions.Multiline);
 
+	// The wording of a weaponskill: "Delivers an attack ... to all nearby enemies" (A1428).
+	private static readonly Regex AttacksAllNearby = new(@"(?:^|\.\s)Delivers an attack[^.]*to all nearby enemies", RegexOptions.Compiled | RegexOptions.Multiline);
+
 	/// <summary>
 	/// The evaluated effect text of <paramref name="actionId"/>, empty when the sheet has no row for it or the
 	/// evaluation fails.
@@ -204,12 +207,20 @@ internal static class ActionTooltip
 	/// evaluating it: the answer is needed when the action is created, on any thread, and the wording does not depend on
 	/// the level. False when the sheet has no row.
 	/// </summary>
-	public static bool DamagesEnemiesAround(uint actionId)
+	public static bool DamagesEnemiesAround(uint actionId) => TextMatches(actionId, DamagesAllNearby);
+
+	/// <summary>
+	/// Whether the effect text of <paramref name="actionId"/> delivers an attack to the enemies around the player, the
+	/// wording of a weaponskill (Standard Finish, Tenka Goken; concept 03, A1428). Read as <see cref="DamagesEnemiesAround"/>.
+	/// </summary>
+	public static bool DeliversAttackAround(uint actionId) => TextMatches(actionId, AttacksAllNearby);
+
+	private static bool TextMatches(uint actionId, Regex wording)
 	{
 		try
 		{
 			var sheet = Svc.Data.GetExcelSheet<ActionTransient>(ClientLanguage.English);
-			return sheet != null && sheet.TryGetRow(actionId, out var row) && DamagesAllNearby.IsMatch(row.Description.ExtractText());
+			return sheet != null && sheet.TryGetRow(actionId, out var row) && wording.IsMatch(row.Description.ExtractText());
 		}
 		catch (Exception)
 		{

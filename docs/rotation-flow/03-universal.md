@@ -2417,16 +2417,37 @@ dazu die Gruppe.
   Detonation, 8324) lässt ihn an anderem Ort anrichten (A832). Ohne den Filter „Spieleraktion" gezählt: Stellare
   Detonation und König der Kronen führt das Blatt nicht als solche, RSR stuft sie trotzdem ein. *Unbelegt:* ob die
   Zählung jede Aktion dieser Einstufung erfasst. Weitere Waffenfertigkeiten ohne Gegnerziel treffen Gegner um dich, und
-  ihr Satz beginnt mit „Delivers an attack … to all nearby enemies": Einfaches Finale (Standard Finish, 16003),
-  Komplexes Finale (Technical Finish, 16004), Tillana (25790) und Finalschritt (Finishing Move, 36984) des Tänzers mit
-  15 y, Tenka Goken (7488) des Samurai mit 8 y (Action und ActionTransient, xivapi v2, 17.12.2026: `CanTargetHostile`
-  nein, `CanTargetSelf` ja, `CastType` 2). Das Muster „Deals …“ unter „Gebaut“ trifft sie nicht.
-  *Offen, mit Preis* (TODO, „Flächen um dich: Tanzabschlüsse und Tenka Goken außerhalb der Einstufung als Angriff“):
-  Fallen sie unter die Einstufung, sperrt „AoE usage: Off" sie nicht, und „Don't pull new enemies with AoE", Stacheln,
-  Stopp-Markierung und Tötungsregeln schützen vor ihnen nicht – ein Einfaches Finale in der Pull-Vorbereitung erreicht
-  jeden ruhenden Gegner in 15 y. Ob eine weitere Bedingung Waffenfertigkeiten ausnimmt, ist unbelegt.
+  ihr Satz beginnt mit „Delivers an attack … to all nearby enemies" (Action und ActionTransient, xivapi v2, 23.12.2026, alle 3.406
+  Aktionen mit Wirktext): im PvE Tenka Goken (7488) des Samurai mit seinen Folgeaktionen, die ihre Einstellung schon als Angriff führt,
+  und die Tanzabschlüsse des Tänzers, für die „Tanzabschlüsse“ in diesem Abschnitt gilt.
 - „Don't pull new enemies with AoE" las nur die Zählung des allgemeinen Pfads; die Flächen um dich prüften den Schalter
   nicht (Kahlrodung, Eklipse, Sanctus und jede andere), und mit `skipAoeCheck` ging ein Mittelpunkt mit 0 durch.
+
+*Tanzabschlüsse (A1428):* Einfaches Finale (Standard Finish, 16003), Komplexes Finale (Technical Finish, 16004), Tillana (25790) und
+Finalschritt (Finishing Move, 36984) treffen jeden Gegner in 15 y und geben der Gruppe oder dem Tanzpartner einen Verstärker. Sie
+bleiben als freundlich eingestuft, weil ein Finale auch ohne Gegner in Reichweite den Verstärker gibt und „AoE usage: Off“ den Tanz sonst
+begänne und nie abschlösse. Was eine Fläche verschonen muss, verschonen sie wie jeder Angriff: Solange in ihrer Reichweite ein Gegner
+steht, der noch nicht kämpft und den „Don't pull new enemies with AoE“, „AoE usage: Off“ oder die Angriffseinstellung schützt, oder ein
+unberührbarer Gegner, gehen sie nicht. Der Gegner, den RSR gerade angreift, zählt nicht als ruhend: Ein Einzelziel-GCD zöge ihn ebenso, und
+in der Tanzhaltung geht nur das Finale. Gegner mit Stacheln halten kein Finale auf, weil der Rückwurf weniger kostet als der verlorene Tanz.
+In den Tiefen Gewölben entscheidet deren eigene Option für Schaden. Einfache und Komplexe Choreographie (Standard Step, Technical Step) beginnen
+dann auch nicht, außer im Countdown.
+Tillana und Finalschritt halten den Tänzer nicht in der Tanzhaltung fest und warten deshalb, bis ein Gegner in ihren 15 y steht; ist ihr
+Status mit dem nächsten GCD zu Ende, gehen sie auch ohne ihn, weil sie dann noch Esprit oder den Verstärker geben. Gemessen in den
+Mitschnitten (30 Dateien, fremde Tänzer): 33 von 519 Finalschritten (850 Potenz) und 11 von 332 Tillana (600 Potenz) trafen keinen Gegner;
+der Finalschritt gab seinen Verstärker trotzdem. RSR drückte beide sofort, auch mit dem Boss in 25 y. *Preis:* Wartet der Finalschritt, wartet
+die nächste Einfache Choreographie mit, denn sie teilen die Abklingzeit.
+*Im Kampf:* Das Finale am Rand eines Rudels zieht nicht mehr das nächste. *Preis:* Kommt ein ruhender Gegner erst während des Tanzes in
+Reichweite, steht der Tänzer in der Tanzhaltung, bis der Tank ihn zieht oder der Tanz nach 15 s verfällt.
+*Optionen:* (0) Nullvariante: Ein Finale zieht jeden ruhenden Gegner in 15 y, auch mit eingeschaltetem Schutz. (A) Als Angriff einstufen:
+sperrt mit „Off“ jeden Abschluss und verlangt einen Gegner in Reichweite, also auch das letzte Finale vor dem Verfall. (B) Gebaut. (C) Am
+Ende des Tanzes trotz des Schutzes abschließen: zieht das Rudel, das der Schutz verschonen soll; ein verfallenes Finale kostet einmal
+850 Potenz und den Verstärker bis zum nächsten Tanz.
+*Falsifikation:* (1) *Kein Defekt?* Der allgemeine Pfad fragt für freundliche Aktionen weder den Schutz noch unberührbare Gegner. (2)
+*Option falsch?* Hielte ein dauernd markierter Gegner den Tanz den ganzen Kampf auf, verlöre der Tänzer mehr, als das Finale an ihm
+anrichtet; dieselbe Markierung sperrt aber jede andere Fläche, und sie ist die Ansage, ihn nicht zu treffen. (3) *Es ändert sich
+nichts?* Mit „All targets“ als Angriffseinstellung und ausgeschaltetem Schutz zieht ein Finale weiter; dort ist es gewollt. Das Warten
+auf einen Gegner in 15 y gilt unabhängig davon.
 
 *Gebaut:*
 - Die Einstufung liest den Wirktext: Wer laut Text selbst Schaden an Gegnern um dich anrichtet – ein Satz, der mit

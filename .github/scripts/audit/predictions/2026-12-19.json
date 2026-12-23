@@ -517,6 +517,13 @@
   "match": "enmity: area first .* has 1 hits of yours and attacks you"
  },
  {
+  "id": "dance-finish-spares-resting-pack",
+  "archive": "A1428",
+  "kind": "present",
+  "situation": "dance: held back",
+  "match": "dance: held back - the finish would reach .+, not fighting yet"
+ },
+ {
   "id": "bell-follow-up-not-chosen",
   "archive": "A1207",
   "kind": "absent",

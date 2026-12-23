@@ -31,6 +31,7 @@ What this release changes in the fight. For the whole distance from upstream, se
   than 15 seconds from ready; with the burst off, Raging Strikes is never pressed and Empyreal Arrow never came. With
   its 15-second recast nearly every wait cost a use.
 - **Dancer: Improvisation starts only where its barrier follows.** The next GCD or the next step ended the dance before Improvised Finish, and the party got the regen without the barrier of 5% of maximum HP. RSR now starts Improvisation in the first weave slot and while you stand, unless a party member is about to die - then at once. A danger zone that comes after the finish no longer holds it back. Flamethrower, Phantom Flurry, Apokalypsis and Chelonian Gate no longer start while you walk, where the next step ended them.
+- Dancer: a dance finish, Tillana and Finishing Move no longer pull a resting pack within 15 yalms when "Don't pull new enemies with AoE", "AoE usage" on Off or your engage setting spares it, and no dance begins there outside a countdown. Tillana and Finishing Move wait for an enemy in reach instead of going off at once, and go without one only before they run out.
 
 ## Warrior and Gunbreaker
 

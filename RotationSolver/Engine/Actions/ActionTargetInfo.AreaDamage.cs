@@ -47,6 +47,55 @@ public partial struct ActionTargetInfo
 	private readonly bool BarredByAoEOff
 		=> Service.Config.AoEType == ConfigTypes.AoEType.Off && !action.Setting.IsFriendly && !ActionTooltip.HealsToo(action.ID);
 
+	/// <summary>
+	/// Concept 03, "Flächen, die Gegner treffen, und Gegner, die noch nicht kämpfen" (A1428): whether a Dancer's finish - an
+	/// attack on every enemy around him that counts as friendly, because it ends the dance and gives its buff without one -
+	/// would reach an enemy it has to spare now: one that is not fighting yet and that the pull guard spares, or one no
+	/// attack may hit. The enemy RSR attacks does not count, the next single-target GCD pulls it as well.
+	/// </summary>
+	internal readonly bool FinishHitsSpared()
+	{
+		var healsToo = !DataCenter.IsInDeepDungeons;
+		if (EffectRange <= 0 || DataCenter.IsPvP)
+		{
+			return false;
+		}
+
+		foreach (var enemy in DataCenter.UntouchableHostiles)
+		{
+			if (enemy is { IsDead: false } && enemy.DistanceToPlayer() <= EffectRange)
+			{
+				return true;
+			}
+		}
+
+		if (!DataCenter.AreaMaySparePull(healsToo))
+		{
+			return false;
+		}
+
+		var attacked = DataCenter.HostileTarget?.GameObjectId;
+		foreach (var t in DataCenter.AllTargets)
+		{
+			if (t is { IsDead: false } && t.GameObjectId != attacked && t.DistanceToPlayer() <= EffectRange
+				&& DataCenter.NotFightingYet(t) && t.IsEnemy() && DataCenter.PullsIfHit(t, healsToo))
+			{
+				if (_sparedByFinish != t.GameObjectId)
+				{
+					_sparedByFinish = t.GameObjectId;
+					DefenseTrace.Line($"dance: held back - the finish would reach {t.Name.TextValue} (kind {t.BaseId}), not fighting yet");
+				}
+
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	// The enemy last written to the trace, so that one waiting dance is one line.
+	private static ulong _sparedByFinish;
+
 	private readonly bool PullsAround(IBattleChara centre, bool aroundPlayer)
 	{
 		var healsToo = ActionTooltip.HealsToo(action.ID);
