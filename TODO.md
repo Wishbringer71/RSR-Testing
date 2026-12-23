@@ -26,8 +26,8 @@ konzeptverbesserungen durchgehen, audit, codereview. dann wieder todo abarbeiten
 der Beastmaster-Vorrang, dann jeder übrige Punkt dieser Liste, dann die Konzepte auf Verbesserungen, ein Audit und ein
 Code-Review; was diese finden, kommt wieder hierher und in dieselbe Reihenfolge, jeder Schritt im vollständigen Loop.
 
-Vor den übrigen Punkten, aus seinem Auftrag vom 23.12.2026 zu den Upstream-Änderungen: „Oberfläche: fest im Code stehende
-Fenstertexte bleiben englisch“.
+Vor den übrigen Punkten, aus seinem Auftrag vom 23.12.2026 zu den Upstream-Änderungen: „Schmelztiegel und Karneval:
+Begründungen bleiben englisch“.
 
 Aus den Aufträgen vom 16. und 19.12.2026 offen: zuletzt „Konzept 20, D3: „steht im Code“ lässt die Richtung der Prüfung offen“ (ohne
 Wirkung im Kampf).
@@ -368,20 +368,20 @@ Konzept 03, „Die korrigierte Restzeit der Gruppe“.
 
 ## Offene Arbeit
 
+### Schmelztiegel und Karneval: Begründungen bleiben englisch · N
+
+Warum ein Weg, ein Kauf, eine Beute, eine Formation oder ein Zauberset empfohlen wird, steht in jeder Sprache englisch da;
+wer nur die eigene Sprache liest, sieht die Empfehlung ohne ihren Grund.
+Ort: die Teildateien `BeastmasterCrucible….cs` und die Karneval-Texte von `BlueMageRotation`; dieselbe Zeichenkette steht im
+Protokoll, das `evaluate_predictions.py` englisch liest.
+Nächster Schritt: ein Text, der Englisch für das Protokoll und die Sprache für die Anzeige zugleich trägt. Konzept 24,
+„Texte, die ein Fenster selbst zeichnet“.
+
 ### Flächenheilung neben Irdischem Stern oder Makrokosmos des anderen Heilers · N
 
 Liegt der Irdische Stern oder Makrokosmos eines zweiten Heilers, heilt RSR die Gruppe trotzdem sofort; platzt er danach,
 ist ein Teil überheilt. Ort: Heilflagge der Fläche (`ShouldHealArea`). Nächster Schritt: an den Mitschnitten messen, wie
 oft beides zusammentrifft und wie viel überheilt, dann entscheiden. Konzept 08, „Heilung vor Minderung“.
-
-### Oberfläche: fest im Code stehende Fenstertexte bleiben englisch · N
-
-Die Einführung beim ersten Start, die Knöpfe und Rubriken der Listen, der Seiten Aktionen und Gelernt und Teile der
-Hilfsfenster zeigen in jeder Sprache Englisch. Ort: `FirstStartTutorialWindow`, `MainWindow_List`, `MainWindow_Actions`,
-`MainWindow_Learned`, weitere Fenster unter `RotationSolver/UI`; das Diagnosefenster bleibt ausgenommen.
-Nächster Schritt: im Loop klären, ob der Generator Aufrufe mit festem Text sammeln kann, statt jeden Text in eine
-Aufzählung umzuziehen; dann übersetzen und die Texte nachziehen, die auf solche Knöpfe verweisen.
-Konzept 24, „Übersetzungen: jeder heutige Text in jeder Sprache“.
 
 ### Dunkelritter: Edge of Shadow gibt MP erst ab der festen Schwelle 8500 frei · N
 

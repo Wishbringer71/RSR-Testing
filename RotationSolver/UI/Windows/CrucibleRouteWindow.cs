@@ -22,11 +22,11 @@ internal sealed class CrucibleRouteWindow : RecommendationWindow
 
 	protected override void DrawContent()
 	{
-		using (Section("crucible_route", "Next fork", FontAwesomeIcon.Route))
+		using (Section("crucible_route", Loc.Text("Next fork"), FontAwesomeIcon.Route))
 		{
 			foreach (var option in BeastmasterRotation.CrucibleRouteHint)
 			{
-				Line(option.Way, option.Recommended ? "take" : option.Safe ? "safe" : null,
+				Line(option.Way, option.Recommended ? Loc.Text("take") : option.Safe ? Loc.Text("safe") : null,
 					option.Recommended ? M3Severity.Success : M3Severity.Info);
 				Note(option.Outcome);
 			}

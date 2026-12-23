@@ -131,6 +131,8 @@ public partial class LocalizationGenerator : IIncrementalGenerator
 			static (node, _) => node is EnumDeclarationSyntax,
 			static (ctx, _) => IsGenerated(ctx.TargetNode) ? EntryList.Empty : Extract(ctx.TargetSymbol)).Collect();
 
+		var windowTexts = WindowTexts(context);
+
 		var files = context.AdditionalTextsProvider
 			.Where(static text => IsLocalizationFile(text.Path))
 			.Select(static (text, token) => new LocalizationFile(
@@ -139,12 +141,12 @@ public partial class LocalizationGenerator : IIncrementalGenerator
 				text.GetText(token)?.ToString() ?? string.Empty))
 			.Collect();
 
-		var combined = descriptions.Combine(uiMembers.Combine(rotationOptions)).Combine(enumNames).Combine(files);
+		var combined = descriptions.Combine(uiMembers.Combine(rotationOptions.Combine(windowTexts))).Combine(enumNames).Combine(files);
 
 		context.RegisterSourceOutput(combined, static (spc, data) =>
 		{
-			var (((descriptionLists, (uiLists, optionLists)), nameLists), localizationFiles) = data;
-			Execute(spc, descriptionLists, uiLists.AddRange(optionLists), nameLists, localizationFiles);
+			var (((descriptionLists, (uiLists, (optionLists, textLists))), nameLists), localizationFiles) = data;
+			Execute(spc, descriptionLists, uiLists.AddRange(optionLists).AddRange(textLists), nameLists, localizationFiles);
 		});
 	}
 

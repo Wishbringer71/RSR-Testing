@@ -21,12 +21,13 @@ internal sealed class CrucibleTeamWindow : RecommendationWindow
 	}
 
 	// A804: the goals of a run, in the order of CrucibleGoal.
-	private static readonly M3Segment[] Goals =
-	[
-		new("Level", Tooltip: "Every familiar up to the board's cap, the lowest first; above it only while the team is endangered. With none here, the next board that levels them."),
-		new("Safe win", Tooltip: "The full team, the lowest as long as passing is safe; stronger ones while it is endangered or unmeasured."),
-		new("Score", Tooltip: "The strongest, as few as are not endangered; a team of one kin where it scores more."),
-	];
+	private static M3Segment[] Goals => _goalsPerLanguage.Value;
+
+	private static readonly PerLanguage<M3Segment[]> _goalsPerLanguage = new(static () => [
+		new(Loc.Text("Level"), Tooltip: Loc.Text("Every familiar up to the board's cap, the lowest first; above it only while the team is endangered. With none here, the next board that levels them.")),
+		new(Loc.Text("Safe win"), Tooltip: Loc.Text("The full team, the lowest as long as passing is safe; stronger ones while it is endangered or unmeasured.")),
+		new(Loc.Text("Score"), Tooltip: Loc.Text("The strongest, as few as are not endangered; a team of one kin where it scores more.")),
+	]);
 
 	// A821: the segments of the goals offered on this board, rebuilt only when the offer changes.
 	private (bool Level, bool SafeWin, bool Score) _offered;
@@ -36,7 +37,7 @@ internal sealed class CrucibleTeamWindow : RecommendationWindow
 
 	protected override void DrawContent()
 	{
-		using (Section("crucible_goal", "Goal of the runs", FontAwesomeIcon.Flag, "Kept until you change it; the team follows it, the board always plays safe, then for points"))
+		using (Section("crucible_goal", Loc.Text("Goal of the runs"), FontAwesomeIcon.Flag, Loc.Text("Kept until you change it; the team follows it, the board always plays safe, then for points")))
 		{
 			// A821: only the goals that hold on this board, the one played on it marked; the chosen one stays saved.
 			var offered = BeastmasterRotation.CrucibleGoalsOffered;
@@ -75,7 +76,7 @@ internal sealed class CrucibleTeamWindow : RecommendationWindow
 		var picks = BeastmasterRotation.CrucibleTeamRecommendation;
 		var team = BeastmasterRotation.CrucibleTeamNow();
 		var wanted = new List<BeastmasterPet>();
-		using (Section("crucible_team", "Team for this board", FontAwesomeIcon.Users, $"{picks.Count} familiars"))
+		using (Section("crucible_team", Loc.Text("Team for this board"), FontAwesomeIcon.Users, Loc.Text("{0} familiars", picks.Count)))
 		{
 			using (var list = List("##crucible_team_picks", picks.Count))
 			{
@@ -84,7 +85,7 @@ internal sealed class CrucibleTeamWindow : RecommendationWindow
 					list.Item(i);
 					var pick = picks[i];
 					wanted.Add(pick.Pet);
-					Line($"{pick.Pet}", pick.InTeam ? "in team" : "joins", pick.InTeam ? M3Severity.Info : M3Severity.Success);
+					Line($"{pick.Pet}", pick.InTeam ? Loc.Text("in team") : Loc.Text("joins"), pick.InTeam ? M3Severity.Info : M3Severity.Success);
 					Note(pick.Why);
 				}
 			}
@@ -101,7 +102,7 @@ internal sealed class CrucibleTeamWindow : RecommendationWindow
 
 			if (leaving.Count > 0)
 			{
-				Line(string.Join(", ", leaving), "leaves", M3Severity.Warning);
+				Line(string.Join(", ", leaving), Loc.Text("leaves"), M3Severity.Warning);
 			}
 
 			if (BeastmasterRotation.CrucibleTeamSizeNote.Length > 0)
@@ -119,16 +120,16 @@ internal sealed class CrucibleTeamWindow : RecommendationWindow
 		var whyNoStart = string.Empty;
 		if (ready && BeastmasterRotation.CanStartCrucibleBoard(out whyNoStart))
 		{
-			if (Action("##crucible_team_start", "Start", FontAwesomeIcon.Play, true))
+			if (Action("##crucible_team_start", Loc.Text("Start"), FontAwesomeIcon.Play, true))
 			{
 				BeastmasterRotation.StartCrucibleBoard();
 			}
 		}
 		else if (ready)
 		{
-			Line("Team ready", whyNoStart, M3Severity.Success);
+			Line(Loc.Text("Team ready"), whyNoStart, M3Severity.Success);
 		}
-		else if (Action("##crucible_team_apply", "Apply", FontAwesomeIcon.Check, picks.Count > 0))
+		else if (Action("##crucible_team_apply", Loc.Text("Apply"), FontAwesomeIcon.Check, picks.Count > 0))
 		{
 			BeastmasterRotation.RequestCrucibleTeam(wanted);
 		}

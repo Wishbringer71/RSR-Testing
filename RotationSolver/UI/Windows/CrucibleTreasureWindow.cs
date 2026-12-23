@@ -22,11 +22,11 @@ internal sealed class CrucibleTreasureWindow : RecommendationWindow
 	protected override void DrawContent()
 	{
 		var pick = BeastmasterRotation.CrucibleTreasureRecommendation;
-		using (Section("crucible_treasure", "Take", FontAwesomeIcon.Gift, "each offer, what it brings you over the rest of the board"))
+		using (Section("crucible_treasure", Loc.Text("Take"), FontAwesomeIcon.Gift, Loc.Text("each offer, what it brings you over the rest of the board")))
 		{
 			if (pick == null)
 			{
-				Note("Nothing recommended: no offer adds safety or damage, and the gear here would harm you.");
+				Note(Loc.Text("Nothing recommended: no offer adds safety or damage, and the gear here would harm you."));
 			}
 
 			// A656: every offer with its reason, the recommended one first and marked.
@@ -38,7 +38,7 @@ internal sealed class CrucibleTreasureWindow : RecommendationWindow
 				if (offer.Recommended)
 				{
 					list.Item(index++);
-					Line(offer.Name, "take");
+					Line(offer.Name, Loc.Text("take"));
 					Note(offer.Verdict);
 				}
 			}
@@ -48,14 +48,14 @@ internal sealed class CrucibleTreasureWindow : RecommendationWindow
 				if (!offer.Recommended)
 				{
 					list.Item(index++);
-					Line(offer.Name, $"offer {offer.Row + 1}", M3Severity.Neutral);
+					Line(offer.Name, Loc.Text("offer {0}", offer.Row + 1), M3Severity.Neutral);
 					Note(offer.Verdict);
 				}
 			}
 		}
 
 		Footer();
-		if (Action("##crucible_treasure_take", "Take", FontAwesomeIcon.HandHolding, pick != null))
+		if (Action("##crucible_treasure_take", Loc.Text("Take"), FontAwesomeIcon.HandHolding, pick != null))
 		{
 			BeastmasterRotation.RequestCrucibleTreasure();
 		}

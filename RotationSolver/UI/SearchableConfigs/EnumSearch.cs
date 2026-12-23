@@ -83,7 +83,7 @@ internal class EnumSearch(PropertyInfo property) : Searchable(property)
 			return;
 		}
 
-		DrawPopupItem("Reset to Default Value.", ResetToDefault);
+		DrawPopupItem(Loc.Text("Reset to Default Value."), ResetToDefault);
 
 		var isFirst = true;
 		foreach (Enum enumValue in Enum.GetValues(_property.PropertyType))
@@ -98,8 +98,8 @@ internal class EnumSearch(PropertyInfo property) : Searchable(property)
 			isFirst = false;
 
 			var command = $"{Service.COMMAND} {OtherCommandType.Settings} {_property.Name} {enumValue}";
-			DrawPopupItem($"Execute \"{command}\"", () => Svc.Commands.ProcessCommand(command));
-			DrawPopupItem($"Copy \"{command}\"", () => CopyCommand(command));
+			DrawPopupItem(Loc.Text("Execute \"{0}\"", command), () => Svc.Commands.ProcessCommand(command));
+			DrawPopupItem(Loc.Text("Copy \"{0}\"", command), () => CopyCommand(command));
 		}
 	}
 
@@ -117,7 +117,7 @@ internal class EnumSearch(PropertyInfo property) : Searchable(property)
 	private static void CopyCommand(string command)
 	{
 		ImGui.SetClipboardText(command);
-		Notify.Success($"\"{command}\" copied to clipboard.");
+		Notify.Success(Loc.Text("\"{0}\" copied to clipboard.", command));
 	}
 
 	protected override void DrawMain()
@@ -147,7 +147,7 @@ internal class EnumSearch(PropertyInfo property) : Searchable(property)
 			OnUserChanged();
 		}
 
-		RowTooltip(row, "Right-click for the matching chat commands.");
+		RowTooltip(row, Loc.Text("Right-click for the matching chat commands."));
 		ImGuiHelper.ReactPopupAt(row.Hovered, PopupKey, false);
 		RecordRow(row);
 		M3SettingRow.End(row);

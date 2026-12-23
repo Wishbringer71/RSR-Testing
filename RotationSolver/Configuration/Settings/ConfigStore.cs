@@ -978,9 +978,9 @@ internal sealed class ConfigStore
 
 		Svc.NotificationManager.AddNotification(new Notification
 		{
-			Title = "Rotation Solver Reborn settings",
+			Title = Loc.Text("Rotation Solver Reborn settings"),
 			Content = string.Join("\n", problems),
-			MinimizedText = "Some settings could not be loaded.",
+			MinimizedText = Loc.Text("Some settings could not be loaded."),
 			Type = NotificationType.Warning,
 			InitialDuration = TimeSpan.FromSeconds(30),
 		});

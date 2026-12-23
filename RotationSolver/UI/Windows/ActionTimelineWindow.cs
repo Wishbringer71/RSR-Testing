@@ -26,21 +26,23 @@ internal class ActionTimelineWindow : Window
 
 	private const float FutureSeconds = 2f;
 
-	private const string EmptyText = "Actions show up here as you use them.";
+	private static string EmptyText => Loc.Text("Actions show up here as you use them.");
 
 	private static readonly int[] AxisSteps = [1, 2, 5, 10, 15, 30, 60];
 
-	private static readonly M3WindowAction[] UnlockedActions =
-	[
-		new("##timeline_lock", FontAwesomeIcon.LockOpen, "Lock the timeline in place"),
-		new("##timeline_settings", FontAwesomeIcon.Cog, "Open the timeline settings"),
-	];
+	private static M3WindowAction[] UnlockedActions => _unlockedActionsPerLanguage.Value;
 
-	private static readonly M3WindowAction[] LockedActions =
-	[
-		new("##timeline_lock", FontAwesomeIcon.Lock, "Locked in place. Click to allow moving and resizing."),
-		new("##timeline_settings", FontAwesomeIcon.Cog, "Open the timeline settings"),
-	];
+	private static readonly PerLanguage<M3WindowAction[]> _unlockedActionsPerLanguage = new(static () => [
+		new("##timeline_lock", FontAwesomeIcon.LockOpen, Loc.Text("Lock the timeline in place")),
+		new("##timeline_settings", FontAwesomeIcon.Cog, Loc.Text("Open the timeline settings")),
+	]);
+
+	private static M3WindowAction[] LockedActions => _lockedActionsPerLanguage.Value;
+
+	private static readonly PerLanguage<M3WindowAction[]> _lockedActionsPerLanguage = new(static () => [
+		new("##timeline_lock", FontAwesomeIcon.Lock, Loc.Text("Locked in place. Click to allow moving and resizing.")),
+		new("##timeline_settings", FontAwesomeIcon.Cog, Loc.Text("Open the timeline settings")),
+	]);
 
 	private static readonly string[] _axisLabels = new string[256];
 
@@ -255,7 +257,7 @@ internal class ActionTimelineWindow : Window
 		bool locked = config.IsActionTimelineLock;
 
 		var pressed = M3Widgets.WindowActions("##timeline_actions", topRight, locked ? LockedActions : UnlockedActions,
-			out var closed, M3.Scheme.SurfaceContainerHigh, "Hide the timeline. Turn it back on in the Windows settings.");
+			out var closed, M3.Scheme.SurfaceContainerHigh, Loc.Text("Hide the timeline. Turn it back on in the Windows settings."));
 
 		if (pressed == 0)
 		{
@@ -489,7 +491,7 @@ internal class ActionTimelineWindow : Window
 		drawList.AddCircleFilled(new Vector2(axis.NowX, top + cap), cap, color, 12);
 
 		using var font = ImRaii.PushFont(M3.LabelSmall);
-		const string label = "now";
+		var label = Loc.Text("now");
 		var labelWidth = ImGui.CalcTextSize(label).X;
 		var labelX = MathF.Min(axis.NowX - (labelWidth * 0.5f), axis.Right - labelWidth);
 		drawList.AddText(new Vector2(labelX, labelTop), color, label);
@@ -514,13 +516,13 @@ internal class ActionTimelineWindow : Window
 
 	private static void DrawTooltip(TimelineItem item, DateTime now)
 	{
-		ImGui.TextUnformatted(string.IsNullOrEmpty(item.Name) ? "Unknown action" : item.Name);
+		ImGui.TextUnformatted(string.IsNullOrEmpty(item.Name) ? Loc.Text("Unknown action") : item.Name);
 
 		using var color = ImRaii.PushColor(ImGuiCol.Text, M3.TextColor(M3.Scheme.OnSurfaceVariant));
 		ImGui.TextUnformatted(Describe(item));
 		ImGui.TextUnformatted(item.State == TimelineItemState.Casting
-			? "Casting now"
-			: $"{(now - item.StartTime).TotalSeconds:F1}s ago");
+			? Loc.Text("Casting now")
+			: Loc.Text("{0:F1}s ago", (now - item.StartTime).TotalSeconds));
 	}
 
 	private static string Describe(TimelineItem item)
@@ -529,28 +531,28 @@ internal class ActionTimelineWindow : Window
 		{
 			TimelineItemType.GCD => "GCD",
 			TimelineItemType.OGCD => "oGCD",
-			_ => "Auto-attack",
+			_ => Loc.Text("Auto-attack"),
 		};
 
 		if (item.State == TimelineItemState.Canceled)
 		{
-			text += $" - Cancelled after {item.CastingTime:F2}s";
+			text += Loc.Text(" - Cancelled after {0:F2}s", item.CastingTime);
 			return text;
 		}
 
 		if (item.CastingTime > 0f)
 		{
-			text += $" - Cast {item.CastingTime:F2}s";
+			text += Loc.Text(" - Cast {0:F2}s", item.CastingTime);
 		}
 
 		if (item.GCDTime > 0f)
 		{
-			text += $" - Recast {item.GCDTime:F2}s";
+			text += Loc.Text(" - Recast {0:F2}s", item.GCDTime);
 		}
 
 		if (item.AnimationLockTime > 0f)
 		{
-			text += $" - Lock {item.AnimationLockTime:F2}s";
+			text += Loc.Text(" - Lock {0:F2}s", item.AnimationLockTime);
 		}
 
 		return text;

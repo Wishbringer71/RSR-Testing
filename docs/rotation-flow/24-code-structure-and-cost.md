@@ -855,9 +855,61 @@ oder `UiLanguage` auf der Sprache steht; geprüft an der erzeugten Tabelle.
 *Preis:* Jeder neue oder geänderte Text braucht vor dem Push einen Eintrag je Sprache. Kein Muttersprachler hat die
 Übersetzungen gelesen; ein holpriger Satz bleibt möglich. Längere Namen brechen in ihrer Zeile um, und ein Bedienelement,
 neben dem zu wenig Platz bleibt, rückt darunter (`M3SettingRow.Begin` in RebornMaterial).
-*Noch englisch:* Texte, die Fenster fest im Code zeichnen statt über `Loc` – die Einführung beim ersten Start, die Knöpfe
-der Listen, Teile der Hilfsfenster. TODO, „Oberfläche: fest im Code stehende Fenstertexte bleiben englisch“. Das
-Diagnosefenster bleibt es dauerhaft: Seine Zeilen nennen Bezeichner des Codes.
+
+**Texte, die ein Fenster selbst zeichnet** (A1305). Einführung, Knöpfe, Rubriken, Tooltips und Meldungen standen als
+englische Zeichenketten im Aufruf, der sie zeichnet; kein Schlüssel nannte sie, also konnte keine Datei sie übersetzen.
+- *Regel:* Ein fester Text steht als `Loc.Text("…")` im Aufruf. Der Generator sammelt jedes dieser Argumente als Text der
+  Oberfläche; Schlüssel ist der englische Text selbst. Von da an gilt alles Obige: Fehlt eine Übersetzung oder ist ein
+  Eintrag übrig, bricht der Build ab. Werte stehen als Platzhalter darin, damit die Sprache ihre Stelle im Satz
+  bestimmt.
+- *Einmal angelegte Listen* (Knöpfe, Reiter, Schritte der Einführung) hält `PerLanguage<T>`: Es baut die Liste beim ersten
+  Lesen und neu, sobald die Sprache wechselt. Grund: Eine beim Laden übersetzte Liste bliebe in der Sprache des Starts,
+  wenn jemand sie im Spiel umstellt; eine je Bild gebaute legte im Kampf Speicher an.
+- *Etwas anderes als ein fester Text im Aufruf* meldet der Generator als Fehler (RS009): Er könnte es nicht sammeln, und der
+  Text bliebe still englisch.
+- *Umfang:* Fenster, Tooltips, Knöpfe, die Eingabehilfen, Meldungen im Chat, Einblendungen, die Zeile in der Serverleiste
+  und die Benachrichtigungen. Zustand, Zielart und Sonderbefehl heißen überall gleich, weil Fenster, Serverleiste und
+  Chat denselben Text lesen.
+- *Was englisch bleibt, mit Grund:*
+  - Diagnosefenster, Debugseite und die Werteliste einer Aktion im Debugmodus: Ihre Zeilen nennen Bezeichner des Codes
+    und gehen so in Fehlerberichte.
+  - Die Statuszeilen, die eine Rotation über sich ausgibt, auch die Dienstrotationen: Sie nennen ihre Werte mit den Namen
+    aus dem Code und dienen dem, der an der Rotation arbeitet.
+  - Fehlermeldungen, die den Text einer Ausnahme tragen, und die Antworten von `/rotation cfg`: Wer sie weitergibt, muss
+    im Quelltext danach suchen können.
+  - Die Warnung, dass die Einstellungsdatei nicht lesbar war: Die Sprache steht in eben dieser Datei.
+  - Die Versionsnotizen, die Upstream je Release neu schreibt; Namen von Plugins, Unterstützern und Chatbefehlen; der Name
+    eines Fensters, unter dem Dear ImGui seinen Platz speichert.
+  - Texte, die RebornMaterial selbst zeichnet und nicht als Parameter annimmt, etwa der Zurücksetzen-Hinweis an einem
+    Regler oder „No matches“ in einer Auswahlliste: Die Bibliothek kommt fertig gebaut und kennt keine Sprache. Was sie
+    annimmt – Suchhinweis, Schließen, Kopieren, die Knöpfe der Titelleiste –, ist übersetzt.
+  - Die Begründungen in den Fenstern des Crucible und der Masked Carnivale: Dieselbe Zeichenkette steht im Protokoll, das
+    `evaluate_predictions.py` englisch liest. Offen im TODO als „Schmelztiegel und Karneval: Begründungen bleiben
+    englisch“.
+- *Ein Wort, zwei Bedeutungen:* Der Schlüssel ist der englische Text; steht er für zweierlei, bekommt eine Stelle einen
+  eigenen Text. So heißt der Knopf der Einführung „Previous“, weil „Back“ den Schritt nach hinten im Kampf meint, und
+  die Spalte der Statuswirkung „Status effect“, weil „Status“ der Zustand einer Rotation ist. „Auto“ bleibt in jeder
+  Sprache ein Wort für Seite und Betriebsart, wie im Englischen.
+- *Verweise:* Nennt ein Text einen Knopf oder eine Rubrik, trägt er deren übersetzten Namen. `check_ui_texts.py` prüft das
+  im Englischen für zitierte Einstellungen; in den Übersetzungen hält es nur das Gegenlesen.
+- *Rubriksymbole:* `CollapsingHeaderGroup` merkt sich je Symbol die Frage nach dem Titel, nicht den Titel. Sonst fände es
+  nach einem Sprachwechsel im Spiel kein Symbol mehr, bis zum Neustart.
+- *Grenze:* Die Zustandszeile der Serverleiste entsteht beim Wechsel des Zustands; nach einem Sprachwechsel steht dort bis
+  zum nächsten Wechsel das Wort der alten Sprache.
+- *Neue Texte aus einem Sync:* `check_ui_texts.py` liest die Zeichenaufrufe der Fenster, Befehle und Einblendungen und
+  meldet jeden festen Text, der nicht über `Loc` geht; was englisch bleibt, steht mit Grund in `ui_texts.json`. Ohne diese Prüfung kämen mit jedem Upstream-Fenster neue englische Texte hinzu, die kein Build
+  bemerkt.
+- *Optionen:* (0) Nullvariante: Wer Deutsch einstellt, bekommt eine deutsche Einstellungsliste unter einer englischen
+  Einführung. (1) Jeden Text in die Aufzählung `UiString` umziehen, wie Upstream es tut: zwei Stellen je Text, und der
+  Aufruf sagt nicht mehr, was dort steht. (2) Aufrufe beim Übersetzen des Codes abfangen (Interceptors): keine
+  geänderte Zeile bei Upstream, aber nur für Aufrufe mit festem Text, nicht für Listen und Datensätze; zwei Wege
+  nebeneinander. (3) Erst beim Zeichnen nachschlagen, ohne Kennzeichnung im Code: Der Generator sähe nicht, was ein
+  Text der Oberfläche ist, und die Prüfung auf Vollständigkeit entfiele. (4) Gewählt.
+- *Preis:* Jede geänderte Zeile in Upstreams Fenstern ist Merge-Logistik. Ändert Upstream eine davon, entsteht ein Konflikt
+  genau dort, wo die Übersetzung ohnehin neu zu machen ist.
+- *Falsifikation:* Kein Defekt? Widerlegt: Die Texte stehen in keiner Datei. Option falsch, weil Deutsch länger ist und
+  Knöpfe abschneidet? Knöpfe, Kacheln, Reiter und Mindestbreiten rechnen mit der gemessenen Textbreite und
+  wachsen mit; nur die Überschrift des Fensters für abgefangene Aktionen lief links hinaus und beginnt jetzt am Rand. Ausgeliefert, und nichts ändert sich? Mit Dalamud auf Englisch ist das gewollt.
 
 ## Prüfmittel: was gemessen bleibt und was es kostet
 

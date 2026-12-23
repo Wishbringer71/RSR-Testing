@@ -487,7 +487,7 @@ public readonly partial struct ActionBasicInfo
 
 		if (!IsQuestUnlocked())
 		{
-			BasicWarningHelper.AddSystemWarning($"Do your class quests, action not unlocked: {Name}");
+			BasicWarningHelper.AddSystemWarning(Loc.Text("Do your class quests, action not unlocked: {0}", Name));
 			return RefuseBasic("BasicCheck:QuestLocked");
 		}
 

@@ -1,7 +1,32 @@
+using Microsoft.CodeAnalysis;
+using System.Collections.Immutable;
+
 namespace RotationSolver.SourceGenerators;
 
 public partial class LocalizationGenerator
 {
+	private static readonly DiagnosticDescriptor NoConstantDescriptor = new(
+		"RS009",
+		"Window text is no constant",
+		"Loc.Text takes the English text as a constant, anything else stays untranslated; pass values as placeholders",
+		"Localization",
+		DiagnosticSeverity.Error,
+		true);
+
+	private static IncrementalValueProvider<ImmutableArray<EntryList>> WindowTexts(IncrementalGeneratorInitializationContext context)
+	{
+		var calls = context.SyntaxProvider.CreateSyntaxProvider(
+			static (node, _) => LocalizationKeys.IsWindowText(node),
+			static (ctx, _) => (Text: LocalizationKeys.WindowText(ctx.Node, ctx.SemanticModel), Place: ctx.Node.GetLocation()));
+
+		context.RegisterSourceOutput(calls.Where(static call => call.Text == null),
+			static (spc, call) => spc.ReportDiagnostic(Diagnostic.Create(NoConstantDescriptor, call.Place)));
+
+		return calls.Where(static call => call.Text != null)
+			.Select(static (call, _) => new EntryList([new KeyValuePair<string, string>(call.Text!, call.Text!)]))
+			.Collect();
+	}
+
 	// The fork's own translations, keyed by the English text itself (concept 24, "Übersetzungen: jeder heutige Text in
 	// jeder Sprache").
 	private static bool IsForkFile(string path)

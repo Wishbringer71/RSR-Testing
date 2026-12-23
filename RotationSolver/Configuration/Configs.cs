@@ -266,11 +266,11 @@ internal partial class Configs : IPluginConfiguration, IM3Settings
 		// From memory, not from the file: a write another program refuses leaves the file a state behind (concept 24).
 		if (!FileReplace.TryWrite(Path.Combine(Path.GetDirectoryName(store.FilePath)!, "RotationSolver_Backup.json"), store.Serialize(), out _))
 		{
-			Svc.Toasts.ShowNormal("Configs not backed up: another program holds the backup file. Try again in a moment.");
+			Svc.Toasts.ShowNormal(Loc.Text("Configs not backed up: another program holds the backup file. Try again in a moment."));
 			return;
 		}
 
-		Svc.Toasts.ShowNormal("Configs backed up.");
+		Svc.Toasts.ShowNormal(Loc.Text("Configs backed up."));
 	}
 
 	public void Restore()
@@ -284,7 +284,7 @@ internal partial class Configs : IPluginConfiguration, IM3Settings
 		var backupPath = Path.Combine(directory, "RotationSolver_Backup.json");
 		if (!File.Exists(backupPath))
 		{
-			Svc.Toasts.ShowNormal("No backup configs file found.");
+			Svc.Toasts.ShowNormal(Loc.Text("No backup configs file found."));
 			return;
 		}
 
@@ -295,18 +295,18 @@ internal partial class Configs : IPluginConfiguration, IM3Settings
 		catch (Exception ex)
 		{
 			PluginLog.Warning($"Failed to read backup configs: {ex.Message}");
-			Svc.Toasts.ShowNormal("Backed up configs could not be read.");
+			Svc.Toasts.ShowNormal(Loc.Text("Backed up configs could not be read."));
 			return;
 		}
 
 		if (!WriteSafetySave(store))
 		{
-			Svc.Toasts.ShowNormal("Configs not restored: the copy of your current settings could not be written. Try again in a moment.");
+			Svc.Toasts.ShowNormal(Loc.Text("Configs not restored: the copy of your current settings could not be written. Try again in a moment."));
 			return;
 		}
 
 		ConfigStore.Restore(backupPath);
-		Svc.Toasts.ShowNormal("Configs restored. Closing to set.");
+		Svc.Toasts.ShowNormal(Loc.Text("Configs restored."));
 		DataCenter.HoldingRestore = true;
 	}
 }

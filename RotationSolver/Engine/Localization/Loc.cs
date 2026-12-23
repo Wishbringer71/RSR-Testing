@@ -32,7 +32,7 @@ internal enum PluginLanguage : byte
 	German,
 }
 
-internal static class Loc
+internal static partial class Loc
 {
 	private static readonly Lock _lock = new();
 	private static PluginLanguage? _setting;

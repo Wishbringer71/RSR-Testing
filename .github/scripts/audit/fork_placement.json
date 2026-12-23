@@ -295,10 +295,6 @@
   },
   {
    "file": "RotationSolver/Engine/Helpers/TargetFilter.cs",
-   "member": "private static readonly Dictionary<ulong, (DateTime Since, string Reason)> _deathNotes = [];"
-  },
-  {
-   "file": "RotationSolver/Engine/Helpers/TargetFilter.cs",
    "member": "private static void NoteDeath(IBattleChara item, string reason)"
   },
   {

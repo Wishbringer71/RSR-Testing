@@ -24,11 +24,11 @@ internal sealed class CrucibleShopWindow : RecommendationWindow
 	{
 		var picks = BeastmasterRotation.CrucibleShopRecommendation;
 		var (tokens, left) = BeastmasterRotation.CrucibleShopTokens;
-		using (Section("crucible_shop", "Buy", FontAwesomeIcon.ShoppingCart, $"{tokens} tokens, {left} left after these"))
+		using (Section("crucible_shop", Loc.Text("Buy"), FontAwesomeIcon.ShoppingCart, Loc.Text("{0} tokens, {1} left after these", tokens, left)))
 		{
 			if (picks.Count == 0)
 			{
-				Note("Nothing here adds safety within your tokens and slots.");
+				Note(Loc.Text("Nothing here adds safety within your tokens and slots."));
 			}
 
 			using (var list = List("##crucible_shop_picks", picks.Count))
@@ -43,7 +43,7 @@ internal sealed class CrucibleShopWindow : RecommendationWindow
 
 			if (BeastmasterRotation.CrucibleShopBasis.Length > 0)
 			{
-				Note($"Gear weighed against {BeastmasterRotation.CrucibleShopBasis}.");
+				Note(Loc.Text("Gear weighed against {0}.", BeastmasterRotation.CrucibleShopBasis));
 			}
 		}
 
@@ -51,7 +51,7 @@ internal sealed class CrucibleShopWindow : RecommendationWindow
 		var sells = BeastmasterRotation.CrucibleShopSells;
 		if (sells.Count > 0)
 		{
-			using (Section("crucible_sell", "Sell", FontAwesomeIcon.Coins, "sold first by Sell and buy"))
+			using (Section("crucible_sell", Loc.Text("Sell"), FontAwesomeIcon.Coins, Loc.Text("sold first by Sell and buy")))
 			{
 				foreach (var sell in sells)
 				{
@@ -65,13 +65,13 @@ internal sealed class CrucibleShopWindow : RecommendationWindow
 		var feed = BeastmasterRotation.CrucibleFeedRecommendation;
 		if (feed.Count > 0 || BeastmasterRotation.CrucibleFeedNote.Length > 0)
 		{
-			using (Section("crucible_feed", "Feed for the final fight", FontAwesomeIcon.Utensils, "buy and feed by hand"))
+			using (Section("crucible_feed", Loc.Text("Feed for the final fight"), FontAwesomeIcon.Utensils, Loc.Text("buy and feed by hand")))
 			{
 				foreach (var pick in feed)
 				{
 					Line($"{pick.Feed} -> {BeastmasterRotation.FamiliarName(pick.Pet)}", $"{pick.Price}",
 						pick.Affordable ? M3Severity.Success : M3Severity.Warning);
-					Note(pick.Affordable ? pick.Why : $"{pick.Why}; beyond the tokens the list leaves");
+					Note(pick.Affordable ? pick.Why : Loc.Text("{0}; beyond the tokens the list leaves", pick.Why));
 				}
 
 				Note(BeastmasterRotation.CrucibleFeedNote);
@@ -80,7 +80,7 @@ internal sealed class CrucibleShopWindow : RecommendationWindow
 
 		// A816: the purchase and its status below the scrolled content, always in sight.
 		Footer();
-		if (Action("##crucible_shop_buy", sells.Count > 0 ? "Sell and buy" : "Buy", FontAwesomeIcon.ShoppingCart, picks.Count > 0 || sells.Count > 0))
+		if (Action("##crucible_shop_buy", sells.Count > 0 ? Loc.Text("Sell and buy") : Loc.Text("Buy"), FontAwesomeIcon.ShoppingCart, picks.Count > 0 || sells.Count > 0))
 		{
 			BeastmasterRotation.RequestCrucibleShop();
 		}

@@ -22,7 +22,7 @@ internal partial class Configs
 
 		if (!WriteSafetySave(store))
 		{
-			Svc.Toasts.ShowNormal("Settings not reset: the copy of your current settings could not be written. Try again in a moment.");
+			Svc.Toasts.ShowNormal(Loc.Text("Settings not reset: the copy of your current settings could not be written. Try again in a moment."));
 			return;
 		}
 

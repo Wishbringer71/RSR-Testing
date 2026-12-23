@@ -92,6 +92,7 @@ public static partial class LocalizationKeys
 	{
 		List<KeyValuePair<string, string>> output = [];
 		Visit(compilation.Assembly.GlobalNamespace, output);
+		CollectWindowTexts(compilation, output);
 		return output;
 	}
 

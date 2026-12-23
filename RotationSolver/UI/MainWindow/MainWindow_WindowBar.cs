@@ -15,12 +15,13 @@ public partial class MainWindow
 
 	private const string DiscordUrl = "https://discord.gg/r9V4RHYt6v";
 
-	private static readonly M3WindowAction[] _windowActions =
-	[
-		M3Support.DiscordAction,
-		M3Support.KofiAction,
-		new("##window_reset", FontAwesomeIcon.Skull, "Reset all plugin settings"),
-	];
+	private static M3WindowAction[] _windowActions => _windowActionsPerLanguage.Value;
+
+	private static readonly PerLanguage<M3WindowAction[]> _windowActionsPerLanguage = new(static () => [
+		M3Support.DiscordAction with { Tooltip = Loc.Text("Join the Discord") },
+		M3Support.KofiAction with { Tooltip = Loc.Text("Support the developer on Ko-fi") },
+		new("##window_reset", FontAwesomeIcon.Skull, Loc.Text("Reset all plugin settings")),
+	]);
 
 	protected override M3WindowAction[] WindowActions => _windowActions;
 

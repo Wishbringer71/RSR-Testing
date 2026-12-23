@@ -29,7 +29,7 @@ public partial class MainWindow
 		foreach (var (title, filter, icon) in _dutySpecificSections)
 		{
 			headers[() => title.GetDescription()] = () => _allSearchable.DrawItems(filter);
-			group.SetHeaderIcon(title.GetDescription(), icon);
+			group.SetHeaderIcon(() => title.GetDescription(), icon);
 		}
 
 		return group;

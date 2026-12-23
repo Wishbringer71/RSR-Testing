@@ -380,6 +380,11 @@ jobs:
       - name: Check the setting names quoted in the release texts
         run: python3 .github/scripts/audit/check_setting_names.py
 
+      # A text written into the call that draws it has no key, so no language file can translate it. New windows of an
+      # upstream sync bring such texts, and the build says nothing (A1305).
+      - name: Check that every shown text goes through the translations
+        run: python3 .github/scripts/audit/check_ui_texts.py
+
       # BossModUpdater casts BossModReborn's IPC integers into RSR's copies of its enums; no compiler ties the two
       # orders. A member BossModReborn inserts would turn a raidwide into a tankbuster here (A362).
       - name: Check the BossModReborn enum contract against its source

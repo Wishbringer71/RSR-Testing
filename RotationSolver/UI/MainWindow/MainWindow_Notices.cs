@@ -84,14 +84,14 @@ public partial class MainWindow
 		{
 			var supporterIndex = _hintRng.Next(_supporters.Length);
 			var supporter = _supporters[supporterIndex];
-			return $"Special thanks to supporter: {supporter}!";
+			return Loc.Text("Special thanks to supporter: {0}!", supporter);
 		}
 		if (index >= 0 && index < _baseUsageHints.Length)
 		{
 			return _baseUsageHints[index].GetDescription();
 		}
 
-		return "Thank you for using Rotation Solver Reborn!";
+		return Loc.Text("Thank you for using Rotation Solver Reborn!");
 	}
 
 	private bool DrawNotices()
@@ -104,7 +104,7 @@ public partial class MainWindow
 			if (DataCenter.DalamudStagingEnabled)
 			{
 				_ = M3Widgets.Banner("##staging_banner",
-					"You are running the staging branch of Dalamud. For best compatibility, use XIVLauncher and switch back to the release branch when one is available for your game version.",
+					Loc.Text("You are running the staging branch of Dalamud. For best compatibility, use XIVLauncher and switch back to the release branch when one is available for your game version."),
 					M3Severity.Warning, FontAwesomeIcon.Flask);
 				ImGui.Dummy(new Vector2(0f, M3.Space2));
 				drewAnything = true;
@@ -115,7 +115,7 @@ public partial class MainWindow
 				or Job.MIN or Job.FSH or Job.BTN)
 			{
 				_ = M3Widgets.Banner("##unsupported_job_banner",
-					$"You are on an unsupported class: {Player.Job}. Rotation Solver only drives combat jobs.",
+					Loc.Text("You are on an unsupported class: {0}. Rotation Solver only drives combat jobs.", Player.Job),
 					M3Severity.Error, FontAwesomeIcon.Hammer);
 				ImGui.Dummy(new Vector2(0f, M3.Space2));
 				drewAnything = true;
@@ -130,8 +130,8 @@ public partial class MainWindow
 				{
 					var id = $"##system_warning_{index++}";
 					if (M3Widgets.Banner(id, warning, M3Severity.Warning, FontAwesomeIcon.ExclamationTriangle,
-						out var bannerHovered, "Details",
-						"Click Details to open plugin compatibility. Right-click the banner to dismiss it."))
+						out var bannerHovered, Loc.Text("Details"),
+						Loc.Text("Click Details to open plugin compatibility. Right-click the banner to dismiss it.")))
 					{
 						SetActiveTab(MainWindowTab.About);
 						_aboutHeaders.OpenHeaderByTitle(UiString.ConfigWindow_About_Compatibility.GetDescription());

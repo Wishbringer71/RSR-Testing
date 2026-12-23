@@ -481,8 +481,8 @@ public partial class MainWindow
 		}
 
 		var enable = rotation.IsEnabled;
-		var enableRow = M3SettingRow.Begin(rotation.Name ?? "Rotation",
-			"Turn this rotation off to stop Rotation Solver from driving it.", M3Widgets.SwitchSize());
+		var enableRow = M3SettingRow.Begin(rotation.Name ?? Loc.Text("Rotation"),
+			Loc.Text("Turn this rotation off to stop Rotation Solver from driving it."), M3Widgets.SwitchSize());
 		ImGui.SetCursorScreenPos(enableRow.ControlPosition);
 		if (M3Widgets.Switch("##rotation_enabled_switch", ref enable))
 		{
@@ -528,7 +528,7 @@ public partial class MainWindow
 
 		if (Player.Object.IsJobs(Job.DNC))
 		{
-			DrawJobPriorityList("Dance Partner Priority", "DancePartner",
+			DrawJobPriorityList(Loc.Text("Dance Partner Priority"), "DancePartner",
 				OtherConfiguration.DancePartnerPriority,
 				OtherConfiguration.ResetDancePartnerPriority,
 				list =>
@@ -540,7 +540,7 @@ public partial class MainWindow
 
 		if (Player.Object.IsJobs(Job.SGE))
 		{
-			DrawJobPriorityList("Kardia Tank Priority", "KardiaTank",
+			DrawJobPriorityList(Loc.Text("Kardia Tank Priority"), "KardiaTank",
 				OtherConfiguration.KardiaTankPriority,
 				OtherConfiguration.ResetKardiaTankPriority,
 				list =>
@@ -552,7 +552,7 @@ public partial class MainWindow
 
 		if (Player.Object.IsJobs(Job.SCH))
 		{
-			DrawJobPriorityList("Adloquium Tank Priority", "AdloquiumTank",
+			DrawJobPriorityList(Loc.Text("Adloquium Tank Priority"), "AdloquiumTank",
 				OtherConfiguration.AdloquiumTankPriority,
 				OtherConfiguration.ResetAdloquiumTankPriority,
 				list =>
@@ -579,7 +579,7 @@ public partial class MainWindow
 		}
 
 		ImGui.TableNextColumn();
-		DrawJobPriorityList("Spear Card Priority", "Spear",
+		DrawJobPriorityList(Loc.Text("Spear Card Priority"), "Spear",
 			OtherConfiguration.TheSpearPriority,
 			OtherConfiguration.ResetTheSpearPriority,
 			list =>
@@ -589,7 +589,7 @@ public partial class MainWindow
 			});
 
 		ImGui.TableNextColumn();
-		DrawJobPriorityList("Balance Card Priority", "Balance",
+		DrawJobPriorityList(Loc.Text("Balance Card Priority"), "Balance",
 			OtherConfiguration.TheBalancePriority,
 			OtherConfiguration.ResetTheBalancePriority,
 			list =>
@@ -605,7 +605,7 @@ public partial class MainWindow
 		ImGui.Text(title);
 		ImGui.Spacing();
 
-		if (ImGui.Button($"Reset to Default##{id}"))
+		if (ImGui.Button($"{Loc.Text("Reset to Default")}##{id}"))
 		{
 			reset();
 		}

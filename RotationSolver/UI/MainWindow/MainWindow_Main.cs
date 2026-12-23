@@ -117,7 +117,7 @@ public partial class MainWindow
 
 	private static void DrawThanksToSupporters()
 	{
-		if (M3Widgets.Button("##join_supporters", "Join this list", M3ButtonStyle.Tonal, FontAwesomeIcon.MugHot))
+		if (M3Widgets.Button("##join_supporters", Loc.Text("Join this list"), M3ButtonStyle.Tonal, FontAwesomeIcon.MugHot))
 		{
 			OpenLinkSafely("https://ko-fi.com/ltscombatreborn");
 		}
@@ -125,12 +125,12 @@ public partial class MainWindow
 		if (_supporters == null || _supporters.Length == 0)
 		{
 			ImGui.Dummy(new Vector2(0f, M3.Space2));
-			ImGui.TextWrapped("No supporters to display yet. Thank you for checking!");
+			ImGui.TextWrapped(Loc.Text("No supporters to display yet. Thank you for checking!"));
 			return;
 		}
 
 		M3Widgets.SectionLabel(
-			$"Special thanks to the {_supporters.Length} supporters, including those not listed here",
+			Loc.Text("Special thanks to the {0} supporters, including those not listed here", _supporters.Length),
 			M3.Scheme.Tertiary);
 
 		var names = GetSortedSupporters(_supporters);
@@ -155,7 +155,7 @@ public partial class MainWindow
 				ImGui.SameLine(0f, M3.Space1);
 			}
 
-			if (M3Widgets.Chip($"##supporter_{i}", name, false, FontAwesomeIcon.None, "Click to copy",
+			if (M3Widgets.Chip($"##supporter_{i}", name, false, FontAwesomeIcon.None, Loc.Text("Click to copy"),
 				M3.Scheme.Tertiary))
 			{
 				ImGui.SetClipboardText(name);
@@ -171,19 +171,19 @@ public partial class MainWindow
 	{
 		using var style = ImRaii.PushStyle(ImGuiStyleVar.ItemSpacing, new Vector2(0f, 5f));
 
-		M3Widgets.SectionLabel("State");
+		M3Widgets.SectionLabel(Loc.Text("State"));
 		DisplayCommandHelp(StateCommandType.Auto);
 		DisplayCommandHelp(StateCommandType.Manual);
 		DisplayCommandHelp(StateCommandType.Off);
 		DisplayCommandHelp(OtherCommandType.Cycle);
 		DisplayCommandHelp(StateCommandType.TargetOnly);
 
-		M3Widgets.SectionLabel("Windows");
+		M3Widgets.SectionLabel(Loc.Text("Windows"));
 		DisplayCommandHelp(OtherCommandType.NextAction);
 		DisplayCommandHelp(OtherCommandType.Control);
 		DisplayCommandHelp(OtherCommandType.Changelog);
 
-		M3Widgets.SectionLabel("Special actions");
+		M3Widgets.SectionLabel(Loc.Text("Special actions"));
 		DisplayCommandHelp(SpecialCommandType.EndSpecial);
 		DisplayCommandHelp(SpecialCommandType.HealArea);
 		DisplayCommandHelp(SpecialCommandType.HealSingle);
@@ -201,8 +201,8 @@ public partial class MainWindow
 
 	private static void DrawAboutSettingsCommands()
 	{
-		DrawPageIntro("Use these commands in chat or in macros to open or change settings.");
-		DrawPageIntro("Right-click any action, setting or toggle to see its command.");
+		DrawPageIntro(Loc.Text("Use these commands in chat or in macros to open or change settings."));
+		DrawPageIntro(Loc.Text("Right-click any action, setting or toggle to see its command."));
 	}
 
 	private static void DisplayCommandHelp<T>(T commandType) where T : Enum
@@ -233,24 +233,24 @@ public partial class MainWindow
 				: item.Icon;
 
 			if (IconSet.GetTexture(iconUrl, out var texture)
-				&& ImGuiHelper.NoPaddingNoColorImageButton(texture, Vector2.One * iconSize, item.Name ?? "plugin"))
+				&& ImGuiHelper.NoPaddingNoColorImageButton(texture, Vector2.One * iconSize, item.Name ?? Loc.Text("plugin")))
 			{
 				OpenLinkSafely(item.Url);
 			}
 
-			ImguiTooltips.HoveredTooltip($"Open {item.Name}");
+			ImguiTooltips.HoveredTooltip(Loc.Text("Open {0}", item.Name));
 
 			ImGui.SameLine(0f, M3.Space3);
 			ImGui.BeginGroup();
 
 			using (ImRaii.PushFont(M3.TitleMedium))
 			{
-				ImGui.TextUnformatted(item.Name ?? "Unnamed plugin");
+				ImGui.TextUnformatted(item.Name ?? Loc.Text("Unnamed plugin"));
 			}
 
 			ImGui.SameLine(0f, M3.Space2);
 			_ = M3Widgets.Pill($"##compat_state_{item.Name}",
-				isEnabled ? "Enabled" : "Not loaded",
+				isEnabled ? Loc.Text("Enabled") : Loc.Text("Not loaded"),
 				isEnabled ? accent : scheme.OnSurfaceVariant);
 
 			DisplayPluginType(item.Type);

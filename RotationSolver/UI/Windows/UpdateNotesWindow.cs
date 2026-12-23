@@ -24,20 +24,22 @@ internal sealed class UpdateNotesWindow : M3Window
 
 	private static readonly Vector2 PreferredSize = new(800f, 820f);
 
-	private static readonly M3WindowAction[] Links =
-	[
-		new("##changelog_discord", FontAwesomeIcon.Comments, "Join the Discord"),
-		new("##changelog_github", FontAwesomeIcon.Code, "View on GitHub"),
-		new("##changelog_kofi", FontAwesomeIcon.MugHot, "Support the developer on Ko-fi"),
-	];
+	private static M3WindowAction[] Links => _linksPerLanguage.Value;
+
+	private static readonly PerLanguage<M3WindowAction[]> _linksPerLanguage = new(static () => [
+		new("##changelog_discord", FontAwesomeIcon.Comments, Loc.Text("Join the Discord")),
+		new("##changelog_github", FontAwesomeIcon.Code, Loc.Text("View on GitHub")),
+		new("##changelog_kofi", FontAwesomeIcon.MugHot, Loc.Text("Support the developer on Ko-fi")),
+	]);
 
 	private static readonly string[] LinkUrls = ["https://discord.gg/r9V4RHYt6v", GitHubUrl, "https://ko-fi.com/ltscombatreborn"];
 
-	private static readonly M3Tab[] PageTabs =
-	[
-		new("Changelog", FontAwesomeIcon.ListUl),
-		new("Credits", FontAwesomeIcon.Heart),
-	];
+	private static M3Tab[] PageTabs => _pageTabsPerLanguage.Value;
+
+	private static readonly PerLanguage<M3Tab[]> _pageTabsPerLanguage = new(static () => [
+		new(Loc.Text("Changelog"), FontAwesomeIcon.ListUl),
+		new(Loc.Text("Credits"), FontAwesomeIcon.Heart),
+	]);
 
 	private readonly string _currentVersion = typeof(UpdateNotesWindow).Assembly.GetName().Version?.ToString() ?? "0.0.0.0";
 
@@ -194,7 +196,7 @@ internal sealed class UpdateNotesWindow : M3Window
 	private void DrawHeaderActions(float right, float top)
 	{
 		var inset = 14f * M3.Scale;
-		var pressed = M3Widgets.WindowActions("##changelog_actions", new Vector2(right - inset, top + inset), Links, out var closed);
+		var pressed = M3Widgets.WindowActions("##changelog_actions", new Vector2(right - inset, top + inset), Links, out var closed, closeTooltip: Loc.Text("Close"));
 		if (pressed >= 0)
 		{
 			OpenLink(LinkUrls[pressed]);
@@ -208,8 +210,8 @@ internal sealed class UpdateNotesWindow : M3Window
 
 	private void DrawIdentity()
 	{
-		const string title = "Rotation Solver Reborn";
-		const string subtitle = "Update Notes";
+		var title = Loc.Text("Rotation Solver Reborn");
+		var subtitle = Loc.Text("Update Notes");
 
 		var s = M3.Scheme;
 		var scale = M3.Scale;
@@ -250,7 +252,7 @@ internal sealed class UpdateNotesWindow : M3Window
 		}
 
 		var versionLabel = $"v{_currentVersion}";
-		var newLabel = _newCount == 1 ? "1 new update" : $"{_newCount} new updates";
+		var newLabel = _newCount == 1 ? Loc.Text("1 new update") : Loc.Text("{0} new updates", _newCount);
 		var versionSize = M3Widgets.PillSize(versionLabel);
 		var newSize = _newCount > 0 ? M3Widgets.PillSize(newLabel, FontAwesomeIcon.Star) : Vector2.Zero;
 		var room = origin.X + width - (textX + titleSize.X + (16f * scale));
@@ -262,7 +264,7 @@ internal sealed class UpdateNotesWindow : M3Window
 
 		var pillsWidth = versionSize.X + (showNew ? M3.Space2 + newSize.X : 0f);
 		ImGui.SetCursorScreenPos(new Vector2(origin.X + width - pillsWidth, origin.Y + ((height - versionSize.Y) * 0.5f)));
-		_ = M3Widgets.Pill("##changelog_version", versionLabel, s.Primary, tooltip: "The version you are running");
+		_ = M3Widgets.Pill("##changelog_version", versionLabel, s.Primary, tooltip: Loc.Text("The version you are running"));
 
 		if (showNew)
 		{
@@ -275,7 +277,7 @@ internal sealed class UpdateNotesWindow : M3Window
 
 	private static void DrawWhatsNew(string tagline)
 	{
-		const string label = "What's New";
+		var label = Loc.Text("What's New");
 
 		var s = M3.Scheme;
 		var scale = M3.Scale;
@@ -362,8 +364,8 @@ internal sealed class UpdateNotesWindow : M3Window
 
 		var width = MathF.Min(220f * scale, ImGui.GetContentRegionAvail().X);
 		ImGui.SetCursorPosX((ImGui.GetWindowWidth() - width) * 0.5f);
-		if (M3Widgets.Button("##changelog_got_it", "Got it!", M3ButtonStyle.Filled, FontAwesomeIcon.Check, width,
-			tooltip: "Reopen these notes any time from the About page or with /rotation Changelog."))
+		if (M3Widgets.Button("##changelog_got_it", Loc.Text("Got it!"), M3ButtonStyle.Filled, FontAwesomeIcon.Check, width,
+			tooltip: Loc.Text("Reopen these notes any time from the About page or with /rotation Changelog.")))
 		{
 			IsOpen = false;
 		}
@@ -378,8 +380,8 @@ internal sealed class UpdateNotesWindow : M3Window
 		var entries = changelog.Entries;
 		if (entries.Count == 0)
 		{
-			if (M3Widgets.EmptyState("##changelog_empty", "No update notes yet", "Notes for every release are on GitHub.",
-				FontAwesomeIcon.Newspaper, "Open releases"))
+			if (M3Widgets.EmptyState("##changelog_empty", Loc.Text("No update notes yet"), Loc.Text("Notes for every release are on GitHub."),
+				FontAwesomeIcon.Newspaper, Loc.Text("Open releases")))
 			{
 				OpenLink(ReleasesUrl);
 			}
@@ -397,7 +399,7 @@ internal sealed class UpdateNotesWindow : M3Window
 			DrawEntry(i, entries[i]);
 		}
 
-		if (M3Widgets.Button("##changelog_releases", "Older releases on GitHub", M3ButtonStyle.Text, FontAwesomeIcon.ExternalLinkAlt))
+		if (M3Widgets.Button("##changelog_releases", Loc.Text("Older releases on GitHub"), M3ButtonStyle.Text, FontAwesomeIcon.ExternalLinkAlt))
 		{
 			OpenLink(ReleasesUrl);
 		}
@@ -411,7 +413,7 @@ internal sealed class UpdateNotesWindow : M3Window
 		var isNew = IsNew(entry);
 		var highlighted = isNew || index == 0;
 		var title = string.IsNullOrEmpty(entry.Title) ? entry.DisplayVersion : $"{entry.DisplayVersion} - {entry.Title}";
-		var badge = isNew ? "New" : index == 0 ? "Latest" : null;
+		var badge = isNew ? Loc.Text("New") : index == 0 ? Loc.Text("Latest") : null;
 
 		using var card = M3ExpandableCard.Begin($"changelog_entry_{index}", title, ref _expanded[index],
 			isNew ? FontAwesomeIcon.Star : FontAwesomeIcon.Tag,
@@ -518,9 +520,9 @@ internal sealed class UpdateNotesWindow : M3Window
 			}
 		}
 
-		if (M3Widgets.EmptyState("##changelog_thanks", "Thank you",
-			"…and to everyone who tests, reports bugs, translates and helps out on GitHub and Discord.",
-			FontAwesomeIcon.Heart, "All contributors on GitHub"))
+		if (M3Widgets.EmptyState("##changelog_thanks", Loc.Text("Thank you"),
+			Loc.Text("…and to everyone who tests, reports bugs, translates and helps out on GitHub and Discord."),
+			FontAwesomeIcon.Heart, Loc.Text("All contributors on GitHub")))
 		{
 			OpenLink(ContributorsUrl);
 		}

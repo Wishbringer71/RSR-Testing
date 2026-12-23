@@ -105,7 +105,7 @@ public static partial class RSCommands
 
 		if (string.IsNullOrEmpty(settingName))
 		{
-			Svc.Chat.PrintError("Invalid setting command format.");
+			Svc.Chat.PrintError(Loc.Text("Invalid setting command format."));
 			return;
 		}
 
@@ -132,13 +132,13 @@ public static partial class RSCommands
 
 		if (setting == null || ConfigStore.Instance is not { } store)
 		{
-			Svc.Chat.PrintError("Couldn't find that setting in this rotation. Check the name.");
+			Svc.Chat.PrintError(Loc.Text("Couldn't find that setting in this rotation. Check the name."));
 			return;
 		}
 
 		if (setting.Kind == ConfigSettingKind.JobChoice || setting.Kind == ConfigSettingKind.Property && setting.Property.SetMethod is not { IsPublic: true })
 		{
-			Svc.Chat.PrintError($"Setting {setting.Key} is read-only.");
+			Svc.Chat.PrintError(Loc.Text("Setting {0} is read-only.", setting.Key));
 			return;
 		}
 
@@ -153,20 +153,20 @@ public static partial class RSCommands
 		}
 		else if (!TryConvertValue(setting.ValueType, command, out value))
 		{
-			Svc.Chat.PrintError("Failed to parse the value.");
+			Svc.Chat.PrintError(Loc.Text("Failed to parse the value."));
 			return;
 		}
 
 		if (!store.Set(setting, value))
 		{
-			Svc.Chat.PrintError($"Failed to set {setting.Key}.");
+			Svc.Chat.PrintError(Loc.Text("Failed to set {0}.", setting.Key));
 			return;
 		}
 
 		command = FormatSettingValue(setting.Get(store.Config));
 		if (Service.Config.ShowToggledSettingInChat)
 		{
-			Svc.Chat.Print($"Changed setting {setting.Key} to {command}");
+			Svc.Chat.Print(Loc.Text("Changed setting {0} to {1}", setting.Key, command));
 		}
 	}
 
@@ -272,14 +272,14 @@ public static partial class RSCommands
 	{
 		if (string.IsNullOrEmpty(command))
 		{
-			Svc.Chat.PrintError("Invalid command for TargetingTypes.");
+			Svc.Chat.PrintError(Loc.Text("Invalid command for TargetingTypes."));
 			return;
 		}
 
 		var commandParts = command.Split(' ', 2);
 		if (commandParts.Length < 1)
 		{
-			Svc.Chat.PrintError("Invalid command format for TargetingTypes.");
+			Svc.Chat.PrintError(Loc.Text("Invalid command format for TargetingTypes."));
 			return;
 		}
 
@@ -300,16 +300,16 @@ public static partial class RSCommands
 			Service.Config.TargetingTypes.Clear();
 			if (DataCenter.IsActivated())
 			{
-				Svc.Chat.Print("Removed all TargetingTypes and restored the default list.");
+				Svc.Chat.Print(Loc.Text("Removed all TargetingTypes and restored the default list."));
 			}
 			else
 			{
-				Svc.Chat.Print("Removed all TargetingTypes.");
+				Svc.Chat.Print(Loc.Text("Removed all TargetingTypes."));
 			}
 			break;
 
 			default:
-			Svc.Chat.PrintError("Invalid action for TargetingTypes.");
+			Svc.Chat.PrintError(Loc.Text("Invalid action for TargetingTypes."));
 			break;
 		}
 
@@ -322,7 +322,7 @@ public static partial class RSCommands
 			|| !Enum.TryParse(typeof(TargetingType), value, true, out var parsedEnumAdd)
 			|| !Enum.IsDefined(typeof(TargetingType), parsedEnumAdd))
 		{
-			Svc.Chat.PrintError("Invalid TargetingType value.");
+			Svc.Chat.PrintError(Loc.Text("Invalid TargetingType value."));
 			return;
 		}
 
@@ -330,11 +330,11 @@ public static partial class RSCommands
 		if (!Service.Config.TargetingTypes.Contains(targetingTypeAdd))
 		{
 			Service.Config.TargetingTypes.Add(targetingTypeAdd);
-			Svc.Chat.Print($"Added {targetingTypeAdd} to TargetingTypes.");
+			Svc.Chat.Print(Loc.Text("Added {0} to TargetingTypes.", targetingTypeAdd));
 		}
 		else
 		{
-			Svc.Chat.Print($"{targetingTypeAdd} is already in TargetingTypes.");
+			Svc.Chat.Print(Loc.Text("{0} is already in TargetingTypes.", targetingTypeAdd));
 		}
 	}
 
@@ -344,7 +344,7 @@ public static partial class RSCommands
 			|| !Enum.TryParse(typeof(TargetingType), value, true, out var parsedEnumRemove)
 			|| !Enum.IsDefined(typeof(TargetingType), parsedEnumRemove))
 		{
-			Svc.Chat.PrintError("Invalid TargetingType value.");
+			Svc.Chat.PrintError(Loc.Text("Invalid TargetingType value."));
 			return;
 		}
 
@@ -352,11 +352,11 @@ public static partial class RSCommands
 		if (Service.Config.TargetingTypes.Contains(targetingTypeRemove))
 		{
 			_ = Service.Config.TargetingTypes.Remove(targetingTypeRemove);
-			Svc.Chat.Print($"Removed {targetingTypeRemove} from TargetingTypes.");
+			Svc.Chat.Print(Loc.Text("Removed {0} from TargetingTypes.", targetingTypeRemove));
 		}
 		else
 		{
-			Svc.Chat.Print($"{targetingTypeRemove} is not in TargetingTypes.");
+			Svc.Chat.Print(Loc.Text("{0} is not in TargetingTypes.", targetingTypeRemove));
 		}
 	}
 
@@ -414,7 +414,7 @@ public static partial class RSCommands
 				act.IsEnabled = !act.IsEnabled;
 				if (Service.Config.ShowToggledSettingInChat)
 				{
-					Svc.Chat.Print($"Toggled {act.Name} : {act.IsEnabled}");
+					Svc.Chat.Print(Loc.Text("Toggled {0} : {1}", act.Name, act.IsEnabled));
 				}
 				return;
 			}
@@ -424,7 +424,7 @@ public static partial class RSCommands
 				act.IsEnabled = bool.TryParse(flag, out var parse) ? parse : !act.IsEnabled;
 				if (Service.Config.ShowToggledSettingInChat)
 				{
-					Svc.Chat.Print($"Toggled {act.Name} : {act.IsEnabled}");
+					Svc.Chat.Print(Loc.Text("Toggled {0} : {1}", act.Name, act.IsEnabled));
 				}
 				return;
 			}
@@ -476,7 +476,7 @@ public static partial class RSCommands
 
 					if (Service.Config.ShowToastsAboutDoAction)
 					{
-						Svc.Toasts.ShowQuest($"Inserted action {iAct.Name} with time {time}{DescribeCommandTarget(target)}",
+						Svc.Toasts.ShowQuest(Loc.Text("Inserted action {0} with time {1}{2}", iAct.Name, time, DescribeCommandTarget(target)),
 							new Dalamud.Game.Gui.Toast.QuestToastOptions()
 							{
 								IconId = iAct.IconID,
@@ -521,10 +521,10 @@ public static partial class RSCommands
 
 		if (commandTarget.TargetingType is { } targetingType)
 		{
-			return $" targeting {targetingType}";
+			return Loc.Text(" targeting {0}", targetingType.GetDescription());
 		}
 
-		return $" on {Svc.Objects.SearchById(commandTarget.ObjectId)?.Name.TextValue ?? commandTarget.ObjectId.ToString("X")}";
+		return Loc.Text(" on {0}", Svc.Objects.SearchById(commandTarget.ObjectId)?.Name.TextValue ?? commandTarget.ObjectId.ToString("X"));
 	}
 
 	private static void DoRotationCommand(ICustomRotation customCombo, string str)
@@ -537,7 +537,7 @@ public static partial class RSCommands
 			{
 				if (Service.Config.ShowToggledSettingInChat)
 				{
-					Svc.Chat.Print($"Changed setting {config.DisplayName} to {config.Value}");
+					Svc.Chat.Print(Loc.Text("Changed setting {0} to {1}", config.DisplayName, config.Value));
 				}
 				return;
 			}
@@ -553,7 +553,7 @@ public static partial class RSCommands
 			{
 				if (Service.Config.ShowToggledSettingInChat)
 				{
-					Svc.Chat.Print($"Changed setting {config.DisplayName} to {config.Value}");
+					Svc.Chat.Print(Loc.Text("Changed setting {0} to {1}", config.DisplayName, config.Value));
 				}
 				return;
 			}

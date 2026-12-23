@@ -40513,6 +40513,28 @@ in keiner Sprache eingepflegt.
   höchstens eine Zeile „saved gauge: goes without …“ je Fenster, und die Rückkehr darin liegt nicht vor dem Tod
   (`saved-gauge-line-form`). Steht nie eine da, obwohl der Boss vor dem Fenster fiel, wirkt die Regel nicht.
 
+### A1305 · Fenstertexte, Meldungen und Serverleiste in jeder Sprache (23.12.2026)
+
+- *Anlass:* Seine Vorgabe vom 23.12.2026: auch die Änderungen des Forks an der Oberfläche mehrsprachig. A1297 übersetzte,
+  was einen Schlüssel hatte; Texte, die ein Fenster selbst zeichnet, hatten keinen.
+- *Behebung:* `Loc.Text("…")` am Ort des Texts, der Generator sammelt ihn (`LocalizationKeys.WindowTexts.cs`); einmal
+  angelegte Listen hält `PerLanguage<T>`. Ein Argument, das kein fester Text ist, bricht den Build ab (RS009), eine
+  fehlende Übersetzung wie bisher (RS008). Konzept 24, „Texte, die ein Fenster selbst zeichnet“.
+- *Umfang:* Fenstertexte 711 von 711 in sechs Sprachen, mit den Einstellungstexten 2489 von 2489 je Sprache. Englisch
+  bleiben mit Grund: Diagnosefenster, Debugseite, Werteliste einer Aktion, Statuszeilen der Rotationen, Fehlertexte von
+  Ausnahmen, Antworten von `/rotation cfg`, Versionsnotizen, Namen, eigene Texte von RebornMaterial. Offen: die
+  Begründungen in den Fenstern von Crucible und Masked Carnivale.
+- *Dabei gefunden und behoben:* Rubriksymbole der Einstellungen verschwanden nach einem Sprachwechsel im Spiel bis zum
+  Neustart. Ein Fenstertext nannte eine Einstellung, die anders heißt. „Closing to set.“ nach dem Wiederherstellen
+  kündigte ein Schließen an, das es nicht gibt. „single-target AoE actions“ widersprach sich. Die Überschrift des
+  Fensters für abgefangene Aktionen lief links aus dem Fenster. Texte, die Knöpfe noch englisch nannten, tragen deren
+  übersetzten Namen.
+- *Prüfmittel:* `check_ui_texts.py` in der CI, Ausnahmen mit Grund in `ui_texts.json`; es fand die Überschriften der
+  Aktionsgruppen, die beim Umstellen übersehen waren. `Localization/Fork/SelfTest.cs` prüft das Sammeln der Fenstertexte.
+  `check_fork_placement.py` hielt Tupel- und Generiktypen für Parameterlisten; berichtigt mit vier Regressionsfällen.
+- *Prüfgrad:* Compile, Prüfskripte; die deutschen Texte ganz gegengelesen, die übrigen von den übersetzenden Hilfsagenten.
+  Kein Muttersprachler, keine Anzeige im Spiel gesehen.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

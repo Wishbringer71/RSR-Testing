@@ -111,9 +111,19 @@ def signature(line):
     return re.split(r'=>|\{|(?<![=!<>])=(?![=>])', ' '.join(line.split()), maxsplit=1)[0].strip()
 
 
+def without_type_arguments(text):
+    """The text without generic arguments and tuple types: their parentheses are no parameter list (A1305)."""
+    previous = None
+    while previous != text:
+        previous = text
+        text = re.sub(r'(?<![\w=])\([^()]*\)(?=[\[\]?,>]|\s+\w)', 'Tuple', text)
+        text = re.sub(r'(?<=\w)<[^<>=()]*>', '', text)
+    return text
+
+
 def name_of(decl):
     """The member's identifier: the word before '(' for a method, else the last word of its signature."""
-    sig = signature(decl).rstrip(';').strip()
+    sig = without_type_arguments(signature(decl)).rstrip(';').strip()
     head = sig.split('(', 1)[0].split()
     return head[-1] if head else ''
 
@@ -123,7 +133,7 @@ def must_stay(lines, first, last, decl):
     body = '\n'.join(lines[first - 1:last])
     if SETTING.search(body):
         return True                       # the window's order
-    head = decl.split('=>', 1)[0]
+    head = without_type_arguments(decl.split('=>', 1)[0])
     if not re.search(r'\bstatic\b', decl):
         # An instance field or property with an initializer (not a method, not an expression body).
         sig = head.split('=', 1)[0]
@@ -190,6 +200,14 @@ def self_test():
     assert fork_members('Foo.cs', nested, [upstream]) == ['private sealed class Inner'], 'a nested type is one member'
     widened = upstream.replace('public static int Old() => 1;', 'public static int Old(bool fork = false) => 1;')
     assert fork_members('Foo.cs', widened, [upstream]) == [], 'a changed signature of upstream\'s member stays'
+    tuples = upstream.replace('\tprivate static int _x;\n', '\tprivate static readonly Dictionary<int, (string Name, int Id)> _map = new()\n\t{\n\t};\n')
+    retyped = tuples.replace('Dictionary<int, (string Name, int Id)> _map = new()', 'Held<Dictionary<int, (string Name, int Id)>> _map = new(static () => new()')
+    assert name_of('private static readonly Dictionary<int, (string Name, int Id)> _map = new()') == '_map', 'a tuple is no parameter list'
+    assert name_of('private static (int A, int B) Pair(int a)') == 'Pair', 'a tuple returned is no parameter list'
+    assert fork_members('Foo.cs', retyped, [tuples]) == [], 'an upstream field with a tuple in its type, its type changed, stays'
+    paired = tuples.replace('_map = new()\n\t{\n\t};\n', '_map = new()\n\t{\n\t};\n\tprivate static List<(int A, int B)> Pairs(List<(int A, int B)> from)\n\t{\n\t}\n')
+    assert fork_members('Foo.cs', paired, [tuples]) == ['private static List<(int A, int B)> Pairs(List<(int A, int B)> from)'], \
+        'a new method with tuples is still found'
     region = upstream.replace('\tprivate static int _x;\n', '\t#region Fork\n\tprivate static int _x;\n\t#endregion\n')
     assert fork_members('Foo.cs', region, [upstream]) == [], 'a region line belongs to no member'
     setting = ('namespace A;\n\ninternal class Rot\n{\n\t[RotationConfig(Name = "Old",\n\t\tTooltip = "Old text, "\n'

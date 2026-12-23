@@ -1210,7 +1210,7 @@
   },
   {
    "file": "RotationSolver/UI/MainWindow/MainWindow_Learned.cs",
-   "code": "_ = ImGui.InputTextWithHint(\"##Searching the learned tables\", \"Name or ID\", ref _learnedSearching, 50);",
+   "code": "_ = ImGui.InputTextWithHint(\"##Searching the learned tables\", Loc.Text(\"Name or ID\"), ref _learnedSearching, 50);",
    "values": [
     "50"
    ],
@@ -3680,6 +3680,149 @@
    "status": "exception",
    "loop": "A1304",
    "reason": "The seconds before Wildfire in which Heat is kept, and the full gauge; only the release at the last boss is new."
+  },
+  {
+   "file": "Localization/Fork/SelfTest.cs",
+   "code": "Expect(\"the constants a window writes, joined parts and named ones too\", collected.Take(3)",
+   "values": [
+    "3"
+   ],
+   "status": "exception",
+   "loop": "A1305",
+   "reason": "The number of constants in the constructed source above it."
+  },
+  {
+   "file": "Localization/Fork/SelfTest.cs",
+   "code": "Expect(\"an argument that is no constant is reported\", collected.Count == 5 && collected[3] == null && collected[4] == null);",
+   "values": [
+    "5",
+    "3",
+    "4"
+   ],
+   "status": "exception",
+   "loop": "A1305",
+   "reason": "The calls of the constructed source above it, by position."
+  },
+  {
+   "file": "RotationSolver/UI/MainWindow/MainWindow_Actions.cs",
+   "code": "ImGui.TableSetupColumn(Loc.Text(\"Action Column\"), ImGuiTableColumnFlags.WidthFixed, ImGui.GetWindowWidth() / 2);",
+   "values": [
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1305",
+   "reason": "A share of the window, not a figure of the game; the line is changed only for the translated text."
+  },
+  {
+   "file": "RotationSolver/UI/MainWindow/MainWindow_BeastmasterKinships.cs",
+   "code": "ImGui.TableSetupColumn(Loc.Text(\"Opponent\"), ImGuiTableColumnFlags.WidthStretch, 1.2f);",
+   "values": [
+    "1.2"
+   ],
+   "status": "exception",
+   "loop": "A1305",
+   "reason": "A share of the window, not a figure of the game; the line is changed only for the translated text."
+  },
+  {
+   "file": "RotationSolver/UI/MainWindow/MainWindow_BeastmasterKinships.cs",
+   "code": "ImGui.TableSetupColumn(Loc.Text(\"Kinship\"), ImGuiTableColumnFlags.WidthStretch, 0.8f);",
+   "values": [
+    "0.8"
+   ],
+   "status": "exception",
+   "loop": "A1305",
+   "reason": "A share of the window, not a figure of the game; the line is changed only for the translated text."
+  },
+  {
+   "file": "RotationSolver/UI/MainWindow/MainWindow_BeastmasterKinships.cs",
+   "code": "ImGui.TableSetupColumn(Loc.Text(\"Why\"), ImGuiTableColumnFlags.WidthStretch, 2.2f);",
+   "values": [
+    "2.2"
+   ],
+   "status": "exception",
+   "loop": "A1305",
+   "reason": "A share of the window, not a figure of the game; the line is changed only for the translated text."
+  },
+  {
+   "file": "RotationSolver/UI/MainWindow/MainWindow_List.cs",
+   "code": "ImGui.Text(Loc.Text(\"Hardest hit seen: {0:F0}% of a member's maximum HP\", highest * 100f));",
+   "values": [
+    "100"
+   ],
+   "status": "exception",
+   "loop": "A1305",
+   "reason": "Percent of a share; a conversion, not a threshold."
+  },
+  {
+   "file": "RotationSolver/UI/MainWindow/MainWindow_List.cs",
+   "code": "label += Loc.Text(\"  -  {0:F0}% unmitigated\", measured * 100f);",
+   "values": [
+    "100"
+   ],
+   "status": "exception",
+   "loop": "A1305",
+   "reason": "Percent of a share; a conversion, not a threshold."
+  },
+  {
+   "file": "RotationSolver/UI/MainWindow/MainWindow_UI.cs",
+   "code": "if (M3Widgets.RowDragFloat(Loc.Text(\"Window opacity\"), ref opacity, 10f, 100f, \"%.0f%%\",",
+   "values": [
+    "10",
+    "100"
+   ],
+   "status": "exception",
+   "loop": "A1305",
+   "reason": "Range or step of the slider in percent; a limit of the control, not a figure of the game. The line is changed only for the translated text."
+  },
+  {
+   "file": "RotationSolver/UI/MainWindow/MainWindow_UI.cs",
+   "code": "Loc.Text(\"Fades the window and its controls. Text stays solid so it remains readable.\"), step: 5f))",
+   "values": [
+    "5"
+   ],
+   "status": "exception",
+   "loop": "A1305",
+   "reason": "Range or step of the slider in percent; a limit of the control, not a figure of the game. The line is changed only for the translated text."
+  },
+  {
+   "file": "RotationSolver/UI/MainWindow/MainWindow_UI.cs",
+   "code": "if (M3Widgets.RowDragFloat(Loc.Text(\"Background blur\"), ref blur, 0f, 100f, \"%.0f%%\",",
+   "values": [
+    "100"
+   ],
+   "status": "exception",
+   "loop": "A1305",
+   "reason": "Range or step of the slider in percent; a limit of the control, not a figure of the game. The line is changed only for the translated text."
+  },
+  {
+   "file": "RotationSolver/UI/MainWindow/MainWindow_UI.cs",
+   "code": "Loc.Text(\"Blurs the game world behind the window.\"), step: 5f))",
+   "values": [
+    "5"
+   ],
+   "status": "exception",
+   "loop": "A1305",
+   "reason": "Range or step of the slider in percent; a limit of the control, not a figure of the game. The line is changed only for the translated text."
+  },
+  {
+   "file": "RotationSolver/UI/Windows/FullControlWindow.cs",
+   "code": "M3.TextU32(s.OnSurfaceVariant, 0.9f), Loc.Text(\"AOE\"));",
+   "values": [
+    "0.9"
+   ],
+   "status": "exception",
+   "loop": "A1305",
+   "reason": "Opacity of a caption; appearance, not a figure of the game. The line is changed only for the translated text."
+  },
+  {
+   "file": "RotationSolver/UI/Windows/InterceptedActionWindow.cs",
+   "code": "ImGui.SetCursorPosX(ImGui.GetCursorPosX() + MathF.Max(0f, (totalWidth - ImGui.CalcTextSize(title).X) / 2));",
+   "values": [
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1305",
+   "reason": "Half of the free width centres the title."
   }
  ]
 }

@@ -25,7 +25,7 @@ internal sealed class CrucibleCampWindow : RecommendationWindow
 	{
 		if (BeastmasterRotation.CrucibleFeedTarget.Length > 0)
 		{
-			using (Section("crucible_feeding", "Feeding", FontAwesomeIcon.Utensils))
+			using (Section("crucible_feeding", Loc.Text("Feeding"), FontAwesomeIcon.Utensils))
 			{
 				Line(BeastmasterRotation.CrucibleFeedTarget);
 			}
@@ -33,7 +33,7 @@ internal sealed class CrucibleCampWindow : RecommendationWindow
 			return;
 		}
 
-		using (Section("crucible_camp", "Campsite", FontAwesomeIcon.Campground))
+		using (Section("crucible_camp", Loc.Text("Campsite"), FontAwesomeIcon.Campground))
 		{
 			Note(BeastmasterRotation.CrucibleCampSummary);
 		}
@@ -44,7 +44,7 @@ internal sealed class CrucibleCampWindow : RecommendationWindow
 			return;
 		}
 
-		using (Section("crucible_camp_final", "Rest for the final fight", FontAwesomeIcon.Bed, "last campsite before it"))
+		using (Section("crucible_camp_final", Loc.Text("Rest for the final fight"), FontAwesomeIcon.Bed, Loc.Text("last campsite before it")))
 		{
 			using (var list = List("##crucible_camp_picks", picks.Count))
 			{
@@ -60,7 +60,7 @@ internal sealed class CrucibleCampWindow : RecommendationWindow
 		}
 
 		Footer();
-		if (Action("##crucible_camp_apply", "Apply", FontAwesomeIcon.Check))
+		if (Action("##crucible_camp_apply", Loc.Text("Apply"), FontAwesomeIcon.Check))
 		{
 			BeastmasterRotation.RequestCrucibleCamp();
 		}

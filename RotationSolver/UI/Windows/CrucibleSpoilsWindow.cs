@@ -22,12 +22,12 @@ internal sealed class CrucibleSpoilsWindow : RecommendationWindow
 	protected override void DrawContent()
 	{
 		var offers = BeastmasterRotation.CrucibleSpoilsOffers;
-		using (Section("crucible_spoils", BeastmasterRotation.CrucibleSpoilsTakeAll ? "Take all" : "Take", FontAwesomeIcon.Gift,
-			"each piece, what it brings you over the rest of the board"))
+		using (Section("crucible_spoils", BeastmasterRotation.CrucibleSpoilsTakeAll ? Loc.Text("Take all") : Loc.Text("Take"), FontAwesomeIcon.Gift,
+			Loc.Text("each piece, what it brings you over the rest of the board")))
 		{
 			if (offers.Count == 0)
 			{
-				Note("Nothing left to take.");
+				Note(Loc.Text("Nothing left to take."));
 			}
 
 			using var list = List("##crucible_spoils_pieces", offers.Count);
@@ -35,12 +35,12 @@ internal sealed class CrucibleSpoilsWindow : RecommendationWindow
 			foreach (var offer in offers)
 			{
 				list.Item(index++);
-				Line(offer.Name, offer.Recommended ? "take" : "leave", offer.Recommended ? M3Severity.Success : M3Severity.Neutral);
+				Line(offer.Name, offer.Recommended ? Loc.Text("take") : Loc.Text("leave"), offer.Recommended ? M3Severity.Success : M3Severity.Neutral);
 				Note(offer.Verdict);
 			}
 		}
 
 		Footer();
-		Note("Take them in the game's window.");
+		Note(Loc.Text("Take them in the game's window."));
 	}
 }

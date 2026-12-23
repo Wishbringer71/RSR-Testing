@@ -77,7 +77,7 @@ public partial class MainWindow
 
 		if (table)
 		{
-			ImGui.TableSetupColumn("Action Column", ImGuiTableColumnFlags.WidthFixed, ImGui.GetWindowWidth() / 2);
+			ImGui.TableSetupColumn(Loc.Text("Action Column"), ImGuiTableColumnFlags.WidthFixed, ImGui.GetWindowWidth() / 2);
 			ImGui.TableNextColumn();
 
 			if (_actionsList != null)
@@ -91,7 +91,7 @@ public partial class MainWindow
 					var count = Math.Max(1, (int)MathF.Floor(ImGui.GetColumnWidth() / ((size * 1.1f) + ImGui.GetStyle().ItemSpacing.X)));
 					foreach (var pair in allGroupedActions)
 					{
-						_actionsList.AddCollapsingHeader(() => pair.Key, () =>
+						_actionsList.AddCollapsingHeader(() => ActionGroupName(pair.Key), () =>
 						{
 							var index = 0;
 							var sorted = GetSortedActionGroup(pair.Key, pair, allGroupedActions);
@@ -163,7 +163,7 @@ public partial class MainWindow
 			// "Schalter je Gegenstand", "Schalter der Tinkturen").
 			if (_activeAction is BaseItem { SwitchForAllJobs: true })
 			{
-				ImGui.TextDisabled("This switch holds for every job.");
+				ImGui.TextDisabled(Loc.Text("This switch holds for every job."));
 			}
 
 			const string key = "Action Enable Popup";
@@ -216,10 +216,10 @@ public partial class MainWindow
 			{
 				var disabledMessage = selectedItem switch
 				{
-					HpPotionItem when !Service.Config.UseHpPotions => "HP potions are disabled in Auto > Item Usage and Control.",
-					MpPotionItem when !Service.Config.UseMpPotions => "MP potions are disabled in Auto > Item Usage and Control.",
-					PhoenixDownItem when !Service.Config.UsePhoenixDown => "Phoenix Down is disabled in Auto > Item Usage and Control.",
-					MedicineItem when DataCenter.CurrentTinctureUseType == TinctureUseType.Nowhere => "Tincture usage is disabled in Auto > Item Usage and Control.",
+					HpPotionItem when !Service.Config.UseHpPotions => Loc.Text("HP potions are disabled in Auto > Item Usage and Control."),
+					MpPotionItem when !Service.Config.UseMpPotions => Loc.Text("MP potions are disabled in Auto > Item Usage and Control."),
+					PhoenixDownItem when !Service.Config.UsePhoenixDown => Loc.Text("Phoenix Down is disabled in Auto > Item Usage and Control."),
+					MedicineItem when DataCenter.CurrentTinctureUseType == TinctureUseType.Nowhere => Loc.Text("Tincture usage is disabled in Auto > Item Usage and Control."),
 					_ => null,
 				};
 
@@ -229,7 +229,7 @@ public partial class MainWindow
 				}
 
 				if (M3SettingRow.NavigationRow($"##open_item_usage_{selectedItem.ID}",
-					$"Open {GetFilterMenuPath(Configs.AutoItemUsage)}", null, FontAwesomeIcon.Flask, FontAwesomeIcon.ChevronRight,
+					Loc.Text("Open {0}", GetFilterMenuPath(Configs.AutoItemUsage)), null, FontAwesomeIcon.Flask, FontAwesomeIcon.ChevronRight,
 					M3.Scheme.Tertiary))
 				{
 					NavigateToFilter(Configs.AutoItemUsage);
