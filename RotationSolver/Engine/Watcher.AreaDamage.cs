@@ -368,6 +368,94 @@ public static partial class Watcher
 
 	private static readonly List<(ulong Target, uint Amount, bool Critical)> _ownHeals = [];
 
+	// The last landing of each listed area cast that reached at least two party members, by name: whom it reached, and when
+	// its last part landed. Game thread only, like the landings themselves.
+	private sealed class FirstPart
+	{
+		public uint Listed;
+		public DateTime Last;
+		public float CastSeconds;
+		public readonly HashSet<ulong> Members = [];
+	}
+
+	private static readonly Dictionary<string, FirstPart> _firstPartByName = [];
+
+	private static void NoteFirstPart(ActionEffectSet set, Lumina.Excel.Sheets.Action action)
+	{
+		var name = action.Name.ExtractText();
+		if (DamagedPartyMembers(set) < 2)
+		{
+			_ = _firstPartByName.Remove(name);
+			return;
+		}
+
+		if (!_firstPartByName.TryGetValue(name, out var part))
+		{
+			_firstPartByName[name] = part = new FirstPart();
+		}
+
+		part.Listed = action.RowId;
+		part.Last = DateTime.Now;
+		part.CastSeconds = action.CastSeconds();
+		part.Members.Clear();
+		foreach (var effect in set.TargetEffects)
+		{
+			if (ReachedTarget(effect) && DataCenter.PartyMembers.Exists(m => m?.GameObjectId == effect.TargetID))
+			{
+				_ = part.Members.Add(effect.TargetID);
+			}
+		}
+	}
+
+	/// <summary>
+	/// Whether this hit is the second part of a listed area cast that has just hit: the same name, sooner after the last
+	/// part than the cast takes, on every living member the cast reached, two at least. Its damage then belongs to the
+	/// cast: rated by the first part alone, a cast that takes 14 % and 43 % a second later passed as a small one, and the
+	/// group met it without mitigation. A namesake that hits one or two of them is the penalty of a missed mechanic and
+	/// would rate the cast too high for everyone (concept 13, "Treffer unter einer anderen Id als der Cast", A1383).
+	/// </summary>
+	private static bool IsSecondPart(ActionEffectSet set, string name, out uint listed)
+	{
+		listed = 0;
+		if (!_firstPartByName.TryGetValue(name, out var part) || (DateTime.Now - part.Last).TotalSeconds > part.CastSeconds)
+		{
+			return false;
+		}
+
+		var again = 0;
+		foreach (var member in DataCenter.PartyMembers)
+		{
+			if (member == null || !part.Members.Contains(member.GameObjectId))
+			{
+				continue;
+			}
+
+			var reached = false;
+			foreach (var effect in set.TargetEffects)
+			{
+				reached |= effect.TargetID == member.GameObjectId && ReachedTarget(effect);
+			}
+
+			if (reached)
+			{
+				again++;
+			}
+			else if (!member.IsDead)
+			{
+				return false;
+			}
+		}
+
+		if (again < 2)
+		{
+			return false;
+		}
+
+		part.Last = DateTime.Now;
+		listed = part.Listed;
+		return true;
+	}
+
 	// Whether a landing that missed the player hit at least two others - more than a single target, as in
 	// DataCenter.AreaCastReachesParty.
 	private static void NoteReachedOthers(uint actionId, bool reachedPlayer, int damagedMembers)
@@ -389,7 +477,8 @@ public static partial class Watcher
 	/// <remarks>
 	/// Without it the empty landing stood as "missed you": the next cast opened no area defence for the hit
 	/// that does come, and the table never rated the cast, so every other rule treated it as unknown. A
-	/// wind-up nothing follows keeps its "missed you", which is right - it hurt nobody.
+	/// wind-up nothing follows keeps its "missed you", which is right - it hurt nobody. The second part of a cast that
+	/// hit is read the same way (<see cref="IsSecondPart"/>).
 	/// </remarks>
 	private static void RecordFollowUpOfEmptyLanding(ActionEffectSet set, Lumina.Excel.Sheets.Action action,
 		IBattleChara player, bool hitPlayer)
@@ -400,12 +489,18 @@ public static partial class Watcher
 			if (!DataCenter.InCombat)
 			{
 				_emptyLandingByName.Clear();
+				_firstPartByName.Clear();
 				return;
 			}
 
 			// A listed action records its own landing.
-			if (OtherConfiguration.HostileCastingArea.Contains(action.RowId)
-				|| !_emptyLandingByName.TryGetValue(action.Name.ExtractText(), out listed))
+			if (OtherConfiguration.HostileCastingArea.Contains(action.RowId))
+			{
+				return;
+			}
+
+			var name = action.Name.ExtractText();
+			if (!_emptyLandingByName.TryGetValue(name, out listed) && !IsSecondPart(set, name, out listed))
 			{
 				return;
 			}

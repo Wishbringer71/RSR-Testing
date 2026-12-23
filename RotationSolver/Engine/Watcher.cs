@@ -612,6 +612,7 @@ public static partial class Watcher
 						// a same-named action, and that one settles both records (RecordFollowUpOfEmptyLanding).
 						var damagedMembers = DamagedPartyMembers(set);
 						NoteReachedOthers(set.Action!.Value.RowId, reachedPlayer, damagedMembers);
+						NoteFirstPart(set, set.Action!.Value);
 						var landedName = set.Action!.Value.Name.ExtractText();
 						lock (_emptyLandingByName)
 						{

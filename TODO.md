@@ -677,14 +677,6 @@ Ort: Lesen der gelernten Werte in den Tiefen Gewölben.
 Nächster Schritt: dort gemessene Werte nur schützend lesen; dann Code.
 Konzept 13, „Die Tankbuster-Tabelle“.
 
-### Flächentabelle: Treffer unter einer anderen Id als der Cast · N
-
-Serien, deren Treffer unter einer anderen Id als der gelistete Cast landen (Tosende Hyperkanone, Pechschwarzer Pfad,
-Dimension Null), misst die Flächentabelle nicht; sie bleiben unbewertet und kosten bei jedem Cast Gruppenminderung.
-Ort: Messung der Flächentabelle, Zuordnung der Treffer.
-Nächster Schritt: Treffer über den Namen dem laufenden gelisteten Cast zuordnen, wie bei Tankbustern; dann Code.
-Konzept 13, „Grenzen der Messung“.
-
 ### Markertreffer: mehrere Bosse eines Gebiets mit demselben Marker · N
 
 Zeigen zwei Bosse eines Gebiets denselben Marker-Pfad, plant der Tank den nächsten mit Aktion, Verzug und Schaden des

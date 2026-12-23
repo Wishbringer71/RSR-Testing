@@ -41447,6 +41447,14 @@ Offen war, ob ein Tankbuster, der in der Flächenliste steht, dauerhaft Plan, Ta
 - *Bleibt:* Ein Tank-Kegel, der in einer Vierergruppe einmal alle vier trifft, käme in die Liste und bekäme nur die Abwehr eines unbewerteten Tankbusters.
 - *Prüfgrad:* Messung an Mitschnitten, Aktionsblatt; epische Raids kommen in den Mitschnitten nicht vor.
 
+Viele Flächen landen in zwei Teilen: der gelistete Cast und kurz danach eine gleichnamige Aktion ohne Wirkzeit. Traf schon der Cast, zählte der zweite Teil nicht, und der Angriff stand zu klein in der Tabelle.
+- *Berichtigt:* Die Annahme des TODO, solche Treffer messe die Tabelle gar nicht, gilt nur noch zum Teil: Landet der Cast leer, werden sie seit A272 gemessen (30 Mitschnitte: 64 von 64 Fällen haben diese Form).
+- *Gemessen, Cast und zweiter Teil:* Knallender Impakt 14 % und zusammen 57 % (Tabelle 20 %), Blitzga bis 49 % (18 %), Magitek-Plasma 37 % (14 %), Super-Sanctus 77 bis 125 % (69 %).
+- *Gebaut:* Der zweite Teil zählt zur Serie des Casts, wenn er jedes noch lebende Mitglied erneut erreicht, das der Cast erreichte, mindestens zwei, und schneller folgt als die Wirkzeit.
+- *Preis:* Verfehlen alle zugleich dieselbe Mechanik, steht der Cast zu hoch.
+- *Vorhersage:* In `DefenseTrace.log` folgt auf „area cast landed: Super-Sanctus #50158“ eine Zeile „follow-up of #50158“.
+- *Prüfgrad:* Messung an Mitschnitten, Compile; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

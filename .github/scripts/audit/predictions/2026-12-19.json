@@ -412,6 +412,13 @@
   "match": "unnamed tankbuster taken for the other tank's hit you"
  },
  {
+  "id": "two-part-area-rated-whole",
+  "archive": "A1383",
+  "kind": "present",
+  "situation": "area cast landed: .+ #(50158|37846|45353|29352) .*\\(([2-9]|[1-9][0-9]) party members reached",
+  "match": "follow-up of #(50158|37846|45353|29352):"
+ },
+ {
   "id": "bell-follow-up-not-chosen",
   "archive": "A1207",
   "kind": "absent",

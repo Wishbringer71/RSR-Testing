@@ -777,7 +777,7 @@ Abklingzeit 180 s.
   25.10.2026) und zählt deshalb nicht als Auslösung: Das Spiel meldet ihn mit null, und `HitSeries` zählt nur Treffer mit
   Betrag (A1281). In den Gesamtschaden der Serie geht er ein: Ohne die Barriere hätte er die Gruppe getroffen (*Die Menge
   der Serie*). Die meisten Serien in seinen Kämpfen sind Sofortaktionen ohne Wirkzeit, die die
-  Flächentabelle gar nicht misst (Konzept 13, „Serien kleiner Einschläge"); für sie bleibt der erste Treffer der
+  Flächentabelle gar nicht misst (Konzept 13, „Treffer unter einer anderen Id als der Cast"); für sie bleibt der erste Treffer der
   früheste Zeitpunkt. Unter Stufe 90 gibt es die Glocke nicht (Job-Guide); dort ändert keine Regel zu ihr etwas.
 - *Erkennen und speichern* (seine Frage vom 25.10.2026, wie solche Mechaniken als anwendbar abgelegt werden): Das tut
   `HitSeries` im Kampf selbst. Jeder Treffer einer Gegneraktion, der ihn mit Schaden trifft und dazu ein weiteres

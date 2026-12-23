@@ -1831,19 +1831,35 @@ bekommt dann Vorausheilung und Minderung für einen Treffer, den ein gut Stehend
 Ein Abschlag ließe sich nicht ohne erfundene Zahl bilden, und welcher Treffer der richtig stehende war, sagt das Spiel
 nicht.
 
-**Serien kleiner Einschläge:** Eine gelistete Aktion mit Wirkzeit wird als Serie gemessen („Eine Serie zählt als ein
-Angriff"). Die meisten Serien in seinen Kämpfen landen unter Ids ohne Wirkzeit (Aktionsblatt, Cast100ms 0), während ein Cast
-gleichen Namens mit 5 s Wirkzeit unter anderer Id läuft: Tosende Hyperkanone (#37553 und #37554, Treffer #37555),
-Pechschwarzer Pfad (#35566 und #35640, Treffer etwa #35568 und #35641), Dimension Null (#49969 und #50047, Treffer
-#49970 und #50048) [Schätzung: Die Zeilen ohne Wirkzeit sind die Treffer der gleichnamigen Casts; das Blatt verknüpft
-sie nicht]. Die Flächentabelle misst nur eine Aktion mit Wirkzeit unter ihrer gelisteten Id (Abschnitt
-„Was gemessen wird, und was nicht“, *Die Messung hat diese Tore*); diese Treffer misst sie nicht, und die Serien bleiben
-unbewertet, also gemindert wie vor der Tabelle. Angekündigt sind sie, wenn die Id des Casts in der Liste steht, sonst
-nur über BossModReborn. *Offen, mit Preis* (TODO, „Flächentabelle: Treffer unter einer anderen Id als der Cast“):
-Konstruktion: die Treffer über den Namen dem laufenden gelisteten Cast zuordnen, wie die Tankbuster-Tabelle es tut
-(Abschnitt „Die Tankbuster-Tabelle“, *Wann ein Treffer zählt*); Preis: Ein gleichnamiger Treffer, der nicht zur Serie
-gehört, erhöht die Summe, die sichere Richtung. Was die Glocke des Weißmagiers aus ihnen macht, zählt `HitSeries`
-getrennt (Konzept 08,
+**Treffer unter einer anderen Id als der Cast.** Viele Flächen landen in zwei Teilen: der Cast unter der gelisteten Id und
+kurz danach eine gleichnamige Aktion ohne Wirkzeit. RSR rechnet ihre Treffer dem gelisteten Cast zu, in zwei Lagen
+(`Watcher.RecordFollowUpOfEmptyLanding`):
+- *Der Cast landet leer:* Jeder gleichnamige Treffer danach ist seiner, bis er erneut landet oder der Kampf endet. In 30
+  Mitschnitten hatten alle 64 Fälle diese Form; der Cast landete stets zuerst (Henkersmahl, Neutronenring,
+  Venenriss, Gewitter des Urteils).
+- *Der Cast trifft selbst, und der zweite Teil trifft wieder* (A1383): Er zählt zur Serie des Casts, wenn er jedes noch
+  lebende Gruppenmitglied erneut erreicht, das der Cast erreicht hat, mindestens zwei, und dem letzten Teil schneller
+  folgt als die Wirkzeit des Casts („Eine Serie zählt als ein Angriff“).
+  - *Im Kampf:* Knallender Impakt nimmt 14 %, 1,1 s später noch einmal 43 %; in der Tabelle stand er mit 20 %. Blitzga
+    stand mit 18 % und nimmt bis 49 %, Magitek-Plasma mit 14 % statt 37 %, Super-Sanctus mit 69 % und nimmt mehr als
+    die ganze Gesundheit. Unter „Skip mitigation for small area casts“ konnte ein solcher Angriff als klein gelten: ohne
+    Gruppenminderung und ohne Heilung vorab, und der zweite Teil traf eine ungeschützte Gruppe. Jetzt zählt die Summe,
+    und die Minderung muss bis zum letzten Teil stehen (`AreaSeriesSpan`).
+  - *Warum alle erneut:* Tornado, Todesfurcht und Turmkontrolle treffen mit dem gleichnamigen zweiten Teil einzelne, die
+    eine Mechanik verfehlt haben (1 von 8). Zählten sie mit, stünde der Cast für alle zu hoch, und jeder Einsatz kostete
+    die großen Abklingzeiten.
+  - *Preis:* Verfehlen alle Erreichten zugleich dieselbe Mechanik, steht der Cast bis zur nächsten Spielversion zu hoch;
+    die sichere Richtung. Trifft der zweite Teil nur einen Teil der Gruppe, der doch zur Fläche gehört, bleibt der Cast
+    zu klein bewertet, wie ohne die Regel. Allein unterwegs greift sie nicht: Ein einzelner Getroffener sagt nicht, ob
+    die Fläche oder sein Fehler ihn traf.
+  - *Verworfen – jeden gleichnamigen Treffer zählen:* Er höbe die Einzelfehler auf den Wert aller. *Verworfen – die
+    zweite Id selbst in die Liste aufnehmen:* Sie hat keine Wirkzeit, also keinen Balken, vor dem jemand drücken könnte.
+  - *Falsifikation:* Kein Defekt? Die gespeicherten Werte widerlegen das. Option falsch? Der Anteil steigt nur, wo alle
+    ein zweites Mal getroffen wurden. Ausgeliefert, und nichts ändert sich? Der Wert wächst mit der nächsten Landung; die
+    Zeile „follow-up of #…“ in `DefenseTrace.log` zeigt es.
+
+Steht der Cast nicht in der Liste, ist die Fläche allein über BossModReborn angekündigt. Was die Glocke des
+Weißmagiers aus solchen Treffern macht, zählt `HitSeries` getrennt (Konzept 08,
 „Reaktive Gruppenheilung in eine Trefferserie: Glockenspiel, Makrokosmos, Panhaima, Seraphenlehre“).
 
 **Der VFX-Zweig umgeht die Rechnung.** `IsHostileCastingAOE` erkennt auch Stack- und Spread-Marker

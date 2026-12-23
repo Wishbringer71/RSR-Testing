@@ -4174,6 +4174,26 @@
    "status": "exception",
    "loop": "A1375",
    "reason": "unit of the sheet column: tenths of a second"
+  },
+  {
+   "file": "RotationSolver/Engine/Watcher.AreaDamage.cs",
+   "code": "if (DamagedPartyMembers(set) < 2)",
+   "values": [
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1383",
+   "reason": "Two members: the smallest number that tells an area hit from one member hit alone, as in NoteReachedOthers - no threshold of strength, a count of the kind of hit."
+  },
+  {
+   "file": "RotationSolver/Engine/Watcher.AreaDamage.cs",
+   "code": "if (again < 2)",
+   "values": [
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1383",
+   "reason": "Two members: the smallest number that tells an area hit from one member hit alone, as in NoteReachedOthers - no threshold of strength, a count of the kind of hit."
   }
  ]
 }
