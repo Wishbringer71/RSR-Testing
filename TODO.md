@@ -622,12 +622,12 @@ Nach einem Wipe oder bei einem schnelleren Sieg trinken Schnitter, Viper, Barde,
 Nächster Schritt: Loop zu Siegen als Grundlage und zur Streuung als Sicherheitsabstand. Konzept 03, „Opener oder
 später, alle Jobs“.
 
-### Phantom: Wirkdauer beim Halten, Raten über 100 %, gemeinsames Urteil der Angriffe · N
+### Phantom Aim: Raten über 100 % im Burst der Gruppe · N
 
-Gehaltene Aims können auf den Fall des Ziels fallen und nichts wirken; über 100 % Rate kann das Warten weniger bringen
-als der sofortige Einsatz; ein bereiter kurzer Phantom-Angriff lässt einen langen neben den Burst gehen. Nächster
-Schritt: Loop zur Zählung mit Wirkdauer und zum Urteil je Angriff. Konzept 03, „Ein Verstärker, der ihm folgt: Phantom Aim“ und „Die Uhr für die
-Phantom-Angriffe“.
+Mit Tänzer, Barde oder Dragoon und Gelehrtem in der Gruppe steigen Krit- und Direkttrefferrate unter Phantom Aim über
+100 %; dann kann das Warten auf den Burst weniger bringen als der sofortige Einsatz.
+Nächster Schritt: messen, ob ein Überschuss wirkt (Mitschnitt aus Kreszentia mit diesen Jobs). Konzept 03, „Ein Verstärker,
+der ihm folgt: Phantom Aim“.
 
 ### Tränke warten auf die Tinktur: Halten, wo der Trank sie nicht kostet, und vor dem absehbaren Tod · N
 

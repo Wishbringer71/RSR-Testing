@@ -113,7 +113,7 @@ public partial class CustomRotation
 
 	// The longest effect of the tinctures known (all last the same today); 0 before the item list is read - then every
 	// ask after another is a new burst, as with no tincture to cover them.
-	private static float TinctureSeconds()
+	internal static float TinctureSeconds()
 	{
 		var longest = 0f;
 		foreach (var medicine in Medicines)

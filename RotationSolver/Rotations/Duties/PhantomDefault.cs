@@ -295,22 +295,12 @@ public sealed partial class PhantomDefault : PhantomRotation
 			}
 		}
 
-		if (OccultEtherPvE.CanUse(out act) && InCombat)
+		// The members short of MP are the candidates; asked of the target found first, one with full MP kept it from them.
+		if (InCombat && (OccultEtherSelf
+			? Player?.CurrentMp < OccultEtherThreshold && OccultEtherPvE.CanUse(out act, targetOverride: TargetType.Self)
+			: OccultEtherPvE.CanUse(out act, targetFilter: member => member.CurrentMp < OccultEtherThreshold)))
 		{
-			if (!OccultEtherSelf)
-			{
-				if (OccultEtherPvE.Target.Target.CurrentMp < OccultEtherThreshold)
-				{
-					return true;
-				}
-			}
-			else
-			{
-				if (OccultEtherPvE.CanUse(out act, targetOverride: TargetType.Self) && (Player?.CurrentMp < OccultEtherThreshold))
-				{
-					return true;
-				}
-			}
+			return true;
 		}
 
 		if (OccultChakraPvE.CanUse(out act) && InCombat)
@@ -355,62 +345,10 @@ public sealed partial class PhantomDefault : PhantomRotation
 			return true;
 		}
 
-		#region Burst abilities
-		// A890 (concept 03): for a job without a burst window of its own, the burst clock holds them where no use is lost.
-		if (ShouldHoldBurst() || PhantomAttacksWaitForBurst())
-		{
-			return base.AttackAbility(nextGCD, out act);
-		}
-
-		if (DrainTouchDPS && DrainTouchPvE.CanUse(out act))
-		{
-			return true;
-		}
-
+		// A1293 (concept 03, "Die Uhr für die Phantom-Angriffe"): what loses worth while it waits goes ahead of the hold.
 		if (OccultLibraPvE.CanUse(out act))
 		{
 			return true;
-		}
-
-		if (LancePvE.CanUse(out act, skipStatusProvideCheck: true))
-		{
-			return true;
-		}
-
-		if (NinjaLevel > 0)
-		{
-			if (FumaShurikenPvE.CanUse(out act))
-			{
-				return true;
-			}
-
-			if (LightningScrollPvE.CanUse(out act))
-			{
-				return true;
-			}
-
-			if (FlameScrollPvE.CanUse(out act))
-			{
-				return true;
-			}
-
-			if (FlameScrollPvE.CanUse(out act, skipTargetStatusNeedCheck: true))
-			{
-				return true;
-			}
-
-			if (LightningScrollPvE.CanUse(out act, skipTargetStatusNeedCheck: true))
-			{
-				return true;
-			}
-		}
-
-		if (PhantomKickPvE.CanUse(out act))
-		{
-			if (PhantomKickPvE.Target.Target.DistanceToPlayer() <= PhantomKickDistance)
-			{
-				return true;
-			}
 		}
 
 		if (MesmerizePvE.CanUse(out act))
@@ -427,6 +365,59 @@ public sealed partial class PhantomDefault : PhantomRotation
 		{
 			return true;
 		}
+
+		#region Burst abilities
+		if (HoldForOwnWindow())
+		{
+			return base.AttackAbility(nextGCD, out act);
+		}
+
+		if (DrainTouchDPS && DrainTouchPvE.CanUse(out act) && !WaitsForBurst(DrainTouchPvE))
+		{
+			return true;
+		}
+
+		if (LancePvE.CanUse(out act, skipStatusProvideCheck: true) && !WaitsForBurst(LancePvE))
+		{
+			return true;
+		}
+
+		if (NinjaLevel > 0)
+		{
+			if (FumaShurikenPvE.CanUse(out act) && !WaitsForBurst(FumaShurikenPvE))
+			{
+				return true;
+			}
+
+			if (LightningScrollPvE.CanUse(out act) && !WaitsForBurst(LightningScrollPvE))
+			{
+				return true;
+			}
+
+			if (FlameScrollPvE.CanUse(out act) && !WaitsForBurst(FlameScrollPvE))
+			{
+				return true;
+			}
+
+			if (FlameScrollPvE.CanUse(out act, skipTargetStatusNeedCheck: true) && !WaitsForBurst(FlameScrollPvE))
+			{
+				return true;
+			}
+
+			if (LightningScrollPvE.CanUse(out act, skipTargetStatusNeedCheck: true) && !WaitsForBurst(LightningScrollPvE))
+			{
+				return true;
+			}
+		}
+
+		if (PhantomKickPvE.CanUse(out act))
+		{
+			if (PhantomKickPvE.Target.Target.DistanceToPlayer() <= PhantomKickDistance)
+			{
+				return true;
+			}
+		}
+
 		#endregion Burst abilities
 
 		return base.AttackAbility(nextGCD, out act);
@@ -1124,7 +1115,7 @@ public sealed partial class PhantomDefault : PhantomRotation
 			return true;
 		}
 
-		if (BlazingSpellbladePvE.CanUse(out act))
+		if (BlazingSpellbladePvE.CanUse(out act, skipStatusProvideCheck: OwnBlazingEnds))
 		{
 			return true;
 		}

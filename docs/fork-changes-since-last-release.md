@@ -393,3 +393,9 @@ What this release changes in the fight. For the whole distance from upstream, se
 - **Debuffs are kept for the next pack.** Mug, Dokumori, Trick Attack, Kunai's Bane, Wildfire and Chain Stratagem no longer go onto enemies that fall within ten seconds, and Higanbana not onto one that falls before it pays. Their "Time to kill needed to use this action" was silently reset to 0. The bosses of trials and eight-player raids are excepted, as no fight follows them. A stored 0 of these actions takes the default once.
 - **Your own action settings survive an update.** A target count, refresh or time to kill you chose is no longer replaced when the rotation's default changes.
 - **Samurai: Meikyo Shisui no longer waits for a Higanbana that cannot go** (several enemies, or one that falls soon).
+- **Phantom attacks wait for your burst on every job.** "Save Phantom Attacks for class specific damage bonus?" did nothing for Dark Knight, Warrior, Samurai, Dancer and Viper, whose "burst" is a buff they never drop. Each attack now decides by itself, and only waits when that costs no use before the target falls. Occult Libra, Mesmerize, Pilfer Weapon and Occult Counter no longer wait.
+- **Phantom Aim** counts only uses that run their full 30 seconds before the target falls.
+- **Phantom debuffs of others count.** Silver Cannon and Mesmerize leave a target alone that already carries either debuff, and every Mystic Knight keeps their own Blazing Spellblade buff up.
+- **Occult Ether goes to whoever is short of MP** when it is not restricted to yourself.
+- **Learned elemental weaknesses are used.** What Occult Libra once showed on an enemy decides which elemental phantom action goes first. "Occult Crescent - Track elemental weaknesses" is on by default now.
+- **Dark Knight: Oblation is checked on its target.** The second charge no longer lands on someone who already has it, and one on yourself no longer keeps it from others.

@@ -2904,7 +2904,8 @@ Tabelle; die festen Listen von Upstream mit eingebautem Inhalt und die Einstellu
 | `CrucibleFamiliarRuns` (Konzept 21, „K7 – Kader vor dem Brett“; Z29, A1062) | Kadergröße unter Score (Chance je Lauf) und Safe win (gemessene Größe); Score nimmt Risiko, Safe win schützend | Ring der letzten fünf Läufe je Brett, der neue ersetzt den ältesten; die Datei behält beim Zusammenführen den Stand im Speicher | Nach einem Patch zählen Läufe der alten Version mit, bis fünf neue sie verdrängt haben; ein verlorener Lauf in kleiner Größe schaltet die Wiedergaben dieser Größe sofort ab, ein Sturz senkt ihre Punkte. Keine Schicht nötig: Der Ring altert selbst. |
 | `CrucibleFamiliarRank` | Rangstufe des Laufs | Fortschritt seiner Begleiter | Keine Spieldaten: Ränge ändert kein Patch. |
 | `DangerousAreas` (Konzept 01, „BST“; A638) | ein heilender Begleiter mehr ab dem ersten Pull, schützend | höchste Stufe der Gefahr je Gebiet | Ein Begleiter, der heilt oder schützt, wo keiner nötig wäre, bis du das Gebiet überstufst. |
-| `NorthHornWeaknessRecords`, `SouthHornWeaknessRecords`, `RotationSolverRecord` | nur Diagnosefenster und Zähler | – | Kein Leser im Kampf. |
+| `NorthHornWeaknessRecords`, `SouthHornWeaknessRecords` (Konzept 03, „Gelernte Elementarschwächen“) | Reihenfolge der Elementaraktionen der Phantomjobs, Schaden | gesehene Schwächen je Gegner, nur steigend | Eine Elementaraktion geht vor der anderen, obwohl der Gegner die Schwäche nicht mehr hat: 45 bis 90 Potenz je Einsatz. |
+| `RotationSolverRecord` | nur Zähler | – | Kein Leser im Kampf. |
 
 **Gilt** (A1049, A1050): je Bauart wie unter „Entscheidung je Bauart“; gelöscht wird nichts.
 

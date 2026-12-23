@@ -464,7 +464,7 @@ public partial class DutyRotation
 	static partial void ModifySilverCannonPvE(ref ActionSetting setting)
 	{
 		setting.ActionCheck = () => CannoneerLevel >= 6;
-		setting.TargetStatusProvide = [StatusID.SilverSickness];
+		setting.TargetStatusProvide = [StatusID.SilverSickness, StatusID.Mesmerized];
 		setting.StatusFromSelf = false;
 		setting.IsFriendly = false;
 		setting.CreateConfig = () => new ActionConfig()
@@ -1019,7 +1019,8 @@ public partial class DutyRotation
 	static partial void ModifyMesmerizePvE(ref ActionSetting setting)
 	{
 		setting.ActionCheck = () => DancerLevel >= 4;
-		setting.TargetStatusProvide = [StatusID.Enamored, StatusID.SilverSickness];
+		setting.TargetStatusProvide = [StatusID.Mesmerized, StatusID.SilverSickness];
+		setting.StatusFromSelf = false;
 		setting.IsFriendly = false;
 	}
 	#endregion

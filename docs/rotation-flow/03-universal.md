@@ -1355,14 +1355,11 @@ nur, wo das keinen Einsatz kostet“): Bei R s bis zum Fall des Gegners und Wied
 weniger. Kostet es einen, geht Aim jetzt. Mit weiteren Gegnern in Reichweite oder ohne Messung wartet Aim, weil der
 Kampf nach dem einen Gegner weitergeht oder sein Ende unbekannt ist. Im Kampf: In einem FATE mit mehreren Gegnern
 wartet Aim auf den Burst, auch wenn der angegriffene gleich fällt; am letzten Gegner zählt die Prüfung, und kostet
-das Warten dort einen Einsatz, geht Aim. *Offen, mit Preis* (TODO,
-  „Phantom: Wirkdauer beim Halten, Raten über 100 %, gemeinsames Urteil der Angriffe“): Die Zählung kennt die Wirkdauer
-  d = 30 s nicht. Dem letzten gehaltenen Einsatz bleiben R − w − ⌊(R − w)/r⌋ · r Sekunden, zwischen 0 und r. Bei 300 s
-  Restzeit und w = 60 s fällt der dritte gehaltene Aim auf den Fall des Ziels und wirkt nicht; ohne Halten wirken drei
-  volle (0, 120, 240 s). Das Halten tauscht dann drei volle Fenster neben dem Burst gegen zwei im Burst und lohnt nur,
-  wenn ein Burstfenster mehr als das 1,5-Fache eines gewöhnlichen bringt; das ist nicht belegt. Konstruktion: nur
-  Einsätze zählen, die ihre Wirkdauer vor dem Fall ausschöpfen – Drücken jetzt ⌊(R − d)/r⌋ + 1, Warten ⌊(R − w − d)/r⌋ +
-  1 (für R − w ≥ d, sonst 0); ohne Dauer d = 0.
+das Warten dort einen Einsatz, geht Aim. *Die Wirkdauer
+  zählt mit* (A1293): Gezählt werden nur Einsätze, die ihre d = 30 s vor dem Fall ausschöpfen – Drücken jetzt
+  ⌊(R − d)/r⌋ + 1, Warten ⌊(R − w − d)/r⌋ + 1, unter null keiner –, und bleibt nach dem Warten keiner, geht Aim jetzt.
+  Ohne das fiele bei R = 300 s und w = 60 s der dritte gehaltene Aim auf den Fall des Ziels: zwei volle Fenster im Burst
+  statt drei daneben, was nur lohnte, wenn ein Burst mehr als das 1,5-Fache eines gewöhnlichen Fensters brächte.
 - *Grenze: Raten über 100 %* (Synergieprüfung A888; Wirktexte 16011, 3557, 7436, 118, xivapi v2, 18.11.2026). Im Burst
   der Gruppe heben Devilment (+20 % Krit und Direkttreffer, auch für den Tanzpartner), Battle Litany (+10 % Krit), Chain
   Stratagem (+10 % Krit am Ziel) und Battle Voice (+20 % Direkttreffer) die Raten. Mit Aims +50 % kommen sie über 100 %,
@@ -1377,7 +1374,7 @@ das Warten dort einen Einsatz, geht Aim. *Offen, mit Preis* (TODO,
   Brotherhood, Searing Light je 5 %; Action 16552, 25785, 7520, 7396, 25801) heben jeden Treffer. Das Warten lohnt in
   dieser Lage nur, wenn das Burstfenster mehr als das 1,8-Fache eines gewöhnlichen bringt (0,22 × B > 0,41 × N). RSR
   wartet auch in dieser Lage nach derselben Zählung; ob das lohnt, ist nicht belegt (TODO,
-  „Phantom: Wirkdauer beim Halten, Raten über 100 %, gemeinsames Urteil der Angriffe“). Kommt der Burst nicht binnen
+  „Phantom Aim: Raten über 100 % im Burst der Gruppe“). Kommt der Burst nicht binnen
   eines GCD nach seiner Zeit, endet das Warten.
 - *Im Kampf:* Gefecht mit 330 s Restzeit, Aim bereit 60 s vor dem nächsten Burst. Ohne Halten: Aim bei 0, 120, 240 s,
   jeweils 60 s neben dem Burst. Mit Halten: bei 60, 180, 300 s, jeder im Burst, ebenfalls drei volle Fenster (das letzte
@@ -1406,37 +1403,76 @@ bereit; ein Einsatz geht nicht verloren, nur der Schaden des Fensters. Die Spur 
 vor dem Burst endet, „phantom aim: hold ended with the fight …"; die Vorhersagen dazu stehen in
 `predictions/2026-11-18.json`.
 
-**Die Uhr für die Phantom-Angriffe der Jobs ohne eigenes Burstfenster** (A890, Fund der Synergieprüfung A888). Upstreams
-Option „Save Phantom Attacks for class specific damage bonus?" (ab Werk an) hält die schadenden Phantom-Fähigkeiten und
--GCDs, solange die Rotation des Jobs nicht im Burst ist (`IsBursting`). Bei jedem Job ohne eigene Fassung gibt
-`IsBursting` immer wahr (die Grundfassung in `CustomRotation`; gezählt am 16.12.2026: 11 von 21), bei Krieger,
-Dunkelritter, Samurai und Tänzer fast immer – dort hielt die Option nie, obwohl ihr Text es verspricht. *Regel:* Bei
-einem Job ohne eigenes `IsBursting` warten die bereiten Phantom-Angriffe auf den Burst, den die Uhr erwartet (Lücke so
-lang wie eine Tinktur wirkt, wie für die Tinktur), wenn keiner von ihnen dabei einen Einsatz verliert – dieselbe
-Rechnung wie für Phantom Aim, je Angriff mit seiner eigenen Wiederverwendung. Ein GCD-Angriff verliert bei jedem Warten
-über einen GCD einen Einsatz und wartet deshalb nie. Jobs mit eigenem `IsBursting` behalten Upstreams Verhalten. *Im
-Kampf:* Beschwörer im Gefecht von 4 min, Searing Light in 40 s: Ein bereiter Phantom-Angriff mit 120 s Wiederverwendung
-wartet und trifft unter Searing Light (+5 %, Action 25801) und den Buffs der Gruppe; ist zugleich einer mit 30 s bereit,
-gehen beide sofort, weil dieser sonst einen Einsatz verlöre. *Offen, mit Preis* (TODO,
-„Phantom: Wirkdauer beim Halten, Raten über 100 %, gemeinsames Urteil der Angriffe“): Die Regel urteilt gemeinsam; einen
-Grund dafür gibt es nicht, die Rechnung je Angriff trüge es nicht. Der Angriff mit 120 s verlöre durch das Warten nichts
-und fällt trotzdem neben den Burst. Ein Angriff mit kurzer Wiederverwendung ist fast immer bereit; dann hält die Regel
-bei diesem Job nie. Konstruktion: Jeder bereite Angriff entscheidet für sich, er wartet, wenn er selbst keinen Einsatz
-verliert. Gehalten werden die Fähigkeiten aus Upstreams Abschnitt „Burst abilities" (Drain Touch, die Rollen, Fuma
-Shuriken, Lance, Mesmerize, Occult Counter, Occult Libra, Phantom Kick, Pilfer Weapon); die GCDs und die Orakelkarten
-behalten Upstreams Regel. *Gegenthese:* Upstream hat die Jobs ohne Fenster bewusst ausgelassen. Nicht belegt: Die
-Grundfassung gibt einfach wahr zurück, und der Text der Option nennt keine Ausnahme. *Ausgeliefert, und nichts ändert
-sich?* Ohne gemessenen Takt, ohne Zeit bis zum Fall oder wenn ein bereiter Angriff verlöre; die Spur schreibt
-„phantom attacks: held for the burst …".
+**Die Uhr für die Phantom-Angriffe der Jobs ohne eigenes Burstfenster** (A890, A1293). Upstreams Option „Save Phantom
+Attacks for class specific damage bonus?" (ab Werk an) hält die schadenden Phantom-Fähigkeiten und -GCDs, solange die
+Rotation des Jobs nicht im Burst ist (`IsBursting`). Als Burst gilt dort sehr Verschiedenes: Die Grundfassung in
+`CustomRotation` sagt immer ja; Dunkelritter (Darkside), Krieger (Surging Tempest), Samurai (Fugetsu und
+Fuka), Tänzer (Standard Finish) und Viper (Hunter's Instinct und Swiftscaled) sagen ja, solange ein Verstärker läuft, den
+sie dauernd halten; Paladin, Revolverklinge, Weißmagier und Schwarzmagier sagen ja, bis ihr Verstärker in 15 s
+wiederkommt; nur beim Ninja ist es ein kurzes Fenster. Bei allen außer dem Ninja hielte die Option damit nie oder nur die
+letzten 15 s, obwohl ihr Text es verspricht.
 
-*Optionen:* (0) Nullvariante, Upstream: Bei Jobs ohne eigenes `IsBursting` hält die Option nie, gegen ihren Text. (A)
-Gebaut: Die bereiten Angriffe warten gemeinsam auf den Burst der Uhr, wenn keiner einen Einsatz verliert. (B) Jeder
-Angriff urteilt für sich (die Konstruktion unter *Offen, mit Preis*). (C) Die Option bei diesen Jobs ausnehmen: Der Text
-nennt keine Ausnahme und bindet. *Abwägung im Kampf:* (A) stärkt: Ein Angriff mit 120 s trifft unter dem Burst und den
-Buffs der Gruppe. Schwäche: Das gemeinsame Urteil hält nie, wo ein Angriff mit kurzer Wiederverwendung fast immer bereit
-ist. Chance: Die Uhr ist dieselbe wie für die Tinktur. Bedrohung: ohne gemessenen Takt keine Uhr, dann hält nichts. (0)
-und (C) brechen den Text der Option, (B) hat die Stärke von (A) ohne ihre Schwäche. Es überwiegt (B); bis sie gebaut
-ist, gilt (A). *Option falsch:* das gemeinsame Urteil, benannt.
+*Regel.* Ein Burstfenster ist kurz: Steht es länger offen, als eine Tinktur wirkt, ist es keines
+(`PhantomDefault.OwnWindowIsShort`). Dann entscheidet die Burst-Uhr, die auch die Tinktur führt: Ein bereiter Angriff
+wartet auf den nächsten Burst, wenn er selbst dadurch keinen Einsatz verliert, solange das Ziel lebt
+(⌊R/r⌋ = ⌊(R − w)/r⌋ mit seiner Wiederverwendung r). Jeder Angriff urteilt für sich. Ein GCD-Angriff verliert bei jedem
+Warten über einen GCD einen Einsatz und wartet deshalb nie. Läuft das eigene Fenster kürzer, gehen die Angriffe wie bei
+Upstream sofort darin.
+
+*Was wartet und was nicht* (Wirktexte und Wiederverwendung: Aktionsblatt, xivapi v2, 23.12.2026). Warten dürfen nur
+reine Treffer: Drain Touch (40 s), Lance (30 s), Fuma Shuriken, Lightning Scroll und Flame Scroll (je 60 s). Nicht warten,
+auch nicht unter Upstreams Fenster des Ninja, vier Fähigkeiten, deren Wert mit dem Warten schwindet:
+- Occult Libra (5 s, wirkt 120 s): schadet selbst nicht, sie hebt jeden Elementarangriff danach von 150 auf 195 oder von
+  300 auf 390 Potenz.
+- Mesmerize (90 s, wirkt 100 s): Der Gegner teilt 10 % weniger aus und erleidet 5 % mehr; jede Sekunde ohne kostet beides.
+- Pilfer Weapon (30 s, wirkt 60 s): Der Gegner schlägt 10 % schwächer; mit dem Burst hat das nichts zu tun.
+- Occult Counter (30 s): Er geht nur unmittelbar nach einer Parade; wer dann wartet, verliert ihn.
+Phantom Kick (30 s) gibt für 40 s einen Stapel mit 9 % mehr Schaden, höchstens drei. Er wartet nicht auf die Uhr, denn
+nach 40 s ohne Tritt fallen die Stapel; unter dem kurzen Fenster des Ninja bleibt er bei Upstreams Regel, weil dort seine
+Position (Sprung an das Ziel) mit dem Burst zusammenfällt.
+
+*Im Kampf:* Dunkelritter als Phantom-Ninja im Gefecht von 3 min, nächster Burst in 35 s, Ziel fällt in 110 s: Fuma
+Shuriken (60 s) ist jetzt bereit, geht mit und ohne Warten zweimal und fällt deshalb in den Burst; Drain Touch beim
+Phantom-Nekromanten (40 s) ginge jetzt dreimal, mit Warten zweimal, und fällt sofort.
+
+*Optionen.* (0) Upstream: hält nur beim Ninja wirklich. (A) Ein gemeinsames Urteil über alle bereiten Angriffe: Der eine
+mit kurzer Wiederverwendung hebt das Warten der anderen auf. (B) Jeder Angriff urteilt für sich, Jobs mit eigenem Fenster
+ausgenommen: Fünf Jobs bleiben ohne Halten, weil ihr Fenster fast immer offen steht. (C) Gebaut: wie (B), und die Länge
+des Fensters entscheidet, ob es eines ist. (D) Eine Liste der Jobs mit echtem Fenster: veraltet mit der nächsten
+geänderten Rotation. *Bilanz:* Der Gewinn je gehaltenem Angriff ist der Zuschlag des Bursts auf 150 bis 300 Potenz, also
+klein; der Preis ist eine Vorhersage, die irren kann – fällt das Ziel früher, geht der Angriff verloren. Größer ist der
+Gewinn daraus, dass Libra, Mesmerize, Pilfer Weapon und Occult Counter nicht mehr zurückstehen.
+
+*Falsifikation.* (1) Kein Defekt, weil Upstream die übrigen Jobs bewusst ausließ? Der Text der Option nennt keine
+Ausnahme. (2) Option falsch, weil ein Fenster, das zufällig 30 s offen steht, als Dauerzustand gilt? Dann gilt nur die
+Uhr, die ohnehin keinen Einsatz verliert. (3) Ausgeliefert, und nichts ändert sich? Ohne gemessenen Takt oder ohne Zeit
+bis zum Fall; die Spur schreibt „phantom attacks: held for the burst …“ mit der gehaltenen Aktion.
+
+**Gelernte Elementarschwächen** (A1293). Welche Schwäche ein Gegner in Kreszentia hat, steht für einen Teil fest im Code
+(`StatusHelper`, von Hand gepflegt); für die übrigen merkt sich RSR, welche Schwäche Occult Libra an ihm gezeigt hat. Beide
+gelten gleich: Die Elementaraktion, deren Schwäche bekannt ist, geht vor der anderen, ohne dass Occult Libra gerade wirkt.
+Eine gelernte Schwäche ist so sicher wie eine eingetragene, denn der Status erscheint nur, wo der Gegner sie hat. Ob die
+Schwäche ohne sichtbaren Status die höhere Potenz bringt, ist für beide Quellen unbelegt; gilt es nicht, bleibt allein
+die Reihenfolge der Elemente, und die kostet nichts. „Occult Crescent - Track elemental weaknesses“ ist deshalb ab Werk an.
+
+**Occult Ether geht an den, dem die MP fehlen** (A1293). Mit „Only use Occult Ether on self“ aus sucht der Chemiker unter
+den Mitgliedern, deren MP unter der eingestellten Schwelle liegen. Wer zuerst ein Ziel wählt und dann dessen MP prüft,
+trifft auf den Tank mit vollen MP, und der leergelaufene Heiler bekommt nichts.
+
+**Phantom-Debuffs, die ein anderer schon hält** (A1293). Silver Sickness (Silver Cannon) und Mesmerized (Mesmerize) wirken
+gleich – der Gegner teilt 10 % weniger aus und erleidet 5 % mehr – und sind nach beiden Wirktexten nicht stapelbar.
+*Regel:* Beide Aktionen gelten als unnötig, solange einer der beiden Status auf dem Ziel liegt, gleich von wem. Der
+Cannoneer nimmt dann Holy Cannon mit derselben Potenz (210, gegen Untote 500), der Tänzer behält Mesmerize, bis der
+liegende Debuff ausläuft. *Preis:* Enamored aus Mesmerize (der Gegner teilt 4 s lang 40 % weniger aus) kommt so lange
+nicht. RSR setzt Mesmerize nicht auf einen angekündigten Treffer, die 4 s fielen also zufällig; der Preis wiegt weniger
+als ein Debuff ohne Lücke.
+
+Blazing Spellblade (200 Potenz, 300 mit Honed Spellblade) legt Blazing Bane auf das Ziel (5 % mehr erlittener Schaden)
+und gibt dem Wirkenden den Status Blazing Spellblade (5 % mehr ausgeteilter Schaden), beide 70 s; Holy Spellblade trifft
+mit 100 Potenz mehr und teilt die Wiederverwendung von 30 s. *Regel:* Blazing geht, wenn einer der beiden Status fehlt oder
+ausläuft, nicht erst, wenn der am Ziel fehlt. *Im Kampf:* Mit zwei Mystic Knights am selben Ziel hielt nur der erste
+beide; der zweite wirkte immer Holy und verlor 5 % seines ganzen Schadens. Je 70 s sind das bei 100 Potenz je Sekunde 350
+Potenz für 100. Allein ändert sich nichts, weil beide Status zugleich ablaufen.
 
 **Sternenregen vor einer laufenden Phantom-Genesung** (A885). *Mechanik* (Action 41640 und 41643, xivapi v2,
 18.11.2026): Sternenregen (Starfall) des Phantom-Sehers (Phantom Oracle) trifft den Wirkenden selbst mit bis zu 90 %

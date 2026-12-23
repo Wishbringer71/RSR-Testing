@@ -376,7 +376,8 @@ public partial class DarkKnightRotation
 
 	static partial void ModifyOblationPvE(ref ActionSetting setting)
 	{
-		setting.StatusProvide = [StatusID.Oblation];
+		// Asked of the target: two charges go to two people (as The Blackest Night above).
+		setting.TargetStatusProvide = [StatusID.Oblation];
 		setting.CreateConfig = () => new ActionConfig()
 		{
 			AoeCount = 1,

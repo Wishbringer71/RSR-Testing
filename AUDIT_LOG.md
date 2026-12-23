@@ -40270,6 +40270,29 @@ Schaden einstecken muss. Konzept 21, K8, *Stärkung nur, wo sie wirkt* (Z63); Ko
   fällt kein Kunai's Bane, Dokumori, Wildfire oder Chain Stratagem mehr. Widerlegt, wenn einer davon in den letzten 5 s
   eines Rudels ohne Boss fällt.
 
+### A1293 · Neubewertung der Upstream-Commits, zweiter Teil: Kreszentia und Oblation (23.12.2026)
+- *Anlass:* Funde der Hilfsagenten zu 0c44a19ac, 3b7f307e8, 3278bca96, 7b8a2f52e und 8153eea2c, jeder am Code und am
+  Wirktext nachgeprüft.
+- *„Save Phantom Attacks“ hielt bei fast keinem Job:* Upstreams Burstfenster steht bei Dunkelritter, Krieger, Samurai,
+  Tänzer und Viper fast immer offen, und die Uhr aus A890 nahm genau diese Jobs aus. Jetzt entscheidet die Länge des
+  Fensters (`OwnWindowIsShort`), jeder Angriff urteilt für sich (`WaitsForBurst`), und Occult Libra, Mesmerize, Pilfer
+  Weapon und Occult Counter warten nicht mehr. Schließt den TODO-Teil „gemeinsames Urteil der Angriffe“.
+- *Phantom Aim:* Es zählen nur Einsätze, die ihre 30 s vor dem Fall ausschöpfen (`HoldCostsFullUse`); offen bleibt die
+  Lage mit Raten über 100 %.
+- *Silver Sickness und Mesmerized* gelten für Silver Cannon und Mesmerize gleich, von jedem Spieler; *Blazing Spellblade*
+  geht auch, wenn nur der eigene Status endet; *Occult Ether* sucht unter den Mitgliedern mit zu wenig MP; die gelernten
+  Elementarschwächen haben jetzt einen Leser, ihre Aufzeichnung ist ab Werk an.
+- *Oblation* wurde am Dunkelritter statt am Ziel geprüft (`TargetStatusProvide`; dieselbe Klasse wie The Blackest Night
+  und Divine Benison): Die zweite Ladung konnte auf denselben Träger gehen, und eine auf ihm selbst sperrte jedes Mitglied.
+- *Grenze:* Auf dieser Maschine liegt kein Mitschnitt aus Kreszentia mehr (30 geprüft); alles nach Wirktext und Code.
+  Einzelheiten und Optionen: Konzept 03, „Die Uhr für die Phantom-Angriffe“ und die Abschnitte danach; Konzept 10.
+- *Nebenbei:* `check_changelog_surface.py` hielt eine Methode, deren Rumpf auf ihre Zeile rückte, für eine geänderte
+  Deklaration und wies den ersten Push ab; verglichen wird jetzt die Signatur (Regressionsfälle beider Seiten).
+- *Prüfgrad:* Compile und Prüfskripte; im Spiel nicht beobachtet.
+- *Vorhersage:* `DefenseTrace.log`, Kreszentia, Dunkelritter, Krieger, Samurai, Tänzer oder Viper mit einem Phantomjob mit
+  Drain Touch, Lance oder Ninja-Fähigkeiten: Nach dem zweiten Burst eines Kampfes steht eine Zeile „phantom attacks: held
+  for the burst“ mit der Aktion. Widerlegt, wenn sie in einem Kampf über 4 min fehlt.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

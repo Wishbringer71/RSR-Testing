@@ -107,9 +107,24 @@ def counts(lines, i):
     return public and not sealed
 
 
+def signature(line):
+    """A method's line without its body: a body on the same line is no more surface than one on the lines below."""
+    depth = 0
+    for i, c in enumerate(line):
+        depth += (c == "(") - (c == ")")
+        if c == ")" and depth == 0:
+            rest = line[i + 1:]
+            body = re.search(r"=>|\{", rest)
+            return line[:i + 1] + (rest[:body.start()] if body else rest).rstrip(" ;")
+        if depth == 0 and line.startswith(("=", "{"), i):
+            return line
+    return line
+
+
 def as_declared(line):
-    """The line without `partial` on a type: splitting a type into files changes nothing a rotation can derive from."""
-    s = line.strip()
+    """The line without a method's body and without `partial` on a type: splitting a type into files changes nothing a
+    rotation can derive from."""
+    s = signature(line.strip()) if modifiers(line) else line.strip()
     return s.replace("partial ", "", 1) if NAME_OF_TYPE.search(s) and "partial" in (modifiers(s) or []) else s
 
 
@@ -271,12 +286,22 @@ def self_test():
     for line, expected in names:
         if declared_name(line) != expected:
             errors.append(f"name {declared_name(line)!r} from {line!r}, expected {expected!r}")
+    # A method whose body moves onto its line keeps its signature; one whose parameters or default change does not, nor
+    # does a property or a field with another value behind it.
+    block = "public class C\n{\n\tpublic static bool M(int a, float b = 1f)\n\t{\n\t\treturn true;\n\t}\n\tpublic static bool P => F(1);\n}\n"
+    for body in ("M(int a, float b = 1f) => N(a, b);", "M(int a, float b = 1f) { return N(a); }"):
+        if surface_changes(block, block.replace("M(int a, float b = 1f)", body), ""):
+            errors.append(f"the same signature with its body on the line was counted as a change: {body}")
+    for old_part, new_part in (("float b = 1f)", "float b = 2f) => true;"), ("int a,", "long a,"), ("F(1)", "F(2)"),
+                               ("static bool M", "static int M")):
+        if ("+" not in {c[0] for c in surface_changes(block, block.replace(old_part, new_part), "")}):
+            errors.append(f"a changed declaration was missed: {old_part} to {new_part}")
     if errors:
         print("self-test FAILED:\n  " + "\n  ".join(errors))
         return 1
     print("self-test ok: a fork addition and removal on a public type are found; internal types, private protected, "
-          "sealed types and their members, further parts of a partial type, upstream's own changes and moved members are left "
-          "out; an entry counts only above the released "
+          "sealed types and their members, further parts of a partial type, upstream's own changes, moved members "
+          "and a method body moved onto its line are left out; an entry counts only above the released "
           "section")
     return 0
 

@@ -286,7 +286,7 @@ public static partial class StatusHelper
 			}
 		}
 
-		return false;
+		return HasLearnedOccultWeakness(nameId, status);
 	}
 
 	/// <summary>

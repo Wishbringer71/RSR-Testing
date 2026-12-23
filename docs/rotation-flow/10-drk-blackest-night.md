@@ -274,6 +274,10 @@ nach Bedarf (Konzept 09, „Die Abwehr im Pull“). Die Dauern, jede Fähigkeit 
 | Rampart | 20 s | −20 % |
 | Shadow Wall / Shadowed Vigil | 15 s | −30 % / −40 % |
 
+Oblation wird wie The Blackest Night am Ziel geprüft, nicht am Dunkelritter (A1293): Trägt er sie selbst, geht die zweite
+Ladung trotzdem an das Mitglied unter der Schwelle von „Use Oblation on lowest HP party member“; trägt das Mitglied sie,
+bleibt die Ladung liegen.
+
 Nacheinander gelegt sind das **95 Sekunden** (ab Stufe 98; darunter 90), überlappend weniger; die Dauer eines Pulls
 ist nicht gemessen. Die Grenze verläuft deshalb bei der Wirkungsstärke je Status: Die schwachen (10 %) heben die nötige
 Rate um ein Neuntel, die starken (ab 20 %) um ein Viertel bis zwei Drittel.

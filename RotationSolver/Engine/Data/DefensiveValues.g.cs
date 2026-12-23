@@ -1000,7 +1000,7 @@ public static class DefensiveValues
 		[4621] = new(0f, 0f, 0f, 0f) { SelfPhysical = 0.25f }, // Beastskin from BeastskinPvE
 		[4622] = new(0f, 0.1f, 0.1f, 0f), // SeedsSown from SeedsowerPvE
 		[4792] = new(0.5f, 0f, 0f, 0f), // Defend from DefendPvE
-		[4801] = new(0f, 0.1f, 0.1f, 0f), // Enamored from MesmerizePvE
+		[4802] = new(0f, 0.1f, 0.1f, 0f), // Mesmerized from MesmerizePvE
 		[5321] = new(0.2f, 0f, 0f, 0f), // OccultMightyGuard from OccultMightyGuardPvE
 	};
 
@@ -1087,7 +1087,7 @@ public static class DefensiveValues
 		[44896] = [4621], // BeastskinPvE
 		[44899] = [4622], // SeedsowerPvE
 		[46595] = [4792], // DefendPvE
-		[46605] = [4264, 4801], // MesmerizePvE
+		[46605] = [4264, 4802], // MesmerizePvE
 		[49088] = [5321], // OccultMightyGuardPvE
 	};
 }

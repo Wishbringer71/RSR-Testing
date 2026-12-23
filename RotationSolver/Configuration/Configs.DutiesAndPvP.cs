@@ -184,9 +184,9 @@ internal partial class Configs
 
 	[Node("duties.fieldops")]
 	[ConditionBool, UI("Occult Crescent - Track elemental weaknesses",
-	Description = "Tracks enemies' elemental weaknesses so you can report them to the developers. See Debug > Occult Crescent Weaknesses.",
+	Description = "Remembers which elemental weakness Occult Libra showed on an enemy, and prefers the phantom action of that element against it from then on. See Debug > Occult Crescent Weaknesses.",
 	Filter = DutySpecificFieldOps)]
-	private static readonly bool _elementalWeaknessTracking = false;
+	private static readonly bool _elementalWeaknessTracking = true;
 
 	[Node("duties.deepdungeon")]
 	[ConditionBool, UI("Deep dungeons: heals that also deal damage don't pull new enemies",

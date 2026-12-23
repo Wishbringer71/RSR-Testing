@@ -41,7 +41,13 @@ public partial class CustomRotation
 	/// <param name="action">The cooldown that would wait.</param>
 	/// <param name="holdSeconds">How long from now it would wait.</param>
 	/// <returns>True when the hold loses a use before the target dies.</returns>
-	public static bool HoldCostsUse(IBaseAction action, float holdSeconds)
+	public static bool HoldCostsUse(IBaseAction action, float holdSeconds) => HoldCostsFullUse(action, holdSeconds, 0f);
+
+	/// <summary>
+	/// <see cref="HoldCostsUse"/> for an effect that lasts <paramref name="effectSeconds"/>: only uses whose effect runs in
+	/// full before the target falls count, and a hold after which none does costs one (A1293).
+	/// </summary>
+	internal static bool HoldCostsFullUse(IBaseAction action, float holdSeconds, float effectSeconds)
 	{
 		if (action == null || holdSeconds <= 0f || NumberOfHostilesInRange > 1 || HostileTarget is not { } target)
 		{
@@ -56,7 +62,9 @@ public partial class CustomRotation
 		}
 
 		var ready = action.Cooldown.HasOneCharge ? 0f : Math.Max(0f, action.Cooldown.RecastTimeRemainOneCharge);
-		return UsesWithin(ttk - ready, recast) > UsesWithin(ttk - Math.Max(ready, holdSeconds), recast);
+		var left = ttk - effectSeconds;
+		var held = UsesWithin(left - Math.Max(ready, holdSeconds), recast);
+		return UsesWithin(left - ready, recast) > held || (effectSeconds > 0f && held == 0);
 
 		static int UsesWithin(float span, float recast)
 		{

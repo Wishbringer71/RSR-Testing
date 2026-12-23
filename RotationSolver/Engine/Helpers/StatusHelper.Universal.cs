@@ -261,4 +261,29 @@ public static partial class StatusHelper
 		StatusID.StunResistance,
 		StatusID.StunResistance_1349
 	];
+
+	// The names under which the learned weaknesses are stored, kept so that no lookup builds a string.
+	private static readonly Dictionary<StatusID, string> _weaknessNames = [];
+
+	/// <summary>
+	/// Whether Occult Libra once showed <paramref name="status"/> on this kind of enemy (concept 03, "Gelernte
+	/// Elementarschwächen", A1293). The hand-kept tables answer first; this one covers the enemies they leave out.
+	/// </summary>
+	private static bool HasLearnedOccultWeakness(uint nameId, StatusID status)
+	{
+		var records = DataCenter.IsInNorthHorn ? OtherConfiguration.NorthHornWeaknessRecords
+			: DataCenter.IsInSouthHorn ? OtherConfiguration.SouthHornWeaknessRecords : null;
+		if (records == null || nameId == 0 || !records.TryGetValue(nameId, out var known))
+		{
+			return false;
+		}
+
+		if (!_weaknessNames.TryGetValue(status, out var name))
+		{
+			name = status.ToString();
+			_weaknessNames[status] = name;
+		}
+
+		return known.Contains(name);
+	}
 }

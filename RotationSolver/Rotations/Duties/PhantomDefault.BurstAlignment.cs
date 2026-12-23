@@ -22,8 +22,8 @@ public sealed partial class PhantomDefault
 
 	/// <summary>
 	/// Whether a ready Phantom Aim waits for the burst: not in a burst now, the next one due in w s by the measured
-	/// cadence, and waiting costs no use before the hostile target falls (<see cref="CustomRotation.HoldCostsUse"/>,
-	/// ⌊R/r⌋ = ⌊(R − w)/r⌋ with r the recast). Then every use lands in a burst and none is lost. With further enemies in
+	/// cadence, and waiting costs no use that runs in full before the hostile target falls
+	/// (<see cref="CustomRotation.HoldCostsFullUse"/>). Then every use lands in a burst and none is lost. With further enemies in
 	/// range or no measured time to kill it waits too: the fight goes on after the target, or its end is unknown.
 	/// </summary>
 	private bool HoldsAimForBurst()
@@ -42,7 +42,7 @@ public sealed partial class PhantomDefault
 		}
 
 		var wait = AimClock.SecondsToNext;
-		if (float.IsNaN(wait) || wait <= 0f || CustomRotation.HoldCostsUse(PhantomAimPvE, wait))
+		if (float.IsNaN(wait) || wait <= 0f || CustomRotation.HoldCostsFullUse(PhantomAimPvE, wait, DefensiveValues.DurationOf((uint)ActionID.PhantomAimPvE)))
 		{
 			// Released (or never held): Aim goes now, and a later hold in this fight writes its own line.
 			_aimHoldWritten = false;
@@ -64,41 +64,46 @@ public sealed partial class PhantomDefault
 		return true;
 	}
 
-	// A890 (concept 03, "Die Uhr für die Phantom-Angriffe"): the job rotations whose IsBursting is CustomRotation's own,
-	// which always answers true - upstream's "Save Phantom Attacks" never held for them.
-	private static readonly Dictionary<Type, bool> _noBurstWindow = [];
-	private IBaseAction[]? _burstAttacks;
+	// A1293 (concept 03, "Die Uhr für die Phantom-Angriffe"): since when the job's own burst window stands open, in this
+	// pull; NaN while it is closed.
+	private float _windowOpenSince = float.NaN;
+	private float _windowPull;
 	private bool _attackHoldWritten;
 
-	// The abilities of upstream's region "Burst abilities".
-	private IBaseAction[] BurstAttacks => _burstAttacks ??= [DrainTouchPvE, FlameScrollPvE, FumaShurikenPvE, LancePvE,
-		LightningScrollPvE, MesmerizePvE, OccultCounterPvE, OccultLibraPvE, PhantomKickPvE, PilferWeaponPvE];
+	/// <summary>
+	/// Whether the job's own window (<see cref="CustomRotation.IsBursting"/>) is a burst: open for no longer than a tincture
+	/// lasts. Upstream's own version always answers yes, and several jobs name a buff they never let fall.
+	/// </summary>
+	private bool OwnWindowIsShort => !float.IsNaN(_windowOpenSince)
+		&& DataCenter.CombatTimeRaw - _windowOpenSince <= CustomRotation.TinctureSeconds();
 
-	private static bool JobHasNoBurstWindow()
+	/// <summary>
+	/// Under "Save Phantom Attacks": the job's own window is closed. Notes since when it stands open, so it is asked on
+	/// every pass over the attacks.
+	/// </summary>
+	private bool HoldForOwnWindow()
 	{
-		if (DataCenter.CurrentRotation is not { } rotation)
+		if (!InBurstWindow())
 		{
-			return false;
+			_windowOpenSince = float.NaN;
+		}
+		else if (float.IsNaN(_windowOpenSince) || DataCenter.LastPullSeconds != _windowPull)
+		{
+			_windowOpenSince = DataCenter.CombatTimeRaw;
+			_windowPull = DataCenter.LastPullSeconds;
 		}
 
-		var type = rotation.GetType();
-		if (!_noBurstWindow.TryGetValue(type, out var none))
-		{
-			none = type.GetMethod(nameof(CustomRotation.IsBursting), Type.EmptyTypes)?.DeclaringType == typeof(CustomRotation);
-			_noBurstWindow[type] = none;
-		}
-
-		return none;
+		return ShouldHoldBurst();
 	}
 
 	/// <summary>
-	/// Under "Save Phantom Attacks", for a job without a burst window of its own: the ready phantom attacks wait for the
-	/// burst the clock expects (a gap as long as a tincture lasts), when none of them loses a use over the time the
-	/// target has left - ⌊R/r⌋ = ⌊(R − w)/r⌋ for each one's recast r.
+	/// Under "Save Phantom Attacks", for a job whose window is no burst: <paramref name="attack"/> waits for the burst the
+	/// clock expects (a gap as long as a tincture lasts) when it loses no use over the time the target has left -
+	/// ⌊R/r⌋ = ⌊(R − w)/r⌋ with r its recast. Each attack is judged by itself.
 	/// </summary>
-	private bool PhantomAttacksWaitForBurst()
+	private bool WaitsForBurst(IBaseAction attack)
 	{
-		if (!SaveForBurstWindow || !InCombat || BurstClock.InBurstNow || !JobHasNoBurstWindow())
+		if (!SaveForBurstWindow || !InCombat || OwnWindowIsShort || BurstClock.InBurstNow)
 		{
 			_attackHoldWritten = false;
 			return false;
@@ -106,31 +111,9 @@ public sealed partial class PhantomDefault
 
 		var wait = CustomRotation.TinctureClock.SecondsToNext;
 		var remaining = HostileTarget?.GetCorrectedTTK() ?? float.NaN;
-		if (float.IsNaN(wait) || wait <= 0f || float.IsNaN(remaining) || wait > remaining)
-		{
-			_attackHoldWritten = false;
-			return false;
-		}
-
-		var ready = 0;
-		foreach (var attack in BurstAttacks)
-		{
-			if (!attack.CanUse(out _))
-			{
-				continue;
-			}
-
-			var recast = attack.Cooldown.RecastTimeOneChargeRaw;
-			if (recast <= 0f || MathF.Floor((remaining - wait) / recast) < MathF.Floor(remaining / recast))
-			{
-				_attackHoldWritten = false;
-				return false;
-			}
-
-			ready++;
-		}
-
-		if (ready == 0)
+		var recast = attack.Cooldown.RecastTimeOneChargeRaw;
+		if (float.IsNaN(wait) || wait <= 0f || float.IsNaN(remaining) || wait > remaining || recast <= 0f
+			|| MathF.Floor((remaining - wait) / recast) < MathF.Floor(remaining / recast))
 		{
 			return false;
 		}
@@ -138,9 +121,16 @@ public sealed partial class PhantomDefault
 		if (!_attackHoldWritten)
 		{
 			_attackHoldWritten = true;
-			DefenseTrace.Line($"phantom attacks: held for the burst in {wait:F1} s | {ready} ready | fight {remaining:F0} s left | {DataCenter.Job}");
+			DefenseTrace.Line($"phantom attacks: held for the burst in {wait:F1} s | {(ActionID)attack.ID} | fight {remaining:F0} s left | {DataCenter.Job}");
 		}
 
 		return true;
 	}
+
+	/// <summary>
+	/// The player's own Blazing Spellblade buff ends within the refresh the action asks of its target's debuff. Another
+	/// Mystic Knight's debuff on the target does not stand for it (concept 03, "Phantom-Debuffs, die ein anderer schon hält").
+	/// </summary>
+	private bool OwnBlazingEnds => MysticKnightLevel > 0
+		&& StatusHelper.PlayerWillStatusEndGCD(BlazingSpellbladePvE.Config.StatusRefreshGcdCount, 0, true, StatusID.BlazingSpellblade);
 }
