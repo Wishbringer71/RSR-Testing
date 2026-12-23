@@ -259,6 +259,16 @@ verschwendet den Schaden, (A) verfehlt vier Aktionen, (C) nimmt Guard-Brechern i
 des Clients und die Zeile 3673, beide unbelegt. (3) *Ausgeliefert, und nichts ändert sich?* Wenn kein Gegner Guard
 zieht.
 
+*Flächen um dich (A1429):* Eine Fläche ohne Ziel, deren Wirktext Gegnern um dich einen Angriff zufügt („Delivers an attack … to all nearby
+enemies“), ist ein Angriff und zählt nur Gegner, die sie nach diesen Regeln treffen darf; „AoE usage: Off“ sperrt sie. RSR stuft sonst jede
+Aktion ohne Gegnerziel mit mehr als 5 y als freundlich ein und fragt dann nach Mitgliedern statt nach Gegnern. Die meisten solchen Flächen
+trägt die Einstellung ihrer Aktion schon von Hand als Angriff; Orogeny des Kriegers (6 y), Rampage der Tanks (10 y) und Backlash der Viper
+fehlten. Orogeny kostet 10 % der eigenen LP, Rampage gibt 25 % mehr genommenen Schaden für 10 s: Beide gingen, sobald irgendein Gegner in 5 y
+stand, auch wenn jeder dort unter Guard oder unverwundbar war. *Preis:* keiner gefunden; ein Gegner in Reichweite, der Schaden nimmt,
+löst sie weiter aus. *Falsifikation:* (1) *Kein Defekt?* widerlegt, der freundliche Pfad liest Guard nicht. (2) *Option falsch?* Eine Fläche, die
+auch heilt, verlöre ihre Heilung; keine der Aktionen mit diesem Satz heilt die Gruppe. (3) *Es ändert sich nichts?* Solange ein anderer
+Gegner daneben steht.
+
 *Unbelegt:* wann das Spiel 3673 statt 3054 vergibt. *Preis, wenn 3673 schwächer schützt:* RSR hielte einen Angriff auf
 ein Ziel zurück, das ihn größtenteils nähme. Der Text beider Zeilen ist gleich; ohne Beleg für einen Unterschied gelten
 beide als Guard.

@@ -159,6 +159,7 @@ recorded cases his own attacks brought most of the healing Walking Dead asks for
 - **Self-heals in PvP follow your thresholds and your forecast health.** Lady of Crowns, Microcosmos and Meisui went at fixed values, Earth's Reply by the health shown now. Meisui now goes below your single heal threshold for spells (65% by default, 50% before).
 - **"AoE Count" works for Limit Breaks around you.** Relentless Rush, Tenebrae Lemurum, Contradance, Celestial River and Seraphism ignored it; they now wait for the number of enemies you set, one by default.
 - **"Move Forward" and "Move Back" move every job in PvP that has an action for it.** Only Dragoon, Samurai and Summoner moved before. Forward goes to the enemy you selected, otherwise to the farthest target inside "Movement target angle"; Reaper and Astrologian go back to where their own dash began.
+- PvP: Orogeny, Rampage and Backlash no longer go off when every enemy around you is under Guard or invulnerable, and "AoE usage" on Off holds them.
 
 ## Blue Mage
 

@@ -9,7 +9,10 @@ public partial class CustomRotation
 
 		// An area around the player that deals damage to the enemies there is an attack, even where it heals as well
 		// (Assize, Macrocosmos): the AoE settings and the enemies no area may hit apply to it (concept 03, A826).
-		if (action.Setting.IsFriendly && !a.CanTargetAlly && !a.CanTargetParty && ActionTooltip.DamagesEnemiesAround(action.ID))
+		// In PvP the same holds for a weaponskill's "Delivers an attack" (concept 25, A1429): friendly, it went at enemies under
+		// Guard and with nobody it could hurt.
+		if (action.Setting.IsFriendly && !a.CanTargetAlly && !a.CanTargetParty
+			&& (ActionTooltip.DamagesEnemiesAround(action.ID) || (a.IsPvP && ActionTooltip.DeliversAttackAround(action.ID))))
 		{
 			action.Setting.IsFriendly = false;
 		}

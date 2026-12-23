@@ -42361,6 +42361,15 @@ Messung; im Spiel nicht beobachtet, kein Tänzer-Mitschnitt unter RSR.
 keine Lücke, weil sie nur Überschriften vergleicht. Überschriften nachgetragen; `check_doc_currency.py` meldet jetzt jede in einem Dokument
 genannte Nummer oberhalb der letzten Überschrift (am Stand davor 15 Dokumente).
 
+### A1429 · PvP: Orogeny, Rampage und Backlash zählen als Angriff (23.12.2026)
+
+*Anlass:* Klassensuche zu A1428: Welche Flächen um dich mit dem Satz „Delivers an attack … to all nearby enemies“ stehen noch unter der
+freundlichen Einstufung? *Befund:* 13 PvP-Aktionen tragen den Satz (xivapi v2, 23.12.2026); acht sind von Hand als Angriff geführt, Terminal
+Trigger und Sky Shatter ruft keine Rotation über eine eigene Einstellung, Orogeny, Rampage und Backlash fehlten. Orogeny und Rampage gingen
+in den Rotationen der Tanks deshalb auch, wenn alle Gegner in 5 y unter Guard oder unverwundbar waren; Orogeny kostet dabei 10 % der eigenen
+LP. *Gebaut:* In PvP stuft der Satz die Aktion als Angriff ein. *Preis:* keiner gefunden. *Prüfgrad:* Wirktexte, Code, Compile; kein
+PvP-Mitschnitt, im Spiel nicht beobachtet. *Vorhersage:* keine maschinenlesbare, die Spur schreibt PvP-Aktionen nicht mit.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
