@@ -423,26 +423,6 @@
   },
   {
    "file": "RotationSolver/Commands/RSCommands_Actions.cs",
-   "member": "private static bool MaySpendRaiseProtection(IAction nextAction)"
-  },
-  {
-   "file": "RotationSolver/Commands/RSCommands_Actions.cs",
-   "member": "private static float _raiseTraceRemaining;"
-  },
-  {
-   "file": "RotationSolver/Commands/RSCommands_Actions.cs",
-   "member": "private static bool _raiseKeptTraced;"
-  },
-  {
-   "file": "RotationSolver/Commands/RSCommands_Actions.cs",
-   "member": "private static bool _raiseSpentTraced;"
-  },
-  {
-   "file": "RotationSolver/Commands/RSCommands_Actions.cs",
-   "member": "private static string? CriticalMemberName()"
-  },
-  {
-   "file": "RotationSolver/Commands/RSCommands_Actions.cs",
    "member": "private static StateCommandType? _offByDeath;"
   },
   {

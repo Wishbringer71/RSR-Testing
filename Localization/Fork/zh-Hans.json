@@ -355,7 +355,6 @@
   "In a fight: in dungeons, Aspected Benefic goes on the tank as he closes in and stays up through the pull, so the first hits meet a heal.\nNot at or below its health threshold.": "战斗中：在迷宫中，坦克接近敌人时为其施放吉星相位，并在整个拉怪期间维持，使最初的攻击命中时已有治疗。\n坦克 HP 处于或低于吉星相位的 HP 阈值时不施放。",
   "In a fight: in dungeons, Eukrasian Diagnosis goes on the tank as he closes in and is renewed whenever its barrier breaks, at the cost of Dosis GCDs.\nIt stops while your MP would not cover Egeiro.": "战斗中：在迷宫中，坦克接近敌人时为其施放均衡诊断，并在其护盾被打破时重新施加，代价是减少注药的 GCD。\n当你的 MP 不足以使用复苏时停止。",
   "In a fight: in dungeons, Regen goes on the tank five seconds before a pull and stays up through it, so the first hits meet a ticking heal.\nNot at or below the Regen health threshold.": "战斗中：在迷宫中，开怪前五秒对坦克施放再生，并在整个拉怪期间维持，使最初的攻击命中时已有持续治疗。\n坦克 HP 处于或低于再生的 HP 阈值时不施放。",
-  "In a fight: in the 5 s of protection after a raise, RSR heals and protects you when the next hit lands only after them.\nNo damage, no buffs, no raise in that time.\nOff: you act as usual right away.": "战斗中：在复活后 5 s 的保护期内，如果下一次攻击在保护期结束后才命中，RSR 会治疗并保护你。\n在此期间不输出、不使用增益、不复活他人。\n关闭：你会立即照常行动。",
   "In a fight: just before a march order or a throw along your facing runs out, and while you march,\nactions that would turn you to their target wait. RSR does not turn you.\nOff: such actions turn you as usual.": "战斗中：在强制移动或沿你面向的击飞即将触发前，以及被强制移动期间，\n会使你转向其目标的技能会等待。RSR 不会转动你。\n关闭：这类技能照常使你转向。",
   "In a fight: no zu egg is hit while a zu piece lives, since each egg broken before hatching strengthens the Zu; areas find another centre or wait.\nOff: eggs are enemies like any other.": "战斗中：只要还有奇子·祖存活，就不攻击祖的蛋，因为每个在孵化前被打破的蛋都会强化祖；范围技能会另选中心或等待。\n关闭：蛋与其他敌人同等对待。",
   "In a fight: nothing. At a treasure, a window names the offer that adds the most safety, else damage; \"Take\" takes it.\nAfter a fight, it names the spoils worth taking and why.\nOff: no window, RSR takes nothing.": "战斗中：无影响。在宝物处，会有窗口指出最能提升安全性的选项，如果没有，则为最能提升伤害的选项；点击“获取”即可拿取。\n战斗结束后，会指出值得拿取的战利品及原因。\n关闭：不显示窗口，RSR 不拿取任何东西。",
@@ -1918,5 +1917,6 @@
   "not learned: {0} (every stage guide expects one)": "未习得：{0}（每个关卡攻略都默认具备）",
   "{0} - {1} (every stage guide expects one)": "{0} - {1}（每个关卡攻略都默认具备）",
   "not learned: a spell that hurts {0} (act {1}), immune to every damaging spell of this list": "未习得：能伤害{0}（第{1}幕）的魔法，它免疫此列表中的所有伤害魔法",
-  "{0} - hurts {1} (act {2}), immune to every other damaging spell of this list": "{0} - 能伤害{1}（第{2}幕），它免疫此列表中的其他所有伤害魔法"
+  "{0} - hurts {1} (act {2}), immune to every other damaging spell of this list": "{0} - 能伤害{1}（第{2}幕），它免疫此列表中的其他所有伤害魔法",
+  "In a fight: in the 5 s of protection after a raise, RSR heals and protects you when the next hit lands only after them.\nIt also raises others while no hit is announced. No damage, no buffs.\nOff: you act as usual right away.": "战斗中：在复活后 5 s 的保护期内，如果下一次攻击在保护期结束后才命中，RSR 会治疗并保护你。\n没有攻击预告时，也会复活他人。不输出，不使用增益。\n关闭：你会立即照常行动。"
 }

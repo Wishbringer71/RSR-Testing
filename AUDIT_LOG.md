@@ -41355,6 +41355,11 @@ Spontaneität fiel für eine Wiederbelebung auch, wenn der nächste GCD ein Mitg
 - *Preis:* Der Tote steht einen oder mehrere GCDs später auf.
 - *Prüfgrad:* Code, Compile; im Spiel nicht beobachtet.
 
+Ein frisch aufgehobener Heiler wartete unter Temporärer Unverwundbarkeit bis zu 5 s mit der nächsten Wiederbelebung, auch wenn kein angekündigter Treffer darin landete.
+- *Behoben:* Solange kein angekündigter Treffer in ihr landet, gehen Wiederbelebung, Phönixfeder und Spontaneität dafür sofort. Der Text von „Heal and protect yourself while the raise protection lasts“ sagt es, sechs Sprachen.
+- *Preis:* ein unangekündigter Treffer im Rest des Fensters (7 von 208 gemessenen Fenstern).
+- *Prüfgrad:* Code, Compile, Messung aus A539; im Spiel nicht beobachtet; Übersetzungen ohne Muttersprachler.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

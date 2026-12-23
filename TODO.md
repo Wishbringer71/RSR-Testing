@@ -618,14 +618,6 @@ Ort: Tankwechsel nach einem Tankbuster (`TankSwapWatch`).
 Nächster Schritt: Status mit Schadenserhöhung je Art erheben; dann Code.
 Konzept 09, „Tankwechsel nach einem Tankbuster: Geteiltes Leid auf den anderen Tank“.
 
-### Wiederbelebung anderer unter der eigenen Temporären Unverwundbarkeit · N
-
-Ein frisch aufgehobener Heiler wartet bis zu 5 s mit der nächsten Wiederbelebung, auch wenn kein angekündigter Treffer
-in seinem Schutz landet.
-Ort: Schutz nach der eigenen Wiederbelebung.
-Nächster Schritt: Wiederbelebung ohne angekündigten Treffer zulassen; dann Code.
-Konzept 11, „Nach der eigenen Wiederbelebung“.
-
 ### Searing Light: Ausweichen in den Ifrit-Block ohne Anlauf · N
 
 Sind alle Burstphasen von anderen belegt und steht der Beschwörer nicht am Ziel, wartet die Ladung auf den

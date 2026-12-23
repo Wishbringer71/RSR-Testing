@@ -889,16 +889,18 @@ nicht messbar. Ohne Upstreams Einschränkung auf feindliche Ziele holte, wer sie
 
 **Geltender Stand** (A539):
 - **Unter Temporärer Unverwundbarkeit** (Transcendent, Status 418, 5 s nach der Annahme einer Wiederbelebung) drückt RSR
-  Heilung und Schutz, wenn ein angekündigter Treffer erst nach ihrem Ende landet; sonst wartet es. Alle
+  Heilung und Schutz, wenn ein angekündigter Treffer erst nach ihrem Ende landet, und wiederbelebt andere, solange kein
+  angekündigter in ihr landet (A1369); sonst wartet es. Alle
   Bedingungen zusammen:
   1. `Heal and protect yourself while the raise protection lasts` ist an (ab Werk an), und er ist im Kampf.
   2. Die nächste Aktion ist ein Heiltrank, oder RSR hat sie in einem Heil- oder Abwehrpfad gewählt (Einzel- und
-     Flächenheilung, Notfallheilung, Einzel- und Flächenabwehr). Schaden, Buffs und die Wiederbelebung anderer warten.
+     Flächenheilung, Notfallheilung, Einzel- und Flächenabwehr), oder sie belebt ein anderes Mitglied wieder,
+     mit Zauber oder Phönixfeder, Spontaneität dafür eingeschlossen. Schaden und Buffs warten.
   3. Kein angekündigter Treffer landet, solange sie läuft: kein Zauber eines Gegners auf ihn oder mit einer Form, die
      ihn erreicht (`CastReachesPlayer`, gelistet oder nicht), der vor ihrem Ende fertig ist; kein Tankbuster-, Sammel-
      oder Trefferserien-Marker auf ihm, weil dessen Zeitpunkt unbekannt ist; keine Vorhersage von BossModReborn für
      einen Raidwide oder einen Tankbuster auf ihn vor ihrem Ende.
-  4. Es gibt etwas zu schützen: Ein solcher Zauber endet erst nach ihr, oder BossModReborn sagt einen Raidwide oder
+  4. Es gibt etwas zu schützen: Die Aktion ist die Wiederbelebung eines anderen. Oder ein solcher Zauber endet erst nach ihr, oder BossModReborn sagt einen Raidwide oder
      Tankbuster auf ihn nach ihr voraus, innerhalb ihres Minderungsfensters (`BMRRaidwideMitWindow`,
      `BMRTankbusterMitWindow`); oder er selbst oder ein Mitglied steht in der kritischen Klasse (Konzept 07,
      „Gefährdungsklassen statt einer Kette von Kurzschlüssen“).  Mit der Option aus handelt RSR unter dem Schutz sofort wie ohne ihn, auch mit Schaden und Buffs (ihr Text: „Off: you act as usual right away“). Das ist die Variante „Sperre ganz aufheben“ als Wahl des Spielers, der Schaden höher gewichtet: 2 GCDs mehr Schaden, dafür trifft ein angekündigter Treffer im Fenster ihn mit rund 20 % LP und Sterbenselend. Upstreams Warten über das ganze Fenster ist keine Stellung der Option; es kostet die Vorbereitung vor dem Treffer danach (Befund aus M4) und schützt nur, wo die Regel ohnehin wartet.
@@ -1011,12 +1013,12 @@ beendet, gibt es kein „erst am Ende des Fensters beginnen", das sie bis zuletz
   erst sichtbar, wenn es fast vorbei ist, bleibt wenig gewonnen.
 
 **Grenzen:**
-- Die Wiederbelebung eines anderen Mitglieds wartet unter dem eigenen Schutz; sie ist ein Zauber, der den eigenen Schutz
-  mit seinem Beginn beendet (Status 418: „Status ends upon execution of an action“). Bedingung 4 gibt den Schutz für ein
-  kritisches Mitglied auf, für ein totes nicht, obwohl im Fast-Wipe die Sekunden bis zur nächsten Wiederbelebung
-  entscheiden (*Offen, mit Preis*, TODO, „Wiederbelebung anderer unter der eigenen Temporären Unverwundbarkeit“:
-  Konstruktion: RSR wiederbelebt ein anderes Mitglied unter dem Schutz, wenn kein angekündigter Treffer in ihm landet
-  (Bedingung 3); Preis: ein unangekündigter Treffer im Rest des Fensters trifft den Aufgehobenen ungeschützt).
+- Die Wiederbelebung eines anderen beendet den eigenen Schutz mit ihrem Beginn (Status 418: „Status ends upon execution
+  of an action“). Im Fast-Wipe steht der frisch aufgehobene Heiler auf, und jeder weitere Tote liegt sonst bis zu 5 s
+  länger; deshalb geht sie, solange Bedingung 3 gilt. Preis: Ein unangekündigter Treffer im Rest des Fensters (7 von
+  208 Fenstern, „Warum so“) trifft ihn ungeschützt bei rund 20 % LP. Fällt er dabei, sind beide tot; das ist gut
+  dreimal unter hundert gegen 5 s bei jeder Wiederbelebung. Reicht sein Mana nicht – in M4 stand er mit
+  2 255 MP auf, eine Wiederbelebung kostet 2 400 –, ändert die Regel nichts.
 - Gewählt wird über die Pfade, nicht über die Aktion: Die Spielblätter trennen Heilung nicht von Buffs (Cure und
   Battle Litany haben beide keine feindliche Zielbarkeit, Medica und Assize beide Angriffsart Magie). Deshalb merkt sich
   RSR je Durchlauf, welche Aktionen ein Heil- oder Abwehrpfad brauchbar fand (`IBaseAction.ProtectiveChoices`).

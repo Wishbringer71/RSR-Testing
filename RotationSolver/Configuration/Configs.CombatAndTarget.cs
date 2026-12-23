@@ -436,7 +436,7 @@ internal partial class Configs
 	[Node("healing")]
 	[ConditionBool, UI("Heal and protect yourself while the raise protection lasts",
 		Description = "In a fight: in the 5 s of protection after a raise, RSR heals and protects you when the next "
-			+ "hit lands only after them.\nNo damage, no buffs, no raise in that time.\nOff: you act as usual "
+			+ "hit lands only after them.\nIt also raises others while no hit is announced. No damage, no buffs.\nOff: you act as usual "
 			+ "right away.",
 		Filter = HealingActionCondition, Section = 4)]
 	private static readonly bool _spendRaiseProtection = true;

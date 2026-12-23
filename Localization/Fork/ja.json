@@ -695,7 +695,6 @@
   "In a fight: in dungeons, Aspected Benefic goes on the tank as he closes in and stays up through the pull, so the first hits meet a heal.\nNot at or below its health threshold.": "実戦での動作：ダンジョンで、タンクが敵に近づくときにアスペクト・ベネフィクをタンクに使い、まとめの間維持します。最初の被弾から回復が入ります。\nタンクのHPがアスペクト・ベネフィクのしきい値以下のときは使いません。",
   "In a fight: in dungeons, Eukrasian Diagnosis goes on the tank as he closes in and is renewed whenever its barrier breaks, at the cost of Dosis GCDs.\nIt stops while your MP would not cover Egeiro.": "実戦での動作：ダンジョンで、タンクが敵に近づくときにエウクラシア・ディアグノシスをタンクに使い、バリアが割れるたびに張り直します。その分、ドシスのGCDが減ります。\nMPがエゲイローに足りなくなる場合は止めます。",
   "In a fight: in dungeons, Regen goes on the tank five seconds before a pull and stays up through it, so the first hits meet a ticking heal.\nNot at or below the Regen health threshold.": "実戦での動作：ダンジョンで、まとめの5秒前にリジェネをタンクに使い、まとめの間維持します。最初の被弾から継続回復が入ります。\nタンクのHPがリジェネのしきい値以下のときは使いません。",
-  "In a fight: in the 5 s of protection after a raise, RSR heals and protects you when the next hit lands only after them.\nNo damage, no buffs, no raise in that time.\nOff: you act as usual right away.": "実戦での動作：蘇生後5秒間の保護中、次の攻撃が保護の後にしか来ないなら、RSRは自分を回復し守ります。\nその間は攻撃、バフ、蘇生をしません。\nオフ：すぐに通常どおり行動します。",
   "In a fight: just before a march order or a throw along your facing runs out, and while you march,\nactions that would turn you to their target wait. RSR does not turn you.\nOff: such actions turn you as usual.": "実戦での動作：向いている方向への強制移動や吹き飛ばしが発動する直前と、強制移動中は、\nターゲットの方を向いてしまうアクションを待ちます。RSRが自分の向きを変えることはありません。\nオフ：通常どおり、アクションで向きが変わります。",
   "In a fight: no zu egg is hit while a zu piece lives, since each egg broken before hatching strengthens the Zu; areas find another centre or wait.\nOff: eggs are enemies like any other.": "実戦での動作：zu pieceが生きている間はzu eggを攻撃しません。孵化前に割った卵の数だけZuが強化されるためです。範囲攻撃は別の中心を探すか、待ちます。\nオフ：卵を他の敵と同じように扱います。",
   "In a fight: nothing. At a treasure, a window names the offer that adds the most safety, else damage; \"Take\" takes it.\nAfter a fight, it names the spoils worth taking and why.\nOff: no window, RSR takes nothing.": "実戦での動作：なし。トレジャーでは、最も安全性が上がるもの、なければダメージが上がるものをウィンドウに表示します。「入手」で入手します。\n戦闘後は、取る価値のある戦利品とその理由を表示します。\nオフ：ウィンドウを表示せず、RSRは何も入手しません。",
@@ -2771,5 +2770,6 @@
   "not learned: {0} (every stage guide expects one)": "未習得：{0}（どのステージガイドも前提とする）",
   "{0} - {1} (every stage guide expects one)": "{0} - {1}（どのステージガイドも前提とする）",
   "not learned: a spell that hurts {0} (act {1}), immune to every damaging spell of this list": "未習得：{0}（第{1}幕）に効く魔法。この一覧の攻撃魔法はすべて無効",
-  "{0} - hurts {1} (act {2}), immune to every other damaging spell of this list": "{0} - {1}（第{2}幕）に有効。この一覧の他の攻撃魔法はすべて無効"
+  "{0} - hurts {1} (act {2}), immune to every other damaging spell of this list": "{0} - {1}（第{2}幕）に有効。この一覧の他の攻撃魔法はすべて無効",
+  "In a fight: in the 5 s of protection after a raise, RSR heals and protects you when the next hit lands only after them.\nIt also raises others while no hit is announced. No damage, no buffs.\nOff: you act as usual right away.": "実戦での動作：蘇生後5秒間の保護中、次の攻撃が保護の後にしか来ないなら、RSRは自分を回復し守ります。\n攻撃の予告がない間は、他のメンバーも蘇生します。攻撃とバフは使いません。\nオフ：すぐに通常どおり行動します。"
 }
