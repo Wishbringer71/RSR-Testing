@@ -200,6 +200,7 @@ public partial class BardRotation
 	static partial void ModifyVenomousBitePvE(ref ActionSetting setting)
 	{
 		setting.TargetStatusProvide = [StatusID.VenomousBite];
+		setting.Dot = BiteDot(ActionID.VenomousBitePvE);
 		setting.CreateConfig = () => new ActionConfig()
 		{
 			TimeToKill = 0,
@@ -242,6 +243,7 @@ public partial class BardRotation
 	static partial void ModifyWindbitePvE(ref ActionSetting setting)
 	{
 		setting.TargetStatusProvide = [StatusID.Windbite];
+		setting.Dot = BiteDot(ActionID.WindbitePvE);
 		setting.UnlockedByQuestID = 65612;
 		setting.CreateConfig = () => new ActionConfig()
 		{
@@ -330,6 +332,7 @@ public partial class BardRotation
 	static partial void ModifyIronJawsPvE(ref ActionSetting setting)
 	{
 		setting.TargetStatusProvide = [StatusID.VenomousBite, StatusID.CausticBite, StatusID.Windbite, StatusID.Stormbite];
+		setting.Dot = IronJawsDot();
 		setting.StatusProvide = [StatusID.HawksEye_3861];
 		setting.CanTarget = t =>
 		{
@@ -361,6 +364,7 @@ public partial class BardRotation
 	static partial void ModifyCausticBitePvE(ref ActionSetting setting)
 	{
 		setting.TargetStatusProvide = [StatusID.CausticBite];
+		setting.Dot = BiteDot(ActionID.CausticBitePvE);
 		setting.StatusProvide = [StatusID.HawksEye_3861];
 		setting.CreateConfig = () => new ActionConfig()
 		{
@@ -372,6 +376,7 @@ public partial class BardRotation
 	static partial void ModifyStormbitePvE(ref ActionSetting setting)
 	{
 		setting.TargetStatusProvide = [StatusID.Stormbite];
+		setting.Dot = BiteDot(ActionID.StormbitePvE);
 		setting.StatusProvide = [StatusID.HawksEye_3861];
 		setting.CreateConfig = () => new ActionConfig()
 		{

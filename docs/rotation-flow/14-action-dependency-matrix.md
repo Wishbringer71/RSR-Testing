@@ -533,6 +533,30 @@ Gelehrter (7.4, 27.12.2025), Weiser (7.3, 07.08.2025). Keine Änderung außer de
 | Weiser | Phlegma | Ladungen in die Buffs der Gruppe nach der zweiten Minute | eine Ladung vor dem Überlauf oder in Bewegung | weicht ab: Der Weise hat keinen eigenen Gruppenbuff; das Fenster der anderen ist eine Annahme über sie, kein tragender Grund (seine Regel) |
 | alle | Swiftcast | für Wiederbelebung aufheben | Swiftcast bleibt für Wiederbelebungen (seine Regel) | deckt sich |
 
+### Alle Jobs: warten auf eine Aktion, die RSR nicht drückt
+
+**Geltende Regel** (`CustomRotation.WaitsFor`, A1294): Hält eine Rotation eine Aktion zurück, bis eine andere gefallen ist,
+wartet sie nur, solange RSR die andere auch drücken wird. Hat der Spieler sie abgeschaltet, ist sie nicht gelernt, oder
+gehört sie zum Burst und „Burst automatically“ ist aus, gilt sie als erledigt. Sonst bliebe die wartende Aktion den ganzen
+Kampf ungenutzt: Mit abgeschaltetem Burst drückte der Barde nie Sidewinder (400 Potenz je Minute), der Dragoon nie Jump
+und Dragonfire Dive, und mit einzeln abgeschalteten Aktionen fehlten Blasting Zone, Circle of Scorn, Expiacion,
+Senei oder Blast Arrow.
+- *Gilt für:* Barde (Sidewinder auf Battle Voice, Radiant Finale, Raging Strikes; Blast Arrow auf Barrage), Dragoon (Jump
+  auf Lance Charge, High Jump auf Geirskogul, Dragonfire Dive auf Battle Litany), Revolverklinge (Danger Zone und Blasting Zone auf No Mercy
+  und Bloodfest, Bow Shock auf Sonic Break), Paladin (Circle of Scorn, Expiacion, Spirits Within auf Fight or Flight und
+  Imperator), Samurai (Senei, Guren auf Ikishoten).
+- *Welche Buffs der Schalter hält:* jeden Schadensbuff einer Rotation, auch No Mercy, Fight or Flight, Inner Release,
+  Berserk und Presence of Mind (A1294). Der Text des Schalters bindet: Aus heißt, der Spieler setzt seinen Burst selbst;
+  drückt RSR ihn trotzdem, ist er in der Phase verbraucht, für die er ihn aufspart. Der Samurai und der Weise haben keinen
+  Buff, der ihren ganzen Schaden in ein Fenster zieht; Ikishoten, Senei und Phlegma gehen auf Abklingzeit.
+- *Gilt nicht für* Regeln, die einen Buff für sich verlangen, statt auf ihn zu warten: Dort ist ohne den Buff keine Aktion
+  verloren, sie geht später auf anderem Weg (Barrage unter Raging Strikes, die Tinktur im Burst).
+- *Preis:* Wer den Burst selbst drückt, findet Sidewinder oder Jump manchmal schon verbraucht. Das kostet den Anteil des
+  Buffs an einem Einsatz; ohne die Regel fehlt jeder Einsatz.
+- *Optionen:* (0) Nullvariante: ab Werk unauffällig, weil Burst und Aktionen an sind; mit eigener Steuerung ein stiller
+  Verlust. (A) Eine gemeinsame Frage. (B) Je Stelle eine Bedingung, wie Upstream bei No Mercy und Bloodfest (8153eea2c):
+  dieselbe Lage bleibt an jeder anderen Stelle offen. Prüfgrad: Compile.
+
 ### Barde: Lieder und Burst
 
 **Deckt sich** (26.10.2026, A382) mit The Balance, Bard Basic Guide („Patch Applicable: 7.4", zuletzt geändert
@@ -542,9 +566,21 @@ Gelehrter (7.4, 27.12.2025), Weiser (7.3, 07.08.2025). Keine Änderung außer de
 |---|---|---|---|
 | Liedfolge | WM → MB → AP; „~43 seconds" in Wanderer's Minuet und Mage's Ballad, „~34 seconds" in Army's Paeon, Lieder bis 45 s | erstes bis drittes Lied als Einstellung, ab Werk dieselbe Folge; 43/43/34 s als Einstellung | deckt sich. Die Dauer eines Liedes kommt aus seinem Tooltip, aus der erzeugten Tabelle, wo er keine nennt (`BardRotation.SongDuration`, A382) |
 | Pitch Perfect | in Wanderer's Minuet bei drei Stapeln, früher nur gegen den Überlauf von Empyreal Arrow; Rest vor dem Liedwechsel ausgeben | bei drei; bei zwei, wenn Empyreal Arrow im nächsten GCD bereit wird und Radiant Finale abkühlt; Rest, wenn das Lied in 3 s endet | deckt sich |
-| Iron Jaws | „with 4-7 seconds left" | in den letzten zwei GCDs der DoTs (Erneuerungsfenster ab Werk), dazu am Ende der eigenen Buffs | deckt sich |
+| Iron Jaws | „with 4-7 seconds left" | auf dem letzten GCD ohne Tickverlust, dazu am Ende der eigenen Buffs („DoTs des Barden“) | deckt sich im Zweck; der Guide hält zwei GCDs Luft |
 | Apex Arrow | „around halfway through Mage's Ballad … by about 21-19s on the timer", früher bei 100 Soul Voice | in Mage's Ballad ab 80 Soul Voice, solange noch mehr als 18 und höchstens 22 s übrig sind (`SongEndAfter(22) && !SongEndAfter(18)`, Upstream c79f584a5, 26.11.2026); bei 100 sofort außerhalb von Raging Strikes | deckt sich: das Fenster des Guides, um 1 s weiter |
 | Barrage, Empyreal Arrow, Sidewinder, Heartbreak Shot | Barrage auf Refulgent Arrow im Burst; Empyreal Arrow alle 15 s; Sidewinder etwa in der Mitte von Mage's Ballad; Heartbreak Shot nicht bei drei Ladungen | Barrage unter Raging Strikes; Empyreal Arrow auf Abklingzeit, ohne Warten auf Raging Strikes (Konzept 01, „Empyreal Arrow auf Abklingzeit“); Ladungsregeln der Rotation | deckt sich |
+
+**DoTs des Barden** (A1294). Stormbite (100 und 25 je Tick), Caustic Bite (150 und 20), Windbite (60 und 20) und
+Venomous Bite (100 und 15) laufen 45 s; Iron Jaws trifft mit 100 und erneuert beide (xivapi, 23.12.2026). Sie fallen
+nur, wenn das Ziel lange genug lebt, um mehr zu bringen als der verdrängte Burst Shot (220; Heavy Shot 160): Stormbite ab
+fünf Ticks, Caustic Bite ab vier, also ab 12 bis 15 s Restleben. Der Planer rechnet das wie bei den Heilern
+(„Kein DoT auf Gegner, die bald sterben“, Konzept 03). Die 35 % auf Hawk's Eye tragen beide Seiten und kürzen sich.
+- *Vorher:* Die fünf Aktionen trugen weder Potenzen noch eine Restzeit; der Barde legte beide DoTs auf einen Gegner, der in
+  5 s fällt (zusammen 295 statt 440 Potenz).
+- *Vor dem Flächenangriff* gehen sie nicht: Bei drei Zielen bringt ein voller Stormbite 475 gegen 420 für Ladonsbite, und
+  nur ab 39 s Restleben des Ziels; bei vier Zielen verliert er. Der Gewinn ist kleiner als der Fehler der Schätzung.
+- *Fällt Iron Jaws einen GCD zu spät aus,* kosten Stormbite und Caustic Bite neu 70 Potenz mehr als Iron Jaws und ein Burst
+  Shot; eine eigene Reserve wie im Guide trägt das nicht.
 
 ### Schnitter: Enshroud
 
@@ -599,12 +635,39 @@ ersetzt (A983); `RabbsBLM` ist fremd und trägt nur die Regeln der Basis (`Black
 |---|---|---|---|
 | Astral Fire | sechs Fire IV für Flare Star, danach Despair und Paradox | Flare Star, sobald bereit; Despair und Paradox nach Mana; auf Stufe 100 der Opener nach Wahl („Standard 5+7" oder „Alternative Flare") | deckt sich im Ergebnis |
 | Manafont | am Ende von Astral Fire | nur in Astral Fire, nicht vor einem ausstehenden Flare Star (`NeedManafont`) | deckt sich |
-| High Thunder | erneuern, wenn unter 3 s übrig | unter 3 s Restdauer auf einem Ziel, das länger lebt (`NeedsThunderRefreshSoon`), sonst nach der Einstellung der Aktion; die Statusliste führt `HighThunder_3872` | deckt sich |
+| High Thunder | erneuern, wenn unter 3 s übrig | unter 3 s Restdauer auf einem Ziel, das länger lebt (`NeedsThunderRefreshSoon`), sonst auf dem letzten GCD ohne Tickverlust („Blitz: welches Ziel, wann, und wann nicht mehr“) | deckt sich |
 | Amplifier, Xenoglossy | Amplifier etwa auf Abklingzeit ohne Polyglot-Überlauf; keine Xenoglossy verschenken | Amplifier nur ohne vollen Polyglot; Xenoglossy am Überlauf (vor dem Ende von Enochian oder vor Amplifier) und im Burst (`TryUsePolyglot`) | deckt sich |
 | Triplecast, Swiftcast | seit 7.2 „primarily used for movement/weaving“; Blizzard III beim Eintritt ins Eis „ideally in Umbral Ice I“ (nach Transpose), „made instant via Swiftcast or Triplecast“ | Swiftcast vor Transpose am Ende von Astral Fire, damit Blizzard III in Umbral Ice sofort fällt (Einstellung, ab Werk an); Triplecast dafür nur mit eigener Einstellung, ab Werk aus; im Laufen vor einem Zauber mit Wirkzeit erst Triplecast, dann Swiftcast (zwei Einstellungen, ab Werk an) | deckt sich; Triplecast bleibt ab Werk dem Laufen vorbehalten, wie The Balance ihn seit 7.2 vor allem nutzt. `BLM_Reborn` regelt es mit eigenen Einstellungen (`UseSwiftcastForB3`, `UseTriplecastForB3`, `UseTriplecastForMovement`, `UseSwiftcastForMovement`; A983) |
 | Ley Lines | „roughly off cooldown at the next available weaving window", die zweite Ladung für ein Fenster, das man durchstehen kann | im Kampf im Stehen, ab Werk an; die zweite Ladung bleibt zurück, außer mit „Use all Ley Lines charges on cooldown", unter Gruppenbuffs, im Burst und in den ersten 15 s; nicht, während ein Gegner einen Flächenangriff wirkt (`ModifyLeyLinesPvE`, für jede Schwarzmagier-Rotation) | deckt sich |
 | Laufen | „utilizing polyglot stacks for Xenoglossy for movement/weaving/damage as needed"; Triplecast und Swiftcast vor allem fürs Laufen | im Laufen oder wenn kein Zauber startbar ist (Konzept 03, „C6 · Zaubernde, wenn kein Zauber startbar ist“): Paradox, Xenoglossy oder Foul, Thunder, Triplecast oder Swiftcast, Firestarter in Astral Fire (`TryMovementFallbackGCD`); Scathe zuletzt und nur mit „Use Scathe as last-resort movement filler" (ab Werk aus) nach anhaltender Bewegung (`SustainedMovementSeconds`); Foul nur, wo es nach den Potenzen der Wirktexte mehr trifft als Xenoglossy (A344) | deckt sich (A602, auf `BLM_Reborn` A983) |
 | Retrace | „If you need to move out of your Ley Lines for a longer duration … Retrace … once per Ley Lines duration" | im Kampf, im Stand außerhalb des Kreises, solange er noch einen GCD hält, nicht direkt nach Ley Lines; „Use Retrace when outside Ley Lines", ab Werk an | deckt sich (A602, auf `BLM_Reborn` A983) |
+
+**Blitz: welches Ziel, wann, und wann nicht mehr** (A1294). Es liegt je Ziel und Spieler nur ein Blitz-DoT (Wirktext jeder
+Stufe, xivapi, 23.12.2026); jeder der sechs Zauber sieht deshalb die ganze Familie als seinen Status, sonst legte sich ein
+frischer Flächenblitz über einen Einzelblitz mit langer Restzeit.
+- *Ziel:* wie jeder DoT („Wahl des DoT-Ziels“, Konzept 03): erst der Gegner mit den meisten LP ohne ihn, dann nach Ablauf.
+  Zwei Gegner, die weit auseinander stehen, tragen ihn damit beide; nach der Zielart allein bekäme ihn immer derselbe, und
+  der zweite nie.
+- *Zeitpunkt:* der letzte GCD, der keinen Tick verliert (`DotPlanner`).
+- *Lohnt es noch?* Der Einzelblitz verdrängt einen GCD der Feuer-und-Eis-Linie. Deren Mittel – sechs Fire IV mit dem
+  Bonus von Astral Fire III (+80 %, Merkmal Aspect Mastery III), Fire III und Blizzard III mit je 30 % Abzug, Blizzard IV,
+  zusammen neun GCDs – sind 438 Potenz (`SpellLineMean`, aus den Wirktexten gelesen; unter Fire IV die Potenz von Fire mit
+  dem Bonus). High Thunder bringt 150 und 60 je Tick und lohnt damit ab fünf Ticks, also ab 15 s Restleben; mit Paradox,
+  Despair und Flare Star liegt das Mittel auf Stufe 100 bei rund 504 Potenz und die Grenze bei 18 s. Der Fehler ist
+  höchstens ein Tick, und er fällt zugunsten des Blitzes, der auch im Laufen geht.
+- *Flächenblitz:* bleibt bei mehr als 9 s Restleben des Ziels. Dort bringt er 220 Potenz je Ziel gegen rund 260 der
+  Flächenlinie (Freeze, zweimal Flare, Flare Star auf den weiteren Zielen), der Unterschied zur genauen Grenze (12 s) ist
+  ein Tick.
+- *Im Laufen* und als Füller vor Transpose verdrängt er nichts oder nur einen schwächeren Zauber: dort gelten feste
+  Restzeiten (6 s, 9 s) statt des Planers.
+- *Optionen:* (0) Nullvariante: Der Blitz fragte den Planer nie, erneuerte nach GCD-Zahl und fiel auf Gegner mit 10 s
+  Restleben (330 Potenz gegen 438). (A) Gebaut. (B) Fire IV mit Bonus (540) als Füller: Auf Stufe 90 brächte Thunder III
+  mit 120 und acht gewonnenen Ticks 520 und würde nie erneuert, obwohl der verdrängte GCD im Mittel 457 bis 465 bringt.
+- *Falsifikation:* *Kein Defekt:* widerlegt an der Rechnung und daran, dass `TryUseThunder` die Statusprüfung übersprang,
+  womit `DotSpreadOrder` nie griff. *Option falsch:* Der Planer schiebt die Erneuerung auf den letzten GCD; fehlte dann
+  Thunderhead, fiele der DoT aus. Thunderhead kommt mit jedem Wechsel zwischen Feuer und Eis und hält 30 s, länger als eine
+  Feuerphase. *Ausgeliefert, und nichts ändert sich:* Auf einem einzelnen Boss ändert sich nur der Zeitpunkt um höchstens
+  einen GCD; sichtbar ist es bei zwei getrennten Gegnern und am Ende eines Gegners. Prüfgrad: Compile, Rechnung.
 
 Was die drei im Kampf bewirken, mit Schwäche und Bedrohung: Konzept 01, BLM, „Laufen, Retrace und Ley Lines im Kampf“.
 

@@ -406,9 +406,9 @@ public sealed class BRD_Reborn : BardRotation
 
 		if (SidewinderPvE.EnoughLevel)
 		{
-			if ((BattleVoicePvE.Cooldown.IsCoolingDown && !BattleVoicePvE.Cooldown.WillHaveOneCharge(10))
-			&& (!RadiantFinalePvE.EnoughLevel || (RadiantFinalePvE.EnoughLevel && RadiantFinalePvE.Cooldown.IsCoolingDown && !RadiantFinalePvE.Cooldown.WillHaveOneCharge(10)))
-			&& RagingStrikesPvE.Cooldown.IsCoolingDown)
+			if (!WaitsFor(BattleVoicePvE, inBurst: true, notWithin: 10)
+				&& !WaitsFor(RadiantFinalePvE, inBurst: true, notWithin: 10)
+				&& !WaitsFor(RagingStrikesPvE, inBurst: true))
 			{
 				if (SidewinderPvE.CanUse(out act))
 				{
@@ -505,7 +505,7 @@ public sealed class BRD_Reborn : BardRotation
 				return true;
 			}
 
-			if (HasRagingStrikes && BarragePvE.Cooldown.IsCoolingDown)
+			if (HasRagingStrikes && !WaitsFor(BarragePvE))
 			{
 				return true;
 			}

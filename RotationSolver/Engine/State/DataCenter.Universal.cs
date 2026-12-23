@@ -423,7 +423,7 @@ internal static partial class DataCenter
 	// The level an action is learned at, from the action sheet (Raise 12, Verraise 64 today). The healers' raises all
 	// share Raise's level; a sheet that cannot be read answers 1, so the level check then lets every member count, the
 	// state before this check (A340).
-	private static byte LevelOf(ActionID action)
+	internal static byte LevelOf(ActionID action)
 		=> Service.GetSheet<Lumina.Excel.Sheets.Action>().TryGetRow((uint)action, out var row) && row.ClassJobLevel > 0
 			? row.ClassJobLevel
 			: (byte)1;

@@ -399,3 +399,6 @@ What this release changes in the fight. For the whole distance from upstream, se
 - **Occult Ether goes to whoever is short of MP** when it is not restricted to yourself.
 - **Learned elemental weaknesses are used.** What Occult Libra once showed on an enemy decides which elemental phantom action goes first. "Occult Crescent - Track elemental weaknesses" is on by default now.
 - **Dark Knight: Oblation is checked on its target.** The second charge no longer lands on someone who already has it, and one on yourself no longer keeps it from others.
+- **Damage over time only where it pays.** Bard bites and Iron Jaws and the Black Mage's single-target Thunder are skipped on an enemy that falls before they beat the attack they replace, and are renewed on the last GCD that loses no tick. Black Mage now spreads Thunder over enemies that stand apart, like every other job.
+- **No ability waits for one RSR never presses.** With "Burst automatically" off, or an action switched off, Sidewinder, Blast Arrow, Jump, High Jump, Dragonfire Dive, Blasting Zone, Bow Shock, Circle of Scorn, Expiacion, Senei and Guren used to stay unused for the whole fight.
+- **"Burst automatically" off now holds every job's burst.** No Mercy, Fight or Flight, Inner Release, Berserk and Presence of Mind went off anyway.

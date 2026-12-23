@@ -428,7 +428,7 @@ public sealed partial class WHM_Reborn : WhiteMageRotation
 		{
 			if (!IsInHighEndDuty || !UseOpenerHighEnd || (IsInHighEndDuty && UseOpenerHighEnd && !CombatElapsedLessGCD(3)))
 			{
-				if (PresenceOfMindPvE.CanUse(out act, skipTTKCheck: IsInHighEndDuty))
+				if (IsBurst && PresenceOfMindPvE.CanUse(out act, skipTTKCheck: IsInHighEndDuty))
 				{
 					return true;
 				}

@@ -183,7 +183,7 @@ public sealed partial class SAM_Reborn : SamuraiRotation
 				return true;
 			}
 
-			if (IkishotenPvE.Cooldown.IsCoolingDown && Kenki >= 25)
+			if (!WaitsFor(IkishotenPvE) && Kenki >= HissatsuGurenPvE.Action.PrimaryCostValue)
 			{
 				if (HissatsuGurenPvE.CanUse(out act, skipAoeCheck: !HissatsuSeneiPvE.EnoughLevel))
 				{

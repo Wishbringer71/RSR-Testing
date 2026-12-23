@@ -307,7 +307,7 @@ public sealed partial class GNB_Reborn : GunbreakerRotation
 		}
 
 		// ST No Mercy Logic
-		if (NoMercyPvE.CanUse(out act))
+		if (IsBurst && NoMercyPvE.CanUse(out act))
 		{
 			if ((ReignOfBeastsPvE.EnoughLevel && HasBloodfest) || !BloodfestPvE.IsEnabled)
 			{
@@ -341,7 +341,7 @@ public sealed partial class GNB_Reborn : GunbreakerRotation
 		}
 
 		// AOE No Mercy Logic
-		if (NoMercyPvE.CanUse(out act))
+		if (IsBurst && NoMercyPvE.CanUse(out act))
 		{
 			if (DemonSlicePvE.CanUse(out _) && nextGCD.IsTheSameTo(false, (ActionID)DoubleDownPvE.ID))
 			{
@@ -382,7 +382,7 @@ public sealed partial class GNB_Reborn : GunbreakerRotation
 				return true;
 			}
 
-			if (!GnashingFangPvE.EnoughLevel && (HasNoMercy || !NoMercyPvE.Cooldown.WillHaveOneCharge(15)))
+			if (!GnashingFangPvE.EnoughLevel && (HasNoMercy || !WaitsFor(NoMercyPvE, inBurst: true, notWithin: 15)))
 			{
 				return true;
 			}
@@ -411,7 +411,7 @@ public sealed partial class GNB_Reborn : GunbreakerRotation
 				return true;
 			}
 
-			if (HasNoMercy && SonicBreakPvE.Cooldown.IsCoolingDown)
+			if (HasNoMercy && !WaitsFor(SonicBreakPvE))
 			{
 				return true;
 			}
@@ -422,7 +422,7 @@ public sealed partial class GNB_Reborn : GunbreakerRotation
 			return true;
 		}
 
-		if (NoMercyPvE.Cooldown.IsCoolingDown && BloodfestPvE.Cooldown.IsCoolingDown && BlastingZonePvE.CanUse(out act))
+		if (!WaitsFor(NoMercyPvE, inBurst: true) && !WaitsFor(BloodfestPvE) && BlastingZonePvE.CanUse(out act))
 		{
 			return true;
 		}

@@ -224,7 +224,7 @@ public sealed class DRG_Reborn : DragoonRotation
 			return true;
 		}
 
-		if ((BattleLitanyPvE.EnoughLevel && HasBattleLitany) || (!BattleLitanyPvE.EnoughLevel))
+		if (HasBattleLitany || !BattleLitanyPvE.EnoughLevel || !BattleLitanyPvE.IsEnabled || !IsBurst)
 		{
 			if ((DragonfireDiveMoving || (!DragonfireDiveMoving && !IsMoving)) && DragonfireDivePvE.CanUse(out act))
 			{
@@ -244,7 +244,7 @@ public sealed class DRG_Reborn : DragoonRotation
 			}
 		}
 
-		if (!HighJumpPvE.EnoughLevel && LanceChargePvE.Cooldown.IsCoolingDown)
+		if (!HighJumpPvE.EnoughLevel && !WaitsFor(LanceChargePvE, inBurst: true))
 		{
 			if (JumpPvE.CanUse(out act))
 			{
@@ -252,7 +252,7 @@ public sealed class DRG_Reborn : DragoonRotation
 			}
 		}
 
-		if (GeirskogulPvE.Cooldown.IsCoolingDown || LOTDTime > 0)
+		if (!WaitsFor(GeirskogulPvE) || LOTDTime > 0)
 		{
 			if (HighJumpPvE.CanUse(out act))
 			{

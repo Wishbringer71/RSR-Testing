@@ -134,11 +134,11 @@ public sealed partial class WAR_Reborn : WarriorRotation
 		if (!StatusHelper.PlayerWillStatusEndGCD(2, 0, true, StatusID.SurgingTempest)
 			|| !StormsEyePvE.EnoughLevel)
 		{
-			if ((InnerReleaseMoving || !IsMoving) && InnerReleasePvE.CanUse(out act))
+			if (IsBurst && (InnerReleaseMoving || !IsMoving) && InnerReleasePvE.CanUse(out act))
 			{
 				return true;
 			}
-			if ((InnerReleaseMoving || !IsMoving) && !InnerReleasePvE.Info.EnoughLevelAndQuest() && BerserkPvE.CanUse(out act))
+			if (IsBurst && (InnerReleaseMoving || !IsMoving) && !InnerReleasePvE.Info.EnoughLevelAndQuest() && BerserkPvE.CanUse(out act))
 			{
 				return true;
 			}

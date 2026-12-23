@@ -1,6 +1,6 @@
 # SAM — Abhängigkeitsmatrix
 
-Erzeugt von `.github/scripts/audit/generate_action_matrix.py` am 2026-12-22; nicht von Hand bearbeiten. Methode und Grenzen: `docs/rotation-flow/14-action-dependency-matrix.md`.
+Erzeugt von `.github/scripts/audit/generate_action_matrix.py` am 2026-12-23; nicht von Hand bearbeiten. Methode und Grenzen: `docs/rotation-flow/14-action-dependency-matrix.md`.
 
 - Basisrotation: `SamuraiRotation`
 - Rotation: `RotationSolver/Rotations/Melee/Samurai/SAM_Reborn.cs`
@@ -114,6 +114,7 @@ direkt: 43 · nur gelesen: 2 · über andere Aktion: 1
 | Hissatsu: Kyuten | Regel prüft | Ikishoten |
 | Hissatsu: Kyuten | Regel sperrt vorher | Tendo Kaeshi Setsugekka |
 | Hissatsu: Kyuten | Regel prüft | Zanshin |
+| Hissatsu: Senei | Regel prüft | Hissatsu: Guren |
 | Hissatsu: Senei | Regel prüft | Hissatsu: Shinten |
 | Hissatsu: Senei | Regel prüft | Ikishoten |
 | Hissatsu: Senei | Regel sperrt vorher | Tendo Kaeshi Setsugekka |

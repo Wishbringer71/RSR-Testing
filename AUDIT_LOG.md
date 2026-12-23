@@ -40293,6 +40293,25 @@ Schaden einstecken muss. Konzept 21, K8, *Stärkung nur, wo sie wirkt* (Z63); Ko
   Drain Touch, Lance oder Ninja-Fähigkeiten: Nach dem zweiten Burst eines Kampfes steht eine Zeile „phantom attacks: held
   for the burst“ mit der Aktion. Widerlegt, wenn sie in einem Kampf über 4 min fehlt.
 
+### A1294 · Neubewertung der Upstream-Commits, dritter Teil: DoTs von Schwarzmagier und Barde, wartende Fähigkeiten (23.12.2026)
+- *Anlass:* Funde eines Hilfsagenten zu 64413ccef und 8153eea2c; jede Stelle am Code, jede Potenz am Spielblatt
+  nachgeprüft, die Behebung selbst entworfen.
+- *Schwarzmagier:* `TryUseThunder` übersprang die Statusprüfung, damit griffen weder Planer noch DoT-Verteilung: Von zwei
+  getrennten Gegnern trug nur einer den Blitz, und er fiel auch auf Ziele mit 10 s Restleben. Jetzt entscheidet der
+  Planer mit dem Mittel der Feuer-und-Eis-Linie als Füller; jeder Blitz erkennt die ganze Familie am Ziel.
+- *Barde:* Stormbite, Caustic Bite, Windbite, Venomous Bite und Iron Jaws tragen ihre Potenzen; auf Gegner, die vor vier
+  bis fünf Ticks fallen, geht Burst Shot.
+- *Wartende Fähigkeiten:* `WaitsFor` für Barde, Dragoon, Revolverklinge, Paladin und Samurai; eine Aktion wartet nicht
+  mehr auf eine, die RSR nie drückt.
+- *Dabei gefunden:* No Mercy, Fight or Flight, Inner Release, Berserk und Presence of Mind fielen auch mit „Burst
+  automatically“ aus, gegen den Text des Schalters; sie fragen ihn jetzt.
+- Konzept 14, „Blitz: welches Ziel, wann, und wann nicht mehr“, „DoTs des Barden“, „Alle Jobs: warten auf eine Aktion, die
+  RSR nicht drückt“.
+- *Prüfgrad:* Compile, Prüfskripte, Rechnung nach den Wirktexten; im Spiel nicht beobachtet.
+- *Vorhersage:* ACT-Mitschnitt eines Barden: kein Stormbite oder Caustic Bite auf einen Gegner, der binnen 9 s fällt,
+  außer in den ersten 7,5 s eines Kampfes. Eines Schwarzmagiers mit zwei Gegnern, die mehr als 5 Yalm auseinander stehen
+  und länger als 20 s leben: beide tragen seinen Blitz. Widerlegt, wenn nicht.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

@@ -134,7 +134,7 @@ public sealed class PLD_Reborn : PaladinRotation
 			return true;
 		}
 
-		if ((HasHostilesInRange && MeleeFoF) || !MeleeFoF)
+		if (IsBurst && (HasHostilesInRange || !MeleeFoF))
 		{
 			if (!FastBladePvE.IsEnabled && FightOrFlightPvE.CanUse(out act))
 			{
@@ -345,17 +345,17 @@ public sealed class PLD_Reborn : PaladinRotation
 			return true;
 		}
 
-		if (CircleOfScornPvE.CanUse(out act, skipAoeCheck: true, skipTTKCheck: true) && FightOrFlightPvE.Cooldown.IsCoolingDown && (ImperatorPvE.EnoughLevel && ImperatorPvE.Cooldown.IsCoolingDown || !ImperatorPvE.EnoughLevel))
+		if (CircleOfScornPvE.CanUse(out act, skipAoeCheck: true, skipTTKCheck: true) && !WaitsFor(FightOrFlightPvE, inBurst: true) && !WaitsFor(ImperatorPvE, inBurst: true))
 		{
 			return true;
 		}
 
-		if (ExpiacionPvE.EnoughLevel && ExpiacionPvE.CanUse(out act, skipAoeCheck: true) && FightOrFlightPvE.Cooldown.IsCoolingDown && (ImperatorPvE.EnoughLevel && ImperatorPvE.Cooldown.IsCoolingDown || !ImperatorPvE.EnoughLevel))
+		if (ExpiacionPvE.EnoughLevel && ExpiacionPvE.CanUse(out act, skipAoeCheck: true) && !WaitsFor(FightOrFlightPvE, inBurst: true) && !WaitsFor(ImperatorPvE, inBurst: true))
 		{
 			return true;
 		}
 
-		if (!ExpiacionPvE.EnoughLevel && SpiritsWithinPvE.CanUse(out act, skipAoeCheck: true) && FightOrFlightPvE.Cooldown.IsCoolingDown && (ImperatorPvE.EnoughLevel && ImperatorPvE.Cooldown.IsCoolingDown || !ImperatorPvE.EnoughLevel))
+		if (!ExpiacionPvE.EnoughLevel && SpiritsWithinPvE.CanUse(out act, skipAoeCheck: true) && !WaitsFor(FightOrFlightPvE, inBurst: true) && !WaitsFor(ImperatorPvE, inBurst: true))
 		{
 			return true;
 		}

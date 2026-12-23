@@ -41,6 +41,7 @@ internal static class ActionTooltip
 	private const string DamageAreaText = "enemies who enter";
 	private static readonly Regex AdditionalDamageArea = new(@"Additional Effect: Creates [^.]*enemies who enter", RegexOptions.Compiled);
 	private static readonly Regex StatedDuration = new(@"Duration: (?<value>\d{1,3})s", RegexOptions.Compiled);
+	private static readonly Regex StatedDamageOverTime = new(@"(?<!Cure )Potency: (?<tick>\d[\d,]*)\s+Duration: (?<seconds>\d{1,3})s", RegexOptions.Compiled);
 	private static readonly Regex PotencyWord = new(@"[Pp]otenc", RegexOptions.Compiled);
 	private static readonly Regex ConditionalWording = new(@"\b(when|while|increase[sd]?|over time|fold|each hit|[Cc]ombo|rear|flank|front|[Bb]onus|[Cc]ure)\b", RegexOptions.Compiled);
 	private static readonly Regex StatedFixedDamage = new(@"fixed (?<value>\d[\d,]*) points of", RegexOptions.Compiled);
@@ -218,6 +219,18 @@ internal static class ActionTooltip
 	public static bool TryStatedPotency(uint actionId, out float potency)
 	{
 		return TryStated(actionId, StatedPotency, out potency);
+	}
+
+	/// <summary>
+	/// The potency of each tick and the seconds of the damage over time the tooltip of <paramref name="actionId"/> states
+	/// ("Additional Effect: Poison, Potency: 20, Duration: 45s"); false when it states none.
+	/// </summary>
+	public static bool TryStatedDamageOverTime(uint actionId, out float tick, out float seconds)
+	{
+		seconds = 0f;
+		var match = StatedDamageOverTime.Match(Text(actionId));
+		return float.TryParse(match.Groups["tick"].Value.Replace(",", string.Empty), NumberStyles.Float, CultureInfo.InvariantCulture, out tick)
+			&& float.TryParse(match.Groups["seconds"].Value, NumberStyles.Float, CultureInfo.InvariantCulture, out seconds);
 	}
 
 	/// <summary>

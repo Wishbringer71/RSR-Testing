@@ -3449,6 +3449,76 @@
    "status": "exception",
    "loop": "A1291",
    "reason": "The middle of a rectangle; geometry, not a tunable."
+  },
+  {
+   "file": "RotationSolver/Rotations/Magical/BlackMage/BlackMageRotation.Thunder.cs",
+   "code": "const float SameElement = 1.8f;",
+   "values": [
+    "1.8"
+   ],
+   "status": "exception",
+   "loop": "A1294",
+   "reason": "Trait Aspect Mastery III (fire potency +80 % under Astral Fire III; official job guide, 23.12.2026). The trait text is in no sheet the plugin reads yet; the figure only prices the GCD a Thunder displaces."
+  },
+  {
+   "file": "RotationSolver/Rotations/Magical/BlackMage/BlackMageRotation.Thunder.cs",
+   "code": "const float OtherElement = 0.7f;",
+   "values": [
+    "0.7"
+   ],
+   "status": "exception",
+   "loop": "A1294",
+   "reason": "Trait Aspect Mastery III (opposite element potency -30 %; official job guide, 23.12.2026), as the line above it."
+  },
+  {
+   "file": "RotationSolver/Rotations/Magical/BlackMage/BlackMageRotation.Thunder.cs",
+   "code": "const int FireIvs = 6;",
+   "values": [
+    "6"
+   ],
+   "status": "exception",
+   "loop": "A1294",
+   "reason": "Six Astral Souls fill the gauge Flare Star asks for, one per Fire IV (effect texts); the length of the standard fire phase."
+  },
+  {
+   "file": "RotationSolver/Rotations/Magical/BlackMage/BlackMageRotation.Thunder.cs",
+   "code": "return ((FireIvs * fireIv * SameElement) + ((fireIii + blizzardIii) * OtherElement) + blizzardIv) / (FireIvs + 3);",
+   "values": [
+    "3"
+   ],
+   "status": "exception",
+   "loop": "A1294",
+   "reason": "The count of the three other spells in the same sum (Fire III, Blizzard III, Blizzard IV)."
+  },
+  {
+   "file": "RotationSolver/Rotations/Ranged/Bard/BRD_Reborn.cs",
+   "code": "if (!WaitsFor(BattleVoicePvE, inBurst: true, notWithin: 10)",
+   "values": [
+    "10"
+   ],
+   "status": "exception",
+   "loop": "A1294",
+   "reason": "Upstream's figure, moved with its line: Sidewinder (60 s recast) waits at most ten seconds for the two-minute buffs, which costs no use in a fight and puts it under them."
+  },
+  {
+   "file": "RotationSolver/Rotations/Ranged/Bard/BRD_Reborn.cs",
+   "code": "&& !WaitsFor(RadiantFinalePvE, inBurst: true, notWithin: 10)",
+   "values": [
+    "10"
+   ],
+   "status": "exception",
+   "loop": "A1294",
+   "reason": "As for Battle Voice in the line above it."
+  },
+  {
+   "file": "RotationSolver/Rotations/Tank/Gunbreaker/GNB_Reborn.cs",
+   "code": "if (!GnashingFangPvE.EnoughLevel && (HasNoMercy || !WaitsFor(NoMercyPvE, inBurst: true, notWithin: 15)))",
+   "values": [
+    "15"
+   ],
+   "status": "exception",
+   "loop": "A1294",
+   "reason": "Upstream's figure, moved with its line: half the 30 s recast of Danger Zone, so that waiting for No Mercy (60 s) never costs one of its two uses."
   }
  ]
 }

@@ -1637,7 +1637,10 @@ public sealed class BLM_Reborn : BlackMageRotation
 			}
 		}
 
-		if (!thunderAction.CanUse(out act, skipStatusProvideCheck: true, skipAoeCheck: useAoe))
+		// The status check chooses the target and the moment like every damage over time does; while moving and as a filler
+		// Thunder replaces nothing better, and fixed remaining times decide instead (A1294).
+		var asFiller = forMovement || forAoeFiller;
+		if (!thunderAction.CanUse(out act, skipStatusProvideCheck: asFiller, skipAoeCheck: useAoe))
 		{
 			return false;
 		}
@@ -1649,8 +1652,9 @@ public sealed class BLM_Reborn : BlackMageRotation
 			return false;
 		}
 
+		var planned = !asFiller && Service.Config.UseDotTickTiming && thunderAction.Config.ShouldCheckStatus;
 		var ttk = target.GetTTK();
-		if (!float.IsNaN(ttk) && ttk <= ThunderTtkThreshold)
+		if (!(planned && thunderAction.Setting.Dot?.FillerPotency != null) && !float.IsNaN(ttk) && ttk <= ThunderTtkThreshold)
 		{
 			act = null;
 			return false;
@@ -1676,7 +1680,7 @@ public sealed class BLM_Reborn : BlackMageRotation
 			return true;
 		}
 
-		if (target.HasStatus(true, ThunderStatuses) && !target.WillStatusEndGCD(thunderAction.Config.StatusRefreshGcdCount, 0, true, ThunderStatuses))
+		if (!planned && target.HasStatus(true, ThunderStatuses) && !target.WillStatusEndGCD(thunderAction.Config.StatusRefreshGcdCount, 0, true, ThunderStatuses))
 		{
 			act = null;
 			return false;
