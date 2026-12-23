@@ -5112,26 +5112,23 @@ party member in danger before an announced hit and no other party mitigation is 
     ein gelisteter Flächenzauber im Wirken), der eines anderen Kanals mit seiner Restzeit.
     Die Aktivierung je Ort liest RSR aus BossMods Flächenliste (`AIHints.ForbiddenZones`: Form und Aktivierung je
     Fläche, über `DalamudReflector`), sonst gilt die früheste Fläche überhaupt (`Hints.ForbiddenZonesNextActivation`).
-  - *Waffengang hält in Gefahr*, solange sein Arms Up ein anderes Mitglied in der kritischen Klasse deckt, ein
-    Gruppentreffer aussteht (`DataCenter.AreaHitPending`), du selbst nicht in ihr stehst und weder Heiliger Quell noch
-    Reflexion bereit ist; mit einer von beiden geht der Paladin, und RSRs Flächenabwehr setzt sie für den Treffer
-    (Konzept 09, „Reflexion und Gruppenwerkzeug wechseln sich über eine Folge von Raidwides ab“). Arms Up (Status 1176,
-    15 % weniger Schaden) liegt nach dem Ende des Kanals rund 5 s weiter auf jedem Mitglied, das im Kegel stand (Konzept
-    14, „Wo Angriff die Abwehr beendet: die Kanäle“). Landet der Gruppentreffer in dieser Zeit nach dem Schritt,
-    verliert die Gruppe durch das Gehen nichts, und die Regel hält den Paladin ohne Ertrag in der Fläche. Die
-    Ersatzminderungen sind nicht gleichwertig: Heiliger Quell ist eine Barriere von 10 % der maximalen LP des Paladins
-    auf jedem Mitglied in 30 Yalm, dazu eine Heilung von 400 Potenz; Reflexion mindert den Schaden der Gegner im Umkreis
-    von 5 Yalm um den Paladin um 10 % und trägt nur, wenn der wirkende Gegner dort steht (Wirktexte 3540 und 7535,
-    xivapi, 17.12.2026).
-    *Offen, mit Preis* (TODO, „Waffengang in Gefahr: Arms Up nach dem Abbruch, Band der 15 %, Reflexion als Ersatz“):
-    Konstruktion – in Gefahr freigeben, sobald der Gruppentreffer vor dem Ablauf des liegenden Arms Up landet (Restdauer
-    am Status des Mitglieds gelesen); landet er danach, halten nur, wenn der gemessene Anteil des angekündigten Treffers
-    (Flächentabelle) das gedeckte Mitglied ohne die 15 % tötet und mit ihnen nicht, für einen ungemessenen Treffer nach
-    der Wahrscheinlichkeit; Reflexion nur als Ersatz, wenn der Wirker nach dem Schritt in 5 Yalm steht. Preis bis dahin:
-    Der Paladin nimmt eine Fläche, deren Schaden das Konzept nicht kennt, auch dort, wo die Gruppe durch sein Bleiben
-    nichts gewinnt – der Treffer landet im liegenden Arms Up, oder er liegt außerhalb des Bands, in dem die 15 % ein
-    Leben retten („Warum diese Regel“, *Schutzkanal gegen Tank*); geht er mit nur Reflexion bereit, bleibt ein Mitglied
-    ohne Minderung, wenn der Wirker fern steht.
+  - *Waffengang hält in Gefahr* nur, wenn das Bleiben ein Leben rettet (A1392): Ein Gruppentreffer steht aus
+    (`DataCenter.AreaHitPending`), du selbst stehst nicht in der kritischen Klasse, kein Ersatz ist bereit, und für ein
+    anderes Mitglied der kritischen Klasse mit Arms Up gilt beides:
+    - *Der Treffer landet nach dem liegenden Arms Up.* Arms Up (Status 1176, 15 % weniger Schaden) bleibt nach einem Schritt
+      liegen, bis es abläuft; RSR liest die Restzeit am Mitglied. Gemessen an 64 Waffengängen in 30 Mitschnitten: Er
+      liegt mit dem Druck auf der Gruppe, dauert 5,0 s und wird alle 3 s erneuert, auch wenn der Kanal nach 0,2 s endete.
+      Landet der Treffer in dieser Restzeit, verliert die Gruppe durch das Gehen nichts.
+    - *Die 15 % entscheiden über sein Leben.* Ist der Treffer gemessen (Flächentabelle, in dieser Spielversion bestätigt),
+      hält der Paladin nur, wenn das Mitglied ohne Arms Up stirbt und mit ihm überlebt, Barriere eingerechnet. Einen
+      ungemessenen Treffer hält er wie einen, der entscheidet.
+  - *Ersatz:* Heiliger Quell, sobald er bereit ist: eine Barriere von 10 % der maximalen LP des Paladins auf jedem
+    Mitglied in 30 Yalm, dazu eine Heilung von 400 Potenz. Reflexion (10 % weniger Schaden der Gegner in 5 Yalm um den Paladin; Wirktexte
+    3540 und 7535, xivapi, 17.12.2026) nur, wenn vom Ziel der KI aus – ohne bekanntes Ziel von deinem Ort – ein Gegner in dieser Reichweite steht.
+    Mit einem Ersatz geht der Paladin, und RSRs Flächenabwehr setzt ihn für den Treffer (Konzept 09, „Reflexion und
+    Gruppenwerkzeug wechseln sich über eine Folge von Raidwides ab“).
+  - *Preis:* Ist die Flächentabelle zu klein, geht der Paladin, und das Mitglied stirbt an einem Treffer, den die 15 %
+    abgewendet hätten. Heilt jemand das Mitglied bis zum Treffer, blieb er umsonst in der Fläche.
   - *Numinosum und Tanzimprovisation* halten so nicht. Die Minderung des Numinosums (Status 849, 10 s) vergibt das
     Wirken einmal, und sie bleibt nach dem Abbruch (Konzept 14, „Wo Angriff die Abwehr beendet: die Kanäle“); der Kanal
     erneuert danach nur das Regen im Ring. Was das Regen nach dem Gang nicht mehr heilt, heilt RSRs Heilung nach den LP.
@@ -5156,10 +5153,9 @@ party member in danger before an announced hit and no other party mitigation is 
   oder ein Ring mit Innenradius aus dem Omen (Konzept 13, „Wen die Form erreicht, aus den Spieldaten“, A731), nicht auf
   dich gezielt, die dich erreicht und ein lebendes Mitglied auslässt – dem entgeht ein Schritt; ein Zauber, der alle
   erreicht, ist ein Raidwide, und vor ihm beginnt Waffengang gerade. Waffengang für einen Raidwide in 3 s beginnt also
-  auch, wenn unter dem Paladin eine Fläche in 8 s folgt. Vor einer Fläche unter ihm, die vor dem Raidwide landet,
-  beginnt er nicht, obwohl Drücken und Gehen die Minderung über das liegende Arms Up gäbe, wenn der Raidwide in dessen
-  Dauer nach dem Druck landet (offen, TODO
-  „Waffengang in Gefahr: Arms Up nach dem Abbruch, Band der 15 %, Reflexion als Ersatz“). Numinosum beginnt immer: Seine
+  auch, wenn unter dem Paladin eine Fläche in 8 s folgt. Landet der Raidwide binnen 5 s nach dem Druck, beginnt er immer (A1392):
+  Arms Up liegt mit dem Druck und deckt ihn, auch wenn der Paladin sofort aus einer Fläche geht. Landet er später, beginnt
+  Waffengang vor einer Fläche unter ihm nicht, denn der Schritt nähme die Minderung vorher weg. Numinosum beginnt immer: Seine
   Minderung bleibt nach dem Abbruch.
 - *Zauberbeginn:* Keinen Zauber über BossMods Wurfzeitgrenze (A649); passt kein Zauber des Jobs, gilt „kein Zauber
   startbar" für C6 (A650).
@@ -5347,20 +5343,16 @@ auf unsicherem Boden.
   (klassische KI) gibt sie frei, wie „Kanäle“ (*Mit gehender KI*) es beschreibt. Der Kanal verliert dann die Zeit bis
   zur Fläche – der Preis dafür, dass RSR BossMods echten Weg nicht kennt. Ohne gehende KI gibt sie frei wie im Zauber.
 - *Schutzkanal gegen Tank:* Bleibt der Tank in der Fläche, nimmt er den Treffer. Geht er, verliert die Gruppe die
-  Minderung nur für einen Treffer, der nach dem Ablauf des liegenden Arms Up landet (rund 5 s nach dem Schritt,
-  „Kanäle“). Die Lösung nimmt beides mit: Hat der Paladin eine andere Gruppenminderung bereit (Heiliger Quell,
+  Minderung nur für einen Treffer, der nach dem Ablauf des liegenden Arms Up landet („Kanäle“). Die Lösung nimmt beides mit: Hat der Paladin eine andere Gruppenminderung bereit (Heiliger Quell,
   Reflexion), geht er, und RSRs Flächenabwehr setzt sie für denselben Treffer. Nur ohne Ersatz entscheidet seine Regel
   „Sicherheit der Gruppe geht vor, gewichtet mit der Wahrscheinlichkeit" zur Laufzeit: Halten nur, wo die Minderung ein
-  Leben schützt (ein gedecktes Mitglied in der kritischen Klasse, Gruppentreffer angekündigt) und der Tank nicht selbst
+  Leben rettet (ein gedecktes Mitglied in der kritischen Klasse, das ohne die 15 % stirbt und mit ihnen nicht) und der Tank nicht selbst
   in Not ist. Beispiel: Paladin mit Waffengang für einen Raidwide in 4 s, eine Fläche unter ihm in 2 s, hinter ihm ein
-  Heiler mit 25 % LP und Arms Up. Ist Heiliger Quell bereit, geht er, und der Schild liegt vor dem Raidwide auf dem
-  Heiler; sind beide verbraucht, bleibt er und nimmt die Fläche. Dass der Heiler dadurch überlebt, folgt aus der
-  Bedingung nicht: Mit h LP überlebt er ohne Waffengang einen Treffer D < h, mit ihm D < h/0,85 ≈ 1,18·h. Die 15 %
-  retten ihn nur im Band h ≤ D < 1,18·h, bei 25 % LP also bei einem Treffer zwischen 25 % und 29,4 % seiner maximalen
-  LP; darüber stirbt er trotzdem, darunter überlebte er ohnehin. Die kritische Klasse des Mitglieds misst dieses Band
-  nicht. Im Beispiel landet der Raidwide zudem 2 s nach dem Schritt, in der Dauer des liegenden Arms Up: Gehen kostete
-  die Gruppe nichts. Steht niemand gefährdet im Kegel, geht er. Die Konstruktion für beide Lücken steht unter „Kanäle“
-  (*Waffengang hält in Gefahr*).
+  Heiler mit 25 % LP und Arms Up. Geht er nach 2 s, liegt Arms Up noch 2 bis 5 s, und der Raidwide 2 s später trifft den Heiler
+  gemindert: Er geht. Kommt der Raidwide erst 6 s nach der Fläche, trägt es nicht mehr. Dann entscheidet das Band: Mit h LP überlebt
+  der Heiler ohne Waffengang einen Treffer D < h, mit ihm D < h/0,85 ≈ 1,18·h. Bei 25 % LP rettet Waffengang ihn also
+  nur vor einem Treffer zwischen 25 % und 29,4 % seiner maximalen LP; darüber stirbt er trotzdem, darunter überlebt er
+  ohnehin. Nur in diesem Band, oder bei ungemessenem Treffer, bleibt der Paladin und nimmt die Fläche.
 - *Heilkanäle und Meditieren:* Die Gründe stehen bei der Regel je Kanal („Kanäle“).
 - *Die übrigen Kanäle ab Werk an:* Wer einen Kanal laufen lässt, will dort stehen, denn ein Schritt beendet ihn; die Sperre
   nimmt der KI das Nachrücken, gibt bei Gefahr frei und bei der Löse-Taste. Hält RSR keine weitere Aktion zurück, endet der
@@ -5459,8 +5451,8 @@ stehen blieb, widerlegt sie nicht, weil die Freigabe niemanden zum Gehen zwingt.
 **Tragende Annahmen**
 - Die Sperre des Spiels hält auch BossMods Gehen an (Schluss aus `MovementOverride`, nicht gemessen). Prüft: die
   Spurzeile je Episode; hält sie die KI nicht, beginnt RSR keinen Kanal mehr, den die KI sofort bräche.
-- Arms Up liegt nach dem Abbruch rund 5 s (The Balance, Wiki; das Spielblatt nennt keine Dauer). Prüft: nichts Eigenes;
-  offen im TODO „Waffengang in Gefahr: Arms Up nach dem Abbruch, Band der 15 %, Reflexion als Ersatz“.
+- Arms Up dauert 5,0 s ab jeder Erneuerung (529 Meldungen in 30 Mitschnitten; das Spielblatt nennt keine Dauer). Für das
+  Halten liest RSR die Restzeit am Mitglied; nur der Kanalbeginn stützt sich auf den Wert.
 - Deine gemessenen Vorläufe trennen ein Gehen wegen einer Mechanik hinreichend vom Zufall [Schätzung]. Prüft: die
   *Vorhersage* des Zauberbeginns.
 - Ein Sofort-GCD kostet im Mittel die Hälfte eines GCD gegen den Zauber (Mitte zwischen den Grenzen, nicht gemessen).

@@ -4194,6 +4194,16 @@
    "status": "exception",
    "loop": "A1383",
    "reason": "Two members: the smallest number that tells an area hit from one member hit alone, as in NoteReachedOthers - no threshold of strength, a count of the kind of hit."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/MovementLock.cs",
+   "code": "private const float ArmsUpSeconds = 5f;",
+   "values": [
+    "5"
+   ],
+   "status": "exception",
+   "loop": "A1392",
+   "reason": "Duration of Arms Up measured in 30 logs: 5.0 s in all 529 readings; no sheet of the game names it."
   }
  ]
 }

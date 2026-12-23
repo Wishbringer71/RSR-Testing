@@ -183,6 +183,7 @@ two misses in a row.
 - **Tank swaps also react to a resistance down from a tankbuster.** Some bosses mark the swap with a lowered resistance instead of a Vulnerability Up. RSR kept the enemy on the tank who carried it, and could pass it to a co-tank who carried it too. It now counts like a vulnerability once a tankbuster has laid it in the current area.
 - **Tankbuster markers are learned per boss.** Bosses of one dungeon often share the same marker, and the tank prepared for the previous boss's hit: its size and its timing. Each boss now keeps its own entry.
 - **The ranged attack on an enemy hitting the healer needs your stance.** Without it, a second tank kept throwing at that enemy for up to twelve GCDs and never pulled it off.
+- **Paladin: Passage of Arms protects the party even when you have to walk.** Its mitigation lies on the party for five seconds from the press on, so RSR now starts it for a raidwide in that time even if you stand in an area. With "Lock movement while casting", it holds you in danger only when that decides whether a member survives.
 
 ## Beastmaster (The Masked Crucible)
 

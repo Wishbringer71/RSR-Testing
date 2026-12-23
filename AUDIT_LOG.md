@@ -41505,6 +41505,13 @@ In den letzten Sekunden jedes gegnerischen Zaubers sprangen die Einzelzielangrif
 - *Preis:* Flächenschaden zählt mehrfach, der Wirker gilt dann zu oft als erreichbar, wie vorher.
 - *Prüfgrad:* statisch, Compile; im Spiel nicht beobachtet.
 
+In einer Fläche hielt die Bewegungssperre den Paladin für einen Gruppentreffer im Kanal, auch wo die Gruppe durch sein Bleiben nichts gewann, und Waffengang begann nicht, wenn vor dem Raidwide eine Fläche unter ihm lag.
+- *Gemessen (30 Mitschnitte, 64 Waffengänge):* Arms Up liegt mit dem Druck auf der Gruppe und dauert 5,0 s (529 Meldungen), alle 3 s erneuert, auch wenn der Kanal nach 0,2 s endete.
+- *Gebaut:* Halten nur, wenn der Treffer nach der Restzeit von Arms Up landet und, wo er gemessen ist, die 15 % über das Leben des Mitglieds entscheiden (`MitigationDecidesLife`). Reflexion gilt nur als Ersatz, wenn am Ziel der KI ein Gegner in ihrer Reichweite steht. Landet der Raidwide binnen 5 s, beginnt Waffengang immer.
+- *Preis:* Ist die Flächentabelle zu klein, geht der Paladin, und die 15 % fehlen.
+- *Umfang:* Das Halten wirkt nur mit „Lock movement while casting“ (ab Werk aus); der Beginn gilt immer.
+- *Prüfgrad:* Messung, Compile; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

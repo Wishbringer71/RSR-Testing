@@ -1025,6 +1025,28 @@ internal static partial class DataCenter
 		return true;
 	}
 
+	/// <summary>
+	/// Whether <paramref name="mitigation"/> decides over <paramref name="member"/>'s life at the area hit
+	/// <paramref name="caster"/> announces, landing in <paramref name="landsIn"/> seconds when what stands of it now has run
+	/// out: he dies without it and lives with it, his barrier counted (concept 03, "Kanäle", A1392). True for a hit not
+	/// measured unmitigated, or not in this game version.
+	/// </summary>
+	internal static bool MitigationDecidesLife(IBattleChara caster, IBattleChara member, StatusID mitigation, float landsIn)
+	{
+		var actionId = caster.CastActionId;
+		if (!OtherConfiguration.HostileCastingAreaPotential.TryGetValue(actionId, out var unmitigated)
+			|| !OtherConfiguration.AreaPotentialUnmitigated.ContainsKey(actionId) || !OtherConfiguration.AreaShareConfirmed(actionId)
+			|| member.MaxHp == 0 || !DefensiveValues.TryStatus((uint)mitigation, out var value))
+		{
+			return true;
+		}
+
+		var attackType = Service.GetSheet<Action>().GetRowOrDefault(actionId)?.AttackType.RowId ?? 0u;
+		var hit = unmitigated * TankbusterTable.MitigationFactor(actionId, member, caster, landsIn);
+		var holds = (member.CurrentHp / (float)member.MaxHp) + TankbusterForecast.BarrierAt(member, landsIn, member.MaxHp);
+		return hit >= holds && hit * (1f - value.SelfAgainst(attackType)) < holds;
+	}
+
 	// Seconds until the last hit of the cast: a series hits for its learned span after the cast lands, and only what stands
 	// until then counts (A460).
 	private static float AreaHitHorizon(uint actionId, IBattleChara? caster)

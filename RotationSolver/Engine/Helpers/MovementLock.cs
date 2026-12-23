@@ -22,6 +22,10 @@ internal static class MovementLock
 	internal readonly record struct Channel(ActionID Action, StatusID Self, StatusID? Party, ActionID[] Replacements,
 		bool PauseFiller, bool OutlastsBreak, Func<bool> Ticked);
 
+	// How long Arms Up lies on the party from the press on, also when the channel ends at once: 5.0 s in all 529 readings
+	// of 30 logs, renewed every 3 s while the channel runs. The game's sheets name no duration.
+	private const float ArmsUpSeconds = 5f;
+
 	/// <summary>
 	/// The channels of the jobs in play whose effect text says "Effect ends upon using another action or moving"
 	/// (ActionTransient, xivapi v2, 07.11.2026); <c>check_channel_locks.py</c> holds the list against the game data.
@@ -99,6 +103,12 @@ internal static class MovementLock
 			}
 
 			if (channel.OutlastsBreak)
+			{
+				return false;
+			}
+
+			// The party's mitigation is on with the press and covers a hit within its own time even if the player walks at once.
+			if (channel.Party is not null && AnnouncedPartyHitIn(out _) <= ArmsUpSeconds)
 			{
 				return false;
 			}
@@ -194,9 +204,8 @@ internal static class MovementLock
 	/// <summary>
 	/// Whether the lock lets go during a channel. The player's own key in danger always does. Without BossMod's AI walking,
 	/// any danger before the channel ends does - then nobody moves but by hand. With it, only once walking becomes
-	/// necessary (<see cref="AiMustMove"/>); and Passage of Arms holds on while its Arms Up covers a member in the critical
-	/// class before an announced party hit, the player is not in it, and no other party mitigation of the job is ready -
-	/// the party's safety first, weighed by what is at stake (CLAUDE.md, "Spielweise"). Meditate holds only against the AI.
+	/// necessary (<see cref="AiMustMove"/>); and Passage of Arms holds on while its Arms Up decides over the life of a member
+	/// in the critical class at an announced party hit (<see cref="HoldsForParty"/>). Meditate holds only against the AI.
 	/// </summary>
 	internal static bool ChannelYields(in Channel channel, float left, out string reason)
 	{
@@ -222,24 +231,36 @@ internal static class MovementLock
 	// How long a channel still has to stand to pay off: a party mitigation up to the announced party hit it is for, the
 	// rest for what remains of them.
 	private static float PurposeLeft(in Channel channel, float left)
-		=> channel.Party is not null ? Math.Min(left, AnnouncedPartyHitIn()) : left;
+		=> channel.Party is not null ? Math.Min(left, AnnouncedPartyHitIn(out _)) : left;
 
 	// Seconds until the next announced hit on the party: BossMod's raidwide, or a listed area cast under way - a helper's
-	// too (A750).
-	private static float AnnouncedPartyHitIn()
+	// too (A750). The caster is that of the first such cast unless BossMod names a raidwide more than a GCD before it.
+	private static float AnnouncedPartyHitIn(out IBattleChara? caster)
 	{
-		var earliest = Service.Config.UseBmrTimeline && DataCenter.BMRNextRaidwideIn > 0f ? DataCenter.BMRNextRaidwideIn : float.MaxValue;
+		caster = null;
+		var raidwide = Service.Config.UseBmrTimeline && DataCenter.BMRNextRaidwideIn > 0f ? DataCenter.BMRNextRaidwideIn : float.MaxValue;
+		var cast = float.MaxValue;
 		var hostiles = DataCenter.AreaCasters;
 		for (var i = 0; hostiles != null && i < hostiles.Count; i++)
 		{
 			var h = hostiles[i];
 			if (h != null && h.IsCasting && OtherConfiguration.HostileCastingArea.Contains(h.CastActionId))
 			{
-				earliest = Math.Min(earliest, Math.Max(0f, h.TotalCastTime - h.CurrentCastTime));
+				var lands = Math.Max(0f, h.TotalCastTime - h.CurrentCastTime);
+				if (lands < cast)
+				{
+					cast = lands;
+					caster = h;
+				}
 			}
 		}
 
-		return earliest;
+		if (raidwide < cast - DataCenter.DefaultGCDTotal)
+		{
+			caster = null;
+		}
+
+		return Math.Min(raidwide, cast);
 	}
 
 	// Meditate fills a pause in which the Samurai walks to where the fight goes on: it holds only against BossMod's AI, and
@@ -327,6 +348,9 @@ internal static class MovementLock
 		return MathF.Sqrt((dx * dx) + (dz * dz)) / DataCenter.BMRPlayerSpeed;
 	}
 
+	// Whether staying in danger saves a member's life (A1392): he is in the critical class, the hit lands after the mitigation
+	// that stays on him for a while anyway, and - where the hit is measured - he dies without it and lives with it. Not while
+	// the player is in the critical class himself, nor while another party mitigation of the job answers the same hit.
 	private static bool HoldsForParty(in Channel channel)
 	{
 		var player = Player.Object;
@@ -337,16 +361,42 @@ internal static class MovementLock
 
 		foreach (var replacement in channel.Replacements)
 		{
-			if (ReadyNow(replacement))
+			if (ReadyNow(replacement) && (replacement != ActionID.ReprisalPvE || EnemyInReachAtGoal(replacement)))
 			{
 				return false;
 			}
 		}
 
+		var landsIn = AnnouncedPartyHitIn(out var caster);
 		foreach (var member in DataCenter.PartyMembers)
 		{
 			if (member != null && member.GameObjectId != player.GameObjectId && !member.IsDead
-				&& member.HasStatus(true, party) && member.IsInCriticalClass())
+				&& member.HasStatus(true, party) && member.IsInCriticalClass() && member.StatusTime(true, party) < landsIn
+				&& (caster == null || DataCenter.MitigationDecidesLife(caster, member, party, landsIn)))
+			{
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	// Whether an enemy stands in the action's reach around the place BossMod's AI walks to, else around the player.
+	private static bool EnemyInReachAtGoal(ActionID action)
+	{
+		var player = Player.Object;
+		if (player == null)
+		{
+			return false;
+		}
+
+		var goal = DataCenter.BMRNaviTargetPos ?? player.Position;
+		var reach = Service.GetSheet<Lumina.Excel.Sheets.Action>().GetRowOrDefault((uint)action)?.EffectRange ?? 0;
+		foreach (var hostile in DataCenter.AllHostileTargets)
+		{
+			var dx = hostile.Position.X - goal.X;
+			var dz = hostile.Position.Z - goal.Z;
+			if (MathF.Sqrt((dx * dx) + (dz * dz)) - hostile.HitboxRadius <= reach)
 			{
 				return true;
 			}

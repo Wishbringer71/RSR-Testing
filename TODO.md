@@ -310,13 +310,6 @@ mit RSR später, ohne belegten Grund für die Grenze. Nächster Schritt: Verhalt
 
 Vor der ersten Antwort auf eine Sofortaktion im Gebiet rechnet die Webregel mit 0,5 s statt der üblichen 0,6 s; eine Fähigkeit in dieser Lücke verschiebt den GCD um bis zu 0,1 s plus Rest, höchstens einmal je Gebiet (vor allem Magier nach einem gewirkten Opener). Nächster Schritt: Loop zum Fenster des vorigen Gebiets bis zur ersten Messung. Konzept 03, „Weben, Animationssperre und Latenz“.
 
-### Waffengang in Gefahr: Arms Up nach dem Abbruch, Band der 15 %, Reflexion als Ersatz · N
-
-Arms Up bleibt nach dem Ende des Kanals rund 5 s liegen; trotzdem hält die Sperre den Paladin in einer Fläche für einen
-Gruppentreffer, der in dieser Zeit landet, und die 15 % retten das gedeckte Mitglied nur in einem schmalen Band.
-Reflexion gilt als Ersatz, obwohl sie nur 10 % und nur bei Gegnern in 5 Yalm mindert. Nächster Schritt: Loop zur
-Konstruktion im Konzept. Konzept 03, „Bewegungssperre beim Wirken und die KI von BossMod“.
-
 ### Tanzimprovisation in Gefahr: Improvised Finish vor dem Schritt · N
 
 Gibt die Sperre den Tänzer in Gefahr frei, beendet der Schritt die Improvisation, und die Gruppe verliert die Barriere
