@@ -197,16 +197,6 @@ anderen Gegner oder ein Gruppenmitglied angewählt, richten sich Ressourcen und 
 Schritt: je Rotation im Loop, ob die Stelle das Ziel der Aktion meint. Konzept 03, „Eine Abklingzeit wartet auf einen
 Buff nur, wo das keinen Einsatz kostet“.
 
-### Restzeit-Sperren: korrigierte oder unkorrigierte Restzeit der Gruppe · N
-
-Die Sperren „lebt länger als“ (Restzeit-Sperre jeder Aktion, Doton, Flamethrower, das Halten der Äxte) lesen die
-unkorrigierte Restzeit der Gruppe; außerhalb des Crucible liegt sie bei 8 bis 30 s im Median das 1,36- bis 1,47-Fache
-zu lang, und eine Aktion mit langer Wirkung geht noch, wenn die Gruppe vorher fällt. Im Crucible liegt sie dort näher
-als die korrigierte.
-Ort: `BaseAction.IsTimeToKillValid`, `DotonOutlived`, Flamethrower, `HoldsAxesForFinisher`.
-Nächster Schritt: Loop je Sperre über alle Inhalte (Wirkung einer zu frühen und einer zu späten Sperre), dann Code.
-Konzept 03, „Die korrigierte Restzeit der Gruppe“.
-
 ## Offene Arbeit
 
 ### Flächenheilung neben Irdischem Stern oder Makrokosmos des anderen Heilers · N

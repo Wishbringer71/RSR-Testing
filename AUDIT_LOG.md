@@ -40954,6 +40954,20 @@ in keiner Sprache eingepflegt.
 - *Prüfgrad:* Modell mit Selbsttest (die kritische Klasse hebt die Rückhaltung nur mit dem Netz auf); Heiler und Schaden sind
   Annahmen.
 
+### A1333 · Restzeit-Sperren „lebt länger als“: Die unkorrigierte Restzeit der Gruppe bleibt (23.12.2026)
+
+- *Frage:* Die Sperren (Restzeit-Sperre jeder Aktion, Doton, Flamethrower, Halten der Äxte) lesen die Restzeit der Gruppe
+  ohne Korrekturfaktor, die außerhalb des Crucible im Median das 1,36- bis 1,47-Fache zu lang ist.
+- *Messung:* 27 Mitschnitte vom Dezember 2026, 105.546 Sekunden mit Gegnern im Kampf, 22.451 davon ohne bekanntes Ende
+  (nicht gezählt). Durchgespielt, wie viele Sekunden Wirkung auf lebende Gegner fallen. Außerhalb des Crucible korrigiert
+  gegen unkorrigiert +0,5 % (120 s Abklingzeit, die 95-%-Spanne schließt 0 ein), −0,1 % (60 s), −1,8 bis −2,6 % (20 bis
+  30 s); im Crucible −0,6 bis −7,1 %. Doton gegen Katon: mit der unkorrigierten immer mehr Potenz.
+- *Ursache:* Eine zu kurze Restzeit hält die bereite Aktion lange auf einem lebenden Rudel zurück; das kostet mehr als der
+  Rest der Wirkung, der nach einem Fall verloren geht.
+- *Entscheidung:* Kein Code geändert. Verworfen: die korrigierte für alle Sperren; nur für lange Abklingzeiten (Gewinn nicht
+  gesichert); das geometrische Mittel beider (außerhalb des Crucible höchstens +0,4 %, im Crucible bis −3,5 %).
+- *Prüfgrad:* Modell an Mitschnitten; alle Gegner des Rudels gelten als getroffen.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

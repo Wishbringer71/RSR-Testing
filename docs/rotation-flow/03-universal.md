@@ -6792,10 +6792,27 @@ Treffer, den schwächeren Anfang –, während der Schaden am Ende in großen Tr
     solange du vorher fielest (Konzept 01, BST, „Entlastung“); die Bereitschaft der Unverwundbarkeit; `IsLongerThan`
     mit der Heilsperre am Kampfende. Ebenso Schlussstich vor dem Fall der Gruppe (A624): Er vergleicht mit Abklingzeiten
     von mehreren zehn Sekunden, und eine zu kurze Restzeit ließe dich dort ohne Begleiter und seine Deckung kämpfen.
-  - *Die Sperren „lebt länger als“* (die Restzeit-Sperre jeder Aktion, Doton, Flamethrower, das Halten der Äxte) bleiben
-    bei der unkorrigierten, bis ihr eigener Loop entschieden hat: Über 8 bis 30 s wirklicher Restzeit liegt im Crucible
-    die unkorrigierte näher (Median 1,07 bis 1,10 gegen 0,71), in den übrigen Inhalten die korrigierte (0,92 bis 0,96
-    gegen 1,36 bis 1,47). TODO „Restzeit-Sperren: korrigierte oder unkorrigierte Restzeit der Gruppe“.
+  - *Die Sperren „lebt länger als“* (die Restzeit-Sperre jeder Aktion, Doton, Flamethrower, das Halten der Äxte) lesen
+    die unkorrigierte. Außerhalb des Crucible trifft die korrigierte bei 8 bis 30 s im Median zwar genauer (0,92 bis 0,96
+    gegen 1,36 bis 1,47; im Crucible umgekehrt 0,71 gegen 1,07 bis 1,10), aber nicht der Median entscheidet, sondern was
+    ein Irrtum kostet: Eine zu lange Restzeit verliert den Rest der Wirkung nach dem Fall, eine zu kurze hält eine bereite
+    Aktion über mehrere Sekunden auf einem Rudel zurück, das noch lange lebt, und die korrigierte streut stärker nach
+    unten. Durchgespielt an 27 Mitschnitten vom Dezember 2026 (die Aktion geht, sobald sie bereit ist und die Sperre sie
+    lässt; gezählt sind die Sekunden ihrer Wirkung auf lebende Gegner; 95-%-Spanne über die Gebiete), korrigiert gegen
+    unkorrigiert:
+
+    | Schwelle / Wirkung / Abklingzeit | außerhalb des Crucible | im Crucible |
+    |---|---|---|
+    | 10 / 20 / 120 s | +0,5 % (−0,1 bis +1,2) | −0,6 % (−1,6 bis +0,4) |
+    | 10 / 15 / 60 s | −0,1 % (−0,6 bis +0,3) | −3,6 % (−5,2 bis −2,2) |
+    | 16 / 15 / 60 s | −0,1 % (−0,8 bis +0,5) | −6,4 % (−8,6 bis −4,4) |
+    | 16 / 16 / 20 s | −1,8 % (−2,6 bis −1,0) | −7,1 % (−8,4 bis −5,7) |
+    | 20 / 20 / 30 s | −2,6 % (−3,8 bis −1,5) | −6,4 % (−8,6 bis −4,5) |
+
+    Die korrigierte gewinnt nirgends gesichert und verliert bei kurzer Abklingzeit. Doton auf zwei und mehr Gegner (80
+    Potenz je Treffer über 18 s gegen Katon mit 350): Der Gewinn über Katon ist mit der unkorrigierten bei jedem
+    Gleichstand zwischen 11 und 15 s Restzeit größer (außerhalb des Crucible um 15 bis 16 %, im Crucible um 41 bis 47 %).
+    *Grenze:* 21 % der Sekunden zählen nicht, weil ein Gegner des Rudels im Mitschnitt nie auf 0 fiel (Wipe, verschwunden).
 - *Preis:* Die korrigierte streut stärker nach unten: In einem von zehn Takten bei 1 bis 8 s sagt sie weniger als die
   Hälfte der wirklichen Restzeit (10-%-Quantil 0,26 bis 0,47, die unkorrigierte 0,46 bis 0,69). Ein Endfenster öffnet
   dann früher; in drei der elf Endkämpfe mehr als einen GCD früher als nötig. Ohne Gegenstandsbonus kostet das einen
