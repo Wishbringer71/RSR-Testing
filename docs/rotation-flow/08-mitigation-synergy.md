@@ -391,11 +391,20 @@ Pictomancer und Tänzer, deren Text ohne Ausnahme gilt.
   Zaubern und im Dauerstrom eines Gruppenpulls.
 - **Einzelabwehr nur für Spieler und Tanks:** Sie wird für einen Tankbuster oder die eigene Gefahr
   geöffnet, und vieles, was sie zurückhält, wirkt nur auf den Wirkenden (Camouflage, Rampart); für einen Damage
-  Dealer in Gefahr antwortet die Heilkette. Was auch auf andere geht (Herz des Korunds, Wasserschleier,
-  Göttlicher Segen, The Blackest Night), öffnet die Schranke für ihn nicht. *Offen, mit Preis* (TODO,
-  „Einzelabwehr: Mittel für andere bei einem Damage Dealer in Klasse 1“): Konstruktion: Die Schranke der
-  Einzelabwehr öffnet solche Mittel auch für einen Damage Dealer in Klasse 1 in Reichweite; Preis: das Mittel fehlt
-  dem Tank für den nächsten Tankbuster.
+  Dealer in Gefahr antwortet die Heilkette, auch mit den Einzelmitteln, die auf andere gehen (A1372):
+  - *Heiler:* Ein Mitglied der kritischen Klasse öffnet die Einzelheilung, und darin stehen Göttlicher Segen und
+    Tetragrammaton (Weißmagier), Celestial Intersection (Astrologe), Taurochole und Haima (Weiser), Excogitation
+    (Gelehrter). Die Heilzielwahl stellt ihn nach vorn (Konzept 07). Wasserschleier bleibt der Einzelabwehr: Er mindert
+    15 % und heilt nicht, und bei wenigen LP rettet die Heilung mehr.
+  - *Tanks:* Die Hilfe folgt der Einstellung des Spielers, deren Text bindet. Urflackern geht im Heilpfad nach Gefahr,
+    Intervention nach ihrer Schwelle, The Blackest Night nur mit „Use The Blackest Night on lowest HP party member during
+    AOE scenarios“ (ab Werk aus). Herz des Korunds geht mit „Full target usage“ auch im Heilpfad auf ein Mitglied der
+    kritischen Klasse (Konzept 09, „Hilfe für das Ziel eines Tankbusters“).
+  - *Wen erst der angekündigte Flächentreffer in die kritische Klasse brächte:* Fehlen ihm LP, heilt RSR ihn vor dem
+    Treffer (`AnnouncedHitCallsForHealFirst`), beim Heiler mit denselben Mitteln. Steht er voll, nimmt der Treffer über
+    85 % und droht allen; dann antwortet die Gruppenminderung. Eine Einzelbarriere deckte einen von acht.
+  - *Ausgeschlossen:* die Schranke der Einzelabwehr für Damage Dealer zu öffnen. Sie gibt den Weg für alles frei, was sie
+    zurückhält, also auch Camouflage und Schutzwall, die ihm nichts nützen und dem Tank fehlen.
 - **Ein angekündigter Tankbuster allein ist kein Grund.** Er ist genau das Signal, das die Einzelabwehr öffnet; wiche
   die Rückhaltung ihm, wäre sie in dem Moment aufgelöst, in dem sie gefragt ist — zwei Tankbuster in Folge verlören
   beide die Streckung. Für einen gewirkten, gemessenen Tankbuster gibt es einen Anteil (Konzept 13,

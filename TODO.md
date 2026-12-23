@@ -481,14 +481,6 @@ ohne sie. Der Grund im Konzept trennt sie nicht von Weißmagier und Astrologe. O
 (`AreaDefenseStretched`). Nächster Schritt: Loop zur Konstruktion im Konzept, dann Code. Konzept 08, „Die
 Stufen“.
 
-### Einzelabwehr: Mittel für andere bei einem Damage Dealer in Klasse 1 · N
-
-Herz des Korunds, Wasserschleier, Göttlicher Segen und The Blackest Night können auf einen Damage Dealer gehen; die
-Schranke öffnet sie für ihn nicht, auch wenn er in Klasse 1 steht. Dasselbe gilt für jedes Mitglied, das erst der
-angekündigte Flächentreffer dorthin brächte: Eine Einzelbarriere auf ihn deckte ihn, wenn bis zu ihrer nächsten Ladung
-kein Tankbuster kommt. Ort: `HoldSingleDefense`, `FindAreaDanger`. Nächster Schritt: Loop zur Konstruktion im Konzept,
-dann Code. Konzept 08, „Warum die Schranke so misst“.
-
 ### Streckung: fremde Gruppenminderung anderer Familie · N
 
 Mit zwei Heilern fallen beide Heilerminderungen auf den ersten Raidwide, der zweite steht ohne sie. Ort:

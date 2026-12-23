@@ -264,6 +264,11 @@ public sealed partial class GNB_Reborn : GunbreakerRotation
 			return base.HealSingleAbility(nextGCD, out act);
 		}
 
+		if (HeartForCriticalMember(out act))
+		{
+			return true;
+		}
+
 		if (!IsLastAbility(ActionID.AuroraPvE))
 		{
 			switch (AuroraUsage)

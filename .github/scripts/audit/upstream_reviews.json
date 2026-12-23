@@ -6526,7 +6526,7 @@
       "RotationSolver/Basic/Helpers/BeirutaHealerHelper.cs"
      ],
      "goal": "Läuft ein Raidwide ein, soll das schwächste Mitglied, das kein Tank ist, zusätzlich zur Gruppenminderung eine Einzelbarriere bekommen (Divine Benison, Celestial Intersection, Protraction), damit der Treffer es nicht tötet.",
-     "fork": "Vor der Neubewertung: Die Flächenabwehr aller vier Heiler legt nur Gruppenmittel. Die Einzelbarrieren gehen auf den Angegriffenen, an der Ladungsgrenze ebenso. Welches Mitglied der angekündigte Treffer unter die Todesschwelle bringt, rechnet der Fork bereits aus, benutzt den Namen aber nur für die Spur und zum Öffnen der Gruppenmittel. Jetzt: Der Gedanke steht als eigener Punkt im TODO, weil Einzelmittel für andere heute an der Klasse des Trägers hängen.",
+     "fork": "Vor der Neubewertung: Die Flächenabwehr aller vier Heiler legt nur Gruppenmittel. Die Einzelbarrieren gehen auf den Angegriffenen, an der Ladungsgrenze ebenso. Welches Mitglied der angekündigte Treffer unter die Todesschwelle bringt, rechnet der Fork bereits aus, benutzt den Namen aber nur für die Spur und zum Öffnen der Gruppenmittel. Jetzt: Heiler decken ein gefährdetes Mitglied mit ihren Einzelmitteln über den Heilpfad; Herz des Korunds geht mit „Full target usage“ auch ohne Tankbuster auf ein Mitglied der kritischen Klasse.",
      "better": "Die Barriere landet dort, wo der Tod eintritt: Ein Damage Dealer mit wenig Leben überlebt oft erst mit dem Einzelschild, während die Gruppenminderung ihm nur einen Anteil nimmt. Divine Benison trägt 500 Potenz und kostet keinen GCD.",
      "synergy": "Upstream errät den Raidwide aus fremden Schilden und nimmt schlicht das niedrigste Mitglied. Der Fork kennt Schaden, Typ und Schutz des Treffers und kann das Mitglied benennen, das ihn sonst nicht überlebt; dieselbe Stelle gilt für alle Barrieren auf Verbündete, auch für Haima, The Blackest Night und Heart of Corundum.",
      "counter": "Für Upstreams Weg spricht, dass er heute schon ein gefährdetes Mitglied schützt, während das Wissen des Forks brachliegt. Dagegen: Ohne Gefahrenschranke nimmt er dem Tank die Barriere vor dem nächsten Tankbuster; mit der Schranke des Forks fällt dieser Einwand weg, solange kein Tankbuster ansteht.",
@@ -6535,8 +6535,8 @@
       "08 „Warum die Schranke so misst“",
       "07 „Schilde der Heiler: Divine Benison und Intersection“"
      ],
-     "verdict": "offen im TODO",
-     "where": "Einzelabwehr: Mittel für andere bei einem Damage Dealer in Klasse 1"
+     "verdict": "verbessert",
+     "where": "A1372"
     },
     {
      "files": [

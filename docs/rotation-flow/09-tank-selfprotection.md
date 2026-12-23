@@ -1728,6 +1728,19 @@ auf ihn, bevor Herz des Korunds wieder bereit ist, geht es an einen anderen nur,
 (`HelpWinsTriage`, wie Urflackern): Das Herz kostet ihn die eigene Minderung und Catharsis of Corundum (900 Potenz);
 Urflackern kostet den Krieger Minderung und Barriere, nicht die Heilung.
 
+*Im Heilpfad (A1372):* Steht ein anderes Mitglied in der kritischen Klasse, geht das Herz mit „Full target usage“ auch ohne
+offene Einzelabwehr auf es, mit derselben Triage. Unter 50 % LP löst Catharsis of Corundum sofort aus: 900 Potenz und
+15 % Minderung in einem Einschub (27 Mitschnitte, Status 2685: in zehn von zehn Fällen unter 50 % endete er im selben
+Augenblick, in 233 ab 50 % im Median nach 20 s).
+- *Im Kampf:* Ein Magier steht nach einem Raidwide bei 12 %, kein Tankbuster ist angesagt, der Boss schlägt normal auf den
+  Tank. Allein aus der Einzelabwehr heraus bliebe das Herz liegen, bis der nächste Tankbuster kommt.
+- *Heart of Stone* (bis Stufe 81) mindert nur 15 % und bleibt der Einzelabwehr.
+- *Preis:* 25 s ohne Herz für den Tank. Kommt in der Zeit ein Tankbuster auf ihn, entscheidet die Triage.
+- *Falsifikation:* (1) *Kein Defekt:* Der Heiler rettet ihn. Meist, aber das Herz ist ein Einschub ohne GCD-Kosten, und
+  ein Toter kostet mehr. (2) *Option falsch:* „nur auf Tankbuster-Ziele“ schließt es aus; deshalb gilt es nur mit „Full
+  target usage“. (3) *Ausgeliefert, und nichts ändert sich:* ab Werk („Only use on tankbuster targets prioritizing
+  self“), gewollt, und mit abgeschalteter Heilung durch Nicht-Heiler.
+
 **Erkennung** (Stufe „alle", ohne Option, `DataCenter.IsTankbusterAimedAt`): ein bekannter Tankbuster zielt auf das
 Mitglied –
 - ein Tankbuster-Marker auf ihm, der nicht auf der Liste der Marker ohne Treffer steht (`TankbusterTargetIds`, je Bild

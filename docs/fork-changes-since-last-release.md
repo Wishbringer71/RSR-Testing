@@ -43,6 +43,7 @@ counts only when it outlasts every tankbuster being cast at you.
 - Level 68 to 81: Shake It Off no longer goes out as a single-target heal while Raw Intuition is up, which it would
   dispel for 2 % more barrier. It still goes when someone is about to die.
 - **Warrior: Orogeny no longer waits out an opener in a pack.** Upheaval, Onslaught and Orogeny were held for the first four GCDs of every fight. Where Orogeny out-damages Upheaval, from three enemies on, it now goes as soon as Surging Tempest is up.
+- **Gunbreaker: Heart of Corundum saves another member about to die.** With "How to use Heart Of Stone/Heart Of Corundum" on "Full target usage", it goes to a member in the critical class without waiting for a tankbuster. Below half health it heals at once.
 
 ## Healers
 

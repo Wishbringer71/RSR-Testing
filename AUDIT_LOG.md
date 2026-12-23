@@ -41371,6 +41371,14 @@ Lag ein Schaden über Zeit auf mehreren Mitgliedern, reinigte kein Heiler ihn, s
 - *Preis:* je Reinigung ein Schadens-GCD, nur ohne Heil- und Abwehranlass.
 - *Prüfgrad:* Code, Compile; im Spiel nicht beobachtet.
 
+Geprüft, wer einem Damage Dealer der kritischen Klasse mit einem Einzelmittel hilft.
+- *Heiler:* kein Defekt. Göttlicher Segen, Celestial Intersection, Taurochole, Haima und Excogitation stehen im Heilpfad und gehen auf ihn; fehlen ihm LP, auch vor einem angekündigten Flächentreffer.
+- *Revolverklinge, behoben:* Mit „Full target usage“ geht Herz des Korunds auf ein Mitglied der kritischen Klasse, auch wenn keine Einzelabwehr offen ist. Unter 50 % LP heilt es sofort (27 Mitschnitte: zehn von zehn; ab 50 % im Median nach 20 s).
+- *Unverändert:* Ab Werk geht das Herz nur auf Tankbuster-Ziele, The Blackest Night nur nach seinen Optionen; ihr Text bindet.
+- *Preis:* 25 s ohne Herz für den Tank; vor einem Tankbuster auf ihn entscheidet die Triage.
+- *Messfehler:* Der erste Lauf fragte Status 2688 statt 2685 ab; verworfen und mit der Nummer aus dem Statusblatt wiederholt.
+- *Prüfgrad:* Code, Compile, Messung der Auslösung; der Einsatz im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
