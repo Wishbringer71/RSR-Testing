@@ -41,7 +41,7 @@ public class PCT_DefaultPvP : PictomancerRotation
 			return true;
 		}
 
-		if (FreeBurst || CurrentTarget?.GetHealthRatio() <= BurstThreshold)
+		if (FreeBurst || AttackTarget?.GetHealthRatio() <= BurstThreshold)
 		{
 			// Use all Muses in sequence for maximum burst
 			if (PomMusePvP.CanUse(out action, usedUp: true))

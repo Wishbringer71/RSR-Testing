@@ -527,7 +527,7 @@ public sealed partial class SCH_Reborn : ScholarRotation
 
 		if (BanefulImpactionPvE.CanUse(out act) &&
 			(closeTargetCount > 3 // Mobs are grouped up
-			|| (Target.IsBossFromTTK() && BanefulImpactionDue) // Or it's a boss, under the raid buffs
+			|| ((AttackTarget?.IsBossFromTTK() ?? false) && BanefulImpactionDue) // Or it's a boss, under the raid buffs
 			|| Player != null && StatusHelper.PlayerWillStatusEndGCD(2, 0, true, StatusID.ImpactImminent))) // Or we'll lose the ability if we don't use it
 		{
 			return true;
@@ -543,8 +543,8 @@ public sealed partial class SCH_Reborn : ScholarRotation
 			// We could likely make better decisions for both this and energy drain if JobGauge.Aetherflow was available
 			if (!HasAetherflow && AetherflowPvE.Cooldown.IsCoolingDown && // No Aether and aetherflow is on cooldown
 				((SummonSeraphPvE.Cooldown.IsCoolingDown && SeraphTime <= 0 && WhisperingDawnPvE.Cooldown.IsCoolingDown && FeyBlessingPvE.Cooldown.IsCoolingDown) // And all our fairy abilities on are cooldown
-				|| (Target.IsBossFromTTK() && Target.IsDying()) // Or the boss is dying and we can snag some aether to carry forward
-				|| (ShouldDissipate && Target.HasStatus(true, StatusID.ChainStratagem))) // Or we've marked dissipation as part of our burst phase and we're in 2 minute cycle
+				|| (AttackTarget is { } boss && boss.IsBossFromTTK() && boss.IsDying()) // Or the boss is dying and we can snag some aether to carry forward
+				|| (ShouldDissipate && (AttackTarget?.HasStatus(true, StatusID.ChainStratagem) ?? false))) // Or we've marked dissipation as part of our burst phase and we're in 2 minute cycle
 				&& DissipationPvE.CanUse(out act))
 			{
 				return true;
@@ -942,7 +942,7 @@ public sealed partial class SCH_Reborn : ScholarRotation
 		var passedSacredMoveCheck = false;
 
 		// Check if we are allowed to use sacred soil while moving or have stopped moving for long enough
-		if (SacredSoilTimeStill == 0 || StopMovingTime >= SacredSoilTimeStill || (SacredSoilBossExemption && Target.IsBossFromTTK()))
+		if (SacredSoilTimeStill == 0 || StopMovingTime >= SacredSoilTimeStill || (SacredSoilBossExemption && (AttackTarget?.IsBossFromTTK() ?? false)))
 		{
 			passedSacredMoveCheck = true;
 		}

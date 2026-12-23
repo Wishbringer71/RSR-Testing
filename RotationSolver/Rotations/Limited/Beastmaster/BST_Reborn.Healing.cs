@@ -25,7 +25,7 @@ public sealed partial class BST_Reborn
 
 		// C1 (concept 01, A491): a Release that stops every enemy of a pack attacking you protects like one that lowers
 		// the damage you take.
-		return SafeBy(familiar, EffectiveNature(horn), StopsAttackers(familiar, CurrentTarget), TrickStopsAttackers(familiar, CurrentTarget),
+		return SafeBy(familiar, EffectiveNature(horn), StopsAttackers(familiar, AttackTarget), TrickStopsAttackers(familiar, AttackTarget),
 			BattlehornMasteryIiTrait.EnoughLevel || !TemperedReleasePvE.Cooldown.IsCoolingDown,
 			BattlehornMasteryIiiTrait.EnoughLevel || !BorrowPvE.Cooldown.IsCoolingDown);
 	}
@@ -89,7 +89,7 @@ public sealed partial class BST_Reborn
 
 	// A1258: the familiar out stops the enemies attacking you with its Trick, and you are in danger.
 	private bool StoppingTrickOwed => HornBySituation && ActiveBattlehorn != 0 && InDanger && TrickPvE.Info.EnoughLevelAndQuest()
-		&& FamiliarOf(CurrentPet) is { TrickStops: true } familiar && TrickStopsAttackers(familiar, CurrentTarget);
+		&& FamiliarOf(CurrentPet) is { TrickStops: true } familiar && TrickStopsAttackers(familiar, AttackTarget);
 
 	// The healing or stopping Trick owed goes as soon as it is ready - not behind the axes, their wait for the finisher or your TP -,
 	// and Rallying Cheer when its TP are what the Trick lacks.

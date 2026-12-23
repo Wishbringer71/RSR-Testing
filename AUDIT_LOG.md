@@ -40968,6 +40968,28 @@ in keiner Sprache eingepflegt.
   gesichert); das geometrische Mittel beider (außerhalb des Crucible höchstens +0,4 %, im Crucible bis −3,5 %).
 - *Prüfgrad:* Modell an Mitschnitten; alle Gegner des Rudels gelten als getroffen.
 
+### A1334 · Rotationen fragen den Gegner, den du angreifst, nicht das Ziel im Spiel (23.12.2026)
+
+- *Befund:* Hat der Spieler ein Gruppenmitglied angewählt, oder zieht RSR das Ziel für Heilung und Schutz mit („Hard target
+  for all actions“), antworteten „Boss“, „stirbt bald“ und „liegt mein Debuff“ für das Mitglied. Der Schnitter wirkte Arcane
+  Circle nicht, der Barde Battle Voice nicht, der Samurai hielt Higanbana für fällig, Ogi Namikiri behandelte den Boss als
+  keinen, der Gelehrte hielt Baneful Impaction und Dissipation zurück; am Kampfende verfielen Ressourcen. Das TODO nannte
+  vier Jobs und nur das Kampfende; betroffen waren elf Rotationen, vier davon in PvP zusätzlich.
+- *Umfang:* 132 von 132 Dateien der ausgelieferten Rotationen und Basisklassen (Skript), dazu die Leser in
+  `CustomRotation`; fremde Rotationen nicht geändert.
+- *Behebung:* `CustomRotation.AttackTarget` – Spielziel, wenn es ein Gegner ist, sonst der zuletzt angegriffene lebende
+  Gegner. Mit angewähltem Gegner unverändert. PvP-Aktionen, die nach `CanUse` fragen, lesen ihr eigenes Ziel; Crimson
+  Cyclone in PvP nimmt seine Reichweite aus den Aktionsdaten (5 Yalm, unverändert).
+- *Zahlen auf berührten Zeilen des Schnitters* (von Upstream, 2022 und 2026, unverändert): 27 und 30 s Restzeit von Death's
+  Design folgen aus „um 30 s, höchstens 60 s“ (ActionTransient 24378); 50 s lässt den zweiten Füller im Enshroud vor Arcane
+  Circle nur, wo der erste den Debuff nicht aufgefüllt hat; 3 s stellt den Trank einen GCD vor Arcane Circle.
+- *Prüfmittel:* `check_attack_target.py` mit Selbsttest; es fand vier Leser (Gelehrter), die meine Textsuche übersah, weil
+  sie Zeilen mit Kommentar ausließ.
+- *Vorhersage:* In einem Mitschnitt eines Schnitters, der ein Mitglied angewählt hat, fällt Arcane Circle binnen eines
+  GCD nach seiner Bereitschaft; bleibt es aus, bis er den Gegner anwählt, ist die Änderung wirkungslos. `DefenseTrace.log`
+  führt das angewählte Ziel nicht, daher keine maschinenlesbare Vorhersage.
+- *Prüfgrad:* Compile, Prüfskript; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

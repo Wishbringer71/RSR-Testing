@@ -189,14 +189,6 @@ Mit eingeschalteter Bewegungssperre greifen Vorlauf und Pause nicht, und ein Zau
 der Median als Schwelle lässt rund die Hälfte der erreichbaren Brüche durch. Nächster Schritt: Loop zur Konstruktion im
 Konzept. Konzept 03, „Zauberbeginn vor dem eigenen Gehen: gelernter Vorlauf und Pause“.
 
-### Kampfende in Reborn-Rotationen: Spielziel statt RSRs Gegner · N
-
-Reaper, Samurai und Viper fragen „Boss“ und „stirbt bald“, der Maschinist „Boss“ am Ziel im Spiel (`CurrentTarget`),
-nicht am Gegner, den RSR angreift (`HostileTarget`), wie es die allgemeinen Prüfungen tun. Im Kampf: Hat er einen
-anderen Gegner oder ein Gruppenmitglied angewählt, richten sich Ressourcen und Burst nach dessen Lebenszeit. Nächster
-Schritt: je Rotation im Loop, ob die Stelle das Ziel der Aktion meint. Konzept 03, „Eine Abklingzeit wartet auf einen
-Buff nur, wo das keinen Einsatz kostet“.
-
 ## Offene Arbeit
 
 ### Flächenheilung neben Irdischem Stern oder Makrokosmos des anderen Heilers · N

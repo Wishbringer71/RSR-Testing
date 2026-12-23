@@ -489,3 +489,7 @@ lasting until it lands.
 **A gaze marker picks the right eye from the first cast in a zone.** With "Turn away from gaze attacks", any enemy casting
 anything could count as the eye of a "look" or "no look" marker until the first cast in the zone had landed, and RSR could
 turn you away from the real one. Now only a cast that ends with the marker counts, from the start.
+- **Your burst no longer waits while a party member is your target.** RSR keeps attacking when you select a party member,
+  or when `Hard target for all actions` is on, but several rotations then asked that member whether it is a boss, about to
+  die or carries your debuff. Arcane Circle, Battle Voice, Higanbana, Ogi Namikiri, Dissipation and Baneful Impaction, and
+  the resources spent before a boss dies, now follow the enemy you attack.

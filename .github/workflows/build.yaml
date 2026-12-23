@@ -104,6 +104,13 @@ jobs:
       - name: Check the heal target order
         run: python3 .github/scripts/audit/check_heal_target_order.py
 
+      # The target selected in the game can be a party member while the rotation attacks an enemy: asked "boss" or
+      # "dying", it keeps the burst shut. An upstream merge brings such a reader back without a compile error (A1334).
+      - name: Check the rotations ask the enemy they attack
+        run: |
+          python3 .github/scripts/audit/check_attack_target.py --self-test
+          python3 .github/scripts/audit/check_attack_target.py
+
       # "Heal ahead of incoming damage" promises that every healing threshold reads the forecast
       # health. A job threshold on the plain value compiles the same and behaves the same with the
       # setting off, so only this keeps a new one from slipping back (A191).

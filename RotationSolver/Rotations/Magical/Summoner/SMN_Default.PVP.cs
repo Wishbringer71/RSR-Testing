@@ -48,7 +48,7 @@ public class SMN_DefaultPvP : SummonerRotation
 			return true;
 		}
 
-		if (CrimsonCyclonePvP.CanUse(out action) && Target.DistanceToPlayer() <= 5f)
+		if (CrimsonCyclonePvP.CanUse(out action) && CrimsonCyclonePvP.Target.Target?.DistanceToPlayer() <= CrimsonCyclonePvP.Info.EffectRange)
 		{
 			return true;
 		}

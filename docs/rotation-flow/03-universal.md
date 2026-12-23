@@ -913,6 +913,40 @@ Yalm um das Ziel) das mit den meisten Gegnern im Kreis –, dann gilt der Abstan
 Aktion. Wo der Zweig Crimson Cyclone selbst wählt, liest er nach ihrem `CanUse`. Disesteem ist eine Linie von 10 Yalm
 (Job-Guide Dark Knight, 16.12.2026).
 
+**Der Gegner, den du angreifst** (`CustomRotation.AttackTarget`, A1334): dein Ziel im Spiel, wenn es ein Gegner ist, sonst
+der lebende Gegner, den RSR zuletzt angegriffen hat (`HostileTarget`). Jede Frage einer Rotation nach „dem Boss“, „stirbt
+er bald“, „liegt mein Debuff“, „stehe ich an seiner Seite“ meint ihn.
+- *Lage:* Bei automatischer Zielwahl zieht RSR dein Ziel im Spiel mit, außer du hast selbst ein Gruppenmitglied, einen NPC
+  oder dich angewählt; dann greift es weiter an und lässt deine Auswahl stehen. Zieht RSR dein Ziel auch für Heilung und
+  Schutz mit, steht dort nach jeder solchen Aktion das Mitglied. Sonst sind beide ab der nächsten Aktion derselbe Gegner.
+- *Folge des Spielziels* (`CurrentTarget`) in diesen Lagen, solange das Mitglied angewählt ist: Der Schnitter wirkt Arcane
+  Circle nicht, weil Death's Design auf dem Mitglied nicht liegt (außer mit dem Auftakt ohne GCD davor), und Enshroud am
+  Kampfende nicht; der Barde wartet mit Battle Voice auf DoTs, die auf dem Mitglied nie liegen; der Samurai hält
+  Higanbana für fällig und legt Meikyo Shisui dafür, und Ogi Namikiri behandelt jeden Boss als keinen; der Maschinist mit
+  Wildfire nur auf Bosse gibt Heat aus, das Wildfire brauchte; Viper und Schnitter sparen Ressourcen, die mit dem Boss
+  verfallen; ein Schadensfenster, das nur als Debuff auf dem Gegner liegt (Chain Stratagem, Dokumori), sieht kein Job;
+  der Beastmaster prüft die Reichweite seiner Begleiter am Mitglied; der Gelehrte wirkt Baneful Impaction
+  erst kurz vor Ablauf statt unter den Gruppenbuffs, gibt Dissipation nicht im eigenen Burst und verliert für Sacred Soil
+  im Laufen die Ausnahme am Boss. In PvP rechnet die Revolverklinge die
+  Gesundheit des Mitglieds statt der des Gegners, Crimson Cyclone (Beschwörer) misst den Abstand zum Mitglied, bevor er zum
+  Gegner springt, und Chain Stratagem (Gelehrter) sieht dessen Guard nicht. Dasselbe gilt für `Target`, das ohne Ziel dich
+  selbst meint.
+- *Leser:* alle Reborn-Rotationen, das Schadensfenster, das Warten der Nahkämpfer beim Herankommen, der Piktomant in PvP.
+  `check_attack_target.py` weist in den ausgelieferten Rotationen jeden neuen Leser des Spielziels zurück, weil ein
+  Upstream-Merge sie sonst zurückbringt. Beim Spielziel bleiben: der Schwarzmagier in manueller Zielwahl und Capture vor dem Kampf (Beastmaster), die deine
+  eigene Auswahl meinen; Blickwarnung und Gegenwehr, die der Blickrichtung des Spiels folgen; fremde Rotationen.
+- *Optionen:* (0) Nullvariante: Folge oben. (1) Überall `HostileTarget`: verworfen, weil er vor der ersten Aktion leer
+  ist; die Vorbereitung vor dem Kampf läse nichts. (2) Den Inhalt von `CurrentTarget` ändern: verworfen, weil fremde
+  Rotationen damit auch das angewählte Mitglied meinen (öffentliche Schnittstelle). (3) Das Ziel der Aktion an jeder
+  Stelle: verworfen, weil die Fragen vor der Wahl der Aktion stehen. (4) Gewählt: Spielziel, wenn Gegner, sonst
+  `HostileTarget`.
+- *Bilanz:* Mit angewähltem Gegner ändert sich nichts; mit angewähltem Mitglied laufen Burst und Kampfende wie sonst.
+  Schwäche: Wählst du ein Mitglied an, bevor RSR einen Gegner angegriffen hat, ist die Antwort leer wie bisher.
+- *Falsifikation:* *Kein Defekt, wer ein Mitglied anwählt, will nicht angreifen:* RSR greift dann ohnehin weiter an, nur
+  ohne seinen Burst. *Option falsch, der zuletzt angegriffene Gegner ist nicht der nächste:* Der Wert folgt jeder
+  gewählten Aktion auf einen Gegner, im selben Takt, in dem sonst dein Ziel wechselt. *Nichts ändert sich:* Für wen nie
+  ein Mitglied anwählt, stimmt das; der Eingriff greift nur in dieser Lage.
+
 **Zuschlagen können** (`CustomRotation.CanStrikeNow`, A1232): im Kampf steht ein Gegner in der Reichweite des Jobs (3 Yalm
 für Tanks und Nahkämpfer, sonst 25), BossMod bewegt dich nicht und verbietet deinen Platz nicht, und kein Treffer, dem du
 ausweichst, landet binnen eines GCD auf dir (dieselbe Gefahrfrage wie vor einem Zauber, `MovementLock.PreCastYields`). Ohne BossModReborn

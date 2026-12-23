@@ -10,6 +10,6 @@ public sealed partial class SCH_Reborn : ScholarRotation
 	private bool BanefulImpactionDue =>
 		HasBuffs
 		// Not in the moment after the cast, while the debuff may not be on the target yet.
-		|| (!IsLastAction(ActionID.ChainStratagemPvE) && Target.WillStatusEndGCD(1, 0, true, StatusID.ChainStratagem))
-		|| Target.GetTTK() < StatusHelper.PlayerStatusTime(true, StatusID.ImpactImminent);
+		|| (!IsLastAction(ActionID.ChainStratagemPvE) && (AttackTarget?.WillStatusEndGCD(1, 0, true, StatusID.ChainStratagem) ?? true))
+		|| AttackTarget?.GetTTK() < StatusHelper.PlayerStatusTime(true, StatusID.ImpactImminent);
 }

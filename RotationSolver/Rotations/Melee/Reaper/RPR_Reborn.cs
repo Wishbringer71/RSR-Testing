@@ -212,8 +212,8 @@ public sealed class RPR_Reborn : ReaperRotation
 	{
 		var GluttonySoon = GluttonyPvE.EnoughLevel && GluttonyPvE.Cooldown.WillHaveOneCharge(9);
 		var SoulSoon = Soul >= 40 || SoulSlicePvE.Cooldown.WillHaveOneCharge(9);
-		var IsTargetBoss = CurrentTarget?.IsBossFromTTK() ?? false;
-		var IsTargetDying = CurrentTarget?.IsDying() ?? false;
+		var IsTargetBoss = AttackTarget?.IsBossFromTTK() ?? false;
+		var IsTargetDying = AttackTarget?.IsDying() ?? false;
 		var InBurstWindow = IsBurst && (HasArcaneCircle || ArcaneCirclePvE.Cooldown.WillHaveOneCharge(EnshroudArcaneCircleWindow + 9f));
 		var PoolingOn = Pooling != PoolingType.None;
 		var BurstEnshroud = !ArcaneCirclePvE.EnoughLevel || HasArcaneCircle
@@ -231,7 +231,7 @@ public sealed class RPR_Reborn : ReaperRotation
 
 		if (IsBurst && ArcaneGate)
 		{
-			if (((CurrentTarget?.HasStatus(true, StatusID.DeathsDesign) ?? false) || OpenerTiming == ArcaneCircleOpener.ZeroGCD)
+			if (((AttackTarget?.HasStatus(true, StatusID.DeathsDesign) ?? false) || OpenerTiming == ArcaneCircleOpener.ZeroGCD)
 			&& !CombatElapsedLess(OpenerTiming == ArcaneCircleOpener.Balance ? 3.5f : 0f) && ArcaneCirclePvE.CanUse(out act, skipAoeCheck: true))
 			{
 				return true;
@@ -293,7 +293,7 @@ public sealed class RPR_Reborn : ReaperRotation
     {
 	var prePot = Pooling == PoolingType.Invasive && RefreshDDBeforeArcaneCircle;
         var potWindow = HasArcaneCircle
-	    || (prePot && IsBurst && CurrentTarget != null && ArcaneCirclePvE.Cooldown.WillHaveOneCharge(3));
+	    || (prePot && IsBurst && AttackTarget != null && ArcaneCirclePvE.Cooldown.WillHaveOneCharge(3));
 
 	// A780 (concept 03, "In der Lernphase"): when the tincture goes is the universal rule's, as for every job; upstream's
 	// "Use potion" and "First Potion timing" (6462f8a90) asked it a second time.
@@ -426,13 +426,13 @@ public sealed class RPR_Reborn : ReaperRotation
 
 		if (RefreshDDBeforeArcaneCircle
 		&& ArcaneCirclePvE.Cooldown.WillHaveOneCharge(4)
-		&& (CurrentTarget?.WillStatusEnd(27, true, StatusID.DeathsDesign) ?? false)
+		&& (AttackTarget?.WillStatusEnd(27, true, StatusID.DeathsDesign) ?? false)
 		&& ShadowOfDeathPvE.CanUse(out act, skipStatusProvideCheck: true))
 		{
 			return true;
 		}
 
-		if (UseCustomDDTiming && ((!CurrentTarget?.HasStatus(true, StatusID.DeathsDesign) ?? false) || (CurrentTarget?.WillStatusEnd(RefreshDDSecondsRemaining, true, StatusID.DeathsDesign) ?? false)))
+		if (UseCustomDDTiming && ((!AttackTarget?.HasStatus(true, StatusID.DeathsDesign) ?? false) || (AttackTarget?.WillStatusEnd(RefreshDDSecondsRemaining, true, StatusID.DeathsDesign) ?? false)))
 		{
 			if (ShadowOfDeathPvE.CanUse(out act, skipStatusProvideCheck: true))
 			{
@@ -457,7 +457,7 @@ public sealed class RPR_Reborn : ReaperRotation
 			if (LemureShroud > 1)
 			{
 				if (PlentifulHarvestPvE.EnoughLevel && ArcaneCirclePvE.Cooldown.WillHaveOneCharge(9) &&
-				   ((LemureShroud == 4 && (CurrentTarget?.WillStatusEnd(30, true, StatusID.DeathsDesign) ?? false)) || (LemureShroud == 3 && (CurrentTarget?.WillStatusEnd(50, true, StatusID.DeathsDesign) ?? false))))
+				   ((LemureShroud == 4 && (AttackTarget?.WillStatusEnd(30, true, StatusID.DeathsDesign) ?? false)) || (LemureShroud == 3 && (AttackTarget?.WillStatusEnd(50, true, StatusID.DeathsDesign) ?? false))))
 				{
 					if (ShadowOfDeathPvE.CanUse(out act, skipStatusProvideCheck: true))
 					{
@@ -709,7 +709,7 @@ public sealed class RPR_Reborn : ReaperRotation
 	{
 		get
 		{
-			var t = CurrentTarget;
+			var t = AttackTarget;
 			if (t == null)
 			{
 				return true;
@@ -744,7 +744,7 @@ public sealed class RPR_Reborn : ReaperRotation
 			return true;
 		}
 
-		var target = CurrentTarget;
+		var target = AttackTarget;
 
 		if (HasArcaneCircle
 			|| StatusHelper.PlayerWillStatusEndGCD(4, 0, true, StatusID.PerfectioParata)

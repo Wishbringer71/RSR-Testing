@@ -304,7 +304,7 @@ public sealed partial class BST_Reborn
 
 				ready++;
 				// Before the player has Trick no familiar brings one: all alike, the configured order decides.
-				var value = hasTrick ? TrickValue(familiar, CurrentTarget, EffectiveNature(horn) == OneWithNatureOrder.Tempered) : 0f;
+				var value = hasTrick ? TrickValue(familiar, AttackTarget, EffectiveNature(horn) == OneWithNatureOrder.Tempered) : 0f;
 				var kept = KeptOn(horn);
 				if (value < bestValue || (value == bestValue && kept < bestKept))
 				{

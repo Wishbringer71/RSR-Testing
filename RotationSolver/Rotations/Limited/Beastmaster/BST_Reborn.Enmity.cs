@@ -223,7 +223,7 @@ public sealed partial class BST_Reborn
 		}
 
 		_playerHpSeen = hp;
-		if (InCombat && IsInCrucible && player != null && HostileOf(CurrentTarget) is { } target)
+		if (InCombat && IsInCrucible && player != null && HostileOf(AttackTarget) is { } target)
 		{
 			FollowReach(player, target);
 		}
@@ -489,7 +489,7 @@ public sealed partial class BST_Reborn
 	/// </summary>
 	private static bool ArrivalPending(IBattleChara player, out IBattleChara? coming)
 	{
-		coming = HostileOf(CurrentTarget);
+		coming = HostileOf(AttackTarget);
 		return coming != null && coming.GameObjectId == _reachTarget && _outSince != DateTime.MinValue && !_standsOut
 			&& coming.TargetObjectId == player.GameObjectId && !_pullFailed.Contains(coming.NameId)
 			&& StatusHelper.PlayerHasStatus(false, StatusID.EnmityUp_5586);
@@ -504,7 +504,7 @@ public sealed partial class BST_Reborn
 	private bool SnarlHeld(IBattleChara player, IBattleChara familiar, IBattleChara? enemy, out IBattleChara? held)
 	{
 		_pullOpen = false;
-		held = HostileOf(CurrentTarget);
+		held = HostileOf(AttackTarget);
 		if (held == null)
 		{
 			return false;
@@ -601,7 +601,7 @@ public sealed partial class BST_Reborn
 			return false;
 		}
 
-		var target = HostileOf(CurrentTarget);
+		var target = HostileOf(AttackTarget);
 		if (target == null || !_standsOut || target.GameObjectId != _reachTarget
 			|| target.TargetObjectId != familiar.GameObjectId || _pullFailed.Contains(target.NameId)
 			|| !PullWindowHeld(player, familiar, target, snarlOnThisHorn))

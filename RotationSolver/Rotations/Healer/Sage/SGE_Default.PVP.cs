@@ -76,7 +76,7 @@ public class SGE_DefaultPVP : SageRotation
 			return true;
 		}
 
-		if (EukrasiaPvP.CanUse(out action, usedUp: true) && InCombat && !Target.HasStatus(true, StatusID.EukrasianDosisIii_3108))
+		if (EukrasiaPvP.CanUse(out action, usedUp: true) && InCombat && !(AttackTarget?.HasStatus(true, StatusID.EukrasianDosisIii_3108) ?? false))
 		{
 			return true;
 		}

@@ -1211,7 +1211,7 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 			if (HornReady(horn) && FamiliarOf(PetOnHorn(horn)) is { } familiar
 				&& EffectiveNature(horn) == OneWithNatureOrder.Tempered
 				&& (BattlehornMasteryIiTrait.EnoughLevel || !TemperedReleasePvE.Cooldown.IsCoolingDown)
-				&& StopsPackComingAtYou(familiar, CurrentTarget))
+				&& StopsPackComingAtYou(familiar, AttackTarget))
 			{
 				return horn;
 			}

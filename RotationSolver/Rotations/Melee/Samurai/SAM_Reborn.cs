@@ -128,16 +128,16 @@ public sealed partial class SAM_Reborn : SamuraiRotation
 	protected override bool AttackAbility(IAction nextGCD, out IAction? act)
 	{
 		var MeleeMeditationcheck = nextGCD.IsTheSameTo(true, ActionID.OgiNamikiriPvE, ActionID.HiganbanaPvE, ActionID.TenkaGokenPvE, ActionID.MidareSetsugekkaPvE, ActionID.TendoGokenPvE, ActionID.TendoSetsugekkaPvE, ActionID.TendoGokenPvE);
-		var isTargetBoss = CurrentTarget?.IsBossFromTTK() ?? false;
-		var isTargetDying = CurrentTarget?.IsDying() ?? false;
+		var isTargetBoss = AttackTarget?.IsBossFromTTK() ?? false;
+		var isTargetDying = AttackTarget?.IsDying() ?? false;
 
 		// Concept 01, "Meikyo Shisui und Higanbana" (A962): The Balance's use. Meikyo no longer waits while Higanbana
 		// falls into its refresh window ("Higanbana refresh", GCDs) - Higanbana goes under Meikyo, Iaijutsu takes no stack.
 		// And when Higanbana is due while the Sen are not one and no combo is begun, Meikyo brings the Sen, the last charge
 		// included (The Balance calls it its "15 second rule"; no time is fixed here, the window is the refresh setting).
-		var higanbanaOn = CurrentTarget?.HasStatus(true, StatusID.Higanbana) ?? false;
+		var higanbanaOn = AttackTarget?.HasStatus(true, StatusID.Higanbana) ?? false;
 		var higanbanaDue = !higanbanaOn
-			|| (CurrentTarget?.WillStatusEndGCD(HiganbanaPvE.Config.StatusRefreshGcdCount, 0, true, StatusID.Higanbana) ?? false);
+			|| (AttackTarget?.WillStatusEndGCD(HiganbanaPvE.Config.StatusRefreshGcdCount, 0, true, StatusID.Higanbana) ?? false);
 		var higanbanaComes = HiganbanaComes(isTargetBoss);
 		var senForHiganbanaLate = higanbanaDue && (higanbanaComes || !HasFugetsuAndFuka) && SenCount != 1 && !IsLastGCD(true, HakazePvE, GyofuPvE, JinpuPvE, ShifuPvE)
 			&& (!HasFugetsuAndFuka || higanbanaOn);
@@ -231,7 +231,7 @@ public sealed partial class SAM_Reborn : SamuraiRotation
 
 	private bool UseOgiAndHiganbana(out IAction? act)
 	{
-		var isTargetBoss = CurrentTarget?.IsBossFromTTK() ?? false;
+		var isTargetBoss = AttackTarget?.IsBossFromTTK() ?? false;
 
 		if (OgiNamikiriPvE.CanUse(out act) && OgiNamikiriPvE.Target.Target != null)
 		{

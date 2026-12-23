@@ -376,8 +376,8 @@ public sealed partial class VPR_Reborn : ViperRotation
 		if (LiveComboTime > GCDTime(1) && !WillSwiftEnd && !WillHunterEnd)
 		{
 			// Uncoiled Fury Overcap protection
-			var isTargetBoss = CurrentTarget?.IsBossFromTTK() ?? false;
-			var isTargetDying = CurrentTarget?.IsDying() ?? false;
+			var isTargetBoss = AttackTarget?.IsBossFromTTK() ?? false;
+			var isTargetDying = AttackTarget?.IsDying() ?? false;
 			if ((MaxRattling == RattlingCoilStacks || RattlingCoilStacks >= MaxUncoiledStacksUser || (isTargetBoss && isTargetDying && RattlingCoilStacks > 0)) && !HasReadyToReawaken && NoAbilityReady)
 			{
 				if (UncoiledFuryPvE.CanUse(out act, usedUp: true))

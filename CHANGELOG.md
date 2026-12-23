@@ -15,6 +15,13 @@ are not reconstructed here.
 
 ## Unreleased
 
+### New in RotationSolver: `AttackTarget`
+
+`AttackTarget` on `CustomRotation`: your target in the game where that is an enemy, else the living enemy the rotation last
+acted on. `CurrentTarget` and `Target` are unchanged and name whatever the player has selected, a party member too; a
+rotation that asks them for the boss, its time to kill or its debuff holds its burst while a party member is selected.
+`DamageWindowOpen` and `MeleeWorthWaitingFor` read `AttackTarget`.
+
 ### Changed in RotationSolver: `BigMitigationHeldInPull` takes the length of the effect meant; Reprisal is held centrally
 
 `BigMitigationHeldInPull(mitigation, lasts = 0)` on `CustomRotation`: `lasts` names the seconds of the effect the hold is

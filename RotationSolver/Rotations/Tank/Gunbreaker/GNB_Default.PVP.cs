@@ -89,7 +89,7 @@ public sealed class GNB_DefaultPvP : GunbreakerRotation
 			return true;
 		}
 
-		if (Target.GetHealthRatio() * 100 <= 50 && BlastingZonePvP.CanUse(out action))
+		if (AttackTarget?.GetHealthRatio() * 100 <= 50 && BlastingZonePvP.CanUse(out action))
 		{
 			return true;
 		}

@@ -23,14 +23,36 @@ public partial class CustomRotation
 		&& (ActionBasicInfo.CastStartBlockedNow(false) || ActionBasicInfo.NoCastFitsNow());
 
 	/// <summary>
+	/// The enemy you attack (concept 03, "Der Gegner, den du angreifst", A1334): your target in the game where that is an
+	/// enemy, else the living enemy the rotation last acted on. With a party member selected, or healed under "Hard target
+	/// for all actions", the game's target is that member while the rotation keeps attacking; asking it for the boss, its
+	/// time to kill or your debuff kept the burst shut. Null before the first enemy.
+	/// </summary>
+	[Description("Attacked target")]
+	protected static IBattleChara? AttackTarget
+	{
+		get
+		{
+			var selected = CurrentTarget;
+			var attacked = HostileTarget;
+			if (selected != null && (selected.GameObjectId == attacked?.GameObjectId || selected.IsEnemy()))
+			{
+				return selected;
+			}
+
+			return attacked is { IsDead: false } ? attacked : null;
+		}
+	}
+
+	/// <summary>
 	/// A damage window is open: a raid buff another member was seen to set in this fight lies on the player, or one that
-	/// raises the damage an enemy takes lies on the current target, or the player is under a tincture (Medicated). An ability
+	/// raises the damage an enemy takes lies on the enemy you attack, or the player is under a tincture (Medicated). An ability
 	/// charge spent there hits harder by the buff; one kept for it waits at most until the charges would overflow (concept 03,
 	/// "K6", A1078). The player's own raid buff and the bard's songs do not count.
 	/// </summary>
 	[Description("Damage window open")]
 	public static bool DamageWindowOpen => StatusHelper.PlayerHasStatus(true, StatusID.Medicated)
-		|| GroupBurstWatch.ActiveOn(Player, CurrentTarget);
+		|| GroupBurstWatch.ActiveOn(Player, AttackTarget);
 
 	/// <summary>
 	/// Whether a melee job's ranged attack should wait because the player is closing on his target: reaching the range of
@@ -43,7 +65,7 @@ public partial class CustomRotation
 	/// <param name="ranged">The job's ranged attack.</param>
 	protected static bool MeleeWorthWaitingFor(IBaseAction starter, IBaseAction ranged)
 	{
-		if (CurrentTarget is not { } target || !target.IsAttackable())
+		if (AttackTarget is not { } target || !target.IsAttackable())
 		{
 			return false;
 		}

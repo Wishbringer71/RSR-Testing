@@ -384,7 +384,7 @@ public sealed class MCH_Reborn : MachinistRotation
 		// Heat is held for Wildfire (below) only where Wildfire will be cast: with "Only use Wildfire on
 		// Boss targets" it never comes on anything else, and holding for it there only lets Heat run
 		// over. The combo must still outlast the Overheat (Hypercharge's duration, from its effect text).
-		if (WildfireBoss && !(CurrentTarget?.IsBossFromIcon() ?? false) && !LowLevelHyperCheck && !HasReassembled
+		if (WildfireBoss && !(AttackTarget?.IsBossFromIcon() ?? false) && !LowLevelHyperCheck && !HasReassembled
 			&& !(LiveComboTime > 0f && LiveComboTime <= DefensiveValues.DurationOf(HyperchargePvE.ID))
 			&& ToolChargeSoon(out act))
 		{
@@ -561,7 +561,7 @@ public sealed class MCH_Reborn : MachinistRotation
 		}
 
 		// Flamethrower in place of the filler, on a pack that stands (A380)
-		if (UseFlamethrower && FlamethrowerFits(wildfireHeld: WildfireBoss && !(CurrentTarget?.IsBossFromIcon() ?? false))
+		if (UseFlamethrower && FlamethrowerFits(wildfireHeld: WildfireBoss && !(AttackTarget?.IsBossFromIcon() ?? false))
 			&& FlamethrowerPvE.CanUse(out act))
 		{
 			return true;

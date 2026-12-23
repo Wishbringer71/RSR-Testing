@@ -3975,6 +3975,50 @@
    "status": "exception",
    "loop": "A1329",
    "reason": "Excogitation's effect text: restoring HP when member's HP falls to 50% or below (ActionTransient 7434)"
+  },
+  {
+   "file": "RotationSolver/Rotations/Tank/Gunbreaker/GNB_Default.PVP.cs",
+   "code": "if (AttackTarget?.GetHealthRatio() * 100 <= 50 && BlastingZonePvP.CanUse(out action))",
+   "values": [
+    "100",
+    "50"
+   ],
+   "status": "exception",
+   "loop": "A1334",
+   "reason": "Blasting Zone (PvP, 29128) states it: \"reaching its maximum value when the target has 50% HP or less\"; 100 turns the ratio into percent."
+  },
+  {
+   "file": "RotationSolver/Rotations/Melee/Reaper/RPR_Reborn.cs",
+   "code": "|| (prePot && IsBurst && AttackTarget != null && ArcaneCirclePvE.Cooldown.WillHaveOneCharge(3));",
+   "values": [
+    "3"
+   ],
+   "status": "exception",
+   "loop": "A1334",
+   "reason": "Upstream (option \"Invasive\" pooling): the tincture one GCD ahead of Arcane Circle, which then falls into the next weave; only the target asked is the fork's."
+  },
+  {
+   "file": "RotationSolver/Rotations/Melee/Reaper/RPR_Reborn.cs",
+   "code": "&& (AttackTarget?.WillStatusEnd(27, true, StatusID.DeathsDesign) ?? false)",
+   "values": [
+    "27"
+   ],
+   "status": "exception",
+   "loop": "A1334",
+   "reason": "Shadow of Death states \"Extends duration of Death's Design by 30s to a maximum of 60s\": up to 30 s left the cast wastes nothing, 27 leaves the GCD until it lands. Upstream's figure; only the target asked is the fork's."
+  },
+  {
+   "file": "RotationSolver/Rotations/Melee/Reaper/RPR_Reborn.cs",
+   "code": "((LemureShroud == 4 && (AttackTarget?.WillStatusEnd(30, true, StatusID.DeathsDesign) ?? false)) || (LemureShroud == 3 && (AttackTarget?.WillStatusEnd(50, true, StatusID.DeathsDesign) ?? false))))",
+   "values": [
+    "4",
+    "30",
+    "3",
+    "50"
+   ],
+   "status": "exception",
+   "loop": "A1334",
+   "reason": "Fillers of the Enshroud before Arcane Circle, at its fourth and third Lemure Shroud: 30 s is the length Shadow of Death adds (\"by 30s to a maximum of 60s\"), 50 s lets the second go where the first did not fill the debuff. Upstream's figures (2022); only the target asked is the fork's."
   }
  ]
 }

@@ -850,7 +850,7 @@ public sealed class BLU_Reborn : BlueMageRotation
 		// seen to do nothing to, or a kind Deep Freeze does not land on. Without that, the blocked Ultravibration stayed ready
 		// and Ram's Voice went every GCD (concept 01, Synergien, A508).
 		var ultravibrationKills = UltravibrationPvE.Info.IsOnSlot && UltravibrationPvE.Cooldown.HasOneCharge
-			&& CurrentTarget is { } frozen && frozen.Level <= DataCenter.PlayerSyncedLevel()
+			&& AttackTarget is { } frozen && frozen.Level <= DataCenter.PlayerSyncedLevel()
 			&& !OwnHitWatch.FlatOrLethalDoesNothing(frozen) && !OwnHitWatch.Resists(frozen, StatusID.DeepFreeze_1731);
 		if (TheRamsVoicePvE.CanUse(out act, skipAoeCheck: ultravibrationKills))
 		{
@@ -1227,7 +1227,7 @@ public sealed class BLU_Reborn : BlueMageRotation
 	/// </summary>
 	private bool KnifeCanFollow(IBaseAction stun, IBaseAction knife)
 	{
-		if (!knife.Info.IsOnSlot || !stun.Info.IsOnSlot || CurrentTarget is not { } target
+		if (!knife.Info.IsOnSlot || !stun.Info.IsOnSlot || AttackTarget is not { } target
 			|| target.DistanceToPlayer() > knife.Info.Range || !StunWatch.CanStillBeStunned(target)
 			|| target.HasStatus(false, StatusHelper.StunStatus))
 		{
@@ -1245,7 +1245,7 @@ public sealed class BLU_Reborn : BlueMageRotation
 	/// </summary>
 	private bool KnightsTourCanBegin(IBaseAction opener, IBaseAction payoff)
 	{
-		if (!payoff.Info.IsOnSlot || CurrentTarget is not { } target
+		if (!payoff.Info.IsOnSlot || AttackTarget is not { } target
 			|| OwnHitWatch.Resists(target, StatusID.Bind) || OwnHitWatch.Resists(target, StatusID.Slow))
 		{
 			return false;
