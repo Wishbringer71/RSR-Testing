@@ -275,12 +275,6 @@ sein Vorschlag Wall-to-wall ist mit seiner Sicherheitsregel verworfen statt als 
 Schritt: Loop mit Optionen (0), (a), (b) und dem Preis am Pull. Konzept 02, „Der Sprung zum Ziel am Ende des
 Countdowns“.
 
-### Sichtlinie: Tote, die nur der Strahl verdeckt sieht · N
-
-Ein Toter hinter einer Kante, den das Spiel beleben ließe, wird nicht belebt, solange RSRs Strahl ihn verdeckt sieht.
-Nächster Schritt: Loop zur Totenliste ohne Strahl mit der Frage an das Spiel. Konzept 03, „Sichtlinie: das Urteil des
-Spiels zuerst“.
-
 ### Limit Break allein: zweiter Balken am letzten Boss, NPC-Begleiter, Raidwide beim Damage Dealer · N
 
 Stufe 1 kurz vor dem letzten Boss kostet den Vorsprung auf Stufe 2; NPC-Begleiter wie Alisaie setzen die Leiste selbst;

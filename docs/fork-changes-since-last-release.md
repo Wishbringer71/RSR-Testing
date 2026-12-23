@@ -129,6 +129,8 @@ recorded cases his own attacks brought most of the healing Walking Dead asks for
   for the next raise that needs it.
 - **Raise: Swiftcast waits for a heal that saves a life.** It was pressed for a raise while the next heal would have kept a member alive, and with Swiftcast up that heal was held back. "Raise first" and your own raise command still take it at once.
 - **Raise: a healer just raised raises the next one at once.** "Heal and protect yourself while the raise protection lasts" held every raise for up to 5 s. It now goes while no announced hit lands within the protection.
+- Whether a dead member can be reached past walls is now the game's answer, not RSR's own line. A body the game lets you raise is no
+  longer left lying, and one it does not let you raise no longer keeps the others waiting.
 
 ## Machinist
 

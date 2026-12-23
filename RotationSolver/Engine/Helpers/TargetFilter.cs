@@ -109,7 +109,9 @@ public static class TargetFilter
 				continue;
 			}
 
-			if (!item.CanSee())
+			// A1414: the game's own sight check, as for the living. Asked with Raise for every job, since the list knows no
+			// action: it reaches the 30 y above, and no raise a player casts reaches further.
+			if (!item.InSightFor((uint)ActionID.RaisePvE))
 			{
 				NoteDeath(item, "out of sight");
 				continue;

@@ -3202,9 +3202,12 @@ vorn steht – in Rudeln mit mehreren Magiern, in der offenen Welt und in Kresze
   Kollision der Umgebung). Das gilt für jede Aktion mit befreundetem Ziel, die keine Fläche am Boden setzt
   (`ActionTargetInfo.CanUseTo`, `ObjectHelper.InSightFor`); alle 106 Spieleraktionen mit Gruppenziel verlangen laut
   Action-Blatt eine Sichtlinie (xivapi v2, `RequiresLineOfSight`, 06.11.2026).
+- **Auch für Tote fragt RSR das Spiel (A1414).** Die Totenliste (`TargetFilter.GetDeath`) entsteht ohne Aktion und fragt
+  deshalb mit Raise (125), gleich welcher Job. Raise reicht 30 Yalm, so weit wie die Liste selbst, und keine
+  Wiederbelebung eines Spielers reicht weiter; alle, die er wirken kann, verlangen eine Sichtlinie (xivapi v2,
+  23.12.2026). So gilt die Antwort auch für Phönixfeder und die Wiederbelebungen eines Inhalts.
 - **Die Gegnerliste prüft weiter mit dem Strahl.** Sie entsteht ohne Aktion (jeder Gegner in 48 Yalm mit Sichtlinie),
-  und die Frage an das Spiel braucht eine. Ebenso die Toten für die Wiederbelebung (`TargetFilter.GetDeath`) und
-  die Gegnerzahl für „Mobs time".
+  und die Frage an das Spiel braucht eine. Ebenso die Gegnerzahl für „Mobs time".
 - **Weichen Spiel und Strahl ab, steht es im Protokoll:** `DefenseTrace.log` schreibt je Ziel eine Zeile, wenn die
   Abweichung beginnt („line of sight: …"), mit beiden Urteilen und der Aktion.
 
@@ -3214,12 +3217,14 @@ lehnt sie ab, und RSR wählt sie im nächsten Bild wieder – der GCD bleibt lee
 sieht das Spiel es, der Strahl nicht, geht die Heilung an einen anderen oder gar nicht, während das Mitglied fällt. In
 den ACT-Mitschnitten vom 25.10. bis 05.11.2026 (A621) steht die Meldung 562 kein einziges Mal; ob das Spiel sie auch für
 die Aktionen eines Plugins in den Chat schreibt, ist unbelegt, und den zweiten Fall zeigt kein Mitschnitt. Wie oft beide
-Urteile auseinanderliegen, ist damit offen; die Protokollzeile misst es. Für Lebende folgt die Regel in beiden Fällen
-dem Spiel. Für Tote entscheidet zuerst der Strahl, denn die Totenliste entsteht ohne Aktion; das Spiel fragt RSR erst
-für einen Toten, den der Strahl sieht. *Offen, mit Preis* (TODO, „Sichtlinie: Tote, die nur der Strahl verdeckt sieht“):
-Ein Toter hinter einer Kante, den das Spiel beleben ließe, wird nicht belebt, solange der Strahl ihn verdeckt sieht –
-der zweite Fall unter *Im Kampf*, für Tote. Konstruktion: die Totenliste ohne Strahl führen und die Sichtlinie mit der
-Wiederbelebungsaktion beim Spiel fragen.
+Urteile auseinanderliegen, misst die Protokollzeile: Für Lebende steht sie in zwölf Spuren vom 05.12. bis 22.12.2026
+kein einziges Mal.
+
+*Tote:* Dieselben Spuren führen zehn Tote der Gruppe als verdeckt, weil der Strahl sie nicht sah; drei davon lagen
+anfangs höchstens 6 Yalm entfernt, einer 0,1 Yalm; er blieb 15 s lang verdeckt. Ob das Spiel sie sah, sagen die Spuren
+nicht. Mit dem Strahl allein gibt es zwei Fehler: Ein Toter, den das Spiel beleben ließe, bleibt liegen. Und einer, den
+nur der Strahl sieht, steht als nächster zur Wiederbelebung an; die Aktion lehnt ihn ab, und die anderen Toten warten
+mit. Mit der Antwort des Spiels fällt der erste Fehler weg, und beim zweiten rückt der nächste Tote nach.
 
 *Warum das Spiel zuerst:* Was das Spiel zur Laufzeit liefert, hat Vorrang (seine Vorgabe, 12.10.2026); der Strahl ist
 ein Modell seiner Prüfung, mit einer festen Augenhöhe für jedes Volk und jede Gegnergröße. Andere Werkzeuge fragen das
@@ -3228,12 +3233,12 @@ Reichweite – Werkzeugquellen.
 
 *Optionen und Abwägung im Kampf:* (0) Nullvariante: der Strahl allein – sieht er ein Mitglied, das das Spiel verdeckt
 sieht, bleibt der GCD leer, solange es verdeckt steht; im umgekehrten Fall geht die Heilung an einen anderen oder gar
-nicht. (A) Gebaut: für befreundete Ziele das Urteil des Spiels, bei jeder anderen Antwort der Strahl. (B) Das Spiel auch
-für die Gegnerliste und die Toten: Beide entstehen ohne Aktion; für die Toten ist die Konstruktion offen (*Offen, mit
-Preis*). (C) Nur das Spiel, ohne Strahl: Bei „außer Reichweite“ oder einem anderen Code fehlte jedes Urteil. Stärke von
+nicht. (A) Gebaut: für befreundete Ziele, lebend oder tot, das Urteil des Spiels, bei jeder anderen Antwort der Strahl.
+(B) Das Spiel auch für die Gegnerliste: Sie entsteht ohne Aktion, und die Reichweite, bis zu der das Spiel antwortet,
+hängt an der Aktion. (C) Nur das Spiel, ohne Strahl: Bei „außer Reichweite“ oder einem anderen Code fehlte jedes Urteil. Stärke von
 (A): RSR heilt, wen das Spiel heilen lässt. Schwäche: eine Frage je Ziel, für 33 ms behalten. Chance: Die Protokollzeile
-misst, wie oft beide abweichen. Bedrohung: der Tote hinter einer Kante. (0) hält den falschen Stand, (C) verliert den
-Rückfall. Für Lebende überwiegt (A); für Tote (B), offen.
+misst, wie oft beide abweichen. Bedrohung: Antwortet das Spiel für eine Aktion eines anderen Jobs mit einem fremden
+Code, entscheidet weiter der Strahl. (0) hält den falschen Stand, (C) verliert den Rückfall. (A) überwiegt.
 
 *Gegenthese 1 – Kosten:* Jede Aktion fragt für jedes Mitglied. Eine Antwort von 0 oder 562 gilt deshalb wie der Strahl
 33 ms je Ziel, solange beide stehen bleiben. Annahme: Die Sichtlinie hängt nicht von der Aktion ab, nur von Quelle und

@@ -489,6 +489,13 @@
   "match": "facing hold: .+ \\((4450|47(47|48|51|59|60)|4976|224[0-3]|33(14|15|22|51)|3400)\\) ran out, facing moved [0-9]+"
  },
  {
+  "id": "dead-the-ray-misses-seen-by-the-game",
+  "archive": "A1414",
+  "kind": "present",
+  "situation": "raise: .+ dead .+ y - ",
+  "match": "line of sight: the game (sees|does not see) .+ for 125, RSR's ray"
+ },
+ {
   "id": "bell-follow-up-not-chosen",
   "archive": "A1207",
   "kind": "absent",

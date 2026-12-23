@@ -41927,6 +41927,24 @@ bewegt BossMods KI die Figur, entfällt der Zuschlag. Ist die Option aus, gelten
 **Prüfgrad:** Statusblatt, Modulcode, Mitschnitte für einen Kampf, Compile, Prüfskripte. Im Spiel nicht beobachtet; die
 Übersetzungen hat kein Muttersprachler gelesen.
 
+**Frage:** Wird ein Toter belebt, den das Spiel beleben ließe, RSRs Strahl aber verdeckt sieht?
+
+**Defekt:** Nein. Die Totenliste fragte den Strahl. Ein Toter, den nur der Strahl sah, stand umgekehrt als nächster an, die
+Aktion lehnte ihn ab, und die anderen Toten warteten.
+
+**Messung** (zwölf Spuren, 05.12. bis 22.12.2026): zehn Tote der Gruppe galten als verdeckt, drei davon anfangs höchstens
+6 Yalm entfernt, einer 0,1 Yalm und 15 s lang. Ob das Spiel sie sah, sagen die Spuren nicht. Bei Lebenden wichen Spiel und
+Strahl in denselben Spuren nie voneinander ab.
+
+**Behoben:** `GetDeath` fragt das Spiel mit Raise (125), gleich welcher Job; antwortet es weder „in Sicht“ noch „verdeckt“,
+entscheidet der Strahl wie bisher.
+
+**Preis:** keiner im Kampf gefunden; eine Frage je Totem und 33 ms.
+
+*Vorhersage:* `dead-the-ray-misses-seen-by-the-game`. Trifft sie nicht ein, stimmen beide auch bei Toten überein.
+
+**Prüfgrad:** Spuren, Aktionsblatt, Compile, Prüfskripte. Im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
