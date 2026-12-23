@@ -41242,6 +41242,17 @@ und Spucksardine, die die Führer voraussetzen, ohne sie zu nennen.
 - *Prüfgrad:* Grundlagenseite und Führer gelesen, Compile, Prüfskripte; das Fenster im Spiel nicht gesehen, die Übersetzungen ohne
   Muttersprachler.
 
+Zum Unterbrechen wirkte der Blaumagier Bombenwurf und Verwirrung (je 2 s Wirkzeit) vor Spucksardine, auch gegen betäubungsimmune
+Gegner und ohne zu prüfen, ob die Betäubung vor dem Ende des Zaubers landet; 17 der 27 unterbrechbaren Gegner der Maskerade sind
+immun.
+- *Behoben:* Spucksardine zuerst. Eine Betäubung geht nur gegen einen Gegner, der sich betäuben lässt, und wenn die Zeit reicht; dieselbe
+  Rechnung wie beim Weißmagier (`StunStopsCast`).
+- *Dazu:* Der allgemeine Zauberstopp der Magier nutzt beim Blaumagier jetzt Spucksardine und die Betäubungen des Sets (Tatami-gaeshi,
+  Perpetueller Strahl, Bombenwurf, Verwirrung, Spitze Zunge) vor Schlaf, auch gegen nicht unterbrechbare Flächen.
+- *Unbelegt:* ob Perpetueller Strahl, der Betäubungswiderstand ignoriert, auch Immune betäubt; RSR behandelt ihn wie die übrigen.
+- *Prüfgrad:* Wirktexte, Blatt, Code, Compile, Prüfskripte; im Spiel nicht beobachtet. Die Zeile „stop a cast -> …“ im `DefenseTrace.log`
+  nennt jeden Stopp.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

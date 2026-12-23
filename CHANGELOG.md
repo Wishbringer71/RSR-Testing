@@ -64,6 +64,11 @@ former text: in `BeastmasterRotation` `CrucibleRouteWhy`, `CrucibleRouteBasis`, 
 `CarnivaleStatus`, and `Text` of the record `CarnivalePick`, whose new
 `Replaces` names the spell that gives way when the set is written.
 
+### Changed in RotationSolver: `BlueMageRotation` stops casts with its own spells
+
+`BlueMageRotation` overrides `StopEnemyCastByJob`: Flying Sardine on a cast the game marks interruptible, else a stun of the
+set that lands in time, both before Sleep. A derived rotation that overrides it calls the base to keep that.
+
 ### Added in RotationSolver: `CustomRotation.DamageWindowOpen`
 
 `public static bool DamageWindowOpen` tells whether a damage window is open now: a raid buff that another party member

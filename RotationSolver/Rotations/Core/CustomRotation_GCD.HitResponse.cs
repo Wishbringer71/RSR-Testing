@@ -361,14 +361,14 @@ public partial class CustomRotation
 
 	// The time from the end of an own cast to its effect, as last measured for a sleep - before the first, the measured
 	// round trip of a press. Read by every stop of an enemy's cast (concept 08, "Entscheidung").
-	private static float StopLag()
+	private protected static float StopLag()
 	{
 		return SleepInterruptWatch.Lag >= 0f ? SleepInterruptWatch.Lag : Math.Max(0f, TankbusterForecast.RoundTrip);
 	}
 
 	/// <summary>
 	/// The job's own way to stop <paramref name="enemy"/>'s cast, tried before a sleep: a stun that reaches it in time
-	/// (concept 08, "Ein gegnerisches Wirken stoppen"). Among the healers and casters only the White Mage has one.
+	/// (concept 08, "Ein gegnerisches Wirken stoppen"). Among the healers and casters the White Mage and the Blue Mage have one.
 	/// </summary>
 	/// <param name="enemy">The casting enemy, not a boss.</param>
 	/// <param name="left">Seconds left on its cast.</param>

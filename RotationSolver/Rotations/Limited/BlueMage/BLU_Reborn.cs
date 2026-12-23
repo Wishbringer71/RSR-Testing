@@ -315,19 +315,18 @@ public sealed class BLU_Reborn : BlueMageRotation
 
 	protected override bool MyInterruptGCD(out IAction? act)
 	{
-		if (BombTossPvE.CanUse(out act, skipAoeCheck: true, targetOverride: TargetType.Interrupt))
-		{
-			return true;
-		}
-
-		if (FazePvE.CanUse(out act, skipAoeCheck: true, targetOverride: TargetType.Interrupt))
-		{
-			return true;
-		}
-
+		// Instant and an interrupt, where a stun needs its cast time and an enemy that is not immune (concept 08, A1356).
 		if (FlyingSardinePvE.CanUse(out act, targetOverride: TargetType.Interrupt))
 		{
 			return true;
+		}
+
+		foreach (var enemy in DataCenter.InterruptCandidates)
+		{
+			if (StunStopsCast(enemy, enemy.TotalCastTime - enemy.CurrentCastTime, StopLag(), out act))
+			{
+				return true;
+			}
 		}
 
 		if (UseSnort)
@@ -336,11 +335,6 @@ public sealed class BLU_Reborn : BlueMageRotation
 			{
 				return true;
 			}
-		}
-
-		if (StickyTonguePvE.CanUse(out act, targetOverride: TargetType.Interrupt))
-		{
-			return true;
 		}
 
 		return base.MyInterruptGCD(out act);

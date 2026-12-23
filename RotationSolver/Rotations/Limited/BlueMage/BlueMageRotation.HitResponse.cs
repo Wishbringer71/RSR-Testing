@@ -1,0 +1,56 @@
+namespace RotationSolver.Rotations.Limited.BlueMage;
+
+public partial class BlueMageRotation
+{
+	/// <summary>
+	/// Flying Sardine stops a cast the game marks interruptible, at once and with "Interrupt enemy casts" on; else a stun of
+	/// the set that can land in time (concept 08, "Der Blaumagier stoppt mit eigenen Zaubern", A1356). Sleep comes after.
+	/// </summary>
+	protected override bool StopEnemyCastByJob(IBattleChara enemy, float left, float lag, out IAction? act)
+	{
+		var id = enemy.GameObjectId;
+		var needed = FlyingSardinePvE.Info.NeededStatusMargin + lag;
+		if (Service.Config.InterruptibleMoreCheck && enemy.IsCastInterruptible && left > needed
+			&& FlyingSardinePvE.CanUse(out act, skipTTKCheck: true, targetFilter: t => t.GameObjectId == id))
+		{
+			SleepInterruptWatch.JobStop(enemy, FlyingSardinePvE, left, needed);
+			return true;
+		}
+
+		return StunStopsCast(enemy, left, lag, out act);
+	}
+
+	/// <summary>
+	/// A stun of the set that ends the enemy's cast before it goes off: those that deal damage first, Sticky Tongue last, as it
+	/// draws the enemy in. None on an enemy immune to stuns, whatever "Don't use Stun actions on immune enemies" says - as a
+	/// stop it would do nothing - and none under Swiftcast, which stays for a raise.
+	/// </summary>
+	private protected bool StunStopsCast(IBattleChara enemy, float left, float lag, out IAction? act)
+	{
+		act = null;
+		if (Player is not { } player || !StunWatch.CanStillBeStunned(enemy)
+			|| MaskedCarnivaleHelper.IsImmuneTo(enemy, CarnivaleControl.Stun) || StatusHelper.PlayerHasStatus(true, StatusID.Swiftcast))
+		{
+			return false;
+		}
+
+		var id = enemy.GameObjectId;
+		foreach (var stun in (ReadOnlySpan<IBaseAction>)[TatamigaeshiPvE, PerpetualRayPvE, BombTossPvE, FazePvE, StickyTonguePvE])
+		{
+			var needed = stun.Info.NeededStatusMargin + lag + SleepInterruptWatch.LandingMargin;
+			// A cone or a line starts at the player, a circle at the enemy.
+			var center = stun.Info.CastType is CastType.Cone or CastType.StraightLine ? player : enemy;
+			if (left <= needed || AreaReachesNewMob(center, stun.Info.EffectRange)
+				|| !stun.CanUse(out act, skipAoeCheck: true, skipTTKCheck: true, targetFilter: t => t.GameObjectId == id))
+			{
+				continue;
+			}
+
+			SleepInterruptWatch.JobStop(enemy, stun, left, needed);
+			return true;
+		}
+
+		act = null;
+		return false;
+	}
+}

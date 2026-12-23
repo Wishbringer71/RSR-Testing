@@ -33,15 +33,6 @@ Wirkung im Kampf).
 
 ## Offene Arbeit
 
-### Blaumagier: Betäubungszauber vor Spucksardine gegen betäubungsimmune Gegner · N
-
-Zum Unterbrechen wirkt BLU_Reborn zuerst Bombenwurf (2 s Wirkzeit) und Verwirrung, auch gegen Gegner, die gegen Betäubung
-immun sind; Spucksardine, die sofort unterbricht, kommt erst danach. Im Masked Carnivale sind 17 von 27 unterbrechbaren
-Gegnern gegen Betäubung immun; ihr Zauber geht durch, solange einer der beiden im Set steht.
-Ort: Reihenfolge der Unterbrechungen in BLU_Reborn.
-Nächster Schritt: Reihenfolge und Betäubungsimmunität im Loop, dann Code.
-Konzept 01, BLU; Konzept 22, „Die Kontrollfelder bedeuten Immunität“.
-
 ### Flächenheilung neben Irdischem Stern oder Makrokosmos des anderen Heilers · N
 
 Liegt der Irdische Stern oder Makrokosmos eines zweiten Heilers, heilt RSR die Gruppe trotzdem sofort; platzt er danach,

@@ -1833,7 +1833,8 @@ legt oder einen Gegner stärkt oder heilt; jeweils solange es lang genug läuft.
 davon ihre Unterbrechung nicht nimmt (A996): ein nicht unterbrechbares Wirken, ein unterbrechbares außerhalb ihrer
 Grenzen oder jedes bei ausgeschalteter „Interrupt enemy casts“. Tanks stoppen mit Tiefschlag jedes Wirken eines
 Nicht-Bosses, das jemanden bedroht und das Zwischenruf nicht nimmt. Zuerst mit dem eigenen Stopper des Jobs: beim
-Weißmagier Sanctus bzw. Sanctga, der jeden nicht immunen Gegner im Umkreis betäubt. Wo der nicht reicht, mit Schlummer
+Weißmagier Sanctus bzw. Sanctga, der jeden nicht immunen Gegner im Umkreis betäubt; beim Blaumagier Spucksardine oder
+eine Betäubung aus seinem Set („Der Blaumagier stoppt mit eigenen Zaubern“). Wo der nicht reicht, mit Schlummer
 bzw. Schlaf. Was die Versuche zeigen, speichert RSR über die Sitzung hinaus und richtet jede weitere Entscheidung
 danach. Option „Stop an enemy's cast with the job's stun or a sleep (experimental)", ab Werk an. Jeder Versuch steht in
 `DefenseTrace.log`.
@@ -1843,6 +1844,40 @@ Sanctga statt eines Schlafs, betäubt damit jeden Gegner im Umkreis und macht da
 GCD ohne Schaden. Gegen Gegnerarten, die widerstanden haben, und Aktionen, die trotz rechtzeitigem Schlaf losgingen,
 versucht RSR keinen Schlaf mehr, auch nicht nach einem Neustart; Sanctga betäubt sie weiter. Der eingeschläferte Gegner
 wird nicht sein Ziel („Das Ziel des Schlafs“): Sein Auto-Angriff bleibt beim wachen Ziel und weckt den Schläfer nicht.
+
+### Der Blaumagier stoppt mit eigenen Zaubern
+
+Der Blaumagier ist Magier und trägt neben Schlaf eine echte Unterbrechung, die sofort wirkt, und bis zu fünf Betäubungen (A1356).
+Jedes Wirken, das zu stoppen lohnt, stoppt RSR in dieser Reihenfolge:
+
+1. *Spucksardine*, wo das Spiel das Wirken als unterbrechbar meldet: sofort, 25 y, ohne Abklingzeit. „Interrupt enemy casts“ aus sperrt sie.
+2. *Eine Betäubung aus dem Set*, wo sie landen kann: Der Gegner ist nach dem Blatt der Maskerade nicht immun, seine Betäubungen sind
+   nicht verbraucht (`StunWatch.CanStillBeStunned`), und das Wirken läuft länger als die Wirkzeit der Betäubung, der Weg bis zur
+   Wirkung und der gelernte Rest beim Eintreffen. Zuerst die mit Schaden: Tatami-gaeshi, Perpetueller Strahl, Bombenwurf, dann Verwirrung;
+   zuletzt Spitze Zunge, weil sie den Gegner heranzieht.
+3. *Schlaf*, wie bei jedem Magier.
+
+- *Im Kampf:* Im Masked Carnivale sind 17 der 27 unterbrechbaren Gegner gegen Betäubung immun. Mit Bombenwurf im Set begann RSR
+  dort 2 s Wirkzeit gegen einen immunen Gegner, während Spucksardine das Wirken sofort beendet hätte; es geht durch (am Code gelesen). Außerhalb
+  der Maskerade stoppt der Blaumagier jetzt auch nicht unterbrechbare Flächen mit einer Betäubung, die dabei Schaden macht,
+  statt mit einem Schlaf ohne Schaden.
+- *Beide Wege, eine Rechnung:* Die Unterbrechung der Rotation (`MyInterruptGCD`) und der Stopp dieses Konzepts
+  (`StopEnemyCastByJob`) nehmen dieselbe Betäubungswahl (`StunStopsCast`).
+- *„Don't use Stun actions on immune enemies“* (ab Werk aus) gilt weiter für Betäubungen als Schaden oder Kontrolle. Als Stopp gegen
+  einen immunen Gegner bewirkt keine etwas; dort sperrt RSR sie immer.
+- *Optionen:* (0) Nullvariante: Bombenwurf und Verwirrung vor Spucksardine, ohne Prüfung. (A) Nur die Reihenfolge drehen: Ohne Spucksardine
+  im Set wirkte RSR weiter gegen Immune und gegen ein Wirken, das vor dem Einschlag endet. (B) Betäubungen als Stopp streichen: Ohne
+  Spucksardine bliebe nur Schlaf, der keinen Schaden macht und Immune eigener Art hat. (C) Gebaut.
+- *Abwägung im Kampf:* (C) stärkt: Der Zauber wird sicher und ohne Wirkzeit gestoppt. Schwäche: Spucksardine macht mit Potenz 10
+  kaum Schaden, ein Bombenwurf 200; ein Wirken, das zu stoppen lohnt, wiegt mehr als ein GCD. Chance: Betäubte Gegner nehmen
+  Blankes Messer mit 450 (Konzept 01, BLU). Bedrohung: Eine Betäubung nutzt den Widerstand ab, den ein späteres Wirken bräuchte; bei einem
+  unterbrechbaren entfällt das jetzt.
+- *Falsifikation:* (1) *Kein Defekt:* Ohne Bombenwurf und Verwirrung im Set war Spucksardine schon die erste; mit einem von beiden nicht.
+  (2) *Option falsch, Spucksardine trifft einen gegen Stich Immunen nicht:* Bleibt die Meldung der Unterbrechung aus, sperrt RSR sie für
+  diese Gegnerart (Konzept 22), und die Betäubung folgt. (3) *Ausgeliefert, und nichts ändert sich:* wenn weder Spucksardine noch eine
+  Betäubung im Set steht; dann bleibt Schlaf.
+- *Nicht genutzt:* Perpetueller Strahl ignoriert den Widerstand gegen Betäubung (Wirktext). Ob das auch eine Immunität umfasst, ist unbelegt;
+  RSR behandelt sie wie jede andere.
 
 ### Was seine Protokolle zeigen
 
@@ -1961,8 +1996,8 @@ Belege abgerufen 18.10.2026 (xivapi v2, Blätter `Action` und `Status`, englisch
 `CustomRotation.StopEnemyCast`, für Heiler und Magier zusammen, im GCD-Pfad nach Notfall und Unterbrechung, vor
 Reinigung, Herausforderung, Wiederbelebung und Heilung. Unter mehreren das Wirken, das zuerst endet:
 
-1. *Der eigene Stopper des Jobs* (`CustomRotation.StopEnemyCastByJob`; Stufe „Job", weil nur der Weißmagier unter
-   Heilern und Magiern eine Betäubung hat): Sanctga, wenn der Gegner im Umkreis steht, sich noch betäuben lässt
+1. *Der eigene Stopper des Jobs* (`CustomRotation.StopEnemyCastByJob`; Stufe „Job", weil unter Heilern und Magiern nur
+   Weißmagier und Blaumagier eine Betäubung haben). Blaumagier: „Der Blaumagier stoppt mit eigenen Zaubern“. Weißmagier: Sanctga, wenn der Gegner im Umkreis steht, sich noch betäuben lässt
    (`StunWatch.CanStillBeStunned`, kein Boss) und die Zeit reicht.
 2. *Sonst der Schlaf*, wenn die Zeit reicht.
 

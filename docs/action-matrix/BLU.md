@@ -8,7 +8,7 @@ Erzeugt von `.github/scripts/audit/generate_action_matrix.py` am 2026-12-23; nic
 
 ## Nutzung
 
-direkt: 125 · ungenutzt: 12
+direkt: 125 · nur gelesen: 1 · ungenutzt: 11
 
 | Stufe | Aktion | Id | Art | Nutzung |
 |---|---|---|---|---|
@@ -101,7 +101,7 @@ direkt: 125 · ungenutzt: 12
 | Job | Peat Pelt (`PeatPeltPvE`) | 34569 | Spell | direkt |
 | Job | Peculiar Light (`PeculiarLightPvE`) | 11421 | Spell | direkt |
 | Job | Peripheral Synthesis (`PeripheralSynthesisPvE`) | 23286 | Spell | direkt |
-| Job | Perpetual Ray (`PerpetualRayPvE`) | 18314 | Spell | ungenutzt |
+| Job | Perpetual Ray (`PerpetualRayPvE`) | 18314 | Spell | nur gelesen |
 | Job | Phantom Flurry (`PhantomFlurryPvE`) | 23288 | Ability | direkt |
 | Job | Phantom Flurry (`PhantomFlurryPvE_23289`) | 23289 | Ability | direkt |
 | Job | Plaincracker (`PlaincrackerPvE`) | 11391 | Spell | direkt |
@@ -366,7 +366,7 @@ Maschinelle Liste; die Bewertung je Eintrag steht im Konzept.
 - Avail (`AvailPvE`, Spell): ungenutzt
 - Final Sting (`FinalStingPvE`, Spell): ungenutzt
 - Laser Eye (`LaserEyePvE`, Spell): ungenutzt
-- Perpetual Ray (`PerpetualRayPvE`, Spell): ungenutzt
+- Perpetual Ray (`PerpetualRayPvE`, Spell): nur gelesen
 - Right Round (`RightRoundPvE`, Spell): ungenutzt
 - Self-destruct (`SelfdestructPvE`, Spell): ungenutzt
 
