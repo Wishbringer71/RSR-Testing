@@ -565,6 +565,7 @@ public partial class CustomRotation
 		var player = Player;
 		Dictionary<uint, PlanCandidate> byButton = [];
 		Dictionary<uint, PlanCandidate> pendingByButton = [];
+		var debuffReaches = cast.Source.IsTargetable || TankbusterTable.DebuffCarrierOf(cast.Source) != null;
 		foreach (var action in AllBaseActions)
 		{
 			if (action == null || player == null || action.Info.IsRealGCD)
@@ -579,9 +580,10 @@ public partial class CustomRotation
 			// the pool the hit meets: a barrier, or a raise of the maximum HP (Thrill of Battle, Great Nebula)
 			// - the hit stays as large, so the raise works like a barrier of that share (concept 09, A266).
 			// Against a learned hit after a marker the hitter is not known - a debuff on the target may not reach it -,
-			// so a debuff is no member of the plan (A340).
+			// so a debuff is no member of the plan (A340). A helper's hit is reduced by a debuff on the enemy it belongs to;
+			// without one known, the debuff is no member either (A1310).
 			var self = canSelf ? value.SelfAgainst(cast.AttackType) : 0f;
-			var enemy = cast.Learned
+			var enemy = cast.Learned || !debuffReaches
 				? 0f
 				: AttackTypeKind.IsPhysical(cast.AttackType)
 					? value.EnemyPhysical
@@ -653,7 +655,7 @@ public partial class CustomRotation
 	}
 
 	// Whether the action's effect already stands over the horizon - on the player or, for a debuff, on the
-	// caster -, from whoever put it there; read from the status list itself (no predicted status).
+	// caster or the enemy a casting helper belongs to -, from whoever put it there; read from the status list itself (no predicted status).
 	private static bool StandsAtImpact(IBaseAction action, IBattleChara player, TankbusterForecast.Cast cast)
 	{
 		var key = DefensiveValues.MitigatingStatusesByActionId.ContainsKey(action.AdjustedID) ? action.AdjustedID : action.ID;
@@ -674,7 +676,9 @@ public partial class CustomRotation
 		}
 
 		return TankbusterForecast.LongestCopy(player, statuses, false) >= cast.Horizon
-			|| (!cast.Learned && TankbusterForecast.LongestCopy(cast.Source, statuses, false) >= cast.Horizon);
+			|| (!cast.Learned && (TankbusterForecast.LongestCopy(cast.Source, statuses, false) >= cast.Horizon
+				|| (TankbusterTable.DebuffCarrierOf(cast.Source) is { } carrier
+					&& TankbusterForecast.LongestCopy(carrier, statuses, false) >= cast.Horizon)));
 	}
 
 	private static float After(float predicted, List<PlanCandidate> candidates, int mask, out float cost, out int count)

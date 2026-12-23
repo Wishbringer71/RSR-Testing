@@ -113,8 +113,9 @@ geprüft, nicht im Spiel beobachtet; „Modell“: gegen ein Modell der Regel, n
   „round trip … s“ und die Entscheidungszeile der Meldung gegen das Zufügen im Mitschnitt.
 - *Gemeldeter Treffer (M1):* Die Unverwundbarkeit, nach der Meldung gedrückt, ist vor dem Zufügen beim Server (Median
   0,58 s, kürzest 0,18 s); ihr Status steht mit der Aktion, nicht erst nach deren Verzug. Stimmt sie nicht, kostet die Regel nichts außer dem Druck; der Tank fällt wie ohne sie.
-- *Wirkender ist der Gegner mit dem Debuff (P4):* Ob ein Debuff auf dem Boss den Treffer eines Helfers mindert, ist
-  unbelegt; für einen Helfer zählt er nicht (TODO, „Tankbuster eines Helfers: Reflexion als Glied des Plans“).
+- *Ein Debuff auf dem Boss mindert auch den Treffer seines Helfers (P4):* belegt an 30 Mitschnitten für Helfer mit dem
+  Namen genau eines anvisierbaren Gegners (Konzept 08, „Gegner-Debuffs am Tankbuster und am Raidwide“); für jeden anderen
+  Helfer zählt kein Debuff.
 - *Ziel eines Wirkens (F1, T5):* Ein gezieltes Wirken trifft das Ziel, das es beim Wirkbeginn hatte (BossModReborn,
   Gemeinschaftsquelle). Stimmt sie nicht, geht die Hilfe an den Falschen, und eine Übernahme nach B lenkt den Treffer
   nicht um; „take-over did not move …“ zeigt es, und für diesen Gegner gibt es dann keine Übernahme mehr.
@@ -352,12 +353,9 @@ Wirken zurück, wenn die Deckung über jedes Wirken reicht.
    „Ein Tankbuster ist der Cast samt seiner Treffer", A454) –, als Anteil an deinen maximalen LP, mal jede Minderung,
    die über H_S steht – deine (gegen seine Schadensart, Dark Mind je Art), die Reflexion des Co-Tanks, Zermürben oder
    Stumpfsinn auf dem Gegner, der den Tankbuster wirkt, eine Minderung eines Heilers auf dir – und geteilt durch eine
-   Erhöhung der maximalen LP, die dann steht (`TankbusterTable.PredictedShare`). Wirkt ein Helfer, zählen Debuffs auf
-   dem Boss nicht, weil P die Status des Wirkenden liest, und Reflexion ist kein Glied: Ob ein Debuff auf dem Boss den
-   Treffer eines Helfers erreicht, ist unbelegt, und gezählt bekäme der Treffer 10 % weniger, als er nimmt – wie beim
-   Marker ohne Wirken („Ein Marker ohne Wirken“) die sichere Richtung nach „ohne Risiko“. Die Kandidatenwahl
-   (`PlanCandidates`) nimmt Reflexion auch bei einem Helfer-Cast als Glied auf (*Defekt*, TODO,
-   „Tankbuster eines Helfers: Reflexion als Glied des Plans“).
+   Erhöhung der maximalen LP, die dann steht (`TankbusterTable.PredictedShare`). Wirkt ein Helfer, zählen
+   die Debuffs auf dem Gegner seines Namens mit, und Reflexion ist ein Glied des Plans wie beim Boss selbst (A1310); gibt
+   es keinen solchen Gegner oder mehrere, zählen weder sie noch Reflexion.
 2. **Was du hast (B):** LP jetzt plus die Barrieren, die über H_S stehen; läuft eine vorher ab, zählt keine (die früheste
    entscheidet). Ein großer Heilerschild, der hält, zählt voll – sein Hinweis.
 3. **Was du noch tun kannst:** jede eigene Abwehr, die erlernt, aktiviert und nach ihren eigenen Prüfungen nutzbar ist
@@ -880,8 +878,8 @@ ohne Wirken in der Entscheidungszeile, darunter vor Blitzga und Blitzbogen, die 
   mehr als 0,2 s später kommen und zusammenpassen.
 - **Genutzt** (`TankbusterForecast`, `Learned`): Steht ein nicht verworfener Marker auf dir, kommt kein Wirken auf dich
   zu und hat die Tabelle die gelernte Aktion gemessen, gilt sie als Tankbuster auf dich, fällig nach der gelernten Zeit
-  ab dem Erscheinen des Markers. Gerechnet wird ohne Debuffs am Gegner – der Treffer kann von einem Helfer kommen, den
-  ein Debuff auf dem Boss nicht erreicht –; Reprisal und Ähnliches zählen nicht und werden nicht geplant. Der Plan wählt
+  ab dem Erscheinen des Markers. Gerechnet wird ohne Debuffs am Gegner – wer trifft, ist vor dem Treffer nicht bekannt, und
+  dein Ziel muss es nicht sein –; Reprisal und Ähnliches zählen nicht und werden nicht geplant. Der Plan wählt
   Bündel oder Unverwundbarkeit wie sonst, mit Summe und Dauer der Serie, die unter der gelernten Aktion liegt (Konzept
   13, A454). Ohne Ziel des Spielers oder nach Ablauf der gelernten Zeit kein Plan. Die gelernte Zeit ist der kürzeste
   Verzug; kommt der Treffer später, enden Plan und Erkennung vor ihm (*Defekt*, TODO,
@@ -1117,8 +1115,8 @@ ungeschütztes dorthin brächte – die Schranke der allgemeinen Streckung (Konz
 - *Im Kampf:* Zwei Raidwides kurz nacheinander bekommen je ein Werkzeug statt der erste beide und der zweite keines. Ein
   ungemessener Raidwide bekommt eines – beim ersten Auftreten weiß RSR nicht, dass er groß ist; danach misst ihn die
   Tabelle.
-- *Grenzen:* Ob Reflexion auf dem Boss den Treffer eines unsichtbaren Helfers mindert, ist unbelegt; hält sie das
-  Gruppenwerkzeug zurück und trifft der Helfer, fehlt dem Raidwide eine Minderung, außer die Schranke weicht. Eine
+- *Grenzen:* Reflexion auf dem Boss mindert auch den Treffer seines unsichtbaren Helfers (Konzept 08, „Gegner-Debuffs am
+  Tankbuster und am Raidwide“); trifft eine Figur, die nicht zu ihm gehört, fehlt dem Raidwide eine Minderung. Eine
   Reflexion aus der Einzelabwehr (Tankbuster) hält das Gruppenwerkzeug ebenso, solange sie wirkt. Die Reflexion eines
   anderen Tanks zählt nicht: Die Streckung liest nur die eigenen Aktionen.
 

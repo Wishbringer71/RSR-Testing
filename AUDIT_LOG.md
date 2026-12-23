@@ -40597,6 +40597,31 @@ in keiner Sprache eingepflegt.
   unter „holding:“ noch eine Schadensrückhaltung von Maschinist, Schnitter, Dunkelritter oder Revolverklinge
   (`damage-hold-frees-last-weave`). Steht dort eine, hält die Regel zu lange.
 
+### A1310 · Ein Debuff auf dem Boss mindert auch die Treffer seiner unsichtbaren Helfer (23.12.2026)
+
+- *Anlass:* TODO-Defekt: Reflexion werde im Tankbuster-Plan mitgerechnet, obwohl sie einen Helfer nicht erreiche. Diese
+  Prämisse stammte aus einer Gemeinschaftsquelle und war nie gemessen.
+- *Messung (30 Mitschnitte):* 13.153 Treffer von Figuren, die nie jemand anvisierte und die den Namen genau eines
+  anvisierbaren Gegners tragen. Lag der Debuff nur auf dem Boss, kam der Treffer mit Reflexion 11,5 % ± 0,5, mit
+  Stumpfsinn 11,8 % ± 0,7 und mit Zermürben 9,1 % ± 0,8 kleiner an; bei Treffern des Bosses selbst 10,9, 12,2 und 7,1 %.
+  Gegenprobe mit gleicher Aktion, gleichem Ziel und gleichen Status auf ihm: Reflexion im Median 11,7 % (29 Paare aus
+  zwölf Aktionen, elf davon zwischen 6,7 und 14,3 %, eine mit einem einzelnen Paar entgegengesetzt).
+- *Folge:* Der Defekt lag andersherum. Reflexion gehört in den Plan; falsch war, dass RSR die Debuffs auf dem Boss bei
+  einem Helfertreffer nicht mitzählte. Die Vorhersage fiel dadurch um rund 10 % je Debuff zu hoch aus, und die gelernten
+  Werte aus solchen Treffern um ebenso viel zu niedrig.
+- *Optionen:* Reflexion bei Helfern streichen (Vorschlag im TODO) nähme dem Tank 10 % Schutz, die wirken; nichts tun
+  ließe Vorhersage und Lernen falsch; gewählt ist, die Debuffs des Bosses mitzulesen.
+- *Behebung:* Zu einem nicht anvisierbaren Wirkenden sucht RSR den einen lebenden Gegner desselben Namens, der im Gebiet
+  schon anvisierbar war, und zählt dessen Debuffs einmal mit (`TankbusterTable.DebuffCarrierOf`, gelesen in
+  `MitigationFactor` und im Tankbuster-Plan). Gibt es keinen oder mehrere, zählen sie nicht, und Reflexion ist dann auch
+  kein Glied des Plans. `MitigationFactor` trägt Vorhersage und Lernen von Tankbustern, Flächen und Serien, deshalb
+  gilt es für alle.
+- *Bilanz:* besser: Raidwides und Tankbuster von Helfern werden richtig groß gelernt, und eine liegende Reflexion spart
+  dem Tank einen zweiten Knopf. Schlechter: Trägt ein Helfer den Namen des Bosses und ist doch unabhängig von ihm,
+  rechnete RSR 10 % Schutz zu viel; in den Mitschnitten kam das im Median bei keinem Boss mit mehr als einem Paar vor.
+- *Grenze:* Alte gelernte Werte bleiben zu klein, bis ein neuer Treffer sie anhebt.
+- *Prüfgrad:* Messung an Mitschnitten, Wirkkette am Code, Compile, Prüfskripte; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
@@ -41043,3 +41068,4 @@ geben den Stand vom 14.10.2026 wieder.
 | C289 | A606 (06.11.2026) und Konzept 14: Trick Attack trage die Schwelle „Time to kill“ 10 s wirksam, Kunai's Bane mit derselben Vorgabe jetzt auch | Widerrufen in A1292: Beim Anlegen der Einstellung setzte `BaseAction.Config` die Schwelle jeder Aktion mit `TargetStatusProvide` auf 0; beide Debuffs fielen weiter auf jedes sterbende Rudel. Gelesen war die Vorgabe der Rotation, nicht der Wert, der im Spiel ankommt. | A1292 |
 | C290 | A1057 (13.12.2026) und Konzept 03: Dass jede Rotation unter dem Schlüssel liest, der sie nennt, koste nur bei einer Umbenennung, die `MatchesRotationName` nicht erkennt, ihre Werte | Widerrufen in A1296: Auch wer nie gewählt hatte und seine laufende Rotation in der Liste anklickte, verlor sie, weil der Schlüssel vom leeren auf den Typnamen wechselte; ebenso jede Dienstrotation mit dem Umzug der Namensräume. | A1296 |
 | C291 | „Für Ressourcen zählt das Überlaufen, nicht der Einsatz“ (Konzept 03, aus der Erhebung A464): eine gesparte Leiste könne nur durch Überlaufen verloren gehen | Widerrufen in A1304: Sie verfällt auch mit dem Tod des letzten Bosses, beim Schnitter ein ganzer Enshroud | A464, A1304 |
+| C292 | Konzept 13 und 08 (aus einer Gemeinschaftsquelle): Treffer unsichtbarer Helfer tragen die Debuffs des Bosses nicht | Widerrufen in A1310: Gemessen an 13.153 Helfertreffern mindern Reflexion, Stumpfsinn und Zermürben auf dem Boss sie so stark wie seine eigenen Treffer | A1310 |

@@ -152,6 +152,10 @@ internal static class KillOrder
 	// that carry a group's name and cast its spells never are (six with 44 HP in each tablitaur fight on 11.11.2026).
 	private static readonly HashSet<ulong> _seenTargetable = [];
 	private static readonly HashSet<ulong> _present = [];
+
+	/// <summary>Whether this figure has been targetable since the player entered the area.</summary>
+	internal static bool SeenTargetable(ulong id) => _seenTargetable.Contains(id);
+
 	private static readonly List<ulong> _gone = [];
 	private static uint _territory;
 

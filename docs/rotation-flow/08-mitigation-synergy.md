@@ -1204,8 +1204,25 @@ In jeder anderen Lage fällt Reflexion wie ohne diese Regel. Das gilt für alle 
 - Akhmorning, „Raiding Fundamentals" (Gemeinschaftsquelle):
   - Ein Debuff muss liegen, bevor der Treffer festgelegt wird, also während des Zauberbalkens. Zwischen dem Ende des
     Balkens und dem Schaden gelegt, wirkt er nicht.
-  - Schaden, den unsichtbare Hilfsfiguren austeilen, mindert ein Debuff auf dem sichtbaren Boss „usually" nicht; es
-    gibt Ausnahmen (E7S).
+  - Schaden, den unsichtbare Hilfsfiguren austeilen, mindere ein Debuff auf dem sichtbaren Boss „usually" nicht. Das
+    ist für die gemessenen Kämpfe widerlegt (folgender Absatz).
+
+**Ein Debuff auf dem Boss mindert auch die Treffer seiner unsichtbaren Hilfsfiguren** (A1310). Gemessen an 13.153 Treffern
+nie anvisierter Figuren, die den Namen genau eines anvisierbaren Gegners tragen, aus 30 Mitschnitten; Reflexion, Stumpfsinn
+und Zermürben lagen dabei nur auf dem Boss:
+
+| Debuff | Treffer der Hilfsfigur, alle (n) | gleiche Aktion, gleiches Ziel, gleiche Status auf ihm: Median (Paare) | Treffer des Bosses selbst |
+|---|---|---|---|
+| Reflexion | 11,5 % ± 0,5 (2.993) | 11,7 % (29) | 10,9 % ± 0,4 |
+| Stumpfsinn | 11,8 % ± 0,7 (2.224) | 10,2 % (16) | 12,2 % ± 0,7 |
+| Zermürben | 9,1 % ± 0,8 (1.884) | 7,0 % (6) | 7,1 % ± 0,6 |
+
+Die Paare der Reflexion stammen aus zwölf Aktionen von elf Bossen; bei elf Aktionen liegt der Median zwischen 6,7 und
+14,3 %, die zwölfte ist ein einzelnes Paar mit mehr statt weniger Schaden. Damit wirkt der Debuff auf Hilfsfigur und Boss
+gleich. *Grenze:* Eine Hilfsfigur mit eigenem Namen, der keinem anvisierbaren
+Gegner gehört, oder mit dem Namen mehrerer ist nicht gemessen; für sie rechnet RSR nur mit den Status auf ihr selbst.
+RSR liest deshalb zu einem nicht anvisierbaren Wirkenden den einen Gegner desselben Namens, der im Gebiet schon anvisierbar
+war, und zählt dessen Debuffs einmal mit (`TankbusterTable.DebuffCarrierOf`).
 
 **Die Fälle mit Wahl und ihre Entscheidung nach seinem Kriterium:**
 
@@ -1227,9 +1244,9 @@ vorhergesagten Treffer hinaus. Preis: Ohne Messung der Tankbuster-Größe gilt d
 wie der Spieler selbst; dasselbe Restrisiko, das die Regel für ihn schon trägt.
 
 **Grenzen:**
-- *Hilfsfiguren:* Kommt der angesagte Raidwide von einer Hilfsfigur, wirkt Reflexion dort vermutlich nicht. Dann hält
-  die Regel umsonst; der Tank war am Tankbuster gedeckt, verloren sind 10 % an ihm. Ob ein Raidwide von einer Hilfsfigur
-  kommt, misst RSR nicht. Das Protokoll nennt je Landung die getroffenen Gruppenmitglieder (A242); im 48-Spieler-Inhalt
+- *Hilfsfiguren:* Kommt der angesagte Raidwide von einer Hilfsfigur des Bosses, wirkt Reflexion dort wie am Boss
+  („Quellen zum Fall mit Wahl“). Nur bei einer Figur mit fremdem Namen ist das ungemessen; dann hält die Regel
+  schlimmstenfalls umsonst, und am gedeckten Tank fehlen 10 %. Das Protokoll nennt je Landung die getroffenen Gruppenmitglieder (A242); im 48-Spieler-Inhalt
   landeten die gelisteten Casts nur auf ihrem Wirkenden, der Treffer kam als gleichnamige Folgeaktion oder gar nicht
   (A272; Konzept 13, „Wen ein gelisteter Flächencast erreicht“).
 - *Andere Spieler:* Ein zweiter Tank kann den Raidwide mit seiner Reflexion decken. Das ist Verhalten eines anderen

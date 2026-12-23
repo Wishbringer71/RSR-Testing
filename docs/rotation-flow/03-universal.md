@@ -5034,7 +5034,7 @@ party member in danger before an announced hit and no other party mitigation is 
     Der Paladin nimmt eine Fläche, deren Schaden das Konzept nicht kennt, auch dort, wo die Gruppe durch sein Bleiben
     nichts gewinnt – der Treffer landet im liegenden Arms Up, oder er liegt außerhalb des Bands, in dem die 15 % ein
     Leben retten („Warum diese Regel“, *Schutzkanal gegen Tank*); geht er mit nur Reflexion bereit, bleibt ein Mitglied
-    ohne Minderung, wenn der Wirker fern steht oder ein Helfer wirkt.
+    ohne Minderung, wenn der Wirker fern steht.
   - *Numinosum und Tanzimprovisation* halten so nicht. Die Minderung des Numinosums (Status 849, 10 s) vergibt das
     Wirken einmal, und sie bleibt nach dem Abbruch (Konzept 14, „Wo Angriff die Abwehr beendet: die Kanäle“); der Kanal
     erneuert danach nur das Regen im Ring. Was das Regen nach dem Gang nicht mehr heilt, heilt RSRs Heilung nach den LP.

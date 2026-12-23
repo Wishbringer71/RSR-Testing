@@ -436,3 +436,6 @@ What this release changes in the fight. For the whole distance from upstream, se
 Samurai and Dragoon kept weaves free for their burst and skipped Reprisal, Dark Missionary, Heart of Light, Tactician,
 Dismantle or Feint for an announced hit altogether. They now wait only while a later weave is still free before it; the
 last one belongs to the mitigation. A defence you ask for by command never waits.
+**Reprisal, Addle and Feint on a boss now count for the hits of its invisible helpers.** Many raidwides and some
+tankbusters are cast by a helper you cannot target. The logs show that a debuff on the boss reduces them just as much, so
+the predicted size of the hit, the plan for a tankbuster and the learned damage figures now include it.

@@ -721,7 +721,8 @@ internal static class TankbusterTable
 
 	/// <summary>
 	/// The share of a hit that gets through the mitigation standing now: on the target, and on the
-	/// attacker by the action's damage type. Where the type is neither physical nor magical, the smaller
+	/// attacker by the action's damage type, for a helper also on the enemy it belongs to (<see cref="DebuffCarrierOf"/>).
+	/// Where the type is neither physical nor magical, the smaller
 	/// of the attacker's two reductions counts - the reading errs low rather than high. With a
 	/// <paramref name="horizon"/>, a status that runs out before it does not count.
 	/// </summary>
@@ -747,7 +748,19 @@ internal static class TankbusterTable
 
 		if (attacker != null)
 		{
-			foreach (var status in StatusesOf(attacker, horizon))
+			var onEnemy = StatusesOf(attacker, horizon);
+			if (DebuffCarrierOf(attacker) is { } carrier)
+			{
+				foreach (var status in StatusesOf(carrier, horizon))
+				{
+					if (!onEnemy.Contains(status))
+					{
+						onEnemy.Add(status);
+					}
+				}
+			}
+
+			foreach (var status in onEnemy)
 			{
 				if (!DefensiveValues.TryStatus(status, out var value))
 				{
@@ -767,6 +780,56 @@ internal static class TankbusterTable
 		}
 
 		return factor;
+	}
+
+	private static readonly Dictionary<ulong, IBattleChara?> _debuffCarrier = [];
+	private static long _debuffCarrierFrame;
+
+	/// <summary>
+	/// The enemy whose debuffs reduce the hits of <paramref name="attacker"/> beside its own: for a figure nobody can target,
+	/// the one enemy of its name that has been targetable in this area. Reprisal, Addle and Feint on a boss take the same off
+	/// its helpers' hits as off its own - measured over 13,153 helper hits in 30 logs (concept 08, "Gegner-Debuffs am
+	/// Tankbuster und am Raidwide", A1310). Null for a targetable attacker, and where no enemy or several carry the name:
+	/// that is not measured, and counting a debuff that does not reach the hit would make it look smaller than it is.
+	/// </summary>
+	internal static IBattleChara? DebuffCarrierOf(IBattleChara attacker)
+	{
+		if (attacker.IsTargetable || attacker.NameId == 0)
+		{
+			return null;
+		}
+
+		if (_debuffCarrierFrame != DataCenter.Frame)
+		{
+			_debuffCarrierFrame = DataCenter.Frame;
+			_debuffCarrier.Clear();
+		}
+
+		if (_debuffCarrier.TryGetValue(attacker.GameObjectId, out var known))
+		{
+			return known;
+		}
+
+		IBattleChara? carrier = null;
+		foreach (var obj in ECommons.DalamudServices.Svc.Objects)
+		{
+			if (obj is not IBattleChara chara || chara.NameId != attacker.NameId || chara.GameObjectId == attacker.GameObjectId
+				|| chara.IsDead || !KillOrder.SeenTargetable(chara.GameObjectId) || !chara.IsEnemySideFigure())
+			{
+				continue;
+			}
+
+			if (carrier != null)
+			{
+				carrier = null;
+				break;
+			}
+
+			carrier = chara;
+		}
+
+		_debuffCarrier[attacker.GameObjectId] = carrier;
+		return carrier;
 	}
 
 	private static bool CarriedVulnerability(IBattleChara target, List<uint> appliedByHit)

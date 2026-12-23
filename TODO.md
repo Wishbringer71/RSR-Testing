@@ -127,16 +127,6 @@ Nächster Schritt: am Code messen, welche Minderung gegen den laufenden Strom oh
 die Vorausschau; dann Code.
 Konzept 08, „Der Verbraucher: vorausberechnete Gesundheit statt zweiter Mechanismus“.
 
-### Tankbuster eines Helfers: Reflexion als Glied des Plans · N
-
-Wirkt ein unsichtbarer Helfer den Tankbuster, plant der Tank Reflexion als Glied mit 10 % Minderung ein, obwohl sie den
-Helfer nicht erreicht; der Treffer kommt 10 % stärker an als gerechnet, und ein knappes Bündel reicht nicht. Debuffs,
-die schon auf dem Boss stehen, rechnet der Plan richtig nicht ein (P liest den Wirkenden).
-Ort: `CustomRotation_Tankbuster.PlanCandidates` (Wert `enemy`), `TankbusterForecast.Cast`.
-Nächster Schritt: der Cast trägt, ob ein Helfer ihn wirkt (`DataCenter.AreaCastHelperIds`); dann zählt `enemy` wie beim
-gelernten Treffer nicht.
-Konzept 09, „Die Rechnung“.
-
 ### Doppelter Tankbuster: Hilfe nach der Zahl der Wirkungen statt nach dem Schutz · N
 
 Bei einem Tankbuster auf beide Tanks geht die Hilfe an den Tank mit einer großen Minderung statt an den mit zwei

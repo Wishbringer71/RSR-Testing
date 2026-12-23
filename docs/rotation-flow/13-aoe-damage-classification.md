@@ -482,7 +482,7 @@ kommt und unverknüpft bleibt.
 **Casts unsichtbarer Helfer zählen wie die sichtbarer Gegner** (A277). Viele Raidwides löst ein nicht anvisierbarer
 Helfer aus, oft mit einer anderen Id als der sichtbare Cast des Bosses (Akhmorning, „Raiding Fundamentals“, 02.10.2026:
 bei Zaubern, deren Wirkung später eintritt oder weiterläuft, sind „often invisible, untargetable entities responsible“;
-ein Debuff auf dem Boss wie Reflexion mindert deren Schaden „usually“ nicht — Folge für die Gegner-Debuffs in Konzept 08, „Gegner-Debuffs am Tankbuster und am Raidwide“). Ebenso wirkt ein Boss außerhalb des Felds seine Raidwides nicht anvisierbar. Die Flächenerkennung liest deshalb
+dass ein Debuff auf dem Boss deren Schaden meist nicht mindere, ist an 30 Mitschnitten widerlegt, Konzept 08, „Gegner-Debuffs am Tankbuster und am Raidwide“). Ebenso wirkt ein Boss außerhalb des Felds seine Raidwides nicht anvisierbar. Die Flächenerkennung liest deshalb
 neben der Gegnerliste jede nicht anvisierbare Figur der Gegnerseite – Kämpfer (`BattleNpcSubKind.Combatant`), Teil eines
 Gegners (`BNpcPart`), Helfer (Unterart 11, in FFXIVClientStructs ohne Namen, bei BossModReborn `Helper`) oder ohne
 Unterart, und kein Gruppenmitglied (`ObjectHelper.IsEnemySideFigure`, A327, A334) –, solange sie eine Aktion der
@@ -1562,7 +1562,9 @@ gesicherten Weg wie die Flächentabelle.
 
 **Fehler nur nach unten:**
 - Eine Minderung, die kein Text beziffert (unverknüpfter Status, Merkmalswert unterhalb der Merkmalsstufe), wird nicht herausgerechnet.
-- Treffer unsichtbarer Helfer tragen die Debuffs des Bosses nicht.
+- Ein Treffer eines unsichtbaren Helfers wird um die Debuffs des Gegners gleichen Namens zurückgerechnet (A1310). Trägt der
+  Helfer keinen oder den Namen mehrerer, bleiben sie unberücksichtigt. Werte aus Fassungen davor sind bei solchen
+  Treffern um bis zu 10 % je Debuff zu klein, bis der nächste Treffer sie anhebt.
 - Eine Messung bei gleicher Stufe ohne die Gegenstandsstufengrenze des Inhalts in einem Inhalt, der nicht über die
   Inhaltssuche kam: Der Anteil fällt kleiner aus und wird abgelegt. Erkannt werden eine Stufe über der des Inhalts und
   eine Gruppe ohne Beschränkung aus der Inhaltssuche (Abschnitt „Ohne Stufensynchronisation: nicht abgelegt“).
