@@ -336,7 +336,7 @@ internal static partial class DataCenter
 					continue;
 				}
 
-				if (IsHostileCastingBase(h, act =>
+				if (IsAreaCastInWindow(h, act =>
 				{
 					if (!OtherConfiguration.HostileCastingArea.Contains(act.RowId)
 						|| !AreaCastReachesParty(h, act))

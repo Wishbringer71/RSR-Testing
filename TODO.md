@@ -541,15 +541,6 @@ Ort: Blickwache, Wahl der Richtung.
 Nächster Schritt: den Rand aus der gemessenen Unschärfe ableiten; dann Code.
 Konzept 03, „Blickangriffe: nicht in einen Blick drehen“.
 
-### Vorfilter: Zeitfenster an kurzen gelisteten Casts nachzählen · N
-
-Ein gelisteter Flächencast von höchstens einem GCD Gesamtzeit öffnet die Minderung nie. An den Protokollen vom Oktober
-war das dreimal der Engpass; 33 von 181 Treffern ohne Abwehr blieben unzugeordnet.
-Ort: `IsHostileCastingBase`, Zeitfenster.
-Nächster Schritt: die Auszählung an seinen jüngsten Protokollen wiederholen, jeden Treffer zugeordnet, und das Fenster mit
-dieser Bilanz entscheiden.
-Konzept 13, „Der Vorfilter davor: der unterbrechbare Cast“.
-
 ### Kegelform: Winkel aus dem Omen am Modulcode gegenprüfen · N
 
 Zeigt das Omen eines Kegels nicht den Winkel des Treffers, zählt RSR Mitglieder am Rand als nicht getroffen;

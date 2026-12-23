@@ -61,7 +61,7 @@ internal static partial class DataCenter
 			var h = casters[i];
 			if (h != null && h.IsValid() && h.IsCasting && OtherConfiguration.HostileCastingArea.Contains(h.CastActionId))
 			{
-				open = Math.Min(open, CastWindowLeft(h, predicted || h.IsCastInterruptible));
+				open = Math.Min(open, AreaCastWindowLeft(h, predicted || h.IsCastInterruptible));
 			}
 		}
 
@@ -102,6 +102,11 @@ internal static partial class DataCenter
 		var left = caster.TotalCastTime - caster.CurrentCastTime;
 		return untilHit ? PressDeadline(left) : Math.Max(0f, left - DefaultGCDTotal);
 	}
+
+	// As above, with the window an area cast under two GCDs has of its own (IsAreaCastInWindow).
+	private static float AreaCastWindowLeft(IBattleChara caster, bool untilHit) => !untilHit && IsShortCast(caster)
+		? Math.Min(PressDeadline(caster.TotalCastTime - caster.CurrentCastTime), ShortCastWindowLeft(caster))
+		: CastWindowLeft(caster, untilHit);
 
 	private static float PressDeadline(float hitIn) => Math.Max(0f, hitIn - Math.Max(0f, TankbusterForecast.RoundTrip));
 

@@ -41639,6 +41639,29 @@ zusammen“.
 *Vorhersage:* `area-hits-together-noted`: Wirken zwei Gegner Brodelnder Kampfgeist (#46466, #46467) zugleich, steht „area hits
 together: …“ in der Spur; fehlt die Zeile dort, greift die Regel nicht.
 
+**Anlass:** TODO „Vorfilter: Zeitfenster an kurzen gelisteten Casts nachzählen“.
+
+**Befund:** `IsHostileCastingBase` antwortet, solange der Balken noch einen bis zwei GCDs läuft. Ein gelisteter Cast bis zu
+einem GCD Gesamtzeit öffnete die Minderung über diesen Weg nie, einer von 2,7 s nur 0,2 s lang. Der zweite Weg im letzten GCD
+gilt nur gemessenen Treffern ab 25 %.
+
+**Messung:** statt der Protokolle vom Oktober alle 30 Mitschnitte bis 22.12.2026, jede Landung einer gelisteten Aktion auf
+mindestens zwei Mitglieder ihrem Cast zugeordnet: 1.217 Landungen; 64 von 13 Aktionen aus einem Cast bis 2,5 s, 43 von 17
+Aktionen bis 3,2 s. Je 25 davon nahmen mindestens 25 % oder ließen ein Mitglied unter 65 %. Die 33 im Oktober nicht
+zugeordneten Treffer sind damit nicht nachträglich zugeordnet; die neue Zählung geht vom Cast aus und lässt keinen Rest.
+
+**Änderung:** `IsAreaCastInWindow` gibt einem nicht unterbrechbaren gelisteten Flächencast unter zwei GCDs den ersten GCD als
+Fenster, solange ein Druck noch vor dem Einschlag ankommt. Leser: Minderung (`IsHostileCastingArea`), Schutz des Spielers
+(`FindAreaHitOnPlayer`), Vorausheilung (`IsHostileCastingAreaUnrated`), Restzeit der offenen Abwehr (`FindAreaDefenseOpenFor`).
+Tankbuster und Rückstoß unverändert.
+
+**Verworfen:** Nullvariante; der Vorfilter gelockert für alle Leser. Gründe in Konzept 13, „Der Vorfilter davor: der
+unterbrechbare Cast“.
+
+**Preis:** Bricht der Gegner den kurzen Cast ab, ist eine Minderung umsonst ausgegeben.
+
+**Prüfgrad:** Compile, Prüfskripte, Auszählung der Mitschnitte. Im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

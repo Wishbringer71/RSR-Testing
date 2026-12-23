@@ -539,9 +539,33 @@ internal static partial class DataCenter
 			|| (h.CastTargetObjectId is not 0 and not 0xE0000000 && h.CastTargetObjectId == h.TargetObjectId));
 	}
 
+	/// <summary>
+	/// The window in which a listed area cast is answered (concept 13, "Ein kurzer Cast bekommt ein Fenster von einem GCD"):
+	/// the one of <see cref="IsHostileCastingBase"/>, and for a cast under two GCDs, whose window there is shorter than a GCD
+	/// or none, the first GCD of the cast while a press still arrives before it lands.
+	/// </summary>
+	private static bool IsAreaCastInWindow(IBattleChara h, Func<Action, bool> check)
+	{
+		if (IsHostileCastingBase(h, check))
+		{
+			return true;
+		}
+
+		return IsShortCast(h) && !h.IsCastInterruptible && IsAreaCastEnemy(h) && ShortCastWindowLeft(h) > 0f
+			&& PressReachesBeforeSnapshot(h.TotalCastTime - h.CurrentCastTime)
+			&& TryGetCastAction(h, out var action) && check(action);
+	}
+
+	// Under two GCDs in all: the cast window, one to two GCDs before the end, is shorter than a GCD.
+	private static bool IsShortCast(IBattleChara? h) =>
+		h != null && h.GameObjectId != 0 && h.HasNativeState() && h.IsCasting && h.TotalCastTime - DefaultGCDTotal < DefaultGCDTotal;
+
+	private static float ShortCastWindowLeft(IBattleChara h) =>
+		Math.Max(0f, Math.Min(DefaultGCDTotal, h.TotalCastTime) - h.CurrentCastTime);
+
 	public static bool IsHostileCastingArea(IBattleChara h)
 	{
-		return IsHostileCastingBase(h, (act) =>
+		return h != null && IsAreaCastInWindow(h, (act) =>
 		{
 			// Contains, not a walk over the set. All four of these lists were searched with a
 			// foreach that compared every id in turn - O(n) out of a structure whose whole purpose
@@ -1036,7 +1060,7 @@ internal static partial class DataCenter
 			}
 
 			// The same recognition the flag uses, asked of the player instead of the party.
-			if (IsHostileCastingBase(h, act => OtherConfiguration.HostileCastingArea.Contains(act.RowId)
+			if (IsAreaCastInWindow(h, act => OtherConfiguration.HostileCastingArea.Contains(act.RowId)
 				&& AreaCastCanReachPlayer(h, act)
 				&& AreaCastIsWorthMitigating(act.RowId, h)))
 			{

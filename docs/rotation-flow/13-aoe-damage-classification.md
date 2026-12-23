@@ -827,18 +827,29 @@ Einzelabwehr.
 **Er setzt den Anteil je Aktion voraus,** den es beim Entfernen des Rückfalls nicht gab; deshalb ist dieselbe Frage mit
 der Messung anders zu beantworten als ohne sie.
 
-**Das Zeitfenster des Vorfilters war an seinen Protokollen selten der Engpass (A283).** Ein gelisteter Cast von
-höchstens einem GCD Gesamtzeit öffnet über diesen Weg nie. Ausgezählt wurden die Flächentreffer auf ihn ab 5 % mit
-mindestens zwei Zielen und ob in den zehn Sekunden davor eine Flächenabwehr-Entscheidung stand: im Protokoll
-04.–10.10.2026 285 Treffer, 181 ohne Entscheidung — 3 davon gelistet mit kurzer Wirkzeit, 42 ohne Wirkzeit (keinem Cast
-vorhersehbar, nur BossModReborn oder ein Marker kündigt sie an), 41 nicht auf der ausgelieferten Liste, 62 gelistet mit
-langer Wirkzeit, aus älteren Builds, deren Ursachen A272 und A277 behoben haben (leere Landungen, Helfer); im Protokoll
-vom 13.10.2026 30 Treffer, 14 ohne Entscheidung, davon 10 Meteoreinschlag von Helfern (A277), kein kurzer Cast. 33 der
-181 ordnete die Auszählung keiner dieser Gruppen zu. Das Fenster war damit in drei gemessenen Fällen der Engpass; ob
-unter den 33 weitere liegen, ist unbelegt. *Offen, mit Preis* (TODO,
-„Vorfilter: Zeitfenster an kurzen gelisteten Casts nachzählen“): Konstruktion: die Auszählung an seinen jüngsten
-Protokollen wiederholen, jeden Treffer zugeordnet, und das Fenster mit dieser Bilanz entscheiden; Preis bis dahin: Vor
-einem kurzen gelisteten Cast kommt keine Minderung.
+**Ein kurzer Cast bekommt ein Fenster von einem GCD** (A1399, `DataCenter.IsAreaCastInWindow`). Der Vorfilter antwortet, solange
+der Balken noch einen bis zwei GCDs läuft. Ein Cast bis zu einem GCD Gesamtzeit öffnete ihn damit nie, einer von 2,7 s nur
+0,2 s lang – kürzer als der Weg zum nächsten Einschiebeplatz. Ein gelisteter, nicht unterbrechbarer Flächencast unter zwei
+GCDs Gesamtzeit antwortet deshalb vom Wirkbeginn an einen GCD lang, solange ein Druck noch vor dem Einschlag ankommt
+(`DataCenter.PressReachesBeforeSnapshot`). Was danach geschieht, entscheidet dieselbe Größenregel wie bei jedem anderen Cast:
+unbewertet mindern, klein auslassen.
+- *Warum ein GCD:* In einem GCD liegt mindestens ein Einschiebeplatz. Mehr braucht die Minderung nicht, und ein längeres
+  Fenster nähme sie einem Cast, dem sie schon einmal angeboten war.
+- *Gemessen* (30 Mitschnitte bis 22.12.2026, 1.217 Landungen gelisteter Casts auf mindestens zwei Mitglieder): 64 Landungen
+  von 13 Aktionen kamen aus einem Cast bis 2,5 s, 43 von 17 Aktionen aus einem bis 3,2 s. Je 25 davon nahmen mindestens 25 %
+  oder ließen ein Mitglied unter 65 %, darunter Tödliche Wiedergeburt (1,7 s, 68 bis 137 % der Gesundheit), Welt des Nichts
+  (0,2 s) und Kosmospeicher (0,9 s, bis 82 %). Die gemessenen ab 25 % öffnet im letzten GCD schon der zweite Weg; ohne
+  dieses Fenster blieben der erste Einschlag jeder solchen Aktion und jeder zwischen 10 und 25 % auf eine verletzte Gruppe
+  ohne Minderung.
+- *Umfang:* Minderung, der Schutz des Spielers und die Vorausheilung lesen dasselbe Fenster; Tankbuster und Rückstoß behalten
+  den Vorfilter. Vor einem Cast, vor dem kein Druck mehr ankommt, öffnet nichts: Welt des Nichts sagt nur BossModReborn an,
+  wenn überhaupt.
+- *Verworfen:* Nullvariante – je neuer kurzer Aktion ein ungeminderter erster Treffer, und die mittleren nie. Den Vorfilter
+  für alle Leser lockern – er verschöbe Tankbuster und Rückstoß mit.
+- *Preis:* Bricht der Gegner den kurzen Cast ab oder verfehlt er die Gruppe, ist eine Minderung umsonst ausgegeben.
+- *Falsifikation:* „Kein Defekt“ widerlegen die 50 Landungen. „Falsche Option“: Eine Minderung im kurzen Cast kommt nicht zu
+  spät, weil der Druck nur zählt, wenn er vor dem Einschlag ankommt. „Ausgeliefert, und nichts ändert sich“: Die gemessenen
+  großen gingen schon; anders wird es nur in den genannten übrigen Lagen.
 
 **Getrennt gehalten statt gelockert, und das ist Absicht:** Den Vorfilter `IsHostileCastingBase` teilen die Flächen-,
 die Tankbuster- und die Rückstoß-Erkennung samt aller ihrer Leser; ein Lockern verschöbe sie alle.

@@ -550,3 +550,6 @@ turn you away from the real one. Now only a cast that ends with the marker count
 - Two different area attacks landing together now count together: a raidwide pair that is small one by one gets the party
   mitigation, and healing ahead of the hit reckons with both. Several enemies casting the same attack no longer count twice
   when a healer decides who is about to die.
+- An area cast shorter than two GCDs is now answered: the party mitigation and healing ahead get the first GCD of the cast,
+  as long as the press still lands before the hit. Before, a listed cast of up to one GCD opened them only once it had been
+  measured as a big hit.
