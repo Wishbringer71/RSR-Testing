@@ -953,7 +953,7 @@ internal static partial class DataCenter
 			return true;
 		}
 
-		if (AreaShareCallsForMitigation(share))
+		if (AreaShareCallsForMitigation(share, AreaHitHorizon(actionId, caster)))
 		{
 			return true;
 		}
@@ -1021,11 +1021,16 @@ internal static partial class DataCenter
 			return true;
 		}
 
-		// A series hits for its learned span after the cast lands: only what stands until its last hit counts (A460).
-		var horizon = (caster != null && caster.IsCasting ? Math.Max(0f, caster.TotalCastTime - caster.CurrentCastTime) : 0f)
-			+ OtherConfiguration.AreaSeriesSpan.GetValueOrDefault(actionId);
-		share = unmitigated * PartyThroughMitigation(actionId, caster, horizon);
+		share = unmitigated * PartyThroughMitigation(actionId, caster, AreaHitHorizon(actionId, caster));
 		return true;
+	}
+
+	// Seconds until the last hit of the cast: a series hits for its learned span after the cast lands, and only what stands
+	// until then counts (A460).
+	private static float AreaHitHorizon(uint actionId, IBattleChara? caster)
+	{
+		return (caster != null && caster.IsCasting ? Math.Max(0f, caster.TotalCastTime - caster.CurrentCastTime) : 0f)
+			+ OtherConfiguration.AreaSeriesSpan.GetValueOrDefault(actionId);
 	}
 
 	/// <summary>
@@ -1057,15 +1062,16 @@ internal static partial class DataCenter
 	/// size calls for the party mitigation. Asked by the cast path and by the BossModReborn path (A301), so the
 	/// two cannot disagree about the same cast.
 	/// </summary>
-	private static bool AreaShareCallsForMitigation(float share)
+	private static bool AreaShareCallsForMitigation(float share, float horizon)
 	{
 		// Above the size of a large shield the hit is a big one, whatever the party's health - the
 		// requirement says so in as many words (concept 08), and the party's health does not change how
 		// hard it lands. Without this arm the rule asks only whether healing would be needed, and a
 		// healthy party answers no to almost every raidwide: at a buffer of 1.0 against the area
 		// heal threshold of 0.65, mitigation would need a share above 0.35 to happen at all. That
-		// is what took Addle and Radiant Aegis out of the fight on Summoner.
-		if (share >= LargeShieldShare)
+		// is what took Addle and Radiant Aegis out of the fight on Summoner. What a barrier still standing at the last
+		// hit absorbs is off it, member by member: without one on somebody his share counts whole (A1376).
+		if (share - LeastBarrierAt(horizon) >= LargeShieldShare)
 		{
 			return true;
 		}
@@ -1079,6 +1085,22 @@ internal static partial class DataCenter
 		// AnnouncedHitDropsAnyoneBelow, including why the barrier counts here and not in the general
 		// healing threshold (A85). Healing before the hit asks a stricter line of its own (A292).
 		return HitDropsBelow(share, Service.Config.HealthAreaSpell, false, false, out _);
+	}
+
+	// The smallest barrier a living party member still has in that many seconds, as a share of his maximum HP.
+	private static float LeastBarrierAt(float horizon)
+	{
+		var least = float.MaxValue;
+		var party = PartyMembers;
+		for (var i = 0; i < party.Count; i++)
+		{
+			if (party[i] is { IsDead: false, MaxHp: > 0 } member)
+			{
+				least = Math.Min(least, TankbusterForecast.BarrierAt(member, horizon, member.MaxHp));
+			}
+		}
+
+		return least < float.MaxValue ? least : 0f;
 	}
 
 	/// <summary>Whether a listed area cast can reach the player (concept 13, A218).</summary>
@@ -1268,7 +1290,8 @@ internal static partial class DataCenter
 				continue;
 			}
 
-			if (!AreaShareNow(cast.ActionId, caster, out var share) || AreaShareCallsForMitigation(share))
+			if (!AreaShareNow(cast.ActionId, caster, out var share)
+				|| AreaShareCallsForMitigation(share, AreaHitHorizon(cast.ActionId, caster)))
 			{
 				return false;
 			}

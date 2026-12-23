@@ -620,14 +620,6 @@ Ort: `.github/scripts/audit/smn_phase_potency.py` (`PRIMAL_BLOCKS`, Webplätze o
 Nächster Schritt: Modell gegen das Konzept berichtigen, mit Selbsttest; dann Code.
 Konzept 12, „Was eine Phase wert ist“.
 
-### Erste Stufe der Flächengröße: stehende Barriere nicht gerechnet · N
-
-Vor einem großen Raidwide, den stehende Schilde schon auffangen, fällt jede weitere Gruppenminderung, und ihre
-Abklingzeit fehlt beim nächsten Treffer.
-Ort: `DataCenter.AreaShareNow`, `DataCenter.AreaCastIsWorthMitigating`.
-Nächster Schritt: Barriere des am wenigsten geschützten Mitglieds abziehen, Bilanz rechnen; dann Code.
-Konzept 13, „Antwort“.
-
 ### Einzelabwehr der Schadensausteiler: Duty-Support-Tank als Tank erkannt? · N
 
 Ob RSR einen Duty-Support-Tank über `ClassJob` als Tank erkennt, ist unbelegt. Wird er nicht erkannt und gehört die

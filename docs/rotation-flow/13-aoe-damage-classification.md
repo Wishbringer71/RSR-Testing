@@ -50,17 +50,25 @@ Mitglieder, die der Treffer unter die Heilschwelle drückt (zweite Stufe).
 > Minderung durchlässt, die beim Einschlag noch steht – auf dem Wirker und auf dem Mitglied, das sie am wenigsten
 > schützt, gleich wer sie legte –, umgerechnet auf seine maximalen LP samt Erhöhung.
 >
-> **Erste Stufe:** Liegt der erwartete Anteil bei **0,25 oder darüber**, ist die Fläche groß, und
-> es wird gemindert — ohne Blick auf die Gesundheit der Gruppe. Der Wert ist die Deckung von The
-> Blackest Night aus ihrem eigenen Wirktext, also ein großer Schild (Herleitung: „Der Maßstab: der gemessene Anteil,
-> mit belegter Obergrenze“).
+> **Erste Stufe:** Der erwartete Anteil abzüglich der Barriere, die beim Einschlag noch steht, je Mitglied. Liegt der
+> höchste Rest bei **0,25 oder darüber**, ist die Fläche groß, und es wird gemindert — ohne Blick auf die Gesundheit der
+> Gruppe. Der Wert ist die Deckung von The Blackest Night aus ihrem eigenen Wirktext, also ein großer Schild
+> (Herleitung: „Der Maßstab: der gemessene Anteil, mit belegter Obergrenze“).
 >
-> Eine stehende Barriere rechnet die erste Stufe nicht ein, die zweite schon; ein Grund für den Unterschied ist nicht
-> belegt. Vor einem Raidwide mit 30 % erwartetem Anteil, vor dem Galvanize, Kerachole und Divine Veil auf allen
-> stehen, fällt trotzdem jede weitere Gruppenminderung, und ihre Abklingzeit fehlt beim nächsten Treffer.
-> *Offen, mit Preis* (TODO, „Erste Stufe der Flächengröße: stehende Barriere nicht gerechnet“: Konstruktion: die
-> Barriere des am wenigsten geschützten Mitglieds, die beim Einschlag noch steht, vom erwarteten Anteil abziehen;
-> Preis: eine Barriere, die ein Vortreffer verbraucht, zählt mit, und die Minderung bleibt dann aus).
+> *Barriere in der ersten Stufe* (A1376): Sie fängt denselben Treffer ab, den die Minderung verkleinern soll.
+> - *Im Kampf:* Raidwide mit 30 %, Galvanize und Divine Veil liegen auf allen mit 20 %: Es bleiben 10 %, niemand fällt
+>   unter die Heilschwelle, Reflexion und Heart of Light bleiben für den nächsten. Fehlt einem Mitglied der Schild,
+>   zählt sein Rest von 30 %, und es wird gemindert.
+> - *Wann sie zählt:* nur, wenn jeder bekannte Schildstatus des Mitglieds den letzten Treffer überdauert. Das Spiel nennt
+>   nur die Summe, nicht den Teil je Status.
+> - *Vortreffer:* Verbraucht ein früherer Treffer den Schild, rechnet die nächste Abfrage ohne ihn, denn sie läuft in jedem
+>   Bild. Fällt der Vortreffer erst nach der letzten Druckfrist, fehlt die Minderung; die zweite Stufe hält dann jeden über
+>   der Heilschwelle, gerechnet mit Schild. Das ist der Preis.
+> - *Optionen:* (0) nicht rechnen: Jede Gruppenminderung fällt auch auf einen Treffer, den die Schilde halten. (A) den
+>   Schild des Spielers für alle: falsch, wo einer ohne steht. (B) je Mitglied der Rest: gewählt.
+> - *Falsifikation:* *Kein Defekt?* Weniger Schaden ist nie falsch, aber die Abklingzeit fehlt dem nächsten Treffer.
+>   *Option falsch?* Hielte sie eine Minderung zurück, die jemand braucht, läge er unter der Heilschwelle; das fragt die
+>   zweite Stufe. *Ausgeliefert, und nichts ändert sich?* Ohne Schildheiler und bei unbewerteten Casts.
 >
 > **Zweite Stufe, darunter:** **Effektiver Puffer** des Mitglieds (Gesundheit einschließlich Barriere)
 > **minus** dem erwarteten Anteil seiner Maximalgesundheit. Bleibt das über der Schwelle, ab der

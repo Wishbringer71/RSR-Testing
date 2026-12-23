@@ -41402,6 +41402,13 @@ Ob mehrere Treffer eines Tankbusters als eine Serie zählen, hing am GCD des Job
 - *Preis:* Zwei Einsätze ohne Balken binnen 2,5 s verschmelzen für einen schnellen Job öfter; das bringt mehr Abwehr.
 - *Prüfgrad:* Code und Compile; im Spiel nicht beobachtet.
 
+Eine Fläche ab 25 % erwartetem Anteil öffnete jede Gruppenminderung, auch wenn Schilde auf allen den Treffer schon auffingen.
+- *Behoben:* Vom Anteil geht je Mitglied die Barriere ab, deren Status den letzten Treffer überdauern. Maßgeblich ist das Mitglied mit dem kleinsten Schild.
+- *Sicherung:* Darunter fragt die zweite Stufe weiter, ob jemand unter die Heilschwelle der Fläche fiele.
+- *Umfang:* beide Leser der Größenregel, das Wirken und die Ansage von BossModReborn.
+- *Preis:* Verbraucht ein Vortreffer den Schild nach der letzten Druckfrist, fehlt die Minderung.
+- *Prüfgrad:* Code und Compile; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

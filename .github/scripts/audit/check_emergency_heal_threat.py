@@ -295,7 +295,12 @@ AREA_HEAL_THRESHOLD = re.compile(r'Service\.Config\.HealthAreaSpell')
 # Since A301 the size rule is its own method, asked by the cast path and by the BossModReborn path alike;
 # the threshold is then checked where the rule is.
 AREA_SIZE_RULE_METHOD = re.compile(r'bool\s+AreaShareCallsForMitigation\s*\(')
-AREA_SIZE_RULE_CALL = re.compile(r'AreaShareCallsForMitigation\(share\)')
+AREA_SIZE_RULE_CALL = re.compile(r'AreaShareCallsForMitigation\(share(?:,\s*AreaHitHorizon\(actionId,\s*caster\))?\)')
+# Since A1376 a barrier comes off the share in the first stage. Only the smallest in the party that outlasts the hit may:
+# the player's own, or the largest, would withhold the mitigation from a member standing without one.
+AREA_FIRST_STAGE = re.compile(r'\(share\s*-\s*([^)]*\)?)\s*>=\s*LargeShieldShare')
+AREA_LEAST_BARRIER = re.compile(r'float\s+LeastBarrierAt\s*\(')
+AREA_LEAST_BARRIER_MIN = re.compile(r'Math\.Min\(\w+,\s*TankbusterForecast\.BarrierAt\(member,\s*horizon,')
 AREA_DYING_THRESHOLD = re.compile(r'HealthForDyingTanks')
 AREA_TOGGLE_DECL = re.compile(
     r'bool\s+SkipMitigationForSmallAreaCasts\s*\{\s*get;\s*set;\s*\}\s*=\s*(\w+)')
@@ -409,6 +414,11 @@ def check_area_worth(text):
         if rule is None:
             problems.append('AreaShareCallsForMitigation is called but not found')
             return problems
+    first = AREA_FIRST_STAGE.search(rule)
+    if first is not None and (first.group(1) != 'LeastBarrierAt(horizon)' or AREA_LEAST_BARRIER_MIN.search(
+            body_of(text, AREA_LEAST_BARRIER) or '') is None):
+        problems.append('the first stage takes a barrier off the share that is not the smallest in the party: a '
+                        'member without one loses the mitigation')
     if AREA_HEAL_THRESHOLD.search(rule) is None:
         problems.append('the comparison no longer uses the area healing threshold')
     if AREA_DYING_THRESHOLD.search(rule) is not None:
@@ -897,6 +907,26 @@ def self_test():
     if not any('no longer uses the area healing threshold' in p for p in check_area_worth(
             split_area.replace('Service.Config.HealthAreaSpell', 'threshold'))):
         raise AssertionError('the split size rule without the area threshold went unnoticed')
+
+    barrier_area = split_area.replace('AreaShareCallsForMitigation(share))', 'AreaShareCallsForMitigation(share, AreaHitHorizon(actionId, caster)))') \
+        .replace('AreaShareCallsForMitigation(float share)', 'AreaShareCallsForMitigation(float share, float horizon)') \
+        .replace('return HitDropsBelow(', 'if (share - LeastBarrierAt(horizon) >= LargeShieldShare)\n            {\n'
+                 '                return true;\n            }\n            return HitDropsBelow(') + '''
+        private static float LeastBarrierAt(float horizon)
+        {
+            least = Math.Min(least, TankbusterForecast.BarrierAt(member, horizon, member.MaxHp));
+            return least;
+        }
+    '''
+    if check_area_worth(barrier_area):
+        raise AssertionError('the size rule less the smallest barrier was rejected: %s' % check_area_worth(barrier_area))
+    for wrong in (barrier_area.replace('Math.Min(', 'Math.Max('),
+                  barrier_area.replace('share - LeastBarrierAt(horizon)', 'share - BarrierOf(player)')):
+        if not any('not the smallest in the party' in p for p in check_area_worth(wrong)):
+            raise AssertionError('a barrier other than the smallest in the party went unnoticed')
+    if not any('no longer uses the area healing threshold' in p for p in check_area_worth(
+            barrier_area.replace('Service.Config.HealthAreaSpell', 'threshold'))):
+        raise AssertionError('the size rule with a barrier and without the area threshold went unnoticed')
 
     good_probe = '''
         ImGui.Text($"Mitigation withheld as too small, this session: "
