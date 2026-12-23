@@ -9,7 +9,8 @@ internal static partial class TargetUpdater
 {
 	/// <summary>
 	/// A healer's cleanse (concept 07, "Reinigung oder Heilung", A565): one that saves a life - a status that kills when it
-	/// runs out - goes before every heal; one that turns into something worse when it runs out (A574) before every heal
+	/// runs out - goes before every heal, except that it yields to a member of the critical class while every such cleanse
+	/// still fits in after that heal (A1365); one that turns into something worse when it runs out (A574) before every heal
 	/// while no member stands in the critical class. Anything else only while no heal or defence is asked for, the listed (dangerous)
 	/// first; and a damage over time borne by more than one member, while an enemy is in reach and the job has a heal over
 	/// time for the party, not at all - that heal answers it. The MP a raise needs is kept in the
@@ -41,10 +42,12 @@ internal static partial class TargetUpdater
 		}
 
 		IBattleChara? lethal = null, worse = null, listed = null, other = null;
-		float lethalDist = float.MaxValue, worseDist = float.MaxValue, listedDist = float.MaxValue, otherDist = float.MaxValue;
+		float lethalDist = float.MaxValue, lethalLeft = float.MaxValue, worseDist = float.MaxValue, listedDist = float.MaxValue, otherDist = float.MaxValue;
+		var lethalCount = 0;
 		foreach (var person in candidates)
 		{
 			bool kills = false, turnsWorse = false, isListed = false, any = false;
+			var killsIn = float.MaxValue;
 			foreach (ref readonly var status in person.GetStatuses())
 			{
 				if (!StatusHelper.CanDispel(status, minRemaining))
@@ -54,8 +57,10 @@ internal static partial class TargetUpdater
 
 				if (StatusHelper.EndsInDeath((StatusID)status.StatusId))
 				{
+					// A status that shows no time left may end at any moment.
 					kills = true;
-					break;
+					killsIn = Math.Min(killsIn, Math.Max(0f, status.RemainingTime));
+					continue;
 				}
 
 				if (spreadDotsWait && _dotBearers.GetValueOrDefault(status.StatusId) > 1)
@@ -69,10 +74,15 @@ internal static partial class TargetUpdater
 			}
 
 			var dist = ObjectHelper.DistanceToPlayer(person);
-			if (kills && dist < lethalDist)
+			if (kills)
 			{
-				lethal = person;
-				lethalDist = dist;
+				lethalCount++;
+				if (killsIn < lethalLeft || (killsIn == lethalLeft && dist < lethalDist))
+				{
+					lethal = person;
+					lethalLeft = killsIn;
+					lethalDist = dist;
+				}
 			}
 			else if (!kills && turnsWorse && dist < worseDist)
 			{
@@ -91,27 +101,38 @@ internal static partial class TargetUpdater
 			}
 		}
 
-		if (lethal != null)
+		// A574, A1365: the heal of a member about to die saves a life now, the cleanse only when the status runs out. One
+		// GCD per bearer and one in reserve have to be left for the cleanses that save a life.
+		if (lethal != null && (nothingAsked || !AnyMemberCritical()
+			|| lethalLeft - DataCenter.DefaultGCDRemain <= (lethalCount + 1) * DataCenter.DefaultGCDTotal))
 		{
 			return lethal;
 		}
 
-		// A574: the heal of a member about to die saves a life now, the cleanse only when the status runs out.
-		if (worse != null)
+		if (lethal != null)
 		{
-			var critical = false;
-			foreach (var member in DataCenter.PartyMembers)
-			{
-				critical |= member != null && !member.IsDead && member.IsInCriticalClass();
-			}
+			return null;
+		}
 
-			if (!critical)
-			{
-				return worse;
-			}
+		if (worse != null && !AnyMemberCritical())
+		{
+			return worse;
 		}
 
 		return nothingAsked ? listed ?? worse ?? other : null;
+	}
+
+	private static bool AnyMemberCritical()
+	{
+		foreach (var member in DataCenter.PartyMembers)
+		{
+			if (member != null && !member.IsDead && member.IsInCriticalClass())
+			{
+				return true;
+			}
+		}
+
+		return false;
 	}
 
 	private static void TraceParried(List<IBattleChara> parried)

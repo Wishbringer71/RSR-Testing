@@ -41332,6 +41332,11 @@ Nach einer Notrettung fiel er mit dem nächsten Schlag auf 0 und schuldete Walki
 - *Preis:* Wer Walking Dead ohne angesagten Treffer sucht, verliert den Auslöser und lebt.
 - *Prüfgrad:* Code, Wirktext 3638, Compile; im Spiel nicht beobachtet.
 
+Ein Zustand, der am Ende tötet (Verhängnis), ging bei Heilern vor jeder Heilung, auch mit 12 s Restzeit neben einem Mitglied der kritischen Klasse; unter mehreren Trägern nahm RSR den nächsten statt den mit der kürzesten Zeit.
+- *Behoben:* Die Reinigung weicht der kritischen Klasse, solange je Träger ein GCD und einer als Reserve bleibt; zuerst kommt der mit der kürzesten Restzeit.
+- *Preis:* Eine aufgeschobene Reinigung hat nur noch einen GCD Reserve.
+- *Prüfgrad:* Code, Compile; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

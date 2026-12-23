@@ -1987,7 +1987,7 @@ eigenen Daten des Spiels erkannt:
 
 | Art | Erkannt an | Beispiele (Standardliste) | Wann RSR reinigt |
 |---|---|---|---|
-| **tötet am Ende** | Symbol von Verhängnis (215503, sechs Doom-Zeilen) oder Wirktext mit „KO" (Necrosis 2965, Throttle 700; xivapi, 05.11.2026) | Doom (910, 3364, 4594), Necrosis (2965) | sofort, vor jeder Heilung – sie rettet ein Leben |
+| **tötet am Ende** | Symbol von Verhängnis (215503, sechs Doom-Zeilen) oder Wirktext mit „KO" (Necrosis 2965, Throttle 700; xivapi, 05.11.2026) | Doom (910, 3364, 4594), Necrosis (2965) | vor jeder Heilung – sie rettet ein Leben; nur der Heilung eines Mitglieds der kritischen Klasse weicht sie, solange danach noch Zeit für jede tödliche Reinigung bleibt (A1365) |
 | **schlägt beim Ablauf um** (A574) | Wirktext nennt, was beim Ablauf oder ohne Reinigung folgt: „When this effect expires …", „… when effect expires", „If not cured …", „… before it detonates" (xivapi, 05.11.2026) | Freezing 2251 (dann Deep Freeze), Half-asleep 3022 (dann Sleep), Nymian Plague 785 (Verwandlung), Aetherochemical Bomb 723 (detoniert) | vor jeder Heilung, solange kein Mitglied in der kritischen Klasse steht – dessen Heilung rettet jetzt ein Leben, die Reinigung erst beim Ablauf; läuft er innerhalb eines GCD ab, ohne die eingestellte Reinigungsverzögerung (Konzept 18, „Tarnung: Zufallsverzögerungen“), der kritischen Klasse weicht er weiter; die Rücklage der Wiederbelebung bleibt |
 | **Schaden über Zeit** | Wirktext „damage over time" (derselbe Erkenner wie Konzept 08, „Schaden über Zeit: HoT gegen DoT“) | Bleeding (273), Poison (2104), Concussion (3521) | liegt er, solange ein Gegner in Reichweite ist, auf mehr als einem Mitglied und hat der Job einen Gruppen-HoT, nie – dann antwortet die Heilung über Zeit für die Gruppe (Weißmagier, Astrologe: Konzept 08, „Schaden über Zeit: HoT gegen DoT“; Gelehrter, Weiser: ihre Fähigkeiten über die Heilschwellen); auf einem einzigen Mitglied, ohne Gegner in Reichweite oder ohne Gruppen-HoT wie die übrigen |
 | **übrige** | alles andere auf der Liste „Dispellable debuffs" | Stun, Sleep, Silence, Paralysis, Bind, Slow (561 u. a.), Blind | nur ohne Heil- und Abwehranlass und nur mit Mana über der Rücklage der Wiederbelebung |
@@ -2008,10 +2008,18 @@ dergleichen – unbelegt, darum ohne Regel.
 Reinigung rettet erst beim Ablauf, die Heilung eines Mitglieds der kritischen Klasse jetzt. Verhängnis mit 12 s Restzeit
 auf einem Mitglied, ein anderes nach einem Raidwide in der kritischen Klasse: RSR reinigt zuerst, und landet im selben
 GCD der nächste Treffer, stirbt das zweite, obwohl die Reinigung einen GCD später noch rechtzeitig gekommen wäre.
-*Offen, mit Preis* (TODO, „Reinigung: Tödliches vor einem Mitglied der kritischen Klasse“): Konstruktion: Ein Zustand,
-der am Ende tötet, weicht der Heilung eines Mitglieds der kritischen Klasse, solange er nicht innerhalb der Wirkzeit der
-Reinigung und eines weiteren GCD abläuft; Preis: Fällt die Reinigung im nächsten GCD aus (Bewegung, Unterbrechung),
-bleibt für sie ein GCD weniger.
+**Was gilt (A1365):** Der Zustand, der am Ende tötet, weicht dieser Heilung, solange die Zeit für alle reicht. Tragen n Mitglieder einen, geht die
+Reinigung vor, sobald der früheste vom nächsten GCD an gerechnet innerhalb von n + 1 GCDs abläuft: je Träger einer und
+einer als Reserve, falls ein Wurf ausfällt. Ohne Anzeige der Restzeit geht sie sofort.
+- *Wen zuerst:* den Träger mit der kürzesten Restzeit, bei Gleichstand den nächsten. Zwei Verhängnisse mit 4 und 12 s,
+  das zweite näher: Nach der Entfernung gewählt stirbt der erste.
+- *Nur, wo eine Heilung oder Abwehr ansteht:* Sonst geht die Reinigung sofort; sie wiche für nichts.
+- *Preis:* Eine aufgeschobene Reinigung hat nur noch einen GCD Reserve (Bewegung, Unterbrechung). Gegen einen Treffer,
+  der im selben GCD tötet, überwiegt der Gewinn.
+- *Falsifikation:* (1) *Kein Defekt:* Verhängnis und ein Mitglied der kritischen Klasse zugleich sind selten; tritt es
+  ein, kostet die falsche Reihenfolge ein Leben, die richtige nichts. (2) *Option falsch:* Die Heilung zieht sich über
+  mehrere GCDs; dann läuft die Frist ab, und die Reinigung geht vor. (3) *Ausgeliefert, und nichts ändert sich:* bei
+  einem Verhängnis mit weniger als zwei GCDs Restzeit oder auf allen acht Mitgliedern, wo keine Zeit übrig ist.
 
 Die ersten beiden Arten gelten nach Wirktext und Symbol, gleich ob der Zustand auf der Liste steht. Von den übrigen
 Zuständen außerhalb der Liste reinigt der Heiler ohne „Dispel every dispellable debuff" nur die nach Upstreams Merkmal

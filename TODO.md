@@ -474,12 +474,6 @@ einen Grund dafür nennt weder Konzept noch Archiv. Ort: `CancelCastUpdater`, `H
 Schritt: Loop (Abbruch wie jede Heilung gegen die abgelaufene Wirkzeit), dann Code. Konzept 07, „Die
 Füllheilung: heilen, wenn nichts anderes zu tun ist“.
 
-### Reinigung: Tödliches vor einem Mitglied der kritischen Klasse · N
-
-Die Reinigung eines Zustands, der erst in mehreren GCDs tötet, geht vor die Heilung eines Mitglieds der kritischen
-Klasse; trifft im selben GCD der nächste Schlag, stirbt dieses. Ort: `HealerDispelTarget`, Slot der Reinigung. Nächster
-Schritt: Loop zur Konstruktion im Konzept, dann Code. Konzept 07, „Reinigung oder Heilung“.
-
 ### Reinigung: Kontrollverlust am Tank hinter jeder Heilung · N
 
 Eine Betäubung oder Paralyse am Tank bleibt ungereinigt, solange irgendwer unter der Heilschwelle steht, im großen Pull
