@@ -41945,6 +41945,19 @@ entscheidet der Strahl wie bisher.
 
 **Prüfgrad:** Spuren, Aktionsblatt, Compile, Prüfskripte. Im Spiel nicht beobachtet.
 
+**Frage:** Kostet der Stopp eines Wirkens, das nur eine kurze Verwundbarkeit legt, GCDs ohne Nutzen?
+
+**Messung** (30 Mitschnitte; Reichweite der Wirkung aus dem Aktionsblatt, Rang aus BNpcBase, xivapi v2, 23.12.2026): 51
+Landungen eines Wirkens auf ein einzelnes Mitglied mit schädlichem Status von Gegnern ohne Bossrang, aus acht Aktionen.
+48 schaden über den Treffer hinaus (Gift, Fessel, Gemach, Verwünschung, Paralyse, Erhöhte Verwundbarkeit mit Gewicht). Drei
+legten nur Kummer, der allein den erlittenen Schaden hebt; sie kamen vom Gremlin nach 0,7 s Wirkzeit, zu kurz für einen Stopp.
+
+**Entscheidung:** kein Defekt in den gemessenen Inhalten, nicht gebaut. Kein Plugin-Code. Konzept 08 fortgeschrieben.
+
+**Preis:** Ein Gegner, der mit jedem Wirken nur eine folgenlose Verwundbarkeit legt, kostet weiter je Wirken einen GCD.
+
+**Prüfgrad:** Mitschnitte und Spielblätter. Savage und epische Raids fehlen darin.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

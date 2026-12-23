@@ -403,14 +403,6 @@ Ort: proaktive Ebene der Abwehr.
 Nächster Schritt: BossModReborn-Module und Guides auf periodische Treffer ohne Wirkbalken erheben, dann entscheiden.
 Konzept 08, „Die proaktive Schicht hängt fast vollständig an BossModReborn“.
 
-### Stopp schädlicher Wirkungen: Wahrscheinlichkeit des Schadens nicht gemessen · N
-
-Ein Gegner, der mit jedem Wirken eine kurze Verwundbarkeit legt, kostet ab dem zweiten Wirken jedes Mal einen GCD ohne
-Schaden, auch wenn der Status folgenlos bleibt.
-Ort: `HarmfulEnemyCasts`, `IsCastWorthStopping`.
-Nächster Schritt: nur Status stoppen, die über den Treffer hinaus schaden; dann Code.
-Konzept 08, „Andere schädliche Wirkungen“.
-
 ### Schlaf: Abnutzung bei einer Art ohne eigenen Eintrag und nach dem Ende der Immunität · N
 
 Für eine Art ohne eigenen Eintrag ist offen, nach wie vielen Schlafen sie ruht; nach dem Ende der Immunität bleibt ein

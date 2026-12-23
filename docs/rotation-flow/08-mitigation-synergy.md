@@ -2228,12 +2228,13 @@ Wirkung einmal gesehen hat und die Zeit reicht. Messweg: die Zeile „learned: �
 - Schwächen: Die erste Landung je Aktion trifft. Ein schädlicher Status von kurzer Dauer kostet einen GCD ohne Schaden
   für wenig. Dass der Status sicher landet, wenn niemand stoppt, sagt nicht, dass er sicher schadet: Seine Spielweise
   wiegt die Wahrscheinlichkeit des Schadens, und diese Regel misst nur, dass ein Status der Kategorie „schädlich“ landete
-  (*Offen, mit Preis*, TODO, „Stopp schädlicher Wirkungen: Wahrscheinlichkeit des Schadens nicht gemessen“).
-  Konstruktion: gestoppt wird ein Wirken, dessen gelernter Status über den Treffer hinaus schadet – Schaden über Zeit,
-  Aktionssperre, Verhängnis, Heilsenkung oder eine Dauer über der Zeit bis zum nächsten Wirken desselben Gegners; ein
-  Status, der nur den Schaden des nächsten Treffers hebt, zählt wie Schaden, den Heilung und Schutz billiger tragen als
-  ein GCD je Wirken (Grund wie Option 3). Preis: Eine Verwundbarkeit, die einem großen Treffer vorausgeht, geht durch,
-  und der Treffer fällt größer aus.
+  Gemessen ist, was solche Wirken legen (30 Mitschnitte, Aktionsblatt, 23.12.2026): 51 Landungen eines Wirkens auf ein
+  einzelnes Mitglied von Gegnern, die das Blatt BNpcBase nicht als Boss führt, legten einen schädlichen Status, aus acht
+  Aktionen: Gift 23-mal, Fessel 15-mal, Gemach siebenmal, Kummer dreimal, Verwünschung, Paralyse und Erhöhte
+  Verwundbarkeit mit Gewicht je einmal. Nur Kummer hebt allein den erlittenen Schaden. Er kommt vom Gremlin nach 0,7 s
+  Wirkzeit, zu kurz für jeden Schlaf und für einen Stopp nach einem laufenden GCD. Die übrigen 48 schaden über den
+  Treffer hinaus. Eine Prüfung auf solche Status sparte in keinem der 51 Fälle einen GCD und ist deshalb nicht gebaut.
+  Preis: Legt ein Gegner anderswo mit jedem Wirken nur eine folgenlose Verwundbarkeit, kostet jedes einen GCD.
 - Chancen: Tiefe Gewölbe und Dungeons mit wiederkehrenden Gegnerarten; Gegner, die sich gegenseitig heilen.
 - Bedrohungen: Ein Gegner, dessen Wirken nur nebenbei einen schädlichen Status legt (etwa Verwundbarkeit nach einem
   Treffer), wird ebenso gestoppt; das kostet den GCD, schützt aber vor dem Status. Begleiter (Chocobo) und die Bestien
