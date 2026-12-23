@@ -237,6 +237,7 @@ public partial class CustomRotation
 	static partial void ModifyFullSwingPvP(ref ActionSetting setting)
 	{
 		setting.StatusNeed = [StatusID.PvPRoleActionFullSwing];
+		setting.CanTarget = FullSwingHelps;
 		setting.IgnoreGuard = true;
 	}
 

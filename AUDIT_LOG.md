@@ -41123,6 +41123,16 @@ Verlangte der Spieler in PvP unter Bind (2 bis 3 s) eine Bewegung, lehnte das Sp
   dasselbe MP 16.000 und geht unter Bind.
 - *Prüfgrad:* Wirktexte, Code, Compile, Prüfskripte. Kein PvP-Mitschnitt.
 
+Full Swing ging in PvP bei allen vier Tanks, sobald es bereit war, und stieß das Ziel 30 y weit aus der Reichweite der
+Nahkämpfer.
+- *Behoben:* Eine Bedingung für alle Tanks (`FullSwingHelps`): Der Treffer tötet, das Ziel greift dich oder ein Mitglied in
+  der kritischen Klasse an, Full Swing nimmt ihm Guard und ein Fernkämpfer der Gruppe erreicht es danach, oder ein Zustand
+  hebt Rückstöße auf. Die Weite liest RSR aus dem Wirktext. Dein eigener Tastendruck geht auf jedes Ziel.
+- *Unbelegt:* ob Guards Immunität gegen Rückstoß gegen Full Swing gilt.
+- *Eigener Fehler vor dem Commit:* Das Suchmuster für die Weite trug nicht den Gruppennamen, den `TryStated` liest; Fall 3
+  hätte nie gegriffen.
+- *Prüfgrad:* Wirktexte, Code, Compile, Prüfskripte. Kein PvP-Mitschnitt.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

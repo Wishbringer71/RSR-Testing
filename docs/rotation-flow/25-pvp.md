@@ -476,14 +476,31 @@ Ziel. Erhoben an den Wirktexten aller 21 Jobs (Job-Guide) und den PvP-Rotationen
 | Sprint und Hidden enden mit jeder Aktion | Der Spieler verliert Tempo oder Tarnung | Sprint geht außerhalb des Kampfes oder ohne Ziel („Sprint with no target, even near enemies", ab Werk an); die Ninja-Rotation drückt unter Hidden als Angriff nur Assassinate; die gemeinsamen Notaktionen und der Limit Break („PvP: Gemeinsame Aktionen“, „PvP: Limit Break“) gehen auch unter Hidden und beenden es, weil Überleben vor der Tarnung geht |
 
 *Rolle*
-- *Tanks:* Rampage (+25 % Schaden genommen, 10 s, um dich) und Full Swing (entfernt Guard) bereiten den Schaden der
-  Gruppe vor; beide stehen früh in der Fähigkeitsreihe jeder Tank-Rotation.
-  *Offen, mit Preis* (TODO, „PvP: Full Swing stößt das Ziel 30 Yalm weg“): Full Swing stößt das Ziel 30 Yalm weg
-  (Aktionsblatt 43245, „30-yalm knockback“), aus der Reichweite jedes Nahkämpfers; die 4 s ohne Guard nutzt dann kaum
-  jemand. Umgekehrt reißt der Rückstoß einen Gegner von einem bedrängten Mitglied weg. Konstruktion: Full Swing als
-  Schutz gegen einen Gegner, der ein Mitglied in der kritischen Klasse angreift, und gegen ein Ziel unter Guard nur,
-  wenn Fernkämpfer der Gruppe es danach erreichen. Preis: Full Swing geht seltener, und sein Schaden (8.000) fehlt in
-  den übrigen Lagen. Full Swing darf ein Ziel unter Guard wählen („PvP: Ziele unter Guard und Unverwundbarkeit").
+- *Tanks:* Rampage (+25 % Schaden genommen, 10 s, um dich) bereitet den Schaden der Gruppe vor und steht früh in der
+  Fähigkeitsreihe jeder Tank-Rotation.
+  *Full Swing (A1346)* trifft mit 8.000, stößt das Ziel 30 Yalm weg und entfernt Guard (Aktionsblatt 43245, Reichweite 5 y,
+  30 s Abklingzeit). Der Stoß trägt das Ziel aus der Reichweite jedes Nahkämpfers, auch aus deiner; ein eigener Schlag, der
+  danach ausfällt, wiegt so viel wie Full Swing selbst (Shield Smite 8.000). Es geht deshalb nur gegen ein Ziel, bei dem der
+  Stoß nützt oder nicht schadet:
+  1. Das Ziel stirbt an dem Treffer (Schaden je Potenz wie bei den Hinrichtungen, „PvP: Limit Break“), ohne Guard.
+  2. Es greift dich oder ein Mitglied in der kritischen Klasse an, abgelesen an seinem Ziel: Der Stoß nimmt dem Nahkämpfer
+     die Reichweite und dem Fernkämpfer (25 y) meist auch.
+  3. Es steht unter Guard, und ein Mitglied der Gruppe mit Fernangriffen (Heiler, Magier, physischer Fernkämpfer) erreicht
+     den Ort, an den der Stoß es trägt, binnen 25 y: Der Guard ist weg, und das Ziel bleibt angreifbar.
+  4. Ein Zustand hebt Rückstöße auf (Resilience, Swift, Inner Release, Hardened Scales, Meikyo Shisui): Es bleibt stehen, und
+     der Schaden kostet nichts. Guard zählt hier nicht, weil Full Swing ihn entfernt.
+
+  Drückst du Full Swing selbst, geht es auf jedes Ziel.
+  *Optionen:* (0) Nullvariante, sobald bereit: Alle 30 s verliert die Gruppe ihr Ziel an den Rückstoß, oft das angeschlagene.
+  (A) nie: Guard des Gegners und der Angreifer auf ein sterbendes Mitglied bleiben stehen. (B) gebaut: nach den vier Fällen.
+  *Preis:* Der Schaden von Full Swing fehlt in den übrigen Lagen. Dass die Fernkämpfer in Fall 3 wirklich nachsetzen, ist eine
+  Annahme; ohne sie hat der Gegner seinen Guard verloren und steht 30 y weit weg. Ob ein Ziel unter Guard gestoßen wird oder
+  Guards Immunität gegen Rückstoß noch gilt, sagt kein Text; bleibt es stehen, verlangt Fall 3 mehr als nötig. Den Stoß von
+  einem Ziel des Modus herunter (Kristall) oder über eine Kante erkennt RSR nicht; das bleibt dein Tastendruck.
+  *Falsifikation:* (1) *Kein Defekt:* widerlegt, der Text nennt 30 Yalm, die Reichweite eines Nahkämpfers ist 5. (2) *Option
+  falsch:* wenn 8.000 Schaden mehr wert sind als das Ziel in Reichweite; ein ausgelassener eigener Schlag gleicht sie aus,
+  jeder Schlag eines anderen kommt dazu. (3) *Ausgeliefert, und nichts ändert sich?* Wenn du eine andere Rollenaktion
+  gewählt hast. Im Spiel nicht beobachtet.
 - *Heiler:* Haelan teilt das MP mit Purify und Recuperate (Tabelle *Alle Jobs*). Diabrosis (−33 % Heilung am Ziel) und
   Stoneskin II (Barriere für die Gruppe) ohne Wechselwirkung mit einer anderen Regel.
 - *Nahkampf:* Smite übergeht Guard und lädt nach Kill oder Assist neu. Die Sprünge stehen unter der Grenze für Sprünge

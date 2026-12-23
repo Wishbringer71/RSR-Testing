@@ -97,14 +97,6 @@ Ort: Schreiben des Satzes.
 Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
 Konzept 22, „Satz je Stufe aus den Stufenführern“.
 
-### PvP: Full Swing stößt das Ziel 30 Yalm weg · N
-
-Der Tank entfernt Guard und stößt das Ziel im selben Zug aus der Reichweite seiner Nahkämpfer; die 4 s ohne Guard nutzt
-kaum jemand.
-Ort: Tank-Rotationen in PvP, Full Swing.
-Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
-Konzept 25, „PvP: Wechselwirkungen und Synergien“.
-
 ## Offene Arbeit
 
 ### Flächenheilung neben Irdischem Stern oder Makrokosmos des anderen Heilers · N
