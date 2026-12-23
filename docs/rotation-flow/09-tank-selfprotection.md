@@ -156,9 +156,9 @@ falsch* (eine andere wäre besser), *ausgeliefert, und nichts ändert sich – w
   Punkt 4); sie berührt nur Stufe 3, weil jedes Bündel über die Linie führen muss – hält als Annahme. Nichts ändert
   sich: beim ersten Wirken einer Aktion, ohne Messung, mit beiden Optionen aus, neben einem zweiten Wirken oder einer
   BossModReborn-Vorhersage vor ihm hält der Plan nichts zurück; die Plan-Zeilen zeigen, wo er greift.
-- *Pull.* Kein Defekt: widerlegt – im Modell ohne Rückhaltung 11,0 statt 3,2 Tote je 100 Läufe im Grundfall. Option falsch: die Linie ab
-  Werk liegt nicht beim Minimum der Toten (TODO, „Pull-Rückhaltung: Linie ab Werk nicht beim Minimum der Toten“). Nichts
-  ändert sich: an einem Boss mit bekanntem Tankbuster gilt die feste Staffel; die Rückhaltung wirkt nur in Pulls.
+- *Pull.* Kein Defekt: widerlegt – im Modell ohne Rückhaltung 11,0 statt 3,2 Tote je 100 Läufe im Grundfall. Option falsch: eine
+  tiefere Linie spart keine Toten, sobald kritische Klasse und Unverwundbarkeit mitgerechnet sind, und eine höhere kostet
+  welche („Die Linie“ unter „Die Abwehr im Pull“). Nichts ändert sich: an einem Boss mit bekanntem Tankbuster gilt die feste Staffel; die Rückhaltung wirkt nur in Pulls.
 - *Ohne Messung.* Kein Defekt: widerlegt – sein Protokoll vom 01.10.2026 zeigt Treffer von 85 % ohne Abwehr nach
   Tankbustern mit beiden großen. Option falsch: ein Treffer nahe der Maximalgesundheit braucht beide; ohne Messung kennt
   RSR die Höhe nicht, der Rückfall ist die Unverwundbarkeit über die Meldung. Nichts ändert sich: ohne Vorhersage
@@ -1021,15 +1021,26 @@ Schaden, 8,3 ± 2,4 beim schwächeren Heiler, 3,5 ± 2,1 beim harten Auftakt, im
 15 % Linie liegt „alle“ in jedem der vier Fälle vorn (im Grundfall innerhalb der Streuung). Der Preis: 0,7 bis 2,6 % mehr GCD-Heilungen, und beim harten Auftakt steht er in den ersten 5 s
 der großen Pulls 116 statt 74 s je 100 Läufe unter 30 %.
 
-Die Linie, gerechnet im Grundfall über 100 Läufe nur mit großer Minderung und Schutzwall: 15 % – 3 Tote, 248 s; 30 % –
-5 Tote, 180 s; 45 % – 8, 274; 65 % – 13, 355. Je tiefer die Linie, desto mehr
-Abklingzeit bleibt für den Moment, in dem sie gebraucht wird; bei 15 % steht er schon länger tief und der Heiler heilt
-mehr. Die Voreinstellung 30 % ist damit nicht der Wert mit den wenigsten Toten: Gewählt war sie nach der kürzesten Zeit
-unter 30 % (A359, meine Ableitung), und dieses Maß bevorzugt eine Linie bei 30 %, weil eine tiefere den Tank per Bauart
-länger zwischen ihr und 30 % stehen lässt. Nach „Sicherheit der Gruppe geht vor Schaden“ entscheiden die Toten zuerst;
-ob 3 gegen 5 über der Streuung des Modells liegt und ob unter 15 % noch weniger folgen, ist nicht gerechnet (*Offen, mit
-Preis*, TODO, „Pull-Rückhaltung: Linie ab Werk nicht beim Minimum der Toten“: Konstruktion: Linie ab Werk auf dem Wert
-mit den wenigsten Toten, nach Streuung über die Läufe; Preis: der Tank steht länger tief, und der Heiler heilt mehr).
+**Die Linie.** Sie wird mit dem Netz gerechnet, das RSR im Kampf hat: In der kritischen Klasse (15 % einen GCD voraus)
+fällt die Rückhaltung weg, und die Unverwundbarkeit wird gezogen (Modell: 10 s, alle 300 s). Tote / gezogene
+Unverwundbarkeiten / GCD-Heilungen je 100 Läufe, 500 Läufe je Zelle, gerechnet am 23.12.2026:
+
+| Linie | Grundfall | 25 % mehr Schaden | schwächerer Heiler | harter Auftakt |
+|---|---|---|---|---|
+| 10 % | 0,0 / 18 / 6585 | 12,2 / 107 / 8002 | 3,0 / 75 / 7549 | 1,8 / 72 / 7391 |
+| 15 % | 0,2 / 10 / 6484 | 9,6 / 83 / 7942 | 2,4 / 55 / 7496 | 1,4 / 68 / 7267 |
+| 20 % | 0,0 / 13 / 6353 | 10,4 / 82 / 7843 | 1,0 / 49 / 7379 | 2,0 / 62 / 7153 |
+| 25 % | 0,0 / 13 / 6208 | 10,4 / 83 / 7720 | 1,8 / 50 / 7242 | 0,8 / 61 / 7012 |
+| 30 % (ab Werk) | 0,0 / 17 / 6054 | 9,2 / 89 / 7606 | 1,2 / 52 / 7119 | 2,8 / 64 / 6854 |
+| 40 % | 0,4 / 27 / 5707 | 17,6 / 100 / 7377 | 5,0 / 67 / 6826 | 4,6 / 72 / 6590 |
+
+30 % bleibt: Von 15 bis 30 % liegen die Toten beieinander, in den vier Fällen zusammen 13,0 bis 13,6; nur beim harten
+Auftakt hat 25 % weniger (2,0 ± 0,7 je 100 Läufe). Jede tiefere Linie kostet den Heiler mehr GCDs (25 %: 1,5 bis 2,5 %, 15 %: 4 bis 7 %) und
+lässt den Tank länger tief stehen; 10 % zieht die Unverwundbarkeit öfter, 40 % kostet Tote in jedem Fall. Ohne das Netz gerechnet sah
+eine tiefere Linie sicherer aus (Grundfall 1,2 statt 3,2, mehr Schaden 31,5 statt 55,2 Tote bei 10 statt 30 %), weil dann erst der Fall auf null
+zählt und nicht, dass der Tank schon vorher seine Unverwundbarkeit braucht. Mit dem Netz hält auch der Vorsprung der
+Regel „alle“ vor „große“: 9,2 statt 18,6 Tote bei mehr Schaden, 1,2 statt 5,4 beim schwächeren Heiler, 2,8 statt 3,4 beim harten Auftakt,
+und in jedem Fall weniger gezogene Unverwundbarkeiten.
 
 **Bilanz im Kampf.** *Stärke:* Ein Rudel, durch das ihn sein Heiler trägt, kostet keine große Abklingzeit; der
 Wall-to-Wall-Pull danach hat sie. Fällt er schnell, kommt sie, sobald der Verlauf es zeigt, und die zweite ohne Wartezeit

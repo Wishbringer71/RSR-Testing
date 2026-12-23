@@ -54,7 +54,10 @@ Measured over random dungeon runs (twenty pulls with walks between them; small p
 6-12, single strong enemies): deaths, seconds below 30 %, seconds below 30 % in the first 5 s of a big pull, big
 mitigations and Ramparts spent, and the healer's GCD heals (each a damage GCD he does not cast). Four cases: the base,
 25 % more damage, a weaker healer (GCD heal 14 %), and big pulls whose first 4 s hit twice as hard. And a sweep of the
-hold line for HOLDALL.
+hold line for HOLDALL with the net the plugin has (net=True): in the critical class - the health a GCD on at 15 % or
+below - the hold is lifted and the invulnerability drawn, 10 s every 300 s; how often it is drawn counts beside the
+deaths. Without the net a deeper line looks safer than it is, because only the fall to zero counts and not the time in
+which every further hit draws the invulnerability.
 
 ASSUMPTIONS, not from a source - the conclusions are only as good as these: an enemy auto-attacks for 0.6-1.2 % of
 the tank's health per second through his stance, a single strong one for 2-4 %; a pack dies between half and all of
@@ -171,15 +174,21 @@ def falls_within(fc, r, seconds, line):
     return r * max(0.0, 1.0 - seconds / fc.ttk) < line
 
 
-def decide(rule, tank, fc, r, t, alive_ids, count, line=HOLD_LINE):
-    """One weave slot of the single-target defence; returns the tool pressed or None."""
+def critical(fc, r):
+    """The critical class: the health a GCD on is at the line of the invulnerability or below."""
+    return fc.forecast(r, GCD) <= INVULNERABILITY[2]
+
+
+def decide(rule, tank, fc, r, t, alive_ids, count, line=HOLD_LINE, net=False):
+    """One weave slot of the single-target defence; returns the tool pressed or None. net: a hold yields in the critical
+    class, as the plugin's does."""
     if t < tank.next_weave:
         return None
     by_count = count >= AUTO_DEFENSE_NUMBER
     add = rule == "ADD" and falls_within(fc, r, TOOLS["short"][1], T_SPELL)
     if not (by_count or add):
         return None
-    hold = rule.startswith("HOLD") and not (rule == "HOLD6" and count >= 6)
+    hold = rule.startswith("HOLD") and not (rule == "HOLD6" and count >= 6) and not (net and critical(fc, r))
     stagger = rule not in UNSTAGGERED
     waits = {"HOLDALL": ("arms", "mid", "reprisal"), "HOLDSHRT": ("arms", "mid", "reprisal", "short")}.get(rule, ())
 
@@ -209,7 +218,9 @@ def decide(rule, tank, fc, r, t, alive_ids, count, line=HOLD_LINE):
     return None
 
 
-def simulate(rule, seed, scale=1.0, heal_gcd=HEAL_GCD, spike=False, line=HOLD_LINE):
+def simulate(rule, seed, scale=1.0, heal_gcd=HEAL_GCD, spike=False, line=HOLD_LINE, net=False):
+    """One dungeon run: (deaths, s below 30 %, of these in a big pull's first 5 s, big mitigations and Ramparts, GCD heals,
+    invulnerabilities). net: the critical class lifts the hold and draws the invulnerability."""
     pulls, end = make_run(seed, scale=scale, spike=spike)
     fc = Forecaster("ANCHOR")
     tank = Tank()
@@ -217,7 +228,8 @@ def simulate(rule, seed, scale=1.0, heal_gcd=HEAL_GCD, spike=False, line=HOLD_LI
     next_gcd = 0.0
     ogcd_ready = 0.0
     pending = []
-    deaths = heals = 0
+    deaths = heals = invulnerable = 0
+    invulnerable_ready, invulnerable_until = 0.0, -1.0
     below = below_open = 0.0
     starts_big = [s for s, _, k in pulls if k == "big"]
     current = 0
@@ -227,7 +239,7 @@ def simulate(rule, seed, scale=1.0, heal_gcd=HEAL_GCD, spike=False, line=HOLD_LI
             current += 1
         start, group, _ = pulls[current]
         alive = [((current, j), dps) for j, (dps, d) in enumerate(group) if start <= t < d]
-        for eid, dps in alive:
+        for eid, dps in alive if t >= invulnerable_until else ():
             r -= dps * tank.factor(t, eid) * DT
         for land, amount in [p for p in pending if p[0] <= t]:
             r = min(1.0, r + amount)
@@ -237,7 +249,10 @@ def simulate(rule, seed, scale=1.0, heal_gcd=HEAL_GCD, spike=False, line=HOLD_LI
             r = 0.5
         if step % round(1 / DT) == 0:
             fc.sample(round(t), r)
-        choice = decide(rule, tank, fc, r, t, [e for e, _ in alive], len(alive), line)
+        if net and alive and t >= invulnerable_ready and critical(fc, r):
+            invulnerable += 1
+            invulnerable_until, invulnerable_ready = t + INVULNERABILITY[0], t + INVULNERABILITY[1]
+        choice = None if t < invulnerable_until else decide(rule, tank, fc, r, t, [e for e, _ in alive], len(alive), line, net)
         if choice:
             tank.press(choice, t, [e for e, _ in alive])
         if t >= ogcd_ready and fc.forecast(r, ANIMATION_LOCK) < T_ABILITY:
@@ -252,7 +267,7 @@ def simulate(rule, seed, scale=1.0, heal_gcd=HEAL_GCD, spike=False, line=HOLD_LI
             below += DT
             if any(0 <= t - s < 5 for s in starts_big):
                 below_open += DT
-    return deaths, below, below_open, tank.spent["big"] + tank.spent["rampart"], heals
+    return deaths, below, below_open, tank.spent["big"] + tank.spent["rampart"], heals, invulnerable
 
 
 def single_pull(rule, seed, scale=1.0):
@@ -398,7 +413,7 @@ def boss_fight(rule, seed, scale=1.0, case="mid"):
 
 
 def total(rule, runs, **case):
-    out = [0, 0.0, 0.0, 0, 0]
+    out = [0, 0.0, 0.0, 0, 0, 0]
     for seed in range(runs):
         for i, v in enumerate(simulate(rule, seed, **case)):
             out[i] += v
@@ -449,6 +464,14 @@ def self_test():
     assert pull("ADD", falling, 1), "a measured fall opens the defence for one enemy under ADD"
     assert {"big", "rampart"} <= set(pull("FREE", steady, 2)), "without a healer a steady pull of two gets both at once"
     assert "arms" not in pull("FREE", steady, 1), "Arm's Length only on a pack"
+    tank, fc = Tank(), Forecaster("ANCHOR")
+    for s in range(5):
+        fc.sample(s, 0.14)
+    assert decide("HOLDALL", tank, fc, 0.14, 5.0, [0, 1], 2, line=0.05) == "short", "the short one first, net or not"
+    tank.press("short", 5.0, [0, 1])
+    assert decide("HOLDALL", tank, fc, 0.14, 7.0, [0, 1], 2, line=0.05) is None \
+        and decide("HOLDALL", tank, fc, 0.14, 7.0, [0, 1], 2, line=0.05, net=True), \
+        "in the critical class the hold yields with the net, and only with it"
     tank = Tank()
     assert cheapest_set(tank, 0.0, 1.0, 0.50, ["short", "big", "rampart", "reprisal"]) == [], \
         "a tankbuster survivable as it stands gets nothing from the plan"
@@ -458,7 +481,7 @@ def self_test():
     assert boss_fight("BUILT", 1, case="none") > boss_fight("TODAY", 1, case="none"), \
         "without tankbusters the defence against the auto-attacks lengthens his life"
     print("self-test ok: the old rule spends a big mitigation on a steady pull of two and the hold none; a fall that "
-          "would cross the line releases it, and under HOLDALL the rest with it; one enemy opens only ADD; without a healer FREE spends both, the plan takes "
+          "would cross the line releases it, and under HOLDALL the rest with it; the net lifts the hold in the critical class; one enemy opens only ADD; without a healer FREE spends both, the plan takes "
           "the cheapest set, and against a boss without tankbusters BUILT outlives TODAY")
 
 
@@ -469,7 +492,7 @@ def main():
     for name, case in CASES:
         print(f"\n{name}, {runs} runs of 20 pulls (sums)\n{header}")
         for rule in RULES:
-            d, below, opening, spent, heals = total(rule, runs, **case)
+            d, below, opening, spent, heals, _ = total(rule, runs, **case)
             print(f"  {rule:8s} {d:6d} {below:8.1f} {opening:6.1f} {spent:12d} {heals:10d}")
     print(f"\nWithout a healer: one big pull, the healer dying in its first 60 %, {4 * runs} pulls")
     today = [single_pull("TODAY", seed) for seed in range(4 * runs)]
@@ -491,10 +514,11 @@ def main():
             se = math.sqrt(sum((x - mean) ** 2 for x in diff) / (len(diff) - 1) / len(diff))
             print(f"  {rule:8s} {sum(lives) / len(lives):6.1f}  {mean:+6.1f} against TODAY (standard error {se:.1f})")
     for name, case in CASES:
-        print(f"\nHOLDALL by the hold line, {name}, {runs} runs\n{header}")
-        for line in (0.05, 0.10, 0.15, 0.20, 0.30, 0.45):
-            d, below, opening, spent, heals = total("HOLDALL", runs, line=line, **case)
-            print(f"  {line:<8.2f} {d:6d} {below:8.1f} {opening:6.1f} {spent:12d} {heals:10d}")
+        print(f"\nHOLDALL by the hold line with the critical class and the invulnerability, {name}, {runs} runs\n"
+              f"{header} {'invulnerable':>12s}")
+        for line in (0.10, 0.15, 0.20, 0.25, 0.30, 0.40):
+            d, below, opening, spent, heals, drawn = total("HOLDALL", runs, line=line, net=True, **case)
+            print(f"  {line:<8.2f} {d:6d} {below:8.1f} {opening:6.1f} {spent:12d} {heals:10d} {drawn:12d}")
 
 
 if __name__ == "__main__":

@@ -884,7 +884,7 @@
    ],
    "status": "exception",
    "loop": "A359",
-   "reason": "Default of the line a tank's big mitigation waits for in a pull - the owner's posture, which the setting leaves to him. No sheet states it; chosen in tank_pull_defense_model.py, where 30 % had the fewest deaths or least time under 30 % against 15, 45 and 65 % (A359)."
+   "reason": "Default of the line a tank's big mitigation waits for in a pull - the owner's posture, which the setting leaves to him. No sheet states it; chosen in tank_pull_defense_model.py with the critical class and the invulnerability in play: from 15 to 30 % the deaths lie together, 40 % costs more in every case, and a deeper line costs the healer more GCD heals (A359, A1332)."
   },
   {
    "file": "RotationSolver/Configuration/Configs.Migration.cs",

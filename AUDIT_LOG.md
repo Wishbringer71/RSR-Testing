@@ -40940,6 +40940,20 @@ in keiner Sprache eingepflegt.
   fällt, während der Tank voll steht.
 - *Prüfgrad:* Modell mit Selbsttest, Compile, Prüfskripte; im Spiel nicht beobachtet.
 
+### A1332 · Pull-Rückhaltung: Die Linie ab Werk bleibt bei 30 %, mit kritischer Klasse und Unverwundbarkeit gerechnet (23.12.2026)
+
+- *Frage:* Ohne Netz gerechnet starben im Modell bei 10 bis 15 % Linie weniger Tanks als bei 30 %.
+- *Ursache:* Dem Modell fehlte, was RSR unter 15 % tut: Die kritische Klasse hebt die Rückhaltung auf, und die
+  Unverwundbarkeit wird gezogen. Gezählt wurde erst der Fall auf null.
+- *Messung* (`tank_pull_defense_model.py`, `net=True`, 500 Läufe je Fall und Linie): Von 15 bis 30 % zusammen 13,0 bis 13,6
+  Tote über die vier Fälle, 10 % 17,0, 40 % 27,6. Eine tiefere Linie kostet den Heiler 1,5 bis 7 % mehr GCD-Heilungen.
+  A1331 hält: 9,2 statt 18,6 Tote bei mehr Schaden, 1,2 statt 5,4 beim schwächeren Heiler, weniger gezogene
+  Unverwundbarkeiten in jedem Fall.
+- *Entscheidung:* 30 % bleibt; kein Code geändert. Verworfen: 25 % (nur beim harten Auftakt besser, sonst mehr Heilzauber
+  ohne Gewinn), 15 % und tiefer, 40 %.
+- *Prüfgrad:* Modell mit Selbsttest (die kritische Klasse hebt die Rückhaltung nur mit dem Netz auf); Heiler und Schaden sind
+  Annahmen.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
@@ -41387,3 +41401,4 @@ geben den Stand vom 14.10.2026 wieder.
 | C290 | A1057 (13.12.2026) und Konzept 03: Dass jede Rotation unter dem Schlüssel liest, der sie nennt, koste nur bei einer Umbenennung, die `MatchesRotationName` nicht erkennt, ihre Werte | Widerrufen in A1296: Auch wer nie gewählt hatte und seine laufende Rotation in der Liste anklickte, verlor sie, weil der Schlüssel vom leeren auf den Typnamen wechselte; ebenso jede Dienstrotation mit dem Umzug der Namensräume. | A1296 |
 | C291 | „Für Ressourcen zählt das Überlaufen, nicht der Einsatz“ (Konzept 03, aus der Erhebung A464): eine gesparte Leiste könne nur durch Überlaufen verloren gehen | Widerrufen in A1304: Sie verfällt auch mit dem Tod des letzten Bosses, beim Schnitter ein ganzer Enshroud | A464, A1304 |
 | C292 | Konzept 13 und 08 (aus einer Gemeinschaftsquelle): Treffer unsichtbarer Helfer tragen die Debuffs des Bosses nicht | Widerrufen in A1310: Gemessen an 13.153 Helfertreffern mindern Reflexion, Stumpfsinn und Zermürben auf dem Boss sie so stark wie seine eigenen Treffer | A1310 |
+| C293 | Die Linie ab Werk der Pull-Rückhaltung (30 %) liegt nicht beim Minimum der Toten; bei 15 % sterben weniger Tanks | Widerrufen in A1332: gerechnet ohne kritische Klasse und Unverwundbarkeit; mit beiden liegen 15 bis 30 % beieinander | A1332 |
