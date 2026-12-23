@@ -461,3 +461,6 @@ health, barrier and mitigation with the hit itself.
 struck himself kept Reprisal. When BossModReborn announces a raidwide the debuff would miss, every role now keeps it as
 long as whoever the tankbuster strikes stays out of danger without it, by the measured hit or by a tank's big mitigation
 lasting until it lands.
+**A gaze marker picks the right eye from the first cast in a zone.** With "Turn away from gaze attacks", any enemy casting
+anything could count as the eye of a "look" or "no look" marker until the first cast in the zone had landed, and RSR could
+turn you away from the real one. Now only a cast that ends with the marker counts, from the start.

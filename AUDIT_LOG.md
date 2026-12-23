@@ -40756,6 +40756,21 @@ in keiner Sprache eingepflegt.
   `enemy-debuff-kept-for-raidwide`.
 - *Prüfgrad:* Wirkkette am Code, Compile, Prüfskripte; im Spiel nicht beobachtet.
 
+### A1320 · Blickmarker: Auge auch vor der ersten Messung nur ein Wirken, das mit dem Marker endet (23.12.2026)
+
+- *Anlass:* TODO-Defekt. Vor dem ersten gemessenen Effekt-Paket im Gebiet galt jeder wirkende Gegner als Auge, unter mehreren
+  der größte. Wirkte ein großer Gegner etwas anderes, drehte RSR bei „Look“ vom echten Auge weg.
+- *Behebung:* Die fehlende Verzögerung nennt das Wirken selbst: Wirkzeit des Blatts minus Länge des Balkens
+  (`GazeWatch.BarEndsAhead`; gemessen an #3281 und #3499 je 0,3 s, A789). Gilt für die Zuordnung, die Frist des Markers und
+  das Ende des Balkens.
+- *Verworfen:* nur ein Wirken mit der Blattdauer aus dem Markerpfad. Ein Marker mit anders langem Wirken bliebe bis zur
+  ersten Messung ohne Schutz; die neue Fassung hat diesen Preis nicht.
+- *Gegenthese:* Das Blatt kann beim echten Auge dieselbe Zeit nennen wie der Balken. Dann gilt nur der Vorlauf als Toleranz,
+  und findet sich kein Auge, dreht das Spiel wie ohne die Regel.
+- *Vorhersage:* In `DefenseTrace.log` nennt „gaze: marker to look …“ nach dem Betreten eines Gebiets nur Gegner, deren Wirken
+  bis auf wenige Zehntelsekunden mit dem Marker endet; sonst steht „no eye found“.
+- *Prüfgrad:* Wirkkette am Code, Compile, Prüfskripte; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

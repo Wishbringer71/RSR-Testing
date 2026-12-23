@@ -107,6 +107,8 @@ internal static partial class GazeWatch
 
 		// A1264: when the bar of an eye's cast ends; the gaze falls with it, about 0.2 s before the marker's own time runs out.
 		public DateTime BarEnd = DateTime.MaxValue;
+		// How long before the marker resolves its eyes' bars end (BarEndsAhead).
+		public float BarAhead;
 		// The eyes' ids (A827): a marker outlives the frame its eyes were matched in.
 		public readonly List<ulong> Eyes = [];
 	}
@@ -1382,9 +1384,8 @@ internal static partial class GazeWatch
 	}
 
 	// "Look" and "no look" markers on the player (A776). The eyes are the enemies whose cast ends with the marker - within
-	// the lead of each other - and among them the largest (A786: until then the largest casting, whatever it cast; with
-	// "Look" a wrong eye turns the player away from the real one). Without a measured lead every cast counts, and RSR
-	// only holds then.
+	// the lead of each other - and among them the largest (A786). With "Look" a wrong eye turns the player away from the
+	// real one, so a cast that ends at another time never counts.
 	/// <summary>
 	/// A visual effect created on a figure (Service.ActorVfxCreateDetour): a "look" or "no look" marker on the player is
 	/// remembered here, so no frame walks the effect queue (A789).
@@ -1401,6 +1402,20 @@ internal static partial class GazeWatch
 		_markers.Add(new MarkerWatch { Seen = DateTime.Now, Inverted = !match.Groups["no"].Success, Duration = seconds });
 	}
 
+	// How long before it resolves this cast's bar ends: the zone's longest delay from a bar's end to its packet, and before
+	// one is measured what the cast itself states - its time on the sheet less the bar the game shows (concept 03, A1320).
+	private static float BarEndsAhead(IBattleChara caster)
+	{
+		if (_landingMost > 0f)
+		{
+			return _landingMost;
+		}
+
+		return Service.GetSheet<Lumina.Excel.Sheets.Action>().GetRowOrDefault(caster.CastActionId) is { } row
+			? Math.Max(0f, row.CastSeconds() - caster.TotalCastTime)
+			: 0f;
+	}
+
 	private static void AddMarkers(float lead)
 	{
 		var now = DateTime.Now;
@@ -1410,15 +1425,15 @@ internal static partial class GazeWatch
 		// 0.3 s before the server resolves it.
 		for (var i = _markers.Count - 1; i >= 0; i--)
 		{
-			if ((now - _markers[i].Seen).TotalSeconds > _markers[i].Duration + _landingMost + finite)
+			if ((now - _markers[i].Seen).TotalSeconds > _markers[i].Duration + Math.Max(_landingMost, _markers[i].BarAhead) + finite)
 			{
 				_markers.RemoveAt(i);
 			}
 		}
 
 		// The eye's cast ends with the marker: its bar ends up to the zone's delay to the packet, plus a lead or a frame,
-		// before it. Without that delay measured every cast counts (A791: independent of the lead).
-		var tolerance = _landingMost > 0f ? _landingMost + (float.IsInfinity(lead) ? AnimationLockTweak.MeanFrameTime : lead) : float.PositiveInfinity;
+		// before it (A791: independent of the lead).
+		var margin = float.IsInfinity(lead) ? AnimationLockTweak.MeanFrameTime : lead;
 		foreach (var marker in _markers)
 		{
 			var left = Math.Max(0f, marker.Duration - (float)(now - marker.Seen).TotalSeconds);
@@ -1434,13 +1449,13 @@ internal static partial class GazeWatch
 
 			var bar = float.MaxValue;
 
-			if (marker.Eyes.Count == 0 || (!anyCasting && left > tolerance))
+			if (marker.Eyes.Count == 0 || (!anyCasting && left > Math.Max(_landingMost, marker.BarAhead) + margin))
 			{
 				_largest.Clear();
 				var radius = 0f;
 				foreach (var caster in DataCenter.CastingEnemies)
 				{
-					if (caster == null || !caster.IsCasting || MathF.Abs(caster.TotalCastTime - caster.CurrentCastTime - left) > tolerance)
+					if (caster == null || !caster.IsCasting || MathF.Abs(caster.TotalCastTime - caster.CurrentCastTime - left) > BarEndsAhead(caster) + margin)
 					{
 						continue;
 					}
@@ -1461,8 +1476,10 @@ internal static partial class GazeWatch
 				{
 					marker.Eyes.Clear();
 					marker.BarEnd = DateTime.MaxValue;
+					marker.BarAhead = 0f;
 					foreach (var eye in _largest)
 					{
+						marker.BarAhead = Math.Max(marker.BarAhead, BarEndsAhead(eye));
 						marker.Eyes.Add(eye.GameObjectId);
 					}
 
@@ -1477,13 +1494,13 @@ internal static partial class GazeWatch
 				DefenseTrace.Line($"gaze: marker to look {(marker.Inverted ? "at" : "away from")} {left:F1} s before it resolves - no eye found, no cast ends with it");
 			}
 
-			// A1264: only a bar that ends within the zone's delay before the marker is the gaze's own, and none without that delay.
+			// A1264: only a bar that ends within its delay before the marker is the gaze's own.
 			foreach (var id in marker.Eyes)
 			{
-				if (_landingMost > 0f && Live(id) is { IsCasting: true } eye)
+				if (Live(id) is { IsCasting: true } eye)
 				{
 					var remaining = eye.TotalCastTime - eye.CurrentCastTime;
-					if (left - remaining >= 0f && left - remaining <= _landingMost)
+					if (left - remaining >= 0f && left - remaining <= BarEndsAhead(eye))
 					{
 						bar = Math.Min(bar, remaining);
 					}

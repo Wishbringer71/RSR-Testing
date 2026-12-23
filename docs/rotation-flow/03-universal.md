@@ -5869,12 +5869,14 @@ Omen, keine Blicke (A773).
       Fehlschlag desselben Blicks (#3499 zu #3281, die Strafaktion in Windurst).
     - *Marker:* Als Auge gilt ein wirkender Gegner, dessen Wirken mit dem Marker endet: Der Rest des Balkens liegt
       höchstens die gemessene Verzögerung bis zum Paket plus ein Bild (mit Messung: plus Vorlauf) unter dem Rest des
-      Markers. Ohne gemessene Verzögerung gilt jeder Wirkende. *Defekt* (TODO,
-      „Blickmarker ohne gemessene Verzögerung: jeder Wirkende gilt als Auge“): Dort trifft Gegenthese 2 unter
-      „Umkehrung und Auge zur Laufzeit“ zu – wirkt ein größerer Gegner etwas anderes, dreht RSR bei „Look“ vom echten
-      Auge weg. Konstruktion: ohne Messung zählt nur ein Wirken, dessen Blattdauer der Dauer aus dem Markerpfad gleicht
-      (#49121: 7,0 s zu „7s“), sonst gilt der Marker nicht als Blick; Preis der Konstruktion: Ein Marker mit anders
-      langem Wirken bleibt bis zur ersten Messung im Gebiet ohne Schutz, wie ohne die Regel. Einmal zugeordnete Augen
+      Markers. Ist im Gebiet noch keine Verzögerung gemessen, nennt sie das Wirken selbst: Die Wirkzeit des Blatts minus
+      die Länge des Balkens, den das Spiel zeigt (#3281 3,0 − 2,7 s; #3499 4,5 − 4,2 s) – das Stück, um das der Balken
+      vor der Auflösung endet (A1320). Damit zählt auch vor dem ersten Paket nur ein Wirken, das mit dem Marker endet,
+      gleich wie lang es ist. *Verworfen:* jeden Wirkenden gelten zu lassen (ein größerer Gegner, der etwas anderes
+      wirkt, gälte als Auge, und RSR drehte bei „Look“ vom echten Auge weg, in Verhängnis oder Versteinerung), und nur
+      ein Wirken mit der Blattdauer aus dem Markerpfad (ein Marker mit anders langem Wirken bliebe ohne Schutz). Nennt
+      das Blatt keine längere Zeit als der Balken, gilt der Vorlauf allein; findet sich kein Auge, dreht das Spiel wie
+      ohne die Regel. Einmal zugeordnete Augen
       bleiben (A791): Im letzten Stück wirkt das echte Auge nicht mehr, und dann passte jeder Gegner, dessen Wirken
       gerade endet, etwa ein Helfer mit einer Fläche. Neu zugeordnet wird nur, solange keines der bisherigen Augen wirkt
       und der Marker noch nicht in diesem Stück ist. Die Zeile „gaze: marker …“ nennt die Augen. Grund (A789): Der

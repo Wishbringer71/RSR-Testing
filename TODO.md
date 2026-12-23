@@ -113,16 +113,6 @@ Ort: Zündausdruck in `SMN_Reborn.AttackAbility`, `SearingLightOnCooldownAlone`,
 Nächster Schritt: Bedingung für jeden Beschwörer, Phasenbuch nur für die Wahl der Burstphase; dann Code.
 Konzept 12, „Ein Beschwörer: Zündung vor der Burst-Beschwörung“.
 
-### Blickmarker ohne gemessene Verzögerung: jeder Wirkende gilt als Auge · N
-
-Kommt ein Blickmarker, bevor im Gebiet eine Verzögerung vom Balkenende bis zum Paket gemessen ist, gilt jeder wirkende
-Gegner als Auge, unter mehreren der mit dem größten Trefferkreis. Wirkt ein großer Gegner gerade etwas anderes, dreht RSR
-bei „Look“ vom echten Auge weg, in Verhängnis oder Versteinerung.
-Ort: Blickwache, Zuordnung des Auges eines Markers.
-Nächster Schritt: ohne Messung nur ein Wirken zählen, dessen Blattdauer der Dauer aus dem Markerpfad gleicht, sonst kein
-Blick; dann Code.
-Konzept 03, „Blickangriffe: nicht in einen Blick drehen“.
-
 ### Markertreffer: Plan endet mit dem kürzesten Verzug · N
 
 Kommt der Treffer nach einem Marker ohne Wirken später als der kürzeste gelernte Verzug – innerhalb der Toleranz oder
