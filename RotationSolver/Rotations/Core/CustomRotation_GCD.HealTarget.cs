@@ -12,6 +12,7 @@ public partial class CustomRotation
 		var target = (act as IBaseAction)?.Target.Target;
 		var key = (act?.ID ?? 0u, target?.GameObjectId ?? 0ul);
 		var now = DateTime.Now;
+		_downtimeHealAsked = ((act as IBaseAction)?.AdjustedID ?? key.Item1, key.Item2, now);
 		if (key != _downtimeHealTraced || (now - _downtimeHealTracedAt).TotalSeconds >= DataCenter.DefaultGCDTotal)
 		{
 			_downtimeHealTraced = key;
@@ -26,6 +27,15 @@ public partial class CustomRotation
 	}
 
 	private static (uint Action, ulong Target) _downtimeHealTraced;
+	private static (uint Action, ulong Target, DateTime At) _downtimeHealAsked;
+
+	/// <summary>
+	/// Whether the cast that just began is the downtime heal asked for within the last GCD: its target is judged by the
+	/// downtime heal's own line as well (concept 07, "Einen Heilzauber abbrechen, den andere überflüssig gemacht haben", A1406).
+	/// </summary>
+	internal static bool IsDowntimeHeal(uint castActionId, ulong target)
+		=> _downtimeHealAsked.Action == castActionId && _downtimeHealAsked.Target == target
+			&& (DateTime.Now - _downtimeHealAsked.At).TotalSeconds < DataCenter.DefaultGCDTotal;
 
 	private static (uint Action, ulong Target) _forecastHealTraced;
 	private static DateTime _forecastHealTracedAt;

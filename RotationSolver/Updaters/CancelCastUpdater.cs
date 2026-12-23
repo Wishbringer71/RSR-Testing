@@ -120,14 +120,13 @@ internal static partial class CancelCastUpdater
 			return false;
 		}
 
-		var needed = StateUpdater.NeedsSingleHealSpell(castTarget);
-
 		// A cast is new when it is not the one recorded or its bar has started over.
 		if (_singleHealCast.Action != player.CastActionId || _singleHealCast.Target != castTarget.GameObjectId
 			|| player.CurrentCastTime < _singleHealCast.Elapsed)
 		{
-			_singleHealCast = (player.CastActionId, castTarget.GameObjectId, player.CurrentCastTime, needed, castTarget.CurrentHp,
-				DateTime.Now.AddSeconds(-player.CurrentCastTime), false, false, HealFromOthers.LandedTotal(castTarget.GameObjectId));
+			var downtime = CustomRotation.IsDowntimeHeal(player.CastActionId, castTarget.GameObjectId);
+			_singleHealCast = (player.CastActionId, castTarget.GameObjectId, player.CurrentCastTime, NeedsHeal(castTarget, downtime), castTarget.CurrentHp,
+				DateTime.Now.AddSeconds(-player.CurrentCastTime), false, false, HealFromOthers.LandedTotal(castTarget.GameObjectId), downtime);
 			return false;
 		}
 
@@ -140,9 +139,10 @@ internal static partial class CancelCastUpdater
 			return false;
 		}
 
-		if (!DataCenter.InCombat || CustomRotation.HealingWhileDoingNothing
+		if (!DataCenter.InCombat
 			|| DataCenter.CommandNextAction?.AdjustedID == player.CastActionId
-			|| !_singleHealCast.NeededAtStart || needed || castTarget.CurrentHp <= _singleHealCast.HpAtStart)
+			|| !_singleHealCast.NeededAtStart || castTarget.CurrentHp <= _singleHealCast.HpAtStart
+			|| NeedsHeal(castTarget, _singleHealCast.Downtime))
 		{
 			return false;
 		}

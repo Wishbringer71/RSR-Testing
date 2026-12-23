@@ -1379,12 +1379,9 @@ Job mit einer GCD-Heilung: die vier Heiler, den Paladin (Clemency, hinter seinen
 (Physick, mit „Healbot" oder bis Stufe 30), den Rotmagier (Vercure), den Blaumagier und die Spezialaktionen (Kreszentia,
 Bozja, Variante, Hardboiled). Einen Schadens-GCD kostet sie in der Pause nicht, es gab keinen; beginnt sie kurz vor
 deren Ende, schiebt sie den ersten Schadens-GCD danach um höchstens ihre Wirkzeit (Cure II 2 s), und wer sie wirkt,
-steht so lange. Sie kostet MP, beim Weißmagier auch Lilien (Afflatus solatii). Die Abbruchregel schont sie: Eine
-Füllheilung wird nicht abgebrochen, wenn ihr Ziel während des Wirkens hochgeheilt wird (`CancelCastUpdater`,
-`HealingWhileDoingNothing`). Ein Grund dafür ist nicht belegt; ihr Preis ist die Überheilung samt MP, wenn ein anderer
-das Ziel während des Wirkens füllt. *Offen, mit Preis* (TODO,
-„Füllheilung: Abbruch, wenn das Ziel während des Wirkens hochgeheilt wird“): Konstruktion: sie bricht ab wie jede andere
-Heilung; Preis: die abgelaufene Wirkzeit, in der Pause ohne Schaden. Was denselben GCD sonst nimmt, läuft vorher und
+steht so lange. Sie kostet MP, beim Weißmagier auch Lilien (Afflatus solatii). Hat ein anderer ihr Ziel während des
+Wirkens über ihre Linie und über die Heilschwelle gebracht, bricht sie unter der Option zum Heilabbruch ab wie jeder
+Einzelheilzauber („Einen Heilzauber abbrechen, den andere überflüssig gemacht haben“). Was denselben GCD sonst nimmt, läuft vorher und
 bleibt unberührt: die regulären Heilpfade mit Filter, die Wiederbelebung, HoT gegen DoT, die Pull-Pflege mit Regen auf
 den Tank (im allgemeinen GCD-Zweig). Eine Vorhersage von BossModReborn liest sie nicht. Ein Mitglied, das seinem HoT
 überlassen ist („Ohne Gefahr trägt der HoT“), heilt sie wie jedes unter ihrer Linie.
@@ -1915,8 +1912,17 @@ und Lost Cure (20726, 2 s Wirkzeit) aus Bozja (A1296): Der Text der Option nennt
   was seit Beginn von anderen gelandet ist, höchstens des gesamten Anstiegs. Erst damit hebt, wie der Text sagt, die
   Heilung des anderen das Ziel über die Schwelle.
 
-Drei Ausnahmen gelten. Die Füllheilung bricht nicht ab (`HealingWhileDoingNothing`,
-„Die Füllheilung: heilen, wenn nichts anderes zu tun ist“). Ein Befehl des Spielers für genau diesen Zauber bricht nicht
+*Die Füllheilung* folgt denselben Bedingungen (A1406); gebraucht heißt bei ihr: unter ihrer eigenen Linie oder unter der
+Heilschwelle. Eine Ausnahme für sie trägt nicht:
+- *Wogegen sie schützte:* Liegt ihre Linie über der Heilschwelle (ab Werk 80 %), braucht ihr Ziel nach der Schwelle allein
+  keine Heilung, und ein Abbruch danach träfe jeden Zauber gleich nach dem Beginn. Die eigene Linie in der Frage nach dem
+  Bedarf beseitigt das.
+- *Was sie kostete:* Sie galt nicht dem Füllzauber, sondern der Zeit – bis zu einem GCD, nachdem RSR einmal nichts zu tun
+  hatte. Jeder gewöhnliche Heilzauber, der nach einer solchen Lücke begann, etwa aus der Bewegung, lief zu Ende, obwohl ein
+  anderer das Ziel gefüllt hatte, gegen den Text der Option.
+- *Preis:* In der Pause fehlt dem Ziel das Polster des abgebrochenen Zaubers; das ist der Preis der Option bei jedem Zauber.
+
+Zwei Ausnahmen gelten. Ein Befehl des Spielers für genau diesen Zauber bricht nicht
 ab. Und ein Zauber, dessen eigene Wirkung schon eingetroffen ist, wird nicht mehr beurteilt: Der Server hat ihn
 aufgelöst, ein Abbruch ändert nichts mehr. Jeder Abbruch schreibt eine Zeile ins `DefenseTrace.log` mit Ziel, Anstieg
 und der abgelaufenen Wirkzeit, also dem Preis des Abbruchs. Hebt nur eigene Heilung oder die Regeneration das Ziel über

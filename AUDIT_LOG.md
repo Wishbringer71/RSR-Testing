@@ -41762,6 +41762,27 @@ Verstärker dort nicht als Rettung zählt. Über den TODO-Punkt hinaus erfasst: 
 **Prüfgrad:** Compile, Prüfskripte, Wirktexte aller Aktionen in `ActionId.resx` nach den Worten durchsucht, die acht Texte
 wörtlich über xivapi gelesen. Im Spiel nicht beobachtet.
 
+**Anlass:** TODO „Füllheilung: Abbruch, wenn das Ziel während des Wirkens hochgeheilt wird“.
+
+**Befund:** Defekt, weiter als beschrieben. Die Ausnahme (Upstream 9a77b4ffa, 19.08.2025) fragte nach der Zeit, nicht nach
+dem Zauber: Bis zu einem GCD nach einem Bild ohne Aktion brach kein Einzelheilzauber ab, auch kein gewöhnlicher. Ihr Zweck war
+der Fall, dass die Linie der Füllheilung über der Heilschwelle liegt und jeder Füllzauber nach der Schwelle sofort als
+überflüssig gälte.
+
+**Änderung:** `CancelCastUpdater` fragt den Bedarf über `NeedsHeal`: Heilschwelle, bei einer Füllheilung auch deren Linie; ob
+der Zauber eine ist, hält `CustomRotation.IsDowntimeHeal` beim Beginn fest. Die zeitliche Ausnahme entfällt.
+`CustomRotation.HealingWhileDoingNothing` hat danach im Plugin keinen Leser; sie bleibt, weil sie Upstreams öffentliche
+Schnittstelle ist und abgeleitete Rotationen sie lesen dürfen.
+
+**Verworfen:** die Ausnahme nur auf Füllzauber zu verengen – sie überheilten weiter, gegen den Optionstext.
+
+**Preis:** Dem Ziel fehlt das Polster des abgebrochenen Zaubers, wie bei jedem Abbruch dieser Option (ab Werk aus).
+
+*Vorhersage:* „heal stopped: …“ erscheint auch binnen eines GCDs nach „downtime heal -> …“ für dasselbe Ziel. Nicht eingetroffen,
+wenn nach einem solchen Zauber das Ziel durch andere über Linie und Schwelle steht und die Zeile fehlt.
+
+**Prüfgrad:** Compile, Prüfskripte, Lesen des Codes. Im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

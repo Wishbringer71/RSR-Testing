@@ -99,6 +99,8 @@ recorded cases his own attacks brought most of the healing Walking Dead asks for
 - **Healers: a damage over time on several members is cleansed when no heal over time answers it in time.** With Whispering Dawn or Physis on cooldown, or "Heal over time against an enemy's damage over time" off, it was neither cleansed nor healed against until HP fell to the threshold.
 - Out of combat, actions that only strengthen a heal now wait with it: Zoe, Krasis, Soteria, Synastry, Recitation, Emergency
   Tactics, the Arrow and Mantra. During a countdown they still go.
+- "Stop single-target GCD heals once the target is above the threshold (Experimental)" now also works for the heals cast when
+  there is nothing else to do, judged by their own line, and for heals begun shortly after an idle moment.
 
 ## White Mage
 

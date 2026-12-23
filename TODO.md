@@ -409,13 +409,6 @@ Schnitter liest eine Id-Liste statt `DamageWindowOpen`. Im Kampf: ein Verstärke
 Statusänderung sieht der Schnitter den Burst der Gruppe nicht. Nächster Schritt: Nachmessung an der Spur vom 21. bis
 25.11.2026, Loop zur Liste. Konzept 03, „K3 – Fenster der Gruppe am Spiel messen“.
 
-### Füllheilung: Abbruch, wenn das Ziel während des Wirkens hochgeheilt wird · N
-
-Eine Füllheilung bricht nicht ab, wenn ein anderer ihr Ziel während des Wirkens füllt; sie überheilt und kostet MP,
-einen Grund dafür nennt weder Konzept noch Archiv. Ort: `CancelCastUpdater`, `HealingWhileDoingNothing`. Nächster
-Schritt: Loop (Abbruch wie jede Heilung gegen die abgelaufene Wirkzeit), dann Code. Konzept 07, „Die
-Füllheilung: heilen, wenn nichts anderes zu tun ist“.
-
 ### Streckung: Gelehrter und Weiser · N
 
 Gelehrter und Weiser strecken nicht; ihre Gruppenmittel fallen auf denselben Treffer, und der nächste Raidwide steht

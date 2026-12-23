@@ -12,7 +12,22 @@ internal static partial class CancelCastUpdater
 	// The single-target heal being cast: whether its target needed it, the target's HP and the time when it began, and
 	// whether the trace has named it.
 	private static (uint Action, ulong Target, float Elapsed, bool NeededAtStart, uint HpAtStart, DateTime Start, bool Traced,
-		bool Kept, uint FromOthersAtStart) _singleHealCast;
+		bool Kept, uint FromOthersAtStart, bool Downtime) _singleHealCast;
+
+	// Whether the target calls for the heal being cast: under the healing threshold, or for a downtime heal under that
+	// heal's own line - its line may lie above the threshold, and by the threshold alone every such cast would be needless
+	// from its start (A1406). `without` is a share of the maximum HP to leave out.
+	private static bool NeedsHeal(IBattleChara target, bool downtime, float without = 0f)
+	{
+		if (StateUpdater.NeedsSingleHealSpell(target, without))
+		{
+			return true;
+		}
+
+		var actual = target.GetHealthRatio();
+		return downtime && actual > 0f
+			&& target.GetForecastHealthRatio(false) * Math.Max(0f, actual - without) / actual < Service.Config.HealWhenNothingTodoBelow;
+	}
 
 	// Whether the target would still need the heal without what others brought it since the cast began - at most its whole
 	// rise, as a heal beyond the maximum raises nothing (concept 07, "Einen Heilzauber abbrechen, den andere überflüssig
@@ -22,7 +37,7 @@ internal static partial class CancelCastUpdater
 	{
 		var landed = HealFromOthers.LandedTotal(target.GameObjectId) - _singleHealCast.FromOthersAtStart;
 		var rise = target.CurrentHp - _singleHealCast.HpAtStart;
-		return target.MaxHp > 0 && StateUpdater.NeedsSingleHealSpell(target, Math.Min(landed, rise) / (float)target.MaxHp);
+		return target.MaxHp > 0 && NeedsHeal(target, _singleHealCast.Downtime, Math.Min(landed, rise) / (float)target.MaxHp);
 	}
 
 	private static (uint Action, DateTime At) _cancelTraced = (0, DateTime.MinValue);
