@@ -144,4 +144,28 @@ internal static partial class TargetUpdater
 				+ $"{status.RemainingTime:F0} s left");
 		}
 	}
+
+	// A1335: Provoke and an interrupt deal no damage, so they also take the enemies spikes keep out of the hostile list.
+	private static void CollectTargets(List<IBattleChara>? from, List<IBattleChara> into, Func<IBattleChara, bool> predicate)
+	{
+		if (from == null)
+		{
+			return;
+		}
+
+		foreach (var target in from)
+		{
+			try
+			{
+				if (predicate(target))
+				{
+					into.Add(target);
+				}
+			}
+			catch (Exception ex)
+			{
+				PluginLog.Error($"Error in CollectHostileTargets: {ex.Message}");
+			}
+		}
+	}
 }

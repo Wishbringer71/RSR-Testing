@@ -40990,6 +40990,24 @@ in keiner Sprache eingepflegt.
   führt das angewählte Ziel nicht, daher keine maschinenlesbare Vorhersage.
 - *Prüfgrad:* Compile, Prüfskript; im Spiel nicht beobachtet.
 
+### A1335 · Gegner mit Stacheln: jede Aktion entscheidet nach ihrer eigenen Angriffsart (23.12.2026)
+
+- *Lage:* Die Stachelregel (A571, A588) nahm die Art des Jobs für jede Aktion und zählte Magier und Heiler als „aus der
+  Ferne“. Bei Leviathan griffen sie weder Kopf noch Schwanz an; Holy Spirit, Edge of Shadow, Raiton und Harpe liefen in
+  einen magischen Rückwurf; Spott und Unterbrechung sahen einen Gegner mit Stacheln nicht, weil ihre Kandidaten aus der
+  Gegnerliste kamen – Konzept 03 behauptete das Gegenteil. Ice Spikes 1307 und 1720 traf das Muster nicht.
+- *Messung:* 27 Mitschnitte, Schadensart jedes Treffers einer Spieleraktion gegen `AttackType` im Aktionsblatt: 5 immer
+  magisch (rund 211.000 Treffer, einer abweichend), −1 immer physisch, auch beim Rotmagier; Wert 0 nie mit Schaden. Die
+  Aussage, das Blatt sei unzuverlässig und die Äxte des Beastmaster trügen 0, ist falsch: Sie tragen −1.
+- *Jetzt:* Jede Aktion prüft ihre eigene Art, als Einzelziel und als Fläche; ohne Schaden im Wirktext ist sie kein
+  Angriff. Spott, Unterbrechung, Betäubung, Reflexion, Stumpfsinn und Zermürben erreichen Gegner mit Stacheln. Ein
+  Angriff anderer Art trifft ihn, wenn er schon das Ziel ist und kein anderer Gegner in Reichweite steht. Mit
+  ausgeschalteter Einstellung sperren auch Upstreams Resistenzlisten keinen Rückwurf mehr, wie ihr Text sagt.
+- *Prüfgrad:* Compile; Muster am ganzen Statusblatt (zwei neue Treffer, 1307 und 1720); Schadenserkennung an 1.371
+  Wirktexten gelesen. Im Spiel nicht beobachtet. Offen bleibt, ob eine Aktion ohne Schaden den Rückwurf auslöst.
+- *Vorhersage:* In The Whorleater schreibt `DefenseTrace.log` für einen Heiler oder Magier „left alone“ nur mit Status
+  477 (Schwanz), nie mit 478 (Kopf). Eine Zeile mit 478 widerlegt es.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

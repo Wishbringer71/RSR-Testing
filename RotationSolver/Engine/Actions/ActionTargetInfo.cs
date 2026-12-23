@@ -139,21 +139,7 @@ public partial struct ActionTargetInfo(IBaseAction action)
 			}
 		}
 
-		// Enemies whose spikes damage their attackers (concept 03, A571) are candidates only of an action that removes every
-		// one of their spikes (CanUseTo) - Quelling Wave on Blaze Spikes, also when used for its damage; every other action
-		// leaves them alone.
-		if (!action.Setting.IsFriendly && action.Setting.TargetStatusNeed is { Length: > 0 }
-			&& DataCenter.SpikedHostiles.Count > 0)
-		{
-			foreach (var spiked in DataCenter.SpikedHostiles.GetObjectInRadius(Range))
-			{
-				if (CheckStatus(spiked, skipStatusProvideCheck, skipTargetStatusNeedCheck) && CanUseTo(spiked)
-					&& action.Setting.CanTarget(spiked) && (targetFilter?.Invoke(spiked) ?? true))
-				{
-					validTargets.Add(spiked);
-				}
-			}
-		}
+		AddSpikedTargets(validTargets, skipStatusProvideCheck, skipTargetStatusNeedCheck, targetFilter);
 
 		// In PvP an action whose text sets a crowd control prefers a target that does not nullify it; with none left it
 		// still hits an immune one for its damage (concept 25, "PvP: Wechselwirkungen und Synergien", A757).
@@ -271,6 +257,8 @@ public partial struct ActionTargetInfo(IBaseAction action)
 				validTargets.Add(tar);
 			}
 		}
+
+		AddSpikedAffects(validTargets, range + EffectRange, skipStatusProvideCheck, skipTargetStatusNeedCheck);
 		return validTargets;
 	}
 
@@ -360,9 +348,9 @@ public partial struct ActionTargetInfo(IBaseAction action)
 		if (!IsTargetFriendly)
 		{
 			// Concept 03, "Gegner mit Stacheln": an enemy left alone for its spikes is not in the hostile list; an action
-			// that removes them still reaches it.
-			return tar.GameObjectId == Player.Object.GameObjectId || DataCenter.AllHostileTargetIds.Contains(tar.GameObjectId)
-				|| RemovesSpikesOf(tar);
+			// they do not turn back still reaches it, and one they do leaves an enemy of the list alone (A1335).
+			return tar.GameObjectId == Player.Object.GameObjectId
+				|| ((DataCenter.AllHostileTargetIds.Contains(tar.GameObjectId) || DataCenter.SpikedHostiles.Contains(tar)) && !TurnedBackBy(tar));
 		}
 		else
 		{
@@ -639,14 +627,14 @@ public partial struct ActionTargetInfo(IBaseAction action)
 			}
 			if (action.Info.HasAttackType(AttackType.Magic))
 			{
-				if (battleChara.HasStatus(false, StatusHelper.MagicResistance))
+				if (Resists(battleChara, StatusHelper.MagicResistance))
 				{
 					return false;
 				}
 			}
 			if (action.Info.HasAttackType(AttackType.Physical) || action.Info.HasAttackType(AttackType.Slashing) || action.Info.HasAttackType(AttackType.Piercing) || action.Info.HasAttackType(AttackType.Blunt)) // Physical
 			{
-				if (battleChara.HasStatus(false, StatusHelper.PhysicalResistance))
+				if (Resists(battleChara, StatusHelper.PhysicalResistance))
 				{
 					return false;
 				}

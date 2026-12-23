@@ -130,12 +130,13 @@ public static partial class ObjectHelper
 
 	/// <summary>
 	/// Concept 03, "Gegner, die keine Fläche treffen darf" (A572, A588): an enemy no attack may hit, not even an area one -
-	/// spikes that damage attackers, a stop marker while "Never attack targets with stop markers" is on, a guarded zu egg,
-	/// an enemy a kill rule holds where its fall would harm, a sleeping enemy in a deep dungeon (concept 23, A834).
+	/// a stop marker while "Never attack targets with stop markers" is on, a guarded zu egg, an enemy a kill rule holds where
+	/// its fall would harm, a sleeping enemy in a deep dungeon (concept 23, A834). Spikes depend on the action's kind and are
+	/// asked per action (<see cref="CountersAttacks"/>, A1335).
 	/// </summary>
 	internal static bool MustNotBeHit(this IBattleChara battleChara, ICollection<long> stopTargets)
 	{
-		return battleChara.HasSpikes() || battleChara.IsGuardedZuEgg() || KillOrder.MustNotBeHit(battleChara)
+		return battleChara.IsGuardedZuEgg() || KillOrder.MustNotBeHit(battleChara)
 			|| DeepDungeonCrowd.IsHeldAsleep(battleChara)
 			|| (Service.Config.FilterStopMark2 && stopTargets.Contains((long)battleChara.GameObjectId));
 	}
@@ -208,6 +209,16 @@ public static partial class ObjectHelper
 		return StatusHelper.Carries(battleChara, static id => StatusHelper.DiesToAnyHit(id));
 	}
 
+	/// <summary>
+	/// A1335: whether this enemy carries a status that turns any kind of attack back on its attacker, while the spikes setting
+	/// is on; each action asks whether its own kind is among them (<see cref="Actions.ActionTargetInfo"/>).
+	/// </summary>
+	internal static bool CountersAttacks(this IBattleChara battleChara)
+	{
+		return Service.Config.AvoidSpikedEnemies
+			&& StatusHelper.Carries(battleChara, static id => StatusHelper.CounteredAttacks(id) != AttackKinds.None);
+	}
+
 	/// <summary>The status by which <see cref="HasSpikes"/> leaves this enemy alone, or null.</summary>
 	internal static FFXIVClientStructs.FFXIV.Client.Game.Status? SpikeOf(IBattleChara battleChara)
 	{
@@ -229,19 +240,18 @@ public static partial class ObjectHelper
 	}
 
 	// The class job's rows (xivapi, 05.11.2026): ClassJobCategory 30 the disciples of war, the beastmaster among them; 31
-	// the disciples of magic; Role 3 the ranged, 4 the healers (concept 03, "Gegner mit Stacheln", A588).
+	// the disciples of magic; Role 3 the ranged, the casters among them (concept 03, "Gegner mit Stacheln", A588).
 	private const uint DisciplesOfWar = 30;
 
 	private const uint DisciplesOfMagic = 31;
 
 	private const byte RangedRole = 3;
 
-	private const byte HealerRole = 4;
-
 	/// <summary>
-	/// The kinds of attack the player's job makes: physical for a disciple of war, magic for a disciple of magic, from range
-	/// for the ranged and healer roles; every kind for the blue mage, whose spells are of either, and when the sheet cannot
-	/// be read.
+	/// The kinds of attack the player's job makes: physical for a disciple of war - from range too in the ranged role - and
+	/// magic for a disciple of magic; every kind for the blue mage, whose spells are of either, and when the sheet cannot be
+	/// read. A caster's and healer's spell is no "ranged attack": Leviathan's head (Veil of the Whorl) is what they attack
+	/// (A1335).
 	/// </summary>
 	internal static AttackKinds PlayerAttackKinds
 	{
@@ -260,14 +270,10 @@ public static partial class ObjectHelper
 			{
 				var kinds = row.ClassJobCategory.RowId switch
 				{
-					DisciplesOfWar => AttackKinds.Physical,
+					DisciplesOfWar => PhysicalKindsOf(row.Role),
 					DisciplesOfMagic => AttackKinds.Magic,
 					_ => AttackKinds.None,
 				};
-				if (row.Role is RangedRole or HealerRole)
-				{
-					kinds |= AttackKinds.Ranged;
-				}
 
 				if (kinds != AttackKinds.None)
 				{
@@ -277,6 +283,21 @@ public static partial class ObjectHelper
 
 			return _attackKinds;
 		}
+	}
+
+	/// <summary>The kinds of a physical attack by the player's job: from range too in the ranged role.</summary>
+	internal static AttackKinds PlayerPhysicalKinds
+	{
+		get
+		{
+			var sheet = Svc.Data.GetExcelSheet<ClassJob>();
+			return PhysicalKindsOf(sheet != null && sheet.TryGetRow(Player.Object?.ClassJob.RowId ?? 0, out var row) ? row.Role : RangedRole);
+		}
+	}
+
+	private static AttackKinds PhysicalKindsOf(byte role)
+	{
+		return role == RangedRole ? AttackKinds.Physical | AttackKinds.Ranged : AttackKinds.Physical;
 	}
 
 	/// <summary>

@@ -144,6 +144,7 @@ internal static partial class TargetUpdater
 		{
 			// Calculating this per frame rather than on-demand is actually a fair amount worse
 			CollectHostileTargets(_provokeQualified, target => target.CanProvoke(AutoProvokeAllowed));
+			CollectTargets(DataCenter.SpikedHostiles, _provokeQualified, target => target.CanProvoke(AutoProvokeAllowed));
 		}
 
 		// Every qualifying enemy, not the first: each action takes the first among its own candidates (concept 03,
@@ -159,6 +160,7 @@ internal static partial class TargetUpdater
 		// the cast: with one GCD of it left the interrupt goes now, since one that waits past the cast's end is no interrupt.
 		_interruptQualified.Clear();
 		CollectHostileTargets(_interruptQualified, ObjectHelper.CanInterrupt);
+		CollectTargets(DataCenter.SpikedHostiles, _interruptQualified, ObjectHelper.CanInterrupt);
 		FillReady(DataCenter.InterruptCandidates, _interruptQualified, _interruptDelay.Delay(_interruptQualified.Count > 0),
 			caster => caster.TotalCastTime - caster.CurrentCastTime <= DataCenter.DefaultGCDTotal);
 		DataCenter.InterruptTarget = DataCenter.InterruptCandidates.Count > 0 ? DataCenter.InterruptCandidates[0] : null;
@@ -182,6 +184,7 @@ internal static partial class TargetUpdater
 		List<IBattleChara> parriedHostiles = [];
 		List<IBattleChara> restingHostiles = [];
 		List<IBattleChara> untouchableHostiles = [];
+		List<IBattleChara> counteringHostiles = [];
 		var stopTargets = Service.Config.FilterStopMark2 ? MarkingHelper.GetStopTargets() : [];
 		List<IBattleChara> outOfDutyPlayers = [];
 
@@ -220,6 +223,12 @@ internal static partial class TargetUpdater
 						if (member.MustNotBeHit(stopTargets))
 						{
 							untouchableHostiles.Add(member);
+						}
+
+						// A1335: and what turns one kind of attack back, whichever: each action asks for its own kind.
+						if (member.CountersAttacks())
+						{
+							counteringHostiles.Add(member);
 						}
 
 						if (!ignoreInvincibility && member.HasInvincibleStatus())
@@ -308,6 +317,7 @@ internal static partial class TargetUpdater
 		DataCenter.AllHostileTargets = hostileTargets;
 		DataCenter.SpikedHostiles = spikedHostiles;
 		DataCenter.UntouchableHostiles = untouchableHostiles;
+		DataCenter.CounteringHostiles = counteringHostiles;
 		DeepDungeonCrowd.JudgeSleeps();
 		if (spikedHostiles.Count == 0)
 		{
@@ -411,26 +421,7 @@ internal static partial class TargetUpdater
 	// Every hostile target that satisfies the predicate, in the order of the hostile list.
 	private static void CollectHostileTargets(List<IBattleChara> into, Func<IBattleChara, bool> predicate)
 	{
-		var hostileTargets = DataCenter.AllHostileTargets;
-		if (hostileTargets == null)
-		{
-			return;
-		}
-
-		foreach (var target in hostileTargets)
-		{
-			try
-			{
-				if (predicate(target))
-				{
-					into.Add(target);
-				}
-			}
-			catch (Exception ex)
-			{
-				PluginLog.Error($"Error in CollectHostileTargets: {ex.Message}");
-			}
-		}
+		CollectTargets(DataCenter.AllHostileTargets, into, predicate);
 	}
 
 	/// <summary>

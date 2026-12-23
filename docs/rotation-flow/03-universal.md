@@ -2041,42 +2041,58 @@ Ziel eines Angriffs, den der Zustand trifft, solange er steht. Der Text nennt be
   Gegenangriff und zählt nicht.
 - *Welche Angriffe:* Nennt der Satz „physical", trifft er physische Angriffe; „magic" oder „-aspected" magische;
   „ranged" Angriffe aus der Ferne; sonst jeden.
-- *Welche Angriffe du führst*, sagt das Jobblatt (`ClassJob`): Kriegerdisziplinen (`ClassJobCategory` 30, auch der
-  Beastmaster) greifen physisch an, Magierdisziplinen (31) magisch, die Rollen Fernkampf und Heiler (3, 4) aus der Ferne;
-  der Blaumagier mit Zaubern jeder Art zählt für alle drei.
+- *Welche Art ein Angriff ist*, entscheidet jede Aktion für sich (A1335), nach dem Wert `AttackType` des Aktionsblatts:
+  5 ist magisch; 1 bis 4 und −1 (die Art der Waffe) sind physisch; 0, 6 und 8 sagen es nicht, dann gilt die Art des
+  Jobs. Der Blaumagier ebenso, nach der Art jedes Zaubers. Eine Aktion, deren Wirktext keinen Schaden nennt
+  (Provokation, Reflexion, Stumpfsinn, Zermürben, Unterbrechung, Betäubung), ist kein Angriff.
+- *Die Art des Jobs* (`ClassJob`): Kriegerdisziplinen (`ClassJobCategory` 30, auch der Beastmaster) greifen physisch an,
+  Magierdisziplinen (31) magisch. *Aus der Ferne* ist ein physischer Angriff eines Jobs mit der Rolle 3: Barde,
+  Maschinist, Tänzer, und die physischen Aktionen von Rotmagier und Blaumagier. Magier und Heiler greifen mit Zaubern
+  nicht „aus der Ferne“ an.
 
-*Offen, mit Preis* (TODO, „Stacheln: Magier und Heiler als Fernangriff, Muster, magische Aktionen der Krieger“):
-- *Aus der Ferne:* Rolle 3 führt im Jobblatt nicht nur Barde, Maschinist und Tänzer, sondern auch alle Magier
-  (Schwarzmagier, Beschwörer, Rotmagier, Piktomant, Blaumagier); Rolle 4 sind die Heiler (ClassJob, xivapi v2,
-  16.12.2026). Nach dieser Zuordnung greifen Magier und Heiler zugleich magisch und aus der Ferne an. Der Rückwurf
-  „ranged attacks" (Veil of the Whorl 478, „Reflecting damage dealt by ranged attacks.") trifft aber physische
-  Fernangriffe: Bei Leviathan trägt der Kopf 478 und der Schwanz Mantle of the Whorl 477 („Reflecting damage dealt by
-  magic attacks."), und Magier und Heiler schlagen den Kopf (consolegameswiki, „The Whorleater (Hard)", wörtlich gelesen
-  16.12.2026: „casters will want to focus on the head, and ranged players will be on the tail"). Nach der Regel ist für
-  Magier und Heiler keiner der beiden Teile ein Ziel, solange beide Zustände stehen – in The Whorleater (Hard, Extreme,
-  Unreal) entfällt ihr Schaden, bis der Spieler die Einstellung abschaltet oder selbst drückt. Konstruktion: aus der
-  Ferne greift an, wer einer Kriegerdisziplin (30) mit Rolle 3 angehört (Barde, Maschinist, Tänzer); der Blaumagier
-  zählt weiter für alle drei Arten.
-- *Magische Aktionen der Krieger:* Paladin, Dunkelritter, Schnitter und Ninja sind Kriegerdisziplinen und führen Aktionen,
-  die das Aktionsblatt als magisch führt (`AttackType` 5: Holy Spirit 7384, Confiteor 16459, Edge of Shadow 16470, Harpe
-  24386, Raiton 2267; xivapi v2, 17.12.2026). Nach der Disziplin gelten sie als physisch; gegen einen Gegner mit
-  magischem Rückwurf (Reflect, Repelling Spray 342, 556, 558, Mantle of the Whorl) nimmt der Spieler mit ihnen den
-  Rückwurf. Der Wert 5 ist verlässlich, wo das Blatt ihn führt – das Konzept benutzt ihn für Quelling Wave selbst; die
-  Unzuverlässigkeit unter „Verworfen" (d) betrifft den Wert 0. Konstruktion: Eine Aktion mit `AttackType` 5 gilt in
-  beiden Richtungen als magisch, jede andere nach der Disziplin.
-- *Muster:* Zwei Stachelzustände trifft keines der genannten Muster: Ice Spikes 1307 und 1720 („Upon taking physical
-  damage, sharpened spikes deal ice damage to the attacking opponent, potentially slowing them."; Status ganz gelesen,
-  xivapi v2, 16./17.12.2026). RSR schlägt einen Gegner unter ihnen weiter und nimmt mit jedem physischen Angriff den
-  Rückwurf. Konstruktion: das Muster um „deal … damage to the attacking opponent" mit „Upon taking physical damage"
-  (physisch) ergänzen und gegen das ganze Statusblatt prüfen. Magitek Field 2166 („Magic attacks are being absorbed and
-  reflected.") treffen die Muster dagegen: „reflected" mit „Magic"; RSR meidet ihn bei magischem Angriff
-  (`StatusHelper.CounteredAttacks`).
+*Was daraus im Kampf folgt (A1335):*
+- *Kein Ziel seiner Hauptangriffe:* Wirft ein Gegner die Art deines Jobs zurück, fehlt er in der Gegnerliste. Eine Aktion
+  anderer Art, die er nicht zurückwirft, trifft ihn trotzdem, wenn er schon dein Ziel ist und kein anderer Gegner in
+  Reichweite steht: Ein Ninja unter Needles Out behält Raiton, ein Paladin Holy Spirit. Ein Wechsel auf ihn für einen
+  solchen Angriff bleibt aus, weil der Auto-Angriff deinem Ziel folgt und den Rückwurf auslöste.
+- *Ziel, aber nicht für jede Aktion:* Wirft er nur die andere Art zurück, greift dein Job ihn an, und nur die Aktionen
+  dieser Art lassen ihn aus, auch als Fläche: Ein Paladin schlägt einen Gegner mit magischem Rückwurf und hält Holy
+  Spirit zurück.
+- *Ohne Schaden immer:* Spott, Unterbrechung, Betäubung und Schwächung erreichen ihn. Ein Tank holt einen Gegner mit
+  Stacheln vom Heiler zurück, und Reflexion mindert seinen Raidwide.
 
-Eine Aktion, die genau diesen Zustand entfernt (`TargetStatusNeed`: Quelling Wave des Beastmaster auf Blaze Spikes und
+*Belege:* 27 Mitschnitte, jeder Treffer einer Spieleraktion mit seiner Schadensart (drittes Byte der Wirkung): Alle
+Aktionen mit `AttackType` 5 trafen magisch (rund 211.000 Treffer, ein einziger bei der Beschwörung Ifrits physisch),
+alle mit −1 physisch – Hieb, Stich oder Schlag nach der Waffe –, auch Fleche, Contre Sixte, Corps-a-corps und Engagement
+des Rotmagiers; keine Aktion mit dem Wert 0 traf mit Schaden. Treffer von Fahrzeug- und Umgebungsaktionen tragen keine Art. Der Rückwurf „ranged attacks“ (Veil
+of the Whorl 478) trifft physische Fernangriffe: Bei Leviathan trägt der Kopf 478 und der Schwanz Mantle of the Whorl
+477 („Reflecting damage dealt by magic attacks."), und Magier und Heiler schlagen den Kopf, Fernkämpfer den Schwanz
+(consolegameswiki, „The Whorleater (Hard)", wörtlich gelesen 16.12.2026); Upstreams Kampfregel für Leviathan sperrt 478
+nur für physische Fernkämpfer und 477 nur für Magier und Heiler. Ice Spikes 1307 und 1720 nennen den Rückwurf als
+„deal ice damage to the attacking opponent" nach „physical damage"; das Muster erfasst sie seit A1335, physisch, und
+trifft am ganzen Statusblatt (5850 Zeilen, xivapi v2) sonst nichts Neues.
+
+*Unbelegt:* ob eine Aktion ohne Schaden den Rückwurf auslöst. Die Texte nennen Schaden („damage dealt by …“, „upon taking
+damage“) oder nur Angreifer („to attackers“). Preis, wenn ja: ein Rückwurf je Spott, Unterbrechung oder Schwächung, gegen
+einen Gegner am Heiler, einen durchgehenden Zauber oder zehn Prozent mehr Schaden an der Gruppe.
+
+*Optionen (A1335):* (0) Die Art nach dem Job, wie A588: Magier und Heiler greifen bei Leviathan weder Kopf noch Schwanz
+an; Holy Spirit läuft in den magischen Rückwurf; kein Tank verspottet einen Gegner mit Stacheln. (A) Gebaut: je Aktion.
+(B) Nur die Zuordnung „aus der Ferne“ berichtigen: behebt Leviathan, lässt die beiden anderen Lagen offen. (C) Die Art
+nur aus dem Wirktext („unaspected“, „physical“): Waffenfertigkeiten nennen sie nicht. Stärke von (A): richtig für jeden
+Job ohne Jobliste. Schwäche: Der Auto-Angriff bleibt außerhalb der Regel. Bedrohung: ein Wechsel auf den Gegner nur für
+eine Aktion anderer Art; beseitigt durch die Bedingung „schon dein Ziel“.
+*Falsifikation:* (1) „Kein Defekt, die Leviathan-Regel deckt es“: Sie sperrt nur, was gesperrt gehört; die Stachelregel
+sperrte dazu den Kopf für Magier. (2) „Option falsch, der Wert im Blatt ist unzuverlässig“: am Mitschnitt widerlegt
+(oben); die Äxte des Beastmaster tragen −1, nicht 0. (3) „Ausgeliefert, und nichts ändert sich“: Ohne eigene Liste der
+Gegner, die irgendeine Art zurückwerfen, sähe Holy Spirit den Gegner weiter nur in der Gegnerliste; die Zielprüfung jeder
+Aktion und die Flächenprüfung lesen diese Liste, der Spott nimmt seine Kandidaten auch aus den Gegnern mit Stacheln.
+
+: Quelling Wave des Beastmaster auf Blaze Spikes und
 Needles Out), darf ihn wählen; Bannen geht vor Meiden, weil es die Stacheln für alle beendet. Sie erreicht ihn, obwohl
 er nicht in der Gegnerliste steht: Die Prüfung, ob eine Aktion ein Ziel erreicht, lässt einen Gegner mit Stacheln zu,
-wenn die Aktion jeden seiner Zustände entfernt, die deine Angriffsart zurückwerfen (`ActionTargetInfo.RemovesSpikesOf`);
-trägt er einen weiteren, den sie nicht nennt, bliebe der Rückwurf nach dem Bannen stehen, und sie wählt ihn nicht. Das
+wenn die Aktion jeden seiner Zustände entfernt, die ihre eigene Art zurückwerfen (`ActionTargetInfo.TurnedBackBy`);
+trägt er einen weiteren, den sie nicht nennt, träfe dessen Rückwurf sie, und sie wählt ihn nicht. Das
 gilt auch für ein Ziel, das die Rotation oder der Spieler vorgibt, und für den Einsatz als Schaden ohne Prüfung des
 Zustands. *Unbelegt:* ob der Treffer, der die Stacheln entfernt, selbst noch ihren Rückwurf auslöst; Preis, wenn ja: ein
 Rückwurf statt einem je Schlag, bis sie ablaufen. Seine Zauber zählen weiter für Flächen und Tankbuster (A566). RSR
@@ -2136,32 +2152,24 @@ aus der Ferne Veil of the Whorl 478. Quelling Wave: `ActionCategory` 2 („Spell
 ablaufen oder gebannt sind, kostet Schaden und damit Kampfzeit, in der der Gegner weiter angreift; der Rückwurf kostet
 LP mit jedem eigenen Schlag, sicher – Sicherheit vor Schaden, solange Stacheln nicht den ganzen Kampf stehen (Gegenthese
 1). Die Erkennung am Wirktext statt an einer Liste deckt jeden Zustand, dessen Text eines der Muster trägt, auch einen
-künftigen; einen Zustand mit anderer Formulierung erst, wenn das Muster ihn kennt (Ice Spikes 1307 und 1720,
-„Offen, mit Preis“,
-*Muster*).
+künftigen; einen Zustand mit anderer Formulierung erst, wenn das Muster ihn kennt.
 
 *Verworfen:* (a) Upstreams Liste um 2528 und die übrigen ergänzen: ein neuer Stachelzustand fehlte wieder, und das
 Bannen bliebe blockiert. (b) Den Gegner nur nach hinten reihen: Der einzige Gegner mit Stacheln würde weiter geschlagen
 – genau Daedalus' Feldfall. (c) In PvE den Rückwurf messen und gegen eine Schwelle wägen: eine Zahl ohne Herleitung, den
 Betrag je Schlag nennt dort kein Blatt. In PvP nennt ihn das Blatt (Nebula); die Abwägung dort ist offen (TODO,
-„PvP: Nebula auch vor einem sicheren Kill gemieden“; Konzept 25, „PvP: Einschränkungen“). (d) Die Angriffsart je
-Aktion statt je Job (A588): Das Aktionsblatt führt sie nicht verlässlich – die Äxte und der Auto-Angriff des Beastmaster tragen
-`AttackType` 0 und treffen als Hieb (A586). Gilt die Disziplin des Jobs für jede seiner Aktionen, wählt eine magische
-Aktion eines Kriegers (etwa Quelling Wave) einen Gegner mit physischem Gegenangriff nur, wenn sie seinen Zustand
-entfernt, und trifft einen Gegner mit magischem Rückwurf; den zweiten Fall und seine Konstruktion nennt
-„Offen, mit Preis“ (*Magische Aktionen der Krieger*). (e) „Radiant Shield" 313
+„PvP: Nebula auch vor einem sicheren Kill gemieden“; Konzept 25, „PvP: Einschränkungen“). (d) „Radiant Shield" 313
 („Increasing physical damage taken by attackers") und Arm's Length 2172 („Weakening enemies when attacked") mitnehmen:
-Sie schwächen den Angreifer, sie fügen ihm keinen Schaden zu; die Einstellung nennt Schaden, und ihr Text bindet. (f)
-Elementbezogene Rückwürfe („-aspected") für Krieger mitzählen: Ihre Waffenfertigkeiten tragen in der Regel kein Element.
-*Unbelegte Annahme;* ein Krieger mit elementarem Angriff (Ninjutsu) schlägt einen solchen Gegner dann, bis der Rückwurf
-trifft.
+Sie schwächen den Angreifer, sie fügen ihm keinen Schaden zu; die Einstellung nennt Schaden, und ihr Text bindet. (e)
+Elementbezogene Rückwürfe („-aspected") nach dem Element jedes Zaubers trennen: Sie zählen für jeden magischen Angriff.
+Preis: Ein Zauber anderen Elements bleibt dort aus, obwohl er nicht zurückgeworfen würde.
 
 *Gegenthese 1:* Dauerhafte Stacheln halten den Kampf an. Teilweise widerlegt: Die bekannten legt sich der Gegner mit
 einer eigenen Aktion an, und eine Aktion, die sie entfernt, bleibt erlaubt; die Spurzeile sagt, warum RSR wartet, und mit
 der Einstellung oder einem eigenen Schlag greift der Spieler an. Es bleibt: Gegen Stacheln ohne Ablauf und ohne Bannen
 steht RSR, bis er eingreift.
 *Gegenthese 2:* Ein Tank, der nicht schlägt, verliert die Feindseligkeit. Teilweise widerlegt: Fähigkeiten ohne Schaden
-(Provokation) bleiben ihm. Es bleibt: Wer weiter schlägt – ein Spieler, der Stacheln nicht meidet, oder der Begleiter
+bleiben ihm, und RSR verspottet auch einen Gegner mit Stacheln, der einen anderen angreift. Es bleibt: Wer weiter schlägt – ein Spieler, der Stacheln nicht meidet, oder der Begleiter
 eines Beschwörers –, kann sie ziehen; Preis: die Angriffe des Gegners auf ihn, solange die Stacheln stehen, nicht nur
 ein Treffer. Für ein ganzes Rudel um den Tank gilt die Lage unter „Gegner, die keine Fläche treffen darf“.
 *Gegenthese 3 (ausgeliefert, und nichts ändert sich):* Das Bannen fände den Gegner weiterhin nicht, weil die Gegnerliste
@@ -2225,7 +2233,8 @@ ist (A734: „solange ein anderer angreifbar ist"). Steht keiner sonst zur Wahl,
 Wirkgebiet ihn einschließt, sucht sich einen anderen Mittelpunkt oder wartet – für jeden Job, Kreis, Kegel, Linie und
 Ring nach der Form der Aktion (`GetCanTarget`), Flächen um dich ebenso wie um ein Ziel oder einen Bodenpunkt. Solche
 Gegner sind:
-- Gegner mit Stacheln („Gegner mit Stacheln“, A571): Eine Fläche löst den Rückwurf so sicher aus wie ein Einzelschlag.
+- Gegner mit Stacheln („Gegner mit Stacheln“, A571), je Aktion nach ihrer Art: Eine Fläche löst den Rückwurf so sicher
+  aus wie ein Einzelschlag; eine Fläche, deren Art er nicht zurückwirft oder die keinen Schaden macht, darf ihn treffen.
 - Gegner mit Stopp-Markierung, solange „Never attack targets with stop markers" an ist: Der Text der Einstellung bindet,
   und eine Fläche, die einen markierten Gegner trifft, greift ihn an (Upstream schloss ihn nur als Ziel aus; die Fläche
   weckte etwa einen Schlafenden). Das gilt auch in PvP; Upstream nahm PvP ohne technischen Grund aus (A755).

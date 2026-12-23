@@ -350,4 +350,39 @@ public readonly partial struct ActionBasicInfo
 			return false;
 		}
 	}
+
+	/// <summary>
+	/// The kinds of attack this action is (concept 03, "Gegner mit Stacheln", A1335): magic where the sheet says 5; physical
+	/// where it names a weapon's kind or the weapon itself (1 to 4, -1); the job's own where it says none (0, breath, limit
+	/// break). None for an action whose text states no damage, such as Provoke, Reprisal or Interject. Measured in 27 logs:
+	/// every hit of a player action was of the kind its row says, a caster's Fleche and Contre Sixte included.
+	/// </summary>
+	internal readonly AttackKinds AttackKinds
+	{
+		get
+		{
+			if (!ActionTooltip.StatesDamage(ID))
+			{
+				return AttackKinds.None;
+			}
+
+			var kinds = KindsOf(_action.Setting.AttackTypeOverride is { } set ? (uint)set : _action.Action.AttackType.RowId);
+			foreach (var more in _action.Setting.AdditionalAttackTypes ?? [])
+			{
+				kinds |= KindsOf((uint)more);
+			}
+
+			return kinds;
+		}
+	}
+
+	private static AttackKinds KindsOf(uint attackType)
+	{
+		return attackType switch
+		{
+			(uint)AttackType.Magic => AttackKinds.Magic,
+			(uint)AttackType.Unknown or (uint)AttackType.Darkness or (uint)AttackType.LimitBreak => ObjectHelper.PlayerAttackKinds,
+			_ => ObjectHelper.PlayerPhysicalKinds,
+		};
+	}
 }

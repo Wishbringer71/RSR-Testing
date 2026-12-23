@@ -63,14 +63,6 @@ unter Starry Muse aus. Hyperphantasia (30 s) kann Starry Muse (20 s) überdauern
 White dann entgegen dem Text. Ab Werk (5) kein Unterschied. Ort: `PCT_Reborn`, `SpendPaint`. Nächster Schritt: im Loop
 klären, welches Verhalten im Kampf besser ist, dann Text oder Code angleichen. Konzept 19, Zeile „Damage Dealer“.
 
-### Stacheln: Magier und Heiler als Fernangriff, Muster, magische Aktionen der Krieger · N
-
-Magier und Heiler gelten als „aus der Ferne“ und greifen bei Leviathan (The Whorleater, Hard, Extreme, Unreal) weder
-Kopf noch Schwanz an, obwohl der Rückwurf „ranged attacks“ nur physische Fernangriffe trifft – entgegen „Do not attack
-enemies whose spikes damage their attackers“. Dazu laufen magische Aktionen von Paladin, Dunkelritter, Schnitter und
-Ninja in einen magischen Rückwurf, und Ice Spikes 1307 und 1720 trifft das Textmuster nicht. Nächster Schritt: Loop zu
-den drei Konstruktionen, dann Code. Konzept 03, „Gegner mit Stacheln“.
-
 ### Maschinist: Rücklage von Doppelschach und Schachmatt verfällt in der Überhitzung · N
 
 `CooldownCheck` hält beide Aktionen außerhalb eines Fensters nahe an der dritten Ladung; in der folgenden

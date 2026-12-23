@@ -85,12 +85,14 @@ public partial struct ActionTargetInfo
 	/// <summary>
 	/// Concept 03, "Gegner, die keine Fläche treffen darf" (A572): whether this area attack, centred on
 	/// <paramref name="centre"/> (the player for an area around him), would catch an enemy no attack may hit - by the
-	/// action's shape, and for a cone around the player by his facing. A sleep may reach a held sleeper.
+	/// action's shape, and for a cone around the player by his facing. A sleep may reach a held sleeper. A1335: an enemy that
+	/// turns this action's kind of attack back counts too.
 	/// </summary>
 	private readonly bool HitsUntouchable(IBattleChara centre)
 	{
 		var untouchable = DataCenter.UntouchableHostiles;
-		if (untouchable.Count == 0 || IsSingleTarget || EffectRange <= 0 || action.Setting.IsFriendly || centre == null)
+		var countering = DataCenter.CounteringHostiles;
+		if ((untouchable.Count == 0 && countering.Count == 0) || IsSingleTarget || EffectRange <= 0 || action.Setting.IsFriendly || centre == null)
 		{
 			return false;
 		}
@@ -102,6 +104,14 @@ public partial struct ActionTargetInfo
 		{
 			if (enemy != null && enemy.GameObjectId != centre.GameObjectId && !(sleeps && DeepDungeonCrowd.IsHeldAsleep(enemy))
 				&& GetCanTarget(centre, enemy))
+			{
+				caught.Add(enemy);
+			}
+		}
+
+		foreach (var enemy in countering)
+		{
+			if (enemy != null && enemy.GameObjectId != centre.GameObjectId && TurnedBackBy(enemy) && GetCanTarget(centre, enemy))
 			{
 				caught.Add(enemy);
 			}

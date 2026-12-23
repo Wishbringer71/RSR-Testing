@@ -36,6 +36,8 @@ internal static class ActionTooltip
 	private static readonly Regex SetsCrowdControl = new(@"Additional Effect: (?:Stun|Bind|Heavy|Silence|Deep Freeze)\b|Forcibly transforms target",
 		RegexOptions.Compiled);
 	private static readonly Dictionary<uint, bool> _appliesCrowdControl = [];
+	private static readonly Dictionary<uint, bool> _statesDamage = [];
+	private static readonly Regex DealsWord = new(@"\b(?:deals?|dealing|delivers?|delivering)\b", RegexOptions.Compiled | RegexOptions.IgnoreCase);
 	private static readonly HashSet<(uint ActionId, int Level)> _unreadPotency = [];
 	private static readonly Regex StatedFalloff = new(@"(?<value>\d{1,2})% less for all remaining enemies", RegexOptions.Compiled);
 	private const string DamageAreaText = "enemies who enter";
@@ -288,6 +290,36 @@ internal static class ActionTooltip
 		}
 
 		return handles;
+	}
+
+	/// <summary>
+	/// Whether the text of <paramref name="actionId"/> states damage - a potency, or that it deals or delivers something.
+	/// Provoke, Reprisal, Feint, Addle, Interject and Low Blow state none, though the sheet gives most of them an attack type
+	/// (concept 03, "Gegner mit Stacheln", A1335). True while the text cannot be read.
+	/// </summary>
+	public static bool StatesDamage(uint actionId)
+	{
+		lock (_gate)
+		{
+			if (_statesDamage.TryGetValue(actionId, out var known))
+			{
+				return known;
+			}
+		}
+
+		var text = Text(actionId);
+		if (text.Length == 0)
+		{
+			return true;
+		}
+
+		var states = PotencyWord.IsMatch(text) || DealsWord.IsMatch(text);
+		lock (_gate)
+		{
+			_statesDamage[actionId] = states;
+		}
+
+		return states;
 	}
 
 	/// <summary>

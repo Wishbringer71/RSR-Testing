@@ -110,7 +110,8 @@ public static partial class ObjectHelper
 		{
 			// An enemy of your own FATE is provoked like any other (concept 03, "Provoziert wird nur für die eigene
 			// Gruppe"): one on a stranger stays there (IsOutsider below), one on a party member is taken.
-			if (!target.IsAttackable())
+			// A1335: Provoke deals no damage, so spikes do not keep the enemy with whoever it attacks.
+			if (!target.IsAttackable(despiteSpikes: true))
 			{
 				return false;
 			}
@@ -269,7 +270,7 @@ public static partial class ObjectHelper
 
 	private static AttackKinds _attackKinds = AttackKinds.Any;
 
-	internal static bool IsAttackable(this IBattleChara battleChara)
+	internal static bool IsAttackable(this IBattleChara battleChara, bool despiteSpikes = false)
 	{
 		if (Player.Object == null)
 		{
@@ -317,7 +318,7 @@ public static partial class ObjectHelper
 			return false;
 		}
 
-		if (battleChara.HasSpikes() || battleChara.IsGuardedZuEgg() || KillOrder.IsHeld(battleChara))
+		if ((!despiteSpikes && battleChara.HasSpikes()) || battleChara.IsGuardedZuEgg() || KillOrder.IsHeld(battleChara))
 		{
 			return false;
 		}

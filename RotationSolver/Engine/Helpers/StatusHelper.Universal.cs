@@ -183,12 +183,13 @@ public static partial class StatusHelper
 	private static readonly System.Collections.Concurrent.ConcurrentDictionary<uint, bool> _diesToAnyHit = new();
 
 	// Concept 03, "Gegner mit Stacheln" (A571, A588), the English status texts (xivapi, 05.11.2026): spikes "dealing fire
-	// damage to attackers", "dealing ice damage to and slowing down attackers"; counters "Countering any physical attacks",
+	// damage to attackers", "dealing ice damage to and slowing down attackers", "deal ice damage to the attacking opponent"
+	// (Ice Spikes 1307, 1720, on physical damage only); counters "Countering any physical attacks",
 	// "Damage taken is reduced while countering attacks", "Delivering counter damage every time an attack is suffered";
 	// reflections "All physical attacks are reflected back at the dealer", "Reflecting magic back on its caster",
 	// "Magic attacks are being absorbed and reflected". "Certain death when counter reaches zero" (Doom) is none of them.
 	private static readonly System.Text.RegularExpressions.Regex HitsAttackers = new(
-		@"damage to (?:and [^.]*?)?attackers|\bcountering\b|\bcounter damage\b|damage back to its source",
+		@"damage to (?:and [^.]*?)?attackers|damage to the attacking opponent|\bcountering\b|\bcounter damage\b|damage back to its source",
 		System.Text.RegularExpressions.RegexOptions.IgnoreCase | System.Text.RegularExpressions.RegexOptions.CultureInvariant);
 
 	private static readonly System.Text.RegularExpressions.Regex Reflects = new(@"\breflect",

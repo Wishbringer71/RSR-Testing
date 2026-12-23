@@ -1475,16 +1475,6 @@
    "reason": "The ClassJob sheet's Role of the ranged jobs (xivapi v2, 05.11.2026: BRD, BLM, RDM, PCT, BLU carry 3; JobRole's own ordinal 3 is the unused \"Ranged\"); an identifier of the game. Concept 03, \"Gegner mit Stacheln\": they attack from range."
   },
   {
-   "file": "RotationSolver/Engine/Helpers/ObjectHelper.Universal.cs",
-   "code": "private const byte HealerRole = 4;",
-   "values": [
-    "4"
-   ],
-   "status": "exception",
-   "loop": "A588",
-   "reason": "The ClassJob sheet's Role of the healers (xivapi v2, 05.11.2026: WHM 4; JobRole.Healer is the same ordinal); an identifier of the game. Concept 03, \"Gegner mit Stacheln\": healers attack from range."
-  },
-  {
    "file": "RotationSolver/Engine/Helpers/KillOrder.cs",
    "code": "([14556, 14555], 48214), // younger and elder tablitaur piece: Endless Slashes, then the arena is hit",
    "values": [
