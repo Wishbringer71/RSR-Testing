@@ -112,13 +112,6 @@ Ort: Aktionsspeicher und Reiter der gelernten Tabellen.
 Nächster Schritt: Name des Wirkenden und Gebiet je Eintrag ablegen und zeigen; dann Code.
 Konzept 13, „Stufe 5: Anzeige (Regel 10)“.
 
-### Blutbad ohne Gegner in Reichweite · N
-
-Fällt Blutbad ohne Gegner in Reichweite, heilt es nichts, fehlt danach 90 s und beendet beim Samurai Meditate.
-Ort: Abwehr und Heilung der Nahkämpfer ohne Gegner in Reichweite.
-Nächster Schritt: Blutbad nur, wo in seinen 20 s getroffen wird; dann Code.
-Konzept 02, „Bloodbath nur, wo getroffen wird“.
-
 ### Aktionsmatrix: gehaltene Kanäle ohne Sperre, Phantom Flurry fehlt · N
 
 Die erzeugte Matrix führt Flamethrower, Apokalypsis und Chelonian Gate ohne die Sperre, die sie hält, und Phantom Flurry

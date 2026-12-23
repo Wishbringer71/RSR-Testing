@@ -495,10 +495,10 @@ flowchart TD
 
 Bloodbath wandelt nur ausgeteilten körperlichen Schaden in LP („Converts a portion of physical damage dealt into HP“,
 20 s) und bringt ohne Gegner in Reichweite nichts; fällt es dort, fehlt es danach 90 s, und beim Samurai beendet es
-Meditate (Konzept 01, SAM, „Meditate in der Pause“). Das gilt für jeden Nahkämpfer: Bloodbath lohnt nur, wo in seinen
-20 s getroffen wird. *Defekt* (TODO, „Blutbad ohne Gegner in Reichweite“): Heute fällt es auch ohne Gegner in
-Reichweite. Konstruktion: Bloodbath nur mit einem Gegner in Reichweite der eigenen Angriffe; Preis der Konstruktion:
-Kommt ein Gegner erst kurz danach heran, fällt Bloodbath einen Anlauf später.
+Meditate (Konzept 01, SAM, „Meditate in der Pause“). Deshalb fällt es bei jedem Nahkämpfer nur im Kampf, unter der
+Einzelheilschwelle und mit mindestens einem Gegner in Nahkampfreichweite (`CustomRotation.ModifyBloodbathPvE`,
+Bedingung `HasHostilesInRange`; Reichweite 3 Yalm, `DataCenter.JobRange`). Die Bedingung sitzt in der Aktion selbst und
+gilt für jede Rotation, die sie ruft. Preis: Kommt ein Gegner erst kurz danach heran, fällt Bloodbath dann.
 
 ### Wo die Gruppe auseinanderläuft
 

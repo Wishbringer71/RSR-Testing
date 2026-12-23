@@ -40860,6 +40860,15 @@ in keiner Sprache eingepflegt.
   kritischen Klasse weicht das Warten.
 - *Prüfgrad:* Compile, Prüfskripte; im Spiel nicht beobachtet.
 
+### A1327 · Blutbad ohne Gegner in Reichweite: kein Defekt, die Bedingung steht in der Aktion (23.12.2026)
+
+- *Anlass:* TODO und Konzept 02 führten als Defekt, dass Blutbad auch ohne Gegner in Reichweite falle.
+- *Befund:* `ModifyBloodbathPvE` verlangt `HasHostilesInRange`, also mindestens einen Gegner innerhalb von 3 Yalm; die
+  Zeile steht seit dem 20.01.2024 (a0f311af2). Alle sieben PvE-Aufrufe (sechs Nahkämpfer, `GeneralUsingAbility`) gehen
+  über `CanUse`, das sie prüft. Der Eintrag war am Aufruf gelesen, nicht an der Aktion.
+- *Folge:* Konzept 01 und 02 berichtigt, kein Code geändert.
+- *Prüfgrad:* statisch.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

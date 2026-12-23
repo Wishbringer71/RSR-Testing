@@ -883,8 +883,8 @@ Formel einrechnen.
 Bewegung, und es endet bei Bewegung. RSR hält es nicht wie einen Kanal (Konzept 03,
 „Kanäle halten, solange sie nützen“): Die nächste Aktion beendet es absichtlich. In der Pause beendet es jede Abwehr
 oder Heilung, die ohne Gegner in Reichweite fällt: die eigene Heilung (Second Wind), Tengentsu und Third Eye bei
-angekündigtem Treffer auf ihn oder eigener niedriger Gesundheit. Sicherheit vor Kenki, so gewollt. Bloodbath beendet es
-dort ohne Nutzen (Konzept 02, „Bloodbath nur, wo getroffen wird“).
+angekündigtem Treffer auf ihn oder eigener niedriger Gesundheit. Sicherheit vor Kenki, so gewollt. Bloodbath nicht:
+Es verlangt einen Gegner in Nahkampfreichweite (Konzept 02, „Bloodbath nur, wo getroffen wird“).
 - *Preis:* Läuft der Samurai im Kampf aus 25 Yalm heraus, ohne dass eine Pause ist, fällt Meditate, sobald er steht. Es
   bricht bei der ersten Bewegung und kostet dann einen GCD-Takt.
 
