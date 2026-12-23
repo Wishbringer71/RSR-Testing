@@ -289,7 +289,6 @@ internal static partial class DataCenter
 			// exactly the casts this property exists to catch: the defence would open and
 			// the heal would not - and the standing order is healing before mitigation.
 			_announcedAreaShare = share;
-			_announcedAreaShareConfirmed = OtherConfiguration.AreaShareConfirmed(h.CastActionId);
 			_announcedAreaShareTime = DateTime.Now;
 			_lastAnnouncedAreaAction = h.CastActionId;
 

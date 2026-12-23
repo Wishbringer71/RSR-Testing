@@ -41,7 +41,6 @@ public static partial class Watcher
 				if (isPlayer)
 				{
 					DataCenter.AddDamageRec(taken.Share);
-					DataCenter.ScoreProactiveHold(taken.Share + (taken.Amount / (float)taken.MaxHp));
 				}
 			});
 		}

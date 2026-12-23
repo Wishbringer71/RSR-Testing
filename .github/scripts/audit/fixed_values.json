@@ -4214,6 +4214,16 @@
    "status": "exception",
    "loop": "A1396",
    "reason": "frames BossMod needs for a way: one asks, one computes beside the game thread, one takes the answer; grows by one when an answer shows only during the next cast"
+  },
+  {
+   "file": "RotationSolver/Engine/State/DataCenter.SmallCastHold.cs",
+   "code": "if ((membersHit < 2 && PartyMembers.Count > 1) || OtherConfiguration.HostileCastingArea.Contains(action.RowId)",
+   "values": [
+    2
+   ],
+   "status": "exception",
+   "loop": "A1397",
+   "reason": "more than a single target: a hit on two members is no longer one aimed at one of them, the same reading as the area list (A218)"
   }
  ]
 }

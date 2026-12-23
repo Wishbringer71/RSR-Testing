@@ -1306,19 +1306,16 @@ internal partial class Configs
 	// small hit consumes it outright.
 	//
 	// The size of a cast already on screen IS known: it is measured per action. With this on, a
-	// proactive refresh stands down while a rated SMALL area cast is running, and takes the next
-	// event instead. Where nothing is running, or the running cast has never been measured, nothing
-	// changes.
+	// proactive refresh stands down while the rated SMALL area cast the prediction appeared with is
+	// running, and takes the next event instead. A prediction that came with another cast or with
+	// none, a tankbuster's, or a cast never measured changes nothing.
 	//
-	// This closes the hole the size rating left: the reactive path has asked "is this hit worth a
-	// cooldown" since the large-barrier threshold went in, the proactive path never did.
-	//
-	// On by default, as it keeps the cooldown for the big hit; a heuristic: nothing here proves the
-	// prediction refers to the cast that happens to be running.
+	// On by default, as it keeps the cooldown for the big hit. It judges itself on what lands: after
+	// a larger hit during a hold, a prediction that comes with that action is followed (concept 08).
 	[Node("healing")]
 	[UI("Hold a predicted mitigation while a small cast is running",
-		Description = "In a fight: a mitigation from a BossMod prediction waits while a small measured area cast "
-			+ "runs, so it covers the heavier one behind it.\nOff: the prediction is followed at once.",
+		Description = "In a fight: a mitigation from a BossMod prediction waits while the small area cast it came with "
+			+ "runs, to cover a heavier one after.\nOff: the prediction is followed at once.",
 		Filter = HealingActionCondition, Section = 1)]
 	public bool HoldProactiveMitigationForSmallCast { get; set; } = true;
 

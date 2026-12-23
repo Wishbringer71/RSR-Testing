@@ -428,6 +428,9 @@ internal static partial class DataCenter
 		return HitDropsBelow(AnnouncedAreaShare, threshold, unprotectedOnly, needsRoom, out who);
 	}
 
+	// Whether a hit of that share would put a living party member below the threshold. The barrier counts here though it does
+	// not in the healing thresholds (A85): against the one hit being cast it is spent and absorbs, while a member at 40 %
+	// behind a shield is still at 40 % once it runs out unspent.
 	private static bool HitDropsBelow(float share, float threshold, bool unprotectedOnly, bool needsRoom, out string who)
 	{
 		who = string.Empty;

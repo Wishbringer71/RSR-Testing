@@ -544,3 +544,6 @@ turn you away from the real one. Now only a cast that ends with the marker count
 - With a deadly counter that BossMod walks you out of (`Move to end a death counter through BossMod`), RSR leaves BossMod
   the moment without a cast it needs to find the way, starts no cast while you are walked, and lets you stand for a gaze
   only RSR knows. True Walking Dead (Warrior of Light) is healed until it is gone instead of being walked.
+- A mitigation waits for a bigger hit only while the small area cast BossMod's prediction came with is running. Before, any
+  small cast on screen held it back, even Rampart and the big tank cooldowns before a tankbuster. Two small raidwides landing
+  together now count as one big one. If a larger hit lands during such a hold, RSR no longer holds for that cast.

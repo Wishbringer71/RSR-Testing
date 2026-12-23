@@ -2478,8 +2478,7 @@ Nicht-Tanks: A540):
 | Leser | Richtung | übernommen, unbestätigt |
 |---|---|---|
 | `DataCenter.AreaCastIsWorthMitigating` (Größenregel, „Skip mitigation for small area casts") | spart | wie unbewertet: gemindert |
-| `DataCenter.BmrRaidwideIsSmallListedCast` (gehaltener BossModReborn-Raidwide) | spart | nicht klein: nicht gehalten |
-| `DataCenter.AnnouncedHitIsSmall` (proaktive Erneuerung wartet) | spart | nicht klein: wartet nicht |
+| `DataCenter.BmrRaidwideIsSmallListedCast` (gehaltener BossModReborn-Raidwide: Flächenabwehr und proaktive Erneuerung) | spart | nicht klein: nicht gehalten |
 | Rückhalt beim Tankbuster-Plan (`HoldDefenceForTankbuster`, „Spend only the mitigation a measured tankbuster needs") | spart | nichts neben dem Plan gehalten |
 | `TankbusterHelp.MeasuredHitCallsForNoHelp` (Hilfe für den Tank bleibt aus) | spart | Hilfe wie bei einem ungemessenen |
 | großer unterbrechbarer Cast, große Fläche (`AreaShareNow` gegen die Größe einer großen Barriere) | schützt | gilt |
@@ -3073,7 +3072,7 @@ ersten sauberen Messung der neuen Version als unbewertet, also schützend. Die G
 **Kontext.** Sein Auftrag sagt: nach einem Patch „solange anwendung der bisherigen erkenntnisse, bis […] diese
 bestätigt werden oder eben falsifiziert". Seine Spielweise sagt: Sicherheit vor Schaden, gewichtet mit der
 Wahrscheinlichkeit. In der einsparenden Richtung widersprechen sich beide, wenn ein Patch eine Aktion verstärkt.
-*Betroffene Stellen:* `DataCenter.AreaCastIsWorthMitigating` (Größenregel), `AnnouncedHitIsSmall`,
+*Betroffene Stellen:* `DataCenter.AreaCastIsWorthMitigating` (Größenregel),
 `BmrRaidwideIsSmallListedCast`, der Tankbuster-Plan unter „Spend only the mitigation a measured tankbuster needs",
 `TankbusterHelp.MeasuredHitCallsForNoHelp`, `SleepInterruptWatch.IsUnstoppable`.
 

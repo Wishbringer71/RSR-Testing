@@ -543,6 +543,28 @@ public static partial class Watcher
 		SubmitAreaLanding(landing);
 	}
 
+	// What an enemy action took from the party member it hit hardest, for the hold on a small cast (concept 08, "Die
+	// Zurückhaltung muss sich selbst bewerten").
+	private static void ScoreSmallCastHold(ActionEffectSet set, Lumina.Excel.Sheets.Action action)
+	{
+		if (!DataCenter.SmallCastHeld)
+		{
+			return;
+		}
+
+		var most = 0f;
+		var party = DataCenter.PartyMembers;
+		for (var i = 0; i < party.Count; i++)
+		{
+			if (party[i] is { MaxHp: > 0 } member)
+			{
+				most = Math.Max(most, DamageShareOn(set, member.GameObjectId, member.MaxHp));
+			}
+		}
+
+		DataCenter.ScoreSmallCastHold(action, most, DamagedPartyMembers(set));
+	}
+
 	private static float DamageShareOn(ActionEffectSet set, ulong targetId, uint denom)
 	{
 		float share = 0;

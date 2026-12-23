@@ -59,67 +59,34 @@ public partial class CustomRotation
 			return false;
 		}
 
-		// BossModReborn answers WHEN, never HOW HARD, and spending on the wrong one of two hits in a
-		// row is the same loss as not spending at all.
+		var chara = statusFromSelf ? Player : target;
+		if (chara == null || !chara.WillStatusEnd(predictedIn, statusFromSelf, statusIDs))
+		{
+			return false;
+		}
+
+		// BossModReborn answers when, never how hard. Two area hits in a row, a small one and then a big one: the prediction
+		// of the small one has the barrier eaten or the debuff run out before the big one lands. The size is known for a cast
+		// on screen, and the prediction that appeared as it began means it, so the refresh waits for the next one
+		// (concept 08, "Proaktive Minderung bei laufendem kleinem Cast"). A tankbuster's prediction never waits.
 		//
-		// Reported from play, Eternal Queen's opening: a small area cast, then a big one. The
-		// prediction fires on the first, Radiant Aegis or Tactician goes out for it, and by the time
-		// the big one lands the barrier is spent or the debuff has expired. A barrier is the clearer
-		// case - it absorbs points, so a small hit eats it outright.
-		//
-		// The size IS known for a cast that is already on screen: it is measured per action. So when
-		// a rated small area cast is running right now, the event the prediction is pointing at is
-		// most likely that one, and this refresh waits for the next. Where nothing is running, or
-		// the running cast has never been measured, no claim is made and the behaviour is unchanged.
-		//
-		// This is the hole that the size rating left open: the reactive path has asked "is this hit
-		// worth a cooldown" since A108, the proactive path never did.
-		// Whether to spend a charge here is decided in the fight, not by reading a counter afterwards.
-		// Two things are asked, both answerable right now:
-		//
-		// 1. Does holding still earn its keep? Every hold is scored against what actually landed
-		//    (DataCenter.ScoreProactiveHold). Once it has been wrong more often than right, it stops
-		//    holding. A rule that mispredicts this fight's pattern therefore corrects itself inside
-		//    that fight instead of waiting for somebody to look at a number.
-		//
-		// 2. Is the reserve A9 protects actually at risk? What A9 guards against is not spending the
-		//    second charge as such but its consequence: when real danger came there was none left. That is a
-		//    question about availability, and it can be computed - spending now is safe when a charge remains
-		//    afterwards, or when the next one returns before the predicted event. Where neither holds, the
-		//    reserve is real and the hold stands.
-		//
-		// The A9 case itself is untouched: there was no prediction at all there, so this branch is
-		// never reached for it.
-		//
-		// "The next one is back" counts from the moment of spending. With a charge already recharging
-		// that is its remaining time; with none recharging - a single-charge action that is ready, or
-		// every charge full - spending starts a full recast. The remaining time reads 0 there only
-		// because nothing is recharging yet, and read as "back at once" it would have waved every
-		// ready single-charge action through.
+		// Not held where the reserve survives: a charge remains after spending, or the next one returns before the predicted
+		// hit. That counts from the moment of spending - with a charge recharging its remaining time, with none a full recast;
+		// the remaining time of a ready single-charge action reads 0 only because nothing recharges yet.
 		var reserveSurvivesSpending = action != null
 			&& (action.Cooldown.CurrentCharges > 1
 				|| (action.Cooldown.IsCoolingDown
 					? action.Cooldown.RecastTimeRemainOneCharge
 					: action.Cooldown.RecastTimeOneChargeRaw) <= predictedIn);
 
-		if (Service.Config.HoldProactiveMitigationForSmallCast
-			&& DataCenter.AnnouncedHitIsSmall
-			&& DataCenter.ProactiveHoldIsEarningItsKeep
-			&& !reserveSurvivesSpending)
+		if (Service.Config.HoldProactiveMitigationForSmallCast && !reserveSurvivesSpending && DataCenter.IsBmrRaidwide(predictedIn)
+			&& DataCenter.BmrRaidwideIsSmallListedCast(out var share, out var held))
 		{
-			// The window the hold is betting on: the status it would have refreshed has to still be
-			// worth refreshing when the real hit arrives, so that duration is the honest deadline.
-			DataCenter.NoteProactiveHold(statusDuration);
-			var held = DataCenter.AnnouncedAreaAction;
-			if (held != 0)
-			{
-				DataCenter.ProactiveMitigationHeld[held] = DateTime.Now;
-			}
+			DataCenter.NoteProactiveMitigationHeld(share, held);
 			return false;
 		}
 
-		var chara = statusFromSelf ? Player : target;
-		return chara != null && chara.WillStatusEnd(predictedIn, statusFromSelf, statusIDs);
+		return true;
 	}
 
 	/// <summary>

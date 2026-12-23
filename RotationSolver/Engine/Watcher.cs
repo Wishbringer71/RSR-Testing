@@ -302,6 +302,7 @@ public static partial class Watcher
 				// A337). It still confirms the marker; that error leans the safe way (concept 09, "Tankbuster-Marker:
 				// Erkennung und Negativliste").
 				var partyWide = TankbusterTable.IsPartyWide(marked.RowId);
+				ScoreSmallCastHold(set, marked);
 				var markedForPlayer = false;
 				var tankbusterForPlayer = 0u;
 				var reached = -1;
@@ -435,12 +436,6 @@ public static partial class Watcher
 			}
 
 			DataCenter.AddDamageRec(damageRatio);
-
-			// Settles an open hold of a predicted mitigation. The hold claims a bigger hit is still
-			// coming; this is where the fight answers that, with no reading and no report in
-			// between. Called for every hit, including the small ones, because a window that closes
-			// without a big hit is exactly what marks the hold as wrong.
-			DataCenter.ScoreProactiveHold(damageRatio);
 
 			foreach (var effect in set.TargetEffects)
 			{

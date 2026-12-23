@@ -15,6 +15,12 @@ are not reconstructed here.
 
 ## Unreleased
 
+### Changed in RotationSolver: what `BMRShouldRefreshBefore` waits for
+
+With `Hold a predicted mitigation while a small cast is running` on, `BMRShouldRefreshBefore` answers false only while the
+small listed area cast the raidwide prediction appeared with is still being cast. It no longer waits when `predictedIn` is a
+tankbuster's, or when the small cast on screen is not the predicted hit. The signatures are unchanged.
+
 ### Changed in RotationSolver: the base class moves the player in PvP
 
 `MoveForwardAbility`, `MoveBackAbility` and `MoveForwardGCD` of `CustomRotation` now cast the job's own movement action in

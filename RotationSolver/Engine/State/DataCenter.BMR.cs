@@ -63,7 +63,7 @@ internal static partial class DataCenter
 	public static readonly ConcurrentDictionary<uint, DateTime> MitigatedInterruptibleCast = new();
 
 	/// <summary>
-	/// Every small area action a predicted mitigation was held back for, and when it last happened.
+	/// Every small area action a predicted mitigation was held back for since loading, and when it last happened.
 	/// Same purpose as the two above: a mitigation that waits looks exactly like one that never
 	/// triggered, so without this the rule cannot be tested by switching it on.
 	/// </summary>

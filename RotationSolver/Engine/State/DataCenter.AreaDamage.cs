@@ -581,80 +581,6 @@ internal static partial class DataCenter
 		}
 	}
 
-	private static int _holdsVindicated;
-
-	private static int _holdsWasted;
-
-	/// <summary>
-	/// How often holding a predicted mitigation was followed by a big hit, against how often it was
-	/// not. Diagnostic read-out of a figure the rule already acts on by itself.
-	/// </summary>
-	public static (int Vindicated, int Wasted) ProactiveHoldRecord => (_holdsVindicated, _holdsWasted);
-
-	/// <summary>
-	/// Whether the hold has earned the right to keep holding.
-	/// </summary>
-	/// <remarks>
-	/// <para>Starts open, because a rule that never fires cannot learn anything. From the first
-	/// scored hold it requires that holding has been right at least as often as it was wrong - a
-	/// simple majority, and no invented threshold: below parity the hold loses more mitigation than
-	/// it saves, which is the exact break-even of the trade it makes.</para>
-	///
-	/// <para>Not persisted. A fight is the unit that matters, and carrying a verdict from one fight
-	/// into another would judge one boss by another's pattern.</para>
-	/// </remarks>
-	public static bool ProactiveHoldIsEarningItsKeep
-	{
-		get
-		{
-			// A hold whose window ran out with nothing in it is settled here rather than waiting for
-			// the next hit to settle it: if nothing lands at all, no hit ever arrives to close it,
-			// and the wrong prediction would stay unscored forever. This property is read every
-			// frame the rule runs, so the window closes reliably.
-			if (_holdExpectsHitUntil != DateTime.MinValue && DateTime.Now > _holdExpectsHitUntil)
-			{
-				_holdsWasted++;
-				_holdExpectsHitUntil = DateTime.MinValue;
-			}
-
-			return _holdsVindicated + _holdsWasted == 0 || _holdsVindicated >= _holdsWasted;
-		}
-	}
-
-	/// <summary>
-	/// Records that a predicted mitigation was held, and until when a big hit would justify it.
-	/// </summary>
-	internal static void NoteProactiveHold(float window)
-	{
-		_holdExpectsHitUntil = DateTime.Now.AddSeconds(window);
-	}
-
-	/// <summary>
-	/// Called for every hit the player takes, to settle an open hold. A hit at or above the
-	/// large-barrier share inside the window is what the hold was waiting for.
-	/// </summary>
-	internal static void ScoreProactiveHold(float incomingShare)
-	{
-		if (_holdExpectsHitUntil == DateTime.MinValue)
-		{
-			return;
-		}
-
-		if (DateTime.Now > _holdExpectsHitUntil)
-		{
-			// The window closed with nothing big in it - the hold gave away a mitigation for nothing.
-			_holdsWasted++;
-			_holdExpectsHitUntil = DateTime.MinValue;
-			return;
-		}
-
-		if (incomingShare >= LargeShieldShare)
-		{
-			_holdsVindicated++;
-			_holdExpectsHitUntil = DateTime.MinValue;
-		}
-	}
-
 	// How large the announced area cast is, as a share of the weakest member's maximum health, and
 	// when that was last established. This is the same figure AreaCastIsWorthMitigating already
 	// looks up to decide WHETHER to answer; kept here it also answers WITH WHAT.
@@ -663,10 +589,6 @@ internal static partial class DataCenter
 	// enemy is casting and simply stops running when nothing is. A clearing point would have to be
 	// found and kept correct in a second place; an age does not.
 	private static float _announcedAreaShare;
-
-	// Whether the running game version has confirmed the announced figure; the readers that would leave protection out
-	// on it ask (concept 13, "Stufe 2").
-	private static bool _announcedAreaShareConfirmed;
 
 	// Which action the recorded share belongs to, so a probe can name it rather than counting
 	// anonymously. Carried with the share and subject to the same lifetime.
@@ -684,64 +606,6 @@ internal static partial class DataCenter
 	/// </summary>
 	public static float AnnouncedAreaShare =>
 		DateTime.Now - _announcedAreaShareTime <= AnnouncedAreaShareLifetime ? _announcedAreaShare : 0f;
-
-	/// <summary>
-	/// An area cast is running right now whose measured damage is small - small enough that the
-	/// reactive rule would not spend a cooldown on it. False when nothing is running, when the
-	/// running cast has never been measured, or when it is large.
-	/// </summary>
-	/// <remarks>
-	/// <para>The counterpart to <see cref="AreaCastIsWorthMitigating"/> for the PROACTIVE side.
-	/// BossModReborn answers when the next damage arrives, never how hard, and that is enough to
-	/// spend a cooldown on the wrong one of two hits in a row: reported from Eternal Queen's
-	/// opening, a small area cast followed by a big one, where the barrier is eaten by the first.</para>
-	///
-	/// <para>The size of a cast already on screen IS known, because it is measured per action. So a
-	/// rated small cast running now is the most likely referent of a prediction pointing at the
-	/// immediate future, and a proactive refresh can wait for the next one. A heuristic, and stated
-	/// as one: nothing here proves the prediction means this cast.</para>
-	///
-	/// <para><b>The exact question - which action is the prediction pointing at, so its rating can be
-	/// looked up - cannot be asked. Measured against BossmodReborn's own source on 20.09.2026, not
-	/// assumed:</b></para>
-	/// <list type="bullet">
-	/// <item><c>Timeline.NextRaidwideIn</c> returns
-	/// <c>module.StateMachine.NextTransitionWithFlag(StateHint.Raidwide)</c> - a transition in the
-	/// module's state machine that its author flagged as "a raidwide happens here". There is no cast
-	/// and no action id in it at all.</item>
-	/// <item><c>Hints.NextRaidwideDamageIn</c> returns the activation time of the first
-	/// <c>PredictedDamage</c> entry of that type, and that struct carries exactly three fields:
-	/// <c>Players</c> (a bitmask), <c>Activation</c> and <c>Type</c>. No action.</item>
-	/// <item>The prediction list is not exposed either - each endpoint returns the FIRST matching
-	/// entry. Even with sizes available, "two are coming and the second is the big one" could not be
-	/// read out, which is precisely the reported case.</item>
-	/// </list>
-	/// <para>So the rating cannot be looked up for a predicted event. What is running now is the only
-	/// size information available at that moment, and this is what it is worth.</para>
-	///
-	/// <para>"Small" is the same question the reactive rule asks - would this hit push anyone to
-	/// where the tree heals anyway - so the two sides cannot disagree about the same cast.</para>
-	/// </remarks>
-	public static bool AnnouncedHitIsSmall
-	{
-		get
-		{
-			var share = AnnouncedAreaShare;
-			if (share <= 0f || share >= LargeShieldShare)
-			{
-				return false;
-			}
-
-			// A figure the running game version has not confirmed saves nothing: not small (concept 13, "Stufe 2").
-			if (!_announcedAreaShareConfirmed)
-			{
-				NoteUnconfirmedReading("the proactive refresh does not wait", _lastAnnouncedAreaAction, share);
-				return false;
-			}
-
-			return !AnnouncedHitDropsAnyoneBelow(Service.Config.HealthAreaSpell);
-		}
-	}
 
 	/// <summary>
 	/// What the effect handler received since loading: every effect set, those from enemies, those
@@ -843,31 +707,8 @@ internal static partial class DataCenter
 		DateTime.Now - _announcedAreaShareTime <= AnnouncedAreaShareLifetime ? _lastAnnouncedAreaAction : 0u;
 
 	/// <summary>
-	/// Whether the announced area cast would put any living party member below the given share of
-	/// their maximum health. False when nothing is announced or its size has not been measured -
-	/// unknown is not "harmless", it is simply no reason to act.
-	/// </summary>
-	/// <remarks>
-	/// <para>The mitigation side's question (<see cref="AreaCastIsWorthMitigating"/>,
-	/// <see cref="AnnouncedHitIsSmall"/>): does this hit create a need to heal. Every healing threshold in
-	/// the tree reads the health a member HAS; none of them reads the health he will have when the cast
-	/// that is already on screen lands. Whether to heal before the hit is a different question with a
-	/// different line, <see cref="AnnouncedHitCallsForHealFirst"/> (A292).</para>
-	///
-	/// <para>The barrier counts here, and that is not a contradiction of A85. A85 removed the
-	/// barrier from the general healing threshold, because a barrier does not restore health - a
-	/// tank at 40% behind a shield is still at 40% once it expires unspent. This question is a
-	/// different one: does he survive THIS hit, the one being cast right now. Against that hit the
-	/// barrier is spent and does absorb it, so leaving it out would call for healing that the shield
-	/// has already paid for.</para>
-	/// </remarks>
-	public static bool AnnouncedHitDropsAnyoneBelow(float threshold)
-	{
-		return AnnouncedHitDropsBelow(threshold, false, false, out _);
-	}
-
-	/// <summary>
-	/// <see cref="AnnouncedHitDropsAnyoneBelow"/> for the members the hit can actually take down: an
+	/// Whether the announced area cast would put a living party member below the given share of maximum health, his barrier
+	/// counted, among the members the hit can actually take down: an
 	/// invulnerable tank sits low on purpose and is not in danger from it (Hallowed Ground,
 	/// Superbolide). <paramref name="who"/> names the first member found.
 	/// </summary>
@@ -1104,7 +945,7 @@ internal static partial class DataCenter
 		}
 
 		// Anyone the hit would push to where healing would be called for is reason enough - see
-		// AnnouncedHitDropsAnyoneBelow, including why the barrier counts here and not in the general
+		// HitDropsBelow, including why the barrier counts here and not in the general
 		// healing threshold (A85). Healing before the hit asks a stricter line of its own (A292).
 		return HitDropsBelow(share, Service.Config.HealthAreaSpell, false, false, out _);
 	}
@@ -1276,85 +1117,6 @@ internal static partial class DataCenter
 	}
 
 	/// <summary>
-	/// Whether the current BossModReborn raidwide is the landing of listed area casts that are still being cast
-	/// and that the size rule of <c>Skip mitigation for small area casts</c> leaves unmitigated (A301).
-	/// <paramref name="largest"/> gives the largest of their measured shares and <paramref name="actionId"/> its
-	/// action.
-	/// </summary>
-	/// <remarks>
-	/// False whenever anything is unknown: no cast came with the prediction, one of them is not listed or not
-	/// measured, one has ended - after a cast ends a later hit may stand behind its prediction - or one calls
-	/// for mitigation.
-	/// </remarks>
-	internal static bool BmrRaidwideIsSmallListedCast(out float largest, out uint actionId)
-	{
-		largest = 0f;
-		actionId = 0;
-		var casts = _bmrRaidwideCasts;
-		if (casts.Count == 0)
-		{
-			return false;
-		}
-
-		foreach (var cast in casts)
-		{
-			if (Svc.Objects.SearchById(cast.CasterId) is not IBattleChara caster || !caster.HasNativeState()
-				|| !caster.IsCasting || caster.CastActionId != cast.ActionId
-				|| !OtherConfiguration.HostileCastingArea.Contains(cast.ActionId))
-			{
-				return false;
-			}
-
-			// A gaze calls for no mitigation at any size (concept 13, "Gegen einen Blick keine Gruppenminderung").
-			if (GazeWatch.MissesWhoLooksAway(cast.ActionId))
-			{
-				actionId = actionId == 0 ? cast.ActionId : actionId;
-				continue;
-			}
-
-			if (!AreaShareNow(cast.ActionId, caster, out var share)
-				|| AreaShareCallsForMitigation(share, AreaHitHorizon(cast.ActionId, caster)))
-			{
-				return false;
-			}
-
-			// Small by a figure the running game version has not confirmed: not held (concept 13, "Stufe 2").
-			if (!OtherConfiguration.AreaShareConfirmed(cast.ActionId))
-			{
-				NoteUnconfirmedReading("the BossModReborn raidwide is not held", cast.ActionId, share);
-				return false;
-			}
-
-			if (share > largest)
-			{
-				largest = share;
-				actionId = cast.ActionId;
-			}
-		}
-
-		return true;
-	}
-
-	/// <summary>
-	/// Records that the area defence was held for the current BossModReborn raidwide because it is the landing of
-	/// a small listed cast: the probe of the cast path, and one trace line per prediction.
-	/// </summary>
-	internal static void NoteBmrRaidwideHeld(float share, uint actionId)
-	{
-		AreaMitigationSkipped[actionId] = DateTime.Now;
-		if (_bmrRaidwideHeldTracedFor == _bmrRaidwideLandsAt)
-		{
-			return;
-		}
-
-		_bmrRaidwideHeldTracedFor = _bmrRaidwideLandsAt;
-		var name = Service.GetSheet<Action>().GetRowOrDefault(actionId)?.Name.ExtractText() ?? "?";
-		DefenseTrace.Line($"area defence held: BossModReborn's raidwide in {BMRNextRaidwideIn:F1} s came with"
-			+ $" {name} #{actionId}, " + (GazeWatch.MissesWhoLooksAway(actionId) ? "a gaze, which misses whoever looks away"
-				: $"rated {share:P0}, which leaves everybody above the area heal line"));
-	}
-
-	/// <summary>
 	/// Whether area damage on the party is announced, from any source, without asking how hard it lands:
 	/// an area marker on the party, a listed area cast reaching the party, a large measured one even when
 	/// interruptible, or a BossMod raidwide inside the mitigation window. A recognition, not a decision -
@@ -1444,7 +1206,6 @@ internal static partial class DataCenter
 		if (AreaShareNow(actionId, caster, out var share))
 		{
 			_announcedAreaShare = share;
-			_announcedAreaShareConfirmed = OtherConfiguration.AreaShareConfirmed(actionId);
 			_announcedAreaShareTime = DateTime.Now;
 			_lastAnnouncedAreaAction = actionId;
 		}
@@ -1531,22 +1292,10 @@ internal static partial class DataCenter
 
 	private static readonly Dictionary<uint, HealLanding> _lastHealLanding = [];
 
-	// The hold's own prediction, and whether the fight bore it out. Holding back says: "the event
-	// this prediction points at is not the small cast now running - something larger follows". That
-	// is a claim about the next few seconds, and the next few seconds answer it.
-	//
-	// This is the difference between a counter and a probe that decides. A counter would have to be
-	// read by somebody and reported back, which costs a fight, a reading and a round per figure.
-	// This one scores itself: every hold is checked against what
-	// actually landed, and the rule stops holding once its own record says it is wrong.
-	private static DateTime _holdExpectsHitUntil = DateTime.MinValue;
-
 	private static DateTime _announcedAreaShareTime = DateTime.MinValue;
 
 	private static readonly Dictionary<string, int> _areaMeasurementTally = [];
 
 	// A731: the omen names in which a ring's figures follow, as BossModReborn's analysis reads them.
 	private static readonly string[] RingKeys = ["sircle_", "sicle_", "circle"];
-
-	private static DateTime _bmrRaidwideHeldTracedFor = DateTime.MinValue;
 }

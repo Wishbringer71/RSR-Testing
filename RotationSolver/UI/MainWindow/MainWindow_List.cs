@@ -560,18 +560,10 @@ public partial class MainWindow
 				}
 				else
 				{
-					// The rule scores itself and acts on that score, so this line reports a verdict
-					// rather than asking for one to be drawn from it.
-					var (vindicated, wasted) = DataCenter.ProactiveHoldRecord;
-					ImGui.Text(Loc.Text("Predicted mitigation held for a small cast, this fight: "
-						+ "{0} action(s), "
-						+ "{1} followed by a big hit, {2} not", DataCenter.ProactiveMitigationHeld.Count, vindicated, wasted));
-					if (vindicated + wasted > 0 && !DataCenter.ProactiveHoldIsEarningItsKeep)
-					{
-						ImGui.TextColored(ImGuiColors.DalamudYellow,
-							Loc.Text("  Holding is wrong more often than right in this fight - the rule has "
-							+ "stood itself down until that turns around."));
-					}
+					// The rule judges itself on what lands and acts on it, so this line reports a verdict.
+					ImGui.Text(Loc.Text("Predicted mitigation held for the small cast it came with, this session: "
+						+ "{0} action(s); no longer held after a larger hit: {1}", DataCenter.ProactiveMitigationHeld.Count,
+						DataCenter.SmallCastHoldRefuted.Count));
 				}
 
 				if (!Service.Config.MitigateBigAreaCastsEvenIfInterruptible)

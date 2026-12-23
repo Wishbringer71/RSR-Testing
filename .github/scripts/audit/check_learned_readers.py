@@ -40,7 +40,6 @@ READING_FILES = {
 SAVERS = [  # (file, method name, token its body must hold)
     ('RotationSolver/Engine/State/DataCenter.cs', 'AreaCastIsWorthMitigating', 'AreaShareConfirmed'),
     ('RotationSolver/Engine/State/DataCenter.cs', 'BmrRaidwideIsSmallListedCast', 'AreaShareConfirmed'),
-    ('RotationSolver/Engine/State/DataCenter.cs', 'AnnouncedHitIsSmall', '_announcedAreaShareConfirmed'),
     ('RotationSolver/Rotations/Core/CustomRotation_Tankbuster.cs', 'HoldDefenceForTankbuster', 'Cast.Confirmed'),
     ('RotationSolver/Engine/Helpers/TankbusterHelp.cs', 'MeasuredHitCallsForNoHelp', 'TankbusterConfirmed'),
     ('RotationSolver/Engine/Helpers/TankbusterHelp.cs', 'AimedHitCallsForDefence', 'AimedHitConfirmed'),
@@ -121,7 +120,6 @@ def tree(**overrides):
         'RotationSolver/Engine/State/DataCenter.cs': (
             'private static bool AreaCastIsWorthMitigating(uint id, IBattleChara c)\n{\n if (!OtherConfiguration.AreaShareConfirmed(id)) { return true; }\n}\n'
             'internal static bool BmrRaidwideIsSmallListedCast(out float l, out uint a)\n{\n if (!OtherConfiguration.AreaShareConfirmed(a)) { return false; }\n}\n'
-            'public static bool AnnouncedHitIsSmall\n{\n get { if (!_announcedAreaShareConfirmed) { return false; } return true; }\n}\n'
             'var x = OtherConfiguration.HostileCastingAreaPotential;\n'),
         'RotationSolver/Rotations/Core/CustomRotation_Tankbuster.cs':
             'private bool HoldDefenceForTankbuster()\n{\n if (!plan.Cast.Confirmed) { return false; }\n}\n',
@@ -155,7 +153,8 @@ def self_test():
     assert len(findings) == 1 and 'NewRule.cs:3' in findings[0], findings
     # A renamed saver is found.
     renamed = tree(**{'RotationSolver/Engine/State/DataCenter.cs': 'private static bool SizeRule(uint id) { return true; }\n'})
-    assert sum('is not there' in f for f in check(renamed)) == 3, check(renamed)
+    in_state = sum(1 for file, _, _ in SAVERS if file == 'RotationSolver/Engine/State/DataCenter.cs')
+    assert in_state > 0 and sum('is not there' in f for f in check(renamed)) == in_state, check(renamed)
     print('self-test ok: a saver without its question, a question only in a comment, a reader in a new file and a '
           'renamed saver are found; a comment and the lock are not')
 

@@ -110,10 +110,8 @@ internal sealed class DiagnosticsWindow : Window
 		// The same verdict the AoE list shows, here because that list is closed during a fight.
 		if (Service.Config.HoldProactiveMitigationForSmallCast)
 		{
-			var (vindicated, wasted) = DataCenter.ProactiveHoldRecord;
-			ImGui.Text("Predicted mitigation held for a small cast, since the list was last cleared: "
-				+ $"{DataCenter.ProactiveMitigationHeld.Count} action(s), {vindicated} followed by a big hit, {wasted} not"
-				+ (vindicated + wasted > 0 && !DataCenter.ProactiveHoldIsEarningItsKeep ? " - stood down, wrong more often than right" : string.Empty));
+			ImGui.Text("Predicted mitigation held for the small cast it came with, this session: "
+				+ $"{DataCenter.ProactiveMitigationHeld.Count} action(s); no longer held after a larger hit: {DataCenter.SmallCastHoldRefuted.Count}");
 			ImGui.Separator();
 		}
 

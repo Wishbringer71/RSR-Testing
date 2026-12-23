@@ -473,12 +473,7 @@ internal static partial class DataCenter
 			AttackedTargets.Clear();
 		}
 
-		// The hold's record is per fight. Carrying it across would judge one boss by another's
-		// pattern - a fight where the hold was always right would keep it holding through a fight
-		// where it is always wrong, and vice versa.
-		_holdExpectsHitUntil = DateTime.MinValue;
-		_holdsVindicated = 0;
-		_holdsWasted = 0;
+		ForgetSmallCastHold();
 		while (VfxDataQueue.TryDequeue(out _))
 		{ }
 		lock (_tankbusterLock)

@@ -89,8 +89,8 @@ die Regel als gebaut, ohne Beobachtung im Spiel; „Modell“: an einem Rechenmo
 | R2 | Stufe 2 seiner Vorgabe zum Treffer: „die aktuelle hp liegt unter dem schadenswert. dann waere aber eine heilung sinnvoll bis max maxhp." | vor einem angekündigten, gemessenen Flächentreffer wird geheilt, wenn er ein ungeschütztes Mitglied mit fehlender Gesundheit in Gefährdungsklasse 1 brächte; Option `Heal ahead of an announced area cast`, ab Werk an | „Heilung vor dem angekündigten Treffer“ | umgesetzt (A292); der Fall des Afflatus laetitiae nach Confession ist ein Schluss aus den Zeiten, im Spiel nicht beobachtet | `DefenseTrace.log`: jede ausgelöste Vorausheilung einmal je Ankündigung, mit Aktion, Mitglied und Trefferanteil |
 | R3 | sein Vorschlag vom 23.10.2026 (zweiter Druck nur, solange der Gruppe so viel fehlt) | Glockenspiel wird ein zweites Mal gedrückt, sobald die Glocke mindestens einmal geheilt hat und die Gruppe unter seinen Flächenschwellen steht; Option „Press Liturgy of the Bell a second time when the party needs an area heal", ab Werk an | „Reaktive Gruppenheilung in eine Trefferserie: Glockenspiel, Makrokosmos, Panhaima, Seraphenlehre“ | sein Ablauf vom 24.10.2026 | keiner |
 | R4 | Sicherheit vor Schaden (Spielweise); kein Trank für einen Tankbuster, der einen anderen trifft (A284) | der Notfallzweig lässt die eigene HP-Schwelle des Tranks fallen, nur für einen Tankbuster, der den Spieler erreicht, und behält die Prüfung, dass genug HP fehlen | „HP-Trank im Notfall“ | umgesetzt (A220, A284) | `DefenseTrace.log`: jeder gewählte Trank mit dem Zweig, der ihn freigab, und den HP |
-| R5 | Die Minderung gehört auf den großen Treffer, nicht auf den kleinen davor (Fall der Ewigen Königin) | läuft ein bewertet kleiner Flächencast, wartet die proaktive Auffrischung auf das nächste Ereignis; nach dem ersten Fehlschlag hält sie im Kampf nicht mehr zurück; Option `Hold a predicted mitigation while a small cast is running`, ab Werk an | „Proaktive Minderung bei laufendem kleinem Cast“; „Die Zurückhaltung muss sich selbst bewerten“ | umgesetzt mit einem Erfolgsmaß, das die Anforderung nicht erfüllt (TODO, „Zurückhaltung bei kleinem Cast: Erfolgsmaß, Abbruch und Sonde“) | Sonde `ProactiveMitigationHeld`; verlangt: jedes Urteil und die Stilllegung in `DefenseTrace.log` |
-| R6 | dieselbe wie R5, für die Flächenabwehr auf eine Vorhersage von BossModReborn | gehalten nur, wenn jeder Cast, der mit der Vorhersage kam, gelistet und gemessen ist, keiner die Gruppenminderung verlangt und alle noch gewirkt werden; jeder unbekannte Fall öffnet | „Wann eine BossModReborn-Vorhersage ihn betrifft“ | umgesetzt ohne die verlangte Selbstbewertung (TODO, „Zurückhaltung bei kleinem Cast: Erfolgsmaß, Abbruch und Sonde“) | `DefenseTrace.log`: „area defence held: … came with …, rated …“ |
+| R5 | Die Minderung gehört auf den großen Treffer, nicht auf den kleinen davor (Fall der Ewigen Königin) | kam die Vorhersage mit einem bewertet kleinen Flächencast, der noch läuft, wartet die proaktive Auffrischung auf das nächste Ereignis; nach dem ersten Fehlschlag hält RSR bei dieser Aktion nicht mehr zurück; Option `Hold a predicted mitigation while a small cast is running`, ab Werk an | „Proaktive Minderung bei laufendem kleinem Cast“; „Die Zurückhaltung muss sich selbst bewerten“ | umgesetzt; 21 Zurückhaltungen der Flächenabwehr in zwölf Spuren ohne Fehlgriff | `DefenseTrace.log`: „predicted mitigation“ mit „held“, „small-cast hold confirmed“, „small-cast hold refuted“ |
+| R6 | dieselbe wie R5, für die Flächenabwehr auf eine Vorhersage von BossModReborn | gehalten nur, wenn jeder Cast, der mit der Vorhersage kam, gelistet und gemessen ist, sie zusammen die Gruppenminderung nicht verlangen, alle noch gewirkt werden und keiner eine Zurückhaltung widerlegt hat; jeder unbekannte Fall öffnet | „Wann eine BossModReborn-Vorhersage ihn betrifft“ | umgesetzt, Selbstbewertung wie R5 | `DefenseTrace.log`: „held: BossModReborn's raidwide in … s came with …, rated …“ und das Urteil wie bei R5 |
 | R7 | seine Angaben vom 01.10.2026: „kommt der tank ohne den skill beim tankbuster in ernste bedrängnis, oder eher die anderen bei raidwides" | ein Tank hält Reflexion in seiner Einzelabwehr nur zurück, wenn ein Tankbuster ihn trifft, seine große Minderung, Schutzwall oder eine Unverwundbarkeit schon läuft, ein Raidwide nach dem Ende der Reflexion und vor ihrer neuen Bereitschaft angesagt ist und weder er noch ein Tank in Gefährdungsklasse 1 steht | „Gegner-Debuffs am Tankbuster und am Raidwide“ | umgesetzt (A244), alle vier Tanks | keiner |
 | R8 | sein Vorschlag vom 27.10.2026 (HoT gegen DoT) | ein GCD-HoT, sobald der gemessene DoT ein Mitglied bis zu seinem Ende unter die Schwelle drückt; Gruppen-HoT ab zwei solchen Mitgliedern; Option „Heal over time against an enemy's damage over time“, ab Werk an | „Entscheidung über die Wege“; „Aufbau von H1 mit Lernen“ | Modell `dot_hot_model.py`; im Spiel nicht beobachtet (A428–A432) | `DefenseTrace.log`: eine Zeile je Entscheidung; `act_heal_need.py` auf seine Mitschnitte |
 | R9 | seine Vorgaben vom 18.10., 23.10. und 27.10.2026, sein Hinweis vom 30.11.2026 | Heiler und Magier stoppen das Wirken eines Gegners, der kein Boss ist, unter den Bedingungen der „Erkennung“, mit dem Stopper des Jobs, sonst mit Schlaf, wenn die Zeit reicht; Option „Stop an enemy's cast with the job's stun or a sleep (experimental)“, ab Werk an | „Ein gegnerisches Wirken stoppen“ | Laufzeitbeobachtung („Grenzen und Lagen“, Absatz „Prüfgrad“) | `DefenseTrace.log`: die Zeilen der Tabelle „Protokoll“ |
@@ -100,10 +100,9 @@ die Regel als gebaut, ohne Beobachtung im Spiel; „Modell“: an einem Rechenmo
 | S2 | seine Angabe zum Anteil und zur Mindestzahl | Sanctus wird aufgeschoben, solange mehr als die Hälfte der Gegner im Wirkbereich verlangsamt ist und mindestens `HoldHolyMinSlowedHostiles` (Voreinstellung 3) den Slow tragen | „Die Aussetzbedingung ist ein Anteil, mit Schranke“ | umgesetzt | keiner |
 
 **Tragende Annahmen.** Jede trägt eine Regel; was geschieht, wenn sie nicht stimmt, und welcher Lauf es zeigt:
-- *Zurückhaltung bei kleinem Cast (R5, R6):* Die Zuordnung der Vorhersage zum laufenden Cast trifft öfter als im Anteil
-  V/(G+V) der Fälle („Die Zurückhaltung muss sich selbst bewerten“). Stimmt sie nicht, nimmt die Gruppe den großen
-  Treffer ungemindert. Lauf: die verlangte Selbstbewertung; gebaut ist sie für R5 nur in einer Fassung, die die
-  Anforderung nicht erfüllt, für R6 gar nicht.
+- *Zurückhaltung bei kleinem Cast (R5, R6):* Eine Vorhersage, die mit dem Beginn eines Casts auftaucht, meint diesen
+  Cast. Stimmt sie nicht, nimmt die Gruppe den großen Treffer einmal je Aktion ungemindert, dann hält RSR dort nicht mehr
+  („Die Zurückhaltung muss sich selbst bewerten“). Lauf: „small-cast hold refuted“ in `DefenseTrace.log`.
 - *HoT gegen DoT (R8):* Kategorie 0x605 auf einem Spieler ist ein DoT-Tick mit dem Betrag im zweiten Parameter
   (Werkzeugquelle DeathRecap; der Betrag nach dem Schild ist an seinem Mitschnitt vom 25.10.2026 gemessen). Stimmt sie
   nicht, lernt H1 eine falsche Stärke und legt den HoT zu früh, zu spät oder nie. Lauf: die Zeile je Entscheidung in
@@ -576,8 +575,8 @@ herzugeben. Barrieren vor dem Treffer kommen über die Abwehrkette, nicht über 
 
 **Beide Fragen lesen dieselbe gemessene Größe (A99–A102; Konzept 13,
 „Der Maßstab: der gemessene Anteil, mit belegter Obergrenze“), an verschiedenen Linien.** Die Minderung fragt, ob der
-Treffer jemanden unter die Flächenheilschwelle drückt (`DataCenter.AnnouncedHitDropsAnyoneBelow`, gelesen von
-`AreaCastIsWorthMitigating` und `AnnouncedHitIsSmall`): Sie kostet eine Abklingzeit und lohnt, wo sonst eine Heilung
+Treffer jemanden unter die Flächenheilschwelle drückt (`DataCenter.AreaShareCallsForMitigation`, gelesen von
+`AreaCastIsWorthMitigating` und `BmrRaidwideIsSmallListedCast`): Sie kostet eine Abklingzeit und lohnt, wo sonst eine Heilung
 nötig würde. Die Vorausheilung kostet Heilung, die auf voller Gesundheit verfällt, und lohnt nur, wo der Treffer
 gefährdet.
 
@@ -937,7 +936,7 @@ ist nicht erhoben (*Offen*, TODO, „Periodische Treffer ohne Wirkbalken: Erhebu
 
 ### Proaktive Minderung bei laufendem kleinem Cast
 
-**Läuft ein bewertet kleiner Flächencast, wartet die proaktive Auffrischung auf das nächste Ereignis**
+**Kam eine Vorhersage mit einem bewertet kleinen Flächencast, wartet die proaktive Auffrischung auf das nächste Ereignis**
 (`Hold a predicted mitigation while a small cast is running`, ab Werk an, Sonde `ProactiveMitigationHeld`). Ohne diese
 Zurückhaltung fiel die Minderung auf den kleinen Treffer und fehlte beim großen: Bei der Ewigen Königin kamen in der
 Anfangsphase zwei Flächenangriffe nacheinander, erst ein kleiner, dann ein großer; die Vorhersage feuerte auf den
@@ -950,37 +949,37 @@ von wem („Eine fremde Minderung derselben Familie zählt wie die eigene“) �
 Ausgeben die Reserve nimmt („Zwei Ladungen: Schimmerschild wartet trotzdem“). Eine Größe kommt darin nicht vor, und BMR
 liefert auch keine: Die Schnittstelle nennt den Zeitpunkt, nicht die Wucht. **Das ist das Loch, das die Größenbewertung
 offen lässt:** Der reaktive Weg fragt „ist dieser Treffer eine Abklingzeit wert" (A108); der proaktive fragt es nur über
-die Zurückhaltung („Die Größe eines laufenden Casts ist bekannt“).
+die Zurückhaltung.
 
 **Eine Barriere ist dabei der klarere Fall als eine Minderung**, und das folgt aus dem Unterschied, den dieses Konzept
 ohnehin führt: Sie gibt **feste Punkte** aus: Ein kleiner Treffer verbraucht davon so viel, wie er austeilt, und dem
 großen bleibt nur der Rest. Eine Minderung skaliert mit dem Treffer und geht nicht verloren — sie läuft nur ab, bevor
 der große kommt.
 
-**Die Größe eines laufenden Casts ist bekannt.** Sie wird je Aktion gemessen. Läuft also gerade ein bewertet **kleiner**
-Flächencast, ist er der wahrscheinlichste Gegenstand einer Vorhersage, die auf die unmittelbare Zukunft zeigt — und die
-proaktive Auffrischung wartet deshalb auf das nächste Ereignis.
+**Gehalten wird nur für den kleinen Cast, mit dem die Vorhersage kam.** Die Größe eines laufenden Casts ist bekannt, sie
+wird je Aktion gemessen; offen ist nur, ob die Vorhersage ihn meint. Das beantwortet der Beginn des Casts, wie bei der
+Flächenabwehr („Eine Vorhersage, die mit einem kleinen Cast kam, öffnet die Flächenabwehr nicht“, *Zuordnung über den
+Beginn*), und beide Ebenen fragen dieselbe Stelle (`DataCenter.BmrRaidwideIsSmallListedCast`). Danach gilt:
+- Kam die Vorhersage mit einem anderen Cast oder mit keinem, wird sie befolgt, auch wenn daneben ein kleiner Cast läuft,
+  etwa der eines Adds. Wartete sie auch dann, käme die Minderung am großen Raidwide zu spät.
+- Eine Tankbuster-Vorhersage wartet nie auf einen Flächencast: Sie sagt selbst, dass der schwere Treffer jetzt kommt.
+  Schutzwall und die große Minderung der Tanks werden vor ihr erneuert, was immer daneben läuft; ebenso bei einem
+  Raidwide, der mit dem Tankbuster zusammenfällt.
+- Endet der kleine Cast, wird die nächste Vorhersage befolgt.
+- Gehalten wird nur, was jetzt fällig wäre: Steht der Status noch über den vorhergesagten Zeitpunkt, hält die Regel
+  nichts zurück und bewertet sich nicht.
 
-**Als Heuristik gekennzeichnet, nicht als Beweis:** Nichts hier belegt, dass die Vorhersage den Cast meint, der gerade
-läuft. Läuft nichts, oder ist der laufende Cast nie gemessen worden, wird keine Aussage getroffen und die Vorhersage
-befolgt.
-
-*Offen, mit Preis* (TODO, „Zurückhaltung bei kleinem Cast: proaktive Zuordnung über den Beginn“): Die Flächenabwehr
-ordnet dieselbe Frage genauer zu, über den Beginn des Casts („Eine Vorhersage, die mit einem kleinen Cast kam, öffnet die
-Flächenabwehr nicht“); die proaktive Ebene nimmt jede Vorhersage als die des kleinen Casts, solange er läuft. Läuft ein
-kleiner Cast, auch der eines Adds, während BossModReborn einen davon unabhängigen großen Raidwide vorhersagt, halten
-Barde, Maschinist, Tänzer und Beschwörer ihre Minderung bis zum Ende des kleinen Casts; landet der große kurz danach,
-kommt sie zu spät. Konstruktion: dieselbe Zuordnung über den Beginn für beide Ebenen, jeder unbekannte Fall befolgt die
-Vorhersage, und dieselbe Grenze (weniger als ein Druckplatz zwischen kleinem und großem Treffer). Preis: Ein Modul, das
-die Vorhersage nicht am Beginn des Casts anlegt, verliert die Zurückhaltung, und die Minderung fällt dort wieder auf den
-kleinen Treffer.
+*Verworfen:* jede Vorhersage als die des laufenden kleinen Casts zu nehmen. Das hält auch die Mittel vor einem
+Tankbuster und vor einem davon unabhängigen Raidwide zurück. *Nullvariante* (keine Zurückhaltung): Der Fall der Ewigen
+Königin kehrt zurück. *Preis:* Ein Modul, das die Vorhersage nicht am Beginn des Casts anlegt, bleibt ohne Zuordnung, und
+die Minderung fällt dort auf den kleinen Treffer.
 
 #### Zwei Ladungen: Schimmerschild wartet trotzdem
 
 **Schimmerschild wartet auf den großen Treffer, auch mit zwei Ladungen.** Die Option „Hold a predicted mitigation while
-a small cast is running“ sagt: Eine Minderung aus einer Vorhersage von BossModReborn wartet, solange ein kleiner
-gemessener Flächencast läuft, damit sie den schwereren dahinter deckt („a mitigation from a BossMod prediction waits
-while a small measured area cast“). Der Text nimmt keine Aktion aus und bindet. Frei gibt die Rückhaltung eine Aktion
+a small cast is running“ sagt: Eine Minderung aus einer Vorhersage von BossModReborn wartet, solange der kleine
+gemessene Flächencast läuft, mit dem sie kam, damit sie den schwereren dahinter deckt („a mitigation from a BossMod
+prediction waits while the small area cast it came with“). Der Text nimmt keine Aktion aus und bindet. Frei gibt die Rückhaltung eine Aktion
 nur, wenn ihre Reserve das Ausgeben übersteht, und das rechnet sie nur für Aktionen, die der Aufrufer übergibt.
 Schimmerschild wird nicht übergeben und wartet deshalb auch mit zwei Ladungen: Nach dem großen Treffer bleibt so eine
 Ladung für die nächste Gefahr, statt dass beide auf zwei Treffer kurz hintereinander gehen und bei echter Gefahr keine
@@ -1002,38 +1001,43 @@ das ihm gehörte", A514).
 
 ### Die Zurückhaltung muss sich selbst bewerten
 
-**Die Zurückhaltung bewertet sich zur Laufzeit selbst** (`.claude/rules/code.md`, „Entscheidung zur Laufzeit“): Sie
-trifft eine prüfbare Vorhersage – das Ereignis, auf das die Vorhersage zeigt, ist nicht der kleine Cast, der gerade
-läuft; es kommt noch ein größerer –, und die nächsten Sekunden beantworten sie, weil der Effekt-Handler jeden
-eingehenden Treffer sieht.
+**Beide Zurückhaltungen bei kleinem Cast – die der Flächenabwehr und die der proaktiven Auffrischung – tragen eine
+Vorhersage, die der Einschlag beantwortet: Der angekündigte Raidwide ist der kleine Cast, mit dem seine Ankündigung kam.**
+Der Effekt-Handler sieht jeden Treffer; RSR urteilt daran sofort (`.claude/rules/code.md`, „Entscheidung zur Laufzeit“).
 
-**Warum sie ab Werk an ist.** Richtig gehalten deckt die Minderung den großen Treffer (Gewinn G), falsch gehalten fehlt
-sie am kleinen (Verlust V); das Halten lohnt, solange die Zuordnung öfter als im Anteil V/(G+V) der Fälle trifft. Weil
-die Minderung mit dem Treffer skaliert und der große größer ist, liegt dieser Anteil unter 50 %. Das ist eine tragende
-Annahme: In welchem Modul die Zuordnung nicht trifft, zeigt erst die Selbstbewertung.
+1. *Bestätigt*, wenn der kleine Cast landet und bis einen GCD nach dem Halten kein anderer großer Treffer kam.
+2. *Widerlegt*, wenn während des Haltens oder binnen eines GCDs danach ein gegnerischer Treffer mindestens zwei
+   Mitglieder trifft (allein: den Spieler), so wie er landete die Gruppenminderung verlangt hätte (dieselbe Größenregel wie
+   beim Halten) und weder zum gehaltenen Cast gehört noch auf der Flächenliste steht. Der GCD ist die Zeit, in der
+   mindestens ein Druckplatz liegt: Was früher landet, konnte die wieder offene Abwehr nicht mehr sicher decken. Ein
+   gelisteter Cast zählt nicht, weil der Cast-Weg ihn selbst sieht und die Abwehr neben dem Halten öffnet. Automatische
+   Angriffe zählen nicht.
+3. *Abbruch:* Nach der ersten Widerlegung hält RSR für keine Vorhersage mehr, die mit dieser Aktion kommt, bis RSR neu
+   geladen wird – auch nicht im nächsten Versuch am selben Boss. Der Fehlgriff kostet die Gruppe einen ungeminderten
+   Treffer einmal, nicht bei jeder Wiederholung.
+4. *Protokoll:* Jedes Urteil steht in `DefenseTrace.log`.
 
-**Was sie leisten muss:**
-1. *Erfolgsmaß:* richtig, wenn nach dem Ende des kleinen Casts und dem Druck der gehaltenen Minderung innerhalb ihrer
-   Wirkdauer ein Treffer landet, den die Größenregel des Cast-Wegs als minderungswürdig wertet; falsch, wenn ein solcher
-   landet, solange noch gehalten wird, oder keiner kommt.
-2. *Abbruch:* Nach dem ersten Fehlschlag hält sie in diesem Kampf nicht mehr zurück. Ein Fehlgriff lässt die Gruppe den
-   großen Treffer ungemindert nehmen oder widerlegt ihre Annahme, dass ein größerer folgt; beides beendet nach
-   `code.md`, „Entscheidung zur Laufzeit“, den Eingriff. Preis: Ein früher Fehlgriff legt die Zurückhaltung auch dort
-   still, wo sie über den Kampf richtig läge; die Minderung fällt dann wieder auf den kleinen Treffer, wie ohne die
-   Regel.
-3. *Protokoll:* Jedes Urteil und die Stilllegung stehen in `DefenseTrace.log`.
+*Warum je Aktion und nicht je Kampf:* Ob ein Modul seine Vorhersage am Cast anlegt, entscheidet sein Autor je Aktion; ein
+Irrtum bei einer sagt nichts über die anderen. Je Kampf gezählt, begänne jeder neue Versuch wieder mit demselben
+Fehlgriff.
 
-Die Bilanz gilt je Kampf und wird mit `DataCenter.ResetAllRecords` verworfen; sie von einem Boss in den nächsten zu
-tragen hieße, den einen nach dem Muster des anderen zu beurteilen.
+*Warum „es kam kein großer Treffer danach“ kein Fehlschlag ist:* Die Zurückhaltung behauptet nicht, dass ein großer folgt,
+sondern dass dieser klein ist. Kommt danach nichts, blieb ein Treffer ungemindert, der alle über der Flächenheilschwelle
+lässt, und die Minderung steht für die nächste Ankündigung bereit – dieselbe Entscheidung wie auf dem Cast-Weg. Ein Maß,
+das darauf eine Stilllegung baut, gäbe die Minderung wieder für kleine Treffer aus.
 
-*Offen, mit Preis* (TODO, „Zurückhaltung bei kleinem Cast: Erfolgsmaß, Abbruch und Sonde“): Gebaut ist ein Erfolgsmaß,
-das diese Anforderung nicht erfüllt. „Ein Treffer auf Höhe der großen Barriere innerhalb der Statusdauer“ trägt nur beim
-Schimmerschild – Tactician, Troubadour und Shield Samba sind keine Barriere –, und ein großer Treffer, der landet,
-solange noch gehalten wird, zählt danach als Erfolg, obwohl die Zurückhaltung ihn ungedeckt ließ. Stillgelegt wird die
-gebaute Fassung nach einfacher Mehrheit je Kampf (`DataCenter.ProactiveHoldIsEarningItsKeep`): Vor dem ersten Urteil
-hält sie, danach nur, solange die bestätigten Zurückhaltungen mindestens so viele sind wie die vergeblichen; ein
-Fenster, in dem kein großer Treffer kam, zählt als vergeblich, sobald es abläuft. Preis bis zur Behebung: Trifft die
-Zuordnung in einem Modul falsch, kann die Gruppe den großen Treffer mehr als einmal ungemindert nehmen.
+*Gemessen* (zwölf Spuren, 21 verschiedene Zurückhaltungen der Flächenabwehr, Oktober bis Dezember 2026): In 20 landete der
+gehaltene Cast, einmal endete der Kampf vorher; in keinem Fall kam ein anderer großer Flächentreffer hinein. Die
+Zuordnung über den Beginn hat dort keinen Fehlgriff. Savage und Ultimate enthalten die Spuren nicht.
+
+*Falsifikation:* (1) „Es genügt, große Treffer nach dem Halten als Erfolg zu zählen.“ Widerlegt: Ein großer Treffer,
+der landet, während noch gehalten wird, ist genau der Schaden, den die Regel vermeiden soll. (2) „Die
+Stilllegung schadet mehr, als sie nützt: Ein fremder Treffer im selben Augenblick legt eine richtige Regel still.“ Der
+Preis ist das Verhalten ohne die Regel für diese eine Aktion, also eine Minderung auf einen kleinen Treffer; der Gewinn ist
+ein großer Treffer, der nicht ein zweites Mal ungedeckt landet. (3) „Ausgeliefert, und nichts ändert sich.“ Für Barde,
+Maschinist und Tänzer ändert die Zuordnung ab Werk wenig, weil dieselbe Frage schon die Flächenabwehr schließt; sie wirkt
+beim Schimmerschild, bei Reflexion, Stumpfsinn und Zermürben vor vorhergesagtem Schaden und bei Schutzwall und großer
+Minderung der Tanks vor einem Tankbuster.
 
 #### Die genaue Frage lässt sich nicht stellen, und das ist gemessen
 
@@ -1118,16 +1122,18 @@ gelistete Casts mit 1 bis 23 %.
   nimmt sie mit seinem Ende weg (`Components.RaidwideCast`, Eintritt `CastFinishAt`). Taucht ein Eintrittszeitpunkt
   in demselben Durchlauf auf, in dem ein Cast beginnt, kam er mit diesem Cast. Gezählt werden alle gegnerischen Casts,
   die dann begannen, auch unsichtbare Helfer mit ungelisteten Aktionen.
-- *Gehalten wird nur*, wenn jeder dieser Casts gelistet und gemessen ist, keiner die Gruppenminderung verlangt
-  (dieselbe Größenregel wie der Cast-Weg, `AreaShareCallsForMitigation`) und alle noch gewirkt werden. Nach ihrem Ende
+- *Gehalten wird nur*, wenn jeder dieser Casts gelistet und gemessen ist, sie zusammen die Gruppenminderung nicht
+  verlangen (dieselbe Größenregel wie der Cast-Weg, `AreaShareCallsForMitigation`), alle noch gewirkt werden und keiner
+  eine Zurückhaltung schon widerlegt hat. Nach ihrem Ende
   kann hinter der Vorhersage ein späterer Treffer stehen; dann antwortet der Zweig auf sie. Jeder unbekannte Fall –
   kein Cast kam mit der Vorhersage, einer ist ungelistet oder ungemessen – öffnet.
-- `DefenseTrace.log` schreibt je Vorhersage „area defence held: … came with …, rated …". Eine Selbstbewertung hat diese
-  Zurückhaltung nicht, obwohl sie Schutz zurückhält und sich deshalb zur Laufzeit selbst bewerten muss
-  (`.claude/rules/code.md`, „Entscheidung zur Laufzeit“). Trifft die Zuordnung in einem Modul falsch, hält die
-  Flächenabwehr bei jeder Wiederholung erneut, und die Gruppe nimmt den großen Treffer ungemindert (*Offen, mit Preis*,
-  TODO, „Zurückhaltung bei kleinem Cast: Erfolgsmaß, Abbruch und Sonde“; Erfolgsmaß und Abbruch wie in
-  „Die Zurückhaltung muss sich selbst bewerten“).
+- *Mehrere Casts zusammen:* Kamen mehrere Casts mit der Vorhersage, zählt je Mitglied die Summe derer, die es erreichen;
+  gemessen wird am Mitglied mit der größten. Einzeln beurteilt, galten Scharlachflamme und Indigowelle mit Brodelnder
+  Kampfgeist je als klein; beide landeten im selben Augenblick mit 20 % und 21 % auf allen acht (Spur vom 22.12.2026), und
+  die Gruppe stand danach ohne Minderung bei 69 %. Preis: Beginnen zwei Casts zusammen, landen aber nacheinander, zählen
+  sie zu groß, und die Minderung fällt.
+- `DefenseTrace.log` schreibt je Vorhersage „held: BossModReborn's raidwide in … s came with …, rated …“ und das Urteil darüber („Die
+  Zurückhaltung muss sich selbst bewerten“).
 - *Grenzen:* Verdeckt die Vorhersage des kleinen Casts eine spätere große, die BossModReborn erst danach nennt,
   öffnet die Abwehr für die große erst, wenn der kleine Cast endet; liegen beide weniger als einen Druckplatz
   auseinander, kann die Minderung zu spät kommen, die ohne Zuordnung beim kleinen gefallen wäre und den großen mitgedeckt
@@ -1341,7 +1347,7 @@ würde sie umkehren und bräuchte eine neue Zahl (A156).
 **Das gemessene Schadenspotential je Gegneraktion — wo es gelesen wird und wo nicht.** Es liegt vor
 (`13-aoe-damage-classification.md`, A99 bis A102). Gelesen wird es vom Minderungsurteil (`AreaCastIsWorthMitigating`),
 von der Vorausheilung (`AnnouncedHitCallsForHealFirst`), vom zweiten Weg für große unterbrechbare Casts
-(`IsHostileCastingLargeArea`), von der Zurückhaltung der proaktiven Minderung (`AnnouncedHitIsSmall`) und vom
+(`IsHostileCastingLargeArea`), von beiden Zurückhaltungen bei kleinem Cast (`BmrRaidwideIsSmallListedCast`) und vom
 Tankbuster-Plan, wenn er gegen einen Raidwide abwägt (`AnnouncedHitKills`, Konzept 09,
 „Gemessener Tankbuster: das geringste Mittel“). Zwei Fragen dazu:
 
@@ -3159,11 +3165,9 @@ dessen Verlauf fällt, ohne dass eine Heilung fällt – Vorausschau abgeschalte
 „entscheidung immer im spiel, nicht retroperspektive auswertung“): Kennzahlen je Pull (erlittener Schadensanteil,
 genutzte Betäubungsdauer, Überlappungsanteil, DoT-Laufzeit) und eine Versuchsanordnung mit der Option abwechselnd an und
 aus warten auf seine Ablesung und machen ihn zum Teil des Regelkreises. Was die Regeln dieses Konzepts zur Laufzeit
-selbst prüft: die Vorausschau gegen ihren eigenen Fehler (`ScoreTtkForecast`), die proaktive Zurückhaltung gegen ihre
-Trefferbilanz („Die Zurückhaltung muss sich selbst bewerten“; die gebaute Fassung erfüllt die Anforderung nicht, TODO,
-„Zurückhaltung bei kleinem Cast: Erfolgsmaß, Abbruch und Sonde“). `AreaMitigationSkipped` zeigt nur, was die
-Flächenabwehr verworfen hat, und korrigiert sich nicht; die Zurückhaltung der Flächenabwehr hat keine Selbstbewertung;
-`DefenseTrace.log` nennt je Entscheidung nach einem Sanctus den Grund mit Restzeit und Landezeit, für den Fall, dass ein
+selbst prüft: die Vorausschau gegen ihren eigenen Fehler (`ScoreTtkForecast`), beide Zurückhaltungen bei kleinem Cast an
+dem, was landet („Die Zurückhaltung muss sich selbst bewerten“). `AreaMitigationSkipped` zeigt nur, was die Flächenabwehr
+verworfen hat, und korrigiert sich nicht; `DefenseTrace.log` nennt je Entscheidung nach einem Sanctus den Grund mit Restzeit und Landezeit, für den Fall, dass ein
 Defekt nur zur Laufzeit zu finden ist.
 
 ### Statische Prüfung

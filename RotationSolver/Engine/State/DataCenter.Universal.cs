@@ -903,6 +903,7 @@ internal static partial class DataCenter
 		var previousFrame = _bmrRaidwideReadFrame;
 		_bmrRaidwideReadAt = now;
 		_bmrRaidwideReadFrame = frame;
+		SettleSmallCastHold(now);
 
 		if (raidwideIn is <= 0f or float.MaxValue)
 		{

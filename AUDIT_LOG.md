@@ -41580,6 +41580,36 @@ Dauer des Vorlaufs.
 
 *Vorhersage:* `death-counter-gaze-pause-resumes`: Nach „stands for a gaze“ folgt wieder „BossMod walks you“ oder das Ende.
 
+**Anlass:** TODO „Zurückhaltung bei kleinem Cast: Erfolgsmaß, Abbruch und Sonde“ und „… proaktive Zuordnung über den
+Beginn“. Beide in einem Durchgang, weil das Erfolgsmaß die Zuordnung beurteilt und mit ihr wechselt.
+
+**Befund:**
+- *Zuordnung:* `BMRShouldRefreshBefore` hielt jede Vorhersage zurück, solange irgendein kleiner Flächencast lief – auch die
+  eines Tankbusters (Schutzwall und große Minderung aller vier Tanks) und die eines unabhängigen Raidwides.
+- *Bilanz:* Ein großer Treffer, der während des Haltens landete, zählte als Erfolg. Die Flächenabwehr hatte keine Bilanz.
+- *Zwei Casts zugleich (neu gefunden):* Je Cast beurteilt, galten zwei zusammen landende je als klein: Brodelnder Kampfgeist
+  zweier Bosse, 20 % und 21 % im selben Augenblick auf acht (Spur 22.12.2026, 14:36:56), Gruppe danach bei 69 %.
+
+**Messung:** zwölf Spuren, 21 verschiedene Zurückhaltungen der Flächenabwehr. In 20 landete der gehaltene Cast, einmal endete
+der Kampf vorher; in keinem Fall kam ein anderer großer Flächentreffer hinein. Kein Savage, kein Ultimate darin.
+
+**Änderung:**
+- Beide Ebenen fragen `BmrRaidwideIsSmallListedCast`; eine Tankbuster-Vorhersage wartet nie; gehalten wird nur, was fällig ist.
+- Mehrere Casts einer Vorhersage zählen je Mitglied zusammen.
+- Selbstprüfung beider Ebenen am Einschlag: Ein anderer, nicht gelisteter Treffer, der die Gruppenminderung verlangt hätte,
+  während des Haltens oder einen GCD danach, widerlegt; RSR hält dann für diese Aktion nicht mehr, bis es neu geladen wird.
+- Entfernt: `ProactiveHoldRecord`, `ProactiveHoldIsEarningItsKeep`, `AnnouncedHitIsSmall` samt Feldern und Aufrufen (kein
+  Leser mehr). `check_learned_readers.py` führt die entfernte Stelle nicht mehr; ihre Frage nach der Bestätigung stellt
+  `BmrRaidwideIsSmallListedCast`, das die Prüfung weiter verlangt.
+
+**Preis:** Legt ein Modul die Vorhersage nicht am Beginn des Casts an, fällt die Minderung dort auf den kleinen Treffer.
+Beginnen zwei Casts zusammen und landen nacheinander, zählen sie zu groß.
+
+**Prüfgrad:** Compile, Prüfskripte, Auszählung der Spuren. Im Spiel nicht beobachtet.
+
+*Vorhersage:* `small-cast-hold-not-refuted`: Nach „… held: BossModReborn's raidwide … came with …“ steht nie „small-cast hold
+refuted“; steht es doch, war die Zuordnung bei dieser Aktion falsch, und RSR hält dort nicht mehr.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

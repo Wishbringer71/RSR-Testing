@@ -33,6 +33,14 @@ Wirkung im Kampf).
 
 ## Offene Arbeit
 
+### Flächenabwehr: zwei kleine Casts, die zusammen landen · N
+
+Die Größenregel des Cast-Wegs beurteilt jeden gelisteten Cast für sich. Zwei kleine, die im selben Augenblick dieselben
+Mitglieder treffen, bekommen keine Gruppenminderung, obwohl ihre Summe sie verlangt (Brodelnder Kampfgeist zweier Bosse:
+20 % und 21 %). Ort: `AreaCastIsWorthMitigating`. Nächster Schritt: an den Mitschnitten auszählen, wie oft es vorkommt und wie
+nah die Landungen liegen; dann Loop zur Summe je Mitglied. Konzept 08, „Eine Vorhersage, die mit einem kleinen Cast kam,
+öffnet die Flächenabwehr nicht“.
+
 ### Konzept 20, D3: „steht im Code“ lässt die Richtung der Prüfung offen
 
 Die Beschreibung von D3 („Jeder zitierte englische Text ab drei Wörtern steht im Code“) liest sich, als verlange D3
@@ -435,23 +443,6 @@ Stufen“.
 Mit zwei Heilern fallen beide Heilerminderungen auf den ersten Raidwide, der zweite steht ohne sie. Ort:
 Streckungsbaustein. Nächster Schritt: Loop zur Konstruktion im Konzept, dann Code. Konzept 08, „Was die
 Sperren im Spiel bewirken“.
-
-### Zurückhaltung bei kleinem Cast: Erfolgsmaß, Abbruch und Sonde · N
-
-Die proaktive Zurückhaltung wertet einen großen Treffer, der noch während des Haltens landet, als Erfolg, misst bei
-Tactician, Troubadour und Shield Samba an einer Barrierenhöhe und bricht nicht nach dem ersten Fehlschlag ab; die
-Zurückhaltung der Flächenabwehr bewertet sich gar nicht. Die Sonde `DataCenter.ProactiveMitigationHeld` wird nie geleert
-und zählt in der Liste über die ganze Sitzung statt je Kampf. Eine falsche Zuordnung in einem Modul kostet die Minderung
-am großen Treffer bei jeder Wiederholung. Ort: Selbstbewertung von `HoldProactiveMitigationForSmallCast`; Zurückhaltung
-der Flächenabwehr bei kleinem Cast. Nächster Schritt: Erfolgsmaß und Abbruch nach dem ersten Fehlschlag für beide
-Zurückhaltungen bauen; dann Code. Konzept 08, „Die Zurückhaltung muss sich selbst bewerten“.
-
-### Zurückhaltung bei kleinem Cast: proaktive Zuordnung über den Beginn · N
-
-Läuft ein kleiner Cast, während BossModReborn einen davon unabhängigen großen Raidwide vorhersagt, halten Barde,
-Maschinist, Tänzer und Beschwörer ihre Minderung bis zum Ende des kleinen Casts und kommen am großen zu spät. Ort:
-`BMRShouldRefreshBefore` mit `HoldProactiveMitigationForSmallCast`. Nächster Schritt: dieselbe Zuordnung über den Beginn
-wie die Flächenabwehr; dann Code. Konzept 08, „Proaktive Minderung bei laufendem kleinem Cast“.
 
 ### Periodische Treffer ohne Wirkbalken: Erhebung über alle Inhalte · N
 
