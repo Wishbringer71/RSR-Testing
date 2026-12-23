@@ -231,12 +231,24 @@ GCDs, dann folgte Swiftcast. Die Heilung eines Lebenden, der sonst stirbt, geht 
 (Sicherheit der Gruppe) – mit `RaisePlayerFirst` aus (Vorgabe), solange Spontaneität für die Wiederbelebung noch nicht
 läuft. Läuft sie, halten die vier Heiler ihre Heil-GCDs zurück (`SwiftRaisePending`, Konzept 02,
 „Heiler (WHM · AST · SGE · SCH)“, „Identisch in allen vier“, Punkt 1), und die Wiederbelebung nimmt den nächsten GCD;
-mit der Einstellung an geht sie vor jeder Heilung. **Lücke:** Läuft Spontaneität schon, halten die vier Heiler ihre
-Heil-GCDs auch dann zurück, wenn ein Mitglied in der kritischen Klasse steht und ein Heil-GCD es retten könnte. Welcher
-Weg Spontaneität im Fall Cuff of the Son fünf GCDs lang zurückhielt, ist unbelegt (*Offen, mit Preis*, TODO,
-„Spontaneität für die Wiederbelebung, während ein Mitglied kritisch ist“: Konstruktion: Spontaneität für die
-Wiederbelebung fällt nicht, solange ein Mitglied in der kritischen Klasse steht und ein Heil-GCD es retten kann; Preis:
-der Tote steht einen oder mehrere GCDs später). Damit die Ursache einer Spanne, die ein Mitschnitt nicht erklärt,
+mit der Einstellung an geht sie vor jeder Heilung.
+
+**Spontaneität wartet auf eine Heilung, die ein Leben rettet (A1368).** Ist der nächste GCD eine Heilung, die ein Mitglied der kritischen
+Klasse erreicht, fällt Spontaneität nicht für eine Wiederbelebung. Fiele sie, hielten die Heiler genau diese Heilung
+zurück, die Wiederbelebung nähme den GCD, und der Lebende stürbe am nächsten Treffer.
+- *Gefragt wird die Heilung, nicht der Zustand:* Steht jemand in der kritischen Klasse, den keine Heilung erreicht (außer
+  Reichweite, außer Sicht, kein Mana), hält nichts die Wiederbelebung auf.
+- *Ausgenommen* sind `RaisePlayerFirst` an und dein eigener Wiederbelebungsbefehl.
+- *Läuft Spontaneität schon,* wenn das Mitglied kritisch wird, geht die Wiederbelebung vor: Sie braucht einen GCD, danach
+  ist die Heilung frei; Fähigkeiten zur Heilung gehen dazwischen. Eine Heilung mit Wirkzeit verbrauchte sie, und der
+  Tote wartete auf ihre Abklingzeit.
+- *Preis:* Der Tote steht einen GCD später auf, bei anhaltender Not mehrere.
+- *Falsifikation:* (1) *Kein Defekt:* Die Heil-Fähigkeiten retten ihn; dann ist er vor dem GCD nicht mehr kritisch, und
+  Spontaneität fällt. (2) *Option falsch:* Der Tote ist der einzige andere Heiler und fehlt der Heilung; wer lebt, fällt
+  sonst sicher, und zwei Tote kosten mehr. (3) *Ausgeliefert, und nichts ändert sich:* wo der kritische Zustand erst nach
+  Spontaneität eintritt.
+
+Welcher Weg Spontaneität im Fall Cuff of the Son fünf GCDs lang zurückhielt, ist unbelegt. Damit die Ursache einer Spanne, die ein Mitschnitt nicht erklärt,
 sichtbar wird – außer Sicht, nicht anwählbar, in Bewegung, eine fremde Wiederbelebung –, schreibt `GetDeath` für jedes
 tote Gruppenmitglied bei jedem Wechsel des Grundes eine Zeile in `DefenseTrace.log`: „raise: Name dead X s, Y y - …“,
 mit der Zeit seit RSR es tot sah und dem Abstand; „a candidate" heißt, es ist Ziel der Wiederbelebung. Die Zeile gibt es

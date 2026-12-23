@@ -114,6 +114,7 @@ recorded cases his own attacks brought most of the healing Walking Dead asks for
 - **Swiftcast is taken only before a raise with a cast time.** Before every raise of the content, Occult Raise
   included, which has none, Swiftcast was taken and then lapsed into the next damage spell; it was then on cooldown
   for the next raise that needs it.
+- **Raise: Swiftcast waits for a heal that saves a life.** It was pressed for a raise while the next heal would have kept a member alive, and with Swiftcast up that heal was held back. "Raise first" and your own raise command still take it at once.
 
 ## Machinist
 

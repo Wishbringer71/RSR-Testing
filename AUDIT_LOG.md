@@ -41350,6 +41350,11 @@ Ein betäubter oder gelähmter Tank wartete auf seine Reinigung, bis weder Heilu
 - *Grenze:* Einträge ohne Namen des Gegners (vor A1350 gelernt) zählen erst, wenn die Aktion wieder vorkommt.
 - *Prüfgrad:* Code, Compile; im Spiel nicht beobachtet.
 
+Spontaneität fiel für eine Wiederbelebung auch, wenn der nächste GCD ein Mitglied der kritischen Klasse geheilt hätte; mit ihr halten die Heiler ihre Heil-GCDs zurück, und diese Heilung fiel aus.
+- *Behoben:* Erreicht der nächste GCD als Heilung ein Mitglied der kritischen Klasse (`SavesALife`), wartet Spontaneität; ausgenommen „raise first“ und sein Wiederbelebungsbefehl.
+- *Preis:* Der Tote steht einen oder mehrere GCDs später auf.
+- *Prüfgrad:* Code, Compile; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

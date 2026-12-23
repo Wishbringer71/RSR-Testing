@@ -618,14 +618,6 @@ Ort: Tankwechsel nach einem Tankbuster (`TankSwapWatch`).
 Nächster Schritt: Status mit Schadenserhöhung je Art erheben; dann Code.
 Konzept 09, „Tankwechsel nach einem Tankbuster: Geteiltes Leid auf den anderen Tank“.
 
-### Spontaneität für die Wiederbelebung, während ein Mitglied kritisch ist · N
-
-Fällt Spontaneität für die Wiederbelebung, halten die Heiler ihre Heil-GCDs zurück, auch wenn ein Mitglied in der
-kritischen Klasse steht; welcher Weg sie im Fall Cuff of the Son zurückhielt, ist unbelegt.
-Ort: Einschub in `EmergencyAbility`, `SwiftRaisePending`.
-Nächster Schritt: Bedingung „kein Mitglied kritisch“ festlegen und am Code prüfen; dann Code.
-Konzept 11, „Die Regel“.
-
 ### Wiederbelebung anderer unter der eigenen Temporären Unverwundbarkeit · N
 
 Ein frisch aufgehobener Heiler wartet bis zu 5 s mit der nächsten Wiederbelebung, auch wenn kein angekündigter Treffer

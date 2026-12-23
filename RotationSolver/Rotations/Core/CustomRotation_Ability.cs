@@ -798,7 +798,11 @@ public partial class CustomRotation
 		// A1076 (concept 11): only before a raise with a cast time. Swiftcast shortens nothing before an instant raise
 		// (Occult Raise), would lapse into the next damage spell, and be on cooldown for the next corpse that only a cast
 		// raise lifts. Read from the action's cast time, so a raise a patch makes instant drops out by itself.
+		//
+		// A1368 (concept 11): not ahead of a heal that saves a member about to die - with Swiftcast up the healers hold that
+		// very heal back for the raise. The player's own raise command and "raise first" keep it.
 		if (Service.Config.RaisePlayerBySwift && DataCenter.CanRaise() && CanLateWeave
+			&& (Service.Config.RaisePlayerFirst || DataCenter.CommandStatus.HasFlag(AutoStatus.Raise) || !SavesALife(nextGCD))
 			&& ((((Raise != null && nextGCD.IsTheSameTo(true, Raise))
 				// Upstream c79f584a5: a raise of the content (Variant, Bozja, Occult Crescent) takes Swiftcast as well.
 				|| nextGCD.IsTheSameTo(true, ActionID.VariantRaisePvE, ActionID.VariantRaiseIiPvE, ActionID.LostArisePvE, ActionID.OccultRaisePvE))
