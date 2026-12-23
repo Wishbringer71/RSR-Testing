@@ -805,12 +805,6 @@ Unter „Unheilbar" (1488, 2398) oder „Heilung -" 2978 bleibt ein Mitglied das
 Notfallheilung, die verpufft, während ein anderes ohne Heilung bleibt. Ort: Zielwahl der Einzelheilung,
 `HealingIneffectiveStatus`, `TryHealSingleThreshold`. Nächster Schritt: Loop zur Konstruktion im Konzept, dann Code. Konzept 07, „Heilung, die nur geschwächt ankommt“.
 
-### Geschwächte Heilung: Messung, die den Durchlass unterschätzt · N
-
-Mit nur einem Bezugsmitglied, das kritisch trifft, oder einer gekappten Heilung beim Träger erscheint der Durchlass zu
-klein; die Flächenheilung kommt für Träger einer schwachen Senkung später als ohne die Regel. Ort: Messung in
-`HealReduction`. Nächster Schritt: Loop zur Konstruktion im Konzept, dann Code. Konzept 07, „Heilung, die nur geschwächt ankommt“.
-
 ### Reinigung: Tödliches vor einem Mitglied der kritischen Klasse · N
 
 Die Reinigung eines Zustands, der erst in mehreren GCDs tötet, geht vor die Heilung eines Mitglieds der kritischen

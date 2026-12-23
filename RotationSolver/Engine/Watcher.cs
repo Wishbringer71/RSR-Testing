@@ -712,7 +712,7 @@ public static partial class Watcher
 				_ownHeals.Clear();
 				foreach (var (target, amount) in healed)
 				{
-					_ownHeals.Add((target, amount));
+					_ownHeals.Add((target, amount, HealedCritically(set, target)));
 				}
 
 				HealReduction.RecordOwnHeal(_ownHeals);

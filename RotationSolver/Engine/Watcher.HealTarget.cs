@@ -41,6 +41,30 @@ public static partial class Watcher
 		return result;
 	}
 
+	// The mark of a critical heal in the second byte beside the effect's kind: marked heals bring 1.45 to 1.67 times what the
+	// same cast brings the others, unmarked ones 0.96 to 1.04 times (concept 07, "Heilung, die nur geschwächt ankommt", A1316).
+	private const byte CriticalHealMark = 0x20;
+
+	private static bool HealedCritically(ActionEffectSet set, ulong target)
+	{
+		foreach (var effect in set.TargetEffects)
+		{
+			if (effect.TargetID != target)
+			{
+				continue;
+			}
+
+			var critical = false;
+			effect.ForEach(entry => critical |= entry.type == ActionEffectType.Heal && (entry.param1 & CriticalHealMark) != 0);
+			if (critical)
+			{
+				return true;
+			}
+		}
+
+		return false;
+	}
+
 	// The kind of action behind an effect set, read from the one byte the game gives it.
 	//
 	// The game's field is a single byte: ClientStructs' own ActionEffectHandler.Header puts Flags at

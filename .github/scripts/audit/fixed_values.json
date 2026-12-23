@@ -3925,6 +3925,16 @@
    "status": "exception",
    "loop": "A1312",
    "reason": "Two reached members are more than a single target: the threshold DataCenter.AreaCastReachesParty uses for the same question (A218)."
+  },
+  {
+   "file": "RotationSolver/Engine/Watcher.HealTarget.cs",
+   "code": "private const byte CriticalHealMark = 0x20;",
+   "values": [
+    "0x20"
+   ],
+   "status": "exception",
+   "loop": "A1316",
+   "reason": "A bit of the game's effect data, not a tunable value: in 30 recordings 98 % of the marked heals bring 1.45 to 1.67 times the median of their cast, the unmarked ones 0.96 to 1.04 times."
   }
  ]
 }

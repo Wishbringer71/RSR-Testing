@@ -23,8 +23,8 @@ internal static partial class HealReduction
 	private static HashSet<uint>? _reducing;
 	private static readonly Dictionary<uint, (double Sum, int Count)> _measured = [];
 	private static readonly HashSet<uint> _traced = [];
-	private static readonly List<uint> _amounts = [];
-	private static readonly List<(IBattleChara Member, uint Amount)> _bearers = [];
+	private static readonly List<(uint Amount, bool Critical)> _amounts = [];
+	private static readonly List<(IBattleChara Member, uint Amount, bool Critical)> _bearers = [];
 
 	/// <summary>The statuses whose text says HP recovery is lowered or nullified, read once from the status sheet.</summary>
 	internal static HashSet<uint> ReducingStatuses => _reducing ??= BuildReducing();
@@ -100,14 +100,14 @@ internal static partial class HealReduction
 
 	/// <summary>
 	/// The player's own heal reached several members: the share that reached each bearer of a lowering status against the
-	/// smallest heal on the members carrying none, into that status's figure. Effect handler, game thread.
+	/// smallest of the same kind, critical or not, on the members carrying none, into that status's figure. Effect handler, game thread.
 	/// </summary>
-	internal static void RecordOwnHeal(IReadOnlyList<(ulong Target, uint Amount)> heals)
+	internal static void RecordOwnHeal(IReadOnlyList<(ulong Target, uint Amount, bool Critical)> heals)
 	{
 		var reducing = ReducingStatuses;
 		_amounts.Clear();
 		_bearers.Clear();
-		foreach (var (target, amount) in heals)
+		foreach (var (target, amount, critical) in heals)
 		{
 			if (Svc.Objects.SearchById(target) is not IBattleChara member)
 			{
@@ -126,11 +126,11 @@ internal static partial class HealReduction
 
 			if (bears)
 			{
-				_bearers.Add((member, amount));
+				_bearers.Add((member, amount, critical));
 			}
 			else if (amount > 0)
 			{
-				_amounts.Add(amount);
+				_amounts.Add((amount, critical));
 			}
 		}
 
@@ -139,16 +139,25 @@ internal static partial class HealReduction
 			return;
 		}
 
-		// The smallest heal on a member without such a status: a critical heal there would make the bearers' share look
-		// smaller than it is, the smallest makes it look larger - the side on which area heals go as before.
-		var baseline = _amounts[0];
-		foreach (var amount in _amounts)
+		foreach (var (member, amount, critical) in _bearers)
 		{
-			baseline = Math.Min(baseline, amount);
-		}
+			// The smallest heal of the same kind, critical or not, on a member without such a status: against a critical one an
+			// ordinary heal would look smaller than it is, and the area heal would come later than without this rule. Without
+			// one of the same kind the cast measures nothing on this bearer.
+			var baseline = 0u;
+			foreach (var (reference, referenceCritical) in _amounts)
+			{
+				if (referenceCritical == critical && (baseline == 0 || reference < baseline))
+				{
+					baseline = reference;
+				}
+			}
 
-		foreach (var (member, amount) in _bearers)
-		{
+			if (baseline == 0)
+			{
+				continue;
+			}
+
 			var share = Math.Min(1.0, amount / (double)baseline);
 			foreach (ref readonly var status in member.GetStatuses())
 			{

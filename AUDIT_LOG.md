@@ -40693,6 +40693,19 @@ in keiner Sprache eingepflegt.
 - *Wirkung:* Die erste Flächenheilung misst den Durchlass, die folgenden entfallen, wenn sie dort nichts schließen.
 - *Prüfgrad:* Muster an den Wirktexten ausgeführt, Compile, Prüfskripte; im Spiel nicht beobachtet.
 
+### A1316 · Geschwächte Heilung: Kritische Heilungen nur mit kritischen verglichen (23.12.2026)
+
+- *Anlass:* TODO-Punkt. Traf die Flächenheilung das einzige Bezugsmitglied kritisch, maß RSR den Durchlass beim Träger der
+  Heilsenkung um den Kritfaktor zu klein; Flächenheilungen kamen für ihn später als ohne die Regel.
+- *Messung:* 30 Mitschnitte, jede Flächenheilung von Spielern: 98 % der Heilungen ohne Kritflag (75 683) liegen beim
+  0,96- bis 1,04-Fachen des Medians ihres Wurfs, die mit Flag (21 016) beim 1,45- bis 1,67-Fachen. Die Menge ist nicht am
+  vollen Mitglied gekappt; die im TODO genannte zweite Ursache besteht also nicht.
+- *Behebung:* Vergleich nur unter Gleichen. Die im Konzept geplante Bedingung „mindestens zwei Bezugsmitglieder“ entfällt;
+  sie hätte Würfe verworfen und zwei kritische Bezüge nicht erkannt.
+- *Nachtrag zu A1315:* Dessen Konzeptstelle steht erst in diesem Commit; der Befehl, der sie schrieb, wurde vom Hook
+  abgewiesen, und der Code ging ohne sie hinaus. Eigener Fehler am Vorgehen, am Inhalt ändert sich nichts.
+- *Prüfgrad:* Messung an Mitschnitten, Compile, Prüfskripte; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

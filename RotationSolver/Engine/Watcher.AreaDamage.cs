@@ -366,7 +366,7 @@ public static partial class Watcher
 		return highest;
 	}
 
-	private static readonly List<(ulong Target, uint Amount)> _ownHeals = [];
+	private static readonly List<(ulong Target, uint Amount, bool Critical)> _ownHeals = [];
 
 	// Whether a landing that missed the player hit at least two others - more than a single target, as in
 	// DataCenter.AreaCastReachesParty.

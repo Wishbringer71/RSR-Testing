@@ -129,9 +129,9 @@ geprüft, nicht im Spiel beobachtet („Grenzen des Nachweises“).
   wie im offenen Gebiet, nur der einfache HoT. Lauf: „… in a sanctuary no enemy attacks …“ gegen den Mitschnitt.
 - *Reiryu:* Eine Figur, die so aussieht und keine Heilung annimmt, meldet 0 LP auf eine eigene Heilung. Stimmt sie
   nicht, gehen Heilungen ins Leere, solange sie steht.
-- *Geschwächte Heilung:* Ein Bezugsmitglied im selben Wurf ist nicht kritisch getroffen. Stimmt sie nicht, wird der
-  Durchlass zu klein gemessen, und die Flächenheilung kommt für den Träger später
-  („Heilung, die nur geschwächt ankommt“, *Messung*, offen mit Preis).
+- *Geschwächte Heilung:* Das Kritflag, das das Spiel je Ziel mitliefert, trennt kritische von gewöhnlichen Heilungen.
+  Stimmt sie nicht, wird der Durchlass um den Kritfaktor falsch gemessen, und die Flächenheilung kommt für den Träger
+  später oder früher („Heilung, die nur geschwächt ankommt“, *Messung*). Lauf: „heal reduction: …“.
 - *Reinigung:* Jede Rotation reinigt über die zentrale Reinigungswahl. Stimmt sie nicht, ändert sich für diese Rotation
   nichts [Schätzung: am Konzept nicht prüfbar; der Abgleich mit dem Code klärt es].
 
@@ -1795,28 +1795,26 @@ ist kein Ziel, und die Windurst-Ausnahme geht in dieser Regel auf. Preis: Irrt d
 Mitglied die Einzelheilung, die bei ihm noch gewirkt hätte.
 - *Welche Status:* Jeder, dessen Wirktext im Statusblatt sagt, dass die erhaltene Heilung sinkt oder aufgehoben ist,
   beim ersten Gebrauch aus dem Blatt gelesen – aus dem englischen, gleich welche Sprache der Client spricht. Erkannt an
-  „HP recovery … reduced", „reducing HP recovery" und „nullified". Diese Muster treffen den Status des Befunds nicht:
-  „Heilung -" 2852 lautet „Healing effects received are reduced." Ein bloßes „nullified" trifft dagegen 79 Status, die
-  meisten ohne Bezug zur Heilung (True North, Inner Strength); die Messung (höchstens 1) lässt sie ohne Wirkung, und
-  „Unheilbar" (1488, 2398) erkennt es nur darüber (xivapi v2, Suche über das Statusblatt, 17.12.2026). *Offen, mit
-  Preis* (TODO, „Geschwächte Heilung: „Heilung -“ (2852) nicht erkannt“): Konstruktion: Muster „HP recovery … reduced",
-  „reducing HP recovery", „Healing effects received are reduced", „HP recovery … nullified" und
-  „HP restoration is nullified"; Preis: keiner. Ohne Angabe liefert Dalamud die Sprache des Clients; mit seinem
+  der Aussage über die erhaltene Heilung selbst: „HP recovery“, „HP recovered“, „HP restoration“, „HP restored by“ oder
+  „Healing effects received“, im selben Satz gefolgt von „is/are reduced“ oder „is/are nullified“, dazu „reducing HP
+  recovery“ (A1315). Das trifft 51 von 5850 Status (alle englischen Wirktexte, xivapi v2, 23.12.2026), darunter „Heilung -“
+  2852 („Healing effects received are reduced.“) und „Unheilbar“ 1488 und 2398 („All HP restoration is nullified.“).
+  Nicht dazu gehört, was die gewirkte Heilung senkt („potency of all HP restoration actions“), und wo „reduced“ dem
+  Schaden gilt: Göttlicher Schleier (726) und Notfalltaktik (792) schlössen ihre Träger sonst als Bezug der Messung aus. Ohne Angabe liefert Dalamud die Sprache des Clients; mit seinem
   deutschen Client fand eine Abfrage ohne Angabe keinen Status, und die Flächenheilung zählte jeden Träger ganz (A547;
-  `check_sheet_language.py` hält das in der CI). Die Blätter nennen über 30 solcher Status (xivapi, 05.11.2026), die
-  meisten ohne Stärke (Heilung -, Infirmity, Healing Magic Down, Biolysis …); die Stärke misst RSR selbst.
+  `check_sheet_language.py` hält das in der CI). Die meisten
+  Texte nennen keine Stärke (Heilung -, Infirmity, Healing Magic Down, Biolysis …); die Stärke misst RSR selbst.
 - *Messung* (Effekt-Handler, je eigener Heilung auf mehrere): Was beim Träger ankommt, geteilt durch die kleinste Menge,
   die dieselbe Heilung im selben Wurf einem Mitglied ohne solchen Status brachte; je Status gemittelt über die Würfe der
-  Sitzung, höchstens 1. Die kleinste, nicht der Median: Ein kritischer Treffer bei einem Mitglied ohne Status ließe den
-  Durchlass kleiner erscheinen, als er ist; mit der kleinsten erscheint er eher größer – die Seite, auf der die
-  Flächenheilung wie ohne die Regel geht. Das gilt nur, solange ein Bezugsmitglied nicht kritisch getroffen ist. Steht im
-  Wurf nur eines ohne Status und trifft es kritisch, erscheint der Durchlass um den Faktor des kritischen Treffers
-  kleiner (bei Faktor 1,5 wird 0,8 als 0,53 gemessen), und ein Träger auf 30 % zählt wie einer auf 63 % statt 44 %: Die
-  Flächenheilung kommt für ihn später als ohne die Regel, und das Sitzungsmittel trägt den Wert weiter. Ebenso, wenn
-  die Spieldaten nur die gewirkte Menge melden und die Heilung beim fast vollen Träger gekappt wird. *Offen, mit Preis*
-  (TODO, „Geschwächte Heilung: Messung, die den Durchlass unterschätzt“): Konstruktion: Ein Wurf zählt nur mit
-  mindestens zwei Bezugsmitgliedern und ohne Träger, dessen Fehl-LP vor dem Wurf kleiner als die gewirkte Menge sind;
-  Preis: Es messen weniger Würfe, und der Durchlass steht länger auf 1. Ungemessen gilt 1, also das Verhalten ohne die Regel. Die erste Flächenheilung auf einen Träger misst also, die
+  Sitzung, höchstens 1. Kritische Heilungen vergleicht sie nur mit kritischen und gewöhnliche nur mit gewöhnlichen (A1316);
+  fehlt der Bezug derselben Art, misst der Wurf diesen Träger nicht. Das Kritflag liefert das Spiel je Ziel mit (Byte
+  `param1`, 0x20): Gegen die gewöhnlichen Heilungen desselben Wurfs liegen 98 % der gewöhnlichen zwischen dem 0,96- und
+  1,04-Fachen, die kritischen beim 1,45- bis 1,67-Fachen (30 Mitschnitte, 75 683 und 21 016 Werte, 23.12.2026). Ohne die
+  Trennung läse ein Wurf, dessen einziges Bezugsmitglied kritisch getroffen wird, 0,8 Durchlass als 0,51, und ein Träger auf
+  30 % zählte wie einer auf 64 % statt 44 %: Die Flächenheilung käme für ihn später als ohne die Regel. Die Menge ist die
+  gewirkte, nicht die am fast vollen Mitglied gekappte – sonst lägen die gewöhnlichen Werte nicht so eng –, ein voller Träger
+  verfälscht also nichts. Die kleinste Menge als Bezug lässt den Durchlass im Rest der Streuung (bis 4 %) eher größer
+  erscheinen, die Seite, auf der die Flächenheilung wie ohne die Regel geht. Ungemessen gilt 1, also das Verhalten ohne die Regel. Die erste Flächenheilung auf einen Träger misst also, die
   folgenden lesen.
 - *Spur:* eine Zeile je Status beim ersten Messwert und wenn er sich deutlich ändert: „heal reduction: <Status> … lets
   <Anteil> of own heals through".
@@ -1828,8 +1826,7 @@ den Getroffenen kamen je 1 bis 2 % an, gemessen rund 98 % weniger. Die Einzelhei
 in Windurst); die Flächenheilung zählte sie mit, weil das Mittel der vier Schwächsten bei drei Mitgliedern auf 10 % unter
 jeder Schwelle liegt.
 
-**Bilanz im Kampf.** Besser, sobald die Regel den Status erkennt – „Heilung -“ (2852) aus dem Befund erkennt sie nicht
-(*Welche Status*, offen mit Preis): Nach der ersten Flächenheilung zählen die Träger mit ihrem schließbaren Defizit –
+**Bilanz im Kampf.** Besser: Nach der ersten Flächenheilung zählen die Träger mit ihrem schließbaren Defizit –
 bei 2 % Durchlass fast keins –, und die weiteren Flächenheilungen entfallen – im Befund bis zu drei GCDs nach der
 messenden ersten, die in Schaden gehen, und Assise; MP bleibt. Bei einer schwachen Senkung (Durchlass 80 %) zählt ein
 Träger auf 30 % wie einer auf 44 %: Die Flächenheilung kommt etwas seltener für ihn allein, seine Einzelheilung
@@ -1845,9 +1842,8 @@ Durchlass von 80 % ist Heilung, die er braucht); nichts ändern (die Flächenhei
 vier GCDs und Assise, bei denen 1 bis 2 % ankamen).
 
 **Falsifikation:** Kein Defekt – widerlegt durch die vier GCDs und Assise in Windurst. Option falsch – die stärkste
-Gegenposition ist das Kritrauschen einer Flächenheilung (ein kritischer Treffer je Ziel). Der Bezug auf die kleinste
-Menge ohne Status lässt es nur nach oben wirken, solange ein Bezugsmitglied nicht kritisch getroffen ist; mit einem
-einzigen hält die Gegenposition (*Messung*, offen mit Preis). Bei 98 % Senkung ist es bedeutungslos. Ausgeliefert, und
+Gegenposition ist das Kritrauschen einer Flächenheilung (ein kritischer Treffer je Ziel). Sie hält nicht: Die Messung
+vergleicht nur Gleiches (*Messung*). Bei 98 % Senkung ist es bedeutungslos. Ausgeliefert, und
 nichts ändert sich – liefern die Spieldaten nur die gewirkte Menge, sinkt bei vollen Mitgliedern ohne Status der Nenner,
 und der Durchlass wird überschätzt (sichere Richtung, es heilt wie ohne die Regel); bei einem fast vollen Träger sinkt
 der Zähler, und er wird unterschätzt (unsichere Richtung, *Messung*). Melden sie eine überheilte Menge als ganze
