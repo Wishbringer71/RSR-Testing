@@ -830,4 +830,51 @@ public static partial class ObjectHelper
 		return holder.OwnerId is not 0 and not 0xE0000000
 			&& Svc.Objects.SearchById(holder.OwnerId) is IPlayerCharacter owner && !owner.IsParty();
 	}
+
+	private static readonly HashSet<uint> _tracedNpcJobs = [];
+	private static uint _tracedNpcJobsIn;
+
+	/// <summary>
+	/// The job of a character: the one the character carries, and for a party NPC that carries none the one the client's
+	/// party list names. Without it a Duty Support tank would count as no tank, and every announced tankbuster would open
+	/// the damage dealers' own defence (concept 13, "Tankbuster und die Einzelabwehr der Schadensausteiler", A1380).
+	/// </summary>
+	internal static unsafe byte JobInParty(this IBattleChara battleChara)
+	{
+		var own = (byte)battleChara.ClassJob.RowId;
+		if (own != 0 || battleChara.GetBattleNPCSubKind() != BattleNpcSubKind.NpcPartyMember)
+		{
+			return own;
+		}
+
+		var list = FFXIVClientStructs.FFXIV.Client.UI.Info.InfoProxyPartyMember.Instance();
+		if (list == null || list->CharData == null)
+		{
+			return own;
+		}
+
+		// The list keeps an NPC under its entity id where a player stands with his content id.
+		foreach (ref readonly var entry in list->CharDataSpan)
+		{
+			if (entry.ContentId != battleChara.EntityId || entry.Job == 0)
+			{
+				continue;
+			}
+
+			if (_tracedNpcJobsIn != DataCenter.TerritoryID)
+			{
+				_tracedNpcJobs.Clear();
+				_tracedNpcJobsIn = DataCenter.TerritoryID;
+			}
+
+			if (_tracedNpcJobs.Add(battleChara.EntityId))
+			{
+				DefenseTrace.Line($"party NPC {battleChara.Name.TextValue}: role read from the party list, job {entry.Job}");
+			}
+
+			return entry.Job;
+		}
+
+		return own;
+	}
 }

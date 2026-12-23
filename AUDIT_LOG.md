@@ -41428,6 +41428,12 @@ Legt ein Boss mit dem Tankbuster eine Resistenzsenkung statt einer Verwundbarkei
 - *Preis:* Trifft der nächste Tankbuster mit einer anderen Art, wechselt RSR einmal zu oft.
 - *Prüfgrad:* Code und Compile; in seinen Mitschnitten kommt kein solcher Tankbuster vor, im Spiel nicht beobachtet.
 
+Ob ein Tank des Duty Support als Tank erkannt wird, hing daran, dass die Figur ihren Job selbst trägt. Trägt sie keinen, galt die Gruppe als ohne Tank, und jeder angesagte Tankbuster mit fremder Maske öffnete die Einzelabwehr der Schadensausteiler.
+- *Gemessen:* In 30 Mitschnitten tragen verbündete NPCs in Geschichtsinhalten ihren Job an der Figur; ein Duty Support kommt darin nicht vor.
+- *Gebaut:* Nennt die Figur keinen Job, liest RSR ihn aus der Gruppenliste des Clients. Trägt sie ihn, ändert sich nichts.
+- *Messmittel:* `DefenseTrace.log`, Zeile „party NPC … role read from the party list“.
+- *Prüfgrad:* Strukturen am Quelltext von FFXIVClientStructs gelesen, Compile; dass die Liste einen NPC unter seiner Figuren-Id führt, belegt nur der Quelltext eines anderen Rotationswerkzeugs. Im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

@@ -401,11 +401,19 @@ des Eintrags nennt die Getroffenen, Bit 0 ist immer der Spieler (`PartyState.Pla
 `Hints.PredictedDamagePlayers`; die Liste ist nach Zeitpunkt sortiert, BossModReborn-Quelle 29.09.2026). Gehört die
 Maske zu einem anderen Ereignis, gilt eine Näherung: Getroffen ist er, wenn in der Gruppe kein lebender Tank ist. Allein
 diese Näherung öffnete Radiant Aegis für einen Tankbuster auf einem Tank, den RSR nicht als Gruppenmitglied zählte — ein
-Duty-Support-Tank bei ausgeschaltetem „Heal and raise party NPCs". Ob RSR Duty-Support-Tanks über ihren `ClassJob`
-überhaupt als Tank erkennt, ist unbelegt (TODO,
-„Einzelabwehr der Schadensausteiler: Duty-Support-Tank als Tank erkannt?“); WrathCombo liest den Job solcher NPCs aus
-`InfoProxyPartyMember` (FFXIVClientStructs) statt aus `ClassJob`, ein Hinweis, keine Spielquelle. Mit lesbarer Maske
-hängt die Entscheidung nicht daran, ohne sie schon.
+Duty-Support-Tank bei ausgeschaltetem „Heal and raise party NPCs". Die Rolle eines NPC in der
+Gruppe liest RSR aus zwei Quellen (A1380): zuerst aus dem Job, den die Figur selbst trägt (`ClassJob`), und wo sie keinen
+nennt, aus der Gruppenliste des Clients (`InfoProxyPartyMember`, FFXIVClientStructs 0db4247b, 08.12.2026), Zeile mit der
+Id der Figur.
+- *Im Kampf:* Wird der Tank im Duty Support nicht erkannt, gilt die Gruppe als ohne Tank. Dann öffnet jeder angesagte
+  Tankbuster mit fremder Maske die Einzelabwehr der Schadensausteiler, und Radiant Aegis fehlt beim nächsten Raidwide.
+  Ein Heiler heilt ihn außerdem nach den Schwellen eines Schadensausteilers.
+- *Belegt:* In 30 Mitschnitten tragen verbündete NPCs in Soloinstanzen und Geschichtsinhalten ihren Job an der Figur
+  (Jullus, Alisaie, Soldaten; das Feld der Mitschnitte). Ein Duty Support kommt darin nicht vor; ob dessen Figuren ihn
+  tragen, bleibt unbelegt. Zwei andere Rotationswerkzeuge lesen für sie die Gruppenliste, ein Hinweis, keine Spielquelle.
+- *Warum beide:* Trägt die Figur den Job, ändert sich nichts. Trägt sie ihn nicht, entscheidet die Liste. Findet sich dort
+  keine Zeile mit ihrer Id, bleibt sie ohne Rolle, wie ohne diese Regel.
+- *Messmittel:* `DefenseTrace.log` schreibt „party NPC … role read from the party list“ einmal je Figur und Gebiet.
 
 **Selbstschutz in jedem Abwehrpfad, zentral (A233):** Eine Aktion, die nur den Spieler schützt, fällt in der Flächen-
 und in der Einzelabwehr nur, wenn der Treffer, der den Pfad geöffnet hat, ihn erreicht. „Nur den Spieler" liest

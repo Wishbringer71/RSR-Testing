@@ -612,15 +612,6 @@ Ort: `.github/scripts/audit/smn_phase_potency.py` (`PRIMAL_BLOCKS`, Webplätze o
 Nächster Schritt: Modell gegen das Konzept berichtigen, mit Selbsttest; dann Code.
 Konzept 12, „Was eine Phase wert ist“.
 
-### Einzelabwehr der Schadensausteiler: Duty-Support-Tank als Tank erkannt? · N
-
-Ob RSR einen Duty-Support-Tank über `ClassJob` als Tank erkennt, ist unbelegt. Wird er nicht erkannt und gehört die
-Maske von BossModReborn zu einem anderen Ereignis, gilt die Gruppe als ohne Tank, und jeder angekündigte Tankbuster
-öffnet die Einzelabwehr der Schadensausteiler, etwa Radiant Aegis, die beim nächsten Raidwide fehlt. Ort:
-Rollenerkennung der Gruppenmitglieder; Näherung „kein lebender Tank“ in `SingleHitReachesPlayer`. Nächster Schritt: am
-Code und an FFXIVClientStructs (`InfoProxyPartyMember`) prüfen. Konzept 13,
-„Tankbuster und die Einzelabwehr der Schadensausteiler“.
-
 ### Blickrichtung beim Ablauf: No-Casting-Fall (b) und Zwangsmarsch-Halten abgleichen · N
 
 Unter Glossomorph, Flesh Forward und Back und Directed Grotesquerie geht die Wirkung beim Ablauf in die Blickrichtung

@@ -295,7 +295,7 @@ public static class TargetFilter
 			return false;
 		}
 
-		var jobId = (byte)battleChara.ClassJob.RowId;
+		var jobId = battleChara.JobInParty();
 		for (var i = 0; i < validJobs.Length; i++)
 		{
 			if ((byte)(uint)validJobs[i] == jobId)
@@ -315,7 +315,7 @@ public static class TargetFilter
 
 		if (ECommons.GameHelpers.Player.Object is IBattleChara b && validJobs != null)
 		{
-			return validJobs.TryGetValue((byte)b.ClassJob.RowId, out _);
+			return validJobs.TryGetValue(b.JobInParty(), out _);
 		}
 		return false;
 	}
@@ -324,7 +324,7 @@ public static class TargetFilter
 	{
 		if (battleChara is IBattleChara b && validJobs != null)
 		{
-			return validJobs.TryGetValue((byte)b.ClassJob.RowId, out _);
+			return validJobs.TryGetValue(b.JobInParty(), out _);
 		}
 		return false;
 	}
