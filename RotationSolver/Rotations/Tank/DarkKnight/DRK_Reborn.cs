@@ -116,7 +116,7 @@ public sealed partial class DRK_Reborn : DarkKnightRotation
 
 		if (OpenerActionUsage == OpenerActionStrategy.Shadowstride)
 		{
-			if (remainTime <= 1f && ShadowstridePvE.CanUse(out act))
+			if (PullDash(remainTime, ShadowstridePvE, HardSlashPvE, out act))
 			{
 				return act;
 			}

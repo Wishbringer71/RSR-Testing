@@ -265,7 +265,7 @@ public sealed class BRD_Reborn : BardRotation
 							return true;
 						}
 					}
-					else if (Song == Song.ArmysPaeon && SongEndAfterGCD(2) && TheWanderersMinuetPvE.Cooldown.IsCoolingDown)
+					else if (Song == Song.ArmysPaeon && TheWanderersMinuetPvE.Cooldown.IsCoolingDown)
 					{
 						if (!IsLastAbility(ActionID.ArmysPaeonPvE) && !IsLastAbility(ActionID.TheWanderersMinuetPvE))
 						{

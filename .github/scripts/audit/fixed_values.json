@@ -3519,6 +3519,18 @@
    "status": "exception",
    "loop": "A1294",
    "reason": "Upstream's figure, moved with its line: half the 30 s recast of Danger Zone, so that waiting for No Mercy (60 s) never costs one of its two uses."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/EncounterImmunity.cs",
+   "code": "return Service.Config.ColossusRubricatusImmune && DataCenter.TerritoryID == 1174 && target.NameId == 7887 && target.CastActionId == 14574;",
+   "values": [
+    "1174",
+    "7887",
+    "14574"
+   ],
+   "status": "exception",
+   "loop": "A1295",
+   "reason": "Identities of the Ghimlyt Dark: its territory, the Schola colossus rubricatus (BNpcName) and Self-detonate (Action), each read from its sheet through xivapi v2 on 23.12.2026; no tunables."
   }
  ]
 }

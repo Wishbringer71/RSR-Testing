@@ -254,7 +254,7 @@ internal static class EncounterImmunity
 
 	private static bool IsColossusRubricatusImmune(IBattleChara target)
 	{
-		return Service.Config.ColossusRubricatusImmune && DataCenter.TerritoryID == 1174 && target.NameId == 9511 && target.CastActionId == 14574;
+		return Service.Config.ColossusRubricatusImmune && DataCenter.TerritoryID == 1174 && target.NameId == 7887 && target.CastActionId == 14574;
 	}
 
 	private static bool IsDrakeImmune(IBattleChara target)

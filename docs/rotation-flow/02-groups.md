@@ -293,7 +293,11 @@ Ein Ansturm mit Ladungen geht bei jedem Tank im Kampf als Schaden nur hinter ein
 eingeschaltet nur gegen einen Boss (`IsBossFromIcon`, `IsBossFromTTK`); ohne sie bleibt er der Bewegung
 (`MoveForwardAbility`). Betroffen sind Intervene (Paladin, „Use Intervene for damage in combat“) und Onslaught (Krieger,
 „Use both stacks of Onslaught during burst while standing still“ und „… when its about to overcap …“); Trajectory
-(Revolverklinge) und Shadowstride (Dunkelritter) nutzen die Rotationen nur zur Bewegung.
+(Revolverklinge) und Shadowstride (Dunkelritter) nutzen die Rotationen nur zur Bewegung. Zum Pull springt der
+Dunkelritter nur, wenn der Spieler „Use Shadowstride“ als „Opener action“ wählt (ab Werk Unmend): in der letzten halben
+Sekunde des Countdowns und nur auf ein Ziel außerhalb der Nahkampfreichweite (A1295). Grund: Eine ganze Sekunde vorher
+stünde der Boss schon vor dem Ende des Countdowns im Kampf, bevor die Zauber der Gruppe unterwegs sind; und in
+Reichweite kostete der Sprung eine Ladung und brächte nichts, weil er keinen Schaden macht.
 - *Grund* (seine Vorgabe, 20.11.2026, A954):
   „warum werden bei tanks auch die anstürmeffekte im nahkampf als angriff genutzt? … gerade bei wall to wall pulls rennt doch der tank zur nächsten gruppe und nutzt dafür das heranspringen. das ist durch den verbrauch im kampf weg … wenn überhaupt, dann solche nutzungen im kampf als option, aber eben nicht per default an.“
   Seine Präzisierung desselben Tages:
@@ -645,7 +649,11 @@ Bewegungsmodul“). Seine Vorgabe dazu: minimale Bewegung in die richtige Stellu
       Kazematoi (er gibt 2, die Leiste fasst 5; Konzept 01, NIN, „Armor Crush nur bei höchstens 3 Kazematoi“); die
       Stellung wählt nur dazwischen.
     - Frei nach Stellung sind Gekko und Kasha sowie Hunter's Coil und Swiftskin's Coil: Beide fallen ohnehin, die
-      Reihenfolge kostet nichts.
+      Reihenfolge kostet nichts. Es zählt die Seite, auf der er steht, wenn der GCD fällt, nicht die, auf der er zu
+      Beginn des GCD stand (A1295): Zwingt ihn eine Mechanik auf die andere Seite, wählt die Viper den Coil dieser
+      Seite. Die gemerkte Wahl gilt nur, solange er auf keiner der beiden steht, etwa vor dem Gegner; dort hält sie die
+      angesagte Seite ruhig, zu der er unterwegs ist. *Preis:* An der Grenze der Seiten wechselt die Ansage mit jedem
+      Schritt; verlangt ist dabei immer die Seite, auf der er gerade steht, es bewegt ihn also nichts.
     - Die Rotationen halten diesen Rang (am Code bestimmt 19.12.2026). Der Schnitter wirkt mit einer der beiden
       Verstärkungen die verstärkte Aktion, gleich wo er steht, und wählt nach Stellung nur mit beiden oder keiner
       (`RPR_Reborn`, Gibbet und Gallows wie ihre Executioner-Fassungen). Die Viper wählt den Abschluss nach dem Gift und

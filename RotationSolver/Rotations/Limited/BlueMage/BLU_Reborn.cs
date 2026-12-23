@@ -1031,17 +1031,17 @@ public sealed class BLU_Reborn : BlueMageRotation
 			return true;
 		}
 
+		if (AngelsSnackPvE.CanUse(out act, skipStatusProvideCheck: !IsHealer))
+		{
+			return true;
+		}
+
 		if (StotramPvE_23416.CanUse(out act))
 		{
 			return true;
 		}
 
 		if (ExuviationPvE.CanUse(out act))
-		{
-			return true;
-		}
-
-		if (AngelsSnackPvE.CanUse(out act, skipStatusProvideCheck: !IsHealer))
 		{
 			return true;
 		}

@@ -2048,7 +2048,10 @@ nicht als unverwundbar, solange er nur aus der eingebauten Liste kommt (`StatusH
 der Spieler selbst einträgt, zählt RSR wie eingetragen. Der Gegner nimmt Schaden – sonst bräuchte er keinen Rückwurf –,
 und wer ihn schlägt, bekommt ihn zurück: Das beantwortet die Stachelregel mit ihrer Einstellung. Die Liste bleibt
 editierbar. Der Sahagin piece mit Paralyzing Spikes bleibt unabhängig davon gesperrt, solange Ymir lebt und die
-Einstellung „Crucible of the Unbroken - Ymir logic" an ist (`EncounterImmunity`). *Verworfen:* die drei Ids aus der
+Einstellung „Crucible of the Unbroken - Ymir logic" an ist (`EncounterImmunity`). Dieselbe Klasse sperrt in the Ghimlyt
+Dark den Schola colossus rubricatus (BNpcName 7887, xivapi v2, 23.12.2026; A1295), während er Self-detonate (14574, 35 s)
+wirkt: Ein Verbündeter vernichtet ihn dann mit einem Limit Break, jeder Angriff der Gruppe auf ihn ist verloren (zwei
+Guides, nur als Zusammenfassung der Suche gelesen). *Verworfen* für die Stachelregel: die drei Ids aus der
 eingebauten Liste streichen – Upstream kann den nächsten Stachelzustand dort eintragen, und jede Streichung ist eine
 Fork-Zeile in Upstreams Datei; die Unverwundbarkeit vor der Stachelprüfung belassen und nur die Reihenfolge tauschen –
 ein wirklich unverwundbarer Gegner mit Stacheln käme in die Stachelliste, und das Bannen träfe ein Ziel ohne Schaden.

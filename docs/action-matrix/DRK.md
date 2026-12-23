@@ -118,7 +118,6 @@ direkt: 41 · ungenutzt: 1 · über andere Aktion: 1
 | Salt and Darkness | StatusNeed SaltedEarth | Status SaltedEarth |
 | Shadow Wall | Regel prüft | Shadowed Vigil |
 | Shadowed Vigil | Regel prüft | Shadow Wall |
-| Shadowstride | Regel sperrt vorher | Provoke |
 | Souleater | ComboIds | Syphon Strike |
 | Stalwart Soul | ComboIds | Unleash |
 | Syphon Strike | ComboIds | Hard Slash |

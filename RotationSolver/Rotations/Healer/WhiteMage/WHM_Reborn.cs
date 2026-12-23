@@ -404,7 +404,8 @@ public sealed partial class WHM_Reborn : WhiteMageRotation
 			return base.HealSingleAbility(nextGCD, out act);
 		}
 
-		if (AsylumSingle && !IsMoving && AsylumPvE.CanUse(out act))
+		if (AsylumSingle && IsMoving && AsylumPvE.CanUse(out act)
+			&& DamageAreaSettled(AsylumPvE.Target.Position, AsylumPvE.Info.EffectRange))
 		{
 			return true;
 		}

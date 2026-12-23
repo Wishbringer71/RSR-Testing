@@ -671,19 +671,6 @@ public sealed partial class VPR_Reborn : ViperRotation
 					return true;
 				}
 
-				// Honor a previously locked choice so the predicted positional doesn't change while repositioning.
-				if (_coilChoice == 1 && canHunterCoil)
-				{
-					act = hunterCoilAct;
-					return true;
-				}
-
-				if (_coilChoice == 2 && canSwiftCoil)
-				{
-					act = swiftCoilAct;
-					return true;
-				}
-
 				if (canHunterCoil && HuntersCoilPvE.Target.Target != null && CanHitPositional(EnemyPositional.Flank, HuntersCoilPvE.Target.Target))
 				{
 					_coilChoice = 1;
@@ -694,6 +681,19 @@ public sealed partial class VPR_Reborn : ViperRotation
 				if (canSwiftCoil && SwiftskinsCoilPvE.Target.Target != null && CanHitPositional(EnemyPositional.Rear, SwiftskinsCoilPvE.Target.Target))
 				{
 					_coilChoice = 2;
+					act = swiftCoilAct;
+					return true;
+				}
+
+				// On neither side the last choice stands, so the announced positional doesn't change on the way there (A1295).
+				if (_coilChoice == 1 && canHunterCoil)
+				{
+					act = hunterCoilAct;
+					return true;
+				}
+
+				if (_coilChoice == 2 && canSwiftCoil)
+				{
 					act = swiftCoilAct;
 					return true;
 				}
@@ -739,19 +739,6 @@ public sealed partial class VPR_Reborn : ViperRotation
 			{
 				if (!IsHunter && !IsSwift)
 				{
-					// Honor a previously locked choice so the predicted positional doesn't change while repositioning.
-					if (_coilChoice == 1 && canHunterCoil)
-					{
-						act = hunterCoilAct;
-						return true;
-					}
-
-					if (_coilChoice == 2 && canSwiftCoil)
-					{
-						act = swiftCoilAct;
-						return true;
-					}
-
 					if (canHunterCoil && HuntersCoilPvE.Target.Target != null && CanHitPositional(EnemyPositional.Flank, HuntersCoilPvE.Target.Target))
 					{
 						_coilChoice = 1;
@@ -762,6 +749,19 @@ public sealed partial class VPR_Reborn : ViperRotation
 					if (canSwiftCoil && SwiftskinsCoilPvE.Target.Target != null && CanHitPositional(EnemyPositional.Rear, SwiftskinsCoilPvE.Target.Target))
 					{
 						_coilChoice = 2;
+						act = swiftCoilAct;
+						return true;
+					}
+
+					// On neither side the last choice stands, so the announced positional doesn't change on the way there (A1295).
+					if (_coilChoice == 1 && canHunterCoil)
+					{
+						act = hunterCoilAct;
+						return true;
+					}
+
+					if (_coilChoice == 2 && canSwiftCoil)
+					{
 						act = swiftCoilAct;
 						return true;
 					}

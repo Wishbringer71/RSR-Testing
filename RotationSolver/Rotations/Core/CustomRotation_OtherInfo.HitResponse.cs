@@ -282,7 +282,17 @@ public partial class CustomRotation
 	protected static bool PullGapCloser(float remainTime, IBaseAction dash, IBaseAction reach, out IAction? act)
 	{
 		act = null;
-		if (!Service.Config.PullGapCloser || remainTime > PullDashLead
+		return Service.Config.PullGapCloser && PullDash(remainTime, dash, reach, out act);
+	}
+
+	/// <summary>
+	/// The dash of <see cref="PullGapCloser"/> without its setting, for a rotation whose own opener option asks for it
+	/// (concept 02, "Ansturm der Tanks im Kampf", A1295).
+	/// </summary>
+	private protected static bool PullDash(float remainTime, IBaseAction dash, IBaseAction reach, out IAction? act)
+	{
+		act = null;
+		if (remainTime > PullDashLead
 			|| Svc.Targets.Target is not IBattleChara target || !target.IsHostile()
 			|| target.DistanceToPlayer() <= reach.Info.Range)
 		{

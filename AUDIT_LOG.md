@@ -40312,6 +40312,25 @@ Schaden einstecken muss. Konzept 21, K8, *Stärkung nur, wo sie wirkt* (Z63); Ko
   außer in den ersten 7,5 s eines Kampfes. Eines Schwarzmagiers mit zwei Gegnern, die mehr als 5 Yalm auseinander stehen
   und länger als 20 s leben: beide tragen seinen Blitz. Widerlegt, wenn nicht.
 
+### A1295 · Neubewertung der Upstream-Commits, vierter Teil: sechs Funde in einzelnen Rotationen (23.12.2026)
+- *Anlass:* Funde von Hilfsagenten zu Upstream-Commits; jeder am Code und am Spielblatt nachgeprüft.
+- *The Ghimlyt Dark:* Die Sperre „Colossus Rubricatus logic“ fragte die NameId 9511 (spectral berserker, ein Wesen aus
+  Bozja); der Schola colossus rubricatus ist 7887. Seit Bestehen der Einstellung griff sie nie, und RSR schlug weiter auf
+  einen Gegner, den ein Verbündeter per Limit Break vernichtet. Self-detonate 14574 am Blatt bestätigt.
+- *Blaumagier:* Engelspeise (400 Potenz, als Heiler dazu Regen) stand hinter Stotram und Exuviation; als Heiler fiel sie als
+  Heilung nie, ohne Mimikry erst nach einer Heilung mit 50 Potenz. Jetzt davor.
+- *Barde:* In einer Folge mit Mage's Ballad nach Army's Paeon übersteuerte eine zweite Bedingung die eingestellte Zeit.
+- *Weißmagier:* „Use Asylum as soon as a single player heal … while moving“ wirkte nur im Stehen; der Text bindet. Jetzt
+  im Laufen, und nur, wo die Gegner stehen bleiben.
+- *Dunkelritter:* „Use Shadowstride“ als Opener sprang 1 s vor dem Pull, auch aus der Nahkampfreichweite. Jetzt wie bei den
+  Nahkämpfern in der letzten halben Sekunde und nur auf ein entferntes Ziel.
+- *Viper:* Die gemerkte Wahl des Coils galt weiter, wenn der Spieler die Seite wechselte, und kostete die 60 Potenz der
+  Stellung. Jetzt zählt die Seite, auf der er steht. Der Vorschlag einer Hysterese für Gekko und Kasha ist verworfen: Der
+  Samurai wählt je Frame nach der Seite, auf der er steht, und trifft damit immer.
+- Konzept 01, „BLU“; 02, „Ansturm der Tanks im Kampf“ und „Positionals“; 03, Stachelregel; 14, Tabellen WHM und BRD.
+- *Prüfgrad:* Compile, Prüfskripte, Spielblätter; im Spiel nicht beobachtet.
+- *Vorhersage:* ACT-Mitschnitt aus the Ghimlyt Dark: keine Aktion des Spielers auf den Colossus, während er 14574 wirkt.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

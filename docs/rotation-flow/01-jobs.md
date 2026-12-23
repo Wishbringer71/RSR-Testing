@@ -1911,6 +1911,12 @@ zu seinem Profil. Namen: deutsch nach den Spielblättern (xivapi, `language=de`,
     Abklingzeiten, Rückstoß und Schaden über Zeit im Fenster“.
   - Einschüchtern; Schlechter Atem als Minderung; Mjam Mjam Matschkuchen und Großes Reinemachen zur Erhaltung.
 - *Heiler:* Vitakupo, Weißer Wind, Engelspeise, Stotram (Heilung), Gobhaut, Exuviation (reinigt).
+  - *Gruppenheilung, Reihenfolge* (A1295): Weißer Wind, Engelspeise, Stotram, Exuviation. Engelspeise heilt 400 und als
+    Heiler dazu 200 je Tick über 15 s (Wirktext 23272), Stotram und Exuviation je 300, Exuviation ohne Heiler-Mimikry
+    nur 50. Stotram ist als Heiler immer bereit; stünde es vorn, fiele die Engelspeise als Heilung nie. Ohne Mimikry
+    brächte Exuviation vor der Engelspeise ein Achtel der Heilung für denselben GCD. *Preis:* Die Engelspeise sperrt
+    Matra-Magie und Drachenkraft 120 s; bei Bedarf der Gruppe geht die Heilung vor Schaden (Spielweise des
+    Auftraggebers).
 - *Bewusst nicht:*
   - Swiftcast im Fenster: Er bleibt für Engelsflüstern (18317, 10 s Wirkzeit) bereit, wie bei jedem Job, der
     wiederbelebt (Spielweise des Auftraggebers; Ausnahme: Der Spieler schaltet „Raise with Swiftcast or Dualcast“ aus).
