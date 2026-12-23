@@ -65,6 +65,7 @@ Startwerte (ohne sie fällt RSR nach dem Laden ganz aus). „Unbelegt“ heißt:
 | K16 | Meine Ableitung aus K6 und K7 (seine Meldung vom 22.12.2026) | Ein verweigertes Schreiben einer Datei wirft nicht: Es wird wiederholt, die Fenster bleiben, das Entladen läuft zu Ende | „Schreiben von Dateien: verweigert ist kein Fehler“ | A1233 | Vorhersagen „save-refused-without-exception“, „save-refused-ends“ |
 | K17 | Meine Ableitung aus Upstreams neuer Ablage (7.5.8.29) | Kein Start mit lauter Voreinstellungen, weil einer Einstellung der Bereich fehlt; keine Übernahme verliert einen Wert | „Schreiben von Dateien: verweigert ist kein Fehler“, „Jede Einstellung braucht einen Bereich“ | A1289 | `settingscheck` mit Selbsttest, in Gate und CI |
 | K18 | Meine Ableitung: Das Testprogramm der gelernten Tabellen baute zweimal unbemerkt nicht (A878, A1289) | Was der Kampf lehrt, übersteht Speichern, Laden und Spielversionen, geprüft am Code jedes Pushs | Konzept 13, „Stufe 1: Speicher, Übernahme, Sicherung“ | A1289 | `revision_harness` im Gate |
+| K19 | Seine Vorgabe (28.10., 17.11. und 23.12.2026) | Jede gemergte Upstream-Änderung ist danach bewertet, ob sie besser ist, welche Synergie sie bringt und was sie am Konzept verbessert | „Bewertung jeder Upstream-Änderung“ | A1290 | `check_upstream_reviews.py` mit Selbsttest, in Gate und CI |
 
 **Tragende Annahmen**, je mit dem, was geschieht, wenn sie nicht stimmt, und dem Lauf, der sie prüft:
 - *Dalamud fängt eine Ausnahme aus einem Detour nicht ab:* Der Detour wird direkt als Funktionszeiger aufgerufen; belegt
@@ -1050,6 +1051,34 @@ Fehlbilder folgten:
 Am alten Stand schlagen beide Fälle fehl.
 
 *Erkennung des Abschnitts:* Die Anforderungen eines Konzepts sind jede Tabellenzeile unter einer Überschrift, die „Anforderungen“ nennt (`## Anforderungen und tragende Annahmen`, `## PvP: Anforderungen …`), oder unter einer Zeile, die hervorgehoben damit beginnt (`*Anforderungen:*`, `**Anforderungen …**`), je bis zur Leerzeile nach der Tabelle. Ein Fließtext, der das Wort nur nennt, beginnt keinen Abschnitt. Grund: Erkennt der Hook eine der beiden Formen nicht, gilt ein Konzept mit Anforderungen als eines ohne, und seine eine Runde wird abgewiesen (A1190). Der Selbsttest hält beide Formen und den Fließtext als Fälle.
+
+### Bewertung jeder Upstream-Änderung
+
+*Regel:* Jede Upstream-Änderung wird danach beurteilt, ob sie besser ist als der Weg des Forks, was beide zusammen
+ergeben und was sie am eigenen Konzept verbessert; dass sie nicht stört, ist keine Bewertung (seine Vorgabe, 28.10. und
+17.11.2026, erneut 23.12.2026). Das gilt für Kampfregeln, Oberfläche und Übersetzungen gleich.
+*Ursache der Verstöße:* Die Vorgabe stand als Text im Skill. Ein Abgleich, der nur Konflikte, Kompilierbarkeit und
+Störungen prüft, endet mit denselben grünen Prüfungen wie einer, der den Gewinn sucht, und die Bewertung im Archiv nennt
+nur, was auffiel. Beispiel: `de.json` war als ganz englisch erkannt; behoben wurde nur, dass sie Fork-Texte verdeckte,
+nicht dass die Oberfläche ohne Übersetzung blieb.
+*Umsetzung:* `upstream_reviews.json` führt je gemergtem Upstream-Commit die Bewertung, geteilt in Teile mit ihren Dateien.
+Jeder Teil beantwortet: was Upstream erreichen will, was der Fork dazu hat, worin Upstreams Weg besser ist, welche
+Synergie entsteht, das stärkste Argument für Upstreams Weg, die gelesenen Konzeptabschnitte und das Ergebnis mit Archiv-
+oder TODO-Eintrag. `check_upstream_reviews.py` sperrt im Gate und in der CI einen Branch, der einen Commit ohne Eintrag,
+eine geänderte Datei ohne Teil, ein bloßes „keine“, eine kopierte Antwort oder einen toten Verweis trägt.
+*Optionen:* (0) Textregel: zweimal gebrochen. (1) Ein Hinweis beim Merge: wieder Text, der nichts anhält. (2) Ein
+Pflichtabschnitt im Archiv: prüfbar nur je Sync, eine übersehene Änderung fällt nicht auf. (3) Ein unabhängiger Prüfer je
+Sync: Sein Urteil ist eine Behauptung, und er sähe nicht, was fehlt. (4) Gewählt: das Register, weil es die
+Vollständigkeit aus der Versionsgeschichte misst und die Gegenfrage je Änderung erzwingt.
+*Falsifikation:* Kein Defekt? Widerlegt an den Übersetzungen und daran, dass viele Upstream-Commits im Archiv nie
+vorkommen. Option falsch, weil eine Antwort falsch oder oberflächlich sein kann? Das bleibt: Ob sie stimmt, prüft kein
+Skript; sichtbar wird, dass sie dasteht, woran sie gemessen ist und was dagegen spricht. Ausgeliefert, und nichts ändert
+sich? Ein Eintrag „Fork bleibt“ für alles bestünde die Prüfung; dagegen stehen die Pflicht zum stärksten Gegenargument und
+das Verbot gleicher Sätze.
+*Rückstand:* Commits aus der Zeit vor dem Register bestehen nur, solange `TODO.md` ihre Neubewertung nennt; ein neuer
+Commit kommt nie in den Rückstand.
+*Preis:* Arbeit je Upstream-Commit vor dem Push des Arbeits-Branch. `main` ist ausgenommen, weil es Upstream erst
+aufnimmt; die Bewertung entsteht im Arbeits-Branch.
 
 ### Kosten der CI
 

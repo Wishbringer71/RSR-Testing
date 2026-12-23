@@ -26,6 +26,10 @@ konzeptverbesserungen durchgehen, audit, codereview. dann wieder todo abarbeiten
 der Beastmaster-Vorrang, dann jeder übrige Punkt dieser Liste, dann die Konzepte auf Verbesserungen, ein Audit und ein
 Code-Review; was diese finden, kommt wieder hierher und in dieselbe Reihenfolge, jeder Schritt im vollständigen Loop.
 
+Vor den übrigen Punkten (sein Auftrag, 23.12.2026): „Wenn du die nicht beachtet hast, hast du alle vergangenen
+Änderungen im upstream neu zu bewerten. Im vollen Loop“ – „Upstream-Änderungen seit Beginn des Forks neu bewerten“ und
+„Oberfläche: Übersetzungen fehlen“.
+
 Aus den Aufträgen vom 16. und 19.12.2026 offen: zuletzt „Konzept 20, D3: „steht im Code“ lässt die Richtung der Prüfung offen“ (ohne
 Wirkung im Kampf).
 
@@ -364,6 +368,18 @@ Nächster Schritt: Loop je Sperre über alle Inhalte (Wirkung einer zu frühen u
 Konzept 03, „Die korrigierte Restzeit der Gruppe“.
 
 ## Offene Arbeit
+
+### Upstream-Änderungen seit Beginn des Forks neu bewerten · N, R
+Jeder gemergte Upstream-Commit im vollen Loop: Ist er besser als der Weg des Forks, welche Synergie, was am Konzept?
+Eintrag je Commit in `upstream_reviews.json`; `check_upstream_reviews.py --open` nennt die offenen. *Schritt:* vom ältesten
+an; was einen Gewinn bringt, wird im selben Zug gebaut oder eigener Eintrag hier. *Konzept:* 24, „Bewertung jeder
+Upstream-Änderung“.
+
+### Oberfläche: Übersetzungen fehlen · N
+Deutsch, Französisch, Japanisch, Koreanisch und traditionelles Chinesisch zeigen nur Englisch; die neuen und geänderten
+Texte des Forks fehlen in jeder Sprache; die Optionen der Rotationen und viele Fenstertexte erfasst die Übersetzung gar
+nicht. *Schritt:* Konzept, dann Deutsch zuerst (seine Sprache), dazu Prüfung auf Vollständigkeit, Platzhalter und
+Spielnamen; danach das vereinfachte Chinesisch auf Richtigkeit. *Konzept:* 24, „Übersetzungen“.
 
 ### Dunkelritter: Edge of Shadow gibt MP erst ab der festen Schwelle 8500 frei · N
 

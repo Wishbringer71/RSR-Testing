@@ -224,6 +224,13 @@ jobs:
       - name: Check no fixed value entered without a loop
         run: python3 .github/scripts/audit/check_fixed_values.py
 
+      # A merge that compiles shows that upstream's change does not disturb, not whether it is better or what the fork can
+      # gain from it. Each merged upstream commit has that answer, per part of it, in upstream_reviews.json (concept 24).
+      - name: Check every upstream change is evaluated
+        run: |
+          python3 .github/scripts/audit/check_upstream_reviews.py --self-test
+          python3 .github/scripts/audit/check_upstream_reviews.py
+
       # A comment says what the code does and why - mechanics, measured value, condition, price -, never who wanted,
       # said or decided it (code.md, "Kommentare"; concept 24). Reads the comments of the C# code, of the scripts,
       # hooks and workflows; the attributions no pattern knows are left to the writer.

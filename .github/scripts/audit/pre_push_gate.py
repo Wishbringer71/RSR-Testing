@@ -114,7 +114,8 @@ def main(argv):
 
     steps = [[sys.executable, '.github/scripts/audit/run_ci_checks.py']]
     if any(remote_ref == 'refs/heads/main' for _, _, remote_ref, _ in found):
-        steps[0] += ['--skip', 'check_release_note']
+        # main takes upstream in first; its evaluation is written in the working branch (concept 24).
+        steps[0] += ['--skip', 'check_release_note', '--skip', 'check_upstream_reviews']
     steps.append(['bash', '.github/scripts/cloud_build.sh'])
     steps.append(['bash', '.github/scripts/check_build_commit.sh'])
     steps.append(['bash', '.github/tools/settingscheck/run.sh'])

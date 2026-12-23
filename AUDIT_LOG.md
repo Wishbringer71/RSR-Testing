@@ -40207,6 +40207,19 @@ Schaden einstecken muss. Konzept 21, K8, *Stärkung nur, wo sie wirkt* (Z63); Ko
 - *Prüfgrad:* Compile, Prüfskripte, `settingscheck`, `revision_harness`, refscan (0 unaufgelöst); die Windows-Aufrufe und
   der erste Start im Spiel sind nicht beobachtet.
 
+### A1290 · Bewertung jeder Upstream-Änderung durchgesetzt; Neubewertung aller bisherigen begonnen (23.12.2026)
+- *Anlass:* seine Rüge und sein Auftrag vom 23.12.2026 (Wortlaut: Kommentierung, `upstream-sync`).
+- *Ursache:* Die Vorgabe vom 28.10. und 17.11.2026 stand nur als Text im Skill. Konfliktfreiheit, Build und Prüfungen
+  sind grün, ob der Gewinn gesucht wurde oder nicht. Von 105 inhaltlichen Upstream-Commits seit Beginn des Forks nennt
+  das Archiv 39 mit keinem Wort (Suche nach der Kurz-Id); wie viele der übrigen nur auf Störung geprüft sind, zeigt erst
+  die Neubewertung.
+- *Umsetzung:* `upstream_reviews.json` und `check_upstream_reviews.py` (Konzept 24, „Bewertung jeder
+  Upstream-Änderung“), in Gate und CI; Skill, Kommentierung und TODO.
+- *Rückstand:* 129 Commits ohne Merges, davon 24 Lieferungen von Übersetzungen; Grenze ist der letzte vor der Prüfung
+  gemergte Commit und steht im Skript.
+- *Nicht erfasst:* ob eine Antwort stimmt. Das bleibt Arbeit des Loops.
+- *Prüfgrad:* Selbsttest beider Seiten, Lauf am Branch.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

@@ -1,0 +1,5 @@
+{
+ "about": "One evaluation per merged upstream commit, split into units; check_upstream_reviews.py refuses a branch without it. Not whether a change disturbs, but whether it is better, what it gives together with the fork's rules, and what it changes in the fork's concept (concept 24).",
+ "backlog_title": "Upstream-Änderungen seit Beginn des Forks neu bewerten",
+ "reviews": {}
+}

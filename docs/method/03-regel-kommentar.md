@@ -261,7 +261,13 @@ auswerten: Fall A855, A856 (die Messzeile wurde umgebaut, statt die vorliegende 
   melden: A982, A1064. Inhaltliche Auswertung: seine Rüge vom 25.10.2026; jede Änderung ihr Loop: seine Frage vom 02.11.2026
   (A497); Vergleich mit dem Fork: seine Vorgabe vom 28.10.2026; Konzepte und Synergien: seine Präzisierung vom
   17.11.2026; fremde Rotationen: seine Rüge vom 30.10.2026 (Beispiel A462); Sync nach dem Auftrag: seine Vorgabe vom
-  24.10.2026. Muster der Auswertung: A371, A420; Klassenbehebung zentral: A433; Merge-Basis: A324; Referenzprüfung: A972.
+  24.10.2026. „Stört nicht“ ist keine Bewertung, Übersetzungen eingeschlossen, und Durchsetzung über das Register: seine
+  Rüge und sein Auftrag vom 23.12.2026: „Bei Änderungen im upstream geht es nicht darum, ob sie nicht stören
+  (Spontanität), sondern ob sie besser sind, ob synergien genutzt werden können, ob sich durch deren Analyse das eigene
+  Konzept verbessern könnte. Also reicht ein mechanischer Abgleich hier nie aus. Ähnlich auch bei den neuen Übersetzungen
+  im upstream. […] Das wäre synergie!“ – „Das war aber früher schon Vorgabe! Wenn du die nicht beachtet hast, hast du alle
+  vergangenen Änderungen im upstream neu zu bewerten. Im vollen Loop“ – „Und sorge dafür, dass es zukünftig eingehalten
+  wird. Im vollen Loop prüfen, wie du das sicherstellen kannst“ (A1290). Muster der Auswertung: A371, A420; Klassenbehebung zentral: A433; Merge-Basis: A324; Referenzprüfung: A972.
 - `upload-auswertung`: allgemeine Auswertung: seine Vorgabe vom 25.10.2026; Rolle statt Name: meine Ableitung (A364),
   sein Hinweis vom 17.11.2026; Prüfung vor und nach dem Log: seine Vorgabe vom 07.11.2026; FFLogs-Zugang eingetragen am
   07.11.2026. Muster: A418, A419, A456, A782, A792.

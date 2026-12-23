@@ -5,7 +5,7 @@
 ## Sachstand
 
 Spontaneität für eine anstehende Wiederbelebung fällt im Einschiebefenster, dort, wo die Ausführungsschicht eine
-Fähigkeit überhaupt durchlässt (`RaisePendingAndCastable` in `EmergencyAbility`). Der GCD-Pfad wählt Spontaneität nur als Rückfall, wenn höchstens 0,5 s des GCD übrig sind (`RaiseSpell`, Zweig `RaisePlayerBySwift`); ausgeführt wird er dann nur oberhalb des gemessenen Fensters w oder am Punkt 0 („Wechselwirkungen“ unter „Die verbleibenden Sekunden sind Bauart“).
+Fähigkeit überhaupt durchlässt (`RaisePendingAndCastable` in `EmergencyAbility`). Der GCD-Pfad wählt Spontaneität nur als Rückfall, wenn vor dem GCD keine Fähigkeit mehr passt (`RaiseSpell`, Zweig `RaisePlayerBySwift`); ausgeführt wird er am Punkt 0 („Wechselwirkungen“ unter „Die verbleibenden Sekunden sind Bauart“).
 **Im Spiel bestätigt ist der Einschub im Fähigkeitenpfad** (`AUDIT_LOG.md` A73, damals im ersten Webfenster nach dem
 GCD): Die Wiederbelebung fiel teils sofort, teils nach wenigen Sekunden, und keine andere Fähigkeit blieb aus. Der
 Zeitpunkt im späten Webfenster („Im späten Webfenster, nicht im ersten“) ist statisch und an den Mitschnitten der
@@ -102,21 +102,20 @@ Bedingungen schließen einander aus:
 
 | Stelle | Bedingung | Schicht |
 |---|---|---|
-| `CustomRotation_GCD.RaiseSpell`, Zweig `RaisePlayerBySwift` | wählt Spontaneität **nur** bei `WeaponRemain <= 0.5f` | Auswahl |
+| `CustomRotation_GCD.RaiseSpell`, Zweig `RaisePlayerBySwift` | wählt Spontaneität **nur** im Fenster vor dem GCD (`ActionHelper.AbilityClipWindow`; bei Einführung `WeaponRemain <= 0.5f`) | Auswahl |
 | `RSCommands_Actions.DoAction` | verweigert **jede** Fähigkeit im Fenster der Aktion vor dem GCD (`ActionHelper.AbilityWindowFor`; bei Einführung `0 < DefaultGCDRemain <= 0.5f`) | Ausführung |
 | `RSCommands_Actions.CanDoAnAction` | dieselbe Sperre im Klick-Gate (`DefaultGCDRemain` gegen `ActionHelper.AbilityClipWindow`) | Ausführung |
 | `CustomRotation.Ability`, Einschiebesperre (`ActionHelper.AbilityClipWindow`; bei Einführung `WeaponRemain <= 0.5f`) | dieselbe Sperre im Fähigkeiten-Dispatcher | Auswahl |
 
-Das Fenster ist das gemessene Fenster w vor dem GCD, ohne Messung 0,5 s (`ActionHelper.Timing`); der Zweig im
-GCD-Pfad fragt weiter fest `WeaponRemain <= 0.5f`. Beide Bedingungen lesen dieselbe Uhr.
+Das Fenster ist das gemessene Fenster w vor dem GCD, ohne Messung 0,5 s (`ActionHelper.Timing`), für Auswahl und
+Ausführung dasselbe. Beide Bedingungen lesen dieselbe Uhr.
 
-Spontaneität ist eine Fähigkeit. Ist w mindestens 0,5 s – ohne Messung genau so –, decken sich die beiden Fenster bis
-auf den einzigen Punkt `DefaultGCDRemain == 0`; ist das gemessene w kleiner, passt der Zweig im Band (w, 0,5 s]. Für
-w ≥ 0,5 s folgt daraus das beobachtete Verhalten vollständig:
+Spontaneität ist eine Fähigkeit. Die beiden Fenster decken sich bis auf den einzigen Punkt `DefaultGCDRemain == 0`.
+Daraus folgt das beobachtete Verhalten vollständig:
 
-- `> 0,5 s`: Spontaneität wird nicht einmal gewählt. `RaiseSpell` liefert `false`, der Dispatcher
+- `> w`: Spontaneität wird nicht einmal gewählt. `RaiseSpell` liefert `false`, der Dispatcher
   fällt durch, Heilung oder Schaden gewinnt den GCD.
-- `0 – 0,5 s`: Spontaneität wird gewählt und im Vorschaufenster angezeigt — und von `DoAction`
+- `0 – w`: Spontaneität wird gewählt und im Vorschaufenster angezeigt — und von `DoAction`
   verworfen. In diesem Frame geschieht nichts, denn der GCD-Pfad hat mit `return act` abgebrochen.
 - genau `0`: der einzige Zustand, in dem Auswahl und Ausführung zusammenpassen.
 
