@@ -242,12 +242,6 @@ Wechselt die Ersatzrotation, liest eine andere Rotation die Werte unter dem leer
 Benediktion-Schwelle), ohne Spurzeile. Nächster Schritt: Loop zum Schreiben unter dem vollen Typnamen. Konzept 03,
 „Jede Rotation ihre eigenen Werte“.
 
-### Gefahr im Rudel: angekündigter Treffer, den der Fall des Wirkers nicht verhindert · N
-
-In den letzten Sekunden jedes gegnerischen Zaubers springen die Einzelzielangriffe des Beastmasters oder Blaumagiers
-allein auf den Wirker, auch wenn er vor dem Zauberende nicht fallen kann. Nächster Schritt: Loop zur Bedingung „Fall vor
-dem Zauberende möglich“. Konzept 03, „Gefahr je Sekunde eines Gegners“.
-
 ### Gerichtete Parade: Gegner, der dich im Visier hat, und anderer Gegner außer Reichweite · N
 
 Hat der Gegner mit Gerichteter Parade dich im Visier und schützt vorn, wird jeder Schlag pariert, und RSR bleibt auf

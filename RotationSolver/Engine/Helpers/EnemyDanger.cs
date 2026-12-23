@@ -212,18 +212,50 @@ internal static partial class EnemyDanger
 	/// </summary>
 	internal static float Rate(IBattleChara enemy, out int hits, out bool announced)
 	{
-		hits = 0;
-		var rate = 0f;
-		if (_bySource.TryGetValue(enemy.GameObjectId, out var record))
-		{
-			hits = record.Hits;
-			var seconds = Elapsed(record);
-			rate = (float)((record.Damage + record.HealGain) / seconds);
-		}
-
+		var rate = MeasuredRate(enemy, out hits);
 		var cast = AnnouncedRate(enemy);
 		announced = cast > 0f;
 		return rate + cast;
+	}
+
+	// The part of it that has landed: the enemy's own hits and the heal gain.
+	private static float MeasuredRate(IBattleChara enemy, out int hits)
+	{
+		hits = 0;
+		if (!_bySource.TryGetValue(enemy.GameObjectId, out var record))
+		{
+			return 0f;
+		}
+
+		hits = record.Hits;
+		return (float)((record.Damage + record.HealGain) / Elapsed(record));
+	}
+
+	// The HP all enemies lose per second together, from the course of each (GetTTK), 0 before any lost some. An area attack
+	// counts on everyone it hits, so this is rather above what one enemy would lose with every hit on it.
+	private static readonly FrameCached<float> _enemyLoss = new(SumEnemyLoss);
+
+	private static float SumEnemyLoss()
+	{
+		var sum = 0f;
+		foreach (var hostile in DataCenter.AllHostileTargets)
+		{
+			var falls = hostile.GetTTK();
+			if (falls > 0f && float.IsFinite(falls))
+			{
+				sum += hostile.CurrentHp / falls;
+			}
+		}
+
+		return sum;
+	}
+
+	// Whether the enemy can fall before the cast it runs ends, with every hit on it: only then does striking it prevent the
+	// hit it announces (A1391). Yes while no enemy has lost HP measurably.
+	private static bool CanFallBeforeCastEnds(IBattleChara enemy)
+	{
+		var loss = _enemyLoss.Value;
+		return loss <= 0f || enemy.CurrentHp <= loss * (enemy.TotalCastTime - enemy.CurrentCastTime);
 	}
 
 	// Damage per second from the enemy's own hits alone, for the gain of a heal on it.
@@ -302,10 +334,14 @@ internal static partial class EnemyDanger
 		return priority;
 	}
 
-	// The enemy's own danger per second - measured, else its kind's, else estimated - and its relative uncertainty.
+	// The enemy's own danger per second for the order of the targets - measured, with a hit its fall still prevents, else
+	// its kind's, else estimated - and its relative uncertainty.
 	private static float OwnDanger(IBattleChara enemy, out float uncertainty)
 	{
-		var rate = Rate(enemy, out var hits, out var announced);
+		var rate = MeasuredRate(enemy, out var hits);
+		var cast = CanFallBeforeCastEnds(enemy) ? AnnouncedRate(enemy) : 0f;
+		var announced = cast > 0f;
+		rate += cast;
 		uncertainty = announced || hits == 0 ? 0f : 1f / MathF.Sqrt(hits);
 
 		// A674: an enemy that has not hit yet counts first with the danger its kind showed in this session.

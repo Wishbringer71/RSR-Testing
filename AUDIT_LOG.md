@@ -41498,6 +41498,13 @@ Greift ein Gegner den Heiler an und klingt Herausforderung ab, nimmt der Tank ih
 - *Verworfen:* die Haltung dafür annehmen; mit zwei Haltungen wandert auch der Boss.
 - *Prüfgrad:* statisch, Compile; im Spiel nicht beobachtet.
 
+In den letzten Sekunden jedes gegnerischen Zaubers sprangen die Einzelzielangriffe des Beastmasters und des Blaumagiers allein auf den Wirker, auch wenn er vor dem Zauberende nicht fallen konnte.
+- *Gebaut:* In der Reihenfolge der Ziele zählt ein angekündigter Treffer nur, wenn der Wirker mit dem ganzen Schaden, den die Gegner gerade verlieren, vor dem Zauberende fällt (`CanFallBeforeCastEnds`). Danach zählt er als gemessener Schaden.
+- *Unverändert:* Schutz, Heilung und Gegenstände lesen den Treffer weiter ganz (`EnemyDanger.Rate`).
+- *Berichtigt:* Das Konzept nannte die Rate „ohne Grenze“; sie war schon auf einen GCD begrenzt.
+- *Preis:* Flächenschaden zählt mehrfach, der Wirker gilt dann zu oft als erreichbar, wie vorher.
+- *Prüfgrad:* statisch, Compile; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

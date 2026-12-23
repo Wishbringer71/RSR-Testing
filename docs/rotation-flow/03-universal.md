@@ -1904,13 +1904,18 @@ sonst die LP in Punkten, wenigste zuerst. Seine eingestellte Zielart gilt dann n
   erreicht, mit seiner gelernten Größe (Tabelle gezielter Treffer, Flächentabelle), verteilt auf die Restzeit des
   Zaubers; bei einem Gegner, der andere Gegner heilt, dazu der Schaden, den die Geheilten in der gewonnenen Zeit machen:
   geheilte LP je Sekunde mal ihrer Restzeit je LP (`GetCorrectedTTK`) mal ihrer Gefahr je Sekunde.
-  - *Offen, mit Preis* (TODO, „Gefahr im Rudel: angekündigter Treffer, den der Fall des Wirkers nicht verhindert“): Die
-    Größe durch die Restzeit wächst gegen das Zauberende ohne Grenze, und ein Treffer, der landet, bevor der Wirker
-    fallen kann, wird durch den Wechsel nicht verhindert. Beispiel: Wirker mit 2.424 LP, eigener Schaden rund 91 LP/s,
-    Zauber von 300 LP mit 3 s Rest – Vorrang 0,041 je s über der Wechselschwelle, Fall erst nach 27 s. Im Rudel springen
-    die Einzelzielangriffe in den letzten Sekunden jedes Zaubers auf den Wirker und zurück, und der Gegner mit dem
-    größten Vorrang fällt um diese GCDs später. Konstruktion: Der Treffer zählt nur, wenn der Wirker vor dem Zauberende
-    fallen kann.
+  - *Ein angekündigter Treffer zählt nur, wenn der Wirker vor dem Zauberende fallen kann* (A1391): Seine LP geteilt durch
+    den ganzen Schaden je Sekunde, den die Gegner zusammen gerade verlieren, liegen unter der Restzeit des Zaubers. Sonst
+    landet der Treffer trotz des Wechsels.
+    - *Im Kampf:* Wirker mit 2.424 LP, eigener Schaden rund 91 LP/s, Zauber von 300 LP mit 3 s Rest: Er fällt erst nach
+      27 s. Zählte der Treffer, sprängen die Einzelzielangriffe in den letzten Sekunden auf ihn und danach zurück, und der
+      Gegner mit dem größten Vorrang fiele um diese GCDs später.
+    - *Nach der Landung* zählt der Treffer als gemessener Schaden: Ein Gegner, der hart zaubert, steigt dann von selbst.
+    - *Woran der eigene Schaden gemessen ist:* an der Restzeit jedes Gegners aus seinem Verlauf (`GetTTK`). Flächenangriffe
+      zählen auf jedem Getroffenen, der Wert ist also eher zu groß; dann zählt der Treffer einmal zu oft, wie ohne
+      diese Bedingung. Hat noch kein Gegner messbar verloren, zählt der Treffer ebenfalls.
+    - *Umfang:* nur die Reihenfolge der Ziele. Schutz, Heilung und Gegenstände lesen den angekündigten Treffer weiter
+      ganz, denn er kommt.
   - *Schaden über Zeit zählt mit* (A723): Das Spiel meldet die Ticks getrennt von den Treffern, je Träger als einen
     Wert für alle seine Schäden über Zeit. Trägt ein Mitglied genau einen gegnerischen Schaden über Zeit, gehört der
     Tick dem Gegner, der ihn gelegt hat; bei mehreren ist er keinem zuzuordnen und bleibt weg (A723). Grund: Im
@@ -1981,14 +1986,14 @@ hatte einen grund. wenn der grund bei anderer entscheidung besser erfüllt wird,
   schlägt erst die Wache (etwa 7 s). Gerechnet, nicht gemessen: etwa 250 LP weniger Schaden, ein Zehntel seiner LP; er
   starb bei 135 LP.
 - *Gegenthese 1 – zu Beginn ist der Schaden je Gegner unbekannt:* Ohne Messung gilt die Schätzung unter
-  „Ungemessene Gegner“; ein angekündigter Treffer (Vorhersage der gegnerischen Zauber) zählt sofort. Teilweise
+  „Ungemessene Gegner“; ein angekündigter Treffer, den sein Fall noch verhindert, zählt sofort. Teilweise
   widerlegt: Außerhalb des Crucible und ohne gemessene Art ordnet die Regel ohne Messung wie „wenigste LP“, also nie
   schlechter. Mit gemessener Art oder nach dem Blatt ordnet eine Schätzung; sie kann die Reihenfolge schlechter machen
   als „wenigste LP“ (*Die bessere Regel*), und die Wechselschwelle begrenzt das nur im Rahmen ihrer Unsicherheit.
 - *Gegenthese 2 – Messrauschen lässt das Ziel springen:* Gewechselt wird nur, wenn der Unterschied über der
   Messunsicherheit liegt. Widerlegt.
-- *Gegenthese 3 – ein Gegner, der lädt und spät hart trifft, wirkt harmlos:* Teilweise: Seine Ankündigung zählt, sobald
-  er zaubert; ein Treffer ohne Ankündigung erst nach dem ersten Mal.
+- *Gegenthese 3 – ein Gegner, der lädt und spät hart trifft, wirkt harmlos:* Teilweise: Seine Ankündigung zählt, solange
+  sein Fall den Treffer noch verhindert; sonst zählt der Treffer erst, wenn er gelandet ist.
 - *Gegenthese 4 – Wechsel kosten Laufwege:* Kandidaten sind nur Gegner in Reichweite der Aktion.
 - *Seine Präzisierung des Grundes* (05.11.2026):
   „wenigste hp zuerst hatte hintergrund, dass besiegte gegner keinen schaden mehr machen, spieler sicherer ist. wenn ein heilergegner andere gegner heilt und so diese länger leben, machen sie mehr schaden, damit größeres risiko für spieler. wenn ein gegner besonders viel schaden macht, gefährdet er auch. das ist ein abwägen, was aktuell am sinnvollsten ist, was optimal den spieler schützt." Maß ist also der Schutz des Spielers, im Augenblick neu abgewogen. Die Regel rechnet deshalb als Gefahr eines Gegners: seinen eigenen Schaden je Sekunde, angekündigte Treffer sofort; bei einem Heiler dazu den Schaden, den die Geheilten durch die längere Lebenszeit machen (geheilte LP durch deinen Schaden auf ihnen, mal ihr Schaden je Sekunde), gemessen an seinen Heilungen. Ein Wiederbeleber erhält keinen Zuschlag („Grenzen“). Treffer auf deine Begleiter zählen mit („Der Begleiter zählt mit“).
@@ -2018,8 +2023,7 @@ je Sekunde durch LP, gewechselt nur über der Messunsicherheit. (C) Wie (B), abe
 mit dem Messrauschen. (D) Für alle Jobs: von ihm verworfen (*Gegenposition, geprüft*). Stärke von (B): Sie erfüllt
 seinen Grund – Schutz des Spielers – besser; gegen das Rudel in Sägerschrei gerechnet rund 250 LP weniger Schaden.
 Schwäche: Eine Schätzung kann schlechter ordnen als (A). Chance: Angekündigte Treffer zählen sofort. Bedrohung: ein
-Gegner, der spät und ohne Ankündigung hart trifft, und der angekündigte Treffer ohne Grenze (offen unter *Gefahr je
-Sekunde eines Gegners*). Bei bekannter, gleichbleibender Gefahr ist (B) nie schlechter als (A), ohne Messung außerhalb
+Gegner, der spät und ohne Ankündigung hart trifft. Bei bekannter, gleichbleibender Gefahr ist (B) nie schlechter als (A), ohne Messung außerhalb
 des Crucible gleich; (0) hält niemanden, (C) verliert Schläge an Wechsel. Es überwiegt (B).
 
 **Blaumagier (sein Vorschlag, geprüft; A526):**

@@ -374,7 +374,7 @@ Mehrschaden der Gestärkten (Sukkubus-Magierin, Jüngerer Taurus, Melomog), die 
 Schwäche (K1). *Start und Nachsteuern:* vor der ersten Messung die Werte des Blatts (Stärke, Intelligenz, Konstitution,
 Aktionen), dann der gemessene Schaden je Gegner und Sekunde (`hit you` je Quelle, Treffer auf Begleiter) und die
 korrigierte Restzeit. *Gebaut* (A541, A549, A582, `EnemyDanger`): Gefahr je Sekunde aus den Treffern auf die Gruppe und
-auf deinen Begleiter, angekündigte Treffer, Heilungen auf andere Gegner, geteilt durch die LP, Wechsel über der
+auf deinen Begleiter, angekündigte Treffer, die sein Fall noch verhindert (A1391), Heilungen auf andere Gegner, geteilt durch die LP, Wechsel über der
 Messunsicherheit; vor jeder Messung die Werte des Blatts; ein Gegner ohne eigene Messung mit einer Gefahr, die aus den
 gemessenen geschätzt ist; der Zuschlag der Schwäche auf die Zeit bis zum Fall. *Offen* (TODO,
 „Zielart nach Gefahr: Wiederbeleber, Schwäche und Gleichstand der Flächen widersprüchlich beschrieben“): Konzept 03
