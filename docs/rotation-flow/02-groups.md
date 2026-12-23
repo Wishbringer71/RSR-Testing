@@ -261,8 +261,8 @@ flowchart TD
      nicht gemessen; offen (TODO, „Tanks: Flächen-Combo ab zwei Gegnern“).
 4. **Kein Raise.** Die GCD-Heilung des Paladins steht unter „Wo die Gruppe auseinanderläuft“.
 5. **Reflexion in Flächen- und Einzelabwehr** nach der zentralen Regel für Gegner-Debuffs
-   (`ShouldSustainMitigationDebuff`), bei allen vier. Am Tankbuster wartet sie (`HoldReprisalForRaidwide`), wenn die
-   eigene große Minderung oder Schutzwall läuft und ein Raidwide nach deren Ende und vor Reflexions Bereitschaft
+   (`ShouldSustainMitigationDebuff`), bei allen vier. Am Tankbuster wartet sie (`KeepsEnemyDebuffForRaidwide`, für jede Rolle), wenn
+   jeder Getroffene gedeckt ist und ein Raidwide nach ihrem Ende und vor ihrer neuen Bereitschaft
    angesagt ist; sie weicht bei Gefährdungsklasse 1 (Konzept 08, „Gegner-Debuffs am Tankbuster und am Raidwide“; A244).
 6. **Abtausch (Arm’s Length) im Pull für seine Verlangsamung, nie auf einen Boss** (`ArmsLengthSlowsPull`, A194, A236):
    Option „Use Arm's Length on a pull for its Slow", je Tank, ab Werk an. Abtausch mindert den Treffer nicht, der ihn

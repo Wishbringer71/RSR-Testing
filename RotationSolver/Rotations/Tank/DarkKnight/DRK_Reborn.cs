@@ -404,14 +404,13 @@ public sealed partial class DRK_Reborn : DarkKnightRotation
 		// reward depends on the stream that Reprisal would thin. In a boss fight the condition is
 		// false by the hostile count, so a tankbuster keeps its mitigation.
 		if (!HoldMitigationForBarrier(false, false)
-			&& !HoldReprisalForRaidwide()
 			&& ShouldSustainMitigationDebuff(StatusHelper.ReprisalStatus)
 			&& ReprisalPvE.CanUse(out act, skipAoeCheck: true, skipStatusProvideCheck: true))
 		{
 			return true;
 		}
 
-		if (!HoldReprisalForRaidwide() && !HoldMitigationForBarrier(false, false) && ReprisalPvE.CanUse(out act, skipAoeCheck: true))
+		if (!HoldMitigationForBarrier(false, false) && ReprisalPvE.CanUse(out act, skipAoeCheck: true))
 		{
 			return true;
 		}

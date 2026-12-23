@@ -457,3 +457,7 @@ of it. A cast that missed you but hit two others last time now counts; shields t
 **On a double tankbuster the help goes to the tank it is more likely to kill.** RSR counted the protective effects on
 each tank, so one under Damnation got the help before one under Rampart and Intervention, who takes more. It now compares
 health, barrier and mitigation with the hit itself.
+**Reprisal, Feint, Addle and Dismantle wait for the raidwide when the tankbuster is covered anyway.** Until now only a tank
+struck himself kept Reprisal. When BossModReborn announces a raidwide the debuff would miss, every role now keeps it as
+long as whoever the tankbuster strikes stays out of danger without it, by the measured hit or by a tank's big mitigation
+lasting until it lands.

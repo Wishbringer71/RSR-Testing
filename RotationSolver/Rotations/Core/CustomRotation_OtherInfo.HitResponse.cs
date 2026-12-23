@@ -189,14 +189,19 @@ public partial class CustomRotation
 					continue;
 				}
 
-				var seconds = DefensiveValues.DurationOf(actionId);
-				return seconds > 0f
-					? seconds
-					: DefensiveValues.TraitDurationByActionId.TryGetValue(actionId, out var trait) ? trait.Seconds : 0f;
+				return DebuffDurationOfAction(actionId);
 			}
 		}
 
 		return 0f;
+	}
+
+	private static float DebuffDurationOfAction(uint actionId)
+	{
+		var seconds = DefensiveValues.DurationOf(actionId);
+		return seconds > 0f
+			? seconds
+			: DefensiveValues.TraitDurationByActionId.TryGetValue(actionId, out var trait) ? trait.Seconds : 0f;
 	}
 
 	/// <summary>

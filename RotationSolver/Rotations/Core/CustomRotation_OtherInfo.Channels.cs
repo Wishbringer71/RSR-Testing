@@ -362,27 +362,25 @@ public partial class CustomRotation
 			&& BMRRaidwideIn <= tool.Cooldown.RecastTimeOneChargeRaw;
 
 	/// <summary>
-	/// Whether a tank keeps Reprisal in its single-target defence for the raidwide BossModReborn announces.
+	/// Whether a debuff that lowers what the enemy deals - Reprisal, Feint, Addle, Dismantle - stays back in the single
+	/// defence for the raidwide BossModReborn announces, for every role.
 	/// </summary>
 	/// <remarks>
-	/// Reprisal acts on the enemy: every hit it deals during the 15 s is reduced, the tankbuster and the
-	/// raidwide alike. Only when the raidwide lands after Reprisal has run out and before it is back does
-	/// using it now cost the party its 10 % at the raidwide. Then the criterion decides: who does going without put in serious danger. The tank meets its tankbuster with
-	/// its own big mitigation already running - one of Rampart or the 40 % cooldown plus the short ones is the
-	/// standard answer (The Balance) - while the party has no personal tool of that size; party tools belong
-	/// on raid-wide damage (The Balance). So Reprisal waits when the tankbuster is on the player and he is
-	/// covered. It does not wait when he is not covered, when the hit is on someone else (their cover is
-	/// not known here), on a pull, or without an announcement. The universal hold yields when the player or
-	/// a tank is in the critical class (A244).
+	/// It lies on the enemy and lowers every hit he deals while it lasts, the tankbuster and the raidwide alike. Only when
+	/// the raidwide lands after it has run out and before it is back does using it now cost every member its share there.
+	/// Then the criterion decides: who is in serious danger without it. A member who takes the tankbuster covered
+	/// (<see cref="TankbusterHelp.EveryTankbusterIsCovered"/>) is not, while the party has no personal tool of that size. It
+	/// yields when the player or a tank is in the critical class (concept 08, "Gegner-Debuffs am Tankbuster und am Raidwide",
+	/// A244, A1319).
 	/// </remarks>
-	protected bool HoldReprisalForRaidwide()
-		=> HoldSingleDefense(
-			DataCenter.Role == JobRole.Tank
-				&& TankbusterOnMe
-				&& DataCenter.SingleHitReachesPlayer
-				&& StatusHelper.PlayerHasStatus(true, StatusHelper.RampartStatus)
-				&& RaidwideAfterEffectBeforeRecast(ReprisalPvE, MitigationDebuffDuration),
-			"Reprisal kept for the announced raidwide");
+	internal static bool KeepsEnemyDebuffForRaidwide(IBaseAction action)
+	{
+		var value = DefensiveValues.For(action.ID);
+		return (value.EnemyPhysical > 0f || value.EnemyMagical > 0f) && value.Self <= 0f
+			&& RaidwideAfterEffectBeforeRecast(action, DebuffDurationOfAction(action.ID))
+			&& TankbusterHelp.EveryTankbusterIsCovered()
+			&& HoldSingleDefense(true, $"{action.Name} kept for the announced raidwide");
+	}
 
 	/// <summary>
 	/// Whether Rampart goes out for a predicted tankbuster: only when the job's big mitigation does not take

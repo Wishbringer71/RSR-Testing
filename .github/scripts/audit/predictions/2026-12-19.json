@@ -370,6 +370,13 @@
   "match": "BMR raidwide in 0[.,]\\d+ s.*holding: .*(Machinist: Overheat|Reaper: |Dark Knight: burst window|Gunbreaker: No Mercy)[^,]*\\(area\\)"
  },
  {
+  "id": "enemy-debuff-kept-for-raidwide",
+  "archive": "A1319",
+  "kind": "absent",
+  "situation": "holding: .*kept for the announced raidwide",
+  "match": "BMR raidwide in ([0-9][.,]\\d+|none).*holding: .*kept for the announced raidwide"
+ },
+ {
   "id": "bell-follow-up-not-chosen",
   "archive": "A1207",
   "kind": "absent",

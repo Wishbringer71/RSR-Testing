@@ -291,15 +291,14 @@ public sealed class PLD_Reborn : PaladinRotation
 				return true;
 			}
 
-			if (!HoldReprisalForRaidwide()
-				&& ShouldSustainMitigationDebuff(StatusHelper.ReprisalStatus)
+			if (ShouldSustainMitigationDebuff(StatusHelper.ReprisalStatus)
 				&& ReprisalPvE.CanUse(out act, skipAoeCheck: true, skipStatusProvideCheck: true))
 			{
 				return true;
 			}
 
 			// If Reprisal can be used, use it and return true.
-			if (!HoldReprisalForRaidwide() && ReprisalPvE.CanUse(out act, skipAoeCheck: true))
+			if (ReprisalPvE.CanUse(out act, skipAoeCheck: true))
 			{
 				return true;
 			}

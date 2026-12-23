@@ -1168,13 +1168,26 @@ früh – dieselbe Richtung wie eine feste Grenze von 0,6 s, nur kürzer.
 
 ### Gegner-Debuffs am Tankbuster und am Raidwide
 
-**Geltender Stand (A244):** Ein Tank hält Reflexion in seiner Einzelabwehr zurück, wenn alle vier Bedingungen gelten:
-- ein Tankbuster trifft ihn;
-- seine eigene große Minderung, Schutzwall oder eine Unverwundbarkeit läuft schon (`StatusHelper.RampartStatus`);
-- BossModReborn sagt einen Raidwide an, der nach dem Ende der Reflexion und vor ihrer neuen Bereitschaft landet;
-- weder er noch ein Tank steht in Gefährdungsklasse 1.
+**Geltender Stand (A244, A1319):** Wer einen Debuff trägt, der den Schaden des Gegners mindert – Reflexion, Zermürben,
+Stumpfsinn, Zerlegen –, hält ihn in der Einzelabwehr zurück, wenn alle drei Bedingungen gelten:
+- BossModReborn sagt einen Raidwide an, der nach dem Ende des Debuffs und vor seiner neuen Bereitschaft landet;
+- jedes Mitglied, auf das ein Tankbuster zielt, ist gedeckt, und mindestens eines ist es;
+- weder der Spieler noch ein Tank steht in Gefährdungsklasse 1.
 
-In jeder anderen Lage fällt Reflexion wie ohne diese Regel. Das gilt für alle vier Tanks (`HoldReprisalForRaidwide`, zentral).
+*Gedeckt* heißt nach seinem Kriterium: ohne den Debuff nicht in ernster Bedrängnis.
+- *Gemessener Treffer* (Tankbuster-Tabelle, beim Nicht-Tank die Zieltreffer-Tabelle; in dieser Spielversion bestätigt):
+  Mit LP, stehender Barriere und Minderung bleibt er nach dem Treffer über der Linie der kritischen Klasse. Das gilt für
+  jede Rolle und wägt die Barriere eines Schadensausteilers gegen die Größe des Treffers. Fällt er auf die Linie oder
+  darunter, ist er nicht gedeckt, auch mit Schutzwall und auch, wenn der Wert nicht bestätigt ist.
+- *Ungemessener oder unbestätigter Treffer:* Ein Tank ist gedeckt, wenn seine große Minderung, Schutzwall oder eine
+  Unverwundbarkeit (`StatusHelper.RampartStatus`) bis zum Zufügen steht – der Rest des letzten auf ihn gezielten
+  Zaubers, ein GCD und die Dauer seiner Trefferserie –, gleich ob er selbst oder der andere. Ist der Zeitpunkt unbekannt,
+  weil auf ihm nur ein Marker ohne gelernten Treffer liegt, gilt er als nicht gedeckt. Ein Schadensausteiler oder Heiler
+  ist es ohne Messung nie: Seine Deckung ist kleiner, und seine LP sind es auch.
+
+In jeder anderen Lage fällt der Debuff wie ohne diese Regel. Sie sitzt an einer Stelle für alle Rollen und Rotationen
+(`CustomRotation.KeepsEnemyDebuffForRaidwide`, gefragt in `BaseAction.CanUse`). Frei bleibt, was der Spieler befiehlt,
+was der Tankbuster-Plan ausgibt, und die Flächenabwehr.
 
 **Seine Angaben (01.10.2026):**
 - *Kriterium, Vorgabe:* „gewisse skills helfen bei raidwides allen, während sie bei tankbuster nur dem tank helfen. da
@@ -1228,20 +1241,14 @@ war, und zählt dessen Debuffs einmal mit (`TankbusterTable.DebuffCarrierOf`).
 
 | Lage | Tank ohne Debuff am Tankbuster | Gruppe ohne Debuff am Raidwide | Entscheidung |
 |---|---|---|---|
-| eigene große Minderung, Schutzwall oder Unverwundbarkeit läuft | gedeckt; die 10 % fehlen ihm, die Deckung trägt | jedes Mitglied verliert 10 %, kein persönliches Werkzeug dieser Größe | **halten** für den Raidwide |
-| keine eigene Deckung (alles verbraucht) | ernste Bedrängnis möglich (ohne Messung gilt ein angesagter Tankbuster als möglicherweise tödlich, Konzept 09, „Antwort“, Punkt „Tankbuster ohne Messung“) | jedes Mitglied verliert 10 % | **an den Tankbuster** |
+| der Getroffene ist gedeckt, er selbst oder ein anderer | gedeckt; die 10 % fehlen ihm, die Deckung trägt | jedes Mitglied verliert 10 %, kein persönliches Werkzeug dieser Größe | **halten** für den Raidwide |
+| ein Getroffener ist nicht gedeckt | ernste Bedrängnis möglich (ohne Messung gilt ein angesagter Tankbuster als möglicherweise tödlich, Konzept 09, „Antwort“, Punkt „Tankbuster ohne Messung“) | jedes Mitglied verliert 10 % | **an den Tankbuster** |
 | Spieler oder ein Tank in Gefährdungsklasse 1 | — | — | an den Tankbuster (die Rückhaltung weicht) |
-| Tankbuster auf einem anderen Tank | seine Deckung ist am Mitglied lesbar (Status mit Restzeit), wird aber nicht gelesen | jedes Mitglied verliert 10 % | an den Tankbuster (*Offen, mit Preis*, im folgenden Absatz) |
 | Pull | — | — | ohne Rückhaltung (kein Tankbuster, Reflexion trifft das ganze Rudel) |
 | kein Modul oder keine Raidwide-Ansage | — | Raidwide nicht bekannt | an den Tankbuster |
 
-*Offen, mit Preis* (TODO, „Rückhaltung der Gegner-Debuffs: Deckung des anderen Tanks und der Schadensausteiler nicht
-gelesen“): Nach seinem Kriterium entscheidet, ob der Getroffene ohne den Debuff in ernste Bedrängnis kommt; das gilt für
-den anderen Tank wie für ihn selbst. Trägt der andere Tank seine große Minderung, Schutzwall oder eine Unverwundbarkeit
-über den Treffer hinaus, geht Reflexion heute trotzdem an den Tankbuster, und der Raidwide danach trifft jedes Mitglied
-ohne die 10 %. Konstruktion: dieselbe Bedingung 2 für den Getroffenen, am Mitglied gelesen, mit einer Restzeit über den
-vorhergesagten Treffer hinaus. Preis: Ohne Messung der Tankbuster-Größe gilt der andere Tank unter Rampart als gedeckt
-wie der Spieler selbst; dasselbe Restrisiko, das die Regel für ihn schon trägt.
+*Restrisiko:* Ein ungemessener Tankbuster kann auch einen Tank unter Schutzwall töten. Es besteht beim ersten Auftreten
+eines Tankbusters je Spielversion; danach entscheidet der gemessene Wert.
 
 **Grenzen:**
 - *Hilfsfiguren:* Kommt der angesagte Raidwide von einer Hilfsfigur des Bosses, wirkt Reflexion dort wie am Boss
@@ -1251,16 +1258,8 @@ wie der Spieler selbst; dasselbe Restrisiko, das die Regel für ihn schon trägt
   (A272; Konzept 13, „Wen ein gelisteter Flächencast erreicht“).
 - *Andere Spieler:* Ein zweiter Tank kann den Raidwide mit seiner Reflexion decken. Das ist Verhalten eines anderen
   Spielers, kein tragender Grund.
-- *Zermürben und Stumpfsinn:* Die Einzelabwehr eines Schadensausteilers öffnet für einen Tankbuster auf ihn selbst; ihre
-  Debuffs fallen dabei ohne diese Rückhaltung. Gedeckt im Sinne der Regel kann aber auch er sein: der Mönch unter Riddle
-  of Earth (20 %, 10 s, 120 s Abklingzeit), Schwarzmagier, Ninja, Piktomant und Beschwörer unter ihrer persönlichen
-  Barriere (Manaward 30 %, Shade Shift, Tempera Coat und Schimmerschild 20 % der maximalen LP); Third Eye, Tengentsu und
-  Arcane Crest decken mit 10 % weniger als die große Minderung eines Tanks. Nach „Universell zuerst“ gehört die
-  Rückhaltung deshalb auf die Ebene aller Rollen, „gedeckt“ je Rolle aus ihrer eigenen Deckung (*Offen, mit Preis*, TODO,
-  „Rückhaltung der Gegner-Debuffs: Deckung des anderen Tanks und der Schadensausteiler nicht gelesen“). Preis: Eine
-  Barriere deckt Punkte, keine Quote; ob sie den Tankbuster trägt, hängt an dessen Größe, und ein gehaltener Debuff fehlt
-  dann einem Spieler, der weniger aushält als ein Tank. Die Lage ist selten, weil Tankbuster in Gruppeninhalten Tanks
-  treffen.
+- *Zermürben, Stumpfsinn und Zerlegen:* Die Einzelabwehr eines Schadensausteilers öffnet für einen Treffer auf ihn selbst.
+  Gehalten wird dort nur nach gemessenem Treffer; ungemessen geht der Debuff wie ohne die Regel an den Treffer.
 
 **Belege aus seinen Protokollen vom 01.10.2026:** Krieger, Restaurierter Löwe. Tankbuster kamen etwa alle 61 s und
 trafen ihn mit 30–47 % unter einer großen Minderung, mit 85 % ohne. Seine Raidwides wurden mit bis zu 37 % gemessen
@@ -1272,8 +1271,9 @@ Raidwide 10 % jedes Mitglieds.
   ebenso angekündigt, und die Reihenfolge der beiden ist nicht fest.
 - „Zurückhalten, sobald ein Raidwide angesagt ist", ohne Blick auf die eigene Deckung. Das ließe einen ungedeckten Tank
   am Tankbuster ohne Reflexion.
-- Die gemessene Tankbuster-Höhe als Voraussetzung. Die eigene Deckung beantwortet die Frage seines Kriteriums ohne
-  sie, auch für ungemessene Tankbuster.
+- Die gemessene Tankbuster-Höhe als Voraussetzung. Sie entscheidet, wo sie vorliegt; ohne sie beantwortet die Deckung eines
+  Tanks die Frage seines Kriteriums.
+- Eine persönliche Barriere eines Schadensausteilers ohne Messung als Deckung: Sie trägt Punkte, keine Quote.
 
 **Im Tankbuster-Plan gilt dieselbe Regel:** Dort ist Reflexion ein vorbehaltenes Glied (Konzept 09,
 „Reflexion für den Raidwide“).
@@ -2257,7 +2257,7 @@ dienen ihr ebenso wie Reflexion, The Blackest Night und die übrigen Minderungen
 |---|---|
 | Drosselung **auf der Gegnerseite** — Slow, Reflexion, Feint, Stumpfsinn, Dismantle | `HostileOutputPercent`, je Satz aus dem Wirktext belegt |
 | Minderung **auf der eigenen Seite**, gruppenweit — Sacred Soil, Temperance, Troubadour | `GetCurrentMitigationPercent`, aber für einen **einzelnen bevorstehenden Treffer** gebaut, mit Magisch/Physisch-Heuristik, nicht für den Dauerstrom |
-| Minderung **des Tanks persönlich** — Rampart, Bollwerk, Sentinel, Schattenwall, Vengeance | **nicht als Satz gemessen.** `StatusHelper.RampartStatus` führt die Ids und dient als Doppelbelegungssperre (`StatusProvide`) und als Ja/Nein-Prüfung „gedeckt“ (`HasMajorMitigation`, `HoldReprisalForRaidwide`) — nie zur Messung |
+| Minderung **des Tanks persönlich** — Rampart, Bollwerk, Sentinel, Schattenwall, Vengeance | **nicht als Satz gemessen.** `StatusHelper.RampartStatus` führt die Ids und dient als Doppelbelegungssperre (`StatusProvide`) und als Ja/Nein-Prüfung „gedeckt“ (`HasMajorMitigation`, `KeepsEnemyDebuffForRaidwide`) — nie zur Messung |
 | Die Sätze dieser Minderungen | **liegen vor**, aus den Wirktexten erzeugt (`DefensiveValues.g.cs`); die Ratenrechnung braucht sie nicht, weil der beobachtete Verlauf netto ist („Was ein beobachteter Verlauf leistet“) |
 
 **Der Anspruch ist aus Laufzeitbeobachtung erfüllt, ohne einen gesetzten Grenzwert – außer im Auftakt eines Pulls ohne

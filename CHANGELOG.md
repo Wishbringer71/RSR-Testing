@@ -15,6 +15,12 @@ are not reconstructed here.
 
 ## Unreleased
 
+### Removed in RotationSolver: `CustomRotation.HoldReprisalForRaidwide`
+
+The rule now stands in `CanUse` for every rotation and for every debuff on the enemy (Reprisal, Feint, Addle, Dismantle):
+drop the call. In the single defence such an action answers false while the raidwide BossModReborn announces would miss it
+and everyone the tankbuster strikes is covered without it.
+
 ### Added in RotationSolver: `HoldAreaDefenseForDamage`, `HoldSingleDefenseForDamage`
 
 Both on `CustomRotation`, beside `HoldAreaDefense` and `HoldSingleDefense`, for a hold that keeps a weave free for damage:

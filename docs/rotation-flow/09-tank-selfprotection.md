@@ -533,7 +533,7 @@ nicht für dich (Abschnitt „Die Ausführung“, Punkt „Ziel“).
 gedeckt ist und ein Raidwide nach ihrem Ende und vor ihrer neuen Bereitschaft angesagt ist (Konzept 08, „Gegner-Debuffs
 am Tankbuster und am Raidwide"). Der Plan folgt derselben Regel in seiner eigenen Form: Reflexion ist dann ein
 vorbehaltenes Glied (`PlanCandidate.Reserved`, Bedingung `RaidwideAfterEffectBeforeRecast` wie in
-`HoldReprisalForRaidwide`). Gewählt wird zuerst das billigste Bündel ohne vorbehaltenes Glied, dann mit ihm, zuletzt
+`KeepsEnemyDebuffForRaidwide`). Gewählt wird zuerst das billigste Bündel ohne vorbehaltenes Glied, dann mit ihm, zuletzt
 mit einem eben abgelehnten. „Gedeckt" heißt hier: ein Bündel ohne Reflexion überlebt. Reicht keines ohne sie, geht sie –
 nach seinem Kriterium kommt dann der Tank ohne sie in ernste Bedrängnis. Ohne den Vorbehalt wählte der Plan Reflexion ab
 Stufe 98 (Dauer aus dem Merkmal, A266) als billigstes Glied (60 s Wiederholzeit) auch dann, und am folgenden Raidwide
@@ -1500,7 +1500,7 @@ getroffen). Je Einwebeplatz fällt die erste passende Fähigkeit in dieser Reihe
    fiel; Schutzwall, wenn Verdammnis vor mehr als 30 s fiel (unterhalb der Stufe von Rachsucht ohne Bedingung). Beide
    schließen einander über `StatusHelper.RampartStatus` aus.
 6. **Reflexion**, nachgeführt oder sobald sie fehlt; am Tankbuster zurückgehalten, wenn er gedeckt ist und ein
-   Raidwide nach ihrem Ende ansteht (`HoldReprisalForRaidwide`, A244).
+   Raidwide nach ihrem Ende ansteht (`KeepsEnemyDebuffForRaidwide`, A244).
 
 Außerhalb der Einzelabwehr:
 - **Kampfrausch** und **Äquilibrium** reaktiv unter „Thrill Of Battle Heal Threshold" und „Equilibrium Heal Threshold"
@@ -1533,7 +1533,7 @@ Die Liste beschreibt sich selbst als „the big personal mitigations"; Urimpuls 
 Heart of Corundum, Holy Sheltron und The Blackest Night bei den anderen, und von denen steht keine darin. Ein Eintrag
 für Urimpuls widerspräche dem erklärten Zweck der Liste; der Code folgt dem Kommentar. Schutzwall und Verdammnis
 staffeln weiter gegeneinander. Andere Leser der Liste: `HasMajorMitigation` (nur Dunkelritter, der nie Urimpuls trägt)
-und `HoldReprisalForRaidwide` (alle Tanks, für den eigenen Charakter, A244).
+und `KeepsEnemyDebuffForRaidwide` (jeder von einem ungemessenen Tankbuster getroffene Tank, A1319).
 
 *Gegenposition:* Ohne Sperre überlappen Urimpuls und Verdammnis. Das ist der Stapel „Damnation + Bloodwhetting" der
 Referenz und kostet nichts, weil Urimpuls nach 25 s wieder bereit ist.
@@ -2547,7 +2547,7 @@ verbietet; der Preis liegt auf Stufe 2, der Gewinn auf Stufe 1, und die Option b
 | Living Dead | Option an: `IsHeldForDeathTrigger`; Option aus: keine (`IsUnprotectedForHealing`) | an: keine Heilung im Todesfenster; aus: die normale Schwelle („Der Hebel ist die Option, nicht der Grenzwert") |
 | Walking Dead | in `NoNeedHealingStatus` auskommentiert | keine — richtig, dort ist Heilung überlebensnotwendig |
 | The Blackest Night | Schildanteil des Spiels (`ShieldPercentage`) im effektiven Puffer | keine auf die Schwelle (Konzept 07, „Abgrenzung zur Schildanrechnung“); der Schild zählt im Puffer der Vorausschau und der Sterbegefährdung (`GetEffectiveHp`) |
-| Shadow Wall, Rampart | `RampartStatus` | keine: gelesen als `StatusProvide`, von `HasMajorMitigation` und von `HoldReprisalForRaidwide`, jeweils für den eigenen Charakter |
+| Shadow Wall, Rampart | `RampartStatus` | keine: gelesen als `StatusProvide` und von `HasMajorMitigation` für den eigenen Charakter, von `KeepsEnemyDebuffForRaidwide` für jeden getroffenen Tank |
 | Dark Mind, Oblation, Dark Missionary, Reprisal | in keiner heilrelevanten Liste bzw. am Gegner | keine |
 
 Schadensreduktion und Barriere wirken auf keine Heilschwelle; nur die Invulnerabilität tut es. Die Rate, die aus

@@ -252,21 +252,32 @@ internal static partial class DataCenter
 			return false;
 		}
 
+		var latest = LastTankbusterCastLandsWithin(id, false);
+		return latest >= 0f && member.ImperviousThrough(latest);
+	}
+
+	// Seconds until the last known tankbuster cast at this member has landed: the rest of its cast, one GCD for the hit to
+	// arrive and, where asked, the span of its series. Negative without one.
+	private static float LastTankbusterCastLandsWithin(ulong id, bool withSeries)
+	{
 		var latest = -1f;
 		var casters = AreaCasters;
-		if (casters != null)
+		if (casters == null)
 		{
-			for (var i = 0; i < casters.Count; i++)
+			return latest;
+		}
+
+		for (var i = 0; i < casters.Count; i++)
+		{
+			var h = casters[i];
+			if (IsKnownTankbusterCastAt(h, id))
 			{
-				var h = casters[i];
-				if (IsKnownTankbusterCastAt(h, id))
-				{
-					latest = Math.Max(latest, h.TotalCastTime - h.CurrentCastTime + DefaultGCDTotal);
-				}
+				latest = Math.Max(latest, h.TotalCastTime - h.CurrentCastTime + DefaultGCDTotal
+					+ (withSeries ? TankbusterTable.SeriesSpan(h.CastActionId) : 0f));
 			}
 		}
 
-		return latest >= 0f && member.ImperviousThrough(latest);
+		return latest;
 	}
 
 	internal static bool AimedTankbusterLeaves(IBattleChara member, out uint actionId, out float share, out float left)
@@ -322,6 +333,29 @@ internal static partial class DataCenter
 		var maxHp = (float)member.MaxHp;
 		var has = (member.CurrentHp / maxHp) + TankbusterForecast.BarrierAt(member, horizon, maxHp);
 		return share > 0f ? has / share : float.MaxValue;
+	}
+
+	/// <summary>
+	/// Seconds until every tankbuster aimed at <paramref name="member"/> has landed, its series included; zero when none is
+	/// aimed at him, and <see cref="float.MaxValue"/> when a marker on him states no time.
+	/// </summary>
+	internal static float AimedTankbustersLandWithin(IBattleChara member)
+	{
+		if (TryGetAimedTankbuster(member, out var actionId, out _, out var remaining))
+		{
+			return remaining + DefaultGCDTotal + TankbusterTable.SeriesSpan(actionId);
+		}
+
+		var id = member.GameObjectId;
+		lock (_tankbusterLock)
+		{
+			if (TankbusterTargetIds.Contains(id))
+			{
+				return float.MaxValue;
+			}
+		}
+
+		return Math.Max(0f, LastTankbusterCastLandsWithin(id, true));
 	}
 
 	// The one tankbuster aimed at this member, cast at him or by his marker, or the hit learned after the marker; false

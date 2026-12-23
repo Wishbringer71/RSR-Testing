@@ -96,15 +96,6 @@ Abklingzeit). Ort: `ChooseLastResort` mit `CheaperHealCover`, Gelehrter. Nächst
 (Weise Voraussicht als die günstigere, wenn Raffinesse sonst verfiele), dann Code. Konzept 07, „Die günstigere
 Sofortheilung je Heiler“.
 
-### Rückhaltung der Gegner-Debuffs: Deckung des anderen Tanks und der Schadensausteiler nicht gelesen · N
-
-Trägt der andere Tank beim Tankbuster seine große Minderung, Schutzwall oder eine Unverwundbarkeit, oder ein
-Schadensausteiler seine eigene Deckung (Riddle of Earth, persönliche Barriere), geht Reflexion, Zermürben oder Stumpfsinn
-trotzdem an den Tankbuster, und der folgende Raidwide trifft jedes Mitglied ohne die 10 %.
-Ort: Rückhaltung der Gegner-Debuffs (`HoldReprisalForRaidwide`), Bedingung „gedeckt“.
-Nächster Schritt: Bedingung „gedeckt“ am Getroffenen lesen, auf der Ebene aller Rollen; dann Code.
-Konzept 08, „Gegner-Debuffs am Tankbuster und am Raidwide“.
-
 ### Heilung vor Minderung: Minderung ohne Bedingung, dass die Heilung nicht reicht · N
 
 Minderungen fallen auch, wo die Heilung den Fall aufgehalten hätte, und fehlen danach der Streckung; seine Vorgabe

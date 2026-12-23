@@ -51,14 +51,11 @@ public sealed partial class DRK_Reborn : DarkKnightRotation
 		// is off cooldown every opportunity would go to the 3000 MP action and Reprisal would land only once the barrier is
 		// unavailable. In a pull that ordering is backwards; against a tankbuster it does not matter, which is why this only
 		// gates the pull branch. "Done" means Reprisal will not come before the barrier: its debuff lies, or it cannot be
-		// cast now (level, cooldown, switched off in RSR, refused by its own check). In this path the only rule that holds
-		// it while no barrier stands is the raidwide one, which needs a tankbuster on the player - and then the barrier goes
-		// on TankbusterOnMe anyway. A wait for a Reprisal that never comes would keep the barrier out of every pull (concept
-		// 10, "Reprisal zuerst").
+		// cast now (level, cooldown, switched off in RSR, kept for an announced raidwide, refused by its own check). A wait
+		// for a Reprisal that never comes would keep the barrier out of every pull (concept 10, "Reprisal zuerst").
 		// Arm's Length needs no such condition: it sits above the barrier in this path, so the path returns it first
 		// whenever it goes, and PackSlowed holds the barrier after it.
 		var reprisalDone = (HostileTarget?.HasStatus(false, StatusHelper.ReprisalStatus) ?? false)
-			|| HoldReprisalForRaidwide()
 			|| !ReprisalPvE.CanUse(out _, skipAoeCheck: true);
 
 		// In a pull the barrier has to stand on its own: a big mitigation running alongside drops

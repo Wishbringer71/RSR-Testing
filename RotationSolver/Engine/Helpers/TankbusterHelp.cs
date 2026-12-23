@@ -73,6 +73,76 @@ internal static class TankbusterHelp
 	}
 
 	/// <summary>
+	/// Whether a tankbuster is aimed at someone and everyone aimed at takes it covered: without help on the enemy he does
+	/// not end in the critical class. A hit the table has measured in this game version answers by what it leaves; one it
+	/// has not, by a tank's big mitigation, Rampart or invulnerability standing until the hit. Anyone else is not covered
+	/// without a figure: his own cover is smaller, and so is his health (concept 08, "Gegner-Debuffs am Tankbuster und am
+	/// Raidwide", A1319).
+	/// </summary>
+	internal static bool EveryTankbusterIsCovered()
+	{
+		var any = false;
+		var party = DataCenter.PartyMembers;
+		for (var i = 0; i < party.Count; i++)
+		{
+			var member = party[i];
+			if (member == null || member.IsDead)
+			{
+				continue;
+			}
+
+			var isPlayer = member.GameObjectId == Player.Object?.GameObjectId;
+			var predictedOnPlayer = isPlayer && DataCenter.BMRTankbusterReachesPlayer;
+			if (!predictedOnPlayer && !DataCenter.IsTankbusterAimedAt(member) && !AimedHitCallsForDefence(member, out _))
+			{
+				continue;
+			}
+
+			if (!TakesTankbusterCovered(member, predictedOnPlayer))
+			{
+				return false;
+			}
+
+			any = true;
+		}
+
+		return any;
+	}
+
+	private static bool TakesTankbusterCovered(IBattleChara member, bool predictedOnPlayer)
+	{
+		var isTank = member.IsJobCategory(JobRole.Tank);
+		uint actionId;
+		float left;
+		if (isTank ? DataCenter.AimedTankbusterLeaves(member, out actionId, out _, out left)
+			: DataCenter.AimedHitLeaves(member, out actionId, out _, out left, out _))
+		{
+			if (left <= Service.Config.HealthForDyingTanks)
+			{
+				return false;
+			}
+
+			if (isTank ? OtherConfiguration.TankbusterConfirmed(actionId) : OtherConfiguration.AimedHitConfirmed(actionId))
+			{
+				return true;
+			}
+		}
+
+		if (!isTank)
+		{
+			return false;
+		}
+
+		var hitWithin = DataCenter.AimedTankbustersLandWithin(member);
+		if (predictedOnPlayer)
+		{
+			hitWithin = Math.Max(hitWithin, DataCenter.BMRNextTankbusterIn + DataCenter.DefaultGCDTotal);
+		}
+
+		return TankbusterForecast.LongestCopy(member, StatusHelper.RampartStatus, false) >= hitWithin;
+	}
+
+	/// <summary>
 	/// Whether a measured cast aimed at <paramref name="member"/>, a member who is no tank, calls for a defence: by the same
 	/// verdict as help for a measured tankbuster (<see cref="MeasuredHitCallsForNoHelp"/>) - its share reaches a large
 	/// shield's, or it would leave him under the single heal line -, or its figure is one the running game version has not

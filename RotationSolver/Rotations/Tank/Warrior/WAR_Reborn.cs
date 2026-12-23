@@ -326,14 +326,13 @@ public sealed partial class WAR_Reborn : WarriorRotation
 			return true;
 		}
 
-		if (!HoldReprisalForRaidwide()
-			&& ShouldSustainMitigationDebuff(StatusHelper.ReprisalStatus)
+		if (ShouldSustainMitigationDebuff(StatusHelper.ReprisalStatus)
 			&& ReprisalPvE.CanUse(out act, skipAoeCheck: true, skipStatusProvideCheck: true))
 		{
 			return true;
 		}
 
-		if (!HoldReprisalForRaidwide() && ReprisalPvE.CanUse(out act, skipAoeCheck: true))
+		if (ReprisalPvE.CanUse(out act, skipAoeCheck: true))
 		{
 			return true;
 		}

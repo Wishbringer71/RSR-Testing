@@ -40737,6 +40737,25 @@ in keiner Sprache eingepflegt.
 - *Umfang:* nur mit der Option, ab Werk aus.
 - *Prüfgrad:* Wirkkette am Code, Compile, Prüfskripte; im Spiel nicht beobachtet.
 
+### A1319 · Gegner-Debuffs warten auf den Raidwide, wenn der Getroffene gedeckt ist, für jede Rolle (23.12.2026)
+
+- *Anlass:* TODO-Defekt. Reflexion wartete nur, wenn der Tankbuster den Spieler selbst traf. Traf er den anderen Tank unter
+  Verdammnis, ging sie an ihn, und der angesagte Raidwide danach traf jedes Mitglied ohne die 10 %. Zermürben und Stumpfsinn
+  kannten die Regel nicht.
+- *Behebung:* Eine Stelle für alle Rollen und Rotationen (`BaseAction.CanUse`, `KeepsEnemyDebuffForRaidwide`,
+  `TankbusterHelp.EveryTankbusterIsCovered`). Gedeckt ist, wer nach dem gemessenen Treffer über der Linie der kritischen
+  Klasse bleibt; ohne Messung nur ein Tank, dessen große Minderung, Schutzwall oder Unverwundbarkeit bis zum Zufügen steht.
+- *Über den Vorschlag hinaus:* Die Messung entscheidet zuerst. Damit entfällt der Preis des Vorschlags: Eine Barriere eines
+  Schadensausteilers wird gegen die Größe des Treffers gewogen, und ein Tank unter Schutzwall, den der gemessene Treffer
+  trotzdem in die kritische Klasse brächte, bekommt den Debuff. Die Deckung muss bis zum Treffer reichen, nicht nur stehen.
+- *Entfernt:* neun Aufrufe in fünf Dateien der vier Tanks und `HoldReprisalForRaidwide` (geschützt, jetzt ohne Aufrufer).
+- *Gegenthese:* Der Raidwide bleibt aus oder ein anderer deckt ihn. Dann fehlen 10 % an einem Treffer, der niemanden in
+  Gefahr bringt.
+- *Vorhersage:* In `DefenseTrace.log` steht „holding: … kept for the announced raidwide“ nur in Zeilen, deren „BMR raidwide
+  in“ mindestens 10 s nennt, weil der Debuff kürzer liegt; ohne Modul steht die Zeile nie. Maschinenlesbar:
+  `enemy-debuff-kept-for-raidwide`.
+- *Prüfgrad:* Wirkkette am Code, Compile, Prüfskripte; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
