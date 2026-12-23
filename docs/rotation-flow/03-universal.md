@@ -1913,6 +1913,15 @@ Schaden je Sekunde bleibt unter dem Beginn des Rudels, den der Tank ohnehin übe
 Heilung, nicht die Reihenfolge der Ziele. *Ausgeliefert, und nichts ändert sich:* wenn die Zielart nicht gewählt ist oder
 der Job im Rudel nur Flächen wirkt; der Heiler etwa merkt sie fast nur unter der Schwelle.
 
+**Ein Ziel, das vor dem Einschlag fällt,** wird nicht nach hinten gestellt (A1416). Das Spiel bricht den Zauber dann ab, und die
+schon gewirkte Zeit ist verloren. Gemessen an 13.252 eigenen Zaubern auf Gegner (30 Mitschnitte; gefallen heißt null LP, denn die
+Todesmeldung kommt erst 2 s danach): In 187 Fällen fiel das Ziel mehr als 0,5 s vor dem Ende, zusammen 86 s. Nur in 47 davon
+stand ein anderer kämpfender Gegner in Reichweite, zusammen 23 s. Eine Regel, die ein Ziel mit geschätzter Restzeit unter der
+Wirkzeit nach hinten stellt, hätte 8 dieser 47 erkannt und 3 s gespart; in 19 weiteren Fällen hätte sie ein Ziel gewechselt, das
+noch stand. Mit der doppelten Wirkzeit als Schranke wären es 15 erkannte, 7 s und 36 unnötige Wechsel. *Grund:* Die Schätzung
+folgt dem Verlauf der LP, und ein Gegner fällt am Ende meist durch einen großen Treffer anderer. *Preis der Nullvariante:* diese
+23 s über alle Mitschnitte.
+
 **Prüfgrad:** Modell, Compile; im Kampf nicht beobachtet.
 
 ## Zielart ohne Tank und Heiler

@@ -411,14 +411,6 @@ Ort: `SleepDiminishing`.
 Nächster Schritt: Regel für eine Art ohne Eintrag festlegen, das Ende der Immunität lernen; dann Code.
 Konzept 08, „Erkennung“.
 
-### Zielwahl: Ziel, das vor dem Einschlag des Zaubers stirbt · N
-
-194 von 15.958 eigenen Zaubern brach das Spiel ab, weil das Ziel während des Wirkens starb; je Fall ist die schon gewirkte
-Zeit verloren. Steht ein anderes Ziel in Reichweite, hätte es den Zauber genutzt.
-Ort: `ActionTargetInfo`, Reihenfolge der Gegner für Aktionen mit Wirkzeit.
-Nächster Schritt: ein Ziel, dessen geschätzte Restzeit unter der Wirkzeit liegt, hinter die anderen stellen; Irrtümer der
-Restzeit an den Mitschnitten auszählen. Konzept 03, „Einzelangriffe nach der Größe des Rudels“.
-
 ### Totenerweckung als Deckung: Bündel zurückgehalten, Walking Dead in Kauf genommen · N
 
 Steht Totenerweckung, hält der Plan jedes Bündel zurück; der Tank fällt auf 0 und stirbt, wenn er in 10 s keine Heilung

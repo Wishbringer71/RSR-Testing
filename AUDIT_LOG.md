@@ -41958,6 +41958,19 @@ legten nur Kummer, der allein den erlittenen Schaden hebt; sie kamen vom Gremlin
 
 **Prüfgrad:** Mitschnitte und Spielblätter. Savage und epische Raids fehlen darin.
 
+**Frage:** Soll ein Ziel, das vor dem Ende der Wirkzeit fällt, hinter die anderen rücken?
+
+**Messung** (30 Mitschnitte, 13.252 eigene Zauber auf Gegner): 187 Ziele fielen mehr als 0,5 s vor dem Ende, zusammen 86 s. Bei
+47 stand ein anderer kämpfender Gegner in Reichweite, zusammen 23 s. Mit einer Ausgleichsgeraden über die LP der letzten 30 s
+hätte die Regel 8 davon erkannt (3 s) und 19-mal unnötig gewechselt; mit doppelter Schranke 15 (7 s) und 36-mal.
+
+**Entscheidung:** nicht gebaut. Kein Plugin-Code. Konzept 03 fortgeschrieben.
+
+**Messfehler:** Die erste Zählung las die Todesmeldung (Zeile 25) und fand keinen Fall; sie kommt mindestens 2 s nach null LP.
+Verworfen, neu gezählt an Zeile 37 und 39.
+
+**Prüfgrad:** Mitschnitte. Die Restzeit ist aus den Trefferzeilen nachgerechnet, nicht aus RSRs eigener Reihe.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
