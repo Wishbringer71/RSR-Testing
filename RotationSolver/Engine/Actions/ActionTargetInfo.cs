@@ -141,6 +141,8 @@ public partial struct ActionTargetInfo(IBaseAction action)
 
 		AddSpikedTargets(validTargets, skipStatusProvideCheck, skipTargetStatusNeedCheck, targetFilter);
 
+		PreferMortalTargets(validTargets);
+
 		// In PvP an action whose text sets a crowd control prefers a target that does not nullify it; with none left it
 		// still hits an immune one for its damage (concept 25, "PvP: Wechselwirkungen und Synergien", A757).
 		if (DataCenter.IsPvP && !action.Setting.IsFriendly && validTargets.Count > 1 && ActionTooltip.AppliesCrowdControl(action.Info.ID))

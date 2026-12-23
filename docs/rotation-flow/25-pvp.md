@@ -255,13 +255,24 @@ ein Ziel zurück, das ihn größtenteils nähme. Der Text beider Zeilen ist glei
 beide als Guard.
 
 *Unverwundbare Ziele:* Unter Hallowed Ground („Impervious to most attacks.“) geht Schaden ins Leere. Solange
-„Ignore invincibility in PvP" aus ist (ab Werk), lässt RSR solche Ziele aus, ebenso ein Ziel unter Undead Redemption
-(3039), dessen Text lautet:
-„Most attacks cannot reduce your HP to less than 1. HP is restored with each weaponskill successfully delivered.“
-*Offen, mit Preis* (TODO, „PvP: Undead Redemption gilt als Unverwundbarkeit“): Undead Redemption ist keine
-Unverwundbarkeit; Schaden senkt die LP bis 1 und nimmt die Heilung seiner Waffenfertigkeiten wieder weg, und nach 10 s
-tötet ihn ein Treffer, wenn er niedrig gehalten wurde. Konstruktion: Er wird wie in PvE ein geschütztes Ziel hinter die
-übrigen gereiht, nicht ausgelassen. Preis: Schaden auf ihn tötet in den 10 s niemanden.
+„Ignore invincibility in PvP" aus ist (ab Werk), lässt RSR solche Ziele aus.
+*Keine Unverwundbarkeit (A1344):* Zwei Zustände der mitgelieferten Liste verhindern den Schaden nicht und stehen deshalb nicht
+mehr darin; wer sie selbst einträgt, behält sie.
+- *Relentless Rush* (3052) der Revolverklinge mindert den Schaden um 25 % für 4 s (Aktionsblatt 29130). Sie ist ein Ziel wie
+  jedes andere – gerade dann steht sie mitten unter ihren Gegnern.
+- *Undead Redemption* (3039) des Dunkelritters: „Most attacks cannot reduce your HP to less than 1“, und seine
+  Waffenfertigkeiten heilen ihn 10 s lang um ihren vollen Schaden (Eventide, Aktionsblatt 29097). Schaden senkt seine LP
+  und nimmt die Heilung wieder weg; am Ende tötet ihn ein Treffer, wenn er niedrig gehalten wurde. RSR greift ihn an, wo
+  kein anderer Gegner in Reichweite der Aktion steht, sonst zuerst die anderen, die sterben können. Endet der Zustand, bevor
+  die Aktion trifft, zählt er wie jeder. Eine Hinrichtung (Marksman's Spite, Meteodrive, Seiton Tenchu, Zantetsuken) geht nie
+  auf ihn, solange er hält: Bei 1 LP sähe jede wie ein sicherer Kill aus, und die Leiste wäre verloren.
+
+*Optionen, Undead Redemption:* (0) auslassen: Er heilt sich mit jeder Waffenfertigkeit voll, und der Kill nach Ablauf geht
+verloren. (A) wie jedes Ziel: Bei 1 LP zieht er als Ziel mit den wenigsten LP jeden Angriff auf sich, 10 s lang ohne Kill,
+während ein anderer stürbe. (B) gebaut: hinter die übrigen. *Preis:* Stehen andere in Reichweite, heilt er sich
+ungestört. *Falsifikation:* (1) *Kein Defekt:* widerlegt, der Text sagt Schaden zu. (2) *Option falsch:* wenn das Halten auf
+1 LP mehr Kills bringt als Schaden auf andere; ohne Mitschnitt unbelegt. (3) *Ausgeliefert, und nichts ändert sich?* Wenn
+„Ignore invincibility in PvP" an ist, ändert sich nur die Rangfolge und die Hinrichtung.
 
 ## PvP: Bewegung
 
@@ -447,7 +458,7 @@ Ziel. Erhoben an den Wirktexten aller 21 Jobs (Job-Guide) und den PvP-Rotationen
 | Primal Scream nimmt Gegnern im Kegel 15 s den Guard (Unguarded, 3021: „Unable to execute Guard.“) | Ein Ziel unter Unguarded kann den Nachschlag einer Hinrichtung (Meteodrive) nicht mit Guard abfangen | Keine eigene Regel |
 | Resilience, Guard und andere Immunität am Ziel gegen Bannzustände | Ein Stun verpufft, der Schaden der Aktion nicht | Eine Aktion, deren Wirktext einen Bannzustand setzt („Additional Effect: Stun/Bind/Heavy/Silence/Deep Freeze", Miracle of Nature), wählt unter ihren Kandidaten zuerst einen ohne Immunität; nur ohne ihn trifft sie ein immunes Ziel für ihren Schaden (A757). Immun ist ein Ziel unter einem Zustand, dessen Text die Bannzustände aufhebt („nullified", „immunity" zu Stun oder zu den Zuständen von Purify): Resilience, Guard, Inner Release, Hardened Scales, Swift und weitere, ohne Liste |
 | Unverwundbarkeit am Ziel (Hallowed Ground: „Impervious to most attacks.“) | Schaden geht ins Leere | RSR lässt solche Ziele aus („PvP: Ziele unter Guard und Unverwundbarkeit“, *Unverwundbare Ziele*) |
-| Undead Redemption am Ziel (3039: „Most attacks cannot reduce your HP to less than 1. HP is restored with each weaponskill successfully delivered.“) | Keine Unverwundbarkeit: Schaden senkt die LP bis 1 und nimmt die Heilung seiner Waffenfertigkeiten wieder weg; nach 10 s tötet ihn ein Treffer, wenn er niedrig gehalten wurde | Wie Hallowed Ground ausgelassen; offen („PvP: Ziele unter Guard und Unverwundbarkeit“, *Unverwundbare Ziele*) |
+| Undead Redemption am Ziel (3039: „Most attacks cannot reduce your HP to less than 1. HP is restored with each weaponskill successfully delivered.“) | Keine Unverwundbarkeit: Schaden senkt die LP bis 1 und nimmt die Heilung seiner Waffenfertigkeiten wieder weg; nach 10 s tötet ihn ein Treffer, wenn er niedrig gehalten wurde | Ziel hinter allen anderen, nie einer Hinrichtung („PvP: Ziele unter Guard und Unverwundbarkeit“, *Keine Unverwundbarkeit*) |
 | Rückgabe am Ziel (Nebula) | 4.000 je Angriff zurück | Gemieden wie jeder Gegner mit Stacheln (Konzept 03, „Gegner mit Stacheln“); Betrag und Abwägung: „PvP: Einschränkungen“ |
 | Hinrichtung und Tötung | Smite lädt nach Kill oder Assist neu, Seiton Tenchu darf erneut, Sole Survivor gibt 15 % LP und MP | Das Spiel lässt die Aktion wieder zu; RSR prüft sie jeden Frame und drückt sie, sobald sie geht |
 | Sprint und Hidden enden mit jeder Aktion | Der Spieler verliert Tempo oder Tarnung | Sprint geht außerhalb des Kampfes oder ohne Ziel („Sprint with no target, even near enemies", ab Werk an); die Ninja-Rotation drückt unter Hidden als Angriff nur Assassinate; die gemeinsamen Notaktionen und der Limit Break („PvP: Gemeinsame Aktionen“, „PvP: Limit Break“) gehen auch unter Hidden und beenden es, weil Überleben vor der Tarnung geht |

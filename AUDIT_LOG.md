@@ -41105,6 +41105,16 @@ Schwelle, wo Guard allein reicht.
 - *Prüfgrad:* Wirktexte, Code, Compile, Prüfskripte. Kein PvP-Mitschnitt; ob das Spiel Guard unter Hardened Scales annimmt,
   ist unbelegt.
 
+RSR ließ in PvP einen Dunkelritter unter Undead Redemption (10 s) und eine Revolverklinge unter Relentless Rush (4 s) aus, weil
+beide in Upstreams Liste der Unverwundbarkeiten standen. Keiner der Wirktexte sagt das: Der erste hält die LP über 0, der zweite
+mindert den Schaden um 25 %.
+- *Behoben:* Beide stehen nicht mehr in der Liste; ein eigener Eintrag bleibt. Der Dunkelritter kommt hinter die Gegner in
+  Reichweite, die sterben können (`StatusHelper.OutlivesHit`), und nie einer Hinrichtung.
+- *Klasse:* 33 Einträge der Liste gegen ihre englischen Texte gelesen; übrig bleiben mit anderem Text Chiten, Needles Out und
+  die zwei Stachelzustände (Regel der Stachelgegner), Covered (2413; was ein Treffer darauf bewirkt, unbelegt) und Who Is She
+  (Upstream, ohne Aussage zum Schaden).
+- *Prüfgrad:* Wirktexte, Code, Compile, Prüfskripte. Kein PvP-Mitschnitt.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

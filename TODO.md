@@ -97,14 +97,6 @@ Ort: Schreiben des Satzes.
 Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
 Konzept 22, „Satz je Stufe aus den Stufenführern“.
 
-### PvP: Undead Redemption gilt als Unverwundbarkeit · N
-
-RSR lässt einen gegnerischen Dunkelritter unter Undead Redemption 10 s lang aus, während er sich mit jeder
-Waffenfertigkeit heilt; der sichere Kill nach Ablauf geht verloren.
-Ort: Zielwahl in PvP, „Ignore invincibility in PvP“.
-Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
-Konzept 25, „PvP: Wechselwirkungen und Synergien“.
-
 ### PvP: Purify löst Bind nicht, obwohl Bind jede Bewegungsaktion sperrt · N
 
 Ein gebundener Spieler in einer gegnerischen Fläche kommt weder zu Fuß noch mit seiner Fluchtaktion heraus, und RSR

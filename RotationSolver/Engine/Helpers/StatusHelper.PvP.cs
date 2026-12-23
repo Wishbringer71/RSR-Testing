@@ -43,6 +43,18 @@ public static partial class StatusHelper
 		StatusID.Mounted,
 	];
 
+	/// <summary>
+	/// Whether no hit landing in <paramref name="landsIn"/> seconds kills the bearer: Undead Redemption keeps the HP at 1
+	/// or more for 10 s. Damage still lands and undoes his healing, so he stays a target - behind those who can die, and
+	/// never of a finishing blow, to which 1 HP looks like a certain kill (concept 25, "PvP: Ziele unter Guard und
+	/// Unverwundbarkeit", A1344).
+	/// </summary>
+	internal static bool OutlivesHit(this IBattleChara battleChara, float landsIn)
+	{
+		return battleChara.HasStatus(false, StatusID.UndeadRedemption)
+			&& !battleChara.WillStatusEnd(landsIn, false, StatusID.UndeadRedemption);
+	}
+
 	private static readonly System.Collections.Concurrent.ConcurrentDictionary<uint, bool> _nullifiesCrowdControl = new();
 
 	private static readonly System.Text.RegularExpressions.Regex Nullifies = new(@"nullif|immun",

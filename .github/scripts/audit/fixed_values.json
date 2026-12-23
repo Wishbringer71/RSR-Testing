@@ -4029,6 +4029,41 @@
    "status": "exception",
    "loop": "A1339",
    "reason": "Half a GCD: what an instant GCD is worth less than a spell runs from nothing to all of it, the loss is linear in it, so its mean decides; nothing at the decision tells the moment apart. cast_start_model.py compares 10, 50 and 90 %."
+  },
+  {
+   "file": "RotationSolver/Configuration/OtherConfiguration.cs",
+   "code": "new SetList(nameof(InvincibleStatus), StatusLists.InvincibleStatus, () => InvincibleStatus, v => InvincibleStatus = v, 151, 198, 350, 385, 945, 1303, 3039, 3052, 3054),",
+   "values": [
+    "151",
+    "198",
+    "350",
+    "385",
+    "945",
+    "1303",
+    "3039",
+    "3052",
+    "3054"
+   ],
+   "status": "exception",
+   "loop": "A1344",
+   "reason": "Rows of the game's Status sheet that left the built-in list; the identity of a status is a fact of the game, not a tuned value."
+  },
+  {
+   "file": "RotationSolver/Engine/Data/Resources/StatusLists.cs",
+   "code": "2267, 2413, 2654, 3012, 4175, 4410, 4443, 4875,",
+   "values": [
+    "2267",
+    "2413",
+    "2654",
+    "3012",
+    "4175",
+    "4410",
+    "4443",
+    "4875"
+   ],
+   "status": "exception",
+   "loop": "A1344",
+   "reason": "Rows of the game's Status sheet, each read by its English text; identities, not tuned values."
   }
  ]
 }

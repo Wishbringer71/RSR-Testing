@@ -18,6 +18,8 @@ public partial class CustomRotation
 	private bool PvPLimitBreak(out IAction? act)
 	{
 		return PvPLimitBreakFor(out act) && act is IBaseAction limitBreak
+			&& (!IsFinishingBlow(limitBreak.ID) || limitBreak.Target.Target is not { } finished
+				|| !finished.OutlivesHit(limitBreak.Info.CastTime))
 			&& (!Rushes.IsMatch(ActionTooltip.Text(limitBreak.ID))
 				|| GapCloserAllowed(limitBreak.Target.Target, pressed: (ActionID)limitBreak.ID));
 	}
@@ -26,6 +28,12 @@ public partial class CustomRotation
 	// attack") goes within the reach he allows damaging gap closers, as every other leap (concept 25, "PvP: Bewegung").
 	private static readonly System.Text.RegularExpressions.Regex Rushes = new(@"Rushes target|charges forward|jumping (?:physical )?attack",
 		System.Text.RegularExpressions.RegexOptions.Compiled);
+
+	private static bool IsFinishingBlow(uint limitBreak)
+	{
+		return limitBreak is PvPLimitBreakRow.MarksmansSpite or PvPLimitBreakRow.Meteodrive or PvPLimitBreakRow.SeitonTenchu
+			or PvPLimitBreakRow.Zantetsuken;
+	}
 
 	private bool PvPLimitBreakFor(out IAction? act)
 	{
