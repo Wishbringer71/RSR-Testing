@@ -690,6 +690,11 @@ internal static partial class RotationUpdater
 			return false;
 		}
 
+		if (_renamedRotations.TryGetValue(name, out var renamed))
+		{
+			return type == renamed;
+		}
+
 		return type.FullName == name
 			|| type.Name == name
 			|| name.EndsWith("." + type.Name, StringComparison.Ordinal);

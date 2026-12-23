@@ -1126,6 +1126,7 @@ public partial class DutyRotation
 	{
 		setting.ActionCheck = () => WhiteMageLevel >= 1;
 		setting.IsFriendly = true;
+		setting.GCDSingleHeal = true;
 	}
 
 	static partial void ModifyOccultCureIiiPvE(ref ActionSetting setting)
@@ -1451,6 +1452,7 @@ public partial class DutyRotation
 	{
 		setting.ActionCheck = () => RedMageLevel >= 2;
 		setting.IsFriendly = true;
+		setting.GCDSingleHeal = true;
 		setting.CreateConfig = () => new ActionConfig()
 		{
 			AoeCount = 1,

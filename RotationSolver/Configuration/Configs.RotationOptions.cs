@@ -16,6 +16,12 @@ internal partial class Configs
 				? value
 				: null;
 
+	/// <summary>The value of the setting under a name <paramref name="type"/> had before (<see cref="Updaters.RotationUpdater.FormerlyNamed"/>).</summary>
+	internal string? FormerRotationConfiguration(Type type, bool unchosen, string name)
+		=> _rotationConfigurationsDict.TryGetValue(ConfigScope.Current, out var byChoice)
+			? Updaters.RotationUpdater.FormerlyNamed(byChoice, type, unchosen, name)
+			: null;
+
 	/// <summary>Stores <paramref name="value"/> for the rotation setting <paramref name="name"/> under the choice
 	/// <paramref name="choiceKey"/> for that job.</summary>
 	internal void StoreRotationConfiguration(string choiceKey, string name, string value)

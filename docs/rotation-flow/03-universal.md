@@ -1569,8 +1569,21 @@ schreibt „starfall: waits for phantom rejuvenation …“. *Herkunft:* Anlass 
     *Gewählt:* (c), an einer Stelle (`RotationConfigBase`), für jeden Job und jede Rotation.
   - *Abwägung im Kampf:* Mit (c) heilt WHM_Reborn als Ersatz mit seinen eigenen Werten oder, nie eingestellt, mit
     seinen Voreinstellungen. Eine Schwelle, die er für BeirutaWHM gesetzt hat, gilt dort nicht mehr. Das ist gewollt:
-    Gleiche Namen bedeuten in zwei Rotationen nicht dasselbe. Preis: Eine Rotation, die umbenannt wurde und die
-    `MatchesRotationName` nicht mehr erkennt, beginnt mit ihren Voreinstellungen.
+    Gleiche Namen bedeuten in zwei Rotationen nicht dasselbe.
+  - *Frühere Schlüssel (A1296):* Fehlt ein Wert unter dem eigenen Schlüssel, liest die Rotation ihn unter jedem Schlüssel
+    des Jobs, der sie früher nannte (`RotationUpdater.FormerlyNamed`): derselbe Klassenname in einem anderen Namensraum,
+    ein eingetragener früherer Name und, für die Ersatzrotation, der leere Schlüssel. Geschrieben wird nur unter dem
+    eigenen. Dienstrotationen lesen ebenso. *Ohne das* begänne eine Rotation bei Werkswerten, obwohl sie eingestellt ist,
+    in drei Lagen: Wer nie gewählt hat und seine laufende Rotation in der Liste anklickt, wechselte vom leeren Schlüssel
+    auf den Typnamen; wer nach dem Umzug der Namensräume (Upstream a1013370d, 17.11.2026) neu wählt, vom alten auf den
+    neuen; und die Einstellungen der Dienstrotationen – Kreszentia, Bozja, Varianten –, die immer unter dem Typnamen
+    liegen, fielen mit dem Umzug ohne eine Wahl weg.
+    - *Eingetragen* sind zwei Namen, die der Klassenname nicht trägt: `RotationSolver.ExtraRotations.Healer.WHM_Reborn`
+      hieß bis zum Umzug die Rotation, die jetzt `BeirutaWHM` heißt, und trifft nach dem Klassennamen die mitgelieferte
+      WHM_Reborn; `BozjaDefault` heißt jetzt `BozjaReborn`.
+    - *Verworfen:* die Werte beim Laden umziehen. Ein falsch zugeordneter Schlüssel überschriebe dabei Werte, und der
+      Umzug liefe für Rotationen, die erst später geladen werden, ins Leere. *Preis der Lesung:* Stellt jemand einen Wert
+      auf Werk zurück, steht der Werkswert unter dem eigenen Schlüssel; der alte bleibt liegen und wirkt nicht mehr.
   - *Falsifikation:* (1) Kein Defekt: Seine Zeile zeigt den Wechsel mit fremden Werten. Hält nicht. (2) Option falsch:
     Die Werte eines Spielers, der nie gewählt hat, liegen unter dem leeren Schlüssel; (c) liest ihn für die
     Ersatzrotation weiter. Hält nicht, solange die Ersatzrotation dieselbe bleibt. *Offen, mit Preis* (TODO,

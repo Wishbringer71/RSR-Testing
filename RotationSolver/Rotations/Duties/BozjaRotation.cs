@@ -160,6 +160,7 @@ public partial class DutyRotation
 	static partial void ModifyLostCurePvE(ref ActionSetting setting)
 	{
 		setting.IsFriendly = true;
+		setting.GCDSingleHeal = true;
 	}
 
 	static partial void ModifyLostCureIiPvE(ref ActionSetting setting)

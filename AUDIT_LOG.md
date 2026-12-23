@@ -40331,6 +40331,23 @@ Schaden einstecken muss. Konzept 21, K8, *Stärkung nur, wo sie wirkt* (Z63); Ko
 - *Prüfgrad:* Compile, Prüfskripte, Spielblätter; im Spiel nicht beobachtet.
 - *Vorhersage:* ACT-Mitschnitt aus the Ghimlyt Dark: keine Aktion des Spielers auf den Colossus, während er 14574 wirkt.
 
+### A1296 · Neubewertung der Upstream-Commits, fünfter Teil: Einstellungen unter früheren Rotationsnamen, Heilabbruch (23.12.2026)
+- *Anlass:* Funde eines Hilfsagenten zu a1013370d und c79f584a5; am Code, an der Versionsgeschichte und an den
+  Spielblättern nachgeprüft. Zwei der drei Verlustlagen (leerer Schlüssel, Dienstrotationen) fand erst die Nachprüfung.
+- *Einstellungen:* Upstreams Umzug der Namensräume (a1013370d, 17.11.2026) ließ die Wahl des Spielers gelten, die Werte
+  aber nicht. Eine Rotation begann bei Werkswerten, obwohl sie eingestellt war: nach einer neuen Wahl unter dem neuen
+  Typnamen; wenn jemand, der nie gewählt hatte, seine laufende Rotation in der Liste anklickte (seit A1057, eigener
+  Fehler: der Wechsel vom leeren Schlüssel war nicht bedacht); und bei jeder Dienstrotation, die vor dem Umzug
+  eingestellt war. Jetzt liest sie unter ihren früheren Schlüsseln (`RotationUpdater.FormerlyNamed`).
+  „RotationSolver.ExtraRotations.Healer.WHM_Reborn“ meint BeirutaWHM, nicht WHM_Reborn.
+- *Seine Datei vom 16.12.2026:* Für jeden Job liegt alles unter dem leeren Schlüssel; betroffen wäre er beim ersten
+  Klick auf eine Rotation gewesen. Dienstrotationen hatte er dort nicht eingestellt.
+- *Heilabbruch:* „Stop single-target GCD heals once the target is above the threshold“ traf Vitakupo, Occult Cure II und
+  Lost Cure nicht; alle drei tragen jetzt `GCDSingleHeal`, und der Abbruch sucht auch unter den Aktionen der Dienstrotation. Die übrigen
+  Einzelheilzauber mit Wirkzeit tragen das Kennzeichen (Durchsicht aller Heilzauber der Rotationen).
+- Konzept 03, „Jede Rotation ihre eigenen Werte“; 07, „Einen Heilzauber abbrechen, den andere überflüssig gemacht haben“.
+- *Prüfgrad:* Compile, Prüfskripte; Versionsgeschichte der Klassennamen; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
@@ -40775,3 +40792,4 @@ geben den Stand vom 14.10.2026 wieder.
 | C287 | A449 und Konzept 13, *Barriere* (Stand 1bfdb1fbf): Die Schadenszahl eines Treffers enthalte den Teil, den eine Barriere auffing | Widerrufen in A1281: Vier Treffer eines Mitschnitts trugen die Aussage. An 28 Mitschnitten fiel die Gesundheit in 6.208 teilweise geschluckten Treffern genau um den gemeldeten Betrag, in 8 weniger; ganz geschluckte melden null (5.638 zu 13). |
 | C288 | A849, Konzept 08: Ein zweiter Sanctus im GCD-Takt überschreibt den Rest der laufenden Betäubung; die Kette deckt 5,5 s ohne und 7,0 s mit Einschub | Eine kürzere Betäubung ersetzt eine länger laufende nicht. Der Verlust entsteht bei den Gegnern, die der zweite Sanctus vor der Landung der ersten Betäubung trifft: 7,0 s ohne, 7,8 s mit Einschub (A1285) |
 | C289 | A606 (06.11.2026) und Konzept 14: Trick Attack trage die Schwelle „Time to kill“ 10 s wirksam, Kunai's Bane mit derselben Vorgabe jetzt auch | Widerrufen in A1292: Beim Anlegen der Einstellung setzte `BaseAction.Config` die Schwelle jeder Aktion mit `TargetStatusProvide` auf 0; beide Debuffs fielen weiter auf jedes sterbende Rudel. Gelesen war die Vorgabe der Rotation, nicht der Wert, der im Spiel ankommt. | A1292 |
+| C290 | A1057 (13.12.2026) und Konzept 03: Dass jede Rotation unter dem Schlüssel liest, der sie nennt, koste nur bei einer Umbenennung, die `MatchesRotationName` nicht erkennt, ihre Werte | Widerrufen in A1296: Auch wer nie gewählt hatte und seine laufende Rotation in der Liste anklickte, verlor sie, weil der Schlüssel vom leeren auf den Typnamen wechselte; ebenso jede Dienstrotation mit dem Umzug der Namensräume. | A1296 |

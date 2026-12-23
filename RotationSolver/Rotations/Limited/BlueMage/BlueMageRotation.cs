@@ -716,6 +716,7 @@ public partial class BlueMageRotation
 	static partial void ModifyPomCurePvE(ref ActionSetting setting)
 	{
 		setting.IsFriendly = true;
+		setting.GCDSingleHeal = true;
 	}
 
 	static partial void ModifyGobskinPvE(ref ActionSetting setting)

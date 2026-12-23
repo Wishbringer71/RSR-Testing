@@ -114,7 +114,7 @@ internal static partial class CancelCastUpdater
 	private static bool ShouldStopHealing(IPlayerCharacter player, IBattleChara? castTarget)
 	{
 		if (!Service.Config.StopHealingAfterThresholdExperimental2 || castTarget == null
-			|| ((ActionID)player.CastActionId).GetActionFromID(true, RotationUpdater.CurrentRotationActions)
+			|| ((ActionID)player.CastActionId).GetActionFromID(true, RotationUpdater.CurrentRotationActions, RotationUpdater.CurrentDutyRotationActions)
 				is not IBaseAction { Setting.GCDSingleHeal: true })
 		{
 			return false;

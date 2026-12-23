@@ -33,6 +33,42 @@ internal static partial class RotationUpdater
 			&& rotations.Count > 0
 			&& Fallback(rotations).GetType() == rotation.GetType();
 
+	// Names a rotation was stored under that its class name does not give. "WHM_Reborn" of the former ExtraRotations would
+	// otherwise name the rotation RSR ships.
+	private static readonly Dictionary<string, Type> _renamedRotations = new()
+	{
+		["RotationSolver.ExtraRotations.Healer.WHM_Reborn"] = typeof(Rotations.Healer.WhiteMage.BeirutaWHM),
+		["DefaultRotations.Duty.BozjaDefault"] = typeof(Rotations.Duties.BozjaReborn),
+	};
+
+	/// <summary>
+	/// The value of the setting <paramref name="name"/> stored under a name <paramref name="type"/> had before, or null:
+	/// the same class in another namespace, a listed former name, and with <paramref name="unchosen"/> the empty choice
+	/// (concept 03, "Jede Rotation ihre eigenen Werte", A1296).
+	/// </summary>
+	internal static string? FormerlyNamed<TSettings>(IEnumerable<KeyValuePair<string, TSettings>> stored, Type type, bool unchosen, string name)
+		where TSettings : class, IDictionary<string, string>
+	{
+		string? formerKey = null, value = null;
+		foreach (var (key, settings) in stored)
+		{
+			// Of several former names the last in order: "RotationSolver.…" came after "RebornRotations.…".
+			if ((key.Length == 0 ? unchosen : MatchesRotationName(type, key))
+				&& (formerKey == null || string.CompareOrdinal(key, formerKey) > 0))
+			{
+				lock (settings)
+				{
+					if (settings.TryGetValue(name, out var found))
+					{
+						(formerKey, value) = (key, found);
+					}
+				}
+			}
+		}
+
+		return value;
+	}
+
 	/// <summary>
 	/// Whether the game's thread may build the rotations of <paramref name="job"/> now (concept 24, "Der erste Aufbau der
 	/// Rotationen eines Jobs", A1071): once their group is compiled on a background thread, or in a fight after waiting one

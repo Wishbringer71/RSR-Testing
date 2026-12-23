@@ -1860,7 +1860,9 @@ aus; `CancelCastUpdater.ShouldStopHealing`, A332, A545). Der Text der Option nen
 the target above the healing threshold while you're casting, the cast is interrupted so you don't waste MP." Gelesen
 nach seinem Zweck – kein Mana für Heilung, die ein anderer überflüssig gemacht hat – zählt jede Heilung außer der des
 Spielers, seiner Objekte und der Gegner. Ein
-Einzelheilzauber (`GCDSingleHeal`) bricht im Kampf ab, wenn alle vier Bedingungen gelten:
+Einzelheilzauber (`GCDSingleHeal`) bricht im Kampf ab, wenn alle vier Bedingungen gelten. Dazu zählen auch Vitakupo
+(Action 18303) des Blaumagiers und Occult Cure II (49067, 49093) der Phantomjobs, beide 1,5 s Wirkzeit und mit Mana,
+und Lost Cure (20726, 2 s Wirkzeit) aus Bozja (A1296): Der Text der Option nennt keinen Job, und wer sie einschaltet, erwartet sie bei jedem Einzelheilzauber.
 - Das Ziel brauchte die Heilung, als der Zauber begann – dieselbe Entscheidung wie die Heilflagge
   (`StateUpdater.NeedsSingleHealSpell`).
 - Seitdem ist Heilung eines anderen auf ihm gelandet (`HealFromOthers`). Das ist zum einen eine Aktion, deren
