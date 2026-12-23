@@ -595,9 +595,13 @@ Sperre in den letzten GCD reicht, und der Plan zöge die Unverwundbarkeit, wo na
 Ein Druck, der nach dem Snapshot ankäme, unterbleibt; er kostete eine Abklingzeit, ohne den Treffer zu ändern. Endet der Stun nach dem Ende des Wirkens, geht für diesen Treffer nichts hinaus.
 
 **Warum so, und was ausgeschlossen ist:**
-- Vorbeugend vor einem Stun zu drücken geht ohne BossModReborn nicht: Ein Stun ist nur über ein Modul vorhersagbar.
-  Mit Modul wäre ein Druck vor dem Stun möglich; gebaut ist er nicht, und eine Abwägung dafür oder dagegen ist nicht
-  erhoben (*Offen*, TODO, „Tankbuster-Plan: Druck vor einem angesagten Stun“).
+- Vorbeugend vor einem Stun zu drücken scheidet aus: Kein Signal kündigt ihn an. BossModReborn reicht Schaden, Rückstoß,
+  Pausen und die Sondermodi Pyretic, Stillstand, Frost und Irreführung weiter, aber keinen Stun; der steht nur in
+  einzelnen Modulen als Hinweistext (`IPCProvider`, e5bdd0b6d, 18.12.2026). Gebraucht wurde es bisher nicht: In 30
+  Mitschnitten lag bei keinem der 178 Tankbuster, die ein Gegner auf einen Spieler wirkte, während des Wirkens ein Status
+  auf dem Ziel, der seine Aktionen sperrt; die Mitschnitte reichen bis Extreme und Unreal, ein epischer Raid fehlt. Kommt
+  ein Stun dort vor, gelten die Punkte 2, 5 und 6: Nach ihm gehen die Glieder, die noch hineinpassen, sonst die
+  Unverwundbarkeit. *Preis:* Reicht der Stun bis zum Ende des Wirkens, trifft der Tankbuster ohne Abwehr.
 - Die Sperre an `GetActionStatus` zu erkennen scheidet aus: Welche Rückgabe einen Stun meint, ist unbelegt; der Status
   ist belegt und nennt die Restzeit.
 - Ein falsch erkannter Status mit `LockActions`, unter dem Fähigkeiten doch gehen, kostet nichts: keine Ablehnung

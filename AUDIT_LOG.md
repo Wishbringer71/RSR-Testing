@@ -41460,6 +41460,12 @@ Im Pull ging Urflackern über den Heilpfad, der vor der Einzelabwehr läuft, an 
 - *Preis:* Ein nicht kritisches Mitglied hängt bis nach dem Pull am Heiler.
 - *Prüfgrad:* Wirktexte, Compile; kein Mitschnitt als Krieger, im Spiel nicht beobachtet; die Übersetzungen hat kein Muttersprachler gelesen.
 
+Die Prämisse des Punkts trägt nicht: BossModReborn kündigt keinen Stun an.
+- *Quelle:* Alle Schnittstellen von BossModReborn (`IPCProvider`, e5bdd0b6d, 18.12.2026) gelesen; keine nennt einen Stun, die Sondermodi sind Pyretic, Stillstand, Frost und Irreführung.
+- *Messung:* 30 Mitschnitte, 178 verschiedene Tankbuster-Casts auf Spieler, keiner mit einem Status auf dem Ziel, der Aktionen sperrt; dieselbe Abfrage fand in denselben Mitschnitten 397 Einträge „Stun“ und 583 „Down for the Count“ auf Spielern.
+- *Ergebnis:* kein Code. Konzept 09, „Spielerweite Sperre und Frist“.
+- *Prüfgrad:* Quelltext und Messung; ein epischer Raid ist nicht in den Mitschnitten.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

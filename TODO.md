@@ -557,14 +557,6 @@ Ort: Zustand Z1 und Invariante 2 des Tankbuster-Plans, Abwehr ohne Heiler.
 Nächster Schritt: Vorlage an ihn im Loop ausarbeiten (seine Präzisierung zu „alles“ gegen die Rangordnung); dann Code.
 Konzept 09, „Die Zustände je Wirken“.
 
-### Tankbuster-Plan: Druck vor einem angesagten Stun · N
-
-Sagt ein BossModReborn-Modul einen Stun vor einem Tankbuster an, wird kein Glied vor dem Stun gedrückt; ob das den Tank
-ohne Abwehr lässt, ist nicht abgewogen.
-Ort: Druckplätze und Frist des Plans.
-Nächster Schritt: Abwägung Fenster gegen Zeitpunkt des Stuns; dann Code.
-Konzept 09, „Spielerweite Sperre und Frist“.
-
 ### Urflackern: Ziele unter wirkungsloser Heilung ausgeschlossen · N
 
 Unter Fluch des Drachen und Chaoserde bekommt ein Mitglied kein Urflackern, obwohl Minderung und Barriere dort wirken
