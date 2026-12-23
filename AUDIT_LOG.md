@@ -41314,6 +41314,18 @@ Liste den Tank, den niemand schlug.
   Bestätigung und die Ausnahme oben. Nichts ändert sich – solange der Tank die Gegner hält, richtig so.
 - *Prüfgrad:* Code, Wirktexte, Compile; kein Mitschnitt mit dieser Lage geprüft, im Spiel nicht beobachtet.
 
+Brauchte der Tankbuster-Plan das Glied, das auch einem kritischen Schadensausteiler hülfe, behielt der Tank es, obwohl seine Unverwundbarkeit bereitstand; der andere starb
+an einem Treffer, den beide überlebt hätten. Beim anderen Tank galt die Übernahme schon.
+- *Regel:* Kann die Unverwundbarkeit vor dem letzten GCD übernehmen und ist der Tank selbst nicht kritisch, gewinnt jedes kritische Mitglied (`HelpWinsTriage`). Beim
+  Krieger geht Abschütteln unter derselben Bedingung auch, wenn der gemessene Raidwide nur ein Mitglied tötet (`AnnouncedAreaHitCostsMoreThanATank`).
+- *Ausnahme:* Totenerweckung übernimmt nur gegen einen anderen Tank; danach steht der Dunkelritter bei 1 LP und stirbt ohne Heilung in voller Höhe.
+- *Preis:* 240 bis 420 s Abklingzeit fehlen einem späteren Tankbuster, der wieder ein Bündel hat.
+- *Falsifikation:* Kein Defekt – Schadensausteiler sind wiederbelebbar; Wiederbelebung und Schwäche kosten mehr als eine Unverwundbarkeit, die sonst oft liegen bleibt. Option falsch –
+  der Plan sieht die Unverwundbarkeit bereit, das Spiel lehnt sie ab; dieselbe Lage trägt der Plan schon beim anderen Tank (Neuversuch in jedem Durchlauf). Nichts
+  ändert sich – ohne gemessenen Tankbuster oder mit „Use invulnerability before a tankbuster that would kill you“ aus.
+- *Nachgezogen:* Konzept 09 sagte an einer Stelle noch, ein nur von BossModReborn angekündigter Tankbuster nenne dem anderen Tank keine Hilfe (seit A1357 falsch).
+- *Prüfgrad:* Code, Wirktexte, Compile; im Spiel nicht beobachtet, kein zweiter Prüfer.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

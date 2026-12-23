@@ -498,17 +498,18 @@ gedrückt ist oder der Plan es nicht mehr braucht (`HelpTakesNeededMember`, Gatt
   Plan rechnet ohne das Glied weiter, meist teurer. Die Unverwundbarkeit zählt dabei nicht als Ersatz, sonst erzwänge
   jede Hilfe die Kanone auf Spatzen.
 - *Triage* (`HelpWinsTriage`), wenn beide es brauchen: Ein kritischer Heiler gewinnt („fällt der Heiler, fällt die
-  Gruppe"). Ein kritischer Schadensausteiler nicht („am ehesten entbehrlich"). Ein kritischer anderer Tank gewinnt,
-  solange deine Unverwundbarkeit vor dem letzten GCD übernehmen kann und du selbst nicht kritisch bist; dann geht die
-  Hilfe, der Plan zieht für dich die Unverwundbarkeit, und beide überleben. Kann sie es nicht, behältst du das Glied
-  (D3): Dein Glied wirkt gegen einen gemessenen Treffer zu bekanntem Zeitpunkt; den kritischen Stand des anderen
-  können die Heiler bis zu seinem nächsten Treffer noch ändern. Die Übernahme durch deine Unverwundbarkeit, die beim
-  anderen Tank beide überleben lässt, ist für einen kritischen Schadensausteiler nicht gebaut: Er stirbt an einem
-  Treffer, den du mit der Unverwundbarkeit auch überstündest. Die Unterscheidung ist meine Ableitung aus D2 und D3
-  (A267), nicht seine (*Offen, mit Preis*, TODO, „Triage: Übernahme durch die Unverwundbarkeit auch für einen
-  Schadensausteiler“: Konstruktion: kann deine Unverwundbarkeit vor dem letzten GCD übernehmen und bist du nicht
-  kritisch, gewinnt jedes kritische Mitglied; Totenerweckung zählt dabei nicht als Übernahme; Preis: die
-  Unverwundbarkeit, 240 bis 420 s Abklingzeit, fehlt einem späteren Tankbuster).
+  Gruppe"). Jedes andere kritische Mitglied gewinnt, solange deine Unverwundbarkeit vor dem letzten GCD übernehmen kann und
+  du selbst nicht kritisch bist; dann geht die Hilfe, der Plan zieht für dich die Unverwundbarkeit, und beide überleben.
+  Kann sie es nicht, behältst du das Glied (D3), auch gegen einen Schadensausteiler („am ehesten entbehrlich"): Dein Glied wirkt gegen einen gemessenen Treffer zu bekanntem Zeitpunkt; den kritischen Stand des anderen
+  können die Heiler bis zu seinem nächsten Treffer noch ändern.
+  - *Totenerweckung* zählt nur gegen einen anderen Tank als Übernahme, nicht gegen einen Schadensausteiler: Sie lässt dich auf 1 LP
+    fallen, und du stirbst, wenn dich danach keine Heilung in Höhe deiner maximalen LP erreicht. Ein sicherer Tod gegen einen
+    wahrscheinlichen des Tanks lohnt nur bei gleicher Rolle.
+  - *Preis:* Die Unverwundbarkeit (240 bis 420 s Abklingzeit) fehlt einem späteren Tankbuster. Er wiegt leichter als der Tod: Der spätere Treffer hat
+    wieder ein Bündel, und der Tote liefert bis zur Wiederbelebung nichts und danach unter Schwäche weniger.
+  - *Im Kampf:* Revolverklinge, gemessener Tankbuster in 4 s, Herz des Korunds ist das Glied, ohne das kein Bündel trägt; ein Magier steht nach einem
+    Raidwide in der kritischen Klasse, und der nächste Treffer kommt mit dem Tankbuster. Herz des Korunds geht auf ihn, Meteoritenfall
+    auf dich; beide stehen danach.
 - Für einen ungemessenen Tankbuster gilt die Triage des Kriegers (Abschnitt „Krieger: Urimpuls für sich oder Urflackern für andere").
 
 **Abschütteln hebt Glieder auf (K1):** Es hebt Rachsucht, Verdammnis, Urinstinkt, Urimpuls und Kampfrausch auf und kommt
@@ -522,8 +523,8 @@ aus Einzelheilung und Flächenabwehr, die beide vom Zurückhalten frei sind (`WA
   weicht das Warten wie bei Urimpuls. Hebt das Spiel Urinstinkt doch nicht auf, bleibt nur dieser Preis (A1326).
 - Ist ein solches Glied gebraucht, hält Abschütteln auch bei Gefahr für die Gruppe zurück, **außer** der gemessene
   Raidwide tötet nach den Zahlen einen Heiler oder mehr als ein Mitglied (D2): Dann kostet er die Gruppe mehr als ein
-  toter Tank. Tötet er genau einen Schadensausteiler, bleibt das Glied – ein toter Tank kostet meist den Kampf (Abschnitt „Die Triage: wer verzichtet, wenn beide es brauchen“); kann deine Unverwundbarkeit übernehmen, ist der Tank nicht die Alternative (TODO, „Triage: Übernahme durch die
-  Unverwundbarkeit auch für einen Schadensausteiler“). Gezählt wird mit dem gemessenen Anteil des Raidwides an den vorhergesagten effektiven LP jedes Mitglieds;
+  toter Tank. Tötet er genau einen Schadensausteiler oder Tank, bleibt das Glied – ein toter Tank kostet meist den Kampf (Abschnitt „Die Triage: wer verzichtet, wenn beide es
+  brauchen“) –, außer Holmgang kann vor dem letzten GCD übernehmen und der Krieger ist nicht kritisch: Dann überleben beide. Gezählt wird mit dem gemessenen Anteil des Raidwides an den vorhergesagten effektiven LP jedes Mitglieds;
   Unverwundbare und Tote zählen nicht (`DataCenter.AnnouncedHitKills`).
 
 **Befohlenes Objektziel (K5):** Steht eine Aktion mit Objektziel als Befehl in der Warteschlange, zählt der Plan sie
@@ -1460,8 +1461,8 @@ Schadensausteiler ist es. Seine Ordnung stellt die Gefährdung vor die Rolle; di
   einen Treffer, der den anderen Tank trifft — und gerade der könnte es brauchen. Der Fehler schützt den Krieger und
   kostet den Getroffenen: Urflackern fehlt dem anderen Tank an genau diesem Treffer. Er endet, sobald der Tankbuster als
   nächster vorhergesagter Treffer im Minderungsfenster steht und die Maske ihn zuordnet; der andere Tank bekommt die
-  Hilfe dann nur mit Marker oder gelistetem Zauber, weil ein nur von BossModReborn angekündigter Tankbuster auf ihn der
-  Hilfe kein Ziel nennt (Abschnitt „Hilfe für das Ziel eines Tankbusters“). Preis: ein Tankbuster auf den zweiten in der
+  Hilfe dann auch bei einem nur von BossModReborn angekündigten Tankbuster (Abschnitt „Wen eine Vorhersage außer dir
+  nennt“). Preis: ein Tankbuster auf den zweiten in der
   Feindseligkeit ohne Urflackern; Häufigkeit unbelegt. Gegen (b) verliert ein kritischer Schadensausteiler (Zeile
   „Schadensausteiler“ unter „Die Triage: wer verzichtet, wenn beide es brauchen“).
 - Ohne Tankbuster-Signal greift nur (b). Ohne Bloodwhetting in der

@@ -583,14 +583,6 @@ Ort: Zustand Z1 und Invariante 2 des Tankbuster-Plans, Abwehr ohne Heiler.
 Nächster Schritt: Vorlage an ihn im Loop ausarbeiten (seine Präzisierung zu „alles“ gegen die Rangordnung); dann Code.
 Konzept 09, „Die Zustände je Wirken“.
 
-### Triage: Übernahme durch die Unverwundbarkeit auch für einen Schadensausteiler · N
-
-Kann die eigene Unverwundbarkeit den Tankbuster übernehmen, behält der Tank trotzdem das Glied gegen einen kritischen
-Schadensausteiler; der stirbt an einem Treffer, den der Tank mit der Unverwundbarkeit auch überstünde.
-Ort: `HelpWinsTriage`, `WAR_Reborn.ShakeItOffTakesNeeded`.
-Nächster Schritt: Übernahme für jedes kritische Mitglied, Totenerweckung ausgenommen; dann Code.
-Konzept 09, „Andere Pfade, die dem Plan ein Glied nehmen“.
-
 ### Tankbuster-Plan: Druck vor einem angesagten Stun · N
 
 Sagt ein BossModReborn-Modul einen Stun vor einem Tankbuster an, wird kein Glied vor dem Stun gedrückt; ob das den Tank

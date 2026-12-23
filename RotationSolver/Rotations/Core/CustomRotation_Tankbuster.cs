@@ -416,9 +416,10 @@ public partial class CustomRotation
 	/// The triage for every help of a tank that takes a member what he needs himself - Nascent Flash, Heart of Corundum
 	/// (concept 09, "Die Triage: wer verzichtet, wenn beide es brauchen"): a healer in the critical class wins, as the
 	/// party falls with its healer. Against an unmeasured tankbuster, any other member in the critical class wins while
-	/// you are not critical yourself: his death is certain, yours only possible. Against a measured one (K2-K4) another
-	/// tank wins only while your invulnerability can take over and you are not critical - then both live; without it
-	/// your death without the member is measured and certain (D3), and a damage dealer does not win. When the help goes,
+	/// you are not critical yourself: his death is certain, yours only possible. Against a measured one (K2-K4) any
+	/// other member wins only while your invulnerability can take over and you are not critical - then both live; without
+	/// it your death without the member is measured and certain (D3). Living Dead takes over only against another tank: it
+	/// drops you to 1 HP and kills you unless your full HP is healed after it. When the help goes,
 	/// the plan reckons without the member and draws the invulnerability if nothing less survives.
 	/// </summary>
 	internal static bool HelpWinsTriage(IBattleChara member)
@@ -439,8 +440,12 @@ public partial class CustomRotation
 			return !playerCritical;
 		}
 
-		return member.IsJobCategory(JobRole.Tank) && _invulnerabilityCanTakeOver && !playerCritical;
+		return InvulnerabilityTakesOver && !playerCritical
+			&& (member.IsJobCategory(JobRole.Tank) || !TargetFilter.PlayerIsJobs(ECommons.ExcelServices.Job.DRK));
 	}
+
+	/// <summary>Whether your invulnerability can take the measured tankbuster over from a member the plan loses.</summary>
+	private static bool InvulnerabilityTakesOver => TankbusterPlanActive && _invulnerabilityCanTakeOver;
 
 	/// <summary>
 	/// <paramref name="help"/> on another party member a tankbuster is aimed at - marker or targeted cast
@@ -468,15 +473,15 @@ public partial class CustomRotation
 	/// <summary>
 	/// Whether the measured area cast now coming costs the group more, by the figures, than the one tank a
 	/// tankbuster kills without a needed member: it kills a healer, with whom the party falls, or more than
-	/// one member. The measure for a needed member against the party is the best result for the group
-	/// (concept 09, K1).
+	/// one member - or anyone, while your invulnerability can take the tankbuster over and you are not critical. The
+	/// measure for a needed member against the party is the best result for the group (concept 09, K1).
 	/// </summary>
 	protected static bool AnnouncedAreaHitCostsMoreThanATank
 	{
 		get
 		{
 			var killed = DataCenter.AnnouncedHitKills(out var healer);
-			return healer || killed > 1;
+			return healer || killed > 1 || (killed > 0 && InvulnerabilityTakesOver && !(Player?.IsInCriticalClass() ?? false));
 		}
 	}
 
