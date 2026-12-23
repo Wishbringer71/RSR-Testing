@@ -9,8 +9,8 @@ namespace RotationSolver.Engine.Helpers;
 /// <summary>
 /// A626 (concept 23, "Tiefe Gewölbe: Magicite, Demiklone und Weihrauch"): alone in a deep dungeon, the dungeon's stones -
 /// magicite, demiclones, incense - for every job, after the pomanders. In the critical class a stone that kills the
-/// floor's enemies and makes the party invulnerable for 10 s; against a boss Elder Magicite or a demiclone in combat,
-/// Barkbalm before the pull once the boss stands in sight. Never Mazeroot, and never in a party.
+/// floor's enemies and makes the party invulnerable for 10 s, Elder Magicite only when no other is left and no
+/// Raising stands (A1328); against a boss Elder Magicite or a demiclone in combat, Barkbalm before the pull once the boss stands in sight. Never Mazeroot, and never in a party.
 /// </summary>
 /// <remarks>
 /// The sheets carry only names and story text; the effects come from the wiki, so a stone is known by its English name.
@@ -139,7 +139,9 @@ internal static class DeepDungeonStones
 			{
 				Purpose.Rescue => critical && _rescueArmed,
 				Purpose.RescueOffBossFloor => critical && _rescueArmed && !boss,
-				Purpose.KillBoss => bossFighting && !_bossKillerUsed,
+				// Reached only when no rescue stone went: death ends a run alone, a boss without it is only harder.
+				Purpose.KillBoss => (bossFighting && !_bossKillerUsed)
+					|| (critical && _rescueArmed && !DeepDungeonPomanders.RaisingStands(dungeon, definition.Value)),
 				Purpose.Ally => bossFighting && !_allyCalled,
 				Purpose.BossFloor => boss && !_barkbalmUsed,
 				_ => false,
@@ -164,7 +166,8 @@ internal static class DeepDungeonStones
 						_rescueArmed = false;
 						break;
 					case Purpose.KillBoss:
-						_bossKillerUsed = true;
+						_bossKillerUsed |= bossFighting;
+						_rescueArmed &= !critical;
 						break;
 					case Purpose.Ally:
 						_allyCalled = true;
@@ -178,6 +181,7 @@ internal static class DeepDungeonStones
 				var why = Kinds[kind].For switch
 				{
 					Purpose.Rescue or Purpose.RescueOffBossFloor => "you stand in the critical class",
+					Purpose.KillBoss when !bossFighting => "you stand in the critical class and no other stone is left",
 					Purpose.BossFloor when !DataCenter.InCombat => "a boss stands in sight before the pull",
 					_ => "a boss is fighting",
 				};

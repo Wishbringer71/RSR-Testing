@@ -20,7 +20,7 @@ tragen. „Unbelegt“ heißt: Das Konzept nennt keinen Messweg.
 | V2 | „Nichts empfehlen, was ihn für Schaden aus einer sicheren Position holt“ (CLAUDE.md, „Spielweise“) | Rocky Roll geht nur auf den Befehl „Move forward“, nie selbsttätig | „Tiefe Gewölbe: Verwandlung“, *Rocky Roll* | A614 | unbelegt |
 | P1 | Sein Profil (06.11.2026: „ich spiele tiefe gewölbe“, A612) und seine Spielweise: Sicherheit geht vor Schaden; die Regel ist meine Ableitung | Allein gegen einen Boss setzt RSR Steel, Strength und in Pilgers Pfad Haste, je solange im Bestand und nicht wirkend, vor dem Pull, sobald der Boss in Sicht steht, sonst im Kampf | „Tiefe Gewölbe: Pomander“, *Gegen einen Boss* | A625 | Spurzeile je Einsatz mit Grund |
 | P2 | Sein Profil (06.11.2026: „ich spiele tiefe gewölbe“, A612) und seine Spielweise: Sicherheit geht vor Schaden; die Regel ist meine Ableitung | Allein in der kritischen Klasse setzt RSR Raising, solange er nicht wirkt, und Witching gegen einen Angreifer, der kein Boss ist, im Radius des Pomanders; ein zweiter Witching erst, nachdem der Spieler die kritische Klasse verlassen hat | „Tiefe Gewölbe: Pomander“, *Vor dem eigenen Tod* | A625, A626 | Spurzeile je Einsatz mit Grund |
-| S1 | Sein Profil (06.11.2026: „ich spiele tiefe gewölbe“, A612) und seine Spielweise: Sicherheit geht vor Schaden; die Regel ist meine Ableitung | Allein in der kritischen Klasse setzt RSR einen Stein, der alle Gegner des Stockwerks außer Bossen tötet und Unverwundbarkeit gibt, ohne Boss auch Poisonfruit; eine weitere Rettung erst, nachdem der Spieler die kritische Klasse verlassen hat | „Tiefe Gewölbe: Magicite, Demiklone und Weihrauch“, *Rettung vor dem eigenen Tod*, *Einsatz wie bei den Pomandern* | A626, A737 | Spurzeile je Einsatz und je Abweisung |
+| S1 | Sein Profil (06.11.2026: „ich spiele tiefe gewölbe“, A612) und seine Spielweise: Sicherheit geht vor Schaden; die Regel ist meine Ableitung | Allein in der kritischen Klasse setzt RSR einen Stein, der alle Gegner des Stockwerks außer Bossen tötet und Unverwundbarkeit gibt, ohne Boss auch Poisonfruit, zuletzt und nur ohne wirkendes Raising Elder-Magicite; eine weitere Rettung erst, nachdem der Spieler die kritische Klasse verlassen hat | „Tiefe Gewölbe: Magicite, Demiklone und Weihrauch“, *Rettung vor dem eigenen Tod*, *Einsatz wie bei den Pomandern* | A626, A737, A1328 | Spurzeile je Einsatz und je Abweisung |
 | S2 | Sein Profil (06.11.2026: „ich spiele tiefe gewölbe“, A612) und seine Spielweise: Sicherheit geht vor Schaden; die Regel ist meine Ableitung | Allein gegen einen Boss setzt RSR im Kampf Elder-Magicite, sonst einen Demiklon (Unei, Onion Knight, Doga), vor dem Pull Barkbalm; nie Mazeroot | „Tiefe Gewölbe: Magicite, Demiklone und Weihrauch“, *Gegen einen Boss im Kampf*, *Gegen einen Boss vor dem Pull*, *Nie* | A626 | Spurzeile je Einsatz |
 | P3 | Der Bestand ist geteilt (consolegameswiki); die Regel ist meine Ableitung | In der Gruppe setzt RSR keinen Pomander und keinen Stein | „Tiefe Gewölbe: Pomander“, *Nie in der Gruppe*; „Tiefe Gewölbe: Magicite, Demiklone und Weihrauch“, *Einsatz wie bei den Pomandern* | A625, A626 | keine Einsatzzeile in einer Spur aus einem Lauf in der Gruppe |
 
@@ -195,10 +195,10 @@ im selben Bild vor). Option
   ganze Stockwerk wirkt, weist es Poisonfruit ab, der Platz gilt bis Kampfende als abgewiesen, und auf diesem Stockwerk
   rettet nur noch ein Raising im Bestand – der Preis von Mazeroot, das der Spieler mit seinem Weg wählt. Elder-Magicite
   hat dieselbe Wirkung und tötet dazu Bosse („Same effect as other magicite but will instantly kill bosses“,
-  consolegameswiki, Heaven-on-High, 17.12.2026); in der Rettung steht es nicht. *Offen, mit Preis* (TODO,
-  „Tiefe Gewölbe: Elder-Magicite fehlt in der Rettung“): Konstruktion: Liegt kein anderer Stein und kein Poisonfruit,
-  rettet Elder-Magicite – ein Tod beendet den Lauf allein, ein Boss ohne Elder ist nur schwerer; Preis: Elder fehlt
-  danach gegen den Boss des Satzes.
+  consolegameswiki, Heaven-on-High, 17.12.2026). In der Rettung steht es an letzter Stelle (A1328): Liegt kein anderer
+  rettender Stein und wirkt kein Raising, das den Tod schon auffängt, rettet Elder-Magicite. Ein Tod beendet den Lauf
+  allein, ein Boss ohne Elder ist nur schwerer. Preis: Elder fehlt danach gegen den Boss des Satzes. Wirkt Raising,
+  wartet Elder; holt es den Spieler zurück und fällt er wieder in die kritische Klasse, rettet dann Elder.
 - **Gegen einen Boss im Kampf:** Elder-Magicite (tötet den Boss; „may not work if the boss is not aggroed first",
   deshalb erst im Kampf), sonst ein Demiklon (Eureka Orthos): Unei zuerst (heilt, schildet 20 % der maximalen LP), dann
   Onion Knight (Schaden und Heilung), dann Doga (Schaden, Versteinerung in der Fläche).
@@ -255,7 +255,7 @@ im Bestand (*Im Kampf*). (A) Steine gegen den Boss ohne Gefahr: verworfen (*Nich
 Rettung in der kritischen Klasse, Elder oder ein Demiklon gegen den Boss im Kampf, Barkbalm vor dem Pull, Mazeroot nie.
 (C) Ein Demiklon vor dem Pull: offen mit Preis (*Nicht gebaut, mit Grund*).
 *Abwägung im Kampf:* (B) stärkt: Eine Rettung tötet die Angreifer und gibt 10 s Unverwundbarkeit; Barkbalm verdoppelt
-die LP vor dem Bosskampf. Schwäche: Elder fehlt in der Rettung (*Offen, mit Preis*). Chance: Die Spur zeigt je Stockwerk
+die LP vor dem Bosskampf. Schwäche: Ein Elder, das rettet, fehlt gegen den Boss (*Rettung vor dem eigenen Tod*). Chance: Die Spur zeigt je Stockwerk
 die Sorte je Platz, und ein Upload prüft die Zuordnung. Bedrohung: Tod während der Beschwörung (*Gegenthese 2*) und ein
 Mazeroot, der Poisonfruit sperrt. (0) verliert den Lauf mit vollem Bestand, (A) verbraucht die Rettung für Schaden, (C)
 kann den Kampf beginnen, bevor der Spieler steht. Es überwiegt (B).

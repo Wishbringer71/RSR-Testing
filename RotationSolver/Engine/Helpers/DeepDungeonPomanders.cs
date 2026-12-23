@@ -154,6 +154,22 @@ internal static class DeepDungeonPomanders
 		return false;
 	}
 
+	// Raising works on the floor: the next death is caught already.
+	internal static unsafe bool RaisingStands(InstanceContentDeepDungeon* dungeon, Lumina.Excel.Sheets.DeepDungeon definition)
+	{
+		var slots = definition.PomanderSlot;
+		for (var slot = 0; slot < slots.Count && slot < dungeon->Items.Length; slot++)
+		{
+			var effect = Describe(slots[slot].RowId).Effect;
+			if (effect >= 0 && Effects[effect].When == Moment.BeforeDeath && dungeon->Items[slot].IsActive)
+			{
+				return true;
+			}
+		}
+
+		return false;
+	}
+
 	// No animation lock and no cast: the game takes a pomander or a stone only then.
 	internal static unsafe bool Free(IBattleChara player)
 	{

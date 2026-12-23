@@ -40869,6 +40869,19 @@ in keiner Sprache eingepflegt.
 - *Folge:* Konzept 01 und 02 berichtigt, kein Code geändert.
 - *Prüfgrad:* statisch.
 
+### A1328 · Himmelssäule allein: Elder-Magicite rettet, wenn kein anderer Stein liegt (23.12.2026)
+
+- *Anlass:* TODO. Allein, nur Elder im Bestand, starb der Spieler gegen Normalgegner, obwohl Elder alle Gegner des
+  Stockwerks tötet und 10 s Unverwundbarkeit gibt (consolegameswiki, Heaven-on-High, gelesen 17.12.2026).
+- *Behebung:* In der kritischen Klasse geht Elder als letzter Stein, sofern kein Raising wirkt
+  (`DeepDungeonPomanders.RaisingStands`); derselbe Anlass löst keine zweite Rettung aus.
+- *Verworfen:* Elder vor Inferno, Crag und Vortex (nur Elder tötet den Boss); Elder auch unter Raising (der nächste Tod
+  ist schon aufgefangen).
+- *Gegenthese:* Der Stein fehlt gegen den Boss des Satzes. Allein beendet der Tod den Lauf, der Boss ohne Elder nicht.
+- *Prüfgrad:* Compile, Prüfskripte; kein Mitschnitt aus der Himmelssäule, im Spiel nicht beobachtet.
+- *Vorhersage:* Spurzeile „Elder … - you stand in the critical class and no other stone is left“ in einem Lauf allein
+  in der Himmelssäule ab Stockwerk 31; sie fehlt, solange ein anderer Stein liegt oder Raising wirkt.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

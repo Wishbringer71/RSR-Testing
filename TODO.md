@@ -153,14 +153,6 @@ Ort: Schreiben des Satzes.
 Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
 Konzept 22, „Satz je Stufe aus den Stufenführern“.
 
-### Tiefe Gewölbe: Elder-Magicite fehlt in der Rettung · N
-
-Allein in der Himmelssäule ab Stockwerk 31, nur Elder-Magicite im Bestand: Fällt der Spieler gegen Normalgegner in die
-kritische Klasse, setzt RSR keinen Stein, und er stirbt, obwohl Elder ihn mit 10 s Unverwundbarkeit gerettet hätte.
-Ort: Rettung mit den Steinen des Gewölbes.
-Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
-Konzept 23, „Tiefe Gewölbe: Magicite, Demiklone und Weihrauch“.
-
 ### Startwerte über Teildateien: unter Windows ungeprüft · N
 
 Liest ein statischer Startwert über eine Teildatei hinweg und ist nur die Reihenfolge unter Windows falsch, sind Gate

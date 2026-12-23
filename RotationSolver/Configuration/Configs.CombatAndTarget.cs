@@ -344,7 +344,7 @@ internal partial class Configs
 	[Node("auto.itemusage")]
 	[ConditionBool, UI("Use the deep dungeon's magicite, demiclones and incense against bosses and in danger when alone",
 	Description = "In a fight: alone in a deep dungeon, a magicite or incense that clears the floor saves you from "
-		+ "dying; Elder Magicite, demiclones and Barkbalm go against bosses.\nNever in a party.",
+		+ "dying, Elder Magicite only as the last one left.\nElder Magicite, demiclones and Barkbalm go against bosses.\nNever in a party.",
 	Filter = AutoItemUsage, Section = 4)]
 	private static readonly bool _useDeepDungeonStones = true;
 

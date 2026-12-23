@@ -323,6 +323,8 @@ two misses in a row.
 - **A sleep you cast by hand is not repeated.** After your own sleep cast ends, RSR waits one GCD for its status
   before choosing that enemy again; before, a press the game carried out without RSR left that gap open and the next
   GCD could cast a second sleep on the same enemy.
+- Heaven-on-High alone: with no other magicite left and no Raising up, Elder Magicite now saves you from dying too
+  instead of waiting for the boss.
 
 ## All jobs
 
