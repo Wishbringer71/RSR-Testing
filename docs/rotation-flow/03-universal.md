@@ -5130,20 +5130,29 @@ party member in danger before an announced hit and no other party mitigation is 
 
 ### Zauberbeginn vor dem eigenen Gehen: gelernter Vorlauf und Pause
 
-*Was gilt (A880):* Ohne Bewegungssperre beginnt RSR keinen Zauber, der noch liefe, wenn du nach deinem eigenen Maß losgehst:
+*Was gilt (A880, A1339):* Wo die Bewegungssperre dich nicht hält – ohne die Option überall, mit ihr in jeder Gefahr, in
+der sie freigibt („Zauber“ in „Bewegungssperre beim Wirken und die KI von BossMod“) –, beginnt RSR keinen Zauber, dessen
+Beginn nach deinem eigenen Maß mehr kostet als bringt:
 - *Vorlauf:* Erreicht dich ein Treffer, dem ein Schritt entgeht (RSRs Erkennung, `MovementLock.CertainDodgeableWithin`),
   oder liegt eine Fläche von BossMod auf deinem Ort (`MovementLock.SpotDangerIn`), misst RSR, wie viele Sekunden vor der
-  Landung du losgehst; ein Zauber beginnt nur, wenn er vor „Landung minus dein Vorlauf" endet (Median deiner Messungen
-  dieser Sitzung; ohne Messung „vor der Landung"). Eine Messung zählt erst, wenn der Treffer dich danach vor seiner
+  Landung du losgehst. Ein Zauber beginnt nur, wenn der erwartete Verlust durch deine gemessenen Vorläufe dieser Sitzung
+  kleiner ist als der Verlust durch einen Sofort-GCD (*Schwelle*); ohne Messung, wenn er vor der Landung endet. Eine Messung zählt erst, wenn der Treffer dich danach vor seiner
   Landung nicht mehr erreicht – ein Schritt aus anderem Grund lehrt nichts (A883). Gemessen wird nur an einer Landung,
   die vor dir liegt und die eine Uhrzeit fassen kann (A989): BossMod gibt einer Fläche ohne Zeitangabe
   `DateTime.MinValue` (schon aktiv; über die IPC rund −6,4·10¹⁰ s) und einer dauerhaften `DateTime.MaxValue` (dauerhafte
   Flächen, etwa auf dem dritten Brett des Crucible). Beide sind keine Landung, vor der du losgehen könntest; eine von
   ihnen warf am 28.11.2026 auf dem ersten Brett beim Messen eine Ausnahme (welche, zeigt die Spur nicht). Ob ein Zauber
   beginnt, entscheiden sie so: Die aktive Fläche hält ihn zurück, die dauerhafte nicht.
-- *Pause:* Bricht dein Gehen einen Zauber, beginnt bis zum nächsten vollständigen Zauber keiner, bevor du so lange
-  stehst, wie du in solchen Phasen sonst stehst, ehe du wieder gehst (Median der Pausen unter einem GCD; ohne Messung
-  keine Wartezeit). Einen Zauber, den RSR selbst abbrach (`CancelCastUpdater`), zählt sie nicht als gebrochen (A883). BossMods KI hält dafür fest 0,5 s (`CastSettleHold`); hier ist es dein gemessenes Maß.
+- *Pause:* Bricht dein Gehen einen Zauber, gilt bis zum nächsten vollständigen Zauber dieselbe Rechnung mit den Zeiten, die du
+  in solchen Phasen stehst, ehe du wieder gehst; ein Halt über einen GCD oder durch einen ganzen Zauber zählt als einer, der keinen bricht. Ohne
+  Messung wartet RSR nicht. Einen Zauber, den RSR selbst abbrach (`CancelCastUpdater`), zählt sie nicht als gebrochen (A883). BossMods KI hält dafür fest 0,5 s (`CastSettleHold`); hier ist es dein gemessenes Maß.
+- *Schwelle (`MoveForecast.StartCostsMore`):* Geht er während des Zaubers los, ist die verstrichene Wirkzeit weg, und der
+  Sofort-GCD folgt danach ohnehin; bleibt er stehen, kostet der Zauber nichts. Hält RSR ihn zurück, kostet das den
+  Unterschied zum Sofort-GCD, höchstens einen GCD. Verglichen wird über alle Messungen, die noch vor dir liegen; ein
+  Zauber gilt als sicher, sobald das Spiel ihn angenommen hat (das Gleitfenster misst RSR an deinen eigenen Zaubern).
+  Wie viel ein Sofort-GCD gegen den Zauber wert ist, reicht von nichts verloren (Toxikon, Lilien mit ihrer
+  Blüte) bis alles verloren (kein Sofort-GCD bereit). Der Verlust geht linear ein, deshalb entscheidet nur sein
+  Mittel, und ohne Wissen über die Lage ist das die Hälfte eines GCD.
 - *Eingabe:* Drückst du eine Bewegungstaste, sieht BossMod das vor der Bewegung der Figur (`Movement.IsMoveRequested`);
   ohne Sperre beginnt dann kein Zauber.
 - *Nicht für eine Fähigkeit mit Wirkzeit, die zwischen zwei GCDs passt* (kürzer als ein GCD; in PvE nur die Kampfhörner,
@@ -5155,13 +5164,9 @@ party member in danger before an announced hit and no other party mitigation is 
 Passt so kein Zauber, gehen die Sofortzauber (C6). Je gebrochenem Zauber eine Spurzeile „cast broken by moving“ mit
 Aktion, Zeit im Zauber, gelerntem Vorlauf und gelernter Pause; je neuem Lernwert „move forecast“.
 
-*Mit eingeschalteter Bewegungssperre* gilt das nicht. Die Sperre hält dich dort nicht, wo dein Ort in Gefahr ist
-(„Zauber“ in „Bewegungssperre beim Wirken und die KI von BossMod“), und RSR beginnt einen Zauber, solange du stehst.
-Gehst du dann nach deinem Maß vor der Landung, bricht der Zauber wie ohne Option. Die Einschränkung auf die Stellung
-ohne Bewegungssperre hat keinen Grund; seine Vorgabe vom 18.11.2026 gilt in beiden Stellungen. *Offen, mit Preis* (TODO,
-„Zauberbeginn vor dem eigenen Gehen: mit Bewegungssperre und Schwelle über dem Median“): Konstruktion – Vorlauf, Pause
-und Eingabe gelten in beiden Stellungen dort, wo die Sperre nicht hält (Ort in Gefahr, Gleitfenster). Preis bis dahin:
-Mit Option bricht in Gefahr derselbe Zauber, den die Regel ohne Option zurückhält.
+*Mit eingeschalteter Bewegungssperre* hält die Sperre dich, solange kein Zeichen einer Gefahr da ist; dort bricht dein
+Gehen keinen Zauber, und die Regel hält keinen zurück. Gibt sie frei, bräche derselbe Zauber wie ohne Option, und die
+Regel gilt.
 
 *Seine Vorgabe (18.11.2026):* „wenn ich aus schadensflächen laufe, dann warte ich nicht bis zum letzten augenblick, ob ein
 cast noch durchgeht. ebenso muss man für wechsel shinryu, herz und schwanz, für das weggehen vor eispfeilen oder das
@@ -5186,15 +5191,15 @@ Wer früh geht, bräche damit jeden Zauber, der zwischen Ankündigung und Landun
 Werte, und sie passen nicht zu seinem Maß. (2) gelernter Vorlauf, gelernte Pause, Eingabe – gewählt. (3) Zauber an
 Mechanik-Erkennung je Kampf (Marker, Phasenwechsel) – je Inhalt gebaut, und die Pause deckt den Wechsel ohne Erkennung.
 *SWOT (2):* Stärke – weniger gebrochene Zauber, Sofortzauber statt verlorener Wirkzeit, sein Gehen bleibt ungehindert.
-Schwäche – ein Zauber wartet, wo er ihn hätte zu Ende stehen können; die Pause kostet nach einem echten Halt einmal sein
-Maß. Chance – lernt sich pro Spieler und Sitzung. Bedrohung – ein ungewöhnlich frühes Gehen verschiebt den Median kaum;
-ohne Treffererkennung oder BossMod-Fläche (unbekannte Mechanik) greift nur die Pause. Der Median schützt gegen
-Ausreißer, er ist aber keine hergeleitete Schwelle: In der Hälfte der Fälle geht er früher als der Median-Vorlauf, und
-ein Zauber, der zwischen seinem Losgehen und dem Zeitpunkt Landung minus Median endete, bricht weiter; bei der Pause ebenso. *Offen,
-mit Preis* (TODO, „Zauberbeginn vor dem eigenen Gehen: mit Bewegungssperre und Schwelle über dem Median“): Konstruktion – Schwelle ist das Quantil seines Vorlaufs mit dem kleinsten erwarteten
-Verlust (ein gebrochener Zauber kostet die verstrichene Wirkzeit, ein zurückgehaltener den Unterschied zum Sofort-GCD);
-der Median gilt, solange zu wenige Messungen vorliegen. Preis bis dahin: [Schätzung: Die Regel vermeidet höchstens rund
-die Hälfte der Brüche, die sie erreichen kann.]
+Schwäche – ein Zauber wartet, wo er ihn hätte zu Ende stehen können. Chance – lernt sich pro Spieler und Sitzung. Bedrohung – ein ungewöhnlich frühes Gehen verschiebt den Median kaum;
+ohne Treffererkennung oder BossMod-Fläche (unbekannte Mechanik) greift nur die Pause.
+*Warum der erwartete Verlust und nicht der Median (A1339):* Modell mit streuenden Vorläufen (Streuung 30 % und 60 %),
+3 und 15 Messungen, Zaubern von 1,5, 2,5 und 8 s, Sofort-GCD mit 10, 50 und 90 % Verlust. Bei Zaubern bis 2,5 s liegen Median
+und erwarteter Verlust gleichauf (im Mittel der drei Verluste höchstens 4 % Unterschied); dass der Median die Hälfte der
+erreichbaren Brüche durchlässt, ist dort kein Fehler, weil ein zurückgehaltener Zauber ähnlich viel kostet. Bei der
+Wiederbelebung von 8 s spart der erwartete Verlust 15 bis 22 % (Verlust des Sofort-GCD 50 %), denn dort kostet ein Bruch bis
+zu sieben Sekunden. Der längste gemessene Vorlauf als Schwelle kostet bei Zaubern bis 2,5 s bis gut zum Doppelten
+(`cast_start_model.py`).
 *Gegenthesen:* (a) kein Defekt – Abbrüche sind der Preis seiner Spielweise: widerlegt, der Preis fällt in der Wirkzeit an,
 die ein Sofortzauber gefüllt hätte. (b) Option falsch – der Vorlauf sperrt Heilungen in Not: Er hält nur Zauber mit
 Wirkzeit zurück; Fähigkeiten und GCDs ohne Wirkzeit (Lilien, eukrasische Heilungen, Zauber unter Lightspeed) gehen weiter.
@@ -5399,16 +5404,17 @@ stehen blieb, widerlegt sie nicht, weil die Freigabe niemanden zum Gehen zwingt.
 | Sicherheit der Gruppe vor Schaden (CLAUDE.md, „Spielweise“); Optionstext „It never holds you in danger“ (bindet) | Die Sperre hält nie, solange BossMod eine Fläche auf deinen Ort legt oder RSR einen Treffer, dem nur ein Schritt entgeht, vor dem Zauberende sieht oder ein Marker oder ein ablaufender Zustand eine Mechanik ansagt; die Löse-Taste gibt sie immer frei | „Bewegungssperre beim Wirken und die KI von BossMod“, *Zauber* | A649 bis A652, A1338 | Spurzeile je Freigabe (*Spurzeilen*) |
 | dieselbe | Ein Kanal hält gegen die KI nur, bis Gehen nötig wird; Waffengang hält in Gefahr nur unter seinen Bedingungen | *Kanäle* | A649 bis A652 | Spurzeile je Freigabe |
 | dieselbe | Kein Kanal aus der Liste beginnt, wenn ein Schritt ihn beendete, bevor er etwas trägt | *Kanalbeginn* | A649 bis A652 | Spurzeile je Episode, ob die Figur ging, während die Sperre hielt |
-| Seine Vorgabe vom 18.11.2026 („da ist sicherheit wichtiger als dmg“) | Ohne Bewegungssperre beginnt kein Zauber, der nach „Landung minus dein Vorlauf“ endet (ausgenommen eine Fähigkeit, deren Wirkzeit zwischen zwei GCDs passt: ihr Abbruch kostet keinen GCD); nach einem gebrochenen Zauber keiner, bevor du dein Maß gestanden hast | „Zauberbeginn vor dem eigenen Gehen: gelernter Vorlauf und Pause“ | A880, A883, A989 | „cast broken by moving“, „move forecast“; *Vorhersage* dort |
+| Seine Vorgabe vom 18.11.2026 („da ist sicherheit wichtiger als dmg“) | Wo die Bewegungssperre dich nicht hält, beginnt kein Zauber, dessen erwarteter Verlust durch dein Gehen größer ist als der durch einen Sofort-GCD (ausgenommen eine Fähigkeit, deren Wirkzeit zwischen zwei GCDs passt: ihr Abbruch kostet keinen GCD); nach einem gebrochenen Zauber dieselbe Rechnung mit deinen Pausen | „Zauberbeginn vor dem eigenen Gehen: gelernter Vorlauf und Pause“ | A880, A883, A989, A1339 | „cast broken by moving“, „move forecast“; *Vorhersage* dort |
 
 **Tragende Annahmen**
 - Die Sperre des Spiels hält auch BossMods Gehen an (Schluss aus `MovementOverride`, nicht gemessen). Prüft: die
   Spurzeile je Episode; hält sie die KI nicht, beginnt RSR keinen Kanal mehr, den die KI sofort bräche.
 - Arms Up liegt nach dem Abbruch rund 5 s (The Balance, Wiki; das Spielblatt nennt keine Dauer). Prüft: nichts Eigenes;
   offen im TODO „Waffengang in Gefahr: Arms Up nach dem Abbruch, Band der 15 %, Reflexion als Ersatz“.
-- Der Median deines Vorlaufs trennt ein Gehen wegen einer Mechanik hinreichend vom Zufall [Schätzung]. Prüft: die
-  *Vorhersage* des Zauberbeginns; offen im TODO
-  „Zauberbeginn vor dem eigenen Gehen: mit Bewegungssperre und Schwelle über dem Median“.
+- Deine gemessenen Vorläufe trennen ein Gehen wegen einer Mechanik hinreichend vom Zufall [Schätzung]. Prüft: die
+  *Vorhersage* des Zauberbeginns.
+- Ein Sofort-GCD kostet im Mittel die Hälfte eines GCD gegen den Zauber (Mitte zwischen den Grenzen, nicht gemessen).
+  Stimmt sie nicht, verschiebt sich die Schwelle; bei Zaubern bis 2,5 s ändert das im Modell wenig.
 
 ## Bewegung über BossMods Voreinstellungen
 

@@ -154,12 +154,6 @@ Ort: Tank-Rotationen in PvP, Full Swing.
 Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
 Konzept 25, „PvP: Wechselwirkungen und Synergien“.
 
-### Zauberbeginn vor dem eigenen Gehen: mit Bewegungssperre und Schwelle über dem Median · N
-
-Mit eingeschalteter Bewegungssperre greifen Vorlauf und Pause nicht, und ein Zauber bricht in Gefahr wie ohne Regel;
-der Median als Schwelle lässt rund die Hälfte der erreichbaren Brüche durch. Nächster Schritt: Loop zur Konstruktion im
-Konzept. Konzept 03, „Zauberbeginn vor dem eigenen Gehen: gelernter Vorlauf und Pause“.
-
 ## Offene Arbeit
 
 ### Flächenheilung neben Irdischem Stern oder Makrokosmos des anderen Heilers · N

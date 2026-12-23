@@ -4019,6 +4019,16 @@
    "status": "exception",
    "loop": "A1337",
    "reason": "Most paint the gauge holds: \"Grants White Paint, Maximum Stacks: 5\" (Water in Blue, Thunder in Magenta, xivapi 23.12.2026); the setting's range ends there too"
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/MoveForecast.cs",
+   "code": "var instantLoss = DataCenter.DefaultGCDTotal / 2f;",
+   "values": [
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1339",
+   "reason": "Half a GCD: what an instant GCD is worth less than a spell runs from nothing to all of it, the loss is linear in it, so its mean decides; nothing at the decision tells the moment apart. cast_start_model.py compares 10, 50 and 90 %."
   }
  ]
 }

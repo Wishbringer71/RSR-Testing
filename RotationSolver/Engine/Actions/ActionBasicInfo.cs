@@ -599,9 +599,9 @@ public readonly partial struct ActionBasicInfo
 			// A hit a step certainly avoids lands before the spell would end: the step breaks it, or the player stands in the
 			// hit (A652).
 			|| MovementLock.CertainDodgeableWithin(CastTime) is not null
-			// Without the lock: the spell would still run when the player steps off by his measured lead, or he stands in a
-			// pause after a broken spell shorter than his measured one (concept 03, A880) - not where a break costs no GCD.
-			|| (DataCenter.NoPoslock && !CastsBetweenGcds && MoveForecast.Refuses(CastTime)))
+			// Where the lock does not hold him: by the player's measured leads and pauses his walking would cost more than an
+			// instant GCD (concept 03, A880, A1339) - not where a break costs no GCD.
+			|| (!CastsBetweenGcds && MovementLock.LetsWalk(CastTime) && MoveForecast.Refuses(CastTime)))
 		{
 			return true;
 		}

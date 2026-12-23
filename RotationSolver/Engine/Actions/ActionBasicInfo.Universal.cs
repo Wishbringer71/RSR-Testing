@@ -79,8 +79,8 @@ public readonly partial struct ActionBasicInfo
 		var walkingLocked = !DataCenter.NoPoslock && DataCenter.IsMoving;
 		var certainHit = MovementLock.CertainDodgeableWithin(float.MaxValue);
 		var shortest = ShortestCastNow();
-		// Concept 03, A880: no spell fits before the player steps off by his measured lead, or in his pause.
-		var forecast = DataCenter.NoPoslock && shortest < float.MaxValue && MoveForecast.Refuses(shortest);
+		// Concept 03, A880, A1339: every spell costs more than an instant by the player's measured leads or pauses.
+		var forecast = shortest < float.MaxValue && MovementLock.LetsWalk(shortest) && MoveForecast.Refuses(shortest);
 		if (!limited && !landing && !walkingLocked && certainHit is null && !forecast)
 		{
 			return false;

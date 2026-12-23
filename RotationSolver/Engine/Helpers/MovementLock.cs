@@ -69,6 +69,12 @@ internal static class MovementLock
 		=> Danger(window, out _);
 
 	/// <summary>
+	/// Whether the player can walk during a spell of <paramref name="castTime"/> seconds: the option is off or unlocked by
+	/// hand, or the lock lets go because his spot is in danger before the spell ends.
+	/// </summary>
+	internal static bool LetsWalk(float castTime) => DataCenter.NoPoslock || SpotInDanger(castTime);
+
+	/// <summary>
 	/// The earliest enemy cast landing within <paramref name="window"/> seconds that certainly reaches the player and that a
 	/// step avoids (<see cref="DataCenter.CastCertainlyDodgeable"/>): a spell ending after it is broken by the step or stands
 	/// in the hit. Null when none.

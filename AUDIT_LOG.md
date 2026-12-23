@@ -41052,6 +41052,19 @@ ausweichbaren Zauber und den gelisteten Markern frei.
 - *Vorhersage:* Mit eingeschalteter Option steht in `DefenseTrace.log` vor einem Verteilen eine Freigabezeile mit „a marker
   stands on you“; bleibt sie bei einem Marker auf dir während eines eigenen Zaubers aus, ist die Regel widerlegt.
 
+Mit eingeschalteter Bewegungssperre hielt RSR in Gefahr keinen Zauber zurück, den dein Gehen bricht; ohne sie entschied der
+Median deiner Vorläufe.
+- *Behoben:* Die Regel gilt überall, wo die Sperre dich nicht hält (`MovementLock.LetsWalk`). Ein Zauber beginnt, solange
+  sein erwarteter Verlust durch dein Gehen kleiner ist als der durch einen Sofort-GCD (`MoveForecast.StartCostsMore`);
+  dieselbe Rechnung gilt für die Pausen nach einem gebrochenen Zauber, das Gleitfenster misst RSR selbst.
+- *Annahme widerlegt:* Das TODO wertete die Hälfte durchgelassener Brüche als Fehler. Im Modell (`cast_start_model.py`)
+  liegen Median und erwarteter Verlust bei Zaubern bis 2,5 s gleichauf; der Gewinn liegt bei der Wiederbelebung von 8 s,
+  15 bis 22 %.
+- *Prüfgrad:* Modell mit angenommener Streuung, Compile, Prüfskripte; im Spiel nicht beobachtet.
+- *Vorhersage:* In einer Sitzung mit mindestens fünf Zeilen „move forecast: lead before a hit“ bricht kein Zauber über 5 s
+  in Gefahr durch dein Gehen, der nach dem fünften Wert begann (Zeile „cast broken by moving“ mit Zeit im Zauber über
+  2,5 s); steht eine solche Zeile da, während ein Treffer mit bekannter Landung bevorstand, ist die Schwelle widerlegt.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
