@@ -17,8 +17,8 @@ player half dodged could lower the figure; an end sent as unclean would never re
 Stage 7 (A1049) adds the harmful enemy casts (concept 08, A995), which only rise: their sightings (`SightingRules`,
 `HarmfulCastSightings.json`) refute a mark a new version shows steadily without. The second check holds the wiring - the
 reader skips a refuted mark, every landing with a mark is a sighting with it, a landing without counts only where it
-reached the place of every learned mark (a status on a member only where the hit did damage), and the sightings load with
-a backup. Without any of it the refutation never comes, or comes from landings that could not have shown the mark.
+reached the place of every learned mark (a status on a member only where the hit did damage), and the sightings load whole,
+from the copies beside the file where it is unreadable. Without any of it the refutation never comes, or comes from landings that could not have shown the mark.
 
 Stage 7 also gives the Crucible's values by rank (A1050) their revisions: each declared with the key filter that passes the
 run counts through, loaded through it; every reading goes into it (the lower one too, or nothing could refute), a fight's
@@ -86,9 +86,12 @@ SERIES_MEASURES = (
         r'onYourSide\s*&&\s*HasDamage\(effect\)\s*\?\s*HarmfulCast\.HarmsMember')),
     (UNIVERSAL, 'the reached marks passed to the learning', re.compile(
         r'HarmfulCasts\.Learn\(action,[^;]*,\s*reached\)')),
-    (STORE, 'the sightings of harmful casts loaded whole and with a backup', re.compile(
-        r'nameof\(HarmfulCastSightings\)(?:(?!new\s+LocalFile).)*?SightingRules\.Whole\(v\)'
-        r'(?:(?!new\s+LocalFile).)*?backup:\s*true', re.S)),
+    (STORE, 'the sightings of harmful casts loaded whole', re.compile(
+        r'new\s+LocalFile<[^(]*\(nameof\(HarmfulCastSightings\)(?:(?!new\s+LocalFile).)*?SightingRules\.Whole\(v\)', re.S)),
+    (STORE, 'a local store read back from its copies when its file is unreadable', re.compile(
+        r'class\s+LocalFile<T>(?:(?!\bclass\s+\w).)*?void\s+Load\(\)\s*\{(?:(?!\bclass\s+\w).)*?ReadList<T>\(', re.S)),
+    (STORE, 'a local store written with its copies', re.compile(
+        r'class\s+ListFile\b(?:(?!\bclass\s+\w).)*?return\s*\(\)\s*=>\s*WriteList\(path,\s*json\);', re.S)),
 ) + tuple((STORE, f'the run counts of {table} passed through its revision', re.compile(
     rf'RevisedStore<int>\s+{revision}\s*=\s*new\(\s*nameof\({table}\)[^;]*?CrucibleBoard\.IsRankValueKey\);', re.S))
     for table, revision in RANK_STORES) + (
@@ -189,8 +192,11 @@ def self_test():
             new(nameof(HitSeriesGapOnPlayer), () => HitSeriesGapOnPlayer, value => HitSeriesGapOnPlayer = value,
                 revision: HitSeriesGapRevision),
             new LocalFile<Dictionary<uint, Sighting>>(nameof(HarmfulCastSightings), CopyHarmfulCastSightings,
-                v => { lock (HarmfulCastsGate) { HarmfulCastSightings = SightingRules.Whole(v); } }, backup: true),
-            new LocalFile<Dictionary<uint, int>>(nameof(SleepResistantKinds), CopySleepResistantKinds, v => { }, backup: true),
+                v => { lock (HarmfulCastsGate) { HarmfulCastSightings = SightingRules.Whole(v); } }),
+            private abstract class ListFile(string name)
+            { public virtual Action PrepareWrite() { return () => WriteList(path, json); } }
+            private sealed class LocalFile<T>(string name, Func<T> get, Action<T> set) : ListFile(name)
+            { public override void Load() { set(ReadList<T>(FilePath) ?? new T()); } }
             private static readonly RevisedStore<int> CrucibleFightLoadsRankRevision = new(nameof(CrucibleFightLoadsByRank), 1, Math.Max,
                 value => value >= 0, value => value > 0 ? value : null, () => CrucibleFightLoadsByRank, CrucibleFightLoadsGate,
                 "crucible load by rank", Engine.Helpers.CrucibleBoard.IsRankValueKey);
@@ -269,10 +275,11 @@ def self_test():
         (UNIVERSAL, 'onYourSide && HasDamage(effect) ?', 'onYourSide ?',
          'a status on a member reached only where the hit did damage'),
         (UNIVERSAL, 'marks, shown, reached)', 'marks, shown, HarmfulCast.None)', 'the reached marks passed to the learning'),
-        (STORE, 'HarmfulCastSightings = SightingRules.Whole(v); } }, backup: true)', 'HarmfulCastSightings = v; } }, backup: true)',
-         'the sightings of harmful casts loaded whole and with a backup'),
-        (STORE, '} }, backup: true),\n            new LocalFile<Dictionary<uint, int>>', '} }),\n            new LocalFile<Dictionary<uint, int>>',
-         'the sightings of harmful casts loaded whole and with a backup'),
+        (STORE, 'HarmfulCastSightings = SightingRules.Whole(v); } })', 'HarmfulCastSightings = v; } })',
+         'the sightings of harmful casts loaded whole'),
+        (STORE, 'ReadList<T>(FilePath)', 'ReadFile<T>(FilePath)',
+         'a local store read back from its copies when its file is unreadable'),
+        (STORE, 'WriteList(path, json)', 'WriteFile(path, json)', 'a local store written with its copies'),
         (STORE, '"crucible net loss by rank", Engine.Helpers.CrucibleBoard.IsRankValueKey);', '"crucible net loss by rank");',
          'the run counts of CrucibleFightNetByRank passed through its revision'),
         (STORE, 'revision: CrucibleFamiliarLossRankRevision),', '),',

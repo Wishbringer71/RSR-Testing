@@ -8,6 +8,39 @@ using static RotationSolver.Configuration.ConfigTypes;
 
 namespace RotationSolver.Configuration;
 
+[ConfigNode("auto.actionusage")]
+[ConfigNode("auto.intercept")]
+[ConfigNode("auto.itemusage")]
+[ConfigNode("basic.autoswitch")]
+[ConfigNode("basic.commands")]
+[ConfigNode("basic.timer")]
+[ConfigNode("debug")]
+[ConfigNode("duties.alliance")]
+[ConfigNode("duties.chaoticalliance")]
+[ConfigNode("duties.crucibleoftheunbroken")]
+[ConfigNode("duties.deepdungeon")]
+[ConfigNode("duties.dungeon")]
+[ConfigNode("duties.extreme")]
+[ConfigNode("duties.fieldops")]
+[ConfigNode("duties.pvp")]
+[ConfigNode("duties.savage")]
+[ConfigNode("duties.themaskedcarnivale")]
+[ConfigNode("duties.treasuredungeon")]
+[ConfigNode("duties.ultimate")]
+[ConfigNode("duties.variantdungeon")]
+[ConfigNode("events")]
+[ConfigNode("extra")]
+[ConfigNode("healing")]
+[ConfigNode("lists.castingarea")]
+[ConfigNode("lists.knockback")]
+[ConfigNode("raise")]
+[ConfigNode("rotations")]
+[ConfigNode("state")]
+[ConfigNode("target")]
+[ConfigNode("ui.customize")]
+[ConfigNode("ui.hotbars")]
+[ConfigNode("ui.information")]
+[ConfigNode("ui.windows")]
 internal partial class Configs : IPluginConfiguration, IM3Settings
 {
 	[JsonIgnore]
@@ -44,51 +77,71 @@ internal partial class Configs : IPluginConfiguration, IM3Settings
 		Debug = "Debug";
 
 	public const int CurrentVersion = 12;
+	[NotSetting]
 	public int Version { get; set; } = CurrentVersion;
 
 	/// <summary>
-	/// The fork's own migration count (<see cref="Migrate"/>); a file without it starts at 0, and a fresh configuration
-	/// runs the steps once against its defaults, which they leave as they are.
+	/// The fork's own migration count for a settings file of the format before nodes (<see cref="Migrate"/>); a file without
+	/// it starts at 0. Since then each node counts its own steps.
 	/// </summary>
+	[NotSetting]
 	public int ForkVersion { get; set; }
 
+	[Node("state")]
 	public string LastSeenChangelog { get; set; } = "0.0.0.0";
+	[Node("state")]
 	public bool TutorialDone { get; set; } = false;
 
+	[Node("ui.windows")]
 	public AoEType StateWindowManualAoEType { get; set; } = AoEType.Cleave;
 
+	[Node("ui.windows")]
 	public bool ControlWindowLinkAutoFull { get; set; } = false;
+	[Node("ui.windows")]
 	public bool ControlWindowLinkManualCleave { get; set; } = false;
 
 	private const float OldDefaultSpacing = 1.5f;
 
+	[Node("state")]
 	public bool SpacingDefaultUpdated { get; set; } = false;
 
+	[Node("ui.windows")]
 	public Dictionary<string, float> WindowOpacities { get; set; } = [];
 
+	[Node("ui.windows")]
 	public Dictionary<string, float> WindowBlurs { get; set; } = [];
 
 	bool IM3Settings.UiDescriptionTooltips => !UiInlineDescriptions;
 
+	[Node("events")]
 	public List<ActionEventInfo> Events { get; private set; } = [];
+	[Node("rotations")]
 	public SortedSet<Job> DisabledJobs { get; private set; } = [];
 
 	/// <summary>The HP and MP potions, Phoenix Downs and tinctures switched off in the action list - for every job (A635, A645).</summary>
+	[Node("rotations")]
 	public SortedSet<uint> ExcludedConsumables { get; private set; } = [];
 
+	[Node("rotations")]
 	public string[] RotationLibs { get; set; } = [];
+	[Node("target")]
 	public List<TargetingType> TargetingTypes { get; set; } = [];
 
+	[Node("events")]
 	public MacroInfo DutyStart { get; set; } = new MacroInfo();
+	[Node("events")]
 	public MacroInfo DutyEnd { get; set; } = new MacroInfo();
 
 	#region Integer
 
+	[Node("state")]
 	public int ActionSequencerIndex { get; set; }
 
+	[Node("extra")]
 	[UI("Modifier key that unlocks movement", Description = "RB is for gamepad players.", Parent = nameof(PoslockCasting))]
 	public ConsoleModifiers PoslockModifier { get; set; }
 
+	[Node("target")]
 	[Range(0, 10, ConfigUnitType.None)]
 	public int TargetingIndex { get; set; }
 
@@ -96,95 +149,88 @@ internal partial class Configs : IPluginConfiguration, IM3Settings
 
 	#region Jobs
 
+	[Node("auto.actionusage")]
 	[JobConfig, UI("Use Lucid Dreaming below this MP", Filter = AutoActionUsage)]
 	[Range(0, 10000, ConfigUnitType.None)]
 	private readonly int _lucidDreamingMpThreshold = 6000;
 
+	[Node("healing")]
 	[JobConfig, Range(0, 1, ConfigUnitType.Percent)]
 	private readonly float _healthAreaAbilityHot = 0.55f;
 
+	[Node("healing")]
 	[JobConfig, Range(0, 1, ConfigUnitType.Percent)]
 	private readonly float _healthAreaSpellHot = 0.55f;
 
+	[Node("healing")]
 	[JobConfig, Range(0, 1, ConfigUnitType.Percent)]
 	private readonly float _healthAreaAbility = 0.75f;
 
+	[Node("healing")]
 	[JobConfig, Range(0, 1, ConfigUnitType.Percent)]
 	private readonly float _healthAreaSpell = 0.65f;
 
+	[Node("healing")]
 	[JobConfig, Range(0, 1, ConfigUnitType.Percent)]
 	private readonly float _healthSingleAbilityHot = 0.65f;
 
+	[Node("healing")]
 	[JobConfig, Range(0, 1, ConfigUnitType.Percent)]
 	private readonly float _healthSingleSpellHot = 0.55f;
 
+	[Node("healing")]
 	[JobConfig, Range(0, 1, ConfigUnitType.Percent)]
 	private readonly float _healthSingleAbility = 0.7f;
 
+	[Node("healing")]
 	[JobConfig, Range(0, 1, ConfigUnitType.Percent)]
 	private readonly float _healthSingleSpell = 0.65f;
 
+	[Node("auto.actionusage")]
 	[JobConfig, Range(0, 1, ConfigUnitType.Percent, 0.02f)]
 	[UI("Use invulnerability below this HP",
 		Filter = AutoActionUsage, Section = 2,
 		PvEFilter = JobFilterType.Tank, PvPFilter = JobFilterType.NoJob)]
 	private readonly float _healthForDyingTanks = 0.15f;
 
+	[Node("rotations")]
 	[JobConfig]
 	private readonly string _PvPRotationChoice = string.Empty;
 
+	[Node("rotations")]
 	[JobConfig]
 	private readonly string _rotationChoice = string.Empty;
 	#endregion
 
+	[Node("rotations")]
 	[JobConfig]
 	private readonly ConcurrentDictionary<uint, ActionConfig> _rotationActionConfig = new();
 
+	[Node("rotations")]
 	[JobConfig]
 	private readonly ConcurrentDictionary<uint, ItemConfig> _rotationItemConfig = new();
 
+	[Node("rotations")]
 	[JobChoiceConfig]
 	private readonly ConcurrentDictionary<string, string> _rotationConfigurations = new();
 
-	public ConcurrentDictionary<uint, string> DutyRotationChoice = new();
-	public ConcurrentDictionary<string, Dictionary<string, string>> DutyRotationConfigurations = new();
-
-	private readonly Lock _saveLock = new();
+	[Node("rotations")]
+	public ConcurrentDictionary<uint, string> DutyRotationChoice { get; private set; } = new();
+	[Node("rotations")]
+	public ConcurrentDictionary<string, Dictionary<string, string>> DutyRotationConfigurations { get; private set; } = new();
 
 	public void Save()
 	{
-#if DEBUG
-		PluginLog.Information("Saved configurations.");
-#endif
-		lock (_saveLock)
+		if (ConfigStore.Instance is { } store && ReferenceEquals(store.Config, this))
 		{
-			var path = Svc.PluginInterface.ConfigFile.FullName;
-			var tempPath = $"{path}.{Guid.NewGuid():N}.tmp";
-			try
-			{
-				File.WriteAllText(tempPath, JsonConvert.SerializeObject(this, Formatting.Indented));
-				File.Move(tempPath, path, true);
-			}
-			finally
-			{
-				if (File.Exists(tempPath))
-				{
-					try
-					{
-						File.Delete(tempPath);
-					}
-					catch
-					{
-					}
-				}
-			}
+			store.MarkChanged();
 		}
 	}
 
 	internal void NormalizeWindowAppearance()
 	{
-		WindowOpacities = UI.WindowAppearanceStore.NormalizeOpacities(WindowOpacities);
-		WindowBlurs = UI.WindowAppearanceStore.NormalizeBlurs(WindowBlurs);
+		WindowOpacities = M3WindowAppearanceStore.NormalizeOpacities(WindowOpacities);
+		WindowBlurs = M3WindowAppearanceStore.NormalizeBlurs(WindowBlurs);
 	}
 
 	internal void UpdateSpacingDefault()
@@ -201,65 +247,36 @@ internal partial class Configs : IPluginConfiguration, IM3Settings
 		}
 	}
 
-	/// <summary>
-	/// Carries stored settings across a change of <see cref="CurrentVersion"/> field by field: the stored values were read
-	/// into today's type by name, so a setting that still exists keeps its value, a new one takes its default and a
-	/// removed one is dropped. Upstream reset the whole configuration instead (A389).
-	/// </summary>
-	/// <param name="oldConfigs">The configuration as read from the file.</param>
-	/// <returns>The same configuration at the current version.</returns>
-	public static Configs Migrate(Configs oldConfigs)
-	{
-		oldConfigs.Version = CurrentVersion;
-
-		// The fork's own steps, counted apart from upstream's Version, so an upstream bump neither skips nor repeats them.
-		if (oldConfigs.ForkVersion < 1)
-		{
-			// The interrupt and provoke delays still at upstream's old default of 0.5 to 1 s, unread from 2024 until A338,
-			// are cut to the fork's default of none (A500): the delay is optional, and one never set is none.
-			var oldDefault = new Vector2(0.5f, 1f);
-			if (oldConfigs.InterruptDelay == oldDefault)
-			{
-				oldConfigs.InterruptDelay = Vector2.Zero;
-			}
-
-			if (oldConfigs.ProvokeDelay == oldDefault)
-			{
-				oldConfigs.ProvokeDelay = Vector2.Zero;
-			}
-
-			oldConfigs.ForkVersion = 1;
-		}
-
-		return oldConfigs;
-	}
-
 	public void Backup()
 	{
-		Save();
-		File.Copy(Svc.PluginInterface.ConfigFile.FullName, Svc.PluginInterface.ConfigFile.Directory + "\\RotationSolver_Backup.json", true);
+		if (ConfigStore.Instance is not { } store)
+		{
+			return;
+		}
+
+		store.Flush();
+		File.Copy(store.FilePath, Path.Combine(Path.GetDirectoryName(store.FilePath)!, "RotationSolver_Backup.json"), true);
 		Svc.Toasts.ShowNormal("Configs backed up.");
 	}
 
 	public void Restore()
 	{
-		var configDir = Svc.PluginInterface.ConfigFile.Directory?.FullName;
-		if (string.IsNullOrEmpty(configDir))
+		if (ConfigStore.Instance is not { } store)
 		{
 			return;
 		}
 
-		var backupPath = Path.Combine(configDir, "RotationSolver_Backup.json");
+		var directory = Path.GetDirectoryName(store.FilePath)!;
+		var backupPath = Path.Combine(directory, "RotationSolver_Backup.json");
 		if (!File.Exists(backupPath))
 		{
 			Svc.Toasts.ShowNormal("No backup configs file found.");
 			return;
 		}
 
-		Configs? restoredConfigs;
 		try
 		{
-			restoredConfigs = JsonConvert.DeserializeObject<Configs>(File.ReadAllText(backupPath));
+			_ = Newtonsoft.Json.Linq.JObject.Parse(File.ReadAllText(backupPath));
 		}
 		catch (Exception ex)
 		{
@@ -268,22 +285,9 @@ internal partial class Configs : IPluginConfiguration, IM3Settings
 			return;
 		}
 
-		if (restoredConfigs == null)
-		{
-			Svc.Toasts.ShowNormal("Backed up configs could not be read.");
-			return;
-		}
-
-		var safetySavePath = Path.Combine(configDir, "RotationSolver_SafetySave.json");
-		if (File.Exists(Svc.PluginInterface.ConfigFile.FullName))
-		{
-			File.Copy(Svc.PluginInterface.ConfigFile.FullName, safetySavePath, true);
-		}
-
-		// The fork migrates an older backup instead of refusing it (Migrate), and saves the restored settings - the call on
-		// this object saved the settings being replaced (upstream c79f584a5).
-		Service.Config = Migrate(restoredConfigs);
-		Service.Config.Save();
+		store.Flush();
+		File.Copy(store.FilePath, Path.Combine(directory, "RotationSolver_SafetySave.json"), true);
+		ConfigStore.Restore(backupPath);
 		Svc.Toasts.ShowNormal("Configs restored. Closing to set.");
 		DataCenter.HoldingRestore = true;
 	}

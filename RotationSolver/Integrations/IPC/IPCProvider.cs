@@ -7,6 +7,7 @@ namespace RotationSolver.Integrations.IPC
 	internal sealed class IPCProvider : IDisposable
 	{
 		private readonly EzIPCDisposalToken[] _disposalTokens;
+		private readonly ConfigIpc _configIpc = new();
 		private bool _disposed;
 
 		internal IPCProvider()
@@ -21,6 +22,7 @@ namespace RotationSolver.Integrations.IPC
 				return;
 			}
 			_disposed = true;
+			_configIpc.Dispose();
 			IPCSubscriber_Common.DisposeAll(_disposalTokens);
 		}
 

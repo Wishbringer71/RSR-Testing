@@ -4,7 +4,7 @@
 The display exists so that the player sees why RSR mitigates, leaves out, does not sleep, passes a marker over or holds a
 spell: each entry with the value the rules read and its state under the game version. A store added later without a tab
 is a store whose decisions the player cannot see - nothing fails, it is just missing. So every store in OtherConfiguration.Files
-that learns in play - each `LearnedFile`, and each `LocalFile` kept with a backup (the marker and lock stores) - must be
+that learns in play - each `LearnedFile`, and each `LocalFile` (the marker and lock stores) - must be
 named in RotationSolver/UI/MainWindow/MainWindow_Learned.cs, or read there through the accessor INDIRECT names, or be
 listed in EXEMPT with the reason it shows nothing of its own.
 
@@ -22,8 +22,7 @@ STORES = ROOT / 'RotationSolver/Configuration/OtherConfiguration.cs'
 DISPLAY = ROOT / 'RotationSolver/UI/MainWindow/MainWindow_Learned.cs'
 
 LEARNED = re.compile(r'new LearnedFile<[^>]*>\(nameof\((\w+)\)')
-LOCAL_WITH_BACKUP = re.compile(r'new LocalFile<.*?>\(nameof\((\w+)\)(?:(?!new (?:LocalFile|LearnedFile|SetList|MapList)).)*?backup: true',
-                               re.S)
+LOCAL = re.compile(r'new LocalFile<.*?>\(nameof\((\w+)\)')
 
 # Read in the display through another name.
 INDIRECT = {
@@ -40,11 +39,13 @@ INDIRECT = {
 EXEMPT = {
     # How an area figure was measured (unmitigated since A441), not what the game does; the area tab shows the figure.
     'AreaPotentialUnmitigated',
+    # Counts of clicks and uses, and the weaknesses recorded for the Occult Crescent: no rule of the fork reads them.
+    'RotationSolverRecord', 'NorthHornWeaknessRecords', 'SouthHornWeaknessRecords',
 }
 
 
 def stores(text):
-    return sorted(set(LEARNED.findall(text)) | set(LOCAL_WITH_BACKUP.findall(text)))
+    return sorted(set(LEARNED.findall(text)) | set(LOCAL.findall(text)))
 
 
 def findings(store_text, display_text):
@@ -64,11 +65,15 @@ def self_test():
     store_text = STORES.read_text(encoding='utf-8-sig')
     display_text = DISPLAY.read_text(encoding='utf-8-sig')
     names = stores(store_text)
-    for expected in ('HostileCastingAreaPotential', 'SleepLocks', 'ActionPenaltySightings', 'TankbusterMarkerHits'):
+    for expected in ('HostileCastingAreaPotential', 'SleepLocks', 'ActionPenaltySightings', 'TankbusterMarkerHits',
+                     'HarmfulCastSightings', 'TankbusterMarkerWithoutHit', 'TankbusterMarkerWithoutHitGame'):
         if expected not in names:
             raise AssertionError(f'self-test: the store {expected} was not found in OtherConfiguration.Files')
-    if 'RotationSolverRecord' in names:
-        raise AssertionError('self-test: a local file without a backup was taken for a learned store')
+    # A local file added without a tab must be found as well.
+    added = store_text.replace('new LocalFile<SleepLockMarks>(nameof(SleepLocks)',
+                               'new LocalFile<int>(nameof(LocalButHidden)), new LocalFile<SleepLockMarks>(nameof(SleepLocks)')
+    if 'LocalButHidden' not in findings(added, display_text):
+        raise AssertionError('self-test: a local store without a tab went unseen')
     # A store without a tab must be found.
     added = store_text.replace('new LearnedFile<int>(nameof(HitSeriesOnPlayer)',
                                'new LearnedFile<int>(nameof(LearnedButHidden)), new LearnedFile<int>(nameof(HitSeriesOnPlayer)')

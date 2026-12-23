@@ -887,7 +887,7 @@
    "reason": "Default of the line a tank's big mitigation waits for in a pull - the owner's posture, which the setting leaves to him. No sheet states it; chosen in tank_pull_defense_model.py, where 30 % had the fewest deaths or least time under 30 % against 15, 45 and 65 % (A359)."
   },
   {
-   "file": "RotationSolver/Configuration/Configs.cs",
+   "file": "RotationSolver/Configuration/Configs.Migration.cs",
    "code": "var oldDefault = new Vector2(0.5f, 1f);",
    "values": [
     "0.5"

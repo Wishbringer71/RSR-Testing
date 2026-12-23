@@ -49,8 +49,6 @@ ACCEPTED = {
         'input fields upstream replaced with its reworked rotation loading (d566eda86, 2025)',
     'ActionSequencerIndex':
         'internal persisted index, no UI and no label - stored state, not a promise to the user',
-    'ForkVersion':
-        'the fork migration count, read in Configs.Migrate in the same file; no UI and no label - stored state (A500)',
     'UiTextContrast':
         'read by RebornMaterial through IM3Settings, a default interface member that Configs implements '
         '(M3.get_TextContrast, M3Appearance.Normalize and ThemeCard in 7.5.8.22, read from the package metadata); '
