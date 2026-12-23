@@ -710,14 +710,6 @@ Nächster Schritt: die Formprüfung „erreicht jedes lebende Mitglied“ auch f
 Konzept 13, „Was nur ein Schritt vermeidet, liest jeden wirkenden Gegner, gelistet oder nicht“; Konzept 03, „Limit
 Break allein“, „Ausweichen in der Sperre (Tank, Heiler)“.
 
-### Tankbuster-Serie: Fenster am GCD des Beobachters · N
-
-Spielt er einen Job mit einem GCD unter dem Trefferabstand (Mönch ab Stufe 76 mit 2,0 s), zerfällt eine Serie wie
-Knallregen in Einzeltreffer; der Plan rechnet dann mit einem Treffer statt mit der Summe.
-Ort: Zuordnung der Tankbuster-Serie, Serienfenster.
-Nächster Schritt: Untergrenze 2,5 s unabhängig vom Job; dann Code.
-Konzept 13, „Die Tankbuster-Tabelle“.
-
 ### Gezielte Treffer auf Nicht-Tanks: LP-Vorrat des Jobs · N
 
 Hat ein gezielter Zauber bisher nur einen Nahkämpfer getroffen, unterschätzt sein Anteil den Treffer für Fernkämpfer,

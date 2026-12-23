@@ -1466,16 +1466,17 @@ gesicherten Weg wie die Flächentabelle.
     oder auf kein Mitglied gezielt, von derselben Schadensart oder ohne eine –, sonst der offenen Serie eines solchen
     Casts: Die Kometen von Void Meteor treffen ab dem Balken, vor dem Meteor, und gehören so zu seiner Serie.
   - *Die Serie:* Ein Treffer setzt sie fort, solange er dem vorigen früher folgt – der erste dem Ende des Balkens – als
-    das Serienfenster: die Wirkzeit des Casts laut Blatt, mindestens ein GCD des Spielers (`DataCenter.DefaultGCDTotal`).
+    das Serienfenster: die Wirkzeit des Casts laut Blatt, mindestens der Grund-GCD (2,5 s, gelesen
+    am Aktionsblatt) und der eigene GCD, wo der länger ist (A1375).
     Die Wirkzeit, weil ein neuer Cast derselben Aktion mindestens so lange braucht; einen neuen Balken trennt die
     Zuordnung ohnehin. Der GCD als Untergrenze für Treffer ohne Cast (Bahamut's Claw, UCoB: fünf Treffer in 3,2 s) und
     für kurze Casts; Heilung zwischen den Treffern zählt ohnehin nicht (Absatz *Fehlerrichtung*). Alle erhobenen
-    Abstände liegen im Fenster, Knallregen (2,14 s gegen 2,0 s Wirkzeit) nur durch den GCD – und nur, solange der GCD
-    des Spielers nicht unter 2,14 s liegt: Der Abstand der Treffer hängt am Gegner, das Fenster am Job des Beobachters.
-    Ein Mönch ab Stufe 76 hat 2,0 s (Merkmal Enhanced Greased Lightning III, laut Wirktext −20 % auf Wirk- und
-    Wiederaufladezeit). *Offen, mit Preis* (TODO, „Tankbuster-Serie: Fenster am GCD des Beobachters“): Konstruktion:
-    Untergrenze 2,5 s, der Grund-GCD, unabhängig vom Job; Preis: Zwei Einsätze ohne Balken binnen 2,5 s verschmelzen
-    öfter als unter einem kürzeren GCD – mehr Abwehr, die sichere Richtung. Mit einem Tankwechsel zwischen den Treffern hat jeder Tank seine eigene Serie.
+    Abstände liegen im Fenster, Knallregen (2,14 s gegen 2,0 s Wirkzeit) nur durch die
+    Untergrenze. Sie hängt nicht am Job: Der Abstand der Treffer gehört dem Gegner. Am eigenen GCD gemessen zerfiele
+    Knallregen für einen Mönch ab Stufe 76 (2,0 s durch Enhanced Greased Lightning III) in sechs Einzeltreffer, und spielt
+    er danach Tank, rechnete der Plan mit einem Treffer statt mit der Summe von 85 %. Preis: Zwei Einsätze ohne Balken
+    binnen 2,5 s verschmelzen für ihn öfter – mehr Abwehr, die sichere Richtung.
+    Mit einem Tankwechsel zwischen den Treffern hat jeder Tank seine eigene Serie.
   - *Ohne Cast:* Treffer, die kein Cast erklärt – ein Marker ohne Wirken –, bilden die Serie unter der Id ihres ersten
     Treffers, derselben, die der Marker lernt (Konzept 09, „Ein Marker ohne Wirken"); ihr Fenster ist die Wirkzeit
     dieser Zeile, mindestens ein GCD.
@@ -1496,10 +1497,9 @@ gesicherten Weg wie die Flächentabelle.
     Treffer ebendiese Id – die des Casts, wenn einer ihn erklärt (Konzept 09, „Ein Marker ohne Wirken"); steht er vor
     dem Balken, plant RSR so schon mit der Serie. Für einen Tankbuster aus einem Treffer ändert sich nichts: Summe und
     Treffer sind gleich, die Dauer ist 0.
-  - *Fehlerrichtung:* Zu kurz – die Serie zerfällt in Einzeltreffer – wird sie, wenn der Beobachter einen kürzeren GCD
-    hat als der Abstand (Knallregen bei einem GCD unter 2,14 s); der Höchstwert behält die längere Serie eines anderen
-    Beobachters, wenn es sie gibt. Sonst steht nur ein Einzeltreffer in der Tabelle, und der Plan rechnet mit ihm statt
-    mit der Summe (Knallregen: ein Treffer statt sechs, die zusammen 85 % nahmen). Zu lang wird sie nur ohne neuen Cast:
+  - *Fehlerrichtung:* Zu kurz – die Serie zerfällt in Einzeltreffer – wird sie, wenn der Abstand
+    über dem Grund-GCD und über der Wirkzeit liegt; der Höchstwert behält die längere Serie, wenn eine gemessen ist.
+    Sonst steht nur ein Einzeltreffer in der Tabelle, und der Plan rechnet mit ihm statt mit der Summe. Zu lang wird sie nur ohne neuen Cast:
     Zwei Einsätze ohne Balken binnen eines Fensters verschmelzen, und ein gleichnamiger Treffer, der nicht zum
     Tankbuster gehört, erhöht die Summe – beides mehr Abwehr, die sichere Richtung (Stufe 3). Heilung zwischen den
     Treffern zählt nicht: Die Summe ist, was der Tank ohne Heilung nimmt, wie der Plan rechnet (Konzept 09,

@@ -41395,6 +41395,13 @@ Unter Holmgang und unter 30 % LP sperrte die Reborn-Rotation jede Einzelabwehr b
 - *Umfang:* Nur der Krieger hatte diese Sperre; die anderen drei Tanks gelesen, keine solche Stelle.
 - *Prüfgrad:* Code und Compile; kein Mitschnitt als Krieger vorhanden, im Spiel nicht beobachtet.
 
+Ob mehrere Treffer eines Tankbusters als eine Serie zählen, hing am GCD des Jobs, mit dem er sie sah.
+- *Wirkung:* Knallregen trifft alle 2,14 s; ein Mönch mit 2,0 s GCD zerlegte ihn in sechs Einzeltreffer, und die Tabelle führte einen Treffer statt der Summe von 85 %.
+- *Behoben:* Untergrenze ist der Grund-GCD aus dem Aktionsblatt, der eigene GCD nur, wo er länger ist.
+- *Gegenstück:* Die Flächenserie misst am Aktionsblatt und hat die Abhängigkeit nicht.
+- *Preis:* Zwei Einsätze ohne Balken binnen 2,5 s verschmelzen für einen schnellen Job öfter; das bringt mehr Abwehr.
+- *Prüfgrad:* Code und Compile; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

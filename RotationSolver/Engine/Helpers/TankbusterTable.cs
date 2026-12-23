@@ -146,7 +146,7 @@ internal static class TankbusterTable
 		}
 
 		var now = DateTime.Now;
-		var gcd = DataCenter.DefaultGCDTotal;
+		var least = LeastSeriesWindow;
 		for (var i = 0; i < casters.Count; i++)
 		{
 			var h = casters[i];
@@ -170,7 +170,7 @@ internal static class TankbusterTable
 					Name = row is { } known ? NameOf(known) : string.Empty,
 					AttackType = row?.AttackType.RowId ?? 0,
 					TargetId = aimedAt?.GameObjectId ?? 0,
-					Window = Math.Max(row?.CastSeconds() ?? 0f, gcd),
+					Window = Math.Max(row?.CastSeconds() ?? 0f, least),
 					Tankbuster = tankbuster,
 					AtTank = !tankbuster && aimedAt != null && aimedAt.IsJobCategory(JobRole.Tank) && !helper,
 					AtNonTank = aimedAt != null && !aimedAt.IsJobCategory(JobRole.Tank),
@@ -465,7 +465,7 @@ internal static class TankbusterTable
 				Name = cast is { Name.Length: > 0 } ? cast.Name : name,
 				Cast = cast,
 				SourceId = cast?.Caster ?? source.GameObjectId,
-				Window = cast?.Window ?? Math.Max(hit.CastSeconds(), DataCenter.DefaultGCDTotal),
+				Window = cast?.Window ?? Math.Max(hit.CastSeconds(), LeastSeriesWindow),
 				Vulnerable = CarriedVulnerability(target, appliedByHit),
 				First = now,
 				AimedOnly = true,
@@ -654,6 +654,14 @@ internal static class TankbusterTable
 			: reading.Unmitigated;
 		return unmitigated * MitigationFactor(actionId, target, attacker) / (1f + MaxHpRaise(target));
 	}
+
+	// The least window a series stays open: the unhastened global cooldown by the sheet of a plain weaponskill, or the
+	// observer's own where it is longer. The gap between the hits belongs to the enemy, so a job with a short global
+	// cooldown must not split a series the others see whole (concept 13, "Die Tankbuster-Tabelle", A1375).
+	private static float LeastSeriesWindow => Math.Max(DataCenter.DefaultGCDTotal, _plainRecast.Value);
+
+	private static readonly Lazy<float> _plainRecast = new(static () =>
+		(Service.GetSheet<Lumina.Excel.Sheets.Action>().GetRowOrDefault((uint)ActionID.FastBladePvE)?.Recast100ms ?? 0) / 10f);
 
 	/// <summary>
 	/// The longest time from the first to the last hit of <paramref name="actionId"/>'s series on a tank, in seconds; zero

@@ -4164,6 +4164,16 @@
    "status": "exception",
    "loop": "A1367",
    "reason": "A count of GCDs: one GCD holds the weave windows in which Provoke can go, the second is the reserve for a window already taken; the target has to change before the cast begins."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/TankbusterTable.cs",
+   "code": "(Service.GetSheet<Lumina.Excel.Sheets.Action>().GetRowOrDefault((uint)ActionID.FastBladePvE)?.Recast100ms ?? 0) / 10f);",
+   "values": [
+    10
+   ],
+   "status": "exception",
+   "loop": "A1375",
+   "reason": "unit of the sheet column: tenths of a second"
   }
  ]
 }
