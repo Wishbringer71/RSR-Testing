@@ -1058,15 +1058,13 @@ und Signatur am Typ oder an einem Basistyp, Weiterleitungen gefolgt. Ein Selbstt
 Bibliothek, von denen die zweite eine gerufene Methode nicht mehr hat, und verlangt genau diesen einen Befund. Ungeprüft
 bleiben nur Referenzen innerhalb derselben Assembly und die Array-Zugriffe der Laufzeit; das Werkzeug zählt sie
 getrennt. Es ersetzt `RefCheck` aus Retainer-Repricer, das eine zweite Sitzung mit diesem Repository verlangte (A423),
-und ist eigener Code (A972). Nicht in jedem Lauf: Es kostet zwei Builds und sagt nur nach einer solchen Änderung etwas
-Neues; in der CI kostete jeder Lauf Minuten des Kontingents (Abwägung unter „Kosten der CI“). Gestartet wird es nur von
-Hand im Upstream-Sync (Skill `upstream-sync`, Schritt 5); kein Workflow und nicht das Pre-Push-Gate rufen es (gemessen
-an `.github/` und `.githooks/`, 17.12.2026).
-*Offen, mit Preis* (TODO, „refscan: läuft nur beim Upstream-Sync“): Eine neue Fassung über das Prüfskript der
-Abhängigkeiten oder eine neue Dalamud-Verteilung erreicht ihn ohne `refscan`; ein fehlender Member wirft erst im Spiel,
-auf dem Pfad, der ihn ruft. Konstruktion: Das Pre-Push-Gate startet `refscan`, wenn die Fassung einer der drei
-Bibliotheken oder der Dalamud-Verteilung von der zuletzt geprüften abweicht, und hält den geprüften Stand fest. Preis:
-zwei Builds im Container bei einem solchen Push, keine CI-Minute.
+und ist eigener Code (A972). *Wann es läuft* (A1341): nach jedem Build im Pre-Push-Gate und in `build.yaml`, samt
+Selbsttest. Gemessen kostet es 4,8 s (23.12.2026, vier kleine Builds und drei Bibliotheken).
+*Optionen:* (0) nur von Hand im Upstream-Sync – eine neue Fassung über das Prüfskript der Abhängigkeiten oder eine neue
+Dalamud-Verteilung erreicht den Spieler ungeprüft, und ein fehlender Member wirft erst auf dem Pfad, der ihn ruft. (1) im
+Gate nur, wenn sich eine Bibliothek oder die Verteilung geändert hat, mit festgehaltenem Stand – braucht einen Speicher, den
+ein neuer Container verliert, und spart fünf Sekunden. (2) bei jedem Lauf – gewählt. *Grenze:* Das Gate prüft gegen die
+Dalamud-Verteilung, die es beim Push holt; kommt danach eine neue zum Spieler, prüft sie erst der nächste Push.
 
 ### Zustand der Remote-Branches
 

@@ -41076,6 +41076,13 @@ meisten erreichen (seine Entscheidung B, A529).
   dichter als 6 y steht, so viele Gegner, wie in 6 y um den mittleren stehen; mit der Einstellung 0 y vorher nur die um den
   berührten.
 
+Eine neue Fassung von ECommons, RebornMaterial oder Dalamud.NET.Sdk über das Prüfskript der Abhängigkeiten oder eine neue
+Dalamud-Verteilung wurde nicht auf fehlende Member geprüft; ein solcher wirft erst im Spiel.
+- *Befund:* Der Grund gegen einen Lauf bei jedem Push – die Kosten – war nie gemessen. Er kostet 4,8 s.
+- *Behoben:* `refscan` läuft nach jedem Build im Pre-Push-Gate und in `build.yaml`. Ein festgehaltener Prüfstand entfällt.
+- *Stand:* ECommons, RebornMaterial und RotationSolver ohne fehlenden Member (23.12.2026).
+- *Prüfgrad:* Lauf mit Selbsttest hier; der Schritt in `build.yaml` ist auf GitHub noch nicht gelaufen.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

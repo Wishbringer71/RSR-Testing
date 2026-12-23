@@ -105,14 +105,6 @@ Ort: Sperre CS8600 bis CS8604 nur unter Linux; Syntaxmessung der Startwerte einm
 Nächster Schritt: Konstruktion im Konzept prüfen, dann Code. Konzept 24,
 „Prüfungen der Struktur und Messung im Kampf“.
 
-### refscan: läuft nur beim Upstream-Sync · N
-
-Eine neue Fassung von ECommons, RebornMaterial oder Dalamud.NET.Sdk über das Prüfskript der Abhängigkeiten, oder eine
-neue Dalamud-Verteilung, erreicht ihn ohne `refscan`; ein fehlender Member wirft erst im Spiel, auf dem Pfad, der ihn
-ruft. Ort: `.github/tools/refscan`, Pre-Push-Gate, Skill `upstream-sync`.
-Nächster Schritt: Konstruktion im Konzept prüfen, dann Code. Konzept 24,
-„Referenzen fertig gebauter Bibliotheken gegen Dalamud“.
-
 ### PvP: Guard unter Hardened Scales und Schutz-Limit-Break an der Guard-Schwelle · N
 
 Eine Viper unter Hardened Scales nimmt an der Guard-Schwelle 50 % statt 1 % des Schadens, weil Guard dort ausgelassen

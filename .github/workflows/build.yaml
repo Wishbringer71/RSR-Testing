@@ -702,6 +702,13 @@ jobs:
         run: |
           bash .github/tools/settingscheck/run.sh
 
+      # Concept 24, "Referenzen fertig gebauter Bibliotheken gegen Dalamud": ECommons and RebornMaterial come built against
+      # the Dalamud of their day; a member the current one lacks throws only in play. Five seconds.
+      - name: Check the references of the libraries that come built
+        if: ${{ !cancelled() && steps.inputs.outputs.build == 'true' }}
+        run: |
+          bash .github/tools/refscan/run.sh
+
       # The generator is in the solution and in no build. Nothing referenced it, so a compile error
       # in it reached the user instead of the CI - a missing `using Lumina` for LuminaOptions did
       # exactly that. It needs the game files to *run*, not to compile, so building it here costs a
