@@ -41303,6 +41303,17 @@ Die zwei Lesarten eines Sperrstatus ohne Restzeit sind kein Widerspruch.
   Fähigkeiten; die gehen weiter zuerst. Nichts ändert sich – wer die Option selbst gestellt hat, behält seinen Wert.
 - *Prüfgrad:* Code und Heilmodell (Konzept 18), Compile; im Spiel nicht beobachtet.
 
+Kardion folgte der Aggro nur unter Tanks (A567). Schlugen die Gegner auf einen Heiler oder Schadensausteiler, während ein Tank lebte, heilte es nach der
+Liste den Tank, den niemand schlug.
+- *Regel:* Seine Vorgabe in Konzept 07 trägt sie ganz: Hält der Heiler die Aggro, muss er überleben; sind mehrere betroffen, entscheidet die Schadensrate. Kardion
+  geht auf das Mitglied, auf das die meiste gemessene Gefahr zielt, nach einem GCD Bestätigung.
+- *Ausnahme:* Für einen Nicht-Tank zählt ein Gegner nicht, solange er wirkt; ein Boss wendet sich für einen gezielten Zauber einem beliebigen Mitglied zu.
+  Dass er das üblicherweise tut, ist angenommen, nicht ausgezählt (ACT schreibt das anvisierte Ziel nicht).
+- *Umgebaut:* `MemberHoldingAggro` ersetzt `TankHoldingAggro` (zwei Leser, beide beim Weisen) und legt je Aufruf keine Liste mehr an.
+- *Falsifikation:* Kein Defekt – die Heilschwellen fangen ihn; ohne Kardion kostet das GCDs, die Kardion umsonst leistet. Option falsch – Hin und Her; ein GCD
+  Bestätigung und die Ausnahme oben. Nichts ändert sich – solange der Tank die Gegner hält, richtig so.
+- *Prüfgrad:* Code, Wirktexte, Compile; kein Mitschnitt mit dieser Lage geprüft, im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

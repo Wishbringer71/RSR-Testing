@@ -319,21 +319,24 @@ Potenz je Treffer; Kardia ist eine Fähigkeit ohne Mana mit 5 s Wiederverwendung
 Nach der Liste „Kardia Tank Priority" allein (Upstream: Paladin, Krieger, Revolverklinge, Dunkelritter) ginge Kardion
 auf den ersten Tank in Haltung und bliebe dort, solange irgendein Mitglied das eigene Kardion trägt – auch nach einem
 Tankwechsel, auf dem Tank, der keinen Schaden mehr nimmt. Seine Vorgabe (Konzept 07, „Vorgabe des Auftraggebers"):
-Hält der Tank die Aggro, hat er die Heilpriorität.
-- *Was gilt:* Kardion geht auf den lebenden Tank, auf den die gefährlichsten Gegner zielen: je Tank die Summe der
+Hält der Tank die Aggro, hat er die Heilpriorität; hält sie der Heiler, muss der Heiler überleben; sind mehrere betroffen, entscheidet die
+Schadensrate.
+- *Was gilt:* Kardion geht auf das lebende Mitglied, auf das die gefährlichsten Gegner zielen: je Mitglied die Summe der
   gemessenen Gefahr je Sekunde der Gegner, deren Ziel er ist (`EnemyDanger.Rate`, A541, in jedem Kampf gemessen); ehe
   ein Treffer gemessen ist, die Summe ihrer maximalen LP (der Boss überwiegt). Zielt dieses Gewicht einen GCD lang auf
-  einen anderen Tank als den Träger, setzt RSR Kardia neu. Zielt kein Gegner auf einen Tank, und bei Gleichstand, gilt
+  ein anderes Mitglied als den Träger, setzt RSR Kardia neu. Zielt kein Gegner auf ein Mitglied, und bei Gleichstand, gilt
   die Liste. Allein bleibt Kardion beim Spieler, ohne Tank bei Nahkämpfern und anderen (Upstream).
-- *Nur ein erreichbarer Tank:* Steht der Tank mit der Aggro außer Reichweite (30 Yalm) oder Sicht, bleibt ein liegendes
+- *Nicht-Tanks mit Aggro (A1362):* Ein Heiler oder Schadensausteiler, auf den mehr Gefahr zielt als auf jeden Tank, bekommt Kardion ebenso: Der Tank
+  ist gerade wiederbelebt oder ohne Haltung, oder ein Mitglied ist im Wall-to-Wall vorausgelaufen. Für ihn zählt ein Gegner nicht, der gerade
+  wirkt: Für einen gezielten Zauber wendet sich ein Boss einem beliebigen Mitglied zu und danach wieder dem Tank [Schätzung: übliches
+  Verhalten, nicht ausgezählt]; Kardion liefe sonst jedem solchen Zauber nach. Zählt niemand, bleibt es liegen.
+- *Nur ein erreichbares Mitglied:* Steht das Mitglied mit der Aggro außer Reichweite (30 Yalm) oder Sicht, bleibt ein liegendes
   Kardion, wo es ist, und RSR setzt um, sobald er erreichbar wird. Liegt noch keines, geht es nach der Liste an einen
   erreichbaren. Ohne diese Prüfung wählte RSR Kardia auf den Unerreichbaren, das Spiel lehnte ab, und das Webfenster
   fehlte Rhizomata, Soteria oder einer Heilung.
-- *Nicht behandelt, offen:* Ein Tank lebt, aber die Gegner zielen auf einen Heiler oder Schadensausteiler (der Tank ist
-  gerade wiederbelebt, ohne Haltung, oder ein Mitglied ist im Wall-to-Wall vorausgelaufen). Dann gilt die Liste, und
-  Kardion (170 Potenz je Schadenszauber des Weisen) heilt den Tank, der nichts nimmt, während das Mitglied mit der Aggro
-  von den Heilschwellen allein lebt. Seine Vorgabe trifft diese Lage ebenso („Hält der Heiler die Aggro, muss der Heiler
-  überleben“, Konzept 07, „Vorgabe des Auftraggebers“). Eine Regel dafür ist neue Mechanik: TODO, „Weiser: Kardion bei Aggro auf einem Nicht-Tank“.
+- *Im Kampf:* Der Tank steht nach der Wiederbelebung ohne Haltung auf, acht Gegner schlagen den Weisen. Einen GCD später heilt jede Dosis und
+  jede Dyskrasia, die Kardion auslöst, den Weisen um 170 Potenz statt den Tank, den niemand schlägt. Holt der Tank die Gegner zurück, folgt Kardion ihm nach
+  einem GCD. Preis: zwei Webeplätze.
 - *Im Kampf:* Zwei Tanks, der Paladin hält den Boss, der Krieger übernimmt nach dem ersten Tankbuster: Kardion wechselt
   einen GCD nach der Übernahme auf den Krieger. Nach der Liste allein heilte es weiter den Paladin, der nun nichts mehr
   nimmt, und der Krieger lebte von den Heilschwellen allein.
@@ -346,16 +349,16 @@ Hält der Tank die Aggro, hat er die Heilpriorität.
   Kardion wird nur genommen, wenn der andere die Aggro nicht hält; mit ihr hat die Aggro Vorrang – zwei Kardion auf dem
   Tank, der Schaden nimmt, heilen beide.
   - *Optionen:* (0) Nullvariante: die Liste allein (Upstream) – Kardion bleibt nach dem Tankwechsel auf dem Tank, der
-  nichts mehr nimmt. (A) Gebaut: der lebende Tank, auf den die gefährlichsten Gegner zielen, mit einem GCD Bestätigung.
+  nichts mehr nimmt. (A) Gebaut: das lebende Mitglied, auf das die gefährlichsten Gegner zielen, mit einem GCD Bestätigung.
   (B) Das Mitglied, das gerade den meisten Schaden nimmt, gleich welcher Rolle: Kardion folgte jedem Raidwide-Ausreißer
   und jedem Tankbuster auf den Nebentank, und Kardia (5 s) wechselte öfter, als die Heilung je Treffer (170) einbringt.
   (C) Nur das Ziel des Bosses: Im Rudel ohne Boss gälte die Liste, auch wo der andere Tank die meisten Gegner hält.
   *Abwägung im Kampf:* (A) stärkt: Kardion heilt den Tank, der den Schaden nimmt, einen GCD nach der Übernahme.
-  Schwäche: Aggro auf einem Nicht-Tank bleibt unbehandelt (*Nicht behandelt, offen*). Chance: Die Gefahr je Sekunde ist
+  Schwäche: Beim gezielten Zauber eines Bosses auf ein Mitglied zieht Kardion nicht mit. Chance: Die Gefahr je Sekunde ist
   in jedem Kampf gemessen. Bedrohung: der Tankbuster auf den Nebentank (*Gegenthese 1*). (0) heilt nach dem Wechsel den
   Falschen, (B) zerstreut Kardion über Ausreißer, (C) verfehlt das Rudel. Es überwiegt (A). *Falsifikation:* (1) *Kein
   Defekt mit der Liste:* widerlegt im *Im Kampf*-Beispiel. (2) *Option falsch:* *Gegenthese 1*, Preis benannt. (3)
-  *Ausgeliefert, und nichts ändert sich?* Mit einem oder keinem Tank, allein oder wenn kein Gegner auf einen Tank zielt.
+  *Ausgeliefert, und nichts ändert sich?* Allein, und solange die Gegner beim Träger bleiben.
 
 **Druochole vor der vierten Ladung Addersgall** (A203). Bei drei Stapeln und dem nächsten innerhalb eines GCD fällt
 Druochole (7 % MP und eine Heilung, Wirktext) — kein Zielkonflikt, weil der Stapel sonst verloren ginge und nach dem

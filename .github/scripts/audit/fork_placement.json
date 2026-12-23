@@ -370,14 +370,6 @@
    "member": "internal override bool HasGroupHealOverTime => PhysisPvE.EnoughLevel || PhysisIiPvE.EnoughLevel;"
   },
   {
-   "file": "RotationSolver/Rotations/Healer/Sage/SageRotation.cs",
-   "member": "private static (ulong Tank, DateTime Since) _kardiaAggro;"
-  },
-  {
-   "file": "RotationSolver/Rotations/Healer/Sage/SageRotation.cs",
-   "member": "private static bool KardiaDue()"
-  },
-  {
    "file": "RotationSolver/Rotations/Healer/Scholar/ScholarRotation.cs",
    "member": "internal override bool HasGroupHealOverTime => WhisperingDawnPvE.EnoughLevel && DataCenter.HasPet();"
   },

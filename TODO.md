@@ -108,13 +108,6 @@ Krieger zwischen Stufe 72 und 79 den sicher kritischen Direkttreffer von Chaotic
 Konzept 02, „Identisch in allen vier“ (Tanks), Punkt 3, und „Ausgaben in der Fläche erst, wo sie mindestens so viel
 bringen“.
 
-### Weiser: Kardion bei Aggro auf einem Nicht-Tank · N
-
-Kardion folgt der Aggro nur unter Tanks. Lebt ein Tank, und die Gegner zielen auf einen Heiler oder Schadensausteiler,
-heilt Kardion nach der Liste den Tank, der nichts nimmt; das Mitglied mit der Aggro lebt von den Heilschwellen allein.
-Nächster Schritt: Loop nach seiner Vorgabe zur Heilpriorität (Konzept 07), Rang zwischen Tank und Nicht-Tank, Preis
-eines Wechsels; dann Code. Konzept 01, „SGE“, „Kardia folgt der Aggro“.
-
 ### Blaumagier: geteilte Abklingzeiten, Rückstoß und Schaden über Zeit im Fenster · N
 
 Konzept 01 nennt für den Blaumagier offene Lagen: Matra-Magie nimmt unter Tank- und Heiler-Mimikry Drachenkraft und

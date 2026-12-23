@@ -49,59 +49,53 @@ public static partial class ObjectHelper
 	/// action that reached a party member.
 	/// </remarks>
 	/// <summary>
-	/// The living tank of the party who holds the aggro that weighs most (concept 01, SGE, "Kardia folgt der Aggro", A567;
-	/// concept 07: the tank holding the aggro has the heal priority): per tank the measured danger per second
-	/// of the enemies targeting him (<see cref="EnemyDanger.Rate"/>), before any is measured the sum of their maximum HP.
-	/// Null while no enemy targets a tank, and at a tie.
+	/// The living party member who holds the aggro that weighs most (concept 01, SGE, "Kardia folgt der Aggro", A567, A1362;
+	/// concept 07: whoever holds the aggro has the heal priority, among several the damage rate decides): per member the
+	/// measured danger per second of the enemies targeting them (<see cref="EnemyDanger.Rate"/>), before any is measured the
+	/// sum of their maximum HP. For a member who is no tank an enemy counts only while it casts nothing: a boss turns to
+	/// anyone for a targeted cast and back to the tank after it. Null while no enemy counts, and at a tie.
 	/// </summary>
-	internal static IBattleChara? TankHoldingAggro()
+	internal static IBattleChara? MemberHoldingAggro()
 	{
-		List<(IBattleChara Tank, double Rate, double Hp)> held = [];
-		var anyRate = false;
-		foreach (var tank in DataCenter.PartyMembers)
+		IBattleChara? byRate = null, byHp = null;
+		double bestRate = 0, bestHp = 0;
+		bool rateTie = false, hpTie = false;
+		foreach (var member in DataCenter.PartyMembers)
 		{
-			if (tank == null || tank.IsDead || !tank.IsJobCategory(JobRole.Tank))
+			if (member == null || member.IsDead)
 			{
 				continue;
 			}
 
+			var tank = member.IsJobCategory(JobRole.Tank);
 			double rate = 0, hp = 0;
 			foreach (var enemy in DataCenter.AllHostileTargets)
 			{
-				if (enemy != null && enemy.TargetObjectId == tank.GameObjectId)
+				if (enemy != null && enemy.TargetObjectId == member.GameObjectId && (tank || !enemy.IsCasting))
 				{
 					rate += EnemyDanger.Rate(enemy, out _, out _);
 					hp += enemy.MaxHp;
 				}
 			}
 
-			if (hp > 0)
-			{
-				held.Add((tank, rate, hp));
-				anyRate |= rate > 0;
-			}
+			Rank(member, rate, ref byRate, ref bestRate, ref rateTie);
+			Rank(member, hp, ref byHp, ref bestHp, ref hpTie);
 		}
 
 		// Measured danger where there is any, else the enemies' maximum HP; a tie answers nobody.
-		IBattleChara? best = null;
-		var bestWeight = 0d;
-		var tie = false;
-		foreach (var (tank, rate, hp) in held)
+		return byRate != null ? (rateTie ? null : byRate) : hpTie ? null : byHp;
+
+		static void Rank(IBattleChara member, double weight, ref IBattleChara? best, ref double bestWeight, ref bool tie)
 		{
-			var weight = anyRate ? rate : hp;
 			if (weight > bestWeight)
 			{
-				best = tank;
-				bestWeight = weight;
-				tie = false;
+				(best, bestWeight, tie) = (member, weight, false);
 			}
 			else if (weight == bestWeight && best != null)
 			{
 				tie = true;
 			}
 		}
-
-		return tie ? null : best;
 	}
 
 	internal static bool IsEnemySideFigure(this IBattleChara battleChara)

@@ -410,9 +410,9 @@ public partial struct ActionTargetInfo
 				return IsInCandidates(battleChara, Player.Object) ? Player.Object : null;
 			}
 
-			// The tank holding the aggro first (A567); the job order of the list only where none does or at a tie.
-			// Out of reach, a Kardion that lies on a member stays there until he can be reached; without one, the list.
-			if (ObjectHelper.TankHoldingAggro() is { } holding)
+			// The member holding the aggro first (A567, A1362); the job order of the list only where none does or at a tie.
+			// Out of reach, a Kardion that lies on a member stays there until they can be reached; without one, the list.
+			if (ObjectHelper.MemberHoldingAggro() is { } holding)
 			{
 				if (IsInCandidates(battleChara, holding))
 				{
