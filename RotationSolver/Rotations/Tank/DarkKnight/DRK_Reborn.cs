@@ -102,7 +102,7 @@ public sealed partial class DRK_Reborn : DarkKnightRotation
 			return act;
 		}
 
-		if (remainTime <= 3f && TheBlackestNightPvE.CanUse(out act))
+		if (remainTime <= 3f && BarrierPaysInOpener && TheBlackestNightPvE.CanUse(out act))
 		{
 			return act;
 		}

@@ -23,24 +23,69 @@ namespace RotationSolver.Engine.State;
 
 internal static partial class DataCenter
 {
-	/// <summary>
-	/// The share of the player's maximum HP that enemy actions took within the last <paramref name="seconds"/>, after
-	/// the mitigation that stood, from the effect handler's damage records - what a barrier pressed then would have had
-	/// to absorb. For The Blackest Night, whose reward needs its barrier spent within its duration (concept 10, A340).
-	/// </summary>
-	internal static float DamageTakenWithin(float seconds)
+	// What each enemy's action took from the player, with who dealt it: the queue of DamageRec is part of the package and
+	// names no source. Guarded by _damagesLock like it.
+	private static readonly Queue<(DateTime At, float Share, ulong Source)> _streamHits = new(QUEUECAPACITY);
+
+	internal static void AddStreamHit(float share, ulong source)
 	{
-		var now = DateTime.Now;
-		float taken = 0;
-		foreach (var rec in _damages)
+		if (share <= 0f)
 		{
-			if ((now - rec.ReceiveTime).TotalSeconds < seconds)
+			return;
+		}
+
+		lock (_damagesLock)
+		{
+			if (_streamHits.Count >= QUEUECAPACITY)
 			{
-				taken += rec.Ratio;
+				_ = _streamHits.Dequeue();
+			}
+
+			_streamHits.Enqueue((DateTime.Now, share, source));
+		}
+	}
+
+	/// <summary>
+	/// The share of the player's maximum HP that the enemies now striking him take within the next <paramref name="seconds"/>:
+	/// each enemy's damage over the last two GCDs as its rate, after the mitigation that stood and with what a barrier took,
+	/// for as long as it still lives by its time to kill. For The Blackest Night, whose reward needs its barrier spent within
+	/// its duration: a pack that dies under the barrier does not spend it (concept 10, A340, A1430).
+	/// </summary>
+	internal static float StreamAhead(float seconds)
+	{
+		// Two GCDs hold at least one blow of every enemy; a longer window counts blows of enemies already dead.
+		var window = 2 * DefaultGCDTotal;
+		if (window <= 0f)
+		{
+			return 0f;
+		}
+
+		var now = DateTime.Now;
+		var ahead = 0f;
+		lock (_damagesLock)
+		{
+			foreach (var hit in _streamHits)
+			{
+				if ((now - hit.At).TotalSeconds < window)
+				{
+					ahead += hit.Share / window * StrikesFor(hit.Source, seconds);
+				}
 			}
 		}
 
-		return taken;
+		return ahead;
+	}
+
+	// How much of the coming seconds the enemy still strikes: none once it is dead or gone, all of them without an estimate.
+	private static float StrikesFor(ulong source, float seconds)
+	{
+		if (Svc.Objects.SearchById(source) is not IBattleChara enemy || enemy.IsDead)
+		{
+			return 0f;
+		}
+
+		var left = enemy.GetTTK();
+		return float.IsNaN(left) ? seconds : Math.Clamp(left, 0f, seconds);
 	}
 
 	/// <summary>

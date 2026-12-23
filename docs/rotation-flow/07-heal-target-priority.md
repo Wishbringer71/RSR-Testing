@@ -327,7 +327,7 @@ ließen und Cure II reichte; sie fehlt dann beim nächsten Tankbuster (180 s).
   hat, ein DoT auf ihm und jeder Gegner, der ihn ohne Eintrag in der Gegnerliste schlägt, machen alles ungemessen. (a″)
   Wie (a′), doch je Gegnerart im Gebiet gelernt, ob sie nur Autoangriffe landet, und erst danach gemessen. (b) Der
   Mittelwert der Schläge statt des größten. (c) Der Schadensstrom des Mitglieds über die letzten Sekunden
-  (`DamageTakenWithin` gibt es nur für den Spieler).
+  (`StreamAhead` gibt es nur für den Spieler).
 - *Abwägung.* (a) Stärke: Benediktion bleibt bei kleinen Schlägen. Schwäche, und sie entscheidet: Sofortaktionen,
   Folgetreffer und DoT-Ticks zählen nicht, die unter (0) die Aggro mitdeckt; in 126 von 9528 Zeitpunkten hätte der
   Rest die Linie verfehlt, in 48 davon schon ohne Folgetreffer, um bis 40 Punkte. Ein Tank bei 29 % unter Schlägen von 6 % behält Benediktion nicht, sondern

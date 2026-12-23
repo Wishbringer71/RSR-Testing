@@ -12,6 +12,8 @@ What this release changes in the fight. For the whole distance from upstream, se
 - **The Blackest Night also waits for a stun on its way.** Holy's stun lands 2 to 3 s after the hit. A barrier put
   up in between stood in a stopped pack and mostly ran out, costing 3000 MP without Dark Arts.
 - **Dark Knight: Darkside and full MP no longer wait ten seconds into a pull.** In the first four GCDs Edge of Shadow went only after Hard Slash or Unmend, so a pull opened with Unleash or a running combo hit without Darkside and let MP run over. Edge or Flood now goes there too when Darkside is missing or MP would overflow. Against three or more enemies the first one is Flood, and below level 74 the lower versions go.
+- Dark Knight: in a pull, The Blackest Night no longer goes on a pack that is about to die. It now counts each attacker's recent damage only for as long as that enemy still lives. In the measured fights this drops 13 of 29 barriers that ran out unbroken, at the cost of 3 of 38 that broke.
+- Dark Knight: before a pull, The Blackest Night goes only with your tank stance on, and is left out of later countdowns in an area where it ran out unbroken once.
 
 ## Summoner
 

@@ -42370,6 +42370,26 @@ in den Rotationen der Tanks deshalb auch, wenn alle Gegner in 5 y unter Guard od
 LP. *Gebaut:* In PvP stuft der Satz die Aktion als Angriff ein. *Preis:* keiner gefunden. *Prüfgrad:* Wirktexte, Code, Compile; kein
 PvP-Mitschnitt, im Spiel nicht beobachtet. *Vorhersage:* keine maschinenlesbare, die Spur schreibt PvP-Aktionen nicht mit.
 
+### A1430 · Schwärzeste Nacht: Die Barriere rechnet mit denen, die noch zuschlagen (23.12.2026)
+
+*Anlass:* TODO „The Blackest Night im Pull: Sperre für jede Minderung, offene Lagen“. *Messung* (30 Mitschnitte, 80 Barrieren auf dem
+Dunkelritter selbst bei mindestens vier Angreifern, davon 33 unter RSR am 12. und 13.12.2026): Unter RSR brachen 13 von 33, bei anderen
+Dunkelrittern 32 von 47. Fremde Minderung ist nicht die Ursache (sieben auf sechs Barrieren, keine hätte sonst gebrochen). Das Rudel stirbt unter
+der Barriere weg: Schlugen mindestens zwei Angreifer weniger zu als davor, brachen 4 von 22, sonst 41 von 58.
+
+*Entschieden:* (1) Keine Sperre für Minderungen anderer Jobs; RSR drückt sie auf einen Tank nie wegen eines Rudels. (2) Die Barriere rechnet den Schaden je
+Angreifer aus zwei GCDs auf die Zeit hoch, die er noch lebt: 35 statt 38 Brüche, 16 statt 29 ausgelaufene, 68 statt 55 % richtig vorhergesagt.
+(3) Kein Zweig für die Auto-Angriffe eines Bosses: 3 von 13 brachen, und der Schaden davor sagte es nicht voraus. (4) Im Countdown fällt sie nur mit Haltung
+und nicht mehr in einem Gebiet, in dem sie vor dem Kampf gedrückt einmal ungebrochen ablief (neun von 18 gemessenen brachen). (5) Offen bleiben der gemessene
+Tankbuster außerhalb des billigsten Bündels und die große Minderung (TODO).
+
+*Preis:* drei von 38 Barrieren, die gebrochen wären, unterbleiben; ein Fehlversuch im Countdown gilt für das ganze Gebiet bis zum Neuladen.
+*Grenze:* Regel und Messung an denselben Barrieren; unter RSR bleiben die Brüche gleich (12) und die leeren sinken von 17 auf 10. *Ein Vergleich mit
+`WheneverDefensesOpen`* ist aus den Mitschnitten nicht möglich, weil dort die Voreinstellung lief. *Eigener Fehler:* Der Konzeptentwurf sagte, unter keiner Barriere habe eine
+Betäubung begonnen; gemessen waren es 25 von 80 mit mindestens zwei betäubten Angreifern, 16 davon brachen. Vor dem Commit berichtigt.
+*Prüfgrad:* Messung, Compile; im Spiel nicht beobachtet, kein zweiter Prüfer.
+*Vorhersage:* `blackest-night-breaks-on-expected-stream` – mindestens eine Barriere, für die 25 % oder mehr erwartet waren, bricht.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

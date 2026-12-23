@@ -436,6 +436,7 @@ public static partial class Watcher
 			}
 
 			DataCenter.AddDamageRec(damageRatio);
+			DataCenter.AddStreamHit(damageRatio, battle.GameObjectId);
 
 			foreach (var effect in set.TargetEffects)
 			{

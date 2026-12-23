@@ -5,15 +5,14 @@ namespace RotationSolver.Rotations.Tank.DarkKnight;
 public sealed partial class DRK_Reborn : DarkKnightRotation
 {
 	// The barrier breaks, and grants Dark Arts, only when it absorbs its share of maximum HP within its duration (effect
-	// text: 25 % in 7 s). What the player took over the last such span answers whether this pull's stream does that,
-	// after whatever mitigation already stood - which is what the barrier would meet. It replaces the assumption that
-	// enough enemies reach that rate, which nothing checked (concept 10, A340). Without a figure from the game it does
-	// not hold the barrier back.
+	// text: 25 % in 7 s). What the enemies striking the player now will take in that time answers whether this pull's
+	// stream does that, after whatever mitigation already stood - which is what the barrier would meet (concept 10, A340,
+	// A1430). Without a figure from the game it does not hold the barrier back.
 	private bool StreamWouldBreakBarrier()
 	{
 		var share = DefensiveValues.For(TheBlackestNightPvE.ID).Barrier;
 		var lasts = DefensiveValues.DurationOf(TheBlackestNightPvE.ID);
-		return share <= 0f || lasts <= 0f || DataCenter.DamageTakenWithin(lasts) >= share;
+		return share <= 0f || lasts <= 0f || DataCenter.StreamAhead(lasts) >= share;
 	}
 
 	private bool _barrierOnSelf;
@@ -21,6 +20,15 @@ public sealed partial class DRK_Reborn : DarkKnightRotation
 	private bool _darkArtsBeforeBarrier;
 
 	private float _streamBeforeBarrier;
+
+	private bool _barrierBeforeFight;
+
+	// Areas where a barrier pressed before the fight ran out unbroken: the opening blows there are too weak for it, and it
+	// costs an Edge of Shadow of the opener. Nothing says how hard a boss opens before he does (concept 10, A1430).
+	private static readonly HashSet<uint> _openingTooWeak = [];
+
+	// Without the stance the boss strikes the other tank, and the barrier runs out.
+	private static bool BarrierPaysInOpener => HasTankStance && !_openingTooWeak.Contains(DataCenter.TerritoryID);
 
 	// Whether the player's own barrier broke: Dark Arts comes with the break, so it is read when the barrier goes. One
 	// line per barrier in DefenseTrace.log, with the stream that came before it - the check on the rule above, without
@@ -33,13 +41,19 @@ public sealed partial class DRK_Reborn : DarkKnightRotation
 		if (on && !_barrierOnSelf)
 		{
 			_darkArtsBeforeBarrier = HasDarkArts;
-			_streamBeforeBarrier = DataCenter.DamageTakenWithin(lasts);
+			_streamBeforeBarrier = DataCenter.StreamAhead(lasts);
+			_barrierBeforeFight = !DataCenter.InCombat;
 		}
 		else if (!on && _barrierOnSelf && DataCenter.InCombat)
 		{
+			if (_barrierBeforeFight && !_darkArtsBeforeBarrier && !HasDarkArts && _openingTooWeak.Add(DataCenter.TerritoryID))
+			{
+				DefenseTrace.Line("The Blackest Night before the fight ran out here: left out of later countdowns in this area");
+			}
+
 			DefenseTrace.Line("The Blackest Night on you "
 				+ (_darkArtsBeforeBarrier ? "ended, Dark Arts was already held" : HasDarkArts ? "broke (Dark Arts)" : "ran out unbroken")
-				+ $"; {_streamBeforeBarrier:P0} of max HP taken in the {lasts:F0} s before it, {NumberOfHostilesInRange} enemies in range");
+				+ $"; {_streamBeforeBarrier:P0} of max HP expected in its {lasts:F0} s, {NumberOfHostilesInRange} enemies in range");
 		}
 
 		_barrierOnSelf = on;

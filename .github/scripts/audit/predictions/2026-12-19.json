@@ -524,6 +524,13 @@
   "match": "dance: held back - the finish would reach .+, not fighting yet"
  },
  {
+  "id": "blackest-night-breaks-on-expected-stream",
+  "archive": "A1430",
+  "kind": "present",
+  "situation": "The Blackest Night on you .*of max HP expected in its",
+  "match": "The Blackest Night on you broke \\(Dark Arts\\); (?:[2-9]\\d|\\d{3})(?:[.,]\\d+)?\\D{0,2}% of max HP expected in its"
+ },
+ {
   "id": "bell-follow-up-not-chosen",
   "archive": "A1207",
   "kind": "absent",

@@ -41,6 +41,7 @@ public static partial class Watcher
 				if (isPlayer)
 				{
 					DataCenter.AddDamageRec(taken.Share);
+					DataCenter.AddStreamHit(taken.Share, sourceId);
 				}
 			});
 		}

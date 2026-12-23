@@ -463,6 +463,7 @@ internal static partial class DataCenter
 		lock (_damagesLock)
 		{
 			_damages.Clear();
+			_streamHits.Clear();
 		}
 
 		DefenseHolds.Clear();
@@ -501,7 +502,7 @@ internal static partial class DataCenter
 	internal static void AddDamageRec(float damageRatio)
 	{
 		// Only what did damage: the queue keeps a fixed number of records, and every enemy action that missed the
-		// player filled it with zeros - in a large party a few seconds' worth, too short for DamageTakenWithin (A340).
+		// player filled it with zeros - in a large party a few seconds' worth, too short for the stream before a barrier (A340).
 		if (damageRatio <= 0f)
 		{
 			return;

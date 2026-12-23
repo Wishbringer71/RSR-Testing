@@ -4294,6 +4294,26 @@
    "status": "exception",
    "loop": "A1428",
    "reason": "Tillana adds 50 Esprit (effect text) to a gauge of 100: above 50 part of it would be lost"
+  },
+  {
+   "file": "RotationSolver/Engine/State/DataCenter.BlackestNight.cs",
+   "code": "var window = 2 * DefaultGCDTotal;",
+   "values": [
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1430",
+   "reason": "Zwei GCDs enthalten mindestens einen Schlag jedes Angreifers; an 80 Barrieren sagten 5 s mit Restlebenszeit den Bruch in 68 % richtig voraus, 7 s in 60 %, die Nullvariante in 55 %."
+  },
+  {
+   "file": "RotationSolver/Rotations/Tank/DarkKnight/DRK_Reborn.cs",
+   "code": "if (remainTime <= 3f && BarrierPaysInOpener && TheBlackestNightPvE.CanUse(out act))",
+   "values": [
+    "3"
+   ],
+   "status": "exception",
+   "loop": "A1430",
+   "reason": "Zeitpunkt aus dem Opener von The Balance (−3 s, „used at -3s in the opener“): Die Barriere steht 7 s und deckt die ersten vier Kampfsekunden, ihre 15 s Abklingzeit enden bei +12 s, und kein Webeplatz des Openers geht an sie. Später gedrückt nähme sie einen; der Wirktext nennt keinen Zeitpunkt."
   }
  ]
 }

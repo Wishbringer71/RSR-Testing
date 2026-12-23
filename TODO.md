@@ -33,6 +33,13 @@ Wirkung im Kampf).
 
 ## Offene Arbeit
 
+### The Blackest Night: gemessener Tankbuster außerhalb des billigsten Bündels, große Minderung · N
+
+Reicht dem Plan ein anderes Mittel, hält er die Barriere zurück, obwohl der Tankbuster sie bräche und Dark Arts die 3000 MP zurückgäbe: 25 %
+der Maximalgesundheit gehen ohne Gegenwert auf die LP und damit auf die Heiler. Nächster Schritt: im Loop prüfen, ob eine Barriere, die der gemessene Rest nach dem Bündel
+sicher bricht, neben dem Bündel freigegeben wird (`HoldDefenceForTankbuster`), auch für ein Heilziel des Plans. Die Barriere unter einer großen Minderung berührt
+seine Vorgabe „allein“ und bleibt Vorlage (3 von 11 brachen dort, sonst 42 von 69). Konzept 10; Konzept 09, „Gemessener Tankbuster: das geringste Mittel“.
+
 ### Konzept 20, D3: „steht im Code“ lässt die Richtung der Prüfung offen
 
 Die Beschreibung von D3 („Jeder zitierte englische Text ab drei Wörtern steht im Code“) liest sich, als verlange D3
@@ -54,20 +61,6 @@ Zwei Fälle ohne fremdes Verhalten sind in Konzept 17 offen: unter einem liegend
 Minuten (O5, Modell), der Preis gegen mehrere Ziele nicht gerechnet; für den Trank nichts gerechnet. Nächster Schritt:
 voller Loop am Modell (`reassemble_buff_model.py`, um das Trankfenster erweitert; mehrere Ziele, weil Chain Saw und
 Excavator den garantierten Treffer auf mehrere legen), dann Konzept 17, dann Code.
-
-### The Blackest Night im Pull: Sperre für jede Minderung, offene Lagen · N
-
-Konzept 10 nennt als Umfang seiner Vorgabe („steht die Barriere, keine Schadensminderung“, Gruppenpull) jede eigene
-Minderung ohne Überlebensgrund; gebaut ist sie für die eigenen Minderungen des Dunkelritters. Im Kampf: Mindert ein
-anderer Job den Träger, braucht die Barriere mehr Strom zum Bruch und läuft eher aus – 3000 MP ohne Dark Arts. Nächste
-Schritte, in dieser Folge: (1) die Regel für die Minderungen anderer Jobs auf dem Träger im Loop prüfen (Stufen „alle“
-und „Rolle“); (2) die Spurzeilen „broke (Dark Arts)“ gegen ausgelaufene Barrieren in seinen Uploads auswerten – sie
-beantworten die tragende Annahme der Messung (Pullende, Ende einer Betäubung), die Dauer seiner Pulls und ob die
-Voreinstellung besser abschneidet als `WheneverDefensesOpen`; (3) offene Lagen im Loop: die Barriere auf die
-Auto-Angriffe eines Bosses, die Barriere im Countdown als zweiter Tank oder gegen schwache Auto-Angriffe, die Barriere
-bei einem gemessenen Tankbuster außerhalb des billigsten Bündels (sie kostet beim Bruch keine MP), die Barriere unter
-einer großen Minderung, wenn der gemessene Strom sie trotzdem bräche (berührt seine Vorgabe „allein“ – nur als Vorlage).
-Konzept 10.
 
 ### Bewegung in die Seite: Höchstweg, Kampf ohne BossMod-Modul, Fehlschläge ohne Bezug zum Schritt · N
 
