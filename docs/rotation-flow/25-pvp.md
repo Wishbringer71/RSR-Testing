@@ -172,7 +172,7 @@ The Warden's Paean) und eigener Purify-Zeile.
   stärkt: Nach einer Heilung bleibt ein Stun lösbar, und in der kritischen Klasse geht die Heilung trotzdem. Schwäche:
   Zwischen den Kosten von Recuperate und denen samt Reserve fällt außerhalb der kritischen Klasse keine Heilung. Chance:
   Beide Kosten fragt RSR beim Spiel ab; eine Änderung wirkt ohne Codeänderung. Bedrohung: Ein Purify gegen Bind
-  verbrauchte die Reserve (*Purify*, offen). (0) lässt dich im Stun sterben, (A) verschiebt die Heilung weiter, als ein
+  verbraucht die Reserve; es geht nur auf deinen Befehl (*Purify*). (0) lässt dich im Stun sterben, (A) verschiebt die Heilung weiter, als ein
   Stun es verlangt. Es überwiegt (B). *Falsifikation:* (1) *Kein Defekt ohne Reserve:* widerlegt – ein Spieler ohne
   Purify stirbt im Stun. (2) *Option falsch:* Eine Reserve ohne Ausnahme ließe dich sterben, um ein Purify zu sparen;
   darum die kritische Klasse. (3) *Ausgeliefert, und nichts ändert sich?* Wenn dir nie mindestens die Heilung fehlt,
@@ -183,11 +183,23 @@ The Warden's Paean) und eigener Purify-Zeile.
   Voreinstellung). Heavy verlangsamt nur. Bind dagegen sperrt jede Bewegungsaktion: 30 PvP-Aktionen tragen
   „Cannot be executed while bound“ oder „Unable to cast if bound“, darunter jede Flucht (Displacement, En Avant, Smudge,
   Hell's Ingress, Epicycle, Shukuchi, Regress, Retrograde), Guardian und die stürmenden Limit Breaks (Aktionsblatt,
-  17.12.2026). *Offen, mit Preis* (TODO, „PvP: Purify löst Bind nicht, obwohl Bind jede Bewegungsaktion sperrt“): Ein
-  gebundener Spieler in einer Fläche (Salted Earth, Lype, die Linie von Eventide) kommt weder zu Fuß noch mit seiner
-  Fluchtaktion heraus. Konstruktion: Purify löst Bind, wenn eine Aktion fällig ist, die Bind sperrt, oder wenn du in
-  einer gegnerischen Fläche stehst. Preis: 2000 MP, die danach für ein Purify gegen einen Stun fehlen können (Reserve
-  unter *Recuperate*).
+  17.12.2026). Bind hält 2 bis 3 s (Salt and Darkness, Phlegma, Hyosetsu
+  2 s; Repelling Shot, Air Anchor, Lemure's Slice, Primal Wrath 3 s).
+  *Was gilt (A1345):* Mit „Use Purify on Bind“ aus löst Purify Bind genau dann, wenn du selbst eine Bewegung verlangst, die
+  Bind sperrt: ein Vorwärts- oder Rückzugsbefehl, oder eine von dir gedrückte und abgefangene Aktion, deren Wirktext sie unter
+  Bind verbietet. Die Bewegung folgt darauf, solange der Befehl gilt. Endet Bind, bevor Purify wieder eine Aktion zulässt,
+  wartet RSR die Bewegung ohne Purify ab. Eine Flucht, die Bind selbst löst (Elusive Jump), braucht kein Purify.
+  *Optionen:* (0) Nullvariante: Dein Befehl verfällt; RSR drückt die Aktion, das Spiel lehnt sie ab, und du stehst bis zu
+  3 s, wo du weg wolltest. (A) Immer lösen: Jedes Bind kostet 2000 MP, und der Stun danach bleibt ungelöst; wer das will,
+  schaltet die Option ein. (B) Gebaut: auf deinen Befehl. (C) Auch ohne Befehl, wenn du in einer gegnerischen Fläche stehst:
+  verworfen. Salted Earth trifft mit 5.000 je Takt, Salt and Darkness einmal mit 6.000; in 2 bis 3 s Bind bleibt das unter den
+  16.000 LP, die dasselbe MP als Recuperate zurückgibt, und Recuperate geht unter Bind. (D) Auch vor einem Ansturm der
+  Rotation für Schaden: verworfen, der Ansturm geht nach 2 bis 3 s ohne MP.
+  *Preis von (B):* 2000 MP, die gegen einen folgenden Stun fehlen können (Reserve unter *Recuperate*); du bestimmst den
+  Zeitpunkt. *Falsifikation:* (1) *Kein Defekt:* widerlegt, das Spiel lehnt jede dieser Aktionen unter Bind ab. (2) *Option
+  falsch:* wenn das MP als Heilung mehr brächte als der Sprung; das entscheidest du mit dem Befehl. (3) *Ausgeliefert, und
+  nichts ändert sich?* Wo die PvP-Rotation deines Jobs auf den Befehl keine Bewegung hat (Konzept 05, „Bewegungsfähigkeiten“,
+  „In PvP“), wirkt nur die abgefangene Aktion. Im Spiel nicht beobachtet.
 - *Elixir* (4,5 s, bricht bei Schaden ab): unter einem Drittel LP oder MP, ohne Gegner in Reichweite der Rotation oder unter dem Schutz eines Paladins (Covered, 1301, der den Schaden auf ihn lenkt), und nicht zweimal hintereinander. Welche
   Reichweite gilt, legt das Konzept nicht fest: die der eigenen Rotation, oder die, aus der ein Gegner dich in 4,5 s
   treffen kann (bis 25 Yalm, mit Sprüngen weiter) – offen unter

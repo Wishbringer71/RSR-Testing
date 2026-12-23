@@ -97,14 +97,6 @@ Ort: Schreiben des Satzes.
 Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
 Konzept 22, „Satz je Stufe aus den Stufenführern“.
 
-### PvP: Purify löst Bind nicht, obwohl Bind jede Bewegungsaktion sperrt · N
-
-Ein gebundener Spieler in einer gegnerischen Fläche kommt weder zu Fuß noch mit seiner Fluchtaktion heraus, und RSR
-löst Bind nicht, obwohl das MP reicht.
-Ort: Purify in `TryPvPEmergency`.
-Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
-Konzept 25, „PvP: Gemeinsame Aktionen“.
-
 ### PvP: Full Swing stößt das Ziel 30 Yalm weg · N
 
 Der Tank entfernt Guard und stößt das Ziel im selben Zug aus der Reichweite seiner Nahkämpfer; die 4 s ohne Guard nutzt

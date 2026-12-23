@@ -128,6 +128,7 @@ recorded cases his own attacks brought most of the healing Walking Dead asks for
 - **Guard comes before a shielding Limit Break.** Phalanx, Mesotes, Sky High and Eventide went first wherever "Use Guard below this HP" was reached, spending the gauge on damage Guard would have stopped. They now go first only when you are near death, and otherwise once Guard cannot be used and you are still falling - under Primal Scream's Unguarded as well, where they never went.
 - **Viper: Guard under Hardened Scales.** Hardened Scales halves the damage, Guard takes 99 % of it; RSR no longer leaves Guard out there.
 - **Dark Knights under Undead Redemption and Gunbreakers in Relentless Rush are targets again.** Both counted as invulnerable, though damage reaches them. RSR now attacks a Dark Knight under Undead Redemption when nobody else is in reach - others first, as he cannot die for its 10 s - and never spends a finishing Limit Break on him.
+- **Purify frees you from Bind when you ask for a move.** With "Use Purify on Bind" off, a move command or a pressed action that Bind blocks now brings Purify first, then the move. Without your command Bind runs out, as its MP heals more through Recuperate.
 
 ## Blue Mage
 

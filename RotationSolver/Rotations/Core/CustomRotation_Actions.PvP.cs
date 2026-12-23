@@ -28,6 +28,53 @@ public partial class CustomRotation
 	}
 
 	/// <summary>
+	/// Purify for the move the player asked for and Bind bars: a move command, or an action of his own waiting in the queue
+	/// (concept 25, "PvP: Gemeinsame Aktionen", *Purify*, A1345). Not where Bind ends before Purify lets another action go.
+	/// </summary>
+	private bool PurifyForCommandedMove(out IAction? act)
+	{
+		act = null;
+		if (!StatusHelper.PlayerHasStatus(false, StatusID.Bind_1345)
+			|| StatusHelper.PlayerWillStatusEnd(ActionManagerEx.CurrentLockTweak?.AbilityWindow((uint)ActionID.PurifyPvP) ?? 0f,
+				false, StatusID.Bind_1345)
+			|| !CommandedMoveBarredByBind())
+		{
+			return false;
+		}
+
+		return PurifyPvP.CanUse(out act);
+	}
+
+	private bool CommandedMoveBarredByBind()
+	{
+		if (DataCenter.CommandNextAction is IBaseAction pressed && ActionTooltip.IsBarredWhileBound(pressed.AdjustedID))
+		{
+			return true;
+		}
+
+		var command = DataCenter.CommandStatus;
+		if (!command.HasFlag(AutoStatus.MoveForward) && !command.HasFlag(AutoStatus.MoveBack))
+		{
+			return false;
+		}
+
+		// As the dispatch in Ability asks them, so the move found here is the one that follows.
+		var allEmpty = IBaseAction.AllEmpty;
+		IBaseAction.AllEmpty = true;
+		try
+		{
+			return (command.HasFlag(AutoStatus.MoveForward) && MoveForwardAbility(PurifyPvP, out var move) && IsBarred(move))
+				|| (command.HasFlag(AutoStatus.MoveBack) && MoveBackAbility(PurifyPvP, out move) && IsBarred(move));
+		}
+		finally
+		{
+			IBaseAction.AllEmpty = allEmpty;
+		}
+
+		static bool IsBarred(IAction? move) => move is IBaseAction action && ActionTooltip.IsBarredWhileBound(action.AdjustedID);
+	}
+
+	/// <summary>
 	/// Whether spending MP on <paramref name="actionId"/> for <paramref name="target"/> leaves enough for one Purify: in PvP
 	/// Recuperate, Purify and Haelan draw on the same MP, and a heal spent to the last MP leaves a stun that nothing lifts
 	/// (concept 25, "PvP: Wechselwirkungen und Synergien", A757). A target in the critical class goes first: its death is

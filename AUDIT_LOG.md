@@ -41115,6 +41115,14 @@ mindert den Schaden um 25 %.
   (Upstream, ohne Aussage zum Schaden).
 - *Prüfgrad:* Wirktexte, Code, Compile, Prüfskripte. Kein PvP-Mitschnitt.
 
+Verlangte der Spieler in PvP unter Bind (2 bis 3 s) eine Bewegung, lehnte das Spiel sie ab, und RSR löste Bind nicht.
+- *Behoben:* Purify geht für einen Bewegungsbefehl und für eine abgefangene eigene Aktion, deren Wirktext sie unter Bind
+  verbietet (`PurifyForCommandedMove`), solange Bind länger hält als die Sperre nach Purify. „Use Purify on Bind“ an löst wie
+  bisher jedes Bind.
+- *Verworfen:* Lösen ohne Befehl in einer gegnerischen Fläche. Ein Takt Salted Earth sind 5.000 Potenz; Recuperate heilt für
+  dasselbe MP 16.000 und geht unter Bind.
+- *Prüfgrad:* Wirktexte, Code, Compile, Prüfskripte. Kein PvP-Mitschnitt.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

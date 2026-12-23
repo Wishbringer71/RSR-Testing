@@ -840,6 +840,11 @@ public partial class CustomRotation
 			return true;
 		}
 
+		if (PurifyForCommandedMove(out act))
+		{
+			return true;
+		}
+
 		if (PvPGuardOrShield(out act))
 		{
 			return true;

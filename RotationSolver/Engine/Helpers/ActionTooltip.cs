@@ -36,6 +36,10 @@ internal static class ActionTooltip
 	private static readonly Regex SetsCrowdControl = new(@"Additional Effect: (?:Stun|Bind|Heavy|Silence|Deep Freeze)\b|Forcibly transforms target",
 		RegexOptions.Compiled);
 	private static readonly Dictionary<uint, bool> _appliesCrowdControl = [];
+
+	// "Cannot be executed while bound.", "Unable to cast if bound."
+	private static readonly Regex BarredWhileBound = new(@"\b(?:while|if) bound\b", RegexOptions.IgnoreCase | RegexOptions.Compiled);
+	private static readonly Dictionary<uint, bool> _barredWhileBound = [];
 	private static readonly Dictionary<uint, bool> _statesDamage = [];
 	private static readonly Regex DealsWord = new(@"\b(?:deals?|dealing|delivers?|delivering)\b", RegexOptions.Compiled | RegexOptions.IgnoreCase);
 	private static readonly HashSet<(uint ActionId, int Level)> _unreadPotency = [];
@@ -348,6 +352,33 @@ internal static class ActionTooltip
 		}
 
 		return applies;
+	}
+
+	/// <summary>
+	/// Whether the tooltip of <paramref name="actionId"/> bars it under Bind (concept 25, "PvP: Gemeinsame Aktionen",
+	/// A1345). False while the text cannot be read.
+	/// </summary>
+	public static bool IsBarredWhileBound(uint actionId)
+	{
+		lock (_gate)
+		{
+			if (_barredWhileBound.TryGetValue(actionId, out var known))
+			{
+				return known;
+			}
+		}
+
+		var text = Text(actionId);
+		var barred = BarredWhileBound.IsMatch(text);
+		if (text.Length > 0)
+		{
+			lock (_gate)
+			{
+				_barredWhileBound[actionId] = barred;
+			}
+		}
+
+		return barred;
 	}
 
 	/// <summary>

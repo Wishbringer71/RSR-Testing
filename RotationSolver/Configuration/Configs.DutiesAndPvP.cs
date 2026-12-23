@@ -384,6 +384,7 @@ internal partial class Configs
 
 	[Node("duties.pvp")]
 	[ConditionBool, UI("Use Purify on Bind",
+		 Description = "In a fight: Purify lifts every Bind at once, for its full MP cost.\nOff: only for your move command, or for an action you press that Bind blocks.",
 		 Filter = DutySpecificPvP, Section = 2)]
 	private static readonly bool _pvpPurifyBind = false;
 
