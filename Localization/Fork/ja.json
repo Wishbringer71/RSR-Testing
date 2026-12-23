@@ -2752,8 +2752,6 @@
   "{0} (for {1})": "{0}（{1}の代わり）",
   "not learned: {0}": "未習得：{0}",
   " (an example; another of its kind does too)": "（一例。同種の魔法でも可）",
-  "not learned: a spell that hurts {0} (act {1}), immune to every damaging spell of the set": "未習得：{0}（第{1}幕）に効く魔法。セット内の攻撃魔法はすべて無効",
-  "{0} - hurts {1} (act {2}), immune to every damaging spell of the set": "{0} - {1}（第{2}幕）に有効。セット内の攻撃魔法はすべて無効",
   "not learned: a spell of the element {0}, which {1} is weak to": "未習得：{0}属性の魔法。{1}の弱点",
   "{0} - element {1}, which {2} is weak to": "{0} - {1}属性。{2}の弱点",
   "{0} (act {1})": "{0}（第{1}幕）",
@@ -2763,5 +2761,15 @@
   "earth": "土",
   "lightning": "雷",
   "water": "水",
-  " - immune: {0}": " - 無効：{0}"
+  " - immune: {0}": " - 無効：{0}",
+  "replaces {0} in slot {1}": "スロット{1}の{0}と入れ替え",
+  "a role to mimic": "ロールの模倣",
+  "a heal": "回復魔法",
+  "a magic filler spell": "基本の攻撃魔法（魔法）",
+  "a physical filler spell": "基本の攻撃魔法（物理）",
+  "an interrupt": "詠唱中断",
+  "not learned: {0} (every stage guide expects one)": "未習得：{0}（どのステージガイドも前提とする）",
+  "{0} - {1} (every stage guide expects one)": "{0} - {1}（どのステージガイドも前提とする）",
+  "not learned: a spell that hurts {0} (act {1}), immune to every damaging spell of this list": "未習得：{0}（第{1}幕）に効く魔法。この一覧の攻撃魔法はすべて無効",
+  "{0} - hurts {1} (act {2}), immune to every other damaging spell of this list": "{0} - {1}（第{2}幕）に有効。この一覧の他の攻撃魔法はすべて無効"
 }

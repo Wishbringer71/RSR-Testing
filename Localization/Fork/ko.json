@@ -2752,8 +2752,6 @@
   "{0} (for {1})": "{0} ({1} 대신)",
   "not learned: {0}": "미습득: {0}",
   " (an example; another of its kind does too)": " (예시. 같은 종류의 다른 마법도 가능)",
-  "not learned: a spell that hurts {0} (act {1}), immune to every damaging spell of the set": "미습득: {0}({1}막)에게 통하는 마법. 세트의 모든 공격 마법에 면역",
-  "{0} - hurts {1} (act {2}), immune to every damaging spell of the set": "{0} - {1}({2}막)에게 통함. 세트의 모든 공격 마법에 면역",
   "not learned: a spell of the element {0}, which {1} is weak to": "미습득: {0} 속성 마법. {1}의 약점",
   "{0} - element {1}, which {2} is weak to": "{0} - {1} 속성. {2}의 약점",
   "{0} (act {1})": "{0}({1}막)",
@@ -2763,5 +2761,15 @@
   "earth": "땅",
   "lightning": "번개",
   "water": "물",
-  " - immune: {0}": " - 면역: {0}"
+  " - immune: {0}": " - 면역: {0}",
+  "replaces {0} in slot {1}": "{1}번 슬롯의 {0} 교체",
+  "a role to mimic": "역할 모방",
+  "a heal": "회복 마법",
+  "a magic filler spell": "기본 공격 마법(마법)",
+  "a physical filler spell": "기본 공격 마법(물리)",
+  "an interrupt": "시전 차단",
+  "not learned: {0} (every stage guide expects one)": "미습득: {0} (모든 스테이지 공략의 전제)",
+  "{0} - {1} (every stage guide expects one)": "{0} - {1} (모든 스테이지 공략의 전제)",
+  "not learned: a spell that hurts {0} (act {1}), immune to every damaging spell of this list": "미습득: {0}({1}막)에게 통하는 마법. 이 목록의 모든 공격 마법에 면역",
+  "{0} - hurts {1} (act {2}), immune to every other damaging spell of this list": "{0} - {1}({2}막)에게 통함. 이 목록의 다른 모든 공격 마법에 면역"
 }

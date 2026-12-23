@@ -2752,8 +2752,6 @@
   "{0} (for {1})": "{0} (au lieu de {1})",
   "not learned: {0}": "non appris : {0}",
   " (an example; another of its kind does too)": " (un exemple ; un autre du même genre convient aussi)",
-  "not learned: a spell that hurts {0} (act {1}), immune to every damaging spell of the set": "non appris : un sort capable de blesser {0} (acte {1}), insensible à tous les sorts de dégâts du set",
-  "{0} - hurts {1} (act {2}), immune to every damaging spell of the set": "{0} - blesse {1} (acte {2}), insensible à tous les sorts de dégâts du set",
   "not learned: a spell of the element {0}, which {1} is weak to": "non appris : un sort de l'élément {0}, faiblesse de {1}",
   "{0} - element {1}, which {2} is weak to": "{0} - élément {1}, faiblesse de {2}",
   "{0} (act {1})": "{0} (acte {1})",
@@ -2763,5 +2761,15 @@
   "earth": "terre",
   "lightning": "foudre",
   "water": "eau",
-  " - immune: {0}": " - insensibles : {0}"
+  " - immune: {0}": " - insensibles : {0}",
+  "replaces {0} in slot {1}": "remplace {0} à l'emplacement {1}",
+  "a role to mimic": "un rôle à imiter",
+  "a heal": "un sort de soin",
+  "a magic filler spell": "un sort magique de remplissage",
+  "a physical filler spell": "un sort physique de remplissage",
+  "an interrupt": "une interruption",
+  "not learned: {0} (every stage guide expects one)": "non appris : {0} (chaque guide d'étape en suppose un)",
+  "{0} - {1} (every stage guide expects one)": "{0} - {1} (chaque guide d'étape en suppose un)",
+  "not learned: a spell that hurts {0} (act {1}), immune to every damaging spell of this list": "non appris : un sort capable de blesser {0} (acte {1}), insensible à tous les sorts de dégâts de cette liste",
+  "{0} - hurts {1} (act {2}), immune to every other damaging spell of this list": "{0} - blesse {1} (acte {2}), insensible à tous les autres sorts de dégâts de cette liste"
 }

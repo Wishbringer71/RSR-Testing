@@ -1899,8 +1899,6 @@
   "{0} (for {1})": "{0}（代替{1}）",
   "not learned: {0}": "未习得：{0}",
   " (an example; another of its kind does too)": "（仅为示例，同类的其他魔法也可以）",
-  "not learned: a spell that hurts {0} (act {1}), immune to every damaging spell of the set": "未习得：能伤害{0}（第{1}幕）的魔法，它免疫当前套组中的所有伤害魔法",
-  "{0} - hurts {1} (act {2}), immune to every damaging spell of the set": "{0} - 能伤害{1}（第{2}幕），它免疫当前套组中的所有伤害魔法",
   "not learned: a spell of the element {0}, which {1} is weak to": "未习得：{0}属性魔法，{1}的弱点",
   "{0} - element {1}, which {2} is weak to": "{0} - {1}属性，{2}的弱点",
   "{0} (act {1})": "{0}（第{1}幕）",
@@ -1910,5 +1908,15 @@
   "earth": "土",
   "lightning": "雷",
   "water": "水",
-  " - immune: {0}": " - 免疫：{0}"
+  " - immune: {0}": " - 免疫：{0}",
+  "replaces {0} in slot {1}": "替换第{1}格的{0}",
+  "a role to mimic": "职能模仿",
+  "a heal": "治疗魔法",
+  "a magic filler spell": "魔法填充技能",
+  "a physical filler spell": "物理填充技能",
+  "an interrupt": "打断",
+  "not learned: {0} (every stage guide expects one)": "未习得：{0}（每个关卡攻略都默认具备）",
+  "{0} - {1} (every stage guide expects one)": "{0} - {1}（每个关卡攻略都默认具备）",
+  "not learned: a spell that hurts {0} (act {1}), immune to every damaging spell of this list": "未习得：能伤害{0}（第{1}幕）的魔法，它免疫此列表中的所有伤害魔法",
+  "{0} - hurts {1} (act {2}), immune to every other damaging spell of this list": "{0} - 能伤害{1}（第{2}幕），它免疫此列表中的其他所有伤害魔法"
 }

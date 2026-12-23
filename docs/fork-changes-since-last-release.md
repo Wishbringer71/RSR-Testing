@@ -139,6 +139,7 @@ recorded cases his own attacks brought most of the healing Walking Dead asks for
 - **Conviction Marcato comes first among the cooldowns while Winged Redemption lasts.**
 - **Masked Carnivale: Flying Sardine interrupts enemies immune to piercing.** "Don't use aspected actions on enemies immune to that aspect" also held back the interrupt, so Golden Tongue on stages 2 and 9 went through. It now holds back only spells meant for damage. If the interrupt does nothing to such an enemy, RSR stops trying on that kind.
 - **Masked Carnivale: a stand-in does what the guide's example does.** Where a stage guide names a spell only as an example and it is not learned, the window proposed any spell of the same element, such as a magic spell with a cast time for the instant physical filler of stage 32. It now looks for the same kind: element or damage type, instant where the example is, a stun for a stun, a heal for a heal. Self-destruct and Final Sting are never proposed as fillers. The list is translated, and German enemy names no longer show grammar marks.
+- **Masked Carnivale: "Apply" keeps the spells every stage needs.** With a full set it overwrote whatever the stage guide does not name, a heal or Flying Sardine included, because the guides take them for granted. Aetheric Mimicry, a heal, a magic and a physical filler and an interrupt are now part of every stage's list, so they stay or are added. Each spell the window would add names the one it replaces before you click.
 
 ## Tanks and melee
 

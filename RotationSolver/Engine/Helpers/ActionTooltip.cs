@@ -25,6 +25,7 @@ internal static class ActionTooltip
 
 	private static readonly Regex StatedPotency = new(@"potency of (?<value>\d[\d,]*)", RegexOptions.Compiled);
 	private static readonly Regex StatedCurePotency = new(@"Cure Potency: (?<value>\d[\d,]*)", RegexOptions.Compiled);
+	private static readonly Regex StatedHealerCurePotency = new(@"[Cc]ure potency is increased to (?<value>\d[\d,]*) when you are under", RegexOptions.Compiled);
 	private static readonly Regex StatedPositionalPotency = new(@"(?m)^(?<value>\d[\d,]*) when executed from a target's", RegexOptions.Compiled);
 	private static readonly Regex StatedFuryPotency = new(@"Fury Potency: (?<value>\d[\d,]*)", RegexOptions.Compiled);
 	private static readonly Regex StatedHealthBelow = new(@"HP is below (?<value>\d{1,3})%", RegexOptions.Compiled);
@@ -237,6 +238,15 @@ internal static class ActionTooltip
 		var match = StatedDamageOverTime.Match(Text(actionId));
 		return float.TryParse(match.Groups["tick"].Value.Replace(",", string.Empty), NumberStyles.Float, CultureInfo.InvariantCulture, out tick)
 			&& float.TryParse(match.Groups["seconds"].Value, NumberStyles.Float, CultureInfo.InvariantCulture, out seconds);
+	}
+
+	/// <summary>
+	/// The healing a Blue Mage spell gives under Aetheric Mimicry: Healer, as its tooltip states it (Pom Cure 500, else 100);
+	/// false when the text names none.
+	/// </summary>
+	public static bool TryStatedHealerCurePotency(uint actionId, out float potency)
+	{
+		return TryStated(actionId, StatedHealerCurePotency, out potency);
 	}
 
 	/// <summary>

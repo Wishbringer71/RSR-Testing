@@ -41230,6 +41230,18 @@ kein Schaden fällt; ein anderer Betäubungszauber als Verwirrung (Stufe 12) gal
 - *Prüfgrad:* Führer, Wirktexte und Blätter gelesen, Selbsttest des Generators, Compile, Prüfskripte; das Fenster im Spiel nicht
   gesehen, die Übersetzungen ohne Muttersprachler.
 
+„Apply“ schrieb bei vollem Set vom letzten Platz an über jeden Zauber, den die Stufe nicht nennt, auch über Heilzauber, Äther-Mimikry
+und Spucksardine, die die Führer voraussetzen, ohne sie zu nennen.
+- *Behoben:* Jede der fünf Arten des Grundsets (Mimikry, Heilung, magischer und physischer Füllzauber, Unterbrechung), die kein Punkt der
+  Stufe deckt, ist ein eigener Punkt des Vorschlags (`AddBasics`): der beste Zauber der Art im Set, sonst der beste gelernte.
+  „Apply“ behält ihn oder setzt ihn hinein.
+- *Vorher sichtbar:* Jeder Punkt, der hinzukommt, nennt den Zauber, der dafür weicht, mit dem Platz.
+- *Dabei behoben:* Die Abdeckung (`AddCoverageFillers`) zählte auch Zauber im Set, die „Apply“ danach ersetzte; jetzt nur den Vorschlag.
+- *Verworfen:* Das Grundset nur sperren – fehlt eine Art, sagt es niemand. Die Lage „kein Platz bleibt“ tritt nicht ein: höchstens zehn Zauber
+  der Führer, sechs Elemente und fünf Arten bei 24 Plätzen.
+- *Prüfgrad:* Grundlagenseite und Führer gelesen, Compile, Prüfskripte; das Fenster im Spiel nicht gesehen, die Übersetzungen ohne
+  Muttersprachler.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

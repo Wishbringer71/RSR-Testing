@@ -61,7 +61,8 @@ former text: in `BeastmasterRotation` `CrucibleRouteWhy`, `CrucibleRouteBasis`, 
 `CrucibleFeedNote`, `CrucibleGoalWhyNot`, `CrucibleTeamSizeNote`, `CrucibleTeamStatus` and the `out` parameter of
 `CanStartCrucibleBoard`; in the records `CrucibleRouteOption` (`Way`, `Outcome`), `CrucibleOfferVerdict` (`Verdict`),
 `CrucibleCampPick`, `CrucibleShopPick`, `CrucibleSellAdvice`, `CrucibleFeedPick` and `CrucibleTeamPick` (`Why`); in `BlueMageRotation`
-`CarnivaleStatus`, and `Text` of the record `CarnivalePick`.
+`CarnivaleStatus`, and `Text` of the record `CarnivalePick`, whose new
+`Replaces` names the spell that gives way when the set is written.
 
 ### Added in RotationSolver: `CustomRotation.DamageWindowOpen`
 

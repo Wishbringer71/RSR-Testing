@@ -12,7 +12,7 @@ Weg, auf dem ein Lauf sie bestätigt oder widerlegt. „Unbelegt“ heißt: Das 
 
 | Nr. | Vorgabe | prüfbares Kriterium | Konzeptstelle | Beleg | Messweg |
 |---|---|---|---|---|---|
-| M1 | Seine Frage (03.11.2026), ob ein Set vor dem Betreten so aus bekannten Zaubern optimiert werden kann, dass es die besten Gewinnchancen hat | Das Fenster nennt für die gewählte Stufe jeden Punkt der Führer und jeden Mechanik-, Schwäche- und Abdeckungspunkt mit dem gelernten Zauber, der ihn deckt, oder als fehlend; „Apply“ schreibt die Punkte nur auf seinen Klick und ersetzt keinen Zauber des Grundsets | „Satz je Stufe aus den Stufenführern“, „Zauber für die Mechanik aus dem Fließtext der Führer“, „Jeder Gegner braucht einen Zauber, der ihn trifft“, „Schwäche und Immunität der Stufe“, *Vor dem Kampf, der Satz der Stufe* | A627, A647, A762 | unbelegt; eine Abweichung steht als Defekt (*Schreiben*) |
+| M1 | Seine Frage (03.11.2026), ob ein Set vor dem Betreten so aus bekannten Zaubern optimiert werden kann, dass es die besten Gewinnchancen hat | Das Fenster nennt für die gewählte Stufe jeden Punkt der Führer und jeden Mechanik-, Schwäche- und Abdeckungspunkt mit dem gelernten Zauber, der ihn deckt, oder als fehlend; „Apply“ schreibt die Punkte nur auf seinen Klick und ersetzt keinen Zauber des Grundsets | „Satz je Stufe aus den Stufenführern“, „Zauber für die Mechanik aus dem Fließtext der Führer“, „Jeder Gegner braucht einen Zauber, der ihn trifft“, „Schwäche und Immunität der Stufe“, *Vor dem Kampf, der Satz der Stufe* | A627, A647, A762, A1354, A1355 | unbelegt |
 | M2 | Sein Set bleibt seins (meine Ableitung, A510) | Ohne seinen Klick ändert RSR das Set im Masked Carnivale nicht | „Masked Carnivale: die Stufe und ihre Gegner“ | A510 | unbelegt |
 | M3 | „nutze alle gelernten spells optimal aus, suche synergieeffekte“ (03.11.2026; Konzept 01, „Anforderungen und tragende Annahmen“) | Gegen ein Ziel mit Schwäche geht der gelernte Füllzauber seiner Schwäche, wo er mehr Schaden je GCD bringt als Schallwelle; gegen ein immunes Ziel geht kein Zauber dieses Elements oder dieser Angriffsart | „Schwäche und Immunität der Stufe“, *Im Kampf* | A647 | Schwächefaktor über `OwnHitWatch` (*Messung*) |
 | M4 | keine eigene; der Text der Einstellung ist der Maßstab (`.claude/rules/archiv-todo.md`: Defekt ist, was vom Einstellungstext abweicht) | Eine Kontrollsperre greift nur gegen einen Gegner, den das Blatt als immun führt; die Immunitätssperre sperrt keine Unterbrechung gegen einen dafür anfälligen Gegner | „Die Kontrollfelder bedeuten Immunität“, „Schwäche und Immunität der Stufe“, *Im Kampf* | A762, A1127 | erste Hälfte unbelegt; zweite: „interrupt on an immune enemy“ im `DefenseTrace.log` (A1353) |
@@ -90,7 +90,8 @@ oder empfohlen nennt, und schreibt sie auf „Apply" ins aktive Set (A627).
     Element auch dieselbe Schadensart (physisch oder magisch). Zeigt der Punkt einen Sofortzauber, muss der Ersatz einer
     sein. Gewählt wird die meiste Potenz je Zeit, zuerst unter denen im Set.
   - *Betäubung* („Stun spell“): der Betäubungszauber mit der längsten Betäubung.
-  - *Heilung* („healing spell“): ein Heilzauber ohne eigene Abklingzeit und ohne Schaden, mit der meisten Heilpotenz.
+  - *Heilung* („healing spell“): ein Heilzauber ohne eigene Abklingzeit und ohne Schaden, mit der meisten Heilpotenz je Zeit unter
+    Äther-Mimikry: Heiler.
   - *Physische Fähigkeiten* („physical OGCD“): jede gelernte, denn der Führer der Stufe 32 will so viele wie möglich.
   - Eine Art, die der Generator nicht kennt, deckt nur ein genannter Zauber; er meldet sie beim Erzeugen. Am Stand 0f5aaf1 ist das
     keine; „death spells“ (Stufe 5) steht ohne „such as“ und nennt 1000 Nadeln und Verhängnis selbst.
@@ -114,26 +115,34 @@ oder empfohlen nennt, und schreibt sie auf „Apply" ins aktive Set (A627).
 - *Schreiben:* auf „Apply", außerhalb des Kampfes, nicht zwischen Gebieten, ein Platz je Bild über
   `AssignBlueMageActionToSlot` mit Rücklesen, wie der Verbesserer. Nötige Zauber zuerst, dann empfohlene; was schon im
   Set steht, bleibt, wo es steht. Erst freie Plätze, dann vom letzten Platz an rückwärts jeder Platz, dessen Zauber
-  weder ein Punkt der Stufe nennt noch der Vorschlag als Ersatz enthält (`FreeSlot`, A627). Lehnt das Spiel einen Platz
-  ab, hält das Schreiben mit einer Meldung im Fenster an. „Apply“ gilt dem Verbesserer als Änderung des Spielers (A510;
-  Abschnitt „Masked Carnivale: die Stufe und ihre Gegner“), und das Set für die Stufe bleibt stehen. *Defekt* (TODO,
-  „Masked Carnivale: „Apply“ kann das Grundset ersetzen“): Die Führer setzen das Grundset der Grundlagenseite voraus und
-  nennen es nicht – Äther-Mimikry (Heiler), ein Heilzauber, ein magischer und ein physischer Füllzauber, Spucksardine
-  (Blue Academy, „Basics“: „At minimum you should have these on your bar“; „If a stage requires specific spells it will
-  be mentioned on its guide page“). Steht auf Stufe 30 bei vollem Set Vitakupo auf einem hinteren Platz, ersetzt „Apply“
-  ihn, und gegen Siegfried fehlt die Heilung. *Behebung:* Ersetzt wird nur ein Platz, dessen Zauber weder ein Punkt der
-  Stufe noch das Grundset nennt; je Art des Grundsets bleibt der erste Zauber im Set geschützt, und das Fenster nennt
-  vor „Apply“ jeden Zauber, der ersetzt würde. Preis: Bei einem vollen Set aus Grundset und Punkten bleibt ein Punkt
-  ohne Platz, und das Fenster sagt es.
+  weder ein Punkt der Stufe nennt noch der Vorschlag enthält (`FreeSlot`, A627). Lehnt das Spiel einen Platz ab, hält das
+  Schreiben mit einer Meldung im Fenster an. „Apply“ gilt dem Verbesserer als Änderung des Spielers (A510; Abschnitt „Masked
+  Carnivale: die Stufe und ihre Gegner“), und das Set für die Stufe bleibt stehen.
+- *Das Grundset* (`AddBasics`, A1355): Die Führer setzen das Set der Grundlagenseite voraus und nennen es nicht – Äther-Mimikry,
+  ein Heilzauber, ein magischer und ein physischer Füllzauber, Spucksardine (Blue Academy, „Basics“: „At minimum you should
+  have these on your bar“; „If a stage requires specific spells it will be mentioned on its guide page“). Jede dieser fünf Arten, die
+  noch kein Punkt der Stufe deckt, ist deshalb ein eigener, empfohlener Punkt des Vorschlags: mit dem besten Zauber der
+  Art, der schon im Set steht, sonst mit dem besten gelernten. Damit ersetzt „Apply“ ihn nie, und fehlt er, kommt er
+  hinein. Der beste ist der mit der meisten Potenz oder Heilpotenz je Zeit; die Heilpotenz gilt unter Äther-Mimikry: Heiler,
+  die das Grundset vorsieht: Vitakupo 500 vor Exuviation 300. Weißer Wind nennt keine Potenz und kostet laut Grundlagenseite 1500 MP
+  je Wurf; er ist der letzte.
+- *Was weicht:* Bei jedem Punkt, den „Apply“ hinzufügt, nennt das Fenster vorher den Zauber, den er ersetzt, mit dem Platz;
+  gerechnet mit derselben Platzsuche, die dann schreibt. Platz bleibt immer: Die Führer nennen je Stufe höchstens zehn
+  verschiedene Zauber (Stufe 32), dazu kommen höchstens sechs Elemente und fünf Arten des Grundsets, bei 24 Plätzen.
+- *Abdeckung am Vorschlag gemessen* (`AddCoverageFillers`): Ein Gegner gilt nur als getroffen, wenn ein Zauber des Vorschlags ihn verletzt,
+  nicht irgendeiner im Set, denn den kann „Apply“ ersetzen. Verletzt ihn einer, der schon im Set steht, wird er der Punkt und
+  bleibt; sonst der beste gelernte.
 - *Optionen zum Schreiben:* (0) Nullvariante: Das Fenster zeigt nur, er setzt jeden Zauber von Hand. (A) Der Satz
-  ersetzt das Set ganz: Heilung und Grundset fielen heraus, wo die Führer sie voraussetzen. (B) Gebaut: Was im Set
-  steht, bleibt; erst freie Plätze, dann vom letzten an jeder Platz, dessen Zauber kein Punkt nennt. (C) Wie (B), dazu
-  das Grundset geschützt (*Behebung*). *Abwägung im Kampf:* (C) stärkt: Ein Klick setzt die Stufe, und Heilung und
-  Spucksardine bleiben. Schwäche: Bei vollem Set bleibt ein Punkt ohne Platz, und das Fenster sagt es. Chance: Das
-  Rücklesen fängt einen abgelehnten Platz. Bedrohung: Ein Zauber, den keine Art des Grundsets und kein Punkt nennt, den
-  er aber braucht, wird ersetzt; das Fenster nennt ihn vor „Apply“. (0) kostet ihn jeden Handgriff, (A) nimmt auf Stufe
-  30 die Heilung gegen Siegfried, (B) ebenso bei vollem Set (*Defekt*). Es überwiegt (C); gebaut ist (B) bis zur
-  Behebung.
+  ersetzt das Set ganz: Heilung und Grundset fielen heraus, wo die Führer sie voraussetzen. (B) Was kein Punkt nennt, weicht
+  vom letzten Platz an: Steht auf Stufe 30 bei vollem Set Vitakupo hinten, ersetzt „Apply“ ihn, und gegen Siegfried fehlt die
+  Heilung. (C) Wie (B), das Grundset nur gesperrt: Fehlt eine seiner Arten, sagt es niemand. (D) Gebaut: das Grundset als
+  Punkte. *Abwägung im Kampf:* (D) stärkt: Ein Klick setzt die Stufe, Heilung und Unterbrechung bleiben oder kommen dazu.
+  Schwäche: bis zu fünf Zeilen mehr im Fenster. Chance: Das Rücklesen fängt einen abgelehnten Platz. Bedrohung: Ein Zauber, den weder
+  Grundset noch Punkt nennt, den er aber braucht, weicht bei vollem Set; das Fenster nennt ihn vor „Apply“. Es überwiegt (D).
+- *Falsifikation des Grundsets:* *Kein Defekt, 24 Plätze reichen:* Der Satz einer Stufe hat weit weniger Punkte als Plätze; ein Set, das er
+  für Raids gefüllt hat, ist trotzdem voll, und dann weicht der letzte Platz. *Option falsch, er will den Zauber nicht:*
+  Nichts geschieht ohne seinen Klick, und danach kann er den Platz selbst ändern. *Nichts ändert sich:* wenn das Grundset vorn
+  im Set steht oder Plätze frei sind; dann zeigt das Fenster nur, dass es da ist.
 - *Im Kampf:* Er öffnet die Einweisung für Stufe 26, das Fenster nennt Exuviation und Eerie Soundwave als nötig,
   Plaincracker als empfohlen; zwei stehen im Set, Eerie Soundwave fehlt, „Apply" setzt ihn auf den letzten Platz mit
   einem Füllzauber, den die Stufe nicht nennt. Ohne ihn bleibt der Mirrorknight in Akt 1 unter Alternate Plumage
@@ -144,7 +153,7 @@ oder empfohlen nennt, und schreibt sie auf „Apply" ins aktive Set (A627).
   Mechanik- und Abdeckungspunkte, geschrieben nur auf seinen Klick. (C) Ohne Klick schreiben: verworfen, sein Set bleibt
   seins (M2).
 - *Abwägung im Kampf:* (B) stärkt: Jede Stufe beginnt mit den Zaubern, die der Führer nötig nennt, und das Fenster
-  nennt, was fehlt. Schwäche: eine Abweichung als Defekt (*Schreiben*). Chance: Ein neuer
+  nennt, was fehlt. Schwäche: Er liest den Führer nicht mehr selbst und sieht nur dessen Zauber, nicht den Ablauf der Stufe. Chance: Ein neuer
   Führer kommt mit dem nächsten Lauf des Generators. Bedrohung: Der Führer veraltet (*Gegenthese 1*). (0) hängt an
   seinem Nachschlagen – übersieht er Eerie Soundwave, ist Stufe 26 nicht zu gewinnen (*Im Kampf*); (A) verfehlt die
   Mechanik; (C) nimmt ihm sein Set. Es überwiegt (B).
@@ -329,23 +338,25 @@ Neben den Listen „Required Spells“ und „Recommended Spells“ liest der Ge
 
 ## Jeder Gegner braucht einen Zauber, der ihn trifft
 
-Ist ein Gegner der Stufe gegen jeden schädigenden Zauber im Vorschlag und im Set immun, bekommt er einen empfohlenen
-Punkt (A762). Das ist der gelernte Füllzauber mit der meisten Potenz je Zeit gegen ihn: Faktor 0 bei Immunität gegen
+Ist ein Gegner der Stufe gegen jeden schädigenden Zauber im Vorschlag immun, bekommt er einen empfohlenen
+Punkt (A762, am Vorschlag allein gemessen seit A1355). Das ist, zuerst unter denen im Set, der gelernte Füllzauber mit der meisten Potenz je Zeit gegen ihn: Faktor 0 bei Immunität gegen
 Element oder Angriffsart, sonst der Schwächefaktor. Es ist dieselbe Regel wie die Schwächepunkte (Abschnitt
 „Schwäche und Immunität der Stufe“), für Immunität statt Schwäche.
 
 - *Im Kampf:* Stufe 24, Akt 1: Der Magus ist gegen Magie immun, der Viking gegen Hieb, Stich und Schlag. Der Führer
   nennt keinen Füllzauber. Ein Set nur mit Magie kann den Magus nicht verwunden, und der Akt endet erst mit der
   Zeitgrenze, verloren. Das Fenster schlägt den besten gelernten physischen Zauber vor. Die Grundlagenseite empfiehlt
-  dafür für jede Stufe einen magischen und einen physischen Füllzauber.
+  dafür für jede Stufe einen magischen und einen physischen Füllzauber; beide sind als Grundset Punkte des Vorschlags
+  („Satz je Stufe aus den Stufenführern“, *Das Grundset*). Die Abdeckung greift danach nur noch, wo ein Gegner auch gegen diese
+  beiden immun ist, etwa gegen die Angriffsart des physischen.
 - *Optionen:* (0) Nullvariante: keine Abdeckung – gegen den Magus wirkt ein Set nur mit Magie nichts, der Akt endet mit
-  der Zeitgrenze. (A) Auf jeder Stufe einen magischen und einen physischen Füllzauber vorschlagen, wie die
-  Grundlagenseite: ein Punkt auch dort, wo kein Gegner immun ist. (B) Gebaut: ein Punkt nur, wenn ein Gegner gegen jeden
-  schädigenden Zauber im Vorschlag und im Set immun ist.
+  der Zeitgrenze. (A) Nur das Grundset vorschlagen, einen magischen und einen physischen Füllzauber: Ein
+  Gegner, der gegen beide immun ist, bliebe unverwundbar. (B) Gebaut: das Grundset und dazu ein Punkt, wenn ein Gegner gegen
+  jeden schädigenden Zauber im Vorschlag immun ist.
 - *Abwägung im Kampf:* (B) stärkt: Stufe 24 bekommt den physischen Zauber gegen den Magus. Schwäche: Sie wiegt nur
   Immunität, nicht die Zeit bis zum Fall. Chance: Dieselbe Regel wie die Schwächepunkte, ohne eigene Rechnung.
-  Bedrohung: Ein Gegner, den das Blatt nicht führt, bleibt ungedeckt. (0) verliert Stufe 24, (A) belegt Plätze ohne
-  Gegner, der sie braucht. Es überwiegt (B).
+  Bedrohung: Ein Gegner, den das Blatt nicht führt, bleibt ungedeckt. (0) verliert Stufe 24, (A) jeden Akt mit
+  einem Gegner, der gegen beide Füllzauber immun ist. Es überwiegt (B).
 - *Falsifikation:* (1) *Kein Defekt:* widerlegt durch Stufe 24. (2) *Option falsch:* die *Gegenthese*. (3)
   *Ausgeliefert, und nichts ändert sich?* Ohne Klick auf „Apply“, und wenn kein gelernter Zauber ihn trifft – dann nennt
   das Fenster den Punkt als fehlend.

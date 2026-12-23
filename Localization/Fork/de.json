@@ -2752,8 +2752,6 @@
   "{0} (for {1})": "{0} (statt {1})",
   "not learned: {0}": "nicht erlernt: {0}",
   " (an example; another of its kind does too)": " (ein Beispiel; ein anderer dieser Art geht auch)",
-  "not learned: a spell that hurts {0} (act {1}), immune to every damaging spell of the set": "nicht erlernt: ein Zauber, der {0} (Akt {1}) verletzt – immun gegen jeden Schadenszauber des Sets",
-  "{0} - hurts {1} (act {2}), immune to every damaging spell of the set": "{0} – verletzt {1} (Akt {2}), immun gegen jeden Schadenszauber des Sets",
   "not learned: a spell of the element {0}, which {1} is weak to": "nicht erlernt: ein Zauber des Elements {0}; Schwäche von {1}",
   "{0} - element {1}, which {2} is weak to": "{0} – Element {1}, Schwäche von {2}",
   "{0} (act {1})": "{0} (Akt {1})",
@@ -2763,5 +2761,15 @@
   "earth": "Erde",
   "lightning": "Blitz",
   "water": "Wasser",
-  " - immune: {0}": " – immun: {0}"
+  " - immune: {0}": " – immun: {0}",
+  "replaces {0} in slot {1}": "ersetzt {0} auf Platz {1}",
+  "a role to mimic": "eine nachgeahmte Rolle",
+  "a heal": "ein Heilzauber",
+  "a magic filler spell": "ein magischer Füllzauber",
+  "a physical filler spell": "ein physischer Füllzauber",
+  "an interrupt": "eine Unterbrechung",
+  "not learned: {0} (every stage guide expects one)": "nicht erlernt: {0} (setzt jeder Stufenführer voraus)",
+  "{0} - {1} (every stage guide expects one)": "{0} – {1} (setzt jeder Stufenführer voraus)",
+  "not learned: a spell that hurts {0} (act {1}), immune to every damaging spell of this list": "nicht erlernt: ein Zauber, der {0} (Akt {1}) verletzt – immun gegen jeden Schadenszauber dieser Liste",
+  "{0} - hurts {1} (act {2}), immune to every other damaging spell of this list": "{0} – verletzt {1} (Akt {2}), immun gegen jeden anderen Schadenszauber dieser Liste"
 }

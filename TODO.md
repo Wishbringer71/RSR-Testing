@@ -31,14 +31,6 @@ Wirkung im Kampf).
 
 ## Defekte
 
-### Masked Carnivale: „Apply“ kann das Grundset ersetzen · N
-
-Bei vollem Set ersetzt „Apply“ von hinten jeden Zauber, den die Stufe nicht nennt, auch Heilung, Äther-Mimikry oder
-Spucksardine; auf Stufe 30 fehlte dann gegen Siegfried die Heilung.
-Ort: Schreiben des Satzes.
-Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
-Konzept 22, „Satz je Stufe aus den Stufenführern“.
-
 ## Offene Arbeit
 
 ### Blaumagier: Betäubungszauber vor Spucksardine gegen betäubungsimmune Gegner · N

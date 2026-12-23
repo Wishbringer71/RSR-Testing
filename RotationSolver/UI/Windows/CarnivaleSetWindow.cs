@@ -50,7 +50,8 @@ internal sealed class CarnivaleSetWindow : RecommendationWindow
 				var pick = picks[i];
 				Line(pick.Text.Shown, pick.Spell == 0 ? Loc.Text("not learned") : pick.InSet ? Loc.Text("in set") : Loc.Text("adds"),
 					pick.Spell == 0 ? M3Severity.Warning : pick.InSet ? M3Severity.Info : M3Severity.Success);
-				Note(pick.Required ? Loc.Text("required") : Loc.Text("recommended"));
+				var weight = pick.Required ? Loc.Text("required") : Loc.Text("recommended");
+				Note(pick.Replaces is { } replaced ? $"{weight} - {replaced.Shown}" : weight);
 			}
 		}
 
