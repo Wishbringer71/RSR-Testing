@@ -41486,6 +41486,12 @@ Der gelernte Treffer nach einem Tankbustermarker galt je Gebiet und Marker-Pfad.
 - *Preis:* Jeder Boss lernt für sich; ein Marker ohne Treffer kostet je Boss einmal eine Abwehr.
 - *Prüfgrad:* Messung, Compile, Prüfrahmen der Markertreffer; im Spiel nicht beobachtet.
 
+Offen war, ob RSR die Gruppe trotz des Irdischen Sterns oder Makrokosmos eines anderen Astrologen sofort heilen soll.
+- *Gemessen (30 Mitschnitte):* 208 fremde Sterne, 88 % Überheilung; in 57 Fällen ging binnen 5 s eine eigene Flächenheilung voraus, davon vier Heilzauber mit Mana (sonst Afflatus Rapture und Assize).
+- *Entscheidung:* kein Code. Warten spart vier Schadens-GCDs und lässt die Gruppe länger tief stehen.
+- *Grenze:* Die Heilung der elf Mikrokosmen steht nicht im gelesenen Aktionseffekt.
+- *Prüfgrad:* Messung.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

@@ -33,12 +33,6 @@ Wirkung im Kampf).
 
 ## Offene Arbeit
 
-### Flächenheilung neben Irdischem Stern oder Makrokosmos des anderen Heilers · N
-
-Liegt der Irdische Stern oder Makrokosmos eines zweiten Heilers, heilt RSR die Gruppe trotzdem sofort; platzt er danach,
-ist ein Teil überheilt. Ort: Heilflagge der Fläche (`ShouldHealArea`). Nächster Schritt: an den Mitschnitten messen, wie
-oft beides zusammentrifft und wie viel überheilt, dann entscheiden. Konzept 08, „Heilung vor Minderung“.
-
 ### Konzept 20, D3: „steht im Code“ lässt die Richtung der Prüfung offen
 
 Die Beschreibung von D3 („Jeder zitierte englische Text ab drei Wörtern steht im Code“) liest sich, als verlange D3

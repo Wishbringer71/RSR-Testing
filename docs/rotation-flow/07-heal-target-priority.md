@@ -1862,6 +1862,27 @@ und der Durchlass wird überschätzt (sichere Richtung, es heilt wie ohne die Re
 der Zähler, und er wird unterschätzt (unsichere Richtung, *Messung*). Melden sie eine überheilte Menge als ganze
 Heilung, misst ein volles Mitglied ohne Status gleich viel wie sonst.
 
+## Eigene Flächenheilung neben Irdischem Stern oder Makrokosmos eines anderen
+
+**Geltender Stand:** RSR wartet mit der eigenen Flächenheilung nicht auf den Stern oder Makrokosmos eines anderen
+Astrologen (A1389). Fällt die Gruppe unter die Heilschwelle, heilt es sofort; der Stern überheilt danach zum Teil.
+
+**Gemessen** (30 Mitschnitte, eigener Job Heiler): 208 Sterne eines anderen Astrologen heilten die Gruppe, und 88 % ihrer Heilung war
+Überheilung – 90 % auch dort, wo er in den fünf Sekunden davor keine Flächenheilung gab. In 57 Fällen ging eine solche
+Heilung voraus, zusammen 59 Aktionen: 35-mal Afflatus Rapture, 20-mal Assize, viermal ein Heilzauber mit Mana.
+
+**Warum kein Warten:**
+- *Ersparnis:* vier Schadens-GCDs in 30 Mitschnitten. Afflatus Rapture gibt seinen Schaden über Afflatus Misery zurück,
+  Assize geht ohnehin als Schaden.
+- *Preis:* Die Gruppe steht länger tief, solange der Stern nicht platzt; wann der andere ihn auslöst, ist eine Annahme
+  über sein Verhalten. Trifft in dieser Zeit ein Raidwide, fehlt die Heilung.
+- *Gegenposition:* Ein Stern, der binnen eines GCDs von selbst platzt, ist keine Annahme mehr. Dort bringt Warten
+  denselben einen GCD, höchstens viermal in 30 Mitschnitten, und RSR müsste dafür Alter und Reichweite fremder Sterne führen.
+
+**Umfang:** Die elf ausgelösten Mikrokosmen melden ihre Heilung nicht im gelesenen Aktionseffekt; ihre Überheilung ist
+unbelegt. Makrokosmos heilt nach dem erlittenen Schaden; die Bilanz oben ändert er nicht, weil das Warten dieselbe
+Annahme über den anderen bräuchte.
+
 ## Einen Heilzauber abbrechen, den andere überflüssig gemacht haben
 
 **Geltender Stand** („Stop single-target GCD heals once the target is above the threshold (Experimental)", ab Werk

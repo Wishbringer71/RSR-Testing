@@ -6547,7 +6547,7 @@
       "RotationSolver/Basic/Helpers/BeirutaHealerHelper.cs"
      ],
      "goal": "Zwei Heiler sollen nicht dieselbe Lücke füllen: Läuft bei einem Mitglied eine große Flächenheilung ab, die von selbst auslöst (Earthly Star, Macrocosmos), wartet die eigene Flächenheilung bis zu 3 s, solange niemand unter 30 % steht.",
-     "fork": "Vor der Neubewertung: Der Astrologe des Forks beachtet nur seine eigene Macrocosmos. Keine Rotation und keine Heilflagge liest diese Status bei anderen Spielern; die Vorausschau rechnet nur eigene und schon gewirkte fremde Heilungen ein. Jetzt: Der Punkt steht im TODO: Restlauf fremder Sterne und Makrokosmen in der Heilvorhersage.",
+     "fork": "Vor der Neubewertung: Der Astrologe des Forks beachtet nur seine eigene Macrocosmos. Keine Rotation und keine Heilflagge liest diese Status bei anderen Spielern; die Vorausschau rechnet nur eigene und schon gewirkte fremde Heilungen ein. Jetzt: Gemessen an 208 fremden Sternen: Warten spart vier Schadens-GCDs in 30 Mitschnitten und lässt die Gruppe länger tief stehen.",
      "better": "Der eigene Heil-GCD und die eigene Abklingzeit bleiben gespart: Der Stern heilt zum Ablauf des Status auch dann, wenn der Mitspieler nichts mehr drückt. Das ist eine Tatsache des Spiels, keine Annahme über das Verhalten des anderen.",
      "synergy": "Der Fork hat mit HealPrediction schon eine Stelle, die einlaufende Heilung gegen die Schwellen rechnet. Ein ablaufender fremder Status mit bekannter Auslösung ist dort eine weitere bekannte Ankunft; die Sperre bei kritischer Klasse und bei einem Treffer vor dem Ablauf gibt es ebenfalls schon.",
      "counter": "Dafür spricht, dass Doppelheilung in Gruppen mit einem Astrologen als zweitem Heiler regelmäßig vorkommt. Dagegen: Stirbt der Mitspieler oder steht die Gruppe außerhalb des Sterns, kommt die Heilung nicht; der Halt darf daher nur ohne Gefahr und nur bis zum Ablauf gelten. Wie oft der Fall eintritt, ist an Mitschnitten nicht gemessen.",
@@ -6555,8 +6555,8 @@
       "07 „Einen Heilzauber abbrechen, den andere überflüssig gemacht haben“",
       "08 „Die Vorausschau: Gesundheit beim Eintreffen der Heilung“"
      ],
-     "verdict": "offen im TODO",
-     "where": "Flächenheilung neben Irdischem Stern oder Makrokosmos des anderen Heilers"
+     "verdict": "Fork bleibt",
+     "where": "A1389"
     },
     {
      "files": [
