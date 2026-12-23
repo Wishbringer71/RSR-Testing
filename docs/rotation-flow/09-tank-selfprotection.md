@@ -2049,16 +2049,28 @@ RSR nimmt einem anderen Tank der Gruppe den Gegner, der ihn angreift, wenn
 2. **(B) BossModReborn den nächsten Tankbuster ankündigt** und er ihn noch mit Verwundbarkeit nähme (Restzeit der
    längsten Verwundbarkeit über der angekündigten Zeit) oder ihn nach seinem LP-Verlauf nicht überlebte: LP zur
    angekündigten Zeit (`GetHealthRatioIn`, der korrigierte Verlauf) mit Schild nicht über dem, was die
-   Tankbuster-Tabelle für den Tankbuster erwartet, mit dem dieser Gegner zuletzt traf. Ohne früheren Tankbuster
-   dieses Gegners im Kampf greift B nur über die Verwundbarkeit; ist der angekündigte ein anderer, härterer als der
-   letzte, bleibt B still, und der Co-Tank nimmt ihn (*Offen, mit Preis*, TODO, „Co-Tank in Gefahr: Rechnung gegen den
-   zuletzt gesehenen Tankbuster“: Konstruktion: kennt die Tabelle die Aktion des angekündigten Treffers, rechnet B mit
-   ihr, sonst mit dem höchsten gemessenen Tankbuster dieses Gegners; Preis: bei einem weicheren angekündigten Treffer
-   nimmt B ihm den Gegner unnötig ab, eine Herausforderung). Sofort, sobald das gilt – nicht
+   Tankbuster-Tabelle für den härtesten gemessenen Tankbuster dieses Gegners erwartet („Womit B rechnet“). Bei
+   Verwundbarkeit sofort, bei zu wenig LP zwei GCDs vor dem Wirkbeginn – nicht
    erst zum Wirken (Mechanik, „Wann eine Herausforderung den Treffer noch umlenkt");
 3. **(D) er Geteiltes Leid auf dich gewirkt hat** und der Gegner ihn weiter angreift – sein Hinweis: Wer abgibt, will
    den nächsten Treffer nicht nehmen. Die Bitte gilt, bis der nächste Tankbuster jemanden trifft oder ihn kein Gegner
    mehr angreift.
+
+**Womit B rechnet (A1367).** BossModReborn nennt die Zeit des nächsten Tankbusters, nicht seine Aktion. B rechnet deshalb mit dem
+härtesten, der von diesem Gegner in diesem Gebiet gemessen ist: über Name und Gebiet, die RSR zu jeder gelernten Aktion
+führt (Konzept 13, „Stufe 5: Anzeige“), dazu dem Tankbuster, mit dem er in diesem Kampf zuletzt traf.
+- *Im Kampf:* Der Co-Tank steht vor dem ersten Tankbuster des Bosses bei 40 %. RSR kennt den Treffer aus dem letzten
+  Kampf mit 80 % und nimmt ihm den Boss vor dem Wirken ab. Ein Rechnen allein mit dem letzten Treffer dieses Kampfs
+  bliebe vor dem ersten und vor einem härteren still. Der Name trägt auch, wo eine unsichtbare Kopie des Bosses den Treffer austeilt.
+- *Wann:* Zwei GCDs vor dem Wirkbeginn dieser Aktion (angekündigte Zeit minus Wirkzeit aus dem Aktionsblatt). Vorher
+  kann ihn die Heilung noch über die Linie bringen; ab dem Wirkbeginn steht das Ziel fest. Hat die Aktion keine
+  Wirkzeit, ist ihr Beginn unbekannt, und B handelt sofort.
+- *Du selbst* wirst mit derselben Aktion gerechnet: Überlebst du sie nicht, bleibt der Gegner bei ihm.
+- *Preis:* Kommt statt des härtesten ein weicherer, den er überlebt hätte, ist eine Herausforderung verbraucht und der Gegner bei dir.
+- *Falsifikation:* (1) *Kein Defekt:* Der Heiler hält ihn oben; dann schlägt B nicht an. (2) *Option falsch:* Mit
+  jedem gelernten Treffer wächst der härteste, und B nähme den Gegner ständig; die Linie gilt gegen seine LP zwei GCDs
+  vor dem Wirken, und wer dann unter dem härtesten steht, ist in Gefahr. (3) *Ausgeliefert, und nichts ändert sich:*
+  ohne Modul von BossModReborn, vor dem ersten Kampf mit dem Gegner und bei Einträgen ohne Namen des Gegners.
 
 **(C) Die Haltung zuerst:** Der Pfad der Herausforderung schaltet sie vorher ein, wenn sie aus ist
 (`CustomRotation_Ability`, Herausforderung), wie für jede automatische Herausforderung. Ob sie an ist,

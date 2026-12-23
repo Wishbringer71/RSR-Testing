@@ -171,6 +171,7 @@ two misses in a row.
 - **A tankbuster only BossModReborn announces now gets the other tank your help.** Intervention, Nascent Flash, The Blackest Night and Heart of Corundum went to the co-tank only for a marker on him or a cast RSR knew. When BossModReborn's prediction names as many party members besides you as there are other living tanks, the help goes to them. A tank who stands under Hallowed Ground or Superbolide past the predicted hit gets none.
 - **Tanks: a member about to fall gets your protection when your invulnerability can take the tankbuster instead.** Against a measured tankbuster you kept Heart of Corundum, Nascent Flash or Intervention for yourself unless the other one was a healer or tank. Now a damage dealer gets it too, and your invulnerability covers you. The Warrior's Shake It Off likewise goes for a raidwide that kills even one member. Living Dead does not count for this.
 - **Tanks: a Dark Knight co-tank under an emergency Living Dead is relieved of the enemy.** "Take the enemy from a co-tank in danger" left it on him, so the next hit sent him into Walking Dead, which kills without a full heal. With a tankbuster aimed at him the enemy stays.
+- **Tanks: a co-tank is relieved before the first tankbuster and before a harder one.** "Take the enemy from a co-tank in danger" only reckoned with the last tankbuster seen in the fight. It now uses the hardest one learned from that enemy and acts two GCDs before its cast, so healing gets its chance first.
 
 ## Beastmaster (The Masked Crucible)
 

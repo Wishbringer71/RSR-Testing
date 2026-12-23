@@ -4154,6 +4154,16 @@
    "status": "exception",
    "loop": "A1359",
    "reason": "Unchanged from Upstream: the opener's first four GCDs end with Storm's Eye, which grants Surging Tempest on one target."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/TankSwapWatch.cs",
+   "code": "|| hitIn <= row.CastSeconds() + (2 * DataCenter.DefaultGCDTotal);",
+   "values": [
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1367",
+   "reason": "A count of GCDs: one GCD holds the weave windows in which Provoke can go, the second is the reserve for a window already taken; the target has to change before the cast begins."
   }
  ]
 }

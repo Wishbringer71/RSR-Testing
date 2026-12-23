@@ -700,6 +700,28 @@ internal static class TankbusterTable
 		return unmitigated * MitigationFactor(actionId, target, attacker, horizon) / (1f + MaxHpRaise(target, horizon));
 	}
 
+	/// <summary>How many tankbusters are measured; with it a list made from them knows when it is out of date.</summary>
+	internal static int MeasuredCount
+	{
+		get
+		{
+			lock (OtherConfiguration.TankbusterPotentialGate)
+			{
+				return OtherConfiguration.TankbusterPotential.Count;
+			}
+		}
+	}
+
+	/// <summary>The actions of all measured tankbusters.</summary>
+	internal static void CopyMeasured(List<uint> into)
+	{
+		into.Clear();
+		lock (OtherConfiguration.TankbusterPotentialGate)
+		{
+			into.AddRange(OtherConfiguration.TankbusterPotential.Keys);
+		}
+	}
+
 	/// <summary>
 	/// By how much the target's maximum HP is raised (0.2 for +20 %) by statuses standing now and, with a
 	/// <paramref name="horizon"/>, still standing then - read from the effect texts of the actions that

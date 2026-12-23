@@ -41343,6 +41343,13 @@ Ein betäubter oder gelähmter Tank wartete auf seine Reinigung, bis weder Heilu
 - *Unbelegt:* dass ein Treffer auch einen schlafenden Spieler weckt; der Wirktext sagt es nicht.
 - *Prüfgrad:* Code, Statusblatt, Compile; im Spiel nicht beobachtet.
 
+„Take the enemy from a co-tank in danger“ rechnete gegen den Tankbuster, mit dem der Gegner in diesem Kampf zuletzt traf; vor dem ersten und vor einem härteren blieb die Übernahme still.
+- *Behoben:* Es zählt der härteste gemessene Tankbuster dieses Gegners, gefunden über Name und Gebiet (Speicher aus A1350), auch wenn eine unsichtbare Kopie des Bosses ihn austeilt.
+- *Zeitpunkt:* bei zu wenig LP zwei GCDs vor dem Wirkbeginn; vorher kann Heilung ihn über die Linie bringen. Bei Verwundbarkeit weiter sofort.
+- *Preis:* Kommt ein weicherer, ist eine Herausforderung verbraucht und der Gegner beim Spieler.
+- *Grenze:* Einträge ohne Namen des Gegners (vor A1350 gelernt) zählen erst, wenn die Aktion wieder vorkommt.
+- *Prüfgrad:* Code, Compile; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

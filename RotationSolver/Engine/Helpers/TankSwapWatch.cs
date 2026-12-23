@@ -738,8 +738,41 @@ internal static class TankSwapWatch
 		return false;
 	}
 
+	// The hardest tankbuster measured of this enemy, on this target: BossModReborn announces a time, not an action (concept 09,
+	// "Womit B rechnet", A1367). The one it last hit with counts beside those kept under its name and area.
+	private static float HardestExpectedOn(IBattleChara target, IBattleChara source, out uint action)
+	{
+		action = 0;
+		var hardest = 0f;
+		if (_lastActionBySource.TryGetValue(source.GameObjectId, out var last))
+		{
+			hardest = TankbusterTable.PredictedShare(last, target, source);
+			action = last;
+		}
+
+		foreach (var known in LearnedSources.TankbustersOf(source))
+		{
+			var share = TankbusterTable.PredictedShare(known, target, source);
+			if (share > hardest)
+			{
+				hardest = share;
+				action = known;
+			}
+		}
+
+		return hardest;
+	}
+
+	// Two GCDs before the cast of the tankbuster reckoned with: earlier the healing can still lift him over the line, and
+	// from the start of the cast its target is fixed. Without a cast time its start is unknown, and it is time at once.
+	private static bool TimeToTakeOver(uint action, float hitIn)
+	{
+		return !Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Action>().TryGetRow(action, out var row) || row.Cast100ms == 0
+			|| hitIn <= row.CastSeconds() + (2 * DataCenter.DefaultGCDTotal);
+	}
+
 	// Why the holder is in danger at the announced tankbuster, or empty. Vulnerable when it lands; or, for the
-	// tankbuster this enemy last hit with, his health at that moment by its measured trend (GetHealthRatioIn) with
+	// hardest tankbuster known of this enemy, his health at that moment by its measured trend (GetHealthRatioIn) with
 	// his shield not above what the table expects it to take from him. A vulnerability with nothing announced is
 	// returned too, so the trace can say why nothing happens.
 	private static string DangerAt(IBattleChara holder, IBattleChara? source, float hitIn)
@@ -755,14 +788,13 @@ internal static class TankSwapWatch
 			return $"{holder.Name.TextValue} would take the tankbuster announced in {hitIn:F1} s still vulnerable";
 		}
 
-		if (source != null && _lastActionBySource.TryGetValue(source.GameObjectId, out var action))
+		if (source != null && HardestExpectedOn(holder, source, out var action) is > 0f and var share)
 		{
-			var share = TankbusterTable.PredictedShare(action, holder, source);
 			var maxHp = Math.Max(1u, holder.MaxHp);
 			var standing = (holder.GetHealthRatioIn(hitIn) * maxHp) + holder.GetObjectShield();
-			if (share > 0f && standing <= share * maxHp)
+			if (standing <= share * maxHp)
 			{
-				return $"{holder.Name.TextValue} would not survive a repeat of #{action} ({share:P0} of max HP) in {hitIn:F1} s"
+				return $"{holder.Name.TextValue} would not survive #{action} ({share:P0} of max HP) in {hitIn:F1} s"
 					+ $" at {standing / maxHp:P0}";
 			}
 		}
@@ -804,11 +836,16 @@ internal static class TankSwapWatch
 			return "no next tankbuster announced";
 		}
 
-		if (_lastActionBySource.TryGetValue(source.GameObjectId, out var action))
+		if (holder.VulnerabilityUpRemaining() <= hitIn && HardestExpectedOn(holder, source, out var expected) > 0f
+			&& !TimeToTakeOver(expected, hitIn))
 		{
-			var share = TankbusterTable.PredictedShare(action, player, source);
+			return "healing can still lift him before its cast begins";
+		}
+
+		if (HardestExpectedOn(player, source, out _) is > 0f and var share)
+		{
 			var maxHp = Math.Max(1u, player.MaxHp);
-			if (share > 0f && (player.GetHealthRatioIn(hitIn) * maxHp) + player.GetObjectShield() <= share * maxHp)
+			if ((player.GetHealthRatioIn(hitIn) * maxHp) + player.GetObjectShield() <= share * maxHp)
 			{
 				return "you would not survive it yourself";
 			}

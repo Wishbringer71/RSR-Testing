@@ -37,6 +37,49 @@ internal static class LearnedSources
 		}
 	}
 
+	private static readonly List<uint> _tankbusters = [];
+	private static readonly List<uint> _measured = [];
+	private static (LearnedSource Enemy, int Measured, int Stored, int Seen) _tankbustersFor;
+
+	/// <summary>
+	/// The measured tankbusters of an enemy of this name in this area. By name, because a boss's hits often come from an
+	/// untargetable copy that carries it. Empty for an enemy without a name.
+	/// </summary>
+	internal static List<uint> TankbustersOf(IBattleChara enemy)
+	{
+		var wanted = new LearnedSource(enemy.NameId, DataCenter.TerritoryID);
+		var measured = TankbusterTable.MeasuredCount;
+		int stored;
+		lock (OtherConfiguration.LearnedSourcesGate)
+		{
+			stored = OtherConfiguration.LearnedActionSources.Count;
+		}
+
+		var key = (wanted, measured, stored, _seen.Count);
+		if (_tankbustersFor == key)
+		{
+			return _tankbusters;
+		}
+
+		_tankbustersFor = key;
+		_tankbusters.Clear();
+		if (enemy.NameId == 0)
+		{
+			return _tankbusters;
+		}
+
+		TankbusterTable.CopyMeasured(_measured);
+		foreach (var action in _measured)
+		{
+			if (Of(action) == wanted)
+			{
+				_tankbusters.Add(action);
+			}
+		}
+
+		return _tankbusters;
+	}
+
 	/// <summary>
 	/// Writes what the fight added. What was seen stays for the session: a series is measured after its last hit, which can be
 	/// after the end of the fight, and its action is written at the end of the next.

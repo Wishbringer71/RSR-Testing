@@ -618,14 +618,6 @@ Ort: Tankwechsel nach einem Tankbuster (`TankSwapWatch`).
 Nächster Schritt: Status mit Schadenserhöhung je Art erheben; dann Code.
 Konzept 09, „Tankwechsel nach einem Tankbuster: Geteiltes Leid auf den anderen Tank“.
 
-### Co-Tank in Gefahr: Rechnung gegen den zuletzt gesehenen Tankbuster · N
-
-Vor dem ersten Tankbuster eines Gegners oder vor einem härteren als dem letzten nimmt RSR dem Co-Tank mit niedrigen
-LP den Gegner nicht ab; er nimmt den Treffer.
-Ort: `ObjectHelper.CanProvoke`, Fall B.
-Nächster Schritt: Aktion des angekündigten Treffers oder höchster gemessener des Gegners; dann Code.
-Konzept 09, „Die andere Seite: den Gegner einem Co-Tank in Gefahr abnehmen“.
-
 ### Spontaneität für die Wiederbelebung, während ein Mitglied kritisch ist · N
 
 Fällt Spontaneität für die Wiederbelebung, halten die Heiler ihre Heil-GCDs zurück, auch wenn ein Mitglied in der
