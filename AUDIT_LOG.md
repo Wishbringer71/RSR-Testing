@@ -41093,6 +41093,18 @@ Windows reiht anders. Ein Fehler dort fiele erst nach dem Laden auf, bei `DataCe
 - *Prüfgrad:* Selbsttest mit 21 Fällen beider Seiten (in `cloud_build.sh`), Probeverstoß im Plugin brach den Build ab. Unter
   Windows nicht gebaut; die Regel fragt keine Reihenfolge ab.
 
+Eine Viper bekam unter Hardened Scales nie Guard, und ein Schutz-Limit-Break ging immer vor Guard, auch an einer hohen
+Schwelle, wo Guard allein reicht.
+- *Behoben:* Hardened Scales sperrt Guard nicht mehr (50 % gegen 99 % weniger Schaden, kein Text verbietet es). Phalanx,
+  Mesotes, Sky High und Eventide gehen vor Guard nur in der kritischen Klasse, sonst erst, wenn Guard nicht geht und der
+  Verlauf dich binnen der Dauer eines Guards dorthin bringt.
+- *Dabei gefunden:* Unter Unguarded (Primal Scream, 15 s kein Guard) ging auch der Schutz-Limit-Break nicht, weil eine Liste
+  für beide galt; und mit „Don't use actions while Guard is up" aus konnte er einen laufenden Guard beenden. Beides behoben.
+- *Berichtigt:* Der TODO-Punkt nannte die Schwelle „nicht erst bei drohendem Tod“; ab Werk liegt sie bei 15 % wie die
+  kritische Klasse, dort ändert sich nur der Weg ohne Guard.
+- *Prüfgrad:* Wirktexte, Code, Compile, Prüfskripte. Kein PvP-Mitschnitt; ob das Spiel Guard unter Hardened Scales annimmt,
+  ist unbelegt.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

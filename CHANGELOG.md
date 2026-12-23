@@ -97,6 +97,10 @@ not it is stunned at the moment; before, a stunned enemy did not count. `StunWat
 three stuns have hit an enemy, and a stun the game reports as without effect no longer counts as immunity.
 `StunWatch.StunLeft` includes the time a stun still takes to land, and `StunWatch.Applications` counts stuns in flight.
 
+### Changed in RotationSolver: `StatusHelper.GuardWastedStatuses`
+
+Hardened Scales is no longer in the list: it halves the damage, and Guard may go under it.
+
 ## 7.5.8.25+wsh1
 
 No public or protected member of a public type was added, changed or removed. Four changes alter behaviour that a

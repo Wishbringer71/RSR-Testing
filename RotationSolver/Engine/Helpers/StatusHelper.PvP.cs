@@ -15,19 +15,31 @@ public static partial class StatusHelper
 
 	/// <summary>
 	/// The player's own states under which Guard is wasted or cannot go: invulnerable (Hallowed Ground), held above 1 HP
-	/// (Undead Redemption), out of reach (Sky High), already holding still under reduced damage (Hardened Scales), "Cannot
-	/// execute Guard" (Inner Release, Unguarded), and on a machina ("beneficial effects conferred by actions are
-	/// nullified"). Guard holds every action for its 4 s, so a Guard under one of these lost them for nothing (concept 25,
-	/// "PvP: Gemeinsame Aktionen", A756).
+	/// (Undead Redemption), out of reach (Sky High), on a machina ("beneficial effects conferred by actions are
+	/// nullified"), and "Cannot execute Guard" (Inner Release, Unguarded). Guard holds every action for its 4 s, so a Guard
+	/// under one of these lost them for nothing (concept 25, "PvP: Gemeinsame Aktionen", A756). Not Hardened Scales: it
+	/// halves the damage, Guard takes 99 % of it, and no text forbids Guard there (A1343).
 	/// </summary>
 	public static StatusID[] GuardWastedStatuses { get; } =
 	[
 		StatusID.HallowedGround_1302,
 		StatusID.UndeadRedemption,
 		StatusID.SkyHigh,
-		StatusID.HardenedScales,
+		StatusID.Mounted,
 		StatusID.InnerRelease_1303,
 		StatusID.Unguarded,
+	];
+
+	/// <summary>
+	/// The states of <see cref="GuardWastedStatuses"/> that keep any protection from adding something: one that already
+	/// holds, or a machina. Under the others only Guard cannot go, and a shielding Limit Break can (concept 25, "PvP:
+	/// Wechselwirkungen und Synergien", A1343).
+	/// </summary>
+	internal static StatusID[] ShieldWastedStatuses { get; } =
+	[
+		StatusID.HallowedGround_1302,
+		StatusID.UndeadRedemption,
+		StatusID.SkyHigh,
 		StatusID.Mounted,
 	];
 

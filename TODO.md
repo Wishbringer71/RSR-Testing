@@ -97,15 +97,6 @@ Ort: Schreiben des Satzes.
 Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
 Konzept 22, „Satz je Stufe aus den Stufenführern“.
 
-### PvP: Guard unter Hardened Scales und Schutz-Limit-Break an der Guard-Schwelle · N
-
-Eine Viper unter Hardened Scales nimmt an der Guard-Schwelle 50 % statt 1 % des Schadens, weil Guard dort ausgelassen
-wird; ein Schutz-Limit-Break geht schon an der Guard-Schwelle, nicht erst bei drohendem Tod, und verbraucht die Leiste
-für einen Treffer, den Guard abfinge.
-Ort: `GuardWastedStatuses`, Limit-Break-Pfad in PvP.
-Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
-Konzept 25, „PvP: Gemeinsame Aktionen“.
-
 ### PvP: Undead Redemption gilt als Unverwundbarkeit · N
 
 RSR lässt einen gegnerischen Dunkelritter unter Undead Redemption 10 s lang aus, während er sich mit jeder

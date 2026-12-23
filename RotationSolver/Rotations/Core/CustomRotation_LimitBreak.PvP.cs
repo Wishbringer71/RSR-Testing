@@ -85,12 +85,42 @@ public partial class CustomRotation
 	}
 
 	/// <summary>
-	/// The job's shielding Limit Break where Guard is due (concept 25, "PvP: Wechselwirkungen und Synergien", A757):
+	/// The player's protection at "Use Guard below this HP", by his health forecast to the landing of an action begun now,
+	/// as for the heal targets (concept 25, "PvP: Gemeinsame Aktionen", A756). Guard goes first: it takes 99 % for 4 s and
+	/// is back in 30 s, where the gauge takes 90 to 135 s. A shielding Limit Break goes before it in the critical class -
+	/// Seiton Tenchu and Zantetsuken kill through Guard - and instead of it where Guard cannot go and the course of his
+	/// health ends in that class within the time a Guard lasts ("PvP: Wechselwirkungen und Synergien", A1343).
+	/// </summary>
+	private bool PvPGuardOrShield(out IAction? act)
+	{
+		act = null;
+		if (Player == null || HasPVPGuard || ObjectHelper.GetForecastPlayerHealthRatio() > Service.Config.HealthForGuard)
+		{
+			return false;
+		}
+
+		IAction? guard = null;
+		var guardGoes = !StatusHelper.PlayerHasStatus(false, StatusHelper.GuardWastedStatuses) && GuardPvP.CanUse(out guard);
+		if (!StatusHelper.PlayerHasStatus(false, StatusHelper.ShieldWastedStatuses)
+			&& (Player.IsInCriticalClass()
+				|| (!guardGoes && ActionTooltip.TryStatedDuration(GuardPvP.ID, out var guardLasts)
+					&& Player.GetHealthRatioIn(guardLasts) <= Service.Config.HealthForDyingTanks))
+			&& PvPShieldLimitBreak(out act))
+		{
+			return true;
+		}
+
+		act = guardGoes ? guard : null;
+		return guardGoes;
+	}
+
+	/// <summary>
+	/// The job's shielding Limit Break (concept 25, "PvP: Wechselwirkungen und Synergien", A757):
 	/// Phalanx (10 s impervious, the party 33 % less damage), Mesotes (damage from outside its zone negated) and Sky High
 	/// (4 s out of reach, then a 24,000 barrier with Sky Shatter) hold longer or cover more than Guard's 4 s on the player
 	/// alone; so does Eventide, whose Undead Redemption keeps the HP above 1 against most attacks for 10 s and heals with every
 	/// weaponskill (A761, a reading of its text). Guard afterwards would end them, and `GuardWastedStatuses` keeps it off under
-	/// Hallowed Ground, Sky High and Undead Redemption.
+	/// Hallowed Ground, Sky High and Undead Redemption. When it goes: <see cref="PvPGuardOrShield"/>.
 	/// </summary>
 	private bool PvPShieldLimitBreak(out IAction? act)
 	{

@@ -125,6 +125,8 @@ recorded cases his own attacks brought most of the healing Walking Dead asks for
 
 - **Aetherial Manipulation rushes to a friend or a foe**, and **Corps-a-corps is held by the gap closer limit** like
   every other damaging jump.
+- **Guard comes before a shielding Limit Break.** Phalanx, Mesotes, Sky High and Eventide went first wherever "Use Guard below this HP" was reached, spending the gauge on damage Guard would have stopped. They now go first only when you are near death, and otherwise once Guard cannot be used and you are still falling - under Primal Scream's Unguarded as well, where they never went.
+- **Viper: Guard under Hardened Scales.** Hardened Scales halves the damage, Guard takes 99 % of it; RSR no longer leaves Guard out there.
 
 ## Blue Mage
 

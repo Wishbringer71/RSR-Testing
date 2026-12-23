@@ -154,15 +154,14 @@ The Warden's Paean) und eigener Purify-Zeile.
   Heilziele in `07-heal-target-priority.md`). Die aktuelle Gesundheit allein käme zu spät: Wer unter Beschuss von drei
   Gegnern bei 30 % steht, bekäme Guard erst bei 15 % und oft nicht mehr rechtzeitig. Kein Guard, solange er nichts
   bringt oder nicht geht: unter Hallowed Ground (1302), Undead Redemption (3039), Sky High (3180, nicht anvisierbar),
-  Hardened Scales (4096), Inner Release (1303, „Cannot execute Guard"), Unguarded (3021) und auf einer Maschine
+  Inner Release (1303, „Cannot execute Guard"), Unguarded (3021) und auf einer Maschine
   (Mounted, 1420). Unter Hallowed Ground etwa hielte Guard sonst 4 s lang jede Aktion zurück („PvP: Einschränkungen“),
   ohne Schaden zu verhindern.
-  *Offen, mit Preis* (TODO, „PvP: Guard unter Hardened Scales und Schutz-Limit-Break an der Guard-Schwelle“): Hardened
-  Scales mindert den Schaden um 50 % (Snake Scales, Aktionsblatt 39185), Guard um 99 %; dass Guard darunter nicht geht,
-  sagt kein Wirktext, anders als bei Inner Release und Unguarded. Eine Viper unter Hardened Scales, deren Vorhersage
-  unter die Schwelle fällt, nimmt also 50 % statt 1 % des Schadens. Konstruktion: Hardened Scales verlässt die Liste;
-  Guard geht darunter wie sonst, wenn er fällig ist. Preis: Ob das Spiel Guard unter Hardened Scales zulässt und ob
-  Guard es vorzeitig beendet (und damit Backlash auslöst), sagt kein Text; ungeprüft, bis eine Partie es zeigt.
+  Unter Hardened Scales geht Guard (A1343): Hardened Scales mindert den Schaden um 50 % (Snake Scales, Aktionsblatt
+  39185), Guard um 99 %, und kein Text verbietet Guard darunter, anders als bei Inner Release und Unguarded. Eine Viper,
+  deren Vorhersage trotz der halbierten Treffer unter die Schwelle fällt, steht vor dem Tod. *Preis:* Ob das Spiel Guard dort
+  annimmt und ob der Gegenschlag nach 4 s Guard beendet, sagt kein Text; nimmt es ihn nicht an, bleibt es beim Verhalten
+  ohne Guard.
 - *Recuperate* heilt 16.000 LP (Job-Guide, seit 7.5; 1 Potenz ist in PvP 1 LP) für 2000 MP. Es geht, wenn dir mindestens
   seine Heilung fehlt; die Menge liest RSR aus dem Wirktext des Clients („Cure Potency"), nicht aus einer Zahl im Code.
   Es lässt das MP für ein Purify übrig (beide Kosten fragt RSR beim Spiel ab), außer du stehst in der kritischen Klasse.
@@ -352,8 +351,8 @@ mit einer Bedingung je Art:
   auch als Schutz wie Phalanx. Preis: Die Leiste (90 s, 105 s) geht dann an einen Schutz statt an Schaden.
 - *Verstärkung nur für dich* (kein Radius im Blatt): Final Fantasia, Soul Resonance: im Kampf mit einem Gegner in
   Reichweite der Rotation.
-- *Schutz:* Phalanx, Mesotes, Sky High, Eventide: vor Guard, wo Guard fällig ist (Abschnitt „PvP: Gemeinsame Aktionen",
-  *Guard*); Phalanx und Mesotes außerdem, wenn du in der kritischen Klasse stehst (effektive Gesundheit höchstens
+- *Schutz:* Phalanx, Mesotes, Sky High, Eventide: wo die Schwelle von Guard erreicht ist und Guard nicht reicht („PvP:
+  Wechselwirkungen und Synergien“, *Schutz-Limit-Break und Guard*); Phalanx und Mesotes außerdem, wenn du in der kritischen Klasse stehst (effektive Gesundheit höchstens
   „HealthForDyingTanks“, Konzept 07, „Gefährdungsklassen statt einer Kette von Kurzschlüssen“). Sky High und Eventide
   stehen damit unter zwei Arten; ob beide Bedingungen gelten oder eine vorgeht, legt das Konzept nicht fest (TODO,
   „PvP: Bedingung von Sky High und Eventide zwischen Schaden und Schutz“).
@@ -443,7 +442,7 @@ Ziel. Erhoben an den Wirktexten aller 21 Jobs (Job-Guide) und den PvP-Rotationen
 |---|---|---|
 | MP: Recuperate, Purify, Haelan (je 2000) | Ein Heilen bis zum letzten MP lässt einen Stun ohne Purify | Recuperate und Haelan lassen das MP für ein Purify, außer in der kritischen Klasse (Haelan: des Ziels) |
 | Guard endet mit jeder Aktion | Jede Aktion, auch Recuperate, ein Limit Break oder ein abgefangener Tastendruck, beendet ihn | „Don't use actions while Guard is up" hält alles („PvP: Einschränkungen“); Guard steht vor Recuperate |
-| Guard und Schutz-Limit-Break | Phalanx (10 s unverwundbar, Gruppe −33 %), Mesotes (Mitglieder in der Zone nehmen keinen Schaden von Gegnern ohne Lype, also von außerhalb), Sky High (4 s unerreichbar, dann 24.000 Barriere) und Eventide (10 s Undead Redemption: „Most attacks cannot reduce your HP to less than 1", jede Waffenfertigkeit heilt ihren Schaden; meine Ableitung, keine Quelle nutzt es so, A761) schützen länger oder mehr als Guard (4 s, nur du) | Wo Guard fällig ist („PvP: Gemeinsame Aktionen"), geht ein bereiter Schutz-Limit-Break vor Guard; Phalanx und Mesotes gehen außerdem in der kritischen Klasse; danach lässt Guard die Zustände aus, unter denen er nichts bringt oder nicht geht („PvP: Gemeinsame Aktionen“, *Guard*); die Abwägung an der Guard-Schwelle ist offen (TODO, „PvP: Guard unter Hardened Scales und Schutz-Limit-Break an der Guard-Schwelle“) |
+| Guard und Schutz-Limit-Break | Phalanx (10 s unverwundbar, Gruppe −33 %), Mesotes (Mitglieder in der Zone nehmen keinen Schaden von Gegnern ohne Lype, also von außerhalb), Sky High (4 s unerreichbar, dann 24.000 Barriere) und Eventide (10 s Undead Redemption: „Most attacks cannot reduce your HP to less than 1", jede Waffenfertigkeit heilt ihren Schaden; meine Ableitung, keine Quelle nutzt es so, A761) schützen länger oder mehr als Guard (4 s, nur du) | An der Schwelle von Guard geht zuerst Guard; ein bereiter Schutz-Limit-Break geht vor ihm in der kritischen Klasse und an seiner Stelle, wo Guard nicht geht und die Vorhersage dich in seiner Dauer dorthin bringt (*Schutz-Limit-Break und Guard*); Phalanx und Mesotes gehen außerdem in der kritischen Klasse; danach lässt Guard die Zustände aus, unter denen er nichts bringt oder nicht geht („PvP: Gemeinsame Aktionen“, *Guard*) |
 | Guard am Ziel und Aktionen, die ihn übergehen, entfernen oder halbieren | Seiton Tenchu, Zantetsuken, Smite, Eagle Eye Shot, Drill übergehen ihn; Full Swing und Meteodrive entfernen ihn; Shield Smite und Chain Stratagem halbieren ihn | Ob eine Aktion ein Ziel unter Guard wählen darf, liest RSR aus ihrem Wirktext („Ignores the effects of Guard", „Removes … Guard", „defensive bonus of Guard"), daneben über das Flag je Aktion („PvP: Ziele unter Guard und Unverwundbarkeit") |
 | Primal Scream nimmt Gegnern im Kegel 15 s den Guard (Unguarded, 3021: „Unable to execute Guard.“) | Ein Ziel unter Unguarded kann den Nachschlag einer Hinrichtung (Meteodrive) nicht mit Guard abfangen | Keine eigene Regel |
 | Resilience, Guard und andere Immunität am Ziel gegen Bannzustände | Ein Stun verpufft, der Schaden der Aktion nicht | Eine Aktion, deren Wirktext einen Bannzustand setzt („Additional Effect: Stun/Bind/Heavy/Silence/Deep Freeze", Miracle of Nature), wählt unter ihren Kandidaten zuerst einen ohne Immunität; nur ohne ihn trifft sie ein immunes Ziel für ihren Schaden (A757). Immun ist ein Ziel unter einem Zustand, dessen Text die Bannzustände aufhebt („nullified", „immunity" zu Stun oder zu den Zuständen von Purify): Resilience, Guard, Inner Release, Hardened Scales, Swift und weitere, ohne Liste |
@@ -495,15 +494,25 @@ Status zu Wirktext je Quelle, die mit jedem PvP-Patch zu prüfen ist.
 
 *Falsifikation:* „Ausgeliefert, und nichts ändert sich": für Guard-Aktionen, wenn der Text im Client anders lautet als
 im Job-Guide. RSR liest den englischen Text des Clients, wie für die Potenz; die Gegenprobe ist die Liste der Aktionen
-mit Flag, die alle den Satz tragen. „Option falsch": Ein Schutz-Limit-Break vor Guard verbraucht die Leiste für einen
-Notfall, den Guard allein überstünde. Nicht widerlegt: Er geht, wo Guard fällig ist, also an deiner Schwelle
-„Use Guard below this HP“, nicht erst in der kritischen Klasse; an einer Schwelle über dem Tod verbraucht er die Leiste
-(Phalanx 135 s, Mesotes 120 s, Sky High 90 s, Eventide 105 s) für einen Treffer, den Guard 4 s lang zu 99 % abfinge. Für
-ihn spricht, dass er länger schützt, bei Phalanx und Mesotes die Gruppe mit, und dass er anders als Guard keine Aktion
-anhält. Offen unter „PvP: Guard unter Hardened Scales und Schutz-Limit-Break an der Guard-Schwelle“: Konstruktion: Der
-Schutz-Limit-Break geht vor Guard, wo die Vorhersage dich bis zum Ende von Guard in die kritische Klasse bringt; darüber
-geht Guard allein. Preis: Ein Burst, der länger als 4 s dauert, trifft dich nach Guard ohne den bereiten Limit Break,
-bis die nächste Vorhersage ihn auslöst.
+mit Flag, die alle den Satz tragen. „Option falsch" für den Schutz-Limit-Break: *Schutz-Limit-Break und Guard*.
+
+*Schutz-Limit-Break und Guard (A1343):* Guard fängt 4 s lang 99 % ab, kostet nichts und ist nach 30 s wieder da; die Leiste
+braucht 90 bis 135 s (Phalanx 135 s, Mesotes 120 s, Sky High 90 s, Eventide 105 s).
+- *Was gilt:* An der Schwelle „Use Guard below this HP“ geht Guard. Der Schutz-Limit-Break geht vor ihm, wenn du in der
+  kritischen Klasse stehst, und an seiner Stelle, wenn Guard nicht geht – Abklingzeit, Unguarded, Inner Release – und dein
+  Verlauf dich innerhalb der Dauer eines Guards in die kritische Klasse bringt. Unter einem Schutz, der schon hält (Hallowed
+  Ground, Undead Redemption, Sky High, auch Guard selbst), und auf einer Maschine geht er nicht.
+- *Im Kampf:* Mit einer Schwelle von 40 % fängt Guard den Burst von zwei Gegnern ab, und die Phalanx bleibt für den nächsten.
+  Dauert der Burst länger als Guard, ist Guard danach auf Abklingzeit, und die Phalanx folgt, sobald der Verlauf auf den Tod
+  zeigt: 14 s Schutz statt 10. Unter Primal Scream (15 s kein Guard) geht sie sofort, wenn du fällst.
+- *Optionen:* (0) Schutz-Limit-Break immer vor Guard: verbraucht an einer hohen Schwelle die Leiste für einen Treffer, den
+  Guard abfinge, und geht unter Unguarded gar nicht. (A) Guard immer zuerst: In der kritischen Klasse töten Seiton Tenchu und
+  Zantetsuken durch Guard hindurch, und Phalanx schützt die Gruppe mit. (B) Gebaut: Guard zuerst, außer in der kritischen
+  Klasse. Ab Werk liegen beide Schwellen bei 15 %; dort bleibt die Reihenfolge wie bei (0), neu ist nur der Weg ohne Guard.
+- *Falsifikation:* (1) *Kein Defekt:* mit der Schwelle ab Werk nur für den Fall ohne Guard, darüber für beide. (2) *Option
+  falsch:* Guard hält jede deiner Aktionen 4 s an, ein Limit Break nicht; wer mitten im eigenen Burst steht, verliert diese
+  4 s. Das ist der Preis von Guard, den du mit deiner Schwelle wählst. (3) *Ausgeliefert, und nichts ändert sich?* Bei jedem
+  Job ohne Schutz-Limit-Break und solange die Leiste nicht voll ist.
 
 ## PvP: Prüfmittel
 
