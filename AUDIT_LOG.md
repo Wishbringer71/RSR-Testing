@@ -41201,6 +41201,21 @@ wird dann verkürzt, die Figur steht die ganze Zeit still.
   widerlegt durch „countdown not sped up“. Dazu bleibt `stop-mode-held-near`.
 - *Prüfgrad:* Mitschnitt, Blatt, Quelltext, Compile, Prüfskripte; im Spiel nicht beobachtet, von keinem zweiten Prüfer gelesen.
 
+Mit der Immunitätssperre (ab Werk an) warf RSR Spucksardine nie auf einen gegen Stich immunen Gegner, auch nicht zum
+Unterbrechen; Golden Tongue der Schleime (Stufe 2) und Guimauves (Stufe 9) ging durch.
+- *Behoben:* Die Sperre gilt Zaubern, die Schaden machen sollen. Spucksardine geht auf einen unterbrechbaren Zauber, und ein
+  Zauber ohne Schaden im Wirktext geht immer. Das Fenster nennt bei beiden keine Immunität mehr. Neuer Hinweistext der
+  Einstellung in sechs Sprachen.
+- *Tragende Annahme:* Die Unterbrechung wirkt trotz Immunität; die Führer setzen es voraus, gemessen ist es nicht. Das Spiel meldet
+  eine geglückte Unterbrechung mit Effektart 76 (27 Mitschnitte); bleibt sie aus, sperrt RSR den Wurf für diese Gegnerart
+  wieder.
+- *Fehler unterwegs:* Die erste Auswertung suchte Aktionsnummern aus dem Gedächtnis und zählte Reflexion statt Haarscharfer
+  Schuss; berichtigt mit `action_ids.py`. ECommons nennt für die Unterbrechung 75, die Mitschnitte zeigen 76.
+- *Dabei gefunden:* „Blaumagier: Betäubungszauber vor Spucksardine gegen betäubungsimmune Gegner“, jetzt im TODO.
+- *Vorhersage:* Auf Stufe 2 oder 9 schreibt der Wurf „interrupt on an immune enemy: action 11423 stopped the cast of …“;
+  widerlegt durch „did nothing to the cast of“.
+- *Prüfgrad:* Wirktexte, Blatt, Mitschnitte, Compile, Prüfskripte; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

@@ -391,6 +391,13 @@
   "match": "countdown not sped up"
  },
  {
+  "id": "sardine-interrupts-immune",
+  "archive": "A1353",
+  "kind": "absent",
+  "situation": "interrupt on an immune enemy: action \\d+",
+  "match": "did nothing to the cast of"
+ },
+ {
   "id": "bell-follow-up-not-chosen",
   "archive": "A1207",
   "kind": "absent",

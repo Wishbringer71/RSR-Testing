@@ -539,8 +539,10 @@ public static partial class Watcher
 
 			bool damaged = false, applied = false, missed = false, invulnerable = false;
 			List<uint>? resisted = null;
+			var kinds = new List<byte>();
 			effect.ForEach(e =>
 			{
+				kinds.Add((byte)e.type);
 				if (IsDamageEntry(e.type))
 				{
 					damaged |= FullAmount(e) > 0;
@@ -566,6 +568,7 @@ public static partial class Watcher
 				}
 			});
 
+			MaskedCarnivaleHelper.NoteInterrupt(target, action, kinds);
 			OwnHitWatch.Landed(target.GameObjectId, action.RowId, applied);
 			if (againstUndead && TryGetDamageEntry(effect, out var undeadEntry))
 			{

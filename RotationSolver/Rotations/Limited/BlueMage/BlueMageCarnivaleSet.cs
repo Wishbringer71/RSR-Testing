@@ -310,10 +310,11 @@ public partial class BlueMageRotation
 
 	// The enemies of the stage immune to the spell, by the sheet: the guide may name it for enemies the sheet does not list
 	// (stage 28: the fire spell is for the undead that appear in the fight; Durinn is immune to fire), so it is told, not
-	// dropped (A647).
+	// dropped (A647). Not told for a spell the immunity does not touch: an interrupt, or one without damage (A1353).
 	private static string ImmuneNote(int stage, uint spell)
 	{
-		if (spell == 0 || Service.GetSheet<Lumina.Excel.Sheets.Action>().GetRowOrDefault(spell) is not { } row)
+		if (spell == 0 || Service.GetSheet<Lumina.Excel.Sheets.Action>().GetRowOrDefault(spell) is not { } row
+			|| !ActionTooltip.StatesDamage(spell) || ActionTooltip.InterruptsTarget(spell))
 		{
 			return string.Empty;
 		}

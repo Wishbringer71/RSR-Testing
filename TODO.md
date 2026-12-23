@@ -31,15 +31,6 @@ Wirkung im Kampf).
 
 ## Defekte
 
-### Masked Carnivale: Immunitätssperre sperrt Spucksardine gegen stichimmune Gegner · N
-
-Mit der Immunitätssperre (ab Werk an) unterbricht RSR Golden Tongue der Schleime auf Stufe 2 und Guimauves auf Stufe 9
-nicht, weil Spucksardine ein Stichangriff ist und diese Gegner gegen Stich immun sind; ihr Schaden steigt, obwohl der
-Satz der Stufe Spucksardine ins Set schreibt.
-Ort: Immunitätssperre im Masked Carnivale.
-Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
-Konzept 22, „Schwäche und Immunität der Stufe“.
-
 ### Masked Carnivale: Ersatz für ein Beispiel nur nach Element und Abklinggruppe · N
 
 Stufe 32: „Apply“ deckt den nötigen physischen Sofort-Füllzauber mit einem magischen oder einem mit Wirkzeit; beim
@@ -57,6 +48,15 @@ Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
 Konzept 22, „Satz je Stufe aus den Stufenführern“.
 
 ## Offene Arbeit
+
+### Blaumagier: Betäubungszauber vor Spucksardine gegen betäubungsimmune Gegner · N
+
+Zum Unterbrechen wirkt BLU_Reborn zuerst Bombenwurf (2 s Wirkzeit) und Verwirrung, auch gegen Gegner, die gegen Betäubung
+immun sind; Spucksardine, die sofort unterbricht, kommt erst danach. Im Masked Carnivale sind 17 von 27 unterbrechbaren
+Gegnern gegen Betäubung immun; ihr Zauber geht durch, solange einer der beiden im Set steht.
+Ort: Reihenfolge der Unterbrechungen in BLU_Reborn.
+Nächster Schritt: Reihenfolge und Betäubungsimmunität im Loop, dann Code.
+Konzept 01, BLU; Konzept 22, „Die Kontrollfelder bedeuten Immunität“.
 
 ### Flächenheilung neben Irdischem Stern oder Makrokosmos des anderen Heilers · N
 

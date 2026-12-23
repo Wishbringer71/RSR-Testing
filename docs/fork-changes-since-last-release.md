@@ -137,6 +137,7 @@ recorded cases his own attacks brought most of the healing Walking Dead asks for
 ## Blue Mage
 
 - **Conviction Marcato comes first among the cooldowns while Winged Redemption lasts.**
+- **Masked Carnivale: Flying Sardine interrupts enemies immune to piercing.** "Don't use aspected actions on enemies immune to that aspect" also held back the interrupt, so Golden Tongue on stages 2 and 9 went through. It now holds back only spells meant for damage. If the interrupt does nothing to such an enemy, RSR stops trying on that kind.
 
 ## Tanks and melee
 

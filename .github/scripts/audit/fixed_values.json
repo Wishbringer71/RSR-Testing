@@ -4084,6 +4084,16 @@
    "status": "exception",
    "loop": "A1352",
    "reason": "Measured pace of a countdown the game speeds up: 24 of 24 carriers of Arcane Fever, 7.98 s shown and gone after 1.61 s, six readings in between at the same fifth; nothing the client shows names it, and a status that outlasts the reckoned moment falls back to its shown time."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/MaskedCarnivaleHelper.Immunity.cs",
+   "code": "private const byte InterruptEffect = 76;",
+   "values": [
+    "76"
+   ],
+   "status": "exception",
+   "loop": "A1353",
+   "reason": "The number of the game's effect kind for a stopped cast, an identifier, not a size: 68 of 68 reports on casting enemies in 27 recordings carried 0x4C."
   }
  ]
 }

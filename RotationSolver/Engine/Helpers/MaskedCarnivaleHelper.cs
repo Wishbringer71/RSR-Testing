@@ -205,7 +205,7 @@ public static partial class MaskedCarnivaleHelper
 			return true;
 		}
 
-		return ResistanceTo(target, action) != MobResistance.Immune;
+		return ResistanceTo(target, action) != MobResistance.Immune || ServesAnEffect(target, action);
 	}
 
 	/// <summary>

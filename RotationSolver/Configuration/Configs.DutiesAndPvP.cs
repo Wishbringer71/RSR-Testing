@@ -51,7 +51,8 @@ internal partial class Configs
 	private static readonly bool _blockheavyimmuneBLU = false;
 
 	[Node("duties.themaskedcarnivale")]
-	[ConditionBool, UI("Don't use aspected actions on enemies immune to that aspect", Filter = DutySpecificTheMaskedCarnivale)]
+	[ConditionBool, UI("Don't use aspected actions on enemies immune to that aspect", Filter = DutySpecificTheMaskedCarnivale,
+		Description = "In a fight: a spell is held back from an enemy immune to its element or attack type.\nAn interrupt still stops a cast, and a spell that deals no damage still goes out.\nOff: spells go at immune enemies too and deal nothing.")]
 	private static readonly bool _blockimmuneBLU = true;
 
 	[Node("duties.themaskedcarnivale")]

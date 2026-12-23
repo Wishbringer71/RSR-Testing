@@ -15,7 +15,7 @@ Weg, auf dem ein Lauf sie bestätigt oder widerlegt. „Unbelegt“ heißt: Das 
 | M1 | Seine Frage (03.11.2026), ob ein Set vor dem Betreten so aus bekannten Zaubern optimiert werden kann, dass es die besten Gewinnchancen hat | Das Fenster nennt für die gewählte Stufe jeden Punkt der Führer und jeden Mechanik-, Schwäche- und Abdeckungspunkt mit dem gelernten Zauber, der ihn deckt, oder als fehlend; „Apply“ schreibt die Punkte nur auf seinen Klick und ersetzt keinen Zauber des Grundsets | „Satz je Stufe aus den Stufenführern“, „Zauber für die Mechanik aus dem Fließtext der Führer“, „Jeder Gegner braucht einen Zauber, der ihn trifft“, „Schwäche und Immunität der Stufe“, *Vor dem Kampf, der Satz der Stufe* | A627, A647, A762 | unbelegt; zwei Abweichungen stehen als Defekt (*Die Zauber im Spiel*, *Schreiben*) |
 | M2 | Sein Set bleibt seins (meine Ableitung, A510) | Ohne seinen Klick ändert RSR das Set im Masked Carnivale nicht | „Masked Carnivale: die Stufe und ihre Gegner“ | A510 | unbelegt |
 | M3 | „nutze alle gelernten spells optimal aus, suche synergieeffekte“ (03.11.2026; Konzept 01, „Anforderungen und tragende Annahmen“) | Gegen ein Ziel mit Schwäche geht der gelernte Füllzauber seiner Schwäche, wo er mehr Schaden je GCD bringt als Schallwelle; gegen ein immunes Ziel geht kein Zauber dieses Elements oder dieser Angriffsart | „Schwäche und Immunität der Stufe“, *Im Kampf* | A647 | Schwächefaktor über `OwnHitWatch` (*Messung*) |
-| M4 | keine eigene; der Text der Einstellung ist der Maßstab (`.claude/rules/archiv-todo.md`: Defekt ist, was vom Einstellungstext abweicht) | Eine Kontrollsperre greift nur gegen einen Gegner, den das Blatt als immun führt; die Immunitätssperre sperrt keine Unterbrechung gegen einen dafür anfälligen Gegner | „Die Kontrollfelder bedeuten Immunität“, „Schwäche und Immunität der Stufe“, *Im Kampf* | A762, A1127 | unbelegt; die zweite Hälfte steht als Defekt |
+| M4 | keine eigene; der Text der Einstellung ist der Maßstab (`.claude/rules/archiv-todo.md`: Defekt ist, was vom Einstellungstext abweicht) | Eine Kontrollsperre greift nur gegen einen Gegner, den das Blatt als immun führt; die Immunitätssperre sperrt keine Unterbrechung gegen einen dafür anfälligen Gegner | „Die Kontrollfelder bedeuten Immunität“, „Schwäche und Immunität der Stufe“, *Im Kampf* | A762, A1127 | erste Hälfte unbelegt; zweite: „interrupt on an immune enemy“ im `DefenseTrace.log` (A1353) |
 
 **Tragende Annahmen**, je mit dem, was geschieht, wenn sie nicht stimmt, und dem Lauf, der sie prüft:
 - *Index + 1 ist die Stufe* (`AozContentData.SelectedContentIndex`, ein Schluss; „Satz je Stufe aus den Stufenführern“,
@@ -28,8 +28,9 @@ Weg, auf dem ein Lauf sie bestätigt oder widerlegt. „Unbelegt“ heißt: Das 
 - *Die Kontrollfelder bedeuten Immunität* (37 von 38 Aussagen zweier Quellen; „Die Kontrollfelder bedeuten Immunität“).
   Stimmt es nicht, sperren die eingeschalteten Kontrollsperren die anfälligen Gegner. Lauf: unbelegt.
 - *Das Spiel unterbricht einen stichimmunen Gegner mit Spucksardine* (die Führer der Stufen 2 und 9 setzen es voraus;
-  „Schwäche und Immunität der Stufe“, *Im Kampf*). Stimmt es nicht, kostet nach der Behebung jeder Wurf einen GCD. Lauf:
-  der Zähler der Unterbrechungen gegen ein Ziel, das gegen Stich immun ist (Messweg der Behebung).
+  „Schwäche und Immunität der Stufe“, *Im Kampf*). Stimmt es nicht, kostet es einen GCD je Gegnerart und
+  Sitzung („Was die Immunitätssperre nicht sperrt“, *Selbstprüfung*). Lauf: die Zeilen „interrupt on an immune enemy“ im
+  `DefenseTrace.log`.
 - *Was das Spiel für Burst des Forefather meldet,* ist unbelegt („Die Kontrollfelder bedeuten Immunität“, *Grund, am
   Fall*); davon hängt ab, ob die Unterbrechungssperre dort etwas bewirkt. Lauf: der Unterbrechbarkeitswert des laufenden
   Zaubers je Ziel in der Spur.
@@ -158,18 +159,30 @@ dem Kampf im Satz der Stufe (A647).
   der gleichen Wirkzeit: Ein doppelter Treffer wiegt den kleineren Webraum auf; der Preis ist eine Fähigkeit, die einen
   GCD später gewoben wird. Gegen Zipacna geht Wasserkanone, gegen den Marshmallow ein gelernter Eiszauber im Set
   (Rechnung unter *Grund, am Fall*). Die Immunitätssperre liest Element und Angriffsart; ihr Text („immune to that
-  aspect") meint den Zweck, keinen Schaden an einen immunen Gegner zu verschwenden. Sie sperrt auch Spucksardine (Stich,
-  xivapi v2 `Action` 11423), deren Zweck die Unterbrechung ist, und das Fenster nennt die Immunität bei einem
-  Unterbrechungspunkt wie bei jedem Punkt (*Vor dem Kampf, der Satz der Stufe*; `MaskedCarnivaleHelper.ResistanceTo`,
-  A647, A762). *Defekt* (TODO, „Masked Carnivale: Immunitätssperre sperrt Spucksardine gegen stichimmune Gegner“): Die
-  Schleime der Stufe 2 und Guimauve (Stufe 9) sind gegen Stich immun und für Unterbrechung anfällig (Abschnitt
-  „Übersicht der Stufen“), und ihre Führer lassen Golden Tongue mit Spucksardine unterbrechen (Führer 02 und 09,
-  0f5aaf1); mit der Sperre (ab Werk an) bleibt Golden Tongue ununterbrochen, obwohl der Satz der Stufe Spucksardine ins
-  Set schreibt. *Behebung:* Eine Aktion, deren Zweck eine Wirkung ohne Schaden ist, sperrt die Immunitätssperre nicht,
-  solange der Gegner für diese Wirkung anfällig ist; das Fenster nennt bei einem Unterbrechungspunkt keine Immunität
-  gegen die Angriffsart. Tragende Annahme: Das Spiel unterbricht einen stichimmunen Gegner; die Führer setzen es voraus,
-  belegt ist es nicht (Messweg: Zähler der Unterbrechungen gegen ein Ziel, das gegen Stich immun ist). Preis: Wirkt die
-  Unterbrechung gegen ein immunes Ziel doch nicht, kostet jeder Wurf einen GCD.
+  aspect") meint den Zweck, keinen Schaden an einen immunen Gegner zu verschwenden.
+- *Was die Immunitätssperre nicht sperrt* (A1353): Schwäche und Immunität gegen Element und Angriffsart sagen etwas über
+  Schaden; für Wirkungen führt das Blatt eigene Felder (Abschnitt „Die Kontrollfelder bedeuten Immunität“). Frei sind deshalb
+  - Spucksardine auf einen Gegner, dessen laufenden Zauber das Spiel als unterbrechbar meldet;
+  - jeder Zauber, dessen Wirktext keinen Schaden nennt, etwa Verwirrung oder Eichelbombe.
+  - *Im Kampf:* Die Schleime der Stufe 2 und Guimauve (Stufe 9) sind gegen Stich immun und für Unterbrechung
+    anfällig, und ihre Führer lassen Golden Tongue mit Spucksardine unterbrechen (Führer 02 und 09, 0f5aaf1). Mit der Sperre
+    (ab Werk an) ging Golden Tongue durch, und ihr Schaden stieg. Als Schadenszauber bleibt Spucksardine gegen sie
+    gesperrt: Sie träfe mit nichts.
+  - *Stütze:* Der Magus (Stufe 24) ist gegen Magie immun und laut Blatt anfällig für Verlangsamung und Blindheit. Beides setzt
+    ein Blaumagier nur mit magischen Zaubern (Wirktexte aller 124, 23.12.2026); wären Wirkungen mit gesperrt, sagte das Blatt
+    dort nichts.
+  - *Selbstprüfung:* Das Spiel meldet eine geglückte Unterbrechung als Effektart 76 (27 Mitschnitte, Zwischenruf und
+    Haarscharfer Schuss auf wirkende Gegner: 68-mal gemeldet, danach kam ein Zauber durch; 28-mal nicht gemeldet, danach
+    kamen fünf durch). Trifft Spucksardine einen immunen Gegner während eines unterbrechbaren Zaubers ohne diese Meldung, gilt
+    die Sperre für seine Art bis zum Ende der Sitzung wieder. Beides steht im `DefenseTrace.log`. Preis bei falscher
+    Annahme: ein GCD je Gegnerart und Sitzung.
+  - *Optionen:* (0) Nullvariante: Golden Tongue geht durch. (a) Unterbrecher immer freigeben: verworfen, Spucksardine ginge als
+    letzter Füllzauber gegen die Schleime. (b) Die Sperre ab Werk aus: verworfen, Schadenszauber gingen gegen immune
+    Gegner. (c) Gewählt: nach dem Zweck, mit Selbstprüfung.
+  - *Falsifikation:* *Kein Defekt, ein anderer Zauber unterbricht:* Betäubungszauber unterbrechen die Schleime, Guimauve ist
+    gegen sie immun. *Option falsch, die Immunität hebt auch die Unterbrechung auf:* dagegen die Führer und der Magus; sonst
+    greift die Selbstprüfung. *Nichts ändert sich:* wenn Spucksardine nicht im Set steht; der Satz der Stufe nennt sie, und das
+    Fenster nennt bei ihr keine Immunität mehr.
 - *Grund, am Fall:* Ohne den Faktor vergleicht die Füllreihenfolge (Konzept 01, BLU, „Wert statt Reihenfolge“,
   *Füllreihenfolge (D5)*) jeden Füllzauber mit Schallwelle nach Potenz je Zeit, ohne das Ziel. Stufe 3, Zipacna (schwach
   gegen Wasser, immun gegen Erde): Wasserkanone (200, Wasser) verliert gegen Schallwelle (210, Wind), und die Regel
@@ -189,7 +202,8 @@ dem Kampf im Satz der Stufe (A647).
   „Masked Carnivale: die Stufe und ihre Gegner“). Ein Element, gegen das ein Gegner der Stufe schwach ist und das kein
   Füllpunkt des Führers nennt, bekommt einen empfohlenen Punkt: der gelernte Füllzauber dieses Elements (ohne eigene
   Abklingzeit, mit Potenz im Wirktext) mit der meisten Potenz je Zeit, mit dem Gegner und dem Akt als Grund. Ist ein
-  Gegner der Stufe gegen den Zauber eines Punkts immun, nennt das Fenster ihn dabei; der Punkt bleibt, weil der Führer
+  Gegner der Stufe gegen den Zauber eines Punkts immun, nennt das Fenster ihn dabei, außer der Zauber unterbricht oder
+  macht keinen Schaden; der Punkt bleibt, weil der Führer
   Gründe kennt, die das Blatt nicht trägt (Stufe 28: der Feuerzauber gilt den Zombies, die erst im Kampf erscheinen,
   Durinn ist laut Blatt immun gegen Feuer). Erhebung am Blatt (07.11.2026): neue Punkte bekommen Stufe 7 (Wind, Feuer,
   Blitz), 8 (Wind, Feuer), 11 (Wind), 12 (Feuer neben dem Wasser des Führers), 17 (Blitz) und 21 (Feuer); Stufe 2, 3, 4,
