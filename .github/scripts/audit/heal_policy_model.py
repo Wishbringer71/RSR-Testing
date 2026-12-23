@@ -48,15 +48,17 @@ second set, since other players' behaviour is never a carrying reason):
   DANGER   heals only where the forecast falls under 30 % or the announced hit would leave a member under it; the lily
            at the cap as THRESH
 
-Measured per rule over the random fights of each scenario: deaths per fight, member-seconds under 30 %, heal spells
-per fight (each one a damage GCD lost; a lily spell is not, Afflatus Misery pays it back), overheal as a share of all
-healing, and natural regeneration used as a share of what full health had cost.
+Measured per rule over the random fights of each scenario: deaths per 100 fights and their paired difference to THRESH with
+its standard error, member-seconds under 30 %, heal spells per fight (each one a damage GCD lost; a lily spell is not,
+Afflatus Misery pays it back), overheal as a share of all healing, and natural regeneration used as a share of what full
+health had cost. Without an argument 80 fights per scenario, with --rules 6000: 300 fights were too few - they put THRESH
+at 2.7 deaths where 6000 give 4.9.
 
-Result (31.10.2026, 300 fights per scenario for the close comparisons; concept 18, "Heilung"): no rule beats THRESH in
-every scenario at the same price. NEAR is safer (light party with unannounced hits 0 instead of 2.7 deaths per 100
-fights, raid 3.0 instead of 5.7) and behaves almost exactly like THRESHHI2 - same deaths and time under 30 %, slightly
-fewer spells and 0-7 points less overheal. LEARN is safer in the raid and more dangerous in the light party; DANGER
-loses members everywhere; NEARFREE lies between THRESH and THRESHHI; AREAFULL, CAPLILY and CAPALL stay within noise.
+Result of --rules (23.12.2026; the figures are in concept 18, "Heilung"): no rule beats THRESH in every scenario at the same
+price. NEAR is as safe as THRESHHI2 for 1 to 5 spells less a fight and 4 to 10 points less overheal
+(the dungeon apart, 12 more). LEARN is safer in
+the raid and more dangerous in the light party; DANGER loses members in every scenario but the dungeon; NEARFREE is safer
+than THRESH and costs 1 to 3 spells more outside the dungeon; AREAFULL, CAPLILY and CAPALL stay within noise.
 
 --sample-cap compares, at THRESH on the same seeds, the plugin's correction of the forecast with the variant that
 counts one sample at most up to the factor's upper limit before smoothing. One large hit then no longer sets the factor
@@ -69,7 +71,7 @@ spell, or nothing for a lily - and the cast with both spell thresholds a little 
 look-ahead saves spells and costs members wherever members die; at the same number of spells neither is better in every
 scenario. A healer decides once per GCD, so the full GCD is the time to his next decision (concept 08, A1307).
 
-Usage: python3 .github/scripts/audit/heal_policy_model.py [--self-test | --sample-cap | --lead]
+Usage: python3 .github/scripts/audit/heal_policy_model.py [--self-test | --rules | --sample-cap | --lead]
 """
 import multiprocessing
 import random
@@ -557,44 +559,26 @@ def fight(kind, roles, rule, seed, co_rule=None, seconds=180.0):
     return stats
 
 
-def summary(kind, roles, runs, co_rule=None):
-    out = {}
-    for rule in RULES:
-        total = [0, 0.0, 0, 0.0, 0.0, 0.0, 0.0]
-        for seed in range(runs):
-            s = fight(kind, roles, rule, seed, co_rule)
-            total[0] += s.deaths
-            total[1] += s.below
-            total[2] += s.spells
-            total[3] += s.gross
-            total[4] += s.over
-            total[5] += s.regen_used
-            total[6] += s.regen_possible
-        out[rule] = (total[0] / runs, total[1] / runs, total[2] / runs,
-                     total[4] / total[3] if total[3] else 0.0, total[5] / total[6] if total[6] else 0.0)
-    return out
-
-
 def _compare_job(job):
-    kind, roles, rule, settings, seeds = job
+    kind, roles, rule, settings, co_rule, seeds = job
     kept = {name: globals()[name] for name in settings}
     globals().update(settings)
     try:
         rows = []
         for seed in seeds:
-            s = fight(kind, roles, rule, seed)
+            s = fight(kind, roles, rule, seed, co_rule)
             rows.append((s.deaths, s.below, s.spells, s.gross, s.over, s.regen_used, s.regen_possible))
         return rows
     finally:
         globals().update(kept)
 
 
-def compare(variants, first, runs, scenarios=None, chunk=100):
+def compare(variants, first, runs, scenarios=None, chunk=100, co_rule=None):
     """Every variant - name: (rule, {setting: value}) - on the same seeds of each scenario. The first is the reference.
     Returns per scenario and variant: deaths per 100 fights, the paired difference to the reference with its standard
     error, seconds under 30 %, heal spells, overheal, natural regeneration used."""
     scenarios = scenarios or SCENARIOS
-    jobs = [(kind, roles, rule, settings, range(a, min(a + chunk, first + runs)))
+    jobs = [(kind, roles, rule, settings, co_rule, range(a, min(a + chunk, first + runs)))
             for _, kind, roles in scenarios for rule, settings in variants.values()
             for a in range(first, first + runs, chunk)]
     with multiprocessing.Pool() as pool:
@@ -618,9 +602,9 @@ def compare(variants, first, runs, scenarios=None, chunk=100):
     return out
 
 
-def print_comparison(title, variants, first, runs, scenarios=None):
+def print_comparison(title, variants, first, runs, scenarios=None, co_rule=None):
     print(f"{title}; {runs} fights per scenario on the same seeds from {first} on")
-    out = compare(variants, first, runs, scenarios)
+    out = compare(variants, first, runs, scenarios, co_rule=co_rule)
     for _, kind, _roles in scenarios or SCENARIOS:
         print(f"  {kind}: deaths per 100 fights, difference to {next(iter(variants))} (standard error), s < 30 %, "
               "heal spells, overheal, regeneration used")
@@ -743,16 +727,10 @@ def main():
     if "--lead" in sys.argv:
         print_comparison("how far ahead a heal spell reads the health", lead_variants(), 0, runs)
         return
-    runs = 80
-    for title, kind, roles in SCENARIOS:
-        print(f"\n{title} ({runs} fights of 180 s)")
-        print(f"  {'rule':8} {'deaths':>7} {'s<30%':>7} {'spells':>7} {'overheal':>9} {'regen used':>11}")
-        for rule, (d, b, s, o, r) in summary(kind, roles, runs).items():
-            print(f"  {rule:8} {d:7.2f} {b:7.1f} {s:7.1f} {o:9.1%} {r:11.1%}")
-    print(f"\nraid, full party, the co-healer at THRESH whatever the rule ({runs} fights)")
-    print(f"  {'rule':8} {'deaths':>7} {'s<30%':>7} {'spells':>7} {'overheal':>9} {'regen used':>11}")
-    for rule, (d, b, s, o, r) in summary("raid", "TTHHDDDD", runs, co_rule="THRESH").items():
-        print(f"  {rule:8} {d:7.2f} {b:7.1f} {s:7.1f} {o:9.1%} {r:11.1%}")
+    runs = 6000 if "--rules" in sys.argv else 80
+    rules = {rule: (rule, {}) for rule in RULES}
+    print_comparison("the rules, every healer the same", rules, 0, runs)
+    print_comparison("the rules, the co-healer at THRESH", rules, 0, runs, [SCENARIOS[3]], "THRESH")
 
 
 if __name__ == "__main__":

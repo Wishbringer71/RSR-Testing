@@ -399,15 +399,6 @@ Nächster Schritt: am Code und an BossModReborns `PartyState` klären, ob die Pl
 sind; dann die Hilfe auf das genannte Mitglied.
 Konzept 09, „Hilfe für das Ziel eines Tankbusters“.
 
-### Konzept 18: Modellzahlen der Heilregeln aus 300 Kämpfen streuen · N
-
-Die Zahlen, mit denen Konzept 18 („Heilung“) die Heilregeln vergleicht, stammen aus den ersten 300 Zufallskämpfen je
-Lage; über 2000 weitere liegen die festen Schwellen in der Leichtgruppe ohne Vorwarnung bei 6,5 statt 2,7 Toten je
-100 Kämpfe. Die Rangfolge der Regeln kann sich so verschieben, und eine Empfehlung daraus trägt eine Genauigkeit, die
-sie nicht hat. Ort: `heal_policy_model.py`, Konzept 18. Nächster Schritt: je Vergleich die Kampfzahl, bei der die
-Unterschiede über dem Rauschen liegen (gepaarte Zählung wie `--sample-cap`), dann die Zahlen und Aussagen in Konzept
-18 nachziehen.
-
 ### Konzept 20, D3: „steht im Code“ lässt die Richtung der Prüfung offen
 
 Die Beschreibung von D3 („Jeder zitierte englische Text ab drei Wörtern steht im Code“) liest sich, als verlange D3

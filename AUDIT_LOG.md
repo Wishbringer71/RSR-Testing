@@ -40565,6 +40565,19 @@ in keiner Sprache eingepflegt.
 - *Prüfgrad:* Modell; seine Annahmen (Größe und Folge der Treffer, Heilmengen) stehen im Kopf des Skripts. Code
   unverändert bis auf einen Kommentar.
 
+### A1308 · Heilregeln im Modell mit 6000 statt 300 Kämpfen verglichen (23.12.2026)
+
+- *Anlass:* TODO „Konzept 18: Modellzahlen der Heilregeln aus 300 Kämpfen streuen“; dazu rechnete das Modell bis A1307
+  mit einem anderen Vorlauf als das Plugin.
+- *Ergebnis:* Die Rangfolge hält, die Zahlen nicht: feste Schwellen 4,9 statt 2,7 Tote je 100 Kämpfe in der Leichtgruppe
+  mit Treffern ohne Vorwarnung, um 10 Punkte höhere 1,0 statt 0. „Heilen, wo die Heilung ganz trifft“ ist so sicher wie
+  um 20 Punkte höhere Schwellen und braucht 1 bis 5 Heilzauber weniger je Kampf. Die Rechnung nach der wirksamen
+  Heilmenge statt der Streuung bringt bei Treffern auf einen Teil der Gruppe 2 von 104 Toten; Konzept 18 sagte „in keiner
+  Lage anders“.
+- *Prüfmittel:* `heal_policy_model.py --rules` rechnet die Tabelle in Konzept 18, „Heilung“, gepaart und mit
+  Standardfehler; der Lauf ohne Angabe nutzt denselben Vergleich mit 80 Kämpfen und dauert halb so lang.
+- *Prüfgrad:* Modell; Code des Plugins unverändert.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
