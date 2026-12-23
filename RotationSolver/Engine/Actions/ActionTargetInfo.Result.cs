@@ -32,14 +32,16 @@ public partial struct ActionTargetInfo
 		var specialType = action.Setting.SpecialType;
 		if (specialType == SpecialActionType.ObjectBasedMovement)
 		{
-			if (ShouldCheckMoveSafety() && action.Setting.ObjectBasedMovementObjectOID != 0)
+			// The place comes from the object, whether or not the landing is checked: an area action placed by the general
+			// path would name another one (A1349).
+			if (action.Setting.ObjectBasedMovementObjectOID != 0)
 			{
 				if (!ObjectHelper.TryGetOwnedObjectPosition(action.Setting.ObjectBasedMovementObjectOID, out var position))
 				{
 					return null;
 				}
 
-				if (!CheckMovementSafety(position))
+				if (ShouldCheckMoveSafety() && !CheckMovementSafety(position))
 				{
 					return null;
 				}

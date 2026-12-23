@@ -56,17 +56,6 @@ public class SMN_DefaultPvP : SummonerRotation
 		return base.AttackAbility(nextGCD, out action);
 	}
 
-	[RotationDesc(ActionID.CrimsonCyclonePvP)]
-	protected override bool MoveForwardAbility(IAction nextGCD, out IAction? action)
-	{
-		if (CrimsonCyclonePvP.CanUse(out action))
-		{
-			return true;
-		}
-
-		return base.MoveForwardAbility(nextGCD, out action);
-	}
-
 	#endregion
 
 	#region GCDs

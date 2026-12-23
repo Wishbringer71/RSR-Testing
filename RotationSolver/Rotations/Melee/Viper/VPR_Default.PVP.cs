@@ -117,16 +117,6 @@ public sealed class VPR_DefaultPvP : ViperRotation
 
 		return base.AttackAbility(nextGCD, out action);
 	}
-
-	protected override bool MoveForwardAbility(IAction nextGCD, out IAction? action)
-	{
-		if (StatusHelper.PlayerHasStatus(true, StatusID.HardenedScales))
-		{
-			return base.MoveForwardAbility(nextGCD, out action);
-		}
-
-		return base.MoveForwardAbility(nextGCD, out action);
-	}
 	#endregion
 
 	#region GCDs

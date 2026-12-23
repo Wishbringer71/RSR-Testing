@@ -112,15 +112,13 @@ nicht stören; die drei direkten Aufrufer in `NIN_Reborn`, `WAR_Reborn` und `Bei
 
 Jede Aktion, deren Spielbeschreibung eine Ortsänderung nennt, ist damit verdrahtet.
 
-**In PvP** (am Code und an xivapi bestimmt 19.12.2026: alle Aktionen mit `AffectsPosition`, dazu Elusive Jump, dem das
-Merkmal fehlt; Konzept 25, „PvP: Prüfmittel“): Im Bewegungsslot liegen nur Crimson Cyclone des Beschwörers (vor), High
-Jump (vor) und Elusive Jump (zurück) des Dragoon und Hissatsu: Soten des Samurai (vor); die Viper überschreibt
-`MoveForwardAbility`, ruft darin aber nur die Basis. Als Schaden oder Schutz, nicht auf einen Bewegungsbefehl, gehen
-Onslaught und Primal Rend, Plunge, Rough Divide, Repelling Shot, Seraph Strike, Forked Raiju und Fleeting Raiju sowie
-Guardian. Nie gewirkt werden Aetherial Manipulation, Corps-a-corps, Displacement, En Avant, Epicycle, Hell's Ingress,
-Icarus, Intervene, Regress, Retrograde, Shukuchi, Slither, Smudge und Thunderclap. Im Kampf: Auf einen Vorwärts- oder
-Rückzugsbefehl in PvP bewegt RSR nur Beschwörer, Dragoon und Samurai; jeder andere Job bleibt stehen, wo der Befehl ihn
-bewegen soll (*Defekt*, TODO, „Bewegungsbefehle in PvP: nur Beschwörer, Dragoon und Samurai bewegen“).
+**In PvP** (alle Aktionen mit `AffectsPosition`, dazu Elusive Jump, dem das Merkmal fehlt; xivapi, 23.12.2026): Ein Vorwärts-
+oder Rückzugsbefehl bewegt jeden Job, der eine Aktion dafür hat; die Basis aller Rotationen wählt sie nach ihrer
+Bewegungsart (Konzept 25, „PvP: Bewegung“, *Bewegungsbefehle*, mit der Liste je Job). Als Schaden oder Schutz ohne Befehl
+gehen dazu Onslaught und Primal Rend, Plunge, Rough Divide, High Jump, Hissatsu: Soten, Crimson Cyclone, Repelling Shot, Seraph
+Strike, Forked Raiju und Fleeting Raiju sowie Guardian. Nur auf Befehl gehen Aetherial Manipulation, Corps-a-corps,
+Displacement, En Avant, Epicycle, Hell's Ingress, Icarus, Intervene, Regress, Retrograde, Shukuchi, Slither, Smudge und
+Thunderclap: Was einige davon über die Bewegung hinaus geben – Schaden, Barriere, Verstärkung –, nutzt RSR ohne Befehl nicht.
 
 SAM `HissatsuYatenPvE` liegt in `SAM_Reborn.MoveBackAbility` (f90c7bf7, A7). Es ist keine reine
 Bewegungsfähigkeit, sondern eine Schadensaktion mit Rücksprung, die zusätzlich Enhanced Enpi gewährt. Im

@@ -630,8 +630,7 @@ public partial class CustomRotation
 	[RotationDesc(DescType.MoveForwardGCD)]
 	protected virtual bool MoveForwardGCD(out IAction? act)
 	{
-		act = null;
-		return false;
+		return PvPCommandedMove(forward: true, gcd: true, out act);
 	}
 
 	/// <summary>

@@ -132,6 +132,7 @@ recorded cases his own attacks brought most of the healing Walking Dead asks for
 - **Tanks no longer punt your party's target away with Full Swing.** Its 30-yalm knockback now goes against an enemy who attacks a player about to die (you included), one it kills, one under Guard whom a ranged party member still reaches afterwards, or one who cannot be pushed. Your own press goes on anyone.
 - **Self-heals in PvP follow your thresholds and your forecast health.** Lady of Crowns, Microcosmos and Meisui went at fixed values, Earth's Reply by the health shown now. Meisui now goes below your single heal threshold for spells (65% by default, 50% before).
 - **"AoE Count" works for Limit Breaks around you.** Relentless Rush, Tenebrae Lemurum, Contradance, Celestial River and Seraphism ignored it; they now wait for the number of enemies you set, one by default.
+- **"Move Forward" and "Move Back" move every job in PvP that has an action for it.** Only Dragoon, Samurai and Summoner moved before. Forward goes to the enemy you selected, otherwise to the farthest target inside "Movement target angle"; Reaper and Astrologian go back to where their own dash began.
 
 ## Blue Mage
 

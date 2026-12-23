@@ -337,6 +337,35 @@ Ziel. Es überwiegt (B). *Falsifikation:* (1) *Kein Defekt ohne Grenze:* widerle
 (2) *Option falsch:* der *Preis*, benannt. (3) *Ausgeliefert, und nichts ändert sich?* Mit hochgesetzter Grenze, dem
 Schalter für Hissatsu: Soten, auf „Move Forward“ oder auf deinen Tastendruck.
 
+*Bewegungsbefehle (A1349):* „Move Forward“ und „Move Back“ bewegen dich in PvP mit jedem Job, der eine Aktion dafür hat; eine
+Stelle in der Basis aller Rotationen liest dazu die Bewegungsart jeder PvP-Aktion.
+
+| Befehl | Aktion |
+|---|---|
+| Vor, Fähigkeit | PLD Intervene · WAR Onslaught · DRK Plunge · GNB Rough Divide · MNK Thunderclap · DRG High Jump · NIN Shukuchi · SAM Hissatsu: Soten · RPR Hell's Ingress · VPR Slither · DNC En Avant · BLM Aetherial Manipulation · SMN Crimson Cyclone · RDM Corps-a-corps · PCT Smudge · WHM Seraph Strike · AST Epicycle · SGE Icarus |
+| Vor, GCD (Ziel weiter als 5 y) | WAR Primal Rend · NIN Forked Raiju und Fleeting Raiju, wo ihre Bedingung steht |
+| Zurück | DRG Elusive Jump · BRD Repelling Shot · RDM Displacement · RPR Regress und AST Retrograde, zurück zum Ausgangspunkt der eigenen Bewegung nach vorn |
+| Keine Aktion | Vor: BRD, MCH, SCH. Zurück: alle übrigen |
+
+- *Ziel nach vorn:* zuerst dein angewähltes Ziel (bei Aktionen zu Freund oder Feind zuvor ein Mitglied als Fokusziel), sonst
+  das fernste im Kegel vor dir, den „Movement target angle“ einstellt – sein Text verspricht das. Ohne beides bleibst
+  du stehen: Ein Sprung nach hinten oder zur Seite wäre kein „Vor“.
+- *Ladungen und stehende Wirkungen* halten einen Befehl nicht auf: Er nimmt die letzte Ladung, und En Avant geht unter En
+  Avant. „Only use damaging gap closers within this distance“ gilt für Befehle nicht, wie sein Text sagt.
+- *Knopf trägt eine andere Aktion:* Wird Shukuchi unter Three Mudra zu Doton, Elusive Jump zu Wyrmwind Thrust oder Crimson
+  Cyclone zu Crimson Strike, geht nichts – die Folgeaktion bewegt nicht.
+- *Slither* geht nicht unter Hardened Scales: Der Wirktext sperrt dort jede Bewegung.
+- *Guardian* gehört nicht dazu: Er zieht dich zu einem Mitglied, um dessen Schaden zu nehmen, und bleibt Schutz.
+- *Displacement* braucht einen Gegner in 5 y, Repelling Shot in 10 y; ohne ihn hat der Job keinen Rückzug.
+*Optionen:* (0) Nullvariante: Der Befehl bewegt nur Dragoon, Samurai und Beschwörer; wer flüchten oder nachsetzen will, sieht
+nichts. (A) Je Rotation ein eigener Eintrag: achtzehn Kopien derselben Regel, und jede neue Rotation vergisst sie. (B) Gebaut:
+eine Stelle in der Basis über die Bewegungsart. *Abwägung im Kampf:* (B) stärkt Flucht und Nachsetzen bei jedem Job. Schwäche:
+Der Befehl verbraucht Ladung und Schaden der Aktion, bei Onslaught auch 10 % der LP; er kommt von dir. Bedrohung: ein Sprung in
+die gegnerische Gruppe; den Weg wählst du, und „Check where movement actions land“ prüft den Ort. Es überwiegt (B).
+*Falsifikation:* (1) *Kein Defekt:* widerlegt, vierzehn dieser Aktionen rief keine PvP-Rotation auf. (2) *Option falsch, weil die
+Rotation das Ziel besser wählt:* Sie wählt nach LP, nicht nach Richtung, und sprang auch nach hinten. (3) *Ausgeliefert, und
+nichts ändert sich:* ohne Ziel vor dir, ohne Ladung, unter Bind bis Purify („PvP: Gemeinsame Aktionen“, *Purify*).
+
 ## PvP: Limit Break
 
 *Was gilt (A756):* In PvP ist der Limit Break persönlich: jeder Job hat einen eigenen, die Leiste füllt sich je Spieler

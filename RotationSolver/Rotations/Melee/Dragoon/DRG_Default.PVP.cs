@@ -63,26 +63,6 @@ public sealed class DRG_DefaultPvP : DragoonRotation
 
 		return base.AttackAbility(nextGCD, out action);
 	}
-
-	protected override bool MoveForwardAbility(IAction nextGCD, out IAction? action)
-	{
-		if (HighJumpPvP.CanUse(out action))
-		{
-			return true;
-		}
-
-		return base.MoveForwardAbility(nextGCD, out action);
-	}
-
-	protected override bool MoveBackAbility(IAction nextGCD, out IAction? action)
-	{
-		if (ElusiveJumpPvP.CanUse(out action))
-		{
-			return true;
-		}
-
-		return base.MoveBackAbility(nextGCD, out action);
-	}
 	#endregion
 
 	#region GCDs

@@ -41154,6 +41154,17 @@ ihre Einstellung „AoE Count“ (ab Werk 3) blieb ohne Wirkung.
   im selben Zug lief; die Stelle kam vor dem Commit nach.
 - *Prüfgrad:* Aktionsblatt, Code, Compile, Prüfskripte.
 
+Auf „Move Forward“ und „Move Back“ bewegte RSR in PvP nur Dragoon, Samurai und Beschwörer.
+- *Behoben:* Die Basis aller Rotationen (`PvPCommandedMove`) wählt die Bewegungsaktion nach ihrer Bewegungsart: vor bei
+  achtzehn Jobs, zurück bei Dragoon, Barde, Rotmagier, Schnitter (Regress) und Astrologe (Retrograde); Krieger und Ninja
+  dazu mit ihren springenden GCDs. Die Einzelfassungen der drei Jobs und eine wirkungslose der Viper sind entfernt.
+- *Ziel:* das angewählte, sonst das fernste im Kegel von „Movement target angle“. Vorher wählten High Jump, Hissatsu: Soten
+  und Crimson Cyclone wie ein Angriff, auch nach hinten.
+- *Dabei behoben:* Regress und Retrograde nahmen ihren Ort nur mit „Check where movement actions land“ vom Objekt.
+- *Vorhersage:* In einer PvP-Partie folgt auf „Move Forward“ mit Ziel vor dir die Aktion des Jobs aus der Liste in Konzept
+  25; widerlegt, wenn trotz Ladung und Ziel nichts geht oder der Sprung vom Blick weg führt.
+- *Prüfgrad:* Aktionsblatt, Wirktexte, Code, Compile, Prüfskripte; kein PvP-Mitschnitt.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

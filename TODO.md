@@ -31,13 +31,6 @@ Wirkung im Kampf).
 
 ## Defekte
 
-### Bewegungsbefehle in PvP: nur Beschwörer, Dragoon und Samurai bewegen · N
-
-Auf einen Vorwärts- oder Rückzugsbefehl in PvP bleibt jeder Job außer Beschwörer, Dragoon und Samurai stehen: Ihre
-Bewegungsaktionen liegen nicht in `MoveForwardAbility` oder `MoveBackAbility` der PvP-Rotationen, vierzehn davon wirkt
-RSR nie. Ort: `<JOB>_Default.PVP.cs`. Nächster Schritt: je Job die Bewegungsaktion im Loop verdrahten, mit den Grenzen
-aus Konzept 25 für Anstürme. Konzept 05, „Bewegungsfähigkeiten“, „In PvP“.
-
 ### Anzeige der gelernten Tabellen: Wirkender und Gebiet fehlen · N
 
 Die Reiter der Aktionsspeicher zeigen keinen Wirkenden und kein Gebiet, die Regel 10 und seine Prüffrage verlangen; er

@@ -111,17 +111,6 @@ public sealed class SAM_DefaultPvP : SamuraiRotation
 
 		return base.AttackAbility(nextGCD, out action);
 	}
-
-	[RotationDesc(ActionID.HissatsuSotenPvP)]
-	protected override bool MoveForwardAbility(IAction nextGCD, out IAction? action)
-	{
-		if (HissatsuSotenPvP.CanUse(out action))
-		{
-			return true;
-		}
-
-		return base.MoveForwardAbility(nextGCD, out action);
-	}
 	#endregion
 
 	#region GCDs
