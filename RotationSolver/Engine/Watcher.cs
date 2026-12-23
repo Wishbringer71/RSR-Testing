@@ -394,6 +394,7 @@ public static partial class Watcher
 					if (markedForPlayer || (!partyWide && OtherConfiguration.HostileCastingTank.Contains(marked.RowId)))
 					{
 						TankbusterForecast.RecordHitOnPlayer();
+						DataCenter.CheckUnnamedTankbuster(marked.Name.ExtractText());
 					}
 					HitSeries.RecordHit(marked.RowId, hitShare, UnmitigatedShare(hitShare, marked.RowId, playerObject, source),
 						DamagedPartyMembers(set) > 1);

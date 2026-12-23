@@ -138,6 +138,12 @@ internal static partial class DataCenter
 	/// </remarks>
 	internal static void UpdateTankbusterTargets()
 	{
+		// Named in the meantime: from here on the defence follows the mask, and a hit says nothing about the scene.
+		if (BMRTankbusterHitsPlayer != null)
+		{
+			_unnamedTankbusterLandsBy = 0;
+		}
+
 		lock (_tankbusterLock)
 		{
 			TankbusterTargetIds.Clear();
@@ -260,6 +266,122 @@ internal static partial class DataCenter
 
 			return tanks > 0 && named >= tanks;
 		}
+	}
+
+	private static readonly FrameCached<bool> _unnamedTankbusterIsForAnotherTank = new(FindUnnamedTankbusterForAnotherTank);
+
+	// Until when the tankbuster the rule gave to the other tank lands, on the stopwatch's clock; and the territory in
+	// which one so given hit the player after all.
+	private static long _unnamedTankbusterLandsBy;
+	private static uint _unnamedTankbusterMissedIn;
+
+	/// <summary>
+	/// Whether BossModReborn's imminent tankbuster, whose mask still belongs to an earlier event, is taken to be another
+	/// living tank's: a marker or known tankbuster cast is aimed at another member and none at the player or in reach of
+	/// him, or, without such a sign, no enemy attacks the player and one attacks the other tank (concept 13, "Unbekannte
+	/// Maske beim Tank", A1373). False again in a territory where one so taken hit him.
+	/// </summary>
+	private static bool UnnamedTankbusterIsForAnotherTank => _unnamedTankbusterIsForAnotherTank.Value;
+
+	private static bool FindUnnamedTankbusterForAnotherTank()
+	{
+		if (Player.Object is not { } player || !BMRTankbusterImminent || BMRTankbusterHitsPlayer != null
+			|| _unnamedTankbusterMissedIn == TerritoryID || !SceneNamesAnotherTank(player))
+		{
+			return false;
+		}
+
+		var now = System.Diagnostics.Stopwatch.GetTimestamp();
+		if (now > _unnamedTankbusterLandsBy)
+		{
+			DefenseTrace.Line($"unnamed tankbuster in {BMRNextTankbusterIn:F1} s taken for the other tank's");
+		}
+
+		_unnamedTankbusterLandsBy = now + (long)((BMRNextTankbusterIn + DefaultGCDTotal) * System.Diagnostics.Stopwatch.Frequency);
+		return true;
+	}
+
+	private static bool SceneNamesAnotherTank(IBattleChara player)
+	{
+		if (IsHostileCastingTankBusterAtMe)
+		{
+			return false;
+		}
+
+		var otherTank = false;
+		var aimedAtOther = false;
+		var party = PartyMembers;
+		for (var i = 0; i < party.Count; i++)
+		{
+			if (party[i] is not { IsDead: false } member || member.GameObjectId == player.GameObjectId)
+			{
+				continue;
+			}
+
+			otherTank |= member.IsJobCategory(JobRole.Tank);
+			lock (_tankbusterLock)
+			{
+				aimedAtOther |= TankbusterTargetIds.Contains(member.GameObjectId);
+			}
+
+			var casters = AreaCasters;
+			for (var c = 0; casters != null && c < casters.Count; c++)
+			{
+				if (IsKnownTankbusterCastAt(casters[c], member.GameObjectId))
+				{
+					if (CastReachesPlayer(casters[c]))
+					{
+						return false;
+					}
+
+					aimedAtOther = true;
+				}
+			}
+		}
+
+		return otherTank && (aimedAtOther || EnemiesAttackAnotherTankOnly(player.GameObjectId));
+	}
+
+	private static bool EnemiesAttackAnotherTankOnly(ulong playerId)
+	{
+		var attacked = false;
+		var hostiles = AllHostileTargets;
+		for (var i = 0; hostiles != null && i < hostiles.Count; i++)
+		{
+			if (hostiles[i] is not { IsDead: false } enemy || enemy.TargetObjectId == 0)
+			{
+				continue;
+			}
+
+			if (enemy.TargetObjectId == playerId)
+			{
+				return false;
+			}
+
+			for (var m = 0; !attacked && m < PartyMembers.Count; m++)
+			{
+				attacked = PartyMembers[m] is { IsDead: false } member && member.GameObjectId == enemy.TargetObjectId
+					&& member.IsJobCategory(JobRole.Tank);
+			}
+		}
+
+		return attacked;
+	}
+
+	/// <summary>
+	/// A tankbuster hit the player: one the rule had given to the other tank ends that reading for the territory.
+	/// Not when the mask named him in the meantime, which his defence then followed.
+	/// </summary>
+	internal static void CheckUnnamedTankbuster(string action)
+	{
+		if (System.Diagnostics.Stopwatch.GetTimestamp() > _unnamedTankbusterLandsBy)
+		{
+			return;
+		}
+
+		_unnamedTankbusterLandsBy = 0;
+		_unnamedTankbusterMissedIn = TerritoryID;
+		DefenseTrace.Line($"unnamed tankbuster taken for the other tank's hit you: {action}; an unnamed one counts as yours here from now on");
 	}
 
 	/// <summary>

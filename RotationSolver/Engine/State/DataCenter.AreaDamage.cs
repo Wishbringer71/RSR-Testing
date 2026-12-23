@@ -326,8 +326,8 @@ internal static partial class DataCenter
 	///
 	/// Sources: a tankbuster marker on the player or a listed tankbuster cast at him; for a tank also any
 	/// cast an enemy aims at him as its target, and the pull rule; and an announced BossModReborn tankbuster
-	/// when its mask names him. An unknown mask counts for a tank - the chance is not measured then, and
-	/// safety comes first - and for anyone else only with no living tank in the party (A220).
+	/// when its mask names him. An unknown mask counts for a tank unless the scene points to the other tank
+	/// (A1373), and for anyone else only with no living tank in the party (A220).
 	/// </remarks>
 	public static bool SingleHitReachesPlayer
 	{
@@ -1371,12 +1371,14 @@ internal static partial class DataCenter
 
 	/// <summary>
 	/// Whether BossModReborn's imminent tankbuster reaches the player: its mask when the prediction is the next hit
-	/// (<see cref="BMRTankbusterHitsPlayer"/>), otherwise for a tank, and for anyone else only when no tank is in the
+	/// (<see cref="BMRTankbusterHitsPlayer"/>), otherwise for a tank unless the scene points to the other tank
+	/// (<see cref="UnnamedTankbusterIsForAnotherTank"/>, A1373), and for anyone else only when no tank is in the
 	/// party (A220). <see cref="BMRTankbusterImminent"/> alone says that a tankbuster comes, not whom it hits: the
 	/// emergency HP potion read it so and a White Mage at 60 % drank for a tankbuster on the tank (A284).
 	/// </summary>
 	internal static bool BMRTankbusterReachesPlayer
-		=> BMRTankbusterImminent && (BMRTankbusterHitsPlayer ?? (Role == JobRole.Tank || PartyTank == null));
+		=> BMRTankbusterImminent && (BMRTankbusterHitsPlayer
+			?? (Role == JobRole.Tank ? !UnnamedTankbusterIsForAnotherTank : PartyTank == null));
 
 	/// <summary>
 	/// BMR predicts a tankbuster inside the user's single-target mitigation window, early enough for a press made now

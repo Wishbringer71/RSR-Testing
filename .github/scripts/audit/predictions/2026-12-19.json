@@ -405,6 +405,13 @@
   "match": "used (Intervention|Nascent Flash|The Blackest Night|Heart of Corundum|Heart of Stone|Aquaveil|Divine Benison|Exaltation|Celestial Intersection|Taurochole|Haima|Protraction|Excogitation) #"
  },
  {
+  "id": "unnamed-tankbuster-was-the-other-tanks",
+  "archive": "A1373",
+  "kind": "absent",
+  "situation": "unnamed tankbuster in [0-9.,]+ s taken for the other tank's",
+  "match": "unnamed tankbuster taken for the other tank's hit you"
+ },
+ {
   "id": "bell-follow-up-not-chosen",
   "archive": "A1207",
   "kind": "absent",

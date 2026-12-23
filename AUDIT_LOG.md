@@ -41379,6 +41379,15 @@ Geprüft, wer einem Damage Dealer der kritischen Klasse mit einem Einzelmittel h
 - *Messfehler:* Der erste Lauf fragte Status 2688 statt 2685 ab; verworfen und mit der Nummer aus dem Statusblatt wiederholt.
 - *Prüfgrad:* Code, Compile, Messung der Auslösung; der Einsatz im Spiel nicht beobachtet.
 
+Sagt BossModReborn einen Tankbuster dicht hinter einem Raidwide an, gehört die Maske zum Raidwide, und der Tank setzte Verdammnis und Schutzwall auch für den Treffer auf den anderen Tank ein.
+- *Häufigkeit:* zwölf Spuren, 569 Abwehrzeilen im Fenster, in 70 davon war die Maske unbekannt.
+- *Behoben:* Er zählt nicht als getroffen, wenn ein anderer lebender Tank in der Gruppe ist und Marker, Wirken oder das Angriffsziel der Gegner auf diesen zeigen. Nennt die Maske danach den Getroffenen, folgt die Abwehr ihr.
+- *Selbstprüfung:* Trifft ihn ein so zugeschriebener Tankbuster, gilt eine unbekannte Maske im selben Gebiet wieder als seine.
+- *Preis:* Ein Tankbuster auf den Zweiten der Feindesliste kann ihn einmal je Gebiet ohne die eigenen Mittel treffen.
+- *Unverändert:* der Schutz nach einer Wiederbelebung und die Abwehr ohne lebenden Heiler zählen den Treffer weiter als seinen.
+- *Prüfgrad:* Code, Compile, Auszählung; im Spiel nicht beobachtet.
+- *Vorhersage:* Auf „taken for the other tank's“ folgt keine Zeile „taken for the other tank's hit you“.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

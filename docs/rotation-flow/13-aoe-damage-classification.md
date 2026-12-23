@@ -178,7 +178,9 @@ Messung, ob ein Cast ihn erreichte (A205, A272). Sie bestimmen, wen ein Treffer 
   verworfen, seine Einzelabwehr trägt auch Intervention und Herz des Korunds auf das Ziel des Busters. (2) Jede
   Tankrotation fragt je Aktion selbst: verworfen, jede Selbstschutz-Aktion einzeln, und fremde Rotationen blieben offen.
   (3) Zentral in `BaseAction.CanUse`: gewählt, für alle Jobs. Option falsch? Hält für einen geteilten Tankbuster, den
-  die Maske nicht nennt: Dann fehlt sein Selbstschutz; beim Tank zählt die unbekannte Maske deshalb als Treffer.
+  die Maske nicht nennt: Dann fehlt sein Selbstschutz; beim Tank zählt die unbekannte Maske
+  deshalb nur dann nicht als Treffer, wenn die Lage auf den anderen Tank zeigt, und nach einem Fehlschlag wieder
+  (Punkt „Unbekannte Maske beim Tank“).
   Ausgeliefert, und nichts ändert sich? Eine Rotation, die Selbstschutz außerhalb der Abwehrpfade wirkt, und ein Befehl
   des Spielers bleiben ungeprüft, gewollt.
 - *Die Größenregel.* Nullvariante „drin oder nicht drin“: eine Reflexion auf eine Bagatelle, die beim nächsten großen
@@ -415,7 +417,7 @@ Corundum auf das Tankbuster-Ziel, Nascent Flash. Ein Befehl des Spielers (Makro 
   verbraucht. Ursache: Der Tankzweig von `ShouldAddDefenseSingle` öffnet die Einzelabwehr für jeden angekündigten
   Tankbuster und für jeden Cast eines Gegners auf sein eigenes Ziel, gleich wen er trifft. Der Pfad bleibt so offen
   (Punkt „Warum nicht die Flagge sperren“); gesperrt wird die Selbstschutz-Aktion: bei „hits you False" über die Maske,
-  bei „hits you unknown" nicht, weil eine unbekannte Maske beim Tank als Treffer zählt (Punkt „Einzelpfad“).
+  bei „hits you unknown" über die Lage (Punkt „Unbekannte Maske beim Tank“).
 - *Flächenpfad:* „erreicht ihn" ist `AreaHitReachesPlayer`. Die Rotationen fragen es nicht ein zweites Mal: Eine
   eigene Abfrage in `SAM_Reborn` und `SMN_Reborn` galt auch unter seinem Befehl und ließ Tengentsu, Third Eye und
   Radiant Aegis dort aus (entfernt, A271). Außerhalb des Abwehrpfads fragt `SMN_Reborn.RadiantAegisDueBeforeDemi`
@@ -424,14 +426,29 @@ Corundum auf das Tankbuster-Ziel, Nascent Flash. Ein Befehl des Spielers (Makro 
   Tankbuster auf ihn; beim Tank zusätzlich ein Cast, den ein Gegner auf den Spieler als sein Ziel wirkt, und die
   Pull-Regel (mindestens `AutoDefenseNumber` Gegner bis 3 y auf ihm, die ihn angreifen, Gesundheit unter
   `HealthForAutoDefense`); ein angekündigter BossModReborn-Tankbuster, wenn seine Maske ihn trifft. Ist die Maske
-  unbekannt, zählt sie beim Tank als Treffer, bei allen anderen nur ohne lebenden Tank (wie A220). Woran die Regel beim
-  Tank die Wahrscheinlichkeit misst, nennt sie nicht; der Anlass vom 30.09.2026 um 19:43:11 (Punkt „Anlass“, Buster auf
-  den anderen Tank, Maske unbekannt) ist genau dieser Fall, und Verdammnis und Schutzwall fehlen danach beim eigenen
-  Buster.
-  *Offen, mit Preis* (TODO, „Einzelabwehr des Tanks: unbekannte Maske zählt als Treffer“: Konstruktion: Treffer nur,
-  wenn er das Ziel des Wirkenden ist oder die höchste Feindschaft hält; Preis: ein Buster, der nicht das Ziel des Bosses
-  trifft, bleibt ohne Einzelabwehr). Beim Nicht-Tank zusätzlich ein gemessener Zauber, den ein Gegner gezielt auf ihn
+  unbekannt, entscheidet beim Tank die Lage (nächster Punkt), bei allen anderen zählt sie nur ohne lebenden Tank (A220).
+  Beim Nicht-Tank zusätzlich ein gemessener Zauber, den ein Gegner gezielt auf ihn
   wirkt und der Minderung lohnt (A540, Absatz „Auf einen Nicht-Tank gezielt").
+- *Unbekannte Maske beim Tank* (A1373): Die Maske beschreibt das nächste Ereignis. Kommt kurz vor dem Tankbuster ein
+  Raidwide, gehört sie zu ihm, und wen der Tankbuster trifft, bleibt offen, bis der Raidwide gelandet ist. Zwölf Spuren:
+  Im Fenster der Einzelabwehr war sie in 70 von 569 Zeilen unbekannt. Er zählt dann als nicht getroffen, wenn ein anderer
+  lebender Tank in der Gruppe ist und die Lage auf diesen zeigt; sonst gilt der Treffer als seiner:
+  1. Ein Tankbuster-Marker oder ein bekannter Tankbuster zielt auf ein anderes Mitglied, keiner auf ihn, und die Form
+     keines solchen Wirkens erreicht ihn.
+  2. Ohne solches Zeichen: Kein Gegner greift ihn an, und einer greift den anderen Tank an.
+  - *Im Kampf:* Der Boss schlägt auf den anderen Tank, Raidwide in 2,6 s, Tankbuster in 2,9 s. Verdammnis und Schutzwall
+    bleiben für seinen eigenen Tankbuster. Landet der Raidwide, nennt die Maske den Getroffenen, und die Abwehr folgt ihr.
+  - *Selbstprüfung:* Trifft ihn ein Tankbuster, während die Regel ihn dem anderen Tank zuschrieb, gilt eine unbekannte
+    Maske im selben Gebiet wieder als Treffer. Die Spur nennt Zuschreibung und Fehlschlag.
+  - *Preis:* Ein Tankbuster auf den Zweiten der Feindesliste oder ein geteilter ohne Wirken, dicht hinter einem Raidwide,
+    trifft ihn einmal je Gebiet ohne die eigenen Mittel, wenn nach dem Raidwide kein Einschub mehr bleibt.
+  - *Optionen:* (0) unbekannt zählt immer: verbraucht 120 s und 90 s für einen fremden Treffer. (A) nur das angegriffene
+    Ziel: übersieht den Marker auf ihm. (B) Marker, Wirken, dann Angriffsziel, mit Selbstprüfung: gewählt.
+  - *Falsifikation:* *Kein Defekt?* Widerlegt durch den Anlass um 19:43:11. *Option falsch?* Für den Zweiten der
+    Feindesliste ja, einmal, siehe Preis. *Ausgeliefert, und nichts ändert sich?* Allein als Tank und außerhalb des
+    Fensters, gewollt.
+  - *Ausgenommen:* der Schutz nach einer Wiederbelebung und die Abwehr ohne lebenden Heiler. Dort ist die vorsichtige Seite,
+    den Treffer als seinen zu zählen.
 - *Warum nicht die Flagge sperren:* Die Einzelabwehr eines Tanks trägt auch die Hilfe am anderen Tank — Intervention,
   Urflackern, The Blackest Night und Herz des Korunds auf das Ziel eines Tankbusters (Konzept 09,
   „Hilfe für das Ziel eines Tankbusters", A328), Reflexion auf den Gegner. Eine Sperre der Flagge nähme diese Hilfe mit;

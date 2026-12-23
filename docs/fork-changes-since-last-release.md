@@ -176,6 +176,7 @@ two misses in a row.
 - **Tanks: a member about to fall gets your protection when your invulnerability can take the tankbuster instead.** Against a measured tankbuster you kept Heart of Corundum, Nascent Flash or Intervention for yourself unless the other one was a healer or tank. Now a damage dealer gets it too, and your invulnerability covers you. The Warrior's Shake It Off likewise goes for a raidwide that kills even one member. Living Dead does not count for this.
 - **Tanks: a Dark Knight co-tank under an emergency Living Dead is relieved of the enemy.** "Take the enemy from a co-tank in danger" left it on him, so the next hit sent him into Walking Dead, which kills without a full heal. With a tankbuster aimed at him the enemy stays.
 - **Tanks: a co-tank is relieved before the first tankbuster and before a harder one.** "Take the enemy from a co-tank in danger" only reckoned with the last tankbuster seen in the fight. It now uses the hardest one learned from that enemy and acts two GCDs before its cast, so healing gets its chance first.
+- **Tanks keep their cooldowns when a tankbuster is the other tank's.** When BossModReborn announces a tankbuster right behind a raidwide, it cannot say yet whom it hits. RSR now reads markers, casts and whom the boss attacks before it spends Rampart or the big mitigation. If such a hit lands on you after all, RSR counts unnamed tankbusters as yours again in that duty.
 
 ## Beastmaster (The Masked Crucible)
 

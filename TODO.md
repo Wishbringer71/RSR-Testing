@@ -645,14 +645,6 @@ Rollenerkennung der Gruppenmitglieder; Näherung „kein lebender Tank“ in `Si
 Code und an FFXIVClientStructs (`InfoProxyPartyMember`) prüfen. Konzept 13,
 „Tankbuster und die Einzelabwehr der Schadensausteiler“.
 
-### Einzelabwehr des Tanks: unbekannte Maske zählt als Treffer · N
-
-Ein angekündigter Tankbuster auf den anderen Tank, dessen Maske BossModReborn nicht nennt, verbraucht beim Tank
-Verdammnis und Schutzwall, die danach beim eigenen Buster fehlen.
-Ort: `SingleHitReachesPlayer`, Tankzweig von `ShouldAddDefenseSingle`.
-Nächster Schritt: Treffer nur als Ziel des Wirkenden oder mit höchster Feindschaft; dann Code.
-Konzept 13, „Wen ein gelisteter Flächencast erreicht“.
-
 ### Blickrichtung beim Ablauf: No-Casting-Fall (b) und Zwangsmarsch-Halten abgleichen · N
 
 Unter Glossomorph, Flesh Forward und Back und Directed Grotesquerie geht die Wirkung beim Ablauf in die Blickrichtung
