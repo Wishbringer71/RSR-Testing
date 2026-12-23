@@ -4114,6 +4114,16 @@
    "status": "exception",
    "loop": "A1354",
    "reason": "The German sheet's number for a noun's gender (0 masculine, 1 feminine, 2 neuter), an identifier, not a size; checked on nine names with their gender (2 for 'kämpferisch[a] System', xivapi v2, 23.12.2026)."
+  },
+  {
+   "file": "RotationSolver/Engine/State/DataCenter.TankProtection.cs",
+   "code": "var named = System.Numerics.BitOperations.PopCount(BMRNextDamagePlayers & 0xFE);",
+   "values": [
+    "0xFE"
+   ],
+   "status": "exception",
+   "loop": "A1357",
+   "reason": "Bits 1 to 7 of BossModReborn's party mask: its PartyState fixes slot 0 for the player and a party of eight (MaxPartySize = 8); a contract of its interface, not a figure of the game."
   }
  ]
 }

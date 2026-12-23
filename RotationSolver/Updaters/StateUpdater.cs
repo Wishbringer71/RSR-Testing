@@ -274,7 +274,7 @@ internal static partial class StateUpdater
 				return true;
 			}
 
-			// A BossModReborn prediction stays open even beside a covered cast: it does not say whom it hits,
+			// A BossModReborn prediction stays open even beside a covered cast: it need not say which tank it hits,
 			// and a second tankbuster on the co-tank looks the same (review of A260).
 			if (DataCenter.BMRTankbusterImminent)
 			{

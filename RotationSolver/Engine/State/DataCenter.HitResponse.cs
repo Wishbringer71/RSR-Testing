@@ -576,7 +576,8 @@ internal static partial class DataCenter
 		if (BMRNextTankbusterIn is > 0f and < float.MaxValue)
 		{
 			parts.Add($"BMR tankbuster in {BMRNextTankbusterIn:F1} s (window {Service.Config.BMRTankbusterMitWindow:F1}), party tank {PartyTank?.Name.TextValue ?? "none"}"
-				+ $", hits you {BMRTankbusterHitsPlayer?.ToString() ?? "unknown"}");
+				+ $", hits you {BMRTankbusterHitsPlayer?.ToString() ?? "unknown"}"
+				+ (BMRTankbusterNamesEveryOtherTank ? ", names every other tank" : string.Empty));
 		}
 
 		if (IsTankbusterVfxOnPlayer())

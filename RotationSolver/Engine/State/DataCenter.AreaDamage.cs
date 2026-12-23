@@ -1353,8 +1353,7 @@ internal static partial class DataCenter
 	/// Bit 0, and that position is fixed rather than a guess: BossModReborn's <c>PartyState</c>
 	/// declares <c>PlayerSlot = 0</c>, so the player is always the first slot of its party list and
 	/// does not move with party order. The remaining bits - 1..7 party, 8..23 alliance, 24..63 other
-	/// allies - would need a mapping from BossMod's slot order to this tree's party list, which is
-	/// another unverified contract across the IPC boundary and is deliberately not made.
+	/// allies - say how many are hit, not who: a slot is kept until its member leaves and then filled anew.
 	/// </remarks>
 	public static bool BMRNextDamageHitsPlayer { get; set; }
 

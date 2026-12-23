@@ -398,6 +398,13 @@
   "match": "did nothing to the cast of"
  },
  {
+  "id": "bmr-names-other-tank-gets-help",
+  "archive": "A1357",
+  "kind": "present",
+  "situation": "names every other tank",
+  "match": "used (Intervention|Nascent Flash|The Blackest Night|Heart of Corundum|Heart of Stone|Aquaveil|Divine Benison|Exaltation|Celestial Intersection|Taurochole|Haima|Protraction|Excogitation) #"
+ },
+ {
   "id": "bell-follow-up-not-chosen",
   "archive": "A1207",
   "kind": "absent",

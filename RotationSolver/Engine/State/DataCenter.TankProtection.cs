@@ -177,7 +177,7 @@ internal static partial class DataCenter
 	/// <summary>
 	/// Whether a known tankbuster is aimed at <paramref name="member"/>: a tankbuster marker on him
 	/// (<see cref="TankbusterTargetIds"/>), or an enemy casting at him an action on the tankbuster list or one the
-	/// tankbuster table has measured; for the player also a BossModReborn tankbuster whose mask names him.
+	/// tankbuster table has measured; or a BossModReborn tankbuster that names him (<see cref="BMRTankbusterNames"/>).
 	/// </summary>
 	/// <remarks>
 	/// Recognition: whom the tankbuster is aimed at, decided by no option and no threshold. A targeted cast keeps
@@ -187,8 +187,6 @@ internal static partial class DataCenter
 	/// single-target defence - an enemy casting at the one it attacks: it matches every uninterruptible trash cast at
 	/// the tank holding a pull, harmless for his free mitigation, wrong for help that costs MP or gauge (C10,
 	/// <c>CustomRotation.TankbusterOnMe</c>). A measured tankbuster is known from its second cast on.
-	/// BossModReborn's mask is read for the player only: bit 0 is fixed to him, the other bits would need a mapping of
-	/// its party slots to this tree's list, an unverified contract (<see cref="BMRNextDamageHitsPlayer"/>).
 	/// </remarks>
 	internal static bool IsTankbusterAimedAt(IBattleChara member)
 	{
@@ -218,13 +216,56 @@ internal static partial class DataCenter
 			}
 		}
 
-		return Player.Object is { } player && player.GameObjectId == id && BMRTankbusterHitsPlayer == true;
+		return BMRTankbusterNames(member);
+	}
+
+	/// <summary>
+	/// Whether BossModReborn's imminent tankbuster names <paramref name="member"/> (concept 09, "Wen eine Vorhersage außer
+	/// dir nennt", A1357): the player by bit 0 of its mask, another living tank of the party once <see
+	/// cref="BMRTankbusterNamesEveryOtherTank"/>.
+	/// </summary>
+	private static bool BMRTankbusterNames(IBattleChara member)
+	{
+		return Player.Object is { } player && player.GameObjectId == member.GameObjectId
+			? BMRTankbusterHitsPlayer == true
+			: BMRTankbusterNamesEveryOtherTank && !member.IsDead && member.IsJobCategory(JobRole.Tank);
+	}
+
+	/// <summary>
+	/// Whether BossModReborn's imminent tankbuster names at least as many party members beside the player as the party has
+	/// other living tanks. A tankbuster is for the tanks, so those it names are they. Which of its slots holds whom is not
+	/// asked: a slot is kept until its member leaves and then filled anew, so the order cannot be told from here.
+	/// </summary>
+	private static bool BMRTankbusterNamesEveryOtherTank
+	{
+		get
+		{
+			if (BMRTankbusterHitsPlayer == null)
+			{
+				return false;
+			}
+
+			// Bits 1 to 7 are the party beside the player; from 8 on come other alliances and friendly figures.
+			var named = System.Numerics.BitOperations.PopCount(BMRNextDamagePlayers & 0xFE);
+			var tanks = 0;
+			var playerId = Player.Object?.GameObjectId ?? 0;
+			var party = PartyMembers;
+			for (var i = 0; i < party.Count; i++)
+			{
+				if (party[i] is { IsDead: false } member && member.GameObjectId != playerId && member.IsJobCategory(JobRole.Tank))
+				{
+					tanks++;
+				}
+			}
+
+			return tanks > 0 && named >= tanks;
+		}
 	}
 
 	/// <summary>
 	/// Whether every tankbuster aimed at <paramref name="member"/> lands while he stands under Hallowed Ground or
-	/// Superbolide: each is a cast whose hit is timed, and the invulnerability lasts past it. False with a marker or a
-	/// BossModReborn prediction on him - neither states a landing time here -, and when nothing is aimed at him.
+	/// Superbolide: each has a hit that is timed, a cast or a BossModReborn prediction, and the invulnerability lasts past
+	/// it. False with a marker on him, which states no landing time, and when nothing is aimed at him.
 	/// </summary>
 	/// <remarks>
 	/// For the decision under "hold mitigation under invulnerability" (a tank the hit cannot touch gets nothing from a
@@ -247,12 +288,12 @@ internal static partial class DataCenter
 			}
 		}
 
-		if (Player.Object is { } player && player.GameObjectId == id && BMRTankbusterHitsPlayer == true)
+		var latest = LastTankbusterCastLandsWithin(id, false);
+		if (BMRTankbusterNames(member))
 		{
-			return false;
+			latest = Math.Max(latest, BMRNextTankbusterIn + DefaultGCDTotal);
 		}
 
-		var latest = LastTankbusterCastLandsWithin(id, false);
 		return latest >= 0f && member.ImperviousThrough(latest);
 	}
 
@@ -355,7 +396,8 @@ internal static partial class DataCenter
 			}
 		}
 
-		return Math.Max(0f, LastTankbusterCastLandsWithin(id, true));
+		var predicted = BMRTankbusterNames(member) ? BMRNextTankbusterIn + DefaultGCDTotal : 0f;
+		return Math.Max(predicted, LastTankbusterCastLandsWithin(id, true));
 	}
 
 	// The one tankbuster aimed at this member, cast at him or by his marker, or the hit learned after the marker; false

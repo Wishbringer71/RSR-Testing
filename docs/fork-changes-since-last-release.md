@@ -162,6 +162,7 @@ two misses in a row.
   your line. Your short mitigation still goes at once. In the model the tank dies about a fifth to a quarter less often
   when a pull presses the healer; the healer casts 1 to 3 % more heals. The settings are now called "Hold mitigation in a
   pull until your health needs it" and "Health your mitigation waits for"; your values stay.
+- **A tankbuster only BossModReborn announces now gets the other tank your help.** Intervention, Nascent Flash, The Blackest Night and Heart of Corundum went to the co-tank only for a marker on him or a cast RSR knew. When BossModReborn's prediction names as many party members besides you as there are other living tanks, the help goes to them. A tank who stands under Hallowed Ground or Superbolide past the predicted hit gets none.
 
 ## Beastmaster (The Masked Crucible)
 

@@ -41253,6 +41253,19 @@ immun.
 - *Prüfgrad:* Wirktexte, Blatt, Code, Compile, Prüfskripte; im Spiel nicht beobachtet. Die Zeile „stop a cast -> …“ im `DefenseTrace.log`
   nennt jeden Stopp.
 
+Sagte nur BossModReborn einen Tankbuster auf den anderen Tank an, bekam er von einem Tank keine Hilfe: Die Erkennung las aus der Maske nur
+den eigenen Platz.
+- *Geklärt am Quelltext* (BossModReborn e5bdd0b6d): Die Plätze 1 bis 7 lassen sich keinem Mitglied zuordnen, weil ein Platz bis zum Weggang
+  bleibt und dann neu vergeben wird.
+- *Gebaut:* Die Regel braucht den Platz nicht. Nennt die Maske mindestens so viele Mitglieder außer ihm, wie die Gruppe andere lebende Tanks
+  hat, zielt der Tankbuster auf diese (`BMRTankbusterNames`). Tanks und Heiler lesen es über dieselbe Erkennung.
+- *Dazu:* Eine Vorhersage nennt ihren Zeitpunkt; ein Mitglied, das bis dahin unter Heiligem Boden oder Meteoritenfall steht, bekommt keine
+  Hilfe mehr, wie bei einem Wirken.
+- *Berichtigt:* Das TODO nannte auch die Heiler. Deren Einzelabwehr öffnet bei jeder Vorhersage und geht an den, den der Boss angreift; neu ist
+  für sie nur die Wahl zwischen zwei genannten Tanks.
+- *Prüfgrad:* Code, Quelltext, Compile, Prüfskripte; im Spiel nicht beobachtet.
+- *Vorhersage:* `bmr-names-other-tank-gets-help`.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

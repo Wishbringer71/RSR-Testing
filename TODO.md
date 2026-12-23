@@ -58,15 +58,6 @@ Ort: `StatusHelper.PlayerAbilitiesLocked`, Tankbuster-Plan.
 Nächster Schritt: am Code klären, welche Restzeit der Plan liest, und beide Konzepte auf den geltenden Stand bringen.
 Konzept 09, „Spielerweite Sperre und Frist“; Konzept 03, „Status, die die eigenen Aktionen sperren“.
 
-### Hilfe für das Ziel eines Tankbusters: Maske der Vorhersage nur für dich gelesen · N
-
-Sagt nur BossModReborn einen Tankbuster auf den anderen Tank voraus, bekommt er keine Hilfe der Tanks und keine
-Einzelabwehr der Heiler: Die Erkennung liest aus der Maske nur deinen Platz.
-Ort: `DataCenter.IsTankbusterAimedAt`, Maske des ersten Eintrags.
-Nächster Schritt: am Code und an BossModReborns `PartyState` klären, ob die Plätze 1 bis 7 den Mitgliedern zuzuordnen
-sind; dann die Hilfe auf das genannte Mitglied.
-Konzept 09, „Hilfe für das Ziel eines Tankbusters“.
-
 ### Konzept 20, D3: „steht im Code“ lässt die Richtung der Prüfung offen
 
 Die Beschreibung von D3 („Jeder zitierte englische Text ab drei Wörtern steht im Code“) liest sich, als verlange D3
