@@ -36,7 +36,7 @@ public sealed partial class SGE_Reborn : SageRotation
 	[RotationConfig(CombatType.PvE, Name = "Use GCDs to heal. (Ignored if you are the only healer in party, or while a party member is about to fall)",
 		Tooltip = "In a fight: on, your GCD heals follow the healing thresholds. Off, they are left to a living "
 			+ "second healer while you deal damage.\nA member about to fall still gets your GCD heal either way.")]
-	public bool GCDHeal { get; set; } = false;
+	public bool GCDHeal { get; set; } = true;
 
 	[RotationConfig(CombatType.PvE, Name = "Enable Swiftcast Restriction Logic to attempt to prevent actions other than Raise when you have swiftcast")]
 	public bool SwiftLogic { get; set; } = true;

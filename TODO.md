@@ -108,13 +108,6 @@ Krieger zwischen Stufe 72 und 79 den sicher kritischen Direkttreffer von Chaotic
 Konzept 02, „Identisch in allen vier“ (Tanks), Punkt 3, und „Ausgaben in der Fläche erst, wo sie mindestens so viel
 bringen“.
 
-### Weiser: „Use GCDs to heal“ ab Werk aus · N
-
-Beim Weisen steht der Schalter ab Werk aus; neben einem lebenden zweiten Heiler heilt er per GCD dann nur ein Mitglied
-in der kritischen Klasse. Beim Astrologen wurde dieselbe Voreinstellung umgestellt, weil ihr Grund das Verhalten eines
-anderen Spielers war (A433); für den Weisen nennt kein Eintrag einen Grund. Nächster Schritt: Loop nach der Regel zu
-Voreinstellungen (Konzept 18), Herkunft der Voreinstellung messen. Konzept 18, „Sachstand“.
-
 ### Weiser: Kardion bei Aggro auf einem Nicht-Tank · N
 
 Kardion folgt der Aggro nur unter Tanks. Lebt ein Tank, und die Gegner zielen auf einen Heiler oder Schadensausteiler,

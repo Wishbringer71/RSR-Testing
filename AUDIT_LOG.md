@@ -41295,6 +41295,14 @@ Die zwei Lesarten eines Sperrstatus ohne Restzeit sind kein Widerspruch.
 - *Belege in zwölf Spuren:* einmal ein Status ohne Ende (Außer Gefecht, 1284, 09.12.2026), kein Tankbuster dabei.
 - Kein Code geändert; Konzepte 03 und 09 tragen den Grund. *Prüfgrad:* Code gelesen, Spuren durchsucht.
 
+- *Herkunft:* Die Option des Weisen steht seit Upstreams erster Fassung (141f9b27a, 23.11.2024, und davor) auf aus, ohne genannten Grund; A433 ließ sie stehen,
+  weil „Heal over time against an enemy's damage over time“ sie beim Weisen nicht liest – das beantwortet nur jene Regel, nicht die Voreinstellung.
+- *Im Kampf:* Aus wartete ein Mitglied unter den Heilschwellen neben einem zweiten Heiler auf einen GCD des Weisen, bis es in der kritischen Klasse stand.
+- *Umgesetzt:* ab Werk an, wie bei den drei anderen Heilern. Preis: Je solchem GCD fehlt eine Dosis; heilt der andere zugleich, wird überheilt.
+- *Falsifikation:* Kein Defekt – der andere heilt ja; sein Verhalten trägt keinen Grund. Option falsch – der Weise heilt vor allem mit
+  Fähigkeiten; die gehen weiter zuerst. Nichts ändert sich – wer die Option selbst gestellt hat, behält seinen Wert.
+- *Prüfgrad:* Code und Heilmodell (Konzept 18), Compile; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

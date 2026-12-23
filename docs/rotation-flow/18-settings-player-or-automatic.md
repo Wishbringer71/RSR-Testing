@@ -16,10 +16,13 @@ sind, die durch routinen und ingame auswertungen besser geregelt werden können.
   Gruppendurchschnitt und die Füllheilung („Heilung").
 - **„Use GCDs to heal" weicht der Gefahr.** Aus, überlässt die Einstellung GCD-Heilungen dem anderen Heiler (bei
   Paladin, Rotmagier und Beschwörer den Heilern), außer ein Mitglied steht in der kritischen Klasse
-  („Rotationseinstellungen"; A360). Ab Werk aus hat sie unter den Heilern nur der Weise; beim Astrologen ist sie ab Werk
-  an, weil „Heal over time against an enemy's damage over time" sie mitliest und sonst neben einem zweiten Heiler nie
-  griffe (seine Präzisierung, 28.10.2026; A433). Der Weise hat keinen GCD-HoT; jene Regel liest den Schalter bei ihm
-  nicht.
+  („Rotationseinstellungen"; A360). Unter den Heilern ist sie ab Werk überall an. Ihr
+  einziger Grund, aus zu sein – der andere Heiler heilt schon –, ist das Verhalten eines anderen Spielers und trägt keine
+  Voreinstellung. Aus wartet ein Mitglied unter den Heilschwellen neben einem zweiten Heiler, bis es in der kritischen Klasse steht;
+  im Heilmodell sterben umso mehr, je später geheilt wird („Heilung“). An kostet je solchem GCD einen Schadenszauber und überheilt, wo der andere
+  zugleich heilt. Beim Astrologen hängt außerdem „Heal over time against an enemy's damage over time" daran (seine Präzisierung,
+  28.10.2026; A433). Upstream liefert den Weisen ohne genannten Grund mit „aus“ (A1361). Seine Fähigkeiten
+  (Addersgall, Physis, Kerachole) gehen weiter vor den GCD-Heilungen, deren Schwellen tiefer liegen.
 - **Die Heilschwellen bleiben Einstellungen – gegen Messregeln geprüft, keine ersetzt** (seine Frage vom 31.10.2026;
   „Heilung"; A470). Was das Spiel messen lässt, urteilt schon zur Laufzeit; was bleibt, ist sein Puffer gegen
   Schaden ohne Vorwarnung. Jede gemessene Ersatzregel kostet in einer Lage Leben oder erzwingt eine höhere Sicherheit,

@@ -75,10 +75,9 @@ Zu den Zeilen:
 - *Untergrenze der Pflege:* Die Pflege fällt nur, solange der Tank über der Schwelle steht; darunter geht eine Heilung
   vor. Weißmagier 30 %, Astrologe 40 %. Der Weise hat keine Untergrenze (Grund: „Eine Regel für alle Heiler“, Zeile
   „Weiser“).
-- *`GCDHeal` ab Werk:* Gründe je Heiler: Konzept 18, „Sachstand“ („Use GCDs to heal" weicht der Gefahr). Mit dem
-  Schalter aus heilt der Weise neben einem lebenden zweiten Heiler per GCD nur ein Mitglied in der kritischen Klasse
-  („Identisch in allen vier“, Punkt 4); warum er dort ab Werk aus steht, begründet kein Archiveintrag – offen (TODO,
-  „Weiser: „Use GCDs to heal“ ab Werk aus“).
+- *`GCDHeal` ab Werk:* Gründe je Heiler: Konzept 18, „Sachstand“ („Use GCDs to heal" weicht der Gefahr). Er steht
+  bei allen vier an; aus heilt ein Heiler neben einem lebenden zweiten per GCD nur ein Mitglied in der kritischen Klasse
+  („Identisch in allen vier“, Punkt 4).
 
 ### Pflege auf dem Tank im Pull
 

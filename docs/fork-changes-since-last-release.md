@@ -88,6 +88,7 @@ is in his reach, he can act, no downtime is announced and a healer stands ready.
 recorded cases his own attacks brought most of the healing Walking Dead asks for.
 - Scholar: with Recitation up, Excogitation now heals a member at half HP or below instead of Lustrate - free and a sure
   critical, where Lustrate spent an Aetherflow.
+- **Sage: "Use GCDs to heal" is on by default**, as on the other three healers. Off, a member below your healing thresholds waited beside a second healer until they were about to fall. A value you set yourself stays.
 
 ## White Mage
 
