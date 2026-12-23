@@ -562,15 +562,6 @@ Ort: Flächenanzeige, Sperrliste der Projection.
 Nächster Schritt: diese Kegel wie die falschen Ringe in Splatoons Sperrliste eintragen; dann Code.
 Konzept 13, „Flächenanzeige: eine richtige Anzeige je Wirken (Spiel, BossMod, Splatoon, RSR)“.
 
-### Flächentabelle: Güte des gelernten Anteils innerhalb einer Version ungeprüft · N
-
-Ein Anteil, den eine Barriere zu niedrig hielt, lässt Minderung aus, bis ein härterer Treffer ihn hebt; einer, den ein
-Fehlschlag zu hoch setzte, zieht Minderung, die der Treffer nicht braucht, bis die Revision ihn senkt.
-Ort: Messung der Flächentabelle beim nächsten Einschlag derselben Aktion.
-Nächster Schritt: gespeicherten Anteil gegen den beobachteten halten und den Fehler selbst herausrechnen, mit den
-Schranken der Senkregeln; dann Code.
-Konzept 13, „Was der gemessene Anteil im Kampf trägt“.
-
 ### Rotmagier: Manaleiter vor Embolden ohne Herleitung · N
 
 Die Schwellen 60, 70, 90 und ihre Grenzen 80, 40, 15 s sind feste Werte; ändern sich GCD, Embolden oder Kosten, wartet

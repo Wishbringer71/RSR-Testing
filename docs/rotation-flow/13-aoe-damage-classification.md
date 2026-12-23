@@ -1935,24 +1935,21 @@ Tabelle mit genau der Alterung, die dieses Projekt sonst vermeidet – braucht e
 Notfall-Vollheilung fragt je Mitglied, ob der Einschlag **dieses** Mitglied nach seinem gemessenen Anteil unter die
 kritische Linie bringt, statt über `IsHostileCastingAOE` eine Antwort für die ganze Gruppe zu lesen.
 
-**Innerhalb einer Spielversion prüft niemand, ob der abgelegte Anteil zutrifft.** Der Anteil ist eine Vorhersage:
-„so hart schlägt diese Aktion beim nächsten Mal“. Die Höchstwert-Fortschreibung korrigiert sie nur nach oben; über
-Versionen senkt die Revision (Abschnitt „Gelernte Tabellen über Spielversionen: Revision, Absicherung, Anzeige“, Regeln
-5 und 5b, für Einträge der alten Datei der gleichbleibende Abfall). Eine bezifferte Minderung rechnet die Messung heraus
-(A441), eine Barriere oder eine unbezifferte Minderung nicht. Folge im Kampf: Ein Anteil, den eine Barriere oder eine
-unbezifferte Minderung zu niedrig hielt, bleibt zu niedrig, bis ein Treffer unter weniger davon ihn anhebt, und bis
-dahin lässt die Größenregel die Minderung aus, die der Treffer braucht; ein Anteil, den ein Fehlschlag oder ein
-gestärkter Wirkender zu hoch setzte, bleibt in dieser Version zu hoch und danach, bis die Revision ihn senkt, weil die
-übernommene Schicht schützend weiter gilt (Regel 4), und er zieht Minderung, die der Treffer nicht braucht. Konstruktion
-nach dem Vorbild der Restzeitschätzung in `08-mitigation-synergy.md` (`ScoreTtkForecast` hält jede Vorhersage gegen den
-tatsächlichen Verlauf, `GetCorrectedTTK` teilt den Fehler heraus): beim nächsten Einschlag derselben Aktion den
-gespeicherten Anteil gegen den beobachteten halten und den Fehler selbst herausrechnen, nicht anzeigen und auf eine
-Auswertung warten. Zulässig ist nur, was sich selbst nachsteuert (seine Vorgabe: Eine Sonde, deren Auswertung über das
-Modell läuft, kostet je Messwert einen Kampf, einen Bericht und eine Runde). *Offen, mit Preis* (TODO,
-„Flächentabelle: Güte des gelernten Anteils innerhalb einer Version ungeprüft“): Preis der Konstruktion: Ein
-Herausrechnen nach unten senkt einen Anteil innerhalb einer Version und braucht deshalb dieselben Schranken wie die
-Senkregeln der Revision (Regeln 5 und 5b), sonst senkt ein Stack, den einmal mehr Mitglieder teilten, den Wert, den
-seine harte Variante braucht.
+**Innerhalb einer Spielversion steigt der abgelegte Anteil nur, und das bleibt so** (A1404). Der Anteil ist eine Vorhersage:
+„so hart schlägt diese Aktion höchstens zu“. Über Versionen senkt ihn die Revision (Abschnitt „Gelernte Tabellen über
+Spielversionen: Revision, Absicherung, Anzeige“, Regeln 5 und 5b, für Einträge der alten Datei der gleichbleibende Abfall).
+- *Zu niedrig* wird er kaum noch gemessen: Die bezifferte Minderung rechnet die Messung heraus (A441, A1393), und was eine
+  Barriere schluckte, zählt mit (A1281). Bleibt eine Minderung, deren Wirkung kein Text beziffert; dann hebt ihn der nächste
+  Treffer unter weniger davon, und bis dahin kann die Größenregel eine Minderung auslassen, die er braucht.
+- *Zu hoch* setzt ihn eine harte Variante: ein Stack mit wenigen Teilenden, eine Serie mehrerer Wirkender, ein Stand nahe an
+  der Mitte. Gezählt in 30 Mitschnitten bis 22.12.2026, Anteile wie angekommen: Von 85 gelisteten Aktionen mit mindestens
+  vier Landungen auf zwei oder mehr Mitglieder erreichten sieben wenigstens einmal 25 % und lagen im Mittel darunter; 161
+  ihrer 190 Landungen waren kleiner, 139 davon bei Ersticken des Fleisches und Meteoreinschlag. Dort fällt eine Minderung, die der
+  einzelne Treffer nicht gebraucht hätte. Die harte Variante derselben Aktion nahm bis zu 99 % (Schlangenpeitsche).
+- *Verworfen:* den Fehler innerhalb der Version herauszurechnen, wie es die Restzeitschätzung tut (`ScoreTtkForecast`). Eine
+  Restzeit streut um einen wahren Wert; hier sind weicher und harter Treffer beide wahr, und der Cast sagt nicht, welcher
+  kommt. Ein gesenkter Wert ließe die Minderung vor dem harten aus – ein Toter gegen eine gesparte Abklingzeit.
+- *Falsifikation:* „Kein Defekt“ hält: Der Preis ist beziffert und liegt auf der sicheren Seite.
 
 **Rückstoß- und Stoppliste: kein Anteil nötig.** `HostileCastingKnockback` und `HostileCastingStop` haben dieselbe
 Struktur wie die Flächenliste, aber keinen eigenen Speicher und keine Rechnung, und sie brauchen keine (A340): Die

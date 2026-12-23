@@ -41728,6 +41728,21 @@ Schadenstabellen“, *Schädliche Casts*, und Tabelle der Annahmen.
 
 **Prüfgrad:** Auszählung der Mitschnitte.
 
+**Anlass:** TODO „Flächentabelle: Güte des gelernten Anteils innerhalb einer Version ungeprüft“.
+
+**Befund:** kein Defekt mehr. Zu niedrig: Barriere und bezifferte Minderung zählt die Messung seit A1281 und A1393 heraus;
+das Konzept nannte die Barriere noch als Ursache und war veraltet. Zu hoch: die sichere Seite, Preis beziffert.
+
+**Messung:** 30 Mitschnitte bis 22.12.2026, Landungen gelisteter Casts auf mindestens zwei Mitglieder, Anteil wie angekommen
+(nicht auf ungemindert umgerechnet, also eher zu klein): 276 Aktionen, 85 mit mindestens vier Landungen, sieben mit Höchstwert ab 25 % und Median darunter; 161 von 190
+Landungen dieser sieben unter 25 % (110 Meteoreinschlag, 29 Ersticken des Fleisches). Die Mitschnitte überlappen teils;
+dedupliziert nach Aktion, Wirkendem und Sekunde des Wirkbeginns.
+
+**Entscheidung:** Nullvariante. Verworfen: Senken innerhalb der Version. Gründe in Konzept 13, „Was der gemessene Anteil im
+Kampf trägt“. Kein Plugin-Code geändert.
+
+**Prüfgrad:** Auszählung der Mitschnitte, Lesen des Codes.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
