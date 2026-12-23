@@ -1375,7 +1375,6 @@
   "This config is job-specific": "Diese Einstellung gilt nur für den jeweiligen Job",
   "This mode is managed by Henchman, or any other plugin that needs RSR to run the rotation without targeting.": "Diesen Modus steuert Henchman oder ein anderes Plugin, das RSR die Rotation ohne Zielwahl ausführen lässt.",
   "This mode is managed by the AutoDuty plugin.": "Diesen Modus steuert das Plugin AutoDuty.",
-  "This often fixes problems caused by an older install's outdated default settings. It can't be undone.": "Das behebt oft Probleme, die veraltete Standardeinstellungen einer älteren Installation verursachen. Es lässt sich nicht rückgängig machen.",
   "This option is unavailable with your current job\n \nRoles or jobs needed:\n{0}": "Diese Option ist mit deinem aktuellen Job nicht verfügbar\n \nNötige Rollen oder Jobs:\n{0}",
   "Thrill Of Battle Heal Threshold": "LP-Schwelle für Kampfrausch als Heilung",
   "Tighter padding and shorter rows, so more fits on screen.": "Engere Abstände und niedrigere Zeilen, damit mehr auf den Bildschirm passt.",
@@ -1812,5 +1811,6 @@
   "[Utility] Ward Mode (right-click for the macro)": "[Sonstiges] Schutzmodus (Rechtsklick für das Makro)",
   "{0}'s target": "Ziel von {0}",
   "Spread a critical Adloquium before a predicted raidwide": "Vor einem vorhergesagten Raidwide ein kritisches Adloquium verbreiten",
-  "In a fight: when a BossMod module predicts a raidwide early enough, Deployment Tactics spreads a critical Adloquium: about twice the barrier of Concitation.\nOff: Concitation covers it; Recitation and Deployment Tactics stay with you.": "In einem Kampf: Sagt ein BossMod-Modul einen Raidwide früh genug voraus, verbreitet Dislokation ein kritisches Adloquium: etwa die doppelte Barriere von Übermut.\nAus: Übermut deckt ihn ab; Raffinesse und Dislokation bleiben dir."
+  "In a fight: when a BossMod module predicts a raidwide early enough, Deployment Tactics spreads a critical Adloquium: about twice the barrier of Concitation.\nOff: Concitation covers it; Recitation and Deployment Tactics stay with you.": "In einem Kampf: Sagt ein BossMod-Modul einen Raidwide früh genug voraus, verbreitet Dislokation ein kritisches Adloquium: etwa die doppelte Barriere von Übermut.\nAus: Übermut deckt ihn ab; Raffinesse und Dislokation bleiben dir.",
+  "This often fixes problems caused by an older install's outdated default settings. Your current settings are first copied to RotationSolver_SafetySave.json.": "Das behebt oft Probleme durch veraltete Standardeinstellungen einer älteren Installation. Deine jetzigen Einstellungen werden vorher nach RotationSolver_SafetySave.json kopiert."
 }

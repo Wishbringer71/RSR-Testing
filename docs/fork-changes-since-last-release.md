@@ -419,3 +419,8 @@ What this release changes in the fight. For the whole distance from upstream, se
   after it offers to undo that, as with every other setting. The notes of duty rotation options are shown as well.
 - **A game patch no longer switches No fall damage off for good.** When RSR cannot find the function in a new game version,
   the setting is held off for that session only and applies again once it can.
+- **The State window no longer changes your "AoE usage".** Clicking Auto always set it to Full, whatever you had chosen. Its own choice for Manual now applies only while Manual is on, and yours comes back afterwards.
+- **Rotation options with two or three choices** show them as buttons where they fit.
+- **"Use the game's cooldown overlay"** works on the Control window again, and teaching mode highlights high-quality potions.
+- **"Reset everything"** first copies your settings to `RotationSolver_SafetySave.json`, and does nothing if it cannot.
+- With no RSR window open, nothing is drawn any more, which saves a little time each frame.

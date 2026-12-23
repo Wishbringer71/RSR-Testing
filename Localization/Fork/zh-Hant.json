@@ -1375,7 +1375,6 @@
   "This config is job-specific": "此設定依職業而異",
   "This mode is managed by Henchman, or any other plugin that needs RSR to run the rotation without targeting.": "此模式由 Henchman，或任何需要 RSR 執行循環但不選擇目標的外掛管理。",
   "This mode is managed by the AutoDuty plugin.": "此模式由 AutoDuty 外掛管理。",
-  "This often fixes problems caused by an older install's outdated default settings. It can't be undone.": "這通常能解決舊版安裝遺留的過時預設設定所造成的問題。此操作無法復原。",
   "This option is unavailable with your current job\n \nRoles or jobs needed:\n{0}": "目前的職業無法使用此選項\n \n需要的職能或職業：\n{0}",
   "Thrill Of Battle Heal Threshold": "戰慄的治療門檻",
   "Tighter padding and shorter rows, so more fits on screen.": "縮小內距與列高，讓畫面容納更多內容。",
@@ -1812,5 +1811,6 @@
   "[Utility] Ward Mode (right-click for the macro)": "[輔助] 守護模式（按右鍵取得巨集）",
   "{0}'s target": "{0}的目標",
   "Spread a critical Adloquium before a predicted raidwide": "在預測到的全體攻擊前展開爆擊的鼓舞激勵之策",
-  "In a fight: when a BossMod module predicts a raidwide early enough, Deployment Tactics spreads a critical Adloquium: about twice the barrier of Concitation.\nOff: Concitation covers it; Recitation and Deployment Tactics stay with you.": "戰鬥中：BossMod 模組夠早預測到全體攻擊時，展開戰術會展開爆擊的鼓舞激勵之策，護盾約為意氣軒昂之策的兩倍。\n關閉：由意氣軒昂之策應對，秘策與展開戰術留給你自己使用。"
+  "In a fight: when a BossMod module predicts a raidwide early enough, Deployment Tactics spreads a critical Adloquium: about twice the barrier of Concitation.\nOff: Concitation covers it; Recitation and Deployment Tactics stay with you.": "戰鬥中：BossMod 模組夠早預測到全體攻擊時，展開戰術會展開爆擊的鼓舞激勵之策，護盾約為意氣軒昂之策的兩倍。\n關閉：由意氣軒昂之策應對，秘策與展開戰術留給你自己使用。",
+  "This often fixes problems caused by an older install's outdated default settings. Your current settings are first copied to RotationSolver_SafetySave.json.": "這通常能解決舊版安裝的過時預設設定所引起的問題。目前的設定會先複製到 RotationSolver_SafetySave.json。"
 }

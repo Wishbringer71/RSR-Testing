@@ -3587,12 +3587,36 @@ allgemeinen Regeln, nicht die Vorgaben einer Bibliothek:
     Fenster, `PreOpenCheck` aber jeden Frame (Dalamud d0e93484, `WindowHost.DrawInternal`, gelesen 19.11.2026; Werkzeugquelle).
     Mit dem X oder der Gamepad-Taste „Zurück" geschlossen, blieb ein Fenster bis zum Neuladen des Plugins zu, für jedes
     weitere Brett.
+  - *Takt (A1299):* Die Bedingung wird im Takt des Spiels gefragt (`RecommendationWindow.FollowOccasion`, aus
+    `UpdateDisplayWindow`), nicht im Zeichnen. Ein Fenster ist nur offen, solange es etwas zeigt. Damit greift Upstreams
+    Sparregel, die ohne offenes Fenster gar nicht zeichnet; die sieben Fenster meldeten sich vorher von Start an offen,
+    und sie griff nie. Im Zeichnen gefragt, käme ein Fenster unter ihr nicht wieder, weil dann niemand mehr fragt.
   - *Grundlage:* ISO 9241-110, Steuerbarkeit: Der Spieler bestimmt, was er sieht. Ein Schließen, das keinen Weg zurück
     lässt, nimmt ihm die Empfehlung für den Rest der Sitzung, ohne dass er es gewollt hat.
   - *Falsifikation:*    - *Option falsch:* Er wollte es für immer weg. Laden, Schatz, Beute und Weg hängen an der Option der Rotation, die auch das Handeln trägt (ab Werk an; aus: kein Fenster, RSR handelt nicht); die Campsite ebenso, nur der Hinweis beim Füttern, wem das Futter am meisten nützt, erscheint auch dann, weil er nichts anklickt. Teamfenster und Carnivale-Satz haben keine: Sie erscheinen nur, solange das Teamfenster oder die Einweisung des Spiels offen ist, und handeln nur auf seinen Klick; wer sie nicht will, schließt sie für diese Öffnung. Eine eigene Option dafür wäre eine Funktion ohne Bedarf, weil ein Handgriff je Öffnung genügt und nichts ungefragt geschieht.
     - *Ausgeliefert, und nichts ändert sich:* Das Teamfenster fehlte, weil `RecommendCrucibleTeam` leer blieb (ein
       Brett ohne Teamgröße). Messweg: die Spurzeile „crucible team screen open: board …, team size …, … picks" je
       Öffnung. Bei 0 picks liegt die Ursache dort.
+- *Eine Anzeige ändert keine Einstellung des Spielers* (A1299). Der Schalter Auto / Manual / Off trägt für Manual eine
+  eigene Wahl der Flächenaktionen. Er schrieb sie in „AoE usage“ und stellte beim Wechsel auf Auto immer „Full“ ein: Wer
+  „Cleave“ oder „Off“ gewählt hatte, bekam nach einem Klick auf Auto wieder jeden Flächenangriff, und Gegner, die er
+  schlafen lassen wollte, wachten auf. Jetzt merkt sich der Schalter beim Eintritt in Manual die Wahl des Spielers und
+  setzt sie zurück, sobald ein Klick Manual verlässt oder nach einem Chatbefehl der nächste Klick kommt; eine Änderung
+  von „AoE usage“, die der Spieler währenddessen trifft, bleibt stehen. Ausgeschlossen: „Full“ als Bedeutung von Auto –
+  der Text der Einstellung nennt keinen Modus.
+- *Eine Einstellung wirkt dort, wo ihr Text es sagt* (A1299): „Use the game's cooldown overlay“ gilt für die Symbole des
+  Kontrollfensters; seit Upstreams Umbau auf RebornMaterial las sie dort niemand mehr. Der Lehrmodus hebt auch Tränke
+  hoher Qualität hervor: Das Spiel nummeriert sie getrennt vom normalen Gegenstand (Dalamud, `ItemUtil`), verglichen
+  wird die Grundnummer *[Schätzung: dass die Leiste die Nummer der hohen Qualität trägt, folgt daraus, dass das Spiel den
+  Gegenstand mit ihr benutzt]*. „Reset everything“ legt zuerst eine Kopie an (`RotationSolver_SafetySave.json`, dieselbe
+  wie beim Wiederherstellen) und setzt nichts zurück, wenn sie nicht geschrieben werden kann; ein Klick löschte sonst
+  jede Einstellung unwiderruflich.
+- *Zwei oder drei Möglichkeiten stehen als Knopfreihe* (A1299), wo sie neben die Beschriftung passen, sonst als Liste
+  (`MainWindow.ShowsSegments`): Man sieht ohne Klick, wozwischen man wählt und was gilt. Upstream setzt die Knopfreihe je
+  Option von Hand und bisher an einer; gemessen wird stattdessen die Breite in der Sprache des Fensters, sodass eine
+  lange Übersetzung von selbst zur Liste wird.
+- *Das Änderungsfenster zeigt Upstreams Notizen*, nicht die des Forks: Dessen Text umfasst mehrere hundert
+  Kilobyte und steht auf der Release-Seite; ein Auszug im Fenster wäre eine zweite Fassung, die gepflegt werden müsste.
 - *Ein gesperrtes Fenster bleibt erreichbar.* Kontrollfenster, nächste Aktion, abgefangene Aktion und Diagnose lassen
   sich gegen Verschieben sperren. Liegt die Mitte eines gesperrten Fensters auf keinem Bildschirm – nach einem Wechsel
   von Auflösung oder Monitor lässt ImGui nur einen schmalen Rand sichtbar –, rückt RSR es ganz ins Bild

@@ -3541,6 +3541,27 @@
    "status": "exception",
    "loop": "A1297",
    "reason": "Upstream's width of the reset column of a settings row; the fork changed only its visibility, so the rotation options keep the same column."
+  },
+  {
+   "file": "RotationSolver/Configuration/RotationConfig/RotationConfigCombo.Universal.cs",
+   "code": "internal bool OffersSegments => DisplayValues.Length is >= 2 and <= 3;",
+   "values": [
+    "2",
+    "3"
+   ],
+   "status": "exception",
+   "loop": "A1299",
+   "reason": "number of buttons a row holds, the bound upstream sets for its own segmented options (RotationConfigCombo.BuildOptions); a layout figure, no figure of the game"
+  },
+  {
+   "file": "RotationSolver/UI/ActionIcon.GameCooldown.cs",
+   "code": "ImGuiHelper.TextShade(min + ((new Vector2(size, size) - ImGui.CalcTextSize(seconds)) / 2), seconds);",
+   "values": [
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1299",
+   "reason": "half of the free space, centring the seconds on the icon"
   }
  ]
 }

@@ -21,12 +21,15 @@ internal partial class RotationConfigCombo
 				var names = Property.PropertyType.Assembly == typeof(RotationConfigCombo).Assembly
 					? Array.ConvertAll(EnumNames, name => ((Enum)Enum.Parse(Property.PropertyType, name)).GetDescription())
 					: DisplayValues;
-				_shown = shown = (Loc.Version, names, IsSegmented ? Array.ConvertAll(names, static label => new M3Segment(label)) : []);
+				_shown = shown = (Loc.Version, names, OffersSegments ? Array.ConvertAll(names, static label => new M3Segment(label)) : []);
 			}
 
 			return (shown.Names, shown.Segments);
 		}
 	}
+
+	/// <summary>Few enough choices for a row of buttons, the number upstream allows for <see cref="IsSegmented"/>.</summary>
+	internal bool OffersSegments => DisplayValues.Length is >= 2 and <= 3;
 
 	/// <summary>
 	/// The value the window shows and the parent check reads: the stored one while it names a choice, otherwise the

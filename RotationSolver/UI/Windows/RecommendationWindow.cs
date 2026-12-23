@@ -82,7 +82,6 @@ internal abstract class RecommendationWindow : Window
 
 	protected RecommendationWindow(string name) : base(name, ImGuiWindowFlags.NoCollapse | ImGuiWindowFlags.NoScrollbar | ImGuiWindowFlags.NoScrollWithMouse)
 	{
-		IsOpen = true;
 		RespectCloseHotkey = false;
 	}
 
@@ -90,18 +89,18 @@ internal abstract class RecommendationWindow : Window
 	private bool _wanted;
 
 	/// <summary>
-	/// Every frame, open or closed (Dalamud asks DrawConditions only of an open window): a window the player closed comes
-	/// back when its condition holds anew - the next team screen, shop or spoils - and stays closed for the one it was closed on.
+	/// Opens the window when its condition starts to hold - the next team screen, shop or spoils - and closes it when it
+	/// ends; one the player closed stays closed for that occasion. Asked in the framework's update, not while drawing:
+	/// without an open window nothing is drawn, and nobody would ask (A1299).
 	/// </summary>
-	public sealed override void PreOpenCheck()
+	internal void FollowOccasion()
 	{
 		var wanted = DrawConditions();
-		if (wanted && !_wanted)
+		if (wanted != _wanted)
 		{
-			IsOpen = true;
+			_wanted = wanted;
+			IsOpen = wanted;
 		}
-
-		_wanted = wanted;
 	}
 
 	/// <summary>A896: a close by the player goes into the trace, so an upload tells it from a window that never showed.</summary>

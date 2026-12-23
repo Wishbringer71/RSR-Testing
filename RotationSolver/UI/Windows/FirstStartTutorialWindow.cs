@@ -911,12 +911,12 @@ internal sealed class FirstStartTutorialWindow : M3Window
 			new(FontAwesomeIcon.PowerOff, "Enable or disable",
 				"RSR never uses a disabled action. You can still press it yourself.", s.Tertiary),
 			new(FontAwesomeIcon.SlidersH, "Tune when it fires",
-				"Depending on the action: a time-to-kill threshold, an HP threshold for heals, how many targets an AoE needs, and whether it shows in the cooldown window.", s.Secondary),
+				"Depending on the action: a time-to-kill threshold, an HP threshold for heals, and how many targets an AoE needs.", s.Secondary),
 		]);
 
 		Gap(12f);
 		DrawInfoCard("tutorial_actions_more", "Also worth knowing", FontAwesomeIcon.InfoCircle,
-			"Intercept, on by default in PvE: press an action yourself and RSR queues it, then uses it at the next opportunity instead of fighting you for the GCD. It is set up on the Auto page, under Action Interception.",
+			"Intercept, on by default: press an action yourself and RSR queues it, then uses it at the next opportunity instead of fighting you for the GCD. It is set up on the Auto page, under Action Interception.",
 			"Right-click an action for the command that enables or disables it, so a macro can toggle it.",
 			"The list follows your current job and rotation.");
 	}

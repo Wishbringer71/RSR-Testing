@@ -1375,7 +1375,6 @@
   "This config is job-specific": "이 설정은 직업별로 적용됩니다",
   "This mode is managed by Henchman, or any other plugin that needs RSR to run the rotation without targeting.": "이 모드는 Henchman, 또는 RSR이 대상 지정 없이 로테이션만 실행해야 하는 다른 플러그인이 관리합니다.",
   "This mode is managed by the AutoDuty plugin.": "이 모드는 AutoDuty 플러그인이 관리합니다.",
-  "This often fixes problems caused by an older install's outdated default settings. It can't be undone.": "이전에 설치한 버전의 오래된 기본 설정 때문에 생긴 문제가 이것으로 해결되는 경우가 많습니다. 되돌릴 수 없습니다.",
   "This option is unavailable with your current job\n \nRoles or jobs needed:\n{0}": "현재 직업에서는 이 옵션을 사용할 수 없습니다\n \n필요한 역할 또는 직업:\n{0}",
   "Thrill Of Battle Heal Threshold": "전투의 짜릿함 회복 기준",
   "Tighter padding and shorter rows, so more fits on screen.": "여백을 줄이고 줄 높이를 낮추어 화면에 더 많이 표시합니다.",
@@ -1812,5 +1811,6 @@
   "[Utility] Ward Mode (right-click for the macro)": "[유틸리티] 보호 모드 (매크로는 오른쪽 클릭)",
   "{0}'s target": "{0}의 대상",
   "Spread a critical Adloquium before a predicted raidwide": "예측된 전체 공격 전에 극대화 고무격려책을 전개하기",
-  "In a fight: when a BossMod module predicts a raidwide early enough, Deployment Tactics spreads a critical Adloquium: about twice the barrier of Concitation.\nOff: Concitation covers it; Recitation and Deployment Tactics stay with you.": "전투 중: BossMod 모듈이 전체 공격을 충분히 일찍 예측하면 전개전술로 극대화 고무격려책을 전개합니다. 의기왕성책의 약 두 배 보호막입니다.\n꺼짐: 의기왕성책으로 막고, 비책과 전개전술은 직접 쓰도록 남겨 둡니다."
+  "In a fight: when a BossMod module predicts a raidwide early enough, Deployment Tactics spreads a critical Adloquium: about twice the barrier of Concitation.\nOff: Concitation covers it; Recitation and Deployment Tactics stay with you.": "전투 중: BossMod 모듈이 전체 공격을 충분히 일찍 예측하면 전개전술로 극대화 고무격려책을 전개합니다. 의기왕성책의 약 두 배 보호막입니다.\n꺼짐: 의기왕성책으로 막고, 비책과 전개전술은 직접 쓰도록 남겨 둡니다.",
+  "This often fixes problems caused by an older install's outdated default settings. Your current settings are first copied to RotationSolver_SafetySave.json.": "이전 설치의 오래된 기본 설정 때문에 생긴 문제는 이것으로 자주 해결됩니다. 현재 설정은 먼저 RotationSolver_SafetySave.json에 복사됩니다."
 }

@@ -95,6 +95,14 @@ internal partial class Configs : IPluginConfiguration, IM3Settings
 	[Node("ui.windows")]
 	public AoEType StateWindowManualAoEType { get; set; } = AoEType.Cleave;
 
+	// "AoE usage" as the player left it while the State window's choice for Manual stands in its place (A1299).
+	[Node("state")]
+	public bool StateWindowManualAoEApplied { get; set; } = false;
+	[Node("state")]
+	public AoEType StateWindowAppliedAoEType { get; set; } = AoEType.Cleave;
+	[Node("state")]
+	public AoEType StateWindowAoEBeforeManual { get; set; } = AoEType.Full;
+
 	[Node("ui.windows")]
 	public bool ControlWindowLinkAutoFull { get; set; } = false;
 	[Node("ui.windows")]
@@ -291,8 +299,7 @@ internal partial class Configs : IPluginConfiguration, IM3Settings
 			return;
 		}
 
-		store.Flush();
-		if (!FileReplace.TryWrite(Path.Combine(directory, "RotationSolver_SafetySave.json"), store.Serialize(), out _))
+		if (!WriteSafetySave(store))
 		{
 			Svc.Toasts.ShowNormal("Configs not restored: the copy of your current settings could not be written. Try again in a moment.");
 			return;

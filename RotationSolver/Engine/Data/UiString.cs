@@ -701,7 +701,7 @@
 		[Description("Reset all plugin settings?")]
 		ConfigWindow_Reset_Title,
 
-		[Description("This often fixes problems caused by an older install's outdated default settings. It can't be undone.")]
+		[Description("This often fixes problems caused by an older install's outdated default settings. Your current settings are first copied to RotationSolver_SafetySave.json.")]
 		ConfigWindow_Reset_Body,
 
 		[Description("Cancel")]

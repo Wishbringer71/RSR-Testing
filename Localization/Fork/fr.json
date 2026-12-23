@@ -1375,7 +1375,6 @@
   "This config is job-specific": "Ce réglage est propre au job",
   "This mode is managed by Henchman, or any other plugin that needs RSR to run the rotation without targeting.": "Ce mode est géré par Henchman, ou par tout autre plugin qui a besoin que RSR exécute la rotation sans cibler.",
   "This mode is managed by the AutoDuty plugin.": "Ce mode est géré par le plugin AutoDuty.",
-  "This often fixes problems caused by an older install's outdated default settings. It can't be undone.": "Cela corrige souvent les problèmes causés par les réglages par défaut obsolètes d'une ancienne installation. Cette action est irréversible.",
   "This option is unavailable with your current job\n \nRoles or jobs needed:\n{0}": "Cette option n'est pas disponible avec votre job actuel\n \nRôles ou jobs requis :\n{0}",
   "Thrill Of Battle Heal Threshold": "Seuil de soin de Frisson de la bataille",
   "Tighter padding and shorter rows, so more fits on screen.": "Marges réduites et lignes plus courtes, pour en afficher plus à l'écran.",
@@ -1812,5 +1811,6 @@
   "[Utility] Ward Mode (right-click for the macro)": "[Utilitaire] Mode Protection (clic droit pour la macro)",
   "{0}'s target": "Cible de {0}",
   "Spread a critical Adloquium before a predicted raidwide": "Étendre un Traité du réconfort critique avant une AoE de raid prévue",
-  "In a fight: when a BossMod module predicts a raidwide early enough, Deployment Tactics spreads a critical Adloquium: about twice the barrier of Concitation.\nOff: Concitation covers it; Recitation and Deployment Tactics stay with you.": "En combat : quand un module BossMod prévoit une AoE de raid assez tôt, Stratagème du déploiement étend un Traité du réconfort critique : environ le double de la barrière de Traité de l'exultation.\nDésactivé : Traité de l'exultation la couvre ; Récitation et Stratagème du déploiement vous restent."
+  "In a fight: when a BossMod module predicts a raidwide early enough, Deployment Tactics spreads a critical Adloquium: about twice the barrier of Concitation.\nOff: Concitation covers it; Recitation and Deployment Tactics stay with you.": "En combat : quand un module BossMod prévoit une AoE de raid assez tôt, Stratagème du déploiement étend un Traité du réconfort critique : environ le double de la barrière de Traité de l'exultation.\nDésactivé : Traité de l'exultation la couvre ; Récitation et Stratagème du déploiement vous restent.",
+  "This often fixes problems caused by an older install's outdated default settings. Your current settings are first copied to RotationSolver_SafetySave.json.": "Cela corrige souvent des problèmes dus aux réglages par défaut obsolètes d'une ancienne installation. Vos réglages actuels sont d'abord copiés dans RotationSolver_SafetySave.json."
 }

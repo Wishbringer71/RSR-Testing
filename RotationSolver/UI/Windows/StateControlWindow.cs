@@ -7,7 +7,7 @@ using static RotationSolver.Configuration.ConfigTypes;
 
 namespace RotationSolver.UI.Windows;
 
-internal class StateControlWindow : M3Window, IM3BackgroundBlur
+internal partial class StateControlWindow : M3Window, IM3BackgroundBlur
 {
 	private const ImGuiWindowFlags BaseFlags = ImGuiWindowFlags.NoTitleBar
 		| ImGuiWindowFlags.NoCollapse
@@ -321,13 +321,13 @@ internal class StateControlWindow : M3Window, IM3BackgroundBlur
 			return;
 		}
 
-		if (Segments[index].State == StateCommandType.Auto)
+		if (index != ManualIndex)
 		{
-			Service.Config.AoEType = AoEType.Full;
+			LeaveManualAoe();
 		}
-		else if (index == ManualIndex && previous != ManualIndex)
+		else if (previous != ManualIndex)
 		{
-			Service.Config.AoEType = AoeOptions[ManualAoeIndex()].Type;
+			EnterManualAoe(AoeOptions[ManualAoeIndex()].Type);
 		}
 	}
 
@@ -342,7 +342,7 @@ internal class StateControlWindow : M3Window, IM3BackgroundBlur
 
 		if (CurrentIndex() == ManualIndex)
 		{
-			Service.Config.AoEType = type;
+			EnterManualAoe(type);
 		}
 	}
 

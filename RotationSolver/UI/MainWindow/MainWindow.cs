@@ -254,7 +254,7 @@ public partial class MainWindow : M3ShellWindow
 
 		if (M3Widgets.Button("##reset_confirm", resetLabel, M3ButtonStyle.Danger, FontAwesomeIcon.TrashAlt))
 		{
-			ConfigStore.Instance?.ResetAll();
+			Configs.ResetAllWithCopy();
 			ImGui.CloseCurrentPopup();
 		}
 	}

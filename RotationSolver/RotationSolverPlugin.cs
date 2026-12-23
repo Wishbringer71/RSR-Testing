@@ -443,6 +443,7 @@ public sealed partial class RotationSolverPlugin : IAsyncDalamudPlugin
 		_interceptedActionWindow!.IsOpen = isValid && Service.Config.ShowInterceptedActionWindow;
 		_diagnosticsWindow!.IsOpen = isValid && Service.Config.ShowDiagnosticsWindow;
 		UpdateActionTimeline(isValid);
+		FollowOccasions();
 		_overlayWindow!.IsOpen = isValid && Service.Config.TeachingMode && HotbarHighlightManager.Enable && HotbarHighlightManager.Elements2D.Length > 0;
 	}
 

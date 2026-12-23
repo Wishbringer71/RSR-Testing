@@ -40405,6 +40405,22 @@ in keiner Sprache eingepflegt.
 - Konzept 01, Abschnitte „WHM“, „SGE“, „SCH“; 08, Tabelle der Heilungsverstärker.
 - *Prüfgrad:* Compile, Prüfskripte; im Spiel nicht beobachtet.
 
+### A1299 · Neubewertung der Upstream-Commits, siebter Teil: Oberfläche (23.12.2026)
+- *Anlass:* Funde zweier Hilfsagenten zu 7e539f3a5, 27f6acb41, 5c0ae7580 und 0194c52a0; am Code nachgeprüft.
+- *AoE-Wahl:* Ein Klick auf Auto im State-Fenster setzte „AoE usage“ auf „Full“, auch wenn der Spieler „Cleave“ oder
+  „Off“ gewählt hatte; Manual schrieb seine eigene Wahl hinein. Jetzt kommt die Wahl des Spielers zurück.
+- *Zeichnen ohne Fenster:* Upstreams Sparregel (nichts zeichnen, solange kein Fenster offen ist) griff im Fork nie, weil
+  sich die sieben Empfehlungsfenster dauerhaft offen meldeten. Sie öffnen und schließen jetzt im Takt des Spiels.
+- *Knopfreihe:* Rotationsoptionen mit zwei oder drei Werten erscheinen als Knöpfe, wo sie neben die Beschriftung passen.
+- *„Use the game's cooldown overlay“* wirkte nach Upstreams Umbau nicht mehr am Kontrollfenster; jetzt wieder.
+- *Lehrmodus:* hebt Tränke hoher Qualität auf der Leiste hervor; die Nummern wurden nie gleich gemacht.
+- *„Reset everything“* legt zuerst `RotationSolver_SafetySave.json` an und bricht ohne sie ab.
+- *Einführung:* nannte ein Abklingfenster, das es nicht mehr gibt, und Intercept als nur in PvE voreingestellt; es gilt
+  seit A756 auch in PvP.
+- *Nicht übernommen:* Notizen des Forks im Änderungsfenster (Grund: Konzept 03, „Hilfsfenster“).
+- *Prüfgrad:* Compile, Prüfskripte; keine der Anzeigen im Spiel gesehen; die Nummer hoher Qualität auf der Leiste ist
+  erschlossen, nicht belegt.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

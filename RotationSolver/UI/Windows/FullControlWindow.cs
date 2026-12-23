@@ -684,14 +684,14 @@ internal class FullControlWindow : FullCtrlWindow, IM3BackgroundBlur
 		Overline("Next action");
 
 		var gcd = ActionUpdater.NextGCDAction;
-		if (ActionIcon.Draw("##next_gcd", gcd, NextGcdSize, config.ShowCooldownsAlways))
+		if (ActionIcon.DrawOnControlWindow("##next_gcd", gcd, NextGcdSize))
 		{
 			UseOrQueue(gcd);
 		}
 
 		var ability = gcd != ActionUpdater.NextAction ? ActionUpdater.NextAction : null;
 		ImGui.SameLine(0f, M3.Space2);
-		if (ActionIcon.Draw("##next_ability", ability, NextAbilitySize, config.ShowCooldownsAlways))
+		if (ActionIcon.DrawOnControlWindow("##next_ability", ability, NextAbilitySize))
 		{
 			UseOrQueue(ability);
 		}
