@@ -40549,6 +40549,22 @@ in keiner Sprache eingepflegt.
   Prüfskripte für Platzhalter und Zahlen. Deutsch von mir geschrieben, die übrigen fünf von Hilfsagenten, in Stichproben
   nachgesehen. Kein Muttersprachler, keine Anzeige im Spiel gesehen.
 
+### A1307 · Vorausschau der Heil-GCDs: der volle GCD bleibt (23.12.2026)
+
+- *Anlass:* TODO „Vorausschau: Vorlauf der GCD-Heilung mit vollem GCD statt Wirkzeit“: Sofortheilungen wie Afflatus Solace
+  fallen bis zu einen GCD früher, als der Verlauf verlangt; geplant war ein Vorlauf nach der Wirkzeit der Heilung.
+- *Ergebnis:* Nicht gebaut. Im Modell kostet der kürzere Vorlauf Tote in jeder Lage, in der jemand stirbt (Leichtgruppe mit
+  Treffern ohne Vorwarnung 6,3 bis 6,9 statt 4,9 je 100 Kämpfe, Raid 6,1 bis 6,4 statt 5,2), und spart dafür Heilzauber. Auf
+  gleich viele Zauber gebracht, ist keine Fassung durchgehend besser. Grund für den vollen GCD: Der Heiler entscheidet
+  einmal je GCD; der Vorlauf reicht bis zur nächsten Entscheidung. Konzept 08, „Der Verbraucher: vorausberechnete
+  Gesundheit statt zweiter Mechanismus“.
+- *Am Prüfmittel berichtigt:* `heal_policy_model.py` rechnete den Vorlauf der Zauber mit der Wirkzeit, das Plugin mit
+  einem GCD. Seine Vergleiche galten damit einer anderen Regel; die Aussage zur Begrenzung der Probe (Konzept 08) ist neu
+  gerechnet und bleibt, die Zahlen in Konzept 18 stehen noch aus (TODO, „Konzept 18: Modellzahlen der Heilregeln aus 300
+  Kämpfen streuen“). Neu: `--lead` und ein gepaarter Vergleich beliebiger Fassungen mit Standardfehler.
+- *Prüfgrad:* Modell; seine Annahmen (Größe und Folge der Treffer, Heilmengen) stehen im Kopf des Skripts. Code
+  unverändert bis auf einen Kommentar.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

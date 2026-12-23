@@ -970,14 +970,6 @@ Ort: `ActionTargetInfo`, Reihenfolge der Gegner für Aktionen mit Wirkzeit.
 Nächster Schritt: ein Ziel, dessen geschätzte Restzeit unter der Wirkzeit liegt, hinter die anderen stellen; Irrtümer der
 Restzeit an den Mitschnitten auszählen. Konzept 03, „Einzelangriffe nach der Größe des Rudels“.
 
-### Vorausschau: Vorlauf der GCD-Heilung mit vollem GCD statt Wirkzeit · N
-
-Sofortheilungen wie Afflatus Solace fallen bis zu einen GCD früher, als der Verlauf verlangt, und fehlen danach einem
-echten Notfall.
-Ort: Vorlaufzeit der Vorausschau (GCD-Heilung).
-Nächster Schritt: Vorlauf aus GCD-Rest und angepasster Wirkzeit der gewählten Heilung; dann Code.
-Konzept 08, „Der Verbraucher: vorausberechnete Gesundheit statt zweiter Mechanismus“.
-
 ### Vorausschau: Konstanten der Schätzung ohne Herleitung, Obergrenze des Korrekturfaktors · N
 
 Fällt ein Mitglied mehr als viermal so schnell wie vorhergesagt, bleibt die korrigierte Restzeit zu lang, und die

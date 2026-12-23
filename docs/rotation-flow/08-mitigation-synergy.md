@@ -2296,10 +2296,10 @@ Mitglied, ohne je wegzusehen.
   *Verworfen: die Probe vor der Glättung auf 4 begrenzen.* Ein großer Treffer hebt den Faktor dann nur um ein Viertel des
   Wegs; in der Nachbildung sinkt der Anteil an der Grenze auf 19 % und die Zahl der Fehlwarnungen von 72 auf 53, bei 664
   statt 665 eingetroffenen Warnungen. Die Fehlwarnung ist aber die Heilung vor dem nächsten unangekündigten Treffer:
-  Im Heilmodell (`heal_policy_model.py --sample-cap`, seine Schwellen, 6000 Kämpfe je Lage auf denselben Zufallszahlen,
-  gerechnet 19.12.2026) kostet die Begrenzung Mitglieder, wo Treffer ohne Vorwarnung kommen – Leichtgruppe 8,2 statt
-  6,5 Tote je 100 Kämpfe (115 Kämpfe mit mehr Toten durch die Begrenzung, 59 ohne sie), Raid 6,5 statt 6,1, Treffer auf
-  zwei bis sechs Mitglieder 116 statt 112 – und spart 0,2 bis 1,2 Heilzauber je Heiler und 180 s. Die Nachbildung am
+  Im Heilmodell (`heal_policy_model.py --sample-cap`, Voreinstellungen, 6000 Kämpfe je Lage auf denselben Zufallszahlen,
+  gerechnet 23.12.2026; in Klammern der Standardfehler der Differenz) kostet die Begrenzung Mitglieder – Leichtgruppe mit
+  Treffern ohne Vorwarnung 6,4 statt 4,9 Tote je 100 Kämpfe (0,4), Raid 5,8 statt 5,1 (0,2), Treffer auf zwei bis sechs
+  Mitglieder 112 statt 106 (1,3) – und spart 0,3 bis 4 Heilzauber je Kampf von 180 s über alle Heiler. Die Nachbildung am
   Mitschnitt kann das nicht zeigen: Ihr Verlauf enthält die Heilungen, die die ungebremste Warnung auslöste, und ein
   Tief, das eine solche Heilung verhinderte, zählt dort als Fehlwarnung.
 - **Gelesen wird die korrigierte Zeit** (`GetCorrectedTTK` = `GetTTK` geteilt durch den Faktor). Die Korrektur setzt
@@ -2357,14 +2357,31 @@ fällt, wenn er wirklich dort ankommt. Der Text der Einstellung verspricht
 Heilflaggen (Fähigkeit gegen Zauber), Heilzielwahl (`IsRealGCD` der Aktion) und die Schwellen der Jobrotationen. Die
 kritische Klasse behält den GCD-Vorlauf, weil sie für Heilung, Abwehr-Halt und Lux Solaris dieselbe Definition ist.
 
-**Der GCD-Vorlauf rechnet einen vollen GCD, nicht die Wirkzeit der Heilung, die fällt.** Für Cure II (Wirkzeit 2,0 s bei
-2,5 s Erholzeit, Blatt `Action` #135) blickt er 0,5 s zu weit voraus, für eine Sofortheilung – Afflatus Solace (#16531,
-Wirkzeit 0, eine Lilie), Regen – einen ganzen GCD. Die Heilung mit begrenzter Ressource fällt dann bis zu 2,5 s früher,
-als der Verlauf verlangt, und fehlt danach einem echten Notfall; das ist derselbe Fehler, den der oGCD-Vorlauf
-vermeidet. Einen Grund für den vollen GCD nennt das Konzept nicht (*Offen, mit Preis*, TODO,
-„Vorausschau: Vorlauf der GCD-Heilung mit vollem GCD statt Wirkzeit“: Konstruktion: GCD-Rest plus angepasste Wirkzeit
-der Heilung, die die Regel wählt, 0 bei Sofortheilungen; Preis: Schwelle und Zielwahl hängen dann an der gewählten
-Heilung, die bei der Zielwahl noch offen sein kann).
+**Der GCD-Vorlauf ist ein voller GCD, nicht die Wirkzeit der Heilung, die fällt.** Ein Heiler entscheidet einmal je GCD:
+Heilt er jetzt nicht, beginnt die nächste Heilung einen GCD später. Der Vorlauf fragt deshalb nach der Gesundheit zu
+diesem nächsten Zeitpunkt, und der liegt für eine Sofortheilung (Afflatus Solace, Regen) genauso weit weg wie für einen
+Zauber. Eine Fähigkeit hat diese Lücke nicht; sie geht im nächsten Webeplatz, deshalb blickt sie nur bis dahin.
+
+*Geprüft: Vorlauf nach der Wirkzeit der Heilung, 0 bei Sofortheilungen* (`heal_policy_model.py --lead`, Voreinstellungen,
+6000 Kämpfe je Lage auf denselben Zufallszahlen, 23.12.2026; in Klammern der Standardfehler der Differenz):
+
+| Lage | Tote je 100 Kämpfe: voller GCD | Wirkzeit | Wirkzeit, Lilie 0 | Wirkzeit, Schwellen +2 | Schwellen +4 | Heilzauber je Kampf in derselben Folge |
+|---|---|---|---|---|---|---|
+| Dungeon; Boss mit angekündigten Treffern | 0 | 0 | 0 | 0 | 0 | 1,8 · 1,6 · 1,4 · 1,8 · 2,3; 12,8 · 12,3 · 12,2 · 13,0 · 13,7 |
+| Leichtgruppe, Treffer ohne Vorwarnung | 4,9 | 6,3 (0,5) | 6,9 (0,5) | 5,1 (0,4) | 3,9 (0,4) | 22,2 · 21,7 · 21,4 · 22,2 · 22,8 |
+| Raid, zwei Heiler | 5,2 | 6,1 (0,2) | 6,4 (0,3) | 5,8 (0,2) | 5,5 (0,3) | 24,8 · 22,7 · 21,9 · 24,3 · 26,2 |
+| Vollgruppe, Treffer auf zwei bis sechs | 104 | 110 (1,3) | 112 (1,5) | 105 (1,2) | 100 (1,3) | 41,5 · 37,4 · 35,9 · 39,3 · 41,2 |
+
+- Der kürzere Vorlauf spart Heilzauber und kostet Tote in jeder Lage, in der überhaupt jemand stirbt. Die Annahme, die
+  früher gefallene Lilie fehle danach einem Notfall, trifft im Modell nicht zu: Es führt die Lilien mit drei Plätzen und
+  20 s je Lilie, und mit dem Vorlauf 0 für sie sterben mehr, nicht weniger.
+- Mit höheren Zauberschwellen auf gleich viele Zauber gebracht, ist der kürzere Vorlauf in keiner Richtung durchgehend
+  besser: gleich in der Leichtgruppe, etwas unsicherer im Raid, etwas sicherer bei Treffern auf einen Teil der Gruppe. Der
+  Unterschied ist also keine bessere Vorhersage, sondern im Wesentlichen dieselbe Haltung wie eine um etwa zwei bis drei
+  Punkte höhere Schwelle, und die wählt der Spieler mit den Schwellen.
+- *Verworfen* damit: der Vorlauf nach der gewählten Heilung. Er brächte eine Abhängigkeit – Schwelle und Zielwahl läsen
+  eine Heilung, die dort noch nicht feststeht – ohne Gewinn. *Preis des vollen GCD:* bis zu sechs Heilzauber je
+  Kampf von 180 s über alle Heiler der Gruppe.
 
 **Heilart heißt, wann die Heilung landet — nicht, ob die Aktion ein oGCD ist** (A221). Die oGCDs der Tabelle heilen erst
 mit dem nächsten GCD und blicken deshalb wie eine GCD-Heilung voraus, bei der Schwelle wie bei der Zielwahl

@@ -34,8 +34,9 @@ public static partial class ObjectHelper
 	}
 
 	/// <summary>
-	/// How long a heal decided on now takes to land: what is left of this GCD, plus one GCD for the
-	/// cast. Read from the game, so a shortened GCD shortens the look-ahead with it.
+	/// How far ahead the decision for a heal GCD looks: what is left of this GCD, plus one GCD - until then the healer
+	/// decides once, whether the heal has a cast or lands at once (concept 08, "Der Verbraucher: vorausberechnete
+	/// Gesundheit statt zweiter Mechanismus", A1307). Read from the game, so a shortened GCD shortens it.
 	/// </summary>
 	internal static float GetHealLeadTime() => _healLead.Value;
 

@@ -60,13 +60,18 @@ loses members everywhere; NEARFREE lies between THRESH and THRESHHI; AREAFULL, C
 
 --sample-cap compares, at THRESH on the same seeds, the plugin's correction of the forecast with the variant that
 counts one sample at most up to the factor's upper limit before smoothing. One large hit then no longer sets the factor
-to its limit, and the forecast warns less often after it. Result (19.12.2026, 6000 fights per scenario): the cap costs
-members wherever hits come unannounced - light party 6.5 against 8.2 deaths per 100 fights (59 fights worse with the
-plugin's correction, 115 with the cap), raid 6.1 against 6.5 (51 against 78), partial hits 112 against 116 (402
-against 576) - and saves 0.2 to 1.2 heal spells per healer and 180 s (seeds 300 to 2299); the plugin keeps the uncapped sample.
+to its limit, and the forecast warns less often after it. Result (23.12.2026, 6000 fights per scenario): the cap costs
+members wherever members die - light party with unannounced hits 6.4 against 4.9 deaths per 100 fights, raid 5.8 against
+5.1, partial hits 112 against 106 - and saves 0.3 to 4 heal spells a fight; the plugin keeps the uncapped sample.
 
-Usage: python3 .github/scripts/audit/heal_policy_model.py [--self-test | --sample-cap]
+--lead compares how far ahead of the free GCD a heal spell reads the health: a full GCD as the plugin does, the cast of the
+spell, or nothing for a lily - and the cast with both spell thresholds a little higher. Result (23.12.2026): the shorter
+look-ahead saves spells and costs members wherever members die; at the same number of spells neither is better in every
+scenario. A healer decides once per GCD, so the full GCD is the time to his next decision (concept 08, A1307).
+
+Usage: python3 .github/scripts/audit/heal_policy_model.py [--self-test | --sample-cap | --lead]
 """
+import multiprocessing
 import random
 import sys
 
@@ -81,6 +86,9 @@ SINCE_START = 2.5
 SINCE_WINDOW = 5
 # The rejected variant: one sample counts at most up to the factor's upper limit before smoothing.
 SAMPLE_CAP = False
+# How far ahead of the free GCD a heal spell reads the health: "GCD" as the plugin (GetHealLeadTime), "CAST" the cast of
+# the spell, "OWN" the cast of the heal that goes, nothing for a lily.
+SPELL_LEAD = "GCD"
 
 SPELL = 0.30
 AREA_SPELL = 0.17
@@ -210,11 +218,17 @@ class Healer:
         self.charges[key] -= 1
 
 
+def spell_lead(healer):
+    if SPELL_LEAD == "GCD":
+        return GCD
+    return 0.0 if SPELL_LEAD == "OWN" and healer.lily > 0 else CAST
+
+
 def flags(party, healer, t, announced):
     """The four flags of StateUpdater and the heal ahead of an announced hit, at the defaults (THRESHHI: each 10 points
     higher)."""
     up = {"THRESHHI": 0.10, "THRESHHI2": 0.20}.get(healer.rule, 0.0)
-    lead_spell = max(0.0, healer.next_gcd - t) + CAST
+    lead_spell = max(0.0, healer.next_gcd - t) + spell_lead(healer)
     living = [m for m in party if m.alive]
     fi = [m.f.forecast(m.hp, ANIM) for m in living]
     fs = [m.f.forecast(m.hp, lead_spell) for m in living]
@@ -281,7 +295,7 @@ def act(party, healer, t, announced, buster, pending, stats):
     if rule != "DANGER":
         sa, ss, aa, as_, ahead = flags(party, healer, t, announced)
     else:
-        lead_spell = max(0.0, healer.next_gcd - t) + CAST
+        lead_spell = max(0.0, healer.next_gcd - t) + spell_lead(healer)
         living = [m for m in party if m.alive]
         sa = any(m.f.forecast(m.hp, ANIM) < DANGER_LINE for m in living)
         ss = any(m.f.forecast(m.hp, lead_spell) < DANGER_LINE for m in living)
@@ -345,7 +359,7 @@ def act(party, healer, t, announced, buster, pending, stats):
         return
     healer.next_gcd = t + GCD
     lily_capped = healer.lily == LILY_CAP or (healer.lily == LILY_CAP - 1 and healer.lily_at - t <= 3.0)
-    lead_spell = CAST
+    lead_spell = spell_lead(healer)
 
     def lily(single_target=None, area=False):
         healer.lily -= 1
@@ -561,25 +575,68 @@ def summary(kind, roles, runs, co_rule=None):
     return out
 
 
-def sample_cap_comparison(first, runs):
-    """Deaths at THRESH per scenario, the plugin's correction against the rejected sample cap, on the same seeds:
-    total deaths each way and the number of fights in which each way lost more members."""
-    global SAMPLE_CAP
-    rows = []
-    for title, kind, roles in SCENARIOS:
-        deaths = [0, 0]
-        worse = [0, 0]
-        for seed in range(first, first + runs):
-            per = []
-            for i, cap in enumerate((False, True)):
-                SAMPLE_CAP = cap
-                per.append(fight(kind, roles, "THRESH", seed).deaths)
-                deaths[i] += per[-1]
-            if per[0] != per[1]:
-                worse[0 if per[0] > per[1] else 1] += 1
-        rows.append((kind, deaths, worse))
-    SAMPLE_CAP = False
-    return rows
+def _compare_job(job):
+    kind, roles, rule, settings, seeds = job
+    kept = {name: globals()[name] for name in settings}
+    globals().update(settings)
+    try:
+        rows = []
+        for seed in seeds:
+            s = fight(kind, roles, rule, seed)
+            rows.append((s.deaths, s.below, s.spells, s.gross, s.over, s.regen_used, s.regen_possible))
+        return rows
+    finally:
+        globals().update(kept)
+
+
+def compare(variants, first, runs, scenarios=None, chunk=100):
+    """Every variant - name: (rule, {setting: value}) - on the same seeds of each scenario. The first is the reference.
+    Returns per scenario and variant: deaths per 100 fights, the paired difference to the reference with its standard
+    error, seconds under 30 %, heal spells, overheal, natural regeneration used."""
+    scenarios = scenarios or SCENARIOS
+    jobs = [(kind, roles, rule, settings, range(a, min(a + chunk, first + runs)))
+            for _, kind, roles in scenarios for rule, settings in variants.values()
+            for a in range(first, first + runs, chunk)]
+    with multiprocessing.Pool() as pool:
+        parts = pool.map(_compare_job, jobs, chunksize=1)
+    per = len(range(first, first + runs, chunk))
+    out = {}
+    at = 0
+    for _, kind, _roles in scenarios:
+        reference = None
+        for name in variants:
+            rows = [row for part in parts[at:at + per] for row in part]
+            at += per
+            deaths = [row[0] for row in rows]
+            reference = reference or deaths
+            diff = [a - b for a, b in zip(deaths, reference)]
+            mean = sum(diff) / runs
+            error = (sum((d - mean) ** 2 for d in diff) / runs / runs) ** 0.5
+            total = [sum(row[k] for row in rows) for k in range(7)]
+            out[kind, name] = (100 * total[0] / runs, 100 * mean, 100 * error, total[1] / runs, total[2] / runs,
+                               total[4] / total[3] if total[3] else 0.0, total[5] / total[6] if total[6] else 0.0)
+    return out
+
+
+def print_comparison(title, variants, first, runs, scenarios=None):
+    print(f"{title}; {runs} fights per scenario on the same seeds from {first} on")
+    out = compare(variants, first, runs, scenarios)
+    for _, kind, _roles in scenarios or SCENARIOS:
+        print(f"  {kind}: deaths per 100 fights, difference to {next(iter(variants))} (standard error), s < 30 %, "
+              "heal spells, overheal, regeneration used")
+        for name in variants:
+            d, diff, error, below, spells, over, regen = out[kind, name]
+            print(f"    {name:12} {d:7.2f}  {diff:+6.2f} ({error:4.2f})  {below:6.2f}  {spells:6.2f}  {over:6.1%}  {regen:6.1%}")
+
+
+def lead_variants():
+    """The spell's look-ahead: the plugin's, the spell's own cast, the cast of the heal that goes - and the cast with
+    both spell thresholds a little higher, so that it spends as many spells as the plugin's."""
+    variants = {"GCD": ("THRESH", {}), "CAST": ("THRESH", {"SPELL_LEAD": "CAST"}), "OWN": ("THRESH", {"SPELL_LEAD": "OWN"})}
+    for up in (2, 4, 6):
+        variants[f"CAST+{up}"] = ("THRESH", {"SPELL_LEAD": "CAST", "T_SINGLE_SPELL": T_SINGLE_SPELL + up / 100,
+                                              "T_AREA_SPELL": T_AREA_SPELL + up / 100})
+    return variants
 
 
 def self_test():
@@ -630,6 +687,21 @@ def self_test():
     near = summary_one("mixed", "TDHD", "NEAR", 10)
     thresh = summary_one("mixed", "TDHD", "THRESH", 10)
     assert near[2] > thresh[2], (near, thresh)
+    # The comparison: the same variant twice differs nowhere; one that never heals by threshold loses more than its
+    # reference, and the settings of a variant do not stay behind.
+    pair = compare({"a": ("THRESH", {}), "b": ("THRESH", {}), "none": ("THRESH", {"T_SINGLE_SPELL": 0.0, "T_AREA_SPELL": 0.0,
+                   "T_SINGLE_ABILITY": 0.0, "T_AREA_ABILITY": 0.0})}, 0, 20, [SCENARIOS[3]], 10)
+    assert pair["raid", "b"][1:3] == (0.0, 0.0) and pair["raid", "none"][1] > 0, pair
+    assert T_SINGLE_SPELL > 0 and SPELL_LEAD == "GCD"
+    # A longer look-ahead never reads a falling member higher.
+    healer = Healer(0, "THRESH")
+    healer.lily = 1
+    leads = []
+    for mode in ("GCD", "CAST", "OWN"):
+        globals()["SPELL_LEAD"] = mode
+        leads.append(spell_lead(healer))
+    globals()["SPELL_LEAD"] = "GCD"
+    assert leads == [GCD, CAST, 0.0], leads
     print("self-test ok: forecaster as ANCHOR, one spike sets the plugin's correction to its limit and the rejected "
           "cap to a quarter of the way, regeneration 1 % a tick up to full, a healer who never heals loses "
           "members, healing wherever it lands fully costs more spells")
@@ -663,11 +735,13 @@ def main():
     self_test()
     if "--self-test" in sys.argv:
         return
+    runs = 6000
     if "--sample-cap" in sys.argv:
-        runs = 6000
-        print(f"THRESH, deaths per 100 fights over {runs} fights (seeds 300 on): plugin / sample cap; fights worse each way")
-        for kind, deaths, worse in sample_cap_comparison(300, runs):
-            print(f"  {kind:8} {100 * deaths[0] / runs:6.2f} / {100 * deaths[1] / runs:6.2f}   {worse[0]:5} / {worse[1]:5}")
+        print_comparison("the correction factor: the plugin's against the sample capped before smoothing",
+                         {"plugin": ("THRESH", {}), "capped": ("THRESH", {"SAMPLE_CAP": True})}, 300, runs)
+        return
+    if "--lead" in sys.argv:
+        print_comparison("how far ahead a heal spell reads the health", lead_variants(), 0, runs)
         return
     runs = 80
     for title, kind, roles in SCENARIOS:
