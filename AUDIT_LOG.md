@@ -41165,6 +41165,16 @@ Auf „Move Forward“ und „Move Back“ bewegte RSR in PvP nur Dragoon, Samur
   25; widerlegt, wenn trotz Ladung und Ziel nichts geht oder der Sprung vom Blick weg führt.
 - *Prüfgrad:* Aktionsblatt, Wirktexte, Code, Compile, Prüfskripte; kein PvP-Mitschnitt.
 
+Die acht Reiter der gelernten Tabellen, deren Zeilen gegnerische Aktionen sind, nannten weder Gegner noch Gebiet.
+- *Behoben:* Neben der Aktion stehen der Gegner, der sie zuletzt wirkte, und das Gebiet; das Suchfeld findet auch über
+  beide. Abgelegt in einer Datei für alle neun Speicher (`LearnedActionSources.json`), geschrieben am Kampfende.
+- *Preis:* Einträge aus der Zeit davor zeigen „-“, bis ihre Aktion wieder kommt.
+- *Prüfmittel:* `check_learned_display.py` verlangt beide Spalten in jedem Aktionsreiter. Der erste Entwurf des Musters
+  meldete jede Zeile; der Selbsttest fand es vor dem Commit.
+- *Vorhersage:* Nach dem nächsten Kampf mit einem gelernten Flächentreffer liegt `LearnedActionSources.json` mit dessen
+  Aktion und dem Gebiet des Kampfes vor; widerlegt, wenn sie fehlt oder ein anderes Gebiet nennt.
+- *Prüfgrad:* Code, Compile, Prüfskripte; Anzeige nicht im Spiel gesehen.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

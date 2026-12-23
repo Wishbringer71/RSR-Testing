@@ -2745,5 +2745,6 @@
   "Health your mitigation waits for": "減傷等待的 HP",
   "In a fight: in a pull, every mitigation but your short one waits until your falling HP needs it, Reprisal and Arm's Length included.\nNot while you or a tank is in danger.\nOff: all of it goes at the start of every pull, Rampart and the big one 60 and 30 s apart.": "戰鬥中：拉怪時，除短減傷外的所有減傷都會等到你下降的 HP 需要時才使用，包括雪仇與親疏自行。\n你或任何坦克陷入危險時不會等待。\n關閉：每次拉怪一開始就全部使用，鐵壁與大減傷相隔 60 與 30 s。",
   "In a fight: on a pack attacking you, bosses not counted, Arm's Length goes for its Slow, delaying every attacker's swings and casts for fifteen seconds.\nNot when BossModReborn announces a knockback it must be kept for.\nIt waits while \"Hold mitigation in a pull until your health needs it\" keeps it back.": "戰鬥中：有怪群攻擊你時（不計首領），使用親疏自行取得其減速效果，讓每個攻擊者的普通攻擊與詠唱在十五秒內變慢。\nBossModReborn 預告了必須為其保留的擊退時不使用。\n在「拉怪時保留減傷，直到你的 HP 需要」保留期間會等待。",
-  "In a fight: Purify lifts every Bind at once, for its full MP cost.\nOff: only for your move command, or for an action you press that Bind blocks.": "戰鬥中：每次受到束縛都會立刻使用淨化解除，並消耗其全部魔力。\n關閉：僅在你下達移動指令，或按下被束縛封鎖的技能時才解除。"
+  "In a fight: Purify lifts every Bind at once, for its full MP cost.\nOff: only for your move command, or for an action you press that Bind blocks.": "戰鬥中：每次受到束縛都會立刻使用淨化解除，並消耗其全部魔力。\n關閉：僅在你下達移動指令，或按下被束縛封鎖的技能時才解除。",
+  "Enemy": "敵人"
 }

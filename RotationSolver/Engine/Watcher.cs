@@ -262,6 +262,12 @@ public static partial class Watcher
 
 				// How dangerous it is: its damage on the party, and its heals on other enemies (concept 03, A541).
 				RecordEnemyDanger(set, striker, playerObject);
+				// Concept 13, "Stufe 5" (A1350): who used the action and where, for the learned tables.
+				if (set.Action is { } used)
+				{
+					LearnedSources.Note(used.RowId, striker);
+				}
+
 				RecordAbsorbed(set, striker, playerObject);
 				// Concept 08 (A995): whether its cast harmed beyond the hit, for the stop of its next cast.
 				ObserveHarmfulCast(set, striker, playerObject);

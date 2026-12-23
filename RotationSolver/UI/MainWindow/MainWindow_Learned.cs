@@ -17,6 +17,9 @@ public partial class MainWindow
 	// One tab: its column headers and its rows, built off the draw path.
 	private sealed record LearnedTab(string Name, string[] Columns, List<string[]> Rows);
 
+	// Enemy and area stand after the action in every tab of enemy actions (A1350).
+	private static string[] SourceColumns => [Loc.Text("Enemy"), Loc.Text("Area")];
+
 	private static List<LearnedTab>? _learnedTabs;
 	private static DateTime _learnedBuilt = DateTime.MinValue;
 	private static string _learnedSearching = string.Empty;
@@ -56,7 +59,7 @@ public partial class MainWindow
 				continue;
 			}
 
-			var rows = FilterLearnedRows(tab.Rows);
+			var rows = FilterLearnedRows(tab);
 			if (ImGui.Button($"{Loc.Text("Copy")}##learned"))
 			{
 				ImGui.SetClipboardText(LearnedRowsAsText(tab.Columns, rows));
@@ -67,19 +70,26 @@ public partial class MainWindow
 		}
 	}
 
-	private static List<string[]> FilterLearnedRows(List<string[]> rows)
+	private static List<string[]> FilterLearnedRows(LearnedTab tab)
 	{
 		if (string.IsNullOrWhiteSpace(_learnedSearching))
 		{
-			return rows;
+			return tab.Rows;
 		}
 
+		// The first cell names what the row is about; in a tab of enemy actions so do enemy and area.
+		var enemy = Loc.Text("Enemy");
+		var named = tab.Columns.Length > SourceColumns.Length && tab.Columns[1] == enemy ? 1 + SourceColumns.Length : 1;
 		var filtered = new List<string[]>();
-		foreach (var row in rows)
+		foreach (var row in tab.Rows)
 		{
-			if (row.Length > 0 && row[0].Contains(_learnedSearching, StringComparison.OrdinalIgnoreCase))
+			for (var i = 0; i < named && i < row.Length; i++)
 			{
-				filtered.Add(row);
+				if (row[i].Contains(_learnedSearching, StringComparison.OrdinalIgnoreCase))
+				{
+					filtered.Add(row);
+					break;
+				}
 			}
 		}
 
@@ -174,12 +184,12 @@ public partial class MainWindow
 		foreach (var (id, share) in new Dictionary<uint, float>(OtherConfiguration.HostileCastingAreaPotential))
 		{
 			entries.TryGetValue(id, out var entry);
-			rows.Add([ActionLabel(id), $"{share * 100f:F0}%", RevisionState(entry, OtherConfiguration.AreaShareConfirmed(id), game,
+			rows.Add([ActionLabel(id), .. SourceCells(id), $"{share * 100f:F0}%", RevisionState(entry, OtherConfiguration.AreaShareConfirmed(id), game,
 				v => $"{v * 100f:F0}%"), RunningReadings(entry, game)]);
 		}
 
 		Sort(rows);
-		return new LearnedTab(Loc.Text("Area hits"), [Loc.Text("Action"), Loc.Text("Share of max HP"), Loc.Text("State"), Loc.Text("Readings in this version")], rows);
+		return new LearnedTab(Loc.Text("Area hits"), [Loc.Text("Action"), .. SourceColumns, Loc.Text("Share of max HP"), Loc.Text("State"), Loc.Text("Readings in this version")], rows);
 	}
 
 	private static LearnedTab TankbusterTab(string? game)
@@ -204,13 +214,13 @@ public partial class MainWindow
 				state += Loc.Text("; in the AoE list");
 			}
 
-			rows.Add([ActionLabel(id), $"{reading.Unmitigated * 100f:F0}%", $"{reading.UnderVulnerability * 100f:F0}%",
+			rows.Add([ActionLabel(id), .. SourceCells(id), $"{reading.Unmitigated * 100f:F0}%", $"{reading.UnderVulnerability * 100f:F0}%",
 				reading.Span > 0f ? $"{reading.Span:F1} s" : "-", reading.AimedOnly ? Loc.Text("yes") : Loc.Text("no"), state, RunningReadings(entry, game)]);
 		}
 
 		Sort(rows);
 		return new LearnedTab(Loc.Text("Tankbusters"),
-			[Loc.Text("Action"), Loc.Text("Unmitigated"), Loc.Text("Under vulnerability"), Loc.Text("Series span"), Loc.Text("Aimed only"), Loc.Text("State"), Loc.Text("Readings in this version")], rows);
+			[Loc.Text("Action"), .. SourceColumns, Loc.Text("Unmitigated"), Loc.Text("Under vulnerability"), Loc.Text("Series span"), Loc.Text("Aimed only"), Loc.Text("State"), Loc.Text("Readings in this version")], rows);
 	}
 
 	private static LearnedTab AimedHitTab(string? game)
@@ -229,7 +239,7 @@ public partial class MainWindow
 		foreach (var (id, reading) in readings)
 		{
 			entries.TryGetValue(id, out var entry);
-			rows.Add([ActionLabel(id), $"{reading.Unmitigated * 100f:F0}%", $"{reading.UnderVulnerability * 100f:F0}%",
+			rows.Add([ActionLabel(id), .. SourceCells(id), $"{reading.Unmitigated * 100f:F0}%", $"{reading.UnderVulnerability * 100f:F0}%",
 				reading.Span > 0f ? $"{reading.Span:F1} s" : "-",
 				RevisionState(entry, OtherConfiguration.AimedHitConfirmed(id), game, v => $"{v.Unmitigated * 100f:F0}%"),
 				RunningReadings(entry, game)]);
@@ -237,7 +247,7 @@ public partial class MainWindow
 
 		Sort(rows);
 		return new LearnedTab(Loc.Text("Aimed hits on non-tanks"),
-			[Loc.Text("Action"), Loc.Text("Unmitigated"), Loc.Text("Under vulnerability"), Loc.Text("Series span"), Loc.Text("State"), Loc.Text("Readings in this version")], rows);
+			[Loc.Text("Action"), .. SourceColumns, Loc.Text("Unmitigated"), Loc.Text("Under vulnerability"), Loc.Text("Series span"), Loc.Text("State"), Loc.Text("Readings in this version")], rows);
 	}
 
 	// What a revised entry is in the running game version (concept 13, rules 4 and 7, stage 3).
@@ -278,11 +288,11 @@ public partial class MainWindow
 		var rows = new List<string[]>();
 		foreach (var (id, value) in store)
 		{
-			rows.Add([ActionLabel(id), show(value)]);
+			rows.Add([ActionLabel(id), .. SourceCells(id), show(value)]);
 		}
 
 		Sort(rows);
-		return new LearnedTab(name, [Loc.Text("Action"), column], rows);
+		return new LearnedTab(name, [Loc.Text("Action"), .. SourceColumns, column], rows);
 	}
 
 	private static Dictionary<uint, float> CopyAreaSeriesSpan() => new(OtherConfiguration.AreaSeriesSpan);
@@ -311,11 +321,11 @@ public partial class MainWindow
 		var rows = new List<string[]>();
 		foreach (var (id, hits) in counts)
 		{
-			rows.Add([ActionLabel(id), hits.ToString(), shares.TryGetValue(id, out var share) ? $"{share * 100f:F0}%" : "-"]);
+			rows.Add([ActionLabel(id), .. SourceCells(id), hits.ToString(), shares.TryGetValue(id, out var share) ? $"{share * 100f:F0}%" : "-"]);
 		}
 
 		Sort(rows);
-		return new LearnedTab(Loc.Text("Hit series"), [Loc.Text("Action"), Loc.Text("Hits in a row"), Loc.Text("Damage of a whole series to you, unmitigated")], rows);
+		return new LearnedTab(Loc.Text("Hit series"), [Loc.Text("Action"), .. SourceColumns, Loc.Text("Hits in a row"), Loc.Text("Damage of a whole series to you, unmitigated")], rows);
 	}
 
 	private static LearnedTab SleepOutcomeTab(string? game)
@@ -335,13 +345,13 @@ public partial class MainWindow
 			var lockState = unstoppable
 				? LockText(SleepLockRules.ActionState(true, marks, id, game), marks.Actions.GetValueOrDefault(id), game)
 				: reading.Stopped > 0 ? Loc.Text("stoppable") : "-";
-			rows.Add([ActionLabel(id), reading.Stopped > 0 ? Loc.Text("{0} (within {1:F1} s)", reading.Stopped, reading.LongestStop) : "0",
+			rows.Add([ActionLabel(id), .. SourceCells(id), reading.Stopped > 0 ? Loc.Text("{0} (within {1:F1} s)", reading.Stopped, reading.LongestStop) : "0",
 				reading.WentOff > 0 ? Loc.Text("{0} ({1:F1} s left at most)", reading.WentOff, reading.LatestWentOff) : "0",
 				unstoppable ? Loc.Text("a sleep does not stop it: {0}", lockState) : lockState]);
 		}
 
 		Sort(rows);
-		return new LearnedTab(Loc.Text("Sleep outcomes"), [Loc.Text("Action"), Loc.Text("Stopped"), Loc.Text("Went off"), Loc.Text("Lock")], rows);
+		return new LearnedTab(Loc.Text("Sleep outcomes"), [Loc.Text("Action"), .. SourceColumns, Loc.Text("Stopped"), Loc.Text("Went off"), Loc.Text("Lock")], rows);
 	}
 
 	private static LearnedTab SleepKindTab(string? game)
@@ -379,14 +389,14 @@ public partial class MainWindow
 				var sighting = OtherConfiguration.HarmfulCastSightings.GetValueOrDefault(id);
 				var here = sighting != null && game != null && sighting.Game == game;
 				var before = sighting == null ? 1 : sighting.Before + (here ? 0 : sighting.With);
-				rows.Add([ActionLabel(id), marks.HasFlag(HarmfulCast.HarmsMember) ? Loc.Text("yes") : "-",
+				rows.Add([ActionLabel(id), .. SourceCells(id), marks.HasFlag(HarmfulCast.HarmsMember) ? Loc.Text("yes") : "-",
 					marks.HasFlag(HarmfulCast.AidsEnemy) ? Loc.Text("yes") : "-", sighting is { Refuted: true } ? Loc.Text("refuted: not stopped") : Loc.Text("stopped"),
 					here ? Loc.Text("{0} with, {1} without", sighting!.With, sighting.Without) : "-", before.ToString()]);
 			}
 		}
 
 		Sort(rows);
-		return new LearnedTab(Loc.Text("Harmful casts"), [Loc.Text("Action"), Loc.Text("Harmful status on a member"), Loc.Text("Strengthened or healed an enemy"), Loc.Text("State"),
+		return new LearnedTab(Loc.Text("Harmful casts"), [Loc.Text("Action"), .. SourceColumns, Loc.Text("Harmful status on a member"), Loc.Text("Strengthened or healed an enemy"), Loc.Text("State"),
 			Loc.Text("Landings in this version"), Loc.Text("With it before")], rows);
 	}
 
@@ -776,14 +786,14 @@ public partial class MainWindow
 				var sighting = OtherConfiguration.ActionPenaltySightings.GetValueOrDefault(id);
 				var here = sighting != null && game != null && sighting.Game == game;
 				var before = sighting == null ? 1 : sighting.Before + (here ? 0 : sighting.With);
-				rows.Add([ActionLabel(id), StatusLabel(status), sighting is { Refuted: true } ? Loc.Text("refuted: holds no spells") : Loc.Text("holds spells"),
+				rows.Add([ActionLabel(id), .. SourceCells(id), StatusLabel(status), sighting is { Refuted: true } ? Loc.Text("refuted: holds no spells") : Loc.Text("holds spells"),
 					here ? Loc.Text("{0} with, {1} without", sighting!.With, sighting.Without) : "-", before.ToString()]);
 			}
 		}
 
 		Sort(rows);
 		return new LearnedTab(Loc.Text("Penalty casts"),
-			[Loc.Text("Action"), Loc.Text("Status laid"), Loc.Text("State"), Loc.Text("Landings in this version"), Loc.Text("With the status before")], rows);
+			[Loc.Text("Action"), .. SourceColumns, Loc.Text("Status laid"), Loc.Text("State"), Loc.Text("Landings in this version"), Loc.Text("With the status before")], rows);
 	}
 
 	private static LearnedTab MarkerTab(string? game)
@@ -820,6 +830,18 @@ public partial class MainWindow
 		}
 
 		return name.Length > 0 ? $"{name} ({id})" : $"#{id}";
+	}
+
+	// Who used an enemy action last, and where; "-" until it comes again after a table from before A1350.
+	private static string[] SourceCells(uint id)
+	{
+		if (LearnedSources.Of(id) is not { } source)
+		{
+			return ["-", "-"];
+		}
+
+		var enemy = source.Enemy != 0 ? CrucibleBoard.EnemyName(source.Enemy) : string.Empty;
+		return [enemy.Length > 0 ? enemy : "-", $"{AreaName(source.Area)} ({source.Area})"];
 	}
 
 	private static string StatusLabel(uint id)

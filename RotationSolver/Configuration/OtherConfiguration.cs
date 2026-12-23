@@ -248,6 +248,15 @@ internal sealed partial class OtherConfiguration
 	internal static Dictionary<uint, Sighting> HarmfulCastSightings = [];
 
 	/// <summary>
+	/// Concept 13, "Stufe 5" (A1350): per learned enemy action, who used it last and where - for the learned tables' tabs.
+	/// Under <see cref="LearnedSourcesGate"/>.
+	/// </summary>
+	internal static Dictionary<uint, LearnedSource> LearnedActionSources = [];
+
+	/// <summary>Guards <see cref="LearnedActionSources"/> against the save on a pool thread.</summary>
+	internal static readonly object LearnedSourcesGate = new();
+
+	/// <summary>
 	/// B5 of the beastmaster (concept 01, A638): per area (TerritoryType), the highest level of the player at which a
 	/// danger came there - learned in play over every session, only rising. Changed and read on the game thread under
 	/// <see cref="DangerousAreasGate"/>.
@@ -1109,6 +1118,8 @@ internal sealed partial class OtherConfiguration
 			v => { lock (ActionPenaltyGate) { ActionPenaltySightings = SightingRules.Whole(v); } }),
 		new LocalFile<Dictionary<uint, Sighting>>(nameof(HarmfulCastSightings), CopyHarmfulCastSightings,
 			v => { lock (HarmfulCastsGate) { HarmfulCastSightings = SightingRules.Whole(v); } }),
+		new LocalFile<Dictionary<uint, LearnedSource>>(nameof(LearnedActionSources), CopyLearnedActionSources,
+			v => { lock (LearnedSourcesGate) { LearnedActionSources = v; } }),
 		new SetList(nameof(HostileCastingStop), ActionLists.HostileCastingStop, () => HostileCastingStop, v => HostileCastingStop = v, 3715, 3719, 3720, 3721, 3722),
 		new LocalFile<Dictionary<uint, List<string>>>(nameof(NorthHornWeaknessRecords), () => NorthHornWeaknessRecords, v => NorthHornWeaknessRecords = v),
 		new LocalFile<Dictionary<uint, List<string>>>(nameof(SouthHornWeaknessRecords), () => SouthHornWeaknessRecords, v => SouthHornWeaknessRecords = v),

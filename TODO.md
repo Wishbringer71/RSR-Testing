@@ -31,14 +31,6 @@ Wirkung im Kampf).
 
 ## Defekte
 
-### Anzeige der gelernten Tabellen: Wirkender und Gebiet fehlen · N
-
-Die Reiter der Aktionsspeicher zeigen keinen Wirkenden und kein Gebiet, die Regel 10 und seine Prüffrage verlangen; er
-sieht nicht, welcher Gegner eine Aktion wirkt.
-Ort: Aktionsspeicher und Reiter der gelernten Tabellen.
-Nächster Schritt: Name des Wirkenden und Gebiet je Eintrag ablegen und zeigen; dann Code.
-Konzept 13, „Stufe 5: Anzeige (Regel 10)“.
-
 ### Aktionsmatrix: gehaltene Kanäle ohne Sperre, Phantom Flurry fehlt · N
 
 Die erzeugte Matrix führt Flamethrower, Apokalypsis und Chelonian Gate ohne die Sperre, die sie hält, und Phantom Flurry

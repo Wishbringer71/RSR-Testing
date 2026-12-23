@@ -1896,7 +1896,7 @@ begründet.
 | R2 | „alte daten [nicht] dauerhaft unwidersprochen und ungeprüft nach einem versionssprung" (28.10.2026) | Nach einem Versionssprung spart kein Eintrag Schutz, bis die laufende Version ihn sauber gemessen hat; ein abgeschwächter fester Treffer wird widerlegt | Regeln 4, 5, 5b und der gleichbleibende Abfall; „Stufe 2: Regel 4 für Fläche und Tankbuster“, „Stufe 3: Senken nach Regel 5, 5b und gleichbleibendem Abfall“ | `check_learned_readers.py`; Spurzeilen „not confirmed in this game version" und je Widerlegung | `learned_revision_model.py`, `learned_oldfile_model.py`, `DefenseTrace.log` |
 | R3 | Das Überleben zählt; die Revision abgesichert und gehärtet (29.10.2026, A443) | Jeder Fehler endet im schützenden Zustand | Regel 7 | Tabelle in Regel 7 | `learned_store_model.py` mit eingebauten Fehlern |
 | R4 | seine Prüffälle (29.10.2026) | Ein härter gewordener Treffer ist ab dem zweiten Cast geschützt; ein fester, abgeschwächter nach der ersten sauberen Landung widerlegt | „Seine Prüffälle: was vor dem Einschlag erkennbar ist und was danach“ | Beispiele 1 und 2 | `learned_revision_model.py`, zweiter Teil |
-| R5 | Anzeige und Bearbeitung prüfen (28.10.2026) | Er sieht je Speicher Wert und Zustand; bearbeiten kann er nichts | Regel 10; „Stufe 5: Anzeige (Regel 10)“ | Reiter im Listenfenster; Abweichung: Wirkender und Gebiet fehlen den Aktionsspeichern | Ansicht im Spiel |
+| R5 | Anzeige und Bearbeitung prüfen (28.10.2026) | Er sieht je Speicher Wert und Zustand; bearbeiten kann er nichts | Regel 10; „Stufe 5: Anzeige (Regel 10)“ | Reiter im Listenfenster, je Aktion mit Wirkendem und Gebiet | Ansicht im Spiel |
 | R6 | „wo Schlaf nicht wirkt, soll er nicht immer wieder versucht werden" (Konzept 08, „Gespeichertes Wissen“) | Je Sperre und Spielversion höchstens ein Schlafversuch, nur auf einem GCD, den keine Heilung braucht | „Stufe 4: Sperren nach Regel 6“, 4b | Spurzeile je Versuch, Kopfzeile je Sperrart | `revision_harness/run.sh` (`LearnedLocks.cs` gegen ein Orakel), `DefenseTrace.log` |
 
 | Annahme | Wert | Herkunft | Wenn sie nicht stimmt |
@@ -2048,8 +2048,8 @@ der Messungen, Zahl der sauberen Messungen, niedrigster und höchster sauberer M
 am Gegner, ohne Verwundbarkeit auf dem Gemessenen – beides verfälscht nach oben und weitet sonst die Streuung, an der
 Regel 5 die Varianten einer Aktion erkennt –, und ohne einen geschluckten Teil, der offen blieb. Eine Messung ohne
 Stufensynchronisation wird gar nicht abgelegt (Regel 8). Dazu ein dritter Platz für einen widerlegten Wert (gelöscht
-wird er nicht, nur nicht mehr gelesen) und der Name des Wirkenden (Blattzeile, für die Anzeige; den Aktionsspeichern,
-deren Schlüssel die Aktion ist, fehlt er, Abschnitt „Stufe 5: Anzeige (Regel 10)“). Mehr Schichten entstehen nicht: Ein
+wird er nicht, nur nicht mehr gelesen) und der Name des Wirkenden (Blattzeile, für die Anzeige; für die Aktionsspeicher
+in einer eigenen Datei, Abschnitt „Stufe 5: Anzeige (Regel 10)“, *Wirkender und Gebiet*). Mehr Schichten entstehen nicht: Ein
 zweiter Versionssprung ohne neue Messung lässt die übernommene Schicht, wie sie ist. Jeder Platz kommt mit der Stufe,
 die ihn liest (Regel 12): die beiden Schichten und die Quarantäne mit Stufe 1, der widerlegte Wert mit Stufe 3 – jeweils
 als zusätzliches Feld, das eine ältere Datei leer liest (Abschnitt „Stufe 1: Speicher, Übernahme, Sicherung").
@@ -2174,7 +2174,7 @@ Zeile im `DefenseTrace.log`; die Kopfzeile zählt je Speicher die Zustände. Die
 keine Ablesung.
 
 **10. Anzeige: ja; Bearbeiten: nein.** Im Listenfenster neben Upstreams Listen je Speicher eine Tabelle: Aktion im
-Client-Namen, Wirkender, Gebiet (den Aktionsspeichern fehlen beide, Abschnitt „Stufe 5: Anzeige (Regel 10)“), Wert
+Client-Namen, Wirkender, Gebiet (Abschnitt „Stufe 5: Anzeige (Regel 10)“, *Wirkender und Gebiet*), Wert
 (Anteil der Maximalgesundheit, Treffer je Serie, Status, Schlafergebnis), Zustand mit Revision und Zahl der sauberen
 Messungen, bei einem Tankbuster-Eintrag, den die Flächenliste übergeht, „jetzt Fläche". Suche und Kopieren wie Upstreams
 Listen; gezeichnet nur die sichtbaren Zeilen (ImGui-Clipper), Blattnamen zwischengespeichert, kein Schreiben aus der
@@ -2196,7 +2196,7 @@ Aufnahme unter Unverwundbarkeit, Messung ohne Synchronisation –: unabhängig v
 (A456, Abschnitt „Stufe 1: Speicher, Übernahme, Sicherung“). (2) Regel 4 für Fläche und Tankbuster – gebaut (A481,
 Abschnitt „Stufe 2: Regel 4 für Fläche und Tankbuster“). (3) Regeln 5 und 5b – gebaut (A492, Abschnitt
 „Stufe 3: Senken nach Regel 5, 5b und gleichbleibendem Abfall“). (4) Sperren nach Regel 6 – gebaut (A493, A494,
-Abschnitt „Stufe 4: Sperren nach Regel 6“). (5) Anzeige – gebaut ohne Wirkenden und Gebiet je Aktion (A496, Abschnitt
+Abschnitt „Stufe 4: Sperren nach Regel 6“). (5) Anzeige – gebaut (A496, Wirkender und Gebiet je Aktion A1350, Abschnitt
 „Stufe 5: Anzeige (Regel 10)“). (6) Senken der nur schützend gelesenen Speicher – gebaut (A1047, Abschnitt
 „Stufe 6: Senken der nur schützend gelesenen Speicher“). (7) Gelernte Listen außerhalb der Schadenstabellen – gebaut
 (A1050, Abschnitt „Stufe 7: Gelernte Listen außerhalb der Schadenstabellen“). Rückbau einer Stufe: ihr Messverfahren
@@ -2676,14 +2676,30 @@ sehen, und seinen Zustand unter der Spielversion. Bearbeiten kann er nichts (Reg
 
 **Wo:** im Listenfenster ein eigener Abschnitt „Learned tables" neben Upstreams Listen, immer sichtbar, auch wenn die
 Abwehr aus ist – Schlaf, Pyretisch und DoT hängen nicht an ihr. Eine Reiterleiste, ein Reiter je Speicher; oben ein
-Suchfeld (Name oder Id) und „Copy", das die Zeilen des offenen Reiters als Text mit Tabulatoren in die Zwischenablage
+Suchfeld (Name oder Id; in den Aktionsreitern auch Gegner und Gebiet) und „Copy", das die Zeilen des offenen Reiters als Text mit Tabulatoren in die Zwischenablage
 legt, Kopfzeile zuerst.
 
-**Was je Reiter** – gezeigt wird, was der Speicher führt. Regel 10 verlangt dazu je Aktion Wirkenden und Gebiet, Regel 2
-das Namensfeld des Wirkenden; die Aktionsspeicher führen beide nicht, ihr Schlüssel ist die Aktion (Abweichung beim Bau,
-A496). *Defekt* (TODO, „Anzeige der gelernten Tabellen: Wirkender und Gebiet fehlen“): Konstruktion: Name des Wirkenden
-und Gebiet je Eintrag beim Messen ablegen, als zusätzliche Felder, die eine ältere Datei leer liest; Preis der
-Konstruktion: zwei Felder je Eintrag, und eine Aktion mehrerer Wirkender zeigt den zuletzt gemessenen. Bis dahin:
+*Wirkender und Gebiet* (A1350): Jeder Reiter, dessen Schlüssel die Aktion eines Gegners ist, zeigt nach ihr den Gegner,
+der sie zuletzt wirkte, und das Gebiet dazu, beide im Client-Namen; „-“, solange sie seit der Aufzeichnung nicht wieder
+kam. Das Suchfeld findet auch über beide: Wer den Namen eines Bosses oder eines Dungeons eingibt, sieht, was RSR über
+dessen Aktionen gelernt hat.
+
+- *Wo es liegt:* eine Datei für alle Aktionsspeicher (`LearnedActionSources.json`), je Aktion die Blattzeile des
+  Gegnernamens und das Gebiet. Verworfen: zwei Felder je Eintrag in jedem Speicher – neun Speicher, mehrere davon mit
+  einer bloßen Zahl als Wert, deren Dateiformat und Revision sich dafür ändern müsste, für eine Angabe, die keine Regel
+  liest; und den Namen aus der offenen Welt nachschlagen (wie bei der Gegnerart) – das nennt nur, wer gerade dasteht.
+- *Wann es entsteht:* Jede Landung einer gegnerischen Aktion merkt sich Wirkenden und Gebiet für die Sitzung; ein Wirken,
+  das ein Schlaf stoppte, landet nie, deshalb merkt es dort die Schlafbeobachtung. Geschrieben wird am Kampfende, einmal, und nur für Aktionen, die in einem
+  der Speicher stehen und deren Angabe neu ist. Im Kampf schreibt es nichts.
+- *Preis:* Eine Aktion mehrerer Wirkender zeigt den letzten. Ein Helfer ohne Namen lässt den Namen stehen, den dasselbe
+  Gebiet schon ergab. Alte Einträge füllen sich erst, wenn ihre Aktion wieder kommt; ein Absturz im Kampf verliert die
+  Angaben dieses Kampfes, nicht die gelernten Werte.
+- *Falsifikation:* „Kein Defekt“ – hält nicht: Aktionsnamen wiederholen sich über Bosse, ohne Gegner und Gebiet sagt eine
+  Zeile nicht, wovon sie handelt. „Option falsch“ – ein Name statt der Blattzeile wäre nach einem Wechsel der
+  Clientsprache falsch; abgelegt wird deshalb die Zeile. „Ausgeliefert, und nichts ändert sich“ – die Spalten bleiben leer,
+  wenn die Landung nicht als gegnerisch gilt; dieselbe Prüfung öffnet aber schon die Messung der Treffer.
+
+**Was je Reiter** – gezeigt wird, was der Speicher führt, in den Aktionsreitern dazu Wirkender und Gebiet:
 
 | Reiter | Speicher | Spalten |
 |---|---|---|
@@ -2717,7 +2733,8 @@ einmal je Sekunde und nur, solange der Abschnitt offen ist; Aktions-, Status- un
 zwischengespeichert. Gezeichnet werden nur die sichtbaren Zeilen (ImGui-Clipper). Geschrieben wird nichts.
 
 **Prüfmittel:** `check_learned_display.py` (in der CI): Jeder gelernte Speicher in `OtherConfiguration.Files` hat
-einen Reiter; ein neuer Speicher ohne Reiter ist ein Befund. Selbsttest gegen einen Speicher ohne Reiter.
+einen Reiter, und jede Zeile, die mit einer Aktion beginnt, trägt Wirkenden und Gebiet; ein neuer Speicher ohne Reiter
+und ein Aktionsreiter ohne die beiden Spalten sind Befunde. Selbsttest gegen beide.
 
 **Verworfen:**
 - *Die Werte in Upstreams Aktionslisten anhängen* (wie heute die Anteile der Fläche): Dort stehen nur gelistete
