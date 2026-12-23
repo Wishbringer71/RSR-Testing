@@ -228,7 +228,7 @@ Aus den Wirktexten; Art je Aktion: Abwehr (bewertet in `DefensiveValues` oder Wi
 | Aktion | Art | Befund | Gegenseite |
 |---|---|---|---|
 | Detonator | sonstige | hebt Wildfire auf | Wildfire |
-| Flamethrower | Angriff | endet bei jeder weiteren Aktion oder Bewegung (Kanal); keine Aktionssperre: RSRs nächste Aktion beendet ihn; Bewegungssperre: PosFlameThrower (an; wirkt nur mit PoslockCasting) | jede Aktion |
+| Flamethrower | Angriff | endet bei jeder weiteren Aktion oder Bewegung (Kanal); Aktionssperre: allgemeine Kanalhaltung hält GCD und Fähigkeit, solange der Status liegt und der Spieler steht und ein Gegner vor ihm; Sicherheitswege gehen durch; Bewegungssperre: PosFlameThrower (an; wirkt nur mit PoslockCasting) | jede Aktion |
 
 ### Verlängerung, Aufbau, Umschalten
 

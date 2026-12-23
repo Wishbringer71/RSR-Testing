@@ -314,8 +314,8 @@ Aus den Wirktexten; Art je Aktion: Abwehr (bewertet in `DefensiveValues` oder Wi
 |---|---|---|---|
 | Angel's Snack | Heilung | gemeinsame Abklingzeit (Heilung / Abwehr) | Dragon Force |
 | Angel's Snack | Heilung | gemeinsame Abklingzeit (Heilung / Angriff) | Matra Magic |
-| Apokalypsis | Angriff | endet bei jeder weiteren Aktion oder Bewegung (Kanal); keine Aktionssperre: RSRs nächste Aktion beendet ihn; Bewegungssperre: PosApokalypsis (an; wirkt nur mit PoslockCasting) | jede Aktion |
-| Chelonian Gate | Abwehr | endet bei jeder weiteren Aktion oder Bewegung (Kanal); keine Aktionssperre: RSRs nächste Aktion beendet ihn; Bewegungssperre: PosChelonianGate (an; wirkt nur mit PoslockCasting) | jede Aktion |
+| Apokalypsis | Angriff | endet bei jeder weiteren Aktion oder Bewegung (Kanal); Aktionssperre: allgemeine Kanalhaltung hält GCD und Fähigkeit, solange der Status liegt und der Spieler steht und ein Gegner vor ihm; Sicherheitswege gehen durch; Bewegungssperre: PosApokalypsis (an; wirkt nur mit PoslockCasting) | jede Aktion |
+| Chelonian Gate | Abwehr | endet bei jeder weiteren Aktion oder Bewegung (Kanal); Aktionssperre: allgemeine Kanalhaltung hält GCD und Fähigkeit, solange der Status liegt und der Spieler steht; Sicherheitswege gehen durch; Bewegungssperre: PosChelonianGate (an; wirkt nur mit PoslockCasting) | jede Aktion |
 | Chelonian Gate | Abwehr | gemeinsame Abklingzeit (Abwehr / Angriff) | Ruby Dynamics |
 | Chelonian Gate | Abwehr | gemeinsame Abklingzeit (Abwehr / Angriff) | The Rose of Destruction |
 | Dragon Force | Abwehr | gemeinsame Abklingzeit (Abwehr / Angriff) | Matra Magic |
@@ -323,6 +323,7 @@ Aus den Wirktexten; Art je Aktion: Abwehr (bewertet in `DefensiveValues` oder Wi
 | Final Sting | Angriff | nicht nutzbar unter Brush | Brush |
 | Matra Magic | Angriff | gemeinsame Abklingzeit (Angriff / Abwehr) | Dragon Force |
 | Matra Magic | Angriff | gemeinsame Abklingzeit (Angriff / Heilung) | Angel's Snack |
+| Phantom Flurry | Angriff | endet bei jeder weiteren Aktion oder Bewegung (Kanal); Aktionssperre: BlulockCasting (an) hält GCD, BlulockCasting (an) hält Fähigkeit; Bewegungssperre: PosPhantomFlurry (an; wirkt nur mit PoslockCasting) | jede Aktion |
 | Ruby Dynamics | Angriff | gemeinsame Abklingzeit (Angriff / Abwehr) | Chelonian Gate |
 | Self-destruct | Angriff | nicht nutzbar unter Brush | Brush |
 | The Rose of Destruction | Angriff | gemeinsame Abklingzeit (Angriff / Abwehr) | Chelonian Gate |

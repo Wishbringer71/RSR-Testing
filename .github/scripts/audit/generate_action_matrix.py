@@ -180,7 +180,8 @@ def parse_texts(text):
 NAME = r"[A-Z][\w'’]*(?: (?:of |the )?[A-Z][\w'’]*)*"
 # Interplay and time. What a text says about an effect being ended, blocking the GCD, being barred,
 # extended, stacked, removed, or producing a resource.
-CHANNEL = re.compile(r"[Ee]ffect ends upon using another action or moving")
+# Phantom Flurry's text spares its own second press; it is a channel like the others.
+CHANNEL = re.compile(r"[Ee]ffect ends upon using (?:another action|an action other than [\w' ]+?) or moving")
 TOGGLE = re.compile(r"[Ee]ffect ends upon reuse")
 GCD_BLOCK = re.compile(r"Triggers the cooldown of weaponskills(?: mudra and Ninjutsu)? upon execution")
 CANCELS_AUTO = re.compile(r"Cancels auto-attack")
@@ -384,9 +385,39 @@ def with_parts(path):
 
 @functools.lru_cache(maxsize=None)
 def central_channel_locks():
-    return channel_locks(with_parts(CENTRAL / "CustomRotation_GCD.cs"),
-                         with_parts(CENTRAL / "CustomRotation_Ability.cs"),
-                         with_parts(layout.CONFIGS / "Configs.cs"))
+    locks = channel_locks(with_parts(CENTRAL / "CustomRotation_GCD.cs"),
+                          with_parts(CENTRAL / "CustomRotation_Ability.cs"),
+                          with_parts(layout.CONFIGS / "Configs.cs"))
+    kept = kept_channels(with_parts(layout.CODE / "Engine" / "State" / "DataCenter.cs"))
+    if not kept:
+        raise SystemExit("generate_action_matrix: DataCenter.KeptChannels not found - the channels RSR keeps would read as unheld")
+    return locks, kept
+
+
+def kept_channels(code):
+    """The channels every action's check keeps (`DataCenter.KeptChannels`, concept 03, "Kanäle halten, solange sie
+    nützen"): {action: whether only while an enemy stands before the player}."""
+    table = re.search(r"\bKeptChannels =\s*\[(.*?)\n\s*\];", code, re.S)
+    return {} if table is None else {
+        m.group(1): m.group(2) == "true"
+        for m in re.finditer(r"\(ActionID\.(\w+PvE), StatusID\.\w+, (true|false)\)", table.group(1))}
+
+
+def channel_hold(ident, locks, kept):
+    """What the matrix says of a channel: which rule of RSR keeps it from ending it, and the movement lock. A second row
+    of the same action (`PhantomFlurryPvE_23289`, the press that ends the channel) reads the first one's."""
+    base = re.sub(r"_\d+$", "", ident)
+    own = locks.get(ident) or locks.get(base, [])
+    held = [f"{opt} ({'an' if on else 'aus'}) hält {path}" + (" nur bei angekündigtem Flächenschaden" if area else "")
+            for opt, on, path, area in own if path != "Bewegung"]
+    if base in kept:
+        held.append("allgemeine Kanalhaltung hält GCD und Fähigkeit, solange der Status liegt und der Spieler steht"
+                    + (" und ein Gegner vor ihm" if kept[base] else "") + "; Sicherheitswege gehen durch")
+    moving = [f"{opt} ({'an' if on else 'aus'}; wirkt nur mit PoslockCasting)"
+              for opt, on, path, _area in own if path == "Bewegung"]
+    return ("endet bei jeder weiteren Aktion oder Bewegung (Kanal); "
+            + ("Aktionssperre: " + ", ".join(held) if held else "keine Aktionssperre: RSRs nächste Aktion beendet ihn")
+            + ("; Bewegungssperre: " + ", ".join(moving) if moving else ""))
 
 
 def channel_locks(gcd_code, ability_code, configs_code):
@@ -926,7 +957,7 @@ def analyse(job, actions, job_actions, traits, general_actions, central, central
             unchecked.append((ident, needs))
     # Interplay and time (concept 14, "Wechselwirkungen und Zeit").
     rated = rated_ids()
-    locks = central_channel_locks()
+    locks, kept = central_channel_locks()
     # A window read through a Has<X> property of the base rotation (HasHypercharged) is the status it
     # tests.
     prop_status = dict(re.findall(r"public static bool (Has\w+)\s*=>\s*StatusHelper\.PlayerHasStatus\(true,\s*StatusID\.(\w+)\)",
@@ -956,15 +987,7 @@ def analyse(job, actions, job_actions, traits, general_actions, central, central
         for k, v in facts[i]:
             f.setdefault(k, []).append(v)
         if "channel" in f:
-            held = [f"{opt} ({'an' if on else 'aus'}) hält {path}"
-                    + (" nur bei angekündigtem Flächenschaden" if area else "")
-                    for opt, on, path, area in locks.get(i, []) if path != "Bewegung"]
-            moving = [f"{opt} ({'an' if on else 'aus'}; wirkt nur mit PoslockCasting)"
-                      for opt, on, path, _area in locks.get(i, []) if path == "Bewegung"]
-            interplay.append((i, "endet bei jeder weiteren Aktion oder Bewegung (Kanal); "
-                              + ("Aktionssperre: " + ", ".join(held) if held
-                                 else "keine Aktionssperre: RSRs nächste Aktion beendet ihn")
-                              + ("; Bewegungssperre: " + ", ".join(moving) if moving else ""), "jede Aktion"))
+            interplay.append((i, channel_hold(i, locks, kept), "jede Aktion"))
         # Only a defense or a heal that takes the GCD takes it from an attack; a mudra or a dance step
         # that takes it is part of the attack.
         if "gcd" in f and kinds[i] in ("Abwehr", "Heilung"):
@@ -1275,6 +1298,20 @@ def self_test():
                                        ("PldlockCasting", False, "Fähigkeit", True),
                                        ("PosPassageOfArms", False, "Bewegung", False)]:
         return f"channel locks misread: {got}"
+    if ("channel", None) not in interplay_of("Effect ends upon using an action other than Phantom Flurry or moving "
+                                             "(including facing a different direction).") \
+            or ("channel", None) in interplay_of("Effect ends upon use of any action other than Sprint, or upon reuse."):
+        return "a channel that spares its own second press was missed, or an effect that allows moving read as one"
+    kept = kept_channels("\tprivate static readonly (ActionID Action, StatusID Status, bool N)[] KeptChannels =\n\t[\n"
+                         "\t\t(ActionID.FlamethrowerPvE, StatusID.Flamethrower, true),\n"
+                         "\t\t(ActionID.ChelonianGatePvE, StatusID.ChelonianGate, false),\n\t];\n")
+    if kept != {"FlamethrowerPvE": True, "ChelonianGatePvE": False}:
+        return f"the kept channels misread: {kept}"
+    flurry = {"PhantomFlurryPvE": [("BlulockCasting", True, "GCD", False)]}
+    if "keine Aktionssperre" in channel_hold("FlamethrowerPvE", {}, kept) \
+            or "keine Aktionssperre" in channel_hold("PhantomFlurryPvE_23289", flurry, kept) \
+            or "keine Aktionssperre" not in channel_hold("ImprovisationPvE", flurry, kept):
+        return "a kept channel reads as unheld, or one RSR ends as held"
     loops = find_loops(
         {"a": [("needs", "Enhanced Gallows"), ("grants", "Enhanced Gibbet")],
          "b": [("needs", "Enhanced Gibbet"), ("grants", "Enhanced Gallows")],

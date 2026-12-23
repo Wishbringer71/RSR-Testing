@@ -41175,6 +41175,15 @@ Die acht Reiter der gelernten Tabellen, deren Zeilen gegnerische Aktionen sind, 
   Aktion und dem Gebiet des Kampfes vor; widerlegt, wenn sie fehlt oder ein anderes Gebiet nennt.
 - *Prüfgrad:* Code, Compile, Prüfskripte; Anzeige nicht im Spiel gesehen.
 
+Die erzeugte Aktionsmatrix nannte Flamethrower, Apokalypsis und Chelonian Gate „keine Aktionssperre“ und führte Phantom
+Flurry nicht als Kanal. Das Verhalten im Kampf war richtig, die Auskunft darüber falsch.
+- *Behoben:* Der Generator liest die allgemeine Kanalhaltung (`DataCenter.KeptChannels`) und erkennt die Kanalformel, die
+  die eigene zweite Aktion ausnimmt. „Keine Aktionssperre“ tragen nur noch Improvisation und Meditate, die RSR
+  absichtlich beendet.
+- *Absicherung:* Findet der Generator die Tabelle der Kanalhaltung nicht, bricht er ab, statt wieder „keine“ zu schreiben;
+  Selbsttest für beide Seiten.
+- *Prüfgrad:* Prüfskript, alle Wirktexte mit „Effect ends upon“ gelesen; kein Code des Plugins geändert.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

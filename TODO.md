@@ -31,14 +31,6 @@ Wirkung im Kampf).
 
 ## Defekte
 
-### Aktionsmatrix: gehaltene Kanäle ohne Sperre, Phantom Flurry fehlt · N
-
-Die erzeugte Matrix führt Flamethrower, Apokalypsis und Chelonian Gate ohne die Sperre, die sie hält, und Phantom Flurry
-nicht als Kanal; wer sie liest, erhält für vier Kanäle eine falsche Sperre.
-Ort: Generator der Aktionsmatrix.
-Nächster Schritt: allgemeine Kanalhaltung als Sperre führen, die Formel von Phantom Flurry erkennen.
-Konzept 14, „Was die Matrix enthält“.
-
 ### Masked Carnivale: Immunitätssperre sperrt Spucksardine gegen stichimmune Gegner · N
 
 Mit der Immunitätssperre (ab Werk an) unterbricht RSR Golden Tongue der Schleime auf Stufe 2 und Guimauves auf Stufe 9

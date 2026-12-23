@@ -79,13 +79,11 @@ Baums, sondern quer dazu. Die Matrix zeigt es; eine Entscheidung verlangt es nic
 | RSR | Basisrotation (`Modify…`: `StatusNeed`, `StatusProvide`, `ComboIds`, `ActionCheck`) und Standardrotation | StatusNeed · ComboIds · ActionCheck liest · Regel prüft (Bedingung derselben oder einer umschließenden Abfrage) · Regel sperrt vorher (frühere Abfrage derselben Methode, die ohne Wirken zurückkehrt) |
 | Zeit und Wechselwirkung | Wirktexte; die Aktionssperren am Anfang der GCD- und Fähigkeitswahl und die Bewegungssperren (`Configs`) | Art (Abwehr, Heilung, Angriff, sonstige) · Kanal und die RSR-Sperre, die ihn hält · hebt Status auf · nicht nutzbar unter Status · Verlängerung mit Obergrenze · Stapel · Umschalten · Ressource erzeugt und verbraucht · Kreisläufe · leere Werte im Wirktext |
 
-*Abweichung der erzeugten Matrix:* Für die Kanäle, die RSR nach der allgemeinen Regel hält (Flamethrower, Apokalypsis,
-Chelonian Gate; Konzept 03, „Kanäle halten, solange sie nützen“), schreibt die Matrix
-„keine Aktionssperre: RSRs nächste Aktion beendet ihn“; sie kennt nur die Sperren je Job (`PldlockCasting`,
-`AstlockCasting`). Phantom Flurry (Blaumagier) fehlt in ihrer Kanalliste: Sein Wirktext lautet
-„Effect ends upon using an action other than Phantom Flurry or moving“ und fällt nicht unter die Formel, an der die
-Matrix Kanäle erkennt. Wer die Matrix liest, erhält für vier Kanäle eine falsche Sperre (TODO,
-„Aktionsmatrix: gehaltene Kanäle ohne Sperre, Phantom Flurry fehlt“).
+*Kanäle:* Ein Kanal ist, was laut Wirktext mit einer weiteren Aktion oder einer Bewegung endet – auch in der Fassung von
+Phantom Flurry (Blaumagier), die nur die eigene zweite Aktion ausnimmt. Je Kanal nennt die Matrix, was RSR tut, bevor es
+ihn beendet: die Sperre mit eigener Option (`PldlockCasting`, `AstlockCasting`, `BlulockCasting`) oder die allgemeine Kanalhaltung
+(Flamethrower, Apokalypsis, Chelonian Gate; Konzept 03, „Kanäle halten, solange sie nützen“), beide aus dem Code gelesen.
+„Keine Aktionssperre“ steht nur, wo RSRs nächste Aktion den Kanal beendet: Improvisation und Meditate.
 
 **Nutzung je Aktion:**
 - *direkt*: gewirkt — `CanUse` mit echtem Ausgabeziel (`out act`, `out var act`) oder als die
