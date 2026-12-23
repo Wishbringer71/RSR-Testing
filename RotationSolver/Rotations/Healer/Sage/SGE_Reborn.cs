@@ -992,7 +992,7 @@ public sealed partial class SGE_Reborn : SageRotation
 
 		if (DyskrasiaPvE.CanUse(out act))
 		{
-			return true;
+			return ToxikonOver(DyskrasiaPvE, ref act);
 		}
 
 		if (DoEukrasianDosisIii(out act))
@@ -1012,7 +1012,7 @@ public sealed partial class SGE_Reborn : SageRotation
 
 		if (DosisPvE.CanUse(out act))
 		{
-			return true;
+			return ToxikonOver(DosisPvE, ref act);
 		}
 
 		if (OOCEukrasia && !InCombat && !HasEukrasia && EukrasiaPvE.CanUse(out act))

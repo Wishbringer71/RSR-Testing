@@ -61,6 +61,7 @@ What this release changes in the fight. For the whole distance from upstream, se
 - **Sage:** Krasis now also goes on the tank ahead of Taurochole and Druochole, below "Health threshold tank party member needs to use Krasis", unless the tank is about to fall.
 - **White Mage:** in high-end duties, Afflatus Misery no longer waits for a buff window that will not come before the target dies.
 - **Scholar:** on a boss, Baneful Impaction waits for your party's raid buffs, at the latest until Chain Stratagem runs out. A damage over time keeps the buffs it was applied under.
+- **Sage:** Toxikon goes in place of Dyskrasia or Dosis wherever it deals more, which is on every pack of two or more. It used to be kept for movement only, and the Addersting your barriers earned went to waste. On a single target it goes with a full gauge while your own barrier stands.
 
 ## White Mage
 

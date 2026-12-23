@@ -244,10 +244,10 @@ GeneralGCD
   ├ 2  Zustand        Party-/Tank-Scan (Pneuma)
   ├ 3  Ressource      Phlegma (Ladungs-Overcap, in Bewegung auch die letzte), nicht unter Eukrasia
   ├ 4  Bewegung       Toxikon bei IsMoving; Eukrasian Dosis vor ihrer Zeit als Eukrasia-Ziel, wenn kein Zauber startbar ist (A603)
-  ├ 5  AoE            Eukrasian Dyskrasia → Dyskrasia;
+  ├ 5  AoE            Eukrasian Dyskrasia → Toxikon, wo es mehr bringt → Dyskrasia;
                       fälliger DoT zuerst, wo er mehr bringt (Konzept 03, „Fälliger DoT vor dem Flächenzauber“)
   ├ 6  DoT            Eukrasian Dosis III → II → Dosis  (Level-Kette)
-  ├ 7  Filler         Dosis
+  ├ 7  Filler         Toxikon, wo es mehr bringt → Dosis
   └ 8  Leerlauf       Eukrasia außerhalb Kampf / ohne Ziel, Anti-Brick
 ```
 
@@ -272,6 +272,26 @@ member needs to use Krasis“ steht und die Heilung ihm gilt.
   Code. (2) *Option falsch*, weil Krasis dann vor Pneuma fehlt? Pneuma heilt mit 600 Potenz und steht alle 120 s bereit;
   jeder zweite Einsatz von Krasis bleibt dafür frei. (3) *Ausgeliefert, und nichts ändert sich?* Unter Stufe 86, über
   der Schwelle oder ohne Addersgall.
+
+**Toxikon, wo es mehr bringt als der Füllzauber (A1302).** Jede ganz aufgezehrte Eukrasian Diagnosis gibt einen
+Addersting, höchstens drei; Toxikon ist sofort und kostet kein MP. Die Rotation gab es nur im Laufen aus. Im Rudel fällt
+dort aber Dyskrasia, das selbst sofort ist: Die Stiche blieben voll liegen, und mit der Barriere, die RSR im Pull auf dem
+Tank hält, verfiel jeder weitere.
+- *Zahlen* (Wirktexte, xivapi 24304, 24316, 24297, 24315, 24312, 23.12.2026): Toxikon II 380 am ersten Ziel, 190 an jedem
+  weiteren; Dyskrasia II 170 je Ziel; Dosis III 380. Zwei Ziele 570 gegen 340, drei 760 gegen 510, fünf 1140 gegen 850,
+  acht 1710 gegen 1360. Unter Stufe 82 (300/150 gegen 160) führt Toxikon bis vierzehn Ziele.
+- *Was gilt* (`SGE_Reborn.ToxikonOver`): Anstelle von Dyskrasia oder Dosis geht Toxikon, sobald es auf die Ziele, die es
+  trifft, mehr Potenz bringt. Bei Gleichstand – ein Ziel, ab Stufe 82 – nur mit drei Stichen, solange die eigene
+  Barriere auf einem Mitglied steht: Ihr Verzehr gäbe sonst keinen Stich mehr. Die DoTs gehen vor.
+- *Rücklage für das Laufen:* keine im Rudel. Ein im Laufen gesparter Stich bringt am Boss 380 statt nichts oder 210 mehr
+  als Dyskrasia II, im Rudel 230 bis 350 mehr und sofort; und das Rudel füllt nach. Am einzelnen Ziel bleiben zwei Stiche
+  für das Laufen liegen.
+- *Optionen:* (0) nur im Laufen – verliert im Rudel je Stich 230 bis 350 Potenz. (1) Upstreams `BeirutaSGE`: ab zwei
+  Zielen, sonst mit drei Stichen unter eigener Barriere. Derselbe Gedanke mit fester Zielzahl. (2) Gewählt: der Vergleich
+  der Potenzen, der auf jeder Stufe stimmt.
+- *Falsifikation:* (1) *Kein Defekt?* Nur, wo der Weise ständig läuft. (2) *Falsch,* weil Kardia weniger heilt? Beide
+  lösen dieselbe Heilung (170) aus. (3) *Ändert nichts?* Ohne aufgezehrte Barriere gibt es keinen Stich; im Pull hält RSR
+  sie ab Werk auf dem Tank.
 
 **Phlegma vor dem Flächenschaden, nach Pneuma, nicht unter Eukrasia (Upstream 6840fe963, A1054).** Upstream hat Phlegma
 hinter Eukrasian Dosis und Dyskrasia geschoben, damit der erste GCD nach dem Countdown die Eukrasian Dosis ist, auf die

@@ -40452,6 +40452,23 @@ in keiner Sprache eingepflegt.
   der Gruppe liegen, spätestens rund 18 s danach; allein folgt sie im nächsten Einschub. Widerlegt, wenn sie in der
   Gruppe mit Buffs regelmäßig binnen 2 s folgt.
 
+### A1302 · Neubewertung der Upstream-Commits, zehnter Teil: Rest von `BeirutaSGE` und `BeirutaPCT` (23.12.2026)
+- *Umfang:* die beim ersten Durchgang ungelesenen Teile beider Dateien aus 5307993f4, je bis zum Ende gelesen und gegen
+  `SGE_Reborn` und `PCT_Reborn` gehalten.
+- *Defekt (Weiser):* Toxikon ging nur im Laufen. Im Rudel fällt dort Dyskrasia, das selbst sofort ist; die Stiche lagen
+  voll, und mit der Barriere, die RSR im Pull auf dem Tank hält, verfiel jeder weitere. Toxikon bringt auf jede Zahl von
+  Zielen ab zwei mehr (570 gegen 340 bei zweien, 1140 gegen 850 bei fünfen).
+- *Behoben:* Toxikon ersetzt Dyskrasia oder Dosis, wo die Potenzen aus den Wirktexten es verlangen; bei Gleichstand nur
+  mit voller Leiste und stehender eigener Barriere (Konzept 01, „Toxikon, wo es mehr bringt als der Füllzauber“).
+  Upstreams Rotation hatte den Gedanken, mit fester Zielzahl.
+- *Piktomant, kein Eingriff:* Holy in White vor den Farb-Flächenzaubern sieht im Rudel stärker aus (969 gegen 600 bei
+  dreien), verdrängt aber einen GCD, der Palette und Farbe füllt; nach Abzug beider bleiben rund 70 Potenz bei drei
+  Zielen, 10 bei vier, darüber ein Verlust. Upstreams übrige Bausteine dort (Hämmer für das Fenster, Musen kurz vor der
+  vollen Ladung, Leerlauf für Starry Muse) stehen im TODO-Eintrag „Abgleich mit The Balance: ungeprüfte Punkte“.
+- *Prüfgrad:* Rechnung aus Wirktexten, Compile, Prüfskripte; im Spiel nicht beobachtet.
+- *Vorhersage:* ACT, Weiser ab Stufe 66 im Rudel: nach einer aufgezehrten Eukrasian Diagnosis folgt 24304 oder 24316
+  im Stand, solange zwei Ziele beieinander stehen. Widerlegt, wenn dort Dyskrasia fällt, obwohl ein Stich da ist.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

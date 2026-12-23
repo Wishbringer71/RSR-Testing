@@ -3575,6 +3575,16 @@
    "status": "exception",
    "loop": "A1300",
    "reason": "territory ids of the duties whose actions the class holds, from the sheet TerritoryType (xivapi v2, 23.12.2026); identities, not measures"
+  },
+  {
+   "file": "RotationSolver/Rotations/Healer/Sage/SGE_Reborn.Toxikon.cs",
+   "code": "private const byte AdderstingMax = 3;",
+   "values": [
+    "3"
+   ],
+   "status": "exception",
+   "loop": "A1302",
+   "reason": "capacity of the Addersting gauge; neither the gauge nor a sheet the plugin reads states it"
   }
  ]
 }

@@ -1,0 +1,46 @@
+namespace RotationSolver.Rotations.Healer.Sage;
+
+public sealed partial class SGE_Reborn : SageRotation
+{
+	/// <summary>The gauge holds three; the barrier that breaks while it is full grants nothing.</summary>
+	private const byte AdderstingMax = 3;
+
+	/// <summary>
+	/// Puts Toxikon in the place of the filler that is about to go, where it deals more: against a pack it always does,
+	/// and kept for movement alone it stayed on a full gauge while Dyskrasia, instant itself, took every GCD. A tie goes to
+	/// Toxikon only when a full gauge would waste the next one (concept 01, "Toxikon, wo es mehr bringt als der
+	/// Füllzauber", A1302).
+	/// </summary>
+	/// <param name="filler">The attack that would take the GCD, already found usable.</param>
+	/// <param name="act">That attack; replaced by Toxikon where Toxikon is the better one.</param>
+	/// <returns>Always true: one of the two goes.</returns>
+	private bool ToxikonOver(IBaseAction filler, ref IAction? act)
+	{
+		if (HasEukrasia || !ToxikonPvE.CanUse(out var toxikon)
+			|| !ActionTooltip.TryPotencyOn(ToxikonPvE.AdjustedID, ToxikonPvE.Target.AffectedTargets?.Length ?? 0, out var gain)
+			|| !ActionTooltip.TryPotencyOn(filler.AdjustedID, filler.Target.AffectedTargets?.Length ?? 0, out var given))
+		{
+			return true;
+		}
+
+		if (gain > given || (gain >= given && Addersting >= AdderstingMax && OwnBarrierStands()))
+		{
+			act = toxikon;
+		}
+
+		return true;
+	}
+
+	private static bool OwnBarrierStands()
+	{
+		foreach (var member in PartyMembers)
+		{
+			if (member.HasStatus(true, StatusID.EukrasianDiagnosis))
+			{
+				return true;
+			}
+		}
+
+		return false;
+	}
+}

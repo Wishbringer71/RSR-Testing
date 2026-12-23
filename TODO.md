@@ -1344,6 +1344,8 @@ Ob No Mercy (Revolverklinge) an der Einwebposition fällt, die The Balance je GC
 (Bloodletter nicht bei drei Ladungen) und Pictomancer (Musen nicht überlaufen) über die Ladungsregeln hinaus mit The
 Balance übereinstimmen, ist ungeprüft; weicht eine ab, fehlt in jedem Fenster Schaden, ohne dass der Abgleich es zeigt.
 Ort: Abgleich der Revolverklinge, des Barden und des Pictomancers mit The Balance.
+Beim Pictomancer dazu die Bausteine aus Upstreams `BeirutaPCT` prüfen: Hämmer für Starry Muse aufheben, wenn sie es
+erreichen; Motive malen, bevor eine Muse voll steht; Rainbow Drip, wenn der Boss gleich fällt.
 Nächster Schritt: die Guides der drei Jobs lesen und gegen die Konzeptstellen halten; dann Code.
 Konzept 14, „Tanks“ und „Schadensausteiler: Ressourcen und Buffs“.
 
