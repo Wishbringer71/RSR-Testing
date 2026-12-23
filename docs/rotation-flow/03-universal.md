@@ -2588,12 +2588,13 @@ Prüfung `IsEngaged` (A612: Kampfmerker, Ziel, ein Wirken auf einen anderen): au
 der offenen Welt also deren Ziele.
 (d) Treffer der Gruppe selbst mitschreiben: dieselbe Antwort wie (b) und (c), mit eigener Buchführung. *Gewählt:*
 Ein Ziel, (b) und (c) zusammen, (c) nur in einer Instanz (`BoundByDuty`), wo jeder Gegner im Kampf mit deiner Gruppe kämpft.
-*Offen, mit Preis* (TODO, „Previously engaged: Feldoperationen als Instanz mit fremden Kämpfen“): In Feldoperationen
-(Eureka, Bozja, Kreszentia) kämpfen Gegner mit fremden Spielern wie in der offenen Welt; der Abschnitt
-„Schadensflächen erst, wo die Gegner bleiben“ trennt sie ausdrücklich („gebunden an eine Instanz, keine Feldoperation“),
-diese Stelle nicht. Zählt eine Feldoperation als Instanz, greift RSR in Kreszentia einen Gegner an, den Fremde
-bekämpfen, und trifft ihn mit Flächen – der Fall, den Gegenthese 1 ausschließen will. Ob `BoundByDuty` dort gesetzt ist,
-ist unbelegt. Konstruktion: (c) nur in einer Instanz, die keine Feldoperation ist.
+*Feldoperationen* (Eureka, Bozja, Kreszentia) zählen als Instanz (A1421): Upstreams Text derselben Einstellung nennt
+Kreszentia ausdrücklich, und der Code dahinter fragt nur `BoundByDuty`. Dort kämpfen Gegner auch mit Fremden. (c) ändert daran
+fast nichts: Ein Gegner, der einen Fremden im Ziel hat, zählt schon über sein Ziel, hier wie in der offenen Welt. Allein über
+(c) kommt nur dazu, wer kämpft und gerade kein Ziel hat, etwa weil er auf sich selbst wirkt. In Kreszentia ist das meist der Boss
+eines kritischen Gefechts, gegen den alle kämpfen. *Ausgeschlossen:* (c) nur in einer Instanz, die keine Feldoperation ist. Kommst
+du während eines solchen Wirkens hinzu, stündest du bis zu dessen Ende still, und gewonnen wäre nur, dass RSR den Gegner
+eines Fremden in denselben Sekunden nicht angreift. *Preis:* Diesen greift RSR an, wenn er in deiner Reichweite steht.
 *Abwägung im Kampf:* (b) deckt jeden Gegner, den du schon angegriffen hast – Zephirin nach dem ersten Treffer um 18:22:22.
 (c) deckt in der Instanz auch ein Add, das wirkend erscheint und noch keiner traf. Keines zieht einen neuen Gegner: Ein
 Rudel, das noch nicht kämpft, steht in keiner Feindliste und trägt keinen Kampfmerker. *Gegenthese 1 (offene Welt):*

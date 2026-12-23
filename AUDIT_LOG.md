@@ -42036,6 +42036,18 @@ Jeder Lernschritt nach unten müsste einen Treffer riskieren.
 
 **Prüfgrad:** Code gelesen, gerechnet. Kein Plugin-Code. Konzept 03 fortgeschrieben.
 
+**Frage:** Greift RSR in Kreszentia, Eureka und Bozja die Gegner Fremder an, weil dort die Regel für Instanzen gilt?
+
+**Am Code gelesen:** Ja, aber nicht wegen dieser Regel. `IsEngagedWithParty` nimmt zuerst jeden Gegner mit irgendeinem Ziel, überall.
+Der Zweig für Instanzen fügt nur Gegner hinzu, die kämpfen und kein Ziel haben. Dass Kreszentia als Instanz zählt, sagt Upstreams
+Text der Einstellung („includes Occult Crescent“); der Code dahinter fragt nur `BoundByDuty` und `BoundByDuty56`.
+
+**Entscheidung:** nicht gebaut. Der Ausschluss der Feldoperationen ließe dich still stehen, wenn du zu einem kritischen Gefecht
+kommst, dessen Boss gerade auf sich selbst wirkt. Gewonnen wäre nur ein Angriff weniger auf den Gegner eines Fremden, der für
+dieselben Sekunden kein Ziel hat.
+
+**Prüfgrad:** Code gelesen. Kein Mitschnitt aus einer Feldoperation. Kein Plugin-Code. Konzept 03 fortgeschrieben.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

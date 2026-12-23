@@ -249,12 +249,6 @@ Ein einziger Gegner mit Stacheln, Stopp-Markierung oder Tötungsregel im Radius 
 des Rudels geht auf die Gruppe. Nächster Schritt: Bilanz je Lage (Rückwurf auf den Tank gegen ein Rudel auf der
 Gruppe), Loop. Konzept 03, „Gegner, die keine Fläche treffen darf“.
 
-### Previously engaged: Feldoperationen als Instanz mit fremden Kämpfen · N
-
-Zählt eine Feldoperation als Instanz, greift RSR in Kreszentia, Eureka und Bozja Gegner an, die Fremde bekämpfen, und
-trifft sie mit Flächen. Nächster Schritt: am Code klären, ob `BoundByDuty` dort gilt, dann Loop zur
-Konstruktion „Instanz ohne Feldoperation“. Konzept 03, „Wen RSR angreift: schon im Kampf, Trainingspuppen“.
-
 ### AoE usage: Off – Heilungen mit Schaden gegen Gruppenheilungen in Konzept 07 · N
 
 Mit „AoE usage: Off“ entfallen Assise und Makrokosmos auch im Bosskampf ohne ruhenden Gegner; Konzept 07 lässt
