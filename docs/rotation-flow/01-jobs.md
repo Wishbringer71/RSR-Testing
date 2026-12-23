@@ -281,6 +281,10 @@ Hält der Tank die Aggro, hat er die Heilpriorität.
   ein Treffer gemessen ist, die Summe ihrer maximalen LP (der Boss überwiegt). Zielt dieses Gewicht einen GCD lang auf
   einen anderen Tank als den Träger, setzt RSR Kardia neu. Zielt kein Gegner auf einen Tank, und bei Gleichstand, gilt
   die Liste. Allein bleibt Kardion beim Spieler, ohne Tank bei Nahkämpfern und anderen (Upstream).
+- *Nur ein erreichbarer Tank:* Steht der Tank mit der Aggro außer Reichweite (30 Yalm) oder Sicht, bleibt ein liegendes
+  Kardion, wo es ist, und RSR setzt um, sobald er erreichbar wird. Liegt noch keines, geht es nach der Liste an einen
+  erreichbaren. Ohne diese Prüfung wählte RSR Kardia auf den Unerreichbaren, das Spiel lehnte ab, und das Webfenster
+  fehlte Rhizomata, Soteria oder einer Heilung.
 - *Nicht behandelt, offen:* Ein Tank lebt, aber die Gegner zielen auf einen Heiler oder Schadensausteiler (der Tank ist
   gerade wiederbelebt, ohne Haltung, oder ein Mitglied ist im Wall-to-Wall vorausgelaufen). Dann gilt die Liste, und
   Kardion (170 Potenz je Schadenszauber des Weisen) heilt den Tank, der nichts nimmt, während das Mitglied mit der Aggro

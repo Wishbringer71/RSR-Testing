@@ -102,7 +102,14 @@ solange die Figur darin steht, und liest danach nur noch den Platz der Tabelle (
   Einzelziele (Unterbrechen, Provozieren, Tote, Reinigung), die Casts des Tankbuster-Plans samt Plan und die Ziele des
   Tankwechsels verlieren jede Figur, die nicht mehr aktuell ist. Wer die Listen in diesem Durchlauf neu baut, baut sie
   ohnehin; wer sie liest, ohne dass sie neu gebaut werden – RSR aus, ein übersprungener Durchlauf –, liest keine
-  verschwundene Figur. Gültige bleiben, die Dienste zwischen den Kämpfen arbeiten weiter.
+  verschwundene Figur. Gültige bleiben, die Dienste zwischen den Kämpfen arbeiten weiter. Ebenso fällt die nächste
+  Aktion samt ihrem GCD, wenn ihr Ziel in keinem Platz der Tabelle mehr steht (`ActionUpdater.DropGoneTargets`): Die
+  Entscheidung über Wahrer Norden liest das Ziel des vorigen Durchlaufs, bevor die Rotation neu wählt. Ohne das endet das
+  Spiel womöglich, wenn sich der Boss zwischen zwei Durchläufen auflöst (Upstream behob denselben Zugriff in 49085b93a mit
+  einer Neuauflösung über die Id und nahm sie in c79f584a5 wieder heraus). Verglichen wird hier die Adresse mit allen
+  Plätzen, nicht der Wrapper: Ein Ziel, das aus dem Spielziel stammt, ist ein eigener Wrapper ohne Platz
+  (`CreateObjectReference`) und fiele sonst in jedem Durchlauf. *Preis:* Wahrer Norden kommt nach dem Verschwinden eines
+  Ziels höchstens einen Durchlauf später.
 - *Zwischen den Durchläufen* (Effekt-Hooks): Jede Schleife über eine Liste des letzten Durchlaufs überspringt eine
   Figur, die nicht mehr aktuell ist, bevor sie sie fragt.
 - *Neuer Inhaber desselben Platzes (A832):* Der feste Speicherblock gibt einer Figur, die
@@ -386,6 +393,25 @@ Warteschlange steht, gilt ein Objektziel für jede Zielsuche dieser Aktion, auch
 einem anderen Pfad und vor jeder Zielüberschreibung (`ActionTargetInfo.FindCommandObjectTarget`); ausgenommen sind
 Aktionen ohne Reichweite und Wirkradius, die immer auf dich gehen. Eine Zielart ersetzt die Zielart der Aktion und eine
 Zielüberschreibung, nicht aber „du selbst". Ist das Objektziel nicht erreichbar, sucht RSR wie ohne Befehlsziel.
+
+**Ein abgefangener Tastendruck auf einen Verbündeten behält sein Ziel.** Drückt der Spieler eine freundliche Aktion und
+gibt das Spiel dabei ein Gruppenmitglied oder ihn selbst als Ziel mit, geht der Befehl auf dieses Ziel, wie bei einem
+Makro (`ActionQueueManager.PressedFriendlyTarget`).
+- *Im Kampf:* Der Dunkelritter wählt den zweiten Tank an und drückt The Blackest Night, während noch 3 s Abklingzeit
+  laufen. Das Spiel lehnt ab, RSR führt den Druck 3 s später aus. Ohne die Regel geht der Schild auf den, den RSRs
+  Zielregel wählt, etwa auf ihn selbst; mit ihr auf den Angewählten. Ist die Aktion sofort bereit, geht der Druck ohnehin
+  durch („Also pass your press to the game“, ab Werk an).
+- *Welches Ziel gilt:* Das Spiel übergibt den Angewählten, ohne Ziel eine leere Id; ein Mouseover-Plugin übergibt den
+  Überfahrenen (BossModReborn, `ActionManagerEx.UseActionDetour`, e5bdd0b6d; Werkzeugquelle). Ein Gegner als Ziel einer
+  Heilung zählt nicht, dann sucht RSR wie bisher.
+- *Ausnahme:* Mit „Hard target for all actions“ wählt RSR selbst Verbündete an; dann ist das angewählte Ziel womöglich
+  RSRs letztes Heilziel und zählt nur, wenn das übergebene ein anderes ist.
+- *Gegnerische Aktionen* behalten RSRs Zielwahl: Im Automatikbetrieb setzt RSR das Angriffsziel selbst, im manuellen
+  greift es ohnehin das Ziel des Spielers an.
+- *Optionen:* (0) nur Makros tragen ein Ziel (Upstream 2c581ee3e): Der Druck landet auf dem Falschen. (A) gebaut. (B)
+  jedes übergebene Ziel, auch das von RSR gesetzte: Der Schild ginge auf ein altes Heilziel.
+- *Gegenthese:* Ein nur nebenbei angewähltes Mitglied bekommt die Aktion. Genau das täte das Spiel ohne RSR, und wer eine
+  Aktion von Hand drückt, erwartet es.
 
 Der Tankbuster-Plan (11) und der Tankwechsel (12) sitzen hinter `EmergencyAbility`, damit eine Unverwundbarkeit, die an
 ihrer Schwelle zündet, vorgeht, und vor allem anderen, weil beide an einem Tankbuster hängen (Konzept 09,
@@ -756,7 +782,9 @@ die Methode, bevor Rotationslogik läuft* —, Formulierung jedes Mal neu.
 movement while casting" aus – ab Werk aus – oder von ihm gelöst), BossMods KI ihn bewegt oder einen Zauber abbricht,
 ein Rückstoß läuft oder „No casting" befohlen ist; ausgenommen ist ein Status, der den nächsten Zauber sofort wirken
 lässt (Swiftcast, Triplecast, Dualcast). Diese Bedingung steht einmal, `CustomRotation.CastStartBlocked`; dieselbe
-prüft `ActionBasicInfo.NeedsCasting` für jede Aktion, dort zusätzlich ein Status, der vor dem Ende der Wirkzeit landet
+prüft `ActionBasicInfo.NeedsCasting` für jede Aktion. „Zauber abbrechen“ meldet BossMod auf zwei Wegen, aus dem
+Kampfmodul und aus seiner KI; RSR beginnt bei keinem der beiden einen Zauber, weil es und BossMods KI ihn sofort wieder
+abbrechen (`CancelCastUpdater`; `AIController`, e5bdd0b6d). Je Aktion gilt zusätzlich ein Status, der vor dem Ende der Wirkzeit landet
 und jede Aktion schädigt (A439), und BossMods Wurfzeitgrenze, wenn der Zauber länger wirkt (A649). Diese beiden hängen
 an der Wirkzeit; passt der kürzeste Zauber, den der Job jetzt hat, unter keine von ihnen, kann ebenso kein Zauber
 starten, und `CastStartBlocked` sagt das auch (`ActionBasicInfo.NoCastFitsNow`, A650). Beispiel: BossMod meldet einen
@@ -3513,6 +3541,12 @@ allgemeinen Regeln, nicht die Vorgaben einer Bibliothek:
     - *Ausgeliefert, und nichts ändert sich:* Das Teamfenster fehlte, weil `RecommendCrucibleTeam` leer blieb (ein
       Brett ohne Teamgröße). Messweg: die Spurzeile „crucible team screen open: board …, team size …, … picks" je
       Öffnung. Bei 0 picks liegt die Ursache dort.
+- *Ein gesperrtes Fenster bleibt erreichbar.* Kontrollfenster, nächste Aktion, abgefangene Aktion und Diagnose lassen
+  sich gegen Verschieben sperren. Liegt die Mitte eines gesperrten Fensters auf keinem Bildschirm – nach einem Wechsel
+  von Auflösung oder Monitor lässt ImGui nur einen schmalen Rand sichtbar –, rückt RSR es ganz ins Bild
+  (`LockedWindow.KeepInSight`), ohne dass der Spieler erst in den Einstellungen entsperren muss. Ein Fenster, das er
+  absichtlich ein Stück über den Rand geschoben hat, bleibt liegen, solange seine Mitte sichtbar ist. Upstream rückt nur
+  das Einstellungsfenster zurück, dieses immer ganz (2d34fdef6).
 - *Größe frei, in Breite und Höhe.* Der Spieler zieht das Fenster an jedem Rand; ImGui merkt sich die Größe. Grundlage:
   ISO 9241-110, Steuerbarkeit; Windows UX Guide: „Use resizable windows whenever practical to avoid scroll bars and
   truncated data".

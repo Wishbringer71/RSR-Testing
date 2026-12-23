@@ -118,6 +118,11 @@ Zusatzrotationen und die Rotationen anderer Inhalte.
 Was ein Fenster zeigt, wann RSR an- und ausgeht, welche Tasten er selbst drückt, ob ein Haken ins Spiel eingreift (kein
 Fallschaden): Das Spiel kennt seine Wünsche nicht. Keine Automatik denkbar, keine Änderung.
 
+Kann eine Option in der laufenden Spielfassung nicht wirken – „No fall damage" findet nach einem Patch die Funktion des
+Spiels nicht –, steht sie so lange vorübergehend auf aus, und ihre Zeile sagt, dass RSR sie gerade setzt
+(`ConfigStore.SetTemporary`). Die gespeicherte Wahl bleibt und gilt wieder, sobald eine Fassung die Funktion findet. Ein
+dauerhaftes Umschalten überschriebe die Wahl des Spielers wegen eines Zustands, der mit dem nächsten Update endet.
+
 Die gelernten Tabellen des Forks zeigt das Listenfenster im Abschnitt „Learned tables" (Konzept 13,
 „Stufe 5: Anzeige (Regel 10)“, A496). Bearbeiten oder verwerfen lassen sie sich dort nicht: Eine veraltete Tabelle
 löscht er als Datei, und eine Funktion ohne Bedarf ist eine Fehlerursache mehr (seine Vorgabe, 27.09.2026, A173).
@@ -125,6 +130,11 @@ löscht er als Datei, und eine Funktion ohne Bedarf ist eine Fehlerursache mehr 
 „Reset to Default Value." im Rechtsklickmenü einer Einstellung setzt jede Einstellung auf ihre Voreinstellung, auch die
 schlichten und die je Job geführten Schalter (A407), etwa „Heal ahead of incoming damage" oder „Raise with Swiftcast
 or Dualcast" auf an.
+
+**Ein Tastenkürzel im Einstellungsfenster gilt nur, solange das Fenster den Fokus hat.** Entf löscht, die Pfeiltasten
+verschieben den Eintrag unter dem Mauszeiger (Zielregeln, Status-, Aktions- und Positionslisten). Steht der Zeiger nur
+zufällig über dem offenen Fenster, während der Spieler mit den Pfeiltasten die Kamera dreht, änderte ein solcher Druck
+sonst still, wen RSR im nächsten Kampf angreift. Nach einem Klick ins Spiel hat das Fenster keinen Fokus mehr.
 
 **`TargetColor` ist entfernt** (A339), zusammen mit `SwiftcastBuffer` (Konzept 11, „Ausgeschlossen“). Sie färbte einen
 Kreis um das Ziel der nächsten Aktion und verlor ihren Leser mit der Zeichenbibliothek XIVPainter (Upstream 72f43cbcf,
@@ -415,6 +425,17 @@ falsch greift. Richtig so.
 | Abstände | Stardiver, Dragonfire Dive, Primal Rend, Crimson Cyclone | unter der zentralen Grenze |
 | Werte aus Leiste, Status und Abklingzeit | Sheltron bei 100 Oath, Paint-Grenze 5, Restzeiten für Reawaken, Death's Design bei 10 s, Lieddauern des Barden | Spieltatsachen; abzuleiten im Abgleich je Job mit The Balance (Konzept 14, „Vergleich mit The Balance“, für jeden Kampfjob abgeschlossen, A375 bis A414), weil dort ohnehin jede Regel des Jobs gegen den Guide steht |
 | Opener, Reihenfolgen | Opener des Weisen und Dunkelritters, Liedfolge, Beschwörungsreihenfolge | Strategie; der Abgleich mit The Balance setzt die Voreinstellung |
+
+**Anzeige wie bei jeder anderen Einstellung.** Eine Rotationsoption zeigt, dass sie vom Vorgabewert abweicht, und setzt mit
+einem Klick zurück, mit „Undo“ im Hinweis danach; ihre Auswahltexte stehen in der Sprache des Fensters; ihr Hinweistext
+erscheint in jeder Rotation, auch in der eines Inhalts (Phantomjobs, Bozja).
+- *Herkunft:* Upstream gab dem Rücksetz-Symbol mit 7.5.8.29 jede allgemeine Einstellung, die Rotationsoptionen nicht; gerade
+  sie weichen je Job voneinander ab, und ob ein Wert der eigene oder der Vorgabewert ist, war nur im Rechtsklickmenü durch
+  Zurücksetzen herauszufinden. Die Auswahltexte sammelte Upstream für die Übersetzung ein, das Fenster zeigte aber immer
+  den englischen Text, weil dieselbe Liste gespeicherte Werte erkennt.
+- *Regel:* Gespeichert und in Befehlen erkannt wird weiter der Name der Auswahl oder ihr englischer Text; nur die Anzeige
+  folgt der Sprache (`RotationConfigCombo.Shown`). Sonst verlöre ein Wechsel der Sprache die gespeicherte Wahl.
+- *Preis:* Jede Zeile hat links Platz für das Symbol, auch ohne Abweichung, damit die Namen beim Ändern nicht springen.
 
 **Einzeln geprüft** (sein Auftrag, 25.10.2026): jede der 243 Rotationseinstellungen an ihren Lesern im Code.
 - *Leser:* jede wird gelesen.

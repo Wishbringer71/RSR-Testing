@@ -248,6 +248,7 @@ internal class FullControlWindow : FullCtrlWindow, IM3BackgroundBlur
 
 	public override void Draw()
 	{
+		LockedWindow.KeepInSight(Service.Config.IsControlWindowLock && !_fold.IsActive);
 		_fold.BeginDraw();
 		ImGuiP.GetCurrentWindow().InheritNoInputs = IsClickthrough;
 		if (AllowBackgroundBlur && _backgroundBlur is { } blur && blur > 0f)

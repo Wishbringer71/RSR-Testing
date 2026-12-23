@@ -298,7 +298,8 @@ public partial struct ActionTargetInfo
 				var beAllAttackedTarget = FindTargetByType(allMembers, TargetType.BeAttacked, 0, SpecialActionType.None, targetOverride, isFriendly);
 
 				if (bePartyAttackedTarget != null && beAllAttackedTarget != null &&
-					bePartyAttackedTarget.GameObjectId == beAllAttackedTarget.GameObjectId)
+					bePartyAttackedTarget.GameObjectId == beAllAttackedTarget.GameObjectId
+					&& IsInCandidates(battleChara, bePartyAttackedTarget))
 				{
 					return bePartyAttackedTarget;
 				}
@@ -343,7 +344,8 @@ public partial struct ActionTargetInfo
 				var beAllAttackedTarget = FindTargetByType(allMembers, TargetType.BeAttacked, 0, SpecialActionType.None, targetOverride, isFriendly);
 
 				if (bePartyAttackedTarget != null && beAllAttackedTarget != null &&
-					bePartyAttackedTarget.GameObjectId == beAllAttackedTarget.GameObjectId)
+					bePartyAttackedTarget.GameObjectId == beAllAttackedTarget.GameObjectId
+					&& IsInCandidates(battleChara, bePartyAttackedTarget))
 				{
 					return bePartyAttackedTarget;
 				}
@@ -409,9 +411,18 @@ public partial struct ActionTargetInfo
 			}
 
 			// The tank holding the aggro first (A567); the job order of the list only where none does or at a tie.
+			// Out of reach, a Kardion that lies on a member stays there until he can be reached; without one, the list.
 			if (ObjectHelper.TankHoldingAggro() is { } holding)
 			{
-				return holding;
+				if (IsInCandidates(battleChara, holding))
+				{
+					return holding;
+				}
+
+				if (DataCenter.PartyMembers.Exists(static m => m.HasStatus(true, StatusID.Kardion)))
+				{
+					return null;
+				}
 			}
 
 			var priority = OtherConfiguration.KardiaTankPriority;

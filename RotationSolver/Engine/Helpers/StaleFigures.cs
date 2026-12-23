@@ -1,3 +1,5 @@
+using RotationSolver.Updaters;
+
 namespace RotationSolver.Engine.Helpers;
 
 /// <summary>
@@ -47,6 +49,7 @@ internal static class StaleFigures
 			DataCenter.DispelTarget = null;
 		}
 
+		ActionUpdater.DropGoneTargets();
 		TankbusterForecast.PruneStale();
 		CustomRotation.PruneStaleTankbusterPlan();
 		TankSwapWatch.PruneStale();

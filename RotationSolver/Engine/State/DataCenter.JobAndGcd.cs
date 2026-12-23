@@ -80,6 +80,12 @@ internal static partial class DataCenter
 		{
 			return true;
 		}
+
+		// Criterion dungeons: every member carries it, whatever the job (concept 11).
+		if (Array.IndexOf(DutyActions, (uint)ActionID.VariantRaiseIiPvE) >= 0)
+		{
+			return true;
+		}
 		return false;
 	}
 

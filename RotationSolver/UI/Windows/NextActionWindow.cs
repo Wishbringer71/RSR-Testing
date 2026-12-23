@@ -58,6 +58,7 @@ internal class NextActionWindow : Window
 
 	public override void Draw()
 	{
+		LockedWindow.KeepInSight(Service.Config.IsInfoWindowNoMove);
 		var config = Service.Config;
 		var windowScale = config.NextActionWindowScale;
 		var size = IconSize * windowScale;

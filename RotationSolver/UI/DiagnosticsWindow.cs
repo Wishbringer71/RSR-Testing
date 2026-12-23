@@ -49,6 +49,7 @@ internal sealed class DiagnosticsWindow : Window
 
 	public override void Draw()
 	{
+		LockedWindow.KeepInSight(Service.Config.IsInfoWindowNoMove);
 		var rotation = DataCenter.CurrentRotation;
 		if (rotation != null)
 		{

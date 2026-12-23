@@ -3412,6 +3412,53 @@
    "status": "exception",
    "loop": "A1281",
    "reason": "Unit conversion, not a game value: the client gives a barrier in whole per cent of the maximum HP, the tables hold shares."
+  },
+  {
+   "file": "RotationSolver/Rotations/Duties/VariantRotation.cs",
+   "code": "[DutyTerritory(1069, 1137, 1176, 1315, 1316, // 1069: Sildihn Subterrane, 1137: Mount Rokkon, 1176: Aloalo Island, 1315: The Merchant's Tale",
+   "values": [
+    "1069",
+    "1137",
+    "1176",
+    "1315",
+    "1316"
+   ],
+   "status": "exception",
+   "loop": "A1291",
+   "reason": "Upstream's territory identities of the variant dungeons (DutyTerritoryAttribute); the fork changed the line only to continue the list."
+  },
+  {
+   "file": "RotationSolver/Rotations/Duties/VariantRotation.cs",
+   "code": "1075, 1155, 1179, 1317)] // the normal criterion dungeons of the same four, where Variant Raise II is the only raise (concept 11)",
+   "values": [
+    "1075",
+    "1155",
+    "1179",
+    "1317"
+   ],
+   "status": "exception",
+   "loop": "A1291",
+   "reason": "Territory identities of the normal criterion dungeons (TerritoryType rows with intended use 57; xivapi 23.12.2026), the form every duty rotation names its territories in; identities, not tunables."
+  },
+  {
+   "file": "RotationSolver/UI/Windows/LockedWindow.cs",
+   "code": "var middle = position + (size / 2);",
+   "values": [
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1291",
+   "reason": "The middle of a rectangle; geometry, not a tunable."
+  },
+  {
+   "file": "RotationSolver/UI/SearchableConfigs/Searchable.cs",
+   "code": "internal static float GutterSize => 22f * Scale;",
+   "values": [
+    "22"
+   ],
+   "status": "exception",
+   "loop": "A1292",
+   "reason": "Upstream's width of the reset column of a settings row; the fork changed only its visibility, so the rotation options keep the same column."
   }
  ]
 }

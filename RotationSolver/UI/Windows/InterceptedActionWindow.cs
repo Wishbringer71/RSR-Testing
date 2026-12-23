@@ -48,6 +48,7 @@ internal class InterceptedActionWindow : Window
 
 	public override unsafe void Draw()
 	{
+		LockedWindow.KeepInSight(Service.Config.IsInfoWindowNoMove);
 		var gcdWidth = FullControlWindow.NextGcdSize;
 		var abilityWidth = FullControlWindow.NextAbilitySize;
 		var totalWidth = gcdWidth + abilityWidth + ImGui.GetStyle().ItemSpacing.X;

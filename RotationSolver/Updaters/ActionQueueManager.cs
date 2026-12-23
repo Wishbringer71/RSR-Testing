@@ -7,7 +7,7 @@ using RotationSolver.Commands;
 
 namespace RotationSolver.Updaters
 {
-	public static class ActionQueueManager
+	public static partial class ActionQueueManager
 	{
 		private static Hook<UseActionDelegate>? _useActionHook;
 
@@ -151,9 +151,9 @@ namespace RotationSolver.Updaters
 
 							if (matchingAction != null && !BlackListedInterceptActionsContains((ActionID)matchingAction.ID))
 							{
-								CommandTarget? macroTarget = useType == (uint)ActionManager.UseActionMode.Macro && targetObjectID != 0 && targetObjectID != InvalidGameObjectId
+								CommandTarget? pressedTarget = useType == (uint)ActionManager.UseActionMode.Macro && targetObjectID != 0 && targetObjectID != InvalidGameObjectId
 									? CommandTarget.FromObject(targetObjectID)
-									: null;
+									: PressedFriendlyTarget(matchingAction, targetObjectID);
 
 								if (_useActionHook?.Original != null && matchingAction.IsIntercepted && ((ActionUpdater.NextAction != null && matchingAction != ActionUpdater.NextAction) || ActionUpdater.NextAction == null))
 								{
@@ -180,12 +180,12 @@ namespace RotationSolver.Updaters
 											return false;
 										}
 
-										HandleInterceptedAction(matchingAction, actionID, macroTarget);
+										HandleInterceptedAction(matchingAction, actionID, pressedTarget);
 										return false;
 									}
 									else
 									{
-										HandleInterceptedAction(matchingAction, actionID, macroTarget);
+										HandleInterceptedAction(matchingAction, actionID, pressedTarget);
 										if (Service.Config.InterceptPassing)
 										{
 											return _useActionHook.Original(actionManager, actionType, actionID, targetObjectID, param, useType, pvp, isGroundTarget);

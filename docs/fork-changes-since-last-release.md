@@ -380,3 +380,13 @@ What this release changes in the fight. For the whole distance from upstream, se
   status's own text: nothing goes out under Pyretic, and before a bomb runs out only what would still be under way. This also
   covers statuses missing from the "No-casting debuffs" list, such as those that turn into Pyretic. If a bomb hits you after
   an action of yours, RSR goes back to 3 s for that status.
+- **Healers: single-target defence for a tankbuster no longer stays shut** when several enemies hit the same tank. An unlisted cast
+  opens it only when its caster is the tank's only attacker or a boss, so trash in a pack no longer does.
+- **Your press keeps its target.** When you select a party member and press a friendly action that RSR takes over, it goes to
+  that member instead of whom RSR would pick.
+- **Criterion dungeons (normal):** RSR uses Variant Raise II there, on every job.
+- Sage: Kardia is no longer pressed at a tank out of reach. The Phantom Geomancer's Battle Bell and Ringing Respite likewise.
+- No spell is started while BossMod's AI asks to cancel casts.
+- A locked Control, Next Action, Intercepted Action or Diagnostics window that ended up off screen comes back into view.
+- The Delete and arrow keys change lists in the settings only while the window has the focus.
+- True North no longer reads a target that has just disappeared.

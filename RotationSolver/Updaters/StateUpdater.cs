@@ -262,24 +262,10 @@ internal static partial class StateUpdater
 			// A tank the hit cannot touch - Hallowed Ground or Superbolide up past it - gets nothing from
 			// a mitigation on him for it (concept 09).
 			if (DataCenter.IsHostileCastingToTank
-				&& !(Service.Config.HoldMitigationUnderInvulnerability && TankbusterTargetsAllImpervious()))
+				&& !(Service.Config.HoldMitigationUnderInvulnerability && TankbusterTargetsAllImpervious())
+				&& HealersTankHelpIsDue())
 			{
-				foreach (var member in DataCenter.PartyMembers)
-				{
-					var attackingCount = 0;
-					foreach (var hostile in DataCenter.AllHostileTargets)
-					{
-						if (hostile.TargetObjectId == member.GameObjectId)
-						{
-							attackingCount++;
-						}
-					}
-
-					if (attackingCount == 1)
-					{
-						return true;
-					}
-				}
+				return true;
 			}
 
 			// above only covers protecting the tank, not a buster landing on us

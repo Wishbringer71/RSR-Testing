@@ -142,7 +142,7 @@ public readonly partial struct ActionBasicInfo
 		=> DataCenter.SpecialType == SpecialCommandType.NoCasting
 			|| (DateTime.Now > DataCenter.KnockbackStart && DateTime.Now < DataCenter.KnockbackFinished)
 			|| (DataCenter.NoPoslock && (DataCenter.IsMoving || DataCenter.BMRMoveRequested) && !skipCastingCheck)
-			|| DataCenter.BMRForceCancelCast || DataCenter.BMRIsMoving;
+			|| DataCenter.BMRForceCancelCast || DataCenter.BMRForceCancelCastAI || DataCenter.BMRIsMoving;
 
 	/// <summary>
 	/// The part of <see cref="BasicCheck"/> that refused last, as a fixed string <c>BasicCheck:&lt;part&gt;</c>, for the reason

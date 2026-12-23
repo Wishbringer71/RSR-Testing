@@ -40220,6 +40220,36 @@ Schaden einstecken muss. Konzept 21, K8, *Stärkung nur, wo sie wirkt* (Z63); Ko
 - *Nicht erfasst:* ob eine Antwort stimmt. Das bleibt Arbeit des Loops.
 - *Prüfgrad:* Selbsttest beider Seiten, Lauf am Branch.
 
+### A1291 · Neubewertung der Upstream-Commits, erster Teil: acht Funde behoben (23.12.2026)
+- *Anlass:* Neubewertung aller bisherigen Upstream-Änderungen (A1290). Hilfsagenten haben je Commit Ziel, Weg des Forks
+  und Synergie entworfen; jeder Fund hier ist am Code nachgelesen, nicht vom Agenten übernommen.
+- *Ziel der nächsten Aktion über den Durchlauf hinaus* (Commit 49085b93a, zurückgenommen in c79f584a5): Wahrer Norden las
+  das Ziel des vorigen Durchlaufs, bevor die Rotation neu wählt; verschwindet es dazwischen, liest RSR eine freigegebene
+  Figur. `ActionUpdater.DropGoneTargets` in `StaleFigures.Prune` (Konzept 03, „Dritte Invariante“). Ein Absturz daraus ist
+  nicht belegt.
+- *Einzelabwehr der Heiler bei Boss und Add am selben Tank* (8eba51387): Upstreams Zählung verlangte irgendein Mitglied mit
+  genau einem Angreifer; `StateUpdater.HealersTankHelpIsDue` fragt je Zauber nach seinem Ziel (Konzept 09, „Wann die
+  Einzelabwehr der Heiler öffnet“).
+- *Zauberbeginn unter „Zauber abbrechen“ von BossMods KI* (1ca8e9454): `CastStartBlockedNow` las nur das Signal des
+  Kampfmoduls, der Abbruch beide (Konzept 03, C6).
+- *Abgefangener Druck auf einen Verbündeten* (2c581ee3e): das angewählte Mitglied ging verloren, der Schild ging an RSRs
+  Wahl; `PressedFriendlyTarget` (Konzept 03, „Befohlene Aktionen mit Ziel“). Dass ein Druck das Ziel mitgibt, belegt
+  BossModReborns Quelltext (Werkzeugquelle).
+- *Gesperrte Fenster außerhalb des Bildschirms* (2d34fdef6): `LockedWindow.KeepInSight` für Kontrollfenster, nächste und
+  abgefangene Aktion, Diagnose (Konzept 03, „Hilfsfenster“).
+- *Tastenkürzel im Einstellungsfenster* (c207ff9ce): Entf und Pfeiltasten wirkten, wo der Zeiger nur über dem Fenster stand
+  (Konzept 18, „Darstellung, Steuerung, Sonderfunktionen“).
+- *Kardia auf einen unerreichbaren Tank* (5ffd22056): eigener Fehler aus A567, der Tank mit der Aggro ging ohne Prüfung der
+  Reichweite durch; Battle Bell und Ringing Respite ebenso (Upstream). Die übrigen Zielarten sind daraufhin gelesen; die
+  Wiederbelebung prüft ihre Reichweite im Totenfilter (`TargetFilter.GetDeath`).
+- *Kriteriums-Gewölbe* (Klasse zu efb356b8d): Die Inhaltsrotation lud dort nicht, Variant Raise II war an den Status von
+  Variant Raise gebunden, und `CanRaise` kannte sie nicht (Konzept 11, „Tote, die nur die Wiederbelebung des Inhalts
+  aufhebt“). Gebiete 1075, 1155, 1179, 1317 aus dem Blatt TerritoryType (xivapi v2, 23.12.2026).
+- *Ausgeschlossen:* eine Wiederbelebung in den epischen Kriterien (keine erlaubt, consolegameswiki).
+- *Prüfgrad:* Compile und Prüfskripte; im Spiel nicht beobachtet.
+- *Vorhersage:* ACT, normales Kriterium: Nach dem Tod eines Mitglieds wirkt RSR 29734 auf es. Widerlegt, wenn ein Toter
+  liegen bleibt, solange der Spieler die Aktion auf der Inhaltsleiste hat und sie bereit ist.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

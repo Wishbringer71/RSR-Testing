@@ -410,7 +410,8 @@ internal static class ImGuiHelper
 			}
 		}
 
-		if (pairs != null)
+		// Only with the window focused (concept 18): the arrows also turn the camera while the pointer rests on the window.
+		if (pairs != null && ImGui.IsWindowFocused(ImGuiFocusedFlags.RootAndChildWindows))
 		{
 			foreach ((var action, var keys) in pairs)
 			{

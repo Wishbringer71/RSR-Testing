@@ -768,7 +768,13 @@ gesetzt, damit die Wiederbelebung des Inhalts ihn findet; die Prüfung sitzt nac
   certain means impossible." (Baldesion-Arsenal), 2449 und 3380 „Resurrection by certain means is impossible." (2449
   Delubrum Reginae; 3380 keinem Inhalt zugeordnet), 4262 „Resurrection can only be attempted by certain means. Each
   resurrection expends 1 stack, rendering all means of revival impossible after reaching 0." (Gabelturm in Kreszentia,
-  bis 5 Stapel). Weitere Treffer auf „certain means" hat das Blatt nicht. 4263 „Resurrection Denied" („impossible by any
+  bis 5 Stapel). In den normalen Kriteriums-Gewölben sind die gewöhnlichen Wiederbelebungen ebenfalls gesperrt; das
+  einzige Mittel ist Variant Raise II, das jedes Mitglied trägt (consolegameswiki, „Variant and Criterion Dungeons“,
+  gelesen 23.12.2026; Wirktext Aktion 29734: von Wiederbelebungsbegrenzungen nicht betroffen, Wirkzeit 1,3 s). RSR lädt
+  dafür die Inhaltsrotation der Varianten auch in 1075, 1155, 1179 und 1317, nimmt die Aktion, sobald sie auf der
+  Inhaltsleiste liegt, und hält damit jeden Job für fähig (`DataCenter.CanRaise`); an „Variant Raise Set“ hängt sie nicht,
+  weil dessen Text nur Variant Raise nennt. Ohne das blieb dort jeder Tote liegen, bis ein Spieler selbst drückte. In den
+  epischen (Savage) Kriterien gibt es kein Mittel. Im Spiel nicht beobachtet. Weitere Treffer auf „certain means" hat das Blatt nicht. 4263 „Resurrection Denied" („impossible by any
   means") schließt `GetDeath` schon seit Upstream für jede Wiederbelebung aus.
 - *Welche Mittel wirken* (Gemeinschaftsquellen, kein offizieller Text gesichtet): im Gabelturm Blut nur Revive des
   Chemikers und das Limit-Break der Heiler, im Gabelturm Magie dazu Occult Raise (consolegameswiki, „Revive",

@@ -1692,6 +1692,22 @@ Nicht gezählt wird die Lesart „ein Gegner wirkt auf den, den er angreift", di
 trifft jeden ununterbrechbaren Trash-Zauber auf den Tank eines Pulls und ist für eine Hilfe, die MP oder Oath kostet,
 falsch (C10, wie `TankbusterOnMe`). Eine gemessene Aktion ist ab ihrem zweiten Wirken bekannt.
 
+**Wann die Einzelabwehr der Heiler öffnet** (`StateUpdater.HealersTankHelpIsDue`): Ein bekannter Tankbuster zielt auf ein
+Mitglied, das Hilfe braucht (`TankbusterHelp.IsTargetToProtect`) – gleich, wie viele Gegner es angreifen. Ein
+unbekannter Zauber eines Gegners auf den, den er angreift, zählt nur, wenn dieser zur Gruppe gehört und der Wirkende sein
+einziger Angreifer oder ein Boss ist; im Rudel ist so ein Zauber gewöhnlicher Trash, und eine Abwehr dafür fehlt dem
+nächsten großen Treffer.
+- *Im Kampf:* Boss und ein Add schlagen auf denselben Tank, der Boss wirkt seinen gelisteten Tankbuster. Upstreams
+  Bedingung (seit Januar 2024) verlangt irgendein Mitglied mit genau einem Angreifer; hat keines einen, bleiben Göttlicher
+  Segen, Wasserschleier und Exaltation aus. Umgekehrt öffnete sie im Rudel bei jedem Trash-Zauber, sobald ein einzelner
+  Gegner einen Schadensausteiler angriff, und bei einem Tankbuster auf den Tank eines anderen Allianztrupps.
+- *Optionen:* (0) Upstreams Zählung. (A) gebaut: je Zauber und seinem Ziel. (B) jeder Zauber auf den Angegriffenen
+  öffnet: verbraucht die Abwehr im Rudel (C10).
+- *Falsifikation:* (1) *Kein Defekt:* widerlegt am Code, Boss und Add am selben Tank sind häufig. (2) *Option falsch:* Ein
+  noch unbekannter Tankbuster eines Nicht-Bosses im Rudel öffnet nicht; ab dem zweiten Wirken ist er gemessen und zählt.
+  (3) *Ausgeliefert, und nichts ändert sich?* Wo BossModReborn den Tankbuster ansagt, war die Abwehr schon offen.
+  *Messweg:* ACT, Abwehr des Heilers im letzten GCD vor einem Tankbuster bei mehreren Gegnern am Tank.
+
 **Flagge:** Ein Tankbuster-Marker auf einem Mitglied der Gruppe öffnet die Einzelabwehr (`IsCastingTankVfx`), beim Tank
 auch auf dem anderen Tank, nicht nur auf ihm selbst (A328; Upstream `a89f402d0` zählt nur diesen, eine Bedingung aus
 der Zeit, als seine Einzelabwehr nur seine eigene Minderung war). Was nur ihn schützt, fragt, ob der Treffer ihn

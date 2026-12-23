@@ -89,6 +89,36 @@ public static partial class ObjectHelper
 	}
 
 	/// <summary>
+	/// Whether a figure stands at the address of <paramref name="obj"/> in any slot of the object table (concept 03, "Dritte
+	/// Invariante"). For a figure that may come from the game's target instead of the table: Dalamud hands that out as a
+	/// wrapper of its own, which <see cref="IsCurrent(IGameObject?)"/> knows no slot for. Reads nothing of the figure.
+	/// </summary>
+	internal static bool StandsInTable(this IGameObject obj)
+	{
+		if (obj.IsCurrent())
+		{
+			return true;
+		}
+
+		var address = obj.Address;
+		if (address == nint.Zero)
+		{
+			return false;
+		}
+
+		var objects = Svc.Objects;
+		for (var i = 0; i < objects.Length; i++)
+		{
+			if (objects.GetObjectAddress(i) == address)
+			{
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	/// <summary>
 	/// A832: <see cref="IsCurrent(IGameObject?)"/>, and the figure in the slot is still the one of <paramref name="id"/>, read
 	/// when it was held - a figure that takes over a freed slot of the fixed block gets the same address. The id is asked
 	/// only once the address passed, so the virtual table is valid. An id of 0 (not read) checks the address alone.

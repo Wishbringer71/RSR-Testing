@@ -4,6 +4,23 @@ namespace RotationSolver.Updaters;
 
 internal static partial class ActionUpdater
 {
+	/// <summary>
+	/// Drops the next action and its GCD when the figure chosen for it has left the object table (concept 03, "Dritte
+	/// Invariante"): True North and the windows read that target before the rotation chooses again.
+	/// </summary>
+	internal static void DropGoneTargets()
+	{
+		if (NextGCDAction is { } gcd && gcd.Target.Target is { } gcdTarget && !gcdTarget.StandsInTable())
+		{
+			NextGCDAction = null;
+		}
+
+		if (NextAction is IBaseAction next && next.Target.Target is { } target && !target.StandsInTable())
+		{
+			NextAction = null;
+		}
+	}
+
 	private static uint _placementOpen;
 	private static ActionType _placementType;
 	private static long _placementOpenedAt;
