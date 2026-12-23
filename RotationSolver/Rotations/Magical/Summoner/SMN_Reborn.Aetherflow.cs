@@ -48,14 +48,30 @@ public sealed partial class SMN_Reborn
 	/// Concept 12 (A974, Searing Light off the burst phase): a lone Summoner in a fight without the
 	/// group's raid buffs fires the buff that came loose from Solar in the next burst phase - any big summon, or the slot just
 	/// before one - not on cooldown beside them (Pilgrim's Traverse: 17 to 32 s ahead of Solar). Solar keeps the first claim:
-	/// the burst summon still waits up to a GCD for the buff.
+	/// the burst summon still waits up to a GCD for the buff. With another Summoner in the party the same holds while Solar
+	/// outruns the buff (A1330); there the wait for the next Solar would cost up to 95 s of the buff every third cycle.
 	/// </summary>
 	/// <param name="burstSummonReady">Whether the summon that opens the burst is ready by the next GCD - then the burst rule
 	/// decides; before Bahamut or Phoenix, which share its recast, it does not.</param>
 	/// <param name="inOrBeforeDemi">Whether a big summon stands, or one comes by the next GCD.</param>
-	private bool SearingLightInAnyDemiAlone(bool burstSummonReady, bool inOrBeforeDemi)
+	private bool SearingLightInAnyDemi(bool burstSummonReady, bool inOrBeforeDemi)
 	{
-		return IsBurst && !burstSummonReady && inOrBeforeDemi && !AnotherSummonerInParty && SearingLightPvE.EnoughLevel
-			&& !GroupBurstWatch.AnySeen;
+		return IsBurst && !burstSummonReady && inOrBeforeDemi && SearingLightPvE.EnoughLevel
+			&& (AnotherSummonerInParty ? SolarOutrunsSearingLight : !GroupBurstWatch.AnySeen);
+	}
+
+	/// <summary>
+	/// Concept 12, "Läuft Solar dem Buff davon" (A1330): whether the burst summon comes round before Searing Light does. It is
+	/// every second demi, and the demis' recast shortens with spell speed while the buff's does not. At a 2.50 s GCD both take
+	/// 120 s and a loose charge would never return to Solar by itself; below it Solar moves towards the charge every cycle.
+	/// </summary>
+	private bool SolarOutrunsSearingLight
+	{
+		get
+		{
+			var demi = SummonSolarBahamutPvE.EnoughLevel ? SummonSolarBahamutPvE : SummonBahamutPvE;
+			var betweenDemis = demi.Cooldown.RecastTimeOneChargeRaw;
+			return betweenDemis + betweenDemis < SearingLightPvE.Cooldown.RecastTimeOneChargeRaw;
+		}
 	}
 }

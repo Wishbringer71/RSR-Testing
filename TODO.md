@@ -88,14 +88,6 @@ Nächster Schritt: am Code messen, welche Minderung gegen den laufenden Strom oh
 die Vorausschau; dann Code.
 Konzept 08, „Der Verbraucher: vorausberechnete Gesundheit statt zweiter Mechanismus“.
 
-### Searing Light mit zweitem Beschwörer: Solar läuft dem Buff davon · N
-
-Bei GCD unter 2,50 s und einem zweiten Beschwörer, der nicht im eigenen Solar-Fenster zündet, wartet der Buff je
-dritten Zyklus rund 95 s auf Solar; die Gruppe verliert ihn in dieser Zeit.
-Ort: Zündausdruck in `SMN_Reborn.AttackAbility`, `SearingLightOnCooldownAlone`, `SearingLightInAnyDemiAlone`.
-Nächster Schritt: Bedingung für jeden Beschwörer, Phasenbuch nur für die Wahl der Burstphase; dann Code.
-Konzept 12, „Ein Beschwörer: Zündung vor der Burst-Beschwörung“.
-
 ### Anzeige der gelernten Tabellen: Wirkender und Gebiet fehlen · N
 
 Die Reiter der Aktionsspeicher zeigen keinen Wirkenden und kein Gebiet, die Regel 10 und seine Prüffrage verlangen; er

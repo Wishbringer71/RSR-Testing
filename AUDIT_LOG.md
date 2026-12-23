@@ -40896,6 +40896,22 @@ in keiner Sprache eingepflegt.
 - *Gegenthese:* Sie fehlt danach 45 s dem nächsten Tankbuster. Ohne die Regel fehlte sie meist ebenso.
 - *Prüfgrad:* Compile, Prüfskripte; im Spiel nicht beobachtet.
 
+### A1330 · Searing Light mit zweitem Beschwörer: lose Ladung in die nächste große Beschwörung (23.12.2026)
+
+- *Anlass:* TODO. Bei GCD unter 2,50 s kommt Solar vor dem Buff; mit einem zweiten Beschwörer, der nicht im eigenen
+  Solar-Fenster zündet, wartete die Ladung je dritten Zyklus rund 95 s.
+- *Jetzt:* Solange zweimal die Wiederholzeit der Demi kürzer ist als die von Searing Light
+  (`SolarOutrunsSearingLight`), zündet die lose Ladung auch mit zweitem Beschwörer in der nächsten großen Beschwörung
+  oder im Platz davor (`SearingLightInAnyDemi`). Bei 2,50 s GCD unverändert.
+- *Verworfen:* bei Abklingzeit zünden (außerhalb einer Burstphase gegen seine Vorgabe, Punkt 6); die offene Regel auch
+  bei 2,50 s (die Ladung kehrte dort nie zu Solar zurück).
+- *Gerechnet:* 32 Lagen zu je 500 Kämpfen: Zeit unter dem Buff +0,3 bis +2,3 Punkte, eigener Schaden darunter −0,24 bis
+  +1,6 Punkte. Annahmen: Demi 15 s, Buff 20 s, zufälliger Versatz des anderen.
+- *Vorhersage:* In einem Mitschnitt mit zwei Beschwörern und Demi-Abstand unter 60 s liegt jedes eigene Searing Light in
+  oder höchstens 2,5 s vor einer großen Beschwörung und nie mehr als eine Demi nach dem Ende seiner Abklingzeit, solange
+  kein fremder Searing Light läuft.
+- *Prüfgrad:* Compile, Prüfskripte, Notizrechnung; im Spiel nicht beobachtet, kein Mitschnitt mit zwei Beschwörern.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

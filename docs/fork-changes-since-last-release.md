@@ -20,6 +20,9 @@ What this release changes in the fight. For the whole distance from upstream, se
 - **Searing Light alone in the party no longer misses its window before Bahamut or Phoenix.** Solar, Bahamut and
   Phoenix share one recast, so the rules "a slot before the demi" and "on cooldown" asked for a summon that was never
   ready before Bahamut or Phoenix; they now ask only for the summon that opens the burst.
+- Searing Light with a second Summoner in the party no longer waits up to a minute and a half for the next Solar Bahamut
+  when your GCD is faster than 2.50 s: it goes out with the next big summon, Bahamut or Phoenix, so the party has the buff
+  more often. At a 2.50 s GCD nothing changes.
 
 ## Bard
 

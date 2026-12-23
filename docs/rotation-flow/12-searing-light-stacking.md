@@ -16,7 +16,8 @@ Angabe. Das Dokument benutzt den englischen Bezeichner, weil der Code ihn trägt
   Solar gebunden. Läuft Solar dem Buff davon (schnellerer GCD), geht er bei Abklingzeit, wenn andere Mitglieder
   in diesem Kampf Raidbuffs setzen, sonst in der nächsten Demi-Phase (A957, A974).
 - **Mehrere Beschwörer:** Die Ladung bleibt bei Solar, bis ein anderer dort zuvorkommt. Stand im letzten
-  eigenen Solar-Fenster ein fremder Searing Light, ist jede große Beschwörung ein Zündfenster. Sind alle
+  eigenen Solar-Fenster ein fremder Searing Light oder läuft Solar dem Buff bei schnellerem GCD davon, ist jede große
+  Beschwörung ein Zündfenster. Sind alle
   Burstphasen dauerhaft von anderen belegt, weicht die Ladung in den Titan-Block aus, in den Ifrit-Block nur,
   wenn der Spieler ohnehin am Ziel steht. Die Beschwörung wartet auf keinen abkühlenden Buff, nur auf einen,
   der bis zum nächsten GCD bereit ist.
@@ -87,7 +88,7 @@ negativfall auf den stärksten primal." Er gilt („Die Beschwörung wartet nur,
 | Nr. | Vorgabe | prüfbares Kriterium | Konzeptstelle | Beleg | Messweg |
 |---|---|---|---|---|---|
 | S1 | Searing Light ist aktiv, bevor der erste Burstschaden entsteht (seine Vorgabe, A115) | Beim einzigen Beschwörer mit 2,50 s GCD steht der Buff vor dem ersten Umbral Impulse jeder Solar-Phase | „Ein Beschwörer: Zündung vor der Burst-Beschwörung“, Punkte 1 und 2 | Wirktext von Summon Solar Bahamut ohne Potenz („Der erste Burstschaden kommt nach der Beschwörung“) | ACT-Mitschnitt: Searing Light an (Zeile 26) vor dem ersten Umbral Impulse (Zeile 21) der Phase |
-| S2 | Die Regel passt sich der Lage an; Zurückhalten nur für die Phase, in der ein anderer zuvorkam (seine Vorgabe, Punkte 1 bis 5) | Die Ladung bleibt bei Solar, bis ein anderer im eigenen Solar-Fenster zündet; danach öffnet jede große Beschwörung | „Mehrere Beschwörer: das Zündfenster“ | A70, Modell V8 | `searing_light_coverage.py`, Abschnitt „V8"; ACT: Zündzeitpunkte beider Beschwörer |
+| S2 | Die Regel passt sich der Lage an; Zurückhalten nur für die Phase, in der ein anderer zuvorkam (seine Vorgabe, Punkte 1 bis 5) | Die Ladung bleibt bei Solar, bis ein anderer im eigenen Solar-Fenster zündet oder Solar ihr bei schnellerem GCD davonläuft; danach öffnet jede große Beschwörung | „Mehrere Beschwörer: das Zündfenster“ | A70, Modell V8 | `searing_light_coverage.py`, Abschnitt „V8"; ACT: Zündzeitpunkte beider Beschwörer |
 | S3 | Ausweichen in eine Zwischenphase erst, wenn ein anderer wiederholt zuvorkommt (seine Vorgabe, Punkt 6) | Außerhalb einer Burstphase nur bei dauerhaft belegten Phasenarten, in den Titan-Block, in den Ifrit-Block nur am Ziel, nur auf einen abgelaufenen Buff | „Das Phasenbuch“, „Welcher Block beim Ausweichen“ | Modell: Gegenspieler in jeder Phasenart; nur der Titan-Block, weil das Modell keinen Standort kennt („Grenzen“) | `searing_light_coverage.py`, Spalte „plugin" (Modus `plugin_narrow`) |
 | S4 | Die Prüfung der Abklingzeit verzögert nicht alle Demis (sein Prüfvorschlag) | Die Beschwörung wartet nur auf einen Buff, der bis zum nächsten GCD bereit ist, nie auf einen laufenden fremden | „Die Beschwörung wartet nur, wo sie den Burst nicht verschiebt“ | Rechnung: ein verschobenes Fenster kostet 1450 Potenz | ACT: Abstand der großen Beschwörungen gegen ihre Abklingzeit |
 | S5 | Schimmerschild vor der Demi, wenn er nötig ist (sein Hinweis) | Ein fälliger und wirkbarer Schild nimmt den Platz vor jeder Demi vor Searing Light | „Der Schimmerschild geht vor“ | Wirktext „Can only be executed while Carbuncle is summoned", A129 | ACT: Radiant Aegis (Zeile 21) vor der Beschwörung bei angekündigtem Raidwide |
@@ -190,10 +191,14 @@ Auf dem GCD-Raster endet sie nicht sicher: Zwischen zwei Beschwörungen laufen G
 der einzige Beschwörer mit Burst so: Hat in diesem Kampf ein anderes Mitglied einen Raidbuff gesetzt
 (`GroupBurstWatch.AnySeen`, Konzept 03, „K3 – Fenster der Gruppe am Spiel messen“), bei Abklingzeit
 (`SearingLightOnCooldownAlone`); sonst nur in einer großen Beschwörung (Solar, Bahamut, Phoenix) oder im Platz
-unmittelbar davor (`SearingLightInAnyDemiAlone`), mit Solar als erster Wahl. Die Burst-Beschwörung wartet in beiden
+unmittelbar davor (`SearingLightInAnyDemi`), mit Solar als erster Wahl. Die Burst-Beschwörung wartet in beiden
 Fällen höchstens einen GCD auf ihn (`searingSettled`). In einer Gruppe mit Buffs folgt er seiner eigenen Abklingzeit,
-nicht einer vorhergesagten Uhr der Gruppe. Mit einem zweiten Beschwörer gilt das Phasenbuch („Das Phasenbuch“) (A957,
-A974).
+nicht einer vorhergesagten Uhr der Gruppe. (A957, A974) Mit einem zweiten Beschwörer gilt die zweite Hälfte, solange Solar
+öfter wiederkommt als der Buff – zweimal die Wiederholzeit der Demi ist kürzer als die von Searing Light, also bei jedem
+GCD unter 2,50 s (`SolarOutrunsSearingLight`): Die lose Ladung zündet in der nächsten großen Beschwörung oder im Platz
+davor, auch wenn niemand bei Solar zuvorkam. Bei Abklingzeit zündet sie dort nicht, weil sie außerhalb einer Burstphase
+erst ausweicht, wenn alle belegt sind (S3). Bei 2,50 s GCD bleibt sie bei Solar, bis ein anderer dort zuvorkommt
+(„Mehrere Beschwörer: das Zündfenster“) (A1330).
 *Grund:* Die Abklingzeit der Demi-Beschwörungen verkürzt sich mit dem Zaubertempo, die von Searing Light nicht (The
 Balance, Summoner Basic Guide, Patch 7.55, gelesen 21.11.2026:
 „the summon demi-primal abilities also scale with spell speed“;
@@ -220,13 +225,18 @@ deckt er die Phase dann zu höchstens 3 s oder gar nicht –; in Mistwake (Grupp
 Edens Tor bei Battle Litany des Dragoons (+1 bis +2 s), während Bahamut 8 bis 15 s davor lag – dort trug
 „bei Abklingzeit“.
 *Im Kampf:* Pilgers Pfad, 23.11.2026 20:40:46: Der Buff ging 27,6 s vor Solar und lief 7,6 s vor ihrem Beginn aus; mit
-der Regel wartet er bis in den Platz vor Solar. In Mistwake gilt „bei Abklingzeit“, weil der Barde Raidbuffs setzte. Mit
-einem zweiten Beschwörer hebt das Phasenbuch die Ursache nicht auf: Zündet der andere nicht im eigenen Solar-Fenster,
-bleiben Bahamut und Phoenix zu, und der Buff wartet je dritten Zyklus rund 95 s auf Solar (*Defekt*, TODO,
-„Searing Light mit zweitem Beschwörer: Solar läuft dem Buff davon“: Konstruktion: die Bedingung
-„Solar nicht bis zum nächsten GCD bereit, Buff frei“ für jeden Beschwörer, das Phasenbuch nur für die Wahl der freien
-Burstphase; Preis der Konstruktion: zündet der andere in dieselbe Lücke, hält die Sperre gegen das Überschreiben die
-eigene Ladung zurück, bis sein Buff ausläuft).
+der Regel wartet er bis in den Platz vor Solar. In Mistwake gilt „bei Abklingzeit“, weil der Barde Raidbuffs setzte. Zündet
+ein zweiter Beschwörer nicht im eigenen Solar-Fenster, blieben Bahamut und Phoenix ohne diese Regel zu, und der Buff
+wartete je dritten Zyklus rund 95 s auf Solar.
+*Gerechnet für zwei Beschwörer* (Notizrechnung am 23.12.2026: Demi-Takte von 54 bis 59,5 s, je 500 Kämpfe von 3 bis
+12 min, der andere zündet nie, bei Solar, bei Abklingzeit oder in jeder Demi, zufällig versetzt; 32 Lagen): Die offene
+Regel hebt die Zeit unter Searing Light in jeder Lage, um 0,3 bis 2,3 Punkte (Standardfehler bis 0,11). Der eigene
+Schaden unter dem Buff ändert sich um −0,24 bis +1,6 Punkte; der Verlust entsteht bei Takten ab 58 s, wo die Ladung nach
+einer Störung länger in den schwächeren Phasen bleibt. Weil der Buff die ganze Gruppe verstärkt, überwiegt die Zeit
+schon in der Vierergruppe in jeder Lage (+0,2 bis +2,1 Punkte, wenn die anderen drei gleichmäßig Schaden machen). Bei
+genau 60 s Takt gilt sie nicht: Dort kehrte die lose Ladung nie von selbst zu Solar zurück („Gemessen: was im Kampf
+ankommt“); bei kürzerem Takt wandert Solar auf sie zu. *Preis:* Zündet der andere in dieselbe Lücke, hält die Sperre
+gegen das Überschreiben die eigene Ladung zurück, bis sein Buff ausläuft; das ist in der Rechnung enthalten.
 *Gegenthese 1 (ein Buff vor Bahamut oder Phoenix ist schwächer als in Solar):* Trifft für die Phase zu; das Warten auf
 Solar kostet aber bis zu 95 s Buff, das Warten auf die nächste Demi höchstens den Abstand bis zu ihr (rund 57 s bei
 2,35 s GCD). Die Annahme, Buff und Solar fielen beim einzigen Beschwörer ohnehin zusammen, ist für GCDs unter 2,50 s
@@ -268,10 +278,11 @@ bliebe die ganze Phase aus.
 
 **Das Zündfenster** (`SMN_Reborn.AttackAbility`):
 
-`burstInSolar || burstAboutToStart || SearingLightOnCooldownAlone(bigSummonReady) || SearingLightInAnyDemiAlone(bigSummonReady, inBigInvocation || demiAboutToStart) || (AnotherSummonerInParty && ((inBigInvocation && BurstPhaseHeldByAnother) || (AllSearingPhasesHeld && (TitanActive || (IfritActive && am Ziel stehend)) && !HasAnySearingLight)))`
+`burstInSolar || burstAboutToStart || SearingLightOnCooldownAlone(burstSummonReady) || SearingLightInAnyDemi(burstSummonReady, inBigInvocation || demiAboutToStart) || (AnotherSummonerInParty && ((inBigInvocation && BurstPhaseHeldByAnother) || (AllSearingPhasesHeld && (TitanActive || (IfritActive && am Ziel stehend)) && !HasAnySearingLight)))`
 
-Die beiden mittleren Glieder (`SMN_Reborn.Aetherflow.cs`) gelten nur dem einzigen Beschwörer mit Burst; wann welches
-greift, steht unter „Ein Beschwörer: Zündung vor der Burst-Beschwörung“, Absatz „Läuft Solar dem Buff davon“.
+Die beiden mittleren Glieder (`SMN_Reborn.Aetherflow.cs`) gelten mit Burst: das erste nur dem einzigen Beschwörer, das
+zweite auch mit einem zweiten, solange Solar öfter wiederkommt als der Buff. Wann welches greift, steht unter „Ein
+Beschwörer: Zündung vor der Burst-Beschwörung“, Absatz „Läuft Solar dem Buff davon“.
 
 `burstAboutToStart` öffnet den Platz vor der Burst-Beschwörung und, unter `AnotherSummonerInParty &&
 BurstPhaseHeldByAnother`, auch den vor Bahamut und Phoenix.
@@ -282,7 +293,7 @@ BurstPhaseHeldByAnother`, auch den vor Bahamut und Phoenix.
   diesen hier für einen Buff zurück, der nicht kommen kann — aus demselben Grund zählt `AnyLivingRaiser` nur
   Mitglieder mit der Stufe ihrer Wiederbelebung (Konzept 11, „Die Bezugsmenge: wer gilt als lebender Rezzer“). Die Allianz wird nicht gefragt: Searing Light erreicht „nearby party members",
   ein Beschwörer in einer anderen Allianzgruppe verstärkt diesen Spieler nie.
-- **Bahamut und Phoenix öffnen erst, wenn ein anderer bei Solar zuvorgekommen ist**
+- **Bahamut und Phoenix öffnen bei 2,50 s GCD erst, wenn ein anderer bei Solar zuvorgekommen ist**
   (`SummonerRotation.BurstPhaseHeldByAnother`, Punkte 2 bis 4 seiner Vorgabe): Stand im letzten eigenen
   Solar-Fenster zu irgendeinem Zeitpunkt ein fremder Searing Light, oder steht er im laufenden, öffnet
   jede große Beschwörung das Fenster. Sonst bleibt die Ladung bei Solar wie beim einzelnen Beschwörer.
@@ -295,7 +306,7 @@ BurstPhaseHeldByAnother`, auch den vor Bahamut und Phoenix.
   dauerhaft belegt sind (`AllSearingPhasesHeld`), dann in den Titan-Block, in den Ifrit-Block nur am Ziel
   stehend, und nur auf einen vollständig abgelaufenen Buff.
 
-**Im Kampf:** Zündet der andere Beschwörer nicht im eigenen Solar-Fenster — er spielt von Hand ohne Searing
+**Im Kampf (2,50 s GCD):** Zündet der andere Beschwörer nicht im eigenen Solar-Fenster — er spielt von Hand ohne Searing
 Light, hat es abgeschaltet oder liegt mit seinem Takt daneben —, und wird die eigene Ladung erst nach
 diesem Fenster frei, hält RSR sie bis zur nächsten Solar-Phase: einmalig, höchstens 60 s länger, als sie
 bis Bahamut oder Phoenix gewartet hätte. Ohne diese Bedingung zündete es dort und bliebe für den Rest des
@@ -982,7 +993,8 @@ mit Selbsttest; wann es läuft: Konzept 24, „Kosten der CI“). Das Modell:
 - rechnet einen Kampf fester Länge. Wo eine Regel den eigenen Takt verschiebt, entscheidet das Kampfende,
   ob eine Zündung entfällt; solche Unterschiede sind darum über mehrere Längen geprüft, nicht an einer;
 - rechnet mit 2,50 s GCD und einer Demi alle 60 s. Den Lauf der Demi gegen den Buff bei schnellerem GCD bildet es nicht
-  ab; für diese Lage sind die Abdeckungs- und Schadenszahlen nicht belegt;
+  ab; für diese Lage gilt die Notizrechnung unter „Läuft
+  Solar dem Buff davon“;
 - bildet die Phasenbuchung des Plugins von Hand nach: Ändert sich `UpdateSearingPhaseBook`, `AllSearingPhasesHeld` oder
   `BurstPhaseHeldByAnother`, gelten die Zahlen der Spalte „V8 (Plugin)" erst nach Anpassung der Modi, die das Buch
   nachbilden (`PLUGIN_MODES`; die Spalte „plugin" der Ausgabe rechnet den Modus `plugin_narrow`, die Regel des Plugins)
