@@ -1596,6 +1596,22 @@ gesicherten Weg wie die Flächentabelle.
     eine Minderung nur einer Schadensart („Reduces magic damage taken by …", Magick Barrier, Fey Illumination). Die
     zweite Art steht dann auf 0; bei unbekannter Schadensart zählt die kleinere, also 0. Ohne diese Werte wurde ein
     Treffer unter ihnen zu klein gelernt (A286).
+  - Einen Zusatzstatus mit eigenem Namen („Stem the Flow Effect: Reduces damage taken by 10%“) trägt der Wert aus seinem
+    Abschnitt des Wirktexts: Stem the Flow 10 %, Knight's Resolve 15 %, Clarity of Corundum 15 %, Nascent Glint 10 %,
+    Tengentsu's Foresight 10 % (A1393). Er gilt nur für den Status, nicht für die Aktion: Der Plan rechnet ihn, sobald er
+    liegt, und fragt die Aktion weiter nach ihrer eigenen Zahl.
+    Ausgenommen sind die Gattungsnamen Physical und Magic Vulnerability Down: Gegner und Inhalte vergeben sie in eigener
+    Höhe, und ein zu hoch gerechneter Treffer zöge eine Unverwundbarkeit.
+  - Eine Bodenfläche nennt den Rest statt der Minderung („will only suffer 90% of all damage inflicted“): Sacred Soil
+    10 %, Passage of Arms 15 %. Der Wert gehört dem Status auf den Mitgliedern (299, Arms Up 1176), nicht dem, der den
+    Wirkenden als Träger der Fläche kennzeichnet (298, 1944, 1175); beide zusammen rechneten die Minderung am Wirkenden
+    doppelt heraus. Arms Up trägt einen anderen Namen als seine Aktion und ist im Generator zugeordnet.
+  - Der Limit Break eines Tanks steht nicht unter den Aktionen des Generators; seine Werte sind dort eingetragen: Shield
+    Wall 20 %, Stronghold 40 %, Last Bastion 80 % (Aktionsblatt 197 bis 199, xivapi, 23.12.2026). Land Waker, Dark Force
+    und Gunmetal Soul sind dieselbe dritte Stufe, ihr Text im Blatt ist leer; für sie gilt der Wert von Last Bastion.
+  - *Warum es zählt:* In 30 Mitschnitten landeten 2.792 der 51.536 Treffer von Gegnern auf Mitglieder unter mindestens
+    einem dieser Status. Ohne ihren Wert lernt RSR den Treffer um 10 bis 15 % zu klein, unter einem Limit Break um bis
+    zu vier Fünftel, und Plan, Heilung im Voraus und „Skip mitigation for small area casts“ halten dann Schutz zurück.
   - Setzt ein Merkmal die Zahl und lässt der Wirktext sie leer („Improves Troubadour's damage reduction effect to 15%",
     Troubadour, Tactician, Shield Samba ab Stufe 98), gilt der Anteil des Merkmals — zur Laufzeit aus dem Spiel
     (`TraitDurations`), sonst aus `trait_durations.json` (`DefensiveValues.TryStatus`).

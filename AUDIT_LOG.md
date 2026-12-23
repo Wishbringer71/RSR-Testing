@@ -41512,6 +41512,14 @@ In einer Fläche hielt die Bewegungssperre den Paladin für einen Gruppentreffer
 - *Umfang:* Das Halten wirkt nur mit „Lock movement while casting“ (ab Werk aus); der Beginn gilt immer.
 - *Prüfgrad:* Messung, Compile; im Spiel nicht beobachtet.
 
+Beim Bau von A1392 gefunden: Arms Up stand nicht in `MitigationByStatusId`; `MitigationDecidesLife` antwortete deshalb immer mit Ja (Halten wie vor A1392). Die Prüfung auf dieselbe Klasse fand weitere Status ohne Wert.
+- *Gemessen (30 Mitschnitte):* 2.792 von 51.536 Treffern auf Mitglieder landeten unter mindestens einem davon: Sacred Soil 1.765, Arms Up 310, Clarity of Corundum 273, Knight's Resolve 261, Stem the Flow 249, Tengentsu's Foresight 50, Nascent Glint 44, Shield Wall 5. 313 von 1.816 Aktionen trafen so mindestens einmal, zehn immer.
+- *Wirkung im Kampf:* Solche Treffer standen um 10 bis 15 % zu klein in den Tabellen, unter einem Tank-Limit-Break um bis zu 80 %; Tankbuster-Plan und Flächenregel hielten dann Schutz zurück. Alte Werte hebt der nächste Treffer an (es gilt der größte).
+- *Gebaut:* `generate_defensive_values.py` liest Zusatzstatus mit eigenem Namen und Bodenflächen aus dem Wirktext und führt die Tank-Limit-Breaks; Selbsttest für jede Form, dazu bricht der Lauf ab, wenn vier benannte Status ihren Wert verlieren. Gattungsnamen wie Physical Vulnerability Down sind ausgenommen.
+- *Unbelegt:* der Wert für Land Waker, Dark Force und Gunmetal Soul (Text im Blatt leer; dritte Stufe wie Last Bastion).
+- *Eigener Fehler:* A286 prüfte nur Status, die heißen wie ihre Aktion; A1392 ging hinaus, ohne den Wert von Arms Up nachzuschlagen.
+- *Prüfgrad:* Messung, Generatorprüfung, Compile; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
