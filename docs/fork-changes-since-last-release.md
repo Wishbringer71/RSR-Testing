@@ -45,6 +45,7 @@ counts only when it outlasts every tankbuster being cast at you.
 - **Warrior: Orogeny no longer waits out an opener in a pack.** Upheaval, Onslaught and Orogeny were held for the first four GCDs of every fight. Where Orogeny out-damages Upheaval, from three enemies on, it now goes as soon as Surging Tempest is up.
 - **Gunbreaker: Heart of Corundum saves another member about to die.** With "How to use Heart Of Stone/Heart Of Corundum" on "Full target usage", it goes to a member in the critical class without waiting for a tankbuster. Below half health it heals at once.
 - **Warrior: mitigation is up when Holmgang ends.** Near 1 HP under Holmgang, RSR held every mitigation until the status was gone, and the next hit found you without one. Damnation and Bloodwhetting now go in the last GCD of Holmgang.
+- **Bloodwhetting stays with the warrior in a pull.** Nascent Flash went to any member below its heal threshold while a pack was on you, and Bloodwhetting then was missing for 25 seconds. With "Keep Bloodwhetting for yourself when you need it" on, only a member about to die gets it during a pull.
 
 ## Healers
 

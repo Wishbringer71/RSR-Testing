@@ -28,9 +28,9 @@ public sealed partial class WAR_Reborn : WarriorRotation
 	}
 
 	[RotationConfig(CombatType.PvE, Name = "Keep Bloodwhetting for yourself when you need it",
-		Tooltip = "In a fight: Nascent Flash is not given away while you need Bloodwhetting yourself, for a "
-			+ "coming tankbuster or when you are about to die.\nA healer about to die still gets it, and so does "
-			+ "anyone about to die before an unmeasured tankbuster while you are not.")]
+		Tooltip = "In a fight: Nascent Flash is not given away while you need Bloodwhetting yourself: for a pull, a "
+			+ "coming tankbuster, or when you are about to die.\nA healer about to die still gets it, so does "
+			+ "anyone else dying in a pull or before an unmeasured tankbuster while you are not.")]
 	public bool HoldNascentFlashForOwnNeed { get; set; } = true;
 
 	[RotationConfig(CombatType.PvE, Name = "Use Nascent Flash on another party member a tankbuster is aimed at",

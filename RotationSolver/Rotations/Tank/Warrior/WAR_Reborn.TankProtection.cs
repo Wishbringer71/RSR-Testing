@@ -52,8 +52,8 @@ public sealed partial class WAR_Reborn : WarriorRotation
 	/// <summary>
 	/// Whether the warrior needs Bloodwhetting himself, which Nascent Flash on someone else would put on
 	/// its shared cooldown (concept 09, "Krieger: Urimpuls für sich oder Urflackern für
-	/// andere"): he is about to die, or a tankbuster on him lands before the cooldown is back and the
-	/// single-target defence would cast Bloodwhetting for it.
+	/// andere"): he is about to die, a pull is on him, or a tankbuster on him lands before the cooldown is back - for the
+	/// last two only while the single-target defence would cast Bloodwhetting for it.
 	/// </summary>
 	/// <remarks>
 	/// The healing is not what he keeps - Nascent Flash heals him with every weaponskill as Bloodwhetting
@@ -76,6 +76,15 @@ public sealed partial class WAR_Reborn : WarriorRotation
 			return true;
 		}
 
+		// A pull on him that the single-target defence would cast Bloodwhetting for: every enemy hits into its reduction and
+		// barrier, and given away they are gone for a whole cooldown. Not under an invulnerability that outlasts it.
+		var forDefence = BloodwhettingForDefense && ObjectHelper.PlayerIsTargetOnSelf();
+		if (forDefence && DataCenter.TankPullOnPlayer
+			&& !TankbusterForecast.PlayerInvulnerableThrough(DefensiveValues.DurationOf((uint)ActionID.BloodwhettingPvE)))
+		{
+			return true;
+		}
+
 		// A measured tankbuster answers his first question - is it lethal - with figures: the plan needs
 		// Bloodwhetting when no surviving bundle does without it (concept 09, K2). The announcement rule
 		// below stays for the tankbusters the table has not measured.
@@ -87,7 +96,7 @@ public sealed partial class WAR_Reborn : WarriorRotation
 		// Raw Intuition's own check: Bloodwhetting goes out only while his target has him targeted. An
 		// off-tank marked for a tankbuster does not get it from the defence path, so holding for it
 		// would keep Nascent Flash from the member for nothing.
-		if (!BloodwhettingForDefense || !ObjectHelper.PlayerIsTargetOnSelf())
+		if (!forDefence)
 		{
 			return false;
 		}

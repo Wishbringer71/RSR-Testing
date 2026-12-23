@@ -69,7 +69,7 @@ geprüft, nicht im Spiel beobachtet; „Modell“: gegen ein Modell der Regel, n
 
 | # | Vorgabe | prüfbares Kriterium | Ort | Beleg | Messweg |
 |---|---|---|---|---|---|
-| W1 | Urflackern nach seinen Kriterien (seine Vorgabe, 29.09.2026) | Urflackern geht an ein anderes Mitglied nur, wenn der Krieger keinen Bedarf (a) oder (b) hat oder das Mitglied die Triage gewinnt | „Krieger: Urimpuls für sich oder Urflackern für andere“, „Die Triage: wer verzichtet, wenn beide es brauchen“ | statisch | keiner |
+| W1 | Urflackern nach seinen Kriterien (seine Vorgabe, 29.09.2026) | Urflackern geht an ein anderes Mitglied nur, wenn der Krieger keinen Bedarf (a), (b) oder (c) hat oder das Mitglied die Triage gewinnt | „Krieger: Urimpuls für sich oder Urflackern für andere“, „Die Triage: wer verzichtet, wenn beide es brauchen“ | statisch | keiner |
 | W2 | Auf wen: nach Gefährdung, bei gleicher Heiler vor Tank vor Schadensausteiler (dieselbe Vorgabe) | „Most in danger of dying first …“ (`ByDanger`) wählt wie die Heilzielwahl | „Bewertung nach seinen Kriterien“, „Auf wen?“ | statisch | keiner |
 | W3 | Sicherheit vor Sparsamkeit (Rangordnung; D2) | Abschütteln wartet, solange es ein gedrücktes oder gebrauchtes Glied aufhöbe, außer der gemessene Raidwide tötet einen Heiler oder mehr als ein Mitglied | „Andere Pfade, die dem Plan ein Glied nehmen“, K1 | Modell (Selbsttest) | keiner |
 | F1 | Sicherheit vor Schaden, gewichtet mit der Wahrscheinlichkeit | ein Marker oder ein bekannter Tankbuster auf einem anderen Mitglied lenkt die Hilfe jedes Tanks und die Einzelabwehr der Heiler auf es | „Hilfe für das Ziel eines Tankbusters“ | Protokoll vom 25.10.2026 | „single defence -> Intervention … on <Mitglied>“, je Aktion |
@@ -1453,12 +1453,18 @@ Einstellung: „Most in danger of dying first …" (`ByDanger`) — die Heilziel
 ### Die Triage: wer verzichtet, wenn beide es brauchen
 
 Sein Bedarf an Bloodwhetting besteht, wenn **(a)** ein Tankbuster auf ihn vor der Abklingzeit kommt und Bloodwhetting
-dafür gewirkt würde, oder **(b)** er selbst in der kritischen Klasse steht. Ein Pull auf ihn ist kein Bedarf:
-Urflackern geht dann an ein Mitglied unter der Heilschwelle, während die Einzelabwehr Urimpuls für den Pull wirken
-würde, und Urimpuls fehlt ihm 25 s am Pull (*Offen, mit Preis*, TODO, „Urflackern im Pull: Urimpuls fehlt dem
-Krieger“: Konstruktion: Bedarf (c), solange die Einzelabwehr Urimpuls für einen Pull auf ihn wirken würde
-(`TankPullOnPlayer`), gegen den nur ein kritisches Mitglied gewinnt; Preis: ein nicht kritisches Mitglied unter der
-Schwelle hängt bis nach dem Pull an den Heilern). Besteht ein Bedarf, geht Nascent Flash nur an ein Mitglied, das die
+dafür gewirkt würde, **(b)** er selbst in der kritischen Klasse steht, oder **(c)** ein Pull auf ihm steht, für den die
+Einzelabwehr Urimpuls wirken würde (`TankPullOnPlayer`, A1384), außer eine Unverwundbarkeit steht
+  länger, als Urimpuls wirkt: Dann minderte er nichts.
+- *Im Kampf:* Zehn Gegner schlagen auf den Krieger, der Dragoon steht nach einer Fläche bei 55 %. Der Heilpfad läuft vor
+  der Abwehr; ohne (c) ginge Urflackern an ihn, und dem Krieger fehlten 25 s lang 19 % in 4 s, 10 % bis 8 s und die
+  Barriere gegen alle zehn. Mit (c) geht Urimpuls an ihn selbst; den Dragoon füllt der Heiler.
+- *Preis:* Ein nicht kritisches Mitglied unter der Schwelle hängt bis nach dem Pull an den Heilern. Sobald es kritisch
+  wird, gewinnt es wie gegen (a).
+- *Gegenthese – Urflackern heilt den Krieger ebenso, er verliert also nichts:* Das gilt für die Heilung, nicht für
+  Minderung und Barriere; im Pull trifft jeder Gegner in diesem Fenster.
+
+Besteht ein Bedarf, geht Nascent Flash nur an ein Mitglied, das die
 Triage gegen ihn gewinnt; die Tabelle stuft nach Rolle und beim Tank nach dem Grundsatz „sicher vor möglich":
 
 | Mitglied | gewinnt gegen seinen Bedarf? | Grund |
@@ -1466,7 +1472,7 @@ Triage gegen ihn gewinnt; die Tabelle stuft nach Rolle und beim Tank nach dem Gr
 | nicht kritisch, gleich welche Rolle | nein | es stirbt nicht am nächsten Treffer; die Heiler decken es |
 | **Heiler**, kritisch | **ja** | fällt der Heiler, fällt die Gruppe mit ihm (seine Begründung) |
 | **Tank**, kritisch | ja, solange der Krieger selbst nicht kritisch ist; vor einem gemessenen Tankbuster nur, solange die Unverwundbarkeit des Kriegers übernehmen kann (D3) | gleiche Rolle; sein Tod ist sicher, der ungemessene Tankbuster möglich; der gemessene ist es nicht mehr |
-| **Schadensausteiler**, kritisch | gegen (a) vor einem ungemessenen Tankbuster **ja**, solange der Krieger selbst nicht kritisch ist; gegen (b) **nein** | gegen (a): sein Tod ist sicher, der ungemessene Tankbuster nur möglich – „sicher vor möglich“ wie beim Tank; gegen (b) ist die Gefährdung gleich, und die Rolle entscheidet: am ehesten entbehrlich, wiederbelebbar, während ein toter Tank meist den Kampf kostet |
+| **Schadensausteiler**, kritisch | gegen (a) vor einem ungemessenen Tankbuster und gegen (c) **ja**, solange der Krieger selbst nicht kritisch ist; gegen (b) **nein** | gegen (a): sein Tod ist sicher, der ungemessene Tankbuster nur möglich – „sicher vor möglich“ wie beim Tank; gegen (b) ist die Gefährdung gleich, und die Rolle entscheidet: am ehesten entbehrlich, wiederbelebbar, während ein toter Tank meist den Kampf kostet |
 
 **Warum der Schadensausteiler gegen (a) gewinnt:** Bloodwhetting ist am Tankbuster ein kleiner Anteil – rund 19 % in 4 s
 und eine Barriere – und oft nicht der Unterschied zwischen Leben und Tod; Nascent Flash auf einen kritischen
@@ -1488,7 +1494,7 @@ Schadensausteiler ist es. Seine Ordnung stellt die Gefährdung vor die Rolle; di
   nennt“). Preis: ein Tankbuster auf den zweiten in der
   Feindseligkeit ohne Urflackern; Häufigkeit unbelegt. Gegen (b) verliert ein kritischer Schadensausteiler (Zeile
   „Schadensausteiler“ unter „Die Triage: wer verzichtet, wenn beide es brauchen“).
-- Ohne Tankbuster-Signal greift nur (b). Ohne Bloodwhetting in der
+- Ohne Tankbuster-Signal greifen nur (b) und (c). Ohne Bloodwhetting in der
   Einzelabwehr greift nur (b) — richtig so („Wird Bloodwhetting für den Tankbuster überhaupt gewirkt?“). Mit „Most in danger of dying first …" (`ByDanger`) ändert sich die Wahl nur, wo kritische
   Klasse, Barriere oder Verlauf vom Prozentsatz abweichen; sonst wählt sie denselben.
 
@@ -1497,7 +1503,7 @@ Schadensausteiler ist es. Seine Ordnung stellt die Gefährdung vor die Rolle; di
 
 - `WAR_Reborn.BloodwhettingForDefense`: die Bedingung der Einzelabwehr, gelesen von ihr und von der Zurückhaltung.
 - Einstellung **„Keep Bloodwhetting for yourself when you need it"**, ab Werk **an** (der im Kampf sinnvollere Wert, seine Vorgabe vom
-  29.09.2026): hält Nascent Flash nach (a)/(b) und der Triage zurück.
+  29.09.2026): hält Nascent Flash nach (a), (b), (c) und der Triage zurück.
 - Vierte Zielwahl **„Most in danger of dying first …" (`ByDanger`)**, ab Werk gewählt (angehängt; Rotationseinstellungen speichern den Namen).
 - Heilung-wirkungslos-Ausschluss in allen vier Zielwahlen.
 - Der Zielfilter liest die Polarität richtig (Abschnitt „Sachstand im Code“; belegter Defekt, ohne Schalter).

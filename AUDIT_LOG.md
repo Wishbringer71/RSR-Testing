@@ -41455,6 +41455,11 @@ Viele Flächen landen in zwei Teilen: der gelistete Cast und kurz danach eine gl
 - *Vorhersage:* In `DefenseTrace.log` folgt auf „area cast landed: Super-Sanctus #50158“ eine Zeile „follow-up of #50158“.
 - *Prüfgrad:* Messung an Mitschnitten, Compile; im Spiel nicht beobachtet.
 
+Im Pull ging Urflackern über den Heilpfad, der vor der Einzelabwehr läuft, an ein nicht kritisches Mitglied unter der Schwelle; Urimpuls teilt seine Abklingzeit und fehlte dem Krieger 25 s gegen alle Gegner des Pulls.
+- *Gebaut:* Ein Pull auf ihn, für den die Einzelabwehr Urimpuls wirken würde, zählt als eigener Bedarf wie ein Tankbuster (`NeedsBloodwhettingHimself`). Ein kritischer Heiler gewinnt dagegen immer, jedes andere kritische Mitglied, solange der Krieger nicht selbst kritisch ist und kein gemessener Tankbuster läuft. Unter einer Unverwundbarkeit, die Urimpuls überdauert, besteht der Bedarf nicht.
+- *Preis:* Ein nicht kritisches Mitglied hängt bis nach dem Pull am Heiler.
+- *Prüfgrad:* Wirktexte, Compile; kein Mitschnitt als Krieger, im Spiel nicht beobachtet; die Übersetzungen hat kein Muttersprachler gelesen.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

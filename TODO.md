@@ -565,14 +565,6 @@ Ort: Druckplätze und Frist des Plans.
 Nächster Schritt: Abwägung Fenster gegen Zeitpunkt des Stuns; dann Code.
 Konzept 09, „Spielerweite Sperre und Frist“.
 
-### Urflackern im Pull: Urimpuls fehlt dem Krieger · N
-
-Im Pull geht Urflackern an ein nicht kritisches Mitglied unter der Heilschwelle, und Urimpuls fehlt dem Krieger 25 s
-am Pull.
-Ort: `NeedsBloodwhettingHimself`, `TankPullOnPlayer`.
-Nächster Schritt: Bedarf (c) bauen; dann Code.
-Konzept 09, „Die Triage: wer verzichtet, wenn beide es brauchen“.
-
 ### Urflackern: Ziele unter wirkungsloser Heilung ausgeschlossen · N
 
 Unter Fluch des Drachen und Chaoserde bekommt ein Mitglied kein Urflackern, obwohl Minderung und Barriere dort wirken
