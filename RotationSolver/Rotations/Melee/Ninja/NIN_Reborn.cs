@@ -3,7 +3,7 @@ namespace RotationSolver.Rotations.Melee.Ninja;
 [Rotation("Reborn", CombatType.PvE, GameVersion = "7.58", RotationType = RotationType.Reborn)]
 [SourceCode(Path = "main/Rotations/Melee/Ninja/NIN_Reborn.cs")]
 
-public sealed class NIN_Reborn : NinjaRotation
+public sealed partial class NIN_Reborn : NinjaRotation
 {
 	#region Config Options
 	// Configuration properties for rotation behavior.
@@ -238,7 +238,7 @@ public sealed class NIN_Reborn : NinjaRotation
 		}
 
 		// First priority is given to Kassatsu if it's available, allowing for an immediate powerful Ninjutsu.
-		if (!nextGCD.IsTheSameTo(false, ActionID.TenPvE, ActionID.ChiPvE, ActionID.JinPvE) && KassatsuWindow && KassatsuPvE.CanUse(out act))
+		if (!nextGCD.IsTheSameTo(false, ActionID.TenPvE, ActionID.ChiPvE, ActionID.JinPvE) && KassatsuWindow && !TrickWaits && KassatsuPvE.CanUse(out act))
 		{
 			return true;
 		}
@@ -451,7 +451,7 @@ public sealed class NIN_Reborn : NinjaRotation
 			var canKaton = CanPrepare(KatonPvE) && CanPrepare(ChiPvE);
 			var canRaiton = CanPrepare(RaitonPvE) && CanPrepare(ChiPvE);
 
-			if (!IsShadowWalking && SuitonWindow && !InTrickAttack && TrickAction.IsEnabled && CanPrepare(JinPvE))
+			if (!IsShadowWalking && SuitonWindow && !TrickWaits && !InTrickAttack && TrickAction.IsEnabled && CanPrepare(JinPvE))
 			{
 				if (hasKatonTargets && CanPrepare(HutonPvE))
 				{
@@ -523,7 +523,7 @@ public sealed class NIN_Reborn : NinjaRotation
 			}
 
 			//Vulnerable
-			if (SuitonWindow && !IsShadowWalking && !HasTenChiJin && canUseJin && TrickAction.IsEnabled)
+			if (SuitonWindow && !TrickWaits && !IsShadowWalking && !HasTenChiJin && canUseJin && TrickAction.IsEnabled)
 			{
 				if (hasKatonTargets && CanPrepare(HutonPvE))
 				{

@@ -138,7 +138,8 @@ public sealed partial class SAM_Reborn : SamuraiRotation
 		var higanbanaOn = CurrentTarget?.HasStatus(true, StatusID.Higanbana) ?? false;
 		var higanbanaDue = !higanbanaOn
 			|| (CurrentTarget?.WillStatusEndGCD(HiganbanaPvE.Config.StatusRefreshGcdCount, 0, true, StatusID.Higanbana) ?? false);
-		var senForHiganbanaLate = higanbanaDue && SenCount != 1 && !IsLastGCD(true, HakazePvE, GyofuPvE, JinpuPvE, ShifuPvE)
+		var higanbanaComes = HiganbanaComes(isTargetBoss);
+		var senForHiganbanaLate = higanbanaDue && (higanbanaComes || !HasFugetsuAndFuka) && SenCount != 1 && !IsLastGCD(true, HakazePvE, GyofuPvE, JinpuPvE, ShifuPvE)
 			&& (!HasFugetsuAndFuka || higanbanaOn);
 		if (senForHiganbanaLate && HasHostilesInRange && MeikyoShisuiPvE.CanUse(out act, usedUp: true))
 		{
@@ -146,7 +147,7 @@ public sealed partial class SAM_Reborn : SamuraiRotation
 		}
 
 		if (MeikyoShisuiPvE.CanUse(out act, usedUp: !EnhancedMeikyoShisuiTrait.EnoughLevel || (EnhancedMeikyoShisuiTrait.EnoughLevel && MeikyoShisuiPvE.Cooldown.WillHaveXChargesGCD(2, 1)) || TsubamegaeshiActionReady)
-			&& HasHostilesInRange && (!HasFugetsuAndFuka || (isTargetBoss && isTargetDying) || higanbanaOn))
+			&& HasHostilesInRange && (!HasFugetsuAndFuka || (isTargetBoss && isTargetDying) || higanbanaOn || !higanbanaComes))
 		{
 			if ((!EnhancedHissatsuTrait.EnoughLevel && SenCount == 0 && !TsubamegaeshiActionReady) || !HasFugetsuAndFuka)
 			{
@@ -247,7 +248,7 @@ public sealed partial class SAM_Reborn : SamuraiRotation
 			}
 		}
 
-		if ((!HiganbanaTargets || NumberOfAllHostilesInRange < 2) && HasFugetsuAndFuka && !WillFugetsuEnd && !WillFukaEnd && !MidareSetsugekkaReady)
+		if (HiganbanaComes(isTargetBoss) && HasFugetsuAndFuka && !WillFugetsuEnd && !WillFukaEnd && !MidareSetsugekkaReady)
 		{
 			if (HiganbanaPvE.CanUse(out act, skipComboCheck: true, skipTTKCheck: isTargetBoss || IsInHighEndDuty))
 			{

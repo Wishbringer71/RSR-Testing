@@ -82,4 +82,12 @@ public sealed partial class SAM_Reborn : SamuraiRotation
 			return NumberOfHostilesInRangeOf(combo.Info.EffectRange) >= combo.Config.AoeCount;
 		}
 	}
+
+	/// <summary>
+	/// Whether Higanbana may go on the current target at all. Where it may not - several enemies, or one that falls before
+	/// the damage over time pays - Meikyo Shisui does not wait for it (concept 01, "Meikyo Shisui und Higanbana", A1292).
+	/// </summary>
+	private bool HiganbanaComes(bool isTargetBoss) => HiganbanaPvE.IsEnabled && HiganbanaPvE.EnoughLevel
+		&& (!HiganbanaTargets || NumberOfAllHostilesInRange < 2)
+		&& (isTargetBoss || IsInHighEndDuty || !HiganbanaPvE.HeldForTheNextFight(CurrentTarget));
 }

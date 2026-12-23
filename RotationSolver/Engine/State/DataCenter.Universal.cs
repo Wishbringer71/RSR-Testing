@@ -984,4 +984,11 @@ internal static partial class DataCenter
 	private static DateTime _bmrRaidwideReadAt = DateTime.MinValue;
 
 	private static TimeSpan _bmrRaidwideReadFrame = TimeSpan.Zero;
+
+	/// <summary>
+	/// A trial or an eight-player raid: one encounter, after whose boss no fight follows. An ultimate, whose bosses follow
+	/// one another, is a content type of its own (concept 03, "Das Ende der Gruppe", A1292).
+	/// </summary>
+	internal static bool NoFightFollowsInThisDuty => Territory?.ContentType == TerritoryContentType.Trials
+		|| (Territory?.ContentType == TerritoryContentType.Raids && !IsInAllianceRaid);
 }

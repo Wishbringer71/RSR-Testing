@@ -250,7 +250,7 @@ public partial class MainWindow
 				{
 					config.TimeToKill = ttk;
 				}
-				ImguiTooltips.HoveredTooltip(ConfigUnitType.Seconds.GetDescription());
+				ImguiTooltips.HoveredTooltip(UiString.ConfigWindow_Actions_TTK_Tooltip.GetDescription());
 
 				if (a.Setting.StatusProvide != null || a.Setting.TargetStatusProvide != null)
 				{

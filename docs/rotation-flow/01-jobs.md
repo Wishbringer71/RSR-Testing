@@ -825,16 +825,15 @@ Erneuerungsfenster fällt. Das Erneuerungsfenster bleibt seine Einstellung (ab W
   kürzeste Kombo bis zu genau einem Sen ohne Meikyo (2 GCDs ohne Sen, 3 mit drei, 5 mit zwei), über 90 Fälle (Raster
   ebenso weder genannt noch im Modell abgelegt) gegen das Erneuerungsfenster: im Mittel −0,004 %, in 7 Fällen bis +0,07
   %, in 3 bis −0,59 %. Er trägt nichts; es bleibt das Erneuerungsfenster, das auch Higanbana selbst liest.
-- *Lage ohne Higanbana:* Unter mehreren Zielen sperrt `HiganbanaTargets` Higanbana, und auf einem neuen Ziel liegt es
-  erst nach dem ersten Higanbana. Meikyo geht dann nur, solange dir Fugetsu oder Fuka fehlt, also zu Beginn eines
-  Rudels; danach halten Gekko und Kasha beide, und Meikyo wartet: Beide Ladungen (55 s) stehen voll, die Abklingzeit
-  läuft ins Leere, und im Rudel fehlen die weiteren Meikyo-Folgen mit Flächen-Sen. *Offen, mit Preis* (TODO,
-  „Samurai: Meikyo Shisui ohne Higanbana auf dem Ziel“): Konstruktion: Meikyo verlangt Higanbana auf dem Ziel nur, wo
-  Higanbana gehen darf; sonst geht er, sobald seine Ladungen bis zum nächsten Auslöser voll stünden, wie jede Aktion mit
-  Ladungen (`HoldCapsCharges`, Konzept 03, „Eine Abklingzeit wartet auf einen Buff nur, wo das keinen Einsatz kostet“,
-  *Ladungen, die voll stehen*). Preis: Auf einem neuen Boss kann eine Ladung vor dem ersten Higanbana fallen und fehlt
-  dem Fenster der ersten Minute, wo sie sonst verfiele.
-- *Grenzen des Modells:* Positionale stets getroffen, keine Kritischen, keine Bewegung und keine Pause, Kenki
+- *Lage ohne Higanbana* (A1292): Unter mehreren Zielen sperrt `HiganbanaTargets` Higanbana, und auf einem Gegner, der in
+  weniger als 48 s fällt, die Restzeit-Sperre (Konzept 03, „Das Ende der Gruppe“); auf einem Boss gilt sie nicht. Meikyo
+  verlangt Higanbana auf dem Ziel deshalb nur, wo Higanbana gehen darf (`HiganbanaComes`). Sonst geht er nach denselben
+  Bedingungen wie mit Higanbana, also nach einem Iaijutsu, dessen Tsubame-gaeshi bereitsteht, die letzte Ladung nur,
+  wenn die nächste binnen eines GCDs da ist. *Im Kampf:* Im Rudel kommen die Flächen-Sen nach dem ersten Goken aus zwei
+  statt vier Weaponskills, statt dass zwei volle Ladungen (55 s) stehen. Der Auslöser „Higanbana fällig“ verlangt
+  umgekehrt, dass Higanbana kommt. *Preis:* Die Ladung, die das Rudel verbraucht, fehlt einem Boss, der binnen 55 s
+  folgt; die andere bleibt ihm. Auf einem neuen Boss wartet Meikyo weiter auf das erste Higanbana.
+ getroffen, keine Kritischen, keine Bewegung und keine Pause, Kenki
   ausgelassen, ein Ziel.
 - *Gegenthesen* (A962): *Kein Defekt* – der Gewinn liegt im Promillebereich, unter der Unschärfe des Modells; trägt
   nicht, weil das Ziel der Rückstand gegen The Balance ist und die Rotation jetzt gleich spielt. *Option falsch* – in 4

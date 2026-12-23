@@ -6637,6 +6637,43 @@ Unverwundbarkeit, ein Kanal –, lohnt nur, solange es etwas zu treffen gibt.
 - *Verworfen* (A591): eine LP-Schwelle des stärksten Gegners (Daedalus), ein fester Wert; den Mittelwert behalten und
   nur die Königin umstellen – sein Fehler träfe weiter jeden anderen Leser.
 
+**Welche Aktion die Restzeit-Sperre trägt, und wo sie nicht gilt** (A1292). Die Sperre hebt eine Abklingzeit für den
+nächsten Kampf auf, wenn die Gegner fallen, bevor die Wirkung sich lohnt. Sie gilt für jede Aktion, deren Schwelle über
+0 steht, zweimal: für die Gruppe (`IsTimeToKillValid`) und für das einzelne Ziel (`CheckTimeToKill`), damit ein Debuff
+nicht auf dem Gegner landet, der als Erster fällt.
+- **Auch für Aktionen, die dem Ziel einen Status geben.** Upstream setzte seit e86a2c023 (08.01.2025) die Schwelle jeder
+  Aktion mit `TargetStatusProvide` beim Anlegen ihrer Einstellung auf 0, ohne Grund in der Nachricht. Damit stand sie
+  bei Mug, Trick Attack, Dokumori, Kunai's Bane, Wildfire und Chain Stratagem (je 10 s) und bei Higanbana (48 s) nie:
+  Der Debuff für die nächsten 15 bis 20 s fiel auf ein Rudel, das in 5 s lag, und fehlte dem nächsten; 60 oder 120 s
+  Abklingzeit für ein Drittel der Wirkung. In seiner Konfiguration vom 16.12.2026 stehen genau diese Aktionen auf 0,
+  jede andere auf ihrem Vorgabewert. Die Vorgabe der Rotation gilt jetzt auch hier; DoTs tragen keine Schwelle (0) und
+  bleiben, wie sie sind.
+- **Nicht am Boss einer Prüfung oder eines Raids für acht.** Dort folgt kein Kampf, für den es etwas aufzuheben gäbe;
+  gegen den Enrage zählt jeder Treffer. Mit der Schwelle ab Werk geht jede Aktion mit Abklingzeit am Boss bis zum
+  letzten GCD (`DataCenter.NoFightFollows`: Inhaltsart Prüfung oder Raid, kein Allianz-Raid, das Ziel ist ein Boss). Ein
+  sterbendes Add hält sie weiter zurück, sie wartet auf den Boss. Eine Schwelle, die der Spieler selbst gesetzt hat, gilt überall. Ein Ultimate
+  hat mehrere Bosse nacheinander und behält die Sperre, ebenso jeder Boss in einem Dungeon.
+- **Verlangt die Rotation die Aktion ohne Sperre** (`skipTTKCheck`), gilt auch die Prüfung am einzelnen Ziel nicht; sonst
+  sperrte sie, was die Rotation eben freigab (Higanbana auf einem Boss).
+- **Was an der zurückgehaltenen Aktion hängt, wartet mit** (`HeldForTheNextFight`): Beim Ninja fallen Suiton und Kassatsu
+  für ein Fenster, das nicht kommt, nicht (Konzept 14, „Ninja: das Fenster um Kunai's Bane“); beim Samurai wartet Meikyo
+  nicht auf ein Higanbana, das nicht geht (Konzept 01, „Meikyo Shisui und Higanbana“).
+- **Gespeicherte Werte:** Eine Einstellung merkt sich die Vorgabe, aus der sie stammt. Ändert sich die Vorgabe, folgt der
+  Wert nur, wenn er noch der alten Vorgabe entspricht; einen selbst gewählten überschreibt sie nicht. Das gilt für die
+  Schwelle, die Zielzahl und die Auffrischung gleich. Eine Schwelle 0 aus der Zeit der Nullung wird einmal zur Vorgabe:
+  Ob der Spieler sie wollte, ist ihr nicht anzusehen, und sie war bei jedem 0.
+- *Optionen:* (0) Nullvariante: der Debuff verfällt auf jedem fallenden Rudel. (1) Nullung streichen, sonst nichts:
+  verworfen, weil die sechs Debuffs dann am Ende eines Raids fehlten, wo sie bisher gingen. (2) Gewählt. (3) Die Sperre
+  in jeder Rotation einzeln: verworfen, eine Regel für alle Jobs gehört an eine Stelle.
+- *Bilanz:* Besser wird jedes Rudel, das nach einem fallenden kommt: ein ganzes Fenster statt eines Drittels. Schlechter:
+  Am letzten Boss eines Dungeons bleibt ein Debuff in den letzten 10 s liegen, obwohl nichts folgt; dass es der letzte ist,
+  sagt kein gelesenes Feld. Das kostet höchstens 10 % eines Schadens von unter 10 s, und nur wenn die Abklingzeit gerade
+  dort endet. Eine zu kurze Schätzung hält ihn auf dem Rudel zurück; dann steht er für das nächste bereit.
+- *Falsifikation:* (1) *Kein Defekt, die Nullung war Absicht:* Dann trügen die sieben Aktionen in ihren Rotationen keine
+  Schwelle; Upstream setzte sie dort danach selbst. (2) *Option falsch, der Debuff geht zu selten:* Zu Beginn eines Pulls
+  ist die Restzeit unbekannt und sperrt nichts; über 10 s sperrt sie nichts. (3) *Ausgeliefert, und nichts ändert sich:*
+  Ohne die Übernahme bliebe die gespeicherte 0 stehen; deshalb wird sie einmal ersetzt.
+
 **Die korrigierte Restzeit der Gruppe** (A1228). Kurz vor dem Fall ist die Restzeit der Gruppe zu lang: Die Rate ist eine
 Gerade über die LP-Anteile der letzten 30 s und trägt die langsameren Abschnitte davor – Wirkphasen des Bosses, Phasen ohne
 Treffer, den schwächeren Anfang –, während der Schaden am Ende in großen Treffern fällt.

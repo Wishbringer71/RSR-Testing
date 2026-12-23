@@ -86,7 +86,7 @@ public partial struct ActionTargetInfo(IBaseAction action)
 		var range = Range;
 		var config = action.Config;
 		var restrictedDot = config.IsRestrictedDOT;
-		var timeToKill = config.TimeToKill;
+		var timeToKill = action.TimeToKillAsked;
 
 		List<IBattleChara> validTargets = [];
 		foreach (var target in TargetHelper.GetTargetsByRange(range, action.Setting.IsFriendly))
@@ -248,7 +248,7 @@ public partial struct ActionTargetInfo(IBaseAction action)
 		var range = Range;
 		var config = action.Config;
 		var restrictedDot = config.IsRestrictedDOT;
-		var timeToKill = config.TimeToKill;
+		var timeToKill = action.TimeToKillAsked;
 		var items = TargetHelper.GetTargetsByRange(range + EffectRange, action.Setting.IsFriendly);
 
 		List<IBattleChara> validTargets = [];
@@ -731,7 +731,7 @@ public partial struct ActionTargetInfo(IBaseAction action)
 		}
 
 		var time = battleChara.GetTTK();
-		return float.IsNaN(time) || time >= timeToKill;
+		return float.IsNaN(time) || time >= timeToKill || action.NoFightFollows(battleChara);
 	}
 
 	#endregion

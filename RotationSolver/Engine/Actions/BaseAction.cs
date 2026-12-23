@@ -135,11 +135,6 @@ public partial class BaseAction : IBaseAction
 				}
 
 				_ = Action.ClassJob.Value;
-
-				if (Setting.TargetStatusProvide != null)
-				{
-					value.TimeToKill = 0;
-				}
 			}
 
 			if (_defaultsInSync)
@@ -152,7 +147,11 @@ public partial class BaseAction : IBaseAction
 			var defaultAoe = DefaultConfig.AoeCount;
 			if (!value.AoeResetDone || value.AppliedDefaultAoeCount != defaultAoe)
 			{
-				value.AoeCount = defaultAoe;
+				if (!value.AoeResetDone || FollowsDefault(value.AoeCount, value.AppliedDefaultAoeCount))
+				{
+					value.AoeCount = defaultAoe;
+				}
+
 				value.AppliedDefaultAoeCount = defaultAoe;
 				value.AoeResetDone = true;
 				changed = true;
@@ -161,10 +160,16 @@ public partial class BaseAction : IBaseAction
 			var defaultStatusRefresh = DefaultConfig.StatusRefreshGcdCount;
 			if (value.AppliedDefaultStatusRefreshGcdCount != defaultStatusRefresh)
 			{
-				value.StatusRefreshGcdCount = defaultStatusRefresh;
+				if (FollowsDefault(value.StatusRefreshGcdCount, value.AppliedDefaultStatusRefreshGcdCount))
+				{
+					value.StatusRefreshGcdCount = defaultStatusRefresh;
+				}
+
 				value.AppliedDefaultStatusRefreshGcdCount = defaultStatusRefresh;
 				changed = true;
 			}
+
+			changed |= SyncTimeToKill(value);
 
 			if (changed)
 			{
@@ -249,7 +254,9 @@ public partial class BaseAction : IBaseAction
 				}
 			}
 		}
+		_skipsTimeToKill = skipTTKCheck || (DataCenter.IsPvP && Service.Config.IgnorePvPttk);
 		PreviewTarget = TargetInfo.FindTarget(skipAoeCheck, skipStatusProvideCheck, skipTargetStatusNeedCheck, targetOverride, targetFilter);
+		_skipsTimeToKill = false;
 		if (PreviewTarget == null)
 		{
 			return ActionTracer.Reject(this, "NoTarget");
@@ -375,7 +382,7 @@ public partial class BaseAction : IBaseAction
 	private bool IsTimeToKillValid()
 	{
 		// Concept 03, "Das Ende der Gruppe" (A591): until the last hostile in combat falls, not the average one.
-		return Config.TimeToKill <= 0 || !DataCenter.IsPackTimeToKillKnown || DataCenter.PackTimeToKill >= Config.TimeToKill;
+		return !HeldForTheNextFight(null);
 	}
 
 	/// <inheritdoc/>

@@ -57,4 +57,13 @@ public partial interface IBaseAction : IAction
 	// Whether the path running now heals or defends: the heal paths, the area defence, the single defence.
 	internal static bool ProtectivePathRunning => HealPathRunning || AreaDefenceRunning
 		|| TargetOverride is TargetType.Heal or TargetType.BeAttacked;
+
+	/// <inheritdoc cref="BaseAction.TimeToKillAsked"/>
+	internal float TimeToKillAsked => this is BaseAction own ? own.TimeToKillAsked : Config.TimeToKill;
+
+	/// <inheritdoc cref="BaseAction.HeldForTheNextFight"/>
+	internal bool HeldForTheNextFight(IBattleChara? target) => this is BaseAction own && own.HeldForTheNextFight(target);
+
+	/// <inheritdoc cref="BaseAction.NoFightFollows"/>
+	internal bool NoFightFollows(IBattleChara? target) => this is BaseAction own && own.NoFightFollows(target);
 }

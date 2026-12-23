@@ -34,6 +34,13 @@ A new last value of `TargetingType`: the highest HP first while enough enemies s
 area GCDs, the lowest HP first below that. The numbers of the other values are unchanged. It is the first entry of the
 target list of a new configuration.
 
+### Added in RotationSolver: `ActionConfig.AppliedDefaultTimeToKill`; an action that gives its target a status keeps its `TimeToKill`
+
+`TimeToKill` in `CreateConfig` now counts for an action with `TargetStatusProvide` too; before, it was reset to 0. The
+default is not asked of the boss of a trial or an eight-player raid. `skipTTKCheck: true` now also skips the check of the
+single target. A stored `TimeToKill`, `AoeCount` or `StatusRefreshGcdCount` follows a changed default only while it still
+is the old default; `AppliedDefaultTimeToKill` records it.
+
 ### Behaviour change in RotationSolver: `SurveyStuns` and `StunWatch`
 
 `headroom` of `CustomRotation.SurveyStuns` is now true when an enemy in the radius can be stunned once more, whether or

@@ -128,6 +128,11 @@ public class ActionConfig()
 	public byte? AppliedDefaultStatusRefreshGcdCount { get; set; } = null;
 
 	/// <summary>
+	/// The rotation-provided default of <see cref="TimeToKill"/> last applied to this config; null until one was recorded.
+	/// </summary>
+	public float? AppliedDefaultTimeToKill { get; set; } = null;
+
+	/// <summary>
 	/// When true, skip the BossModReborn position-safety check for this action. Allows users to opt out per-action.
 	/// </summary>
 	public bool SkipPositionSafetyCheck { get; set; } = false;

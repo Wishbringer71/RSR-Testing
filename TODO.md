@@ -1319,14 +1319,6 @@ Ort: Einsatzregel des Flammenwerfers.
 Nächster Schritt: eine volle Ladung im Weave vor dem Kanal ausgeben; dann Code.
 Konzept 01, MCH, „Flamethrower fällt anstelle des Füllers auf ein stehendes Rudel“.
 
-### Samurai: Meikyo Shisui ohne Higanbana auf dem Ziel · N
-
-Unter mehreren Zielen und auf einem neuen Ziel liegt kein Higanbana; Meikyo geht dann nur, solange Fugetsu oder Fuka
-fehlt, danach stehen beide Ladungen voll, und im Rudel fehlen die weiteren Meikyo-Folgen.
-Ort: Meikyo-Regel des Samurai.
-Nächster Schritt: Higanbana nur verlangen, wo es gehen darf, sonst gehen, bevor die Ladungen voll stünden; dann Code.
-Konzept 01, SAM, „Meikyo Shisui und Higanbana“.
-
 ### Rotmagier: Manaleiter vor Embolden ohne Herleitung · N
 
 Die Schwellen 60, 70, 90 und ihre Grenzen 80, 40, 15 s sind feste Werte; ändern sich GCD, Embolden oder Kosten, wartet

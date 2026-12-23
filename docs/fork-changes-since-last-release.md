@@ -390,3 +390,6 @@ What this release changes in the fight. For the whole distance from upstream, se
 - A locked Control, Next Action, Intercepted Action or Diagnostics window that ended up off screen comes back into view.
 - The Delete and arrow keys change lists in the settings only while the window has the focus.
 - True North no longer reads a target that has just disappeared.
+- **Debuffs are kept for the next pack.** Mug, Dokumori, Trick Attack, Kunai's Bane, Wildfire and Chain Stratagem no longer go onto enemies that fall within ten seconds, and Higanbana not onto one that falls before it pays. Their "Time to kill needed to use this action" was silently reset to 0. The bosses of trials and eight-player raids are excepted, as no fight follows them. A stored 0 of these actions takes the default once.
+- **Your own action settings survive an update.** A target count, refresh or time to kill you chose is no longer replaced when the rotation's default changes.
+- **Samurai: Meikyo Shisui no longer waits for a Higanbana that cannot go** (several enemies, or one that falls soon).

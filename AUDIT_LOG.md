@@ -40250,6 +40250,26 @@ Schaden einstecken muss. Konzept 21, K8, *Stärkung nur, wo sie wirkt* (Z63); Ko
 - *Vorhersage:* ACT, normales Kriterium: Nach dem Tod eines Mitglieds wirkt RSR 29734 auf es. Widerlegt, wenn ein Toter
   liegen bleibt, solange der Spieler die Aktion auf der Inhaltsleiste hat und sie bereit ist.
 
+### A1292 · „Time to kill“ für Debuffs auf den Gegner: genullt seit 2025, jetzt mit der Vorgabe der Rotation (23.12.2026)
+- *Anlass:* Neubewertung von 3b7f307e8 (A1290); der Fund eines Hilfsagenten, am Code, an der Versionsgeschichte und an
+  seiner gespeicherten Konfiguration nachgeprüft.
+- *Befund:* `BaseAction.Config` setzte die Schwelle jeder Aktion mit `TargetStatusProvide` beim Anlegen auf 0 (Upstream
+  e86a2c023, 08.01.2025). Betroffen sind die sieben mit einer Vorgabe über 0: Mug, Trick Attack, Dokumori, Kunai's Bane,
+  Wildfire, Chain Stratagem (10 s), Higanbana (48 s). In seiner Datei vom 16.12.2026 stehen alle sieben auf 0, alle übrigen auf ihrer Vorgabe. A606 gab Kunai's Bane dieselbe Schwelle wie Trick Attack und las beide
+  als wirksam; das waren sie nicht (C289).
+- *Gebaut:* Nullung gestrichen; Übernahme einer geänderten Vorgabe nur, wo der Wert noch die alte ist
+  (`AppliedDefaultTimeToKill`, ebenso Zielzahl und Auffrischung, die einen eigenen Wert bisher überschrieben); keine
+  Sperre am Boss einer Prüfung oder eines Raids für acht (`NoFightFollows`); `skipTTKCheck` gilt auch für das einzelne
+  Ziel, sonst wäre Higanbana am Boss in den letzten 48 s gesperrt worden. Ninja: Suiton und Kassatsu warten mit. Samurai:
+  Meikyo wartet nicht auf ein Higanbana, das nicht geht (schließt den TODO-Punkt „Samurai: Meikyo Shisui ohne Higanbana
+  auf dem Ziel“). Der Tooltip der Schwelle sagt, wofür sie da ist. Konzept 03, „Das Ende der Gruppe“.
+- *Falsifikation:* siehe Konzept 03, dort mit den Optionen und der Bilanz.
+- *Prüfgrad:* Compile und Prüfskripte; im Spiel nicht beobachtet. Nebenbei berichtigt: `check_changelog_surface.py` hielt
+  das Aufteilen eines Typs in Teildateien für eine Änderung der Oberfläche (Regressionsfall).
+- *Vorhersage:* ACT, Dungeon: Auf ein Rudel, dessen letzter Gegner binnen 5 s fällt und das seit mehr als 5 s Schaden nimmt,
+  fällt kein Kunai's Bane, Dokumori, Wildfire oder Chain Stratagem mehr. Widerlegt, wenn einer davon in den letzten 5 s
+  eines Rudels ohne Boss fällt.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
@@ -40693,3 +40713,4 @@ geben den Stand vom 14.10.2026 wieder.
 | C286 | A899 und Konzept 21, „Zusammengeführt“ (Stand 9319b8d4c): Ab Rang 8 ändere die Punktzahl die Erfahrung der Begleiter nicht | Widerrufen in A1254: Verglichen waren nur die Grundpunkte; mit Boni springt die Erfahrung je Wertungsstufe um rund 15 bis 25 % (37 Abrechnungen). |
 | C287 | A449 und Konzept 13, *Barriere* (Stand 1bfdb1fbf): Die Schadenszahl eines Treffers enthalte den Teil, den eine Barriere auffing | Widerrufen in A1281: Vier Treffer eines Mitschnitts trugen die Aussage. An 28 Mitschnitten fiel die Gesundheit in 6.208 teilweise geschluckten Treffern genau um den gemeldeten Betrag, in 8 weniger; ganz geschluckte melden null (5.638 zu 13). |
 | C288 | A849, Konzept 08: Ein zweiter Sanctus im GCD-Takt überschreibt den Rest der laufenden Betäubung; die Kette deckt 5,5 s ohne und 7,0 s mit Einschub | Eine kürzere Betäubung ersetzt eine länger laufende nicht. Der Verlust entsteht bei den Gegnern, die der zweite Sanctus vor der Landung der ersten Betäubung trifft: 7,0 s ohne, 7,8 s mit Einschub (A1285) |
+| C289 | A606 (06.11.2026) und Konzept 14: Trick Attack trage die Schwelle „Time to kill“ 10 s wirksam, Kunai's Bane mit derselben Vorgabe jetzt auch | Widerrufen in A1292: Beim Anlegen der Einstellung setzte `BaseAction.Config` die Schwelle jeder Aktion mit `TargetStatusProvide` auf 0; beide Debuffs fielen weiter auf jedes sterbende Rudel. Gelesen war die Vorgabe der Rotation, nicht der Wert, der im Spiel ankommt. | A1292 |
