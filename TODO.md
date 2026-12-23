@@ -56,13 +56,6 @@ vergleichen in PvP die angezeigte Gesundheit; bei fallender Gesundheit heilen si
 `GetForecastHealthRatio(true)` umstellen (die festen Schwellen 60 % und 50 % dabei nach `fixed_values.json` oder aus dem
 Spiel), das Prüfskript auf die PvP-Rotationen ausdehnen, mit Regressionsfall. Konzept 25, „PvP: Prüfmittel“.
 
-### Pictomancer: Farbgrenze unter Hyperphantasia · N
-
-„Paint overcap protection limit … (Setting is ignored when you have Hyperphantasia)“: Der Code setzt die Grenze nur
-unter Starry Muse aus. Hyperphantasia (30 s) kann Starry Muse (20 s) überdauern; mit gesenkter Grenze fällt Holy in
-White dann entgegen dem Text. Ab Werk (5) kein Unterschied. Ort: `PCT_Reborn`, `SpendPaint`. Nächster Schritt: im Loop
-klären, welches Verhalten im Kampf besser ist, dann Text oder Code angleichen. Konzept 19, Zeile „Damage Dealer“.
-
 ### Anzeige der gelernten Tabellen: Wirkender und Gebiet fehlen · N
 
 Die Reiter der Aktionsspeicher zeigen keinen Wirkenden und kein Gebiet, die Regel 10 und seine Prüffrage verlangen; er

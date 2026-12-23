@@ -41025,6 +41025,19 @@ in keiner Sprache eingepflegt.
 - *Vorhersage:* Im nächsten Mitschnitt mit eigenem Doppelschach liegen die Einsätze, geteilt durch Kampfzeit / 15 s plus
   Blazing Shots, bei rund 1,1 wie am 09.12.; unter 1,0 widerlegt es.
 
+### A1337 · Piktomant: Farbgrenze nach dem Burst (23.12.2026)
+
+- *Lage:* „Paint overcap protection limit“ soll unter Hyperphantasia nicht gelten; der Code setzte sie nur unter Starry
+  Muse aus. Beim Prüfen gefunden: Er verglich die Farbe auf genau die Grenze. Mit gesenkter Grenze stieg die Farbe unter
+  Starry Muse darüber, und danach griff der Schutz nicht mehr; die Farbe lief bei fünf über.
+- *Jetzt:* Der Schutz greift ab der Grenze; mit Hyperphantasia übrig erst bei fünf, weil dann die nächste verfiele. Ab
+  Werk (fünf) ändert sich nichts.
+- *Prüfgrad:* Wirktexte (xivapi, 23.12.2026), Code, Compile; im Spiel nicht beobachtet.
+- *Vorhersage:* Im nächsten Mitschnitt als Piktomant mit gesenkter Grenze fällt nach Starry Muse Holy in White, bis die
+  Farbe unter der Grenze liegt; bleibt sie bei fünf stehen, ist es widerlegt.
+- *Prüfmittel:* `check_setting_names.py` wies einen mit drei Punkten abgekürzten Einstellungsnamen am Ende ab, weil es
+  Schlusspunkte vor der Suche nach der Auslassung entfernte; berichtigt, mit Fall und Gegenfall im Selbsttest.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

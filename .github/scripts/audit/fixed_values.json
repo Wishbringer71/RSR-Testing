@@ -4009,6 +4009,16 @@
    "status": "exception",
    "loop": "A1334",
    "reason": "Fillers of the Enshroud before Arcane Circle, at its fourth and third Lemure Shroud: 30 s is the length Shadow of Death adds (\"by 30s to a maximum of 60s\"), 50 s lets the second go where the first did not fill the debuff. Upstream's figures (2022); only the target asked is the fork's."
+  },
+  {
+   "file": "RotationSolver/Rotations/Magical/Pictomancer/PCT_Reborn.cs",
+   "code": "if (Paint >= (HasHyperphantasia ? 5 : HolyCometMax) && !HasStarryMuse && (UseCapCometHoly || UseCapCometOnly))",
+   "values": [
+    "5"
+   ],
+   "status": "exception",
+   "loop": "A1337",
+   "reason": "Most paint the gauge holds: \"Grants White Paint, Maximum Stacks: 5\" (Water in Blue, Thunder in Magenta, xivapi 23.12.2026); the setting's range ends there too"
   }
  ]
 }

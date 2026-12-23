@@ -1756,6 +1756,28 @@ Muse auf jeder Stufe in diese 5 s legt; im Fork gab es den Block nur in dieser e
   *Option falsch:* [Schätzung: Das zurückgehaltene Motiv fällt nach Starry Muse, wo die Rotation es ohnehin malt; ein
   Verlust entsteht nicht, gemessen ist es nicht.]
 
+**Farbe vor dem Überlaufen ausgeben** (`SpendPaint`, A1337):
+- *Regel:* Ab der eingestellten Grenze geht außerhalb des Bursts Comet in Black oder Holy in White, auch wenn mehr Farbe
+  liegt als die Grenze. Unter Starry Muse gibt die Grenze nichts frei. Liegt nach Starry Muse noch Hyperphantasia,
+  gilt statt der eingestellten Grenze die volle Farbe von fünf.
+- *Mechanik* (xivapi, 23.12.2026): Farbe geht bis fünf; Water in Blue und Thunder in Magenta geben je eine. Holy in White
+  trifft mit 570 Potenz je GCD, die drei Zauber der Reihe im Mittel mit 530. Starry Muse gibt 20 s Schaden und fünf
+  Stapel Hyperphantasia für 30 s; Stapel verbraucht nur, wer in seinem Feld steht, und nur dort wirken die Zauber der Reihe
+  um 25 % schneller, Holy in White nicht.
+- *Im Kampf:* Unter Starry Muse sind die schnelleren Zauber der Reihe besser als Holy in White. Danach zählt die Farbe
+  wieder wie sonst: Wer die Grenze senkt, um früher Holy in White zu wirken, bekommt mit Stapeln übrig noch bis zu 10 s
+  Aufschub, wie der Text der Einstellung sagt; bei voller Farbe fällt Holy in White trotzdem, sonst verfiele die nächste.
+- *Behoben:* Die Prüfung auf genau die eingestellte Zahl griff mit gesenkter Grenze nicht, wenn die Farbe unter Starry
+  Muse darüber gestiegen war; danach lief sie bei fünf über, bis Bewegung sie verbrauchte. Je Umlauf der drei Zauber ging
+  eine Farbe verloren.
+- *Optionen:* (0) Nullvariante: Text und Verhalten widersprechen sich, der Überlauf bleibt. (a) Unter Hyperphantasia nichts
+  freigeben: verworfen, bei voller Farbe verfällt bis zum Ende der 30 s eine. (b) Text kürzen: verworfen, der Text
+  bindet. (c) Gewählt: Die Grenze gilt dort nicht, die volle Farbe schon.
+- *Falsifikation:* *Kein Defekt, ab Werk ist die Grenze fünf:* Dort ändert sich nichts, die Einstellung bietet aber eins
+  bis vier an. *Option falsch, gesenkte Grenze wirkt mit „ab“ zu oft:* Jeder Einsatz senkt die Farbe um eine, bei der
+  Grenze endet es. *Nichts ändert sich:* ab Werk richtig; mit gesenkter Grenze nach jedem Burst.
+- *Prüfgrad:* Wirktexte und Code; im Spiel nicht beobachtet.
+
 ### BLM
 
 Leiter gemessen am 19.12.2026.

@@ -490,8 +490,10 @@ public sealed class PCT_Reborn : PictomancerRotation
 
 	private bool SpendPaint(out IAction? act)
 	{
-		//white paint over cap protection
-		if (Paint == HolyCometMax && !HasStarryMuse && (UseCapCometHoly || UseCapCometOnly))
+		// White paint overcap protection. The limit does not count while Hyperphantasia is left after Starry Muse, as its
+		// text says; the full five paints do, or the next one is lost. "At least": a lowered limit is passed while
+		// Starry Muse collects paint (concept 01, "PCT", A1337).
+		if (Paint >= (HasHyperphantasia ? 5 : HolyCometMax) && !HasStarryMuse && (UseCapCometHoly || UseCapCometOnly))
 		{
 			if (CometInBlackPvE.CanUse(out act))
 			{
