@@ -33,13 +33,6 @@ Wirkung im Kampf).
 
 ## Offene Arbeit
 
-### The Blackest Night: gemessener Tankbuster außerhalb des billigsten Bündels, große Minderung · N
-
-Reicht dem Plan ein anderes Mittel, hält er die Barriere zurück, obwohl der Tankbuster sie bräche und Dark Arts die 3000 MP zurückgäbe: 25 %
-der Maximalgesundheit gehen ohne Gegenwert auf die LP und damit auf die Heiler. Nächster Schritt: im Loop prüfen, ob eine Barriere, die der gemessene Rest nach dem Bündel
-sicher bricht, neben dem Bündel freigegeben wird (`HoldDefenceForTankbuster`), auch für ein Heilziel des Plans. Die Barriere unter einer großen Minderung berührt
-seine Vorgabe „allein“ und bleibt Vorlage (3 von 11 brachen dort, sonst 42 von 69). Konzept 10; Konzept 09, „Gemessener Tankbuster: das geringste Mittel“.
-
 ### Konzept 20, D3: „steht im Code“ lässt die Richtung der Prüfung offen
 
 Die Beschreibung von D3 („Jeder zitierte englische Text ab drei Wörtern steht im Code“) liest sich, als verlange D3

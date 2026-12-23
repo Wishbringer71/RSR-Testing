@@ -215,6 +215,14 @@ Treffer tötet auch ohne Abwehr nicht, oder ein Bündel ohne sie reicht –, hä
 Abwehr; seine Regel dort: „gilt immer das geringste notwendige mittel“. Ohne gemessene Höhe gibt es keinen Plan: Die
 Barriere fällt mit `TankbusterOnMe` ohne weitere Bedingung.
 
+**Die Barriere geht nicht neben dem Bündel eines gemessenen Tankbusters (A1431).** Der Gedanke dafür: Sie kostet nichts, wenn der Treffer sie bricht, weil Dark Arts die MP zurückgibt.
+Gemessen trägt er nicht. In sechs Plänen für ihn als Dunkelritter (12. und 13.12.2026) sagte RSR 28 bis 44 % der Maximalgesundheit an, jedes Mal genug für einen Bruch. Angekommen sind, Schilde
+eingerechnet, 29, 19, 38, 19, mindestens 44 und 19 %: Der Plan rechnet mit dem höchsten je gemessenen Treffer, und bis zum Einschlag kommen Minderungen und Schilde anderer dazu. Drei von
+sechs Barrieren wären ausgelaufen, eine ist es. Der Tank überlebte jeden der Treffer. Das geringste Mittel bleibt deshalb auch für die Barriere die Regel.
+- *Preis:* Bei jedem zweiten dieser Tankbuster gehen bis zu 25 % der Maximalgesundheit an den Heiler, die eine Barriere ohne Kosten aufgefangen hätte.
+- *Grenze:* sechs Treffer aus Dungeons und Prüfungen; aus Savage, wo Tankbuster härter treffen, liegt keiner vor. Dort verlangt der Plan die Barriere, sobald er sie zum Überleben braucht.
+- *Verworfen:* Freigabe ab 25 % angesagtem Rest – an diesen Fällen zur Hälfte falsch; eine höhere Schwelle hätte keinen Beleg.
+
 Der zentrale Auslöser `AutoStatus.DefenseSingle` bleibt unangetastet. Er öffnet die ganze Verteidigungskette aller
 Tanks, nicht nur die eine Aktion, an der er auffällt: Ein Flag für Flächenminderung nach Gegnerzahl war nur daran
 geprüft, welche Jobs es trifft, und löste im Spiel Radiant Aegis und Addle dauernd aus (C9).
@@ -704,7 +712,7 @@ The Balance: Dark Knight Basic Guide, „Last Updated: 14 Aug, 2026“, „Patch
 - *Kein Zweig für die Auto-Angriffe eines Bosses (A1430).* Gemessen (30 Mitschnitte): Traf während der Barriere nichts als Auto-Angriffe, brach sie in 3 von 13 Fällen; der
   Anteil der Auto-Angriffe davor sagte den Bruch nicht voraus. In diesen Inhalten – Dungeons, Allianz-Raids, Prüfungen – kostete der Zweig meist 3000 MP. Savage und Ultimate enthalten die
   Mitschnitte nicht; dort trägt der Tankbuster-Zweig. *Preis:* Wo die Auto-Angriffe reichen, fehlt eine Barriere, die sich selbst bezahlt.
-- *Unter einer großen Minderung* brachen 3 von 11, ohne sie 42 von 69. Seine Vorgabe „allein“ trägt also auch nach der Messung.
+- *Unter einer großen Minderung* brachen 3 von 11, ohne sie 42 von 69. Seine Vorgabe „allein“ trägt also auch nach der Messung; an ihr ändert sich nichts.
 - *The Balance zu Living Dead:* „an inexperienced healer may heal too much during Living Dead, preventing Walking
   Dead from activating" — dieselbe Lage, die die Living-Dead-Rückhaltung der Heiler regelt (Konzept 09, „Die Living-Dead-Rückhaltung“).
 - *WrathCombo* (Commit e34e8b8, 02.12.2026, gelesen 18.12.2026; Werkzeugquelle, `DRK_ActionLogic.cs`): Außerhalb eines
@@ -774,4 +782,4 @@ Optionen, die Aufrufe und die Erkennung einer laufenden Gruppenbetäubung (`Grou
 
 ## Offene Punkte
 
-In `TODO.md`: „The Blackest Night: gemessener Tankbuster außerhalb des billigsten Bündels, große Minderung“.
+Keine.

@@ -42390,6 +42390,14 @@ Betäubung begonnen; gemessen waren es 25 von 80 mit mindestens zwei betäubten 
 *Prüfgrad:* Messung, Compile; im Spiel nicht beobachtet, kein zweiter Prüfer.
 *Vorhersage:* `blackest-night-breaks-on-expected-stream` – mindestens eine Barriere, für die 25 % oder mehr erwartet waren, bricht.
 
+### A1431 · Schwärzeste Nacht neben dem Tankbuster-Plan: nicht gebaut (23.12.2026)
+
+*Frage* (TODO): Soll die Barriere neben dem billigsten Bündel eines gemessenen Tankbusters gehen, weil ein Bruch die 3000 MP zurückgibt? *Gemessen:* sechs Pläne in den Spuren vom 12. und
+13.12.2026, angesagt 28 bis 44 %; im Mitschnitt kamen einschließlich der Schilde 29, 19, 38, 19, mindestens 44 und 19 % an. Drei von sechs hätten die Barriere gebrochen, eine der zwei
+tatsächlich gedrückten lief aus. *Entschieden:* Nullvariante; das geringste notwendige Mittel gilt auch für die Barriere. *Barriere unter großer Minderung:* 3 von 11 brachen,
+sonst 42 von 69; seine Vorgabe „allein“ bleibt. *Eigener Fehler:* Der erste Entwurf war eine Vorlage mit der Empfehlung, sie freizugeben, und stützte sich auf den angesagten statt den angekommenen Schaden;
+vor dem Commit verworfen. *Prüfgrad:* Spuren und Mitschnitt, Code gelesen; kein Code geändert.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
