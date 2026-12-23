@@ -40848,6 +40848,18 @@ in keiner Sprache eingepflegt.
 - *Prüfgrad:* Wirkkette am Code, Compile, Prüfskripte; nur mit „Withhold healing under Living Dead“ an, im Spiel nicht
   beobachtet.
 
+### A1326 · Krieger: Die Einzelheilung wartet mit Abschütteln auch unter Urinstinkt (23.12.2026)
+
+- *Anlass:* TODO. Auf Stufe 68 bis 81 fiel Abschütteln für ein Mitglied unter der Heilschwelle, während Urinstinkt lag,
+  und nahm dem Krieger 10 % Minderung und die Heilung je Waffenfertigkeit für 2 % mehr Barriere.
+- *Beleg:* Wirktext von Abschütteln (Spielblatt ActionTransient 7388, 23.12.2026) auf Höchststufe: Kampfrausch,
+  Verdammnis, Urimpuls. Unter Stufe 82 ist Urinstinkt die Vorstufe von Urimpuls; dass er dort genannt ist, steht in
+  keiner gelesenen Quelle.
+- *Behebung:* Urinstinkt steht in der Liste der Status, unter denen die Einzelheilung wartet.
+- *Gegenthese:* Hebt das Spiel ihn nicht auf, kommt die Heilung bis 6 s später ohne Gegenwert; bei jemandem in der
+  kritischen Klasse weicht das Warten.
+- *Prüfgrad:* Compile, Prüfskripte; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

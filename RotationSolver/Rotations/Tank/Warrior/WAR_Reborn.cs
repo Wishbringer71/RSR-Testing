@@ -515,9 +515,10 @@ public sealed partial class WAR_Reborn : WarriorRotation
 	private static bool IsBurstStatus => !StatusHelper.PlayerWillStatusEndGCD(0, 0, false, StatusID.InnerStrength);
 
 	// Shake It Off dispels Thrill of Battle, Damnation and Bloodwhetting for 2 % more barrier each (job
-	// guide; Vengeance below level 92, WrathCombo and The Balance). Thrill of Battle is not listed here: the
+	// guide; Vengeance below level 92, WrathCombo and The Balance; Raw Intuition below level 82 by the same
+	// upgrade chain, not stated anywhere - if the game leaves it alone, the single heal only comes later). Thrill of Battle is not listed here: the
 	// barrier is sized on the raised maximum HP, so dispelling it is a gain (The Balance).
-	private static readonly StatusID[] ShakeItOffStrips = [StatusID.Damnation, StatusID.Vengeance, StatusID.Bloodwhetting];
+	private static readonly StatusID[] ShakeItOffStrips = [StatusID.Damnation, StatusID.Vengeance, StatusID.Bloodwhetting, StatusID.RawIntuition];
 
 	// Picks a party member under the Nascent Flash threshold: by the lowest HP%, optionally healers only,
 	// or by the heal target order (concept 07). The conditions go in as this call's target filter, on top of

@@ -112,14 +112,6 @@ Ort: Aktionsspeicher und Reiter der gelernten Tabellen.
 Nächster Schritt: Name des Wirkenden und Gebiet je Eintrag ablegen und zeigen; dann Code.
 Konzept 13, „Stufe 5: Anzeige (Regel 10)“.
 
-### Krieger: Einzelheilung mit Abschütteln hebt Urinstinkt auf · N
-
-Stufensynchron auf Stufe 68 bis 81 kann die Einzelheilung Abschütteln drücken, während Urinstinkt liegt, und nimmt dem
-Krieger dessen Minderung und Heilung für 2 % Barriere.
-Ort: Einzelheilung des Kriegers, Abwägung der Aufhebung.
-Nächster Schritt: auch bei Urinstinkt warten; dann Code.
-Konzept 09, „Abschütteln hebt Glieder auf (K1)“.
-
 ### Blutbad ohne Gegner in Reichweite · N
 
 Fällt Blutbad ohne Gegner in Reichweite, heilt es nichts, fehlt danach 90 s und beendet beim Samurai Meditate.

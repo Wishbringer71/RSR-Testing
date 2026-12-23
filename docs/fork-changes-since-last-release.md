@@ -36,6 +36,8 @@ What this release changes in the fight. For the whole distance from upstream, se
 **Holmgang covers a tankbuster only if it lasts until the hit.** Nascent Flash went to someone else while Holmgang was
 about to run out before the tankbuster landed, and the Warrior stood there without Bloodwhetting. The invulnerability now
 counts only when it outlasts every tankbuster being cast at you.
+- Level 68 to 81: Shake It Off no longer goes out as a single-target heal while Raw Intuition is up, which it would
+  dispel for 2 % more barrier. It still goes when someone is about to die.
 
 ## Healers
 

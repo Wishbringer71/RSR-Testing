@@ -514,12 +514,12 @@ gedrückt ist oder der Plan es nicht mehr braucht (`HelpTakesNeededMember`, Gatt
 **Abschütteln hebt Glieder auf (K1):** Es hebt Rachsucht, Verdammnis, Urinstinkt, Urimpuls und Kampfrausch auf und kommt
 aus Einzelheilung und Flächenabwehr, die beide vom Zurückhalten frei sind (`WAR_Reborn.ShakeItOffTakesNeeded`).
 - Ein gedrücktes Glied, dessen Status noch nicht liegt, zählt wie ein liegendes.
-- *Urinstinkt (Stufe 68 bis 81):* Unter Stufe 82 hebt Abschütteln Urinstinkt statt Urimpuls auf (Schluss aus den
-  Ausbauketten; der Wirktext auf diesen Stufen ist nicht gelesen). Die Einzelheilung wartet nach der Tabelle nur bei
-  Verdammnis/Rachsucht oder Urimpuls; stufensynchron nimmt sie dem Krieger den Rest von Urinstinkt (−10 %, Heilung je
-  Waffenfertigkeit) für 2 % Barriere. *Defekt* (TODO, „Krieger: Einzelheilung mit Abschütteln hebt Urinstinkt auf“):
-  Konstruktion: Die Einzelheilung wartet auch, solange Urinstinkt liegt; Preis der Konstruktion: Die Heilung für ein
-  Mitglied unter 70 % kommt bis 6 s später.
+- *Urinstinkt (Stufe 68 bis 81):* Der Wirktext auf Höchststufe nennt Kampfrausch, Verdammnis und Urimpuls; dass
+  Abschütteln unter Stufe 82 Urinstinkt statt Urimpuls aufhebt, folgt aus der Ausbaukette (Merkmal „Raw Intuition
+  Mastery“ auf Stufe 82) und ist nicht wörtlich belegt. Die Einzelheilung wartet deshalb auch, solange Urinstinkt liegt:
+  Sonst verlöre der Krieger −10 % und die Heilung je Waffenfertigkeit für 2 % mehr Barriere. Preis: Die Heilung für ein
+  Mitglied unter der Heilschwelle kommt bis zur Wirkdauer von Urinstinkt später; steht jemand in der kritischen Klasse,
+  weicht das Warten wie bei Urimpuls. Hebt das Spiel Urinstinkt doch nicht auf, bleibt nur dieser Preis (A1326).
 - Ist ein solches Glied gebraucht, hält Abschütteln auch bei Gefahr für die Gruppe zurück, **außer** der gemessene
   Raidwide tötet nach den Zahlen einen Heiler oder mehr als ein Mitglied (D2): Dann kostet er die Gruppe mehr als ein
   toter Tank. Tötet er genau einen Schadensausteiler, bleibt das Glied – ein toter Tank kostet meist den Kampf (Abschnitt „Die Triage: wer verzichtet, wenn beide es brauchen“); kann deine Unverwundbarkeit übernehmen, ist der Tank nicht die Alternative (TODO, „Triage: Übernahme durch die

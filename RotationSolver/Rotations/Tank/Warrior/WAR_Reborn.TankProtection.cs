@@ -6,8 +6,8 @@ public sealed partial class WAR_Reborn : WarriorRotation
 {
 	/// <summary>
 	/// Whether Shake It Off waits in the single-target heal: a party tool spent for one member below the
-	/// heal threshold (concept 09, "Krieger: die übrige Abwehr", rule 6). It waits while it would take Damnation or
-	/// Bloodwhetting off the warrior - up to 40 % mitigation for a 2 % larger barrier - and while BossModReborn
+	/// heal threshold (concept 09, "Krieger: die übrige Abwehr", rule 6). It waits while it would take Damnation,
+	/// Bloodwhetting or, below level 82, Raw Intuition off the warrior - up to 40 % mitigation for a 2 % larger barrier - and while BossModReborn
 	/// announces a raidwide after its barrier would have run out and before it is back. The universal hold
 	/// yields when any member is in the critical class (A245).
 	/// </summary>
