@@ -493,10 +493,16 @@ nur die teuerste Antwort auf ihn.
 
 Ein laufender HoT senkt die Schwellen von `HealthSingleSpell` (65 %) zu `HealthSingleSpellHot` (55 %), linear nach
 seiner Restzeit über pauschal 15 s (`StateUpdater.GetHealingOfTimeRatio`), aus jeder Quelle – ohne zu wissen, wie stark
-er gegen den Strom ist. Die 15 s sind eine feste Zahl ohne Herleitung; HoTs laufen 15 s (Medica II, Aspected Helios),
-18 s (Regen), 21 s (Whispering Dawn) oder 24 s (Asylum) (*Offen*, TODO,
-„Laufender HoT: Schwellensenkung über pauschal 15 s“; Konstruktion: die Laufzeit des HoT aus seinem Wirktext,
-`DefensiveValues.DurationOf`, wie sie der Pfad gegen DoTs liest: Konzept 08, „Aufbau von H1 mit Lernen“). Als HoT gilt
+er gegen den Strom ist. Die 15 s bleiben (A1402): Die Senkung von 65 auf 55 % setzt voraus, dass der HoT die zehn Punkte noch heilt.
+Was er noch heilt, hängt an seiner Restzeit und der Größe seiner Ticks, nicht daran, wie lang er einmal war. Gemessen an
+201.960 Ticks auf Spielern (30 Mitschnitte bis 22.12.2026) heilt einer im Median 5,9 % der maximalen LP, in den kleinsten
+fünf Prozent höchstens 2,7 %; fünf Ticks, also 15 s, heilen auch dort rund 13 %. Ab 15 s Restzeit trägt damit fast jeder
+HoT die volle Senkung, darunter fällt sie schneller, als seine Heilung abnimmt – der Fehler liegt auf der sicheren Seite,
+eine Heilung zu früh. *Verworfen:* die Restzeit am eigenen Wirktext zu messen – ein Asylum (24 s) mit 15 s Rest senkte die
+Schwelle weniger als ein frisches Medica II (15 s), obwohl beide gleich viele Ticks vor sich haben, und eine Regeneration
+von 6 s senkte sie voll; die Restheilung aus gemessenen Ticks zu rechnen – die volle Senkung gälte im Median bis 6 s vor
+dem Ende, also weniger Heilungen bei weniger Reserve, und im Modell der Heilregeln kosten niedrigere Schwellen Tote
+(Konzept 18). Als HoT gilt
 jeder Status, dessen eigener Wirktext „regenerating HP over time" sagt (`StatusHelper.IsAnyHealOverTime`, 84 Status im
 Spielblatt vom 29.10.2026: Kerakeia aus Kerachole, Opposition aus Celestial Opposition, Aurora, Knight's Benediction,
 Equilibrium, Wheel of Fortune und die Heiler-HoTs), die Listen `StatusHelper.AreaHots` und `SingleHots` bleiben

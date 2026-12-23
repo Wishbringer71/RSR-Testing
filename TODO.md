@@ -451,12 +451,6 @@ Gefährdungsklasse 1 drückt, bekommt vor dem Treffer weder einen HoT noch eine 
 (Frage 1). Nächster Schritt: angekündigte Treffer mit gemessenem Anteil und Maske in Frage 1 rechnen; dann Code.
 Konzept 08, „Aufbau von H1 mit Lernen“.
 
-### Laufender HoT: Schwellensenkung über pauschal 15 s · N
-
-Die Einzel- und Flächenschwelle sinken mit einem laufenden HoT linear über feste 15 s, gleich ob er 15, 18, 21 oder 24 s
-läuft; ein langer HoT zählt anders, als er wirkt. Ort: `StateUpdater.GetHealingOfTimeRatio`. Nächster Schritt: Laufzeit
-aus dem Wirktext lesen; dann Code. Konzept 07, „Ein laufender HoT senkt die Heilschwellen“.
-
 ### Stopp schädlicher Wirkungen: Wahrscheinlichkeit des Schadens nicht gemessen · N
 
 Ein Gegner, der mit jedem Wirken eine kurze Verwundbarkeit legt, kostet ab dem zweiten Wirken jedes Mal einen GCD ohne

@@ -41699,6 +41699,21 @@ Endstand als sauberer Messung.
 **Prüfgrad:** Compile, Prüfskripte (`check_learned_writes.py` mit fünf neuen Fehlerfällen), Zählung in seinen Tabellen. Im
 Spiel nicht beobachtet.
 
+**Anlass:** TODO „Laufender HoT: Schwellensenkung über pauschal 15 s“.
+
+**Befund:** kein Defekt. Die vorgeschlagene Konstruktion (Restzeit geteilt durch die Laufzeit aus dem Wirktext) misst das
+Falsche: Was ein HoT noch heilt, hängt an Restzeit und Tickgröße, nicht an seiner ursprünglichen Dauer.
+
+**Messung:** 30 Mitschnitte bis 22.12.2026, Zeile 24, 201.960 HoT-Ticks auf Spielern, nach Zeit, Ziel und Wert dedupliziert,
+Anteil an den maximalen LP einschließlich Überheilung: 2,7 % (5. Perzentil), 4,3 %, 5,9 % (Median), 8,5 %, 15,8 % (95.).
+Eine Zeile trägt nach den Beispielen die Summe des Ticks auf dem Mitglied; ob mehrere HoTs darin zusammenfallen, ist nicht
+getrennt, dann wäre der einzelne HoT kleiner als angegeben.
+
+**Entscheidung:** 15 s bleiben, mit Herleitung in Konzept 07, „Ein laufender HoT senkt die Heilschwellen“. Fehler auf der
+sicheren Seite: eine Heilung zu früh.
+
+**Prüfgrad:** Auszählung der Mitschnitte. Kein Plugin-Code geändert.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
