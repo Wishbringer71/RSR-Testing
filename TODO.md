@@ -588,14 +588,6 @@ Ort: Zielfilter von Urflackern, `HealingIneffectiveStatus`.
 Nächster Schritt: am Spiel belegen, ob die Barriere dort entsteht; dann Code.
 Konzept 09, „Krieger: Urimpuls für sich oder Urflackern für andere“.
 
-### Geteiltes Leid: Resistenzsenkung zählt nicht als Verwundbarkeit · N
-
-Legt ein Tankbuster eine Resistenzsenkung statt einer Verwundbarkeit, bleibt Geteiltes Leid aus, und der zweite,
-verstärkte Treffer trifft den Tank; ein Co-Tank mit Resistenzsenkung gilt als sicherer Empfänger.
-Ort: Tankwechsel nach einem Tankbuster (`TankSwapWatch`).
-Nächster Schritt: Status mit Schadenserhöhung je Art erheben; dann Code.
-Konzept 09, „Tankwechsel nach einem Tankbuster: Geteiltes Leid auf den anderen Tank“.
-
 ### Searing Light: Ausweichen in den Ifrit-Block ohne Anlauf · N
 
 Sind alle Burstphasen von anderen belegt und steht der Beschwörer nicht am Ziel, wartet die Ladung auf den

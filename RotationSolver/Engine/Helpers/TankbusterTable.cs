@@ -716,7 +716,7 @@ internal static class TankbusterTable
 			return 0f;
 		}
 
-		var unmitigated = target.CarriesVulnerabilityUp() && reading.UnderVulnerability > 0f
+		var unmitigated = target.CarriesTankbusterVulnerability() && reading.UnderVulnerability > 0f
 			? reading.UnderVulnerability
 			: reading.Unmitigated;
 		return unmitigated * MitigationFactor(actionId, target, attacker, horizon) / (1f + MaxHpRaise(target, horizon));
@@ -880,7 +880,7 @@ internal static class TankbusterTable
 	{
 		foreach (var status in StatusesOf(target))
 		{
-			if (StatusHelper.IsVulnerabilityUp(status) && !appliedByHit.Contains(status))
+			if (StatusHelper.IsTankbusterVulnerability(status) && !appliedByHit.Contains(status))
 			{
 				return true;
 			}

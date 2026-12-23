@@ -1973,11 +1973,8 @@ anderen Tank, wenn alles zutrifft:
    (`VulnerabilityUp`, `PhysicalVulnerabilityUp`, `MagicVulnerabilityUp` – erkannt an den Bezeichnern, die der
    Generator aus dem englischen Statusblatt bildet, also unabhängig von der Client-Sprache). Eine Resistenzsenkung
    („Fire Resistance Down II“, „Blunt Resistance Down“ und ihresgleichen im Statusblatt) macht denselben zweiten Treffer
-   ebenso härter, zählt aber nicht; ob ein Tankbuster sie legt, ist unbelegt (*Offen, mit Preis*, TODO, „Geteiltes
-   Leid: Resistenzsenkung zählt nicht als Verwundbarkeit“: Konstruktion: jeder Status, den genau dieser Tankbuster legt
-   und der den erlittenen Schaden erhöht, auch eine Resistenzsenkung, erkannt am englischen Statusblatt; Preis: ein
-   Status, der den Schaden nur einer anderen Art erhöht, löst einen Wechsel aus, den der zweite Treffer nicht
-   gebraucht hätte). Oder LP und Schild zusammen liegen nicht über dem
+   ebenso härter und zählt, sobald ein Tankbuster sie in diesem Gebiet auf einen Tank gelegt hat (A1379; „Die
+   Resistenzsenkung als Wechselzeichen“). Oder LP und Schild zusammen liegen nicht über dem
    härtesten Anteil, der für diese Aktion in diesem Kampf auf dir gemessen wurde, oder der Vorhersage der
    Tankbuster-Tabelle für dich unter der jetzt stehenden Minderung, je nachdem, was höher ist (Konzept 13, „Die
    Tankbuster-Tabelle"; „eine Wiederholung bringt dich um").
@@ -1993,6 +1990,26 @@ anderen Tank, wenn alles zutrifft:
    Gemessen wird deshalb, ob ein Treffer ihn umbrächte, nicht, ob er sich retten könnte. Hat er dir den Gegner mit
    Geteiltem Leid gegeben, weil er in Gefahr ist, zeigt genau diese Messung das, und du gibst ihn nicht zurück.
    Seine Geste selbst schreibt das Protokoll nur mit („… shirked to you").
+
+**Die Resistenzsenkung als Wechselzeichen** (A1379): Manche Bosse legen mit dem Tankbuster statt einer Verwundbarkeit eine
+Resistenzsenkung. Belegt ist das an den Modulen von BossModReborn (e12406745, 16.12.2026, Werkzeugquelle): In den Modulen
+zu Susano (Extreme) und zu Twintania (UCOB) legt der Boss selbst „Slashing Resistance Down II“ auf den Spieler, und im
+Modul DMU steht zu „Lightning Resistance Down II“, dass der Status auch am Tankbuster hängt.
+- *Im Kampf:* Der zweite Tankbuster trifft denselben Tank mit gesenkter Resistenz. Ohne diese Regel bliebe Geteiltes Leid
+  aus, und der Co-Tank mit derselben Senkung gälte als sicherer Empfänger.
+- *Regel:* Legt ein Treffer, der als Tankbuster gilt, eine Resistenzsenkung auf einen Tank, zählt dieser Status bis zum
+  Gebietswechsel wie eine Verwundbarkeit: für deine Gefahr, für das Zurückholen, für die Eignung des Empfängers und für
+  das Abnehmen vom Co-Tank.
+- *Tankbuster-Tabelle:* Ein Treffer unter einem solchen Status wird wie einer unter Verwundbarkeit getrennt abgelegt und
+  gelesen; sonst stünde der verstärkte Anteil als gewöhnlicher in der Tabelle, und der Plan gäbe zu viel aus.
+- *Warum nicht jede Resistenzsenkung:* In 30 Mitschnitten legten Flächen gewöhnlicher Gegner sie auf Tanks und andere
+  (Räuberklauen, Drachenfall, Jagdmond, Schweifknall). Für den nächsten Tankbuster sagt sie dort nichts, und ein Wechsel
+  wäre grundlos.
+- *Preis:* Senkt der Status eine andere Art, als der nächste Tankbuster hat, wechselt RSR einmal zu oft. Beim ersten
+  Tankbuster eines Gebiets gilt der Status ab seiner Landung, also rechtzeitig vor dem zweiten.
+- *Falsifikation:* *Kein Defekt?* Widerlegt durch die genannten Module. *Option falsch?* Die Bindung an den Tankbuster hält
+  die Senkungen durch gewöhnliche Gegner heraus. *Ausgeliefert, und nichts ändert sich?* In Inhalten mit einem Tank; und
+  wo der Treffer weder in der Liste steht noch einen Marker trug.
 
 **Zurückholen (seine Vorgabe und Präzisierungen):** Hat dein Geteiltes Leid den Gegner bewegt, provoziert RSR ihn
 zurück, sobald

@@ -339,6 +339,12 @@ public static partial class Watcher
 								AbsorbedDamage.Follow(set, struck));
 						}
 
+						// Before the tank swap asks, below: what this tankbuster laid on the tank it hit (A1379).
+						if (isTankbuster && !partyWide && Svc.Objects.SearchById(effect.TargetID) is IBattleChara tank && tank.IsJobCategory(JobRole.Tank))
+						{
+							StatusHelper.NoteTankbusterStatuses(StatusesAppliedTo(set, effect.TargetID));
+						}
+
 						// Marker and tank swap read the table under the id the series lies under, the cast's where one explains
 						// the hit (A454); the tank swap stays with list and marker.
 						if (isMarked && counted != 0 && counted != marked.RowId)

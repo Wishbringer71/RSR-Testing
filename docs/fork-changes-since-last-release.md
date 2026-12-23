@@ -179,6 +179,7 @@ two misses in a row.
 - **Tanks: a co-tank is relieved before the first tankbuster and before a harder one.** "Take the enemy from a co-tank in danger" only reckoned with the last tankbuster seen in the fight. It now uses the hardest one learned from that enemy and acts two GCDs before its cast, so healing gets its chance first.
 - **Tanks keep their cooldowns when a tankbuster is the other tank's.** When BossModReborn announces a tankbuster right behind a raidwide, it cannot say yet whom it hits. RSR now reads markers, casts and whom the boss attacks before it spends Rampart or the big mitigation. If such a hit lands on you after all, RSR counts unnamed tankbusters as yours again in that duty.
 - **Tankbusters of several hits are learned whole on every job.** A job with a short global cooldown, such as Monk, split a series like that into single hits, and a tank later planned for one hit instead of the sum.
+- **Tank swaps also react to a resistance down from a tankbuster.** Some bosses mark the swap with a lowered resistance instead of a Vulnerability Up. RSR kept the enemy on the tank who carried it, and could pass it to a co-tank who carried it too. It now counts like a vulnerability once a tankbuster has laid it in the current area.
 
 ## Beastmaster (The Masked Crucible)
 

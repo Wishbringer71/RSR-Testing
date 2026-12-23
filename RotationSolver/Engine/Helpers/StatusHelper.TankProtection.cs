@@ -308,19 +308,58 @@ public static partial class StatusHelper
 		return _vulnerabilityUpIds.Contains(statusId);
 	}
 
+	private static HashSet<uint>? _resistanceDownIds;
+
+	// Resistance downs a tankbuster laid on a tank in this area, and the area they were seen in.
+	private static readonly HashSet<uint> _tankbusterResistanceDown = [];
+	private static uint _tankbusterResistanceDownIn;
+
+	/// <summary>
+	/// Notes the resistance downs among <paramref name="applied"/>, the statuses a tankbuster laid on a tank. Some bosses ask
+	/// for a tank swap with one instead of a vulnerability; those of ordinary enemies' areas say nothing about the next
+	/// tankbuster and stay out (concept 09, "Die Resistenzsenkung als Wechselzeichen", A1379).
+	/// </summary>
+	internal static void NoteTankbusterStatuses(List<uint> applied)
+	{
+		if (_tankbusterResistanceDownIn != DataCenter.TerritoryID)
+		{
+			_tankbusterResistanceDown.Clear();
+			_tankbusterResistanceDownIn = DataCenter.TerritoryID;
+		}
+
+		_resistanceDownIds ??= IdsByName(static name => name.Contains("ResistanceDown", StringComparison.Ordinal));
+		for (var i = 0; i < applied.Count; i++)
+		{
+			if (_resistanceDownIds.Contains(applied[i]))
+			{
+				_ = _tankbusterResistanceDown.Add(applied[i]);
+			}
+		}
+	}
+
+	/// <summary>
+	/// Whether a status makes the next tankbuster hit harder: a vulnerability, or a resistance down a tankbuster laid in this
+	/// area (<see cref="NoteTankbusterStatuses"/>).
+	/// </summary>
+	internal static bool IsTankbusterVulnerability(uint statusId)
+	{
+		return IsVulnerabilityUp(statusId)
+			|| (_tankbusterResistanceDownIn == DataCenter.TerritoryID && _tankbusterResistanceDown.Contains(statusId));
+	}
+
 	private static HashSet<uint> IdsByNamePrefix(params string[] prefixes)
+	{
+		return IdsByName(name => Array.Exists(prefixes, prefix => name.StartsWith(prefix, StringComparison.Ordinal)));
+	}
+
+	private static HashSet<uint> IdsByName(Func<string, bool> wanted)
 	{
 		HashSet<uint> ids = [];
 		foreach (var value in Enum.GetValues<StatusID>())
 		{
-			var name = value.ToString();
-			foreach (var prefix in prefixes)
+			if (wanted(value.ToString()))
 			{
-				if (name.StartsWith(prefix, StringComparison.Ordinal))
-				{
-					_ = ids.Add((uint)value);
-					break;
-				}
+				_ = ids.Add((uint)value);
 			}
 		}
 
@@ -333,16 +372,22 @@ public static partial class StatusHelper
 		return Carries(battleChara, IsVulnerabilityUp);
 	}
 
+	/// <summary>Whether <paramref name="battleChara"/> carries what makes the next tankbuster hit harder.</summary>
+	internal static bool CarriesTankbusterVulnerability(this IBattleChara battleChara)
+	{
+		return Carries(battleChara, IsTankbusterVulnerability);
+	}
+
 	/// <summary>
-	/// Seconds the longest vulnerability debuff on <paramref name="battleChara"/> still runs: 0 without one,
-	/// <see cref="float.MaxValue"/> for one that names no end.
+	/// Seconds the longest status that makes the next tankbuster hit harder (<see cref="IsTankbusterVulnerability"/>) still
+	/// runs on <paramref name="battleChara"/>: 0 without one, <see cref="float.MaxValue"/> for one that names no end.
 	/// </summary>
-	internal static float VulnerabilityUpRemaining(this IBattleChara battleChara)
+	internal static float TankbusterVulnerabilityRemaining(this IBattleChara battleChara)
 	{
 		var longest = 0f;
 		foreach (ref readonly var status in battleChara.GetStatuses())
 		{
-			if (status.StatusId == 0 || !IsVulnerabilityUp(status.StatusId))
+			if (status.StatusId == 0 || !IsTankbusterVulnerability(status.StatusId))
 			{
 				continue;
 			}

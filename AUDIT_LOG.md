@@ -41421,6 +41421,13 @@ Die Tabelle gezielter Treffer hielt den Anteil an den LP dessen, der getroffen w
 - *Preis:* Ein früher an einem Nahkämpfer gemessener Wert liest sich für Nahkämpfer bis zur nächsten sauberen Landung bis 9 % zu klein. Ausrüstung und Rüstung bleiben ungerechnet.
 - *Prüfgrad:* Jobblatt über xivapi gelesen (23.12.2026), Code und Compile; im Spiel nicht beobachtet.
 
+Legt ein Boss mit dem Tankbuster eine Resistenzsenkung statt einer Verwundbarkeit, blieb Geteiltes Leid aus, und ein Co-Tank mit derselben Senkung galt als sicherer Empfänger.
+- *Beleg:* Module von BossModReborn (e12406745): Susano (Extreme) und Twintania legen sie selbst; bei DMU steht der Tankbuster dabei.
+- *Behoben:* Eine Resistenzsenkung zählt, sobald ein Tankbuster sie in diesem Gebiet auf einen Tank legte: für Geteiltes Leid, Empfänger, Zurückholen, Abnehmen und die Tankbuster-Tabelle.
+- *Nicht jede:* In 30 Mitschnitten legten Flächen gewöhnlicher Gegner sie; sie bleiben außen vor.
+- *Preis:* Trifft der nächste Tankbuster mit einer anderen Art, wechselt RSR einmal zu oft.
+- *Prüfgrad:* Code und Compile; in seinen Mitschnitten kommt kein solcher Tankbuster vor, im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

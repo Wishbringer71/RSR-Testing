@@ -154,7 +154,7 @@ internal static class TankSwapWatch
 			List<uint> vulnerabilities = [];
 			foreach (var status in appliedStatuses)
 			{
-				if (StatusHelper.IsVulnerabilityUp(status))
+				if (StatusHelper.IsTankbusterVulnerability(status))
 				{
 					vulnerabilities.Add(status);
 				}
@@ -490,7 +490,7 @@ internal static class TankSwapWatch
 					continue;
 				}
 
-				if (member.CarriesVulnerabilityUp())
+				if (member.CarriesTankbusterVulnerability())
 				{
 					why = $"{member.Name.TextValue} carries a vulnerability too";
 					continue;
@@ -777,7 +777,7 @@ internal static class TankSwapWatch
 	// returned too, so the trace can say why nothing happens.
 	private static string DangerAt(IBattleChara holder, IBattleChara? source, float hitIn)
 	{
-		var vulnerable = holder.VulnerabilityUpRemaining();
+		var vulnerable = holder.TankbusterVulnerabilityRemaining();
 		if (hitIn == float.MaxValue)
 		{
 			return vulnerable > 0f ? $"{holder.Name.TextValue} is vulnerable" : string.Empty;
@@ -821,7 +821,7 @@ internal static class TankSwapWatch
 			return "you are in danger yourself";
 		}
 
-		if (asked ? player.CarriesVulnerabilityUp() : player.VulnerabilityUpRemaining() > hitIn)
+		if (asked ? player.CarriesTankbusterVulnerability() : player.TankbusterVulnerabilityRemaining() > hitIn)
 		{
 			return "you are vulnerable yourself";
 		}
@@ -836,7 +836,7 @@ internal static class TankSwapWatch
 			return "no next tankbuster announced";
 		}
 
-		if (holder.VulnerabilityUpRemaining() <= hitIn && HardestExpectedOn(holder, source, out var expected) > 0f
+		if (holder.TankbusterVulnerabilityRemaining() <= hitIn && HardestExpectedOn(holder, source, out var expected) > 0f
 			&& !TimeToTakeOver(expected, hitIn))
 		{
 			return "healing can still lift him before its cast begins";
