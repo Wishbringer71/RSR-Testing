@@ -650,14 +650,6 @@ Ort: `DataCenter.AreaShareNow`, `DataCenter.AreaCastIsWorthMitigating`.
 Nächster Schritt: Barriere des am wenigsten geschützten Mitglieds abziehen, Bilanz rechnen; dann Code.
 Konzept 13, „Antwort“.
 
-### Flächenabwehr: Einzeltreffer auf den Spieler öffnet Gruppenminderungen · N
-
-Ein gelisteter Kreis, der nur ihn trifft, öffnet mit der Flagge auch Divine Veil, Sacred Soil oder Troubadour; die
-Abklingzeit fehlt beim nächsten Raidwide.
-Ort: Flächenabwehr-Flagge (`IsHostileCastingAOEForMyDefense`, Leser im Dispatch).
-Nächster Schritt: Gruppenminderungen ab zwei erreichten Mitgliedern, Spreads über alle Instanzen zählen; dann Code.
-Konzept 13, „Wen ein gelisteter Flächencast erreicht“.
-
 ### Einzelabwehr der Schadensausteiler: Duty-Support-Tank als Tank erkannt? · N
 
 Ob RSR einen Duty-Support-Tank über `ClassJob` als Tank erkennt, ist unbelegt. Wird er nicht erkannt und gehört die

@@ -227,14 +227,17 @@ folgt aus dem, was geöffnet wird:
   lebende Gruppenmitglieder — mehr als ein Einzelziel. Ein Stack auf einem Mitglied trifft alle, ein Rundumschlag am
   Boss Tank und Nahkämpfer. „Die Hälfte der Gruppe" ist verworfen: Im Achterteam träfe ein Rundumschlag auf Tank und
   zwei Nahkämpfer drei von acht und bekäme keine Gruppenminderung. Ein Tankbuster-Kreis auf dem Tank trifft nur einen
-  und öffnet sie für die übrigen Mitglieder nicht; beim Tank selbst öffnet sie der Zweig „erreicht den Spieler“, und mit
-  ihr gehen Gruppenminderungen wie Divine Veil auf einen Einzeltreffer, die beim nächsten Raidwide fehlen. Der Zweig
-  trägt den Selbstschutz und die Einzelabwehr der Schadensausteiler im Flächenpfad; einen Grund, warum er auch die
-  Gruppenminderungen öffnet, ist nicht belegt. *Offen, mit Preis* (TODO,
-  „Flächenabwehr: Einzeltreffer auf den Spieler öffnet Gruppenminderungen“: Konstruktion: Gruppenminderungen nur ab zwei
-  erreichten Mitgliedern, Selbstschutz und Einzelabwehr über „erreicht den Spieler“; Preis: ein Spread, bei dem jede
-  Instanz einen trifft, braucht dann die Zählung über alle gleichzeitigen Instanzen, sonst fehlt dort die
-  Gruppenminderung).
+  und öffnet sie für die übrigen Mitglieder nicht. Beim Getroffenen selbst öffnet der Zweig „erreicht den Spieler“ sie
+  trotzdem, und das bleibt so (A1370). Der Fall, in dem eine Gruppenminderung dafür verschwendet wäre – ein gelisteter
+  Cast trifft in der Gruppe nur ihn –, kam in zwölf Spuren nicht vor: 1 224 Landungen, davon fünf auf ihn allein, alle
+  fünf Raidwides, die er ohne Gruppe nahm (Seiryu, Byakko). Der Grund liegt in der Aufnahme: In die Liste kommt ein Cast
+  erst, wenn er jedes Mitglied einer Gruppe ab vier traf, oder weil Upstream oder cactbot ihn als Raidwide führt.
+  Trifft ein solcher Cast nur einen, ist es ein Spread, bei dem je Instanz ein anderer getroffen wird, oder die übrigen
+  sind ausgewichen. Beim Spread ist die Gruppenminderung richtig. *Verworfen:* Gruppenminderungen erst ab zwei
+  erreichten Mitgliedern zu öffnen. Das verlangt die Zählung über alle gleichzeitigen Instanzen; zählt sie eine nicht
+  mit – ein Helfer ohne eigenes Wirken, ein zu eng gelesener Kreis –, fehlt der Gruppe die Minderung im Spread. Dem
+  steht kein gemessener Fall gegenüber, in dem eine Minderung gespart würde. *Was es widerlegt:* eine Landung in der
+  Gruppe mit „reached you True“ und „1 party members reached“, vor der eine Gruppenminderung fiel.
 - **Selbstschutz fragt nach dem Spieler** (`DataCenter.AreaHitReachesPlayer`): Radiant Aegis, Tempera Coat, Tengentsu
   und Third Eye im Flächenpfad fallen nur, wenn der Treffer ihn erreicht — gefragt zentral für jede Aktion, die nur ihn
   schützt („Selbstschutz in jedem Abwehrpfad, zentral“, A233) —, ebenso der Aufruf der Einzelabwehr eines

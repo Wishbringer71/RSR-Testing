@@ -41360,6 +41360,12 @@ Ein frisch aufgehobener Heiler wartete unter Temporärer Unverwundbarkeit bis zu
 - *Preis:* ein unangekündigter Treffer im Rest des Fensters (7 von 208 gemessenen Fenstern).
 - *Prüfgrad:* Code, Compile, Messung aus A539; im Spiel nicht beobachtet; Übersetzungen ohne Muttersprachler.
 
+Geprüft, ob ein gelisteter Flächencast, der nur ihn trifft, Gruppenminderungen verbraucht. Kein Code geändert.
+- *Messung:* zwölf Spuren, 1 224 Landungen gelisteter Casts, fünf auf ihn allein, alle fünf ohne Gruppe gespielt (Seiryu, Byakko). In einer Gruppe: keine.
+- *Grund:* In die Liste kommt nur, was eine ganze Gruppe traf oder als Raidwide geführt wird. Ein Einzeltreffer daraus ist ein Spread, und dort ist die Gruppenminderung richtig.
+- *Verworfen:* Öffnen erst ab zwei erreichten Mitgliedern; verfehlt die Zählung eine Instanz, fehlt der Gruppe die Minderung.
+- *Prüfgrad:* Messung an seinen Spuren und Code; für Savage gilt nur die Begründung aus der Aufnahme der Liste.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
