@@ -36,7 +36,7 @@ internal sealed class CrucibleSpoilsWindow : RecommendationWindow
 			{
 				list.Item(index++);
 				Line(offer.Name, offer.Recommended ? Loc.Text("take") : Loc.Text("leave"), offer.Recommended ? M3Severity.Success : M3Severity.Neutral);
-				Note(offer.Verdict);
+				Note(offer.Verdict.Shown);
 			}
 		}
 

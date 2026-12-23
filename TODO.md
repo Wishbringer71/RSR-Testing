@@ -26,9 +26,6 @@ konzeptverbesserungen durchgehen, audit, codereview. dann wieder todo abarbeiten
 der Beastmaster-Vorrang, dann jeder übrige Punkt dieser Liste, dann die Konzepte auf Verbesserungen, ein Audit und ein
 Code-Review; was diese finden, kommt wieder hierher und in dieselbe Reihenfolge, jeder Schritt im vollständigen Loop.
 
-Vor den übrigen Punkten, aus seinem Auftrag vom 23.12.2026 zu den Upstream-Änderungen: „Schmelztiegel und Karneval:
-Begründungen bleiben englisch“.
-
 Aus den Aufträgen vom 16. und 19.12.2026 offen: zuletzt „Konzept 20, D3: „steht im Code“ lässt die Richtung der Prüfung offen“ (ohne
 Wirkung im Kampf).
 
@@ -367,15 +364,6 @@ Nächster Schritt: Loop je Sperre über alle Inhalte (Wirkung einer zu frühen u
 Konzept 03, „Die korrigierte Restzeit der Gruppe“.
 
 ## Offene Arbeit
-
-### Schmelztiegel und Karneval: Begründungen bleiben englisch · N
-
-Warum ein Weg, ein Kauf, eine Beute, eine Formation oder ein Zauberset empfohlen wird, steht in jeder Sprache englisch da;
-wer nur die eigene Sprache liest, sieht die Empfehlung ohne ihren Grund.
-Ort: die Teildateien `BeastmasterCrucible….cs` und die Karneval-Texte von `BlueMageRotation`; dieselbe Zeichenkette steht im
-Protokoll, das `evaluate_predictions.py` englisch liest.
-Nächster Schritt: ein Text, der Englisch für das Protokoll und die Sprache für die Anzeige zugleich trägt. Konzept 24,
-„Texte, die ein Fenster selbst zeichnet“.
 
 ### Flächenheilung neben Irdischem Stern oder Makrokosmos des anderen Heilers · N
 

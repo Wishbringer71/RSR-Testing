@@ -30,10 +30,10 @@ public partial class BeastmasterRotation
 	public static CrucibleShopPick? CrucibleTreasureRecommendation { get; private set; }
 
 	/// <summary>What the take did last, for the window.</summary>
-	public static string CrucibleTreasureStatus { get; private set; } = string.Empty;
+	public static Phrase CrucibleTreasureStatus { get; private set; } = Phrase.None;
 
 	/// <summary>K13 (A656): one offer of the open treasure, its name in the client's language, and what it is worth.</summary>
-	public readonly record struct CrucibleOfferVerdict(int Row, string Name, string Verdict, bool Recommended);
+	public readonly record struct CrucibleOfferVerdict(int Row, string Name, Phrase Verdict, bool Recommended);
 
 	/// <summary>K13 (A656): every offer of the open treasure with its verdict, the recommended one marked; empty while none is open.</summary>
 	public static IReadOnlyList<CrucibleOfferVerdict> CrucibleTreasureOffers { get; private set; } = [];
@@ -59,7 +59,7 @@ public partial class BeastmasterRotation
 			_treasureTaken.Clear();
 			_treasureWanted = null;
 			_treasureKey = string.Empty;
-			CrucibleTreasureStatus = string.Empty;
+			CrucibleTreasureStatus = Phrase.None;
 			return;
 		}
 
@@ -129,7 +129,7 @@ public partial class BeastmasterRotation
 			}
 		}
 
-		CrucibleTreasureStatus = $"took offer {row + 1}";
+		CrucibleTreasureStatus = Loc.Say($"took offer {row + 1}");
 		DefenseTrace.Line($"crucible treasure: took offer {row + 1}");
 	}
 
@@ -221,7 +221,7 @@ public partial class BeastmasterRotation
 			{
 				if (items.TryGetValue(id, out var item) && item.Kind is CrucibleItemKind.Damage or CrucibleItemKind.Buff)
 				{
-					pick = new CrucibleShopPick(row, ClientItemName(id, item.Name), 0, "nothing here adds safety; for damage in the final fight");
+					pick = new CrucibleShopPick(row, ClientItemName(id, item.Name), 0, Loc.Say("nothing here adds safety; for damage in the final fight"));
 					break;
 				}
 			}
@@ -230,7 +230,7 @@ public partial class BeastmasterRotation
 			{
 				if (pick == null && owned.Count < gearSlots && gear.TryGetValue(id, out var piece) && !piece.SelfHarm && !owned.Contains(piece))
 				{
-					pick = new CrucibleShopPick(row, ClientItemName(id, piece.Name), 0, "nothing here adds safety; it does not harm you");
+					pick = new CrucibleShopPick(row, ClientItemName(id, piece.Name), 0, Loc.Say("nothing here adds safety; it does not harm you"));
 				}
 			}
 		}
@@ -259,8 +259,7 @@ public partial class BeastmasterRotation
 				if (trade.OfferWorth - trade.DropWorth > pickWorth)
 				{
 					pickWorth = trade.OfferWorth - trade.DropWorth;
-					pick = new CrucibleShopPick(row, ClientItemName(id, EnglishItemName(id)), 0, $"{trade.Why}; drop {trade.DropName} "
-						+ $"when the game asks - it brings {trade.DropWorth:P0} against {trade.OfferWorth:P0}");
+					pick = new CrucibleShopPick(row, ClientItemName(id, EnglishItemName(id)), 0, TradeReason(trade));
 				}
 			}
 		}
@@ -272,7 +271,7 @@ public partial class BeastmasterRotation
 		foreach (var (row, id, _) in offers)
 		{
 			var chosenRow = pick is { } p && p.Row == row;
-			var verdict = chosenRow ? pick!.Value.Why : string.Empty;
+			var verdict = chosenRow ? pick!.Value.Why : Phrase.None;
 			if (!chosenRow)
 			{
 				foreach (var weighed in _offerScale)
@@ -284,12 +283,12 @@ public partial class BeastmasterRotation
 				}
 			}
 
-			if (verdict.Length == 0)
+			if (verdict.IsEmpty)
 			{
-				verdict = gear.TryGetValue(id, out var worn) && owned.Contains(worn) ? "you already wear it"
-					: CrucibleBoard.Loads == null ? "behind the pick in the order before a fight is measured: a second life, a fallen familiar's horn, deadly statuses, "
-						+ "other statuses, protective gear, healing, protection"
-					: "behind the pick";
+				verdict = gear.TryGetValue(id, out var worn) && owned.Contains(worn) ? Loc.Say("you already wear it")
+					: CrucibleBoard.Loads == null ? Loc.Say("behind the pick in the order before a fight is measured: a second life, a fallen familiar's horn, deadly statuses, "
+						+ "other statuses, protective gear, healing, protection")
+					: Loc.Say("behind the pick");
 			}
 
 			verdicts.Add(new CrucibleOfferVerdict(row, ClientItemName(id, EnglishItemName(id)), verdict, chosenRow));

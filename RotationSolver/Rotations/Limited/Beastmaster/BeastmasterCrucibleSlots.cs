@@ -20,7 +20,7 @@ public partial class BeastmasterRotation
 	private static bool _spoilsCounted;
 
 	/// <summary>A piece a shop advises selling: its name, the tokens it brings and why; A1027: its row and kind, to sell it.</summary>
-	public readonly record struct CrucibleSellAdvice(string Name, int Tokens, string Why, ushort Id = 0, bool Gear = false);
+	public readonly record struct CrucibleSellAdvice(string Name, int Tokens, Phrase Why, ushort Id = 0, bool Gear = false);
 
 	/// <summary>A1009: what the open shop advises selling; empty while none.</summary>
 	public static IReadOnlyList<CrucibleSellAdvice> CrucibleShopSells { get; private set; } = [];
@@ -302,7 +302,7 @@ public partial class BeastmasterRotation
 	/// the one the scale gives least, never a kept one - when the offer brings more than it against what is left; null
 	/// otherwise, and for an offer the scale gives nothing.
 	/// </summary>
-	private static (ushort Drop, string DropName, float DropWorth, float OfferWorth, string Why)? SwapFor(ushort offer,
+	private static (ushort Drop, string DropName, float DropWorth, float OfferWorth, Phrase Why)? SwapFor(ushort offer,
 		List<ushort> heldItems, List<CrucibleGear> owned, uint board)
 	{
 		var load = BoardLoad(owned, board, out var harms);
@@ -426,7 +426,7 @@ public partial class BeastmasterRotation
 	/// taken. Null when no trade is needed (a plain purchase), when the pieces that may go cannot pay it, or when the offer
 	/// against what is then held brings no more than the pieces sold together.
 	/// </summary>
-	private static (List<ushort> Drops, string Names, float Lost, float OfferWorth, int Proceeds, string Why)? TradeFor(ushort offer,
+	private static (List<ushort> Drops, string Names, float Lost, float OfferWorth, int Proceeds, Phrase Why)? TradeFor(ushort offer,
 		int price, int tokens, List<ushort> heldItems, List<CrucibleGear> owned, int itemSlots, int gearSlots, uint board)
 	{
 		var gear = CrucibleGearTable;
@@ -658,8 +658,9 @@ public partial class BeastmasterRotation
 			{
 				var (id, tokens) = useless[i];
 				advice.Add(new CrucibleSellAdvice(ClientItemName(id, EnglishItemName(id)), tokens,
-					$"it brings nothing on the way left, and the spoils to come ({(gear ? inflow.Gear : inflow.Items):0.0} "
-					+ $"{(gear ? "pieces of gear" : "items")} before the final fight) need its slot", id, gear));
+					gear ? Loc.Say($"it brings nothing on the way left, and the spoils to come ({inflow.Gear:0.0} pieces of gear before the final fight) need its slot")
+						: Loc.Say($"it brings nothing on the way left, and the spoils to come ({inflow.Items:0.0} items before the final fight) need its slot"),
+					id, gear));
 			}
 		}
 	}

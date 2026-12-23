@@ -67,9 +67,9 @@ internal sealed class CrucibleTeamWindow : RecommendationWindow
 			}
 
 			Note(Goals[(int)played].Tooltip ?? string.Empty);
-			if (BeastmasterRotation.CrucibleGoalWhyNot.Length > 0)
+			if (!BeastmasterRotation.CrucibleGoalWhyNot.IsEmpty)
 			{
-				Note(BeastmasterRotation.CrucibleGoalWhyNot);
+				Note(BeastmasterRotation.CrucibleGoalWhyNot.Shown);
 			}
 		}
 
@@ -85,8 +85,8 @@ internal sealed class CrucibleTeamWindow : RecommendationWindow
 					list.Item(i);
 					var pick = picks[i];
 					wanted.Add(pick.Pet);
-					Line($"{pick.Pet}", pick.InTeam ? Loc.Text("in team") : Loc.Text("joins"), pick.InTeam ? M3Severity.Info : M3Severity.Success);
-					Note(pick.Why);
+					Line(BeastmasterRotation.FamiliarName(pick.Pet), pick.InTeam ? Loc.Text("in team") : Loc.Text("joins"), pick.InTeam ? M3Severity.Info : M3Severity.Success);
+					Note(pick.Why.Shown);
 				}
 			}
 
@@ -96,7 +96,7 @@ internal sealed class CrucibleTeamWindow : RecommendationWindow
 			{
 				if (!wanted.Contains(member))
 				{
-					leaving.Add($"{member}");
+					leaving.Add(BeastmasterRotation.FamiliarName(member));
 				}
 			}
 
@@ -105,9 +105,9 @@ internal sealed class CrucibleTeamWindow : RecommendationWindow
 				Line(string.Join(", ", leaving), Loc.Text("leaves"), M3Severity.Warning);
 			}
 
-			if (BeastmasterRotation.CrucibleTeamSizeNote.Length > 0)
+			if (!BeastmasterRotation.CrucibleTeamSizeNote.IsEmpty)
 			{
-				Note(BeastmasterRotation.CrucibleTeamSizeNote);
+				Note(BeastmasterRotation.CrucibleTeamSizeNote.Shown);
 			}
 		}
 
@@ -117,7 +117,7 @@ internal sealed class CrucibleTeamWindow : RecommendationWindow
 		// game's start button sends, measured in a trace (A846, concept 21, K7).
 		var ready = picks.Count > 0 && !BeastmasterRotation.CrucibleTeamRequestRunning && team.Count == wanted.Count
 			&& wanted.TrueForAll(team.Contains);
-		var whyNoStart = string.Empty;
+		var whyNoStart = Phrase.None;
 		if (ready && BeastmasterRotation.CanStartCrucibleBoard(out whyNoStart))
 		{
 			if (Action("##crucible_team_start", Loc.Text("Start"), FontAwesomeIcon.Play, true))
@@ -127,13 +127,13 @@ internal sealed class CrucibleTeamWindow : RecommendationWindow
 		}
 		else if (ready)
 		{
-			Line(Loc.Text("Team ready"), whyNoStart, M3Severity.Success);
+			Line(Loc.Text("Team ready"), whyNoStart.Shown, M3Severity.Success);
 		}
 		else if (Action("##crucible_team_apply", Loc.Text("Apply"), FontAwesomeIcon.Check, picks.Count > 0))
 		{
 			BeastmasterRotation.RequestCrucibleTeam(wanted);
 		}
 
-		Note(BeastmasterRotation.CrucibleTeamStatus);
+		Note(BeastmasterRotation.CrucibleTeamStatus.Shown);
 	}
 }

@@ -8,7 +8,16 @@ internal static partial class Loc
 	public static string Text(string english) => Get(english, english);
 
 	/// <summary>The same with values in the placeholders, which each language puts where its sentence needs them.</summary>
-	public static string Text(string english, params object?[] values) => string.Format(Get(english, english), values);
+	public static string Text(string english, params object?[] values) => string.Format(Get(english, english), Array.ConvertAll(values, Phrase.InLanguage));
+
+	/// <summary>
+	/// A reason that goes to a window and to the log (<see cref="Phrase"/>). The argument has to be a constant or an
+	/// interpolated string; the sentence without its values is the key.
+	/// </summary>
+	public static Phrase Say(string english) => Phrase.Say(english, null);
+
+	/// <inheritdoc cref="Say(string)"/>
+	public static Phrase Say(PhraseHandler sentence) => Phrase.Say(sentence.Key, sentence.Values);
 }
 
 /// <summary>

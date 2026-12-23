@@ -36,7 +36,7 @@ public partial class BeastmasterRotation
 	internal const int BossSafeFamiliars = 2;
 
 	/// <summary>One recommended familiar and why: what it brings to the board, and whether it is in the team already.</summary>
-	public readonly record struct CrucibleTeamPick(BeastmasterPet Pet, string Why, bool InTeam);
+	public readonly record struct CrucibleTeamPick(BeastmasterPet Pet, Phrase Why, bool InTeam);
 
 	/// <summary>The name of the rotation setting that holds the goal of a Crucible run (A804).</summary>
 	public const string CrucibleGoalSetting = "CrucibleGoal";
@@ -76,10 +76,10 @@ public partial class BeastmasterRotation
 	public static CrucibleGoal CrucibleGoalPlayed { get; private set; } = CrucibleGoal.Level;
 
 	/// <summary>K7 (A821): why the chosen goal is not offered on this board; empty when it is.</summary>
-	public static string CrucibleGoalWhyNot { get; private set; } = string.Empty;
+	public static Phrase CrucibleGoalWhyNot { get; private set; } = Phrase.None;
 
 	/// <summary>K7 team size (A698): why the recommendation holds as many familiars as it does - the score's bonus for a smaller team, or why not.</summary>
-	public static string CrucibleTeamSizeNote { get; private set; } = string.Empty;
+	public static Phrase CrucibleTeamSizeNote { get; private set; } = Phrase.None;
 
 	// K7 team size (A698): the team sizes of "In Unterzahl" I to III, read from their conditions ("Clear the board with a team
 	// of 6 or 7 familiars."), once.
@@ -423,7 +423,7 @@ public partial class BeastmasterRotation
 	/// share of a run, above a cap half and less (measured in the result windows, A899). Names it as the game's board screen
 	/// does; empty when no later board has one. Which boards he has unlocked RSR does not read: the note chooses nothing.
 	/// </summary>
-	private static string LevelsElsewhere(uint board, List<TeamCandidate> candidates)
+	private static Phrase LevelsElsewhere(uint board, List<TeamCandidate> candidates)
 	{
 		for (var next = board + 1; CrucibleBoard.SyncRank(next) > 0; next++)
 		{
@@ -436,11 +436,11 @@ public partial class BeastmasterRotation
 
 			if (count > 0)
 			{
-				return $" {count} level on the board recommended for rank {CrucibleBoard.RecommendedRank(next)} (sync from {CrucibleBoard.SyncRank(next)}).";
+				return Loc.Say($" {count} level on the board recommended for rank {CrucibleBoard.RecommendedRank(next)} (sync from {CrucibleBoard.SyncRank(next)}).");
 			}
 		}
 
-		return string.Empty;
+		return Phrase.None;
 	}
 
 	// K7 (A822): the familiars of known rank below the level limit.
@@ -459,7 +459,7 @@ public partial class BeastmasterRotation
 	}
 
 	private static List<TeamCandidate> LevelTeam(uint board, int size, List<TeamCandidate> all, Dictionary<uint, int> weight,
-		KinNeeds needs, List<BeastmasterPet> team, TeamHealth health, Dictionary<BeastmasterPet, bool> learning, out string note,
+		KinNeeds needs, List<BeastmasterPet> team, TeamHealth health, Dictionary<BeastmasterPet, bool> learning, out Phrase note,
 		out int laggers)
 	{
 		var maxRank = CrucibleBoard.MaxRank;
@@ -474,7 +474,7 @@ public partial class BeastmasterRotation
 
 		if (laggers == 0)
 		{
-			note = "No familiar lags behind in rank: the team for the board's fights and the score.";
+			note = Loc.Say("No familiar lags behind in rank: the team for the board's fights and the score.");
 			return [];
 		}
 
@@ -542,12 +542,17 @@ public partial class BeastmasterRotation
 		}
 
 		var squad = SquadPoints(board, chosen.Count);
-		note = $"{below} below {(limit > sync ? $"the next board's recommended rank ({limit})" : $"the board's cap ({sync})")} level"
-			+ (filled > 0 ? $"; {filled} at or above it fill places" : string.Empty)
-			+ (swapped > 0 ? $"; {swapped} stronger in place of weaker ones" : string.Empty)
-			+ (filled + swapped > 0 ? " - against danger: the team below the limit does not carry the losses measured on this board, or none are measured yet" : string.Empty)
-			+ $"; {offHorns} below the recommended rank ({recommended}) fight only when too few others live"
-			+ (chosen.Count < size && squad > 0 ? $"; {chosen.Count} familiars bring {squad} points for a small team." : ".");
+		note = (limit > sync
+				? Loc.Say($"{below} below the next board's recommended rank ({limit}) level")
+				: Loc.Say($"{below} below the board's cap ({sync}) level"))
+			+ (filled > 0 ? Loc.Say($"; {filled} at or above it fill places") : Phrase.None)
+			+ (swapped > 0 ? Loc.Say($"; {swapped} stronger in place of weaker ones") : Phrase.None)
+			+ (filled + swapped > 0
+				? Loc.Say(" - against danger: the team below the limit does not carry the losses measured on this board, or none are measured yet")
+				: Phrase.None)
+			+ Loc.Say($"; {offHorns} below the recommended rank ({recommended}) fight only when too few others live")
+			+ (chosen.Count < size && squad > 0 ? Loc.Say($"; {chosen.Count} familiars bring {squad} points for a small team") : Phrase.None)
+			+ Phrase.Raw(".");
 		return chosen;
 
 		bool BelowCap(TeamCandidate candidate) => belowLimit.Contains(candidate.Pet);
@@ -822,33 +827,33 @@ public partial class BeastmasterRotation
 	// K7 (A1059, A1060): why a Score team - or Safe win's, which starts from it - has its size.
 	// A1062: with `laggers`, those places hold familiars that still level, not the strongest (review of Z28); with the odds
 	// of Z29, the runs kept that chose the size.
-	private static string SizeReason(string goal, ScorePick pick, int size, int pool, uint board, int laggers = 0)
+	private static Phrase SizeReason(Phrase goal, ScorePick pick, int size, int pool, uint board, int laggers = 0)
 	{
 		var count = pick.Team.Count;
 		var squad = SquadPoints(board, count);
-		var who = laggers > 0 ? $"{count - laggers} of the strongest and {laggers} that still level" : $"the {count} strongest";
+		var who = laggers > 0 ? Loc.Say($"{count - laggers} of the strongest and {laggers} that still level") : Loc.Say($"the {count} strongest");
 		return pick.Odds is { } odds
-			? $"{goal}: {who} would have won {odds.Won} of {odds.Runs} runs counted on this board"
-				+ (odds.MeasuredOnly ? " (only runs played at this size or smaller, one of them lost)" : string.Empty)
-				+ $" - {squad} points for a small team; more than half, the most points in a won run"
+			? Loc.Say($"{goal}: {who} would have won {odds.Won} of {odds.Runs} runs counted on this board")
+				+ (odds.MeasuredOnly ? Loc.Say(" (only runs played at this size or smaller, one of them lost)") : Phrase.None)
+				+ Loc.Say($" - {squad} points for a small team; more than half, the most points in a won run")
 			: squad > 0
-			? $"{goal}: {who} carry the losses measured on this board with one in reserve - {squad} points for a small team"
-				+ (count > pick.Fewest ? $"; {pick.Fewest} would carry, {count} keep those points with more in reserve" : string.Empty)
+			? Loc.Say($"{goal}: {who} carry the losses measured on this board with one in reserve - {squad} points for a small team")
+				+ (count > pick.Fewest ? Loc.Say($"; {pick.Fewest} would carry, {count} keep those points with more in reserve") : Phrase.None)
 			: count < Math.Min(size, pool)
-				? $"{goal}: {who} - the full team is measured not to carry this board, these carry it with one in reserve"
+				? Loc.Say($"{goal}: {who} - the full team is measured not to carry this board, these carry it with one in reserve")
 			: pick.Fewest > 0
-				? $"{goal}: the full team of {count} - {pick.Fewest} would carry the losses measured on this board, and no smaller team brings points"
-				: $"{goal}: the full team of {count} - no smaller team is measured to carry this board";
+				? Loc.Say($"{goal}: the full team of {count} - {pick.Fewest} would carry the losses measured on this board, and no smaller team brings points")
+				: Loc.Say($"{goal}: the full team of {count} - no smaller team is measured to carry this board");
 	}
 
 	// K7 (A1059): the losses a team is weighed against - those the danger check reads for the familiars the horn choice sends
 	// in -, for the reason in the trace.
-	private static string MeasuredLosses(uint board, List<TeamCandidate> team, int recommended, TeamHealth health)
+	private static Phrase MeasuredLosses(uint board, List<TeamCandidate> team, int recommended, TeamHealth health)
 	{
 		_ = TeamEndangered(board, team, recommended, health, out var uses);
 		if (uses.Count == 0)
 		{
-			return " (no losses measured for this team yet)";
+			return Loc.Say(" (no losses measured for this team yet)");
 		}
 
 		long sum = 0;
@@ -857,7 +862,7 @@ public partial class BeastmasterRotation
 			sum += use;
 		}
 
-		return $" (losses measured for this team: {sum} HP over {uses.Count} uses, the heaviest {uses[0]})";
+		return Loc.Say($" (losses measured for this team: {sum} HP over {uses.Count} uses, the heaviest {uses[0]})");
 	}
 
 	// K7 (A807): what a familiar adds on the horns - its HP at the rank it fights with, which the danger turns on (at one rank
@@ -993,7 +998,7 @@ public partial class BeastmasterRotation
 	private static readonly HashSet<BeastmasterPet> _teamRefused = [];
 
 	/// <summary>What the team change did last, for the window.</summary>
-	public static string CrucibleTeamStatus { get; private set; } = string.Empty;
+	public static Phrase CrucibleTeamStatus { get; private set; } = Phrase.None;
 
 	/// <summary>The recommendation while the team screen is open, computed in the update (it asks the game for ranks);
 	/// the window only reads it. Empty while the screen is closed.</summary>
@@ -1053,7 +1058,7 @@ public partial class BeastmasterRotation
 	internal static unsafe List<CrucibleTeamPick> RecommendCrucibleTeam(uint board, CrucibleGoal goal)
 	{
 		// A1059: each pass says its own reason; a board without a size kept the last screen's, and the trace repeated it.
-		CrucibleTeamSizeNote = string.Empty;
+		CrucibleTeamSizeNote = Phrase.None;
 		var picks = new List<CrucibleTeamPick>();
 		var size = CrucibleBoard.TeamSize(board);
 		if (size <= 0)
@@ -1167,11 +1172,11 @@ public partial class BeastmasterRotation
 			_ => goal,
 		};
 		CrucibleGoalPlayed = goal;
-		CrucibleGoalWhyNot = chosenGoal == goal ? string.Empty
+		CrucibleGoalWhyNot = chosenGoal == goal ? Phrase.None
 			: chosenGoal == CrucibleGoal.Level
-				? $"Level is not offered: no familiar of known rank stands below {levelLimit}, this board's cap or the next board's recommended rank; plays as {goal}."
+				? Loc.Say($"Level is not offered: no familiar of known rank stands below {levelLimit}, this board's cap or the next board's recommended rank; plays as {GoalWords(goal)}.")
 					+ LevelsElsewhere(board, candidates)
-				: "Score is not offered: no familiar has reached this board's cap, and no team it would play is measured to pass safely; plays as Safe win.";
+				: Loc.Say("Score is not offered: no familiar has reached this board's cap, and no team it would play is measured to pass safely; plays as Safe win.");
 
 		if (goal == CrucibleGoal.Level && party != null)
 		{
@@ -1217,14 +1222,14 @@ public partial class BeastmasterRotation
 					health, learning)
 				: 0;
 			CrucibleTeamSizeNote = gambit is { } kin
-				? "Safe win: " + kin.Note.TrimEnd(' ', '.')
-				: SizeReason("Safe win", pick with { Team = chosen }, size, all.Count, board, laggers)
-					+ (swapped > 0 ? $"; {swapped} stronger in place of low ones - the team does not carry the losses measured on this board, "
-						+ "or none are measured yet" : string.Empty)
-					+ (laggers > 0 ? $"; {laggers} that still level in places held in reserve - the team still carries these losses" : string.Empty)
+				? Loc.Say("Safe win") + Phrase.Raw(": ") + kin.Note
+				: SizeReason(Loc.Say("Safe win"), pick with { Team = chosen }, size, all.Count, board, laggers)
+					+ (swapped > 0 ? Loc.Say($"; {swapped} stronger in place of low ones - the team does not carry the losses measured on this board, "
+						+ $"or none are measured yet") : Phrase.None)
+					+ (laggers > 0 ? Loc.Say($"; {laggers} that still level in places held in reserve - the team still carries these losses") : Phrase.None)
 					+ (TeamEndangered(board, chosen, recommended, health) == true
-						? "; still measured not to carry this board - no stronger one outside for a role place" : string.Empty);
-			CrucibleTeamSizeNote += MeasuredLosses(board, chosen, recommended, health) + ".";
+						? Loc.Say("; still measured not to carry this board - no stronger one outside for a role place") : Phrase.None);
+			CrucibleTeamSizeNote += MeasuredLosses(board, chosen, recommended, health) + Phrase.Raw(".");
 		}
 		else if (!leveled)
 		{
@@ -1238,47 +1243,49 @@ public partial class BeastmasterRotation
 			chosen = pick.Team;
 
 			// A1059: the size, why, and the losses it was weighed against - the trace of a full team gave no reason for it.
-			CrucibleTeamSizeNote = (goal == CrucibleGoal.Level ? CrucibleTeamSizeNote + " " : string.Empty)
-				+ SizeReason(sizing == TeamSizing.Envelope ? "Level after the top rank, as Score without its odds - Score" : "Score", pick, size,
+			CrucibleTeamSizeNote = (goal == CrucibleGoal.Level ? CrucibleTeamSizeNote + Phrase.Raw(" ") : Phrase.None)
+				+ SizeReason(sizing == TeamSizing.Envelope ? Loc.Say("Level after the top rank, as Score without its odds - Score") : Loc.Say("Score"), pick, size,
 					all.Count, board)
-				+ (pick.Swapped > 0 ? $"; {pick.Swapped} stronger in place of weaker ones - the team by rank does not carry these losses" : string.Empty)
-				+ MeasuredLosses(board, chosen, recommended, health) + ".";
+				+ (pick.Swapped > 0
+					? Loc.Say($"; {pick.Swapped} stronger in place of weaker ones - the team by rank does not carry these losses")
+					: Phrase.None)
+				+ MeasuredLosses(board, chosen, recommended, health) + Phrase.Raw(".");
 
 			// A699: a team of one kin where one holds what the mixed one holds - its bonus on top.
 			if (GambitTeam(all, size, weight, needs, team, board, chosen, chosen.Count, health, sizing) is { } gambit)
 			{
 				chosen = gambit.Team;
-				CrucibleTeamSizeNote = gambit.Note.TrimEnd(' ', '.') + MeasuredLosses(board, chosen, recommended, health) + ".";
+				CrucibleTeamSizeNote = gambit.Note + MeasuredLosses(board, chosen, recommended, health) + Phrase.Raw(".");
 			}
 		}
 
 		if (!anyRank && candidates.Count > 0)
 		{
-			CrucibleTeamSizeNote = (CrucibleTeamSizeNote.Length > 0 ? CrucibleTeamSizeNote + " " : string.Empty)
-				+ "The game gave no familiar's rank, and no result window showed one: ranks count by the board's sync only.";
+			CrucibleTeamSizeNote = (CrucibleTeamSizeNote.IsEmpty ? Phrase.None : CrucibleTeamSizeNote + Phrase.Raw(" "))
+				+ Loc.Say("The game gave no familiar's rank, and no result window showed one: ranks count by the board's sync only.");
 		}
 
 		var holders = RoleHolders(chosen, needs);
 		foreach (var pick in chosen)
 		{
-			var hit = new List<string>();
+			var hit = new List<Phrase>();
 			foreach (var element in pick.Hits)
 			{
 				if (weight.TryGetValue(element, out var enemies))
 				{
-					hit.Add($"{CrucibleBoard.ElementName(element)} ({enemies})");
+					hit.Add(ElementWords(element) + Phrase.Raw($" ({enemies})"));
 				}
 			}
 
 			// A971: the mechanic only on the familiar that holds the kin's role - a second of the kin holds none.
 			var roleKin = holders.TryGetValue(pick.Pet, out var held) ? held.Kin : BeastmasterKinType.None;
-			var why = (pick.Safe ? "heals or protects; " : string.Empty)
-				+ (needs.Reasons.TryGetValue(roleKin, out var mechanic) ? $"{roleKin} the board asks for ({mechanic}); " : string.Empty)
-				+ (hit.Count > 0 ? $"hits {string.Join(", ", hit)}" : "no weakness of this board")
-				+ (pick.OverRank ? string.Empty : "; below the board's rank")
+			var why = (pick.Safe ? Loc.Say("heals or protects; ") : Phrase.None)
+				+ (needs.Reasons.TryGetValue(roleKin, out var mechanic) ? Loc.Say($"{KinWords(roleKin)} the board asks for ({mechanic}); ") : Phrase.None)
+				+ (hit.Count > 0 ? Loc.Say($"hits {Phrase.Join(", ", hit)}") : Loc.Say("no weakness of this board"))
+				+ (pick.OverRank ? Phrase.None : Loc.Say("; below the board's rank"))
 				+ (learning.TryGetValue(pick.Pet, out var learns)
-					? learns ? $"; levels, rank {pick.Rank}" : $"; levels in reserve, rank {pick.Rank}"
-					: string.Empty);
+					? learns ? Loc.Say($"; levels, rank {pick.Rank}") : Loc.Say($"; levels in reserve, rank {pick.Rank}")
+					: Phrase.None);
 			picks.Add(new CrucibleTeamPick(pick.Pet, why, team.Contains(pick.Pet)));
 			_teamRanks[pick.Pet] = $"{pick.Rank}{(pick.OverRank ? "+" : string.Empty)} {_rankSources.GetValueOrDefault(pick.Pet, "unknown")}"
 				+ (learning.ContainsKey(pick.Pet) ? " levels" : string.Empty)
@@ -1507,7 +1514,7 @@ public partial class BeastmasterRotation
 		return 0;
 	}
 
-	private readonly record struct GambitPick(List<TeamCandidate> Team, BeastmasterKinType Kin, string Note);
+	private readonly record struct GambitPick(List<TeamCandidate> Team, BeastmasterKinType Kin, Phrase Note);
 
 	// K7 (A699): the team of one kin that hits every weakness of the board the mixed team hits, holds as many that heal or
 	// protect as the mixed one needs before a boss and its interrupter, under the same size rule - the one with the most
@@ -1579,10 +1586,11 @@ public partial class BeastmasterRotation
 				continue;
 			}
 
-			var sizeNote = keep >= size ? string.Empty
-				: odds is { } counted ? $"{keep} familiars would have won {counted.Won} of {counted.Runs} runs counted on this board"
-					+ (counted.MeasuredOnly ? " (only runs played at this size or smaller)." : ".")
-				: $"{keep} familiars carry the losses measured on this board with one in reserve.";
+			var sizeNote = keep >= size ? Phrase.None
+				: odds is { } counted
+					? Loc.Say($". {keep} familiars would have won {counted.Won} of {counted.Runs} runs counted on this board")
+						+ (counted.MeasuredOnly ? Loc.Say(" (only runs played at this size or smaller)") : Phrase.None)
+					: Loc.Say($". {keep} familiars carry the losses measured on this board with one in reserve");
 
 			var hits = new HashSet<uint>();
 			var kinSafe = 0;
@@ -1600,8 +1608,8 @@ public partial class BeastmasterRotation
 			}
 
 			bestPoints = total;
-			best = new GambitPick(picks, kin, $"\"{name}\": a team of only {kin}, {points} points - it hits every weakness the mixed "
-				+ $"team hits, heals or protects as much and holds the kin the board asks for where that one does. {sizeNote}");
+			best = new GambitPick(picks, kin, Loc.Say($"\"{BonusWords((CrucibleBoard.ScoreBonus)row)}\": a team of only {KinWords(kin)}, {points} points - it hits every weakness the mixed "
+				+ $"team hits, heals or protects as much and holds the kin the board asks for where that one does") + sizeNote);
 		}
 
 		return best;
@@ -1626,7 +1634,7 @@ public partial class BeastmasterRotation
 	{
 		internal static readonly KinNeeds None = new([], []);
 
-		internal KinNeeds(List<BeastmasterKinType> kins, Dictionary<BeastmasterKinType, string> reasons)
+		internal KinNeeds(List<BeastmasterKinType> kins, Dictionary<BeastmasterKinType, Phrase> reasons)
 		{
 			Kins = kins;
 			Reasons = reasons;
@@ -1636,14 +1644,14 @@ public partial class BeastmasterRotation
 		internal IReadOnlyList<BeastmasterKinType> Kins { get; }
 
 		/// <summary>Why, per kin: the mechanics BossModReborn names, or the interruptible casts RSR saw.</summary>
-		internal IReadOnlyDictionary<BeastmasterKinType, string> Reasons { get; }
+		internal IReadOnlyDictionary<BeastmasterKinType, Phrase> Reasons { get; }
 
 		internal bool Asks(BeastmasterKinType kin) => kin != BeastmasterKinType.None && Reasons.ContainsKey(kin);
 
 		internal static KinNeeds Of(uint board, bool interruptibleSeen)
 		{
 			var count = new Dictionary<BeastmasterKinType, int>();
-			var reasons = new Dictionary<BeastmasterKinType, List<string>>();
+			var reasons = new Dictionary<BeastmasterKinType, List<Phrase>>();
 			var content = CrucibleBoard.ContentOf(board);
 			foreach (var opponent in DataCenter.BMRCrucibleOpponents)
 			{
@@ -1668,23 +1676,23 @@ public partial class BeastmasterRotation
 						reasons[kin] = list = [];
 					}
 
-					list.Add($"{opponent.Opponent}: {kinship.Reason}");
+					list.Add(Phrase.Raw($"{opponent.Opponent}: {kinship.Reason}"));
 				}
 			}
 
 			if (interruptibleSeen && !count.ContainsKey(BeastmasterKinType.Soulkin))
 			{
 				count[BeastmasterKinType.Soulkin] = 1;
-				reasons[BeastmasterKinType.Soulkin] = ["an enemy of this board was seen casting interruptibly"];
+				reasons[BeastmasterKinType.Soulkin] = [Loc.Say("an enemy of this board was seen casting interruptibly")];
 			}
 
 			List<BeastmasterKinType> kins = [.. count.Keys];
 			kins.Sort((a, b) => count[a] != count[b] ? count[b].CompareTo(count[a]) : a.CompareTo(b));
 			// The window names the first mechanic and how many more ask for the kin - all of them ran to eight on a board.
-			var joined = new Dictionary<BeastmasterKinType, string>(reasons.Count);
+			var joined = new Dictionary<BeastmasterKinType, Phrase>(reasons.Count);
 			foreach (var (kin, list) in reasons)
 			{
-				joined[kin] = list.Count > 1 ? $"{list[0]}; {list.Count - 1} more" : list[0];
+				joined[kin] = list.Count > 1 ? Loc.Say($"{list[0]}; {list.Count - 1} more") : list[0];
 			}
 
 			return new KinNeeds(kins, joined);
@@ -1703,7 +1711,7 @@ public partial class BeastmasterRotation
 	{
 		_teamWanted = wanted;
 		_teamLastToggle = null;
-		CrucibleTeamStatus = "Setting the team...";
+		CrucibleTeamStatus = Loc.Say("Setting the team...");
 		var named = new List<string>(wanted.Count);
 		foreach (var pet in wanted)
 		{
@@ -1745,7 +1753,7 @@ public partial class BeastmasterRotation
 		{
 			DefenseTrace.Line($"crucible team screen open: board {board}, team size {CrucibleBoard.TeamSize(board)}, "
 				+ $"{CrucibleTeamRecommendation.Count} picks, goal {goal}");
-			if (CrucibleGoalWhyNot.Length > 0)
+			if (!CrucibleGoalWhyNot.IsEmpty)
 			{
 				// A899: why the chosen goal is not played here, and with Level the next board that levels.
 				DefenseTrace.Line("crucible team: " + CrucibleGoalWhyNot);
@@ -1758,10 +1766,10 @@ public partial class BeastmasterRotation
 		{
 			_sizeTraced = string.Empty;
 		}
-		else if (CrucibleTeamSizeNote.Length > 0 && CrucibleTeamSizeNote != _sizeTraced)
+		else if (CrucibleTeamSizeNote.ToString() is { Length: > 0 } sizeNote && sizeNote != _sizeTraced)
 		{
-			_sizeTraced = CrucibleTeamSizeNote;
-			DefenseTrace.Line("crucible team: size - " + CrucibleTeamSizeNote);
+			_sizeTraced = sizeNote;
+			DefenseTrace.Line("crucible team: size - " + sizeNote);
 		}
 
 		if (_teamWanted == null)
@@ -1772,7 +1780,7 @@ public partial class BeastmasterRotation
 		if (!CrucibleTeamScreenOpen(out _))
 		{
 			_teamWanted = null;
-			CrucibleTeamStatus = "Stopped: the team screen was closed.";
+			CrucibleTeamStatus = Loc.Say("Stopped: the team screen was closed.");
 			DefenseTrace.Line("crucible team: " + CrucibleTeamStatus);
 			return;
 		}
@@ -1796,7 +1804,7 @@ public partial class BeastmasterRotation
 			else if (!took)
 			{
 				_teamWanted = null;
-				CrucibleTeamStatus = $"The game did not remove {last.Pet} - finish by hand.";
+				CrucibleTeamStatus = Loc.Say($"The game did not remove {PetWords(last.Pet)} - finish by hand.");
 				DefenseTrace.Line("crucible team: " + CrucibleTeamStatus);
 				return;
 			}
@@ -1828,7 +1836,7 @@ public partial class BeastmasterRotation
 		if (leave == null && join == null)
 		{
 			_teamWanted = null;
-			CrucibleTeamStatus = $"Team set: {team.Count} familiars. Confirm it on the screen.";
+			CrucibleTeamStatus = Loc.Say($"Team set: {team.Count} familiars. Confirm it on the screen.");
 			DefenseTrace.Line("crucible team: " + CrucibleTeamStatus);
 			return;
 		}
@@ -1846,7 +1854,7 @@ public partial class BeastmasterRotation
 		}
 
 		_teamLastToggle = (pet, leave == null, DateTime.Now);
-		CrucibleTeamStatus = $"{(leave == null ? "Adding" : "Removing")} {pet}...";
+		CrucibleTeamStatus = leave == null ? Loc.Say($"Adding {PetWords(pet)}...") : Loc.Say($"Removing {PetWords(pet)}...");
 		DefenseTrace.Line($"crucible team: {(leave == null ? "adding" : "removing")} {pet}");
 	}
 }

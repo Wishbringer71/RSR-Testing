@@ -8,7 +8,7 @@ public partial class LocalizationGenerator
 	private static readonly DiagnosticDescriptor NoConstantDescriptor = new(
 		"RS009",
 		"Window text is no constant",
-		"Loc.Text takes the English text as a constant, anything else stays untranslated; pass values as placeholders",
+		"Loc.Text takes the English text as a constant and values as placeholders, Loc.Say a constant or interpolated strings; anything else stays untranslated",
 		"Localization",
 		DiagnosticSeverity.Error,
 		true);
@@ -22,7 +22,7 @@ public partial class LocalizationGenerator
 		context.RegisterSourceOutput(calls.Where(static call => call.Text == null),
 			static (spc, call) => spc.ReportDiagnostic(Diagnostic.Create(NoConstantDescriptor, call.Place)));
 
-		return calls.Where(static call => call.Text != null)
+		return calls.Where(static call => call.Text != null && LocalizationKeys.HasWords(call.Text))
 			.Select(static (call, _) => new EntryList([new KeyValuePair<string, string>(call.Text!, call.Text!)]))
 			.Collect();
 	}

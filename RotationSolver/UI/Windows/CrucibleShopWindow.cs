@@ -37,11 +37,11 @@ internal sealed class CrucibleShopWindow : RecommendationWindow
 				{
 					list.Item(i);
 					Line(picks[i].Name, $"{picks[i].Price}");
-					Note(picks[i].Why);
+					Note(picks[i].Why.Shown);
 				}
 			}
 
-			if (BeastmasterRotation.CrucibleShopBasis.Length > 0)
+			if (!BeastmasterRotation.CrucibleShopBasis.IsEmpty)
 			{
 				Note(Loc.Text("Gear weighed against {0}.", BeastmasterRotation.CrucibleShopBasis));
 			}
@@ -56,14 +56,14 @@ internal sealed class CrucibleShopWindow : RecommendationWindow
 				foreach (var sell in sells)
 				{
 					Line(sell.Name, $"+{sell.Tokens}");
-					Note(sell.Why);
+					Note(sell.Why.Shown);
 				}
 			}
 		}
 
 		// K14 (A631, A657): feed for the final fight, for the free feed slots of its plan; bought and fed by hand.
 		var feed = BeastmasterRotation.CrucibleFeedRecommendation;
-		if (feed.Count > 0 || BeastmasterRotation.CrucibleFeedNote.Length > 0)
+		if (feed.Count > 0 || !BeastmasterRotation.CrucibleFeedNote.IsEmpty)
 		{
 			using (Section("crucible_feed", Loc.Text("Feed for the final fight"), FontAwesomeIcon.Utensils, Loc.Text("buy and feed by hand")))
 			{
@@ -71,10 +71,10 @@ internal sealed class CrucibleShopWindow : RecommendationWindow
 				{
 					Line($"{pick.Feed} -> {BeastmasterRotation.FamiliarName(pick.Pet)}", $"{pick.Price}",
 						pick.Affordable ? M3Severity.Success : M3Severity.Warning);
-					Note(pick.Affordable ? pick.Why : Loc.Text("{0}; beyond the tokens the list leaves", pick.Why));
+					Note(pick.Affordable ? pick.Why.Shown : Loc.Text("{0}; beyond the tokens the list leaves", pick.Why));
 				}
 
-				Note(BeastmasterRotation.CrucibleFeedNote);
+				Note(BeastmasterRotation.CrucibleFeedNote.Shown);
 			}
 		}
 
@@ -85,6 +85,6 @@ internal sealed class CrucibleShopWindow : RecommendationWindow
 			BeastmasterRotation.RequestCrucibleShop();
 		}
 
-		Note(BeastmasterRotation.CrucibleShopStatus);
+		Note(BeastmasterRotation.CrucibleShopStatus.Shown);
 	}
 }

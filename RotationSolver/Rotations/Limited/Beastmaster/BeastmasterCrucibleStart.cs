@@ -31,34 +31,34 @@ public partial class BeastmasterRotation
 	/// K7: whether RSR's "Start" can start the board now - the board choice open, ready, and holding a visible, enabled button
 	/// with the measured start event. <paramref name="why"/> says what is missing otherwise.
 	/// </summary>
-	public static unsafe bool CanStartCrucibleBoard(out string why)
+	public static unsafe bool CanStartCrucibleBoard(out Phrase why)
 	{
 		if (_startRefused)
 		{
-			why = "a start from here did not reach the board this session - start it in the game's window";
+			why = Loc.Say("a start from here did not reach the board this session - start it in the game's window");
 			return false;
 		}
 
 		if (_startStep != StartStep.None)
 		{
-			why = "starting...";
+			why = Loc.Say("starting...");
 			return false;
 		}
 
 		var choice = (AtkUnitBase*)Svc.GameGui.GetAddonByName(BoardChoiceWindow).Address;
 		if (choice == null || !choice->IsVisible || !GenericHelpers.IsAddonReady(choice))
 		{
-			why = "start the board in the game's window";
+			why = Loc.Say("start the board in the game's window");
 			return false;
 		}
 
 		if (FindBoardStart(choice) == null)
 		{
-			why = "the game's start button is not ready - start the board in the game's window";
+			why = Loc.Say("the game's start button is not ready - start the board in the game's window");
 			return false;
 		}
 
-		why = string.Empty;
+		why = Phrase.None;
 		return true;
 	}
 

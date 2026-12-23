@@ -213,27 +213,27 @@ public partial class BeastmasterRotation
 	}
 
 	/// <summary>A1019: the shop's and the treasure's line for a Blessed Horn - what it can still do, measured.</summary>
-	private static string ReviveWhy()
+	private static Phrase ReviveWhy()
 	{
 		var down = FallenFamiliars();
 		if (down.Count > 0)
 		{
 			if (Player != null && ReviveNext() == BeastmasterPet.None)
 			{
-				return $"kept: {string.Join(", ", down)} fell, but a use costs the score's item bonus while you carry the way without it";
+				return Loc.Say($"kept: {PetWords(down)} fell, but a use costs the score's item bonus while you carry the way without it");
 			}
 
-			return $"revives {string.Join(", ", down)}, fallen in this run - used on the board before the next fight";
+			return Loc.Say($"revives {PetWords(down)}, fallen in this run - used on the board before the next fight");
 		}
 
 		if (SpoilsAhead() is not { } ahead)
 		{
-			return "kept: the way is not read - a familiar may still fall before the final fight";
+			return Loc.Say("kept: the way is not read - a familiar may still fall before the final fight");
 		}
 
 		return ahead > 0
-			? $"kept: {ahead} fight(s) before the final fight, {CrucibleBoard.FallsPerFight:P1} of the fights felled a familiar "
-				+ $"({CrucibleBoard.FallsMeasured}) - ~{ahead * CrucibleBoard.FallsPerFight:0.00} falls expected"
-			: "no fight before the final fight and no familiar down: it cannot be used in a fight - nothing left to do";
+			? Loc.Say($"kept: {ahead} fight(s) before the final fight, {CrucibleBoard.FallsPerFight:P1} of the fights felled a familiar "
+				+ $"({CrucibleBoard.FallsMeasured}) - ~{ahead * CrucibleBoard.FallsPerFight:0.00} falls expected")
+			: Loc.Say("no fight before the final fight and no familiar down: it cannot be used in a fight - nothing left to do");
 	}
 }

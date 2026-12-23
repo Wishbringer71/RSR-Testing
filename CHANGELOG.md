@@ -15,6 +15,20 @@ are not reconstructed here.
 
 ## Unreleased
 
+### Added in RotationSolver: `Phrase`; changed: the reasons of the Crucible and Masked Carnivale windows
+
+`RotationSolver.Engine.Localization.Phrase` is a text for two readers: `ToString()` gives it in English for the log,
+`Shown` in the language of the interface; `IsEmpty` replaces the check of the length, `+` and `Phrase.Join` put two
+together, `Phrase.Raw` and `Phrase.Named` make one of a name.
+
+These public members were `string` and are a `Phrase` now. Take `Shown` where a window shows them, `ToString()` for the
+former text: in `BeastmasterRotation` `CrucibleRouteWhy`, `CrucibleRouteBasis`, `CrucibleCampSummary`,
+`CrucibleCampOutcome`, `CrucibleFeedTarget`, `CrucibleTreasureStatus`, `CrucibleShopBasis`, `CrucibleShopStatus`,
+`CrucibleFeedNote`, `CrucibleGoalWhyNot`, `CrucibleTeamSizeNote`, `CrucibleTeamStatus` and the `out` parameter of
+`CanStartCrucibleBoard`; in the records `CrucibleRouteOption` (`Way`, `Outcome`), `CrucibleOfferVerdict` (`Verdict`),
+`CrucibleCampPick`, `CrucibleShopPick`, `CrucibleSellAdvice`, `CrucibleFeedPick` and `CrucibleTeamPick` (`Why`); in `BlueMageRotation`
+`CarnivaleStatus`.
+
 ### Added in RotationSolver: `CustomRotation.DamageWindowOpen`
 
 `public static bool DamageWindowOpen` tells whether a damage window is open now: a raid buff that another party member

@@ -3823,6 +3823,88 @@
    "status": "exception",
    "loop": "A1305",
    "reason": "Half of the free width centres the title."
+  },
+  {
+   "file": "Localization/Fork/SelfTest.cs",
+   "code": "var running = (List<string>)System.Reflection.Assembly.Load(built.ToArray()).GetType(\"Reasons\")!.GetMethod(\"Keys\")!.Invoke(null, [\"Mia\", 0.5, 2])!;",
+   "values": [
+    "0.5",
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1306",
+   "reason": "Self-test input and expected keys; no game value."
+  },
+  {
+   "file": "Localization/Fork/SelfTest.cs",
+   "code": "running.Count == 6 && derived.SequenceEqual(running));",
+   "values": [
+    "6"
+   ],
+   "status": "exception",
+   "loop": "A1306",
+   "reason": "Self-test input and expected keys; no game value."
+  },
+  {
+   "file": "Localization/Fork/SelfTest.cs",
+   "code": "Expect(\"a value stands as a placeholder with its format\", running[3] == \"{0:+0%;-0%;+0%} of {1,4} for {2}, then {3:0.00}\");",
+   "values": [
+    "3"
+   ],
+   "status": "exception",
+   "loop": "A1306",
+   "reason": "Self-test input and expected keys; no game value."
+  },
+  {
+   "file": "Localization/Fork/SelfTest.cs",
+   "code": "Expect(\"a sentence without words needs no translation\", LocalizationKeys.HasWords(running[2]) && !LocalizationKeys.HasWords(running[5]));",
+   "values": [
+    "2",
+    "5"
+   ],
+   "status": "exception",
+   "loop": "A1306",
+   "reason": "Self-test input and expected keys; no game value."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/CrucibleBoard.cs",
+   "code": "NamedayAttire = 13,",
+   "values": [
+    "13"
+   ],
+   "status": "exception",
+   "loop": "A1306",
+   "reason": "Row of the client sheet XBMScoreBonus, read through xivapi v2 on 2026-12-23; the name of an enum member, not a threshold."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/CrucibleBoard.cs",
+   "code": "StarveTheFever = 17,",
+   "values": [
+    "17"
+   ],
+   "status": "exception",
+   "loop": "A1306",
+   "reason": "Row of the client sheet XBMScoreBonus, read through xivapi v2 on 2026-12-23; the name of an enum member, not a threshold."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/CrucibleBoard.cs",
+   "code": "SleeplessSurvival = 21,",
+   "values": [
+    "21"
+   ],
+   "status": "exception",
+   "loop": "A1306",
+   "reason": "Row of the client sheet XBMScoreBonus, read through xivapi v2 on 2026-12-23; the name of an enum member, not a threshold."
+  },
+  {
+   "file": "RotationSolver/Engine/Localization/PhraseHandler.cs",
+   "code": "private readonly StringBuilder _key = new(literalLength + (formattedCount * 4));",
+   "values": [
+    "4"
+   ],
+   "status": "exception",
+   "loop": "A1306",
+   "reason": "Initial capacity of a buffer that grows by itself; it changes no result."
   }
  ]
 }

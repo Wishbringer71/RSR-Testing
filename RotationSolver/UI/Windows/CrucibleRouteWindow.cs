@@ -26,13 +26,13 @@ internal sealed class CrucibleRouteWindow : RecommendationWindow
 		{
 			foreach (var option in BeastmasterRotation.CrucibleRouteHint)
 			{
-				Line(option.Way, option.Recommended ? Loc.Text("take") : option.Safe ? Loc.Text("safe") : null,
+				Line(option.Way.Shown, option.Recommended ? Loc.Text("take") : option.Safe ? Loc.Text("safe") : null,
 					option.Recommended ? M3Severity.Success : M3Severity.Info);
-				Note(option.Outcome);
+				Note(option.Outcome.Shown);
 			}
 
-			Note(BeastmasterRotation.CrucibleRouteWhy);
-			Note(BeastmasterRotation.CrucibleRouteBasis);
+			Note(BeastmasterRotation.CrucibleRouteWhy.Shown);
+			Note(BeastmasterRotation.CrucibleRouteBasis.Shown);
 		}
 	}
 }

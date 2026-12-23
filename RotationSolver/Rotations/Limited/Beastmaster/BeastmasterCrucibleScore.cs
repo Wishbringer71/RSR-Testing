@@ -166,10 +166,10 @@ public partial class BeastmasterRotation
 			var (row, id, price, piece, points) = candidates[i];
 			owned.Add(piece);
 			spent += price;
-			picks.Add(new CrucibleShopPick(row, ClientItemName(id, piece.Name), price, "points before the final fight: "
-				+ (fills ? $"with it your gear fills all {gearSlots} places - Wettrüsten ({armory})" : string.Empty)
-				+ (fills && points > 0f ? ", and " : string.Empty)
-				+ (points > 0f ? $"+{points:0} for its maximum HP {piece.MaxHp:+0%} at the end" : string.Empty)));
+			picks.Add(new CrucibleShopPick(row, ClientItemName(id, piece.Name), price,
+				!fills ? Loc.Say($"points before the final fight: +{points:0} for its maximum HP {piece.MaxHp:+0%} at the end")
+				: Loc.Say($"points before the final fight: with it your gear fills all {gearSlots} places - {BonusWords(CrucibleBoard.ScoreBonus.WalkingArmory)} ({armory})")
+					+ (points > 0f ? Loc.Say($", and +{points:0} for its maximum HP {piece.MaxHp:+0%} at the end") : Phrase.None)));
 		}
 
 		return picks;
@@ -276,8 +276,8 @@ public partial class BeastmasterRotation
 			_shopSwaps.Add((trade.Row, dropName));
 			_shopTradeDrops.Add((trade.DropId, true, dropName));
 			picks.Add(new CrucibleShopPick(trade.Row, ClientItemName(trade.Id, trade.Piece.Name), trade.Price,
-				$"points before the final fight: +{trade.Gain:0} for its maximum HP {trade.Piece.MaxHp:+0%} against "
-				+ $"{trade.Drop.MaxHp:+0%}; sell {dropName} (+{SellPriceOf(trade.DropId)} tokens) first - it brings nothing on the way left"));
+				Loc.Say($"points before the final fight: +{trade.Gain:0} for its maximum HP {trade.Piece.MaxHp:+0%} against "
+				+ $"{trade.Drop.MaxHp:+0%}; sell {dropName} (+{SellPriceOf(trade.DropId)} tokens) first - it brings nothing on the way left")));
 		}
 	}
 
@@ -499,12 +499,12 @@ public partial class BeastmasterRotation
 	/// holds it before it falls under one, so it comes with one). A716: for a rest a full healer counts too - a rest lifts
 	/// it no higher; not for feed, which raises its maximum and lowers what it takes.
 	/// </summary>
-	private static unsafe bool NeedsNoRestOrFeed(bool rest, out string why)
+	private static unsafe bool NeedsNoRestOrFeed(bool rest, out Phrase why)
 	{
 		var carries = CarriesToFinal(true, out var share, out var load);
 		FinalHealerShare(AgentXBMPetParty.Instance(), out var healer, out var loss);
-		why = $"you carry the heaviest way to the final fight with your HP and healing held ({share:P0} against {load:P0})"
-			+ (loss > 0f ? $", the weakest final healer stands at {healer:P0} against {loss:P0} a use" : string.Empty);
+		why = Loc.Say($"you carry the heaviest way to the final fight with your HP and healing held ({share:P0} against {load:P0})")
+			+ (loss > 0f ? Loc.Say($", the weakest final healer stands at {healer:P0} against {loss:P0} a use") : Phrase.None);
 		return carries && HealerHoldsUse(healer, loss, rest);
 	}
 

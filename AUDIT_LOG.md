@@ -40535,6 +40535,20 @@ in keiner Sprache eingepflegt.
 - *Prüfgrad:* Compile, Prüfskripte; die deutschen Texte ganz gegengelesen, die übrigen von den übersetzenden Hilfsagenten.
   Kein Muttersprachler, keine Anzeige im Spiel gesehen.
 
+### A1306 · Begründungen in den Fenstern von Crucible und Masked Carnivale in jeder Sprache (23.12.2026)
+
+- *Anlass:* Rest aus A1305. Warum ein Weg, ein Kauf, eine Beute, eine Formation oder ein Zauberset empfohlen wird, stand
+  in jeder Sprache englisch da, weil derselbe Text im Protokoll steht.
+- *Behebung:* `Phrase` trägt den Satz und seine Werte getrennt: Das Protokoll liest ihn englisch, das Fenster in der
+  gewählten Sprache; Namen aus dem Spiel (Boni, Begleiter) nennt das Fenster wie der Client. Den Schlüssel liest der
+  Generator aus dem interpolierten Text, die Laufzeit bildet ihn gleich. Konzept 24, „Begründungen, die Fenster und
+  Protokoll zugleich tragen“.
+- *Umfang:* 257 von 257 Sätzen in sechs Sprachen. Der Satz über Wirkungen „of the hits landing“ sagt jetzt, dass es
+  Treffer auf dich sind.
+- *Prüfgrad:* Compile, Selbsttest (gleicher Schlüssel beim Bauen und Laufen; am eingebauten Fehler schlägt er an),
+  Prüfskripte für Platzhalter und Zahlen. Deutsch von mir geschrieben, die übrigen fünf von Hilfsagenten, in Stichproben
+  nachgesehen. Kein Muttersprachler, keine Anzeige im Spiel gesehen.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

@@ -250,9 +250,9 @@ internal static partial class CrucibleBoard
 	internal static float FallsPerFight => _allLoads.Fights >= FightsForFalls ? _familiarFalls / (float)_allLoads.Fights : FallsPerFightFallback;
 
 	/// <summary>A1019: what <see cref="FallsPerFight"/> stands on, for the shop's line.</summary>
-	internal static string FallsMeasured => _allLoads.Fights >= FightsForFalls
-		? $"{_familiarFalls} in {_allLoads.Fights} fights since RSR loaded"
-		: "fallback: 8 in 223 fights of your logs";
+	internal static Phrase FallsMeasured => _allLoads.Fights >= FightsForFalls
+		? Loc.Say($"{_familiarFalls} in {_allLoads.Fights} fights since RSR loaded")
+		: Loc.Say("until RSR has seen enough fights: 8 in 223 logged");
 
 	/// <summary>A1016: the block strength the gear worn adds (0.5 for +50 %), set where the gear held is read.</summary>
 	internal static float WornBlockStrength { get; set; }
@@ -459,9 +459,9 @@ internal static partial class CrucibleBoard
 		: 1f;
 
 	/// <summary>A1026: what <see cref="TPRecoveryRate"/> stands on, for the shop's line.</summary>
-	internal static string TPRecoveryMeasured => _tpRecoveriesExpected >= RecoveriesMeasured
-		? $"{_tpRecoveries} in {_tpRecoveriesExpected:0.0} expected since RSR loaded"
-		: "the chance as stated, until five are expected";
+	internal static Phrase TPRecoveryMeasured => _tpRecoveriesExpected >= RecoveriesMeasured
+		? Loc.Say($"{_tpRecoveries} in {_tpRecoveriesExpected:0.0} expected since RSR loaded")
+		: Loc.Say("the chance as stated, until five are expected");
 
 	/// <summary>A1026: the share of the player's own hits that were critical; 0 before one.</summary>
 	internal static float PlayerCritRate => _playerHits > 0 ? _playerCrits / (float)_playerHits : 0f;
@@ -863,6 +863,9 @@ internal static partial class CrucibleBoard
 		/// <summary>"Unversehrte Bestien" (Selfless): every familiar at 100 % HP.</summary>
 		Selfless = 8,
 
+		/// <summary>"Mit leeren Händen" (Nameday Attire): no beast gear acquired (A690).</summary>
+		NamedayAttire = 13,
+
 		/// <summary>"Wettrüsten" (Walking Armory): the board ended with at least ten pieces of beast gear (A1011).</summary>
 		WalkingArmory = 14,
 
@@ -872,11 +875,17 @@ internal static partial class CrucibleBoard
 		/// <summary>"Sammelleidenschaft" (Habitual Hoarder): ten crucible items held.</summary>
 		HabitualHoarder = 16,
 
+		/// <summary>"Heilfasten" (Starve the Fever): no familiar fed (A691).</summary>
+		StarveTheFever = 17,
+
 		/// <summary>"Geizhals" (Coin Clutcher): no territory token spent (A1011: what the last shop's points weigh against).</summary>
 		CoinClutcher = 19,
 
 		/// <summary>"Talerregen" (Rolling in Riches): at least 2,000 territory tokens held (A829).</summary>
 		RollingInRiches = 20,
+
+		/// <summary>"Schlaflose Nächte" (Sleepless Survival): no rest at a campsite (A691).</summary>
+		SleeplessSurvival = 21,
 	}
 
 	private static uint _boardContent;

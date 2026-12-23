@@ -31,7 +31,7 @@ public partial class BlueMageRotation
 	public static IReadOnlyList<CarnivalePick> CarnivaleProposal { get; private set; } = [];
 
 	/// <summary>What the last click did, or why it stopped.</summary>
-	public static string CarnivaleStatus { get; private set; } = string.Empty;
+	public static Phrase CarnivaleStatus { get; private set; } = Phrase.None;
 
 	/// <summary>Whether the set is being written for a stage; the improver waits meanwhile.</summary>
 	public static bool CarnivaleApplying => _carnivaleQueue.Count > 0 || _carnivaleWrite.Slot >= 0;
@@ -54,7 +54,7 @@ public partial class BlueMageRotation
 			}
 		}
 
-		CarnivaleStatus = _carnivaleQueue.Count == 0 ? "Every learned spell of the guide is in the set." : "Writing the set...";
+		CarnivaleStatus = _carnivaleQueue.Count == 0 ? Loc.Say("Every learned spell of the guide is in the set.") : Loc.Say("Writing the set...");
 	}
 
 	/// <inheritdoc/>
@@ -71,7 +71,7 @@ public partial class BlueMageRotation
 		{
 			CarnivaleStage = 0;
 			CarnivaleProposal = [];
-			CarnivaleStatus = string.Empty;
+			CarnivaleStatus = Phrase.None;
 			_carnivaleQueue = [];
 			_carnivaleWrite = (-1, 0, DateTime.MinValue);
 			_briefedIndex = -1;
@@ -446,7 +446,7 @@ public partial class BlueMageRotation
 			}
 			else
 			{
-				CarnivaleStatus = $"The game did not take {SpellName(_carnivaleWrite.Spell, 0)} in slot {_carnivaleWrite.Slot + 1} - stopped.";
+				CarnivaleStatus = Loc.Say($"The game did not take {SpellName(_carnivaleWrite.Spell, 0)} in slot {_carnivaleWrite.Slot + 1} - stopped.");
 				_carnivaleQueue = [];
 				_carnivaleWrite = (-1, 0, DateTime.MinValue);
 				return;
@@ -477,7 +477,7 @@ public partial class BlueMageRotation
 		var slot = FreeSlot(slots);
 		if (slot < 0)
 		{
-			CarnivaleStatus = $"No slot left for {SpellName(spell, 0)} - every slot holds a spell of the guide.";
+			CarnivaleStatus = Loc.Say($"No slot left for {SpellName(spell, 0)} - every slot holds a spell of the guide.");
 			_carnivaleQueue = [];
 			return;
 		}
@@ -488,7 +488,7 @@ public partial class BlueMageRotation
 		DefenseTrace.Line($"carnivale set: stage {CarnivaleStage}, slot {slot + 1} #{old} -> {SpellName(spell, 0)} #{spell} (on the player's click)");
 		if (_carnivaleQueue.Count == 0)
 		{
-			CarnivaleStatus = $"Set written for stage {CarnivaleStage}.";
+			CarnivaleStatus = Loc.Say($"Set written for stage {CarnivaleStage}.");
 		}
 	}
 

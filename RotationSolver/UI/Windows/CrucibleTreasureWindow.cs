@@ -39,7 +39,7 @@ internal sealed class CrucibleTreasureWindow : RecommendationWindow
 				{
 					list.Item(index++);
 					Line(offer.Name, Loc.Text("take"));
-					Note(offer.Verdict);
+					Note(offer.Verdict.Shown);
 				}
 			}
 
@@ -49,7 +49,7 @@ internal sealed class CrucibleTreasureWindow : RecommendationWindow
 				{
 					list.Item(index++);
 					Line(offer.Name, Loc.Text("offer {0}", offer.Row + 1), M3Severity.Neutral);
-					Note(offer.Verdict);
+					Note(offer.Verdict.Shown);
 				}
 			}
 		}
@@ -60,6 +60,6 @@ internal sealed class CrucibleTreasureWindow : RecommendationWindow
 			BeastmasterRotation.RequestCrucibleTreasure();
 		}
 
-		Note(BeastmasterRotation.CrucibleTreasureStatus);
+		Note(BeastmasterRotation.CrucibleTreasureStatus.Shown);
 	}
 }

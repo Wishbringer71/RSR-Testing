@@ -60,6 +60,6 @@ internal sealed class CarnivaleSetWindow : RecommendationWindow
 			BlueMageRotation.RequestCarnivaleSet();
 		}
 
-		Note(BlueMageRotation.CarnivaleStatus);
+		Note(BlueMageRotation.CarnivaleStatus.Shown);
 	}
 }

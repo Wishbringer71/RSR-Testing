@@ -18,16 +18,16 @@ internal sealed class CrucibleCampWindow : RecommendationWindow
 	public override bool DrawConditions()
 	{
 		return Svc.ClientState.IsLoggedIn && DataCenter.CurrentRotation is BeastmasterRotation
-			&& (BeastmasterRotation.CrucibleCampOpen || BeastmasterRotation.CrucibleFeedTarget.Length > 0);
+			&& (BeastmasterRotation.CrucibleCampOpen || !BeastmasterRotation.CrucibleFeedTarget.IsEmpty);
 	}
 
 	protected override void DrawContent()
 	{
-		if (BeastmasterRotation.CrucibleFeedTarget.Length > 0)
+		if (!BeastmasterRotation.CrucibleFeedTarget.IsEmpty)
 		{
 			using (Section("crucible_feeding", Loc.Text("Feeding"), FontAwesomeIcon.Utensils))
 			{
-				Line(BeastmasterRotation.CrucibleFeedTarget);
+				Line(BeastmasterRotation.CrucibleFeedTarget.Shown);
 			}
 
 			return;
@@ -35,7 +35,7 @@ internal sealed class CrucibleCampWindow : RecommendationWindow
 
 		using (Section("crucible_camp", Loc.Text("Campsite"), FontAwesomeIcon.Campground))
 		{
-			Note(BeastmasterRotation.CrucibleCampSummary);
+			Note(BeastmasterRotation.CrucibleCampSummary.Shown);
 		}
 
 		var picks = BeastmasterRotation.CrucibleCampRecommendation;
@@ -52,11 +52,11 @@ internal sealed class CrucibleCampWindow : RecommendationWindow
 				{
 					list.Item(i);
 					Line(BeastmasterRotation.FamiliarName(picks[i].Pet), $"{picks[i].Share:P0}", M3Severity.Info);
-					Note(picks[i].Why);
+					Note(picks[i].Why.Shown);
 				}
 			}
 
-			Note(BeastmasterRotation.CrucibleCampOutcome);
+			Note(BeastmasterRotation.CrucibleCampOutcome.Shown);
 		}
 
 		Footer();

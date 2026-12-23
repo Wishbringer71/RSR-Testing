@@ -664,41 +664,45 @@ public partial class BeastmasterRotation
 	/// A1016: what the event effects of <paramref name="piece"/> rest on - the measured rates and shares -, and those of its
 	/// triggers the scale does not weigh yet (crit, kill, combo, flight, evasion: stage 2), for the shop's line.
 	/// </summary>
-	private static string EffectBasis(CrucibleGear piece)
+	private static Phrase EffectBasis(CrucibleGear piece)
 	{
-		var parts = new List<string>();
+		var parts = new List<Phrase>();
 		if (piece.BlockStrength > 0f)
 		{
-			parts.Add($"block strength {piece.BlockStrength:+0%}: {CrucibleBoard.BlockShare:P0} of the hits on you blocked, a block cuts "
-				+ $"{CrucibleBoard.BlockCut:P0} x (1 + block strength)");
+			parts.Add(Loc.Say($"block strength {piece.BlockStrength:+0%}: {CrucibleBoard.BlockShare:P0} of the hits on you blocked, a block cuts "
+				+ $"{CrucibleBoard.BlockCut:P0} x (1 + block strength)"));
 		}
 
 		if (piece.AbsorbChance > 0f)
 		{
-			parts.Add($"absorbs {(Aspect)piece.AbsorbAspect} at {piece.AbsorbChance:P0}: {CrucibleBoard.AspectShare(piece.AbsorbAspect):P0} "
-				+ "of your damage taken was of it");
+			var aspect = ((Aspect)piece.AbsorbAspect).ToString();
+			var row = CrucibleBoard.ElementNamed(aspect);
+			var element = row == 0 ? Phrase.Raw(aspect) : ElementWords(row);
+			parts.Add(Loc.Say($"absorbs {element} at {piece.AbsorbChance:P0}: {CrucibleBoard.AspectShare(piece.AbsorbAspect):P0} "
+				+ $"of your damage taken was of it"));
 		}
 
 		if (piece.Procs is { } procs)
 		{
 			foreach (var proc in procs)
 			{
+				var status = StatusWords(proc.Status);
 				parts.Add(proc.Trigger switch
 				{
-					ProcTrigger.Block => $"{proc.Status} at {proc.Chance:P0} of your blocks",
-					ProcTrigger.Damage => $"{proc.Status} at {proc.Chance:P0} of the hits landing",
+					ProcTrigger.Block => Loc.Say($"{status} at {proc.Chance:P0} of your blocks"),
+					ProcTrigger.Damage => Loc.Say($"{status} at {proc.Chance:P0} of the hits you take"),
 					// A1022: the rates measured over the fights timed since RSR loaded.
-					ProcTrigger.Crit => $"{proc.Status} at {proc.Chance:P0} of your critical hits, {CrucibleBoard.CritsPerSecond:0.00} a second over "
-						+ $"{CrucibleBoard.FightsTimed} fight(s)",
-					ProcTrigger.Combo => $"{proc.Status} after each combo, {CrucibleBoard.UsesPerSecond(BST_Reborn.ComboActions):0.000} a second over "
-						+ $"{CrucibleBoard.FightsTimed} fight(s)",
-					ProcTrigger.Kill => $"{proc.Status} on each kill, {CrucibleBoard.EnemiesPerFight(CrucibleBoard.CurrentBoard):0.0} enemies a fight "
-						+ "on this board",
+					ProcTrigger.Crit => Loc.Say($"{status} at {proc.Chance:P0} of your critical hits, {CrucibleBoard.CritsPerSecond:0.00} a second over "
+						+ $"{CrucibleBoard.FightsTimed} fight(s)"),
+					ProcTrigger.Combo => Loc.Say($"{status} after each combo, {CrucibleBoard.UsesPerSecond(BST_Reborn.ComboActions):0.000} a second over "
+						+ $"{CrucibleBoard.FightsTimed} fight(s)"),
+					ProcTrigger.Kill => Loc.Say($"{status} on each kill, {CrucibleBoard.EnemiesPerFight(CrucibleBoard.CurrentBoard):0.0} enemies a fight "
+						+ $"on this board"),
 					// A1222: the share of the fights the status stands in, from the escape chance and the fights a stretch.
-					ProcTrigger.Flee => $"{proc.Status} after fleeing: stands in {FleeShare(proc):P0} of the fights - escape offered at "
+					ProcTrigger.Flee => Loc.Say($"{status} after fleeing: stands in {FleeShare(proc):P0} of the fights - escape offered at "
 						+ $"{proc.Chance:P0} of the enemy spaces, {CrucibleBoard.EnemySpaceShare:P0} of your fights on them, "
-						+ $"{CrucibleBoard.FightsPerStretch:0.0} fights a stretch; one stack, as you flee when offered",
-					_ => $"{proc.Status} on {proc.Trigger.ToString().ToLowerInvariant()}: pace, not weighed on this scale yet",
+						+ $"{CrucibleBoard.FightsPerStretch:0.0} fights a stretch; one stack, as you flee when offered"),
+					_ => Loc.Say($"{status} on evade: pace, not weighed on this scale yet"),
 				});
 			}
 		}
@@ -706,30 +710,30 @@ public partial class BeastmasterRotation
 		// A1026 (stage 4): what TP, recast, critical hit power and movement rest on.
 		if (piece.TPAccumulation > 0f || piece.TPRecover > 0f)
 		{
-			parts.Add($"TP {piece.TPAccumulation:+0%;-0%;+0%} accumulation, {piece.TPRecover:P0} recovery: ~{TPExtraPerSecond(piece.TPAccumulation, piece.TPRecover):0.0} TP "
-				+ $"a second more at {PotencyPerTP():0.0} potency a TP ({CrucibleBoard.FightsTimed} fight(s) measured; recoveries {CrucibleBoard.TPRecoveryMeasured})");
+			parts.Add(Loc.Say($"TP {piece.TPAccumulation:+0%;-0%;+0%} accumulation, {piece.TPRecover:P0} recovery: ~{TPExtraPerSecond(piece.TPAccumulation, piece.TPRecover):0.0} TP "
+				+ $"a second more at {PotencyPerTP():0.0} potency a TP ({CrucibleBoard.FightsTimed} fight(s) measured; recoveries {CrucibleBoard.TPRecoveryMeasured})"));
 		}
 
 		if (piece.RapidRecast > 0f)
 		{
-			parts.Add($"rapid recast {piece.RapidRecast:+0%}: ~{RecastExtraPerSecond(piece.RapidRecast):0.0} potency a second from the abilities that wait "
-				+ "on their recast");
+			parts.Add(Loc.Say($"rapid recast {piece.RapidRecast:+0%}: ~{RecastExtraPerSecond(piece.RapidRecast):0.0} potency a second from the abilities that wait "
+				+ $"on their recast"));
 		}
 
 		if (piece.CritPower > 0f)
 		{
 			var perPoint = CrucibleBoard.CritPowerPerPoint;
 			parts.Add(float.IsNaN(perPoint)
-				? $"critical hit power +{piece.CritPower:0}: not weighed - {CrucibleBoard.CritsWithPower} of 10 critical hits with it measured"
-				: $"critical hit power +{piece.CritPower:0}: {perPoint:P2} more critical damage a point, {CrucibleBoard.PlayerCritRate:P0} of your hits critical");
+				? Loc.Say($"critical hit power +{piece.CritPower:0}: not weighed - {CrucibleBoard.CritsWithPower} of 10 critical hits with it measured")
+				: Loc.Say($"critical hit power +{piece.CritPower:0}: {perPoint:P2} more critical damage a point, {CrucibleBoard.PlayerCritRate:P0} of your hits critical"));
 		}
 
 		if (piece.Movement != 0f)
 		{
-			parts.Add($"movement {piece.Movement:+0%;-0%}: {1f - CrucibleBoard.PaceBasis.Auto:P0} of your damage taken came from named actions, "
-				+ $"they count 1/(1 + speed) - your load x{MovementFactor(piece.Movement):0.00}");
+			parts.Add(Loc.Say($"movement {piece.Movement:+0%;-0%}: {1f - CrucibleBoard.PaceBasis.Auto:P0} of your damage taken came from named actions, "
+				+ $"they count 1/(1 + speed) - your load x{MovementFactor(piece.Movement):0.00}"));
 		}
 
-		return string.Join("; ", parts);
+		return Phrase.Join("; ", parts);
 	}
 }

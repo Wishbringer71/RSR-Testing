@@ -883,9 +883,7 @@ englische Zeichenketten im Aufruf, der sie zeichnet; kein Schlüssel nannte sie,
   - Texte, die RebornMaterial selbst zeichnet und nicht als Parameter annimmt, etwa der Zurücksetzen-Hinweis an einem
     Regler oder „No matches“ in einer Auswahlliste: Die Bibliothek kommt fertig gebaut und kennt keine Sprache. Was sie
     annimmt – Suchhinweis, Schließen, Kopieren, die Knöpfe der Titelleiste –, ist übersetzt.
-  - Die Begründungen in den Fenstern des Crucible und der Masked Carnivale: Dieselbe Zeichenkette steht im Protokoll, das
-    `evaluate_predictions.py` englisch liest. Offen im TODO als „Schmelztiegel und Karneval: Begründungen bleiben
-    englisch“.
+  - Die Gründe, mit denen BossModReborn eine Gattung verlangt: Sie kommen als fertiger englischer Text aus dessen Modulen.
 - *Ein Wort, zwei Bedeutungen:* Der Schlüssel ist der englische Text; steht er für zweierlei, bekommt eine Stelle einen
   eigenen Text. So heißt der Knopf der Einführung „Previous“, weil „Back“ den Schritt nach hinten im Kampf meint, und
   die Spalte der Statuswirkung „Status effect“, weil „Status“ der Zustand einer Rotation ist. „Auto“ bleibt in jeder
@@ -910,6 +908,38 @@ englische Zeichenketten im Aufruf, der sie zeichnet; kein Schlüssel nannte sie,
 - *Falsifikation:* Kein Defekt? Widerlegt: Die Texte stehen in keiner Datei. Option falsch, weil Deutsch länger ist und
   Knöpfe abschneidet? Knöpfe, Kacheln, Reiter und Mindestbreiten rechnen mit der gemessenen Textbreite und
   wachsen mit; nur die Überschrift des Fensters für abgefangene Aktionen lief links hinaus und beginnt jetzt am Rand. Ausgeliefert, und nichts ändert sich? Mit Dalamud auf Englisch ist das gewollt.
+
+**Begründungen, die Fenster und Protokoll zugleich tragen** (A1306). Warum ein Weg, ein Zelt, ein Kauf, ein Schatz, eine
+Beute, eine Formation oder ein Zauberset empfohlen wird, entsteht in der Rotation und geht an zwei Leser: an das Fenster
+und an `DefenseTrace.log`. Das Fenster soll die Sprache des Spielers zeigen; das Protokoll bleibt englisch, weil
+`evaluate_predictions.py` und jeder Vergleich zwischen zwei Mitschnitten feste Worte brauchen.
+- *Regel:* Eine solche Begründung ist ein `Phrase`, geschrieben als `Loc.Say($"…")`. Er behält den Satz und seine Werte
+  getrennt: `ToString()` gibt Englisch, `Shown` die Sprache der Oberfläche. Ein `Phrase` in einem anderen wird mit
+  übersetzt; `+` hängt Satzteile aneinander.
+- *Schlüssel* ist wieder der englische Satz, mit Platzhaltern an der Stelle der Werte. Der Generator liest ihn aus dem
+  eingesetzten Text im Code, die Laufzeit bildet ihn aus denselben Teilen; so bleibt der Satz im Code lesbar, wie er war.
+- *Sicherung:* Ein Fenster nimmt nur Text an, kein `Phrase`; wer `Shown` vergisst, baut nicht. Ein Text ohne festen Satz
+  bricht den Build ab (RS009), eine fehlende Übersetzung ebenso (RS008).
+- *Namen aus dem Spiel*, die RSR englisch führt – Begleiter, Element, Status und Gegenstände aus Wirktexten –, stehen im
+  Protokoll englisch und im Fenster so, wie der Client sie schreibt (`Phrase.Named`). Angebote des Ladens und die Boni
+  der Wertung stehen in beiden, wie der Client sie nennt; die Vorhersagen lesen sie im Protokoll des deutschen Clients.
+- *Umfang:* Weg, Zelt, Futter, Schatz, Beute, Laden mit Verkäufen und Maßstab, Formation mit Größe, Ziel und Status,
+  Brettstart, Karneval-Status. Englisch bleiben darin die Gründe, mit denen BossModReborn eine Gattung verlangt, und
+  Wirkungen eines Gegenstands, die RSR nicht wägt: Beide kommen als fertiger englischer Text
+  an. Die Gründe für eine Aktion im Kampf stehen nur im Protokoll und bleiben Zeichenketten.
+- *Kosten:* Der Satz wird erst gebildet, wenn ihn jemand liest. Die Suche nach dem besten Einkauf bewertet viele
+  Angebote und zeigt wenige; bisher formte sie jeden Satz aus.
+- *Optionen:* (0) Nullvariante: Die Empfehlung steht deutsch da, ihr Grund englisch; wer kein Englisch liest, folgt ihr
+  blind oder gar nicht. (1) Beide Fassungen als zwei Zeichenketten bauen: doppelter Aufwand je Stelle und zwei Texte, die
+  auseinanderlaufen. (2) Das Protokoll in der Sprache des Spielers schreiben: Die Vorhersagen träfen in fünf Sprachen
+  nicht. (3) Den fertigen englischen Satz beim Anzeigen zurück in Satz und Werte zerlegen: mehrdeutig, sobald zwei Sätze
+  gleich beginnen. (4) Gewählt.
+- *Preis:* Ein Satz aus mehreren Teilen behält die englische Reihenfolge der Teile. Die Teile sind deshalb ganze
+  Halbsätze, keine einzelnen Wörter; wo Einzahl und Mehrzahl sich unterscheiden, stehen zwei Sätze.
+- *Falsifikation:* Kein Defekt? Widerlegt: Die Fenster zeigen den Text der Rotation. Option falsch, weil das Protokoll
+  sich ändert? Der englische Text entsteht aus demselben Satz und denselben Werten; `Localization/Fork/SelfTest.cs` hält
+  die Schlüssel von Generator und Laufzeit gegeneinander. Ausgeliefert, und nichts ändert sich? Dann fände die Laufzeit
+  den Schlüssel nicht – dafür steht derselbe Selbsttest.
 
 ## Prüfmittel: was gemessen bleibt und was es kostet
 

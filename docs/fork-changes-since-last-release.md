@@ -416,8 +416,9 @@ What this release changes in the fight. For the whole distance from upstream, se
   Simplified Chinese lacked nearly half of the texts and had wrong action names in others. Every setting, note, menu and
   hint now has a text in all six languages, the options of the rotations with their notes and choices included. Action,
   status and duty names are those of the game client where its data is available. So have the introduction shown
-  at the first start, buttons, tooltips, window titles in the text, chat messages, pop-ups and the server info entry. The
-  reasons the Crucible and Masked Carnivale windows give are still English. RSR follows Dalamud's language unless you
+  at the first start, buttons, tooltips, window titles in the text, chat messages, pop-ups and the server info entry. So
+  have the reasons the Crucible and Masked Carnivale windows give; only what BossMod Reborn says about a kinship stays
+  English. RSR follows Dalamud's language unless you
   choose another one, also when you change it while playing.
 - **Rotation options show when they differ from their default.** One click on the mark resets the option, and the message
   after it offers to undo that, as with every other setting. The notes of duty rotation options are shown as well.
