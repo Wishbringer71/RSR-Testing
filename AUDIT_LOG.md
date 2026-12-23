@@ -40622,6 +40622,23 @@ in keiner Sprache eingepflegt.
 - *Grenze:* Alte gelernte Werte bleiben zu klein, bis ein neuer Treffer sie anhebt.
 - *Prüfgrad:* Messung an Mitschnitten, Wirkkette am Code, Compile, Prüfskripte; im Spiel nicht beobachtet.
 
+### A1311 · Vorausschau: Die Konstanten der Restzeit-Schätzung bleiben (23.12.2026)
+
+- *Anlass:* TODO-Defekt: Die Obergrenze 4 des Korrekturfaktors und die übrigen Konstanten seien nicht hergeleitet.
+  Herkunft: 2,5 s Mindestbeobachtung und 240 Proben stammen von Upstream (August 2023), Mittel, Grenzen und Glättung
+  tragen keine Begründung.
+- *Rechnung:* `heal_policy_model.py --constants`, 6000 Kämpfe je Lage auf denselben Zufallszahlen. Jede Konstante unter
+  und über ihrem Wert, dazu die Heilzauber-Schwellen als Maßstab, weil höhere Schwellen dasselbe tun: Leben gegen
+  Heilzauber.
+- *Ergebnis:* Kein Wert liegt unter der Kurve der Schwellen. Obergrenze 8 verliert in der Leichtgruppe 3,6 Mitglieder je
+  100 Kämpfe bei 23,8 Heilzaubern, um 4 Punkte höhere Schwellen 2,9 bei 23,6; im Raid sind beide ebenbürtig. Obergrenze
+  2 und keine Korrektur kosten Leben. Untergrenze ohne Wirkung; schnellere Glättung, kürzere oder längere
+  Mindestbeobachtung und ein anderes Mittel sind schlechter oder liegen in der Streuung.
+- *Entscheidung:* Der Code rechnet unverändert; nur die Begründung steht jetzt am Faktor. Wer mehr Sicherheit will,
+  hebt die Schwellen. Konzept 08, „Der Grenzwert gilt für den gesamten Schadenseingang“.
+- *Nicht gerechnet:* die Tiefe von 240 Proben, weil die Kämpfe des Modells kürzer sind.
+- *Prüfgrad:* Modell mit angenommenen Treffer- und Heilgrößen, Selbsttest; keine Beobachtung im Spiel.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

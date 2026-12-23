@@ -71,7 +71,12 @@ spell, or nothing for a lily - and the cast with both spell thresholds a little 
 look-ahead saves spells and costs members wherever members die; at the same number of spells neither is better in every
 scenario. A healer decides once per GCD, so the full GCD is the time to his next decision (concept 08, A1307).
 
-Usage: python3 .github/scripts/audit/heal_policy_model.py [--self-test | --rules | --sample-cap | --lead]
+--constants moves each constant of the forecast and its correction below and above its value, and the spell thresholds
+beside them. Every constant that warns earlier saves members and costs spells, and so do higher thresholds, so a constant
+is worth changing only below their curve. Result (23.12.2026, 6000 fights per scenario): none is - an upper limit of 8
+loses 3.6 members at 23.8 spells in the light party, thresholds 4 points higher 2.9 at 23.6 (concept 08, A1311).
+
+Usage: python3 .github/scripts/audit/heal_policy_model.py [--self-test | --rules | --sample-cap | --lead | --constants]
 """
 import multiprocessing
 import random
@@ -86,6 +91,10 @@ REGEN_TICK = 3.0
 HISTORY = 240
 SINCE_START = 2.5
 SINCE_WINDOW = 5
+# ScoreTtkForecast's correction factor: its bounds, and the share of the old factor against one part of the new sample.
+FACTOR_LOW = 0.25
+FACTOR_HIGH = 4.0
+FACTOR_KEEP = 3
 # The rejected variant: one sample counts at most up to the factor's upper limit before smoothing.
 SAMPLE_CAP = False
 # How far ahead of the free GCD a heal spell reads the health: "GCD" as the plugin (GetHealLeadTime), "CAST" the cast of
@@ -148,8 +157,8 @@ class Forecaster:
                 expected = l_ratio / l_ttk
                 score = fall / expected
                 if SAMPLE_CAP:
-                    score = min(4.0, score)
-                self.bias = min(4.0, max(0.25, (self.bias * 3 + score) / 4))
+                    score = min(FACTOR_HIGH, score)
+                self.bias = min(FACTOR_HIGH, max(FACTOR_LOW, (self.bias * FACTOR_KEEP + score) / (FACTOR_KEEP + 1)))
         self.last = (ratio, ttk)
         self.ttk = ttk / self.bias if ttk == ttk else ttk
 
@@ -559,6 +568,22 @@ def fight(kind, roles, rule, seed, co_rule=None, seconds=180.0):
     return stats
 
 
+def constant_variants():
+    """Each constant of the forecast below and above its value, and the spell thresholds moved instead - the yardstick:
+    a constant is worth changing only where it loses fewer members than thresholds that spend as many spells."""
+    variants = {"now": ("THRESH", {})}
+    for name, values in (("FACTOR_HIGH", (1.0, 2.0, 8.0, 16.0)), ("FACTOR_LOW", (0.1, 0.5, 1.0)), ("FACTOR_KEEP", (1, 7)),
+                         ("SINCE_START", (1.0, 5.0)), ("SINCE_WINDOW", (1, 3, 10))):
+        for value in values:
+            settings = {name: value}
+            if name == "FACTOR_HIGH" and value == 1.0:
+                settings["FACTOR_LOW"] = 1.0
+            variants[f"{name.removeprefix('FACTOR_').removeprefix('SINCE_')} {value:g}"] = ("THRESH", settings)
+    for up in (-4, -2, 2, 4, 6):
+        variants[f"spell {up:+d}"] = ("THRESH", {"T_SINGLE_SPELL": T_SINGLE_SPELL + up / 100, "T_AREA_SPELL": T_AREA_SPELL + up / 100})
+    return variants
+
+
 def _compare_job(job):
     kind, roles, rule, settings, co_rule, seeds = job
     kept = {name: globals()[name] for name in settings}
@@ -723,6 +748,9 @@ def main():
     if "--sample-cap" in sys.argv:
         print_comparison("the correction factor: the plugin's against the sample capped before smoothing",
                          {"plugin": ("THRESH", {}), "capped": ("THRESH", {"SAMPLE_CAP": True})}, 300, runs)
+        return
+    if "--constants" in sys.argv:
+        print_comparison("the constants of the forecast", constant_variants(), 0, runs)
         return
     if "--lead" in sys.argv:
         print_comparison("how far ahead a heal spell reads the health", lead_variants(), 0, runs)

@@ -943,17 +943,6 @@ Ort: `ActionTargetInfo`, Reihenfolge der Gegner für Aktionen mit Wirkzeit.
 Nächster Schritt: ein Ziel, dessen geschätzte Restzeit unter der Wirkzeit liegt, hinter die anderen stellen; Irrtümer der
 Restzeit an den Mitschnitten auszählen. Konzept 03, „Einzelangriffe nach der Größe des Rudels“.
 
-### Vorausschau: Konstanten der Schätzung ohne Herleitung, Obergrenze des Korrekturfaktors · N
-
-Fällt ein Mitglied mehr als viermal so schnell wie vorhergesagt, bleibt die korrigierte Restzeit zu lang, und die
-Heilung fällt zu spät; der Faktor steht am Mitschnitt vom 16.12.2026 in 89 % der Sekunden mit Schätzung an der Grenze 4.
-Eine höhere Grenze warnt nach jedem großen Treffer länger und heilt öfter über der Schwelle. Die übrigen Konstanten der
-Schätzung sind nicht hergeleitet.
-Ort: `GetTTK`, `ScoreTtkForecast`, `GetCorrectedTTK`, `RecordedHP`.
-Nächster Schritt: Herkunft und Herleitung je Konstante; die Obergrenze im Heilmodell aus Toten gegen Heilzauber und
-Überheilung, gepaart gezählt; dann Code.
-Konzept 08, „Der Grenzwert gilt für den gesamten Schadenseingang“.
-
 ### Totenerweckung als Deckung: Bündel zurückgehalten, Walking Dead in Kauf genommen · N
 
 Steht Totenerweckung, hält der Plan jedes Bündel zurück; der Tank fällt auf 0 und stirbt, wenn er in 10 s keine Heilung

@@ -2298,14 +2298,39 @@ die Restzeit aus dem Verlauf, die Heilzeit aus der Restzeit des GCD und einem vo
 („Der Verbraucher: vorausberechnete Gesundheit statt zweiter Mechanismus“). Ein gesetzter Grenzwert ist damit nicht
 nötig, auch nicht die Grenze zwischen „bewältigbar" und „aussichtslos". Die Schätzung selbst trägt Konstanten: 240
 Proben Tiefe, eine Probe je Sekunde, 2,5 s Mindestbeobachtung (`CheckSpan`), Mittel über fünf Proben, Begrenzung des
-Korrekturfaktors auf 0,25 bis 4 und dessen Glättung. Keine davon ist hier hergeleitet. Die obere Grenze wirkt in der
-gefährlichen Richtung: Fällt ein Mitglied sechsmal so schnell wie vorhergesagt, bleibt die korrigierte Restzeit
-anderthalbfach zu lang, und die Heilung fällt zu spät. Sie ist kein Randfall: An seinem Mitschnitt vom 16.12.2026
-steht der Faktor in 89 % der Sekunden mit Schätzung an ihr (Absatz „Die Schätzung prüft sich selbst“). Eine höhere
-Grenze warnte nach jedem großen Treffer länger und heilte öfter über der Schwelle (*Offen, mit Preis*, TODO,
-„Vorausschau: Konstanten der Schätzung ohne Herleitung, Obergrenze des Korrekturfaktors“: Konstruktion: je Konstante
-Herleitung oder Messweg, die Obergrenze im Heilmodell aus Toten gegen Heilzauber und Überheilung; Preis: bis dahin
-gilt die Grenze 4 ohne Herleitung).
+Korrekturfaktors auf 0,25 bis 4 und dessen Glättung. Sie bleiben, wie sie sind (A1311): Im Heilmodell
+(`heal_policy_model.py --constants`, 6000 Kämpfe je Lage) rettet kein anderer Wert mehr Leben, als höhere Heilschwellen
+mit derselben Zahl Heilzauber retten.
+
+*Der Maßstab.* Jede Konstante, die früher warnt, senkt die Toten – und kostet Heilzauber. Dasselbe tun höhere Schwellen,
+und die stellt der Spieler selbst ein. Eine andere Konstante lohnt deshalb nur, wenn sie bei gleicher Zauberzahl weniger
+Tote bringt. Tote je 100 Kämpfe und Heilzauber je Kampf über alle Heiler:
+
+| Variante | Leichtgruppe, Treffer ohne Vorwarnung | Raid | Treffer auf Teile der Gruppe |
+|---|---|---|---|
+| heute (Grenze 4, Glättung 3 : 1, 2,5 s, fünf Proben) | 4,9 · 22,2 | 5,2 · 24,8 | 104 · 41,5 |
+| Obergrenze 8 | 3,6 · 23,8 | 3,8 · 31,5 | 92 · 55,0 |
+| Obergrenze 16 | 2,5 · 27,6 | 3,7 · 45,7 | 85 · 74,0 |
+| Obergrenze 2 | 7,5 · 21,5 | 6,4 · 21,9 | 115 · 35,2 |
+| ohne Korrektur | 9,3 · 21,2 | 7,6 · 21,1 | 121 · 33,4 |
+| Heilzauber-Schwellen 4 Punkte höher | 2,9 · 23,6 | 4,8 · 29,0 | 94 · 45,8 |
+| Heilzauber-Schwellen 6 Punkte höher | 2,3 · 24,4 | 4,2 · 30,8 | 90 · 47,8 |
+
+- *Obergrenze 4:* Eine höhere rettet Leben, aber teurer als höhere Schwellen; nur im Raid ist die Grenze 8 ihnen
+  ebenbürtig. Eine niedrigere kostet Leben. An seinem Mitschnitt vom 16.12.2026 steht der Faktor in 89 % der Sekunden mit
+  Schätzung an der Grenze (Absatz „Die Schätzung prüft sich selbst“); fällt ein Mitglied sechsmal so schnell wie
+  vorhergesagt, bleibt die Restzeit anderthalbfach zu lang. Wer dagegen mehr Sicherheit will, hebt die Schwellen.
+- *Untergrenze 0,25:* Zwischen 0,1 und 1 ändert sie in keiner Lage etwas über die Streuung hinaus.
+- *Glättung 3 : 1:* Schneller (1 : 1) kostet in der Leichtgruppe 0,7 und im Raid 0,5 Tote mehr; langsamer (7 : 1) liegt auf
+  der Kurve der Schwellen.
+- *2,5 s Mindestbeobachtung:* Bei 1 s warnt die Schätzung öfter falsch (im Raid 5,5 Heilzauber mehr für keinen Gewinn über
+  die Streuung), bei 5 s zu spät.
+- *Mittel über fünf Proben:* Eine oder zehn Proben kosten in der Leichtgruppe rund 1,5 Tote mehr, drei liegen in der Streuung.
+- *240 Proben Tiefe:* nicht gerechnet, weil die Kämpfe des Modells kürzer sind. Sie wirkt nur bei einem Mitglied, das über
+  vier Minuten nie wieder so hoch steht wie zu Beginn; die Schätzung misst dann ab einem jüngeren Stand.
+
+*Grenze:* Das Modell setzt Treffergrößen und Heilwerte an; für den Dungeon mit vier Mitgliedern entscheidet es nichts,
+weil dort in keiner Variante jemand stirbt.
 
 **Heilung verfälscht die Messung nicht, sie beantwortet die Frage mit.** Steigt der Gesundheitsanteil, liefert `GetTTK`
 `NaN` — kein Todeszeitpunkt absehbar. Der beobachtete Verlauf ist also der **Nettotrend** und damit unmittelbar die
