@@ -2118,8 +2118,10 @@ Ziel eines Angriffs, den der Zustand trifft, solange er steht. Der Text nennt be
   Jobs. Der Blaumagier ebenso, nach der Art jedes Zaubers. Eine Aktion, deren Wirktext keinen Schaden nennt
   (Provokation, Reflexion, Stumpfsinn, Zermürben, Unterbrechung, Betäubung), ist kein Angriff.
 - *Die Art des Jobs* (`ClassJob`): Kriegerdisziplinen (`ClassJobCategory` 30, auch der Beastmaster) greifen physisch an,
-  Magierdisziplinen (31) magisch. *Aus der Ferne* ist ein physischer Angriff eines Jobs mit der Rolle 3: Barde,
-  Maschinist, Tänzer, und die physischen Aktionen von Rotmagier und Blaumagier. Magier und Heiler greifen mit Zaubern
+  Magierdisziplinen (31) magisch. *Aus der Ferne* ist jeder physische Angriff eines Jobs mit der Rolle 3: Barde,
+  Maschinist, Tänzer, und die physischen Aktionen von Rotmagier und Blaumagier. Bei Tanks und Nahkämpfern ist es ihr
+  physischer Fernangriff (A1424, das Kennzeichen `MeleeRangedAttack` der Aktion): Shield Lob, Tomahawk, Lightning Shot,
+  Piercing Talon, Throwing Dagger, Enpi, Writhing Snap; Harpe und Unmend sind magisch. Magier und Heiler greifen mit Zaubern
   nicht „aus der Ferne“ an.
 
 *Was daraus im Kampf folgt (A1335):*
@@ -2148,7 +2150,11 @@ trifft am ganzen Statusblatt (5850 Zeilen, xivapi v2) sonst nichts Neues.
 trafen (Beschwörer, Weißmagier), und keinen von 196 physischen Treffern. Der Zustand 478 warf 22 von 22 Treffern des Tänzers
 zurück, auch den Auto-Angriff, und keinen von 64 Zaubern (Schwarzmagier, Beschwörer, Gelehrter) und 95 Nahkampftreffern
 (Samurai, Revolverklinge). Ein Rückwurf kostete Tänzer, Beschwörer und Weißmagier 8 bis 9 % ihrer maximalen LP, den Tank bei
-seinem einzigen 4 %.
+seinem einzigen 4 %. Dieser eine traf Lightning Shot der Revolverklinge: Es zählt der Angriff, nicht der Job. Bei den anderen
+sechs Fernangriffen der Nahkämpfer ist es daraus geschlossen [Schätzung]. Uncoiled Fury und Fire's Reply, die 20 Yalm weit
+reichen, aber auch im Nahkampf fallen, bleiben ausgenommen, weil unbelegt ist, ob sie zurückkommen.
+*Preis (A1424):* Steht der Tank oder Nahkämpfer außer Reichweite vor einem solchen Gegner, fällt der Fernangriff aus, bis er
+herangekommen ist oder ein anderer Gegner in Reichweite steht.
 
 *Unbelegt:* ob eine Aktion ohne Schaden den Rückwurf auslöst. Die Texte nennen Schaden („damage dealt by …“, „upon taking
 damage“) oder nur Angreifer („to attackers“). Preis, wenn ja: ein Rückwurf je Spott, Unterbrechung oder Schwächung, gegen

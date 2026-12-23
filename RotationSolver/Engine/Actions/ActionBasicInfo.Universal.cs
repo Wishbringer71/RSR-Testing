@@ -373,6 +373,13 @@ public readonly partial struct ActionBasicInfo
 				kinds |= KindsOf((uint)more);
 			}
 
+			// A1424: a tank's or melee's thrown attack counts as one from range, whatever his job: "Reflecting damage dealt by
+			// ranged attacks" turned back a Gunbreaker's Lightning Shot and none of 95 melee hits.
+			if (_action.Setting.SpecialType == SpecialActionType.MeleeRangedAttack && (kinds & AttackKinds.Physical) != AttackKinds.None)
+			{
+				kinds |= AttackKinds.Ranged;
+			}
+
 			return kinds;
 		}
 	}

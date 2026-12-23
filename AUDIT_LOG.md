@@ -42099,6 +42099,24 @@ Revolverklingen-Tanks. Vor dem Commit berichtigt.
 
 *Vorhersage:* Nach einer Zeile „hits an enemy with spikes to fetch“ folgt „came back to you“.
 
+**Frage:** Wirft ein Gegner, der „Fernangriffe“ zurückwirft, auch den Fernangriff eines Tanks oder Nahkämpfers zurück?
+
+**Gemessen** (The Whorleater, schwer, 09.12.2026, alle Spieler): Der Zustand 478 warf 22 von 22 Treffern des Tänzers und den einzigen
+Lightning Shot der Revolverklinge zurück, keinen von 95 Nahkampftreffern und keinen von 64 Zaubern. Es zählt der Angriff, nicht
+der Job.
+
+**Defekt:** RSR ordnete „aus der Ferne“ nach der Rolle des Jobs zu und warf Tanks und Nahkämpfer in den Rückwurf (gemessen 4 %
+der maximalen LP).
+
+**Optionen:** (0) nichts. (A) Gebaut: das vorhandene Kennzeichen der Fernangriffe von Nahkämpfern. (B) jede Aktion über
+Nahkampfreichweite: erfasst Sprünge und Linien, für die nichts belegt ist.
+
+**Falsifikation:** Kein Defekt? Der Rückwurf ist gemessen. Option falsch? Fällt der Fernangriff aus, fehlt etwas Schaden; die
+Einstellung „Do not attack enemies whose spikes damage their attackers“ sagt genau das zu. Ändert sich nichts? Nur bei Gegnern mit
+diesem Zustand, heute Leviathan.
+
+**Prüfgrad:** ein Mitschnitt mit einem Treffer, Code, Compile. Die sechs anderen Fernangriffe sind daraus geschlossen.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
