@@ -496,6 +496,13 @@
   "match": "line of sight: the game (sees|does not see) .+ for 125, RSR's ray"
  },
  {
+  "id": "directional-parry-reading-holds",
+  "archive": "A1422",
+  "kind": "absent",
+  "situation": "parries the side you stand on",
+  "match": "Directional Parry let attacks through in full"
+ },
+ {
   "id": "bell-follow-up-not-chosen",
   "archive": "A1207",
   "kind": "absent",

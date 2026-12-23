@@ -152,7 +152,7 @@ public static partial class ObjectHelper
 	}
 
 	// A734: the sides Directional Parry guards, in the low bits of its param (BossModReborn's Components/DirectionalParry;
-	// front = 1 seen in a run). Which of 4 and 8 is left is open there; both mean the flanks here.
+	// front = 1 and all but the front = 14 seen in runs; that 4 is the left flank rests on that tool alone).
 	[Flags]
 	private enum ParrySide : byte
 	{
@@ -167,12 +167,12 @@ public static partial class ObjectHelper
 
 	/// <summary>
 	/// Concept 03, "Gegner, die deine Seite pariert" (A734): whether this enemy's Directional Parry guards the quarter around
-	/// its facing the player stands in - front, back or a flank, split at the diagonals. Not while it targets the player: it
-	/// turns to him, and every side he steps to is its front.
+	/// its facing the player stands in - front, back or a flank, split at the diagonals (measured: 375 of 393 hits). Whom it
+	/// targets does not matter: facing the player with its front guarded, it nullifies his every hit (A1422).
 	/// </summary>
 	internal static bool ParriesPlayerSide(this IBattleChara enemy)
 	{
-		if (Player.Object is not { } player || enemy.TargetObjectId == player.GameObjectId)
+		if (Player.Object is not { } player)
 		{
 			return false;
 		}
@@ -190,10 +190,10 @@ public static partial class ObjectHelper
 			facing.Y = 0;
 			toPlayer.Y = 0;
 			var along = Vector3.Dot(facing, toPlayer);
-			var across = Vector3.Cross(facing, toPlayer).Length();
-			var side = MathF.Abs(along) >= across
+			var toLeft = (toPlayer.X * facing.Z) - (toPlayer.Z * facing.X);
+			var side = MathF.Abs(along) >= MathF.Abs(toLeft)
 				? along >= 0f ? ParrySide.Front : ParrySide.Back
-				: ParrySide.Left | ParrySide.Right;
+				: toLeft > 0f ? ParrySide.Left : ParrySide.Right;
 			return (guarded & side) != ParrySide.None;
 		}
 

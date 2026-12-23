@@ -140,6 +140,7 @@ public partial struct ActionTargetInfo(IBaseAction action)
 		}
 
 		AddSpikedTargets(validTargets, skipStatusProvideCheck, skipTargetStatusNeedCheck, targetFilter);
+		LeaveParrying(validTargets);
 
 		PreferMortalTargets(validTargets);
 
@@ -261,6 +262,7 @@ public partial struct ActionTargetInfo(IBaseAction action)
 		}
 
 		AddSpikedAffects(validTargets, range + EffectRange, skipStatusProvideCheck, skipTargetStatusNeedCheck);
+		LeaveParrying(validTargets);
 		return validTargets;
 	}
 

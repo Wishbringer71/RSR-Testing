@@ -141,22 +141,6 @@ internal static partial class TargetUpdater
 		return false;
 	}
 
-	private static void TraceParried(List<IBattleChara> parried)
-	{
-		_parriedNow.Clear();
-		foreach (var enemy in parried)
-		{
-			_ = _parriedNow.Add(enemy.GameObjectId);
-			if (_parriedTraced.Add(enemy.GameObjectId))
-			{
-				DefenseTrace.Line($"target: {enemy.Name} passed over - its Directional Parry guards the side you stand on, "
-					+ "another enemy takes your attacks");
-			}
-		}
-
-		_ = _parriedTraced.RemoveWhere(id => !_parriedNow.Contains(id));
-	}
-
 	private static void TraceSpiked(IBattleChara enemy)
 	{
 		if (!_spikedTraced.Add(enemy.GameObjectId))

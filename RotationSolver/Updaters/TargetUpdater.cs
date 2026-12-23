@@ -181,7 +181,6 @@ internal static partial class TargetUpdater
 		List<IBattleChara> allianceMembers = new(capacity: allTargets.Count);
 		List<IBattleChara> hostileTargets = new(capacity: allTargets.Count);
 		List<IBattleChara> spikedHostiles = [];
-		List<IBattleChara> parriedHostiles = [];
 		List<IBattleChara> restingHostiles = [];
 		List<IBattleChara> untouchableHostiles = [];
 		List<IBattleChara> counteringHostiles = [];
@@ -258,14 +257,6 @@ internal static partial class TargetUpdater
 							continue;
 						}
 
-						// Concept 03, "Gegner, die deine Seite pariert" (A734): a hit from a side its Directional Parry guards
-						// deals nothing; it waits while another enemy can be attacked.
-						if (member.ParriesPlayerSide())
-						{
-							parriedHostiles.Add(member);
-							continue;
-						}
-
 						hostileTargets.Add(member);
 					}
 				}
@@ -294,17 +285,6 @@ internal static partial class TargetUpdater
 			}
 		}
 
-		// A734: with no other enemy to attack, the one parrying your side stays a target - your familiar's or companion's
-		// attacks reach it, and holding back gains nothing.
-		if (hostileTargets.Count == 0)
-		{
-			hostileTargets.AddRange(parriedHostiles);
-		}
-		else
-		{
-			TraceParried(parriedHostiles);
-		}
-
 		// A834: and a sleeping one in a deep dungeon, once no awake enemy is left to attack.
 		if (hostileTargets.Count == 0)
 		{
@@ -318,6 +298,9 @@ internal static partial class TargetUpdater
 		DataCenter.SpikedHostiles = spikedHostiles;
 		DataCenter.UntouchableHostiles = untouchableHostiles;
 		DataCenter.CounteringHostiles = counteringHostiles;
+		// A1422: who parries the player's side stays in the list - the defence, interrupts and Provoke read it -, and each
+		// attack asks for itself.
+		ParryWatch.Update(hostileTargets);
 		DeepDungeonCrowd.JudgeSleeps();
 		if (spikedHostiles.Count == 0)
 		{
@@ -866,8 +849,5 @@ internal static partial class TargetUpdater
 	private static readonly HashSet<ulong> _spikedTraced = [];
 
 	// A571: one line per enemy left alone for its spikes, until no spiked enemy is in reach.
-	// A734: one line when an enemy starts or stops being passed over for parrying your side.
-	private static readonly HashSet<ulong> _parriedTraced = [];
-	private static readonly HashSet<ulong> _parriedNow = [];
 
 }

@@ -4264,6 +4264,26 @@
    "status": "exception",
    "loop": "A1412",
    "reason": "no sheet and no action text gives the width of a player cone; Machinist cones: 15 of 778 enemies hit beyond 45 degrees, 5 beyond 60; BossMod e1da3f58 uses 60"
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/ParryWatch.cs",
+   "code": "private const int RefutingHits = 2;",
+   "values": [
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1422",
+   "reason": "Two hits in full without a parried one between them refute the reading; one may have left from a free side before the player crossed the diagonal."
+  },
+  {
+   "file": "RotationSolver/Engine/Actions/ActionTargetInfo.Parry.cs",
+   "code": "private const byte MpCost = 3;",
+   "values": [
+    "3"
+   ],
+   "status": "exception",
+   "loop": "A1422",
+   "reason": "The game's number for MP in the cost column of the Action sheet (Dia, Blizzard III); an identity, no threshold."
   }
  ]
 }

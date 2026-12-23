@@ -236,13 +236,6 @@ Wechselt die Ersatzrotation, liest eine andere Rotation die Werte unter dem leer
 Benediktion-Schwelle), ohne Spurzeile. Nächster Schritt: Loop zum Schreiben unter dem vollen Typnamen. Konzept 03,
 „Jede Rotation ihre eigenen Werte“.
 
-### Gerichtete Parade: Gegner, der dich im Visier hat, und anderer Gegner außer Reichweite · N
-
-Hat der Gegner mit Gerichteter Parade dich im Visier und schützt vorn, wird jeder Schlag pariert, und RSR bleibt auf
-ihm, auch neben einem anderen angreifbaren Gegner. Offen auch, was gilt, wenn der andere Gegner außer Reichweite steht.
-Nächster Schritt: Loop, beim Tank mit der Frage, ob ein parierter Schlag die Feindseligkeit hält. Konzept 03, „Gegner,
-die deine Seite pariert“.
-
 ### Tank im Rudel: Fläche um sich trotz eines Gegners, den keine Fläche treffen darf · N
 
 Ein einziger Gegner mit Stacheln, Stopp-Markierung oder Tötungsregel im Radius sperrt jede Fläche um den Tank; der Rest

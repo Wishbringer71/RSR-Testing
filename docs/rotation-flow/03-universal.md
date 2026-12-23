@@ -2254,50 +2254,63 @@ den Zustand bannt, wenn der Gegner mehrere positive Zustände trägt, bleibt unb
 
 ## Gegner, die deine Seite pariert
 
-*Was gilt (A734):* Ein Gegner mit „Gerichtete Parade" (Status 680, Directional Parry), der dich nicht selbst im Visier
-hat, ist kein Ziel deiner Angriffe, solange du auf einer Seite stehst, die er schützt, und ein anderer Gegner angreifbar
-ist (A734: „solange ein anderer angreifbar ist"). Steht keiner sonst zur Wahl, bleibt er Ziel. Gilt für jeden Job.
-- *Die Seite:* der Viertelkreis um seine Blickrichtung, in dem du stehst – vorn, hinten oder seitlich, getrennt an den
-  Diagonalen. Welche Seiten er schützt, steht in den unteren Bits des Zusatzwerts des Status: 1 vorn, 2 hinten, 4 und 8
-  die Seiten (BossModReborn `Components/DirectionalParry`, 2087153c2, Werkzeugquelle; dort ist offen, welches Bit links
-  und welches rechts ist, RSR nimmt beide Seiten, wenn eines gesetzt ist). Belegt ist „vorn = 1" an seinem Lauf vom
-  11.11.2026 (Erstes Brett, Knochen-Ritter, Zusatzwert 01).
-- *Warum:* Eine parierte Aktion macht keinen Schaden. In seinen drei Läufen vom 11.11.2026 trafen alle Angriffe von vorn
-  während des Status mit 0 (Effektart 06), alle von hinten voll; im zweiten Lauf gingen so zwölf Angriffe in 11 s ins
-  Leere, bis er hinter dem Ritter stand. Der Status lag jeweils gut 20 s. Die Angriffe der Begleiter pariert er nicht.
-- *Im Kampf:* Statt ins Leere zu schlagen, greift RSR einen anderen Gegner an, bis der Status endet oder du auf einer
-  freien Seite stehst; dann ist er wieder Ziel. Du wirst nicht bewegt (seine Vorgabe: nichts, was dich für Schaden aus
-  einer sicheren Position holt); BossMods KI geht mit einem Modul selbst auf die freie Seite.
-- *Ausgenommen:* ein Gegner, der dich im Visier hat. Er dreht sich zu dir, jede Seite, auf die du gehst, ist vorn; der
-  Tank hält ihn so. Und Flächen: Sie treffen ihn weiter, wo sie ohnehin fallen – pariert wird nur dein Treffer auf ihn,
-  die anderen Gegner trifft die Fläche voll.
-- *Offen, mit Preis* (TODO, „Gerichtete Parade: Gegner, der dich im Visier hat, und anderer Gegner außer Reichweite“):
-  Die Ausnahme „hat dich im Visier“ begründet, dass Gehen nichts nützt, nicht dass Schlagen lohnt. Schützt er vorn und
-  hat er dich im Visier, stehst du immer vorn, und jeder Schlag wird pariert, so im zweiten Lauf unter *Warum*. Gerade
-  dann wäre ein anderer angreifbarer Gegner das bessere Ziel. Übernommen ist die Ausnahme aus BossModReborn, wo sie
-  Positionshinweise betrifft (dort keine Hinweise, solange er den Spieler im Visier hat), nicht die Zielwahl. Gegen den
-  Wechsel spräche beim Tank die Feindseligkeit: ob ein parierter Schlag sie hält, belegt keine Quelle. Konstruktion: die
-  Regel auch dann anwenden, wenn er dich im Visier hat, beim Tank erst nach dieser Prüfung. Ebenso offen: ob ein anderer
-  Gegner, der angreifbar, aber außer Reichweite deiner Aktionen steht, „zur Wahl steht“ – dann wirkt RSR beim Nahkämpfer
-  gar nichts statt Schlägen ohne Schaden, die eine Kombo fortsetzen können (ob ein parierter Schlag die Kombo fortsetzt,
-  ist unbelegt).
-- *Optionen und Abwägung im Kampf:* (0) Nullvariante: weiter auf ihn schlagen – im zweiten Lauf vom 11.11.2026 gingen
-  zwölf Angriffe in 11 s ins Leere. (A) Gebaut: kein Ziel, solange du auf einer geschützten Seite stehst und ein anderer
-  Gegner angreifbar ist. (B) Dich auf die freie Seite bewegen: Das holte dich für Schaden aus einer sicheren Position
-  (seine Vorgabe). (C) Ganz aus der Zielwahl nehmen: unter *Ausgeschlossen*. Stärke von (A): Jeder Schlag trifft einen
-  Gegner mit Schaden. Schwäche: Kombo oder DoT auf dem neuen Ziel beginnen neu. Chance: BossMods KI geht mit Modul
-  selbst auf die freie Seite. Bedrohung: die Ausnahme „hat dich im Visier“ (offen unter *Offen, mit Preis*). (0)
-  verschenkt bis rund 20 s Schaden je Status, (B) bricht seine Vorgabe, (C) nimmt dem Beastmaster das Ziel seiner
-  Begleiter. Es überwiegt (A).
-- *Gegenthese 1 – Der Zielwechsel kostet die Kombo oder einen DoT:* Ein Schlag ohne Schaden kostet mehr als ein
-  Kombo-Schritt auf einem anderen Ziel; die Zielwahl nimmt den nächsten nach ihrer Art.
-- *Gegenthese 2 – Die Tötungsregel will ihn zuerst:* Eine Regel „zuerst" („Tötungsregeln: zuerst, gemeinsam, erst danach“) bleibt bestehen,
-  aber ein parierter Schlag bringt seinen Fall nicht näher; mit einem anderen Ziel fällt der Rest der Gruppe früher.
-- *Gegenthese 3 (ausgeliefert, und nichts ändert sich):* Ist er der einzige Gegner, bleibt er Ziel; dann schlägt RSR
-  weiter ins Leere, und nur ein Schritt auf die freie Seite hilft – den macht BossMods KI mit Modul, sonst er selbst.
-  Hat er dich im Visier, bleibt er nach *Ausgenommen* Ziel, auch neben einem anderen Gegner („Offen, mit Preis“).
-- *Ausgeschlossen:* den Gegner ganz aus der Zielwahl nehmen wie Stacheln – der Beastmaster könnte seine Begleiter nicht
-  mehr auf ihn lenken, und deren Angriffe pariert er nicht.
+*Was gilt (A734, A1422):* Trägt ein Gegner „Gerichtete Parade" (Status 680, Directional Parry) und stehst du auf einer
+Seite, die er schützt, verpufft jede deiner Aktionen an ihm ganz. Darum gilt für jede Aktion mit Schaden, bei jedem Job:
+- *Ein anderer Gegner in Reichweite der Aktion* bekommt sie. Flächen zählen den Parierenden nicht als Getroffenen.
+- *Ein anderer Gegner nur in Reichweite des Fernangriffs* (Nahkämpfer und Tanks): Nahkampfaktionen warten, damit der
+  Fernangriff auf ihn geht. Der Mönch hat keinen Fernangriff; bei ihm gilt der nächste Punkt.
+- *Kein anderer Gegner erreichbar:* Er bekommt nur, was nichts kostet: GCDs ohne eigene Abklingzeit und ohne Verbrauch der
+  Jobleiste. Fähigkeiten, GCDs mit Abklingzeit und Leistenverbraucher warten, bis du auf einer freien Seite stehst oder der
+  Status endet. Der Beastmaster ist davon ausgenommen: Seine Befehle führt der Begleiter aus, und dessen Angriffe pariert der
+  Gegner nicht.
+- *Ob er dich im Visier hat, ist gleich.* Es zählt nur die Seite, auf der du stehst.
+- *Er bleibt in der Gegnerliste.* Aktionen ohne Schaden (Herausforderung, Zwischenruf, Reflexion) erreichen ihn weiter, und
+  jede Abwehr zählt ihn und seine Angriffe mit.
+
+*Die Seite:* der Viertelkreis um seine Blickrichtung, in dem du stehst, getrennt an den Diagonalen. Welche Seiten er schützt,
+steht in den unteren Bits des Zusatzwerts: 1 vorn, 2 hinten, 4 links, 8 rechts (BossModReborn e5bdd0b6d,
+`DirectionalParry`, Werkzeugquelle). Am Spiel belegt sind vorn (Knochen-Ritter, Zusatzwert 01, 11.11.2026) und „alles außer
+vorn“ (Hänsel, Gretel und Calcobrina, Zusatzwert 0E, 21.12.2026); welches Flankenbit links ist, belegt nur das Werkzeug.
+
+*Gemessen* an 30 Mitschnitten, drei Gegner, alle Spieler der Gruppe:
+- *Die Diagonale trennt:* 375 von 393 Treffern sagt sie richtig voraus. Von den 18 übrigen fielen sieben mitten im Gegner, wo es
+  keine Richtung gibt, und sechs liegen höchstens 5° neben der Grenze.
+- *Pariert heißt wirkungslos:* 88 von 88 parierten Treffern machten null Schaden. Dia, Dokumori, Sturmbiss, Kaustischer Biss
+  und Eiserne Kiefer legten in neun von neun parierten Fällen keinen Status; unpariert taten sie es in mindestens 95 %.
+  Auch eine Herausforderung wurde pariert, statt zu wirken (ein Fall).
+- *Laufender Schaden über Zeit* geht durch: 68 Ticks unter dem Status, keiner mit null.
+- *Die Kombo läuft weiter:* Parierte Kombo-Schritte trugen denselben Kombo-Eintrag wie unparierte.
+
+*Warum:* Im zweiten Lauf vom 11.11.2026 gingen zwölf Angriffe in 11 s ins Leere, weil RSR auf dem Ritter blieb; der Status lag
+gut 20 s. Schützt der Gegner vorn und hat er dich im Visier, stehst du immer vorn, und jeder Schlag verpufft. Eine Fähigkeit mit
+langer Abklingzeit geht dabei ganz verloren, samt ihrem Debuff: Dokumori fehlt danach zwei Minuten.
+
+*Selbstprüfung:* Treffen zwei deiner Angriffe einen Gegner voll, während er seit mindestens einem GCD als parierend gilt, hält RSR
+seine Annahme für diesen Gegner für widerlegt und behandelt ihn bis zum Ende des Status wie jeden anderen. Ein parierter Treffer
+setzt das zurück. Beides steht in der Protokolldatei. Der Vorlauf von einem GCD nimmt Treffer aus, die noch von der freien Seite
+kamen.
+
+*Optionen und Abwägung im Kampf:*
+- (0) Auf ihm bleiben: verschenkt bis rund 20 s Schaden je Status und dazu jede Fähigkeit in dieser Zeit.
+- (A) Ihn aus der Gegnerliste nehmen: Der Schaden geht auf den anderen, aber Abwehr, Zwischenruf und Herausforderung übersehen
+  ihn. Steht der andere außer Reichweite, wirkt ein Nahkämpfer gar nichts.
+- (B) Gebaut: Jede Aktion mit Schaden fragt selbst. *Stärke:* kein Schlag und keine Abklingzeit ins Leere, die Abwehr bleibt
+  vollständig. *Schwäche:* Auf dem neuen Ziel beginnt Schaden über Zeit neu. *Chance:* BossMods KI geht mit Modul selbst auf die
+  freie Seite, dann gehen die gehaltenen Fähigkeiten sofort. *Bedrohung:* ein vertauschtes Flankenbit; dann verpuffen Schläge wie
+  unter (0), und die Selbstprüfung gibt die andere Flanke frei.
+- (C) Dich auf die freie Seite bewegen: holte dich für Schaden aus einer sicheren Position (seine Vorgabe).
+
+*Gegenthese 1 – Der Tank verliert den Gegner, wenn er einen anderen angreift.* Ein Schlag mit null Schaden wirkt auch sonst nicht,
+und eine Herausforderung wurde ebenso pariert; dass er Feindseligkeit hielte, ist nicht zu erwarten [Schätzung: Sie folgt dem
+Schaden]. Der Vorsprung aus der Zeit davor bleibt. Verliert der Tank den Gegner doch, dreht der sich weg, der Tank steht nicht
+mehr vorn, und „Herausforderung“ holt ihn zurück. *Preis:* diese eine Herausforderung.
+*Gegenthese 2 – Eine Tötungsregel will ihn zuerst.* Ein parierter Schlag bringt seinen Fall nicht näher; mit einem anderen Ziel
+fällt der Rest der Gruppe früher.
+*Gegenthese 3 (ausgeliefert, und nichts ändert sich):* In Kämpfen mit einem einzigen Gegner (Ravana, Varis, Arbuda) wechselt RSR
+kein Ziel. Dort wirkt nur das Halten der Fähigkeiten, und nur für den, der auf der geschützten Seite steht. Mehrere Gegner neben
+einem mit Schutz vorn gibt es im Ersten Brett (Knochen-Ritter), bei Sophias Demiurgen und bei der Garde der Königin.
+*Preis:* Steht der einzige Gegner bis zum Ende seines Status mit der geschützten Seite zu dir, fallen deine Fähigkeiten bis zu
+20 s später. Sie hätten in dieser Zeit nichts bewirkt.
 
 ## Gegner, die keine Fläche treffen darf
 
@@ -2645,7 +2658,7 @@ Wirkung auf den Angriff: RSR hebt es nach 0,14 s wieder auf („Use Unhide“), 
 | Beastmaster ohne Tank und Heiler: weniger Gegner, weniger Schaden (04.11.2026); Maß ist der Schutz des Spielers (05.11.2026) | Im Rudel fällt zuerst der Gegner mit dem größten Vorrang; gewechselt wird nur über der Messunsicherheit | „Zielart ohne Tank und Heiler“ | A525, A526, A541; Sägerschrei 04.11.2026, gerechnet rund 250 LP weniger Schaden | `DefenseTrace.log` „targeting by danger“ |
 | Blaumagier (sein Vorschlag, 04.11.2026) | Allein dieselbe Regel; neben einem Tank oder Heiler, auch in Mimikry, seine Zielart | „Blaumagier (sein Vorschlag, geprüft; A526)“; „Die Rolle eines Gruppenmitglieds: Blaumagier nach Mimikry“ | A526, A559 | `DefenseTrace.log`, Zeile beim Wechsel zwischen „gilt“ und „gilt nicht“ |
 | Sicherheit vor Schaden (CLAUDE.md, „Spielweise“) | Kein Angriff, den ein Rückwurf trifft, solange der Gegner steht; Bannen geht vor Meiden | „Gegner mit Stacheln“ | A571, A588; Daedalus 74659a6 | `DefenseTrace.log`, je gemiedenem Gegner eine Zeile „target: … left alone“ |
-| Nichts, was dich für Schaden aus einer sicheren Position holt (CLAUDE.md, „Spielweise“) | Kein Schlag in eine geschützte Seite, solange ein anderer Gegner angreifbar ist; keine Bewegung | „Gegner, die deine Seite pariert“ | A734; Mitschnitt 11.11.2026 | ACT: Effektart 06 auf Angriffen des Spielers gegen einen Gegner mit Status 680 |
+| Nichts, was dich für Schaden aus einer sicheren Position holt (CLAUDE.md, „Spielweise“) | Kein Schlag in eine geschützte Seite, solange ein anderer Gegner erreichbar ist, und nichts mit Abklingzeit oder Leistenkosten; keine Bewegung | „Gegner, die deine Seite pariert“ | A734, A1422; 30 Mitschnitte, 393 Treffer | ACT: Effektart 06 auf Angriffen des Spielers gegen einen Gegner mit Status 680 |
 | Der Text einer Einstellung bindet (`code.md`); Sicherheit vor Schaden | Keine Fläche trifft einen Gegner mit Stacheln, Stopp-Markierung, ein Ei des Zu oder einen, den eine Tötungsregel zurückhält | „Gegner, die keine Fläche treffen darf“ | A572 | ACT: keine Zeile 22 einer Fläche des Spielers trifft einen Gegner mit dem Status der Stacheln (Zeile 26 ohne Zeile 30), mit einem Zielmarker (Zeile 29), ein Ei des Zu oder einen, den eine Tötungsregel zurückhält |
 | Keine neuen Gegner durch Assise (seine Meldung und sein Ziel, 15.11.2026) | „AoE usage: Off“ sperrt jede Fläche, die Gegner trifft; „Don't pull new enemies with AoE“ lässt keine los, die einen Gegner trifft, der noch nicht kämpft | „Flächen, die Gegner treffen, und Gegner, die noch nicht kämpfen“ | A826, A832, A833 | ACT: keine Zeile 22 einer Fläche des Spielers trifft einen Gegner, der vorher weder ein Mitglied traf noch getroffen wurde (Zeilen 21 und 22); ob „AoE usage“ aus war, zeigt der Mitschnitt nicht |
 | keine eigene; Daedalus a6d3148 und ac7d09c1 | Kein Irdischer Stern zieht ein Rudel, das noch nicht kämpft | „Eine Fläche, die an anderem Ort Schaden macht“; „Ein Gegner, der in den liegenden Stern läuft“ | A1035, A1055 | `DefenseTrace.log` „earthly star set off early“ und „earthly star went off with an enemy not fighting yet in reach“; Vorhersage `earthly-star-no-pull-after-rule` |

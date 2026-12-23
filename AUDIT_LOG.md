@@ -42048,6 +42048,33 @@ dieselben Sekunden kein Ziel hat.
 
 **Prüfgrad:** Code gelesen. Kein Mitschnitt aus einer Feldoperation. Kein Plugin-Code. Konzept 03 fortgeschrieben.
 
+**Frage:** Was tut RSR an einem Gegner mit Gerichteter Parade, der dich im Visier hat, oder wenn der andere Gegner weiter weg steht?
+
+**Gemessen** (30 Mitschnitte, Hänsel, Gretel, Calcobrina, alle Spieler): 393 Treffer; die Diagonale sagt 375 richtig voraus. 88 von 88
+parierten Treffern machten null Schaden, neun von neun parierten Aktionen mit Status legten keinen, eine Herausforderung wurde
+ebenso pariert. 68 Ticks laufenden Schadens gingen durch. Parierte Kombo-Schritte trugen den Kombo-Eintrag weiter.
+
+**Defekte:** (1) Hatte er dich im Visier, schlug RSR weiter in die geschützte Vorderseite, auch neben einem anderen Gegner.
+(2) War er der einzige, gingen auch Fähigkeiten mit langer Abklingzeit ins Leere. (3) Als zurückgestellter Gegner fehlte er in der
+Gegnerliste; Zwischenruf, Herausforderung und die Zählung der Angreifer übersahen ihn. (4) Stand der andere Gegner außer jeder
+Reichweite, wirkte RSR gar nichts.
+
+**Optionen:** (0) nichts. (A) weiter aus der Liste nehmen, auch im Visier: Die Abwehr übersähe den, der dich angreift. (B) Gebaut:
+Er bleibt in der Liste, jede Aktion mit Schaden fragt selbst. (C) dich bewegen: gegen seine Vorgabe.
+
+**Falsifikation:** Kein Defekt? Zwölf Angriffe in 11 s ins Leere (11.11.2026). Option falsch? Der Tank könnte den Gegner verlieren;
+ein Schlag mit null Schaden hielte ihn auch nicht [Schätzung], und „Herausforderung“ holt ihn zurück. Ändert sich nichts? Bei
+einem einzigen Gegner wirkt nur das Halten der Fähigkeiten.
+
+**Preis:** Fähigkeiten fallen bis zu 20 s später, wenn du die ganze Zeit auf der geschützten Seite stehst. Beginnt Schaden über Zeit
+auf dem anderen Ziel neu, kostet das einen GCD.
+
+**Unbelegt:** welches Flankenbit links ist (nur BossModReborn); die Selbstprüfung fängt einen Irrtum nach zwei vollen Treffern ab.
+
+**Prüfgrad:** Mitschnitte, Code, Compile. Im Spiel nicht beobachtet.
+
+*Vorhersage:* Nach „parries the side you stand on“ steht in der Protokolldatei keine Zeile „no longer passed over“.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

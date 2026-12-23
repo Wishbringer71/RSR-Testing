@@ -577,3 +577,4 @@ turn you away from the real one. Now only a cast that ends with the marker count
   protecting yourself go on. If you move by hand, the wait starts one GCD earlier, so you have time to turn.
 - Your own key press handed on to the game can no longer be sent twice when another plugin fails while handling it.
 - Thordan (Unreal): the gaze protection now covers the Dragon's Gaze and the Dragon's Glory, as it already did in Extreme.
+- Directional Parry: an enemy that guards the side you stand on no longer takes your attacks while another enemy is in reach, now also when it is attacking you. With no other enemy, only GCDs without a cooldown or gauge cost go on; everything else waits until you stand on a free side or the parry ends. Interrupts, Provoke and your defences keep counting that enemy.
