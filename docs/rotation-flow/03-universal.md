@@ -631,7 +631,7 @@ Gewölbe, Daedalus v0.1.130, 21.11.2026). Widerlegt für diese: Transfiguration 
 sie sperrt nicht, und die Verwandlungsaktionen der Gewölbe (Konzept 23) gehen weiter. Ein Status ohne Restzeit zählt als
 endlos und sperrt damit (Upstream 7.5.8.11). Dieselbe Erkennung liest die Sperre der eigenen Abwehr im Tankbuster-Plan
 (Konzept 09, „Spielerweite Sperre und Frist“, `PlayerAbilitiesLocked`); dort gilt ein Status ohne Restzeit als jetzt
-endend (*Offen*, TODO, „Sperrstatus ohne Ende: Plan und Rotation lesen ihn verschieden“). Das Statusblatt führt 23
+endend, damit der Plan bereitliegt, wenn er fällt; gedrückt wird unter ihm nichts, weil diese Sperre auch den Plan hält. Das Statusblatt führt 23
 dauerhafte nützliche Status mit `LockActions` (xivapi v2, 26.11.2026), darunter Mounted, Passenger, In Event,
 Preoccupied, Affixed, Restricted Access – unter ihnen nimmt das Spiel ohnehin keine Aktion an. *Gegenthese:* Ein solcher
 Status, unter dem das Spiel doch Aktionen annimmt, hielte RSR an. Für „Unlimited“ (2781), „Earthen Accord“ (778) und

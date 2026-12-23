@@ -41287,6 +41287,14 @@ jedes Kampfs zurück, auch im Rudel, wo es keinen Opener mit Gruppenbuffs gibt.
   berichtigt, die Bedingung steht jetzt in der Rotation.
 - *Prüfgrad:* Code, Wirktexte, Compile, Prüfskripte; kein Mitschnitt als Krieger, im Spiel nicht beobachtet.
 
+Die zwei Lesarten eines Sperrstatus ohne Restzeit sind kein Widerspruch.
+- *Am Code:* `PlayerAbilitiesLocked` übernimmt die Restzeit 0, der Tankbuster-Plan rechnet also mit „endet jetzt“. Gedrückt wird unter dem Status
+  nichts: `ActionUpdater.CanDoAction` fragt `PlayerHasLockActions` vor jedem Druck, auch vor dem des Plans.
+- *Im Kampf:* Beide Lesarten zusammen halten den Druck und haben das Bündel bereit, sobald der Status fällt. „Endlos“ im Plan nähme ihm unter
+  Amnesie ohne Ende und unter einem falsch erkannten Status das Zurückhalten.
+- *Belege in zwölf Spuren:* einmal ein Status ohne Ende (Außer Gefecht, 1284, 09.12.2026), kein Tankbuster dabei.
+- Kein Code geändert; Konzepte 03 und 09 tragen den Grund. *Prüfgrad:* Code gelesen, Spuren durchsucht.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

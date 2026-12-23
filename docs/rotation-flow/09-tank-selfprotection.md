@@ -549,10 +549,13 @@ Glieder bis dahin hineinpassen.
    dieselbe Prüfung wie Upstreams Sperre der Rotation (`LocksActions`: `LockActions` im Blatt oder
    „unable to execute actions“ im englischen Wirktext, Konzept 03, „Status, die die eigenen Aktionen sperren“, A971) –,
    oder Amnesie (Zeilen 5, 1092, 4210, über die Namen des Generators aus der englischen Fassung). Die Restzeit ist die
-   längste dieser Status. Nennt keiner ein Ende, setzt der Plan sie auf jetzt und versucht in jedem Durchlauf neu; die
-   Sperre der Rotation zählt denselben Status als endlos (Konzept 03, „Status, die die eigenen Aktionen sperren“). Ob
-   die beiden Lesarten so getrennt sind, ist unbelegt (*Offen*, TODO,
-   „Sperrstatus ohne Ende: Plan und Rotation lesen ihn verschieden“). Die Erkennung urteilt nicht.
+   längste dieser Status. Nennt keiner ein Ende, setzt der Plan sie auf jetzt; die Sperre der Rotation zählt denselben Status als
+   endlos (Konzept 03, „Status, die die eigenen Aktionen sperren“). Beides gehört zusammen: Den Druck hält die
+   Sperre der Rotation (`ActionUpdater.CanDoAction`), solange der Status liegt, auch den des Plans. Der Plan rechnet nur,
+   was danach geht, und dafür ist „jetzt“ die richtige Annahme: Fällt der Status, liegt das Bündel bereit und geht im selben
+   Durchlauf hinaus. Läse er „endlos“, hätte er unter Amnesie ohne Ende, die nur Fähigkeiten sperrt, und unter einem falsch
+   erkannten Status keinen Plan, und nichts würde für den Tankbuster zurückgehalten. Preis: Hält der Status über das Ende des Wirkens,
+   blieb umsonst zurückgehalten, was ohnehin nicht ging. Die Erkennung urteilt nicht.
 2. *Ablehnung unter Sperre:* wie unter der Animationssperre keine Antwort; Neuversuch im nächsten Durchlauf, für jedes
    Glied und für die Unverwundbarkeit.
 3. *Frist für eine Minderung* (`MitigationDeadline`): Ende des Wirkens weniger der gemessenen Laufzeit von Anfrage bis

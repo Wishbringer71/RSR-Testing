@@ -39,15 +39,6 @@ Liegt der Irdische Stern oder Makrokosmos eines zweiten Heilers, heilt RSR die G
 ist ein Teil überheilt. Ort: Heilflagge der Fläche (`ShouldHealArea`). Nächster Schritt: an den Mitschnitten messen, wie
 oft beides zusammentrifft und wie viel überheilt, dann entscheiden. Konzept 08, „Heilung vor Minderung“.
 
-### Sperrstatus ohne Ende: Plan und Rotation lesen ihn verschieden · N
-
-Ein Status, der jede Aktion sperrt und keine Restzeit nennt, gilt im Tankbuster-Plan als jetzt endend, in der Sperre
-der Rotation als endlos; trifft die erste Lesart zu, versucht der Plan unter einer dauerhaften Sperre in jedem Durchlauf
-neu, trifft sie nicht zu, fällt er unter „Sperre über das Ende des Wirkens hinaus“ und hält nichts zurück.
-Ort: `StatusHelper.PlayerAbilitiesLocked`, Tankbuster-Plan.
-Nächster Schritt: am Code klären, welche Restzeit der Plan liest, und beide Konzepte auf den geltenden Stand bringen.
-Konzept 09, „Spielerweite Sperre und Frist“; Konzept 03, „Status, die die eigenen Aktionen sperren“.
-
 ### Konzept 20, D3: „steht im Code“ lässt die Richtung der Prüfung offen
 
 Die Beschreibung von D3 („Jeder zitierte englische Text ab drei Wörtern steht im Code“) liest sich, als verlange D3
