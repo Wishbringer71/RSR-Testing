@@ -1806,15 +1806,17 @@ samt der Bewertung mit 0 (A366) und der DoT-Speicher (Konzept 08, „Schaden üb
 Welt – gilt als synchron. Ebenso die Tiefen Gewölbe: Ihre `ContentFinderCondition` führt keine Synchronisationsstufe
 (`ClassJobLevelSync` 0 für Palast der Toten, Himmelssäule, Eureka Orthos und Pilgers Pfad, xivapi 06.11.2026), also
 lernt RSR dort, etwa die Tankbuster-Serie von Valfodr aus Pilgers Pfad (Absatz
-„Ein Tankbuster ist der Cast samt seiner Treffer“). Ob die Ausrüstungsstärke, die das Gewölbe selbst führt, die Treffer
-verschiebt, ist nicht gemessen; wenn ja, in beide Richtungen. Wurde eine Aktion nur mit starker gemessen und trifft sie
-später einen Speicherstand mit schwächerer, zeigt RSR einen zu kleinen Wert, und weil er in der laufenden Version auch
-einsparend gilt, ist das die gefährliche Richtung (Abschnitt „Maßstab: wofür ein gelernter Wert gelesen wird“);
-umgekehrt eine Überschätzung, die sichere. Dieselbe Richtung hat außerhalb der Gewölbe eine Ausrüstung unter der
-Gegenstandsstufengrenze des Inhalts; wie groß der Unterschied dort ist, ist unbelegt. *Offen, mit Preis* (TODO,
-„Tiefe Gewölbe: Messung mit starker Ausrüstung einsparend gelesen“): Konstruktion: Messungen aus den Tiefen Gewölben nur
-schützend lesen, einsparend als unbewertet; Preis: Dort lässt weder die Größenregel noch der Tankbuster-Plan Schutz aus,
-jeder gelistete Cast kostet seine Minderung. Nicht abgelegt wird eine Messung in einer Gruppe ohne Beschränkung bei
+„Ein Tankbuster ist der Cast samt seiner Treffer“). Die Ausrüstungsstärke, die das Gewölbe selbst führt, macht dort
+gemessene Werte nicht zu klein für den nächsten Durchgang (A1400): Beim Löschen eines Speicherstands gehen Fortschritt und
+Stufe verloren, die Stärke der Ausrüstung bleibt (Text des Clients, Blatt `Addon`, Zeile 10412, xivapi 23.12.2026). Sie
+steigt also von Durchgang zu Durchgang, und ein früher gemessener Wert ist eher zu groß, die sichere Richtung. Kleiner wird
+sie nur beim Eintausch gegen eine Waffe oder auf einem zweiten Charakter mit derselben Konfiguration. Dort steht ein Wert bis
+zum ersten Einschlag zu klein; die Tabelle hält je Aktion den höchsten Anteil und stimmt danach. Um wie viel, ist nicht
+gemessen. Deshalb gelten Messungen aus den Tiefen Gewölben wie alle anderen. Verworfen: sie nur schützend zu lesen – dann
+kostete dort jeder gelistete Cast eine Minderung, auf jeder Ebene und auf Dauer, gegen einen einzigen zu klein bewerteten
+Einschlag nach einem Eintausch; sie je Besuch neu zu bestätigen – je Aktion und zehn Ebenen eine Minderung mehr für dieselbe
+seltene Lage. Eine Ausrüstung unter der Gegenstandsstufengrenze eines anderen Inhalts verschiebt die Werte in dieselbe
+Richtung; auch das hebt der erste Einschlag an, und die Größe ist unbelegt. Nicht abgelegt wird eine Messung in einer Gruppe ohne Beschränkung bei
 gleicher Stufe: Dort fehlt die Gegenstandsstufengrenze, und jeder Treffer fällt ebenso kleiner aus. Erkannt wird sie an
 der Inhaltssuche (`DataCenter.InUnrestrictedParty`, A466): `ContentsFinderQueueInfo.PoppedContentIsUnrestrictedParty`
 beschreibt den zuletzt aus der Warteschlange gekommenen Inhalt, `PoppedQueueEntry` nennt ihn (`ContentsType.Regular` mit

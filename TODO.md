@@ -568,14 +568,6 @@ Ort: Flächenanzeige, Sperrliste der Projection.
 Nächster Schritt: diese Kegel wie die falschen Ringe in Splatoons Sperrliste eintragen; dann Code.
 Konzept 13, „Flächenanzeige: eine richtige Anzeige je Wirken (Spiel, BossMod, Splatoon, RSR)“.
 
-### Tiefe Gewölbe: Messung mit starker Ausrüstung einsparend gelesen · N
-
-Mit starker Gewölbe-Ausrüstung gemessen, gilt ein Flächen- oder Tankbuster-Wert im nächsten Speicherstand mit schwacher
-Ausrüstung als zu klein; Größenregel und Tankbuster-Plan sparen Schutz, den der Treffer braucht.
-Ort: Lesen der gelernten Werte in den Tiefen Gewölben.
-Nächster Schritt: dort gemessene Werte nur schützend lesen; dann Code.
-Konzept 13, „Die Tankbuster-Tabelle“.
-
 ### Flächentabelle: Serien aus der alten Datei sinken nie · N
 
 Eine Flächenserie, deren Wert aus der alten Datei stammt, behält nach einem abschwächenden Patch für immer ihren alten

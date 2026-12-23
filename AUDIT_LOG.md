@@ -41662,6 +41662,20 @@ unterbrechbare Cast“.
 
 **Prüfgrad:** Compile, Prüfskripte, Auszählung der Mitschnitte. Im Spiel nicht beobachtet.
 
+**Anlass:** TODO „Tiefe Gewölbe: Messung mit starker Ausrüstung einsparend gelesen“.
+
+**Befund:** kein Defekt in der genannten Lage. Der nächste Speicherstand beginnt nicht mit schwacher Ausrüstung: Der
+Löschtext des Clients (`Addon` 10412, englisch, xivapi 23.12.2026) sagt, dass Fortschritt und Stufe zurückgesetzt werden und
+die Stärke der Gewölbe-Ausrüstung bleibt. Die Prämisse des TODO-Punkts war nie belegt.
+
+**Rest:** Eintausch gegen eine Waffe und ein zweiter Charakter senken die Stärke; dort ist ein Wert bis zum ersten Einschlag
+zu klein, danach hält die Tabelle den höheren. Um wie viel, ist unbelegt.
+
+**Entscheidung:** Nullvariante. Verworfen: nur schützend lesen; je Besuch neu bestätigen. Gründe in Konzept 13, „Ohne
+Stufensynchronisation: nicht abgelegt“.
+
+**Prüfgrad:** Text des Clients über xivapi, Lesen des Codes. Kein Plugin-Code geändert.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
