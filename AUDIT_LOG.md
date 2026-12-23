@@ -41038,6 +41038,20 @@ in keiner Sprache eingepflegt.
 - *Prüfmittel:* `check_setting_names.py` wies einen mit drei Punkten abgekürzten Einstellungsnamen am Ende ab, weil es
   Schlusspunkte vor der Suche nach der Auslassung entfernte; berichtigt, mit Fall und Gegenfall im Selbsttest.
 
+„Lock movement while casting" verspricht, dich nie in Gefahr zu halten, gab aber nur bei einer Fläche an deinem Ort, einem
+ausweichbaren Zauber und den gelisteten Markern frei.
+- *Befund:* 27 Mitschnitte, 687 Kopfmarker auf ihm: 538 in keiner Liste, die Verteilliste traf drei. Von den 562 mit Treffer
+  binnen 25 s kam er bei 236 später als 5,2 s, also nach der Zeit, die RSR einen Marker führt.
+- *Behoben:* Die Sperre gibt frei bei jedem Kopfmarker auf dir bis zum nächsten Treffer (automatische Angriffe
+  ausgenommen), bei einem Marker auf einem anderen Mitglied außer dem eines Tankbusters, und bei einem schädlichen Zustand
+  auf dir, der vor dem Zauberende abläuft (`DataCenter.MechanicNeedsFeet`). Die Annahme im TODO, Sammelmarker
+  gäben nicht frei, stimmte nicht: die gelisteten taten es schon.
+- *Preis:* Wer sich von der Sperre für jeden Zauber anhalten lässt, läuft bei einem Marker weiter und wirkt dann nicht.
+- *Rest:* Ein Stellungswechsel ohne Zeichen des Spiels bleibt unerkannt; dort hilft die Löse-Taste.
+- *Prüfgrad:* Messung an Mitschnitten, Compile, Prüfskripte; im Spiel nicht beobachtet, die Option ist bei ihm aus.
+- *Vorhersage:* Mit eingeschalteter Option steht in `DefenseTrace.log` vor einem Verteilen eine Freigabezeile mit „a marker
+  stands on you“; bleibt sie bei einem Marker auf dir während eines eigenen Zaubers aus, ist die Regel widerlegt.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

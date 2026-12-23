@@ -218,10 +218,11 @@ public static partial class Watcher
 	// second: it never reaches the party. Read as untargetable combatants only, the parts and helpers of other
 	// kinds went unread everywhere below (trace of 18.10.2026, A327); without the helper kind, the helpers of trials
 	// and raids still did (A334).
-	// A818: whether an enemy's packet dealt damage to the player - the fight's proof that he is attacked, not only held.
+	// A818: whether an enemy's packet dealt damage to the player - the fight's proof that he is attacked, not only held. And
+	// the hit a marker on him announced, for the movement lock (A1338).
 	private static void NoteHitOnPlayer(ActionEffectSet set, IBattleChara player)
 	{
-		if (DataCenter.EnemyHitPlayerThisFight || !DataCenter.InCombat || !IsHostileSource(set))
+		if (!DataCenter.InCombat || !IsHostileSource(set))
 		{
 			return;
 		}
@@ -231,6 +232,11 @@ public static partial class Watcher
 			if (effect.TargetID == player.GameObjectId && TryGetDamageEntry(effect, out _))
 			{
 				DataCenter.EnemyHitPlayerThisFight = true;
+				if (set.Action?.GetActionCate() != ActionCate.Autoattack)
+				{
+					DataCenter.NoteOwnMarkerHit();
+				}
+
 				return;
 			}
 		}

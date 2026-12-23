@@ -62,10 +62,11 @@ internal static class MovementLock
 
 	/// <summary>
 	/// The player's spot is in danger: BossMod forbids it, or RSR sees a hit only a step avoids landing within
-	/// <paramref name="window"/> seconds (<see cref="RaiseProtection.FirstDodgeableWithin"/>).
+	/// <paramref name="window"/> seconds (<see cref="RaiseProtection.FirstDodgeableWithin"/>), or the game shows a mechanic
+	/// that may need his feet (<see cref="DataCenter.MechanicNeedsFeet"/>).
 	/// </summary>
 	internal static bool SpotInDanger(float window)
-		=> !BossModSpotSafe() || RaiseProtection.FirstDodgeableWithin(window) is not null;
+		=> Danger(window, out _);
 
 	/// <summary>
 	/// The earliest enemy cast landing within <paramref name="window"/> seconds that certainly reaches the player and that a
@@ -303,8 +304,7 @@ internal static class MovementLock
 			return true;
 		}
 
-		reason = string.Empty;
-		return false;
+		return DataCenter.MechanicNeedsFeet(window, out reason);
 	}
 
 	// Seconds the AI needs to its destination at the speed it reads; zero when either is unknown.

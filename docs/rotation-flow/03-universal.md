@@ -5037,7 +5037,11 @@ party member in danger before an announced hit and no other party mitigation is 
   dein Ort in Gefahr ist: BossMod legt eine Fläche darauf, oder RSR sieht einen Treffer, dem nur ein Schritt entgeht,
   vor dem Ende des Zaubers (`RaiseProtection.FirstDodgeableWithin`). RSR liest dafür jeden wirkenden Gegner,
   unanvisierbare Helfer und ungelistete Casts eingeschlossen (`DataCenter.CastingEnemies`, Konzept 13,
-  „Was nur ein Schritt vermeidet“, A750). Vor einem Zauber ebenso; gehst du dann in der Gefahr, beginnt RSR keinen
+  „Was nur ein Schritt vermeidet“, A750). Dazu drei Zeichen, dass eine Mechanik deine Füße braucht, auch ohne Fläche an
+  deinem Ort (`DataCenter.MechanicNeedsFeet`, A1338): ein Kopfmarker auf dir, gleich welcher, von seinem Erscheinen bis
+  zum nächsten Treffer, den du danach nimmst (automatische Angriffe zählen nicht), längstens bis zum Kampfende; ein
+  Kopfmarker auf einem anderen Mitglied, solange RSR ihn führt, ausgenommen ein Tankbustermarker; ein schädlicher
+  Zustand auf dir, der vor dem Ende des Zaubers abläuft. Vor einem Zauber ebenso; gehst du dann in der Gefahr, beginnt RSR keinen
   Zauber (`ActionBasicInfo.CastStartBlockedNow`, `NeedsCasting`), stehst du, wirkt RSR.
 - *Kanäle* (alle acht angehakt ab Werk; Waffengang, Numinosum, Tanzimprovisation, Flammenwerfer, Meditieren, Phantom
   Flurry, Apokalypsis, Chelonian Gate): Die Sperre hält gegen das Nachrücken der KI. Eine weitere Aktion beendet den
@@ -5309,21 +5313,35 @@ auf unsicherem Boden.
 - *Was die Option selbst bleibt:* „Lock movement while casting" an heißt auch, dass RSR einen Spieler, der mit der Hand
   geht, für einen Zauber anhält. Ob er das will, ist seine Spielweise: Sein absichtlicher Schritt und der Schritt, den die
   Sperre verhindern soll, sind dieselbe Eingabe, keine Konstruktion trennt sie. Deshalb bleibt sie eine Option, ab Werk
-  aus wie bei Upstream. An der Sicherheit kostet sie zweierlei. Bei Mechaniken, die weder BossMod noch RSR als Gefahr an
-  deinem Ort erkennen – Sammeln, Verteilen, ein Stellungswechsel ohne Fläche unter dir –, hält sie dich bis zum
-  Gleitfenster, beim Wiederbeleben bis zu 7,5 s, wenn du nicht die Löse-Taste drückst; allein und ohne Modul bleibt nur
-  BossMods Zeichen. Und sie hält den Paladin unter den Bedingungen von „Waffengang hält in Gefahr“ in einer Fläche. Der
-  Optionstext („It never holds you in danger“) verspricht für die erste Lage mehr, als sie hält. *Offen, mit Preis*
-  (TODO, „Bewegungssperre: Gefahr, die weder BossMod noch RSR am eigenen Ort erkennt“): Konstruktion – weil der
-  Optionstext bindet, eine Erkennung solcher Mechaniken (etwa Kopfmarker für Sammeln und Verteilen), wo das Spiel sie
-  liefert. Preis bis dahin: Wer dem Text vertraut, steht bei einem Verteilen ohne Fläche unter sich bis zum Gleitfenster.
+  aus wie bei Upstream. An der Sicherheit kostet sie den Paladin unter den Bedingungen von „Waffengang hält in Gefahr“:
+  Er bleibt in einer Fläche. Eine Mechanik, die das Spiel mit keinem Zeichen ankündigt, das RSR lesen kann – kein Marker,
+  kein Zauber, kein Zustand, keine Fläche von BossMod, etwa ein Stellungswechsel, den nur die Kampfkenntnis verlangt –,
+  erkennt sie nicht; dort bleibt die Löse-Taste.
+- *Warum jeder Marker, nicht nur ein gelisteter (A1338):* Gemessen in 27 Mitschnitten: Von 687 Kopfmarkern auf ihm
+  stehen 538 in keiner Liste, und die Liste fürs Verteilen traf drei. Ob ein Marker Sammeln, Verteilen oder Wegtragen
+  meint, braucht die Sperre nicht zu wissen: Jeder verlangt einen Platz, und die Freigabe zwingt niemanden zum Gehen.
+  *Warum bis zum Treffer, nicht fünf Sekunden:* 562 der 687 hatten binnen 25 s einen Treffer, davon 326 bis 5,2 s nach dem
+  Marker, 132 zwischen 5,2 und 10 s und 104 später; RSR führt einen Marker auf einem Spieler sonst fünf Sekunden, und
+  die Sperre hielte ihn in 236 Fällen kurz vor dem Treffer wieder fest. Bleibt der Treffer aus, ist die Sperre bis zum
+  nächsten offen.
+  *Optionen:* (0) nichts – der Optionstext trügt bei fast jedem Verteilen. (1) die Listen ergänzen – je Inhalt gepflegt,
+  und jeder neue Kampf beginnt ohne Eintrag. (2) jedes Zeichen des Spiels – gewählt. (3) die Sperre ganz aufheben,
+  solange BossMod kein Modul hat – nähme ihr den Zweck in jedem Rudel.
+  *Preis:* Wer mit gedrückter Bewegungstaste spielt und sich von der Sperre für jeden Zauber anhalten lässt, läuft
+  während der Freigabe weiter, und RSR beginnt dann keinen Zauber. Das trifft auch Marker anderer, die ihn nichts
+  angehen; ein Tankbustermarker auf einem anderen zählt deshalb nicht. Der Schaden eines Zaubers wiegt weniger als ein
+  Verteilen, in dem er steht (seine Vorgabe vom 18.11.2026).
+  *Gegenthesen:* (a) kein Defekt, Marker führt RSR schon: nur Sammelmarker aus zwei Listen und drei Verteilmarker,
+  gemessen 68 der 687. (b) Option falsch, die Sperre ist mit so vielen Zeichen nie zu: Zwischen den Markern hält sie wie
+  vorher; Rudel und die meiste Zeit eines Bosskampfs tragen keinen. (c) ausgeliefert, und nichts ändert sich: Er spielt
+  ohne die Option (Konfiguration vom 16.12.2026); bei ihm ändert sich nichts, solange er sie nicht einschaltet.
 
 **Abwägung der gewählten Bauart im Kampf (SWOT):**
 - *Stärke:* Ein Zauber oder Kanal bricht nicht mehr am Nachrücken der KI (Fall 3: Waffengang bleibt für den Raidwide);
   bei jedem Zeichen von Gefahr am eigenen Ort gibt die Sperre im Zauber frei, und das Gleitfenster bleibt nutzbar (Fälle
   1 und 2); vor einem sicheren Zeichen beginnt RSR keinen Zauber, sondern wirkt sofort (Fall 4).
-- *Schwäche:* Eine Gefahr, die weder BossMod noch RSR am eigenen Ort erkennt – Sammeln, Verteilen, ein Stellungswechsel
-  ohne Fläche –, hält ihn bis zum Gleitfenster, beim Wiederbeleben bis zu 7,5 s, wenn er nicht die Löse-Taste drückt;
+- *Schwäche:* Ein Stellungswechsel, den kein Zeichen des Spiels ankündigt, hält ihn bis zum Gleitfenster, beim
+  Wiederbeleben bis zu 7,5 s, wenn er nicht die Löse-Taste drückt;
   ein Kanal ohne BossMods Bewegungsmodul verliert die Zeit bis zur Fläche; der Paladin bleibt unter den Bedingungen von
   „Waffengang hält in Gefahr“ in einer Fläche.
 - *Chance:* Mit BossMods Bewegungsmodul kennt die Sperre BossMods Spielraum auf dem echten Weg und hält einen Kanal
@@ -5378,7 +5396,7 @@ stehen blieb, widerlegt sie nicht, weil die Freigabe niemanden zum Gehen zwingt.
 
 | Vorgabe | Kriterium | Konzeptstelle | Beleg | Messweg |
 |---|---|---|---|---|
-| Sicherheit der Gruppe vor Schaden (CLAUDE.md, „Spielweise“); Optionstext „It never holds you in danger“ (bindet) | Die Sperre hält nie, solange BossMod eine Fläche auf deinen Ort legt oder RSR einen Treffer, dem nur ein Schritt entgeht, vor dem Zauberende sieht; die Löse-Taste gibt sie immer frei | „Bewegungssperre beim Wirken und die KI von BossMod“, *Zauber* | A649 bis A652 | Spurzeile je Freigabe (*Spurzeilen*) |
+| Sicherheit der Gruppe vor Schaden (CLAUDE.md, „Spielweise“); Optionstext „It never holds you in danger“ (bindet) | Die Sperre hält nie, solange BossMod eine Fläche auf deinen Ort legt oder RSR einen Treffer, dem nur ein Schritt entgeht, vor dem Zauberende sieht oder ein Marker oder ein ablaufender Zustand eine Mechanik ansagt; die Löse-Taste gibt sie immer frei | „Bewegungssperre beim Wirken und die KI von BossMod“, *Zauber* | A649 bis A652, A1338 | Spurzeile je Freigabe (*Spurzeilen*) |
 | dieselbe | Ein Kanal hält gegen die KI nur, bis Gehen nötig wird; Waffengang hält in Gefahr nur unter seinen Bedingungen | *Kanäle* | A649 bis A652 | Spurzeile je Freigabe |
 | dieselbe | Kein Kanal aus der Liste beginnt, wenn ein Schritt ihn beendete, bevor er etwas trägt | *Kanalbeginn* | A649 bis A652 | Spurzeile je Episode, ob die Figur ging, während die Sperre hielt |
 | Seine Vorgabe vom 18.11.2026 („da ist sicherheit wichtiger als dmg“) | Ohne Bewegungssperre beginnt kein Zauber, der nach „Landung minus dein Vorlauf“ endet (ausgenommen eine Fähigkeit, deren Wirkzeit zwischen zwei GCDs passt: ihr Abbruch kostet keinen GCD); nach einem gebrochenen Zauber keiner, bevor du dein Maß gestanden hast | „Zauberbeginn vor dem eigenen Gehen: gelernter Vorlauf und Pause“ | A880, A883, A989 | „cast broken by moving“, „move forecast“; *Vorhersage* dort |

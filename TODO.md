@@ -154,12 +154,6 @@ Ort: Tank-Rotationen in PvP, Full Swing.
 Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
 Konzept 25, „PvP: Wechselwirkungen und Synergien“.
 
-### Bewegungssperre: Gefahr, die weder BossMod noch RSR am eigenen Ort erkennt · N
-
-Bei Sammeln, Verteilen oder einem Stellungswechsel ohne Fläche unter ihm hält die Sperre ihn bis zum Gleitfenster,
-obwohl der bindende Optionstext sagt, sie halte nie in Gefahr. Nächster Schritt: Loop zur Erkennung solcher Mechaniken.
-Konzept 03, „Bewegungssperre beim Wirken und die KI von BossMod“.
-
 ### Zauberbeginn vor dem eigenen Gehen: mit Bewegungssperre und Schwelle über dem Median · N
 
 Mit eingeschalteter Bewegungssperre greifen Vorlauf und Pause nicht, und ein Zauber bricht in Gefahr wie ohne Regel;
