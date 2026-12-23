@@ -3965,6 +3965,16 @@
    "status": "exception",
    "loop": "A1324",
    "reason": "Living Dead's effect text (action 3638): \"Walking Dead Duration: 10s\". Before the status is up the game reports no length for it."
+  },
+  {
+   "file": "RotationSolver/Rotations/Healer/Scholar/SCH_Reborn.HealTarget.cs",
+   "code": "private const float ExcogitationHealsAtOnce = 0.5f;",
+   "values": [
+    "0.5"
+   ],
+   "status": "exception",
+   "loop": "A1329",
+   "reason": "Excogitation's effect text: restoring HP when member's HP falls to 50% or below (ActionTransient 7434)"
   }
  ]
 }

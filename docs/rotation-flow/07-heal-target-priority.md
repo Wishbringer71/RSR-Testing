@@ -277,13 +277,15 @@ Heilung eine Barriere (Wirktexte).
   günstigere nichts, und es gilt das Verhalten ohne die Regel. (b) gibt die günstigere auch aus, wo sie nicht reicht,
   und schiebt die teure um eine Ausführungssperre hinter einen Treffer, der gleich landet (wie beim Weißmagier
   verworfen). (c) gibt die teure Heilung jedem unter ihrer Schwelle, ohne nach Gefahr zu fragen.
-- *Wo:* Unter Recitation heilt Weise Voraussicht ohne Ätherfluss mit sicherem kritischem Treffer; Revitalisierung kostet
-  weiter einen Ätherfluss und heilt wie sonst. Die Regel gilt dort unverändert und wählt Revitalisierung, obwohl sie
-  dann die teurere ist: Sie kostet einen Ätherfluss, den die laufende Raffinesse gespart hätte, und Raffinesse kann
-  ungenutzt verfallen (90 s Abklingzeit); dafür bleibt Weise Voraussicht 45 s für den nächsten Tankbuster.
-  *Offen, mit Preis* (TODO, „Gelehrter: Revitalisierung statt Weise Voraussicht unter laufender Raffinesse“):
-  Konstruktion: Unter laufender Raffinesse zählt Weise Voraussicht als die günstigere, wenn Raffinesse sonst verfiele,
-  bevor ein anderer Empfänger (Adloquium, Indomitability) sie nutzt; Preis: Weise Voraussicht fehlt dann 45 s. Welche
+- *Wo:* Unter laufender Raffinesse ist Weise Voraussicht die günstigere (A1329): Sie kostet dann keinen Ätherfluss und
+  heilt sicher kritisch, Revitalisierung kostet weiter einen und heilt wie sonst. Sie geht dann auch, wo Revitalisierung
+  das Fehlende deckt, unter zwei Bedingungen. Das Ziel steht auf der Hälfte seiner Gesundheit oder darunter: Nur dort
+  heilt sie sofort (Wirktext 7434: heilt, wenn die Gesundheit auf 50 % oder darunter fällt; dass sie auf ein Ziel, das schon darunter steht,
+  sofort auslöst, folgt aus dem Text und ist nicht gemessen), darüber heilt Revitalisierung vor dem Treffer und Weise
+  Voraussicht erst danach. Und Raffinesse ist nicht für Indomitability oder die Schildverteilung vor einem Raidwide
+  gedrückt. Weise Voraussicht fehlt danach 45 s; ohne die Regel fehlte sie meist ebenso, weil sie in der letzten
+  Gelegenheit vor dem Ende von Raffinesse auf den Tank geht (Konzept 01, „Recitation fällt in der letzten Gelegenheit
+  auf den Tank“), und der Ätherfluss dazu. Welche
   Ladung und welcher Auslöser die Regel fragen: „Gilt für jeden Heiler, nicht nur den Weißmagier“. Beim Astrologen lässt
   der GCD-Pfad die Heil-GCDs aus, wenn Essenzielle Würde oder an ihrer Stelle Kongruenz geht.
 - *Falsifikation.* Kein Defekt? Ohne Deckung ging Taurochole für einen Treffer, den Druochole abfing, und fehlte beim

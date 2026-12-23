@@ -79,14 +79,6 @@ den drei Konstruktionen, dann Code. Konzept 03, „Gegner mit Stacheln“.
 dazu Karte des Astrologen, Gruppe aus zwei und „Burst automatically“ aus unbeschrieben. Ort: `MCH_Reborn`,
 `DamageWindowOpen`. Nächster Schritt: die 253 Einsätze vom 09.12.2026 ohne die Lieder nachzählen (Ausgangswert der Vorhersage), Lademodell mit Überhitzung, Loop zur Konstruktion, dann Code. Konzept 01, „MCH“, „Ladungen für das Fenster der Gruppe und den Trank“.
 
-### Gelehrter: Revitalisierung statt Weise Voraussicht unter laufender Raffinesse · N
-
-Steht Raffinesse schon, wählt die Regel der günstigeren Sofortheilung Revitalisierung: Sie kostet einen Ätherfluss, den
-die freie, sicher kritische Weise Voraussicht nicht gekostet hätte, und Raffinesse kann ungenutzt verfallen (90 s
-Abklingzeit). Ort: `ChooseLastResort` mit `CheaperHealCover`, Gelehrter. Nächster Schritt: Loop zur Konstruktion
-(Weise Voraussicht als die günstigere, wenn Raffinesse sonst verfiele), dann Code. Konzept 07, „Die günstigere
-Sofortheilung je Heiler“.
-
 ### Heilung vor Minderung: Minderung ohne Bedingung, dass die Heilung nicht reicht · N
 
 Minderungen fallen auch, wo die Heilung den Fall aufgehalten hätte, und fehlen danach der Streckung; seine Vorgabe

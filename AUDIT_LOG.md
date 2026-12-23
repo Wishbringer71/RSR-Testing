@@ -40882,6 +40882,20 @@ in keiner Sprache eingepflegt.
 - *Vorhersage:* Spurzeile „Elder … - you stand in the critical class and no other stone is left“ in einem Lauf allein
   in der Himmelssäule ab Stockwerk 31; sie fehlt, solange ein anderer Stein liegt oder Raising wirkt.
 
+### A1329 · Gelehrter: Unter Raffinesse geht Weise Voraussicht statt Revitalisierung (23.12.2026)
+
+- *Anlass:* TODO. Deckte Revitalisierung das Fehlende, ging sie auch unter laufender Raffinesse: ein Ätherfluss für eine
+  Heilung, die Weise Voraussicht umsonst und sicher kritisch gab.
+- *Beleg:* Wirktexte (Spielblatt ActionTransient 7434, 189, 16542, gelesen 23.12.2026): Potenz 800 gegen 600; Raffinesse
+  wirkt nur auf Adloquium, Concitation, Indomitability und Excogitation. Verfallen wäre Raffinesse nicht, wie das TODO
+  annahm: In der letzten Gelegenheit geht Weise Voraussicht ohnehin auf den Tank. Verloren war der Ätherfluss.
+- *Behebung:* Unter Raffinesse, auf einem Ziel bei höchstens 50 %, geht Weise Voraussicht; nicht, wenn Raffinesse für
+  Indomitability oder die Schildverteilung vor einem Raidwide steht (`RecitationMakesExcogitationCheaper`).
+- *Verworfen:* ohne die 50-%-Bedingung – darüber heilt Weise Voraussicht erst nach dem Treffer, den das Mitglied nicht
+  übersteht.
+- *Gegenthese:* Sie fehlt danach 45 s dem nächsten Tankbuster. Ohne die Regel fehlte sie meist ebenso.
+- *Prüfgrad:* Compile, Prüfskripte; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

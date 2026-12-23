@@ -81,6 +81,8 @@ status ended, often too late for Esuna to land. It now stops waiting two GCDs be
 **"Withhold healing under Living Dead" now checks that the dark knight can survive it.** Healing is held back only while an enemy
 is in his reach, he can act, no downtime is announced and a healer stands ready. Otherwise he is healed normally. In three
 recorded cases his own attacks brought most of the healing Walking Dead asks for.
+- Scholar: with Recitation up, Excogitation now heals a member at half HP or below instead of Lustrate - free and a sure
+  critical, where Lustrate spent an Aetherflow.
 
 ## White Mage
 
