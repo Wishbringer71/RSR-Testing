@@ -332,6 +332,7 @@ public partial struct ActionTargetInfo
 		}
 
 		List<IBattleChara> tiedAnchors = [.. GetMostCanTargetObjects(canTargets, canAffects, aoeCount)];
+		_ = tiedAnchors.RemoveAll(static t => !ObjectHelper.TrySnapToGround(t.Position, out _, below: HostileGroundDepth));
 		if (tiedAnchors.Count == 0)
 		{
 			return null;
@@ -357,7 +358,8 @@ public partial struct ActionTargetInfo
 		{
 			affectedTargetsArray[i] = affectedTargets[i];
 		}
-		return new TargetResult(target, affectedTargetsArray, target.Position);
+		_ = ObjectHelper.TrySnapToGround(target.Position, out var targetGround, below: HostileGroundDepth);
+		return new TargetResult(target, affectedTargetsArray, targetGround);
 	}
 
 	private readonly TargetResult? FindTargetAreaMove(float range, TargetType targetOverride)
@@ -662,6 +664,7 @@ public partial struct ActionTargetInfo
 	}
 
 	private const float GroundRangeMargin = 0.5f;
+	private const float HostileGroundDepth = 10f;
 
 	// TODO: maybe make this a config 
 	private const long GroundRejectedFallbackMs = 5000;
@@ -676,7 +679,7 @@ public partial struct ActionTargetInfo
 		if (range == 0 || Service.Config.UseGroundBeneficialAbilityOnlySelf
 			|| DataCenter.WasActionRejectedRecently(action.Info.ID, GroundRejectedFallbackMs))
 		{
-			return new TargetResult(player, [.. GetAffectsVector(player.Position, canAffects)], player.Position);
+			return PlaceOnSelf(canAffects, player);
 		}
 
 		if (Service.Config.UseTargetTankForGroundHeal && FindTargetAreaTank(range, canAffects, player) is { } tankResult)
@@ -813,7 +816,14 @@ public partial struct ActionTargetInfo
 			}
 		}
 
-		return new TargetResult(player, [.. GetAffectsVector(player.Position, canAffects)], player.Position);
+		return PlaceOnSelf(canAffects, player);
+	}
+
+	private readonly TargetResult? PlaceOnSelf(IEnumerable<IBattleChara> canAffects, IPlayerCharacter player)
+	{
+		return ObjectHelper.TrySnapToGround(player.Position, out var ground)
+			? new TargetResult(player, [.. GetAffectsVector(ground, canAffects)], ground)
+			: null;
 	}
 
 	private readonly TargetResult? FindTargetAreaTank(float range, IEnumerable<IBattleChara> canAffects, IPlayerCharacter player)
@@ -925,8 +935,8 @@ public partial struct ActionTargetInfo
 			desired = playerPos + ((desired - playerPos) * scale);
 		}
 
-		position = ObjectHelper.SnapToGround(desired);
-		return float.IsFinite(position.X) && float.IsFinite(position.Y) && float.IsFinite(position.Z)
+		return ObjectHelper.TrySnapToGround(desired, out position)
+			&& float.IsFinite(position.X) && float.IsFinite(position.Y) && float.IsFinite(position.Z)
 			&& MathF.Abs(position.Y - playerPos.Y) <= range
 			&& ObjectHelper.CanSeePosition(position);
 	}
