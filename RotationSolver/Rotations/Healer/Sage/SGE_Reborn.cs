@@ -419,7 +419,7 @@ public sealed partial class SGE_Reborn : SageRotation
 		{
 			if (!TaurocholeNeedsThreat)
 			{
-				return true;
+				return KrasisAhead(TaurocholePvE, ref act);
 			}
 
 			// Concept 07, "Die günstigere Sofortheilung je Heiler" (A1045): Druochole in its place where it covers.
@@ -428,7 +428,7 @@ public sealed partial class SGE_Reborn : SageRotation
 				case LastResortChoice.LastResort:
 					return true;
 				case LastResortChoice.Cheaper when DruocholePvE.CanUse(out act):
-					return true;
+					return KrasisAhead(DruocholePvE, ref act);
 			}
 
 			taurocholeHeld = true;
@@ -439,7 +439,7 @@ public sealed partial class SGE_Reborn : SageRotation
 		// the smaller heals (A405).
 		if ((!TaurocholePvE.EnoughLevel || TaurocholePvE.Cooldown.IsCoolingDown || taurocholeHeld) && DruocholePvE.CanUse(out act))
 		{
-			return true;
+			return KrasisAhead(DruocholePvE, ref act);
 		}
 
 		foreach (var member in PartyMembers)

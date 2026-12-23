@@ -1810,5 +1810,7 @@
   "[Utility] No raises during burst combos": "[補助] バーストのコンボ中は蘇生しない",
   "[Utility] Vercure out of combat for Dualcast": "[補助] 連続魔のために戦闘外でヴァルケアルを使う",
   "[Utility] Ward Mode (right-click for the macro)": "[補助] ワードモード（右クリックでマクロ）",
-  "{0}'s target": "{0}のターゲット"
+  "{0}'s target": "{0}のターゲット",
+  "Spread a critical Adloquium before a predicted raidwide": "予測された全体攻撃の前にクリティカルの鼓舞激励の策を展開する",
+  "In a fight: when a BossMod module predicts a raidwide early enough, Deployment Tactics spreads a critical Adloquium: about twice the barrier of Concitation.\nOff: Concitation covers it; Recitation and Deployment Tactics stay with you.": "戦闘中：BossModモジュールが全体攻撃を十分早く予測したとき、展開戦術でクリティカルの鼓舞激励の策を展開します。意気軒昂の策の約2倍のバリアです。\nオフ：意気軒昂の策で対応し、秘策と展開戦術は自分用に残します。"
 }

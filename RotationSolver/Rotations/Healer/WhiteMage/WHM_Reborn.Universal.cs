@@ -10,6 +10,11 @@ public sealed partial class WHM_Reborn : WhiteMageRotation
 		(HasSwift || IsLastAction(ActionID.SwiftcastPvE)) && SwiftLogic && MergedStatus.HasFlag(AutoStatus.Raise)
 		&& RunningSwiftGoesToRaise;
 
+	/// <summary>The target falls before Presence of Mind is back, so no window comes that Afflatus Misery could wait for
+	/// (concept 01, "Afflatus Misery am Ende eines Kampfs", A1298). False while no time to kill is measured.</summary>
+	private bool NoBurstWindowLeft =>
+		HostileTarget is { } target && target.GetTTK() < PresenceOfMindPvE.Cooldown.RecastTimeRemainOneCharge;
+
 	[RotationDesc(ActionID.AetherialShiftPvE)]
 	protected override bool MoveForwardAbility(IAction nextGCD, out IAction? act)
 	{

@@ -80,7 +80,7 @@ CHEAPER_JOBS = (
         ('Taurochole chosen against Druochole',
          re.compile(r'switch\s*\(\s*ChooseLastResort\(TaurocholePvE,\s*TaurocholePvE\.Target\.Target,\s*DruocholePvE,\s*false\)')),
         ('Druochole going in its place',
-         re.compile(r'case\s+LastResortChoice\.Cheaper\s+when\s+DruocholePvE\.CanUse\(out act\)\s*:\s*return\s+true;')),
+         re.compile(r'case\s+LastResortChoice\.Cheaper\s+when\s+DruocholePvE\.CanUse\(out act\)\s*:\s*return\s+(?:true|KrasisAhead\(DruocholePvE, ref act\));')),
         ('Taurochole going uncovered', LAST_GOES))),
     ('Astrologian', Path('RotationSolver/Rotations/Healer/Astrologian/AST_Reborn.cs'), (
         ('the last charge chosen against Celestial Intersection',
@@ -721,7 +721,7 @@ def self_test():
                 case LastResortChoice.LastResort:
                     return true;
                 case LastResortChoice.Cheaper when DruocholePvE.CanUse(out act):
-                    return true;
+                    return KrasisAhead(DruocholePvE, ref act);
             }''',
         'Astrologian': '''
             switch (ChooseLastResort(EssentialDignityPvE, EssentialDignityPvE.Target.Target, CelestialIntersectionPvE, true))
@@ -742,6 +742,8 @@ def self_test():
                     ('Recitation only for an uncovered', '== LastResortChoice.LastResort))', '!= LastResortChoice.None))')),
         'Sage': (('Taurochole chosen against Druochole', 'DruocholePvE, false))', 'KardiaPvE, false))'),
                  ('Druochole going in its place', 'when DruocholePvE.CanUse(out act):', 'when false:'),
+                 ('Druochole going in its place', 'KrasisAhead(DruocholePvE, ref act)', 'KrasisAhead(TaurocholePvE, ref act)'),
+                 ('Druochole going in its place', 'KrasisAhead(DruocholePvE, ref act)', 'false'),
                  ('Taurochole going uncovered', 'case LastResortChoice.LastResort:\n                    return true;', '')),
         'Astrologian': (('the last charge chosen against Celestial Intersection', 'Target.Target, CelestialIntersectionPvE, true))\n',
                          'Target.Target, BeneficPvE, true))\n'),
@@ -749,6 +751,9 @@ def self_test():
                         ('the last charge going uncovered', 'case LastResortChoice.LastResort:\n                    return true;', ''),
                         ('the GCD heals held for either', '!= LastResortChoice.None', '== LastResortChoice.LastResort')),
     }
+    plain = good_jobs['Sage'].replace('KrasisAhead(DruocholePvE, ref act)', 'true')
+    if check_cheaper_job('Sage', dict((j, p) for j, _, p in CHEAPER_JOBS)['Sage'], plain):
+        raise AssertionError('Druochole returned without Krasis ahead of it was rejected')
     for job, path, parts in CHEAPER_JOBS:
         good = good_jobs[job]
         if check_cheaper_job(job, parts, good):

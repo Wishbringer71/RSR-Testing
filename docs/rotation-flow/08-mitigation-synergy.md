@@ -2373,7 +2373,7 @@ mit dem nächsten GCD und blicken deshalb wie eine GCD-Heilung voraus, bei der S
 | Aktion | Wirktext (Job-Guide) | Womit die Heilung landet |
 |---|---|---|
 | Synastry | „the bond will also recover HP equaling 40% of the original spell" | mit der nächsten Einzelheilung (Benefic, Benefic II, Aspected Benefic) |
-| Krasis | „Increases HP recovery via healing actions … by 20%" | mit der Heilung danach; der Weise wirkt es nur vor einer Heil-GCD |
+| Krasis | „Increases HP recovery via healing actions … by 20%" | mit der Heilung danach; der Weise wirkt es vor einer Heil-GCD und am Tank vor Taurochole und Druochole (Konzept 01, „Krasis vor der Sofortheilung am Tank“) |
 | Soteria | „increasing the cure potency of Kardion effects … by 70%" | mit Kardion, das beim nächsten Schadenszauber heilt |
 | Emergency Tactics | wandelt den Schild der nächsten Succor/Adloquium in Heilung | mit dieser GCD |
 

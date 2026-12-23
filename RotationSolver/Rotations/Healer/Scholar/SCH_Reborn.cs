@@ -120,6 +120,10 @@ public sealed partial class SCH_Reborn : ScholarRotation
 		[Description("Use when a party member has Catalyze or Galvanize status")]
 		CatalyzeOrGalvanize,
 	}
+
+	[RotationConfig(CombatType.PvE, Name = "Spread a critical Adloquium before a predicted raidwide",
+		Tooltip = "In a fight: when a BossMod module predicts a raidwide early enough, Deployment Tactics spreads a critical Adloquium: about twice the barrier of Concitation.\nOff: Concitation covers it; Recitation and Deployment Tactics stay with you.")]
+	public bool SpreadBeforeRaidwide { get; set; } = true;
 	#endregion
 
 	#region Tracking Properties
@@ -169,6 +173,11 @@ public sealed partial class SCH_Reborn : ScholarRotation
 	#region oGCD Logic
 	protected override bool EmergencyAbility(IAction nextGCD, out IAction? act)
 	{
+		if (SpreadShieldAbility(out act))
+		{
+			return true;
+		}
+
 		// Verified Excog and Indomitability are NOT recognized by "next GCD"
 		if (ShouldUseRecitation(nextGCD) && RecitationPvE.CanUse(out act))
 		{
@@ -542,7 +551,8 @@ public sealed partial class SCH_Reborn : ScholarRotation
 			}
 		}
 
-		if ((ShouldDissipate && DissipationPvE.EnoughLevel && DissipationPvE.Cooldown.WillHaveOneChargeGCD(2) && DissipationPvE.IsEnabled) || AetherflowPvE.Cooldown.WillHaveOneChargeGCD(2))
+		// One GCD ahead per stack left, a weave for each: Aetherflow and Dissipation need the gauge empty (A1298).
+		if ((ShouldDissipate && DissipationPvE.EnoughLevel && DissipationPvE.Cooldown.WillHaveOneChargeGCD(SCHAetherFlowStacks) && DissipationPvE.IsEnabled) || AetherflowPvE.Cooldown.WillHaveOneChargeGCD(SCHAetherFlowStacks))
 		{
 			if (EnergyDrainPvE.CanUse(out act, usedUp: true))
 			{
@@ -632,6 +642,16 @@ public sealed partial class SCH_Reborn : ScholarRotation
 			return base.DefenseAreaGCD(out act);
 		}
 
+		if (SpreadShieldGCD(out act))
+		{
+			return true;
+		}
+
+		if (ShieldSpreadPending)
+		{
+			return base.DefenseAreaGCD(out act);
+		}
+
 		// Only have all 3 checks in case players have added their own custom configurations.
 		if (AccessionPvE.CanUse(out act, skipCastingCheck: true))
 		{
@@ -686,6 +706,11 @@ public sealed partial class SCH_Reborn : ScholarRotation
 		if (HasRecitation && ExcogitationPvE.Cooldown.IsCoolingDown
 			&& IsLastChanceBeforeStatusEnds(AdloquiumPvE, StatusID.Recitation)
 			&& AdloquiumPvE.CanUse(out act, targetOverride: TargetType.Tank))
+		{
+			return true;
+		}
+
+		if (SpreadShieldGCD(out act))
 		{
 			return true;
 		}

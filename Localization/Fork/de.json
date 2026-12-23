@@ -1810,5 +1810,7 @@
   "[Utility] No raises during burst combos": "[Sonstiges] Keine Wiederbelebungen in Burst-Kombos",
   "[Utility] Vercure out of combat for Dualcast": "[Sonstiges] Erzvita außerhalb des Kampfes für Doppelzauber",
   "[Utility] Ward Mode (right-click for the macro)": "[Sonstiges] Schutzmodus (Rechtsklick für das Makro)",
-  "{0}'s target": "Ziel von {0}"
+  "{0}'s target": "Ziel von {0}",
+  "Spread a critical Adloquium before a predicted raidwide": "Vor einem vorhergesagten Raidwide ein kritisches Adloquium verbreiten",
+  "In a fight: when a BossMod module predicts a raidwide early enough, Deployment Tactics spreads a critical Adloquium: about twice the barrier of Concitation.\nOff: Concitation covers it; Recitation and Deployment Tactics stay with you.": "In einem Kampf: Sagt ein BossMod-Modul einen Raidwide früh genug voraus, verbreitet Dislokation ein kritisches Adloquium: etwa die doppelte Barriere von Übermut.\nAus: Übermut deckt ihn ab; Raffinesse und Dislokation bleiben dir."
 }

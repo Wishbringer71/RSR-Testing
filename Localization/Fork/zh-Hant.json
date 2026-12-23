@@ -1810,5 +1810,7 @@
   "[Utility] No raises during burst combos": "[輔助] 爆發連擊期間不復活",
   "[Utility] Vercure out of combat for Dualcast": "[輔助] 未進入戰鬥時使用赤療傷取得連續魔法",
   "[Utility] Ward Mode (right-click for the macro)": "[輔助] 守護模式（按右鍵取得巨集）",
-  "{0}'s target": "{0}的目標"
+  "{0}'s target": "{0}的目標",
+  "Spread a critical Adloquium before a predicted raidwide": "在預測到的全體攻擊前展開爆擊的鼓舞激勵之策",
+  "In a fight: when a BossMod module predicts a raidwide early enough, Deployment Tactics spreads a critical Adloquium: about twice the barrier of Concitation.\nOff: Concitation covers it; Recitation and Deployment Tactics stay with you.": "戰鬥中：BossMod 模組夠早預測到全體攻擊時，展開戰術會展開爆擊的鼓舞激勵之策，護盾約為意氣軒昂之策的兩倍。\n關閉：由意氣軒昂之策應對，秘策與展開戰術留給你自己使用。"
 }

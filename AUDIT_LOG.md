@@ -40382,6 +40382,29 @@ in keiner Sprache eingepflegt.
 - Konzept 24, „Übersetzungen: jeder heutige Text in jeder Sprache“; 18, „Rotationseinstellungen“.
 - *Prüfgrad:* Compile, Selbsttest, Prüfskripte; im Spiel nicht beobachtet.
 
+### A1298 · Neubewertung der Upstream-Commits, sechster Teil: Heiler (23.12.2026)
+- *Anlass:* Funde eines Hilfsagenten zu den Heiler-Teilen der Upstream-Commits, darunter Upstreams Schildkette in
+  BeirutaSCH; am Code und an den Wirktexten (xivapi, 23.12.2026) nachgeprüft.
+- *Gelehrter, Schildkette:* Im Kampf wirkte keine Regel Adloquium für Deployment Tactics; es lag bereit, bis zufällig
+  jemand Catalyze trug. Jetzt gehen vor einem Raidwide, den BossModReborn mindestens zwei GCDs vorher nennt, Recitation,
+  Adloquium auf den Gelehrten und Deployment Tactics statt Concitation: 540 Potenz mal kritischem Faktor gegen 360. Neue
+  Option „Spread a critical Adloquium before a predicted raidwide“, ab Werk an.
+- *Gelehrter, Energy Drain:* beginnt so viele GCDs vor Aetherflow oder Dissipation, wie Ladungen übrig sind, statt immer
+  zwei; bei drei Ladungen blieb sonst eine liegen oder drängte sich ein zweites Mal in denselben GCD.
+- *Weiser, Krasis:* auch vor Taurochole und Druochole am Tank unter der eigenen Schwelle, außer in der kritischen Klasse.
+  Vorher nur vor einem Heilzauber der GCD, den der Weise bei ausreichenden Sofortheilungen nie wirkt.
+- *Weißmagier, Afflatus Misery:* wartet in High-End-Inhalten nicht mehr auf ein Buff-Fenster, das vor dem Tod des Ziels
+  nicht mehr kommt.
+- *Offen im TODO:* „Einzelabwehr: Mittel für andere bei einem Damage Dealer in Klasse 1“ (erweitert) und „Flächenheilung
+  neben Irdischem Stern oder Makrokosmos des anderen Heilers“.
+- *Messung:* 990 Deployment Tactics nach Adloquium in 30 Mitschnitten, alle Gelehrten: Abstand 0,62 bis 2,18 s (5. bis
+  95. Perzentil), Median 1,07 s; daraus zwei GCDs Bedarf.
+- *Vorhersage:* Als Gelehrter in einem Kampf mit BossMod-Modul folgen in `DefenseTrace.log` vor einem Raidwide „used“
+  Recitation (16542), Adloquium (185) und Deployment Tactics (3585) aufeinander; fehlt 3585 nach dem Adloquium, wirkt die
+  Kette nicht.
+- Konzept 01, Abschnitte „WHM“, „SGE“, „SCH“; 08, Tabelle der Heilungsverstärker.
+- *Prüfgrad:* Compile, Prüfskripte; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

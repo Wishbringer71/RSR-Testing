@@ -1810,5 +1810,7 @@
   "[Utility] No raises during burst combos": "[유틸리티] 버스트 콤보 중 부활 안 함",
   "[Utility] Vercure out of combat for Dualcast": "[유틸리티] 비전투 중 버케알로 연속 마법 준비",
   "[Utility] Ward Mode (right-click for the macro)": "[유틸리티] 보호 모드 (매크로는 오른쪽 클릭)",
-  "{0}'s target": "{0}의 대상"
+  "{0}'s target": "{0}의 대상",
+  "Spread a critical Adloquium before a predicted raidwide": "예측된 전체 공격 전에 극대화 고무격려책을 전개하기",
+  "In a fight: when a BossMod module predicts a raidwide early enough, Deployment Tactics spreads a critical Adloquium: about twice the barrier of Concitation.\nOff: Concitation covers it; Recitation and Deployment Tactics stay with you.": "전투 중: BossMod 모듈이 전체 공격을 충분히 일찍 예측하면 전개전술로 극대화 고무격려책을 전개합니다. 의기왕성책의 약 두 배 보호막입니다.\n꺼짐: 의기왕성책으로 막고, 비책과 전개전술은 직접 쓰도록 남겨 둡니다."
 }

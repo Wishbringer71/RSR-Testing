@@ -56,6 +56,10 @@ What this release changes in the fight. For the whole distance from upstream, se
 - **Healers keep their damage over time on a boss with adds.** With three or more enemies Holy, Gravity and, from level 72
   to 81, Dyskrasia took every GCD, and the boss lost Dia, Combust or Eukrasian Dosis for good. The due damage over time now
   goes first where it brings more than the area spell would on everything it hits. A Holy that can still stun goes first.
+- **Scholar: a critical Adloquium for the party before a predicted raidwide.** With a BossMod module, Recitation, Adloquium on yourself and Deployment Tactics now replace Concitation when the raidwide is far enough away: about twice the barrier for the same GCD. New option "Spread a critical Adloquium before a predicted raidwide", on by default.
+- **Scholar:** Energy Drain starts one GCD per remaining stack before Aetherflow or Dissipation instead of always two.
+- **Sage:** Krasis now also goes on the tank ahead of Taurochole and Druochole, below "Health threshold tank party member needs to use Krasis", unless the tank is about to fall.
+- **White Mage:** in high-end duties, Afflatus Misery no longer waits for a buff window that will not come before the target dies.
 
 ## White Mage
 

@@ -597,6 +597,11 @@ public sealed partial class WHM_Reborn : WhiteMageRotation
 		var liliesNearlyFull = Lily == 2 && LilyAfterGCD((uint)LilyOvercapTime);
 		var liliesFullNoBlood = Lily == 3;
 
+		if (NoBurstWindowLeft && AfflatusMiseryPvE.CanUse(out act, skipAoeCheck: true))
+		{
+			return true;
+		}
+
 		if (!IsInHighEndDuty || !UseOpenerHighEnd || (IsInHighEndDuty && UseOpenerHighEnd && (HasBuffs || HasPresenceOfMind || ((liliesNearlyFull || liliesFullNoBlood) && !CombatElapsedLessGCD(3)))))
 		{
 			if (AfflatusMiseryPvE.CanUse(out act, skipAoeCheck: true))

@@ -191,6 +191,14 @@ Gruppe. The Balance: Lilien „can cover the majority of movement requirements i
 „for when you are truly out of options" (Basic Guide 7.3). Preis: Nach dem Laufen liegt eine Lilie weniger bereit;
 braucht die Gruppe binnen 20 s mehr als die verbliebenen, heilt Cure II statt einer Lilie (1000 MP, im Stand).
 
+**Afflatus Misery am Ende eines Kampfs (A1298).** In High-End-Inhalten hält die Opener-Option Misery für Buffs oder
+Presence of Mind. Fällt das Ziel, bevor Presence of Mind wieder bereit ist, kommt kein solches Fenster mehr, und Misery
+geht sofort; sonst starb der Boss mit einer vollen Blutlilie, und ihre 1400 Potenz entfielen. Grundlage ist die
+gemessene Restzeit des Ziels gegen die Restabklingzeit; ohne Messung wartet Misery wie zuvor. Preis einer zu kurz
+geschätzten Restzeit: ein Misery außerhalb der Buffs, also einige Prozent seines Schadens. Ausgeschlossen: eine feste
+Schwelle („stirbt bald“), weil sie den Zeitpunkt nicht kennt, zu dem das letzte Fenster vorbei ist, und das Halten ganz
+abzuschaffen, weil es im laufenden Kampf den Buff bringt.
+
 ### AST
 
 ```
@@ -249,6 +257,21 @@ eigenen Sustain-Zweig für Eukrasian Diagnosis auf dem Tank gibt es nicht. Die B
 Heilerregel `TryPullUpkeepOnTank` als Eukrasia-Ziel in Stufe 1 (`PullBarrierDue`, Option `UsePreEukrasianDiagnosis`, ab
 Werk an). Regel, seine Vorgabe und ihr Preis: Konzept 02, „Pflege auf dem Tank im Pull“ und „Was die Erneuerung im
 Kampf kostet“.
+
+**Krasis vor der Sofortheilung am Tank (A1298).** Krasis erhöht Heilungen am Ziel um 20 %, 10 s lang, alle 60 s. Es
+ging nur vor einem Heilzauber der GCD; solange die Sofortheilungen reichen, wirkt der Weise keinen, und Krasis blieb den
+Kampf über liegen. Jetzt geht es auch vor Taurochole und Druochole, wenn der Tank unter „Health threshold tank party
+member needs to use Krasis“ steht und die Heilung ihm gilt.
+- *Im Kampf:* Taurochole (700 Potenz) gewinnt 140, dazu jede Kardia-Heilung im Fenster ein Fünftel. Preis: ein Einschub,
+  und die Heilung kommt einen Einschub später, höchstens einen GCD.
+- *Nicht in Gefahr:* Steht der Tank in der kritischen Klasse (Konzept 07), geht die Heilung zuerst; ein Einschub Verzug
+  wiegt dort schwerer als ein Fünftel mehr.
+- *Ausgeschlossen:* für jedes Mitglied – die Schwelle dafür liegt bei 30 %, dort zählt der Zeitpunkt; ohne Schwelle –
+  dann läge Krasis auf Abklingzeit, wenn der Tank es braucht.
+- *Falsifikation:* (1) *Kein Defekt:* Der alte Zweig verlangt Pneuma, Diagnosis oder Prognosis als nächste GCD; belegt am
+  Code. (2) *Option falsch*, weil Krasis dann vor Pneuma fehlt? Pneuma heilt mit 600 Potenz und steht alle 120 s bereit;
+  jeder zweite Einsatz von Krasis bleibt dafür frei. (3) *Ausgeliefert, und nichts ändert sich?* Unter Stufe 86, über
+  der Schwelle oder ohne Addersgall.
 
 **Phlegma vor dem Flächenschaden, nach Pneuma, nicht unter Eukrasia (Upstream 6840fe963, A1054).** Upstream hat Phlegma
 hinter Eukrasian Dosis und Dyskrasia geschoben, damit der erste GCD nach dem Countdown die Eukrasian Dosis ist, auf die
@@ -342,6 +365,14 @@ GeneralGCD
   └ 7  Bewegung       Ruin II bei Bewegungszeit
 ```
 
+Vor Stufe 3 steht die Schildkette vor einem vorhergesagten Raidwide („Kritisches Adloquium vor einem vorhergesagten
+Raidwide verbreiten“).
+
+**Energy Drain vor Aetherflow und Dissipation (A1298).** Beide verlangen eine leere Leiste; was dann noch liegt, schiebt
+sie auf. Energy Drain beginnt deshalb so viele GCDs vorher, wie Ladungen übrig sind – je GCD ein Einschub. Zwei feste GCDs
+für jede Zahl ließen bei drei Ladungen keinen Platz für eine andere Fähigkeit und gaben die letzte Ladung einen GCD zu
+früh her, in dem sie noch heilen kann.
+
 Einziger Heiler mit `SpeedAbility`. `GeneralAbility` setzt Seraphism (180 s Abklingzeit) in eine gelernte Serie von
 Flächentreffern, auch wenn die Flagge der Flächenabwehr nicht steht – dieselbe Regel wie für Macrocosmos des Astrologen,
 Panhaima des Weisen und die Glocke des Weißmagiers, mit derselben Beschränkung und denselben zwei Unteroptionen (Konzept
@@ -370,6 +401,38 @@ Annahmen“). (0) verschwendet die Abklingzeit, (B) wartet zu oft, wenn das Erse
 überwiegt (A). *Falsifikation:* (1) *Kein Defekt ohne Zählung:* widerlegt am Tank allein am Boss. (2) *Option falsch:*
 die Bedrohung, unbelegt. (3) *Ausgeliefert, und nichts ändert sich?* Wenn kein Mitglied einen Galvanize trägt oder
 keines in 30 y um das Ziel steht.
+
+**Kritisches Adloquium vor einem vorhergesagten Raidwide verbreiten (A1298).** Sagt BossModReborn einen Raidwide voraus,
+liegen Recitation und Deployment Tactics bereit und ist die Zeit ausreichend, geht statt Concitation ein kritisches
+Adloquium auf den Gelehrten selbst, und Deployment Tactics verbreitet dessen Galvanize.
+- *Im Kampf:* Concitation gibt jedem 180 % einer Heilung von 200 Potenz, also eine Barriere von 360 Potenz. Adloquium
+  heilt mit 300 Potenz; unter Recitation ist die Heilung kritisch, und Galvanize beträgt 180 % davon (Job-Guide,
+  23.12.2026) – bei einem kritischen Faktor von 1,5 bis 1,6 sind das 810 bis 864 Potenz *[Schätzung: der Faktor hängt an
+  der Ausrüstung]*, gut das Doppelte, für dieselbe GCD. Preis: ein Platz für Deployment Tactics und die 200 Potenz
+  Heilung von Concitation, die vor dem Treffer auf voller Gruppe meist überheilt.
+- *Vorher:* Deployment Tactics ging nur, wenn zufällig ein Mitglied Catalyze trug, während die Flächenabwehr offen war.
+  Die Fähigkeit lag die meiste Zeit ungenutzt bereit; nur im Countdown gab es die Kette.
+- *Zeit:* Die Kette braucht zwei GCDs. In dem GCD, der auf Adloquium folgt, liegt der erste sichere Einschub, weil nach
+  2 s Wirkzeit im selben GCD keiner bleibt. In den Mitschnitten folgte Deployment Tactics 0,62 bis 2,18 s auf die Wirkung
+  von Adloquium (Median 1,07 s, 990 Fälle, alle Gelehrten). Sie beginnt daher, wenn der Raidwide frühestens nach dem Rest
+  des laufenden GCD und zwei weiteren und spätestens einen GCD danach kommt; reicht die Zeit nicht, bleibt es bei
+  Concitation. Die Barriere hält 30 s.
+- *Woher der Zeitpunkt kommt:* nur aus der Vorhersage von BossModReborn. Ein Wirkbalken von rund 5 s lässt die zwei GCDs
+  nicht zu; ohne Modul ändert sich nichts.
+- *Zwischen Adloquium und Deployment Tactics* geht kein Concitation: Es legte der Gruppe die kleinere Barriere auf, und ob
+  eine größere sie ersetzt, nennt keine Quelle.
+- *Option:* „Spread a critical Adloquium before a predicted raidwide“, ab Werk an. Wer Recitation oder Deployment
+  Tactics für einen Zeitpunkt im Kampf plant, schaltet sie aus.
+- *Optionen im Loop:* (0) Nullvariante: Deployment Tactics bleibt liegen. (A) Gebaut. (B) Auch im Wirkbalken eines Raidwides:
+  Kommt Deployment Tactics zu spät, trägt nur der Gelehrte eine Barriere, und die Gruppe steht schlechter da als mit
+  Concitation. (C) Ohne Recitation: 540 gegen 360 Potenz, aber dann fehlt Deployment Tactics, wenn Recitation 60 s später
+  bereit ist. (D) Auf den Tank statt auf den Gelehrten: gäbe ihm zusätzlich Catalyze, aber wer weiter als 30 y vom Tank
+  steht, bekäme nichts, und ein Tank mit fremder Barriere sperrt den Zauber.
+- *Falsifikation:* (1) *Kein Defekt:* widerlegt an den Potenzen und daran, dass keine Regel im Kampf Adloquium für
+  Deployment Tactics wirkte. (2) *Option falsch*, weil Recitation dann dem Tank fehlt? Excogitation geht auch ohne
+  Recitation, sie kostet dann Aetherflow und heilt nicht sicher kritisch; Heilungen stehen im Ablauf vor dieser Regel,
+  ein Mitglied in Gefahr kommt also zuerst. (3) *Ausgeliefert, und nichts ändert sich?* Ohne Modul, bei einer Vorhersage unter
+  zwei GCDs, in Bewegung, oder wenn der Gelehrte schon eine Barriere eines Heilers trägt.
 
 ---
 

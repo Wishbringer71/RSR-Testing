@@ -924,5 +924,7 @@
   "[Utility] No GCD heals during burst combos": "[辅助] 爆发连击期间不使用 GCD 治疗",
   "[Utility] No raises during burst combos": "[辅助] 爆发连击期间不复活",
   "[Utility] Vercure out of combat for Dualcast": "[辅助] 脱战时使用赤治疗获取连续咏唱",
-  "[Utility] Ward Mode (right-click for the macro)": "[辅助] 守护模式（右键获取宏）"
+  "[Utility] Ward Mode (right-click for the macro)": "[辅助] 守护模式（右键获取宏）",
+  "Spread a critical Adloquium before a predicted raidwide": "在预测到的全屏 AoE 前展开暴击的鼓舞激励之策",
+  "In a fight: when a BossMod module predicts a raidwide early enough, Deployment Tactics spreads a critical Adloquium: about twice the barrier of Concitation.\nOff: Concitation covers it; Recitation and Deployment Tactics stay with you.": "战斗中：BossMod 模块足够早地预测到全屏 AoE 时，展开战术会展开暴击的鼓舞激励之策，护盾约为意气轩昂之策的两倍。\n关闭：由意气轩昂之策应对，秘策和展开战术留给你自己使用。"
 }

@@ -30,6 +30,24 @@ public sealed partial class SGE_Reborn : SageRotation
 			&& dosis.CanUse(out _, skipStatusProvideCheck: true) && DotWorthWhileCastBlocked(dosis, filler, dosis.Target.Target);
 	}
 
+	/// <summary>
+	/// Puts Krasis on the tank ahead of the ability that heals them, in <paramref name="act"/>'s place; always true, the
+	/// heal follows in the next weave. Not in the critical class, where the heal cannot wait (concept 01, "Krasis vor
+	/// der Sofortheilung am Tank", A1298).
+	/// </summary>
+	private bool KrasisAhead(IBaseAction heal, ref IAction? act)
+	{
+		var target = heal.Target.Target;
+		if (target != null && target.IsJobCategory(JobRole.Tank) && target.GetForecastHealthRatio() < KrasisTankHeal
+			&& !target.IsInCriticalClass() && KrasisPvE.CanUse(out var krasis, targetOverride: TargetType.Heal)
+			&& KrasisPvE.Target.Target?.GameObjectId == target.GameObjectId)
+		{
+			act = krasis;
+		}
+
+		return true;
+	}
+
 	// Out of combat ClearEukrasia takes Eukrasia off again while no enemy is in reach of the sage, so the
 	// pre-pull barrier waits until one is - otherwise Eukrasia would be pressed and removed in turn.
 	private bool PullBarrierDue() =>

@@ -28,7 +28,7 @@ Code-Review; was diese finden, kommt wieder hierher und in dieselbe Reihenfolge,
 
 Vor den übrigen Punkten (sein Auftrag, 23.12.2026): „Wenn du die nicht beachtet hast, hast du alle vergangenen
 Änderungen im upstream neu zu bewerten. Im vollen Loop“ – „Upstream-Änderungen seit Beginn des Forks neu bewerten“ und
-„Oberfläche: Übersetzungen fehlen“.
+„Oberfläche: fest im Code stehende Fenstertexte bleiben englisch“.
 
 Aus den Aufträgen vom 16. und 19.12.2026 offen: zuletzt „Konzept 20, D3: „steht im Code“ lässt die Richtung der Prüfung offen“ (ohne
 Wirkung im Kampf).
@@ -368,6 +368,12 @@ Nächster Schritt: Loop je Sperre über alle Inhalte (Wirkung einer zu frühen u
 Konzept 03, „Die korrigierte Restzeit der Gruppe“.
 
 ## Offene Arbeit
+
+### Flächenheilung neben Irdischem Stern oder Makrokosmos des anderen Heilers · N
+
+Liegt der Irdische Stern oder Makrokosmos eines zweiten Heilers, heilt RSR die Gruppe trotzdem sofort; platzt er danach,
+ist ein Teil überheilt. Ort: Heilflagge der Fläche (`ShouldHealArea`). Nächster Schritt: an den Mitschnitten messen, wie
+oft beides zusammentrifft und wie viel überheilt, dann entscheiden. Konzept 08, „Heilung vor Minderung“.
 
 ### Oberfläche: fest im Code stehende Fenstertexte bleiben englisch · N
 
@@ -909,8 +915,10 @@ Stufen“.
 ### Einzelabwehr: Mittel für andere bei einem Damage Dealer in Klasse 1 · N
 
 Herz des Korunds, Wasserschleier, Göttlicher Segen und The Blackest Night können auf einen Damage Dealer gehen; die
-Schranke öffnet sie für ihn nicht, auch wenn er in Klasse 1 steht. Ort: `HoldSingleDefense`. Nächster Schritt: Loop zur
-Konstruktion im Konzept, dann Code. Konzept 08, „Warum die Schranke so misst“.
+Schranke öffnet sie für ihn nicht, auch wenn er in Klasse 1 steht. Dasselbe gilt für jedes Mitglied, das erst der
+angekündigte Flächentreffer dorthin brächte: Eine Einzelbarriere auf ihn deckte ihn, wenn bis zu ihrer nächsten Ladung
+kein Tankbuster kommt. Ort: `HoldSingleDefense`, `FindAreaDanger`. Nächster Schritt: Loop zur Konstruktion im Konzept,
+dann Code. Konzept 08, „Warum die Schranke so misst“.
 
 ### Streckung: fremde Gruppenminderung anderer Familie · N
 

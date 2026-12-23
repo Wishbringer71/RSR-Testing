@@ -1810,5 +1810,7 @@
   "[Utility] No raises during burst combos": "[Utilitaire] Aucune réanimation pendant les combos de burst",
   "[Utility] Vercure out of combat for Dualcast": "[Utilitaire] VerSoin hors combat pour Chaîne de sorts",
   "[Utility] Ward Mode (right-click for the macro)": "[Utilitaire] Mode Protection (clic droit pour la macro)",
-  "{0}'s target": "Cible de {0}"
+  "{0}'s target": "Cible de {0}",
+  "Spread a critical Adloquium before a predicted raidwide": "Étendre un Traité du réconfort critique avant une AoE de raid prévue",
+  "In a fight: when a BossMod module predicts a raidwide early enough, Deployment Tactics spreads a critical Adloquium: about twice the barrier of Concitation.\nOff: Concitation covers it; Recitation and Deployment Tactics stay with you.": "En combat : quand un module BossMod prévoit une AoE de raid assez tôt, Stratagème du déploiement étend un Traité du réconfort critique : environ le double de la barrière de Traité de l'exultation.\nDésactivé : Traité de l'exultation la couvre ; Récitation et Stratagème du déploiement vous restent."
 }
