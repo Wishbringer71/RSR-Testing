@@ -3955,6 +3955,16 @@
    "status": "exception",
    "loop": "A1323",
    "reason": "Esuna is a GCD with a cast: the next free GCD can be one whole GCD away, the second one is left for casting and landing. With one, the cleanse was dropped as out of reach unless the next GCD came within 1.5 s."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/StatusHelper.TankProtection.cs",
+   "code": "private const float WalkingDeadSeconds = 10f;",
+   "values": [
+    "10f"
+   ],
+   "status": "exception",
+   "loop": "A1324",
+   "reason": "Living Dead's effect text (action 3638): \"Walking Dead Duration: 10s\". Before the status is up the game reports no length for it."
   }
  ]
 }

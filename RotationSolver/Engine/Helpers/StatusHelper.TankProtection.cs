@@ -65,18 +65,7 @@ public static partial class StatusHelper
 			return false;
 		}
 
-		var reach = FFXIVClientStructs.FFXIV.Client.Game.ActionManager.GetActionRange((uint)ActionID.HardSlashPvE);
-		var enemyInReach = false;
-		foreach (var hostile in DataCenter.AllHostileTargets)
-		{
-			if (hostile != null && ObjectHelper.EdgeDistance(battleChara, hostile) <= reach)
-			{
-				enemyInReach = true;
-				break;
-			}
-		}
-
-		if (!enemyInReach)
+		if (!HasEnemyInWeaponskillReach(battleChara))
 		{
 			why = "no enemy in reach of his weaponskills - full support";
 			return false;
@@ -117,6 +106,89 @@ public static partial class StatusHelper
 
 		why = $"carried by his own attacks, course {projected:P0} - HoT only";
 		return true;
+	}
+
+	// Reach is the game's range for Hard Slash, his basic weaponskill, hitbox to hitbox.
+	private static bool HasEnemyInWeaponskillReach(IBattleChara darkKnight)
+	{
+		var reach = FFXIVClientStructs.FFXIV.Client.Game.ActionManager.GetActionRange((uint)ActionID.HardSlashPvE);
+		foreach (var hostile in DataCenter.AllHostileTargets)
+		{
+			if (hostile != null && ObjectHelper.EdgeDistance(darkKnight, hostile) <= reach)
+			{
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	// The length of Walking Dead by Living Dead's effect text ("Walking Dead Duration: 10s", action 3638); until it is up
+	// the game reports none.
+	private const float WalkingDeadSeconds = 10f;
+
+	private static string _walkingDeadInsecure = string.Empty;
+
+	/// <summary>
+	/// Whether the healing Walking Dead asks of <paramref name="darkKnight"/> - his maximum HP within its ten seconds - is
+	/// secured, so that the death his Living Dead waits for may come (concept 09, "Die Living-Dead-Rückhaltung", case 1b,
+	/// A1324): he carries himself, and a healer stands ready behind him.
+	/// <para>He carries himself while he can act, an enemy is in reach of his weaponskills and no downtime is announced
+	/// before Walking Dead can end. Measured over three of them, each weaponskill or spell gave 28 to 30 % of his maximum HP
+	/// per enemy hit, 42 to 49 % on a critical hit, and four GCDs fit in the time. The healer has to live, stand in reach of
+	/// a single heal and be able to act: he takes over when the dark knight cannot hit any more.</para>
+	/// </summary>
+	internal static bool WalkingDeadIsSecured(IBattleChara darkKnight)
+	{
+		var why = !HasEnemyInWeaponskillReach(darkKnight)
+			? "no enemy in reach of his weaponskills"
+			: IsKeptFromActing(darkKnight)
+			? "he cannot act"
+			: DataCenter.BMRNextDowntimeIn < darkKnight.StatusTime(false, DeathTriggeredStatus) + WalkingDeadSeconds
+			? "a downtime is announced before Walking Dead could end"
+			: !HasHealerReadyFor(darkKnight)
+			? "no healer in reach who can act"
+			: string.Empty;
+
+		if (why != _walkingDeadInsecure)
+		{
+			_walkingDeadInsecure = why;
+			DefenseTrace.Line(why.Length == 0
+				? "living dead: healing held back, he carries himself and a healer stands ready"
+				: $"living dead: healing goes on, {why}");
+		}
+
+		return why.Length == 0;
+	}
+
+	private static bool HasHealerReadyFor(IBattleChara member)
+	{
+		var reach = FFXIVClientStructs.FFXIV.Client.Game.ActionManager.GetActionRange((uint)ActionID.CurePvE);
+		foreach (var healer in DataCenter.PartyMembers)
+		{
+			if (healer != null && !healer.IsDead && healer.IsJobCategory(JobRole.Healer)
+				&& ObjectHelper.EdgeDistance(healer, member) <= reach
+				&& !IsKeptFromActing(healer)
+				&& !(healer.IsPlayer() && PlayerHealingPunished()))
+			{
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	private static bool IsKeptFromActing(IBattleChara member)
+	{
+		foreach (ref readonly var status in member.GetStatuses())
+		{
+			if (LocksActions(status, 0f))
+			{
+				return true;
+			}
+		}
+
+		return false;
 	}
 
 	/// <summary>When each bearer's Walking Dead was first seen, with his health and the time left then.</summary>

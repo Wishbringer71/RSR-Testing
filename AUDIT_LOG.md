@@ -40820,6 +40820,23 @@ in keiner Sprache eingepflegt.
   bei solchen Zuständen einen GCD früher, also weniger zufällig.
 - *Prüfgrad:* Rechnung, Wirkkette am Code, Compile, Prüfskripte; im Spiel nicht beobachtet.
 
+### A1324 · Living Dead: Heilung zurückhalten nur, wo Walking Dead gesichert ist (23.12.2026)
+
+- *Anlass:* TODO. Mit „Withhold healing under Living Dead“ an hielt RSR die Heilung auch zurück, wenn der Dunkelritter die
+  Heilmenge für Walking Dead nicht bekommen konnte; er starb dann an dessen Ende.
+- *Messung:* drei Walking Dead in 30 Mitschnitten, erfüllt nach 2,8, 5,9 und 7,3 s. Den größten Teil trug er selbst: je
+  Waffenfertigkeit oder Zauber 28 bis 30 % seiner maximalen LP je getroffenem Gegner, kritisch 42 bis 49 %.
+- *Behebung:* Die Rückhaltung gilt nur mit einem Gegner in Reichweite seiner Waffenfertigkeiten, einem handlungsfähigen
+  Träger, ohne angesagte Auszeit und mit einem lebenden, handlungsfähigen Heiler in Reichweite
+  (`StatusHelper.WalkingDeadIsSecured`). Sonst zählt Living Dead für die Heilung nicht als Schutz, wie mit der Option aus.
+  Einstellungstext in sechs Sprachen.
+- *Verworfen:* die im Konzept vorgesehene Messung der Gruppenheilung. Sie zählt Fähigkeiten mit, die gerade abklingen, und
+  übergeht seine eigene Heilung.
+- *Gegenthese:* Verliert er den Gegner kurz aus der Reichweite, kann die Heilung den Auslöser wegnehmen; er überlebt.
+- *Vorhersage:* Mit der Option an steht bei Living Dead in `DefenseTrace.log` „living dead: healing held back …“ oder
+  „living dead: healing goes on, …“ mit dem Grund. Ab Werk ist die Option aus; dann steht nichts.
+- *Prüfgrad:* Messung an Mitschnitten, Wirkkette am Code, Compile, Prüfskripte; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

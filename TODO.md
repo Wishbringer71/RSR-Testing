@@ -56,15 +56,6 @@ vergleichen in PvP die angezeigte Gesundheit; bei fallender Gesundheit heilen si
 `GetForecastHealthRatio(true)` umstellen (die festen Schwellen 60 % und 50 % dabei nach `fixed_values.json` oder aus dem
 Spiel), das Prüfskript auf die PvP-Rotationen ausdehnen, mit Regressionsfall. Konzept 25, „PvP: Prüfmittel“.
 
-### Living Dead: Rückhaltung ohne Vorbedingung 1b (Heilkapazität für Walking Dead) · N
-
-Mit `WithholdHealingForLivingDead` an hält RSR die Heilung des Dunkelritters unter Living Dead auch zurück, wenn kein
-Heiler lebt, in Reichweite steht oder handeln kann; reicht seine eigene Heilung in Walking Dead nicht, stirbt er an
-dessen Ende, wo eine Heilung in Living Dead ihn gehalten hätte. Ort: `ObjectHelper.IsHeldForDeathTrigger`,
-`StatusHelper.InDeathTriggerWindow`. Nächster Schritt: die Konstruktion aus Konzept 09 bauen (lebender Heiler in
-Reichweite, gemessene Heilmenge je Dauer von Walking Dead gegen die maximalen LP), mit Vorhersage. Konzept 09, „Die
-Living-Dead-Rückhaltung“.
-
 ### Pictomancer: Farbgrenze unter Hyperphantasia · N
 
 „Paint overcap protection limit … (Setting is ignored when you have Hyperphantasia)“: Der Code setzt die Grenze nur

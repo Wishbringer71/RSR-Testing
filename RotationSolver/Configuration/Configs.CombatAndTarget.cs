@@ -1121,7 +1121,8 @@ internal partial class Configs
 	// is not restored you will be KO'd." The bearer contributes to that total himself - "Restores HP
 	// with each weaponskill successfully delivered or spell cast, Cure Potency: 1500" - so the
 	// healer carries the remainder, not the whole of it. Which is also why the hold is not a
-	// gamble on one heal: a white mage's Benediction restores the target fully on its own.
+	// gamble on one heal: a white mage's Benediction restores the target fully on its own. The hold applies only where that
+	// total is secured (StatusHelper.WalkingDeadIsSecured, A1324).
 	//
 	// Off by default, and deliberately so - RSR fires Living Dead itself as a last-ditch save at
 	// HealthForDyingTanks (DarkKnightRotation.EmergencyAbility), and under that usage the death is
@@ -1129,9 +1130,9 @@ internal partial class Configs
 	// for their group turns this on.
 	[Node("healing")]
 	[UI("Withhold healing under Living Dead",
-		Description = "In a fight: a dark knight under Living Dead is left at 1 HP, so the killing blow turns it "
-			+ "into Walking Dead.\nThen healing worth his maximum HP must land within ten seconds.\nOff: he is "
-			+ "healed normally, as when RSR fires Living Dead to save a dying tank.",
+		Description = "In a fight: a dark knight under Living Dead is not healed, so the killing blow turns it "
+			+ "into Walking Dead.\nOnly with an enemy in its reach and a healer ready: healing worth its maximum HP must "
+			+ "then land within ten seconds.\nOff: it is healed normally, as when RSR fires Living Dead to save a dying tank.",
 		Filter = HealingActionCondition, Section = 1)]
 	public bool WithholdHealingForLivingDead { get; set; } = false;
 

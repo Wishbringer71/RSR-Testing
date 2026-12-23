@@ -615,7 +615,8 @@ public static partial class ObjectHelper
 	/// <summary>
 	/// Whether healing is being withheld from <paramref name="battleChara"/> so that the death its
 	/// own ability is waiting for can happen - the user's <c>WithholdHealingForLivingDead</c>
-	/// setting together with <see cref="StatusHelper.InDeathTriggerWindow"/>.
+	/// setting together with <see cref="StatusHelper.InDeathTriggerWindow"/>, and only where the healing he needs after it
+	/// is secured (<see cref="StatusHelper.WalkingDeadIsSecured"/>, A1324).
 	/// <para>
 	/// The pairing lives here rather than in <see cref="StatusHelper"/>, which deliberately reads no
 	/// configuration, and it lives in one place rather than at each decision because the hold has to
@@ -629,7 +630,8 @@ public static partial class ObjectHelper
 		return battleChara != null
 			&& Service.Config != null
 			&& Service.Config.WithholdHealingForLivingDead
-			&& battleChara.InDeathTriggerWindow();
+			&& battleChara.InDeathTriggerWindow()
+			&& StatusHelper.WalkingDeadIsSecured(battleChara);
 	}
 
 	/// <inheritdoc cref="IsHeldForDeathTrigger(IBattleChara)"/>
@@ -637,14 +639,16 @@ public static partial class ObjectHelper
 	{
 		return Service.Config != null
 			&& Service.Config.WithholdHealingForLivingDead
-			&& StatusHelper.PlayerInDeathTriggerWindow();
+			&& StatusHelper.PlayerInDeathTriggerWindow()
+			&& Player.Object is { } player
+			&& StatusHelper.WalkingDeadIsSecured(player);
 	}
 
 	/// <summary>
 	/// Whether this member counts as unprotected for the heal decision - its threshold, the heal target
 	/// order, the critical class and the heal-first reading of an announced hit. That is
-	/// <see cref="StatusHelper.CanBeHealed"/>, except that with <c>WithholdHealingForLivingDead</c> off
-	/// Living Dead does not count as protection.
+	/// <see cref="StatusHelper.CanBeHealed"/>, except that with <c>WithholdHealingForLivingDead</c> off, or with it on
+	/// where the healing for Walking Dead is not secured, Living Dead does not count as protection.
 	/// <para>
 	/// Living Dead does not spare its bearer the fall to zero, it turns it into Walking Dead, after which
 	/// healing worth his whole maximum HP has to go in within ten seconds or he is KO'd (ActionId.resx,
@@ -667,7 +671,7 @@ public static partial class ObjectHelper
 	/// </remarks>
 	public static bool IsUnprotectedForHealing(this IBattleChara battleChara)
 	{
-		return (Service.Config != null && !Service.Config.WithholdHealingForLivingDead
+		return (LivingDeadIsNoProtection(battleChara)
 				&& !battleChara.HasStatus(false, StatusHelper.NoNeedHealingStatusBesidesDeathTrigger))
 			|| battleChara.CanBeHealed();
 	}
@@ -700,6 +704,13 @@ public static partial class ObjectHelper
 		return true;
 	}
 
+	// Living Dead spares its bearer nothing while no healing is held back for it: the setting is off, or the healing Walking
+	// Dead asks for is not secured.
+	private static bool LivingDeadIsNoProtection(IBattleChara battleChara)
+		=> Service.Config != null
+			&& (!Service.Config.WithholdHealingForLivingDead
+				|| (battleChara.HasStatus(false, StatusHelper.DeathTriggeredStatus) && !StatusHelper.WalkingDeadIsSecured(battleChara)));
+
 	/// <inheritdoc cref="IsUnprotectedForHealing(IBattleChara)"/>
 	public static bool PlayerIsUnprotectedForHealing()
 	{
@@ -708,7 +719,7 @@ public static partial class ObjectHelper
 			return false;
 		}
 
-		return (Service.Config != null && !Service.Config.WithholdHealingForLivingDead
+		return (LivingDeadIsNoProtection(Player.Object)
 				&& !StatusHelper.PlayerHasStatus(false, StatusHelper.NoNeedHealingStatusBesidesDeathTrigger))
 			|| StatusHelper.PlayerCanBeHealed();
 	}

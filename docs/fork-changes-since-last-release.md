@@ -76,6 +76,9 @@ others.** With another healer's regen on the target it also stopped when natural
 the threshold. The cast now ends only when the target would still need it without what others healed.
 **A dispel delay no longer lets Doom run out.** With "Dispel delay range" above 0, RSR stopped waiting one GCD before a deadly
 status ended, often too late for Esuna to land. It now stops waiting two GCDs before.
+**"Withhold healing under Living Dead" now checks that the dark knight can survive it.** Healing is held back only while an enemy
+is in his reach, he can act, no downtime is announced and a healer stands ready. Otherwise he is healed normally. In three
+recorded cases his own attacks brought most of the healing Walking Dead asks for.
 
 ## White Mage
 
