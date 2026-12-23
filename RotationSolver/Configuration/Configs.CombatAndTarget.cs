@@ -1169,7 +1169,7 @@ internal partial class Configs
 	[UI("Heal over time against an enemy's damage over time",
 		Description = "In a fight: as White Mage or Astrologian, a heal over time goes on whoever an enemy's damage "
 			+ "over time would take below the heal threshold.\nThe strength of each damage over time is learned "
-			+ "per area.\nOff: heals over time follow the thresholds alone.",
+			+ "per area; announced hits of known size count too.\nOff: heals over time follow the thresholds alone.",
 		Filter = HealingActionCondition, Section = 1)]
 	public bool HotAgainstDot { get; set; } = true;
 

@@ -41783,6 +41783,28 @@ wenn nach einem solchen Zauber das Ziel durch andere über Linie und Schwelle st
 
 **Prüfgrad:** Compile, Prüfskripte, Lesen des Codes. Im Spiel nicht beobachtet.
 
+**Anlass:** TODO „HoT gegen DoT: angekündigter Treffer in Frage 1 nicht gerechnet“.
+
+**Befund:** Defekt. Ein Mitglied unter einem DoT, das erst der angekündigte Treffer unter die Heilschwelle bringt, bekam den HoT
+nach dem Treffer.
+
+**Rechnung:** DoT 4 oder 8 % je Tick, Treffer 20 oder 30 % nach 6 s, HoT 5 oder 9 % je Tick, Antwort nach dem Treffer einen GCD
+später: Tiefpunkt 12 bis 24 Punkte höher mit dem HoT davor, in allen acht Fällen ein GCD.
+
+**Änderung:** `DataCenter.CollectMeasuredHitsOn` sammelt Zauber auf das Mitglied und gelistete Flächen, die es erreichen und die
+niemand mehr verlässt, je mit gemessenem Anteil, unter Minderung und Barriere zum Landezeitpunkt; `DotOnParty.Project`
+setzt sie zwischen die Ticks. Optionstext in sechs Sprachen ergänzt.
+
+**Verworfen:** nichts ändern; Vorhersagen ohne Größe mitrechnen.
+
+**Preis:** Bricht der Gegner ab oder trifft er schwächer, ist der HoT ein GCD zu viel. Eine Minderung des Tankbuster-Plans, die
+nach dem HoT kommt, kennt der Pfad nicht.
+
+*Vorhersage:* `hot-against-dot-counts-announced-hit`.
+
+**Prüfgrad:** Compile, Prüfskripte, Rechnung mit angenommenen Tickgrößen. Im Spiel nicht beobachtet; kein Muttersprachler hat
+die Übersetzungen gelesen.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

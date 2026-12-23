@@ -101,6 +101,8 @@ recorded cases his own attacks brought most of the healing Walking Dead asks for
   Tactics, the Arrow and Mantra. During a countdown they still go.
 - "Stop single-target GCD heals once the target is above the threshold (Experimental)" now also works for the heals cast when
   there is nothing else to do, judged by their own line, and for heals begun shortly after an idle moment.
+- "Heal over time against an enemy's damage over time" now counts announced hits of known size: a member the damage over time
+  and the hit together would take below the heal threshold gets the heal over time before the hit instead of after it.
 
 ## White Mage
 

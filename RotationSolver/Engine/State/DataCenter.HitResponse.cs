@@ -400,6 +400,78 @@ internal static partial class DataCenter
 	}
 
 	/// <summary>
+	/// The announced hits of measured size that reach <paramref name="member"/> within <paramref name="within"/> seconds, in
+	/// the order they land: a cast at him, and a listed area cast that reaches him and that nobody leaves any more. Each
+	/// under the mitigation that stands then, less the barrier that stands then (concept 08, "Aufbau von H1 mit Lernen", A1407).
+	/// A prediction of BossModReborn names no size and is left out.
+	/// </summary>
+	internal static void CollectMeasuredHitsOn(IBattleChara member, float within, List<(float LandsIn, float Share)> hits)
+	{
+		hits.Clear();
+		_measuredHitActions.Clear();
+		foreach (var h in CastingEnemies)
+		{
+			if (h == null || !h.IsValid() || !h.IsCasting || !TryGetCastAction(h, out var act))
+			{
+				continue;
+			}
+
+			var id = h.CastActionId;
+			var landsIn = Math.Max(0f, h.TotalCastTime - h.CurrentCastTime);
+			if (landsIn > within || _measuredHitActions.Contains(id))
+			{
+				continue;
+			}
+
+			float share;
+			if (OtherConfiguration.HostileCastingArea.Contains(id))
+			{
+				if (!CastCannotBeLeft(h, landsIn) || !AreaCastReaches(h, act, member) || !AreaShareNow(id, h, out share))
+				{
+					continue;
+				}
+
+				// The table's figure is what all who cast the action took together (A349): it counts once.
+				_ = _measuredHitActions.Add(id);
+			}
+			else if (h.CastTargetObjectId == member.GameObjectId)
+			{
+				share = member.IsJobCategory(JobRole.Tank)
+					? TankbusterTable.PredictedShare(id, member, h)
+					: TankbusterTable.PredictedAimedShare(id, member, h);
+			}
+			else
+			{
+				continue;
+			}
+
+			if (share > 0f)
+			{
+				hits.Add((landsIn, share));
+			}
+		}
+
+		if (hits.Count == 0)
+		{
+			return;
+		}
+
+		hits.Sort(static (a, b) => a.LandsIn.CompareTo(b.LandsIn));
+
+		// One barrier for all of them: what the first leaves of it meets the next.
+		var spent = 0f;
+		for (var i = 0; i < hits.Count; i++)
+		{
+			var (landsIn, share) = hits[i];
+			var absorbed = Math.Min(share, Math.Max(0f, TankbusterForecast.BarrierAt(member, landsIn, member.MaxHp) - spent));
+			spent += absorbed;
+			hits[i] = (landsIn, share - absorbed);
+		}
+	}
+
+	private static readonly HashSet<uint> _measuredHitActions = [];
+
+	/// <summary>
 	/// How many party members the measured announced area hit takes to zero by the figures - the forecast
 	/// effective health against its share, the invulnerable left out (the critical class's footing) - and
 	/// whether a healer is among them.

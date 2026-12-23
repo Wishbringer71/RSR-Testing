@@ -1604,15 +1604,14 @@ DoT kein Schaden, „mit Schwelle" ist also H1 (Abschnitt „Die Wege und was si
   rund zehn Punkte höher, wenn der nächste Treffer kommt; Preis ein GCD je HoT-Laufzeit.
 - *Gleich* nach einem Raidwide, weil dort der HoT mit Schwelle ohnehin fällt.
 - *Wo der Puffer hingehört:* vor einem angekündigten Treffer (aus BossMod, ohne Modul erst am Wirkbalken des Gegners);
-  ist keiner angekündigt, bleibt der GCD für Schaden. Heute legt ihn dort nur die Vorausheilung, und nur, wo der Treffer
-  ein ungeschütztes Mitglied, dem Gesundheit fehlt, in Gefährdungsklasse 1 brächte; Frage 1 rechnet angekündigte Treffer
-  nicht („Aufbau von H1 mit Lernen“, Punkt „Angekündigte Treffer“). Ohne Schwelle zahlt der Heiler den Puffer auch dann,
+  ist keiner angekündigt, bleibt der GCD für Schaden. Dort legen ihn die Vorausheilung und Frage 1, die gemessene
+  angekündigte Treffer mitrechnet („Aufbau von H1 mit Lernen“, Punkt „Angekündigte Treffer“). Ohne Schwelle zahlt der Heiler den Puffer auch dann,
   wenn nichts kommt.
 - *Lesart der unteren Schwelle* (Regen nur über `RegenHeal`, 30 %): Ohne sie bekäme ein Mitglied bei 25 % unter einem
   DoT von 6 % je Tick Regen (3,4 % je Tick) statt Cure II (10,9 % sofort) und fiele weiter. Diese Schwelle bleibt.
 
 Ergebnis: mit Schwelle besser. Ohne Schwelle lohnt der HoT nur dort, wo ein weiterer Treffer wahrscheinlich ist; das
-zeigt ein angekündigter Treffer, den Frage 1 dafür mitrechnen muss (*Offen, mit Preis*, „Aufbau von H1 mit Lernen“,
+zeigt ein angekündigter Treffer, den Frage 1 deshalb mitrechnet („Aufbau von H1 mit Lernen“,
 Punkt „Angekündigte Treffer“).
 
 ### Die Wege und was sie im Kampf ändern
@@ -1752,15 +1751,23 @@ Aufgebaut nach dem Loop in A432:
   Weißmagier und Astrologe ab Werk an (seine Präzisierung, 28.10.2026: Schalter, die eine neue Regel sperren, stehen zum
   Testen ab Werk an; A433). Ein Wert, den er selbst gesetzt hat, bleibt: Gespeichert wird nur, was er in der Oberfläche
   ändert (`RotationConfigBase.Value`).
-- *Angekündigte Treffer* rechnet dieser Pfad nicht. Die Vorausheilung („Heilung vor dem angekündigten Treffer“) trägt
-  sie nur, wo der Treffer ein ungeschütztes Mitglied, dem Gesundheit fehlt, in Gefährdungsklasse 1 brächte; ein Mitglied
-  bei voller Gesundheit löst dort nichts aus. Die Linien sind verschieden (Einzelschwelle gegen die Linie der Klasse 1),
-  doppelt geheilt würde also nicht. *Offen, mit Preis* (TODO, „HoT gegen DoT: angekündigter Treffer in Frage 1 nicht gerechnet“): Ein Mitglied bei 100 % mit einem DoT von 4 % je
-  Tick fällt in sechs Ticks auf 76 %, über die Einzelschwelle, und bekommt keinen HoT; ein angekündigter Raidwide von
-  30 % brächte es allein auf 70 %, nicht in Klasse 1, und die Vorausheilung schweigt; beides zusammen drückt es auf
-  46 %, und vor dem Treffer heilt niemand. Konstruktion: Frage 1 rechnet angekündigte Treffer mit gemessenem Anteil, die
-  das Mitglied nach der Maske treffen. Preis: Landet der Treffer kleiner als gemessen oder nicht auf ihm, kostet der HoT
-  einen GCD, den die Heilung danach erspart hätte.
+- *Angekündigte Treffer* rechnet dieser Pfad mit (A1407), wo sie gemessen sind und das Mitglied treffen: einen Zauber auf
+  ihn (`TankbusterTable.PredictedShare`, `PredictedAimedShare`) und einen gelisteten Flächenzauber, der ihn erreicht und den
+  niemand mehr verlassen kann (`DataCenter.CastCannotBeLeft`). Je Treffer zählt der Anteil unter der Minderung, die dann
+  steht, abzüglich der Barriere, die dann noch steht; er fällt zwischen den Ticks, zwischen denen er landet.
+  - *Im Kampf:* Ein Mitglied bei 100 % mit einem DoT von 4 % je Tick fällt in sechs Ticks auf 76 %, über die Einzelschwelle; ein
+    angekündigter Raidwide von 30 % allein brächte es auf 70 %, nicht in Gefährdungsklasse 1. Beides zusammen drückt es
+    darunter, und nach dem Treffer braucht es Heilung.
+  - *Gerechnet* (DoT 4 oder 8 % je Tick, Treffer 20 oder 30 % nach 6 s, HoT 5 oder 9 % je Tick): Vor dem Treffer gelegt liegt der Tiefpunkt 12 bis
+    24 Punkte höher als einen GCD nach dem Treffer gelegt, bei gleich vielen GCDs, einem.
+  - *Verworfen: nichts ändern.* Der HoT kommt dann nach dem Treffer, kostet denselben GCD und lässt das Mitglied tiefer
+    stehen, wenn der nächste Treffer kommt.
+  - *Verworfen: Vorhersagen von BossModReborn mitrechnen.* Sie nennen keine Größe.
+  - *Preis:* Bricht der Gegner ab oder fällt der Treffer kleiner aus als gemessen, kostet der HoT einen GCD, den die
+    Heilung danach erspart hätte. Einen Tankbuster, den der Tankbuster-Plan erst nach dem HoT mindert, rechnet der Pfad zu
+    groß. Eine Fläche, die das Mitglied verlassen kann, zählt nicht; bleibt es stehen, kommt der HoT danach.
+  - *Neben der Vorausheilung* („Heilung vor dem angekündigten Treffer“) heilt er nicht doppelt: Sie geht vor, wo der
+    Treffer ein ungeschütztes Mitglied, dem Gesundheit fehlt, in Klasse 1 brächte.
 - *Gruppe:* der Gruppen-HoT, wenn mehr als ein Bedürftiger in seinem Wirkbereich steht – ein Einzel-HoT deckt genau
   einen, der Gruppen-HoT spart also ab dem zweiten einen GCD; gezählt, nicht gesetzt.
 - *Platz in der GCD-Folge:* nach Notheilung, Abwehr und Wiederbelebung, vor den Schadens-GCDs, nicht unter

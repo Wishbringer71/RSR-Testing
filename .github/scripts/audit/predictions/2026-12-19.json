@@ -454,6 +454,13 @@
   "match": "area series .* #\\d+: over, .* in all - one clean reading"
  },
  {
+  "id": "hot-against-dot-counts-announced-hit",
+  "archive": "A1407",
+  "kind": "present",
+  "situation": "heal over time against damage over time: ",
+  "match": "heal over time against damage over time: .*announced hits \\d+"
+ },
+ {
   "id": "bell-follow-up-not-chosen",
   "archive": "A1207",
   "kind": "absent",

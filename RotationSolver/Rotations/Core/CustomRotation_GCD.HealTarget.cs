@@ -373,6 +373,7 @@ public partial class CustomRotation
 			_ = text.Append($" | {DotOnParty.JobOf(member)} at {member.CurrentHp / (float)member.MaxHp:P0},"
 				+ $" {w.Tick:F0} HP per tick ({(w.Measured ? "measured" : "learned in this area")}),"
 				+ $" {w.Ticks} tick(s) within {w.Window:F1} s, heals over time on him {w.HotTick} HP x {w.HotTicks:F0},"
+				+ (w.Announced > 0f ? $" announced hits {w.Announced:P0}," : string.Empty)
 				+ $" lowest ahead {w.Low:P0} under {_hotAgainstDotThresholds.GetValueOrDefault(member.GameObjectId):P0}");
 		}
 

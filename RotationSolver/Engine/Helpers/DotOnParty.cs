@@ -29,7 +29,8 @@ internal static class DotOnParty
 	private readonly record struct Seen(DateTime Since, DateTime Last, bool StatesNoEnd, uint Area, bool Late);
 
 	/// <summary>How one member's damage ahead was weighed, for the trace of a decision.</summary>
-	internal readonly record struct Weighed(float Tick, bool Measured, int Ticks, float Window, uint HotTick, float HotTicks, float Low);
+	internal readonly record struct Weighed(float Tick, bool Measured, int Ticks, float Window, uint HotTick, float HotTicks, float Low,
+		float Announced);
 
 	private static readonly Dictionary<uint, Tick> _dot = [];
 	private static readonly Dictionary<(uint Member, uint Status), Tick> _hot = [];
@@ -40,6 +41,7 @@ internal static class DotOnParty
 	private static readonly Dictionary<uint, Weighed> _weighed = [];
 	private static readonly List<Instance> _gone = [];
 	private static readonly List<(float Left, float Strength)> _parts = [];
+	private static readonly List<(float LandsIn, float Share)> _hits = [];
 	private static bool _unsaved;
 
 	/// <summary>Whether any party member carries an enemy damage over time.</summary>
@@ -186,7 +188,8 @@ internal static class DotOnParty
 	/// <summary>
 	/// Every living party member whose enemy damage over time is known ahead, with the lowest share of his maximum HP
 	/// it alone takes him to within <paramref name="hotSeconds"/> - the time of a heal over time laid now -, the heals
-	/// over time already on him counted in; lowest first. A member under a heal over time that has not ticked yet is
+	/// over time already on him counted in, and the measured hits announced on him (concept 08, "Aufbau von H1 mit Lernen",
+	/// A1407); lowest first. A member under a heal over time that has not ticked yet is
 	/// left out until its first tick tells its size.
 	/// </summary>
 	internal static List<(IBattleChara Member, float Low)> Project(float hotSeconds)
@@ -245,8 +248,17 @@ internal static class DotOnParty
 			float top = member.MaxHp;
 			var health = (float)member.CurrentHp;
 			var low = health;
+			var announced = 0f;
+			var hit = 0;
+			DataCenter.CollectMeasuredHitsOn(member, window, _hits);
 			for (var k = 1; k <= dotTicks; k++)
 			{
+				// A hit lands between the ticks around it.
+				while (hit < _hits.Count && member.DotTicksBetween(0f, _hits[hit].LandsIn) < k)
+				{
+					TakeHit();
+				}
+
 				var loss = tick;
 				foreach (var (partLeft, strength) in _parts)
 				{
@@ -265,9 +277,21 @@ internal static class DotOnParty
 				low = Math.Min(low, health);
 			}
 
+			while (hit < _hits.Count)
+			{
+				TakeHit();
+			}
+
 			var lowRatio = low / top;
 			found.Add((member, lowRatio));
-			_weighed[member.EntityId] = new Weighed(tick, measured, dotTicks, window, hotTick, hotTicks, lowRatio);
+			_weighed[member.EntityId] = new Weighed(tick, measured, dotTicks, window, hotTick, hotTicks, lowRatio, announced);
+
+			void TakeHit()
+			{
+				announced += _hits[hit].Share;
+				health -= _hits[hit++].Share * top;
+				low = Math.Min(low, health);
+			}
 		}
 
 		found.Sort(static (a, b) => a.Low.CompareTo(b.Low));

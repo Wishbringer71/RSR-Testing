@@ -430,13 +430,6 @@ Ort: proaktive Ebene der Abwehr.
 Nächster Schritt: BossModReborn-Module und Guides auf periodische Treffer ohne Wirkbalken erheben, dann entscheiden.
 Konzept 08, „Die proaktive Schicht hängt fast vollständig an BossModReborn“.
 
-### HoT gegen DoT: angekündigter Treffer in Frage 1 nicht gerechnet · N
-
-Ein Mitglied unter einem DoT, das ein angekündigter Treffer zusammen mit dem DoT unter die Einzelschwelle, aber nicht in
-Gefährdungsklasse 1 drückt, bekommt vor dem Treffer weder einen HoT noch eine Vorausheilung. Ort: Pfad „HoT gegen DoT“
-(Frage 1). Nächster Schritt: angekündigte Treffer mit gemessenem Anteil und Maske in Frage 1 rechnen; dann Code.
-Konzept 08, „Aufbau von H1 mit Lernen“.
-
 ### Stopp schädlicher Wirkungen: Wahrscheinlichkeit des Schadens nicht gemessen · N
 
 Ein Gegner, der mit jedem Wirken eine kurze Verwundbarkeit legt, kostet ab dem zweiten Wirken jedes Mal einen GCD ohne
