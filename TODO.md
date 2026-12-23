@@ -63,14 +63,6 @@ unter Starry Muse aus. Hyperphantasia (30 s) kann Starry Muse (20 s) überdauern
 White dann entgegen dem Text. Ab Werk (5) kein Unterschied. Ort: `PCT_Reborn`, `SpendPaint`. Nächster Schritt: im Loop
 klären, welches Verhalten im Kampf besser ist, dann Text oder Code angleichen. Konzept 19, Zeile „Damage Dealer“.
 
-### Maschinist: Rücklage von Doppelschach und Schachmatt verfällt in der Überhitzung · N
-
-`CooldownCheck` hält beide Aktionen außerhalb eines Fensters nahe an der dritten Ladung; in der folgenden
-Überhitzung verfällt die Erstattung von Blazing Shot, im Mittel rund zwei Drittel eines Einsatzes je Überhitzung
-[Schätzung]. Allein ohne Trank und in Gruppen ohne Raidbuffs kostet die Regel damit Schaden, die sie bringen sollte;
-dazu Karte des Astrologen, Gruppe aus zwei und „Burst automatically“ aus unbeschrieben. Ort: `MCH_Reborn`,
-`DamageWindowOpen`. Nächster Schritt: die 253 Einsätze vom 09.12.2026 ohne die Lieder nachzählen (Ausgangswert der Vorhersage), Lademodell mit Überhitzung, Loop zur Konstruktion, dann Code. Konzept 01, „MCH“, „Ladungen für das Fenster der Gruppe und den Trank“.
-
 ### Anzeige der gelernten Tabellen: Wirkender und Gebiet fehlen · N
 
 Die Reiter der Aktionsspeicher zeigen keinen Wirkenden und kein Gebiet, die Regel 10 und seine Prüffrage verlangen; er
@@ -1066,14 +1058,6 @@ danach wird sie nicht mehr gestoppt.
 Ort: Sichtungen der schädlichen Casts.
 Nächster Schritt: ein Mitglied mit dem gelernten Status nicht als erreicht zählen; dann Code.
 Konzept 13, „Stufe 7: Gelernte Listen außerhalb der Schadenstabellen“.
-
-### Maschinist: volle Ladungen von Doppelschach und Schachmatt verfallen im Flammenwerfer · N
-
-Auf genau drei Gegnern mit vollen Ladungen kostet der Flammenwerfer rund 80 Potenz, statt zu gewinnen, weil in seinen
-10 s je Aktion ein Drittel einer Ladung verfällt.
-Ort: Einsatzregel des Flammenwerfers.
-Nächster Schritt: eine volle Ladung im Weave vor dem Kanal ausgeben; dann Code.
-Konzept 01, MCH, „Flamethrower fällt anstelle des Füllers auf ein stehendes Rudel“.
 
 ### Rotmagier: Manaleiter vor Embolden ohne Herleitung · N
 

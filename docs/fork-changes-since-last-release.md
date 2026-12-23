@@ -111,13 +111,11 @@ recorded cases his own attacks brought most of the healing Walking Dead asks for
 
 ## Machinist
 
-- **Double Check and Checkmate wait for a damage window.** With `Burst automatically` on, both went as soon as a charge
-  was ready. They now go in Overheated or while a raid buff another member was seen to set is on you or the target,
-  or under a tincture, and otherwise only when all charges would be full within this GCD and the next.
 - **Flamethrower waits for any announced area attack**, also one too small to mitigate: the rule asks whether you may
   have to move, not how hard the hit lands.
 - **Queen Overdrive before the last enemy falls** goes by the corrected forecast of the group's end; the old one ran
   long in the last seconds, so the finisher could come too late to land.
+- **Double Check and Checkmate go as soon as a charge is ready**, also with `Burst automatically` off. Before, with it off, they waited until their charges were nearly full, so the recast each Blazing Shot takes off them in Overheated was lost.
 
 ## Black Mage
 

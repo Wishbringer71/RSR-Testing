@@ -4463,8 +4463,8 @@ Prüfung nach `CanUse` bleibt unerklärt, wie Sternensturz am 20.11.2026.
     Ganzen hielt nicht (88 Abilities in 77 GCDs über den Kampf), die offene Abwehrflagge ebenso wenig: Nach
     „single defence open, nothing chosen" läuft die Wahl weiter zu `AttackAbility`. Den Laufstabilisator sperrte die
     Gruppe des Vorjobs bis 47,5 s, die Überhitzung folgte ihm (A867, A868). Doppelschach hielt seine letzte Ladung
-    außerhalb eines Fensters zurück; die Messzeile zeigte das am 20.11.2026 als „Cooldown:ChargesKept“, und der Fehler
-    lag im Burst-Signal (Konzept 01, „MCH“, „Ladungen für das Fenster der Gruppe und den Trank“; A968, A1078). Ungeklärt
+    zurück; die Messzeile zeigte das am 20.11.2026 als „Cooldown:ChargesKept“. Seither geht jede Ladung, sobald sie bereit
+    ist (Konzept 01, „MCH“, „Doppelschach und Schachmatt gehen, sobald eine Ladung bereit ist“; A1336). Ungeklärt
     ist Schachmatt: Es kam bei 53,4 s, 3,5 s bevor seine Gruppe 16 nach dem Dunkelritter (Salzige Erde) endete (TODO,
     „Bereit, aber nicht genutzt: Schachmatt vor dem Ende der Gruppe des Vorjobs“).
   - Beim Beschwörer hielt die Abwehr an der Puppe Sol-Bahamut über `RadiantAegisDueBeforeDemi` 40 s zurück. Seither
@@ -6547,7 +6547,7 @@ was zentral für alle Jobs gilt:
 | vorhergesagte Pause (BossMod) | „Grundlage: wie RSR entscheidet“, *Pause aus der Zeitleiste von BossMod* | letzte Waffenfertigkeit vor der Pause; eigene Verstärker warten vor der Pause (K1); volle Stütze unter Walking Dead; kein Zeitgeber, kein DoT |
 | Kampfende (TTK) | „K2 – Kampfende: Grundlagen“, *Gemessen* | kein DoT auf Gegner, die bald sterben; `HoldCostsUse` für Manafication, die Abklingzeiten vor der Mondflöte, die Verstärker vor einer Pause (K1) und Phantom Aim; freie Ladungen vor dem Tod des Bosses (K2); Flächen zählen nur, wer den Treffer erlebt (K5) |
 | Burst-Uhr oder Burst-Schalter | alle außer BLU, BST, GNB, PLD, SAM, SGE, WHM | Tinktur, Phantom Aim (`BurstClock`) |
-| Buffs der anderen in der Gruppe | RPR (eigene Liste), SMN (`GroupBurstWatch.AnySeen`), MCH (`DamageWindowOpen`, K3) | Beobachtung der Raidbuffs der Gruppe (`GroupBurstWatch`, K3) |
+| Buffs der anderen in der Gruppe | RPR (eigene Liste), SMN (`GroupBurstWatch.AnySeen`) | Beobachtung der Raidbuffs der Gruppe (`GroupBurstWatch`, K3) |
 | vorhergesagte Bewegung | keine (PLD, SCH und SMN lesen die vergangene Bewegungszeit; SMN zählt Bewegung erst nach 0,3 s, Upstream 996f28183) | ja: Ein Zauber, der länger wirkt als BossMods erlaubte Wirkzeit (`Hints.MaxCastTime`), beginnt nicht, und der Zaubernde nimmt dann einen Sofortzauber (C6, `ExceedsBossModCastLimit`, `NoCastFitsNow`); die Bewegungssperre liest die nächste Gefahrenzone |
 | Raidwide (BossMod) | BRD, DNC, MCH, SMN | Minderung und Heilung (`StateUpdater`, Konzept 08) |
 
@@ -6560,8 +6560,8 @@ vorhergesagte bewegungen nicht von allen jobs gelesen? gründe?"; an der Version
   alle Burst-Aktionen zugleich und kennt keine Dauer (K1). Allgemein gebaut ist das Halten eines eigenen Verstärkers vor
   einer Pause (K1, A914).
 - *Raidbuffs:* Allein der Schnitter liest sie, mit einer Liste von Hand aus Beirutas Überarbeitung (d5fb87b69,
-  09.11.2026). Die allgemeine Erkennung über die Texte der Raidbuffs ist K3; sie lesen der Beschwörer (ob in
-  diesem Kampf Raidbuffs kommen, A974) und über `DamageWindowOpen` der Maschinist (ob jetzt einer anliegt, A1078).
+  09.11.2026). Die allgemeine Erkennung über die Texte der Raidbuffs ist K3; sie liest der Beschwörer (ob in
+  diesem Kampf Raidbuffs kommen, A974).
 - *Bewegung:* Die Vorhersage *liest* RSR für jeden Job zentral (Tabelle). Die Rotationen brauchen sie dafür nicht. Was
   fehlt, ist die umgekehrte Richtung: Sofortzauber für eine kommende Bewegung aufheben, solange man noch steht (K4). Das
   ist je Job verschieden, weil jeder andere Sofortzauber hat.
@@ -6604,10 +6604,9 @@ sinnvoll? gibt es ein besseres optimum? hybrid?"):
   in denen die Liste kurzsichtig ist: halten oder jetzt drücken (Verstärker, Abklingzeiten, Ladungen, Leiste). Er rechnet
   dafür den Rest des Kampfes mit gemessenen Größen – Kampfende aus `GetCorrectedTTK`, Pause aus BossMod, ob ein Raidbuff
   der Gruppe anliegt (K3) – und rechnet bei jeder Entscheidung neu, statt einem einmal gefassten Plan zu folgen.
-- *Gebaut ist davon kein Planer,* sondern drei einzelne Haltefragen an der allgemeinen Stelle ihrer Aktion: Verstärker
-  vor einer Pause (K1, `HeldForDowntime` in `BasicCheck`), Ladungen vor dem Tod des Bosses (K2, `CooldownCheck`),
-  Ladungen für ein offenes Fenster (Maschinist, `DamageWindowOpen` aus K3). Jede entscheidet für sich; das Fenster der
-  Gruppe geht nur als Zustand ein, nicht als Vorhersage (K3). Phantom Aim (`HoldCostsUse`) zählt Einsätze bis zum
+- *Gebaut ist davon kein Planer,* sondern zwei einzelne Haltefragen an der allgemeinen Stelle ihrer Aktion: Verstärker
+  vor einer Pause (K1, `HeldForDowntime` in `BasicCheck`), Ladungen vor dem Tod des Bosses (K2, `CooldownCheck`).
+  Jede entscheidet für sich; das Fenster der Gruppe geht in keine ein (K3). Phantom Aim (`HoldCostsUse`) zählt Einsätze bis zum
   Kampfende; das Modell zu K1 ist ein Skript außerhalb des Spiels, das Schwellen herleitet.
 - *Wo ein Plan je Job dazukommt (K6):* nur wo der Job eine echte kombinatorische Wahl hat und ein Modell den Gewinn
   belegt, wie die Ketten des Beastmasters (A886). Wo die Standardrotation fest und schon optimal ist, kostet ein Plan nur.
@@ -6615,8 +6614,7 @@ sinnvoll? gibt es ein besseres optimum? hybrid?"):
   stören. Ein Beispiel: Halten des Verstärkers und Sparen der Leiste für dasselbe Fenster, jede für sich richtig,
   zusammen zu spät. Die Antwort wäre ein Planer für alle offenen Haltefragen eines Frames, der sie gemeinsam rechnet; er
   ist nicht gebaut. Die gebauten Fragen entscheiden einzeln: Der Verstärker hält vor der Pause, seine Burst-Aktionen
-  gehen („K1, erster Schritt – Grundlagen“); Doppelschach und Schachmatt sammeln für ein Fenster gegen die nächste
-  Überhitzung (Konzept 01, „MCH“, „Ladungen für das Fenster der Gruppe und den Trank“). *Tragende Annahme:* Einzeln
+  gehen („K1, erster Schritt – Grundlagen“); zurückgehaltene Ladungen gehen vor dem Tod des Bosses (K2). *Tragende Annahme:* Einzeln
   entschieden kosten sie zusammen nicht mehr, als ein gemeinsamer Planer gewönne. *Lauf:* `burst_downtime_model.py` mit
   einem Verstärker und einer Leiste im selben Fenster, einzeln gegen gemeinsam entschieden. *Vorhersage:* Der Saldo der
   einzeln entschiedenen Fragen liegt in keiner Lage des Modells unter dem gemeinsamen; widerlegt, wenn eine Lage
@@ -6933,8 +6931,7 @@ Phantom Aim“).
   Divination, Brotherhood, Starry Muse, Arcane Circle, Serpent's Ire). Er sperrt alle Burst-Aktionen zugleich und kennt
   keine Dauer; vor einer Pause soll nur warten, wessen Fenster in sie hineinreicht (t < d je Aktion). Als
   „im Fenster verbrauchen" liest ihn nur der Astrologe bei Astral Draw (`usedUp: IsBurst`), ohne Wirkung, weil Astral
-  Draw keine Ladungen hat; der Maschinist liest dafür `DamageWindowOpen` (Konzept 01, „MCH“,
-  „Ladungen für das Fenster der Gruppe und den Trank“).
+  Draw keine Ladungen hat.
 - *Der allgemeine Ort:* Jede Aktion nennt die Status, die sie gibt (`ActionSetting.StatusProvide`), und
   `BasicCheck` prüft jede Aktion. Ein Verstärker ist erkennbar am englischen Wirktext seines Status („damage dealt is
   increased", kritische Treffer, Direkttreffer; wie der DoT an „Sustaining damage over time", „Wahl des DoT-Ziels“), seine Dauer am Wirktext
@@ -7039,8 +7036,7 @@ Phantom Aim“).
   ist sie frei („Gebaut (A916)“). Kein Eingriff in die Rotationen.
 - *Wofür eine Ladung zurückgehalten wird:* für den eigenen Burst (Burst-Uhr). Frei ist sie, wenn der Boss stirbt, bevor
   der nächste eigene Burst kommt (die Uhr des eigenen Bursts, wie *Gebaut* sie nennt; `GetCorrectedTTK`). Das ist eine
-  Annahme: Die Rotationen binden `usedUp` an ihren eigenen Verstärker oder an `DamageWindowOpen`
-  („K3 – Fenster der Gruppe am Spiel messen“, *`DamageWindowOpen` – Raidbuff liegt an*), nicht an die Burst-Uhr. Kommt
+  Annahme: Die Rotationen binden `usedUp` an ihren eigenen Verstärker, nicht an die Burst-Uhr. Kommt
   der eigene Verstärker vor dem Tod, die Uhr aber danach, gibt K2 eine Ladung frei, die im Verstärker gefallen wäre;
   Preis: höchstens der Aufschlag des Verstärkers auf einen Einsatz, in einem schmalen Band vor dem Tod. *Offen, mit
   Preis* (TODO, „Kampfende: Rücklage an das Fenster ihrer Rotation, Ladungen zwischen zwei Rudeln“): Konstruktion – eine
@@ -7193,8 +7189,7 @@ Phantom Aim“).
   Maß Überlagerung in Sekunden; verworfen bleibt das Warten, wenn Halten im Mittel nicht mehr Überlagerung bringt, als
   es an verschobenen eigenen Fenstern kostet. Preis bis dahin: Wo die Uhr trägt, liegt ein Verstärker neben dem Burst
   der anderen. Die Beobachtung bleibt: Sie sagt, *ob* Gruppen-Buffs kommen; ihre Leser sind der Beschwörer
-  (`GroupBurstWatch.AnySeen`; Konzept 12, „Ein Beschwörer: Zündung vor der Burst-Beschwörung“, A974: Searing Light bei Abklingzeit nur dann) und, über den Zustand
-  „Raidbuff liegt an“, der Maschinist (*`DamageWindowOpen` – Raidbuff liegt an*). *Gegenthese (feste Gruppe, Savage):*
+  (`GroupBurstWatch.AnySeen`; Konzept 12, „Ein Beschwörer: Zündung vor der Burst-Beschwörung“, A974: Searing Light bei Abklingzeit nur dann). *Gegenthese (feste Gruppe, Savage):*
   Dort hielte der Takt. Nicht widerlegt, aber nicht sein Profil; diese Messung ist das Werkzeug, mit dem ein späterer
   Upload aus einer festen Gruppe das zeigen würde (Skript im Archiv A977).
 
@@ -7215,7 +7210,11 @@ Phantom Aim“).
     liegen fast ständig an, das Fenster stünde fast immer offen); die Burst-Uhr (`BurstClock.InBurstNow`: beim
     Maschinisten fragt die Rotation die Tinktur nur im Wildfeuer, derselbe Einwand); der vorhergesagte Gruppenburst
     (`GroupBurstWatch.NextIn`, „Gemessen: Warten auf die Uhr verworfen“).
-  - *Leser:* der Maschinist (Konzept 01, „MCH“, „Ladungen für das Fenster der Gruppe und den Trank“). Wo die Rotationen
+  - *Leser:* keiner im Fork; Autoren abgeleiteter Rotationen steht er offen, und drei offene Fragen hängen an ihm (TODO,
+    „Maschinist: Reassemble unter liegendem Buff und im eigenen Trankfenster“, „K6: Ladungen im Fenster der Gruppe ohne
+    eigenen Buff je Job“, „K3: Warten auf die Gruppe nach Überlagerung nachmessen, Liste des Schnitters“). Doppelschach
+    und Schachmatt des Maschinisten für das Fenster zu sammeln kostet Schaden (Konzept 01, „MCH“, „Doppelschach und
+    Schachmatt gehen, sobald eine Ladung bereit ist“). Wo die Rotationen
     des Forks `usedUp` an ein Fenster binden, lesen sie ihren eigenen Verstärker (Dragoon Lance Charge, Rotmagier
     Embolden, Revolverklinge No Mercy, Paladin Fight or Flight, Krieger Inner Release, Ninja Trick Attack; Suche über
     `RotationSolver/Rotations` ohne Churin, Beiruta, PvP und begrenzte Jobs, 16.12.2026); ihr Fenster ist ihr eigener
@@ -7324,9 +7323,8 @@ ist.
     (Konzept 01, RPR, „Soulsow in der Pause“, A271).
   - *Schwarzmagier, Umbral Soul*
     „Grants Umbral Ice III and 3 Umbral Hearts, and also restores 10,000 MP when used while outside of combat. Can only be executed while under the effect of Umbral Ice.“ Genutzt, ohne Gegner in Reichweite außerhalb des Kampfs und im Kampf (Konzept 01, „BLM“, „Pause zwischen zwei Rudeln (Stufe 1)“).
-- *Ladungen für das Fenster der Gruppe und den Trank:* Maschinist, Doppelschach und Schachmatt (Konzept 01, „MCH“,
-  „Ladungen für das Fenster der Gruppe und den Trank“); die Größe dahinter gilt für alle Jobs (K3, *`DamageWindowOpen` –
-  Raidbuff liegt an*).
+- *Ladungen für das Fenster der Gruppe sammeln:* beim Maschinisten gerechnet und verworfen (Konzept 01, „MCH“,
+  „Doppelschach und Schachmatt gehen, sobald eine Ladung bereit ist“, A1336).
 - *In der Pause auf die Rückkehr vorbereiten* (Vorbild BossMod: der Mönch nutzt die Pause für Form und Perfect Balance
   bis zur Rückkehr, `UptimeIn`; „Vorbild: die Kampfrotationen von BossMod“): nicht gebaut; je Job, welche Vorbereitung
   über die Pause trägt. Offen (TODO, „K6: in der Pause auf die Rückkehr vorbereiten“).

@@ -41008,6 +41008,23 @@ in keiner Sprache eingepflegt.
 - *Vorhersage:* In The Whorleater schreibt `DefenseTrace.log` für einen Heiler oder Magier „left alone“ nur mit Status
   477 (Schwanz), nie mit 478 (Kopf). Eine Zeile mit 478 widerlegt es.
 
+### A1336 · Doppelschach und Schachmatt gehen, sobald eine Ladung bereit ist (23.12.2026)
+
+- *Lage:* Seit A1078 hielt der Maschinist beide Aktionen außerhalb von Überhitzung und Gruppenfenster bis kurz vor dem
+  Überlaufen. Die nächste Überhitzung traf auf volle Ladungen, und die 15 s, die jeder Blazing Shot beiden abnimmt,
+  verfielen.
+- *Messung:* Mitschnitt vom 09.12.2026 (vor A1078): 510 Einsätze in 39 Minuten, 261 davon in einem Raidbuff eines
+  anderen oder im Trank, die 36 % der Zeit deckten, ohne Lieder des Barden. Die Überhitzung liegt ohnehin im Burst.
+- *Modell* (`machinist_balance_model.py`, Teil 5, acht Kämpfe mit den Buffzeiten dieses Mitschnitts): Halten kostet
+  2,6 % des Schadens beider Aktionen; Sammeln nur in den letzten 5 bis 60 s vor dem nächsten Buff bringt +0,05 bis
+  −0,8 %. Nur bei einem exakten gemeinsamen Raster aller Buffs gewinnt es (bis 1 %).
+- *Jetzt:* Jede Ladung fällt im nächsten freien Weave, auch mit „Burst automatically“ aus. Damit entfällt der Punkt, dass
+  volle Ladungen im Flammenwerfer verfallen: Vor dem Kanal liegen keine vollen Ladungen mehr.
+- *Prüfgrad:* Compile, Modell an gemessenen Buffzeiten. Der Mitschnitt vom 19.12. mit der alten Regel ist zu kurz für
+  einen Vergleich (142 s Kampf). `DamageWindowOpen` bleibt öffentlich; drei offene Punkte im TODO hängen daran.
+- *Vorhersage:* Im nächsten Mitschnitt mit eigenem Doppelschach liegen die Einsätze, geteilt durch Kampfzeit / 15 s plus
+  Blazing Shots, bei rund 1,1 wie am 09.12.; unter 1,0 widerlegt es.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
@@ -41456,3 +41473,4 @@ geben den Stand vom 14.10.2026 wieder.
 | C291 | „Für Ressourcen zählt das Überlaufen, nicht der Einsatz“ (Konzept 03, aus der Erhebung A464): eine gesparte Leiste könne nur durch Überlaufen verloren gehen | Widerrufen in A1304: Sie verfällt auch mit dem Tod des letzten Bosses, beim Schnitter ein ganzer Enshroud | A464, A1304 |
 | C292 | Konzept 13 und 08 (aus einer Gemeinschaftsquelle): Treffer unsichtbarer Helfer tragen die Debuffs des Bosses nicht | Widerrufen in A1310: Gemessen an 13.153 Helfertreffern mindern Reflexion, Stumpfsinn und Zermürben auf dem Boss sie so stark wie seine eigenen Treffer | A1310 |
 | C293 | Die Linie ab Werk der Pull-Rückhaltung (30 %) liegt nicht beim Minimum der Toten; bei 15 % sterben weniger Tanks | Widerrufen in A1332: gerechnet ohne kritische Klasse und Unverwundbarkeit; mit beiden liegen 15 bis 30 % beieinander | A1332 |
+| C294 | Doppelschach und Schachmatt für ein Fenster der Gruppe zu sammeln bringt Schaden (A1078, nach The Balance) | Widerrufen in A1336: An den gemessenen Buffzeiten kostet das Halten 2,6 % des Schadens beider Aktionen, weil die Überhitzung auf volle Ladungen trifft; ihre Einsätze liegen ohne Sammeln 1,42-mal so oft im Fenster wie seine Zeit | A1336 |

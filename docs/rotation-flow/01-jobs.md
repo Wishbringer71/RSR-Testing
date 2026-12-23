@@ -1063,65 +1063,43 @@ Hook-Profil  CountDown · GeneralGCD · Emergency · Attack · DefenseArea · De
 **12 Level-Ketten-Glieder** (gezählt am 02.10.2026) — mit Abstand die meisten aller Jobs. MCHs `GeneralGCD` ist fast
 vollständig eine Abfolge von Aufstiegsstufen. Reassemble und die Buffs: Konzept 17.
 
-**Ladungen für das Fenster der Gruppe und den Trank** (gebaut A1078; die Größe `DamageWindowOpen`: Konzept 03,
-„K3 – Fenster der Gruppe am Spiel messen“):
-- *Anforderung:* The Balance, Machinist Basic Guide (Stand Patch 7.3, wörtlich gelesen am 16.12.2026):
-  „Weave Checkmate and Double Check as necessary to not overcap their charges. However, try to pool them for all burst windows and especially all pot windows.“ Im Kampf: Eine Ladung, die in einem Raidbuff der Gruppe oder im Trank fällt, trifft um dessen Aufschlag härter; eine, die überläuft, ist verloren.
-- *Sachstand vorher:* `MCH_Reborn` gab Doppelschach und Schachmatt (darunter Gauss Round und Ricochet) mit
-  `usedUp: IsBurst || IsOverheated` frei. `IsBurst` ist mit „Burst automatically“ (ab Werk an) immer wahr
-  (`StateUpdater.StatusFromCmdOrCondition`); jede Ladung ging, sobald sie bereit war, und keine wartete auf ein Fenster.
-  Mit der Option aus hielt `CooldownCheck` („Cooldown:ChargesKept“) sie bis kurz vor dem Überlaufen und ließ sie nur in
-  der Überhitzung frei, auch in keinem Fenster.
-- *Gemessen* (sein Mitschnitt vom 09.12.2026, ganz, der einzige mit eigenem Doppelschach; Zählung vom 16.12.2026): 512
-  Einsätze von Doppelschach und Schachmatt, davon 253 (49 %) unter einem Raidbuff der Gruppe auf ihm oder seinem Ziel
-  oder unter dem Trank. 234 der übrigen fielen, als nach einem Lademodell (drei Ladungen, 30 s, 15 s weniger je Blazing
-  Shot oder Heat Blast) noch keine dritte Ladung drohte [Schätzung: das Modell kennt die Ladungen zu Kampfbeginn nicht].
-  Die Fenster deckten 29 % seiner Kampfzeit (ohne die Lieder des Barden 22 %), der Trank 3 %.
-- *Optionen.* (0) wie bisher. (a) `DamageWindowOpen` – ein beobachteter Raidbuff eines anderen auf dem Spieler oder
-  seinem Ziel, oder der Trank (Konzept 03, „K3 – Fenster der Gruppe am Spiel messen“). Das eigene Wildfeuer, jeder
-  schadenserhöhende Status, die Burst-Uhr und der vorhergesagte Gruppenburst sind dort mit Grund verworfen.
-- *Abwägung (a):* liest, was jetzt auf dem Spieler liegt, keine Vorhersage. Schwäche: Allein ohne Trank und in einer
-  Gruppe ohne Raidbuffs gibt es kein Fenster; dann gehen die Ladungen kurz vor dem Überlaufen, und die Rücklage verliert
-  in jeder Überhitzung Ladezeit (*Falsifikation*). Wie die Regel mit „Burst automatically“ aus wirkt, ist nicht
-  beschrieben (offen, „Maschinist: Rücklage von Doppelschach und Schachmatt verfällt in der Überhitzung“).
-- *Entscheidung:* (a). Der Maschinist gibt seine Ladungen frei bei `IsOverheated` (Blazing Shot nimmt beiden je 15 s,
-  ohne Verbrauch liefen sie über) oder `DamageWindowOpen`, sonst hält `CooldownCheck` sie, bis alle Ladungen binnen des
-  laufenden und des nächsten GCD voll wären (`gcdCountForAbility: 1`): Doppelschach und Schachmatt laden gleichzeitig
-  nach und laufen zusammen über; ein GCD früher gibt ihnen zwei Webe-Plätze mehr neben Reassemble, Hypercharge,
-  Wildfeuer und der Königin.
-- *„Burst automatically“:* Ihr Text sagt, die Rotationen nutzten ihre Burst-Fähigkeiten, sobald sie bereit sind.
-  Doppelschach und Schachmatt sind keine – sie geben keinen Verstärker –, die Option bleibt unberührt.
-- *Falsifikation.* Kein Defekt? 234 Einsätze außerhalb jedes Fensters bei freier Ladung, gegen The Balance. Option
-  falsch? Außerhalb eines Fensters ja. Die Rücklage hält beide Aktionen nahe an ihrer dritten Ladung (gespeicherte
-  Ladezeit je Aktion etwa 55 bis 87 s von 90 s); vorher standen sie nach jedem Einsatz bei Bereitschaft nahe null. In
-  der Überhitzung nimmt jeder Blazing Shot beiden je 15 s
-  („Reduces the recast time of both Double Check and Checkmate by 15s“, 36978; drei Ladungen zu 30 s, 36979 und 36980;
-  xivapi, 17.12.2026), während ein Webe-Platz einen Einsatz von 30 s verbraucht und die Zeit weiterläuft. Auf fast volle
-  Plätze verfällt die Erstattung: in fünf Blazing Shots, bei abwechselndem Einsatz, bei 55 s gespeicherter Ladezeit
-  nichts, bei 60 s rund 5 s, bei 87 s rund 50 s, im Mittel über 55 bis 87 s rund 21 s, also rund zwei Drittel eines
-  Einsatzes von 180 Potenz je Überhitzung [Schätzung: Rechnung vom 17.12.2026 ohne weitere Webe-Aktionen in der
-  Überhitzung; Wildfeuer und die Königin nehmen Plätze und erhöhen den Verlust]. Gewinn dagegen: der Aufschlag des
-  Fensters auf höchstens sechs gesammelte Einsätze. Allein ohne Trank und in Gruppen ohne Raidbuffs kostet die Regel
-  damit Schaden, wo sie keinen bringen kann; fällt ein Fenster mit Hypercharge zusammen, reichen fünf Webe-Plätze nicht
-  für gesammelte und erstattete Einsätze. The Balance zieht dieselbe Grenze
-  („Weave Checkmate and Double Check as necessary to not overcap their charges“). *Offen, mit Preis* (TODO,
-  „Maschinist: Rücklage von Doppelschach und Schachmatt verfällt in der Überhitzung“): Konstruktion – gesammelt wird
-  nur, wenn in diesem Kampf ein Fenster kommen kann (ein anderes Mitglied hat einen Raidbuff gesetzt, oder der Trank ist
-  bereit); vor Hypercharge gehen Ladungen, bis die nächste Überhitzung die Erstattung aufnimmt, die Grenze aus einem
-  Lademodell mit Überhitzung hergeleitet. Preis bis dahin: rund zwei Drittel eines Einsatzes je Überhitzung außerhalb
-  eines Fensters. Ein Fenster, während beide Ladungen leer sind, ist dasselbe wie bisher. Ausgeliefert, und nichts
-  ändert sich – warum? Allein ohne Trank, oder kein Mitglied legt Raidbuffs: Dann öffnet kein Fenster, und es bleibt der
-  Verlust in der Überhitzung. *Vorhersage* (von Hand am nächsten Mitschnitt mit eigenem Doppelschach in einer Gruppe,
-  gezählt wie am 09.12.): Das Verhältnis aus dem Anteil der Einsätze im Fenster und dem Anteil der Kampfzeit im Fenster,
-  beide ohne die Lieder gezählt, steigt über den Ausgangswert vom 09.12.2026, und die Einsätze je Minute sinken nicht.
-  Widerlegt, wenn das Verhältnis gleich bleibt oder die Einsätze je Minute fallen. Der Anteil allein unterscheidet
-  nicht: Schon vorher lagen 49 % der Einsätze in Fenstern, die 22 bis 29 % der Zeit deckten, weil die Überhitzung mit
-  dem Burst zusammenfällt, und mehr Raidbuffs heben ihn ohne jede Regel. Der Ausgangswert ist offen, bis die 253
-  Einsätze ohne die Lieder gezählt sind (TODO,
-  „Maschinist: Rücklage von Doppelschach und Schachmatt verfällt in der Überhitzung“).
-- *Prüfmittel:* keines. Die Wirkung zeigt nur ein Mitschnitt (die *Vorhersage* unter *Falsifikation*); ein Skript, das
-  die Zeile im Code sucht, prüfte nur, dass sie steht, nicht dass sie wirkt.
-- *Kosten:* die der Größe (Konzept 03, K3, *`DamageWindowOpen` – Raidbuff liegt an*).
+**Doppelschach und Schachmatt gehen, sobald eine Ladung bereit ist** (A1336; darunter Gauss Round und Ricochet):
+- *Regel:* Jede Ladung fällt im nächsten freien Weave, zuerst die Aktion mit mehr gespeicherter Ladezeit. RSR sammelt
+  nicht für den Burst der Gruppe oder den Trank. Vorrang im Weave haben Reassemble, Laufstabilisator, Wildfire, die
+  Königin und Hypercharge.
+- *Mechanik* (xivapi, 23.12.2026): je drei Ladungen zu 30 s, 180 Potenz auf das erste Ziel, 30 % weniger auf jedes
+  weitere. Jeder Blazing Shot (240 Potenz, fünf je Überhitzung) und Heat Blast nimmt beiden je 15 s ab. Eine
+  Überhitzung gibt so 150 s Ladezeit zurück, fünf Einsätze – genau so viele, wie zwischen fünf Blazing Shots Platz
+  haben. Wer mit vollen Ladungen in die Überhitzung geht, verliert die Rückgabe.
+- *Gemessen* (Mitschnitt vom 09.12.2026, 39 Minuten Kampf als Maschinist, damals ohne Sammeln): 510 Einsätze, 13,0 je
+  Minute, 309 Blazing Shots. 261 Einsätze (51 %) lagen in einem Raidbuff eines anderen oder im Trank, die zusammen 36 %
+  der Zeit deckten, ohne die Lieder des Barden. Die Einsätze fallen also ohne jede Regel 1,42-mal so oft in ein Fenster,
+  wie die Zeit es erwarten ließe: Die Überhitzung liegt im Burst.
+- *Optionen, gerechnet* (`machinist_balance_model.py`, Teil 5; acht Kämpfe von 162 bis 337 s mit den Buffzeiten dieses
+  Mitschnitts, je fünfmal um bis zu 6 s verschoben; Änderung am Schaden beider Aktionen gegen (0)):
+  (0) sofort – geltend. (a) Bis kurz vor dem Überlaufen halten, außer in Überhitzung und Fenster: −2,6 %, weil die
+  Überhitzung auf volle Ladungen trifft. (b) Nur sammeln, wenn das nächste Fenster nach der Uhr der Gruppe in höchstens
+  H Sekunden kommt und vor den vollen Ladungen: H = 5 s +0,05 %, 10 bis 20 s −0,02 bis −0,09 %, 40 s −0,4 %, 60 s
+  −0,8 %. (c) Sammeln, solange Heat für Wildfire zurückgehalten wird: am regelmäßigen Raster gerechnet nicht besser als
+  (b) mit 20 s.
+- *Abwägung:* (b) gewinnt nur, wo alle Buffs der Gruppe genau alle 120 s gemeinsam liegen (bis 1 % bei 20 s). In den
+  gemessenen Kämpfen liegen sie bis zu 30 s auseinander; ein Einsatz, der auf den ersten wartet, verpasst nichts, was
+  der sofortige nicht auch trifft. Der Gewinn liegt unter der Streuung des Modells, der Preis ist eine Regel, die an der
+  Uhr anderer Spieler hängt.
+- *Abweichung von The Balance:* Der Machinist Basic Guide (Stand Patch 7.3, gelesen am 16.12.2026) rät, für Burst und
+  Trank zu sammeln, ohne einen Betrag zu nennen. Der Rat gilt für Gruppen mit gemeinsamem Raster; die Messung oben zeigt,
+  dass der größte Teil davon über die Überhitzung ohnehin geschieht.
+- *Lagen:* Allein, zu zweit und in Gruppen ohne Raidbuffs gibt es kein Fenster, sofort ist dort immer richtig. Unter
+  Trank oder Karte des Astrologen fällt, was bereit ist. „Burst automatically“ aus hält diese Aktionen nicht: Sie sind
+  keine Burst-Fähigkeiten, ihr Zurückhalten ließe sie überlaufen.
+- *Falsifikation:* *Kein Defekt, das Sammeln brachte die Ladungen ins Fenster:* 27 % mehr Einsätze im Fenster, aber 4 %
+  weniger insgesamt; bei 5 bis 10 % Aufschlag überwiegt der Verlust. *Option falsch, eine feste Gruppe hat das Raster:*
+  zutreffend, dort bleibt bis zu 1 % des Schadens zweier Aktionen liegen; ein Mitschnitt einer solchen Gruppe zeigte
+  es am Verhältnis von Einsätzen zu Zeit im Fenster. *Nichts ändert sich:* In der Überhitzung und im Fenster nicht;
+  dazwischen fällt die Ladung jetzt sofort, die `CooldownCheck` bis dahin hielt.
+- *Prüfgrad:* Modell an gemessenen Buffzeiten, Mitschnitt vor dem Sammeln. *Vorhersage* (von Hand am nächsten Mitschnitt
+  mit eigenem Doppelschach): Einsätze geteilt durch (Kampfzeit / 15 s + Blazing Shots) liegen wie am 09.12.2026 bei rund
+  1,1; widerlegt unter 1,0.
 
 **Hypercharge über Heat gegen Trash ohne Wildfire-Ausrichtung** (A169). Mit „Only use Wildfire on Boss targets" fällt
 Hypercharge über Heat auf einem Nicht-Boss wie ohne Wildfire-Ausrichtung, sobald die Werkzeuge es zulassen, und nur,
@@ -1250,13 +1228,9 @@ hält RSR nach Konzept 03, „Kanäle halten, solange sie nützen“.
 - *Abweichung von The Balance:* Der Guide nennt 11 s als Fenster ohne Herleitung; RSR rechnet ab dem Druck mit der
   angegebenen Dauer (10 s). Wird eine der großen Abklingzeiten genau in dieser letzten Sekunde bereit, kommt sie bis zu
   einer Sekunde später. Reassemble, Double Check und Checkmate wartet die Regel nicht ab; der Guide nennt sie nicht.
-  Liegen Double Check und Checkmate mit voller Ladung, verfällt in den 10 s je Aktion ein Drittel einer Ladung. Beide
-  treffen das Ziel mit 180 und jeden weiteren Gegner im Umkreis mit 30 % weniger: Auf drei Gegnern verfallen je Aktion
-  144 Potenz, zusammen 288 – mehr als die 208, die der Kanal dort in vier GCD-Zeiten gewinnt (900 gegen 848). Ab vier
-  Gegnern gewinnt der Kanal (1200 gegen 1026, 696 gegen 372). *Offen, mit Preis* (TODO,
-  „Maschinist: volle Ladungen von Doppelschach und Schachmatt verfallen im Flammenwerfer“): Konstruktion: Liegt eine der
-  beiden mit voller Ladung, geht sie im Weave vor dem Druck des Kanals; Preis: eine Ladung fällt früher, gegebenenfalls
-  außerhalb eines Buffs, statt zu verfallen. Auf zwei Gegnern mit nutzbarer Leiste wöge es mehr. Voll liegen die Ladungen oft: `MCH_Reborn` verschießt sie nur in der Überhitzung und in einem Fenster der Gruppe oder unter dem Trank (`DamageWindowOpen`) und hält sie sonst, bis alle in diesem und dem nächsten GCD voll wären (Konzept 03, „K6 – Aufbauende Abläufe je Job“, A1078). Fällt der Kanal in diese Zeit, verfällt die Ladezeit.
+  Sie verfallen im Kanal nicht: Ladungen gehen, sobald sie bereit sind („Doppelschach und Schachmatt gehen, sobald eine
+  Ladung bereit ist“), und vor dem Kanal stehen die großen Abklingzeiten, in deren Weaves die sechs Ladungen vom
+  Kampfbeginn fallen. Nach dem letzten Einsatz fehlen je Aktion mindestens 60 s bis zur vollen Zahl, der Kanal dauert 10.
   Während des Kanals wartet auch Automaton Queen; Batterie verfällt dabei nicht, weil der Kanal keine einbringt.
 - *Grenzen, bewusst hingenommen:* Der Halbwinkel des Kegels ist der, den die Zielwahl für alle Kegel nimmt (60°); das
   Spiel nennt ihn nicht. Auf zwei Gegnern mit nutzbarer Leiste ist der Gewinn null – die Regel tauscht dort Gleiches

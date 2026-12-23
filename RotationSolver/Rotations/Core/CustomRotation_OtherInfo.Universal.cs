@@ -47,8 +47,8 @@ public partial class CustomRotation
 	/// <summary>
 	/// A damage window is open: a raid buff another member was seen to set in this fight lies on the player, or one that
 	/// raises the damage an enemy takes lies on the enemy you attack, or the player is under a tincture (Medicated). An ability
-	/// charge spent there hits harder by the buff; one kept for it waits at most until the charges would overflow (concept 03,
-	/// "K6", A1078). The player's own raid buff and the bard's songs do not count.
+	/// charge spent there hits harder by the buff; whether keeping one for it pays is each job's question - for the machinist
+	/// it costs more than it adds (concept 03, "K3", A1078; concept 01, "MCH", A1336). The player's own raid buff and the bard's songs do not count.
 	/// </summary>
 	[Description("Damage window open")]
 	public static bool DamageWindowOpen => StatusHelper.PlayerHasStatus(true, StatusID.Medicated)

@@ -25,6 +25,11 @@ Not a code scanner - a model calculator. Two questions:
    (effect text: 240 potency per weaponskill landed, 6 at most, 10 s). The rotation's Wildfire branches are mirrored by
    hand from MCH_Reborn.AttackAbility and EmergencyAbility as of A964.
 
+5. Charges (A1336): Double Check and Checkmate spent as soon as a charge is ready, against keeping them for the group's
+   raid buffs - until nearly full, or only in the last seconds before the group's next buff by its clock - in eight
+   fights with the buff times recorded on 09.12.2026. An Overheat takes 75 s off each action; on full charges that is
+   lost.
+
 Simplifications of the queen model: no movement, no downtime, no raid buffs, no potion; Reassemble spent in the
 countdown; the Queen takes 16 s from summon to finish (The Balance: "roughly 16 seconds"), the effect text's 12 s
 of action plus her start.
@@ -88,6 +93,8 @@ def new_state(excavator_policy="asap", queen_active=QUEEN_ACTIVE, cap_guard=True
     s.summons = []
     s.wasted = 0
     s.exc_policy = excavator_policy
+    s.hold = None          # part 5: (state, time, seconds stored) -> True while a charge of the two is kept
+    s.charge_uses = []     # part 5: when a Double Check or a Checkmate went
     s.queen_active = queen_active
     return s
 
@@ -261,10 +268,12 @@ def choose_ogcd(s, t, late, next_gcd, combat_time):
         return "reas"
     if s.cm_ch == 3:
         spend(s, "cm", 30.0, t)
+        s.charge_uses.append(t)
         s.last_action = "cm"
         return "cm"
     if s.dc_ch == 3:
         spend(s, "dc", 30.0, t)
+        s.charge_uses.append(t)
         s.last_action = "dc"
         return "dc"
     if s.barrel <= t:
@@ -306,18 +315,24 @@ def choose_ogcd(s, t, late, next_gcd, combat_time):
             do_hypercharge(s, t)
             return "hc"
     if next_gcd != "fmf":
-        if s.cm_ch > 0:
-            spend(s, "cm", 30.0, t)
-            return "cm"
-        if s.dc_ch > 0:
-            spend(s, "dc", 30.0, t)
-            return "dc"
+        name = "cm" if stored(s, "cm", t) >= stored(s, "dc", t) else "dc"   # the one with more recast behind it
+        if getattr(s, name + "_ch") > 0 and (s.hold is None or not s.hold(s, t, stored(s, name, t))):
+            spend(s, name, 30.0, t)
+            s.charge_uses.append(t)
+            return name
     return None
 
 
+def stored(s, name, t):
+    """Seconds of recast an action has gathered, 90 with three charges."""
+    nxt = getattr(s, name + "_next")
+    return 90.0 if nxt is None else getattr(s, name + "_ch") * 30.0 + 30.0 - max(0.0, nxt - t)
+
+
 def run(fight=600.0, excavator_policy="asap", queen_active=QUEEN_ACTIVE, trace=False, cap_guard=True,
-        barrel_offset=0.0, wf_desync=True):
+        barrel_offset=0.0, wf_desync=True, hold=None):
     s = new_state(excavator_policy, queen_active, cap_guard)
+    s.hold = hold
     s.barrel = barrel_offset   # > 0: Barrel Stabilizer comes back later than Wildfire, as after a job change
     s.wf_desync = wf_desync
     # countdown: Reassemble at -4.75 (one charge spent), Air Anchor at 0
@@ -434,6 +449,67 @@ def wildfire_grid():
     return gains
 
 
+# Part 5. The buffs of each fight as (kind, second it was laid); a tincture lasts 30 s, a raid buff 20 s and comes back
+# after 120 s. The rise of the two actions' damage: tincture 8 %, Chain Stratagem 10 % critical rate, the others by text.
+BUFFS = {"T": (30.0, 0.08), "C": (20.0, 0.05), "V": (20.0, 0.05), "A": (20.0, 0.03), "E": (20.0, 0.05), "S": (20.0, 0.05)}
+RECORDED = [
+    (337, [("T", 12.2), ("A", 16.4), ("E", 17.7), ("S", 17.7), ("C", 20.9), ("E", 138.1), ("A", 139.5), ("S",
+          140.7), ("C", 149.9), ("E", 260.0), ("S", 261.7), ("A", 266.3), ("C", 276.3)]),
+    (167, [("A", 2.3), ("E", 8.8), ("C", 19.2), ("S", 33.5), ("E", 129.5), ("A", 131.1), ("C", 146.1), ("S",
+          154.3)]),
+    (257, [("T", 3.9), ("E", 10.4), ("A", 11.2), ("S", 11.7), ("C", 15.5), ("E", 130.9), ("A", 131.9), ("S",
+          139.3), ("C", 142.5), ("E", 252.4), ("A", 253.4)]),
+    (279, [("T", 3.9), ("A", 8.3), ("E", 10.5), ("S", 14.7), ("C", 15.1), ("A", 129.0), ("E", 131.2), ("C",
+          135.8), ("S", 137.8), ("A", 250.1), ("E", 251.0), ("S", 259.9), ("C", 270.2)]),
+    (162, [("C", 39.4), ("A", 67.8), ("E", 75.0)]),
+    (323, [("T", 3.8), ("E", 8.3), ("A", 8.3), ("S", 11.8), ("C", 15.5), ("A", 129.9), ("C", 142.6), ("E", 151.2),
+          ("A", 254.6), ("C", 271.2)]),
+    (326, [("T", 0.6), ("A", 5.3), ("V", 13.5), ("C", 19.4), ("A", 130.3), ("V", 137.6), ("C", 145.5), ("A",
+          173.3), ("A", 253.0), ("C", 272.4), ("V", 278.8), ("A", 300.5)]),
+    (208, [("A", 9.1), ("C", 9.7), ("V", 17.6), ("A", 130.3), ("V", 199.4), ("C", 201.2)]),
+]
+KEEP_UNTIL_NEARLY_FULL = 85.0   # full within this GCD and the next, as the rule before A1336 kept them
+SHIFTS = (0.0, -3.0, 3.0, -6.0, 6.0)
+
+
+def charges_in(fight, buffs, rule, horizon=0.0):
+    """(uses, uses in a window, potency) of both actions under `rule`: ready, full or clock."""
+    def open_now(t):
+        return [k for k, a in buffs if a <= t < a + BUFFS[k][0]]
+
+    def hold(s, t, have):
+        if overheated(s, t) or open_now(t):
+            return False
+        if rule == "full":
+            return have < KEEP_UNTIL_NEARLY_FULL
+        last = {k: a for k, a in sorted(buffs, key=lambda b: b[1]) if a <= t and k != "T"}
+        due = [max(0.0, a + 120.0 - t) for a in last.values() if a + 120.0 - t >= -GCD]
+        return bool(due) and min(due) <= horizon and min(due) < 90.0 - have
+
+    uses = run(fight, hold=None if rule == "ready" else hold)[0].charge_uses
+    potency = 0.0
+    for t in uses:
+        worth = CUT_FIRST
+        for k in set(open_now(t)):
+            worth *= 1.0 + BUFFS[k][1]
+        potency += worth
+    return len(uses), sum(1 for t in uses if open_now(t)), potency
+
+
+def charge_rules(horizons=(5.0, 10.0, 20.0, 40.0, 60.0)):
+    """Part 5: each rule over the recorded fights and their shifts, as (name, uses, in a window, potency)."""
+    rows = []
+    for name, rule, horizon in [("ready", "ready", 0.0), ("nearly full", "full", 0.0)] \
+            + [(f"last {h:.0f} s before a buff", "clock", h) for h in horizons]:
+        total = [0, 0, 0.0]
+        for fight, buffs in RECORDED:
+            for shift in SHIFTS:
+                got = charges_in(float(fight), [(k, max(0.0, a + shift)) for k, a in buffs], rule, horizon)
+                total = [x + y for x, y in zip(total, got)]
+        rows.append((name, *total))
+    return rows
+
+
 def self_test():
     # Hand-computed: three enemies, all reached: 540 against 260 + 2 * 0.5 * (180 + 2 * 126) = 692.
     assert abs(blazing_value(3) - 692) < 1e-9, blazing_value(3)
@@ -463,6 +539,13 @@ def self_test():
     assert all(min(WF_STACKS, sum(1 for w in aligned.ws_times if a < w <= b)) == WF_STACKS
                for a, b in aligned.wf_windows if b <= 600.0), aligned.wf_windows
     assert all(g >= 0 for _, _, g, _, _ in wildfire_grid()), "Wildfire with the next Overheat lost potency"
+    # Part 5: with no buff at all a kept charge can only be lost, and every use is worth its bare potency.
+    ready, kept = charges_in(300.0, [], "ready"), charges_in(300.0, [], "full")
+    assert ready[1] == 0 and ready[2] == ready[0] * CUT_FIRST and kept[0] < ready[0], (ready, kept)
+    # Constructed: a buff over the whole fight makes every use land in it, whichever rule.
+    assert charges_in(20.0, [("E", 0.0)], "full")[1] == charges_in(20.0, [("E", 0.0)], "ready")[0]
+    rows = charge_rules(horizons=())
+    assert rows[1][2] > rows[0][2] and rows[1][3] < rows[0][3], "keeping them puts more in the window and loses potency"
     print("self-test ok: breakpoints 6 and 4 as The Balance states them, Flamethrower from 2 without the gauge, no"
           " battery lost, the switched-off cap guard shows as lost battery")
 
@@ -485,6 +568,10 @@ if __name__ == "__main__":
           f" gain {min(x[2] for x in g)} to {max(x[2] for x in g)} potency, higher in {sum(1 for x in g if x[2] > 0)},"
           f" lower in {sum(1 for x in g if x[2] < 0)}; six stacks in every window:"
           f" {all(n % (WF_PER_STACK * WF_STACKS) == 0 for _, _, _, n, _ in g)}")
+    print("Double Check and Checkmate over the recorded fights (uses, in a window, potency against 'ready'):")
+    rows = charge_rules()
+    for name, uses, inside, potency in rows:
+        print(f"   {name}: {uses}, {inside}, {100 * (potency / rows[0][3] - 1):+.2f} %")
     if "-t" in sys.argv:
         for e in log:
             print(e)

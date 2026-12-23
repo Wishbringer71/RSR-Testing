@@ -409,29 +409,28 @@ public sealed class MCH_Reborn : MachinistRotation
 			_ => "GaussRound"
 		};
 
-		// Concept 03, K6 (A1078): the charges go in Overheated, where Heat Blast and Blazing Shot take 15 s off them, and in a
-		// damage window of the group or the tincture; else they wait until all would be full within this GCD and the next.
-		var spendCharges = IsOverheated || DamageWindowOpen;
+		// Concept 01, "MCH" (A1336): a charge goes as soon as it is ready. Kept for the group's buffs it meets the next
+		// Overheat full, and the recast Heat Blast and Blazing Shot take off both actions is lost - more than the buffs add.
 		if (!FullMetalFieldPvE.EnoughLevel || (FullMetalFieldPvE.EnoughLevel && !nextGCD.IsTheSameTo(false, FullMetalFieldPvE)))
 		{
 			switch (whichToUse)
 			{
 				case "Ricochet":
-				if (CheckmatePvE.EnoughLevel && CheckmatePvE.CanUse(out act, usedUp: spendCharges, gcdCountForAbility: 1))
+				if (CheckmatePvE.EnoughLevel && CheckmatePvE.CanUse(out act, usedUp: true))
 				{
 					return true;
 				}
-				if (!CheckmatePvE.EnoughLevel && RicochetPvE.CanUse(out act, usedUp: spendCharges, gcdCountForAbility: 1))
+				if (!CheckmatePvE.EnoughLevel && RicochetPvE.CanUse(out act, usedUp: true))
 				{
 					return true;
 				}
 				break;
 				case "GaussRound":
-				if (DoubleCheckPvE.EnoughLevel && DoubleCheckPvE.CanUse(out act, usedUp: spendCharges, gcdCountForAbility: 1))
+				if (DoubleCheckPvE.EnoughLevel && DoubleCheckPvE.CanUse(out act, usedUp: true))
 				{
 					return true;
 				}
-				if (!DoubleCheckPvE.EnoughLevel && GaussRoundPvE.CanUse(out act, usedUp: spendCharges, gcdCountForAbility: 1))
+				if (!DoubleCheckPvE.EnoughLevel && GaussRoundPvE.CanUse(out act, usedUp: true))
 				{
 					return true;
 				}
