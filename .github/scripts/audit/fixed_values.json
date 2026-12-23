@@ -3935,6 +3935,16 @@
    "status": "exception",
    "loop": "A1316",
    "reason": "A bit of the game's effect data, not a tunable value: in 30 recordings 98 % of the marked heals bring 1.45 to 1.67 times the median of their cast, the unmarked ones 0.96 to 1.04 times."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/HealReduction.cs",
+   "code": "private const float NaturalRegenerationTick = 0.01f;",
+   "values": [
+    "0.01f"
+   ],
+   "status": "exception",
+   "loop": "A1317",
+   "reason": "The natural regeneration in combat, 1 % of maximum HP per tick (measured, A545): what a member gets without a heal, so less than that decides nothing. Measured shares lie far from it on both sides: a heal of 40 % brings 0.8 % at 2 % let through and 8 % at 20 %."
   }
  ]
 }

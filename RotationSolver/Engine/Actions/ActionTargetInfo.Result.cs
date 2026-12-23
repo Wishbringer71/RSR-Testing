@@ -135,7 +135,7 @@ public partial struct ActionTargetInfo
 			// a corpse reads 0 health, so it would count towards AoeCount and pass the heal ratio on
 			// its own, and the cast would go to whoever stands next to it.
 			var inRadius = GetCanAffects(skipStatusProvideCheck, skipTargetStatusNeedCheck, type, targetOverride);
-			inRadius.RemoveAll(member => member.IsDead || member.HasStatus(false, StatusHelper.HealingIneffectiveStatus));
+			inRadius.RemoveAll(member => member.IsDead || member.HealingDoesNothing());
 			var required = skipAoeCheck ? 1 : Math.Max(1, (int)action.Config.AoeCount);
 			if (inRadius.Count < required)
 			{

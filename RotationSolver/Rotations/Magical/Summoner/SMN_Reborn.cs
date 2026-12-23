@@ -327,7 +327,7 @@ public sealed partial class SMN_Reborn : SummonerRotation
 		foreach (var member in PartyMembers)
 		{
 			if (member != null && !member.IsDead && member.DistanceToPlayer() <= radius
-				&& !member.HasStatus(false, StatusHelper.HealingIneffectiveStatus))
+				&& !member.HealingDoesNothing())
 			{
 				inRadius.Add(member);
 			}

@@ -40706,6 +40706,22 @@ in keiner Sprache eingepflegt.
   abgewiesen, und der Code ging ohne sie hinaus. Eigener Fehler am Vorgehen, am Inhalt ändert sich nichts.
 - *Prüfgrad:* Messung an Mitschnitten, Compile, Prüfskripte; im Spiel nicht beobachtet.
 
+### A1317 · Kein Heilziel, bei dem keine Heilung ankommt (23.12.2026)
+
+- *Anlass:* TODO-Punkt. Unter „Unheilbar“ oder „Heilung -“ 2978 blieb ein Mitglied das tiefste und Ziel jeder Einzel- und
+  Notfallheilung, die verpuffte, während ein anderes ohne Heilung blieb.
+- *Behebung:* Kein Ziel ist, wer einen Status trägt, dessen Wirktext die Erholung ganz aufhebt (neben der
+  bisherigen Liste: 1488, 2398, 2978), oder unter dem die beste eigene Heilung bisher
+  weniger brachte als ein Tick natürlicher Regeneration (1 % der maximalen LP). Alle acht Leser der alten Liste fragen
+  dieselbe Stelle (`HealReduction.HealingDoesNothing`).
+- *Verworfen:* Fehl-LP mal Durchlass gegen die Schwelle (nähme bei halbem Durchlass die rettende Heilung), Restzeit des
+  Status, Wirktext allein. Gründe im Konzept 07, „Heilung, die nur geschwächt ankommt“.
+- *Gegenthese:* Ein Irrtum nimmt einem Lebenden die Heilung. Begrenzt: gemessen wird nur unter genau einem solchen Status
+  und nur an reinen Heilungen, und jede größere Ankunft macht ihn wieder zum Ziel.
+- *Prüfgrad:* Wirktexte ausgeführt, Wirkkette am Code, Compile, Prüfskripte; im Spiel nicht beobachtet.
+- *Vorhersage:* In Windurst steht in `DefenseTrace.log` höchstens einmal je Sitzung „heal reduction: status #2852 … less than
+  natural regeneration“, und danach geht keine Einzelheilung auf dessen Träger.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

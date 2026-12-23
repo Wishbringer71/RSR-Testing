@@ -45,6 +45,19 @@ public static partial class Watcher
 	// same cast brings the others, unmarked ones 0.96 to 1.04 times (concept 07, "Heilung, die nur geschwächt ankommt", A1316).
 	private const byte CriticalHealMark = 0x20;
 
+	private static bool StrikesSomeone(ActionEffectSet set)
+	{
+		foreach (var effect in set.TargetEffects)
+		{
+			if (TryGetDamageEntry(effect, out _))
+			{
+				return true;
+			}
+		}
+
+		return false;
+	}
+
 	private static bool HealedCritically(ActionEffectSet set, ulong target)
 	{
 		foreach (var effect in set.TargetEffects)

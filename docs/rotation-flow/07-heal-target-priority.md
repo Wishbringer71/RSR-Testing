@@ -1782,17 +1782,28 @@ bei ihm ankommt. Das gilt für die Gruppenmittel der Flächenschwellen (`Compute
 `ComputeForecastAreaStats`, damit auch `PartyMembersAverHP` und die übrigen Gruppenwerte für Heilungen), für die
 Zahl der Mitglieder unter der Einzelschwelle, ab der eine Flächenheilung kommt (mehr als zwei), und für den Bedarf im
 Radius einer Flächenheilung um den Wirkenden. Eine gezielte Flächenheilung wie Vitaga folgt der Flächenflagge. Einzelheilung,
-Notfallheilung und Klasse 1 bleiben, wie sie sind: Ein Mitglied, bei dem weniger ankommt, braucht mehr Heilung, nicht
-später (`StatusHelper`, Abgrenzung zu `HealingIneffectiveStatus`). Das trägt, solange nennenswert ankommt. Unter „Heilung
--" 2978 („HP recovery is reduced by 100%.") und „Unheilbar" (1488, 2398: „All HP restoration is nullified.") verpufft
-jede Einzelheilung; `HealingIneffectiveStatus` führt nur Mounted, Fluch des Drachen und Chaoserde, und die Ausnahme für
-2852 gilt nur in Windurst (xivapi v2, 17.12.2026). Ein Mitglied unter Unheilbar auf 10 % bleibt das tiefste und Ziel
-jeder Einzel- und Notfallheilung, die verpufft, während ein anderes, das Heilung annimmt, ohne sie bleibt. *Offen, mit
-Preis* (TODO, „Geschwächte Heilung: Einzelheilung auf ein Mitglied, bei dem nichts ankommt“): Konstruktion:
-Einzelheilung, Notfallheilung und Klasse 1 lesen denselben Durchlass; ein Mitglied, dessen Wirktext die Heilung ganz
-aufhebt oder bei dem gemessen weniger ankommt, als die günstigste Heilung ihm bis zum nächsten Treffer schließen müsste,
-ist kein Ziel, und die Windurst-Ausnahme geht in dieser Regel auf. Preis: Irrt die Messung nach unten, fehlt einem
-Mitglied die Einzelheilung, die bei ihm noch gewirkt hätte.
+Notfallheilung und Klasse 1 bleiben, wie sie sind, solange nennenswert ankommt: Ein Mitglied, bei dem weniger ankommt,
+braucht mehr Heilung, nicht später.
+- *Kommt nichts an, ist das Mitglied kein Heilziel* (A1317, `HealReduction.HealingDoesNothing`): Es bliebe sonst das
+  tiefste und Ziel jeder Heilung, die verpufft, während ein anderes, das Heilung annimmt, ohne sie stirbt. Nichts kommt an
+  bei den Status aus `HealingIneffectiveStatus`; bei jedem, dessen Wirktext die Erholung ganz aufhebt („HP recovery/HP
+  restoration … nullified“, „reduced by 100%“: „Unheilbar“ 1488 und 2398, „Heilung -“ 2978); und bei jedem anderen, unter dem die beste eigene Heilung bisher weniger brachte als ein Tick der
+  natürlichen Regeneration im Kampf (1 % der maximalen LP). Gemessen wird jede eigene Heilung auf einen Träger mit genau
+  einem solchen Status, auch die Einzelheilung – sonst bliebe ein Status ungemessen, der nur Einzelne trifft –, ohne
+  Heilungen, die Beiwerk eines Angriffs sind (Blutbad, Assise), weil ihre Menge vom Schaden abhängt. Kommt später mehr an,
+  gilt der Träger wieder als Ziel: Jede Flächenheilung für andere misst ihn weiter.
+- *Der Maßstab 1 %:* Die Lücke zwischen „nichts“ und „weniger“ ist weit: Bei 2 % Durchlass bringt eine Heilung mit 40 % der
+  LP 0,8 %, bei 20 % Durchlass 8 %. Ein Tick natürlicher Regeneration ist, was das Mitglied ohne jede Heilung bekommt; was
+  darunter liegt, ändert nicht, ob es überlebt.
+- *Verworfen:* dieselbe Rechnung wie bei der Flächenheilung (Fehl-LP mal Durchlass gegen die Schwelle) – bei halbem
+  Durchlass bekäme ein Mitglied auf 30 % keine Einzelheilung mehr und stürbe; die Zahl der Heilungen bis zum Ende des
+  Status – kurz vor dem Ende fiele auch eine halbe Heilung weg, die rettet; nur die Wirktexte – „Heilung -“ 2852 nennt
+  keine Stärke.
+- *Windurst:* Die Einzelheilung lässt Träger von 2852 dort von Anfang an aus (Upstream); das erspart die eine messende
+  Heilung und bleibt.
+- *Bilanz:* besser: Die Heilung geht an ein Mitglied, das sie annimmt, oder der GCD in Schaden. Schlechter: je Sitzung und
+  Status geht eine Heilung verloren, die misst. Irrt die Messung nach unten, fehlt dem Mitglied die Heilung, bis eine
+  Flächenheilung mehr bringt; dafür müsste eine reine Heilung unter 1 % der LP bringen, ohne dass der Status schuld ist.
 - *Welche Status:* Jeder, dessen Wirktext im Statusblatt sagt, dass die erhaltene Heilung sinkt oder aufgehoben ist,
   beim ersten Gebrauch aus dem Blatt gelesen – aus dem englischen, gleich welche Sprache der Client spricht. Erkannt an
   der Aussage über die erhaltene Heilung selbst: „HP recovery“, „HP recovered“, „HP restoration“, „HP restored by“ oder

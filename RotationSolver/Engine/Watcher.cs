@@ -705,9 +705,9 @@ public static partial class Watcher
 			ObserveOwnHits(set, action.Value);
 
 			// What an own heal brought each member it reached: against those without a status lowering HP recovery, the
-			// share that reaches its bearers (concept 07, A544).
+			// share that reaches its bearers (concept 07, A544); on a single member, whether anything arrives (A1317).
 			var healed = AmountsByTarget(set, ActionEffectType.Heal);
-			if (healed.Count > 1)
+			if (healed.Count > 0)
 			{
 				_ownHeals.Clear();
 				foreach (var (target, amount) in healed)
@@ -715,7 +715,7 @@ public static partial class Watcher
 					_ownHeals.Add((target, amount, HealedCritically(set, target)));
 				}
 
-				HealReduction.RecordOwnHeal(_ownHeals);
+				HealReduction.RecordOwnHeal(_ownHeals, !StrikesSomeone(set));
 			}
 
 			if (action.Value.RowId == (uint)ActionID.ShirkPvE)

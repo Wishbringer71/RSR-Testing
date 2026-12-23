@@ -14,15 +14,24 @@ namespace RotationSolver.Engine.Helpers;
 /// smallest of what the same heal brought, in the same set, to the members carrying none of them. Unmeasured, the full heal
 /// is assumed - healing as before.</para>
 ///
-/// <para>Read only where the area heal decides whether the party needs one: a member healing barely reaches is no reason
-/// to cast it. A single heal, the emergency heal and the critical class keep the true deficit - a member healing reaches
-/// less needs more of it, not later.</para>
+/// <para>The share is read only where the area heal decides whether the party needs one: a member healing barely reaches is
+/// no reason to cast it. A single heal, the emergency heal and the critical class keep the true deficit - a member healing
+/// reaches less needs more of it, not later -, until nothing arrives (<see cref="HealingDoesNothing"/>).</para>
 /// </remarks>
 internal static partial class HealReduction
 {
 	private static HashSet<uint>? _reducing;
 	private static readonly Dictionary<uint, (double Sum, int Count)> _measured = [];
 	private static readonly HashSet<uint> _traced = [];
+
+	// Those of the lowering statuses whose text nullifies healing, filled with them.
+	private static readonly HashSet<uint> _nullifying = [];
+
+	// Per lowering status the most a heal of the player ever brought a bearer carrying no other one, in HP.
+	private static readonly Dictionary<uint, uint> _bestArrived = [];
+
+	// One tick of natural regeneration in combat, as a share of maximum HP: what a member gets without any heal.
+	private const float NaturalRegenerationTick = 0.01f;
 	private static readonly List<(uint Amount, bool Critical)> _amounts = [];
 	private static readonly List<(IBattleChara Member, uint Amount, bool Critical)> _bearers = [];
 
@@ -36,6 +45,12 @@ internal static partial class HealReduction
 		+ @"(?:(?! increased)[^.])*? (?:is|are) (?:reduced|nullified)|reducing hp recovery",
 		RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
 	private static partial Regex LowersHealingReceived();
+
+	// Healing nullified outright: "All HP restoration is nullified", "HP recovery is reduced by 100%". Not "HP recovered via
+	// most healing actions is nullified" (A1317).
+	[GeneratedRegex(@"hp (?:recovery|restoration)(?! actions)(?:(?! increased)[^.])*? (?:is|are) (?:nullified|reduced by 100%)",
+		RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
+	private static partial Regex NullifiesHealingReceived();
 
 	private static HashSet<uint> BuildReducing()
 	{
@@ -59,6 +74,10 @@ internal static partial class HealReduction
 			if (LowersHealingReceived().IsMatch(text))
 			{
 				_ = result.Add(row.RowId);
+				if (NullifiesHealingReceived().IsMatch(text))
+				{
+					_ = _nullifying.Add(row.RowId);
+				}
 			}
 		}
 
@@ -89,6 +108,72 @@ internal static partial class HealReduction
 	}
 
 	/// <summary>
+	/// Whether a heal on <paramref name="member"/> is wasted, so he is no heal target: a status of
+	/// <see cref="StatusHelper.HealingIneffectiveStatus"/>, one whose text nullifies healing, or one under which the best own
+	/// heal so far brought less than a tick of natural regeneration. He stayed the lowest otherwise and took every heal while
+	/// another, whom it would have saved, went without (concept 07, "Heilung, die nur geschwächt ankommt", A1317).
+	/// </summary>
+	internal static bool HealingDoesNothing(this IBattleChara member)
+	{
+		if (member.HasStatus(false, StatusHelper.HealingIneffectiveStatus))
+		{
+			return true;
+		}
+
+		var reducing = ReducingStatuses;
+		foreach (ref readonly var status in member.GetStatuses())
+		{
+			if (status.StatusId != 0 && reducing.Contains(status.StatusId)
+				&& (_nullifying.Contains(status.StatusId)
+					|| (_bestArrived.TryGetValue(status.StatusId, out var best) && best < member.MaxHp * NaturalRegenerationTick)))
+			{
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	// What an own heal brought a bearer of exactly one lowering status; with two, it is not known which one lowered it.
+	private static void NoteArrived(IBattleChara member, uint amount)
+	{
+		var only = 0u;
+		foreach (ref readonly var status in member.GetStatuses())
+		{
+			if (status.StatusId == 0 || status.StatusId == only || !ReducingStatuses.Contains(status.StatusId))
+			{
+				continue;
+			}
+
+			if (only != 0)
+			{
+				return;
+			}
+
+			only = status.StatusId;
+		}
+
+		if (only == 0)
+		{
+			return;
+		}
+
+		var known = _bestArrived.TryGetValue(only, out var best);
+		if (known && amount <= best)
+		{
+			return;
+		}
+
+		_bestArrived[only] = amount;
+		var nothing = amount < member.MaxHp * NaturalRegenerationTick;
+		if (nothing ? !known : known && best < member.MaxHp * NaturalRegenerationTick)
+		{
+			DefenseTrace.Line($"heal reduction: status #{only} on {member.Name.TextValue} let {amount} of {member.MaxHp} HP arrive"
+				+ (nothing ? " - less than natural regeneration, no heal target while it lasts" : " - a heal target again"));
+		}
+	}
+
+	/// <summary>
 	/// The health ratio <paramref name="member"/> counts with for an area heal: the deficit healing can close on him,
 	/// <c>1 - (1 - ratio) * factor</c>; the ratio itself while his factor is one.
 	/// </summary>
@@ -100,9 +185,11 @@ internal static partial class HealReduction
 
 	/// <summary>
 	/// The player's own heal reached several members: the share that reached each bearer of a lowering status against the
-	/// smallest of the same kind, critical or not, on the members carrying none, into that status's figure. Effect handler, game thread.
+	/// smallest of the same kind, critical or not, on the members carrying none, into that status's figure. With
+	/// <paramref name="heal"/> - the action healed and struck nobody, so the amount is that of a heal and not of its damage -
+	/// also what arrived at each bearer. Effect handler, game thread.
 	/// </summary>
-	internal static void RecordOwnHeal(IReadOnlyList<(ulong Target, uint Amount, bool Critical)> heals)
+	internal static void RecordOwnHeal(IReadOnlyList<(ulong Target, uint Amount, bool Critical)> heals, bool heal)
 	{
 		var reducing = ReducingStatuses;
 		_amounts.Clear();
@@ -127,6 +214,10 @@ internal static partial class HealReduction
 			if (bears)
 			{
 				_bearers.Add((member, amount, critical));
+				if (heal)
+				{
+					NoteArrived(member, amount);
+				}
 			}
 			else if (amount > 0)
 			{

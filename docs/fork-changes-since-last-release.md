@@ -68,6 +68,9 @@ counts only when it outlasts every tankbuster being cast at you.
 **Area heals stop when a debuff lets almost nothing through, now in Windurst too.** The HP Recovery Down of The Third
 Walk was not recognised, and several area heals went to members on whom 1 to 2 % arrived. RSR now reads every status that
 lowers the healing you receive; the first area heal measures it, the next ones count only what still arrives.
+**Heals no longer go to a member on whom nothing arrives.** Under a debuff that nullifies healing the member stayed the
+lowest of the party and took heal after heal while someone else went without. RSR reads such debuffs from their text and
+measures the rest: when less than natural regeneration arrives, the next heal goes to someone it helps.
 
 ## White Mage
 

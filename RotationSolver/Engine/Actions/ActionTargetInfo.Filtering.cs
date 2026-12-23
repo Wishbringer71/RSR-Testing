@@ -786,7 +786,7 @@ public partial struct ActionTargetInfo
 					// The critical rank below would have made it unconditional, because a corpse
 					// holds the fewest effective points there can be. Raising is a separate path
 					// with its own target type, so nothing here is taken away from it.
-					if (o.IsDead || o.HasStatus(false, StatusHelper.HealingIneffectiveStatus))
+					if (o.IsDead || o.HealingDoesNothing())
 					{
 						continue;
 					}
@@ -885,7 +885,7 @@ public partial struct ActionTargetInfo
 				var player = Player.Object;
 				if (player != null
 					&& player.IsUnprotectedForHealing()
-					&& !player.HasStatus(false, StatusHelper.HealingIneffectiveStatus)
+					&& !player.HealingDoesNothing()
 					&& !ObjectHelper.PlayerIsHeldForDeathTrigger()
 					&& ObjectHelper.GetForecastPlayerHealthRatio(instant) <= Service.Config.HealthSelfRatio)
 				{
@@ -1040,7 +1040,7 @@ public partial struct ActionTargetInfo
 			var criticalOrder = (Late: true, Time: float.MaxValue, Role: int.MaxValue);
 			foreach (var o in objs)
 			{
-				if (o.IsDead || o.HasStatus(false, StatusHelper.HealingIneffectiveStatus))
+				if (o.IsDead || o.HealingDoesNothing())
 				{
 					continue;
 				}
@@ -1085,7 +1085,7 @@ public partial struct ActionTargetInfo
 				}
 
 				if (HealToDefeat.TetheredMember(figure) is { } member
-					&& member.HasStatus(false, StatusHelper.HealingIneffectiveStatus)
+					&& member.HealingDoesNothing()
 					&& member.IsInCriticalClass(member.IsUnprotectedForHealing())
 					&& member.GetForecastEffectiveHp(instant) is var hp && hp < rescueHp)
 				{

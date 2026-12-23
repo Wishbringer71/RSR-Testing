@@ -536,7 +536,7 @@ public sealed partial class WAR_Reborn : WarriorRotation
 		return NascentFlashPvE.CanUse(out act, targetOverride: byDanger ? TargetType.Heal : TargetType.LowHPPercent,
 			targetFilter: t => t.GetForecastHealthRatio(true) < healRatio
 				&& t.IsUnprotectedForHealing()
-				&& !t.HasStatus(false, StatusHelper.HealingIneffectiveStatus)
+				&& !t.HealingDoesNothing()
 				&& (!healersOnly || t.IsJobCategory(JobRole.Healer))
 				&& (!held || HelpWinsTriage(t)));
 	}
