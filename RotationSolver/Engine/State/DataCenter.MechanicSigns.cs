@@ -62,10 +62,10 @@ internal static partial class DataCenter
 
 		foreach (ref readonly var status in player.GetStatuses())
 		{
-			if (status.StatusId != 0 && status.RemainingTime > 0f && status.RemainingTime <= window
+			if (status.StatusId != 0 && status.RemainingTime > 0f && StatusCountdown.Left(in status) <= window
 				&& Service.GetSheet<Lumina.Excel.Sheets.Status>().GetRowOrDefault(status.StatusId) is { StatusCategory: (byte)StatusCategory.Detrimental })
 			{
-				reason = $"status {status.StatusId} on you runs out in {status.RemainingTime:F1} s";
+				reason = $"status {status.StatusId} on you runs out in {StatusCountdown.Left(in status):F1} s";
 				return true;
 			}
 		}

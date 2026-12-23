@@ -40,7 +40,7 @@ internal static class FacingHold
 			}
 
 			var bound = StatusHelper.FacingBoundOf(status.StatusId);
-			if (bound == FacingBound.March || (bound == FacingBound.Order && status.RemainingTime <= reach))
+			if (bound == FacingBound.March || (bound == FacingBound.Order && StatusCountdown.Left(in status) <= reach))
 			{
 				return true;
 			}
@@ -96,7 +96,7 @@ internal static class FacingHold
 			}
 
 			// A GCD and its lock is the longest any action RSR presses reaches; a march holds from its start.
-			var holding = bound == FacingBound.March || status.RemainingTime <= DataCenter.DefaultGCDTotal + lead;
+			var holding = bound == FacingBound.March || StatusCountdown.Left(in status) <= DataCenter.DefaultGCDTotal + lead;
 			if (!holding)
 			{
 				continue;
@@ -104,7 +104,7 @@ internal static class FacingHold
 
 			var name = $"{StatusHelper.StatusNameOf(status.StatusId)} ({status.StatusId})";
 			_held[status.StatusId] = new Hold(name, player.Rotation);
-			DefenseTrace.Line($"facing hold: {name} {status.RemainingTime:F1} s left - holding actions that turn you");
+			DefenseTrace.Line($"facing hold: {name} {StatusCountdown.Left(in status):F1} s left - holding actions that turn you");
 		}
 
 		if (_held.Count == 0)

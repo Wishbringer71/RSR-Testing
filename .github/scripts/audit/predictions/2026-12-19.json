@@ -384,6 +384,13 @@
   "match": "holding: .*pull: mitigation waits for the measured fall"
  },
  {
+  "id": "sped-up-countdown-holds",
+  "archive": "A1352",
+  "kind": "absent",
+  "situation": "countdown sped up: status #\\d+ laid anew",
+  "match": "countdown not sped up"
+ },
+ {
   "id": "bell-follow-up-not-chosen",
   "archive": "A1207",
   "kind": "absent",

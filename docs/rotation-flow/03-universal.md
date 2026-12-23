@@ -478,6 +478,35 @@ Ein Status ohne Restzeit zählt als endlos und hält in der zweiten und dritten 
 ablaufen sehen, bedeutet null dagegen „jetzt fällig“, und die Sperre hält, bis das Spiel ihn entfernt. Motion Tracker
 (5191) sperrt für seine ganze Dauer (Upstream).
 
+*Beschleunigte Frist* (A1352). Setzt das Spiel einen laufenden Status auf dem Spieler mit anderem Zusatzwert neu, ohne
+seine Restzeit zu verlängern, läuft er fünfmal so schnell ab, wie seine Anzeige sagt. RSR rechnet ab diesem Augenblick mit
+einem Fünftel der gezeigten Restzeit; das gilt für jede Regel, die nach dem Ablauf eines Status auf dem Spieler fragt:
+Stillhalten, Blick („Umkehrung und Auge zur Laufzeit“), Zwangsmarsch und die Freigabe der Bewegungssperre.
+- *Messung* (Mitschnitt vom 22.12.2026, Euphrosyne, Althyk und Nymeia): Spinnrad legt „Arcane Fever“ mit 20 s und
+  Zusatzwert 0. Knapp 12 s später endet Zeit und Gezeiten, und der Status kommt mit 7,98 s und Zusatzwert 0x28 neu; bei
+  allen 24 Trägern lief er 1,61 s danach ab. Bei sechs Trägern schickte der Server dazwischen die Restzeit noch einmal: 4,86,
+  4,19, 3,97, 3,52, 3,52 und 2,19 s, abgelaufen nach 0,98, 0,85, 0,80, 0,71, 0,71 und 0,45 s. Seine Uhr läuft also fünfmal so schnell.
+- *Umfang:* 18 von 18 Mitschnitten nach laufenden Status durchsucht, die ein Gegner mit anderem Zusatzwert und ohne
+  neue Dauer neu setzte. Bei allen übrigen Funden ist der Zusatzwert eine Stapelzahl oder, einmal bei „Six Fulms Under“,
+  eine Verlangsamung; das Blatt nennt dann Höchststapel oder eine Wirkung des Werts. Nur ohne beides gilt die Regel.
+- *Im Kampf:* Nach Zeit und Gezeiten zeigt das Spiel 7,98 s. Zählt der Client sie im gewöhnlichen Tempo herunter
+  (unbelegt, *Falsifikation*), begann RSR ohne BossModReborn noch kurz vor Pyretisch einen Zauber, der dann Schaden an ihm
+  auslöst. Unter „Arcane Attraction“ drehte es ihn zu spät von Nymeia weg, mit BossModReborn ebenso, weil die Blickwache die
+  Frist vom Status liest. Jetzt gilt für beides die wirkliche Zeit, und davor handelt er weiter.
+- *Selbstprüfung:* Liegt der Status einen GCD nach dem errechneten Ablauf noch, war die Annahme für ihn falsch; bis zum Ende
+  der Sitzung gilt für ihn wieder die Anzeige. Beides steht als Zeile im `DefenseTrace.log`.
+- *Optionen:* (0) Nullvariante: Die Frist kennt nur ein BossModReborn-Modul, die Blickwache gar nicht. (a) Ab dem Wechsel
+  sofort halten, ohne Rechnung: keine Zahl, bricht aber einen Zauber mit Restzeit ab, der noch fertig würde, etwa eine
+  Wiederbelebung, und dreht zu früh. (b) BossModReborns Zeitpunkt lesen: Er nennt fest 1,7 s, nur mit Modul, und nur
+  für das Stillhalten. (c) Das Tempo im Kampf lernen: Je Kampf kommt der Wechsel ein- bis zweimal, der erste bliebe
+  ungeschützt. (d) Gewählt: ein Fünftel, gemessen, mit Selbstprüfung.
+- *Falsifikation:* *Kein Defekt, der Client zählt selbst schneller:* Dann ist die Anzeige von selbst richtig, und RSR nimmt
+  den kleineren der beiden Werte; ob er das tut, ist unbelegt. *Option falsch, ein anderer Kampf beschleunigt anders:*
+  möglich, gemessen ist nur dieser; hält der Status länger, greift die Selbstprüfung, läuft er schneller ab, steht RSR
+  wie bisher. *Ausgeliefert, und nichts ändert sich:* wenn das Spiel den Wechsel dem Client nicht als Zusatzwert zeigt;
+  BossModReborn liest ihn dort (`Extra` 0x28, Quelltext e5bdd0b vom 18.12.2026).
+- *Prüfgrad:* Mitschnitt, Blatt, Quelltext, Compile; im Spiel nicht beobachtet.
+
 *Grund für die Rechnung statt fester 3 s.* Gemessen an der Beschleunigungsbombe bei Zeromus (22.12.2026, acht Träger, 18
 s): Ein Mitglied, dessen sofort wirkende Aktion 0,89 s vor dem Ablauf ankam, blieb unversehrt, ebenso vier mit der
 letzten Aktion 2,2 bis 3,0 s davor und eines ohne; getroffen wurde eines, dessen Aktion 0,09 s vor dem Ablauf ankam. Der
@@ -578,8 +607,8 @@ die 2 s Pyretisch bei Althyk und Nymeia]; die übrige Zeit heilt und schadet er 
 BossModReborns `PyreticThreshold`, weil sie die eigene Wirkzeit nicht kennt; den Modus nicht lesen, weil Wirken, Marker und Zonen, die Handeln bestrafen, keinen Status mit Wirktext tragen.
 
 *Gegenthesen.* (1) „Der Zeitpunkt kann falsch sein.“ BossModReborns eigener Halt steht auf derselben Zahl
-(`ActionManagerEx`). Wird er kürzer gesetzt (Althyk und Nymeia, ein Vorstatus von 20 s auf 1,7 s Rest), kommt der neue
-Zeitpunkt mit der nächsten Aktualisierung, und ein laufender Zauber wird abgebrochen. (2) „Wer länger stillsteht, bewegt
+(`ActionManagerEx`). Wird er kürzer gesetzt (Althyk und Nymeia, „Beschleunigte Frist“), kommt der neue
+Zeitpunkt mit der nächsten Aktualisierung, und ein laufender Zauber, der dann noch liefe, wird abgebrochen. (2) „Wer länger stillsteht, bewegt
 sich beim Ablauf nicht.“ Bewegung hält RSR ohnehin nicht; am 22.12.2026 traf die Bombe ihn trotz 16 s ohne Aktion. Seine
 Blickrichtung änderte sich in den letzten zwei Sekunden um 0,009 rad; ob das der Auslöser war, ist unbelegt. (3) „Der Wirktext sagt es ohnehin.“ Nicht für ein Wirken, das Pyretic erst legt, einen Marker (Shinryu Paradox) oder eine Zone (Clyteum); dort kennt nur das Modul den Augenblick.
 
@@ -6213,7 +6242,9 @@ Omen, keine Blicke (A773).
     - O8S, Ave Maria: RSR dreht im Vorlauf zur Statue hin und nimmt kein Ziel mehr, das ihn wegdreht.
     - Windurst mit „Look“: Er schaut den Boss an. RSR greift weiter an, denn der Angriff dreht zum Boss.
     - Windurst mit „No Look“: RSR dreht ihn im Vorlauf weg.
-    - Euphrosyne: Mit „Attraction Reversed“ hält RSR Ziele, die von Nymeia wegdrehen, und dreht zu ihr.
+    - Euphrosyne: Mit „Attraction Reversed“ hält RSR Ziele, die von Nymeia wegdrehen, und dreht zu ihr. Beschleunigt
+      Althyk die Frist, dreht es nach der wirklichen Zeit („Status, unter denen nicht gehandelt werden soll“,
+      *Beschleunigte Frist*).
 
 ### Anforderungen und tragende Annahmen (Blickwache)
 

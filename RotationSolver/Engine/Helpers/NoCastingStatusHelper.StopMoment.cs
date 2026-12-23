@@ -105,6 +105,7 @@ internal static partial class NoCastingStatusHelper
 		var harm = float.MaxValue;
 		var window = float.MaxValue;
 		_worn.Clear();
+		StatusCountdown.Update();
 		if (Player.Object == null)
 		{
 			_timed.Clear();
@@ -132,7 +133,7 @@ internal static partial class NoCastingStatusHelper
 			}
 
 			_ = _worn.Add(id);
-			var remaining = Math.Max(0f, status.RemainingTime);
+			var remaining = Math.Max(0f, StatusCountdown.Left(in status));
 			if (remaining > 0f)
 			{
 				_ = _timed.Add(id);

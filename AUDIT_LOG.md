@@ -41184,6 +41184,23 @@ Flurry nicht als Kanal. Das Verhalten im Kampf war richtig, die Auskunft darübe
   Selbsttest für beide Seiten.
 - *Prüfgrad:* Prüfskript, alle Wirktexte mit „Effect ends upon“ gelesen; kein Code des Plugins geändert.
 
+Seine Meldung vom 23.12.2026: Euphrosyne, zweiter Boss (Althyk und Nymeia) – die Zeit bis Pyretisch ist erst lang und
+wird dann verkürzt, die Figur steht die ganze Zeit still.
+- *Das Stillstehen:* gemessen im Mitschnitt vom 22.12.2026, 17:30 (Build 7803b6ff3): 10,7 und 14,0 s ohne GCD, weil RSR von
+  BossModReborns Ankündigung an hielt. Behoben am selben Abend mit A1283 und A1284; im heutigen Code hält keine Stelle mehr vor
+  dem Ende der Frist (Druck, Abbruch, Auto-Angriff, Zauberwahl und BossModReborns Zauberlimit gelesen).
+- *Neu gefunden:* Nach Zeit und Gezeiten kommt der Status mit Zusatzwert 0x28 und 7,98 s neu und ist nach 1,61 s weg (24 von 24
+  Trägern; sechs Zwischenwerte des Servers bestätigen das Fünftel). RSR kannte das nur über BossModReborns Modul, die Blickwache
+  gar nicht.
+- *Jetzt:* `StatusCountdown` erkennt den Wechsel und rechnet mit einem Fünftel der gezeigten Restzeit; Leser sind Stillhalten,
+  Blickwache, Zwangsmarsch und Bewegungssperre. Liegt der Status einen GCD nach dem errechneten Ablauf noch, gilt wieder
+  die Anzeige.
+- *Fehler unterwegs:* Die erste Suche über alle Mitschnitte las von zwei Dateien gleichen Namens die kürzere und übersah den
+  Fall; sie nimmt jetzt die längere (18 Mitschnitte).
+- *Vorhersage:* In Euphrosyne schreibt jeder Wechsel „countdown sped up: status #…“ und danach „gone 1,6 s after, reckoned 1,6 s“;
+  widerlegt durch „countdown not sped up“. Dazu bleibt `stop-mode-held-near`.
+- *Prüfgrad:* Mitschnitt, Blatt, Quelltext, Compile, Prüfskripte; im Spiel nicht beobachtet, von keinem zweiten Prüfer gelesen.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

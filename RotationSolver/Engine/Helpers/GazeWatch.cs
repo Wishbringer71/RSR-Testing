@@ -1356,7 +1356,7 @@ internal static partial class GazeWatch
 			if (NearestNamed(player, gaze.Enemy) is { } enemy)
 			{
 				// The text says what petrifies: looking at the enemy, so the gaze is normal; looking away, so it is inverted.
-				_gazers.Add(new Gazer(enemy.Position, (ulong)(uint)HashCode.Combine((uint)status.StatusId, status.SourceObject.ObjectId), gaze.Inverted, status.RemainingTime,
+				_gazers.Add(new Gazer(enemy.Position, (ulong)(uint)HashCode.Combine((uint)status.StatusId, status.SourceObject.ObjectId), gaze.Inverted, StatusCountdown.Left(in status),
 					Origin.PlayerStatus, status.StatusId, enemy.GameObjectId));
 			}
 		}

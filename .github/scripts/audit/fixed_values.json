@@ -4074,6 +4074,16 @@
    "status": "exception",
    "loop": "A1346",
    "reason": "The range the action sheet gives the filler attacks of healers, casters and physical ranged jobs; the client gives no range for the job of another player, and reading one action per job would only repeat this figure."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/StatusCountdown.cs",
+   "code": "private const float HurriedPace = 5f;",
+   "values": [
+    "5"
+   ],
+   "status": "exception",
+   "loop": "A1352",
+   "reason": "Measured pace of a countdown the game speeds up: 24 of 24 carriers of Arcane Fever, 7.98 s shown and gone after 1.61 s, six readings in between at the same fifth; nothing the client shows names it, and a status that outlasts the reckoned moment falls back to its shown time."
   }
  ]
 }
