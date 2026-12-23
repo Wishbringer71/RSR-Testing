@@ -5189,15 +5189,21 @@ party member in danger before an announced hit and no other party mitigation is 
 - *BossMod ohne diese Schnittstellen:* Ältere Fassungen von BossModReborn laufen nach Dalamud-Änderungen und
   Spielpatches nicht mehr (sein Hinweis, 07.11.2026). Die jüngste der gelesenen Funktionen kam mit BossmodReborn f4764f0
   (21.07.2026); Dalamud zog danach Lumina 7.7.0 für einen Spielpatch nach (09505638, 22.09.2026). Eine ältere Fassung
-  ohne diese Funktionen läuft also nicht. Offen bleiben ein anderes BossMod – das ursprüngliche von awgil, dessen
-  Schnittstellen nicht die von BossModReborn sein müssen (unbelegt, welche fehlen) – und eine künftige Fassung, die eine
-  Funktion umbenennt oder entfernt; mit ihr rechnen „Gegenthesen“, 2 (e), und
-  „Tödlicher Zähler: BossMod führt dich zur Heilung“ selbst. Dann liefert die fehlende Funktion unter
-  `SafeWrapper.AnyException` einen Standardwert: Mit „Grenze 0 s“ beginnt RSR keinen Zauber mehr, und ein Zaubernder
-  spielt nur Sofort-GCDs; mit „kein Ort sicher“ gibt die Sperre immer frei, und kein Kanal aus der Liste beginnt.
-  *Offen, mit Preis* (TODO, „BossMod-Schnittstellen: fehlende Funktion als ‚BossMod sagt nichts‘“): Konstruktion – fehlt
-  eine Funktion, gilt für sie „BossMod sagt nichts“ (Grenze unbegrenzt, Ort ohne Urteil), und RSR entscheidet aus der
-  eigenen Erkennung. Preis bis dahin: der genannte Ausfall der Zauber oder der Kanäle.
+  ohne diese Funktionen läuft also nicht, und das ursprüngliche BossMod von awgil liest RSR nicht: Die Schnittstellen gelten nur, wo ein
+  Plugin namens BossModReborn geladen ist. Bleibt eine künftige Fassung, die eine Funktion umbenennt oder entfernt; mit
+  ihr rechnen „Gegenthesen“, 2 (e), und „Tödlicher Zähler: BossMod führt dich zur Heilung“ selbst.
+  *Was dann gilt* (A1395): Fehlt eine Funktion, sagt BossMod zu ihr nichts, und RSR entscheidet aus der eigenen Erkennung. Eine fehlende
+  Funktion meldet sich als Fehler, und RSR setzt den Wert „keine Aussage“ ein: Grenze der Wurfzeit unbegrenzt, keine
+  Fläche in Sicht, Ort erlaubt. Bei der Wurfzeitgrenze und der frühesten Aktivierung einer Fläche schluckte die Einbindung
+  den Fehler und lieferte 0 s, bevor der eigene Rückfall griff; mit der Grenze 0 s hätte RSR keinen Zauber mehr begonnen, und ein
+  Magier oder Heiler spielte nur Sofort-GCDs. Beide melden den Fehler jetzt weiter. Die übrigen Abfragen bleiben, wie sie sind, weil
+  ihr Standardwert schon „keine Aussage“ heißt: BossMod bewegt nicht, die KI hat kein Ziel, kein Plan, keine Voreinstellung aktiv.
+  - *Optionen:* (0) wie bisher; (A) beide Abfragen melden den Fehler; (B) alle Abfragen dieser Einbindung melden ihn –
+    dann brauchen die Aufrufe der Voreinstellungen je einen eigenen Fang, ohne dass sich im Kampf etwas ändert. Es gilt (A).
+  - *Falsifikation:* (1) *Kein Defekt:* heute keiner, denn BossModReborn führt beide Funktionen; er träte mit der ersten
+    Umbenennung ein und träfe jeden Zauber. (2) *Option falsch, 0 s war die sichere Seite:* Die Grenze schützt vor einem Zauber,
+    den BossMods Weg abbräche; ohne Aussage entscheidet RSRs eigene Erkennung wie ohne BossMod. (3) *Ausgeliefert, und nichts
+    ändert sich:* richtig, solange beide Funktionen da sind.
 - *Spurzeilen:* je Freigabe eine (Grund, Aktion, Restzeit, Ort sicher), und je Episode eine, ob die Figur ging, während die
   Sperre hielt und BossMod gehen wollte – zugleich die Messung, nach der sich der Kanalbeginn richtet.
 

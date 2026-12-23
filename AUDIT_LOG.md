@@ -41540,6 +41540,20 @@ Konzept 01 und 14 nannten das Regen als beendet; berichtigt.
 **Prüfgrad:** Compile, Prüfskripte, Auszählung. Im Spiel nicht beobachtet; kein Muttersprachler hat die Texte gelesen.
 Vorhersage `improvisation-ends-with-its-finish`.
 
+**Anlass:** TODO „BossMod-Schnittstellen: fehlende Funktion als ‚BossMod sagt nichts‘“.
+
+**Befund:** `BMRInfo_IPCSubscriber` wird mit `SafeWrapper.AnyException` eingebunden; der Wrapper fängt den Fehler einer fehlenden Funktion und liefert
+den Standardwert, bevor `BossModUpdater.SafeCall` den eigenen Rückfall einsetzt. Von allen Abfragen in vier Einbindungen von
+BossModReborn und der von vnavmesh weicht der Standardwert nur bei zweien vom Rückfall ab: `Hints.MaxCastTime` (0 s statt
+unbegrenzt: kein Zauber beginnt) und `Hints.ForbiddenZonesNextActivation` (0 s statt keine). „Kein Ort sicher“ aus dem
+TODO tritt nicht ein: `Hints.IsPositionSafe` liegt in `BMRTimeline_IPCSubscriber` ohne Wrapper, und der Rückfall ist „sicher“.
+Das ursprüngliche BossMod liest RSR nicht (`IsReady("BossModReborn")`); das Konzept nannte es als Fall, berichtigt.
+
+**Geändert:** Die zwei Abfragen tragen `SafeWrapper.None`. Heute ändert das nichts, weil BossModReborn beide führt
+(e5bdd0b6d, 18.12.2026); es greift, wenn eine künftige Fassung eine davon umbenennt.
+
+**Prüfgrad:** Compile und Quelltext von EzIPC (Kopie in einem fremden Repository, nicht die ausgelieferte Fassung).
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

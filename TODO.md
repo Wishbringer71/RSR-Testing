@@ -310,12 +310,6 @@ mit RSR später, ohne belegten Grund für die Grenze. Nächster Schritt: Verhalt
 
 Vor der ersten Antwort auf eine Sofortaktion im Gebiet rechnet die Webregel mit 0,5 s statt der üblichen 0,6 s; eine Fähigkeit in dieser Lücke verschiebt den GCD um bis zu 0,1 s plus Rest, höchstens einmal je Gebiet (vor allem Magier nach einem gewirkten Opener). Nächster Schritt: Loop zum Fenster des vorigen Gebiets bis zur ersten Messung. Konzept 03, „Weben, Animationssperre und Latenz“.
 
-### BossMod-Schnittstellen: fehlende Funktion als ‚BossMod sagt nichts‘ · N
-
-Fehlt einem anderen oder künftigen BossMod eine gelesene Funktion, liefert sie „Grenze 0 s“ oder „kein Ort sicher“:
-Dann beginnt RSR keinen Zauber, oder kein Kanal aus der Liste beginnt. Nächster Schritt: Loop zur Konstruktion im
-Konzept. Konzept 03, „Bewegungssperre beim Wirken und die KI von BossMod“.
-
 ### Tödlicher Zähler: True Walking Dead, Blick nach dem ersten Fehlschlag, Zauber im Fenster, PvP · N
 
 True Walking Dead endet durch Heilung, zählt aber zur Bewegung, und RSRs Heilung steuert es nicht an; nach dem ersten
