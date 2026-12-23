@@ -97,6 +97,8 @@ recorded cases his own attacks brought most of the healing Walking Dead asks for
 - **Healers: a cleanse of Doom waits for a member about to die, and the shortest Doom goes first.** Doom was cleansed before any heal even with seconds to spare, and the nearest bearer came first. The heal now goes first while one GCD per bearer and one spare remain.
 - **Healers: a stunned or paralysed tank is cleansed before ordinary heals.** In a big pull his cleanse waited until nobody needed healing, so he could not mitigate for the whole duration. It now goes first unless a member is about to die.
 - **Healers: a damage over time on several members is cleansed when no heal over time answers it in time.** With Whispering Dawn or Physis on cooldown, or "Heal over time against an enemy's damage over time" off, it was neither cleansed nor healed against until HP fell to the threshold.
+- Out of combat, actions that only strengthen a heal now wait with it: Zoe, Krasis, Soteria, Synastry, Recitation, Emergency
+  Tactics, the Arrow and Mantra. During a countdown they still go.
 
 ## White Mage
 

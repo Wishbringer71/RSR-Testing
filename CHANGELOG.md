@@ -15,6 +15,12 @@ are not reconstructed here.
 
 ## Unreleased
 
+### New in RotationSolver: `ActionTooltip.CareKind.Amplify`
+
+`ActionTooltip.CareOf` answers `Amplify` for an action that only strengthens a heal to come (Zoe, Krasis, Soteria, Synastry,
+Recitation, Emergency Tactics, the Arrow, Mantra); it answered `None` before. Code that compares with `None` to find a heal or a barrier
+has to ask for `Heal` or `Protect`. `CanUse` refuses such an action out of combat, except during a countdown.
+
 ### Changed in RotationSolver: what `BMRShouldRefreshBefore` waits for
 
 With `Hold a predicted mitigation while a small cast is running` on, `BMRShouldRefreshBefore` answers false only while the

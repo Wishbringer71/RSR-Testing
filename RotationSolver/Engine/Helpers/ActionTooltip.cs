@@ -139,6 +139,12 @@ internal static class ActionTooltip
 	private static readonly Regex KeepsHpText = new(@"healing over time|\bRegen\b", RegexOptions.Compiled | RegexOptions.IgnoreCase);
 	private static readonly Regex ProtectsText = new(@"absorbs damage|\bbarrier\b|damage taken|suffer \d+% of all damage",
 		RegexOptions.Compiled | RegexOptions.IgnoreCase);
+
+	// What only strengthens a heal to come (concept 07, "Heilung außerhalb des Kampfes", A1405). An effect that lasts until it
+	// is used again (Wisdom of the Templar) is put on out of combat and is none of these.
+	private static readonly Regex AmplifiesText = new(@"healing magic potency|HP recovery|cure potency of|also recover HP|critical HP is restored",
+		RegexOptions.Compiled | RegexOptions.IgnoreCase);
+	private static readonly Regex LastsUntilReuse = new(@"effect ends upon reuse", RegexOptions.Compiled | RegexOptions.IgnoreCase);
 	private static readonly System.Collections.Concurrent.ConcurrentDictionary<uint, CareKind> _care = new();
 
 	/// <summary>A1010: how an action cares for HP by its effect text.</summary>
@@ -152,11 +158,14 @@ internal static class ActionTooltip
 
 		/// <summary>A barrier or less damage taken - of use only against a hit to come.</summary>
 		Protect,
+
+		/// <summary>Strengthens a heal to come and restores nothing itself (Zoe, Krasis, Synastry).</summary>
+		Amplify,
 	}
 
 	/// <summary>
 	/// A1010: whether <paramref name="actionId"/> heals (HP restored, healing over time, Regen) or protects (a barrier, less
-	/// damage taken), by its English effect text; protection first where a text names both. Kept per action once the sheet is
+	/// damage taken) or only strengthens a heal to come, by its English effect text; protection first where a text names both. Kept per action once the sheet is
 	/// read. None when the sheet has no row.
 	/// </summary>
 	public static CareKind CareOf(uint actionId)
@@ -176,7 +185,8 @@ internal static class ActionTooltip
 
 			var text = sheet.TryGetRow(actionId, out var row) ? row.Description.ExtractText() : string.Empty;
 			kind = ProtectsText.IsMatch(text) ? CareKind.Protect
-				: RestoresAnyHp.IsMatch(text) || KeepsHpText.IsMatch(text) ? CareKind.Heal : CareKind.None;
+				: RestoresAnyHp.IsMatch(text) || KeepsHpText.IsMatch(text) ? CareKind.Heal
+				: AmplifiesText.IsMatch(text) && !LastsUntilReuse.IsMatch(text) ? CareKind.Amplify : CareKind.None;
 		}
 		catch (Exception)
 		{

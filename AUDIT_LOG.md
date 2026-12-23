@@ -41743,6 +41743,25 @@ Kampf trägt“. Kein Plugin-Code geändert.
 
 **Prüfgrad:** Auszählung der Mitschnitte, Lesen des Codes.
 
+**Anlass:** TODO „Heilsperre ohne Gegner: Verstärker der Heilung“.
+
+**Befund:** Die Heilsperre außerhalb des Kampfes erkannte nur Aktionen, die selbst heilen oder schützen. Krasis, Soteria und
+Synastry ruft die Rotation von Weiser und Astrologe auch ohne Kampf, sobald eine Heilflagge steht; die Heilung wartete, der
+Verstärker ging.
+
+**Änderung:** `ActionTooltip.CareOf` kennt `Amplify`, erkannt am Wirktext; Texte mit „ends upon reuse“ ausgenommen. Die Sperre
+hält ihn wie eine Heilung, im Countdown geht er wie ein Schild. `SavesALife` fragt nach Heilung oder Schutz, damit ein
+Verstärker dort nicht als Rettung zählt. Über den TODO-Punkt hinaus erfasst: Recitation, Emergency Tactics, Mantra.
+
+**Verworfen:** Liste der Aktionen (veraltet).
+
+**Preis:** keiner im Kampf.
+
+*Vorhersage:* die Zeile „out-of-combat heal held“ (`out-of-combat-heal-line-form`) nennt auch diese Aktionen.
+
+**Prüfgrad:** Compile, Prüfskripte, Wirktexte aller Aktionen in `ActionId.resx` nach den Worten durchsucht, die acht Texte
+wörtlich über xivapi gelesen. Im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

@@ -225,7 +225,7 @@ public readonly partial struct ActionBasicInfo
 
 		var danger = !InSanctuary();
 		var plainHealOverTime = danger && IsGeneralGCD && (MPNeed > 0 || _action.Action.PrimaryCostValue == 0) && GrantsHealOverTime();
-		var beforePull = danger && care == ActionTooltip.CareKind.Protect && Service.CountDownTime > 0f;
+		var beforePull = danger && care is ActionTooltip.CareKind.Protect or ActionTooltip.CareKind.Amplify && Service.CountDownTime > 0f;
 		if (plainHealOverTime || beforePull || AnyMemberDoomed())
 		{
 			return false;

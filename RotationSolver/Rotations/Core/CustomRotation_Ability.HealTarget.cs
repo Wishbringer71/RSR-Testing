@@ -42,7 +42,7 @@ public partial class CustomRotation
 		}
 
 		return action is IBaseAction care && care.Setting.IsFriendly
-			&& ActionTooltip.CareOf(care.AdjustedID) != ActionTooltip.CareKind.None
+			&& ActionTooltip.CareOf(care.AdjustedID) is ActionTooltip.CareKind.Heal or ActionTooltip.CareKind.Protect
 			&& CollectCriticalMembers() > 0 && ReachedCriticalMember(care) != null;
 	}
 

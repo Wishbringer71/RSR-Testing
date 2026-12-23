@@ -1532,13 +1532,15 @@ außerhalb des Kampfes heißt `DataCenter.InCombat` aus, die Bedingung des Spiel
 - *Spur:* je Aktion und Ort zwischen zwei Kämpfen eine Zeile „out-of-combat heal held: …“, in einer Ruhezone
   „… in a sanctuary no enemy attacks …“ (Namen in der Sprache des Clients). Je Aktion allein verschwiege sie nach einer
   Sperre im offenen Gebiet die in der Stadt (A1034).
-- *Verstärker der Heilung* erfasst die Erkennung nicht; ohne eines ihrer Worte verstärken Heilung: Zoe
-  („healing magic potency“, 120 s), Krasis und the Arrow („HP recovery via healing actions“), Soteria
-  („cure potency of Kardion effects“), Synastry („will also recover HP“); Dissipation geht nur im Kampf (Wirktexte
-  24300, 24317, 37024, 24294, 3612, 3587, xivapi, 17.12.2026). Die Erkennung erfasst sie nicht. *Offen, mit Preis*
-  (TODO, „Heilsperre ohne Gegner: Verstärker der Heilung“): Konstruktion: Die Erkennung nimmt „healing magic potency“,
-  „HP recovery“ und „cure potency“ auf, und ein Verstärker vor einer gesperrten Heilung wartet mit ihr; Preis: keiner im
-  Kampf.
+- *Verstärker der Heilung* warten mit der Heilung, die sie verstärken (A1405): Zoe, Krasis, the Arrow, Soteria, Synastry,
+  Recitation, Emergency Tactics und Mantra. Erkannt werden sie am Wirktext („healing magic potency“, „HP recovery“,
+  „cure potency of“, „also recover HP“, „critical HP is restored“; Wirktexte 24300, 24317, 37024, 24294, 3612, 16542, 3586
+  und 65, xivapi, 23.12.2026). Ohne die Regel ginge Krasis (60 s) oder Zoe (120 s) zwischen zwei Rudeln auf eine
+  Heilung, die selbst wartet, und fehlte im nächsten Pull. Während eines Countdowns gehen sie wie ein Schild, weil
+  Recitation dort das Adloquium vor dem Pull verstärkt. Ausgenommen ist, was bis zum erneuten Einsatz anhält
+  (Wisdom of the Templar): Es wird außerhalb des Kampfes angelegt. In der kritischen Klasse gilt ein Verstärker nicht als
+  Aktion, die ein Leben rettet (`CustomRotation.SavesALife`), weil er allein nichts heilt. *Verworfen:* eine Liste der acht
+  Aktionen – sie veraltet mit dem nächsten Patch. *Preis:* keiner im Kampf.
 
 **Die natürliche Regeneration** (gemessen an seinen Mitschnitten): Außerhalb des Kampfes gibt sie 10 % der maximalen LP
 je 3-s-Tick – in allen 19 Mitschnitten seiner Uploads bis zum 19.11.2026, in Städten, im Gebiet, im Dungeon (Tam-Tara),
