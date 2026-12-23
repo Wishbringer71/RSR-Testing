@@ -182,6 +182,7 @@ two misses in a row.
 - **Tankbusters of several hits are learned whole on every job.** A job with a short global cooldown, such as Monk, split a series like that into single hits, and a tank later planned for one hit instead of the sum.
 - **Tank swaps also react to a resistance down from a tankbuster.** Some bosses mark the swap with a lowered resistance instead of a Vulnerability Up. RSR kept the enemy on the tank who carried it, and could pass it to a co-tank who carried it too. It now counts like a vulnerability once a tankbuster has laid it in the current area.
 - **Tankbuster markers are learned per boss.** Bosses of one dungeon often share the same marker, and the tank prepared for the previous boss's hit: its size and its timing. Each boss now keeps its own entry.
+- **The ranged attack on an enemy hitting the healer needs your stance.** Without it, a second tank kept throwing at that enemy for up to twelve GCDs and never pulled it off.
 
 ## Beastmaster (The Masked Crucible)
 

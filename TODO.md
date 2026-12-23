@@ -287,13 +287,6 @@ sein Vorschlag Wall-to-wall ist mit seiner Sicherheitsregel verworfen statt als 
 Schritt: Loop mit Optionen (0), (a), (b) und dem Preis am Pull. Konzept 02, „Der Sprung zum Ziel am Ende des
 Countdowns“.
 
-### Fernangriff des Tanks: ohne Haltung und mit zweitem Tank · N
-
-Ohne Haltung hebt der Fernangriff die Feindschaft kaum und wiederholt sich bis zu 12 GCDs ohne Wirkung, während der
-Heiler geschlagen wird; die Lage mit zwei Tanks ist nicht behandelt. Nächster Schritt: Loop zur Bedingung „eigene
-Haltung“ und zur Option für zwei Tanks. Konzept 02, „Ein Gegner auf einem Nicht-Tank, während Herausforderung
-abklingt“.
-
 ### Sichtlinie: Tote, die nur der Strahl verdeckt sieht · N
 
 Ein Toter hinter einer Kante, den das Spiel beleben ließe, wird nicht belebt, solange RSRs Strahl ihn verdeckt sieht.

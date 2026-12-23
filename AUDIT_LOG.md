@@ -41492,6 +41492,12 @@ Offen war, ob RSR die Gruppe trotz des Irdischen Sterns oder Makrokosmos eines a
 - *Grenze:* Die Heilung der elf Mikrokosmen steht nicht im gelesenen Aktionseffekt.
 - *Prüfgrad:* Messung.
 
+Greift ein Gegner den Heiler an und klingt Herausforderung ab, nimmt der Tank ihn mit dem Fernangriff – auch ohne Haltung, bis zu zwölf GCDs ohne Wirkung auf die Feindschaft.
+- *Gebaut:* Der Fernangriff verlangt die eigene Haltung (`TankRangedPickUp`).
+- *Zwei Tanks:* kein Defekt. Die Provozieren-Liste folgt schon „Provoke when there is another tank in the party“, und der Fernangriff liest nur sie.
+- *Verworfen:* die Haltung dafür annehmen; mit zwei Haltungen wandert auch der Boss.
+- *Prüfgrad:* statisch, Compile; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

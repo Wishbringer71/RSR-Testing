@@ -452,12 +452,18 @@ Gegners bis 30 s lang, in der Wahrscheinlichkeit, dass er angegriffen wird – d
 - (3) Ausgeliefert, und nichts ändert sich: wenn „Provoke“ in den Statusflaggen aus ist (`AutoStatus.Provoke`); dann
   gilt auch Herausforderung nicht.
 
-*Offen, mit Preis* (TODO, „Fernangriff des Tanks: ohne Haltung und mit zweitem Tank“): Die Widerlegung von Gegenthese
-(1) setzt die Haltung voraus; die Regel nennt sie nicht als Bedingung. Ohne Haltung – ein zweiter Tank, Haltung von Hand
-aus – hebt der Fernangriff die Feindschaft kaum, und er wiederholte sich bis zu 12 GCDs ohne Wirkung, während der Heiler
-weiter geschlagen wird. Die Lage „zwei Tanks in der Gruppe“ (Option „Provoke when there is another tank in the party“)
-behandelt der Abschnitt nicht. Konstruktion: den Fernangriff nur mit eigener Haltung; bei zwei Tanks dieselbe Option wie
-für Herausforderung.
+*Nur mit eigener Haltung* (A1390): Ohne Haltung unterbleibt der Fernangriff. Die Widerlegung von Gegenthese (1) setzt
+sie voraus: Erst die Haltung hebt die Feindschaft des Tanks über die der Heilung.
+- *Im Kampf ohne die Bedingung:* Ein zweiter Tank ohne Haltung warf bis zu zwölf GCDs auf den Gegner, während dieser den
+  Heiler weiter schlug, und gab dafür seine Kombo oder seine Fläche auf.
+- *Wann das vorkommt:* Hat ein anderer Tank die Haltung oder ist „Use tank stance“ aus. Sonst nimmt RSR sie selbst an.
+- *Verworfen:* die Haltung für diesen Gegner annehmen. Mit zwei Haltungen wandert auch der Boss.
+- *Preis:* Hält kein anderer Tank den Gegner, bleibt er beim Heiler, bis Herausforderung zurück ist. Der Fernangriff ohne
+  Haltung änderte daran nach dieser Rechnung nichts [Schätzung: Die Höhe von „erhöhter Feindschaft“ nennt das Spiel nicht].
+
+*Zwei Tanks:* Der Fernangriff nimmt nur Gegner aus der Provozieren-Liste. Mit „Provoke when there is another tank in the
+party“ aus steht dort bei zwei Tanks kein Gegner, der einen Nicht-Tank angreift; die Option gilt also für Herausforderung
+und Fernangriff gleich.
 
 ---
 

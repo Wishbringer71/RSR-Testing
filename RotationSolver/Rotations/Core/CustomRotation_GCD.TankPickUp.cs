@@ -37,6 +37,12 @@ public partial class CustomRotation
 			return false;
 		}
 
+		// Without his stance the attack does not lift him over the healer's enmity (A1390).
+		if (!HasTankStance)
+		{
+			return false;
+		}
+
 		// Provoke, when it comes within this GCD, sets the enemy at the top of the enmity list by itself.
 		if (ProvokePvE.EnoughLevel && ProvokePvE.Cooldown.WillHaveOneCharge(DataCenter.DefaultGCDRemain))
 		{
