@@ -465,17 +465,6 @@ Ort: `.github/scripts/audit/smn_phase_potency.py` (`PRIMAL_BLOCKS`, Webplätze o
 Nächster Schritt: Modell gegen das Konzept berichtigen, mit Selbsttest; dann Code.
 Konzept 12, „Was eine Phase wert ist“.
 
-### Blickrichtung beim Ablauf: No-Casting-Fall (b) und Zwangsmarsch-Halten abgleichen · N
-
-Unter Glossomorph, Flesh Forward und Back und Directed Grotesquerie geht die Wirkung beim Ablauf in die Blickrichtung
-wie beim Marschbefehl. RSR sperrt dort in den letzten 3 s jeden Druck, auch Aktionen, die nicht drehen, und davor
-keinen; beim Marschbefehl hält es nur Aktionen, die drehen oder springen, über ein gemessenes Fenster. Dieselbe Lage
-kostet so entweder unnötig Schaden oder lässt eine Drehung vor den letzten 3 s zu.
-Ort: `NoCastingStatusHelper.ResolveWindow`, `FacingHold`.
-Nächster Schritt: am Code die beiden Wege vergleichen und eine Regel für Wirkungen in Blickrichtung beim Ablauf
-ableiten; dann Code.
-Konzept 03, „Blickrichtung halten vor einem Zwangsmarsch“.
-
 ### Blickwache: Ort des Auges bei Thordan und Break IV · N
 
 Für Thordans Blick (#5257 und Verwandte) und Break IV von Cloud of Darkness setzt RSR das Auge beim Wirkenden, weil keine dieser

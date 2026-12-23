@@ -1,10 +1,11 @@
 using ECommons.GameHelpers;
+using RotationSolver.Engine.Data.Resources;
 
 namespace RotationSolver.Engine.Helpers;
 
 /// <summary>
 /// Concept 03, "Blickrichtung halten vor einem Zwangsmarsch" (A1007): a march order (Forward March, About Face, Left Face,
-/// Right Face) moves the player relative to the facing when it runs out, Lauda's Unseen Force throws along it, and during
+/// Right Face) moves the player relative to the facing when it runs out, other statuses throw him or fire along it, and during
 /// Forced March the facing is the march. An action that turns to its target or moves to it sets that facing at the press,
 /// so close before the expiry, and during the march, such an action takes no target. RSR does not turn: the facing stays
 /// as the player, BossMod or its AI set it. Holding costs damage, never life; the trace names how far the facing moved
@@ -21,8 +22,8 @@ internal static class FacingHold
 	/// <summary>
 	/// Whether an action that faces its target, pressed now, would still set the facing a forced march reads: it goes off
 	/// in <paramref name="startsIn"/> seconds, casts for <paramref name="castTime"/> and the server keeps its facing for
-	/// <paramref name="keeps"/> seconds after (its lock, A809), and a march order or throw runs out within that plus the
-	/// measured lead - or the player marches now.
+	/// <paramref name="keeps"/> seconds after (its lock, A809), and such a status runs out within that plus the measured
+	/// lead and the time to turn back (<see cref="TimeToTurnBack"/>) - or the player marches now.
 	/// </summary>
 	internal static bool Holds(float castTime, float startsIn, float keeps)
 	{
@@ -31,7 +32,7 @@ internal static class FacingHold
 			return false;
 		}
 
-		var reach = Math.Max(0f, startsIn) + Math.Max(0f, castTime) + Math.Max(0f, keeps) + GazeWatch.MeasuredLead();
+		var reach = Math.Max(0f, startsIn) + Math.Max(0f, castTime) + Math.Max(0f, keeps) + GazeWatch.MeasuredLead() + TimeToTurnBack();
 		foreach (ref readonly var status in player.GetStatuses())
 		{
 			if (status.StatusId == 0)
@@ -48,6 +49,18 @@ internal static class FacingHold
 
 		return false;
 	}
+
+	// Every action that turns the player undoes the facing he took by hand, and he cannot tell which one is the last: one GCD
+	// lies between it and the end. BossMod's AI turns him in the next frame and needs none (A1413).
+	private static float TimeToTurnBack() => BossModMove.AiWalks() ? 0f : DataCenter.DefaultGCDTotal;
+
+	/// <summary>
+	/// Whether the hold answers for a built-in row of "No-casting debuffs": its end reads the facing alone, so only what turns
+	/// the player waits, not every press (A1413).
+	/// </summary>
+	internal static bool AnswersFor(uint statusId)
+		=> Service.Config.KeepFacingBeforeForcedMarch && StatusHelper.FacingBoundOf(statusId) != FacingBound.None
+			&& Array.IndexOf(StatusLists.NoCastingStatus, statusId) >= 0;
 
 	/// <summary>Whether any status on the player binds its facing: the positional move, which turns him by walking, gives way.</summary>
 	internal static bool Pending()
@@ -81,7 +94,7 @@ internal static class FacingHold
 			return;
 		}
 
-		var lead = GazeWatch.MeasuredLead();
+		var lead = GazeWatch.MeasuredLead() + TimeToTurnBack();
 		foreach (ref readonly var status in player.GetStatuses())
 		{
 			if (status.StatusId == 0 || _held.ContainsKey(status.StatusId))

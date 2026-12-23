@@ -41901,6 +41901,32 @@ seitliche Gegner mit und hält die Fläche zurück, wo sie einen träfe, der noc
 nicht in der Spur, eine Vorhersage dort ist deshalb nicht ablesbar. Im nächsten Mitschnitt zeigt dieselbe Messung, ob der
 Barde mit Quick Nock oder Ladonsbite seltener nur einen Gegner trifft.
 
+**Frage:** Welche Regel gilt für einen Status, dessen Wirkung beim Ablauf aus der Blickrichtung geht?
+
+**Erhebung** (5.850 Zeilen des Statusblatts; BossModReborn e5bdd0b6d, 18.12.2026, jeder Status, dessen Richtung aus der
+Blickrichtung des Trägers gerechnet wird): 22 Zeilen neben den Marschbefehlen und Unseen Force. 17 nennt ihr Wirktext
+(2240 bis 2243, 3314, 3315, 3322, 3351, 3400, 3765, 4450, 4747, 4748, 4751, 4759, 4760, 4976), fünf nur das Modul (2756,
+2757, 3452, 3453, 4344). Rite of Passage (3277) bleibt unbelegt.
+
+**Messung** (30 Mitschnitte, Flesh Forward und Back): acht Würfe mit einer höchstens 0,6 s alten Richtung; sieben gingen bis
+auf 3° in sie, der achte ist ein Weg von 8,6 Yalm nach 3,5 s in eine andere Richtung.
+
+**Defekt:** Bei 15 dieser Status hielt RSR nichts und drehte die Figur bis zuletzt zum Ziel: Forward with Thee und Verwandte,
+Wingmark, Eye of the Gorgon, Oversampled Wave Cannon, Chelomorph, Glowering Dark, die beiden Sprünge, Buyer's Remorse 4344.
+Bei Glossomorph, Flesh Forward und Back und Directed Grotesquerie sperrte es 3 s lang jeden Druck, auch Heilung und Schutz auf
+sich.
+
+**Behoben:** Alle folgen „Keep your facing before a forced march“: Es warten nur Aktionen, die drehen oder springen. Von Hand
+beginnt das Warten einen GCD früher, auch bei Marschbefehlen, damit nach der letzten Drehung Zeit zum Ausrichten bleibt;
+bewegt BossMods KI die Figur, entfällt der Zuschlag. Ist die Option aus, gelten für die gelisteten weiter 3 s.
+
+**Preis:** von Hand je solchem Status bis zu ein GCD, der dreht.
+
+*Vorhersage:* `facing-hold-on-throws`.
+
+**Prüfgrad:** Statusblatt, Modulcode, Mitschnitte für einen Kampf, Compile, Prüfskripte. Im Spiel nicht beobachtet; die
+Übersetzungen hat kein Muttersprachler gelesen.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

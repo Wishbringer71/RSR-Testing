@@ -692,8 +692,9 @@ internal partial class Configs
 
 	[Node("auto.actionusage")]
 	[ConditionBool, UI("Keep your facing before a forced march",
-		Description = "In a fight: just before a march order or a throw along your facing runs out, and while you march,\n"
-			+ "actions that would turn you to their target wait. RSR does not turn you.\n"
+		Description = "In a fight: actions that turn you wait while you march and just before a march order, throw or attack "
+			+ "along your facing ends.\nRSR does not turn you. Unless BossMod's AI moves you, the wait starts one GCD "
+			+ "earlier, so you have time to turn.\n"
 			+ "Off: such actions turn you as usual.",
 		Filter = AutoActionUsage, Section = 3)]
 	private static readonly bool _keepFacingBeforeForcedMarch = true;

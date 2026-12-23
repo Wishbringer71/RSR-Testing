@@ -121,7 +121,7 @@ internal static partial class NoCastingStatusHelper
 			}
 
 			var kind = KindOf(id);
-			if (kind == StopKind.None ? !OtherConfiguration.NoCastingStatus.Contains(id) : TakenOffTheList(id))
+			if (kind == StopKind.None ? !OtherConfiguration.NoCastingStatus.Contains(id) || FacingHold.AnswersFor(id) : TakenOffTheList(id))
 			{
 				continue;
 			}

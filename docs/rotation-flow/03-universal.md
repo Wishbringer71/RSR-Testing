@@ -462,10 +462,10 @@ zeigt (`NoCastingStatusHelper`; alle 5.850 Zeilen des Statusblatts durchsucht, x
   diesem Augenblick und hält, was dann noch liefe: jede Aktion mit ihrer Animationssperre, einen Zauber dazu mit seiner
   Wirkzeit, je mit der Laufzeit bis zum Server – dieselbe Rechnung wie unter „BossModReborns „Stop everything!“ zu
   seinem Zeitpunkt“.
-- *Übrige gelistete Status* (Glossomorph, Flesh Forward und Back, Directed Grotesquerie, Buyer's Remorse und was der
-  Spieler selbst einträgt): gehalten wird in den letzten 3 s (`ResolveWindow`, Upstreams Zahl). Bei den ersten drei geht
-  die Wirkung in Blickrichtung, und eine Aktion dreht die Figur zu ihrem Ziel; die Zeit zum Ausrichten danach ist
-  unbelegt (TODO, „Blickrichtung beim Ablauf: No-Casting-Fall (b) und Zwangsmarsch-Halten abgleichen“). Ein Zauber, der
+- *Übrige gelistete Status* (Buyer's Remorse 4342 und was der Spieler selbst einträgt): gehalten wird in den letzten 3 s
+  (`ResolveWindow`, Upstreams Zahl). Glossomorph, Flesh Forward und Back und Directed Grotesquerie stehen auf der
+  eingebauten Liste, wirken aber in Blickrichtung; für sie gilt „Blickrichtung halten vor einem Zwangsmarsch“, und nur
+  mit „Keep your facing before a forced march“ aus gelten auch dort die 3 s für jeden Druck. Ein Zauber, der
   nicht vor diesem Fenster endet, beginnt nicht; einer, der vorher endet, läuft zu Ende.
 
 Die ersten beiden Arten gelten auch für einen Status, der nicht auf der Liste steht: Sieben Zeilen der zweiten Art
@@ -6524,10 +6524,24 @@ Alle Jobs (A1007).
     BossModReborn führt das als Rückstoß nach vorn, relativ zur Blickrichtung der Figur (`LaudaTheSpellcleaver.cs`,
     `UnseenForce`, `Kind.DirForward`, `actor.Rotation + offset`). Der Statustext nennt die Richtung nicht, deshalb steht
     5341 mit dieser Herkunft in einer eigenen Liste.
-  - *Verwandt:* Glossomorph, Flesh Forward und Back und Directed Grotesquerie wirken ebenfalls beim Ablauf in
-    Blickrichtung. Sie sperrt die Liste der No-Casting-Status in ihren letzten 3 s für jeden Druck
-    („Status, unter denen nicht gehandelt werden soll“, Fall (b)). *Offen* (TODO,
-    „Blickrichtung beim Ablauf: No-Casting-Fall (b) und Zwangsmarsch-Halten abgleichen“).
+  - *Andere Wirkungen beim Ablauf in Blickrichtung* (A1413; alle 5.850 Zeilen des Statusblatts durchsucht, und jeder
+    Status, dessen Richtung BossModReborn e5bdd0b6d aus der Blickrichtung des Trägers rechnet):
+    - *Wurf der Figur:* Forward, Back, Left und Right with Thee (2240 bis 2243, Idol of Darkness), Wingmark (4450,
+      Sugar Riot, 34 Yalm), Flesh Forward und Back (4747, 4748, 4759, 4760, Lindwurm, 15 Yalm), Buyer's Remorse
+      (4344, Kreszentia, 35 Yalm).
+    - *Treffer von der Figur aus, der die Gruppe trifft:* Glossomorph (3314, 3322, 3400) und Chelomorph (3315,
+      Hegemone; Chelomorph nach hinten), Eye of the Gorgon (3351, Hephaistos, versteinert), Oversampled Wave Cannon
+      Loading (3452, 3453, The Omega Protocol, zur Seite), Directed Grotesquerie (4751, 4976, Lindwurm), Glowering Dark
+      (3765).
+    - *Sprung vor oder hinter die Figur:* Spineshatter Dive Target und Elusive Jump Target (2756, 2757, Dragonsong's
+      Reprise).
+    - Erkannt werden sie am Wirktext; fünf, deren Text die Blickrichtung nicht nennt (2756, 2757, 3452, 3453, 4344),
+      stehen wie Unseen Force mit ihrer Herkunft in einer Liste.
+    - *Nicht dabei:* Fore, Rear, Left und Right Mark of the Tides (Himmelsrichtungen), Paying the Piper und Looming
+      Crescendo (vom Boss bestimmt), die Portents (zum Mitspieler). Bei Rite of Passage (3277) ist unbelegt, worauf sich
+      „specified direction“ bezieht.
+    - *Gemessen* (30 Mitschnitte, Lindwurm): Bei acht Würfen war die letzte bekannte Richtung der Figur höchstens 0,6 s
+      alt; sieben gingen bis auf 3° genau in sie (Flesh Back in die Gegenrichtung).
 - *Wo das vorkommt:* BossModReborn führt `StatusDrivenForcedMarch` oder `ActionDrivenForcedMarch` in 29 Modulen
   (BossModReborn 30dea8fa2, gezählt am 05.12.2026). Darunter sind aus seinem Profil Brett 2 (Voidmancer, Mindjack) und
   Brett 3 (Siren) des Crucible, Masked Carnivale Stufe 28, Varianten- und Kriteriumsdungeons, Schatzgewölbe, Jagden und
@@ -6560,6 +6574,12 @@ Alle Jobs (A1007).
     verworfen.
   - (3) lässt die Lage ohne Modul offen, in der der Spieler selbst zielt und RSR ihn ebenso verdreht. Verworfen.
 - *Gewählt:* (1). Die Regel gilt für alle Jobs und Lagen.
+- *Zeit zum Ausrichten:* Jede Aktion, die dreht, dreht die Figur wieder zum Ziel. Ein Spieler, der von Hand steht, muss
+  sie danach zurückdrehen und weiß nicht, welche Aktion die letzte ist. Deshalb beginnt das Halten einen GCD vor dem
+  Fenster unten: Zwischen der letzten Drehung und dem Ablauf liegt so mindestens ein GCD. Hat BossMods KI die Figur in
+  diesem Kampf bewegt (`BossModMove.AiWalks`), entfällt der Zuschlag; sie dreht im nächsten Bild. *Preis:* von Hand je
+  Status bis zu ein GCD, der dreht. *Verworfen:* 3 s ohne jeden Druck. Das sperrt auch Heilung und Schutz auf sich
+  selbst, die niemanden drehen.
 - *Fenster:* Ein Marschbefehl hält, wenn sein Rest höchstens so lang ist wie der Weg einer jetzt gedrückten Aktion bis
   zu ihrer Wirkung (Restsperre oder Rest-GCD, `GazeWatch.StartsIn`) plus ihre Wirkzeit plus ihre Sperre (der Server hält
   die Richtung einer Aktion so lange, A809) plus der gemessene Vorlauf (größte Verzögerung bis zur Antwort im Gebiet

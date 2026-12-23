@@ -482,6 +482,13 @@
   "match": "#(42521|42107|42109|4994[678]|49998|49999|50000) .*reaches you True"
  },
  {
+  "id": "facing-hold-on-throws",
+  "archive": "A1413",
+  "kind": "present",
+  "situation": "facing hold: .+ \\((4450|47(47|48|51|59|60)|4976|224[0-3]|33(14|15|22|51)|3400)\\) .+ left - holding",
+  "match": "facing hold: .+ \\((4450|47(47|48|51|59|60)|4976|224[0-3]|33(14|15|22|51)|3400)\\) ran out, facing moved [0-9]+"
+ },
+ {
   "id": "bell-follow-up-not-chosen",
   "archive": "A1207",
   "kind": "absent",

@@ -570,3 +570,6 @@ turn you away from the real one. Now only a cast that ends with the marker count
 - The width of your cone attacks is now the one the game uses: 90 degrees for the Bard and for Flamethrower, 180 degrees for the
   Reaper, 120 degrees for the rest. The Bard no longer uses the area attack on two enemies of which it hits one, and the Reaper
   counts the enemies beside you, also the ones an attack must not pull.
+- "Keep your facing before a forced march" now also covers throws and attacks that go off along your facing when a debuff ends, for
+  instance Wingmark, Flesh Forward, Forward with Thee or Eye of the Gorgon. Only actions that turn you wait; healing and
+  protecting yourself go on. If you move by hand, the wait starts one GCD earlier, so you have time to turn.
