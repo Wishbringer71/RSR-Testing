@@ -360,11 +360,14 @@ mit einer Bedingung je Art:
   Southern Cross, Primal Scream: auf ein Ziel, das sie in jedem Fall trifft. Southern Cross geht auch unter ein Mitglied
   und heilt die Mitglieder im Bereich mit 12.000 Potenz, in der Mitte doppelt (Aktionsblatt 41498).
 - *Kreis um dich:* Relentless Rush (6 y), Tenebrae Lemurum (10 y), Contradance (15 y), Celestial River (15 y), Seraphism
-  (30 y), Sky High (über Sky Shatter, 10 y), Advent of Chocobastion (8 y; stößt Gegner in 15 y zurück, die Zone mindert
-  den Schaden der Mitglieder darin um 25 % und stärkt ihre Heilung um 25 %): wenn ein Gegner im Radius des Blatts steht.
-  Die Einstellung „AoE Count“ dieser Aktionen (ab Werk 3, bei Chocobastion 1) gilt dabei nicht: Der Weg prüft nur den
-  einen Gegner im Radius und übergeht die Zahl (`skipAoeCheck`). Wer sie erhöht, sieht keine Wirkung. *Defekt* (TODO,
-  „PvP: Gegnerzahl der Limit Breaks im Kreis um dich ohne Wirkung“).
+  (30 y): wenn im Radius des Blatts so viele Gegner stehen, wie die Einstellung „AoE Count“ der Aktion verlangt, ab Werk
+  einer (A1348). Einer genügt, weil jeder dieser Limit Breaks auch gegen einen Gegner seinen vollen Teil für dich hat –
+  Schaden je Ziel, eigene Verstärkung, Kontrolle – und eine volle Leiste, die auf einen dritten Gegner wartet, nicht weiter
+  lädt; wer Gruppen abwarten will, stellt die Zahl höher.
+  Sky High (über Sky Shatter, 10 y) geht bei einem Gegner im Radius: Die Aktion selbst hat keinen Radius und zeigt deshalb
+  keine Gegnerzahl.
+- *Zone zu deinen Füßen:* Advent of Chocobastion (8 y; stößt Gegner in 15 y zurück, die Zone mindert den Schaden der
+  Mitglieder darin um 25 % und stärkt ihre Heilung um 25 %): mit der Gegnerzahl ihrer Einstellung, ab Werk einer.
 - *Linie, Kegel oder Ort am Boden von dir aus:* Eventide (Linie 30 y; die LP fallen auf 1, Undead Redemption hält sie
   10 s darüber), Summon Bahamut: mit der Gegnerzahl ihrer Einstellung („AoE Count", ab Werk 3), weil sie nur treffen,
   was in der Richtung oder am Ort steht. *Offen, mit Preis* (TODO,

@@ -41144,6 +41144,16 @@ Fünf Selbstheilungen in PvP verglichen die angezeigte Gesundheit, drei davon mi
   Stand davor schlägt es an allen vier Stellen an.
 - *Prüfgrad:* Wirktexte, Code, Compile, Prüfskripte.
 
+Relentless Rush, Tenebrae Lemurum, Contradance, Celestial River und Seraphism gingen, sobald ein Gegner im Radius stand;
+ihre Einstellung „AoE Count“ (ab Werk 3) blieb ohne Wirkung.
+- *Behoben:* Der Weg „Kreis um dich“ verlangt die eingestellte Gegnerzahl; ihre Vorgabe steht jetzt auf 1. Ab Werk ändert
+  sich nichts, ein nie geänderter Wert von 3 folgt der neuen Vorgabe.
+- *Anders als im TODO:* Advent of Chocobastion ging schon nach seiner Einstellung (Bodenziel-Weg), Sky High zeigt keine.
+  Konzept 25 ordnete beide falsch ein, berichtigt.
+- *Eigener Fehler:* Der Code entstand vor der Konzeptstelle, weil der Konzeptbefehl abgewiesen wurde und der Codebefehl
+  im selben Zug lief; die Stelle kam vor dem Commit nach.
+- *Prüfgrad:* Aktionsblatt, Code, Compile, Prüfskripte.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

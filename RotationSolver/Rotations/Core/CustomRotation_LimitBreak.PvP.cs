@@ -11,8 +11,8 @@ public partial class CustomRotation
 	///   target's HP and barrier, or the target is below the share its text names, or carries Kuzushi for Zantetsuken.
 	/// - A shield for the party goes when the player stands in the critical class.
 	/// - One aimed at an enemy goes on a target: it hits at least that one.
-	/// - A circle around the player goes with an enemy inside it; a line or cone from the player needs the enemy count of
-	///   its setting ("AoE Count"), as it hits only what stands in its direction.
+	/// - A circle around the player, a line or cone from the player and a zone at the player's feet need the enemy count of
+	///   their setting ("AoE Count"); a circle asks for one by default (A1348).
 	/// - One that only grants the player a state goes with an enemy within the rotation's reach.
 	/// </summary>
 	private bool PvPLimitBreak(out IAction? act)
@@ -96,7 +96,9 @@ public partial class CustomRotation
 			return limitBreak.CanUse(out act);
 		}
 
-		return (row.EffectRange > 0 ? NumberOfHostilesInRangeOf(row.EffectRange) > 0 : HasHostilesInMaxRange)
+		return (row.EffectRange > 0
+				? NumberOfHostilesInRangeOf(row.EffectRange) >= Math.Max(1, (int)limitBreak.Config.AoeCount)
+				: HasHostilesInMaxRange)
 			&& limitBreak.CanUse(out act, skipAoeCheck: true);
 	}
 

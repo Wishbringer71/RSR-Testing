@@ -31,15 +31,6 @@ Wirkung im Kampf).
 
 ## Defekte
 
-### PvP: Gegnerzahl der Limit Breaks im Kreis um dich ohne Wirkung · N
-
-Relentless Rush, Tenebrae Lemurum, Contradance, Celestial River, Seraphism, Sky High und Advent of Chocobastion fallen,
-sobald ein Gegner im Radius steht; ihre Einstellung „AoE Count“ (ab Werk 3, bei Chocobastion 1) bleibt ohne Wirkung.
-Ort: `LimitBreak.PvP.cs`, Weg „Kreis um dich“ (`skipAoeCheck: true`).
-Nächster Schritt: die Zahl lesen und die Voreinstellung dieser Aktionen auf 1 setzen, damit ab Werk ein Gegner reicht
-wie heute; erst Konzept 25, dann Code.
-Konzept 25, „Kreis um dich“.
-
 ### Bewegungsbefehle in PvP: nur Beschwörer, Dragoon und Samurai bewegen · N
 
 Auf einen Vorwärts- oder Rückzugsbefehl in PvP bleibt jeder Job außer Beschwörer, Dragoon und Samurai stehen: Ihre
