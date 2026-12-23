@@ -980,8 +980,17 @@ internal static partial class DataCenter
 
 	/// <summary>
 	/// A trial or an eight-player raid: one encounter, after whose boss no fight follows. An ultimate, whose bosses follow
-	/// one another, is a content type of its own (concept 03, "Das Ende der Gruppe", A1292).
+	/// one another, is a content type of its own (concept 03, "Das Ende der Gruppe", A1292). A dungeon counts from the
+	/// start of its last boss, where the game gives the party the second Limit Break bar (A1304).
 	/// </summary>
-	internal static bool NoFightFollowsInThisDuty => Territory?.ContentType == TerritoryContentType.Trials
-		|| (Territory?.ContentType == TerritoryContentType.Raids && !IsInAllianceRaid);
+	internal static bool NoFightFollowsInThisDuty => Territory?.ContentType switch
+	{
+		TerritoryContentType.Trials => true,
+		TerritoryContentType.Raids => !IsInAllianceRaid,
+		TerritoryContentType.Dungeons => HasSecondLimitBreakBar,
+		_ => false,
+	};
+
+	private static unsafe bool HasSecondLimitBreakBar =>
+		FFXIVClientStructs.FFXIV.Client.Game.UI.UIState.Instance()->LimitBreakController.BarCount > 1;
 }

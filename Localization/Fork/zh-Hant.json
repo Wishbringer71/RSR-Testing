@@ -757,7 +757,6 @@
   "In combat, automatic healing stops when the enemies' average time to kill is below this.": "戰鬥中，敵人的平均擊殺時間低於此值時，停止自動治療。",
   "In combat, stop using HP potions when the enemies' average time to kill is below this. Set to 0 to disable.": "戰鬥中，敵人的平均擊殺時間低於此值時，停止使用 HP 藥水。設為 0 可停用。",
   "In combat, when nothing is targeted and there's no valid action target nearby. Works in Manual mode too.": "戰鬥中沒有選取目標，且附近沒有有效的技能目標時。手動模式下也有效。",
-  "In seconds. Held back while the enemies, or the target, are expected to fall sooner, so the cooldown is ready for the next fight. The default value is not asked of the boss of a trial or an eight-player raid, after whom no fight follows; a value you set yourself always is.": "單位為秒。預計敵人或目標會更早倒下時暫不使用，讓技能在下一場戰鬥時已就緒。預設值不適用於討伐殲滅戰或八人大型任務的首領，因為其後沒有戰鬥；你自己設定的值一律適用。",
   "Includes chaotic alliance raids.": "包含 Chaotic 團隊任務。",
   "Info window background": "資訊視窗背景",
   "Information": "資訊",
@@ -1812,5 +1811,6 @@
   "{0}'s target": "{0}的目標",
   "Spread a critical Adloquium before a predicted raidwide": "在預測到的全體攻擊前展開爆擊的鼓舞激勵之策",
   "In a fight: when a BossMod module predicts a raidwide early enough, Deployment Tactics spreads a critical Adloquium: about twice the barrier of Concitation.\nOff: Concitation covers it; Recitation and Deployment Tactics stay with you.": "戰鬥中：BossMod 模組夠早預測到全體攻擊時，展開戰術會展開爆擊的鼓舞激勵之策，護盾約為意氣軒昂之策的兩倍。\n關閉：由意氣軒昂之策應對，秘策與展開戰術留給你自己使用。",
-  "This often fixes problems caused by an older install's outdated default settings. Your current settings are first copied to RotationSolver_SafetySave.json.": "這通常能解決舊版安裝的過時預設設定所引起的問題。目前的設定會先複製到 RotationSolver_SafetySave.json。"
+  "This often fixes problems caused by an older install's outdated default settings. Your current settings are first copied to RotationSolver_SafetySave.json.": "這通常能解決舊版安裝的過時預設設定所引起的問題。目前的設定會先複製到 RotationSolver_SafetySave.json。",
+  "In seconds. Held back while the enemies, or the target, are expected to fall sooner, so the cooldown is ready for the next fight. The default value is not asked of the boss of a trial or an eight-player raid or the last boss of a dungeon, after whom no fight follows; a value you set yourself always is.": "單位為秒。預計敵人或目標會更早倒下時暫不使用，讓技能在下一場戰鬥時已就緒。預設值不適用於討伐殲滅戰或八人大型任務的首領以及迷宮挑戰的最終首領，因為其後沒有戰鬥；你自己設定的值一律適用。"
 }

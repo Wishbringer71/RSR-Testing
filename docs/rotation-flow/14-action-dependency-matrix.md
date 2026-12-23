@@ -335,7 +335,8 @@ Wirkzeit deckt, prüft die Liste nicht; das steht je Fall bei seinem Job in Konz
   Rotationen), Beschwörer (Konzept 12).
 
 **Bewusst so, mit Grund:** Barde (Konzept 01, BRD, „Soul Voice wartet auf Battle Voice“) und Dunkelritter (Konzept 01,
-DRK, „Blut für den Burst“).
+DRK, „Blut für den Burst“). Beide sparen am letzten Boss nicht für ein Fenster, das er nicht mehr erlebt (Konzept 03,
+„K2 – Kampfende: Grundlagen“, *Gesparte Leisten*).
 
 ## Vergleich mit The Balance
 
@@ -588,7 +589,7 @@ fünf Ticks, Caustic Bite ab vier, also ab 12 bis 15 s Restleben. Der Planer rec
 
 | Punkt | The Balance | RSR (`RPR_Reborn`) | Stand |
 |---|---|---|---|
-| Enshroud | Basic: „at 50 or more Shroud or if you have the Ideal Host buff", „Avoid Double Enshrouds"; Intermediate: „When Arcane Circle hits 9s left on its cooldown, do two more non-Enshroud GCDs, then use Enshroud" | ab 50 Shroud oder mit Ideal Host, nicht mit Executioner; „Pool Shroud for Arcane Circle" (Upstream d5fb87b69, ab Werk „Invasive"): Shroud wird gespart, solange ein zweiter Enshroud im Burst möglich bleibt, außerhalb des Bursts nur gegen den Überlauf (`AttackAbility`, `OffBurstEnshroud`); Enshroud im Burst bis `EnshroudArcaneCircleWindow` (1 s) vor Arcane Circle | deckt sich mit dem Intermediate Guide (A743: besser als die Basic-Regel) |
+| Enshroud | Basic: „at 50 or more Shroud or if you have the Ideal Host buff", „Avoid Double Enshrouds"; Intermediate: „When Arcane Circle hits 9s left on its cooldown, do two more non-Enshroud GCDs, then use Enshroud" | ab 50 Shroud oder mit Ideal Host, nicht mit Executioner; „Pool Shroud for Arcane Circle" (Upstream d5fb87b69, ab Werk „Invasive"): Shroud wird gespart, solange ein zweiter Enshroud im Burst möglich bleibt, außerhalb des Bursts nur gegen den Überlauf (`AttackAbility`, `OffBurstEnshroud`); Enshroud im Burst bis `EnshroudArcaneCircleWindow` (1 s) vor Arcane Circle; am letzten Boss sofort, wenn Arcane Circle erst nach seinem Tod zurückkommt (Konzept 03, „K2 – Kampfende: Grundlagen“) | deckt sich mit dem Intermediate Guide (A743: besser als die Basic-Regel) |
 | Folge im Enshroud | Void und Cross Reaping viermal im Wechsel; Lemure's Slice nach jedem zweiten; Communio bei einem Lemure-Stapel; Sacrificium einmal | Wechsel nach Enhanced Cross/Void Reaping; Lemure's Slice außerhalb von Arcane Circle erst unter drei Lemure-Stapeln, also nach dem dritten statt dem zweiten Reaping; Communio bei einem Stapel, im Laufen Shadow of Death statt Communio; Sacrificium einmal | deckt sich: beide Lemure's Slice fallen vor Communio, der erste nur einen GCD später; bis dahin liegen höchstens drei Void Shroud |
 | Death's Design | Laufzeit halten, bis 60 s stapelbar; keine Sekundenzahl | zentrale DoT-Planung (`ShadowOfDeathPvE`, 30 s, höchstens 60 s); bis 4 s vor Arcane Circle aufgefüllt, wenn es in 27 s endet, damit es den Burst deckt („Refresh Death's Design shortly before Arcane Circle", ab Werk an, Upstreams Zahlen; Intermediate Guide: „enter the first enshroud with ~30s on Death's Design"); „Refresh Death's Design with this many seconds remaining" (10 s) nur mit „Use custom timing to refresh Death's Design", ab Werk aus | deckt sich |
 | Gluttony, Arcane Circle, Plentiful Harvest | Gluttony auf Abklingzeit, wenn beide Executioner ausgegeben werden können; Arcane Circle auf Abklingzeit; Plentiful Harvest, sobald verfügbar | Gluttony ohne Perfectio Parata und Immortal Sacrifice; Arcane Circle ab 3,5 s Kampfzeit mit Death's Design am Ziel; Plentiful Harvest nach zwei GCDs | deckt sich |

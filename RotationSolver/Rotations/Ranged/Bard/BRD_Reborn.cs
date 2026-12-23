@@ -641,6 +641,12 @@ public sealed class BRD_Reborn : BardRotation
 			return false;
 		}
 
+		// From this Soul Voice on Blast Arrow follows.
+		if (SoulVoice >= 80 && SavedForNothing(RagingStrikesPvE))
+		{
+			return true;
+		}
+
 		if (Song == Song.WanderersMinuet && SoulVoice >= 80 && !HasRagingStrikes)
 		{
 			return false;

@@ -90,4 +90,51 @@ public partial class CustomRotation
 		var ttk = target.GetCorrectedTTK();
 		return !float.IsNaN(ttk) && buff.Cooldown.RecastTimeRemainOneCharge >= ttk;
 	}
+
+	/// <summary>
+	/// Whether a gauge saved for <paramref name="window"/> is lost with the boss: no fight follows this one and the window
+	/// comes back only after the boss dies. Then the gauge goes at once. At any other boss it is kept, since it carries over
+	/// to the next pack. Concept 03, "K2 – Kampfende: Grundlagen" (A1304).
+	/// </summary>
+	/// <param name="window">The action whose window the gauge is saved for.</param>
+	/// <returns>True when saving on gains nothing.</returns>
+	protected static bool SavedForNothing(IBaseAction window)
+	{
+		if (!IsLastBoss || !BuffReturnsAfterDeath(window))
+		{
+			return false;
+		}
+
+		var fight = DataCenter.CombatTimeRaw;
+		if (!_savedGaugeTraced.TryGetValue(window.ID, out var tracedAt) || fight < tracedAt)
+		{
+			_savedGaugeTraced[window.ID] = fight;
+			DefenseTrace.Line($"saved gauge: goes without {window.Name} - the boss falls in {HostileTarget?.GetCorrectedTTK():F1} s, "
+				+ $"the window comes back in {window.Cooldown.RecastTimeRemainOneCharge:F1} s");
+		}
+
+		return true;
+	}
+
+	/// <summary>
+	/// Whether the last boss leaves room for no more weaponskills than <paramref name="count"/>: what a gauge without a
+	/// window of its own still holds goes now, one per weaponskill. Concept 03, "K2 – Kampfende: Grundlagen" (A1304).
+	/// </summary>
+	/// <param name="count">The weaponskills the gauge still pays for.</param>
+	/// <returns>True when the fight ends with them.</returns>
+	protected static bool FightEndsWithin(int count)
+	{
+		if (!IsLastBoss || NumberOfHostilesInRange > 1 || HostileTarget is not { } target)
+		{
+			return false;
+		}
+
+		// Whole weaponskills only: the part of one that is left over covers a forecast that runs a little long.
+		var ttk = target.GetCorrectedTTK();
+		return !float.IsNaN(ttk) && MathF.Floor(ttk / WeaponTotal) <= count;
+	}
+
+	private static bool IsLastBoss => DataCenter.NoFightFollowsInThisDuty && HostileTarget is { } target && target.IsBossFromIcon();
+
+	private static readonly Dictionary<uint, float> _savedGaugeTraced = [];
 }

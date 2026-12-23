@@ -22,6 +22,14 @@ was seen to set in this fight lies on the player, or one that raises the damage 
 target, or the player is Medicated. The player's own raid buffs and the bard's songs do not count. `IsBurst` does not
 answer this: with `Burst automatically` on (the default) it is always true.
 
+### Added in RotationSolver: `CustomRotation.SavedForNothing` and `CustomRotation.FightEndsWithin`
+
+`protected static bool SavedForNothing(IBaseAction window)` tells whether a gauge saved for the window of an action is
+lost: the last boss of the duty dies, by its corrected time to kill, before the action comes back.
+`protected static bool FightEndsWithin(int count)` tells whether that boss leaves room for no more than `count`
+weaponskills. Both are false at every other boss and while no time to kill is measured. Gauge a rotation saves for its
+burst goes when one of them is true.
+
 ### Added in RotationSolver: `CustomRotation.CanStrikeNow`
 
 `public static bool CanStrikeNow` tells whether the player can strike now: in combat, a hostile within the job's range,
@@ -37,7 +45,7 @@ target list of a new configuration.
 ### Added in RotationSolver: `ActionConfig.AppliedDefaultTimeToKill`; an action that gives its target a status keeps its `TimeToKill`
 
 `TimeToKill` in `CreateConfig` now counts for an action with `TargetStatusProvide` too; before, it was reset to 0. The
-default is not asked of the boss of a trial or an eight-player raid. `skipTTKCheck: true` now also skips the check of the
+default is not asked of the boss of a trial or an eight-player raid, nor of a dungeon's last boss. `skipTTKCheck: true` now also skips the check of the
 single target. A stored `TimeToKill`, `AoeCount` or `StatusRefreshGcdCount` follows a changed default only while it still
 is the old default; `AppliedDefaultTimeToKill` records it.
 

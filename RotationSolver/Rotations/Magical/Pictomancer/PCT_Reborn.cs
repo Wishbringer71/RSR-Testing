@@ -504,6 +504,11 @@ public sealed class PCT_Reborn : PictomancerRotation
 			}
 		}
 
+		if (SavedForNothing(ScenicMusePvE) && CometInBlackPvE.CanUse(out act))
+		{
+			return true;
+		}
+
 		//AOE Subtractive Inks
 		if (ThunderIiInMagentaPvE.CanUse(out act))
 		{

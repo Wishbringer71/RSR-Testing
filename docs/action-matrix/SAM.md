@@ -110,6 +110,7 @@ direkt: 43 · nur gelesen: 2 · über andere Aktion: 1
 | Hissatsu: Guren | Regel prüft | Ikishoten |
 | Hissatsu: Guren | Regel sperrt vorher | Tendo Kaeshi Setsugekka |
 | Hissatsu: Guren | Regel prüft | Zanshin |
+| Hissatsu: Kyuten | Regel prüft | Hissatsu: Guren |
 | Hissatsu: Kyuten | Regel prüft | Hissatsu: Shinten |
 | Hissatsu: Kyuten | Regel prüft | Ikishoten |
 | Hissatsu: Kyuten | Regel sperrt vorher | Tendo Kaeshi Setsugekka |
@@ -119,6 +120,7 @@ direkt: 43 · nur gelesen: 2 · über andere Aktion: 1
 | Hissatsu: Senei | Regel prüft | Ikishoten |
 | Hissatsu: Senei | Regel sperrt vorher | Tendo Kaeshi Setsugekka |
 | Hissatsu: Senei | Regel prüft | Zanshin |
+| Hissatsu: Shinten | Regel prüft | Hissatsu: Guren |
 | Hissatsu: Shinten | Regel prüft | Ikishoten |
 | Hissatsu: Shinten | Regel sperrt vorher | Tendo Kaeshi Setsugekka |
 | Hissatsu: Shinten | Regel prüft | Zanshin |

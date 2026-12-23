@@ -22,7 +22,7 @@ public partial class BaseAction
 
 	/// <summary>
 	/// No fight follows this one, so there is nothing to keep a cooldown for: <paramref name="target"/>, or without one any
-	/// enemy, is the boss of a trial or an eight-player raid. Only with the action's own default: a value the player chose
+	/// enemy, is the last boss of the duty (<see cref="DataCenter.NoFightFollowsInThisDuty"/>). Only with the action's own default: a value the player chose
 	/// holds everywhere.
 	/// </summary>
 	internal bool NoFightFollows(IBattleChara? target)

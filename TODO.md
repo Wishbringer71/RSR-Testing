@@ -26,8 +26,8 @@ konzeptverbesserungen durchgehen, audit, codereview. dann wieder todo abarbeiten
 der Beastmaster-Vorrang, dann jeder übrige Punkt dieser Liste, dann die Konzepte auf Verbesserungen, ein Audit und ein
 Code-Review; was diese finden, kommt wieder hierher und in dieselbe Reihenfolge, jeder Schritt im vollständigen Loop.
 
-Vor den übrigen Punkten, aus seinem Auftrag vom 23.12.2026 zu den Upstream-Änderungen: „Gesparte Leisten verfallen mit
-dem Tod des Bosses“ und „Oberfläche: fest im Code stehende Fenstertexte bleiben englisch“.
+Vor den übrigen Punkten, aus seinem Auftrag vom 23.12.2026 zu den Upstream-Änderungen: „Oberfläche: fest im Code stehende
+Fenstertexte bleiben englisch“.
 
 Aus den Aufträgen vom 16. und 19.12.2026 offen: zuletzt „Konzept 20, D3: „steht im Code“ lässt die Richtung der Prüfung offen“ (ohne
 Wirkung im Kampf).
@@ -365,13 +365,6 @@ als die korrigierte.
 Ort: `BaseAction.IsTimeToKillValid`, `DotonOutlived`, Flamethrower, `HoldsAxesForFinisher`.
 Nächster Schritt: Loop je Sperre über alle Inhalte (Wirkung einer zu frühen und einer zu späten Sperre), dann Code.
 Konzept 03, „Die korrigierte Restzeit der Gruppe“.
-
-### Gesparte Leisten verfallen mit dem Tod des Bosses · N
-Der Schnitter spart 50 oder mehr Shroud für Arcane Circle, auch wenn der Boss vorher fällt; ein ganzer Enshroud verfällt.
-Am Kampfende gehen bisher nur gesparte Ladungen (K2) und das Mana des Rotmagiers. *Ort:* `RPR_Reborn.AttackAbility`,
-`VPR_Reborn` (Reawaken), dann jede Leiste, die auf ein eigenes Fenster wartet. *Schritt:* je Job, was er wofür spart und
-was am Ende verfällt; dann `BuffReturnsAfterDeath`. *Konzept:* 03, „Eine Abklingzeit wartet auf einen Buff nur, wo das
-keinen Einsatz kostet“, 14.
 
 ## Offene Arbeit
 
@@ -718,7 +711,8 @@ Spiels zuerst“.
 
 Stufe 1 kurz vor dem letzten Boss kostet den Vorsprung auf Stufe 2; NPC-Begleiter wie Alisaie setzen die Leiste selbst;
 ein Raidwide sperrt das Limit Break des Damage Dealers ohne belegten Grund, sodass es in dichten Kämpfen stehen bleibt;
-offen ist auch, ob eine bereite Flächenheilung dem Limit Break des Heilers vorgeht. Nächster Schritt: Loop mit Bilanz je
+offen ist auch, ob eine bereite Flächenheilung dem Limit Break des Heilers vorgeht. Baustein vorhanden:
+`DataCenter.NoFightFollowsInThisDuty` erkennt den letzten Boss an der Balkenzahl. Nächster Schritt: Loop mit Bilanz je
 Lage. Konzept 03, „Limit Break allein“.
 
 ### Tooltips: drei Zeilen zu je 25 Wörtern gegen den Maßstab von 25 Wörtern · N

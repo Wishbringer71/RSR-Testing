@@ -140,7 +140,7 @@
 		[Description("Time to kill needed to use this action")]
 		ConfigWindow_Actions_TTK,
 
-		[Description("In seconds. Held back while the enemies, or the target, are expected to fall sooner, so the cooldown is ready for the next fight. The default value is not asked of the boss of a trial or an eight-player raid, after whom no fight follows; a value you set yourself always is.")]
+		[Description("In seconds. Held back while the enemies, or the target, are expected to fall sooner, so the cooldown is ready for the next fight. The default value is not asked of the boss of a trial or an eight-player raid or the last boss of a dungeon, after whom no fight follows; a value you set yourself always is.")]
 		ConfigWindow_Actions_TTK_Tooltip,
 
 		[Description("Targets needed to use this action")]

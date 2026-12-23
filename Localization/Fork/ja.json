@@ -757,7 +757,6 @@
   "In combat, automatic healing stops when the enemies' average time to kill is below this.": "戦闘中、敵の撃破までの平均時間がこれを下回ると、自動回復を止めます。",
   "In combat, stop using HP potions when the enemies' average time to kill is below this. Set to 0 to disable.": "戦闘中、敵の撃破までの平均時間がこれを下回ると、HP回復薬を使いません。0で無効になります。",
   "In combat, when nothing is targeted and there's no valid action target nearby. Works in Manual mode too.": "戦闘中、何もターゲットしておらず、近くにアクションの有効なターゲットがいないときに動作します。マニュアルモードでも有効です。",
-  "In seconds. Held back while the enemies, or the target, are expected to fall sooner, so the cooldown is ready for the next fight. The default value is not asked of the boss of a trial or an eight-player raid, after whom no fight follows; a value you set yourself always is.": "秒単位。敵またはターゲットがこれより早く倒れると見込まれる間は使用を控え、次の戦闘に備えてリキャストを温存します。討伐・討滅戦や8人レイドのボスは後に戦闘が続かないため、初期値は適用されません。自分で設定した値は常に適用されます。",
   "Includes chaotic alliance raids.": "滅アライアンスレイドも含みます。",
   "Info window background": "情報ウィンドウの背景",
   "Information": "情報",
@@ -1812,5 +1811,6 @@
   "{0}'s target": "{0}のターゲット",
   "Spread a critical Adloquium before a predicted raidwide": "予測された全体攻撃の前にクリティカルの鼓舞激励の策を展開する",
   "In a fight: when a BossMod module predicts a raidwide early enough, Deployment Tactics spreads a critical Adloquium: about twice the barrier of Concitation.\nOff: Concitation covers it; Recitation and Deployment Tactics stay with you.": "戦闘中：BossModモジュールが全体攻撃を十分早く予測したとき、展開戦術でクリティカルの鼓舞激励の策を展開します。意気軒昂の策の約2倍のバリアです。\nオフ：意気軒昂の策で対応し、秘策と展開戦術は自分用に残します。",
-  "This often fixes problems caused by an older install's outdated default settings. Your current settings are first copied to RotationSolver_SafetySave.json.": "以前のインストールの古い初期設定が原因の問題は、これで解決することがよくあります。現在の設定は先に RotationSolver_SafetySave.json にコピーされます。"
+  "This often fixes problems caused by an older install's outdated default settings. Your current settings are first copied to RotationSolver_SafetySave.json.": "以前のインストールの古い初期設定が原因の問題は、これで解決することがよくあります。現在の設定は先に RotationSolver_SafetySave.json にコピーされます。",
+  "In seconds. Held back while the enemies, or the target, are expected to fall sooner, so the cooldown is ready for the next fight. The default value is not asked of the boss of a trial or an eight-player raid or the last boss of a dungeon, after whom no fight follows; a value you set yourself always is.": "秒単位。敵またはターゲットがこれより早く倒れると見込まれる間は使用を控え、次の戦闘に備えてリキャストを温存します。討伐・討滅戦や8人レイドのボス、ダンジョンの最後のボスは後に戦闘が続かないため、初期値は適用されません。自分で設定した値は常に適用されます。"
 }

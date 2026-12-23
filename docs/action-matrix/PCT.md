@@ -130,6 +130,7 @@ direkt: 43 · nur gelesen: 6
 |---|---|---|
 | Claw Motif | Regel prüft | Creature Motif |
 | Claw Motif | Regel prüft | Living Muse |
+| Comet in Black | Regel prüft | Scenic Muse |
 | Hammer Brush | ComboIds | Hammer Stamp |
 | Hammer Motif | Regel prüft | Steel Muse |
 | Hammer Motif | Regel prüft | Weapon Motif |
@@ -187,7 +188,7 @@ keine im Wirktext
 
 Jeder Aufruf der Aktion trägt eine eigene Bedingung; hält sie an, verfällt das Fenster (Konzept 14, „Werden die Fenster genutzt"). Kandidaten, von Hand bewertet.
 
-- Comet in Black: 3 Aufruf(e), **ohne Rückfall vor Ablauf**
+- Comet in Black: 4 Aufruf(e), **ohne Rückfall vor Ablauf**
 - Star Prism: 1 Aufruf(e), **ohne Rückfall vor Ablauf**
 - Subtractive Palette: 1 Aufruf(e), **ohne Rückfall vor Ablauf**
 - Tempera Grassa: 2 Aufruf(e), mit Rückfall vor Ablauf

@@ -757,7 +757,6 @@
   "In combat, automatic healing stops when the enemies' average time to kill is below this.": "전투 중 적의 평균 예상 처치 시간이 이 값보다 짧으면 자동 회복을 멈춥니다.",
   "In combat, stop using HP potions when the enemies' average time to kill is below this. Set to 0 to disable.": "전투 중 적의 평균 예상 처치 시간이 이 값보다 짧으면 HP 포션을 사용하지 않습니다. 0으로 설정하면 이 제한을 끕니다.",
   "In combat, when nothing is targeted and there's no valid action target nearby. Works in Manual mode too.": "전투 중 지정된 대상이 없고 근처에 기술을 쓸 수 있는 대상이 없을 때 적용됩니다. 수동 모드에서도 작동합니다.",
-  "In seconds. Held back while the enemies, or the target, are expected to fall sooner, so the cooldown is ready for the next fight. The default value is not asked of the boss of a trial or an eight-player raid, after whom no fight follows; a value you set yourself always is.": "초 단위. 적들 또는 대상이 이보다 빨리 쓰러질 것으로 예상되는 동안에는 사용을 미루어 다음 전투에 재사용 대기시간이 준비되도록 합니다. 뒤에 전투가 이어지지 않는 토벌전이나 8인 레이드의 우두머리에게는 기본값을 적용하지 않으며, 직접 설정한 값은 항상 적용합니다.",
   "Includes chaotic alliance raids.": "멸 연합 레이드에도 적용됩니다.",
   "Info window background": "정보 창 배경",
   "Information": "정보 표시",
@@ -1812,5 +1811,6 @@
   "{0}'s target": "{0}의 대상",
   "Spread a critical Adloquium before a predicted raidwide": "예측된 전체 공격 전에 극대화 고무격려책을 전개하기",
   "In a fight: when a BossMod module predicts a raidwide early enough, Deployment Tactics spreads a critical Adloquium: about twice the barrier of Concitation.\nOff: Concitation covers it; Recitation and Deployment Tactics stay with you.": "전투 중: BossMod 모듈이 전체 공격을 충분히 일찍 예측하면 전개전술로 극대화 고무격려책을 전개합니다. 의기왕성책의 약 두 배 보호막입니다.\n꺼짐: 의기왕성책으로 막고, 비책과 전개전술은 직접 쓰도록 남겨 둡니다.",
-  "This often fixes problems caused by an older install's outdated default settings. Your current settings are first copied to RotationSolver_SafetySave.json.": "이전 설치의 오래된 기본 설정 때문에 생긴 문제는 이것으로 자주 해결됩니다. 현재 설정은 먼저 RotationSolver_SafetySave.json에 복사됩니다."
+  "This often fixes problems caused by an older install's outdated default settings. Your current settings are first copied to RotationSolver_SafetySave.json.": "이전 설치의 오래된 기본 설정 때문에 생긴 문제는 이것으로 자주 해결됩니다. 현재 설정은 먼저 RotationSolver_SafetySave.json에 복사됩니다.",
+  "In seconds. Held back while the enemies, or the target, are expected to fall sooner, so the cooldown is ready for the next fight. The default value is not asked of the boss of a trial or an eight-player raid or the last boss of a dungeon, after whom no fight follows; a value you set yourself always is.": "초 단위. 적들 또는 대상이 이보다 빨리 쓰러질 것으로 예상되는 동안에는 사용을 미루어 다음 전투에 재사용 대기시간이 준비되도록 합니다. 뒤에 전투가 이어지지 않는 토벌전이나 8인 레이드의 우두머리, 던전의 마지막 우두머리에게는 기본값을 적용하지 않으며, 직접 설정한 값은 항상 적용합니다."
 }

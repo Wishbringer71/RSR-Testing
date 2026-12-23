@@ -3276,7 +3276,7 @@ nennt das Spiel (`GetActionId`).
   final boss.“, „The addition of a third bar resets the progress of the gauge.“). *Offen, mit Preis* (TODO, „Limit
   Break allein: zweiter Balken am letzten Boss, NPC-Begleiter, Raidwide beim Damage Dealer“): Ein Einsatz der Stufe 1
   kurz vor dem letzten Boss kostet dort den Vorsprung auf Stufe 2; dafür geht bis dahin keine Füllung verloren. Die
-  Bilanz dieser Lage fehlt.
+  Bilanz dieser Lage fehlt. Die Balkenzahl liest RSR schon als Zeichen für den letzten Boss („Das Ende der Gruppe“).
 - **Allein:** In der Gruppenliste von RSR steht kein Spieler außer dir; NPCs zählen nicht. Mit einem Spieler entscheiden
   Menschen über die Leiste, und RSR nimmt sie ihnen nicht weg. Einzelne NPC-Begleiter setzen das Limit Break selbst:
   Alisaie „Uses Limit Break against bosses as soon as it becomes available“, Estinien „similarly uses it often“,
@@ -6734,11 +6734,16 @@ nicht auf dem Gegner landet, der als Erster fällt.
   Abklingzeit für ein Drittel der Wirkung. In seiner Konfiguration vom 16.12.2026 stehen genau diese Aktionen auf 0,
   jede andere auf ihrem Vorgabewert. Die Vorgabe der Rotation gilt jetzt auch hier; DoTs tragen keine Schwelle (0) und
   bleiben, wie sie sind.
-- **Nicht am Boss einer Prüfung oder eines Raids für acht.** Dort folgt kein Kampf, für den es etwas aufzuheben gäbe;
-  gegen den Enrage zählt jeder Treffer. Mit der Schwelle ab Werk geht jede Aktion mit Abklingzeit am Boss bis zum
-  letzten GCD (`DataCenter.NoFightFollows`: Inhaltsart Prüfung oder Raid, kein Allianz-Raid, das Ziel ist ein Boss). Ein
-  sterbendes Add hält sie weiter zurück, sie wartet auf den Boss. Eine Schwelle, die der Spieler selbst gesetzt hat, gilt überall. Ein Ultimate
-  hat mehrere Bosse nacheinander und behält die Sperre, ebenso jeder Boss in einem Dungeon.
+- **Nicht am letzten Boss.** Am Boss einer Prüfung oder eines Raids für acht und am letzten Boss eines Dungeons folgt
+  kein Kampf, für den es etwas aufzuheben gäbe; gegen den Enrage zählt jeder Treffer. Mit der Schwelle ab Werk geht jede
+  Aktion mit Abklingzeit dort bis zum letzten GCD (`DataCenter.NoFightFollowsInThisDuty`: Inhaltsart Prüfung oder Raid, kein
+  Allianz-Raid, oder Dungeon mit zweitem Limit-Break-Balken; das Ziel ist ein Boss). Ein sterbendes Add hält sie weiter
+  zurück, sie wartet auf den Boss. Eine Schwelle, die der Spieler selbst gesetzt hat, gilt überall. Ein Ultimate hat mehrere
+  Bosse nacheinander und behält die Sperre, ebenso jeder Boss in der Mitte eines Dungeons.
+  - *Woran der letzte Boss eines Dungeons erkannt wird:* Das Spiel gibt der Gruppe den zweiten Limit-Break-Balken beim
+    Beginn des Kampfs mit ihm (consolegameswiki, „Limit Break“, wörtlich gelesen 17.12.2026). *Verworfen:* das Spielblatt des
+    Inhalts, das den Endboss nennt (`InstanceContent`, Spalte BNpcBaseBoss) – es ist nur bei 60 von 104 Dungeons gefüllt
+    (xivapi, 23.12.2026). Bleibt der zweite Balken aus, gilt das Verhalten jedes anderen Bosses.
 - **Verlangt die Rotation die Aktion ohne Sperre** (`skipTTKCheck`), gilt auch die Prüfung am einzelnen Ziel nicht; sonst
   sperrte sie, was die Rotation eben freigab (Higanbana auf einem Boss).
 - **Was an der zurückgehaltenen Aktion hängt, wartet mit** (`HeldForTheNextFight`): Beim Ninja fallen Suiton und Kassatsu
@@ -6830,7 +6835,8 @@ Phantom Aim“).
   bereit, aber noch nicht gedrückt ist (Flourish vor Technical Step), oder ihre
   Abklingzeit teilt die des Buffs (Lance Charge 60 s zu Battle Litany 120 s, Gnashing Fang 30 s zu No Mercy 60 s); dann
   verschiebt das Warten nichts auf Dauer. Andere halten eine Ressource statt einer Abklingzeit (Ninki, Heat, Soul,
-  Shroud, Karten); für sie zählt das Überlaufen, nicht der Einsatz. Eine Abklingzeit, die bei jedem Warten weiter
+  Shroud, Karten); für sie zählt das Überlaufen und das Kampfende („K2 – Kampfende: Grundlagen“, *Gesparte Leisten*), nicht
+  der Einsatz. Eine Abklingzeit, die bei jedem Warten weiter
   wandert, hat nur der Rotmagier: Manafication mit 110 s auf Embolden mit 120 s. Empyreal Arrow wartet nicht auf Raging
   Strikes (Konzept 01, „Empyreal Arrow auf Abklingzeit“): Mit 15 s Abklingzeit kostet fast jedes Warten einen Einsatz.
 - *Ladungen, die voll stehen* (`CustomRotation.HoldCapsCharges`, A604): Wartet eine Aktion mit mehreren Ladungen, lädt
@@ -7005,6 +7011,44 @@ Phantom Aim“).
   Spurzeile je Aktion und Kampf „fight end: … charges released“, Vorhersage `fight-end-charges-line-form`.
   *Ausgeliefert, und nichts ändert sich:* Ohne gemessene Zeit bis zum Tod oder bei mehreren Gegnern bleibt die Ladung
   zurückgehalten.
+- *Gesparte Leisten (A1304):* Eine Rotation spart ihre Leiste für ein eigenes Fenster. Fällt der letzte Boss, bevor dieses
+  Fenster zurückkommt, verfällt, was gespart ist. `CustomRotation.SavedForNothing` fragt beides: kein Kampf folgt („Das
+  Ende der Gruppe“, *Nicht am letzten Boss*) und die Abklingzeit des Fensters endet erst nach dem Tod des Ziels
+  (`BuffReturnsAfterDeath`). Trifft es zu, geht die Leiste ohne Warten. Gewinn je Kampf gegen die Aktion, die sonst liefe,
+  aus den Wirktexten (xivapi, 23.12.2026), ohne Verstärker:
+
+  | Job | gespart für | geht am Kampfende | Gewinn in Potenz |
+  |---|---|---|---|
+  | Schnitter | Shroud für Arcane Circle | ein Enshroud (4860 in 8,5 s) | rund 3100 |
+  | Viper | Serpent Offerings für Serpent's Ire | ein Reawaken (4620 in 13 s, dazu die Legacy-Fähigkeiten) | rund 1900 |
+  | Barde | Soul Voice für Raging Strikes | Apex Arrow ab 80, damit Blast Arrow folgt (1260 in zwei GCDs) | rund 800 |
+  | Schwarzmagier | Polyglot für Ley Lines und Gruppenbuffs | je Stapel ein Xenoglossy (890) in den letzten GCDs | rund 400 je Stapel |
+  | Tänzer | Esprit für Technical Step, Federn für Devilment | Saber Dance (540) ab 50 Esprit; jede Feder (180) | rund 300; 180 je Feder |
+  | Revolverklinge | Patronen für No Mercy | Burst Strike mit Hypervelocity (600); die letzte Patrone bleibt für Gnashing Fang, solange es noch kommt | rund 200 je Patrone |
+  | Dunkelritter | Blood für Delirium | Bloodspiller (600) ab 50 Blood | rund 200 |
+  | Maschinist | Heat für Wildfire | Hypercharge | eine Überhitzung |
+  | Astrologe | The Balance, The Spear, Lord of Crowns für Divination | die Karten sofort | 6 % eines Mitglieds über 15 s; 400 |
+  | Samurai | 25 bis 49 Kenki für Senei oder Guren | ein Shinten | 250 |
+  | Ninja | Ninki für Bunshin | Bhavacakra | 400 |
+  | Pictomancer | schwarze Farbe für Starry Muse | Comet in Black (940 in 3,3 s) | rund 300 |
+
+  Der Schwarzmagier hat kein Fenster mit eigener Abklingzeit, an dem alle Stapel hängen; bei ihm zählen die GCDs bis zum
+  Tod (`CustomRotation.FightEndsWithin`): Sobald nur noch so viele ganze GCDs übrig sind, wie Stapel liegen, gehen sie;
+  der angebrochene GCD deckt den Fehler der Schätzung.
+  Krieger, Paladin, Mönch, Dragoon, Beschwörer (sterbender Boss schon geregelt), Rotmagier (A966), Gelehrter (A1298) und
+  Weißmagier (A1298) sparen am Kampfende nichts mehr oder nichts, was mehr brächte.
+  - *Optionen:* (0) Nullvariante: Die Leiste verfällt mit dem Boss. (1) Upstreams Schalter für den Schnitter („Use Enshroud
+    when the boss is about to die“, ab Werk aus) zur Voreinstellung machen: nur ein Job, und er fragt eine feste Restzeit statt der Rückkehr des
+    Fensters; er bleibt als Wahl des Spielers. (2) An jedem Boss: In der Mitte eines Dungeons trägt die Leiste ins nächste
+    Rudel und bringt dort als Flächenschaden mehr. (3) Gewählt.
+  - *Bilanz:* Nutzen einmal je Kampf, sicher, wenn die Schätzung trifft. Schaden, wenn der Boss länger lebt als geschätzt:
+    Die Leiste ging ohne den Aufschlag des Fensters, beim Schnitter höchstens ein Viertel von 4860, und füllt sich
+    wieder. Die Schätzung steuert ihren Fehler nach (`GetCorrectedTTK`).
+  - *Falsifikation:* *Kein Defekt* – der Überlaufschutz gibt die Leiste ohnehin frei? Nur voll; mit 50 bis 90 Shroud
+    verfällt ein ganzer Enshroud. *Option falsch* – in einem Kampf mit Phasen fällt die Schätzung vor einem Phasenwechsel
+    zu kurz aus? Sie rechnet auf 0 LP; endet eine Phase früher, war die Leiste nur ohne Aufschlag ausgegeben.
+    *Ausgeliefert, und nichts ändert sich* – solange die Restzeit nicht gemessen ist, das Fenster vor dem Tod
+    zurückkommt oder ein zweiter Gegner in Reichweite steht.
 - *Nur Fähigkeiten mit Ladungen (A957):* Abklinggruppen gelten über den Jobwechsel hinweg („Bereit, aber nicht genutzt“,
   *Ursache des späten ersten Bursts an der Puppe*); im Upload vom 20.11.2026 kamen Bruderschaft, Ley-Linien und das
   erste Wildfeuer jeweils auf die Sekunde, als Ikishoten, die Komplexe Choreographie und Sperrfeuer des Vorjobs ihre

@@ -234,7 +234,7 @@ public sealed class DNC_Reborn : DancerRotation
 					   HasFlourishingFlow || HasFlourishingSymmetry;
 
 		//Use all feathers on burst or if about to overcap
-		if ((!DevilmentPvE.EnoughLevel || HasDevilment || (Feathers > 3 && hasProcs)) && !HasThreefoldFanDance)
+		if ((!DevilmentPvE.EnoughLevel || HasDevilment || (Feathers > 3 && hasProcs) || SavedForNothing(DevilmentPvE)) && !HasThreefoldFanDance)
 		{
 			if (FanDanceIiPvE.CanUse(out act))
 			{
@@ -385,7 +385,7 @@ public sealed class DNC_Reborn : DancerRotation
 		}
 
 		// Further prioritized GCD abilities
-		if ((burst || (Esprit >= 70 && !TechnicalStepPvE.Cooldown.ElapsedAfter(115))) && SaberDancePvE.CanUse(out act, skipAoeCheck: true))
+		if ((burst || (Esprit >= 70 && !TechnicalStepPvE.Cooldown.ElapsedAfter(115)) || SavedForNothing(TechnicalStepPvE)) && SaberDancePvE.CanUse(out act, skipAoeCheck: true))
 		{
 			return true;
 		}

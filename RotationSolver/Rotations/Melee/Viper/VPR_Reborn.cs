@@ -363,7 +363,7 @@ public sealed partial class VPR_Reborn : ViperRotation
 		}
 
 		// Check if player meets Serpents Ire requirements, then check buff timers.
-		if (LiveComboTime > GCDTime(6) && ((SerpentsIrePvE.EnoughLevel && (!SerpentsIrePvE.Cooldown.ElapsedAfter(ReawakenDelayTimer) || SerpentOffering == 100)) || !SerpentsIrePvE.EnoughLevel)
+		if (LiveComboTime > GCDTime(6) && ((SerpentsIrePvE.EnoughLevel && (!SerpentsIrePvE.Cooldown.ElapsedAfter(ReawakenDelayTimer) || SerpentOffering == 100)) || !SerpentsIrePvE.EnoughLevel || SavedForNothing(SerpentsIrePvE))
 			&& SwiftTime > SwiftTimer && HuntersTime > HuntersTimer)
 		{
 			// If all above conditions are met, attempt to use Reawaken.

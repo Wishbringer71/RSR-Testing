@@ -40491,6 +40491,28 @@ in keiner Sprache eingepflegt.
 - *Beim Schreiben berichtigt:* vier Bewertungen standen zuerst aus dem Gedächtnis da und widersprachen dem Diff oder A743
   (Causality, Shroud, Searing Light unter Stufe 100, der gestrichene Schalter für Resurrection).
 
+### A1304 · Gesparte Leisten gehen am letzten Boss, statt mit ihm zu verfallen (23.12.2026)
+
+- *Anlass:* Befund der Neubewertung aller Upstream-Commits (A1303): Der Schnitter spart Shroud für Arcane Circle, auch wenn
+  der Boss vorher fällt. A743 hatte das Sparen übernommen, ohne das Kampfende zu bedenken.
+- *Ursache als Klasse:* K2 (A916) gibt am Kampfende nur Ladungen frei. Leisten, die eine Rotation für ein eigenes Fenster
+  spart, kannte nur der Rotmagier (A966). Konzept 03 sagte, für Leisten zähle allein das Überlaufen; das Kampfende fehlte.
+- *Umfang:* Jobs mit Reborn-Rotation 21 von 21 Kampfjobs gelesen, zwölf sparen etwas für ein Fenster: Schnitter, Viper,
+  Barde, Schwarzmagier, Tänzer, Revolverklinge, Dunkelritter, Maschinist, Astrologe, Samurai, Ninja, Pictomancer. Fremde
+  Rotationen bleiben, wie sie sind.
+- *Behebung:* `SavedForNothing` (letzter Boss, und das Fenster kommt erst nach seinem Tod zurück) und `FightEndsWithin`
+  (Schwarzmagier: so viele GCDs, wie Polyglot liegt). Letzter Boss: Prüfung, Raid für acht, und neu der Dungeon, sobald
+  das Spiel den zweiten Limit-Break-Balken gibt. Dieselbe Erkennung gilt für „Time to kill“ (A1292): Mug, Wildfire und
+  die übrigen Debuffs gehen nun auch am letzten Boss eines Dungeons bis zum Schluss.
+- *Im Kampf:* je Kampf einmal, nach den Wirktexten vom 23.12.2026 ohne Verstärker: Schnitter rund 3100 Potenz, Viper rund
+  1900, Barde rund 800, Schwarzmagier rund 400 je Stapel, die übrigen 180 bis 400. Preis: Lebt der Boss länger als geschätzt, fehlt der
+  Aufschlag des Fensters.
+- *Prüfgrad:* Compile, Prüfskripte, Rechnung aus Wirktexten. Dass die Balkenzahl am letzten Boss auf zwei steigt, ist aus
+  consolegameswiki belegt, am Client nicht gemessen.
+- *Vorhersage:* Im nächsten Upload steht am Ende eines Kampfs in Prüfung, Raid oder am letzten Boss eines Dungeons je Job
+  höchstens eine Zeile „saved gauge: goes without …“ je Fenster, und die Rückkehr darin liegt nicht vor dem Tod
+  (`saved-gauge-line-form`). Steht nie eine da, obwohl der Boss vor dem Fenster fiel, wirkt die Regel nicht.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
@@ -40936,3 +40958,4 @@ geben den Stand vom 14.10.2026 wieder.
 | C288 | A849, Konzept 08: Ein zweiter Sanctus im GCD-Takt überschreibt den Rest der laufenden Betäubung; die Kette deckt 5,5 s ohne und 7,0 s mit Einschub | Eine kürzere Betäubung ersetzt eine länger laufende nicht. Der Verlust entsteht bei den Gegnern, die der zweite Sanctus vor der Landung der ersten Betäubung trifft: 7,0 s ohne, 7,8 s mit Einschub (A1285) |
 | C289 | A606 (06.11.2026) und Konzept 14: Trick Attack trage die Schwelle „Time to kill“ 10 s wirksam, Kunai's Bane mit derselben Vorgabe jetzt auch | Widerrufen in A1292: Beim Anlegen der Einstellung setzte `BaseAction.Config` die Schwelle jeder Aktion mit `TargetStatusProvide` auf 0; beide Debuffs fielen weiter auf jedes sterbende Rudel. Gelesen war die Vorgabe der Rotation, nicht der Wert, der im Spiel ankommt. | A1292 |
 | C290 | A1057 (13.12.2026) und Konzept 03: Dass jede Rotation unter dem Schlüssel liest, der sie nennt, koste nur bei einer Umbenennung, die `MatchesRotationName` nicht erkennt, ihre Werte | Widerrufen in A1296: Auch wer nie gewählt hatte und seine laufende Rotation in der Liste anklickte, verlor sie, weil der Schlüssel vom leeren auf den Typnamen wechselte; ebenso jede Dienstrotation mit dem Umzug der Namensräume. | A1296 |
+| C291 | „Für Ressourcen zählt das Überlaufen, nicht der Einsatz“ (Konzept 03, aus der Erhebung A464): eine gesparte Leiste könne nur durch Überlaufen verloren gehen | Widerrufen in A1304: Sie verfällt auch mit dem Tod des letzten Bosses, beim Schnitter ein ganzer Enshroud | A464, A1304 |

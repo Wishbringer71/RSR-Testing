@@ -3585,6 +3585,101 @@
    "status": "exception",
    "loop": "A1302",
    "reason": "capacity of the Addersting gauge; neither the gauge nor a sheet the plugin reads states it"
+  },
+  {
+   "file": "RotationSolver/Rotations/Ranged/Bard/BRD_Reborn.cs",
+   "code": "if (SoulVoice >= 80 && SavedForNothing(RagingStrikesPvE))",
+   "values": [
+    "80"
+   ],
+   "status": "exception",
+   "loop": "A1304",
+   "reason": "The Soul Voice from which Apex Arrow grants Blast Arrow Ready, by its effect text; the client gives it as text only, and the two neighbouring lines read the same number."
+  },
+  {
+   "file": "RotationSolver/Rotations/Healer/Astrologian/AST_Reborn.cs",
+   "code": "if ((HasDivination || !DivinationPvE.Cooldown.WillHaveOneCharge(66) || !DivinationPvE.EnoughLevel || SavedForNothing(DivinationPvE)) && InCombat && TheBalancePvE.CanUse(out act))",
+   "values": [
+    "66"
+   ],
+   "status": "exception",
+   "loop": "A1304",
+   "reason": "The seconds before Divination from which the cards wait for it; only the release at the last boss is new."
+  },
+  {
+   "file": "RotationSolver/Rotations/Healer/Astrologian/AST_Reborn.cs",
+   "code": "if ((HasDivination || !DivinationPvE.Cooldown.WillHaveOneCharge(66) || !DivinationPvE.EnoughLevel || SavedForNothing(DivinationPvE)) && InCombat && TheSpearPvE.CanUse(out act))",
+   "values": [
+    "66"
+   ],
+   "status": "exception",
+   "loop": "A1304",
+   "reason": "The seconds before Divination from which the cards wait for it; only the release at the last boss is new."
+  },
+  {
+   "file": "RotationSolver/Rotations/Melee/Ninja/NIN_Reborn.cs",
+   "code": "&& (!BunshinPvE.Cooldown.WillHaveOneCharge(10) || HasPhantomKamaitachi || MugPvE.Cooldown.WillHaveOneCharge(2) || SavedForNothing(BunshinPvE)))",
+   "values": [
+    "10",
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1304",
+   "reason": "The seconds before Bunshin and Mug in which Ninki is kept; only the release at the last boss is new."
+  },
+  {
+   "file": "RotationSolver/Rotations/Melee/Samurai/SAM_Reborn.cs",
+   "code": "if (Kenki >= 50 || (!IkishotenPvE.EnoughLevel && Kenki >= 25) || SavedForNothing(HissatsuGurenPvE))",
+   "values": [
+    "50",
+    "25"
+   ],
+   "status": "exception",
+   "loop": "A1304",
+   "reason": "The Kenki kept for Senei and Guren; only its release at the last boss is new."
+  },
+  {
+   "file": "RotationSolver/Rotations/Melee/Viper/VPR_Reborn.cs",
+   "code": "if (LiveComboTime > GCDTime(6) && ((SerpentsIrePvE.EnoughLevel && (!SerpentsIrePvE.Cooldown.ElapsedAfter(ReawakenDelayTimer) || SerpentOffering == 100)) || !SerpentsIrePvE.EnoughLevel || SavedForNothing(SerpentsIrePvE))",
+   "values": [
+    "6",
+    "100"
+   ],
+   "status": "exception",
+   "loop": "A1304",
+   "reason": "The combo time a Reawaken needs and the full gauge; only the release at the last boss is new."
+  },
+  {
+   "file": "RotationSolver/Rotations/Ranged/Dancer/DNC_Reborn.cs",
+   "code": "if ((!DevilmentPvE.EnoughLevel || HasDevilment || (Feathers > 3 && hasProcs) || SavedForNothing(DevilmentPvE)) && !HasThreefoldFanDance)",
+   "values": [
+    "3"
+   ],
+   "status": "exception",
+   "loop": "A1304",
+   "reason": "The feathers and Esprit kept for the dance window; only the release at the last boss is new."
+  },
+  {
+   "file": "RotationSolver/Rotations/Ranged/Dancer/DNC_Reborn.cs",
+   "code": "if ((burst || (Esprit >= 70 && !TechnicalStepPvE.Cooldown.ElapsedAfter(115)) || SavedForNothing(TechnicalStepPvE)) && SaberDancePvE.CanUse(out act, skipAoeCheck: true))",
+   "values": [
+    "70",
+    "115"
+   ],
+   "status": "exception",
+   "loop": "A1304",
+   "reason": "The feathers and Esprit kept for the dance window; only the release at the last boss is new."
+  },
+  {
+   "file": "RotationSolver/Rotations/Ranged/Machinist/MCH_Reborn.cs",
+   "code": "if (!LowLevelHyperCheck && !HasReassembled && (!WildfirePvE.Cooldown.WillHaveOneCharge(30) || (Heat == 100) || SavedForNothing(WildfirePvE)))",
+   "values": [
+    "30",
+    "100"
+   ],
+   "status": "exception",
+   "loop": "A1304",
+   "reason": "The seconds before Wildfire in which Heat is kept, and the full gauge; only the release at the last boss is new."
   }
  ]
 }

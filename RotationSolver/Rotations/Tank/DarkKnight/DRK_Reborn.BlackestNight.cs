@@ -107,7 +107,7 @@ public sealed partial class DRK_Reborn : DarkKnightRotation
 				return true;
 			}
 
-			return Blood > BloodPoolLimit;
+			return Blood > BloodPoolLimit || SavedForNothing(DeliriumPvE);
 		}
 	}
 

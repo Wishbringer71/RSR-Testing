@@ -444,12 +444,12 @@ public sealed partial class AST_Reborn : AstrologianRotation
 			return true;
 		}
 
-		if ((HasDivination || !DivinationPvE.Cooldown.WillHaveOneCharge(66) || !DivinationPvE.EnoughLevel) && InCombat && TheBalancePvE.CanUse(out act))
+		if ((HasDivination || !DivinationPvE.Cooldown.WillHaveOneCharge(66) || !DivinationPvE.EnoughLevel || SavedForNothing(DivinationPvE)) && InCombat && TheBalancePvE.CanUse(out act))
 		{
 			return true;
 		}
 
-		if ((HasDivination || !DivinationPvE.Cooldown.WillHaveOneCharge(66) || !DivinationPvE.EnoughLevel) && InCombat && TheSpearPvE.CanUse(out act))
+		if ((HasDivination || !DivinationPvE.Cooldown.WillHaveOneCharge(66) || !DivinationPvE.EnoughLevel || SavedForNothing(DivinationPvE)) && InCombat && TheSpearPvE.CanUse(out act))
 		{
 			return true;
 		}
@@ -464,7 +464,7 @@ public sealed partial class AST_Reborn : AstrologianRotation
 
 	protected override bool AttackAbility(IAction nextGCD, out IAction? act)
 	{
-		if (SimpleLord && InCombat && HasDivination && LordOfCrownsPvE.CanUse(out act))
+		if (SimpleLord && InCombat && (HasDivination || SavedForNothing(DivinationPvE)) && LordOfCrownsPvE.CanUse(out act))
 		{
 			return true;
 		}
@@ -504,6 +504,7 @@ public sealed partial class AST_Reborn : AstrologianRotation
 				(HasDivination
 				|| !DivinationPvE.Cooldown.WillHaveOneCharge(45)
 				|| !DivinationPvE.EnoughLevel
+				|| SavedForNothing(DivinationPvE)
 				|| UmbralDrawPvE.Cooldown.WillHaveOneCharge(3)) && LordOfCrownsPvE.CanUse(out act))
 			{
 				return true;

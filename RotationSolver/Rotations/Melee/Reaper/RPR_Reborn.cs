@@ -238,7 +238,7 @@ public sealed class RPR_Reborn : ReaperRotation
 			}
 		}
 
-		if ((!HasExecutioner) && ((EnshroudOnBossDying && IsTargetBoss && IsTargetDying && !(PlentifulHarvestPvE.EnoughLevel && (HasImmortalSacrifice || HasBloodsownCircleSelf || (HasArcaneCircle && !HasIdealHost && IsLastGCD(true, CommunioPvE))))) || (!HasPerfectioParata && !(PlentifulHarvestPvE.EnoughLevel && (HasImmortalSacrifice || HasBloodsownCircleSelf || (HasArcaneCircle && !HasIdealHost && IsLastGCD(true, CommunioPvE)))) && (NoEnshroudPooling || YesEnshroudPooling || HasIdealHostBool))))
+		if ((!HasExecutioner) && ((EnshroudOnBossDying && IsTargetBoss && IsTargetDying && !(PlentifulHarvestPvE.EnoughLevel && (HasImmortalSacrifice || HasBloodsownCircleSelf || (HasArcaneCircle && !HasIdealHost && IsLastGCD(true, CommunioPvE))))) || (!HasPerfectioParata && !(PlentifulHarvestPvE.EnoughLevel && (HasImmortalSacrifice || HasBloodsownCircleSelf || (HasArcaneCircle && !HasIdealHost && IsLastGCD(true, CommunioPvE)))) && (NoEnshroudPooling || YesEnshroudPooling || HasIdealHostBool || SavedForNothing(ArcaneCirclePvE)))))
 		{
 			if (EnshroudPvE.CanUse(out act))
 			{

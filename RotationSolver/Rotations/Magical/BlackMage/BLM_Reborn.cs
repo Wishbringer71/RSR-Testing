@@ -1703,7 +1703,7 @@ public sealed class BLM_Reborn : BlackMageRotation
 
 		var burstDump = !HasPendingFlareStar && (HasBuffs || (IsBurst && HasLeyLines)) && (!KeepOnePolyglotForMovement || PolyglotStacks > 1);
 
-		if (!forceSpend && !overcapping && !burstDump)
+		if (!forceSpend && !overcapping && !burstDump && !FightEndsWithin(PolyglotStacks))
 		{
 			return false;
 		}

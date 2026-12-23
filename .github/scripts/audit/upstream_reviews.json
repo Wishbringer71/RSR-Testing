@@ -5659,7 +5659,7 @@
       "RotationSolver/RebornRotations/Melee/RPR_Reborn.cs"
      ],
      "goal": "Ab Werk soll der Schnitter Shroud für zwei Enshroud unter Arcane Circle sparen und Death's Design vorher auffrischen; dazu ein 0-GCD-Opener und das Warten auf die Position.",
-     "fork": "Die Voreinstellungen sind übernommen. Das Sparen kennt nur den Überlauf: Fällt der Boss, bevor Arcane Circle zurückkommt, verfällt der Shroud mit ihm.",
+     "fork": "Die Voreinstellungen sind übernommen. Vor der Neubewertung kannte das Sparen nur den Überlauf, und der Shroud verfiel mit dem Boss. Jetzt geht er am letzten Boss sofort, wenn Arcane Circle erst nach dessen Tod zurückkommt.",
      "better": "Zwei Enshroud im Zwei-Minuten-Fenster statt eines und Death's Design über das ganze Fenster, beides wie bei The Balance.",
      "synergy": "Der Fork misst die Zeit bis zum Tod und kennt für den Rotmagier schon die Frage „kommt der Buff erst nach dem Tod zurück?“; sie gehört an jede gesparte Leiste.",
      "counter": "Upstream hat einen Schalter für den sterbenden Boss, ab Werk aus; für „aus“ spricht nur, dass seine Schätzung des Todes zu früh sein kann. Die Restzeit des Forks steuert nach.",
@@ -5667,8 +5667,8 @@
       "14 „Schnitter: Enshroud“",
       "03 „Eine Abklingzeit wartet auf einen Buff nur, wo das keinen Einsatz kostet“"
      ],
-     "verdict": "offen im TODO",
-     "where": "Gesparte Leisten verfallen mit dem Tod des Bosses"
+     "verdict": "verbessert",
+     "where": "A1304"
     }
    ]
   },

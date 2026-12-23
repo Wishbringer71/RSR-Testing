@@ -133,6 +133,7 @@ direkt: 42 · über andere Aktion: 3
 | Aktion | Beziehung | zu |
 |---|---|---|
 | Blood Stalk | Regel prüft | Gluttony |
+| Enshroud | Regel prüft | Arcane Circle |
 | Enshroud | Regel prüft | Communio |
 | Enshroud | Regel prüft | Feint |
 | Enshroud | Regel prüft | Gluttony |

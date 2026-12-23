@@ -392,7 +392,7 @@ public sealed class MCH_Reborn : MachinistRotation
 		}
 
 		// Use Hypercharge if wildfire will not be up in 30 seconds or if you hit 100 heat
-		if (!LowLevelHyperCheck && !HasReassembled && (!WildfirePvE.Cooldown.WillHaveOneCharge(30) || (Heat == 100)))
+		if (!LowLevelHyperCheck && !HasReassembled && (!WildfirePvE.Cooldown.WillHaveOneCharge(30) || (Heat == 100) || SavedForNothing(WildfirePvE)))
 		{
 			if (!(LiveComboTime <= 9f && LiveComboTime > 0f) && ToolChargeSoon(out act))
 			{

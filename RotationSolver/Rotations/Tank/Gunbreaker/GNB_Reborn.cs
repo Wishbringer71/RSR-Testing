@@ -553,7 +553,12 @@ public sealed partial class GNB_Reborn : GunbreakerRotation
 				// - Last GCD was Brutal Shell
 				// - Ready to Reign and last combo action was Keen Edge
 				// - Gnashing Fang is available and No Mercy is active
-				(IsAmmoCapped && (IsLastGCD(ActionID.BrutalShellPvE) || (HasReadyToReign && IsLastComboAction(false, KeenEdgePvE)) || (GnashingFangPvE.EnoughLevel && HasNoMercy)))
+				(IsAmmoCapped && (IsLastGCD(ActionID.BrutalShellPvE) || (HasReadyToReign && IsLastComboAction(false, KeenEdgePvE)) || (GnashingFangPvE.EnoughLevel && HasNoMercy))) ||
+
+				// Condition 4: No Mercy comes back only after the last boss falls. The cartridges go, but the one Gnashing
+				// Fang needs stays while it still comes back in time.
+				(AmmoComboStep == 0 && SavedForNothing(NoMercyPvE)
+					&& (!GnashingFangPvE.EnoughLevel || Ammo > GnashingFangPvE.Action.PrimaryCostValue || SavedForNothing(GnashingFangPvE)))
 				)
 			{
 				return true;

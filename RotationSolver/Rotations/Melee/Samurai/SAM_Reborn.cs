@@ -196,7 +196,7 @@ public sealed partial class SAM_Reborn : SamuraiRotation
 				}
 			}
 
-			if (Kenki >= 50 || (!IkishotenPvE.EnoughLevel && Kenki >= 25))
+			if (Kenki >= 50 || (!IkishotenPvE.EnoughLevel && Kenki >= 25) || SavedForNothing(HissatsuGurenPvE))
 			{
 				if (HissatsuKyutenPvE.CanUse(out act))
 				{
