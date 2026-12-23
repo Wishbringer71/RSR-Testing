@@ -435,23 +435,6 @@ Ort: `.github/scripts/audit/smn_phase_potency.py` (`PRIMAL_BLOCKS`, Webplätze o
 Nächster Schritt: Modell gegen das Konzept berichtigen, mit Selbsttest; dann Code.
 Konzept 12, „Was eine Phase wert ist“.
 
-### Blickwache: Ort des Auges bei Thordan und Break IV · N
-
-Für Thordans Blick (#5257 und Verwandte) und Break IV von Cloud of Darkness setzt RSR das Auge beim Wirkenden, weil keine dieser
-Aktionen ein Bodenziel hat; ob dort das Auge steht, ist unbelegt. Steht es woanders, dreht RSR den Spieler vom falschen
-Punkt weg, bis der Rückfall nach einem Treffer greift.
-Ort: Blickwache, Klassen unter *Unsicher*, `gaze_actions.py`.
-Nächster Schritt: je Klasse am Paketort belegen, dass der Wirkende am Auge steht, sonst die Ausnahme streichen; dann Code.
-Konzept 03, „Blickangriffe: nicht in einen Blick drehen“.
-
-### Blickwache: Rand von 1° statt der gemessenen Unschärfe · N
-
-RSR hält 1° Abstand zur Grenze eines Blicks, gemessen ist eine Unschärfe von 0,4°. Jede sichere Lücke ist dadurch 1,2°
-schmaler als nötig; ein fester Wert ohne Herleitung.
-Ort: Blickwache, Wahl der Richtung.
-Nächster Schritt: den Rand aus der gemessenen Unschärfe ableiten; dann Code.
-Konzept 03, „Blickangriffe: nicht in einen Blick drehen“.
-
 ### Flächenanzeige: Abstimmung mit BossMods Anzeige in der Welt · N
 
 In einem Kampf mit BossMod-Modul und dessen Anzeige in der Welt zeichnet RSR womöglich auch die Flächen nicht, die das

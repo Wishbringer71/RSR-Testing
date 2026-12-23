@@ -6322,14 +6322,18 @@ Omen, keine Blicke (A773).
     - Mitglied als Auge nach dem Statustext („petrifying attack in all directions“), ein normaler Blick vom Träger aus,
       solange der Träger nicht der Spieler ist und lebt.
     - *Unsicher:* Ids, die BossModReborn nur in selbst gebauten Blicken führt, zählen nicht als Blick, auch mit
-      Kennzeichen oder Namen. Ausgenommen sind Klassen ohne Umkehrung, die das Auge beim Wirken an dessen Ort setzen,
-      ohne Einstellung des Moduls (Thordan, Cloud of Darkness „Break IV“). Diese Ids führt `gaze_actions.py` als Blick.
-      *Offen, mit Preis* (TODO, „Blickwache: Ort des Auges bei Thordan und Break IV“): Keine dieser Aktionen hat ein
-      Bodenziel (xivapi v2, 17.12.2026: #5257, #4201, #21090, #25552, #35272, #40527 bis #40530), RSR setzt das Auge
-      also beim Wirkenden; dass es dort steht, ist unbelegt, und BossModReborn setzt es an den Ort des Wirkens.
-      Konstruktion: je Klasse am Paketort (ACT-Zeile 263) belegen, dass der Wirkende am Auge steht, sonst die Ausnahme
-      streichen; Preis bis dahin: RSR dreht dort womöglich vom falschen Punkt weg, bis der Rückfall nach einem Treffer
-      greift.
+      Kennzeichen oder Namen. Ausgenommen sind Klassen ohne Umkehrung und ohne Einstellung des Moduls, die das Auge beim
+      Wirken an dessen Ort setzen (Thordan Extrem, Cloud of Darkness „Break IV“) oder an die Position des Wirkenden mit dem
+      Ende seines Balkens (Thordan Unreal, #35272 und #35273; A1419). Diese Ids führt `gaze_actions.py` als Blick.
+      - *Das Auge steht beim Wirkenden.* Alle diese Aktionen sind Kreise ohne Bodenziel (xivapi v2, 23.12.2026); das Spiel legt
+        einen solchen Kreis um den, der ihn wirkt. Dieselbe Mechanik steht in BossModReborn zweimal: In Extrem liest das Modul
+        den Ort des Wirkens, in Unreal die Position des Wirkenden. Das zweite Auge des Kampfs (#5258, #35273) wirkt ein Helfer,
+        der am Drachenauge steht. Bei „Break IV“ streicht das Modul ein Auge erst, wenn der Helfer mit der Wirkung am selben
+        Ort steht wie der sichtbare Wirkende. *Gemessen* an 30 Mitschnitten: 7.055 Wirken von 651 Kreisaktionen ohne Bodenziel;
+        bei 6.706 (95 %) lag der Paketort höchstens 1 Yalm neben dem Wirkenden, und die übrigen lesen zum Teil eine alte
+        Position. Diese Blicke selbst enthält kein Mitschnitt.
+      - *Draußen bleibt* P8N (#30972): Dort steht das Auge zwar beim Wirkenden, der Blick fällt aber 1,5 s nach dem Balken. RSR
+        gäbe die Drehung zu früh frei.
   - *Optionen:* (0) nichts: RSR dreht bei Ave Maria in O8S und bei „Look“ in Windurst in den Tod, wo es angreift, und
     bei Merciful Moon und P8S vom falschen Punkt weg. (1) Nur die unsicheren Ids herausnehmen: Das beseitigt die falsche
     Richtung, schützt aber bei Kefka, Nymeia und Windurst nicht. (2) Die *Regel* dieses Punkts. *Gewählt:* (2).
@@ -6403,10 +6407,12 @@ seinen Mitschnitten und im Spiel zum Teil. Beobachtet ist am Tödlichen Strahl d
 - *Rand der Messung* (B4; A809): RSR wählt seine Richtung mit 1° Abstand zur Grenze von 45°. Gemessen: der letzte
   Getroffene 44,2°, der erste Verschonte 45,1° vom Auge (#3499, #44355, #48153, 117 Ziele, 33 getroffen), ACT führt die
   Richtung auf 0,57° genau; die Grenze liegt also bis zu 45,4°. Die Auswertung, wer getroffen wurde, rechnet ohne ihn.
-  Preis: jede sichere Lücke 2° schmaler. *Offen, mit Preis* (TODO,
-  „Blickwache: Rand von 1° statt der gemessenen Unschärfe“): 1° ist mehr als die gemessene Unschärfe von 0,4° und ohne
-  Herleitung. Konstruktion: der Rand aus der gemessenen Unschärfe; Preis: keiner im Kampf, jede Lücke würde 1,2°
-  breiter.
+  Der Rand von 1° ist fest und größer als diese 0,4° (A1420). *Grund:* Die Grenze oben stützt sich auf einen einzigen
+  Verschonten bei 45,1°. Liegt sie weiter außen, versteinert der Blick den Spieler, und in manchen Kämpfen tötet er. Ein Rand
+  von 0,4° brächte dagegen fast nichts: RSR wählt immer die Mitte der sicheren Lücke, der Rand entscheidet also nur, ob ein
+  Ziel überhaupt angreifbar bleibt. Der Wirkende selbst ist in beiden Fällen gesperrt. Ein anderes Ziel müsste in einem
+  Winkel zwischen 0,4° und 1° neben dem Auge stehen; das sind 1,2° von 360°, also eines von 300 bei gleich verteilten
+  Richtungen, und nur im Vorlauf des Blicks. *Preis:* In diesem Fall wartet eine Aktion bis nach dem Blick.
 - *Nachlauf bis zum Paket* (B4): wie unter „Ende des Blicks“. Preis: Sperre bis 0,3 s länger. Das Lernen wartet bei
   einem gewirkten Blick bis zum Paket, nicht bis zu einer Frist (B3, A801). Gemessen wird nur an einem Balken, den RSR
   bis in sein letztes Stück gesehen hat: Ein abgebrochenes Wirken, das derselbe Gegner Minuten später wiederholt, maß

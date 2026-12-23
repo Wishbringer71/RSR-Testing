@@ -576,3 +576,4 @@ turn you away from the real one. Now only a cast that ends with the marker count
   instance Wingmark, Flesh Forward, Forward with Thee or Eye of the Gorgon. Only actions that turn you wait; healing and
   protecting yourself go on. If you move by hand, the wait starts one GCD earlier, so you have time to turn.
 - Your own key press handed on to the game can no longer be sent twice when another plugin fails while handling it.
+- Thordan (Unreal): the gaze protection now covers the Dragon's Gaze and the Dragon's Glory, as it already did in Extreme.

@@ -44,7 +44,6 @@
  "BattlehornGame": "Daedalus e3a16de (01.11.2026), Werkzeugquelle (Konzept 01)",
  "BgPart": "FFXIVClientStructs.dll der Dalamud-Verteilung, Typ oder Member",
  "CancelCastTweak": "BossModReborn 7a157cc (13.12.2026), BossMod/Game/ActionManagerEx.cs",
- "CastFinishAt": "BossModReborn 7a157cc (13.12.2026), BossMod/Encounters/BossModule.cs",
  "CastMovementHoldService": "Daedalus c4a788f (05.11.2026), Werkzeugquelle (Konzept 03)",
  "CastSettleHold": "BossModReborn 7a157cc (13.12.2026), BossMod/Encounters/AIHints.cs",
  "ChangeSupportJob": "FFXIVClientStructs.dll der Dalamud-Verteilung, Typ oder Member",

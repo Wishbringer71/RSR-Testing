@@ -10,7 +10,8 @@ are taken - which action ids, and whether the gaze is inverted (the player must 
 Gazes a module builds itself (`GenericGaze`, A776) place the eye or decide the inversion at runtime: at a created figure,
 by an icon, a status or an animation. RSR cannot read those, so their ids go to `Unsure` and count as no gaze, even with
 the gaze mark or a gaze's name. A class that inverts nothing and puts the eye where its cast happens (`spell.LocXZ` in
-`OnCastStarted`, without a module setting) gives its cast ids to `Gazes`. RSR places the eye at the caster, at the cast's
+`OnCastStarted`, without a module setting), or at the caster's position with the end of its bar (A1419), gives its cast
+ids to `Gazes`; one that lands a set time after the bar stays unsure, since RSR would let go of the turn too early. RSR places the eye at the caster, at the cast's
 location only for a ground-targeted action; the packet's place is the caster's for these (concept 13, A786, A789).
 
 `Others` (A1265) are the enemy actions without a cast mark that carry a gaze's name but are another attack: a module reads
@@ -94,6 +95,18 @@ def method(body, name):
     return body[m.end():i]
 
 
+def at_caster(body, started):
+    """Whether a gaze class puts the eye at the position of whoever casts, ending with the bar: in `OnCastStarted`, or over
+    a list that method fills with the casters."""
+    if re.search(r'new\(\s*caster\.Position\s*,\s*Module\.CastFinishAt\(\s*spell\s*\)', started):
+        return True
+    for kept in re.findall(r'(\w+)\.Add\(\s*caster\s*\)', started):
+        for m in re.finditer(r'foreach\s*\(\s*var\s+(\w+)\s+in\s+' + kept + r'\s*\)', body):
+            if re.search(r'new\(\s*' + m.group(1) + r'\.Position\s*,\s*Module\.CastFinishAt\(\s*\w+\s*\)', body[m.end():]):
+                return True
+    return False
+
+
 def read_modules(texts):
     """(gazes, inverted gazes, unsure, unresolved names) for the texts of one module directory."""
     values = aid_values(texts)
@@ -116,7 +129,8 @@ def read_modules(texts):
             ids = {values[n] for n in AID_REF.findall(body) if n in values}
             started = method(body, 'OnCastStarted')
             at_cast = set()
-            if not re.search('invert', body, re.I) and 'spell.LocXZ' in started and not re.search(r'config', started, re.I):
+            if (not re.search('invert', body, re.I) and not re.search(r'config', started, re.I)
+                    and ('spell.LocXZ' in started or at_caster(body, started))):
                 at_cast = {values[n] for n in AID_REF.findall(started + method(body, 'OnCastFinished')) if n in values}
             gazes |= at_cast
             unsure |= ids - at_cast
@@ -314,7 +328,8 @@ def check(fetch=fetch_json):
 
 def self_test():
     module = ('public enum AID : uint\n{\n    DeathForeseen1 = 29821, // gaze\n    DeathForeseen2 = 29828,\n    Other = 0x10,\n'
-              '    Look = 40000,\n    Pair1 = 41, Pair2 = 42,\n    Moon = 50, Glare = 51, GlareEnd = 52, Pop = 53, Eye = 54,\n}\n'
+              '    Look = 40000,\n    Pair1 = 41, Pair2 = 42,\n    Moon = 50, Glare = 51, GlareEnd = 52, Pop = 53, Eye = 54,\n'
+              '    Kept = 55, Direct = 56, Late = 57, Turned = 58, Struck = 59,\n}\n'
               'sealed class A(BossModule module) : Components.CastGaze(module, (uint)AID.DeathForeseen1);\n'
               'sealed class B(BossModule module) : Components.CastGaze(module, (uint)AID.DeathForeseen2, maxCasts: 2);\n'
               'sealed class C(BossModule module) : Components.CastGaze(module, (uint)AID.Look, true);\n'
@@ -333,11 +348,30 @@ def self_test():
               '        if (_config.Pop && spell.Action.ID == (uint)AID.Pop) { _gaze = new(spell.LocXZ); }\n    }\n}\n'
               'sealed class I(BossModule module) : Components.GenericGaze(module)\n{\n'
               '    public override void OnCastStarted(Actor caster, ActorCastInfo spell)\n    {\n'
-              '        if (spell.Action.ID == (uint)AID.Eye) { Eyes.Add(new(spell.LocXZ, inverted: _flip)); }\n    }\n}\n')
+              '        if (spell.Action.ID == (uint)AID.Eye) { Eyes.Add(new(spell.LocXZ, inverted: _flip)); }\n    }\n}\n'
+              # The eye at the caster with the end of its bar, over a list and directly (A1419).
+              'sealed class J(BossModule module) : Components.GenericGaze(module)\n{\n'
+              '    public override ReadOnlySpan<Eye> ActiveEyes(int slot, Actor actor)\n    {\n'
+              '        foreach (var c in _casters) { if (c.CastInfo is ActorCastInfo ci) { _eyes.Add(new(c.Position, Module.CastFinishAt(ci))); } }\n    }\n'
+              '    public override void OnCastStarted(Actor caster, ActorCastInfo spell)\n    {\n'
+              '        if (spell.Action.ID is (uint)AID.Kept) { _casters.Add(caster); }\n    }\n}\n'
+              'sealed class K(BossModule module) : Components.GenericGaze(module)\n{\n'
+              '    public override void OnCastStarted(Actor caster, ActorCastInfo spell)\n    {\n'
+              '        if (spell.Action.ID is (uint)AID.Direct) { _eyes.Add(new(caster.Position, Module.CastFinishAt(spell))); }\n    }\n}\n'
+              # Not one that lands a set time after the bar, not an inverted one, not an eye on someone else.
+              'sealed class L(BossModule module) : Components.GenericGaze(module)\n{\n'
+              '    public override void OnCastStarted(Actor caster, ActorCastInfo spell)\n    {\n'
+              '        if (spell.Action.ID is (uint)AID.Late) { _eyes.Add(new(caster.Position, Module.CastFinishAt(spell, 1.5f))); }\n    }\n}\n'
+              'sealed class M(BossModule module) : Components.GenericGaze(module)\n{\n'
+              '    public override void OnCastStarted(Actor caster, ActorCastInfo spell)\n    {\n'
+              '        if (spell.Action.ID is (uint)AID.Turned) { _eyes.Add(new(caster.Position, Module.CastFinishAt(spell), inverted: true)); }\n    }\n}\n'
+              'sealed class N(BossModule module) : Components.GenericGaze(module)\n{\n'
+              '    public override void OnCastStarted(Actor caster, ActorCastInfo spell)\n    {\n'
+              '        if (spell.Action.ID is (uint)AID.Struck) { _eyes.Add(new(_target.Position, Module.CastFinishAt(spell))); }\n    }\n}\n')
     gazes, inverse, unsure, unknown = read_modules([module])
-    assert gazes == {29821, 29828, 51, 52}, gazes
+    assert gazes == {29821, 29828, 51, 52, 55, 56}, gazes
     assert inverse == {40000, 41, 42}, inverse
-    assert unsure == {0x10, 50, 53, 54}, unsure
+    assert unsure == {0x10, 50, 53, 54, 57, 58, 59}, unsure
     assert unknown == ['Missing'], unknown
     enums = 'public enum AID : uint\n{\n    Split = 7,\n}\n'
     user = 'class G(BossModule module) : Components.CastGaze(module, (uint)AID.Split, range: 20f);\n'
@@ -385,7 +419,8 @@ def self_test():
     assert stale(head, {'sources': []}) == ['no BossModReborn entry in source_versions.json']
     print('self-test ok: AID enums are read across a module directory, hex and decimal; CastGaze and CastGazes give '
           'their ids, inverted by name or position; unknown names are reported; a module\'s own gaze class gives its '
-          'ids as unsure, or as gazes when it inverts nothing and places the eye at the cast without a setting; the '
+          'ids as unsure, or as gazes when it inverts nothing and places the eye at the cast without a setting, or at the '
+          'caster with the end of its bar - not after it; the '
           'file round-trips; disorder, overlap of any two lists, a missing list, player actions and missing rows are '
           'reported; a file from another BossModReborn commit than the recorded one is reported, the same one not; a '
           'namesake another component reads counts as another attack with its bar and its twin, never beside a gaze of '

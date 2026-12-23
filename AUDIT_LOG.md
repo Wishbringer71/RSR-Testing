@@ -41987,7 +41987,7 @@ wieder voll; dazwischen liegt kein lesbarer Fall.
 **Frage:** Liest ein Detour außerhalb eines try über einen Zeiger, der `null` sein kann? Eine solche Lesung beendete das Spiel mitten
 im Kampf.
 
-**Befund:** Nein. Von den acht angemeldeten Detours liest nur `UseActionLocationDetour` außerhalb eines try, zweimal
+**Befund:** Nein. Von den neun angemeldeten Detours liest nur `UseActionLocationDetour` außerhalb eines try, zweimal
 `self->LastUsedActionSequence`, beide über das eigene Objekt der Funktion. Die Prüfung hätte eine andere Lesung durchgelassen.
 
 **Nebenbefund:** `UseActionDetour` (Upstream) rief die Originalfunktion siebenmal in einem try auf, der jede Ausnahme fängt. Warf
@@ -42004,6 +42004,37 @@ Argumenten. Gewollt: Es ist eine Absicherung.
 
 **Prüfgrad:** Selbsttest mit je einem Fall für beide Seiten; die Prüfung schlug am Stand davor siebenmal an; Compile. Im Spiel
 nicht beobachtet.
+
+**Frage:** Steht das Auge bei Thordans Blick und bei Break IV dort, wo RSR es annimmt, beim Wirkenden?
+
+**Befund:** Ja. Jede dieser Aktionen ist ein Kreis ohne Bodenziel, und das Spiel legt ihn um den Wirkenden. BossModReborn (e5bdd0b6d)
+liest in Thordan (Unreal) dieselbe Mechanik an der Position des Wirkenden, die es in Thordan (Extrem) am Paketort liest. Gemessen an
+30 Mitschnitten: 7.055 Wirken von 651 solchen Aktionen; bei 6.706 lag der Paketort höchstens 1 Yalm neben dem Wirkenden.
+
+**Defekt dabei gefunden:** Thordan (Unreal), #35272 und #35273, stand unter den unsicheren Blicken, weil sein Modul anders
+geschrieben ist als das von Extrem. RSR ließ dich dort in den Blick sehen, obwohl es ihn richtig beurteilen konnte.
+
+**Klasse:** Alle selbst gebauten Blicke der Module gelesen, deren Ids als unsicher galten. Zwei setzen das Auge ohne Umkehrung an
+den Wirkenden: Thordan (Unreal), jetzt aufgenommen, und P8N #30972. Der bleibt draußen, weil er 1,5 s nach dem Balken fällt.
+
+**Optionen:** (0) nichts: Extrem geschützt, Unreal nicht. (1) die zwei Ids von Hand: Die nächste Erzeugung nähme sie wieder heraus.
+(2) Gebaut: Der Generator erkennt die Bauart.
+
+**Falsifikation:** Kein Defekt? Unreal wechselt; zurzeit ist ein anderer Kampf offen, die Wirkung kommt mit der Rückkehr. Option falsch?
+Ein Blick mit Umkehrung, Versatz oder fremdem Auge bleibt unsicher, je mit Fall im Selbsttest.
+
+**Prüfgrad:** Quelltext der Module, Spielblatt, Mitschnitte für die Bauart, Selbsttest. Diese Kämpfe enthält kein Mitschnitt.
+
+**Frage:** Soll der Abstand zur Grenze eines Blicks von 1° auf die gemessenen 0,4° sinken?
+
+**Entscheidung:** Nein. Der Rand entscheidet nur, ob ein Ziel angreifbar bleibt, das 0,4° bis 1° neben dem Auge steht. Das ist bei
+gleich verteilten Richtungen eines von 300 Zielen neben dem Wirkenden. Dagegen steht eine Versteinerung, falls die Grenze weiter
+außen liegt; ihre äußere Schranke ruht auf einem einzigen Verschonten bei 45,1°.
+
+**Optionen:** (0) Gewählt: 1° bleibt, mit Grund im Konzept. (1) 0,4°: fast kein Gewinn, voller Preis bei Irrtum. (2) Rand lernen:
+Jeder Lernschritt nach unten müsste einen Treffer riskieren.
+
+**Prüfgrad:** Code gelesen, gerechnet. Kein Plugin-Code. Konzept 03 fortgeschrieben.
 
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
