@@ -286,10 +286,11 @@ SET_CLEAR = re.compile(r'DataCenter\.TargetedPartyMembers\.Clear\(\)')
 # keeping 850 shipped entries from losing their mitigation the moment this ships.
 AREA_WORTH_METHOD = re.compile(r'bool\s+AreaCastIsWorthMitigating\s*\(')
 # Since A441 the decision passes the caster and reads the share through DataCenter.AreaShareNow, which scales the
-# stored unmitigated figure by the mitigation standing when the cast lands; both forms are accepted.
+# stored unmitigated figure by the mitigation standing when the cast lands, since A1398 through
+# DataCenter.AnnouncedShareOf, which adds what other casts take with it; all three forms are accepted.
 AREA_WORTH_CALL = re.compile(r'AreaCastIsWorthMitigating\(act\.RowId(?:,\s*h)?\)')
 AREA_UNRATED_FALLBACK = re.compile(
-    r'(?:TryGetValue\(actionId,\s*out\s+var\s+share\)|AreaShareNow\(actionId,\s*\w+,\s*out\s+var\s+share\))'
+    r'(?:TryGetValue\(actionId,\s*out\s+var\s+share\)|(?:AreaShareNow|AnnouncedShareOf)\(actionId,\s*\w+,\s*out\s+var\s+share\))'
     r'.{0,80}?return\s+true;', re.DOTALL)
 AREA_HEAL_THRESHOLD = re.compile(r'Service\.Config\.HealthAreaSpell')
 # Since A301 the size rule is its own method, asked by the cast path and by the BossModReborn path alike;
@@ -872,6 +873,14 @@ def self_test():
     if not any('no longer falls back to mitigating' in p for p in check_area_worth(
             now_area.replace('return true;\n            }', 'return false;\n            }'))):
         raise AssertionError('an unrated action falling through under AreaShareNow went unnoticed')
+
+    sum_area = now_area.replace('AreaShareNow(actionId, caster, out var share)', 'AnnouncedShareOf(actionId, caster, out var share)')
+    if check_area_worth(sum_area):
+        raise AssertionError('the decision reading the share with the casts landing beside it was rejected: %s'
+                             % check_area_worth(sum_area))
+    if not any('no longer falls back to mitigating' in p for p in check_area_worth(
+            sum_area.replace('return true;\n            }', 'return false;\n            }'))):
+        raise AssertionError('an unrated action falling through under AnnouncedShareOf went unnoticed')
     if not any('no longer asks whether the cast is worth' in p for p in check_area_worth(
             now_area.replace('\n            && AreaCastIsWorthMitigating(act.RowId, h);', ';'))):
         raise AssertionError('an area cast decided without the measurement, caster passed, went unnoticed')

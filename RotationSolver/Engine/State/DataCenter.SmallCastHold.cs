@@ -42,9 +42,9 @@ internal static partial class DataCenter
 
 	/// <summary>
 	/// Whether the current BossModReborn raidwide is the landing of listed area casts that are still being cast
-	/// and that the size rule of <c>Skip mitigation for small area casts</c> leaves unmitigated, taken together (A301).
-	/// <paramref name="largest"/> gives what they take from the member they hit hardest and <paramref name="actionId"/>
-	/// the action with the largest share.
+	/// and that the size rule of <c>Skip mitigation for small area casts</c> leaves unmitigated, each with what lands beside it
+	/// (<see cref="AnnouncedShareOf"/>, A301). <paramref name="largest"/> gives the largest share and
+	/// <paramref name="actionId"/> its action.
 	/// </summary>
 	/// <remarks>
 	/// False whenever anything is unknown: no cast came with the prediction, one of them is not listed or not
@@ -62,7 +62,6 @@ internal static partial class DataCenter
 			return false;
 		}
 
-		var single = 0f;
 		var horizon = 0f;
 		foreach (var cast in casts)
 		{
@@ -81,7 +80,7 @@ internal static partial class DataCenter
 				continue;
 			}
 
-			if (!AreaShareNow(cast.ActionId, caster, out var share))
+			if (!AnnouncedShareOf(cast.ActionId, caster, out var share))
 			{
 				return false;
 			}
@@ -94,45 +93,14 @@ internal static partial class DataCenter
 			}
 
 			horizon = Math.Max(horizon, AreaHitHorizon(cast.ActionId, caster));
-			if (share > single)
+			if (share > largest)
 			{
-				single = share;
+				largest = share;
 				actionId = cast.ActionId;
 			}
 		}
 
-		largest = casts.Count == 1 ? single : Math.Max(single, LargestSumOnMember(casts));
 		return !AreaShareCallsForMitigation(largest, horizon);
-	}
-
-	// What the casts take together from the living party member they take most from, each counted where it reaches him.
-	private static float LargestSumOnMember(List<BmrRaidwideCast> casts)
-	{
-		var most = 0f;
-		var party = PartyMembers;
-		for (var i = 0; i < party.Count; i++)
-		{
-			var member = party[i];
-			if (member == null || member.IsDead)
-			{
-				continue;
-			}
-
-			var sum = 0f;
-			foreach (var cast in casts)
-			{
-				if (!GazeWatch.MissesWhoLooksAway(cast.ActionId) && Svc.Objects.SearchById(cast.CasterId) is IBattleChara caster
-					&& TryGetCastAction(caster, out var act) && AreaCastReaches(caster, act, member)
-					&& AreaShareNow(cast.ActionId, caster, out var share))
-				{
-					sum += share;
-				}
-			}
-
-			most = Math.Max(most, sum);
-		}
-
-		return most;
 	}
 
 	/// <summary>

@@ -789,7 +789,7 @@ internal static partial class DataCenter
 		}
 
 		// Unrated: behave exactly as before. A rating of 0 is a landing measured without damage (A366), a small cast.
-		if (!AreaShareNow(actionId, caster, out var share))
+		if (!AnnouncedShareOf(actionId, caster, out var share))
 		{
 			return true;
 		}
@@ -1047,7 +1047,7 @@ internal static partial class DataCenter
 			// recording.
 			if (!h.IsCastInterruptible || !Service.Config.MitigateBigAreaCastsEvenIfInterruptible
 				|| !OtherConfiguration.HostileCastingArea.Contains(h.CastActionId)
-				|| !AreaShareNow(h.CastActionId, h, out var share)
+				|| !AnnouncedShareOf(h.CastActionId, h, out var share)
 				|| share < LargeShieldShare
 				|| (Service.Config.SkipMitigationForSmallAreaCasts && GazeWatch.MissesWhoLooksAway(h.CastActionId)))
 			{
@@ -1203,12 +1203,151 @@ internal static partial class DataCenter
 	private static void RecordAnnouncedAreaShare(uint actionId, IBattleChara caster)
 	{
 		// A rating of 0 is a landing measured without damage (A366), and announces exactly that.
-		if (AreaShareNow(actionId, caster, out var share))
+		if (AnnouncedShareOf(actionId, caster, out var share))
 		{
-			_announcedAreaShare = share;
-			_announcedAreaShareTime = DateTime.Now;
-			_lastAnnouncedAreaAction = actionId;
+			AnnounceAreaShare(actionId, share);
 		}
+	}
+
+	// Of several casts read in one frame the largest figure stays: they reach different members, and the readers ask who
+	// falls.
+	private static void AnnounceAreaShare(uint actionId, float share)
+	{
+		if (_announcedAreaShareFrame == Frame && share < _announcedAreaShare)
+		{
+			return;
+		}
+
+		_announcedAreaShareFrame = Frame;
+		_announcedAreaShare = share;
+		_announcedAreaShareTime = DateTime.Now;
+		_lastAnnouncedAreaAction = actionId;
+	}
+
+	// The listed, measured casts on screen that count beside another landing with them, once a frame.
+	private static readonly List<(IBattleChara Caster, Action Action, float Share, float LandsIn)> _castsBeside = [];
+
+	private static long _castsBesideFrame = long.MinValue;
+
+	private static long _announcedAreaShareFrame = long.MinValue;
+
+	private static void ReadCastsBeside()
+	{
+		if (_castsBesideFrame == Frame)
+		{
+			return;
+		}
+
+		_castsBesideFrame = Frame;
+		_castsBeside.Clear();
+		var casters = AreaCasters;
+		for (var i = 0; casters != null && i < casters.Count; i++)
+		{
+			var h = casters[i];
+			if (h == null || !h.IsValid() || !h.IsCasting || !OtherConfiguration.HostileCastingArea.Contains(h.CastActionId)
+				|| GazeWatch.MissesWhoLooksAway(h.CastActionId) || !AreaShareNow(h.CastActionId, h, out var share) || share <= 0f
+				|| !TryGetCastAction(h, out var act))
+			{
+				continue;
+			}
+
+			// An interruptible cast counts from its last GCD on, as for the large ones: until then it may be stopped.
+			var left = h.TotalCastTime - h.CurrentCastTime;
+			if (left > 0f && (!h.IsCastInterruptible || left <= GCDTime(1)))
+			{
+				_castsBeside.Add((h, act, share, left));
+			}
+		}
+	}
+
+	/// <summary>
+	/// What a listed area cast announces: its own share (<see cref="AreaShareNow"/>) and, on the living member it reaches who
+	/// loses most, that of every other listed action landing on him within a GCD of it - no heal GCD fits between the two
+	/// (concept 13, "Verschiedene Aktionen, die zusammen landen, zählen zusammen"). An action counts once however many cast
+	/// it: its figure is already what all of them took together. False when the action itself has not been measured.
+	/// </summary>
+	private static bool AnnouncedShareOf(uint actionId, IBattleChara caster, out float share)
+	{
+		if (!AreaShareNow(actionId, caster, out share))
+		{
+			return false;
+		}
+
+		ReadCastsBeside();
+		if (_castsBeside.Count <= 1 || !TryGetCastAction(caster, out var act) || act.RowId != actionId)
+		{
+			return true;
+		}
+
+		var landsIn = caster.TotalCastTime - caster.CurrentCastTime;
+		var most = 0f;
+		var party = PartyMembers;
+		for (var i = 0; i < party.Count; i++)
+		{
+			if (party[i] is not { IsDead: false } member)
+			{
+				continue;
+			}
+
+			// The figures first: the shape is asked only where another action could add to what is known.
+			var beside = 0f;
+			for (var j = 0; j < _castsBeside.Count; j++)
+			{
+				var other = _castsBeside[j];
+				if (CountsBeside(other, actionId, landsIn) && AreaCastReaches(other.Caster, other.Action, member)
+					&& !CountedBefore(j, actionId, landsIn, member))
+				{
+					beside += other.Share;
+				}
+			}
+
+			if (beside > most && AreaCastReaches(caster, act, member))
+			{
+				most = beside;
+			}
+		}
+
+		if (most > 0f)
+		{
+			NoteCastsBeside(actionId, share, most);
+		}
+
+		share += most;
+		return true;
+	}
+
+	private static readonly Dictionary<uint, DateTime> _besideNoted = [];
+
+	// One trace line per cast; asked every frame, a note less than a GCD after the last is the same cast.
+	private static void NoteCastsBeside(uint actionId, float share, float beside)
+	{
+		var now = DateTime.Now;
+		if (!_besideNoted.TryGetValue(actionId, out var last) || (now - last).TotalSeconds > DefaultGCDTotal)
+		{
+			DefenseTrace.Line($"area hits together: {ActionName(actionId)} at {share:P0}, and {beside:P0} from other casts landing with it");
+		}
+
+		_besideNoted[actionId] = now;
+	}
+
+	private static bool CountsBeside((IBattleChara Caster, Action Action, float Share, float LandsIn) other, uint actionId, float landsIn)
+		=> other.Action.RowId != actionId && Math.Abs(other.LandsIn - landsIn) <= DefaultGCDTotal;
+
+	// Whether an earlier caster of the same action already counted for the member.
+	private static bool CountedBefore(int index, uint actionId, float landsIn, IBattleChara member)
+	{
+		var id = _castsBeside[index].Action.RowId;
+		for (var i = 0; i < index; i++)
+		{
+			var other = _castsBeside[i];
+			if (other.Action.RowId == id && CountsBeside(other, actionId, landsIn)
+				&& AreaCastReaches(other.Caster, other.Action, member))
+			{
+				return true;
+			}
+		}
+
+		return false;
 	}
 
 	/// <summary>

@@ -33,14 +33,6 @@ Wirkung im Kampf).
 
 ## Offene Arbeit
 
-### Flächenabwehr: zwei kleine Casts, die zusammen landen · N
-
-Die Größenregel des Cast-Wegs beurteilt jeden gelisteten Cast für sich. Zwei kleine, die im selben Augenblick dieselben
-Mitglieder treffen, bekommen keine Gruppenminderung, obwohl ihre Summe sie verlangt (Brodelnder Kampfgeist zweier Bosse:
-20 % und 21 %). Ort: `AreaCastIsWorthMitigating`. Nächster Schritt: an den Mitschnitten auszählen, wie oft es vorkommt und wie
-nah die Landungen liegen; dann Loop zur Summe je Mitglied. Konzept 08, „Eine Vorhersage, die mit einem kleinen Cast kam,
-öffnet die Flächenabwehr nicht“.
-
 ### Konzept 20, D3: „steht im Code“ lässt die Richtung der Prüfung offen
 
 Die Beschreibung von D3 („Jeder zitierte englische Text ab drei Wörtern steht im Code“) liest sich, als verlange D3

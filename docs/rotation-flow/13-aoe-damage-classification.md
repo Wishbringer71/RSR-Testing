@@ -1063,6 +1063,30 @@ weiterer Treffer desselben Wirkens und bleibt in der Serie.
   - Ausgeliefert, und nichts ändert sich – warum? Weil die Lage in seinen Inhalten bisher fehlt (null von 160 Serien), und
     weil ein schon aufgelaufener Wert bleibt (Bestand).
 
+**Verschiedene Aktionen, die zusammen landen, zählen zusammen** (A1398, `DataCenter.AnnouncedShareOf`). Die Serie gilt je
+Aktion; wirken zwei Gegner zugleich zwei verschiedene gelistete Aktionen, stehen zwei Werte in der Tabelle, und die Gruppe
+nimmt beide. Der angekündigte Anteil eines Casts ist deshalb für jedes lebende Mitglied, das er erreicht, sein Wert plus der
+Wert jeder anderen gelisteten, gemessenen Aktion, die dasselbe Mitglied erreicht und höchstens einen GCD davor oder danach
+landet; es gilt das Mitglied mit der größten Summe. Leser: Größenregel, große Fläche, Vorausheilung, „wen er tötet“, die
+Haltgründe und die Zurückhaltung bei kleinem Cast.
+- *Warum ein GCD:* So lange passt kein Heil-GCD zwischen die Treffer. Danach trifft der zweite eine wieder geheilte Gruppe.
+- *Jede Aktion einmal:* Wirken mehrere Gegner dieselbe Aktion, steht ihre Summe schon in der Tabelle („Eine Serie zählt als
+  ein Angriff“). Das gilt auch für den letzten Ausweg der Heiler, der je Mitglied summiert.
+- *Nicht mitgezählt:* ein Blick (er verfehlt, wer wegschaut) und ein unterbrechbarer Cast vor seinem letzten GCD.
+- *Gemessen* (30 Mitschnitte bis 22.12.2026, 1.218 Landungen gelisteter Casts auf mindestens zwei Mitglieder): 14-mal trafen
+  verschiedene Aktionen binnen 2,5 s dieselben Mitglieder. In drei Fällen blieb jede einzeln unter 25 %, zusammen waren es
+  35 bis 47 % (Aegis der Furie, Brodelnder Kampfgeist, Wirbellichtklinge). In den übrigen verlangte meist schon die stärkere
+  die Minderung, Vorausheilung und „wen er tötet“ rechneten aber mit ihr allein: Asche zu Asche 70 % und 0,36 s später
+  Schreie der Verdammten 52 %, zusammen mehr als die ganze Gesundheit; Superzyklon 13 % und 2,2 s später Windschlag 51 %.
+- *Verworfen:* Nullvariante – die Gruppe steht vor 47 % ohne Minderung und ohne Vorausheilung. Die Serie über verschiedene
+  Aktionen lernen – jede stünde dann auch allein mit der Summe in der Tabelle. Alle Casts auf dem Bildschirm summieren, gleich
+  wann sie landen – zwischen zwei weit entfernten Landungen heilt die Gruppe.
+- *Preis:* Weicht das Mitglied einem von beiden aus, fällt eine Minderung oder Heilung zu früh; die Fehlerrichtung ist sicher.
+- *Falsifikation:* „Kein Defekt“ widerlegen die drei Fälle. „Falsche Option“: Zu hoch wird die Summe nur, wo die Form beide
+  Male trifft und das Mitglied noch ausweicht; das gilt für jeden einzelnen Cast ebenso. „Ausgeliefert, und nichts ändert
+  sich“: Die Casts müssen zugleich auf dem Bildschirm stehen; in neun der 14 Fälle begannen sie im Abstand von höchstens
+  0,4 s; in den fünf mit Windschlag wirkte dieser seit 7,3 s, als Superzyklon begann, und landete als zweiter.
+
 **Gemindert ist eine Serie nur so weit, wie die Minderung bis zu ihrem letzten Treffer steht** (A460). Die Flächenserie
 lernt wie die Tankbuster-Serie (A454) ihre Dauer vom ersten bis zum letzten Treffer, als höchsten Wert je Aktion
 (`OtherConfiguration.AreaSeriesSpan`), und `DataCenter.AreaShareNow` zählt nur Minderung und Erhöhung der
@@ -2481,7 +2505,7 @@ Nicht-Tanks: A540):
 | `DataCenter.BmrRaidwideIsSmallListedCast` (gehaltener BossModReborn-Raidwide: Flächenabwehr und proaktive Erneuerung) | spart | nicht klein: nicht gehalten |
 | Rückhalt beim Tankbuster-Plan (`HoldDefenceForTankbuster`, „Spend only the mitigation a measured tankbuster needs") | spart | nichts neben dem Plan gehalten |
 | `TankbusterHelp.MeasuredHitCallsForNoHelp` (Hilfe für den Tank bleibt aus) | spart | Hilfe wie bei einem ungemessenen |
-| großer unterbrechbarer Cast, große Fläche (`AreaShareNow` gegen die Größe einer großen Barriere) | schützt | gilt |
+| großer unterbrechbarer Cast, große Fläche (`AnnouncedShareOf` gegen die Größe einer großen Barriere) | schützt | gilt |
 | angekündigter Anteil: Vorausheilung, Halt für den Treffer, wen er tötet (`AnnouncedAreaShare`) | schützt | gilt |
 | Tankbuster-Plan: Bündel, Unverwundbarkeit, „alles" (`TankbusterTable.PredictedShare`) | schützt | gilt |
 | Tankwechsel (`TankSwapWatch`), bekannter Tankbuster (`IsLearned`), Seriendauern | schützt | gilt |

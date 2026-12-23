@@ -322,7 +322,12 @@ internal static partial class DataCenter
 				return true;
 			}
 
-			total += share;
+			// The table's figure of an area action is what all who cast it took together (A349): it counts once.
+			if (!listed || !ReliedOnBefore(id))
+			{
+				total += share;
+			}
+
 			announcedCounted |= listed && id == announced;
 			_lastResortRelied.Add((id, landsIn));
 			castLandsIn = Math.Max(castLandsIn, landsIn);
@@ -421,6 +426,19 @@ internal static partial class DataCenter
 		}
 
 		return killed;
+	}
+
+	private static bool ReliedOnBefore(uint actionId)
+	{
+		foreach (var (action, _) in _lastResortRelied)
+		{
+			if (action == actionId)
+			{
+				return true;
+			}
+		}
+
+		return false;
 	}
 
 	private static bool AnnouncedHitDropsBelow(float threshold, bool unprotectedOnly, bool needsRoom, out string who)

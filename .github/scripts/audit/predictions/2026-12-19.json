@@ -440,6 +440,13 @@
   "match": "small-cast hold refuted: "
  },
  {
+  "id": "area-hits-together-noted",
+  "archive": "A1398",
+  "kind": "present",
+  "situation": "cast .+ #46466 .*cast .+ #46467 |cast .+ #46467 .*cast .+ #46466 ",
+  "match": "area hits together: .+ #4646[67] at "
+ },
+ {
   "id": "bell-follow-up-not-chosen",
   "archive": "A1207",
   "kind": "absent",

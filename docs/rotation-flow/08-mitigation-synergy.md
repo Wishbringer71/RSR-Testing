@@ -1127,11 +1127,10 @@ gelistete Casts mit 1 bis 23 %.
   eine Zurückhaltung schon widerlegt hat. Nach ihrem Ende
   kann hinter der Vorhersage ein späterer Treffer stehen; dann antwortet der Zweig auf sie. Jeder unbekannte Fall –
   kein Cast kam mit der Vorhersage, einer ist ungelistet oder ungemessen – öffnet.
-- *Mehrere Casts zusammen:* Kamen mehrere Casts mit der Vorhersage, zählt je Mitglied die Summe derer, die es erreichen;
-  gemessen wird am Mitglied mit der größten. Einzeln beurteilt, galten Scharlachflamme und Indigowelle mit Brodelnder
-  Kampfgeist je als klein; beide landeten im selben Augenblick mit 20 % und 21 % auf allen acht (Spur vom 22.12.2026), und
-  die Gruppe stand danach ohne Minderung bei 69 %. Preis: Beginnen zwei Casts zusammen, landen aber nacheinander, zählen
-  sie zu groß, und die Minderung fällt.
+- *Mehrere Casts zusammen:* Beurteilt wird, was der Cast mit den zugleich landenden dem Mitglied nimmt, das am meisten
+  abbekommt (`DataCenter.AnnouncedShareOf`, Konzept 13, „Verschiedene Aktionen, die zusammen landen, zählen zusammen“).
+  Einzeln beurteilt, galten Scharlachflamme und Indigowelle mit Brodelnder Kampfgeist je als klein; beide landeten im selben
+  Augenblick mit 20 % und 21 % auf allen acht (Spur vom 22.12.2026), und die Gruppe stand danach ohne Minderung bei 69 %.
 - `DefenseTrace.log` schreibt je Vorhersage „held: BossModReborn's raidwide in … s came with …, rated …“ und das Urteil darüber („Die
   Zurückhaltung muss sich selbst bewerten“).
 - *Grenzen:* Verdeckt die Vorhersage des kleinen Casts eine spätere große, die BossModReborn erst danach nennt,

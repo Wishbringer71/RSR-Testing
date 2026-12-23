@@ -41610,6 +41610,35 @@ Beginnen zwei Casts zusammen und landen nacheinander, zählen sie zu groß.
 *Vorhersage:* `small-cast-hold-not-refuted`: Nach „… held: BossModReborn's raidwide … came with …“ steht nie „small-cast hold
 refuted“; steht es doch, war die Zuordnung bei dieser Aktion falsch, und RSR hält dort nicht mehr.
 
+**Anlass:** TODO „Flächenabwehr: zwei kleine Casts, die zusammen landen“, gefunden mit A1397.
+
+**Befund:**
+- Jeder Leser des angekündigten Anteils – Größenregel, große Fläche, Vorausheilung, „wen er tötet“ – sah je Cast nur dessen
+  eigenen Wert. Wirken zwei Gegner zugleich verschiedene Aktionen, nahm die Gruppe beide.
+- Wirken mehrere dieselbe Aktion, steht ihre Summe schon in der Tabelle (A349). Der letzte Ausweg der Heiler zählte sie je
+  Wirkendem noch einmal, die Zurückhaltung aus A1397 ebenso (eigener Fehler, ein Commit alt).
+- Lasen zwei Casts in einem Bild, galt der zuletzt gelesene, auch wenn der andere größer war.
+
+**Messung:** 30 Mitschnitte bis 22.12.2026, 1.218 Landungen gelisteter Casts auf mindestens zwei Mitglieder. Ohne Trennung
+nach Aktion trafen 73 Gruppen von Landungen binnen 2,5 s dieselben Mitglieder; 14 davon enthielten verschiedene Aktionen. In
+drei blieb jede einzeln unter 25 %, zusammen 35 bis 47 %. Größte Summe: Asche zu Asche 70 % und Schreie der Verdammten 52 %.
+
+**Änderung:** `AnnouncedShareOf` zählt je lebendem Mitglied, das der Cast erreicht, die anderen gelisteten, gemessenen Aktionen
+dazu, die höchstens einen GCD entfernt auf ihm landen, jede Aktion einmal, ohne Blicke und ohne unterbrechbare Casts vor ihrem
+letzten GCD. Alle genannten Leser und `BmrRaidwideIsSmallListedCast` nutzen sie; der größte Wert eines Bildes gilt. Der letzte
+Ausweg zählt eine gelistete Aktion je Mitglied einmal.
+
+**Verworfen:** Nullvariante; die Summe unter jeder Aktion lernen (gälte auch, wenn sie allein kommt); alle Casts auf dem
+Bildschirm summieren (dazwischen heilt die Gruppe). Gründe in Konzept 13, „Verschiedene Aktionen, die zusammen landen, zählen
+zusammen“.
+
+**Preis:** Weicht das Mitglied einem von beiden aus, fällt eine Minderung oder Heilung zu früh.
+
+**Prüfgrad:** Compile, Prüfskripte, Auszählung der Mitschnitte. Im Spiel nicht beobachtet.
+
+*Vorhersage:* `area-hits-together-noted`: Wirken zwei Gegner Brodelnder Kampfgeist (#46466, #46467) zugleich, steht „area hits
+together: …“ in der Spur; fehlt die Zeile dort, greift die Regel nicht.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

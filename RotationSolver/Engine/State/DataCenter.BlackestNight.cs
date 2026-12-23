@@ -272,7 +272,7 @@ internal static partial class DataCenter
 				continue;
 			}
 
-			if (!AreaShareNow(h.CastActionId, h, out var share) || share < LargeShieldShare
+			if (!AnnouncedShareOf(h.CastActionId, h, out var share) || share < LargeShieldShare
 				|| (sparesGazes && GazeWatch.MissesWhoLooksAway(h.CastActionId)))
 			{
 				continue;
@@ -288,9 +288,7 @@ internal static partial class DataCenter
 			// path never passes through it. Without this the healing rule would be blind to
 			// exactly the casts this property exists to catch: the defence would open and
 			// the heal would not - and the standing order is healing before mitigation.
-			_announcedAreaShare = share;
-			_announcedAreaShareTime = DateTime.Now;
-			_lastAnnouncedAreaAction = h.CastActionId;
+			AnnounceAreaShare(h.CastActionId, share);
 
 			return true;
 		}
