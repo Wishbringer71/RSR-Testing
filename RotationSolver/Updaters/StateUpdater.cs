@@ -722,7 +722,7 @@ internal static partial class StateUpdater
 	// restorable: counted for the area heal, with the deficit healing can close on him (concept 07, A544); a single heal
 	// counts his true deficit.
 	private static bool ShouldHealSingle(IBattleChara target, float healSingle, float healSingleHot, bool instant,
-		bool restorable = false, bool leaveToHot = true)
+		bool restorable = false, bool leaveToHot = true, float without = 0f)
 	{
 		if (target == null)
 		{
@@ -755,6 +755,11 @@ internal static partial class StateUpdater
 		if (actual == 0)
 		{
 			return false;
+		}
+
+		if (without > 0f)
+		{
+			h *= Math.Max(0f, actual - without) / actual;
 		}
 
 		// Living Dead is waiting for its bearer to die, and a heal above zero takes that away - not

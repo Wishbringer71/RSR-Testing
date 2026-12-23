@@ -12,7 +12,18 @@ internal static partial class CancelCastUpdater
 	// The single-target heal being cast: whether its target needed it, the target's HP and the time when it began, and
 	// whether the trace has named it.
 	private static (uint Action, ulong Target, float Elapsed, bool NeededAtStart, uint HpAtStart, DateTime Start, bool Traced,
-		bool Kept) _singleHealCast;
+		bool Kept, uint FromOthersAtStart) _singleHealCast;
+
+	// Whether the target would still need the heal without what others brought it since the cast began - at most its whole
+	// rise, as a heal beyond the maximum raises nothing (concept 07, "Einen Heilzauber abbrechen, den andere überflüssig
+	// gemacht haben", A1318). A rise natural regeneration carries over the threshold alone is no reason to stop: the target
+	// would stand just above it, without the heal.
+	private static bool OthersMadeItNeedless(IBattleChara target)
+	{
+		var landed = HealFromOthers.LandedTotal(target.GameObjectId) - _singleHealCast.FromOthersAtStart;
+		var rise = target.CurrentHp - _singleHealCast.HpAtStart;
+		return target.MaxHp > 0 && StateUpdater.NeedsSingleHealSpell(target, Math.Min(landed, rise) / (float)target.MaxHp);
+	}
 
 	private static (uint Action, DateTime At) _cancelTraced = (0, DateTime.MinValue);
 

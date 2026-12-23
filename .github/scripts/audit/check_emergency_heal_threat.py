@@ -236,7 +236,7 @@ HOT_AREA_NOTE = re.compile(r'if\s*\(\s*Below\(member,\s*threshold,\s*instant\)\s
 HOT_DECIDE = re.compile(r'bool\s+Decide\s*\(')
 HOT_NOTE = re.compile(r'void\s+NoteLeftAlone\s*\(')
 # The cast stop names the single heal threshold in its text: a member left alone still counts there.
-HOT_CAST_STOP = re.compile(r'NeedsSingleHealSpell\([^)]*\)\s*\{[^}]*leaveToHot:\s*false\)')
+HOT_CAST_STOP = re.compile(r'NeedsSingleHealSpell\([^)]*\)\s*\{[^}]*leaveToHot:\s*false\s*[,)]')
 HOT_DECL = re.compile(r'bool\s+HotOutOfDanger\s*\{\s*get;\s*set;\s*\}\s*=\s*(\w+)')
 # The target choice with the need filter agrees with the flag, except in the filler heal (its own threshold, concept 07).
 HOT_TARGETS = (
@@ -1241,7 +1241,7 @@ def self_test():
         internal static bool NeedsSingleHealSpell(IBattleChara member)
         {
             return ShouldHealSingle(member, Service.Config.HealthSingleSpell,
-                Service.Config.HealthSingleSpellHot, false, leaveToHot: false);
+                Service.Config.HealthSingleSpellHot, false, leaveToHot: false, without: without);
         }
             if (Below(member, threshold, instant) && !HotCarry.CarriesOutOfDanger(member))
             if (Below(member, threshold, instant))

@@ -96,12 +96,6 @@ Abklingzeit). Ort: `ChooseLastResort` mit `CheaperHealCover`, Gelehrter. Nächst
 (Weise Voraussicht als die günstigere, wenn Raffinesse sonst verfiele), dann Code. Konzept 07, „Die günstigere
 Sofortheilung je Heiler“.
 
-### Heilabbruch: fremde Heilung, die den Übertritt nicht bewirkt · N
-
-Mit einem fremden HoT auf dem Ziel bricht ein Einzelheilzauber auch ab, wenn die Regeneration das Ziel über die Schwelle
-hebt; es steht dann knapp darüber ohne das Polster der Heilung, gegen den Text der Option. Ort:
-`CancelCastUpdater.ShouldStopHealing`. Nächster Schritt: Bedingung „ohne die fremde Heilung noch Bedarf“, dann Code. Konzept 07, „Einen Heilzauber abbrechen, den andere überflüssig gemacht haben“.
-
 ### Rückhaltung der Gegner-Debuffs: Deckung des anderen Tanks und der Schadensausteiler nicht gelesen · N
 
 Trägt der andere Tank beim Tankbuster seine große Minderung, Schutzwall oder eine Unverwundbarkeit, oder ein

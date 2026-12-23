@@ -71,6 +71,9 @@ lowers the healing you receive; the first area heal measures it, the next ones c
 **Heals no longer go to a member on whom nothing arrives.** Under a debuff that nullifies healing the member stayed the
 lowest of the party and took heal after heal while someone else went without. RSR reads such debuffs from their text and
 measures the rest: when less than natural regeneration arrives, the next heal goes to someone it helps.
+**"Stop single-target GCD heals once the target is above the threshold (Experimental)" stops only for the healing of
+others.** With another healer's regen on the target it also stopped when natural regeneration lifted the target just over
+the threshold. The cast now ends only when the target would still need it without what others healed.
 
 ## White Mage
 

@@ -1867,7 +1867,7 @@ aus; `CancelCastUpdater.ShouldStopHealing`, A332, A545). Der Text der Option nen
 the target above the healing threshold while you're casting, the cast is interrupted so you don't waste MP." Gelesen
 nach seinem Zweck – kein Mana für Heilung, die ein anderer überflüssig gemacht hat – zählt jede Heilung außer der des
 Spielers, seiner Objekte und der Gegner. Ein
-Einzelheilzauber (`GCDSingleHeal`) bricht im Kampf ab, wenn alle vier Bedingungen gelten. Dazu zählen auch Vitakupo
+Einzelheilzauber (`GCDSingleHeal`) bricht im Kampf ab, wenn alle fünf Bedingungen gelten. Dazu zählen auch Vitakupo
 (Action 18303) des Blaumagiers und Occult Cure II (49067, 49093) der Phantomjobs, beide 1,5 s Wirkzeit und mit Mana,
 und Lost Cure (20726, 2 s Wirkzeit) aus Bozja (A1296): Der Text der Option nennt keinen Job, und wer sie einschaltet, erwartet sie bei jedem Einzelheilzauber.
 - Das Ziel brauchte die Heilung, als der Zauber begann – dieselbe Entscheidung wie die Heilflagge
@@ -1880,6 +1880,9 @@ und Lost Cure (20726, 2 s Wirkzeit) aus Bozja (A1296): Der Text der Option nennt
   7, 16) und die natürliche Regeneration.
 - Seine Gesundheit liegt über dem Stand bei Beginn.
 - Es braucht die Heilung jetzt nicht mehr.
+- Ohne die fremde Heilung bräuchte es sie noch (A1318): Dieselbe Entscheidung fällt mit der Gesundheit abzüglich dessen,
+  was seit Beginn von anderen gelandet ist, höchstens des gesamten Anstiegs. Erst damit hebt, wie der Text sagt, die
+  Heilung des anderen das Ziel über die Schwelle.
 
 Drei Ausnahmen gelten. Die Füllheilung bricht nicht ab (`HealingWhileDoingNothing`,
 „Die Füllheilung: heilen, wenn nichts anderes zu tun ist“). Ein Befehl des Spielers für genau diesen Zauber bricht nicht
@@ -1924,15 +1927,12 @@ Abbruch führte das Spiel aber nur einmal aus.
   Regeneration oder ein eigener Regen-Tick ein Ziel knapp unter der Schwelle darüber, läuft der Zauber weiter und heilt
   noch voll. Bräche er ab, begänne er erst eine Wirkzeit später neu. Die Spur nennt nur
   Abbrüche, die das Spiel ausführt, mit ihrem Preis.
+  Hebt die Regeneration ein Ziel über die Schwelle, während ein HoT eines anderen auf ihm tickt, entscheidet, ob es ohne
+  dessen Tick noch darunter läge: Trägt die fremde Heilung den Übertritt, allein oder erst zusammen mit der Regeneration,
+  bricht der Zauber ab; reichte die Regeneration allein, läuft er weiter, und das Ziel bekommt sein Polster.
 - *Schlechter:* Hebt Eos oder Selene das Ziel über die Schwelle, läuft der Zauber weiter, mit Überheilung und MP
-  wie ohne die Option. Ein gesammelter Tick aus eigenem und fremdem HoT zählt ganz als fremd. Die Bedingungen verlangen
-  nicht, dass die fremde Heilung den Übertritt bewirkt: Landet ein Tick des HoTs eines anderen Heilers und hebt danach
-  die Regeneration das Ziel über die Schwelle, bricht der Zauber ab; trägt das Ziel einen fremden HoT, bricht jeder
-  Übertritt ab, auch der durch die Regeneration. Das Ziel steht dann knapp über der Schwelle ohne das Polster der
-  Heilung, gegen den Text der Option. *Offen, mit Preis* (TODO, „Heilabbruch: fremde Heilung, die den Übertritt nicht
-  bewirkt“): Konstruktion: Abbruch nur, wenn das Ziel ohne die seit Beginn gelandete fremde Heilung noch Bedarf hätte;
-  Preis: Ein Zauber, den fremde Heilung und Regeneration erst gemeinsam überflüssig machen, läuft weiter, mit MP wie
-  ohne die Option.
+  wie ohne die Option. Ein gesammelter Tick aus eigenem und fremdem HoT zählt ganz als fremd; trägt der eigene Anteil
+  den Übertritt, bricht der Zauber ab, und das Ziel steht knapp über der Schwelle ohne das Polster.
 - *Was die Option selbst kostet, bleibt:* Ein abgebrochener Zauber fehlt dem Ziel als Polster. Kommt ein Treffer ohne
   Vorwarnung, steht es um die Heilmenge tiefer, als wenn der Zauber gelandet wäre. Deshalb bleibt sie ab Werk aus (Grund:
   Sicherheit vor Schaden, CLAUDE.md, „Spielweise“).

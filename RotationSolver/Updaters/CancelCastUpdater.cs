@@ -127,7 +127,7 @@ internal static partial class CancelCastUpdater
 			|| player.CurrentCastTime < _singleHealCast.Elapsed)
 		{
 			_singleHealCast = (player.CastActionId, castTarget.GameObjectId, player.CurrentCastTime, needed, castTarget.CurrentHp,
-				DateTime.Now.AddSeconds(-player.CurrentCastTime), false, false);
+				DateTime.Now.AddSeconds(-player.CurrentCastTime), false, false, HealFromOthers.LandedTotal(castTarget.GameObjectId));
 			return false;
 		}
 
@@ -147,14 +147,15 @@ internal static partial class CancelCastUpdater
 			return false;
 		}
 
+		// The healing of others has to be what ends his need: he would still have it without them (A1318).
 		HealFromOthers.Follow(castTarget);
-		if (!HealFromOthers.LandedSince(castTarget.GameObjectId, _singleHealCast.Start))
+		if (!HealFromOthers.LandedSince(castTarget.GameObjectId, _singleHealCast.Start) || !OthersMadeItNeedless(castTarget))
 		{
 			if (!_singleHealCast.Kept)
 			{
 				_singleHealCast.Kept = true;
 				DefenseTrace.Line($"heal kept: {castTarget.Name.TextValue} rose from {_singleHealCast.HpAtStart} to "
-					+ $"{castTarget.CurrentHp} HP during the cast, above the single heal threshold, with no healing by others");
+					+ $"{castTarget.CurrentHp} HP during the cast, above the single heal threshold, not by the healing of others");
 			}
 
 			return false;

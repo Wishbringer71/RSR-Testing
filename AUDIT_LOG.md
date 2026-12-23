@@ -40722,6 +40722,21 @@ in keiner Sprache eingepflegt.
 - *Vorhersage:* In Windurst steht in `DefenseTrace.log` höchstens einmal je Sitzung „heal reduction: status #2852 … less than
   natural regeneration“, und danach geht keine Einzelheilung auf dessen Träger.
 
+### A1318 · Heilabbruch nur, wenn die fremde Heilung das Ziel über die Schwelle hebt (23.12.2026)
+
+- *Anlass:* TODO-Defekt. Trug das Ziel eine Heilung über Zeit eines anderen, brach „Stop single-target GCD heals once the
+  target is above the threshold (Experimental)“ auch ab, wenn die natürliche Regeneration es über die Schwelle hob; es
+  stand knapp darüber ohne das Polster der Heilung, gegen den Text der Option.
+- *Behebung:* Abbruch nur, wenn das Ziel ohne die seit Beginn gelandete Heilung anderer noch Bedarf hätte
+  (`CancelCastUpdater.OthersMadeItNeedless`); gezählt werden die Mengen der Aktionen und der Ticks, höchstens der ganze
+  Anstieg.
+- *Berichtigt:* Der im Konzept genannte Preis der Konstruktion („was fremde Heilung und Regeneration erst gemeinsam
+  bewirken, läuft weiter“) stimmte nicht: Ohne die fremde Heilung läge das Ziel dann noch darunter, also bricht er ab.
+- *Rest:* Ein Tick, in dem eigene und fremde Heilung über Zeit stecken, zählt ganz als fremd; das Spiel meldet nur die
+  Summe.
+- *Umfang:* nur mit der Option, ab Werk aus.
+- *Prüfgrad:* Wirkkette am Code, Compile, Prüfskripte; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

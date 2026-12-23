@@ -25,7 +25,7 @@ internal static class HealFromOthers
 	private readonly record struct Held(uint Expected, uint Lowest);
 
 	private static readonly Dictionary<ulong, Held> _held = [];
-	private static readonly Dictionary<ulong, DateTime> _landed = [];
+	private static readonly Dictionary<ulong, (DateTime At, uint Total)> _landed = [];
 
 	/// <summary>
 	/// An action of another reported <paramref name="amount"/> of healing on <paramref name="member"/>. Effect handler,
@@ -59,7 +59,7 @@ internal static class HealFromOthers
 	/// <paramref name="statusId"/> 0, a ground effect's with its status. It lands now, as another's while he carries such a
 	/// heal that is not the player's.
 	/// </summary>
-	internal static void RecordTick(uint entityId, uint statusId)
+	internal static void RecordTick(uint entityId, uint statusId, uint amount)
 	{
 		var playerId = Player.Object?.GameObjectId ?? 0;
 		if (playerId == 0)
@@ -76,7 +76,7 @@ internal static class HealFromOthers
 
 			if (CarriesHealOverTimeOfOthers(member, statusId, playerId))
 			{
-				_landed[member.GameObjectId] = DateTime.Now;
+				Land(member.GameObjectId, amount);
 			}
 
 			return;
@@ -127,7 +127,7 @@ internal static class HealFromOthers
 		if (HealPrediction.HasLanded(hp, member.MaxHp, ref lowest, held.Expected))
 		{
 			_ = _held.Remove(member.GameObjectId);
-			_landed[member.GameObjectId] = DateTime.Now;
+			Land(member.GameObjectId, held.Expected);
 		}
 		else if (lowest != held.Lowest)
 		{
@@ -138,7 +138,18 @@ internal static class HealFromOthers
 	/// <summary>Whether healing by another landed on the member <paramref name="id"/> at or after <paramref name="since"/>.</summary>
 	internal static bool LandedSince(ulong id, DateTime since)
 	{
-		return _landed.TryGetValue(id, out var at) && at >= since;
+		return _landed.TryGetValue(id, out var landed) && landed.At >= since;
+	}
+
+	/// <summary>
+	/// HP healing by another has landed on the member <paramref name="id"/> in this fight: the difference of two readings is
+	/// what landed between them, before the maximum caps it.
+	/// </summary>
+	internal static uint LandedTotal(ulong id) => _landed.TryGetValue(id, out var landed) ? landed.Total : 0u;
+
+	private static void Land(ulong id, uint amount)
+	{
+		_landed[id] = (DateTime.Now, LandedTotal(id) + amount);
 	}
 
 	/// <summary>Forgets every held and landed heal: at the end of a fight and on a change of area.</summary>

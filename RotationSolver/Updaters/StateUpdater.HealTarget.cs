@@ -36,12 +36,14 @@ internal static partial class StateUpdater
 	/// Whether <paramref name="member"/> calls for a single-target heal spell, by the decision that sets
 	/// <see cref="AutoStatus.HealSingleSpell"/> for him - for a reader that weighs one cast against its target.
 	/// </summary>
-	internal static bool NeedsSingleHealSpell(IBattleChara member)
+	/// <param name="member">The member asked about.</param>
+	/// <param name="without">A share of his maximum HP to leave out of his health.</param>
+	internal static bool NeedsSingleHealSpell(IBattleChara member, float without = 0f)
 	{
 		// The cast stop reads it, and its text names the threshold: the heal over time left alone does not count there
 		// (concept 07, "Ohne Gefahr trägt der HoT", A1041).
 		return ShouldHealSingle(member, Service.Config.HealthSingleSpell,
-			Service.Config.HealthSingleSpellHot, false, leaveToHot: false);
+			Service.Config.HealthSingleSpellHot, false, leaveToHot: false, without: without);
 	}
 
 	// Whether some member below the area threshold is not left to his heal over time: the area heal is for him. Asked once

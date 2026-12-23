@@ -104,7 +104,7 @@ public static partial class Watcher
 			else if (category == HotTickCategory)
 			{
 				DotOnParty.RecordHotTick(entityId, p1, p2);
-				HealFromOthers.RecordTick(entityId, p1);
+				HealFromOthers.RecordTick(entityId, p1, p2);
 			}
 			else if (category == CancelAbilityCategory && entityId == Player.Object?.EntityId)
 			{
