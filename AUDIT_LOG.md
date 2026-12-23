@@ -40348,6 +40348,10 @@ Schaden einstecken muss. Konzept 21, K8, *Stärkung nur, wo sie wirkt* (Z63); Ko
 - Konzept 03, „Jede Rotation ihre eigenen Werte“; 07, „Einen Heilzauber abbrechen, den andere überflüssig gemacht haben“.
 - *Prüfgrad:* Compile, Prüfskripte; Versionsgeschichte der Klassennamen; im Spiel nicht beobachtet.
 
+*Nachlieferung:* Der erste Commit (99476fe01) enthielt nur die Suche nach den früheren Schlüsseln, nicht die zwei
+Dateien, die sie beim Lesen einer Einstellung aufrufen (`RotationConfigBase.cs`, `RotationConfigBase.Universal.cs`):
+Das Commit-Skript ließ deren Ordner aus, weil dort eine unfertige Änderung lag, und nichts verglich den Commit mit dem
+gebauten Arbeitsbaum. Bis zum Folgecommit wirkte die Behebung nicht.
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

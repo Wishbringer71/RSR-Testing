@@ -68,10 +68,11 @@ internal abstract partial class RotationConfigBase : IRotationConfig
 					}
 				}
 
-				return DefaultValue;
+				return Updaters.RotationUpdater.FormerlyNamed(Service.Config.DutyRotationConfigurations, _dutyRotation.GetType(), false, Name)
+					?? DefaultValue;
 			}
 
-			return Service.Config.StoredRotationConfiguration(OwnChoiceKey(), Name) ?? DefaultValue;
+			return Service.Config.StoredRotationConfiguration(OwnChoiceKey(), Name) ?? FormerValue() ?? DefaultValue;
 		}
 		set
 		{

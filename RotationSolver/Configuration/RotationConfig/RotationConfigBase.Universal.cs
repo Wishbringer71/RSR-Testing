@@ -15,8 +15,7 @@ internal abstract partial class RotationConfigBase
 	{
 		var rotation = _rotation!;
 		var type = rotation.GetType();
-		var combatType = rotation.GetAttributes()?.Type ?? CombatType.PvE;
-		var pvp = combatType == CombatType.PvP || (combatType != CombatType.PvE && DataCenter.IsPvP);
+		var pvp = RunsInPvP(rotation);
 		var choice = (pvp ? Service.Config.PvPRotationChoice : Service.Config.RotationChoice) ?? string.Empty;
 		if (RotationUpdater.MatchesRotationName(type, choice))
 		{
@@ -29,6 +28,20 @@ internal abstract partial class RotationConfigBase
 		}
 
 		return type.FullName ?? type.Name;
+	}
+
+	private static bool RunsInPvP(ICustomRotation rotation)
+	{
+		var combatType = rotation.GetAttributes()?.Type ?? CombatType.PvE;
+		return combatType == CombatType.PvP || (combatType != CombatType.PvE && DataCenter.IsPvP);
+	}
+
+	/// <summary>The value under a name this rotation was stored by before; the empty choice is that of the fallback.</summary>
+	private string? FormerValue()
+	{
+		var rotation = _rotation!;
+		return Service.Config.FormerRotationConfiguration(rotation.GetType(),
+			RotationUpdater.IsFallback(rotation, RunsInPvP(rotation) ? CombatType.PvP : CombatType.PvE), Name);
 	}
 
 	private static readonly HashSet<string> _unusableReported = [];
