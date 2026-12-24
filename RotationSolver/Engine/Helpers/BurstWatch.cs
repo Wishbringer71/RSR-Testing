@@ -213,6 +213,7 @@ internal static class BurstWatch
 				// A960: the damaging leaps count as well (Stardiver stood unasked in 9 of 11 windows, unseen here).
 				|| action.Setting.SpecialType is not (SpecialActionType.None or SpecialActionType.MeleeRangedAttack
 					or SpecialActionType.HostileMovingAttack)
+				|| ActionTooltip.OnlyInvestigates(action.ID)
 				|| _byId.ContainsKey(action.ID))
 			{
 				continue;

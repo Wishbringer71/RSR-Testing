@@ -4798,10 +4798,12 @@ liegt.
   ein Heil-oGCD bereit, während ein GCD heilt, kostet das einen Schadens-GCD. Ohne die Jobkategorie nannte die Zeile
   beim Weißmagier Rollenaktionen anderer Rollen als „not asked" (Interject, Peloton; Upload vom 15.11.2026 nachmittags,
   A828), denn die Rotation führt die Rollenaktionen aller Rollen. Ausgenommen sind Abwehr (`DefensiveValues`), reine
-  Bewegung ohne Schaden und alles außerhalb des Kampfes oder ohne Gegner in Reichweite. Reine Hilfsaktionen eines Jobs
-  ohne Schaden (Analysieren (Gauge) beim Beastmaster) erscheinen mit „not asked“: Im Aktionsblatt trennt kein Feld sie
-  von Fähigkeiten mit Wirkung (A937). Preis: eine Angabe ohne Wirkung im Kampf in jeder Zeile des Beastmasters (TODO,
-  „BurstWatch führt reine Hilfsaktionen des Jobs“).
+  Bewegung ohne Schaden und alles außerhalb des Kampfes oder ohne Gegner in Reichweite. Ausgenommen ist auch
+  eine Aktion, die nur Auskunft gibt (`ActionTooltip.OnlyInvestigates`, A1523): Analysieren (Gauge) des Beastmasters nennt
+  die Aussicht, einen Gegner zu fangen, und tut im Kampf nichts. Ein Feld des Aktionsblatts trennt es nicht, sein
+  Wirktext schon: Er beginnt als einziger unter 3.406 Aktionen mit „Investigates“ (xivapi, Lesung vom Dezember 2026).
+  *Verworfen:* jede Aktion ohne Potenz, Dauer und Statusangabe auszunehmen – das träfe auch Transpose, Continuation und
+  Serpent's Tail.
 - *Nur solange RSR spielt:* Spielt er selbst, ruht die Zählung (`DataCenter.IsActivated`). Ein Cooldown, den er
   liegen lässt, ist nicht der Rotation anzulasten, und die Zeile nennte ihn sonst als ihren.
 - *Wann gezählt wird:* solange eine Ladung bereit ist und die Aktion nicht kommt. Eine Zeile entsteht nur, wenn die Zeit

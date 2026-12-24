@@ -76,6 +76,9 @@ internal static partial class ActionTooltip
 	// "Afflicts nearby enemies with ...", "to all enemies in a straight line before and behind you" (concept 25, A1496).
 	private static readonly Regex StrikesEnemiesUnaimed = new(@"\bon nearby enemies|Afflicts nearby enemies|to all enemies in a straight line", RegexOptions.Compiled);
 
+	// The Beastmaster's Gauge, the one text of the sheet that begins so (concept 03, A1523).
+	private static readonly Regex Investigates = new(@"^Investigates\b", RegexOptions.Compiled);
+
 	/// <summary>
 	/// The evaluated effect text of <paramref name="actionId"/>, empty when the sheet has no row for it or the
 	/// evaluation fails.
@@ -228,6 +231,12 @@ internal static partial class ActionTooltip
 	/// wordings only PvP has (concept 25, "PvP: Limit Break", A1496). Read as <see cref="DamagesEnemiesAround"/>.
 	/// </summary>
 	internal static bool StrikesEnemiesWithoutTarget(uint actionId) => TextMatches(actionId, StrikesEnemiesUnaimed);
+
+	/// <summary>
+	/// Whether <paramref name="actionId"/> only tells something about its target and does nothing in a fight (concept 03,
+	/// "Bereit, aber nicht genutzt", A1523). Read as <see cref="DamagesEnemiesAround"/>.
+	/// </summary>
+	internal static bool OnlyInvestigates(uint actionId) => TextMatches(actionId, Investigates);
 
 	private static bool TextMatches(uint actionId, Regex wording)
 	{

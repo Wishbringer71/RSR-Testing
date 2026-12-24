@@ -664,6 +664,13 @@
   "match": "area heal: status [0-9]+ begins to tick, ([1-9][0-9]*[.,][0-9]|0[.,][1-9]) s left, [0-9]+ HP$"
  },
  {
+  "id": "burstwatch-no-gauge",
+  "archive": "A1523",
+  "kind": "absent",
+  "situation": "ready but unused over the fight",
+  "match": "(Analysieren|Gauge) [0-9]"
+ },
+ {
   "id": "bell-follow-up-not-chosen",
   "archive": "A1207",
   "kind": "absent",

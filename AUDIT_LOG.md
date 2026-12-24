@@ -43066,6 +43066,15 @@ Konzept 03 den Anfang des Punkts „Wann“ entfernt (mein Bearbeitungsskript er
 *Preis:* unverändert bis zu eine Minderung zu viel in diesen 2 %.
 *Prüfgrad:* Messung und Compile; kein geändertes Verhalten im Kampf.
 
+### A1523 · Spur „ready but unused“: Analysieren des Beastmasters ausgenommen (24.12.2026)
+
+*Befund:* Die Zeile nannte in jedem Kampf des Beastmasters „Analysieren“ (Gauge) als bereit und nicht gefragt, obwohl die Aktion nur die Fangaussicht nennt. Ein Feld des Aktionsblatts trennt sie nicht von Capture.
+*Behoben:* Der englische Wirktext trennt: Er beginnt als einziger unter 3.406 Aktionen mit „Investigates“ (`ActionTooltip.OnlyInvestigates`).
+*Verworfen:* jede Aktion ohne Potenz, Dauer und Statusangabe auszunehmen (träfe Transpose, Continuation, Serpent's Tail).
+*Preis:* keiner im Kampf; ein Regelausdruck je Aktion beim Wechsel der Rotation.
+*Vorhersage:* `burstwatch-no-gauge`: Keine solche Zeile nennt „Analysieren“.
+*Prüfgrad:* Wirktexte aller Aktionen durchsucht, Compile; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

@@ -134,15 +134,6 @@ Die Member in `fork_placement.json`, vor allem statische Felder mit Startwert un
 Konflikt bringen. *Auflösung:* Ein Member zieht beim nächsten Eingriff in ihn in die Teildatei seiner Klasse
 (`code.md`, „Struktur und Kosten"); neue lässt `check_fork_placement.py` nicht zu. *Konzept:* 24.
 
-### BurstWatch führt reine Hilfsaktionen des Jobs · N
-„ready but unused over the fight" nennt „Analysieren" (Beastmaster, `Gauge`) mit „(not asked)": eine Aktion des Jobs
-ohne Schaden, die keine Rotation fragt; die Ausnahmen gelten nur Aktionen aller Klassen, GCDs, Abwehr und Bewegung
-(A855, A864). *Kosten:* eine Angabe ohne Wirkung im Kampf in jeder Zeile des Beastmasters. *Auflösung:* ein
-Merkmal aus den Blättern, das Hilfsaktionen von Fähigkeiten mit Wirkung trennt, ohne echte Abklingzeiten wie Buffs
-auszuschließen; im Aktionsblatt trennt kein Feld Gauge von Capture (A937). Die Vorhersage
-`burstwatch-no-all-class-actions` (A1024) prüft nur Aktionen aller Klassen und lässt „Analysieren" deshalb aus.
-*Konzept:* 03, „Bereit, aber nicht genutzt".
-
 ### Plugin-Identität ist die des Upstreams · N
 `manifest.json` unverändert (`InternalName`, URLs). Ein eigener interner Name verlegt den Ordner mit Einstellungen und
 gelernten Tabellen, ein eigener angezeigter Name nimmt BossModReborn die Verbindung (es erkennt RSR an „Rotation Solver
