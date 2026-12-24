@@ -29,7 +29,8 @@ internal static class DotOnParty
 	private readonly record struct Seen(DateTime Since, DateTime Last, bool StatesNoEnd, uint Area, bool Late);
 
 	/// <summary>How one member's damage ahead was weighed, for the trace of a decision.</summary>
-	internal readonly record struct Weighed(float Tick, bool Measured, int Ticks, float Window, uint HotTick, float HotTicks, float Low);
+	internal readonly record struct Weighed(float Tick, bool Measured, int Ticks, float Window, uint HotTick, float HotTicks, float Low,
+		float Announced);
 
 	private static readonly Dictionary<uint, Tick> _dot = [];
 	private static readonly Dictionary<(uint Member, uint Status), Tick> _hot = [];
@@ -40,6 +41,7 @@ internal static class DotOnParty
 	private static readonly Dictionary<uint, Weighed> _weighed = [];
 	private static readonly List<Instance> _gone = [];
 	private static readonly List<(float Left, float Strength)> _parts = [];
+	private static readonly List<(float LandsIn, float Share)> _hits = [];
 	private static bool _unsaved;
 
 	/// <summary>Whether any party member carries an enemy damage over time.</summary>
@@ -83,10 +85,84 @@ internal static class DotOnParty
 	/// </summary>
 	internal static void RecordHotTick(uint entityId, uint statusId, uint amount)
 	{
-		if (_party.Contains(entityId))
+		if (!_party.Contains(entityId))
 		{
-			_hot[(entityId, statusId)] = new Tick(DateTime.Now, amount);
+			return;
 		}
+
+		var now = DateTime.Now;
+		if (StatusHelper.IsHealingArea((StatusID)statusId) && !HealsAnyone(statusId, now))
+		{
+			DefenseTrace.Line($"area heal: status {statusId} begins to tick, {LongestCarried(statusId):F1} s left, {amount} HP");
+		}
+
+		_hot[(entityId, statusId)] = new Tick(now, amount);
+	}
+
+	/// <summary>
+	/// How long the healing area ticking on the member <paramref name="entityId"/> still runs, by the status on the one who
+	/// laid it; 0 when none ticks on him. Concept 07, "Ein laufender HoT senkt die Heilschwellen" (A1521).
+	/// </summary>
+	internal static float HealingAreaLeft(uint entityId)
+	{
+		var now = DateTime.Now;
+		var longest = 0f;
+		foreach (var (key, tick) in _hot)
+		{
+			if (key.Member == entityId && StillTicks(tick, now) && StatusHelper.IsHealingArea((StatusID)key.Status))
+			{
+				longest = Math.Max(longest, LongestCarried(key.Status));
+			}
+		}
+
+		return longest;
+	}
+
+	/// <summary>
+	/// Whether the healing area <paramref name="statusId"/> heals others and not <paramref name="entityId"/>, who carries its
+	/// status as the one who laid it. Before its first tick on anyone it is taken to reach him.
+	/// </summary>
+	internal static bool StandsOutside(uint entityId, uint statusId)
+	{
+		var now = DateTime.Now;
+		return HealsAnyone(statusId, now) && !(_hot.TryGetValue((entityId, statusId), out var own) && StillTicks(own, now));
+	}
+
+	private static bool HealsAnyone(uint statusId, DateTime now)
+	{
+		foreach (var (key, tick) in _hot)
+		{
+			if (key.Status == statusId && StillTicks(tick, now))
+			{
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	// Halfway between the next tick being due and the one after it: measured, the next comes after 3.0 s and one left out
+	// shows as 6.
+	private static bool StillTicks(Tick tick, DateTime now)
+	{
+		return (now - tick.At).TotalMilliseconds * 2 <= DotTickTracker.TickMs * 3;
+	}
+
+	private static float LongestCarried(uint statusId)
+	{
+		var longest = 0f;
+		foreach (var member in DataCenter.PartyMembers)
+		{
+			foreach (ref readonly var status in member.GetStatuses())
+			{
+				if (status.StatusId == statusId)
+				{
+					longest = Math.Max(longest, status.RemainingTime);
+				}
+			}
+		}
+
+		return longest;
 	}
 
 	/// <summary>
@@ -186,7 +262,8 @@ internal static class DotOnParty
 	/// <summary>
 	/// Every living party member whose enemy damage over time is known ahead, with the lowest share of his maximum HP
 	/// it alone takes him to within <paramref name="hotSeconds"/> - the time of a heal over time laid now -, the heals
-	/// over time already on him counted in; lowest first. A member under a heal over time that has not ticked yet is
+	/// over time already on him counted in, and the measured hits announced on him (concept 08, "Aufbau von H1 mit Lernen",
+	/// A1407); lowest first. A member under a heal over time that has not ticked yet is
 	/// left out until its first tick tells its size.
 	/// </summary>
 	internal static List<(IBattleChara Member, float Low)> Project(float hotSeconds)
@@ -210,7 +287,7 @@ internal static class DotOnParty
 			var window = Math.Min(hotSeconds, left);
 			var dotTicks = (int)Math.Ceiling(member.DotTicksBetween(0f, window));
 
-			// The heals over time on him, from any source, at the size of what ticked within the last tick's time - for
+			// The heals over time on him, from any source, at the size of what still ticks - for
 			// as long as all of them run: once the first ends, that size is no longer what comes.
 			var hotLeft = float.MaxValue;
 			var anyHot = false;
@@ -219,14 +296,21 @@ internal static class DotOnParty
 				if (status.StatusId != 0 && StatusHelper.IsHealOverTime((StatusID)status.StatusId))
 				{
 					anyHot = true;
-					hotLeft = Math.Min(hotLeft, status.RemainingTime > 0f ? status.RemainingTime : window);
+					hotLeft = Math.Min(hotLeft, Math.Min(StatusHelper.LeftOrLasting(member, in status), window));
 				}
+			}
+
+			var areaLeft = HealingAreaLeft(member.EntityId);
+			if (areaLeft > 0f)
+			{
+				anyHot = true;
+				hotLeft = Math.Min(hotLeft, areaLeft);
 			}
 
 			var hotTick = 0u;
 			if (anyHot)
 			{
-				// One that has not ticked within one tick's time was laid just now: its size is not known yet, so he
+				// One whose tick is overdue (StillTicks) or never came was laid just now: its size is not known yet, so he
 				// waits for its first tick instead of drawing a second one on top.
 				hotTick = HotNow(member.EntityId, now);
 				if (hotTick == 0)
@@ -245,8 +329,17 @@ internal static class DotOnParty
 			float top = member.MaxHp;
 			var health = (float)member.CurrentHp;
 			var low = health;
+			var announced = 0f;
+			var hit = 0;
+			DataCenter.CollectMeasuredHitsOn(member, window, _hits);
 			for (var k = 1; k <= dotTicks; k++)
 			{
+				// A hit lands between the ticks around it.
+				while (hit < _hits.Count && member.DotTicksBetween(0f, _hits[hit].LandsIn) < k)
+				{
+					TakeHit();
+				}
+
 				var loss = tick;
 				foreach (var (partLeft, strength) in _parts)
 				{
@@ -265,9 +358,21 @@ internal static class DotOnParty
 				low = Math.Min(low, health);
 			}
 
+			while (hit < _hits.Count)
+			{
+				TakeHit();
+			}
+
 			var lowRatio = low / top;
 			found.Add((member, lowRatio));
-			_weighed[member.EntityId] = new Weighed(tick, measured, dotTicks, window, hotTick, hotTicks, lowRatio);
+			_weighed[member.EntityId] = new Weighed(tick, measured, dotTicks, window, hotTick, hotTicks, lowRatio, announced);
+
+			void TakeHit()
+			{
+				announced += _hits[hit].Share;
+				health -= _hits[hit++].Share * top;
+				low = Math.Min(low, health);
+			}
 		}
 
 		found.Sort(static (a, b) => a.Low.CompareTo(b.Low));
@@ -420,13 +525,13 @@ internal static class DotOnParty
 		}
 	}
 
-	// What ticked on him within the last tick's time: the aggregated tick and each ground effect's; 0 where none did.
+	// What still ticks on him, by the bound a healing area counts by, so one that counts always has its size: the aggregated tick and each ground effect's; 0 where none did.
 	private static uint HotNow(uint entityId, DateTime now)
 	{
 		var sum = 0u;
 		foreach (var (key, tick) in _hot)
 		{
-			if (key.Member == entityId && (now - tick.At).TotalMilliseconds <= DotTickTracker.TickMs)
+			if (key.Member == entityId && StillTicks(tick, now))
 			{
 				sum += tick.Amount;
 			}

@@ -8,7 +8,7 @@ public class PCT_DefaultPvP : PictomancerRotation
 	#region Configurations
 	[Range(0, 1, ConfigUnitType.Percent)]
 	[RotationConfig(CombatType.PvP, Name = "Health threshold needed to use Tempura Coat")]
-	public float TempuraThreshold { get; set; } = 0.8f;
+	public float TempuraThreshold { get; set; } = 1f;
 
 	[RotationConfig(CombatType.PvP, Name = "Freely use burst damage oGCDs")]
 	public bool FreeBurst { get; set; } = true;
@@ -22,6 +22,11 @@ public class PCT_DefaultPvP : PictomancerRotation
 	protected override bool DefenseSingleAbility(IAction nextGCD, out IAction? action)
 	{
 		if (TemperaCoatPvP.CanUse(out action) && Player?.GetHealthRatio() <= TempuraThreshold)
+		{
+			return true;
+		}
+
+		if (OtherMemberAttackedPvP && TemperaGrassaPvP.CanUse(out action))
 		{
 			return true;
 		}
@@ -41,7 +46,12 @@ public class PCT_DefaultPvP : PictomancerRotation
 			return true;
 		}
 
-		if (FreeBurst || CurrentTarget?.GetHealthRatio() <= BurstThreshold)
+		if (TemperaCoatEndsPvP && TemperaGrassaPvP.CanUse(out action))
+		{
+			return true;
+		}
+
+		if (FreeBurst || AttackTarget?.GetHealthRatio() <= BurstThreshold)
 		{
 			// Use all Muses in sequence for maximum burst
 			if (PomMusePvP.CanUse(out action, usedUp: true))
@@ -65,22 +75,11 @@ public class PCT_DefaultPvP : PictomancerRotation
 			}
 		}
 
-		switch (IsMoving)
+		// Comet in Black has no cast time, so its charge keeps the palette while moving; without a charge the palette's
+		// other spells need standing (concept 25, "PvP: Jobs", A1508).
+		if (PaletteWantedPvP ? SubtractivePalettePvP.CanUse(out action) : ReleaseSubtractivePalettePvP.CanUse(out action))
 		{
-			case true:
-			if (ReleaseSubtractivePalettePvP.CanUse(out action))
-			{
-				return true;
-			}
-
-			break;
-			case false:
-			if (SubtractivePalettePvP.CanUse(out action))
-			{
-				return true;
-			}
-
-			break;
+			return true;
 		}
 
 		return base.AttackAbility(nextGCD, out action);
@@ -107,6 +106,11 @@ public class PCT_DefaultPvP : PictomancerRotation
 		}
 
 		if (RetributionOfTheMadeenPvP.CanUse(out action))
+		{
+			return true;
+		}
+
+		if (HolyHealsPvP && HolyInWhitePvP.CanUse(out action, usedUp: true))
 		{
 			return true;
 		}

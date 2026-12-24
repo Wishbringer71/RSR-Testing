@@ -73,7 +73,7 @@ public sealed partial class SAM_Reborn : SamuraiRotation
 
 		// Zanshin's weave comes first - a preference, so on the universal layer: it yields when the party is in danger,
 		// as every strategic hold of a protective action does (concept 08, A409).
-		if (!HoldAreaDefense(HasZanshinReady, ZanshinHoldRule))
+		if (!HoldAreaDefenseForDamage(HasZanshinReady, ZanshinHoldRule))
 		{
 			if (FeintPvE.CanUse(out act))
 			{
@@ -105,7 +105,7 @@ public sealed partial class SAM_Reborn : SamuraiRotation
 		// The threshold is Tengentsu's and Third Eye's, as its text says. Feint protects the party and goes on the
 		// defence paths, for an announced or measured hit, as for every other job; spent here on the samurai's own low
 		// health, it was gone for the next raidwide (A408).
-		if (Player?.GetHealthRatio() <= TengentsuHealth && !HoldSingleDefense(HasZanshinReady, ZanshinHoldRule))
+		if (Player?.GetHealthRatio() <= TengentsuHealth && !HoldSingleDefenseForDamage(HasZanshinReady, ZanshinHoldRule))
 		{
 			if (TengentsuPvE.CanUse(out act))
 			{
@@ -117,7 +117,7 @@ public sealed partial class SAM_Reborn : SamuraiRotation
 			}
 		}
 
-		if ((HasOgiNamikiri || HasZanshinReady) && InCombat && UseBurstMedicine(out act))
+		if ((HasOgiNamikiri || HasZanshinReady || (!OgiNamikiriPvE.EnoughLevel && GroupBurstWindow)) && InCombat && UseBurstMedicine(out act))
 		{
 			return true;
 		}
@@ -128,17 +128,16 @@ public sealed partial class SAM_Reborn : SamuraiRotation
 	protected override bool AttackAbility(IAction nextGCD, out IAction? act)
 	{
 		var MeleeMeditationcheck = nextGCD.IsTheSameTo(true, ActionID.OgiNamikiriPvE, ActionID.HiganbanaPvE, ActionID.TenkaGokenPvE, ActionID.MidareSetsugekkaPvE, ActionID.TendoGokenPvE, ActionID.TendoSetsugekkaPvE, ActionID.TendoGokenPvE);
-		var isTargetBoss = CurrentTarget?.IsBossFromTTK() ?? false;
-		var isTargetDying = CurrentTarget?.IsDying() ?? false;
 
-		// Concept 14, "Samurai: Meikyo Shisui und Higanbana" (A962): The Balance's use. Meikyo no longer waits while Higanbana
+		// Concept 01, "Meikyo Shisui und Higanbana" (A962): The Balance's use. Meikyo no longer waits while Higanbana
 		// falls into its refresh window ("Higanbana refresh", GCDs) - Higanbana goes under Meikyo, Iaijutsu takes no stack.
 		// And when Higanbana is due while the Sen are not one and no combo is begun, Meikyo brings the Sen, the last charge
 		// included (The Balance calls it its "15 second rule"; no time is fixed here, the window is the refresh setting).
-		var higanbanaOn = CurrentTarget?.HasStatus(true, StatusID.Higanbana) ?? false;
+		var higanbanaOn = AttackTarget?.HasStatus(true, StatusID.Higanbana) ?? false;
 		var higanbanaDue = !higanbanaOn
-			|| (CurrentTarget?.WillStatusEndGCD(HiganbanaPvE.Config.StatusRefreshGcdCount, 0, true, StatusID.Higanbana) ?? false);
-		var senForHiganbanaLate = higanbanaDue && SenCount != 1 && !IsLastGCD(true, HakazePvE, GyofuPvE, JinpuPvE, ShifuPvE)
+			|| (AttackTarget?.WillStatusEndGCD(HiganbanaPvE.Config.StatusRefreshGcdCount, 0, true, StatusID.Higanbana) ?? false);
+		var higanbanaComes = HiganbanaComes;
+		var senForHiganbanaLate = higanbanaDue && (higanbanaComes || !HasFugetsuAndFuka) && SenCount != 1 && !IsLastGCD(true, HakazePvE, GyofuPvE, JinpuPvE, ShifuPvE)
 			&& (!HasFugetsuAndFuka || higanbanaOn);
 		if (senForHiganbanaLate && HasHostilesInRange && MeikyoShisuiPvE.CanUse(out act, usedUp: true))
 		{
@@ -146,7 +145,7 @@ public sealed partial class SAM_Reborn : SamuraiRotation
 		}
 
 		if (MeikyoShisuiPvE.CanUse(out act, usedUp: !EnhancedMeikyoShisuiTrait.EnoughLevel || (EnhancedMeikyoShisuiTrait.EnoughLevel && MeikyoShisuiPvE.Cooldown.WillHaveXChargesGCD(2, 1)) || TsubamegaeshiActionReady)
-			&& HasHostilesInRange && (!HasFugetsuAndFuka || (isTargetBoss && isTargetDying) || higanbanaOn))
+			&& HasHostilesInRange && (!HasFugetsuAndFuka || higanbanaOn || !higanbanaComes))
 		{
 			if ((!EnhancedHissatsuTrait.EnoughLevel && SenCount == 0 && !TsubamegaeshiActionReady) || !HasFugetsuAndFuka)
 			{
@@ -172,7 +171,7 @@ public sealed partial class SAM_Reborn : SamuraiRotation
 			}
 		}
 
-		// Concept 14, "Samurai: Kenki-Verklemmung" (A925): with Zanshin ready the spenders still go while Zanshin's cost
+		// Concept 01, "Kenki-Verklemmung" (A925): with Zanshin ready the spenders still go while Zanshin's cost
 		// stays after them. Held entirely, Kenki climbed to 100 whenever Zanshin could not go, every combo weaponskill
 		// refused itself against the overflow, and no GCD came until Zanshin Ready ran out.
 		if (!HasZanshinReady || Kenki >= ZanshinPvE.Action.PrimaryCostValue + HissatsuShintenPvE.Action.PrimaryCostValue)
@@ -182,7 +181,7 @@ public sealed partial class SAM_Reborn : SamuraiRotation
 				return true;
 			}
 
-			if (IkishotenPvE.Cooldown.IsCoolingDown && Kenki >= 25)
+			if (!WaitsFor(IkishotenPvE) && Kenki >= HissatsuGurenPvE.Action.PrimaryCostValue)
 			{
 				if (HissatsuGurenPvE.CanUse(out act, skipAoeCheck: !HissatsuSeneiPvE.EnoughLevel))
 				{
@@ -195,7 +194,7 @@ public sealed partial class SAM_Reborn : SamuraiRotation
 				}
 			}
 
-			if (Kenki >= 50 || (!IkishotenPvE.EnoughLevel && Kenki >= 25))
+			if (Kenki >= 50 || (!IkishotenPvE.EnoughLevel && Kenki >= 25) || SavedForNothing(HissatsuGurenPvE))
 			{
 				if (HissatsuKyutenPvE.CanUse(out act))
 				{
@@ -230,11 +229,11 @@ public sealed partial class SAM_Reborn : SamuraiRotation
 
 	private bool UseOgiAndHiganbana(out IAction? act)
 	{
-		var isTargetBoss = CurrentTarget?.IsBossFromTTK() ?? false;
+		var isTargetBoss = AttackTarget?.IsBossFromTTK() ?? false;
 
 		if (OgiNamikiriPvE.CanUse(out act) && OgiNamikiriPvE.Target.Target != null)
 		{
-			if ((!isTargetBoss || (OgiNamikiriPvE.Target.Target?.HasStatus(true, StatusID.Higanbana) ?? false)) && HasFugetsuAndFuka)
+			if ((!isTargetBoss || !HiganbanaComes || (OgiNamikiriPvE.Target.Target?.HasStatus(true, StatusID.Higanbana) ?? false)) && HasFugetsuAndFuka)
 			{
 				return true;
 			}
@@ -247,9 +246,9 @@ public sealed partial class SAM_Reborn : SamuraiRotation
 			}
 		}
 
-		if ((!HiganbanaTargets || NumberOfAllHostilesInRange < 2) && HasFugetsuAndFuka && !WillFugetsuEnd && !WillFukaEnd && !MidareSetsugekkaReady)
+		if (HiganbanaComes && HasFugetsuAndFuka && !WillFugetsuEnd && !WillFukaEnd && !MidareSetsugekkaReady)
 		{
-			if (HiganbanaPvE.CanUse(out act, skipComboCheck: true, skipTTKCheck: isTargetBoss || IsInHighEndDuty))
+			if (HiganbanaPvE.CanUse(out act, skipComboCheck: true, skipTTKCheck: IsInHighEndDuty))
 			{
 				return true;
 			}
@@ -553,10 +552,12 @@ public sealed partial class SAM_Reborn : SamuraiRotation
 			}
 		}
 
-		if (!IsInHighEndDuty || (IsInHighEndDuty && !CombatElapsedLessGCD(15)))
+		// It does not open a high-end fight, the pull belongs to the tank there; from the pull on an empty GCD out of reach is
+		// worth less than Enpi, in the opener as well (concept 01, SAM, "Fernangriff", A1440).
+		if (!IsInHighEndDuty || InCombat)
 		{
 			// Closing on the target: the melee GCD a moment later beats the ranged one (concept 03, "C4", A605).
-			if ((StatusHelper.PlayerHasStatus(true, StatusID.EnhancedEnpi) || !MeleeWorthWaitingFor(HakazePvE, EnpiPvE))
+			if ((StatusHelper.PlayerHasStatus(true, StatusID.EnhancedEnpi) || !MeleeWorthWaitingFor(HakazePvE, EnpiPvE, HissatsuShintenPvE))
 				&& EnpiPvE.CanUse(out act))
 			{
 				return true;

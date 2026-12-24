@@ -1,6 +1,6 @@
 # AST — Abhängigkeitsmatrix
 
-Erzeugt von `.github/scripts/audit/generate_action_matrix.py` am 2026-12-10; nicht von Hand bearbeiten. Methode und Grenzen: `docs/rotation-flow/14-action-dependency-matrix.md`.
+Erzeugt von `.github/scripts/audit/generate_action_matrix.py` am 2026-12-24; nicht von Hand bearbeiten. Methode und Grenzen: `docs/rotation-flow/14-action-dependency-matrix.md`.
 
 - Basisrotation: `AstrologianRotation`
 - Rotation: `RotationSolver/Rotations/Healer/Astrologian/AST_Reborn.cs`
@@ -116,9 +116,7 @@ direkt: 50 · ungenutzt: 5
 | Divination | Regel sperrt vorher | Benefic |
 | Divination | Regel sperrt vorher | Synastry |
 | Gravity | Regel prüft | Gravity II |
-| Helios Conjunction | Regel sperrt vorher | Collective Unconscious |
-| Helios Conjunction | Regel sperrt vorher | Macrocosmos |
-| Helios Conjunction | Regel prüft | Neutral Sect |
+| Horoscope | Regel prüft | Aspected Helios |
 | Horoscope | Regel prüft | Helios Conjunction |
 | Horoscope | Regel prüft | Helios |
 | Horoscope | StatusNeed Horoscope | Horoscope |
@@ -190,7 +188,7 @@ Der Wirktext lässt Werte aus, die eine Eigenschaft oder die Stufe setzt (Potenz
 
 ## Nicht in der Matrix: Limit Breaks
 
-Ohne Eintrag in `ActionId.resx` und ohne Wirktext; RSR castet keine PvE-Limit-Breaks (Konzept 05). `AstralStasisPvE`, `BreathOfTheEarthPvE`, `HealingWindPvE`
+Ohne Eintrag in `ActionId.resx` und ohne Wirktext; RSR wirkt den Limit Break der vollen Leiste nur ohne anderen Spieler in der Gruppe, über die Stufe, die das Spiel nennt, nicht über die Aktion je Job (Konzept 03, „Limit Break allein“). `AstralStasisPvE`, `BreathOfTheEarthPvE`, `HealingWindPvE`
 
 ## Nicht direkt genutzt
 

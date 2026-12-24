@@ -79,11 +79,12 @@ internal partial class Configs
 	/// - Cleave: Use only single-target AoE actions.
 	/// - Off: Do not use any AoE actions.
 	///
-	/// Attacks only: heals and other actions on the party are not affected.
+	/// Attacks only: heals and other actions on the party are not affected. With Off, a heal that also deals damage
+	/// (Assize, Macrocosmos, Pneuma) spares enemies that are not fighting yet.
 	/// </markdown>
 	[Node("auto.actionusage")]
 	[UI("AoE usage",
-	Description = "Full: Use all available AoE actions.\nCleave: Use only AoE actions that need just one target, such as cleaves.\nOff: Do not use any AoE actions.\nAttacks only: heals and other actions on the party are not affected.",
+	Description = "Full: Use all available AoE actions.\nCleave: Use only AoE actions that need just one target, such as cleaves.\nOff: Do not use any AoE actions.\nAttacks only: heals and other actions on the party are not affected. With Off, a heal that also deals damage spares enemies that are not fighting yet.",
 	Filter = AutoActionUsage, Section = 1)]
 	public AoEType AoEType { get; set; } = AoEType.Full;
 
@@ -160,7 +161,7 @@ internal partial class Configs
 
 	[Node("ui.information")]
 	[ConditionBool, UI("Draw enemy areas without a ground marker through Splatoon",
-	Description = "In a fight: circles and lines an enemy casts without the game's ground marker are drawn where they land. Needs Splatoon.\nLeft to BossMod's world projection or Splatoon's projection where they draw; their blacklist is respected.\nWhile Splatoon's projection is on, a ring it draws against the game's marker goes into its blacklist.",
+	Description = "In a fight: circles and lines an enemy casts without the game's ground marker are drawn where they land. Needs Splatoon.\nLeft to BossMod's world projection or Splatoon's projection where they draw; their blacklist is respected.\nWhile Splatoon's projection is on, rings and cones it draws against the game's marker go into its blacklist; casts BossMod shows only while they run.",
 	Filter = UiInformation)]
 	private static readonly bool _drawAreasWithoutMarker = true;
 
@@ -190,8 +191,8 @@ internal partial class Configs
 
 	[Node("extra")]
 	[UI("", Action = ActionID.ImprovisationPvE,
-		Description = "Holds you still while Improvisation runs, so a step does not end it - another action still does. It lets go when danger reaches your spot before the channel ends - BossMod forbids the spot, or RSR sees a hit only a "
-		+ "step avoids. BossMod's AI walking only for position does not end it.\nIn a fight: the dance keeps healing you and the party nearby and gathers Rising Rhythm until the next action ends it, instead of breaking at BossMod's first positioning step.",
+		Description = "Holds you still while Improvisation runs, so a step does not end it before Improvised Finish gives its barrier. It lets go when danger reaches your spot before that - BossMod forbids the spot, or RSR sees a hit only a "
+		+ "step avoids. BossMod's AI walking only for position does not end it.\nIn a fight: you and the party nearby get the barrier of 5% of maximum HP that a step would lose; the regen stays either way.",
 		Parent = nameof(PoslockCasting))]
 	public bool PosImprovisation { get; set; } = true;
 
@@ -264,9 +265,9 @@ internal partial class Configs
 	// Damage against healing and mana is each player's own choice; off by default, as safety comes first (A502).
 	[Node("auto.itemusage")]
 	[JobConfig, UI("Hold HP and MP potions for the tincture",
-	Description = "In a fight: where your job drinks tinctures and holds one, HP and MP potions wait, so their "
-		+ "recast does not keep the tincture from its burst.\nAn HP potion against a tankbuster on you still "
-		+ "goes.\nOff: potions go at their threshold.",
+	Description = "In a fight: where your job drinks tinctures and holds one, a potion waits if its "
+		+ "recast would keep the tincture from its next burst.\nAn HP potion still goes against a tankbuster on you, "
+		+ "and before you fall with no healer alive.\nOff: potions go at their threshold.",
 	Filter = AutoItemUsage, Section = 0, PvPFilter = JobFilterType.NoJob)]
 	private static readonly bool _holdPotionsForTincture = false;
 
@@ -280,7 +281,7 @@ internal partial class Configs
 	[ConditionBool, UI("Use HP potions",
 	Description = "In a fight: HP potions, tinctures, MP potions and Phoenix Down share one recast. An HP potion blocks "
 		+ "the next tincture for its recast; a tincture drunk in a burst blocks HP potions for 5 minutes.\n"
-		+ "Enable individual potions in Actions > Item.",
+		+ "Enable individual potions in Actions > Items.",
 	Filter = AutoItemUsage, Section = 1, PvPFilter = JobFilterType.NoJob)]
 	private static readonly bool _useHpPotions = false;
 
@@ -308,7 +309,7 @@ internal partial class Configs
 	[ConditionBool, UI("Use MP potions",
 	Description = "In a fight: MP potions, tinctures, HP potions and Phoenix Down share one recast. An MP potion blocks "
 		+ "the next tincture for its recast; a tincture drunk in a burst blocks MP potions for 5 minutes.\n"
-		+ "Enable individual potions in Actions > Item.",
+		+ "Enable individual potions in Actions > Items.",
 	Filter = AutoItemUsage, Section = 2, PvPFilter = JobFilterType.NoJob)]
 	private static readonly bool _useMpPotions = false;
 
@@ -344,14 +345,15 @@ internal partial class Configs
 	[Node("auto.itemusage")]
 	[ConditionBool, UI("Use the deep dungeon's magicite, demiclones and incense against bosses and in danger when alone",
 	Description = "In a fight: alone in a deep dungeon, a magicite or incense that clears the floor saves you from "
-		+ "dying; Elder Magicite, demiclones and Barkbalm go against bosses.\nNever in a party.",
+		+ "dying, Elder Magicite only as the last one left.\nElder Magicite, demiclones and Barkbalm go against bosses.\nNever in a party.",
 	Filter = AutoItemUsage, Section = 4)]
 	private static readonly bool _useDeepDungeonStones = true;
 
 	[Node("auto.actionusage")]
 	[ConditionBool, UI("Use the Limit Break when no other player is in the party",
 	Description = "In a fight: with only NPC companions, you use your full Limit Break: a damage dealer when safe, a "
-		+ "tank against big hits, a healer when several die.\nWith another player the bar stays theirs too.",
+		+ "tank against big hits, a healer when several die.\nIn a duty's last fight, full bars also go when the next "
+		+ "would not fill in time.\nWith another player the bar stays theirs too.",
 	Filter = AutoActionUsage)]
 	private static readonly bool _useLimitBreakWhenAlone = true;
 
@@ -436,7 +438,7 @@ internal partial class Configs
 	[Node("healing")]
 	[ConditionBool, UI("Heal and protect yourself while the raise protection lasts",
 		Description = "In a fight: in the 5 s of protection after a raise, RSR heals and protects you when the next "
-			+ "hit lands only after them.\nNo damage, no buffs, no raise in that time.\nOff: you act as usual "
+			+ "hit lands only after them.\nIt also raises others while no hit is announced. No damage, no buffs.\nOff: you act as usual "
 			+ "right away.",
 		Filter = HealingActionCondition, Section = 4)]
 	private static readonly bool _spendRaiseProtection = true;
@@ -692,8 +694,9 @@ internal partial class Configs
 
 	[Node("auto.actionusage")]
 	[ConditionBool, UI("Keep your facing before a forced march",
-		Description = "In a fight: just before a march order or a throw along your facing runs out, and while you march,\n"
-			+ "actions that would turn you to their target wait. RSR does not turn you.\n"
+		Description = "In a fight: actions that turn you wait while you march and just before a march order, throw or attack "
+			+ "along your facing ends.\nRSR does not turn you. Unless BossMod's AI moves you, the wait starts one GCD "
+			+ "earlier, so you have time to turn.\n"
 			+ "Off: such actions turn you as usual.",
 		Filter = AutoActionUsage, Section = 3)]
 	private static readonly bool _keepFacingBeforeForcedMarch = true;
@@ -748,7 +751,7 @@ internal partial class Configs
 	// Damage areas only once the movement after a wall-to-wall pull stops: enemies move inside an area without leaving
 	// it, swap at its edge in a big pull and die, and a tank stops to
 	// pick up the next group and waits for his area attack before he moves on. A GCD in the area as the sign of a stop
-	// is a derivation, not shown in play yet, hence the switch (concept 04, A350-A353).
+	// is a derivation, not shown in play yet, hence the switch (concept 03, A350-A353).
 	[Node("auto.actionusage")]
 	[ConditionBool, UI("Lay damage areas only where the enemies stay",
 		Description = "In a fight: Salted Earth, Doton and Slipstream go down once the pack has stood in their "
@@ -757,11 +760,11 @@ internal partial class Configs
 		Filter = AutoActionUsage)]
 	private static readonly bool _damageAreasWhereEnemiesStay = true;
 
-	// Concept 05, "Arenagrenzen ohne BossMod-Modul" (A934): on by default - safety before damage; the saved name stays.
+	// Concept 03, "Arenagrenzen ohne BossMod-Modul" (A934): on by default - safety before damage; the saved name stays.
 	[Node("auto.actionusage")]
 	[ConditionBool, UI("Check where movement actions land",
-		Description = "In a fight: before RSR moves you with an action, it asks BossModReborn's danger zones and "
-			+ "vnavmesh's floor.\nA jump into a zone or over an abyss stays out.\nOff: it jumps unchecked.",
+		Description = "In a fight: before RSR moves you with an action, it asks BossModReborn for danger zones, "
+			+ "and the game and vnavmesh for the floor.\nA jump into a zone or over an abyss stays out.\nOff: it jumps unchecked.",
 		Filter = AutoActionUsage)]
 	private static readonly bool _bmrSafetyCheckAuto = true;
 
@@ -822,21 +825,21 @@ internal partial class Configs
 		PvEFilter = JobFilterType.Tank)]
 	private readonly float _healthForAutoDefense = 1;
 
-	// The enemy count says a pull has come, not whether it needs the big cooldowns; the measured fall says that,
-	// net of every heal and mitigation (concept 09, "Die Abwehr im Pull"). In the closed-loop model
-	// (tank_pull_defense_model.py) holding them until the fall would cross 30 % within their duration, without the old
-	// 60 s / 30 s stagger, had the fewest deaths and the least time under 30 % in every case, the opening of a big pull
-	// no worse than before (A359). On by default, as it did best in every case of the model.
+	// The enemy count says a pull has come, not whether it needs the cooldowns; the measured fall says that, net of every
+	// heal and mitigation (concept 09, "Die Abwehr im Pull"). In the closed-loop model (tank_pull_defense_model.py)
+	// holding all but the short one until the fall would cross the line within their duration, without the old
+	// 60 s / 30 s stagger, had the fewest deaths and the least time under 30 % in every case (A359, A1331), so it is on
+	// by default. Its price: up to 4 % more GCD heals, and with a hard opening he stands lower in its first seconds.
 	[Node("auto.actionusage")]
-	[ConditionBool, UI("Hold the big mitigation and Rampart in a pull until your health needs them",
-		Description = "In a fight: in a pull, the big mitigation and Rampart wait until your falling HP needs them; "
-			+ "short mitigation and Reprisal go at once.\nNot while you or a tank is in danger.\nOff: they go at "
-			+ "the start of every big pull, 60 and 30 s apart.",
+	[ConditionBool, UI("Hold mitigation in a pull until your health needs it",
+		Description = "In a fight: in a pull, every mitigation but your short one waits until your falling HP needs it, "
+			+ "Reprisal and Arm's Length included.\nNot while you or a tank is in danger.\nOff: all of it goes at "
+			+ "the start of every pull, Rampart and the big one 60 and 30 s apart.",
 		Parent = nameof(UseDefenseAbility), PvEFilter = JobFilterType.Tank)]
 	private static readonly bool _holdBigTankMitigationInPull = true;
 
 	[Node("auto.actionusage")]
-	[UI("Health the big mitigation waits for", Parent = nameof(HoldBigTankMitigationInPull),
+	[UI("Health your mitigation waits for", Parent = nameof(HoldBigTankMitigationInPull),
 		PvEFilter = JobFilterType.Tank)]
 	[Range(0, 1, ConfigUnitType.Percent, 0.01f)]
 	public float HoldBigTankMitigationBelow { get; set; } = 0.3f;
@@ -907,9 +910,10 @@ internal partial class Configs
 
 	[Node("auto.actionusage")]
 	[ConditionBool, UI("Spend only the mitigation a measured tankbuster needs",
-		Description = "In a fight: against a measured tankbuster, RSR spends the cheapest set of your mitigations "
-			+ "that lets you survive it and keeps the rest for the next.\nHealers keep single-target mitigation "
-			+ "off a tank who takes the hit safely.\nOff: mitigation is not chosen by the size of the hit.",
+		Description = "In a fight: against a measured tankbuster, RSR spends only the mitigation you need to survive "
+			+ "it; as a healer, none on a tank who survives it safely.\nA marker without a cast, or a cast only known to "
+			+ "target you, is planned for but holds nothing back except under a planned invulnerability.\nOff: "
+			+ "mitigation is not chosen by the size of the hit.",
 		Parent = nameof(UseAbility))]
 	private static readonly bool _holdMitigationUnderInvulnerability = true;
 
@@ -921,9 +925,10 @@ internal partial class Configs
 
 	[Node("auto.actionusage")]
 	[ConditionBool, UI("Move into positionals through BossMod",
-		Description = "In a fight: when your next weaponskill needs rear or flank and True North does not cover it, "
-			+ "BossMod's \"Automatic movement\" walks you inside that side.\nNeeds BossMod; not while its AI "
-			+ "moves you or another BossMod preset is active.\nAdds the BossMod preset \"RSR Positionals\".",
+		Description = "In a fight: when your next weaponskill needs another side and True North is off, "
+			+ "BossMod walks you there, at most an eighth turn.\nNot while BossMod's AI or another "
+			+ "preset is active; without a BossMod module for the fight, only when you stand at the edge.\n"
+			+ "Off: you walk yourself.",
 		Parent = nameof(UseAbility),
 		PvEFilter = JobFilterType.Melee)]
 	private static readonly bool _moveIntoPositionals = true;
@@ -1120,7 +1125,8 @@ internal partial class Configs
 	// is not restored you will be KO'd." The bearer contributes to that total himself - "Restores HP
 	// with each weaponskill successfully delivered or spell cast, Cure Potency: 1500" - so the
 	// healer carries the remainder, not the whole of it. Which is also why the hold is not a
-	// gamble on one heal: a white mage's Benediction restores the target fully on its own.
+	// gamble on one heal: a white mage's Benediction restores the target fully on its own. The hold applies only where that
+	// total is secured (StatusHelper.WalkingDeadIsSecured, A1324).
 	//
 	// Off by default, and deliberately so - RSR fires Living Dead itself as a last-ditch save at
 	// HealthForDyingTanks (DarkKnightRotation.EmergencyAbility), and under that usage the death is
@@ -1128,9 +1134,9 @@ internal partial class Configs
 	// for their group turns this on.
 	[Node("healing")]
 	[UI("Withhold healing under Living Dead",
-		Description = "In a fight: a dark knight under Living Dead is left at 1 HP, so the killing blow turns it "
-			+ "into Walking Dead.\nThen healing worth his maximum HP must land within ten seconds.\nOff: he is "
-			+ "healed normally, as when RSR fires Living Dead to save a dying tank.",
+		Description = "In a fight: a dark knight under Living Dead is not healed, so the killing blow turns it "
+			+ "into Walking Dead.\nOnly with an enemy in its reach and a healer ready: healing worth its maximum HP must "
+			+ "then land within ten seconds.\nOff: it is healed normally, as when RSR fires Living Dead to save a dying tank.",
 		Filter = HealingActionCondition, Section = 1)]
 	public bool WithholdHealingForLivingDead { get; set; } = false;
 
@@ -1167,9 +1173,21 @@ internal partial class Configs
 	[UI("Heal over time against an enemy's damage over time",
 		Description = "In a fight: as White Mage or Astrologian, a heal over time goes on whoever an enemy's damage "
 			+ "over time would take below the heal threshold.\nThe strength of each damage over time is learned "
-			+ "per area.\nOff: heals over time follow the thresholds alone.",
+			+ "per area; announced hits of known size count too.\nOff: heals over time follow the thresholds alone.",
 		Filter = HealingActionCondition, Section = 1)]
 	public bool HotAgainstDot { get; set; } = true;
+
+	// Concept 08, "Die Menge der Serie" (A1206). On by default: a series called light holds only the big party heal tools,
+	// the area heals by the thresholds go on, and the first fall of the party under the threshold during such a hold ends
+	// it for that attack. Its gain rests on the trace of 16.12.2026, not on a fight played with it.
+	[Node("healing")]
+	[UI("Keep the party heal tools out of a light hit series",
+		Description = "In a fight: Liturgy of the Bell, Macrocosmos, Panhaima and Seraphism skip a learned hit series whose "
+			+ "remaining damage leaves the party above the area ability threshold.\nThat attack counts as heavy until this "
+			+ "game version measured a whole series, and for the session after a hold let the party fall under.\n"
+			+ "Off: they go into every learned series.",
+		Filter = HealingActionCondition, Section = 1)]
+	public bool HoldPartyHealToolsFromLightSeries { get; set; } = true;
 
 	// Concept 07, "Ohne Gefahr trägt der HoT" (A1041). On by default: a member under a heal over time who is unhurt and
 	// unattacked needs no GCD heal, and aggro, a hit or falling health end it at once.
@@ -1210,7 +1228,7 @@ internal partial class Configs
 	[UI("Skip mitigation for small area casts",
 		Description = "In a fight: a measured area cast that leaves everybody above the healing line raises no party "
 			+ "mitigation, so Reprisal and Addle wait for a real hit.\nAn unmeasured cast is mitigated as "
-			+ "before.\nOff: every listed cast is mitigated.",
+			+ "before; a gaze attack, which misses whoever looks away, is not.\nOff: every listed cast is mitigated.",
 		Filter = HealingActionCondition, Section = 1)]
 	public bool SkipMitigationForSmallAreaCasts { get; set; } = true;
 
@@ -1245,15 +1263,15 @@ internal partial class Configs
 
 	// The AoE list learns an action once it hit every party member, and cannot tell a raidwide from an
 	// area the party could have dodged, or from a hit centred on someone else that happened to catch
-	// everyone once. The resolution the TODO named was an observation in play; the fight can measure
-	// it instead (A205): when a listed cast lands and leaves no damage entry on the living player, it
+	// everyone once. The fight measures
+	// it (A205): when a listed cast lands and leaves no damage entry on the living player, it
 	// did not reach him, and the next cast of it opens no area defence for him - until one does reach
-	// him again. On by default, as it spends no defence on a hit that misses; the risk is a cast dodged
+	// him again, or unless it hit two others, who need the party mitigation. On by default, as it spends no defence on a hit that misses; the risk is a cast dodged
 	// last time and not dodged now, met without the area defence.
 	[Node("healing")]
 	[UI("Skip area defence for casts that missed you",
-		Description = "In a fight: an area cast that missed you last time does not open your area defence; once it "
-			+ "reaches you, it counts again.\nOff: every listed cast that can reach you opens it.",
+		Description = "In a fight: an area cast that missed you last time opens your area defence only if it hit two "
+			+ "others, until it reaches you.\nOff: every listed cast that can reach you or the party opens it.",
 		Filter = HealingActionCondition, Section = 1)]
 	public bool SkipAreaCastsThatMissedMe { get; set; } = true;
 
@@ -1292,27 +1310,24 @@ internal partial class Configs
 	// small hit consumes it outright.
 	//
 	// The size of a cast already on screen IS known: it is measured per action. With this on, a
-	// proactive refresh stands down while a rated SMALL area cast is running, and takes the next
-	// event instead. Where nothing is running, or the running cast has never been measured, nothing
-	// changes.
+	// proactive refresh stands down while the rated SMALL area cast the prediction appeared with is
+	// running, and takes the next event instead. A prediction that came with another cast or with
+	// none, a tankbuster's, or a cast never measured changes nothing.
 	//
-	// This closes the hole the size rating left: the reactive path has asked "is this hit worth a
-	// cooldown" since the large-barrier threshold went in, the proactive path never did.
-	//
-	// On by default, as it keeps the cooldown for the big hit; a heuristic: nothing here proves the
-	// prediction refers to the cast that happens to be running.
+	// On by default, as it keeps the cooldown for the big hit. It judges itself on what lands: after
+	// a larger hit during a hold, a prediction that comes with that action is followed (concept 08).
 	[Node("healing")]
 	[UI("Hold a predicted mitigation while a small cast is running",
-		Description = "In a fight: a mitigation from a BossMod prediction waits while a small measured area cast "
-			+ "runs, so it covers the heavier one behind it.\nOff: the prediction is followed at once.",
+		Description = "In a fight: a mitigation from a BossMod prediction waits while the small area cast it came with "
+			+ "runs, to cover a heavier one after.\nOff: the prediction is followed at once.",
 		Filter = HealingActionCondition, Section = 1)]
 	public bool HoldProactiveMitigationForSmallCast { get; set; } = true;
 
 	[Node("auto.actionusage")]
 	[UI("Dispel delay range",
 		Description = "RSR waits a random time in this range before dispelling.\n"
-			+ "In a fight: never past the point where it could come too late - a dangerous status that runs out within a "
-			+ "GCD is cleansed at once.",
+			+ "In a fight: never past the point where it could come too late - a dangerous status that runs out within "
+			+ "two GCDs is cleansed at once.",
 		Filter = AutoActionUsage, Section = 4, Order = 1,
 		PvEFilter = JobFilterType.Dispel, PvPFilter = JobFilterType.NoJob)]
 	[Range(0, 10, ConfigUnitType.Seconds, 0.002f)]
@@ -1332,7 +1347,9 @@ internal partial class Configs
 	private static readonly bool _raisePlayerBySwift = true;
 
 	[Node("raise")]
-	[JobConfig, UI("Hard-cast raise",
+	[JobConfig, UI("Hard-cast raise", Description = "Where Swiftcast is not going to a raise at all - \"Raise with Swiftcast or "
+		+ "Dualcast\" is off, or Swiftcast is not learned yet - RSR does not wait for its cooldown: the choices below then "
+		+ "hard-cast even while Swiftcast is ready. The choices that name the other healers still wait until they are dead.",
 		Filter = RaiseActionCondition)]
 	private readonly HardCastRaiseType _HardCastRaiseType = HardCastRaiseType.HardCastNormal;
 
@@ -1390,6 +1407,7 @@ internal partial class Configs
 
 	[Node("healing")]
 	[ConditionBool, UI("Heal party members out of combat",
+		Description = "In PvP members are always healed: its heals cost no MP and are ready again within seconds.",
 		Filter = HealingActionCondition, Section = 2)]
 	private static readonly bool _healOutOfCombat = false;
 
@@ -1450,7 +1468,7 @@ internal partial class Configs
 		PvEFilter = JobFilterType.Interrupt, PvPFilter = JobFilterType.NoJob)]
 	[Range(0, 3, ConfigUnitType.Seconds, 0.002f)]
 	// Default none: an interrupt that waits can miss its cast, and the setting exists to look less mechanical, not to
-	// play better (concept 11, A338). Upstream's old default of 0.5 to 1 s is cut to none on load (A500).
+	// play better (concept 18, "Tarnung: Zufallsverzögerungen", A338). Upstream's old default of 0.5 to 1 s is cut to none on load (A500).
 	public Vector2 InterruptDelay { get; set; } = new(0, 0);
 
 	[Node("auto.actionusage")]
@@ -1487,7 +1505,9 @@ internal partial class Configs
 		Description = "How long after combat ends RSR waits before using out-of-combat actions, such as speed buffs.",
 		Filter = BasicTimer, Section = 1)]
 	[Range(0, 10, ConfigUnitType.Seconds, 0.002f)]
-	public Vector2 NotInCombatDelay { get; set; } = new(2, 3);
+	// Default none: over the first five seconds the fight resumes in 2 to 3 % of the gaps a second, whatever was waited, and
+	// more than half of the gaps last over 20 s - waiting only shortens the sprint to the next pack (concept 18, A1484).
+	public Vector2 NotInCombatDelay { get; set; } = new(0, 0);
 
 	[Node("ui.windows")]
 	[UI("Next action size",
@@ -1510,7 +1530,7 @@ internal partial class Configs
 
 	[Node("healing")]
 	[UI("Stop healing when enemies will die within",
-		Description = "In combat, automatic healing stops when the enemies' average time to kill is below this.",
+		Description = "In combat, automatic healing stops when the enemies' average time to kill is below this. Not in PvP, where enemies come back.",
 		Filter = HealingActionCondition, Section = 1)]
 	[Range(0, 30, ConfigUnitType.Seconds, 0.02f)]
 	public float AutoHealTimeToKill { get; set; } = 8f;
@@ -1542,8 +1562,8 @@ internal partial class Configs
 	[Node("extra")]
 	[ConditionBool, UI("Remove lag-induced animation lock delay from instant casts",
 	Description = "In a fight: RSR takes the network round trip off each instant action's animation lock, so two "
-		+ "oGCDs fit between GCDs more often.\nHeld while XivAlexander, or NoClippy not taken over, runs.\nOff: "
-		+ "the full lock stays.",
+		+ "oGCDs fit between GCDs more often.\nHeld while XivAlexander runs, or NoClippy's compensation without being "
+		+ "taken over.\nOff: the full lock stays.",
 	Filter = Extra, Section = 1)]
 	private static readonly bool _removeAnimationLockDelay = true;
 
@@ -1631,7 +1651,8 @@ internal partial class Configs
 	[Node("target")]
 	[ConditionBool, UI("Do not attack enemies whose spikes damage their attackers",
 	Description = "In a fight: RSR does not attack an enemy whose spikes, counter or reflection would turn your kind "
-		+ "of attack back on you.\nAn action that removes that status may still target it.\nOff: RSR attacks it "
+		+ "of attack back on you.\nAn action that removes that status may still target it, and in PvP a hit that kills or is the "
+		+ "better trade.\nOff: RSR attacks it "
 		+ "and takes the damage it returns.",
 	Filter = TargetConfig, Section = 1)]
 	private static readonly bool _avoidSpikedEnemies = true;
@@ -1727,7 +1748,7 @@ internal partial class Configs
 
 	[Node("target")]
 	[UI("Boss time to kill",
-		Description = "Targets with a longer time to kill than this count as bosses.",
+		Description = "Targets the game ranks as bosses always count as such. Any other counts as one with a longer time to kill than this.",
 		Filter = TargetConfig, Section = 3)]
 	[Range(10, 1800, ConfigUnitType.Seconds, 0.02f)]
 	public float BossTimeToKill { get; set; } = 90;
@@ -1782,6 +1803,8 @@ internal partial class Configs
 
 	[Node("target")]
 	[ConditionBool, UI("Move as far as possible with ground-targeted movement actions",
+		Description = "In a fight: on Move Forward, Shukuchi and its like go to the end of their range.\nOff: to the farthest "
+			+ "party member or enemy ahead whose place is safe, and to the end of the range when nobody is there.",
 		Filter = TargetConfig, Section = 4)]
 	private static readonly bool _moveAreaActionFarthest = false;
 

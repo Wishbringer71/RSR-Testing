@@ -86,11 +86,13 @@ public sealed class MCH_Reborn : MachinistRotation
 			return true;
 		}
 
-		// Concept 14, "Das Ende der Gruppe" (A591): the same finisher in the last GCD before the pack falls, when the queen
-		// would outlive it - her automatic one comes "immediately before shutting down" and then hits nothing. The action's
-		// time-to-kill lock (16 s) is skipped: it refused the finisher exactly when it was needed.
-		if (InCombat && IsRobotActive && DataCenter.IsPackTimeToKillKnown && DataCenter.PackTimeToKill <= DataCenter.DefaultGCDTotal
-			&& DataCenter.PackTimeToKill < SummonTime && RookOverdrivePvE.CanUse(out act, skipTTKCheck: true))
+		// Concept 01, "Queen Overdrive vor einer Pause und vor dem Fall der Gruppe" (A591): the same finisher in the
+		// last GCD before the pack falls, when the queen would outlive it - her automatic one comes "immediately before
+		// shutting down" and then hits nothing. The action's time-to-kill lock (16 s) is skipped: it refused the
+		// finisher exactly when it was needed. A1228: by the pack's time corrected for each enemy's measured error (concept
+		// 03, "Die korrigierte Restzeit der Gruppe") - the uncorrected one ran long just before the fall.
+		if (InCombat && IsRobotActive && DataCenter.IsPackTimeToKillKnown && DataCenter.PackTimeToKillCorrected <= DataCenter.DefaultGCDTotal
+			&& DataCenter.PackTimeToKillCorrected < SummonTime && RookOverdrivePvE.CanUse(out act, skipTTKCheck: true))
 		{
 			return true;
 		}
@@ -176,7 +178,7 @@ public sealed class MCH_Reborn : MachinistRotation
 	protected override bool DefenseAreaAbility(IAction nextGCD, out IAction? act)
 	{
 		if ((!MultiTact || (MultiTact && NumberOfAllHostilesInMaxRange > 1))
-			&& !HoldAreaDefense(IsOverheated || BurstWeaveSlotContested, "Machinist: Overheat or burst weave slot")
+			&& !HoldAreaDefenseForDamage(IsOverheated || BurstWeaveSlotContested, "Machinist: Overheat or burst weave slot")
 			&& BMRShouldRefreshBefore(BMRRaidwideIn, TacticianPvE)
 			&& TacticianPvE.CanUse(out act, skipStatusProvideCheck: true))
 		{
@@ -186,7 +188,7 @@ public sealed class MCH_Reborn : MachinistRotation
 		// Machinist special rule: Overheat, Wildfire and Full Metal Field keep their weave slots for
 		// damage. On the universal layer, so it yields when the party is in danger (concept 08,
 		// "Die Abwehrsperren").
-		if (HoldAreaDefense(IsOverheated || HasWildfire || HasFullMetalMachinist || (WildfirePvE.EnoughLevel && WildfirePvE.Cooldown.HasOneCharge),
+		if (HoldAreaDefenseForDamage(IsOverheated || HasWildfire || HasFullMetalMachinist || WaitsFor(WildfirePvE, inBurst: true),
 			"Machinist: Overheat or Wildfire window"))
 		{
 			return base.DefenseAreaAbility(nextGCD, out act);
@@ -217,7 +219,7 @@ public sealed class MCH_Reborn : MachinistRotation
 	protected override bool DefenseSingleAbility(IAction nextGCD, out IAction? act)
 	{
 		if ((!MultiTact || (MultiTact && NumberOfAllHostilesInMaxRange > 1))
-			&& !HoldSingleDefense(IsOverheated || BurstWeaveSlotContested, "Machinist: Overheat or burst weave slot")
+			&& !HoldSingleDefenseForDamage(IsOverheated || BurstWeaveSlotContested, "Machinist: Overheat or burst weave slot")
 			&& BMRShouldRefreshBefore(BMRTankbusterIn, TacticianPvE)
 			&& TacticianPvE.CanUse(out act, skipStatusProvideCheck: true))
 		{
@@ -226,7 +228,7 @@ public sealed class MCH_Reborn : MachinistRotation
 
 		// A tankbuster actually cast at us, with no BMR to time it: the 10% is the only lever there is.
 		if ((!MultiTact || (MultiTact && NumberOfAllHostilesInMaxRange > 1))
-			&& !HoldSingleDefense(IsOverheated || BurstWeaveSlotContested, "Machinist: Overheat or burst weave slot")
+			&& !HoldSingleDefenseForDamage(IsOverheated || BurstWeaveSlotContested, "Machinist: Overheat or burst weave slot")
 			&& TacticianPvE.CanUse(out act))
 		{
 			return true;
@@ -269,6 +271,9 @@ public sealed class MCH_Reborn : MachinistRotation
 			|| (!ChainSawPvE.EnoughLevel && nextGCD.IsTheSameTo(true, SpreadShotPvE) && ((IBaseAction)nextGCD).Target.AffectedTargets.Length >= (SpreadShotMasteryTrait.EnoughLevel ? 4 : 5))
 			|| nextGCD.IsTheSameTo(false, [AirAnchorPvE])
 			|| (!ChainSawPvE.EnoughLevel && nextGCD.IsTheSameTo(true, DrillPvE))
+			// Under an open damage window the next of the four tools, all of one potency, takes it, Drill too; against several
+			// enemies it stays with Chain Saw and Excavator, which carry the guaranteed hit to all of them (concept 17, A1458).
+			|| (DamageWindowOpen && NumberOfHostilesInMaxRange <= 1 && nextGCD.IsTheSameTo(true, DrillPvE))
 			|| (!DrillPvE.EnoughLevel && nextGCD.IsTheSameTo(true, CleanShotPvE))
 			|| (!CleanShotPvE.EnoughLevel && nextGCD.IsTheSameTo(false, HotShotPvE)));
 		// Attempt to use Reassemble if it's ready
@@ -321,10 +326,11 @@ public sealed class MCH_Reborn : MachinistRotation
 			{
 				if (Heat >= 50 || HasHypercharged)
 				{
-					// Concept 14, "Wildfire im Zwei-Minuten-Fenster" (A957): late in the weave before Full Metal Field, or - when
-					// Full Metal Field went while Wildfire was still in its last half second - in the weave right after it, ahead
-					// of Hypercharge (The Balance: "Excavator > Full Metal Field > (Hypercharge + Wildfire)"). Before, it then
-					// waited two minutes for the next Full Metal Field.
+					// Concept 14, "Maschinist", row "Wildfire im Zwei-Minuten-Fenster" (A957): late in the weave before
+					// Full Metal Field, or - when Full Metal Field went while Wildfire was still in its last half
+					// second - in the weave right after it, ahead of Hypercharge (The Balance: "Excavator > Full Metal
+					// Field > (Hypercharge + Wildfire)"). Before, it then waited two minutes for the next Full Metal
+					// Field.
 					if (WeaponRemain < (GCDTime(1) / 2) && nextGCD.IsTheSameTo(false, FullMetalFieldPvE))
 					{
 						if (WildfirePvE.CanUse(out act))
@@ -342,12 +348,12 @@ public sealed class MCH_Reborn : MachinistRotation
 						return true;
 					}
 
-					// Concept 14, "Wildfire im Zwei-Minuten-Fenster" (A964): with no Full Metal Field pending and Barrel Stabilizer
-					// not back within Wildfire's duration, Wildfire goes with the next Overheat, once Hypercharge may (The Balance:
-					// "Not drifting ... Wildfire"). It waited for the next Full Metal Field; a window without one carries the
-					// same six stacks.
+					// Concept 14, "Maschinist", row "Wildfire im Zwei-Minuten-Fenster" (A964): with no Full Metal Field
+					// pending and Barrel Stabilizer not back within Wildfire's duration, Wildfire goes with the next
+					// Overheat, once Hypercharge may (The Balance: "Not drifting ... Wildfire"). It waited for the next
+					// Full Metal Field; a window without one carries the same six stacks.
 					if (!IsOverheated && !HasFullMetalMachinist && CanLateWeave
-						&& !BarrelStabilizerPvE.Cooldown.WillHaveOneCharge(DefensiveValues.DurationOf(WildfirePvE.ID))
+						&& !WaitsFor(BarrelStabilizerPvE, notWithin: DefensiveValues.DurationOf(WildfirePvE.ID))
 						&& ToolChargeSoon(out _) && WildfirePvE.CanUse(out act)
 						&& (!WildfireBoss || WildfirePvE.Target.Target.IsBossFromIcon()))
 					{
@@ -381,7 +387,7 @@ public sealed class MCH_Reborn : MachinistRotation
 		// Heat is held for Wildfire (below) only where Wildfire will be cast: with "Only use Wildfire on
 		// Boss targets" it never comes on anything else, and holding for it there only lets Heat run
 		// over. The combo must still outlast the Overheat (Hypercharge's duration, from its effect text).
-		if (WildfireBoss && !(CurrentTarget?.IsBossFromIcon() ?? false) && !LowLevelHyperCheck && !HasReassembled
+		if (WildfireBoss && !(AttackTarget?.IsBossFromIcon() ?? false) && !LowLevelHyperCheck && !HasReassembled
 			&& !(LiveComboTime > 0f && LiveComboTime <= DefensiveValues.DurationOf(HyperchargePvE.ID))
 			&& ToolChargeSoon(out act))
 		{
@@ -389,7 +395,7 @@ public sealed class MCH_Reborn : MachinistRotation
 		}
 
 		// Use Hypercharge if wildfire will not be up in 30 seconds or if you hit 100 heat
-		if (!LowLevelHyperCheck && !HasReassembled && (!WildfirePvE.Cooldown.WillHaveOneCharge(30) || (Heat == 100)))
+		if (!LowLevelHyperCheck && !HasReassembled && (!WaitsFor(WildfirePvE, inBurst: true, notWithin: 30) || (Heat == 100) || SavedForNothing(WildfirePvE)))
 		{
 			if (!(LiveComboTime <= 9f && LiveComboTime > 0f) && ToolChargeSoon(out act))
 			{
@@ -406,26 +412,28 @@ public sealed class MCH_Reborn : MachinistRotation
 			_ => "GaussRound"
 		};
 
+		// Concept 01, "MCH" (A1336): a charge goes as soon as it is ready. Kept for the group's buffs it meets the next
+		// Overheat full, and the recast Heat Blast and Blazing Shot take off both actions is lost - more than the buffs add.
 		if (!FullMetalFieldPvE.EnoughLevel || (FullMetalFieldPvE.EnoughLevel && !nextGCD.IsTheSameTo(false, FullMetalFieldPvE)))
 		{
 			switch (whichToUse)
 			{
 				case "Ricochet":
-				if (CheckmatePvE.EnoughLevel && CheckmatePvE.CanUse(out act, usedUp: IsBurst || IsOverheated))
+				if (CheckmatePvE.EnoughLevel && CheckmatePvE.CanUse(out act, usedUp: true))
 				{
 					return true;
 				}
-				if (!CheckmatePvE.EnoughLevel && RicochetPvE.CanUse(out act, usedUp: IsBurst || IsOverheated))
+				if (!CheckmatePvE.EnoughLevel && RicochetPvE.CanUse(out act, usedUp: true))
 				{
 					return true;
 				}
 				break;
 				case "GaussRound":
-				if (DoubleCheckPvE.EnoughLevel && DoubleCheckPvE.CanUse(out act, usedUp: IsBurst || IsOverheated))
+				if (DoubleCheckPvE.EnoughLevel && DoubleCheckPvE.CanUse(out act, usedUp: true))
 				{
 					return true;
 				}
-				if (!DoubleCheckPvE.EnoughLevel && GaussRoundPvE.CanUse(out act, usedUp: IsBurst || IsOverheated))
+				if (!DoubleCheckPvE.EnoughLevel && GaussRoundPvE.CanUse(out act, usedUp: true))
 				{
 					return true;
 				}
@@ -555,7 +563,7 @@ public sealed class MCH_Reborn : MachinistRotation
 		}
 
 		// Flamethrower in place of the filler, on a pack that stands (A380)
-		if (UseFlamethrower && FlamethrowerFits(wildfireHeld: WildfireBoss && !(CurrentTarget?.IsBossFromIcon() ?? false))
+		if (UseFlamethrower && FlamethrowerFits(wildfireHeld: WildfireBoss && !(AttackTarget?.IsBossFromIcon() ?? false))
 			&& FlamethrowerPvE.CanUse(out act))
 		{
 			return true;
@@ -629,16 +637,16 @@ public sealed class MCH_Reborn : MachinistRotation
 			(!SpreadShotPvE.CanUse(out _)
 			&&
 			// AirAnchor Enough Level % AirAnchor 
-			((AirAnchorPvE.EnoughLevel && AirAnchorPvE.Cooldown.WillHaveOneCharge(REST_TIME))
+			(WaitsFor(AirAnchorPvE, notWithin: REST_TIME)
 			||
 			// HotShot Charge Detection
-			(!AirAnchorPvE.EnoughLevel && HotShotPvE.EnoughLevel && HotShotPvE.Cooldown.WillHaveOneCharge(REST_TIME))
+			(!AirAnchorPvE.EnoughLevel && WaitsFor(HotShotPvE, notWithin: REST_TIME))
 			||
 			// Drill Charge Detection
-			(DrillPvE.EnoughLevel && DrillPvE.Cooldown.WillHaveXCharges(DrillPvE.Cooldown.MaxCharges, REST_TIME))
+			(Presses(DrillPvE) && DrillPvE.Cooldown.WillHaveXCharges(DrillPvE.Cooldown.MaxCharges, REST_TIME))
 			||
 			// Chainsaw Charge Detection
-			(ChainSawPvE.EnoughLevel && ChainSawPvE.Cooldown.WillHaveOneCharge(REST_TIME))))
+			WaitsFor(ChainSawPvE, notWithin: REST_TIME)))
 		{
 			act = null;
 			return false;
@@ -718,9 +726,10 @@ public sealed class MCH_Reborn : MachinistRotation
 			return false;
 		}
 
-		// Concept 14, "Das Ende der Gruppe" (A591): once the Battery is seen to stay between fights, the queen keeps her
-		// action's time-to-kill lock against the time until the pack falls, and waits out a predicted pause within it -
-		// her Battery then pays in full in the next fight. While that is unknown, she comes as before: a part beats none.
+		// Concept 01, "Die Königin auf einer fallenden Gruppe" (A591): once the Battery is seen to stay between fights,
+		// the queen keeps her action's time-to-kill lock against the time until the pack falls, and waits out a
+		// predicted pause within it - her Battery then pays in full in the next fight. While that is unknown, she comes
+		// as before: a part beats none.
 		var holdable = BatteryKeptBetweenFights;
 		var deploy = AutomatonQueenPvE.EnoughLevel ? AutomatonQueenPvE : RookAutoturretPvE;
 		if (holdable && BMRDowntimeWithin(deploy.Config.TimeToKill))

@@ -175,6 +175,17 @@ def self_test():
         u0, i0 = simulate('O0', windows)
         u1, i1 = simulate('O1', windows)
         assert u0 - u1 <= 1 and i1 >= i0, (offset, u0, i0, u1, i1)
+    # Taking Drill too inside an open window (O5) never costs a Reassemble and never moves one out of a window, wherever
+    # the windows lie and however long the fight is; over all of them it puts more inside.
+    more = 0
+    for offset in range(0, 120, 5):
+        for length in range(180, 601, 20):
+            windows = [offset + 120.0 * k for k in range(6)]
+            u0, i0 = simulate('O0', windows, fight=length)
+            u5, i5 = simulate('O5', windows, fight=length)
+            assert u5 >= u0 and i5 >= i0, (offset, length, u0, i0, u5, i5)
+            more += i5 - i0
+    assert more > 0, more
     print('self-test ok: hit formulas, pure damage buff, no-buff case, order stable across stats, holding loses no charge\n')
 
 

@@ -363,7 +363,7 @@ public partial class DancerRotation
 
 	static partial void ModifyTillanaPvE(ref ActionSetting setting)
 	{
-		setting.ActionCheck = () => Esprit <= 50 && TillanaPvEReady;
+		setting.ActionCheck = () => Esprit <= 50 && TillanaPvEReady && FinishHitsOrRunsOut(StatusID.FlourishingFinish);
 		setting.MPOverride = () => 0;
 		setting.CreateConfig = () => new ActionConfig()
 		{
@@ -411,7 +411,7 @@ public partial class DancerRotation
 	static partial void ModifyTechnicalStepPvE(ref ActionSetting setting)
 	{
 		//setting.StatusNeed = [StatusID.StandardFinish];
-		setting.ActionCheck = () => HasStandardFinish;
+		setting.ActionCheck = () => HasStandardFinish && DanceMayBegin;
 		setting.UnlockedByQuestID = 68790;
 	}
 
@@ -540,7 +540,7 @@ public partial class DancerRotation
 
 	static partial void ModifyFinishingMovePvE(ref ActionSetting setting)
 	{
-		setting.ActionCheck = () => !IsDancing && FinishingMovePvEReady;
+		setting.ActionCheck = () => !IsDancing && FinishingMovePvEReady && FinishHitsOrRunsOut(StatusID.FinishingMoveReady);
 		setting.StatusProvide = [StatusID.LastDanceReady];
 		setting.MPOverride = () => 0;
 		setting.CreateConfig = () => new ActionConfig()

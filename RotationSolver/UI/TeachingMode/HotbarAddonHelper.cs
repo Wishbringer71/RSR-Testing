@@ -8,7 +8,7 @@ using static FFXIVClientStructs.FFXIV.Client.UI.Misc.RaptureHotbarModule;
 
 namespace RotationSolver.UI.TeachingMode;
 
-internal static class HotbarAddonHelper
+internal static partial class HotbarAddonHelper
 {
 	internal const int StandardHotbarCount = 10;
 
@@ -81,7 +81,7 @@ internal static class HotbarAddonHelper
 
 		return hot.OriginalApparentSlotType == hotbarId.SlotType
 			&& hot.ApparentSlotType == hotbarId.SlotType
-			&& adjustedActionId == hotbarId.Id;
+			&& SlotActionId(adjustedActionId, hotbarId.SlotType) == hotbarId.Id;
 	}
 
 	internal static HotbarID? GetHotbarID(IAction? action)

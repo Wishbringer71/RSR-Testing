@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Phase 13: barrier statuses missing from StatusHelper.ShieldStatus.
 
-`ShieldStatus` is what `HasSurvivingShield` and, through `GetEffectiveHpPercent`, the
-healing decision read to credit a shield toward a target's effective health. A barrier
-missing from that list makes its bearer look more hurt than they are, so the healer
-spends a cast that was not needed.
+`ShieldStatus` is what the tankbuster plan reads (`TankbusterForecast.BarrierAt`) to
+count a barrier that still stands when the hit lands. A barrier missing from that list
+makes its bearer look more hurt than they are, so the plan spends a mitigation that was
+not needed.
 
 The list is hand-maintained, and the game gives most barriers **several** status ids
 under one display name - one per version of the ability, plus PvP forms. Naming one and

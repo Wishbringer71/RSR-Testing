@@ -1,6 +1,6 @@
 # PCT — Abhängigkeitsmatrix
 
-Erzeugt von `.github/scripts/audit/generate_action_matrix.py` am 2026-12-06; nicht von Hand bearbeiten. Methode und Grenzen: `docs/rotation-flow/14-action-dependency-matrix.md`.
+Erzeugt von `.github/scripts/audit/generate_action_matrix.py` am 2026-12-24; nicht von Hand bearbeiten. Methode und Grenzen: `docs/rotation-flow/14-action-dependency-matrix.md`.
 
 - Basisrotation: `PictomancerRotation`
 - Rotation: `RotationSolver/Rotations/Magical/Pictomancer/PCT_Reborn.cs`
@@ -130,6 +130,9 @@ direkt: 43 · nur gelesen: 6
 |---|---|---|
 | Claw Motif | Regel prüft | Creature Motif |
 | Claw Motif | Regel prüft | Living Muse |
+| Clawed Muse | Regel sperrt vorher | Living Muse |
+| Comet in Black | Regel prüft | Scenic Muse |
+| Fanged Muse | Regel sperrt vorher | Living Muse |
 | Hammer Brush | ComboIds | Hammer Stamp |
 | Hammer Motif | Regel prüft | Steel Muse |
 | Hammer Motif | Regel prüft | Weapon Motif |
@@ -138,6 +141,7 @@ direkt: 43 · nur gelesen: 6
 | Polishing Hammer | ComboIds | Hammer Brush |
 | Pom Motif | Regel prüft | Creature Motif |
 | Pom Motif | Regel prüft | Living Muse |
+| Pom Muse | Regel sperrt vorher | Living Muse |
 | Star Prism | StatusNeed Starstruck | Starry Muse |
 | Starry Sky Motif | Regel prüft | Scenic Muse |
 | Striking Muse | Regel prüft | Rainbow Drip |
@@ -151,6 +155,7 @@ direkt: 43 · nur gelesen: 6
 | Tempera Grassa | StatusNeed TemperaCoat | Tempera Coat |
 | Wing Motif | Regel prüft | Creature Motif |
 | Wing Motif | Regel prüft | Living Muse |
+| Winged Muse | Regel sperrt vorher | Living Muse |
 
 ## Wechselwirkungen und Zeit
 
@@ -187,7 +192,8 @@ keine im Wirktext
 
 Jeder Aufruf der Aktion trägt eine eigene Bedingung; hält sie an, verfällt das Fenster (Konzept 14, „Werden die Fenster genutzt"). Kandidaten, von Hand bewertet.
 
-- Comet in Black: 3 Aufruf(e), **ohne Rückfall vor Ablauf**
+- Comet in Black: 4 Aufruf(e), **ohne Rückfall vor Ablauf**
+- Mog of the Ages: 1 Aufruf(e), **ohne Rückfall vor Ablauf**
 - Star Prism: 1 Aufruf(e), **ohne Rückfall vor Ablauf**
 - Subtractive Palette: 1 Aufruf(e), **ohne Rückfall vor Ablauf**
 - Tempera Grassa: 2 Aufruf(e), mit Rückfall vor Ablauf
@@ -198,7 +204,7 @@ Der Wirktext lässt Werte aus, die eine Eigenschaft oder die Stufe setzt (Potenz
 
 ## Nicht in der Matrix: Limit Breaks
 
-Ohne Eintrag in `ActionId.resx` und ohne Wirktext; RSR castet keine PvE-Limit-Breaks (Konzept 05). `ChromaticFantasyPvE`, `SkyshardPvE`, `StarstormPvE`
+Ohne Eintrag in `ActionId.resx` und ohne Wirktext; RSR wirkt den Limit Break der vollen Leiste nur ohne anderen Spieler in der Gruppe, über die Stufe, die das Spiel nennt, nicht über die Aktion je Job (Konzept 03, „Limit Break allein“). `ChromaticFantasyPvE`, `SkyshardPvE`, `StarstormPvE`
 
 ## Nicht direkt genutzt
 

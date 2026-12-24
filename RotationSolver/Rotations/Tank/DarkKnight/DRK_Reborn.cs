@@ -50,7 +50,8 @@ public sealed partial class DRK_Reborn : DarkKnightRotation
 	[RotationConfig(CombatType.PvE, Name = "Use Arm's Length on a pull for its Slow",
 		Tooltip = "In a fight: on a pack attacking you, bosses not counted, Arm's Length goes for its Slow, "
 			+ "delaying every attacker's swings and casts for fifteen seconds.\nNot when BossModReborn announces "
-			+ "a knockback it must be kept for.")]
+			+ "a knockback it must be kept for.\nIt waits while \"Hold mitigation in a pull until your health needs it\" "
+			+ "keeps it back.")]
 	private bool UseArmsLengthOnPull { get; set; } = true;
 
 	[RotationConfig(CombatType.PvE, Name = "In a pull, use The Blackest Night only once the damage you take would break it",
@@ -101,7 +102,7 @@ public sealed partial class DRK_Reborn : DarkKnightRotation
 			return act;
 		}
 
-		if (remainTime <= 3f && TheBlackestNightPvE.CanUse(out act))
+		if (remainTime <= 3f && BarrierPaysInOpener && TheBlackestNightPvE.CanUse(out act))
 		{
 			return act;
 		}
@@ -116,7 +117,7 @@ public sealed partial class DRK_Reborn : DarkKnightRotation
 
 		if (OpenerActionUsage == OpenerActionStrategy.Shadowstride)
 		{
-			if (remainTime <= 1f && ShadowstridePvE.CanUse(out act))
+			if (PullDash(remainTime, ShadowstridePvE, HardSlashPvE, out act))
 			{
 				return act;
 			}
@@ -132,7 +133,7 @@ public sealed partial class DRK_Reborn : DarkKnightRotation
 	{
 		if (CombatElapsedLessGCD(3) && (IsLastAction(false, UnmendPvE) || IsLastAction(false, HardSlashPvE)))
 		{
-			if (EdgeOfShadowPvE.CanUse(out act))
+			if (EdgeOrFlood(out act))
 			{
 				return true;
 			}
@@ -180,36 +181,41 @@ public sealed partial class DRK_Reborn : DarkKnightRotation
 			}
 		}
 
-		// Dark knight special rule: the burst window keeps its weave slots and MP for damage. On the
-		// universal layer, so it yields when the party is in danger (concept 08, "Die Abwehrsperren").
-		var burstHold = HoldAreaDefense(InTwoMIsBurst, "Dark Knight: burst window");
+		// Dark knight special rule: the burst window keeps its weave slots for damage while a later weave is free before the
+		// hit; it yields when the party is in danger (concept 08, "Rückhaltung für Schaden: der letzte Einschub gehört der
+		// Abwehr").
+		var burstHold = HoldAreaDefenseForDamage(InTwoMIsBurst, "Dark Knight: burst window");
 
 		// Tanks' stage: Reprisal and the party tool take turns over a run of area attacks (concept 09, rule 9); Oblation
 		// and The Blackest Night are no party tools and stay out of it.
 		var stretched = TankAreaDefenseStretched(DarkMissionaryPvE);
 
-		if (!burstHold && !stretched && DarkMissionaryPvE.CanUse(out act))
+		// Held while a barrier waits to be spent on any member: the party mitigation thins the stream on whoever
+		// carries it (concept 10, "Umfang der Sperre").
+		if (!burstHold && !stretched && !HoldMitigationForBarrier(true, false) && DarkMissionaryPvE.CanUse(out act))
 		{
 			return true;
 		}
 
 		// Held while a barrier waits to be spent - see HoldMitigationForBarrier. Reprisal takes 10%
 		// off the stream that has to break The Blackest Night within its seven seconds.
-		if (!burstHold && !stretched && !HoldMitigationForBarrier(true)
+		if (!burstHold && !stretched && !HoldMitigationForBarrier(true, false)
 			&& ShouldSustainMitigationDebuff(StatusHelper.ReprisalStatus)
 			&& ReprisalPvE.CanUse(out act, skipAoeCheck: true, skipStatusProvideCheck: true))
 		{
 			return true;
 		}
 
-		if (!burstHold && !stretched && !HoldMitigationForBarrier(true) && ReprisalPvE.CanUse(out act, skipAoeCheck: true))
+		if (!burstHold && !stretched && !HoldMitigationForBarrier(true, false) && ReprisalPvE.CanUse(out act, skipAoeCheck: true))
 		{
 			return true;
 		}
 
 		if (!IsLastAbility(false, OblationPvE))
 		{
-			if (!burstHold && OblationPvE.CanUse(out act, skipStatusProvideCheck: false, targetOverride: TargetType.Self))
+			// On the player it thins only the player's stream, so only the player's own barrier holds it.
+			if (!burstHold && !HoldMitigationForBarrier(false, true)
+				&& OblationPvE.CanUse(out act, skipStatusProvideCheck: false, targetOverride: TargetType.Self))
 			{
 				return true;
 			}
@@ -251,7 +257,8 @@ public sealed partial class DRK_Reborn : DarkKnightRotation
 	/// look at the same enemies; a wider radius would count enemies that are not hitting anyone.
 	/// </para>
 	/// <para>
-	/// Between two casts of Holy the stun lapses for a moment. The hold carries across that gap
+	/// A stun counts from its hit: it lands 2 to 3 s later, and a barrier put up in between would stand
+	/// in a stopped pack for most of its 7 s. Between two casts of Holy the stun lapses for a moment. The hold carries across that gap
 	/// only while the next stun can be seen coming (concept 10, A215): for one global cooldown after
 	/// the stun ended - the time the white mage needs to begin the next Holy with his next GCD - and
 	/// for as long as a party member is casting Holy or Holy III with this pack in its radius. A gap
@@ -335,36 +342,6 @@ public sealed partial class DRK_Reborn : DarkKnightRotation
 		return stuns;
 	}
 
-	private bool BarrierWaitsToBeSpent()
-	{
-		if (NumberOfHostilesInRange < BlackestNightMinHostiles)
-		{
-			return false;
-		}
-
-		var party = DataCenter.PartyMembers;
-		if (party == null)
-		{
-			return false;
-		}
-
-		foreach (var member in party)
-		{
-			if (member == null)
-			{
-				continue;
-			}
-
-			if (member.HasStatus(false, StatusHelper.FullAbsorbRewardStatus)
-				&& !member.WillStatusEndGCD(1, 0, false, StatusHelper.FullAbsorbRewardStatus))
-			{
-				return true;
-			}
-		}
-
-		return false;
-	}
-
 	[RotationDesc(ActionID.OblationPvE, ActionID.ArmsLengthPvE, ActionID.TheBlackestNightPvE, ActionID.DarkMindPvE, ActionID.ShadowWallPvE, ActionID.ShadowedVigilPvE, ActionID.RampartPvE, ActionID.ReprisalPvE)]
 	protected override bool DefenseSingleAbility(IAction nextGCD, out IAction? act)
 	{
@@ -387,7 +364,8 @@ public sealed partial class DRK_Reborn : DarkKnightRotation
 		//10
 		if (!IsLastAbility(false, OblationPvE))
 		{
-			if (OblationPvE.CanUse(out act, usedUp: true, skipStatusProvideCheck: false, targetOverride: TargetType.Self))
+			if (!HoldMitigationForBarrier(false, true) && !BigMitigationHeldInPull(OblationPvE)
+				&& OblationPvE.CanUse(out act, usedUp: true, skipStatusProvideCheck: false, targetOverride: TargetType.Self))
 			{
 				return true;
 			}
@@ -396,7 +374,7 @@ public sealed partial class DRK_Reborn : DarkKnightRotation
 		// Arm's Length before the barrier, for the same reason Reprisal goes before it: it costs
 		// nothing but its cooldown. Its Slow +20% lands on every enemy that strikes, and the slow
 		// delays auto-attacks as well as casts, so in a standing pack it throttles the whole stream
-		// for 15s. The plugin only ever used this action as knockback protection.
+		// for 15s. In a pull it waits for the measured fall (ArmsLengthSlowsPull).
 		if (ShouldUseArmsLengthOnPull() && ArmsLengthPvE.CanUse(out act))
 		{
 			return true;
@@ -411,7 +389,9 @@ public sealed partial class DRK_Reborn : DarkKnightRotation
 			return true;
 		}
 		//20
-		if (DarkMindPvE.CanUse(out act))
+		// Self mitigation like Oblation: held only for the player's own barrier, and in a pull until the measured fall
+		// needs it (A1331).
+		if (!HoldMitigationForBarrier(false, true) && !BigMitigationHeldInPull(DarkMindPvE) && DarkMindPvE.CanUse(out act))
 		{
 			return true;
 		}
@@ -425,15 +405,14 @@ public sealed partial class DRK_Reborn : DarkKnightRotation
 		// Same hold as in the area path, and for the same reason: on a group pull the barrier's
 		// reward depends on the stream that Reprisal would thin. In a boss fight the condition is
 		// false by the hostile count, so a tankbuster keeps its mitigation.
-		if (!HoldMitigationForBarrier(false)
-			&& !HoldReprisalForRaidwide()
+		if (!HoldMitigationForBarrier(false, false)
 			&& ShouldSustainMitigationDebuff(StatusHelper.ReprisalStatus)
 			&& ReprisalPvE.CanUse(out act, skipAoeCheck: true, skipStatusProvideCheck: true))
 		{
 			return true;
 		}
 
-		if (!HoldReprisalForRaidwide() && !HoldMitigationForBarrier(false) && ReprisalPvE.CanUse(out act, skipAoeCheck: true))
+		if (!HoldMitigationForBarrier(false, false) && ReprisalPvE.CanUse(out act, skipAoeCheck: true))
 		{
 			return true;
 		}
@@ -452,7 +431,7 @@ public sealed partial class DRK_Reborn : DarkKnightRotation
 	protected override bool AttackAbility(IAction nextGCD, out IAction? act)
 	{
 		// The tincture in the burst whenever it is usable and at hand; where is "Tincture usage" alone (A500). Before, only in the countdown.
-		if (InTwoMIsBurst && InCombat && UseBurstMedicine(out act))
+		if ((Presses(LivingShadowPvE) ? InTwoMIsBurst : HasDelirium || StatusHelper.PlayerHasStatus(true, StatusID.BloodWeapon)) && InCombat && UseBurstMedicine(out act))
 		{
 			return true;
 		}
@@ -485,23 +464,12 @@ public sealed partial class DRK_Reborn : DarkKnightRotation
 
 		if (CombatElapsedLessGCD(4))
 		{
-			return base.AttackAbility(nextGCD, out act);
+			return (DarksideOrMpRunsOut && EdgeOrFlood(out act)) || base.AttackAbility(nextGCD, out act);
 		}
 
-		if (CheckDarkSide)
+		if (CheckDarkSide && EdgeOrFlood(out act))
 		{
-			// Flood of Darkness, or Flood of Shadow where it has replaced it, only where it deals at least Edge on the enemies
-			// it reaches - from 3 at patch 7.5 (concept 02, "Ausgaben in der Fläche erst, wo sie mindestens so viel bringen";
-			// A473). Its AoE count stays the lower bound.
-			if (FloodOfDarknessPvE.CanUse(out act) && AreaWorthOver(FloodOfDarknessPvE, EdgeOfDarknessPvE))
-			{
-				return true;
-			}
-
-			if (EdgeOfDarknessPvE.CanUse(out act))
-			{
-				return true;
-			}
+			return true;
 		}
 
 		if (!IsMoving && SaltedEarthPvE.CanUse(out act, skipAoeCheck: true))
@@ -674,7 +642,7 @@ public sealed partial class DRK_Reborn : DarkKnightRotation
 				return true;
 			}
 
-			return CurrentMp >= 8500;
+			return MpOverflowsNextGcd;
 		}
 	}
 	#endregion

@@ -7,6 +7,14 @@ namespace RotationSolver.Updaters;
 
 internal static partial class TargetUpdater
 {
+	// What barriers took of the hits applied since the last frame (concept 13, "Der geschluckte Teil eines Treffers",
+	// A1281), after the damage on its way was read.
+	private static void UpdateAbsorbedDamage()
+	{
+		AbsorbedDamage.Update();
+		Watcher.CloseEndedAreaSeries();
+	}
+
 	// Per enemy the provoke waits for: the member it turned to, and since when (A500). Per enemy since every action chooses
 	// among all of them (A612); one shared record would restart with each enemy read and never see a strike.
 	private static readonly Dictionary<ulong, (ulong Member, DateTime Since)> _provokeTurns = [];
@@ -68,6 +76,35 @@ internal static partial class TargetUpdater
 				_ = _provokeTurns.Remove(id);
 			}
 		}
+	}
+
+	// Concept 11, "Vorgabe des Auftraggebers (25.09.2026)" (A1278): a tank of the own party lies and none stands to hold the
+	// enemy, so he is raised ahead of a healer. One already raised, who has only to accept, stands. Dead tanks of other
+	// alliance groups say nothing here: a tank of some group holds the enemy, and the list does not name their group.
+	private static bool NoTankHoldsForTheParty(List<IBattleChara> deadTanks, out IBattleChara? own)
+	{
+		own = null;
+		var party = DataCenter.PartyMembers;
+		for (var i = 0; i < party.Count; i++)
+		{
+			var member = party[i];
+			if (member != null && member.IsJobCategory(JobRole.Tank)
+				&& (!member.IsDead || member.HasStatus(false, StatusHelper.RaiseStatus)))
+			{
+				return false;
+			}
+		}
+
+		foreach (var tank in deadTanks)
+		{
+			if (tank.IsParty())
+			{
+				own = tank;
+				return true;
+			}
+		}
+
+		return false;
 	}
 
 	// The qualifying enemies that may be acted on now: all of them once the delay has run, otherwise those that cannot wait.

@@ -81,5 +81,12 @@ public enum TargetingType
 	/// PVP: Find the nearest DPS.
 	/// </summary>
 	[Description("Focus DPS in PvP")]
-	PvPDPS
+	PvPDPS,
+
+	/// <summary>
+	/// The highest HP first while enough enemies stand together for an area attack, the lowest HP first below that
+	/// (concept 03, "Einzelangriffe nach der Größe des Rudels").
+	/// </summary>
+	[Description("High HP in packs, else Low HP")]
+	HighHPInPacks
 }

@@ -252,7 +252,7 @@ internal static class BeirutaWard
 		}
 
 		lastWardMode = wardMode;
-		ECommons.DalamudServices.Svc.Toasts.ShowQuest($"Ward Mode {(wardMode ? "ON" : "OFF")}");
+		ECommons.DalamudServices.Svc.Toasts.ShowQuest(wardMode ? Loc.Text("Ward Mode on") : Loc.Text("Ward Mode off"));
 	}
 
 	public static void SetWardMode(ICustomRotation rotation, bool value)

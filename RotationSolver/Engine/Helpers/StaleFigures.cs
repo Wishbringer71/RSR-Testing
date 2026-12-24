@@ -1,3 +1,5 @@
+using RotationSolver.Updaters;
+
 namespace RotationSolver.Engine.Helpers;
 
 /// <summary>
@@ -16,6 +18,7 @@ internal static class StaleFigures
 		Prune(DataCenter.HealToDefeatTargets);
 		Prune(DataCenter.SpikedHostiles);
 		Prune(DataCenter.UntouchableHostiles);
+		Prune(DataCenter.CounteringHostiles);
 		Prune(DataCenter.AllHostileTargets);
 		Prune(DataCenter.AreaCasters);
 		Prune(DataCenter.InterruptCandidates);
@@ -47,6 +50,7 @@ internal static class StaleFigures
 			DataCenter.DispelTarget = null;
 		}
 
+		ActionUpdater.DropGoneTargets();
 		TankbusterForecast.PruneStale();
 		CustomRotation.PruneStaleTankbusterPlan();
 		TankSwapWatch.PruneStale();

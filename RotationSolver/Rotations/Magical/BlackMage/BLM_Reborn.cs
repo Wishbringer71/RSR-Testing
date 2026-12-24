@@ -2,7 +2,7 @@
 
 [Rotation("Reborn", CombatType.PvE, GameVersion = "7.58", RotationType = RotationType.Reborn)]
 [SourceCode(Path = "main/Rotations/Magical/BlackMage/BLM_Reborn.cs")]
-public sealed class BLM_Reborn : BlackMageRotation
+public sealed partial class BLM_Reborn : BlackMageRotation
 {
 	public enum OpenerChoice : byte
 	{
@@ -44,9 +44,6 @@ public sealed class BLM_Reborn : BlackMageRotation
 
 	[RotationConfig(CombatType.PvE, Name = "Keep one Polyglot stack for movement", Tooltip = "Pools one Polyglot stack outside of overcap and Manafont weave windows for emergency movement.")]
 	public bool KeepOnePolyglotForMovement { get; set; } = false;
-
-	[RotationConfig(CombatType.PvE, Name = "Use Intelligence potions", Tooltip = "Uses burst medicine pre-pull during countdown or inside Astral Fire burst windows.")]
-	public bool UsePotion { get; set; } = true;
 
 	[RotationConfig(CombatType.PvE, Name = "Use Scathe as last-resort movement filler", Tooltip = "Casts Scathe when moving with no instant spells, Polyglot, Swiftcast, or Triplecast available.")]
 	public bool UseScatheWhileMoving { get; set; } = false;
@@ -237,7 +234,7 @@ public sealed class BLM_Reborn : BlackMageRotation
 	private bool HasPendingFlareStar => CanUseFlareStar && AstralSoulStacks >= 6;
 
 	private bool ManafontReady =>
-		ManafontPvE.Info.EnoughLevelAndQuest() && !ManafontPvE.Cooldown.IsCoolingDown;
+		WaitsFor(ManafontPvE);
 
 	private static int FireIvCost => UmbralHearts > 0 ? HeartFireIvCost : BaseFireIvCost;
 
@@ -445,8 +442,7 @@ public sealed class BLM_Reborn : BlackMageRotation
 	protected override IAction? CountDownAction(float remainTime)
 	{
 		var openerSpellCastTime = FireIiiPvE.EnoughLevel ? FireIiiPvE.Info.CastTime : FirePvE.Info.CastTime;
-		if (UsePotion
-			&& remainTime <= openerSpellCastTime + 1.5f + CountDownAhead
+		if (remainTime <= openerSpellCastTime + 1.5f + CountDownAhead
 			&& remainTime > openerSpellCastTime + CountDownAhead
 			&& UseBurstMedicine(out var potAct, false))
 		{
@@ -668,7 +664,7 @@ public sealed class BLM_Reborn : BlackMageRotation
 			}
 		}
 
-		if (UsePotion && InCombat && InAstralFire && (HasBuffs || HasLeyLines || CombatElapsedLess(10)))
+		if (InCombat && InAstralFire && (GroupBurstWindow || HasLeyLines || CombatElapsedLess(10)))
 		{
 			if (UseBurstMedicine(out act))
 			{
@@ -782,11 +778,17 @@ public sealed class BLM_Reborn : BlackMageRotation
 			}
 		}
 
+		if (ManafontInPause(out act))
+		{
+			return true;
+		}
+
 		if (InAstralFire
 			&& UmbralSoulPvE.Info.EnoughLevelAndQuest()
 			&& AstralSoulStacks < 6
 			&& (CurrentMp < MaxMp || (UmbralHeartTrait.EnoughLevel && UmbralHearts < 3))
 			&& IsDowntimeReady
+			&& !KeepsFirePhase
 			&& TransposePvE.CanUse(out act, skipCastingCheck: true))
 		{
 			return true;
@@ -1637,7 +1639,10 @@ public sealed class BLM_Reborn : BlackMageRotation
 			}
 		}
 
-		if (!thunderAction.CanUse(out act, skipStatusProvideCheck: true, skipAoeCheck: useAoe))
+		// The status check chooses the target and the moment like every damage over time does; while moving and as a filler
+		// Thunder replaces nothing better, and fixed remaining times decide instead (A1294).
+		var asFiller = forMovement || forAoeFiller;
+		if (!thunderAction.CanUse(out act, skipStatusProvideCheck: asFiller, skipAoeCheck: useAoe))
 		{
 			return false;
 		}
@@ -1649,8 +1654,9 @@ public sealed class BLM_Reborn : BlackMageRotation
 			return false;
 		}
 
+		var planned = !asFiller && Service.Config.UseDotTickTiming && thunderAction.Config.ShouldCheckStatus;
 		var ttk = target.GetTTK();
-		if (!float.IsNaN(ttk) && ttk <= ThunderTtkThreshold)
+		if (!(planned && thunderAction.Setting.Dot?.FillerPotency != null) && !float.IsNaN(ttk) && ttk <= ThunderTtkThreshold)
 		{
 			act = null;
 			return false;
@@ -1676,7 +1682,7 @@ public sealed class BLM_Reborn : BlackMageRotation
 			return true;
 		}
 
-		if (target.HasStatus(true, ThunderStatuses) && !target.WillStatusEndGCD(thunderAction.Config.StatusRefreshGcdCount, 0, true, ThunderStatuses))
+		if (!planned && target.HasStatus(true, ThunderStatuses) && !target.WillStatusEndGCD(thunderAction.Config.StatusRefreshGcdCount, 0, true, ThunderStatuses))
 		{
 			act = null;
 			return false;
@@ -1697,9 +1703,9 @@ public sealed class BLM_Reborn : BlackMageRotation
 		var overcapping = (IsPolyglotStacksMaxed && (EnochianEndAfterGCD(2) || (AmplifierPvE.EnoughLevel && AmplifierPvE.Cooldown.WillHaveOneChargeGCD(2))))
 			|| (AmplifierPvE.EnoughLevel && PolyglotStacks >= MaxPolyglotStacks - 1 && AmplifierPvE.Cooldown.WillHaveOneChargeGCD(1) && EnochianEndAfterGCD(3));
 
-		var burstDump = !HasPendingFlareStar && (HasBuffs || (IsBurst && HasLeyLines)) && (!KeepOnePolyglotForMovement || PolyglotStacks > 1);
+		var burstDump = !HasPendingFlareStar && (DamageWindowOpen || (IsBurst && HasLeyLines)) && (!KeepOnePolyglotForMovement || PolyglotStacks > 1);
 
-		if (!forceSpend && !overcapping && !burstDump)
+		if (!forceSpend && !overcapping && !burstDump && !FightEndsWithin(PolyglotStacks))
 		{
 			return false;
 		}

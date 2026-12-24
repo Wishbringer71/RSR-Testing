@@ -2,12 +2,12 @@ using ECommons.DalamudServices;
 
 namespace RotationSolver.Engine.Helpers;
 
-/// <summary>How a status on the player binds its facing (concept 13, "Blickrichtung halten vor einem Zwangsmarsch", A1007).</summary>
+/// <summary>How a status on the player binds its facing (concept 03, "Blickrichtung halten vor einem Zwangsmarsch", A1007).</summary>
 internal enum FacingBound : byte
 {
 	None,
 
-	/// <summary>When it runs out, the player is moved relative to the facing at that moment: a march order, Lauda's throw.</summary>
+	/// <summary>When it runs out, the player is moved, or an attack goes off from him, relative to the facing at that moment.</summary>
 	Order,
 
 	/// <summary>The player marches in the ordered direction now.</summary>
@@ -23,15 +23,29 @@ public static partial class StatusHelper
 	private static readonly System.Text.RegularExpressions.Regex MarchOrder = new(@"order will be executed when (?:this )?status (?:fades|expires)",
 		System.Text.RegularExpressions.RegexOptions.IgnoreCase | System.Text.RegularExpressions.RegexOptions.CultureInvariant);
 
+	// Statusblatt, English, 23.12.2026 (A1413), 17 rows: a throw or an attack along the facing at the end - "forcibly moved
+	// forward" (Forward with Thee), "Will fly forward when" (Wingmark), "burst propulsively when" (Flesh Forward, Flesh
+	// Back), "spray in the indicated direction when" (Directed Grotesquerie), "take control of body once" (Glossomorph,
+	// Chelomorph), "in the direction of gaze when" (Eye of the Gorgon), "a forward burst of damage when" (Glowering Dark).
+	private static readonly System.Text.RegularExpressions.Regex AlongFacing = new(
+		@"forcibly moved (?:for|back|left|right)ward|will fly forward when|will burst propulsively when"
+			+ @"|will spray in the indicated direction when|will take control of body once|in the direction of gaze when"
+			+ @"|forward burst of damage when",
+		System.Text.RegularExpressions.RegexOptions.IgnoreCase | System.Text.RegularExpressions.RegexOptions.CultureInvariant);
+
 	private static readonly System.Text.RegularExpressions.Regex Marching = new(@"advancing in the ordered direction",
 		System.Text.RegularExpressions.RegexOptions.IgnoreCase | System.Text.RegularExpressions.RegexOptions.CultureInvariant);
 
 	/// <summary>
-	/// Statuses whose expiry throws the player along the facing at that moment, though their text does not say so: Lauda's
-	/// Unseen Force on the second Master's Board (BossModReborn 30dea8fa2, <c>LaudaTheSpellcleaver.UnseenForce</c>, a forward
-	/// knockback from the player's rotation).
+	/// Statuses whose end reads the player's facing though their text does not say so, each by what BossModReborn reckons
+	/// from the player's rotation: Lauda's Unseen Force and the third Buyer's Remorse throw forward, Oversampled Wave Cannon
+	/// fires to one side, Spineshatter Dive and Elusive Jump land before and behind.
 	/// </summary>
-	internal static StatusID[] FacingThrowStatus { get; } = [StatusID.UnseenForce];
+	internal static StatusID[] FacingThrowStatus { get; } =
+	[
+		StatusID.UnseenForce, StatusID.BuyersRemorse_4344, StatusID.OversampledWaveCannonLoading,
+		StatusID.OversampledWaveCannonLoading_3453, StatusID.SpineshatterDiveTarget, StatusID.ElusiveJumpTarget,
+	];
 
 	/// <summary>
 	/// How <paramref name="statusId"/> binds the player's facing, by its English text; none when the sheet cannot be read. A
@@ -66,7 +80,7 @@ public static partial class StatusHelper
 			}
 
 			var text = row.Description.ExtractText();
-			return _facingBound[statusId] = MarchOrder.IsMatch(text) ? FacingBound.Order
+			return _facingBound[statusId] = MarchOrder.IsMatch(text) || AlongFacing.IsMatch(text) ? FacingBound.Order
 				: Marching.IsMatch(text) ? FacingBound.March : FacingBound.None;
 		}
 		catch (Exception)

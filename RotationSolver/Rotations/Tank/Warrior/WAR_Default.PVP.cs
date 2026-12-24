@@ -27,6 +27,12 @@ public sealed class WAR_DefaultPvP : WarriorRotation
 
 	protected override bool AttackAbility(IAction nextGCD, out IAction? action)
 	{
+		// Barrier, healing and Chaotic Cyclone in one: where his weaponskills land, all three do (concept 25, A1498).
+		if (InCombat && HasHostilesInRange && BloodwhettingPvP.CanUse(out action))
+		{
+			return true;
+		}
+
 		if (PrimalWrathPvP.CanUse(out action))
 		{
 			return true;
@@ -47,12 +53,14 @@ public sealed class WAR_DefaultPvP : WarriorRotation
 			return true;
 		}
 
-		if (OnslaughtPvP.CanUse(out action))
+		// Both cost a tenth of his HP and hit the less the fewer he has (concept 25, "PvP: Jobs", A1506).
+		var sparesHp = Player?.IsInCriticalClass() == true;
+		if (!sparesHp && OnslaughtPvP.CanUse(out action))
 		{
 			return true;
 		}
 
-		if (OrogenyPvP.CanUse(out action))
+		if (!sparesHp && OrogenyPvP.CanUse(out action))
 		{
 			return true;
 		}

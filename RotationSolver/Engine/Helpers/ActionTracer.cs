@@ -190,6 +190,11 @@ internal static class ActionTracer
 
 	internal static void Accept(IBaseAction a)
 	{
+		if (!Suppressed)
+		{
+			BurstWatch.Accepted(a);
+		}
+
 		if (!Enabled || Suppressed)
 		{
 			return;

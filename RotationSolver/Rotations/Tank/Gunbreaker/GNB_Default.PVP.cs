@@ -75,7 +75,7 @@ public sealed class GNB_DefaultPvP : GunbreakerRotation
 	protected override bool EmergencyAbility(IAction nextGCD, out IAction? action)
 	{
 		//You WILL try to save yourself. Configs be damned!
-		if (HeartOfCorundumPvP.CanUse(out action) && Player?.GetHealthRatio() * 100 <= 30)
+		if (FallsWithin(ActionID.HeartOfCorundumPvP) && HeartOfCorundumPvP.CanUse(out action))
 		{
 			return true;
 		}
@@ -84,12 +84,13 @@ public sealed class GNB_DefaultPvP : GunbreakerRotation
 
 	protected override bool AttackAbility(IAction nextGCD, out IAction? action)
 	{
-		if (!StatusHelper.PlayerHasStatus(true, StatusID.NoMercy_3042) && RoughDividePvP.CanUse(out action, usedUp: true))
+		if (RoughDividePays(nextGCD, out action))
 		{
 			return true;
 		}
 
-		if (Target.GetHealthRatio() * 100 <= 50 && BlastingZonePvP.CanUse(out action))
+		if (BlastingZonePvP.CanUse(out action) && BlastingZonePvP.Target.Target is { } zoned
+			&& PvPDamageTaken.AtItsPeak((uint)ActionID.BlastingZonePvP, zoned))
 		{
 			return true;
 		}

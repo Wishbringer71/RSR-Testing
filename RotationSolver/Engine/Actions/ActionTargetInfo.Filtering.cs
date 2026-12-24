@@ -99,7 +99,7 @@ public partial struct ActionTargetInfo
 							return IsHostiletarg;
 						}
 					}
-					else
+					else if (!DataCenter.MergedStatus.HasFlag(AutoStatus.MoveForward))
 					{
 						var filtered = new List<IBattleChara>();
 						foreach (var t in battleChara)
@@ -298,7 +298,8 @@ public partial struct ActionTargetInfo
 				var beAllAttackedTarget = FindTargetByType(allMembers, TargetType.BeAttacked, 0, SpecialActionType.None, targetOverride, isFriendly);
 
 				if (bePartyAttackedTarget != null && beAllAttackedTarget != null &&
-					bePartyAttackedTarget.GameObjectId == beAllAttackedTarget.GameObjectId)
+					bePartyAttackedTarget.GameObjectId == beAllAttackedTarget.GameObjectId
+					&& IsInCandidates(battleChara, bePartyAttackedTarget))
 				{
 					return bePartyAttackedTarget;
 				}
@@ -343,7 +344,8 @@ public partial struct ActionTargetInfo
 				var beAllAttackedTarget = FindTargetByType(allMembers, TargetType.BeAttacked, 0, SpecialActionType.None, targetOverride, isFriendly);
 
 				if (bePartyAttackedTarget != null && beAllAttackedTarget != null &&
-					bePartyAttackedTarget.GameObjectId == beAllAttackedTarget.GameObjectId)
+					bePartyAttackedTarget.GameObjectId == beAllAttackedTarget.GameObjectId
+					&& IsInCandidates(battleChara, bePartyAttackedTarget))
 				{
 					return bePartyAttackedTarget;
 				}
@@ -408,10 +410,19 @@ public partial struct ActionTargetInfo
 				return IsInCandidates(battleChara, Player.Object) ? Player.Object : null;
 			}
 
-			// The tank holding the aggro first (A567); the job order of the list only where none does or at a tie.
-			if (ObjectHelper.TankHoldingAggro() is { } holding)
+			// The member holding the aggro first (A567, A1362); the job order of the list only where none does or at a tie.
+			// Out of reach, a Kardion that lies on a member stays there until they can be reached; without one, the list.
+			if (ObjectHelper.MemberHoldingAggro() is { } holding)
 			{
-				return holding;
+				if (IsInCandidates(battleChara, holding))
+				{
+					return holding;
+				}
+
+				if (DataCenter.PartyMembers.Exists(static m => m.HasStatus(true, StatusID.Kardion)))
+				{
+					return null;
+				}
 			}
 
 			var priority = OtherConfiguration.KardiaTankPriority;
@@ -438,11 +449,6 @@ public partial struct ActionTargetInfo
 				return null;
 			}
 
-			// The spread radius from the game's own action row; without it the check below is skipped.
-			var spreadRadius = Service.GetSheet<Lumina.Excel.Sheets.Action>().GetRowOrDefault((uint)ActionID.DeploymentTacticsPvE) is { } deployment
-				? (float)deployment.EffectRange
-				: 0f;
-
 			IBattleChara? bestCatalyze = null;
 			uint bestCatalyzeShield = 0;
 
@@ -462,10 +468,8 @@ public partial struct ActionTargetInfo
 					continue;
 				}
 
-				// The action spreads this member's Galvanize to the others around them; with nobody there it
-				// spends its recast on nothing and is missing at the next raidwide (A597). Members who already
-				// carry a Galvanize count: no source says whether a larger one replaces it.
-				if (spreadRadius > 0f && !HasOtherMemberWithin(member, spreadRadius))
+				// Only from a member whose spread gives the others more barrier than they carry (A1512).
+				if (!DeploymentPays(member))
 				{
 					continue;
 				}
@@ -507,24 +511,6 @@ public partial struct ActionTargetInfo
 			}
 
 			return null;
-		}
-
-		static bool HasOtherMemberWithin(IBattleChara center, float radius)
-		{
-			foreach (var member in DataCenter.PartyMembers)
-			{
-				if (member == null || member.IsDead || member.GameObjectId == center.GameObjectId)
-				{
-					continue;
-				}
-
-				if (Vector3.Distance(center.Position, member.Position) - member.HitboxRadius <= radius)
-				{
-					return true;
-				}
-			}
-
-			return false;
 		}
 
 		IBattleChara? FindProvokeTarget()
@@ -658,7 +644,8 @@ public partial struct ActionTargetInfo
 				// flag is out of this action's range, the bearer is the only candidate left.
 				//
 				// The self short-cut below bypasses this set and carries the same check of its own.
-				if (o.IsHeldForDeathTrigger())
+				// A member the reported hit takes whatever is healed (concept 07, A1276) stays out here for the same reason.
+				if (o.IsHeldForDeathTrigger() || o.IsLostToReportedHit())
 				{
 					continue;
 				}
@@ -774,7 +761,7 @@ public partial struct ActionTargetInfo
 					// The critical rank below would have made it unconditional, because a corpse
 					// holds the fewest effective points there can be. Raising is a separate path
 					// with its own target type, so nothing here is taken away from it.
-					if (o.IsDead || o.HasStatus(false, StatusHelper.HealingIneffectiveStatus))
+					if (o.IsDead || o.HealingDoesNothing())
 					{
 						continue;
 					}
@@ -796,10 +783,10 @@ public partial struct ActionTargetInfo
 				//
 				// The three short-cuts return outright once their own threshold is met and look at
 				// nobody else, so a damage dealer at 10% was passed over the moment the tank stood
-				// at 44%, or the player themself at 39%. That is the case the user names - "auch ein
-				// Damagedealer ohne Aggro mit 10% Leben kann bei einem AoE sterben" - and the tank
+				// at 44%, or the player themself at 39%. A damage dealer without aggro at 10% dies to the
+				// next area attack, and the tank
 				// behind mitigations and a large pool is not in more danger there, only earlier in
-				// the order. His ranking of healer before tank before damage dealer applies at
+				// the order. The ranking of healer before tank before damage dealer applies at
 				// *equal* danger, which 10% against 44% is not.
 				//
 				// The threshold is the tree's own statement of "this one is about to fall": the
@@ -867,10 +854,13 @@ public partial struct ActionTargetInfo
 				// Without the second check, any other member raising the heal flag would let the
 				// bearer heal itself out of the trigger through this path. It also asks whether the
 				// action can reach the player at all (upstream, c3fac720b): an action that only targets
-				// others, Nascent Flash for one, returned the player here and so was never cast.
+				// others, Nascent Flash for one, returned the player here and so was never cast. A protected player stays out
+				// as the role passes keep protected members out: under Superbolide at 1 HP he would come before every member
+				// about to die (concept 07, "Die Rangfolge der Zielwahl").
 				var player = Player.Object;
 				if (player != null
-					&& !player.HasStatus(false, StatusHelper.HealingIneffectiveStatus)
+					&& player.IsUnprotectedForHealing()
+					&& !player.HealingDoesNothing()
 					&& !ObjectHelper.PlayerIsHeldForDeathTrigger()
 					&& ObjectHelper.GetForecastPlayerHealthRatio(instant) <= Service.Config.HealthSelfRatio)
 				{
@@ -1022,10 +1012,10 @@ public partial struct ActionTargetInfo
 		{
 			IBattleChara? critical = null;
 			var criticalHp = uint.MaxValue;
-			var criticalRole = int.MaxValue;
+			var criticalOrder = (Late: true, Time: float.MaxValue, Role: int.MaxValue);
 			foreach (var o in objs)
 			{
-				if (o.IsDead || o.HasStatus(false, StatusHelper.HealingIneffectiveStatus))
+				if (o.IsDead || o.HealingDoesNothing())
 				{
 					continue;
 				}
@@ -1037,12 +1027,14 @@ public partial struct ActionTargetInfo
 				}
 
 				var hp = o.GetForecastEffectiveHp(instant);
-				var role = TieBreakRank(o);
-				if (critical == null || hp < criticalHp || (hp == criticalHp && role < criticalRole))
+				// At no points left the forecast has cut the time off: the shorter one first, then the role (concept 08, A1277).
+				var (late, time) = hp == 0 ? o.LastMoments(instant) : default;
+				var order = (Late: late, Time: time, Role: TieBreakRank(o));
+				if (critical == null || hp < criticalHp || (hp == criticalHp && order.CompareTo(criticalOrder) < 0))
 				{
 					critical = o;
 					criticalHp = hp;
-					criticalRole = role;
+					criticalOrder = order;
 				}
 			}
 
@@ -1068,7 +1060,7 @@ public partial struct ActionTargetInfo
 				}
 
 				if (HealToDefeat.TetheredMember(figure) is { } member
-					&& member.HasStatus(false, StatusHelper.HealingIneffectiveStatus)
+					&& member.HealingDoesNothing()
 					&& member.IsInCriticalClass(member.IsUnprotectedForHealing())
 					&& member.GetForecastEffectiveHp(instant) is var hp && hp < rescueHp)
 				{
@@ -1202,6 +1194,11 @@ public partial struct ActionTargetInfo
 			if (!hasAny)
 			{
 				return null;
+			}
+
+			if (DataCenter.IsPvP && MostAttacked(battleChara) is { } attacked)
+			{
+				return attacked;
 			}
 
 			// A tankbuster aimed at one of them names whom the help is for (TankbusterHelp.IsTargetToProtect): a healer's
@@ -1435,11 +1432,10 @@ public partial struct ActionTargetInfo
 			return others.Count > 0 ? others[0] : null;
 		}
 
-		// Of several members a tankbuster is aimed at, those standing with the fewest damage-reducing effects - a rated
-		// mitigation (DefensiveValues.MitigationByStatusId) or a barrier (StatusHelper.ShieldStatus), from anyone.
-		// Without it every help went to the same one of them, by health: with two tanks under one double tankbuster
-		// a White Mage put Divine Benison and Aquaveil on one tank, whose hit the barrier took whole, while the other
-		// took 74 % of his HP under a vulnerability (A364). One member, or all equal: as given.
+		// Of several members a tankbuster is aimed at, the one it comes closest to killing (DataCenter.TankbusterReserve): his
+		// health, barrier and mitigation against the hit. By health alone every help went to the same one: with two tanks
+		// under one double tankbuster a White Mage put Divine Benison and Aquaveil on one tank, whose hit the barrier took
+		// whole, while the other took 74 % of his HP under a vulnerability (A364). One member, or all equal: as given.
 		static List<IBattleChara> LeastProtected(List<IBattleChara> aimedAt)
 		{
 			if (aimedAt.Count <= 1)
@@ -1447,40 +1443,24 @@ public partial struct ActionTargetInfo
 				return aimedAt;
 			}
 
-			var fewest = int.MaxValue;
+			var lowest = float.MaxValue;
 			List<IBattleChara> least = [];
 			foreach (var t in aimedAt)
 			{
-				var count = ProtectionsOn(t);
-				if (count < fewest)
+				var reserve = DataCenter.TankbusterReserve(t);
+				if (reserve < lowest)
 				{
-					fewest = count;
+					lowest = reserve;
 					least.Clear();
 				}
 
-				if (count == fewest)
+				if (reserve <= lowest)
 				{
 					least.Add(t);
 				}
 			}
 
 			return least;
-		}
-
-		static int ProtectionsOn(IBattleChara member)
-		{
-			var count = 0;
-			foreach (ref readonly var status in member.GetStatuses())
-			{
-				if (status.StatusId != 0
-					&& (DefensiveValues.MitigationByStatusId.ContainsKey(status.StatusId)
-						|| Array.IndexOf(StatusHelper.ShieldStatus, (StatusID)status.StatusId) >= 0))
-				{
-					count++;
-				}
-			}
-
-			return count;
 		}
 	}
 
@@ -1598,7 +1578,7 @@ public partial struct ActionTargetInfo
 		{
 			TargetType.Small => Service.Config.SmallHp ? SmallMinHpCompare : SmallMaxHpCompare,
 			TargetType.HighHP => HighHpCompare,
-			TargetType.LowHP => LowHpCompare,
+			TargetType.LowHP => DataCenter.IsPvP ? FallsFirstCompare : LowHpCompare,
 			TargetType.HighHPPercent => HighHpPercentCompare,
 			TargetType.LowHPPercent => LowHpPercentCompare,
 			TargetType.HighMaxHP => HighMaxHpCompare,
@@ -1627,6 +1607,7 @@ public partial struct ActionTargetInfo
 		TargetingType.PvPHealers => TargetType.PvPHealers,
 		TargetingType.PvPTanks => TargetType.PvPTanks,
 		TargetingType.PvPDPS => TargetType.PvPDPS,
+		TargetingType.HighHPInPacks => DataCenter.PackForAreaAttacks ? TargetType.HighHP : TargetType.LowHP,
 		_ => TargetType.Big,
 	};
 

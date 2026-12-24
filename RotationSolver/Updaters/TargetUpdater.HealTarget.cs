@@ -9,19 +9,19 @@ internal static partial class TargetUpdater
 {
 	/// <summary>
 	/// A healer's cleanse (concept 07, "Reinigung oder Heilung", A565): one that saves a life - a status that kills when it
-	/// runs out - goes before every heal; one that turns into something worse when it runs out (A574) before every heal
-	/// while no member stands in the critical class. Anything else only while no heal or defence is asked for, the listed (dangerous)
-	/// first; and a damage over time borne by more than one member, while an enemy is in reach and the job has a heal over
-	/// time for the party, not at all - that heal answers it. The MP a raise needs is kept in the
+	/// runs out - goes before every heal, except that it yields to a member of the critical class while every such cleanse
+	/// still fits in after that heal (A1365); one that turns into something worse when it runs out (A574) before every heal
+	/// while no member stands in the critical class, and so does one that keeps an attacked tank from his actions (A1366). Anything else only while no heal or defence is asked for, the listed (dangerous)
+	/// first; and a damage over time borne by more than one member, while an enemy is in reach and the job's heal over time
+	/// for the party comes before the cleanses would be through, not at all - that heal answers it (A1371). The MP a raise needs is kept in the
 	/// action's own check (ActionBasicInfo.LeavesMpForRaise).
 	/// </summary>
 	private static IBattleChara? HealerDispelTarget(List<IBattleChara> candidates, bool nothingAsked)
 	{
-		var spreadDotsWait = DataCenter.HasHostilesInRange
-			&& DataCenter.CurrentRotation is RotationSolver.Rotations.CustomRotation { HasGroupHealOverTime: true };
+		var rotation = DataCenter.HasHostilesInRange ? DataCenter.CurrentRotation as RotationSolver.Rotations.CustomRotation : null;
 		_dotBearers.Clear();
 		var minRemaining = 1 + DataCenter.DefaultGCDRemain;
-		if (spreadDotsWait)
+		if (rotation != null)
 		{
 			foreach (var member in DataCenter.PartyMembers)
 			{
@@ -41,10 +41,13 @@ internal static partial class TargetUpdater
 		}
 
 		IBattleChara? lethal = null, worse = null, listed = null, other = null;
-		float lethalDist = float.MaxValue, worseDist = float.MaxValue, listedDist = float.MaxValue, otherDist = float.MaxValue;
+		float lethalDist = float.MaxValue, lethalLeft = float.MaxValue, worseDist = float.MaxValue, listedDist = float.MaxValue, otherDist = float.MaxValue;
+		var lethalCount = 0;
 		foreach (var person in candidates)
 		{
 			bool kills = false, turnsWorse = false, isListed = false, any = false;
+			var killsIn = float.MaxValue;
+			var attackedTank = person.IsJobCategory(JobRole.Tank) && TankSwapWatch.AnyAttacking(person);
 			foreach (ref readonly var status in person.GetStatuses())
 			{
 				if (!StatusHelper.CanDispel(status, minRemaining))
@@ -54,25 +57,38 @@ internal static partial class TargetUpdater
 
 				if (StatusHelper.EndsInDeath((StatusID)status.StatusId))
 				{
+					// A status that shows no time left may end at any moment.
 					kills = true;
-					break;
+					killsIn = Math.Min(killsIn, Math.Max(0f, status.RemainingTime));
+					continue;
 				}
 
-				if (spreadDotsWait && _dotBearers.GetValueOrDefault(status.StatusId) > 1)
+				// One GCD per bearer is what the cleanses would take; a status that shows no time left has no end.
+				var bearers = _dotBearers.GetValueOrDefault(status.StatusId);
+				if (bearers > 1 && rotation!.GroupHealOverTimeAnswers(Math.Min(bearers * DataCenter.DefaultGCDTotal,
+					status.RemainingTime > 0f ? status.RemainingTime : float.MaxValue)))
 				{
 					continue;
 				}
 
 				any = true;
 				isListed |= StatusHelper.IsDangerous(status, minRemaining);
-				turnsWorse |= StatusHelper.TurnsWorseOnExpiry((StatusID)status.StatusId);
+				// Worth the GCD only where at least one GCD of the status is left once the cleanse has landed.
+				turnsWorse |= StatusHelper.TurnsWorseOnExpiry((StatusID)status.StatusId)
+					|| (attackedTank && status.RemainingTime >= minRemaining + DataCenter.DefaultGCDTotal
+						&& StatusHelper.HoldsActionsUntilCleansed((StatusID)status.StatusId));
 			}
 
 			var dist = ObjectHelper.DistanceToPlayer(person);
-			if (kills && dist < lethalDist)
+			if (kills)
 			{
-				lethal = person;
-				lethalDist = dist;
+				lethalCount++;
+				if (killsIn < lethalLeft || (killsIn == lethalLeft && dist < lethalDist))
+				{
+					lethal = person;
+					lethalLeft = killsIn;
+					lethalDist = dist;
+				}
 			}
 			else if (!kills && turnsWorse && dist < worseDist)
 			{
@@ -91,43 +107,38 @@ internal static partial class TargetUpdater
 			}
 		}
 
-		if (lethal != null)
+		// A574, A1365: the heal of a member about to die saves a life now, the cleanse only when the status runs out. One
+		// GCD per bearer and one in reserve have to be left for the cleanses that save a life.
+		if (lethal != null && (nothingAsked || !AnyMemberCritical()
+			|| lethalLeft - DataCenter.DefaultGCDRemain <= (lethalCount + 1) * DataCenter.DefaultGCDTotal))
 		{
 			return lethal;
 		}
 
-		// A574: the heal of a member about to die saves a life now, the cleanse only when the status runs out.
-		if (worse != null)
+		if (lethal != null)
 		{
-			var critical = false;
-			foreach (var member in DataCenter.PartyMembers)
-			{
-				critical |= member != null && !member.IsDead && member.IsInCriticalClass();
-			}
+			return null;
+		}
 
-			if (!critical)
-			{
-				return worse;
-			}
+		if (worse != null && !AnyMemberCritical())
+		{
+			return worse;
 		}
 
 		return nothingAsked ? listed ?? worse ?? other : null;
 	}
 
-	private static void TraceParried(List<IBattleChara> parried)
+	private static bool AnyMemberCritical()
 	{
-		_parriedNow.Clear();
-		foreach (var enemy in parried)
+		foreach (var member in DataCenter.PartyMembers)
 		{
-			_ = _parriedNow.Add(enemy.GameObjectId);
-			if (_parriedTraced.Add(enemy.GameObjectId))
+			if (member != null && !member.IsDead && member.IsInCriticalClass())
 			{
-				DefenseTrace.Line($"target: {enemy.Name} passed over - its Directional Parry guards the side you stand on, "
-					+ "another enemy takes your attacks");
+				return true;
 			}
 		}
 
-		_ = _parriedTraced.RemoveWhere(id => !_parriedNow.Contains(id));
+		return false;
 	}
 
 	private static void TraceSpiked(IBattleChara enemy)
@@ -142,6 +153,30 @@ internal static partial class TargetUpdater
 			DefenseTrace.Line($"target: {enemy.Name} left alone - {StatusHelper.StatusNameOf(status.StatusId)} ({status.StatusId}) "
 				+ $"turns {StatusHelper.CounteredAttacks(status.StatusId)} attacks on its attackers, yours are {ObjectHelper.PlayerAttackKinds}, "
 				+ $"{status.RemainingTime:F0} s left");
+		}
+	}
+
+	// A1335: Provoke and an interrupt deal no damage, so they also take the enemies spikes keep out of the hostile list.
+	private static void CollectTargets(List<IBattleChara>? from, List<IBattleChara> into, Func<IBattleChara, bool> predicate)
+	{
+		if (from == null)
+		{
+			return;
+		}
+
+		foreach (var target in from)
+		{
+			try
+			{
+				if (predicate(target))
+				{
+					into.Add(target);
+				}
+			}
+			catch (Exception ex)
+			{
+				PluginLog.Error($"Error in CollectHostileTargets: {ex.Message}");
+			}
 		}
 	}
 }

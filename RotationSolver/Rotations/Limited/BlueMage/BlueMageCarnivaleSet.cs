@@ -7,7 +7,11 @@ namespace RotationSolver.Rotations.Limited.BlueMage;
 /// <param name="Spell">The chosen spell's action id, 0 when none of the named spells is learned.</param>
 /// <param name="Text">The chosen spell's name, and for whom it stands in; or the names of the spells missing.</param>
 /// <param name="InSet">Whether the chosen spell is in the active set already.</param>
-public readonly record struct CarnivalePick(bool Required, uint Spell, string Text, bool InSet);
+public readonly record struct CarnivalePick(bool Required, uint Spell, Phrase Text, bool InSet)
+{
+	/// <summary>Which spell of the set gives way when the window's "Apply" adds this one; null when none does.</summary>
+	public Phrase? Replaces { get; init; }
+}
 
 public partial class BlueMageRotation
 {
@@ -31,7 +35,7 @@ public partial class BlueMageRotation
 	public static IReadOnlyList<CarnivalePick> CarnivaleProposal { get; private set; } = [];
 
 	/// <summary>What the last click did, or why it stopped.</summary>
-	public static string CarnivaleStatus { get; private set; } = string.Empty;
+	public static Phrase CarnivaleStatus { get; private set; } = Phrase.None;
 
 	/// <summary>Whether the set is being written for a stage; the improver waits meanwhile.</summary>
 	public static bool CarnivaleApplying => _carnivaleQueue.Count > 0 || _carnivaleWrite.Slot >= 0;
@@ -54,7 +58,7 @@ public partial class BlueMageRotation
 			}
 		}
 
-		CarnivaleStatus = _carnivaleQueue.Count == 0 ? "Every learned spell of the guide is in the set." : "Writing the set...";
+		CarnivaleStatus = _carnivaleQueue.Count == 0 ? Loc.Say("Every learned spell of the guide is in the set.") : Loc.Say("Writing the set...");
 	}
 
 	/// <inheritdoc/>
@@ -71,7 +75,7 @@ public partial class BlueMageRotation
 		{
 			CarnivaleStage = 0;
 			CarnivaleProposal = [];
-			CarnivaleStatus = string.Empty;
+			CarnivaleStatus = Phrase.None;
 			_carnivaleQueue = [];
 			_carnivaleWrite = (-1, 0, DateTime.MinValue);
 			_briefedIndex = -1;
@@ -90,12 +94,36 @@ public partial class BlueMageRotation
 		_stageShift = stage - index - 1;
 		CarnivaleStage = stage;
 		CarnivaleStageName = stage <= names.Count ? names[stage - 1] : string.Empty;
-		CarnivaleProposal = Propose(stage, DataCenter.BluSlots);
+		var proposal = Propose(stage, DataCenter.BluSlots);
+		CarnivaleProposal = proposal;
+		NameReplaced(proposal, DataCenter.BluSlots);
 		WriteCarnivaleSet();
 	}
 
-	// Per point the first learned spell it names; for a filler example nobody learned, a learned spell of the same element and
-	// recast group with no longer a recast.
+	// What "Apply" would take out: its own search for a slot, run over a copy of the set.
+	private static void NameReplaced(List<CarnivalePick> picks, uint[] slots)
+	{
+		var after = (uint[])slots.Clone();
+		for (var i = 0; i < picks.Count; i++)
+		{
+			var spell = picks[i].Spell;
+			var slot = spell == 0 || Array.IndexOf(after, spell) >= 0 ? -1 : FreeSlot(after);
+			if (slot < 0)
+			{
+				continue;
+			}
+
+			if (after[slot] != 0)
+			{
+				picks[i] = picks[i] with { Replaces = Loc.Say($"replaces {SpellName(after[slot], 0)} in slot {slot + 1}") };
+			}
+
+			after[slot] = spell;
+		}
+	}
+
+	// Per point the first learned spell it names; where it asks for a kind of spell and none of those is learned, a learned
+	// one of that kind (StandIn). Physical abilities all count: the guide of stage 32 wants as many as fit.
 	private List<CarnivalePick> Propose(int stage, uint[] slots)
 	{
 		var picks = new List<CarnivalePick>();
@@ -124,84 +152,255 @@ public partial class BlueMageRotation
 				}
 
 				uint chosen = 0;
-				var text = string.Empty;
-				var missing = new List<string>();
+				var text = Phrase.None;
+				var missing = Phrase.None;
 				foreach (var number in point.Spells)
 				{
 					var id = SpellOf(number);
 					if (id != 0 && learned.TryGetValue(id, out var action))
 					{
 						chosen = id;
-						text = action.Name;
+						text = Phrase.Raw(action.Name);
 						break;
 					}
 
-					missing.Add(SpellName(id, number));
+					var name = SpellName(id, number);
+					missing = missing.IsEmpty ? Phrase.Raw(name) : Loc.Say($"{missing} or {name}");
 				}
 
-				if (chosen == 0 && point.Filler && point.Spells.Length > 0
-					&& StandIn(SpellOf(point.Spells[0]), learned, slots) is { } standIn)
+				var example = SpellOf(point.Example);
+				if (chosen == 0 && StandIn(point.Kind, example, learned, slots) is { } standIn)
 				{
 					chosen = standIn.ID;
-					text = $"{standIn.Name} (for {SpellName(SpellOf(point.Spells[0]), point.Spells[0])})";
+					text = Loc.Say($"{standIn.Name} (for {SpellName(example, point.Example)})");
 				}
 
 				if (chosen == 0)
 				{
-					text = $"not learned: {string.Join(" or ", missing)}" + (point.Example ? " (an example; another of its kind does too)" : string.Empty);
+					text = Loc.Say($"not learned: {missing}");
+					if (point.Kind != CarnivaleSets.Kind.Named)
+					{
+						text += Loc.Say(" (an example; another of its kind does too)");
+					}
 				}
 
 				picks.Add(new CarnivalePick(required, chosen, text + ImmuneNote(stage, chosen),
 					chosen != 0 && Array.IndexOf(slots, chosen) >= 0));
+				if (chosen == 0 || point.Kind != CarnivaleSets.Kind.PhysicalAbility)
+				{
+					continue;
+				}
+
+				foreach (var action in learned.Values)
+				{
+					if (action.ID != chosen && IsPhysicalAbility(action))
+					{
+						picks.Add(new CarnivalePick(required, action.ID, Phrase.Raw(action.Name) + ImmuneNote(stage, action.ID),
+							Array.IndexOf(slots, action.ID) >= 0));
+					}
+				}
 			}
 		}
 
 		AddWeaknessFillers(stage, points, learned, slots, picks);
+		AddChains(stage, points, learned, slots, picks);
+		AddBasics(stage, learned, slots, picks);
 		AddCoverageFillers(stage, learned, slots, picks);
 		return picks;
 	}
 
-	// A762 (concept 22, "Jeder Gegner braucht einen Zauber, der ihn trifft"): an enemy of the stage immune to every damaging
-	// spell of the proposal and the set - stage 24, the Magus immune to magic beside the Viking immune to physical spells -
-	// gets a recommended point: the learned filler with the most damage per time on it. The weakness points' rule, for
-	// immunity.
-	private static void AddCoverageFillers(int stage, Dictionary<uint, IBaseAction> learned, uint[] slots, List<CarnivalePick> picks)
+	// Spells for a weakness to control no point of the guide uses (concept 22, "Kontrollketten im Satz", A1514): Missile for
+	// an enemy fixed damage works on, where the stage names neither Ultravibration nor a required point; both Knight's Tours
+	// for one that takes Bind and Slow but no fixed damage.
+	private void AddChains(int stage, CarnivaleSets.Pick[] points, Dictionary<uint, IBaseAction> learned, uint[] slots, List<CarnivalePick> picks)
 	{
+		var solved = false;
+		foreach (var point in points)
+		{
+			solved |= point.Required;
+			foreach (var number in point.Spells)
+			{
+				solved |= SpellOf(number) == UltravibrationPvE.ID;
+			}
+		}
+
+		Phrase? halved = null, chained = null;
 		var acts = StageEnemies(stage);
-		var told = new HashSet<uint>();
 		for (var act = 0; act < acts.Count; act++)
 		{
 			foreach (var enemy in acts[act])
 			{
 				var nameId = enemy.BNpcName.RowId;
-				if (!told.Add(nameId) || Hurts(nameId, picks, slots))
+				if (!MaskedCarnivaleHelper.IsImmuneTo(nameId, CarnivaleControl.FlatOrDeath))
 				{
-					continue;
+					if (MaskedCarnivaleHelper.ResistanceTo(nameId, MissilePvE.Action) != MobResistance.Immune)
+					{
+						halved ??= Loc.Say($"{EnemyName(enemy)} (act {act + 1})");
+					}
 				}
+				else if (!MaskedCarnivaleHelper.IsImmuneTo(nameId, CarnivaleControl.Bind)
+					&& !MaskedCarnivaleHelper.IsImmuneTo(nameId, CarnivaleControl.Slow)
+					&& MaskedCarnivaleHelper.ResistanceTo(nameId, WhiteKnightsTourPvE.Action) != MobResistance.Immune)
+				{
+					chained ??= Loc.Say($"{EnemyName(enemy)} (act {act + 1})");
+				}
+			}
+		}
 
-				var best = BestFiller(learned, null, nameId);
-				var why = $"hurts {EnemyName(enemy)} (act {act + 1}), immune to every damaging spell of the set";
-				picks.Add(best == null
-					? new CarnivalePick(false, 0, $"not learned: a spell that {why}", false)
-					: new CarnivalePick(false, best.ID, $"{best.Name} - {why}", Array.IndexOf(slots, best.ID) >= 0));
+		if (halved is { } half && !solved && learned.ContainsKey(MissilePvE.ID))
+		{
+			picks.Add(new CarnivalePick(false, MissilePvE.ID, Loc.Say($"{MissilePvE.Name} - takes half the HP of {half} when it lands"),
+				Array.IndexOf(slots, MissilePvE.ID) >= 0));
+		}
+
+		if (chained is { } chain && learned.ContainsKey(WhiteKnightsTourPvE.ID) && learned.ContainsKey(BlackKnightsTourPvE.ID))
+		{
+			foreach (var tour in new[] { WhiteKnightsTourPvE, BlackKnightsTourPvE })
+			{
+				picks.Add(new CarnivalePick(false, tour.ID, Loc.Say($"{tour.Name} - in turn with the other tour, on {chain}"),
+					Array.IndexOf(slots, tour.ID) >= 0));
 			}
 		}
 	}
 
-	// Whether a damaging spell of the proposal or the set is not one the enemy is immune to.
-	private static bool Hurts(uint nameId, List<CarnivalePick> picks, uint[] slots)
+	// The set the guides take for granted and do not name (concept 22, "Das Grundset", A1355).
+	private enum Basic : byte
+	{
+		Mimicry,
+		Heal,
+		MagicFiller,
+		PhysicalFiller,
+		Interrupt,
+	}
+
+	// A kind of the basics no point covers yet gets a point of its own, so "Apply" keeps or adds it: the best of its kind in
+	// the set, else the best learned.
+	private static void AddBasics(int stage, Dictionary<uint, IBaseAction> learned, uint[] slots, List<CarnivalePick> picks)
+	{
+		foreach (var basic in Enum.GetValues<Basic>())
+		{
+			var covered = false;
+			foreach (var pick in picks)
+			{
+				covered |= learned.TryGetValue(pick.Spell, out var picked) && WorthAs(basic, picked) != null;
+			}
+
+			if (covered)
+			{
+				continue;
+			}
+
+			IBaseAction? best = null;
+			var bestInSet = false;
+			var bestWorth = 0f;
+			foreach (var action in learned.Values)
+			{
+				if (WorthAs(basic, action) is not { } worth)
+				{
+					continue;
+				}
+
+				var inSet = Array.IndexOf(slots, action.ID) >= 0;
+				if (best == null || (inSet && !bestInSet) || (inSet == bestInSet && worth > bestWorth))
+				{
+					(best, bestInSet, bestWorth) = (action, inSet, worth);
+				}
+			}
+
+			var kind = basic switch
+			{
+				Basic.Mimicry => Loc.Say("a role to mimic"),
+				Basic.Heal => Loc.Say("a heal"),
+				Basic.MagicFiller => Loc.Say("a magic filler spell"),
+				Basic.PhysicalFiller => Loc.Say("a physical filler spell"),
+				_ => Loc.Say("an interrupt"),
+			};
+			picks.Add(best == null
+				? new CarnivalePick(false, 0, Loc.Say($"not learned: {kind} (every stage guide expects one)"), false)
+				: new CarnivalePick(false, best.ID, Loc.Say($"{best.Name} - {kind} (every stage guide expects one)") + ImmuneNote(stage, best.ID), bestInSet));
+		}
+	}
+
+	// How well the spell serves as this kind of the basics; null when it is not of the kind.
+	private static float? WorthAs(Basic basic, IBaseAction action)
+	{
+		switch (basic)
+		{
+			case Basic.Mimicry:
+				return action.ID == (uint)ActionID.AethericMimicryPvE ? 0f : null;
+			case Basic.Heal:
+				return HealWorth(action);
+			case Basic.Interrupt:
+				return ActionTooltip.InterruptsTarget(action.ID) ? 0f : null;
+			default:
+				return IsFiller(action) && !ActionTooltip.InterruptsTarget(action.ID)
+					&& AttackTypeKind.IsPhysical(action.Action.AttackType.RowId) == (basic == Basic.PhysicalFiller)
+					&& ActionTooltip.TryPotencyOn(action.ID, 1, out var potency) ? potency / SpellTime(action) : null;
+		}
+	}
+
+	// The healing per time of a heal without a recast of its own and without damage, under Aetheric Mimicry: Healer, which the
+	// basics take along; 0 for White Wind, which heals by the player's own HP and states no potency.
+	private static float? HealWorth(IBaseAction action)
+	{
+		if (!IsFiller(action) || ActionTooltip.TryPotencyOn(action.ID, 1, out _))
+		{
+			return null;
+		}
+
+		return ActionTooltip.TryStatedHealerCurePotency(action.ID, out var cure) || ActionTooltip.TryStatedCurePotency(action.ID, out cure)
+			? cure / SpellTime(action)
+			: ActionTooltip.HealsToo(action.ID) ? 0f : null;
+	}
+
+	// A spell to cast again and again: a GCD without a recast of its own that does not take the player down.
+	private static bool IsFiller(IBaseAction action)
+	{
+		return action.Info.IsGeneralGCD && action.Cooldown.RecastTimeOneChargeRaw <= WeaponTotal && !ActionTooltip.IncapacitatesSelf(action.ID);
+	}
+
+	// A762 (concept 22, "Jeder Gegner braucht einen Zauber, der ihn trifft"): an enemy of the stage immune to every damaging
+	// spell of the proposal gets a recommended point: the filler with the most damage per time on it, first of those in the
+	// set. The rest of the set does not count, since "Apply" may replace it (A1355).
+	private static void AddCoverageFillers(int stage, Dictionary<uint, IBaseAction> learned, uint[] slots, List<CarnivalePick> picks)
+	{
+		var acts = StageEnemies(stage);
+		var told = new HashSet<uint>();
+		var held = new Dictionary<uint, IBaseAction>();
+		foreach (var (id, action) in learned)
+		{
+			if (Array.IndexOf(slots, id) >= 0)
+			{
+				held[id] = action;
+			}
+		}
+
+		for (var act = 0; act < acts.Count; act++)
+		{
+			foreach (var enemy in acts[act])
+			{
+				var nameId = enemy.BNpcName.RowId;
+				if (!told.Add(nameId) || Hurts(nameId, picks))
+				{
+					continue;
+				}
+
+				var best = BestFiller(held, null, nameId) ?? BestFiller(learned, null, nameId);
+				var name = EnemyName(enemy);
+				picks.Add(best == null
+					? new CarnivalePick(false, 0, Loc.Say($"not learned: a spell that hurts {name} (act {act + 1}), immune to every damaging spell of this list"), false)
+					: new CarnivalePick(false, best.ID, Loc.Say($"{best.Name} - hurts {name} (act {act + 1}), immune to every other damaging spell of this list"),
+						Array.IndexOf(slots, best.ID) >= 0));
+			}
+		}
+	}
+
+	// Whether a damaging spell of the proposal is not one the enemy is immune to.
+	private static bool Hurts(uint nameId, List<CarnivalePick> picks)
 	{
 		foreach (var pick in picks)
 		{
 			if (pick.Spell != 0 && HurtsWith(nameId, pick.Spell))
-			{
-				return true;
-			}
-		}
-
-		foreach (var spell in slots)
-		{
-			if (spell != 0 && HurtsWith(nameId, spell))
 			{
 				return true;
 			}
@@ -226,8 +425,7 @@ public partial class BlueMageRotation
 		var bestRate = 0f;
 		foreach (var action in learned.Values)
 		{
-			if ((element is { } aspect && action.Action.Aspect != (byte)aspect) || !action.Info.IsGeneralGCD
-				|| action.Cooldown.RecastTimeOneChargeRaw > WeaponTotal
+			if ((element is { } aspect && action.Action.Aspect != (byte)aspect) || !IsFiller(action)
 				|| !ActionTooltip.TryPotencyOn(action.ID, 1, out var potency))
 			{
 				continue;
@@ -261,7 +459,7 @@ public partial class BlueMageRotation
 		foreach (var point in points)
 		{
 			// Only the guide's filler points name an element to fight with; Ice Spikes on stage 12 is a defence.
-			if (!point.Filler)
+			if (point.Kind != CarnivaleSets.Kind.Filler)
 			{
 				continue;
 			}
@@ -284,15 +482,16 @@ public partial class BlueMageRotation
 			}
 
 			var best = BestFiller(learned, element, 0);
-			var why = $"{element} filler: {weak} weak to {element.ToString().ToLowerInvariant()}";
+			var name = ElementName(element);
 			picks.Add(best == null
-				? new CarnivalePick(false, 0, $"not learned: a {why}", false)
-				: new CarnivalePick(false, best.ID, $"{best.Name} - {why}{ImmuneNote(stage, best.ID)}", Array.IndexOf(slots, best.ID) >= 0));
+				? new CarnivalePick(false, 0, Loc.Say($"not learned: a spell of the element {name}, which {weak} is weak to"), false)
+				: new CarnivalePick(false, best.ID, Loc.Say($"{best.Name} - element {name}, which {weak} is weak to") + ImmuneNote(stage, best.ID),
+					Array.IndexOf(slots, best.ID) >= 0));
 		}
 	}
 
 	// The first enemy of the stage weak to the element, with its act; null when none is.
-	private static string? WeakEnemy(IReadOnlyList<List<Lumina.Excel.Sheets.AOZContentBriefingBNpc>> acts, Aspect element)
+	private static Phrase? WeakEnemy(IReadOnlyList<List<Lumina.Excel.Sheets.AOZContentBriefingBNpc>> acts, Aspect element)
 	{
 		for (var act = 0; act < acts.Count; act++)
 		{
@@ -300,7 +499,7 @@ public partial class BlueMageRotation
 			{
 				if (MaskedCarnivaleHelper.GetAspectResistance(enemy.BNpcName.RowId, element) == MobResistance.Weak)
 				{
-					return $"{EnemyName(enemy)} (act {act + 1})";
+					return Loc.Say($"{EnemyName(enemy)} (act {act + 1})");
 				}
 			}
 		}
@@ -310,15 +509,30 @@ public partial class BlueMageRotation
 
 	// The enemies of the stage immune to the spell, by the sheet: the guide may name it for enemies the sheet does not list
 	// (stage 28: the fire spell is for the undead that appear in the fight; Durinn is immune to fire), so it is told, not
-	// dropped (A647).
-	private static string ImmuneNote(int stage, uint spell)
+	// dropped (A647). Not told for a spell the immunity does not touch: an interrupt, or one without damage (A1353).
+	private static Phrase ElementName(Aspect element)
 	{
-		if (spell == 0 || Service.GetSheet<Lumina.Excel.Sheets.Action>().GetRowOrDefault(spell) is not { } row)
+		return element switch
 		{
-			return string.Empty;
+			Aspect.Fire => Loc.Say("fire"),
+			Aspect.Ice => Loc.Say("ice"),
+			Aspect.Wind => Loc.Say("wind"),
+			Aspect.Earth => Loc.Say("earth"),
+			Aspect.Lightning => Loc.Say("lightning"),
+			Aspect.Water => Loc.Say("water"),
+			_ => Phrase.Raw(element.ToString()),
+		};
+	}
+
+	private static Phrase ImmuneNote(int stage, uint spell)
+	{
+		if (spell == 0 || Service.GetSheet<Lumina.Excel.Sheets.Action>().GetRowOrDefault(spell) is not { } row
+			|| !ActionTooltip.StatesDamage(spell) || ActionTooltip.InterruptsTarget(spell))
+		{
+			return Phrase.None;
 		}
 
-		var immune = new List<string>();
+		var immune = new List<Phrase>();
 		var acts = StageEnemies(stage);
 		for (var act = 0; act < acts.Count; act++)
 		{
@@ -326,17 +540,17 @@ public partial class BlueMageRotation
 			{
 				if (MaskedCarnivaleHelper.ResistanceTo(enemy.BNpcName.RowId, row) == MobResistance.Immune)
 				{
-					immune.Add($"{EnemyName(enemy)} (act {act + 1})");
+					immune.Add(Loc.Say($"{EnemyName(enemy)} (act {act + 1})"));
 				}
 			}
 		}
 
-		return immune.Count == 0 ? string.Empty : $" - immune: {string.Join(", ", immune)}";
+		return immune.Count == 0 ? Phrase.None : Loc.Say($" - immune: {Phrase.Join(", ", immune)}");
 	}
 
 	private static string EnemyName(Lumina.Excel.Sheets.AOZContentBriefingBNpc enemy)
 	{
-		return enemy.BNpcName.ValueNullable?.Singular.ExtractText() is { Length: > 0 } name ? name : $"enemy {enemy.BNpcName.RowId}";
+		return enemy.BNpcName.ValueNullable is { } row && EnemyNames.Shown(row) is { Length: > 0 } name ? name : $"enemy {enemy.BNpcName.RowId}";
 	}
 
 	/// <summary>
@@ -399,34 +613,62 @@ public partial class BlueMageRotation
 		return acts;
 	}
 
-	// A learned spell of the example's element and recast group, with no longer a recast; one in the set first.
-	private static IBaseAction? StandIn(uint example, Dictionary<uint, IBaseAction> learned, uint[] slots)
+	// A learned spell that does what the example does (concept 22, "Ersatz derselben Art", A1354), the most of it first and
+	// one in the set before any other. None puts the player down (Self-destruct, Final Sting).
+	private static IBaseAction? StandIn(CarnivaleSets.Kind kind, uint example, Dictionary<uint, IBaseAction> learned, uint[] slots)
 	{
-		var row = Service.GetSheet<Lumina.Excel.Sheets.Action>().GetRowOrDefault(example);
-		if (row == null)
+		if (kind == CarnivaleSets.Kind.Named || Service.GetSheet<Lumina.Excel.Sheets.Action>().GetRowOrDefault(example) is not { } model)
 		{
 			return null;
 		}
 
-		IBaseAction? found = null;
+		IBaseAction? best = null;
+		var bestInSet = false;
+		var bestWorth = 0f;
 		foreach (var action in learned.Values)
 		{
-			var other = action.Action;
-			if (other.Aspect != row.Value.Aspect || other.CooldownGroup != row.Value.CooldownGroup
-				|| other.Recast100ms > row.Value.Recast100ms)
+			if (ActionTooltip.IncapacitatesSelf(action.ID) || WorthAs(kind, action, model) is not { } worth)
 			{
 				continue;
 			}
 
-			if (Array.IndexOf(slots, action.ID) >= 0)
+			var inSet = Array.IndexOf(slots, action.ID) >= 0;
+			if (best == null || (inSet && !bestInSet) || (inSet == bestInSet && worth > bestWorth))
 			{
-				return action;
+				(best, bestInSet, bestWorth) = (action, inSet, worth);
 			}
-
-			found ??= action;
 		}
 
-		return found;
+		return best;
+	}
+
+	// How much of what the kind asks for the spell gives; null when it is not of the kind.
+	private static float? WorthAs(CarnivaleSets.Kind kind, IBaseAction action, Lumina.Excel.Sheets.Action model)
+	{
+		var row = action.Action;
+		var filler = row.CooldownGroup == model.CooldownGroup && row.Recast100ms <= model.Recast100ms;
+		switch (kind)
+		{
+			case CarnivaleSets.Kind.Filler:
+				var sameDamage = row.Aspect == model.Aspect && (row.Aspect is >= (byte)Aspect.Fire and <= (byte)Aspect.Water
+					|| AttackTypeKind.IsPhysical(row.AttackType.RowId) == AttackTypeKind.IsPhysical(model.AttackType.RowId));
+				// An instant example is one because the stage lets nobody stand: stage 32 circles around Goldor.
+				return filler && sameDamage && (model.Cast100ms != 0 || row.Cast100ms == 0) && !ActionTooltip.InterruptsTarget(action.ID)
+					&& ActionTooltip.TryPotencyOn(action.ID, 1, out var potency) ? potency / SpellTime(action) : null;
+			case CarnivaleSets.Kind.Stun:
+				return action.Setting.IsStunSpell && ActionTooltip.TryStatedDuration(action.ID, out var seconds) ? seconds : null;
+			case CarnivaleSets.Kind.Heal:
+				return HealWorth(action);
+			case CarnivaleSets.Kind.PhysicalAbility:
+				return IsPhysicalAbility(action) && ActionTooltip.TryPotencyOn(action.ID, 1, out var strength) ? strength : null;
+			default:
+				return null;
+		}
+	}
+
+	private static bool IsPhysicalAbility(IBaseAction action)
+	{
+		return action.Info.IsAbility && AttackTypeKind.IsPhysical(action.Action.AttackType.RowId) && ActionTooltip.StatesDamage(action.ID);
 	}
 
 	// One slot per frame, out of combat and not between areas, read back before the next: free slots first, then from the last
@@ -446,7 +688,7 @@ public partial class BlueMageRotation
 			}
 			else
 			{
-				CarnivaleStatus = $"The game did not take {SpellName(_carnivaleWrite.Spell, 0)} in slot {_carnivaleWrite.Slot + 1} - stopped.";
+				CarnivaleStatus = Loc.Say($"The game did not take {SpellName(_carnivaleWrite.Spell, 0)} in slot {_carnivaleWrite.Slot + 1} - stopped.");
 				_carnivaleQueue = [];
 				_carnivaleWrite = (-1, 0, DateTime.MinValue);
 				return;
@@ -477,7 +719,7 @@ public partial class BlueMageRotation
 		var slot = FreeSlot(slots);
 		if (slot < 0)
 		{
-			CarnivaleStatus = $"No slot left for {SpellName(spell, 0)} - every slot holds a spell of the guide.";
+			CarnivaleStatus = Loc.Say($"No slot left for {SpellName(spell, 0)} - every slot holds a spell of the guide.");
 			_carnivaleQueue = [];
 			return;
 		}
@@ -488,7 +730,7 @@ public partial class BlueMageRotation
 		DefenseTrace.Line($"carnivale set: stage {CarnivaleStage}, slot {slot + 1} #{old} -> {SpellName(spell, 0)} #{spell} (on the player's click)");
 		if (_carnivaleQueue.Count == 0)
 		{
-			CarnivaleStatus = $"Set written for stage {CarnivaleStage}.";
+			CarnivaleStatus = Loc.Say($"Set written for stage {CarnivaleStage}.");
 		}
 	}
 

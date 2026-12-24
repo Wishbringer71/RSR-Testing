@@ -438,7 +438,8 @@ public partial class ReaperRotation
 		setting.StatusProvide = [StatusID.Soulsow];
 		// Instant out of battle, a 5 s cast in it ("Cast time is instant when used outside of battle"). In a
 		// pause of the fight there is nothing to strike, so the cast costs nothing unless the target returns
-		// before it ends; The Balance asks for "one Harvest Moon between each pull and downtime" (concept 14).
+		// before it ends; The Balance asks for "one Harvest Moon between each pull and downtime" (concept 01,
+		// "Soulsow in der Pause").
 		setting.ActionCheck = () => !InCombat || SoulsowFitsThePause;
 		setting.IsFriendly = true;
 	}
@@ -449,8 +450,7 @@ public partial class ReaperRotation
 	/// done before it. Without a prediction the length of the pause is unknown, and the cast goes.
 	/// </summary>
 	protected static bool SoulsowFitsThePause => InCombatPause
-		&& !(Service.Config.UseBmrTimeline && BMRActive && BMRDowntimeEndIn is > 0f and < float.MaxValue
-			&& BMRDowntimeEndIn < WeaponRemain + ActionID.SoulsowPvE.GetCastTime());
+		&& !(PauseEndIn is { } end && end < WeaponRemain + ActionID.SoulsowPvE.GetCastTime());
 
 	static partial void ModifyPlentifulHarvestPvE(ref ActionSetting setting)
 	{

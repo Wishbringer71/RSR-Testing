@@ -784,6 +784,8 @@ public static class SleepInterruptWatch
 			return;
 		}
 
+		// A stopped cast never lands, so its enemy is noted here (A1350).
+		LearnedSources.Note(watch.Aim.ActionId, enemy);
 		var took = (float)(watch.CastGoneAt - watch.AppliedAt).TotalSeconds;
 		Record(watch.Aim.ActionId, reading =>
 		{

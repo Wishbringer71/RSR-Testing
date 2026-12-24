@@ -4,8 +4,8 @@ per stage (concept 22, "Satz je Stufe aus den Stufenführern", A627).
 
 Blue Academy (RoarkGit/Blue-Academy, the source of mage.blue) writes one guide per stage with the lists "Required Spells"
 and "Recommended Spells"; each list point names one or more spells by key. The repository carries no licence, so only
-these facts are taken - which spells a point names, in what order, whether it is required, whether it only gives examples
-("such as") and whether it means a filler - never the guides' text. Spell keys become spellbook numbers through
+these facts are taken - which spells a point names, in what order, whether it is required, which kind of spell it asks
+for (a filler, a stun, a heal, physical abilities) and which spell is its example - never the guides' text. Spell keys become spellbook numbers through
 RoarkGit/Limited-Job-Data (spell/spell.yaml), the data the guides are built from.
 
   generate <Blue-Academy checkout> <Limited-Job-Data checkout>
@@ -34,7 +34,11 @@ NOT_INTERRUPTIBLE = re.compile(r'cannot be interrupted', re.I)
 ONLY_NOT_VIBE = re.compile(r'^[^,]*cannot be Vibe Checked\.?$')
 SPELL_ID = re.compile(r'^- id:\s*(\S+)\s*$')
 SPELL_NUMBER = re.compile(r'^\s+number:\s*(\d+)\s*$')
-PICK = re.compile(r'new\((true|false), (true|false), (true|false), \[([0-9, ]*)\]\)')
+PICK = re.compile(r'new\((true|false), Kind\.(\w+), (\d+), \[([0-9, ]*)\]\)')
+# The kind of spell a point asks for, by the words before its example; the first that matches counts.
+KINDS = (('PhysicalAbility', re.compile(r'\bphysical OGCDs?\b', re.I)), ('Stun', re.compile(r'\bstun spell', re.I)),
+         ('Heal', re.compile(r'\bhealing spell', re.I)), ('Filler', re.compile(r'\bfiller\b', re.I)))
+KIND_NAMES = ('Named',) + tuple(name for name, _ in KINDS)
 
 
 def spell_numbers(yaml_text):
@@ -52,8 +56,21 @@ def spell_numbers(yaml_text):
     return numbers
 
 
+def kind_of(point):
+    """(kind, key of the example) of a list point: the words that ask for a kind of spell, and the spell that shows it -
+    the first after "such as", else the point's first. ('Named', None) where only the spells it names will do; an example
+    of a kind these words do not know is ('?', key)."""
+    before, such_as, after = point.partition('such as')
+    keys = SPELL.findall(after if such_as else point)
+    for name, words in KINDS:
+        if words.search(before) and keys:
+            return name, keys[0]
+    return ('?', keys[0]) if such_as and keys else ('Named', None)
+
+
 def read_guide(text, numbers):
-    """[(required, example, filler, [numbers])] for one stage guide; unknown keys are reported, not taken."""
+    """[(required, kind, example, [numbers])] for one stage guide, example 0 where the point asks for no kind; spell keys
+    and kinds that are unknown are reported, not taken."""
     picks, unknown = [], []
     section, point = None, None
 
@@ -67,8 +84,13 @@ def read_guide(text, numbers):
         found = [numbers[k] for k in keys if k in numbers]
         unknown.extend(k for k in keys if k not in numbers)
         if found:
-            lower = point.lower()
-            picks.append((section == 'Required', 'such as' in lower, 'filler' in lower, found))
+            kind, example = kind_of(point)
+            if kind == '?':
+                unknown.append(f'kind of the example {example}')
+            if kind in ('?', 'Named') or example not in numbers:
+                picks.append((section == 'Required', 'Named', 0, found))
+            else:
+                picks.append((section == 'Required', kind, numbers[example], found))
 
     for line in text.splitlines():
         match = SECTION.match(line)
@@ -97,7 +119,7 @@ def read_guide(text, numbers):
             unknown.append(key)
         elif numbers[key] not in listed:
             listed.add(numbers[key])
-            picks.append((False, False, False, [numbers[key]]))
+            picks.append((False, 'Named', 0, [numbers[key]]))
     return picks, unknown
 
 
@@ -159,8 +181,11 @@ def render(stages, source):
         '/// </summary>',
         'internal static class CarnivaleSets',
         '{',
-        '\t/// <summary>One point of a guide\'s list: required or recommended, only examples ("such as"), a filler, its spells.</summary>',
-        '\tinternal readonly record struct Pick(bool Required, bool Example, bool Filler, uint[] Spells);',
+        '\t/// <summary>What a point asks for: only the spells it names, or a kind of spell its example shows.</summary>',
+        f'\tinternal enum Kind : byte {{ {", ".join(KIND_NAMES)} }}',
+        '',
+        '\t/// <summary>One point of a guide\'s list: required or recommended, its kind and the example of it (0 without), its spells.</summary>',
+        '\tinternal readonly record struct Pick(bool Required, Kind Kind, uint Example, uint[] Spells);',
         '',
         '\tinternal static readonly Dictionary<int, Pick[]> Stages = new()',
         '\t{',
@@ -168,9 +193,8 @@ def render(stages, source):
     for stage in sorted(stages):
         lines.append(f'\t\t[{stage}] =')
         lines.append('\t\t[')
-        for required, example, filler, spells in stages[stage]:
-            flags = ', '.join('true' if f else 'false' for f in (required, example, filler))
-            lines.append(f'\t\t\tnew({flags}, [{", ".join(str(n) for n in spells)}]),')
+        for required, kind, example, spells in stages[stage]:
+            lines.append(f'\t\t\tnew({"true" if required else "false"}, Kind.{kind}, {example}, [{", ".join(str(n) for n in spells)}]),')
         lines.append('\t\t],')
     lines.append('\t};')
     lines.append('}')
@@ -181,8 +205,8 @@ def parse_generated(text):
     stages = {}
     for match in re.finditer(r'\[(\d+)\] =\s*\[(.*?)\n\t\t\],', text, re.S):
         stages[int(match.group(1))] = [
-            (r == 'true', e == 'true', f == 'true', [int(n) for n in re.findall(r'\d+', spells)])
-            for r, e, f, spells in PICK.findall(match.group(2))]
+            (r == 'true', kind, int(example), [int(n) for n in re.findall(r'\d+', spells)])
+            for r, kind, example, spells in PICK.findall(match.group(2))]
     return stages
 
 
@@ -210,9 +234,11 @@ def problems(stages, known):
     if not stages:
         found.append('no stage read')
     for stage, picks in stages.items():
-        for i, (_, _, _, spells) in enumerate(picks):
+        for i, (_, kind, example, spells) in enumerate(picks):
             if not spells:
                 found.append(f'stage {stage}, point {i + 1}: no spell')
+            if kind not in KIND_NAMES or (kind == 'Named') != (example == 0) or (example and example not in spells):
+                found.append(f'stage {stage}, point {i + 1}: kind {kind} with example {example}')
             if known is not None:
                 found.extend(f'stage {stage}, point {i + 1}: {n} is no spell number of AozActionTransient'
                              for n in spells if n not in known)
@@ -242,7 +268,7 @@ def self_test():
              '  {{< spell doom >}} work well, too.\n- {{< spell exuviation strategy >}} and {{< spell exuviation >}}\n\n'
              '### Act 1\n\n- {{< spell doom >}} in the walkthrough is no pick.\n')
     picks, unknown = read_guide(guide, numbers)
-    assert picks == [(False, True, True, [1]), (True, False, False, [36, 42]), (True, False, False, [50])], picks
+    assert picks == [(False, 'Filler', 1, [1]), (True, 'Named', 0, [36, 42]), (True, 'Named', 0, [50])], picks
     assert unknown == ['unknown_one'], unknown
     numbers.update({'flying_sardine': 24, 'the_rams_voice': 33, 'ultravibration': 92})
     acts = ('---\ntitle: Y\n---\n\n### Required Spells\n\n- {{< spell the_rams_voice >}}\n\n### Act 1\n\n'
@@ -251,18 +277,33 @@ def self_test():
             'Checked.\n\n### Achievement Info\n\nInterrupt it with {{< spell flying_sardine >}} and use {{< spell doom >}}.\n')
     assert mechanic_keys(acts) == ['flying_sardine', 'the_rams_voice', 'ultravibration'], mechanic_keys(acts)
     picks2, _ = read_guide(acts, numbers)
-    assert picks2 == [(True, False, False, [33]), (False, False, False, [24]), (False, False, False, [92])], picks2
+    assert picks2 == [(True, 'Named', 0, [33]), (False, 'Named', 0, [24]), (False, 'Named', 0, [92])], picks2
     none = '---\nt: Z\n---\n\n### Act 1\n\nBurst cannot be interrupted with {{< spell flying_sardine >}}.\nThe Catoblepas cannot be Vibe Checked.\n'
     assert mechanic_keys(none) == [], mechanic_keys(none)
     six = '---\nt: Z\n---\n\n### Act 2\n\nThe Catoblepas cannot be Vibe Checked, but the other enemies can.\n'
     assert mechanic_keys(six) == ['the_rams_voice', 'ultravibration'], mechanic_keys(six)
-    text = render({2: picks, 5: [(True, False, False, [36])]}, 'test')
-    assert parse_generated(text) == {2: picks, 5: [(True, False, False, [36])]}, parse_generated(text)
-    assert problems({5: [(True, False, False, [36])], 2: picks}, None) == ['stages not ascending']
-    assert problems({2: [(True, False, False, [])]}, None) == ['stage 2, point 1: no spell']
-    assert problems({2: [(True, False, False, [99])]}, {1, 36}) == ['stage 2, point 1: 99 is no spell number of AozActionTransient']
+    text = render({2: picks, 5: [(True, 'Named', 0, [36])]}, 'test')
+    assert parse_generated(text) == {2: picks, 5: [(True, 'Named', 0, [36])]}, parse_generated(text)
+    assert problems({5: [(True, 'Named', 0, [36])], 2: picks}, None) == ['stages not ascending']
+    assert problems({2: [(True, 'Named', 0, [])]}, None) == ['stage 2, point 1: no spell']
+    assert problems({2: [(True, 'Named', 0, [99])]}, {1, 36}) == ['stage 2, point 1: 99 is no spell number of AozActionTransient']
+    for point, expected in (
+            ('A Stun spell, such as {{< spell faze >}}', ('Stun', 'faze')),
+            ('A healing spell, such as {{< spell exuviation >}} or {{< spell pom_cure >}}.', ('Heal', 'exuviation')),
+            ('Filler physical spell, such as {{< spell goblin_punch >}}.', ('Filler', 'goblin_punch')),
+            ('As many physical OGCD spells as you can, such as {{< spell both_ends >}}.', ('PhysicalAbility', 'both_ends')),
+            ('{{< spell saintly_beam >}} or a Fire filler spell, such as {{< spell bomb_toss >}}.', ('Filler', 'bomb_toss')),
+            ('An AOE filler spell and a Lightning filler spell. {{< spell electrogenesis >}} covers both!', ('Filler', 'electrogenesis')),
+            ('{{< spell the_rams_voice >}} for easier healing.', ('Named', None)),
+            ('A Bind spell, such as {{< spell squall >}}.', ('?', 'squall'))):
+        assert kind_of(point) == expected, (point, kind_of(point))
+    assert read_guide('### Required Spells\n\n- A Bind spell, such as {{< spell doom >}}.\n', numbers) == (
+        [(True, 'Named', 0, [42])], ['kind of the example doom'])
+    assert problems({2: [(True, 'Filler', 0, [36])]}, None) and problems({2: [(True, 'Filler', 1, [36])]}, None)
+    assert problems({2: [(True, 'Named', 36, [36])]}, None) and problems({2: [(True, 'Bind', 36, [36])]}, None)
+    assert not problems({2: [(True, 'Filler', 36, [36])]}, None)
     print('self-test ok: spell numbers are read; list points of both sections become picks with their spells in order, '
-          'required, example and filler flags, continuation lines joined, repeated and unknown keys handled, walkthrough '
+          'the kind each asks for and its example (an unknown kind is reported), continuation lines joined, repeated and unknown keys handled, walkthrough '
           'text left out; act text yields Flying Sardine for an interrupt and the Vibe Check spells, not for a negation, '
           'an achievement note or a listed spell; the file round-trips; disorder, empty points and unknown numbers are reported')
     return 0
@@ -279,7 +320,7 @@ def main(argv):
                    for p in (academy, data)]
         stages, unknown = collect(academy, data)
         for u in unknown:
-            print(f'unknown spell key, left out: {u}')
+            print(f'unknown, left out: {u}')
         OUT.write_text(render(stages, f'RoarkGit/Blue-Academy {commits[0]} and RoarkGit/Limited-Job-Data {commits[1]}'),
                        encoding='utf-8')
         print(f'{OUT.relative_to(ROOT)}: {len(stages)} stage(s), {sum(len(p) for p in stages.values())} point(s)')

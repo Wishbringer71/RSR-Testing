@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""The Samurai against The Balance: Higanbana, Meikyo Shisui and Sen in SAM_Reborn's single-target loop (concept 14,
-"Vergleich mit The Balance", A381).
+"""The Samurai against The Balance: Higanbana, Meikyo Shisui and Sen in SAM_Reborn's single-target loop (concept 01,
+"Meikyo Shisui und Higanbana", A381).
 
 Not a code scanner - a model calculator. The question: The Balance (Samurai Basic Guide, "Patch Applicable: 7.4", read
 26.10.2026) uses Meikyo Shisui in every 60-s window to put Higanbana up "right on time" - Iaijutsu does not use up a
@@ -31,6 +31,7 @@ GCD = round(2.5 * 0.87, 2)       # under Fuka
 WEAVE = 0.7
 HIGANBANA = 60.0
 HIGANBANA_TICK = 3.0
+HIGANBANA_TIME_TO_KILL = 48.0     # HiganbanaPvE TimeToKill
 REFRESH_GCDS = 6                  # HiganbanaPvE StatusRefreshGcdCount
 BUFF = 40.0
 BUFF_ENDING = 5.0                 # WillFugetsuEnd / WillFukaEnd
@@ -73,6 +74,7 @@ def new_state():
     s.last = None
     s.dup_sen = 0
     s.log = []
+    s.end, s.cut = float("inf"), 0.0   # when the target falls, and the time Higanbana needs before it
     s.counts = {}
     return s
 
@@ -103,6 +105,11 @@ def higan_due(s, t):
     return s.higan_until - t <= REFRESH_GCDS * GCD
 
 
+def higanbana_comes(s, t):
+    """SAM_Reborn.HiganbanaComes on one target: not where it falls before the "Time to kill" of Higanbana (s.cut) is over."""
+    return s.end - t >= s.cut
+
+
 def choose_gcd(s, t, no_refresh=False, policy="rsr"):
     """SAM_Reborn.GeneralGCD for one boss target; Higanbana goes under Meikyo Shisui, as The Balance does ("Iaijutsu
     does not count as one of the three Weaponskills on Meikyo") - except under policy 'hold', the rule before A962."""
@@ -112,7 +119,7 @@ def choose_gcd(s, t, no_refresh=False, policy="rsr"):
             return "ogi"
     if (buffs(s, t) and s.fugetsu_until - t > BUFF_ENDING and s.fuka_until - t > BUFF_ENDING
             and (policy != "hold" or not meikyo(s, t)) and len(s.sen) == 1 and higan_due(s, t)
-            and not no_refresh):
+            and not no_refresh and higanbana_comes(s, t)):
         return "higanbana"
     # UseAoeFinishers: Kaeshi Namikiri
     if s.kaeshi_namikiri:
@@ -201,6 +208,7 @@ def choose_meikyo(s, t, policy):
     if meikyo(s, t):
         return False
     tsubame_ready = s.tsubame is not None and s.tsubame_until > t
+    comes = higanbana_comes(s, t)
     if policy == "hold":
         near_cap = s.meikyo_charges + GCD / MEIKYO_RECAST >= 2
         if not (tsubame_ready or near_cap):
@@ -215,13 +223,13 @@ def choose_meikyo(s, t, policy):
     # one more trigger - the "15 second rule": Higanbana runs out while Sen are being built, the combo is finished, so
     # Meikyo brings the Sen; that trigger may spend the last charge.
     due = higan_due(s, t)
-    fifteen = due and len(s.sen) != 1 and s.combo is None
+    fifteen = due and comes and len(s.sen) != 1 and s.combo is None
     near_cap = s.meikyo_charges + GCD / MEIKYO_RECAST >= 2
     if not (near_cap or tsubame_ready or fifteen) and s.meikyo_charges < 2:
         return False
     if s.meikyo_charges < 1:
         return False
-    outer = (not buffs(s, t)) or s.higan_until > t
+    outer = (not buffs(s, t)) or s.higan_until > t or not comes
     inner = (not buffs(s, t)) or tsubame_ready or s.last == "tendo_kaeshi" or fifteen
     return outer and inner
 
@@ -242,8 +250,9 @@ def choose_ogcd(s, t, combat, policy="rsr"):
     return None
 
 
-def run(fight=600.0, trace=False, no_refresh=False, policy="rsr"):
+def run(fight=600.0, trace=False, no_refresh=False, policy="rsr", cut=0.0):
     s = new_state()
+    s.end, s.cut = fight, cut
     # Countdown: Meikyo Shisui at -14 s (The Balance and RSR's default), one charge spent.
     s.meikyo_charges = 1.0 + 14.0 / MEIKYO_RECAST
     s.meikyo_stacks, s.meikyo_until, s.tendo_until = MEIKYO_STACKS, MEIKYO_TIME - 14.0, TENDO_TIME - 14.0
@@ -308,11 +317,37 @@ def self_test():
     s.fugetsu_until = s.fuka_until = 30.0
     s.higan_until, s.higan_casts, s.meikyo_charges = 8.0, 1, 1.0
     assert not choose_meikyo(s, 0.0, "hold") and choose_meikyo(s, 0.0, "balance") and choose_meikyo(s, 0.0, "rsr")
+    # Higanbana with less of the target's life left than it needs: not cast, and Meikyo no longer waits for it.
+    s = new_state()
+    s.sen = {"getsu"}
+    s.fugetsu_until = s.fuka_until = 30.0
+    s.end, s.cut = 40.0, 48.0
+    assert choose_gcd(s, 0.0) != "higanbana"
+    s.sen, s.tsubame, s.tsubame_until = set(), "kaeshi", 20.0
+    assert choose_meikyo(s, 0.0, "rsr")
+    s.end = 60.0
+    assert not choose_meikyo(s, 0.0, "rsr")
     # Constructed defect: Higanbana never refreshed must show as lost uptime - a silent full uptime would not be.
     broken = run(no_refresh=True)
     assert summary(broken)["higanbana uptime"] < 0.5, summary(broken)
     print("self-test ok: Iaijutsu choice, Higanbana under Meikyo and the 15 second rule per policy, the never-refreshed"
           " Higanbana shows as lost uptime")
+
+
+def time_to_kill(cut):
+    """What the "Time to kill" of Higanbana brings on a boss, in potency a fight: the mean over every fight length from
+    20 to 419 s and three GCD lengths, and the same for the fights under 100 s."""
+    global GCD
+    keep, every, short = GCD, {}, {}
+    try:
+        for GCD in (2.10, 2.17, 2.24):
+            gains = {f: summary(run(fight=float(f), cut=cut), float(f))["potency"] - summary(run(fight=float(f)), float(f))["potency"]
+                     for f in range(20, 420)}
+            under = [g for f, g in gains.items() if f < 100]
+            every[GCD], short[GCD] = sum(gains.values()) / len(gains), sum(under) / len(under)
+    finally:
+        GCD = keep
+    return every, short
 
 
 def grid():
@@ -349,6 +384,10 @@ if __name__ == "__main__":
         print(f"The Balance's Meikyo use (SAM_Reborn's) against the former rule over {len(g)} combinations of GCD, refresh window and fight"
               f" length: mean {sum(g) / len(g):+.2f} %, from {min(g):+.2f} % to {max(g):+.2f} %, lower in"
               f" {sum(1 for x in g if x < 0)}")
+        every, short = time_to_kill(HIGANBANA_TIME_TO_KILL)
+        for gcd in every:
+            print(f"Higanbana's time to kill of {HIGANBANA_TIME_TO_KILL:.0f} s on a boss, GCD {gcd}: {every[gcd]:+.0f} potency a fight of"
+                  f" 20 to 419 s, {short[gcd]:+.0f} in fights under 100 s")
     if "-t" in sys.argv:
         for e in s.log:
             print(e)

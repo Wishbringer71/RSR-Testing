@@ -23,10 +23,10 @@ internal enum UsageHint : byte
 	[Description("Actions tab: click an action icon to configure, enable/disable, or set hotkeys.")]
 	Hint07,
 
-	[Description("Actions: toggle 'Show on CD Window' to include an action in the cooldown overlay.")]
+	[Description("Actions: turn an action off, and RSR no longer uses it on its own.")]
 	Hint08,
 
-	[Description("Actions: enable 'Intercepted' to let RSR fire an action you queue (PvE only).")]
+	[Description("Actions: turn on 'Allow intercepting this action', and RSR uses the action you press at the next fitting moment.")]
 	Hint09,
 
 	[Description("Appearance > Information: enable the server info bar status, toasts, the changelog popup, and these hints.")]
@@ -47,7 +47,7 @@ internal enum UsageHint : byte
 	[Description("List tab: manage dispels, priority statuses, knockbacks, invincibility, and no-casting lists.")]
 	Hint15,
 
-	[Description("List tab: use 'Reset and Update' to restore curated lists quickly.")]
+	[Description("List tab: a list's Reset button clears your additions and removals; the built-in list updates with RSR on its own.")]
 	Hint16,
 
 	[Description("Status lists: press '+' to search by name or ID; fuzzy search is supported.")]

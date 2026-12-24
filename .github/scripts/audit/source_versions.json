@@ -3,8 +3,8 @@
  "sources": [
   {
    "repo": "aers/FFXIVClientStructs",
-   "commit": "7032db42d8ba803df288fd34d070a035c44abe85",
-   "date": "2026-12-14",
+   "commit": "996502744f041bcdef47e3b57498bca4a8fe7518",
+   "date": "2026-12-24",
    "use": "Client-API"
   },
   {
@@ -21,39 +21,51 @@
   },
   {
    "repo": "awgil/ffxiv_bossmod",
-   "commit": "0be4fc0c6033342b9a0e60d22173d415d2a18959",
-   "date": "2026-12-14",
+   "commit": "f078ceb299fa9513e9fea13dd7e705fbdd81cbe6",
+   "date": "2026-12-24",
    "use": "BossMod (Original)"
   },
   {
    "repo": "BeirutaNa1na/RotationSolverReborn",
-   "commit": "aed18130c07f75761c9ec733156356a54c32786e",
-   "date": "2026-12-09",
+   "commit": "2141ce16d23910f49e538030695dafbb7a826177",
+   "date": "2026-12-16",
    "use": "Beiruta-Rotationen"
   },
   {
    "repo": "dajoey/lalalazy",
-   "commit": "4a9f85f4e99e9563b54aec2e4f94cad319c5b2ee",
-   "date": "2026-12-14",
+   "commit": "bcc135a06000af92c580d0ed844c8ceeffc42e7f",
+   "date": "2026-12-24",
    "use": "GluttonyCombo, LazyCrucible: Crucible-Aufzeichnungen, Sanduhr, Futter (A674, A679)"
   },
   {
    "repo": "FFXIV-CombatReborn/BossmodReborn",
-   "commit": "7a157cc18bafd99d133f6f8d35faf909a70e27b8",
-   "date": "2026-12-13",
+   "commit": "0d49a80c0be5000bebde735f95d16dc5c88bea79",
+   "date": "2026-12-24",
    "use": "Crucible-Module, Mechaniken, Vertrag mit RSR (Konzept 21, Code.md), Blickliste GazeActions.g.cs (Konzept 13), Projektion in die 3D-Welt und Ringe im Modulcode (Konzept 13, A921)"
   },
   {
+   "repo": "FFXIV-CombatReborn/NoSillyReborn",
+   "commit": "cd9d24346512b7d0ad45039c5a3a19df0166be7b",
+   "date": "2026-12-13",
+   "use": "NoSillyReborn: Abfangen von Drücken (Konzept 03, „Zielkreis von Hand“, A1205)"
+  },
+  {
    "repo": "getsetmind/dalamudmcp",
-   "commit": "7d485aa7a",
-   "date": "2026-12-06",
+   "commit": "58ce67fc127de453d47e6032594eee5388455b12",
+   "date": "2026-12-24",
    "use": "Automatisierung (A160)"
   },
   {
    "repo": "goatcorp/Dalamud",
-   "commit": "ccac3bfac84ca2538148ede23ff390c1bf1197e9",
-   "date": "2026-12-12",
+   "commit": "9ba2d91da0ece86b41c46ed69ff520b3d20bd7d6",
+   "date": "2026-12-24",
    "use": "Client-API"
+  },
+  {
+   "repo": "Infiziert90/MOActionPlugin",
+   "commit": "8c8ba6003d6d419b8f7771e45072098e48d42d09",
+   "date": "2026-05-07",
+   "use": "MOAction: Bodenziel über Aktionsstapel (Konzept 03, „Zielkreis von Hand“, A1205)"
   },
   {
    "repo": "joshua88wa/FFXIV-Dalamud-BlueMageSetBuilder",
@@ -87,8 +99,8 @@
   },
   {
    "repo": "letsI-MA/BLUnion",
-   "commit": "ba7a51dc19e09e3e1353b4ea4f9eca078196a48c",
-   "date": "2026-10-28",
+   "commit": "48997e2eaa4cf05109dbc2489125ec2b4ec42be6",
+   "date": "2026-12-24",
    "use": "Blaumagier"
   },
   {
@@ -99,14 +111,14 @@
   },
   {
    "repo": "LTS-FFXIV/RebornMaterial",
-   "commit": "fbbaa4c46db4c0a0eb9484cc2dca53c8e916fbc2",
-   "date": "2026-12-14",
+   "commit": "df5c52e2de3f6053cf01830c64d556ee12a10bd8",
+   "date": "2026-12-24",
    "use": "Oberfläche (Hilfsfenster)"
   },
   {
    "repo": "NightmareXIV/ECommons",
-   "commit": "0c175f096d40f4bb339835185d4dff2988848dc3",
-   "date": "2026-12-12",
+   "commit": "6542b452201d1ef2ba9198d6459f47695078ffd9",
+   "date": "2026-12-24",
    "use": "Client-API"
   },
   {
@@ -117,14 +129,14 @@
   },
   {
    "repo": "ofnature/Daedalus",
-   "commit": "2faeed132cca8233a28c64271ce5ef4fe9a6d134",
-   "date": "2026-12-13",
+   "commit": "f6d1bcb4e3560e4b2eafa93f6bee78f4f3bd17e9",
+   "date": "2026-12-24",
    "use": "Feldnotizen, Rotationen aller Jobs, Crucible (A600, A660)"
   },
   {
    "repo": "OverlayPlugin/cactbot",
-   "commit": "36b206c78",
-   "date": "2026-12-10",
+   "commit": "3b179f895b994fdd7c40fb3643b0b7dd1778b68d",
+   "date": "2026-12-24",
    "use": "Mitschnittformat, Zeitleisten"
   },
   {
@@ -183,9 +195,15 @@
   },
   {
    "repo": "t3knical/DalamudPlugins",
-   "commit": "0d83cb26371275231b49f3f2b4b5d4a260737a93",
-   "date": "2026-12-13",
+   "commit": "546f5487ad6a25791d008f10a92e484477ed251f",
+   "date": "2026-12-24",
    "use": "Tekz-BossmodReborn-Fork (Zielvorrang je Kampf), BeastMasterHelper (A667)"
+  },
+  {
+   "repo": "UnknownX7/ReAction",
+   "commit": "9436e0c72c569b5518c67bda2e29f44822c68ea0",
+   "date": "2026-04-29",
+   "use": "ReAction: Aktionsstapel, Bodenziel ohne Kreis (Konzept 03, „Zielkreis von Hand“, A1205)"
   },
   {
    "repo": "xenofei/CrucibleSux",
@@ -195,8 +213,8 @@
   },
   {
    "repo": "xivanalysis/xivanalysis",
-   "commit": "9ff56fbf9f10bc7efd0cccb2e21790e79ef0bb90",
-   "date": "2026-12-05",
+   "commit": "449ae54a6296c66d513c56b3e93de522b8dcddf9",
+   "date": "2026-12-24",
    "use": "Bewertung je Job (konzepte.md)"
   },
   {
@@ -207,8 +225,8 @@
   },
   {
    "repo": "xivdev/EXDSchema",
-   "commit": "01386944cedc24d67b69949daca7a0cdf84b3eaf",
-   "date": "2026-09-09",
+   "commit": "2e0a4de4fad13888bce13030e23e3781915c0c36",
+   "date": "2026-12-16",
    "use": "Spaltennamen der Blätter"
   },
   {
@@ -219,8 +237,8 @@
   },
   {
    "repo": "Soreepeong/XivAlexander",
-   "commit": "e18b193f20bd2a951ceae6af738a45f59d94a739",
-   "date": "2026-12-09",
+   "commit": "f20c2ff58ac50af26c811655165cdb7e525262b2",
+   "date": "2026-12-24",
    "use": "Animationssperre: Netzlaufzeit am Socket, Serveranteil (A753)"
   },
   {
@@ -231,21 +249,21 @@
   },
   {
    "repo": "priestkos/KosHome",
-   "commit": "0d53ed421fa5c1ebe71c939cf13b2b3689c527e3",
-   "date": "2026-12-09",
+   "commit": "8f191733f2b8f95c82fb350c5a00aeb7c0395410",
+   "date": "2026-12-24",
    "use": "PvP: Frontline-Strategie, FrontlineAdvisor als App darin (Konzept 25, Quellen; A1005)"
   },
   {
    "repo": "PunishXIV/Splatoon",
-   "commit": "3d64cc0c9a40bc16856e39ca357637a2c34c2367",
-   "date": "2026-12-09",
+   "commit": "076a448ea89046cf6a41281c792de959a938336d",
+   "date": "2026-12-16",
    "use": "Projection, IPC, Einstellungen der Projection (Konzept 13, A920, A921)"
   },
   {
    "repo": "awgil/ffxiv_navmesh",
    "commit": "38d2a24",
    "date": "2026-11-06",
-   "use": "vnavmesh: floor under a landing point (IPC), concept 05, A934"
+   "use": "vnavmesh: floor under a landing point (IPC), concept 03, A934"
   },
   {
    "repo": "baanderson40/unbroken-helper",
@@ -267,9 +285,33 @@
   },
   {
    "repo": "xivintheshell/xivintheshell",
-   "commit": "beef6940fc689cb8a83c867f09461c1a31cab3c1",
-   "date": "2026-12-13",
+   "commit": "3c2ea72e00ad1d3cf3bc844eaa05526a9b17dcb3",
+   "date": "2026-12-24",
    "use": "Jobsimulatoren aller Jobs samt Blaumagier: Potenzen, Ticks, Zeiten (Konzept 14, A1005)"
+  },
+  {
+   "repo": "xiv-gear-planner/gear-planner",
+   "commit": "bbb59d0cc459382577bb807c4930a5ddb0778f99",
+   "date": "2026-12-24",
+   "use": "Formeln der Charakterwerte, Grenze je Gegenstand, Kappe bei Synchronisation, Materia-Löser (Konzept 26, A1171)"
+  },
+  {
+   "repo": "Kouzukii/ffxiv-characterstatus-refined",
+   "commit": "0e4b68c689ca8b66f1146bc5e39746597b43855d",
+   "date": "2026-12-18",
+   "use": "Stufenwerte und Stufen je Charakterwert im Charakterfenster (Konzept 26, A1171)"
+  },
+  {
+   "repo": "thewakingsands/ffxiv-datamining-cn",
+   "commit": "8e2848311c2b15a0c675752ab234851cd866a34c",
+   "date": "2026-12-24",
+   "use": "Chinesische Aktionsnamen für die Übersetzungen (A1510)"
+  },
+  {
+   "repo": "Ra-Workspace/ffxiv-datamining-ko",
+   "commit": "6785cef83d62da676610c413f547744f1c3967ca",
+   "date": "2026-12-24",
+   "use": "Koreanische Aktionsnamen für die Übersetzungen (A1510)"
   }
  ]
 }

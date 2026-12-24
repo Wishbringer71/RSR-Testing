@@ -37,7 +37,9 @@ public static partial class Watcher
 			+ $" {OtherConfiguration.SleepDiminishing.Count} kind limit(s) ({OtherConfiguration.SleepStoreState})"
 			+ $" | casts seen to harm beyond the hit {OtherConfiguration.HarmfulEnemyCasts.Count} ({OtherConfiguration.HarmfulCastsStoreState})"
 			+ $" | sleep locks: {SleepInterruptWatch.LockSummary()}"
-			+ $" | hit series {OtherConfiguration.HitSeriesOnPlayer.Count} action(s) ({OtherConfiguration.HitSeriesStoreState})"
+			+ $" | hit series {OtherConfiguration.HitSeriesOnPlayer.Count} action(s) ({OtherConfiguration.HitSeriesStoreState}),"
+			+ $" damage of {OtherConfiguration.HitSeriesShareOnPlayer.Count} ({OtherConfiguration.HitSeriesShareStoreState}),"
+			+ $" party heal tools held from a light series {config.HoldPartyHealToolsFromLightSeries}"
 			+ $" | heal over time against damage over time {config.HotAgainstDot},"
 			+ $" damage over time learned in {OtherConfiguration.DotOnParty.Count} area(s) ({OtherConfiguration.DotStoreState})"
 			+ $" | casts laying a status that damages every action {ActionPenaltyWatch.LearnedCount}, {ActionPenaltyWatch.RefutedCount} refuted"
@@ -82,6 +84,10 @@ public static partial class Watcher
 			{
 				DotTickTracker.RecordTick(entityId, Environment.TickCount64);
 				DotOnParty.RecordDotTick(entityId, p1, p2);
+				if (p1 == 0)
+				{
+					FamiliarDot.Record(entityId, p2);
+				}
 
 				// Concept 03 (A723): the tick of the one damage over time a member carries is its layer's damage on the party.
 				if (p1 == 0 && p2 != 0 && DotOnParty.TryOnlySource(entityId, out var layer))
@@ -98,7 +104,7 @@ public static partial class Watcher
 			else if (category == HotTickCategory)
 			{
 				DotOnParty.RecordHotTick(entityId, p1, p2);
-				HealFromOthers.RecordTick(entityId, p1);
+				HealFromOthers.RecordTick(entityId, p1, p2);
 			}
 			else if (category == CancelAbilityCategory && entityId == Player.Object?.EntityId)
 			{
@@ -198,14 +204,19 @@ public static partial class Watcher
 			// Every set, from any source: the stuns that matter come from the party, so this sits before
 			// every filter below.
 			ObserveStuns(set);
+			FamiliarAreas.Observe(set, playerObject.GameObjectId);
 			ObserveSleep(set, playerObject.GameObjectId);
 			// Concept 23, G7 (A994): which enemies the party hits, for the deep dungeons' sleep.
 			DeepDungeonCrowd.ObservePartyHit(set, playerObject.GameObjectId);
 			// A landing that lays a status damaging every action teaches its action, from any source (A439).
 			ActionPenaltyWatch.ObserveLanding(set);
+			// A1284: whether the end of a status that forbids acting hit the player, and whether an action of his was close to it.
+			NoCastingStatusHelper.ObserveHitOnSelf(set, playerObject.GameObjectId);
 			// A783: whether a gaze RSR turned for still harmed the player.
 			GazeWatch.ObserveLanding(set);
-			// Concept 05 (A935): a death wall's ring on a party member, the first contact with the arena's edge.
+			// Concept 03, "Sonderaktionen und Ausnahmen einzelner Kämpfe" (A1486): what comes before Lakshmi's Alluring Embrace.
+			EncounterGuard.ObserveLanding(set);
+			// Concept 03, "Arenagrenzen ohne BossMod-Modul" (A935): a death wall's ring on a party member, the first contact with the arena's edge.
 			ArenaEdgeWatch.ObserveLanding(set);
 			// Concept 03, F, K3 (A904): the raid buffs of the other members, for when the group's next window comes.
 			GroupBurstWatch.Observe(set, playerObject.GameObjectId);
@@ -253,6 +264,13 @@ public static partial class Watcher
 
 				// How dangerous it is: its damage on the party, and its heals on other enemies (concept 03, A541).
 				RecordEnemyDanger(set, striker, playerObject);
+				// Concept 13, "Stufe 5" (A1350): who used the action and where, for the learned tables.
+				if (set.Action is { } used)
+				{
+					LearnedSources.Note(used.RowId, striker);
+				}
+
+				RecordAbsorbed(set, striker, playerObject);
 				// Concept 08 (A995): whether its cast harmed beyond the hit, for the stop of its next cast.
 				ObserveHarmfulCast(set, striker, playerObject);
 
@@ -280,11 +298,13 @@ public static partial class Watcher
 			if (IsHostileSource(set) && set.Source is IBattleChara source
 				&& set.Action is { } marked && marked.GetActionCate() != ActionCate.Autoattack)
 			{
-				// An action on the area list has hit every party member at least once: a raidwide, not the
-				// tankbuster a marker names, even when it lands on the marked member while the marker stands -
-				// Feldgeschrei and Wehklagen went into the tankbuster table and to the tank swap that way (traces of
-				// 22. and 23.10.2026, A337). It still confirms the marker; that error leans the safe way (concept 15).
+				// An action on the area list has hit every party member at least once: a raidwide, not the tankbuster a
+				// marker names, even when it lands on the marked member while the marker stands - Feldgeschrei and
+				// Wehklagen went into the tankbuster table and to the tank swap that way (traces of 22. and 23.10.2026,
+				// A337). It still confirms the marker; that error leans the safe way (concept 09, "Tankbuster-Marker:
+				// Erkennung und Negativliste").
 				var partyWide = TankbusterTable.IsPartyWide(marked.RowId);
+				ScoreSmallCastHold(set, marked);
 				var markedForPlayer = false;
 				var tankbusterForPlayer = 0u;
 				var reached = -1;
@@ -318,7 +338,14 @@ public static partial class Watcher
 
 							counted = TankbusterTable.Record(marked, struck, source,
 								DamageShareOn(set, effect.TargetID, Math.Max(1u, struck.MaxHp)),
-								struck.IsJobCategory(JobRole.Tank) ? StatusesAppliedTo(set, effect.TargetID) : _noStatuses, isTankbuster, reached);
+								struck.IsJobCategory(JobRole.Tank) ? StatusesAppliedTo(set, effect.TargetID) : _noStatuses, isTankbuster, reached,
+								AbsorbedDamage.Follow(set, struck));
+						}
+
+						// Before the tank swap asks, below: what this tankbuster laid on the tank it hit (A1379).
+						if (isTankbuster && !partyWide && Svc.Objects.SearchById(effect.TargetID) is IBattleChara tank && tank.IsJobCategory(JobRole.Tank))
+						{
+							StatusHelper.NoteTankbusterStatuses(StatusesAppliedTo(set, effect.TargetID));
 						}
 
 						// Marker and tank swap read the table under the id the series lies under, the cast's where one explains
@@ -355,6 +382,7 @@ public static partial class Watcher
 
 				if (hitPlayer)
 				{
+					RaiseProtection.NoteHitOnPlayer(marked.RowId, hitShare);
 					DefenseTrace.Line($"hit you: {marked.Name.ExtractText()} #{marked.RowId} from {source.Name.TextValue}"
 						+ $" for {hitShare:P0} of max HP, {set.TargetEffects.Length} targets"
 						+ (!markedForPlayer ? string.Empty
@@ -365,7 +393,7 @@ public static partial class Watcher
 					// reaches him anywhere and says nothing about the spot.
 					if (!partyWide)
 					{
-						PositionalMove.HitOnPlayer(marked.Name.ExtractText());
+						PositionalMove.HitOnPlayer(set, marked, markedForPlayer);
 					}
 
 					TankSwapWatch.RecordHitOnPlayer(tankbusterForPlayer != 0 ? tankbusterForPlayer : marked.RowId, marked.Name.ExtractText(),
@@ -376,8 +404,12 @@ public static partial class Watcher
 					if (markedForPlayer || (!partyWide && OtherConfiguration.HostileCastingTank.Contains(marked.RowId)))
 					{
 						TankbusterForecast.RecordHitOnPlayer();
+						DataCenter.CheckUnnamedTankbuster(marked.Name.ExtractText());
 					}
-					HitSeries.RecordHit(marked.RowId, hitShare > 0f, DamagedPartyMembers(set) > 1);
+					HitSeries.RecordHit(marked.RowId, hitShare, UnmitigatedShare(hitShare, marked.RowId, playerObject, source),
+						DamagedPartyMembers(set) > 1);
+					AddAbsorbedToSeriesAndSwap(set, playerObject, source, marked.RowId,
+						tankbusterForPlayer != 0 ? tankbusterForPlayer : marked.RowId, hitShare);
 				}
 
 				// Before the source filter below: the follow-up often comes from an untargetable helper.
@@ -406,12 +438,7 @@ public static partial class Watcher
 			}
 
 			DataCenter.AddDamageRec(damageRatio);
-
-			// Settles an open hold of a predicted mitigation. The hold claims a bigger hit is still
-			// coming; this is where the fight answers that, with no reading and no report in
-			// between. Called for every hit, including the small ones, because a window that closes
-			// without a big hit is exactly what marks the hold as wrong.
-			DataCenter.ScoreProactiveHold(damageRatio);
+			DataCenter.AddStreamHit(damageRatio, battle.GameObjectId);
 
 			foreach (var effect in set.TargetEffects)
 			{
@@ -515,18 +542,9 @@ public static partial class Watcher
 						partyById[pm.GameObjectId] = pm;
 					}
 
-					// The hardest this action has been seen to hit anyone in this set, as a share of
-					// that member's maximum HP. The share does not age with item level or content
-					// sync the way an amount would, and the highest share belongs to whoever is worst
-					// off against it - which is what a decision about mitigating it would ask.
-					var shares = new Dictionary<ulong, float>();
-					var beyondHealth = 0;
-					var hardestBeyond = 0f;
-					var vulnerableMeasured = false;
-
-					// Damage entries on party members, and those of them at zero on a member who carried no barrier.
-					var damageEntries = 0;
-					var zeroWithoutBarrier = 0;
+					// What the action takes from each member, as a share of his maximum HP: it does not age with item
+					// level or content sync the way an amount would, and the highest belongs to whoever is worst off.
+					var landing = new AreaLanding(set.Action!.Value, set.Action!.Value.RowId, battle);
 
 					foreach (var effect in set.TargetEffects)
 					{
@@ -551,30 +569,7 @@ public static partial class Watcher
 							reachedMembers++;
 						}
 
-						damageEntries++;
-						if (!landed && member.GetObjectShield() == 0)
-						{
-							zeroWithoutBarrier++;
-						}
-
-						// Only a real amount measures anything. A barrier makes no zero - the figure carries what it
-						// absorbed (A449) -, so a zero entry is a hit that did nothing; with no barrier on anyone reached
-						// (zeroWithoutBarrier below) the action is read as dealing nothing. For the intake above a zero
-						// counts with the flag only, as before. Nor does a hit beyond the member's whole health and barrier (TryAreaShare):
-						// it says the member missed the mechanic, not how hard the cast hits the rest.
-						if (landed && member.MaxHp > 0)
-						{
-							if (TryAreaShare(FullAmount(damageEffect), member, set.Action!.Value.RowId, battle, out var share))
-							{
-								shares[member.GameObjectId] = Math.Max(shares.GetValueOrDefault(member.GameObjectId), share);
-								vulnerableMeasured |= member.CarriesVulnerabilityUp();
-							}
-							else
-							{
-								beyondHealth++;
-								hardestBeyond = Math.Max(hardestBeyond, (float)FullAmount(damageEffect) / member.MaxHp);
-							}
-						}
+						NoteAreaHit(landing, set, member, FullAmount(damageEffect), battle);
 					}
 
 					if (intakeOpen && reachedMembers == partyMemberCount
@@ -583,61 +578,13 @@ public static partial class Watcher
 						_ = OtherConfiguration.SaveHostileCastingArea();
 					}
 
-					// A listed action is rated by its series (SeriesShare); an unlisted one is not measured at all.
-					var seriesSpan = 0f;
-					var highestShare = OtherConfiguration.HostileCastingArea.Contains(set.Action!.Value.RowId)
-						? SeriesShare(set.Action!.Value.RowId, shares, battle, out seriesSpan) : 0f;
-
-					// Recording how hard it hits. DataCenter.AreaCastIsWorthMitigating reads this, and
-					// the store is what carries a reading past the end of a session: without it every
-					// login would start from nothing and a fight progged over several evenings would
-					// never leave the unrated state. In repeated content one clear rates it.
-					//
-					// Two conditions, and they are deliberately not the intake's. First, the id has
-					// to be a known area action already: the strict "every member was hit" test is
-					// right for deciding what belongs in the list and wrong for measuring one, since
-					// a raidwide with a member dead, invulnerable or out of range would throw the
-					// reading away - in exactly the hard fights where it matters most. Second, every
-					// reading goes to the table's revisions, which give the readers the highest one
-					// (concept 13, "Stufe 1"). The mitigation the effect texts rate is divided out
-					// (TryAreaShare); what they do not rate leaves a reading low - a barrier does not, its part is in the figure (A449) -,
-					// and the highest value ever seen is the one a hit under less of it brings.
-					// The line above said "measured" before the amount was known; say what the reading
-					// was, or that there was none.
-					// Above the level the content syncs to or in an unrestricted party (A466), every reading is smaller than in sync and would rate the action too
-					// small for the synced runs after it: none is stored, a rating of 0 neither (A452).
-					var outOfContentSync = DataCenter.OutOfContentSync;
-					if (damageRatio > 0f && OtherConfiguration.HostileCastingArea.Contains(set.Action!.Value.RowId))
+					// A listed action is rated by its series, an unlisted one is not measured at all. Whether every member
+					// was hit is the intake's question, not the reading's: a raidwide with a member dead, invulnerable or
+					// out of range would throw the reading away in exactly the hard fights where it matters most.
+					if (OtherConfiguration.HostileCastingArea.Contains(set.Action!.Value.RowId))
 					{
-						if (highestShare > 0f && outOfContentSync)
-						{
-							DataCenter.RecordAreaMeasurementOutcome(set.Action!.Value.RowId,
-								$"not measured - {DataCenter.OutOfContentSyncReason}", $" ({highestShare:P0} of max HP unmitigated)");
-						}
-						else if (highestShare > 0f)
-						{
-							DataCenter.RecordAreaMeasurementOutcome(set.Action!.Value.RowId, "measured",
-								$" at {highestShare:P0} of max HP unmitigated");
-						}
-						else if (beyondHealth > 0)
-						{
-							DataCenter.RecordAreaMeasurementOutcome(set.Action!.Value.RowId,
-								"not measured - every hit beyond max HP and barrier");
-						}
-						else
-						{
-							DataCenter.RecordAreaMeasurementOutcome(set.Action!.Value.RowId,
-								"not measured - no amount read from a party member");
-						}
-					}
-
-					// What the measurement left out, so a trace shows the kill mechanic beside the reading
-					// the cast was given instead.
-					if (beyondHealth > 0 && OtherConfiguration.HostileCastingArea.Contains(set.Action!.Value.RowId))
-					{
-						DefenseTrace.Line($"area cast {set.Action!.Value.Name.ExtractText()} #{set.Action!.Value.RowId}:"
-							+ $" {beyondHealth} hit beyond max HP and barrier (up to {hardestBeyond:P0}) not measured,"
-							+ $" measured {highestShare:P0} unmitigated");
+						landing.HurtPlayer = damageRatio > 0f;
+						SubmitAreaLanding(landing);
 					}
 
 					// Whether this landing reached the player (A205). Recorded apart from the setting that
@@ -662,6 +609,8 @@ public static partial class Watcher
 						// A landing that reached nobody in the party carried no hit; if one comes, it comes as
 						// a same-named action, and that one settles both records (RecordFollowUpOfEmptyLanding).
 						var damagedMembers = DamagedPartyMembers(set);
+						NoteReachedOthers(set.Action!.Value.RowId, reachedPlayer, damagedMembers);
+						NoteFirstPart(set, set.Action!.Value);
 						var landedName = set.Action!.Value.Name.ExtractText();
 						lock (_emptyLandingByName)
 						{
@@ -683,29 +632,6 @@ public static partial class Watcher
 							+ $" ({damagedMembers} party members reached)");
 					}
 
-					if (highestShare > 0f && !outOfContentSync && OtherConfiguration.HostileCastingArea.Contains(set.Action!.Value.RowId))
-					{
-						// Every reading, not only an increase: the revisions count it in its game version and keep the
-						// highest for the readers, as written here before (concept 13, "Stufe 1").
-						var id = set.Action!.Value.RowId;
-						OtherConfiguration.MeasureAreaShare(id, highestShare, IsCleanAreaReading(battle, vulnerableMeasured));
-						RecordAreaSeriesSpan(id, seriesSpan);
-						MarkMeasuredUnmitigated(id);
-					}
-					else if (highestShare == 0f && !outOfContentSync && beyondHealth == 0 && zeroWithoutBarrier > 1 && zeroWithoutBarrier == damageEntries
-						&& OtherConfiguration.HostileCastingArea.Contains(set.Action!.Value.RowId)
-						&& !OtherConfiguration.HostileCastingAreaPotential.ContainsKey(set.Action!.Value.RowId))
-					{
-						// A landing that dealt nothing to members nobody shielded: zero here is not a hit something
-						// absorbed but an action without damage - Impakt (#36794, Eliminator) put a damage entry of
-						// zero on all four, and unrated it drew Temperance at every cast (A366). Rated 0, it is a small cast; a later landing with damage raises it, as any rating.
-						var id = set.Action!.Value.RowId;
-						OtherConfiguration.MeasureAreaShare(id, 0f, IsCleanAreaReading(battle, false));
-						MarkMeasuredUnmitigated(id);
-						DataCenter.RecordAreaMeasurementOutcome(id, "measured", $" at no damage on {zeroWithoutBarrier} party members without a barrier");
-						DefenseTrace.Line($"area cast {set.Action!.Value.Name.ExtractText()} #{id}: no damage on {zeroWithoutBarrier}"
-							+ " party members without a barrier - rated 0 %");
-					}
 				}
 			}
 		}
@@ -792,17 +718,17 @@ public static partial class Watcher
 			ObserveOwnHits(set, action.Value);
 
 			// What an own heal brought each member it reached: against those without a status lowering HP recovery, the
-			// share that reaches its bearers (concept 07, A544).
+			// share that reaches its bearers (concept 07, A544); on a single member, whether anything arrives (A1317).
 			var healed = AmountsByTarget(set, ActionEffectType.Heal);
-			if (healed.Count > 1)
+			if (healed.Count > 0)
 			{
 				_ownHeals.Clear();
 				foreach (var (target, amount) in healed)
 				{
-					_ownHeals.Add((target, amount));
+					_ownHeals.Add((target, amount, HealedCritically(set, target)));
 				}
 
-				HealReduction.RecordOwnHeal(_ownHeals);
+				HealReduction.RecordOwnHeal(action.Value.RowId, _ownHeals, !StrikesSomeone(set));
 			}
 
 			if (action.Value.RowId == (uint)ActionID.ShirkPvE)

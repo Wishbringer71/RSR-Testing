@@ -1,6 +1,6 @@
 # RPR — Abhängigkeitsmatrix
 
-Erzeugt von `.github/scripts/audit/generate_action_matrix.py` am 2026-12-06; nicht von Hand bearbeiten. Methode und Grenzen: `docs/rotation-flow/14-action-dependency-matrix.md`.
+Erzeugt von `.github/scripts/audit/generate_action_matrix.py` am 2026-12-24; nicht von Hand bearbeiten. Methode und Grenzen: `docs/rotation-flow/14-action-dependency-matrix.md`.
 
 - Basisrotation: `ReaperRotation`
 - Rotation: `RotationSolver/Rotations/Melee/Reaper/RPR_Reborn.cs`
@@ -133,6 +133,7 @@ direkt: 42 · über andere Aktion: 3
 | Aktion | Beziehung | zu |
 |---|---|---|
 | Blood Stalk | Regel prüft | Gluttony |
+| Enshroud | Regel prüft | Arcane Circle |
 | Enshroud | Regel prüft | Communio |
 | Enshroud | Regel prüft | Feint |
 | Enshroud | Regel prüft | Gluttony |
@@ -150,6 +151,7 @@ direkt: 42 · über andere Aktion: 3
 | Gluttony | Regel prüft | Feint |
 | Gluttony | Regel prüft | Plentiful Harvest |
 | Grim Swathe | Regel prüft | Gluttony |
+| Harpe | Regel prüft | Blood Stalk |
 | Harpe | Regel prüft | Slice |
 | Harvest Moon | Regel prüft | Shadow of Death |
 | Infernal Slice | Regel prüft | Slice |
@@ -212,7 +214,7 @@ Der Wirktext lässt Werte aus, die eine Eigenschaft oder die Stufe setzt (Potenz
 
 ## Nicht in der Matrix: Limit Breaks
 
-Ohne Eintrag in `ActionId.resx` und ohne Wirktext; RSR castet keine PvE-Limit-Breaks (Konzept 05). `BladedancePvE`, `BraverPvE`, `TheEndPvE`
+Ohne Eintrag in `ActionId.resx` und ohne Wirktext; RSR wirkt den Limit Break der vollen Leiste nur ohne anderen Spieler in der Gruppe, über die Stufe, die das Spiel nennt, nicht über die Aktion je Job (Konzept 03, „Limit Break allein“). `BladedancePvE`, `BraverPvE`, `TheEndPvE`
 
 ## Nicht direkt genutzt
 

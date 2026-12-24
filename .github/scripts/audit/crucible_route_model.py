@@ -13,6 +13,8 @@ stands with where it stands:
        space, can become it, never past a fixed fight; standing on a space of that kind, only a window that opened anew
        moves the run, and only to the very next space; where several spaces fit - a fork whose ways both begin with
        that kind - the run stays on the fork until the next fight tells.
+  GROUND (A1231) as NEW, but where several spaces fit, the one the player stands on by the ground is the space; without
+       it among them NEW's rule holds.
 Each visit of a space gives two frames with its window, the first one marked as newly opened, as the plugin sees it.
 Where the rule stands elsewhere than the run, it stands BEHIND (on an earlier space of the walk: every way ahead still
 counts, the heavier side decides), behind with a FIGHT between (a fight already fought counts as ahead), or ASTRAY (on
@@ -169,8 +171,11 @@ class Old:
 class New:
     """CrucibleRoute since A715."""
 
+    ground = False
+
     def __init__(self):
         self.board, self.at, self.last, self.stands_as = 0, -1, (0, -1), 0
+        self.stood_on = -1
 
     def ahead(self, wanted):
         nodes = BOARDS[self.board]
@@ -210,10 +215,18 @@ class New:
             found = [s for s in dict.fromkeys(nodes[self.at][3]) if can_be(nodes[s], kind)]
         else:
             return
+        if self.ground and self.stood_on in found:
+            found = [self.stood_on]
         if len(found) > 1:
             self.stands_as = 0
         elif found:
             self.at, self.stands_as = found[0], kind
+
+
+class Ground(New):
+    """CrucibleRoute since A1231."""
+
+    ground = True
 
 
 def walks(board):
@@ -240,6 +253,7 @@ def play(rule, board, walk, unseen=-1):
     behind = fight_between = astray = 0
     visited = [index for index, _, _ in walk]
     for step, (index, kind, battle) in enumerate(walk):
+        tracker.stood_on = index
         if kind in FIGHTS:
             tracker.battle(battle)
         elif kind in (SHOP, CAMP, TREASURE) and step != unseen:
@@ -281,6 +295,9 @@ def self_test():
     assert all(old[b][2] > 0 for b in (2, 3, 4, 5)), "OLD stays behind a fight on every board with a random space"
     assert all(new[b][2] == 0 and new[b][3] == 0 for b in BOARDS), f"NEW never stands behind a fight nor astray: {new}"
     assert all(new[b][1] == 0 for b in (1, 2, 3)), "NEW follows boards 1 to 3 exactly"
+    assert any(new[b][1] > 0 for b in (4, 5)), "NEW stays on the fork where both ways begin with one kind"
+    assert all(sum(figures(Ground)[b][1:]) == 0 for b in BOARDS), "GROUND follows every walk of every board exactly"
+    assert all(figures(Ground, True)[b][3] == 0 for b in BOARDS), "GROUND never goes astray with a window unseen"
     # A constructed board: a treasure, then a random space that becomes a treasure or a fight, then the boss.
     BOARDS[99] = [(START, 0, (), (1,)), (ENEMY, 901, (), (2,)), (TREASURE, 0, (), (3,)),
                   (RANDOM, 0, ((ENEMY, 902), (TREASURE, 0)), (4,)), (BOSS, 903, (), ())]
@@ -288,7 +305,8 @@ def self_test():
         assert sum(figures(Old)[99][1:]) > 0 and sum(figures(New)[99][1:]) == 0, "two treasures in a row and a random fight"
     finally:
         del BOARDS[99]
-    print("self-test ok: OLD stays behind a fight where a random space becomes one, NEW never does and never goes astray")
+    print("self-test ok: OLD stays behind a fight where a random space becomes one, NEW never does and never goes astray, "
+          "GROUND stands on every space")
 
 
 def main():
@@ -298,7 +316,7 @@ def main():
 
     self_test()
     for unseen, title in ((False, "every window seen"), (True, "one window unseen, each in turn")):
-        for name, rule in (("OLD (until A715)", Old), ("NEW (A715)", New)):
+        for name, rule in (("OLD (until A715)", Old), ("NEW (A715)", New), ("GROUND (A1231)", Ground)):
             print(f"\n{name}, {title}: every walk from the start to the boss, every outcome of every random space")
             for board, (cases, behind, fight, astray) in figures(rule, unseen).items():
                 print(f"  board {board}: {cases:5d} walks, stood behind {behind:5d}, behind with a fight between {fight:5d}, "

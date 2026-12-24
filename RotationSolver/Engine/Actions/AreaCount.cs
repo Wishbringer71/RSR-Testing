@@ -1,0 +1,256 @@
+using System.Collections.Concurrent;
+
+namespace RotationSolver.Engine.Actions;
+
+/// <summary>
+/// How many enemies an area attack needs before it brings more than the single target attack it stands in for, by the
+/// potencies the tooltips state at the level played (concept 03, "C3 · AoE-vs-ST-Verzweigung", A1465). One fixed number is
+/// wrong for most of them: both sides grow at different levels, and a duty played under a level sync goes back to the
+/// lower ones.
+/// </summary>
+internal static class AreaCount
+{
+	/// <summary>
+	/// One area attack or combo and the single target one it replaces: every step with its versions in the order they are
+	/// learned; the last learned one counts.
+	/// </summary>
+	private sealed record Exchange(ActionID[][] Area, ActionID[][] Single);
+
+	/// <summary>
+	/// The potency per GCD of both sides at one level; <see cref="RaiseOnly"/> where the single target side fills its gauge
+	/// faster, whose worth no tooltip names.
+	/// </summary>
+	private readonly record struct Figures(float First, float Further, float Single, bool RaiseOnly);
+
+	private static readonly Exchange[] Exchanges =
+	[
+		// White Mage.
+		new([[ActionID.HolyPvE, ActionID.HolyIiiPvE]],
+			[[ActionID.StonePvE, ActionID.StoneIiPvE, ActionID.StoneIiiPvE, ActionID.StoneIvPvE, ActionID.GlarePvE, ActionID.GlareIiiPvE]]),
+		// Scholar.
+		new([[ActionID.ArtOfWarPvE, ActionID.ArtOfWarIiPvE]],
+			[[ActionID.RuinPvE_17869, ActionID.BroilPvE, ActionID.BroilIiPvE, ActionID.BroilIiiPvE, ActionID.BroilIvPvE]]),
+		// Sage.
+		new([[ActionID.DyskrasiaPvE, ActionID.DyskrasiaIiPvE]],
+			[[ActionID.DosisPvE, ActionID.DosisIiPvE, ActionID.DosisIiiPvE]]),
+		// Astrologian.
+		new([[ActionID.GravityPvE, ActionID.GravityIiPvE]],
+			[[ActionID.MaleficPvE, ActionID.MaleficIiPvE, ActionID.MaleficIiiPvE, ActionID.MaleficIvPvE, ActionID.FallMaleficPvE]]),
+		// Dancer.
+		new([[ActionID.WindmillPvE], [ActionID.BladeshowerPvE]],
+			[[ActionID.CascadePvE], [ActionID.FountainPvE]]),
+		new([[ActionID.RisingWindmillPvE]],
+			[[ActionID.ReverseCascadePvE]]),
+		new([[ActionID.BloodshowerPvE]],
+			[[ActionID.FountainfallPvE]]),
+		new([[ActionID.FanDanceIiPvE]],
+			[[ActionID.FanDancePvE]]),
+		// Bard.
+		new([[ActionID.QuickNockPvE, ActionID.LadonsbitePvE]],
+			[[ActionID.HeavyShotPvE, ActionID.BurstShotPvE]]),
+		new([[ActionID.WideVolleyPvE, ActionID.ShadowbitePvE]],
+			[[ActionID.StraightShotPvE, ActionID.RefulgentArrowPvE]]),
+		new([[ActionID.RainOfDeathPvE]],
+			[[ActionID.BloodletterPvE, ActionID.HeartbreakShotPvE]]),
+		// Machinist.
+		new([[ActionID.SpreadShotPvE, ActionID.ScattergunPvE]],
+			[[ActionID.SplitShotPvE, ActionID.HeatedSplitShotPvE], [ActionID.SlugShotPvE, ActionID.HeatedSlugShotPvE], [ActionID.CleanShotPvE, ActionID.HeatedCleanShotPvE]]),
+		// Summoner.
+		new([[ActionID.OutburstPvE, ActionID.TridisasterPvE]],
+			[[ActionID.RuinPvE, ActionID.RuinIiPvE, ActionID.RuinIiiPvE]]),
+		new([[ActionID.AstralFlarePvE]],
+			[[ActionID.AstralImpulsePvE]]),
+		new([[ActionID.BrandOfPurgatoryPvE]],
+			[[ActionID.FountainOfFirePvE]]),
+		new([[ActionID.UmbralFlarePvE]],
+			[[ActionID.UmbralImpulsePvE]]),
+		new([[ActionID.RubyOutburstPvE, ActionID.RubyDisasterPvE, ActionID.RubyCatastrophePvE]],
+			[[ActionID.RubyRuinPvE, ActionID.RubyRuinIiPvE, ActionID.RubyRuinIiiPvE, ActionID.RubyRitePvE]]),
+		new([[ActionID.TopazOutburstPvE, ActionID.TopazDisasterPvE, ActionID.TopazCatastrophePvE]],
+			[[ActionID.TopazRuinPvE, ActionID.TopazRuinIiPvE, ActionID.TopazRuinIiiPvE, ActionID.TopazRitePvE]]),
+		new([[ActionID.EmeraldOutburstPvE, ActionID.EmeraldDisasterPvE, ActionID.EmeraldCatastrophePvE]],
+			[[ActionID.EmeraldRuinPvE, ActionID.EmeraldRuinIiPvE, ActionID.EmeraldRuinIiiPvE, ActionID.EmeraldRitePvE]]),
+		// Red Mage: in the second row Verfire takes the place of Jolt once it is learned.
+		new([[ActionID.ScatterPvE, ActionID.ImpactPvE]],
+			[[ActionID.VerthunderPvE, ActionID.VerthunderIiiPvE]]),
+		new([[ActionID.VerthunderIiPvE]],
+			[[ActionID.JoltPvE, ActionID.VerfirePvE]]),
+		new([[ActionID.VeraeroIiPvE]],
+			[[ActionID.JoltPvE, ActionID.VerfirePvE]]),
+		// Ninja.
+		new([[ActionID.DeathBlossomPvE], [ActionID.HakkeMujinsatsuPvE]],
+			[[ActionID.SpinningEdgePvE], [ActionID.GustSlashPvE], [ActionID.AeolianEdgePvE]]),
+		// Reaper.
+		new([[ActionID.SpinningScythePvE], [ActionID.NightmareScythePvE]],
+			[[ActionID.SlicePvE], [ActionID.WaxingSlicePvE], [ActionID.InfernalSlicePvE]]),
+	];
+
+	private static readonly Dictionary<uint, Exchange> ByArea = Index();
+	private static readonly ConcurrentDictionary<(uint Action, int Level), Figures> Known = [];
+	private static readonly ConcurrentDictionary<uint, (int Level, int Count)> Told = [];
+
+	/// <summary>Whether the number of <paramref name="action"/> follows from the potencies until the player sets one.</summary>
+	public static bool FollowsPotency(IBaseAction action) => ByArea.ContainsKey(action.ID);
+
+	/// <summary>
+	/// The number of enemies <paramref name="action"/> has to reach: the player's own number where one is set, otherwise the
+	/// one that follows from the potencies, or the default for an action without an exchange.
+	/// </summary>
+	public static int Of(IBaseAction action)
+	{
+		var config = action.Config;
+		int set = config.AoeCount;
+		if (set != config.AppliedDefaultAoeCount || !ByArea.TryGetValue(action.ID, out var exchange)
+			|| !TryFigures(action.ID, exchange, out var figures))
+		{
+			return set;
+		}
+
+		var (first, further, single) = (figures.First, figures.Further, figures.Single);
+		Situation(exchange, ref first, ref further, ref single);
+		if (further <= 0f)
+		{
+			return set;
+		}
+
+		// Strictly more than the single target: on a tie that one goes, because its enemy falls sooner.
+		var count = first > single ? 1 : 1 + (int)MathF.Floor((single - first) / further) + 1;
+		if (figures.RaiseOnly)
+		{
+			count = Math.Max(count, set);
+		}
+
+		Tell(action, count, first, further, single);
+		return count;
+	}
+
+	private static bool TryFigures(uint id, Exchange exchange, out Figures figures)
+	{
+		var key = (id, DataCenter.PlayerSyncedLevel());
+		if (Known.TryGetValue(key, out figures))
+		{
+			return true;
+		}
+
+		if (!TryAverage(exchange.Area, out var first, out var further, out var areaGauge)
+			|| !TryAverage(exchange.Single, out var single, out _, out var singleGauge))
+		{
+			return false;
+		}
+
+		figures = new(first, further, single, singleGauge > areaGauge);
+		Known[key] = figures;
+		return true;
+	}
+
+	/// <summary>What one GCD of a combo brings on the first and on every further enemy, over the steps the level has.</summary>
+	private static bool TryAverage(ActionID[][] steps, out float first, out float further, out float gauge)
+	{
+		first = further = gauge = 0f;
+		var count = 0;
+		foreach (var versions in steps)
+		{
+			if (Learned(versions) is not { } step)
+			{
+				continue;
+			}
+
+			if (!ActionTooltip.TryStepPotency((uint)step, out var hit, out var rest))
+			{
+				return false;
+			}
+
+			first += hit;
+			further += rest;
+			gauge += ActionTooltip.GaugeGainOfAll((uint)step);
+			count++;
+		}
+
+		if (count == 0)
+		{
+			return false;
+		}
+
+		first /= count;
+		further /= count;
+		gauge /= count;
+		return true;
+	}
+
+	private static ActionID? Learned(ActionID[] versions)
+	{
+		var level = DataCenter.PlayerSyncedLevel();
+		for (var i = versions.Length - 1; i >= 0; i--)
+		{
+			if (DataCenter.LevelOf(versions[i]) <= level)
+			{
+				return versions[i];
+			}
+		}
+
+		return null;
+	}
+
+	/// <summary>What a status of the player adds to one side, by the tooltip that names it.</summary>
+	private static void Situation(Exchange exchange, ref float first, ref float further, ref float single)
+	{
+		if (Learned(exchange.Area[^1]) is not { } last)
+		{
+			return;
+		}
+
+		switch (last)
+		{
+			case ActionID.WideVolleyPvE or ActionID.ShadowbitePvE when StatusHelper.PlayerHasStatus(true, StatusID.Barrage)
+				&& ActionTooltip.TryBarragePotency((uint)last, out var barrage):
+				first = further = barrage;
+				single *= BarrageHits;
+				break;
+
+			case ActionID.ImpactPvE when StatusHelper.PlayerHasStatus(true, StatusID.Acceleration)
+				&& ActionTooltip.TryImpactBonus((uint)ActionID.AccelerationPvE, out var bonus):
+				first += bonus;
+				further += bonus;
+				break;
+
+			case ActionID.HakkeMujinsatsuPvE when DataCenter.LevelOf(ActionID.HollowNozuchiPvE) <= DataCenter.PlayerSyncedLevel()
+				&& StatusHelper.PlayerHasStatus(true, StatusID.Doton)
+				&& ActionTooltip.TryStatedPotency((uint)ActionID.HollowNozuchiPvE, out var nozuchi):
+				first += nozuchi / exchange.Area.Length;
+				further += nozuchi / exchange.Area.Length;
+				break;
+		}
+	}
+
+	// "Upon execution, Refulgent Arrow will strike the selected target three times" (Barrage).
+	private const float BarrageHits = 3f;
+
+	private static void Tell(IBaseAction action, int count, float first, float further, float single)
+	{
+		var told = (DataCenter.PlayerSyncedLevel(), count);
+		if (Told.TryGetValue(action.ID, out var before) && before == told)
+		{
+			return;
+		}
+
+		Told[action.ID] = told;
+		DefenseTrace.Line($"area count of {action.Name} at level {told.Item1}: {count} (per GCD {first:F0} and {further:F0} for each further enemy, against {single:F0})");
+	}
+
+	private static Dictionary<uint, Exchange> Index()
+	{
+		Dictionary<uint, Exchange> index = [];
+		foreach (var exchange in Exchanges)
+		{
+			foreach (var versions in exchange.Area)
+			{
+				foreach (var version in versions)
+				{
+					index[(uint)version] = exchange;
+				}
+			}
+		}
+
+		return index;
+	}
+}

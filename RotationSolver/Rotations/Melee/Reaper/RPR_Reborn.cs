@@ -135,14 +135,14 @@ public sealed class RPR_Reborn : ReaperRotation
 		// slots come round only once per resource cycle - a Reaper special rule on the universal layer,
 		// so it gives way when the party is in danger (A409).
 		if (EnoughWeaveTime
-			&& !HoldAreaDefense(GluttonyPvE.CanUse(out _, skipAoeCheck: true) || EnshroudPvE.CanUse(out _), ResourceSlotHoldRule)
+			&& !HoldAreaDefenseForDamage(GluttonyPvE.CanUse(out _, skipAoeCheck: true) || EnshroudPvE.CanUse(out _), ResourceSlotHoldRule)
 			&& ShouldSustainMitigationDebuff(StatusID.Feint)
 			&& FeintPvE.CanUse(out act, skipStatusProvideCheck: true))
 		{
 			return true;
 		}
 
-		if (!HoldAreaDefense(!NotInActiveCombo, ComboHoldRule) && FeintPvE.CanUse(out act))
+		if (!HoldAreaDefenseForDamage(!NotInActiveCombo, ComboHoldRule) && FeintPvE.CanUse(out act))
 		{
 			return true;
 		}
@@ -153,7 +153,7 @@ public sealed class RPR_Reborn : ReaperRotation
 	[RotationDesc(ActionID.ArcaneCrestPvE, ActionID.FeintPvE)]
 	protected override bool DefenseSingleAbility(IAction nextGCD, out IAction? act)
 	{
-		var comboHold = HoldSingleDefense(!NotInActiveCombo, ComboHoldRule);
+		var comboHold = HoldSingleDefenseForDamage(!NotInActiveCombo, ComboHoldRule);
 		if (!comboHold && ArcaneCrestPvE.CanUse(out act))
 		{
 			return true;
@@ -162,7 +162,7 @@ public sealed class RPR_Reborn : ReaperRotation
 		// EnoughWeaveTime is a clip-risk check; the Gluttony/Enshroud slot-guard is a hold on the universal layer and
 		// gives way when the reaper or a tank is in the critical class (A409).
 		if (EnoughWeaveTime
-			&& !HoldSingleDefense(GluttonyPvE.CanUse(out _, skipAoeCheck: true) || EnshroudPvE.CanUse(out _), ResourceSlotHoldRule)
+			&& !HoldSingleDefenseForDamage(GluttonyPvE.CanUse(out _, skipAoeCheck: true) || EnshroudPvE.CanUse(out _), ResourceSlotHoldRule)
 			&& ShouldSustainMitigationDebuff(StatusID.Feint)
 			&& FeintPvE.CanUse(out act, skipStatusProvideCheck: true))
 		{
@@ -210,14 +210,14 @@ public sealed class RPR_Reborn : ReaperRotation
 
 	protected override bool AttackAbility(IAction nextGCD, out IAction? act)
 	{
-		var GluttonySoon = GluttonyPvE.EnoughLevel && GluttonyPvE.Cooldown.WillHaveOneCharge(9);
+		var GluttonySoon = Presses(GluttonyPvE) && GluttonyPvE.Cooldown.WillHaveOneCharge(9);
 		var SoulSoon = Soul >= 40 || SoulSlicePvE.Cooldown.WillHaveOneCharge(9);
-		var IsTargetBoss = CurrentTarget?.IsBossFromTTK() ?? false;
-		var IsTargetDying = CurrentTarget?.IsDying() ?? false;
+		var IsTargetBoss = AttackTarget?.IsBossFromTTK() ?? false;
+		var IsTargetDying = AttackTarget?.IsDying() ?? false;
 		var InBurstWindow = IsBurst && (HasArcaneCircle || ArcaneCirclePvE.Cooldown.WillHaveOneCharge(EnshroudArcaneCircleWindow + 9f));
 		var PoolingOn = Pooling != PoolingType.None;
-		var BurstEnshroud = !ArcaneCirclePvE.EnoughLevel || HasArcaneCircle
-		|| (IsBurst && (ArcaneCirclePvE.Cooldown.WillHaveOneCharge(EnshroudArcaneCircleWindow) || !ArcaneCirclePvE.Cooldown.IsCoolingDown));
+		var BurstEnshroud = !Presses(ArcaneCirclePvE, inBurst: true) || HasArcaneCircle
+		|| (IsBurst && ArcaneCirclePvE.Cooldown.WillHaveOneCharge(EnshroudArcaneCircleWindow));
 		var OffBurstEnshroud = !HasArcaneCircle && (Pooling == PoolingType.Standard
 		? (ArcaneCirclePvE.Cooldown.WillHaveOneCharge(65) && !ArcaneCirclePvE.Cooldown.WillHaveOneCharge(50) && !GluttonySoon) || (Shroud >= 90 && !ArcaneCirclePvE.Cooldown.WillHaveOneCharge(22))
 		: (Shroud == 100 && !ArcaneCirclePvE.Cooldown.WillHaveOneCharge(EnshroudArcaneCircleWindow + 9f)) || (!ArcaneCirclePvE.Cooldown.WillHaveOneCharge(EnshroudArcaneCircleWindow + 15f) && ((Shroud >= 80 && GluttonySoon) || (Shroud >= 90 && SoulSoon))));
@@ -231,14 +231,14 @@ public sealed class RPR_Reborn : ReaperRotation
 
 		if (IsBurst && ArcaneGate)
 		{
-			if (((CurrentTarget?.HasStatus(true, StatusID.DeathsDesign) ?? false) || OpenerTiming == ArcaneCircleOpener.ZeroGCD)
+			if (((AttackTarget?.HasStatus(true, StatusID.DeathsDesign) ?? false) || OpenerTiming == ArcaneCircleOpener.ZeroGCD)
 			&& !CombatElapsedLess(OpenerTiming == ArcaneCircleOpener.Balance ? 3.5f : 0f) && ArcaneCirclePvE.CanUse(out act, skipAoeCheck: true))
 			{
 				return true;
 			}
 		}
 
-		if ((!HasExecutioner) && ((EnshroudOnBossDying && IsTargetBoss && IsTargetDying && !(PlentifulHarvestPvE.EnoughLevel && (HasImmortalSacrifice || HasBloodsownCircleSelf || (HasArcaneCircle && !HasIdealHost && IsLastGCD(true, CommunioPvE))))) || (!HasPerfectioParata && !(PlentifulHarvestPvE.EnoughLevel && (HasImmortalSacrifice || HasBloodsownCircleSelf || (HasArcaneCircle && !HasIdealHost && IsLastGCD(true, CommunioPvE)))) && (NoEnshroudPooling || YesEnshroudPooling || HasIdealHostBool))))
+		if ((!HasExecutioner) && ((EnshroudOnBossDying && IsTargetBoss && IsTargetDying && !(PlentifulHarvestPvE.EnoughLevel && (HasImmortalSacrifice || HasBloodsownCircleSelf || (HasArcaneCircle && !HasIdealHost && IsLastGCD(true, CommunioPvE))))) || (!HasPerfectioParata && !(PlentifulHarvestPvE.EnoughLevel && (HasImmortalSacrifice || HasBloodsownCircleSelf || (HasArcaneCircle && !HasIdealHost && IsLastGCD(true, CommunioPvE)))) && (NoEnshroudPooling || YesEnshroudPooling || HasIdealHostBool || SavedForNothing(ArcaneCirclePvE)))))
 		{
 			if (EnshroudPvE.CanUse(out act))
 			{
@@ -265,7 +265,7 @@ public sealed class RPR_Reborn : ReaperRotation
 			}
 		}
 
-		if ((!PlentifulHarvestPvE.EnoughLevel || !HasImmortalSacrifice || HasBloodsownCircleSelf) && !(PoolingOn && HasArcaneCircle && IsLastGCD(true, CommunioPvE)) && (!HasPerfectioParata || !ShouldUsePerfectio()) && !HasIdealHost && Shroud < 90)
+		if ((!Presses(PlentifulHarvestPvE) || !HasImmortalSacrifice || HasBloodsownCircleSelf) && !(PoolingOn && HasArcaneCircle && IsLastGCD(true, CommunioPvE)) && (!HasPerfectioParata || !ShouldUsePerfectio()) && !HasIdealHost && Shroud < 90)
 		{
 			if (GluttonyPvE.CanUse(out act, skipAoeCheck: true))
 			{
@@ -273,7 +273,7 @@ public sealed class RPR_Reborn : ReaperRotation
 			}
 		}
 
-		if (!HasBloodsownCircleSelf && (!HasPerfectioParata || !ShouldUsePerfectio()) && !HasExecutioner && !HasImmortalSacrifice && !HasIdealHost && Shroud < 100 && ((GluttonyPvE.EnoughLevel && !GluttonyPvE.Cooldown.WillHaveOneChargeGCD(4)) || !GluttonyPvE.EnoughLevel || Soul == 100 || (Shroud == 40 && ArcaneCircleSoon)))
+		if (!HasBloodsownCircleSelf && (!HasPerfectioParata || !ShouldUsePerfectio()) && !HasExecutioner && !HasImmortalSacrifice && !HasIdealHost && Shroud < 100 && (!GluttonyPvE.Cooldown.WillHaveOneChargeGCD(4) || !Presses(GluttonyPvE) || Soul == 100 || (Shroud == 40 && ArcaneCircleSoon)))
 		{
 			if (GrimSwathePvE.CanUse(out act))
 			{
@@ -292,8 +292,8 @@ public sealed class RPR_Reborn : ReaperRotation
 	protected override bool GeneralAbility(IAction nextGCD, out IAction? act)
     {
 	var prePot = Pooling == PoolingType.Invasive && RefreshDDBeforeArcaneCircle;
-        var potWindow = HasArcaneCircle
-	    || (prePot && IsBurst && CurrentTarget != null && ArcaneCirclePvE.Cooldown.WillHaveOneCharge(3));
+        var potWindow = HasArcaneCircle || (!ArcaneCirclePvE.EnoughLevel && GroupBurstWindow)
+	    || (prePot && IsBurst && AttackTarget != null && ArcaneCirclePvE.Cooldown.WillHaveOneCharge(3));
 
 	// A780 (concept 03, "In der Lernphase"): when the tincture goes is the universal rule's, as for every job; upstream's
 	// "Use potion" and "First Potion timing" (6462f8a90) asked it a second time.
@@ -426,13 +426,13 @@ public sealed class RPR_Reborn : ReaperRotation
 
 		if (RefreshDDBeforeArcaneCircle
 		&& ArcaneCirclePvE.Cooldown.WillHaveOneCharge(4)
-		&& (CurrentTarget?.WillStatusEnd(27, true, StatusID.DeathsDesign) ?? false)
+		&& (AttackTarget?.WillStatusEnd(27, true, StatusID.DeathsDesign) ?? false)
 		&& ShadowOfDeathPvE.CanUse(out act, skipStatusProvideCheck: true))
 		{
 			return true;
 		}
 
-		if (UseCustomDDTiming && ((!CurrentTarget?.HasStatus(true, StatusID.DeathsDesign) ?? false) || (CurrentTarget?.WillStatusEnd(RefreshDDSecondsRemaining, true, StatusID.DeathsDesign) ?? false)))
+		if (UseCustomDDTiming && ((!AttackTarget?.HasStatus(true, StatusID.DeathsDesign) ?? false) || (AttackTarget?.WillStatusEnd(RefreshDDSecondsRemaining, true, StatusID.DeathsDesign) ?? false)))
 		{
 			if (ShadowOfDeathPvE.CanUse(out act, skipStatusProvideCheck: true))
 			{
@@ -457,7 +457,7 @@ public sealed class RPR_Reborn : ReaperRotation
 			if (LemureShroud > 1)
 			{
 				if (PlentifulHarvestPvE.EnoughLevel && ArcaneCirclePvE.Cooldown.WillHaveOneCharge(9) &&
-				   ((LemureShroud == 4 && (CurrentTarget?.WillStatusEnd(30, true, StatusID.DeathsDesign) ?? false)) || (LemureShroud == 3 && (CurrentTarget?.WillStatusEnd(50, true, StatusID.DeathsDesign) ?? false))))
+				   ((LemureShroud == 4 && (AttackTarget?.WillStatusEnd(30, true, StatusID.DeathsDesign) ?? false)) || (LemureShroud == 3 && (AttackTarget?.WillStatusEnd(50, true, StatusID.DeathsDesign) ?? false))))
 				{
 					if (ShadowOfDeathPvE.CanUse(out act, skipStatusProvideCheck: true))
 					{
@@ -679,7 +679,7 @@ public sealed class RPR_Reborn : ReaperRotation
 		}
 
 		// Closing on the target: the melee GCD a moment later beats the ranged one (concept 03, "C4", A605).
-		if (!MeleeWorthWaitingFor(SlicePvE, HarpePvE) && HarpePvE.CanUse(out act))
+		if (!MeleeWorthWaitingFor(SlicePvE, HarpePvE, BloodStalkPvE) && HarpePvE.CanUse(out act))
 		{
 			return true;
 		}
@@ -690,26 +690,11 @@ public sealed class RPR_Reborn : ReaperRotation
 
 	#region Helpers
 
-	private static readonly StatusID[] burstStatusIds =
-	[
-	StatusID.Divination,
-	StatusID.Brotherhood,
-	StatusID.BattleLitany,
-	StatusID.StarryMuse,
-	StatusID.Embolden,
-	StatusID.SearingLight,
-	StatusID.BattleVoice,
-	StatusID.TechnicalFinish,
-	// A907: Radiant Finale's buff on every member (2964); upstream's merge d1e376bdd dropped the bard's own 2722 and with
-	// it the bard's burst from this list.
-	StatusID.RadiantFinale_2964
-	];
-
 	private bool AtIdealPositional
 	{
 		get
 		{
-			var t = CurrentTarget;
+			var t = AttackTarget;
 			if (t == null)
 			{
 				return true;
@@ -729,7 +714,8 @@ public sealed class RPR_Reborn : ReaperRotation
 		}
 	}
 
-	private static bool IsPartyBurst => StatusHelper.AnyPartyMemberHasStatus(false, burstStatusIds);
+	// A raid buff of another member that raises the player's own hit, read from its status text (concept 03, "K3", A1457).
+	private static bool IsPartyBurst => GroupBurstWatch.ActiveOn(Player, AttackTarget);
 
 	private static bool IsPartyMedicated => StatusHelper.AnyPartyMemberHasStatus(false, StatusID.Medicated);
 
@@ -744,7 +730,7 @@ public sealed class RPR_Reborn : ReaperRotation
 			return true;
 		}
 
-		var target = CurrentTarget;
+		var target = AttackTarget;
 
 		if (HasArcaneCircle
 			|| StatusHelper.PlayerWillStatusEndGCD(4, 0, true, StatusID.PerfectioParata)

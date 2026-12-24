@@ -26,16 +26,19 @@ internal static partial class DataCenter
 	}
 
 	/// <summary>
-	/// Concept 05, "Arenagrenzen ohne BossMod-Modul" (A934): whether vnavmesh's mesh lies under <paramref name="point"/> -
-	/// floor, not an abyss or a hole in the arena. Null when nothing can say: vnavmesh is not running or has no mesh for
-	/// this zone, or the player himself does not stand on the mesh, which then does not describe this arena (a platform a
-	/// phase brings). Floor farther below the point than <paramref name="heightReach"/> counts as none.
+	/// Concept 03, "Arenagrenzen ohne BossMod-Modul" (A934, A1408): whether floor lies under <paramref name="point"/>, not an
+	/// abyss or a hole in the arena. The client is asked first: it also knows a floor that broke away in the fight, up to the
+	/// edge. Then vnavmesh's mesh. Null when neither can say: vnavmesh is not running or has no mesh for this zone, or the
+	/// player himself does not stand on the mesh, which then does not describe this arena (a platform a phase brings). Floor
+	/// farther below the point than <paramref name="heightReach"/> counts as none.
 	/// </summary>
 	internal static bool? FloorAt(Vector3 point, float heightReach)
 	{
-		if (!(_navmeshDescribesArena ??= new(NavmeshDescribesArena, FrameCacheMs)).Value || Navmesh_IPCSubscriber.IsPointOnMesh is not { } onMesh)
+		var ground = ObjectHelper.GroundAt(point, heightReach);
+		if (ground == false
+			|| !(_navmeshDescribesArena ??= new(NavmeshDescribesArena)).Value || Navmesh_IPCSubscriber.IsPointOnMesh is not { } onMesh)
 		{
-			return null;
+			return ground;
 		}
 
 		try
@@ -44,7 +47,7 @@ internal static partial class DataCenter
 		}
 		catch
 		{
-			return null;
+			return ground;
 		}
 	}
 }

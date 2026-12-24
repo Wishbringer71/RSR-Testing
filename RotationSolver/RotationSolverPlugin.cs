@@ -188,6 +188,7 @@ public sealed partial class RotationSolverPlugin : IAsyncDalamudPlugin
 
 	private static void DutyState_DutyCompleted(IDutyStateEventArgs e)
 	{
+		CustomRotation.NoteVictory();
 		var delay = TimeSpan.FromSeconds(_random.Next(4, 6));
 		_ = Svc.Framework.RunOnTick(() =>
 		{
@@ -443,6 +444,7 @@ public sealed partial class RotationSolverPlugin : IAsyncDalamudPlugin
 		_interceptedActionWindow!.IsOpen = isValid && Service.Config.ShowInterceptedActionWindow;
 		_diagnosticsWindow!.IsOpen = isValid && Service.Config.ShowDiagnosticsWindow;
 		UpdateActionTimeline(isValid);
+		FollowOccasions();
 		_overlayWindow!.IsOpen = isValid && Service.Config.TeachingMode && HotbarHighlightManager.Enable && HotbarHighlightManager.Elements2D.Length > 0;
 	}
 
@@ -519,6 +521,16 @@ public sealed partial class RotationSolverPlugin : IAsyncDalamudPlugin
 		// A928: BossMod's movement preset does not stay on without RSR.
 		DeathCounterMove.Dispose();
 		PositionalMove.Dispose();
+		// A1479: no action stays in Splatoon's blacklist that was only to be silent for one cast.
+		try
+		{
+			SplatoonProjection.ReleaseEnded(null);
+		}
+		catch (Exception ex)
+		{
+			PluginLog.Error($"Failed to release Splatoon's blacklist during unload: {ex}");
+		}
+
 		ActionContextMenu.Dispose();
 		BestiaryTrace.Disable();
 		CrucibleWindowTrace.Disable();

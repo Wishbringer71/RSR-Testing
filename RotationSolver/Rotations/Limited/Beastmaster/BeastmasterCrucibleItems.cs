@@ -10,12 +10,12 @@ using FFXIVClientStructs.FFXIV.Client.Game.InstanceContent;
 namespace RotationSolver.Rotations.Limited.Beastmaster;
 
 /// <summary>
-/// K8 of the Crucible (concept 21, "Stufe 3: K8, Gegenstände des Bretts", A551 to A555): the board's items - healing below
-/// the player's HP potion line, a cure for poison or blindness, Reraise, Sandstill before a fight, the Beast Potion Kit
-/// against a boss, protection against an announced hit on the player or on a familiar about to fall, a serum or the Beast
-/// Remedy Kit against the fight's dangerous statuses, an absorber against an elemental hit, the Crucible Needle for a
-/// petrified familiar, more maximum HP against a boss, and the damage items - on a pack once a fight, freely in the final
-/// fight, whose items are lost after the run.
+/// K8 of the Crucible (concept 21, "K8: Gegenstände des Bretts", A551 to A555): the board's items - healing below the
+/// player's HP potion line, a cure for poison or blindness, Reraise, Sandstill before a fight, the Beast Potion Kit
+/// against a boss, protection against an announced hit on the player or on a familiar about to fall, a serum or the
+/// Beast Remedy Kit against the fight's dangerous statuses, an absorber against an elemental hit, the Crucible Needle
+/// for a petrified familiar, more maximum HP against a boss, and the damage items - on a pack once a fight, freely in
+/// the final fight, whose items are lost after the run.
 /// </summary>
 public partial class BeastmasterRotation
 {
@@ -54,13 +54,13 @@ public partial class BeastmasterRotation
 	// the status of the player's own its text names, which another item may grant first (A666: Spirit of the Breathtaker
 	// for the Tome of the Impervious and the Beast Potion Kit); and (A668) how long its status stands, how long while a piece
 	// of beast gear is carried and that piece ("When carrying an ice shield, duration increases to 90s"), the stacks it grants
-	// and the stacks more under the status it gains from.
+	// and the stacks more under the status it gains from; and whether it raises evasion, a protection rather than damage (A1232).
 	private readonly record struct CrucibleItem(CrucibleItemKind Kind, float Value, bool Allies, string Name, string Status = "",
 		uint Element = 0, float Radius = 0f, bool Knockback = false, string Afflicts = "", string BonusStatus = "",
 		float Bonus = 0f, bool RaisesMagic = false, uint LowersResist = 0, float HealShare = 0f, string HealCarrying = "",
 		string GainsFrom = "", float Duration = 0f, string LongerWith = "", float LongerDuration = 0f, int Stacks = 0,
 		int MoreStacks = 0, float AutoBelow = 0f, float Expires = 0f, float ExpiresWith = 0f, string SelfStatus = "",
-		bool ToMagic = false);
+		bool ToMagic = false, bool Evades = false);
 
 	// A678: a tome - "Ensures all attacks deal magic damage", "Ensures all attacks deliver physical damage".
 	private static readonly Regex ConvertText = new(@"^Ensures all attacks (?:deal|deliver) (?<kind>magic|physical) damage",
@@ -82,9 +82,14 @@ public partial class BeastmasterRotation
 
 	private static Dictionary<ushort, CrucibleItem>? _crucibleItems;
 
-	// The last use: its slot, its item, when, and for a serum the status it covers; the slots the game did not take in this
-	// fight; whether Reraise has gone without a fall, and whether it stood the frame before.
-	private static (int Slot, ushort Item, DateTime At, uint Covers) _crucibleItemUsed = (-1, 0, DateTime.MinValue, 0);
+	// The last use: its slot, its item, when, for a serum the status it covers, and whether it is a heal in the final
+	// fight's end window whose arrival is still to be told (A1226); the slots the game did not take in this fight; whether
+	// Reraise has gone without a fall, and whether it stood the frame before.
+	private static (int Slot, ushort Item, DateTime At, uint Covers, bool EndHeal) _crucibleItemUsed = (-1, 0, DateTime.MinValue, 0, false);
+
+	// A1226 (concept 21, "Gegen einen erhaltenen Gegenstandsbonus"): the heals used in the final fight's end window since
+	// RSR loaded, and those whose slot showed another item before the fight ended.
+	private static (int Used, int Landed) _endHeals;
 	private static readonly HashSet<int> _crucibleSlotsRefused = [];
 	private static bool _reraiseLostWithoutFall;
 	private static bool _reraiseStood;
@@ -98,17 +103,25 @@ public partial class BeastmasterRotation
 	// and for which fight.
 	private static readonly HashSet<ushort> _damageWaitTraced = [];
 	private static (int Run, uint Fight) _damageWaitFight;
+
+	// A1232: the buffs whose wait the trace has named in this fight of this run, once each.
+	private static readonly HashSet<string> _buffWaitTraced = [];
+	private static (int Run, uint Fight) _buffWaitFight;
 	private static bool _heldTracedInCombat;
 	private static readonly List<(int Slot, string Status, uint Element)> _layers = [];
 	private static (uint Fight, bool Final) _heldTracedFight;
 	private static readonly HashSet<uint> _notCuredByRemedy = [];
 	private static readonly Dictionary<uint, DateTime> _ailmentUnderRemedySince = [];
 
+	// The dangerous statuses that stood before Auto-remedy began: it cures the next one suffered, so they tell nothing (A1535).
+	private static readonly HashSet<uint> _ailmentBeforeRemedy = [];
+	private static bool _remedyStood;
+
 	private static readonly Regex HealsShare = new(@"^Restores (?<share>\d+)% of HP to self (?<whom>or familiar|and nearby allies)",
 		RegexOptions.CultureInvariant);
 	private static readonly Regex GrantsReraise = new(@"^Grants Reraise to self\..*?(?<share>\d+)% chance of automatic revival",
 		RegexOptions.CultureInvariant | RegexOptions.Singleline);
-	private static readonly Regex Cures = new(@"^Instantly cures most instances of (?<ailment>poison|blindness) for self",
+	private static readonly Regex Cures = new(@"^Instantly cures most instances of (?<ailment>poison|blindness) for self(?: or familiar, restoring (?<share>\d+)% of maximum HP upon success)?",
 		RegexOptions.CultureInvariant);
 	private static readonly Regex GrantsStatus = new(@"^Grants (?:\w+ stacks of )?(?<status>[A-Z][\w' -]*?) to self(?: or familiar)?\.",
 		RegexOptions.CultureInvariant);
@@ -233,7 +246,7 @@ public partial class BeastmasterRotation
 			else if (Cures.Match(text) is { Success: true } cure)
 			{
 				items[id] = new CrucibleItem(cure.Groups["ailment"].Value == "poison" ? CrucibleItemKind.CurePoison
-					: CrucibleItemKind.CureBlindness, 0f, false, name);
+					: CrucibleItemKind.CureBlindness, Share(cure, out var cureHeals) ? cureHeals : 0f, false, name);
 			}
 			else if (GrantsStatus.Match(text) is { Success: true } grants && ProtectionKind(text, out var kind, out var mitigates))
 			{
@@ -319,6 +332,7 @@ public partial class BeastmasterRotation
 				LongerDuration = longer.Success ? Seconds(longer) : 0f,
 				Stacks = StacksOf.Match(text) is { Success: true } stacks ? Count(stacks) : 0,
 				MoreStacks = MoreStacksOf.Match(text) is { Success: true } more ? Count(more) : 0,
+				Evades = text.Contains("Increases evasion", StringComparison.OrdinalIgnoreCase),
 			};
 
 			if (item.Kind != CrucibleItemKind.Buff)
@@ -442,6 +456,13 @@ public partial class BeastmasterRotation
 		return false;
 	}
 
+	// K9 "Messung" (concept 21, A1218): what the familiar's attackers take together within a GCD when their hits land at
+	// once; under Cover the enemies attacking you hit it as well.
+	private protected static uint FamiliarAttackersTogether(IBattleChara familiar)
+	{
+		return HitBurst.Sum(false, familiar.GameObjectId, IsCoveredByFamiliar && Player != null ? Player.GameObjectId : 0);
+	}
+
 	/// <summary>
 	/// K8 (A551 to A553): on a board, one item at a time, used through the soft target. With <paramref name="safety"/>: in
 	/// combat below <paramref name="line"/> of his HP the healing item that lifts him back to it with the least, else the
@@ -450,7 +471,8 @@ public partial class BeastmasterRotation
 	/// without a fall, only against a boss); out of combat Sandstill while none stands; against a boss the Beast Potion Kit
 	/// while no Auto-potion stands; protection against an announced hit on him, and on his familiar when it holds no more HP
 	/// than <paramref name="familiarLossAhead"/>, what it can lose before the next weave window (in the final fight against
-	/// any); a serum, else the Beast Remedy Kit, against
+	/// any), and before that a Beast Potion for it below <paramref name="familiarPotionMark"/>, the same loss where a potion
+	/// can cover it (A1218); a serum, else the Beast Remedy Kit, against
 	/// the fight's dangerous statuses; the absorber of the element of a hit on him; the cure of his familiar's ailment; against
 	/// a boss more maximum HP. With <paramref name="damage"/>: in the final fight every buff - one that raises magic damage
 	/// right before a damage item - then a damage item on his target once no other enemy can still come into its reach - in the
@@ -458,7 +480,7 @@ public partial class BeastmasterRotation
 	/// ahead (A664, A665). Traces the items held at the start and the end of each fight.
 	/// Called every frame from the update.
 	/// </summary>
-	internal static unsafe void UseCrucibleItems(float line, uint familiarLossAhead, bool safety, bool damage)
+	internal static unsafe void UseCrucibleItems(float line, uint familiarLossAhead, uint familiarPotionMark, bool safety, bool damage)
 	{
 		var player = Player;
 		if (!DataCenter.IsInCrucible || player == null || player.MaxHp == 0)
@@ -502,9 +524,17 @@ public partial class BeastmasterRotation
 		// tried again in this fight.
 		if (_crucibleItemUsed.Slot >= 0)
 		{
-			if (crucible->Inventory[_crucibleItemUsed.Slot].ItemId != _crucibleItemUsed.Item)
+			// A1226: a heal of the final fight's end window arrived if its slot changed before the fight ended.
+			var taken = crucible->Inventory[_crucibleItemUsed.Slot].ItemId != _crucibleItemUsed.Item;
+			if (_crucibleItemUsed.EndHeal && (taken || !InCombat))
 			{
-				_crucibleItemUsed = (-1, 0, DateTime.MinValue, 0);
+				NoteEndHeal(taken);
+				_crucibleItemUsed.EndHeal = false;
+			}
+
+			if (taken)
+			{
+				_crucibleItemUsed = (-1, 0, DateTime.MinValue, 0, false);
 			}
 			else if ((DateTime.Now - _crucibleItemUsed.At).TotalSeconds < DataCenter.DefaultGCDTotal)
 			{
@@ -521,7 +551,7 @@ public partial class BeastmasterRotation
 
 				DefenseTrace.Line($"crucible item: slot {_crucibleItemUsed.Slot} ({refused.Name}) not taken "
 					+ "by the game - not tried again in this fight");
-				_crucibleItemUsed = (-1, 0, DateTime.MinValue, 0);
+				_crucibleItemUsed = (-1, 0, DateTime.MinValue, 0, false);
 			}
 		}
 
@@ -542,7 +572,9 @@ public partial class BeastmasterRotation
 		var keepNoItem = KeepsNoItemBonus(player);
 
 		// A796: damage, TP and buffs protect nothing - while an item bonus is at stake they wait unless the way is known not
-		// to be carried; an unknown load frees only what protects.
+		// to be carried; an unknown load frees only what protects. A1219: but for the throw that saves the familiar out of a
+		// fall before the next weave window, the danger its potion goes for under the same bonus (13).
+		var throwToSave = damage;
 		damage &= NonSafetyItemsGo(player);
 		var slot = -1;
 		var why = string.Empty;
@@ -555,24 +587,30 @@ public partial class BeastmasterRotation
 
 		if (InCombat && hp < line)
 		{
-			slot = BestHeal(crucible, hp, line, withTonic: true);
-			why = $"at {hp:P0} HP (line {line:P0})";
+			slot = CureThatHeals(crucible, player, hp, line, out var cures);
+			if (slot < 0)
+			{
+				slot = BestHeal(crucible, hp, line, withTonic: true);
+			}
+
+			why = $"at {hp:P0} HP (line {line:P0}){cures}";
 		}
 
 		// A695 (K15): just before the final fight ends, the familiar out to full while every other one of the team is -
-		// "Unversehrte Bestien" -, where its points outweigh the item bonuses the use costs; before the player's own top-off,
-		// whose bonus is smaller.
+		// "Unversehrte Bestien" -, where its points outweigh the item bonuses the use costs (A1227: times the arrival measured
+		// for the end window's heals); before the player's own top-off, whose bonus is smaller.
 		if (slot < 0 && FinalFightEndsNow && Familiar is { IsDead: false, CurrentHp: > 0, MaxHp: > 0 } fieldPet
 			&& fieldPet.CurrentHp < fieldPet.MaxHp && OthersOfTeamAtFull(CurrentPet)
-			&& CrucibleBoard.BonusPoints(CrucibleBoard.ScoreBonus.Selfless) > ItemBonusPointsAtStake)
+			&& EndHealPays(CrucibleBoard.BonusPoints(CrucibleBoard.ScoreBonus.Selfless), out var familiarWorth))
 		{
 			var lift = BestHeal(crucible, fieldPet.GetHealthRatio(), 1f, true);
 			if (lift >= 0 && TryItem(crucible, lift, CrucibleItemKind.Heal, out var potion) && fieldPet.GetHealthRatio() + potion.Value >= 1f)
 			{
 				slot = lift;
 				on = fieldPet;
-				why = $"for {fieldPet.Name} at {fieldPet.CurrentHp} HP, the final fight ends in {DataCenter.PackTimeToKill:F1} s "
-					+ "and every other familiar stands at full - the score's bonus for all familiars at full HP";
+				why = $"for {fieldPet.Name} at {fieldPet.CurrentHp} HP, the final fight ends in {DataCenter.PackTimeToKillCorrected:F1} s "
+					+ $"(uncorrected {DataCenter.PackTimeToKill:F1} s) and every other familiar stands at full - the score's bonus for all familiars at full HP"
+					+ (ItemBonusAtStake ? $", worth {familiarWorth:F0} against the item bonus of {ItemBonusPointsAtStake}" : string.Empty);
 			}
 		}
 
@@ -581,9 +619,10 @@ public partial class BeastmasterRotation
 		// A1009: also while only "Sammelleidenschaft" keeps the items, when the next spoils will not fit - the bonus comes back
 		// with ten held, and the spoils fill the slot again.
 		var roomOnly = keepNoItem && !NoItemBonusAtStake && !finalFight && SlotsShortForSpoils(crucible, out _, out _);
-		if (slot < 0 && InCombat && (!keepNoItem || roomOnly))
+		// A1226: in the final fight also while the bonus keeps the items - its end window weighs the heal against the bonus.
+		if (slot < 0 && InCombat && (!keepNoItem || roomOnly || finalFight))
 		{
-			slot = SpareHeal(crucible, player, finalFight, roomOnly, line, out why);
+			slot = SpareHeal(crucible, player, finalFight, roomOnly, keepNoItem, line, out why);
 		}
 
 		// A664 (synergy): against a boss, the Beast Tonic before the healing item - it raises the maximum HP the item heals a
@@ -609,7 +648,8 @@ public partial class BeastmasterRotation
 			why = "against poison";
 		}
 
-		if (slot < 0 && InCombat && PlayerHasStatusNamed(player, "Blind"))
+		// A1234: Blind lowers only the player's accuracy - under an item bonus its cure waits like damage and buffs.
+		if (slot < 0 && InCombat && PlayerHasStatusNamed(player, "Blind") && NonSafetyItemsGo(player))
 		{
 			slot = FirstOf(crucible, CrucibleItemKind.CureBlindness);
 			why = "against blindness";
@@ -625,29 +665,6 @@ public partial class BeastmasterRotation
 		{
 			slot = FirstOf(crucible, CrucibleItemKind.Sandstill);
 			why = "before the next fight, no Sandstill stands";
-		}
-
-		// A908: before the next fight, the items that pay off in it - Merchant's Eye doubles its tokens (for the shop, and
-		// before the final fight for Talerregen where the board gives it), Thief's Eye triples its loot (not before the final
-		// fight: its spoils end with the run). Once each per fight; not while an item bonus is kept.
-		// They protect nothing: while an item bonus is at stake they wait like damage and buffs (NonSafetyItemsGo).
-		if (slot < 0 && !keepNoItem && !InCombat && NonSafetyItemsGo(player))
-		{
-			var next = (CrucibleBoard.Run, CrucibleBoard.UpcomingBattle());
-			var final = next.Item2 != 0 && CrucibleBoard.IsFinalBattle(next.Item2);
-			if (next.Item2 != 0 && _tokenBoostFor != next && (!final || CrucibleBoard.BonusPoints(CrucibleBoard.ScoreBonus.RollingInRiches) > 0)
-				&& FirstOf(crucible, CrucibleItemKind.TokenBoost) is >= 0 and var tokens)
-			{
-				slot = tokens;
-				_tokenBoostFor = next;
-				why = final ? "before the final fight: twice its tokens, for Talerregen" : "before the next fight: twice its tokens";
-			}
-			else if (next.Item2 != 0 && !final && _lootBoostFor != next && FirstOf(crucible, CrucibleItemKind.LootBoost) is >= 0 and var loot)
-			{
-				slot = loot;
-				_lootBoostFor = next;
-				why = "before the next fight: three times its loot";
-			}
 		}
 
 		if (slot < 0 && !keepNoItem && InCombat && bossFighting && !PlayerHasStatusNamed(player, "Auto-potion"))
@@ -667,29 +684,32 @@ public partial class BeastmasterRotation
 			slot = Protection(crucible, player, out why, finalFight);
 		}
 
-		// 7, first (A577, A642): heal the familiar when it would fall before the next weave window - to a hit as large as its
-		// largest in this fight (K9's measure), or at its measured holding rate while enemies attack it -, before the first
-		// measured loss below his potion line as a share of its HP - with a Beast Potion ("to self or familiar"), never the
-		// last healing item: that one stays for him, his HP are the run.
+		// 7, first (A577, A642, A1218): heal the familiar when it would fall before the next weave window - to a hit as large
+		// as its largest in this fight (K9's measure), at its measured holding rate while enemies attack it, or to its
+		// attackers' hits landing together where a potion can cover them -, before the first measured loss below his potion
+		// line as a share of its HP, read as the setting reads it (the forecast, concept 03, A641) - with a Beast Potion ("to self or familiar"), never the last healing item: that one stays
+		// for him, his HP are the run.
 		var familiar = Familiar;
 		if (slot < 0 && InCombat && familiar != null && !familiar.IsDead && familiar.CurrentHp > 0 && familiar.MaxHp > 0
-			&& (familiarLossAhead > 0 ? familiar.CurrentHp <= familiarLossAhead : familiar.GetHealthRatio() < line)
+			&& (familiarPotionMark > 0 ? familiar.CurrentHp <= familiarPotionMark : familiar.GetForecastHealthRatio() < line)
 			&& HealItemsHeld(crucible) > 1)
 		{
-			var mark = familiarLossAhead > 0 ? Math.Min(1f, familiarLossAhead / (float)familiar.MaxHp) : line;
+			var mark = familiarPotionMark > 0 ? Math.Min(1f, familiarPotionMark / (float)familiar.MaxHp) : line;
 			slot = BestHeal(crucible, familiar.GetHealthRatio(), mark, true);
 			if (slot >= 0)
 			{
 				on = familiar;
 				why = $"for {familiar.Name} at {familiar.CurrentHp} HP, "
-					+ (familiarLossAhead > 0 ? $"it can lose {familiarLossAhead} before the next weave" : $"below {line:P0}");
+					+ (familiarPotionMark > 0 ? $"it can lose {familiarPotionMark} before the next weave" : $"below {line:P0}")
+					+ (FamiliarAttackersTogether(familiar) is > 0u and var together ? $" (its attackers together {together})" : "");
 			}
 		}
 
-		// 7: the same protection for the familiar when it would fall before the next weave window (above); in the final fight
+		// 7: the same protection for the familiar as 6 against a hit announced on it - a known tankbuster or a measured aimed
+		// cast that calls for a defence - when it would fall before the next weave window (above); in the final fight
 		// against any announced hit.
 		if (slot < 0 && InCombat && familiar != null && !familiar.IsDead && familiar.CurrentHp > 0
-			&& DataCenter.IsTankbusterAimedAt(familiar)
+			&& HitAnnouncedOn(familiar)
 			&& (finalFight || (familiarLossAhead > 0 && familiar.CurrentHp <= familiarLossAhead)))
 		{
 			slot = Protection(crucible, familiar, out why, finalFight);
@@ -736,23 +756,51 @@ public partial class BeastmasterRotation
 			}
 		}
 
+		// 11, then (A908, A1230): the items that pay off with the fight's win - Merchant's Eye doubles its tokens (for the shop,
+		// and in the final fight for Talerregen where the board gives it), Thief's Eye triples its loot (not in the final
+		// fight: its spoils end with the run). In the fight itself: the way back to the board ends both statuses, so one used
+		// after a win is gone before the next fight. Once each per fight; not while an item bonus is kept. They protect
+		// nothing: every step above goes first, and while an item bonus is at stake they wait like damage and buffs
+		// (NonSafetyItemsGo).
+		if (slot < 0 && !keepNoItem && InCombat && CrucibleBoard.Fight is not 0 and var fight && NonSafetyItemsGo(player))
+		{
+			var here = (CrucibleBoard.Run, fight);
+			if (_tokenBoostFor != here && (!finalFight || CrucibleBoard.BonusPoints(CrucibleBoard.ScoreBonus.RollingInRiches) > 0)
+				&& FirstOf(crucible, CrucibleItemKind.TokenBoost) is >= 0 and var tokens)
+			{
+				slot = tokens;
+				on = player;
+				_tokenBoostFor = here;
+				_tokenBoostedFights++;
+				why = finalFight ? "for the final fight: twice its tokens, for Talerregen" : "for this fight: twice its tokens";
+			}
+			else if (!finalFight && _lootBoostFor != here && FirstOf(crucible, CrucibleItemKind.LootBoost) is >= 0 and var loot)
+			{
+				slot = loot;
+				on = player;
+				_lootBoostFor = here;
+				why = "for this fight: three times its loot";
+			}
+		}
+
 	Damage:
 		var damageSlot = -1;
 		IBattleChara? damageTarget = null;
 		var damageWhy = string.Empty;
-		var damageReady = slot < 0 && damage && InCombat
-			&& DamageItem(crucible, finalFight, out damageSlot, out damageTarget, out damageWhy);
+		var damageReady = slot < 0 && throwToSave && InCombat
+			&& DamageItem(crucible, finalFight, damage ? null : familiarLossAhead, out damageSlot, out damageTarget, out damageWhy);
 
 		// 12, A678: in the final fight a tome - at its start once RSR measured on this board that it raises the damage, while
 		// the fight ends when unmeasured (it expires with the board, and its use measures it), never once measured without gain;
 		// before the buffs, so a magic one carries every attack.
 		if (slot < 0 && damage && finalFight && !TomeStands)
 		{
-			var ending = FinalFightEnding(crucible);
+			var ending = FinalFightEnding(crucible, out _);
 			for (var i = 0; i < crucible->Inventory.Length && slot < 0; i++)
 			{
 				if (TryItem(crucible, i, CrucibleItemKind.Convert, out var tome)
-					&& CrucibleBoard.TomeGain(tome.ToMagic) is var gain && (gain > 1f || (gain == null && ending)))
+					&& CrucibleBoard.TomeGain(tome.ToMagic) is var gain && (gain > 1f || (gain == null && ending))
+					&& BuffReaches(tome, player, out _))
 				{
 					slot = i;
 					on = player;
@@ -764,20 +812,26 @@ public partial class BeastmasterRotation
 
 		// 12: in the final fight every buff while its status does not stand, before the damage items it may raise; one that
 		// raises magic damage, while a damage item is held, only right before one goes (A665) - the damage waits for its
-		// enemies, and the buff lasts 15 s.
+		// enemies, and the buff lasts 15 s. A1232: one that runs out waits until its effect meets something (BuffReaches).
 		if (slot < 0 && damage && finalFight)
 		{
-			var holdsDamage = Holds(crucible, CrucibleItemKind.Damage);
+			var holdsDamage = HeldCount(crucible, CrucibleItemKind.Damage) > 0;
 			for (var i = 0; i < crucible->Inventory.Length && slot < 0; i++)
 			{
 				if (TryItem(crucible, i, CrucibleItemKind.Buff, out var buff) && !PlayerHasStatusNamed(player, buff.Status)
 					&& (!buff.RaisesMagic || !holdsDamage || damageReady))
 				{
+					var reaches = string.Empty;
+					if (!(buff.RaisesMagic && holdsDamage) && !BuffReaches(buff, player, out reaches))
+					{
+						continue;
+					}
+
 					slot = i;
 					on = player;
 					why = buff.RaisesMagic && holdsDamage
 						? $"in the final fight, {buff.Status} right before the damage item it raises"
-						: $"in the final fight, {buff.Status}";
+						: $"in the final fight, {buff.Status}{reaches}";
 				}
 			}
 		}
@@ -837,15 +891,50 @@ public partial class BeastmasterRotation
 			_ = _serumCovers.Add(covers);
 		}
 
-		_crucibleItemUsed = (slot, used, DateTime.Now, covers);
+		var endHeal = item.Kind == CrucibleItemKind.Heal && InCombat && CrucibleBoard.IsFinalFight
+			&& FinalFightEndsWithin(HeldCount(crucible, CrucibleItemKind.Heal));
+		_crucibleItemUsed = (slot, used, DateTime.Now, covers, endHeal);
 		DefenseTrace.Line($"crucible item: {item.Name} {why}");
 	}
 
-	// A known tankbuster aimed at him (list, learned table, marker, BossModReborn naming him), or a measured aimed cast at him
-	// that calls for a defence (A540).
-	private static bool HitAnnouncedOn(IBattleChara player)
+	// A1232 (concept 21, K8 "Stärkung nur, wo sie wirkt"): a buff that runs out goes once its effect meets something - one
+	// that raises evasion while an enemy attacks the player or a hit on him is announced, every other while he can strike.
+	// One without a stated duration (TP, a status until the fight ends) loses nothing by going at once.
+	private static bool BuffReaches(in CrucibleItem buff, IBattleChara player, out string why)
 	{
-		return DataCenter.IsTankbusterAimedAt(player) || TankbusterHelp.AimedHitCallsForDefence(player, out _);
+		why = string.Empty;
+		if (buff.Duration <= 0f)
+		{
+			return true;
+		}
+
+		if (buff.Evades ? HitAnnouncedOn(player) || EnemyAttacks(player) : CanStrikeNow)
+		{
+			why = buff.Evades ? ", an enemy attacks you" : ", an enemy within reach";
+			return true;
+		}
+
+		var fight = (CrucibleBoard.Run, CrucibleBoard.Fight);
+		if (_buffWaitFight != fight)
+		{
+			_buffWaitFight = fight;
+			_buffWaitTraced.Clear();
+		}
+
+		if (_buffWaitTraced.Add(buff.Name))
+		{
+			DefenseTrace.Line($"crucible item: {buff.Name} "
+				+ (buff.Evades ? "waits: no enemy attacks you" : "waits: no enemy within reach, or you must leave your spot"));
+		}
+
+		return false;
+	}
+
+	// A known tankbuster aimed at the character (list, learned table, marker, BossModReborn naming it), or a measured aimed
+	// cast at it that calls for a defence (A540) - for him (rule 6) and for the familiar (rule 7).
+	private protected static bool HitAnnouncedOn(IBattleChara chara)
+	{
+		return DataCenter.IsTankbusterAimedAt(chara) || TankbusterHelp.AimedHitCallsForDefence(chara, out _);
 	}
 
 	// A704 (K15): whether the hit announced on him, or the area hit reaching him, would take him below `line` by its measured
@@ -867,7 +956,7 @@ public partial class BeastmasterRotation
 		return false;
 	}
 
-	private static bool EnemyAttacks(IBattleChara chara)
+	private protected static bool EnemyAttacks(IBattleChara chara)
 	{
 		foreach (var hostile in DataCenter.AllHostileTargets)
 		{
@@ -904,9 +993,17 @@ public partial class BeastmasterRotation
 		bool finalFight)
 	{
 		why = string.Empty;
+
+		// A1223 (concept 21, "Reflexion nach gemessener Rate"): Reflect protects at its measured rate - it counts as the
+		// protection standing, and goes against a magic hit, only where that rate reaches what the best mitigation held
+		// takes off, or none is held.
+		var mitigate = MostOf(crucible, CrucibleItemKind.Mitigate);
+		var reflectWorth = mitigate < 0
+			|| (TryItem(crucible, mitigate, CrucibleItemKind.Mitigate, out var mitigation) && CrucibleBoard.ReflectRate >= mitigation.Value);
 		foreach (var (_, item) in CrucibleItems)
 		{
-			if (item.Kind is CrucibleItemKind.Mitigate or CrucibleItemKind.NullifyPhysical or CrucibleItemKind.ReflectMagic
+			if ((item.Kind is CrucibleItemKind.Mitigate or CrucibleItemKind.NullifyPhysical
+				|| (item.Kind == CrucibleItemKind.ReflectMagic && reflectWorth))
 				&& item.Status.Length > 0 && PlayerHasStatusNamed(chara, item.Status))
 			{
 				return -1;
@@ -919,21 +1016,20 @@ public partial class BeastmasterRotation
 		// 18.11.2026. Not in an earlier fight: the planned protection waits there for the announced hit (A906 review).
 		var unannounced = !HitAnnouncedOn(chara);
 		var slot = AttackTypeKind.IsMagic(attackType)
-			? FirstOf(crucible, CrucibleItemKind.ReflectMagic)
+			? (reflectWorth ? FirstOf(crucible, CrucibleItemKind.ReflectMagic) : -1)
 			: AttackTypeKind.IsPhysical(attackType) || (finalFight && unannounced)
 				? FirstOf(crucible, CrucibleItemKind.NullifyPhysical)
 				: -1;
 		if (slot < 0)
 		{
-			slot = MostOf(crucible, CrucibleItemKind.Mitigate);
+			slot = mitigate;
 		}
 
 		why = finalFight && unannounced ? "an enemy attacks you - its auto-attack is physical" : $"against an announced hit (attack type {attackType})";
 		return slot;
 	}
 
-	// 8: the serum that names a status of the fight not yet covered in it - every status the shop buys a serum against
-	// (HarmsOf: also those that only cost safety, A1011: Guttler's Thunderbolt paralysed him with the Antiparalysis Soul
+	// 8: the serum that names a status of the fight not yet covered in it (HarmsOf: also those that only cost safety, A1011: Guttler's Thunderbolt paralysed him with the Antiparalysis Soul
 	// Serum held, as Paralysis locks nothing for good) -, else the Beast Remedy Kit while no Auto-remedy stands and a
 	// dangerous status is left that it was not seen to leave uncured.
 	// A status that locks nothing for good (Paralysis) is not worth an item bonus K8 keeps (keepNoItem): the serum goes
@@ -988,21 +1084,36 @@ public partial class BeastmasterRotation
 		return FirstOf(crucible, CrucibleItemKind.AutoRemedy);
 	}
 
-	// The self-correction of 8: a dangerous status of the fight that stands on the player for longer than a GCD while
-	// Auto-remedy stands is one the kit does not cure.
+	// The self-correction of 8: a dangerous status of the fight that comes on the player under Auto-remedy and stands for
+	// longer than a GCD is one the kit does not cure.
 	private static void FollowRemedy(IBattleChara player)
 	{
 		if (!InCombat || !PlayerHasStatusNamed(player, "Auto-remedy"))
 		{
 			_ailmentUnderRemedySince.Clear();
+			_ailmentBeforeRemedy.Clear();
+			_remedyStood = false;
 			return;
 		}
 
+		var begins = !_remedyStood;
+		_remedyStood = true;
 		foreach (var ailment in CrucibleBoard.Ailments)
 		{
 			if (!HasStatusId(player, ailment))
 			{
 				_ = _ailmentUnderRemedySince.Remove(ailment);
+				_ = _ailmentBeforeRemedy.Remove(ailment);
+				continue;
+			}
+
+			if (begins)
+			{
+				_ = _ailmentBeforeRemedy.Add(ailment);
+			}
+
+			if (_ailmentBeforeRemedy.Contains(ailment))
+			{
 				continue;
 			}
 
@@ -1077,8 +1188,10 @@ public partial class BeastmasterRotation
 	// final fight at the latest before its end. An item whose element is the weakness only of enemies still to come waits
 	// for them (K2). Where another item that would go now lays the status the chosen one gains from on the target, that one
 	// goes first (Fang of Ice before Fang of Fire).
-	private static unsafe bool DamageItem(InstanceContentCrucibleOfTheUnbroken* crucible, bool finalFight, out int slot,
-		out IBattleChara? target, out string why)
+	// `savingOnly` (A1219): while an item bonus holds every other damage item back, only one that saves the familiar
+	// (A1012) when its HP are within this loss before the next weave window - the danger its potion goes for (7).
+	private static unsafe bool DamageItem(InstanceContentCrucibleOfTheUnbroken* crucible, bool finalFight, uint? savingOnly,
+		out int slot, out IBattleChara? target, out string why)
 	{
 		slot = -1;
 		why = string.Empty;
@@ -1107,7 +1220,8 @@ public partial class BeastmasterRotation
 			}
 		}
 
-		var ending = finalFight && FinalFightEnding(crucible);
+		var sharing = 0;
+		var ending = finalFight && FinalFightEnding(crucible, out sharing);
 		var ahead = finalFight ? null : CrucibleRoute.BattlesAhead();
 
 		// A676: the load this fight can still cost you and the enemy HP it stands on - those fighting and the kinds still to
@@ -1182,6 +1296,11 @@ public partial class BeastmasterRotation
 			var familiarFalls = familiar != null && onFamiliar > 0f && killedOnFamiliar > 0f
 				&& familiar.CurrentHp / onFamiliar < attackersLive
 				&& (leftOnFamiliar <= 0f || familiar.CurrentHp / leftOnFamiliar >= survivorsLive);
+			if (savingOnly is { } imminent && !(familiarFalls && imminent > 0u && familiar!.CurrentHp <= imminent))
+			{
+				continue;
+			}
+
 			if (!ending && !familiarFalls && MoreCanCome(item, target, hits, out var coming))
 			{
 				TraceWaiting(item, crucible->Inventory[i].ItemId, coming);
@@ -1248,7 +1367,8 @@ public partial class BeastmasterRotation
 		why = $"on {target.Name}, {bestHits} enemies within reach"
 			+ (laysFirst.Length > 0 ? $", first {laysFirst} for {chosen.Name}, which gains from it" : string.Empty)
 			+ (bestSaves >= 0f ? $", saves {familiar!.Name}: the enemies it hits would take its HP in {bestSaves:F0} s" : string.Empty)
-			+ (ending ? ", final fight ends soon" : finalFight ? ", final fight"
+			+ (savingOnly is { } lossAhead ? $", under the item bonus - it can lose {lossAhead} before the next weave" : string.Empty)
+			+ (ending ? $", final fight ends within {sharing + 1} GCDs - {sharing} items held share them" : finalFight ? ", final fight"
 				: bestSpared > 0f ? $", spares {bestSpared:P0} of your HP here against at most {bestSparedAhead:P0} in a fight ahead"
 				: $", worth {bestWorth:F0} here against at most {bestAhead:F0} in a fight ahead");
 		return true;
@@ -1294,10 +1414,30 @@ public partial class BeastmasterRotation
 		return false;
 	}
 
-	// A665: in the final fight, whether it could end before every damage and buff item held had its GCD - by the corrected
-	// time to kill of the enemy with the most HP fighting, the one it ends with; not while that time is unknown.
-	private static unsafe bool FinalFightEnding(InstanceContentCrucibleOfTheUnbroken* crucible)
+	// A665: in the final fight, whether it could end before every item held had its GCD - by the time until
+	// the last enemy fighting falls, else the corrected time to kill of the enemy with the most HP fighting, the one it ends
+	// with; not while both are unknown. A1224 (concept 21, "Gemeinsames Endfenster"): the healing held shares these GCDs and
+	// goes last - its own window opens its count of GCDs before the end -, so this window opens that many GCDs earlier, and
+	// one more for the item to land. held: the items counted. A1228: the pack's time corrected for each enemy's measured
+	// error, as the heal's window (concept 03, "Die korrigierte Restzeit der Gruppe").
+	private static unsafe bool FinalFightEnding(InstanceContentCrucibleOfTheUnbroken* crucible, out int held)
 	{
+		held = 0;
+		for (var i = 0; i < crucible->Inventory.Length; i++)
+		{
+			if (TryItem(crucible, i, CrucibleItemKind.Damage, out _) || TryItem(crucible, i, CrucibleItemKind.Buff, out _)
+				|| TryItem(crucible, i, CrucibleItemKind.Convert, out _) || TryItem(crucible, i, CrucibleItemKind.Heal, out _))
+			{
+				held++;
+			}
+		}
+
+		var window = (held + 1) * DataCenter.DefaultGCDTotal;
+		if (DataCenter.IsPackTimeToKillKnown)
+		{
+			return DataCenter.PackTimeToKillCorrected <= window;
+		}
+
 		IBattleChara? last = null;
 		foreach (var hostile in DataCenter.AllHostileTargets)
 		{
@@ -1318,21 +1458,7 @@ public partial class BeastmasterRotation
 			ttk = last.GetTTK();
 		}
 
-		if (float.IsNaN(ttk))
-		{
-			return false;
-		}
-
-		var held = 0;
-		for (var i = 0; i < crucible->Inventory.Length; i++)
-		{
-			if (TryItem(crucible, i, CrucibleItemKind.Damage, out _) || TryItem(crucible, i, CrucibleItemKind.Buff, out _))
-			{
-				held++;
-			}
-		}
-
-		return ttk <= held * DataCenter.DefaultGCDTotal;
+		return !float.IsNaN(ttk) && ttk <= window;
 	}
 
 	// A665: once per run, fight and item, that a damage item waits and for whom.
@@ -1351,18 +1477,57 @@ public partial class BeastmasterRotation
 		}
 	}
 
-	// Whether an item of kind is held in a slot the game has not refused.
-	private static unsafe bool Holds(InstanceContentCrucibleOfTheUnbroken* crucible, CrucibleItemKind kind)
+	// How many items of kind are held in slots the game has not refused.
+	private static unsafe int HeldCount(InstanceContentCrucibleOfTheUnbroken* crucible, CrucibleItemKind kind)
 	{
+		var count = 0;
 		for (var i = 0; i < crucible->Inventory.Length; i++)
 		{
 			if (TryItem(crucible, i, kind, out _))
 			{
-				return true;
+				count++;
 			}
 		}
 
-		return false;
+		return count;
+	}
+
+	// A1226 (concept 21, "Gegen einen erhaltenen Gegenstandsbonus"): whether the healing held, used now in the final
+	// fight's end window, is worth more than the item bonuses its use costs - the arrival measured since RSR loaded times
+	// the points of the HP it heals up to full by the board's slope, and "Unversehrter Bändiger" where it brings him to
+	// full. False while the slope or the arrival is unknown.
+	private static bool EndHealOutweighsBonus(IBattleChara player, float missing, float held, out float worth)
+	{
+		worth = 0f;
+		if (EndHealArrival == null || player.MaxHp == 0 || CrucibleBoard.HpPointsPerHp(CrucibleBoard.CurrentBoard) is not { } slope)
+		{
+			return false;
+		}
+
+		var healed = Math.Min(missing, held) * player.MaxHp;
+		var full = held >= missing ? CrucibleBoard.BonusPoints(CrucibleBoard.ScoreBonus.SelfPreservation) : 0;
+		return EndHealPays((slope * healed) + full, out worth);
+	}
+
+	// A1226, A1227: points a heal of the final fight's end window brings, as they count against the item bonuses its use
+	// costs - times the arrival measured (worth, 0 while unmeasured); whether they outweigh them. Without a bonus at stake
+	// the use costs nothing and pays.
+	private static bool EndHealPays(float points, out float worth)
+	{
+		worth = EndHealArrival is { } arrival ? arrival * points : 0f;
+		return !ItemBonusAtStake || worth > ItemBonusPointsAtStake;
+	}
+
+	// A1226: the share of the end window's heals since RSR loaded that arrived before the fight ended, over those used plus
+	// one - an unseen late one, so that a single arrival does not stake a bonus; null before the first is told.
+	private static float? EndHealArrival => _endHeals.Used == 0 ? null : _endHeals.Landed / (float)(_endHeals.Used + 1);
+
+	// A1226: counts a heal of the final fight's end window as arrived or late, and writes the quote to the trace.
+	private static void NoteEndHeal(bool landed)
+	{
+		_endHeals = (_endHeals.Used + 1, _endHeals.Landed + (landed ? 1 : 0));
+		DefenseTrace.Line($"crucible item: the healing in the final fight's end window {(landed ? "arrived" : "came after the end")}"
+			+ $" - {_endHeals.Landed} of {_endHeals.Used} arrived since RSR loaded, arrival counted {EndHealArrival:P0}");
 	}
 
 	// A665: at the start of each fight, once it is known, and at its end, the items held - what is left after the final fight
@@ -1579,7 +1744,7 @@ public partial class BeastmasterRotation
 	// fight all of it, once it ends within a GCD for each healing item held (A1011). Of that, the largest item that does
 	// not overheal him; just before the final fight ends, the smallest that brings him to full (A695).
 	private static unsafe int SpareHeal(InstanceContentCrucibleOfTheUnbroken* crucible, IBattleChara player, bool finalFight,
-		bool roomOnly, float line, out string why)
+		bool roomOnly, bool keepNoItem, float line, out string why)
 	{
 		why = string.Empty;
 		var missing = 1f - player.GetHealthRatio();
@@ -1589,7 +1754,7 @@ public partial class BeastmasterRotation
 		// A910: the early fill starts before the familiar's last GCD (A695) - while its bonus can still come, the largest
 		// heal that reaches it waits for it; in the last GCD it is free again, and the familiar goes first there.
 		var forFamiliar = finalFight && !FinalFightEndsNow && Familiar is { IsDead: false, CurrentHp: > 0 }
-			&& OthersOfTeamAtFull(CurrentPet) && CrucibleBoard.BonusPoints(CrucibleBoard.ScoreBonus.Selfless) > ItemBonusPointsAtStake
+			&& OthersOfTeamAtFull(CurrentPet) && EndHealPays(CrucibleBoard.BonusPoints(CrucibleBoard.ScoreBonus.Selfless), out _)
 			? BestHeal(crucible, 0f, 1f, true)
 			: -1;
 		for (var i = 0; i < crucible->Inventory.Length; i++)
@@ -1604,17 +1769,12 @@ public partial class BeastmasterRotation
 		// A695: in the final fight, before its last enemy falls - before the next GCD by the time-to-kill forecast -, the
 		// smallest item that brings him to full: "Unversehrter Bändiger" and the HP the score counts. Overhealing costs nothing
 		// any more; earlier the order of the items does not change the HP at the end, only the last one decides the full HP.
-		// A908: the window grows with the items held - one GCD each, and one for the item to land.
-		if (finalFight && (ItemBonusAtStake ? FinalFightEndsNow : FinalFightEndsWithin(healItems)))
+		// A908: the window grows with the items held - one GCD each, and one for the item to land. A1226: under an item
+		// bonus the same window, where the heal's worth by the board's slope and the measured arrival outweighs the bonus.
+		var worth = 0f;
+		if (finalFight && FinalFightEndsWithin(healItems) && missing > 0f
+			&& (!ItemBonusAtStake || EndHealOutweighsBonus(player, missing, held, out worth)))
 		{
-			// A712: with an item bonus still standing nothing goes in this last GCD - the fight ends, and the bonus
-			// outweighs the points of full HP, whatever the way test said before. Under every goal (A804): points for
-			// points, no safety in it.
-			if (ItemBonusAtStake || missing <= 0f)
-			{
-				return -1;
-			}
-
 			var full = -1;
 			var least = float.MaxValue;
 			for (var i = 0; i < crucible->Inventory.Length; i++)
@@ -1628,13 +1788,21 @@ public partial class BeastmasterRotation
 
 			if (full >= 0)
 			{
-				why = $"the final fight ends in {DataCenter.PackTimeToKill:F1} s, it brings you from {1f - missing:P0} to full "
-					+ "for the score";
+				why = $"the final fight ends in {DataCenter.PackTimeToKillCorrected:F1} s (uncorrected {DataCenter.PackTimeToKill:F1} s), "
+					+ $"it brings you from {1f - missing:P0} to full "
+					+ "for the score" + (worth > 0f ? $" - worth {worth:F0} against the item bonus of {ItemBonusPointsAtStake}" : string.Empty);
 				return full;
 			}
 		}
 		else if (finalFight)
 		{
+			// K15: the bonus keeps the healing outside that window. A712: under a bonus it does not outweigh, nothing in the
+			// last GCD - the fight ends, and a heal there comes late. Under every goal (A804): points for points, no safety.
+			if (keepNoItem || (ItemBonusAtStake && FinalFightEndsNow) || missing <= 0f)
+			{
+				return -1;
+			}
+
 			// A1011 (P5): before that window the spare healing waits - the HP at the end count, and a potion drunk early
 			// lifts HP the familiars' healing then overheals (05.12.2026, run 2: drunk 2 s into the fight, ended at 78 %).
 			// A1012 (review H1): only while the heaviest load this fight dealt you leaves you above your potion line and no hit
@@ -1779,6 +1947,27 @@ public partial class BeastmasterRotation
 		return best;
 	}
 
+	// K8, rule 2 (A1234): the cure for an ailment on the player heals only while the ailment stands - below the line it goes
+	// before a healing item, which still heals later, where it lifts to the line or none is held.
+	private static unsafe int CureThatHeals(InstanceContentCrucibleOfTheUnbroken* crucible, IBattleChara player, float hp, float line,
+		out string cures)
+	{
+		cures = string.Empty;
+		for (var slot = 0; slot < crucible->Inventory.Length; slot++)
+		{
+			var ailment = TryItem(crucible, slot, CrucibleItemKind.CurePoison, out var item) ? "Poison"
+				: TryItem(crucible, slot, CrucibleItemKind.CureBlindness, out item) ? "Blind" : string.Empty;
+			if (ailment.Length > 0 && item.Value > 0f && PlayerHasStatusNamed(player, ailment)
+				&& (hp + item.Value >= line || BestHeal(crucible, hp, line, withTonic: true) < 0))
+			{
+				cures = $", {ailment} stands on you: its cure heals {item.Value:P0}";
+				return slot;
+			}
+		}
+
+		return -1;
+	}
+
 	// A577: the healing items held, any of them - the last one stays for the player.
 	private static unsafe int HealItemsHeld(InstanceContentCrucibleOfTheUnbroken* crucible)
 	{
@@ -1796,8 +1985,8 @@ public partial class BeastmasterRotation
 
 	/// <summary>
 	/// K15 (A829, rule 1): whether the fight in progress is one the protective items held are planned for - on the way ahead
-	/// with the most battles heavier than it, by the learned deepest dip (A709; one never measured counts heavier), there are
-	/// fewer of them than such items are held. A fight not measured yet is not planned. Weighed again when the run, the fight
+	/// with the most battles heavier than it (<see cref="WeightOf"/>; one never measured counts heavier), there are fewer of
+	/// them than such items are held. A fight not measured yet is not planned. Weighed again when the run, the fight
 	/// or the items held change.
 	/// </summary>
 	private static unsafe bool ProtectionPlanned(InstanceContentCrucibleOfTheUnbroken* crucible)
@@ -1806,8 +1995,9 @@ public partial class BeastmasterRotation
 		var held = 0;
 		for (var slot = 0; slot < crucible->Inventory.Length; slot++)
 		{
+			// A1223: Reflect plans as a protection only once it has turned a magic hit away.
 			if (TryItem(crucible, slot, CrucibleItemKind.Mitigate, out _) || TryItem(crucible, slot, CrucibleItemKind.NullifyPhysical, out _)
-				|| TryItem(crucible, slot, CrucibleItemKind.ReflectMagic, out _))
+				|| (CrucibleBoard.ReflectRate > 0f && TryItem(crucible, slot, CrucibleItemKind.ReflectMagic, out _)))
 			{
 				held++;
 			}
@@ -1823,13 +2013,13 @@ public partial class BeastmasterRotation
 		// (A832: the search allocates, and this runs in every frame an enemy attacks him).
 		var now = DateTime.Now;
 		if (battle == 0 || held == 0 || (now - _protectionPlanAsked).TotalSeconds < DataCenter.DefaultGCDTotal
-			|| CrucibleBoard.DipLoad(battle) is not { } here)
+			|| Player is not { MaxHp: > 0 } player || WeightOf(battle, CrucibleBoard.FightEntryHp ?? player.CurrentHp / (float)player.MaxHp) is not { } here)
 		{
 			return false;
 		}
 
 		_protectionPlanAsked = now;
-		_protectionPlanDip = here;
+		_protectionPlanWeight = here;
 		if (CrucibleRoute.MostAhead(HeavierThanPlanned) is not { } heavier)
 		{
 			return false;
@@ -1838,16 +2028,32 @@ public partial class BeastmasterRotation
 		_protectionPlanKey = key;
 		_protectionPlanned = heavier < held;
 		DefenseTrace.Line($"crucible item: fight {battle} {(_protectionPlanned ? "is" : "is not")} a planned fight for the {held} "
-			+ $"protective item(s) held - {heavier} fight(s) on the heaviest way ahead are heavier than its {here:P0}");
+			+ $"protective item(s) held - {heavier} fight(s) on the heaviest way ahead are heavier than its {here.Weight:P0} "
+			+ (here.Dangerous ? "below the potion line" : "raw damage"));
 		return _protectionPlanned;
 	}
 
 	private static (int Run, uint Battle, int Held) _protectionPlanKey;
 	private static DateTime _protectionPlanAsked = DateTime.MinValue;
-	private static float _protectionPlanDip;
+	private static (bool Dangerous, float Weight) _protectionPlanWeight;
 
-	// A832: a battle heavier than the fight being weighed - its learned dip above it, or never measured; one delegate.
-	private static readonly Func<uint, bool> HeavierThanPlanned = static other => CrucibleBoard.DipLoad(other) is not { } dip || dip > _protectionPlanDip;
+	// A1243: what a protective item is worth in a battle entered with `hp` of the player's HP: a battle whose deepest dip takes
+	// him below his potion line before any that does not, by that dip; one of the others by the raw damage it deals, which
+	// is what the item can catch. Null before the battle was measured.
+	private static (bool Dangerous, float Weight)? WeightOf(uint battle, float hp)
+	{
+		if (CrucibleBoard.DipLoad(battle) is not { } bare || LoadNow(battle) is not { } raw)
+		{
+			return null;
+		}
+
+		var dip = WornShare(bare);
+		return dip + Service.Config.UseHpPotionsPercent > hp ? (true, dip) : (false, raw);
+	}
+
+	// A832: a battle heavier than the fight being weighed, entered with full HP, or never measured; one delegate.
+	private static readonly Func<uint, bool> HeavierThanPlanned = static other => WeightOf(other, 1f) is not { } weight
+		|| (weight.Dangerous != _protectionPlanWeight.Dangerous ? weight.Dangerous : weight.Weight > _protectionPlanWeight.Weight);
 	private static bool _protectionPlanned;
 
 	private static unsafe int FirstOf(InstanceContentCrucibleOfTheUnbroken* crucible, CrucibleItemKind kind)
@@ -1883,11 +2089,37 @@ public partial class BeastmasterRotation
 	// gear the run wears, or (A668, the shop's scale) the gear <paramref name="gear"/> it weighs; 0 for any other.
 	private static float HealShareOf(CrucibleItem item, List<CrucibleGear>? gear = null)
 	{
-		// A973: the Beast Tonic's own share - K8 takes it below the line (rule 1).
+		// A973: the Beast Tonic's own share - K8 takes it below the line (rule 1). A673: an untamed one lays a status on you
+		// and counts only where the gear makes you immune to it, as K8 takes it; no gear wards off Pollen.
 		return item.Kind == CrucibleItemKind.Heal ? item.Value
-			: item.Kind == CrucibleItemKind.MaxHp ? item.HealShare
+			: item.Kind == CrucibleItemKind.MaxHp ? (ResistsSelfStatus(item, gear) ? item.HealShare : 0f)
 			: item.HealShare > 0f && (gear != null ? Carries(gear, item.HealCarrying) : WearsGearNamed(item.HealCarrying))
 				? item.HealShare : 0f;
+	}
+
+	// A673: whether an item's status on you does not land - none to land, or the gear worn (or weighed, `gear`) makes you
+	// immune to it.
+	private static bool ResistsSelfStatus(CrucibleItem item, List<CrucibleGear>? gear)
+	{
+		if (item.SelfStatus.Length == 0)
+		{
+			return true;
+		}
+
+		if (gear == null)
+		{
+			return WornResists(item.SelfStatus);
+		}
+
+		foreach (var piece in gear)
+		{
+			if (GearResistsAilment(piece, item.SelfStatus))
+			{
+				return true;
+			}
+		}
+
+		return false;
 	}
 
 	// An item of kind in slot; asked for a heal, also an item that heals while a piece of beast gear the run wears is carried

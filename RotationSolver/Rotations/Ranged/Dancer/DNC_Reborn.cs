@@ -3,7 +3,7 @@ namespace RotationSolver.Rotations.Ranged.Dancer;
 [Rotation("Reborn", CombatType.PvE, GameVersion = "7.58", RotationType = RotationType.Reborn)]
 [SourceCode(Path = "main/Rotations/Ranged/Dancer/DNC_Reborn.cs")]
 
-public sealed class DNC_Reborn : DancerRotation
+public sealed partial class DNC_Reborn : DancerRotation
 {
 	#region Config Options
 	[RotationConfig(CombatType.PvE, Name = "Holds Tech Step if no targets in range (Warning, will drift)")]
@@ -76,8 +76,8 @@ public sealed class DNC_Reborn : DancerRotation
 			return true;
 		}
 
-		// The partner is dead, weakened by a raise, or no longer the best choice (concept 15, V5):
-		// end the partnership so Closed Position below picks again.
+		// The partner is dead, weakened by a raise, or no longer the best choice (concept 01, DNC, "Tanzpartner neu
+		// wählen"): end the partnership so Closed Position below picks again.
 		if (DancePartnerNeedsChange(DancePartnerName) && EndingPvE.CanUse(out act))
 		{
 			return true;
@@ -102,14 +102,16 @@ public sealed class DNC_Reborn : DancerRotation
 				return true;
 			}
 			// Similar handling for Double Standard Finish when level requirement is not met
-			else if (IsLastGCD(ActionID.DoubleStandardFinishPvE) && !TechnicalStepPvE.EnoughLevel)
+			else if (IsLastGCD(ActionID.DoubleStandardFinishPvE) && !Presses(TechnicalStepPvE))
 			{
 				return true;
 			}
 		}
 
-		// Use burst medicine if cooldown for Technical Step has elapsed sufficiently
-		if (InCombat && TechnicalStepPvE.Cooldown.ElapsedAfter(115)
+		// Use burst medicine if cooldown for Technical Step has elapsed sufficiently, while it stands ready - the opener's -
+		// and under Devilment, so the burst whose weave before the dance was taken still gets it (A1454).
+		if (InCombat && (TechnicalStepPvE.Cooldown.ElapsedAfter(115) || InBurstStatus
+				|| WaitsFor(TechnicalStepPvE, inBurst: true))
 			&& UseBurstMedicine(out act))
 		{
 			return true;
@@ -216,7 +218,7 @@ public sealed class DNC_Reborn : DancerRotation
 				// Check for conditions to use Flourish
 				if ((HasDevilment && HasTechnicalFinish) || ((!HasDevilment) && (!HasTechnicalFinish)))
 				{
-					if (!HasThreefoldFanDance && TechnicalStepPvE.Cooldown.IsCoolingDown && !TechnicalStepPvE.Cooldown.WillHaveOneCharge(35) && FlourishPvE.CanUse(out act))
+					if (!HasThreefoldFanDance && !WaitsFor(TechnicalStepPvE, notWithin: 35) && FlourishPvE.CanUse(out act))
 					{
 						return true;
 					}
@@ -234,7 +236,7 @@ public sealed class DNC_Reborn : DancerRotation
 					   HasFlourishingFlow || HasFlourishingSymmetry;
 
 		//Use all feathers on burst or if about to overcap
-		if ((!DevilmentPvE.EnoughLevel || HasDevilment || (Feathers > 3 && hasProcs)) && !HasThreefoldFanDance)
+		if ((!DevilmentPvE.EnoughLevel || HasDevilment || (Feathers > 3 && hasProcs) || SavedForNothing(DevilmentPvE)) && !HasThreefoldFanDance)
 		{
 			if (FanDanceIiPvE.CanUse(out act))
 			{
@@ -289,7 +291,7 @@ public sealed class DNC_Reborn : DancerRotation
 		}
 		else
 		{
-			if (IsBurst && InCombat && TechnicalStepPvE.CanUse(out act, skipAoeCheck: true))
+			if (IsBurst && InCombat && (!InCombatPause || ReturnKnownWithinDance) && TechnicalStepPvE.CanUse(out act, skipAoeCheck: true))
 			{
 				return true;
 			}
@@ -329,6 +331,12 @@ public sealed class DNC_Reborn : DancerRotation
 		if (TechnicalStepPvE.Cooldown.ElapsedAfter(103))
 		{
 			shouldUseLastDance = false;
+		}
+
+		// While the dance waits for the end of a pause, Last Dance would run out before the window (A1477).
+		if (DowntimeHold.HeldFor(TechnicalStepPvE) > 0f)
+		{
+			shouldUseLastDance = true;
 		}
 
 		if (TechnicalStepPvE.Cooldown.ElapsedAfter(1) && !TechnicalStepPvE.Cooldown.ElapsedAfter(103))
@@ -385,7 +393,7 @@ public sealed class DNC_Reborn : DancerRotation
 		}
 
 		// Further prioritized GCD abilities
-		if ((burst || (Esprit >= 70 && !TechnicalStepPvE.Cooldown.ElapsedAfter(115))) && SaberDancePvE.CanUse(out act, skipAoeCheck: true))
+		if ((burst || (Esprit >= 70 && !TechnicalStepPvE.Cooldown.ElapsedAfter(115)) || SavedForNothing(TechnicalStepPvE)) && SaberDancePvE.CanUse(out act, skipAoeCheck: true))
 		{
 			return true;
 		}
@@ -455,7 +463,7 @@ public sealed class DNC_Reborn : DancerRotation
 		}
 
 		// Check for hostiles in range and technical step conditions
-		if (!HasHostilesInRange)
+		if (!HasHostilesInRange && !DanceFitsThePause)
 		{
 			return false;
 		}

@@ -10,36 +10,36 @@ public partial class MainWindow
 	private static readonly Dictionary<int, bool> _kinshipBoardExpanded = [];
 	private static readonly Dictionary<uint, uint> _kinshipBoardTerritories = [];
 
-	private static readonly Dictionary<BeastmasterKinType, (string Name, ActionID Action)> _kinshipDisplay = new()
+	private static readonly PerLanguage<Dictionary<BeastmasterKinType, (string Name, ActionID Action)>> _kinshipDisplay = new(static () => new()
 	{
-		[BeastmasterKinType.Beastkin] = ("Beastkin", ActionID.BeastskinPvE),
-		[BeastmasterKinType.Vilekin] = ("Vilekin", ActionID.VileskinPvE),
-		[BeastmasterKinType.Cloudkin] = ("Cloudkin", ActionID.CloudSkimPvE),
-		[BeastmasterKinType.Seedkin] = ("Seedkin", ActionID.SeedsowerPvE),
-		[BeastmasterKinType.Wavekin] = ("Wavekin", ActionID.QuellingWavePvE),
-		[BeastmasterKinType.Scalekin] = ("Scalekin", ActionID.ScaleskinPvE),
-		[BeastmasterKinType.Soulkin] = ("Soulkin", ActionID.SoulCrushPvE),
-		[BeastmasterKinType.Ashkin] = ("Ashkin", ActionID.ScouringAshPvE),
-	};
+		[BeastmasterKinType.Beastkin] = (Loc.Text("Beastkin"), ActionID.BeastskinPvE),
+		[BeastmasterKinType.Vilekin] = (Loc.Text("Vilekin"), ActionID.VileskinPvE),
+		[BeastmasterKinType.Cloudkin] = (Loc.Text("Cloudkin"), ActionID.CloudSkimPvE),
+		[BeastmasterKinType.Seedkin] = (Loc.Text("Seedkin"), ActionID.SeedsowerPvE),
+		[BeastmasterKinType.Wavekin] = (Loc.Text("Wavekin"), ActionID.QuellingWavePvE),
+		[BeastmasterKinType.Scalekin] = (Loc.Text("Scalekin"), ActionID.ScaleskinPvE),
+		[BeastmasterKinType.Soulkin] = (Loc.Text("Soulkin"), ActionID.SoulCrushPvE),
+		[BeastmasterKinType.Ashkin] = (Loc.Text("Ashkin"), ActionID.ScouringAshPvE),
+	});
 
 	private static void DrawBeastmasterPreferredKinships()
 	{
 		M3Widgets.Divider(6f);
-		M3Text.Draw("Preferred kinships", M3TextStyle.Title);
-		M3Text.Draw("Which familiar kinships help against each Crucible of the Unbroken opponent, taken from BossModReborn's modules. Bring familiars of these kin types when you pick your team.",
+		M3Text.Draw(Loc.Text("Preferred kinships"), M3TextStyle.Title);
+		M3Text.Draw(Loc.Text("Which familiar kinships help against each Crucible of the Unbroken opponent, taken from BossModReborn's modules. Bring familiars of these kin types when you pick your team."),
 			M3TextStyle.Muted, wrap: true);
 		ImGui.Spacing();
 
 		if (!BMRCrucible_IPCSubscriber.IsEnabled)
 		{
-			M3Text.Draw("Load BossModReborn to see them.", M3TextStyle.Faint, wrap: true);
+			M3Text.Draw(Loc.Text("Load BossModReborn to see them."), M3TextStyle.Faint, wrap: true);
 			return;
 		}
 
 		var opponents = DataCenter.BMRCrucibleOpponents;
 		if (opponents.Count == 0)
 		{
-			M3Text.Draw("BossModReborn did not send a kinship list. Update BossModReborn to see them.", M3TextStyle.Faint, wrap: true);
+			M3Text.Draw(Loc.Text("BossModReborn did not send a kinship list. Update BossModReborn to see them."), M3TextStyle.Faint, wrap: true);
 			return;
 		}
 
@@ -59,7 +59,7 @@ public partial class MainWindow
 
 		if (current != null)
 		{
-			M3Text.Draw($"Current opponent: {current.Opponent}", M3TextStyle.Accent);
+			M3Text.Draw(Loc.Text("Current opponent: {0}", current.Opponent), M3TextStyle.Accent);
 			DrawKinshipTable("bst_kinship_current", [current], current, false);
 			ImGui.Spacing();
 		}
@@ -94,7 +94,7 @@ public partial class MainWindow
 			}
 
 			using (var card = M3ExpandableCard.Begin($"bst_kinship_board_{first.BoardOrder}", first.Board, ref expanded, FontAwesomeIcon.ChessBoard,
-				M3.AccentFor(first.BoardOrder), isCurrentBoard ? "You are here" : null, M3.Scheme.Primary, $"{needed}/{board.Count} need a kinship"))
+				M3.AccentFor(first.BoardOrder), isCurrentBoard ? Loc.Text("You are here") : null, M3.Scheme.Primary, Loc.Text("{0}/{1} need a kinship", needed, board.Count)))
 			{
 				if (card.Expanded)
 				{
@@ -118,11 +118,11 @@ public partial class MainWindow
 
 		if (showOpponent)
 		{
-			ImGui.TableSetupColumn("Opponent", ImGuiTableColumnFlags.WidthStretch, 1.2f);
+			ImGui.TableSetupColumn(Loc.Text("Opponent"), ImGuiTableColumnFlags.WidthStretch, 1.2f);
 		}
 
-		ImGui.TableSetupColumn("Kinship", ImGuiTableColumnFlags.WidthStretch, 0.8f);
-		ImGui.TableSetupColumn("Why", ImGuiTableColumnFlags.WidthStretch, 2.2f);
+		ImGui.TableSetupColumn(Loc.Text("Kinship"), ImGuiTableColumnFlags.WidthStretch, 0.8f);
+		ImGui.TableSetupColumn(Loc.Text("Why"), ImGuiTableColumnFlags.WidthStretch, 2.2f);
 		ImGui.TableHeadersRow();
 
 		var iconSize = ImGui.GetTextLineHeight();
@@ -152,15 +152,15 @@ public partial class MainWindow
 				if (opponent.Kinships.Count == 0)
 				{
 					_ = ImGui.TableNextColumn();
-					M3Text.Draw("Any", M3TextStyle.Faint);
+					M3Text.Draw(Loc.Text("Any"), M3TextStyle.Faint);
 					_ = ImGui.TableNextColumn();
-					M3Text.Draw("No mechanic calls for a specific kinship.", M3TextStyle.Faint, wrap: true);
+					M3Text.Draw(Loc.Text("No mechanic calls for a specific kinship."), M3TextStyle.Faint, wrap: true);
 					continue;
 				}
 
 				var kinship = opponent.Kinships[i];
 				var kinType = (BeastmasterKinType)kinship.Kinship;
-				var name = _kinshipDisplay.TryGetValue(kinType, out var display) ? display.Name : kinType.ToString();
+				var name = _kinshipDisplay.Value.TryGetValue(kinType, out var display) ? display.Name : kinType.ToString();
 
 				_ = ImGui.TableNextColumn();
 				if (display.Action != ActionID.None && display.Action.GetTexture(out var texture) && texture is { Handle.IsNull: false })

@@ -23,17 +23,51 @@ public partial class CustomRotation
 		&& (ActionBasicInfo.CastStartBlockedNow(false) || ActionBasicInfo.NoCastFitsNow());
 
 	/// <summary>
+	/// The enemy you attack (concept 03, "Der Gegner, den du angreifst", A1334): your target in the game where that is an
+	/// enemy, else the living enemy the rotation last acted on. With a party member selected, or healed under "Hard target
+	/// for all actions", the game's target is that member while the rotation keeps attacking; asking it for the boss, its
+	/// time to kill or your debuff kept the burst shut. Null before the first enemy.
+	/// </summary>
+	[Description("Attacked target")]
+	protected static IBattleChara? AttackTarget
+	{
+		get
+		{
+			var selected = CurrentTarget;
+			var attacked = HostileTarget;
+			if (selected != null && (selected.GameObjectId == attacked?.GameObjectId || selected.IsEnemy()))
+			{
+				return selected;
+			}
+
+			return attacked is { IsDead: false } ? attacked : null;
+		}
+	}
+
+	/// <summary>
+	/// A damage window is open: a raid buff another member was seen to set in this fight lies on the player, or one that
+	/// raises the damage an enemy takes lies on the enemy you attack, or the player is under a tincture (Medicated). An ability
+	/// charge spent there hits harder by the buff; whether keeping one for it pays is each job's question - for the machinist
+	/// it costs more than it adds (concept 03, "K3", A1078; concept 01, "MCH", A1336). The player's own raid buff and the bard's songs do not count.
+	/// </summary>
+	[Description("Damage window open")]
+	public static bool DamageWindowOpen => StatusHelper.PlayerHasStatus(true, StatusID.Medicated)
+		|| GroupBurstWatch.ActiveOn(Player, AttackTarget);
+
+	/// <summary>
 	/// Whether a melee job's ranged attack should wait because the player is closing on his target: reaching the range of
 	/// the combo starter in t seconds, waiting pays while t &lt; GCD * (1 - ranged potency / starter potency) - the whole
 	/// sequence shifts by t and loses t / GCD of a melee GCD at the end, while the first GCD lands as a melee hit instead of
-	/// the ranged one. Potencies from the tooltips; standing, stepping aside or moving away the ranged attack goes as before
+	/// the ranged one. Potencies from the tooltips, what each puts on the gauge counted at the potency of
+	/// <paramref name="spender"/> per point (A1440); standing, stepping aside or moving away the ranged attack goes as before
 	/// (concept 03, "C4", A605).
 	/// </summary>
 	/// <param name="starter">The job's melee combo starter.</param>
 	/// <param name="ranged">The job's ranged attack.</param>
-	protected static bool MeleeWorthWaitingFor(IBaseAction starter, IBaseAction ranged)
+	/// <param name="spender">The single-target action that spends the gauge both of them fill, if the job has one.</param>
+	protected static bool MeleeWorthWaitingFor(IBaseAction starter, IBaseAction ranged, IBaseAction? spender = null)
 	{
-		if (CurrentTarget is not { } target || !target.IsAttackable())
+		if (AttackTarget is not { } target || !target.IsAttackable())
 		{
 			return false;
 		}
@@ -42,8 +76,19 @@ public partial class CustomRotation
 		var speed = DataCenter.ClosingSpeed(target);
 		if (gap <= 0f || speed <= 0f
 			|| !ActionTooltip.TryStatedPotency(starter.Info.AdjustedID, out var meleePotency)
-			|| !ActionTooltip.TryStatedPotency(ranged.Info.AdjustedID, out var rangedPotency)
-			|| meleePotency <= rangedPotency)
+			|| !ActionTooltip.TryStatedPotency(ranged.Info.AdjustedID, out var rangedPotency))
+		{
+			return false;
+		}
+
+		if (spender is { EnoughLevel: true })
+		{
+			var perPoint = ActionTooltip.PotencyPerGaugePoint(spender.Info.AdjustedID);
+			meleePotency += perPoint * ActionTooltip.GaugeGain(starter.Info.AdjustedID);
+			rangedPotency += perPoint * ActionTooltip.GaugeGain(ranged.Info.AdjustedID);
+		}
+
+		if (meleePotency <= rangedPotency)
 		{
 			return false;
 		}
@@ -52,45 +97,86 @@ public partial class CustomRotation
 	}
 
 	/// <summary>
+	/// Whether the filler heal ("Use GCD heals when there's nothing else to do") would heal now: the party's forecast
+	/// minimum lies under its line. A damage over time put on again before it is due yields to it - safety before
+	/// damage (concept 03, "Ein DoT vor seiner Zeit"); read by <see cref="DotWorthWhileCastBlocked"/> and the white mage's
+	/// early Dia.
+	/// </summary>
+	internal static bool FillerHealDue
+		=> Service.Config.HealWhenNothingTodo && DataCenter.ForecastMinHp(false) < Service.Config.HealWhenNothingTodoBelow;
+
+	/// <summary>
 	/// Whether a damage over time on <paramref name="target"/> is worth putting on again before it is due, because no spell
 	/// with a cast time can start (<see cref="CastStartBlocked"/>) and the GCD would otherwise stay empty. With R seconds left
-	/// of its duration D it pushes the next refresh back by D - R and so saves that share of a later filler; its MP net of
-	/// the saved refresh is the share R / D. That pays per MP at least as well as the filler while
-	/// R &lt;= D * fillerMp / (fillerMp + dotMp), on a target that outlives R. It yields while the filler heal would heal,
-	/// which only runs when no attack does (concept 03, "C6").
+	/// of its duration D it pushes the next refresh back by D - R and so saves the share (D - R) / D of a later filler, for
+	/// the MP of a whole GCD. It goes while that share is at least the share the healer has spent of the MP one Lucid
+	/// Dreaming gives back: with a full bar always, once more than that is gone never (A1450, A1482). It yields while the filler
+	/// heal would heal, which only runs when no attack does (concept 03, "Ein DoT vor seiner Zeit").
 	/// </summary>
 	/// <param name="dot">The damage over time, with its <see cref="ActionSetting.Dot"/> duration and target statuses.</param>
-	/// <param name="filler">The GCD it replaces when standing, for its MP.</param>
 	/// <param name="target">The enemy it would go on.</param>
-	protected static bool DotWorthWhileCastBlocked(IBaseAction dot, IBaseAction filler, IBattleChara? target)
+	protected static bool DotWorthWhileCastBlocked(IBaseAction dot, IBattleChara? target)
 	{
-		var setting = dot.Setting;
-		if (!CastStartBlocked || target == null || setting.Dot == null || setting.TargetStatusProvide == null)
+		if (Player is not { MaxMp: > 0 } player || !EarlyDotGains(dot, target, out var gain))
 		{
 			return false;
 		}
 
-		if (Service.Config.HealWhenNothingTodo && DataCenter.ForecastMinHp(false) < Service.Config.HealWhenNothingTodoBelow)
+		return gain >= (player.MaxMp - player.CurrentMp) / (float)(player.MaxMp - LucidRefillsFrom(player.MaxMp));
+	}
+
+	// One potency of Lucid Dreaming's tooltip is ten MP: 55 a tick there, 550 measured in 27 logs (750 with the 200 of
+	// natural regeneration).
+	private const float MpPerPotency = 10f;
+
+	private static float _lucidRefill;
+
+	/// <summary>
+	/// The MP from which one Lucid Dreaming fills the bar again, never above the player's line for it: over it MP are to
+	/// spare for what heals and raises do not need (concept 18, "Wiederbelebung, Verbrauchsgüter, MP", A1482). Without a
+	/// readable tooltip the line itself, and the empty bar where that says nothing.
+	/// </summary>
+	private protected static float LucidRefillsFrom(uint maxMp)
+	{
+		if (_lucidRefill <= 0f && ActionTooltip.TryStatedDamageOverTime((uint)ActionID.LucidDreamingPvE, out var tick, out var seconds))
+		{
+			_lucidRefill = tick * MpPerPotency * seconds * 1000f / DotTickTracker.TickMs;
+		}
+
+		var line = Math.Min(Service.Config.LucidDreamingMpThreshold, maxMp - _lucidRefill);
+		return line < maxMp ? Math.Max(0f, line) : 0f;
+	}
+
+	/// <summary>
+	/// Whether a damage over time put on again before it is due, while no spell with a cast time can start, deals more than
+	/// <paramref name="instant"/>, the attack that needs no cast: the share of <paramref name="filler"/> it saves against
+	/// the potency the instant states (the scholar's Biolysis against Ruin II, concept 03, "Ein DoT vor seiner Zeit", A1450).
+	/// </summary>
+	private protected static bool EarlyDotBeatsInstant(IBaseAction dot, IBaseAction filler, IBaseAction instant, IBattleChara? target)
+		=> EarlyDotGains(dot, target, out var gain)
+			&& ActionTooltip.TryStatedPotency(filler.Info.AdjustedID, out var fillerPotency)
+			&& ActionTooltip.TryStatedPotency(instant.Info.AdjustedID, out var instantPotency)
+			&& gain * fillerPotency > instantPotency;
+
+	private static bool EarlyDotGains(IBaseAction dot, IBattleChara? target, out float gain)
+	{
+		gain = 0f;
+		var setting = dot.Setting;
+		if (!CastStartBlocked || FillerHealDue || target == null || setting.Dot is not { Duration: > 0 } effect || setting.TargetStatusProvide == null)
 		{
 			return false;
 		}
 
 		var left = target.StatusTime(setting.StatusFromSelf, setting.TargetStatusProvide);
-		if (left == float.MaxValue)
-		{
-			return false;
-		}
-
 		var ttk = target.GetTTK();
-		if (!float.IsNaN(ttk) && ttk <= left)
+		// On a target that falls before the running one ends there is no refresh to save.
+		if (left >= effect.Duration || (!float.IsNaN(ttk) && ttk <= left))
 		{
 			return false;
 		}
 
-		float dotMp = dot.Info.MPNeed;
-		float fillerMp = filler.Info.MPNeed;
-		var limit = dotMp + fillerMp > 0 ? setting.Dot.Duration * fillerMp / (fillerMp + dotMp) : setting.Dot.Duration;
-		return left <= limit;
+		gain = 1f - (left / effect.Duration);
+		return true;
 	}
 
 	/// <summary>
@@ -116,10 +202,9 @@ public partial class CustomRotation
 	/// </param>
 	/// <param name="allStunned">True when every hostile inside the radius is currently stunned.</param>
 	/// <param name="headroom">
-	/// True when at least one of them is not stunned and could still be stunned
-	/// (<see cref="StunWatch.CanStillBeStunned"/>). The game shows the halving of repeated stuns as no
-	/// status, so the immunity it ends in is what the fight has shown: a stun reported as resisted, or
-	/// a stunning action that hit without stunning (A272).
+	/// True when at least one of them could be stunned once more (<see cref="StunWatch.CanStillBeStunned"/>), whether
+	/// or not it is stunned now: a stun put into a running one spends an application all the same. The game shows the
+	/// halving of repeated stuns as no status, so the end of the chain is what the fight has shown (A272, A1267).
 	/// </param>
 	/// <returns>How many hostiles were inside the radius. Zero means neither flag says anything.</returns>
 	protected static int SurveyStuns(float radius, out bool allStunned, out bool headroom)
@@ -130,7 +215,7 @@ public partial class CustomRotation
 	/// the hostiles inside the radius are stunned.
 	/// </summary>
 	/// <param name="stunnedCount">
-	/// How many are stunned right now. The count is what separates an area stun from a single-target
+	/// How many are stunned, a stun that has hit and not landed yet included. The count is what separates an area stun from a single-target
 	/// one: Holy stops everything within its radius, while Low Blow, Shield Bash and Leg Sweep stop
 	/// exactly one enemy while the rest of a pull keeps hitting. A rule that reacts to "the damage
 	/// stream is interrupted" has to read the share, not the presence, of stunned enemies.
@@ -195,14 +280,13 @@ public partial class CustomRotation
 		public void Count(IBattleChara hostile)
 		{
 			// Any source counts: a stun applied by the tank protects just as well as our own.
-			if (hostile.HasStatus(false, StatusHelper.StunStatus))
+			// One that has hit and not landed yet counts as well: the enemy stops 2 to 3 s later (StunWatch, A1286).
+			if (hostile.HasStatus(false, StatusHelper.StunStatus) || StunWatch.StunLeft(hostile) > 0f)
 			{
 				Stunned++;
 			}
-			else if (StunWatch.CanStillBeStunned(hostile))
-			{
-				Headroom = true;
-			}
+
+			Headroom |= StunWatch.CanStillBeStunned(hostile);
 		}
 	}
 
@@ -213,14 +297,14 @@ public partial class CustomRotation
 		public void Count(IBattleChara hostile) => Output += HostileOutputPercent(hostile);
 	}
 
-	private struct StatusTally(StatusID[] statuses) : IHostileTally
+	private struct StatusTally(StatusID[] statuses, float outlasts) : IHostileTally
 	{
 		public int Carrying;
 
 		public void Count(IBattleChara hostile)
 		{
 			// Any source counts, as with stuns: what matters is the state of the enemy, not who put it there.
-			if (hostile.HasStatus(false, statuses))
+			if (hostile.HasStatus(false, statuses) && (outlasts <= 0f || !hostile.WillStatusEnd(outlasts, false, statuses)))
 			{
 				Carrying++;
 			}
@@ -239,6 +323,17 @@ public partial class CustomRotation
 	private static float SlowDelayIncrease => _slowDelayIncrease ??= StatedSlow(ActionID.ArmsLengthPvE);
 
 	private static float? _slowDelayIncrease;
+
+	/// <summary>
+	/// How long Arm's Length's Slow lasts on an enemy that struck: the second duration its effect text states, after the
+	/// one of the knockback guard. A text that cannot be read answers the guard's duration.
+	/// </summary>
+	private static float ArmsLengthSlowSeconds => _armsLengthSlowSeconds
+		??= ActionTooltip.TrySecondStatedDuration((uint)ActionID.ArmsLengthPvE, out var seconds)
+			? seconds
+			: DefensiveValues.DurationOf((uint)ActionID.ArmsLengthPvE);
+
+	private static float? _armsLengthSlowSeconds;
 
 	private static float StatedSlow(ActionID action)
 	{
@@ -358,8 +453,15 @@ public partial class CustomRotation
 	/// <param name="carrying">How many hostiles inside the radius carry one.</param>
 	/// <returns>How many hostiles were inside the radius. Zero means the count says nothing.</returns>
 	protected static int SurveyHostileStatus(float radius, StatusID[] statuses, out int carrying)
+		=> SurveyHostileStatus(radius, statuses, 0f, out carrying);
+
+	/// <summary>
+	/// As <see cref="SurveyHostileStatus(float, StatusID[], out int)"/>, counting only a status that still runs
+	/// <paramref name="outlasts"/> seconds from now: for a rule whose action takes effect that much later.
+	/// </summary>
+	private protected static int SurveyHostileStatus(float radius, StatusID[] statuses, float outlasts, out int carrying)
 	{
-		var tally = new StatusTally(statuses);
+		var tally = new StatusTally(statuses, outlasts);
 		var inRange = SurveyHostiles(radius, ref tally);
 		carrying = tally.Carrying;
 		return inRange;

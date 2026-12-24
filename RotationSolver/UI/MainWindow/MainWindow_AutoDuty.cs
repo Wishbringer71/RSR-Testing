@@ -64,11 +64,11 @@ public partial class MainWindow
 		var scheme = M3.Scheme;
 
 		_ = M3Widgets.Banner("##autoduty_notice",
-			"The RSR team tries to keep RSR compatible with AutoDuty, but RSR is not designed for botting.",
+			Loc.Text("The RSR team tries to keep RSR compatible with AutoDuty, but RSR is not designed for botting."),
 			M3Severity.Warning, FontAwesomeIcon.Robot);
 
 		ImGui.Dummy(new Vector2(0f, M3.Space2));
-		DrawPageIntro("These are the plugins AutoDuty relies on, and their current state.");
+		DrawPageIntro(Loc.Text("These are the plugins AutoDuty relies on, and their current state."));
 
 		RefreshAutoDutyPluginCache();
 
@@ -91,12 +91,12 @@ public partial class MainWindow
 			if (plugin.Name == "Boss Mod" && isBossModEnabled && isBossModRebornEnabled)
 			{
 				accent = scheme.Warning;
-				advice = "Boss Mod and BossModReborn can't be enabled at the same time. Disable Boss Mod.";
+				advice = Loc.Text("Boss Mod and BossModReborn can't be enabled at the same time. Disable Boss Mod.");
 			}
 			else if (plugin.Name == "Boss Mod" && isBossModEnabled)
 			{
 				accent = scheme.Warning;
-				advice = "Use BossModReborn instead. It integrates with RSR, which helps RSR react to mechanics such as gaze attacks.";
+				advice = Loc.Text("Use BossModReborn instead. It integrates with RSR, which helps RSR react to mechanics such as gaze attacks.");
 			}
 			else
 			{
@@ -113,7 +113,7 @@ public partial class MainWindow
 
 			ImGui.SameLine(0f, M3.Space2);
 			_ = M3Widgets.Pill($"##autoduty_state_{plugin.Name}",
-				isEnabled ? "Installed and enabled" : isInstalled ? "Installed, not enabled" : "Not installed",
+				isEnabled ? Loc.Text("Installed and enabled") : isInstalled ? Loc.Text("Installed, not enabled") : Loc.Text("Not installed"),
 				accent);
 
 			if (!string.IsNullOrEmpty(advice))
@@ -135,7 +135,7 @@ public partial class MainWindow
 			var hasRepo = _autoDutyRepos.Contains(plugin.Url);
 			if (hasRepo && !isInstalled)
 			{
-				if (M3Widgets.Button($"##autoduty_add_plugin_{plugin.Name}", "Add plugin", M3ButtonStyle.Tonal, FontAwesomeIcon.Download))
+				if (M3Widgets.Button($"##autoduty_add_plugin_{plugin.Name}", Loc.Text("Add plugin"), M3ButtonStyle.Tonal, FontAwesomeIcon.Download))
 				{
 					PluginLog.Information($"Attempting to add plugin: {plugin.Name} from URL: {plugin.Url}");
 					var pluginName = plugin.Name;
@@ -162,7 +162,7 @@ public partial class MainWindow
 			}
 			else if (!hasRepo)
 			{
-				if (M3Widgets.Button($"##autoduty_add_repo_{plugin.Name}", "Add repository", M3ButtonStyle.Outlined, FontAwesomeIcon.Plus))
+				if (M3Widgets.Button($"##autoduty_add_repo_{plugin.Name}", Loc.Text("Add repository"), M3ButtonStyle.Outlined, FontAwesomeIcon.Plus))
 				{
 					PluginLog.Information($"Attempting to add repository: {plugin.Url}");
 					DalamudReflector.AddRepo(plugin.Url, true);

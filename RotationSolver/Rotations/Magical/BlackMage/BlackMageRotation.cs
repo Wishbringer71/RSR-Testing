@@ -252,12 +252,13 @@ public partial class BlackMageRotation
 	static partial void ModifyThunderPvE(ref ActionSetting setting)
 	{
 		setting.ActionCheck = () => HasThunder;
-		setting.TargetStatusProvide = [StatusID.Thunder];
+		setting.TargetStatusProvide = _thunderFamily;
 		setting.Dot = new DotEffect()
 		{
 			Duration = 24,
 			HitPotency = () => 100,
 			TickPotency = () => 45,
+			FillerPotency = SpellLineMean,
 		};
 		setting.MPOverride = () => 0;
 	}
@@ -286,7 +287,7 @@ public partial class BlackMageRotation
 	static partial void ModifyThunderIiPvE(ref ActionSetting setting)
 	{
 		setting.ActionCheck = () => HasThunder;
-		setting.TargetStatusProvide = [StatusID.ThunderIi];
+		setting.TargetStatusProvide = _thunderFamily;
 		setting.Dot = new DotEffect()
 		{
 			Duration = 18,
@@ -343,12 +344,13 @@ public partial class BlackMageRotation
 
 	static partial void ModifyThunderIiiPvE(ref ActionSetting setting)
 	{
-		setting.TargetStatusProvide = [StatusID.ThunderIii];
+		setting.TargetStatusProvide = _thunderFamily;
 		setting.Dot = new DotEffect()
 		{
 			Duration = 27,
 			HitPotency = () => 120,
 			TickPotency = () => 50,
+			FillerPotency = SpellLineMean,
 		};
 		setting.ActionCheck = () => HasThunder;
 		setting.UnlockedByQuestID = 66612;
@@ -372,8 +374,9 @@ public partial class BlackMageRotation
 
 	static partial void ModifyLeyLinesPvE(ref ActionSetting setting)
 	{
-		// Not while an enemy casts an area attack: the player may have to leave the circle for it (A386).
-		setting.ActionCheck = () => !IsMoving && !DataCenter.IsHostileCastingAOE;
+		// Not while an area attack is announced: the player may have to leave the circle for it (A386), however hard it
+		// hits - so the recognition, not IsHostileCastingAOE with its mitigation verdict (concept 13).
+		setting.ActionCheck = () => !IsMoving && !DataCenter.AreaHitAnnounced;
 		setting.StatusProvide = [StatusID.LeyLines];
 		setting.UnlockedByQuestID = 67215;
 		setting.IsFriendly = true;
@@ -409,7 +412,7 @@ public partial class BlackMageRotation
 
 	static partial void ModifyThunderIvPvE(ref ActionSetting setting)
 	{
-		setting.TargetStatusProvide = [StatusID.ThunderIv];
+		setting.TargetStatusProvide = _thunderFamily;
 		setting.Dot = new DotEffect()
 		{
 			Duration = 21,
@@ -484,12 +487,13 @@ public partial class BlackMageRotation
 	static partial void ModifyHighThunderPvE(ref ActionSetting setting)
 	{
 		setting.ActionCheck = () => HasThunder;
-		setting.TargetStatusProvide = [StatusID.HighThunder];
+		setting.TargetStatusProvide = _thunderFamily;
 		setting.Dot = new DotEffect()
 		{
 			Duration = 30,
 			HitPotency = () => 150,
 			TickPotency = () => 60,
+			FillerPotency = SpellLineMean,
 		};
 		setting.MPOverride = () => 0;
 	}
@@ -497,7 +501,7 @@ public partial class BlackMageRotation
 	static partial void ModifyHighThunderIiPvE(ref ActionSetting setting)
 	{
 		setting.ActionCheck = () => HasThunder;
-		setting.TargetStatusProvide = [StatusID.HighThunder_3872];
+		setting.TargetStatusProvide = _thunderFamily;
 		setting.Dot = new DotEffect()
 		{
 			Duration = 24,
@@ -586,7 +590,9 @@ public partial class BlackMageRotation
 
 	static partial void ModifyAetherialManipulationPvP(ref ActionSetting setting)
 	{
-		setting.SpecialType = SpecialActionType.FriendlyMovingForward;
+		// "Rush to a target's side" (effect text), an enemy or a party member, unlike the party-only PvE action (concept 25,
+		// "PvP: Bewegung", A756).
+		setting.SpecialType = SpecialActionType.HostileFriendlyMovingForward;
 	}
 
 	static partial void ModifyElementalWeavePvP(ref ActionSetting setting)

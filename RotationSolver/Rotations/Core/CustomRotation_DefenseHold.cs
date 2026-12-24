@@ -2,13 +2,12 @@ namespace RotationSolver.Rotations;
 
 public partial class CustomRotation
 {
-	// The universal layer under every rule that holds back a defensive action (concept 08, "Die
-	// Abwehrsperren"). The holds themselves are special rules of single jobs - a white mage stretching
-	// its party mitigation, a dark knight keeping its burst window for damage, a machinist not weaving
-	// during Overheat - and each is right only while the party is safe. That condition is the same for
-	// all of them, so it is asked here once: the survival of the party comes before
-	// anything a hold saves (concept 09, "Jede Rückhaltung wird erst geprüft, wenn Stufe 1 gesichert
-	// ist"), and a rule that sits on one job would leave the same situation open on every other.
+	// The universal layer under every rule that holds back a defensive action (concept 08, "Die Abwehrsperren"). The
+	// holds themselves are special rules of single jobs - a white mage stretching its party mitigation, a dark knight
+	// keeping its burst window for damage, a machinist not weaving during Overheat - and each is right only while the
+	// party is safe. That condition is the same for all of them, so it is asked here once: the survival of the party
+	// comes before anything a hold saves (concept 09, "Rangordnung": no hold is checked before stage 1 is secured), and
+	// a rule that sits on one job would leave the same situation open on every other.
 	//
 	// Not every early return is a hold of this kind. A hold that protects another safety rule
 	// (Swiftcast kept for a raise, the Living Dead window, a heal ban) or one the game imposes
@@ -51,6 +50,58 @@ public partial class CustomRotation
 		}
 
 		return Record("single", rule, !SingleDefenseDanger(out var why), why);
+	}
+
+	/// <summary>
+	/// <see cref="HoldAreaDefense"/> for a hold that keeps a weave free for damage: it delays the defence and never drops
+	/// it. It stands only while a later weave is still free before the announced hit; the last one belongs to the defence
+	/// (concept 08, "Rückhaltung für Schaden: der letzte Einschub gehört der Abwehr").
+	/// </summary>
+	/// <param name="wanted">The job rule's own verdict that the defense should wait.</param>
+	/// <param name="rule">What the hold is, in a few words, for the diagnostics window.</param>
+	/// <returns>True while the hold stands.</returns>
+	protected static bool HoldAreaDefenseForDamage(bool wanted, string rule)
+	{
+		if (wanted && !LaterWeaveWithin(DataCenter.AreaDefenseOpenFor))
+		{
+			return Record("area", rule, false, LastWeaveReason);
+		}
+
+		return HoldAreaDefense(wanted, rule);
+	}
+
+	/// <summary>
+	/// <see cref="HoldSingleDefense"/> for a hold that keeps a weave free for damage, with the same limit as
+	/// <see cref="HoldAreaDefenseForDamage"/>. A pull without a tankbuster has no last weave: there the hold yields to
+	/// danger alone.
+	/// </summary>
+	/// <param name="wanted">The job rule's own verdict that the defense should wait.</param>
+	/// <param name="rule">What the hold is, in a few words, for the diagnostics window.</param>
+	/// <returns>True while the hold stands.</returns>
+	protected static bool HoldSingleDefenseForDamage(bool wanted, string rule)
+	{
+		if (wanted && !LaterWeaveWithin(DataCenter.SingleDefenseOpenFor))
+		{
+			return Record("single", rule, false, LastWeaveReason);
+		}
+
+		return HoldSingleDefense(wanted, rule);
+	}
+
+	private const string LastWeaveReason = "the last weave before the announced hit";
+
+	// The next weave opens after the coming GCD: its cast, where it has one, then the measured spacing of two presses, and
+	// that spacing once more for an ability that goes ahead of the defence there. Before the first measurement no later
+	// weave is counted on.
+	private static bool LaterWeaveWithin(float openFor)
+	{
+		if (openFor == float.MaxValue)
+		{
+			return true;
+		}
+
+		var spacing = TankbusterForecast.PressSpacing;
+		return spacing > 0f && openFor > WeaponRemain + (NextGCDAction?.Info.CastTime ?? 0f) + spacing + spacing;
 	}
 
 	/// <summary>
@@ -129,14 +180,23 @@ public partial class CustomRotation
 	/// <summary>
 	/// The stretching of a job's own defense: after one of <paramref name="triggers"/> the rest waits
 	/// until that trigger's effect has run out, so two hits in a row both get something instead of
-	/// the first getting everything. Area scope; yields like <see cref="HoldAreaDefense"/>.
+	/// the first getting everything. Area scope; yields like <see cref="HoldAreaDefense"/>, and to a hit that takes at least
+	/// what a large shield absorbs: held back from it, a tool often waits until the first one is ready again, and a fifth of
+	/// the mitigation is lost (concept 08, "Gestreckt wird vor kleinen Treffern, gestapelt vor großen", A1409).
 	/// </summary>
 	/// <param name="rule">What the hold is, in a few words, for the diagnostics window.</param>
 	/// <param name="triggers">The actions after which the job's area defense waits.</param>
 	/// <returns>True while the stretch holds.</returns>
 	protected static bool AreaDefenseStretched(string rule, params IBaseAction[] triggers)
 	{
-		return HoldAreaDefense(AnyTriggerInEffect(triggers, true), rule);
+		if (!AnyTriggerInEffect(triggers, true))
+		{
+			return false;
+		}
+
+		return DataCenter.AnnouncedHitIsLarge
+			? Record("area", rule, false, $"the announced cast takes {DataCenter.AnnouncedAreaShare:P0} of max HP as measured, a large hit")
+			: HoldAreaDefense(true, rule);
 	}
 
 	/// <summary>
@@ -359,7 +419,7 @@ public partial class CustomRotation
 	}
 
 	private static readonly FrameCached<(bool Danger, string Why)> _areaDanger =
-		new(static () => (FindAreaDanger(out var why), why), DataCenter.FrameCacheMs);
+		new(static () => (FindAreaDanger(out var why), why));
 
 	private static bool FindAreaDanger(out string why)
 	{
@@ -449,40 +509,57 @@ public partial class CustomRotation
 	/// No healer alive, with "Without a living healer, spend your defence to stay alive longer" on: nothing restores what
 	/// the player loses, so neither the pull hold below nor the fixed spacing of the big mitigation and Rampart keeps
 	/// anything - a tool goes once it is back before the next tankbuster on him is due (BaseAction,
-	/// "KeptForTheNextTankbuster"). In the model the tank lives through 9 of 400 big pulls he died in before, and none
+	/// "KeptForTheNextTankbuster"). In the model the tank lives through 7 of 400 big pulls he died in before, and none
 	/// the other way (A361, tank_pull_defense_model.py).
 	/// </summary>
 	private static bool DefenceSpentWithoutHealer =>
 		Service.Config.SpendDefenceWithoutHealer && !DataCenter.AnyLivingHealer(false);
 
 	/// <summary>
-	/// Whether the tank's big mitigation or Rampart waits in a pull: "Hold the big mitigation and Rampart in a pull until
-	/// your health needs them" is on, the defence stands open by the pull alone, and the player's health, at the rate
-	/// measured net of every heal and mitigation, stays at or above "Health the big mitigation waits for" through
-	/// <paramref name="mitigation"/>'s own duration. Before a pull has a rate, it waits. A strategic hold, so it yields
-	/// while the player or a tank is in danger (<see cref="HoldSingleDefense"/>). Modelled in
-	/// tank_pull_defense_model.py (concept 09, "Die Abwehr im Pull", A359).
+	/// Whether a tank's mitigation waits in a pull: "Hold mitigation in a pull until your health needs it" is on, the
+	/// defence stands open by the pull alone, and the player's health, at the rate measured net of every heal and
+	/// mitigation, stays at or above "Health your mitigation waits for" through <paramref name="mitigation"/>'s own
+	/// duration. Healing comes before mitigation: what the healer carries costs no cooldown, and what he does not is
+	/// answered by one that is still there. Before a pull has a rate, it waits. A strategic hold, so it yields while the
+	/// player or a tank is in danger (<see cref="HoldSingleDefense"/>).
 	/// </summary>
-	/// <param name="mitigation">The big mitigation or Rampart.</param>
+	/// <remarks>
+	/// For the big mitigation, Rampart, Arm's Length for its Slow, the mid cooldowns of 60 to 90 s and, through
+	/// <see cref="EnemyDebuffHeldInPull"/>, Reprisal. Not for the short mitigation: it is back within 25 s, so holding it
+	/// saved no death in the model and cost the healer 5 to 6 % more GCD heals. In tank_pull_defense_model.py holding the
+	/// rest as well as the big one and Rampart costs fewer deaths wherever the pull presses the healer (concept 09, "Die
+	/// Abwehr im Pull", A359, A1331).
+	/// </remarks>
+	/// <param name="mitigation">The mitigation.</param>
+	/// <param name="lasts">How long the effect meant lasts, where it is not the first one its text states; 0 reads the
+	/// action's own duration.</param>
 	/// <returns>True while it waits.</returns>
-	protected static bool BigMitigationHeldInPull(IBaseAction mitigation)
+	protected static bool BigMitigationHeldInPull(IBaseAction mitigation, float lasts = 0f)
 	{
 		if (!Service.Config.HoldBigTankMitigationInPull || !PullDefenseOnly || Player == null || DefenceSpentWithoutHealer)
 		{
 			return false;
 		}
 
-		var heading = Player.GetHealthRatioIn(DefensiveValues.DurationOf(mitigation.ID));
-		return HoldSingleDefense(heading >= Service.Config.HoldBigTankMitigationBelow, "pull: big mitigation waits for the measured fall");
+		var heading = Player.GetHealthRatioIn(lasts > 0f ? lasts : DebuffDurationOfAction(mitigation.ID));
+		return HoldSingleDefense(heading >= Service.Config.HoldBigTankMitigationBelow, "pull: mitigation waits for the measured fall");
 	}
+
+	/// <summary>
+	/// The same hold for a debuff that lowers what the enemies deal, Reprisal. Asked in <c>CanUse</c>, not where a rotation
+	/// presses it: The Blackest Night waits for a Reprisal that would go now, and a held one must not keep the barrier
+	/// out of the pull (concept 10, "Reprisal zuerst").
+	/// </summary>
+	internal static bool EnemyDebuffHeldInPull(IBaseAction action)
+		=> OnlyLowersWhatEnemiesDeal(action) && BigMitigationHeldInPull(action);
 
 	/// <summary>
 	/// The tank's big mitigation - <paramref name="upgraded"/> once learned, else <paramref name="big"/> - and Rampart
 	/// outside an announced hit, the part every tank rotation carried as its own copy. The two exclude each other through
-	/// their statuses. In a pull under <see cref="BigMitigationHeldInPull"/> each goes once the measured fall would cross
-	/// the line within its own duration; in the model a fixed spacing on top only cost (A359). With no healer alive
-	/// neither holds (<see cref="DefenceSpentWithoutHealer"/>). Otherwise spaced as before: the big one while Rampart is
-	/// ready or 60 s past, Rampart 30 s after the big one; below the big one's level Rampart alone.
+	/// their statuses, and nothing else spaces them: a fixed gap left tankbusters that come at uneven intervals under neither
+	/// of the two while one was ready, and saved nothing in a pull (concept 09, "Ohne Vorhersage: eine zur Zeit", A1519). In
+	/// a pull under <see cref="BigMitigationHeldInPull"/> each goes once the measured fall would cross the line within its
+	/// own duration.
 	/// </summary>
 	/// <param name="big">The job's big mitigation (Sentinel, Vengeance, Shadow Wall, Nebula).</param>
 	/// <param name="upgraded">Its upgrade (Guardian, Damnation, Shadowed Vigil, Great Nebula).</param>
@@ -491,17 +568,12 @@ public partial class CustomRotation
 	protected bool StaggeredBigMitigation(IBaseAction big, IBaseAction upgraded, out IAction? act)
 	{
 		var current = upgraded.EnoughLevel ? upgraded : big;
-		var measured = (Service.Config.HoldBigTankMitigationInPull && PullDefenseOnly) || DefenceSpentWithoutHealer;
-
-		if (current.EnoughLevel
-			&& (measured || !RampartPvE.Cooldown.IsCoolingDown || RampartPvE.Cooldown.ElapsedAfter(60))
-			&& !BigMitigationHeldInPull(current) && current.CanUse(out act))
+		if (current.EnoughLevel && !BigMitigationHeldInPull(current) && current.CanUse(out act))
 		{
 			return true;
 		}
 
-		if ((!big.EnoughLevel || measured || (current.Cooldown.IsCoolingDown && current.Cooldown.ElapsedAfter(30)))
-			&& !BigMitigationHeldInPull(RampartPvE) && RampartPvE.CanUse(out act))
+		if (!BigMitigationHeldInPull(RampartPvE) && RampartPvE.CanUse(out act))
 		{
 			return true;
 		}

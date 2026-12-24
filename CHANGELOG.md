@@ -1,27 +1,236 @@
 # Changelog
 
-Changes in this fork that a consumer has to act on, kept because the version number cannot carry
+Changes in this fork that an author of a derived rotation has to act on, kept because the version number cannot carry
 them.
 
-`Directory.Build.props` ties `<Version>` to the upstream release the fork is based on. The package
-carries the fork marker as the **pre-release label** `-wsh1`, which is part of the version identity
-and survives normalization — unlike the build metadata `+wsh1`, which NuGet strips (`1.0.7+r3456` is
-treated as `1.0.7`,
-[Package versioning](https://learn.microsoft.com/nuget/concepts/package-versioning#normalized-version-numbers)).
-The assembly and informational versions keep `+wsh1`, since that is what the settings window shows.
-
-The number therefore identifies the fork, but it still cannot express *what changed*: the numeric
-part follows the upstream release the fork tracks, not this fork's own compatibility, so a breaking
-change to the package surface has nowhere to show up under Semantic Versioning's rules. That is what
-this file is for.
-
-Consuming the package means opting into pre-release versions — reference the exact version, or allow
-pre-release in the client. That is the price of sharing `PackageId` with upstream.
+No package is built: since upstream 7.5.7.11 a rotation is built inside this solution, against the public types of
+the plugin (since upstream 7.5.8.5 under `RotationSolver.Engine`, `RotationSolver.Configuration` and
+`RotationSolver.Rotations`, before that `RotationSolver.Basic`). `Directory.Build.props` ties `<Version>` to the
+upstream release the fork is based on; the fork marker `+wsh<n>` stands in the informational version, which the
+settings window shows. The numeric part follows upstream, not this fork's own compatibility, so a breaking change to
+the public surface has nowhere to show up under Semantic Versioning's rules. That is what this file is for.
 
 Entries below the unreleased section start with the first release that carries one; earlier releases
 are not reconstructed here.
 
 ## Unreleased
+
+## 7.5.8.30+wsh1
+
+### Changed in RotationSolver: `IBaseAction.CanUse` on the player waits for the status the action gives
+
+The signature stays. An action whose target is the player - `TargetType.Self` as its own type or as `targetOverride` - is
+now refused while the status in its `TargetStatusProvide` still stands on the player, as it is on any other target.
+`skipStatusProvideCheck: true` renews it on purpose.
+
+### Removed in RotationSolver: `BST_Reborn.KeepRefillsForChains`, `BST_Reborn.HoldAxesForFinisher`
+
+The rotation works out from the gauges when Rally and Rallying Cheer carry a chain and when a finisher is worth more, so
+neither question is left to a setting.
+
+### New in RotationSolver: `ActionTooltip.TryStatedHighestPotency`
+
+The potency an action reaches at a full gauge, where its text states one ("Potency increases up to ...").
+
+### Removed in RotationSolver: `StatusHelper.HasSurvivingShield`
+
+Nothing in this solution called it. The same question - does a barrier still stand in some seconds - is
+`battleChara.GetObjectShield() > 0 && !battleChara.WillStatusEnd(seconds, false, StatusHelper.ShieldStatus)`.
+
+### Changed in RotationSolver: `CustomRotation.GetCurrentMitigationPercent` counts Sacred Soil on the members in it
+
+The signature stays. It read status 298, which lies on the Scholar alone and only below level 78; it now reads 299, which
+every member standing in the area carries.
+
+### Changed in RotationSolver: `CustomRotation.StaggeredBigMitigation` spaces the two only by their statuses
+
+The signature stays. Rampart no longer waits 30 seconds after the big mitigation, nor the big one 60 seconds after
+Rampart: each goes once it is ready and the other's status is gone.
+
+### Removed in RotationSolver: `BLU_Reborn.DevourHealThreshold`, `BLU_Reborn.TheMissileKnowsWhereItIs`, `BLU_Reborn.MPGainNeed`, `BLU_Reborn.UseSnort`
+
+Devour's threshold had no effect, Missile and the spells that restore MP now go by what they are worth in the fight, and
+Snort does not interrupt.
+
+### Changed in RotationSolver: `BLU_Reborn.UseBadBreath`, `BLU_Reborn.LowChance`
+
+Both are on by default. A saved value stays.
+
+### Removed in RotationSolver: `BlueMageRotation.MoonFluteWindowWorth`, `BlueMageRotation.BurstHoldCostPerSecond`
+
+The Moon Flute is planned over every start within Waxing's length instead of judged at the current GCD only, inside the
+plugin (`TryPlanMoonFlute`). A rotation that asked the two weighs its window with `TryMoonFluteText` and `TryFiller`.
+`MortalFlamePays` is false while another player's Mortal Flame burns on an enemy. Quasar's `AoeCount` defaults to 1.
+
+### Changed in RotationSolver: `WHM_DefaultPVP.AquaveilEsuna`
+
+On by default instead of off, and it now also covers the barrier of Aquaveil for a member whose HP is falling.
+
+### New in RotationSolver: `WHM_DefaultPVP.DefenseSingleAbility`, `SCH_DefaultPVP.DefenseSingleAbility`, `SCH_DefaultPVP.HealSingleAbility`
+
+Overrides of the default PvP rotations: Aquaveil as a barrier, Deployment Tactics to spread Galvanize, and Summon Seraph for a single hurt
+member. A rotation derived from one of them that overrides the same method calls `base` to keep them.
+
+### New in RotationSolver: `DNC_DefaultPvP.EnAvantForDamage`
+
+A setting of the PvP rotation, off by default: En Avant goes for the stronger combo it grants, with its last charge kept.
+
+### New in RotationSolver: `Configs.AutoOnWhenRespawnedPvP`
+
+RSR turned off by "Turn off when you die in PvP" comes back on when the player returns to the match, on by default.
+`Configs.AutoHeal` and `Configs.UseHealWhenNotAHealer` now hold in PvP too, and `Configs.UseHpPotions` and
+`Configs.UseMpPotions` are left to the game's own answer there.
+
+`CustomRotation.AreaDefenseStretched` (and `TankAreaDefenseStretched` with it) also lets the rest of the area defense go
+when the announced hit takes at least what a large shield absorbs, as measured. Before, only danger to a member ended it.
+
+### Changed in RotationSolver: `PCT_DefaultPvP.TempuraThreshold`
+
+Defaults to 1 instead of 0.8: the barrier absorbs as much at any health, and in PvP the single-target defence now opens only while an enemy
+targets someone. A saved value stays.
+
+### Changed in RotationSolver: `WillHaveOneCharge` of a held damage buff
+
+`ActionCooldownInfo.WillHaveOneCharge` (and `WillHaveOneChargeGCD`) answers false for an own damage buff that waits for the end
+of an announced downtime, until that end is within the time asked for. A burst that starts because its buff is about to come
+back waits with it. `HasOneCharge` and `IsCoolingDown` are unchanged.
+
+### Changed in RotationSolver: `ActionConfig.AoeCount` of filler area attacks
+
+`CanUse` of a filler area attack (healers, Bard, Dancer, Machinist, Summoner, Red Mage, Ninja, Reaper) now asks for the number of
+enemies on which it beats its single target counterpart at the level played, by the potencies of the tooltips. `AoeCount`
+counts there only when it differs from the default the rotation provides in `CreateConfig`.
+
+### Changed in RotationSolver: `UseBurstMedicine` in a countdown
+
+`UseBurstMedicine` answers false in a countdown while the burst is held ("Burst automatically" off and no burst command).
+`BLM_Reborn.UsePotion` is removed; "Tincture usage" alone decides whether a tincture goes.
+
+### Changed in RotationSolver: `CustomRotation.DotWorthWhileCastBlocked` takes no filler
+
+`DotWorthWhileCastBlocked(dot, target)` weighs what an early refresh saves against the MP the healer has spent; the MP of the
+filler no longer count. Drop the second argument of the call. With a full MP bar it now answers true at any time left.
+
+### Changed in RotationSolver: `CustomRotation.CombatTime` in a fight that was on when the plugin loaded
+
+The start of such a fight is not known. `CombatTime` then counts from 120 s at the load instead of 0, so a comparison for the
+opener answers no in the middle of a fight; the count of even and odd minutes is unchanged.
+
+### New in RotationSolver: `ActionTooltip.CareKind.Amplify`
+
+`ActionTooltip.CareOf` answers `Amplify` for an action that only strengthens a heal to come (Zoe, Krasis, Soteria, Synastry,
+Recitation, Emergency Tactics, the Arrow, Mantra); it answered `None` before. Code that compares with `None` to find a heal or a barrier
+has to ask for `Heal` or `Protect`. `CanUse` refuses such an action out of combat, except during a countdown.
+
+### Changed in RotationSolver: what `BMRShouldRefreshBefore` waits for
+
+With `Hold a predicted mitigation while a small cast is running` on, `BMRShouldRefreshBefore` answers false only while the
+small listed area cast the raidwide prediction appeared with is still being cast. It no longer waits when `predictedIn` is a
+tankbuster's, or when the small cast on screen is not the predicted hit. The signatures are unchanged.
+
+### Changed in RotationSolver: the base class moves the player in PvP
+
+`MoveForwardAbility`, `MoveBackAbility` and `MoveForwardGCD` of `CustomRotation` now cast the job's own movement action in
+PvP, chosen by its `SpecialActionType`; in PvE they do nothing as before. The default PvP rotations of Samurai, Dragoon,
+Summoner and Viper no longer override them. A derived PvP rotation that ends its override with `return base...` gets the
+move as its last choice and needs no entry of its own.
+
+### New in RotationSolver: `AttackTarget`
+
+`AttackTarget` on `CustomRotation`: your target in the game where that is an enemy, else the living enemy the rotation last
+acted on. `CurrentTarget` and `Target` are unchanged and name whatever the player has selected, a party member too; a
+rotation that asks them for the boss, its time to kill or its debuff holds its burst while a party member is selected.
+`DamageWindowOpen` and `MeleeWorthWaitingFor` read `AttackTarget`.
+
+### Changed in RotationSolver: `BigMitigationHeldInPull` takes the length of the effect meant; Reprisal is held centrally
+
+`BigMitigationHeldInPull(mitigation, lasts = 0)` on `CustomRotation`: `lasts` names the seconds of the effect the hold is
+about where it is not the first one the text states, as Arm's Length's Slow. In the single defence of a pull a debuff that
+only lowers what the enemies deal (Reprisal) now answers false in `CanUse` until the measured fall needs it, for every tank
+rotation, and `ArmsLengthSlowsPull` does the same. A derived rotation that presses Camouflage, Bulwark, Dark Mind or
+Oblation on itself gets the hold by asking `BigMitigationHeldInPull` first.
+
+### Removed in RotationSolver: `CustomRotation.HoldReprisalForRaidwide`
+
+The rule now stands in `CanUse` for every rotation and for every debuff on the enemy (Reprisal, Feint, Addle, Dismantle):
+drop the call. In the single defence such an action answers false while the raidwide BossModReborn announces would miss it
+and everyone the tankbuster strikes is covered without it.
+
+### Added in RotationSolver: `HoldAreaDefenseForDamage`, `HoldSingleDefenseForDamage`
+
+Both on `CustomRotation`, beside `HoldAreaDefense` and `HoldSingleDefense`, for a hold that keeps a weave free for damage:
+it stands only while a later weave is still free before the announced hit and leaves the last one to the defence. The older
+two are unchanged and stay right for a hold that is about the defence itself, such as spreading it over several hits.
+
+### Added in RotationSolver: `Phrase`; changed: the reasons of the Crucible and Masked Carnivale windows
+
+`RotationSolver.Engine.Localization.Phrase` is a text for two readers: `ToString()` gives it in English for the log,
+`Shown` in the language of the interface; `IsEmpty` replaces the check of the length, `+` and `Phrase.Join` put two
+together, `Phrase.Raw` and `Phrase.Named` make one of a name.
+
+These public members were `string` and are a `Phrase` now. Take `Shown` where a window shows them, `ToString()` for the
+former text: in `BeastmasterRotation` `CrucibleRouteWhy`, `CrucibleRouteBasis`, `CrucibleCampSummary`,
+`CrucibleCampOutcome`, `CrucibleFeedTarget`, `CrucibleTreasureStatus`, `CrucibleShopBasis`, `CrucibleShopStatus`,
+`CrucibleFeedNote`, `CrucibleGoalWhyNot`, `CrucibleTeamSizeNote`, `CrucibleTeamStatus` and the `out` parameter of
+`CanStartCrucibleBoard`; in the records `CrucibleRouteOption` (`Way`, `Outcome`), `CrucibleOfferVerdict` (`Verdict`),
+`CrucibleCampPick`, `CrucibleShopPick`, `CrucibleSellAdvice`, `CrucibleFeedPick` and `CrucibleTeamPick` (`Why`); in `BlueMageRotation`
+`CarnivaleStatus`, and `Text` of the record `CarnivalePick`, whose new
+`Replaces` names the spell that gives way when the set is written.
+
+### Changed in RotationSolver: `BlueMageRotation` stops casts with its own spells
+
+`BlueMageRotation` overrides `StopEnemyCastByJob`: Flying Sardine on a cast the game marks interruptible, else a stun of the
+set that lands in time, both before Sleep. A derived rotation that overrides it calls the base to keep that.
+
+### Added in RotationSolver: `CustomRotation.DamageWindowOpen`
+
+`public static bool DamageWindowOpen` tells whether a damage window is open now: a raid buff that another party member
+was seen to set in this fight lies on the player, or one that raises the damage an enemy takes lies on the current
+target, or the player is Medicated. The player's own raid buffs and the bard's songs do not count. `IsBurst` does not
+answer this: with `Burst automatically` on (the default) it is always true.
+
+### Added in RotationSolver: `CustomRotation.SavedForNothing` and `CustomRotation.FightEndsWithin`
+
+`protected static bool SavedForNothing(IBaseAction window)` tells whether a gauge saved for the window of an action is
+lost: the last boss of the duty dies, by its corrected time to kill, before the action comes back.
+`protected static bool FightEndsWithin(int count)` tells whether that boss leaves room for no more than `count`
+weaponskills. Both are false at every other boss and while no time to kill is measured. Gauge a rotation saves for its
+burst goes when one of them is true.
+
+### Added in RotationSolver: `CustomRotation.CanStrikeNow`
+
+`public static bool CanStrikeNow` tells whether the player can strike now: in combat, a hostile within the job's range,
+BossMod neither moving the player nor forbidding the spot, and no hit to dodge landing within a GCD. Ask it before a buff
+that raises damage for some seconds; it answers for this moment, not for the buff's whole time.
+
+### Added in RotationSolver: `TargetingType.HighHPInPacks`
+
+A new last value of `TargetingType`: the highest HP first while enough enemies stand together for one of the player's own
+area GCDs, the lowest HP first below that. The numbers of the other values are unchanged. It is the first entry of the
+target list of a new configuration.
+
+### Added in RotationSolver: `ActionConfig.AppliedDefaultTimeToKill`; an action that gives its target a status keeps its `TimeToKill`
+
+`TimeToKill` in `CreateConfig` now counts for an action with `TargetStatusProvide` too; before, it was reset to 0. The
+default is not asked of the boss of a trial or an eight-player raid, nor of a dungeon's last boss. `skipTTKCheck: true` now also skips the check of the
+single target. A stored `TimeToKill`, `AoeCount` or `StatusRefreshGcdCount` follows a changed default only while it still
+is the old default; `AppliedDefaultTimeToKill` records it.
+
+### Behaviour change in RotationSolver: `SurveyStuns` and `StunWatch`
+
+`headroom` of `CustomRotation.SurveyStuns` is now true when an enemy in the radius can be stunned once more, whether or
+not it is stunned at the moment; before, a stunned enemy did not count. `StunWatch.CanStillBeStunned` answers no once
+three stuns have hit an enemy, and a stun the game reports as without effect no longer counts as immunity.
+`StunWatch.StunLeft` includes the time a stun still takes to land, and `StunWatch.Applications` counts stuns in flight.
+
+### Changed in RotationSolver: `StatusHelper.GuardWastedStatuses`
+
+Hardened Scales is no longer in the list: it halves the damage, and Guard may go under it.
+### Changed in RotationSolver: `CustomRotation.FightEndsWithin`, `CustomRotation.DashDamageTarget`, `ObjectHelper.IsBossFromTTK`
+
+- `FightEndsWithin(count, weaponskill)` takes the weaponskill that spends the gauge, for one that takes longer than an ordinary GCD (optional, null as before).
+- `IsBossFromTTK` answers true for every enemy with a boss rank in the game's sheet, whatever its time to kill.
+- `DashDamageTarget` asks that rank alone; an enemy without it no longer takes a tank's dash for damage.
 
 ## 7.5.8.25+wsh1
 

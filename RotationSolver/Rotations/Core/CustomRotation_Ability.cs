@@ -45,7 +45,7 @@ public partial class CustomRotation
 			return false;
 		}
 
-		if (DataCenter.Orbonne && IsLastAction(ActionID.HeavenlyShieldPvE) && DataCenter.IsAgriasCastingSpecialIndicator())
+		if (EncounterGuard.HoldsHeavenlyShield())
 		{
 			return false;
 		}
@@ -108,7 +108,8 @@ public partial class CustomRotation
 		{
 			return true;
 		}
-		if (!DataCenter.MergedStatus.HasFlag(AutoStatus.NoCasting) && EmergencyAbility(nextGCD, out act))
+		if (!DataCenter.MergedStatus.HasFlag(AutoStatus.NoCasting) && EmergencyAbility(nextGCD, out act)
+			&& WithLateBuff(EmergencyAbility, nextGCD, ref act))
 		{
 			return true;
 		}
@@ -332,7 +333,7 @@ public partial class CustomRotation
 			// A command from the player is not second-guessed; the automatic flag asks for the party,
 			// so the actions that protect only the player ask whether the hit reaches him (A233).
 			IBaseAction.SelfProtectionHitsMe = DataCenter.CommandStatus.HasFlag(AutoStatus.DefenseArea)
-				|| DataCenter.AreaHitReachesPlayer;
+				|| DataCenter.AreaHitReachesPlayerForDefense;
 			IBaseAction.AreaDefenceRunning = true;
 			DefenseTrace.BeginPath();
 			if (ActiveDutyRotation?.DefenseAreaAbility(nextGCD, out act) == true)
@@ -345,7 +346,7 @@ public partial class CustomRotation
 			// A damage dealer's single-target defence protects only himself, so under the area flag -
 			// which asks whether the party is hit - it runs only when the hit reaches him (A218).
 			if (DefenseAreaAbility(nextGCD, out act) || (role is JobRole.Melee or JobRole.RangedPhysical or JobRole.RangedMagical
-				&& DataCenter.AreaHitReachesPlayer && DefenseSingleAbility(nextGCD, out act)))
+				&& DataCenter.AreaHitReachesPlayerForDefense && DefenseSingleAbility(nextGCD, out act)))
 			{
 				IBaseAction.SelfProtectionHitsMe = null;
 				IBaseAction.AreaDefenceRunning = false;
@@ -408,6 +409,9 @@ public partial class CustomRotation
 		IBaseAction.AllEmpty = true;
 		if (DataCenter.MergedStatus.HasFlag(AutoStatus.MoveForward) && Player != null && !StatusHelper.PlayerHasStatus(false, StatusID.Bind))
 		{
+			// The target of a leap on the command: the one the player points at, else the farthest in the cone before him
+			// (concept 03, "Bewegung zu einem Ort am Boden", A1503).
+			IBaseAction.TargetOverride = TargetType.Move;
 			if (ActiveDutyRotation?.MoveForwardAbility(nextGCD, out act) == true)
 			{
 				return true;
@@ -416,6 +420,7 @@ public partial class CustomRotation
 			{
 				return true;
 			}
+			IBaseAction.TargetOverride = null;
 		}
 		IBaseAction.ShouldEndSpecial = false;
 
@@ -456,7 +461,7 @@ public partial class CustomRotation
 		// The potion's own conditions - in combat, or out of it under "Use HP potions out of combat"; the time-to-kill and
 		// no-healer limits - sit inside UseHpPotion (upstream 78b43e656). It no longer sets ShouldEndSpecial either: that
 		// belonged to the heal command, and the potion is not one of its actions (A894).
-		if (UseHpPotion(nextGCD, PotionsWaitForTincture(), out act))
+		if (UseHpPotion(nextGCD, TinctureDueIn(), out act))
 		{
 			return true;
 		}
@@ -477,7 +482,7 @@ public partial class CustomRotation
 		{
 			return true;
 		}
-		if (HasHostilesInRange && AttackAbility(nextGCD, out act))
+		if (HasHostilesInRange && AttackAbility(nextGCD, out act) && WithLateBuff(AttackAbility, nextGCD, ref act))
 		{
 			return true;
 		}
@@ -491,7 +496,7 @@ public partial class CustomRotation
 			return true;
 		}
 
-		return UseMpPotion(nextGCD, PotionsWaitForTincture(), out act) || GeneralUsingAbility(role, nextGCD, out act) || (DataCenter.AutoStatus.HasFlag(AutoStatus.Speed) && (ActiveDutyRotation?.SpeedAbility(nextGCD, out act) == true || SpeedAbility(nextGCD, out act)));
+		return UseMpPotion(nextGCD, TinctureDueIn(), out act) || GeneralUsingAbility(role, nextGCD, out act) || (DataCenter.AutoStatus.HasFlag(AutoStatus.Speed) && (ActiveDutyRotation?.SpeedAbility(nextGCD, out act) == true || SpeedAbility(nextGCD, out act)));
 	}
 
 	private bool MyInterruptAbility(JobRole role, IAction nextGCD, out IAction? act)
@@ -794,10 +799,19 @@ public partial class CustomRotation
 		// A693: in the late weave window, not the first. The raise comes with the next GCD all the same; the first window stays
 		// for another ability (the White Mage's Thin Air, which the raise then takes), and the span in which another healer
 		// raises the same corpse first shrinks to the late window.
+		//
+		// A1076 (concept 11): only before a raise with a cast time. Swiftcast shortens nothing before an instant raise
+		// (Occult Raise), would lapse into the next damage spell, and be on cooldown for the next corpse that only a cast
+		// raise lifts. Read from the action's cast time, so a raise a patch makes instant drops out by itself.
+		//
+		// A1368 (concept 11): not ahead of a heal that saves a member about to die - with Swiftcast up the healers hold that
+		// very heal back for the raise. The player's own raise command and "raise first" keep it.
 		if (Service.Config.RaisePlayerBySwift && DataCenter.CanRaise() && CanLateWeave
-			&& ((Raise != null && nextGCD.IsTheSameTo(true, Raise))
+			&& (Service.Config.RaisePlayerFirst || DataCenter.CommandStatus.HasFlag(AutoStatus.Raise) || !SavesALife(nextGCD))
+			&& ((((Raise != null && nextGCD.IsTheSameTo(true, Raise))
 				// Upstream c79f584a5: a raise of the content (Variant, Bozja, Occult Crescent) takes Swiftcast as well.
-				|| nextGCD.IsTheSameTo(true, ActionID.VariantRaisePvE, ActionID.VariantRaiseIiPvE, ActionID.LostArisePvE, ActionID.OccultRaisePvE)
+				|| nextGCD.IsTheSameTo(true, ActionID.VariantRaisePvE, ActionID.VariantRaiseIiPvE, ActionID.LostArisePvE, ActionID.OccultRaisePvE))
+					&& nextGCD is IBaseAction nextRaise && nextRaise.Info.CastTime > 0)
 				|| RaisePendingAndCastable()))
 		{
 			if (SwiftcastPvE.CanUse(out act))
@@ -806,7 +820,7 @@ public partial class CustomRotation
 			}
 		}
 
-		if (Role is JobRole.Melee or JobRole.RangedPhysical && StatusHelper.PlayerHasStatus(false, StatusHelper.DoomHealStatus)
+		if (Role is JobRole.Melee or JobRole.RangedPhysical && StatusHelper.PlayerDoomNeedHealing()
 			&& SecondWindPvE.CanUse(out act))
 		{
 			return true;
@@ -835,17 +849,12 @@ public partial class CustomRotation
 			return true;
 		}
 
-		// Health forecast to the landing of an action begun now, as for the heal targets; no Guard where it is wasted or
-		// cannot go (concept 25, "PvP: Gemeinsame Aktionen", A756). Where Guard is due, a ready shielding Limit Break goes
-		// first: it holds longer or covers the party too, and Guard would end it (A757).
-		var guardDue = ObjectHelper.GetForecastPlayerHealthRatio() <= Service.Config.HealthForGuard
-			&& !StatusHelper.PlayerHasStatus(false, StatusHelper.GuardWastedStatuses);
-		if (guardDue && PvPShieldLimitBreak(out act))
+		if (PurifyForCommandedMove(out act))
 		{
 			return true;
 		}
 
-		if (guardDue && GuardPvP.CanUse(out act))
+		if (PvPGuardOrShield(out act))
 		{
 			return true;
 		}
@@ -862,9 +871,7 @@ public partial class CustomRotation
 	[RotationDesc(DescType.MoveForwardAbility)]
 	protected virtual bool MoveForwardAbility(IAction nextGCD, out IAction? act)
 	{
-
-		act = null;
-		return false;
+		return PvPCommandedMove(forward: true, gcd: false, out act);
 	}
 
 	/// <summary>
@@ -876,9 +883,7 @@ public partial class CustomRotation
 	[RotationDesc(DescType.MoveBackAbility)]
 	protected virtual bool MoveBackAbility(IAction nextGCD, out IAction? act)
 	{
-
-		act = null;
-		return false;
+		return PvPCommandedMove(forward: false, gcd: false, out act);
 	}
 
 	/// <summary>

@@ -1,6 +1,6 @@
 /// <summary>
 /// The deep dungeons: Palace of the Dead, Heaven-on-High, Eureka Orthos, Pilgrim's Traverse - every territory with the
-/// intended use deep dungeon (TerritoryType, intended use 31, xivapi 06.11.2026). Concept 03, "Tiefe Gewölbe:
+/// intended use deep dungeon (TerritoryType, intended use 31, xivapi 06.11.2026). Concept 23, "Tiefe Gewölbe:
 /// Verwandlung" (A614).
 /// </summary>
 

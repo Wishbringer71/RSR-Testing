@@ -9,15 +9,17 @@ internal static partial class StateUpdater
 	private static bool _wasInCombat;
 
 	private static bool CanUseHealAction =>
-		DataCenter.IsPvP
-		// Job. AutoHealTimeToKill is a child option of UseHealWhenNotAHealer and only gates non-healers:
-		// a healer's heal flags must not switch off because the average time-to-kill of a trash pack
-		// dipped under eight seconds while the tank is still taking the hits.
-		|| (Service.Config.AutoHeal
-			&& (DataCenter.Role == JobRole.Healer
-				|| (Service.Config.UseHealWhenNotAHealer
-					&& (!DataCenter.InCombat || CustomRotation.IsLongerThan(Service.Config.AutoHealTimeToKill))))
-			&& (DataCenter.InCombat || Service.Config.HealOutOfCombat));
+		// "Stop healing when enemies will die within" holds for every role, as its text states, and yields like
+		// every strategic hold when a member is in the critical class or an announced hit would put one there: without
+		// that, a white mage cast Holy over a tank under 20 % because the pack's time to kill dipped under eight seconds
+		// (concept 18, "Heilung").
+		Service.Config.AutoHeal
+		&& (DataCenter.Role == JobRole.Healer || Service.Config.UseHealWhenNotAHealer)
+		// PvP (concept 25, "PvP: Einschränkungen", A1488): its heals cost no MP and recharge in seconds, and no fight ends with the enemies
+		// in reach, so neither a dying enemy nor the end of combat holds them back.
+		&& (DataCenter.IsPvP || ((!DataCenter.InCombat || CustomRotation.IsLongerThan(Service.Config.AutoHealTimeToKill)
+				|| CustomRotation.AreaDefenseDanger(out _))
+			&& (DataCenter.InCombat || Service.Config.HealOutOfCombat)));
 
 	public static void UpdateState()
 	{
@@ -192,7 +194,7 @@ internal static partial class StateUpdater
 		// must not be switched off by it.
 		if (DataCenter.InCombat && Service.Config.UseAoeDefense
 			&& Service.Config.MitigateBigAreaCastsEvenIfInterruptible
-			&& DataCenter.IsHostileCastingLargeArea
+			&& DataCenter.LargeAreaToMitigate
 			&& !DataCenter.IsTyrantCastingSpecialIndicator())
 		{
 			// Recorded where the decision falls, not where the cast is recognised: with the setting
@@ -241,6 +243,13 @@ internal static partial class StateUpdater
 			return false;
 		}
 
+		// In PvP nothing announces a hit; an enemy's target is the sign of one. The conditions below are PvE's and left the
+		// barriers of every job unused while a healer lived (concept 25, "PvP: Wechselwirkungen und Synergien", A1498).
+		if (DataCenter.IsPvP)
+		{
+			return DataCenter.AnyMemberAttacked();
+		}
+
 		// No healer alive: nothing restores what the player loses but his own heals, so every hit on him is for good,
 		// and the time he stays alive is the time left for a Phoenix Down or a raise -
 		// within this fight; a dead player can return to the start only once nobody is in combat. Asked before the
@@ -261,24 +270,10 @@ internal static partial class StateUpdater
 			// A tank the hit cannot touch - Hallowed Ground or Superbolide up past it - gets nothing from
 			// a mitigation on him for it (concept 09).
 			if (DataCenter.IsHostileCastingToTank
-				&& !(Service.Config.HoldMitigationUnderInvulnerability && TankbusterTargetsAllImpervious()))
+				&& !(Service.Config.HoldMitigationUnderInvulnerability && TankbusterTargetsAllImpervious())
+				&& HealersTankHelpIsDue())
 			{
-				foreach (var member in DataCenter.PartyMembers)
-				{
-					var attackingCount = 0;
-					foreach (var hostile in DataCenter.AllHostileTargets)
-					{
-						if (hostile.TargetObjectId == member.GameObjectId)
-						{
-							attackingCount++;
-						}
-					}
-
-					if (attackingCount == 1)
-					{
-						return true;
-					}
-				}
+				return true;
 			}
 
 			// above only covers protecting the tank, not a buster landing on us
@@ -287,7 +282,7 @@ internal static partial class StateUpdater
 				return true;
 			}
 
-			// A BossModReborn prediction stays open even beside a covered cast: it does not say whom it hits,
+			// A BossModReborn prediction stays open even beside a covered cast: it need not say which tank it hits,
 			// and a second tankbuster on the co-tank looks the same (review of A260).
 			if (DataCenter.BMRTankbusterImminent)
 			{
@@ -443,7 +438,7 @@ internal static partial class StateUpdater
 			&& DataCenter.Role != JobRole.Healer;
 
 		var partyCount = DataCenter.PartyMembers.Count;
-		var areaHotRatio = partyCount > 2 ? PartyHealingOfTimeRatio() : 0f;
+		var areaHotRatio = AreaHotRatio(partyCount);
 
 		// Established once, read by both flags. Each recognition walks every casting enemy, and this
 		// method asks for the ability flag and the spell flag; reading it per flag put two full passes
@@ -716,18 +711,26 @@ internal static partial class StateUpdater
 		// The exclusions, the hold for a death trigger - relevant here for a dark knight running a rotation that heals
 		// itself - and the protected threshold, for a tank healing itself while riding its own invulnerability: the same
 		// as for every member (ObjectHelper.TryHealSingleThreshold, A432).
-		if (!Player.Object.TryHealSingleThreshold(Lerp(healSingle, healSingleHot, ratio), out var threshold))
+		if (!Player.Object.TryHealSingleThreshold(Lerp(healSingle, healSingleHot, ratio), out var threshold) || h >= threshold)
 		{
 			return false;
 		}
 
-		return h < threshold;
+		// Concept 07, "Ohne Gefahr trägt der HoT": this question sets the single heal flags under "Only heal yourself as a
+		// non-healer", so it leaves the player to his heal over time as the party's flags leave a member.
+		if (HotCarry.CarriesOutOfDanger(Player.Object))
+		{
+			HotCarry.NoteLeftAlone(Player.Object);
+			return false;
+		}
+
+		return true;
 	}
 
 	// restorable: counted for the area heal, with the deficit healing can close on him (concept 07, A544); a single heal
 	// counts his true deficit.
 	private static bool ShouldHealSingle(IBattleChara target, float healSingle, float healSingleHot, bool instant,
-		bool restorable = false, bool leaveToHot = true)
+		bool restorable = false, bool leaveToHot = true, float without = 0f)
 	{
 		if (target == null)
 		{
@@ -760,6 +763,11 @@ internal static partial class StateUpdater
 		if (actual == 0)
 		{
 			return false;
+		}
+
+		if (without != 0f)
+		{
+			h *= Math.Max(0f, actual - without) / actual;
 		}
 
 		// Living Dead is waiting for its bearer to die, and a heal above zero takes that away - not

@@ -44,46 +44,217 @@ public static partial class Watcher
 	private static uint FullAmount(EffectEntry entry)
 		=> ActionEffectReading.FullAmount(entry);
 
-	// What a listed area hit measures on one member: its amount as a share of his maximum HP - or nothing,
-	// when the amount reaches his whole health and the barrier he carries (A298). Such a hit kills from
-	// full health whatever anyone does: the hit of a kill mechanic on the one who missed it (Megadeath on a
-	// member without the zombie debuff, 941 % of max HP, while the same cast took 10 % from one who had
-	// it; Necrohazard near its centre, 588 %), or a raidwide nothing in reach answers. Stored, it stood for
-	// good, because the table only rises, and every reader took the cast for a raidwide that kills: the heal
-	// ahead went out whenever anyone missed health, the holds gave way, the mitigation was spent, and the
-	// tankbuster plan counted the party dead. A cast nobody survives is left unrated, and unrated is
-	// answered as before the table: the mitigation goes out.
-	//
-	// A hit he survived only behind his barrier counts as his whole health - it takes all of it, and the
-	// table never holds more than that, so a load can tell an old reading from a measurement. The barrier
-	// is read when the effect arrives: that is when the action locks in, before its damage applies
-	// (cactbot LogGuide, line 37), and a barrier counts if it stands at that moment. The amount includes the part
-	// a barrier absorbs - hits swallowed whole by one carry their full figure while the member's HP stays (his ACT
-	// logs of 26.10.2026, A449) -, so the bound is exact.
-	//
-	// The share is stored unmitigated (A441), as the tankbuster table stores its hits: divided by what got through the
-	// mitigation that stood on the member and on the caster when the effect arrived, by the figures of the effect texts
-	// (TankbusterTable.MitigationFactor), and scaled to his maximum without a raise. Read raw, a raidwide whose first
-	// landing the party took under three mitigations stood too low until a hit under less raised it (Seelenüberfluss,
-	// 26.10.2026: 25 % measured, about 34 % unmitigated, A419). A mitigation no text rates and a barrier are not divided
-	// out, so the figure errs low, as before, and a later hit can raise it; it never exceeds his whole health.
-	private static bool TryAreaShare(uint amount, IBattleChara member, uint actionId, IBattleChara? caster, out float share)
+	// One landing of an area action, from its report until every part of it is known: what it took from each member, and what
+	// it says about the action (FinishAreaLanding). Everything about caster and members is read when the report arrives.
+	private sealed class AreaLanding(Lumina.Excel.Sheets.Action action, uint listed, IBattleChara? caster)
 	{
-		share = 0f;
-		var maxHp = member.MaxHp;
-		if (maxHp == 0 || amount >= maxHp + member.GetObjectShield())
+		// The action that landed, and the listed one its reading goes to: another one for the follow-up of an empty landing.
+		public uint ActionId { get; } = action.RowId;
+		public string Name { get; } = action.Name.ExtractText();
+		public uint Listed { get; } = listed;
+		public bool IsFollowUp => Listed != ActionId;
+
+		public ulong CasterId { get; } = caster?.GameObjectId ?? 0;
+		public string CasterName { get; } = caster?.Name.TextValue ?? "?";
+		public bool CasterTargetable { get; } = caster is { IsTargetable: true };
+		public bool Strengthened { get; } = caster?.CarriesDamageUp() == true;
+		public DateTime At { get; } = DateTime.Now;
+		public bool OutOfSync { get; } = DataCenter.OutOfContentSync;
+
+		public Dictionary<ulong, float> Shares { get; } = [];
+		public bool Vulnerable { get; set; }
+		public int BeyondHealth { get; set; }
+		public float HardestBeyond { get; set; }
+
+		// Damage entries, and those that took nothing from health or barrier.
+		public int Entries { get; set; }
+		public int WithoutLoss { get; set; }
+
+		// Hits whose absorbed part is still to be known, how many were absorbed at least in part, the most a barrier took,
+		// and how many stayed unconfirmed.
+		public int Waiting { get; set; }
+		public int Absorbed { get; set; }
+		public float MostAbsorbed { get; set; }
+		public int Unconfirmed { get; set; }
+
+		public bool HurtPlayer { get; set; }
+		public bool ReachedPlayer { get; set; }
+		public int Damaged { get; set; }
+	}
+
+	private static readonly List<AreaLanding> _areaLandings = [];
+
+	// What an area hit takes from one member, as a share of his maximum HP - or nothing, when the reported amount reaches his
+	// whole health (A298): the report is what got through his barrier, so such a hit kills from full health and through it
+	// whatever anyone does. It is the hit of a kill mechanic on the one who missed it (Megadeath on a member without the
+	// zombie debuff, 941 % of max HP, while the same cast took 10 % from one who had it; Necrohazard near its centre, 588 %),
+	// or a raidwide nothing in reach answers. Stored, it stood for good, because the table only rises, and every reader took
+	// the cast for a raidwide that kills: the heal ahead went out whenever anyone missed health, the holds gave way, the
+	// mitigation was spent, and the tankbuster plan counted the party dead. A cast nobody survives is left unrated, and
+	// unrated is answered as before the table: the mitigation goes out.
+	//
+	// What his barrier took counts with the hit once it is known (AbsorbedDamage, A1281): a raidwide learned behind the
+	// party's shields stood at half its size and looked like a clean reading. A hit he survived only behind his barrier
+	// counts as his whole health, the most the table holds, so a load can tell an old reading from a measurement.
+	//
+	// The share is stored unmitigated (A441), as the tankbuster table stores its hits (UnmitigatedScale). Read raw, a raidwide
+	// whose first landing the party took under three mitigations stood too low until a hit under less raised it
+	// (Seelenüberfluss, 26.10.2026: 25 % measured, about 34 % unmitigated, A419).
+	private static void NoteAreaHit(AreaLanding landing, ActionEffectSet set, IBattleChara member, uint amount, IBattleChara? caster)
+	{
+		landing.Entries++;
+		if (member.MaxHp == 0)
 		{
-			return false;
+			return;
 		}
 
-		share = Math.Min(amount, maxHp) / (float)maxHp;
-		var factor = TankbusterTable.MitigationFactor(actionId, member, caster);
-		if (factor > 0f)
+		var id = member.GameObjectId;
+		var reported = amount / (float)member.MaxHp;
+		if (amount >= member.MaxHp)
 		{
-			share = Math.Min(1f, share * (1f + TankbusterTable.MaxHpRaise(member)) / factor);
+			landing.BeyondHealth++;
+			landing.HardestBeyond = Math.Max(landing.HardestBeyond, reported);
+			return;
 		}
 
-		return true;
+		var scale = UnmitigatedScale(landing.ActionId, member, caster);
+		var vulnerable = member.CarriesVulnerabilityUp();
+		if (AbsorbedDamage.Follow(set, member) is not { } hit)
+		{
+			AddAreaShare(landing, id, reported, scale, vulnerable);
+			return;
+		}
+
+		landing.Waiting++;
+		hit.Then(taken =>
+		{
+			landing.Waiting--;
+			landing.Unconfirmed += taken.Exact ? 0 : 1;
+			landing.Absorbed += taken.Share > 0f ? 1 : 0;
+			landing.MostAbsorbed = Math.Max(landing.MostAbsorbed, taken.Share);
+			landing.WithoutLoss += amount == 0 && taken.Share <= 0f && taken.Exact ? 1 : 0;
+			AddAreaShare(landing, id, reported + taken.Share, scale, vulnerable);
+			FinishAreaLandings();
+		});
+	}
+
+	private static void AddAreaShare(AreaLanding landing, ulong member, float share, float scale, bool vulnerable)
+	{
+		if (share > 0f)
+		{
+			landing.Shares[member] = Math.Max(landing.Shares.GetValueOrDefault(member), Math.Min(1f, Math.Min(1f, share) * scale));
+			landing.Vulnerable |= vulnerable;
+		}
+	}
+
+	private static void SubmitAreaLanding(AreaLanding landing)
+	{
+		_areaLandings.Add(landing);
+		FinishAreaLandings();
+	}
+
+	// Every landing whose hits are known, but none before an earlier one of the same action: a series adds them in order.
+	private static void FinishAreaLandings()
+	{
+		for (var i = 0; i < _areaLandings.Count;)
+		{
+			var landing = _areaLandings[i];
+			var ready = landing.Waiting == 0;
+			for (var earlier = 0; ready && earlier < i; earlier++)
+			{
+				ready = _areaLandings[earlier].Listed != landing.Listed;
+			}
+
+			if (!ready)
+			{
+				i++;
+				continue;
+			}
+
+			_areaLandings.RemoveAt(i);
+			FinishAreaLanding(landing);
+		}
+	}
+
+	// How hard a listed action hits, into its table: DataCenter.AreaCastIsWorthMitigating reads it, and the store carries it
+	// past the session - without it every login would start from nothing, and a fight progged over several evenings would never
+	// leave the unrated state. Every reading, not only an increase: the revisions count it in its game version and keep the
+	// highest for the readers (concept 13, "Stufe 1"). Taken above the level the content syncs to or in an unrestricted party
+	// (A466), a reading is smaller than in sync and would rate the action too small for the synced runs after it: none is
+	// stored, a rating of 0 neither (A452).
+	private static void FinishAreaLanding(AreaLanding landing)
+	{
+		var id = landing.Listed;
+		var highest = SeriesShare(landing, out var span);
+		var from = landing.IsFollowUp ? $", from #{landing.ActionId}" : string.Empty;
+		var clean = IsCleanAreaReading(landing);
+		if (highest > 0f && !landing.OutOfSync)
+		{
+			OtherConfiguration.MeasureAreaShare(id, highest, NoteSeriesReading(id, highest, clean));
+			RecordAreaSeriesSpan(id, span);
+			MarkMeasuredUnmitigated(id);
+		}
+
+		// A landing that took neither health nor barrier from anyone: an action without damage - Impakt (#36794, Eliminator) put
+		// a damage entry of zero on all four, and unrated it drew Temperance at every cast (A366). Rated 0, it is a small cast;
+		// a later landing with damage raises it, as any rating. From two members on, so one alone does not speak for the party.
+		if (highest <= 0f && !landing.IsFollowUp && !landing.OutOfSync && landing.BeyondHealth == 0 && landing.WithoutLoss > 1
+			&& landing.WithoutLoss == landing.Entries && !OtherConfiguration.HostileCastingAreaPotential.ContainsKey(id))
+		{
+			OtherConfiguration.MeasureAreaShare(id, 0f, clean);
+			MarkMeasuredUnmitigated(id);
+			DataCenter.RecordAreaMeasurementOutcome(id, "measured", $" at no damage on {landing.WithoutLoss} party members");
+			DefenseTrace.Line($"area cast {landing.Name} #{id}: neither health nor barrier lost on {landing.WithoutLoss} party members - rated 0 %");
+		}
+		else if (highest > 0f && landing.OutOfSync)
+		{
+			DataCenter.RecordAreaMeasurementOutcome(id, $"not measured - {DataCenter.OutOfContentSyncReason}",
+				$" ({highest:P0} of max HP unmitigated){from}");
+		}
+		else if (highest > 0f)
+		{
+			DataCenter.RecordAreaMeasurementOutcome(id, "measured", $" at {highest:P0} of max HP unmitigated{from}");
+		}
+		else if (landing.BeyondHealth > 0)
+		{
+			DataCenter.RecordAreaMeasurementOutcome(id, "not measured - every hit beyond max HP", from);
+		}
+		else if (landing.HurtPlayer)
+		{
+			DataCenter.RecordAreaMeasurementOutcome(id, "not measured - no amount read from a party member");
+		}
+
+		var absorbed = landing.Absorbed == 0 && landing.Unconfirmed == 0 ? string.Empty
+			: $", up to {landing.MostAbsorbed:P0} absorbed by a barrier on {landing.Absorbed}"
+				+ (landing.Unconfirmed > 0 ? $", {landing.Unconfirmed} not confirmed" : string.Empty);
+		if (landing.IsFollowUp)
+		{
+			DefenseTrace.Line($"follow-up of #{id}: {landing.Name} #{landing.ActionId}, reached you {landing.ReachedPlayer},"
+				+ $" {landing.Damaged} party members damaged, highest {highest:P0} of max HP unmitigated{absorbed}"
+				+ (landing.BeyondHealth > 0 ? $", {landing.BeyondHealth} hit beyond max HP not measured" : string.Empty)
+				+ (highest > 0f && landing.OutOfSync ? $" - not stored, {DataCenter.OutOfContentSyncReason}" : string.Empty));
+		}
+		else if (landing.BeyondHealth > 0 || absorbed.Length > 0)
+		{
+			// What the measurement left out or added, so a trace shows the kill mechanic and the barrier beside the reading.
+			DefenseTrace.Line($"area cast {landing.Name} #{id}:"
+				+ (landing.BeyondHealth > 0 ? $" {landing.BeyondHealth} hit beyond max HP (up to {landing.HardestBeyond:P0}) not measured," : string.Empty)
+				+ $" measured {highest:P0} unmitigated{absorbed}");
+		}
+	}
+
+	// A share of the member's maximum HP a hit took, unmitigated (A441, UnmitigatedScale), at most his whole health.
+	private static float UnmitigatedShare(float share, uint actionId, IBattleChara member, IBattleChara? attacker)
+		=> Math.Min(1f, share * UnmitigatedScale(actionId, member, attacker));
+
+	// What scales a hit on a member back to an unmitigated one: divided by what the mitigation on him and on the attacker let
+	// through when the effect arrived, by the figures of the effect texts, and scaled to his maximum without a raise. A
+	// mitigation no text rates stays in, so the figure errs low, and a later hit can raise it. Read by the area table and by
+	// the damage of a hit series (concept 08, "Die Menge der Serie").
+	private static float UnmitigatedScale(uint actionId, IBattleChara member, IBattleChara? attacker)
+	{
+		var factor = TankbusterTable.MitigationFactor(actionId, member, attacker);
+		return factor > 0f ? (1f + TankbusterTable.MaxHpRaise(member)) / factor : 1f;
 	}
 
 	// An action measured since the readings are stored unmitigated (A441). Until then its stored reading is of the earlier
@@ -119,12 +290,12 @@ public static partial class Watcher
 		DefenseTrace.Line($"area series {name} #{actionId}: hits {span:F1} s after its first landing - stored");
 	}
 
-	// A clean area reading: no damage up on the caster and no vulnerability on a member measured - the mitigation
-	// TryAreaShare divides out knows neither, and both raise the figure (concept 13, rule 2). A vulnerability the hit
+	// A clean area reading: no damage up on the caster, no vulnerability on a member measured, and no hit whose absorbed part
+	// stayed open - the mitigation divided out knows neither status, and both raise the figure (concept 13, rule 2). A vulnerability the hit
 	// itself lays counts where it already stands when the effect arrives: one clean reading too few, which only holds a
 	// later lowering back.
-	private static bool IsCleanAreaReading(IBattleChara? caster, bool vulnerableMeasured)
-		=> !vulnerableMeasured && caster?.CarriesDamageUp() != true;
+	private static bool IsCleanAreaReading(AreaLanding landing)
+		=> !landing.Vulnerable && !landing.Strengthened && landing.Unconfirmed == 0;
 
 	// A listed cast that lands several times - a series of hits after one cast, Bodyweight Exorcism's four in three-second
 	// steps - is rated by what the whole series takes from a member, not by its largest hit: one hit of it leaves
@@ -150,44 +321,128 @@ public static partial class Watcher
 
 		// Whether its landings were measured (RecordAreaSeriesSpan): only then is its whole span a reading when it ends.
 		public bool Measured;
+
+		// How far apart two landings of it lie at most: the action's cast time.
+		public float CastSeconds;
+
+		// The sum of the member it took the most from, whether every landing measured so far was clean, and whether that sum is
+		// still owed as a reading at its end (NoteSeriesReading).
+		public float Highest;
+		public bool Clean = true;
+		public bool Owed;
+
+		// The fight ended or nobody in the party was left alive before it was over: its figures may be a part (A1548).
+		public bool Cut;
+	}
+
+	// Whether a landing goes in as a clean reading at once. A running sum of a series does not: it raises the figure, and
+	// counted clean it would spread the readings so far that no rule could ever lower a weakened series. The whole series goes
+	// in clean when it ends (CloseAreaSeries). A single landing of an action not known as a series is its own whole
+	// (concept 13, "Stufe 3", Flächenserien, A1401).
+	private static bool NoteSeriesReading(uint listed, float sum, bool clean)
+	{
+		if (!_areaSeries.TryGetValue(listed, out var series))
+		{
+			return clean;
+		}
+
+		series.Highest = Math.Max(series.Highest, sum);
+		series.Clean &= clean;
+		series.Owed |= series.Last > series.First || OtherConfiguration.AreaSeriesSpan.ContainsKey(listed);
+		return clean && !series.Owed;
+	}
+
+	private static void CloseAreaSeries(uint listed, AreaSeries series)
+	{
+		if (!series.Measured)
+		{
+			return;
+		}
+
+		if (series.Last > series.First)
+		{
+			OtherConfiguration.MeasureAreaSeriesSpan(listed, (float)(series.Last - series.First).TotalSeconds, !series.Cut);
+		}
+
+		if (series.Owed && series.Clean && !series.Cut)
+		{
+			OtherConfiguration.MeasureAreaShare(listed, series.Highest, true);
+			DefenseTrace.Line($"area series {DataCenter.ActionName(listed)} #{listed}: over, {series.Highest:P0} in all - one clean reading");
+		}
+	}
+
+	/// <summary>
+	/// Closes every area series whose last landing lies further back than the action's cast time: nothing can follow it any
+	/// more. Asked every frame, so the last series of a fight is measured too. One with a landing whose absorbed part is still
+	/// open waits for it.
+	/// </summary>
+	internal static void CloseEndedAreaSeries()
+	{
+		if (_areaSeries.Count == 0)
+		{
+			return;
+		}
+
+		var now = DateTime.Now;
+		var cut = !DataCenter.InCombat || !DataCenter.PartyMembers.Exists(static member => member is { IsDead: false });
+		foreach (var (listed, series) in _areaSeries)
+		{
+			series.Cut |= cut && (now - series.Last).TotalSeconds <= series.CastSeconds;
+			if ((now - series.Last).TotalSeconds > series.CastSeconds && !HasOpenLanding(listed))
+			{
+				_ = _areaSeries.Remove(listed);
+				CloseAreaSeries(listed, series);
+			}
+		}
+	}
+
+	private static bool HasOpenLanding(uint listed)
+	{
+		foreach (var landing in _areaLandings)
+		{
+			if (landing.Listed == listed)
+			{
+				return true;
+			}
+		}
+
+		return false;
 	}
 
 	// The span is the time from the series' first landing to this one: how long after its first hit the series still hits.
-	private static float SeriesShare(uint listed, Dictionary<ulong, float> shares, IGameObject? caster, out float span)
+	private static float SeriesShare(AreaLanding landing, out float span)
 	{
-		var now = DateTime.Now;
+		var listed = landing.Listed;
+		var now = landing.At;
 		var castSeconds = Service.GetSheet<Lumina.Excel.Sheets.Action>().TryGetRow(listed, out var row)
 			? row.CastSeconds() : 0f;
 		var fresh = !_areaSeries.TryGetValue(listed, out var series) || (now - series.Last).TotalSeconds > castSeconds;
-		if (!fresh && caster is { IsTargetable: true } && series!.LandedBy.TryGetValue(caster.GameObjectId, out var own)
+		if (!fresh && landing.CasterTargetable && series!.LandedBy.TryGetValue(landing.CasterId, out var own)
 			&& (now - own).TotalSeconds >= castSeconds)
 		{
 			fresh = true;
-			DefenseTrace.Line($"area series #{listed}: {caster.Name.TextValue} cast it anew, {(now - own).TotalSeconds:F1} s"
+			DefenseTrace.Line($"area series #{listed}: {landing.CasterName} cast it anew, {(now - own).TotalSeconds:F1} s"
 				+ $" after its landing in the series {(now - series.First).TotalSeconds:F1} s long - a new series");
 		}
 
 		if (fresh)
 		{
-			// The series before is whole: its span is one clean reading (concept 13, "Stufe 6", A1047).
-			if (series is { Measured: true } && series.Last > series.First)
+			// The series before is whole: its span and its sum are one clean reading each (concept 13, "Stufe 6", A1047).
+			if (series != null)
 			{
-				OtherConfiguration.MeasureAreaSeriesSpan(listed, (float)(series.Last - series.First).TotalSeconds, true);
+				CloseAreaSeries(listed, series);
 			}
 
-			series = new AreaSeries { First = now };
+			series = new AreaSeries { First = now, CastSeconds = castSeconds };
 			_areaSeries[listed] = series;
 		}
 
 		series!.Last = now;
-		if (caster != null)
-		{
-			series.LandedBy[caster.GameObjectId] = now;
-		}
+		series.LandedBy[landing.CasterId] = now;
 
 		span = (float)(series.Last - series.First).TotalSeconds;
 		var highest = 0f;
-		foreach (var (member, share) in shares)
+		foreach (var (member, share) in landing.Shares)
 		{
 			var sum = Math.Min(1f, series.Sums.GetValueOrDefault(member) + share);
 			series.Sums[member] = sum;
@@ -197,7 +452,119 @@ public static partial class Watcher
 		return highest;
 	}
 
-	private static readonly List<(ulong Target, uint Amount)> _ownHeals = [];
+	private static readonly List<(ulong Target, uint Amount, bool Critical)> _ownHeals = [];
+
+	// The last landing of each listed area cast that reached at least two party members, by name: whom it reached, and when
+	// its last part landed. Game thread only, like the landings themselves.
+	private sealed class FirstPart
+	{
+		public uint Listed;
+		public DateTime Last;
+		public float CastSeconds;
+		public readonly HashSet<ulong> Members = [];
+	}
+
+	private static readonly Dictionary<string, FirstPart> _firstPartByName = [];
+
+	/// <summary>Forgets the casts that wait for a hit of the same name, at the end of a fight.</summary>
+	internal static void ClearLandings()
+	{
+		lock (_emptyLandingByName)
+		{
+			_emptyLandingByName.Clear();
+			_firstPartByName.Clear();
+		}
+	}
+
+	private static void NoteFirstPart(ActionEffectSet set, Lumina.Excel.Sheets.Action action)
+	{
+		var name = action.Name.ExtractText();
+		if (DamagedPartyMembers(set) < 2)
+		{
+			_ = _firstPartByName.Remove(name);
+			return;
+		}
+
+		if (!_firstPartByName.TryGetValue(name, out var part))
+		{
+			_firstPartByName[name] = part = new FirstPart();
+		}
+
+		part.Listed = action.RowId;
+		part.Last = DateTime.Now;
+		part.CastSeconds = action.CastSeconds();
+		part.Members.Clear();
+		foreach (var effect in set.TargetEffects)
+		{
+			if (ReachedTarget(effect) && DataCenter.PartyMembers.Exists(m => m?.GameObjectId == effect.TargetID))
+			{
+				_ = part.Members.Add(effect.TargetID);
+			}
+		}
+	}
+
+	/// <summary>
+	/// Whether this hit is the second part of a listed area cast that has just hit: the same name, sooner after the last
+	/// part than the cast takes, on every living member the cast reached, two at least. Its damage then belongs to the
+	/// cast: rated by the first part alone, a cast that takes 14 % and 43 % a second later passed as a small one, and the
+	/// group met it without mitigation. A namesake that hits one or two of them is the penalty of a missed mechanic and
+	/// would rate the cast too high for everyone (concept 13, "Treffer unter einer anderen Id als der Cast", A1383).
+	/// </summary>
+	private static bool IsSecondPart(ActionEffectSet set, string name, out uint listed)
+	{
+		listed = 0;
+		if (!_firstPartByName.TryGetValue(name, out var part) || (DateTime.Now - part.Last).TotalSeconds > part.CastSeconds)
+		{
+			return false;
+		}
+
+		var again = 0;
+		foreach (var member in DataCenter.PartyMembers)
+		{
+			if (member == null || !part.Members.Contains(member.GameObjectId))
+			{
+				continue;
+			}
+
+			var reached = false;
+			foreach (var effect in set.TargetEffects)
+			{
+				reached |= effect.TargetID == member.GameObjectId && ReachedTarget(effect);
+			}
+
+			if (reached)
+			{
+				again++;
+			}
+			else if (!member.IsDead)
+			{
+				return false;
+			}
+		}
+
+		if (again < 2)
+		{
+			return false;
+		}
+
+		part.Last = DateTime.Now;
+		listed = part.Listed;
+		return true;
+	}
+
+	// Whether a landing that missed the player hit at least two others - more than a single target, as in
+	// DataCenter.AreaCastReachesParty.
+	private static void NoteReachedOthers(uint actionId, bool reachedPlayer, int damagedMembers)
+	{
+		if (!reachedPlayer && damagedMembers >= 2)
+		{
+			DataCenter.AreaCastReachedOthers[actionId] = 0;
+		}
+		else
+		{
+			_ = DataCenter.AreaCastReachedOthers.TryRemove(actionId, out _);
+		}
+	}
 
 	/// <summary>
 	/// Reads a same-named hit after an empty landing as that landing: whether it reached the player, for
@@ -206,7 +573,8 @@ public static partial class Watcher
 	/// <remarks>
 	/// Without it the empty landing stood as "missed you": the next cast opened no area defence for the hit
 	/// that does come, and the table never rated the cast, so every other rule treated it as unknown. A
-	/// wind-up nothing follows keeps its "missed you", which is right - it hurt nobody.
+	/// wind-up nothing follows keeps its "missed you", which is right - it hurt nobody. The second part of a cast that
+	/// hit is read the same way (<see cref="IsSecondPart"/>).
 	/// </remarks>
 	private static void RecordFollowUpOfEmptyLanding(ActionEffectSet set, Lumina.Excel.Sheets.Action action,
 		IBattleChara player, bool hitPlayer)
@@ -216,13 +584,17 @@ public static partial class Watcher
 		{
 			if (!DataCenter.InCombat)
 			{
-				_emptyLandingByName.Clear();
 				return;
 			}
 
 			// A listed action records its own landing.
-			if (OtherConfiguration.HostileCastingArea.Contains(action.RowId)
-				|| !_emptyLandingByName.TryGetValue(action.Name.ExtractText(), out listed))
+			if (OtherConfiguration.HostileCastingArea.Contains(action.RowId))
+			{
+				return;
+			}
+
+			var name = action.Name.ExtractText();
+			if (!_emptyLandingByName.TryGetValue(name, out listed) && !IsSecondPart(set, name, out listed))
 			{
 				return;
 			}
@@ -240,69 +612,51 @@ public static partial class Watcher
 			DataCenter.AreaCastReachedPlayer[listed] = true;
 		}
 
-		var shares = new Dictionary<ulong, float>();
-		var beyondHealth = 0;
-		var vulnerableMeasured = false;
+		if (damaged >= 2)
+		{
+			NoteReachedOthers(listed, hitPlayer, damaged);
+		}
+
+		var landing = new AreaLanding(action, listed, set.Source as IBattleChara) { ReachedPlayer = hitPlayer, Damaged = damaged };
 		foreach (var member in DataCenter.PartyMembers)
 		{
-			if (member == null || member.MaxHp == 0)
+			if (member == null)
 			{
 				continue;
 			}
 
 			foreach (var effect in set.TargetEffects)
 			{
-				if (effect.TargetID == member.GameObjectId && TryGetDamageEntry(effect, out var entry)
-					&& FullAmount(entry) > 0)
+				if (effect.TargetID == member.GameObjectId && TryGetDamageEntry(effect, out var entry))
 				{
-					if (TryAreaShare(FullAmount(entry), member, action.RowId, set.Source as IBattleChara, out var share))
-					{
-						shares[member.GameObjectId] = Math.Max(shares.GetValueOrDefault(member.GameObjectId), share);
-						vulnerableMeasured |= member.CarriesVulnerabilityUp();
-					}
-					else
-					{
-						beyondHealth++;
-					}
+					NoteAreaHit(landing, set, member, FullAmount(entry), set.Source as IBattleChara);
 				}
 			}
 		}
 
-		var highestShare = SeriesShare(listed, shares, set.Source, out var seriesSpan);
+		SubmitAreaLanding(landing);
+	}
 
-		// Above the level the content syncs to or in an unrestricted party (A466), the reading is smaller than in sync and would rate the action too small for
-		// every synced run after it (A452).
-		if (highestShare > 0f && DataCenter.OutOfContentSync)
+	// What an enemy action took from the party member it hit hardest, for the hold on a small cast (concept 08, "Die
+	// Zurückhaltung muss sich selbst bewerten").
+	private static void ScoreSmallCastHold(ActionEffectSet set, Lumina.Excel.Sheets.Action action)
+	{
+		if (!DataCenter.SmallCastHeld)
 		{
-			DataCenter.RecordAreaMeasurementOutcome(listed, $"not measured - {DataCenter.OutOfContentSyncReason}",
-				$" ({highestShare:P0} of max HP unmitigated), from #{action.RowId}");
-			DefenseTrace.Line($"follow-up of #{listed}: {action.Name.ExtractText()} #{action.RowId}, highest {highestShare:P0}"
-				+ $" of max HP unmitigated - not stored, {DataCenter.OutOfContentSyncReason}");
 			return;
 		}
 
-		// Same rule as a listed landing: only a real amount a member can survive measures. Every reading goes to the
-		// revisions, which keep the highest for the readers as before (concept 13, "Stufe 1").
-		if (highestShare > 0f)
+		var most = 0f;
+		var party = DataCenter.PartyMembers;
+		for (var i = 0; i < party.Count; i++)
 		{
-			OtherConfiguration.MeasureAreaShare(listed, highestShare, IsCleanAreaReading(set.Source as IBattleChara, vulnerableMeasured));
-			RecordAreaSeriesSpan(listed, seriesSpan);
-			MarkMeasuredUnmitigated(listed);
+			if (party[i] is { MaxHp: > 0 } member)
+			{
+				most = Math.Max(most, DamageShareOn(set, member.GameObjectId, member.MaxHp));
+			}
 		}
 
-		if (highestShare > 0f)
-		{
-			DataCenter.RecordAreaMeasurementOutcome(listed, "measured", $" at {highestShare:P0} of max HP unmitigated, from #{action.RowId}");
-		}
-		else if (beyondHealth > 0)
-		{
-			DataCenter.RecordAreaMeasurementOutcome(listed, "not measured - every hit beyond max HP and barrier",
-				$", from #{action.RowId}");
-		}
-
-		DefenseTrace.Line($"follow-up of #{listed}: {action.Name.ExtractText()} #{action.RowId}, reached you {hitPlayer},"
-			+ $" {damaged} party members damaged, highest {highestShare:P0} of max HP unmitigated"
-			+ (beyondHealth > 0 ? $", {beyondHealth} hit beyond max HP and barrier not measured" : string.Empty));
+		DataCenter.ScoreSmallCastHold(action, most, DamagedPartyMembers(set));
 	}
 
 	private static float DamageShareOn(ActionEffectSet set, ulong targetId, uint denom)
@@ -355,6 +709,40 @@ public static partial class Watcher
 		var mainId = set.Target?.GameObjectId ?? 0;
 		foreach (var effect in set.TargetEffects)
 		{
+			PvPDamageTaken.NoteOwnHit(action.RowId, effect.TargetID);
+		}
+
+		if (ParryWatch.Watching)
+		{
+			foreach (var effect in set.TargetEffects)
+			{
+				if (TryGetDamageEntry(effect, out var landed))
+				{
+					ParryWatch.NoteHit(effect.TargetID, landed.type == ActionEffectType.ParriedDamage, FullAmount(landed));
+				}
+			}
+		}
+
+		if (DataCenter.Role == JobRole.Tank && !DataCenter.IsPvP)
+		{
+			List<IBattleChara> hit = [];
+			foreach (var effect in set.TargetEffects)
+			{
+				if (HasDamage(effect) && Svc.Objects.SearchById(effect.TargetID) is IBattleChara enemy)
+				{
+					hit.Add(enemy);
+				}
+			}
+
+			LoosePack.NoteHits(hit);
+			if (action.EffectRange > 0 && action.IsRealGCD())
+			{
+				LoosePack.NoteArea(hit);
+			}
+		}
+
+		foreach (var effect in set.TargetEffects)
+		{
 			if (effect.TargetID == mainId && TryGetDamageEntry(effect, out var entry))
 			{
 				OwnHitWatch.Hit(action.RowId, FullAmount(entry), set.Target as IBattleChara);
@@ -366,6 +754,8 @@ public static partial class Watcher
 		{
 			return;
 		}
+
+		OwnHitWatch.StunChain(action.RowId, set);
 
 		// The class's immunity is learned from the spells that take health (Missile, Launcher, Dimensional Shift, Tail Screw):
 		// they answer a failed chance with a miss. Doom, Level 5 Death and Petrify, Ultravibration put on a status or kill,
@@ -396,8 +786,10 @@ public static partial class Watcher
 
 			bool damaged = false, applied = false, missed = false, invulnerable = false;
 			List<uint>? resisted = null;
+			var kinds = new List<byte>();
 			effect.ForEach(e =>
 			{
+				kinds.Add((byte)e.type);
 				if (IsDamageEntry(e.type))
 				{
 					damaged |= FullAmount(e) > 0;
@@ -423,8 +815,15 @@ public static partial class Watcher
 				}
 			});
 
+			MaskedCarnivaleHelper.NoteInterrupt(target, action, kinds);
 			OwnHitWatch.Landed(target.GameObjectId, action.RowId, applied);
-			if (againstUndead && TryGetDamageEntry(effect, out var undeadEntry))
+			// Level 5 Death has a recast of its own, which bounds its tries.
+			if (!invulnerable && action.AdditionalCooldownGroup == 0 && ActionTooltip.HasLowChance(action.RowId))
+			{
+				OwnHitWatch.Tried(action.RowId, target, damaged || applied);
+			}
+
+			if (againstUndead && TryGetDamageEntry(effect, out var undeadEntry) && ActionEffectReading.IsPlainHit(undeadEntry))
 			{
 				OwnHitWatch.UndeadHit(action.RowId, target, FullAmount(undeadEntry), basePotency, undeadPotency);
 			}

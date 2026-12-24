@@ -35,6 +35,9 @@ KINDS = ("present", "absent", "each")
 # A decimal written with a dot only: the trace writes numbers in the client's culture, "2,35 s" in his German one (A877).
 # A pattern that accepts only the dot never matches there - a "present" fails and an "each" or "absent" stays OPEN.
 DOT_ONLY_DECIMAL = re.compile(r"(?:\\d|\[0-9\]|\])[+*?]?\\\.(?:\\d|\[0-9\])|\[(?:0-9|\\d)\.\]|\[\.(?:0-9|\\d)\]")
+# A pattern anchored at the line start before a word: every trace line but the session header starts with its time
+# ("18:27:59.689 rotation ..."), so "^rotation" never matches, and the prediction stays OPEN where it should fail (A1071).
+START_WITHOUT_TIME = re.compile(r"^\^(?!====|version |\\d|\[0-9|\(|[0-9])")
 
 
 def load(directory):
@@ -63,6 +66,8 @@ def malformed(entry):
                 return f"{entry['id']}: {key} is no regex ({error})"
             if DOT_ONLY_DECIMAL.search(entry[key]):
                 return f"{entry['id']}: {key} reads a decimal with a dot only; the trace writes the client's culture ([.,])"
+            if START_WITHOUT_TIME.search(entry[key]):
+                return f"{entry['id']}: {key} is anchored at the line start before a word; trace lines start with their time"
     return None
 
 
@@ -179,6 +184,10 @@ def self_test():
         assert malformed({"id": "m", "archive": "A1", "kind": "present", "match": dot_only}) is not None, dot_only
     for either in (r"GCD (\d[.,]\d\d) s", r"GCD [0-9.,]+ s", r"GCD [0-9,.]+ s", r"tank_lockon\.avfx", r"[0-9]+ s", r"\(spell\)"):
         assert malformed({"id": "m", "archive": "A1", "kind": "present", "match": either}) is None, either
+    for anchored in (r"^rotation .+ from", r"^exception: "):
+        assert malformed({"id": "m", "archive": "A1", "kind": "present", "match": anchored}) is not None, anchored
+    for header in (r"^==== .* trace started", r"^version .+ \| commit", r"^\d\d:\d\d:\d\d", r"^[0-9:.]+ rotation", r"rotation .+ from"):
+        assert malformed({"id": "m", "archive": "A1", "kind": "present", "match": header}) is None, header
     two_cultures = [("p.json", {"id": "c", "archive": "A1", "kind": "present", "match": r"GCD [0-9.,]+ -> [0-9.,]+ s"})]
     stood["p"] = [two_cultures[0][1]]
     assert evaluate(two_cultures, log[:2] + ["GCD 2,36 -> 2,38 s"], content_at)["c"][0] == "PASS", "a German trace"
@@ -187,7 +196,7 @@ def self_test():
         problem = malformed(entry)
         assert problem is None, f"{path}: {problem}"
     print("self-test ok: present, absent and each judged; no situation stays open; a build without the prediction or a "
-          "prediction changed after it is unbound; sessions combine; the start line is a situation; a decimal read with a dot only is refused; the repository's "
+          "prediction changed after it is unbound; sessions combine; the start line is a situation; a decimal read with a dot only and a word anchored at the line start are refused; the repository's "
           "predictions are well formed")
     return 0
 

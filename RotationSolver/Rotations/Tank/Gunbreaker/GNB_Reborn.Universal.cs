@@ -13,11 +13,74 @@ public sealed partial class GNB_Reborn : GunbreakerRotation
 		return DemonSlicePvE.CanUse(out _, skipComboCheck: true, skipAoeCheck: true) ? DemonSlicePvE.Target.AffectedTargets.Length : 0;
 	}
 
-	// A cartridge on Fated Circle where its own count of enemies is met (2 by default, the reference's too), otherwise on
-	// Burst Strike: the same spend, one hit on everybody around instead of a bigger one on the target.
-	private bool CartridgeSpender(out IAction? act)
+	// The reference's count once Fated Circle is learned, before that by the damage of both.
+	private bool GnashingFangStartsIn(int pack)
 	{
-		return FatedCirclePvE.CanUse(out act) || BurstStrikePvE.CanUse(out act);
+		return FatedCirclePvE.EnoughLevel ? pack < 3 : ChainOutdamagesAreaCombo(pack);
+	}
+
+	// A cartridge on Fated Circle where its own count of enemies is met (2 by default, the reference's too), otherwise on
+	// Burst Strike: the same spend, one hit on everybody around instead of a bigger one on the target. Before Fated Circle is
+	// learned, Burst Strike only where it deals more than the area combo on this pack (A1426).
+	private bool CartridgeSpender(int pack, out IAction? act)
+	{
+		if (FatedCirclePvE.CanUse(out act))
+		{
+			return true;
+		}
+
+		return (FatedCirclePvE.EnoughLevel || OutdamagesAreaCombo(pack, ActionID.BurstStrikePvE)) && BurstStrikePvE.CanUse(out act);
+	}
+
+	// The Gnashing Fang chain with its continuations once learned, for the count of enemies below Fated Circle.
+	private bool ChainOutdamagesAreaCombo(int pack)
+	{
+		var extra = 0f;
+		if (ContinuationPvE.EnoughLevel)
+		{
+			foreach (var follow in (ReadOnlySpan<ActionID>)[ActionID.JugularRipPvE, ActionID.AbdomenTearPvE, ActionID.EyeGougePvE])
+			{
+				_ = ActionTooltip.TryStatedPotency((uint)follow, out var potency);
+				extra += potency;
+			}
+		}
+
+		return OutdamagesAreaCombo(pack, extra, ActionID.GnashingFangPvE, ActionID.SavageClawPvE, ActionID.WickedTalonPvE);
+	}
+
+	private bool OutdamagesAreaCombo(int pack, ActionID single)
+	{
+		return OutdamagesAreaCombo(pack, 0f, single);
+	}
+
+	// Whether these GCDs on one enemy, with what their follow-ups add, deal more than as many GCDs of the Demon Slice combo on
+	// the pack, by the tooltips of the running patch; true where a text states no potency, which keeps the single target.
+	private bool OutdamagesAreaCombo(int pack, float extra, params ReadOnlySpan<ActionID> singles)
+	{
+		if (!ActionTooltip.TryStatedPotency((uint)ActionID.DemonSlicePvE, out var area))
+		{
+			return true;
+		}
+
+		var steps = 1;
+		if (DemonSlaughterPvE.EnoughLevel && ActionTooltip.TryStatedComboPotency((uint)ActionID.DemonSlaughterPvE, out var second))
+		{
+			area += second;
+			steps++;
+		}
+
+		var total = extra;
+		foreach (var single in singles)
+		{
+			if (!ActionTooltip.TryStatedPotency((uint)single, out var potency))
+			{
+				return true;
+			}
+
+			total += potency;
+		}
+
+		return total > area / steps * pack * singles.Length;
 	}
 
 	// Sonic Break by the reference's counts: up to 5 enemies; at 4 and 5 only where the target it was just chosen for lives

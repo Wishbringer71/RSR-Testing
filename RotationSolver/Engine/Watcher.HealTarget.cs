@@ -13,11 +13,12 @@ namespace RotationSolver.Engine;
 
 public static partial class Watcher
 {
-	// What each object took of one kind of amount from one effect set. An entry the game marks as landing on the source - bit
-	// 0x80 of the byte ECommons calls flags, BossModReborn's ActionEffect.AtSource - goes to the source: the self-heal of an
-	// attack (Storm's Path, Bloodbath) stands among the struck enemy's effects, as Storm's Path's 104 HP on the warrior in his
-	// log of 04.11.2026. Read by target alone, it was a heal on that enemy, and an own one never showed as healing in flight
-	// on the player (concept 07, "Einen Heilzauber abbrechen, den andere überflüssig gemacht haben", A545).
+	// What each object took of one kind of amount from one effect set. An entry the game marks as landing on the source
+	// - bit 0x80 of the byte ECommons calls flags, BossModReborn's ActionEffect.AtSource - goes to the source: the
+	// self-heal of an attack (Storm's Path, Bloodbath) stands among the struck enemy's effects, as Storm's Path's 104
+	// HP on the warrior in the log of 04.11.2026. Read by target alone, it was a heal on that enemy, and an own one
+	// never showed as healing in flight on the player (concept 07, "Einen Heilzauber abbrechen, den andere überflüssig
+	// gemacht haben", A545).
 	private static Dictionary<ulong, uint> AmountsByTarget(ActionEffectSet set, ActionEffectType type)
 	{
 		var result = new Dictionary<ulong, uint>();
@@ -38,6 +39,43 @@ public static partial class Watcher
 		}
 
 		return result;
+	}
+
+	// The mark of a critical heal in the second byte beside the effect's kind: marked heals bring 1.45 to 1.67 times what the
+	// same cast brings the others, unmarked ones 0.96 to 1.04 times (concept 07, "Heilung, die nur geschwächt ankommt", A1316).
+	private const byte CriticalHealMark = 0x20;
+
+	private static bool StrikesSomeone(ActionEffectSet set)
+	{
+		foreach (var effect in set.TargetEffects)
+		{
+			if (TryGetDamageEntry(effect, out _))
+			{
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	private static bool HealedCritically(ActionEffectSet set, ulong target)
+	{
+		foreach (var effect in set.TargetEffects)
+		{
+			if (effect.TargetID != target)
+			{
+				continue;
+			}
+
+			var critical = false;
+			effect.ForEach(entry => critical |= entry.type == ActionEffectType.Heal && (entry.param1 & CriticalHealMark) != 0);
+			if (critical)
+			{
+				return true;
+			}
+		}
+
+		return false;
 	}
 
 	// The kind of action behind an effect set, read from the one byte the game gives it.

@@ -1,6 +1,6 @@
 # SGE — Abhängigkeitsmatrix
 
-Erzeugt von `.github/scripts/audit/generate_action_matrix.py` am 2026-12-10; nicht von Hand bearbeiten. Methode und Grenzen: `docs/rotation-flow/14-action-dependency-matrix.md`.
+Erzeugt von `.github/scripts/audit/generate_action_matrix.py` am 2026-12-24; nicht von Hand bearbeiten. Methode und Grenzen: `docs/rotation-flow/14-action-dependency-matrix.md`.
 
 - Basisrotation: `SageRotation`
 - Rotation: `RotationSolver/Rotations/Healer/Sage/SGE_Reborn.cs`
@@ -126,12 +126,18 @@ direkt: 41 · ungenutzt: 1 · über andere Aktion: 5
 | Eukrasian Dyskrasia | Regel prüft | Eukrasian Dosis III |
 | Eukrasian Dyskrasia | Regel prüft | Eukrasian Dosis |
 | Eukrasian Prognosis | Regel prüft | Eukrasian Prognosis II |
+| Holos | Regel sperrt vorher | Kerachole |
+| Holos | Regel sperrt vorher | Panhaima |
+| Kerachole | Regel sperrt vorher | Holos |
+| Kerachole | Regel sperrt vorher | Panhaima |
 | Kerachole | Regel prüft | Taurochole |
 | Krasis | Regel prüft | Diagnosis |
 | Krasis | Regel prüft | Eukrasian Diagnosis |
 | Krasis | Regel prüft | Pneuma |
 | Krasis | Regel prüft | Prognosis |
 | Panhaima | Regel prüft | Haima |
+| Panhaima | Regel sperrt vorher | Holos |
+| Panhaima | Regel sperrt vorher | Kerachole |
 | Pepsis | StatusNeed EukrasianPrognosis | Eukrasian Prognosis II |
 | Pepsis | StatusNeed EukrasianPrognosis | Eukrasian Prognosis |
 | Philosophia | Regel prüft | Diagnosis |
@@ -139,7 +145,10 @@ direkt: 41 · ungenutzt: 1 · über andere Aktion: 5
 | Philosophia | Regel prüft | Eukrasian Prognosis |
 | Philosophia | Regel prüft | Pneuma |
 | Philosophia | Regel prüft | Prognosis |
+| Physis II | Regel sperrt vorher | Holos |
+| Physis II | Regel sperrt vorher | Kerachole |
 | Physis II | Regel prüft | Panhaima |
+| Physis II | Regel sperrt vorher | Panhaima |
 | Physis | Regel prüft | Physis II |
 | Pneuma | Regel prüft | Dyskrasia |
 | Zoe | Regel prüft | Eukrasia |
@@ -187,7 +196,7 @@ Der Wirktext lässt Werte aus, die eine Eigenschaft oder die Stufe setzt (Potenz
 
 ## Nicht in der Matrix: Limit Breaks
 
-Ohne Eintrag in `ActionId.resx` und ohne Wirktext; RSR castet keine PvE-Limit-Breaks (Konzept 05). `BreathOfTheEarthPvE`, `HealingWindPvE`, `TechneMakrePvE`
+Ohne Eintrag in `ActionId.resx` und ohne Wirktext; RSR wirkt den Limit Break der vollen Leiste nur ohne anderen Spieler in der Gruppe, über die Stufe, die das Spiel nennt, nicht über die Aktion je Job (Konzept 03, „Limit Break allein“). `BreathOfTheEarthPvE`, `HealingWindPvE`, `TechneMakrePvE`
 
 ## Nicht direkt genutzt
 

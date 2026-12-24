@@ -65,18 +65,7 @@ public static partial class StatusHelper
 			return false;
 		}
 
-		var reach = FFXIVClientStructs.FFXIV.Client.Game.ActionManager.GetActionRange((uint)ActionID.HardSlashPvE);
-		var enemyInReach = false;
-		foreach (var hostile in DataCenter.AllHostileTargets)
-		{
-			if (hostile != null && ObjectHelper.EdgeDistance(battleChara, hostile) <= reach)
-			{
-				enemyInReach = true;
-				break;
-			}
-		}
-
-		if (!enemyInReach)
+		if (!HasEnemyInWeaponskillReach(battleChara))
 		{
 			why = "no enemy in reach of his weaponskills - full support";
 			return false;
@@ -119,6 +108,94 @@ public static partial class StatusHelper
 		return true;
 	}
 
+	// Reach is the game's range for Hard Slash, his basic weaponskill, hitbox to hitbox.
+	private static bool HasEnemyInWeaponskillReach(IBattleChara darkKnight)
+	{
+		var reach = FFXIVClientStructs.FFXIV.Client.Game.ActionManager.GetActionRange((uint)ActionID.HardSlashPvE);
+		foreach (var hostile in DataCenter.AllHostileTargets)
+		{
+			if (hostile != null && ObjectHelper.EdgeDistance(darkKnight, hostile) <= reach)
+			{
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	// The length of Walking Dead by Living Dead's effect text ("Walking Dead Duration: 10s", action 3638); until it is up
+	// the game reports none.
+	private const float WalkingDeadSeconds = 10f;
+
+	private static string _walkingDeadInsecure = string.Empty;
+
+	/// <summary>
+	/// Whether the healing Walking Dead asks of <paramref name="darkKnight"/> - his maximum HP within its ten seconds - is
+	/// secured, so that the death his Living Dead waits for may come (concept 09, "Die Living-Dead-Rückhaltung", case 1b,
+	/// A1324): he carries himself, and a healer stands ready behind him.
+	/// <para>He carries himself while he can act, an enemy is in reach of his weaponskills and no downtime is announced
+	/// before Walking Dead can end. Measured over three of them, each weaponskill or spell gave 28 to 30 % of his maximum HP
+	/// per enemy hit, 42 to 49 % on a critical hit, and four GCDs fit in the time. The healer has to live, stand in reach of
+	/// a single heal and be able to act: he takes over when the dark knight cannot hit any more.</para>
+	/// </summary>
+	internal static bool WalkingDeadIsSecured(IBattleChara darkKnight)
+	{
+		var why = WalkingDeadRisk(darkKnight);
+		if (why != _walkingDeadInsecure)
+		{
+			_walkingDeadInsecure = why;
+			DefenseTrace.Line(why.Length == 0
+				? "living dead: healing held back, he carries himself and a healer stands ready"
+				: $"living dead: healing goes on, {why}");
+		}
+
+		return why.Length == 0;
+	}
+
+	/// <summary>What leaves the healing of <see cref="WalkingDeadIsSecured"/> open; empty when it is secured.</summary>
+	internal static string WalkingDeadRisk(IBattleChara darkKnight)
+	{
+		return !HasEnemyInWeaponskillReach(darkKnight)
+			? "no enemy in reach of his weaponskills"
+			: IsKeptFromActing(darkKnight)
+			? "he cannot act"
+			: DataCenter.BMRNextDowntimeIn < darkKnight.StatusTime(false, DeathTriggeredStatus) + WalkingDeadSeconds
+			? "a downtime is announced before Walking Dead could end"
+			: !HasHealerReadyFor(darkKnight)
+			? "no healer in reach who can act"
+			: string.Empty;
+	}
+
+	private static bool HasHealerReadyFor(IBattleChara member)
+	{
+		var reach = FFXIVClientStructs.FFXIV.Client.Game.ActionManager.GetActionRange((uint)ActionID.CurePvE);
+		foreach (var healer in DataCenter.PartyMembers)
+		{
+			if (healer != null && !healer.IsDead && healer.IsJobCategory(JobRole.Healer)
+				&& ObjectHelper.EdgeDistance(healer, member) <= reach
+				&& !IsKeptFromActing(healer)
+				&& !(healer.IsPlayer() && PlayerHealingPunished()))
+			{
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	private static bool IsKeptFromActing(IBattleChara member)
+	{
+		foreach (ref readonly var status in member.GetStatuses())
+		{
+			if (LocksActions(status, 0f))
+			{
+				return true;
+			}
+		}
+
+		return false;
+	}
+
 	/// <summary>When each bearer's Walking Dead was first seen, with his health and the time left then.</summary>
 	private static readonly Dictionary<ulong, (DateTime At, float Ratio, float Remaining)> WalkingDeadSeen = [];
 
@@ -128,8 +205,8 @@ public static partial class StatusHelper
 	/// The lead time above buys the heal enough runway to land, and it pays for that with the one
 	/// thing the hold exists to protect: it can cancel a death that would still have arrived inside
 	/// the window. That price is only acceptable where the death was not coming anyway, and the
-	/// user's requirement is exactly that - the lead time must never heal the bearer out of a death
-	/// he was going to reach.
+	/// requirement is exactly that - the lead time must never heal the bearer out of a death
+	/// they were going to reach.
 	///
 	/// So the lead time is suspended while the bearer stands at or below
 	/// <c>HealthForDyingTanks</c>: that is the tree's own expression of "this tank is about to fall"
@@ -142,9 +219,16 @@ public static partial class StatusHelper
 	/// and the bearer is an ordinary heal target again. What he cannot do is be healed over the
 	/// threshold while the trigger is still reachable.
 	/// </summary>
-	private static bool DeathStillLikely(float healthRatio)
+	/// <remarks>
+	/// Below that value the lead time still releases once nothing can bring the zero any more (concept 09, "Grenzen der
+	/// Living-Dead-Regel", A1325): no enemy attacks him, none casts at the party's area, and BossModReborn announces no
+	/// raidwide before Living Dead ends. Held on, the heal would start with the lapse and land up to two GCDs later.
+	/// </remarks>
+	private static bool DeathStillLikely(IBattleChara bearer, float healthRatio)
 	{
-		return Service.Config != null && healthRatio <= Service.Config.HealthForDyingTanks;
+		return Service.Config != null && healthRatio <= Service.Config.HealthForDyingTanks
+			&& (TankSwapWatch.AnyAttacking(bearer) || DataCenter.IsHostileCastingAOE
+				|| DataCenter.BMRNextRaidwideIn <= bearer.StatusTime(false, DeathTriggeredStatus));
 	}
 
 	private static HashSet<uint>? _amnesiaIds;
@@ -229,19 +313,58 @@ public static partial class StatusHelper
 		return _vulnerabilityUpIds.Contains(statusId);
 	}
 
+	private static HashSet<uint>? _resistanceDownIds;
+
+	// Resistance downs a tankbuster laid on a tank in this area, and the area they were seen in.
+	private static readonly HashSet<uint> _tankbusterResistanceDown = [];
+	private static uint _tankbusterResistanceDownIn;
+
+	/// <summary>
+	/// Notes the resistance downs among <paramref name="applied"/>, the statuses a tankbuster laid on a tank. Some bosses ask
+	/// for a tank swap with one instead of a vulnerability; those of ordinary enemies' areas say nothing about the next
+	/// tankbuster and stay out (concept 09, "Die Resistenzsenkung als Wechselzeichen", A1379).
+	/// </summary>
+	internal static void NoteTankbusterStatuses(List<uint> applied)
+	{
+		if (_tankbusterResistanceDownIn != DataCenter.TerritoryID)
+		{
+			_tankbusterResistanceDown.Clear();
+			_tankbusterResistanceDownIn = DataCenter.TerritoryID;
+		}
+
+		_resistanceDownIds ??= IdsByName(static name => name.Contains("ResistanceDown", StringComparison.Ordinal));
+		for (var i = 0; i < applied.Count; i++)
+		{
+			if (_resistanceDownIds.Contains(applied[i]))
+			{
+				_ = _tankbusterResistanceDown.Add(applied[i]);
+			}
+		}
+	}
+
+	/// <summary>
+	/// Whether a status makes the next tankbuster hit harder: a vulnerability, or a resistance down a tankbuster laid in this
+	/// area (<see cref="NoteTankbusterStatuses"/>).
+	/// </summary>
+	internal static bool IsTankbusterVulnerability(uint statusId)
+	{
+		return IsVulnerabilityUp(statusId)
+			|| (_tankbusterResistanceDownIn == DataCenter.TerritoryID && _tankbusterResistanceDown.Contains(statusId));
+	}
+
 	private static HashSet<uint> IdsByNamePrefix(params string[] prefixes)
+	{
+		return IdsByName(name => Array.Exists(prefixes, prefix => name.StartsWith(prefix, StringComparison.Ordinal)));
+	}
+
+	private static HashSet<uint> IdsByName(Func<string, bool> wanted)
 	{
 		HashSet<uint> ids = [];
 		foreach (var value in Enum.GetValues<StatusID>())
 		{
-			var name = value.ToString();
-			foreach (var prefix in prefixes)
+			if (wanted(value.ToString()))
 			{
-				if (name.StartsWith(prefix, StringComparison.Ordinal))
-				{
-					_ = ids.Add((uint)value);
-					break;
-				}
+				_ = ids.Add((uint)value);
 			}
 		}
 
@@ -254,21 +377,27 @@ public static partial class StatusHelper
 		return Carries(battleChara, IsVulnerabilityUp);
 	}
 
+	/// <summary>Whether <paramref name="battleChara"/> carries what makes the next tankbuster hit harder.</summary>
+	internal static bool CarriesTankbusterVulnerability(this IBattleChara battleChara)
+	{
+		return Carries(battleChara, IsTankbusterVulnerability);
+	}
+
 	/// <summary>
-	/// Seconds the longest vulnerability debuff on <paramref name="battleChara"/> still runs: 0 without one,
-	/// <see cref="float.MaxValue"/> for one that names no end.
+	/// Seconds the longest status that makes the next tankbuster hit harder (<see cref="IsTankbusterVulnerability"/>) still
+	/// runs on <paramref name="battleChara"/>: 0 without one, <see cref="float.MaxValue"/> for one that names no end.
 	/// </summary>
-	internal static float VulnerabilityUpRemaining(this IBattleChara battleChara)
+	internal static float TankbusterVulnerabilityRemaining(this IBattleChara battleChara)
 	{
 		var longest = 0f;
 		foreach (ref readonly var status in battleChara.GetStatuses())
 		{
-			if (status.StatusId == 0 || !IsVulnerabilityUp(status.StatusId))
+			if (status.StatusId == 0 || !IsTankbusterVulnerability(status.StatusId))
 			{
 				continue;
 			}
 
-			longest = Math.Max(longest, status.RemainingTime > 0f ? status.RemainingTime : float.MaxValue);
+			longest = Math.Max(longest, LeftOrLasting(battleChara, in status));
 		}
 
 		return longest;

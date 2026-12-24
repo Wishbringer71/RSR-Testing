@@ -4,8 +4,6 @@ namespace RotationSolver.Configuration;
 
 internal static class ConfigFiles
 {
-	private static readonly System.Text.UTF8Encoding Utf8 = new(false);
-
 	public static string BackupPath(string path)
 		=> Path.ChangeExtension(path, ".bak");
 
@@ -49,61 +47,11 @@ internal static class ConfigFiles
 		}
 	}
 
-	public static void WriteAtomic(string path, string text)
+	/// <summary>Writes a file with the state before it and a second copy of this one beside it (<see cref="FileReplace.Write"/>).</summary>
+	public static bool WriteAtomic(string path, string text)
 	{
-		var directory = Path.GetDirectoryName(path)!;
-		Directory.CreateDirectory(directory);
-		var temp = Path.Combine(directory, $"{Path.GetFileName(path)}.{Guid.NewGuid():N}.tmp");
-		try
-		{
-			File.WriteAllText(temp, text, Utf8);
-			if (File.Exists(path))
-			{
-				File.Replace(temp, path, BackupPath(path), true);
-			}
-			else
-			{
-				File.Move(temp, path);
-			}
-
-			WriteStandardCopy(path, text);
-		}
-		finally
-		{
-			if (File.Exists(temp))
-			{
-				try
-				{
-					File.Delete(temp);
-				}
-				catch (Exception e)
-				{
-					PluginLog.Debug($"Could not delete {temp}: {e.Message}");
-				}
-			}
-		}
-	}
-
-	private static void WriteStandardCopy(string path, string text)
-	{
-		var copy = StandardCopyPath(path);
-		var temp = $"{copy}.{Guid.NewGuid():N}.tmp";
-		try
-		{
-			File.WriteAllText(temp, text, Utf8);
-			File.Move(temp, copy, true);
-		}
-		catch (Exception e)
-		{
-			PluginLog.Debug($"Could not write {copy}: {e.Message}");
-			try
-			{
-				File.Delete(temp);
-			}
-			catch (Exception)
-			{
-			}
-		}
+		_ = Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+		return FileReplace.Write(path, text, keepCopies: true);
 	}
 
 	public static string? Quarantine(string path, bool keepOriginal = false)
@@ -214,7 +162,7 @@ internal sealed class ConfigFileWriter(string path)
 
 			try
 			{
-				ConfigFiles.WriteAtomic(Path, text);
+				_ = ConfigFiles.WriteAtomic(Path, text);
 			}
 			catch (Exception e)
 			{

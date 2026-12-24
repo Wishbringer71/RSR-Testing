@@ -7,14 +7,14 @@ using static RotationSolver.Configuration.ConfigTypes;
 
 namespace RotationSolver.UI.Windows;
 
-internal class StateControlWindow : M3Window, IM3BackgroundBlur
+internal partial class StateControlWindow : M3Window, IM3BackgroundBlur
 {
 	private const ImGuiWindowFlags BaseFlags = ImGuiWindowFlags.NoTitleBar
 		| ImGuiWindowFlags.NoCollapse
 		| ImGuiWindowFlags.NoScrollbar
 		| ImGuiWindowFlags.NoScrollWithMouse;
 
-	private const string Title = "Autorotation";
+	private static string Title => Loc.Text("Autorotation");
 
 	private static readonly Vector2 DefaultSize = new(360f, 132f);
 
@@ -29,25 +29,28 @@ internal class StateControlWindow : M3Window, IM3BackgroundBlur
 		Func<M3Scheme, Vector4> OnContainer,
 		Func<M3Scheme, Vector4> Accent);
 
-	private static readonly Segment[] Segments =
-	[
-		new(StateCommandType.Auto, "Auto", s => s.PrimaryContainer, s => s.OnPrimaryContainer, s => s.Primary),
-		new(StateCommandType.Manual, "Manual", s => s.TertiaryContainer, s => s.OnTertiaryContainer, s => s.Tertiary),
-		new(StateCommandType.Off, "Off", s => s.OutlineVariant, s => s.OnSurface, s => s.OnSurfaceVariant),
-	];
+	private static Segment[] Segments => _segmentsPerLanguage.Value;
+
+	private static readonly PerLanguage<Segment[]> _segmentsPerLanguage = new(static () => [
+		new(StateCommandType.Auto, Loc.Text("Auto"), s => s.PrimaryContainer, s => s.OnPrimaryContainer, s => s.Primary),
+		new(StateCommandType.Manual, Loc.Text("Manual"), s => s.TertiaryContainer, s => s.OnTertiaryContainer, s => s.Tertiary),
+		new(StateCommandType.Off, Loc.Text("Off"), s => s.OutlineVariant, s => s.OnSurface, s => s.OnSurfaceVariant),
+	]);
 
 	private readonly record struct AoeOption(AoEType Type, string Label, string Tooltip);
 
-	private static readonly AoeOption[] AoeOptions =
-	[
-		new(AoEType.Cleave, "Cleave", "In Manual, use only single-target AoE actions."),
-		new(AoEType.Full, "Full", "In Manual, use all available AoE actions."),
-	];
+	private static AoeOption[] AoeOptions => _aoeOptionsPerLanguage.Value;
 
-	private static readonly M3WindowAction[] Actions =
-	[
-		new("##state_settings", FontAwesomeIcon.Cog, "Open the settings"),
-	];
+	private static readonly PerLanguage<AoeOption[]> _aoeOptionsPerLanguage = new(static () => [
+		new(AoEType.Cleave, Loc.Text("Cleave"), Loc.Text("In Manual, use only AoE actions that need just one target.")),
+		new(AoEType.Full, Loc.Text("Full"), Loc.Text("In Manual, use all available AoE actions.")),
+	]);
+
+	private static M3WindowAction[] Actions => _actionsPerLanguage.Value;
+
+	private static readonly PerLanguage<M3WindowAction[]> _actionsPerLanguage = new(static () => [
+		new("##state_settings", FontAwesomeIcon.Cog, Loc.Text("Open the settings")),
+	]);
 
 	private readonly M3WindowFold _fold = new();
 
@@ -321,13 +324,13 @@ internal class StateControlWindow : M3Window, IM3BackgroundBlur
 			return;
 		}
 
-		if (Segments[index].State == StateCommandType.Auto)
+		if (index != ManualIndex)
 		{
-			Service.Config.AoEType = AoEType.Full;
+			LeaveManualAoe();
 		}
-		else if (index == ManualIndex && previous != ManualIndex)
+		else if (previous != ManualIndex)
 		{
-			Service.Config.AoEType = AoeOptions[ManualAoeIndex()].Type;
+			EnterManualAoe(AoeOptions[ManualAoeIndex()].Type);
 		}
 	}
 
@@ -342,7 +345,7 @@ internal class StateControlWindow : M3Window, IM3BackgroundBlur
 
 		if (CurrentIndex() == ManualIndex)
 		{
-			Service.Config.AoEType = type;
+			EnterManualAoe(type);
 		}
 	}
 

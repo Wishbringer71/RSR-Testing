@@ -23,6 +23,7 @@ What this cannot see, and says so in its output rather than guessing:
 Usage:
     generate_action_matrix.py          write docs/action-matrix/
     generate_action_matrix.py --check  exit 1 when the written files are out of date
+    any other argument prints this and writes nothing (exit 2)
 """
 
 import csv
@@ -179,7 +180,8 @@ def parse_texts(text):
 NAME = r"[A-Z][\w'’]*(?: (?:of |the )?[A-Z][\w'’]*)*"
 # Interplay and time. What a text says about an effect being ended, blocking the GCD, being barred,
 # extended, stacked, removed, or producing a resource.
-CHANNEL = re.compile(r"[Ee]ffect ends upon using another action or moving")
+# Phantom Flurry's text spares its own second press; it is a channel like the others.
+CHANNEL = re.compile(r"[Ee]ffect ends upon using (?:another action|an action other than [\w' ]+?) or moving")
 TOGGLE = re.compile(r"[Ee]ffect ends upon reuse")
 GCD_BLOCK = re.compile(r"Triggers the cooldown of weaponskills(?: mudra and Ninjutsu)? upon execution")
 CANCELS_AUTO = re.compile(r"Cancels auto-attack")
@@ -383,9 +385,40 @@ def with_parts(path):
 
 @functools.lru_cache(maxsize=None)
 def central_channel_locks():
-    return channel_locks(with_parts(CENTRAL / "CustomRotation_GCD.cs"),
-                         with_parts(CENTRAL / "CustomRotation_Ability.cs"),
-                         with_parts(layout.CONFIGS / "Configs.cs"))
+    locks = channel_locks(with_parts(CENTRAL / "CustomRotation_GCD.cs"),
+                          with_parts(CENTRAL / "CustomRotation_Ability.cs"),
+                          with_parts(layout.CONFIGS / "Configs.cs"))
+    kept = kept_channels(with_parts(layout.CODE / "Engine" / "State" / "DataCenter.cs"))
+    if not kept:
+        raise SystemExit("generate_action_matrix: DataCenter.KeptChannels not found - the channels RSR keeps would read as unheld")
+    return locks, kept
+
+
+def kept_channels(code):
+    """The channels every action's check keeps (`DataCenter.KeptChannels`, concept 03, "Kanäle halten, solange sie
+    nützen"): {action: whether only while an enemy stands before the player}. An entry whose last field is false is only
+    traced and holds nothing."""
+    table = re.search(r"\bKeptChannels =\s*\[(.*?)\n\s*\];", code, re.S)
+    return {} if table is None else {
+        m.group(1): m.group(2) == "true"
+        for m in re.finditer(r"\(ActionID\.(\w+PvE), StatusID\.\w+, (true|false), true\)", table.group(1))}
+
+
+def channel_hold(ident, locks, kept):
+    """What the matrix says of a channel: which rule of RSR keeps it from ending it, and the movement lock. A second row
+    of the same action (`PhantomFlurryPvE_23289`, the press that ends the channel) reads the first one's."""
+    base = re.sub(r"_\d+$", "", ident)
+    own = locks.get(ident) or locks.get(base, [])
+    held = [f"{opt} ({'an' if on else 'aus'}) hält {path}" + (" nur bei angekündigtem Flächenschaden" if area else "")
+            for opt, on, path, area in own if path != "Bewegung"]
+    if base in kept:
+        held.append("allgemeine Kanalhaltung hält GCD und Fähigkeit, solange der Status liegt und der Spieler steht"
+                    + (" und ein Gegner vor ihm" if kept[base] else "") + "; Sicherheitswege gehen durch")
+    moving = [f"{opt} ({'an' if on else 'aus'}; wirkt nur mit PoslockCasting)"
+              for opt, on, path, _area in own if path == "Bewegung"]
+    return ("endet bei jeder weiteren Aktion oder Bewegung (Kanal); "
+            + ("Aktionssperre: " + ", ".join(held) if held else "keine Aktionssperre: RSRs nächste Aktion beendet ihn")
+            + ("; Bewegungssperre: " + ", ".join(moving) if moving else ""))
 
 
 def channel_locks(gcd_code, ability_code, configs_code):
@@ -664,7 +697,9 @@ def central_code():
 
 
 HELPER_DEF = re.compile(r"\b(?:protected|private|public|internal)\s+(?:static\s+)?bool\s+(\w+)\s*\(\s*out\s+IAction\?\s+act\s*\)\s*\{")
-LOCAL_ACTION = re.compile(r"\bvar\s+(\w+)\s*=\s*([^;]*\w+PvE(?:_\d+)?[^;]*);")
+# A local given an action: declared with it (`var sleep = ... SleepPvE;`) or assigned later in a branch
+# (`thunderAction = HighThunderPvE;` after `IBaseAction thunderAction;`). `==`, `!=`, `<=` and `>=` are no assignment.
+LOCAL_ACTION = re.compile(r"\b(\w+)\s*(?<![=!<>])=(?!=)\s*([^;]*\w+PvE(?:_\d+)?[^;]*);")
 
 
 def local_casts(code):
@@ -759,6 +794,8 @@ def analyse(job, actions, job_actions, traits, general_actions, central, central
 
     direct = set(CAST.findall(rotation_code)) | set(CAST.findall(base_outside))
     direct |= set(RETURNED.findall(rotation_code)) | set(RETURNED.findall(base_outside))
+    # A cast through a local of the rotation (BLM's thunderAction) is a cast like the central ones (A1076).
+    direct |= local_casts(rotation_code) | local_casts(base_outside)
     probed = (set(CANUSE.findall(rotation_code)) | set(CANUSE.findall(base_outside))) - direct
     direct |= {a for a in central if a in nodes}
     # A central helper a rotation calls casts for that job only (A943).
@@ -921,7 +958,7 @@ def analyse(job, actions, job_actions, traits, general_actions, central, central
             unchecked.append((ident, needs))
     # Interplay and time (concept 14, "Wechselwirkungen und Zeit").
     rated = rated_ids()
-    locks = central_channel_locks()
+    locks, kept = central_channel_locks()
     # A window read through a Has<X> property of the base rotation (HasHypercharged) is the status it
     # tests.
     prop_status = dict(re.findall(r"public static bool (Has\w+)\s*=>\s*StatusHelper\.PlayerHasStatus\(true,\s*StatusID\.(\w+)\)",
@@ -951,15 +988,7 @@ def analyse(job, actions, job_actions, traits, general_actions, central, central
         for k, v in facts[i]:
             f.setdefault(k, []).append(v)
         if "channel" in f:
-            held = [f"{opt} ({'an' if on else 'aus'}) hält {path}"
-                    + (" nur bei angekündigtem Flächenschaden" if area else "")
-                    for opt, on, path, area in locks.get(i, []) if path != "Bewegung"]
-            moving = [f"{opt} ({'an' if on else 'aus'}; wirkt nur mit PoslockCasting)"
-                      for opt, on, path, _area in locks.get(i, []) if path == "Bewegung"]
-            interplay.append((i, "endet bei jeder weiteren Aktion oder Bewegung (Kanal); "
-                              + ("Aktionssperre: " + ", ".join(held) if held
-                                 else "keine Aktionssperre: RSRs nächste Aktion beendet ihn")
-                              + ("; Bewegungssperre: " + ", ".join(moving) if moving else ""), "jede Aktion"))
+            interplay.append((i, channel_hold(i, locks, kept), "jede Aktion"))
         # Only a defense or a heal that takes the GCD takes it from an attack; a mudra or a dance step
         # that takes it is part of the attack.
         if "gcd" in f and kinds[i] in ("Abwehr", "Heilung"):
@@ -1107,8 +1136,9 @@ def render_markdown(job, result, actions, stamp):
 
     if result["limit_breaks"]:
         w("## Nicht in der Matrix: Limit Breaks\n\n")
-        w("Ohne Eintrag in `ActionId.resx` und ohne Wirktext; RSR castet keine PvE-Limit-Breaks "
-          "(Konzept 05). " + ", ".join(f"`{x}`" for x in result["limit_breaks"]) + "\n\n")
+        w("Ohne Eintrag in `ActionId.resx` und ohne Wirktext; RSR wirkt den Limit Break der vollen Leiste nur ohne "
+          "anderen Spieler in der Gruppe, über die Stufe, die das Spiel nennt, nicht über die Aktion je Job "
+          "(Konzept 03, „Limit Break allein“). " + ", ".join(f"`{x}`" for x in result["limit_breaks"]) + "\n\n")
 
     not_used = [i for i in result["nodes"] if usage[i].startswith(("ungenutzt", "nur "))]
     w("## Nicht direkt genutzt\n\n")
@@ -1152,8 +1182,20 @@ def render_csv(result, actions):
     return buf.getvalue()
 
 
+def mode_of(args):
+    """"write", "check", or None for anything else: an unknown argument writes nothing, because writing replaces
+    every matrix file and its date (a --help once rewrote all of them)."""
+    if not args:
+        return "write"
+    if args == ["--check"]:
+        return "check"
+    return None
+
+
 def self_test():
     import tempfile
+    assert mode_of([]) == "write" and mode_of(["--check"]) == "check", "the two modes are read"
+    assert mode_of(["--help"]) is None and mode_of(["--self-test"]) is None, "an unknown argument writes nothing"
     with tempfile.TemporaryDirectory() as folder:
         part_root = Path(folder)
         (part_root / "Foo.cs").write_text("AddlePvE.CanUse", encoding="utf-8")
@@ -1257,6 +1299,21 @@ def self_test():
                                        ("PldlockCasting", False, "Fähigkeit", True),
                                        ("PosPassageOfArms", False, "Bewegung", False)]:
         return f"channel locks misread: {got}"
+    if ("channel", None) not in interplay_of("Effect ends upon using an action other than Phantom Flurry or moving "
+                                             "(including facing a different direction).") \
+            or ("channel", None) in interplay_of("Effect ends upon use of any action other than Sprint, or upon reuse."):
+        return "a channel that spares its own second press was missed, or an effect that allows moving read as one"
+    kept = kept_channels("\tprivate static readonly (ActionID Action, StatusID Status, bool N, bool K)[] KeptChannels =\n\t[\n"
+                         "\t\t(ActionID.FlamethrowerPvE, StatusID.Flamethrower, true, true),\n"
+                         "\t\t(ActionID.ChelonianGatePvE, StatusID.ChelonianGate, false, true),\n"
+                         "\t\t(ActionID.ImprovisationPvE, StatusID.Improvisation, false, false),\n\t];\n")
+    if kept != {"FlamethrowerPvE": True, "ChelonianGatePvE": False}:
+        return f"the kept channels misread: {kept}"
+    flurry = {"PhantomFlurryPvE": [("BlulockCasting", True, "GCD", False)]}
+    if "keine Aktionssperre" in channel_hold("FlamethrowerPvE", {}, kept) \
+            or "keine Aktionssperre" in channel_hold("PhantomFlurryPvE_23289", flurry, kept) \
+            or "keine Aktionssperre" not in channel_hold("ImprovisationPvE", flurry, kept):
+        return "a kept channel reads as unheld, or one RSR ends as held"
     loops = find_loops(
         {"a": [("needs", "Enhanced Gallows"), ("grants", "Enhanced Gibbet")],
          "b": [("needs", "Enhanced Gibbet"), ("grants", "Enhanced Gallows")],
@@ -1392,6 +1449,20 @@ def self_test():
     ''')
     if local_casts(reused) != {"SleepPvE"}:
         return f"a local name reused in another method lent its action: {sorted(local_casts(reused))}"
+    # A typed local assigned in branches (BLM's thunderAction) casts every action assigned to it; a bool local whose
+    # value only probes an action casts nothing, and neither does a comparison.
+    branches = strip_code('''
+        private bool T(out IAction? act)
+        {
+            IBaseAction thunder;
+            if (aoe) { thunder = HighThunderIiPvE; } else { thunder = ThunderPvE; }
+            bool ready = FirePvE.CanUse(out _);
+            if (x == BlizzardPvE) { }
+            return thunder.CanUse(out act);
+        }
+    ''')
+    if local_casts(branches) != {"HighThunderIiPvE", "ThunderPvE"}:
+        return f"a local assigned in branches was not read as cast, or more was: {sorted(local_casts(branches))}"
     return None
 
 
@@ -1432,6 +1503,10 @@ def generate():
 
 
 def main():
+    mode = mode_of(sys.argv[1:])
+    if mode is None:
+        print(__doc__.split("Usage:")[1].rstrip())
+        return 2
     failure = self_test()
     if failure:
         print(f"self-test failed: {failure}")
@@ -1439,7 +1514,7 @@ def main():
     print("self-test ok: combo, button change, shared recast, status need and grant, cost are read; "
           "comments and strings are not code; rule edges and base settings are read.")
     files = generate()
-    if "--check" in sys.argv:
+    if mode == "check":
         stale = [name for name, content in files.items()
                  if not (OUTPUT / name).exists()
                  or re.sub(r"\d{4}-\d{2}-\d{2}", "", (OUTPUT / name).read_text(encoding="utf-8"))

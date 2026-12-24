@@ -21,6 +21,17 @@ namespace RotationSolver.Engine.Helpers;
 public static partial class ObjectHelper
 {
 	/// <summary>
+	/// Whether an enemy attacks you, your party or what you command - not one another player fights beside you in the open
+	/// world.
+	/// </summary>
+	internal static bool FightsYourSide(this IBattleChara hostile)
+	{
+		var player = Player.Object;
+		return player != null && Svc.Objects.SearchById(hostile.TargetObjectId) is IBattleChara target
+			&& (target.GameObjectId == player.GameObjectId || target.OwnerId == player.GameObjectId || target.IsParty());
+	}
+
+	/// <summary>
 	/// Hitbox-to-hitbox distance of two figures on the ground plane, as the game measures action range: tank protection
 	/// (who stands in reach of an attacker) and the Beastmaster's enmity rules in the Crucible (concept 21, K9).
 	/// </summary>
@@ -78,6 +89,36 @@ public static partial class ObjectHelper
 	}
 
 	/// <summary>
+	/// Whether a figure stands at the address of <paramref name="obj"/> in any slot of the object table (concept 03, "Dritte
+	/// Invariante"). For a figure that may come from the game's target instead of the table: Dalamud hands that out as a
+	/// wrapper of its own, which <see cref="IsCurrent(IGameObject?)"/> knows no slot for. Reads nothing of the figure.
+	/// </summary>
+	internal static bool StandsInTable(this IGameObject obj)
+	{
+		if (obj.IsCurrent())
+		{
+			return true;
+		}
+
+		var address = obj.Address;
+		if (address == nint.Zero)
+		{
+			return false;
+		}
+
+		var objects = Svc.Objects;
+		for (var i = 0; i < objects.Length; i++)
+		{
+			if (objects.GetObjectAddress(i) == address)
+			{
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	/// <summary>
 	/// A832: <see cref="IsCurrent(IGameObject?)"/>, and the figure in the slot is still the one of <paramref name="id"/>, read
 	/// when it was held - a figure that takes over a freed slot of the fixed block gets the same address. The id is asked
 	/// only once the address passed, so the virtual table is valid. An id of 0 (not read) checks the address alone.
@@ -89,12 +130,13 @@ public static partial class ObjectHelper
 
 	/// <summary>
 	/// Concept 03, "Gegner, die keine Fläche treffen darf" (A572, A588): an enemy no attack may hit, not even an area one -
-	/// spikes that damage attackers, a stop marker while "Never attack targets with stop markers" is on, a guarded zu egg,
-	/// an enemy a kill rule holds where its fall would harm, a sleeping enemy in a deep dungeon (concept 23, A834).
+	/// a stop marker while "Never attack targets with stop markers" is on, a guarded zu egg, an enemy a kill rule holds where
+	/// its fall would harm, a sleeping enemy in a deep dungeon (concept 23, A834). Spikes depend on the action's kind and are
+	/// asked per action (<see cref="CountersAttacks"/>, A1335).
 	/// </summary>
 	internal static bool MustNotBeHit(this IBattleChara battleChara, ICollection<long> stopTargets)
 	{
-		return battleChara.HasSpikes() || battleChara.IsGuardedZuEgg() || KillOrder.MustNotBeHit(battleChara)
+		return battleChara.IsGuardedZuEgg() || KillOrder.MustNotBeHit(battleChara)
 			|| DeepDungeonCrowd.IsHeldAsleep(battleChara)
 			|| (Service.Config.FilterStopMark2 && stopTargets.Contains((long)battleChara.GameObjectId));
 	}
@@ -106,11 +148,12 @@ public static partial class ObjectHelper
 	/// </summary>
 	internal static bool HasSpikes(this IBattleChara battleChara)
 	{
-		return SpikeOf(battleChara).HasValue;
+		// In PvP he stays in the list, and each action weighs the counter (concept 25, "PvP: Einschränkungen", A1491).
+		return !DataCenter.IsPvP && SpikeOf(battleChara).HasValue;
 	}
 
 	// A734: the sides Directional Parry guards, in the low bits of its param (BossModReborn's Components/DirectionalParry;
-	// front = 1 seen in a run). Which of 4 and 8 is left is open there; both mean the flanks here.
+	// front = 1 and all but the front = 14 seen in runs; that 4 is the left flank rests on that tool alone).
 	[Flags]
 	private enum ParrySide : byte
 	{
@@ -125,12 +168,12 @@ public static partial class ObjectHelper
 
 	/// <summary>
 	/// Concept 03, "Gegner, die deine Seite pariert" (A734): whether this enemy's Directional Parry guards the quarter around
-	/// its facing the player stands in - front, back or a flank, split at the diagonals. Not while it targets the player: it
-	/// turns to him, and every side he steps to is its front.
+	/// its facing the player stands in - front, back or a flank, split at the diagonals (measured: 375 of 393 hits). Whom it
+	/// targets does not matter: facing the player with its front guarded, it nullifies his every hit (A1422).
 	/// </summary>
 	internal static bool ParriesPlayerSide(this IBattleChara enemy)
 	{
-		if (Player.Object is not { } player || enemy.TargetObjectId == player.GameObjectId)
+		if (Player.Object is not { } player)
 		{
 			return false;
 		}
@@ -148,10 +191,10 @@ public static partial class ObjectHelper
 			facing.Y = 0;
 			toPlayer.Y = 0;
 			var along = Vector3.Dot(facing, toPlayer);
-			var across = Vector3.Cross(facing, toPlayer).Length();
-			var side = MathF.Abs(along) >= across
+			var toLeft = (toPlayer.X * facing.Z) - (toPlayer.Z * facing.X);
+			var side = MathF.Abs(along) >= MathF.Abs(toLeft)
 				? along >= 0f ? ParrySide.Front : ParrySide.Back
-				: ParrySide.Left | ParrySide.Right;
+				: toLeft > 0f ? ParrySide.Left : ParrySide.Right;
 			return (guarded & side) != ParrySide.None;
 		}
 
@@ -165,6 +208,31 @@ public static partial class ObjectHelper
 	internal static bool DiesToNextHit(this IBattleChara battleChara)
 	{
 		return StatusHelper.Carries(battleChara, static id => StatusHelper.DiesToAnyHit(id));
+	}
+
+	/// <summary>
+	/// A1335: whether this enemy carries a status that turns any kind of attack back on its attacker, while the spikes setting
+	/// is on; each action asks whether its own kind is among them (<see cref="Actions.ActionTargetInfo"/>).
+	/// </summary>
+	internal static bool CountersAttacks(this IBattleChara battleChara)
+	{
+		return Service.Config.AvoidSpikedEnemies
+			&& StatusHelper.Carries(battleChara, static id => StatusHelper.CounteredAttacks(id) != AttackKinds.None);
+	}
+
+	/// <summary>How many enemies have <paramref name="battleChara"/> as their target, itself left out.</summary>
+	internal static int EnemiesOn(this IBattleChara battleChara)
+	{
+		var count = 0;
+		foreach (var enemy in DataCenter.AllHostileTargets)
+		{
+			if (enemy.TargetObjectId == battleChara.GameObjectId && enemy.GameObjectId != battleChara.GameObjectId)
+			{
+				count++;
+			}
+		}
+
+		return count;
 	}
 
 	/// <summary>The status by which <see cref="HasSpikes"/> leaves this enemy alone, or null.</summary>
@@ -188,19 +256,18 @@ public static partial class ObjectHelper
 	}
 
 	// The class job's rows (xivapi, 05.11.2026): ClassJobCategory 30 the disciples of war, the beastmaster among them; 31
-	// the disciples of magic; Role 3 the ranged, 4 the healers (concept 03, "Gegner mit Stacheln", A588).
+	// the disciples of magic; Role 3 the ranged, the casters among them (concept 03, "Gegner mit Stacheln", A588).
 	private const uint DisciplesOfWar = 30;
 
 	private const uint DisciplesOfMagic = 31;
 
 	private const byte RangedRole = 3;
 
-	private const byte HealerRole = 4;
-
 	/// <summary>
-	/// The kinds of attack the player's job makes: physical for a disciple of war, magic for a disciple of magic, from range
-	/// for the ranged and healer roles; every kind for the blue mage, whose spells are of either, and when the sheet cannot
-	/// be read.
+	/// The kinds of attack the player's job makes: physical for a disciple of war - from range too in the ranged role - and
+	/// magic for a disciple of magic; every kind for the blue mage, whose spells are of either, and when the sheet cannot be
+	/// read. A caster's and healer's spell is no "ranged attack": Leviathan's head (Veil of the Whorl) is what they attack
+	/// (A1335).
 	/// </summary>
 	internal static AttackKinds PlayerAttackKinds
 	{
@@ -219,14 +286,10 @@ public static partial class ObjectHelper
 			{
 				var kinds = row.ClassJobCategory.RowId switch
 				{
-					DisciplesOfWar => AttackKinds.Physical,
+					DisciplesOfWar => PhysicalKindsOf(row.Role),
 					DisciplesOfMagic => AttackKinds.Magic,
 					_ => AttackKinds.None,
 				};
-				if (row.Role is RangedRole or HealerRole)
-				{
-					kinds |= AttackKinds.Ranged;
-				}
 
 				if (kinds != AttackKinds.None)
 				{
@@ -236,6 +299,21 @@ public static partial class ObjectHelper
 
 			return _attackKinds;
 		}
+	}
+
+	/// <summary>The kinds of a physical attack by the player's job: from range too in the ranged role.</summary>
+	internal static AttackKinds PlayerPhysicalKinds
+	{
+		get
+		{
+			var sheet = Svc.Data.GetExcelSheet<ClassJob>();
+			return PhysicalKindsOf(sheet != null && sheet.TryGetRow(Player.Object?.ClassJob.RowId ?? 0, out var row) ? row.Role : RangedRole);
+		}
+	}
+
+	private static AttackKinds PhysicalKindsOf(byte role)
+	{
+		return role == RangedRole ? AttackKinds.Physical | AttackKinds.Ranged : AttackKinds.Physical;
 	}
 
 	/// <summary>
@@ -344,15 +422,18 @@ public static partial class ObjectHelper
 
 		foreach ((var time, var hpRatiosDict) in DataCenter.RecordedHP)
 		{
-			if (hpRatiosDict != null && hpRatiosDict.TryGetValue(objId, out var ratio) && ratio != 1f)
+			if (hpRatiosDict != null && hpRatiosDict.TryGetValue(objId, out var ratio))
 			{
 				// The fall is measured from the last time the member stood this high: a sample at or above the start moves
 				// it on. Kept at the first one, a hard first hit of a pull left every later level above it, and no fall
-				// was seen for the four minutes that sample stayed in the history (A356).
+				// was seen for the four minutes that sample stayed in the history (A356). Full health counts like any other
+				// level, and the mean takes only samples since the start: otherwise a member who stood full for a minute and
+				// then dropped was measured from an old level just below full, over all that time (A1543).
 				if (startTime == DateTime.MinValue || ratio >= initialHpRatio)
 				{
 					startTime = time;
 					initialHpRatio = ratio;
+					wCount = 0;
 				}
 
 				if (wCount < movingAverageWindow)
@@ -415,12 +496,13 @@ public static partial class ObjectHelper
 	/// Why it matters for the thing being built rather than for the statistic: a forecast that runs
 	/// optimistic is worse than none, because the rule hanging on it would step in too late. With
 	/// the bias measured, the same forecast divided by it is the corrected one, and the correction
-	/// costs no configured value - it comes out of the observation. That is the adaptation the user
-	/// asks for in the other concepts as well: assume, watch, correct.
+	/// costs no configured value - it comes out of the observation. That is the adaptation the
+	/// other concepts use as well: assume, watch, correct.
 	///
 	/// Only falls are compared. A rising ratio means healing reached the target, which says nothing
 	/// about how well the fall was predicted, so those samples are skipped rather than folded in as
-	/// a negative. The value is smoothed across samples so that one spike does not move it.
+	/// a negative. The value moves a quarter of the way to each sample and is bounded to 0.25-4; one large hit sets it to
+	/// the upper bound at once (see <see cref="ScoreTtkForecast"/>).
 	/// </remarks>
 	internal static float GetTtkBias(this IBattleChara battleChara)
 	{
@@ -573,7 +655,8 @@ public static partial class ObjectHelper
 	/// <summary>
 	/// Whether healing is being withheld from <paramref name="battleChara"/> so that the death its
 	/// own ability is waiting for can happen - the user's <c>WithholdHealingForLivingDead</c>
-	/// setting together with <see cref="StatusHelper.InDeathTriggerWindow"/>.
+	/// setting together with <see cref="StatusHelper.InDeathTriggerWindow"/>, and only where the healing he needs after it
+	/// is secured (<see cref="StatusHelper.WalkingDeadIsSecured"/>, A1324).
 	/// <para>
 	/// The pairing lives here rather than in <see cref="StatusHelper"/>, which deliberately reads no
 	/// configuration, and it lives in one place rather than at each decision because the hold has to
@@ -587,7 +670,8 @@ public static partial class ObjectHelper
 		return battleChara != null
 			&& Service.Config != null
 			&& Service.Config.WithholdHealingForLivingDead
-			&& battleChara.InDeathTriggerWindow();
+			&& battleChara.InDeathTriggerWindow()
+			&& StatusHelper.WalkingDeadIsSecured(battleChara);
 	}
 
 	/// <inheritdoc cref="IsHeldForDeathTrigger(IBattleChara)"/>
@@ -595,14 +679,16 @@ public static partial class ObjectHelper
 	{
 		return Service.Config != null
 			&& Service.Config.WithholdHealingForLivingDead
-			&& StatusHelper.PlayerInDeathTriggerWindow();
+			&& StatusHelper.PlayerInDeathTriggerWindow()
+			&& Player.Object is { } player
+			&& StatusHelper.WalkingDeadIsSecured(player);
 	}
 
 	/// <summary>
 	/// Whether this member counts as unprotected for the heal decision - its threshold, the heal target
 	/// order, the critical class and the heal-first reading of an announced hit. That is
-	/// <see cref="StatusHelper.CanBeHealed"/>, except that with <c>WithholdHealingForLivingDead</c> off
-	/// Living Dead does not count as protection.
+	/// <see cref="StatusHelper.CanBeHealed"/>, except that with <c>WithholdHealingForLivingDead</c> off, or with it on
+	/// where the healing for Walking Dead is not secured, Living Dead does not count as protection.
 	/// <para>
 	/// Living Dead does not spare its bearer the fall to zero, it turns it into Walking Dead, after which
 	/// healing worth his whole maximum HP has to go in within ten seconds or he is KO'd (ActionId.resx,
@@ -614,9 +700,8 @@ public static partial class ObjectHelper
 	/// as CanBeHealed.
 	/// </para>
 	/// <para>
-	/// The readers that ask whether a hit can kill him now keep CanBeHealed: the co-tank provoke, which
-	/// does not pull the enemy off a tank under Living Dead (451d9e90), and the own tankbuster cooldowns.
-	/// The setting speaks of healing.
+	/// The readers that ask whether a hit can kill him now keep CanBeHealed: the own tankbuster cooldowns. Taking the
+	/// enemy from a co-tank in danger reads it as healing does, except under a tankbuster aimed at him (A1364).
 	/// </para>
 	/// </summary>
 	/// <remarks>
@@ -625,7 +710,7 @@ public static partial class ObjectHelper
 	/// </remarks>
 	public static bool IsUnprotectedForHealing(this IBattleChara battleChara)
 	{
-		return (Service.Config != null && !Service.Config.WithholdHealingForLivingDead
+		return (LivingDeadIsNoProtection(battleChara)
 				&& !battleChara.HasStatus(false, StatusHelper.NoNeedHealingStatusBesidesDeathTrigger))
 			|| battleChara.CanBeHealed();
 	}
@@ -647,7 +732,8 @@ public static partial class ObjectHelper
 	{
 		threshold = 0f;
 		if ((DataCenter.IsInWindurst && StatusHelper.HasStatus(battleChara, false, StatusID.HpRecoveryDown))
-			|| battleChara.HasStatus(false, StatusHelper.HealingIneffectiveStatus)
+			|| battleChara.HealingDoesNothing()
+			|| battleChara.IsLostToReportedHit()
 			|| battleChara.IsHeldForDeathTrigger())
 		{
 			return false;
@@ -657,6 +743,13 @@ public static partial class ObjectHelper
 		return true;
 	}
 
+	// Living Dead spares its bearer nothing while no healing is held back for it: the setting is off, or the healing Walking
+	// Dead asks for is not secured.
+	private static bool LivingDeadIsNoProtection(IBattleChara battleChara)
+		=> Service.Config != null
+			&& (!Service.Config.WithholdHealingForLivingDead
+				|| (battleChara.HasStatus(false, StatusHelper.DeathTriggeredStatus) && !StatusHelper.WalkingDeadIsSecured(battleChara)));
+
 	/// <inheritdoc cref="IsUnprotectedForHealing(IBattleChara)"/>
 	public static bool PlayerIsUnprotectedForHealing()
 	{
@@ -665,7 +758,7 @@ public static partial class ObjectHelper
 			return false;
 		}
 
-		return (Service.Config != null && !Service.Config.WithholdHealingForLivingDead
+		return (LivingDeadIsNoProtection(Player.Object)
 				&& !StatusHelper.PlayerHasStatus(false, StatusHelper.NoNeedHealingStatusBesidesDeathTrigger))
 			|| StatusHelper.PlayerCanBeHealed();
 	}
@@ -706,7 +799,8 @@ public static partial class ObjectHelper
 	/// Two readings, both of the co-tank the enemy attacks:
 	/// <list type="bullet">
 	/// <item>At the HP the user set for a tank in danger, unless he rides an invulnerability (Superbolide leaves him
-	/// at 1 HP on purpose), and not while the player himself is in danger after a tankbuster: the enemy comes back
+	/// at 1 HP on purpose; Living Dead counts as one only where healing is held back for it, or while a tankbuster is aimed
+	/// at him), and not while the player himself is in danger after a tankbuster: the enemy comes back
 	/// only once his debuff and his critical state are over.</item>
 	/// <item>What <see cref="TankSwapWatch"/> names to be taken: he shirked to the player, or BossModReborn announces
 	/// the next tankbuster and he would take it vulnerable or not survive it - before its target is fixed.</item>
@@ -730,7 +824,7 @@ public static partial class ObjectHelper
 			&& !IsOutsider(holder)
 			&& !holder.IsDead
 			&& holder.GameObjectId != Player.Object?.GameObjectId
-			&& holder.CanBeHealed()
+			&& (holder.CanBeHealed() || (holder.IsUnprotectedForHealing() && !DataCenter.IsTankbusterAimedAt(holder)))
 			&& holder.GetEffectiveHpPercent() <= Service.Config.HealthForDyingTanks * 100f
 			&& !TankSwapWatch.PlayerInDanger;
 	}
@@ -754,5 +848,52 @@ public static partial class ObjectHelper
 
 		return holder.OwnerId is not 0 and not 0xE0000000
 			&& Svc.Objects.SearchById(holder.OwnerId) is IPlayerCharacter owner && !owner.IsParty();
+	}
+
+	private static readonly HashSet<uint> _tracedNpcJobs = [];
+	private static uint _tracedNpcJobsIn;
+
+	/// <summary>
+	/// The job of a character: the one the character carries, and for a party NPC that carries none the one the client's
+	/// party list names. Without it a Duty Support tank would count as no tank, and every announced tankbuster would open
+	/// the damage dealers' own defence (concept 13, "Tankbuster und die Einzelabwehr der Schadensausteiler", A1380).
+	/// </summary>
+	internal static unsafe byte JobInParty(this IBattleChara battleChara)
+	{
+		var own = (byte)battleChara.ClassJob.RowId;
+		if (own != 0 || battleChara.GetBattleNPCSubKind() != BattleNpcSubKind.NpcPartyMember)
+		{
+			return own;
+		}
+
+		var list = FFXIVClientStructs.FFXIV.Client.UI.Info.InfoProxyPartyMember.Instance();
+		if (list == null || list->CharData == null)
+		{
+			return own;
+		}
+
+		// The list keeps an NPC under its entity id where a player stands with his content id.
+		foreach (ref readonly var entry in list->CharDataSpan)
+		{
+			if (entry.ContentId != battleChara.EntityId || entry.Job == 0)
+			{
+				continue;
+			}
+
+			if (_tracedNpcJobsIn != DataCenter.TerritoryID)
+			{
+				_tracedNpcJobs.Clear();
+				_tracedNpcJobsIn = DataCenter.TerritoryID;
+			}
+
+			if (_tracedNpcJobs.Add(battleChara.EntityId))
+			{
+				DefenseTrace.Line($"party NPC {battleChara.Name.TextValue}: role read from the party list, job {entry.Job}");
+			}
+
+			return entry.Job;
+		}
+
+		return own;
 	}
 }

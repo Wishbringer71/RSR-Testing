@@ -11,9 +11,8 @@ reading that is too high.
 
 Readings carry the game's damage roll: every hit taken is multiplied by rand[95,105] before mitigation (Allagan
 Studies, "How to be a Math Wizard", Shadowbringers edition, damage taken; a community source, not stated for Dawntrail).
-A barrier does not lower a reading: the game's figure carries the part a barrier absorbs (measured in ACT logs:
-four hits swallowed whole by a barrier carry their full figure while the member's HP stayed and the barrier fell by it;
-concept 13, A449). A reading the code can tell apart that shows too little is one taken out of level sync - above the
+A barrier does not lower a reading: the game reports only what got through it, and the plugin adds the part it absorbed
+once the hit is applied (concept 13, "Der geschluckte Teil eines Treffers", A1281). A reading the code can tell apart that shows too little is one taken out of level sync - above the
 content's level, or without its item-level limit. ASSUMPTIONS, not from a source, and named where used: the share of
 landings read out of sync and how much smaller they come out; the distribution of how many members share a stack.
 

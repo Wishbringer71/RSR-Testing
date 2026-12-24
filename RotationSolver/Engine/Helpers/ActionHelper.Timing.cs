@@ -10,8 +10,9 @@ internal static partial class ActionHelper
 
 	/// <summary>
 	/// The window before the GCD in which no ability starts, so that its animation lock does not run into the GCD: the
-	/// lock the server last gave plus the rest the player's actions keep after it, as measured in this zone (concept 03,
-	/// "Weben, Animationssperre und Latenz", A753); upstream's fixed window before the first measurement.
+	/// lock the server gives most actions plus the rest the player's actions keep after it, as measured in this zone or, at
+	/// its start, the one before (concept 03, "Weben, Animationssperre und Latenz", A753, A1463); upstream's fixed window
+	/// before the first measurement since the start.
 	/// </summary>
 	internal static float AbilityClipWindow => AbilityWindowFor(0);
 

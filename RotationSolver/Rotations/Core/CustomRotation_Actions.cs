@@ -9,10 +9,18 @@ public partial class CustomRotation
 
 		// An area around the player that deals damage to the enemies there is an attack, even where it heals as well
 		// (Assize, Macrocosmos): the AoE settings and the enemies no area may hit apply to it (concept 03, A826).
-		if (action.Setting.IsFriendly && !a.CanTargetAlly && !a.CanTargetParty && ActionTooltip.DamagesEnemiesAround(action.ID))
+		// In PvP the same holds for a weaponskill's "Delivers an attack" (concept 25, A1429): friendly, it went at enemies under
+		// Guard and with nobody it could hurt.
+		if (action.Setting.IsFriendly && !a.CanTargetAlly && !a.CanTargetParty
+			&& (ActionTooltip.DamagesEnemiesAround(action.ID) || (a.IsPvP && (ActionTooltip.DeliversAttackAround(action.ID)
+				|| ActionTooltip.StrikesEnemiesWithoutTarget(action.ID)))))
 		{
 			action.Setting.IsFriendly = false;
 		}
+
+		// The Dancer's finishes stay friendly - they end the dance and give their buff without an enemy -, but spare what an
+		// area attack spares (concept 03, A1428).
+		action.Setting.SparesLikeAnAttack = action.Setting.IsFriendly && ActionTooltip.DeliversAttackAround(action.ID);
 	}
 
 	#region Role Actions
@@ -51,7 +59,7 @@ public partial class CustomRotation
 
 	static partial void ModifySecondWindPvE(ref ActionSetting setting)
 	{
-		setting.ActionCheck = () => ((Player?.GetForecastHealthRatio(true) < Service.Config.HealthSingleAbility) || StatusHelper.PlayerHasStatus(false, StatusHelper.DoomHealStatus)) && InCombat;
+		setting.ActionCheck = () => ((Player?.GetForecastHealthRatio(true) < Service.Config.HealthSingleAbility) || StatusHelper.PlayerDoomNeedHealing()) && InCombat;
 	}
 
 	static partial void ModifyRampartPvE(ref ActionSetting setting)
@@ -81,8 +89,10 @@ public partial class CustomRotation
 	{
 		setting.CanTarget = o =>
 		{
-			// Only a cast that threatens someone (concept 03, A612): a stun on an idle enemy only pulls it.
-			return o is IBattleChara b && !b.IsBossFromIcon() && !IsMoving && b.CastActionId != 0 && (!b.IsCastInterruptible || ActionID.InterjectPvE.IsCoolingDown())
+			// Only a cast that threatens someone (concept 03, A612): a stun on an idle enemy only pulls it. Every such cast
+			// Interject does not take - outside the interrupt's limits, with "Interrupt enemy casts" off, before Interject
+			// is learned or while it recharges (concept 08, "Entscheidung").
+			return o is IBattleChara b && !b.IsBossFromIcon() && !IsMoving && b.CastActionId != 0 && !DataCenter.InterjectTakes(b)
 				&& b.CastThreatensParty();
 		};
 	}
@@ -184,8 +194,10 @@ public partial class CustomRotation
 	static partial void ModifyBraveryPvP(ref ActionSetting setting)
 	{
 		setting.StatusNeed = [StatusID.PvPRoleActionBravery];
-		setting.StatusProvide = [StatusID.Bravery];
-		setting.TargetType = TargetType.Self;
+		// Whom it goes on: ActionTargetInfo.KeepBraveryTarget (concept 25, "PvP: Wechselwirkungen und Synergien", A1494).
+		setting.TargetStatusProvide = [StatusID.Bravery];
+		setting.StatusFromSelf = false;
+		setting.IsFriendly = true;
 	}
 
 	static partial void ModifyEagleEyeShotPvP(ref ActionSetting setting)
@@ -230,11 +242,13 @@ public partial class CustomRotation
 	static partial void ModifyRampartPvP(ref ActionSetting setting)
 	{
 		setting.StatusNeed = [StatusID.PvPRoleActionRampart];
+		setting.ActionCheck = RampartPvPPays;
 	}
 
 	static partial void ModifyFullSwingPvP(ref ActionSetting setting)
 	{
 		setting.StatusNeed = [StatusID.PvPRoleActionFullSwing];
+		setting.CanTarget = FullSwingHelps;
 		setting.IgnoreGuard = true;
 	}
 
@@ -247,6 +261,7 @@ public partial class CustomRotation
 	static partial void ModifyStoneskinIiPvP(ref ActionSetting setting)
 	{
 		setting.StatusNeed = [StatusID.PvPRoleActionStoneskinIi];
+		setting.ActionCheck = StoneskinPvPPays;
 		setting.CreateConfig = () => new ActionConfig()
 		{
 			AoeCount = 1,
@@ -271,6 +286,7 @@ public partial class CustomRotation
 	static partial void ModifySwiftPvP(ref ActionSetting setting)
 	{
 		setting.StatusNeed = [StatusID.PvPRoleActionSwift];
+		setting.ActionCheck = SwiftHelps;
 	}
 
 	static partial void ModifySmitePvP(ref ActionSetting setting)

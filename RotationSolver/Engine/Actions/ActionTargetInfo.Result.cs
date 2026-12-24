@@ -32,14 +32,16 @@ public partial struct ActionTargetInfo
 		var specialType = action.Setting.SpecialType;
 		if (specialType == SpecialActionType.ObjectBasedMovement)
 		{
-			if (ShouldCheckMoveSafety() && action.Setting.ObjectBasedMovementObjectOID != 0)
+			// The place comes from the object, whether or not the landing is checked: an area action placed by the general
+			// path would name another one (A1349).
+			if (action.Setting.ObjectBasedMovementObjectOID != 0)
 			{
 				if (!ObjectHelper.TryGetOwnedObjectPosition(action.Setting.ObjectBasedMovementObjectOID, out var position))
 				{
 					return null;
 				}
 
-				if (!CheckMovementSafety(position))
+				if (ShouldCheckMoveSafety() && !CheckMovementSafety(position))
 				{
 					return null;
 				}
@@ -56,6 +58,11 @@ public partial struct ActionTargetInfo
 			}
 		}
 
+		if (SelfStillCarriesGrant(targetOverride, skipStatusProvideCheck))
+		{
+			return null;
+		}
+
 		if (Range == 0 && EffectRange == 0)
 		{
 			return new TargetResult(Player.Object, [], Player.Object.Position);
@@ -65,12 +72,12 @@ public partial struct ActionTargetInfo
 
 		if (Range == 0 && EffectRange > 0 && !IsSingleTarget && !IsTargetArea && !action.Setting.IsFriendly)
 		{
-			if (Service.Config.AoEType == AoEType.Off)
+			if (BarredByAoEOff)
 			{
 				return null;
 			}
 
-			var required = skipAoeCheck ? 0 : action.Config.AoeCount;
+			var required = skipAoeCheck ? 0 : AreaCount.Of(action);
 
 			if (required > 1 && (Service.Config.AoEType == AoEType.Cleave || (DataCenter.IsInM9S && Service.Config.M9SCleaveOnly)))
 			{
@@ -135,7 +142,7 @@ public partial struct ActionTargetInfo
 			// a corpse reads 0 health, so it would count towards AoeCount and pass the heal ratio on
 			// its own, and the cast would go to whoever stands next to it.
 			var inRadius = GetCanAffects(skipStatusProvideCheck, skipTargetStatusNeedCheck, type, targetOverride);
-			inRadius.RemoveAll(member => member.IsDead || member.HasStatus(false, StatusHelper.HealingIneffectiveStatus));
+			inRadius.RemoveAll(member => member.IsDead || member.HealingDoesNothing());
 			var required = skipAoeCheck ? 1 : Math.Max(1, (int)action.Config.AoeCount);
 			if (inRadius.Count < required)
 			{
@@ -146,7 +153,7 @@ public partial struct ActionTargetInfo
 			var anyInNeed = false;
 			foreach (var member in inRadius)
 			{
-				if (member.IsHeldForDeathTrigger() || member.WalkingDeadCarriedBySelfHeal(out _))
+				if (member.IsHeldForDeathTrigger() || member.IsLostToReportedHit() || member.WalkingDeadCarriedBySelfHeal(out _))
 				{
 					continue;
 				}
@@ -170,12 +177,13 @@ public partial struct ActionTargetInfo
 		IEnumerable<IBattleChara> canTargets = GetCanTargets(skipStatusProvideCheck, skipTargetStatusNeedCheck, type, targetOverride, targetFilter);
 		var canAffects = GetCanAffects(skipStatusProvideCheck, skipTargetStatusNeedCheck, type, targetOverride);
 
-		// Concept 18, "Welches Ziel ein Sprung nimmt" (A961): a leap onto the target picks among those within "Only use
+		// Concept 03, "Abstand für Sprungangriffe" (A961): a leap onto the target picks among those within "Only use
 		// damaging gap closers within this distance" whenever one stands there, before the choice by targets hit. The
 		// targeting order alone took the dummy with the most HP, 6.7 or 14.8 yalms off, the rotation's check refused the
 		// leap there, and Stardiver missed 9 of 11 windows while the Dragoon stood in his own dummy's hitbox. With none
 		// within, all stay: a rotation's switch for leaps at any range and its own check after CanUse keep their say.
-		if (action.Setting.SpecialType == SpecialActionType.HostileMovingAttack)
+		// Not a leap that holds its own distance (A1340).
+		if (action.Setting.SpecialType == SpecialActionType.HostileMovingAttack && !action.Setting.HasOwnLeapBound)
 		{
 			canTargets = WithinGapCloserBound(canTargets, (ActionID)action.ID);
 		}
@@ -190,12 +198,18 @@ public partial struct ActionTargetInfo
 			_ = healCandidates.RemoveAll(member => member.WalkingDeadCarriedBySelfHeal(out _));
 		}
 
+		// A heal with a cast lands after the hit already reported and is broken off by the target's death (concept 07, A1276).
+		if (type == TargetType.Heal && canTargets is List<IBattleChara> livingPast && action.Info.CastTime > 0f)
+		{
+			_ = livingPast.RemoveAll(static member => member.FallsToReportedHit());
+		}
+
 		if (canTargets == null || canAffects == null)
 		{
 			return null;
 		}
 
-		if (!action.Setting.IsFriendly && Service.Config.AoEType == AoEType.Off && !IsSingleTarget)
+		if (BarredByAoEOff && !IsSingleTarget)
 		{
 			return null;
 		}
@@ -217,11 +231,12 @@ public partial struct ActionTargetInfo
 			return FindTargetArea(canTargets, canAffects, Range, Player.Object, targetOverride, skipAoeCheck);
 		}
 
-		List<IBattleChara> targetsList = [.. GetMostCanTargetObjects(canTargets, canAffects, skipAoeCheck ? 0 : action.Config.AoeCount)];
+		canTargets = ForMoveCommand(canTargets, type, targetOverride, out var named);
+		List<IBattleChara> targetsList = [.. GetMostCanTargetObjects(canTargets, canAffects, skipAoeCheck ? 0 : AreaCount.Of(action))];
 
 		var commandTargeting = commandTarget?.TargetingType;
 		var dotOrder = DotSpreadOrder(skipStatusProvideCheck, targetOverride, commandTargeting);
-		var target = FindTargetByType(targetsList, type, HealRatio, action.Setting.SpecialType, targetOverride, action.Setting.IsFriendly, InstantHeal, commandTargeting, dotOrder);
+		var target = named ?? FindTargetByType(targetsList, type, HealRatio, action.Setting.SpecialType, targetOverride, action.Setting.IsFriendly, InstantHeal, commandTargeting, dotOrder);
 		if (target == null)
 		{
 			return null;
@@ -234,7 +249,8 @@ public partial struct ActionTargetInfo
 			return null;
 		}
 
-		if (ShouldCheckMoveSafety() && !CheckMovementSafety(target.Position, target))
+		if (ShouldCheckMoveSafety() && !CheckMovementSafety(target.Position, target)
+			&& (target = NextSafeMoveTarget(targetsList, target, type, targetOverride)) == null)
 		{
 			return null;
 		}
@@ -297,7 +313,7 @@ public partial struct ActionTargetInfo
 				}
 				else
 				{
-					if (!Service.Config.UseGroundBeneficialAbilityWhenMoving && DataCenter.IsMoving)
+					if (!Service.Config.UseGroundBeneficialAbilityWhenMoving && DataCenter.IsMoving && !IBaseAction.PlacesWhileMoving)
 					{
 						return null;
 					}
@@ -309,7 +325,7 @@ public partial struct ActionTargetInfo
 			}
 			else
 			{
-				return FindTargetAreaHostile(canTargets, canAffects, skipAoeCheck ? 0 : action.Config.AoeCount, targetOverride);
+				return FindTargetAreaHostile(canTargets, canAffects, skipAoeCheck ? 0 : AreaCount.Of(action), targetOverride);
 			}
 		}
 	}
@@ -332,7 +348,14 @@ public partial struct ActionTargetInfo
 		}
 
 		List<IBattleChara> tiedAnchors = [.. GetMostCanTargetObjects(canTargets, canAffects, aoeCount)];
-		_ = tiedAnchors.RemoveAll(static t => !ObjectHelper.TrySnapToGround(t.Position, out _, below: HostileGroundDepth));
+		for (var i = tiedAnchors.Count - 1; i >= 0; i--)
+		{
+			if (!TryPlaceOnHostile(tiedAnchors[i], out _))
+			{
+				tiedAnchors.RemoveAt(i);
+			}
+		}
+
 		if (tiedAnchors.Count == 0)
 		{
 			return null;
@@ -344,10 +367,15 @@ public partial struct ActionTargetInfo
 		var target = FindTargetByType(tiedAnchors, action.Setting.TargetType, action.Config.AutoHealRatio,
 			action.Setting.SpecialType, targetOverride, false) ?? tiedAnchors[0];
 
+		if (!TryPlaceOnHostile(target, out var place))
+		{
+			return null;
+		}
+
 		List<IBattleChara> affectedTargets = [];
 		foreach (var t in canAffects)
 		{
-			if (Vector3.Distance(target.Position, t.Position) - t.HitboxRadius <= EffectRange)
+			if (FlatDistance(place, t.Position) - t.HitboxRadius <= EffectRange)
 			{
 				affectedTargets.Add(t);
 			}
@@ -358,8 +386,7 @@ public partial struct ActionTargetInfo
 		{
 			affectedTargetsArray[i] = affectedTargets[i];
 		}
-		_ = ObjectHelper.TrySnapToGround(target.Position, out var targetGround, below: HostileGroundDepth);
-		return new TargetResult(target, affectedTargetsArray, targetGround);
+		return new TargetResult(target, affectedTargetsArray, place);
 	}
 
 	private readonly TargetResult? FindTargetAreaMove(float range, TargetType targetOverride)
@@ -369,7 +396,8 @@ public partial struct ActionTargetInfo
 			return null;
 		}
 
-		if (Service.Config.MoveAreaActionFarthest)
+		TargetResult? atCandidate = null;
+		if (Service.Config.MoveAreaActionFarthest || (atCandidate = AreaMoveAtCandidate(range, targetOverride)) == null)
 		{
 			var pPosition = Player.Object.Position;
 			if (Service.Config.MoveTowardsScreenCenter)
@@ -397,7 +425,7 @@ public partial struct ActionTargetInfo
 					}
 
 					tar = tar / length * range;
-					var dest1 = new Vector3(pPosition.X + tar.X, pPosition.Y, pPosition.Z + tar.Z);
+					var dest1 = ObjectHelper.SnapToGround(new Vector3(pPosition.X + tar.X, pPosition.Y, pPosition.Z + tar.Z));
 					if (ShouldCheckMoveSafety() && !CheckMovementSafety(dest1))
 					{
 						return null;
@@ -409,7 +437,7 @@ public partial struct ActionTargetInfo
 			else
 			{
 				var rotation = Player.Object.Rotation;
-				var dest2 = new Vector3(pPosition.X + ((float)Math.Sin(rotation) * range), pPosition.Y, pPosition.Z + ((float)Math.Cos(rotation) * range));
+				var dest2 = ObjectHelper.SnapToGround(new Vector3(pPosition.X + ((float)Math.Sin(rotation) * range), pPosition.Y, pPosition.Z + ((float)Math.Cos(rotation) * range)));
 				if (ShouldCheckMoveSafety() && !CheckMovementSafety(dest2))
 				{
 					return null;
@@ -420,28 +448,7 @@ public partial struct ActionTargetInfo
 		}
 		else
 		{
-			List<IBattleChara> availableCharas = [];
-			foreach (var availableTarget in DataCenter.AllTargets)
-			{
-				if (availableTarget.GameObjectId != Player.Object.GameObjectId)
-				{
-					availableCharas.Add(availableTarget);
-				}
-			}
-
-			var targetList = TargetFilter.GetObjectInRadius(availableCharas, range);
-			var target = FindTargetByType(targetList, TargetType.Move, HealRatio, action.Setting.SpecialType, targetOverride, true);
-			if (target == null)
-			{
-				return null;
-			}
-
-			if (ShouldCheckMoveSafety() && !CheckMovementSafety(target.Position))
-			{
-				return null;
-			}
-
-			return new TargetResult(target, [], target.Position);
+			return atCandidate;
 		}
 	}
 
@@ -553,17 +560,19 @@ public partial struct ActionTargetInfo
 				// Standing at the target, the dash does not move the player, and there is nothing
 				// for this check to decide: a Summoner already at the boss (0 yalms) gains only damage
 				// from the gap closer and runs no risk.
-				// Asking whether the line to the target is safe measured a path that is never taken,
-				// and an area under the boss withheld the ability from a player already standing in
-				// it. Where he stands is a different question, and refusing the action does not
-				// answer it: he is already there.
+				// Asking about a landing point there would test the spot he already stands on, and an
+				// area under the boss withheld the ability from a player already standing in it. Where
+				// he stands is a different question, and refusing the action does not answer it: he is
+				// already there.
 				//
 				// 0 yalms means hitbox to hitbox, the distance the game shows (StandsAtTarget). This
 				// used to exempt only a player whose centre was inside the target's ring, and kept
 				// measuring a path shorter than his own hitbox when the rings merely touched. The
 				// Summoner's fallback block reads the same measure. As soon as any distance remains,
-				// the path to the hitbox edge is measured; how far a player may run up at all is the
-				// rotation's own setting (for the Summoner AddCrimsonCyclone and CrimsonCycloneDistance).
+				// the landing point at the hitbox edge is measured (BossModReborn tests the end point,
+				// not the way there; concept 03, "Sicherheit des Landepunkts"); how far a player may run
+				// up at all is the rotation's own setting (for the Summoner AddCrimsonCyclone and
+				// CrimsonCycloneDistance).
 				if (StandsAtTarget(target))
 				{
 					return (true, string.Empty, true);
@@ -572,18 +581,19 @@ public partial struct ActionTargetInfo
 				var toTarget = target.Position - playerPos;
 				var direction = toTarget / toTarget.Length();
 				var finalDestination = target.Position - direction * target.HitboxRadius;
-				return DataCenter.IsDashSafe(playerPos, finalDestination)
-					? (true, string.Empty, true)
-					: (false, $"the dash to {target.Name} crosses a danger zone ({target.DistanceToPlayer():F1} y)", true);
+				return WithoutGround(finalDestination, toTarget.Length())
+					?? (DataCenter.IsDashSafe(playerPos, finalDestination)
+						? (true, string.Empty, true)
+						: (false, $"the dash to {target.Name} ends in a danger zone ({target.DistanceToPlayer():F1} y)", true));
 
 			case SpecialActionType.ObjectBasedMovement:
 				return (DataCenter.IsDashSafe(playerPos, destination),
-					"the way to the placed object crosses a danger zone", true);
+					"the placed object lies in a danger zone", true);
 
 			case SpecialActionType.GroundTargetMove:
 				// The spot the area-move logic placed (FindTargetAreaMove) is where the move ends.
 				return WithoutFloor(destination, Vector3.Distance(playerPos, destination))
-					?? (DataCenter.IsDashSafe(playerPos, destination), "the way to the chosen spot crosses a danger zone", true);
+					?? (DataCenter.IsDashSafe(playerPos, destination), "the chosen spot lies in a danger zone", true);
 
 			case SpecialActionType.HostileAttackBackstep:
 				// The attack itself does not move the player towards the target; the backstep carries
@@ -645,7 +655,7 @@ public partial struct ActionTargetInfo
 	/// </summary>
 	private readonly bool Refused(string why, bool measured = true)
 	{
-		// Kept apart: a refusal without a target can repeat every frame (FindTargetAreaMove, TODO) and
+		// Kept apart: a refusal without a target can repeat every frame and
 		// would otherwise hide the refusal of a dash that was actually measured.
 		var refusal = new DataCenter.MoveSafetyRefusal(action.Name, why, DateTime.Now);
 
@@ -821,9 +831,9 @@ public partial struct ActionTargetInfo
 
 	private readonly TargetResult? PlaceOnSelf(IEnumerable<IBattleChara> canAffects, IPlayerCharacter player)
 	{
-		return ObjectHelper.TrySnapToGround(player.Position, out var ground)
-			? new TargetResult(player, [.. GetAffectsVector(ground, canAffects)], ground)
-			: null;
+		// Without upstream's refusal where the ray finds no floor: he stands on one, so the ray is what fails (A1408).
+		var ground = ObjectHelper.SnapToGround(player.Position);
+		return new TargetResult(player, [.. GetAffectsVector(ground, canAffects)], ground);
 	}
 
 	private readonly TargetResult? FindTargetAreaTank(float range, IEnumerable<IBattleChara> canAffects, IPlayerCharacter player)
@@ -924,7 +934,7 @@ public partial struct ActionTargetInfo
 		return MathF.Sqrt((dx * dx) + (dz * dz));
 	}
 
-	private static bool TryGetGroundPosition(Vector3 desired, float range, IPlayerCharacter player, out Vector3 position)
+	private static bool TryGetGroundPosition(Vector3 desired, float range, IPlayerCharacter player, out Vector3 position, bool hostile = false)
 	{
 		var playerPos = player.Position;
 		var maxDistance = MathF.Max(0, range - GroundRangeMargin);
@@ -935,7 +945,10 @@ public partial struct ActionTargetInfo
 			desired = playerPos + ((desired - playerPos) * scale);
 		}
 
-		return ObjectHelper.TrySnapToGround(desired, out position)
+		var ground = hostile
+			? ObjectHelper.TrySnapToGround(desired, out position, below: HostileGroundDepth)
+			: ObjectHelper.TrySnapToGround(desired, out position);
+		return (ground || !ObjectHelper.GroundReadable)
 			&& float.IsFinite(position.X) && float.IsFinite(position.Y) && float.IsFinite(position.Z)
 			&& MathF.Abs(position.Y - playerPos.Y) <= range
 			&& ObjectHelper.CanSeePosition(position);
@@ -993,14 +1006,16 @@ public partial struct ActionTargetInfo
 
 			if (castType == CastType.Cone)
 			{
-				if (InFacingCone(faceVec, toTarget / dist))
+				if (InCone(action.ID, faceVec, toTarget, t.HitboxRadius))
 				{
 					result.Add(t);
 				}
 			}
 			else if (castType == CastType.StraightLine)
 			{
-				if (Vector3.Dot(faceVec, toTarget) < 0)
+				// A line "before and behind you" reaches both ways (Eventide, concept 25, A1497).
+				if (Vector3.Dot(faceVec, toTarget) < 0
+					&& !ActionTooltip.Text(action.ID).Contains("before and behind you", StringComparison.Ordinal))
 				{
 					continue;
 				}

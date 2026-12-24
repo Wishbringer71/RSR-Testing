@@ -29,6 +29,38 @@ public static partial class StatusHelper
 		});
 	}
 
+	private static readonly System.Collections.Concurrent.ConcurrentDictionary<uint, bool> _holdsActions = new();
+	private static readonly System.Text.RegularExpressions.Regex HeldWording = new("unable to (execute actions|act\\b)|preventing the (execution of|use of any) actions",
+		System.Text.RegularExpressions.RegexOptions.IgnoreCase | System.Text.RegularExpressions.RegexOptions.CultureInvariant);
+	private static readonly System.Text.RegularExpressions.Regex AsleepWording = new("drowsiness|sleep", System.Text.RegularExpressions.RegexOptions.IgnoreCase | System.Text.RegularExpressions.RegexOptions.CultureInvariant);
+
+	/// <summary>
+	/// Concept 07, "Reinigung oder Heilung" (A1366): whether this status keeps its bearer from his actions, by its own text in
+	/// the English status sheet - a stun, a paralysis, a petrification. A sleep answers no: the next hit wakes him. A sheet
+	/// that cannot be read answers no.
+	/// </summary>
+	internal static bool HoldsActionsUntilCleansed(StatusID statusId)
+	{
+		return _holdsActions.GetOrAdd((uint)statusId, static key =>
+		{
+			try
+			{
+				var sheet = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Status>(Dalamud.Game.ClientLanguage.English);
+				if (sheet == null || !sheet.TryGetRow(key, out var row))
+				{
+					return false;
+				}
+
+				var text = row.Description.ExtractText();
+				return HeldWording.IsMatch(text) && !AsleepWording.IsMatch(text);
+			}
+			catch (Exception)
+			{
+				return false;
+			}
+		});
+	}
+
 	/// <summary>
 	/// Whether this status kills its bearer when it runs out, by its own text in the English status sheet: "Certain death
 	/// when counter reaches zero." (Doom, six rows), "... decay will result in KO." (Necrosis), "KO is imminent."
@@ -98,6 +130,17 @@ public static partial class StatusHelper
 	}
 
 	/// <summary>
+	/// Whether this status is a healing area on the ground, by its own text in the English status sheet ("A veil of succor
+	/// is healing party members in the area.": Asylum, Sacred Soil, Collective Unconscious). The one who laid it carries
+	/// it, a member standing in it does not: what heals him shows in the tick, which names this status (concept 07, "Ein
+	/// laufender HoT senkt die Heilschwellen", A1521).
+	/// </summary>
+	internal static bool IsHealingArea(StatusID statusId)
+	{
+		return TextSays(_healingArea, statusId, "is healing party members");
+	}
+
+	/// <summary>
 	/// How long the heal over time running longest on <paramref name="battleChara"/> lasts, from any source - the healer's,
 	/// the co-healer's, a tank's own (Aurora), a ground effect's (Kerachole); <see cref="float.MaxValue"/> while an action
 	/// that lays one is on its way to it, or for one without an end; 0 when none runs.
@@ -105,7 +148,8 @@ public static partial class StatusHelper
 	/// <remarks>
 	/// The lists alone left out Kerachole's and Celestial Opposition's regeneration and the tanks' own, and the heal
 	/// thresholds treated a member under them as if nothing ticked (A442). The longest, not the earliest to end: a member
-	/// keeps regenerating for as long as one still runs.
+	/// keeps regenerating for as long as one still runs. A healing area counts by its ticks on the member; its caster's own
+	/// status counts unless the area heals others while it leaves him out.
 	/// </remarks>
 	internal static float HealOverTimeLeft(this IBattleChara battleChara)
 	{
@@ -118,13 +162,15 @@ public static partial class StatusHelper
 		var longest = 0f;
 		foreach (ref readonly var status in battleChara.GetStatuses())
 		{
-			if (status.StatusId != 0 && IsAnyHealOverTime((StatusID)status.StatusId))
+			if (status.StatusId != 0 && (IsHealingArea((StatusID)status.StatusId)
+				? !DotOnParty.StandsOutside(battleChara.EntityId, status.StatusId)
+				: IsAnyHealOverTime((StatusID)status.StatusId)))
 			{
-				longest = Math.Max(longest, status.RemainingTime == 0f ? float.MaxValue : status.RemainingTime);
+				longest = Math.Max(longest, LeftOrLasting(battleChara, in status));
 			}
 		}
 
-		return longest;
+		return Math.Max(longest, DotOnParty.HealingAreaLeft(battleChara.EntityId));
 	}
 
 	// Whether the status's own text in the English sheet holds the phrase, once per status and phrase.
@@ -213,7 +259,7 @@ public static partial class StatusHelper
 	public static bool InDeathTriggerWindow(this IBattleChara battleChara)
 	{
 		return battleChara.HasStatus(false, DeathTriggeredStatus)
-			&& (DeathStillLikely(battleChara.GetHealthRatio())
+			&& (DeathStillLikely(battleChara, battleChara.GetHealthRatio())
 				|| !battleChara.WillStatusEndGCD(DeathTriggerLeadGCDs, 0, false, DeathTriggeredStatus));
 	}
 
@@ -221,7 +267,7 @@ public static partial class StatusHelper
 	public static bool PlayerInDeathTriggerWindow()
 	{
 		return PlayerHasStatus(false, DeathTriggeredStatus)
-			&& (DeathStillLikely(ObjectHelper.GetPlayerHealthRatio())
+			&& ((Player.Object is { } player && DeathStillLikely(player, ObjectHelper.GetPlayerHealthRatio()))
 				|| !PlayerWillStatusEndGCD(DeathTriggerLeadGCDs, 0, false, DeathTriggeredStatus));
 	}
 
@@ -245,7 +291,8 @@ public static partial class StatusHelper
 	/// <summary>
 	/// Concept 07, "Reinigung oder Heilung" (A573): whether this status ends only once its bearer is fully healed, by its
 	/// own text in the English status sheet ("Effect dissipates once fully healed": Doom 1769 and 5473, Gradual
-	/// Petrification 1628, Accretion 1604; xivapi, 05.11.2026). A sheet that cannot be read answers no.
+	/// Petrification 1628, Accretion 1604; "… upon being healed by an amount that totals your maximum HP": True Walking Dead
+	/// 2303, A1396; xivapi, 23.12.2026). A sheet that cannot be read answers no.
 	/// </summary>
 	internal static bool EndsWhenFullyHealed(uint statusId)
 	{
@@ -254,8 +301,14 @@ public static partial class StatusHelper
 			try
 			{
 				var sheet = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Status>(Dalamud.Game.ClientLanguage.English);
-				return sheet != null && sheet.TryGetRow(key, out var row)
-					&& row.Description.ExtractText().Contains("dissipates once fully healed", StringComparison.OrdinalIgnoreCase);
+				if (sheet == null || !sheet.TryGetRow(key, out var row))
+				{
+					return false;
+				}
+
+				var text = row.Description.ExtractText();
+				return text.Contains("dissipates once fully healed", StringComparison.OrdinalIgnoreCase)
+					|| text.Contains("dissipates upon being healed", StringComparison.OrdinalIgnoreCase);
 			}
 			catch (Exception)
 			{
@@ -269,7 +322,7 @@ public static partial class StatusHelper
 	/// <summary>
 	/// Concept 03, "Tödlicher Zähler" (A990): a status whose English text says the counter kills when it reaches zero -
 	/// 22 rows of the sheet on 29.11.2026, Doom among them - that Esuna cannot end (<c>CanDispel</c>) and healing to full HP
-	/// does not end (RSR's healing takes those, <see cref="EndsWhenFullyHealed"/>): 14 rows.
+	/// does not end (RSR's healing takes those, <see cref="EndsWhenFullyHealed"/>): 13 rows.
 	/// </summary>
 	internal static bool IsDeathCounter(uint statusId)
 	{
@@ -311,19 +364,28 @@ public static partial class StatusHelper
 		return Carries(character, static id => EndsWhenFullyHealed(id));
 	}
 
-	/// <summary>
-	/// Whether <paramref name="battleChara"/> has an active shield (see <see cref="ShieldStatus"/>) that will
-	/// still be up in <paramref name="horizon"/> seconds. A shield about to expire shouldn't be credited toward
-	/// the target's effective health, since it won't be there to absorb the damage that matters.
-	/// </summary>
-	public static bool HasSurvivingShield(this IBattleChara battleChara, float horizon)
-	{
-		return battleChara.GetObjectShield() > 0 && !battleChara.WillStatusEnd(horizon, false, ShieldStatus);
-	}
-
 	private static ulong _playerOwnedFor;
 
 	private static uint _playerOwnedIn;
+
+	/// <summary>
+	/// <see cref="NoteOwnedObjects"/> while RSR is off and no automatic start is set, at the pace the hostile list is built
+	/// then: a familiar replaced in that time leaves its status standing, and turned on again, RSR would take a Carbuncle's
+	/// Radiant Aegis for another player's and lay a second one over it (concept 03, "Vom Spieler", A1442).
+	/// </summary>
+	internal static void NoteOwnedObjectsWhileOff()
+	{
+		var now = Environment.TickCount64;
+		if (now - _ownedNotedOffAt < Updaters.TargetUpdater.AutoOnTargetIntervalMs)
+		{
+			return;
+		}
+
+		_ownedNotedOffAt = now;
+		NoteOwnedObjects();
+	}
+
+	private static long _ownedNotedOffAt;
 
 	/// <summary>
 	/// Whether <paramref name="objectId"/> is the player or an object the player owns or has owned in this area - pet,
@@ -336,7 +398,7 @@ public static partial class StatusHelper
 			return true;
 		}
 
-		if (_playerOwnedTick == long.MinValue || Environment.TickCount64 - _playerOwnedTick >= DataCenter.FrameCacheMs
+		if (_playerOwnedTick == long.MinValue || DataCenter.Frame != _playerOwnedTick
 			|| _playerOwnedFor != playerId || _playerOwnedIn != DataCenter.TerritoryID)
 		{
 			NoteOwnedObjects();
@@ -360,6 +422,7 @@ public static partial class StatusHelper
 		System.Text.RegularExpressions.RegexOptions.IgnoreCase | System.Text.RegularExpressions.RegexOptions.CultureInvariant);
 
 	private static readonly System.Collections.Concurrent.ConcurrentDictionary<uint, bool> _healOverTime = new();
+	private static readonly System.Collections.Concurrent.ConcurrentDictionary<uint, bool> _healingArea = new();
 
 	/// <summary>
 	/// The subset of <see cref="NoNeedHealingStatus"/> under which a hit does no damage at all - the

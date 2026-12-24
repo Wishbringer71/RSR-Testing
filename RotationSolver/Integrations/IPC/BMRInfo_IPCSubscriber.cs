@@ -23,15 +23,18 @@ internal static partial class BMRInfo_IPCSubscriber
 	[EzIPC("Movement.IsMoving", true)]
 	internal static readonly Func<bool>? IsMoving;
 
-	[EzIPC("Hints.MaxCastTime", true)]
+	// Seconds a cast may take. Reports a missing function as an error, so its reader sets "no limit": the wrapper's silent
+	// default, 0 s, would let no spell start (concept 03, A1395).
+	[EzIPC("Hints.MaxCastTime", true, wrapper: SafeWrapper.None)]
 	internal static readonly Func<float>? MaxCastTime;
 
 	// Whether the player holds a movement key; BossMod then sets MaxCastTime to zero (AIHintsBuilder.Update).
 	[EzIPC("Movement.IsMoveRequested", true)]
 	internal static readonly Func<bool>? IsMoveRequested;
 
-	// Seconds until the earliest forbidden zone anywhere turns active; float.MaxValue without one.
-	[EzIPC("Hints.ForbiddenZonesNextActivation", true)]
+	// Seconds until the earliest forbidden zone anywhere turns active; float.MaxValue without one. Reports a missing
+	// function as an error, as above: 0 s would mean a zone active now.
+	[EzIPC("Hints.ForbiddenZonesNextActivation", true, wrapper: SafeWrapper.None)]
 	internal static readonly Func<float>? ForbiddenZonesNextActivation;
 
 	// Where BossMod's AI steers the player; null when it does not.

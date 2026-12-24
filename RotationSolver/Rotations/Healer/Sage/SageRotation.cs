@@ -5,9 +5,6 @@ public partial class SageRotation
 	/// <inheritdoc/>
 	public override MedicineType MedicineType => MedicineType.Mind;
 
-	/// <summary>Physis, later Physis II (concept 07, "Reinigung oder Heilung", A565).</summary>
-	internal override bool HasGroupHealOverTime => PhysisPvE.EnoughLevel || PhysisIiPvE.EnoughLevel;
-
 	#region Job Gauge
 	/// <summary>
 	/// Gets a value indicating whether Eukrasia is activated. Eukrasia = 1, none = 0
@@ -110,43 +107,6 @@ public partial class SageRotation
 		setting.ActionCheck = () => !HasEukrasia;
 		setting.GCDSingleHeal = true;
 		setting.IsFriendly = true;
-	}
-
-	private static (ulong Tank, DateTime Since) _kardiaAggro;
-
-	/// <summary>
-	/// Kardia is due while no member carries the player's Kardion, or while another living tank than its bearer has held
-	/// the aggro that weighs most for a GCD (concept 01, SGE, "Kardia folgt der Aggro", A567).
-	/// </summary>
-	private static bool KardiaDue()
-	{
-		IBattleChara? bearer = null;
-		foreach (var m in DataCenter.PartyMembers)
-		{
-			if (m.HasStatus(true, StatusID.Kardion))
-			{
-				bearer = m;
-				break;
-			}
-		}
-
-		if (bearer == null)
-		{
-			return true;
-		}
-
-		if (ObjectHelper.TankHoldingAggro() is not { } holding || holding.GameObjectId == bearer.GameObjectId)
-		{
-			_kardiaAggro = default;
-			return false;
-		}
-
-		if (_kardiaAggro.Tank != holding.GameObjectId)
-		{
-			_kardiaAggro = (holding.GameObjectId, DateTime.Now);
-		}
-
-		return (DateTime.Now - _kardiaAggro.Since).TotalSeconds >= DataCenter.DefaultGCDTotal;
 	}
 
 	static partial void ModifyKardiaPvE(ref ActionSetting setting)
@@ -605,6 +565,8 @@ public partial class SageRotation
 
 	static partial void ModifyToxikonPvP(ref ActionSetting setting)
 	{
+		// The second charge waits for the first one's increase to end (concept 25, "PvP: Jobs", A1509).
+		setting.TargetStatusProvide = [StatusID.Toxikon];
 		setting.CreateConfig = () => new ActionConfig()
 		{
 			AoeCount = 1,

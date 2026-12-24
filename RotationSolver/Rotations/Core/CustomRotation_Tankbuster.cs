@@ -67,6 +67,7 @@ public partial class CustomRotation
 
 	// The cast for which the line "no healer alive, nothing held" was written.
 	private static int _unhealedTraced;
+	private static int _livingDeadLeftTraced;
 	private static int _unconfirmedTraced;
 
 
@@ -145,7 +146,11 @@ public partial class CustomRotation
 
 		// Z1 (concept 09, "Die Zustände je Wirken"): an invulnerability over the hit - its status, or the
 		// own press of it - and for this cast no mitigation goes out on top of it (invariant 2).
-		if (InvulnerabilityCovers(cast, true))
+		// Living Dead lets the tank fall to zero: with the healing after it not secured, it covers only a hit no bundle
+		// survives (concept 09, "Totenerweckung als Deckung").
+		var covered = InvulnerabilityCovers(cast, true);
+		var fallRisk = covered ? LivingDeadRisk() : string.Empty;
+		if (covered && fallRisk.Length == 0)
 		{
 			SetPlan(new TankbusterPlan(cast, [], true, true, 0f, Covered: true));
 			return;
@@ -236,9 +241,14 @@ public partial class CustomRotation
 			&& InvulnerabilityReadyBy(cast.Remaining - gcd);
 		if (bestMask >= 0)
 		{
+			TraceLivingDeadLeft(cast, fallRisk);
 			SetPlan(new TankbusterPlan(cast, Pick(candidates, bestMask), false, true, bestAfter, ReprisalKept: reprisalKept));
 			FindNeeded(candidates, bestMask, pending, standing, predicted, budget, slots);
 			_invulnerabilityCanTakeOver = invulnerabilityAvailable;
+		}
+		else if (covered)
+		{
+			SetPlan(new TankbusterPlan(cast, [], true, true, 0f, Covered: true));
 		}
 		else if (invulnerabilityAvailable)
 		{
@@ -413,13 +423,14 @@ public partial class CustomRotation
 	}
 
 	/// <summary>
-	/// The triage for Nascent Flash, for every help that takes a member a measured tankbuster needs
-	/// (concept 09, K2-K4): a healer in the critical class wins, as the party falls with its healer.
-	/// Another tank in the critical class wins only while your invulnerability can take over and you are not
-	/// critical yourself - then both live. Without it he does not: your death without the member is measured
-	/// and certain, his critical state an uncertain one, and trading the certain for the uncertain is not
-	/// necessarily good for the group (concept 09, D3). A damage dealer does not. When the help goes, the
-	/// plan reckons without the member and draws the invulnerability if nothing less survives.
+	/// The triage for every help of a tank that takes a member what he needs himself - Nascent Flash, Heart of Corundum
+	/// (concept 09, "Die Triage: wer verzichtet, wenn beide es brauchen"): a healer in the critical class wins, as the
+	/// party falls with its healer. Against an unmeasured tankbuster, any other member in the critical class wins while
+	/// you are not critical yourself: his death is certain, yours only possible. Against a measured one (K2-K4) any
+	/// other member wins only while your invulnerability can take over and you are not critical - then both live; without
+	/// it your death without the member is measured and certain (D3). Living Dead takes over only against another tank: it
+	/// drops you to 1 HP and kills you unless your full HP is healed after it. When the help goes,
+	/// the plan reckons without the member and draws the invulnerability if nothing less survives.
 	/// </summary>
 	internal static bool HelpWinsTriage(IBattleChara member)
 	{
@@ -433,8 +444,18 @@ public partial class CustomRotation
 			return true;
 		}
 
-		return member.IsJobCategory(JobRole.Tank) && _invulnerabilityCanTakeOver && !(Player?.IsInCriticalClass() ?? false);
+		var playerCritical = Player?.IsInCriticalClass() ?? false;
+		if (!TankbusterPlanActive)
+		{
+			return !playerCritical;
+		}
+
+		return InvulnerabilityTakesOver && !playerCritical
+			&& (member.IsJobCategory(JobRole.Tank) || !TargetFilter.PlayerIsJobs(ECommons.ExcelServices.Job.DRK));
 	}
+
+	/// <summary>Whether your invulnerability can take the measured tankbuster over from a member the plan loses.</summary>
+	private static bool InvulnerabilityTakesOver => TankbusterPlanActive && _invulnerabilityCanTakeOver;
 
 	/// <summary>
 	/// <paramref name="help"/> on another party member a tankbuster is aimed at - marker or targeted cast
@@ -462,15 +483,15 @@ public partial class CustomRotation
 	/// <summary>
 	/// Whether the measured area cast now coming costs the group more, by the figures, than the one tank a
 	/// tankbuster kills without a needed member: it kills a healer, with whom the party falls, or more than
-	/// one member. The measure for a needed member against the party is the best result for the group
-	/// (concept 09, K1).
+	/// one member - or anyone, while your invulnerability can take the tankbuster over and you are not critical. The
+	/// measure for a needed member against the party is the best result for the group (concept 09, K1).
 	/// </summary>
 	protected static bool AnnouncedAreaHitCostsMoreThanATank
 	{
 		get
 		{
 			var killed = DataCenter.AnnouncedHitKills(out var healer);
-			return healer || killed > 1;
+			return healer || killed > 1 || (killed > 0 && InvulnerabilityTakesOver && !(Player?.IsInCriticalClass() ?? false));
 		}
 	}
 
@@ -559,6 +580,7 @@ public partial class CustomRotation
 		var player = Player;
 		Dictionary<uint, PlanCandidate> byButton = [];
 		Dictionary<uint, PlanCandidate> pendingByButton = [];
+		var debuffReaches = cast.Source.IsTargetable || TankbusterTable.DebuffCarrierOf(cast.Source) != null;
 		foreach (var action in AllBaseActions)
 		{
 			if (action == null || player == null || action.Info.IsRealGCD)
@@ -573,9 +595,10 @@ public partial class CustomRotation
 			// the pool the hit meets: a barrier, or a raise of the maximum HP (Thrill of Battle, Great Nebula)
 			// - the hit stays as large, so the raise works like a barrier of that share (concept 09, A266).
 			// Against a learned hit after a marker the hitter is not known - a debuff on the target may not reach it -,
-			// so a debuff is no member of the plan (A340).
+			// so a debuff is no member of the plan (A340). A helper's hit is reduced by a debuff on the enemy it belongs to;
+			// without one known, the debuff is no member either (A1310).
 			var self = canSelf ? value.SelfAgainst(cast.AttackType) : 0f;
-			var enemy = cast.Learned
+			var enemy = cast.Learned || !debuffReaches
 				? 0f
 				: AttackTypeKind.IsPhysical(cast.AttackType)
 					? value.EnemyPhysical
@@ -624,7 +647,7 @@ public partial class CustomRotation
 
 			// Invariant 5: its window (the hit no further away than its duration less a GCD and the series' span) has to
 			// open before the last GCD, in which the hold ends for a missing member, so its duration has to be known and
-			// longer than two GCD and the span. Below their trait level Reprisal and Sheltron state none (TODO.md) and stay
+			// longer than two GCD and the span. Below their trait level Reprisal and Sheltron state none and stay
 			// out. A refused member stays only while its refusal runs out before the last GCD (invariant 1).
 			if (!action.EnoughLevel || !action.Config.IsEnabled
 				|| WindowOpensAt(DefensiveValues.DurationOf(action.ID), cast, gcd, false) <= gcd
@@ -647,7 +670,7 @@ public partial class CustomRotation
 	}
 
 	// Whether the action's effect already stands over the horizon - on the player or, for a debuff, on the
-	// caster -, from whoever put it there; read from the status list itself (no predicted status).
+	// caster or the enemy a casting helper belongs to -, from whoever put it there; read from the status list itself (no predicted status).
 	private static bool StandsAtImpact(IBaseAction action, IBattleChara player, TankbusterForecast.Cast cast)
 	{
 		var key = DefensiveValues.MitigatingStatusesByActionId.ContainsKey(action.AdjustedID) ? action.AdjustedID : action.ID;
@@ -668,7 +691,9 @@ public partial class CustomRotation
 		}
 
 		return TankbusterForecast.LongestCopy(player, statuses, false) >= cast.Horizon
-			|| (!cast.Learned && TankbusterForecast.LongestCopy(cast.Source, statuses, false) >= cast.Horizon);
+			|| (!cast.Learned && (TankbusterForecast.LongestCopy(cast.Source, statuses, false) >= cast.Horizon
+				|| (TankbusterTable.DebuffCarrierOf(cast.Source) is { } carrier
+					&& TankbusterForecast.LongestCopy(carrier, statuses, false) >= cast.Horizon)));
 	}
 
 	private static float After(float predicted, List<PlanCandidate> candidates, int mask, out float cost, out int count)
@@ -745,6 +770,28 @@ public partial class CustomRotation
 	}
 
 	/// <summary>
+	/// Living Dead alone keeps the player alive - no Walking Dead, Undead Rebirth or another tank's invulnerability beside
+	/// it - and the healing Walking Dead would ask for is not secured: why not. Empty otherwise.
+	/// </summary>
+	private static string LivingDeadRisk()
+	{
+		return Player is { } player && StatusHelper.PlayerHasStatus(false, StatusHelper.DeathTriggeredStatus)
+			? StatusHelper.WalkingDeadRisk(player)
+			: string.Empty;
+	}
+
+	private static void TraceLivingDeadLeft(TankbusterForecast.Cast cast, string risk)
+	{
+		if (risk.Length == 0 || _livingDeadLeftTraced == cast.Serial)
+		{
+			return;
+		}
+
+		_livingDeadLeftTraced = cast.Serial;
+		DefenseTrace.Line($"tankbuster #{cast.ActionId}: Living Dead stands, but {risk} - the plan keeps him above zero");
+	}
+
+	/// <summary>
 	/// H_I (concept 09, A454): how long an invulnerability has to last, from now, to cover <paramref name="cast"/> - until
 	/// the series' last hit, or where none can reach that far, as far as one pressed at the last GCD reaches. Measured
 	/// against the first hit, one pressed by hand before a series and ending before its last hit held every other defence
@@ -771,7 +818,7 @@ public partial class CustomRotation
 
 	/// <summary>
 	/// Whether an own action whose status has not shown yet stands at the hit (concept 09, "Wann eine eigene
-	/// Aktion als stehend zählt"): gone out inside its window for this cast - from the plan, another path or by
+	/// Abwehr als stehend zählt"): gone out inside its window for this cast - from the plan, another path or by
 	/// hand, as the forecast noted at the press -, or lasting over the horizon by its duration from the press. Not when the own copy that ran at the press already lasts over the horizon - a
 	/// renewal: that copy is in the forecast's figures already. <paramref name="windowCounts"/>: false when the
 	/// horizon reaches past the cast the press was planned for, which its window does not cover.
@@ -914,8 +961,7 @@ public partial class CustomRotation
 		}
 
 		// Aimed at the player: the plan counted it on him (The Blackest Night would otherwise pick its own
-		// target), and a GCD path that returned early can leave its override standing (TODO.md,
-		// "Zielüberschreibung"). The status check is skipped because the plan has already asked whether
+		// target), and a GCD path that returned early can leave its override standing. The status check is skipped because the plan has already asked whether
 		// this mitigation stands at impact; the game's blocking group of big mitigations is the stagger the
 		// plan replaces for a measured hit. A refusal while an animation lock runs, the player casts or a block on
 		// every ability stands (stun, amnesia) is not an answer about the action: retried in the next cycle. One
@@ -952,6 +998,7 @@ public partial class CustomRotation
 		DefenseTrace.Decision($"{why} for #{plan.Cast.ActionId} from {plan.Cast.Source.Name.TextValue}"
 			+ $" in {plan.Cast.Remaining:F1} s"
 			+ (TankbusterForecast.RoundTrip > 0f ? $", round trip {TankbusterForecast.RoundTrip:F2} s" : string.Empty), act);
+		LifeSavingAhead = act;
 		return true;
 	}
 

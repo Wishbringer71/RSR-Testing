@@ -69,7 +69,7 @@ public partial class MainWindow : M3ShellWindow
 
 	protected override string SearchSubtitle(string text)
 	{
-		return string.Format("{0} matching settings", _searchResults.Length);
+		return Loc.Text("{0} matching settings", _searchResults.Length);
 	}
 
 	protected override void DrawSearchResults(string text)
@@ -141,7 +141,7 @@ public partial class MainWindow : M3ShellWindow
 			MainWindowTab.Duty => DrawDutySpecific,
 			MainWindowTab.Extra => DrawExtra,
 			MainWindowTab.Debug => DrawDebug,
-			_ => static () => ImGui.TextUnformatted("Unknown tab selected."),
+			_ => static () => ImGui.TextUnformatted(Loc.Text("Unknown tab selected.")),
 		};
 
 		return () =>
@@ -200,7 +200,7 @@ public partial class MainWindow : M3ShellWindow
 
 	private void DrawResetDialog()
 	{
-		const string title = "Reset RSR Plugin Settings";
+		var title = Loc.Text("Reset RSR Plugin Settings");
 
 		if (_showResetPopup)
 		{
@@ -254,7 +254,7 @@ public partial class MainWindow : M3ShellWindow
 
 		if (M3Widgets.Button("##reset_confirm", resetLabel, M3ButtonStyle.Danger, FontAwesomeIcon.TrashAlt))
 		{
-			ConfigStore.Instance?.ResetAll();
+			Configs.ResetAllWithCopy();
 			ImGui.CloseCurrentPopup();
 		}
 	}
@@ -293,7 +293,7 @@ public partial class MainWindow : M3ShellWindow
 		var group = new CollapsingHeaderGroup(headers);
 		foreach (var (title, icon) in icons)
 		{
-			group.SetHeaderIcon(title.GetDescription(), icon);
+			group.SetHeaderIcon(() => title.GetDescription(), icon);
 		}
 
 		return group;

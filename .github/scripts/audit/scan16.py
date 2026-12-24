@@ -2,9 +2,9 @@
 """Phase 16: actions whose second effect the rotation never reads.
 
 Concept 08 names the shape: an action with two effects is filed under one of them. Holy is a damage
-spell that also stuns, and the stun was not part of any decision until this fork added one; Assize
-is an attack oGCD that also heals; Arm's Length is filed as knockback protection and its Slow +20%
-on every attacker is read nowhere at all.
+spell that also stuns; Assize is an attack oGCD that also heals; Arm's Length is knockback protection,
+and its Slow +20% on every attacker counts only through the pull rule of the tanks
+(`ArmsLengthSlowsPull`, A194, A236). A second effect that no rule reads is the case this scan lists.
 
 The scan takes the effect text of every PvE action from `ActionId.resx`, extracts the control and
 mitigation effects it inflicts on enemies - Slow, Stun, Heavy, Bind, Blind, Silence, Paralysis,
@@ -20,8 +20,7 @@ list is for is the opposite question - which effects the plugin could act on but
 see, because nothing in the tree looks at them.
 
 The output separates tank and healer, whose defensive rules read such effects first, from the
-other roles. Both are in the profile - every combat job is (CLAUDE.md, "Nutzungsprofil";
-until A519 this survey called the other roles out of scope).
+other roles. Both are in the profile - every combat job is (CLAUDE.md, "Nutzungsprofil", A519).
 
 Usage: python3 .github/scripts/audit/scan16.py [--all]
        --all   also list the effects that are read, and the ones outside tank/healer

@@ -9,7 +9,8 @@ public sealed partial class GNB_Reborn : GunbreakerRotation
 	[RotationConfig(CombatType.PvE, Name = "Use Arm's Length on a pull for its Slow",
 		Tooltip = "In a fight: on a pack attacking you, bosses not counted, Arm's Length goes for its Slow, "
 			+ "delaying every attacker's swings and casts for fifteen seconds.\nNot when BossModReborn announces "
-			+ "a knockback it must be kept for.")]
+			+ "a knockback it must be kept for.\nIt waits while \"Hold mitigation in a pull until your health needs it\" "
+			+ "keeps it back.")]
 	public bool UseArmsLengthOnPull { get; set; } = true;
 
 	[RotationConfig(CombatType.PvE, Name = "How to use Aurora")]
@@ -107,15 +108,15 @@ public sealed partial class GNB_Reborn : GunbreakerRotation
 	protected override bool DefenseAreaAbility(IAction nextGCD, out IAction? act)
 	{
 		// Gunbreaker special rules: the weave before the No Mercy opener and the No Mercy window keep
-		// their slots for damage. On the universal layer, so both yield when the party is in danger
-		// (concept 08, "Die Abwehrsperren").
-		if (HoldAreaDefense(nextGCD.IsTheSameTo(false, (ActionID)GnashingFangPvE.ID) && !NoMercyPvE.Cooldown.IsCoolingDown,
+		// their slots for damage while a later weave is free before the hit; both yield when the party is in danger
+		// (concept 08, "Rückhaltung für Schaden: der letzte Einschub gehört der Abwehr").
+		if (HoldAreaDefenseForDamage(nextGCD.IsTheSameTo(false, (ActionID)GnashingFangPvE.ID) && !NoMercyPvE.Cooldown.IsCoolingDown,
 			"Gunbreaker: No Mercy opener next"))
 		{
 			return base.DefenseAreaAbility(nextGCD, out act);
 		}
 
-		var noMercyHold = HoldAreaDefense(HasNoMercy, "Gunbreaker: No Mercy window");
+		var noMercyHold = HoldAreaDefenseForDamage(HasNoMercy, "Gunbreaker: No Mercy window");
 
 		// Tanks' stage: Reprisal and the party tool take turns over a run of area attacks (concept 09, rule 9).
 		noMercyHold |= TankAreaDefenseStretched(HeartOfLightPvE);
@@ -143,9 +144,9 @@ public sealed partial class GNB_Reborn : GunbreakerRotation
 	[RotationDesc(ActionID.HeartOfStonePvE, ActionID.NebulaPvE, ActionID.RampartPvE, ActionID.CamouflagePvE, ActionID.ReprisalPvE)]
 	protected override bool DefenseSingleAbility(IAction nextGCD, out IAction? act)
 	{
-		// The same opener hold for the tank's own defence; on the universal layer it yields when the
-		// tank itself, the player or another tank is in the critical class.
-		if (HoldSingleDefense(nextGCD.IsTheSameTo(false, (ActionID)GnashingFangPvE.ID) && !NoMercyPvE.Cooldown.IsCoolingDown,
+		// The same opener hold for the tank's own defence; it yields in the last weave before a tankbuster, and when the
+		// player or another tank is in the critical class.
+		if (HoldSingleDefenseForDamage(nextGCD.IsTheSameTo(false, (ActionID)GnashingFangPvE.ID) && !NoMercyPvE.Cooldown.IsCoolingDown,
 			"Gunbreaker: No Mercy opener next"))
 		{
 			return base.DefenseSingleAbility(nextGCD, out act);
@@ -173,8 +174,8 @@ public sealed partial class GNB_Reborn : GunbreakerRotation
 			return true;
 		}
 
-		//10
-		if (CamouflagePvE.CanUse(out act))
+		//10, in a pull once the measured fall needs it (A1331)
+		if (!BigMitigationHeldInPull(CamouflagePvE) && CamouflagePvE.CanUse(out act))
 		{
 			return true;
 		}
@@ -238,14 +239,13 @@ public sealed partial class GNB_Reborn : GunbreakerRotation
 			return true;
 		}
 
-		if (!HoldReprisalForRaidwide()
-			&& ShouldSustainMitigationDebuff(StatusHelper.ReprisalStatus)
+		if (ShouldSustainMitigationDebuff(StatusHelper.ReprisalStatus)
 			&& ReprisalPvE.CanUse(out act, skipAoeCheck: true, skipStatusProvideCheck: true))
 		{
 			return true;
 		}
 
-		if (!HoldReprisalForRaidwide() && ReprisalPvE.CanUse(out act, skipAoeCheck: true))
+		if (ReprisalPvE.CanUse(out act, skipAoeCheck: true))
 		{
 			return true;
 		}
@@ -262,6 +262,11 @@ public sealed partial class GNB_Reborn : GunbreakerRotation
 			"Gunbreaker: No Mercy opener next"))
 		{
 			return base.HealSingleAbility(nextGCD, out act);
+		}
+
+		if (HeartForCriticalMember(out act))
+		{
+			return true;
 		}
 
 		if (!IsLastAbility(ActionID.AuroraPvE))
@@ -307,7 +312,7 @@ public sealed partial class GNB_Reborn : GunbreakerRotation
 		}
 
 		// ST No Mercy Logic
-		if (NoMercyPvE.CanUse(out act))
+		if (IsBurst && NoMercyPvE.CanUse(out act))
 		{
 			if ((ReignOfBeastsPvE.EnoughLevel && HasBloodfest) || !BloodfestPvE.IsEnabled)
 			{
@@ -319,7 +324,7 @@ public sealed partial class GNB_Reborn : GunbreakerRotation
 				return true;
 			}
 
-			if (!GnashingFangPvE.EnoughLevel && nextGCD.IsTheSameTo(false, (ActionID)BurstStrikePvE.ID))
+			if (!Presses(GnashingFangPvE) && nextGCD.IsTheSameTo(false, (ActionID)BurstStrikePvE.ID))
 			{
 				return true;
 			}
@@ -341,14 +346,16 @@ public sealed partial class GNB_Reborn : GunbreakerRotation
 		}
 
 		// AOE No Mercy Logic
-		if (NoMercyPvE.CanUse(out act))
+		if (IsBurst && NoMercyPvE.CanUse(out act))
 		{
 			if (DemonSlicePvE.CanUse(out _) && nextGCD.IsTheSameTo(false, (ActionID)DoubleDownPvE.ID))
 			{
 				return true;
 			}
 
-			if (!DoubleDownPvE.EnoughLevel && nextGCD.IsTheSameTo(false, (ActionID)FatedCirclePvE.ID))
+			// Double Down asks for No Mercy, so where Gnashing Fang does not start in the pack, only Fated Circle can open it (A1538).
+			if ((!Presses(DoubleDownPvE) || (!ReignOfBeastsPvE.EnoughLevel && !GnashingFangStartsIn(EnemiesAroundMe())))
+				&& nextGCD.IsTheSameTo(false, (ActionID)FatedCirclePvE.ID))
 			{
 				return true;
 			}
@@ -364,7 +371,8 @@ public sealed partial class GNB_Reborn : GunbreakerRotation
 			}
 		}
 
-		if (BloodfestPvE.CanUse(out act))
+		// No Mercy goes only under Bloodfest: while it waits for the end of a pause, Bloodfest would run out before it (A1474).
+		if (DowntimeHold.HeldFor(NoMercyPvE) <= 0f && BloodfestPvE.CanUse(out act))
 		{
 			return true;
 		}
@@ -382,7 +390,7 @@ public sealed partial class GNB_Reborn : GunbreakerRotation
 				return true;
 			}
 
-			if (!GnashingFangPvE.EnoughLevel && (HasNoMercy || !NoMercyPvE.Cooldown.WillHaveOneCharge(15)))
+			if (!Presses(GnashingFangPvE) && (HasNoMercy || !WaitsFor(NoMercyPvE, inBurst: true, notWithin: 15)))
 			{
 				return true;
 			}
@@ -411,7 +419,7 @@ public sealed partial class GNB_Reborn : GunbreakerRotation
 				return true;
 			}
 
-			if (HasNoMercy && SonicBreakPvE.Cooldown.IsCoolingDown)
+			if (HasNoMercy && !WaitsFor(SonicBreakPvE))
 			{
 				return true;
 			}
@@ -422,7 +430,7 @@ public sealed partial class GNB_Reborn : GunbreakerRotation
 			return true;
 		}
 
-		if (NoMercyPvE.Cooldown.IsCoolingDown && BloodfestPvE.Cooldown.IsCoolingDown && BlastingZonePvE.CanUse(out act))
+		if (!WaitsFor(NoMercyPvE, inBurst: true) && !WaitsFor(BloodfestPvE) && BlastingZonePvE.CanUse(out act))
 		{
 			return true;
 		}
@@ -438,9 +446,9 @@ public sealed partial class GNB_Reborn : GunbreakerRotation
 		// Balance, Gunbreaker Basic Guide: Fated Circle on 2 targets or more, no Gnashing Fang on 3 or more, Sonic Break on
 		// up to 5 - at 4 only for its whole duration, at 3 for half of it). Before, Burst Strike, the Gnashing Fang chain
 		// and Sonic Break came ahead of the area whatever the count, and in a wall-to-wall pull most GCDs under No Mercy
-		// went into one enemy while the damage dealers drew the rest (concept 02, "Feindseligkeit im Pull"; A471).
+		// went into one enemy while the damage dealers drew the rest (concept 01, "Feindseligkeit im Pull"; A471).
 		var pack = EnemiesAroundMe();
-		var gnashingFangInPack = !FatedCirclePvE.EnoughLevel || pack < 3;
+		var gnashingFangInPack = GnashingFangStartsIn(pack);
 
 		// Sonic Break and Reign of Beasts wait for No Mercy below. Should No Mercy pass without room for
 		// them (a window without a GCD, downtime), Ready to Break or Ready to Reign would run out unused;
@@ -459,7 +467,7 @@ public sealed partial class GNB_Reborn : GunbreakerRotation
 			return true;
 		}
 
-		if (CartridgeSpender(out act))
+		if (CartridgeSpender(pack, out act))
 		{
 			if (IsAmmoCapped && BloodfestPvE.EnoughLevel && NoMercyPvE.Cooldown.WillHaveOneChargeGCD(1))
 			{
@@ -531,7 +539,7 @@ public sealed partial class GNB_Reborn : GunbreakerRotation
 			}
 		}
 
-		if (CartridgeSpender(out act))
+		if (CartridgeSpender(pack, out act))
 		{
 			if (Ammo > 3 && OvercappedAmmo() > 0)
 			{
@@ -553,7 +561,12 @@ public sealed partial class GNB_Reborn : GunbreakerRotation
 				// - Last GCD was Brutal Shell
 				// - Ready to Reign and last combo action was Keen Edge
 				// - Gnashing Fang is available and No Mercy is active
-				(IsAmmoCapped && (IsLastGCD(ActionID.BrutalShellPvE) || (HasReadyToReign && IsLastComboAction(false, KeenEdgePvE)) || (GnashingFangPvE.EnoughLevel && HasNoMercy)))
+				(IsAmmoCapped && (IsLastGCD(ActionID.BrutalShellPvE) || (HasReadyToReign && IsLastComboAction(false, KeenEdgePvE)) || (GnashingFangPvE.EnoughLevel && HasNoMercy))) ||
+
+				// Condition 4: No Mercy comes back only after the last boss falls. The cartridges go, but the one Gnashing
+				// Fang needs stays while it still comes back in time.
+				(AmmoComboStep == 0 && SavedForNothing(NoMercyPvE)
+					&& (!Presses(GnashingFangPvE) || Ammo > GnashingFangPvE.Action.PrimaryCostValue || SavedForNothing(GnashingFangPvE)))
 				)
 			{
 				return true;

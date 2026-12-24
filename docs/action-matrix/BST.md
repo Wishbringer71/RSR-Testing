@@ -1,6 +1,6 @@
 # BST — Abhängigkeitsmatrix
 
-Erzeugt von `.github/scripts/audit/generate_action_matrix.py` am 2026-12-14; nicht von Hand bearbeiten. Methode und Grenzen: `docs/rotation-flow/14-action-dependency-matrix.md`.
+Erzeugt von `.github/scripts/audit/generate_action_matrix.py` am 2026-12-24; nicht von Hand bearbeiten. Methode und Grenzen: `docs/rotation-flow/14-action-dependency-matrix.md`.
 
 - Basisrotation: `BeastmasterRotation`
 - Rotation: `RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs`
@@ -226,16 +226,16 @@ keine im Wirktext
 
 Jeder Aufruf der Aktion trägt eine eigene Bedingung; hält sie an, verfällt das Fenster (Konzept 14, „Werden die Fenster genutzt"). Kandidaten, von Hand bewertet.
 
-- Avalanche Axe: 3 Aufruf(e), **ohne Rückfall vor Ablauf**
-- Beastskin: 1 Aufruf(e), **ohne Rückfall vor Ablauf**
+- Avalanche Axe: 2 Aufruf(e), **ohne Rückfall vor Ablauf**
+- Beastskin: 2 Aufruf(e), **ohne Rückfall vor Ablauf**
 - Borrow: 1 Aufruf(e), **ohne Rückfall vor Ablauf**
 - Brutal Rage: 1 Aufruf(e), **ohne Rückfall vor Ablauf**
-- Gale Axe: 3 Aufruf(e), **ohne Rückfall vor Ablauf**
-- Mistral Axe: 3 Aufruf(e), **ohne Rückfall vor Ablauf**
+- Gale Axe: 2 Aufruf(e), **ohne Rückfall vor Ablauf**
+- Mistral Axe: 2 Aufruf(e), **ohne Rückfall vor Ablauf**
 - Risen Fall: 1 Aufruf(e), **ohne Rückfall vor Ablauf**
 - Scaleskin: 3 Aufruf(e), **ohne Rückfall vor Ablauf**
 - Seedsower: 1 Aufruf(e), **ohne Rückfall vor Ablauf**
-- Spinning Axe: 3 Aufruf(e), **ohne Rückfall vor Ablauf**
+- Spinning Axe: 2 Aufruf(e), **ohne Rückfall vor Ablauf**
 - Tempered Release: 1 Aufruf(e), **ohne Rückfall vor Ablauf**
 - Tempered Release: 1 Aufruf(e), **ohne Rückfall vor Ablauf**
 - Trick: 2 Aufruf(e), **ohne Rückfall vor Ablauf**

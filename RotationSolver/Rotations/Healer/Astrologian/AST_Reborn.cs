@@ -17,7 +17,8 @@ public sealed partial class AST_Reborn : AstrologianRotation
 
 	[RotationConfig(CombatType.PvE, Name = "Also into an enemy attack that hits in a series", Parent = nameof(MultiHitRestrict),
 		Tooltip = "In a fight: Macrocosmos also goes into an attack learned to hit the party several times in a "
-			+ "row, and heals the series back when it ends.")]
+			+ "row, and heals the series back when it ends.\nWith \"Keep the party heal tools out of a light hit "
+			+ "series\", only if its remaining damage drops the party below the area ability threshold.")]
 	public bool MacrocosmosOnSeries { get; set; } = true;
 
 	[RotationConfig(CombatType.PvE, Name = "Enable Swiftcast Restriction Logic to attempt to prevent actions other than Raise when you have swiftcast")]
@@ -191,7 +192,7 @@ public sealed partial class AST_Reborn : AstrologianRotation
 			}
 		}
 
-		if (!healsHeld && nextGCD.IsTheSameTo(false, HeliosConjunctionPvE, HeliosPvE))
+		if (!healsHeld && nextGCD.IsTheSameTo(false, HeliosConjunctionPvE, AspectedHeliosPvE, HeliosPvE))
 		{
 			if (PartyMembersForecastAverHP(true) < HoroscopeHeal && HoroscopePvE.CanUse(out act))
 			{
@@ -209,7 +210,7 @@ public sealed partial class AST_Reborn : AstrologianRotation
 			}
 		}
 
-		if (DivinationPvE.CanUse(out _) && UseBurstMedicine(out act))
+		if (InCombat && ((IsBurst && DivinationPvE.CanUse(out _)) || HasDivination) && UseBurstMedicine(out act))
 		{
 			return true;
 		}
@@ -443,12 +444,12 @@ public sealed partial class AST_Reborn : AstrologianRotation
 			return true;
 		}
 
-		if ((HasDivination || !DivinationPvE.Cooldown.WillHaveOneCharge(66) || !DivinationPvE.EnoughLevel) && InCombat && TheBalancePvE.CanUse(out act))
+		if ((HasDivination || !WaitsFor(DivinationPvE, inBurst: true, notWithin: 66) || SavedForNothing(DivinationPvE)) && InCombat && TheBalancePvE.CanUse(out act))
 		{
 			return true;
 		}
 
-		if ((HasDivination || !DivinationPvE.Cooldown.WillHaveOneCharge(66) || !DivinationPvE.EnoughLevel) && InCombat && TheSpearPvE.CanUse(out act))
+		if ((HasDivination || !WaitsFor(DivinationPvE, inBurst: true, notWithin: 66) || SavedForNothing(DivinationPvE)) && InCombat && TheSpearPvE.CanUse(out act))
 		{
 			return true;
 		}
@@ -463,7 +464,7 @@ public sealed partial class AST_Reborn : AstrologianRotation
 
 	protected override bool AttackAbility(IAction nextGCD, out IAction? act)
 	{
-		if (SimpleLord && InCombat && HasDivination && LordOfCrownsPvE.CanUse(out act))
+		if (SimpleLord && InCombat && (HasDivination || SavedForNothing(DivinationPvE)) && LordOfCrownsPvE.CanUse(out act))
 		{
 			return true;
 		}
@@ -494,15 +495,16 @@ public sealed partial class AST_Reborn : AstrologianRotation
 				return true;
 			}
 
-			if (((!StarMove && !IsMoving) || StarMove) && !HasGiantDominance && !HasEarthlyDominance && EarthlyStarPvE.CanUse(out act))
+			if (!HasGiantDominance && !HasEarthlyDominance
+				&& (StarMove ? CanUseWhileMoving(EarthlyStarPvE, out act) : !IsMoving && EarthlyStarPvE.CanUse(out act)))
 			{
 				return true;
 			}
 
 			if (!SimpleLord &&
 				(HasDivination
-				|| !DivinationPvE.Cooldown.WillHaveOneCharge(45)
-				|| !DivinationPvE.EnoughLevel
+				|| !WaitsFor(DivinationPvE, inBurst: true, notWithin: 45)
+				|| SavedForNothing(DivinationPvE)
 				|| UmbralDrawPvE.Cooldown.WillHaveOneCharge(3)) && LordOfCrownsPvE.CanUse(out act))
 			{
 				return true;
@@ -541,7 +543,9 @@ public sealed partial class AST_Reborn : AstrologianRotation
 			return base.DefenseAreaGCD(out act);
 		}
 
-		if ((NeutralSectPvE.CanUse(out _) || HasNeutralSect || IsLastAbility(false, NeutralSectPvE)) && HeliosConjunctionPvE.CanUse(out act, skipStatusProvideCheck: true))
+		// Below Helios Conjunction's level Aspected Helios lays the same barrier under Neutral Sect (concept 01, A1549).
+		if ((NeutralSectPvE.CanUse(out _) || HasNeutralSect || IsLastAbility(false, NeutralSectPvE))
+			&& (HeliosConjunctionPvE.EnoughLevel ? HeliosConjunctionPvE : AspectedHeliosPvE).CanUse(out act, skipStatusProvideCheck: true))
 		{
 			return true;
 		}
@@ -672,13 +676,21 @@ public sealed partial class AST_Reborn : AstrologianRotation
 
 		// Into a learned series also outside the area-defence flag: most series are instant attacks without a cast, and
 		// every further hit is compiled (concept 08, A468).
-		if (MultiHitRestrict && MacrocosmosOnSeries && HitSeriesHitsLeft > 0 && MacrocosmosPvE.CanUse(out act, skipAoeCheck: true))
+		if (MultiHitRestrict && MacrocosmosOnSeries && HitSeriesHitsLeft > 0 && MacrocosmosPvE.CanUse(out act, skipAoeCheck: true)
+			&& HitSeries.CallsForPartyHeal(out _))
 		{
 			return true;
 		}
 
 		// Ahead of the damage filler: as bottom-of-list it only ever fired on the first pull.
 		if (TrySustainAspectedBeneficOnTank(out act))
+		{
+			return true;
+		}
+
+		var dueCombust = CombustIiiPvE.EnoughLevel ? CombustIiiPvE : CombustIiPvE.EnoughLevel ? CombustIiPvE : CombustPvE;
+		if (GravityPvE.EnoughLevel && DotPlanner.BeatsArea(dueCombust, GravityIiPvE.EnoughLevel ? GravityIiPvE : GravityPvE)
+			&& dueCombust.CanUse(out act))
 		{
 			return true;
 		}
@@ -726,13 +738,11 @@ public sealed partial class AST_Reborn : AstrologianRotation
 			return true;
 		}
 
-		// No spell with a cast time can start: Combust again before it is due, where that pays per MP at least as well as
-		// the filler (concept 03, "C6", A603).
+		// No spell with a cast time can start: Combust again before it is due, where the MP allow it
+		// (concept 03, "Ein DoT vor seiner Zeit", A603, A1450).
 		var combust = CombustIiiPvE.EnoughLevel ? CombustIiiPvE : CombustIiPvE.EnoughLevel ? CombustIiPvE : CombustPvE;
-		var malefic = FallMaleficPvE.EnoughLevel ? FallMaleficPvE : MaleficIvPvE.EnoughLevel ? MaleficIvPvE
-			: MaleficIiiPvE.EnoughLevel ? MaleficIiiPvE : MaleficIiPvE.EnoughLevel ? MaleficIiPvE : MaleficPvE;
 		if (CastStartBlocked && combust.CanUse(out act, skipStatusProvideCheck: true)
-			&& DotWorthWhileCastBlocked(combust, malefic, combust.Target.Target))
+			&& DotWorthWhileCastBlocked(combust, combust.Target.Target))
 		{
 			return true;
 		}

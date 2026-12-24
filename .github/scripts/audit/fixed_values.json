@@ -216,7 +216,7 @@
    ],
    "status": "exception",
    "loop": "A340",
-   "reason": "Enemy count that marks a dungeon pull, a player's judgement and a user setting: no sheet says how many enemies make a pull. The white mage's Regen is the reference of the healers' pre-pull rule (A184, concept 15, V1); its default and range are the ones the shield healers and the astrologian copy (A340)."
+   "reason": "Enemy count that marks a dungeon pull, a player's judgement and a user setting: no sheet says how many enemies make a pull. The white mage's Regen is the reference of the healers' pre-pull rule (A184, concept 02, \"Pflege auf dem Tank im Pull\"); its default and range are the ones the shield healers and the astrologian copy (A340)."
   },
   {
    "file": "RotationSolver/Rotations/Healer/Astrologian/AST_Reborn.cs",
@@ -226,7 +226,7 @@
    ],
    "status": "exception",
    "loop": "A340",
-   "reason": "Enemy count that marks a dungeon pull, a player's judgement and a user setting: no sheet says how many enemies make a pull. The white mage's Regen is the reference of the healers' pre-pull rule (A184, concept 15, V1); its default and range are the ones the shield healers and the astrologian copy (A340)."
+   "reason": "Enemy count that marks a dungeon pull, a player's judgement and a user setting: no sheet says how many enemies make a pull. The white mage's Regen is the reference of the healers' pre-pull rule (A184, concept 02, \"Pflege auf dem Tank im Pull\"); its default and range are the ones the shield healers and the astrologian copy (A340)."
   },
   {
    "file": "RotationSolver/Rotations/Healer/Astrologian/AST_Reborn.cs",
@@ -236,7 +236,7 @@
    ],
    "status": "exception",
    "loop": "A340",
-   "reason": "Enemy count that marks a dungeon pull, a player's judgement and a user setting: no sheet says how many enemies make a pull. The white mage's Regen is the reference of the healers' pre-pull rule (A184, concept 15, V1); its default and range are the ones the shield healers and the astrologian copy (A340)."
+   "reason": "Enemy count that marks a dungeon pull, a player's judgement and a user setting: no sheet says how many enemies make a pull. The white mage's Regen is the reference of the healers' pre-pull rule (A184, concept 02, \"Pflege auf dem Tank im Pull\"); its default and range are the ones the shield healers and the astrologian copy (A340)."
   },
   {
    "file": "RotationSolver/Rotations/Healer/Astrologian/AST_Reborn.cs",
@@ -246,7 +246,7 @@
    ],
    "status": "exception",
    "loop": "A340",
-   "reason": "Enemy count that marks a dungeon pull, a player's judgement and a user setting: no sheet says how many enemies make a pull. The white mage's Regen is the reference of the healers' pre-pull rule (A184, concept 15, V1); its default and range are the ones the shield healers and the astrologian copy (A340)."
+   "reason": "Enemy count that marks a dungeon pull, a player's judgement and a user setting: no sheet says how many enemies make a pull. The white mage's Regen is the reference of the healers' pre-pull rule (A184, concept 02, \"Pflege auf dem Tank im Pull\"); its default and range are the ones the shield healers and the astrologian copy (A340)."
   },
   {
    "file": "RotationSolver/Rotations/Healer/WhiteMage/WHM_Reborn.cs",
@@ -267,7 +267,7 @@
    ],
    "status": "exception",
    "loop": "A340",
-   "reason": "Enemy count that marks a dungeon pull, a player's judgement and a user setting: no sheet says how many enemies make a pull. The white mage's Regen is the reference of the healers' pre-pull rule (A184, concept 15, V1); its default and range are the ones the shield healers and the astrologian copy (A340)."
+   "reason": "Enemy count that marks a dungeon pull, a player's judgement and a user setting: no sheet says how many enemies make a pull. The white mage's Regen is the reference of the healers' pre-pull rule (A184, concept 02, \"Pflege auf dem Tank im Pull\"); its default and range are the ones the shield healers and the astrologian copy (A340)."
   },
   {
    "file": "RotationSolver/Rotations/Healer/WhiteMage/WHM_Reborn.cs",
@@ -277,7 +277,7 @@
    ],
    "status": "exception",
    "loop": "A340",
-   "reason": "Enemy count that marks a dungeon pull, a player's judgement and a user setting: no sheet says how many enemies make a pull. The white mage's Regen is the reference of the healers' pre-pull rule (A184, concept 15, V1); its default and range are the ones the shield healers and the astrologian copy (A340)."
+   "reason": "Enemy count that marks a dungeon pull, a player's judgement and a user setting: no sheet says how many enemies make a pull. The white mage's Regen is the reference of the healers' pre-pull rule (A184, concept 02, \"Pflege auf dem Tank im Pull\"); its default and range are the ones the shield healers and the astrologian copy (A340)."
   },
   {
    "file": "RotationSolver/Rotations/Healer/WhiteMage/WHM_Reborn.cs",
@@ -318,7 +318,7 @@
    ],
    "status": "exception",
    "loop": "A340",
-   "reason": "Enemy count that marks a dungeon pull, a player's judgement and a user setting: no sheet says how many enemies make a pull. The white mage's Regen is the reference of the healers' pre-pull rule (A184, concept 15, V1); its default and range are the ones the shield healers and the astrologian copy (A340)."
+   "reason": "Enemy count that marks a dungeon pull, a player's judgement and a user setting: no sheet says how many enemies make a pull. The white mage's Regen is the reference of the healers' pre-pull rule (A184, concept 02, \"Pflege auf dem Tank im Pull\"); its default and range are the ones the shield healers and the astrologian copy (A340)."
   },
   {
    "file": "RotationSolver/Rotations/Healer/WhiteMage/WHM_Reborn.cs",
@@ -328,7 +328,7 @@
    ],
    "status": "exception",
    "loop": "A340",
-   "reason": "Enemy count that marks a dungeon pull, a player's judgement and a user setting: no sheet says how many enemies make a pull. The white mage's Regen is the reference of the healers' pre-pull rule (A184, concept 15, V1); its default and range are the ones the shield healers and the astrologian copy (A340)."
+   "reason": "Enemy count that marks a dungeon pull, a player's judgement and a user setting: no sheet says how many enemies make a pull. The white mage's Regen is the reference of the healers' pre-pull rule (A184, concept 02, \"Pflege auf dem Tank im Pull\"); its default and range are the ones the shield healers and the astrologian copy (A340)."
   },
   {
    "file": "RotationSolver/Rotations/Healer/WhiteMage/WHM_Reborn.cs",
@@ -339,26 +339,6 @@
    "status": "exception",
    "loop": "A340",
    "reason": "Enemy count that marks a group pull for holding Holy under The Blackest Night - the owner's qualification 'group pulls only' (concept 10), a player's judgement and a user setting; no sheet says how many enemies make a pull (A340)."
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/BlueMage/BLU_Reborn.cs",
-   "code": "if (DevourPvE.CanUse(out act, skipStatusProvideCheck: Player?.GetEffectiveHpPercent() <= DevourHealThreshold * 100f || IsTank))",
-   "values": [
-    "100"
-   ],
-   "status": "exception",
-   "loop": "A518",
-   "reason": "Unit conversion, not a game value: the setting is a share and the method answers in percent; in his profile since 03.11.2026 - the Blue Mage named, Occult Crescent played (A518, C153)."
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/BlueMage/BLU_Reborn.cs",
-   "code": "if (MissilePvE.Target.Target != null && MissilePvE.Target.Target.GetEffectiveHpPercent() >= TheMissileKnowsWhereItIs * 100f)",
-   "values": [
-    "100"
-   ],
-   "status": "exception",
-   "loop": "A518",
-   "reason": "Unit conversion, not a game value: the setting is a share and the method answers in percent; in his profile since 03.11.2026 - the Blue Mage named, Occult Crescent played (A518, C153)."
   },
   {
    "file": "RotationSolver/Rotations/Magical/Pictomancer/PCT_Reborn.cs",
@@ -445,8 +425,8 @@
    "reason": "Quantor of A48: at least two (only an area effect reaches more than one) and at least half of the enemies in reach (the throttled part no smaller than the rest); the same share rule as the stun condition. No figure of the game (A340)."
   },
   {
-   "file": "RotationSolver/Updaters/StateUpdater.cs",
-   "code": "var areaHotRatio = partyCount > 2 ? PartyHealingOfTimeRatio() : 0f;",
+   "file": "RotationSolver/Updaters/StateUpdater.HealTarget.cs",
+   "code": "private static float AreaHotRatio(int partyCount) => partyCount > 2 ? PartyHealingOfTimeRatio() : 0f;",
    "values": [
     "2"
    ],
@@ -583,7 +563,7 @@
    ],
    "status": "exception",
    "loop": "A184",
-   "reason": "Enemy count that marks a dungeon pull, a player's judgement and a user setting; the owner's rule for shield healers is 'the same conditions as the white mage's Regen' (concept 15, V1), so the default and range are those of PreRegenMin*/PreAspectedBeneficMin*. Not derivable from game data: no sheet says how many enemies make a pull"
+   "reason": "Enemy count that marks a dungeon pull, a player's judgement and a user setting; the owner's rule for shield healers is 'the same conditions as the white mage's Regen' (concept 02, \"Pflege auf dem Tank im Pull\"), so the default and range are those of PreRegenMin*/PreAspectedBeneficMin*. Not derivable from game data: no sheet says how many enemies make a pull"
   },
   {
    "file": "RotationSolver/Rotations/Healer/Sage/SGE_Reborn.cs",
@@ -593,7 +573,7 @@
    ],
    "status": "exception",
    "loop": "A184",
-   "reason": "Enemy count that marks a dungeon pull, a player's judgement and a user setting; the owner's rule for shield healers is 'the same conditions as the white mage's Regen' (concept 15, V1), so the default and range are those of PreRegenMin*/PreAspectedBeneficMin*. Not derivable from game data: no sheet says how many enemies make a pull"
+   "reason": "Enemy count that marks a dungeon pull, a player's judgement and a user setting; the owner's rule for shield healers is 'the same conditions as the white mage's Regen' (concept 02, \"Pflege auf dem Tank im Pull\"), so the default and range are those of PreRegenMin*/PreAspectedBeneficMin*. Not derivable from game data: no sheet says how many enemies make a pull"
   },
   {
    "file": "RotationSolver/Rotations/Healer/Sage/SGE_Reborn.cs",
@@ -603,7 +583,7 @@
    ],
    "status": "exception",
    "loop": "A184",
-   "reason": "Enemy count that marks a dungeon pull, a player's judgement and a user setting; the owner's rule for shield healers is 'the same conditions as the white mage's Regen' (concept 15, V1), so the default and range are those of PreRegenMin*/PreAspectedBeneficMin*. Not derivable from game data: no sheet says how many enemies make a pull"
+   "reason": "Enemy count that marks a dungeon pull, a player's judgement and a user setting; the owner's rule for shield healers is 'the same conditions as the white mage's Regen' (concept 02, \"Pflege auf dem Tank im Pull\"), so the default and range are those of PreRegenMin*/PreAspectedBeneficMin*. Not derivable from game data: no sheet says how many enemies make a pull"
   },
   {
    "file": "RotationSolver/Rotations/Healer/Sage/SGE_Reborn.cs",
@@ -613,7 +593,7 @@
    ],
    "status": "exception",
    "loop": "A184",
-   "reason": "Enemy count that marks a dungeon pull, a player's judgement and a user setting; the owner's rule for shield healers is 'the same conditions as the white mage's Regen' (concept 15, V1), so the default and range are those of PreRegenMin*/PreAspectedBeneficMin*. Not derivable from game data: no sheet says how many enemies make a pull"
+   "reason": "Enemy count that marks a dungeon pull, a player's judgement and a user setting; the owner's rule for shield healers is 'the same conditions as the white mage's Regen' (concept 02, \"Pflege auf dem Tank im Pull\"), so the default and range are those of PreRegenMin*/PreAspectedBeneficMin*. Not derivable from game data: no sheet says how many enemies make a pull"
   },
   {
    "file": "RotationSolver/Rotations/Magical/RedMage/RedMageRotation.cs",
@@ -818,7 +798,7 @@
   },
   {
    "file": "RotationSolver/Rotations/Melee/Viper/VPR_Reborn.cs",
-   "code": "if (InCombat && NoAbilityReady && IsBurst && SerpentsIrePvE.EnoughLevel && SerpentsIrePvE.Cooldown.WillHaveOneCharge(5)",
+   "code": "if (InCombat && NoAbilityReady && (SerpentsIrePvE.EnoughLevel ? IsBurst && SerpentsIrePvE.Cooldown.WillHaveOneCharge(5) : GroupBurstWindow)",
    "values": [
     "5"
    ],
@@ -874,7 +854,7 @@
    ],
    "status": "exception",
    "loop": "A359",
-   "reason": "Slider step of a health share the owner sets (\"Health the big mitigation waits for\"); a step of the settings window, not a figure of the game (A359)."
+   "reason": "Slider step of a health share the owner sets (\"Health your mitigation waits for\"); a step of the settings window, not a figure of the game (A359)."
   },
   {
    "file": "RotationSolver/Configuration/Configs.CombatAndTarget.cs",
@@ -884,7 +864,7 @@
    ],
    "status": "exception",
    "loop": "A359",
-   "reason": "Default of the line a tank's big mitigation waits for in a pull - the owner's posture, which the setting leaves to him. No sheet states it; chosen in tank_pull_defense_model.py, where 30 % had the fewest deaths or least time under 30 % against 15, 45 and 65 % (A359)."
+   "reason": "Default of the line a tank's big mitigation waits for in a pull - the owner's posture, which the setting leaves to him. No sheet states it; chosen in tank_pull_defense_model.py with the critical class and the invulnerability in play: from 15 to 30 % the deaths lie together, 40 % costs more in every case, and a deeper line costs the healer more GCD heals (A359, A1332)."
   },
   {
    "file": "RotationSolver/Configuration/Configs.Migration.cs",
@@ -897,26 +877,6 @@
    "reason": "Not a rule value: it recognises upstream's former default of the interrupt and provoke delays in a stored configuration, to cut exactly that to none on load"
   },
   {
-   "file": "RotationSolver/Rotations/Core/CustomRotation_DefenseHold.cs",
-   "code": "&& (measured || !RampartPvE.Cooldown.IsCoolingDown || RampartPvE.Cooldown.ElapsedAfter(60))",
-   "values": [
-    "60"
-   ],
-   "status": "exception",
-   "loop": "A359",
-   "reason": "Upstream's spacing of the big mitigation after Rampart, moved unchanged from the four tank rotations into one place for the path with the pull hold off or the defence opened by something else than the pull. With the hold on in a pull the measured fall replaces it - the model found the spacing only cost there (A359)."
-  },
-  {
-   "file": "RotationSolver/Rotations/Core/CustomRotation_DefenseHold.cs",
-   "code": "if ((!big.EnoughLevel || measured || (current.Cooldown.IsCoolingDown && current.Cooldown.ElapsedAfter(30)))",
-   "values": [
-    "30"
-   ],
-   "status": "exception",
-   "loop": "A359",
-   "reason": "Upstream's spacing of Rampart after the big mitigation, moved unchanged from the four tank rotations for the same paths as the 60 s beside it; replaced by the measured fall under the pull hold (A359)."
-  },
-  {
    "file": "RotationSolver/Engine/Helpers/TankbusterForecast.cs",
    "code": "return since > 2f * gap ? float.PositiveInfinity : Math.Max(0f, gap - since);",
    "values": [
@@ -924,7 +884,7 @@
    ],
    "status": "exception",
    "loop": "A361",
-   "reason": "Two of the shortest gaps between tankbusters on the player in this fight without one: the fight has moved on (a phase without them), and nothing is kept for one any more. One gap overdue still counts as one due now - a late tankbuster is the likelier reading. The game states no spacing of an encounter's tankbusters; the count of gaps is the rule's own threshold, its cost named in A361: after a phase change the auto-attacks meet held mitigation for at most one more gap."
+   "reason": "Two of the shortest gaps between tankbusters on the player in this fight without one: the fight has moved on (a phase without them), and nothing is kept for one any more. One gap overdue still counts as one due now - a late tankbuster is the likelier reading. The game states no spacing of an encounter's tankbusters; the count of gaps is the rule's own threshold, two of them outlive 1.5, 1.75, 2.5 and every limit taken from the spread of the fight in tank_pull_defense_model.py --limits (A1381): after a phase change the auto-attacks meet held mitigation for at most one more gap."
   },
   {
    "file": "RotationSolver/Engine/Helpers/ActionHelper.Timing.cs",
@@ -968,8 +928,8 @@
    "reason": "Upstream's opener branch (a1013370d), unchanged in its values; the fork changes only how the elapsed time is asked, so a fight joined at plugin load has no opener (A1033). 60 is the Battery of Air Anchor, Chain Saw and Excavator at 20 each, the three tool GCDs before the opener's Queen; 15 s bounds the branch to the opener, about six GCDs, after which the Battery steps below decide."
   },
   {
-   "file": "RotationSolver/Rotations/Tank/Gunbreaker/GNB_Reborn.cs",
-   "code": "var gnashingFangInPack = !FatedCirclePvE.EnoughLevel || pack < 3;",
+   "file": "RotationSolver/Rotations/Tank/Gunbreaker/GNB_Reborn.Universal.cs",
+   "code": "return FatedCirclePvE.EnoughLevel ? pack < 3 : ChainOutdamagesAreaCombo(pack);",
    "values": [
     "3"
    ],
@@ -1210,7 +1170,7 @@
   },
   {
    "file": "RotationSolver/UI/MainWindow/MainWindow_Learned.cs",
-   "code": "_ = ImGui.InputTextWithHint(\"##Searching the learned tables\", \"Name or ID\", ref _learnedSearching, 50);",
+   "code": "_ = ImGui.InputTextWithHint(\"##Searching the learned tables\", Loc.Text(\"Name or ID\"), ref _learnedSearching, 50);",
    "values": [
     "50"
    ],
@@ -1237,16 +1197,6 @@
    "status": "exception",
    "loop": "A507",
    "reason": "Unit conversion, not a game value: GetEffectiveHpPercent answers in percent and HealthForDyingTanks is a share, as in the critical class (A154, A340, A507)."
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/BlueMage/BlueMageRotation.Jobs.cs",
-   "code": "var gain = damageUp / 100f * (burst + (filler * fillers));",
-   "values": [
-    "100"
-   ],
-   "status": "exception",
-   "loop": "A507",
-   "reason": "Unit conversion, not a game value: Moon Flute's effect text states the damage increase in percent (A507)."
   },
   {
    "file": "RotationSolver/Rotations/Limited/Beastmaster/BeastmasterCrucibleTeam.cs",
@@ -1433,13 +1383,13 @@
   },
   {
    "file": "RotationSolver/Engine/Helpers/CrucibleBoard.cs",
-   "code": "private const float WeaknessBonusFallback = 0.27f;",
+   "code": "private const float WeaknessBonusStart = 0.27f;",
    "values": [
     "0.27f"
    ],
    "status": "exception",
    "loop": "A582",
-   "reason": "The Crucible's weakness bonus as measured in his ACT logs of 04 and 05.11.2026 (first board): 18 pairs of one action on a weak and an equally armoured other enemy (same PhysResistance or MagResistance grade in XBMBattleDetail), medians of plain hits, weighted 1.271 (range 1.21-1.40, physical and magic alike). No source states the bonus. A fallback from measurement until the board measures its own (WeaknessBonus), not a game value; the measurement replaces it."
+   "reason": "The Crucible's weakness bonus as measured in his ACT logs of 04 and 05.11.2026 (first board): 18 pairs of one action on a weak and an equally armoured other enemy (same PhysResistance or MagResistance grade in XBMBattleDetail), medians of plain hits, weighted 1.271 (range 1.21-1.40, physical and magic alike). No source states the bonus. A start value from measurement, not a game value, held against what the board measures (WeaknessBonus, A1250); over 26 logs the sessions with many pairs measured 24 to 33 %."
   },
   {
    "file": "RotationSolver/Engine/Helpers/CrucibleBoard.cs",
@@ -1475,16 +1425,6 @@
    "reason": "The ClassJob sheet's Role of the ranged jobs (xivapi v2, 05.11.2026: BRD, BLM, RDM, PCT, BLU carry 3; JobRole's own ordinal 3 is the unused \"Ranged\"); an identifier of the game. Concept 03, \"Gegner mit Stacheln\": they attack from range."
   },
   {
-   "file": "RotationSolver/Engine/Helpers/ObjectHelper.Universal.cs",
-   "code": "private const byte HealerRole = 4;",
-   "values": [
-    "4"
-   ],
-   "status": "exception",
-   "loop": "A588",
-   "reason": "The ClassJob sheet's Role of the healers (xivapi v2, 05.11.2026: WHM 4; JobRole.Healer is the same ordinal); an identifier of the game. Concept 03, \"Gegner mit Stacheln\": healers attack from range."
-  },
-  {
    "file": "RotationSolver/Engine/Helpers/KillOrder.cs",
    "code": "([14556, 14555], 48214), // younger and elder tablitaur piece: Endless Slashes, then the arena is hit",
    "values": [
@@ -1494,7 +1434,7 @@
    ],
    "status": "exception",
    "loop": "A588",
-   "reason": "BNpcName rows of the younger and elder tablitaur piece (xivapi v2, 05.11.2026) and the Action row of Endless Slashes, the survivor's 9 s cast before a hit across the arena (Action 48214 Cast100ms 90; BossModReborn 27be42256: \"Enrage - if one dies before the other too early\"); identifiers of the game. Concept 01, K12."
+   "reason": "BNpcName rows of the younger and elder tablitaur piece (xivapi v2, 05.11.2026) and the Action row of Endless Slashes, the survivor's 9 s cast before a hit across the arena (Action 48214 Cast100ms 90; BossModReborn 27be42256: \"Enrage - if one dies before the other too early\"); identifiers of the game. Concept 21, K12."
   },
   {
    "file": "RotationSolver/Engine/Helpers/KillOrder.cs",
@@ -1505,29 +1445,29 @@
    ],
    "status": "exception",
    "loop": "A588",
-   "reason": "BNpcName row of the lamia piece and Action row of its Raise, a 10 s cast on a dead lamia (xivapi v2, 05.11.2026; BossModReborn 27be42256); identifiers of the game. Concept 01, K12."
+   "reason": "BNpcName row of the lamia piece and Action row of its Raise, a 10 s cast on a dead lamia (xivapi v2, 05.11.2026; BossModReborn 27be42256); identifiers of the game. Concept 21, K12."
   },
   {
    "file": "RotationSolver/Engine/Helpers/KillOrder.cs",
-   "code": "(14656, 14655, true), // morpho piece while an abaddon piece lives: its death confuses you",
+   "code": "(14656, 14655, AreaRule.Never), // morpho piece while an abaddon piece lives: its death confuses you",
    "values": [
     "14656",
     "14655"
    ],
    "status": "exception",
    "loop": "A588",
-   "reason": "BNpcName rows of the morpho piece and the abaddon piece (xivapi v2, 05.11.2026); identifiers of the game. Concept 01, K12: a morpho's death confuses you while an abaddon lives (BossModReborn 27be42256, GluttonyCombo 1.0.4.305)."
+   "reason": "BNpcName rows of the morpho piece and the abaddon piece (xivapi v2, 05.11.2026); identifiers of the game. Concept 21, K12: a morpho's death confuses you while an abaddon lives (BossModReborn 27be42256, GluttonyCombo 1.0.4.305)."
   },
   {
    "file": "RotationSolver/Engine/Helpers/KillOrder.cs",
-   "code": "(14655, 14656, false), // abaddon piece while a morpho piece lives: it must eat them first",
+   "code": "(14655, 14656, AreaRule.UnderOwnHit), // abaddon piece while a morpho piece lives: it must eat them first",
    "values": [
     "14655",
     "14656"
    ],
    "status": "exception",
    "loop": "A588",
-   "reason": "BNpcName rows of the abaddon piece and the morpho piece (xivapi v2, 05.11.2026); identifiers of the game. Concept 01, K12: the abaddon eats the morphos and must not fall before them."
+   "reason": "BNpcName rows of the abaddon piece and the morpho piece (xivapi v2, 05.11.2026); identifiers of the game. Concept 21, K12: the abaddon eats the morphos and must not fall before them."
   },
   {
    "file": "RotationSolver/Engine/Helpers/KillOrder.cs",
@@ -1537,7 +1477,7 @@
    ],
    "status": "exception",
    "loop": "A588",
-   "reason": "BNpcName row of the myconid piece (xivapi v2, 05.11.2026); an identifier of the game. Concept 01, K12."
+   "reason": "BNpcName row of the myconid piece (xivapi v2, 05.11.2026); an identifier of the game. Concept 21, K12."
   },
   {
    "file": "RotationSolver/Engine/Helpers/KillOrder.cs",
@@ -1547,7 +1487,7 @@
    ],
    "status": "exception",
    "loop": "A588",
-   "reason": "BNpcName row of the mindflayer piece (BossModReborn 27be42256 NameID 14633u, the Second Master's Board); an identifier of the game. Concept 01, K12."
+   "reason": "BNpcName row of the mindflayer piece (BossModReborn 27be42256 NameID 14633u, the Second Master's Board); an identifier of the game. Concept 21, K12."
   },
   {
    "file": "RotationSolver/Engine/Helpers/KillOrder.cs",
@@ -1557,7 +1497,7 @@
    ],
    "status": "exception",
    "loop": "A588",
-   "reason": "The event object of a Void Water III puddle (BossModReborn 27be42256: WaterPuddle = 0x1E9998, EventObj type); an identifier of the game. Concept 01, K12."
+   "reason": "The event object of a Void Water III puddle (BossModReborn 27be42256: WaterPuddle = 0x1E9998, EventObj type); an identifier of the game. Concept 21, K12."
   },
   {
    "file": "RotationSolver/Engine/Helpers/KillOrder.cs",
@@ -1567,7 +1507,7 @@
    ],
    "status": "exception",
    "loop": "A588",
-   "reason": "Action row of Void Water III, whose EffectRange (8 y in the sheet, xivapi v2, 05.11.2026) is read at runtime as the puddle's radius; an identifier of the game. Concept 01, K12."
+   "reason": "Action row of Void Water III, whose EffectRange (8 y in the sheet, xivapi v2, 05.11.2026) is read at runtime as the puddle's radius; an identifier of the game. Concept 21, K12."
   },
   {
    "file": "RotationSolver/Engine/Helpers/KillOrder.cs",
@@ -1577,7 +1517,7 @@
    ],
    "status": "exception",
    "loop": "A588",
-   "reason": "The event state of a spent water puddle, as BossModReborn 27be42256 filters it (MindFlayerPiece.GetVoidzones: EventState != 7); a value of the client no sheet states, taken from that tool source. Concept 01, K12."
+   "reason": "The event state of a spent water puddle, as BossModReborn 27be42256 filters it (MindFlayerPiece.GetVoidzones: EventState != 7); a value of the client no sheet states, taken from that tool source. Concept 21, K12."
   },
   {
    "file": "RotationSolver/Engine/Helpers/KillOrder.cs",
@@ -2064,16 +2004,6 @@
   },
   {
    "file": "RotationSolver/Engine/Helpers/CrucibleBoard.cs",
-   "code": "private const float PlayerShareFallback = 0.68f;",
-   "values": [
-    "0.68"
-   ],
-   "status": "exception",
-   "loop": "A830",
-   "reason": "Fallback from measurement until RSR has seen the player's own hits: his share of the team's damage on the enemies in his ACT logs of 15.11.2026 (Crucible, two sessions: 369,979 his, 177,261 his familiars'). Replaced by the measured share with his first hit (A830)."
-  },
-  {
-   "file": "RotationSolver/Engine/Helpers/CrucibleBoard.cs",
    "code": "private const float CritGainFallback = 0.42f;",
    "values": [
     "0.42"
@@ -2091,16 +2021,6 @@
    "status": "exception",
    "loop": "A830",
    "reason": "The game's mark of a critical hit in an action effect's first parameter (ACT's effect flags 0x2000; damage of critical hits 1.4 times the plain ones in his logs of 15.11.2026): a bit of the game's layout, not a figure (A830)."
-  },
-  {
-   "file": "RotationSolver/Engine/Helpers/CrucibleBoard.cs",
-   "code": "private const float AutoTakenFallback = 0.57f;",
-   "values": [
-    "0.57"
-   ],
-   "status": "exception",
-   "loop": "A830",
-   "reason": "Fallback from measurement until RSR has seen a hit on the player: the share of his damage taken in the Crucible that came from enemy auto-attacks (ActionCategory Auto-attack) in his ACT logs of 15.11.2026, board 2: 3,239 of 5,631. Replaced by the measured share (A830)."
   },
   {
    "file": "RotationSolver/Engine/Helpers/CrucibleBoard.cs",
@@ -2316,7 +2236,7 @@
   },
   {
    "file": "RotationSolver/Rotations/Core/CustomRotation_GCD.cs",
-   "code": "if (Player != null && DataCenter.IsPvP && Service.Config.PvpGcdLockControl && Player.GetEffectiveHpPercent() < 50f",
+   "code": "if (Player != null && DataCenter.IsPvP && Service.Config.PvpGcdLockControl && Presses(RecuperatePvP) && Player.GetEffectiveHpPercent() < 50f",
    "values": [
     "50"
    ],
@@ -2832,8 +2752,8 @@
    "reason": "The action sheet counts recast in tenths of a second (Recast100ms); the conversion to seconds, not a figure of the game (A904)."
   },
   {
-   "file": "RotationSolver/Rotations/Melee/Samurai/SAM_Reborn.cs",
-   "code": "if ((!HiganbanaTargets || NumberOfAllHostilesInRange < 2) && HasFugetsuAndFuka && !WillFugetsuEnd && !WillFukaEnd && !MidareSetsugekkaReady)",
+   "file": "RotationSolver/Rotations/Melee/Samurai/SAM_Reborn.Universal.cs",
+   "code": "&& (!HiganbanaTargets || NumberOfAllHostilesInRange < 2)",
    "values": [
     "2"
    ],
@@ -3065,17 +2985,6 @@
   },
   {
    "file": "RotationSolver/Engine/Helpers/CrucibleBoard.cs",
-   "code": "private const float RecoveryRateFallback = 10f / 22.75f;",
-   "values": [
-    "10",
-    "22.75"
-   ],
-   "status": "exception",
-   "loop": "A1026",
-   "reason": "Recoveries seen against those the stated chance let expect in his ACT logs of 11.11.-06.12.2026 (10 in 22.75). A fallback from measurement until five own expected recoveries (A1026)."
-  },
-  {
-   "file": "RotationSolver/Engine/Helpers/CrucibleBoard.cs",
    "code": "private const double RecoveriesMeasured = 5d;",
    "values": [
     "5"
@@ -3093,17 +3002,6 @@
    "status": "exception",
    "loop": "A1026",
    "reason": "Critical hits with critical hit power worn after which its gain per point counts - a statistical floor, not a game value (A1026)."
-  },
-  {
-   "file": "RotationSolver/Engine/Helpers/CrucibleBoard.cs",
-   "code": "internal static readonly uint[] IntentionalCombos = [44914, 44915];",
-   "values": [
-    "44914",
-    "44915"
-   ],
-   "status": "exception",
-   "loop": "A1026",
-   "reason": "Action rows of Intentional Combo: Sunstrider and Moonstalker (xivapi v2), identities the source generator lists no enum entry for, as ComboActions (A889, A1026)."
   },
   {
    "file": "RotationSolver/Engine/Helpers/CrucibleBoard.cs",
@@ -3214,6 +3112,2663 @@
    "status": "exception",
    "loop": "A1062",
    "reason": "The runs kept per Crucible board for Score's odds (Z29): odd so a majority never ties, the smallest odd count above twice the spread threshold (SpreadRuns 2, A729) so a majority stands on more runs than that threshold; more would hold an earlier game version longer. A count of the store, chosen against that trade-off, not a figure of the game (A1062)."
+  },
+  {
+   "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs",
+   "code": "var worstClicks = 2 * Horns.Length;",
+   "values": [
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1188",
+   "reason": "Clicks the worst horn order needs on the Crucible horn screen: each horn cleared once and picked once (K6, 'Klicks'). A count of the toggle mechanics, not a figure of the game (A1188)."
+  },
+  {
+   "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs",
+   "code": "if (_hornScreenClicks >= 2 * worstClicks)",
+   "values": [
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1188",
+   "reason": "Click limit of the Crucible horn screen: twice the worst order, so clicks the screen swallows are covered and a screen that never takes a click still ends in a trace line instead of clicking on (K6, 'Klicks'). A margin chosen against that trade-off, not a figure of the game (A1188)."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/CrucibleRoute.Ground.cs",
+   "code": "var least = count > 1 ? gaps[count - 2] : float.MaxValue;",
+   "values": [
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1231",
+   "reason": "Counting, not a tuned value: n groups are cut at the n - 1 widest gaps, and the last of those in a list from zero has the index n - 2 (A1231)."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/CrucibleRoute.Ground.cs",
+   "code": "return least / 2f;",
+   "values": [
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1231",
+   "reason": "Geometry, not a tuned value: nearer than half the least distance between two spaces to one of them is nearer to it than to any other (A1231)."
+  },
+  {
+   "file": "RotationSolver/Configuration/FileReplace.cs",
+   "code": "private const int Attempts = 3;",
+   "values": [
+    "3"
+   ],
+   "status": "exception",
+   "loop": "A1233",
+   "reason": "Upstream's own number of attempts of WriteFile, moved here: no figure of the game. In every refusal with an outcome in the traces up to 16.12.2026 (three) the second attempt wrote the file (A1233)."
+  },
+  {
+   "file": "RotationSolver/Configuration/FileReplace.cs",
+   "code": "private const int PauseMs = 1000;",
+   "values": [
+    "1000"
+   ],
+   "status": "exception",
+   "loop": "A1233",
+   "reason": "Upstream's own pause between two attempts of WriteFile, moved here: how long another program holds a file is no figure of the game, and one second was enough in every refusal traced (A1233)."
+  },
+  {
+   "file": "RotationSolver/Configuration/FileReplace.cs",
+   "code": "private const uint ReplaceExisting = 0x1; // MOVEFILE_REPLACE_EXISTING",
+   "values": [
+    "0x1"
+   ],
+   "status": "exception",
+   "loop": "A1233",
+   "reason": "Flag of the Windows function MoveFileEx, fixed by its interface (A1233)."
+  },
+  {
+   "file": "RotationSolver/Rotations/Limited/Beastmaster/BeastmasterCrucibleEffects.cs",
+   "code": "private const int StackSamples = 16;",
+   "values": [
+    "16"
+   ],
+   "status": "exception",
+   "loop": "A1247",
+   "reason": "Points of a numerical average over a fight, no game value: against a simulation in nine cases the mean stacks are within 0.11 with it."
+  },
+  {
+   "file": "RotationSolver/Rotations/Limited/Beastmaster/BeastmasterCrucibleEffects.cs",
+   "code": "var expected = perSecond * length * (sample + 0.5d) / StackSamples;",
+   "values": [
+    "0.5"
+   ],
+   "status": "exception",
+   "loop": "A1247",
+   "reason": "The middle of each sample of the same average, mathematics and no game value."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/CrucibleBoard.cs",
+   "code": "private const float PlayerShareStart = 0.67f;",
+   "values": [
+    "0.67"
+   ],
+   "status": "exception",
+   "loop": "A1248",
+   "reason": "The player's share of the team's damage on the enemies over 26 Crucible logs, 233 fights: 66.7 %. A start value, blended with the own fights since RSR loaded."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/CrucibleBoard.cs",
+   "code": "private const float AutoTakenStart = 0.40f;",
+   "values": [
+    "0.40"
+   ],
+   "status": "exception",
+   "loop": "A1248",
+   "reason": "The share of the player's damage taken from enemy auto-attacks (ActionCategory Auto-attack) over 26 Crucible logs: 146,433 of 363,708. A start value, blended with the own fights since RSR loaded."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/CrucibleBoard.cs",
+   "code": "private const int ShareStartFights = 8;",
+   "values": [
+    "8"
+   ],
+   "status": "exception",
+   "loop": "A1248",
+   "reason": "Weight of the two start values in fights: over 12 sessions, start value from the other sessions, 8 foretold the rest of a session best of 0, 0.5, 1, 2, 4 and 8 (auto share off by 14.8 points against 17.0 with the own fights alone, player share 5.3 against 6.7)."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/CrucibleBoard.cs",
+   "code": "private const int WeaknessStartPairs = 50;",
+   "values": [
+    "50"
+   ],
+   "status": "exception",
+   "loop": "A1250",
+   "reason": "Weight of the start value in pairs of hits: over ten sessions a session's bonus missed the pooled others by 8.0 points alone, by 5.3, 4.4, 3.6 and 2.8 with 5, 10, 20 and 50 pairs."
+  },
+  {
+   "file": "RotationSolver/Rotations/Limited/Beastmaster/BeastmasterCrucibleSlots.cs",
+   "code": "private const float SpoilsItemsStart = 1.24f;",
+   "values": [
+    "1.24"
+   ],
+   "status": "exception",
+   "loop": "A1252",
+   "reason": "Mean of one fight's spoils over 178 windows in ten sessions on three boards (trace, 05.12.-21.12.2026). A start value, blended with the windows counted."
+  },
+  {
+   "file": "RotationSolver/Rotations/Limited/Beastmaster/BeastmasterCrucibleSlots.cs",
+   "code": "private const float SpoilsGearStart = 0.72f;",
+   "values": [
+    "0.72"
+   ],
+   "status": "exception",
+   "loop": "A1252",
+   "reason": "Mean of one fight's spoils over 178 windows in ten sessions on three boards (trace, 05.12.-21.12.2026). A start value, blended with the windows counted."
+  },
+  {
+   "file": "RotationSolver/Rotations/Limited/Beastmaster/BeastmasterCrucibleSlots.cs",
+   "code": "private const float SpoilsHealStart = 0.13f;",
+   "values": [
+    "0.13"
+   ],
+   "status": "exception",
+   "loop": "A1252",
+   "reason": "Mean of one fight's spoils over 178 windows in ten sessions on three boards (trace, 05.12.-21.12.2026). A start value, blended with the windows counted."
+  },
+  {
+   "file": "RotationSolver/Rotations/Limited/Beastmaster/BeastmasterCrucibleSlots.cs",
+   "code": "private const int SpoilsStartWindows = 20;",
+   "values": [
+    "20"
+   ],
+   "status": "exception",
+   "loop": "A1252",
+   "reason": "Weight of the start values in windows: the variance of one window's items (0.74 squared) over that between the sessions' means (about 0.15 squared), 24, rounded."
+  },
+  {
+   "file": "RotationSolver/Rotations/Limited/Beastmaster/BeastmasterCrucibleShop.cs",
+   "code": "private const int ShopSearchLimit = 2000;",
+   "values": [
+    "2000"
+   ],
+   "status": "exception",
+   "loop": "A1253",
+   "reason": "Weighings the shop search may take: enough for 99% of simulated shops over 178 recorded shop views; about 80 took 1 ms in the trace, so the limit costs about 25 ms once per purchase in a menu."
+  },
+  {
+   "file": "RotationSolver/Rotations/Limited/Beastmaster/BeastmasterCrucibleShop.cs",
+   "code": "private const float PoisonShare = 0.04f;",
+   "values": [
+    "0.04f"
+   ],
+   "status": "exception",
+   "loop": "A1255",
+   "reason": "Mean HP share the poison of a fight takes: 5.2 % over 24 fights with Keimling-Ebenbild, 2.6 % over 30 with Borgny in 26 logs."
+  },
+  {
+   "file": "RotationSolver/Configuration/OtherConfiguration.Revision.cs",
+   "code": "private const float MarkerDelayScatter = 0.2f;",
+   "values": [
+    "0.2"
+   ],
+   "status": "exception",
+   "loop": "A1262",
+   "reason": "Scatter of the delay from a marker to its hit: 119 of 145 pairs of marker and action scatter by at most 0.14 s, the next by 0.31 s (26 logs up to 2026-12-22); a property of network and client tick the game gives no value for."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/StunWatch.cs",
+   "code": "private const int StunsUntilImmune = 3;",
+   "values": [
+    "3"
+   ],
+   "status": "exception",
+   "loop": "A1267",
+   "reason": "The game states neither the count nor the immunity; after a landed stun of 1 s, the third of Holy's, 1,579 of 1,581 further hits over 26 logs were resisted, and The Balance sums the chain to 4 + 2 + 1 s. A stun that lands all the same starts the count anew."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/ObjectHelper.HealTarget.cs",
+   "code": ": battleChara.GetEffectiveHpAfterReport() * 100f / battleChara.MaxHp;",
+   "values": [
+    "100"
+   ],
+   "status": "exception",
+   "loop": "A1276",
+   "reason": "A share in percent, the unit of GetEffectiveHpPercent beside it: a conversion, no value of the game."
+  },
+  {
+   "file": "RotationSolver/Configuration/OtherConfiguration.cs",
+   "code": "private const int DamageMethod = 3;",
+   "values": [
+    "3"
+   ],
+   "status": "exception",
+   "loop": "A1551",
+   "reason": "Number of the measuring method of the learned damage tables, not a game value: raised by one when what a reading means changes, so an older reading confirms nothing."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/AbsorbedDamage.cs",
+   "code": "Share = absorbed / 100f;",
+   "values": [
+    "100"
+   ],
+   "status": "exception",
+   "loop": "A1281",
+   "reason": "Unit conversion, not a game value: the client gives a barrier in whole per cent of the maximum HP, the tables hold shares."
+  },
+  {
+   "file": "RotationSolver/Rotations/Duties/VariantRotation.cs",
+   "code": "[DutyTerritory(1069, 1137, 1176, 1315, 1316, // 1069: Sildihn Subterrane, 1137: Mount Rokkon, 1176: Aloalo Island, 1315: The Merchant's Tale",
+   "values": [
+    "1069",
+    "1137",
+    "1176",
+    "1315",
+    "1316"
+   ],
+   "status": "exception",
+   "loop": "A1291",
+   "reason": "Upstream's territory identities of the variant dungeons (DutyTerritoryAttribute); the fork changed the line only to continue the list."
+  },
+  {
+   "file": "RotationSolver/Rotations/Duties/VariantRotation.cs",
+   "code": "1075, 1155, 1179, 1317)] // the normal criterion dungeons of the same four, where Variant Raise II is the only raise (concept 11)",
+   "values": [
+    "1075",
+    "1155",
+    "1179",
+    "1317"
+   ],
+   "status": "exception",
+   "loop": "A1291",
+   "reason": "Territory identities of the normal criterion dungeons (TerritoryType rows with intended use 57; xivapi 23.12.2026), the form every duty rotation names its territories in; identities, not tunables."
+  },
+  {
+   "file": "RotationSolver/UI/Windows/LockedWindow.cs",
+   "code": "var middle = position + (size / 2);",
+   "values": [
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1291",
+   "reason": "The middle of a rectangle; geometry, not a tunable."
+  },
+  {
+   "file": "RotationSolver/Rotations/Magical/BlackMage/BlackMageRotation.Thunder.cs",
+   "code": "const float SameElement = 1.8f;",
+   "values": [
+    "1.8"
+   ],
+   "status": "exception",
+   "loop": "A1294",
+   "reason": "Trait Aspect Mastery III (fire potency +80 % under Astral Fire III; official job guide, 23.12.2026). The trait text is in no sheet the plugin reads yet; the figure only prices the GCD a Thunder displaces."
+  },
+  {
+   "file": "RotationSolver/Rotations/Magical/BlackMage/BlackMageRotation.Thunder.cs",
+   "code": "const float OtherElement = 0.7f;",
+   "values": [
+    "0.7"
+   ],
+   "status": "exception",
+   "loop": "A1294",
+   "reason": "Trait Aspect Mastery III (opposite element potency -30 %; official job guide, 23.12.2026), as the line above it."
+  },
+  {
+   "file": "RotationSolver/Rotations/Magical/BlackMage/BlackMageRotation.Thunder.cs",
+   "code": "const int FireIvs = 6;",
+   "values": [
+    "6"
+   ],
+   "status": "exception",
+   "loop": "A1294",
+   "reason": "Six Astral Souls fill the gauge Flare Star asks for, one per Fire IV (effect texts); the length of the standard fire phase."
+  },
+  {
+   "file": "RotationSolver/Rotations/Magical/BlackMage/BlackMageRotation.Thunder.cs",
+   "code": "return ((FireIvs * fireIv * SameElement) + ((fireIii + blizzardIii) * OtherElement) + blizzardIv) / (FireIvs + 3);",
+   "values": [
+    "3"
+   ],
+   "status": "exception",
+   "loop": "A1294",
+   "reason": "The count of the three other spells in the same sum (Fire III, Blizzard III, Blizzard IV)."
+  },
+  {
+   "file": "RotationSolver/Rotations/Ranged/Bard/BRD_Reborn.cs",
+   "code": "if (!WaitsFor(BattleVoicePvE, inBurst: true, notWithin: 10)",
+   "values": [
+    "10"
+   ],
+   "status": "exception",
+   "loop": "A1294",
+   "reason": "Upstream's figure, moved with its line: Sidewinder (60 s recast) waits at most ten seconds for the two-minute buffs, which costs no use in a fight and puts it under them."
+  },
+  {
+   "file": "RotationSolver/Rotations/Ranged/Bard/BRD_Reborn.cs",
+   "code": "&& !WaitsFor(RadiantFinalePvE, inBurst: true, notWithin: 10)",
+   "values": [
+    "10"
+   ],
+   "status": "exception",
+   "loop": "A1294",
+   "reason": "As for Battle Voice in the line above it."
+  },
+  {
+   "file": "RotationSolver/Rotations/Tank/Gunbreaker/GNB_Reborn.cs",
+   "code": "if (!Presses(GnashingFangPvE) && (HasNoMercy || !WaitsFor(NoMercyPvE, inBurst: true, notWithin: 15)))",
+   "values": [
+    "15"
+   ],
+   "status": "exception",
+   "loop": "A1294",
+   "reason": "Upstream's figure, moved with its line: half the 30 s recast of Danger Zone, so that waiting for No Mercy (60 s) never costs one of its two uses."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/EncounterImmunity.cs",
+   "code": "return Service.Config.ColossusRubricatusImmune && DataCenter.TerritoryID == 1174 && target.NameId == 7887 && target.CastActionId == 14574;",
+   "values": [
+    "1174",
+    "7887",
+    "14574"
+   ],
+   "status": "exception",
+   "loop": "A1295",
+   "reason": "Identities of the Ghimlyt Dark: its territory, the Schola colossus rubricatus (BNpcName) and Self-detonate (Action), each read from its sheet through xivapi v2 on 23.12.2026; no tunables."
+  },
+  {
+   "file": "RotationSolver/UI/SearchableConfigs/Searchable.cs",
+   "code": "internal static float GutterSize => 22f * Scale;",
+   "values": [
+    "22"
+   ],
+   "status": "exception",
+   "loop": "A1297",
+   "reason": "Upstream's width of the reset column of a settings row; the fork changed only its visibility, so the rotation options keep the same column."
+  },
+  {
+   "file": "RotationSolver/Configuration/RotationConfig/RotationConfigCombo.Universal.cs",
+   "code": "internal bool OffersSegments => DisplayValues.Length is >= 2 and <= 3;",
+   "values": [
+    "2",
+    "3"
+   ],
+   "status": "exception",
+   "loop": "A1299",
+   "reason": "number of buttons a row holds, the bound upstream sets for its own segmented options (RotationConfigCombo.BuildOptions); a layout figure, no figure of the game"
+  },
+  {
+   "file": "RotationSolver/UI/ActionIcon.GameCooldown.cs",
+   "code": "ImGuiHelper.TextShade(min + ((new Vector2(size, size) - ImGui.CalcTextSize(seconds)) / 2), seconds);",
+   "values": [
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1299",
+   "reason": "half of the free space, centring the seconds on the icon"
+  },
+  {
+   "file": "RotationSolver/Rotations/Duties/BozjaRotation.cs",
+   "code": "[DutyTerritory(920, 936, 937, 975)] // 920: Bozjan Southern Front, 936: Delubrum Reginae, 937: its Savage, 975: Zadnor",
+   "values": [
+    "920",
+    "936",
+    "937",
+    "975"
+   ],
+   "status": "exception",
+   "loop": "A1300",
+   "reason": "territory ids of the duties whose actions the class holds, from the sheet TerritoryType (xivapi v2, 23.12.2026); identities, not measures"
+  },
+  {
+   "file": "RotationSolver/Rotations/Healer/Sage/SGE_Reborn.Toxikon.cs",
+   "code": "private const byte AdderstingMax = 3;",
+   "values": [
+    "3"
+   ],
+   "status": "exception",
+   "loop": "A1302",
+   "reason": "capacity of the Addersting gauge; neither the gauge nor a sheet the plugin reads states it"
+  },
+  {
+   "file": "RotationSolver/Rotations/Ranged/Bard/BRD_Reborn.cs",
+   "code": "if (SoulVoice >= 80 && SavedForNothing(RagingStrikesPvE))",
+   "values": [
+    "80"
+   ],
+   "status": "exception",
+   "loop": "A1304",
+   "reason": "The Soul Voice from which Apex Arrow grants Blast Arrow Ready, by its effect text; the client gives it as text only, and the two neighbouring lines read the same number."
+  },
+  {
+   "file": "RotationSolver/Rotations/Healer/Astrologian/AST_Reborn.cs",
+   "code": "if ((HasDivination || !WaitsFor(DivinationPvE, inBurst: true, notWithin: 66) || SavedForNothing(DivinationPvE)) && InCombat && TheBalancePvE.CanUse(out act))",
+   "values": [
+    "66"
+   ],
+   "status": "exception",
+   "loop": "A1304",
+   "reason": "The seconds before Divination from which the cards wait for it; only the release at the last boss is new."
+  },
+  {
+   "file": "RotationSolver/Rotations/Healer/Astrologian/AST_Reborn.cs",
+   "code": "if ((HasDivination || !WaitsFor(DivinationPvE, inBurst: true, notWithin: 66) || SavedForNothing(DivinationPvE)) && InCombat && TheSpearPvE.CanUse(out act))",
+   "values": [
+    "66"
+   ],
+   "status": "exception",
+   "loop": "A1304",
+   "reason": "The seconds before Divination from which the cards wait for it; only the release at the last boss is new."
+  },
+  {
+   "file": "RotationSolver/Rotations/Melee/Ninja/NIN_Reborn.cs",
+   "code": "&& (!WaitsFor(BunshinPvE, notWithin: 10) || HasPhantomKamaitachi || MugPvE.Cooldown.WillHaveOneCharge(2) || SavedForNothing(BunshinPvE)))",
+   "values": [
+    "10",
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1304",
+   "reason": "The seconds before Bunshin and Mug in which Ninki is kept; only the release at the last boss is new."
+  },
+  {
+   "file": "RotationSolver/Rotations/Melee/Samurai/SAM_Reborn.cs",
+   "code": "if (Kenki >= 50 || (!IkishotenPvE.EnoughLevel && Kenki >= 25) || SavedForNothing(HissatsuGurenPvE))",
+   "values": [
+    "50",
+    "25"
+   ],
+   "status": "exception",
+   "loop": "A1304",
+   "reason": "The Kenki kept for Senei and Guren; only its release at the last boss is new."
+  },
+  {
+   "file": "RotationSolver/Rotations/Melee/Viper/VPR_Reborn.cs",
+   "code": "if (LiveComboTime > GCDTime(6) && ((SerpentsIrePvE.EnoughLevel && (!SerpentsIrePvE.Cooldown.ElapsedAfter(ReawakenDelayTimer) || SerpentOffering == 100)) || !SerpentsIrePvE.EnoughLevel || SavedForNothing(SerpentsIrePvE))",
+   "values": [
+    "6",
+    "100"
+   ],
+   "status": "exception",
+   "loop": "A1304",
+   "reason": "The combo time a Reawaken needs and the full gauge; only the release at the last boss is new."
+  },
+  {
+   "file": "RotationSolver/Rotations/Ranged/Dancer/DNC_Reborn.cs",
+   "code": "if ((!DevilmentPvE.EnoughLevel || HasDevilment || (Feathers > 3 && hasProcs) || SavedForNothing(DevilmentPvE)) && !HasThreefoldFanDance)",
+   "values": [
+    "3"
+   ],
+   "status": "exception",
+   "loop": "A1304",
+   "reason": "The feathers and Esprit kept for the dance window; only the release at the last boss is new."
+  },
+  {
+   "file": "RotationSolver/Rotations/Ranged/Dancer/DNC_Reborn.cs",
+   "code": "if ((burst || (Esprit >= 70 && !TechnicalStepPvE.Cooldown.ElapsedAfter(115)) || SavedForNothing(TechnicalStepPvE)) && SaberDancePvE.CanUse(out act, skipAoeCheck: true))",
+   "values": [
+    "70",
+    "115"
+   ],
+   "status": "exception",
+   "loop": "A1304",
+   "reason": "The feathers and Esprit kept for the dance window; only the release at the last boss is new."
+  },
+  {
+   "file": "RotationSolver/Rotations/Ranged/Machinist/MCH_Reborn.cs",
+   "code": "if (!LowLevelHyperCheck && !HasReassembled && (!WaitsFor(WildfirePvE, inBurst: true, notWithin: 30) || (Heat == 100) || SavedForNothing(WildfirePvE)))",
+   "values": [
+    "30",
+    "100"
+   ],
+   "status": "exception",
+   "loop": "A1304",
+   "reason": "The seconds before Wildfire in which Heat is kept, and the full gauge; only the release at the last boss is new."
+  },
+  {
+   "file": "Localization/Fork/SelfTest.cs",
+   "code": "Expect(\"the constants a window writes, joined parts and named ones too\", collected.Take(3)",
+   "values": [
+    "3"
+   ],
+   "status": "exception",
+   "loop": "A1305",
+   "reason": "The number of constants in the constructed source above it."
+  },
+  {
+   "file": "Localization/Fork/SelfTest.cs",
+   "code": "Expect(\"an argument that is no constant is reported\", collected.Count == 5 && collected[3] == null && collected[4] == null);",
+   "values": [
+    "5",
+    "3",
+    "4"
+   ],
+   "status": "exception",
+   "loop": "A1305",
+   "reason": "The calls of the constructed source above it, by position."
+  },
+  {
+   "file": "RotationSolver/UI/MainWindow/MainWindow_Actions.cs",
+   "code": "ImGui.TableSetupColumn(Loc.Text(\"Action Column\"), ImGuiTableColumnFlags.WidthFixed, ImGui.GetWindowWidth() / 2);",
+   "values": [
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1305",
+   "reason": "A share of the window, not a figure of the game; the line is changed only for the translated text."
+  },
+  {
+   "file": "RotationSolver/UI/MainWindow/MainWindow_BeastmasterKinships.cs",
+   "code": "ImGui.TableSetupColumn(Loc.Text(\"Opponent\"), ImGuiTableColumnFlags.WidthStretch, 1.2f);",
+   "values": [
+    "1.2"
+   ],
+   "status": "exception",
+   "loop": "A1305",
+   "reason": "A share of the window, not a figure of the game; the line is changed only for the translated text."
+  },
+  {
+   "file": "RotationSolver/UI/MainWindow/MainWindow_BeastmasterKinships.cs",
+   "code": "ImGui.TableSetupColumn(Loc.Text(\"Kinship\"), ImGuiTableColumnFlags.WidthStretch, 0.8f);",
+   "values": [
+    "0.8"
+   ],
+   "status": "exception",
+   "loop": "A1305",
+   "reason": "A share of the window, not a figure of the game; the line is changed only for the translated text."
+  },
+  {
+   "file": "RotationSolver/UI/MainWindow/MainWindow_BeastmasterKinships.cs",
+   "code": "ImGui.TableSetupColumn(Loc.Text(\"Why\"), ImGuiTableColumnFlags.WidthStretch, 2.2f);",
+   "values": [
+    "2.2"
+   ],
+   "status": "exception",
+   "loop": "A1305",
+   "reason": "A share of the window, not a figure of the game; the line is changed only for the translated text."
+  },
+  {
+   "file": "RotationSolver/UI/MainWindow/MainWindow_List.cs",
+   "code": "ImGui.Text(Loc.Text(\"Hardest hit seen: {0:F0}% of a member's maximum HP\", highest * 100f));",
+   "values": [
+    "100"
+   ],
+   "status": "exception",
+   "loop": "A1305",
+   "reason": "Percent of a share; a conversion, not a threshold."
+  },
+  {
+   "file": "RotationSolver/UI/MainWindow/MainWindow_List.cs",
+   "code": "label += Loc.Text(\"  -  {0:F0}% unmitigated\", measured * 100f);",
+   "values": [
+    "100"
+   ],
+   "status": "exception",
+   "loop": "A1305",
+   "reason": "Percent of a share; a conversion, not a threshold."
+  },
+  {
+   "file": "RotationSolver/UI/MainWindow/MainWindow_UI.cs",
+   "code": "if (M3Widgets.RowDragFloat(Loc.Text(\"Window opacity\"), ref opacity, 10f, 100f, \"%.0f%%\",",
+   "values": [
+    "10",
+    "100"
+   ],
+   "status": "exception",
+   "loop": "A1305",
+   "reason": "Range or step of the slider in percent; a limit of the control, not a figure of the game. The line is changed only for the translated text."
+  },
+  {
+   "file": "RotationSolver/UI/MainWindow/MainWindow_UI.cs",
+   "code": "Loc.Text(\"Fades the window and its controls. Text stays solid so it remains readable.\"), step: 5f))",
+   "values": [
+    "5"
+   ],
+   "status": "exception",
+   "loop": "A1305",
+   "reason": "Range or step of the slider in percent; a limit of the control, not a figure of the game. The line is changed only for the translated text."
+  },
+  {
+   "file": "RotationSolver/UI/MainWindow/MainWindow_UI.cs",
+   "code": "if (M3Widgets.RowDragFloat(Loc.Text(\"Background blur\"), ref blur, 0f, 100f, \"%.0f%%\",",
+   "values": [
+    "100"
+   ],
+   "status": "exception",
+   "loop": "A1305",
+   "reason": "Range or step of the slider in percent; a limit of the control, not a figure of the game. The line is changed only for the translated text."
+  },
+  {
+   "file": "RotationSolver/UI/MainWindow/MainWindow_UI.cs",
+   "code": "Loc.Text(\"Blurs the game world behind the window.\"), step: 5f))",
+   "values": [
+    "5"
+   ],
+   "status": "exception",
+   "loop": "A1305",
+   "reason": "Range or step of the slider in percent; a limit of the control, not a figure of the game. The line is changed only for the translated text."
+  },
+  {
+   "file": "RotationSolver/UI/Windows/FullControlWindow.cs",
+   "code": "M3.TextU32(s.OnSurfaceVariant, 0.9f), Loc.Text(\"AOE\"));",
+   "values": [
+    "0.9"
+   ],
+   "status": "exception",
+   "loop": "A1305",
+   "reason": "Opacity of a caption; appearance, not a figure of the game. The line is changed only for the translated text."
+  },
+  {
+   "file": "RotationSolver/UI/Windows/InterceptedActionWindow.cs",
+   "code": "ImGui.SetCursorPosX(ImGui.GetCursorPosX() + MathF.Max(0f, (totalWidth - ImGui.CalcTextSize(title).X) / 2));",
+   "values": [
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1305",
+   "reason": "Half of the free width centres the title."
+  },
+  {
+   "file": "Localization/Fork/SelfTest.cs",
+   "code": "var running = (List<string>)System.Reflection.Assembly.Load(built.ToArray()).GetType(\"Reasons\")!.GetMethod(\"Keys\")!.Invoke(null, [\"Mia\", 0.5, 2])!;",
+   "values": [
+    "0.5",
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1306",
+   "reason": "Self-test input and expected keys; no game value."
+  },
+  {
+   "file": "Localization/Fork/SelfTest.cs",
+   "code": "running.Count == 6 && derived.SequenceEqual(running));",
+   "values": [
+    "6"
+   ],
+   "status": "exception",
+   "loop": "A1306",
+   "reason": "Self-test input and expected keys; no game value."
+  },
+  {
+   "file": "Localization/Fork/SelfTest.cs",
+   "code": "Expect(\"a value stands as a placeholder with its format\", running[3] == \"{0:+0%;-0%;+0%} of {1,4} for {2}, then {3:0.00}\");",
+   "values": [
+    "3"
+   ],
+   "status": "exception",
+   "loop": "A1306",
+   "reason": "Self-test input and expected keys; no game value."
+  },
+  {
+   "file": "Localization/Fork/SelfTest.cs",
+   "code": "Expect(\"a sentence without words needs no translation\", LocalizationKeys.HasWords(running[2]) && !LocalizationKeys.HasWords(running[5]));",
+   "values": [
+    "2",
+    "5"
+   ],
+   "status": "exception",
+   "loop": "A1306",
+   "reason": "Self-test input and expected keys; no game value."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/CrucibleBoard.cs",
+   "code": "NamedayAttire = 13,",
+   "values": [
+    "13"
+   ],
+   "status": "exception",
+   "loop": "A1306",
+   "reason": "Row of the client sheet XBMScoreBonus, read through xivapi v2 on 2026-12-23; the name of an enum member, not a threshold."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/CrucibleBoard.cs",
+   "code": "StarveTheFever = 17,",
+   "values": [
+    "17"
+   ],
+   "status": "exception",
+   "loop": "A1306",
+   "reason": "Row of the client sheet XBMScoreBonus, read through xivapi v2 on 2026-12-23; the name of an enum member, not a threshold."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/CrucibleBoard.cs",
+   "code": "SleeplessSurvival = 21,",
+   "values": [
+    "21"
+   ],
+   "status": "exception",
+   "loop": "A1306",
+   "reason": "Row of the client sheet XBMScoreBonus, read through xivapi v2 on 2026-12-23; the name of an enum member, not a threshold."
+  },
+  {
+   "file": "RotationSolver/Engine/Localization/PhraseHandler.cs",
+   "code": "private readonly StringBuilder _key = new(literalLength + (formattedCount * 4));",
+   "values": [
+    "4"
+   ],
+   "status": "exception",
+   "loop": "A1306",
+   "reason": "Initial capacity of a buffer that grows by itself; it changes no result."
+  },
+  {
+   "file": "RotationSolver/Engine/Watcher.AreaDamage.cs",
+   "code": "if (!reachedPlayer && damagedMembers >= 2)",
+   "values": [
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1312",
+   "reason": "Two reached members are more than a single target: the threshold DataCenter.AreaCastReachesParty uses for the same question (A218)."
+  },
+  {
+   "file": "RotationSolver/Engine/Watcher.AreaDamage.cs",
+   "code": "if (damaged >= 2)",
+   "values": [
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1312",
+   "reason": "Two reached members are more than a single target: the threshold DataCenter.AreaCastReachesParty uses for the same question (A218)."
+  },
+  {
+   "file": "RotationSolver/Engine/Watcher.HealTarget.cs",
+   "code": "private const byte CriticalHealMark = 0x20;",
+   "values": [
+    "0x20"
+   ],
+   "status": "exception",
+   "loop": "A1316",
+   "reason": "A bit of the game's effect data, not a tunable value: in 27 recordings 98 % of the marked heals bring 1.45 to 1.67 times the median of their cast, the unmarked ones 0.96 to 1.04 times."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/HealReduction.cs",
+   "code": "private const float NaturalRegenerationTick = 0.01f;",
+   "values": [
+    "0.01f"
+   ],
+   "status": "exception",
+   "loop": "A1317",
+   "reason": "The natural regeneration in combat, 1 % of maximum HP per tick (measured, A545): what a member gets without a heal, so less than that decides nothing. Measured shares lie far from it on both sides: a heal of 40 % brings 0.8 % at 2 % let through and 8 % at 20 %."
+  },
+  {
+   "file": "RotationSolver/Updaters/TargetUpdater.cs",
+   "code": "if (!dispelNow.Contains(person) && DangerousStatusEndsWithin(person, 2 * DataCenter.DefaultGCDTotal))",
+   "values": [
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1323",
+   "reason": "Esuna is a GCD with a cast: the next free GCD can be one whole GCD away, the second one is left for casting and landing. With one, the cleanse was dropped as out of reach unless the next GCD came within 1.5 s."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/StatusHelper.TankProtection.cs",
+   "code": "private const float WalkingDeadSeconds = 10f;",
+   "values": [
+    "10f"
+   ],
+   "status": "exception",
+   "loop": "A1324",
+   "reason": "Living Dead's effect text (action 3638): \"Walking Dead Duration: 10s\". Before the status is up the game reports no length for it."
+  },
+  {
+   "file": "RotationSolver/Rotations/Healer/Scholar/SCH_Reborn.HealTarget.cs",
+   "code": "private const float ExcogitationHealsAtOnce = 0.5f;",
+   "values": [
+    "0.5"
+   ],
+   "status": "exception",
+   "loop": "A1329",
+   "reason": "Excogitation's effect text: restoring HP when member's HP falls to 50% or below (ActionTransient 7434)"
+  },
+  {
+   "file": "RotationSolver/Rotations/Melee/Reaper/RPR_Reborn.cs",
+   "code": "|| (prePot && IsBurst && AttackTarget != null && ArcaneCirclePvE.Cooldown.WillHaveOneCharge(3));",
+   "values": [
+    "3"
+   ],
+   "status": "exception",
+   "loop": "A1334",
+   "reason": "Upstream (option \"Invasive\" pooling): the tincture one GCD ahead of Arcane Circle, which then falls into the next weave; only the target asked is the fork's."
+  },
+  {
+   "file": "RotationSolver/Rotations/Melee/Reaper/RPR_Reborn.cs",
+   "code": "&& (AttackTarget?.WillStatusEnd(27, true, StatusID.DeathsDesign) ?? false)",
+   "values": [
+    "27"
+   ],
+   "status": "exception",
+   "loop": "A1334",
+   "reason": "Shadow of Death states \"Extends duration of Death's Design by 30s to a maximum of 60s\": up to 30 s left the cast wastes nothing, 27 leaves the GCD until it lands. Upstream's figure; only the target asked is the fork's."
+  },
+  {
+   "file": "RotationSolver/Rotations/Melee/Reaper/RPR_Reborn.cs",
+   "code": "((LemureShroud == 4 && (AttackTarget?.WillStatusEnd(30, true, StatusID.DeathsDesign) ?? false)) || (LemureShroud == 3 && (AttackTarget?.WillStatusEnd(50, true, StatusID.DeathsDesign) ?? false))))",
+   "values": [
+    "4",
+    "30",
+    "3",
+    "50"
+   ],
+   "status": "exception",
+   "loop": "A1334",
+   "reason": "Fillers of the Enshroud before Arcane Circle, at its fourth and third Lemure Shroud: 30 s is the length Shadow of Death adds (\"by 30s to a maximum of 60s\"), 50 s lets the second go where the first did not fill the debuff. Upstream's figures (2022); only the target asked is the fork's."
+  },
+  {
+   "file": "RotationSolver/Rotations/Magical/Pictomancer/PCT_Reborn.cs",
+   "code": "if (Paint >= (HasHyperphantasia ? 5 : HolyCometMax) && !HasStarryMuse && (UseCapCometHoly || UseCapCometOnly))",
+   "values": [
+    "5"
+   ],
+   "status": "exception",
+   "loop": "A1337",
+   "reason": "Most paint the gauge holds: \"Grants White Paint, Maximum Stacks: 5\" (Water in Blue, Thunder in Magenta, xivapi 23.12.2026); the setting's range ends there too"
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/MoveForecast.cs",
+   "code": "var instantLoss = DataCenter.DefaultGCDTotal / 2f;",
+   "values": [
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1339",
+   "reason": "Half a GCD: what an instant GCD is worth less than a spell runs from nothing to all of it, the loss is linear in it, so its mean decides; nothing at the decision tells the moment apart. cast_start_model.py compares 10, 50 and 90 %."
+  },
+  {
+   "file": "RotationSolver/Configuration/OtherConfiguration.cs",
+   "code": "new SetList(nameof(InvincibleStatus), StatusLists.InvincibleStatus, () => InvincibleStatus, v => InvincibleStatus = v, 151, 198, 350, 385, 945, 1303, 3039, 3052, 3054),",
+   "values": [
+    "151",
+    "198",
+    "350",
+    "385",
+    "945",
+    "1303",
+    "3039",
+    "3052",
+    "3054"
+   ],
+   "status": "exception",
+   "loop": "A1344",
+   "reason": "Rows of the game's Status sheet that left the built-in list; the identity of a status is a fact of the game, not a tuned value."
+  },
+  {
+   "file": "RotationSolver/Engine/Data/Resources/StatusLists.cs",
+   "code": "2267, 2413, 2654, 3012, 4175, 4410, 4443, 4875,",
+   "values": [
+    "2267",
+    "2413",
+    "2654",
+    "3012",
+    "4175",
+    "4410",
+    "4443",
+    "4875"
+   ],
+   "status": "exception",
+   "loop": "A1344",
+   "reason": "Rows of the game's Status sheet, each read by its English text; identities, not tuned values."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/StatusCountdown.cs",
+   "code": "private const float HurriedPace = 5f;",
+   "values": [
+    "5"
+   ],
+   "status": "exception",
+   "loop": "A1352",
+   "reason": "Measured pace of a countdown the game speeds up: 24 of 24 carriers of Arcane Fever, 7.98 s shown and gone after 1.61 s, six readings in between at the same fifth; nothing the client shows names it, and a status that outlasts the reckoned moment falls back to its shown time."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/MaskedCarnivaleHelper.Immunity.cs",
+   "code": "private const byte InterruptEffect = 76;",
+   "values": [
+    "76"
+   ],
+   "status": "exception",
+   "loop": "A1353",
+   "reason": "The number of the game's effect kind for a stopped cast, an identifier, not a size: 68 of 68 reports on casting enemies in 27 recordings carried 0x4C."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/EnemyNames.cs",
+   "code": "var article = gender switch { 1 => \"die\", 2 => \"das\", _ => \"der\" };",
+   "values": [
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1354",
+   "reason": "The German sheet's number for a noun's gender (0 masculine, 1 feminine, 2 neuter), an identifier, not a size; checked on nine names with their gender (2 for 'kämpferisch[a] System', xivapi v2, 23.12.2026)."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/EnemyNames.cs",
+   "code": "var ending = name.Contains(\"[t]\", StringComparison.Ordinal) ? \"e\" : gender switch { 1 => \"e\", 2 => \"es\", _ => \"er\" };",
+   "values": [
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1354",
+   "reason": "The German sheet's number for a noun's gender (0 masculine, 1 feminine, 2 neuter), an identifier, not a size; checked on nine names with their gender (2 for 'kämpferisch[a] System', xivapi v2, 23.12.2026)."
+  },
+  {
+   "file": "RotationSolver/Engine/State/DataCenter.TankProtection.cs",
+   "code": "var named = System.Numerics.BitOperations.PopCount(BMRNextDamagePlayers & 0xFE);",
+   "values": [
+    "0xFE"
+   ],
+   "status": "exception",
+   "loop": "A1357",
+   "reason": "Bits 1 to 7 of BossModReborn's party mask: its PartyState fixes slot 0 for the player and a party of eight (MaxPartySize = 8); a contract of its interface, not a figure of the game."
+  },
+  {
+   "file": "RotationSolver/Rotations/Tank/DarkKnight/DRK_Reborn.BlackestNight.cs",
+   "code": "private static bool MpOverflowsNextGcd => CurrentMp >= 8500;",
+   "values": [
+    "8500"
+   ],
+   "status": "exception",
+   "loop": "A1358",
+   "reason": "10,000 MP less the most one GCD brings: 600 (Syphon Strike, Stalwart Soul) + 600 (Blood Weapon) + 200 (recovery) = 1400, measured on 5,217 own actions of 12 and 13 December 2026; the tooltips state \"Restores MP\" without a figure, so the client offers none to read."
+  },
+  {
+   "file": "RotationSolver/Rotations/Tank/DarkKnight/DRK_Reborn.BlackestNight.cs",
+   "code": "private bool DarksideOrMpRunsOut => InCombat && (MpOverflowsNextGcd || (DarkSideEndAfterGCD(3) && EdgeKeepsBlackestNightMp));",
+   "values": [
+    "3"
+   ],
+   "status": "exception",
+   "loop": "A1358",
+   "reason": "The same line as in CheckDarkSide, moved into the first GCDs of a fight: Edge adds 30 s up to 60 s, so three GCDs early lose nothing and leave three weave slots before Darkside ends."
+  },
+  {
+   "file": "RotationSolver/Rotations/Tank/Warrior/WAR_Reborn.cs",
+   "code": "var opener = CombatElapsedLessGCD(4);",
+   "values": [
+    "4"
+   ],
+   "status": "exception",
+   "loop": "A1359",
+   "reason": "Unchanged from Upstream: the opener's first four GCDs end with Storm's Eye, which grants Surging Tempest on one target."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/TankSwapWatch.cs",
+   "code": "|| hitIn <= row.CastSeconds() + (2 * DataCenter.DefaultGCDTotal);",
+   "values": [
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1367",
+   "reason": "A count of GCDs: one GCD holds the weave windows in which Provoke can go, the second is the reserve for a window already taken; the target has to change before the cast begins."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/TankbusterTable.cs",
+   "code": "(Service.GetSheet<Lumina.Excel.Sheets.Action>().GetRowOrDefault((uint)ActionID.FastBladePvE)?.Recast100ms ?? 0) / 10f);",
+   "values": [
+    10
+   ],
+   "status": "exception",
+   "loop": "A1375",
+   "reason": "unit of the sheet column: tenths of a second"
+  },
+  {
+   "file": "RotationSolver/Engine/Watcher.AreaDamage.cs",
+   "code": "if (DamagedPartyMembers(set) < 2)",
+   "values": [
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1383",
+   "reason": "Two members: the smallest number that tells an area hit from one member hit alone, as in NoteReachedOthers - no threshold of strength, a count of the kind of hit."
+  },
+  {
+   "file": "RotationSolver/Engine/Watcher.AreaDamage.cs",
+   "code": "if (again < 2)",
+   "values": [
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1383",
+   "reason": "Two members: the smallest number that tells an area hit from one member hit alone, as in NoteReachedOthers - no threshold of strength, a count of the kind of hit."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/MovementLock.cs",
+   "code": "private const float ArmsUpSeconds = 5f;",
+   "values": [
+    "5"
+   ],
+   "status": "exception",
+   "loop": "A1392",
+   "reason": "Duration of Arms Up measured in 27 logs: 5.0 s in all 529 readings; no sheet of the game names it."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/DeathCounterMove.cs",
+   "code": "private const int ShortestReply = 3;",
+   "values": [
+    3
+   ],
+   "status": "exception",
+   "loop": "A1396",
+   "reason": "frames BossMod needs for a way: one asks, one computes beside the game thread, one takes the answer; grows by one when an answer shows only during the next cast"
+  },
+  {
+   "file": "RotationSolver/Engine/State/DataCenter.SmallCastHold.cs",
+   "code": "if ((membersHit < 2 && PartyMembers.Count > 1) || OtherConfiguration.HostileCastingArea.Contains(action.RowId)",
+   "values": [
+    2
+   ],
+   "status": "exception",
+   "loop": "A1397",
+   "reason": "more than a single target: a hit on two members is no longer one aimed at one of them, the same reading as the area list (A218)"
+  },
+  {
+   "file": "RotationSolver/Engine/State/DataCenter.AreaDamage.cs",
+   "code": "var numbersTheDrawing = end - start <= 2 && path[start] == '0';",
+   "values": [
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1411",
+   "reason": "the notation of the omen names: an angle is padded to three digits or has no leading zero, a drawing number is padded to two"
+  },
+  {
+   "file": "RotationSolver/Engine/Actions/ActionTargetInfo.Cone.cs",
+   "code": "ActionID.QuickNockPvE or ActionID.LadonsbitePvE or ActionID.FlamethrowerPvE => MathF.PI / 4,",
+   "values": [
+    "4"
+   ],
+   "status": "exception",
+   "loop": "A1412",
+   "reason": "no sheet and no action text gives the width of a player cone; 265 enemies hit in 27 logs, one beyond 45 degrees; BossMod e1da3f58 uses 45"
+  },
+  {
+   "file": "RotationSolver/Engine/Actions/ActionTargetInfo.Cone.cs",
+   "code": "or ActionID.LemuresScythePvE => MathF.PI / 2,",
+   "values": [
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1412",
+   "reason": "no sheet and no action text gives the width of a player cone; 9 of 87 enemies hit stood beyond 60 degrees; BossMod e1da3f58 uses 90"
+  },
+  {
+   "file": "RotationSolver/Engine/Actions/ActionTargetInfo.Cone.cs",
+   "code": "_ => MathF.PI / 3,",
+   "values": [
+    "3"
+   ],
+   "status": "exception",
+   "loop": "A1412",
+   "reason": "no sheet and no action text gives the width of a player cone; Machinist cones: 15 of 778 enemies hit beyond 45 degrees, 5 beyond 60; BossMod e1da3f58 uses 60"
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/ParryWatch.cs",
+   "code": "private const int RefutingHits = 2;",
+   "values": [
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1422",
+   "reason": "Two hits in full without a parried one between them refute the reading; one may have left from a free side before the player crossed the diagonal."
+  },
+  {
+   "file": "RotationSolver/Engine/Actions/ActionTargetInfo.Parry.cs",
+   "code": "private const byte MpCost = 3;",
+   "values": [
+    "3"
+   ],
+   "status": "exception",
+   "loop": "A1422",
+   "reason": "The game's number for MP in the cost column of the Action sheet (Dia, Blizzard III); an identity, no threshold."
+  },
+  {
+   "file": "RotationSolver/Rotations/Ranged/Dancer/DancerRotation.cs",
+   "code": "setting.ActionCheck = () => Esprit <= 50 && TillanaPvEReady && FinishHitsOrRunsOut(StatusID.FlourishingFinish);",
+   "values": [
+    50
+   ],
+   "status": "exception",
+   "loop": "A1428",
+   "reason": "Tillana adds 50 Esprit (effect text) to a gauge of 100: above 50 part of it would be lost"
+  },
+  {
+   "file": "RotationSolver/Engine/State/DataCenter.BlackestNight.cs",
+   "code": "var window = 2 * DefaultGCDTotal;",
+   "values": [
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1430",
+   "reason": "Zwei GCDs enthalten mindestens einen Schlag jedes Angreifers; an 80 Barrieren sagten 5 s mit Restlebenszeit den Bruch in 68 % richtig voraus, 7 s in 60 %, die Nullvariante in 55 %."
+  },
+  {
+   "file": "RotationSolver/Rotations/Tank/DarkKnight/DRK_Reborn.cs",
+   "code": "if (remainTime <= 3f && BarrierPaysInOpener && TheBlackestNightPvE.CanUse(out act))",
+   "values": [
+    "3"
+   ],
+   "status": "exception",
+   "loop": "A1430",
+   "reason": "Zeitpunkt aus dem Opener von The Balance (−3 s, „used at -3s in the opener“): Die Barriere steht 7 s und deckt die ersten vier Kampfsekunden, ihre 15 s Abklingzeit enden bei +12 s, und kein Webeplatz des Openers geht an sie. Später gedrückt nähme sie einen; der Wirktext nennt keinen Zeitpunkt."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/PositionalWatch.cs",
+   "code": "internal const float ReportStep = 0.3f;",
+   "values": [
+    "0.3"
+   ],
+   "status": "exception",
+   "loop": "A1432",
+   "reason": "The step in which the client reports its place, named by the Square Enix forum and unconfirmed; it only decides whether a miss counts against the positional move and when the trace measures, at most one positional bonus is at stake."
+  },
+  {
+   "file": "RotationSolver/Rotations/Melee/Monk/MNK_Reborn.AreaForm.cs",
+   "code": "private const float LeastCriticalFactor = 1.4f;",
+   "values": [
+    "1.4"
+   ],
+   "status": "exception",
+   "loop": "A1439",
+   "reason": "The least factor of a critical hit, a constant of the game; the stat only raises it. The thresholds hold for every factor from 1.4 to 1.6."
+  },
+  {
+   "file": "RotationSolver/Rotations/Melee/Monk/MNK_Reborn.AreaForm.cs",
+   "code": "single = (single + built) / 2;",
+   "values": [
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1439",
+   "reason": "The mean of two weaponskills, the one that grants the Fury and the one that spends it."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/HostileMovement.cs",
+   "code": "var middle = start + (now - start).Divide(2);",
+   "values": [
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1441",
+   "reason": "The middle of the GCD: an approach seen in both halves is one the rate of the rule could read."
+  },
+  {
+   "file": "RotationSolver/Updaters/TargetUpdater.cs",
+   "code": "internal const long AutoOnTargetIntervalMs = 200;",
+   "values": [
+    "200"
+   ],
+   "status": "exception",
+   "loop": "A1442",
+   "reason": "Upstream's pace of the hostile list while RSR is off (5c0ae7580), a deliberate throttle of an idle scan; the player's own objects follow it, since a familiar that lays a status stands far longer."
+  },
+  {
+   "file": "RotationSolver/Rotations/Core/CustomRotation_TerritoryInfo.cs",
+   "code": "var before = DataCenter.CombatStartUnknown ? 120f : 0f;",
+   "values": [
+    "120"
+   ],
+   "status": "exception",
+   "loop": "A1451",
+   "reason": "the smallest amount that leaves the parity of the minutes unchanged and lies past every opener a rotation asks for"
+  },
+  {
+   "file": "RotationSolver/Rotations/Magical/BlackMage/BLM_Reborn.cs",
+   "code": "if (remainTime <= openerSpellCastTime + 1.5f + CountDownAhead",
+   "values": [
+    "1.5"
+   ],
+   "status": "exception",
+   "loop": "A1454",
+   "reason": "Upstream's moment of the pre-pull tincture before the opener's cast, unchanged; only the rotation's own potion switch was removed from the condition."
+  },
+  {
+   "file": "RotationSolver/Rotations/Magical/BlackMage/BLM_Reborn.cs",
+   "code": "if (InCombat && InAstralFire && (GroupBurstWindow || HasLeyLines || CombatElapsedLess(10)))",
+   "values": [
+    "10"
+   ],
+   "status": "exception",
+   "loop": "A1454",
+   "reason": "Upstream's opener window of the black mage, unchanged; the raid-buff condition beside it was replaced."
+  },
+  {
+   "file": "RotationSolver/Rotations/Ranged/Dancer/DNC_Reborn.cs",
+   "code": "if (InCombat && (TechnicalStepPvE.Cooldown.ElapsedAfter(115) || InBurstStatus",
+   "values": [
+    "115"
+   ],
+   "status": "exception",
+   "loop": "A1454",
+   "reason": "Upstream's 5 s before Technical Step's 120 s recast ends, unchanged; the opener's Technical Step and Devilment were added beside it."
+  },
+  {
+   "file": "RotationSolver/Rotations/Healer/WhiteMage/WHM_Reborn.cs",
+   "code": "if (!IsInHighEndDuty || !UseOpenerHighEnd || (IsInHighEndDuty && UseOpenerHighEnd && (DamageWindowOpen || HasPresenceOfMind || ((liliesNearlyFull || liliesFullNoBlood) && !CombatElapsedLessGCD(3)))))",
+   "values": [
+    "3"
+   ],
+   "status": "exception",
+   "loop": "A1457",
+   "reason": "Upstream's opener rule, unchanged by A1457 (only the buff question in the line changed): Misery does not go for a full lily gauge in the first three GCDs, before the party's opener buffs."
+  },
+  {
+   "file": "RotationSolver/Engine/Tweaks/AnimationLockTweak.Timing.cs",
+   "code": "_usualLock = locks[(locks.Length - 1) / 2];",
+   "values": [
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1463",
+   "reason": "Median: the middle of the sorted locks"
+  },
+  {
+   "file": "RotationSolver/Engine/Actions/AreaCount.cs",
+   "code": "private const float BarrageHits = 3f;",
+   "values": [
+    "3"
+   ],
+   "status": "exception",
+   "loop": "A1465",
+   "reason": "Barrage: \"Refulgent Arrow will strike the selected target three times\" - the tooltip gives the number as a word"
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/ActionTooltip.AreaCount.cs",
+   "code": "further = TryStatedKept(actionId, StatedFalloff, out var falloff) ? first * (1f - (falloff / 100f)) : first;",
+   "values": [
+    "100"
+   ],
+   "status": "exception",
+   "loop": "A1465",
+   "reason": "unit: percent to share"
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/DowntimeHold.cs",
+   "code": "private const float LongestFight = 1200f;",
+   "values": [
+    "1200"
+   ],
+   "status": "exception",
+   "loop": "A1466",
+   "reason": "bounds a loop, decides nothing: no fight in the game lasts twenty minutes"
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/ActionTooltip.RaidBuff.cs",
+   "code": "private const float DirectHitBonus = 0.25f;",
+   "values": [
+    "0.25"
+   ],
+   "status": "exception",
+   "loop": "A1466",
+   "reason": "game rule: a direct hit deals 1.25 times the damage; no sheet or tooltip states it"
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/ActionTooltip.RaidBuff.cs",
+   "code": "private const float LeastCriticalBonus = 0.4f;",
+   "values": [
+    "0.4"
+   ],
+   "status": "exception",
+   "loop": "A1466",
+   "reason": "game rule: a critical hit deals at least 1.4 times the damage; the share above it depends on the attribute of the member who hits"
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/ActionTooltip.RaidBuff.cs",
+   "code": "return TryStatedKept(actionId, StatedRaidDamage, out var percent) ? percent / 100f",
+   "values": [
+    "100"
+   ],
+   "status": "exception",
+   "loop": "A1466",
+   "reason": "unit: percent to share"
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/ActionTooltip.RaidBuff.cs",
+   "code": ": TryStatedKept(actionId, StatedRaidByCount, out percent) ? percent / 100f",
+   "values": [
+    "100"
+   ],
+   "status": "exception",
+   "loop": "A1466",
+   "reason": "unit: percent to share"
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/ActionTooltip.RaidBuff.cs",
+   "code": ": (TryStatedKept(actionId, StatedRaidCritical, out percent) ? percent / 100f * LeastCriticalBonus : 0f)",
+   "values": [
+    "100"
+   ],
+   "status": "exception",
+   "loop": "A1466",
+   "reason": "unit: percent to share"
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/ActionTooltip.RaidBuff.cs",
+   "code": "+ (TryStatedKept(actionId, StatedRaidDirect, out percent) ? percent / 100f * DirectHitBonus : 0f);",
+   "values": [
+    "100"
+   ],
+   "status": "exception",
+   "loop": "A1466",
+   "reason": "unit: percent to share"
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/DowntimeHold.cs",
+   "code": "private const float BurstSurplus = 0.65f;",
+   "values": [
+    "0.65"
+   ],
+   "status": "exception",
+   "loop": "A1468",
+   "reason": "Median surplus of the own damage per second inside twelve own damage windows in 27 logs (0.29 to 1.09), the buff taken out. The value of the job itself would gain 0.009 s of damage per downtime over the median (burst_downtime_model.py, regret)."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/LateBuff.cs",
+   "code": "private const float LeastRoom = 0.1f;",
+   "values": [
+    "0.1"
+   ],
+   "status": "exception",
+   "loop": "A1475",
+   "reason": "room for the scatter of the landing (P10 to P90 0.05 s) and for a GCD the recast divides evenly; late_buff_model.py: 0.05 to 0.15 change the gain by a tenth"
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/LateBuff.cs",
+   "code": "private const float MostDrift = 0.5f;",
+   "values": [
+    "0.5"
+   ],
+   "status": "exception",
+   "loop": "A1475",
+   "reason": "break-even of a moved use against one GCD more; late_buff_model.py: 0.5 to 0.7 gain the same within a tenth, and 0.5 meets the range of the guide"
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/LateBuff.cs",
+   "code": "private const float Rounding = 0.0001f;",
+   "values": [
+    "0.0001"
+   ],
+   "status": "exception",
+   "loop": "A1475",
+   "reason": "float rounding of a recast over the GCD, no game value"
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/LateBuff.cs",
+   "code": "var room = (last - first) / 2f;",
+   "values": [
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1475",
+   "reason": "the middle of the range, no game value"
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/DowntimeHold.cs",
+   "code": "private const float DanceSeconds = 5.5f;",
+   "values": [
+    "5.5"
+   ],
+   "status": "exception",
+   "loop": "A1477",
+   "reason": "Technical Step to its finish: median 5.57 s of 344 dances in 27 logs (P10 5.49); the step actions state their recast without the lock of the step before"
+  },
+  {
+   "file": "RotationSolver/Rotations/Magical/RedMage/RedMageRotation.Mana.cs",
+   "code": "private const float ManaCap = 100f;",
+   "values": [
+    "100"
+   ],
+   "status": "exception",
+   "loop": "A1478",
+   "reason": "the gauge of the red mage ends at 100; the client states no limit in its sheets"
+  },
+  {
+   "file": "RotationSolver/Rotations/Magical/RedMage/RedMageRotation.Mana.cs",
+   "code": "var limit = (int)Math.Ceiling(ManaCap - (strong / 2f * ((until / gcd) + 1f)));",
+   "values": [
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1478",
+   "reason": "every second spell is the strong one (Dualcast); redmage_balance_model.py: half its mana loses nothing, below that mana runs over, up to twice it costs 0.05 % on average"
+  },
+  {
+   "file": "RotationSolver/Configuration/Configs.cs",
+   "code": "private readonly int _lucidDreamingMpThreshold = 6400;",
+   "values": [
+    "8000"
+   ],
+   "status": "exception",
+   "loop": "A1482",
+   "reason": "Default of a setting: under about 8,100 MP one Lucid Dreaming does not overflow while a healer keeps casting (3,850 from it, 1,400 of regeneration, about 3,400 spent in its 21 s); replayed on 27 logs, the runs short of a raise's MP level off there."
+  },
+  {
+   "file": "RotationSolver/Rotations/Core/CustomRotation_OtherInfo.Universal.cs",
+   "code": "private const float MpPerPotency = 10f;",
+   "values": [
+    "10"
+   ],
+   "status": "exception",
+   "loop": "A1482",
+   "reason": "The game states Lucid Dreaming as potency 55 and gives 550 MP a tick, measured in 27 logs (750 with the 200 of natural regeneration); no sheet names the factor."
+  },
+  {
+   "file": "RotationSolver/Rotations/Core/CustomRotation_OtherInfo.Universal.cs",
+   "code": "_lucidRefill = tick * MpPerPotency * seconds * 1000f / DotTickTracker.TickMs;",
+   "values": [
+    "1000"
+   ],
+   "status": "exception",
+   "loop": "A1482",
+   "reason": "Milliseconds in a second."
+  },
+  {
+   "file": "RotationSolver/Configuration/Configs.Migration.cs",
+   "code": "if (oldConfigs.ForkVersion < 2)",
+   "values": [
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1484",
+   "reason": "Counter of the fork's own import steps, not a game quantity."
+  },
+  {
+   "file": "RotationSolver/Configuration/Configs.Migration.cs",
+   "code": "if (oldConfigs.RaiseDelay2 == new Vector2(3f, 3f))",
+   "values": [
+    "3",
+    "3"
+   ],
+   "status": "exception",
+   "loop": "A1484",
+   "reason": "Upstream's old default of the setting, recognised to replace it; not a game quantity."
+  },
+  {
+   "file": "RotationSolver/Configuration/Configs.Migration.cs",
+   "code": "if (oldConfigs.NotInCombatDelay == new Vector2(2f, 3f))",
+   "values": [
+    "2",
+    "3"
+   ],
+   "status": "exception",
+   "loop": "A1484",
+   "reason": "Upstream's old default of the setting, recognised to replace it; not a game quantity."
+  },
+  {
+   "file": "RotationSolver/Configuration/Configs.Migration.cs",
+   "code": "const int oldLucidLine = 6000;",
+   "values": [
+    "6000"
+   ],
+   "status": "exception",
+   "loop": "A1484",
+   "reason": "Upstream's old default of the setting, recognised to replace it; not a game quantity."
+  },
+  {
+   "file": "RotationSolver/Configuration/Configs.Migration.cs",
+   "code": "oldConfigs.ForkVersion = 2;",
+   "values": [
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1484",
+   "reason": "Counter of the fork's own import steps, not a game quantity."
+  },
+  {
+   "file": "RotationSolver/Engine/State/DataCenter.Combat.cs",
+   "code": "return AnyHostile(static h => IsCastResolving(h, 3f, \"Lakshmi\", 9349, 9374));",
+   "values": [
+    "3",
+    "9349",
+    "9374"
+   ],
+   "status": "exception",
+   "loop": "A1486",
+   "reason": "Upstream's lead of three seconds before the landing; the ids are casts of Lakshmi from the Action sheet, named in concept 03."
+  },
+  {
+   "file": "RotationSolver/Engine/State/DataCenter.Combat.cs",
+   "code": "return EmanationEX && AnyHostile(static h => IsCastResolving(h, 3f, \"Lakshmi\", 8521, 8522, 8523)",
+   "values": [
+    "3",
+    "8521",
+    "8522",
+    "8523"
+   ],
+   "status": "exception",
+   "loop": "A1486",
+   "reason": "Upstream's lead of three seconds before the landing; the ids are casts of Lakshmi from the Action sheet, named in concept 03."
+  },
+  {
+   "file": "RotationSolver/Engine/State/DataCenter.Combat.cs",
+   "code": "|| (h != null && h.HasStatus(false, StatusID.Chanchala_1410) && (IsCastResolving(h, 3f, \"Lakshmi\", 8519)",
+   "values": [
+    "3",
+    "8519"
+   ],
+   "status": "exception",
+   "loop": "A1486",
+   "reason": "Upstream's lead of three seconds before the landing; the ids are casts of Lakshmi from the Action sheet, named in concept 03."
+  },
+  {
+   "file": "RotationSolver/Engine/State/DataCenter.Combat.cs",
+   "code": "|| (IsCastResolving(h, 3f, \"Lakshmi\", 8540, 8541) && CastReachesPlayer(h))",
+   "values": [
+    "3",
+    "8540",
+    "8541"
+   ],
+   "status": "exception",
+   "loop": "A1486",
+   "reason": "Upstream's lead of three seconds before the landing; the ids are casts of Lakshmi from the Action sheet, named in concept 03."
+  },
+  {
+   "file": "RotationSolver/Engine/State/DataCenter.Combat.cs",
+   "code": "|| (IsCastResolving(h, 3f, \"Lakshmi\", 8542, 8543) && h.CastTargetObjectId == Player.Object?.GameObjectId))));",
+   "values": [
+    "3",
+    "8542",
+    "8543"
+   ],
+   "status": "exception",
+   "loop": "A1486",
+   "reason": "Upstream's lead of three seconds before the landing; the ids are casts of Lakshmi from the Action sheet, named in concept 03."
+  },
+  {
+   "file": "RotationSolver/Rotations/Duties/OrbonneRotation.cs",
+   "code": "var halfAngleRad = 60 * Math.PI / 180.0;",
+   "values": [
+    "60",
+    "180.0"
+   ],
+   "status": "exception",
+   "loop": "A1486",
+   "reason": "The sheet gives the cone no angle; 28 hits up to 63 degrees and a miss at 66 in a fight of 24 players."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/EncounterGuard.cs",
+   "code": "private const uint JudgmentBlade = 14423;",
+   "values": [
+    "14423"
+   ],
+   "status": "exception",
+   "loop": "A1486",
+   "reason": "Id of an enemy action from the Action sheet; no game value is derived from it."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/EncounterGuard.cs",
+   "code": "private const uint MortalBlow = 14430;",
+   "values": [
+    "14430"
+   ],
+   "status": "exception",
+   "loop": "A1486",
+   "reason": "Id of an enemy action from the Action sheet; no game value is derived from it."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/EncounterGuard.cs",
+   "code": "private const uint DivineRuination = 14424;",
+   "values": [
+    "14424"
+   ],
+   "status": "exception",
+   "loop": "A1486",
+   "reason": "Id of an enemy action from the Action sheet; no game value is derived from it."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/EncounterGuard.cs",
+   "code": "private const uint Jagadishwari = 9026;",
+   "values": [
+    "9026"
+   ],
+   "status": "exception",
+   "loop": "A1486",
+   "reason": "Id of an enemy action from the Action sheet; no game value is derived from it."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/EncounterGuard.cs",
+   "code": "private const double ShieldHalfAngle = Math.PI / 4;",
+   "values": [
+    "4"
+   ],
+   "status": "exception",
+   "loop": "A1486",
+   "reason": "The action text only says frontal; blocked up to 42 degrees, not from 52 on, in a fight of 24 players."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/PvPDamageTaken.cs",
+   "code": "private static float Share(float percent) => percent / 100f;",
+   "values": [
+    "100"
+   ],
+   "status": "exception",
+   "loop": "A1489",
+   "reason": "Percent to a share, a unit."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/PvPDamageTaken.Guard.cs",
+   "code": "private static float HalfGuard => _guardShare / 2f;",
+   "values": [
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1490",
+   "reason": "The effect text says \"Halves\"; no figure to read."
+  },
+  {
+   "file": "RotationSolver/Rotations/Core/CustomRotation_Actions.PvP.cs",
+   "code": "const uint burst = 29068;",
+   "values": [
+    "29068"
+   ],
+   "status": "exception",
+   "loop": "A1495",
+   "reason": "Row of the Action sheet that carries the radius of the burst; the generated ActionID names none for it."
+  },
+  {
+   "file": "RotationSolver/Rotations/Melee/Reaper/RPR_Default.PVP.cs",
+   "code": "public float SmitePvPPercent { get; set; } = 0.5f;",
+   "values": [
+    "0.5"
+   ],
+   "status": "exception",
+   "loop": "A1495",
+   "reason": "Estimate: Smite deals 14,000 there against 18,000 at 25 %, so waiting pays only if fewer than 22 % of the targets escape in between; the text states the ends of the rise, not its course."
+  },
+  {
+   "file": "RotationSolver/Rotations/Melee/Samurai/SAM_Default.PVP.cs",
+   "code": "public float SmitePvPPercent { get; set; } = 0.5f;",
+   "values": [
+    "0.5"
+   ],
+   "status": "exception",
+   "loop": "A1495",
+   "reason": "Estimate: Smite deals 14,000 there against 18,000 at 25 %, so waiting pays only if fewer than 22 % of the targets escape in between; the text states the ends of the rise, not its course."
+  },
+  {
+   "file": "RotationSolver/Rotations/Melee/Viper/VPR_Default.PVP.cs",
+   "code": "public float SmitePvPPercent { get; set; } = 0.5f;",
+   "values": [
+    "0.5"
+   ],
+   "status": "exception",
+   "loop": "A1495",
+   "reason": "Estimate: Smite deals 14,000 there against 18,000 at 25 %, so waiting pays only if fewer than 22 % of the targets escape in between; the text states the ends of the rise, not its course."
+  },
+  {
+   "file": "RotationSolver/Rotations/Melee/Monk/MNK_Default.PVP.cs",
+   "code": "public float SmitePvPPercent { get; set; } = 0.5f;",
+   "values": [
+    "0.5"
+   ],
+   "status": "exception",
+   "loop": "A1495",
+   "reason": "Estimate: Smite deals 14,000 there against 18,000 at 25 %, so waiting pays only if fewer than 22 % of the targets escape in between; the text states the ends of the rise, not its course."
+  },
+  {
+   "file": "RotationSolver/Rotations/Melee/Dragoon/DRG_Default.PVP.cs",
+   "code": "public float SmitePvPPercent { get; set; } = 0.5f;",
+   "values": [
+    "0.5"
+   ],
+   "status": "exception",
+   "loop": "A1495",
+   "reason": "Estimate: Smite deals 14,000 there against 18,000 at 25 %, so waiting pays only if fewer than 22 % of the targets escape in between; the text states the ends of the rise, not its course."
+  },
+  {
+   "file": "RotationSolver/Rotations/Melee/Ninja/NIN_Default.PVP.cs",
+   "code": "public float SmitePvPPercent { get; set; } = 0.5f;",
+   "values": [
+    "0.5"
+   ],
+   "status": "exception",
+   "loop": "A1495",
+   "reason": "Estimate: Smite deals 14,000 there against 18,000 at 25 %, so waiting pays only if fewer than 22 % of the targets escape in between; the text states the ends of the rise, not its course."
+  },
+  {
+   "file": "RotationSolver/Rotations/Core/CustomRotation_LimitBreak.PvP.cs",
+   "code": "public const uint SouthernCross = 41498;",
+   "values": [
+    "41498"
+   ],
+   "status": "exception",
+   "loop": "A1496",
+   "reason": "Row of the Action sheet; the generated ActionID names no Limit Break."
+  },
+  {
+   "file": "RotationSolver/Rotations/Core/CustomRotation_LimitBreak.PvP.cs",
+   "code": "public const uint AdventOfChocobastion = 39215;",
+   "values": [
+    "39215"
+   ],
+   "status": "exception",
+   "loop": "A1496",
+   "reason": "Row of the Action sheet; the generated ActionID names no Limit Break."
+  },
+  {
+   "file": "RotationSolver/Rotations/Core/CustomRotation_LimitBreak.PvP.cs",
+   "code": "public const uint SummonBahamut = 29673;",
+   "values": [
+    "29673"
+   ],
+   "status": "exception",
+   "loop": "A1496",
+   "reason": "Row of the Action sheet; the generated ActionID names no Limit Break."
+  },
+  {
+   "file": "RotationSolver/Rotations/Core/CustomRotation_LimitBreak.PvP.cs",
+   "code": "public const uint SummonPhoenix = 29678;",
+   "values": [
+    "29678"
+   ],
+   "status": "exception",
+   "loop": "A1496",
+   "reason": "Row of the Action sheet; the generated ActionID names no Limit Break."
+  },
+  {
+   "file": "RotationSolver/Rotations/Core/CustomRotation_LimitBreak.PvP.Members.cs",
+   "code": "var atCentre = 2f * once;",
+   "values": [
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1496",
+   "reason": "The effect text: at the centre the effects arrive twice."
+  },
+  {
+   "file": "RotationSolver/Rotations/Core/CustomRotation_LimitBreak.PvP.Members.cs",
+   "code": "var centre = limitBreak.Action.XAxisModifier / 2f;",
+   "values": [
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1496",
+   "reason": "Half the width of the arms, which the sheet states."
+  },
+  {
+   "file": "RotationSolver/Rotations/Melee/Reaper/ReaperRotation.PvP.cs",
+   "code": "? DeathWarrantPvP.Cooldown.RecastTimeRemain < PlentifulHarvestPvP.Cooldown.RecastTimeOneChargeRaw * share / 100f / struck",
+   "values": [
+    "100"
+   ],
+   "status": "exception",
+   "loop": "A1501",
+   "reason": "percent to ratio; the share itself is read from the effect text of Death Warrant"
+  },
+  {
+   "file": "RotationSolver/Rotations/Core/CustomRotation_Actions.PvP.cs",
+   "code": "var heals = potency * PvPDamageTaken.DamagePerPotency * PvPDamageTaken.FactorOf(target) * percent / 100f;",
+   "values": [
+    "100"
+   ],
+   "status": "exception",
+   "loop": "A1502",
+   "reason": "percent to ratio; the share itself is read from the effect text"
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/ActionEffectReading.cs",
+   "code": "=> (entry.param0 & (0x20 | 0x40)) == 0;",
+   "values": [
+    "0x20",
+    "0x40"
+   ],
+   "status": "exception",
+   "loop": "A1511",
+   "reason": "Protocol bits of an action effect entry, critical and direct hit; parted 2,674 recorded hits as the recording marks them (A1511)."
+  },
+  {
+   "file": "RotationSolver/Rotations/Limited/BlueMage/BLU_Reborn.MoonFlute.cs",
+   "code": "raise += damageUp / 100f;",
+   "values": [
+    "100"
+   ],
+   "status": "exception",
+   "loop": "A1511",
+   "reason": "Unit conversion, not a game value: the effect text states the raise in percent (A1511)."
+  },
+  {
+   "file": "RotationSolver/Rotations/Limited/BlueMage/BlueMageRotation.MoonFlute.cs",
+   "code": "var raise = damageUp / 100f;",
+   "values": [
+    "100"
+   ],
+   "status": "exception",
+   "loop": "A1511",
+   "reason": "Unit conversion, not a game value: the effect text states the raise in percent (A1511)."
+  },
+  {
+   "file": "RotationSolver/Rotations/Limited/BlueMage/BlueMageRotation.MoonFlute.cs",
+   "code": "? potency * share / 100f",
+   "values": [
+    "100"
+   ],
+   "status": "exception",
+   "loop": "A1511",
+   "reason": "Unit conversion, not a game value: the effect text states the raise in percent (A1511)."
+  },
+  {
+   "file": "RotationSolver/Rotations/Limited/BlueMage/BlueMageRotation.MoonFlute.cs",
+   "code": "potency *= 1f + (share / 100f);",
+   "values": [
+    "100"
+   ],
+   "status": "exception",
+   "loop": "A1511",
+   "reason": "Unit conversion, not a game value: the effect text states the raise in percent (A1511)."
+  },
+  {
+   "file": "RotationSolver/Rotations/Limited/BlueMage/BlueMageRotation.MoonFlute.cs",
+   "code": "chain += potency * (1f + (use * rise / 100f));",
+   "values": [
+    "100"
+   ],
+   "status": "exception",
+   "loop": "A1511",
+   "reason": "Unit conversion, not a game value: the effect text states the raise in percent (A1511)."
+  },
+  {
+   "file": "RotationSolver/Rotations/Tank/DarkKnight/DRK_Default.PVP.cs",
+   "code": "if (!StatusHelper.PlayerHasStatus(true, StatusID.Blackblood) && ((Player?.GetHealthRatio() * 100) > ShadowbringerThreshold && !FallsWithin(ActionID.ShadowbringerPvP) || StatusHelper.PlayerHasStatus(true, StatusID.DarkArts_3034)) && ShadowbringerPvP.CanUse(out action))",
+   "values": [
+    "100"
+   ],
+   "status": "exception",
+   "loop": "A1513",
+   "reason": "Unit conversion: the option is stated in percent (A1513)."
+  },
+  {
+   "file": ".github/tools/levelgates/LevelGates.cs",
+   "code": "private static readonly Dictionary<string, int> Levels = new() { [\"Low\"] = 10, [\"Mid\"] = 40, [\"High\"] = 66 };",
+   "values": [
+    "10",
+    "40",
+    "66"
+   ],
+   "status": "exception",
+   "loop": "A1520",
+   "reason": "Levels of three invented actions in the self-test, not a value of the game: any three in ascending order do."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/DotOnParty.cs",
+   "code": "return (now - tick.At).TotalMilliseconds * 2 <= DotTickTracker.TickMs * 3;",
+   "values": [
+    "2",
+    "3"
+   ],
+   "status": "exception",
+   "loop": "A1521",
+   "reason": "One and a half server ticks, the midpoint between the next tick being due (3.0 s, 95 % within 3.03 s) and the one after it (6.0 s), measured over 48,115 ticks (A1521)."
+  },
+  {
+   "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.Chains.cs",
+   "code": "private static float WeaveSlot => DataCenter.DefaultGCDTotal / 2;",
+   "values": [
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1533",
+   "reason": "Two weave slots to a GCD: the plan counts in them."
+  },
+  {
+   "file": ".github/tools/tpplan/TPPlan.cs",
+   "code": "const float Slot = 1.25f;",
+   "values": [
+    "1.25"
+   ],
+   "status": "exception",
+   "loop": "A1533",
+   "reason": "The model's world, not a rule of the plugin: the figures of the effect texts and sheets, TP gained a second and the familiar's damage per potency as measured in 27 logs, fight lengths, seeds and the floor of the check (concept 01, \"Die Rotation als Ganzes: Wohin die TP gehen\")."
+  },
+  {
+   "file": ".github/tools/tpplan/TPPlan.cs",
+   "code": "const double Floor = 1.03;",
+   "values": [
+    "1.03"
+   ],
+   "status": "exception",
+   "loop": "A1533",
+   "reason": "The model's world, not a rule of the plugin: the figures of the effect texts and sheets, TP gained a second and the familiar's damage per potency as measured in 27 logs, fight lengths, seeds and the floor of the check (concept 01, \"Die Rotation als Ganzes: Wohin die TP gehen\")."
+  },
+  {
+   "file": ".github/tools/tpplan/TPPlan.cs",
+   "code": "var fights = args.Length > 0 && int.TryParse(args[0], out var n) ? n : 40;",
+   "values": [
+    "40"
+   ],
+   "status": "exception",
+   "loop": "A1533",
+   "reason": "The model's world, not a rule of the plugin: the figures of the effect texts and sheets, TP gained a second and the familiar's damage per potency as measured in 27 logs, fight lengths, seeds and the floor of the check (concept 01, \"Die Rotation als Ganzes: Wohin die TP gehen\")."
+  },
+  {
+   "file": ".github/tools/tpplan/TPPlan.cs",
+   "code": "if (Judge(name, rule, 10, false) == 0)",
+   "values": [
+    "10"
+   ],
+   "status": "exception",
+   "loop": "A1533",
+   "reason": "The model's world, not a rule of the plugin: the figures of the effect texts and sheets, TP gained a second and the familiar's damage per potency as measured in 27 logs, fight lengths, seeds and the floor of the check (concept 01, \"Die Rotation als Ganzes: Wohin die TP gehen\")."
+  },
+  {
+   "file": ".github/tools/tpplan/TPPlan.cs",
+   "code": "var rules = World(50, new Random(1), out _, out _) with { TrickAffinity = 0, TrickLeast = 500, TrickMost = 1250 };",
+   "values": [
+    "50",
+    "500",
+    "1250"
+   ],
+   "status": "exception",
+   "loop": "A1533",
+   "reason": "The model's world, not a rule of the plugin: the figures of the effect texts and sheets, TP gained a second and the familiar's damage per potency as measured in 27 logs, fight lengths, seeds and the floor of the check (concept 01, \"Die Rotation als Ganzes: Wohin die TP gehen\")."
+  },
+  {
+   "file": ".github/tools/tpplan/TPPlan.cs",
+   "code": "var state = new State { Own = 100, Familiar = 100, Heart = BeastmasterTPPlan.NoHeart };",
+   "values": [
+    "100",
+    "100"
+   ],
+   "status": "exception",
+   "loop": "A1533",
+   "reason": "The model's world, not a rule of the plugin: the figures of the effect texts and sheets, TP gained a second and the familiar's damage per potency as measured in 27 logs, fight lengths, seeds and the floor of the check (concept 01, \"Die Rotation als Ganzes: Wohin die TP gehen\")."
+  },
+  {
+   "file": ".github/tools/tpplan/TPPlan.cs",
+   "code": "if (MathF.Abs(dealt - expected) > 0.01f)",
+   "values": [
+    "0.01"
+   ],
+   "status": "exception",
+   "loop": "A1533",
+   "reason": "The model's world, not a rule of the plugin: the figures of the effect texts and sheets, TP gained a second and the familiar's damage per potency as measured in 27 logs, fight lengths, seeds and the floor of the check (concept 01, \"Die Rotation als Ganzes: Wohin die TP gehen\")."
+  },
+  {
+   "file": ".github/tools/tpplan/TPPlan.cs",
+   "code": "Is(\"the Trick that opens\", BeastmasterTPPlan.Play(ref state, Step.Trick, rules), 500);",
+   "values": [
+    "500"
+   ],
+   "status": "exception",
+   "loop": "A1533",
+   "reason": "The model's world, not a rule of the plugin: the figures of the effect texts and sheets, TP gained a second and the familiar's damage per potency as measured in 27 logs, fight lengths, seeds and the floor of the check (concept 01, \"Die Rotation als Ganzes: Wohin die TP gehen\")."
+  },
+  {
+   "file": ".github/tools/tpplan/TPPlan.cs",
+   "code": "Is(\"an axe clockwise after it\", BeastmasterTPPlan.Play(ref state, Step.Axe, rules), 400 * 2.5f);",
+   "values": [
+    "400",
+    "2.5"
+   ],
+   "status": "exception",
+   "loop": "A1533",
+   "reason": "The model's world, not a rule of the plugin: the figures of the effect texts and sheets, TP gained a second and the familiar's damage per potency as measured in 27 logs, fight lengths, seeds and the floor of the check (concept 01, \"Die Rotation als Ganzes: Wohin die TP gehen\")."
+  },
+  {
+   "file": ".github/tools/tpplan/TPPlan.cs",
+   "code": "state.Own = 250;",
+   "values": [
+    "250"
+   ],
+   "status": "exception",
+   "loop": "A1533",
+   "reason": "The model's world, not a rule of the plugin: the figures of the effect texts and sheets, TP gained a second and the familiar's damage per potency as measured in 27 logs, fight lengths, seeds and the floor of the check (concept 01, \"Die Rotation als Ganzes: Wohin die TP gehen\")."
+  },
+  {
+   "file": ".github/tools/tpplan/TPPlan.cs",
+   "code": "Is(\"a finisher as Universality on the second place\", BeastmasterTPPlan.Play(ref state, Step.Finisher, rules), 1200 * 4f);",
+   "values": [
+    "1200",
+    "4"
+   ],
+   "status": "exception",
+   "loop": "A1533",
+   "reason": "The model's world, not a rule of the plugin: the figures of the effect texts and sheets, TP gained a second and the familiar's damage per potency as measured in 27 logs, fight lengths, seeds and the floor of the check (concept 01, \"Die Rotation als Ganzes: Wohin die TP gehen\")."
+  },
+  {
+   "file": ".github/tools/tpplan/TPPlan.cs",
+   "code": "state = new State { Own = 100, Familiar = 250, Heart = 1, HeartLeft = 6 };",
+   "values": [
+    "100",
+    "250",
+    "6"
+   ],
+   "status": "exception",
+   "loop": "A1533",
+   "reason": "The model's world, not a rule of the plugin: the figures of the effect texts and sheets, TP gained a second and the familiar's damage per potency as measured in 27 logs, fight lengths, seeds and the floor of the check (concept 01, \"Die Rotation als Ganzes: Wohin die TP gehen\")."
+  },
+  {
+   "file": ".github/tools/tpplan/TPPlan.cs",
+   "code": "Is(\"a Trick not clockwise\", BeastmasterTPPlan.Play(ref state, Step.Trick, rules), 1250 * 2.2f);",
+   "values": [
+    "1250",
+    "2.2"
+   ],
+   "status": "exception",
+   "loop": "A1533",
+   "reason": "The model's world, not a rule of the plugin: the figures of the effect texts and sheets, TP gained a second and the familiar's damage per potency as measured in 27 logs, fight lengths, seeds and the floor of the check (concept 01, \"Die Rotation als Ganzes: Wohin die TP gehen\")."
+  },
+  {
+   "file": ".github/tools/tpplan/TPPlan.cs",
+   "code": "foreach (var level in new[] { 16, 30, 45, 50 })",
+   "values": [
+    "16",
+    "30",
+    "45",
+    "50"
+   ],
+   "status": "exception",
+   "loop": "A1533",
+   "reason": "The model's world, not a rule of the plugin: the figures of the effect texts and sheets, TP gained a second and the familiar's damage per potency as measured in 27 logs, fight lengths, seeds and the floor of the check (concept 01, \"Die Rotation als Ganzes: Wohin die TP gehen\")."
+  },
+  {
+   "file": ".github/tools/tpplan/TPPlan.cs",
+   "code": "for (var enemies = 1; enemies <= 3; enemies++)",
+   "values": [
+    "3"
+   ],
+   "status": "exception",
+   "loop": "A1533",
+   "reason": "The model's world, not a rule of the plugin: the figures of the effect texts and sheets, TP gained a second and the familiar's damage per potency as measured in 27 logs, fight lengths, seeds and the floor of the check (concept 01, \"Die Rotation als Ganzes: Wohin die TP gehen\")."
+  },
+  {
+   "file": ".github/tools/tpplan/TPPlan.cs",
+   "code": "foreach (var seconds in new[] { 35, 50, 70, 90, 120, 150, 200, 300 })",
+   "values": [
+    "35",
+    "50",
+    "70",
+    "90",
+    "120",
+    "150",
+    "200",
+    "300"
+   ],
+   "status": "exception",
+   "loop": "A1533",
+   "reason": "The model's world, not a rule of the plugin: the figures of the effect texts and sheets, TP gained a second and the familiar's damage per potency as measured in 27 logs, fight lengths, seeds and the floor of the check (concept 01, \"Die Rotation als Ganzes: Wohin die TP gehen\")."
+  },
+  {
+   "file": ".github/tools/tpplan/TPPlan.cs",
+   "code": "var r = new Random((level * 100000) + (seconds * 100) + k);",
+   "values": [
+    "100000",
+    "100"
+   ],
+   "status": "exception",
+   "loop": "A1533",
+   "reason": "The model's world, not a rule of the plugin: the figures of the effect texts and sheets, TP gained a second and the familiar's damage per potency as measured in 27 logs, fight lengths, seeds and the floor of the check (concept 01, \"Die Rotation als Ganzes: Wohin die TP gehen\")."
+  },
+  {
+   "file": ".github/tools/tpplan/TPPlan.cs",
+   "code": "var known = world with { TrickLeast = world.TrickLeast / 1.35f, TrickMost = world.TrickMost / 1.35f };",
+   "values": [
+    "1.35",
+    "1.35"
+   ],
+   "status": "exception",
+   "loop": "A1533",
+   "reason": "The model's world, not a rule of the plugin: the figures of the effect texts and sheets, TP gained a second and the familiar's damage per potency as measured in 27 logs, fight lengths, seeds and the floor of the check (concept 01, \"Die Rotation als Ganzes: Wohin die TP gehen\")."
+  },
+  {
+   "file": ".github/tools/tpplan/TPPlan.cs",
+   "code": "var steps = (int)(seconds / Slot) + r.Next(8);",
+   "values": [
+    "8"
+   ],
+   "status": "exception",
+   "loop": "A1533",
+   "reason": "The model's world, not a rule of the plugin: the figures of the effect texts and sheets, TP gained a second and the familiar's damage per potency as measured in 27 logs, fight lengths, seeds and the floor of the check (concept 01, \"Die Rotation als Ganzes: Wohin die TP gehen\")."
+  },
+  {
+   "file": ".github/tools/tpplan/TPPlan.cs",
+   "code": "Old(st, world, world.HasFinisher && around >= 2 && left * own > 250 - st.Own)) / seconds;",
+   "values": [
+    "2",
+    "250"
+   ],
+   "status": "exception",
+   "loop": "A1533",
+   "reason": "The model's world, not a rule of the plugin: the figures of the effect texts and sheets, TP gained a second and the familiar's damage per potency as measured in 27 logs, fight lengths, seeds and the floor of the check (concept 01, \"Die Rotation als Ganzes: Wohin die TP gehen\")."
+  },
+  {
+   "file": ".github/tools/tpplan/TPPlan.cs",
+   "code": "own = U(3.4, 4.7); pet = U(3.4, 5);",
+   "values": [
+    "3.4",
+    "4.7",
+    "3.4",
+    "5"
+   ],
+   "status": "exception",
+   "loop": "A1533",
+   "reason": "The model's world, not a rule of the plugin: the figures of the effect texts and sheets, TP gained a second and the familiar's damage per potency as measured in 27 logs, fight lengths, seeds and the floor of the check (concept 01, \"Die Rotation als Ganzes: Wohin die TP gehen\")."
+  },
+  {
+   "file": ".github/tools/tpplan/TPPlan.cs",
+   "code": "var rho = U(1, 1.7); var wide = r.Next(5) == 0;",
+   "values": [
+    "1.7",
+    "5"
+   ],
+   "status": "exception",
+   "loop": "A1533",
+   "reason": "The model's world, not a rule of the plugin: the figures of the effect texts and sheets, TP gained a second and the familiar's damage per potency as measured in 27 logs, fight lengths, seeds and the floor of the check (concept 01, \"Die Rotation als Ganzes: Wohin die TP gehen\")."
+  },
+  {
+   "file": ".github/tools/tpplan/TPPlan.cs",
+   "code": "AxeNeed = 100, TrickNeed = 100, Full = 250, AxeLeast = 400, AxeMost = 1000,",
+   "values": [
+    "100",
+    "100",
+    "250",
+    "400",
+    "1000"
+   ],
+   "status": "exception",
+   "loop": "A1533",
+   "reason": "The model's world, not a rule of the plugin: the figures of the effect texts and sheets, TP gained a second and the familiar's damage per potency as measured in 27 logs, fight lengths, seeds and the floor of the check (concept 01, \"Die Rotation als Ganzes: Wohin die TP gehen\")."
+  },
+  {
+   "file": ".github/tools/tpplan/TPPlan.cs",
+   "code": "TrickLeast = (wide ? 450 : 500) * rho, TrickMost = (wide ? 1500 : 1250) * rho, FinisherPotency = 1200,",
+   "values": [
+    "450",
+    "500",
+    "1500",
+    "1250",
+    "1200"
+   ],
+   "status": "exception",
+   "loop": "A1533",
+   "reason": "The model's world, not a rule of the plugin: the figures of the effect texts and sheets, TP gained a second and the familiar's damage per potency as measured in 27 logs, fight lengths, seeds and the floor of the check (concept 01, \"Die Rotation als Ganzes: Wohin die TP gehen\")."
+  },
+  {
+   "file": ".github/tools/tpplan/TPPlan.cs",
+   "code": "RallyBase = 40, RallyEach = 70, CheerBase = 30, CheerEach = 70, MostStacks = 3, RefillRecast = level >= 48 ? 72 : 96,",
+   "values": [
+    "40",
+    "70",
+    "30",
+    "70",
+    "3",
+    "48",
+    "72",
+    "96"
+   ],
+   "status": "exception",
+   "loop": "A1533",
+   "reason": "The model's world, not a rule of the plugin: the figures of the effect texts and sheets, TP gained a second and the familiar's damage per potency as measured in 27 logs, fight lengths, seeds and the floor of the check (concept 01, \"Die Rotation als Ganzes: Wohin die TP gehen\")."
+  },
+  {
+   "file": ".github/tools/tpplan/TPPlan.cs",
+   "code": "AxeRecast = 4, TrickRecast = 3, HeartLasts = 6, HasTrick = true, HasRally = level >= 28, HasCheer = level >= 40,",
+   "values": [
+    "4",
+    "3",
+    "6",
+    "28",
+    "40"
+   ],
+   "status": "exception",
+   "loop": "A1533",
+   "reason": "The model's world, not a rule of the plugin: the figures of the effect texts and sheets, TP gained a second and the familiar's damage per potency as measured in 27 logs, fight lengths, seeds and the floor of the check (concept 01, \"Die Rotation als Ganzes: Wohin die TP gehen\")."
+  },
+  {
+   "file": ".github/tools/tpplan/TPPlan.cs",
+   "code": "HasFinisher = level >= 50, TrickAffinity = r.Next(4),",
+   "values": [
+    "50",
+    "4"
+   ],
+   "status": "exception",
+   "loop": "A1533",
+   "reason": "The model's world, not a rule of the plugin: the figures of the effect texts and sheets, TP gained a second and the familiar's damage per potency as measured in 27 logs, fight lengths, seeds and the floor of the check (concept 01, \"Die Rotation als Ganzes: Wohin die TP gehen\")."
+  },
+  {
+   "file": ".github/tools/tpplan/TPPlan.cs",
+   "code": "var reach = enemies == 1 ? 1f : enemies == 2 ? 1.4f : 1.85f;",
+   "values": [
+    "2",
+    "1.4",
+    "1.85"
+   ],
+   "status": "exception",
+   "loop": "A1533",
+   "reason": "The model's world, not a rule of the plugin: the figures of the effect texts and sheets, TP gained a second and the familiar's damage per potency as measured in 27 logs, fight lengths, seeds and the floor of the check (concept 01, \"Die Rotation als Ganzes: Wohin die TP gehen\")."
+  },
+  {
+   "file": ".github/tools/tpplan/TPPlan.cs",
+   "code": "var step = r.NextDouble() < 0.2 ? Step.Wait : rule(st, steps - i);",
+   "values": [
+    "0.2"
+   ],
+   "status": "exception",
+   "loop": "A1533",
+   "reason": "The model's world, not a rule of the plugin: the figures of the effect texts and sheets, TP gained a second and the familiar's damage per potency as measured in 27 logs, fight lengths, seeds and the floor of the check (concept 01, \"Die Rotation als Ganzes: Wohin die TP gehen\")."
+  },
+  {
+   "file": ".github/tools/tpplan/TPPlan.cs",
+   "code": "if (step == Step.Trick) sum += (reach - 1) * (w.TrickLeast + (w.TrickMost - w.TrickLeast) * (tp - 100) / 150);",
+   "values": [
+    "100",
+    "150"
+   ],
+   "status": "exception",
+   "loop": "A1533",
+   "reason": "The model's world, not a rule of the plugin: the figures of the effect texts and sheets, TP gained a second and the familiar's damage per potency as measured in 27 logs, fight lengths, seeds and the floor of the check (concept 01, \"Die Rotation als Ganzes: Wohin die TP gehen\")."
+  },
+  {
+   "file": ".github/tools/tpplan/TPPlan.cs",
+   "code": "if (!((ti && s.Familiar >= 100) || (ai && s.Own >= 100)))",
+   "values": [
+    "100",
+    "100"
+   ],
+   "status": "exception",
+   "loop": "A1533",
+   "reason": "The model's world, not a rule of the plugin: the figures of the effect texts and sheets, TP gained a second and the familiar's damage per potency as measured in 27 logs, fight lengths, seeds and the floor of the check (concept 01, \"Die Rotation als Ganzes: Wohin die TP gehen\")."
+  },
+  {
+   "file": ".github/tools/tpplan/TPPlan.cs",
+   "code": "if (ti && s.Familiar + cg >= 100 && R(Step.RallyingCheer, s, p)) return Step.RallyingCheer;",
+   "values": [
+    "100"
+   ],
+   "status": "exception",
+   "loop": "A1533",
+   "reason": "The model's world, not a rule of the plugin: the figures of the effect texts and sheets, TP gained a second and the familiar's damage per potency as measured in 27 logs, fight lengths, seeds and the floor of the check (concept 01, \"Die Rotation als Ganzes: Wohin die TP gehen\")."
+  },
+  {
+   "file": ".github/tools/tpplan/TPPlan.cs",
+   "code": "if (ai && s.Own + rg >= 100 && R(Step.Rally, s, p)) return Step.Rally;",
+   "values": [
+    "100"
+   ],
+   "status": "exception",
+   "loop": "A1533",
+   "reason": "The model's world, not a rule of the plugin: the figures of the effect texts and sheets, TP gained a second and the familiar's damage per potency as measured in 27 logs, fight lengths, seeds and the floor of the check (concept 01, \"Die Rotation als Ganzes: Wohin die TP gehen\")."
+  },
+  {
+   "file": ".github/tools/tpplan/TPPlan.cs",
+   "code": "if (R(Step.Rally, s, p) && s.Mastered == 3 && (p.HasFinisher ? s.Glow : s.Own + rg <= 250)) return Step.Rally;",
+   "values": [
+    "3",
+    "250"
+   ],
+   "status": "exception",
+   "loop": "A1533",
+   "reason": "The model's world, not a rule of the plugin: the figures of the effect texts and sheets, TP gained a second and the familiar's damage per potency as measured in 27 logs, fight lengths, seeds and the floor of the check (concept 01, \"Die Rotation als Ganzes: Wohin die TP gehen\")."
+  },
+  {
+   "file": ".github/tools/tpplan/TPPlan.cs",
+   "code": "if (R(Step.RallyingCheer, s, p) && s.Natural == 3 && s.Familiar + cg <= 250) return Step.RallyingCheer;",
+   "values": [
+    "3",
+    "250"
+   ],
+   "status": "exception",
+   "loop": "A1533",
+   "reason": "The model's world, not a rule of the plugin: the figures of the effect texts and sheets, TP gained a second and the familiar's damage per potency as measured in 27 logs, fight lengths, seeds and the floor of the check (concept 01, \"Die Rotation als Ganzes: Wohin die TP gehen\")."
+  },
+  {
+   "file": ".github/tools/tpplan/TPPlan.cs",
+   "code": "bool M = s.Mastered == 3, N = s.Natural == 3;",
+   "values": [
+    "3",
+    "3"
+   ],
+   "status": "exception",
+   "loop": "A1533",
+   "reason": "The model's world, not a rule of the plugin: the figures of the effect texts and sheets, TP gained a second and the familiar's damage per potency as measured in 27 logs, fight lengths, seeds and the floor of the check (concept 01, \"Die Rotation als Ganzes: Wohin die TP gehen\")."
+  },
+  {
+   "file": ".github/tools/tpplan/TPPlan.cs",
+   "code": "if (s.Own >= 100 && R(Step.Trick, s, p)) return Step.Trick;",
+   "values": [
+    "100"
+   ],
+   "status": "exception",
+   "loop": "A1533",
+   "reason": "The model's world, not a rule of the plugin: the figures of the effect texts and sheets, TP gained a second and the familiar's damage per potency as measured in 27 logs, fight lengths, seeds and the floor of the check (concept 01, \"Die Rotation als Ganzes: Wohin die TP gehen\")."
+  },
+  {
+   "file": ".github/tools/tpplan/TPPlan.cs",
+   "code": "if (s.Familiar >= 100 && !hold && R(Step.Axe, s, p)) return Step.Axe;",
+   "values": [
+    "100"
+   ],
+   "status": "exception",
+   "loop": "A1533",
+   "reason": "The model's world, not a rule of the plugin: the figures of the effect texts and sheets, TP gained a second and the familiar's damage per potency as measured in 27 logs, fight lengths, seeds and the floor of the check (concept 01, \"Die Rotation als Ganzes: Wohin die TP gehen\")."
+  },
+  {
+   "file": ".github/tools/tpplan/TPPlan.cs",
+   "code": "if (!(hold && !heart && s.Familiar < 250) && heart && R(Step.Trick, s, p)) return Step.Trick;",
+   "values": [
+    "250"
+   ],
+   "status": "exception",
+   "loop": "A1533",
+   "reason": "The model's world, not a rule of the plugin: the figures of the effect texts and sheets, TP gained a second and the familiar's damage per potency as measured in 27 logs, fight lengths, seeds and the floor of the check (concept 01, \"Die Rotation als Ganzes: Wohin die TP gehen\")."
+  },
+  {
+   "file": "RotationSolver/Rotations/Limited/Beastmaster/BeastmasterTPPlan.cs",
+   "code": "internal const int FinisherHeart = 4;",
+   "values": [
+    "4"
+   ],
+   "status": "exception",
+   "loop": "A1533",
+   "reason": "The number of affinities on the compass."
+  },
+  {
+   "file": "RotationSolver/Rotations/Limited/Beastmaster/BeastmasterTPPlan.cs",
+   "code": "private const int Affinities = 4;",
+   "values": [
+    "4"
+   ],
+   "status": "exception",
+   "loop": "A1533",
+   "reason": "The number of affinities on the compass."
+  },
+  {
+   "file": "RotationSolver/Rotations/Limited/Beastmaster/BeastmasterTPPlan.cs",
+   "code": "private const float Instinctive = 1.2f;",
+   "values": [
+    "1.2"
+   ],
+   "status": "exception",
+   "loop": "A1533",
+   "reason": "The combo's factor on the damage of the skill that completes it, measured on 426 of 427 combos to three digits; no effect text states it."
+  },
+  {
+   "file": "RotationSolver/Rotations/Limited/Beastmaster/BeastmasterTPPlan.cs",
+   "code": "private const float Intentional = 1.5f;",
+   "values": [
+    "1.5"
+   ],
+   "status": "exception",
+   "loop": "A1533",
+   "reason": "The combo's factor on the damage of the skill that completes it, measured on 426 of 427 combos to three digits; no effect text states it."
+  },
+  {
+   "file": "RotationSolver/Rotations/Limited/Beastmaster/BeastmasterTPPlan.cs",
+   "code": "private const float Infinitive = 2f;",
+   "values": [
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1533",
+   "reason": "The combo's factor on the damage of the skill that completes it, measured on 426 of 427 combos to three digits; no effect text states it."
+  },
+  {
+   "file": "RotationSolver/Rotations/Limited/Beastmaster/BeastmasterTPPlan.cs",
+   "code": "private static readonly float[] ChainFactors = [1f, 1.5f, 2f, 2.5f, 3f];",
+   "values": [
+    "1.5",
+    "2",
+    "2.5",
+    "3"
+   ],
+   "status": "exception",
+   "loop": "A1533",
+   "reason": "The factor by the place in the chain: the first two measured on 426 combos to three digits, the rest from the community wiki; no effect text states one."
+  },
+  {
+   "file": "RotationSolver/Rotations/Duties/PhantomDefault.cs",
+   "code": "if (OracleLevel >= 6 && InvulnerabilityPvE.IsEnabled && !InvulnerabilityPvE.Cooldown.IsCoolingDown && SaveInvulnForStarfall) // We can use invuln, so this is fine",
+   "values": [
+    "6"
+   ],
+   "status": "exception",
+   "loop": "A1540",
+   "reason": "Upstream's figure, unchanged; the line only asks now whether RSR presses the action it waits for."
+  },
+  {
+   "file": "RotationSolver/Rotations/Healer/Astrologian/AST_Reborn.cs",
+   "code": "|| !WaitsFor(DivinationPvE, inBurst: true, notWithin: 45)",
+   "values": [
+    "45"
+   ],
+   "status": "exception",
+   "loop": "A1540",
+   "reason": "Upstream's figure, unchanged; the line only asks now whether RSR presses the action it waits for."
+  },
+  {
+   "file": "RotationSolver/Rotations/Healer/Sage/SGE_Reborn.cs",
+   "code": "if ((!Presses(HaimaPvE) || HaimaPvE.Cooldown.ElapsedAfter(20)) && PanhaimaPvE.CanUse(out act))",
+   "values": [
+    "20"
+   ],
+   "status": "exception",
+   "loop": "A1540",
+   "reason": "Upstream's figure, unchanged; the line only asks now whether RSR presses the action it waits for."
+  },
+  {
+   "file": "RotationSolver/Rotations/Healer/Sage/SGE_Reborn.cs",
+   "code": "if ((!Presses(TaurocholePvE) || TaurocholePvE.Cooldown.ElapsedAfter(20)) && KeracholePvE.CanUse(out act))",
+   "values": [
+    "20"
+   ],
+   "status": "exception",
+   "loop": "A1540",
+   "reason": "Upstream's figure, unchanged; the line only asks now whether RSR presses the action it waits for."
+  },
+  {
+   "file": "RotationSolver/Rotations/Magical/RedMage/RDM_Reborn.cs",
+   "code": "if (HasEmbolden || !WaitsFor(EmboldenPvE, inBurst: true, notWithin: 30))",
+   "values": [
+    "30"
+   ],
+   "status": "exception",
+   "loop": "A1540",
+   "reason": "Upstream's figure, unchanged; the line only asks now whether RSR presses the action it waits for."
+  },
+  {
+   "file": "RotationSolver/Rotations/Melee/Ninja/NIN_Reborn.cs",
+   "code": "if ((!Presses(TrickAction) || (TrickAttackPvE.Cooldown.IsCoolingDown && !TrickAttackPvE.Cooldown.WillHaveOneCharge(19))) && !WaitsFor(TenChiJinPvE) && MeisuiPvE.CanUse(out act))",
+   "values": [
+    "19"
+   ],
+   "status": "exception",
+   "loop": "A1540",
+   "reason": "Upstream's figure, unchanged; the line only asks now whether RSR presses the action it waits for."
+  },
+  {
+   "file": "RotationSolver/Rotations/Melee/Ninja/NIN_Reborn.cs",
+   "code": "if ((InTrickAttack || !TrickComes) && (!IsShadowWalking || !MeisuiPvE.EnoughLevel) && !TenPvE.Cooldown.ElapsedAfter(30) && TenChiJinPvE.CanUse(out act))",
+   "values": [
+    "30"
+   ],
+   "status": "exception",
+   "loop": "A1540",
+   "reason": "Upstream's figure, unchanged; the line only asks now whether RSR presses the action it waits for."
+  },
+  {
+   "file": "RotationSolver/Rotations/Melee/Ninja/NIN_Reborn.cs",
+   "code": "&& !WaitsFor(TenChiJinPvE, notWithin: 6)",
+   "values": [
+    "6"
+   ],
+   "status": "exception",
+   "loop": "A1540",
+   "reason": "Upstream's figure, unchanged; the line only asks now whether RSR presses the action it waits for."
+  },
+  {
+   "file": "RotationSolver/Rotations/Melee/Reaper/RPR_Reborn.cs",
+   "code": "var GluttonySoon = Presses(GluttonyPvE) && GluttonyPvE.Cooldown.WillHaveOneCharge(9);",
+   "values": [
+    "9"
+   ],
+   "status": "exception",
+   "loop": "A1540",
+   "reason": "Upstream's figure, unchanged; the line only asks now whether RSR presses the action it waits for."
+  },
+  {
+   "file": "RotationSolver/Rotations/Melee/Reaper/RPR_Reborn.cs",
+   "code": "if (!HasBloodsownCircleSelf && (!HasPerfectioParata || !ShouldUsePerfectio()) && !HasExecutioner && !HasImmortalSacrifice && !HasIdealHost && Shroud < 100 && (!GluttonyPvE.Cooldown.WillHaveOneChargeGCD(4) || !Presses(GluttonyPvE) || Soul == 100 || (Shroud == 40 && ArcaneCircleSoon)))",
+   "values": [
+    "100",
+    "4",
+    "100",
+    "40"
+   ],
+   "status": "exception",
+   "loop": "A1540",
+   "reason": "Upstream's figure, unchanged; the line only asks now whether RSR presses the action it waits for."
+  },
+  {
+   "file": "RotationSolver/Rotations/Ranged/Bard/BRD_Reborn.cs",
+   "code": "if (((EmpyrealArrowPvE.Cooldown.IsCoolingDown && !EmpyrealArrowPvE.Cooldown.WillHaveOneChargeGCD(1)) || !Presses(EmpyrealArrowPvE)) && Repertoire != 3)",
+   "values": [
+    "3"
+   ],
+   "status": "exception",
+   "loop": "A1540",
+   "reason": "Upstream's figure, unchanged; the line only asks now whether RSR presses the action it waits for."
+  },
+  {
+   "file": "RotationSolver/Rotations/Ranged/Bard/BRD_Reborn.cs",
+   "code": "if (Song == Song.WanderersMinuet && SoulVoice >= 80 && !HasRagingStrikes && Presses(RagingStrikesPvE, inBurst: true))",
+   "values": [
+    "80"
+   ],
+   "status": "exception",
+   "loop": "A1540",
+   "reason": "Upstream's figure, unchanged; the line only asks now whether RSR presses the action it waits for."
+  },
+  {
+   "file": "RotationSolver/Rotations/Ranged/Bard/BRD_Reborn.cs",
+   "code": "if (SoulVoice >= SoulVoiceConfig && WaitsFor(BattleVoicePvE, inBurst: true, notWithin: 25))",
+   "values": [
+    "25"
+   ],
+   "status": "exception",
+   "loop": "A1540",
+   "reason": "Upstream's figure, unchanged; the line only asks now whether RSR presses the action it waits for."
+  },
+  {
+   "file": "RotationSolver/Rotations/Ranged/Dancer/DNC_Reborn.cs",
+   "code": "if (!HasThreefoldFanDance && !WaitsFor(TechnicalStepPvE, notWithin: 35) && FlourishPvE.CanUse(out act))",
+   "values": [
+    "35"
+   ],
+   "status": "exception",
+   "loop": "A1540",
+   "reason": "Upstream's figure, unchanged; the line only asks now whether RSR presses the action it waits for."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/StunWatch.cs",
+   "code": "internal const float SecondsUntilFresh = 60f;",
+   "values": [
+    "60"
+   ],
+   "status": "exception",
+   "loop": "A1547",
+   "reason": "The game states neither the count nor how long it lasts; in 27 recordings (3,908 landings, 8,803 resisted) the latest resisted stun on a stunned enemy came 58 s after its last landing, a stun after 104.5 s ran at full length, and a community source names 60 s. A resisted attempt after it starts the time anew."
+  },
+  {
+   "file": "RotationSolver/Updaters/TargetUpdater.cs",
+   "code": "if (member.DistanceToPlayer() < 48 && member.CanSeeFrom(playerEye.Value))",
+   "values": [
+    "48"
+   ],
+   "status": "exception",
+   "loop": "A1550",
+   "reason": "Upstream's radius of the enemy scan, unchanged: only the condition on invulnerable enemies behind it on the line is gone."
+  },
+  {
+   "file": "RotationSolver/Rotations/Melee/Monk/MNK_Reborn.cs",
+   "code": "if (IsBurst && !CombatElapsedLessGCD(3) && RiddleOfFirePvE.CanUse(out act))",
+   "values": [
+    "3"
+   ],
+   "status": "exception",
+   "loop": "A1557",
+   "reason": "Upstream's number, unchanged; the line only asks the burst switch and whether the window comes"
+  },
+  {
+   "file": "RotationSolver/Rotations/Melee/Ninja/NIN_Reborn.cs",
+   "code": "private bool KassatsuWindow => InTrickAttack || !TrickComes || (IsShadowWalking && TrickAttackPvE.Cooldown.WillHaveOneCharge(5));",
+   "values": [
+    "5"
+   ],
+   "status": "exception",
+   "loop": "A1557",
+   "reason": "Upstream's number, unchanged; the line only asks the burst switch and whether the window comes"
+  },
+  {
+   "file": "RotationSolver/Rotations/Melee/Ninja/NIN_Reborn.cs",
+   "code": "private bool KeepKassatsuinBurst => !StatusHelper.PlayerWillStatusEndGCD(2, 0, true, StatusID.Kassatsu) && HasKassatsu && !InTrickAttack && !IsExecutingMudra && !_sawActiveNinjutsu && TrickComes;",
+   "values": [
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1557",
+   "reason": "Upstream's number, unchanged; the line only asks the burst switch and whether the window comes"
+  },
+  {
+   "file": "RotationSolver/Rotations/Magical/RedMage/RDM_Reborn.cs",
+   "code": "if (AccelerationPvE.CanUse(out act, usedUp: HasEmbolden || !Presses(EmboldenPvE, inBurst: true) || AccelerationPvE.Cooldown.WillHaveXChargesGCD(2, 1) || AccelerationPvE.Cooldown.CurrentCharges == 2))",
+   "values": [
+    "2",
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1558",
+   "reason": "Upstream's number, unchanged; the line only asks whether RSR presses the partner"
+  },
+  {
+   "file": "RotationSolver/Rotations/Magical/RedMage/RDM_Reborn.cs",
+   "code": "if (EngagementPvE.CanUse(out act, usedUp: HasEmbolden || !Presses(EmboldenPvE, inBurst: true) || EngagementPvE.Cooldown.WillHaveXChargesGCD(2, 1)))",
+   "values": [
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1558",
+   "reason": "Upstream's number, unchanged; the line only asks whether RSR presses the partner"
+  },
+  {
+   "file": "RotationSolver/Rotations/Magical/RedMage/RDM_Reborn.cs",
+   "code": "if ((!IsMoving || CorpsacorpsMove) && CorpsacorpsPvE.CanUse(out act, usedUp: HasEmbolden || !Presses(EmboldenPvE, inBurst: true) || CorpsacorpsPvE.Cooldown.WillHaveXChargesGCD(2, 1)))",
+   "values": [
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1558",
+   "reason": "Upstream's number, unchanged; the line only asks whether RSR presses the partner"
+  },
+  {
+   "file": "RotationSolver/Rotations/Melee/Reaper/RPR_Reborn.cs",
+   "code": "if ((!Presses(PlentifulHarvestPvE) || !HasImmortalSacrifice || HasBloodsownCircleSelf) && !(PoolingOn && HasArcaneCircle && IsLastGCD(true, CommunioPvE)) && (!HasPerfectioParata || !ShouldUsePerfectio()) && !HasIdealHost && Shroud < 90)",
+   "values": [
+    "90"
+   ],
+   "status": "exception",
+   "loop": "A1558",
+   "reason": "Upstream's number, unchanged; the line only asks whether RSR presses the partner"
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/EncounterGuard.cs",
+   "code": "&& DataCenter.TimeSinceLastAction.TotalMilliseconds < shield.Recast100ms * 100;",
+   "values": [
+    "100"
+   ],
+   "status": "exception",
+   "loop": "A1559",
+   "reason": "unit: the sheet's Recast100ms counts tenths of a second, 100 ms each"
+  },
+  {
+   "file": "RotationSolver/Rotations/Core/CustomRotation_GCD.cs",
+   "code": "if (act is IBaseAction b && LeapDistance(b) > 5)",
+   "values": [
+    "5"
+   ],
+   "status": "exception",
+   "loop": "1564",
+   "reason": "Upstream's threshold in the GCD slot of the move-forward command, unchanged; only how the distance is measured changed"
+  },
+  {
+   "file": "RotationSolver/Rotations/Core/CustomRotation_GCD.cs",
+   "code": "if (action is IBaseAction b && LeapDistance(b) > 5)",
+   "values": [
+    "5"
+   ],
+   "status": "exception",
+   "loop": "1564",
+   "reason": "Upstream's threshold in the GCD slot of the move-forward command, unchanged; only how the distance is measured changed"
   }
  ]
 }

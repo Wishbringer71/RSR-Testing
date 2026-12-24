@@ -1611,11 +1611,8 @@ public sealed class BeirutaWHM : WhiteMageRotation
 	{
 		act = null;
 
-		if (HasThinAir && MergedStatus.HasFlag(AutoStatus.Raise))
-		{
-			return RaiseGCD(out act);
-		}
-
+		// Thin Air up for a raise is no reason of its own to hard cast it: "Hard-cast raise" decides on the central raise
+		// path before this one (concept 11, A401, A1199).
 		if (ShouldHoldRaiseSwift)
 		{
 			return base.GeneralGCD(out act);

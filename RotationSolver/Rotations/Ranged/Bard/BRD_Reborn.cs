@@ -4,7 +4,7 @@ namespace RotationSolver.Rotations.Ranged.Bard;
 	Description = "Please make sure that the three song times add up to 120 seconds, Wanderers default first song for now.")]
 [SourceCode(Path = "main/Rotations/Ranged/Bard/BRD_Reborn.cs")]
 
-public sealed class BRD_Reborn : BardRotation
+public sealed partial class BRD_Reborn : BardRotation
 {
 	#region Config Options
 
@@ -107,9 +107,9 @@ public sealed class BRD_Reborn : BardRotation
 		{
 			return base.EmergencyAbility(nextGCD, out act);
 		}
-		else if (!RagingStrikesPvE.EnoughLevel || HasRagingStrikes)
+		else if (!Presses(RagingStrikesPvE) || HasRagingStrikes)
 		{
-			if (((EmpyrealArrowPvE.Cooldown.IsCoolingDown && !EmpyrealArrowPvE.Cooldown.WillHaveOneChargeGCD(1)) || !EmpyrealArrowPvE.EnoughLevel) && Repertoire != 3)
+			if (((EmpyrealArrowPvE.Cooldown.IsCoolingDown && !EmpyrealArrowPvE.Cooldown.WillHaveOneChargeGCD(1)) || !Presses(EmpyrealArrowPvE)) && Repertoire != 3)
 			{
 				if (!StatusHelper.PlayerHasStatus(true, StatusID.HawksEye_3861) && BarragePvE.CanUse(out act))
 				{
@@ -265,7 +265,7 @@ public sealed class BRD_Reborn : BardRotation
 							return true;
 						}
 					}
-					else if (Song == Song.ArmysPaeon && SongEndAfterGCD(2) && TheWanderersMinuetPvE.Cooldown.IsCoolingDown)
+					else if (Song == Song.ArmysPaeon && TheWanderersMinuetPvE.Cooldown.IsCoolingDown)
 					{
 						if (!IsLastAbility(ActionID.ArmysPaeonPvE) && !IsLastAbility(ActionID.TheWanderersMinuetPvE))
 						{
@@ -340,27 +340,27 @@ public sealed class BRD_Reborn : BardRotation
 
 		if (IsBurst && Song != Song.None && MagesBalladPvE.EnoughLevel)
 		{
-			if (((!RadiantFinalePvE.EnoughLevel && !RagingStrikesPvE.Cooldown.IsCoolingDown)
-					|| (RadiantFinalePvE.EnoughLevel && !RadiantFinalePvE.Cooldown.IsCoolingDown && RagingStrikesPvE.EnoughLevel && (!RagingStrikesPvE.Cooldown.IsCoolingDown || RagingStrikesPvE.Cooldown.WillHaveOneCharge(BuffAlignment))))
-					&& ((CurrentTarget?.HasStatus(true, StatusID.Windbite, StatusID.Stormbite) == true && CurrentTarget?.HasStatus(true, StatusID.VenomousBite, StatusID.CausticBite) == true) || DOTBarrage) && BattleVoicePvE.CanUse(out act))
+			if (((!Presses(RadiantFinalePvE) && !RagingStrikesPvE.Cooldown.IsCoolingDown)
+					|| (WaitsFor(RadiantFinalePvE) && RagingStrikesPvE.EnoughLevel && (!RagingStrikesPvE.Cooldown.IsCoolingDown || RagingStrikesPvE.Cooldown.WillHaveOneCharge(BuffAlignment))))
+					&& ((AttackTarget?.HasStatus(true, StatusID.Windbite, StatusID.Stormbite) == true && AttackTarget?.HasStatus(true, StatusID.VenomousBite, StatusID.CausticBite) == true) || DOTBarrage) && BattleVoicePvE.CanUse(out act))
 			{
 				return true;
 			}
 
-			if (StatusHelper.PlayerHasStatus(true, StatusID.BattleVoice) && RadiantFinalePvE.CanUse(out act))
+			if ((StatusHelper.PlayerHasStatus(true, StatusID.BattleVoice)
+					|| (!Presses(BattleVoicePvE) && RagingStrikesPvE.Cooldown.WillHaveOneCharge(BuffAlignment)))
+				&& RadiantFinalePvE.CanUse(out act))
 			{
 				return true;
 			}
 
-			if (((RadiantFinalePvE.EnoughLevel && HasRadiantFinale && HasBattleVoice)
-				|| (!RadiantFinalePvE.EnoughLevel && BattleVoicePvE.EnoughLevel && HasBattleVoice)
-				|| (!RadiantFinalePvE.EnoughLevel && !BattleVoicePvE.EnoughLevel))
+			if ((HasRadiantFinale || !Presses(RadiantFinalePvE)) && (HasBattleVoice || !Presses(BattleVoicePvE))
 				&& RagingStrikesPvE.CanUse(out act))
 			{
 				return true;
 			}
 		}
-		else if (!MagesBalladPvE.EnoughLevel)
+		else if (IsBurst && !MagesBalladPvE.EnoughLevel)
 		{
 			if (!StraightShotPvE.EnoughLevel && RagingStrikesPvE.CanUse(out act))
 			{
@@ -373,12 +373,15 @@ public sealed class BRD_Reborn : BardRotation
 			}
 		}
 
-		if (RadiantFinalePvE.EnoughLevel && RadiantFinalePvE.Cooldown.IsCoolingDown && BattleVoicePvE.EnoughLevel && !BattleVoicePvE.Cooldown.IsCoolingDown)
+		if (RadiantFinalePvE.EnoughLevel && RadiantFinalePvE.Cooldown.IsCoolingDown && WaitsFor(BattleVoicePvE, inBurst: true))
 		{
 			return base.AttackAbility(nextGCD, out act);
 		}
 
-		if (RagingStrikesPvE.Cooldown.IsCoolingDown && !RagingStrikesPvE.Cooldown.WillHaveOneCharge(15) && Song != Song.None && EmpyrealArrowPvE.CanUse(out act))
+		// On cooldown, not held for Raging Strikes: with a 15 s recast nearly every wait costs a use, and with the burst
+		// off Raging Strikes is never pressed (concept 01, "Empyreal Arrow auf Abklingzeit"). Repertoire only comes while
+		// a song plays.
+		if (Song != Song.None && EmpyrealArrowPvE.CanUse(out act))
 		{
 			return true;
 		}
@@ -403,9 +406,9 @@ public sealed class BRD_Reborn : BardRotation
 
 		if (SidewinderPvE.EnoughLevel)
 		{
-			if ((BattleVoicePvE.Cooldown.IsCoolingDown && !BattleVoicePvE.Cooldown.WillHaveOneCharge(10))
-			&& (!RadiantFinalePvE.EnoughLevel || (RadiantFinalePvE.EnoughLevel && RadiantFinalePvE.Cooldown.IsCoolingDown && !RadiantFinalePvE.Cooldown.WillHaveOneCharge(10)))
-			&& RagingStrikesPvE.Cooldown.IsCoolingDown)
+			if (!WaitsFor(BattleVoicePvE, inBurst: true, notWithin: 10)
+				&& !WaitsFor(RadiantFinalePvE, inBurst: true, notWithin: 10)
+				&& !WaitsFor(RagingStrikesPvE, inBurst: true))
 			{
 				if (SidewinderPvE.CanUse(out act))
 				{
@@ -502,10 +505,15 @@ public sealed class BRD_Reborn : BardRotation
 				return true;
 			}
 
-			if (HasRagingStrikes && BarragePvE.Cooldown.IsCoolingDown)
+			if (HasRagingStrikes && !WaitsFor(BarragePvE))
 			{
 				return true;
 			}
+		}
+
+		if (DotGoesBeforeArea(out act))
+		{
+			return true;
 		}
 
 		//aoe
@@ -633,17 +641,23 @@ public sealed class BRD_Reborn : BardRotation
 			return true;
 		}
 
-		if (CurrentTarget?.WillStatusEndGCD(1, 1, true, StatusID.Windbite, StatusID.Stormbite, StatusID.VenomousBite, StatusID.CausticBite) ?? false)
+		if (AttackTarget?.WillStatusEndGCD(1, 1, true, StatusID.Windbite, StatusID.Stormbite, StatusID.VenomousBite, StatusID.CausticBite) ?? false)
 		{
 			return false;
 		}
 
-		if (Song == Song.WanderersMinuet && SoulVoice >= 80 && !HasRagingStrikes)
+		// From this Soul Voice on Blast Arrow follows.
+		if (SoulVoice >= 80 && SavedForNothing(RagingStrikesPvE))
+		{
+			return true;
+		}
+
+		if (Song == Song.WanderersMinuet && SoulVoice >= 80 && !HasRagingStrikes && Presses(RagingStrikesPvE, inBurst: true))
 		{
 			return false;
 		}
 
-		if (SoulVoice >= SoulVoiceConfig && BattleVoicePvE.Cooldown.WillHaveOneCharge(25))
+		if (SoulVoice >= SoulVoiceConfig && WaitsFor(BattleVoicePvE, inBurst: true, notWithin: 25))
 		{
 			return false;
 		}

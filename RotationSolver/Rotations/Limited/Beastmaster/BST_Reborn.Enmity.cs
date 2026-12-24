@@ -7,11 +7,56 @@ namespace RotationSolver.Rotations.Limited.Beastmaster;
 /// barely moves in a fight, so a Snarl fights where the familiar stands and a Challenge where you stand. Followed here:
 /// the reach of your basic attacks against your target, the pull of a target the familiar holds out of that reach
 /// (rule 4) and the window it needs (rule 0), the wait for its arrival (rule 5), the check that a Snarl by the situation
-/// does not take your target out of your reach (rule 6), and the self-checks of the pull and of holding Snarl back. The
-/// decision stays in FamiliarTankSwapAbility.
+/// does not take your target out of your reach (rule 6), the self-checks of the pull and of holding Snarl back, and the
+/// spare of a familiar the final fight needs (K11) for every Snarl. The decision stays in FamiliarTankSwapAbility.
 /// </summary>
 public sealed partial class BST_Reborn
 {
+	// K8 item 7 (concept 21, A642): what the familiar out can lose before the next weave window - its largest hit in this
+	// fight (K9), and while enemies attack it its holding rate over a GCD's lead and the sum of what each of its attackers
+	// took within a GCD (A1218), the largest. A hit counts once; a stream of small ones from several enemies shows in the
+	// rate, and their hits landing together in the sum. A658: before its first hit in this fight, the largest hit a
+	// familiar took on this board - one that comes out with fewer HP falls to the first such hit otherwise.
+	// `potion`: for the potion's mark the sum counts only while it stays under the familiar's maximum HP - above, no potion
+	// covers the fall, and Challenge (K9 rule 2), which reads the same sum, answers it.
+	private static uint FamiliarLossAhead(IBattleChara? familiar, bool potion = false)
+	{
+		var loss = (float)(_familiarLargestHit > 0u ? _familiarLargestHit : _familiarLargestHitOnBoard);
+		if (familiar != null && IsFamiliarTanking(familiar))
+		{
+			loss = Math.Max(loss, HoldingRate(_familiarHeldLoss, _familiarHeldSeconds) * ObjectHelper.GetHealLeadTime());
+			var together = FamiliarAttackersTogether(familiar);
+			if (!potion || together < familiar.MaxHp)
+			{
+				loss = Math.Max(loss, together);
+			}
+		}
+
+		return (uint)loss;
+	}
+
+	// K11 (concept 21, "Zähnefletschen und Campsite nach Bedarf", A590): before the final fight, no Snarl on a familiar
+	// the final fight needs to heal or protect while its HP would not keep a loss for it - under Snarl it takes all that
+	// was yours, and only items and the campsite give it back; your HP its Tricks heal again there. Unless your HP are at
+	// the floor (K9 rule 1).
+	private bool SparedForFinal(IBattleChara familiar, bool playerCritical)
+	{
+		if (playerCritical || !IsInCrucible || CrucibleBoard.Fight == 0 || CrucibleBoard.IsFinalBattle(CrucibleBoard.Fight)
+			|| !ShortForFinal(CurrentPet, familiar.CurrentHp, LossPerUse(CrucibleBoard.Fight)))
+		{
+			return false;
+		}
+
+		if (_sparedForFinal != (CrucibleBoard.Fight, CurrentPet))
+		{
+			_sparedForFinal = (CrucibleBoard.Fight, CurrentPet);
+			DefenseTrace.Line($"beastmaster: no Snarl on {CurrentPet} at {familiar.CurrentHp} HP - the final fight needs it to "
+				+ $"heal or protect; a use costs up to {LossPerUse(CrucibleBoard.Fight)} HP here and {FinalLossPerUse} there");
+		}
+
+		return true;
+	}
+
 	// Your target and whom it attacks; when it left your reach (MinValue: in reach), the distance at the start of the
 	// current span, and whether a GCD passed in it without the distance shrinking.
 	private static ulong _reachTarget;
@@ -62,6 +107,14 @@ public sealed partial class BST_Reborn
 	private static readonly HashSet<uint> _pullFailed = [];
 	private static readonly HashSet<uint> _snarlStays = [];
 	private static uint _pullArea;
+
+	// Rule 0 (concept 21, K9, rule 4): per enemy kind in this area, the slowest approach measured - after a pull its way
+	// from Challenge into your reach over the time to arrival, after a Snarl its way to the familiar in the first GCD past
+	// its cast. The pull's window counts its arrival by it, so that a slow walker does not shorten the window.
+	private static readonly Dictionary<uint, float> _approach = [];
+
+	// The pull's edge distance when Challenge went off, for its approach on arrival.
+	private static float _pullStartDistance;
 
 	private enum SnarlWhy : byte
 	{
@@ -137,6 +190,7 @@ public sealed partial class BST_Reborn
 			_pullArea = DataCenter.TerritoryID;
 			_pullFailed.Clear();
 			_snarlStays.Clear();
+			_approach.Clear();
 		}
 
 		// RSR was off for more than a GCD: what was measured before belongs to another moment.
@@ -169,7 +223,7 @@ public sealed partial class BST_Reborn
 		}
 
 		_playerHpSeen = hp;
-		if (InCombat && IsInCrucible && player != null && HostileOf(CurrentTarget) is { } target)
+		if (InCombat && IsInCrucible && player != null && HostileOf(AttackTarget) is { } target)
 		{
 			FollowReach(player, target);
 		}
@@ -288,11 +342,17 @@ public sealed partial class BST_Reborn
 			_pullMarked = true;
 			_pullMarkPosition = pulled.Position;
 			_pullCastEnds = CastEnds(pulled, now);
+			_pullStartDistance = distance;
 		}
 
 		if (distance <= Reach)
 		{
 			DefenseTrace.Line($"pull-in: {_pullName} arrived after {seconds:F1} s");
+			if (seconds > 0d && _pullStartDistance > Reach)
+			{
+				LearnApproach(_pullKind, _pullName, (float)((_pullStartDistance - Reach) / seconds), "after Challenge");
+			}
+
 			EndPull();
 			return;
 		}
@@ -407,6 +467,11 @@ public sealed partial class BST_Reborn
 		if (gap < _checkGap)
 		{
 			DefenseTrace.Line($"Snarl check: {_checkName} walks to {CurrentPet} after Snarl, {gap:F1} y from it - it leaves you, as rule 6 assumes");
+			// Only while it still walks at the span's end: one that reached the familiar earlier stood part of the span.
+			if (ObjectHelper.EdgeDistance(familiar, checkedEnemy) > Reach)
+			{
+				LearnApproach(_checkKind, _checkName, (float)((_checkGap - gap) / (now - _checkAt).TotalSeconds), "after Snarl");
+			}
 		}
 		else
 		{
@@ -424,7 +489,7 @@ public sealed partial class BST_Reborn
 	/// </summary>
 	private static bool ArrivalPending(IBattleChara player, out IBattleChara? coming)
 	{
-		coming = HostileOf(CurrentTarget);
+		coming = HostileOf(AttackTarget);
 		return coming != null && coming.GameObjectId == _reachTarget && _outSince != DateTime.MinValue && !_standsOut
 			&& coming.TargetObjectId == player.GameObjectId && !_pullFailed.Contains(coming.NameId)
 			&& StatusHelper.PlayerHasStatus(false, StatusID.EnmityUp_5586);
@@ -439,7 +504,7 @@ public sealed partial class BST_Reborn
 	private bool SnarlHeld(IBattleChara player, IBattleChara familiar, IBattleChara? enemy, out IBattleChara? held)
 	{
 		_pullOpen = false;
-		held = HostileOf(CurrentTarget);
+		held = HostileOf(AttackTarget);
 		if (held == null)
 		{
 			return false;
@@ -456,15 +521,46 @@ public sealed partial class BST_Reborn
 			&& ObjectHelper.EdgeDistance(familiar, player) > Reach && ObjectHelper.EdgeDistance(familiar, held) > Reach;
 	}
 
+	// Rule 0: keeps the slowest approach of the kind in this area and says when it changes.
+	private static void LearnApproach(uint kind, string name, float speed, string after)
+	{
+		if (speed <= 0f || _approach.TryGetValue(kind, out var slowest) && slowest <= speed)
+		{
+			return;
+		}
+
+		_approach[kind] = speed;
+		DefenseTrace.Line($"approach: {name} came {speed:F1} y per second {after} - a pull's window counts its kind by it in this area");
+	}
+
+	// Rule 0: the speed a pulled enemy's arrival is counted by - the slowest measured for its kind in this area, else the
+	// slowest of another kind here, else your own running speed (0 when none is known: arrival at once).
+	private static float ApproachSpeed(uint kind)
+	{
+		if (_approach.TryGetValue(kind, out var own))
+		{
+			return own;
+		}
+
+		var slowest = float.MaxValue;
+		foreach (var speed in _approach.Values)
+		{
+			slowest = Math.Min(slowest, speed);
+		}
+
+		return slowest < float.MaxValue ? slowest : KillOrder.OwnSpeed;
+	}
+
 	/// <summary>
 	/// Rule 0 for a pull: you hold until the relief that then comes. With Snarl on this horn and the familiar in your reach
 	/// of you, rule 6 lets the Snarl through on arrival: the walk plus the lead. Otherwise none comes by the situation, and
 	/// you hold the walk and until the target dies (its corrected time to kill; unknown, no pull). The loss is your rate
-	/// over it, at least your largest hit in this fight.
+	/// over it, at least your largest hit in this fight. The walk at the slowest approach measured (ApproachSpeed), so that
+	/// a slow walker does not shorten the window.
 	/// </summary>
 	private bool PullWindowHeld(IBattleChara player, IBattleChara familiar, IBattleChara target, bool snarlOnThisHorn)
 	{
-		var speed = KillOrder.OwnSpeed;
+		var speed = ApproachSpeed(target.NameId);
 		var arrival = speed > 0f ? Math.Max(0f, ObjectHelper.EdgeDistance(player, target) - Reach) / speed : 0f;
 		float window;
 		if (snarlOnThisHorn && ObjectHelper.EdgeDistance(familiar, player) <= Reach)
@@ -482,7 +578,10 @@ public sealed partial class BST_Reborn
 			window = arrival + untilDead;
 		}
 
-		var loss = Math.Max(HoldingRate(_playerHeldLoss, _playerHeldSeconds) * window, _playerLargestHit);
+		// A1218: at least what your attackers and the pulled target take together in a GCD.
+		var together = HitBurst.Sum(true, player.GameObjectId)
+			+ (target.TargetObjectId != player.GameObjectId ? HitBurst.Worst(true, target) : 0u);
+		var loss = Math.Max(Math.Max(HoldingRate(_playerHeldLoss, _playerHeldSeconds) * window, _playerLargestHit), together);
 		return player.CurrentHp - loss > PlayerHpFloor * player.MaxHp;
 	}
 
@@ -502,7 +601,7 @@ public sealed partial class BST_Reborn
 			return false;
 		}
 
-		var target = HostileOf(CurrentTarget);
+		var target = HostileOf(AttackTarget);
 		if (target == null || !_standsOut || target.GameObjectId != _reachTarget
 			|| target.TargetObjectId != familiar.GameObjectId || _pullFailed.Contains(target.NameId)
 			|| !PullWindowHeld(player, familiar, target, snarlOnThisHorn))

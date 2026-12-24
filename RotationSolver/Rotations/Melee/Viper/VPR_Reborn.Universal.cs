@@ -14,14 +14,14 @@ public sealed partial class VPR_Reborn : ViperRotation
 		// EnoughWeaveTime is a clip-risk check; the Serpent's Ire slot-guard is a burst hold on the
 		// universal layer and gives way when the player or a tank is in the critical class.
 		if (EnoughWeaveTime
-			&& !HoldSingleDefense(IsBurst && SerpentsIrePvE.CanUse(out _), "Viper: Serpent's Ire slot in burst")
+			&& !HoldSingleDefenseForDamage(IsBurst && SerpentsIrePvE.CanUse(out _), "Viper: Serpent's Ire slot in burst")
 			&& ShouldSustainMitigationDebuff(StatusID.Feint)
 			&& FeintPvE.CanUse(out act, skipStatusProvideCheck: true))
 		{
 			return true;
 		}
 
-		if (!HoldSingleDefense(!NoAbilityReady, FollowUpHoldRule) && FeintPvE.CanUse(out act))
+		if (!HoldSingleDefenseForDamage(!NoAbilityReady, FollowUpHoldRule) && FeintPvE.CanUse(out act))
 		{
 			return true;
 		}

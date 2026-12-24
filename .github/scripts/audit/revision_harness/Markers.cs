@@ -9,7 +9,8 @@ using RotationSolver.Configuration;
 static class MarkerHarness
 {
 	const string Key = "1:vfx/lockon/eff/tank_lockon01i.avfx";
-	const float Tolerance = 1.05f / 0.95f;
+	// Seconds a delay scatters by at the same place of a fight (concept 13, "Toleranz des Verzugs", A1262).
+	const float Tolerance = 0.2f;
 	static readonly string[] Versions = ["2026.01.01", "2026.02.01", "2026.03.01", "2026.04.01"];
 
 	// The oracle: what the concept says the entry holds after these readings.
@@ -17,6 +18,7 @@ static class MarkerHarness
 	{
 		public uint Action;
 		public float Delay;
+		public float Longest;
 		public string? Confirmed;
 		// The later readings of one other version in a row, since the last one that confirmed.
 		public string? LaterIn;
@@ -30,13 +32,15 @@ static class MarkerHarness
 				// Another action: the marker announced something else; it starts over.
 				Action = action;
 				Delay = delay;
+				Longest = delay;
 				Confirmed = game;
 				LaterIn = null;
 				Later = [];
 				return;
 			}
 
-			var later = delay > Delay * Tolerance;
+			Longest = Math.Max(Longest, delay);
+			var later = delay > Delay + Tolerance;
 			if (!later)
 			{
 				Delay = Math.Min(Delay, delay);
@@ -58,7 +62,7 @@ static class MarkerHarness
 			}
 
 			Later.Add(delay);
-			if (Later.Count >= 3 && Later.Max() <= Later.Min() * Tolerance)
+			if (Later.Count >= 3 && Later.Max() <= Later.Min() + Tolerance)
 			{
 				Delay = Later.Min();
 				Confirmed = game;
@@ -73,7 +77,10 @@ static class MarkerHarness
 	// entry must hold after them.
 	static readonly (string Name, (uint Action, float Delay, string? Game)[] Readings, float Delay, string? Game)[] Cases =
 	[
-		("three later in a new version refute, the shortest stays", [(10, 6f, "a"), (10, 9.2f, "b"), (10, 9f, "b"), (10, 9.5f, "b")], 9f, "b"),
+		("three later in a new version refute, the shortest stays", [(10, 6f, "a"), (10, 9.1f, "b"), (10, 9f, "b"), (10, 9.15f, "b")], 9f, "b"),
+		("a hit laid 0.4 s later refutes", [(10, 5f, "a"), (10, 5.4f, "b"), (10, 5.42f, "b"), (10, 5.41f, "b")], 5.4f, "b"),
+		("network scatter confirms", [(10, 5f, "a"), (10, 5.14f, "b"), (10, 5.14f, "b"), (10, 5.14f, "b")], 5f, "b"),
+		("later readings half a second apart refute nothing", [(10, 6f, "a"), (10, 9f, "b"), (10, 9.5f, "b"), (10, 9.2f, "b")], 6f, "a"),
 		("one later reading refutes nothing", [(10, 6f, "a"), (10, 9f, "b")], 6f, "a"),
 		("later readings in the confirmed version refute nothing", [(10, 6f, "a"), (10, 9f, "a"), (10, 9f, "a"), (10, 9f, "a")], 6f, "a"),
 		("scattered later readings refute nothing", [(10, 6f, "a"), (10, 9f, "b"), (10, 12f, "b"), (10, 9f, "b")], 6f, "a"),
@@ -121,7 +128,7 @@ static class MarkerHarness
 
 		if (failures.Count == 0)
 		{
-			Console.WriteLine($"{Cases.Length} marker cases and {runs} marker runs ({refuted} refutations): ACTION, DELAY, VERSION, LATER, ROUND TRIP hold on the C# store");
+			Console.WriteLine($"{Cases.Length} marker cases and {runs} marker runs ({refuted} refutations): ACTION, DELAY, LONGEST, MISSED, VERSION, LATER, ROUND TRIP hold on the C# store");
 			return 0;
 		}
 
@@ -157,9 +164,16 @@ static class MarkerHarness
 			Harness.Game = game;
 			OtherConfiguration.ForgetGameVersion();
 			var action = rng.NextDouble() < 0.08 ? 11u : 10u;
-			var jitter = 1f + ((float)rng.NextDouble() - 0.5f) * 0.04f;
+			// The scatter measured where the hit follows at a set time, and a little beyond it.
+			var jitter = ((float)rng.NextDouble() - 0.5f) * 0.24f;
 			var outlier = rng.NextDouble() < lateShare ? 1.4f : 1f;
-			var delay = baseDelay * jitter * outlier;
+			var delay = (baseDelay * outlier) + jitter;
+			// A miss before this hit: any hit, whatever its action or delay, clears it.
+			if (rng.NextDouble() < 0.2 && OtherConfiguration.TankbusterMarkerHits.TryGetValue(Key, out var missed))
+			{
+				missed.Missed = true;
+			}
+
 			OtherConfiguration.MeasureMarkerHit(Key, action, delay, out var line);
 			var before = oracle.Refutations;
 			oracle.Read(action, delay, game);
@@ -188,6 +202,14 @@ static class MarkerHarness
 			else if (entry.Delay != oracle.Delay)
 			{
 				found.Add("DELAY: the entry's delay differs from the concept");
+			}
+			else if (entry.Missed)
+			{
+				found.Add("MISSED: a hit leaves the note of a miss standing");
+			}
+			else if (entry.Latest != oracle.Longest)
+			{
+				found.Add("LONGEST: the entry does not keep the longest delay of its action");
 			}
 			else if (entry.Game != oracle.Confirmed)
 			{

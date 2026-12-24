@@ -11,8 +11,9 @@ public sealed partial class DRK_Reborn : DarkKnightRotation
 	/// The Blackest Night absorbs 25% of maximum HP over 7s and grants Dark Arts only when that
 	/// barrier is broken; a barrier that expires unbroken has cost 3000 MP and returned nothing but
 	/// the absorption. What decides it is the size of the incoming stream, so every mitigation cast
-	/// while the barrier stands works against it: Reprisal takes 10% off every enemy's damage,
-	/// Arm's Length slows every physical attacker by 20% for 15s. So both are held while the barrier
+	/// while the barrier stands works against it: Reprisal takes 10% off every enemy's damage and Dark
+	/// Missionary off the party's magic damage, Arm's Length slows what strikes the player, Oblation
+	/// and Dark Mind lower the player's own damage taken. So all of them are held while the barrier
 	/// is up.
 	///
 	/// <para>
@@ -39,15 +40,52 @@ public sealed partial class DRK_Reborn : DarkKnightRotation
 	/// </para>
 	///
 	/// <para>
+	/// <paramref name="onPlayerOnly"/> narrows the hold to a barrier on the player, for a mitigation
+	/// that only thins the stream on the player: Arm's Length slows only what strikes the player, so
+	/// with the barrier on another member holding it gains nothing and leaves the player's own pack
+	/// unslowed for up to seven seconds (concept 10, "Umfang der Sperre").
+	/// </para>
+	///
+	/// <para>
 	/// The hold is a Dark Arts question, rung two of concept 09, and yields on the universal layer
 	/// when a member is in danger (<see cref="CustomRotation.HoldAreaDefense"/>).
 	/// </para>
 	/// </remarks>
-	private bool HoldMitigationForBarrier(bool area)
+	private bool HoldMitigationForBarrier(bool area, bool onPlayerOnly)
 	{
 		return area
-			? HoldAreaDefense(BarrierWaitsToBeSpent(), "Dark Knight: a barrier waits to be spent")
-			: HoldSingleDefense(BarrierWaitsToBeSpent(), "Dark Knight: a barrier waits to be spent");
+			? HoldAreaDefense(BarrierWaitsToBeSpent(onPlayerOnly), "Dark Knight: a barrier waits to be spent")
+			: HoldSingleDefense(BarrierWaitsToBeSpent(onPlayerOnly), "Dark Knight: a barrier waits to be spent");
+	}
+
+	private bool BarrierWaitsToBeSpent(bool onPlayerOnly)
+	{
+		if (NumberOfHostilesInRange < BlackestNightMinHostiles)
+		{
+			return false;
+		}
+
+		var party = DataCenter.PartyMembers;
+		if (party == null)
+		{
+			return false;
+		}
+
+		foreach (var member in party)
+		{
+			if (member == null || (onPlayerOnly && member.GameObjectId != Player?.GameObjectId))
+			{
+				continue;
+			}
+
+			if (member.HasStatus(false, StatusHelper.FullAbsorbRewardStatus)
+				&& !member.WillStatusEndGCD(1, 0, false, StatusHelper.FullAbsorbRewardStatus))
+			{
+				return true;
+			}
+		}
+
+		return false;
 	}
 
 	/// <summary>
@@ -71,7 +109,7 @@ public sealed partial class DRK_Reborn : DarkKnightRotation
 			// be spent cannot afford. Only this branch is held: the central anti-knockback uses of
 			// Arm's Length stay untouched, because being thrown off a platform is not a damage
 			// question.
-			&& !HoldMitigationForBarrier(false);
+			&& !HoldMitigationForBarrier(false, true);
 
 	public enum BlackestNightStrategy : byte
 	{

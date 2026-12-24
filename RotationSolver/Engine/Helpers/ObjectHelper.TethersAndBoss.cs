@@ -403,7 +403,8 @@ public static partial class ObjectHelper
 	}
 
 	/// <summary>
-	/// Is target a boss depends on the ttk.
+	/// Whether the enemy is a boss: by its rank in the game's sheet (<see cref="IsBossFromIcon"/>), without a boss rank by
+	/// its time to kill. The estimate alone missed a boss in a third of the seconds of its fight (concept 18, A1483).
 	/// </summary>
 	/// <param name="battleChara">the object.</param>
 	/// <returns></returns>
@@ -419,7 +420,7 @@ public static partial class ObjectHelper
 			return true;
 		}
 
-		return battleChara.GetTTK(true) >= Service.Config.BossTimeToKill;
+		return battleChara.IsBossFromIcon() || battleChara.GetTTK(true) >= Service.Config.BossTimeToKill;
 	}
 
 	/// <summary>

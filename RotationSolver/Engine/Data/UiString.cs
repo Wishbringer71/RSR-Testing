@@ -140,8 +140,14 @@
 		[Description("Time to kill needed to use this action")]
 		ConfigWindow_Actions_TTK,
 
+		[Description("In seconds. Held back while the enemies, or the target, are expected to fall sooner, so the cooldown is ready for the next fight. The default value is not asked of the boss of a trial or an eight-player raid or the last boss of a dungeon, after whom no fight follows; a value you set yourself always is.")]
+		ConfigWindow_Actions_TTK_Tooltip,
+
 		[Description("Targets needed to use this action")]
 		ConfigWindow_Actions_AoeCount,
+
+		[Description("In a fight: a filler area attack goes from the number of enemies on which it beats its single target counterpart at your level.\nYour own number replaces that; setting the default again brings it back.")]
+		ConfigWindow_Actions_AoeCount_Tooltip,
 
 		[Description("Check the statuses this action needs")]
 		ConfigWindow_Actions_CheckStatus,
@@ -698,7 +704,7 @@
 		[Description("Reset all plugin settings?")]
 		ConfigWindow_Reset_Title,
 
-		[Description("This often fixes problems caused by an older install's outdated default settings. It can't be undone.")]
+		[Description("This often fixes problems caused by an older install's outdated default settings. Your current settings are first copied to RotationSolver_SafetySave.json.")]
 		ConfigWindow_Reset_Body,
 
 		[Description("Cancel")]

@@ -426,8 +426,9 @@ public readonly partial struct ActionBasicInfo
 			return true;
 		}
 
-		// Concept 03, "Tiefe Gewölbe: Verwandlung" (A614): the attack of a form stands on no duty slot and carries no level
-		// or unlock of the job, so the checks below would refuse it; the game says whether the player's form has it now.
+		// Concept 23, "Tiefe Gewölbe: Verwandlung" (A614): the attack of a form stands on no duty slot and carries no
+		// level or unlock of the job, so the checks below would refuse it; the game says whether the player's form has
+		// it now.
 		if (_action.Setting.IsTransformationAction)
 		{
 			return (IsActionCheckValid() && ActionManagerStatusValid() && !NeedsCasting(skipCastingCheck))
@@ -486,7 +487,7 @@ public readonly partial struct ActionBasicInfo
 
 		if (!IsQuestUnlocked())
 		{
-			BasicWarningHelper.AddSystemWarning($"Do your class quests, action not unlocked: {Name}");
+			BasicWarningHelper.AddSystemWarning(Loc.Text("Do your class quests, action not unlocked: {0}", Name));
 			return RefuseBasic("BasicCheck:QuestLocked");
 		}
 
@@ -505,6 +506,11 @@ public readonly partial struct ActionBasicInfo
 		if (IsStatusProvided(skipStatusProvideCheck))
 		{
 			return RefuseBasic("BasicCheck:StatusProvided");
+		}
+
+		if (IsFollowUpShown())
+		{
+			return RefuseBasic("BasicCheck:FollowUpShown");
 		}
 
 		if (_action.Info.BreaksCombo && !IsComboValid(skipComboCheck))
@@ -593,9 +599,9 @@ public readonly partial struct ActionBasicInfo
 			// A hit a step certainly avoids lands before the spell would end: the step breaks it, or the player stands in the
 			// hit (A652).
 			|| MovementLock.CertainDodgeableWithin(CastTime) is not null
-			// Without the lock: the spell would still run when the player steps off by his measured lead, or he stands in a
-			// pause after a broken spell shorter than his measured one (concept 03, A880).
-			|| (DataCenter.NoPoslock && MoveForecast.Refuses(CastTime)))
+			// Where the lock does not hold him: by the player's measured leads and pauses his walking would cost more than an
+			// instant GCD (concept 03, A880, A1339) - not where a break costs no GCD.
+			|| (!CastsBetweenGcds && MovementLock.LetsWalk(CastTime) && MoveForecast.Refuses(CastTime)))
 		{
 			return true;
 		}

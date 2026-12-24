@@ -1,7 +1,7 @@
 #!/bin/bash
 # Concept 24, "Referenzen fertig gebauter Bibliotheken gegen Dalamud" (A972): every reference of ECommons, RebornMaterial and
-# RotationSolver into another assembly, checked against the Dalamud libraries by name and signature. Run after a sync that
-# changes ECommons, RebornMaterial or the Dalamud version (skill upstream-sync, step 5), after cloud_build.sh.
+# RotationSolver into another assembly, checked against the Dalamud libraries by name and signature. Run after
+# cloud_build.sh, by the pre-push gate and build.yaml on every run (A1341).
 #
 #   .github/tools/refscan/run.sh               self-test, then the three libraries in bin/Release
 #   .github/tools/refscan/run.sh --self-test   only the self-test

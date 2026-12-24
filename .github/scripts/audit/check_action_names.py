@@ -12,7 +12,7 @@ action_names_de.json and this script keeps them honest:
   * every entry names an admissible source - the user, the job guide, or the game's own
     sheets - never a translation or a search summary, and an entry that does not fails;
   * every entry is held against the game's German sheets (xivapi v2, language=de): the
-    action, item or job its identifier names has to carry exactly that German name. A
+    action, status, item or job its identifier names has to carry exactly that German name. A
     contradiction fails; an unreachable xivapi skips this part, so an outage is not a defect;
   * duplicate German names are reported, and duplicate English ones are allowed but listed.
 
@@ -97,6 +97,9 @@ def validate(data, identifiers):
                 problems.append('%s: identifier %s is not in ActionId.resx' % (where, ident))
         elif not ident:
             problems.append('%s: needs an identifier (an id is fine)' % where)
+        elif kind != 'job' and not str(ident).isdigit():
+            # The game check reads these by row id; a name would leave the entry unchecked.
+            problems.append('%s: identifier %s is no row id' % (where, ident))
 
     return problems
 
@@ -134,15 +137,28 @@ def self_test(identifiers):
     if not source_is_admissible('Square Enix job guide'):
         raise AssertionError('the job guide was rejected as a source')
 
+    if two_german_names([{'de': 'Schlaf', 'en': 'Sleep'}, {'de': 'Schlaf', 'en': 'Sleep'}]):
+        raise AssertionError('an action and a status of one name were reported as two names')
+    if two_german_names([{'de': 'Schlaf', 'en': 'Sleep'}, {'de': 'Ruhe', 'en': 'Sleep'}]) != {'Sleep': ['Schlaf', 'Ruhe']}:
+        raise AssertionError('two German names of one English one were not reported')
+
+    # A status goes by its row id: a name in its place would never reach the game check.
+    status = {'de': 'Schlaf', 'en': 'Sleep', 'identifier': '3', 'kind': 'status', 'source': 'xivapi'}
+    if validate({'entries': [status]}, identifiers):
+        raise AssertionError('a sound status entry was rejected')
+    if not validate({'entries': [dict(status, identifier='Sleep')]}, identifiers):
+        raise AssertionError('a status without a row id was accepted')
+
     # The game check, against a constructed answer: a matching name passes, a different one is a
     # problem, an unreachable xivapi skips (A286, G2).
     some = sorted(identifiers)[0]
     entries = {'entries': [{'de': 'Eins', 'en': 'One', 'identifier': some, 'kind': 'action', 'source': 'user'},
                            {'de': 'Feder', 'en': 'Down', 'identifier': '4570', 'kind': 'item', 'source': 'user'},
                            {'de': 'Sand', 'en': 'Sand', 'identifier': '138', 'kind': 'crucible_item', 'source': 'user'},
+                           status,
                            {'de': 'Paladin', 'en': 'Paladin', 'identifier': 'PLD', 'kind': 'job', 'source': 'user'}]}
 
-    def answer(name_of_action, name_of_item, name_of_crucible_item='Sand'):
+    def answer(name_of_action, name_of_item, name_of_crucible_item='Sand', name_of_status='Schlaf'):
         def fake(url):
             if '/Action?' in url:
                 return {'rows': [{'row_id': identifiers[some], 'fields': {'Name': name_of_action}}]}
@@ -150,6 +166,8 @@ def self_test(identifiers):
                 return {'rows': [{'row_id': 4570, 'fields': {'Name': name_of_item}}]}
             if '/XBMItem?' in url:
                 return {'rows': [{'row_id': 138, 'fields': {'Name': name_of_crucible_item}}]}
+            if '/Status?' in url:
+                return {'rows': [{'row_id': 3, 'fields': {'Name': name_of_status}}]}
             if 'language=en' in url:
                 return {'rows': [{'row_id': 19, 'fields': {'Abbreviation': 'PLD'}}]}
             return {'rows': [{'row_id': 19, 'fields': {'Name': 'Paladin'}}]}
@@ -161,17 +179,44 @@ def self_test(identifiers):
         raise AssertionError('a name the game contradicts was not reported')
     if len(check_against_game(entries, identifiers, answer('Eins', 'Feder', 'Zeit')) or []) != 1:
         raise AssertionError('a Crucible item name the game contradicts was not reported')
+    if len(check_against_game(entries, identifiers, answer('Eins', 'Feder', name_of_status='Schlummer')) or []) != 1:
+        raise AssertionError('a status name the game contradicts was not reported')
     if check_against_game(entries, identifiers, lambda url: None) is not None:
         raise AssertionError('an unreachable xivapi was not told apart from a clean result')
+
+    # xivapi answers a sheet request with at most 100 rows; the rows past that were reported as
+    # names the game contradicts once the file held more than 100 actions. A fake with the same
+    # page size: one more confirmed name than a page passes, a contradicted one past the first page
+    # is reported.
+    one_per_row = {}
+    for name in sorted(identifiers):
+        one_per_row.setdefault(identifiers[name], name)
+    many = [one_per_row[row] for row in sorted(one_per_row)][:XIVAPI_PAGE + 1]
+    if len(many) == XIVAPI_PAGE + 1:
+        paged = {'entries': [{'de': 'N%d' % identifiers[k], 'en': k, 'identifier': k, 'kind': 'action',
+                              'source': 'user'} for k in many]}
+
+        def page_of(wrong_row=None):
+            def fake(url):
+                rows = [int(r) for r in url.split('rows=')[1].split('&')[0].split(',')][:XIVAPI_PAGE]
+                return {'rows': [{'row_id': r, 'fields': {'Name': 'X' if r == wrong_row else 'N%d' % r}}
+                                 for r in rows]}
+            return fake
+        if check_against_game(paged, identifiers, page_of()):
+            raise AssertionError('names beyond the first page of an answer were reported as contradicted')
+        if len(check_against_game(paged, identifiers, page_of(identifiers[many[-1]])) or []) != 1:
+            raise AssertionError('a contradicted name beyond the first page was not reported')
 
     print('self-test ok: sound entry accepted; unknown identifier, missing source, '
           'an inadmissible source and '
           'a clashing German name each caught; a game name confirmed, contradicted and unreachable '
-          'told apart')
+          'told apart, also beyond one answer page and for a status')
     print()
 
 
 API = 'https://v2.xivapi.com/api'
+# Rows per sheet answer: xivapi returns at most this many, whatever the rows parameter lists.
+XIVAPI_PAGE = 100
 
 
 def fetch_json(url):
@@ -187,25 +232,28 @@ def fetch_json(url):
 def game_names(entries, identifiers, fetch=fetch_json):
     """German game name per entry (by position), or None when the game data cannot be read.
 
-    Actions by the row id of their identifier, items and Crucible items by their id, jobs by the
+    Actions by the row id of their identifier, statuses, items and Crucible items by their id, jobs by the
     English abbreviation. A missing row is an empty name, which then contradicts the entry.
     """
-    wanted = {'action': {}, 'item': {}, 'crucible_item': {}}
+    wanted = {'action': {}, 'status': {}, 'item': {}, 'crucible_item': {}}
     for i, entry in enumerate(entries):
         if entry.get('kind') == 'action' and entry.get('identifier') in identifiers:
             wanted['action'][i] = identifiers[entry['identifier']]
-        elif entry.get('kind') in ('item', 'crucible_item') and str(entry.get('identifier', '')).isdigit():
+        elif entry.get('kind') in ('status', 'item', 'crucible_item') and str(entry.get('identifier', '')).isdigit():
             wanted[entry['kind']][i] = int(entry['identifier'])
 
     names = {}
-    for kind, sheet in (('action', 'Action'), ('item', 'Item'), ('crucible_item', 'XBMItem')):
+    for kind, sheet in (('action', 'Action'), ('status', 'Status'), ('item', 'Item'), ('crucible_item', 'XBMItem')):
         rows = sorted(set(wanted[kind].values()))
         if not rows:
             continue
-        answer = fetch(f'{API}/sheet/{sheet}?rows={",".join(map(str, rows))}&fields=Name&language=de')
-        if answer is None:
-            return None
-        by_row = {r['row_id']: r['fields'].get('Name', '') for r in answer.get('rows', [])}
+        by_row = {}
+        for start in range(0, len(rows), XIVAPI_PAGE):
+            page = rows[start:start + XIVAPI_PAGE]
+            answer = fetch(f'{API}/sheet/{sheet}?rows={",".join(map(str, page))}&fields=Name&language=de')
+            if answer is None:
+                return None
+            by_row.update({r['row_id']: r['fields'].get('Name', '') for r in answer.get('rows', [])})
         for i, row in wanted[kind].items():
             names[i] = by_row.get(row, '')
 
@@ -231,6 +279,16 @@ def check_against_game(data, identifiers, fetch=fetch_json):
     return ['%s is recorded for %s, but the German game data names it %r'
             % (entries[i]['de'], entries[i].get('identifier'), name)
             for i, name in sorted(names.items()) if name != entries[i]['de']]
+
+
+def two_german_names(entries):
+    """English names recorded under different German ones; an action and a status sharing both are one."""
+    by_en = {}
+    for entry in entries:
+        names = by_en.setdefault(entry['en'], [])
+        if entry['de'] not in names:
+            names.append(entry['de'])
+    return {en: names for en, names in by_en.items() if len(names) > 1}
 
 
 def main():
@@ -281,10 +339,7 @@ def main():
         print('every German name matches the game data (xivapi v2, language=de).')
 
     # The same action under two German names is not an error, but it is worth seeing.
-    by_en = {}
-    for entry in entries:
-        by_en.setdefault(entry['en'], []).append(entry['de'])
-    doubled = {en: names for en, names in by_en.items() if len(names) > 1}
+    doubled = two_german_names(entries)
     if doubled:
         print()
         for en, names in doubled.items():

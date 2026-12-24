@@ -1,0 +1,20 @@
+{
+  "files": {
+    "DiagnosticsWindow.cs": "names identifiers of the code; read in bug reports",
+    "MainWindow_Debug.cs": "names identifiers of the code; read in bug reports",
+    "RotationSolver/Rotations/": "status lines of a rotation: names of its values, as in the code"
+  },
+  "texts": [
+    { "file": "ImGuiHelper.cs", "text": "PvE", "reason": "the same in every language" },
+    { "file": "ImGuiHelper.cs", "text": "PvP", "reason": "the same in every language" },
+    { "file": "MainWindow_Main.cs", "text": "GitHub", "reason": "a name" },
+    { "file": "MainWindow_Actions.cs", "member": "DrawActionDebug", "reason": "value list of an action in debug mode: identifiers of the code" },
+    { "file": "MainWindow_Actions.cs", "member": "GetMovementSafetyStatus", "reason": "value list of an action in debug mode: identifiers of the code" },
+    { "file": "MainWindow_Actions.cs", "text": "Action Macro Usage", "reason": "id of a popup" },
+    { "file": "MainWindow_Actions.cs", "text": "Action Enable Popup", "reason": "id of a popup" },
+    { "file": "MainWindow_List.cs", "text": "Rotation Solver Popup", "reason": "id of a popup" },
+    { "file": "MainWindow_List.cs", "text": "Rotation Solver Reborn Action Popup", "reason": "id of a popup" },
+    { "file": "MainWindow_Navigation.cs", "text": "Rotation Solver Select Rotation", "reason": "id of a popup" },
+    { "file": "Searchable.cs", "text": "Rotation Solver RightClicking", "reason": "id of a popup" }
+  ]
+}

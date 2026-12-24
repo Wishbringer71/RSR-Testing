@@ -16,7 +16,8 @@ the smaller heals are enough. Sharper since A1040: the last resort only where th
 the time left would not keep the member alive, by the measured size of the coming hit, after the raise protection
 for a freshly raised member, and the cheaper instant heal first where it covers what is missing (A1045: Tetragrammaton,
 Lustrate, Druochole, Celestial Intersection). The four healers ask that through CustomRotation.ChooseLastResort, which
-reads ObjectHelper.LastResortShortfall and through it DataCenter.LastResortDeficit.
+reads ObjectHelper.LastResortShortfall and through it DataCenter.LastResortDeficit, which reads every cast on screen:
+an unlisted area cast reaching the member has no measured size and frees the last resort (A1077).
 
 Nothing fails when the condition is lost. The branch compiles perfectly well without it, an upstream
 merge brings the unguarded version back, and the only symptom is a wasted cooldown that nobody
@@ -79,7 +80,7 @@ CHEAPER_JOBS = (
         ('Taurochole chosen against Druochole',
          re.compile(r'switch\s*\(\s*ChooseLastResort\(TaurocholePvE,\s*TaurocholePvE\.Target\.Target,\s*DruocholePvE,\s*false\)')),
         ('Druochole going in its place',
-         re.compile(r'case\s+LastResortChoice\.Cheaper\s+when\s+DruocholePvE\.CanUse\(out act\)\s*:\s*return\s+true;')),
+         re.compile(r'case\s+LastResortChoice\.Cheaper\s+when\s+DruocholePvE\.CanUse\(out act\)\s*:\s*return\s+(?:true|KrasisAhead\(DruocholePvE, ref act\));')),
         ('Taurochole going uncovered', LAST_GOES))),
     ('Astrologian', Path('RotationSolver/Rotations/Healer/Astrologian/AST_Reborn.cs'), (
         ('the last charge chosen against Celestial Intersection',
@@ -97,13 +98,16 @@ TOGGLE_DECL = re.compile(r'bool\s+BenedictionNeedsThreat\s*\{\s*get;\s*set;\s*\}
 # reach of a heal GCD the full heal goes before the smaller heals had their turn; without the measured size every
 # announced hit frees it again; without the fallback an unmeasured hit holds it back on no figure at all; without
 # the raise window a member under his protection takes it; without the trend damage that announces nothing is
-# missed; without the learned underestimates a hit that proved larger keeps holding it back.
-THREAT_METHOD = re.compile(r'bool\s+LastResortDeficit\s*\(')
+# missed; without the learned underestimates a hit that proved larger keeps holding it back; without every cast on
+# screen and the whole deficit for an unlisted area reaching the member, a helper's unlisted wave is skipped and kills a
+# member the full heal would have kept (A1077, San d'Oria 13.12.2026).
+THREAT_METHOD = re.compile(r'bool\s+LastResortDeficitNow\s*\(')
 THREAT_ARMS = (
     ('the reach of a heal GCD', re.compile(r'DefaultGCDRemain\s*\+\s*DefaultGCDTotal')),
     ('the measured size of an area hit', re.compile(r'AreaShareNow\(id,\s*h,\s*out\s+share\)')),
     ('the measured size of an aimed hit', re.compile(r'TankbusterTable\.PredictedAimedShare\(')),
-    ('the fallback for an unmeasured hit', re.compile(r'!measured\s*\|\|[^{]*\{\s*deficit\s*=\s*1f;\s*return\s+true;')),
+    ('the fallback for an unmeasured hit', re.compile(
+        r'!measured\s*\|\|[^{]*\{\s*(?:castLandsIn\s*=\s*landsIn;\s*)?deficit\s*=\s*1f;\s*return\s+true;')),
     ('the raise window', re.compile(r'landsIn\s*<=\s*raiseWindowLeft')),
     ('the health trend', re.compile(r'IsNaN\(\s*member\.GetCorrectedTTK\(\)\s*\)')),
     ('the hits learned as underestimated', re.compile(r'LastResortHeal\.IsUnderestimated\(id\)')),
@@ -111,6 +115,40 @@ THREAT_ARMS = (
     ('the whole deficit under aggro', re.compile(
         r'TargetedPartyMembers\.Contains\(member\.GameObjectId\)\s*\)\s*\{\s*deficit\s*=\s*1f;\s*return\s+true;')),
     ('every hit a hold rests on', re.compile(r'_lastResortRelied\.Add\(\(id,\s*landsIn\)\)')),
+    ('every cast on screen', re.compile(r'var\s+casters\s*=\s*CastingEnemies;')),
+    ('the loop over every cast on screen', re.compile(
+        r'for\s*\(\s*var\s+i\s*=\s*0;\s*i\s*<\s*casters\.Count;\s*i\+\+\s*\)\s*\{\s*var\s+h\s*=\s*casters\[i\];')),
+    ('the whole deficit for an unlisted area', re.compile(
+        r'!onList\s*&&\s*!aimed\s*&&\s*!OnlyAidsEnemy\(id\)\s*&&\s*AreaCastReaches\(h,\s*act,\s*member\)\s*\)'
+        r'\s*\{\s*_lastResortUnlisted\s*=\s*\(id,\s*landsIn\);\s*castLandsIn\s*=\s*landsIn;\s*deficit\s*=\s*1f;'
+        r'\s*return\s+true;')),
+    ('the unlisted cast forgotten at each question', re.compile(r'_lastResortUnlisted\s*=\s*default;')),
+    ('the landing of an unmeasured hit', re.compile(
+        r'!measured\s*\|\|[^{]*\{\s*castLandsIn\s*=\s*landsIn;\s*deficit\s*=\s*1f;')),
+)
+# A1077: what the defences' casters filter would bring back - a helper's unlisted cast left out.
+THREAT_ABSENT = (
+    ('the filter on the defences\' casters', re.compile(r'IsAreaCastEnemy\s*\(')),
+    ('the defences\' casters', re.compile(r'\bAreaCasters\b')),
+)
+# A1077: a cast that freed the last resort keeps it free until a GCD after its bar ends, within the rule's own reach;
+# an action without an area is no hit only where it was seen to aid an enemy and harm no member.
+KEEP_METHOD = re.compile(r'bool\s+LastResortDeficit\s*\(')
+KEEP_PARTS = (
+    ('the question at this frame', re.compile(r'LastResortDeficitNow\(member,\s*raiseWindowLeft,\s*out\s+deficit,\s*horizon,'
+                                             r'\s*out\s+var\s+castLandsIn\)')),
+    ('only a cast within the rule\'s reach', re.compile(
+        r'castLandsIn\s*>=\s*0f\s*&&\s*castLandsIn\s*<=\s*DefaultGCDRemain\s*\+\s*DefaultGCDTotal')),
+    ('the freedom until a GCD after the bar', re.compile(r'TimeSpan\.FromSeconds\(\s*castLandsIn\s*\+\s*DefaultGCDTotal\s*\)')),
+    ('the kept freedom read', re.compile(
+        r'_lastResortCastFreed\.TryGetValue\(member\.GameObjectId,\s*out\s+var\s+kept\)\s*\)\s*\{\s*if\s*\(\s*!member\.IsDead'
+        r'\s*&&\s*Environment\.TickCount64\s*<=\s*kept\.Until\s*\)\s*\{\s*deficit\s*=\s*kept\.Deficit;\s*return\s+true;')),
+)
+AID_METHOD = re.compile(r'bool\s+OnlyAidsEnemy\s*\(')
+AID_PARTS = (
+    ('the learned aid to an enemy', re.compile(r'HarmfulCasts\.Of\(actionId\)')),
+    ('aid without harm', re.compile(
+        r'HasFlag\(HarmfulCast\.AidsEnemy\)\s*&&\s*!marks\.HasFlag\(HarmfulCast\.HarmsMember\)')),
 )
 # The decision passes the raise window and notes a hold on every measured hit it rests on (A1046: the smaller hit may be
 # the one that proves larger); the class keeps the window from the status and learns from a hold that left the member
@@ -120,6 +158,8 @@ DECIDE_PARTS = (
     ('the raise window', re.compile(r'LastResortHeal\.RaiseWindowLeft\(member\)')),
     ('the note of a hold on every hit', re.compile(
         r'for\s*\([^)]*relied\.Count[^)]*\)\s*\{\s*LastResortHeal\.NoteHeld\(member,\s*relied\[i\]\.Action,')),
+    ('the note of an unlisted cast', re.compile(
+        r'DataCenter\.LastResortUnlisted;\s*if\s*\(\s*unlisted\.Action\s*!=\s*0\s*\)\s*\{\s*LastResortHeal\.NoteFreed\(member,')),
 )
 # The cover must lift above the line, not to it; one that failed counts no more, and the one that holds is noted.
 COVER_METHOD = re.compile(r'bool\s+CoveredBy\s*\(')
@@ -136,6 +176,7 @@ LEARN_PARTS = (
     ('the scoring when the fight ends', re.compile(
         r'var\s+ended\s*=\s*!DataCenter\.InCombat;\s*ScoreHolds\(now,\s*party,\s*ended\);\s*if\s*\(\s*ended\s*\)\s*\{\s*_holds\.Clear\(\);')),
     ('every frame from the landing', re.compile(r'if\s*\(\s*now\s*<\s*hold\.LandsAt\s*\)\s*\{\s*continue;')),
+    ('the trace of a freed heal', re.compile(r'last-resort heal freed: ')),
 )
 LEARN_UPDATE = re.compile(r'LastResortHeal\.Update\(\)')
 
@@ -161,23 +202,32 @@ HOT_PARTS = (
      re.compile(r'!DataCenter\.LastResortDeficit\([^;]*DataCenter\.DefaultGCDRemain\s*\+\s*DataCenter\.DefaultGCDTotal'
                 r'\s*\+\s*DataCenter\.DefaultGCDTotal\)')),
 )
-# What the parts read has to be measured: the floor stays out of reach until a hit on the party was seen, a hit on
-# an unattacked member raises it, a new area starts it anew; a member without a course yet counts as falling.
+# What the parts read has to be measured: the floor stays out of reach until a hit on an unattacked member was seen -
+# a hit on a member an enemy attacks says nothing about what reaches the others -, such a hit raises it, a new area
+# starts it anew; a member without a course yet counts as falling.
 HOT_MEASURE = (
-    ('the floor out of reach before any hit',
-     re.compile(r'_anyHit\s*\?\s*Service\.Config\.HealthForDyingTanks\s*\+\s*largest\s*:\s*float\.PositiveInfinity')),
+    ('the floor out of reach before a hit on an unattacked member',
+     re.compile(r'_anyUnattackedHit\s*\?\s*Service\.Config\.HealthForDyingTanks\s*\+\s*largest\s*:\s*'
+                r'float\.PositiveInfinity')),
     ('the floor raised by a hit on an unattacked member',
-     re.compile(r'if\s*\(\s*!attacked\s*&&\s*sum\s*>\s*_largestUnattacked\s*\)\s*\{\s*_largestUnattacked\s*=\s*sum;')),
+     re.compile(r'if\s*\(\s*!attacked\s*\)\s*\{\s*_anyUnattackedHit\s*=\s*true;\s*_largestUnattacked\s*=\s*'
+                r'MathF\.Max\(\s*_largestUnattacked\s*,\s*sum\s*\)\s*;')),
     ('the hits of one tick summed', re.compile(r'var\s+sum\s*=\s*sameTick\s*\?\s*hit\.Sum\s*\+\s*share\s*:\s*share;')),
-    ('the floor reset with the area', re.compile(r'_largestUnattacked\s*=\s*0f;\s*_anyHit\s*=\s*false;')),
+    ('the floor reset with the area', re.compile(r'_largestUnattacked\s*=\s*0f;\s*_anyUnattackedHit\s*=\s*false;')),
     ('a member without a course counting as falling',
      re.compile(r'if\s*\(\s*!_course\.TryGetValue\(id,\s*out\s+var\s+course\)\s*\)\s*\{\s*return\s+true;')),
 )
+HOT_MEASURED = re.compile(r'_anyUnattackedHit\s*=\s*true')
 # Asked only below the threshold and noted there: the watch and the trace count a heal really held back (code review of
 # 10.12.2026; concept 07, "Lernen im Spiel").
 HOT_SINGLE = re.compile(r'if\s*\(\s*h\s*>=\s*threshold\s*\)\s*\{\s*return\s+false;\s*\}(?:\s*//[^\n]*)*'
                         r'\s*if\s*\(\s*leaveToHot\s*&&\s*HotCarry\.CarriesOutOfDanger\(target\)\s*\)\s*\{\s*'
                         r'HotCarry\.NoteLeftAlone\(target\);\s*return\s+false;')
+# The player's own single heal flags under "Only heal yourself as a non-healer" leave him alone as well (concept 07,
+# "Ohne Gefahr trägt der HoT").
+HOT_SELF = re.compile(r'\|\|\s*h\s*>=\s*threshold\s*\)\s*\{\s*return\s+false;\s*\}(?:\s*//[^\n]*)*'
+                      r'\s*if\s*\(\s*HotCarry\.CarriesOutOfDanger\(Player\.Object\)\s*\)\s*\{\s*'
+                      r'HotCarry\.NoteLeftAlone\(Player\.Object\);\s*return\s+false;')
 HOT_AREA = re.compile(r'&&\s*AnyBelowNotCarried\(threshold,\s*instant\)')
 HOT_AREA_COUNT = re.compile(r'Below\(member,\s*threshold,\s*instant\)\s*&&\s*!HotCarry\.CarriesOutOfDanger\(member\)')
 HOT_AREA_BELOW = re.compile(r'bool\s+Below\([^)]*\)\s*\{[^}]*GetForecastHealthRatio\(instant\)\s*<\s*threshold')
@@ -186,7 +236,7 @@ HOT_AREA_NOTE = re.compile(r'if\s*\(\s*Below\(member,\s*threshold,\s*instant\)\s
 HOT_DECIDE = re.compile(r'bool\s+Decide\s*\(')
 HOT_NOTE = re.compile(r'void\s+NoteLeftAlone\s*\(')
 # The cast stop names the single heal threshold in its text: a member left alone still counts there.
-HOT_CAST_STOP = re.compile(r'NeedsSingleHealSpell\([^)]*\)\s*\{[^}]*leaveToHot:\s*false\)')
+HOT_CAST_STOP = re.compile(r'NeedsSingleHealSpell\([^)]*\)\s*\{[^}]*leaveToHot:\s*false\s*[,)]')
 HOT_DECL = re.compile(r'bool\s+HotOutOfDanger\s*\{\s*get;\s*set;\s*\}\s*=\s*(\w+)')
 # The target choice with the need filter agrees with the flag, except in the filler heal (its own threshold, concept 07).
 HOT_TARGETS = (
@@ -224,7 +274,7 @@ SET_SOURCES = (
 # fire for as long as the party stays out of combat.
 SET_CLEAR = re.compile(r'DataCenter\.TargetedPartyMembers\.Clear\(\)')
 
-# The other rule in this file that used to decide on an invented number. The user's bound on the
+# The other rule in this file that used to decide on an invented number. The bound on the
 # Sanctus hold is that the incoming damage must stay manageable; that was a made-up enemy-output
 # figure and is now the measured question "does anyone actually fall inside the GCD this costs".
 # Losing the call puts the invented number back in charge, and the optional ceiling must stay off by
@@ -236,16 +286,22 @@ SET_CLEAR = re.compile(r'DataCenter\.TargetedPartyMembers\.Clear\(\)')
 # keeping 850 shipped entries from losing their mitigation the moment this ships.
 AREA_WORTH_METHOD = re.compile(r'bool\s+AreaCastIsWorthMitigating\s*\(')
 # Since A441 the decision passes the caster and reads the share through DataCenter.AreaShareNow, which scales the
-# stored unmitigated figure by the mitigation standing when the cast lands; both forms are accepted.
+# stored unmitigated figure by the mitigation standing when the cast lands, since A1398 through
+# DataCenter.AnnouncedShareOf, which adds what other casts take with it; all three forms are accepted.
 AREA_WORTH_CALL = re.compile(r'AreaCastIsWorthMitigating\(act\.RowId(?:,\s*h)?\)')
 AREA_UNRATED_FALLBACK = re.compile(
-    r'(?:TryGetValue\(actionId,\s*out\s+var\s+share\)|AreaShareNow\(actionId,\s*\w+,\s*out\s+var\s+share\))'
+    r'(?:TryGetValue\(actionId,\s*out\s+var\s+share\)|(?:AreaShareNow|AnnouncedShareOf)\(actionId,\s*\w+,\s*out\s+var\s+share\))'
     r'.{0,80}?return\s+true;', re.DOTALL)
 AREA_HEAL_THRESHOLD = re.compile(r'Service\.Config\.HealthAreaSpell')
 # Since A301 the size rule is its own method, asked by the cast path and by the BossModReborn path alike;
 # the threshold is then checked where the rule is.
 AREA_SIZE_RULE_METHOD = re.compile(r'bool\s+AreaShareCallsForMitigation\s*\(')
-AREA_SIZE_RULE_CALL = re.compile(r'AreaShareCallsForMitigation\(share\)')
+AREA_SIZE_RULE_CALL = re.compile(r'AreaShareCallsForMitigation\(share(?:,\s*AreaHitHorizon\(actionId,\s*caster\))?\)')
+# Since A1376 a barrier comes off the share in the first stage. Only the smallest in the party that outlasts the hit may:
+# the player's own, or the largest, would withhold the mitigation from a member standing without one.
+AREA_FIRST_STAGE = re.compile(r'\(share\s*-\s*([^)]*\)?)\s*>=\s*LargeShieldShare')
+AREA_LEAST_BARRIER = re.compile(r'float\s+LeastBarrierAt\s*\(')
+AREA_LEAST_BARRIER_MIN = re.compile(r'Math\.Min\(\w+,\s*TankbusterForecast\.BarrierAt\(member,\s*horizon,')
 AREA_DYING_THRESHOLD = re.compile(r'HealthForDyingTanks')
 AREA_TOGGLE_DECL = re.compile(
     r'bool\s+SkipMitigationForSmallAreaCasts\s*\{\s*get;\s*set;\s*\}\s*=\s*(\w+)')
@@ -257,6 +313,8 @@ AREA_TOGGLE_DECL = re.compile(
 # record that it withheld a mitigation, and something has to show it. Either half alone leaves the
 # effect unobservable, and nothing fails when one is lost.
 AREA_PROBE_WRITE = re.compile(r'AreaMitigationSkipped\[actionId\]\s*=')
+AREA_PROBE_NOTE = re.compile(r'\bNoteMitigationSkipped\(actionId,')
+AREA_PROBE_HELPER = re.compile(r'void\s+NoteMitigationSkipped\s*\(')
 AREA_PROBE_READ = re.compile(r'DataCenter\.AreaMitigationSkipped')
 
 HOLD_METHOD = re.compile(r'bool\s+ShouldHoldHolyWhilePackSlowed\s*\(')
@@ -357,12 +415,23 @@ def check_area_worth(text):
         if rule is None:
             problems.append('AreaShareCallsForMitigation is called but not found')
             return problems
+    first = AREA_FIRST_STAGE.search(rule)
+    if first is not None and (first.group(1) != 'LeastBarrierAt(horizon)' or AREA_LEAST_BARRIER_MIN.search(
+            body_of(text, AREA_LEAST_BARRIER) or '') is None):
+        problems.append('the first stage takes a barrier off the share that is not the smallest in the party: a '
+                        'member without one loses the mitigation')
     if AREA_HEAL_THRESHOLD.search(rule) is None:
         problems.append('the comparison no longer uses the area healing threshold')
     if AREA_DYING_THRESHOLD.search(rule) is not None:
         problems.append('the comparison is back on HealthForDyingTanks, which practically never '
                         'fires - a thirty percent hit leaves a full player at seventy')
-    if AREA_PROBE_WRITE.search(body) is None:
+    # Every "do not mitigate" records itself, in place or through NoteMitigationSkipped, whose body is then read: one
+    # record somewhere in the method does not cover a second branch that withholds.
+    helper = body_of(text, AREA_PROBE_HELPER) or ''
+    note_writes = AREA_PROBE_WRITE.search(helper) is not None
+    withheld = body.split('return false;')[:-1]
+    if not withheld or not all(
+            AREA_PROBE_WRITE.search(part) or (note_writes and AREA_PROBE_NOTE.search(part)) for part in withheld):
         problems.append('the decision no longer records that it withheld a mitigation: whether the '
                         'rule ever fires becomes unobservable in play')
 
@@ -398,6 +467,19 @@ def check_threat(text):
     for name, pattern in THREAT_ARMS:
         if pattern.search(body) is None:
             problems.append('LastResortDeficit no longer reads %s' % name)
+    for name, pattern in THREAT_ABSENT:
+        if pattern.search(body) is not None:
+            problems.append('LastResortDeficit reads %s again' % name)
+    keep = body_of(text, KEEP_METHOD)
+    if keep is None:
+        problems.append('LastResortDeficit (the kept freedom) not found - renamed or removed')
+    else:
+        problems += ['LastResortDeficit no longer keeps %s' % name for name, pattern in KEEP_PARTS if pattern.search(keep) is None]
+    aid = body_of(text, AID_METHOD)
+    if aid is None:
+        problems.append('OnlyAidsEnemy not found - renamed or removed')
+    else:
+        problems += ['OnlyAidsEnemy no longer reads %s' % name for name, pattern in AID_PARTS if pattern.search(aid) is None]
     return problems
 
 
@@ -456,6 +538,9 @@ def check_hot(text):
     problems = ['CarriesOutOfDanger no longer reads %s' % name for name, pattern in HOT_PARTS
                 if pattern.search(body) is None]
     problems += ['HotCarry no longer has %s' % name for name, pattern in HOT_MEASURE if pattern.search(text) is None]
+    if len(HOT_MEASURED.findall(text)) != 1:
+        problems.append('HotCarry counts a hit as measured outside the unattacked branch: a hit on the tank alone '
+                        'puts the floor on the dying threshold')
     return problems
 
 
@@ -464,6 +549,9 @@ def check_hot_readers(text):
     problems = []
     if HOT_SINGLE.search(text) is None:
         problems.append('the single heal thresholds no longer ask CarriesOutOfDanger: the rule decides nothing')
+    if HOT_SELF.search(text) is None:
+        problems.append('the own single heal thresholds no longer ask CarriesOutOfDanger below the threshold: a '
+                        'non-healer heals himself while a heal over time carries him')
     if HOT_AREA.search(text) is None:
         problems.append('the area heal threshold no longer asks for a member not left to his heal over time')
     if HOT_AREA_COUNT.search(text) is None or HOT_AREA_BELOW.search(text) is None:
@@ -644,7 +732,7 @@ def self_test():
                 case LastResortChoice.LastResort:
                     return true;
                 case LastResortChoice.Cheaper when DruocholePvE.CanUse(out act):
-                    return true;
+                    return KrasisAhead(DruocholePvE, ref act);
             }''',
         'Astrologian': '''
             switch (ChooseLastResort(EssentialDignityPvE, EssentialDignityPvE.Target.Target, CelestialIntersectionPvE, true))
@@ -665,6 +753,8 @@ def self_test():
                     ('Recitation only for an uncovered', '== LastResortChoice.LastResort))', '!= LastResortChoice.None))')),
         'Sage': (('Taurochole chosen against Druochole', 'DruocholePvE, false))', 'KardiaPvE, false))'),
                  ('Druochole going in its place', 'when DruocholePvE.CanUse(out act):', 'when false:'),
+                 ('Druochole going in its place', 'KrasisAhead(DruocholePvE, ref act)', 'KrasisAhead(TaurocholePvE, ref act)'),
+                 ('Druochole going in its place', 'KrasisAhead(DruocholePvE, ref act)', 'false'),
                  ('Taurochole going uncovered', 'case LastResortChoice.LastResort:\n                    return true;', '')),
         'Astrologian': (('the last charge chosen against Celestial Intersection', 'Target.Target, CelestialIntersectionPvE, true))\n',
                          'Target.Target, BeneficPvE, true))\n'),
@@ -672,6 +762,9 @@ def self_test():
                         ('the last charge going uncovered', 'case LastResortChoice.LastResort:\n                    return true;', ''),
                         ('the GCD heals held for either', '!= LastResortChoice.None', '== LastResortChoice.LastResort')),
     }
+    plain = good_jobs['Sage'].replace('KrasisAhead(DruocholePvE, ref act)', 'true')
+    if check_cheaper_job('Sage', dict((j, p) for j, _, p in CHEAPER_JOBS)['Sage'], plain):
+        raise AssertionError('Druochole returned without Krasis ahead of it was rejected')
     for job, path, parts in CHEAPER_JOBS:
         good = good_jobs[job]
         if check_cheaper_job(job, parts, good):
@@ -749,6 +842,27 @@ def self_test():
             good_area.replace('AreaMitigationSkipped[actionId] = DateTime.Now;\n', ''))):
         raise AssertionError('a decision that withholds mitigation unobservably went unnoticed')
 
+    helper_area = good_area.replace(
+        'AreaMitigationSkipped[actionId] = DateTime.Now;', 'NoteMitigationSkipped(actionId, "small");').replace(
+        "var threshold", """if (IsGaze(actionId))
+            {
+                NoteMitigationSkipped(actionId, "gaze");
+                return false;
+            }
+            var threshold""") + '''
+        private static void NoteMitigationSkipped(uint actionId, string why)
+        {
+            AreaMitigationSkipped[actionId] = DateTime.Now;
+        }
+    '''
+    if check_area_worth(helper_area):
+        raise AssertionError('two withholding branches recording through the helper were rejected: %s'
+                             % check_area_worth(helper_area))
+    for defect in ('NoteMitigationSkipped(actionId, "gaze");', 'NoteMitigationSkipped(actionId, "small");',
+                   'AreaMitigationSkipped[actionId] = DateTime.Now;'):
+        if not any('no longer records that it withheld' in p for p in check_area_worth(helper_area.replace(defect, ''))):
+            raise AssertionError('a withholding branch without its record went unnoticed: %s' % defect)
+
     now_area = good_area.replace('AreaCastIsWorthMitigating(act.RowId);', 'AreaCastIsWorthMitigating(act.RowId, h);') \
         .replace('AreaCastIsWorthMitigating(uint actionId)', 'AreaCastIsWorthMitigating(uint actionId, IBattleChara caster)') \
         .replace('OtherConfiguration.HostileCastingAreaPotential.TryGetValue(actionId, out var share)',
@@ -759,6 +873,14 @@ def self_test():
     if not any('no longer falls back to mitigating' in p for p in check_area_worth(
             now_area.replace('return true;\n            }', 'return false;\n            }'))):
         raise AssertionError('an unrated action falling through under AreaShareNow went unnoticed')
+
+    sum_area = now_area.replace('AreaShareNow(actionId, caster, out var share)', 'AnnouncedShareOf(actionId, caster, out var share)')
+    if check_area_worth(sum_area):
+        raise AssertionError('the decision reading the share with the casts landing beside it was rejected: %s'
+                             % check_area_worth(sum_area))
+    if not any('no longer falls back to mitigating' in p for p in check_area_worth(
+            sum_area.replace('return true;\n            }', 'return false;\n            }'))):
+        raise AssertionError('an unrated action falling through under AnnouncedShareOf went unnoticed')
     if not any('no longer asks whether the cast is worth' in p for p in check_area_worth(
             now_area.replace('\n            && AreaCastIsWorthMitigating(act.RowId, h);', ';'))):
         raise AssertionError('an area cast decided without the measurement, caster passed, went unnoticed')
@@ -795,6 +917,26 @@ def self_test():
             split_area.replace('Service.Config.HealthAreaSpell', 'threshold'))):
         raise AssertionError('the split size rule without the area threshold went unnoticed')
 
+    barrier_area = split_area.replace('AreaShareCallsForMitigation(share))', 'AreaShareCallsForMitigation(share, AreaHitHorizon(actionId, caster)))') \
+        .replace('AreaShareCallsForMitigation(float share)', 'AreaShareCallsForMitigation(float share, float horizon)') \
+        .replace('return HitDropsBelow(', 'if (share - LeastBarrierAt(horizon) >= LargeShieldShare)\n            {\n'
+                 '                return true;\n            }\n            return HitDropsBelow(') + '''
+        private static float LeastBarrierAt(float horizon)
+        {
+            least = Math.Min(least, TankbusterForecast.BarrierAt(member, horizon, member.MaxHp));
+            return least;
+        }
+    '''
+    if check_area_worth(barrier_area):
+        raise AssertionError('the size rule less the smallest barrier was rejected: %s' % check_area_worth(barrier_area))
+    for wrong in (barrier_area.replace('Math.Min(', 'Math.Max('),
+                  barrier_area.replace('share - LeastBarrierAt(horizon)', 'share - BarrierOf(player)')):
+        if not any('not the smallest in the party' in p for p in check_area_worth(wrong)):
+            raise AssertionError('a barrier other than the smallest in the party went unnoticed')
+    if not any('no longer uses the area healing threshold' in p for p in check_area_worth(
+            barrier_area.replace('Service.Config.HealthAreaSpell', 'threshold'))):
+        raise AssertionError('the size rule with a barrier and without the area threshold went unnoticed')
+
     good_probe = '''
         ImGui.Text($"Mitigation withheld as too small, this session: "
             + $"{DataCenter.AreaMitigationSkipped.Count} of {rated.Count} rated action(s)");
@@ -814,19 +956,62 @@ def self_test():
         raise AssertionError('a missing area toggle went unnoticed')
 
     good_threat = '''
-        internal static bool LastResortDeficit(IBattleChara member, float raiseWindowLeft, out float deficit)
+        internal static bool LastResortDeficit(IBattleChara member, float raiseWindowLeft, out float deficit, float horizon = 0f)
         {
-            var reach = DefaultGCDRemain + DefaultGCDTotal;
-            if (raiseWindowLeft < reach && TargetedPartyMembers.Contains(member.GameObjectId)) { deficit = 1f; return true; }
-            if (landsIn <= raiseWindowLeft || landsIn > reach) { continue; }
-            var measured = listed ? AreaShareNow(id, h, out share) : TankbusterTable.PredictedAimedShare(id, member, h) > 0f;
-            if (!measured || LastResortHeal.IsUnderestimated(id))
+            if (LastResortDeficitNow(member, raiseWindowLeft, out deficit, horizon, out var castLandsIn))
             {
-                deficit = 1f;
+                if (castLandsIn >= 0f && castLandsIn <= DefaultGCDRemain + DefaultGCDTotal)
+                {
+                    var until = Environment.TickCount64 + (long)TimeSpan.FromSeconds(castLandsIn + DefaultGCDTotal).TotalMilliseconds;
+                    _lastResortCastFreed[member.GameObjectId] = (until, deficit);
+                }
                 return true;
             }
-            total += share;
-            _lastResortRelied.Add((id, landsIn));
+            if (member != null && _lastResortCastFreed.TryGetValue(member.GameObjectId, out var kept))
+            {
+                if (!member.IsDead && Environment.TickCount64 <= kept.Until)
+                {
+                    deficit = kept.Deficit;
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        private static bool OnlyAidsEnemy(uint actionId)
+        {
+            var marks = HarmfulCasts.Of(actionId);
+            return marks.HasFlag(HarmfulCast.AidsEnemy) && !marks.HasFlag(HarmfulCast.HarmsMember);
+        }
+
+        private static bool LastResortDeficitNow(IBattleChara member, float raiseWindowLeft, out float deficit, float horizon,
+            out float castLandsIn)
+        {
+            _lastResortUnlisted = default;
+            var reach = DefaultGCDRemain + DefaultGCDTotal;
+            if (raiseWindowLeft < reach && TargetedPartyMembers.Contains(member.GameObjectId)) { deficit = 1f; return true; }
+            var casters = CastingEnemies;
+            for (var i = 0; i < casters.Count; i++)
+            {
+                var h = casters[i];
+                if (landsIn <= raiseWindowLeft || landsIn > reach) { continue; }
+                if (!onList && !aimed && !OnlyAidsEnemy(id) && AreaCastReaches(h, act, member))
+                {
+                    _lastResortUnlisted = (id, landsIn);
+                    castLandsIn = landsIn;
+                    deficit = 1f;
+                    return true;
+                }
+                var measured = listed ? AreaShareNow(id, h, out share) : TankbusterTable.PredictedAimedShare(id, member, h) > 0f;
+                if (!measured || LastResortHeal.IsUnderestimated(id))
+                {
+                    castLandsIn = landsIn;
+                    deficit = 1f;
+                    return true;
+                }
+                total += share;
+                _lastResortRelied.Add((id, landsIn));
+            }
             if (raiseWindowLeft <= 0f && !float.IsNaN(member.GetCorrectedTTK())) { }
         }
     '''
@@ -834,21 +1019,51 @@ def self_test():
         raise AssertionError('the intact last-resort question was rejected: %s' % check_threat(good_threat))
 
     for name, old, new in (
-            ('the reach of a heal GCD', 'DefaultGCDRemain + DefaultGCDTotal', 'DefaultGCDTotal'),
+            ('the reach of a heal GCD', 'var reach = DefaultGCDRemain + DefaultGCDTotal;', 'var reach = DefaultGCDTotal;'),
             ('the measured size of an area hit', 'AreaShareNow(id, h, out share)', 'false'),
             ('the measured size of an aimed hit', 'TankbusterTable.PredictedAimedShare(id, member, h) > 0f', 'false'),
-            ('the fallback for an unmeasured hit', 'deficit = 1f;\n                return true;', 'return false;'),
+            ('the fallback for an unmeasured hit', 'castLandsIn = landsIn;\n                    deficit = 1f;\n                    return true;\n                }\n                total',
+             'return false;\n                }\n                total'),
             ('the raise window', 'landsIn <= raiseWindowLeft || ', ''),
             ('the health trend', '!float.IsNaN(member.GetCorrectedTTK())', 'false'),
             ('the hits learned as underestimated', ' || LastResortHeal.IsUnderestimated(id)', ''),
             ('the sum of the measured hits', 'total += share;', 'total = share;'),
             ('the whole deficit under aggro', '{ deficit = 1f; return true; }', '{ total += 0.1f; }'),
-            ('every hit a hold rests on', '_lastResortRelied.Add((id, landsIn));', 'if (share > relied) { reliedOn = id; }')):
+            ('every hit a hold rests on', '_lastResortRelied.Add((id, landsIn));', 'if (share > relied) { reliedOn = id; }'),
+            # The forms before A1077: the defences' casters, which leave out a helper's unlisted cast, and the unlisted
+            # area skipped, the shape gate that left out every cast without an area, the unlisted cast kept from an earlier
+            # question, and the freedom ending with the cast bar.
+            ('every cast on screen', 'var casters = CastingEnemies;', 'var casters = AreaCasters;'),
+            ('the loop over every cast on screen', 'var h = casters[i];', 'var h = AreaCasters[i];'),
+            ('the whole deficit for an unlisted area', '_lastResortUnlisted = (id, landsIn);\n                    castLandsIn = landsIn;\n'
+             '                    deficit = 1f;\n                    return true;', 'continue;'),
+            ('the whole deficit for an unlisted area', '!onList && !aimed && !OnlyAidsEnemy(id) && ',
+             '!onList && !aimed && act.EffectRange > 0 && '),
+            ('the unlisted cast forgotten at each question', '_lastResortUnlisted = default;', ''),
+            ('the landing of an unmeasured hit', 'castLandsIn = landsIn;\n                    deficit = 1f;\n                    return true;\n                }\n                total',
+             'deficit = 1f;\n                    return true;\n                }\n                total'),
+            ('the question at this frame', 'if (LastResortDeficitNow(member, raiseWindowLeft, out deficit, horizon, out var castLandsIn))',
+             'if (LastResortDeficitNow(member, raiseWindowLeft, out deficit, horizon, out _)) { return true; } if (false)'),
+            ('only a cast within the rule\'s reach', 'castLandsIn >= 0f && castLandsIn <= DefaultGCDRemain + DefaultGCDTotal',
+             'castLandsIn >= 0f'),
+            ('the freedom until a GCD after the bar', 'TimeSpan.FromSeconds(castLandsIn + DefaultGCDTotal)', 'TimeSpan.FromSeconds(castLandsIn)'),
+            ('the kept freedom read', 'deficit = kept.Deficit;\n                    return true;', 'deficit = 0f;'),
+            ('the learned aid to an enemy', 'HarmfulCasts.Of(actionId)', 'HarmfulCast.None'),
+            ('aid without harm', ' && !marks.HasFlag(HarmfulCast.HarmsMember)', '')):
         broken = good_threat.replace(old, new)
         if broken == good_threat:
             raise AssertionError('the self-test case for %s changed nothing' % name)
         if not any(name in p for p in check_threat(broken)):
             raise AssertionError('a last-resort question missing %s went unnoticed' % name)
+    for name, old, new in (
+            ('the filter on the defences\' casters', 'if (landsIn <= raiseWindowLeft', 'if (!IsAreaCastEnemy(h) || landsIn <= raiseWindowLeft'),
+            ('the defences\' casters', 'for (var i = 0; i < casters.Count; i++)',
+             'for (var i = 0; i < casters.Count; i++) { _ = AreaCasters.Count; }\n            for (var i = 0; i < casters.Count; i++)')):
+        broken = good_threat.replace(old, new)
+        if broken == good_threat:
+            raise AssertionError('the self-test case for %s changed nothing' % name)
+        if not any(name in p for p in check_threat(broken)):
+            raise AssertionError('a last-resort question reading %s went unnoticed' % name)
 
     good_decision = '''
         internal static float LastResortShortfall(this IBattleChara member, IAction heal)
@@ -861,6 +1076,11 @@ def self_test():
                     LastResortHeal.NoteHeld(member, relied[i].Action, relied[i].LandsIn, heal.ID);
                 }
                 return 0f;
+            }
+            var unlisted = DataCenter.LastResortUnlisted;
+            if (unlisted.Action != 0)
+            {
+                LastResortHeal.NoteFreed(member, unlisted.Action, unlisted.LandsIn, heal.ID);
             }
             return deficit;
         }
@@ -886,6 +1106,9 @@ def self_test():
                            ('the note of a covered hold', 'LastResortHeal.NoteCovered(member, heal.ID, cover, shortfall);', '')):
         if not any(name in p for p in check_cover(good_cover.replace(old, new))):
             raise AssertionError('a cover without %s went unnoticed' % name)
+    if not any('the note of an unlisted cast' in p for p in check_decision(good_decision.replace(
+            'LastResortHeal.NoteFreed(member, unlisted.Action, unlisted.LandsIn, heal.ID);', ''))):
+        raise AssertionError('a decision that notes no unlisted cast went unnoticed')
     if not any('the raise window' in p for p in check_decision(
             good_decision.replace('LastResortHeal.RaiseWindowLeft(member)', '0f'))):
         raise AssertionError('a decision without the raise window went unnoticed')
@@ -915,6 +1138,7 @@ def self_test():
         _ = _coverFailed.Add(hold.HealId);
         _ = _underestimated.Add(hold.ActionId);
         DefenseTrace.Line($"last-resort heal hold underestimated: ...");
+        DefenseTrace.Line($"last-resort heal freed: ...");
     '''
     if check_learning(good_learning):
         raise AssertionError('the intact learning was rejected: %s' % check_learning(good_learning))
@@ -923,7 +1147,8 @@ def self_test():
                       ('the trace of the learning', 'last-resort heal hold underestimated'),
                       ('the learning from a covered hold', '_ = _coverFailed.Add(hold.HealId);'),
                       ('the scoring when the fight ends', 'ScoreHolds(now, party, ended);'),
-                      ('every frame from the landing', 'now < hold.LandsAt)')):
+                      ('every frame from the landing', 'now < hold.LandsAt)'),
+                      ('the trace of a freed heal', 'last-resort heal freed: ')):
         if not any(name in p for p in check_learning(good_learning.replace(old, 'x'))):
             raise AssertionError('learning without %s went unnoticed' % name)
     # The two old forms: holds dropped unscored with the fight, and scored only a GCD after the landing.
@@ -950,13 +1175,13 @@ def self_test():
         {
             lock (_hitGate)
             {
-                _anyHit = true;
                 var sameTick = _hits.TryGetValue(memberId, out var hit) && now - hit.Start <= DotTickTracker.TickMs;
                 var sum = sameTick ? hit.Sum + share : share;
                 _hits[memberId] = (sameTick ? hit.Start : now, sum, now);
-                if (!attacked && sum > _largestUnattacked)
+                if (!attacked)
                 {
-                    _largestUnattacked = sum;
+                    _anyUnattackedHit = true;
+                    _largestUnattacked = MathF.Max(_largestUnattacked, sum);
                 }
             }
         }
@@ -983,12 +1208,12 @@ def self_test():
             {
                 _hits.Clear();
                 _largestUnattacked = 0f;
-                _anyHit = false;
+                _anyUnattackedHit = false;
             }
         }
         private static float Floor(out float largest)
         {
-            return _anyHit ? Service.Config.HealthForDyingTanks + largest : float.PositiveInfinity;
+            return _anyUnattackedHit ? Service.Config.HealthForDyingTanks + largest : float.PositiveInfinity;
         }
         private static bool FellWithinTick(ulong id, uint hp)
         {
@@ -1013,8 +1238,10 @@ def self_test():
             ('the fall within a tick', '!FellWithinTick(id, member.CurrentHp)', 'true'),
             ('the announced damage within two heal GCDs', ' + DataCenter.DefaultGCDTotal + DataCenter.DefaultGCDTotal)',
              ' + DataCenter.DefaultGCDTotal)'),
-            ('the floor out of reach before any hit', ': float.PositiveInfinity;', ': 1f;'),
-            ('the floor raised by a hit on an unattacked member', '!attacked && ', ''),
+            ('the floor out of reach before a hit on an unattacked member', ': float.PositiveInfinity;', ': 1f;'),
+            ('the floor raised by a hit on an unattacked member', 'if (!attacked)', 'if (true)'),
+            ('the floor raised by a hit on an unattacked member', 'MathF.Max(_largestUnattacked, sum)', 'sum'),
+            ('outside the unattacked branch', 'var sameTick', '_anyUnattackedHit = true;\n                var sameTick'),
             ('the hits of one tick summed', 'hit.Sum + share : share;', 'share : share;'),
             ('the floor reset with the area', '_largestUnattacked = 0f;', ''),
             ('a member without a course counting as falling', 'return true;\n            }\n        }', 'return false;\n            }\n        }')):
@@ -1025,6 +1252,18 @@ def self_test():
             raise AssertionError('a heal over time rule without %s went unnoticed' % name)
 
     good_readers = '''
+        if (!Player.Object.TryHealSingleThreshold(x, out var threshold) || h >= threshold)
+        {
+            return false;
+        }
+
+        // Concept 07.
+        if (HotCarry.CarriesOutOfDanger(Player.Object))
+        {
+            HotCarry.NoteLeftAlone(Player.Object);
+            return false;
+        }
+
         if (h >= threshold)
         {
             return false;
@@ -1041,7 +1280,7 @@ def self_test():
         internal static bool NeedsSingleHealSpell(IBattleChara member)
         {
             return ShouldHealSingle(member, Service.Config.HealthSingleSpell,
-                Service.Config.HealthSingleSpellHot, false, leaveToHot: false);
+                Service.Config.HealthSingleSpellHot, false, leaveToHot: false, without: without);
         }
             if (Below(member, threshold, instant) && !HotCarry.CarriesOutOfDanger(member))
             if (Below(member, threshold, instant))
@@ -1064,7 +1303,10 @@ def self_test():
             ('the members an area heal is held back for', 'HotCarry.NoteLeftAlone(member);', ''),
             ('the single heal thresholds', 'HotCarry.NoteLeftAlone(target);', ''),
             ('the single heal thresholds', 'if (h >= threshold)', 'if (h > 2f)'),
-            ('the cast stop', 'leaveToHot: false', 'leaveToHot: true')):
+            ('the cast stop', 'leaveToHot: false', 'leaveToHot: true'),
+            ('the own single heal thresholds', 'if (HotCarry.CarriesOutOfDanger(Player.Object))', 'if (false)'),
+            ('the own single heal thresholds', 'HotCarry.NoteLeftAlone(Player.Object);', ''),
+            ('the own single heal thresholds', '|| h >= threshold)', ')')):
         if not any(name in p for p in check_hot_readers(good_readers.replace(old, new))):
             raise AssertionError('the heal over time readers without %s went unnoticed' % name)
 
@@ -1206,7 +1448,8 @@ def main():
 
     print('Benediction is the last resort: the question reads the reach of a heal GCD, the measured size\n'
           '  of announced hits added up with the unmeasured fallback, the whole deficit under aggro, the raise\n'
-          '  window, the health trend and the hits learned as underestimated; the decision notes a hold on every\n'
+          '  window, the health trend and the hits learned as underestimated, over every cast on screen with an\n'
+          '  unlisted area reaching the member as unmeasured; the decision notes a hold on every\n'
           '  hit it rests on, scored at any frame from the landing and on death when the fight ends, and the cheaper instant heal covering above the line goes in place of the last\n'
           '  resort in all four healers and is learned when it fails; a member is left to his heal over time only without aggro, hit or fall within a server tick,\n  dangerous announced damage within two heal GCDs or Doom, above the measured floor, in every reader but the filler heal\n  and the cast stop, until it fails in the area; the target set is filled from '
           'both sources once\n  per frame and cleared with the rest of the state; an area cast '

@@ -23,6 +23,93 @@ namespace RotationSolver.Engine.State;
 
 internal static partial class DataCenter
 {
+	private static readonly FrameCached<float> _areaDefenseOpenFor = new(FindAreaDefenseOpenFor);
+	private static readonly FrameCached<float> _singleDefenseOpenFor = new(FindSingleDefenseOpenFor);
+
+	/// <summary>
+	/// Seconds the area defence still stays open for the earliest announced hit (concept 08, "Rückhaltung für Schaden: der
+	/// letzte Einschub gehört der Abwehr"): zero where the time of the hit is unknown or the player asked for the defence
+	/// himself, <see cref="float.MaxValue"/> while it does not stand open.
+	/// </summary>
+	internal static float AreaDefenseOpenFor => _areaDefenseOpenFor.Value;
+
+	/// <summary>
+	/// The same for the single-target defence; <see cref="float.MaxValue"/> also where only a pull or an attack on a player
+	/// without a living healer opens it, which has no moment it is for.
+	/// </summary>
+	internal static float SingleDefenseOpenFor => _singleDefenseOpenFor.Value;
+
+	private static float FindAreaDefenseOpenFor()
+	{
+		if (!MergedStatus.HasFlag(AutoStatus.DefenseArea))
+		{
+			return float.MaxValue;
+		}
+
+		// A marker names no time.
+		if (CommandStatus.HasFlag(AutoStatus.DefenseArea) || IsCastingAreaVfx())
+		{
+			return 0f;
+		}
+
+		var predicted = Service.Config.UseBmrTimeline && BMRNextRaidwideIn > 0f
+			&& BMRNextRaidwideIn <= Service.Config.BMRRaidwideMitWindow;
+		var open = predicted ? PressDeadline(BMRNextRaidwideIn) : float.MaxValue;
+		var casters = AreaCasters;
+		for (var i = 0; casters != null && i < casters.Count; i++)
+		{
+			var h = casters[i];
+			if (h != null && h.IsValid() && h.IsCasting && OtherConfiguration.HostileCastingArea.Contains(h.CastActionId))
+			{
+				open = Math.Min(open, AreaCastWindowLeft(h, predicted || h.IsCastInterruptible));
+			}
+		}
+
+		return open == float.MaxValue ? 0f : open;
+	}
+
+	private static float FindSingleDefenseOpenFor()
+	{
+		if (!MergedStatus.HasFlag(AutoStatus.DefenseSingle))
+		{
+			return float.MaxValue;
+		}
+
+		if (CommandStatus.HasFlag(AutoStatus.DefenseSingle) || IsCastingTankVfx() || IsTankbusterVfxOnPlayer())
+		{
+			return 0f;
+		}
+
+		var predicted = BMRTankbusterImminent;
+		var open = predicted ? PressDeadline(BMRNextTankbusterIn) : float.MaxValue;
+		var casters = AreaCasters;
+		for (var i = 0; casters != null && i < casters.Count; i++)
+		{
+			var h = casters[i];
+			if (h != null && h.IsValid() && h.IsCasting && IsCastingTankbuster(h))
+			{
+				open = Math.Min(open, CastWindowLeft(h, predicted));
+			}
+		}
+
+		return open < float.MaxValue || TankPullOnPlayer || UnhealedUnderAttack ? open : 0f;
+	}
+
+	// The cast recognition lets go one GCD before the cast ends (IsHostileCastingBase). Beside a prediction, or for a large
+	// interruptible cast, the defence stays open until a press no longer arrives in time.
+	private static float CastWindowLeft(IBattleChara caster, bool untilHit)
+	{
+		var left = caster.TotalCastTime - caster.CurrentCastTime;
+		return untilHit ? PressDeadline(left) : Math.Max(0f, left - DefaultGCDTotal);
+	}
+
+	// As above, with the window an area cast under two GCDs has of its own (IsAreaCastInWindow).
+	private static float AreaCastWindowLeft(IBattleChara caster, bool untilHit) => !untilHit && IsShortCast(caster)
+		? Math.Min(PressDeadline(caster.TotalCastTime - caster.CurrentCastTime), ShortCastWindowLeft(caster))
+		: CastWindowLeft(caster, untilHit);
+
+	private static float PressDeadline(float hitIn) => Math.Max(0f, hitIn - Math.Max(0f, TankbusterForecast.RoundTrip));
+
 	/// <summary>
 	/// Whether to heal before the announced area hit lands: it would leave an unprotected member in the critical
 	/// class (<see cref="AnnouncedHitDropsUnprotectedBelow"/> at <c>HealthForDyingTanks</c>), and that member has
@@ -56,6 +143,15 @@ internal static partial class DataCenter
 	/// </summary>
 	internal static IReadOnlyList<(uint Action, float LandsIn)> LastResortRelied => _lastResortRelied;
 
+	private static (uint Action, float LandsIn) _lastResortUnlisted;
+
+	/// <summary>
+	/// The unlisted area cast that made the last <see cref="LastResortDeficit"/> answer with the whole deficit, with the
+	/// seconds until it lands; no action when something else answered (concept 07, "Ungelistete Flächenwürfe im letzten
+	/// Ausweg", A1077). Read right after the call.
+	/// </summary>
+	internal static (uint Action, float LandsIn) LastResortUnlisted => _lastResortUnlisted;
+
 	/// <summary>
 	/// Whether the next damage on <paramref name="member"/> that no heal GCD can still answer leaves him at or below the
 	/// critical class's line, and by how much (<paramref name="deficit"/>, a share of his maximum HP; the whole of it when
@@ -75,6 +171,10 @@ internal static partial class DataCenter
 	/// auto-attacks in that time too, and with them actions without a cast bar, later hits of a cast and damage over time that
 	/// no figure foresees: the whole deficit, as before the rule - aggro or a damage event is what calls for the stronger
 	/// heal (concept 07, "Autoangriffe im letzten Ausweg", A1046).</para>
+	/// <para>Every cast on screen counts whose area reaches the member, listed or not, of an enemy or an untargetable
+	/// helper; an unlisted one has no size, and the whole deficit stands (<see cref="LastResortUnlisted"/>; concept 07,
+	/// "Ungelistete Flächenwürfe im letzten Ausweg", A1077). One without an area counts unless it was seen to only aid an
+	/// enemy. A cast that freed the last resort keeps it free for the member until a GCD after its cast bar ends.</para>
 	/// <para><see cref="LastResortRelied"/> lists every measured hit the member survives by their sum, with the seconds until
 	/// it lands: what a hold rests on, for <see cref="LastResortHeal.NoteHeld"/>. All of them, as any one can be the hit
 	/// that proves larger than its figure (concept 07, "Lernen im Spiel").</para>
@@ -84,11 +184,67 @@ internal static partial class DataCenter
 	/// </remarks>
 	internal static bool LastResortDeficit(IBattleChara member, float raiseWindowLeft, out float deficit, float horizon = 0f)
 	{
+		if (LastResortDeficitNow(member, raiseWindowLeft, out deficit, horizon, out var castLandsIn))
+		{
+			// A cast within the last resort's own reach keeps it free until its hit has landed (A1077).
+			if (castLandsIn >= 0f && castLandsIn <= DefaultGCDRemain + DefaultGCDTotal)
+			{
+				var until = Environment.TickCount64 + (long)TimeSpan.FromSeconds(castLandsIn + DefaultGCDTotal).TotalMilliseconds;
+				if (!_lastResortCastFreed.TryGetValue(member.GameObjectId, out var known) || known.Until < until)
+				{
+					_lastResortCastFreed[member.GameObjectId] = (until, deficit);
+				}
+			}
+
+			return true;
+		}
+
+		if (member != null && _lastResortCastFreed.TryGetValue(member.GameObjectId, out var kept))
+		{
+			if (!member.IsDead && Environment.TickCount64 <= kept.Until)
+			{
+				deficit = kept.Deficit;
+				return true;
+			}
+
+			_ = _lastResortCastFreed.Remove(member.GameObjectId);
+		}
+
+		return false;
+	}
+
+	// Concept 07, "Ungelistete Flächenwürfe im letzten Ausweg" (A1077): a cast that freed the last resort keeps it free for the
+	// member until a GCD after its cast bar ends - its hit lands after the bar (0.28 s after it on 13.12.2026), the span in
+	// which a landing still counts as the cast's (L5), and a heal GCD begun meanwhile would otherwise find no danger and hold
+	// on nothing it could learn from. In ticks, so a new fight needs no reset; the entry goes when it is read past its end.
+	private static readonly Dictionary<ulong, (long Until, float Deficit)> _lastResortCastFreed = [];
+
+	// What the game was seen to do with this action where it landed (concept 08, "Andere schädliche Wirkungen"): strengthen
+	// or heal an enemy and harm no member - an enemy's buff on itself, which has the shape of a party-wide cast.
+	private static bool OnlyAidsEnemy(uint actionId)
+	{
+		var marks = HarmfulCasts.Of(actionId);
+		return marks.HasFlag(HarmfulCast.AidsEnemy) && !marks.HasFlag(HarmfulCast.HarmsMember);
+	}
+
+	// The question at this frame; castLandsIn: when the cast that made the answer true lands, -1 when no cast on screen did.
+	private static bool LastResortDeficitNow(IBattleChara member, float raiseWindowLeft, out float deficit, float horizon,
+		out float castLandsIn)
+	{
 		deficit = 0f;
+		castLandsIn = -1f;
 		_lastResortRelied.Clear();
-		if (member == null || member.IsDead || member.MaxHp == 0)
+		_lastResortUnlisted = default;
+		if (member == null || member.IsDead || member.MaxHp == 0 || member.IsLostToReportedHit())
 		{
 			return false;
+		}
+
+		// A reported hit that reaches his health is the next damage, of known size (concept 07, "Der gemeldete Treffer").
+		if (member.FallsToReportedHit())
+		{
+			deficit = Service.Config.HealthForDyingTanks + ((member.ReportedLoss() - member.CurrentHp) / (float)member.MaxHp);
+			return true;
 		}
 
 		var reach = DefaultGCDRemain + DefaultGCDTotal;
@@ -118,11 +274,14 @@ internal static partial class DataCenter
 		var announced = AnnouncedAreaAction;
 		var announcedCounted = false;
 
-		var casters = AreaCasters;
-		for (var i = 0; casters != null && i < casters.Count; i++)
+		// Every cast on screen, every one by an enemy-side figure (concept 07, "Ungelistete Flächenwürfe im letzten Ausweg",
+		// A1077): the casters the defences read leave out a helper whose action is not listed, as the list is their evidence
+		// that a defence is worth it; here a hit of unknown size reaching the member is the danger itself.
+		var casters = CastingEnemies;
+		for (var i = 0; i < casters.Count; i++)
 		{
 			var h = casters[i];
-			if (h == null || !h.IsValid() || !h.IsCasting || !IsAreaCastEnemy(h))
+			if (h == null || !h.IsValid() || !h.IsCasting)
 			{
 				continue;
 			}
@@ -135,7 +294,20 @@ internal static partial class DataCenter
 
 			var id = h.CastActionId;
 			var aimed = h.CastTargetObjectId == member.GameObjectId;
-			var listed = OtherConfiguration.HostileCastingArea.Contains(id) && AreaCastReaches(h, act, member);
+			var onList = OtherConfiguration.HostileCastingArea.Contains(id);
+			var listed = onList && AreaCastReaches(h, act, member);
+
+			// An unlisted area reaching him has no size: unmeasured, as before the rule. One without an area (effect range 0)
+			// reaches everyone, as the listed ones of that form; only an action the game was seen to strengthen or heal an
+			// enemy with, and to harm no member with, is no hit (HarmfulCasts, A1077).
+			if (!onList && !aimed && !OnlyAidsEnemy(id) && AreaCastReaches(h, act, member))
+			{
+				_lastResortUnlisted = (id, landsIn);
+				castLandsIn = landsIn;
+				deficit = 1f;
+				return true;
+			}
+
 			if (!aimed && !listed)
 			{
 				continue;
@@ -150,13 +322,20 @@ internal static partial class DataCenter
 					: TankbusterTable.PredictedAimedShare(id, member, h)) > 0f;
 			if (!measured || LastResortHeal.IsUnderestimated(id))
 			{
+				castLandsIn = landsIn;
 				deficit = 1f;
 				return true;
 			}
 
-			total += share;
+			// The table's figure of an area action is what all who cast it took together (A349): it counts once.
+			if (!listed || !ReliedOnBefore(id))
+			{
+				total += share;
+			}
+
 			announcedCounted |= listed && id == announced;
 			_lastResortRelied.Add((id, landsIn));
+			castLandsIn = Math.Max(castLandsIn, landsIn);
 		}
 
 		if (Service.Config.UseBmrTimeline)
@@ -169,6 +348,7 @@ internal static partial class DataCenter
 				var share = AnnouncedAreaShare;
 				if (share <= 0f || LastResortHeal.IsUnderestimated(announced))
 				{
+					castLandsIn = -1f;
 					deficit = 1f;
 					return true;
 				}
@@ -180,6 +360,7 @@ internal static partial class DataCenter
 			var tankbuster = BMRNextTankbusterIn;
 			if (member.IsJobCategory(JobRole.Tank) && tankbuster > raiseWindowLeft && tankbuster <= horizon)
 			{
+				castLandsIn = -1f;
 				deficit = 1f;
 				return true;
 			}
@@ -191,6 +372,11 @@ internal static partial class DataCenter
 		if (endangered)
 		{
 			deficit = line - (health - total);
+		}
+		else
+		{
+			// Only the casts' own sum keeps the answer after the bars end; the course and BossModReborn are asked anew.
+			castLandsIn = -1f;
 		}
 
 		// Falling on balance - net of every heal, barrier and mitigation already in the course: where it stands once a heal
@@ -212,6 +398,78 @@ internal static partial class DataCenter
 
 		return endangered;
 	}
+
+	/// <summary>
+	/// The announced hits of measured size that reach <paramref name="member"/> within <paramref name="within"/> seconds, in
+	/// the order they land: a cast at him, and a listed area cast that reaches him and that nobody leaves any more. Each
+	/// under the mitigation that stands then, less the barrier that stands then (concept 08, "Aufbau von H1 mit Lernen", A1407).
+	/// A prediction of BossModReborn names no size and is left out.
+	/// </summary>
+	internal static void CollectMeasuredHitsOn(IBattleChara member, float within, List<(float LandsIn, float Share)> hits)
+	{
+		hits.Clear();
+		_measuredHitActions.Clear();
+		foreach (var h in CastingEnemies)
+		{
+			if (h == null || !h.IsValid() || !h.IsCasting || !TryGetCastAction(h, out var act))
+			{
+				continue;
+			}
+
+			var id = h.CastActionId;
+			var landsIn = Math.Max(0f, h.TotalCastTime - h.CurrentCastTime);
+			if (landsIn > within || _measuredHitActions.Contains(id))
+			{
+				continue;
+			}
+
+			float share;
+			if (OtherConfiguration.HostileCastingArea.Contains(id))
+			{
+				if (!CastCannotBeLeft(h, landsIn) || !AreaCastReaches(h, act, member) || !AreaShareNow(id, h, out share))
+				{
+					continue;
+				}
+
+				// The table's figure is what all who cast the action took together (A349): it counts once.
+				_ = _measuredHitActions.Add(id);
+			}
+			else if (h.CastTargetObjectId == member.GameObjectId)
+			{
+				share = member.IsJobCategory(JobRole.Tank)
+					? TankbusterTable.PredictedShare(id, member, h)
+					: TankbusterTable.PredictedAimedShare(id, member, h);
+			}
+			else
+			{
+				continue;
+			}
+
+			if (share > 0f)
+			{
+				hits.Add((landsIn, share));
+			}
+		}
+
+		if (hits.Count == 0)
+		{
+			return;
+		}
+
+		hits.Sort(static (a, b) => a.LandsIn.CompareTo(b.LandsIn));
+
+		// One barrier for all of them: what the first leaves of it meets the next.
+		var spent = 0f;
+		for (var i = 0; i < hits.Count; i++)
+		{
+			var (landsIn, share) = hits[i];
+			var absorbed = Math.Min(share, Math.Max(0f, TankbusterForecast.BarrierAt(member, landsIn, member.MaxHp) - spent));
+			spent += absorbed;
+			hits[i] = (landsIn, share - absorbed);
+		}
+	}
+
+	private static readonly HashSet<uint> _measuredHitActions = [];
 
 	/// <summary>
 	/// How many party members the measured announced area hit takes to zero by the figures - the forecast
@@ -247,11 +505,27 @@ internal static partial class DataCenter
 		return killed;
 	}
 
+	private static bool ReliedOnBefore(uint actionId)
+	{
+		foreach (var (action, _) in _lastResortRelied)
+		{
+			if (action == actionId)
+			{
+				return true;
+			}
+		}
+
+		return false;
+	}
+
 	private static bool AnnouncedHitDropsBelow(float threshold, bool unprotectedOnly, bool needsRoom, out string who)
 	{
 		return HitDropsBelow(AnnouncedAreaShare, threshold, unprotectedOnly, needsRoom, out who);
 	}
 
+	// Whether a hit of that share would put a living party member below the threshold. The barrier counts here though it does
+	// not in the healing thresholds (A85): against the one hit being cast it is spent and absorbs, while a member at 40 %
+	// behind a shield is still at 40 % once it runs out unspent.
 	private static bool HitDropsBelow(float share, float threshold, bool unprotectedOnly, bool needsRoom, out string who)
 	{
 		who = string.Empty;
@@ -363,7 +637,8 @@ internal static partial class DataCenter
 					{
 						text += $", reaches you {AreaCastCanReachPlayer(h, a)}, reaches the party {AreaCastReachesParty(h, a)}, interruptible {h.IsCastInterruptible}"
 							+ $", rated {(OtherConfiguration.HostileCastingAreaPotential.TryGetValue(id, out var share) ? share.ToString("P0") + " unmitigated" : "no")}"
-							+ $", last landing reached you {(AreaCastReachedPlayer.TryGetValue(id, out var reachedLast) ? reachedLast.ToString() : "not seen")}";
+							+ $", last landing reached you {(AreaCastReachedPlayer.TryGetValue(id, out var reachedLast) ? reachedLast.ToString() : "not seen")}"
+							+ (AreaCastReachedOthers.ContainsKey(id) ? " but two others" : string.Empty);
 					}
 				}
 
@@ -399,7 +674,8 @@ internal static partial class DataCenter
 		if (BMRNextTankbusterIn is > 0f and < float.MaxValue)
 		{
 			parts.Add($"BMR tankbuster in {BMRNextTankbusterIn:F1} s (window {Service.Config.BMRTankbusterMitWindow:F1}), party tank {PartyTank?.Name.TextValue ?? "none"}"
-				+ $", hits you {BMRTankbusterHitsPlayer?.ToString() ?? "unknown"}");
+				+ $", hits you {BMRTankbusterHitsPlayer?.ToString() ?? "unknown"}"
+				+ (BMRTankbusterNamesEveryOtherTank ? ", names every other tank" : string.Empty));
 		}
 
 		if (IsTankbusterVfxOnPlayer())
@@ -418,4 +694,10 @@ internal static partial class DataCenter
 
 		return string.Join(" | ", parts);
 	}
+
+	/// <summary>
+	/// Whether the announced area hit takes at least what a large shield absorbs, under the mitigation that stands when it
+	/// lands. False for a hit never measured (concept 08, "Gestreckt wird vor kleinen Treffern, gestapelt vor großen").
+	/// </summary>
+	internal static bool AnnouncedHitIsLarge => AnnouncedAreaShare >= LargeShieldShare;
 }

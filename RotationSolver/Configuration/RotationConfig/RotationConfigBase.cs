@@ -25,7 +25,7 @@ internal abstract partial class RotationConfigBase : IRotationConfig
 	/// <summary>
 	/// Gets the display name of the configuration.
 	/// </summary>
-	public string DisplayName { get; }
+	public string DisplayName => Translated(_property, _displayName, nameof(RotationConfigAttribute.Name));
 
 	/// <summary>
 	/// Gets the combat type of the configuration.
@@ -68,10 +68,11 @@ internal abstract partial class RotationConfigBase : IRotationConfig
 					}
 				}
 
-				return DefaultValue;
+				return Updaters.RotationUpdater.FormerlyNamed(Service.Config.DutyRotationConfigurations, _dutyRotation.GetType(), false, Name)
+					?? DefaultValue;
 			}
 
-			return Service.Config.StoredRotationConfiguration(OwnChoiceKey(), Name) ?? DefaultValue;
+			return Service.Config.StoredRotationConfiguration(OwnChoiceKey(), Name) ?? FormerValue() ?? DefaultValue;
 		}
 		set
 		{
@@ -119,7 +120,7 @@ internal abstract partial class RotationConfigBase : IRotationConfig
 		var attr = property.GetCustomAttribute<RotationConfigAttribute>();
 		if (attr != null)
 		{
-			DisplayName = attr.Name;
+			_displayName = attr.Name;
 			Type = attr.Type;
 			Parent = attr.Parent;
 
@@ -138,7 +139,7 @@ internal abstract partial class RotationConfigBase : IRotationConfig
 		}
 		else
 		{
-			DisplayName = Name;
+			_displayName = Name;
 			Type = CombatType.None;
 			Parent = string.Empty;
 		}
@@ -158,7 +159,7 @@ internal abstract partial class RotationConfigBase : IRotationConfig
 		var attr = property.GetCustomAttribute<RotationConfigAttribute>();
 		if (attr != null)
 		{
-			DisplayName = attr.Name;
+			_displayName = attr.Name;
 			Type = attr.Type;
 			PhantomJob = attr.PhantomJob;
 			Parent = attr.Parent;
@@ -178,7 +179,7 @@ internal abstract partial class RotationConfigBase : IRotationConfig
 		}
 		else
 		{
-			DisplayName = Name;
+			_displayName = Name;
 			Type = CombatType.None;
 			Parent = string.Empty;
 		}
@@ -213,6 +214,12 @@ internal abstract partial class RotationConfigBase : IRotationConfig
 			return;
 		}
 
+		if (type.IsEnum && !TryParseEnum(value, type, out _))
+		{
+			ReportUnusableStoredValue(value);
+			value = DefaultValue;
+		}
+
 		try
 		{
 			_property.SetValue(currentRotation, ChangeType(value, type));
@@ -238,21 +245,9 @@ internal abstract partial class RotationConfigBase : IRotationConfig
 	{
 		if (type.IsEnum)
 		{
-			if (Enum.IsDefined(type, value))
-			{
-				return Enum.Parse(type, value);
-			}
-
-			foreach (var field in type.GetFields())
-			{
-				var descriptionAttribute = field.GetCustomAttribute<DescriptionAttribute>();
-				if (descriptionAttribute != null && descriptionAttribute.Description == value)
-				{
-					return Enum.Parse(type, field.Name);
-				}
-			}
-
-			throw new FormatException($"Invalid enum value '{value}' for type '{type.Name}'.");
+			return TryParseEnum(value, type, out var member) && member != null
+				? member
+				: throw new FormatException($"Invalid enum value '{value}' for type '{type.Name}'.");
 		}
 		else if (type == typeof(bool))
 		{

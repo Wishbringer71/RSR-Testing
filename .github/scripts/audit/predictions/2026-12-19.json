@@ -1,0 +1,737 @@
+[
+ {
+  "id": "dash-refusal-names-landing-point",
+  "archive": "A1194",
+  "kind": "each",
+  "situation": "movement check: .+ held - the (dash to|way to|placed object|chosen spot)",
+  "match": "held - the (dash to .+ ends in a danger zone \\([0-9.,]+ y\\)|placed object lies in a danger zone|chosen spot lies in a danger zone)$"
+ },
+ {
+  "id": "manual-placement-teraflare-cast",
+  "archive": "A1204",
+  "kind": "present",
+  "situation": "manual placement of #4246 open: RSR holds its presses",
+  "match": "manual placement of #4246 closed after [0-9.,]+ s: cast of it$"
+ },
+ {
+  "id": "heal-on-forecast-names-health-forecast-threshold",
+  "archive": "A1206",
+  "kind": "each",
+  "situation": "heal on forecast -> ",
+  "match": "heal on forecast -> .+ #[0-9]+(, party at| on .+ at) [0-9]+\\s?%, forecast -?[0-9]+\\s?%, threshold [0-9]+\\s?%(, factor [0-9]+[.,][0-9]{2})?$"
+ },
+ {
+  "id": "critical-heal-names-health-and-factor",
+  "archive": "A1206",
+  "kind": "each",
+  "situation": "critical heal GCD -> .+, critical ",
+  "match": "critical heal GCD -> .+, critical .+ \\(now [0-9]+\\s?%, factor [0-9]+[.,][0-9]{2}\\) at -?[0-9]+% forecast$"
+ },
+ {
+  "id": "bell-into-series-weighs-amount",
+  "archive": "A1206",
+  "kind": "each",
+  "situation": "bell into a hit series, ",
+  "match": "bell into a hit series, [0-9]+ trigger\\(s\\) to come(, damage not confirmed in this game version|, .+ #[0-9]+ fell under the threshold when held in this session|, [0-9]+\\s?% to come, party at [0-9]+\\s?%, area threshold [0-9]+\\s?%)? -> "
+ },
+ {
+  "id": "hit-series-hold-ends-in-success",
+  "archive": "A1206",
+  "kind": "present",
+  "situation": "hit series .+ #[0-9]+ called light: the party stays at ",
+  "match": "hit series .+ #[0-9]+ held to its end: the party lowest at "
+ },
+ {
+  "id": "hit-series-hold-never-fails",
+  "archive": "A1206",
+  "kind": "absent",
+  "situation": "hit series .+ #[0-9]+ called light: the party stays at ",
+  "match": "hit series .+ #[0-9]+ was held, the party fell to "
+ },
+ {
+  "id": "crucible-level-top-rank-without-odds",
+  "archive": "A1212",
+  "kind": "absent",
+  "situation": "crucible team: size - Level after the top rank, as Score without its odds",
+  "match": "crucible team: size - Level after the top rank, as Score without its odds - Score: .+ would have won [0-9]+ of"
+ },
+ {
+  "id": "crucible-approach-line-form",
+  "archive": "A1213",
+  "kind": "each",
+  "situation": "approach: .+ came ",
+  "match": "approach: .+ came [0-9]+[,.][0-9] y per second after (Challenge|Snarl) - a pull's window counts its kind by it in this area$"
+ },
+ {
+  "id": "crucible-bmr-interrupt-battles",
+  "archive": "A1215",
+  "kind": "each",
+  "situation": "crucible: BossModReborn names an interruptible caster in battles ",
+  "match": "crucible: BossModReborn names an interruptible caster in battles ([0-9]+, )*27(, [0-9]+)* - each counts as a fight with an interrupt$"
+ },
+ {
+  "id": "crucible-abaddon-area-line-form",
+  "archive": "A1217",
+  "kind": "each",
+  "situation": "kill rule: .+ - no area: ",
+  "match": "kill rule: .+ - no area: [0-9]+ HP, under your largest hit here [0-9]+$"
+ },
+ {
+  "id": "crucible-familiar-burst-line",
+  "archive": "A1218",
+  "kind": "each",
+  "situation": "crucible item: .+ for .+ at [0-9]+ HP, it can lose [0-9]+ before the next weave \\(its attackers",
+  "match": "crucible item: .+ for .+ at [0-9]+ HP, it can lose [0-9]+ before the next weave \\(its attackers together [0-9]+\\)$"
+ },
+ {
+  "id": "crucible-saving-throw-under-bonus",
+  "archive": "A1219",
+  "kind": "each",
+  "situation": "crucible item: .+, under the item bonus - it can lose",
+  "match": "crucible item: .+, saves .+: the enemies it hits would take its HP in [0-9]+ s, under the item bonus - it can lose [0-9]+ before the next weave"
+ },
+ {
+  "id": "crucible-nullified-hits-counted",
+  "archive": "A1221",
+  "kind": "each",
+  "situation": "crucible hits: .*hits on you nullified in this fight",
+  "match": "crucible hits: .*; [1-9][0-9]* hits on you nullified in this fight, [1-9][0-9]* counted with [1-9][0-9]* HP estimated$"
+ },
+ {
+  "id": "crucible-flee-status-weighed",
+  "archive": "A1222",
+  "kind": "each",
+  "situation": "crucible shop: .* after fleeing: ",
+  "match": "crucible shop: .* after fleeing: stands in [0-9]+\\s?% of the fights - escape offered at [0-9]+\\s?% of the enemy spaces, [0-9]+\\s?% of your fights on them, [0-9]+[.,][0-9] fights a stretch"
+ },
+ {
+  "id": "crucible-reflect-rate-measured",
+  "archive": "A1223",
+  "kind": "each",
+  "situation": "crucible hits: .*reflect turned",
+  "match": "crucible hits: .*; reflect turned [0-9]+ of [1-9][0-9]* magic hits under it since RSR loaded$"
+ },
+ {
+  "id": "crucible-final-window-shared",
+  "archive": "A1224",
+  "kind": "each",
+  "situation": "crucible item: .+, final fight ends within",
+  "match": "crucible item: .+, final fight ends within ([2-9]|[1-9][0-9]+) GCDs - [1-9][0-9]* items held share them"
+ },
+ {
+  "id": "crucible-end-heal-arrival",
+  "archive": "A1226",
+  "kind": "each",
+  "situation": "crucible item: the healing in the final fight's end window",
+  "match": "crucible item: the healing in the final fight's end window (arrived|came after the end) - [0-9]+ of [1-9][0-9]* arrived since RSR loaded, arrival counted [0-9]+\\s?%$"
+ },
+ {
+  "id": "crucible-selfless-worth",
+  "archive": "A1227",
+  "kind": "each",
+  "situation": "the score's bonus for all familiars at full HP, worth",
+  "match": "crucible item: .+ the score's bonus for all familiars at full HP, worth [0-9]+ against the item bonus of [1-9][0-9]*$"
+ },
+ {
+  "id": "crucible-end-time-corrected",
+  "archive": "A1228",
+  "kind": "each",
+  "situation": "crucible item: .+ the final fight ends in .+, it brings you from",
+  "match": "the final fight ends in \\S+ s \\(uncorrected \\S+ s\\), it brings you from"
+ },
+ {
+  "id": "crucible-end-heal-arrives",
+  "archive": "A1228",
+  "kind": "present",
+  "situation": "crucible item: the healing in the final fight's end window",
+  "match": "crucible item: the healing in the final fight's end window arrived"
+ },
+ {
+  "id": "crucible-eyes-in-the-fight",
+  "archive": "A1230",
+  "kind": "each",
+  "situation": "crucible item: (Merchant's|Thief's) Eye ",
+  "match": "crucible item: (Merchant's|Thief's) Eye for (this|the final) fight: (twice its tokens|three times its loot)"
+ },
+ {
+  "id": "crucible-token-line-counts-eyes",
+  "archive": "A1230",
+  "kind": "each",
+  "situation": "crucible tokens: [0-9]+ earned",
+  "match": "crucible tokens: [0-9]+ earned in [1-9][0-9]* fight\\(s\\) since the last shop, [0-9]+ of them with Merchant's Eye$"
+ },
+ {
+  "id": "crucible-ground-read",
+  "archive": "A1231",
+  "kind": "each",
+  "situation": "crucible route: board [1-5] - ",
+  "match": "crucible route: board [1-5] - [0-9]+ spaces on the ground"
+ },
+ {
+  "id": "crucible-ground-agrees",
+  "archive": "A1231",
+  "kind": "absent",
+  "situation": "crucible route: on the (Shop|Treasure|Campsite)",
+  "match": "the ground is not used on this board"
+ },
+ {
+  "id": "crucible-one-way-after-a-fork",
+  "archive": "A1231",
+  "kind": "absent",
+  "situation": "crucible route: on the (Shop|Treasure|Campsite)",
+  "match": "the run stays there, every way ahead counted"
+ },
+ {
+  "id": "crucible-buff-where-it-works",
+  "archive": "A1232",
+  "kind": "each",
+  "situation": "crucible item: .+ in the final fight, (Liquid (Strength|Intensity)|Hasty Spirit|Life Siphon)",
+  "match": "crucible item: .+ in the final fight, .+, an enemy within reach$"
+ },
+ {
+  "id": "crucible-evasion-under-attack",
+  "archive": "A1232",
+  "kind": "each",
+  "situation": "crucible item: .+ in the final fight, Liquid Evasion",
+  "match": "crucible item: .+ in the final fight, Liquid Evasion, an enemy attacks you$"
+ },
+ {
+  "id": "save-refused-without-exception",
+  "archive": "A1233",
+  "kind": "absent",
+  "situation": "save: .+ refused on attempt [0-9]+",
+  "match": "exception: (UnauthorizedAccessException|IOException) in RotationSolver\\.Configuration\\."
+ },
+ {
+  "id": "save-refused-ends",
+  "archive": "A1233",
+  "kind": "present",
+  "situation": "save: .+ refused on attempt 1 of [0-9]+",
+  "match": "save: .+ written on attempt [2-9] of [0-9]+"
+ },
+ {
+  "id": "crucible-summons-end-with-starter",
+  "archive": "A1237",
+  "kind": "absent",
+  "situation": "targeting by danger: .+; its fall ends [0-9]+ summoned with it",
+  "match": "outlived the last enemy from the fight's start"
+ },
+ {
+  "id": "bst-scaleskin-only-magic",
+  "archive": "A1238",
+  "kind": "absent",
+  "situation": "Scaleskin: you are in danger",
+  "match": "Scaleskin: you are in danger$"
+ },
+ {
+  "id": "crucible-shop-search-complete",
+  "archive": "A1253",
+  "kind": "absent",
+  "situation": "crucible shop: [0-9]+ tokens, weighed against",
+  "match": "the search over purchases and sales ended after"
+ },
+ {
+  "id": "crucible-shop-no-paralysis-cover",
+  "archive": "A1255",
+  "kind": "absent",
+  "situation": "crucible shop: [0-9]+ tokens, weighed against",
+  "match": "Paralysis, which this board inflicts"
+ },
+ {
+  "id": "horn-stretch-no-long-stand",
+  "archive": "A1257",
+  "kind": "absent",
+  "situation": "horn stretch: with a horn ready",
+  "match": "the longest stand without a call (?:[5-9]|[0-9]{2,})[,.][0-9] s"
+ },
+ {
+  "id": "nightmare-holds-under-hits",
+  "archive": "A1258",
+  "kind": "absent",
+  "situation": "nightmare on .+: landed",
+  "match": "nightmare on .+: ended with"
+ },
+ {
+  "id": "second-capture-renews",
+  "archive": "A1259",
+  "kind": "absent",
+  "situation": "second Capture on .+: its mark",
+  "match": "second Capture on .+: its mark did not run anew"
+ },
+ {
+  "id": "familiar-area-share",
+  "archive": "A1260",
+  "kind": "present",
+  "situation": "familiar area .+ enemies",
+  "match": "share of the others counted now \\d{1,2}\\s?%"
+ },
+ {
+  "id": "final-sting-late",
+  "archive": "A1261",
+  "kind": "each",
+  "situation": "releases before the pack falls in",
+  "match": "falls in 1?\\d[.,]\\d s"
+ },
+ {
+  "id": "familiar-leaves-before-poison",
+  "archive": "A1263",
+  "kind": "absent",
+  "situation": "horn poison: ",
+  "match": "horn poison: .+ fell before it was gone"
+ },
+ {
+  "id": "gaze-marker-by-the-bar",
+  "archive": "A1264",
+  "kind": "absent",
+  "situation": "gaze: turned .+ by a marker to look",
+  "match": "gaze: hit (?:despite RSR's facing|again) by .+ by a marker to look"
+ },
+ {
+  "id": "gaze-not-by-name-alone",
+  "archive": "A1265",
+  "kind": "absent",
+  "situation": "gaze: ",
+  "match": "gaze: .+#(?:49189|15776|45637) "
+ },
+ {
+  "id": "gaze-not-mitigated",
+  "archive": "A1266",
+  "kind": "absent",
+  "situation": "area defence",
+  "match": "area defence -> .+ \\| flags DefenseArea \\| cast [^|]+#(?:41082|50102) by [^|]+\\| area hit"
+ },
+ {
+  "id": "holy-slow-hold-reasoned",
+  "archive": "A1267",
+  "kind": "present",
+  "situation": "White Mage, Holy and the slow:",
+  "match": "Holy and the slow: (?:held - pack slowed|released - )"
+ },
+ {
+  "id": "dynamic-no-astral-flow",
+  "archive": "A1268",
+  "kind": "absent",
+  "situation": "dynamic rotation: ",
+  "match": "dynamic rotation: (?:Lichtstrom|Astral Flow) instead of none"
+ },
+ {
+  "id": "shop-trade-finds-its-slot",
+  "archive": "A1273",
+  "kind": "absent",
+  "situation": "crucible shop: sold ",
+  "match": "crucible shop: row \\d+, a trade, finds no slot free"
+ },
+ {
+  "id": "party-reported-death-seen",
+  "archive": "A1276",
+  "kind": "present",
+  "situation": "reported damage: the longest wait",
+  "match": "reported death: \\d+ on \\w+ at \\d+ of \\d+ HP"
+ },
+ {
+  "id": "reported-death-ends",
+  "archive": "A1276",
+  "kind": "absent",
+  "situation": "reported death: ",
+  "match": "reported death: \\w+ (?:died|lived) after \\d{5,} ms"
+ },
+ {
+  "id": "absorbed-part-seen",
+  "archive": "A1281",
+  "kind": "present",
+  "situation": "(area cast .+ measured|tankbuster measured)",
+  "match": "[1-9]\\d*\\s?% (of max HP )?absorbed by a barrier"
+ },
+ {
+  "id": "stop-mode-held-near",
+  "archive": "A1283",
+  "kind": "each",
+  "situation": "held for BossMod's stop mode",
+  "match": "it lands in [0-9][.,][0-9] s"
+ },
+ {
+  "id": "stop-moment-clear",
+  "archive": "A1284",
+  "kind": "absent",
+  "situation": "stop moment passed",
+  "match": "stop moment of status #\\d+ hit you, .+ held for its last"
+ },
+ {
+  "id": "saved-gauge-line-form",
+  "archive": "A1304",
+  "kind": "each",
+  "situation": "saved gauge:",
+  "match": "saved gauge: goes without .+ - the boss falls in [0-9]+[.,][0-9] s, the window comes back in [0-9]+[.,][0-9] s$"
+ },
+ {
+  "id": "damage-hold-frees-last-weave",
+  "archive": "A1309",
+  "kind": "absent",
+  "situation": "BMR raidwide in \\d+[.,]\\d+ s.*holding:",
+  "match": "BMR raidwide in 0[.,]\\d+ s.*holding: .*(Machinist: Overheat|Reaper: |Dark Knight: burst window|Gunbreaker: No Mercy)[^,]*\\(area\\)"
+ },
+ {
+  "id": "enemy-debuff-kept-for-raidwide",
+  "archive": "A1319",
+  "kind": "absent",
+  "situation": "holding: .*kept for the announced raidwide",
+  "match": "BMR raidwide in ([0-9][.,]\\d+|none).*holding: .*kept for the announced raidwide"
+ },
+ {
+  "id": "pull-mitigation-waits",
+  "archive": "A1331",
+  "kind": "present",
+  "situation": "pull on you: at least [0-9]+ enemies",
+  "match": "holding: .*pull: mitigation waits for the measured fall"
+ },
+ {
+  "id": "sped-up-countdown-holds",
+  "archive": "A1352",
+  "kind": "absent",
+  "situation": "countdown sped up: status #\\d+ laid anew",
+  "match": "countdown not sped up"
+ },
+ {
+  "id": "sardine-interrupts-immune",
+  "archive": "A1353",
+  "kind": "absent",
+  "situation": "interrupt on an immune enemy: action \\d+",
+  "match": "did nothing to the cast of"
+ },
+ {
+  "id": "bmr-names-other-tank-gets-help",
+  "archive": "A1357",
+  "kind": "present",
+  "situation": "names every other tank",
+  "match": "used .+ #(7382|16464|7393|25758|16161|25861|7432|25873|16556|24303|24305|25867|7434)\\b"
+ },
+ {
+  "id": "unnamed-tankbuster-was-the-other-tanks",
+  "archive": "A1373",
+  "kind": "absent",
+  "situation": "unnamed tankbuster in [0-9.,]+ s taken for the other tank's",
+  "match": "unnamed tankbuster taken for the other tank's hit you"
+ },
+ {
+  "id": "two-part-area-rated-whole",
+  "archive": "A1383",
+  "kind": "present",
+  "situation": "area cast landed: .+ #(50158|37846|45353|29352) .*\\(([2-9]|[1-9][0-9]) party members reached",
+  "match": "follow-up of #(50158|37846|45353|29352):"
+ },
+ {
+  "id": "improvisation-ends-with-its-finish",
+  "archive": "A1394",
+  "kind": "present",
+  "situation": "ImprovisationPvE ended after",
+  "match": "ImprovisationPvE ended after [0-9.,]+ s \\| last action ImprovisedFinishPvE"
+ },
+ {
+  "id": "death-counter-gaze-pause-resumes",
+  "archive": "A1396",
+  "kind": "present",
+  "situation": "death counter move: .+ stands for a gaze, [0-9]+[,.][0-9]+ s left$",
+  "match": "death counter move: (.+ runs, [0-9]+[,.][0-9] s left - BossMod walks you|off for .+)"
+ },
+ {
+  "id": "small-cast-hold-not-refuted",
+  "archive": "A1397",
+  "kind": "absent",
+  "situation": "(area defence|predicted mitigation) held: BossModReborn's raidwide in ",
+  "match": "small-cast hold refuted: "
+ },
+ {
+  "id": "area-hits-together-noted",
+  "archive": "A1398",
+  "kind": "present",
+  "situation": "cast .+ #46466 .*cast .+ #46467 |cast .+ #46467 .*cast .+ #46466 ",
+  "match": "area hits together: .+ #4646[67] at "
+ },
+ {
+  "id": "area-series-measured-whole",
+  "archive": "A1401",
+  "kind": "present",
+  "situation": "area series .* #\\d+: hits [0-9.,]+ s after its first landing",
+  "match": "area series .* #\\d+: over, .* in all - one clean reading"
+ },
+ {
+  "id": "hot-against-dot-counts-announced-hit",
+  "archive": "A1407",
+  "kind": "each",
+  "situation": "heal over time against damage over time: .*announced hits",
+  "match": "heal over time against damage over time: .*announced hits \\d+"
+ },
+ {
+  "id": "no-leap-held-on-solid-floor",
+  "archive": "A1408",
+  "kind": "absent",
+  "situation": "movement check: ",
+  "match": "movement check: .* it lands where there is no floor"
+ },
+ {
+  "id": "stretched-area-defense-spares-large-hits",
+  "archive": "A1409",
+  "kind": "absent",
+  "situation": "holding: ",
+  "match": "rated ([4-9][0-9]|1[0-9][0-9])\\D{0,2}% .*holding: .*(Temperance or Liturgy|Macrocosmos or Collective Unconscious|party mitigation) still in effect \\(area\\)"
+ },
+ {
+  "id": "numbered-cone-reaches-player",
+  "archive": "A1411",
+  "kind": "present",
+  "situation": "#(42521|42107|42109|4994[678]|49998|49999|50000) ",
+  "match": "#(42521|42107|42109|4994[678]|49998|49999|50000) .*reaches you True"
+ },
+ {
+  "id": "facing-hold-on-throws",
+  "archive": "A1413",
+  "kind": "present",
+  "situation": "facing hold: .+ \\((4450|47(47|48|51|59|60)|4976|224[0-3]|33(14|15|22|51)|3400)\\) .+ left - holding",
+  "match": "facing hold: .+ \\((4450|47(47|48|51|59|60)|4976|224[0-3]|33(14|15|22|51)|3400)\\) ran out, facing moved [0-9]+"
+ },
+ {
+  "id": "dead-the-ray-misses-seen-by-the-game",
+  "archive": "A1414",
+  "kind": "each",
+  "situation": "line of sight: the game .+ for 125, ",
+  "match": "line of sight: the game (sees|does not see) .+ for 125, RSR's ray"
+ },
+ {
+  "id": "directional-parry-reading-holds",
+  "archive": "A1422",
+  "kind": "absent",
+  "situation": "parries the side you stand on",
+  "match": "Directional Parry let attacks through in full"
+ },
+ {
+  "id": "tank-area-fetches-loose-pack",
+  "archive": "A1423",
+  "kind": "present",
+  "situation": "tank area: hits an enemy with spikes to fetch",
+  "match": "tank area: .* came back to you"
+ },
+ {
+  "id": "tank-area-first-second-hit",
+  "archive": "A1426",
+  "kind": "present",
+  "situation": "enmity: area first",
+  "match": "enmity: area first .* has 1 hits of yours and attacks you"
+ },
+ {
+  "id": "dance-finish-spares-resting-pack",
+  "archive": "A1428",
+  "kind": "present",
+  "situation": "dance: held back",
+  "match": "dance: held back - the finish would reach .+, not fighting yet"
+ },
+ {
+  "id": "blackest-night-breaks-on-expected-stream",
+  "archive": "A1430",
+  "kind": "present",
+  "situation": "The Blackest Night on you .*of max HP expected in its",
+  "match": "The Blackest Night on you broke \\(Dark Arts\\); (?:[2-9]\\d|\\d{3})(?:[.,]\\d+)?\\D{0,2}% of max HP expected in its"
+ },
+ {
+  "id": "positional-move-stops-with-window",
+  "archive": "A1432",
+  "kind": "absent",
+  "situation": "positional move: .+ further after the window",
+  "match": "positional move: ([1-9]|[1-9][0-9]+)[.,][0-9] y further after the window, your own keys no"
+ },
+ {
+  "id": "limit-break-last-chance",
+  "archive": "A1445",
+  "kind": "present",
+  "situation": "limit break: .*\\(level",
+  "match": "limit break: .* - .*(?:no announced hit|announced hit|pull rule|no healer|about to die|dead to raise)"
+ },
+ {
+  "id": "accepted-not-taken-named",
+  "archive": "A1452",
+  "kind": "present",
+  "situation": "ready but unused over the fight",
+  "match": "accepted, not taken [0-9]+"
+ },
+ {
+  "id": "weave-window-not-an-items-lock",
+  "archive": "A1463",
+  "kind": "absent",
+  "situation": "action timing over the fight",
+  "match": "weave window 1[.,]\\d+ s"
+ },
+ {
+  "id": "area-count-by-potency",
+  "archive": "A1465",
+  "kind": "present",
+  "situation": "White Mage, Holy stretch",
+  "match": "area count of .+ at level \\d+: \\d+ \\(per GCD"
+ },
+ {
+  "id": "downtime-hold-weighed",
+  "archive": "A1466",
+  "kind": "each",
+  "situation": "downtime hold: ",
+  "match": "downtime hold: .+ \\(([0-9]+[.,][0-9] s of (?:buff on the target|own damage) against [0-9]+[.,][0-9] s now|the fall of the target is not known yet)\\) waits - pause in "
+ },
+ {
+  "id": "reach-hold-weighed",
+  "archive": "A1470",
+  "kind": "each",
+  "situation": "reach hold: ",
+  "match": "reach hold: .+ \\(([0-9]+[.,][0-9] s of own damage against [0-9]+[.,][0-9] s now|the fall of the target is not known yet)\\) waits - no enemy within [0-9]+ y, (alone|in a group)$"
+ },
+ {
+  "id": "late-buff-covers-one-more",
+  "archive": "A1475",
+  "kind": "each",
+  "situation": "late buff: .+ went at ",
+  "match": "late buff: .+ went at [0-9]+[.,][0-9]+ s of the GCD, landed after [0-9]+[.,][0-9]+ s - 1 GCD\\(s\\) more under it$"
+ },
+ {
+  "id": "area-display-module-list",
+  "archive": "A1479",
+  "kind": "present",
+  "situation": "area display: BossMod projects its module",
+  "match": "area display: .+ lists [0-9]+ actions"
+ },
+ {
+  "id": "area-display-half-cone-line-form",
+  "archive": "A1480",
+  "kind": "absent",
+  "situation": "area display: .+ kept out of Splatoon's projection",
+  "match": "area display: Splatoon's projection settings are not readable"
+ },
+ {
+  "id": "area-heal-in-place-of-single",
+  "archive": "A1481",
+  "kind": "each",
+  "situation": "area heal in place of a single one -> ",
+  "match": "area heal in place of a single one -> .+ #[0-9]+: [0-9]+ HP over the party against [0-9]+$"
+ },
+ {
+  "id": "heavenly-shield-answers",
+  "archive": "A1486",
+  "kind": "present",
+  "situation": "by Schwertritter at Schwertritter",
+  "match": "heavenly shield against #14430"
+ },
+ {
+  "id": "pvp-back-on-after-death",
+  "archive": "A1488",
+  "kind": "present",
+  "situation": "RSR off: you died in PvP",
+  "match": "RSR on again .+ back in the PvP match"
+ },
+ {
+  "id": "pvp-damage-taken-read",
+  "archive": "A1489",
+  "kind": "absent",
+  "situation": "PvP damage taken: \\d+ states",
+  "match": "PvP damage taken: 0 states"
+ },
+ {
+  "id": "pvp-guard-halved",
+  "archive": "A1490",
+  "kind": "present",
+  "situation": "PvP: Guard halved on the target",
+  "match": "PvP: Guard halved on the target of action (29716|41430), \\d+[.,]\\d s of it left"
+ },
+ {
+  "id": "moon-flute-planned",
+  "archive": "A1511",
+  "kind": "present",
+  "situation": "moon flute comes",
+  "match": "moon flute comes: window with \\d+ burst potency: \\+\\d+ after \\d+ lost"
+ },
+ {
+  "id": "stun-chain-held",
+  "archive": "A1511",
+  "kind": "present",
+  "situation": "stun chain: Sharpened Knife",
+  "match": "the stun held \\(\\d+\\)"
+ },
+ {
+  "id": "low-chance-counted",
+  "archive": "A1513",
+  "kind": "present",
+  "situation": "low-chance spell",
+  "match": "low-chance spell (landed|in vain): action \\d+ on"
+ },
+ {
+  "id": "healing-area-seen",
+  "archive": "A1521",
+  "kind": "each",
+  "situation": "area heal: status",
+  "match": "area heal: status [0-9]+ begins to tick, ([1-9][0-9]*[.,][0-9]|0[.,][1-9]) s left, [0-9]+ HP$"
+ },
+ {
+  "id": "burstwatch-no-gauge",
+  "archive": "A1523",
+  "kind": "absent",
+  "situation": "ready but unused over the fight",
+  "match": "(Analysieren|Gauge) [0-9]"
+ },
+ {
+  "id": "living-dead-not-a-cover",
+  "archive": "A1528",
+  "kind": "each",
+  "situation": "Living Dead stands, but ",
+  "match": "tankbuster #[0-9]+: Living Dead stands, but (no enemy in reach of his weaponskills|he cannot act|a downtime is announced before Walking Dead could end|no healer in reach who can act) - the plan keeps him above zero$"
+ },
+ {
+  "id": "shield-charge-keeps-one",
+  "archive": "A1529",
+  "kind": "each",
+  "situation": "Shield Charge on .+ enemies in its reach",
+  "match": "enemies in its reach, ([23] of [23] charges|1 of 1 charges|[0-3] of [0-3] charges, no way follows)$"
+ },
+ {
+  "id": "danger-over-fight-time",
+  "archive": "A1531",
+  "kind": "present",
+  "situation": "targeting by danger: ",
+  "match": "hit\\(s\\) in [0-9]+[.,][0-9] s, a GCD weighed by [0-9]+ hit\\(s\\) of "
+ },
+ {
+  "id": "bst-tp-second-combo",
+  "archive": "A1533",
+  "kind": "present",
+  "situation": "crucible",
+  "match": "bst tp: (Axe|Finisher|Trick) \\| .* chain 1"
+ },
+ {
+  "id": "bst-tp-familiar-closes",
+  "archive": "A1533",
+  "kind": "present",
+  "situation": "crucible",
+  "match": "bst tp: Trick \\| .* (Volant|Rampant|Durant|Eldritch)Heart, chain [0-9]"
+ },
+ {
+  "id": "crucible-cut-fight",
+  "archive": "A1535",
+  "kind": "present",
+  "situation": "crucible fight \\d+: cut short",
+  "match": "crucible fight \\d+: cut short, cost you at least \\d+ %"
+ },
+ {
+  "id": "deep-dungeon-stone-refused-kind",
+  "archive": "A1544",
+  "kind": "each",
+  "situation": "deep dungeon: (?!.*[(]slot ).* not taken by the game",
+  "match": "not taken by the game, still [1-3] of it"
+ },
+ {
+  "id": "barrier-share-read-after-its-fall",
+  "archive": "A1551",
+  "kind": "absent",
+  "situation": "% of max HP absorbed by a barrier",
+  "match": "tankbuster measured: .*, 0 % of max HP absorbed by a barrier, together (?:[1-9]|[1-9]\\d+) %"
+ },
+ {
+  "id": "bell-follow-up-not-chosen",
+  "archive": "A1207",
+  "kind": "absent",
+  "situation": "used .+ #25862$",
+  "match": "used .+ #28509, chosen as #25862$"
+ }
+]

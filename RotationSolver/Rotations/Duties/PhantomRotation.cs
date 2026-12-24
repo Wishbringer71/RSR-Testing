@@ -187,7 +187,7 @@ public partial class DutyRotation
 	{
 		setting.ActionCheck = () => MonkLevel >= 1;
 		// "Leap towards your target" (effect text): its path is checked, and it stays within the reach the player allows
-		// damaging gap closers as well as the rotation's own limit (concept 05, A519).
+		// damaging gap closers as well as the rotation's own limit (concept 03, A519).
 		setting.SpecialType = SpecialActionType.HostileMovingAttack;
 		setting.CanTarget = static t => CustomRotation.GapCloserAllowed(t, pressed: ActionID.PhantomKickPvE);
 		setting.CreateConfig = () => new ActionConfig()
@@ -464,7 +464,7 @@ public partial class DutyRotation
 	static partial void ModifySilverCannonPvE(ref ActionSetting setting)
 	{
 		setting.ActionCheck = () => CannoneerLevel >= 6;
-		setting.TargetStatusProvide = [StatusID.SilverSickness];
+		setting.TargetStatusProvide = [StatusID.SilverSickness, StatusID.Mesmerized];
 		setting.StatusFromSelf = false;
 		setting.IsFriendly = false;
 		setting.CreateConfig = () => new ActionConfig()
@@ -617,7 +617,7 @@ public partial class DutyRotation
 	static partial void ModifyOccultFeatherfootPvE(ref ActionSetting setting)
 	{
 		setting.TargetType = TargetType.Move;
-		// "Quickly dash 15 yalms forward" (effect text): a fixed dash, its landing point checked (concept 05, A519).
+		// "Quickly dash 15 yalms forward" (effect text): a fixed dash, its landing point checked (concept 03, A519).
 		setting.SpecialType = SpecialActionType.FixedDistanceMoveForward;
 		setting.BackstepDistance = 15;
 		setting.ActionCheck = () => RangerLevel >= 2;
@@ -1019,7 +1019,8 @@ public partial class DutyRotation
 	static partial void ModifyMesmerizePvE(ref ActionSetting setting)
 	{
 		setting.ActionCheck = () => DancerLevel >= 4;
-		setting.TargetStatusProvide = [StatusID.Enamored, StatusID.SilverSickness];
+		setting.TargetStatusProvide = [StatusID.Mesmerized, StatusID.SilverSickness];
+		setting.StatusFromSelf = false;
 		setting.IsFriendly = false;
 	}
 	#endregion
@@ -1125,6 +1126,7 @@ public partial class DutyRotation
 	{
 		setting.ActionCheck = () => WhiteMageLevel >= 1;
 		setting.IsFriendly = true;
+		setting.GCDSingleHeal = true;
 	}
 
 	static partial void ModifyOccultCureIiiPvE(ref ActionSetting setting)
@@ -1450,6 +1452,7 @@ public partial class DutyRotation
 	{
 		setting.ActionCheck = () => RedMageLevel >= 2;
 		setting.IsFriendly = true;
+		setting.GCDSingleHeal = true;
 		setting.CreateConfig = () => new ActionConfig()
 		{
 			AoeCount = 1,

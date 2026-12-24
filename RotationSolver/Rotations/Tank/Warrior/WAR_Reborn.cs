@@ -28,8 +28,9 @@ public sealed partial class WAR_Reborn : WarriorRotation
 	}
 
 	[RotationConfig(CombatType.PvE, Name = "Keep Bloodwhetting for yourself when you need it",
-		Tooltip = "In a fight: Nascent Flash is not given away while you need Bloodwhetting yourself, for a "
-			+ "coming tankbuster or when you are about to die.\nA healer about to die still gets it.")]
+		Tooltip = "In a fight: Nascent Flash is not given away while you need Bloodwhetting yourself: for a pull, a "
+			+ "coming tankbuster, or when you are about to die.\nA healer about to die still gets it, so does "
+			+ "anyone else dying in a pull or before an unmeasured tankbuster while you are not.")]
 	public bool HoldNascentFlashForOwnNeed { get; set; } = true;
 
 	[RotationConfig(CombatType.PvE, Name = "Use Nascent Flash on another party member a tankbuster is aimed at",
@@ -40,7 +41,8 @@ public sealed partial class WAR_Reborn : WarriorRotation
 	[RotationConfig(CombatType.PvE, Name = "Use Arm's Length on a pull for its Slow",
 		Tooltip = "In a fight: on a pack attacking you, bosses not counted, Arm's Length goes for its Slow, "
 			+ "delaying every attacker's swings and casts for fifteen seconds.\nNot when BossModReborn announces "
-			+ "a knockback it must be kept for.")]
+			+ "a knockback it must be kept for.\nIt waits while \"Hold mitigation in a pull until your health needs it\" "
+			+ "keeps it back.")]
 	public bool UseArmsLengthOnPull { get; set; } = true;
 
 	[RotationConfig(CombatType.PvE, Name = "Use Bloodwhetting/Raw intuition on single enemies",
@@ -133,11 +135,11 @@ public sealed partial class WAR_Reborn : WarriorRotation
 		if (!StatusHelper.PlayerWillStatusEndGCD(2, 0, true, StatusID.SurgingTempest)
 			|| !StormsEyePvE.EnoughLevel)
 		{
-			if ((InnerReleaseMoving || !IsMoving) && InnerReleasePvE.CanUse(out act))
+			if (IsBurst && (InnerReleaseMoving || !IsMoving) && InnerReleasePvE.CanUse(out act))
 			{
 				return true;
 			}
-			if ((InnerReleaseMoving || !IsMoving) && !InnerReleasePvE.Info.EnoughLevelAndQuest() && BerserkPvE.CanUse(out act))
+			if (IsBurst && (InnerReleaseMoving || !IsMoving) && !InnerReleasePvE.Info.EnoughLevelAndQuest() && BerserkPvE.CanUse(out act))
 			{
 				return true;
 			}
@@ -151,14 +153,19 @@ public sealed partial class WAR_Reborn : WarriorRotation
 			}
 		}
 
-		if (CombatElapsedLessGCD(4))
-		{
-			return false;
-		}
-
-		if (OrogenyPvE.CanUse(out act) && AreaWorthOver(OrogenyPvE, UpheavalPvE))
+		// The opener keeps its weaves free for the group's buffs. Orogeny in a pack does not wait for them once Surging Tempest
+		// stands: from the second GCD on, or from the pull before (concept 01, WAR, A1359).
+		var opener = CombatElapsedLessGCD(4);
+		if ((!opener || StatusHelper.PlayerHasStatus(true, StatusID.SurgingTempest))
+			&& OrogenyPvE.CanUse(out act) && AreaWorthOver(OrogenyPvE, UpheavalPvE))
 		{
 			return true;
+		}
+
+		if (opener)
+		{
+			act = null;
+			return false;
 		}
 
 		if (UpheavalPvE.CanUse(out act))
@@ -234,7 +241,7 @@ public sealed partial class WAR_Reborn : WarriorRotation
 			}
 		}
 
-		if (StatusHelper.PlayerHasStatus(true, StatusID.PrimalRendReady) && InCombat && UseBurstMedicine(out act))
+		if (StatusHelper.PlayerHasStatus(true, StatusID.PrimalRendReady, StatusID.InnerRelease, StatusID.Berserk) && InCombat && UseBurstMedicine(out act))
 		{
 			return true;
 		}
@@ -280,7 +287,7 @@ public sealed partial class WAR_Reborn : WarriorRotation
 	{
 		act = null;
 
-		if (StatusHelper.PlayerHasStatus(true, StatusID.Holmgang_409) && Player?.GetHealthRatio() < 0.3f)
+		if (HoldMitigationUnderHolmgang())
 		{
 			return false;
 		}
@@ -325,14 +332,13 @@ public sealed partial class WAR_Reborn : WarriorRotation
 			return true;
 		}
 
-		if (!HoldReprisalForRaidwide()
-			&& ShouldSustainMitigationDebuff(StatusHelper.ReprisalStatus)
+		if (ShouldSustainMitigationDebuff(StatusHelper.ReprisalStatus)
 			&& ReprisalPvE.CanUse(out act, skipAoeCheck: true, skipStatusProvideCheck: true))
 		{
 			return true;
 		}
 
-		if (!HoldReprisalForRaidwide() && ReprisalPvE.CanUse(out act, skipAoeCheck: true))
+		if (ReprisalPvE.CanUse(out act, skipAoeCheck: true))
 		{
 			return true;
 		}
@@ -386,7 +392,9 @@ public sealed partial class WAR_Reborn : WarriorRotation
 			// Each spender's area version only where it deals at least the single one on the enemies it reaches, by their
 			// tooltips (concept 02, "Ausgaben in der Fläche erst, wo sie mindestens so viel bringen"; A473): Decimate and
 			// Chaotic Cyclone from 4, Orogeny and Steel Cyclone from 3 at patch 7.5, each AoE count the lower bound.
-			if (ChaoticCyclonePvE.CanUse(out act) && AreaWorthOver(ChaoticCyclonePvE, InnerChaosPvE))
+			// Below Inner Chaos it stands against Fell Cleave, a common hit against its sure critical direct one: worth it from
+			// its own count of enemies, 2 by default (A1427).
+			if (ChaoticCyclonePvE.CanUse(out act) && (!InnerChaosPvE.EnoughLevel || AreaWorthOver(ChaoticCyclonePvE, InnerChaosPvE)))
 			{
 				return true;
 			}
@@ -515,9 +523,10 @@ public sealed partial class WAR_Reborn : WarriorRotation
 	private static bool IsBurstStatus => !StatusHelper.PlayerWillStatusEndGCD(0, 0, false, StatusID.InnerStrength);
 
 	// Shake It Off dispels Thrill of Battle, Damnation and Bloodwhetting for 2 % more barrier each (job
-	// guide; Vengeance below level 92, WrathCombo and The Balance). Thrill of Battle is not listed here: the
+	// guide; Vengeance below level 92, WrathCombo and The Balance; Raw Intuition below level 82 by the same
+	// upgrade chain, not stated anywhere - if the game leaves it alone, the single heal only comes later). Thrill of Battle is not listed here: the
 	// barrier is sized on the raised maximum HP, so dispelling it is a gain (The Balance).
-	private static readonly StatusID[] ShakeItOffStrips = [StatusID.Damnation, StatusID.Vengeance, StatusID.Bloodwhetting];
+	private static readonly StatusID[] ShakeItOffStrips = [StatusID.Damnation, StatusID.Vengeance, StatusID.Bloodwhetting, StatusID.RawIntuition];
 
 	// Picks a party member under the Nascent Flash threshold: by the lowest HP%, optionally healers only,
 	// or by the heal target order (concept 07). The conditions go in as this call's target filter, on top of
@@ -526,12 +535,8 @@ public sealed partial class WAR_Reborn : WarriorRotation
 	{
 		var healRatio = Math.Min(FlashHeal, NascentFlashPvE.Config.AutoHealRatio);
 
-		var held = false;
-		var warriorAboutToDie = false;
-		if (HoldNascentFlashForOwnNeed)
-		{
-			held = NeedsBloodwhettingHimself(out warriorAboutToDie);
-		}
+		// The same triage as every tank's help that costs him his own need (concept 09, "Die Triage").
+		var held = HoldNascentFlashForOwnNeed && NeedsBloodwhettingHimself();
 
 		// IsUnprotectedForHealing is CanBeHealed - true while NO invulnerability is up - with Living Dead not
 		// counted while its hold is off (A306): the candidate is unprotected. CanBeHealed read negated here, which let only the invulnerable through - Nascent Flash went to a tank under
@@ -539,9 +544,9 @@ public sealed partial class WAR_Reborn : WarriorRotation
 		return NascentFlashPvE.CanUse(out act, targetOverride: byDanger ? TargetType.Heal : TargetType.LowHPPercent,
 			targetFilter: t => t.GetForecastHealthRatio(true) < healRatio
 				&& t.IsUnprotectedForHealing()
-				&& !t.HasStatus(false, StatusHelper.HealingIneffectiveStatus)
+				&& !t.HealingDoesNothing()
 				&& (!healersOnly || t.IsJobCategory(JobRole.Healer))
-				&& (!held || WinsTriageOverWarrior(t, warriorAboutToDie)));
+				&& (!held || HelpWinsTriage(t)));
 	}
 	#endregion
 }

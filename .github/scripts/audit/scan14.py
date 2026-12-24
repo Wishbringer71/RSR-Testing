@@ -32,11 +32,13 @@ from collections import defaultdict
 import os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from resx_doc import normalize  # noqa: E402  (A982: the sheets' effect texts in one shape)
+import classfile  # noqa: E402  (the lists stand in partial parts such as StatusHelper.Tables.cs, A746)
 
 RESX = 'RotationSolver.SourceGenerators/Properties/Status.resx'
 HELPER = 'RotationSolver/Engine/Helpers/StatusHelper.cs'
 
-LIST = re.compile(r'public static StatusID\[\] (\w+)\s*\{\s*get;\s*\}\s*=\s*\[(.*?)\];', re.S)
+LIST = re.compile(r'(?:public|internal|private) static (?:readonly )?StatusID\[\] (\w+)\s*(?:\{\s*get;\s*\}\s*)?=\s*\[(.*?)\];',
+                  re.S)
 PREFIX_WORDS = 4
 
 
@@ -70,8 +72,8 @@ def opening(text):
 
 
 def find_lists(path):
-    """[(list name, {identifiers})] in file order."""
-    src = open(path, encoding='utf-8').read()
+    """[(list name, {identifiers})] in file order, over the class file and its partial parts."""
+    src = classfile.read(path)
     return [(name, set(re.findall(r'StatusID\.(\w+)', body))) for name, body in LIST.findall(src)]
 
 
@@ -86,6 +88,7 @@ def self_test():
 
     import os
     import tempfile
+    from pathlib import Path
     doc = '\n'.join([
         '/// &lt;see href="x/71"&gt;&lt;strong&gt;Rampart&lt;/strong&gt;&lt;/see&gt; ↑ (All Classes)',
         '/// &lt;para&gt;Damage taken is reduced.&lt;/para&gt;',
@@ -111,7 +114,16 @@ def self_test():
     missing = [s for s in by_name['rampart'] if s not in {'Rampart'}]
     assert missing == ['Rampart_1978'], missing
 
-    print('self-test ok: trait upgrades told from different effects, siblings found\n')
+    # The lists stand in partial parts: one that only the part carries must be found, an internal one too.
+    with tempfile.TemporaryDirectory() as folder:
+        (Path(folder) / 'Helper.cs').write_text('static partial class Helper { }', encoding='utf-8')
+        (Path(folder) / 'Helper.Tables.cs').write_text(
+            'public static StatusID[] Guard { get; } =\n [StatusID.Rampart];\n'
+            'internal static StatusID[] Inner { get; } = [StatusID.Rampart_1978];', encoding='utf-8')
+        found = dict(find_lists(Path(folder) / 'Helper.cs'))
+    assert found == {'Guard': {'Rampart'}, 'Inner': {'Rampart_1978'}}, found
+
+    print('self-test ok: trait upgrades told from different effects, siblings found, lists in partial parts read\n')
 
 
 def main():

@@ -3,12 +3,12 @@ namespace RotationSolver.Rotations.Melee.Monk;
 public sealed partial class MNK_Reborn
 {
 	/// <summary>
-	/// The next weaponskill of a Solar sequence under Perfect Balance: of the forms the sequence still lacks, the one whose
-	/// weaponskill deals the least potency, as its tooltip states it with its form's Fury (The Balance: "order the three
-	/// GCDs from weakest to strongest"). The strongest falls last, deeper into Riddle of Fire and Brotherhood. Concept 14,
-	/// "Monk: Perfect Balance und das Burstfenster" (A963). Leaping Opo's certain critical hit is left out; it hangs on
-	/// the player's stats. Without a stated potency a form keeps the place the former order gave it: raptor, coeurl,
-	/// opo-opo.
+	/// The next weaponskill of a Solar sequence under Perfect Balance: of the forms the sequence still lacks, the one
+	/// whose weaponskill deals the least potency, as its tooltip states it with its form's Fury (The Balance: "order
+	/// the three GCDs from weakest to strongest"). The strongest falls last, deeper into Riddle of Fire and
+	/// Brotherhood. Concept 01, "Perfect Balance und das Burstfenster" (A963). Leaping Opo's certain critical hit is
+	/// left out; it hangs on the player's stats. Without a stated potency a form keeps the place the former order gave
+	/// it: raptor, coeurl, opo-opo.
 	/// </summary>
 	private bool WeakestSolarStep(out IAction? act)
 	{

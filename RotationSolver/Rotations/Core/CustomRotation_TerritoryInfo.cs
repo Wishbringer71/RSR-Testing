@@ -326,7 +326,10 @@ public partial class CustomRotation
 		get
 		{
 			CountingOfCombatTimeUsing++;
-			return InCombat ? DataCenter.CombatTimeRaw + DataCenter.DefaultGCDRemain : 0;
+			// A fight joined at load counts from one full two-minute cycle: past every opener, and the count of even and
+			// odd minutes stays the one from the load (concept 03, "Ein Kampf, der vor dem Laden begann", A1451).
+			var before = DataCenter.CombatStartUnknown ? 120f : 0f;
+			return InCombat ? before + DataCenter.CombatTimeRaw + DataCenter.DefaultGCDRemain : 0;
 		}
 	}
 

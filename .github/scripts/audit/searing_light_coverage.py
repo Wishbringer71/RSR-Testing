@@ -33,6 +33,8 @@ Usage: python3 .github/scripts/audit/searing_light_coverage.py [--csv]
 """
 import sys
 
+import smn_phase_potency
+
 BUFF = 20.0
 RECAST = 120.0
 DEMI_STAND = 15.0
@@ -68,23 +70,20 @@ PHASE_KIND = {0: 'solar', 2: 'solar', 1: 'bahamut', 3: 'phoenix'}
 # between the two. Judging all three by the same window made a held Bahamut look contested.
 KIND_PERIOD = {'solar': 2 * DEMI_EVERY, 'bahamut': 4 * DEMI_EVERY, 'phoenix': 4 * DEMI_EVERY}
 
-# Potency per GCD of each phase, from smn_phase_potency.py (summon off the GCD, level 100, single
+# Potency per GCD of each phase, read from smn_phase_potency.py (the summon as a GCD, level 100, single
 # target). Seconds with a buff are a surrogate: the buff raises damage by 5%, so what it is worth
-# depends on how much damage the second carries. Solar is worth 2.46 times a primal second, which is
+# depends on how much damage the second carries. Solar is worth twice a primal second, which is
 # why "cover as many seconds as possible" and "put the buff where it pays" are different questions -
 # and the phase rule answers the second one.
-PHASE_POTENCY = {
-    0: 1217.0,   # Solar Bahamut
-    1: 950.0,    # Bahamut
-    2: 1217.0,   # Solar Bahamut again
-    3: 947.0,    # Phoenix
-}
+_DEMIS = {name: phase['potency'] / phase['gcds'] for name, phase in smn_phase_potency.demi_phases(True).items()}
+PHASE_POTENCY = {0: _DEMIS['Solar Bahamut'], 1: _DEMIS['Bahamut'], 2: _DEMIS['Solar Bahamut'], 3: _DEMIS['Phoenix']}
 # Between two demis all three primals run, one block each, in the rotation's summon order. The
 # default in SMN_Reborn is SummonOrderType.TopazEmeraldRuby: Titan, Garuda, Ifrit. An earlier version
 # of this model filled the whole 45 s gap with a single primal and rotated it once per cycle, in the
 # order Ifrit, Titan, Garuda - neither the structure nor the order of the rotation it claims to model.
 # Per-GCD potency from smn_phase_potency.py.
-PRIMAL_POTENCY = {'titan': 464.0, 'garuda': 407.0, 'ifrit': 632.0}
+PRIMAL_POTENCY = {name.lower(): smn_phase_potency.block_potency(block) / smn_phase_potency.block_gcds(block)
+                  for name, block in smn_phase_potency.PRIMAL_BLOCKS.items()}
 PRIMAL_ORDER = ('titan', 'garuda', 'ifrit')
 PRIMAL_BLOCK = (DEMI_EVERY - DEMI_STAND) / len(PRIMAL_ORDER)
 

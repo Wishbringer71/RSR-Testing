@@ -20,11 +20,11 @@ namespace RotationSolver.Engine.Helpers;
 
 public static partial class ObjectHelper
 {
-	// Concept 01, K12 (A572): the zu piece and its eggs (BNpcName rows; Daedalus 74659a6, in the field).
+	// Concept 21, K12 (A572): the zu piece and its eggs (BNpcName rows; Daedalus 74659a6, in the field).
 	private const uint ZuPieceNameId = 14572;
 
 	/// <summary>
-	/// Concept 01, K12 (A572): a zu egg while a zu piece lives and "Crucible of the Unbroken - Zu logic" is on - no target,
+	/// Concept 21, K12 (A572): a zu egg while a zu piece lives and "Crucible of the Unbroken - Zu logic" is on - no target,
 	/// and no area attack may catch it.
 	/// </summary>
 	internal static bool IsGuardedZuEgg(this IBattleChara battleChara)
@@ -49,53 +49,41 @@ public static partial class ObjectHelper
 	/// action that reached a party member.
 	/// </remarks>
 	/// <summary>
-	/// The living tank of the party who holds the aggro that weighs most (concept 01, SGE, "Kardia folgt der Aggro", A567;
-	/// concept 07: the tank holding the aggro has the heal priority): per tank the measured danger per second
-	/// of the enemies targeting him (<see cref="EnemyDanger.Rate"/>), before any is measured the sum of their maximum HP.
-	/// Null while no enemy targets a tank, and at a tie.
+	/// The living party member who holds the aggro that weighs most (concept 01, SGE, "Kardia folgt der Aggro", A567, A1362,
+	/// A1534; concept 07: whoever holds the aggro has the heal priority, among several the damage rate decides): per member
+	/// the maximum HP of the enemies targeting them - at 1,268 moments in 18 logs it named the member with 84 % of the most
+	/// damage of the next 10 s, the damage measured so far 80 % -, at equal HP the measured danger per second
+	/// (<see cref="EnemyDanger.Rate"/>). For a member who is no tank an enemy counts only while it casts nothing: a boss turns to
+	/// anyone for a targeted cast and back to the tank after it. Null while no enemy counts, and at a tie.
 	/// </summary>
-	internal static IBattleChara? TankHoldingAggro()
+	internal static IBattleChara? MemberHoldingAggro()
 	{
-		List<(IBattleChara Tank, double Rate, double Hp)> held = [];
-		var anyRate = false;
-		foreach (var tank in DataCenter.PartyMembers)
+		IBattleChara? best = null;
+		double bestHp = 0, bestRate = 0;
+		var tie = false;
+		foreach (var member in DataCenter.PartyMembers)
 		{
-			if (tank == null || tank.IsDead || !tank.IsJobCategory(JobRole.Tank))
+			if (member == null || member.IsDead)
 			{
 				continue;
 			}
 
+			var tank = member.IsJobCategory(JobRole.Tank);
 			double rate = 0, hp = 0;
 			foreach (var enemy in DataCenter.AllHostileTargets)
 			{
-				if (enemy != null && enemy.TargetObjectId == tank.GameObjectId)
+				if (enemy != null && enemy.TargetObjectId == member.GameObjectId && (tank || !enemy.IsCasting))
 				{
 					rate += EnemyDanger.Rate(enemy, out _, out _);
 					hp += enemy.MaxHp;
 				}
 			}
 
-			if (hp > 0)
+			if (hp > bestHp || (hp == bestHp && rate > bestRate))
 			{
-				held.Add((tank, rate, hp));
-				anyRate |= rate > 0;
+				(best, bestHp, bestRate, tie) = (member, hp, rate, false);
 			}
-		}
-
-		// Measured danger where there is any, else the enemies' maximum HP; a tie answers nobody.
-		IBattleChara? best = null;
-		var bestWeight = 0d;
-		var tie = false;
-		foreach (var (tank, rate, hp) in held)
-		{
-			var weight = anyRate ? rate : hp;
-			if (weight > bestWeight)
-			{
-				best = tank;
-				bestWeight = weight;
-				tie = false;
-			}
-			else if (weight == bestWeight && best != null)
+			else if (hp == bestHp && rate == bestRate && best != null)
 			{
 				tie = true;
 			}
@@ -115,7 +103,7 @@ public static partial class ObjectHelper
 
 	/// <summary>
 	/// The battle NPC kind of a boss's invisible helpers. FFXIVClientStructs names no kind 11; BossModReborn calls it
-	/// <c>Helper</c> (<c>ActorType.Helper = 0x20B</c>, battle NPC kind 11), and every unread hit on the player in his
+	/// <c>Helper</c> (<c>ActorType.Helper = 0x20B</c>, battle NPC kind 11), and every unread hit on the player in the
 	/// traces of 19.-22.10.2026 came from an untargetable figure of this kind (A334).
 	/// </summary>
 	private const BattleNpcSubKind HelperSubKind = (BattleNpcSubKind)11;

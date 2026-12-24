@@ -1,6 +1,6 @@
 # MNK — Abhängigkeitsmatrix
 
-Erzeugt von `.github/scripts/audit/generate_action_matrix.py` am 2026-12-06; nicht von Hand bearbeiten. Methode und Grenzen: `docs/rotation-flow/14-action-dependency-matrix.md`.
+Erzeugt von `.github/scripts/audit/generate_action_matrix.py` am 2026-12-24; nicht von Hand bearbeiten. Methode und Grenzen: `docs/rotation-flow/14-action-dependency-matrix.md`.
 
 - Basisrotation: `MonkRotation`
 - Rotation: `RotationSolver/Rotations/Melee/Monk/MNK_Reborn.cs`
@@ -178,9 +178,11 @@ keine im Wirktext
 Jeder Aufruf der Aktion trägt eine eigene Bedingung; hält sie an, verfällt das Fenster (Konzept 14, „Werden die Fenster genutzt"). Kandidaten, von Hand bewertet.
 
 - Fire's Reply: 2 Aufruf(e), mit Rückfall vor Ablauf
+- Four-point Fury: 2 Aufruf(e), **ohne Rückfall vor Ablauf**
 - Leaping Opo: 1 Aufruf(e), **ohne Rückfall vor Ablauf**
 - Pouncing Coeurl: 1 Aufruf(e), **ohne Rückfall vor Ablauf**
 - Rising Raptor: 1 Aufruf(e), **ohne Rückfall vor Ablauf**
+- Rockbreaker: 2 Aufruf(e), **ohne Rückfall vor Ablauf**
 - Wind's Reply: 2 Aufruf(e), mit Rückfall vor Ablauf
 
 ### Unvollständige Beschreibungen
@@ -189,7 +191,7 @@ Der Wirktext lässt Werte aus, die eine Eigenschaft oder die Stufe setzt (Potenz
 
 ## Nicht in der Matrix: Limit Breaks
 
-Ohne Eintrag in `ActionId.resx` und ohne Wirktext; RSR castet keine PvE-Limit-Breaks (Konzept 05). `BladedancePvE`, `BraverPvE`, `FinalHeavenPvE`
+Ohne Eintrag in `ActionId.resx` und ohne Wirktext; RSR wirkt den Limit Break der vollen Leiste nur ohne anderen Spieler in der Gruppe, über die Stufe, die das Spiel nennt, nicht über die Aktion je Job (Konzept 03, „Limit Break allein“). `BladedancePvE`, `BraverPvE`, `FinalHeavenPvE`
 
 ## Nicht direkt genutzt
 

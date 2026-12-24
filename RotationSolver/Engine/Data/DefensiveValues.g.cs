@@ -900,6 +900,8 @@ public static class DefensiveValues
 	/// Self on the one hit, the Enemy figures on the attacker (split by damage type). Lets a
 	/// measured hit be scaled back to what it would have done unmitigated, whoever's
 	/// mitigation it was. Barriers are not here: they absorb points rather than scale a hit.
+	/// A second status the action lays, a ground area's status on the members and a tank limit break
+	/// are here alone and not under <see cref="MitigatingStatusesByActionId"/> (A1393).
 	/// </summary>
 	public static readonly Dictionary<uint, DefensiveValue> MitigationByStatusId = new()
 	{
@@ -907,6 +909,10 @@ public static class DefensiveValues
 		[74] = new(0.3f, 0f, 0f, 0f), // Sentinel from SentinelPvE
 		[87] = new(0f, 0f, 0f, 0f) { MaxHp = 0.2f }, // ThrillOfBattle from ThrillOfBattlePvE
 		[89] = new(0.3f, 0f, 0f, 0f), // Vengeance from VengeancePvE
+		[194] = new(0.2f, 0f, 0f, 0f), // ShieldWall from the limit break
+		[195] = new(0.4f, 0f, 0f, 0f), // Stronghold from the limit break
+		[196] = new(0.8f, 0f, 0f, 0f), // LastBastion from the limit break
+		[299] = new(0.1f, 0f, 0f, 0f), // SacredSoil_299 from SacredSoilPvE
 		[317] = new(0f, 0f, 0f, 0f) { SelfMagical = 0.05f }, // FeyIllumination from FeyIlluminationPvE
 		[735] = new(0.1f, 0f, 0f, 0f), // RawIntuition from RawIntuitionPvE
 		[746] = new(0f, 0f, 0f, 0f) { SelfPhysical = 0.1f, SelfMagical = 0.2f }, // DarkMind from DarkMindPvE
@@ -915,7 +921,10 @@ public static class DefensiveValues
 		[830] = new(0.1f, 0f, 0f, 0f), // TheBole from TheBolePvE
 		[849] = new(0.1f, 0f, 0f, 0f), // CollectiveUnconscious_849 from CollectiveUnconsciousPvE
 		[860] = new(0f, 0.1f, 0.1f, 0f), // Dismantled from DismantlePvE
+		[863] = new(0.8f, 0f, 0f, 0f), // LandWaker from the limit break
+		[864] = new(0.8f, 0f, 0f, 0f), // DarkForce from the limit break
 		[1174] = new(0.1f, 0f, 0f, 0f), // Intervention from InterventionPvE
+		[1176] = new(0.15f, 0f, 0f, 0f), // ArmsUp from PassageOfArmsPvE
 		[1179] = new(0.2f, 0f, 0f, 0f), // RiddleOfEarth from RiddleOfEarthPvE
 		[1191] = new(0.2f, 0f, 0f, 0f), // Rampart_1191 from RampartPvE
 		[1193] = new(0f, 0.1f, 0.1f, 0f), // Reprisal_1193 from ReprisalPvE
@@ -929,6 +938,8 @@ public static class DefensiveValues
 		[1641] = new(0f, 0f, 0f, 0f) { MaxHp = 0.1f }, // SpiritOfTheRemembered from SpiritOfTheRememberedPvE
 		[1642] = new(0f, 0f, 0f, 0f) { SelfPhysical = 0.22f }, // ProtectL from ProtectLPvE
 		[1643] = new(0f, 0f, 0f, 0f) { SelfMagical = 0.22f }, // ShellL from ShellLPvE
+		[1647] = new(0f, 0f, 0f, 0f) { SelfPhysical = 0.5f }, // SolidShield from LostFontOfPowerPvE
+		[1648] = new(0f, 0f, 0f, 0f) { SelfMagical = 0.5f }, // SpellShield from LostFontOfMagicPvE
 		[1719] = new(0.4f, 0.4f, 0.4f, 0f), // MightyGuard from MightyGuardPvE
 		[1722] = new(0.9f, 0f, 0f, 0f), // Diamondback from DiamondbackPvE
 		[1739] = new(0f, 0f, 0f, 0f) { SelfMagical = 0.22f }, // WisdomOfTheElder from WisdomOfTheElderPvE
@@ -938,15 +949,18 @@ public static class DefensiveValues
 		[1839] = new(0f, 0f, 0f, 0f) { SelfPhysical = 0.05f, SelfMagical = 0.1f }, // HeartOfLight from HeartOfLightPvE
 		[1840] = new(0.15f, 0f, 0f, 0f), // HeartOfStone from HeartOfStonePvE
 		[1856] = new(0.15f, 0f, 0f, 0f), // Sheltron_1856 from SheltronPvE
+		[1858] = new(0.1f, 0f, 0f, 0f), // NascentGlint from NascentFlashPvE
 		[1872] = new(0.1f, 0f, 0f, 0f), // Temperance from TemperancePvE
 		[1873] = new(0.1f, 0f, 0f, 0f), // Temperance_1873 from TemperancePvE
 		[1894] = new(0f, 0f, 0f, 0f) { SelfPhysical = 0.05f, SelfMagical = 0.1f }, // DarkMissionary from DarkMissionaryPvE
+		[1931] = new(0.8f, 0f, 0f, 0f), // GunmetalSoul from the limit break
 		[1978] = new(0.2f, 0f, 0f, 0f), // Rampart_1978 from RampartPvE
 		[1988] = new(0f, 0.05f, 0.1f, 0f), // Addle_1988 from AddlePvE
 		[2000] = new(0f, 0f, 0f, 0f) { SelfPhysical = 0.05f, SelfMagical = 0.1f }, // HeartOfLight_2000 from HeartOfLightPvE
 		[2008] = new(0.2f, 0f, 0f, 0f), // RiddleOfEarth_2008 from RiddleOfEarthPvE
 		[2020] = new(0.1f, 0f, 0f, 0f), // Intervention_2020 from InterventionPvE
 		[2061] = new(0.1f, 0f, 0f, 0f), // NascentFlash_2061 from NascentFlashPvE
+		[2062] = new(0.1f, 0f, 0f, 0f), // NascentGlint_2062 from NascentFlashPvE
 		[2101] = new(0f, 0.1f, 0.1f, 0f), // Reprisal_2101 from ReprisalPvE
 		[2119] = new(0.05f, 0f, 0f, 0f), // Cactguard from CactguardPvE
 		[2120] = new(0f, 0f, 0f, 0f) { MaxHp = 0.2f }, // HpBoost_2120 from DevourPvE
@@ -958,6 +972,7 @@ public static class DefensiveValues
 		[2333] = new(0f, 0f, 0f, 0f) { SelfPhysical = 0.1f }, // LostProtect from LostProtectPvE
 		[2334] = new(0f, 0f, 0f, 0f) { SelfMagical = 0.1f }, // LostShell from LostShellPvE
 		[2345] = new(0.9f, 0f, 0f, 0f), // LostManawall from LostManawallPvE
+		[2352] = new(0.3f, 0f, 0f, 0f), // BannerOfUnyieldingDefense from BannerOfTirelessConvictionPvE
 		[2443] = new(0.3f, 0f, 0f, 0f), // LostAethershield from LostAethershieldPvE
 		[2484] = new(0f, 0.6f, 0.6f, 0f), // ClericStance_2484 from LostSeraphStrikePvE
 		[2496] = new(0.2f, 0f, 0f, 0f), // ChelonianGate from ChelonianGatePvE
@@ -968,12 +983,16 @@ public static class DefensiveValues
 		[2566] = new(0.05f, 0f, 0f, 0f), // LostBloodRage from LostBloodRagePvE
 		[2618] = new(0.1f, 0f, 0f, 0f), // Kerachole from KeracholePvE
 		[2619] = new(0.1f, 0f, 0f, 0f), // Taurochole from TaurocholePvE
+		[2638] = new(0.1f, 0f, 0f, 0f), // SacredSoil_2638 from SacredSoilPvE
 		[2639] = new(0.1f, 0f, 0f, 0f), // FixedSign from FixedSignPvE
 		[2640] = new(0.1f, 0f, 0f, 0f), // FixedSign_2640 from FixedSignPvE
 		[2674] = new(0.15f, 0f, 0f, 0f), // HolySheltron from HolySheltronPvE
+		[2675] = new(0.15f, 0f, 0f, 0f), // KnightsResolve from HolySheltronPvE
 		[2678] = new(0.1f, 0f, 0f, 0f), // Bloodwhetting from BloodwhettingPvE
+		[2679] = new(0.1f, 0f, 0f, 0f), // StemTheFlow from BloodwhettingPvE
 		[2682] = new(0.1f, 0f, 0f, 0f), // Oblation from OblationPvE
 		[2683] = new(0.15f, 0f, 0f, 0f), // HeartOfCorundum from HeartOfCorundumPvE
+		[2684] = new(0.15f, 0f, 0f, 0f), // ClarityOfCorundum from HeartOfCorundumPvE
 		[2707] = new(0f, 0f, 0f, 0f) { SelfMagical = 0.1f }, // MagickBarrier from MagickBarrierPvE
 		[2708] = new(0.15f, 0f, 0f, 0f), // Aquaveil from AquaveilPvE
 		[2710] = new(0f, 0f, 0f, 0f) { MaxHp = 0.1f }, // Protraction from ProtractionPvE
@@ -989,10 +1008,12 @@ public static class DefensiveValues
 		[3835] = new(0.4f, 0f, 0f, 0f), // ShadowedVigil from ShadowedVigilPvE
 		[3838] = new(0.4f, 0f, 0f, 0f) { MaxHp = 0.2f }, // GreatNebula from GreatNebulaPvE
 		[3853] = new(0.1f, 0f, 0f, 0f), // Tengentsu from TengentsuPvE
+		[3854] = new(0.1f, 0f, 0f, 0f), // TengentsusForesight from TengentsuPvE
 		[3890] = new(0.1f, 0f, 0f, 0f), // TheBole_3890 from TheBolePvE
 		[3896] = new(0.1f, 0f, 0f, 0f), // SunSign from SunSignPvE
 		[3985] = new(0.1f, 0f, 0f, 0f), // Temperance_3985 from TemperancePvE
 		[4168] = new(0.2f, 0f, 0f, 0f), // Rampart_4168 from RampartPvE
+		[4233] = new(0.1f, 0f, 0f, 0f), // EnduringFortitude from PrayPvE
 		[4246] = new(0f, 0f, 0f, 0f) { MaxHp = 0.2f }, // MightyMarch from MightyMarchPvE
 		[4249] = new(0.1f, 0f, 0f, 0f), // HerosRime from HerosRimePvE
 		[4264] = new(0f, 0.1f, 0.1f, 0f), // SilverSickness from MesmerizePvE
@@ -1000,7 +1021,7 @@ public static class DefensiveValues
 		[4621] = new(0f, 0f, 0f, 0f) { SelfPhysical = 0.25f }, // Beastskin from BeastskinPvE
 		[4622] = new(0f, 0.1f, 0.1f, 0f), // SeedsSown from SeedsowerPvE
 		[4792] = new(0.5f, 0f, 0f, 0f), // Defend from DefendPvE
-		[4801] = new(0f, 0.1f, 0.1f, 0f), // Enamored from MesmerizePvE
+		[4802] = new(0f, 0.1f, 0.1f, 0f), // Mesmerized from MesmerizePvE
 		[5321] = new(0.2f, 0f, 0f, 0f), // OccultMightyGuard from OccultMightyGuardPvE
 	};
 
@@ -1087,7 +1108,7 @@ public static class DefensiveValues
 		[44896] = [4621], // BeastskinPvE
 		[44899] = [4622], // SeedsowerPvE
 		[46595] = [4792], // DefendPvE
-		[46605] = [4264, 4801], // MesmerizePvE
+		[46605] = [4264, 4802], // MesmerizePvE
 		[49088] = [5321], // OccultMightyGuardPvE
 	};
 }

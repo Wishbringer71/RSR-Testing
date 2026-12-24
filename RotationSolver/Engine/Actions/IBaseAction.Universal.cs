@@ -22,6 +22,10 @@ public partial interface IBaseAction : IAction
 	// RotationCheck); every central check stays (concept 03, "Dynamische Rotation", D2, A930).
 	internal static bool IgnoreRotationChecks { get; set; }
 
+	// Set while a rotation asks for an area on the ground whose own option says it goes while the player moves: the general
+	// switch for that does not hold it (concept 07, "Bodenflächen dort, wo die Gruppe steht", A1564).
+	internal static bool PlacesWhileMoving { get; set; }
+
 	// Set by the defence dispatch while a defence path runs: whether the hit that opened it reaches the
 	// player. False rejects the actions that protect only him (concept 13, A233); null outside the paths.
 	internal static bool? SelfProtectionHitsMe { get; set; }
@@ -43,7 +47,7 @@ public partial interface IBaseAction : IAction
 	internal static bool AreaDefenceRunning { get; set; }
 
 	// Set while a heal path runs: the hold above spares it (a tank Superbolide left at 1 HP needs the heal
-	// in Heart of Corundum). Its own flag, because TargetOverride can outlive its path (TODO.md).
+	// in Heart of Corundum). Its own flag, because TargetOverride can outlive its path.
 	internal static bool HealPathRunning { get; set; }
 
 	// Set only while the Limit Break path of a party without other players runs (concept 03, "Limit Break allein", A628):
@@ -57,4 +61,13 @@ public partial interface IBaseAction : IAction
 	// Whether the path running now heals or defends: the heal paths, the area defence, the single defence.
 	internal static bool ProtectivePathRunning => HealPathRunning || AreaDefenceRunning
 		|| TargetOverride is TargetType.Heal or TargetType.BeAttacked;
+
+	/// <inheritdoc cref="BaseAction.TimeToKillAsked"/>
+	internal float TimeToKillAsked => this is BaseAction own ? own.TimeToKillAsked : Config.TimeToKill;
+
+	/// <inheritdoc cref="BaseAction.HeldForTheNextFight"/>
+	internal bool HeldForTheNextFight(IBattleChara? target) => this is BaseAction own && own.HeldForTheNextFight(target);
+
+	/// <inheritdoc cref="BaseAction.NoFightFollows"/>
+	internal bool NoFightFollows(IBattleChara? target) => this is BaseAction own && own.NoFightFollows(target);
 }

@@ -14,12 +14,26 @@ public partial class BaseAction : IBaseAction
 	private static bool _aheadWaitTraced;
 
 	/// <summary>
+	/// The action RSR's last press left in the game's queue, or 0; cleared by the circle check in ActionUpdater as soon as
+	/// the queue holds something else. A circle the player opens takes it out of the queue (concept 03, "Zielkreis von
+	/// Hand: RSR drückt nicht dazwischen", A1204).
+	/// </summary>
+	internal static uint OwnQueuedPress { get; set; }
+
+	/// <summary>
 	/// The press's bookkeeping, from the moment it leaves: the tankbuster plan counts its own press before the server
 	/// confirms it (concept 09, "Die Zustände je Wirken"); its round trip is measured on the request itself
 	/// (ActionManagerEx).
 	/// </summary>
-	private void RecordOwnPress(uint adjustId, ulong targetId)
+	private unsafe void RecordOwnPress(uint adjustId, ulong targetId)
 	{
+		var actionManager = ActionManager.Instance();
+		if (actionManager != null && actionManager->ActionQueued && actionManager->QueuedActionType == ActionType.Action
+			&& actionManager->QueuedActionId == adjustId)
+		{
+			OwnQueuedPress = adjustId;
+		}
+
 		TankbusterForecast.RecordOwnPress(adjustId, targetId);
 		SleepInterruptWatch.RecordPress(adjustId, Info.CastTime);
 		DeepDungeonCrowd.RecordPress(adjustId, targetId, Info.CastTime);

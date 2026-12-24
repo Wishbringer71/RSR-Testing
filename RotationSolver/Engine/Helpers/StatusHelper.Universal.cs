@@ -97,6 +97,18 @@ public static partial class StatusHelper
 	}
 
 	/// <summary>
+	/// Whether the list of invulnerable statuses holds this one as invulnerability. Concept 03, "Stacheln sind keine
+	/// Unverwundbarkeit": spikes in the built-in list (Needles Out, Paralyzing and Blaze Spikes) leave the bearer open to
+	/// damage, and the spikes rule with its setting decides whether it is attacked; a status the player added counts as
+	/// added.
+	/// </summary>
+	internal static bool IsListedInvincible(uint statusId)
+	{
+		return OtherConfiguration.InvincibleStatus?.Contains(statusId) == true
+			&& (CounteredAttacks(statusId) == AttackKinds.None || Array.IndexOf(StatusLists.InvincibleStatus, statusId) < 0);
+	}
+
+	/// <summary>
 	/// Whether the next damage kills the bearer of this status, by its own text in the English status sheet: "Turned into
 	/// stone. Taking damage results in instant death." (Stone Curse 437, 1417, 4537, 5058; xivapi, 05.11.2026). Concept 03,
 	/// "Tötungsregeln" (A588). A sheet that cannot be read answers no.
@@ -118,18 +130,66 @@ public static partial class StatusHelper
 		});
 	}
 
+	/// <summary>
+	/// Which attacks on its bearer this status nullifies, by its own text in the English status sheet: "Impervious to most
+	/// physical attacks" (Blink 4849) physical ones, "Impervious to most attacks" (Excellence 3301, 5463) every one. A hit
+	/// it nullified arrives as damage of 0 (concept 21, "Wirkungen außerhalb der Skala", "Aufgehobene Treffer", A1221).
+	/// A1223: "Reflecting magic back on its caster" (Reflect 2337) magic ones - whether it does is measured, not assumed
+	/// (concept 21, "Reflexion nach gemessener Rate").
+	/// None for any other status, and when the sheet cannot be read.
+	/// </summary>
+	internal static AttackKinds NullifiedAttacks(uint statusId)
+	{
+		return _nullifiedAttacks.GetOrAdd(statusId, static key =>
+		{
+			try
+			{
+				var sheet = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Status>(Dalamud.Game.ClientLanguage.English);
+				if (sheet == null || !sheet.TryGetRow(key, out var row))
+				{
+					return AttackKinds.None;
+				}
+
+				var text = row.Description.ExtractText();
+				return text.Contains("Impervious to most physical attacks", StringComparison.Ordinal) ? AttackKinds.Physical
+					: text.Contains("Impervious to most attacks", StringComparison.Ordinal) ? AttackKinds.Any
+					: text.Contains("Reflecting magic", StringComparison.Ordinal) ? AttackKinds.Magic
+					: AttackKinds.None;
+			}
+			catch (Exception)
+			{
+				return AttackKinds.None;
+			}
+		});
+	}
+
+	/// <summary>A1221: whether this status nullifies a physical hit on its bearer.</summary>
+	internal static bool NullifiesPhysicalHit(uint statusId) => (NullifiedAttacks(statusId) & AttackKinds.Physical) != 0;
+
+	/// <summary>A1223: whether this status turns a magic hit away from its bearer - Reflect, and every status nullifying any hit.</summary>
+	internal static bool NullifiesMagicHit(uint statusId) => (NullifiedAttacks(statusId) & AttackKinds.Magic) != 0;
+
+	/// <summary>A1223: whether this status turns magic away and nothing else - Reflect, whose rate is measured.</summary>
+	internal static bool ReflectsMagic(uint statusId) => NullifiedAttacks(statusId) == AttackKinds.Magic;
+
+	/// <summary>A1221: whether this status nullifies any hit on its bearer, magic and other kinds included.</summary>
+	internal static bool NullifiesEveryHit(uint statusId) => NullifiedAttacks(statusId) == AttackKinds.Any;
+
 	// Status lists this part reads; they read no other static at start, so no order binds them to another file (concept 24).
 	private static readonly System.Collections.Concurrent.ConcurrentDictionary<uint, AttackKinds> _counteredAttacks = new();
+
+	private static readonly System.Collections.Concurrent.ConcurrentDictionary<uint, AttackKinds> _nullifiedAttacks = new();
 
 	private static readonly System.Collections.Concurrent.ConcurrentDictionary<uint, bool> _diesToAnyHit = new();
 
 	// Concept 03, "Gegner mit Stacheln" (A571, A588), the English status texts (xivapi, 05.11.2026): spikes "dealing fire
-	// damage to attackers", "dealing ice damage to and slowing down attackers"; counters "Countering any physical attacks",
+	// damage to attackers", "dealing ice damage to and slowing down attackers", "deal ice damage to the attacking opponent"
+	// (Ice Spikes 1307, 1720, on physical damage only); counters "Countering any physical attacks",
 	// "Damage taken is reduced while countering attacks", "Delivering counter damage every time an attack is suffered";
 	// reflections "All physical attacks are reflected back at the dealer", "Reflecting magic back on its caster",
 	// "Magic attacks are being absorbed and reflected". "Certain death when counter reaches zero" (Doom) is none of them.
 	private static readonly System.Text.RegularExpressions.Regex HitsAttackers = new(
-		@"damage to (?:and [^.]*?)?attackers|\bcountering\b|\bcounter damage\b|damage back to its source",
+		@"damage to (?:and [^.]*?)?attackers|damage to the attacking opponent|\bcountering\b|\bcounter damage\b|damage back to its source",
 		System.Text.RegularExpressions.RegexOptions.IgnoreCase | System.Text.RegularExpressions.RegexOptions.CultureInvariant);
 
 	private static readonly System.Text.RegularExpressions.Regex Reflects = new(@"\breflect",
@@ -202,4 +262,29 @@ public static partial class StatusHelper
 		StatusID.StunResistance,
 		StatusID.StunResistance_1349
 	];
+
+	// The names under which the learned weaknesses are stored, kept so that no lookup builds a string.
+	private static readonly Dictionary<StatusID, string> _weaknessNames = [];
+
+	/// <summary>
+	/// Whether Occult Libra once showed <paramref name="status"/> on this kind of enemy (concept 03, "Gelernte
+	/// Elementarschwächen", A1293). The hand-kept tables answer first; this one covers the enemies they leave out.
+	/// </summary>
+	private static bool HasLearnedOccultWeakness(uint nameId, StatusID status)
+	{
+		var records = DataCenter.IsInNorthHorn ? OtherConfiguration.NorthHornWeaknessRecords
+			: DataCenter.IsInSouthHorn ? OtherConfiguration.SouthHornWeaknessRecords : null;
+		if (records == null || nameId == 0 || !records.TryGetValue(nameId, out var known))
+		{
+			return false;
+		}
+
+		if (!_weaknessNames.TryGetValue(status, out var name))
+		{
+			name = status.ToString();
+			_weaknessNames[status] = name;
+		}
+
+		return known.Contains(name);
+	}
 }

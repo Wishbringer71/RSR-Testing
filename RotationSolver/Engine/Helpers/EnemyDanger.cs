@@ -17,11 +17,15 @@ namespace RotationSolver.Engine.Helpers;
 ///
 /// <para>The rate is recorded on the game thread by the effect handler and read there by the target selection.</para>
 /// </remarks>
-internal static class EnemyDanger
+internal static partial class EnemyDanger
 {
 	private sealed class Record
 	{
+		// Its first hit or heal; the stream it deals counts from here.
 		public DateTime First;
+
+		// Since when it fights: in combat among the hostile targets, at the latest from its first hit (A1531).
+		public DateTime Engaged;
 		public double Damage;
 		public int Hits;
 		public double Healed;
@@ -42,17 +46,19 @@ internal static class EnemyDanger
 	// their rates, how many, and their hits.
 	private static readonly Dictionary<uint, (double Rate, int Enemies, int Hits)> _byKind = [];
 	private static uint _byKindIn;
+	private static uint _recordsIn;
 
-	private static Record NewRecord(ulong source)
+	private static Record NewRecord(ulong source, IBattleChara? known = null)
 	{
 		var now = DateTime.Now;
 		return new Record
 		{
 			First = now,
+			Engaged = now,
 			Last = now,
 			Source = source,
 			Area = DataCenter.TerritoryID,
-			NameId = Svc.Objects.SearchById(source) is IBattleChara chara ? chara.NameId : 0u,
+			NameId = (known ?? Svc.Objects.SearchById(source) as IBattleChara)?.NameId ?? 0u,
 		};
 	}
 
@@ -70,27 +76,82 @@ internal static class EnemyDanger
 			_bySource[source] = record;
 		}
 
+		StartStream(record);
 		record.Damage += amount;
 		record.Hits++;
 		record.Last = DateTime.Now;
 	}
 
+	/// <summary>
+	/// What a barrier took of a hit already recorded, or the whole of one it swallowed (<paramref name="swallowed"/>), which
+	/// the game reported as zero (concept 13, "Der geschluckte Teil eines Treffers", A1281).
+	/// </summary>
+	internal static void AddAbsorbed(ulong source, uint amount, bool swallowed)
+	{
+		if (swallowed || !_bySource.TryGetValue(source, out var record))
+		{
+			RecordHit(source, amount);
+		}
+		else if (DataCenter.InCombat)
+		{
+			record.Damage += amount;
+		}
+	}
+
 	/// <summary>A674: the hostile targets of this update - each one with a record stands in the list now.</summary>
 	internal static void Seen(List<IBattleChara> hostiles)
 	{
-		if (_bySource.Count == 0)
+		FollowSummons(hostiles);
+		var fighting = DataCenter.InCombat;
+
+		// The records belong to one area: what an enemy of the same name deals in content of another level tells nothing here.
+		if (_recordsIn != DataCenter.TerritoryID)
+		{
+			Clear();
+			_recordsIn = DataCenter.TerritoryID;
+		}
+
+		if (!fighting && _bySource.Count == 0)
 		{
 			return;
 		}
 
 		var now = DateTime.Now;
+		var stillFighting = fighting;
 		foreach (var hostile in hostiles)
 		{
-			if (hostile != null && _bySource.TryGetValue(hostile.GameObjectId, out var record))
+			if (hostile == null)
 			{
-				record.Listed = true;
-				record.Last = now;
+				continue;
 			}
+
+			stillFighting |= hostile.InCombat();
+			if (!_bySource.TryGetValue(hostile.GameObjectId, out var record))
+			{
+				if (!fighting || !hostile.InCombat())
+				{
+					continue;
+				}
+
+				record = NewRecord(hostile.GameObjectId, hostile);
+				_bySource[hostile.GameObjectId] = record;
+			}
+			else if (!fighting && !hostile.InCombat())
+			{
+				// It lives and no one fights: what it dealt before says nothing about the time it stands here.
+				Keep(record);
+				_ = _bySource.Remove(hostile.GameObjectId);
+				continue;
+			}
+
+			record.Listed = true;
+			record.Last = now;
+		}
+
+		// The fight is over: the fallen ones' records go to their kinds.
+		if (!stillFighting)
+		{
+			Clear();
 		}
 	}
 
@@ -112,6 +173,7 @@ internal static class EnemyDanger
 			_bySource[source] = record;
 		}
 
+		StartStream(record);
 		record.Healed += amount;
 		var ttk = healed.GetCorrectedTTK();
 		if (!float.IsNaN(ttk) && ttk > 0f)
@@ -137,22 +199,29 @@ internal static class EnemyDanger
 	{
 		foreach (var (_, record) in _bySource)
 		{
-			if (record.Hits > 0 && record.NameId != 0u && record.Listed)
-			{
-				// The kinds hold for one area: the same name in content of another level deals other damage.
-				if (record.Area != _byKindIn)
-				{
-					_byKind.Clear();
-					_byKindIn = record.Area;
-				}
-
-				var (rate, enemies, hits) = _byKind.TryGetValue(record.NameId, out var known) ? known : default;
-				_byKind[record.NameId] = (rate + ((record.Damage + record.HealGain) / Elapsed(record)), enemies + 1, hits + record.Hits);
-			}
+			Keep(record);
 		}
 
 		_bySource.Clear();
 		_lead = 0;
+	}
+
+	private static void Keep(Record record)
+	{
+		if (record.Hits == 0 || record.NameId == 0u || !record.Listed)
+		{
+			return;
+		}
+
+		// The kinds hold for one area: the same name in content of another level deals other damage.
+		if (record.Area != _byKindIn)
+		{
+			_byKind.Clear();
+			_byKindIn = record.Area;
+		}
+
+		var (rate, enemies, hits) = _byKind.TryGetValue(record.NameId, out var known) ? known : default;
+		_byKind[record.NameId] = (rate + RateSinceEngaged(record), enemies + 1, hits + record.Hits);
 	}
 
 	// A674: the danger per second of enemies of this kind measured in this area - its other enemies in this fight and
@@ -173,7 +242,7 @@ internal static class EnemyDanger
 		{
 			if (source != enemy.GameObjectId && record.NameId == enemy.NameId && record.Hits > 0 && record.Listed)
 			{
-				sum += (record.Damage + record.HealGain) / Elapsed(record);
+				sum += RateSinceEngaged(record);
 				enemies++;
 				hits += record.Hits;
 			}
@@ -195,18 +264,50 @@ internal static class EnemyDanger
 	/// </summary>
 	internal static float Rate(IBattleChara enemy, out int hits, out bool announced)
 	{
-		hits = 0;
-		var rate = 0f;
-		if (_bySource.TryGetValue(enemy.GameObjectId, out var record))
-		{
-			hits = record.Hits;
-			var seconds = Elapsed(record);
-			rate = (float)((record.Damage + record.HealGain) / seconds);
-		}
-
+		var rate = MeasuredRate(enemy, out hits);
 		var cast = AnnouncedRate(enemy);
 		announced = cast > 0f;
 		return rate + cast;
+	}
+
+	// The part of it that has landed: the enemy's own hits and the heal gain, since the first of them.
+	private static float MeasuredRate(IBattleChara enemy, out int hits)
+	{
+		hits = 0;
+		if (!_bySource.TryGetValue(enemy.GameObjectId, out var record))
+		{
+			return 0f;
+		}
+
+		hits = record.Hits;
+		return (float)((record.Damage + record.HealGain) / Elapsed(record));
+	}
+
+	// The HP all enemies lose per second together, from the course of each (GetTTK), 0 before any lost some. An area attack
+	// counts on everyone it hits, so this is rather above what one enemy would lose with every hit on it.
+	private static readonly FrameCached<float> _enemyLoss = new(SumEnemyLoss);
+
+	private static float SumEnemyLoss()
+	{
+		var sum = 0f;
+		foreach (var hostile in DataCenter.AllHostileTargets)
+		{
+			var falls = hostile.GetTTK();
+			if (falls > 0f && float.IsFinite(falls))
+			{
+				sum += hostile.CurrentHp / falls;
+			}
+		}
+
+		return sum;
+	}
+
+	// Whether the enemy can fall before the cast it runs ends, with every hit on it: only then does striking it prevent the
+	// hit it announces (A1391). Yes while no enemy has lost HP measurably.
+	private static bool CanFallBeforeCastEnds(IBattleChara enemy)
+	{
+		var loss = _enemyLoss.Value;
+		return loss <= 0f || enemy.CurrentHp <= loss * (enemy.TotalCastTime - enemy.CurrentCastTime);
 	}
 
 	// Damage per second from the enemy's own hits alone, for the gain of a heal on it.
@@ -215,12 +316,26 @@ internal static class EnemyDanger
 		return _bySource.TryGetValue(enemy, out var record) ? (float)(record.Damage / Elapsed(record)) : 0f;
 	}
 
-	// From the first hit to now, at least a GCD: one hit right now is no rate of its own. A674: an enemy that stood in the
-	// hostile list and is gone from it has fallen (or left), and its time ends where it was last seen or hit.
+	// From the first hit to now, at least a GCD: one hit right now is no rate of its own.
 	private static double Elapsed(Record record)
 	{
-		var end = record.Listed && !DataCenter.AllHostileTargetIds.Contains(record.Source) ? record.Last : DateTime.Now;
-		return Math.Max((end - record.First).TotalSeconds, DataCenter.DefaultGCDTotal);
+		return Math.Max((End(record) - record.First).TotalSeconds, DataCenter.DefaultGCDTotal);
+	}
+
+	// A674: an enemy that stood in the hostile list and is gone from it has fallen (or left), and its time ends where it was
+	// last seen or hit.
+	private static DateTime End(Record record)
+	{
+		return record.Listed && !DataCenter.AllHostileTargetIds.Contains(record.Source) ? record.Last : DateTime.Now;
+	}
+
+	// The first hit or heal of an enemy that already fought without one.
+	private static void StartStream(Record record)
+	{
+		if (record.Hits == 0 && record.Healed <= 0d)
+		{
+			record.First = DateTime.Now;
+		}
 	}
 
 	// A hit the enemy announces by its cast now: at the player, or reaching him, with the share the learned tables give
@@ -274,23 +389,9 @@ internal static class EnemyDanger
 			return known.Priority;
 		}
 
-		var rate = Rate(enemy, out var hits, out var announced);
-		uncertainty = announced || hits == 0 ? 0f : 1f / MathF.Sqrt(hits);
-
-		// A674: an enemy that has not hit yet counts first with the danger its kind showed in this session.
-		if (rate <= 0f && KindRate(enemy, out var kind, out var kindHits))
-		{
-			rate = kind;
-			uncertainty = 1f / MathF.Sqrt(kindHits);
-		}
-
-		// A582: an enemy that has not hit yet, while others have, counts with the danger estimated from theirs - not 0, which
-		// lost to every measured enemy however small its rate.
-		if (rate <= 0f && Estimate(enemy, out var estimate, out var basis))
-		{
-			rate = estimate;
-			uncertainty = 1f / MathF.Sqrt(basis);
-		}
+		// K3 of the Crucible (A1237): the last starter's fall ends its summons' danger too.
+		var rate = OwnDanger(enemy, out uncertainty);
+		AddSummons(enemy, ref rate, ref uncertainty);
 
 		// K3 of the Crucible (concept 21, A549): its fall comes sooner by the weakness bonus on the share of damage hitting it.
 		var fallsIn = Math.Max(1u, enemy.CurrentHp) / CrucibleBoard.FallSpeedup(enemy.NameId);
@@ -300,43 +401,6 @@ internal static class EnemyDanger
 	}
 
 	private static readonly FrameCached<Dictionary<ulong, (float Priority, float Uncertainty)>> _priorities = new(() => []);
-
-	/// <summary>
-	/// A582 (concept 03, "Ungemessene Gegner"): the danger per second of an enemy without a measured hit, from the enemies of
-	/// the fight that have one - their mean, each scaled in the Crucible by the sheet's rating of this enemy over its own
-	/// where the sheet rates both. <paramref name="basis"/> is the number of measured hits it stands on. False when no
-	/// enemy has hit yet.
-	/// </summary>
-	private static bool Estimate(IBattleChara enemy, out float estimate, out int basis)
-	{
-		estimate = 0f;
-		basis = 0;
-		var sum = 0f;
-		var count = 0;
-		var own = CrucibleBoard.SheetDanger(enemy.NameId);
-		foreach (var other in DataCenter.AllHostileTargets)
-		{
-			if (other.GameObjectId == enemy.GameObjectId || !_bySource.TryGetValue(other.GameObjectId, out var record)
-				|| record.Hits == 0)
-			{
-				continue;
-			}
-
-			var rate = (float)((record.Damage + record.HealGain) / Elapsed(record));
-			var theirs = CrucibleBoard.SheetDanger(other.NameId);
-			sum += own > 0f && theirs > 0f ? rate * own / theirs : rate;
-			count++;
-			basis += record.Hits;
-		}
-
-		if (count == 0 || sum <= 0f)
-		{
-			return false;
-		}
-
-		estimate = sum / count;
-		return true;
-	}
 
 	/// <summary>
 	/// The order of the target selection: the larger priority first, the fewer HP first while neither has one. The enemy
@@ -393,11 +457,14 @@ internal static class EnemyDanger
 
 		_lead = lead.GameObjectId;
 		_leadTraced = DateTime.Now;
-		var rate = Rate(lead, out var hits, out var announced);
-		var basis = 0;
-		var estimated = rate <= 0f && Estimate(lead, out rate, out basis);
+		var rate = OwnDanger(lead, out _);
+		var expected = Expected(lead, out _, out var basis, out var ofKind);
+		_ = _bySource.TryGetValue(lead.GameObjectId, out var record);
+		var fought = record == null ? 0d : (End(record) - record.Engaged).TotalSeconds;
 		DefenseTrace.Line($"targeting by danger: {lead.Name.TextValue} first, {rate:F1} HP per second over {lead.CurrentHp} HP"
-			+ $" ({hits} hit(s) measured{(announced ? ", an announced hit counted" : string.Empty)}"
-			+ $"{(estimated ? $", estimated from the other enemies' {basis} hit(s)" : string.Empty)})");
+			+ $" ({record?.Hits ?? 0} hit(s) in {fought:F1} s"
+			+ $"{(CanFallBeforeCastEnds(lead) && AnnouncedRate(lead) > 0f ? ", an announced hit counted" : string.Empty)}"
+			+ $"{(expected ? $", a GCD weighed by {basis} hit(s) of {(ofKind ? "its kind" : "the other enemies")}" : string.Empty)}"
+			+ $"{SummonsNote(lead)}{ReviveNote(lead)})");
 	}
 }

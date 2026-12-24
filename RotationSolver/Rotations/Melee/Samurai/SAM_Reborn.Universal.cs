@@ -44,7 +44,7 @@ public sealed partial class SAM_Reborn : SamuraiRotation
 
 		// A tankbuster cast at us is the one hit Third Eye / Tengentsu exist for. Zanshin's weave yields as above, here
 		// when the samurai or a tank is in danger.
-		if (!HoldSingleDefense(HasZanshinReady, ZanshinHoldRule))
+		if (!HoldSingleDefenseForDamage(HasZanshinReady, ZanshinHoldRule))
 		{
 			if (FeintPvE.CanUse(out act))
 			{
@@ -82,4 +82,16 @@ public sealed partial class SAM_Reborn : SamuraiRotation
 			return NumberOfHostilesInRangeOf(combo.Info.EffectRange) >= combo.Config.AoeCount;
 		}
 	}
+
+	/// <summary>
+	/// Whether Higanbana may go on the enemy you attack at all. Where it may not - several enemies, or one that falls before
+	/// the damage over time pays - neither Meikyo Shisui nor Ogi Namikiri waits for it (concept 01, "Meikyo Shisui und
+	/// Higanbana", A1292). A boss falls too: only in high-end duties, where a change of phase cuts the estimate short, does
+	/// it take a boss about to die (A1483).
+	/// </summary>
+	private bool HiganbanaComes => HiganbanaPvE.IsEnabled && HiganbanaPvE.EnoughLevel
+		&& (!HiganbanaTargets || NumberOfAllHostilesInRange < 2)
+		&& (IsInHighEndDuty
+			? !(AttackTarget?.IsDying() ?? false)
+			: !HiganbanaPvE.HeldForTheNextFight(AttackTarget) && !(AttackTarget?.GetTTK() < HiganbanaPvE.Config.TimeToKill));
 }

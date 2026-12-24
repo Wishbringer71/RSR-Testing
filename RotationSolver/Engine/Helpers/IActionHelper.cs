@@ -6,22 +6,25 @@
 public static class IActionHelper
 {
 	/// <summary>
-	/// Whether the last action moved the player to a target or forward, read from that action's movement type
-	/// (<see cref="ActionTargetInfo.IsForwardMovingSpecialType"/>). A hand-kept list stood here: it still named Rough
-	/// Divide, which Trajectory replaced in 7.0, and none of the dashes added since (A498).
+	/// Whether the last action carried the player onto its target within the last GCD, read from that action's movement type.
+	/// The client shows the own figure there about 0.7 s after the press, the next press comes from 0.6 s on: until then the
+	/// target still reads as far away, and a ranged attack would go in place of the melee GCD. After a GCD the player stands
+	/// there or the target is gone. A dash of a fixed distance ends anywhere, and Hell's Ingress grants the very Harpe that
+	/// follows it (concept 03, "Nach einem Sprung zum Ziel kein Fernangriff", A1448).
 	/// </summary>
 	internal static bool LastActionMovedForward()
 	{
 		var last = DataCenter.LastAction;
 		var actions = DataCenter.CurrentRotation?.AllBaseActions;
-		if (last == 0 || actions == null)
+		if (last == 0 || actions == null || DataCenter.TimeSinceLastAction.TotalSeconds >= DataCenter.DefaultGCDTotal)
 		{
 			return false;
 		}
 
 		foreach (var action in actions)
 		{
-			if (ActionTargetInfo.IsForwardMovingSpecialType(action.Setting.SpecialType)
+			if (action.Setting.SpecialType != SpecialActionType.FixedDistanceMoveForward
+				&& ActionTargetInfo.IsForwardMovingSpecialType(action.Setting.SpecialType)
 				&& ((ActionID)action.ID == last || (ActionID)action.AdjustedID == last))
 			{
 				return true;

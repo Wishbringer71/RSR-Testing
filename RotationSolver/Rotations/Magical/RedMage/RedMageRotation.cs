@@ -73,7 +73,7 @@ public partial class RedMageRotation
 	/// </summary>
 	public int ManaNeededNoPooling()
 	{
-		// Concept 14, "Rotmagier: Mana vor Embolden" (A966): the combo's cost from the action sheet - Enchanted Riposte,
+		// Concept 01, "Mana vor Embolden" (A966): the combo's cost from the action sheet - Enchanted Riposte,
 		// Zwerchhau and Redoublement as far as the level has them (20, 35, 50).
 		var comboCost = (int)EnchantedRipostePvE.Action.PrimaryCostValue
 			+ (ZwerchhauPvE.EnoughLevel ? (int)EnchantedZwerchhauPvE.Action.PrimaryCostValue : 0)
@@ -83,30 +83,13 @@ public partial class RedMageRotation
 			return comboCost;
 		}
 
-		if (EmboldenPvE.EnoughLevel)
+		// Under Embolden, and when Embolden comes back only after the target dies or does not go at all: nothing to hold for.
+		if (HasEmbolden || !IsBurst || !EmboldenPvE.IsEnabled || BuffReturnsAfterDeath(EmboldenPvE))
 		{
-			// Under Embolden, and when Embolden comes back only after the target dies: nothing to hold for.
-			if (HasEmbolden || BuffReturnsAfterDeath(EmboldenPvE))
-			{
-				return comboCost;
-			}
-
-			// Concept 14, "Rotmagier: Mana vor Embolden" (A957): the time until Embolden returns, as the pooling path reads it.
-			// Read as the time since, the last 40 s before the window asked only 60 and "<= 15" never held.
-			switch (EmboldenPvE.Cooldown.RecastTimeRemain)
-			{
-				case > 80:
-					return 60;
-				case > 40 and <= 80:
-					return comboCost;
-				case > 15 and <= 40:
-					return 70;
-				case <= 15:
-					return 90;
-			}
+			return comboCost;
 		}
 
-		return 0;
+		return ManaHeldForEmbolden(comboCost);
 	}
 
 	/// <summary>
@@ -793,7 +776,10 @@ public partial class RedMageRotation
 	static partial void ModifyCorpsacorpsPvP(ref ActionSetting setting)
 	{
 		setting.TargetStatusProvide = [StatusID.Monomachy_3242];
-		setting.SpecialType = SpecialActionType.HostileMovingForward;
+		// "Rushes target and delivers an attack" (effect text): a jump onto the target with damage, held by the gap closer
+		// limit as Onslaught (concept 25, "PvP: Bewegung", A756).
+		setting.SpecialType = SpecialActionType.HostileMovingAttack;
+		setting.CanTarget = static t => GapCloserAllowed(t, pressed: ActionID.CorpsacorpsPvP);
 	}
 
 	static partial void ModifyDisplacementPvP(ref ActionSetting setting)

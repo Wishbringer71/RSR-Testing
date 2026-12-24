@@ -15,11 +15,11 @@ public partial class CustomRotation
 		Svc.Objects.SearchById(enemy.TargetObjectId) is IBattleChara victim && !victim.IsJobCategory(JobRole.Tank);
 
 	/// <summary>
-	/// Concept 03, "Ein Gegner auf einem Nicht-Tank, während Provozieren abklingt" (A1035): a tank's ranged attack on an enemy
-	/// that attacks a member who is no tank, while Provoke does not come back within this GCD. The tank's own
-	/// <c>ProvokeGCD</c> names its ranged attack; the target is the first provoke candidate in its reach that attacks such a
-	/// member - an enemy to be taken from a co-tank stays Provoke's. The ranged attacks keep the combo (sheet
-	/// <c>PreservesCombo</c>).
+	/// Concept 02, "Ein Gegner auf einem Nicht-Tank, während Herausforderung abklingt" (A1035): a tank's ranged attack
+	/// on an enemy that attacks a member who is no tank, while Provoke does not come back within this GCD. The tank's
+	/// own <c>ProvokeGCD</c> names its ranged attack; the target is the first provoke candidate in its reach that
+	/// attacks such a member - an enemy to be taken from a co-tank stays Provoke's. The ranged attacks keep the combo
+	/// (sheet <c>PreservesCombo</c>).
 	/// </summary>
 	protected bool TankRangedPickUp(IBaseAction ranged, out IAction? act)
 	{
@@ -37,8 +37,14 @@ public partial class CustomRotation
 			return false;
 		}
 
+		// Without his stance the attack does not lift him over the healer's enmity (A1390).
+		if (!HasTankStance)
+		{
+			return false;
+		}
+
 		// Provoke, when it comes within this GCD, sets the enemy at the top of the enmity list by itself.
-		if (ProvokePvE.EnoughLevel && ProvokePvE.Cooldown.WillHaveOneCharge(DataCenter.DefaultGCDRemain))
+		if (Presses(ProvokePvE) && ProvokePvE.Cooldown.WillHaveOneCharge(DataCenter.DefaultGCDRemain))
 		{
 			return false;
 		}
@@ -52,7 +58,7 @@ public partial class CustomRotation
 		{
 			_pickUpTraced = enemy.GameObjectId;
 			DefenseTrace.Line($"tank ranged pick-up: {ranged.Name} on {enemy.Name.TextValue} - it attacks a member who is no tank, "
-				+ $"Provoke ready in {(ProvokePvE.EnoughLevel ? ProvokePvE.Cooldown.RecastTimeRemainOneCharge : 0f):F0} s");
+				+ $"Provoke ready in {(Presses(ProvokePvE) ? ProvokePvE.Cooldown.RecastTimeRemainOneCharge : 0f):F0} s");
 		}
 
 		return true;

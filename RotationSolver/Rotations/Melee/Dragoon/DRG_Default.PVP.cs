@@ -12,7 +12,7 @@ public sealed class DRG_DefaultPvP : DragoonRotation
 
 	[Range(0, 1, ConfigUnitType.Percent)]
 	[RotationConfig(CombatType.PvP, Name = "Enemy health threshold needed for Smite use")]
-	public float SmitePvPPercent { get; set; } = 0.25f;
+	public float SmitePvPPercent { get; set; } = 0.5f;
 
 	[RotationConfig(CombatType.PvP, Name = "Allow the use of high jump if there are enemies in melee range.")]
 	public bool JumpYeet { get; set; } = true;
@@ -41,7 +41,7 @@ public sealed class DRG_DefaultPvP : DragoonRotation
 
 	protected override bool AttackAbility(IAction nextGCD, out IAction? action)
 	{
-		if (HorridRoarPvP.CanUse(out action))
+		if (HorridRoarPvP.CanUse(out action) && HorridRoarPays())
 		{
 			return true;
 		}
@@ -51,7 +51,7 @@ public sealed class DRG_DefaultPvP : DragoonRotation
 			return true;
 		}
 
-		if (NastrondPvP.CanUse(out action))
+		if (NastrondPvP.CanUse(out action) && NastrondPays())
 		{
 			return true;
 		}
@@ -62,26 +62,6 @@ public sealed class DRG_DefaultPvP : DragoonRotation
 		}
 
 		return base.AttackAbility(nextGCD, out action);
-	}
-
-	protected override bool MoveForwardAbility(IAction nextGCD, out IAction? action)
-	{
-		if (HighJumpPvP.CanUse(out action))
-		{
-			return true;
-		}
-
-		return base.MoveForwardAbility(nextGCD, out action);
-	}
-
-	protected override bool MoveBackAbility(IAction nextGCD, out IAction? action)
-	{
-		if (ElusiveJumpPvP.CanUse(out action))
-		{
-			return true;
-		}
-
-		return base.MoveBackAbility(nextGCD, out action);
 	}
 	#endregion
 
@@ -103,7 +83,7 @@ public sealed class DRG_DefaultPvP : DragoonRotation
 			return true;
 		}
 
-		if (ChaoticSpringPvP.CanUse(out action))
+		if (ChaoticSpringPvP.CanUse(out action) && AbsorbedHealingFits(ChaoticSpringPvP))
 		{
 			return true;
 		}

@@ -20,12 +20,16 @@ namespace RotationSolver.Engine.Helpers;
 /// </remarks>
 internal static class HealFromOthers
 {
-	// A heal reported and not yet seen in the health: how much it can add, at most what was missing, and the lowest health
-	// since its effect, from which its rise is counted.
-	private readonly record struct Held(uint Expected, uint Lowest);
+	// A heal reported and not yet seen in the health: how much it can add, at most what was missing, the lowest health
+	// since its effect, from which its rise is counted, and when it was reported. One that does not show within a GCD was
+	// taken by a hit at the same moment; kept, a later rise by another heal would pass for it (A1548).
+	private readonly record struct Held(uint Expected, uint Lowest, DateTime At)
+	{
+		public bool Lost => (DateTime.Now - At).TotalSeconds > DataCenter.DefaultGCDTotal;
+	}
 
 	private static readonly Dictionary<ulong, Held> _held = [];
-	private static readonly Dictionary<ulong, DateTime> _landed = [];
+	private static readonly Dictionary<ulong, (DateTime At, uint Total)> _landed = [];
 
 	/// <summary>
 	/// An action of another reported <paramref name="amount"/> of healing on <paramref name="member"/>. Effect handler,
@@ -42,15 +46,15 @@ internal static class HealFromOthers
 		}
 
 		var id = member.GameObjectId;
-		if (_held.TryGetValue(id, out var held))
+		if (_held.TryGetValue(id, out var held) && !held.Lost)
 		{
 			// A second heal before the first showed: both rise from the lowest health, together at most to the maximum.
 			var lowest = Math.Min(held.Lowest, hp);
-			_held[id] = new Held(Math.Min(held.Expected + expected, max > lowest ? max - lowest : 0u), lowest);
+			_held[id] = new Held(Math.Min(held.Expected + expected, max > lowest ? max - lowest : 0u), lowest, DateTime.Now);
 		}
 		else
 		{
-			_held[id] = new Held(expected, hp);
+			_held[id] = new Held(expected, hp, DateTime.Now);
 		}
 	}
 
@@ -59,7 +63,7 @@ internal static class HealFromOthers
 	/// <paramref name="statusId"/> 0, a ground effect's with its status. It lands now, as another's while he carries such a
 	/// heal that is not the player's.
 	/// </summary>
-	internal static void RecordTick(uint entityId, uint statusId)
+	internal static void RecordTick(uint entityId, uint statusId, uint amount)
 	{
 		var playerId = Player.Object?.GameObjectId ?? 0;
 		if (playerId == 0)
@@ -76,7 +80,7 @@ internal static class HealFromOthers
 
 			if (CarriesHealOverTimeOfOthers(member, statusId, playerId))
 			{
-				_landed[member.GameObjectId] = DateTime.Now;
+				Land(member.GameObjectId, amount);
 			}
 
 			return;
@@ -85,6 +89,7 @@ internal static class HealFromOthers
 
 	private static bool CarriesHealOverTimeOfOthers(IBattleChara member, uint statusId, ulong playerId)
 	{
+		var carried = false;
 		foreach (ref readonly var status in member.GetStatuses())
 		{
 			if (status.StatusId == 0)
@@ -99,9 +104,37 @@ internal static class HealFromOthers
 			{
 				return true;
 			}
+
+			carried |= matches;
 		}
 
-		return false;
+		return !carried && statusId != 0 && OnlyOthersCarry(statusId, playerId);
+	}
+
+	// A tick whose status the member himself does not carry - a healing area's, Kardia's: another's while a member carries
+	// that status from another and nobody carries the player's.
+	private static bool OnlyOthersCarry(uint statusId, ulong playerId)
+	{
+		var others = false;
+		foreach (var member in DataCenter.PartyMembers)
+		{
+			foreach (ref readonly var status in member.GetStatuses())
+			{
+				if (status.StatusId != statusId)
+				{
+					continue;
+				}
+
+				if (StatusHelper.IsPlayerOrOwned(status.SourceObject.ObjectId, playerId))
+				{
+					return false;
+				}
+
+				others = true;
+			}
+		}
+
+		return others;
 	}
 
 	/// <summary>
@@ -116,7 +149,7 @@ internal static class HealFromOthers
 		}
 
 		var hp = member.CurrentHp;
-		if (hp == 0)
+		if (hp == 0 || held.Lost)
 		{
 			// He fell before it showed: it will not land, and the raise would read as its rise.
 			_ = _held.Remove(member.GameObjectId);
@@ -127,7 +160,7 @@ internal static class HealFromOthers
 		if (HealPrediction.HasLanded(hp, member.MaxHp, ref lowest, held.Expected))
 		{
 			_ = _held.Remove(member.GameObjectId);
-			_landed[member.GameObjectId] = DateTime.Now;
+			Land(member.GameObjectId, held.Expected);
 		}
 		else if (lowest != held.Lowest)
 		{
@@ -138,7 +171,18 @@ internal static class HealFromOthers
 	/// <summary>Whether healing by another landed on the member <paramref name="id"/> at or after <paramref name="since"/>.</summary>
 	internal static bool LandedSince(ulong id, DateTime since)
 	{
-		return _landed.TryGetValue(id, out var at) && at >= since;
+		return _landed.TryGetValue(id, out var landed) && landed.At >= since;
+	}
+
+	/// <summary>
+	/// HP healing by another has landed on the member <paramref name="id"/> in this fight: the difference of two readings is
+	/// what landed between them, before the maximum caps it.
+	/// </summary>
+	internal static uint LandedTotal(ulong id) => _landed.TryGetValue(id, out var landed) ? landed.Total : 0u;
+
+	private static void Land(ulong id, uint amount)
+	{
+		_landed[id] = (DateTime.Now, LandedTotal(id) + amount);
 	}
 
 	/// <summary>Forgets every held and landed heal: at the end of a fight and on a change of area.</summary>

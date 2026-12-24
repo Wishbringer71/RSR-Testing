@@ -24,6 +24,13 @@ public readonly partial struct ActionBasicInfo
 	internal bool CastCouldStartNow => !NeedsCasting(false);
 
 	/// <summary>
+	/// Whether this is an ability whose cast time fits between two GCDs (in PvE the battlehorns, 1 s). Walking that breaks it
+	/// costs no GCD and leaves the ability ready, so the learned forecast of the player's walking does not hold it back
+	/// (concept 03, "Zauberbeginn vor dem eigenen Gehen").
+	/// </summary>
+	private bool CastsBetweenGcds => !IsRealGCD && CastTime < DataCenter.DefaultGCDTotal;
+
+	/// <summary>
 	/// Whether BossMod needs the player to move before a cast of this length could end (<c>Hints.MaxCastTime</c>: "maximal
 	/// time we can spend casting before we need to move"). It is set from the AI's leeway on its path by BossMod's movement
 	/// module, and to zero while a knockback is pending, while casts are held, or under an instants-only cast strategy; a
@@ -72,8 +79,8 @@ public readonly partial struct ActionBasicInfo
 		var walkingLocked = !DataCenter.NoPoslock && DataCenter.IsMoving;
 		var certainHit = MovementLock.CertainDodgeableWithin(float.MaxValue);
 		var shortest = ShortestCastNow();
-		// Concept 03, A880: no spell fits before the player steps off by his measured lead, or in his pause.
-		var forecast = DataCenter.NoPoslock && shortest < float.MaxValue && MoveForecast.Refuses(shortest);
+		// Concept 03, A880, A1339: every spell costs more than an instant by the player's measured leads or pauses.
+		var forecast = shortest < float.MaxValue && MovementLock.LetsWalk(shortest) && MoveForecast.Refuses(shortest);
 		if (!limited && !landing && !walkingLocked && certainHit is null && !forecast)
 		{
 			return false;
@@ -128,14 +135,15 @@ public readonly partial struct ActionBasicInfo
 
 	/// <summary>
 	/// Whether no spell with a cast time may start now, whatever the spell: no-casting is commanded, a knockback runs, the
-	/// player moves without the movement lock, or BossMod's AI moves or cancels. The Swiftcast-type statuses are checked by
+	/// player moves without the movement lock, BossMod walks him to the end of a death counter, or its AI moves or cancels. The Swiftcast-type statuses are checked by
 	/// the caller (concept 03, "C6").
 	/// </summary>
 	internal static bool CastStartBlockedNow(bool skipCastingCheck)
 		=> DataCenter.SpecialType == SpecialCommandType.NoCasting
 			|| (DateTime.Now > DataCenter.KnockbackStart && DateTime.Now < DataCenter.KnockbackFinished)
 			|| (DataCenter.NoPoslock && (DataCenter.IsMoving || DataCenter.BMRMoveRequested) && !skipCastingCheck)
-			|| DataCenter.BMRForceCancelCast || DataCenter.BMRIsMoving;
+			|| DataCenter.BMRForceCancelCast || DataCenter.BMRForceCancelCastAI || DataCenter.BMRIsMoving
+			|| DeathCounterMove.HoldsCasts;
 
 	/// <summary>
 	/// The part of <see cref="BasicCheck"/> that refused last, as a fixed string <c>BasicCheck:&lt;part&gt;</c>, for the reason
@@ -156,36 +164,89 @@ public readonly partial struct ActionBasicInfo
 	private static readonly System.Collections.Concurrent.ConcurrentDictionary<uint, DateTime> _downtimeHoldTracedUntil = new();
 
 	/// <summary>
-	/// Concept 03, "F · Über den Augenblick hinaus", K1 (A914): an own damage buff waits while BossMod's timeline predicts a
-	/// downtime inside its window and knows its end, if the wait costs no use before the target dies. Alone at any point of
-	/// the window - the whole window after the downtime hits more than a part before it; in a group only within the first
-	/// GCD, the safe assumption that the group presses on cooldown until K3 measures it.
+	/// Concept 03, "K1, erster Schritt – Grundlagen" (A914, A1466): an own damage buff waits while BossMod's timeline predicts
+	/// a downtime inside its window and knows its end, where that brings more of the buff onto the target until it falls
+	/// (<see cref="DowntimeHold"/>), and the attacks of its window wait with it. Out of reach of every enemy (A1470) the buff
+	/// is weighed the same way: a downtime that runs and lasts at least one more GCD, the player's alone while the others
+	/// still have an enemy to hit.
 	/// </summary>
 	private bool HeldForDowntime()
 	{
+		if (!DataCenter.InCombat)
+		{
+			return false;
+		}
+
+		if (LateBuff.Held == ID)
+		{
+			return true;
+		}
+
+		if (!DataCenter.HasHostilesInRange && !DataCenter.IsPvP && IsOwnDamageWindow(out var lasts, out var comesBack)
+			&& DowntimeHold.Waits(_action, lasts, comesBack, 0f, DataCenter.DefaultGCDTotal, DataCenter.HasHostilesInMaxRange, out var reason))
+		{
+			TraceHold($"reach hold: {Name} ({reason}) waits - no enemy within {DataCenter.JobRange:F0} y, "
+				+ $"{(GroupBurstWatch.AnySeen ? "in a group" : "alone")}", lasts);
+			return true;
+		}
+
 		var downtimeIn = DataCenter.BMRNextDowntimeIn;
 		var downtimeEndIn = DataCenter.BMRNextDowntimeEndIn;
-		if (downtimeIn == float.MaxValue || downtimeEndIn == float.MaxValue || downtimeEndIn <= downtimeIn || !DataCenter.InCombat
-			|| !IsOwnDamageBuff() || !ActionTooltip.TryStatedDuration(AdjustedID, out var window) || downtimeIn >= window)
+		if (downtimeIn == float.MaxValue || downtimeEndIn == float.MaxValue || downtimeEndIn <= downtimeIn)
 		{
 			return false;
 		}
 
-		var alone = DataCenter.PartyMembers.Count <= 1;
-		if ((!alone && downtimeIn >= DataCenter.DefaultGCDTotal) || CustomRotation.HoldCostsUse(_action, downtimeEndIn))
+		string line;
+		if (IsOwnDamageWindow(out var window, out var recast) || DowntimeHold.IsDance(_action, out window, out recast))
+		{
+			if (downtimeIn >= DowntimeHold.Opens(_action) + window || !DowntimeHold.Waits(_action, window, recast, downtimeIn, downtimeEndIn, false, out var why))
+			{
+				return false;
+			}
+
+			line = $"downtime hold: {Name} ({why}) waits - pause in {downtimeIn:F1} s for {downtimeEndIn - downtimeIn:F1} s, "
+				+ $"its window is {window:F0} s, {(GroupBurstWatch.AnySeen ? "in a group" : "alone")}";
+		}
+		else if (DowntimeHold.WaitsWithBuff(_action, downtimeIn, downtimeEndIn))
+		{
+			line = $"downtime hold with the buff: {Name} waits - pause in {downtimeIn:F1} s for {downtimeEndIn - downtimeIn:F1} s";
+		}
+		else
 		{
 			return false;
 		}
 
+		TraceHold(line, downtimeEndIn);
+		return true;
+	}
+
+	// One line per hold: the next one for this action only after the time the hold lasts at most.
+	private void TraceHold(string line, float seconds)
+	{
 		var now = DateTime.Now;
 		if (!_downtimeHoldTracedUntil.TryGetValue(AdjustedID, out var until) || now > until)
 		{
-			_downtimeHoldTracedUntil[AdjustedID] = now.AddSeconds(downtimeEndIn);
-			DefenseTrace.Line($"downtime hold: {Name} waits - pause in {downtimeIn:F1} s for {downtimeEndIn - downtimeIn:F1} s, "
-				+ $"its window is {window:F0} s, {(alone ? "alone" : "in a group")}");
+			_downtimeHoldTracedUntil[AdjustedID] = now.AddSeconds(seconds);
+			DefenseTrace.Line(line);
+		}
+	}
+
+	/// <summary>
+	/// A buff that opens a window: it ends before its action is back. One that is kept up all the time (Storm's Eye, Darkside,
+	/// Standard Finish) and a finish of a dance that already runs have none, nor has a song, whose worth is the Repertoire.
+	/// </summary>
+	internal bool IsOwnDamageWindow(out float window, out float recast)
+	{
+		recast = 0f;
+		if (!IsOwnDamageBuff() || !ActionTooltip.TryStatedDuration(AdjustedID, out window))
+		{
+			window = 0f;
+			return false;
 		}
 
-		return true;
+		recast = _action.Cooldown.RecastTimeOneChargeRaw;
+		return window < recast && !ActionTooltip.GrantsRepertoire(AdjustedID);
 	}
 
 	// Keyed by the action and where it waits (A1034): a hold traced in the open world kept the one in a sanctuary out of the
@@ -217,7 +278,7 @@ public readonly partial struct ActionBasicInfo
 
 		var danger = !InSanctuary();
 		var plainHealOverTime = danger && IsGeneralGCD && (MPNeed > 0 || _action.Action.PrimaryCostValue == 0) && GrantsHealOverTime();
-		var beforePull = danger && care == ActionTooltip.CareKind.Protect && Service.CountDownTime > 0f;
+		var beforePull = danger && care is ActionTooltip.CareKind.Protect or ActionTooltip.CareKind.Amplify && Service.CountDownTime > 0f;
 		if (plainHealOverTime || beforePull || AnyMemberDoomed())
 		{
 			return false;
@@ -253,6 +314,31 @@ public readonly partial struct ActionBasicInfo
 
 			return false;
 		}
+	}
+
+	// Concept 03, "Folgeaktion auf demselben Knopf": an action that gives a status is chosen for that status. While the
+	// status stands, the game can show another action of its own recast group on the same button - the second press of
+	// Liturgy of the Bell, Stellar Detonation, Microcosmos, Detonator - and cooldown and status are read through that
+	// adjusted id, so the action passed and the press fired the follow-up: all 39 second presses of the bell in the traces
+	// of 05.-16.12.2026 came from choosing the bell again. Neither the refresh window nor a skipped status check makes
+	// that press a refresh. A trait upgrade shares the recast group of the action it replaces and is left alone.
+	private readonly unsafe bool IsFollowUpShown()
+	{
+		var setting = _action.Setting;
+		if (setting.StatusProvide is not { Length: > 0 } && setting.TargetStatusProvide is not { Length: > 0 })
+		{
+			return false;
+		}
+
+		var adjusted = AdjustedID;
+		if (adjusted == ID)
+		{
+			return false;
+		}
+
+		var manager = ActionManager.Instance();
+		return manager != null
+			&& manager->GetRecastGroup((int)ActionType.Action, ID) != manager->GetRecastGroup((int)ActionType.Action, adjusted);
 	}
 
 	// Whether the action lays a heal over time on its target, on itself or on the party, by the statuses' own texts.
@@ -296,7 +382,8 @@ public readonly partial struct ActionBasicInfo
 		}
 
 		var setting = _action.Setting;
-		var buff = AnyRaises(setting.StatusProvide, false) || AnyRaises(setting.TargetStatusProvide, true);
+		var buff = AnyRaises(setting.StatusProvide, false) || AnyRaises(setting.TargetStatusProvide, true)
+			|| ActionTooltip.RaisesDamage(AdjustedID);
 		_ownDamageBuff[AdjustedID] = buff;
 		return buff;
 
@@ -317,5 +404,47 @@ public readonly partial struct ActionBasicInfo
 
 			return false;
 		}
+	}
+
+	/// <summary>
+	/// The kinds of attack this action is (concept 03, "Gegner mit Stacheln", A1335): magic where the sheet says 5; physical
+	/// where it names a weapon's kind or the weapon itself (1 to 4, -1); the job's own where it says none (0, breath, limit
+	/// break). None for an action whose text states no damage, such as Provoke, Reprisal or Interject. Measured in 27 logs:
+	/// every hit of a player action was of the kind its row says, a caster's Fleche and Contre Sixte included.
+	/// </summary>
+	internal readonly AttackKinds AttackKinds
+	{
+		get
+		{
+			if (!ActionTooltip.StatesDamage(ID))
+			{
+				return AttackKinds.None;
+			}
+
+			var kinds = KindsOf(_action.Setting.AttackTypeOverride is { } set ? (uint)set : _action.Action.AttackType.RowId);
+			foreach (var more in _action.Setting.AdditionalAttackTypes ?? [])
+			{
+				kinds |= KindsOf((uint)more);
+			}
+
+			// A1424: a tank's or melee's thrown attack counts as one from range, whatever his job: "Reflecting damage dealt by
+			// ranged attacks" turned back a Gunbreaker's Lightning Shot and none of 95 melee hits.
+			if (_action.Setting.SpecialType == SpecialActionType.MeleeRangedAttack && (kinds & AttackKinds.Physical) != AttackKinds.None)
+			{
+				kinds |= AttackKinds.Ranged;
+			}
+
+			return kinds;
+		}
+	}
+
+	private static AttackKinds KindsOf(uint attackType)
+	{
+		return attackType switch
+		{
+			(uint)AttackType.Magic => AttackKinds.Magic,
+			(uint)AttackType.Unknown or (uint)AttackType.Darkness or (uint)AttackType.LimitBreak => ObjectHelper.PlayerAttackKinds,
+			_ => ObjectHelper.PlayerPhysicalKinds,
+		};
 	}
 }

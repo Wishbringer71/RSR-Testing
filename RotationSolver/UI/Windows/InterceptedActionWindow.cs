@@ -48,12 +48,13 @@ internal class InterceptedActionWindow : Window
 
 	public override unsafe void Draw()
 	{
+		LockedWindow.KeepInSight(Service.Config.IsInfoWindowNoMove);
 		var gcdWidth = FullControlWindow.NextGcdSize;
 		var abilityWidth = FullControlWindow.NextAbilitySize;
 		var totalWidth = gcdWidth + abilityWidth + ImGui.GetStyle().ItemSpacing.X;
 
-		var title = "Intercept System";
-		ImGui.SetCursorPosX(ImGui.GetCursorPosX() + (totalWidth / 2) - (ImGui.CalcTextSize(title).X / 2));
+		var title = Loc.Text("Intercept System");
+		ImGui.SetCursorPosX(ImGui.GetCursorPosX() + MathF.Max(0f, (totalWidth - ImGui.CalcTextSize(title).X) / 2));
 		ImGui.TextColored(M3.TextColor(ImGuiColors.DalamudYellow), title);
 
 		ImGui.Spacing();
@@ -62,11 +63,11 @@ internal class InterceptedActionWindow : Window
 
 		if (cur == null)
 		{
-			ImGui.TextColored(M3.TextColor(ImGuiColors.DalamudGrey), "No intercepted actions queued.");
+			ImGui.TextColored(M3.TextColor(ImGuiColors.DalamudGrey), Loc.Text("No intercepted actions queued."));
 			return;
 		}
 
-		ImGui.TextColored(M3.TextColor(ImGuiColors.DalamudWhite), "Current Intercepted Action");
+		ImGui.TextColored(M3.TextColor(ImGuiColors.DalamudWhite), Loc.Text("Current Intercepted Action"));
 		FullControlWindow.DrawIAction(cur, gcdWidth, 1);
 	}
 }

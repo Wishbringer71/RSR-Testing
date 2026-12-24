@@ -323,7 +323,9 @@ public partial class WarriorRotation
 
 	static partial void ModifyChaoticCyclonePvE(ref ActionSetting setting)
 	{
-		setting.ActionCheck = () => BeastGauge >= 50 && InnerChaosPvEeady;
+		// Decimate turns into it from level 72, once the gauge pays for it; Fell Cleave turns into Inner Chaos only from 80 and
+		// says nothing below (A1427).
+		setting.ActionCheck = () => ChaoticCyclonePvEReady;
 		setting.CreateConfig = () => new ActionConfig()
 		{
 			AoeCount = 2,

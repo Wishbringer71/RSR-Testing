@@ -913,11 +913,14 @@ public partial class ViperRotation
 	{
 		// "Rush to a target's side" (effect text), an enemy or a party member (concept 25, "PvP: Bewegung", A756).
 		setting.SpecialType = SpecialActionType.HostileFriendlyMovingForward;
+		// "Unable to move while under the effect of Hardened Scales" (effect text of Snake Scales, A1349).
+		setting.ActionCheck = () => !StatusHelper.PlayerHasStatus(true, StatusID.HardenedScales);
 	}
 
 	static partial void ModifySnakeScalesPvP(ref ActionSetting setting)
 	{
-
+		// Under Hardened Scales the button carries Backlash.
+		setting.ActionCheck = () => Service.GetAdjustedActionId(ActionID.SnakeScalesPvP) == ActionID.SnakeScalesPvP;
 	}
 
 	static partial void ModifyRattlingCoilPvP(ref ActionSetting setting)

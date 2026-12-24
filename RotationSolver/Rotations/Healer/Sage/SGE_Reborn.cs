@@ -29,13 +29,14 @@ public sealed partial class SGE_Reborn : SageRotation
 
 	[RotationConfig(CombatType.PvE, Name = "Also into an enemy attack that hits in a series", Parent = nameof(MultiHitRestrict),
 		Tooltip = "In a fight: Panhaima also goes into an attack learned to hit the party several times in a "
-			+ "row; its barrier forms anew after each hit.")]
+			+ "row; its barrier forms anew after each hit.\nWith \"Keep the party heal tools out of a light hit "
+			+ "series\", only if its remaining damage drops the party below the area ability threshold.")]
 	public bool PanhaimaOnSeries { get; set; } = true;
 
 	[RotationConfig(CombatType.PvE, Name = "Use GCDs to heal. (Ignored if you are the only healer in party, or while a party member is about to fall)",
 		Tooltip = "In a fight: on, your GCD heals follow the healing thresholds. Off, they are left to a living "
 			+ "second healer while you deal damage.\nA member about to fall still gets your GCD heal either way.")]
-	public bool GCDHeal { get; set; } = false;
+	public bool GCDHeal { get; set; } = true;
 
 	[RotationConfig(CombatType.PvE, Name = "Enable Swiftcast Restriction Logic to attempt to prevent actions other than Raise when you have swiftcast")]
 	public bool SwiftLogic { get; set; } = true;
@@ -50,11 +51,11 @@ public sealed partial class SGE_Reborn : SageRotation
 			+ "Adds up the measured hits a heal spell can no longer answer; an attacking enemy counts unmeasured; after a raise, only after the protection.\nOff: the health threshold alone decides.")]
 	public bool TaurocholeNeedsThreat { get; set; } = true;
 
-	// Shield healers (concept 15, V1): the same pull upkeep as the white mage's
-	// Regen, with a barrier, renewed when it runs out or is used up, instant so it can be cast while
-	// running. On by default: renewed when it runs out or breaks while a wall-to-wall pull lasts, and an
-	// MP-costing shield is fine as long as it is instant. The renewal on every break is what 5755ad5b removed as a barrier kept up without a
-	// request; concept 15, V1, is that request (A251).
+	// Shield healers (concept 02, "Pflege auf dem Tank im Pull"): the same pull upkeep as the white mage's Regen, with
+	// a barrier, renewed when it runs out or is used up, instant so it can be cast while running. On by default:
+	// renewed when it runs out or breaks while a wall-to-wall pull lasts, and an MP-costing shield is fine as long as
+	// it is instant. The renewal on every break is what 5755ad5b removed as a barrier kept up without a request;
+	// concept 02, "Pflege auf dem Tank im Pull", is that request (A251).
 	[RotationConfig(CombatType.PvE, Name = "Keep Eukrasian Diagnosis on the tank through a pull",
 		Tooltip = "In a fight: in dungeons, Eukrasian Diagnosis goes on the tank as he closes in and is renewed "
 			+ "whenever its barrier breaks, at the cost of Dosis GCDs.\nIt stops while your MP would not cover "
@@ -219,7 +220,7 @@ public sealed partial class SGE_Reborn : SageRotation
 		{
 			_lastEukrasiaActionAim = _EukrasiaActionAim;
 			_EukrasiaActionAim = null;
-			_eukrasiaDiagnosisForTank = false;
+			_eukrasiaDiagnosisOn = default;
 			_eukrasiaDotWhileCastBlocked = false;
 			StatusHelper.StatusOff(StatusID.Eukrasia);
 		}
@@ -268,6 +269,11 @@ public sealed partial class SGE_Reborn : SageRotation
 	[RotationDesc(ActionID.PanhaimaPvE, ActionID.KeracholePvE, ActionID.HolosPvE)]
 	protected override bool DefenseAreaAbility(IAction nextGCD, out IAction? act)
 	{
+		if (AreaDefenseStretched("Sage: party mitigation still in effect", KeracholePvE, PanhaimaPvE, HolosPvE))
+		{
+			return base.DefenseAreaAbility(nextGCD, out act);
+		}
+
 		if (!PanhaimaPvE.Cooldown.IsCoolingDown)
 		{
 			if (PhysisIiPvE.CanUse(out act))
@@ -318,13 +324,13 @@ public sealed partial class SGE_Reborn : SageRotation
 
 		if (Addersgall <= 1)
 		{
-			if ((!HaimaPvE.EnoughLevel || HaimaPvE.Cooldown.ElapsedAfter(20)) && PanhaimaPvE.CanUse(out act))
+			if ((!Presses(HaimaPvE) || HaimaPvE.Cooldown.ElapsedAfter(20)) && PanhaimaPvE.CanUse(out act))
 			{
 				return true;
 			}
 		}
 
-		if ((!TaurocholePvE.EnoughLevel || TaurocholePvE.Cooldown.ElapsedAfter(20)) && KeracholePvE.CanUse(out act))
+		if ((!Presses(TaurocholePvE) || TaurocholePvE.Cooldown.ElapsedAfter(20)) && KeracholePvE.CanUse(out act))
 		{
 			return true;
 		}
@@ -418,7 +424,7 @@ public sealed partial class SGE_Reborn : SageRotation
 		{
 			if (!TaurocholeNeedsThreat)
 			{
-				return true;
+				return KrasisAhead(TaurocholePvE, ref act);
 			}
 
 			// Concept 07, "Die günstigere Sofortheilung je Heiler" (A1045): Druochole in its place where it covers.
@@ -427,18 +433,18 @@ public sealed partial class SGE_Reborn : SageRotation
 				case LastResortChoice.LastResort:
 					return true;
 				case LastResortChoice.Cheaper when DruocholePvE.CanUse(out act):
-					return true;
+					return KrasisAhead(DruocholePvE, ref act);
 			}
 
 			taurocholeHeld = true;
 		}
 
-		// Druochole waits for Taurochole while that can go. Held for want of danger, Taurochole kept Druochole back too, and
-		// the target got no heal from the sage where "Taurochole as a heal only on a target in danger" gives him the
-		// smaller heals (A405).
-		if ((!TaurocholePvE.EnoughLevel || TaurocholePvE.Cooldown.IsCoolingDown || taurocholeHeld) && DruocholePvE.CanUse(out act))
+		// Druochole waits for Taurochole while that can go. Taurochole held for the last resort lets Druochole through:
+		// otherwise the target gets no heal from the sage where "Taurochole as a heal only as the last resort" gives him
+		// the smaller heals (A405).
+		if ((!WaitsFor(TaurocholePvE) || taurocholeHeld) && DruocholePvE.CanUse(out act))
 		{
-			return true;
+			return KrasisAhead(DruocholePvE, ref act);
 		}
 
 		foreach (var member in PartyMembers)
@@ -474,7 +480,7 @@ public sealed partial class SGE_Reborn : SageRotation
 					return true;
 				}
 
-				if ((!HaimaPvE.EnoughLevel || HaimaPvE.Cooldown.ElapsedAfter(20)) && PanhaimaPvE.CanUse(out act))
+				if ((!Presses(HaimaPvE) || HaimaPvE.Cooldown.ElapsedAfter(20)) && PanhaimaPvE.CanUse(out act))
 				{
 					return true;
 				}
@@ -489,7 +495,8 @@ public sealed partial class SGE_Reborn : SageRotation
 	{
 		// Into a learned series also outside the area-defence flag, where Kerachole is not asked either: most series are
 		// instant attacks without a cast, and the barrier forms anew after each hit (concept 08, A468).
-		if (MultiHitRestrict && PanhaimaOnSeries && HitSeriesHitsLeft > 0 && PanhaimaPvE.CanUse(out act))
+		if (MultiHitRestrict && PanhaimaOnSeries && HitSeriesHitsLeft > 0 && PanhaimaPvE.CanUse(out act)
+			&& HitSeries.CallsForPartyHeal(out _))
 		{
 			return true;
 		}
@@ -537,7 +544,7 @@ public sealed partial class SGE_Reborn : SageRotation
 			return true;
 		}
 
-		if (HasBuffs && UseBurstMedicine(out act))
+		if (GroupBurstWindow && UseBurstMedicine(out act))
 		{
 			return true;
 		}
@@ -574,7 +581,7 @@ public sealed partial class SGE_Reborn : SageRotation
 		{
 			_lastEukrasiaActionAim = _EukrasiaActionAim;
 			_EukrasiaActionAim = null;
-			_eukrasiaDiagnosisForTank = false;
+			_eukrasiaDiagnosisOn = default;
 			_eukrasiaDotWhileCastBlocked = false;
 			if (HasEukrasia && !InCombat && !HasHostilesInMaxRange)
 			{
@@ -621,7 +628,7 @@ public sealed partial class SGE_Reborn : SageRotation
 			&& EukrasianDiagnosisPvE.CanUse(out _))
 		{
 			SetEukrasia(EukrasianDiagnosisPvE);
-			_eukrasiaDiagnosisForTank = false;
+			_eukrasiaDiagnosisOn = default;
 		}
 		// After the defence shields, ahead of the damage-over-time: in a pull the tank's damage is certain.
 		else if (EukrasianDiagnosisPvE.EnoughLevel && EukrasianDiagnosisPvE.IsEnabled && PullBarrierDue())
@@ -629,8 +636,13 @@ public sealed partial class SGE_Reborn : SageRotation
 			if (_EukrasiaActionAim != EukrasianDiagnosisPvE)
 			{
 				SetEukrasia(EukrasianDiagnosisPvE);
-				_eukrasiaDiagnosisForTank = _EukrasiaActionAim == EukrasianDiagnosisPvE;
+				_eukrasiaDiagnosisOn = _EukrasiaActionAim == EukrasianDiagnosisPvE ? TargetType.Tank : default;
 			}
+		}
+		else if (PauseBarrierDue(out var barrierOn))
+		{
+			SetEukrasia(EukrasianDiagnosisPvE);
+			_eukrasiaDiagnosisOn = _EukrasiaActionAim == EukrasianDiagnosisPvE ? barrierOn : default;
 		}
 		else if (EukrasianDyskrasiaPvE.EnoughLevel && EukrasianDyskrasiaPvE.IsEnabled && (!MergedStatus.HasFlag(AutoStatus.DefenseSingle) && !MergedStatus.HasFlag(AutoStatus.DefenseArea))
 			&& EukrasianDyskrasiaPvE.CanUse(out _))
@@ -731,7 +743,7 @@ public sealed partial class SGE_Reborn : SageRotation
 				return false;
 			}
 
-			if (EukrasianDiagnosisPvE.CanUse(out act, targetOverride: _eukrasiaDiagnosisForTank ? TargetType.Tank : default))
+			if (EukrasianDiagnosisPvE.CanUse(out act, targetOverride: _eukrasiaDiagnosisOn))
 			{
 				return true;
 			}
@@ -982,9 +994,15 @@ public sealed partial class SGE_Reborn : SageRotation
 			return true;
 		}
 
-		if (DyskrasiaPvE.CanUse(out act))
+		if (!HasEukrasia && DyskrasiaPvE.EnoughLevel && DotPlanner.BeatsArea(EukrasianDosisAtLevel, DyskrasiaPvE)
+			&& (DoEukrasianDosisIii(out act) || DoEukrasianDosisIi(out act) || DoEukrasianDosis(out act)))
 		{
 			return true;
+		}
+
+		if (DyskrasiaPvE.CanUse(out act))
+		{
+			return ToxikonOver(DyskrasiaPvE, ref act);
 		}
 
 		if (DoEukrasianDosisIii(out act))
@@ -1004,7 +1022,7 @@ public sealed partial class SGE_Reborn : SageRotation
 
 		if (DosisPvE.CanUse(out act))
 		{
-			return true;
+			return ToxikonOver(DosisPvE, ref act);
 		}
 
 		if (OOCEukrasia && !InCombat && !HasEukrasia && EukrasiaPvE.CanUse(out act))

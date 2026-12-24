@@ -27,6 +27,7 @@ which had no way of noticing a new job action.
 Usage:
     generate_defensive_values.py           write the C# file
     generate_defensive_values.py --check   report differences and exit 1 if any (used by CI)
+    any other argument prints this and writes nothing (exit 2)
 """
 
 import re
@@ -128,6 +129,30 @@ STATUS_REDUCES = re.compile(
     re.I,
 )
 
+# The figure of a second status the action lays under its own name: "Stem the Flow Effect: Reduces damage
+# taken by 10%", up to that effect's duration or the next effect. It belongs to that status alone, never to
+# the action, whose own figure and duration stay what they are (A1393).
+NAMED_EFFECT = re.compile(r" Effect: ")
+NAMED_EFFECT_END = re.compile(r"\bDuration:|\bAdditional Effect:|\bEffect: ")
+# Names enemies and duties use for reductions of their own size: the figure one player action states for them
+# would scale every hit under another one up, and a hit learned too large draws an invulnerability.
+GENERIC_NAMES = {"PhysicalVulnerabilityDown", "MagicVulnerabilityDown"}
+# A ground area states what is left, not what is taken off: "in which party members will only suffer 90% of
+# all damage inflicted" (Sacred Soil, Passage of Arms). It protects who stands in it, not the action's
+# target, so it rates the status on the members and not the action (A1393).
+AREA_REMAINDER = re.compile(r"party members will only suffer (\d{1,2})% of all damage inflicted")
+# The status such an area lays where it does not share the action's name; Passage of Arms puts Arms Up on
+# the party with the press (529 of 529 readings in 27 logs come from the paladin channelling it).
+AREA_STATUS = {"PassageOfArmsPvE": "ArmsUp"}
+# What stands ON a member: the marker of the area's owner ("reducing damage taken for all who enter") does
+# not reduce anything by itself, and counted beside the member's own status it would take the figure twice.
+ON_MEMBER = re.compile(r"damage taken is reduced", re.I)
+# Tank limit breaks are not among the generated actions. Shield Wall 20%, Stronghold 40%, Last Bastion 80%
+# from the action sheet (rows 197-199, xivapi, 23.12.2026); the sheet leaves the texts of Land Waker, Dark
+# Force and Gunmetal Soul empty - they are the same third level.
+LIMIT_BREAKS = {"ShieldWall": 0.2, "Stronghold": 0.4, "LastBastion": 0.8, "LandWaker": 0.8, "DarkForce": 0.8,
+                "GunmetalSoul": 0.8}
+
 PARA = re.compile(r"&lt;para&gt;(.*?)&lt;/para&gt;")
 ASSIGNMENT = re.compile(r"^(\w+PvE)\s*=\s*(\d+),")
 
@@ -168,6 +193,71 @@ def parse(path):
             continue
 
         yield identifier, row, extract(text), duration_of(text, figure_end(text))
+
+
+def named_effects(text, identifiers):
+    """Pairs of (status identifier, values) for every effect the text states under a status's own name."""
+    found = []
+    for match in NAMED_EFFECT.finditer(text):
+        words = [re.sub(r"\W", "", word) for word in text[:match.start()].split()[-6:]]
+        name = None
+        for start in range(len(words)):
+            joined = "".join(word[:1].upper() + word[1:] for word in words[start:])
+            if joined in identifiers:
+                name = joined
+                break
+        if name is None or name in GENERIC_NAMES:
+            continue
+        end = NAMED_EFFECT_END.search(text, match.end())
+        values = extract(text[match.end():end.start() if end else len(text)])
+        if values:
+            found.append((name, values))
+    return found
+
+
+def member_statuses():
+    """Status row id to (identifier, source, values) for what lies on a member without being the action's own
+    figure: named second effects, ground areas and the tank limit breaks."""
+    ids = status_ids()
+    texts = status_texts()
+    result = {}
+
+    def add(base, source, values):
+        figures = {key: values.get(key, 0.0)
+                   for key in ("Self", "EnemyPhysical", "EnemyMagical", "SelfPhysical", "SelfMagical", "MaxHp")}
+        if not any(figures.values()):
+            return
+        for name in sorted(n for n in ids if n == base or n.startswith(base + "_")):
+            if ON_MEMBER.search(texts.get(ids[name], "")):
+                result.setdefault(ids[name], (name, source, figures))
+
+    for identifier, text in effect_texts():
+        for name, values in named_effects(text, ids):
+            add(name, identifier, values)
+        area = AREA_REMAINDER.search(text)
+        if area:
+            add(AREA_STATUS.get(identifier, identifier[:-3]), identifier, {"Self": round(1 - int(area.group(1)) / 100, 2)})
+    for name, share in LIMIT_BREAKS.items():
+        add(name, "the limit break", {"Self": share})
+    return result
+
+
+def effect_texts():
+    """(identifier, effect text) of every action with one."""
+    for path in SOURCES:
+        if not path.exists():
+            continue
+        pending = None
+        for line in normalize(path.read_text(encoding="utf-8", errors="replace")).splitlines():
+            para = PARA.search(line)
+            if para:
+                pending = unescape(para.group(1))
+                continue
+            assignment = ASSIGNMENT.match(line.strip())
+            if assignment:
+                text, pending = pending, None
+                if text:
+                    yield assignment.group(1), text
 
 
 def figure_end(text):
@@ -425,7 +515,7 @@ def extras(values):
     return " { " + ", ".join(parts) + " }" if parts else ""
 
 
-def render(table, durations, enmity=None, statuses=None, traits=None, trait_shares=None):
+def render(table, durations, enmity=None, statuses=None, traits=None, trait_shares=None, second=None):
     lines = [
         "// <auto-generated>",
         "//     Generated by .github/scripts/audit/generate_defensive_values.py from the effect",
@@ -678,12 +768,14 @@ def render(table, durations, enmity=None, statuses=None, traits=None, trait_shar
             "\t/// Self on the one hit, the Enemy figures on the attacker (split by damage type). Lets a",
             "\t/// measured hit be scaled back to what it would have done unmitigated, whoever's",
             "\t/// mitigation it was. Barriers are not here: they absorb points rather than scale a hit.",
+            "\t/// A second status the action lays, a ground area's status on the members and a tank limit break",
+            "\t/// are here alone and not under <see cref=\"MitigatingStatusesByActionId\"/> (A1393).",
             "\t/// </summary>",
             "\tpublic static readonly Dictionary<uint, DefensiveValue> MitigationByStatusId = new()",
             "\t{",
         ]
     )
-    for row, (name, identifier, figures) in (statuses or {}).items():
+    for row, (name, identifier, figures) in sorted({**(second or {}), **(statuses or {})}.items()):
         values = ", ".join(f"{figures[key]:g}f" for key in ("Self", "EnemyPhysical", "EnemyMagical"))
         lines.append(f"\t\t[{row}] = new({values}, 0f){extras(figures)}, // {name} from {identifier}")
 
@@ -874,6 +966,37 @@ def self_test():
         if got != expected:
             return f"enmity transfer of {text!r} read as {got}, expected {expected}"
 
+    # A second status's own effect, read up to its duration and tied to the name before "Effect:"; its heal over
+    # time and barrier siblings carry nothing, and "Additional Effect:" names no status.
+    known = {"StemTheFlow", "StemTheTide", "KnightsResolve", "KnightsBenediction", "TengentsusForesight",
+             "PhysicalVulnerabilityDown"}
+    for text, expected in (
+        ("Reduces damage taken by 10%. Duration: 8s Additional Effect: Grants Stem the Flow Stem the Flow Effect: "
+         "Reduces damage taken by 10% Duration: 4s Additional Effect: Grants Stem the Tide Stem the Tide Effect: "
+         "Creates a barrier around self that absorbs damage equivalent to a heal of 400 potency Duration: 20s",
+         [("StemTheFlow", {"Self": 0.1})]),
+        ("Knight's Resolve Effect: Reduces damage taken by 15% Duration: 4s Additional Effect: Grants Knight's "
+         "Benediction Knight's Benediction Effect: Gradually restores HP Cure Potency: 250 Duration: 12s",
+         [("KnightsResolve", {"Self": 0.15})]),
+        ("Grants Tengentsu's Foresight and increases Kenki Gauge by 10 when hit Tengentsu's Foresight Effect: Gradually "
+         "restores your HP and reduces damage taken by 10% Duration: 9s", [("TengentsusForesight", {"Self": 0.1})]),
+        ("Restores HP. Additional Effect: Reduces damage taken by 10% Duration: 15s", []),
+        ("Physical Vulnerability Down Effect: Reduces physical damage taken by 50% Duration: 10s", []),
+    ):
+        got = named_effects(text, known)
+        if got != expected:
+            return f"named effects of {text!r} read as {got}, expected {expected}"
+    area = "Creates a designated area in which party members will only suffer 90% of all damage inflicted. Duration: 15s"
+    if not AREA_REMAINDER.search(area) or extract(area):
+        return f"{area!r} must rate the members' status and not the action"
+    for text, expected in (
+        ("Damage taken is reduced.", True),
+        ("An area of land has been sanctified, reducing damage taken for all who enter.", False),
+        ("A circle of sanctified earth is healing party members and reducing damage taken within its bounds.", False),
+    ):
+        if bool(ON_MEMBER.search(text)) != expected:
+            return f"status text {text!r} read as {'on' if not expected else 'not on'} a member"
+
     # A status carries its action's figure only when its own text reduces damage or raises the pool
     # (A286, G6): the texts below are the ones the game gives, the first five reduce, the rest do not.
     for text, expected in (
@@ -894,6 +1017,9 @@ def self_test():
 
 
 def main():
+    if sys.argv[1:] not in ([], ["--check"]):
+        print(__doc__.split("Usage:")[1].rstrip())
+        return 2
     failure = self_test()
     if failure:
         print(f"self-test failed: {failure}")
@@ -918,6 +1044,13 @@ def main():
         print("No status could be tied to a rated action - the status sheet or the names have changed.")
         return 1
 
+    second = member_statuses()
+    for needed in ("StemTheFlow", "SacredSoil_299", "ArmsUp", "LastBastion"):
+        if not any(name == needed for name, _, _ in second.values()):
+            print(f"{needed} has no figure - its effect text, its status text or the sheets have changed.")
+            return 1
+    second = {row: entry for row, entry in second.items() if row not in statuses}
+
     traits = trait_durations(collect.identifiers)
     if TRAIT_DURATIONS.exists() and not traits:
         print("No trait in trait_durations.json names an action of the sheets - the names have changed.")
@@ -927,8 +1060,8 @@ def main():
     if TRAIT_DURATIONS.exists() and not trait_shares:
         print("No reduction trait in trait_durations.json names an action of the sheets - the names have changed.")
         return 1
-    rendered = render(table, durations, enmity, statuses, traits, trait_shares)
-    checking = "--check" in sys.argv
+    rendered = render(table, durations, enmity, statuses, traits, trait_shares, second)
+    checking = sys.argv[1:] == ["--check"]
 
     if checking:
         if not OUTPUT.exists():

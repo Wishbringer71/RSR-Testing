@@ -3,7 +3,7 @@ namespace RotationSolver.Rotations.Melee.Ninja;
 [Rotation("Reborn", CombatType.PvE, GameVersion = "7.58", RotationType = RotationType.Reborn)]
 [SourceCode(Path = "main/Rotations/Melee/Ninja/NIN_Reborn.cs")]
 
-public sealed class NIN_Reborn : NinjaRotation
+public sealed partial class NIN_Reborn : NinjaRotation
 {
 	#region Config Options
 	// Configuration properties for rotation behavior.
@@ -90,11 +90,11 @@ public sealed class NIN_Reborn : NinjaRotation
 
 	private IBaseAction TrickAction => KunaisBanePvE.EnoughLevel ? KunaisBanePvE : TrickAttackPvE;
 	private bool SuitonWindow => ShadowWalkerNeeded && TrickAttackPvE.Cooldown.WillHaveOneCharge(10);
-	private bool KassatsuWindow => InTrickAttack || !TrickAction.IsEnabled || (IsShadowWalking && TrickAttackPvE.Cooldown.WillHaveOneCharge(5));
+	private bool KassatsuWindow => InTrickAttack || !TrickComes || (IsShadowWalking && TrickAttackPvE.Cooldown.WillHaveOneCharge(5));
 
-	private bool KeepKassatsuinBurst => !StatusHelper.PlayerWillStatusEndGCD(2, 0, true, StatusID.Kassatsu) && HasKassatsu && !InTrickAttack && !IsExecutingMudra && !_sawActiveNinjutsu && TrickAction.IsEnabled;
+	private bool KeepKassatsuinBurst => !StatusHelper.PlayerWillStatusEndGCD(2, 0, true, StatusID.Kassatsu) && HasKassatsu && !InTrickAttack && !IsExecutingMudra && !_sawActiveNinjutsu && TrickComes;
 	private bool HoldEnhancedKassatsu => !IsExecutingMudra && !_sawActiveNinjutsu
-		&& TrickAction.IsEnabled
+		&& TrickComes
 		&& !StatusHelper.PlayerWillStatusEndGCD(2, 0, true, StatusID.Kassatsu)
 		&& TrickAttackPvE.Cooldown.WillHaveOneCharge(StatusHelper.PlayerStatusTime(true, StatusID.Kassatsu));
 
@@ -238,7 +238,7 @@ public sealed class NIN_Reborn : NinjaRotation
 		}
 
 		// First priority is given to Kassatsu if it's available, allowing for an immediate powerful Ninjutsu.
-		if (!nextGCD.IsTheSameTo(false, ActionID.TenPvE, ActionID.ChiPvE, ActionID.JinPvE) && KassatsuWindow && KassatsuPvE.CanUse(out act))
+		if (!nextGCD.IsTheSameTo(false, ActionID.TenPvE, ActionID.ChiPvE, ActionID.JinPvE) && KassatsuWindow && !TrickWaits && KassatsuPvE.CanUse(out act))
 		{
 			return true;
 		}
@@ -279,21 +279,21 @@ public sealed class NIN_Reborn : NinjaRotation
 			// Attempts to use Trick Attack if it's available.
 			if (!KunaisBanePvE.EnoughLevel)
 			{
-				if (TrickAttackPvE.CanUse(out act, skipStatusProvideCheck: IsShadowWalking))
+				if (IsBurst && TrickAttackPvE.CanUse(out act, skipStatusProvideCheck: IsShadowWalking))
 				{
 					return true;
 				}
 			}
 			else if (KunaisBanePvE.EnoughLevel)
 			{
-				if (KunaisBanePvE.CanUse(out act, skipAoeCheck: true, skipStatusProvideCheck: IsShadowWalking))
+				if (IsBurst && KunaisBanePvE.CanUse(out act, skipAoeCheck: true, skipStatusProvideCheck: IsShadowWalking))
 				{
 					return true;
 				}
 			}
 
 			// If Trick Attack is on cooldown but will not be ready soon, considers using Meisui to recover Ninki.
-			if (TrickAttackPvE.Cooldown.IsCoolingDown && !TrickAttackPvE.Cooldown.WillHaveOneCharge(19) && TenChiJinPvE.Cooldown.IsCoolingDown && TrickAttackPvE.Cooldown.IsCoolingDown && MeisuiPvE.CanUse(out act))
+			if ((!Presses(TrickAction) || (TrickAttackPvE.Cooldown.IsCoolingDown && !TrickAttackPvE.Cooldown.WillHaveOneCharge(19))) && !WaitsFor(TenChiJinPvE) && MeisuiPvE.CanUse(out act))
 			{
 				return true;
 			}
@@ -335,7 +335,7 @@ public sealed class NIN_Reborn : NinjaRotation
 
 		// If the player is within Trick Attack's effective window, and Ten Chi Jin hasn't recently been used,
 		// then Ten Chi Jin is set as the next action to perform.
-		if (InTrickAttack && (!IsShadowWalking || !MeisuiPvE.EnoughLevel) && !TenPvE.Cooldown.ElapsedAfter(30) && TenChiJinPvE.CanUse(out act))
+		if ((InTrickAttack || !TrickComes) && (!IsShadowWalking || !MeisuiPvE.EnoughLevel) && !TenPvE.Cooldown.ElapsedAfter(30) && TenChiJinPvE.CanUse(out act))
 		{
 			return true;
 		}
@@ -347,7 +347,7 @@ public sealed class NIN_Reborn : NinjaRotation
 		}
 
 		// Special handling if within Trick Attack's effective window:
-		if (InTrickAttack)
+		if (InTrickAttack || !TrickComes)
 		{
 			// If Dream Within A Dream is not yet available, checks if Assassinate can be used.
 			if (DreamWithinADreamPvE.CanUse(out act))
@@ -364,7 +364,7 @@ public sealed class NIN_Reborn : NinjaRotation
 		// - Not in the Mug's effective window or within Trick Attack's window
 		// - Certain cooldown conditions are met, or specific statuses are active.
 		if ((!InMug || InTrickAttack)
-			&& (!BunshinPvE.Cooldown.WillHaveOneCharge(10) || HasPhantomKamaitachi || MugPvE.Cooldown.WillHaveOneCharge(2)))
+			&& (!WaitsFor(BunshinPvE, notWithin: 10) || HasPhantomKamaitachi || MugPvE.Cooldown.WillHaveOneCharge(2) || SavedForNothing(BunshinPvE)))
 		{
 			if (HellfrogMediumPvE.CanUse(out act, skipAoeCheck: !BhavacakraPvE.EnoughLevel)
 				&& (!BhavacakraPvE.EnoughLevel || HellfrogOutdamagesBhavacakra(HellfrogMediumPvE.Target.AffectedTargets.Length)))
@@ -451,7 +451,7 @@ public sealed class NIN_Reborn : NinjaRotation
 			var canKaton = CanPrepare(KatonPvE) && CanPrepare(ChiPvE);
 			var canRaiton = CanPrepare(RaitonPvE) && CanPrepare(ChiPvE);
 
-			if (!IsShadowWalking && SuitonWindow && !InTrickAttack && TrickAction.IsEnabled && CanPrepare(JinPvE))
+			if (!IsShadowWalking && SuitonWindow && !TrickWaits && !InTrickAttack && TrickComes && CanPrepare(JinPvE))
 			{
 				if (hasKatonTargets && CanPrepare(HutonPvE))
 				{
@@ -490,10 +490,6 @@ public sealed class NIN_Reborn : NinjaRotation
 			{
 				SetNinjutsu(GokaMekkyakuPvE);
 			}
-			else if (canHyosho)
-			{
-				SetNinjutsu(HyoshoRanryuPvE);
-			}
 			else if (canKaton)
 			{
 				SetNinjutsu(KatonPvE);
@@ -503,7 +499,7 @@ public sealed class NIN_Reborn : NinjaRotation
 		{
 			var hasKatonTargets = HasMudraTargets(KatonPvE);
 			var canUseJin = JinPvE.CanUse(out _, usedUp: true);
-			var poolForTrick = ShadowWalkerNeeded && !InTrickAttack && CanPrepare(JinPvE) && TrickAction.IsEnabled
+			var poolForTrick = ShadowWalkerNeeded && !InTrickAttack && CanPrepare(JinPvE) && TrickComes
 				&& !TenPvE.Cooldown.WillHaveXChargesGCD(TenPvE.Cooldown.MaxCharges, 1, 0);
 			if (hasKatonTargets)
 			{
@@ -511,7 +507,7 @@ public sealed class NIN_Reborn : NinjaRotation
 				// of the area (A350); else Katon.
 				var dotonHolds = DotonOutlived && (!Service.Config.DamageAreasWhereEnemiesStay || DamageAreaSettled(DotonPvE));
 				if (dotonHolds && canUseJin && CanPrepare(DotonPvE) && !HasDoton && !IsMoving && !IsLastGCD(true, DotonPvE)
-					&& (!TenChiJinPvE.EnoughLevel || !TenChiJinPvE.Cooldown.WillHaveOneCharge(6))
+					&& !WaitsFor(TenChiJinPvE, notWithin: 6)
 					&& HasMudraTargets(DotonPvE))
 				{
 					SetNinjutsu(DotonPvE);
@@ -523,7 +519,7 @@ public sealed class NIN_Reborn : NinjaRotation
 			}
 
 			//Vulnerable
-			if (SuitonWindow && !IsShadowWalking && !HasTenChiJin && canUseJin && TrickAction.IsEnabled)
+			if (SuitonWindow && !TrickWaits && !IsShadowWalking && !HasTenChiJin && canUseJin && TrickComes)
 			{
 				if (hasKatonTargets && CanPrepare(HutonPvE))
 				{
@@ -1215,7 +1211,7 @@ public sealed class NIN_Reborn : NinjaRotation
 
 		//Range
 		// Closing on the target: the melee GCD a moment later beats the ranged one (concept 03, "C4", A605).
-		if (!IsExecutingMudra && !MeleeWorthWaitingFor(SpinningEdgePvE, ThrowingDaggerPvE))
+		if (!IsExecutingMudra && !MeleeWorthWaitingFor(SpinningEdgePvE, ThrowingDaggerPvE, BhavacakraPvE))
 		{
 			if (ThrowingDaggerPvE.CanUse(out act))
 			{

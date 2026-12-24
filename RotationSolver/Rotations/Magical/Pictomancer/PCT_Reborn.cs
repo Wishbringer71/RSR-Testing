@@ -3,7 +3,7 @@
 [Rotation("Reborn", CombatType.PvE, GameVersion = "7.58", RotationType = RotationType.Reborn)]
 [SourceCode(Path = "main/Rotations/Magical/Pictomancer/PCT_Reborn.cs")]
 
-public sealed class PCT_Reborn : PictomancerRotation
+public sealed partial class PCT_Reborn : PictomancerRotation
 {
 	#region Config Options
 	[RotationConfig(CombatType.PvE, Name = "Use HolyInWhite or CometInBlack while moving")]
@@ -160,7 +160,7 @@ public sealed class PCT_Reborn : PictomancerRotation
 		// Striking Muse waits for Starry Muse within one of its charge recasts (upstream's 60 s), and only while its charges
 		// would not stand full before it (A604). With the burst off RSR never presses Starry Muse, so the wait has no end.
 		var burstTimingCheckerStriking = !ScenicMusePvE.Cooldown.WillHaveOneCharge(StrikingMusePvE.Cooldown.RecastTimeOneChargeRaw)
-			|| HasStarryMuse || !StarryMusePvE.EnoughLevel
+			|| HasStarryMuse || !Presses(StarryMusePvE)
 			|| HoldCapsCharges(StrikingMusePvE, IsBurst ? ScenicMusePvE.Cooldown.RecastTimeRemainOneCharge : float.MaxValue);
 		// Bursts
 		var adjustCombatTimeForOpener = DataCenter.PlayerSyncedLevel() < 92 ? 2 : 5;
@@ -179,30 +179,37 @@ public sealed class PCT_Reborn : PictomancerRotation
 			return true;
 		}
 
-		if (HasStarryMuse)
+		// A muse that paints a portrait overwrites the one that waits, so the portrait goes first; while its recast runs, that
+		// muse waits until its charges stand full.
+		var paints = WingedMusePvE.CanUse(out _, usedUp: true) || FangedMusePvE.CanUse(out _, usedUp: true);
+		var waits = CreaturesWaitForStarry;
+		var museWaits = waits && LivingMusePvE.Cooldown.CurrentCharges <= 1
+			&& !HoldCapsCharges(LivingMusePvE, ScenicMusePvE.Cooldown.RecastTimeRemainOneCharge);
+		if (!waits || (!museWaits && paints))
 		{
-			if (FangedMusePvE.CanUse(out act, usedUp: true))
-			{
-				return true;
-			}
-
 			if (RetributionOfTheMadeenPvE.CanUse(out act))
 			{
 				return true;
 			}
-		}
 
-		if (RetributionOfTheMadeenPvE.CanUse(out act))
-		{
-			return true;
-		}
-
-		if (MogOfTheAgesPvE.CanUse(out act))
-		{
-			return true;
+			if (MogOfTheAgesPvE.CanUse(out act))
+			{
+				return true;
+			}
 		}
 
 		if (StrikingMusePvE.CanUse(out act, usedUp: true) && burstTimingCheckerStriking)
+		{
+			return true;
+		}
+
+		if (museWaits || (paints && (MooglePortraitReady || MadeenPortraitReady)
+			&& LivingMusePvE.Cooldown.CurrentCharges < LivingMusePvE.Cooldown.MaxCharges))
+		{
+			return base.AttackAbility(nextGCD, out act);
+		}
+
+		if (FangedMusePvE.CanUse(out act, usedUp: true))
 		{
 			return true;
 		}
@@ -263,7 +270,7 @@ public sealed class PCT_Reborn : PictomancerRotation
 	{
 		//Opener requirements - not under Starry Muse: below level 92 it comes after 2 s, inside this window, and a motif
 		// painted under it is a burst GCD without damage; DrawMotifs paints none under it either (upstream 33cd2a99b,
-		// BeirutaPCT; concept 14, "Pictomancer").
+		// BeirutaPCT; concept 01, "Die Opener-Prioritäten enden mit Starry Muse").
 		if (CombatElapsedLess(5) && !HasStarryMuse)
 		{
 			if (HolyInWhitePvE.CanUse(out act))
@@ -490,8 +497,10 @@ public sealed class PCT_Reborn : PictomancerRotation
 
 	private bool SpendPaint(out IAction? act)
 	{
-		//white paint over cap protection
-		if (Paint == HolyCometMax && !HasStarryMuse && (UseCapCometHoly || UseCapCometOnly))
+		// White paint overcap protection. The limit does not count while Hyperphantasia is left after Starry Muse, as its
+		// text says; the full five paints do, or the next one is lost. "At least": a lowered limit is passed while
+		// Starry Muse collects paint (concept 01, "PCT", A1337).
+		if (Paint >= (HasHyperphantasia ? 5 : HolyCometMax) && !HasStarryMuse && (UseCapCometHoly || UseCapCometOnly))
 		{
 			if (CometInBlackPvE.CanUse(out act))
 			{
@@ -502,6 +511,11 @@ public sealed class PCT_Reborn : PictomancerRotation
 			{
 				return true;
 			}
+		}
+
+		if (SavedForNothing(ScenicMusePvE) && CometInBlackPvE.CanUse(out act))
+		{
+			return true;
 		}
 
 		//AOE Subtractive Inks

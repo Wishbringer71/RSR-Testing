@@ -28,7 +28,7 @@ internal sealed class CarnivaleSetWindow : RecommendationWindow
 		}
 
 		ImGui.SameLine();
-		Title($"Stage {BlueMageRotation.CarnivaleStage}: {BlueMageRotation.CarnivaleStageName}");
+		Title(Loc.Text("Stage {0}: {1}", BlueMageRotation.CarnivaleStage, BlueMageRotation.CarnivaleStageName));
 		ImGui.SameLine();
 		if (Action("##carnivale_next", "", FontAwesomeIcon.ChevronRight))
 		{
@@ -36,11 +36,11 @@ internal sealed class CarnivaleSetWindow : RecommendationWindow
 		}
 
 		var picks = BlueMageRotation.CarnivaleProposal;
-		using (Section("carnivale_set", "Spells for this stage", FontAwesomeIcon.BookOpen, "mage.blue stage guides"))
+		using (Section("carnivale_set", Loc.Text("Spells for this stage"), FontAwesomeIcon.BookOpen, Loc.Text("mage.blue stage guides")))
 		{
 			if (picks.Count == 0)
 			{
-				Note("Blue Academy's guide names no spell for this stage.");
+				Note(Loc.Text("Blue Academy's guide names no spell for this stage."));
 			}
 
 			using var list = List("##carnivale_picks", picks.Count);
@@ -48,18 +48,19 @@ internal sealed class CarnivaleSetWindow : RecommendationWindow
 			{
 				list.Item(i);
 				var pick = picks[i];
-				Line(pick.Text, pick.Spell == 0 ? "not learned" : pick.InSet ? "in set" : "adds",
+				Line(pick.Text.Shown, pick.Spell == 0 ? Loc.Text("not learned") : pick.InSet ? Loc.Text("in set") : Loc.Text("adds"),
 					pick.Spell == 0 ? M3Severity.Warning : pick.InSet ? M3Severity.Info : M3Severity.Success);
-				Note(pick.Required ? "required" : "recommended");
+				var weight = pick.Required ? Loc.Text("required") : Loc.Text("recommended");
+				Note(pick.Replaces is { } replaced ? $"{weight} - {replaced.Shown}" : weight);
 			}
 		}
 
 		Footer();
-		if (Action("##carnivale_apply", "Apply", FontAwesomeIcon.Check, picks.Count > 0 && !BlueMageRotation.CarnivaleApplying))
+		if (Action("##carnivale_apply", Loc.Text("Apply"), FontAwesomeIcon.Check, picks.Count > 0 && !BlueMageRotation.CarnivaleApplying))
 		{
 			BlueMageRotation.RequestCarnivaleSet();
 		}
 
-		Note(BlueMageRotation.CarnivaleStatus);
+		Note(BlueMageRotation.CarnivaleStatus.Shown);
 	}
 }

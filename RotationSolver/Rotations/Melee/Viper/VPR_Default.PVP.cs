@@ -12,17 +12,12 @@ public sealed class VPR_DefaultPvP : ViperRotation
 
 	[Range(0, 1, ConfigUnitType.Percent)]
 	[RotationConfig(CombatType.PvP, Name = "Enemy health threshold needed for Smite use")]
-	public float SmitePvPPercent { get; set; } = 0.25f;
+	public float SmitePvPPercent { get; set; } = 0.5f;
 	#endregion
 
 	#region oGCDs
 	protected override bool EmergencyAbility(IAction nextGCD, out IAction? action)
 	{
-		if (StatusHelper.PlayerHasStatus(true, StatusID.HardenedScales))
-		{
-			return base.EmergencyAbility(nextGCD, out action);
-		}
-
 		//these have to stay in Emergency because action weirdness with Serpent's Tail adjust ID
 		if (UncoiledTwinbloodPvP.CanUse(out action))
 		{
@@ -36,7 +31,7 @@ public sealed class VPR_DefaultPvP : ViperRotation
 
 		if (RattlingCoilPvP.CanUse(out action))
 		{
-			if (SnakeScalesPvP.Cooldown.IsCoolingDown && UncoiledFuryPvP.Cooldown.IsCoolingDown)
+			if (RattlingCoilPays())
 			{
 				return true;
 			}
@@ -65,9 +60,9 @@ public sealed class VPR_DefaultPvP : ViperRotation
 
 	protected override bool DefenseSingleAbility(IAction nextGCD, out IAction? action)
 	{
-		if (StatusHelper.PlayerHasStatus(true, StatusID.HardenedScales))
+		if (SnakeScalesPvP.CanUse(out action) && SnakeScalesPays())
 		{
-			return base.DefenseSingleAbility(nextGCD, out action);
+			return true;
 		}
 
 		return base.DefenseSingleAbility(nextGCD, out action);
@@ -75,9 +70,14 @@ public sealed class VPR_DefaultPvP : ViperRotation
 
 	protected override bool AttackAbility(IAction nextGCD, out IAction? action)
 	{
-		if (StatusHelper.PlayerHasStatus(true, StatusID.HardenedScales))
+		if (BacklashPvP.CanUse(out action) && BacklashPays())
 		{
-			return base.AttackAbility(nextGCD, out action);
+			return true;
+		}
+
+		if (SnakeScalesPvP.CanUse(out action) && SnakeScalesPays())
+		{
+			return true;
 		}
 
 		if (FourthLegacyPvP.CanUse(out action))
@@ -117,26 +117,11 @@ public sealed class VPR_DefaultPvP : ViperRotation
 
 		return base.AttackAbility(nextGCD, out action);
 	}
-
-	protected override bool MoveForwardAbility(IAction nextGCD, out IAction? action)
-	{
-		if (StatusHelper.PlayerHasStatus(true, StatusID.HardenedScales))
-		{
-			return base.MoveForwardAbility(nextGCD, out action);
-		}
-
-		return base.MoveForwardAbility(nextGCD, out action);
-	}
 	#endregion
 
 	#region GCDs
 	protected override bool GeneralGCD(out IAction? action)
 	{
-		if (StatusHelper.PlayerHasStatus(true, StatusID.HardenedScales))
-		{
-			return base.GeneralGCD(out action);
-		}
-
 		if (FourthGenerationPvP.CanUse(out action))
 		{
 			return true;
@@ -172,7 +157,7 @@ public sealed class VPR_DefaultPvP : ViperRotation
 			return true;
 		}
 
-		if (UncoiledFuryPvP.CanUse(out action))
+		if (UncoiledFuryPvP.CanUse(out action, usedUp: UncoiledFuryRefills))
 		{
 			return true;
 		}

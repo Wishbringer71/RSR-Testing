@@ -3,7 +3,7 @@
 [Rotation("Default PVP", CombatType.PvP, GameVersion = "7.58", RotationType = RotationType.Reborn)]
 [SourceCode(Path = "main/Rotations/Healer/Scholar/SCH_Default.PVP.cs")]
 
-public class SCH_DefaultPVP : ScholarRotation
+public partial class SCH_DefaultPVP : ScholarRotation
 {
 	#region Configurations
 
@@ -12,7 +12,7 @@ public class SCH_DefaultPVP : ScholarRotation
 	#region oGCDs
 	protected override bool EmergencyAbility(IAction nextGCD, out IAction? action)
 	{
-		if (ChainStratagemPvP.CanUse(out action) && Target.HasStatus(false, StatusHelper.PvPGuardStatuses))
+		if (ChainStratagemPvP.CanUse(out action))
 		{
 			return true;
 		}
@@ -29,7 +29,7 @@ public class SCH_DefaultPVP : ScholarRotation
 
 		if (!IsLastAction(false, DeploymentTacticsPvP))
 		{
-			if (DeploymentTacticsPvP.CanUse(out action, usedUp: true))
+			if (DeploymentTacticsPvP.CanUse(out action, usedUp: true, targetFilter: SpreadsBiolysis))
 			{
 				return true;
 			}
@@ -62,6 +62,12 @@ public class SCH_DefaultPVP : ScholarRotation
 			return true;
 		}
 
+		// One charge stays for the healing (concept 25, "PvP: Jobs", A1509).
+		if (AdloquiumPvP.CanUse(out action, targetFilter: WithoutGalvanize))
+		{
+			return true;
+		}
+
 		return base.DefenseSingleGCD(out action);
 	}
 
@@ -82,7 +88,7 @@ public class SCH_DefaultPVP : ScholarRotation
 
 	protected override bool GeneralGCD(out IAction? action)
 	{
-		if (BiolysisPvP.CanUse(out action) && StatusHelper.PlayerHasStatus(true, StatusID.Recitation_3094))
+		if (BiolysisPays && BiolysisPvP.CanUse(out action))
 		{
 			return true;
 		}

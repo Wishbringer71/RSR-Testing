@@ -1,6 +1,6 @@
 ﻿namespace RotationSolver.Engine.Helpers;
 
-internal static class DotPlanner
+internal static partial class DotPlanner
 {
 	private const float ApplyDelay = 0.6f;
 

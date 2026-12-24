@@ -17,17 +17,22 @@ namespace RotationSolver.Engine.Helpers;
 /// the patch that is running. Whether the evaluation follows a level sync is not documented; a reader whose answer
 /// depends on it says how it guards against a figure of the unsynced level.
 /// </remarks>
-internal static class ActionTooltip
+internal static partial class ActionTooltip
 {
 	private static readonly Dictionary<(uint ActionId, int Level), string> _texts = [];
-	private static readonly Dictionary<(Regex Pattern, uint ActionId, int Level), float> _statedFigures = [];
+	private static readonly Dictionary<(Regex Pattern, uint ActionId, int Level, bool Highest), float> _statedFigures = [];
 	private static readonly object _gate = new();
 
+	private static readonly Regex StatedComboPotency = new(@"Combo Potency: (?<value>\d[\d,]*)", RegexOptions.Compiled);
 	private static readonly Regex StatedPotency = new(@"potency of (?<value>\d[\d,]*)", RegexOptions.Compiled);
 	private static readonly Regex StatedCurePotency = new(@"Cure Potency: (?<value>\d[\d,]*)", RegexOptions.Compiled);
+	private static readonly Regex StatedHealerCurePotency = new(@"[Cc]ure potency is increased to (?<value>\d[\d,]*) when you are under", RegexOptions.Compiled);
 	private static readonly Regex StatedPositionalPotency = new(@"(?m)^(?<value>\d[\d,]*) when executed from a target's", RegexOptions.Compiled);
 	private static readonly Regex StatedFuryPotency = new(@"Fury Potency: (?<value>\d[\d,]*)", RegexOptions.Compiled);
+	private static readonly Regex StatedGaugeGain = new(@"Increases (?:[A-Z]\w+ )+Gauge by (?<value>\d+)", RegexOptions.Compiled);
+	private static readonly Regex StatedGaugeCost = new(@"Gauge Cost: (?<value>\d+)", RegexOptions.Compiled);
 	private static readonly Regex StatedHealthBelow = new(@"HP is below (?<value>\d{1,3})%", RegexOptions.Compiled);
+	private static readonly Regex StatedPeakHealth = new(@"maximum value when the target has (?<value>\d{1,3})% HP or less", RegexOptions.Compiled);
 	private static readonly Regex StatedRaisedPotencyLowHealth = new(@"[Pp]otency is increased to (?<value>\d[\d,]*) when your HP is below", RegexOptions.Compiled);
 	private static readonly Regex StatedHealthCost = new(@"Consumes (?<value>\d{1,3})% of your maximum HP", RegexOptions.Compiled);
 	private static readonly Regex DealsWithGuard = new(@"Ignores the effects of Guard|Removes (?:target's )?Guard|Removes Guard from|defensive bonus of Guard",
@@ -36,11 +41,20 @@ internal static class ActionTooltip
 	private static readonly Regex SetsCrowdControl = new(@"Additional Effect: (?:Stun|Bind|Heavy|Silence|Deep Freeze)\b|Forcibly transforms target",
 		RegexOptions.Compiled);
 	private static readonly Dictionary<uint, bool> _appliesCrowdControl = [];
+
+	// "Cannot be executed while bound.", "Unable to cast if bound."
+	private static readonly Regex BarredWhileBound = new(@"\b(?:while|if) bound\b", RegexOptions.IgnoreCase | RegexOptions.Compiled);
+	private static readonly Dictionary<uint, bool> _barredWhileBound = [];
+	private static readonly Dictionary<uint, bool> _statesDamage = [];
+	private static readonly Regex DealsWord = new(@"\b(?:deals?|dealing|delivers?|delivering)\b", RegexOptions.Compiled | RegexOptions.IgnoreCase);
 	private static readonly HashSet<(uint ActionId, int Level)> _unreadPotency = [];
 	private static readonly Regex StatedFalloff = new(@"(?<value>\d{1,2})% less for all remaining enemies", RegexOptions.Compiled);
 	private const string DamageAreaText = "enemies who enter";
 	private static readonly Regex AdditionalDamageArea = new(@"Additional Effect: Creates [^.]*enemies who enter", RegexOptions.Compiled);
+	private static readonly Regex StatedHighestPotency = new(@"Potency increases up to (?<value>\d[\d,]*)", RegexOptions.Compiled);
 	private static readonly Regex StatedDuration = new(@"Duration: (?<value>\d{1,3})s", RegexOptions.Compiled);
+	private static readonly Regex StatedManaGain = new(@"(?:White|Black) Mana by (?<value>\d+)", RegexOptions.Compiled);
+	private static readonly Regex StatedDamageOverTime = new(@"(?<!Cure )Potency: (?<tick>\d[\d,]*)\s+Duration: (?<seconds>\d{1,3})s", RegexOptions.Compiled);
 	private static readonly Regex PotencyWord = new(@"[Pp]otenc", RegexOptions.Compiled);
 	private static readonly Regex ConditionalWording = new(@"\b(when|while|increase[sd]?|over time|fold|each hit|[Cc]ombo|rear|flank|front|[Bb]onus|[Cc]ure)\b", RegexOptions.Compiled);
 	private static readonly Regex StatedFixedDamage = new(@"fixed (?<value>\d[\d,]*) points of", RegexOptions.Compiled);
@@ -55,6 +69,16 @@ internal static class ActionTooltip
 	// Stellar Burst that deals ...": that damage falls where a placed object is (Stellar Detonation, 8324), and the party is
 	// healed there.
 	private static readonly Regex DamagesAllNearby = new(@"(?:^|\.\s)Deals [^.]*damage[^.]*to all nearby enemies", RegexOptions.Compiled | RegexOptions.Multiline);
+
+	// The wording of a weaponskill: "Delivers an attack ... to all nearby enemies" (A1428).
+	private static readonly Regex AttacksAllNearby = new(@"(?:^|\.\s)Delivers an attack[^.]*to all nearby enemies", RegexOptions.Compiled | RegexOptions.Multiline);
+
+	// The other wordings of an attack without a target of its own in PvP: "a flurry of blade strikes on nearby enemies",
+	// "Afflicts nearby enemies with ...", "to all enemies in a straight line before and behind you" (concept 25, A1496).
+	private static readonly Regex StrikesEnemiesUnaimed = new(@"\bon nearby enemies|Afflicts nearby enemies|to all enemies in a straight line", RegexOptions.Compiled);
+
+	// The Beastmaster's Gauge, the one text of the sheet that begins so (concept 03, A1523).
+	private static readonly Regex Investigates = new(@"^Investigates\b", RegexOptions.Compiled);
 
 	/// <summary>
 	/// The evaluated effect text of <paramref name="actionId"/>, empty when the sheet has no row for it or the
@@ -131,6 +155,12 @@ internal static class ActionTooltip
 	private static readonly Regex KeepsHpText = new(@"healing over time|\bRegen\b", RegexOptions.Compiled | RegexOptions.IgnoreCase);
 	private static readonly Regex ProtectsText = new(@"absorbs damage|\bbarrier\b|damage taken|suffer \d+% of all damage",
 		RegexOptions.Compiled | RegexOptions.IgnoreCase);
+
+	// What only strengthens a heal to come (concept 07, "Heilung außerhalb des Kampfes", A1405). An effect that lasts until it
+	// is used again (Wisdom of the Templar) is put on out of combat and is none of these.
+	private static readonly Regex AmplifiesText = new(@"healing magic potency|HP recovery|cure potency of|also recover HP|critical HP is restored",
+		RegexOptions.Compiled | RegexOptions.IgnoreCase);
+	private static readonly Regex LastsUntilReuse = new(@"effect ends upon reuse", RegexOptions.Compiled | RegexOptions.IgnoreCase);
 	private static readonly System.Collections.Concurrent.ConcurrentDictionary<uint, CareKind> _care = new();
 
 	/// <summary>A1010: how an action cares for HP by its effect text.</summary>
@@ -144,11 +174,14 @@ internal static class ActionTooltip
 
 		/// <summary>A barrier or less damage taken - of use only against a hit to come.</summary>
 		Protect,
+
+		/// <summary>Strengthens a heal to come and restores nothing itself (Zoe, Krasis, Synastry).</summary>
+		Amplify,
 	}
 
 	/// <summary>
 	/// A1010: whether <paramref name="actionId"/> heals (HP restored, healing over time, Regen) or protects (a barrier, less
-	/// damage taken), by its English effect text; protection first where a text names both. Kept per action once the sheet is
+	/// damage taken) or only strengthens a heal to come, by its English effect text; protection first where a text names both. Kept per action once the sheet is
 	/// read. None when the sheet has no row.
 	/// </summary>
 	public static CareKind CareOf(uint actionId)
@@ -168,7 +201,8 @@ internal static class ActionTooltip
 
 			var text = sheet.TryGetRow(actionId, out var row) ? row.Description.ExtractText() : string.Empty;
 			kind = ProtectsText.IsMatch(text) ? CareKind.Protect
-				: RestoresAnyHp.IsMatch(text) || KeepsHpText.IsMatch(text) ? CareKind.Heal : CareKind.None;
+				: RestoresAnyHp.IsMatch(text) || KeepsHpText.IsMatch(text) ? CareKind.Heal
+				: AmplifiesText.IsMatch(text) && !LastsUntilReuse.IsMatch(text) ? CareKind.Amplify : CareKind.None;
 		}
 		catch (Exception)
 		{
@@ -185,12 +219,32 @@ internal static class ActionTooltip
 	/// evaluating it: the answer is needed when the action is created, on any thread, and the wording does not depend on
 	/// the level. False when the sheet has no row.
 	/// </summary>
-	public static bool DamagesEnemiesAround(uint actionId)
+	public static bool DamagesEnemiesAround(uint actionId) => TextMatches(actionId, DamagesAllNearby);
+
+	/// <summary>
+	/// Whether the effect text of <paramref name="actionId"/> delivers an attack to the enemies around the player, the
+	/// wording of a weaponskill (Standard Finish, Tenka Goken; concept 03, A1428). Read as <see cref="DamagesEnemiesAround"/>.
+	/// </summary>
+	public static bool DeliversAttackAround(uint actionId) => TextMatches(actionId, AttacksAllNearby);
+
+	/// <summary>
+	/// Whether the effect text of <paramref name="actionId"/> strikes or afflicts enemies without one as its target, in the
+	/// wordings only PvP has (concept 25, "PvP: Limit Break", A1496). Read as <see cref="DamagesEnemiesAround"/>.
+	/// </summary>
+	internal static bool StrikesEnemiesWithoutTarget(uint actionId) => TextMatches(actionId, StrikesEnemiesUnaimed);
+
+	/// <summary>
+	/// Whether <paramref name="actionId"/> only tells something about its target and does nothing in a fight (concept 03,
+	/// "Bereit, aber nicht genutzt", A1523). Read as <see cref="DamagesEnemiesAround"/>.
+	/// </summary>
+	internal static bool OnlyInvestigates(uint actionId) => TextMatches(actionId, Investigates);
+
+	private static bool TextMatches(uint actionId, Regex wording)
 	{
 		try
 		{
 			var sheet = Svc.Data.GetExcelSheet<ActionTransient>(ClientLanguage.English);
-			return sheet != null && sheet.TryGetRow(actionId, out var row) && DamagesAllNearby.IsMatch(row.Description.ExtractText());
+			return sheet != null && sheet.TryGetRow(actionId, out var row) && wording.IsMatch(row.Description.ExtractText());
 		}
 		catch (Exception)
 		{
@@ -221,12 +275,61 @@ internal static class ActionTooltip
 	}
 
 	/// <summary>
+	/// The potency <paramref name="actionId"/> reaches at a full gauge ("Potency increases up to 1,000 as TP nears maximum",
+	/// the Beastmaster's axes and Tricks); false when the text states none (A1533).
+	/// </summary>
+	public static bool TryStatedHighestPotency(uint actionId, out float potency)
+	{
+		return TryStated(actionId, StatedHighestPotency, out potency);
+	}
+
+	/// <summary>
+	/// The potency <paramref name="actionId"/> deals as the next step of its combo ("Combo Potency: 160"); false when the text
+	/// states none (A1426).
+	/// </summary>
+	public static bool TryStatedComboPotency(uint actionId, out float potency)
+	{
+		return TryStated(actionId, StatedComboPotency, out potency);
+	}
+
+	/// <summary>
+	/// The potency of each tick and the seconds of the damage over time the tooltip of <paramref name="actionId"/> states
+	/// ("Additional Effect: Poison, Potency: 20, Duration: 45s"); false when it states none.
+	/// </summary>
+	public static bool TryStatedDamageOverTime(uint actionId, out float tick, out float seconds)
+	{
+		seconds = 0f;
+		var match = StatedDamageOverTime.Match(Text(actionId));
+		return float.TryParse(match.Groups["tick"].Value.Replace(",", string.Empty), NumberStyles.Float, CultureInfo.InvariantCulture, out tick)
+			&& float.TryParse(match.Groups["seconds"].Value, NumberStyles.Float, CultureInfo.InvariantCulture, out seconds);
+	}
+
+	/// <summary>
+	/// The healing a Blue Mage spell gives under Aetheric Mimicry: Healer, as its tooltip states it (Pom Cure 500, else 100);
+	/// false when the text names none.
+	/// </summary>
+	public static bool TryStatedHealerCurePotency(uint actionId, out float potency)
+	{
+		return TryStated(actionId, StatedHealerCurePotency, out potency);
+	}
+
+	/// <summary>
 	/// The healing the tooltip of <paramref name="actionId"/> first states ("Cure Potency: 16,000"); in PvP one potency is
 	/// one HP (concept 25, "PvP: Gemeinsame Aktionen", A756).
 	/// </summary>
 	public static bool TryStatedCurePotency(uint actionId, out float potency)
 	{
 		return TryStated(actionId, StatedCurePotency, out potency);
+	}
+
+	/// <summary>
+	/// The potency of the heal <paramref name="actionId"/> gives the moment it lands: its tooltip begins with it. False for
+	/// a heal over time, and where the heal comes with an attack.
+	/// </summary>
+	public static bool TryStatedDirectHeal(uint actionId, out float potency)
+	{
+		potency = 0f;
+		return Text(actionId).StartsWith("Restores", StringComparison.Ordinal) && TryStatedCurePotency(actionId, out potency);
 	}
 
 	/// <summary>
@@ -278,6 +381,42 @@ internal static class ActionTooltip
 	}
 
 	/// <summary>
+	/// Whether the text of <paramref name="actionId"/> states damage - a potency, or that it deals or delivers something.
+	/// Provoke, Reprisal, Feint, Addle, Interject and Low Blow state none, though the sheet gives most of them an attack type
+	/// (concept 03, "Gegner mit Stacheln", A1335). True while the text cannot be read.
+	/// </summary>
+	public static bool StatesDamage(uint actionId)
+	{
+		lock (_gate)
+		{
+			if (_statesDamage.TryGetValue(actionId, out var known))
+			{
+				return known;
+			}
+		}
+
+		var text = Text(actionId);
+		if (text.Length == 0)
+		{
+			return true;
+		}
+
+		var states = PotencyWord.IsMatch(text) || DealsWord.IsMatch(text);
+		lock (_gate)
+		{
+			_statesDamage[actionId] = states;
+		}
+
+		return states;
+	}
+
+	/// <summary>Whether the tooltip of <paramref name="actionId"/> says it interrupts its target (Flying Sardine).</summary>
+	public static bool InterruptsTarget(uint actionId) => Text(actionId).Contains("Interrupts target", StringComparison.Ordinal);
+
+	/// <summary>Whether the tooltip of <paramref name="actionId"/> says it takes the player down (Self-destruct, Final Sting).</summary>
+	public static bool IncapacitatesSelf(uint actionId) => Text(actionId).Contains("incapacitating self", StringComparison.Ordinal);
+
+	/// <summary>
 	/// Whether the tooltip of <paramref name="actionId"/> says it sets a crowd control Purify lifts on its target ("Additional
 	/// Effect: Stun", Bind, Heavy, Silence, Deep Freeze, or Miracle of Nature's "Forcibly transforms target") - which a
 	/// target under Resilience, Guard or a like state nullifies (concept 25, "PvP: Wechselwirkungen und Synergien", A757).
@@ -306,12 +445,50 @@ internal static class ActionTooltip
 	}
 
 	/// <summary>
+	/// Whether the tooltip of <paramref name="actionId"/> bars it under Bind (concept 25, "PvP: Gemeinsame Aktionen",
+	/// A1345). False while the text cannot be read.
+	/// </summary>
+	public static bool IsBarredWhileBound(uint actionId)
+	{
+		lock (_gate)
+		{
+			if (_barredWhileBound.TryGetValue(actionId, out var known))
+			{
+				return known;
+			}
+		}
+
+		var text = Text(actionId);
+		var barred = BarredWhileBound.IsMatch(text);
+		if (text.Length > 0)
+		{
+			lock (_gate)
+			{
+				_barredWhileBound[actionId] = barred;
+			}
+		}
+
+		return barred;
+	}
+
+	/// <summary>
 	/// The share of its HP below which the tooltip of <paramref name="actionId"/> says it defeats a target ("incapacitating
 	/// foes whose HP is below 50%"), as a ratio; false when it states none (concept 25, "PvP: Limit Break", A756).
 	/// </summary>
 	public static bool TryStatedHealthBelow(uint actionId, out float ratio)
 	{
 		var stated = TryStatedKept(actionId, StatedHealthBelow, out var percent);
+		ratio = percent / 100f;
+		return stated;
+	}
+
+	/// <summary>
+	/// The share of its HP at which <paramref name="actionId"/> reaches its highest potency on a target ("reaching its
+	/// maximum value when the target has 50% HP or less"), as a ratio; false when it states none (concept 25, "PvP: Jobs", A1501).
+	/// </summary>
+	public static bool TryStatedPeakHealth(uint actionId, out float ratio)
+	{
+		var stated = TryStatedKept(actionId, StatedPeakHealth, out var percent);
 		ratio = percent / 100f;
 		return stated;
 	}
@@ -331,7 +508,7 @@ internal static class ActionTooltip
 	// from a text that exists is kept, so an empty text before the sheets load is asked again.
 	private static bool TryStatedKept(uint actionId, Regex pattern, out float value)
 	{
-		var key = (pattern, actionId, DataCenter.PlayerSyncedLevel());
+		var key = (pattern, actionId, DataCenter.PlayerSyncedLevel(), false);
 		lock (_gate)
 		{
 			if (_statedFigures.TryGetValue(key, out var known))
@@ -357,18 +534,28 @@ internal static class ActionTooltip
 	/// The potency one hit of <paramref name="actionId"/> deals as its tooltip states it, with its positional met: the
 	/// highest of "a potency of 310" and "370 when executed from a target's flank"; with <paramref name="fury"/>, the
 	/// highest "Fury Potency" (Pouncing Coeurl's "Coeurl's Fury Potency: 460", "Flank Coeurl's Fury Potency: 520") where
-	/// the text states one. False when it states no potency. Concept 14, "Monk: Perfect Balance und das Burstfenster"
+	/// the text states one. False when it states no potency. Concept 01, "Perfect Balance und das Burstfenster"
 	/// (A963): the order of a Solar sequence.
 	/// </summary>
 	public static bool TryHitPotency(uint actionId, bool fury, out float potency)
 	{
-		if (fury && TryStatedHighestKept(actionId, StatedFuryPotency, out potency))
+		return TryHitPotency(actionId, fury, true, out potency);
+	}
+
+	/// <summary>
+	/// The same; with <paramref name="positionalMet"/> false, the first figure the text states, the one from any side.
+	/// </summary>
+	public static bool TryHitPotency(uint actionId, bool fury, bool positionalMet, out float potency)
+	{
+		if (fury && (positionalMet
+			? TryStatedHighestKept(actionId, StatedFuryPotency, out potency)
+			: TryStatedKept(actionId, StatedFuryPotency, out potency)))
 		{
 			return true;
 		}
 
 		var stated = TryStatedKept(actionId, StatedPotency, out potency);
-		if (TryStatedHighestKept(actionId, StatedPositionalPotency, out var positional) && positional > potency)
+		if (positionalMet && TryStatedHighestKept(actionId, StatedPositionalPotency, out var positional) && positional > potency)
 		{
 			potency = positional;
 			stated = true;
@@ -377,10 +564,26 @@ internal static class ActionTooltip
 		return stated;
 	}
 
+	/// <summary>The points <paramref name="actionId"/> puts on its job's gauge, as its tooltip states them; 0 without any (A1440).</summary>
+	public static float GaugeGain(uint actionId)
+	{
+		return TryStatedKept(actionId, StatedGaugeGain, out var points) ? points : 0f;
+	}
+
+	/// <summary>
+	/// What a point of the gauge is worth when <paramref name="spenderId"/> spends it: its stated potency over its stated
+	/// cost; 0 where the tooltip states either not (A1440).
+	/// </summary>
+	public static float PotencyPerGaugePoint(uint spenderId)
+	{
+		return TryStatedKept(spenderId, StatedGaugeCost, out var cost) && cost > 0f
+			&& TryStatedKept(spenderId, StatedPotency, out var potency) ? potency / cost : 0f;
+	}
+
 	// The highest figure a pattern matches in the text, kept like TryStatedKept.
 	private static bool TryStatedHighestKept(uint actionId, Regex pattern, out float value)
 	{
-		var key = (pattern, actionId, DataCenter.PlayerSyncedLevel());
+		var key = (pattern, actionId, DataCenter.PlayerSyncedLevel(), true);
 		lock (_gate)
 		{
 			if (_statedFigures.TryGetValue(key, out var known))
@@ -467,7 +670,7 @@ internal static class ActionTooltip
 	/// <summary>
 	/// Whether <paramref name="actionId"/> lays a damage area as its own effect: an area that stays where it is laid and
 	/// damages "any enemies who enter" it - Salted Earth, Doton - and not as the additional effect of a hit, as Slipstream's
-	/// windstorm (concept 04, "Schadensflächen erst, wo die Gegner bleiben", A350).
+	/// windstorm (concept 03, "Schadensflächen erst, wo die Gegner bleiben", A350).
 	/// </summary>
 	public static bool LaysDamageArea(uint actionId)
 	{
@@ -503,6 +706,12 @@ internal static class ActionTooltip
 	public static bool TryStatedDuration(uint actionId, out float seconds)
 	{
 		return TryStated(actionId, StatedDuration, out seconds);
+	}
+
+	/// <summary>The mana the text of <paramref name="actionId"/> adds to a gauge of the red mage.</summary>
+	public static bool TryStatedManaGain(uint actionId, out float mana)
+	{
+		return TryStated(actionId, StatedManaGain, out mana);
 	}
 
 	/// <summary>

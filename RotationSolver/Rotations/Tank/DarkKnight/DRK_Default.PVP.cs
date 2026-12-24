@@ -50,7 +50,7 @@ public sealed class DRK_DefaultPvP : DarkKnightRotation
 			return true;
 		}
 
-		if (HasHostilesInRange && SaltedEarthPvP.CanUse(out action))
+		if (SaltedEarthDraws && SaltedEarthPvP.CanUse(out action))
 		{
 			return true;
 		}
@@ -60,7 +60,7 @@ public sealed class DRK_DefaultPvP : DarkKnightRotation
 			return true;
 		}
 
-		if (!StatusHelper.PlayerHasStatus(true, StatusID.Blackblood) && ((Player?.GetHealthRatio() * 100) > ShadowbringerThreshold || StatusHelper.PlayerHasStatus(true, StatusID.DarkArts_3034)) && ShadowbringerPvP.CanUse(out action))
+		if (!StatusHelper.PlayerHasStatus(true, StatusID.Blackblood) && ((Player?.GetHealthRatio() * 100) > ShadowbringerThreshold && !FallsWithin(ActionID.ShadowbringerPvP) || StatusHelper.PlayerHasStatus(true, StatusID.DarkArts_3034)) && ShadowbringerPvP.CanUse(out action))
 		{
 			return true;
 		}
@@ -82,7 +82,7 @@ public sealed class DRK_DefaultPvP : DarkKnightRotation
 			return true;
 		}
 
-		if ((Player?.GetHealthRatio() * 100) < 60 && ImpalementPvP.CanUse(out action))
+		if (ImpalementPays(out action))
 		{
 			return true;
 		}

@@ -3,7 +3,7 @@ using RebornMaterial;
 
 namespace RotationSolver.UI;
 
-internal static class ActionIcon
+internal static partial class ActionIcon
 {
 	public static bool Draw(string id, IAction? action, float size, bool showCooldown, string? tooltip = null)
 	{

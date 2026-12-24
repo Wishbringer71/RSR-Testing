@@ -7,7 +7,7 @@ using ECommons.Logging;
 
 namespace RotationSolver.Integrations.IPC;
 
-internal static class BMRPlan_IPCSubscriber
+internal static partial class BMRPlan_IPCSubscriber
 {
 	private static readonly EzIPCDisposalToken[] _disposalTokens =
 		EzIPC.Init(typeof(BMRPlan_IPCSubscriber), "BossMod", SafeWrapper.AnyException);
@@ -68,26 +68,26 @@ internal static class BMRPlan_IPCSubscriber
 		var func = GetUpcomingActions;
 		if (func == null)
 		{
-			PluginLog.LogDebug("[BMRPlan_IPCSubscriber] GetUpcomingActions IPC func is not bound (BossMod.Plan.GetUpcomingActions endpoint not found).");
+			LogChange("GetUpcomingActions IPC func is not bound (BossMod.Plan.GetUpcomingActions endpoint not found).");
 			return [];
 		}
 
+		var json = string.Empty;
 		try
 		{
-			var json = func(lookAheadSeconds);
-			PluginLog.LogDebug($"[BMRPlan_IPCSubscriber] Plan.GetUpcomingActions({lookAheadSeconds}) raw result: {json}");
+			json = func(lookAheadSeconds);
 			if (string.IsNullOrEmpty(json))
 			{
 				return [];
 			}
 
 			var result = System.Text.Json.JsonSerializer.Deserialize<List<BMRPlannedAction>>(json) ?? [];
-			PluginLog.LogDebug($"[BMRPlan_IPCSubscriber] Deserialized {result.Count} planned action(s).");
+			LogPlan(result);
 			return result;
 		}
 		catch (Exception ex)
 		{
-			PluginLog.LogDebug($"[BMRPlan_IPCSubscriber] Failed to deserialize Plan.GetUpcomingActions result: {ex}");
+			PluginLog.LogDebug($"[BMRPlan_IPCSubscriber] Failed to read Plan.GetUpcomingActions result \"{json}\": {ex}");
 			return [];
 		}
 	}

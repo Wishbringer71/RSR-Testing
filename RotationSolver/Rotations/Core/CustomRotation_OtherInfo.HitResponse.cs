@@ -22,14 +22,16 @@ public partial class CustomRotation
 
 	/// <summary>
 	/// Whether a tool limited to multihit party stacks may go now: a multihit stack marker, or - each under its own switch -
-	/// a learned series still hitting (<see cref="HitSeriesHitsLeft"/>) or an announced area hit that reaches the player
-	/// and would put an unprotected member in danger (concept 08, A349, A468).
+	/// a learned series still hitting (<see cref="HitSeriesHitsLeft"/>) whose damage still to come would take the party
+	/// under the area ability threshold (concept 08, "Die Menge der Serie", under its own setting), or an announced area hit that reaches the
+	/// player and would put an unprotected member in danger (concept 08, A349, A468).
 	/// </summary>
 	/// <param name="alsoSeries">Also into a learned series.</param>
 	/// <param name="alsoDanger">Also before a dangerous area hit.</param>
 	/// <returns>True when the limited tool may go.</returns>
 	protected static bool MultiHitAhead(bool alsoSeries, bool alsoDanger)
-		=> IsCastingMultiHit || (alsoSeries && HitSeriesHitsLeft > 0) || (alsoDanger && AreaHitOnMe && AreaDefenseDanger(out _));
+		=> IsCastingMultiHit || (alsoSeries && HitSeriesHitsLeft > 0 && HitSeries.CallsForPartyHeal(out _))
+			|| (alsoDanger && AreaHitOnMe && AreaDefenseDanger(out _));
 
 	/// <summary>
 	/// True when a status will expire before a predicted BMR event lands, so it should be refreshed
@@ -57,66 +59,34 @@ public partial class CustomRotation
 			return false;
 		}
 
-		// BossModReborn answers WHEN, never HOW HARD, and spending on the wrong one of two hits in a
-		// row is the same loss as not spending at all.
+		var chara = statusFromSelf ? Player : target;
+		if (chara == null || !chara.WillStatusEnd(predictedIn, statusFromSelf, statusIDs))
+		{
+			return false;
+		}
+
+		// BossModReborn answers when, never how hard. Two area hits in a row, a small one and then a big one: the prediction
+		// of the small one has the barrier eaten or the debuff run out before the big one lands. The size is known for a cast
+		// on screen, and the prediction that appeared as it began means it, so the refresh waits for the next one
+		// (concept 08, "Proaktive Minderung bei laufendem kleinem Cast"). A tankbuster's prediction never waits.
 		//
-		// Reported from play, Eternal Queen's opening: a small area cast, then a big one. The
-		// prediction fires on the first, Radiant Aegis or Tactician goes out for it, and by the time
-		// the big one lands the barrier is spent or the debuff has expired. A barrier is the clearer
-		// case - it absorbs points, so a small hit eats it outright.
-		//
-		// The size IS known for a cast that is already on screen: it is measured per action. So when
-		// a rated small area cast is running right now, the event the prediction is pointing at is
-		// most likely that one, and this refresh waits for the next. Where nothing is running, or
-		// the running cast has never been measured, no claim is made and the behaviour is unchanged.
-		//
-		// This is the hole that the size rating left open: the reactive path has asked "is this hit
-		// worth a cooldown" since A108, the proactive path never did.
-		// Whether to spend a charge here is decided in the fight, not by reading a counter afterwards.
-		// Two things are asked, both answerable right now:
-		//
-		// 1. Does holding still earn its keep? Every hold is scored against what actually landed
-		//    (DataCenter.ScoreProactiveHold). Once it has been wrong more often than right, it stops
-		//    holding. A rule that mispredicts this fight's pattern therefore corrects itself inside
-		//    that fight instead of waiting for somebody to look at a number.
-		//
-		// 2. Is the reserve A9 protects actually at risk? What A9 guards against is not spending the
-		//    second charge as such but its consequence: when real danger came there was none left. That is a question about availability, and it can be computed - spending now is
-		//    safe when a charge remains afterwards, or when the next one returns before the predicted
-		//    event. Where neither holds, the reserve is real and the hold stands.
-		//
-		// The A9 case itself is untouched: there was no prediction at all there, so this branch is
-		// never reached for it.
-		//
-		// "The next one is back" counts from the moment of spending. With a charge already recharging
-		// that is its remaining time; with none recharging - a single-charge action that is ready, or
-		// every charge full - spending starts a full recast. The remaining time reads 0 there only
-		// because nothing is recharging yet, and read as "back at once" it would have waved every
-		// ready single-charge action through.
+		// Not held where the reserve survives: a charge remains after spending, or the next one returns before the predicted
+		// hit. That counts from the moment of spending - with a charge recharging its remaining time, with none a full recast;
+		// the remaining time of a ready single-charge action reads 0 only because nothing recharges yet.
 		var reserveSurvivesSpending = action != null
 			&& (action.Cooldown.CurrentCharges > 1
 				|| (action.Cooldown.IsCoolingDown
 					? action.Cooldown.RecastTimeRemainOneCharge
 					: action.Cooldown.RecastTimeOneChargeRaw) <= predictedIn);
 
-		if (Service.Config.HoldProactiveMitigationForSmallCast
-			&& DataCenter.AnnouncedHitIsSmall
-			&& DataCenter.ProactiveHoldIsEarningItsKeep
-			&& !reserveSurvivesSpending)
+		if (Service.Config.HoldProactiveMitigationForSmallCast && !reserveSurvivesSpending && DataCenter.IsBmrRaidwide(predictedIn)
+			&& DataCenter.BmrRaidwideIsSmallListedCast(out var share, out var held))
 		{
-			// The window the hold is betting on: the status it would have refreshed has to still be
-			// worth refreshing when the real hit arrives, so that duration is the honest deadline.
-			DataCenter.NoteProactiveHold(statusDuration);
-			var held = DataCenter.AnnouncedAreaAction;
-			if (held != 0)
-			{
-				DataCenter.ProactiveMitigationHeld[held] = DateTime.Now;
-			}
+			DataCenter.NoteProactiveMitigationHeld(share, held);
 			return false;
 		}
 
-		var chara = statusFromSelf ? Player : target;
-		return chara != null && chara.WillStatusEnd(predictedIn, statusFromSelf, statusIDs);
+		return true;
 	}
 
 	/// <summary>
@@ -159,9 +129,8 @@ public partial class CustomRotation
 	/// </summary>
 	/// <remarks>
 	/// The Enhanced traits extend the three debuffs and change nothing else - not the reduction, which stays at each
-	/// debuff's base figure whatever the level (the user checked the Lodestone entry after this code had briefly priced
-	/// an end-game Reprisal at 15%; action 7535 states 10% and leaves only the duration blank, which is how the game
-	/// data marks a trait-modified figure). The duration used to be written in here as 10 s, 15 s from level 98 - the
+	/// debuff's base figure whatever the level (action 7535 states 10% for Reprisal and leaves only the duration blank,
+	/// which is how the game data marks a trait-modified figure; an end-game Reprisal priced at 15% was wrong). The duration used to be written in here as 10 s, 15 s from level 98 - the
 	/// same task <see cref="DefensiveValues.DurationOf"/> answers from the trait and the tooltip at the synced level
 	/// (A338).
 	/// </remarks>
@@ -187,14 +156,19 @@ public partial class CustomRotation
 					continue;
 				}
 
-				var seconds = DefensiveValues.DurationOf(actionId);
-				return seconds > 0f
-					? seconds
-					: DefensiveValues.TraitDurationByActionId.TryGetValue(actionId, out var trait) ? trait.Seconds : 0f;
+				return DebuffDurationOfAction(actionId);
 			}
 		}
 
 		return 0f;
+	}
+
+	private static float DebuffDurationOfAction(uint actionId)
+	{
+		var seconds = DefensiveValues.DurationOf(actionId);
+		return seconds > 0f
+			? seconds
+			: DefensiveValues.TraitDurationByActionId.TryGetValue(actionId, out var trait) ? trait.Seconds : 0f;
 	}
 
 	/// <summary>
@@ -212,11 +186,12 @@ public partial class CustomRotation
 	}
 
 	/// <summary>
-	/// Concept 14, "Ansturm der Tanks im Kampf" (A954): whether a tank's dash may go for damage - only at a boss, where no
-	/// pack follows before it dies; in a dungeon or an alliance raid the charge is kept for the way to the next pack. Asked
-	/// only behind the option that allows the damage use, off by default: the charge is kept for the way to a pack.
+	/// Concept 02, "Ansturm der Tanks im Kampf" (A954): whether a tank's dash may go for damage - only at a boss, where
+	/// no pack follows before it dies; in a dungeon or an alliance raid the charge is kept for the way to the next
+	/// pack. Asked only behind the option that allows the damage use, off by default: the charge is kept for the way to
+	/// a pack.
 	/// </summary>
-	protected static bool DashDamageTarget => HostileTarget is { } target && (target.IsBossFromIcon() || target.IsBossFromTTK());
+	protected static bool DashDamageTarget => HostileTarget is { } target && target.IsBossFromIcon();
 
 	/// <summary>
 	/// Addle for every job that has it, in the defense branches (concept 02, "Identisch in allen vier"; the Blue Mage too,
@@ -269,7 +244,7 @@ public partial class CustomRotation
 	/// The melee's dash at the end of a countdown: in its last <see cref="PullDashLead"/> seconds, when the target - an
 	/// enemy - stands beyond the range of <paramref name="reach"/>, the job's opening weaponskill. So the first weaponskill
 	/// lands at the pull instead of after the walk there; in range, no charge and no animation lock is spent. Governed by
-	/// "Dash to the target at the end of the countdown when out of melee range" (concept 04, A347).
+	/// "Dash to the target at the end of the countdown when out of melee range" (concept 03, A347).
 	/// </summary>
 	/// <param name="remainTime">Seconds left on the countdown.</param>
 	/// <param name="dash">The job's target dash.</param>
@@ -279,7 +254,17 @@ public partial class CustomRotation
 	protected static bool PullGapCloser(float remainTime, IBaseAction dash, IBaseAction reach, out IAction? act)
 	{
 		act = null;
-		if (!Service.Config.PullGapCloser || remainTime > PullDashLead
+		return Service.Config.PullGapCloser && PullDash(remainTime, dash, reach, out act);
+	}
+
+	/// <summary>
+	/// The dash of <see cref="PullGapCloser"/> without its setting, for a rotation whose own opener option asks for it
+	/// (concept 02, "Ansturm der Tanks im Kampf", A1295).
+	/// </summary>
+	private protected static bool PullDash(float remainTime, IBaseAction dash, IBaseAction reach, out IAction? act)
+	{
+		act = null;
+		if (remainTime > PullDashLead
 			|| Svc.Targets.Target is not IBattleChara target || !target.IsHostile()
 			|| target.DistanceToPlayer() <= reach.Info.Range)
 		{
@@ -287,7 +272,8 @@ public partial class CustomRotation
 		}
 
 		// A dash that may also go to a party member picks the focus target first; it has to land on the enemy.
-		return dash.CanUse(out act) && dash.Target.Target?.GameObjectId == target.GameObjectId;
+		return dash.CanUse(out act, targetFilter: static t => t.GameObjectId == Svc.Targets.Target?.GameObjectId)
+			&& dash.Target.Target?.GameObjectId == target.GameObjectId;
 	}
 
 	/// <summary>
@@ -298,7 +284,7 @@ public partial class CustomRotation
 	/// yet in combat in the area or within a tank's reach and a group picked up within that GCD - a tank stopping for the
 	/// next group. For every class with damage areas: only once the movement after a wall-to-wall pull stops, with enemies
 	/// moving inside an area, swaps in a big pull, deaths and the tank's stop to pick up the next group read as such
-	/// (concept 04, A350-A353).
+	/// (concept 03, A350-A353).
 	/// </summary>
 	/// <param name="area">The action that lays the area; its radius is the game's effect range.</param>
 	/// <param name="centre">Where the area is laid: the target of an area laid around it, none for one at the player's feet.</param>
@@ -336,8 +322,8 @@ public partial class CustomRotation
 			return true;
 		}
 
-		// Within the distance, the bound included: set to 0, a leap onto a target he already touches is only damage (his
-		// rule; it never went before, as no distance is below 0, A528).
+		// Within the distance, the bound included: set to 0, a leap onto a target the player already touches is only
+		// damage (concept 03, "Abstand für Sprungangriffe"; it never went before, as no distance is below 0, A528).
 		var distance = target?.DistanceToPlayer() ?? float.MaxValue;
 		return distance <= Service.Config.DistanceForMoving2 && distance <= rotationLimit;
 	}

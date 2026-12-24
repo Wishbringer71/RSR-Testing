@@ -13,12 +13,14 @@ generator, whose own comments and docstrings are scanned with the scripts), and 
 scripts and hooks under .github/ and .githooks/. Upstream's comments carry none of these patterns (0 hits on
 upstream/main, 11.12.2026), so any hit is a fork line.
 
-Limit: an attribution without a key word ("as asked on 12.10.") is found by no pattern.
+Limit: an attribution without a key word ("as asked on 12.10.") is found by no pattern, and the patterns read one line
+at a time, so an attribution broken across two lines ("the adaptation the user / asks for") is not found either.
 
 Usage: check_code_comments.py [--ref <git ref>]  (--ref scans that commit instead of the working tree)
 """
 
 import ast
+import bisect
 import io
 import re
 import subprocess
@@ -36,7 +38,12 @@ PERSONAL = re.compile(r"""
         |decision|proposal|proposals|question|objection|objections|wording|hint|hints|example|examples|idea|ideas
         |observation|picture|order|orders|answer|rebuke|precision|demand|choice|reply|hybrid)\b
   | \b(?:the\s+)?user\s+(?:reported|asked|said|wrote|noted|decided|proposed|suggested|requested|wants|wanted
-        |warned|objected|insisted|demanded|confirmed|noticed|observed|pointed)\b
+        |warned|objected|insisted|demanded|confirmed|noticed|observed|pointed|states|stated|names|named|calls|called
+        |checked|asks|had\s+(?:named|called|asked|said|set\s+out|given))\b
+  | \bthe\s+user's\s+(?:own\s+|standing\s+)(?:requirement|requirements|order|orders|rule|rules|instruction|instructions)\b
+  | \bthe\s+user's\s+(?:bound|bounds|qualification|qualifications|condition|conditions|ranking)\b
+  | \b(?:is|are)\s+the\s+user's(?=\s*(?:too\b|[:.,;]))
+  | \bhis\s+(?:ranking|rankings|bound|bounds|qualification|qualifications)\b
   | \bhis\s+(?:log|logs|trace|traces|run|runs|upload|uploads|uploaded|recording|recordings|session|sessions|profile
         |client|evening|evenings|night|account|machine|computer|screen|config|configuration|settings|files|data|pulls
         |fights|play|playing|game|games)\b
@@ -51,7 +58,8 @@ PERSONAL = re.compile(r"""
   | \b(?:my|myself)\b
   | \b(?:of|from)\s+mine\b|\b(?:was|is)\s+mine\b
   | \b(?-i:I)\s+(?:found|find|wrote|write|built|build|changed|measured|read|missed|chose|decided|had|have|was|did|saw|took|left
-        |set|added|add|removed|fixed|broke|checked|tested|thought|assumed|believe|think|got)\b
+        |set|added|add|removed|fixed|broke|checked|tested|thought|assumed|believe|think|got|invented|named|called
+        |made|picked)\b
   | [„“]
   | (?-i:"[a-zäöü][^"\n]*\b(?:der|die|das|und|nicht|ist|ich|wenn|bei|mit|auch|soll|muss|wird|sind|zu|im|auf|ein|eine
         |dass|oder|kein|nur|immer|noch|schon|dann|alle|nach)\b[^"\n]*")
@@ -63,6 +71,8 @@ PERSONAL = re.compile(r"""
 # patterns are asked.
 TITLE = re.compile(r'"[A-ZÄÖÜ][^"\n]*"')
 DOCSTRING_QUOTES = re.compile(r'"""|\'\'\'')
+# The marker that continues a comment on the next line: //, ///, #, or the * of a block comment.
+CONTINUATION = re.compile(r'^\s*(?:///?|#|\*+(?!/))?\s?')
 
 # Strings first, so that a // or /* inside one does not hide what follows; then comments. Newlines are kept.
 CS_TOKENS = re.compile(r'@"(?:[^"]|"")*"|\$@"(?:[^"]|"")*"|\$?"(?:\\.|[^"\\\n])*"|\'(?:\\.|[^\'\\\n])\''
@@ -130,17 +140,41 @@ def check(path, text):
     if reader is None:
         return []
     found = []
-    for number, line in reader(text):
-        # The delimiters of a docstring go first: the three quotes in front of a capital would otherwise read as the
-        # start of a quoted title, and a one-line docstring would be blanked whole.
-        if PERSONAL.search(TITLE.sub('""', DOCSTRING_QUOTES.sub('   ', line))):
-            found.append((number, line.strip()))
+    # Comment lines that follow each other are read as one text: a remark or a quoted title runs over a line break as
+    # often as not ("his ACT" / "logs of 26.10.2026" stood unread that way on 19.12.2026, and a title broken over two
+    # lines read as German words). A finding is named at the line it starts in.
+    runs = []
+    for number, line in sorted(reader(text)):
+        if runs and runs[-1][-1][0] == number - 1:
+            runs[-1].append((number, line))
+        else:
+            runs.append([(number, line)])
+    for run in runs:
+        parts, starts, pos = [], [], 0
+        for index, (number, line) in enumerate(run):
+            # The delimiters of a docstring go first: the three quotes in front of a capital would otherwise read as
+            # the start of a quoted title, and a one-line docstring would be blanked whole.
+            line = DOCSTRING_QUOTES.sub('   ', line)
+            if index:
+                line = CONTINUATION.sub('', line)
+                pos += 1
+            starts.append(pos)
+            parts.append(line)
+            pos += len(line)
+        joined = TITLE.sub(lambda m: '"' + ' ' * (len(m.group(0)) - 2) + '"', ' '.join(parts))
+        for m in PERSONAL.finditer(joined):
+            index = bisect.bisect_right(starts, m.start()) - 1
+            found.append((run[index][0], run[index][1].strip()))
     return sorted(set(found))
 
 
 def self_test():
     """Constructed cases on both sides, because a silent pass is otherwise indistinguishable from a clean tree."""
     personal = [
+        # A remark over a line break, and one that follows a title closed on the line before.
+        "// carry their full figure while the member's HP stays (his ACT\n// logs of 26.10.2026, A449)",
+        "/// measured since RSR loaded, else from his\n/// log of 15.11.2026.",
+        '// see concept 24, "Ein Ergebnis gilt, bis sich seine Grundlage ändert"\n// his log of 26.10.2026',
         "// On by default - the owner's rule for defaults (29.09.2026).",
         "// The regression the user warned about: no widening may lower the burst.",
         "// books nothing - the user's objection: the others cannot cast earlier",
@@ -165,12 +199,29 @@ def self_test():
         '// The user reported Benediction going out on a raised player.',
         '// his examples: the Alexander raids',
         '/* first line\n   the owner\'s request of 02.11.2026 */',
+        '// The user states it as the condition on every hold.',
+        '// two figures the user had called manageable and hopeless',
+        '/// the user checked the Lodestone entry after this code had priced it',
+        '// That is the case the user names - a damage dealer at 10%.',
+        '/// That is the adaptation the user asks for in the other concepts.',
+        "// On by default: a malfunction against the user's own requirement.",
+        "/// The user's bound on every rule that yields a GCD.",
+        "// Group pulls only, by the user's qualification.",
+        "// and the user's standing order puts survival ahead of output.",
+        "/// The one condition above every hold is the user's too: once nothing can be stunned.",
+        "/// both halves of it are the user's: more than half carry the slow",
+        '// His ranking of healer before tank applies at equal danger.',
+        '// Its old default was a figure I invented.',
     ]
     for comment in personal:
         if not check('RotationSolver/X.cs', 'int x;\n' + comment + '\nint y;'):
             raise AssertionError('a personal remark went unnoticed: %r' % comment)
 
     neutral = [
+        # A title broken over two lines, and a word that ends one comment and a word that begins the next one apart.
+        '// once per frame (concept 24, "Ein Ergebnis gilt, bis sich seine\n// Grundlage ändert"); a ttlMs throttles',
+        '// the tank keeps his\nint q;\n// logs are rotated daily',
+        '/* the tank keeps his */\nint q;\n// logs are rotated daily',
         "// Heals the tank when his maximum HP is below the hit; he keeps the aggro.",
         "// The user's own setting wins over the default.",
         '// Concept 13, "Stufe 7" (A1050): layers per game version.',
@@ -180,6 +231,12 @@ def self_test():
         '// On by default: a refresh that loses no tick plays better than one that waits.',
         '// The player sees the setting text in the window.',
         '// The member accepts the raise when he chooses; the tank waits for his area attack.',
+        '/// At the HP the user set for a tank in danger, unless he rides an invulnerability.',
+        "/// The share of the user's enmity an action moves to its target.",
+        "/// the user's WithholdHealingForLivingDead setting decides",
+        '/// True once the user has defeated the AI.',
+        "/// BMR predicts a tankbuster inside the user's single-target mitigation window.",
+        '/// Always false when the user has UseBmrTimeline disabled.',
     ]
     for comment in neutral:
         hit = check('RotationSolver/X.cs', comment)
@@ -210,7 +267,8 @@ def self_test():
     if check('docs/rotation-flow/24-code-structure-and-cost.md', '// the owner\'s rule'):
         raise AssertionError('a file outside the code was scanned')
 
-    print('self-test ok: %d personal remarks are caught (owner, his rule/note/log/trace, he asked, I, my, German quotes\n'
+    print('self-test ok: %d personal remarks are caught (owner, his rule/note/log/trace, he asked, the user states or\n'
+          '  named, the user\'s bound, I, my, German quotes\n'
           '  and words, inside a block comment); %d neutral comments, string literals and Python data are not;\n'
           '  Python docstrings, workflow and hook comments are read' % (len(personal), len(neutral)))
 

@@ -37,8 +37,9 @@ internal static class NoFallDamageUpdater
 	}
 
 	/// <summary>
-	/// Follows the setting, once per framework cycle. Without the hook the setting switches itself off, so the
-	/// checkbox shows that it cannot work in this game version.
+	/// Follows the setting, once per framework cycle. Without the hook the setting is held off for this session, so its row
+	/// shows that it cannot work in this game version; the stored choice stays and applies again once the function is found
+	/// (concept 18, "Darstellung, Steuerung, Sonderfunktionen").
 	/// </summary>
 	public static void Update()
 	{
@@ -47,10 +48,14 @@ internal static class NoFallDamageUpdater
 		{
 			if (wanted)
 			{
-				Service.Config.NoFallDamage.Value = false;
+				if (ConfigSchema.ForProperty(nameof(Configs.NoFallDamage)) is { } setting)
+				{
+					_ = ConfigStore.Instance?.SetTemporary("RSR", setting, false);
+				}
+
 				if (!_unavailableReported)
 				{
-					PluginLog.Error("[NoFallDamage] Switched off: the fall damage function was not found in this game version");
+					PluginLog.Error("[NoFallDamage] Held off for this session: the fall damage function was not found in this game version");
 					_unavailableReported = true;
 				}
 			}

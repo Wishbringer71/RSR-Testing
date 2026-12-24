@@ -8,7 +8,9 @@ internal partial class OtherConfiguration
 	/// <summary>K13 of the Crucible (concept 21, "Plätze über das Brett", A1009): writes what the spoils of a fight brought.</summary>
 	internal static Task SaveCrucibleSpoilsYield() => SaveList(nameof(CrucibleSpoilsYield));
 
-	/// <summary>A1011 of the Crucible (concept 21, P7): writes what a board's result gave for the HP at the end.</summary>
+	/// <summary>
+	/// A1011 of the Crucible (concept 21, "Gerade der LP-Punkte"): writes what a board's result gave for the HP at the end.
+	/// </summary>
 	internal static Task SaveCrucibleHpPoints() => SaveList(nameof(CrucibleHpPoints));
 
 	/// <summary>Z29 of the Crucible (concept 21, "Score mit Risiko", A1062): writes the runs kept per board.</summary>

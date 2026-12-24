@@ -6,7 +6,7 @@ namespace RotationSolver.Engine.Helpers;
 /// Where the enemies have been over the player's last GCD, so a damage area can be laid where they stay: at least one
 /// has been inside it throughout that GCD, and no fewer are inside now than, of those still alive, were inside at its
 /// start; and the tank has gathered the pack - no enemy out of combat in the area or, in a duty, within a tank's area
-/// attack reach, none come into combat there within that GCD (concept 04, "Schadensflächen erst, wo die Gegner
+/// attack reach, none come into combat there within that GCD (concept 03, "Schadensflächen erst, wo die Gegner
 /// bleiben", A350-A354).
 /// </summary>
 /// <remarks>
@@ -234,6 +234,56 @@ internal static class HostileMovement
 		}
 
 		return first;
+	}
+
+	/// <summary>
+	/// Whether an enemy not fighting yet that is inside the area now, as <see cref="IdleArrival"/> counts it, stood outside
+	/// it a GCD ago and came closer in both halves of that GCD: the approach the rule is there to see, unlike one that set
+	/// off at the edge or appeared inside. <paramref name="walked"/>: how much closer it came in that GCD (A1441).
+	/// </summary>
+	internal static bool IdleWalkedIn(Vector3 centre, float radius, bool healsToo, out float walked)
+	{
+		var now = DateTime.Now;
+		var start = now - Window;
+		var middle = start + (now - start).Divide(2);
+		foreach (var (id, track) in _idleTracks)
+		{
+			if (track.Count == 0 || track[0].At > start || Svc.Objects.SearchById(id) is not IBattleChara enemy || enemy.IsDead
+				|| !DataCenter.PullsIfHit(enemy, healsToo))
+			{
+				continue;
+			}
+
+			var edge = radius + enemy.HitboxRadius;
+			var last = Vector3.Distance(centre, enemy.Position);
+			var first = Vector3.Distance(centre, PositionAt(track, start));
+			var half = Vector3.Distance(centre, PositionAt(track, middle));
+			if (last <= edge && first > edge && first > half && half > last)
+			{
+				walked = first - last;
+				return true;
+			}
+		}
+
+		walked = 0f;
+		return false;
+	}
+
+	// Where the figure stood at a moment its track covers: a point holds until the next one.
+	private static Vector3 PositionAt(List<(DateTime At, Vector3 Pos)> track, DateTime moment)
+	{
+		var pos = track[0].Pos;
+		foreach (var (at, stood) in track)
+		{
+			if (at > moment)
+			{
+				break;
+			}
+
+			pos = stood;
+		}
+
+		return pos;
 	}
 
 	/// <summary>Forgets every enemy, when there are none; an area still being graded is written as it stands.</summary>

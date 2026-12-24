@@ -3,7 +3,8 @@
 /// <summary>
 /// Represents a rotation for variant duties in the game.
 /// </summary>
-[DutyTerritory(1069, 1137, 1176, 1315, 1316)] // 1069: Sildihn Subterrane, 1137: Mount Rokkon, 1176: Aloalo Island, 1315: The Merchant's Tale
+[DutyTerritory(1069, 1137, 1176, 1315, 1316, // 1069: Sildihn Subterrane, 1137: Mount Rokkon, 1176: Aloalo Island, 1315: The Merchant's Tale
+	1075, 1155, 1179, 1317)] // the normal criterion dungeons of the same four, where Variant Raise II is the only raise (concept 11)
 public abstract class VariantRotation : DutyRotation
 {
 }
@@ -26,7 +27,7 @@ public partial class DutyRotation
 	/// <param name="setting">The action setting to modify.</param>
 	static partial void ModifyVariantRaiseIiPvE(ref ActionSetting setting)
 	{
-		setting.StatusNeed = [StatusID.VariantRaiseSet];
+		// No status asked for: the text of Variant Raise Set names Variant Raise alone. The duty bar says whether it is there.
 		setting.TargetType = TargetType.Death;
 	}
 

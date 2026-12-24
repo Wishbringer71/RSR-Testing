@@ -1,5 +1,6 @@
 using ECommons.GameHelpers;
 using RebornMaterial;
+using RotationSolver.UI.SearchableConfigs;
 
 namespace RotationSolver.UI;
 
@@ -76,7 +77,7 @@ public partial class MainWindow
 
 			var supporting = config is RotationConfigFloat unitConfig && unitConfig.UnitType != ConfigUnitType.None
 				? unitConfig.UnitType.GetDescription()
-				: null;
+				: GetRotationConfigTooltip(rotation, config);
 
 			DrawRotationConfigRow(config, rotation, OtherCommandType.DutyRotations, supporting);
 		}
@@ -95,7 +96,10 @@ public partial class MainWindow
 		ImGuiHelper.PrepareGroup(key, command, Reset);
 
 		var controlSize = ResolveRotationConfigControlSize(config);
+		M3SettingRow.ReserveNext(Searchable.GutterSize);
 		var row = M3SettingRow.Begin(config.DisplayName, supporting, controlSize);
+		M3SettingRow.ReserveNext(0f);
+		DrawRotationReset(config, id, row);
 		ImGui.SetCursorScreenPos(row.ControlPosition);
 		DrawRotationConfigControl(config, id, controlSize.X);
 

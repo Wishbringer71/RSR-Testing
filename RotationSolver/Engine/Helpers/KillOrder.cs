@@ -20,12 +20,27 @@ internal static class KillOrder
 		([14661], 49287), // lamia piece: Raise on a dead one
 	];
 
-	// An enemy whose fall harms while another lives: no target then; NoArea, its fall itself harms, so no area either.
-	private static readonly (uint Enemy, uint While, bool NoArea)[] NotBefore =
+	// Whether an area attack may hit an enemy a kill rule holds.
+	private enum AreaRule : byte
+	{
+		Allowed,
+
+		// Its fall itself harms: no area either.
+		Never,
+
+		// A1217: no area once its HP are within the player's largest hit in this area - one would fell it.
+		UnderOwnHit,
+	}
+
+	// An enemy whose fall harms while another lives: no target then, and an area as its rule says.
+	private static readonly (uint Enemy, uint While, AreaRule Area)[] NotBefore =
 	[
-		(14656, 14655, true), // morpho piece while an abaddon piece lives: its death confuses you
-		(14655, 14656, false), // abaddon piece while a morpho piece lives: it must eat them first
+		(14656, 14655, AreaRule.Never), // morpho piece while an abaddon piece lives: its death confuses you
+		(14655, 14656, AreaRule.UnderOwnHit), // abaddon piece while a morpho piece lives: it must eat them first
 	];
+
+	// A1217: the enemies whose area hold under the player's largest hit has been traced in this area.
+	private static readonly HashSet<ulong> _areaTraced = [];
 
 	// The myconid piece falls only in a puddle of Void Water III while the mindflayer piece lives: outside, its death spills
 	// spores (Spore Spill). The puddle is an event object; spent, it stands in event state 7 (BossModReborn 27be42256).
@@ -137,6 +152,10 @@ internal static class KillOrder
 	// that carry a group's name and cast its spells never are (six with 44 HP in each tablitaur fight on 11.11.2026).
 	private static readonly HashSet<ulong> _seenTargetable = [];
 	private static readonly HashSet<ulong> _present = [];
+
+	/// <summary>Whether this figure has been targetable since the player entered the area.</summary>
+	internal static bool SeenTargetable(ulong id) => _seenTargetable.Contains(id);
+
 	private static readonly List<ulong> _gone = [];
 	private static uint _territory;
 
@@ -203,6 +222,7 @@ internal static class KillOrder
 		{
 			_territory = territory;
 			_seenTargetable.Clear();
+			_areaTraced.Clear();
 			Array.Clear(_streamPeak);
 		}
 
@@ -224,11 +244,15 @@ internal static class KillOrder
 				HoldTogether(group);
 			}
 
-			foreach (var (enemy, others, noArea) in NotBefore)
+			foreach (var (enemy, others, area) in NotBefore)
 			{
 				if (AnyLiving(others))
 				{
-					Hold(all, enemy, noArea, $"its fall harms while a {NameOf(others)} lives");
+					Hold(all, enemy, area == AreaRule.Never, $"its fall harms while a {NameOf(others)} lives");
+					if (area == AreaRule.UnderOwnHit)
+					{
+						HoldAreaUnderOwnHit(all, enemy);
+					}
 				}
 			}
 
@@ -277,7 +301,10 @@ internal static class KillOrder
 		}
 	}
 
-	// Rule 2: every member at or below the reserve waits while another living member stands above it.
+	// Rule 2: every member at or below the reserve waits while another living member stands above it, and one the player's
+	// largest hit here could fell waits while another is fuller by more than the reserve (A1386): damage comes in hits, and
+	// from above the reserve a hit larger than it fells the one while the other stands full. Either way the held one has
+	// less health than the other, so the fullest is always free.
 	private static void HoldTogether(int group)
 	{
 		var (nameIds, survivorAction) = FallTogether[group];
@@ -333,16 +360,23 @@ internal static class KillOrder
 				var way = WaySeconds(member, other);
 				var left = window - way;
 				var reserve = stream * left * ReserveShareOfWindow;
-				if (left <= 0f || member.CurrentHp > reserve)
+				if (left <= 0f)
 				{
 					continue;
 				}
 
 				// A683: also while the other cannot be targeted or hit - it begins its action when this one falls all the same.
-				if (other.CurrentHp > reserve)
+				if (member.CurrentHp <= reserve && other.CurrentHp > reserve)
 				{
 					Add(member, true, $"must fall with {other.Name.TextValue} ({other.CurrentHp} HP): held at {member.CurrentHp} HP, "
 						+ $"reserve {reserve:F0} HP = {stream:F0} HP/s over half of {window:F1} s less a way of {way:F1} s");
+					break;
+				}
+
+				if (member.CurrentHp <= CrucibleBoard.LargestOwnHit && other.CurrentHp > member.CurrentHp + reserve)
+				{
+					Add(member, true, $"must fall with {other.Name.TextValue} ({other.CurrentHp} HP): held at {member.CurrentHp} HP, "
+						+ $"under your largest hit here {CrucibleBoard.LargestOwnHit}, reserve {reserve:F0} HP");
 					break;
 				}
 			}
@@ -594,6 +628,31 @@ internal static class KillOrder
 			if (battleChara.NameId == nameId && battleChara.CurrentHp > 0 && battleChara.IsEnemy())
 			{
 				Add(battleChara, noArea, reason);
+			}
+		}
+	}
+
+	// A1217: no area on a held enemy whose HP one of the player's hits could take - the largest in this area.
+	private static void HoldAreaUnderOwnHit(List<IBattleChara> all, uint nameId)
+	{
+		var largest = CrucibleBoard.LargestOwnHit;
+		if (largest == 0u)
+		{
+			return;
+		}
+
+		foreach (var battleChara in all)
+		{
+			if (battleChara.NameId != nameId || battleChara.CurrentHp == 0 || battleChara.CurrentHp > largest
+				|| !_held.Contains(battleChara.GameObjectId))
+			{
+				continue;
+			}
+
+			_ = _noArea.Add(battleChara.GameObjectId);
+			if (_areaTraced.Add(battleChara.GameObjectId))
+			{
+				DefenseTrace.Line($"kill rule: {battleChara.Name.TextValue} - no area: {battleChara.CurrentHp} HP, under your largest hit here {largest}");
 			}
 		}
 	}

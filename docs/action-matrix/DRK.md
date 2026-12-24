@@ -1,6 +1,6 @@
 # DRK — Abhängigkeitsmatrix
 
-Erzeugt von `.github/scripts/audit/generate_action_matrix.py` am 2026-12-06; nicht von Hand bearbeiten. Methode und Grenzen: `docs/rotation-flow/14-action-dependency-matrix.md`.
+Erzeugt von `.github/scripts/audit/generate_action_matrix.py` am 2026-12-24; nicht von Hand bearbeiten. Methode und Grenzen: `docs/rotation-flow/14-action-dependency-matrix.md`.
 
 - Basisrotation: `DarkKnightRotation`
 - Rotation: `RotationSolver/Rotations/Tank/DarkKnight/DRK_Reborn.cs`
@@ -8,7 +8,7 @@ Erzeugt von `.github/scripts/audit/generate_action_matrix.py` am 2026-12-06; nic
 
 ## Nutzung
 
-direkt: 41 · ungenutzt: 1 · über andere Aktion: 1
+direkt: 40 · ungenutzt: 1 · über andere Aktion: 2
 
 | Stufe | Aktion | Id | Art | Nutzung |
 |---|---|---|---|---|
@@ -30,7 +30,7 @@ direkt: 41 · ungenutzt: 1 · über andere Aktion: 1
 | Job | Delirium (`DeliriumPvE`) | 7390 | Ability | direkt |
 | Job | Disesteem (`DisesteemPvE`) | 36932 | Weaponskill | direkt |
 | Job | Edge of Darkness (`EdgeOfDarknessPvE`) | 16467 | Ability | direkt |
-| Job | Edge of Shadow (`EdgeOfShadowPvE`) | 16470 | Ability | direkt |
+| Job | Edge of Shadow (`EdgeOfShadowPvE`) | 16470 | Ability | über Edge of Darkness |
 | Job | Flood of Darkness (`FloodOfDarknessPvE`) | 16466 | Ability | direkt |
 | Job | Flood of Shadow (`FloodOfShadowPvE`) | 16469 | Ability | über Flood of Darkness |
 | Job | Grit (`GritPvE`) | 3629 | Ability | direkt |
@@ -105,9 +105,6 @@ direkt: 41 · ungenutzt: 1 · über andere Aktion: 1
 | Dark Missionary | Regel sperrt vorher | Oblation |
 | Delirium | Regel prüft | Souleater |
 | Disesteem | StatusNeed Scorn | Living Shadow |
-| Edge of Shadow | Regel prüft | Hard Slash |
-| Edge of Shadow | Regel prüft | Unmend |
-| Flood of Darkness | Regel prüft | Edge of Darkness |
 | Hard Slash | Regel prüft | Souleater |
 | Impalement | Regel prüft | Torcleaver |
 | Living Shadow | Regel prüft | Hard Slash |
@@ -118,7 +115,6 @@ direkt: 41 · ungenutzt: 1 · über andere Aktion: 1
 | Salt and Darkness | StatusNeed SaltedEarth | Status SaltedEarth |
 | Shadow Wall | Regel prüft | Shadowed Vigil |
 | Shadowed Vigil | Regel prüft | Shadow Wall |
-| Shadowstride | Regel sperrt vorher | Provoke |
 | Souleater | ComboIds | Syphon Strike |
 | Stalwart Soul | ComboIds | Unleash |
 | Syphon Strike | ComboIds | Hard Slash |
@@ -168,7 +164,7 @@ Der Wirktext lässt Werte aus, die eine Eigenschaft oder die Stufe setzt (Potenz
 
 ## Nicht in der Matrix: Limit Breaks
 
-Ohne Eintrag in `ActionId.resx` und ohne Wirktext; RSR castet keine PvE-Limit-Breaks (Konzept 05). `DarkForcePvE`, `ShieldWallPvE`, `StrongholdPvE`
+Ohne Eintrag in `ActionId.resx` und ohne Wirktext; RSR wirkt den Limit Break der vollen Leiste nur ohne anderen Spieler in der Gruppe, über die Stufe, die das Spiel nennt, nicht über die Aktion je Job (Konzept 03, „Limit Break allein“). `DarkForcePvE`, `ShieldWallPvE`, `StrongholdPvE`
 
 ## Nicht direkt genutzt
 

@@ -155,6 +155,7 @@ internal sealed class Service : IDisposable
 					var duration = battleChara.IsEnemySideFigure() ? battleChara.RemainingCastTime : 0f;
 					VfxNewData newVfx = new(battleChara.GameObjectId, path, duration);
 					DataCenter.VfxDataQueue.Enqueue(newVfx);
+					DataCenter.NoteOwnMarker(newVfx);
 					GazeWatch.NoteVfx(newVfx); // A789: a look marker, without walking the queue each frame
 				}
 			}

@@ -86,7 +86,7 @@ public partial struct ActionTargetInfo(IBaseAction action)
 		var range = Range;
 		var config = action.Config;
 		var restrictedDot = config.IsRestrictedDOT;
-		var timeToKill = config.TimeToKill;
+		var timeToKill = action.TimeToKillAsked;
 
 		List<IBattleChara> validTargets = [];
 		foreach (var target in TargetHelper.GetTargetsByRange(range, action.Setting.IsFriendly))
@@ -139,20 +139,11 @@ public partial struct ActionTargetInfo(IBaseAction action)
 			}
 		}
 
-		// Enemies whose spikes damage their attackers (concept 03, A571) are candidates only of an action that removes one of
-		// their statuses - Quelling Wave on Blaze Spikes; every other action leaves them alone.
-		if (!action.Setting.IsFriendly && action.Setting.TargetStatusNeed is { Length: > 0 } && DataCenter.SpikedHostiles.Count > 0
-			&& !skipTargetStatusNeedCheck)
-		{
-			foreach (var spiked in DataCenter.SpikedHostiles.GetObjectInRadius(Range))
-			{
-				if (CheckStatus(spiked, skipStatusProvideCheck, skipTargetStatusNeedCheck) && CanUseTo(spiked)
-					&& action.Setting.CanTarget(spiked) && (targetFilter?.Invoke(spiked) ?? true))
-				{
-					validTargets.Add(spiked);
-				}
-			}
-		}
+		AddOtherSide(validTargets, skipStatusProvideCheck, skipTargetStatusNeedCheck, type, targetOverride, targetFilter);
+		AddSpikedTargets(validTargets, skipStatusProvideCheck, skipTargetStatusNeedCheck, targetFilter);
+		LeaveParrying(validTargets);
+
+		PreferMortalTargets(validTargets);
 
 		// In PvP an action whose text sets a crowd control prefers a target that does not nullify it; with none left it
 		// still hits an immune one for its damage (concept 25, "PvP: Wechselwirkungen und Synergien", A757).
@@ -175,7 +166,7 @@ public partial struct ActionTargetInfo(IBaseAction action)
 		}
 
 		// A770: an action that turns the player to its target takes no target that would turn him into a gaze reaching him
-		// (concept 13, "Nicht in einen Blick drehen").
+		// (concept 03, "Nicht in einen Blick drehen").
 		// A789: melee actions carry range -1 in the sheet, 0 is around oneself; an action that moves the player to its target
 		// faces it until it lands, with or without NeedToFaceTarget (Thunderclap, Slither).
 		var moves = action.Action.AffectsPosition;
@@ -190,7 +181,7 @@ public partial struct ActionTargetInfo(IBaseAction action)
 			// A809: and the while the server keeps the facing after it goes off - its lock (a move's is in its cast time).
 			var keeps = moves ? 0f : ActionManagerEx.CurrentLockTweak?.AbilityWindow(action.ID) ?? 0f;
 
-			// A1007 (concept 13, "Blickrichtung halten vor einem Zwangsmarsch"): close before a march order or throw runs out,
+			// A1007 (concept 03, "Blickrichtung halten vor einem Zwangsmarsch"): close before a march order or throw runs out,
 			// and while the player marches, no target - the facing then is the direction of the march.
 			if (FacingHold.Holds(castTime, startsIn, keeps))
 			{
@@ -247,7 +238,7 @@ public partial struct ActionTargetInfo(IBaseAction action)
 		var range = Range;
 		var config = action.Config;
 		var restrictedDot = config.IsRestrictedDOT;
-		var timeToKill = config.TimeToKill;
+		var timeToKill = action.TimeToKillAsked;
 		var items = TargetHelper.GetTargetsByRange(range + EffectRange, action.Setting.IsFriendly);
 
 		List<IBattleChara> validTargets = [];
@@ -270,6 +261,9 @@ public partial struct ActionTargetInfo(IBaseAction action)
 				validTargets.Add(tar);
 			}
 		}
+
+		AddSpikedAffects(validTargets, range + EffectRange, skipStatusProvideCheck, skipTargetStatusNeedCheck);
+		LeaveParrying(validTargets);
 		return validTargets;
 	}
 
@@ -358,7 +352,10 @@ public partial struct ActionTargetInfo(IBaseAction action)
 		}
 		if (!IsTargetFriendly)
 		{
-			return tar.GameObjectId == Player.Object.GameObjectId || DataCenter.AllHostileTargetIds.Contains(tar.GameObjectId);
+			// Concept 03, "Gegner mit Stacheln": an enemy left alone for its spikes is not in the hostile list; an action
+			// they do not turn back still reaches it, and one they do leaves an enemy of the list alone (A1335).
+			return tar.GameObjectId == Player.Object.GameObjectId
+				|| ((DataCenter.AllHostileTargetIds.Contains(tar.GameObjectId) || DataCenter.SpikedHostiles.Contains(tar)) && !TurnedBackBy(tar));
 		}
 		else
 		{
@@ -628,21 +625,22 @@ public partial struct ActionTargetInfo(IBaseAction action)
 				// (concept 25, "PvP: Ziele unter Guard und Unverwundbarkeit", A757).
 				if (battleChara.HasStatus(false, StatusHelper.PvPGuardStatuses)
 					&& !battleChara.WillStatusEnd((float)action.Info.CastTime, false, StatusHelper.PvPGuardStatuses)
-					&& !ActionTooltip.HandlesGuard(action.Info.ID))
+					&& !ActionTooltip.HandlesGuard(action.Info.ID)
+					&& !PvPDamageTaken.GuardHalved(battleChara))
 				{
 					return false;
 				}
 			}
 			if (action.Info.HasAttackType(AttackType.Magic))
 			{
-				if (battleChara.HasStatus(false, StatusHelper.MagicResistance))
+				if (Resists(battleChara, StatusHelper.MagicResistance))
 				{
 					return false;
 				}
 			}
 			if (action.Info.HasAttackType(AttackType.Physical) || action.Info.HasAttackType(AttackType.Slashing) || action.Info.HasAttackType(AttackType.Piercing) || action.Info.HasAttackType(AttackType.Blunt)) // Physical
 			{
-				if (battleChara.HasStatus(false, StatusHelper.PhysicalResistance))
+				if (Resists(battleChara, StatusHelper.PhysicalResistance))
 				{
 					return false;
 				}
@@ -727,7 +725,7 @@ public partial struct ActionTargetInfo(IBaseAction action)
 		}
 
 		var time = battleChara.GetTTK();
-		return float.IsNaN(time) || time >= timeToKill;
+		return float.IsNaN(time) || time >= timeToKill || action.NoFightFollows(battleChara);
 	}
 
 	#endregion

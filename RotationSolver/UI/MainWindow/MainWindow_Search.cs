@@ -26,7 +26,7 @@ public partial class MainWindow
 			if (searchable is Searchable target && !string.IsNullOrEmpty(path))
 			{
 				if (M3SettingRow.NavigationRow($"##jump_{target.ID}_{target.GetHashCode()}",
-					$"Open {path}", null, FontAwesomeIcon.ExternalLinkAlt, FontAwesomeIcon.ChevronRight,
+					Loc.Text("Open {0}", path), null, FontAwesomeIcon.ExternalLinkAlt, FontAwesomeIcon.ChevronRight,
 					M3.Scheme.Tertiary))
 				{
 					NavigateToFilter(target.Filter);

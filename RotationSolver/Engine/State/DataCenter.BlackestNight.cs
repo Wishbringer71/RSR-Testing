@@ -23,24 +23,69 @@ namespace RotationSolver.Engine.State;
 
 internal static partial class DataCenter
 {
-	/// <summary>
-	/// The share of the player's maximum HP that enemy actions took within the last <paramref name="seconds"/>, after
-	/// the mitigation that stood, from the effect handler's damage records - what a barrier pressed then would have had
-	/// to absorb. For The Blackest Night, whose reward needs its barrier spent within its duration (concept 10, A340).
-	/// </summary>
-	internal static float DamageTakenWithin(float seconds)
+	// What each enemy's action took from the player, with who dealt it: the queue of DamageRec is part of the package and
+	// names no source. Guarded by _damagesLock like it.
+	private static readonly Queue<(DateTime At, float Share, ulong Source)> _streamHits = new(QUEUECAPACITY);
+
+	internal static void AddStreamHit(float share, ulong source)
 	{
-		var now = DateTime.Now;
-		float taken = 0;
-		foreach (var rec in _damages)
+		if (share <= 0f)
 		{
-			if ((now - rec.ReceiveTime).TotalSeconds < seconds)
+			return;
+		}
+
+		lock (_damagesLock)
+		{
+			if (_streamHits.Count >= QUEUECAPACITY)
 			{
-				taken += rec.Ratio;
+				_ = _streamHits.Dequeue();
+			}
+
+			_streamHits.Enqueue((DateTime.Now, share, source));
+		}
+	}
+
+	/// <summary>
+	/// The share of the player's maximum HP that the enemies now striking him take within the next <paramref name="seconds"/>:
+	/// each enemy's damage over the last two GCDs as its rate, after the mitigation that stood and with what a barrier took,
+	/// for as long as it still lives by its time to kill. For The Blackest Night, whose reward needs its barrier spent within
+	/// its duration: a pack that dies under the barrier does not spend it (concept 10, A340, A1430).
+	/// </summary>
+	internal static float StreamAhead(float seconds)
+	{
+		// Two GCDs hold at least one blow of every enemy; a longer window counts blows of enemies already dead.
+		var window = 2 * DefaultGCDTotal;
+		if (window <= 0f)
+		{
+			return 0f;
+		}
+
+		var now = DateTime.Now;
+		var ahead = 0f;
+		lock (_damagesLock)
+		{
+			foreach (var hit in _streamHits)
+			{
+				if ((now - hit.At).TotalSeconds < window)
+				{
+					ahead += hit.Share / window * StrikesFor(hit.Source, seconds);
+				}
 			}
 		}
 
-		return taken;
+		return ahead;
+	}
+
+	// How much of the coming seconds the enemy still strikes: none once it is dead or gone, all of them without an estimate.
+	private static float StrikesFor(ulong source, float seconds)
+	{
+		if (Svc.Objects.SearchById(source) is not IBattleChara enemy || enemy.IsDead)
+		{
+			return 0f;
+		}
+
+		var left = enemy.GetTTK();
+		return float.IsNaN(left) ? seconds : Math.Clamp(left, 0f, seconds);
 	}
 
 	/// <summary>
@@ -65,13 +110,57 @@ internal static partial class DataCenter
 	internal static bool IsFalsifiedTankbusterMarker(string path) => MarkerLockHolds(TankbusterMarkerKey(path));
 
 	/// <summary>
-	/// The entry of a marker in <see cref="OtherConfiguration.TankbusterMarkerWithoutHit"/>: the area and the path. One
+	/// The entry of a marker in <see cref="OtherConfiguration.TankbusterMarkerWithoutHit"/> and
+	/// <see cref="OtherConfiguration.TankbusterMarkerHits"/>: the area, the path and the boss of the moment (A1388: in 24 of
+	/// 64 pairs of area and path, one marker came before different tankbusters, mostly of different bosses). One
 	/// path serves many fights - `tank_lockon02k1` came before five different tankbusters on 23.10.2026 - and a fight in
 	/// which it announces no hit on the marked member would otherwise take it from all the others (A338, A340). An entry
 	/// of the path alone, from before, matches no area and is passed over: the marker counts as a tankbuster again until
 	/// a fight in the area shows otherwise.
 	/// </summary>
-	internal static string TankbusterMarkerKey(string path) => $"{TerritoryID}:{path.ToLowerInvariant()}";
+	internal static string TankbusterMarkerKey(string path)
+	{
+		var key = $"{TerritoryID}:{path.ToLowerInvariant()}";
+		return _markerBoss.Value is var boss && boss != 0 ? $"{key}{MarkerBossMark}{boss}" : key;
+	}
+
+	// Between the path and the name row of the boss in a marker's key; no path holds it.
+	internal const char MarkerBossMark = '@';
+
+	// The name row of the attackable enemy with the most maximum HP, 0 with none: whose fight the marker belongs to. Not the
+	// one who hits - a helper often does - and not the one attacking the marked member, whom nobody may be attacking.
+	private static readonly FrameCached<uint> _markerBoss = new(FindMarkerBoss);
+
+	private static uint FindMarkerBoss()
+	{
+		var name = 0u;
+		var most = 0u;
+		foreach (var hostile in AllHostileTargets)
+		{
+			if (hostile != null && hostile.IsValid() && !hostile.IsDead && hostile.MaxHp > most)
+			{
+				most = hostile.MaxHp;
+				name = hostile.NameId;
+			}
+		}
+
+		return name;
+	}
+
+	/// <summary>
+	/// What followed the marker of <paramref name="key"/>: the boss's own entry, else one without a boss from a file older
+	/// than A1388, which holds for every boss of the area until he has his own.
+	/// </summary>
+	internal static bool TryGetMarkerHit(string key, [System.Diagnostics.CodeAnalysis.NotNullWhen(true)] out TankbusterMarkerHit? hit)
+	{
+		if (OtherConfiguration.TankbusterMarkerHits.TryGetValue(key, out hit))
+		{
+			return true;
+		}
+
+		var mark = key.LastIndexOf(MarkerBossMark);
+		return mark > 0 && OtherConfiguration.TankbusterMarkerHits.TryGetValue(key[..mark], out hit);
+	}
 
 	public static bool IsHostileCastingAOE => _isHostileCastingAoe.Value;
 
@@ -114,17 +203,16 @@ internal static partial class DataCenter
 	/// <summary>
 	/// <see cref="IsHostileCastingAOE"/> for the player's own area defence: under "Skip area defence for
 	/// casts that missed you", a listed cast whose last landing left the living player untouched does
-	/// not count (A205). Only the defence flag reads this; healing ahead and the threat check keep the
-	/// party's view.
+	/// not count (A205), unless it hit two others: the flag opens party mitigation, and they need it (A1312).
+	/// Only the defence flag reads this; every other reader keeps the party's view.
 	/// </summary>
 	public static bool IsHostileCastingAOEForMyDefense =>
 		!Service.Config.SkipAreaCastsThatMissedMe
 			? IsHostileCastingAOE
-			: InCombat && (IsCastingAreaVfx() || (AllHostileTargets != null && IsAnyHostileCastingAreaReachingMe()));
+			: InCombat && (IsCastingAreaVfx() || (AllHostileTargets != null && IsAnyHostileCastingAreaForMyDefense()));
 
-	private static bool IsAnyHostileCastingAreaReachingMe()
+	private static bool IsAnyHostileCastingAreaForMyDefense()
 	{
-		var playerId = Player.Object?.GameObjectId ?? 0;
 		var casters = AreaCasters;
 		for (var i = 0; i < casters.Count; i++)
 		{
@@ -134,9 +222,7 @@ internal static partial class DataCenter
 				continue;
 			}
 
-			// A cast aimed at the player reaches him by definition, whatever happened last time.
-			if (h.CastTargetObjectId == playerId
-				|| !AreaCastReachedPlayer.TryGetValue(h.CastActionId, out var reached) || reached)
+			if (!LastLandingMissedPlayer(h) || AreaCastReachedOthers.ContainsKey(h.CastActionId))
 			{
 				return true;
 			}
@@ -181,82 +267,78 @@ internal static partial class DataCenter
 	/// same coupling had already been found and removed from AreaCastIsWorthMitigating in the same
 	/// session; putting it straight back in a new property makes it a class, not a slip.</para>
 	/// </remarks>
-	public static bool IsHostileCastingLargeArea
+	public static bool IsHostileCastingLargeArea => LargeAreaCast(false);
+
+	/// <summary>
+	/// The same question asked for a mitigation, which spares a gaze where the size rule is on (concept 13, "Gegen einen
+	/// Blick keine Gruppenminderung").
+	/// </summary>
+	internal static bool LargeAreaToMitigate => LargeAreaCast(Service.Config.SkipMitigationForSmallAreaCasts);
+
+	private static bool LargeAreaCast(bool sparesGazes)
 	{
-		get
+		if (!InCombat)
 		{
-			if (!InCombat)
-			{
-				return false;
-			}
-
-			var targets = AreaCasters;
-			if (targets == null)
-			{
-				return false;
-			}
-
-			var actionSheet = Service.GetSheet<Action>();
-			if (actionSheet == null)
-			{
-				return false;
-			}
-
-			for (var i = 0; i < targets.Count; i++)
-			{
-				var h = targets[i];
-				try
-				{
-					if (h == null || !h.IsValid() || h.GameObjectId == 0 || !h.IsCasting || !IsAreaCastEnemy(h))
-					{
-						continue;
-					}
-
-					// The same one-GCD window IsHostileCastingBase uses at its far end, and for the
-					// same reason: answer shortly before the hit, not at the start of the cast. It
-					// also leaves the interrupt its chance - by this point it has happened or it will
-					// not happen at all.
-					var remaining = h.TotalCastTime - h.CurrentCastTime;
-					if (remaining <= 0f || remaining > GCDTime(1))
-					{
-						continue;
-					}
-
-					if (!OtherConfiguration.HostileCastingArea.Contains(h.CastActionId))
-					{
-						continue;
-					}
-
-					if (!AreaShareNow(h.CastActionId, h, out var share) || share < LargeShieldShare)
-					{
-						continue;
-					}
-
-					var action = actionSheet.GetRowOrDefault(h.CastActionId) ?? default;
-					if (action.RowId == 0 || !AreaCastReachesParty(h, action))
-					{
-						continue;
-					}
-
-					// Recorded here as well, and not only in AreaCastIsWorthMitigating, because this
-					// path never passes through it. Without this the healing rule would be blind to
-					// exactly the casts this property exists to catch: the defence would open and
-					// the heal would not - and the standing order is healing before mitigation.
-					_announcedAreaShare = share;
-					_announcedAreaShareConfirmed = OtherConfiguration.AreaShareConfirmed(h.CastActionId);
-					_announcedAreaShareTime = DateTime.Now;
-					_lastAnnouncedAreaAction = h.CastActionId;
-
-					return true;
-				}
-				catch (AccessViolationException ex)
-				{
-					PluginLog.Warning($"AccessViolation in IsHostileCastingLargeArea: {ex.Message}");
-				}
-			}
-
 			return false;
 		}
+
+		var targets = AreaCasters;
+		if (targets == null)
+		{
+			return false;
+		}
+
+		var actionSheet = Service.GetSheet<Action>();
+		if (actionSheet == null)
+		{
+			return false;
+		}
+
+		for (var i = 0; i < targets.Count; i++)
+		{
+			var h = targets[i];
+			if (h == null || !h.IsValid() || h.GameObjectId == 0 || !h.IsCasting || !IsAreaCastEnemy(h))
+			{
+				continue;
+			}
+
+			// The same one-GCD window IsHostileCastingBase uses at its far end, and for the
+			// same reason: answer shortly before the hit, not at the start of the cast. It
+			// also leaves the interrupt its chance - by this point it has happened or it will
+			// not happen at all.
+			var remaining = h.TotalCastTime - h.CurrentCastTime;
+			if (remaining <= 0f || remaining > GCDTime(1))
+			{
+				continue;
+			}
+
+			if (!OtherConfiguration.HostileCastingArea.Contains(h.CastActionId))
+			{
+				continue;
+			}
+
+			if (!AnnouncedShareOf(h.CastActionId, h, out var share) || share < LargeShieldShare
+				|| (sparesGazes && GazeWatch.MissesWhoLooksAway(h.CastActionId)))
+			{
+				continue;
+			}
+
+			var action = actionSheet.GetRowOrDefault(h.CastActionId) ?? default;
+			if (action.RowId == 0 || !AreaCastReachesParty(h, action))
+			{
+				continue;
+			}
+
+			// Recorded here as well, and not only in AreaCastIsWorthMitigating, because this
+			// path never passes through it. Without this the healing rule would be blind to
+			// exactly the casts this property exists to catch: the defence would open and
+			// the heal would not - and the standing order is healing before mitigation.
+			AnnounceAreaShare(h.CastActionId, share);
+
+			return true;
+		}
+
+		return false;
 	}
 
 	/// <summary>
@@ -299,7 +381,7 @@ internal static partial class DataCenter
 					continue;
 				}
 
-				if (IsHostileCastingBase(h, act =>
+				if (IsAreaCastInWindow(h, act =>
 				{
 					if (!OtherConfiguration.HostileCastingArea.Contains(act.RowId)
 						|| !AreaCastReachesParty(h, act))

@@ -1,4 +1,5 @@
 using System.Collections.Concurrent;
+using ECommons.Hooks.ActionEffectTypes;
 
 namespace RotationSolver.Engine.Helpers;
 
@@ -34,7 +35,7 @@ internal static class OwnHitWatch
 
 	private static readonly ConcurrentDictionary<uint, byte> _flatImmuneKinds = new();
 	private static readonly ConcurrentDictionary<(uint Kind, uint Status), byte> _resistedStates = new();
-	private static readonly ConcurrentDictionary<(ulong Target, uint Action), bool> _lastLanded = new();
+	private static readonly ConcurrentDictionary<(ulong Target, uint Action), (bool Applied, DateTime At)> _lastLanded = new();
 	private static readonly ConcurrentDictionary<uint, bool> _undeadKinds = new();
 
 	/// <summary>
@@ -56,7 +57,7 @@ internal static class OwnHitWatch
 
 	/// <summary>
 	/// Until a weak hit beside a plain one has been measured: a weakness doubles the damage of its element (Blue Academy,
-	/// "Basics", a community source; the sheets state no figure). Concept 01, "Schwäche und Immunität der Stufe", A647.
+	/// "Basics", a community source; the sheets state no figure). Concept 22, "Schwäche und Immunität der Stufe", A647.
 	/// </summary>
 	private const float AssumedWeaknessFactor = 2f;
 
@@ -105,6 +106,13 @@ internal static class OwnHitWatch
 		if (DataCenter.IsPvP && target != null && target.HasStatus(false, StatusHelper.PvPGuardStatuses))
 		{
 			return;
+		}
+
+		// The share his statuses let through is taken out here and put in again for the target a kill is weighed against
+		// (PvPDamageTaken, A1489); 1 outside PvP.
+		if (target != null)
+		{
+			potency *= PvPDamageTaken.FactorOf(target);
 		}
 
 		var resistance = MobResistance.Normal;
@@ -163,7 +171,7 @@ internal static class OwnHitWatch
 		}
 	}
 
-	// A889 (concept 01, "Die Rotation als Ganzes"): own hits whose text states no potency - the Beastmaster's combos - per
+	// A1026 (concept 21): own hits whose text states no potency - the Beastmaster's combos - per
 	// action since the level or the area last changed, read in potency through DamagePerPotency.
 	private static readonly Dictionary<uint, (double Damage, int Count)> _unstated = [];
 	private static (int Level, uint Territory) _unstatedAt;
@@ -269,25 +277,49 @@ internal static class OwnHitWatch
 		}
 	}
 
+	private static readonly ConcurrentDictionary<(uint Kind, uint Action), int> _inVain = new();
+
+	/// <summary>
+	/// Counts how often in a row an own spell of low chance did nothing to an enemy kind, a miss included: how the game
+	/// answers the failed chance of a spell that puts on a status is not known, so the count, not the answer, bounds the
+	/// tries against an immune kind.
+	/// </summary>
+	internal static void Tried(uint actionId, IBattleChara target, bool worked)
+	{
+		if (target.BaseId == 0)
+		{
+			return;
+		}
+
+		var tries = _inVain.AddOrUpdate((target.BaseId, actionId), worked ? 0 : 1, (_, n) => worked ? 0 : n + 1);
+		DefenseTrace.Line(worked
+			? $"low-chance spell landed: action {actionId} on {target.Name.TextValue} (kind {target.BaseId})"
+			: $"low-chance spell in vain: action {actionId} on {target.Name.TextValue} (kind {target.BaseId}),"
+				+ $" {tries} in a row - each halves what the next is worth against this kind");
+	}
+
+	/// <summary>How often in a row the low-chance spell did nothing to this enemy's kind (concept 01, A1513).</summary>
+	public static int TriesInVain(IBattleChara? target, uint actionId)
+		=> target != null && _inVain.TryGetValue((target.BaseId, actionId), out var tries) ? tries : 0;
+
 	/// <summary>
 	/// Records whether an own spell put a status on one target when it last hit it, for a status that wears off with
 	/// repeated use (Lightheaded): a hit without it says this enemy is immune for now, not its kind.
 	/// </summary>
 	internal static void Landed(ulong targetId, uint actionId, bool statusApplied)
-	{
-		if (!DataCenter.InCombat)
-		{
-			_lastLanded.Clear();
-		}
-
-		_lastLanded[(targetId, actionId)] = statusApplied;
-	}
+		=> _lastLanded[(targetId, actionId)] = (statusApplied, DateTime.Now);
 
 	/// <summary>
-	/// Whether the spell put a status on this target when it last hit it; null when it has not hit it in this fight.
+	/// Whether the spell put a status on this target when it last hit it; null when it has not hit it in this fight, or so
+	/// long ago that a worn-out stun would land again (<see cref="StunWatch.SecondsUntilFresh"/>): how long the immunity to
+	/// Lightheaded lasts is not measured, and a try in vain costs no more than a filler spell (A1548).
 	/// </summary>
 	public static bool? LastLanded(IBattleChara? target, uint actionId)
-		=> target != null && _lastLanded.TryGetValue((target.GameObjectId, actionId), out var applied) ? applied : null;
+		=> target != null && _lastLanded.TryGetValue((target.GameObjectId, actionId), out var last)
+			&& (DateTime.Now - last.At).TotalSeconds <= StunWatch.SecondsUntilFresh ? last.Applied : null;
+
+	/// <summary>Forgets what the last hits put on each enemy, at the end of a fight.</summary>
+	internal static void EndFight() => _lastLanded.Clear();
 
 	/// <summary>
 	/// Records a hit of a spell whose text raises its potency against undead (Saintly Beam): the damage, against the measured
@@ -308,6 +340,62 @@ internal static class OwnHitWatch
 		{
 			DefenseTrace.Line($"undead kind: {target.Name.TextValue} (kind {target.BaseId}) took {amount} from action {actionId}"
 				+ $" - about {undeadPotency:F0} potency, not {basePotency:F0}");
+		}
+	}
+
+	private static uint _lastBlueSpell;
+	private static bool _stunChainPaid;
+	private static int _stunChainMissed;
+
+	/// <summary>
+	/// Whether Perpetual Ray's 1 s stun has been seen to end before Sharpened Knife's hit: twice at the plain potency and
+	/// never at the raised one. Kept for the session (concept 01, "Perpetueller Strahl", A1511).
+	/// </summary>
+	public static bool StunChainFails => !_stunChainPaid && _stunChainMissed > 1;
+
+	/// <summary>
+	/// Reads from Sharpened Knife's hit right after Perpetual Ray which of its two potencies it dealt. Only a hit that is
+	/// neither critical nor direct, outside Waxing Nocturne - half as much again puts the plain potency beside the
+	/// raised one - and with a damage per potency measured.
+	/// </summary>
+	internal static void StunChain(uint actionId, ActionEffectSet set)
+	{
+		if (set.Action?.CooldownGroup != ActionHelper.GCDCooldownGroup)
+		{
+			return;
+		}
+
+		var before = _lastBlueSpell;
+		_lastBlueSpell = actionId;
+		var perPotency = DamagePerPotency;
+		if (actionId != (uint)ActionID.SharpenedKnifePvE || before != (uint)ActionID.PerpetualRayPvE || _stunChainPaid
+			|| float.IsNaN(perPotency) || StatusHelper.PlayerHasStatus(true, StatusID.WaxingNocturne)
+			|| !ActionTooltip.TryPotencyOn(actionId, 1, out var plain) || !ActionTooltip.TryStunnedPotency(actionId, out var raised))
+		{
+			return;
+		}
+
+		foreach (var effect in set.TargetEffects)
+		{
+			var amount = 0u;
+			effect.ForEach(entry =>
+			{
+				if (ActionEffectReading.IsPlainHit(entry))
+				{
+					amount += ActionEffectReading.DamageOnTarget(entry);
+				}
+			});
+			if (amount == 0)
+			{
+				continue;
+			}
+
+			var dealt = amount / perPotency;
+			_stunChainPaid = Math.Abs(dealt - raised) < Math.Abs(dealt - plain);
+			_stunChainMissed += _stunChainPaid ? 0 : 1;
+			DefenseTrace.Line($"stun chain: Sharpened Knife after Perpetual Ray dealt about {dealt:F0} potency - "
+				+ (_stunChainPaid ? $"the stun held ({raised:F0})" : $"the stun was over ({plain:F0}), time {_stunChainMissed}"));
+			return;
 		}
 	}
 

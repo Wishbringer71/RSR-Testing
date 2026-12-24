@@ -3,7 +3,7 @@ namespace RotationSolver.Rotations.Melee.Dragoon;
 [Rotation("Reborn", CombatType.PvE, GameVersion = "7.58", RotationType = RotationType.Reborn)]
 [SourceCode(Path = "main/Rotations/Melee/Dragoon/DRG_Reborn.cs")]
 
-public sealed class DRG_Reborn : DragoonRotation
+public sealed partial class DRG_Reborn : DragoonRotation
 {
 	#region Config Options
 	[RotationConfig(CombatType.PvE, Name = "Use Doom Spike for damage uptime if out of melee range even if it breaks combo")]
@@ -96,7 +96,7 @@ public sealed class DRG_Reborn : DragoonRotation
 	{
 		// Dragoon special rule: no weave straight after Stardiver. On the universal layer, so it
 		// yields when the party is in danger (concept 08, "Die Abwehrsperren").
-		if (HoldAreaDefense(IsLastAction(false, StardiverPvE), "Dragoon: right after Stardiver"))
+		if (HoldAreaDefenseForDamage(IsLastAction(false, StardiverPvE), "Dragoon: right after Stardiver"))
 		{
 			return base.DefenseAreaAbility(nextGCD, out act);
 		}
@@ -117,7 +117,7 @@ public sealed class DRG_Reborn : DragoonRotation
 	[RotationDesc(ActionID.FeintPvE)]
 	protected sealed override bool DefenseSingleAbility(IAction nextGCD, out IAction? act)
 	{
-		if (HoldSingleDefense(IsLastAction(false, StardiverPvE), "Dragoon: right after Stardiver"))
+		if (HoldSingleDefenseForDamage(IsLastAction(false, StardiverPvE), "Dragoon: right after Stardiver"))
 		{
 			return base.DefenseSingleAbility(nextGCD, out act);
 		}
@@ -168,7 +168,7 @@ public sealed class DRG_Reborn : DragoonRotation
 
 		if (DisembowelPvE.EnoughLevel)
 		{
-			if (!HasPowerSurge)
+			if (!HasPowerSurge && !PackGivesNoPowerSurge(nextGCD))
 			{
 				return base.AttackAbility(nextGCD, out act);
 			}
@@ -181,8 +181,9 @@ public sealed class DRG_Reborn : DragoonRotation
 				(HasBattleLitany || LOTDTime > 0 ||
 				 LanceChargePvE.Cooldown.IsCoolingDown || BattleLitanyPvE.Cooldown.IsCoolingDown);
 
-			// Concept 14, "Dragoon, Life Surge im Burst" (A933): Heavens' Thrust or Drakesbane follows every lesser
-			// finisher within two GCDs, so a lesser one takes Life Surge only when Battle Litany ends before the next GCD.
+			// Concept 01, "Life Surge nur auf die großen Finisher" (A933): Heavens' Thrust or Drakesbane follows every
+			// lesser finisher within two GCDs, so a lesser one takes Life Surge only when Battle Litany ends before the
+			// next GCD.
 			var lsOnAltFinishersDuringBuff =
 				HasBattleLitany &&
 				LOTDTime > 0 &&
@@ -198,7 +199,7 @@ public sealed class DRG_Reborn : DragoonRotation
 				 HasBattleLitany && HasLanceCharge && LOTDTime > 0 &&
 				 nextGCD.IsTheSameTo(true, ChaoticSpringPvE, LanceBarragePvE, WheelingThrustPvE, FangAndClawPvE));
 
-			var lifeSurgeReady = lsOnBigHit || lsOnAltFinishersDuringBuff || lsLowLevel;
+			var lifeSurgeReady = lsOnBigHit || lsOnAltFinishersDuringBuff || lsLowLevel || IsLastPackStep(nextGCD);
 
 			// Hold Lance Charge briefly so it lines up with Battle Litany.
 			if ((!BattleLitanyPvE.EnoughLevel || !BattleLitanyPvE.Cooldown.IsCoolingDown || !BattleLitanyPvE.Cooldown.WillHaveOneCharge(10))
@@ -223,7 +224,7 @@ public sealed class DRG_Reborn : DragoonRotation
 			return true;
 		}
 
-		if ((BattleLitanyPvE.EnoughLevel && HasBattleLitany) || (!BattleLitanyPvE.EnoughLevel))
+		if (HasBattleLitany || !BattleLitanyPvE.EnoughLevel || !BattleLitanyPvE.IsEnabled || !IsBurst)
 		{
 			if ((DragonfireDiveMoving || (!DragonfireDiveMoving && !IsMoving)) && DragonfireDivePvE.CanUse(out act))
 			{
@@ -243,7 +244,7 @@ public sealed class DRG_Reborn : DragoonRotation
 			}
 		}
 
-		if (!HighJumpPvE.EnoughLevel && LanceChargePvE.Cooldown.IsCoolingDown)
+		if (!HighJumpPvE.EnoughLevel && !WaitsFor(LanceChargePvE, inBurst: true))
 		{
 			if (JumpPvE.CanUse(out act))
 			{
@@ -251,7 +252,7 @@ public sealed class DRG_Reborn : DragoonRotation
 			}
 		}
 
-		if (GeirskogulPvE.Cooldown.IsCoolingDown || LOTDTime > 0)
+		if (!WaitsFor(GeirskogulPvE) || LOTDTime > 0)
 		{
 			if (HighJumpPvE.CanUse(out act))
 			{

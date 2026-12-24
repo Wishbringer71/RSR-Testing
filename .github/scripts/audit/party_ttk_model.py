@@ -15,7 +15,8 @@ net of every heal, both scored and corrected the same way afterwards (ScoreTtkFo
   REG0   REG without the correction
   MAX    the larger rate of SINCE and REG, then corrected - whichever sees the steeper fall
   ANCHOR SINCE whose first sample moves on to any later one at or above it - the fall since health last stood that
-         high, so a level above the first damaged sample no longer blinds it; ComputeTTK since A356
+         high, so a level above the first damaged sample no longer blinds it; ComputeTTK since A356. Full health counts
+         like any other level, and the mean takes only samples since the start (A1543)
 
 Measured per estimator over constructed fights, in the seconds of danger - the health at the landing below 60 % and
 more than 10 points below now: blind seconds, where the estimator gives no rate and the forecast sees nothing, and the
@@ -60,16 +61,16 @@ def since_rate(hist, t, history=HISTORY):
 
 def anchor_rate(hist, t):
     recent = [(at, r) for at, r in hist if t - at < HISTORY]
-    damaged = [(at, r) for at, r in recent if r != 1.0]
-    if not damaged:
+    if not recent:
         return math.nan
-    start, first = damaged[0]
-    for at, r in damaged[1:]:
-        if r >= first:
-            start, first = at, r
+    begin = 0
+    for i, (_, r) in enumerate(recent):
+        if r >= recent[begin][1]:
+            begin = i
+    start, first = recent[begin]
     if t - start < SINCE_START:
         return math.nan
-    window = [r for _, r in damaged[-SINCE_WINDOW:]]
+    window = [r for _, r in recent[begin:][-SINCE_WINDOW:]]
     diff = first - sum(window) / len(window)
     if diff <= 0:
         return math.nan

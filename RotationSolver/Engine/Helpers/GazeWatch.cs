@@ -13,7 +13,7 @@ using System.Text.RegularExpressions;
 namespace RotationSolver.Engine.Helpers;
 
 /// <summary>
-/// Gazes that reach the player, whether an action would look into one, and turning away before one lands (concept 13,
+/// Gazes that reach the player, whether an action would look into one, and turning away before one lands (concept 03,
 /// "Nicht in einen Blick drehen", "Zeitraum und Wegdrehen" and "Umkehrung und Auge zur Laufzeit", A770, A772, A774, A776).
 /// An action that needs to face its target turns the player towards it when pressed, and the player keeps that heading; a
 /// gaze hits whoever looks at its eye as it lands, an inverted gaze whoever looks away. Every gaze is an eye with a place,
@@ -104,6 +104,11 @@ internal static partial class GazeWatch
 		public bool Inverted;
 		public float Duration;
 		public bool NoEyeTraced;
+
+		// A1264: when the bar of an eye's cast ends; the gaze falls with it, about 0.2 s before the marker's own time runs out.
+		public DateTime BarEnd = DateTime.MaxValue;
+		// How long before the marker resolves its eyes' bars end (BarEndsAhead).
+		public float BarAhead;
 		// The eyes' ids (A827): a marker outlives the frame its eyes were matched in.
 		public readonly List<ulong> Eyes = [];
 	}
@@ -388,7 +393,7 @@ internal static partial class GazeWatch
 			return null;
 		}
 
-		// A791: the server keeps an action's facing for a while after it (concept 13, "Richtung einer Aktion"), so the safe
+		// A791: the server keeps an action's facing for a while after it (concept 03, "Richtung einer Aktion"), so the safe
 		// facing is chosen against every gaze landing within the lead plus this action's lock.
 		_lastOrientedAction = DateTime.Now;
 		var horizon = ActionManagerEx.CurrentLockTweak?.AbilityWindow(actionId) ?? 0f;
@@ -497,7 +502,7 @@ internal static partial class GazeWatch
 		return !_failedAt.TryGetValue(learned, out var first) || (DateTime.Now - first).TotalSeconds > window;
 	}
 
-	// A783 (concept 13, "Lernen und gestufter Rückfall"): every gaze within the reach when RSR turned, chose a facing or
+	// A783 (concept 03, "Lernen und gestufter Rückfall"): every gaze within the reach when RSR turned, chose a facing or
 	// refused an action.
 	private static void Watch(List<Gazer> gazers, float reach)
 	{
@@ -629,7 +634,7 @@ internal static partial class GazeWatch
 	}
 
 	/// <summary>
-	/// The one rule of learning (A809, concept 13, "Lernen und gestufter Rückfall"), per gaze for the build: nothing learned
+	/// The one rule of learning (A809, concept 03, "Lernen und gestufter Rückfall"), per gaze for the build: nothing learned
 	/// yet - RSR only holds for it, or leaves it where the packet refutes RSR's eye and sense; only holding - a second hit
 	/// after the first's mechanic leaves it; left - stays left. What is learned is read here, never from the pending.
 	/// </summary>
@@ -841,7 +846,19 @@ internal static partial class GazeWatch
 	// What a failure is learned under: the gaze itself - a cast's row, a marker's kind, a status's id. A809 (seventh
 	// review, M1): not the cast's name - Angra Mainyu, the Crucible's Ahriman and Destrudo share "Mortal Gaze", and a
 	// failure on one released the others. A helper's twin is judged by the same packet and learns under its own row.
-	private static ulong LearnKey(Gazer gazer) => (ulong)(uint)HashCode.Combine(gazer.From, gazer.Id);
+	private static ulong LearnKey(Gazer gazer) => LearnKey(gazer.From, gazer.Id);
+
+	private static ulong LearnKey(Origin from, uint id) => (ulong)(uint)HashCode.Combine(from, id);
+
+	/// <summary>
+	/// Whether a cast of this action misses whoever looks away (concept 13, "Gegen einen Blick keine Gruppenminderung",
+	/// A1266): one read as a gaze, unless a packet of this session refuted that reading.
+	/// </summary>
+	internal static bool MissesWhoLooksAway(uint actionId)
+	{
+		return KindOf(actionId) == Kind.Gaze
+			&& (!_distrusted.TryGetValue(LearnKey(Origin.Cast, actionId), out var holdOnly) || holdOnly);
+	}
 
 	private static string ActionName(uint actionId)
 	{
@@ -1139,11 +1156,23 @@ internal static partial class GazeWatch
 	/// <summary>Whether a gaze on the player is due: walking turns the figure (concept 02, A928).</summary>
 	internal static bool AnyPending() => Gazers().Count > 0;
 
+	/// <summary>Seconds until the next gaze on the player lands; float.MaxValue without one (concept 03, A1396).</summary>
+	internal static float LandsIn()
+	{
+		var next = float.MaxValue;
+		foreach (var gazer in Gazers())
+		{
+			next = Math.Min(next, gazer.Left);
+		}
+
+		return next;
+	}
+
 	// Every gaze on the player with its eye and the seconds left, once per frame.
 	private static List<Gazer> Gazers()
 	{
-		var now = Environment.TickCount64;
-		if (_gazersTick != long.MinValue && now - _gazersTick < DataCenter.FrameCacheMs)
+		var now = DataCenter.Frame;
+		if (_gazersTick != long.MinValue && now == _gazersTick)
 		{
 			return _gazers;
 		}
@@ -1339,7 +1368,7 @@ internal static partial class GazeWatch
 			if (NearestNamed(player, gaze.Enemy) is { } enemy)
 			{
 				// The text says what petrifies: looking at the enemy, so the gaze is normal; looking away, so it is inverted.
-				_gazers.Add(new Gazer(enemy.Position, (ulong)(uint)HashCode.Combine((uint)status.StatusId, status.SourceObject.ObjectId), gaze.Inverted, status.RemainingTime,
+				_gazers.Add(new Gazer(enemy.Position, (ulong)(uint)HashCode.Combine((uint)status.StatusId, status.SourceObject.ObjectId), gaze.Inverted, StatusCountdown.Left(in status),
 					Origin.PlayerStatus, status.StatusId, enemy.GameObjectId));
 			}
 		}
@@ -1367,9 +1396,8 @@ internal static partial class GazeWatch
 	}
 
 	// "Look" and "no look" markers on the player (A776). The eyes are the enemies whose cast ends with the marker - within
-	// the lead of each other - and among them the largest (A786: until then the largest casting, whatever it cast; with
-	// "Look" a wrong eye turns the player away from the real one). Without a measured lead every cast counts, and RSR
-	// only holds then.
+	// the lead of each other - and among them the largest (A786). With "Look" a wrong eye turns the player away from the
+	// real one, so a cast that ends at another time never counts.
 	/// <summary>
 	/// A visual effect created on a figure (Service.ActorVfxCreateDetour): a "look" or "no look" marker on the player is
 	/// remembered here, so no frame walks the effect queue (A789).
@@ -1386,6 +1414,20 @@ internal static partial class GazeWatch
 		_markers.Add(new MarkerWatch { Seen = DateTime.Now, Inverted = !match.Groups["no"].Success, Duration = seconds });
 	}
 
+	// How long before it resolves this cast's bar ends: the zone's longest delay from a bar's end to its packet, and before
+	// one is measured what the cast itself states - its time on the sheet less the bar the game shows (concept 03, A1320).
+	private static float BarEndsAhead(IBattleChara caster)
+	{
+		if (_landingMost > 0f)
+		{
+			return _landingMost;
+		}
+
+		return Service.GetSheet<Lumina.Excel.Sheets.Action>().GetRowOrDefault(caster.CastActionId) is { } row
+			? Math.Max(0f, row.CastSeconds() - caster.TotalCastTime)
+			: 0f;
+	}
+
 	private static void AddMarkers(float lead)
 	{
 		var now = DateTime.Now;
@@ -1395,15 +1437,15 @@ internal static partial class GazeWatch
 		// 0.3 s before the server resolves it.
 		for (var i = _markers.Count - 1; i >= 0; i--)
 		{
-			if ((now - _markers[i].Seen).TotalSeconds > _markers[i].Duration + _landingMost + finite)
+			if ((now - _markers[i].Seen).TotalSeconds > _markers[i].Duration + Math.Max(_landingMost, _markers[i].BarAhead) + finite)
 			{
 				_markers.RemoveAt(i);
 			}
 		}
 
 		// The eye's cast ends with the marker: its bar ends up to the zone's delay to the packet, plus a lead or a frame,
-		// before it. Without that delay measured every cast counts (A791: independent of the lead).
-		var tolerance = _landingMost > 0f ? _landingMost + (float.IsInfinity(lead) ? AnimationLockTweak.MeanFrameTime : lead) : float.PositiveInfinity;
+		// before it (A791: independent of the lead).
+		var margin = float.IsInfinity(lead) ? AnimationLockTweak.MeanFrameTime : lead;
 		foreach (var marker in _markers)
 		{
 			var left = Math.Max(0f, marker.Duration - (float)(now - marker.Seen).TotalSeconds);
@@ -1417,13 +1459,15 @@ internal static partial class GazeWatch
 				anyCasting |= Live(id) is { IsCasting: true };
 			}
 
-			if (marker.Eyes.Count == 0 || (!anyCasting && left > tolerance))
+			var bar = float.MaxValue;
+
+			if (marker.Eyes.Count == 0 || (!anyCasting && left > Math.Max(_landingMost, marker.BarAhead) + margin))
 			{
 				_largest.Clear();
 				var radius = 0f;
 				foreach (var caster in DataCenter.CastingEnemies)
 				{
-					if (caster == null || !caster.IsCasting || MathF.Abs(caster.TotalCastTime - caster.CurrentCastTime - left) > tolerance)
+					if (caster == null || !caster.IsCasting || MathF.Abs(caster.TotalCastTime - caster.CurrentCastTime - left) > BarEndsAhead(caster) + margin)
 					{
 						continue;
 					}
@@ -1443,8 +1487,11 @@ internal static partial class GazeWatch
 				if (_largest.Count > 0)
 				{
 					marker.Eyes.Clear();
+					marker.BarEnd = DateTime.MaxValue;
+					marker.BarAhead = 0f;
 					foreach (var eye in _largest)
 					{
+						marker.BarAhead = Math.Max(marker.BarAhead, BarEndsAhead(eye));
 						marker.Eyes.Add(eye.GameObjectId);
 					}
 
@@ -1458,6 +1505,26 @@ internal static partial class GazeWatch
 				marker.NoEyeTraced = true;
 				DefenseTrace.Line($"gaze: marker to look {(marker.Inverted ? "at" : "away from")} {left:F1} s before it resolves - no eye found, no cast ends with it");
 			}
+
+			// A1264: only a bar that ends within its delay before the marker is the gaze's own.
+			foreach (var id in marker.Eyes)
+			{
+				if (Live(id) is { IsCasting: true } eye)
+				{
+					var remaining = eye.TotalCastTime - eye.CurrentCastTime;
+					if (left - remaining >= 0f && left - remaining <= BarEndsAhead(eye))
+					{
+						bar = Math.Min(bar, remaining);
+					}
+				}
+			}
+
+			if (bar < float.MaxValue)
+			{
+				marker.BarEnd = now.AddSeconds(bar);
+			}
+
+			left = Math.Clamp((float)(marker.BarEnd - now).TotalSeconds, 0f, left);
 
 			foreach (var id in marker.Eyes)
 			{
@@ -1531,7 +1598,7 @@ internal static partial class GazeWatch
 			return known;
 		}
 
-		if (GazeActions.Unsure.Contains(actionId))
+		if (GazeActions.Unsure.Contains(actionId) || GazeActions.Others.Contains(actionId))
 		{
 			return _kinds[actionId] = Kind.None;
 		}
@@ -1556,8 +1623,9 @@ internal static partial class GazeWatch
 		{
 			var name = action.Name.ExtractText();
 			// A846: the name speaks only for a namesake without a cast mark of its own, as a helper's is. One with another
-			// mark is a different attack - Mortal Ray (#48143) is a raidwide with Doom to both BossMods, not a gaze.
-			var unmarked = action.VFX.RowId == 0;
+			// mark is a different attack - Mortal Ray (#48143) is a raidwide with Doom to both BossMods, not a gaze. A1265: nor
+			// does it speak for one that draws its area on the ground (Omen).
+			var unmarked = action.VFX.RowId == 0 && action.Omen.RowId == 0;
 			kind = (action.VFX.RowId == GazeCastVfx && (texts == null || !texts.InvertedAll.Contains(name)))
 				|| (unmarked && texts != null && texts.GazeNames.Contains(name)) ? Kind.Gaze
 				: unmarked && texts != null && texts.InvertedNames.Contains(name) ? Kind.Inverted

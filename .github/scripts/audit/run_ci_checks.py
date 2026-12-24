@@ -7,21 +7,30 @@ never called it). Reading the steps from build.yaml keeps this runner from agein
 Steps that need the upstream remote (fetched by a shell step in the workflow) expect it to be
 present locally as `upstream`.
 
-The models (the workflow's MODELS line) run as the workflow runs them: only when their own script
-changed - here against the branch's upstream, so uncommitted and unpushed edits count - and all of
-them with --models. They read no plugin code, so a run without a change to them says nothing new
-(A323).
+The models (the workflow's MODELS line) run as the workflow runs them: only when their code or the code of a local
+module they import changed (model_code_changed.py, one place for both, A1190) - here against the branch's upstream, so
+uncommitted and unpushed edits count - and all of them with --models. They read no plugin code, so a run without a
+change to them says nothing new (A323).
 
 New files must be staged first: the scripts take their file lists from git's index (`git ls-files`),
 so a file git does not track yet is invisible to them, and the run would pass where the workflow on
 the commit fails (A886: a new setting without a tooltip passed here and failed on f6093e4ba). The
 runner refuses while such files exist.
+
+The steps run side by side, one per processor: none writes into the working tree or reads what another prints, their
+self-tests build their cases in temporary directories. Every step runs whatever another one finds, and the report keeps
+the workflow's order.
 """
+import concurrent.futures
+import os
 import pathlib
 import re
 import shlex
 import subprocess
 import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import model_code_changed  # noqa: E402
 
 WORKFLOW = pathlib.Path('.github/workflows/build.yaml')
 STEP = re.compile(r'^\s*run:\s*(python3\s+\S+\.py(?:\s+[^#\n]*)?)\s*$')
@@ -38,17 +47,55 @@ def models(text):
     return match.group(1).split() if match else []
 
 
-def changed_models(names):
-    """The models whose script differs from the branch's upstream (or from HEAD without one)."""
-    paths = [f'{AUDIT}{name}.py' for name in names]
+def unlisted_models(names, scripts):
+    """The model scripts (*_model.py) the MODELS line does not name: they would run nowhere, and a self-test that fails
+    in one of them would stay unseen."""
+    return sorted(s for s in scripts if s.endswith('_model') and s not in names)
+
+
+def working_read(rev, name):
+    """The source of module name at rev, or in the working tree for rev None; None where it does not exist."""
+    if rev is not None:
+        return model_code_changed.git_read(rev, name)
+    path = pathlib.Path(f'{AUDIT}{name}.py')
+    return path.read_text(encoding='utf-8') if path.exists() else None
+
+
+def changed_models(names, read=working_read):
+    """The models whose code, or the code of a local module they import, differs between the branch's upstream (or
+    HEAD without one) and the working tree."""
     base = subprocess.run(['git', 'rev-parse', '--abbrev-ref', '@{upstream}'], capture_output=True, text=True)
     against = base.stdout.strip() if base.returncode == 0 else 'HEAD'
-    diff = subprocess.run(['git', 'diff', '--name-only', against, '--', *paths], capture_output=True, text=True)
-    touched = set(diff.stdout.split())
-    return [name for name in names if f'{AUDIT}{name}.py' in touched]
+    return [name for name in names if model_code_changed.changed(read, against, None, name)]
+
+
+def run_step(command):
+    result = subprocess.run(shlex.split(command), capture_output=True, text=True)
+    return result.returncode, result.stdout + result.stderr
+
+
+def run_all(commands, run=run_step, say=print):
+    """The commands that failed, in the order given; every one runs."""
+    failed = []
+    with concurrent.futures.ThreadPoolExecutor(max_workers=os.cpu_count() or 1) as pool:
+        for command, (code, output) in zip(commands, pool.map(run, commands)):
+            say(f'-- {command}')
+            if code != 0:
+                failed.append(command)
+                say(f'== FAILED: {command} (exit {code})')
+                say(output.strip()[-2000:])
+    return failed
 
 
 def self_test():
+    # Side by side: a failure is reported under its own step and stops no other one.
+    ran, said = [], []
+    def fake(command):
+        ran.append(command)
+        return (1, 'broken b') if command in ('b', 'd') else (0, 'fine')
+    assert run_all(['a', 'b', 'c', 'd'], fake, said.append) == ['b', 'd'], 'the failed steps are named, in order'
+    assert sorted(ran) == ['a', 'b', 'c', 'd'], 'a failure stops no other step'
+    assert said[:4] == ['-- a', '-- b', '== FAILED: b (exit 1)', 'broken b'], said
     sample = (
         "      - name: A\n        run: python3 .github/scripts/audit/check_a.py\n"
         "      - name: B\n        run: python3 .github/scripts/audit/check_b.py --check\n"
@@ -60,8 +107,18 @@ def self_test():
                      'python3 .github/scripts/audit/check_b.py --check'], found
     assert models('        run: |\n          MODELS="m_one m_two"\n') == ['m_one', 'm_two'], 'the models line is read'
     assert models("no such line") == [], "without a models line there are none"
+    assert unlisted_models(['a_model', 'phases'], ['a_model', 'b_model', 'check_x']) == ['b_model'], \
+        'a model script the line does not name is reported, a listed one and a check are not'
+    # A1190: a model runs when a module it imports changed, not when only a comment of its own did.
+    sources = {('base', 'm'): 'import h\nprint(h.f())\n', ('base', 'h'): 'def f():\n    return 1\n',
+               (None, 'm'): 'import h\nprint(h.f())  # reworded\n', (None, 'h'): 'def f():\n    return 2\n',
+               ('base', 'n'): 'print(1)\n', (None, 'n'): 'print(1)  # reworded\n'}
+    def read(rev, name):
+        return sources.get(('base' if rev is not None else None, name))
+    assert changed_models(['m', 'n'], read) == ['m'], 'an imported module\'s code runs a model, a comment does not'
     print('self-test ok: single-line Python steps are read with their arguments; '
-          'block scripts and other tools are left out')
+          'block scripts and other tools are left out; a model missing from the list is reported; a model runs on changed code of an imported module, '
+          'not on a comment')
 
 
 def untracked_files():
@@ -86,6 +143,10 @@ def main():
     text = WORKFLOW.read_text(encoding='utf-8')
     found = steps(text)
     named = models(text)
+    unlisted = unlisted_models(named, [path.stem for path in pathlib.Path(AUDIT).glob('*.py')])
+    if unlisted:
+        print('model(s) missing from the MODELS line of the workflow, so nothing runs them:', ', '.join(unlisted))
+        return 2
     chosen = named if '--models' in sys.argv[1:] else changed_models(named)
     found += [f'python3 {AUDIT}{name}.py' for name in chosen]
     skipped = [name for name in named if name not in chosen]
@@ -107,15 +168,7 @@ def main():
         print(f'skipped on request: {name}')
     found = [s for s in found if pathlib.Path(shlex.split(s)[1]).stem not in skip]
 
-    failed = []
-    for command in found:
-        print(f'-- {command}', flush=True)
-        result = subprocess.run(shlex.split(command), capture_output=True, text=True)
-        if result.returncode != 0:
-            failed.append(command)
-            print(f'== FAILED: {command} (exit {result.returncode})')
-            print((result.stdout + result.stderr).strip()[-2000:])
-
+    failed = run_all(found, say=lambda line: print(line, flush=True))
     print(f'{len(found)} workflow step(s) run, {len(failed)} failed.')
     return 1 if failed else 0
 

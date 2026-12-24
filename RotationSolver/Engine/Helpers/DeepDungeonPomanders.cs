@@ -41,6 +41,12 @@ internal static class DeepDungeonPomanders
 	private static readonly Dictionary<uint, (int Effect, float Radius)> _byItem = [];
 	private static readonly HashSet<int> _refused = [];
 	private static bool _fought;
+
+	// Whether the last frame was free after a GCD, and whether this one is the first such frame. The report of a cast can come after
+	// the first free frame, so both conditions count together.
+	private static bool _wasFreeAfterGcd;
+	private static bool _firstFreeAfterGcd;
+	private static DateTime _usedAt = DateTime.MinValue;
 	private static byte _floor;
 
 	// Witching acts at once, and the transformed enemies still aim at you while you stay in the critical class; the next one
@@ -57,6 +63,9 @@ internal static class DeepDungeonPomanders
 		var framework = EventFramework.Instance();
 		var dungeon = framework != null && DataCenter.IsInDeepDungeons ? framework->GetInstanceContentDeepDungeon() : null;
 		var player = Player.Object;
+		var free = dungeon != null && player != null && IActionHelper.IsLastActionGCD() && Free(player);
+		_firstFreeAfterGcd = free && !_wasFreeAfterGcd;
+		_wasFreeAfterGcd = free;
 		if (dungeon == null || player == null || player.IsDead || !Service.Config.UseDeepDungeonPomanders)
 		{
 			_refused.Clear();
@@ -113,7 +122,7 @@ internal static class DeepDungeonPomanders
 		for (var effect = 0; effect < Effects.Length; effect++)
 		{
 			var when = Effects[effect].When;
-			if ((when == Moment.AgainstBoss && !boss) || (when != Moment.AgainstBoss && !critical))
+			if ((when == Moment.AgainstBoss && (!boss || !SparesTheNextGcd())) || (when != Moment.AgainstBoss && !critical))
 			{
 				continue;
 			}
@@ -142,11 +151,28 @@ internal static class DeepDungeonPomanders
 				var name = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.DeepDungeonItem>(ClientLanguage.English)?
 					.GetRowOrDefault(slots[slot].RowId)?.Name.ExtractText() ?? slots[slot].RowId.ToString();
 				dungeon->UsePomander((uint)slot);
+				NoteUse();
 				_pending = (slot, held.Count, DateTime.Now, name);
 				DefenseTrace.Line($"deep dungeon: {name} (slot {slot}, {held.Count} held) - "
 					+ (when == Moment.AgainstBoss ? (DataCenter.InCombat ? "a boss is fighting" : "a boss stands in sight before the pull")
 						: when == Moment.BeforeDeath
 						? "you stand in the critical class" : "you stand in the critical class and are attacked in its radius"));
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	// Raising works on the floor: the next death is caught already.
+	internal static unsafe bool RaisingStands(InstanceContentDeepDungeon* dungeon, Lumina.Excel.Sheets.DeepDungeon definition)
+	{
+		var slots = definition.PomanderSlot;
+		for (var slot = 0; slot < slots.Count && slot < dungeon->Items.Length; slot++)
+		{
+			var effect = Describe(slots[slot].RowId).Effect;
+			if (effect >= 0 && Effects[effect].When == Moment.BeforeDeath && dungeon->Items[slot].IsActive)
+			{
 				return true;
 			}
 		}
@@ -160,6 +186,23 @@ internal static class DeepDungeonPomanders
 		var actions = FFXIVClientStructs.FFXIV.Client.Game.ActionManager.Instance();
 		return actions != null && actions->AnimationLock <= 0f && !player.IsCasting;
 	}
+
+	/// <summary>
+	/// Whether a use now delays the next GCD as little as it can. Each use locks the actions for about 2.1 s (BossMod's figure); in the
+	/// first free moment after a GCD that lock runs into its recast, at the end of the recast it would delay the next GCD by all of it.
+	/// One use per GCD, pomanders and stones together: the moment after its lock is free again, and a second one would push the next
+	/// GCD by its whole lock (A1561). Outside combat, or with no recast running and nobody to strike, there is nothing to wait for.
+	/// A rescue never asks.
+	/// </summary>
+	internal static bool SparesTheNextGcd()
+	{
+		return !DataCenter.InCombat
+			|| (DataCenter.DefaultGCDRemain <= 0f && !DataCenter.HasHostilesInMaxRange)
+			|| (_firstFreeAfterGcd && DateTime.Now - _usedAt > DataCenter.TimeSinceLastAction);
+	}
+
+	/// <summary>A pomander or a stone went out.</summary>
+	internal static void NoteUse() => _usedAt = DateTime.Now;
 
 	// Which of the effects an item has, and the radius of its action; -1 for none of them. Read once per item.
 	private static (int Effect, float Radius) Describe(uint itemId)

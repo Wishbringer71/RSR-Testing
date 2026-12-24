@@ -63,7 +63,7 @@ internal static partial class DataCenter
 	public static readonly ConcurrentDictionary<uint, DateTime> MitigatedInterruptibleCast = new();
 
 	/// <summary>
-	/// Every small area action a predicted mitigation was held back for, and when it last happened.
+	/// Every small area action a predicted mitigation was held back for since loading, and when it last happened.
 	/// Same purpose as the two above: a mitigation that waits looks exactly like one that never
 	/// triggered, so without this the rule cannot be tested by switching it on.
 	/// </summary>
@@ -93,10 +93,16 @@ internal static partial class DataCenter
 
 	/// <summary>
 	/// Whether the last landing of each listed area cast reached the player, for this session. Written
-	/// by the effect handler, read by <see cref="IsAnyHostileCastingAreaReachingMe"/> under
+	/// by the effect handler, read by <see cref="LastLandingMissedPlayer"/> under
 	/// "Skip area defence for casts that missed you" (A205).
 	/// </summary>
 	internal static readonly ConcurrentDictionary<uint, bool> AreaCastReachedPlayer = new();
+
+	/// <summary>
+	/// The listed area casts whose last landing missed the player and hit at least two party members, for this session. Of
+	/// ten such landings nine hit two others again the next time (concept 13, "Wen ein gelisteter Flächencast erreicht", A1312).
+	/// </summary>
+	internal static readonly ConcurrentDictionary<uint, byte> AreaCastReachedOthers = new();
 
 	#region BossModReborn Timeline Integration
 	private static readonly FrameCached<bool> _bmrEnabled = new(() => IsPluginLoaded("BossModReborn", "BossModReborn"), 1000);
@@ -199,8 +205,9 @@ internal static partial class DataCenter
 	/// <summary>
 	/// Delegate wired up by BossModUpdater to BossModReborn's <c>Hints.IsFixedDashSafe</c>: is a dash of the given
 	/// range along the player's facing (backwards when the flag says so) safe? BossModReborn computes the landing
-	/// point from its own copy of the player's position and facing and asks its dash check about that path (A313,
-	/// A971). When null, BossModReborn is not available and all fixed dashes are considered safe.
+	/// point from its own copy of the player's position and facing and asks its dash check about that point: the end
+	/// point, not the way there, except for a custom-shaped arena's wall (A313, A971; concept 03, "Sicherheit des
+	/// Landepunkts"). When null, BossModReborn is not available and all fixed dashes are considered safe.
 	/// </summary>
 	public static Func<float, bool, bool>? BMRIsFixedDashSafe { get; set; }
 

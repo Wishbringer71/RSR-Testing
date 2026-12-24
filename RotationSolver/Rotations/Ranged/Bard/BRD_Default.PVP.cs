@@ -3,7 +3,7 @@
 [Rotation("Default PVP", CombatType.PvP, GameVersion = "7.58", RotationType = RotationType.Reborn)]
 [SourceCode(Path = "main/Rotations/Ranged/Bard/BRD_Default.PVP.cs")]
 
-public sealed class BRD_DefaultPvP : BardRotation
+public sealed partial class BRD_DefaultPvP : BardRotation
 {
 	#region Configurations
 
@@ -171,7 +171,7 @@ public sealed class BRD_DefaultPvP : BardRotation
 			}
 		}
 
-		if (HarmonicArrowPvP.CanUse(out action))
+		if (HarmonicArrowPays(out action))
 		{
 			return true;
 		}

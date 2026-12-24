@@ -8,6 +8,9 @@ that learns in play - each `LearnedFile`, and each `LocalFile` (the marker and l
 named in RotationSolver/UI/MainWindow/MainWindow_Learned.cs, or read there through the accessor INDIRECT names, or be
 listed in EXEMPT with the reason it shows nothing of its own.
 
+A row that begins with an enemy's action names the enemy and the area after it (A1350): action names repeat across
+bosses, and without both a row does not say what it is about.
+
 NOT SEEN: whether the tab shows the right columns; that is read in the concept's table and the code.
 
 Usage: python3 .github/scripts/audit/check_learned_display.py [--self-test]
@@ -33,6 +36,8 @@ INDIRECT = {
     'CrucibleSpoilsYield': 'BeastmasterRotation.SpoilsYield',
     # A1062: the tab shows each board's runs as the readers get them, decoded from the ring's keys.
     'CrucibleFamiliarRuns': 'CrucibleBoard.FamiliarRunsOf',
+    # A1350: who used an action and where, with what the running session saw.
+    'LearnedActionSources': 'LearnedSources.Of',
 }
 
 # Stores that show nothing of their own.
@@ -42,6 +47,16 @@ EXEMPT = {
     # Counts of clicks and uses, and the weaknesses recorded for the Occult Crescent: no rule of the fork reads them.
     'RotationSolverRecord', 'NorthHornWeaknessRecords', 'SouthHornWeaknessRecords',
 }
+
+
+ACTION_ROW = re.compile(r'\[ActionLabel\(\w+\),(?!\s*\.\. SourceCells\()')
+ACTION_HEAD = re.compile(r'\[Loc\.Text\("Action"\),(?!\s*\.\. SourceColumns\b)')
+
+
+def sourceless(display_text):
+    """The action rows and headers without enemy and area, by line."""
+    return sorted(display_text.count('\n', 0, m.start()) + 1
+                  for pattern in (ACTION_ROW, ACTION_HEAD) for m in pattern.finditer(display_text))
 
 
 def stores(text):
@@ -82,6 +97,12 @@ def self_test():
     # A tab removed must be found.
     if 'SleepDiminishing' not in findings(store_text, display_text.replace('SleepDiminishing', 'Removed')):
         raise AssertionError('self-test: a store whose tab was removed went unseen')
+    # An action row or header without enemy and area must be found, and the tabs as they are must have them.
+    for cell in ('.. SourceCells(id), ', '.. SourceColumns, '):
+        if cell not in display_text:
+            raise AssertionError(f'self-test: no tab carries "{cell}"')
+        if len(sourceless(display_text.replace(cell, '', 1))) != len(sourceless(display_text)) + 1:
+            raise AssertionError(f'self-test: an action tab without "{cell}" went unseen')
     print(f'self-test ok: {len(names)} learned stores found, a hidden store and a removed tab are caught')
 
 
@@ -90,6 +111,9 @@ def main():
     found = findings(STORES.read_text(encoding='utf-8-sig'), DISPLAY.read_text(encoding='utf-8-sig'))
     for name in found:
         print(f'{DISPLAY.relative_to(ROOT)}: the learned store {name} has no tab (concept 13, "Stufe 5")')
+    for line in sourceless(DISPLAY.read_text(encoding='utf-8-sig')):
+        print(f'{DISPLAY.relative_to(ROOT)}:{line}: an action without its enemy and area (concept 13, "Stufe 5")')
+        found.append(line)
     if found:
         print(f'{len(found)} finding(s): give each store a tab, or list it in EXEMPT with its reason.')
         return 1

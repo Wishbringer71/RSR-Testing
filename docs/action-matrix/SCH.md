@@ -1,6 +1,6 @@
 # SCH — Abhängigkeitsmatrix
 
-Erzeugt von `.github/scripts/audit/generate_action_matrix.py` am 2026-12-10; nicht von Hand bearbeiten. Methode und Grenzen: `docs/rotation-flow/14-action-dependency-matrix.md`.
+Erzeugt von `.github/scripts/audit/generate_action_matrix.py` am 2026-12-24; nicht von Hand bearbeiten. Methode und Grenzen: `docs/rotation-flow/14-action-dependency-matrix.md`.
 
 - Basisrotation: `ScholarRotation`
 - Rotation: `RotationSolver/Rotations/Healer/Scholar/SCH_Reborn.cs`
@@ -118,10 +118,20 @@ direkt: 46 · ungenutzt: 3 · über andere Aktion: 2
 | Energy Drain | Regel prüft | Aetherflow |
 | Energy Drain | Regel prüft | Dissipation |
 | Excogitation | Regel prüft | Recitation |
+| Expedient | Regel sperrt vorher | Fey Illumination |
+| Expedient | Regel sperrt vorher | Sacred Soil |
+| Fey Illumination | Regel sperrt vorher | Expedient |
+| Fey Illumination | Regel sperrt vorher | Sacred Soil |
 | Ruin | Regel prüft | Art of War |
 | Ruin | Regel prüft | Bio II |
+| Seraphism | Regel sperrt vorher | Expedient |
+| Seraphism | Regel sperrt vorher | Fey Illumination |
+| Seraphism | Regel sperrt vorher | Sacred Soil |
 | Seraphism | Regel prüft | Summon Seraph |
+| Summon Seraph | Regel sperrt vorher | Expedient |
 | Summon Seraph | Regel prüft | Fey Blessing |
+| Summon Seraph | Regel sperrt vorher | Fey Illumination |
+| Summon Seraph | Regel sperrt vorher | Sacred Soil |
 | Summon Seraph | Regel prüft | Whispering Dawn |
 
 ## Wechselwirkungen und Zeit
@@ -161,7 +171,7 @@ Der Wirktext lässt Werte aus, die eine Eigenschaft oder die Stufe setzt (Potenz
 
 ## Nicht in der Matrix: Limit Breaks
 
-Ohne Eintrag in `ActionId.resx` und ohne Wirktext; RSR castet keine PvE-Limit-Breaks (Konzept 05). `AngelFeathersPvE`, `BreathOfTheEarthPvE`, `HealingWindPvE`
+Ohne Eintrag in `ActionId.resx` und ohne Wirktext; RSR wirkt den Limit Break der vollen Leiste nur ohne anderen Spieler in der Gruppe, über die Stufe, die das Spiel nennt, nicht über die Aktion je Job (Konzept 03, „Limit Break allein“). `AngelFeathersPvE`, `BreathOfTheEarthPvE`, `HealingWindPvE`
 
 ## Nicht direkt genutzt
 

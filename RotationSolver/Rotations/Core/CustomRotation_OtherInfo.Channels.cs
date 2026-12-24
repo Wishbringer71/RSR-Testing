@@ -15,11 +15,25 @@ public partial class CustomRotation
 	/// <summary>
 	/// A pause in the fight: in combat, and no hostile within 25 yalms - nothing to strike, the boss
 	/// untargetable or gone. Read now, without BossModReborn; the predicted pause is
-	/// <see cref="BMRDowntimeWithin"/>. The universal half of the pause rule (concept 14); what a job
+	/// <see cref="BMRDowntimeWithin"/>. The universal half of the pause rule (concept 03, "Pause im Kampf"); what a job
 	/// does in the pause is its own rule.
 	/// </summary>
 	[Description("In combat without a hostile in 25 yalms")]
 	public static bool InCombatPause => InCombat && !HasHostilesInMaxRange;
+
+	/// <summary>
+	/// Seconds until the running pause ends, where BossModReborn's timeline names it; null where nobody knows.
+	/// </summary>
+	private protected static float? PauseEndIn
+		=> Service.Config.UseBmrTimeline && BMRActive && BMRDowntimeEndIn is > 0f and < float.MaxValue ? BMRDowntimeEndIn : null;
+
+	/// <summary>
+	/// Whether you can strike now: in combat, a hostile within your job's range, BossMod neither moving you nor forbidding
+	/// your spot, and no hit you dodge landing on you within a GCD. A buff that raises your damage for some seconds spends
+	/// them on nothing otherwise (concept 03, "Zuschlagen können"). It answers for this moment, not for the buff's whole time.
+	/// </summary>
+	[Description("In combat, a hostile in your range and no need to leave your spot")]
+	public static bool CanStrikeNow => InCombat && HasHostilesInRange && !MovementLock.PreCastYields(DataCenter.DefaultGCDTotal, out _);
 
 	/// <summary>
 	/// True in the last decision in which <paramref name="action"/> still goes off inside the window of
@@ -109,6 +123,8 @@ public partial class CustomRotation
 	/// was seen to have no effect; counted with the pack, a boss also let two enemies -
 	/// boss and one add - read as a pull. Spent there, it is missing for the knockback it is the tank's
 	/// only answer to.
+	/// The rank in the game's sheet decides alone: in 27 logs none of 33 enemies with a boss rank took the Slow, while the
+	/// time to kill read 22 % of a dungeon's ordinary enemies as bosses in the first eight seconds of a pull (A1483).
 	/// </remarks>
 	protected static int SlowableHostilesInRange()
 	{
@@ -118,7 +134,7 @@ public partial class CustomRotation
 		for (int i = 0, n = hostiles.Count; i < n; i++)
 		{
 			var hostile = hostiles[i];
-			if (hostile != null && hostile.DistanceToPlayer() < range && !hostile.IsBossFromTTK() && !hostile.IsBossFromIcon())
+			if (hostile != null && hostile.DistanceToPlayer() < range && !hostile.IsBossFromIcon())
 			{
 				count++;
 			}
@@ -165,7 +181,8 @@ public partial class CustomRotation
 	/// count towards the pull: the Slow is for the stream of an ordinary pack, and on a boss alone the
 	/// rule cast it to no effect (A236). Duration from
 	/// the effect text, cooldown from the action data. Without a module there is no announcement, and
-	/// the anti-knockback use stays reactive as before.
+	/// the anti-knockback use stays reactive as before. In a pull it waits for the measured fall like every mitigation
+	/// but the short one, over the seconds its Slow lasts (<see cref="BigMitigationHeldInPull"/>, A1331).
 	/// </remarks>
 	protected bool ArmsLengthSlowsPull(bool enabled, int minimumHostiles)
 		=> enabled
@@ -174,7 +191,8 @@ public partial class CustomRotation
 			&& !PackSlowed()
 			&& !(Service.Config.UseBmrTimeline && BMRKnockbackIn is > 0f and < float.MaxValue
 				&& BMRKnockbackIn > DefensiveValues.DurationOf((uint)ActionID.ArmsLengthPvE)
-				&& BMRKnockbackIn <= ArmsLengthPvE.Cooldown.RecastTimeOneChargeRaw);
+				&& BMRKnockbackIn <= ArmsLengthPvE.Cooldown.RecastTimeOneChargeRaw)
+			&& !BigMitigationHeldInPull(ArmsLengthPvE, ArmsLengthSlowSeconds);
 
 	/// <summary>
 	/// A single-target barrier with charges that sits at its last charge: onto the member an enemy is attacking, where
@@ -253,11 +271,12 @@ public partial class CustomRotation
 	}
 
 	/// <summary>
-	/// Whether the weaponskill chosen now is the last one that lands on the current target: the one after it could begin
-	/// only once the target has died - by its time to kill, corrected by how wrong the forecast has been lately, and only
-	/// while it is the last hostile in range, since another one there takes the next hit - or once the downtime
+	/// Whether the weaponskill chosen now is the last one that lands on the hostile target RSR attacks: the one after it
+	/// could begin only once the target has died - by its time to kill, corrected by how wrong the forecast has been lately,
+	/// and only while it is the last hostile in range, since another one there takes the next hit - or once the downtime
 	/// BossModReborn's timeline predicts has begun (<see cref="BMRDowntimeWithin"/>). Without that timeline a downtime is
-	/// known only when it has begun, too late for this (A413).
+	/// known only when it has begun, too late for this (A413). The game's target is not asked: a player may have another
+	/// enemy or a member selected.
 	/// </summary>
 	public static bool LastWeaponskillOnTarget
 	{
@@ -270,7 +289,7 @@ public partial class CustomRotation
 				return true;
 			}
 
-			return CurrentTarget is { } target && NumberOfHostilesInRange <= 1 && LastWeaponskillBefore(target, 0f);
+			return HostileTarget is { } target && NumberOfHostilesInRange <= 1 && LastWeaponskillBefore(target, 0f);
 		}
 	}
 
@@ -292,7 +311,8 @@ public partial class CustomRotation
 	/// <summary>
 	/// Whether holding <paramref name="action"/> for <paramref name="holdSeconds"/> lets all its charges stand full before the
 	/// hold ends: the recharge stops there, and every second at the maximum is recast lost that pushes each later use back.
-	/// Using one charge now leaves the next one back for the buff it waited for (concept 14, A604).
+	/// Using one charge now leaves the next one back for the buff it waited for (concept 03, "Eine Abklingzeit
+	/// wartet auf einen Buff nur, wo das keinen Einsatz kostet", A604).
 	/// </summary>
 	/// <param name="action">The charged action that would wait.</param>
 	/// <param name="holdSeconds">How long from now it would wait.</param>
@@ -352,27 +372,31 @@ public partial class CustomRotation
 			&& BMRRaidwideIn <= tool.Cooldown.RecastTimeOneChargeRaw;
 
 	/// <summary>
-	/// Whether a tank keeps Reprisal in its single-target defence for the raidwide BossModReborn announces.
+	/// Whether a debuff that lowers what the enemy deals - Reprisal, Feint, Addle, Dismantle - stays back in the single
+	/// defence for the raidwide BossModReborn announces, for every role.
 	/// </summary>
 	/// <remarks>
-	/// Reprisal acts on the enemy: every hit it deals during the 15 s is reduced, the tankbuster and the
-	/// raidwide alike. Only when the raidwide lands after Reprisal has run out and before it is back does
-	/// using it now cost the party its 10 % at the raidwide. Then the criterion decides: who does going without put in serious danger. The tank meets its tankbuster with
-	/// its own big mitigation already running - one of Rampart or the 40 % cooldown plus the short ones is the
-	/// standard answer (The Balance) - while the party has no personal tool of that size; party tools belong
-	/// on raid-wide damage (The Balance). So Reprisal waits when the tankbuster is on the player and he is
-	/// covered. It does not wait when he is not covered, when the hit is on someone else (their cover is
-	/// not known here), on a pull, or without an announcement. The universal hold yields when the player or
-	/// a tank is in the critical class (A244).
+	/// It lies on the enemy and lowers every hit he deals while it lasts, the tankbuster and the raidwide alike. Only when
+	/// the raidwide lands after it has run out and before it is back does using it now cost every member its share there.
+	/// Then the criterion decides: who is in serious danger without it. A member who takes the tankbuster covered
+	/// (<see cref="TankbusterHelp.EveryTankbusterIsCovered"/>) is not, while the party has no personal tool of that size. It
+	/// yields when the player or a tank is in the critical class (concept 08, "Gegner-Debuffs am Tankbuster und am Raidwide",
+	/// A244, A1319).
 	/// </remarks>
-	protected bool HoldReprisalForRaidwide()
-		=> HoldSingleDefense(
-			DataCenter.Role == JobRole.Tank
-				&& TankbusterOnMe
-				&& DataCenter.SingleHitReachesPlayer
-				&& StatusHelper.PlayerHasStatus(true, StatusHelper.RampartStatus)
-				&& RaidwideAfterEffectBeforeRecast(ReprisalPvE, MitigationDebuffDuration),
-			"Reprisal kept for the announced raidwide");
+	internal static bool KeepsEnemyDebuffForRaidwide(IBaseAction action)
+	{
+		return OnlyLowersWhatEnemiesDeal(action)
+			&& RaidwideAfterEffectBeforeRecast(action, DebuffDurationOfAction(action.ID))
+			&& TankbusterHelp.EveryTankbusterIsCovered()
+			&& HoldSingleDefense(true, $"{action.Name} kept for the announced raidwide");
+	}
+
+	// Reprisal, Feint, Addle, Dismantle: a debuff on the enemy and nothing on the bearer.
+	private static bool OnlyLowersWhatEnemiesDeal(IBaseAction action)
+	{
+		var value = DefensiveValues.For(action.ID);
+		return (value.EnemyPhysical > 0f || value.EnemyMagical > 0f) && value.Self <= 0f;
+	}
 
 	/// <summary>
 	/// Whether Rampart goes out for a predicted tankbuster: only when the job's big mitigation does not take

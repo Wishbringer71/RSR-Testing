@@ -45,6 +45,14 @@ public sealed unsafe partial class AnimationLockTweak
 	private readonly Dictionary<uint, float> _lockByAction = [];
 	private float _lastLock = -1f;
 
+	// The lock the server gives most actions, the median over those seen: for an action it has not given one yet, and where
+	// none is chosen yet. The last lock does not serve: an item locks for longer, and a spell with a cast time brings no
+	// new measurement, so a healer wove nothing after a potion until the next instant (A1463).
+	private float _usualLock = -1f;
+
+	// What an action kept after its lock in the zone before, uncut: until the first answer in this one (A1463).
+	private float _restBefore;
+
 	// Mean frame time in the zone: the controller's step and the framerate tweak's cap.
 	private int _frames;
 	private float _frameMean;
@@ -57,7 +65,7 @@ public sealed unsafe partial class AnimationLockTweak
 
 	/// <summary>
 	/// The longest delay to the server's answer measured in this zone, in seconds; 0 before the first. The lead with which
-	/// RSR turns away from a gaze (concept 13, "Zeitraum und Wegdrehen", A774).
+	/// RSR turns away from a gaze (concept 03, "Zeitraum und Wegdrehen", A774).
 	/// </summary>
 	internal float DelayMost => _delayCount > 0 ? _delayMost : 0f;
 
@@ -93,6 +101,12 @@ public sealed unsafe partial class AnimationLockTweak
 		}
 
 		_zone = zone;
+		if (_delayCount > 0)
+		{
+			// Uncut, as the first answers of a zone are: the cut needs two of them.
+			_restBefore = ReductionAllowed ? _delayMean + _delayDeviation : _keptMean + _keptDeviation;
+		}
+
 		_delayCount = _keptCount = _frames = 0;
 		_delayMean = _delayDeviation = _delayLeast = _delayMost = _keptMean = _keptDeviation = _frameMean = 0f;
 		_extra = _keptByCut = 0f;
@@ -126,9 +140,11 @@ public sealed unsafe partial class AnimationLockTweak
 	{
 		try
 		{
+			// NoClippy shortens only with its compensation on: saved off, nobody would shorten if RSR held too, and every
+			// instant would keep the full lock. Unknown counts as on; the packet check catches a cut made twice.
 			var found = XivAlexanderLoaded() ? "XivAlexander"
 				: _noClippyTakenOver ? null
-				: DataCenter.IsPluginLoaded("NoClippy", "NoClippy") ? "NoClippy" : null;
+				: DataCenter.IsPluginLoaded("NoClippy", "NoClippy") && NoClippyCompensation() != false ? "NoClippy" : null;
 			if (found != null && found != _conflictingTool)
 			{
 				DefenseTrace.Line($"animation lock reduction held: {found} shortens the lock itself; RSR weaves on what it leaves");
@@ -237,17 +253,24 @@ public sealed unsafe partial class AnimationLockTweak
 
 	/// <summary>
 	/// An answer to the player's own instant action: the delay from the request, the lock the packet gave, and the game's
-	/// lock right after every tool handled it.
+	/// lock right after every tool handled it. An item's lock says nothing about an action, and its number may be one's.
 	/// </summary>
-	internal void Observe(uint actionId, float packetLock, float delay, float lockAfter)
+	internal void Observe(uint actionId, bool isAction, float packetLock, float delay, float lockAfter)
 	{
 		if (packetLock <= 0f || delay < 0f)
 		{
 			return;
 		}
 
-		_lockByAction[actionId] = packetLock;
 		_lastLock = packetLock;
+		if (isAction && (!_lockByAction.TryGetValue(actionId, out var before) || before != packetLock))
+		{
+			_lockByAction[actionId] = packetLock;
+			float[] locks = [.. _lockByAction.Values];
+			Array.Sort(locks);
+			_usualLock = locks[(locks.Length - 1) / 2];
+		}
+
 		var kept = Math.Max(0f, delay + lockAfter - packetLock);
 		var n = _keptCount;
 		_keptDeviation = n == 0 ? 0f : (_keptDeviation * n + Math.Abs(kept - _keptMean)) / (n + 1);
@@ -264,18 +287,19 @@ public sealed unsafe partial class AnimationLockTweak
 	}
 
 	/// <summary>
-	/// Seconds an ability blocks before the GCD: its lock as the server last gave it (else the last lock seen) plus the rest
-	/// expected after it. Null before the first measurement.
+	/// Seconds an ability blocks before the GCD: its lock as the server last gave it (else the usual lock) plus the rest
+	/// expected after it, before the first answer in the zone the rest of the one before. Null before the first
+	/// measurement since the start.
 	/// </summary>
 	internal float? AbilityWindow(uint actionId)
 	{
-		if (_lastLock < 0f || _delayCount == 0)
+		if (_usualLock < 0f)
 		{
 			return null;
 		}
 
-		var lockTime = actionId != 0 && _lockByAction.TryGetValue(actionId, out var known) ? known : _lastLock;
-		return lockTime + KeptEstimate;
+		var lockTime = actionId != 0 && _lockByAction.TryGetValue(actionId, out var known) ? known : _usualLock;
+		return lockTime + (_delayCount > 0 ? KeptEstimate : _restBefore);
 	}
 
 	/// <summary>A reduction RSR applied, for the fight's line.</summary>
@@ -330,7 +354,8 @@ public sealed unsafe partial class AnimationLockTweak
 
 			// Only what NoClippy has on: "/noclippy on" afterwards must not switch on what the player had off. Read again
 			// every time, so a compensation switched on by hand is taken over again.
-			if (DataCenter.IsPluginLoaded("NoClippy", "NoClippy") && NoClippyCompensationOn() && Svc.Commands.ProcessCommand("/noclippy off"))
+			if (DataCenter.IsPluginLoaded("NoClippy", "NoClippy") && NoClippyCompensation() == true
+				&& Svc.Commands.ProcessCommand("/noclippy off"))
 			{
 				_noClippyTakenOver = true;
 				DefenseTrace.Line("took over NoClippy's animation lock compensation: off until RSR's is off or the plugin unloads");
@@ -356,8 +381,8 @@ public sealed unsafe partial class AnimationLockTweak
 	}
 
 	// NoClippy's saved switch for its compensation (EnableAnimLockComp in its configuration file beside RSR's); on when the
-	// file has no such entry, its default.
-	private static bool NoClippyCompensationOn()
+	// file has no such entry, its default; null when there is no file or it cannot be read.
+	private static bool? NoClippyCompensation()
 	{
 		try
 		{
@@ -365,7 +390,7 @@ public sealed unsafe partial class AnimationLockTweak
 			var file = folder == null ? null : new System.IO.FileInfo(System.IO.Path.Combine(folder.FullName, "NoClippy.json"));
 			if (file is not { Exists: true })
 			{
-				return false;
+				return null;
 			}
 
 			using var document = System.Text.Json.JsonDocument.Parse(System.IO.File.ReadAllText(file.FullName));
@@ -374,8 +399,9 @@ public sealed unsafe partial class AnimationLockTweak
 		}
 		catch (Exception)
 		{
-			// Unreadable: left alone; the packet check still holds RSR's cut if NoClippy changes the lock.
-			return false;
+			// Unreadable: not taken over, and RSR's cut held while NoClippy runs (concept 03,
+			// "Weben, Animationssperre und Latenz").
+			return null;
 		}
 	}
 

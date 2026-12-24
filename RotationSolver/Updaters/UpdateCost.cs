@@ -8,10 +8,7 @@ namespace RotationSolver.Updaters;
 /// frame, and written to <c>DefenseTrace.log</c> once a fight ends.
 /// </summary>
 /// <remarks>
-/// The open question was whether the getters that walk the party or the hostiles on every read cost
-/// enough to be felt (TODO, "Zustandsabfragen, die bei jedem Lesen neu über Gruppe oder Gegner laufen").
-/// It was recorded as waiting for an observation in play; the code can measure it itself, so it does
-/// (A286, H2). Only fights are counted, because that is where the hot paths run. The share is of the
+/// It answers in play whether what walks the party or the hostiles on every read costs enough to be felt (A286, H2). Only fights are counted, because that is where the hot paths run. The share is of the
 /// frame time of the frames RSR ran on, so a throttle (<c>MinUpdatingTime</c>) does not dilute it.
 /// </remarks>
 internal static class UpdateCost

@@ -1,6 +1,6 @@
 # BRD — Abhängigkeitsmatrix
 
-Erzeugt von `.github/scripts/audit/generate_action_matrix.py` am 2026-12-06; nicht von Hand bearbeiten. Methode und Grenzen: `docs/rotation-flow/14-action-dependency-matrix.md`.
+Erzeugt von `.github/scripts/audit/generate_action_matrix.py` am 2026-12-24; nicht von Hand bearbeiten. Methode und Grenzen: `docs/rotation-flow/14-action-dependency-matrix.md`.
 
 - Basisrotation: `BardRotation`
 - Rotation: `RotationSolver/Rotations/Ranged/Bard/BRD_Reborn.cs`
@@ -107,7 +107,6 @@ direkt: 39 · ungenutzt: 2
 | Caustic Bite | Regel sperrt vorher | Stormbite |
 | Empyreal Arrow | Regel sperrt vorher | Battle Voice |
 | Empyreal Arrow | Regel sperrt vorher | Radiant Finale |
-| Empyreal Arrow | Regel prüft | Raging Strikes |
 | Heartbreak Shot | Regel sperrt vorher | Battle Voice |
 | Heartbreak Shot | Regel prüft | Bloodletter |
 | Heartbreak Shot | Regel sperrt vorher | Empyreal Arrow |
@@ -124,7 +123,9 @@ direkt: 39 · ungenutzt: 2
 | Pitch Perfect | Regel sperrt vorher | Radiant Finale |
 | Quick Nock | Regel sperrt vorher | Barrage |
 | Radiant Encore | StatusNeed RadiantEncoreReady | Radiant Finale |
+| Radiant Finale | Regel prüft | Battle Voice |
 | Radiant Finale | Regel prüft | Mage's Ballad |
+| Radiant Finale | Regel prüft | Raging Strikes |
 | Raging Strikes | Regel prüft | Battle Voice |
 | Raging Strikes | Regel prüft | Mage's Ballad |
 | Raging Strikes | Regel prüft | Radiant Finale |
@@ -233,7 +234,7 @@ Der Wirktext lässt Werte aus, die eine Eigenschaft oder die Stufe setzt (Potenz
 
 ## Nicht in der Matrix: Limit Breaks
 
-Ohne Eintrag in `ActionId.resx` und ohne Wirktext; RSR castet keine PvE-Limit-Breaks (Konzept 05). `BigShotPvE`, `DesperadoPvE`, `SagittariusArrowPvE`
+Ohne Eintrag in `ActionId.resx` und ohne Wirktext; RSR wirkt den Limit Break der vollen Leiste nur ohne anderen Spieler in der Gruppe, über die Stufe, die das Spiel nennt, nicht über die Aktion je Job (Konzept 03, „Limit Break allein“). `BigShotPvE`, `DesperadoPvE`, `SagittariusArrowPvE`
 
 ## Nicht direkt genutzt
 

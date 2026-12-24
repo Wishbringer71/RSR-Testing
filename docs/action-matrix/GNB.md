@@ -1,6 +1,6 @@
 # GNB — Abhängigkeitsmatrix
 
-Erzeugt von `.github/scripts/audit/generate_action_matrix.py` am 2026-12-06; nicht von Hand bearbeiten. Methode und Grenzen: `docs/rotation-flow/14-action-dependency-matrix.md`.
+Erzeugt von `.github/scripts/audit/generate_action_matrix.py` am 2026-12-24; nicht von Hand bearbeiten. Methode und Grenzen: `docs/rotation-flow/14-action-dependency-matrix.md`.
 
 - Basisrotation: `GunbreakerRotation`
 - Rotation: `RotationSolver/Rotations/Tank/Gunbreaker/GNB_Reborn.cs`
@@ -130,6 +130,7 @@ direkt: 44 · nur gelesen: 1 · ungenutzt: 1
 | Bloodfest | Regel sperrt vorher | Fated Circle |
 | Bloodfest | Regel sperrt vorher | Gnashing Fang |
 | Bloodfest | Regel sperrt vorher | Keen Edge |
+| Bloodfest | Regel prüft | No Mercy |
 | Bloodfest | Regel sperrt vorher | Reign of Beasts |
 | Bloodfest | Regel sperrt vorher | Solid Barrel |
 | Bow Shock | Regel sperrt vorher | Bloodfest |
@@ -292,7 +293,7 @@ Der Wirktext lässt Werte aus, die eine Eigenschaft oder die Stufe setzt (Potenz
 
 ## Nicht in der Matrix: Limit Breaks
 
-Ohne Eintrag in `ActionId.resx` und ohne Wirktext; RSR castet keine PvE-Limit-Breaks (Konzept 05). `GunmetalSoulPvE`, `ShieldWallPvE`, `StrongholdPvE`
+Ohne Eintrag in `ActionId.resx` und ohne Wirktext; RSR wirkt den Limit Break der vollen Leiste nur ohne anderen Spieler in der Gruppe, über die Stufe, die das Spiel nennt, nicht über die Aktion je Job (Konzept 03, „Limit Break allein“). `GunmetalSoulPvE`, `ShieldWallPvE`, `StrongholdPvE`
 
 ## Nicht direkt genutzt
 

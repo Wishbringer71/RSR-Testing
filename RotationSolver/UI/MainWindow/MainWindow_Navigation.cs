@@ -167,8 +167,8 @@ public partial class MainWindow
 				}
 
 				ImGui.Separator();
-				ImGui.TextDisabled($"Game version: {attribute.GameVersion}");
-				ImGui.TextDisabled("Right-click to pick a different rotation.");
+				ImGui.TextDisabled(Loc.Text("Game version: {0}", attribute.GameVersion));
+				ImGui.TextDisabled(Loc.Text("Right-click to pick a different rotation."));
 			});
 		}
 
@@ -188,7 +188,7 @@ public partial class MainWindow
 		if (BMRTimeline_IPCSubscriber.IsEnabled)
 		{
 			ImGui.Dummy(new Vector2(0f, M3.Space1));
-			const string bmrTooltip = "Boss Mod Reborn integration is active.";
+			var bmrTooltip = Loc.Text("Boss Mod Reborn integration is active.");
 			if (iconsOnly)
 			{
 				DrawSidebarIcon(wholeWidth, FontAwesomeIcon.Link, scheme.Success, bmrTooltip);
@@ -210,8 +210,8 @@ public partial class MainWindow
 		{
 			if (expanded)
 			{
-				_ = M3Widgets.Pill("##no_combat_job", "Non-combat job", M3.Scheme.OnSurfaceVariant, FontAwesomeIcon.Hammer,
-					"Rotation Solver only drives combat jobs.");
+				_ = M3Widgets.Pill("##no_combat_job", Loc.Text("Non-combat job"), M3.Scheme.OnSurfaceVariant, FontAwesomeIcon.Hammer,
+					Loc.Text("Rotation Solver only drives combat jobs."));
 			}
 
 			return;
@@ -239,7 +239,7 @@ public partial class MainWindow
 		using var wrap = ImRaii.TextWrapPos(ImGui.GetCursorPosX() + wholeWidth);
 		using var color = ImRaii.PushColor(ImGuiCol.Text, M3.TextColor(M3.Scheme.Error));
 		ImGui.TextWrapped(text);
-		ImguiTooltips.HoveredTooltip("Update your rotations.");
+		ImguiTooltips.HoveredTooltip(Loc.Text("Update your rotations."));
 	}
 
 	internal static void DrawRotationPicker(string popupId, ICustomRotation current)
@@ -292,10 +292,10 @@ public partial class MainWindow
 		}
 	}
 
-	private const string DiagnosticsLabel = "Copy diagnostics";
-	private const string DiagnosticsMediumLabel = "Diagnostics";
-	private const string DiagnosticsShortLabel = "Diag";
-	private const string BmrIntegrationLabel = "BMR integration";
+	private static string DiagnosticsLabel => Loc.Text("Copy diagnostics");
+	private static string DiagnosticsMediumLabel => Loc.Text("Diagnostics");
+	private static string DiagnosticsShortLabel => Loc.Text("Diag");
+	private static string BmrIntegrationLabel => Loc.Text("BMR integration");
 
 	private static string DiagnosticsLabelFor(float width)
 	{
@@ -368,7 +368,7 @@ public partial class MainWindow
 
 		if (OtherConfiguration.RotationSolverRecord.TicTacToeWinStar == true)
 		{
-			const string trophyTooltip = "Tic-tac-toe winner!";
+			var trophyTooltip = Loc.Text("Tic-tac-toe winner!");
 			if (iconsOnly)
 			{
 				DrawSidebarIcon(wholeWidth, FontAwesomeIcon.Star, ImGuiColors.ParsedGold, trophyTooltip);
@@ -438,7 +438,7 @@ public partial class MainWindow
 		{
 			if (item.IsEnabled)
 			{
-				var name = item.Name ?? "Unnamed Incompatible Plugin";
+				var name = item.Name ?? Loc.Text("Unnamed Incompatible Plugin");
 
 				if (item.Type.HasFlag(CompatibleType.Crash))
 				{
@@ -447,7 +447,7 @@ public partial class MainWindow
 
 				if (!string.IsNullOrEmpty(item.Name) && item.Name.Contains("Combo") && _warnedComboPlugins.Add(item.Name))
 				{
-					BasicWarningHelper.AddSystemWarning($"Disable {item.Name}");
+					BasicWarningHelper.AddSystemWarning(Loc.Text("Disable {0}", item.Name));
 				}
 
 				_ = diagInfo.AppendLine($"{name}");

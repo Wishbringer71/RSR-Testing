@@ -25,6 +25,29 @@ namespace RotationSolver.Engine.State;
 
 internal static partial class DataCenter
 {
+	/// <summary>
+	/// Drops a command for <paramref name="actionId"/> (its row id or the id it is adjusted to); whether there was one. A
+	/// ground-target circle the player cancels takes with it the command RSR made from the same intercepted press, which
+	/// RSR would otherwise place itself (concept 03, "Zielkreis von Hand: RSR drückt nicht dazwischen", A1204).
+	/// </summary>
+	internal static bool RemoveCommandAction(uint actionId)
+	{
+		lock (_nextActsLock)
+		{
+			for (var i = 0; i < NextActs.Count; i++)
+			{
+				var act = NextActs[i].Act;
+				if (act.ID == actionId || act.AdjustedID == actionId)
+				{
+					NextActs.RemoveAt(i);
+					return true;
+				}
+			}
+
+			return false;
+		}
+	}
+
 	// A779: the length of the last combat and the territory it was fought in, so a rotation can tell whether the pull
 	// before this one here reached a later burst (set by ActionUpdater when combat ends).
 	internal static float LastPullSeconds { get; set; }
@@ -42,16 +65,42 @@ internal static partial class DataCenter
 	/// </summary>
 	internal static bool CombatStartUnknown { get; private set; }
 
+	/// <summary>
+	/// The combat status was on at the plugin's load with no enemy fighting the party: the rest of a status, not a fight.
+	/// The start is the first moment an enemy fights the party (A1451).
+	/// </summary>
+	internal static bool CombatStartPending { get; private set; }
+
+	/// <summary>Whether a living enemy fights the party, read from the game's own objects and enemy list.</summary>
+	private static bool AnyEnemyFightsParty()
+	{
+		foreach (var obj in Svc.Objects)
+		{
+			if (obj is IBattleChara { IsDead: false } enemy && enemy.IsEnemy() && enemy.IsEngagedWithParty())
+			{
+				return true;
+			}
+		}
+
+		return false;
+	}
+
 	/// <summary>Called by <c>ActionUpdater</c> every frame it reads the combat state, after it did.</summary>
 	internal static void CombatFrame(bool starts, bool ends)
 	{
 		if (starts)
 		{
-			CombatStartUnknown = !_combatFrameSeen;
+			CombatStartUnknown = !_combatFrameSeen && AnyEnemyFightsParty();
+			CombatStartPending = !_combatFrameSeen && !CombatStartUnknown;
 		}
 		else if (ends)
 		{
 			CombatStartUnknown = false;
+			CombatStartPending = false;
+		}
+		else if (CombatStartPending && AnyEnemyFightsParty())
+		{
+			CombatStartPending = false;
 		}
 
 		_combatFrameSeen = true;
@@ -77,11 +126,31 @@ internal static partial class DataCenter
 
 	/// <summary>
 	/// Whether <see cref="AllHostileTargets"/> and the other target lists were built in this frame: while RSR is on or an
-	/// automatic start is set (<c>MajorUpdater</c>). Off, the lists keep the objects of the last frame they were built in,
+	/// automatic start is set (<c>MajorUpdater</c>), or a service asked for them (<see cref="AskForHostileList"/>). Off, the lists keep the objects of the last frame they were built in,
 	/// and those are not valid any more (concept 03, "Dritte Invariante"). A rotation service that reads them asks this
 	/// first (A576).
 	/// </summary>
 	public static bool HostileListLive { get; internal set; }
+
+	private static bool _hostileListAsked;
+
+	/// <summary>
+	/// A rotation service has something to do that reads the hostile lists: with RSR and its automatic start off they are
+	/// built for it too, from the next frame on, as often as with the automatic start alone. Asked again in each frame it
+	/// still needs them; turns nothing else on (concept 03, "Vierte Invariante", A1444).
+	/// </summary>
+	internal static void AskForHostileList()
+	{
+		_hostileListAsked = true;
+	}
+
+	/// <summary>Whether a service asked since the last call. Main update.</summary>
+	internal static bool TakeHostileListAsk()
+	{
+		var asked = _hostileListAsked;
+		_hostileListAsked = false;
+		return asked;
+	}
 
 	/// <summary>
 	/// The most cast time left on any untargetable enemy-side figure, whatever it casts, in seconds - zero when none
@@ -181,7 +250,7 @@ internal static partial class DataCenter
 	/// <summary>
 	/// Concept 03, "Zielart ohne Tank und Heiler" (A525, A526, A541): the job the precept names and none beside him who
 	/// holds or heals. The enemy to attack first is then the one <see cref="EnemyDanger.Compare"/> puts first - danger per
-	/// second against its HP, the fewest HP while nothing is measured. A line whenever that turns.
+	/// second against the time until it falls, the fewest HP while nothing is measured. A line whenever that turns.
 	/// </summary>
 	internal static bool DangerFirstAlone
 	{
@@ -380,20 +449,40 @@ internal static partial class DataCenter
 
 	private static byte? _raiseLevel;
 
+	/// <summary>
+	/// Whether the tank's interrupt takes this cast: it lies within the interrupt's limits
+	/// (<see cref="ObjectHelper.CanInterrupt"/>, which includes "Interrupt enemy casts"), and Interject is learned at the
+	/// player's level and off cooldown. Every other threatening cast is Low Blow's (concept 08, "Entscheidung").
+	/// </summary>
+	internal static bool InterjectTakes(IBattleChara enemy)
+		=> enemy.CanInterrupt()
+			&& (ECommons.GameHelpers.Player.Object?.Level ?? 0) >= InterjectLevel
+			&& !ActionID.InterjectPvE.IsCoolingDown();
+
+	/// <inheritdoc cref="RaiseLevel"/>
+	private static byte InterjectLevel => _interjectLevel ??= LevelOf(ActionID.InterjectPvE);
+
+	private static byte? _interjectLevel;
+
 	private static byte? _verraiseLevel;
 
 	// The level an action is learned at, from the action sheet (Raise 12, Verraise 64 today). The healers' raises all
 	// share Raise's level; a sheet that cannot be read answers 1, so the level check then lets every member count, the
 	// state before this check (A340).
-	private static byte LevelOf(ActionID action)
+	internal static byte LevelOf(ActionID action)
 		=> Service.GetSheet<Lumina.Excel.Sheets.Action>().TryGetRow((uint)action, out var row) && row.ClassJobLevel > 0
 			? row.ClassJobLevel
 			: (byte)1;
 
 	private static float _lastGcdTotal;
 
-	/// <summary>How long a party-wide reading counts as the same frame's, in milliseconds.</summary>
-	internal static long FrameCacheMs => PartyHpStatsTtlMs;
+	/// <summary>
+	/// The frame: one more on every run of <c>MajorUpdater.OnUpdate</c>, also one the minimum update interval skips.
+	/// A reading of the figures is kept while it stays the same (concept 24).
+	/// </summary>
+	internal static long Frame { get; private set; }
+
+	internal static void NextFrame() => Frame++;
 
 	/// <summary>
 	/// The smallest party composition in the game: one tank, one healer, one melee, one ranged
@@ -426,8 +515,8 @@ internal static partial class DataCenter
 	internal static void ComputeForecastAreaStats(bool instant, out float avgHp, out float stdDevHp, out float lowestAvgHp, out float lowestStdDevHp)
 	{
 		var kind = instant ? 1 : 0;
-		var now = Environment.TickCount64;
-		if (_forecastStatsCacheTick[kind] != long.MinValue && now - _forecastStatsCacheTick[kind] < PartyHpStatsTtlMs)
+		var now = Frame;
+		if (_forecastStatsCacheTick[kind] != long.MinValue && now == _forecastStatsCacheTick[kind])
 		{
 			avgHp = _forecastAvgCache[kind];
 			stdDevHp = _forecastStdDevCache[kind];
@@ -446,17 +535,10 @@ internal static partial class DataCenter
 				continue;
 			}
 
-			try
+			var hp = GetPartyMemberHPRatio(member);
+			if (hp > 0)
 			{
-				var hp = GetPartyMemberHPRatio(member);
-				if (hp > 0)
-				{
-					_forecastHpBuffer[count++] = HealReduction.Restorable(member, hp * member.GetForecastSurvivingShare(instant));
-				}
-			}
-			catch (AccessViolationException ex)
-			{
-				PluginLog.Error($"AccessViolationException in forecast party HP computation: {ex.Message}");
+				_forecastHpBuffer[count++] = HealReduction.Restorable(member, hp * member.GetForecastSurvivingShare(instant));
 			}
 		}
 
@@ -540,6 +622,32 @@ internal static partial class DataCenter
 		}
 
 		return false;
+	}
+
+	/// <summary>
+	/// Whether the player cannot walk out of the area of this cast in <paramref name="left"/> seconds: a circle whose edge is
+	/// farther than he runs in that time, or a cast without an effect range, which reaches everyone. False for every other
+	/// shape - a cone, a ring and a line have a near edge - and without a known speed (concept 13, "Ungelistet und
+	/// unausweichlich", A1377).
+	/// </summary>
+	internal static bool CastCannotBeLeft(IBattleChara h, float left)
+	{
+		if (Player.Object is not { } player || !TryGetCastAction(h, out var act)
+			|| ((CastType)act.CastType == CastType.Targeted && act.Range > 0))
+		{
+			return false;
+		}
+
+		if (act.EffectRange == 0)
+		{
+			return true;
+		}
+
+		// Only a plain circle: of the other types the shape gives a full circle where the omen names no angle or inner circle.
+		var speed = KillOrder.OwnSpeed;
+		return speed > 0f && (CastType)act.CastType is CastType.Circle or CastType.Unknown5
+			&& PlainAreaShape(h, act) is { Line: false } shape
+			&& shape.Reach + player.HitboxRadius - HorizontalDistance(player.Position, shape.Centre) > speed * left;
 	}
 
 	/// <summary>
@@ -841,6 +949,7 @@ internal static partial class DataCenter
 		var previousFrame = _bmrRaidwideReadFrame;
 		_bmrRaidwideReadAt = now;
 		_bmrRaidwideReadFrame = frame;
+		SettleSmallCastHold(now);
 
 		if (raidwideIn is <= 0f or float.MaxValue)
 		{
@@ -941,4 +1050,20 @@ internal static partial class DataCenter
 	private static DateTime _bmrRaidwideReadAt = DateTime.MinValue;
 
 	private static TimeSpan _bmrRaidwideReadFrame = TimeSpan.Zero;
+
+	/// <summary>
+	/// A trial or an eight-player raid: one encounter, after whose boss no fight follows. An ultimate, whose bosses follow
+	/// one another, is a content type of its own (concept 03, "Das Ende der Gruppe", A1292). A dungeon counts from the
+	/// start of its last boss, where the game gives the party the second Limit Break bar (A1304).
+	/// </summary>
+	internal static bool NoFightFollowsInThisDuty => Territory?.ContentType switch
+	{
+		TerritoryContentType.Trials => true,
+		TerritoryContentType.Raids => !IsInAllianceRaid,
+		TerritoryContentType.Dungeons => HasSecondLimitBreakBar,
+		_ => false,
+	};
+
+	private static unsafe bool HasSecondLimitBreakBar =>
+		FFXIVClientStructs.FFXIV.Client.Game.UI.UIState.Instance()->LimitBreakController.BarCount > 1;
 }

@@ -34,7 +34,7 @@ public partial struct ActionTargetInfo
 			yield break;
 		}
 
-		if (!action.Setting.IsFriendly && Service.Config.AoEType == AoEType.Off)
+		if (BarredByAoEOff)
 		{
 			yield break;
 		}
@@ -85,12 +85,14 @@ public partial struct ActionTargetInfo
 	/// <summary>
 	/// Concept 03, "Gegner, die keine Fläche treffen darf" (A572): whether this area attack, centred on
 	/// <paramref name="centre"/> (the player for an area around him), would catch an enemy no attack may hit - by the
-	/// action's shape, and for a cone around the player by his facing. A sleep may reach a held sleeper.
+	/// action's shape, and for a cone around the player by his facing. A sleep may reach a held sleeper. A1335: an enemy that
+	/// turns this action's kind of attack back counts too.
 	/// </summary>
 	private readonly bool HitsUntouchable(IBattleChara centre)
 	{
 		var untouchable = DataCenter.UntouchableHostiles;
-		if (untouchable.Count == 0 || IsSingleTarget || EffectRange <= 0 || action.Setting.IsFriendly || centre == null)
+		var countering = DataCenter.CounteringHostiles;
+		if ((untouchable.Count == 0 && countering.Count == 0) || IsSingleTarget || EffectRange <= 0 || action.Setting.IsFriendly || centre == null)
 		{
 			return false;
 		}
@@ -102,6 +104,16 @@ public partial struct ActionTargetInfo
 		{
 			if (enemy != null && enemy.GameObjectId != centre.GameObjectId && !(sleeps && DeepDungeonCrowd.IsHeldAsleep(enemy))
 				&& GetCanTarget(centre, enemy))
+			{
+				caught.Add(enemy);
+			}
+		}
+
+		// A1423: a tank's area around himself may take the spikes along to fetch a loose pack back.
+		var recalls = caught.Count == 0 && countering.Count > 0 && RecallsLoosePack(centre);
+		foreach (var enemy in countering)
+		{
+			if (!recalls && enemy != null && enemy.GameObjectId != centre.GameObjectId && TurnedBackBy(enemy) && GetCanTarget(centre, enemy))
 			{
 				caught.Add(enemy);
 			}
@@ -136,50 +148,6 @@ public partial struct ActionTargetInfo
 		}
 
 		return count;
-	}
-
-	private const double _alpha = Math.PI / 3;
-	private static readonly float SinAlpha = (float)Math.Sin(_alpha);
-	private static readonly double CosAlpha = Math.Cos(_alpha);
-
-	// The cone test of a cone cast from the player: the direction to the enemy, flat and unit length, lies within the
-	// half-angle of his facing.
-	private static bool InFacingCone(Vector3 faceVec, Vector3 toTargetUnit)
-	{
-		return Vector3.Dot(faceVec, toTargetUnit) >= (float)CosAlpha;
-	}
-
-	/// <summary>
-	/// Whether a hostile stands within <paramref name="range"/> of the player and in the cone before him, as the targeting
-	/// of a cone cast from the player counts it - for a running channel that still reaches someone (A380).
-	/// </summary>
-	internal static bool HostileInFacingCone(float range)
-	{
-		if (Player.Object is not { } player)
-		{
-			return false;
-		}
-
-		var faceVec = Vector3.Normalize(player.GetFaceVector());
-		faceVec.Y = 0;
-		var hostiles = DataCenter.AllHostileTargets;
-		for (var i = 0; i < hostiles.Count; i++)
-		{
-			if (hostiles[i] is not { } h || h.DistanceToPlayer() > range)
-			{
-				continue;
-			}
-
-			var toTarget = h.Position - player.Position;
-			toTarget.Y = 0;
-			var dist = toTarget.Length();
-			if (dist == 0 || InFacingCone(faceVec, toTarget / dist))
-			{
-				return true;
-			}
-		}
-
-		return false;
 	}
 
 	private readonly bool GetCanTarget(IBattleChara target, IBattleChara subTarget)
@@ -223,16 +191,7 @@ public partial struct ActionTargetInfo
 							return true;
 						}
 
-						var faceN = face / faceLen;
-						var tdirAdj = tdir + faceN * (subRadius / SinAlpha);
-						var tlen = tdirAdj.Length();
-						if (tlen <= 0.001f)
-						{
-							return true;
-						}
-
-						var cos = Vector3.Dot(faceN, tdirAdj) / tlen;
-						return cos >= CosAlpha;
+						return InCone(action.ID, face / faceLen, tdir, subRadius);
 					}
 
 				case CastType.StraightLine:
@@ -265,6 +224,8 @@ public partial struct ActionTargetInfo
 		switch (castType)
 		{
 			case CastType.Circle:
+			// A zone placed on the ground: the enemies within it, for the spot that takes in the most (Summon Bahamut, A1496).
+			case CastType.Unique when IsTargetArea:
 			return Vector3.Distance(targetPos, subPos) - subRadius <= effectRange;
 
 			case CastType.Cone:
@@ -274,18 +235,7 @@ public partial struct ActionTargetInfo
 						return false;
 					}
 
-					var dirN = dir / dirLen;
-
-					var tdirAdj = tdir + dirN * (subRadius / SinAlpha);
-
-					var tlen = tdirAdj.Length();
-					if (tlen <= 0.001f)
-					{
-						return true;
-					}
-
-					var cos = Vector3.Dot(dir, tdirAdj) / (dirLen * tlen);
-					return cos >= CosAlpha;
+					return InCone(action.ID, dir / dirLen, tdir, subRadius);
 				}
 
 			case CastType.StraightLine:

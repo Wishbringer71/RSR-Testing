@@ -37,29 +37,30 @@ internal static partial class TargetUpdater
 	private static long _lastUpdateTimeToKill;
 	private const long TimeToKillUpdateIntervalMs = 1000;
 	private static long _lastAutoOnTargetTick = long.MinValue;
-	private const long AutoOnTargetIntervalMs = 200;
+	internal const long AutoOnTargetIntervalMs = 200;
 	private static DateTime _lastTargetFrame;
 	internal static bool UpdatedThisFrame => _lastTargetFrame == Svc.Framework.LastUpdateUTC;
 
 	internal static void UpdateTargets()
 	{
-		// Damage reported on the player and not yet taken, every frame, so its waits are measured in and out of combat (A617).
-		ReportedDamage.Update();
 		_lastAutoOnTargetTick = long.MinValue;
 		RefreshTargets();
+		UpdateAbsorbedDamage();
 	}
 
 	internal static void UpdateTargetsForAutoOn()
 	{
-		// Every frame here too, ahead of the throttle (A617).
-		ReportedDamage.Update();
 		var now = Environment.TickCount64;
 		if (!DataCenter.InCombat && _lastAutoOnTargetTick != long.MinValue && now - _lastAutoOnTargetTick < AutoOnTargetIntervalMs)
 		{
+			// The player's own every frame here too, ahead of the throttle (A617).
+			ReportedDamage.Update(false);
+			UpdateAbsorbedDamage();
 			return;
 		}
 
 		RefreshTargets();
+		UpdateAbsorbedDamage();
 		_lastAutoOnTargetTick = now;
 	}
 
@@ -73,6 +74,7 @@ internal static partial class TargetUpdater
 			DataCenter.PartyMembers.Clear();
 			DataCenter.AllianceMembers.Clear();
 			DataCenter.AllHostileTargets.Clear();
+			ReportedDamage.Update(true);
 			HealToDefeat.Update();
 			HostileMovement.Clear();
 			UpdateAreaCasters();
@@ -95,6 +97,7 @@ internal static partial class TargetUpdater
 			HotCarry.Clear();
 			TankbusterTable.ClearCasts();
 			EnemyDanger.Clear();
+			HitBurst.Clear();
 			DataCenter.LastStrikeByEnemy.Clear();
 			// Through the delays, so their timers start again with the next target instead of carrying this one over.
 			_ = _provokeDelay.Delay(false);
@@ -112,6 +115,9 @@ internal static partial class TargetUpdater
 
 		UpdateLists();
 		_lastTargetFrame = Svc.Framework.LastUpdateUTC;
+		// Damage reported and not yet taken, every frame, so its waits are measured in and out of combat (A617); ahead of
+		// everything that reads health, or a hit landing in this frame is taken off the fallen health again (A1555).
+		ReportedDamage.Update(true);
 		// Figures only healing defeats, after the party list they are told apart from (A516).
 		HealToDefeat.Update();
 		UpdateAreaCasters();
@@ -128,6 +134,9 @@ internal static partial class TargetUpdater
 		// Raise windows and the last-resort heal's holds, after the party list (concept 07, "Der letzte Ausweg", A1040).
 		LastResortHeal.Update();
 		HotCarry.Update();
+		// Hit series whose window has passed, and the holds of the party heal tools from a light one (concept 08,
+		// "Die Menge der Serie"), after the party list whose level judges them.
+		HitSeries.Update();
 		// Every enemy cast but a raidwide's, so the hits of a tankbuster can be told as its cast's landing (A452, A454).
 		TankbusterTable.UpdateCasts();
 		// "Provoke when there is another tank in the party" covers the cases its text names; the party
@@ -139,6 +148,7 @@ internal static partial class TargetUpdater
 		{
 			// Calculating this per frame rather than on-demand is actually a fair amount worse
 			CollectHostileTargets(_provokeQualified, target => target.CanProvoke(AutoProvokeAllowed));
+			CollectTargets(DataCenter.SpikedHostiles, _provokeQualified, target => target.CanProvoke(AutoProvokeAllowed));
 		}
 
 		// Every qualifying enemy, not the first: each action takes the first among its own candidates (concept 03,
@@ -154,6 +164,7 @@ internal static partial class TargetUpdater
 		// the cast: with one GCD of it left the interrupt goes now, since one that waits past the cast's end is no interrupt.
 		_interruptQualified.Clear();
 		CollectHostileTargets(_interruptQualified, ObjectHelper.CanInterrupt);
+		CollectTargets(DataCenter.SpikedHostiles, _interruptQualified, ObjectHelper.CanInterrupt);
 		FillReady(DataCenter.InterruptCandidates, _interruptQualified, _interruptDelay.Delay(_interruptQualified.Count > 0),
 			caster => caster.TotalCastTime - caster.CurrentCastTime <= DataCenter.DefaultGCDTotal);
 		DataCenter.InterruptTarget = DataCenter.InterruptCandidates.Count > 0 ? DataCenter.InterruptCandidates[0] : null;
@@ -174,9 +185,9 @@ internal static partial class TargetUpdater
 		List<IBattleChara> allianceMembers = new(capacity: allTargets.Count);
 		List<IBattleChara> hostileTargets = new(capacity: allTargets.Count);
 		List<IBattleChara> spikedHostiles = [];
-		List<IBattleChara> parriedHostiles = [];
 		List<IBattleChara> restingHostiles = [];
 		List<IBattleChara> untouchableHostiles = [];
+		List<IBattleChara> counteringHostiles = [];
 		var stopTargets = Service.Config.FilterStopMark2 ? MarkingHelper.GetStopTargets() : [];
 		List<IBattleChara> outOfDutyPlayers = [];
 
@@ -192,7 +203,8 @@ internal static partial class TargetUpdater
 		// Concept 03, "Tötungsregeln" (A588): which enemies a kill rule holds back, from every battle character - a held
 		// one leaves the list below, so the rules cannot read it.
 		KillOrder.Update(allTargets);
-		// Concept 23, "Gegnerkontrolle" (A836): the party and the enemies it fights, before a sleeper is held back.
+		// Concept 23, "Tiefe Gewölbe: Gegnerkontrolle" (A836): the party and the enemies it fights, before a sleeper is
+		// held back.
 		DeepDungeonCrowd.Update(allTargets);
 
 		foreach (var member in allTargets)
@@ -206,14 +218,19 @@ internal static partial class TargetUpdater
 						continue;
 					}
 
-					if (member.DistanceToPlayer() < 48 && member.CanSeeFrom(playerEye.Value)
-						&& (ignoreInvincibility || !member.HasInvincibleStatus()))
+					if (member.DistanceToPlayer() < 48 && member.CanSeeFrom(playerEye.Value))
 					{
 						// Concept 03, "Gegner, die keine Fläche treffen darf" (A572): what no attack may hit, area ones
 						// included - whether or not it is a target.
 						if (member.MustNotBeHit(stopTargets))
 						{
 							untouchableHostiles.Add(member);
+						}
+
+						// A1335: and what turns one kind of attack back, whichever: each action asks for its own kind.
+						if (member.CountersAttacks())
+						{
+							counteringHostiles.Add(member);
 						}
 
 						if (!ignoreInvincibility && member.HasInvincibleStatus())
@@ -235,18 +252,11 @@ internal static partial class TargetUpdater
 							continue;
 						}
 
-						// Concept 23, "Gegnerkontrolle" (A834): a sleeping enemy waits while an awake one can be attacked.
+						// Concept 23, "Tiefe Gewölbe: Gegnerkontrolle" (A834): a sleeping enemy waits while an awake
+						// one can be attacked.
 						if (DeepDungeonCrowd.IsHeldAsleep(member))
 						{
 							restingHostiles.Add(member);
-							continue;
-						}
-
-						// Concept 03, "Gegner, die deine Seite pariert" (A734): a hit from a side its Directional Parry guards
-						// deals nothing; it waits while another enemy can be attacked.
-						if (member.ParriesPlayerSide())
-						{
-							parriedHostiles.Add(member);
 							continue;
 						}
 
@@ -278,17 +288,6 @@ internal static partial class TargetUpdater
 			}
 		}
 
-		// A734: with no other enemy to attack, the one parrying your side stays a target - your familiar's or companion's
-		// attacks reach it, and holding back gains nothing.
-		if (hostileTargets.Count == 0)
-		{
-			hostileTargets.AddRange(parriedHostiles);
-		}
-		else
-		{
-			TraceParried(parriedHostiles);
-		}
-
 		// A834: and a sleeping one in a deep dungeon, once no awake enemy is left to attack.
 		if (hostileTargets.Count == 0)
 		{
@@ -301,6 +300,11 @@ internal static partial class TargetUpdater
 		DataCenter.AllHostileTargets = hostileTargets;
 		DataCenter.SpikedHostiles = spikedHostiles;
 		DataCenter.UntouchableHostiles = untouchableHostiles;
+		DataCenter.CounteringHostiles = counteringHostiles;
+		// A1422: who parries the player's side stays in the list - the defence, interrupts and Provoke read it -, and each
+		// attack asks for itself.
+		ParryWatch.Update(hostileTargets);
+		LoosePack.Update();
 		DeepDungeonCrowd.JudgeSleeps();
 		if (spikedHostiles.Count == 0)
 		{
@@ -404,26 +408,7 @@ internal static partial class TargetUpdater
 	// Every hostile target that satisfies the predicate, in the order of the hostile list.
 	private static void CollectHostileTargets(List<IBattleChara> into, Func<IBattleChara, bool> predicate)
 	{
-		var hostileTargets = DataCenter.AllHostileTargets;
-		if (hostileTargets == null)
-		{
-			return;
-		}
-
-		foreach (var target in hostileTargets)
-		{
-			try
-			{
-				if (predicate(target))
-				{
-					into.Add(target);
-				}
-			}
-			catch (Exception ex)
-			{
-				PluginLog.Error($"Error in CollectHostileTargets: {ex.Message}");
-			}
-		}
+		CollectTargets(DataCenter.AllHostileTargets, into, predicate);
 	}
 
 	/// <summary>
@@ -585,7 +570,7 @@ internal static partial class TargetUpdater
 			}
 		}
 
-		// H2 as its option text states it: "Raise non-Healers from bottom of party list to the top".
+		// H2 as its option text states it: "Raise non-healers from the bottom of the party list up".
 		// Healers keep the list order; the tank, off-healer and remaining lists turn.
 		if (Service.Config.H2)
 		{
@@ -599,9 +584,9 @@ internal static partial class TargetUpdater
 			return deathHealers[0];
 		}
 
-		if (deathTanks.Count > 1)
+		if (deathTanks.Count > 0 && NoTankHoldsForTheParty(deathTanks, out var ownTank))
 		{
-			return deathTanks[0];
+			return ownTank;
 		}
 
 		return deathHealers.Count > 0
@@ -625,8 +610,9 @@ internal static partial class TargetUpdater
 
 			_dispelPartyTargets.Delay(weakenPeople);
 
-			// The delay never outlasts the point where the cleanse could come too late (A500): a dangerous status
-			// that runs out within a GCD - Doom and its kind - is cleansed at once, as an interrupt goes with one GCD left.
+			// The delay never outlasts the point where the cleanse could come too late (A500, A1323): a dangerous status
+			// that runs out within two GCDs - Doom and its kind - is cleansed at once. Two, because Esuna is a GCD with a
+			// cast: the next free one can be a whole GCD away, and the second is left for casting and landing.
 			var dispelNow = _urgentDispel;
 			dispelNow.Clear();
 			foreach (var person in _dispelPartyTargets)
@@ -636,7 +622,7 @@ internal static partial class TargetUpdater
 
 			foreach (var person in weakenPeople)
 			{
-				if (!dispelNow.Contains(person) && DangerousStatusEndsWithin(person, DataCenter.DefaultGCDTotal))
+				if (!dispelNow.Contains(person) && DangerousStatusEndsWithin(person, 2 * DataCenter.DefaultGCDTotal))
 				{
 					dispelNow.Add(person);
 				}
@@ -645,7 +631,8 @@ internal static partial class TargetUpdater
 			const AutoStatus busyStatus = AutoStatus.HealAreaAbility | AutoStatus.HealAreaSpell
 				| AutoStatus.HealSingleAbility | AutoStatus.HealSingleSpell
 				| AutoStatus.DefenseArea | AutoStatus.DefenseSingle;
-			var canDispelNonDangerous = (DataCenter.MergedStatus & busyStatus) == 0;
+			// In PvP the defence is open as long as anyone is attacked; it holds no cleanse back there (concept 25, A1498).
+			var canDispelNonDangerous = DataCenter.IsPvP || (DataCenter.MergedStatus & busyStatus) == 0;
 
 			// A healer's cleanse is a GCD with MP against a heal (concept 07, "Reinigung oder Heilung", A565).
 			if (DataCenter.Role == JobRole.Healer)
@@ -867,8 +854,5 @@ internal static partial class TargetUpdater
 	private static readonly HashSet<ulong> _spikedTraced = [];
 
 	// A571: one line per enemy left alone for its spikes, until no spiked enemy is in reach.
-	// A734: one line when an enemy starts or stops being passed over for parrying your side.
-	private static readonly HashSet<ulong> _parriedTraced = [];
-	private static readonly HashSet<ulong> _parriedNow = [];
 
 }

@@ -79,7 +79,7 @@ public partial class BeastmasterRotation
 	private static void RecommendSpoils(List<(int Row, ushort Item, int Price)> offers)
 	{
 		ReadHoldings(out var heldItems, out var itemSlots, out var owned, out var gearSlots, out var board);
-		var key = $"{string.Join(",", offers)}|{string.Join(",", heldItems)}|{owned.Count}|{gearSlots}|{board}|{CrucibleBoard.FightsPerStretch}";
+		var key = $"{string.Join(",", offers)}|{string.Join(",", heldItems)}|{owned.Count}|{gearSlots}|{board}|{CrucibleBoard.FightsPerStretch}|{FleeStatusStands()}";
 		if (key == _spoilsKey)
 		{
 			return;
@@ -87,7 +87,7 @@ public partial class BeastmasterRotation
 
 		_spoilsKey = key;
 		var gear = CrucibleGearTable;
-		var verdicts = new Dictionary<int, (bool Take, string Why)>();
+		var verdicts = new Dictionary<int, (bool Take, Phrase Why)>();
 
 		// Step 1: worn gear is not given twice.
 		var open = new List<(int Row, ushort Item, int Price)>();
@@ -95,7 +95,7 @@ public partial class BeastmasterRotation
 		{
 			if (gear.TryGetValue(offer.Item, out var worn) && owned.Contains(worn))
 			{
-				verdicts[offer.Row] = (false, "you already wear it");
+				verdicts[offer.Row] = (false, Loc.Say("you already wear it"));
 			}
 			else
 			{
@@ -105,13 +105,13 @@ public partial class BeastmasterRotation
 
 		// Step 2 (K15, A690, as at the treasure): while no beast gear has come in this run and the player carries the way to the
 		// final fight, gear stays - it would cost the bonus Mit leeren Händen.
-		if (owned.Count == 0 && CarriesToFinal(true, out var carried, out var heaviestWay))
+		if (NoGearBonusStands(owned.Count) && CarriesToFinal(true, out var carried, out var heaviestWay))
 		{
 			for (var i = open.Count - 1; i >= 0; i--)
 			{
 				if (gear.ContainsKey(open[i].Item))
 				{
-					verdicts[open[i].Row] = (false, $"keeps the bonus Mit leeren Händen: you carry the heaviest way to the final fight without it ({carried:P0} against {heaviestWay:P0})");
+					verdicts[open[i].Row] = (false, Loc.Say($"keeps the bonus {BonusWords(CrucibleBoard.ScoreBonus.NamedayAttire)}: you carry the heaviest way to the final fight without it ({carried:P0} against {heaviestWay:P0})"));
 					open.RemoveAt(i);
 				}
 			}
@@ -147,18 +147,17 @@ public partial class BeastmasterRotation
 
 			if (gear.TryGetValue(offer.Item, out var piece) && piece.SelfHarm)
 			{
-				verdicts[offer.Row] = (false, "it harms you");
+				verdicts[offer.Row] = (false, Loc.Say("it harms you"));
 			}
 			else if (TakeSlot(offer.Item))
 			{
 				verdicts[offer.Row] = (true, items.TryGetValue(offer.Item, out var item) && item.Kind is CrucibleItemKind.Damage or CrucibleItemKind.Buff
-					? "for damage in the final fight" : "costs nothing but a free slot");
+					? Loc.Say("for damage in the final fight") : Loc.Say("costs nothing but a free slot"));
 			}
 			else if (SwapFor(offer.Item, heldLeft, ownedLeft, board) is { } trade)
 			{
 				traded = true;
-				verdicts[offer.Row] = (true, $"{trade.Why}; drop {trade.DropName} when the game asks - it brings {trade.DropWorth:P0} "
-					+ $"against {trade.OfferWorth:P0}");
+				verdicts[offer.Row] = (true, TradeReason(trade));
 				if (gear.TryGetValue(trade.Drop, out var dropped))
 				{
 					_ = ownedLeft.Remove(dropped);
@@ -170,7 +169,7 @@ public partial class BeastmasterRotation
 			}
 			else
 			{
-				verdicts[offer.Row] = (false, gear.ContainsKey(offer.Item) ? "no free gear slot" : "no free item slot; the pieces above rank first");
+				verdicts[offer.Row] = (false, gear.ContainsKey(offer.Item) ? Loc.Say("no free gear slot") : Loc.Say("no free item slot; the pieces above rank first"));
 			}
 		}
 

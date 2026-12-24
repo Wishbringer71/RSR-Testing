@@ -1,6 +1,6 @@
 # WHM — Abhängigkeitsmatrix
 
-Erzeugt von `.github/scripts/audit/generate_action_matrix.py` am 2026-12-10; nicht von Hand bearbeiten. Methode und Grenzen: `docs/rotation-flow/14-action-dependency-matrix.md`.
+Erzeugt von `.github/scripts/audit/generate_action_matrix.py` am 2026-12-24; nicht von Hand bearbeiten. Methode und Grenzen: `docs/rotation-flow/14-action-dependency-matrix.md`.
 
 - Basisrotation: `WhiteMageRotation`
 - Rotation: `RotationSolver/Rotations/Healer/WhiteMage/WHM_Reborn.cs`
@@ -87,7 +87,6 @@ direkt: 43 · ungenutzt: 1
 | Afflatus Rapture | Regel prüft | Afflatus Solace |
 | Afflatus Solace | Regel prüft | Afflatus Misery |
 | Aquaveil | Regel prüft | Divine Benison |
-| Asylum | Regel sperrt vorher | Benediction |
 | Cure II | Regel prüft | Cure |
 | Cure II | Regel prüft | Regen |
 | Cure | Regel prüft | Cure II |
@@ -102,7 +101,7 @@ direkt: 43 · ungenutzt: 1
 | Holy III | Regel prüft | Holy |
 | Holy | Regel prüft | Holy III |
 | Liturgy of the Bell | Regel sperrt vorher | Temperance |
-| Liturgy of the Bell | StatusNeed LiturgyOfTheBell | Status LiturgyOfTheBell |
+| Liturgy of the Bell | StatusNeed LiturgyOfTheBell | Liturgy of the Bell |
 | Medica II | Regel prüft | Medica III |
 | Medica III | Regel prüft | Medica II |
 | Plenary Indulgence | Regel prüft | Afflatus Rapture |
@@ -158,7 +157,7 @@ Der Wirktext lässt Werte aus, die eine Eigenschaft oder die Stufe setzt (Potenz
 
 ## Nicht in der Matrix: Limit Breaks
 
-Ohne Eintrag in `ActionId.resx` und ohne Wirktext; RSR castet keine PvE-Limit-Breaks (Konzept 05). `BreathOfTheEarthPvE`, `HealingWindPvE`, `PulseOfLifePvE`
+Ohne Eintrag in `ActionId.resx` und ohne Wirktext; RSR wirkt den Limit Break der vollen Leiste nur ohne anderen Spieler in der Gruppe, über die Stufe, die das Spiel nennt, nicht über die Aktion je Job (Konzept 03, „Limit Break allein“). `BreathOfTheEarthPvE`, `HealingWindPvE`, `PulseOfLifePvE`
 
 ## Nicht direkt genutzt
 

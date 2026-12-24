@@ -121,7 +121,8 @@ public sealed partial class RDM_Reborn : RedMageRotation
 		}
 
 		// Waiting for Embolden must not cost Manafication a use before the target dies - The Balance: "Align with Embolden
-		// only if you're sure you won't lose a use" (concept 14, A464).
+		// only if you're sure you won't lose a use" (concept 01, "Manafication wartet auf Embolden nur, wo das
+		// keinen Einsatz kostet", A464).
 		if (!HasEmbolden && !IsInMeleeCombo && HoldCostsUse(ManaficationPvE, EmboldenPvE.Cooldown.RecastTimeRemainOneCharge)
 			&& InCombat && HasHostilesInMaxRange && ManaficationPvE.CanUse(out act))
 		{
@@ -153,7 +154,7 @@ public sealed partial class RDM_Reborn : RedMageRotation
 		act = null;
 
 		//Swiftcast usage
-		if (HasEmbolden || (EmboldenPvE.EnoughLevel && !EmboldenPvE.Cooldown.WillHaveOneCharge(30)) || !EmboldenPvE.EnoughLevel)
+		if (HasEmbolden || !WaitsFor(EmboldenPvE, inBurst: true, notWithin: 30))
 		{
 			// Only where Swiftcast is not held for Verraise, or the player chose it for damage (A503)
 			if (SwiftcastForDamage && !HasAccelerate && !HasDualcast && !Meleecheck)
@@ -188,7 +189,7 @@ public sealed partial class RDM_Reborn : RedMageRotation
 			{
 				if (!EnhancedAccelerationTrait.EnoughLevel)
 				{
-					if (HasEmbolden || !EmboldenPvE.EnoughLevel)
+					if (HasEmbolden || !Presses(EmboldenPvE, inBurst: true))
 					{
 						if (AccelerationPvE.CanUse(out act))
 						{
@@ -199,7 +200,7 @@ public sealed partial class RDM_Reborn : RedMageRotation
 
 				if (EnhancedAccelerationTrait.EnoughLevel && !EnhancedAccelerationIiTrait.EnoughLevel)
 				{
-					if (AccelerationPvE.CanUse(out act, usedUp: HasEmbolden || !EmboldenPvE.EnoughLevel || AccelerationPvE.Cooldown.WillHaveXChargesGCD(2, 1) || AccelerationPvE.Cooldown.CurrentCharges == 2))
+					if (AccelerationPvE.CanUse(out act, usedUp: HasEmbolden || !Presses(EmboldenPvE, inBurst: true) || AccelerationPvE.Cooldown.WillHaveXChargesGCD(2, 1) || AccelerationPvE.Cooldown.CurrentCharges == 2))
 					{
 						return true;
 					}
@@ -207,7 +208,7 @@ public sealed partial class RDM_Reborn : RedMageRotation
 
 				if (EnhancedAccelerationIiTrait.EnoughLevel)
 				{
-					if (AccelerationPvE.CanUse(out act, usedUp: HasEmbolden || !EmboldenPvE.EnoughLevel || AccelerationPvE.Cooldown.WillHaveXChargesGCD(2, 1) || AccelerationPvE.Cooldown.CurrentCharges == 2))
+					if (AccelerationPvE.CanUse(out act, usedUp: HasEmbolden || !Presses(EmboldenPvE, inBurst: true) || AccelerationPvE.Cooldown.WillHaveXChargesGCD(2, 1) || AccelerationPvE.Cooldown.CurrentCharges == 2))
 					{
 						return true;
 					}
@@ -240,12 +241,12 @@ public sealed partial class RDM_Reborn : RedMageRotation
 			return true;
 		}
 
-		if (EngagementPvE.CanUse(out act, usedUp: HasEmbolden || !EmboldenPvE.EnoughLevel || EngagementPvE.Cooldown.WillHaveXChargesGCD(2, 1)))
+		if (EngagementPvE.CanUse(out act, usedUp: HasEmbolden || !Presses(EmboldenPvE, inBurst: true) || EngagementPvE.Cooldown.WillHaveXChargesGCD(2, 1)))
 		{
 			return true;
 		}
 
-		if ((!IsMoving || CorpsacorpsMove) && CorpsacorpsPvE.CanUse(out act, usedUp: HasEmbolden || !EmboldenPvE.EnoughLevel || CorpsacorpsPvE.Cooldown.WillHaveXChargesGCD(2, 1)))
+		if ((!IsMoving || CorpsacorpsMove) && CorpsacorpsPvE.CanUse(out act, usedUp: HasEmbolden || !Presses(EmboldenPvE, inBurst: true) || CorpsacorpsPvE.Cooldown.WillHaveXChargesGCD(2, 1)))
 		{
 			return true;
 		}

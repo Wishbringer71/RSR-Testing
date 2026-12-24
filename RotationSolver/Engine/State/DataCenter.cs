@@ -41,15 +41,22 @@ internal static partial class DataCenter
 
 	/// <summary>
 	/// Concept 03, "Gegner mit Stacheln" (A571): the enemies in reach left out of <see cref="AllHostileTargets"/> because
-	/// their spikes damage their attackers - candidates only of an action that removes those spikes.
+	/// their spikes turn the job's kind of attack back - candidates only of an action they do not turn back (A1335).
 	/// </summary>
 	public static List<IBattleChara> SpikedHostiles { get; set; } = [];
 
 	/// <summary>
 	/// Concept 03, "Gegner, die keine Fläche treffen darf" (A572): the enemies in reach that no attack may hit, not even an
-	/// area one - spiked enemies, stop-marked ones while that setting is on, and the Zu's eggs while the Zu lives.
+	/// area one - stop-marked ones while that setting is on, held ones, and the Zu's eggs while the Zu lives. Spiked ones
+	/// depend on the action (<see cref="CounteringHostiles"/>).
 	/// </summary>
 	public static List<IBattleChara> UntouchableHostiles { get; set; } = [];
+
+	/// <summary>
+	/// Concept 03, "Gegner mit Stacheln" (A1335): the enemies in reach that turn some kind of attack back on its attacker, the
+	/// job's or another; every action asks whether its own kind is among them. Empty while the spikes setting is off.
+	/// </summary>
+	internal static List<IBattleChara> CounteringHostiles { get; set; } = [];
 
 	public static List<IBattleChara> AllHostileTargets { get; set; } = [];
 
@@ -436,6 +443,7 @@ internal static partial class DataCenter
 
 			if (Service.Config.TargetingTypes.Count == 0)
 			{
+				Service.Config.TargetingTypes.Add(TargetingType.HighHPInPacks);
 				Service.Config.TargetingTypes.Add(TargetingType.LowHP);
 				Service.Config.TargetingTypes.Add(TargetingType.HighHP);
 				Service.Config.TargetingTypes.Add(TargetingType.Small);

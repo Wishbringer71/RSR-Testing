@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Phase 12: concept documents that narrate their own revision history.
 
-CLAUDE.md requires concept documents in `docs/` to state the standing position first
+`.claude/rules/konzepte.md` ("Konzepte") requires concept documents in `docs/` to state the standing position first
 and justify it afterwards - BLUF and the Pyramid Principle, not a Gutachten that walks
 through assumptions, revised assumptions and further corrections before arriving
 anywhere. What a document ruled out belongs in the result with its reason; the chronicle

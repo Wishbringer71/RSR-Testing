@@ -19,9 +19,7 @@ auswahl und das timing der beschwörung" – je Kampf aller fünf Bretter (Gegne
 BossMod-Module) die Rotation des Beastmasters, die Wahl der Begleiter und den Zeitpunkt ihres Aufrufs im Loop prüfen
 (Beispiel seiner Beobachtung: der Raptor gegen Feuer, bevor feueranfällige Gegner da waren; A581).
 
-Was auf Daten oder auf ihn wartet, steht unten.
-
-Danach die technische Schuld, soweit ihre Auflösungsbedingung erfüllt ist. Warten auf Daten: unten.
+Danach die technische Schuld, soweit ihre Auflösungsbedingung erfüllt ist; was auf Daten wartet, steht unter „Warten auf Daten oder Fremde“.
 
 Ablauf danach (sein Auftrag, 05.11.2026): „nach abarbeitung der aktuellen todo, alle restlichen todos abarbeiten, dann
 konzeptverbesserungen durchgehen, audit, codereview. dann wieder todo abarbeiten. alles in vollständigen loops" – also
@@ -30,50 +28,24 @@ Code-Review; was diese finden, kommt wieder hierher und in dieselbe Reihenfolge,
 
 ## Defekte
 
-### Der letzte Ausweg übersieht Folgewellen einer Flächenserie · N
-*Im Kampf:* Am 13.12.2026 (San d'Oria, zweiter Gang, 12:02:56) hielt der Weißmagier Benediktion zurück, weil
-Tetragrammaton „29 % von 3 % fehlenden“ deckte. Die zweite Welle der Raketenschlag-Serie (B075, danach B076 alle etwa
-2,1 s) traf den Tank mit 77 % seiner HP, und er starb; Benediktion hätte ihn gehalten. Die Deckung rechnet nur mit dem
-gelernten Treffer auf das Mitglied selbst. Die Serie stand in keiner Serien- oder Flächentabelle, weil sie den Spieler nie getroffen hatte. B076 war nur als
-schädlicher Wirkbeginn gelernt (`HarmfulCastSightings`, 5 Treffer).
-*Ort:* `DataCenter.LastResortDeficit`, `CheaperHealCover`; Wissen über Serien in `AreaSeriesSpan` und
-`HitSeriesOnPlayer` (nur auf den Spieler gelernt).
-*Nächster Schritt:* Konzept 07, „Der letzte Ausweg“: Serienwissen aus Treffern auf jedes Gruppenmitglied lernen und in
-die Deckung einrechnen. Voller Loop. Weil es über Leben und Tod entscheidet, prüft ein unabhängiger Prüfer.
-Archiv A1058.
-
 ## Offene Arbeit
-
-### Changelog-Prüfung der Paketoberfläche · R
-*Wirkung:* Autoren abgeleiteter Rotationen erfahren eine Änderung an öffentlichen oder geschützten Membern nur, wenn
-`CHANGELOG.md` sie nennt; 7.5.8.16+wsh1 und 7.5.8.19+wsh1 gingen ohne ihre Einträge hinaus (A1063).
-*Ort:* neues Prüfskript unter `.github/scripts/audit/`, gerufen vor `publish.yaml` und im Pre-Push-Gate.
-*Nächster Schritt:* die Oberfläche der gebauten Bibliothek (öffentliche und geschützte Member öffentlicher Typen) gegen
-die des letzten Release-Commits vergleichen, Fork-Commits von Upstream trennen und einen Abschnitt für das kommende
-Release verlangen, sobald eine Fork-Änderung da ist; Selbsttest mit Fund und ohne. Regel: `.claude/rules/release-texte.md`.
 
 ## Technische Schuld
 
 Ohne Wirkung im Kampf oder bewusst eingegangen; je Kosten und Auflösungsbedingung.
 
+### Fristen im Kampf laufen nach der Ortszeit des Rechners · N, U
+Beide, Upstream und Fork, messen Dauern mit `DateTime.Now`. Stellt Windows im Herbst um 3 Uhr zurück, während du kämpfst,
+gelten Sperren und „gerade benutzt“ bis zu einer Stunde zu lange. *Kosten der Behebung:* jede Stelle zugleich umstellen
+und die alte Form im Build sperren – eine übersehene Mischung wäre ganzjährig um ein bis zwei Stunden falsch –, dazu jede
+Stelle in Upstreams Dateien, die jeder Merge wieder berührt. *Auflösung:* wenn Upstream seine Stellen umstellt (begonnen
+mit 5c0ae7580), im selben Zug alle des Forks. *Konzept:* 24.
+
 ### Searing-Light-Abdeckungsmodell bildet die Phasenbuchung von Hand nach · R
 *Kosten:* Ändert sich die Buchung in `UpdateSearingPhaseBook`, `AllSearingPhasesHeld` oder `BurstPhaseHeldByAnother`,
 rechnet `searing_light_coverage.py` weiter die alte Regel, und Konzept 12 argumentiert mit ihren Zahlen. *Auflösung:*
-jede solche Änderung trägt im selben Commit die Anpassung des Modus „plugin". *Konzept:* 12.
-
-### Status-Einstellungen auf der falschen Seite der Aktion · N, U
-Fundstellen in Bozja (`scan11.py`), außerhalb seines Profils; je eine Richtungsentscheidung, die eine Beobachtung im
-Inhalt verlangt. *Auflösung:* erst, wenn er Bozja nennt. *Konzept:* 19.
-
-### `HasSurvivingShield` misst die kürzeste Schildrestzeit · N, R
-Öffentlich, ohne Leser im Baum; der Tankbuster-Plan liest dieselbe Regel aus der Statusliste. Das Maximum tauschte den
-Fehler in die gefährliche Richtung. *Auflösung:* eine Quelle für die Aufteilung des Schildwerts je Status. *Konzept:*
-08, 09.
-
-### Statuslisten ohne die Geschwister-Ids ihrer Wirkung · N, R
-`scan14.py` erhebt die Klasse; offen u. a. `TankStanceStatus` und die Einzelprüfungen von Addle und Feint in
-`GetCurrentMitigationPercent`. WrathCombo prüft dieselben Ids wie RSR. *Auflösung:* eine Quelle für die Id je Stufe.
-*Konzept:* 03.
+jede solche Änderung trägt im selben Commit die Anpassung der Modi in `PLUGIN_MODES`, vor allem `plugin_narrow`, den die
+Spalte „plugin" rechnet. *Konzept:* 12.
 
 ### Die Minderungsbilanz kennt zwei Schadensarten, die Datenquelle mehr · N, R
 `GetCurrentMitigationPercent` rechnet „kein Cast", breath und sound als physisch; einziger Leser ist die Debug-Anzeige.
@@ -81,42 +53,36 @@ Fehler in die gefährliche Richtung. *Auflösung:* eine Quelle für die Aufteilu
 *Konzept:* 08.
 
 ### Die Aquapolis fehlt in der Zielpriorisierung der Schatzkarten-Dungeons · N, U
-`IsInTheAquapolis` ohne Zweig in `TreasureDungeonPrio`. Außerhalb seines Profils. *Auflösung:* die Vorrang-Gegner aus
-den Spieldaten des Gebiets. *Konzept:* 03, „Inhalt eines Gebiets".
+Upstreams Liste der Gegner, die nach einer Weile verschwinden (`TimedTreasureMobs`), nennt keinen aus der Aquapolis; die nummerierten Gegner gehen dort wie überall zuerst. Außerhalb seines Profils. *Auflösung:* die Vorrang-Gegner aus
+den Spieldaten des Gebiets; im selben Zug die Flächenprüfung von `KillOrder` für die nummerierten Gegner nutzen, damit
+keine Fläche einen späteren vor dem früheren fällt. *Konzept:* 03, „Inhalt eines Gebiets".
 
 ### Doppelte Zustandswahl in den Zustandskommandos · N
 `AdjustStateType` und die fünf `Cycle*`-Methoden lösen dieselbe Aufgabe; `DTRAllAuto` mit `ToggleAuto` kollabiert auf
 zwei Zustände. *Auflösung:* erst mit Laufzeitbeobachtung des Zustandsautomaten; `DTRType` und `CycleType` sind
-Ordinalvertrag. `AutodutyUpdateState` dupliziert `UpdateState` und löst sich mit. *Konzept:* 03.
+Ordinalvertrag. *Konzept:* 03.
 
 ### Zwei Werte des Dunkelritters hängen nicht an ihrer Strategie · N
 `BlackestNightMinHostiles` und `BlackestNightHealthRatio` erscheinen ohne `Parent`; `ParentValue` kennt nur einen Wert.
 *Auflösung:* beim Tooltip belassen, solange kein zweiter Fall auftritt. *Konzept:* 10.
 
-### VPR: leerer Zweig einer Struktur, die anderswo entscheidet · U
-`VPR_Reborn.GeneralGCD`, Swiftskin's Bite und Sting. *Auflösung:* Adressat Upstream; bewusst nicht gelöscht (A11). *Konzept:* 19.
+### VPR: doppelter Vorspann in der Wahl von Swiftskin's Bite · U
+`VPR_Reborn`: Vor `!IsSwift` prüft `!IsHunter && !IsSwift` dieselbe Aktion; ohne Wirkung im Kampf. An der Stelle von
+Swiftskin's Sting fehlt der Vorspann. *Auflösung:* Adressat Upstream; bewusst nicht gelöscht, weil offen ist, welche
+der beiden Stellen die beabsichtigte ist (A11). *Konzept:* 19.
 
-### Die Modelle von Maschinist, Samurai und Monk bilden ihre Rotation von Hand nach · R
+### Die Modelle von Maschinist, Samurai, Monk und Beschwörer bilden ihre Rotation von Hand nach · R
 *Kosten:* Ändert sich der Ruf der Königin oder die GCD-Folge in `MCH_Reborn`, die GCD-Folge oder der Meikyo-Zweig in
-`SAM_Reborn`, Perfect Balance, die Buffs oder die GCD-Folge in `MNK_Reborn`, rechnen `machinist_balance_model.py`,
-`samurai_balance_model.py` und `monk_balance_model.py` weiter die alte Regel, und Konzept 14 nennt ihre Ergebnisse. *Auflösung:* jede solche Änderung trägt im selben Commit die Anpassung des Modells. *Konzept:* 14.
+`SAM_Reborn`, Perfect Balance, die Buffs oder die GCD-Folge in `MNK_Reborn`, die Folge der Beschwörungen in `GeneralGCD`
+und `AttackAbility` von `SMN_Reborn`, rechnen `machinist_balance_model.py`, `samurai_balance_model.py`,
+`monk_balance_model.py` und `smn_phase_potency.py` weiter die alte Regel, und die Konzepte 01 (MCH, SAM, MNK, SMN), 12
+und 14 („Maschinist“) nennen ihre Ergebnisse. *Auflösung:* jede solche Änderung trägt im selben Commit die Anpassung des
+Modells. *Konzept:* 01, 12, 14, 24.
 
 ### Fork-Member in Dateien von Upstream · U
-276 Member (`fork_placement.json`; 563 bei A742, 390 nach A746, 314 nach A749, 311 vor A825, 276 nach A825), vor allem statische Felder mit Startwert
-und Einstellungen, die stehen bleiben müssen, dazu Structs, Interfaces und kleinere Dateien. *Kosten:* Ein Sync, der neben ihnen ändert, kann einen
+Die Member in `fork_placement.json`, vor allem statische Felder mit Startwert und Einstellungen, die stehen bleiben müssen, dazu Structs, Interfaces und kleinere Dateien. *Kosten:* Ein Sync, der neben ihnen ändert, kann einen
 Konflikt bringen. *Auflösung:* Ein Member zieht beim nächsten Eingriff in ihn in die Teildatei seiner Klasse
 (`code.md`, „Struktur und Kosten"); neue lässt `check_fork_placement.py` nicht zu. *Konzept:* 24.
-
-### BurstWatch führt reine Hilfsaktionen des Jobs · N
-„ready but unused over the fight" nennt „Analysieren" (Beastmaster, `Gauge`) mit „(not asked)": eine Aktion des Jobs
-ohne Schaden, die keine Rotation fragt; die Ausnahmen gelten nur Aktionen aller Klassen, GCDs, Abwehr und Bewegung
-(A855, A864). *Kosten:* eine Angabe ohne Wirkung im Kampf in jeder Zeile des Beastmasters. *Auflösung:* ein
-Merkmal aus den Blättern, das Hilfsaktionen von Fähigkeiten mit Wirkung trennt, ohne echte Abklingzeiten wie Buffs
-auszuschließen. Die Vorhersage `burstwatch-no-all-class-actions` (A1024) prüft nur Aktionen aller Klassen und lässt
-„Analysieren" deshalb aus.
-Gesucht am 20.11.2026 (A937): Im Aktionsblatt gleicht Gauge in Kategorie, Ziel, Reichweite, Abklingzeit und Kosten
-Capture; kein Feld trennt sie.
-*Konzept:* 03, „Bereit, aber nicht genutzt".
 
 ### Plugin-Identität ist die des Upstreams · N
 `manifest.json` unverändert (`InternalName`, URLs). Ein eigener interner Name verlegt den Ordner mit Einstellungen und
@@ -126,7 +92,111 @@ nebeneinander braucht: neuer interner Name mit Übernahme des Ordners, angezeigt
 
 ## Warten auf Daten oder Fremde
 
-- **Lumina: `ExtractText` veraltet** (A971). *Im Kampf:* nichts; der Build bricht an 127 Stellen, sobald Dalamud die
+### PvP: Guard-Vorhersage an einer PvP-Partie prüfen · N
+
+Ob die Vorhersage der Gesundheit Guard in PvP nicht später auslöst als die aktuelle Gesundheit, ist nicht gemessen;
+löst sie später aus, kommt Guard gegen einen Einzelschlag zu spät.
+Ort: Guard in `TryPvPEmergency`.
+Auflösung: ein ACT-Mitschnitt einer PvP-Partie mit Guard; die Vorhersage steht im Konzept.
+Konzept 25, „PvP: Anforderungen und tragende Annahmen“.
+
+### Occult Crescent: welche Status Occult Dispel entfernt · N
+
+RSR wirkt Occult Dispel nur auf Gegner mit einem der sechs Status in `StatusHelper.PhantomDispellable`. Trägt ein Gegner
+Damage Up unter einer anderen Id, behält er den Schadensbonus. Der Wirktext nennt „some exceptions“, das Statusblatt
+trennt sie nicht (`CanDispel` ist auch bei Damage Up aus).
+Auflösung: ein ACT-Mitschnitt aus Kreszentia mit Occult Dispel oder einem Gegner mit einem solchen Status.
+Konzept 03.
+
+### Beastmaster und Blaumagier: welche Status Quelling Wave und Eerie Soundwave entfernen · N
+
+Beide Aktionen gehen als Bannen nur auf Gegner mit einem Status aus einer von Hand geführten Liste (`ModifyQuellingWavePvE`,
+`ModifyEerieSoundwavePvE`). Trägt ein Gegner einen anderen entfernbaren Vorteil, behält er ihn, und dem Beastmaster fehlen
+50 TP. In 27 Mitschnitten trafen 26 Einsätze von Quelling Wave nie einen Gegner mit einem Vorteil.
+Auflösung: ein ACT-Mitschnitt, in dem eine der beiden einen Gegner mit einem Vorteil trifft.
+Konzept 01, „Brechende Welle“.
+
+### Energy Field: sperrt der Status auch Zauber · N
+
+RSR hält ab 20 y jede Aktion auf einen Gegner unter Energy Field zurück (`CheckResistance`), auch Zauber; der Statustext
+nennt „ranged attacks“. Träfen Zauber, stünde ein Magier oder Heiler vor ihm still, statt anzugreifen.
+Auflösung: ein ACT-Mitschnitt mit einem Zauber auf einen Gegner unter dem Status 584; in 27 Mitschnitten kommt er nicht vor.
+Konzept 03.
+
+### Occult Crescent: Aufnahme in die Flächenliste ungeprüft · N
+
+Bis zum 17.10.2026 stand aus Occult Crescent kein Cast in der Flächenliste. Bleibt ein Raidwide dort ungelistet, öffnet
+er keine Abwehr über die Liste, wird nicht gemessen und sperrt Limit Break und Kanal bei jedem Wirken.
+Ort: Aufnahme in die Flächenliste, Gruppengröße.
+Auflösung: ein Upload aus Kreszentia – Zeile „party of …“ und Aufnahmen in die Liste; in den Uploads vom 01. bis
+22.12.2026 kommt der Inhalt nicht vor.
+Konzept 13, „`Record enemy AoE actions` und die Gruppengröße gelten nur der Aufnahme in die Liste, nicht der Messung“.
+
+### Beschwörer: Miasma-Nova und Schmerzensflare am nächsten Mitschnitt · N
+
+Ob das Ende des Wartens auf das Zwei-Minuten-Fenster seine Meldung behebt, der Beschwörer nutze Miasma-Nova und
+Schmerzensflare nicht, ist ohne Mitschnitt unbelegt. Trifft es nicht zu, stehen die Leiste und Energieentzug weiter
+still, und je Minute fehlen zwei Ausgaben.
+Ort: Aetherflow-Ausgaben des Beschwörers.
+Auflösung: der nächste Mitschnitt eines Beschwörers; zwischen zwei Energieentzug oder Energiesiphon liegen höchstens die
+Abklingzeit und ein GCD, widerlegt, wenn ein Abstand weit darüber liegt, während die Leiste voll ist (A952).
+Konzept 01, SMN, „Die Necrotize der ungeraden Minute warten auf das Zwei-Minuten-Fenster“.
+
+### Flächengröße: Annahmen ohne Vorhersage · N
+
+Zwei tragende Annahmen der Flächengröße haben keine Vorhersage: dass ein großer unterbrechbarer Cast nicht zuverlässig
+unterbrochen wird, und dass die Treffer eines Rudels landen, bevor eine Heilung dazwischen landet. Stimmt die erste
+nicht, geht je unterbrochenem großem Cast eine Minderung umsonst aus; stimmt die zweite nicht, mindert RSR vor einem
+Rudel öfter als nötig.
+Ort: Flächengröße, Weg für große unterbrechbare Casts und Serie.
+Auflösung: je Annahme eine Vorhersage in `predictions/`, ausgewertet am nächsten ACT-Mitschnitt mit großen
+unterbrechbaren Casts und Rudeln.
+Konzept 13, „Anforderungen und tragende Annahmen“.
+
+### Blickwache: Annahmen T3 und T5 ohne Vorhersage · N
+
+Zwei tragende Annahmen der Blickwache haben keine Vorhersage: der Aktionskegel von 45° und von 75° beim Zauber (T3), und
+dass jede ausgeführte Aktion durch `UseActionLocation` läuft (T5). Stimmt eine nicht, dreht RSR in einen Blick, bis der
+Rückfall nach einem Treffer greift.
+Ort: Blickwache.
+Auflösung: je Annahme eine Vorhersage in `predictions/`.
+Konzept 03, „Anforderungen und tragende Annahmen (Blickwache)“.
+
+### Blickwache: Abstand aus Bewegung ohne Beobachtung · N
+
+Eine Mechanik der Blickwache greift nur in Bewegung: der Zuschlag auf jeden gesperrten Bogen aus der Bewegung von Spieler
+und Auge. Ihr Preis ist Sperre in genau dieser Lage; ob sie im Spiel je greift, ist unbelegt.
+Ort: Blickwache, gesperrte Bögen.
+Auflösung: Zeigt ein Upload mit Blicken keinen Treffer in Bewegung, wird ihr Rückbau mit Bilanz geprüft.
+Konzept 03, „Anforderungen und tragende Annahmen (Blickwache)“.
+
+### Tankwechsel: Geste des Co-Tanks als Effektsatz · N
+
+Ob Geteiltes Leid des Co-Tanks auf dich als eigener Effektsatz bei dir ankommt, ist nicht beobachtet; kommt er nicht
+an, nimmt RSR dem Co-Tank den Gegner nach seiner Geste nicht ab (Auslöser D), nur nach B oder der Rettung.
+Ort: `TankSwapWatch`.
+Auflösung: erster Mitschnitt mit Geteiltem Leid eines Co-Tanks auf ihn; Zeile „… shirked to you“ in `DefenseTrace.log`.
+Konzept 09, „Tankwechsel nach einem Tankbuster: Geteiltes Leid auf den anderen Tank“.
+
+### Letzter Ausweg: kleine ungelistete Würfe messen · N
+
+Ein kleiner ungelisteter Flächenwurf gibt die Vollheilung frei, wo das Mitglied unter ihrer Schwelle steht; ob das je die Benediktion (oder die teuerste Heilung eines anderen Heilers) für einen tödlichen Treffer kostete, ist unbelegt. Auflösung: ein Mitschnitt, in dem sie für einen tödlichen Treffer fehlte, weil ein kleiner ungelisteter Wurf sie verbrauchte; dann Option (b), eine eigene Tabelle. Konzept 07, „Ungelistete Flächenwürfe im letzten Ausweg“.
+
+
+### Bereit, aber nicht genutzt: Schachmatt vor dem Ende der Gruppe des Vorjobs · N
+
+Am 15.11.2026 kam Schachmatt an der Puppe nach dem Wechsel vom Dunkelritter 3,5 s, bevor seine Abklinggruppe 16
+(Salzige Erde) endete; die Ursache des späten ersten Bursts, die Gruppe des Vorjobs, erklärt das nicht. Im Kampf:
+keiner, solange es nur die Erklärung betrifft; stimmt sie für Schachmatt nicht, ist eine andere Sperre des Bursts
+unentdeckt. Auflösung: eine Puppensitzung mit Wechsel auf den Maschinisten nach einem Job, der Gruppe 16 nutzt, mit
+Messzeile. Konzept 03, „Bereit, aber nicht genutzt“.
+
+### Status mit `LockActions`: Aktionen unter Unlimited, Earthen Accord, Resonant · N
+
+Unter Unlimited, Earthen Accord und Resonant ist unbelegt, ob das Spiel Aktionen annimmt, die RSR dann zurückhält.
+Auflösung: ein Mitschnitt mit einem der drei Status. Konzept 03, „Status, die die eigenen Aktionen sperren“.
+
+- **Lumina: `ExtractText` veraltet** (A971). *Im Kampf:* nichts; der Build bricht an jeder Stelle, die `ExtractText` ruft, sobald Dalamud die
   Lumina-Fassung ab 88c106d (24.11.2026) liefert, und ohne Build kein Plugin. *Auflösung:* mit dieser Dalamud-Fassung
   auf `ToString()` umstellen, im selben Build gegen eine Stichprobe von Texten mit Makros geprüft. *Konzept:* 24.
 
@@ -139,7 +209,7 @@ nebeneinander braucht: neuer interner Name mit Übernahme des Ordners, angezeigt
   setzt ihr Ziel auf keines, der Kampf endet, RSR greift nicht wieder an, bis er selbst anschlägt. *Ort:* Zielwahl an
   Puppen (`ObjectHelper.IsAttackable`), nach seinem Ziel. *Auflösung:* sein nächster Puppen-Upload mit einem
   Build ab a45c8cc8e: Nach einem Fallenlassen kommt die nächste Aktion des Spielers auf die Puppe binnen eines GCD.
-  *Konzept:* 03 („Welche Puppe dein Kampf ist“).
+  *Konzept:* 03 („Wen RSR angreift: schon im Kampf, Trainingspuppen“, „Die Puppe lässt dich fallen“).
 
 - **Rotation jedes Jobs: Synergien und Kaskaden innerhalb des Jobs** (sein Auftrag vom 19.11.2026: „danach die
   rotationen jedes jobs auf verbesserungspotential prüfen. innerhalb des jobs durch auswertung der eigenschaften der
@@ -153,12 +223,8 @@ nebeneinander braucht: neuer interner Name mit Übernahme des Ordners, angezeigt
   die von the balance zu werden.“ – gemessen an Potenz über den Kampf; wo eine Sicherheitsregel bewusst Schaden kostet,
   zählt das nicht als schlechter (CLAUDE.md, „Spielweise“). *Wirkung im Kampf:* Wo ein Merkmal, ein Status oder eine
   Aktion eine andere verstärkt oder freischaltet und die Rotation das nicht nutzt, fehlt Schaden in jedem Kampf.
-  *Stand:* drei Durchgänge über alle Rotationen, die er in den Mitschnitten vom 10. bis 19.11.2026 spielte (A931 bis
-  A933): Freischalter, Burst-Procs, Burstfenster und die messbaren Regeln von xivanalysis; gebaut daraus Lilie im Laufen
-  (Weißmagier) und Life Surge (Dragoon); diese beiden Klassen auch in den 13 Churin- und Beiruta-Rotationen geprüft,
-  ohne Befund. Die 13 Churin- und Beiruta-Rotationen sind verträglich (A936).
-  Ihre 157 Einstellungstexte decken sich mit dem Code (A936). Blaumagier statisch: jeder Zauber, den die Matrix als
-  ungenutzt führte, gebaut oder mit Grund ausgeschlossen (A940 bis A945). Beastmaster am Mitschnitt vom 21. bis 23.11.2026 (21 Kämpfe auf Brett 2 und 3, A979): Ketten getragen, Abschlüsse aus Grund gehalten, kein Verlust außer der Hornlücke (Wartepunkt „Beastmaster: nach dem Fall des Begleiters kein Horn mehr“). *Nächster Schritt:* Blaumagier und die
+  *Stand:* A931 bis A945 und A979 (Archiv); die Churin- und Beiruta-Rotationen sind verträglich (A936).
+  *Nächster Schritt:* Blaumagier und die
   Burstfolgen der 13 am nächsten Mitschnitt, in dem sie laufen. *Konzept:* 14 (je Job), 03 „F · Über den Augenblick hinaus“.
 
 - **Blaumagier: Apokalypsis** (A944). *Im Kampf:* Liegt Apokalypsis ohne Sterblichkeit im Set, wirkt RSR ihn nie.
@@ -168,21 +234,15 @@ nebeneinander braucht: neuer interner Name mit Übernahme des Ordners, angezeigt
   Mitschnitt, in dem er gewirkt wird (ACT Zeile 24 je Tick oder FFLogs-Ticks); dann Wert gegen den Füller im Loop.
   *Konzept:* 01, „Angriffs- und Kontrollzauber“.
 
-- **Todeswand ohne BossMod-Modul lernen** (A934, O3 in Konzept 05, „Arenagrenzen ohne BossMod-Modul“). Sein Hinweis
-  und Vorschlag vom 20.11.2026, in Arbeit (A935): „meist enteht in der anfangsphase dort ein vfx, um den rand optisch
-  anzuzeigen oder die texturbeschaffenheit oder meshes sind ort anders (stecheln, zacken oder was, wasdas spielfeld
-  nicht hat. kann man das erkennen? voller loop“; sein Hinweis desselben Tages: „manche arenen sind eckig, andere rund,
-  einige haben sonderformen“. Geprüft in A935: Effekt und Textur sagen nicht, wo die Grenze liegt; als erster Kontakt dient
-  die Spurzeile „arena edge: …“. Auflösung jetzt: diese Zeile in einem Upload, dann die Lernregel nach
-  Winkelsektoren im Loop. Abgrund und
-  Löcher prüft vnavmesh; eine Todeswand ohne Modul kennt RSR nicht – sie ist keine Kollision, und ihr Blatt nennt den
-  inneren Radius nicht. Im Kampf: Ein Sprung von RSR könnte in sie landen. Auflösung: der erste beobachtete Treffer
-  einer namenlosen Ringaktion ohne Wirkzeit auf ihn oder ein Mitglied ohne Modul (ACT-Mitschnitt); dann Lernregel je
-  Gebiet im Loop.
+- **Todeswand ohne BossMod-Modul lernen** (A934, A935; O3 in Konzept 03, „Arenagrenzen ohne BossMod-Modul“). *Im
+  Kampf:* Ein Sprung von RSR kann in eine Todeswand landen, die kein Modul kennt: Sie ist keine Kollision (Abgrund und
+  Löcher prüft vnavmesh), und ihr Blatt nennt den inneren Radius nicht; Effekt und Textur sagen nicht, wo die Grenze
+  liegt (A935, zu seinem Vorschlag vom 20.11.2026, Effekt, Textur und Form der Arena zu lesen). *Auflösung:* die
+  Spurzeile „arena edge: …“ oder der erste beobachtete Treffer einer namenlosen Ringaktion ohne Wirkzeit auf ihn oder
+  ein Mitglied ohne Modul in einem Upload; dann die Lernregel je Gebiet nach Winkelsektoren im Loop.
 
 - **Nebenprojekt: Charakterwerte, Stufen und Materia-Empfehlung** (A874, A875). Konzept 26 steht; seine Angabe
   (17.11.2026): „nebenthema zuende. wird irgendwann von mir neu angesprochen“. Auflösung: sein neuer Auftrag.
-
 
 - **Absturz einer zweiten Installation am 11.11.2026, 21:18** (A736). Das Spiel endete als Dunkelritter in der
   Azim-Steppe 0,5 s nach Kampfbeginn, ohne die Plugins zu entladen; Build b184ee7fc (08.11.2026). Das `DefenseTrace.log`
@@ -200,35 +260,28 @@ nebeneinander braucht: neuer interner Name mit Übernahme des Ordners, angezeigt
   Auflösung: Zeilen „a kill by an item granted", „a hit the … tome converted" und die Flucht in einem Lauf, der diese
   Gegenstände hält; dann je Abweichung Loop. Konzept 21, K8 („Über das Brett", „Zauberbücher"), Weg.
 
-- **Beastmaster: nach dem Fall des Begleiters kein Horn mehr** (A973, A975). *Im Kampf:* Am 21.11.2026 auf Brett 3 kam
-  nach dem Fall des Geists zweimal kein Begleiter mehr (18 und 19 s bis zu seinem Tod), obwohl zwei Hörner bereit waren
-  und er stillstand; kein Ruf begann zu wirken. Die Ursache zeigt die Spur nicht. *Gebaut (A975):* die Zeile „horn
-  relief: … | a horn ready …, chosen …, of that with the gate closed …; calls begun …“ für jede Strecke ohne Begleiter
-  über einen GCD, auch ohne Ankunft. *Auflösung:* sein nächster Lauf mit einer solchen Strecke: „chosen 0 s“ – die Wahl
-  lehnt ab (Gründe in „ready but unused“); gewählt, Tor zu – das Drücken wartet; gewählt, Tor offen, kein Ruf – Spiel oder
-  Server („the server rejected …“); dann Loop an der Stelle. *Konzept:* 01, B6 „Wo der Ruf ausbleibt“ und W1.
-
-- **Beastmaster: Bretter 3 bis 5 und die Meisterbretter am ersten Mitschnitt prüfen** (Crucible-Strategien K1 bis K14,
+- **Beastmaster: Brettregeln, die noch kein Lauf brauchte** (Crucible-Strategien K1 bis K14,
   zuletzt A643, A644). Brett 2 lief am 08.11.2026 (A683): Die Tablitauren fielen gemeinsam, die Aetheric Charges zählten
   nach ihrer gemessenen Gefahr. Brett 3 lief am 21., 22. und 23.11.2026 (A973), ohne eine der Regeln unten zu
   brauchen; auf Brett 2 fielen die Taurus-Ebenbilder am 21.11. gemeinsam („kill rule … held/released“). Gebaut, aber an keinem seiner Läufe gesehen, sind diese Regeln (Quellen: Blätter,
   BossMod-Module, Daedalus' Feldnotizen, GluttonyCombos Aufzeichnungen):
   - Tötungsregeln für Lamien, Morpho und Abaddon, Myconid in der Pfütze und die Sanduhr des Todes beim
     Königs-Ahriman-Ebenbild (A675);
-  - der Gegenangriff nach Angriffsart;
   - die Eier des Zu.
 
   Auflösung: `DefenseTrace.log` und ACT-Mitschnitt seines ersten Laufs auf einem dieser Bretter, mit den Zeilen
   „kill rule: … held/released" (auch „a break now could fire Death", „roulette needle"), „left alone", „crucible route"
   und den Toden; dann je Abweichung Loop. Dazu der Vergleich mit LazyCrucibles Gewicht nach Hornbedarf für Futter und
-  Rast (A679). Konzept 21 („Crucible of the Unbroken: Bretter, Kämpfe, Strategien", K3, K12).
+  Rast (A679). Konzept 21 („Crucible of the Unbroken: Bretter und Kämpfe“, K3, K12).
 
-- **Teraflare bricht auf Shinryu Unreal ab: welcher Abbrecher** (seine Meldung, 06.11.2026; A629). Im Kampf: In der
-  letzten Phase startet sein LB3 und bricht wieder ab, mehrfach. RSR reicht Limit Breaks unverändert ans Spiel und
-  schreibt jeden eigenen Abbruch mit Grund. Offen ist, ob BossMods KI ausweicht (Spielraum kürzer als die Restwirkzeit von
-  4,5 s) oder BossMod abbricht. Auflösung: `DefenseTrace.log` und Dalamud-Log eines solchen Versuchs („cast cancelled by
-  RSR" gegen „[AI] Movement will interrupt cast" oder „[CancelCast]"); liegt es an BossMod, Meldung dort. Konzept 03,
-  „Limit Break allein", Absatz „Von Hand gedrückt".
+- **Zielkreis von Hand: fällt das Limit Break des Magiers** (A1203, A1204). Im Kampf: Sein Teraflare auf Shinryu
+  (Unreal) fiel nie, weil jede Aktion von RSR den Zielkreis schloss; RSR drückt jetzt nicht, solange der Kreis steht, und
+  nimmt seinen eingereihten GCD heraus. Auflösung: ein Upload mit einem Limit Break eines Magiers von Hand (Vorhersage in
+  A1204: „… closed after … s: cast of it“); bricht ein begonnener Wurf ab, ist der
+  Abbrecher zu klären („cast cancelled by RSR" gegen „[AI] Movement will interrupt cast" oder „[CancelCast]"); zeigt die
+  Spur „other request“, drückte ein anderes Plugin (geprüft im Konzept unter „Andere Plugins, geprüft“; seine
+  Einstellungen von BossModReborn, ReAction, MOAction, Orbwalker und installierte Splatoon-Skripte sind nicht
+  hochgeladen). Konzept 03, „Zielkreis von Hand: RSR drückt nicht dazwischen“.
 
 - **Samurai nutzt Feint und Tengentsu nicht** (fremde Meldung, PR #11, unbestätigt; statisch geprüft A265). Auflösung:
   ein Protokoll eines Samurai-Kampfs („area defence open, nothing chosen" gegen „hit you"). Konzept 13.

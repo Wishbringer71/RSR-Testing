@@ -132,6 +132,7 @@ internal static partial class ActionUpdater
 			ActionTracer.EndFrame(NextAction);
 			// A923: a stretch with the GCD free and none coming, with what was chosen and refused.
 			GcdIdleWatch.Frame(NextGCDAction);
+			BurstWatch.Chosen(NextAction, NextGCDAction);
 			// A819: True North and the target's status change without a new GCD; the side is asked again each frame.
 			DesiredPositional = CalculateDesiredPositional();
 		}
@@ -158,7 +159,18 @@ internal static partial class ActionUpdater
 		var ends = lastInCombat && !DataCenter.InCombat;
 		// Read before the end clears it: the length of a fight joined at load is not its length (A1033).
 		var joined = DataCenter.CombatStartUnknown;
+		var pending = DataCenter.CombatStartPending;
 		DataCenter.CombatFrame(starts, ends);
+		if (pending && DataCenter.InCombat)
+		{
+			// No enemy has fought the party since the load: the combat time stays at zero until one does (A1451).
+			_startCombatTick = now;
+			if (!DataCenter.CombatStartPending)
+			{
+				DefenseTrace.Line("an enemy fights the party - the combat status from the plugin load counts as this pull from here");
+			}
+		}
+
 		if (starts)
 		{
 			_startCombatTick = now;
@@ -174,6 +186,11 @@ internal static partial class ActionUpdater
 				DefenseTrace.Line("combat joined at plugin load - its start is not known, so no rule takes it for the opener");
 			}
 
+			if (DataCenter.CombatStartPending)
+			{
+				DefenseTrace.Line("combat status on at plugin load with no enemy fighting the party - the start is the first one that does");
+			}
+
 			DefenseTrace.Line($"combat started; ordinary GCD {ordinary:F2} s "
 				+ $"({(spellJob ? "spell" : "weaponskill")}), weaponskill "
 				+ $"{ActionManager.GetAdjustedRecastTime(ActionType.Action, (uint)ActionID.HeatedSplitShotPvE) / 1000f:F2} s; "
@@ -187,10 +204,11 @@ internal static partial class ActionUpdater
 			DataCenter.LastPullSeconds = pullSeconds;
 			// A fight joined at load is no pull whose length the next one here can go by (A1033): no territory, no length.
 			DataCenter.LastPullTerritoryId = joined ? 0 : DataCenter.Territory?.Id ?? 0;
-			// A809 (concept 13, "Kampfende"): a fight's gaze registrations end here, also with RSR off after a wipe.
+			// A809 (concept 03, "Kampfende"): a fight's gaze registrations end here, also with RSR off after a wipe.
 			GazeWatch.EndFight();
 			// A820 (concept 03, "Bereit, aber nicht genutzt"): which cooldowns stood ready in this fight and did not come.
 			BurstWatch.EndFight();
+			LearnedSources.EndFight();
 			DynamicRotation.FightEnded();
 			// A969 (concept 08, "Protokoll"): a sleep chosen before the end lapses because the fight ended.
 			SleepInterruptWatch.NoteLapse(null, "the fight ended");
@@ -336,6 +354,11 @@ internal static partial class ActionUpdater
 		}
 
 		var isPvPPurifyNeeded = DataCenter.IsPvP && StatusHelper.PlayerHasStatus(false, StatusHelper.PurifyPvPStatuses);
+		if (HoldForManualPlacement(isPvPPurifyNeeded))
+		{
+			return false;
+		}
+
 		if (!isPvPPurifyNeeded && IsPlayerOccupied())
 		{
 			return false;
@@ -351,12 +374,8 @@ internal static partial class ActionUpdater
 			return false;
 		}
 
-		if (player.IsCasting && (player.TotalCastTime - player.CurrentCastTime) > DataCenter.CalculatedActionAhead)
-		{
-			return false;
-		}
-
-		if (DataCenter.AnimationLock > 0f)
+		// One condition for the press and for its measurement (A744): a change to it reaches both.
+		if (GateClosedByCastOrLock() || DeathCounterMove.AwaitsWay(NextAction))
 		{
 			return false;
 		}

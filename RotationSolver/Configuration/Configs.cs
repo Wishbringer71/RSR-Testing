@@ -95,6 +95,14 @@ internal partial class Configs : IPluginConfiguration, IM3Settings
 	[Node("ui.windows")]
 	public AoEType StateWindowManualAoEType { get; set; } = AoEType.Cleave;
 
+	// "AoE usage" as the player left it while the State window's choice for Manual stands in its place (A1299).
+	[Node("state")]
+	public bool StateWindowManualAoEApplied { get; set; } = false;
+	[Node("state")]
+	public AoEType StateWindowAppliedAoEType { get; set; } = AoEType.Cleave;
+	[Node("state")]
+	public AoEType StateWindowAoEBeforeManual { get; set; } = AoEType.Full;
+
 	[Node("ui.windows")]
 	public bool ControlWindowLinkAutoFull { get; set; } = false;
 	[Node("ui.windows")]
@@ -152,7 +160,7 @@ internal partial class Configs : IPluginConfiguration, IM3Settings
 	[Node("auto.actionusage")]
 	[JobConfig, UI("Use Lucid Dreaming below this MP", Filter = AutoActionUsage)]
 	[Range(0, 10000, ConfigUnitType.None)]
-	private readonly int _lucidDreamingMpThreshold = 6000;
+	private readonly int _lucidDreamingMpThreshold = 6400;
 
 	[Node("healing")]
 	[JobConfig, Range(0, 1, ConfigUnitType.Percent)]
@@ -255,8 +263,14 @@ internal partial class Configs : IPluginConfiguration, IM3Settings
 		}
 
 		store.Flush();
-		File.Copy(store.FilePath, Path.Combine(Path.GetDirectoryName(store.FilePath)!, "RotationSolver_Backup.json"), true);
-		Svc.Toasts.ShowNormal("Configs backed up.");
+		// From memory, not from the file: a write another program refuses leaves the file a state behind (concept 24).
+		if (!FileReplace.TryWrite(Path.Combine(Path.GetDirectoryName(store.FilePath)!, "RotationSolver_Backup.json"), store.Serialize(), out _))
+		{
+			Svc.Toasts.ShowNormal(Loc.Text("Configs not backed up: another program holds the backup file. Try again in a moment."));
+			return;
+		}
+
+		Svc.Toasts.ShowNormal(Loc.Text("Configs backed up."));
 	}
 
 	public void Restore()
@@ -270,25 +284,30 @@ internal partial class Configs : IPluginConfiguration, IM3Settings
 		var backupPath = Path.Combine(directory, "RotationSolver_Backup.json");
 		if (!File.Exists(backupPath))
 		{
-			Svc.Toasts.ShowNormal("No backup configs file found.");
+			Svc.Toasts.ShowNormal(Loc.Text("No backup configs file found."));
 			return;
 		}
 
-		try
+		if (!IsSettingsFile(FileReplace.ReadText(backupPath)))
 		{
-			_ = Newtonsoft.Json.Linq.JObject.Parse(File.ReadAllText(backupPath));
-		}
-		catch (Exception ex)
-		{
-			PluginLog.Warning($"Failed to read backup configs: {ex.Message}");
-			Svc.Toasts.ShowNormal("Backed up configs could not be read.");
+			Svc.Toasts.ShowNormal(Loc.Text("Backed up configs could not be read."));
 			return;
 		}
 
-		store.Flush();
-		File.Copy(store.FilePath, Path.Combine(directory, "RotationSolver_SafetySave.json"), true);
-		ConfigStore.Restore(backupPath);
-		Svc.Toasts.ShowNormal("Configs restored. Closing to set.");
+		if (!WriteSafetySave(store))
+		{
+			Svc.Toasts.ShowNormal(Loc.Text("Configs not restored: the copy of your current settings could not be written. Try again in a moment."));
+			return;
+		}
+
+		if (!ConfigStore.Restore(backupPath))
+		{
+			Svc.Toasts.ShowNormal(Loc.Text("Backed up configs could not be read."));
+			return;
+		}
+
+		Updaters.RotationUpdater.ApplyStoredOptions();
+		Svc.Toasts.ShowNormal(Loc.Text("Configs restored."));
 		DataCenter.HoldingRestore = true;
 	}
 }

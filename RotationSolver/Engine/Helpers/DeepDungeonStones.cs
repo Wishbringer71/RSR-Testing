@@ -9,8 +9,8 @@ namespace RotationSolver.Engine.Helpers;
 /// <summary>
 /// A626 (concept 23, "Tiefe Gewölbe: Magicite, Demiklone und Weihrauch"): alone in a deep dungeon, the dungeon's stones -
 /// magicite, demiclones, incense - for every job, after the pomanders. In the critical class a stone that kills the
-/// floor's enemies and makes the party invulnerable for 10 s; against a boss Elder Magicite or a demiclone in combat,
-/// Barkbalm before the pull once the boss stands in sight. Never Mazeroot, and never in a party.
+/// floor's enemies and makes the party invulnerable for 10 s, Elder Magicite only when no other is left and no
+/// Raising stands (A1328); against a boss Elder Magicite or a demiclone in combat, Barkbalm before the pull once the boss stands in sight. Never Mazeroot, and never in a party.
 /// </summary>
 /// <remarks>
 /// The sheets carry only names and story text; the effects come from the wiki, so a stone is known by its English name.
@@ -45,7 +45,8 @@ internal static class DeepDungeonStones
 		("mazeroot", Purpose.Never),
 	];
 
-	private static readonly HashSet<int> _refused = [];
+	// The slot values, so the kinds, the game did not take in this fight.
+	private static readonly HashSet<byte> _refused = [];
 	private static bool _fought;
 	private static byte _floor;
 	private static byte _tracedFloor;
@@ -56,7 +57,8 @@ internal static class DeepDungeonStones
 	private static bool _allyCalled;
 	private static bool _bossKillerUsed;
 	private static bool _barkbalmUsed;
-	private static (int Slot, byte Value, DateTime At, string Name) _pending = (-1, 0, DateTime.MinValue, string.Empty);
+	// The kind in use and how many of it lay there before: a used stone moves the others up, so the slot may show an equal one at once.
+	private static (byte Value, int Copies, DateTime At, string Name) _pending;
 
 	/// <summary>Called every frame RSR runs, after the pomanders had none to use. Uses at most one stone.</summary>
 	internal static unsafe void Use()
@@ -67,7 +69,7 @@ internal static class DeepDungeonStones
 		if (dungeon == null || player == null || player.IsDead || !Service.Config.UseDeepDungeonStones)
 		{
 			_refused.Clear();
-			_pending = (-1, 0, DateTime.MinValue, string.Empty);
+			_pending = default;
 			_tracedFloor = 0;
 			return;
 		}
@@ -101,13 +103,13 @@ internal static class DeepDungeonStones
 
 		TraceFloor(dungeon, names, sources);
 
-		// A use is pending until its slot shows another value, at most one GCD; a slot the game did not take is not tried
-		// again in this fight.
-		if (_pending.Slot >= 0)
+		// A use is pending until fewer stones of its kind lie there, at most one GCD; a kind the game did not take is not
+		// tried again in this fight (A1544).
+		if (_pending.Value != 0)
 		{
-			if (dungeon->Magicite[_pending.Slot] != _pending.Value)
+			if (Copies(dungeon, _pending.Value) < _pending.Copies)
 			{
-				_pending = (-1, 0, DateTime.MinValue, string.Empty);
+				_pending = default;
 			}
 			else if ((DateTime.Now - _pending.At).TotalSeconds < DataCenter.DefaultGCDTotal)
 			{
@@ -115,10 +117,10 @@ internal static class DeepDungeonStones
 			}
 			else
 			{
-				_ = _refused.Add(_pending.Slot);
-				DefenseTrace.Line($"deep dungeon: {_pending.Name} (stone slot {_pending.Slot}) not taken by the game "
+				_ = _refused.Add(_pending.Value);
+				DefenseTrace.Line($"deep dungeon: {_pending.Name} not taken by the game, still {_pending.Copies} of it "
 					+ "- not tried again in this fight");
-				_pending = (-1, 0, DateTime.MinValue, string.Empty);
+				_pending = default;
 			}
 		}
 
@@ -139,9 +141,11 @@ internal static class DeepDungeonStones
 			{
 				Purpose.Rescue => critical && _rescueArmed,
 				Purpose.RescueOffBossFloor => critical && _rescueArmed && !boss,
-				Purpose.KillBoss => bossFighting && !_bossKillerUsed,
-				Purpose.Ally => bossFighting && !_allyCalled,
-				Purpose.BossFloor => boss && !_barkbalmUsed,
+				// Reached only when no rescue stone went: death ends a run alone, a boss without it is only harder.
+				Purpose.KillBoss => (bossFighting && !_bossKillerUsed)
+					|| (critical && _rescueArmed && !DeepDungeonPomanders.RaisingStands(dungeon, definition.Value)),
+				Purpose.Ally => bossFighting && !_allyCalled && DeepDungeonPomanders.SparesTheNextGcd(),
+				Purpose.BossFloor => boss && !_barkbalmUsed && DeepDungeonPomanders.SparesTheNextGcd(),
 				_ => false,
 			};
 			if (!wanted)
@@ -151,20 +155,23 @@ internal static class DeepDungeonStones
 
 			for (var slot = 0; slot < kinds.Length; slot++)
 			{
-				if (kinds[slot] != kind || _refused.Contains(slot))
+				var value = dungeon->Magicite[slot];
+				if (kinds[slot] != kind || _refused.Contains(value))
 				{
 					continue;
 				}
 
-				var value = dungeon->Magicite[slot];
+				var copies = Copies(dungeon, value);
 				dungeon->UseStone((uint)slot);
+				DeepDungeonPomanders.NoteUse();
 				switch (Kinds[kind].For)
 				{
 					case Purpose.Rescue or Purpose.RescueOffBossFloor:
 						_rescueArmed = false;
 						break;
 					case Purpose.KillBoss:
-						_bossKillerUsed = true;
+						_bossKillerUsed |= bossFighting;
+						_rescueArmed &= !critical;
 						break;
 					case Purpose.Ally:
 						_allyCalled = true;
@@ -174,10 +181,11 @@ internal static class DeepDungeonStones
 						break;
 				}
 
-				_pending = (slot, value, DateTime.Now, names[slot]);
+				_pending = (value, copies, DateTime.Now, names[slot]);
 				var why = Kinds[kind].For switch
 				{
 					Purpose.Rescue or Purpose.RescueOffBossFloor => "you stand in the critical class",
+					Purpose.KillBoss when !bossFighting => "you stand in the critical class and no other stone is left",
 					Purpose.BossFloor when !DataCenter.InCombat => "a boss stands in sight before the pull",
 					_ => "a boss is fighting",
 				};
@@ -185,6 +193,17 @@ internal static class DeepDungeonStones
 				return;
 			}
 		}
+	}
+
+	private static unsafe int Copies(InstanceContentDeepDungeon* dungeon, byte value)
+	{
+		var copies = 0;
+		for (var slot = 0; slot < dungeon->Magicite.Length; slot++)
+		{
+			copies += dungeon->Magicite[slot] == value ? 1 : 0;
+		}
+
+		return copies;
 	}
 
 	// A737: the stone sheets a MagiciteSlot list names.

@@ -5,7 +5,7 @@ namespace RotationSolver.Rotations.Limited.Beastmaster;
 
 /// <summary>
 /// Concept 01, "Ketten: Rally und Rallying Cheer tragen die Kette weiter" (A886): what a chain of instinctual skills can
-/// draw on - the TP a skill needs, the TP Rally and Rallying Cheer give, and how long the chain still stands.
+/// draw on - the TP a skill needs and the TP Rally and Rallying Cheer give.
 /// </summary>
 public partial class BeastmasterRotation
 {
@@ -31,7 +31,11 @@ public partial class BeastmasterRotation
 			restore = standard.Success && each.Success
 				? (int.Parse(standard.Groups["value"].Value, CultureInfo.InvariantCulture), int.Parse(each.Groups["value"].Value, CultureInfo.InvariantCulture))
 				: (TPRestoredByStacks(0), TPRestoredByStacks(1) - TPRestoredByStacks(0));
-			_restores[key] = restore;
+			// Without a text the figures are the fallback, and the next question reads it again.
+			if (text.Length > 0)
+			{
+				_restores[key] = restore;
+			}
 		}
 
 		return restore.Standard + (stacks * restore.Each);
@@ -57,11 +61,4 @@ public partial class BeastmasterRotation
 	{
 		return Service.GetSheet<Lumina.Excel.Sheets.Action>()?.GetRowOrDefault((uint)action) is { } row ? row.PrimaryCostValue : 0;
 	}
-
-	/// <summary>
-	/// Seconds the chain still stands: the heart of the last instinctual skill, Sunstrider or Moonstalker - the next
-	/// instinctual skill in that time completes another combo. 0 without a chain.
-	/// </summary>
-	internal static float ChainTimeLeft => StatusHelper.PlayerStatusTime(false, StatusID.VolantHeart, StatusID.RampantHeart,
-		StatusID.DurantHeart, StatusID.EldritchHeart, StatusID.Sunstrider, StatusID.Moonstalker);
 }

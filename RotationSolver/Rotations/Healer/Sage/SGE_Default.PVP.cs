@@ -17,12 +17,23 @@ public class SGE_DefaultPVP : SageRotation
 			return true;
 		}
 
+		if (KardionMovesPvP && KardiaPvP.CanUse(out action, skipStatusProvideCheck: true, targetOverride: TargetType.BeAttacked,
+				targetFilter: IsKardionWanted))
+		{
+			return true;
+		}
+
 		return base.EmergencyAbility(nextGCD, out action);
 	}
 
 	protected override bool AttackAbility(IAction nextGCD, out IAction? action)
 	{
 		if (DiabrosisPvP.CanUse(out action))
+		{
+			return true;
+		}
+
+		if (ToxikonIiPvP.CanUse(out action, skipStatusProvideCheck: true))
 		{
 			return true;
 		}
@@ -61,12 +72,13 @@ public class SGE_DefaultPVP : SageRotation
 	protected override bool GeneralGCD(out IAction? action)
 	{
 
-		if (PneumaPvP.CanUse(out action))
+		// The follow-up of Phlegma III, while its enemies still stand together (concept 25, "PvP: Jobs", A1509).
+		if (PsychePvP.CanUse(out action))
 		{
 			return true;
 		}
 
-		if (PsychePvP.CanUse(out action))
+		if (PneumaPvP.CanUse(out action))
 		{
 			return true;
 		}
@@ -76,7 +88,7 @@ public class SGE_DefaultPVP : SageRotation
 			return true;
 		}
 
-		if (EukrasiaPvP.CanUse(out action, usedUp: true) && InCombat && !Target.HasStatus(true, StatusID.EukrasianDosisIii_3108))
+		if (EukrasiaPvP.CanUse(out action, usedUp: true) && InCombat && !(AttackTarget?.HasStatus(true, StatusID.EukrasianDosisIii_3108) ?? false))
 		{
 			return true;
 		}

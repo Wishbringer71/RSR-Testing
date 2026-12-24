@@ -7,23 +7,23 @@ internal sealed partial class OtherConfiguration
 {
 	/// <summary>
 	/// Reads a list in upstream's format (7.5.8.29): the data in an envelope, the last written state beside it and the state
-	/// before that as <c>.bak</c>. A file that is there but
-	/// unreadable is set aside, and the newer readable copy is taken. A missing file stays missing: it was deleted by hand,
-	/// and no copy brings it back (concept 13, rule 7).
+	/// before that as <c>.bak</c> (concept 24, "Schreiben von Dateien: verweigert ist kein Fehler"). A file that is there but
+	/// unreadable, set aside or still held, gives way to the newer readable copy. A missing file stays missing: it was
+	/// deleted by hand, and no copy brings it back (concept 13, rule 7).
 	/// </summary>
-	private static T? ReadList<T>(string path) where T : class
+	/// <param name="kept">Whether the file is still there unread, so its store must not be written this session.</param>
+	private static T? ReadList<T>(string name, string path, out bool kept) where T : class
 	{
 		if (ConfigFiles.RecoverFromDowngrade(path, IsListEnvelope) is { } downgraded)
 		{
 			ConfigStore.Report($"An older version of Rotation Solver Reborn replaced {Path.GetFileName(path)}. The list this version saved last was restored, and the older file was kept as {Path.GetFileName(downgraded)}.");
 		}
 
-		if (!File.Exists(path))
-		{
-			return null;
-		}
-
-		return ReadFile<T>(path) ?? ReadFile<T>(ConfigFiles.StandardCopyPath(path)) ?? ReadFile<T>(ConfigFiles.BackupPath(path));
+		var existed = File.Exists(path);
+		var value = ReadFile<T>(path);
+		kept = KeptUnread(name, path, existed, value);
+		return value != null || !existed ? value
+			: ReadFile<T>(ConfigFiles.StandardCopyPath(path)) ?? ReadFile<T>(ConfigFiles.BackupPath(path)) ?? ReadFile<T>(path + ".bak");
 	}
 
 	/// <summary>The content of a list file, in upstream's envelope or, as before 7.5.8.29 and in the learned tables, without.</summary>

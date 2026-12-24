@@ -6,10 +6,11 @@ Upstream carries no version at all in its source tree: its `Directory.Build.prop
 run. The three version lines in this fork's copy are therefore a fork addition, added so a build
 without a tag still has an identity and so the package can carry the `-wsh1` fork marker.
 
-That has a consequence worth a check: **nothing updates the number**. Merging upstream cannot bring
-it along, because upstream has nothing to bring. It is a hand-maintained figure mirroring a fact
-that lives somewhere else - the newest upstream tag in this branch's history - which is the same
-aging shape as a hand-maintained status list, and it went stale the same way.
+The build reads the real answer from git (`DeriveUpstreamVersion` in `Directory.Build.props`, A53);
+the three literals are its fallback when git gives no tag, as in a source archive or a shallow
+clone. Merging upstream cannot update them, because upstream has nothing to bring, so they age like
+any hand-maintained figure mirroring a fact that lives elsewhere - the newest upstream tag in this
+branch's history.
 
 The check compares `<Version>` against the highest upstream tag that is an ancestor of HEAD. Tags
 upstream published but this branch has not merged are ignored on purpose: the number claims which

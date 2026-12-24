@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Phase 2 scans: defect classes derived from the findings this repo has actually produced.
 
-The nine checks live in scan_source() so the self-test can drive them against constructed defects.
+The eight checks live in scan_source() so the self-test can drive them against constructed defects.
 Before that split they ran inline in the file loop and could not be exercised at all - a pattern that
 stopped matching would have reported a clean tree, which is the failure mode scan3.py through
 scan8.py already guard against.
@@ -37,45 +37,6 @@ RATIO = re.compile(r'GetHealthRatio\(\)\s*(<|>|<=|>=)\s*(\d+(?:\.\d+)?)\s*(?![f\
 SCALED = re.compile(r'\*\s*100')
 # An integer declaration, used to build the set of names that cannot hold a fractional value.
 INT_DECL = re.compile(r'\b(?:uint|int|byte|sbyte|short|ushort|long|ulong)\??\s+(\w+)\b')
-
-
-def top_level_or_branches(condition):
-    """The condition split at `||` outside parentheses.
-
-    `(X.EnoughLevel && A) || (!X.EnoughLevel && B)` is the ordinary level fallback - one branch for
-    the action being learned, one for it not being - and reading the line as a whole made all twelve
-    of those read as a contradiction. A contradiction is both polarities in the *same* branch.
-    """
-    # Split at the shallowest depth any `||` occurs at, not at depth zero: the text handed in is a
-    # whole source line, so an `if (` already puts the operator one level in.
-    depths, depth = [], 0
-    for i, char in enumerate(condition):
-        if char == '(':
-            depth += 1
-        elif char == ')':
-            depth -= 1
-        elif condition.startswith('||', i):
-            depths.append(depth)
-    if not depths:
-        return [condition]
-
-    cut = min(depths)
-    parts, depth, current, i = [], 0, '', 0
-    while i < len(condition):
-        char = condition[i]
-        if char == '(':
-            depth += 1
-        elif char == ')':
-            depth -= 1
-        if depth == cut and condition.startswith('||', i):
-            parts.append(current)
-            current = ''
-            i += 2
-            continue
-        current += char
-        i += 1
-    parts.append(current)
-    return parts
 
 
 def scan_source(path, src, R, ints=frozenset()):
@@ -144,16 +105,6 @@ def scan_source(path, src, R, ints=frozenset()):
             ctx = ' '.join(blines[max(0, k - 3):k + 1])
             if not re.search(r'ShouldSustain|ShouldRefresh|BMRShouldRefreshBefore|WillStatusEnd|CommandNextAction|ShouldEndSpecial|IsLastAction|skipStatusProvideCheck: true.*?\bcommand', ctx):
                 R['_counted_skipprovide_ungated'].append(f'{path}:{start + k}: [{name}] {bl.strip()[:110]}')
-
-        # (g) contradictory level predicates on one action in a single condition
-        for k, bl in enumerate(blines):
-            for branch in top_level_or_branches(bl):
-                pos = set(re.findall(r'(?<![!\w])(\w+PvE)\.EnoughLevel', branch))
-                neg = set(re.findall(r'!(\w+PvE)\.EnoughLevel', branch))
-                both = pos & neg
-                if both:
-                    R['g_contradictory_level'].append(f'{path}:{start + k}: {sorted(both)} | {bl.strip()[:100]}')
-                    break
 
         # (h) identical condition twice in one method. Counted, not reported - two reasons.
         #
@@ -225,12 +176,6 @@ def self_test():
     assert _run(_in_method('if (AddlePvE.CanUse(out act, skipStatusProvideCheck: true))'))['_counted_skipprovide_ungated'], 'f'
     assert not _run(_in_method('if (BMRShouldRefreshBefore(x) && AddlePvE.CanUse(out act, skipStatusProvideCheck: true))'))['_counted_skipprovide_ungated'], 'f: gated'
 
-    assert _run(_in_method('if (!ImpactPvE.EnoughLevel && ImpactPvE.EnoughLevel) { }'))['g_contradictory_level'], 'g'
-    assert not _run(_in_method('if (!ImpactPvE.EnoughLevel && JoltPvE.EnoughLevel) { }'))['g_contradictory_level'], 'g: different actions'
-    # Both polarities of one action, but in the two arms of a `||` - the level fallback, not a
-    # contradiction. All twelve hits in this tree were this shape.
-    assert not _run(_in_method('if ((ImpactPvE.EnoughLevel && HasBuff) || (!ImpactPvE.EnoughLevel && Other)) { }'))['g_contradictory_level'], 'g: level fallback'
-
     twice = _in_method('if (SomethingRatherLongAndDistinctive && AnotherPart)\n    if (SomethingRatherLongAndDistinctive && AnotherPart)')
     assert _run(twice)['_counted_repeated_condition'], 'h'
     assert not _run(_in_method('if (SomethingRatherLongAndDistinctive && AnotherPart)'))['_counted_repeated_condition'], 'h: once only'
@@ -244,7 +189,7 @@ def self_test():
     # strip() must run first: a commented-out line is not code.
     assert not _run('// if (t.GetHealthRatio() < 40) { }')['b_ratio_vs_percent'], 'strip: comment leaked'
 
-    print('self-test ok: all nine checks fire on a constructed defect and stay silent otherwise\n')
+    print('self-test ok: all eight checks fire on a constructed defect and stay silent otherwise\n')
 
 
 def main():

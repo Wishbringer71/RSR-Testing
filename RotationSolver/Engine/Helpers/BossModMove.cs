@@ -12,6 +12,7 @@ internal static class BossModMove
 	internal const string DeathCounterPreset = "RSR Death Counter";
 
 	private static bool _aiWalkedInFight;
+	private static bool _ownGoalLingers;
 
 	/// <summary>
 	/// BossMod's AI has walked the player in this fight. BossMod only says whether its AI has a target right now
@@ -22,13 +23,16 @@ internal static class BossModMove
 	/// </summary>
 	internal static bool AiWalks()
 	{
+		// A1396: BossMod may still show the goal of RSR's preset the frame after RSR switched it off.
+		_ownGoalLingers &= DataCenter.BMRIsNavigating;
+		var walks = DataCenter.BMRIsNavigating && !_ownGoalLingers && !OwnPresetRuns();
 		if (!DataCenter.InCombat)
 		{
 			_aiWalkedInFight = false;
-			return DataCenter.BMRIsNavigating && !OwnPresetRuns();
+			return walks;
 		}
 
-		_aiWalkedInFight |= DataCenter.BMRIsNavigating && !OwnPresetRuns();
+		_aiWalkedInFight |= walks;
 		return _aiWalkedInFight;
 	}
 
@@ -52,6 +56,7 @@ internal static class BossModMove
 			return;
 		}
 
+		_ownGoalLingers = true;
 		var suspended = BMRInfo_IPCSubscriber.PresetsGetForceDisabled?.Invoke() == true;
 		_ = BMRInfo_IPCSubscriber.PresetsClearActive?.Invoke();
 		if (suspended && BMRInfo_IPCSubscriber.PresetsGetForceDisabled?.Invoke() == false)

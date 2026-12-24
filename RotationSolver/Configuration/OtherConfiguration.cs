@@ -32,9 +32,9 @@ internal sealed partial class OtherConfiguration
 	public static HashSet<uint> HostileCastingKnockback = [];
 
 	/// <summary>
-	/// Tankbuster marker paths the fight has shown not to be followed by a hit on the marked member
-	/// (concept 15, V2). Learned in play, never downloaded; a later hit after the same marker takes the
-	/// path out again. Paths are kept in lower case.
+	/// Tankbuster marker paths the fight has shown not to be followed by a hit on the marked member (concept 09,
+	/// "Tankbuster-Marker: Erkennung und Negativliste"). Learned in play, never downloaded; a later hit after the same
+	/// marker takes the path out again. Paths are kept in lower case.
 	/// </summary>
 	public static HashSet<string> TankbusterMarkerWithoutHit = [];
 
@@ -248,6 +248,15 @@ internal sealed partial class OtherConfiguration
 	internal static Dictionary<uint, Sighting> HarmfulCastSightings = [];
 
 	/// <summary>
+	/// Concept 13, "Stufe 5" (A1350): per learned enemy action, who used it last and where - for the learned tables' tabs.
+	/// Under <see cref="LearnedSourcesGate"/>.
+	/// </summary>
+	internal static Dictionary<uint, LearnedSource> LearnedActionSources = [];
+
+	/// <summary>Guards <see cref="LearnedActionSources"/> against the save on a pool thread.</summary>
+	internal static readonly object LearnedSourcesGate = new();
+
+	/// <summary>
 	/// B5 of the beastmaster (concept 01, A638): per area (TerritoryType), the highest level of the player at which a
 	/// danger came there - learned in play over every session, only rising. Changed and read on the game thread under
 	/// <see cref="DangerousAreasGate"/>.
@@ -340,8 +349,8 @@ internal sealed partial class OtherConfiguration
 	internal static readonly object CrucibleSpoilsYieldGate = new();
 
 	/// <summary>
-	/// A1011 of the Crucible (concept 21, P7): what a board's result gave for the player's HP at the end - under key
-	/// (board &lt;&lt; 16) | HP the points they brought. Under <see cref="CrucibleHpPointsGate"/>.
+	/// A1011 of the Crucible (concept 21, "Gerade der LP-Punkte"): what a board's result gave for the player's HP at
+	/// the end - under key (board &lt;&lt; 16) | HP the points they brought. Under <see cref="CrucibleHpPointsGate"/>.
 	/// </summary>
 	internal static Dictionary<uint, int> CrucibleHpPoints = [];
 
@@ -420,6 +429,18 @@ internal sealed partial class OtherConfiguration
 
 	/// <summary>What the last save and load of <see cref="HitSeriesGapOnPlayer"/> did, in words.</summary>
 	internal static string HitSeriesGapStoreState { get; private set; } = "not loaded yet";
+
+	/// <summary>
+	/// Concept 08, "Die Menge der Serie": per enemy action, the damage a whole series did to the player, as a share of his
+	/// maximum HP, unmitigated the way the area table stores a hit - every hit within the series' window that damaged him
+	/// and another member, those closer than a second to the one before included. Learned in play, only rising; read only
+	/// where the running game version has confirmed it, because a low figure holds the party heal tools back. Under
+	/// <see cref="HitSeriesGate"/>.
+	/// </summary>
+	internal static Dictionary<uint, float> HitSeriesShareOnPlayer = [];
+
+	/// <summary>What the last save and load of <see cref="HitSeriesShareOnPlayer"/> did, in words.</summary>
+	internal static string HitSeriesShareStoreState { get; private set; } = "not loaded yet";
 
 	/// <summary>
 	/// What enemy damage over time on party members was seen to do, by area (territory id) and status - learned in play
@@ -505,8 +526,11 @@ internal sealed partial class OtherConfiguration
 
 		public override void Load()
 		{
-			set(ReadList<T>(FilePath) ?? new T());
-			MarkLoaded(Name);
+			set(ReadList<T>(Name, FilePath, out var kept) ?? new T());
+			if (!kept)
+			{
+				MarkLoaded(Name);
+			}
 		}
 
 		public override void Reset() => set(new T());
@@ -524,9 +548,13 @@ internal sealed partial class OtherConfiguration
 
 		public override void Load()
 		{
-			var changes = ReadList<TChanges>(FilePath) ?? MigrateLegacyFile();
+			var read = ReadList<TChanges>(Name, FilePath, out var kept);
+			var changes = read ?? (kept ? null : MigrateLegacyFile());
 			set(changes == null ? Copy(BuiltIn) : Apply(BuiltIn, changes));
-			MarkLoaded(Name);
+			if (!kept)
+			{
+				MarkLoaded(Name);
+			}
 		}
 
 		public override void Reset() => set(Copy(BuiltIn));
@@ -825,17 +853,22 @@ internal sealed partial class OtherConfiguration
 			var path = FilePath;
 			var existed = File.Exists(path);
 			var value = ReadFile<Dictionary<uint, TValue>>(path);
+			var kept = KeptUnread(Name, path, existed, value);
 			var fromBackup = false;
-			if (value == null && existed && !File.Exists(path))
+			if (value == null && existed)
 			{
-				// There but unreadable, set aside as .corrupt: the last copy that was read back after a save. A missing
-				// file is not replaced by it - he deleted the file, and that stands (concept 13, rule 7).
+				// There but unreadable, set aside as .corrupt or kept where it is: the last copy that was read back
+				// after a save. A missing file is not replaced by it - the file was deleted, and that stands (concept
+				// 13, rule 7).
 				value = ReadFile<Dictionary<uint, TValue>>(path + ".bak");
 				fromBackup = value != null;
 			}
 
 			value ??= [];
-			MarkLoaded(Name);
+			if (!kept)
+			{
+				MarkLoaded(Name);
+			}
 			var read = value.Count;
 			var old = revision != null ? new Dictionary<uint, TValue>(value) : null;
 			var pruned = prune?.Invoke(value) ?? 0;
@@ -847,10 +880,11 @@ internal sealed partial class OtherConfiguration
 			set(value);
 
 			// With revisions the readers see what the revisions hold, and the old file only fed them: both are named.
-			var failed = existed && !File.Exists(path);
+			var failed = kept || (existed && !File.Exists(path));
+			var aside = kept ? "kept as it is, not written this session" : "set aside as .corrupt";
 			var file = !existed ? "no file yet"
-				: fromBackup ? $"file unreadable, set aside as .corrupt, {read} {noun} from its backup"
-				: failed ? "file unreadable, set aside as .corrupt, no readable backup"
+				: fromBackup ? $"file unreadable, {aside}, {read} {noun} from its backup"
+				: failed ? $"file unreadable, {aside}, no readable backup"
 				: $"{read} {noun} " + (revision != null ? "in the file" : "from file")
 					+ (pruned > 0 ? $", {pruned} left out by the table's own rule (invalid, above a whole max HP, or learned under an older rule)" : string.Empty);
 			report($"{(failed ? "LOAD FAILED" : "loaded")} {DateTime.Now:HH:mm:ss}: {file}"
@@ -897,14 +931,19 @@ internal sealed partial class OtherConfiguration
 
 	// Declared before Files, which takes them: static fields start in the order they stand in a file. The method number
 	// is raised with every change to what a stored value means (concept 13, rule 1); 1 is the method since stage 1.
-	private static readonly RevisedStore<float> AreaRevision = new(nameof(HostileCastingAreaPotential), 1, Math.Max,
+	// The measuring method of the stores that hold damage: 2 since what a barrier took counts with the hit (concept 13, "Der
+	// geschluckte Teil eines Treffers", A1281), 3 since the barrier is read after it fell (A1551). A reading of an older
+	// method may be half the hit or a tenth of it, so it protects and confirms nothing.
+	private const int DamageMethod = 3;
+
+	private static readonly RevisedStore<float> AreaRevision = new(nameof(HostileCastingAreaPotential), DamageMethod, Math.Max,
 		IsValidAreaShare, share => share, () => HostileCastingAreaPotential, null, "area table");
 
-	private static readonly RevisedStore<TankbusterReading> TankbusterRevision = new(nameof(TankbusterPotential), 1,
+	private static readonly RevisedStore<TankbusterReading> TankbusterRevision = new(nameof(TankbusterPotential), DamageMethod,
 		TankbusterReading.Higher, TankbusterReading.IsValid, reading => reading.Unmitigated > 0f ? reading.Unmitigated : null,
 		() => TankbusterPotential, TankbusterPotentialGate, "tankbuster table");
 
-	private static readonly RevisedStore<TankbusterReading> AimedHitRevision = new(nameof(AimedHitPotential), 1,
+	private static readonly RevisedStore<TankbusterReading> AimedHitRevision = new(nameof(AimedHitPotential), DamageMethod,
 		TankbusterReading.Higher, TankbusterReading.IsValid, reading => reading.Unmitigated > 0f ? reading.Unmitigated : null,
 		() => AimedHitPotential, AimedHitPotentialGate, "aimed hit table");
 
@@ -916,6 +955,10 @@ internal sealed partial class OtherConfiguration
 
 	private static readonly RevisedStore<int> HitSeriesGapRevision = new(nameof(HitSeriesGapOnPlayer), 1, Math.Max,
 		gap => gap > 0, gap => gap, () => HitSeriesGapOnPlayer, HitSeriesGate, "hit series gap");
+
+	private static readonly RevisedStore<float> HitSeriesShareRevision = new(nameof(HitSeriesShareOnPlayer), DamageMethod, Math.Max,
+		share => float.IsFinite(share) && share > 0f, share => share, () => HitSeriesShareOnPlayer, HitSeriesGate,
+		"hit series damage");
 
 	private static readonly RevisedStore<float> AreaSeriesSpanRevision = new(nameof(AreaSeriesSpan), 1, Math.Max,
 		span => float.IsFinite(span) && span > 0f, span => span, () => AreaSeriesSpan, null, "area series span");
@@ -951,7 +994,7 @@ internal sealed partial class OtherConfiguration
 	[
 		new SetList(nameof(DangerousStatus), StatusLists.DangerousStatus, () => DangerousStatus, v => DangerousStatus = v),
 		new SetList(nameof(PriorityStatus), StatusLists.PriorityStatus, () => PriorityStatus, v => PriorityStatus = v, 861, 1323, 2654, 3202),
-		new SetList(nameof(InvincibleStatus), StatusLists.InvincibleStatus, () => InvincibleStatus, v => InvincibleStatus = v, 151, 198, 350, 385, 945, 1303, 3054),
+		new SetList(nameof(InvincibleStatus), StatusLists.InvincibleStatus, () => InvincibleStatus, v => InvincibleStatus = v, 151, 198, 350, 385, 945, 1303, 3039, 3052, 3054),
 		new OrderList(nameof(DancePartnerPriority), JobPriorityLists.DancePartnerPriority, () => DancePartnerPriority, v => DancePartnerPriority = v),
 		new OrderList(nameof(TheSpearPriority), JobPriorityLists.TheSpearPriority, () => TheSpearPriority, v => TheSpearPriority = v),
 		new OrderList(nameof(TheBalancePriority), JobPriorityLists.TheBalancePriority, () => TheBalancePriority, v => TheBalancePriority = v),
@@ -1050,6 +1093,10 @@ internal sealed partial class OtherConfiguration
 			v => { lock (HitSeriesGate) { HitSeriesGapOnPlayer = v; } },
 			Math.Max, state => HitSeriesGapStoreState = state, "enemy action(s) with a gap between series hits",
 			revision: HitSeriesGapRevision),
+		new LearnedFile<float>(nameof(HitSeriesShareOnPlayer), () => CopyUnder(HitSeriesGate, HitSeriesShareOnPlayer),
+			v => { lock (HitSeriesGate) { HitSeriesShareOnPlayer = v; } },
+			Math.Max, state => HitSeriesShareStoreState = state, "enemy action(s) with a learned series damage",
+			share => float.IsFinite(share) && share > 0f, revision: HitSeriesShareRevision),
 		new LearnedFile<DotArea>(nameof(DotOnParty), CopyDotStore,
 			v => { lock (DotStoreGate) { DotOnParty = v; } },
 			DotArea.Merge, state => DotStoreState = state, "area(s) with learned damage over time"),
@@ -1072,6 +1119,8 @@ internal sealed partial class OtherConfiguration
 			v => { lock (ActionPenaltyGate) { ActionPenaltySightings = SightingRules.Whole(v); } }),
 		new LocalFile<Dictionary<uint, Sighting>>(nameof(HarmfulCastSightings), CopyHarmfulCastSightings,
 			v => { lock (HarmfulCastsGate) { HarmfulCastSightings = SightingRules.Whole(v); } }),
+		new LocalFile<Dictionary<uint, LearnedSource>>(nameof(LearnedActionSources), CopyLearnedActionSources,
+			v => { lock (LearnedSourcesGate) { LearnedActionSources = v; } }),
 		new SetList(nameof(HostileCastingStop), ActionLists.HostileCastingStop, () => HostileCastingStop, v => HostileCastingStop = v, 3715, 3719, 3720, 3721, 3722),
 		new LocalFile<Dictionary<uint, List<string>>>(nameof(NorthHornWeaknessRecords), () => NorthHornWeaknessRecords, v => NorthHornWeaknessRecords = v),
 		new LocalFile<Dictionary<uint, List<string>>>(nameof(SouthHornWeaknessRecords), () => SouthHornWeaknessRecords, v => SouthHornWeaknessRecords = v),
@@ -1338,14 +1387,6 @@ internal sealed partial class OtherConfiguration
 	internal static Task SaveCrucibleFamiliarLossByRank() => SaveList(nameof(CrucibleFamiliarLossByRank));
 
 	internal static Task SaveCrucibleFamiliarHitsByRank() => SaveList(nameof(CrucibleFamiliarHitsByRank));
-
-	private static Dictionary<uint, int> CopyUnder(object gate, Dictionary<uint, int> store)
-	{
-		lock (gate)
-		{
-			return new Dictionary<uint, int>(store);
-		}
-	}
 
 	private static Dictionary<uint, int> CopyCrucibleCampPools()
 	{
@@ -1660,14 +1701,16 @@ internal sealed partial class OtherConfiguration
 
 	private static T? ReadFile<T>(string path) where T : class
 	{
-		if (!File.Exists(path))
+		// Denied by another program, the file is left where it is, and the caller sees it there and unread (KeptUnread): that
+		// store is not written this session (concept 13, "Die Werte und ihr Schutz").
+		if (FileReplace.ReadText(path) is not { } text)
 		{
 			return null;
 		}
 
 		try
 		{
-			return ParseList<T>(File.ReadAllText(path));
+			return ParseList<T>(text);
 		}
 		catch (Exception ex)
 		{
@@ -1717,74 +1760,15 @@ internal sealed partial class OtherConfiguration
 		_loadedStores[name] = true;
 	}
 
-	// Upstream c79f584a5: one writer at a time per file, and a temporary file of its own for each attempt - two saves of one
-	// store on two pool threads wrote the same ".tmp" before. The fork keeps its answer (whether the file was written) and
-	// its retry on access denied, which another program holding the file just written causes.
+	// One writer at a time per file (upstream c79f584a5), always on a pool thread. The answer says whether the file was
+	// written; what was learned stays in memory otherwise, and the next save, or the one at unload, writes all of it.
 	private static readonly System.Collections.Concurrent.ConcurrentDictionary<string, Lock> _fileLocks = new(StringComparer.OrdinalIgnoreCase);
 
 	private static bool WriteFile(string path, string json, bool keepCopies = false)
 	{
-		var fileLock = _fileLocks.GetOrAdd(path, static _ => new Lock());
-		lock (fileLock)
+		lock (_fileLocks.GetOrAdd(path, static _ => new Lock()))
 		{
-			const int retryCount = 3;
-			for (var i = 0; i < retryCount; i++)
-			{
-				var tempPath = $"{path}.{Guid.NewGuid():N}.tmp";
-				try
-				{
-					if (keepCopies)
-					{
-						ConfigFiles.WriteAtomic(path, json);
-					}
-					else
-					{
-						File.WriteAllText(tempPath, json);
-						File.Move(tempPath, path, true);
-					}
-
-					// A1034 (concept 24): the outcome of a retry, so the trace says whether the store reached its file.
-					if (i > 0)
-					{
-						DefenseTrace.Line($"save: {Path.GetFileName(path)} written on attempt {i + 1} of {retryCount}");
-					}
-
-					return true;
-				}
-				// Access denied on the move is mostly another program holding the file just written - on Windows a virus
-				// scanner or the indexer - and passes like a sharing violation; without a retry the save was lost (upload of
-				// 16.11.2026: a kind learned immune to sleep missing from its store). Every caller writes on a pool thread.
-				catch (Exception ex) when ((ex is IOException or UnauthorizedAccessException) && i < retryCount - 1)
-				{
-					PluginLog.Warning($"Failed to save the file to {path}. Retrying in 1s...: {ex.Message}");
-					// The file name only: the path holds the Windows user's folder.
-					DefenseTrace.Line($"save: {Path.GetFileName(path)} - {ex.GetType().Name} on attempt {i + 1} of {retryCount}, retry in 1 s");
-					Thread.Sleep(1000);
-				}
-				catch (Exception ex)
-				{
-					PluginLog.Warning($"Failed to save the file to {path}: {ex.Message}");
-					// What was learned stays in memory: the next save of this store, or the one at unload, writes all of it.
-					DefenseTrace.Line($"save: {Path.GetFileName(path)} NOT written on attempt {i + 1} of {retryCount} ({ex.GetType().Name}: "
-						+ $"{ex.Message}) - kept in memory, written with the next save of this store or at unload");
-					return false;
-				}
-				finally
-				{
-					if (File.Exists(tempPath))
-					{
-						try
-						{
-							File.Delete(tempPath);
-						}
-						catch
-						{
-						}
-					}
-				}
-			}
+			return FileReplace.Write(path, json, keepCopies);
 		}
-
-		return false;
 	}
 }

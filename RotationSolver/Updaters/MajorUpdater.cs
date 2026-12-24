@@ -43,6 +43,7 @@ internal static class MajorUpdater
 
 	private static void OnUpdate(IFramework framework)
 	{
+		DataCenter.NextFrame();
 		if (!ShouldRunThisCycle(framework, out var isValid))
 		{
 			return;
@@ -87,7 +88,9 @@ internal static class MajorUpdater
 		Run("TankbusterMarkerWatch.Update", TankbusterMarkerWatch.Update);
 		Run("TankSwapWatch.Update", TankSwapWatch.Update);
 		Run("TankbusterForecast.Update", TankbusterForecast.Update);
+		Run("LateBuff.Update", LateBuff.Update);
 		Run("StunWatch.Update", StunWatch.Update);
+		Run("NightmareWatch.Update", NightmareWatch.Update);
 		Run("SleepInterruptWatch.Update", SleepInterruptWatch.Update);
 		Run("AreaDisplay.Update", AreaDisplay.Update);
 		// A928 (concept 02): after the rotation chose, BossMod's movement for the next GCD's side.
@@ -185,23 +188,28 @@ internal static class MajorUpdater
 			|| Service.Config.StartOnFieldOpInCombat2
 			|| Service.Config.StartOnPartyIsInCombat2) && !DataCenter.IsInDutyReplay();
 
+		var buildsList = DataCenter.TakeHostileListAsk() || autoOnEnabled;
 		UpdateCost.Step("targets");
 		if (isActivated)
 		{
 			Run("(RSRActivatedCore): TargetUpdater.UpdateTargets", TargetUpdater.UpdateTargets);
 		}
-		else if (autoOnEnabled)
+		else if (buildsList)
 		{
 			Run("(RSRActivatedCore): TargetUpdater.UpdateTargetsForAutoOn", TargetUpdater.UpdateTargetsForAutoOn);
 		}
 
 		// The hostile lists count as built only in a frame that built them: with RSR off and only auto-on, out of combat
 		// they are rebuilt every few frames (upstream 5c0ae7580), and a service reading them in between saw old ones.
-		DataCenter.HostileListLive = (autoOnEnabled || isActivated) && TargetUpdater.UpdatedThisFrame;
+		DataCenter.HostileListLive = (buildsList || isActivated) && TargetUpdater.UpdatedThisFrame;
 		if (autoOnEnabled || isActivated)
 		{
 			// The player's objects, every frame: a status keeps the id of the object that put it on (A514).
 			Run("(RSRActivatedCore): StatusHelper.NoteOwnedObjects", StatusHelper.NoteOwnedObjects);
+		}
+		else
+		{
+			Run("StatusHelper.NoteOwnedObjectsWhileOff", StatusHelper.NoteOwnedObjectsWhileOff);
 		}
 
 		if (!isActivated)
@@ -220,7 +228,7 @@ internal static class MajorUpdater
 			}
 
 			ResetBmrDataIfLive();
-			// A809 (concept 13, "Nachlauf bis zum Paket"): the gap between updates counts only while RSR runs.
+			// A809 (concept 03, "Nachlauf bis zum Paket"): the gap between updates counts only while RSR runs.
 			GazeWatch.Idle();
 			return;
 		}
@@ -392,7 +400,7 @@ internal static class MajorUpdater
 			try
 			{
 				var keepFor = vfx.Duration >= 0.5f ? vfx.Duration : 5.0;
-				if (vfx.TimeDuration.TotalSeconds <= keepFor)
+				if (vfx.TimeDuration.TotalSeconds <= keepFor || TankbusterMarkerWatch.StillDue(vfx, keepFor))
 				{
 					_vfxRemaining.Add(vfx);
 				}

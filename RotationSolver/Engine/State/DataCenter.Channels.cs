@@ -24,7 +24,7 @@ namespace RotationSolver.Engine.State;
 internal static partial class DataCenter
 {
 	/// <summary>
-	/// Concept 14, "Das Ende der Gruppe" (A591): the time until the last hostile in combat falls - their HP over their
+	/// Concept 03, "Das Ende der Gruppe" (A591): the time until the last hostile in combat falls - their HP over their
 	/// common fall per second from the health history, as if the damage went on to the others after each fall. It answers
 	/// "how long is there something to hit", where <see cref="AverageTTK"/> answers "when does the average hostile fall": a
 	/// hostile without a measured fall left the mean, and a boss beside a few adds averaged with them. PositiveInfinity
@@ -42,6 +42,7 @@ internal static partial class DataCenter
 
 			var health = 0f;
 			var fall = 0f;
+			var corrected = 0f;
 			var targets = AllHostileTargets;
 			for (int i = 0, n = targets.Count; i < n; i++)
 			{
@@ -56,13 +57,32 @@ internal static partial class DataCenter
 				if (!float.IsNaN(rate) && rate > 0f)
 				{
 					fall += rate * hostile.MaxHp;
+					corrected += rate * hostile.GetTtkBias() * hostile.MaxHp;
 				}
 			}
 
 			_packTTKKnown = fall > 0f;
 			_packTTK = _packTTKKnown ? health / fall : float.PositiveInfinity;
+			_packTTKCorrected = _packTTKKnown && corrected > 0f ? health / corrected : float.PositiveInfinity;
 			_packTTKCacheTick = now;
 			return _packTTK;
+		}
+	}
+
+	/// <summary>
+	/// Concept 03, "Die korrigierte Restzeit der Gruppe" (A1228): <see cref="PackTimeToKill"/> with each hostile's fall
+	/// multiplied by how far its own forecast has been off (<see cref="ObjectHelper.GetTtkBias"/>, 1 where none is measured).
+	/// The 30 s fit behind the rate carries the slower stretches before a fall, so close to it the uncorrected time ran long:
+	/// with 1 to 8 s left, a median 1.28 to 1.49 times the time left over 2,134 enemies, this one 0.86 to 0.94. Read where
+	/// acting too late loses the effect and acting early costs little; it errs short more often than the uncorrected one,
+	/// so readers that draw safety from a long rest keep that one. Known when <see cref="IsPackTimeToKillKnown"/> is.
+	/// </summary>
+	internal static float PackTimeToKillCorrected
+	{
+		get
+		{
+			_ = PackTimeToKill;
+			return _packTTKCorrected;
 		}
 	}
 
@@ -77,11 +97,11 @@ internal static partial class DataCenter
 	}
 
 	/// <summary>
-	/// Whether a channel of the player runs that another action would end and that is still of use (concept 14, "Ein Kanal,
-	/// den eine weitere Aktion beendet", A380, A733): Flamethrower and Apokalypsis while their status stands, he stands
-	/// still and a hostile is within the action's range in the cone before him; Chelonian Gate while its status stands and
-	/// he stands still. "Effect ends upon using another action or moving" (their effect texts), so whatever reads this keeps
-	/// other actions back.
+	/// Whether a channel of the player runs that another action would end and that is still of use (concept 03, "Ein
+	/// Kanal, den eine weitere Aktion beendet", A380, A733): Flamethrower and Apokalypsis while their status stands, he
+	/// stands still and a hostile is within the action's range in the cone before him; Chelonian Gate while its status
+	/// stands and he stands still. "Effect ends upon using another action or moving" (their effect texts), so whatever
+	/// reads this keeps other actions back.
 	/// </summary>
 	/// <remarks>
 	/// Recognition only. Read by every action's check, so computed once per frame. Writes one trace line when such a channel
@@ -95,12 +115,14 @@ internal static partial class DataCenter
 		return actionId == (uint)ActionID.DivineCataractPvE && StatusHelper.PlayerHasStatus(true, StatusID.ChelonianGate);
 	}
 
-	// A733: the kept channels - the action, its status, and whether it is of use only while an enemy stands before him.
-	private static readonly (ActionID Action, StatusID Status, bool NeedsEnemyBefore)[] KeptChannels =
+	// A733: the kept channels - the action, its status, and whether it is of use only while an enemy stands before him. One
+	// not kept is only traced: whether Improvisation ended by its finish or by a step (A1394).
+	private static readonly (ActionID Action, StatusID Status, bool NeedsEnemyBefore, bool Kept)[] KeptChannels =
 	[
-		(ActionID.FlamethrowerPvE, StatusID.Flamethrower, true),
-		(ActionID.ApokalypsisPvE, StatusID.Apokalypsis, true),
-		(ActionID.ChelonianGatePvE, StatusID.ChelonianGate, false),
+		(ActionID.FlamethrowerPvE, StatusID.Flamethrower, true, true),
+		(ActionID.ApokalypsisPvE, StatusID.Apokalypsis, true, true),
+		(ActionID.ChelonianGatePvE, StatusID.ChelonianGate, false, true),
+		(ActionID.ImprovisationPvE, StatusID.Improvisation, false, false),
 	];
 
 	// When each kept channel was first and last seen running; sized from KeptChannels, so they stand after it in this file
@@ -115,7 +137,7 @@ internal static partial class DataCenter
 		var kept = false;
 		for (var i = 0; i < KeptChannels.Length; i++)
 		{
-			var (action, status, needsEnemyBefore) = KeptChannels[i];
+			var (action, status, needsEnemyBefore, keeps) = KeptChannels[i];
 			var channel = Player.Object != null && StatusHelper.PlayerHasStatus(true, status);
 			if (channel)
 			{
@@ -132,13 +154,13 @@ internal static partial class DataCenter
 				_channelSince[i] = DateTime.MinValue;
 			}
 
-			if (!channel || IsMoving)
+			if (!channel || !keeps || IsMoving)
 			{
 				continue;
 			}
 
 			var range = Service.GetSheet<Action>().GetRowOrDefault((uint)action)?.EffectRange ?? 0;
-			kept |= !needsEnemyBefore || ActionTargetInfo.HostileInFacingCone(range);
+			kept |= !needsEnemyBefore || ActionTargetInfo.HostileInFacingCone((uint)action, range);
 		}
 
 		return kept;
@@ -146,6 +168,8 @@ internal static partial class DataCenter
 
 	// Fields only this part reads; they read no other static at start, so no order binds them to another file (concept 24).
 	private static float _packTTK = float.PositiveInfinity;
+
+	private static float _packTTKCorrected = float.PositiveInfinity;
 
 	private static long _packTTKCacheTick = long.MinValue;
 

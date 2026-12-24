@@ -37,7 +37,16 @@ namespace RotationSolver.Rotations.Limited.Beastmaster;
 public sealed record FamiliarProfile(BeastmasterPet Pet, uint TrickId, uint ReleaseId, float TrickRadius, float TrickPotency,
 	bool TrickHeals, bool ReleaseHeals, bool ReleaseProtects, bool ReleaseRetreats, bool ReleaseStops, bool ReleaseStopsByStun,
 	float ReleaseRadius, float ReleasePotency, bool ReleaseHurtsParty, bool BorrowProtects, StatusID TrickHeart, uint AutoId = 0,
-	bool ReleaseLowersAccuracy = false);
+	bool ReleaseLowersAccuracy = false)
+{
+	/// <summary>The elements whose damage the Tempered Release takes a share off for the party, a bit per <see cref="Aspect"/>
+	/// (concept 21, K5 stage 3, A1242).</summary>
+	internal byte ReleaseWardsElements { get; init; }
+
+	/// <summary>The Trick lays Nightmare on the target and the enemies around it, which stops them and does not end with a hit
+	/// (concept 01, C1, A1258).</summary>
+	internal bool TrickStops { get; init; }
+}
 
 public partial class BeastmasterRotation
 {
@@ -102,7 +111,7 @@ public partial class BeastmasterRotation
 		_profiles[(byte)pet] = profile;
 		DefenseTrace.Line($"beastmaster familiar {pet} at level {level}: Trick {profile.TrickPotency:F0}"
 			+ $"{(profile.TrickRadius > 0f ? $" in {profile.TrickRadius:F0} y" : " single")}"
-			+ $"{(profile.TrickHeals ? ", Trick heals" : string.Empty)}, Release {profile.ReleasePotency:F0}"
+			+ $"{(profile.TrickHeals ? ", Trick heals" : string.Empty)}{(profile.TrickStops ? ", Trick stops" : string.Empty)}, Release {profile.ReleasePotency:F0}"
 			+ $"{(profile.ReleaseRadius > 0f ? $" in {profile.ReleaseRadius:F0} y" : " single")}"
 			+ $"{(profile.ReleaseHeals ? ", Release heals" : string.Empty)}"
 			+ $"{(profile.ReleaseProtects ? ", Release protects" : string.Empty)}{(profile.ReleaseRetreats ? ", Release retreats" : string.Empty)}"
@@ -239,9 +248,24 @@ public partial class BeastmasterRotation
 		return potency * Math.Max(1f, hits);
 	}
 
-	// C1 counts a stopping Release only against a pack (concept 01, A491): one attacker alone is the elite or boss case,
-	// where an immunity the game does not show would leave the danger without protection.
+	// C1 counts a stopping Release against a pack (concept 01, A491): one attacker alone is the elite or boss case, where an
+	// immunity the game does not show would leave the danger without protection - it counts only where the stop is known to
+	// land on it (A1238).
 	private const int PackAttackers = 2;
+
+	// A1238: whether the stop of `profile` is known to land on `enemy`: by its row on a board, else by a stun that landed on
+	// its kind in this session.
+	private static bool StopKnownToLand(FamiliarProfile profile, IBattleChara enemy, bool byTrick)
+	{
+		if (byTrick)
+		{
+			return TrickStopsKind(enemy) == true;
+		}
+
+		return CrucibleBoard.Resists(enemy.NameId, StopOf(profile)) is { } resists
+			? !resists
+			: profile.ReleaseStopsByStun && StunWatch.HasLandedOnKind(enemy);
+	}
 
 	/// <summary>
 	/// C1 of concept 01 (A491): whether <paramref name="profile"/>'s Tempered Release would stop every enemy attacking you -
@@ -273,7 +297,23 @@ public partial class BeastmasterRotation
 
 	public static bool StopsAttackers(FamiliarProfile profile, IBattleChara? target)
 	{
-		return StopsPack(profile, target, false);
+		return StopsPack(profile, target, false, false);
+	}
+
+	/// <summary>
+	/// C1 of concept 01 (A1258): whether <paramref name="profile"/>'s Trick would stop with its Nightmare every enemy attacking
+	/// you that carries none yet, by the conditions of <see cref="StopsAttackers"/>.
+	/// </summary>
+	internal static bool TrickStopsAttackers(FamiliarProfile profile, IBattleChara? target)
+	{
+		return StopsPack(profile, target, false, false, byTrick: true);
+	}
+
+	// A1258: whether a Nightmare holds `enemy`'s kind: as this session has shown, else by its row on a board - the sheets file
+	// it under Sleep, as XBMPet does for the familiar that lays it. Null when neither says.
+	private static bool? TrickStopsKind(IBattleChara enemy)
+	{
+		return NightmareWatch.HoldsKind(enemy) ?? !CrucibleBoard.Resists(enemy.NameId, CrucibleBoard.Ailment.Sleep);
 	}
 
 	/// <summary>
@@ -282,18 +322,20 @@ public partial class BeastmasterRotation
 	/// </summary>
 	public static bool StopsPackComingAtYou(FamiliarProfile profile, IBattleChara? target)
 	{
-		return StopsPack(profile, target, DataCenter.NoTankBeside);
+		return StopsPack(profile, target, DataCenter.NoTankBeside, true);
 	}
 
-	private static bool StopsPack(FamiliarProfile profile, IBattleChara? target, bool anyInCombat)
+	private static bool StopsPack(FamiliarProfile profile, IBattleChara? target, bool anyInCombat, bool atPull, bool byTrick = false)
 	{
 		var player = Player;
-		if (!profile.ReleaseStops || profile.ReleaseRadius <= 0f || target == null || player == null)
+		var radius = byTrick ? profile.TrickRadius : profile.ReleaseRadius;
+		if (!(byTrick ? profile.TrickStops : profile.ReleaseStops) || radius <= 0f || target == null || player == null)
 		{
 			return false;
 		}
 
 		var attackers = 0;
+		IBattleChara? last = null;
 		foreach (var hostile in DataCenter.AllHostileTargets)
 		{
 			if (hostile == null || hostile.IsDead || !hostile.InCombat()
@@ -302,18 +344,26 @@ public partial class BeastmasterRotation
 				continue;
 			}
 
-			if (Vector3.Distance(hostile.Position, target.Position) - hostile.HitboxRadius > profile.ReleaseRadius
+			if (byTrick && hostile.HasStatus(false, StatusID.Nightmare))
+			{
+				continue;
+			}
+
+			if (Vector3.Distance(hostile.Position, target.Position) - hostile.HitboxRadius > radius
 				|| hostile.IsBossFromIcon()
-				|| (profile.ReleaseStopsByStun && (!StunWatch.CanStillBeStunned(hostile) || StunWatch.Applications(hostile) > 0))
-				|| CrucibleBoard.Resists(hostile.NameId, StopOf(profile)) == true)
+				|| (byTrick
+					? TrickStopsKind(hostile) == false
+					: (profile.ReleaseStopsByStun && (!StunWatch.CanStillBeStunned(hostile) || StunWatch.Applications(hostile) > 0))
+						|| CrucibleBoard.Resists(hostile.NameId, StopOf(profile)) == true))
 			{
 				return false;
 			}
 
 			attackers++;
+			last = hostile;
 		}
 
-		return attackers >= PackAttackers;
+		return attackers >= PackAttackers || (!atPull && last != null && StopKnownToLand(profile, last, byTrick));
 	}
 
 	/// <summary>
@@ -385,14 +435,15 @@ public partial class BeastmasterRotation
 
 	/// <summary>
 	/// A1 and A2 of concept 01 ("Was gilt beim Anfreunden", A487, A525): <paramref name="target"/> can become a familiar
-	/// the player has not got, is not marked, not above his level, the game would take Capture on it - and waiting for
-	/// the next weaponskill could let it fall before that mark arrives (<see cref="CaptureNow"/>), so the mark is sure
-	/// to land at the least HP that allows it.
+	/// the player has not got, is not marked by the player, not above his level, the game would take Capture on it - and
+	/// waiting for the next weaponskill could let it fall before that mark arrives (<see cref="CaptureNow"/>), so the mark
+	/// is sure to land at the least HP that allows it. One marked already is due once more before it falls
+	/// (<see cref="SecondCaptureDue"/>).
 	/// </summary>
 	public static unsafe bool CaptureDue(IBattleChara target)
 	{
 		var player = Player;
-		if (player == null || target.Level > player.Level || target.HasStatus(false, StatusID.InterestCaptured))
+		if (player == null || target.Level > player.Level)
 		{
 			return false;
 		}
@@ -404,7 +455,7 @@ public partial class BeastmasterRotation
 		}
 
 		// A2 (A525): now, when waiting for the next weaponskill could let it fall before that mark arrives.
-		if (!CaptureNow(target, out _))
+		if (target.HasStatus(true, StatusID.InterestCaptured) ? !SecondCaptureDue(target) : !CaptureNow(target, out _))
 		{
 			return false;
 		}
@@ -466,10 +517,69 @@ public partial class BeastmasterRotation
 		return false;
 	}
 
+	// A1259: whether the game took a second Capture on a marked enemy - its mark ran from the full time again; null until one
+	// was seen in this session.
+	private static bool? _captureRenews;
+
+	/// <summary>
+	/// Concept 01, "Zweites Anfreunden" (A1259): whether <paramref name="target"/>, marked by you, is due one more Capture at
+	/// the lower health it holds now: its corrected time to kill is within what remains of the running weaponskill, one more
+	/// and the landing. Once per enemy, and not where the game has not taken one in this session.
+	/// </summary>
+	internal static bool SecondCaptureDue(IBattleChara target)
+	{
+		if (target == null || _captureRenews == false || !_captureWatch.TryGetValue(target.GameObjectId, out var watch)
+			|| !watch.Marked || watch.SecondAt != default)
+		{
+			return false;
+		}
+
+		var ttk = target.GetCorrectedTTK();
+		return !float.IsNaN(ttk) && ttk <= WeaponRemain + WeaponTotal + CaptureLanding;
+	}
+
+	// Follows a second Capture on a marked enemy: when it was pressed, and whether the mark ran from the full time again.
+	private static CaptureWatch FollowSecondCapture(IBattleChara hostile, CaptureWatch watch)
+	{
+		var left = hostile.StatusTime(true, StatusID.InterestCaptured);
+		var now = DateTime.Now;
+		var pressed = CapturePressedWithinGcd() ? now.AddSeconds(-DataCenter.DefaultGCDElapsed) : default;
+		if (!watch.Marked)
+		{
+			return watch with { MarkLeft = left, MarkPressedAt = pressed };
+		}
+
+		if (watch.SecondAt == default)
+		{
+			// A press of its own, not the one that laid the mark.
+			return pressed != default && pressed > watch.MarkPressedAt.AddSeconds(CaptureLanding)
+				? watch with { SecondAt = pressed }
+				: watch with { MarkLeft = left };
+		}
+
+		if (!watch.SecondJudged && left > watch.MarkLeft)
+		{
+			_captureRenews = true;
+			DefenseTrace.Line($"second Capture on {watch.Name} ({watch.Pet}): its mark runs anew ({watch.MarkLeft:F1} -> {left:F1} s) "
+				+ $"at {hostile.GetHealthRatio():P1} HP");
+			return watch with { SecondJudged = true };
+		}
+
+		if (!watch.SecondJudged && (now - watch.SecondAt).TotalSeconds > DataCenter.DefaultGCDTotal)
+		{
+			_captureRenews ??= false;
+			DefenseTrace.Line($"second Capture on {watch.Name} ({watch.Pet}): its mark did not run anew ({left:F1} s left)"
+				+ (_captureRenews == false ? " - no more second Captures in this session" : string.Empty));
+			return watch with { SecondJudged = true };
+		}
+
+		return watch;
+	}
+
 	// An enemy in combat that would be a familiar the player lacks, followed until it falls (A2's trace, A523); when RSR
 	// last chose Capture on it (A528).
 	private readonly record struct CaptureWatch(string Name, BeastmasterPet Pet, bool Aimed, DateTime AimedAt, bool Marked,
-		float Ttk);
+		float Ttk, float MarkLeft = 0f, DateTime MarkPressedAt = default, DateTime SecondAt = default, bool SecondJudged = false);
 
 	private static readonly Dictionary<ulong, CaptureWatch> _captureWatch = [];
 	private static readonly HashSet<ulong> _captureSeen = [];
@@ -561,6 +671,11 @@ public partial class BeastmasterRotation
 				DefenseTrace.Line($"Capture: mark on {watch.Name} ({watch.Pet}) {_captureLanding:F2} s after the press "
 					+ (byRsr ? "by RSR" : "by hand") + $", {hostile.GetHealthRatio():P1} HP - the next Capture counts "
 					+ "this landing");
+			}
+
+			if (marked)
+			{
+				watch = FollowSecondCapture(hostile, watch);
 			}
 
 			_captureWatch[id] = watch with { Marked = watch.Marked || marked, Ttk = hostile.GetCorrectedTTK() };
@@ -757,7 +872,11 @@ public partial class BeastmasterRotation
 			BorrowProtects: Protects(borrowText, string.Empty),
 			TrickHeart: HeartOf(trickText),
 			AutoId: row.AutoId,
-			ReleaseLowersAccuracy: releaseText.Contains("accuracy by", StringComparison.Ordinal));
+			ReleaseLowersAccuracy: releaseText.Contains("accuracy by", StringComparison.Ordinal))
+		{
+			ReleaseWardsElements = DamageTakenElements(releaseText, out _),
+			TrickStops = trickText.Contains("with Nightmare", StringComparison.Ordinal),
+		};
 	}
 
 	// How often an action strikes as its tooltip words it ("a sixfold slashing physical attack"), 1 when it says nothing.
@@ -806,40 +925,49 @@ public partial class BeastmasterRotation
 		}
 
 		return (text.Contains("vulnerability by", StringComparison.Ordinal) && text.Contains("reducing", StringComparison.Ordinal))
-			|| GeneralDamageTaken(text)
+			|| LowersAllDamageTaken(text)
 			|| text.Contains("absorbs", StringComparison.Ordinal)
 			|| text.Contains("Reduces damage dealt", StringComparison.Ordinal);
 	}
 
 	// C2 (concept 01, A491): a lower "damage taken" protects only when its clause names no element. Strut (earth) and
-	// Formic Pheromones (water, earth and ice) keep nothing off physical or non-elemental damage, and no sheet says which
-	// element an enemy uses; they counted as protection, so B2 could call one in a danger for nothing.
+	// Formic Pheromones (water, earth and ice) keep nothing off physical or non-elemental damage. On a board the enemies'
+	// elements are known, and there they count for those (concept 21, K5 stage 3, A1242). In the order of Aspect, from Fire.
 	private static readonly string[] Elements = ["fire", "ice", "wind", "earth", "lightning", "water"];
 
-	private static bool GeneralDamageTaken(string text)
+	private static bool LowersAllDamageTaken(string text)
+	{
+		_ = DamageTakenElements(text, out var general);
+		return general;
+	}
+
+	// The elements whose "damage taken" the text lowers, a bit per Aspect; `general` when it lowers it without naming one.
+	private static byte DamageTakenElements(string text, out bool general)
 	{
 		const string Taken = "damage taken";
 		const string Reduction = "educ";
+		var elements = (byte)0;
+		general = false;
 		var at = text.IndexOf(Taken, StringComparison.Ordinal);
 		while (at >= 0)
 		{
 			var start = Math.Max(text.LastIndexOf(Reduction, at, StringComparison.Ordinal), 0);
 			var clause = text[start..at];
-			var named = false;
-			foreach (var element in Elements)
+			var named = (byte)0;
+			for (var i = 0; i < Elements.Length; i++)
 			{
-				named |= clause.Contains(element, StringComparison.OrdinalIgnoreCase);
+				if (clause.Contains(Elements[i], StringComparison.OrdinalIgnoreCase))
+				{
+					named |= CrucibleBoard.ElementBit((byte)((int)Aspect.Fire + i));
+				}
 			}
 
-			if (!named)
-			{
-				return true;
-			}
-
+			general |= named == 0;
+			elements |= named;
 			at = text.IndexOf(Taken, at + Taken.Length, StringComparison.Ordinal);
 		}
 
-		return false;
+		return elements;
 	}
 
 	// The action Beast Mode becomes for a kin's Kinship (Borrow's effect text).
@@ -989,18 +1117,10 @@ public partial class BeastmasterRotation
 	/// </summary>
 	public static int EnemiesFighting()
 	{
-		var player = Player;
-		if (player == null)
-		{
-			return 0;
-		}
-
 		var count = 0;
 		foreach (var hostile in DataCenter.AllHostileTargets)
 		{
-			if (hostile != null && !hostile.IsDead && hostile.InCombat()
-				&& Svc.Objects.SearchById(hostile.TargetObjectId) is IBattleChara target
-				&& (target.GameObjectId == player.GameObjectId || target.OwnerId == player.GameObjectId || target.IsParty()))
+			if (hostile != null && !hostile.IsDead && hostile.InCombat() && hostile.FightsYourSide())
 			{
 				count++;
 			}

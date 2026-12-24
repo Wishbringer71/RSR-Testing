@@ -76,7 +76,7 @@ public enum SpecialActionType : byte
 	/// A pure movement action to a spot on the ground the action places (Loom, Shukuchi: "Move quickly to the specified
 	/// location"). RSR places it with the area-move logic (<see cref="TargetType.Move"/>: ahead in the facing or towards the
 	/// screen centre), the way to that spot is validated for safety, and a press of the player's own is not intercepted, so
-	/// the spot he places stays his (concept 05, A520). Appended last, so the ordinals above stay as they are.
+	/// the spot he places stays his (concept 03, A520). Appended last, so the ordinals above stay as they are.
 	/// </summary>
 	GroundTargetMove,
 }
@@ -84,7 +84,7 @@ public enum SpecialActionType : byte
 /// <summary>
 /// Setting from the developer.
 /// </summary>
-public class ActionSetting
+public partial class ActionSetting
 {
 	/// <summary>
 	/// The Ninjutsu action of this action.
@@ -134,6 +134,13 @@ public class ActionSetting
 	/// Is this action in the melee range.
 	/// </summary>
 	internal SpecialActionType SpecialType { get; set; }
+
+	/// <summary>
+	/// Whether a leap onto the target holds a distance of its own in <see cref="CanTarget"/> instead of "Only use damaging
+	/// gap closers within this distance": its targets are not narrowed to that setting first (concept 03, "Abstand für
+	/// Sprungangriffe", A1340).
+	/// </summary>
+	internal bool HasOwnLeapBound { get; set; } = false;
 
 	/// <summary>
 	/// For <see cref="SpecialActionType.ObjectBasedMovement"/> actions: the DataId of the

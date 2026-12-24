@@ -135,11 +135,6 @@ public partial class BaseAction : IBaseAction
 				}
 
 				_ = Action.ClassJob.Value;
-
-				if (Setting.TargetStatusProvide != null)
-				{
-					value.TimeToKill = 0;
-				}
 			}
 
 			if (_defaultsInSync)
@@ -152,7 +147,11 @@ public partial class BaseAction : IBaseAction
 			var defaultAoe = DefaultConfig.AoeCount;
 			if (!value.AoeResetDone || value.AppliedDefaultAoeCount != defaultAoe)
 			{
-				value.AoeCount = defaultAoe;
+				if (!value.AoeResetDone || FollowsDefault(value.AoeCount, value.AppliedDefaultAoeCount))
+				{
+					value.AoeCount = defaultAoe;
+				}
+
 				value.AppliedDefaultAoeCount = defaultAoe;
 				value.AoeResetDone = true;
 				changed = true;
@@ -161,10 +160,16 @@ public partial class BaseAction : IBaseAction
 			var defaultStatusRefresh = DefaultConfig.StatusRefreshGcdCount;
 			if (value.AppliedDefaultStatusRefreshGcdCount != defaultStatusRefresh)
 			{
-				value.StatusRefreshGcdCount = defaultStatusRefresh;
+				if (FollowsDefault(value.StatusRefreshGcdCount, value.AppliedDefaultStatusRefreshGcdCount))
+				{
+					value.StatusRefreshGcdCount = defaultStatusRefresh;
+				}
+
 				value.AppliedDefaultStatusRefreshGcdCount = defaultStatusRefresh;
 				changed = true;
 			}
+
+			changed |= SyncTimeToKill(value);
 
 			if (changed)
 			{
@@ -249,7 +254,9 @@ public partial class BaseAction : IBaseAction
 				}
 			}
 		}
+		_skipsTimeToKill = skipTTKCheck || (DataCenter.IsPvP && Service.Config.IgnorePvPttk);
 		PreviewTarget = TargetInfo.FindTarget(skipAoeCheck, skipStatusProvideCheck, skipTargetStatusNeedCheck, targetOverride, targetFilter);
+		_skipsTimeToKill = false;
 		if (PreviewTarget == null)
 		{
 			return ActionTracer.Reject(this, "NoTarget");
@@ -260,6 +267,12 @@ public partial class BaseAction : IBaseAction
 		if (PreviewTarget.Value.Position is { } spot && TargetInfo.PullsAt(spot))
 		{
 			return ActionTracer.Reject(this, "PullsNewEnemies");
+		}
+
+		// A1428 (same section): a Dancer's finish counts as friendly and hits every enemy around him.
+		if (Setting.IsFriendly && Setting.SparesLikeAnAttack && TargetInfo.FinishHitsSpared())
+		{
+			return ActionTracer.Reject(this, "HitsSparedEnemies");
 		}
 
 		// A930 (concept 03, "Dynamische Rotation", D1): what the game refused on this target waits until the game takes it.
@@ -295,6 +308,24 @@ public partial class BaseAction : IBaseAction
 			&& DefensiveValues.For(ID) != default && TankbusterHelp.OnlyForMembersNeedingNothing())
 		{
 			return ActionTracer.Reject(this, "NoTankbusterHereNeedsIt");
+		}
+
+		// In the single defence, a debuff on the enemy waits for the raidwide announced beyond it while whoever the tankbuster
+		// strikes is covered without it. The tankbuster plan answers the same question with its own figures, and what it
+		// spends goes (concept 08, "Gegner-Debuffs am Tankbuster und am Raidwide", A1319).
+		if (IBaseAction.SelfProtectionHitsMe != null && !IBaseAction.ForceEnable && !IBaseAction.AreaDefenceRunning
+			&& !IBaseAction.HealPathRunning && !IBaseAction.CommandedDefenceRunning
+			&& IBaseAction.AllowedDefenceOnSelf?.Contains(ID) != true && CustomRotation.KeepsEnemyDebuffForRaidwide(this))
+		{
+			return ActionTracer.Reject(this, "KeptForTheRaidwide");
+		}
+
+		// In a pull such a debuff waits, like every mitigation but the short one, until the player's measured fall needs it
+		// (concept 09, "Die Abwehr im Pull", A1331).
+		if (IBaseAction.SelfProtectionHitsMe != null && !IBaseAction.ForceEnable && !IBaseAction.AreaDefenceRunning
+			&& !IBaseAction.HealPathRunning && !IBaseAction.CommandedDefenceRunning && CustomRotation.EnemyDebuffHeldInPull(this))
+		{
+			return ActionTracer.Reject(this, "WaitsForTheMeasuredFall");
 		}
 
 		// While a kept channel runs - Flamethrower, Apokalypsis, Chelonian Gate - any other action ends it (effect texts). What
@@ -349,7 +380,7 @@ public partial class BaseAction : IBaseAction
 			return ActionTracer.Reject(this, "TakesWhatTheTankbusterPlanNeeds");
 		}
 
-		// A damage area of its own stays where it is laid; a pack still on the move walks out of it (concept 04, A350). Laid at the player's feet or around the target, as the action's range says. An
+		// A damage area of its own stays where it is laid; a pack still on the move walks out of it (concept 03, A350). Laid at the player's feet or around the target, as the action's range says. An
 		// action reached only through another button - a ninjutsu, a step of Ten Chi Jin - cannot sit on a hotbar
 		// (IsPlayerAction): it is decided where its sequence begins, and the rotation asks there. An area that is only the
 		// additional effect of a hit is weighed by the rotation against the hit (ActionTooltip.LaysDamageArea).
@@ -374,8 +405,8 @@ public partial class BaseAction : IBaseAction
 
 	private bool IsTimeToKillValid()
 	{
-		// Concept 14, "Das Ende der Gruppe" (A591): until the last hostile in combat falls, not the average one.
-		return Config.TimeToKill <= 0 || !DataCenter.IsPackTimeToKillKnown || DataCenter.PackTimeToKill >= Config.TimeToKill;
+		// Concept 03, "Das Ende der Gruppe" (A591): until the last hostile in combat falls, not the average one.
+		return !HeldForTheNextFight(null);
 	}
 
 	/// <inheritdoc/>

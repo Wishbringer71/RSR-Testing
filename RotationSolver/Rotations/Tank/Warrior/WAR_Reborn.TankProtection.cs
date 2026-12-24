@@ -6,8 +6,8 @@ public sealed partial class WAR_Reborn : WarriorRotation
 {
 	/// <summary>
 	/// Whether Shake It Off waits in the single-target heal: a party tool spent for one member below the
-	/// heal threshold (concept 09, "Krieger: die übrige Abwehr", rule 6). It waits while it would take Damnation or
-	/// Bloodwhetting off the warrior - up to 40 % mitigation for a 2 % larger barrier - and while BossModReborn
+	/// heal threshold (concept 09, "Krieger: die übrige Abwehr", rule 6). It waits while it would take Damnation,
+	/// Bloodwhetting or, below level 82, Raw Intuition off the warrior - up to 40 % mitigation for a 2 % larger barrier - and while BossModReborn
 	/// announces a raidwide after its barrier would have run out and before it is back. The universal hold
 	/// yields when any member is in the critical class (A245).
 	/// </summary>
@@ -52,28 +52,35 @@ public sealed partial class WAR_Reborn : WarriorRotation
 	/// <summary>
 	/// Whether the warrior needs Bloodwhetting himself, which Nascent Flash on someone else would put on
 	/// its shared cooldown (concept 09, "Krieger: Urimpuls für sich oder Urflackern für
-	/// andere"): he is about to die, or a tankbuster on him lands before the cooldown is back and the
-	/// single-target defence would cast Bloodwhetting for it.
+	/// andere"): he is about to die, a pull is on him, or a tankbuster on him lands before the cooldown is back - for the
+	/// last two only while the single-target defence would cast Bloodwhetting for it.
 	/// </summary>
 	/// <remarks>
 	/// The healing is not what he keeps - Nascent Flash heals him with every weaponskill as Bloodwhetting
 	/// does (effect text) - but the damage reduction and the barrier. How hard the tankbuster hits is not
 	/// known (BossModReborn gives no amount, nothing measures it), so an announced one on him counts as
-	/// possibly lethal, unless an invulnerability covers him while it is cast. Beyond the window in which
+	/// possibly lethal, unless an invulnerability covers him until it lands. Beyond the window in which
 	/// BossModReborn names who is hit, it is taken to be his while his target has him targeted (an
 	/// inference: some hit the second in enmity).
 	/// </remarks>
-	private bool NeedsBloodwhettingHimself(out bool aboutToDie)
+	private bool NeedsBloodwhettingHimself()
 	{
-		aboutToDie = false;
 		var player = Player;
 		if (player == null)
 		{
 			return false;
 		}
 
-		aboutToDie = player.IsInCriticalClass();
-		if (aboutToDie)
+		if (player.IsInCriticalClass())
+		{
+			return true;
+		}
+
+		// A pull on him that the single-target defence would cast Bloodwhetting for: every enemy hits into its reduction and
+		// barrier, and given away they are gone for a whole cooldown. Not under an invulnerability that outlasts it.
+		var forDefence = BloodwhettingForDefense && ObjectHelper.PlayerIsTargetOnSelf();
+		if (forDefence && DataCenter.TankPullOnPlayer
+			&& !TankbusterForecast.PlayerInvulnerableThrough(DefensiveValues.DurationOf((uint)ActionID.BloodwhettingPvE)))
 		{
 			return true;
 		}
@@ -89,14 +96,14 @@ public sealed partial class WAR_Reborn : WarriorRotation
 		// Raw Intuition's own check: Bloodwhetting goes out only while his target has him targeted. An
 		// off-tank marked for a tankbuster does not get it from the defence path, so holding for it
 		// would keep Nascent Flash from the member for nothing.
-		if (!BloodwhettingForDefense || !ObjectHelper.PlayerIsTargetOnSelf())
+		if (!forDefence)
 		{
 			return false;
 		}
 
 		if (DataCenter.IsHostileCastingTankBusterAtMe)
 		{
-			return player.CanBeHealed();
+			return !TankbusterForecast.PlayerInvulnerableThroughEveryCast();
 		}
 
 		if (!BMRTankbusterWithin(NascentFlashPvE.Cooldown.RecastTimeOneChargeRaw))
@@ -105,50 +112,28 @@ public sealed partial class WAR_Reborn : WarriorRotation
 		}
 
 		// BossModReborn names who is hit only inside its mitigation window; further ahead, the one who has
-		// the enemy's attention is taken to get it.
-		return DataCenter.BMRTankbusterHitsPlayer ?? true;
+		// the enemy's attention is taken to get it. An invulnerability that lasts until the hit lands, a GCD after its cast
+		// at most as in the plan, already decides it
+		// (concept 09, "Ist er mit Bestehendem wegsteckbar?").
+		return (DataCenter.BMRTankbusterHitsPlayer ?? true) && !TankbusterForecast.PlayerInvulnerableThrough(BMRTankbusterIn + DataCenter.DefaultGCDTotal);
 	}
 
-	/// <summary>
-	/// The triage when the warrior and a member both need it (concept 09): the member must be about to
-	/// die, and then a healer wins, another tank wins unless the warrior is about to die too, and a
-	/// damage dealer - the one most easily given up - does not.
-	/// </summary>
-	private static bool WinsTriageOverWarrior(IBattleChara member, bool warriorAboutToDie)
+	// Holmgang keeps the health above zero, so at its floor a mitigation spares nothing: it waits until Holmgang ends
+	// within a GCD, and its duration covers the time after, when he stands near 1 HP (concept 09, A1374). The line is the
+	// one Holmgang itself goes at.
+	private static bool HoldMitigationUnderHolmgang()
 	{
-		if (!member.IsInCriticalClass())
-		{
-			return false;
-		}
-
-		if (member.IsJobCategory(JobRole.Healer))
-		{
-			return true;
-		}
-
-		// Against a measured need the plan's triage decides: another tank wins only while the warrior's
-		// invulnerability can take over (concept 09, D3).
-		if (TankbusterPlanActive)
-		{
-			return HelpWinsTriage(member);
-		}
-
-		return member.IsJobCategory(JobRole.Tank) && !warriorAboutToDie;
+		return StatusHelper.PlayerHasStatus(true, StatusID.Holmgang_409)
+			&& Player?.GetHealthRatio() <= Service.Config.HealthForDyingTanks
+			&& !StatusHelper.PlayerWillStatusEnd(DataCenter.DefaultGCDTotal, true, StatusID.Holmgang_409);
 	}
 
 	// Nascent Flash on another member a tankbuster is aimed at: while he needs Bloodwhetting himself, only on a
 	// member who wins the triage, as for the heal path.
 	private bool NascentFlashForTankbuster(out IAction? act)
 	{
-		var held = false;
-		var warriorAboutToDie = false;
-		if (HoldNascentFlashForOwnNeed)
-		{
-			held = NeedsBloodwhettingHimself(out warriorAboutToDie);
-		}
-
-		return HelpTankbusterTarget(NascentFlashPvE, out act,
-			alsoTakes: t => !held || WinsTriageOverWarrior(t, warriorAboutToDie));
+		var held = HoldNascentFlashForOwnNeed && NeedsBloodwhettingHimself();
+		return HelpTankbusterTarget(NascentFlashPvE, out act, alsoTakes: t => !held || HelpWinsTriage(t));
 	}
 
 	protected override bool HasOwnArmsLengthPullRule => true;

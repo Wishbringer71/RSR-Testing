@@ -10,7 +10,7 @@ using RotationSolver.UI.SearchableConfigs;
 
 namespace RotationSolver.UI.Windows;
 
-internal sealed class FirstStartTutorialWindow : M3Window
+internal sealed partial class FirstStartTutorialWindow : M3Window
 {
 	private const ImGuiWindowFlags BaseFlags = ImGuiWindowFlags.NoTitleBar
 		| ImGuiWindowFlags.NoCollapse
@@ -49,34 +49,36 @@ internal sealed class FirstStartTutorialWindow : M3Window
 
 	private readonly record struct CommandHelp(string Command, string Description);
 
-	private static readonly StarterMacro[] StarterMacros =
-	[
-		new("Auto, full AoE",
-			"Turns on Auto with every AoE allowed. The everyday setup for dungeons and trash packs.",
+	private static StarterMacro[] StarterMacros => _starterMacrosPerLanguage.Value;
+
+	private static readonly PerLanguage<StarterMacro[]> _starterMacrosPerLanguage = new(static () => [
+		new(Loc.Text("Auto, full AoE"),
+			Loc.Text("Turns on Auto with every AoE allowed. The everyday setup for dungeons and trash packs."),
 			FontAwesomeIcon.Play,
 			"/rotation Settings AoEType Full\r\n/rotation Auto"),
-		new("Manual, cleave only",
-			"Attacks only what you target, and keeps AoE to cleaves. For bosses with adds you do not want to pull.",
+		new(Loc.Text("Manual, cleave only"),
+			Loc.Text("Attacks only what you target, and keeps AoE to cleaves. For bosses with adds you do not want to pull."),
 			FontAwesomeIcon.HandPointer,
 			"/rotation Settings AoEType Cleave\r\n/rotation Manual"),
-		new("Stop",
-			"Turns RSR off. Keep this one within easy reach.",
+		new(Loc.Text("Stop"),
+			Loc.Text("Turns RSR off. Keep this one within easy reach."),
 			FontAwesomeIcon.Stop,
 			"/rotation Off"),
-	];
+	]);
 
-	private static readonly CommandHelp[] Commands =
-	[
-		new("/rotation", "Open the settings window. /rsr works anywhere /rotation does."),
-		new("/rotation Auto", "Turn on Auto. Run it again to step to the next hostile targeting rule."),
-		new("/rotation Manual", "Turn on Manual: RSR attacks whatever you target."),
-		new("/rotation TargetOnly", "RSR picks targets and leaves every button press to you."),
-		new("/rotation Off", "Turn RSR off."),
-		new("/rotation Control", "Show the Auto / Manual / Off state window."),
-		new("/rotation Changelog", "Open the update notes."),
-	];
+	private static CommandHelp[] Commands => _commandsPerLanguage.Value;
 
-	private readonly Step[] _steps;
+	private static readonly PerLanguage<CommandHelp[]> _commandsPerLanguage = new(static () => [
+		new("/rotation", Loc.Text("Open the settings window. /rsr works anywhere /rotation does.")),
+		new("/rotation Auto", Loc.Text("Turn on Auto. Run it again to step to the next hostile targeting rule.")),
+		new("/rotation Manual", Loc.Text("Turn on Manual: RSR attacks whatever you target.")),
+		new("/rotation TargetOnly", Loc.Text("RSR picks targets and leaves every button press to you.")),
+		new("/rotation Off", Loc.Text("Turn RSR off.")),
+		new("/rotation Control", Loc.Text("Show the Auto / Manual / Off state window.")),
+		new("/rotation Changelog", Loc.Text("Open the update notes.")),
+	]);
+
+	private Step[] _steps => _stepsPerLanguage.Value;
 	private readonly bool[] _seen;
 
 	private readonly M3HeroHeader _hero = new()
@@ -108,70 +110,70 @@ internal sealed class FirstStartTutorialWindow : M3Window
 		};
 		RespectCloseHotkey = true;
 
-		_steps =
+		_stepsPerLanguage = new(() =>
 		[
-			new("Welcome", FontAwesomeIcon.Rocket, Chapter.GettingStarted,
-				"Rotation Solver Reborn (RSR) reads the fight every frame, works out the best next action for your job, and either displays it or performs it. This tour covers the essentials in about five minutes. (Reading comprehension required)",
+			new(Loc.Text("Welcome"), FontAwesomeIcon.Rocket, Chapter.GettingStarted,
+				Loc.Text("Rotation Solver Reborn (RSR) reads the fight every frame, works out the best next action for your job, and either displays it or performs it. This tour covers the essentials in about five minutes. (Reading comprehension required)"),
 				DrawWelcome),
 
-			new("UI Customization", FontAwesomeIcon.Palette, Chapter.GettingStarted,
-				"Every RSR window takes its colors from a single accent color. Pick one you like and set the text and element sizes; this tour updates as you go.",
+			new(Loc.Text("UI Customization"), FontAwesomeIcon.Palette, Chapter.GettingStarted,
+				Loc.Text("Every RSR window takes its colors from a single accent color. Pick one you like and set the text and element sizes; this tour updates as you go."),
 				DrawAppearance,
-				[new("Open the Appearance page", MainWindowTab.Appearance)]),
+				[new(Loc.Text("Open the Appearance page"), MainWindowTab.Appearance)]),
 
-			new("Turning RSR on", FontAwesomeIcon.PowerOff, Chapter.GettingStarted,
-				"RSR is always in one of a few modes. It does nothing until autorotation is activated, and it can switch itself off again after combat.",
+			new(Loc.Text("Turning RSR on"), FontAwesomeIcon.PowerOff, Chapter.GettingStarted,
+				Loc.Text("RSR is always in one of a few modes. It does nothing until autorotation is activated, and it can switch itself off again after combat."),
 				DrawModes),
 
-			new("Settings Window", FontAwesomeIcon.Cog, Chapter.GettingStarted,
-				"Type /rotation (or /rsr) in chat to open the settings. Here is how the window is laid out.",
+			new(Loc.Text("Settings Window"), FontAwesomeIcon.Cog, Chapter.GettingStarted,
+				Loc.Text("Type /rotation (or /rsr) in chat to open the settings. Here is how the window is laid out."),
 				DrawSettingsTour,
-				[new("Open the settings", MainWindowTab.Main)]),
+				[new(Loc.Text("Open the settings"), MainWindowTab.Main)]),
 
-			new("Job Rotation", FontAwesomeIcon.UserShield, Chapter.Configure,
-				"Each combat job has one or more rotations to choose from. Rotations called 'Reborn' or 'Evolved' (starting with Evercold) are the default rotations. Other rotations are designed by not-me and are not tested, so your mileage may vary.",
+			new(Loc.Text("Job Rotation"), FontAwesomeIcon.UserShield, Chapter.Configure,
+				Loc.Text("Each combat job has one or more rotations to choose from. Rotations called 'Reborn' or 'Evolved' (starting with Evercold) are the default rotations. Other rotations are designed by not-me and are not tested, so your mileage may vary."),
 				DrawRotationStep,
-				[new("Open the rotation page", MainWindowTab.Rotation)]),
+				[new(Loc.Text("Open the rotation page"), MainWindowTab.Rotation)]),
 
-			new("Actions", FontAwesomeIcon.Bolt, Chapter.Configure,
-				"Every action your rotation can use, grouped by type. Switch any of them off, or change when they are allowed to fire.",
+			new(Loc.Text("Actions"), FontAwesomeIcon.Bolt, Chapter.Configure,
+				Loc.Text("Every action your rotation can use, grouped by type. Switch any of them off, or change when they are allowed to fire."),
 				DrawActionsStep,
-				[new("Open the Actions page", MainWindowTab.Actions)]),
+				[new(Loc.Text("Open the Actions page"), MainWindowTab.Actions)]),
 
-			new("Auto", FontAwesomeIcon.Robot, Chapter.Configure,
-				"Settings shared by every job, such as how freely to use AoE, when RSR switches itself on and off, and the healing thresholds.",
+			new(Loc.Text("Auto"), FontAwesomeIcon.Robot, Chapter.Configure,
+				Loc.Text("Settings shared by every job, such as how freely to use AoE, when RSR switches itself on and off, and the healing thresholds."),
 				DrawAutoStep,
-				[new("Open the Auto page", MainWindowTab.Auto)]),
+				[new(Loc.Text("Open the Auto page"), MainWindowTab.Auto)]),
 
-			new("Targeting", FontAwesomeIcon.Crosshairs, Chapter.Configure,
-				"Which enemies RSR will attack in Auto, and the order it picks them in.",
+			new(Loc.Text("Targeting"), FontAwesomeIcon.Crosshairs, Chapter.Configure,
+				Loc.Text("Which enemies RSR will attack in Auto, and the order it picks them in."),
 				DrawTargetStep,
-				[new("Open the Target page", MainWindowTab.Target)]),
+				[new(Loc.Text("Open the Target page"), MainWindowTab.Target)]),
 
-			new("Overlays", FontAwesomeIcon.Desktop, Chapter.Configure,
-				"Optional windows that show what RSR is doing, and teaching mode, which lights up the next action on your hotbars.",
+			new(Loc.Text("Overlays"), FontAwesomeIcon.Desktop, Chapter.Configure,
+				Loc.Text("Optional windows that show what RSR is doing, and teaching mode, which lights up the next action on your hotbars."),
 				DrawOverlaysStep,
-				[new("Open the Windows page", MainWindowTab.Windows), new("Open the Appearance page", MainWindowTab.Appearance)]),
+				[new(Loc.Text("Open the Windows page"), MainWindowTab.Windows), new(Loc.Text("Open the Appearance page"), MainWindowTab.Appearance)]),
 
-			new("Lists and duties", FontAwesomeIcon.ListUl, Chapter.Configure,
-				"Lists that tell every job how to react to certain statuses and actions, plus switches for specific kinds of content.",
+			new(Loc.Text("Lists and duties"), FontAwesomeIcon.ListUl, Chapter.Configure,
+				Loc.Text("Lists that tell every job how to react to certain statuses and actions, plus switches for specific kinds of content."),
 				DrawListsStep,
-				[new("Open the List page", MainWindowTab.List), new("Open the Duty page", MainWindowTab.Duty)]),
+				[new(Loc.Text("Open the List page"), MainWindowTab.List), new(Loc.Text("Open the Duty page"), MainWindowTab.Duty)]),
 
-			new("Fine-tuning", FontAwesomeIcon.Stopwatch, Chapter.Configure,
-				"Timing, events and backups. The defaults suit most players, so come back here once you are comfortable.",
+			new(Loc.Text("Fine-tuning"), FontAwesomeIcon.Stopwatch, Chapter.Configure,
+				Loc.Text("Timing, events and backups. The defaults suit most players, so come back here once you are comfortable."),
 				DrawAdvancedStep,
-				[new("Open the Basic page", MainWindowTab.Basic), new("Open the Extra page", MainWindowTab.Extra)]),
+				[new(Loc.Text("Open the Basic page"), MainWindowTab.Basic), new(Loc.Text("Open the Extra page"), MainWindowTab.Extra)]),
 
-			new("Macros", FontAwesomeIcon.Terminal, Chapter.WrapUp,
-				"RSR's modes and settings all have chat commands, so you can put them on your hotbar as macros. Here are three to start with.",
+			new(Loc.Text("Macros"), FontAwesomeIcon.Terminal, Chapter.WrapUp,
+				Loc.Text("RSR's modes and settings all have chat commands, so you can put them on your hotbar as macros. Here are three to start with."),
 				DrawMacrosStep,
-				[new("Open the full command list", MainWindowTab.Main, MainWindow.OpenMacroList)]),
+				[new(Loc.Text("Open the full command list"), MainWindowTab.Main, MainWindow.OpenMacroList)]),
 
-			new("You're all set", FontAwesomeIcon.FlagCheckered, Chapter.WrapUp,
-				"That's the essentials. RSR stays off until you turn it on, so nothing will happen until you are ready.",
+			new(Loc.Text("You're all set"), FontAwesomeIcon.FlagCheckered, Chapter.WrapUp,
+				Loc.Text("That's the essentials. RSR stays off until you turn it on, so nothing will happen until you are ready."),
 				DrawFinishStep),
-		];
+		]);
 
 		_seen = new bool[_steps.Length];
 	}
@@ -267,9 +269,9 @@ internal sealed class FirstStartTutorialWindow : M3Window
 	{
 		return chapter switch
 		{
-			Chapter.GettingStarted => "Getting started",
-			Chapter.Configure => "Configure",
-			_ => "Wrap up",
+			Chapter.GettingStarted => Loc.Text("Getting started"),
+			Chapter.Configure => Loc.Text("Configure"),
+			_ => Loc.Text("Wrap up"),
 		};
 	}
 
@@ -287,8 +289,8 @@ internal sealed class FirstStartTutorialWindow : M3Window
 
 	private static void DrawIdentity()
 	{
-		const string title = "Welcome to Rotation Solver Reborn";
-		const string subtitle = "First start tutorial";
+		var title = Loc.Text("Welcome to Rotation Solver Reborn");
+		var subtitle = Loc.Text("First start tutorial");
 
 		var s = M3.Scheme;
 		var scale = M3.Scale;
@@ -333,7 +335,7 @@ internal sealed class FirstStartTutorialWindow : M3Window
 	{
 		var inset = 14f * M3.Scale;
 		_ = M3Widgets.WindowActions("##tutorial_actions", new Vector2(right - inset, top + inset), [], out var closed,
-			closeTooltip: "Close the tutorial");
+			closeTooltip: Loc.Text("Close the tutorial"));
 		if (closed)
 		{
 			IsOpen = false;
@@ -569,7 +571,7 @@ internal sealed class FirstStartTutorialWindow : M3Window
 				}
 
 				if (M3Widgets.Button($"##tutorial_open_page_{i}", page.Label, M3ButtonStyle.Tonal, FontAwesomeIcon.ExternalLinkAlt,
-					tooltip: "Opens the settings window on this page. The tutorial stays open."))
+					tooltip: Loc.Text("Opens the settings window on this page. The tutorial stays open.")))
 				{
 					RotationSolverPlugin.ShowConfigWindow(page.Tab);
 					page.Then?.Invoke();
@@ -582,8 +584,8 @@ internal sealed class FirstStartTutorialWindow : M3Window
 
 	private void DrawFooter()
 	{
-		const string skipLabel = "Skip tutorial";
-		const string backLabel = "Back";
+		var skipLabel = Loc.Text("Skip tutorial");
+		var backLabel = Loc.Text("Previous");
 
 		var s = M3.Scheme;
 		var scale = M3.Scale;
@@ -596,11 +598,11 @@ internal sealed class FirstStartTutorialWindow : M3Window
 
 		ImGui.GetWindowDrawList().AddLine(origin, new Vector2(right, origin.Y), M3.U32(s.OutlineVariant, 0.5f), 1f * scale);
 
-		var nextWidth = MathF.Max(M3Widgets.ButtonWidth(FontAwesomeIcon.ArrowRight, "Next"), M3Widgets.ButtonWidth(FontAwesomeIcon.Check, "Finish"));
+		var nextWidth = MathF.Max(M3Widgets.ButtonWidth(FontAwesomeIcon.ArrowRight, Loc.Text("Next")), M3Widgets.ButtonWidth(FontAwesomeIcon.Check, Loc.Text("Finish")));
 		var backWidth = M3Widgets.ButtonWidth(FontAwesomeIcon.ArrowLeft, backLabel);
 
 		ImGui.SetCursorScreenPos(new Vector2(right - nextWidth, y));
-		if (M3Widgets.Button("##tutorial_next", last ? "Finish" : "Next", M3ButtonStyle.Filled,
+		if (M3Widgets.Button("##tutorial_next", last ? Loc.Text("Finish") : Loc.Text("Next"), M3ButtonStyle.Filled,
 			last ? FontAwesomeIcon.Check : FontAwesomeIcon.ArrowRight, nextWidth))
 		{
 			if (last)
@@ -624,7 +626,7 @@ internal sealed class FirstStartTutorialWindow : M3Window
 		{
 			ImGui.SetCursorScreenPos(new Vector2(origin.X, y));
 			if (M3Widgets.Button("##tutorial_skip", skipLabel, M3ButtonStyle.Text,
-				tooltip: "Close the tutorial. Reopen it any time from the About page."))
+				tooltip: Loc.Text("Close the tutorial. Reopen it any time from the About page.")))
 			{
 				IsOpen = false;
 			}
@@ -647,7 +649,7 @@ internal sealed class FirstStartTutorialWindow : M3Window
 	{
 		var s = M3.Scheme;
 		var scale = M3.Scale;
-		var label = $"Step {_stepIndex + 1} of {_steps.Length}";
+		var label = Loc.Text("Step {0} of {1}", _stepIndex + 1, _steps.Length);
 		var width = MathF.Min(right - left, 320f * scale);
 		left += ((right - left) - width) * 0.5f;
 
@@ -672,15 +674,15 @@ internal sealed class FirstStartTutorialWindow : M3Window
 	{
 		var s = M3.Scheme;
 
-		M3Widgets.SectionLabel("How it works");
+		M3Widgets.SectionLabel(Loc.Text("How it works"));
 		DrawTiles(
 		[
-			new(FontAwesomeIcon.Eye, "Reads the fight",
-				"Your gauge, buffs, cooldowns and party HP, plus every enemy nearby, checked many times a second.", s.Primary),
-			new(FontAwesomeIcon.Lightbulb, "Picks the next action",
-				"Your job's rotation decides what comes next: GCDs and weaves, heals, mitigation, interrupts and more.", s.Tertiary),
-			new(FontAwesomeIcon.MousePointer, "Uses it for you",
-				"Switched on, RSR presses the action itself. Teaching mode lights it up on your hotbar too, so you can follow along.", s.Secondary),
+			new(FontAwesomeIcon.Eye, Loc.Text("Reads the fight"),
+				Loc.Text("Your gauge, buffs, cooldowns and party HP, plus every enemy nearby, checked many times a second."), s.Primary),
+			new(FontAwesomeIcon.Lightbulb, Loc.Text("Picks the next action"),
+				Loc.Text("Your job's rotation decides what comes next: GCDs and weaves, heals, mitigation, interrupts and more."), s.Tertiary),
+			new(FontAwesomeIcon.MousePointer, Loc.Text("Uses it for you"),
+				Loc.Text("Switched on, RSR presses the action itself. Teaching mode lights it up on your hotbar too, so you can follow along."), s.Secondary),
 		]);
 
 		Gap(12f);
@@ -688,37 +690,37 @@ internal sealed class FirstStartTutorialWindow : M3Window
 			M3Severity.Warning, FontAwesomeIcon.ExclamationTriangle);
 		Gap(12f);
 
-		DrawInfoCard("tutorial_welcome_tour", "In this tour", FontAwesomeIcon.Map,
-			"Turning RSR on and off, and how Auto, Manual and Target Only differ.",
-			"Finding your way around the settings window.",
-			"Checking your rotation, and the handful of settings worth a look on day one.",
-			"Overlays, teaching mode, and macros for your hotbar.");
+		DrawInfoCard("tutorial_welcome_tour", Loc.Text("In this tour"), FontAwesomeIcon.Map,
+			Loc.Text("Turning RSR on and off, and how Auto, Manual and Target Only differ."),
+			Loc.Text("Finding your way around the settings window."),
+			Loc.Text("Checking your rotation, and the handful of settings worth a look on day one."),
+			Loc.Text("Overlays, teaching mode, and macros for your hotbar."));
 
-		DrawNote("Settings shown in this tour can be changed right here, and apply straight away. Jump between steps with the list on the left, and close the tour whenever you like; the About page can reopen it.");
+		DrawNote(Loc.Text("Settings shown in this tour can be changed right here, and apply straight away. Jump between steps with the list on the left, and close the tour whenever you like; the About page can reopen it."));
 	}
 
 	private static void DrawAppearance()
 	{
-		using (M3Card.Begin("tutorial_accent", "Accent color", FontAwesomeIcon.Palette,
-			subtitle: "Every other color in the interface comes from this one: surfaces, buttons, highlights and the overlays."))
+		using (M3Card.Begin("tutorial_accent", Loc.Text("Accent color"), FontAwesomeIcon.Palette,
+			subtitle: Loc.Text("Every other color in the interface comes from this one: surfaces, buttons, highlights and the overlays.")))
 		{
 			DrawAccentPicker();
 		}
 
-		using (M3Card.Begin("tutorial_text", "Text and density", FontAwesomeIcon.Font))
+		using (M3Card.Begin("tutorial_text", Loc.Text("Text and density"), FontAwesomeIcon.Font))
 		{
 			DrawTextScaleRow();
 			DrawElementScaleRow();
-			DrawSwitch("tutorial_inline_descriptions", "Inline descriptions",
-				"Show each setting's description under its name. Turn it off to show descriptions on hover instead.",
+			DrawSwitch("tutorial_inline_descriptions", Loc.Text("Inline descriptions"),
+				Loc.Text("Show each setting's description under its name. Turn it off to show descriptions on hover instead."),
 				Service.Config.UiInlineDescriptions);
-			DrawSwitch("tutorial_hints", "Show tips in the settings window",
-				"A banner above each settings page that cycles through usage tips.",
+			DrawSwitch("tutorial_hints", Loc.Text("Show tips in the settings window"),
+				Loc.Text("A banner above each settings page that cycles through usage tips."),
 				Service.Config.ShowHints);
 		}
 
-		if (M3Widgets.Button("##tutorial_appearance_reset", "Reset to defaults", M3ButtonStyle.Text, FontAwesomeIcon.UndoAlt,
-			tooltip: "Puts the accent color, text size and control size back to how they started."))
+		if (M3Widgets.Button("##tutorial_appearance_reset", Loc.Text("Reset to defaults"), M3ButtonStyle.Text, FontAwesomeIcon.UndoAlt,
+			tooltip: Loc.Text("Puts the accent color, text size and control size back to how they started.")))
 		{
 			Service.Config.UiAccentColor = M3.DefaultSeed;
 			Service.Config.UiTextScale = 1f;
@@ -726,7 +728,7 @@ internal sealed class FirstStartTutorialWindow : M3Window
 		}
 
 		Gap(8f);
-		DrawNote("All of these are on the Appearance page too: the color, sizes and descriptions under Customize UI, and the tips under Information.");
+		DrawNote(Loc.Text("All of these are on the Appearance page too: the color, sizes and descriptions under Customize UI, and the tips under Information."));
 	}
 
 	private static void DrawModes()
@@ -734,38 +736,38 @@ internal sealed class FirstStartTutorialWindow : M3Window
 		var s = M3.Scheme;
 
 		var (state, accent) = CurrentState();
-		_ = M3Widgets.Pill("##tutorial_state", $"Right now: {state}", accent, tooltip: "Updates as the state changes.");
+		_ = M3Widgets.Pill("##tutorial_state", Loc.Text("Right now: {0}", state), accent, tooltip: Loc.Text("Updates as the state changes."));
 		Gap(12f);
 
 		DrawTiles(
 		[
-			new(FontAwesomeIcon.Robot, "Auto",
-				"RSR runs the rotation and picks targets for you, based on the action it will use next. Run /rotation Auto again to step to the next targeting rule.", s.Primary),
-			new(FontAwesomeIcon.HandPointer, "Manual",
-				"RSR runs the rotation but doesn't change your target, and only attacks the enemy you have selected. It still heals the party in Manual, because it uses soft targeting for heals.", s.Tertiary),
-			new(FontAwesomeIcon.Crosshairs, "Target Only",
-				"RSR chooses targets as in Auto but never uses an action. You press every button yourself.", s.Secondary),
-			new(FontAwesomeIcon.PowerOff, "Off",
-				"Nothing is targeted or used. Turn RSR off whenever you are not using it.", s.OnSurfaceVariant),
+			new(FontAwesomeIcon.Robot, Loc.Text("Auto"),
+				Loc.Text("RSR runs the rotation and picks targets for you, based on the action it will use next. Run /rotation Auto again to step to the next targeting rule."), s.Primary),
+			new(FontAwesomeIcon.HandPointer, Loc.Text("Manual"),
+				Loc.Text("RSR runs the rotation but doesn't change your target, and only attacks the enemy you have selected. It still heals the party in Manual, because it uses soft targeting for heals."), s.Tertiary),
+			new(FontAwesomeIcon.Crosshairs, Loc.Text("Target Only"),
+				Loc.Text("RSR chooses targets as in Auto but never uses an action. You press every button yourself."), s.Secondary),
+			new(FontAwesomeIcon.PowerOff, Loc.Text("Off"),
+				Loc.Text("Nothing is targeted or used. Turn RSR off whenever you are not using it."), s.OnSurfaceVariant),
 		], 170f);
 
 		Gap(12f);
-		using (M3Card.Begin("tutorial_modes_switching", "Ways to switch RSR's state", FontAwesomeIcon.ToggleOn))
+		using (M3Card.Begin("tutorial_modes_switching", Loc.Text("Ways to switch RSR's state"), FontAwesomeIcon.ToggleOn))
 		{
 			DrawBullets(
-				"From chat or a macro: /rotation Auto, /rotation Manual, /rotation TargetOnly and /rotation Off. /rsr works anywhere /rotation does.",
-				"The state window: /rotation Control opens a small Auto / Manual / Off switch you can leave on screen.",
-				"The server info bar: the RSR entry at the top of the screen shows the current state, and clicking it cycles through states.",
-				"The Control window (Windows page) puts the state, the rotation's status and the special commands on screen during combat.");
+				Loc.Text("From chat or a macro: /rotation Auto, /rotation Manual, /rotation TargetOnly and /rotation Off. /rsr works anywhere /rotation does."),
+				Loc.Text("The state window: /rotation Control opens a small Auto / Manual / Off switch you can leave on screen."),
+				Loc.Text("The server info bar: the RSR entry at the top of the screen shows the current state, and clicking it cycles through states."),
+				Loc.Text("The Control window (Windows page) puts the state, the rotation's status and the special commands on screen during combat."));
 
 			Gap(4f);
-			if (M3Widgets.Button("##tutorial_open_state_window", "Open the state window", M3ButtonStyle.Tonal, FontAwesomeIcon.ToggleOn))
+			if (M3Widgets.Button("##tutorial_open_state_window", Loc.Text("Open the state window"), M3ButtonStyle.Tonal, FontAwesomeIcon.ToggleOn))
 			{
 				RotationSolverPlugin.OpenStateControlWindow();
 			}
 		}
 
-		DrawNote("RSR can switch itself on when a countdown starts, and off again after combat, when you die or when a duty ends. That is set up in the Auto step.");
+		DrawNote(Loc.Text("RSR can switch itself on when a countdown starts, and off again after combat, when you die or when a duty ends. That is set up in the Auto step."));
 	}
 
 	private static void DrawSettingsTour()
@@ -774,29 +776,29 @@ internal sealed class FirstStartTutorialWindow : M3Window
 
 		DrawTiles(
 		[
-			new(FontAwesomeIcon.Bars, "Page list",
-				"Every settings page is listed down the left in a scrollable list.", s.Primary),
-			new(FontAwesomeIcon.Search, "Search",
-				"The search field above the page list finds any setting by name, and each result links to the page it lives on.", s.Primary),
-			new(FontAwesomeIcon.Sync, "Rotation card",
-				"Your current job (as a deep dungeon pixelart icon) and the loaded rotation. Click it to configure the rotation; right-click it to switch to another.", s.Tertiary),
-			new(FontAwesomeIcon.Lightbulb, "Tips and warnings",
-				"Banners across the top of each page flag problems, such as a conflicting plugin, and cycle through tips.", s.Tertiary),
-			new(FontAwesomeIcon.Terminal, "Right-click for macros",
-				"Right-click any setting, toggle or action to see the chat command that changes it, ready to copy.", s.Secondary),
-			new(FontAwesomeIcon.Cube, "Copy diagnostics",
-				"The chip at the bottom of the page list copies a report for support. It pulses red while a plugin known to crash RSR is enabled.", s.Secondary),
+			new(FontAwesomeIcon.Bars, Loc.Text("Page list"),
+				Loc.Text("Every settings page is listed down the left in a scrollable list."), s.Primary),
+			new(FontAwesomeIcon.Search, Loc.Text("Search"),
+				Loc.Text("The search field above the page list finds any setting by name, and each result links to the page it lives on."), s.Primary),
+			new(FontAwesomeIcon.Sync, Loc.Text("Rotation card"),
+				Loc.Text("Your current job (as a deep dungeon pixelart icon) and the loaded rotation. Click it to configure the rotation; right-click it to switch to another."), s.Tertiary),
+			new(FontAwesomeIcon.Lightbulb, Loc.Text("Tips and warnings"),
+				Loc.Text("Banners across the top of each page flag problems, such as a conflicting plugin, and cycle through tips."), s.Tertiary),
+			new(FontAwesomeIcon.Terminal, Loc.Text("Right-click for macros"),
+				Loc.Text("Right-click any setting, toggle or action to see the chat command that changes it, ready to copy."), s.Secondary),
+			new(FontAwesomeIcon.Cube, Loc.Text("Copy diagnostics"),
+				Loc.Text("The chip at the bottom of the page list copies a report for support. It pulses red while a plugin known to crash RSR is enabled."), s.Secondary),
 		]);
 
 		Gap(12f);
-		DrawInfoCard("tutorial_setting_shortcuts", "Shortcuts on any setting", FontAwesomeIcon.MousePointer,
-			"Right-click a setting for its chat command, which you can run on the spot or copy into a macro. For example, right-clicking \"Turn off after combat ends\" on the Auto page gives /rotation Settings AutoOffAfterCombat True.",
-			"Ctrl+click a slider to type an exact value instead of dragging, then press Enter. For example, Ctrl+click the slider under that same setting and type 45 to have RSR switch off 45 seconds after combat ends.");
+		DrawInfoCard("tutorial_setting_shortcuts", Loc.Text("Shortcuts on any setting"), FontAwesomeIcon.MousePointer,
+			Loc.Text("Right-click a setting for its chat command, which you can run on the spot or copy into a macro. For example, right-clicking \"Turn off after combat ends\" on the Auto page gives /rotation Settings AutoOffAfterCombat True."),
+			Loc.Text("Ctrl+click a slider to type an exact value instead of dragging, then press Enter. For example, Ctrl+click the slider under that same setting and type 45 to have RSR switch off 45 seconds after combat ends."));
 
 		DrawPracticeSettings();
 
 		_ = M3Widgets.Banner("##tutorial_reset_warning",
-			"The skull button at the top right of the settings window resets every RSR setting. It asks first, but there is no undo, so back up from the Extra page before trying it.",
+			Loc.Text("The skull button at the top right of the settings window resets every RSR setting. It asks first, but there is no undo, so back up from the Extra page before trying it."),
 			M3Severity.Error, FontAwesomeIcon.Skull);
 	}
 
@@ -804,11 +806,11 @@ internal sealed class FirstStartTutorialWindow : M3Window
 	{
 		DrawCurrentRotation();
 
-		DrawInfoCard("tutorial_rotation_tuning", "Where to tune it", FontAwesomeIcon.SlidersH,
-			"The rotation page, opened from the rotation card or the entry named after your job, has the rotation's description, its status and its own options, which vary from rotation to rotation.",
-			"On Dancer, Sage and Astrologian the same page holds the dance partner, Kardia and card priority lists.",
-			"Your choice of rotation is remembered for each job, separately for PvE and PvP.",
-			"If one job feels off, look at its rotation options before changing anything that applies to every job.");
+		DrawInfoCard("tutorial_rotation_tuning", Loc.Text("Where to tune it"), FontAwesomeIcon.SlidersH,
+			Loc.Text("The rotation page, opened from the rotation card or the entry named after your job, has the rotation's description, its status and its own options, which vary from rotation to rotation."),
+			Loc.Text("On Dancer, Sage and Astrologian the same page holds the dance partner, Kardia and card priority lists."),
+			Loc.Text("Your choice of rotation is remembered for each job, separately for PvE and PvP."),
+			Loc.Text("If one job feels off, look at its rotation options before changing anything that applies to every job."));
 	}
 
 	private static void DrawCurrentRotation()
@@ -826,7 +828,7 @@ internal sealed class FirstStartTutorialWindow : M3Window
 				or Job.MIN or Job.FSH or Job.BTN;
 
 			_ = nonCombat
-				? M3Widgets.Banner("##tutorial_no_rotation", "You are on a crafting or gathering job. Rotation Solver only drives combat jobs, so switch to one to see its rotation here.",
+				? M3Widgets.Banner("##tutorial_no_rotation", Loc.Text("You are on a crafting or gathering job. Rotation Solver only drives combat jobs, so switch to one to see its rotation here."),
 					M3Severity.Info, FontAwesomeIcon.Hammer)
 				: M3Widgets.Banner("##tutorial_no_rotation", UiString.ConfigWindow_NoRotation.GetDescription(),
 					M3Severity.Error, FontAwesomeIcon.ExclamationTriangle);
@@ -845,7 +847,7 @@ internal sealed class FirstStartTutorialWindow : M3Window
 
 		using var card = M3Card.Begin("tutorial_rotation_current", null, accent: accent, style: M3CardStyle.Elevated);
 
-		const string switchLabel = "Switch rotation";
+		var switchLabel = Loc.Text("Switch rotation");
 		var width = MathF.Max(64f * scale, ImGui.GetContentRegionAvail().X - M3Card.RightInset);
 		var origin = ImGui.GetCursorScreenPos();
 		var iconSize = 48f * scale;
@@ -882,7 +884,7 @@ internal sealed class FirstStartTutorialWindow : M3Window
 
 		ImGui.SetCursorScreenPos(new Vector2(origin.X + width - buttonWidth, origin.Y + ((height - M3Widgets.ButtonHeight) * 0.5f)));
 		if (M3Widgets.Button("##tutorial_switch_rotation", switchLabel, M3ButtonStyle.Tonal, FontAwesomeIcon.Sync,
-			tooltip: "Pick another rotation for this job."))
+			tooltip: Loc.Text("Pick another rotation for this job.")))
 		{
 			ImGui.OpenPopup(pickerId);
 		}
@@ -906,59 +908,59 @@ internal sealed class FirstStartTutorialWindow : M3Window
 
 		DrawTiles(
 		[
-			new(FontAwesomeIcon.MousePointer, "Pick an action",
-				"Click any icon to open its settings alongside. The small tick or cross on each icon shows whether it is enabled.", s.Primary),
-			new(FontAwesomeIcon.PowerOff, "Enable or disable",
-				"RSR never uses a disabled action. You can still press it yourself.", s.Tertiary),
-			new(FontAwesomeIcon.SlidersH, "Tune when it fires",
-				"Depending on the action: a time-to-kill threshold, an HP threshold for heals, how many targets an AoE needs, and whether it shows in the cooldown window.", s.Secondary),
+			new(FontAwesomeIcon.MousePointer, Loc.Text("Pick an action"),
+				Loc.Text("Click any icon to open its settings alongside. The small tick or cross on each icon shows whether it is enabled."), s.Primary),
+			new(FontAwesomeIcon.PowerOff, Loc.Text("Enable or disable"),
+				Loc.Text("RSR never uses a disabled action. You can still press it yourself."), s.Tertiary),
+			new(FontAwesomeIcon.SlidersH, Loc.Text("Tune when it fires"),
+				Loc.Text("Depending on the action: a time-to-kill threshold, an HP threshold for heals, and how many targets an AoE needs."), s.Secondary),
 		]);
 
 		Gap(12f);
-		DrawInfoCard("tutorial_actions_more", "Also worth knowing", FontAwesomeIcon.InfoCircle,
-			"Intercept, on by default in PvE: press an action yourself and RSR queues it, then uses it at the next opportunity instead of fighting you for the GCD. It is set up on the Auto page, under Action Interception.",
-			"Right-click an action for the command that enables or disables it, so a macro can toggle it.",
-			"The list follows your current job and rotation.");
+		DrawInfoCard("tutorial_actions_more", Loc.Text("Also worth knowing"), FontAwesomeIcon.InfoCircle,
+			Loc.Text("Intercept, on by default: press an action yourself and RSR queues it, then uses it at the next opportunity instead of fighting you for the GCD. It is set up on the Auto page, under Action Interception."),
+			Loc.Text("Right-click an action for the command that enables or disables it, so a macro can toggle it."),
+			Loc.Text("The list follows your current job and rotation."));
 	}
 
 	private static void DrawAutoStep()
 	{
 		DrawAoECard();
 
-		using (M3Card.Begin("tutorial_auto_switch", "Auto switch", FontAwesomeIcon.PowerOff,
-			subtitle: "When RSR switches itself on and off."))
+		using (M3Card.Begin("tutorial_auto_switch", Loc.Text("Auto switch"), FontAwesomeIcon.PowerOff,
+			subtitle: Loc.Text("When RSR switches itself on and off.")))
 		{
-			DrawSwitch("tutorial_start_on_countdown", "Turn on Auto when a countdown starts",
-				"Switches on as soon as a pull timer begins, so the rotation can time its pre-pull actions.",
+			DrawSwitch("tutorial_start_on_countdown", Loc.Text("Turn on Auto when a countdown starts"),
+				Loc.Text("Switches on as soon as a pull timer begins, so the rotation can time its pre-pull actions."),
 				Service.Config.StartOnCountdown);
-			DrawSwitch("tutorial_off_after_combat", "Turn off after combat",
-				$"Switches off once you have been out of combat for {Service.Config.AutoOffAfterCombatTime:0} seconds. The delay is on the Auto page.",
+			DrawSwitch("tutorial_off_after_combat", Loc.Text("Turn off after combat"),
+				Loc.Text("Switches off once you have been out of combat for {0:0} seconds. The delay is on the Auto page.", Service.Config.AutoOffAfterCombatTime),
 				Service.Config.AutoOffAfterCombat);
-			DrawSwitch("tutorial_off_when_dead", "Turn off when you die",
-				"Stops RSR when you are knocked out.",
+			DrawSwitch("tutorial_off_when_dead", Loc.Text("Turn off when you die"),
+				Loc.Text("Stops RSR when you are knocked out."),
 				Service.Config.AutoOffWhenDead);
-			DrawSwitch("tutorial_off_when_duty_completed", "Turn off when a duty is completed",
-				"Stops RSR as the duty's completion screen comes up.",
+			DrawSwitch("tutorial_off_when_duty_completed", Loc.Text("Turn off when a duty is completed"),
+				Loc.Text("Stops RSR as the duty's completion screen comes up."),
 				Service.Config.AutoOffWhenDutyCompleted);
 		}
 
-		DrawInfoCard("tutorial_auto_more", "Also on the Auto page", FontAwesomeIcon.InfoCircle,
-			"Action usage: allow or block abilities, interrupts, tinctures and True North, and set up intercept.",
-			"Healing: the HP thresholds for single-target and AoE heals, and whether tanks and DPS use their own heals.",
-			"Raising: who gets raised, and whether Swiftcast is spent on it.");
+		DrawInfoCard("tutorial_auto_more", Loc.Text("Also on the Auto page"), FontAwesomeIcon.InfoCircle,
+			Loc.Text("Action usage: allow or block abilities, interrupts, tinctures and True North, and set up intercept."),
+			Loc.Text("Healing: the HP thresholds for single-target and AoE heals, and whether tanks and DPS use their own heals."),
+			Loc.Text("Raising: who gets raised, and whether Swiftcast is spent on it."));
 	}
 
 	private static void DrawAoECard()
 	{
 		ReadOnlySpan<M3Segment> segments =
 		[
-			new("Off", FontAwesomeIcon.Crosshairs, "Single-target actions only."),
-			new("Cleave", FontAwesomeIcon.CodeBranch, "AoE only where one target is enough, such as cleaves."),
-			new("Full", FontAwesomeIcon.Bullseye, "Every AoE action."),
+			new(Loc.Text("Off"), FontAwesomeIcon.Crosshairs, Loc.Text("Single-target actions only.")),
+			new(Loc.Text("Cleave"), FontAwesomeIcon.CodeBranch, Loc.Text("AoE only where one target is enough, such as cleaves.")),
+			new(Loc.Text("Full"), FontAwesomeIcon.Bullseye, Loc.Text("Every AoE action.")),
 		];
 
-		using var card = M3Card.Begin("tutorial_auto_aoe", "AoE usage", FontAwesomeIcon.Bullseye,
-			subtitle: "How freely RSR uses area attacks. A macro can change it too, for example /rotation Settings AoEType Cleave.");
+		using var card = M3Card.Begin("tutorial_auto_aoe", Loc.Text("AoE usage"), FontAwesomeIcon.Bullseye,
+			subtitle: Loc.Text("How freely RSR uses area attacks. A macro can change it too, for example /rotation Settings AoEType Cleave."));
 
 		var current = Service.Config.AoEType switch
 		{
@@ -985,25 +987,25 @@ internal sealed class FirstStartTutorialWindow : M3Window
 		using var color = ImRaii.PushColor(ImGuiCol.Text, M3.TextColor(M3.Scheme.OnSurfaceVariant, 0.95f));
 		ImGui.TextWrapped(current switch
 		{
-			0 => "Off: single-target actions only. The safest choice near enemies you must not pull.",
-			1 => "Cleave: AoE actions are used only if hitting your one target is enough, such as cleaves. Actions that need a pack are skipped.",
-			_ => "Full: every AoE action, whenever enough enemies are in range. The usual choice for dungeons and trash packs.",
+			0 => Loc.Text("Off: single-target actions only. The safest choice near enemies you must not pull."),
+			1 => Loc.Text("Cleave: AoE actions are used only if hitting your one target is enough, such as cleaves. Actions that need a pack are skipped."),
+			_ => Loc.Text("Full: every AoE action, whenever enough enemies are in range. The usual choice for dungeons and trash packs."),
 		});
 	}
 
 	private static void DrawTargetStep()
 	{
-		using (M3Card.Begin("tutorial_targeting_rules", "Hostile targeting", FontAwesomeIcon.Crosshairs,
-			subtitle: "In Auto, RSR picks targets by the highlighted rule, and each /rotation Auto moves along the list. Click a rule to make it the active one."))
+		using (M3Card.Begin("tutorial_targeting_rules", Loc.Text("Hostile targeting"), FontAwesomeIcon.Crosshairs,
+			subtitle: Loc.Text("In Auto, RSR picks targets by the highlighted rule, and each /rotation Auto moves along the list. Click a rule to make it the active one.")))
 		{
 			DrawTargetingRules();
 		}
 
-		DrawInfoCard("tutorial_target_more", "Also on the Target page", FontAwesomeIcon.InfoCircle,
-			"How far RSR looks for enemies, and whether it engages ones that have not attacked you yet.",
-			"How it treats striking dummies, FATE mobs, quest targets and target markers.",
-			"Reorder the hostile targeting list, or add and remove rules.",
-			"If RSR pulls things you did not mean to, tighten the engage settings here before touching the rotation.");
+		DrawInfoCard("tutorial_target_more", Loc.Text("Also on the Target page"), FontAwesomeIcon.InfoCircle,
+			Loc.Text("How far RSR looks for enemies, and whether it engages ones that have not attacked you yet."),
+			Loc.Text("How it treats striking dummies, FATE mobs, quest targets and target markers."),
+			Loc.Text("Reorder the hostile targeting list, or add and remove rules."),
+			Loc.Text("If RSR pulls things you did not mean to, tighten the engage settings here before touching the rotation."));
 	}
 
 	private static void DrawTargetingRules()
@@ -1013,7 +1015,7 @@ internal sealed class FirstStartTutorialWindow : M3Window
 		if (types.Count == 0)
 		{
 			using var color = ImRaii.PushColor(ImGuiCol.Text, M3.TextColor(s.OnSurfaceVariant, 0.95f));
-			ImGui.TextWrapped("The list is empty. RSR fills in its defaults the first time it needs a rule.");
+			ImGui.TextWrapped(Loc.Text("The list is empty. RSR fills in its defaults the first time it needs a rule."));
 			return;
 		}
 
@@ -1029,7 +1031,7 @@ internal sealed class FirstStartTutorialWindow : M3Window
 
 			var isActive = i == active;
 			if (M3Widgets.Pill($"##tutorial_targeting_{i}", label, isActive ? s.Primary : s.OnSurfaceVariant,
-				tooltip: isActive ? "The active rule." : "Make this the active rule.", interactive: true) && !isActive)
+				tooltip: isActive ? Loc.Text("The active rule.") : Loc.Text("Make this the active rule."), interactive: true) && !isActive)
 			{
 				RSCommands.SetTargetingIndex(i);
 			}
@@ -1038,61 +1040,61 @@ internal sealed class FirstStartTutorialWindow : M3Window
 
 	private static void DrawOverlaysStep()
 	{
-		using (M3Card.Begin("tutorial_overlay_windows", "Windows", FontAwesomeIcon.WindowRestore,
-			subtitle: "Each appears as soon as it is switched on, once a rotation is loaded."))
+		using (M3Card.Begin("tutorial_overlay_windows", Loc.Text("Windows"), FontAwesomeIcon.WindowRestore,
+			subtitle: Loc.Text("Each appears as soon as it is switched on, once a rotation is loaded.")))
 		{
-			DrawSwitch("tutorial_control_window", "Control window",
-				"The autorotation state, the rotation's live status and one-click special commands.",
+			DrawSwitch("tutorial_control_window", Loc.Text("Control window"),
+				Loc.Text("The autorotation state, the rotation's live status and one-click special commands."),
 				Service.Config.ShowControlWindow);
-			DrawSwitch("tutorial_next_action_window", "Next action",
-				"The action RSR will use next, with the GCD as a progress bar. It can show the hotbar keybind as well.",
+			DrawSwitch("tutorial_next_action_window", Loc.Text("Next action"),
+				Loc.Text("The action RSR will use next, with the GCD as a progress bar. It can show the hotbar keybind as well."),
 				Service.Config.ShowNextActionWindow);
-			DrawSwitch("tutorial_timeline_window", "Action timeline",
-				"A scrolling record of what was used, and when: GCDs with their casts, oGCDs with their animation lock.",
+			DrawSwitch("tutorial_timeline_window", Loc.Text("Action timeline"),
+				Loc.Text("A scrolling record of what was used, and when: GCDs with their casts, oGCDs with their animation lock."),
 				Service.Config.ShowActionTimelineWindow);
-			DrawSwitch("tutorial_windows_hostile_only", "Only in duties or near enemies",
-				"Hides all of the above while there is nothing to fight.",
+			DrawSwitch("tutorial_windows_hostile_only", Loc.Text("Only in duties or near enemies"),
+				Loc.Text("Hides all of the above while there is nothing to fight."),
 				Service.Config.OnlyShowWithHostileOrInDuty);
 		}
 
-		using (M3Card.Begin("tutorial_overlay_teaching", "Teaching mode", FontAwesomeIcon.GraduationCap))
+		using (M3Card.Begin("tutorial_overlay_teaching", Loc.Text("Teaching mode"), FontAwesomeIcon.GraduationCap))
 		{
-			DrawSwitch("tutorial_teaching_mode", "Highlight the next action on your hotbars",
-				"Lights up the button RSR wants next. Pair it with Target Only mode, where RSR picks targets and you press the buttons, to learn a rotation hands-on.",
+			DrawSwitch("tutorial_teaching_mode", Loc.Text("Highlight the next action on your hotbars"),
+				Loc.Text("Lights up the button RSR wants next. Pair it with Target Only mode, where RSR picks targets and you press the buttons, to learn a rotation hands-on."),
 				Service.Config.TeachingMode);
 		}
 
-		DrawNote("Sizes and locks for all of these are on the Windows page. Colors, the server info bar entry and toast notifications are on the Appearance page.");
+		DrawNote(Loc.Text("Sizes and locks for all of these are on the Windows page. Colors, the server info bar entry and toast notifications are on the Appearance page."));
 	}
 
 	private static void DrawListsStep()
 	{
-		DrawInfoCard("tutorial_lists", "List", FontAwesomeIcon.ListUl,
-			"Statuses, such as which debuffs to cleanse, which buffs make an enemy invincible or a priority, and when not to start a cast.",
-			"Actions: known raidwides, tankbusters and knockbacks that RSR prepares mitigation for.",
-			"Territories: settings for particular areas.",
-			"The lists come filled in and are updated with the plugin. Add your own entries with the + buttons.");
+		DrawInfoCard("tutorial_lists", Loc.Text("List"), FontAwesomeIcon.ListUl,
+			Loc.Text("Statuses, such as which debuffs to cleanse, which buffs make an enemy invincible or a priority, and when not to start a cast."),
+			Loc.Text("Actions: known raidwides, tankbusters and knockbacks that RSR prepares mitigation for."),
+			Loc.Text("Territories: settings for particular areas."),
+			Loc.Text("The lists come filled in and are updated with the plugin. Add your own entries with the + buttons."));
 
-		DrawInfoCard("tutorial_duty", "Duty", FontAwesomeIcon.Shield,
-			"One section per kind of content, including Ultimate, Savage, deep dungeons, PvP and the Masked Carnivale, each with fight-specific switches. Most can stay as they are.",
-			"In Occult Crescent, Variant dungeons, Bozja and a few other duties, a page for that content's own actions appears in the page list.",
-			"The AutoDuty page has the settings and status for running RSR alongside AutoDuty.");
+		DrawInfoCard("tutorial_duty", Loc.Text("Duty"), FontAwesomeIcon.Shield,
+			Loc.Text("One section per kind of content, including Ultimate, Savage, deep dungeons, PvP and the Masked Carnivale, each with fight-specific switches. Most can stay as they are."),
+			Loc.Text("In Occult Crescent, Variant dungeons, Bozja and a few other duties, a page for that content's own actions appears in the page list."),
+			Loc.Text("The AutoDuty page has the settings and status for running RSR alongside AutoDuty."));
 	}
 
 	private static void DrawAdvancedStep()
 	{
-		DrawInfoCard("tutorial_basic", "Basic", FontAwesomeIcon.Stopwatch,
-			"Action ahead: how early in the GCD RSR queues the next action. The default suits almost everyone.",
-			"Minimum update interval: how often RSR re-evaluates the fight. Raise it a little if you see frame drops; lower is more responsive.",
-			"Commands: how /rotation commands behave, such as making /rotation Auto a simple on/off toggle.");
+		DrawInfoCard("tutorial_basic", Loc.Text("Basic"), FontAwesomeIcon.Stopwatch,
+			Loc.Text("Action ahead: how early in the GCD RSR queues the next action. The default suits almost everyone."),
+			Loc.Text("Minimum update interval: how often RSR re-evaluates the fight. Raise it a little if you see frame drops; lower is more responsive."),
+			Loc.Text("Commands: how /rotation commands behave, such as making /rotation Auto a simple on/off toggle."));
 
-		DrawInfoCard("tutorial_extra", "Extra", FontAwesomeIcon.PuzzlePiece,
-			"Events: run your own macros when a duty starts or ends, or when a particular action is used.",
-			"Internal: back up and restore your RSR settings.",
-			"Tweaks: movement and channel locks, and animation-lock and cooldown-delay tweaks for players not already using Boss Mod Reborn for them.");
+		DrawInfoCard("tutorial_extra", Loc.Text("Extra"), FontAwesomeIcon.PuzzlePiece,
+			Loc.Text("Events: run your own macros when a duty starts or ends, or when a particular action is used."),
+			Loc.Text("Internal: back up and restore your RSR settings."),
+			Loc.Text("Tweaks: movement and channel locks, and animation-lock and cooldown-delay tweaks for players not already using Boss Mod Reborn for them."));
 
-		DrawInfoCard("tutorial_debug", "Debug", FontAwesomeIcon.Bug,
-			"Live data for rotation writers and bug reports. You will not need it day to day.");
+		DrawInfoCard("tutorial_debug", Loc.Text("Debug"), FontAwesomeIcon.Bug,
+			Loc.Text("Live data for rotation writers and bug reports. You will not need it day to day."));
 	}
 
 	private static void DrawMacrosStep()
@@ -1102,56 +1104,56 @@ internal sealed class FirstStartTutorialWindow : M3Window
 			DrawMacro(i, StarterMacros[i]);
 		}
 
-		M3Widgets.SectionLabel("Handy commands");
+		M3Widgets.SectionLabel(Loc.Text("Handy commands"));
 		for (var i = 0; i < Commands.Length; i++)
 		{
 			var command = Commands[i];
 			if (M3SettingRow.NavigationRow($"##tutorial_command_{i}", command.Command, command.Description,
 				FontAwesomeIcon.Terminal, FontAwesomeIcon.Copy))
 			{
-				CopyToClipboard(command.Command, $"Copied {command.Command}");
+				CopyToClipboard(command.Command, Loc.Text("Copied {0}", command.Command));
 			}
 		}
 
 		Gap(8f);
-		DrawNote("To make a macro, open User Macros (/macros), paste into an empty slot and drag its icon to a hotbar. In the settings window, right-click anything to copy the command that changes it.");
+		DrawNote(Loc.Text("To make a macro, open User Macros (/macros), paste into an empty slot and drag its icon to a hotbar. In the settings window, right-click anything to copy the command that changes it."));
 	}
 
 	private static void DrawFinishStep()
 	{
 		_ = M3Widgets.Banner("##tutorial_try_it",
-			"Try it on a striking dummy: target one, run /rotation Manual and watch. Run /rotation Off when you are done.",
+			Loc.Text("Try it on a striking dummy: target one, run /rotation Manual and watch. Run /rotation Off when you are done."),
 			M3Severity.Success, FontAwesomeIcon.Dumbbell);
 
 		Gap(12f);
-		M3Widgets.SectionLabel("Where next");
+		M3Widgets.SectionLabel(Loc.Text("Where next"));
 
-		if (M3SettingRow.NavigationRow("##tutorial_finish_settings", "Open the settings",
-			"All the settings, including the ones this tour skipped.", FontAwesomeIcon.Cog, FontAwesomeIcon.ChevronRight))
+		if (M3SettingRow.NavigationRow("##tutorial_finish_settings", Loc.Text("Open the settings"),
+			Loc.Text("All the settings, including the ones this tour skipped."), FontAwesomeIcon.Cog, FontAwesomeIcon.ChevronRight))
 		{
 			RotationSolverPlugin.ShowConfigWindow(MainWindowTab.Main);
 		}
 
-		if (M3SettingRow.NavigationRow("##tutorial_finish_state", "Open the state window",
-			"A small Auto / Manual / Off switch to keep on screen.", FontAwesomeIcon.ToggleOn, FontAwesomeIcon.ChevronRight))
+		if (M3SettingRow.NavigationRow("##tutorial_finish_state", Loc.Text("Open the state window"),
+			Loc.Text("A small Auto / Manual / Off switch to keep on screen."), FontAwesomeIcon.ToggleOn, FontAwesomeIcon.ChevronRight))
 		{
 			RotationSolverPlugin.OpenStateControlWindow();
 		}
 
-		if (M3SettingRow.NavigationRow("##tutorial_finish_changelog", "Read what's new",
-			"The update notes for this version.", FontAwesomeIcon.Newspaper, FontAwesomeIcon.ChevronRight))
+		if (M3SettingRow.NavigationRow("##tutorial_finish_changelog", Loc.Text("Read what's new"),
+			Loc.Text("The update notes for this version."), FontAwesomeIcon.Newspaper, FontAwesomeIcon.ChevronRight))
 		{
 			RotationSolverPlugin.OpenChangelog();
 		}
 
-		if (M3SettingRow.NavigationRow("##tutorial_finish_discord", "Get help on Discord",
-			"Questions, bug reports and rotation feedback.", FontAwesomeIcon.Comments, FontAwesomeIcon.ExternalLinkAlt))
+		if (M3SettingRow.NavigationRow("##tutorial_finish_discord", Loc.Text("Get help on Discord"),
+			Loc.Text("Questions, bug reports and rotation feedback."), FontAwesomeIcon.Comments, FontAwesomeIcon.ExternalLinkAlt))
 		{
 			OpenLink(DiscordUrl);
 		}
 
 		Gap(8f);
-		DrawNote("Reopen this tour any time from the About page. Press Finish to close it.");
+		DrawNote(Loc.Text("Reopen this tour any time from the About page. Press Finish to close it."));
 	}
 
 	#endregion
@@ -1304,8 +1306,8 @@ internal sealed class FirstStartTutorialWindow : M3Window
 	private static void DrawTextScaleRow()
 	{
 		var value = Service.Config.UiTextScale;
-		if (DrawScaleRow("##tutorial_text_scale", "Text size",
-			"Scales the text, on top of Dalamud's own font size.",
+		if (DrawScaleRow("##tutorial_text_scale", Loc.Text("Text size"),
+			Loc.Text("Scales the text, on top of Dalamud's own font size."),
 			ref value, 0.75f, 2f))
 		{
 			Service.Config.UiTextScale = MathF.Round(value, 2);
@@ -1315,8 +1317,8 @@ internal sealed class FirstStartTutorialWindow : M3Window
 	private static void DrawElementScaleRow()
 	{
 		var value = Service.Config.UiElementScale;
-		if (DrawScaleRow("##tutorial_element_scale", "Control size",
-			"Scales buttons, switches, fields and the other controls.",
+		if (DrawScaleRow("##tutorial_element_scale", Loc.Text("Control size"),
+			Loc.Text("Scales buttons, switches, fields and the other controls."),
 			ref value, 0.75f, 2f))
 		{
 			Service.Config.UiElementScale = MathF.Round(value, 2);
@@ -1336,16 +1338,16 @@ internal sealed class FirstStartTutorialWindow : M3Window
 
 	private static void DrawPracticeSettings()
 	{
-		using var card = M3Card.Begin("tutorial_practice", "Try it here", FontAwesomeIcon.Flask,
-			subtitle: "Practice settings. They behave like the real ones, but change nothing in RSR.");
+		using var card = M3Card.Begin("tutorial_practice", Loc.Text("Try it here"), FontAwesomeIcon.Flask,
+			subtitle: Loc.Text("Practice settings. They behave like the real ones, but change nothing in RSR."));
 
-		var toggle = M3SettingRow.Begin("Practice toggle", "Right-click this row to see its chat command.", M3Widgets.SwitchSize());
+		var toggle = M3SettingRow.Begin(Loc.Text("Practice toggle"), Loc.Text("Right-click this row to see its chat command."), M3Widgets.SwitchSize());
 		_ = M3Widgets.Switch("##tutorial_practice_toggle", ref _practiceToggle);
 		DrawPracticePopup(toggle, "PracticeToggle", PracticeToggleDefault.ToString(), () => _practiceToggle = PracticeToggleDefault);
 		M3SettingRow.End(toggle);
 
 		var trackWidth = 160f * M3.Scale;
-		var slider = M3SettingRow.Begin("Practice slider", "Ctrl+click the slider, type a number and press Enter.",
+		var slider = M3SettingRow.Begin(Loc.Text("Practice slider"), Loc.Text("Ctrl+click the slider, type a number and press Enter."),
 			new Vector2(trackWidth + M3Widgets.SliderValueGutter("600.00 s"), M3Widgets.ButtonHeight));
 		_ = M3Widgets.Slider("##tutorial_practice_slider", ref _practiceSlider, 0f, 600f, $"{_practiceSlider:F2} s", trackWidth);
 		DrawPracticePopup(slider, "PracticeSlider", PracticeSliderDefault.ToString(), () => _practiceSlider = PracticeSliderDefault);
@@ -1356,12 +1358,12 @@ internal sealed class FirstStartTutorialWindow : M3Window
 	{
 		var key = $"tutorial_practice_popup_{name}";
 		var command = $"{Service.COMMAND} {OtherCommandType.Settings} {name} {defaultValue}";
-		void Copy() => CopyToClipboard(command, $"Copied {command} (a practice command, it does nothing in chat).");
+		void Copy() => CopyToClipboard(command, Loc.Text("Copied {0} (a practice command, it does nothing in chat).", command));
 
 		ImGuiHelper.DrawHotKeysPopup(key, string.Empty,
-			("Reset to Default Value.", reset, []),
-			($"Execute \"{command}\"", reset, []),
-			($"Copy \"{command}\"", Copy, []));
+			(Loc.Text("Reset to Default Value."), reset, []),
+			(Loc.Text("Execute \"{0}\"", command), reset, []),
+			(Loc.Text("Copy \"{0}\"", command), Copy, []));
 
 		ImGuiHelper.ReactPopupAt(row.Hovered, key, false);
 	}
@@ -1374,7 +1376,7 @@ internal sealed class FirstStartTutorialWindow : M3Window
 		using var card = M3Card.Begin($"tutorial_macro_{index}", macro.Title, macro.Icon, style: M3CardStyle.Outlined, subtitle: macro.Description);
 
 		var width = MathF.Max(64f * scale, ImGui.GetContentRegionAvail().X - M3Card.RightInset);
-		var copyWidth = M3Widgets.CopyButtonWidth();
+		var copyWidth = M3Widgets.CopyButtonWidth(Loc.Text("Copy"), Loc.Text("Copied"));
 		var padding = new Vector2(12f, 10f) * scale;
 		var lines = macro.Text.Split("\r\n");
 		var lineHeight = ImGui.GetTextLineHeight();
@@ -1398,8 +1400,8 @@ internal sealed class FirstStartTutorialWindow : M3Window
 		}
 
 		ImGui.SetCursorScreenPos(new Vector2(max.X - padding.X - copyWidth, origin.Y + ((height - M3Widgets.ButtonHeight) * 0.5f)));
-		_ = M3Widgets.CopyButton($"##tutorial_copy_macro_{index}", macro.Text, width: copyWidth,
-			snackbar: "Macro copied. Paste it into a new macro in User Macros (/macros).");
+		_ = M3Widgets.CopyButton($"##tutorial_copy_macro_{index}", macro.Text, Loc.Text("Copy"), Loc.Text("Copied"), width: copyWidth,
+			snackbar: Loc.Text("Macro copied. Paste it into a new macro in User Macros (/macros)."));
 
 		ImGui.SetCursorScreenPos(new Vector2(origin.X, max.Y));
 		ImGui.Dummy(new Vector2(width, 0f));
@@ -1410,32 +1412,32 @@ internal sealed class FirstStartTutorialWindow : M3Window
 		var s = M3.Scheme;
 		if (!DataCenter.State)
 		{
-			return ("Off", s.OnSurfaceVariant);
+			return (Loc.Text("Off"), s.OnSurfaceVariant);
 		}
 
 		if (DataCenter.IsManual)
 		{
-			return ("Manual", s.Tertiary);
+			return (Loc.Text("Manual"), s.Tertiary);
 		}
 
 		if (DataCenter.IsTargetOnly)
 		{
-			return ($"Target Only, {DataCenter.TargetingType}", s.Secondary);
+			return (Loc.Text("Target Only, {0}", DataCenter.TargetingType.GetDescription()), s.Secondary);
 		}
 
 		if (DataCenter.IsAutoDuty)
 		{
-			return ("AutoDuty", s.Primary);
+			return (Loc.Text("AutoDuty"), s.Primary);
 		}
 
 		if (DataCenter.IsHenched)
 		{
-			return ("Henched", s.Primary);
+			return (Loc.Text("Henched"), s.Primary);
 		}
 
 		return DataCenter.IsPvPStateEnabled
 			? ("PvP", s.Primary)
-			: ($"Auto, {DataCenter.TargetingType}", s.Primary);
+			: (Loc.Text("Auto, {0}", DataCenter.TargetingType.GetDescription()), s.Primary);
 	}
 
 	private static string FirstParagraph(string? text, int maxLength = 280)

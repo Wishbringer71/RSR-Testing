@@ -9,7 +9,8 @@ public sealed class PLD_Reborn : PaladinRotation
 	[RotationConfig(CombatType.PvE, Name = "Use Arm's Length on a pull for its Slow",
 		Tooltip = "In a fight: on a pack attacking you, bosses not counted, Arm's Length goes for its Slow, "
 			+ "delaying every attacker's swings and casts for fifteen seconds.\nNot when BossModReborn announces "
-			+ "a knockback it must be kept for.")]
+			+ "a knockback it must be kept for.\nIt waits while \"Hold mitigation in a pull until your health needs it\" "
+			+ "keeps it back.")]
 	public bool UseArmsLengthOnPull { get; set; } = true;
 
 	protected override bool HasOwnArmsLengthPullRule => true;
@@ -134,7 +135,7 @@ public sealed class PLD_Reborn : PaladinRotation
 			return true;
 		}
 
-		if ((HasHostilesInRange && MeleeFoF) || !MeleeFoF)
+		if (IsBurst && (HasHostilesInRange || !MeleeFoF))
 		{
 			if (!FastBladePvE.IsEnabled && FightOrFlightPvE.CanUse(out act))
 			{
@@ -170,12 +171,12 @@ public sealed class PLD_Reborn : PaladinRotation
 		// if requiscat is able to proc confiteor, use it immediately after Fight or Flight
 		if (RequiescatMasteryTrait.EnoughLevel)
 		{
-			if ((IsLastAbility(true, FightOrFlightPvE) || HasFightOrFlight) && ImperatorPvE.CanUse(out act, skipAoeCheck: true, usedUp: true, skipTTKCheck: true))
+			if ((IsLastAbility(true, FightOrFlightPvE) || HasFightOrFlight || !Presses(FightOrFlightPvE, inBurst: true)) && ImperatorPvE.CanUse(out act, skipAoeCheck: true, usedUp: true, skipTTKCheck: true))
 			{
 				return true;
 			}
 
-			if ((IsLastAbility(true, FightOrFlightPvE) || HasFightOrFlight) && RequiescatPvE.CanUse(out act, skipAoeCheck: true, usedUp: true))
+			if ((IsLastAbility(true, FightOrFlightPvE) || HasFightOrFlight || !Presses(FightOrFlightPvE, inBurst: true)) && RequiescatPvE.CanUse(out act, skipAoeCheck: true, usedUp: true))
 			{
 				return true;
 			}
@@ -184,7 +185,7 @@ public sealed class PLD_Reborn : PaladinRotation
 		// if requiscat is not able to proc confiteor, use it as AOE tool if able, otherwise as Single Target
 		if (!RequiescatMasteryTrait.EnoughLevel)
 		{
-			if (HolyCirclePvE.EnoughLevel && NumberOfHostilesInRange >= 1 && (IsLastAbility(true, FightOrFlightPvE) || HasFightOrFlight) && RequiescatPvE.CanUse(out act, skipAoeCheck: true, usedUp: true))
+			if (HolyCirclePvE.EnoughLevel && NumberOfHostilesInRange >= 1 && (IsLastAbility(true, FightOrFlightPvE) || HasFightOrFlight || !Presses(FightOrFlightPvE, inBurst: true)) && RequiescatPvE.CanUse(out act, skipAoeCheck: true, usedUp: true))
 			{
 				return true;
 			}
@@ -273,8 +274,8 @@ public sealed class PLD_Reborn : PaladinRotation
 				return true;
 			}
 
-			// If Bulwark can be used, use it and return true.
-			if (BulwarkPvE.CanUse(out act, skipAoeCheck: true))
+			// Bulwark, in a pull once the measured fall needs it (A1331).
+			if (!BigMitigationHeldInPull(BulwarkPvE) && BulwarkPvE.CanUse(out act, skipAoeCheck: true))
 			{
 				return true;
 			}
@@ -291,15 +292,14 @@ public sealed class PLD_Reborn : PaladinRotation
 				return true;
 			}
 
-			if (!HoldReprisalForRaidwide()
-				&& ShouldSustainMitigationDebuff(StatusHelper.ReprisalStatus)
+			if (ShouldSustainMitigationDebuff(StatusHelper.ReprisalStatus)
 				&& ReprisalPvE.CanUse(out act, skipAoeCheck: true, skipStatusProvideCheck: true))
 			{
 				return true;
 			}
 
 			// If Reprisal can be used, use it and return true.
-			if (!HoldReprisalForRaidwide() && ReprisalPvE.CanUse(out act, skipAoeCheck: true))
+			if (ReprisalPvE.CanUse(out act, skipAoeCheck: true))
 			{
 				return true;
 			}
@@ -345,17 +345,17 @@ public sealed class PLD_Reborn : PaladinRotation
 			return true;
 		}
 
-		if (CircleOfScornPvE.CanUse(out act, skipAoeCheck: true, skipTTKCheck: true) && FightOrFlightPvE.Cooldown.IsCoolingDown && (ImperatorPvE.EnoughLevel && ImperatorPvE.Cooldown.IsCoolingDown || !ImperatorPvE.EnoughLevel))
+		if (CircleOfScornPvE.CanUse(out act, skipAoeCheck: true, skipTTKCheck: true) && !WaitsFor(FightOrFlightPvE, inBurst: true) && !WaitsFor(ImperatorPvE, inBurst: true))
 		{
 			return true;
 		}
 
-		if (ExpiacionPvE.EnoughLevel && ExpiacionPvE.CanUse(out act, skipAoeCheck: true) && FightOrFlightPvE.Cooldown.IsCoolingDown && (ImperatorPvE.EnoughLevel && ImperatorPvE.Cooldown.IsCoolingDown || !ImperatorPvE.EnoughLevel))
+		if (ExpiacionPvE.EnoughLevel && ExpiacionPvE.CanUse(out act, skipAoeCheck: true) && !WaitsFor(FightOrFlightPvE, inBurst: true) && !WaitsFor(ImperatorPvE, inBurst: true))
 		{
 			return true;
 		}
 
-		if (!ExpiacionPvE.EnoughLevel && SpiritsWithinPvE.CanUse(out act, skipAoeCheck: true) && FightOrFlightPvE.Cooldown.IsCoolingDown && (ImperatorPvE.EnoughLevel && ImperatorPvE.Cooldown.IsCoolingDown || !ImperatorPvE.EnoughLevel))
+		if (!ExpiacionPvE.EnoughLevel && SpiritsWithinPvE.CanUse(out act, skipAoeCheck: true) && !WaitsFor(FightOrFlightPvE, inBurst: true) && !WaitsFor(ImperatorPvE, inBurst: true))
 		{
 			return true;
 		}
@@ -419,7 +419,7 @@ public sealed class PLD_Reborn : PaladinRotation
 		}
 
 		// Atonement Combo
-		if ((!FightOrFlightPvE.Cooldown.WillHaveOneCharge(1) || HasFightOrFlight || StatusHelper.PlayerWillStatusEndGCD(1, 0, true, StatusID.AtonementReady)) && AtonementPvE.CanUse(out act))
+		if ((!WaitsFor(FightOrFlightPvE, inBurst: true, notWithin: 1) || HasFightOrFlight || StatusHelper.PlayerWillStatusEndGCD(1, 0, true, StatusID.AtonementReady)) && AtonementPvE.CanUse(out act))
 		{
 			return true;
 		}

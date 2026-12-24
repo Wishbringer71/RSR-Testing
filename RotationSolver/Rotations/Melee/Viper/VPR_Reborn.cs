@@ -202,7 +202,7 @@ public sealed partial class VPR_Reborn : ViperRotation
 		// Serpent's Ire (A342). Whenever it is usable and at hand, with the burst allowed; where is "Tincture usage" alone
 		// (A500). Its switch, "Experimental Pot Usage", was off by default, and the viper never drank one.
 		// In combat only: out of it Serpent's Ire stands ready too, and the tincture went before the pull.
-		if (InCombat && NoAbilityReady && IsBurst && SerpentsIrePvE.EnoughLevel && SerpentsIrePvE.Cooldown.WillHaveOneCharge(5)
+		if (InCombat && NoAbilityReady && (SerpentsIrePvE.EnoughLevel ? IsBurst && SerpentsIrePvE.Cooldown.WillHaveOneCharge(5) : GroupBurstWindow)
 			&& UseBurstMedicine(out act))
 		{
 			return true;
@@ -248,14 +248,14 @@ public sealed partial class VPR_Reborn : ViperRotation
 		// during burst only, since that one weave slot carries real burst-alignment cost - a Viper
 		// special rule on the universal layer, so it gives way when the party is in danger.
 		if (EnoughWeaveTime
-			&& !HoldAreaDefense(IsBurst && SerpentsIrePvE.CanUse(out _), "Viper: Serpent's Ire slot in burst")
+			&& !HoldAreaDefenseForDamage(IsBurst && SerpentsIrePvE.CanUse(out _), "Viper: Serpent's Ire slot in burst")
 			&& ShouldSustainMitigationDebuff(StatusID.Feint)
 			&& FeintPvE.CanUse(out act, skipStatusProvideCheck: true))
 		{
 			return true;
 		}
 
-		if (!HoldAreaDefense(!NoAbilityReady, FollowUpHoldRule) && FeintPvE.CanUse(out act))
+		if (!HoldAreaDefenseForDamage(!NoAbilityReady, FollowUpHoldRule) && FeintPvE.CanUse(out act))
 		{
 			return true;
 		}
@@ -363,7 +363,7 @@ public sealed partial class VPR_Reborn : ViperRotation
 		}
 
 		// Check if player meets Serpents Ire requirements, then check buff timers.
-		if (LiveComboTime > GCDTime(6) && ((SerpentsIrePvE.EnoughLevel && (!SerpentsIrePvE.Cooldown.ElapsedAfter(ReawakenDelayTimer) || SerpentOffering == 100)) || !SerpentsIrePvE.EnoughLevel)
+		if (LiveComboTime > GCDTime(6) && ((SerpentsIrePvE.EnoughLevel && (!SerpentsIrePvE.Cooldown.ElapsedAfter(ReawakenDelayTimer) || SerpentOffering == 100)) || !SerpentsIrePvE.EnoughLevel || SavedForNothing(SerpentsIrePvE))
 			&& SwiftTime > SwiftTimer && HuntersTime > HuntersTimer)
 		{
 			// If all above conditions are met, attempt to use Reawaken.
@@ -376,9 +376,7 @@ public sealed partial class VPR_Reborn : ViperRotation
 		if (LiveComboTime > GCDTime(1) && !WillSwiftEnd && !WillHunterEnd)
 		{
 			// Uncoiled Fury Overcap protection
-			var isTargetBoss = CurrentTarget?.IsBossFromTTK() ?? false;
-			var isTargetDying = CurrentTarget?.IsDying() ?? false;
-			if ((MaxRattling == RattlingCoilStacks || RattlingCoilStacks >= MaxUncoiledStacksUser || (isTargetBoss && isTargetDying && RattlingCoilStacks > 0)) && !HasReadyToReawaken && NoAbilityReady)
+			if ((MaxRattling == RattlingCoilStacks || RattlingCoilStacks >= MaxUncoiledStacksUser || (RattlingCoilStacks > 0 && FightEndsWithin(RattlingCoilStacks, UncoiledFuryPvE))) && !HasReadyToReawaken && NoAbilityReady)
 			{
 				if (UncoiledFuryPvE.CanUse(out act, usedUp: true))
 				{
@@ -671,19 +669,6 @@ public sealed partial class VPR_Reborn : ViperRotation
 					return true;
 				}
 
-				// Honor a previously locked choice so the predicted positional doesn't change while repositioning.
-				if (_coilChoice == 1 && canHunterCoil)
-				{
-					act = hunterCoilAct;
-					return true;
-				}
-
-				if (_coilChoice == 2 && canSwiftCoil)
-				{
-					act = swiftCoilAct;
-					return true;
-				}
-
 				if (canHunterCoil && HuntersCoilPvE.Target.Target != null && CanHitPositional(EnemyPositional.Flank, HuntersCoilPvE.Target.Target))
 				{
 					_coilChoice = 1;
@@ -694,6 +679,19 @@ public sealed partial class VPR_Reborn : ViperRotation
 				if (canSwiftCoil && SwiftskinsCoilPvE.Target.Target != null && CanHitPositional(EnemyPositional.Rear, SwiftskinsCoilPvE.Target.Target))
 				{
 					_coilChoice = 2;
+					act = swiftCoilAct;
+					return true;
+				}
+
+				// On neither side the last choice stands, so the announced positional doesn't change on the way there (A1295).
+				if (_coilChoice == 1 && canHunterCoil)
+				{
+					act = hunterCoilAct;
+					return true;
+				}
+
+				if (_coilChoice == 2 && canSwiftCoil)
+				{
 					act = swiftCoilAct;
 					return true;
 				}
@@ -739,19 +737,6 @@ public sealed partial class VPR_Reborn : ViperRotation
 			{
 				if (!IsHunter && !IsSwift)
 				{
-					// Honor a previously locked choice so the predicted positional doesn't change while repositioning.
-					if (_coilChoice == 1 && canHunterCoil)
-					{
-						act = hunterCoilAct;
-						return true;
-					}
-
-					if (_coilChoice == 2 && canSwiftCoil)
-					{
-						act = swiftCoilAct;
-						return true;
-					}
-
 					if (canHunterCoil && HuntersCoilPvE.Target.Target != null && CanHitPositional(EnemyPositional.Flank, HuntersCoilPvE.Target.Target))
 					{
 						_coilChoice = 1;
@@ -762,6 +747,19 @@ public sealed partial class VPR_Reborn : ViperRotation
 					if (canSwiftCoil && SwiftskinsCoilPvE.Target.Target != null && CanHitPositional(EnemyPositional.Rear, SwiftskinsCoilPvE.Target.Target))
 					{
 						_coilChoice = 2;
+						act = swiftCoilAct;
+						return true;
+					}
+
+					// On neither side the last choice stands, so the announced positional doesn't change on the way there (A1295).
+					if (_coilChoice == 1 && canHunterCoil)
+					{
+						act = hunterCoilAct;
+						return true;
+					}
+
+					if (_coilChoice == 2 && canSwiftCoil)
+					{
 						act = swiftCoilAct;
 						return true;
 					}

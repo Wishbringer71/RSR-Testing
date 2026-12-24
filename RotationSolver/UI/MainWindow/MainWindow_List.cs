@@ -83,7 +83,7 @@ public partial class MainWindow
 
 	internal static Status[] BadStatus => _badStatus.Value;
 
-	private const string ResetListTooltip = "Clears your additions and removals. The built-in list updates with RSR on its own.";
+	private static string ResetListTooltip => Loc.Text("Clears your additions and removals. The built-in list updates with RSR on its own.");
 
 	private static void DrawList()
 	{
@@ -98,7 +98,7 @@ public partial class MainWindow
 			{ () => Service.Config.UseDefenseAbility ? UiString.ConfigWindow_List_Actions.GetDescription() : string.Empty, DrawListActions },
 			{ () => UiString.ConfigWindow_List_Territories.GetDescription(), DrawListTerritories },
 			// The fork's learned tables, read only (concept 13, "Stufe 5").
-			{ () => "Learned tables", DrawListLearned },
+			{ () => Loc.Text("Learned tables"), DrawListLearned },
 		},
 		(UiString.ConfigWindow_List_Statuses, FontAwesomeIcon.Star),
 		(UiString.ConfigWindow_List_Actions, FontAwesomeIcon.Bolt),
@@ -116,7 +116,7 @@ public partial class MainWindow
 			ImGui.TableNextRow(ImGuiTableRowFlags.Headers);
 
 			_ = ImGui.TableNextColumn();
-			if (ImGui.Button("Reset Invuln Status List"))
+			if (ImGui.Button(Loc.Text("Reset Invuln Status List")))
 			{
 				OtherConfiguration.ResetInvincibleStatus();
 			}
@@ -124,7 +124,7 @@ public partial class MainWindow
 			ImGui.TableHeader(UiString.ConfigWindow_List_Invincibility.GetDescription());
 
 			_ = ImGui.TableNextColumn();
-			if (ImGui.Button("Reset Priority Status List"))
+			if (ImGui.Button(Loc.Text("Reset Priority Status List")))
 			{
 				OtherConfiguration.ResetPriorityStatus();
 			}
@@ -132,7 +132,7 @@ public partial class MainWindow
 			ImGui.TableHeader(UiString.ConfigWindow_List_Priority.GetDescription());
 
 			_ = ImGui.TableNextColumn();
-			if (ImGui.Button("Reset Dispel Debuff List"))
+			if (ImGui.Button(Loc.Text("Reset Dispel Debuff List")))
 			{
 				OtherConfiguration.ResetDangerousStatus();
 			}
@@ -140,7 +140,7 @@ public partial class MainWindow
 			ImGui.TableHeader(UiString.ConfigWindow_List_DangerousStatus.GetDescription());
 
 			_ = ImGui.TableNextColumn();
-			if (ImGui.Button("Reset No Casting Status List"))
+			if (ImGui.Button(Loc.Text("Reset No Casting Status List")))
 			{
 				OtherConfiguration.ResetNoCastingStatus();
 			}
@@ -169,8 +169,8 @@ public partial class MainWindow
 
 	private static void FromClipBoardButton(string name, HashSet<uint> items)
 	{
-		const string CopyErrorMessage = "Failed to copy the values to the clipboard.";
-		const string PasteErrorMessage = "Failed to paste the values from the clipboard.";
+		var CopyErrorMessage = Loc.Text("Failed to copy the values to the clipboard.");
+		var PasteErrorMessage = Loc.Text("Failed to paste the values from the clipboard.");
 
 		if (ImGui.Button(UiString.ConfigWindow_Actions_Copy.GetDescription()))
 		{
@@ -309,7 +309,7 @@ public partial class MainWindow
 		if (popup)
 		{
 			ImGui.SetNextItemWidth(InputWidth * Scale);
-			_ = ImGui.InputTextWithHint("##Searching the status", "Status name or ID", ref searching, InputTextLength);
+			_ = ImGui.InputTextWithHint("##Searching the status", Loc.Text("Status name or ID"), ref searching, InputTextLength);
 
 			ImGui.Spacing();
 
@@ -347,7 +347,7 @@ public partial class MainWindow
 				var filtered = _statusPopupResults;
 				if (filtered.Count == 0)
 				{
-					ImGui.TextColored(M3.TextColor(ImGuiColors.DalamudRed), "No matching statuses found.");
+					ImGui.TextColored(M3.TextColor(ImGuiColors.DalamudRed), Loc.Text("No matching statuses found."));
 					return;
 				}
 
@@ -384,7 +384,7 @@ public partial class MainWindow
 			ImGui.TableNextRow(ImGuiTableRowFlags.Headers);
 
 			_ = ImGui.TableNextColumn();
-			if (ImGui.Button("Reset Tankbuster List"))
+			if (ImGui.Button(Loc.Text("Reset Tankbuster List")))
 			{
 				OtherConfiguration.ResetHostileCastingTank();
 			}
@@ -392,7 +392,7 @@ public partial class MainWindow
 			ImGui.TableHeader(UiString.ConfigWindow_List_HostileCastingTank.GetDescription());
 
 			_ = ImGui.TableNextColumn();
-			if (ImGui.Button("Reset AOE List"))
+			if (ImGui.Button(Loc.Text("Reset AOE List")))
 			{
 				OtherConfiguration.ResetHostileCastingArea();
 			}
@@ -400,7 +400,7 @@ public partial class MainWindow
 			ImGui.TableHeader(UiString.ConfigWindow_List_HostileCastingArea.GetDescription());
 
 			_ = ImGui.TableNextColumn();
-			if (ImGui.Button("Reset Knockback List"))
+			if (ImGui.Button(Loc.Text("Reset Knockback List")))
 			{
 				OtherConfiguration.ResetHostileCastingKnockback();
 			}
@@ -408,7 +408,7 @@ public partial class MainWindow
 			ImGui.TableHeader(UiString.ConfigWindow_List_HostileCastingKnockback.GetDescription());
 
 			_ = ImGui.TableNextColumn();
-			if (ImGui.Button("Reset Stop Casting List"))
+			if (ImGui.Button(Loc.Text("Reset Stop Casting List")))
 			{
 				OtherConfiguration.ResetHostileCastingStop();
 			}
@@ -435,14 +435,14 @@ public partial class MainWindow
 			}
 
 			DrawActionsList(nameof(OtherConfiguration.HostileCastingTank), OtherConfiguration.HostileCastingTank, tankbusterShares);
-			ImGui.Text($"Tankbusters rated, unmitigated: {tankbustersRated} (all hits of a cast on a tank together, learned from every"
-				+ " tank hit by a listed, marked or measured cast or one aimed at its own target)");
+			ImGui.Text(Loc.Text("Tankbusters rated, unmitigated: {0} (all hits of a cast on a tank together, learned from every"
+				+ " tank hit by a listed, marked or measured cast or one aimed at its own target)", tankbustersRated));
 			var tankbusterStore = OtherConfiguration.TankbusterStoreState;
 			ImGui.TextColored(
 				tankbusterStore.Contains("FAILED") || tankbusterStore.Contains("MISMATCH") || tankbusterStore.Contains("NOT SAVED")
 					? ImGuiColors.DalamudRed
 					: ImGuiColors.DalamudGrey,
-				"Store: " + tankbusterStore);
+				Loc.Text("Store: {0}", tankbusterStore));
 
 			// The table of casts aimed at members who are no tank, kept apart from the tankbusters (A540): its count and what
 			// its store last did, read the same way.
@@ -452,14 +452,14 @@ public partial class MainWindow
 				aimedHitsRated = OtherConfiguration.AimedHitPotential.Count;
 			}
 
-			ImGui.Text($"Aimed hits on non-tanks rated, unmitigated: {aimedHitsRated} (all hits of a cast aimed at a player who is no"
-				+ " tank together; they open his defence, or a healer's help for him, when the hit calls for it)");
+			ImGui.Text(Loc.Text("Aimed hits on non-tanks rated, unmitigated: {0} (all hits of a cast aimed at a player who is no"
+				+ " tank together; they open his defence, or a healer's help for him, when the hit calls for it)", aimedHitsRated));
 			var aimedHitStore = OtherConfiguration.AimedHitStoreState;
 			ImGui.TextColored(
 				aimedHitStore.Contains("FAILED") || aimedHitStore.Contains("MISMATCH") || aimedHitStore.Contains("NOT SAVED")
 					? ImGuiColors.DalamudRed
 					: ImGuiColors.DalamudGrey,
-				"Store: " + aimedHitStore);
+				Loc.Text("Store: {0}", aimedHitStore));
 
 			_ = ImGui.TableNextColumn();
 			_allSearchable.DrawItems(Configs.ListCastingArea);
@@ -476,7 +476,7 @@ public partial class MainWindow
 			// Separate from the list above on purpose: DrawActionsList serves four lists through one
 			// signature, and leaving it alone is what makes this store free to introduce.
 			var rated = OtherConfiguration.HostileCastingAreaPotential;
-			ImGui.Text($"Damage potential recorded: {rated.Count} of {OtherConfiguration.HostileCastingArea.Count}");
+			ImGui.Text(Loc.Text("Damage potential recorded: {0} of {1}", rated.Count, OtherConfiguration.HostileCastingArea.Count));
 
 			// What the store itself last did with the file. The count above is the table in memory,
 			// which looks the same whether the readings reached the disk or not - and whether a login
@@ -486,22 +486,22 @@ public partial class MainWindow
 				OtherConfiguration.AreaPotentialStoreState.Contains("FAILED") || OtherConfiguration.AreaPotentialStoreState.Contains("MISMATCH") || OtherConfiguration.AreaPotentialStoreState.Contains("NOT SAVED")
 					? ImGuiColors.DalamudRed
 					: ImGuiColors.DalamudGrey,
-				"Store: " + OtherConfiguration.AreaPotentialStoreState);
-			ImGui.TextColored(ImGuiColors.DalamudGrey, "Last hit: " + DataCenter.AreaMeasurementLastOutcome);
-			ImGui.TextColored(ImGuiColors.DalamudGrey, "Casts this session: " + DataCenter.AreaMeasurementTallyText);
+				Loc.Text("Store: {0}", OtherConfiguration.AreaPotentialStoreState));
+			ImGui.TextColored(ImGuiColors.DalamudGrey, Loc.Text("Last hit: {0}", DataCenter.AreaMeasurementLastOutcome));
+			ImGui.TextColored(ImGuiColors.DalamudGrey, Loc.Text("Casts this session: {0}", DataCenter.AreaMeasurementTallyText));
 			ImGui.TextColored(DataCenter.EffectHandlerErrors > 0 ? ImGuiColors.DalamudRed : ImGuiColors.DalamudGrey,
-				"Effect handler: " + $"{DataCenter.EffectSetsReceived} sets, {DataCenter.EnemyEffectSets} from enemies, "
-				+ $"{DataCenter.EnemyHitsOnPlayer} hit you, {DataCenter.EffectHandlerErrors} errors");
+				Loc.Text("Effect handler: {0} sets, {1} from enemies, "
+				+ "{2} hit you, {3} errors", DataCenter.EffectSetsReceived, DataCenter.EnemyEffectSets, DataCenter.EnemyHitsOnPlayer, DataCenter.EffectHandlerErrors));
 			if (DataCenter.EffectHandlerFirstError.Length > 0)
 			{
-				ImGui.TextColored(ImGuiColors.DalamudRed, "First error: " + DataCenter.EffectHandlerFirstError);
+				ImGui.TextColored(ImGuiColors.DalamudRed, Loc.Text("First error: {0}", DataCenter.EffectHandlerFirstError));
 			}
 			if (OtherConfiguration.HostileCastingArea.Count == 0)
 			{
 				// Only listed actions are measured, so an empty list measures nothing, whatever the
 				// fight. A failed download at first start leaves exactly that behind.
 				ImGui.TextColored(ImGuiColors.DalamudRed,
-					"The AoE list is empty, so nothing can be measured - press \"Reset AOE List\".");
+					Loc.Text("The AoE list is empty, so nothing can be measured - press \"Reset AOE List\"."));
 			}
 			if (rated.Count > 0)
 			{
@@ -513,7 +513,7 @@ public partial class MainWindow
 						highest = share;
 					}
 				}
-				ImGui.Text($"Hardest hit seen: {highest * 100f:F0}% of a member's maximum HP");
+				ImGui.Text(Loc.Text("Hardest hit seen: {0:F0}% of a member's maximum HP", highest * 100f));
 
 				// Whether the arithmetic has ever fired, which the two numbers above cannot say: they
 				// report that the store fills up, and between "a value exists" and "a cooldown was
@@ -527,12 +527,12 @@ public partial class MainWindow
 				if (!Service.Config.SkipMitigationForSmallAreaCasts)
 				{
 					ImGui.TextColored(ImGuiColors.DalamudYellow,
-						"Mitigation is never withheld: \"Skip party mitigation for small area casts\" is off.");
+						Loc.Text("Mitigation is never withheld: \"Skip mitigation for small area casts\" is off."));
 				}
 				else
 				{
-					ImGui.Text("Mitigation withheld as too small, this session: "
-						+ $"{DataCenter.AreaMitigationSkipped.Count} of {rated.Count} rated action(s)");
+					ImGui.Text(Loc.Text("Mitigation withheld as too small, this session: "
+						+ "{0} of {1} rated action(s)", DataCenter.AreaMitigationSkipped.Count, rated.Count));
 				}
 
 				// The two rules below change behaviour only when switched on, and in the fight their
@@ -544,46 +544,38 @@ public partial class MainWindow
 				if (!Service.Config.HealAheadOfAnnouncedHit)
 				{
 					ImGui.TextColored(ImGuiColors.DalamudGrey,
-						"No healing ahead of area casts: \"Heal ahead of an announced area cast\" is off.");
+						Loc.Text("No healing ahead of area casts: \"Heal ahead of an announced area cast\" is off."));
 				}
 				else
 				{
-					ImGui.Text("Healed ahead of an announced cast, this session: "
-						+ $"{DataCenter.HealedAheadOfAreaCast.Count} action(s)");
+					ImGui.Text(Loc.Text("Healed ahead of an announced cast, this session: "
+						+ "{0} action(s)", DataCenter.HealedAheadOfAreaCast.Count));
 				}
 
 				if (!Service.Config.HoldProactiveMitigationForSmallCast)
 				{
 					ImGui.TextColored(ImGuiColors.DalamudGrey,
-						"Predicted mitigations follow the timing alone: \"Hold a predicted mitigation "
-						+ "while a small cast is running\" is off.");
+						Loc.Text("Predicted mitigations follow the timing alone: \"Hold a predicted mitigation "
+						+ "while a small cast is running\" is off."));
 				}
 				else
 				{
-					// The rule scores itself and acts on that score, so this line reports a verdict
-					// rather than asking for one to be drawn from it.
-					var (vindicated, wasted) = DataCenter.ProactiveHoldRecord;
-					ImGui.Text("Predicted mitigation held for a small cast, this fight: "
-						+ $"{DataCenter.ProactiveMitigationHeld.Count} action(s), "
-						+ $"{vindicated} followed by a big hit, {wasted} not");
-					if (vindicated + wasted > 0 && !DataCenter.ProactiveHoldIsEarningItsKeep)
-					{
-						ImGui.TextColored(ImGuiColors.DalamudYellow,
-							"  Holding is wrong more often than right in this fight - the rule has "
-							+ "stood itself down until that turns around.");
-					}
+					// The rule judges itself on what lands and acts on it, so this line reports a verdict.
+					ImGui.Text(Loc.Text("Predicted mitigation held for the small cast it came with, this session: "
+						+ "{0} action(s); no longer held after a larger hit: {1}", DataCenter.ProactiveMitigationHeld.Count,
+						DataCenter.SmallCastHoldRefuted.Count));
 				}
 
 				if (!Service.Config.MitigateBigAreaCastsEvenIfInterruptible)
 				{
 					ImGui.TextColored(ImGuiColors.DalamudGrey,
-						"Interruptible casts are never mitigated: \"Mitigate a big area cast even when "
-						+ "it is interruptible\" is off.");
+						Loc.Text("Interruptible casts are never mitigated: \"Mitigate a big area cast even when "
+						+ "it is interruptible\" is off."));
 				}
 				else
 				{
-					ImGui.Text("Mitigated although interruptible, this session: "
-						+ $"{DataCenter.MitigatedInterruptibleCast.Count} action(s)");
+					ImGui.Text(Loc.Text("Mitigated although interruptible, this session: "
+						+ "{0} action(s)", DataCenter.MitigatedInterruptibleCast.Count));
 				}
 			}
 
@@ -700,22 +692,22 @@ public partial class MainWindow
 			var label = $"{action.Name} ({action.RowId})";
 			if (potential != null && potential.TryGetValue(action.RowId, out var measured) && measured > 0f)
 			{
-				label += $"  -  {measured * 100f:F0}% unmitigated";
+				label += Loc.Text("  -  {0:F0}% unmitigated", measured * 100f);
 				if (DataCenter.AreaMitigationSkipped.ContainsKey(action.RowId))
 				{
-					label += ", mitigation withheld";
+					label += Loc.Text(", mitigation withheld");
 				}
 				if (DataCenter.HealedAheadOfAreaCast.ContainsKey(action.RowId))
 				{
-					label += ", healed ahead";
+					label += Loc.Text(", healed ahead");
 				}
 				if (DataCenter.MitigatedInterruptibleCast.ContainsKey(action.RowId))
 				{
-					label += ", mitigated although interruptible";
+					label += Loc.Text(", mitigated although interruptible");
 				}
 				if (DataCenter.ProactiveMitigationHeld.ContainsKey(action.RowId))
 				{
-					label += ", predicted mitigation held";
+					label += Loc.Text(", predicted mitigation held");
 				}
 			}
 			_ = ImGui.Selectable($"{label}##{idx}");
@@ -754,7 +746,7 @@ public partial class MainWindow
 			{
 				if (string.IsNullOrWhiteSpace(_actionPopupSearching))
 				{
-					ImGui.TextColored(M3.TextColor(ImGuiColors.DalamudYellow), "Enter a search term to filter actions.");
+					ImGui.TextColored(M3.TextColor(ImGuiColors.DalamudYellow), Loc.Text("Enter a search term to filter actions."));
 					if (!string.IsNullOrEmpty(_lastActionPopupSearching) || !string.IsNullOrEmpty(_lastActionPopupId))
 					{
 						_lastActionPopupId = string.Empty;
@@ -829,7 +821,7 @@ public partial class MainWindow
 
 					if (shown == 0)
 					{
-						ImGui.TextColored(M3.TextColor(ImGuiColors.DalamudRed), "No matching actions found.");
+						ImGui.TextColored(M3.TextColor(ImGuiColors.DalamudRed), Loc.Text("No matching actions found."));
 					}
 				}
 			}
@@ -1017,7 +1009,7 @@ public partial class MainWindow
 				void Reset() => removePosIndex = i;
 				var key = "Beneficial Positions" + i.ToString();
 				ImGuiHelper.DrawHotKeysPopup(key, string.Empty,
-					(UiString.ConfigWindow_List_Remove.GetDescription(), Reset, ["Delete"]));
+					(UiString.ConfigWindow_List_Remove.GetDescription(), Reset, [Loc.Text("Delete")]));
 				_ = ImGui.Selectable($"{pts[i]}##{i}");
 
 				ImGuiHelper.ExecuteHotKeysPopup(key, string.Empty, false,

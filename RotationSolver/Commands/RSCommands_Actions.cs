@@ -87,34 +87,13 @@ namespace RotationSolver.Commands
 			}
 
 			var player = Player.Object;
-			if (player != null && !DataCenter.IsPvP
-				&& NoCastingStatusHelper.PlayerHasNoCastingStatus(out var minStatusTime, out var damagesEveryAction))
-			{
-				// Pyretic, Causality: every action costs health for as long as the status lasts, so none goes out (A338).
-				if (damagesEveryAction)
-				{
-					return;
-				}
-
-				var remainingCastTime = player.TotalCastTime - player.CurrentCastTime;
-				if (minStatusTime > remainingCastTime && minStatusTime < NoCastingStatusHelper.ResolveWindow)
-				{
-					return;
-				}
-			}
-
-			// Nor when the action would still be under way as such a status lands: a GCD is chosen ahead of its press, and the
-			// landing has come closer since (A439).
+			// None under a status that damages every action, nor one that would still be under way when such a status lands or
+			// when the end of a carried one punishes acting: a GCD is chosen ahead of its press, and that moment has come closer
+			// since (concept 03, "Status, unter denen nicht gehandelt werden soll", A439, A1284).
 			if (player != null
-				&& ActionPenaltyWatch.WouldMeetLanding(nextAction is IBaseAction pressed ? pressed.Info.CastTime : 0f))
+				&& ActionPenaltyWatch.WouldMeetLanding(nextAction is IBaseAction pressed ? pressed.Info.CastTime : 0f, nextAction.AdjustedID))
 			{
 				ActionPenaltyWatch.NoteHold($"no press of {nextAction.Name}");
-				return;
-			}
-
-			if (DataCenter.BMRSpecialModeType == SpecialMode.Pyretic)
-			{
-				PluginLog.Verbose("Player has Pyretic special mode active, skipping action use to avoid potential issues.");
 				return;
 			}
 
@@ -125,7 +104,10 @@ namespace RotationSolver.Commands
 			}
 
 			// Any action begun ends the raise protection; it waits unless a heal or a defence is worth more now (A539).
-			if (StatusHelper.PlayerHasStatus(false, StatusID.Transcendent) && !MaySpendRaiseProtection(nextAction))
+			// With "Heal and protect yourself while the raise protection lasts" off nothing waits: its text says you act
+			// as usual right away (concept 11, "Nach der eigenen Wiederbelebung").
+			if (Service.Config.SpendRaiseProtection && StatusHelper.PlayerHasStatus(false, StatusID.Transcendent)
+				&& !MaySpendRaiseProtection(nextAction))
 			{
 				return;
 			}
@@ -353,8 +335,8 @@ namespace RotationSolver.Commands
 
 		private static void SwitchTargetForAction(IAction? action)
 		{
-			// A1008 (concept 23, "Das Ziel des Schlafs"): a sleep goes to the game with its own target id; targeting the sleeper
-			// made the auto-attack wake it 0.27 s after it landed.
+			// A1008 (concept 08, "Das Ziel des Schlafs"): a sleep goes to the game with its own target id; targeting
+			// the sleeper made the auto-attack wake it 0.27 s after it landed.
 			if (action is not BaseAction baseAct || baseAct.Target.Target is not IBattleChara target
 				|| SleepInterruptWatch.IsSleepAction(baseAct.ID))
 			{
@@ -379,87 +361,6 @@ namespace RotationSolver.Commands
 			{
 				Svc.Targets.Target = target;
 			}
-		}
-
-		// The raise protection (Transcendent) ends with the first action begun - a cast at its start, an instant, an item
-		// (measured in ten days of logs). It is spent on a heal, a defence or an HP potion that a heal or defence path
-		// chose, when an announced hit on the player lands only after it ends or a member is about to die, and no
-		// announced hit, marker or prediction can land while it lasts (concept 11, "Nach der eigenen Wiederbelebung",
-		// A539). One trace line per window and verdict.
-		private static bool MaySpendRaiseProtection(IAction nextAction)
-		{
-			if (!Service.Config.SpendRaiseProtection || !DataCenter.InCombat
-				|| (nextAction is not HpPotionItem
-					&& (nextAction is not IBaseAction action || !IBaseAction.ProtectiveChoices.Contains(action.ID))))
-			{
-				return false;
-			}
-
-			var remaining = RaiseProtection.Remaining;
-			if (remaining > _raiseTraceRemaining)
-			{
-				_raiseKeptTraced = _raiseSpentTraced = false;
-			}
-			_raiseTraceRemaining = remaining;
-
-			if (RaiseProtection.FirstWithin(remaining) is { } within)
-			{
-				if (!_raiseKeptTraced)
-				{
-					_raiseKeptTraced = true;
-					DefenseTrace.Line($"raise protection kept for {nextAction.Name}: {within.Name} can land within it"
-						+ $" ({within.LandsIn:F1} s, {remaining:F1} s left)");
-				}
-				return false;
-			}
-
-			string? reason = null;
-			if (RaiseProtection.FirstAfter(remaining, Service.Config.BMRRaidwideMitWindow, Service.Config.BMRTankbusterMitWindow)
-				is { } after)
-			{
-				reason = $"{after.Name} lands {after.LandsIn - remaining:F1} s after it";
-			}
-			else if (CriticalMemberName() is { } critical)
-			{
-				reason = $"{critical} is about to die";
-			}
-
-			if (reason == null)
-			{
-				return false;
-			}
-
-			if (!_raiseSpentTraced)
-			{
-				_raiseSpentTraced = true;
-				DefenseTrace.Line($"raise protection given up for {nextAction.Name}: {reason}, {remaining:F1} s left");
-			}
-			return true;
-		}
-
-		private static float _raiseTraceRemaining;
-		private static bool _raiseKeptTraced;
-		private static bool _raiseSpentTraced;
-
-		// The player or a party member in the heal chain's critical class (concept 07).
-		private static string? CriticalMemberName()
-		{
-			if (Player.Object is { } player && player.IsInCriticalClass())
-			{
-				return "you";
-			}
-
-			var party = DataCenter.PartyMembers;
-			for (var i = 0; i < party.Count; i++)
-			{
-				var member = party[i];
-				if (member != null && !member.IsDead && member.IsInCriticalClass())
-				{
-					return member.Name.TextValue;
-				}
-			}
-
-			return null;
 		}
 
 		// What "Turn off when you die" switched off in a fight, so that a raise in the same fight switches it back on
@@ -505,22 +406,27 @@ namespace RotationSolver.Commands
 
 				var diesInPvE = Service.Config.AutoOffWhenDead && DataCenter.Territory != null && !DataCenter.Territory.IsPvP
 					&& Player.Object.CurrentHp == 0;
+				var diesInPvP = Service.Config.AutoOffWhenDeadPvP && DataCenter.Territory != null && DataCenter.Territory.IsPvP
+					&& Player.Object.CurrentHp == 0;
 
 				// Turned off by death in a fight, by RSR's own state - not by AutoDuty, the henched mode or another plugin's
-				// IPC state, which keep theirs.
-				if (diesInPvE && DataCenter.State && DataCenter.InCombat && !DataCenter.IsAutoDuty && !DataCenter.IsHenched
+				// IPC state, which keep theirs. In PvP you return to the match on your own, in or out of combat.
+				if (((diesInPvE && DataCenter.InCombat) || diesInPvP) && DataCenter.State && !DataCenter.IsAutoDuty && !DataCenter.IsHenched
 					&& DataCenter.IpcOverrides == null)
 				{
 					_offByDeath = DataCenter.IsTargetOnly ? StateCommandType.TargetOnly
+						: DataCenter.IsPvPStateEnabled ? StateCommandType.PvP
 						: DataCenter.IsManual ? StateCommandType.Manual
 						: StateCommandType.Auto;
 					_offByDeathTerritory = DataCenter.TerritoryID;
-					DefenseTrace.Line($"RSR off: you died in combat (Turn off when you die), {_offByDeath} again if you are raised in this fight"
+					DefenseTrace.Line(diesInPvP ? $"RSR off: you died in PvP, {_offByDeath} again when you respawn"
+							+ (Service.Config.AutoOnWhenRespawnedPvP ? string.Empty : " - Turn back on when you respawn in PvP is off")
+						: $"RSR off: you died in combat (Turn off when you die), {_offByDeath} again if you are raised in this fight"
 						+ (Service.Config.AutoOnWhenRaised ? string.Empty : " - Turn back on when you are raised in combat is off"));
 				}
 
 				if (diesInPvE ||
-					(Service.Config.AutoOffWhenDeadPvP && DataCenter.Territory != null && DataCenter.Territory.IsPvP && Player.Object.CurrentHp == 0) ||
+					diesInPvP ||
 					(Service.Config.AutoOffPvPMatchEnd && Svc.Condition[ConditionFlag.PvPDisplayActive]) ||
 					(Service.Config.AutoOffCutScene && !DataCenter.IsAutoDuty && Svc.Condition[ConditionFlag.OccupiedInCutSceneEvent]) ||
 					(Service.Config.AutoOffSwitchClass && jobChanged) ||
@@ -532,6 +438,12 @@ namespace RotationSolver.Commands
 						CancelState();
 					}
 
+					// The match is over.
+					if (Svc.Condition[ConditionFlag.PvPDisplayActive])
+					{
+						_offByDeath = null;
+					}
+
 					ActionUpdater.AutoCancelTick = 0;
 					return;
 				}
@@ -540,16 +452,17 @@ namespace RotationSolver.Commands
 				// once he switched RSR himself, changed zones or the fight ended (wipe, return to the start).
 				if (_offByDeath is { } wasOn)
 				{
-					if (DataCenter.State || !DataCenter.InCombat || DataCenter.TerritoryID != _offByDeathTerritory)
+					var pvp = DataCenter.Territory?.IsPvP ?? false;
+					if (DataCenter.State || (!pvp && !DataCenter.InCombat) || DataCenter.TerritoryID != _offByDeathTerritory)
 					{
 						_offByDeath = null;
 					}
 					else if (Player.Object.CurrentHp > 0)
 					{
 						_offByDeath = null;
-						if (Service.Config.AutoOnWhenRaised)
+						if (pvp ? Service.Config.AutoOnWhenRespawnedPvP : Service.Config.AutoOnWhenRaised)
 						{
-							DefenseTrace.Line($"RSR on again ({wasOn}): raised in combat");
+							DefenseTrace.Line($"RSR on again ({wasOn}): {(pvp ? "back in the PvP match" : "raised in combat")}");
 							DoStateCommandType(wasOn);
 							return;
 						}

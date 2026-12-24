@@ -48,14 +48,9 @@ internal static partial class CancelCastUpdater
 		// already up. Both casts and their target are on screen, the party list shows them side by side.
 		var raiseLandsFirstElsewhere = RaiseLandsFirstElsewhere(player, castTarget);
 
-		// Cancel if a NoCastingStatus is about to resolve - same window and PvP exemption as DoAction, which still starts casts outside of it -
-		// or at once under one that damages every action, which DoAction does not act under at all (A338)
-		var hasNoCastingStatus = !DataCenter.IsPvP
-			&& NoCastingStatusHelper.PlayerHasNoCastingStatus(out var noCastingRemaining, out var damagesEveryAction)
-			&& (damagesEveryAction || noCastingRemaining < NoCastingStatusHelper.ResolveWindow);
-
-		// Cancel a cast that would still be under way when a status that damages every action lands on the player (A439).
-		var castMeetsPenalty = ActionPenaltyWatch.WouldMeetLanding(player.TotalCastTime - player.CurrentCastTime);
+		// Cancel a cast that would still be under way when acting does harm: a status that damages every action lies or lands,
+		// or the end of a carried one punishes acting (A439, A1284).
+		var castMeetsPenalty = ActionPenaltyWatch.WouldMeetLanding(player.TotalCastTime - player.CurrentCastTime, running: true);
 		if (castMeetsPenalty)
 		{
 			ActionPenaltyWatch.NoteHold("own cast cancelled");
@@ -66,20 +61,21 @@ internal static partial class CancelCastUpdater
 			&& castTarget.IsEnemy()
 			&& castTarget.HasStatus(false, StatusHelper.PvPGuardStatuses)
 			&& ((ActionID)player.CastActionId).GetActionFromID(true, RotationUpdater.CurrentRotationActions)
-				is IBaseAction { Setting.IgnoreGuard: false } casting && !ActionTooltip.HandlesGuard(casting.ID);
+				is IBaseAction { Setting.IgnoreGuard: false } casting && !ActionTooltip.HandlesGuard(casting.ID)
+			&& !PvPDamageTaken.GuardHalved(castTarget);
 
 		var bmrForceCancelCast = Service.Config.UseBmrTimeline
 			&& (DataCenter.BMRForceCancelCast || DataCenter.BMRForceCancelCastAI);
 
-		if (stopForDeadTarget || hasNoCastingStatus || castMeetsPenalty || tarHasRaise || raiseLandsFirstElsewhere || tarHasGuard || bmrForceCancelCast || ShouldStopHealing(player, castTarget))
+		if (stopForDeadTarget || castMeetsPenalty || tarHasRaise || raiseLandsFirstElsewhere || tarHasGuard || bmrForceCancelCast || ShouldStopHealing(player, castTarget))
 		{
 			var uiState = UIState.Instance();
 			if (uiState != null)
 			{
 				uiState->Hotbar.CancelCast();
 				OwnCancelAt = DateTime.Now;
-				TraceCancel(player, stopForDeadTarget ? "target dead" : hasNoCastingStatus ? "no-casting status resolves"
-					: castMeetsPenalty ? "a status that damages every action lands" : tarHasRaise ? "target already raised"
+				TraceCancel(player, stopForDeadTarget ? "target dead"
+					: castMeetsPenalty ? "acting does harm before it ends" : tarHasRaise ? "target already raised"
 					: raiseLandsFirstElsewhere ? "another raise lands first" : tarHasGuard ? "target under Guard"
 					: bmrForceCancelCast ? "BossMod asks to cancel (mechanic or its AI)" : "heal no longer needed");
 			}
@@ -119,20 +115,19 @@ internal static partial class CancelCastUpdater
 	private static bool ShouldStopHealing(IPlayerCharacter player, IBattleChara? castTarget)
 	{
 		if (!Service.Config.StopHealingAfterThresholdExperimental2 || castTarget == null
-			|| ((ActionID)player.CastActionId).GetActionFromID(true, RotationUpdater.CurrentRotationActions)
+			|| ((ActionID)player.CastActionId).GetActionFromID(true, RotationUpdater.CurrentRotationActions, RotationUpdater.CurrentDutyRotationActions)
 				is not IBaseAction { Setting.GCDSingleHeal: true })
 		{
 			return false;
 		}
 
-		var needed = StateUpdater.NeedsSingleHealSpell(castTarget);
-
 		// A cast is new when it is not the one recorded or its bar has started over.
 		if (_singleHealCast.Action != player.CastActionId || _singleHealCast.Target != castTarget.GameObjectId
 			|| player.CurrentCastTime < _singleHealCast.Elapsed)
 		{
-			_singleHealCast = (player.CastActionId, castTarget.GameObjectId, player.CurrentCastTime, needed, castTarget.CurrentHp,
-				DateTime.Now.AddSeconds(-player.CurrentCastTime), false, false);
+			var downtime = CustomRotation.IsDowntimeHeal(player.CastActionId, castTarget.GameObjectId);
+			_singleHealCast = (player.CastActionId, castTarget.GameObjectId, player.CurrentCastTime, NeedsHeal(castTarget, downtime), castTarget.CurrentHp,
+				DateTime.Now.AddSeconds(-player.CurrentCastTime), false, false, HealFromOthers.LandedTotal(castTarget.GameObjectId), downtime);
 			return false;
 		}
 
@@ -145,21 +140,23 @@ internal static partial class CancelCastUpdater
 			return false;
 		}
 
-		if (!DataCenter.InCombat || CustomRotation.HealingWhileDoingNothing
+		if (!DataCenter.InCombat
 			|| DataCenter.CommandNextAction?.AdjustedID == player.CastActionId
-			|| !_singleHealCast.NeededAtStart || needed || castTarget.CurrentHp <= _singleHealCast.HpAtStart)
+			|| !_singleHealCast.NeededAtStart || castTarget.CurrentHp <= _singleHealCast.HpAtStart
+			|| NeedsHeal(castTarget, _singleHealCast.Downtime))
 		{
 			return false;
 		}
 
+		// The healing of others has to be what ends his need: he would still have it without them (A1318).
 		HealFromOthers.Follow(castTarget);
-		if (!HealFromOthers.LandedSince(castTarget.GameObjectId, _singleHealCast.Start))
+		if (!HealFromOthers.LandedSince(castTarget.GameObjectId, _singleHealCast.Start) || !OthersMadeItNeedless(castTarget))
 		{
 			if (!_singleHealCast.Kept)
 			{
 				_singleHealCast.Kept = true;
 				DefenseTrace.Line($"heal kept: {castTarget.Name.TextValue} rose from {_singleHealCast.HpAtStart} to "
-					+ $"{castTarget.CurrentHp} HP during the cast, above the single heal threshold, with no healing by others");
+					+ $"{castTarget.CurrentHp} HP during the cast, above the single heal threshold, not by the healing of others");
 			}
 
 			return false;

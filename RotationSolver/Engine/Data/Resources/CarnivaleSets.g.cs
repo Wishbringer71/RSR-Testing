@@ -10,206 +10,209 @@ namespace RotationSolver.Engine.Data.Resources;
 /// </summary>
 internal static class CarnivaleSets
 {
-	/// <summary>One point of a guide's list: required or recommended, only examples ("such as"), a filler, its spells.</summary>
-	internal readonly record struct Pick(bool Required, bool Example, bool Filler, uint[] Spells);
+	/// <summary>What a point asks for: only the spells it names, or a kind of spell its example shows.</summary>
+	internal enum Kind : byte { Named, PhysicalAbility, Stun, Heal, Filler }
+
+	/// <summary>One point of a guide's list: required or recommended, its kind and the example of it (0 without), its spells.</summary>
+	internal readonly record struct Pick(bool Required, Kind Kind, uint Example, uint[] Spells);
 
 	internal static readonly Dictionary<int, Pick[]> Stages = new()
 	{
 		[1] =
 		[
-			new(false, false, false, [33]),
-			new(false, false, false, [92]),
+			new(false, Kind.Named, 0, [33]),
+			new(false, Kind.Named, 0, [92]),
 		],
 		[2] =
 		[
-			new(false, true, true, [1]),
-			new(false, true, true, [63]),
-			new(false, true, true, [11]),
-			new(false, true, true, [53]),
-			new(false, true, true, [19]),
-			new(false, true, true, [52]),
-			new(false, false, false, [24]),
-			new(false, false, false, [33]),
-			new(false, false, false, [92]),
+			new(false, Kind.Filler, 1, [1]),
+			new(false, Kind.Filler, 63, [63]),
+			new(false, Kind.Filler, 11, [11]),
+			new(false, Kind.Filler, 53, [53]),
+			new(false, Kind.Filler, 19, [19]),
+			new(false, Kind.Filler, 52, [52]),
+			new(false, Kind.Named, 0, [24]),
+			new(false, Kind.Named, 0, [33]),
+			new(false, Kind.Named, 0, [92]),
 		],
 		[3] =
 		[
-			new(false, true, true, [1]),
-			new(false, false, false, [24]),
+			new(false, Kind.Filler, 1, [1]),
+			new(false, Kind.Named, 0, [24]),
 		],
 		[4] =
 		[
-			new(false, true, true, [53]),
-			new(false, true, true, [19]),
-			new(false, false, false, [33]),
-			new(false, false, false, [92]),
+			new(false, Kind.Filler, 53, [53]),
+			new(false, Kind.Filler, 19, [19]),
+			new(false, Kind.Named, 0, [33]),
+			new(false, Kind.Named, 0, [92]),
 		],
 		[5] =
 		[
-			new(true, false, false, [36, 42]),
-			new(false, false, false, [33]),
-			new(false, false, false, [92]),
+			new(true, Kind.Named, 0, [36, 42]),
+			new(false, Kind.Named, 0, [33]),
+			new(false, Kind.Named, 0, [92]),
 		],
 		[6] =
 		[
-			new(false, false, true, [53]),
-			new(false, false, false, [33]),
-			new(false, false, false, [92]),
+			new(false, Kind.Filler, 53, [53]),
+			new(false, Kind.Named, 0, [33]),
+			new(false, Kind.Named, 0, [92]),
 		],
 		[7] =
 		[
-			new(true, false, false, [31]),
+			new(true, Kind.Named, 0, [31]),
 		],
 		[8] =
 		[
-			new(false, false, false, [24]),
-			new(false, false, false, [33]),
-			new(false, false, false, [92]),
+			new(false, Kind.Named, 0, [24]),
+			new(false, Kind.Named, 0, [33]),
+			new(false, Kind.Named, 0, [92]),
 		],
 		[9] =
 		[
-			new(false, true, true, [1]),
-			new(false, true, true, [63]),
-			new(false, true, true, [11]),
-			new(false, true, true, [53]),
-			new(false, true, true, [19]),
-			new(false, true, true, [52]),
-			new(false, false, false, [24]),
+			new(false, Kind.Filler, 1, [1]),
+			new(false, Kind.Filler, 63, [63]),
+			new(false, Kind.Filler, 11, [11]),
+			new(false, Kind.Filler, 53, [53]),
+			new(false, Kind.Filler, 19, [19]),
+			new(false, Kind.Filler, 52, [52]),
+			new(false, Kind.Named, 0, [24]),
 		],
 		[10] =
 		[
-			new(false, false, false, [24]),
+			new(false, Kind.Named, 0, [24]),
 		],
 		[11] =
 		[
-			new(false, false, false, [97]),
+			new(false, Kind.Named, 0, [97]),
 		],
 		[12] =
 		[
-			new(false, true, true, [1]),
-			new(true, false, false, [16, 107]),
-			new(true, true, false, [23]),
+			new(false, Kind.Filler, 1, [1]),
+			new(true, Kind.Named, 0, [16, 107]),
+			new(true, Kind.Stun, 23, [23]),
 		],
 		[13] =
 		[
-			new(false, false, false, [24]),
-			new(false, false, false, [33]),
-			new(false, false, false, [92]),
+			new(false, Kind.Named, 0, [24]),
+			new(false, Kind.Named, 0, [33]),
+			new(false, Kind.Named, 0, [92]),
 		],
 		[14] =
 		[
-			new(true, false, false, [7]),
+			new(true, Kind.Named, 0, [7]),
 		],
 		[15] =
 		[
-			new(false, false, false, [24]),
+			new(false, Kind.Named, 0, [24]),
 		],
 		[16] =
 		[
-			new(false, false, false, [29]),
+			new(false, Kind.Named, 0, [29]),
 		],
 		[17] =
 		[
-			new(false, false, false, [24]),
-			new(false, false, false, [33]),
-			new(false, false, false, [92]),
+			new(false, Kind.Named, 0, [24]),
+			new(false, Kind.Named, 0, [33]),
+			new(false, Kind.Named, 0, [92]),
 		],
 		[18] =
 		[
-			new(false, false, false, [33]),
-			new(false, false, false, [92]),
+			new(false, Kind.Named, 0, [33]),
+			new(false, Kind.Named, 0, [92]),
 		],
 		[19] =
 		[
-			new(false, false, false, [37]),
-			new(false, false, false, [24]),
+			new(false, Kind.Named, 0, [37]),
+			new(false, Kind.Named, 0, [24]),
 		],
 		[20] =
 		[
-			new(false, true, true, [19]),
-			new(false, false, false, [8]),
-			new(false, false, false, [64]),
-			new(false, false, false, [39]),
-			new(false, false, false, [20]),
-			new(true, false, false, [29]),
-			new(false, false, false, [24]),
+			new(false, Kind.Filler, 19, [19]),
+			new(false, Kind.Named, 0, [8]),
+			new(false, Kind.Named, 0, [64]),
+			new(false, Kind.Named, 0, [39]),
+			new(false, Kind.Named, 0, [20]),
+			new(true, Kind.Named, 0, [29]),
+			new(false, Kind.Named, 0, [24]),
 		],
 		[21] =
 		[
-			new(false, false, false, [24]),
-			new(false, false, false, [33]),
-			new(false, false, false, [92]),
+			new(false, Kind.Named, 0, [24]),
+			new(false, Kind.Named, 0, [33]),
+			new(false, Kind.Named, 0, [92]),
 		],
 		[22] =
 		[
-			new(false, false, false, [31]),
+			new(false, Kind.Named, 0, [31]),
 		],
 		[23] =
 		[
-			new(true, false, false, [29]),
+			new(true, Kind.Named, 0, [29]),
 		],
 		[24] =
 		[
-			new(false, false, false, [29, 73]),
-			new(false, false, false, [24]),
+			new(false, Kind.Named, 0, [29, 73]),
+			new(false, Kind.Named, 0, [24]),
 		],
 		[25] =
 		[
-			new(true, false, false, [7]),
+			new(true, Kind.Named, 0, [7]),
 		],
 		[26] =
 		[
-			new(false, true, true, [11]),
-			new(true, false, false, [73]),
-			new(true, false, false, [57]),
-			new(false, false, false, [24]),
+			new(false, Kind.Filler, 11, [11]),
+			new(true, Kind.Named, 0, [73]),
+			new(true, Kind.Named, 0, [57]),
+			new(false, Kind.Named, 0, [24]),
 		],
 		[27] =
 		[
-			new(false, false, false, [97]),
-			new(true, true, true, [1]),
-			new(true, false, false, [31, 97]),
+			new(false, Kind.Named, 0, [97]),
+			new(true, Kind.Filler, 1, [1]),
+			new(true, Kind.Named, 0, [31, 97]),
 		],
 		[28] =
 		[
-			new(false, true, true, [86, 19]),
-			new(true, true, false, [73, 58]),
-			new(false, false, false, [24]),
+			new(false, Kind.Filler, 19, [86, 19]),
+			new(true, Kind.Heal, 73, [73, 58]),
+			new(false, Kind.Named, 0, [24]),
 		],
 		[29] =
 		[
-			new(false, true, true, [63]),
-			new(false, true, true, [53, 74]),
-			new(false, false, false, [47]),
-			new(true, false, false, [29]),
-			new(true, false, false, [73]),
-			new(false, false, false, [24]),
+			new(false, Kind.Filler, 63, [63]),
+			new(false, Kind.Filler, 53, [53, 74]),
+			new(false, Kind.Named, 0, [47]),
+			new(true, Kind.Named, 0, [29]),
+			new(true, Kind.Named, 0, [73]),
+			new(false, Kind.Named, 0, [24]),
 		],
 		[30] =
 		[
-			new(false, true, true, [52]),
-			new(false, true, true, [63]),
-			new(false, true, true, [19]),
-			new(true, false, false, [73]),
+			new(false, Kind.Filler, 52, [52]),
+			new(false, Kind.Filler, 63, [63]),
+			new(false, Kind.Filler, 19, [19]),
+			new(true, Kind.Named, 0, [73]),
 		],
 		[31] =
 		[
-			new(true, false, false, [29]),
-			new(true, false, false, [73]),
-			new(true, false, false, [57]),
-			new(false, false, false, [24]),
+			new(true, Kind.Named, 0, [29]),
+			new(true, Kind.Named, 0, [73]),
+			new(true, Kind.Named, 0, [57]),
+			new(false, Kind.Named, 0, [24]),
 		],
 		[32] =
 		[
-			new(false, false, false, [13]),
-			new(false, true, false, [102]),
-			new(true, false, false, [73]),
-			new(true, false, false, [29, 30]),
-			new(true, false, false, [33]),
-			new(true, false, false, [92]),
-			new(true, false, false, [24]),
-			new(true, false, false, [7]),
-			new(true, true, true, [105]),
+			new(false, Kind.Named, 0, [13]),
+			new(false, Kind.PhysicalAbility, 102, [102]),
+			new(true, Kind.Named, 0, [73]),
+			new(true, Kind.Named, 0, [29, 30]),
+			new(true, Kind.Named, 0, [33]),
+			new(true, Kind.Named, 0, [92]),
+			new(true, Kind.Named, 0, [24]),
+			new(true, Kind.Named, 0, [7]),
+			new(true, Kind.Filler, 105, [105]),
 		],
 	};
 }

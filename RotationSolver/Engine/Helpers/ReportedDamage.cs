@@ -5,147 +5,325 @@ using ECommons.Hooks.ActionEffectTypes;
 namespace RotationSolver.Engine.Helpers;
 
 /// <summary>
-/// Damage the game has reported on the player and not yet taken from his health (concept 09, "Ein gemeldeter Treffer, der
-/// tötet", A617).
+/// Damage the game has reported on the player or a party member and not yet taken from his health (concept 09, "Ein
+/// gemeldeter Treffer, der tötet", A617; concept 07, "Der gemeldete Treffer", A1276).
 /// </summary>
 /// <remarks>
 /// <para>The game reports a hit (its action effect) before it takes the health: measured over 690 hits on the player,
 /// the result came 0.58 s later in the median, within 1.34 s for 95 %, at the longest 3.6 s (ACT line 21/22
 /// against line 37 of the same sequence). The client keeps the reported effects per character and marks each confirmed
 /// once its result arrives (<c>BattleChara.ActionEffectHandler.IncomingEffects</c>, <c>TargetConfirmed</c>; ClientStructs
-/// 0adb2e5). This reads that list for the player.</para>
+/// 0adb2e5). This reads that list for the player and for every member of his party.</para>
 ///
-/// <para>An entry counts until the game confirms it or the player's health and barrier have fallen by it since it was first
-/// seen. One that never lands - damage past death, under an invulnerability, all of it in a barrier - ends after the longest
-/// wait from report to damage measured in this session, a GCD before the first. What stood in the list when
+/// <para>The report names what is left after the barrier: over 4,765 hits on members behind one, the health alone fell by it in
+/// 4,580 (A1275). So it is held against the health, never against health and barrier.</para>
+///
+/// <para>An entry counts until the game confirms it or the health has fallen by it since it was first
+/// seen. Each fall belongs to one entry, the confirmed one or else the oldest it covers, and lowers the health the others are
+/// held against: over 59,624 landed hits, one landing ended 4,902 others still on their way when each was held against
+/// the whole fall, 42 this way (A1537). One that never lands - damage past death, under an invulnerability - ends after a GCD, or after the longest
+/// wait from report to damage measured in this session where that is longer. What stood in the list when
 /// the reading began - on loading, after a death, in a new area - never counts: the server's sequence only rises.</para>
 ///
 /// <para>This answers what is on its way; what to do about it is the tank rule's
-/// (<c>CustomRotation.InvulnerabilityAgainstReportedDeath</c>).</para>
+/// (<c>CustomRotation.InvulnerabilityAgainstReportedDeath</c>) and healing's (<see cref="ObjectHelper.ReportedLoss"/>).</para>
 /// </remarks>
 internal static unsafe class ReportedDamage
 {
-	// When each unconfirmed entry was first seen, and the player's health and barrier then: its landing is a fall by its amount.
-	private readonly record struct Seen(long Tick, long EffectiveHp);
+	// When each unconfirmed entry was first seen, and the health then, less what other entries took since: its landing is a
+	// fall by its amount.
+	private sealed class Seen(long tick, long hp, uint amount)
+	{
+		public readonly long Tick = tick;
+		public readonly uint Amount = amount;
+		public long Hp = hp;
+	}
 
-	private static readonly Dictionary<uint, Seen> _firstSeen = [];
-	// Entries that have landed by the fall of health and barrier, kept until the list drops them: measured once, never again
-	// counted (measured every frame, the longest wait grew by a frame at a time to 100 s, A634).
-	private static readonly HashSet<uint> _landed = [];
-	private static readonly HashSet<uint> _present = [];
-	private static readonly List<uint> _gone = [];
-	private static uint _baseline;
-	private static bool _reading;
+	private static readonly Watch _player = new();
+	private static readonly Dictionary<ulong, Watch> _members = [];
+	private static readonly HashSet<ulong> _inParty = [];
+	private static readonly List<ulong> _left = [];
 	private static uint _territory;
 	private static long _longestWaitMs;
 
 	/// <summary>The damage reported on the player and not yet taken from his health, in HP.</summary>
-	internal static uint Pending { get; private set; }
+	internal static uint Pending => _player.Pending;
+
+	/// <summary>The damage reported on this character and not yet taken from the health: the player or a party member, else 0.</summary>
+	internal static uint PendingOn(ulong id)
+	{
+		return Player.Object is { } player && player.GameObjectId == id ? _player.Pending
+			: _members.TryGetValue(id, out var watch) ? watch.Pending
+			: 0;
+	}
 
 	/// <summary>
-	/// Reads the client's list once per frame, on the game thread.
+	/// How long an entry may stay unconfirmed: the longest wait measured in this session, never below a GCD - a small early
+	/// maximum would end an entry before it lands.
 	/// </summary>
-	internal static void Update()
+	internal static long LongestWaitMs => Math.Max(_longestWaitMs, (long)TimeSpan.FromSeconds(DataCenter.DefaultGCDTotal).TotalMilliseconds);
+
+	/// <summary>Where the effect of <paramref name="sequence"/> stands in the client's list of <paramref name="who"/>.</summary>
+	internal static ReportState StateOf(IBattleChara who, uint sequence)
 	{
-		Pending = 0;
-		var player = Player.Object;
-		if (player == null || player.IsDead || player.Address == nint.Zero || DataCenter.TerritoryID != _territory)
+		if (who.Address == nint.Zero)
+		{
+			return ReportState.Missing;
+		}
+
+		foreach (ref readonly var entry in who.Struct()->ActionEffectHandler.IncomingEffects)
+		{
+			if (entry.GlobalSequence == sequence)
+			{
+				return entry.TargetConfirmed ? ReportState.Confirmed : ReportState.Open;
+			}
+		}
+
+		return ReportState.Missing;
+	}
+
+	/// <summary>
+	/// Reads the client's list once per frame, on the game thread; the party's too where its list was read this frame
+	/// (<paramref name="party"/>), as an older one may name a member who is gone.
+	/// </summary>
+	internal static void Update(bool party)
+	{
+		if (DataCenter.TerritoryID != _territory)
 		{
 			_territory = DataCenter.TerritoryID;
+			_player.Forget();
+			_members.Clear();
+			return;
+		}
+
+		var player = Player.Object;
+		if (player == null)
+		{
+			_player.Forget();
+			_members.Clear();
+			return;
+		}
+
+		_player.Read(player);
+		if (!party)
+		{
+			_members.Clear();
+			return;
+		}
+
+		_inParty.Clear();
+		var members = DataCenter.PartyMembers;
+		for (var i = 0; i < members.Count; i++)
+		{
+			var member = members[i];
+			if (member == null || !member.IsValid() || member.GameObjectId == player.GameObjectId)
+			{
+				continue;
+			}
+
+			var id = member.GameObjectId;
+			_ = _inParty.Add(id);
+			if (!_members.TryGetValue(id, out var watch))
+			{
+				_members[id] = watch = new Watch();
+			}
+
+			watch.Read(member);
+		}
+
+		_left.Clear();
+		foreach (var id in _members.Keys)
+		{
+			if (!_inParty.Contains(id))
+			{
+				_left.Add(id);
+			}
+		}
+
+		foreach (var id in _left)
+		{
+			_ = _members.Remove(id);
+		}
+	}
+
+	// One character's list.
+	private sealed class Watch
+	{
+		private readonly Dictionary<uint, Seen> _firstSeen = [];
+		// Entries that have landed by the fall of health, kept until the list drops them: measured once, never again
+		// counted (measured every frame, the longest wait grew by a frame at a time to 100 s, A634).
+		private readonly HashSet<uint> _landed = [];
+		private readonly HashSet<uint> _present = [];
+		private readonly List<uint> _gone = [];
+		private readonly List<uint> _open = [];
+		private uint _baseline;
+		private bool _reading;
+		private long _fatalSince;
+
+		internal uint Pending { get; private set; }
+
+		internal void Forget()
+		{
+			Pending = 0;
 			_firstSeen.Clear();
 			_landed.Clear();
 			_reading = false;
-			return;
+			_fatalSince = 0;
 		}
 
-		var handler = &player.Struct()->ActionEffectHandler;
-		if (!_reading)
+		internal void Read(IBattleChara who)
 		{
-			// What stands in the list already - an earlier death's overkill, an area left - is never confirmed and never counts.
-			_baseline = 0;
-			foreach (ref readonly var entry in handler->IncomingEffects)
+			Pending = 0;
+			if (who.IsDead || who.Address == nint.Zero)
 			{
-				_baseline = Math.Max(_baseline, entry.GlobalSequence);
+				TraceFatal(who, 0);
+				Forget();
+				return;
 			}
 
-			_reading = true;
-			return;
-		}
-
-		var now = Environment.TickCount64;
-		long effectiveHp = player.CurrentHp + player.GetObjectShield();
-		var window = _longestWaitMs > 0 ? _longestWaitMs : (long)TimeSpan.FromSeconds(DataCenter.DefaultGCDTotal).TotalMilliseconds;
-		_present.Clear();
-		foreach (ref readonly var entry in handler->IncomingEffects)
-		{
-			var sequence = entry.GlobalSequence;
-			// The list is the one of effects coming in on the player, as BossModReborn reads it per actor (WorldStateGameSync).
-			if (sequence <= _baseline)
+			var handler = &who.Struct()->ActionEffectHandler;
+			if (!_reading)
 			{
-				continue;
-			}
-
-			if (_landed.Contains(sequence))
-			{
-				_ = _present.Add(sequence);
-				continue;
-			}
-
-			if (entry.TargetConfirmed)
-			{
-				if (_firstSeen.Remove(sequence, out var confirmed))
+				// What stands in the list already - an earlier death's overkill, an area left - is never confirmed and never counts.
+				_baseline = 0;
+				foreach (ref readonly var entry in handler->IncomingEffects)
 				{
-					MeasureWait(now - confirmed.Tick);
+					_baseline = Math.Max(_baseline, entry.GlobalSequence);
 				}
 
-				continue;
+				_reading = true;
+				return;
 			}
 
-			var amount = DamageOf(entry.Effects);
-			if (amount == 0)
+			var now = Environment.TickCount64;
+			long hp = who.CurrentHp;
+			var window = LongestWaitMs;
+
+			// The confirmed ones first: their falls are theirs, before an open entry is held against the health.
+			if (_firstSeen.Count > 0)
 			{
-				continue;
+				foreach (ref readonly var entry in handler->IncomingEffects)
+				{
+					if (entry.TargetConfirmed && _firstSeen.TryGetValue(entry.GlobalSequence, out var confirmed))
+					{
+						Land(entry.GlobalSequence, confirmed, now);
+					}
+				}
 			}
 
-			_ = _present.Add(sequence);
-			if (!_firstSeen.TryGetValue(sequence, out var first))
+			_present.Clear();
+			_open.Clear();
+			foreach (ref readonly var entry in handler->IncomingEffects)
 			{
-				first = new Seen(now, effectiveHp);
-				_firstSeen[sequence] = first;
+				var sequence = entry.GlobalSequence;
+				// The list is the one of effects coming in on this character, as BossModReborn reads it per actor
+				// (WorldStateGameSync).
+				if (sequence <= _baseline)
+				{
+					continue;
+				}
+
+				if (_landed.Contains(sequence))
+				{
+					_ = _present.Add(sequence);
+					continue;
+				}
+
+				if (entry.TargetConfirmed)
+				{
+					continue;
+				}
+
+				var amount = DamageOf(entry.Effects);
+				if (amount == 0)
+				{
+					continue;
+				}
+
+				_ = _present.Add(sequence);
+				if (!_firstSeen.ContainsKey(sequence))
+				{
+					_firstSeen[sequence] = new Seen(now, hp, amount);
+				}
+
+				_open.Add(sequence);
 			}
 
-			// Health and barrier have fallen by it since it was first seen: it has landed, whether or not the confirmation flag
-			// was set - what counts on the flag alone would linger a whole window and add itself to the next hit.
-			if (effectiveHp + amount <= first.EffectiveHp)
+			// The oldest first: the server takes them in the order it reported them.
+			_open.Sort();
+			foreach (var sequence in _open)
 			{
-				MeasureWait(now - first.Tick);
+				var first = _firstSeen[sequence];
+
+				// The health has fallen by it since it was first seen: it has landed, whether or not the confirmation flag
+				// was set - what counts on the flag alone would linger a whole window and add itself to the next hit.
+				// One past its window will not land and takes no other's fall.
+				if (now - first.Tick <= window && hp + first.Amount <= first.Hp)
+				{
+					Land(sequence, first, now);
+					_ = _landed.Add(sequence);
+				}
+			}
+
+			// An entry overwritten in the list before it was confirmed is gone with it.
+			_gone.Clear();
+			foreach (var sequence in _firstSeen.Keys)
+			{
+				if (!_present.Contains(sequence))
+				{
+					_gone.Add(sequence);
+				}
+			}
+
+			foreach (var sequence in _gone)
+			{
 				_ = _firstSeen.Remove(sequence);
-				_ = _landed.Add(sequence);
-				continue;
 			}
 
-			if (now - first.Tick <= window)
+			foreach (var first in _firstSeen.Values)
 			{
-				Pending += amount;
+				if (now - first.Tick <= window)
+				{
+					Pending += first.Amount;
+				}
 			}
+
+			_landed.IntersectWith(_present);
+			TraceFatal(who, now);
 		}
 
-		// An entry overwritten in the list before it was confirmed is gone with it.
-		_gone.Clear();
-		foreach (var sequence in _firstSeen.Keys)
+		// This entry has landed: its fall of the health is spent for the others still on their way.
+		private void Land(uint sequence, Seen landed, long now)
 		{
-			if (!_present.Contains(sequence))
-			{
-				_gone.Add(sequence);
-			}
-		}
-
-		foreach (var sequence in _gone)
-		{
+			MeasureWait(now - landed.Tick);
 			_ = _firstSeen.Remove(sequence);
+			foreach (var other in _firstSeen.Values)
+			{
+				other.Hp -= landed.Amount;
+			}
 		}
 
-		_landed.IntersectWith(_present);
+		// One line when the reported damage reaches the health, one for what came of it. By job, never by name.
+		private void TraceFatal(IBattleChara who, long now)
+		{
+			var fatal = Pending > 0 && Pending >= who.CurrentHp && !who.IsDead;
+			if (fatal == _fatalSince > 0)
+			{
+				return;
+			}
+
+			var job = who.ClassJob.Value.Abbreviation.ExtractText();
+			if (fatal)
+			{
+				_fatalSince = now;
+				DefenseTrace.Line($"reported death: {Pending} on {job} at {who.CurrentHp} of {who.MaxHp} HP");
+				return;
+			}
+
+			// The client marks him dead a few frames after his health has reached zero.
+			DefenseTrace.Line($"reported death: {job} {(who.IsDead || who.CurrentHp == 0 ? "died" : "lived")} after {Environment.TickCount64 - _fatalSince} ms");
+			_fatalSince = 0;
+		}
 	}
 
 	private static void MeasureWait(long waitMs)
@@ -177,4 +355,17 @@ internal static unsafe class ReportedDamage
 
 		return sum;
 	}
+}
+
+/// <summary>Where a reported effect stands in the client's list (<see cref="ReportedDamage.StateOf"/>).</summary>
+internal enum ReportState
+{
+	/// <summary>Not in the list: not entered yet, or overwritten.</summary>
+	Missing,
+
+	/// <summary>Reported, its result still to come.</summary>
+	Open,
+
+	/// <summary>Its result has arrived.</summary>
+	Confirmed,
 }

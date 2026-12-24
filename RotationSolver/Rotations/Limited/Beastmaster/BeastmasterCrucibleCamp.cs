@@ -8,9 +8,10 @@ using FFXIVClientStructs.FFXIV.Component.GUI;
 namespace RotationSolver.Rotations.Limited.Beastmaster;
 
 /// <summary>
-/// K10 of the Crucible (concept 21, "K10 – Zwischen den Kämpfen", Campsite, A564): at a campsite RSR picks who rests with
-/// the player - familiars only when he still comes out at full HP, so he never comes out worse than resting alone; the
-/// number that brings the familiars the most HP, the most hurt standing, unfed ones. Resting stays his click.
+/// K10 of the Crucible (concept 21, "K10 – Zwischen den Kämpfen", Campsite, A564, A661): at a campsite RSR picks who rests
+/// with the player - familiars only while the player's HP after the rest still carry the heaviest way to the next campsite,
+/// each fight at its learned load, full HP where a fight on those ways was never measured; the number that brings the
+/// familiars the most HP, the most hurt standing, unfed ones. Resting stays the player's click.
 /// </summary>
 public partial class BeastmasterRotation
 {
@@ -40,22 +41,22 @@ public partial class BeastmasterRotation
 	private static string _finalRestTraced = string.Empty;
 
 	/// <summary>One familiar the campsite window recommends to rest, and why.</summary>
-	public readonly record struct CrucibleCampPick(BeastmasterPet Pet, float Share, string Why);
+	public readonly record struct CrucibleCampPick(BeastmasterPet Pet, float Share, Phrase Why);
 
 	/// <summary>Whether the campsite window is open and RSR reads it.</summary>
 	public static bool CrucibleCampOpen { get; private set; }
 
 	/// <summary>What RSR selects here without a click, and why.</summary>
-	public static string CrucibleCampSummary { get; private set; } = string.Empty;
+	public static Phrase CrucibleCampSummary { get; private set; } = Phrase.None;
 
 	/// <summary>K14: at the last campsite before the final fight, who should rest for it; empty elsewhere.</summary>
 	public static IReadOnlyList<CrucibleCampPick> CrucibleCampRecommendation { get; private set; } = [];
 
 	/// <summary>K14: what the recommendation leaves the player with, for the window.</summary>
-	public static string CrucibleCampOutcome { get; private set; } = string.Empty;
+	public static Phrase CrucibleCampOutcome { get; private set; } = Phrase.None;
 
 	/// <summary>K14: while a familiar is to be fed, the familiar the feed is meant for; empty otherwise.</summary>
-	public static string CrucibleFeedTarget { get; private set; } = string.Empty;
+	public static Phrase CrucibleFeedTarget { get; private set; } = Phrase.None;
 
 	/// <summary>The window's "Apply": the recommendation is selected, one click at a time; resting stays the player's click.</summary>
 	public static void RequestCrucibleCamp()
@@ -103,9 +104,9 @@ public partial class BeastmasterRotation
 			|| !active || party->Mode != CampsiteMode || !visible || _feedFlow)
 		{
 			CrucibleCampOpen = false;
-			CrucibleCampSummary = string.Empty;
+			CrucibleCampSummary = Phrase.None;
 			CrucibleCampRecommendation = [];
-			CrucibleCampOutcome = string.Empty;
+			CrucibleCampOutcome = Phrase.None;
 			_campsiteRequested = null;
 			_campsiteLimit = null;
 			_campsiteHeld = false;
@@ -137,8 +138,6 @@ public partial class BeastmasterRotation
 
 		if (ReadOfferedShare(selected.Count, filling))
 		{
-			// K15 (A691): the game offers the rest's share - the prompt before a rest.
-			NoteRestOffered();
 			return;
 		}
 
@@ -205,11 +204,12 @@ public partial class BeastmasterRotation
 		// Schlaflose Nächte (1,000).
 		if (NoRestBonusStands && NeedsNoRestOrFeed(true, out var restless))
 		{
-			CrucibleCampSummary = $"RSR advises walking on without a rest - {restless}; a rest ends the bonus Schlaflose Nächte (1,000 points)";
+			CrucibleCampSummary = Loc.Say($"RSR advises walking on without a rest - {restless}; a rest ends the bonus {BonusWords(CrucibleBoard.ScoreBonus.SleeplessSurvival)} (1,000 points)");
 			CrucibleCampRecommendation = [];
-			if (_campsiteTraced != CrucibleCampSummary)
+			var advice = CrucibleCampSummary.ToString();
+			if (_campsiteTraced != advice)
 			{
-				_campsiteTraced = CrucibleCampSummary;
+				_campsiteTraced = advice;
 				DefenseTrace.Line($"crucible campsite: {CrucibleCampSummary}");
 			}
 
@@ -226,7 +226,8 @@ public partial class BeastmasterRotation
 			return;
 		}
 
-		var hurt = new List<(int Position, float Share, bool Short, BeastmasterPet Pet, bool Fills, float Need)>();
+		var hurt = new List<Resting>();
+		var useLoss = LargestUseLossAhead();
 		for (var i = 0; i < pets.Length && i < current.Length && i < max.Length; i++)
 		{
 			// The window's rows carry the feed; they are read only where their HP is the team's at the same position.
@@ -243,11 +244,6 @@ public partial class BeastmasterRotation
 				continue;
 			}
 
-			// A669: a fed one loses its feed unless a Lily Simular keeps it; a rest fills one fed a Lassi Simular, and without
-			// the Lily it rests only to more effective HP than now - full HP without its feed against its HP now through the
-			// damage its feed takes off.
-			var share = current[i] / (float)max[i];
-			var misses = 1f - share;
 			var fed = new List<ushort>();
 			foreach (var entry in rows[i].FedItems)
 			{
@@ -258,34 +254,23 @@ public partial class BeastmasterRotation
 			}
 
 			var (keeps, fills, feedHp, feedTaken) = FeedAtRest(fed.ToArray());
-			if (rows[i].FedCurrent > 0 && !keeps)
-			{
-				var bare = max[i] / Math.Max(feedHp, float.Epsilon);
-				if (!fills || bare <= current[i] / Math.Max(feedTaken, float.Epsilon))
-				{
-					continue;
-				}
-
-				misses = (bare - current[i]) / max[i];
-			}
-
-			hurt.Add((i, share, ShortForFinal((BeastmasterPet)pets[i].PetId, current[i]), (BeastmasterPet)pets[i].PetId, fills, misses));
+			var full = keeps || rows[i].FedCurrent == 0 ? max[i] : max[i] / Math.Max(feedHp, float.Epsilon);
+			hurt.Add(new Resting(i, (BeastmasterPet)pets[i].PetId, ShortForFinal((BeastmasterPet)pets[i].PetId, current[i]),
+				current[i], max[i], full, fills, rows[i].FedCurrent > 0 && !keeps, feedTaken));
 		}
 
-		// K11 stage 2 (A590): a familiar the final fight needs to heal or protect, short of HP for it, rests first; then the
-		// most a rest brings it (A669: all it misses where the rest fills it), then the least HP.
-		var one = RestShare(1);
-		hurt.Sort((a, b) => a.Short != b.Short ? b.Short.CompareTo(a.Short)
-			: Brings(b, one).CompareTo(Brings(a, one)) is var byGain && byGain != 0 ? byGain : a.Share.CompareTo(b.Share));
+		// As many as the player's HP after the rest allow and the campsite takes, chosen anew for each number: what each gets
+		// falls with everyone who joins, and with it who gains by resting.
 		var self = player.CurrentHp / (float)player.MaxHp;
 		var resting = 0;
 		var bestGain = 0f;
+		var wanted = new List<int>();
 		_campsiteLimit ??= CrucibleRoute.CampsiteLimit();
 		var need = StretchNeed();
 		for (var n = 1; n <= hurt.Count && (_campsiteLimit is not { } limit || n <= limit); n++)
 		{
 			var share = RestShare(n);
-			if (!Carries(self + share, need))
+			if (!Carries(self + share, need) || RestedBy(hurt, share, useLoss) is not { } able || able.Count < n)
 			{
 				continue;
 			}
@@ -293,31 +278,31 @@ public partial class BeastmasterRotation
 			var gain = 0f;
 			for (var i = 0; i < n; i++)
 			{
-				gain += Brings(hurt[i], share);
+				gain += able[i].Brings(share, useLoss);
 			}
 
 			if (gain > bestGain)
 			{
 				bestGain = gain;
 				resting = n;
+				wanted.Clear();
+				for (var i = 0; i < n; i++)
+				{
+					wanted.Add(able[i].Position);
+				}
 			}
 		}
 
-		var wanted = new List<int>();
-		for (var i = 0; i < resting; i++)
-		{
-			wanted.Add(hurt[i].Position);
-		}
-
+		hurt = RestedBy(hurt, RestShare(1), useLoss);
 		CrucibleCampSummary = resting > 0
-			? $"RSR selects {DescribeResting(pets, wanted, current, max)} - {Outcome(self + RestShare(resting), need)}"
+			? Loc.Say($"RSR selects {DescribeResting(pets, wanted, current, max)} - {Outcome(self + RestShare(resting), need)}")
 			: hurt.Count == 0
-				? "RSR selects nobody - no familiar here is standing, short of HP and able to rest without losing its feed for less"
-				: $"RSR selects nobody - {Shortfall(self, need)}";
+				? Loc.Say("RSR selects nobody - no familiar here is standing, short of HP and gains by a rest what its feed is worth")
+				: Loc.Say($"RSR selects nobody - {Shortfall(self, need)}");
 		var ranked = new List<(int Position, float Share, bool Short, BeastmasterPet Pet)>(hurt.Count);
 		foreach (var familiar in hurt)
 		{
-			ranked.Add((familiar.Position, familiar.Share, familiar.Short, familiar.Pet));
+			ranked.Add((familiar.Position, familiar.Now / familiar.Max, familiar.Short, familiar.Pet));
 		}
 
 		RecommendForFinal(ranked, self);
@@ -366,7 +351,7 @@ public partial class BeastmasterRotation
 					? $"crucible campsite: rest with {resting} ({DescribeResting(pets, wanted, current, max)}) - "
 						+ $"{Outcome(self + RestShare(resting), need)}, {RestShare(resting):P0} each brings them {bestGain:P0} of their HP in all"
 					: hurt.Count == 0
-						? "crucible campsite: rest alone - no familiar here is standing, short of HP and able to rest without losing its feed for less"
+						? "crucible campsite: rest alone - no familiar here is standing, short of HP and gains by a rest what its feed is worth"
 						: _campsiteLimit == 0
 							? "crucible campsite: rest alone - this campsite takes no familiar"
 							: $"crucible campsite: rest alone - {Shortfall(self, need)} ({RestShare(1):P0} each)");
@@ -390,26 +375,89 @@ public partial class BeastmasterRotation
 		static void Hold(string why)
 		{
 			_campsiteHeld = true;
-			CrucibleCampSummary = why;
+			CrucibleCampSummary = Phrase.Raw(why);
 			DefenseTrace.Line(why);
-		}
-
-		// What a rest brings a familiar, as a share of its HP: all it misses where the rest fills it (A669), else the share
-		// each gets, at most what it misses.
-		static float Brings((int Position, float Share, bool Short, BeastmasterPet Pet, bool Fills, float Need) familiar, float each)
-		{
-			return familiar.Fills ? familiar.Need : Math.Min(familiar.Need, each);
 		}
 	}
 
+	// A hurt familiar at the campsite: its HP and maximum now, the maximum a rest leaves it (without its feed, unless a Lily
+	// Simular keeps it), whether the rest fills it (Lassi Simular), whether it loses its feed there and the damage that
+	// feed takes off.
+	private readonly record struct Resting(int Position, BeastmasterPet Pet, bool Short, float Now, float Max, float FullAfter,
+		bool Fills, bool LosesFeed, float FeedTaken)
+	{
+		// What a rest of `each` of its HP brings it, as a share of its maximum now; 0 where it should not rest. One that loses
+		// its feed is weighed by its effective HP now, and without the Lassi Simular rests only so as not to fall: where
+		// the costliest use ahead (`useLoss`) could fell it now and no more after the rest (A669, A1241).
+		public float Brings(float each, float useLoss)
+		{
+			var after = Fills ? FullAfter : Math.Min(FullAfter, Now + (each * FullAfter));
+			if (!LosesFeed)
+			{
+				return (after - Now) / Max;
+			}
+
+			return Fills || (Now <= useLoss * FeedTaken && after > useLoss)
+				? Math.Max(0f, after - (Now / Math.Max(FeedTaken, float.Epsilon))) / Max
+				: 0f;
+		}
+	}
+
+	// The familiars a rest of `each` brings something, in K11's order (concept 21, A590): one the final fight needs and that is short of HP
+	// for it, then the most a rest brings, then the least HP.
+	private static List<Resting> RestedBy(List<Resting> hurt, float each, float useLoss)
+	{
+		var able = new List<Resting>(hurt.Count);
+		foreach (var familiar in hurt)
+		{
+			if (familiar.Brings(each, useLoss) > 0f)
+			{
+				able.Add(familiar);
+			}
+		}
+
+		able.Sort((a, b) => a.Short != b.Short ? b.Short.CompareTo(a.Short)
+			: b.Brings(each, useLoss).CompareTo(a.Brings(each, useLoss)) is var byGain && byGain != 0 ? byGain
+			: (a.Now / a.Max).CompareTo(b.Now / b.Max));
+		return able;
+	}
+
+	// The most HP a use of a familiar has cost in a fight that can still come, the final fight's included; 0 before any was
+	// measured.
+	private static float LargestUseLossAhead()
+	{
+		var largest = FinalLossPerUse;
+		if (CrucibleRoute.BattlesAhead() is { } ahead)
+		{
+			foreach (var battle in ahead)
+			{
+				largest = Math.Max(largest, CrucibleBoard.UseLossIn(battle) ?? 0u);
+			}
+		}
+
+		return largest;
+	}
+
 	/// <summary>
-	/// K10 (A661): the heaviest way from where the run stands to the next campsite - the final fight included on a way
-	/// without one -, each fight with the heaviest damage it ever dealt the player, with the gear worn now; null where a fight
-	/// on those ways was never measured or the board's ways are unknown.
+	/// K10 (A661, A1240): the HP the heaviest way from where the run stands to the next campsite asks for - the final fight
+	/// included on a way without one. The smaller of two that each suffice: every fight with the heaviest damage it ever
+	/// dealt the player, which carries him with nobody healing him, or its net loss and deepest dip above the potion line,
+	/// which counts the familiars' healing. Null where a fight on those ways was never measured or the ways are unknown.
 	/// </summary>
 	internal static float? StretchNeed()
 	{
-		return CrucibleRoute.WorstAhead(true, LoadNow);
+		return SmallerNeed(CrucibleRoute.WorstAhead(true, LoadNow), CrucibleRoute.WorstNeedAhead(true, NeedNow));
+	}
+
+	/// <summary>As <see cref="StretchNeed()"/>, from the finished space <paramref name="from"/> of the board, for the way ahead.</summary>
+	internal static float? StretchNeed(int from)
+	{
+		return SmallerNeed(CrucibleRoute.WorstAhead(from, true, true, LoadNow), CrucibleRoute.WorstNeedAhead(from, true, true, NeedNow));
+	}
+
+	private static float? SmallerNeed(float? raw, float? healed)
+	{
+		return raw is { } load && healed is { } need ? Math.Min(load, need + Service.Config.UseHpPotionsPercent) : raw;
 	}
 
 	/// <summary>
@@ -430,20 +478,21 @@ public partial class BeastmasterRotation
 		return need is { } stretch && stretch < 1f ? after > stretch : after >= 1f;
 	}
 
-	private static string Outcome(float after, float? need)
+	private static Phrase Outcome(float after, float? need)
 	{
 		return after >= 1f
-			? "you come out at full HP"
-			: $"you come out at {after:P0}, above the {need ?? 1f:P0} the heaviest way to the next rest can cost you";
+			? Loc.Say("you come out at full HP")
+			: Loc.Say($"you come out at {after:P0}, above the {need ?? 1f:P0} the heaviest way to the next rest asks for");
 	}
 
-	private static string Shortfall(float self, float? need)
+	private static Phrase Shortfall(float self, float? need)
 	{
 		var one = Math.Min(1f, self + RestShare(1));
 		return need is { } stretch && stretch < 1f
-			? $"with a familiar you would come out at {one:P0}, not above the {stretch:P0} the heaviest way to the next rest can cost you"
-			: $"with a familiar you would come out at {one:P0}, not full - "
-				+ (need == null ? "a fight on the ways to the next rest was never measured with RSR" : "the way to the next rest can cost a full bar");
+			? Loc.Say($"with a familiar you would come out at {one:P0}, not above the {stretch:P0} the heaviest way to the next rest asks for")
+			: need == null
+				? Loc.Say($"with a familiar you would come out at {one:P0}, not full - a fight on the ways to the next rest was never measured with RSR")
+				: Loc.Say($"with a familiar you would come out at {one:P0}, not full - the way to the next rest asks for a full bar");
 	}
 
 	/// <summary>
@@ -487,8 +536,12 @@ public partial class BeastmasterRotation
 			|| OfferedShare.Match(prompt->PromptText->NodeText.ToString()) is not { Success: true } match
 			|| !float.TryParse(match.Groups["share"].Value, NumberStyles.Integer, CultureInfo.InvariantCulture, out var percent))
 		{
+			// The question on leaving without a rest names no share and gives no bonus up (A1535).
 			return true;
 		}
+
+		// K15 (A691): the game offers the rest's share - the prompt before a rest.
+		NoteRestOffered();
 
 		// Capped at all of one's HP, a share tells only "at least": the whole is known from a share below it.
 		var share = percent / (float)CrucibleBoard.PercentScale;
@@ -529,7 +582,7 @@ public partial class BeastmasterRotation
 		if (CrucibleRoute.CampsiteAfterAnotherBattle() != false || hurt.Count == 0)
 		{
 			CrucibleCampRecommendation = [];
-			CrucibleCampOutcome = string.Empty;
+			CrucibleCampOutcome = Phrase.None;
 			return;
 		}
 
@@ -551,8 +604,8 @@ public partial class BeastmasterRotation
 		{
 			var (_, share, _, pet) = ranked[i];
 			picks.Add(new CrucibleCampPick(pet, share, FinalHealers.Contains(pet)
-				? "heals or protects in the final fight's plan"
-				: FinalTeam.Contains(pet) ? "fights in the final fight's plan" : "the most hurt of the others"));
+				? Loc.Say("heals or protects in the final fight's plan")
+				: FinalTeam.Contains(pet) ? Loc.Say("fights in the final fight's plan") : Loc.Say("the most hurt of the others")));
 		}
 
 		CrucibleCampRecommendation = picks;
@@ -566,9 +619,9 @@ public partial class BeastmasterRotation
 
 		var each = RestShare(count);
 		var after = Math.Min(1f, self + each);
-		CrucibleCampOutcome = $"Last campsite before the final fight: each gets {each:P0} of their HP; you come out at {after:P0}"
-			+ (after < 1f ? $" instead of full (resting alone: {Math.Min(1f, self + RestShare(0)):P0})" : string.Empty)
-			+ (FinalTeam.Count == 0 ? " - no final-fight plan yet (it is made at a horn screen before another fight)" : string.Empty);
+		CrucibleCampOutcome = Loc.Say($"Last campsite before the final fight: each gets {each:P0} of their HP; you come out at {after:P0}")
+			+ (after < 1f ? Loc.Say($" instead of full (resting alone: {Math.Min(1f, self + RestShare(0)):P0})") : Phrase.None)
+			+ (FinalTeam.Count == 0 ? Loc.Say(" - no final-fight plan yet (it is made at a horn screen before another fight)") : Phrase.None);
 
 	}
 
@@ -578,12 +631,12 @@ public partial class BeastmasterRotation
 	{
 		if (!feeding || party == null || screen == null)
 		{
-			CrucibleFeedTarget = string.Empty;
+			CrucibleFeedTarget = Phrase.None;
 			return;
 		}
 
 		var item = (ushort)new ReaderXBMPetParty(screen).FeedItem.ItemId;
-		CrucibleFeedTarget = item == 0 ? "Feeding: no feed read in the window" : FeedTargetText(item);
+		CrucibleFeedTarget = item == 0 ? Loc.Say("Feeding: no feed read in the window") : FeedTargetText(item);
 	}
 
 	private static string DescribeResting(Span<AgentXBMPetParty.PartyEntry> pets, List<int> wanted, Span<uint> current, Span<uint> max)

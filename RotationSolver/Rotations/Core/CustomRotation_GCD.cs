@@ -28,17 +28,20 @@ public partial class CustomRotation
 			}
 		}
 
+		// Every return from here to the choice below is a pause RSR makes on purpose; the way out of a stall keeps it (A1541).
+		_gcdHeldOnPurpose = true;
+
 		if (WaitingForActionUpdate || DataCenter.MergedStatus.HasFlag(AutoStatus.NoCasting))
 		{
 			return null;
 		}
 
-		if (DataCenter.Orbonne && IsLastAction(ActionID.HeavenlyShieldPvE) && DataCenter.IsAgriasCastingSpecialIndicator())
+		if (EncounterGuard.HoldsHeavenlyShield())
 		{
 			return null;
 		}
 
-		// The channel locks hold "during AOE mitigations" (their setting text), as the ability path
+		// The channel locks hold while the mitigation "is up for AoE mitigation" (their setting text), as the ability path
 		// does: while the announced hit has not landed. Without that the GCD stayed held after the hit
 		// until some ability broke the channel - up to its full 18 s.
 		if (Service.Config.PldlockCasting && DataCenter.Job == Job.PLD && IsLastAction(ActionID.PassageOfArmsPvE) && StatusHelper.PlayerHasStatus(true, StatusID.PassageOfArms) && DataCenter.AreaHitPending)
@@ -68,11 +71,13 @@ public partial class CustomRotation
 
 		// Only while Recuperate can go: with its MP reserve for Purify a GCD held without it would wait for nothing (concept 25,
 		// "PvP: Gemeinsame Aktionen", A756).
-		if (Player != null && DataCenter.IsPvP && Service.Config.PvpGcdLockControl && Player.GetEffectiveHpPercent() < 50f
+		if (Player != null && DataCenter.IsPvP && Service.Config.PvpGcdLockControl && Presses(RecuperatePvP) && Player.GetEffectiveHpPercent() < 50f
 			&& RecuperatePvPAllowed())
 		{
 			return null;
 		}
+
+		_gcdHeldOnPurpose = false;
 
 		try
 		{
@@ -161,16 +166,17 @@ public partial class CustomRotation
 			}
 			if (DataCenter.MergedStatus.HasFlag(AutoStatus.MoveForward))
 			{
+				IBaseAction.TargetOverride = TargetType.Move;
 				if (ActiveDutyRotation?.MoveForwardGCD(out act) == true)
 				{
-					if (act is IBaseAction b && ObjectHelper.DistanceToPlayer(b.Target.Target) > 5)
+					if (act is IBaseAction b && LeapDistance(b) > 5)
 					{
 						return act;
 					}
 				}
 				if (MoveForwardGCD(out var action))
 				{
-					if (action is IBaseAction b && ObjectHelper.DistanceToPlayer(b.Target.Target) > 5)
+					if (action is IBaseAction b && LeapDistance(b) > 5)
 					{
 						return action;
 					}
@@ -211,9 +217,9 @@ public partial class CustomRotation
 					return act;
 				}
 
-				if (CanHealAreaSpell && CanCastHeals && HealAreaGCD(out var action))
+				if (CanHealAreaSpell && CanCastHeals && !RunningSwiftHeldForRaise(false) && HealAreaGCD(out var action))
 				{
-					return action;
+					return TraceForecastHeal(action, true);
 				}
 
 				IBaseAction.AutoHealCheck = false;
@@ -243,7 +249,7 @@ public partial class CustomRotation
 					return act;
 				}
 
-				if (CanHealSingleSpell && CanCastHeals && HealSingleGCD(out var action))
+				if (CanHealSingleSpell && CanCastHeals && !RunningSwiftHeldForRaise(false) && SingleOrAreaHealGcd(out var action))
 				{
 					return action;
 				}
@@ -332,7 +338,13 @@ public partial class CustomRotation
 					return act;
 				}
 
-				if (GeneralGCD(out var action))
+				var chose = GeneralGCD(out var action);
+				if (AreaForEscapingEnemy(chose ? action : null, out var area))
+				{
+					return area;
+				}
+
+				if (chose)
 				{
 					return action;
 				}
@@ -529,7 +541,10 @@ public partial class CustomRotation
 						return false;
 					}
 
-					if (Service.Config.RaisePlayerBySwift && !SwiftcastPvE.Cooldown.IsCoolingDown && SwiftcastPvE.CanUse(out act))
+					// Only once no ability fits before the GCD any more (concept 11, "Im späten Webfenster, nicht im ersten"): named earlier, Swiftcast
+					// would be the next GCD for every ability that reads it, and go in the first weave window instead of the late
+					// one kept for it. Upstream names it from the death on, having no such window.
+					if (Service.Config.RaisePlayerBySwift && !SwiftcastPvE.Cooldown.IsCoolingDown && WeaponRemain <= ActionHelper.AbilityClipWindow && SwiftcastPvE.CanUse(out act))
 					{
 						return true;
 					}
@@ -627,8 +642,7 @@ public partial class CustomRotation
 	[RotationDesc(DescType.MoveForwardGCD)]
 	protected virtual bool MoveForwardGCD(out IAction? act)
 	{
-		act = null;
-		return false;
+		return PvPCommandedMove(forward: true, gcd: true, out act);
 	}
 
 	/// <summary>

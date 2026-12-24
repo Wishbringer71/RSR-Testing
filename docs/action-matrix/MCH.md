@@ -1,6 +1,6 @@
 # MCH — Abhängigkeitsmatrix
 
-Erzeugt von `.github/scripts/audit/generate_action_matrix.py` am 2026-12-06; nicht von Hand bearbeiten. Methode und Grenzen: `docs/rotation-flow/14-action-dependency-matrix.md`.
+Erzeugt von `.github/scripts/audit/generate_action_matrix.py` am 2026-12-24; nicht von Hand bearbeiten. Methode und Grenzen: `docs/rotation-flow/14-action-dependency-matrix.md`.
 
 - Basisrotation: `MachinistRotation`
 - Rotation: `RotationSolver/Rotations/Ranged/Machinist/MCH_Reborn.cs`
@@ -228,7 +228,7 @@ Aus den Wirktexten; Art je Aktion: Abwehr (bewertet in `DefensiveValues` oder Wi
 | Aktion | Art | Befund | Gegenseite |
 |---|---|---|---|
 | Detonator | sonstige | hebt Wildfire auf | Wildfire |
-| Flamethrower | Angriff | endet bei jeder weiteren Aktion oder Bewegung (Kanal); keine Aktionssperre: RSRs nächste Aktion beendet ihn; Bewegungssperre: PosFlameThrower (an; wirkt nur mit PoslockCasting) | jede Aktion |
+| Flamethrower | Angriff | endet bei jeder weiteren Aktion oder Bewegung (Kanal); Aktionssperre: allgemeine Kanalhaltung hält GCD und Fähigkeit, solange der Status liegt und der Spieler steht und ein Gegner vor ihm; Sicherheitswege gehen durch; Bewegungssperre: PosFlameThrower (an; wirkt nur mit PoslockCasting) | jede Aktion |
 
 ### Verlängerung, Aufbau, Umschalten
 
@@ -258,7 +258,7 @@ Der Wirktext lässt Werte aus, die eine Eigenschaft oder die Stufe setzt (Potenz
 
 ## Nicht in der Matrix: Limit Breaks
 
-Ohne Eintrag in `ActionId.resx` und ohne Wirktext; RSR castet keine PvE-Limit-Breaks (Konzept 05). `BigShotPvE`, `DesperadoPvE`, `SatelliteBeamPvE`
+Ohne Eintrag in `ActionId.resx` und ohne Wirktext; RSR wirkt den Limit Break der vollen Leiste nur ohne anderen Spieler in der Gruppe, über die Stufe, die das Spiel nennt, nicht über die Aktion je Job (Konzept 03, „Limit Break allein“). `BigShotPvE`, `DesperadoPvE`, `SatelliteBeamPvE`
 
 ## Nicht direkt genutzt
 

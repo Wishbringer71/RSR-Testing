@@ -178,6 +178,24 @@ internal static class TankbusterForecast
 	}
 
 	/// <summary>
+	/// Whether an invulnerability on the player outlasts every tankbuster now cast at him, each until its last hit
+	/// (<see cref="Cast.Horizon"/>). False without a cast: a marker alone names no time, and the hit can come after the
+	/// invulnerability has ended (concept 09, "Krieger: Urimpuls für sich oder Urflackern für andere", A1313).
+	/// </summary>
+	public static bool PlayerInvulnerableThroughEveryCast()
+	{
+		foreach (var cast in _casts)
+		{
+			if (!PlayerInvulnerableThrough(cast.Horizon))
+			{
+				return false;
+			}
+		}
+
+		return _casts.Count > 0;
+	}
+
+	/// <summary>
 	/// RSR executed one of the player's actions (<c>BaseAction.Use</c> succeeded). Called on the game thread.
 	/// </summary>
 	public static void RecordOwnPress(uint actionId, ulong targetId)
@@ -592,7 +610,8 @@ internal static class TankbusterForecast
 	/// Seconds until the next tankbuster on the player is due. BossModReborn's prediction while it has one - for a tank,
 	/// or for anyone else while its mask names him or no tank is in the party, as everywhere its tankbuster is read
 	/// (A220); otherwise the spacing measured in this fight: the last hit plus the shortest gap seen, the one from the
-	/// start of the fight to the first hit included. Positive infinity when none is due - none in this fight yet, or
+	/// start of the fight to the first hit included. A hit that Rampart pressed for the one before would still cover is a
+	/// further part of the same tankbuster and no gap (concept 09, "Ein Tankbuster in mehreren Schlägen", A1545). Positive infinity when none is due - none in this fight yet, or
 	/// none for two such gaps after the last, the fight having moved on -, zero when one is due now.
 	/// </summary>
 	/// <remarks>
@@ -626,12 +645,14 @@ internal static class TankbusterForecast
 				var gap = DataCenter.CombatStartUnknown
 					? float.PositiveInfinity
 					: SecondsSince(now - (long)(DataCenter.CombatTimeRaw * System.Diagnostics.Stopwatch.Frequency), _hitsOnPlayer[0]);
+				var samePart = DefensiveValues.DurationOf((uint)ActionID.RampartPvE);
 				for (var i = 1; i < _hitsOnPlayer.Count; i++)
 				{
-					gap = Math.Min(gap, SecondsSince(_hitsOnPlayer[i - 1], _hitsOnPlayer[i]));
+					var between = SecondsSince(_hitsOnPlayer[i - 1], _hitsOnPlayer[i]);
+					gap = between > samePart ? Math.Min(gap, between) : gap;
 				}
 
-				if (gap <= 0f)
+				if (gap <= 0f || float.IsPositiveInfinity(gap))
 				{
 					return float.PositiveInfinity;
 				}
@@ -802,13 +823,6 @@ internal static class TankbusterForecast
 			return;
 		}
 
-		// Past the learned time the hit is due any moment, or the marker announced something else this time: nothing to
-		// plan for, and the defence of the marker goes on as without a plan.
-		if (remaining <= 0f)
-		{
-			return;
-		}
-
 		var span = TankbusterTable.SeriesSpan(id);
 		var horizon = remaining + gcd + span;
 		var predicted = TankbusterTable.PredictedShare(id, player, null, horizon);
@@ -836,7 +850,8 @@ internal static class TankbusterForecast
 	}
 
 	// The barrier counts only when it still stands at the horizon; the earliest barrier's end decides, so a short one
-	// beside a long one counts none, and one without a known status counts none (as in StatusHelper.HasSurvivingShield).
+	// beside a long one counts none, and one without a known status counts none. The game states only the sum of all
+	// barriers, not each one's share (concept 08, A1522: one mitigation more than needed in 2 % of the casts).
 	// Read from the status list itself, like every status here. Also read for another member (DataCenter.AimedTankbusterLeaves).
 	internal static float BarrierAt(IBattleChara chara, float horizon, float maxHp)
 	{

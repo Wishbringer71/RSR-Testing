@@ -40,6 +40,7 @@ public static partial class ObjectHelper
 	internal static bool IsInCriticalClass(this IBattleChara battleChara, bool unprotected)
 	{
 		return unprotected
+			&& !battleChara.IsLostToReportedHit()
 			&& battleChara.GetForecastEffectiveHpPercent() <= Service.Config.HealthForDyingTanks * 100f;
 	}
 
@@ -48,7 +49,10 @@ public static partial class ObjectHelper
 	/// </summary>
 	internal static int GetForecastEffectiveHpPercent(this IBattleChara battleChara)
 	{
-		return (int)(battleChara.GetEffectiveHpPercent() * battleChara.GetForecastSurvivingShare());
+		var percent = battleChara.ReportedLoss() == 0 || battleChara.MaxHp == 0
+			? battleChara.GetEffectiveHpPercent()
+			: battleChara.GetEffectiveHpAfterReport() * 100f / battleChara.MaxHp;
+		return (int)(percent * battleChara.GetForecastSurvivingShare());
 	}
 
 	/// <summary>
@@ -94,8 +98,14 @@ public static partial class ObjectHelper
 					var sample = actualFall / expectedFall;
 					var previous = _ttkBias.TryGetValue(id, out var b) ? b : 1f;
 
-					// Smoothed, so a single spike does not take over. Bounded because the ratio can
-					// run away when a forecast was very long and a burst lands.
+					// Smoothed a quarter toward the sample, and only the result bounded: one hit thirteen times the
+					// forecast fall sets the factor to its limit at once, and as only falls count it stays there until
+					// falls at the forecast rate bring it down. That is wanted - the forecast then reads a quarter of the
+					// measured time and the heal lands before a second unannounced hit; capping the sample first cost
+					// members in the heal model wherever hits come unannounced (concept 08, "Die Schätzung prüft sich
+					// selbst", A1206). The bound keeps the ratio from running away when a very long forecast meets a burst; a higher
+					// one warns longer after every hit and saves fewer members than higher heal thresholds do with as many spells
+					// (concept 08, "Der Grenzwert gilt für den gesamten Schadenseingang", A1311).
 					var smoothed = (previous * 3f + sample) / 4f;
 					_ttkBias[id] = Math.Clamp(smoothed, 0.25f, 4f);
 				}

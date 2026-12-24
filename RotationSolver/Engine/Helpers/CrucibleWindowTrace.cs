@@ -85,8 +85,8 @@ internal static class CrucibleWindowTrace
 	private const int ResultRankAfterBlock = 4;
 	private const int FamiliarIconBase = 242000;
 
-	// A1011 (concept 21, P7): the result window's player HP at the end (value 11) and the points they brought (value 12),
-	// read in 39 result windows (the points on one line with the HP on each board).
+	// A1011 (concept 21, "Gerade der LP-Punkte"): the result window's player HP at the end (value 11) and the points
+	// they brought (value 12), read in 39 result windows (the points on one line with the HP on each board).
 	private const int ResultHp = 11;
 	private const int ResultHpPoints = 12;
 	private const string ResultHpSeen = "XBMResult hp points";

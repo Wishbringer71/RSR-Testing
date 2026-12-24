@@ -16,6 +16,8 @@ value:
 - It measures HEAD - what is actually checked out - against upstream/main, never a named local
   branch. That single substitution is what produced the wrong number.
 - It reports every local branch that is behind its remote, and every one whose remote is gone.
+- It names every branch of origin that origin/main holds in full, or says there is none, so a statement about
+  them rests on a measurement, not on an earlier claim (A1082).
 
 Exit code 1 when HEAD is behind upstream/main, because that is the precondition for changing code.
 Stale and orphaned branches are printed but do not fail the run; the script surfaces them and does not
@@ -68,6 +70,46 @@ def changes_held_nowhere(branch):
 
 def remotes():
     return set(git('remote').split())
+
+
+def merged_remote_branches():
+    """(merged, unchanged) branches of origin: every change held by origin/main, by id or as the same patch; and those
+    without a change of their own, standing on a state main itself once had - a branch just made for new work.
+
+    A branch taken in by a merge commit is beside main's chain of first parents, a new one on it; one taken in by a
+    fast-forward is on it too and is named with the new ones. main and the branch HEAD tracks are left out: the one is
+    the base, the other the branch in use.
+    """
+    if 'origin/main' not in git('for-each-ref', '--format=%(refname:short)', 'refs/remotes/origin').split():
+        return None
+    tracked = git('rev-parse', '--abbrev-ref', '--symbolic-full-name', '@{upstream}', check=False)
+    own_states = set(git('rev-list', '--first-parent', 'origin/main').split())
+    merged, unchanged = [], []
+    for ref in git('for-each-ref', '--format=%(refname:short)', 'refs/remotes/origin').split():
+        if ref in ('origin', 'origin/HEAD', 'origin/main', tracked):
+            continue
+        if git('rev-parse', ref) in own_states:
+            unchanged.append(ref.removeprefix('origin/'))
+        elif not any(line.startswith('+ ') for line in git('cherry', 'origin/main', ref).split('\n')):
+            merged.append(ref.removeprefix('origin/'))
+    return merged, unchanged
+
+
+def report_merged_remote_branches():
+    """Name every merged branch of origin, or say there is none, so no statement about them rests on memory (A1082)."""
+    measured = merged_remote_branches()
+    if measured is None:
+        print('\nremote branches: origin/main not present, not measured')
+        return
+    merged, unchanged = measured
+    print('\nremote branches of origin fully held by origin/main (deletion cases; this session may not delete refs):')
+    for name in merged:
+        print('  %s' % name)
+    if not merged:
+        print('  none')
+    if unchanged:
+        print('remote branches of origin without a change of their own (new, or fast-forwarded; no deletion case): %s'
+              % ', '.join(unchanged))
 
 
 def measure(do_fetch=True):
@@ -140,6 +182,8 @@ def measure(do_fetch=True):
             print('  %-34s %s' % (name, track))
         else:
             print('  %-34s up to date' % name)
+
+    report_merged_remote_branches()
 
     if fetch_failed:
         print('\nThe fetch of %s failed, so the figures above are those of the last fetch. No statement '
@@ -256,8 +300,48 @@ def self_test():
         if code != 1 or 'SHALLOW' not in text:
             raise AssertionError('a shallow clone was measured:\n' + text)
 
+        # A1082: the branches of origin that main holds are named, by id or as the same patch; one with a change of
+        # its own is not; with none merged the report says so.
+        origin = os.path.join(workspace, 'origin')
+        tracking = os.path.join(workspace, 'tracking')
+        os.makedirs(origin)
+        os.chdir(origin)
+        run('init', '-q', '-b', 'main')
+        run('config', 'user.email', 't@t')
+        run('config', 'user.name', 't')
+        open('f', 'w').write('1')
+        run('add', 'f')
+        run('commit', '-qm', 'base')
+        os.chdir(workspace)
+        run('clone', '-q', origin, tracking)
+        os.chdir(tracking)
+        code, text = verdict()
+        if 'fully held by origin/main' not in text or '\n  none' not in text:
+            raise AssertionError('with no merged branch the report did not say none:\n' + text)
+        os.chdir(origin)
+        for branch, name in (('merged', 'm'), ('patched', 'p'), ('open', 'o')):
+            run('checkout', '-q', '-b', branch, 'main')
+            open(name, 'w').write(name)
+            run('add', name)
+            run('commit', '-qm', branch)
+            run('checkout', '-q', 'main')
+        run('merge', '-q', '--no-ff', '-m', 'merge', 'merged')
+        run('cherry-pick', 'patched')
+        run('branch', 'fresh', 'main')
+        run('branch', 'older', 'main~1')
+        os.chdir(tracking)
+        code, text = verdict()
+        listed, _, unchanged = text.partition('fully held by origin/main')[2].partition('without a change of their own')
+        if 'fresh' in listed or 'older' in listed or 'fresh, older' not in unchanged:
+            raise AssertionError('a branch without a change of its own was named as a deletion case:\n' + text)
+        if '\n  merged' not in listed or '\n  patched' not in listed:
+            raise AssertionError('a branch main holds by id or as the same patch was not named:\n' + text)
+        if '\n  open' in listed or '\n  none' in listed:
+            raise AssertionError('a branch with a change of its own was named as merged:\n' + text)
+
         print('self-test ok: synced, behind, a gone remote with every change held, with one held nowhere and with '
-              'one held as the same patch, a failed fetch and a shallow clone each get their verdict\n')
+              'one held as the same patch, a failed fetch and a shallow clone each get their verdict; merged branches '
+              'of origin are named, one with its own change is not, one without any is named apart\n')
     finally:
         os.chdir(original)
         subprocess.run(['rm', '-rf', workspace], capture_output=True)

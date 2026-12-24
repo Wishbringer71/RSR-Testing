@@ -8,13 +8,13 @@ public partial class CustomRotation
 {
 	/// <summary>
 	/// Whether "Tincture usage" allows a tincture in this content. A tincture is for a hard fight, to come through it and
-	/// end it sooner; it costs money (A501). Under "high-end only" that is the game's own high-end flag - not a
-	/// training dummy, where nothing is survived or ended.
+	/// end it sooner; it costs money (A501). Under "high-end only" that is the game's own high-end flag and what asks for the
+	/// running Savage tier's item level (A1455) - not a training dummy, where nothing is survived or ended.
 	/// </summary>
 	internal static bool TinctureAllowedHere => DataCenter.CurrentTinctureUseType switch
 	{
 		TinctureUseType.Anywhere => true,
-		TinctureUseType.InHighEndDuty => DataCenter.Territory?.IsHighEndDuty ?? false,
+		TinctureUseType.InHighEndDuty => DataCenter.Territory?.IsHardForNow ?? false,
 		_ => false,
 	};
 
@@ -26,6 +26,7 @@ public partial class CustomRotation
 		NoneHeld,
 		SwitchedOff,
 		LaterBurst,
+		Pause,
 	}
 
 	// The reason written in this pull, and the combat time and last pull's length it was seen with: a lower combat time
@@ -74,9 +75,10 @@ public partial class CustomRotation
 		_tinctureHoldWritten = reason;
 		var why = reason switch
 		{
-			TinctureHold.NotAllowed => $"\"Tincture usage\" {DataCenter.CurrentTinctureUseType} allows none here (high-end {DataCenter.Territory?.IsHighEndDuty ?? false})",
+			TinctureHold.NotAllowed => $"\"Tincture usage\" {DataCenter.CurrentTinctureUseType} allows none here (high-end {DataCenter.Territory?.IsHardForNow ?? false})",
 			TinctureHold.NoneHeld => $"no {MedicineType} tincture in the bags",
 			TinctureHold.SwitchedOff => $"the {MedicineType} tincture held is switched off in the item list",
+			TinctureHold.Pause => "the burst waits for the end of a pause",
 			_ => "it waits for a later burst",
 		};
 		DefenseTrace.Line($"tincture held: {why} | {ECommons.GameHelpers.Player.Job} at {now:F0} s");
@@ -113,7 +115,7 @@ public partial class CustomRotation
 
 	// The longest effect of the tinctures known (all last the same today); 0 before the item list is read - then every
 	// ask after another is a new burst, as with no tincture to cover them.
-	private static float TinctureSeconds()
+	internal static float TinctureSeconds()
 	{
 		var longest = 0f;
 		foreach (var medicine in Medicines)
@@ -132,18 +134,23 @@ public partial class CustomRotation
 	/// <summary>
 	/// Whether the tincture of the pull's first burst waits for a later burst (concept 03, A780, A781). While learning a
 	/// fight (not cleared, the last pull here short of the second burst), a wipe before the second burst would waste it.
-	/// For a job whose two-minute burst is stronger, it waits when starting there gives as many tinctures over the
-	/// expected fight - the last pull here - as starting in the opener. A burst counts as later when the rotation asks
+	/// For a job whose two-minute burst is stronger, it waits when starting there gives as many tinctures as starting in
+	/// the opener over every length this session's victories here lead to expect (A1456). A burst counts as later when the rotation asks
 	/// again after a gap longer than the tincture lasts.
 	/// </summary>
 	internal static bool TinctureWaitsForLaterBurst(float effectSeconds, float recastSeconds)
 	{
+		// The first burst seen in a fight joined at load is not the pull's (concept 03, "Ein Kampf, der vor dem Laden begann").
+		if (DataCenter.CombatStartUnknown)
+		{
+			return false;
+		}
+
 		var territory = DataCenter.Territory?.Id ?? 0;
 		var at = TinctureClock.LaterBurstAt;
 		if (!float.IsNaN(at))
 		{
-			// A fight joined at load counts its bursts from the load: its second one is no time in this territory (A1033).
-			if (territory != 0 && !DataCenter.CombatStartUnknown && (!_secondBurstAt.TryGetValue(territory, out var known) || at < known))
+			if (territory != 0 && (!_secondBurstAt.TryGetValue(territory, out var known) || at < known))
 			{
 				_secondBurstAt[territory] = at;
 			}
@@ -158,8 +165,40 @@ public partial class CustomRotation
 			return true;
 		}
 
-		return TwoMinutePeakJobs.Contains(DataCenter.Job) && knowsSecond && recastSeconds > 0f
-			&& Tinctures(0f, second, recastSeconds, effectSeconds, LastPullTime) == Tinctures(second, second, recastSeconds, effectSeconds, LastPullTime);
+		if (!TwoMinutePeakJobs.Contains(DataCenter.Job) || !knowsSecond || recastSeconds <= 0f
+			|| !_victories.TryGetValue(territory, out var won) || won.Count <= 1)
+		{
+			return false;
+		}
+
+		// Both counts only rise with the length: equal at both ends, and to each other, they are equal in between. A victory
+		// sooner than expected would cost a whole tincture, the later window brings a tenth of one at most.
+		var shortest = won.Shortest - (won.Longest - won.Shortest);
+		var count = Tinctures(0f, second, recastSeconds, effectSeconds, won.Longest);
+		return count > 0
+			&& count == Tinctures(0f, second, recastSeconds, effectSeconds, shortest)
+			&& count == Tinctures(second, second, recastSeconds, effectSeconds, shortest);
+	}
+
+	// A1456: how many fights were won in a territory this session, and how long the shortest and the longest took.
+	private static readonly Dictionary<uint, (int Count, float Shortest, float Longest)> _victories = [];
+
+	/// <summary>
+	/// The duty is completed: the fight running, or the one that just ended, was won. A wipe says nothing about how long the
+	/// next victory takes (concept 03, "Opener oder später, alle Jobs").
+	/// </summary>
+	internal static void NoteVictory()
+	{
+		var territory = DataCenter.Territory?.Id ?? 0;
+		var length = DataCenter.InCombat ? DataCenter.CombatTimeRaw : LastPullTime;
+		if (territory == 0 || length <= 0f || (DataCenter.InCombat && DataCenter.CombatStartUnknown))
+		{
+			return;
+		}
+
+		_victories[territory] = _victories.TryGetValue(territory, out var won)
+			? (won.Count + 1, Math.Min(won.Shortest, length), Math.Max(won.Longest, length))
+			: (1, length, length);
 	}
 
 	// How many tinctures a fight of <length> seconds holds when the first goes at <first> and each next one at the first
@@ -175,36 +214,92 @@ public partial class CustomRotation
 		return count;
 	}
 
+	/// <summary>
+	/// The tincture's window for a job without a burst of its own, or without one at the synced level (concept 03, "Im Kampf
+	/// trinken", A1454): a raid buff another member set lies on the player or on the enemy attacked; any time when nobody in
+	/// the party brings one. Not all of them at once (<see cref="HasBuffs"/>): they overlapped in 37 % of 489 burst phases.
+	/// </summary>
+	private protected static bool GroupBurstWindow
+	{
+		get
+		{
+			if (!InCombat || GroupBurstWatch.ActiveOn(Player, AttackTarget))
+			{
+				return InCombat;
+			}
+
+			StatusList();
+			return Buffs.Count == 0;
+		}
+	}
+
 	/// <summary>Set once this rotation has asked for a tincture in a fight; a rotation that never does holds no potion.</summary>
 	private bool _asksForTinctureInCombat;
 
 	/// <summary>
-	/// HP and MP potions wait for the tincture under "Hold HP and MP potions for the tincture" (A502).
+	/// Under "Hold HP and MP potions for the tincture" (A502, A1453): the seconds until the burst the tincture goes in, NaN when
+	/// it would come at a time not known, null when none would come or the option is off.
 	/// </summary>
 	/// <remarks>
-	/// Every medicine shares one recast (cooldown group 59), so potion and tincture are only off recast together once the
-	/// last tincture is a full recast back - and in a two-minute burst cycle the next burst is then at most a minute away,
-	/// shorter than any potion's own recast. A potion drunk while the tincture is ready therefore keeps the tincture out
-	/// of its burst; holding exactly then needs no burst forecast. Held only where the tincture would come: the rotation
-	/// asks for one in a fight, the content allows it, and one of the job's type is enabled and in the inventory.
+	/// Every medicine shares one recast (cooldown group 59), so a potion that can go now finds the tincture ready too: it goes
+	/// in the burst running now, else in the next one. A tincture would come where the rotation asks for one in a fight, the
+	/// content allows it, and one of the job's type is enabled and in the inventory (concept 03, "Vorrang: Tränke warten auf
+	/// die Tinktur"). With the burst switched off none comes once the running one is over; a first burst missing for longer
+	/// than a tincture lasts is no longer the pull's, and its time is not known (A1546).
 	/// </remarks>
-	private bool PotionsWaitForTincture()
+	private float? TinctureDueIn()
 	{
 		if (!Service.Config.HoldPotionsForTincture || !_asksForTinctureInCombat || !TinctureAllowedHere)
 		{
-			return false;
+			return null;
 		}
 
 		foreach (var medicine in Medicines)
 		{
-			if (medicine.Type == MedicineType && medicine.IsEnabled && medicine.HasIt)
+			if (medicine.Type != MedicineType || !medicine.IsEnabled || !medicine.HasIt)
 			{
-				return true;
+				continue;
 			}
+
+			var waits = TinctureWaitsForLaterBurst(medicine.EffectSeconds, medicine.RecastSeconds);
+			if (!waits && BurstClock.InBurstNow)
+			{
+				return 0f;
+			}
+
+			if (!IsBurst)
+			{
+				return null;
+			}
+
+			if (!waits && TinctureClock.StartsThisFight == 0 && DataCenter.CombatTimeRaw <= medicine.EffectSeconds)
+			{
+				return 0f;
+			}
+
+			var next = TinctureClock.SecondsToNext;
+			if (!float.IsNaN(next) || !waits || !_secondBurstAt.TryGetValue(DataCenter.Territory?.Id ?? 0, out var second))
+			{
+				return next;
+			}
+
+			var due = second - DataCenter.CombatTimeRaw;
+			return due < -DataCenter.DefaultGCDTotal ? float.NaN : Math.Max(0f, due);
 		}
 
-		return false;
+		return null;
 	}
+
+	/// <summary>Whether an HP potion would still be on its recast when the tincture's burst begins; not while that is not known.</summary>
+	private static bool CostsTheTincture(BaseItem potion, float? tinctureDue)
+		=> tinctureDue is { } due && !float.IsNaN(due) && potion.RecastSeconds > due;
+
+	/// <summary>
+	/// With no healer alive the player falls before the next weave window (the forecast of the potion's own threshold): the
+	/// tincture is lost with the player, so the potion goes.
+	/// </summary>
+	private static bool FallsBeforeTheNextWeave()
+		=> !DataCenter.AnyLivingHealer(false) && ObjectHelper.GetForecastPlayerHealthRatio() <= 0f;
 
 	private static HashSet<uint>? _rehabilitationIds;
 

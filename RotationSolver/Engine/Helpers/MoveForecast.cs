@@ -38,12 +38,12 @@ internal static class MoveForecast
 	/// <summary>The median of the measured leads, seconds before the landing; 0 without a measurement.</summary>
 	internal static float Lead { get; private set; }
 
-	/// <summary>The median of the measured pauses in a walking phase; 0 without a measurement.</summary>
-	internal static float Pause { get; private set; }
+	// How long before the end of a spell the game has it and walking breaks it no more, from the last spell that ended whole.
+	private static float _slide;
 
 	/// <summary>
-	/// Whether a spell of <paramref name="castTime"/> seconds must not begin: it would still run when the player steps off
-	/// a hit by his measured lead, or he stands in a pause after a broken spell shorter than his measured one.
+	/// Whether a spell of <paramref name="castTime"/> seconds must not begin: by the player's measured leads before a hit, or
+	/// by his measured pauses after a broken spell, beginning it costs more than an instant GCD (concept 03, A1339).
 	/// </summary>
 	internal static bool Refuses(float castTime)
 	{
@@ -53,12 +53,61 @@ internal static class MoveForecast
 			return false;
 		}
 
-		if (_inPhase && !_wasMoving && (DateTime.Now - _stoppedAt).TotalSeconds < Pause)
+		if (_inPhase && !_wasMoving && _pauses.Count > 0 && StartCostsMore(_pauses, (float)(DateTime.Now - _stoppedAt).TotalSeconds, 1f, castTime))
 		{
 			return true;
 		}
 
-		return _mustLeaveIn < float.MaxValue && castTime > _mustLeaveIn - Lead;
+		if (_mustLeaveIn == float.MaxValue)
+		{
+			return false;
+		}
+
+		return castTime > _mustLeaveIn || (_leads.Count > 0 && StartCostsMore(_leads, _mustLeaveIn, -1f, castTime));
+	}
+
+	/// <summary>
+	/// Whether the expected loss of beginning a spell now is at least that of an instant GCD. Each measurement says when the
+	/// player walks on a clock that reads <paramref name="now"/> and runs in <paramref name="direction"/> (his leads count
+	/// down to the landing, his pauses up from the stop); those already passed are out. A walk before the game has the spell
+	/// costs the time cast, and the instant follows all the same; one held back costs what the instant is worth less.
+	/// </summary>
+	/// <remarks>That worth runs from nothing lost (Toxikon) to all of it (no instant ready). The loss is linear in it, so only
+	/// its mean decides, and with nothing known of the moment that is half a GCD (<c>cast_start_model.py</c>).</remarks>
+	private static bool StartCostsMore(List<float> walks, float now, float direction, float castTime)
+	{
+		var breakable = Math.Max(0f, castTime - _slide);
+		var instantLoss = DataCenter.DefaultGCDTotal / 2f;
+		var ahead = 0;
+		var loss = 0f;
+		foreach (var walk in walks)
+		{
+			var walksIn = (walk - now) * direction;
+			if (walksIn <= 0f)
+			{
+				continue;
+			}
+
+			ahead++;
+			if (walksIn < breakable)
+			{
+				loss += walksIn + instantLoss;
+			}
+		}
+
+		// Before a hit, standing later than ever measured: he is about to go. In a pause: he has stopped for good.
+		return ahead == 0 ? direction < 0f : loss / ahead >= instantLoss;
+	}
+
+	/// <summary>
+	/// Whether the player is likely walking off a hit during the span that begins in <paramref name="from"/> seconds and ends
+	/// in <paramref name="to"/>: the hit lands after the span begins, and he steps off by his measured lead before it ends.
+	/// A hit that lands before the span is over by then. For a cast that is due later (the Beastmaster's relief, concept 01, B6).
+	/// </summary>
+	internal static bool WalksWithin(float from, float to)
+	{
+		Observe();
+		return _mustLeaveIn < float.MaxValue && _mustLeaveIn > from && to > _mustLeaveIn - Lead;
 	}
 
 	// Seconds until a hit that reaches the player lands: RSR's certain one, or BossMod's zone on his spot.
@@ -90,8 +139,8 @@ internal static class MoveForecast
 
 		var now = DateTime.Now;
 		var moving = Player.IsMoving || DataCenter.BMRMoveRequested;
-		// Read only where the spell start uses it: in combat and without the lock (the reads walk BossMod's zones).
-		_mustLeaveIn = DataCenter.InCombat && DataCenter.NoPoslock ? MustLeaveIn() : float.MaxValue;
+		// Read only where the spell start uses it: in combat (the reads walk BossMod's zones).
+		_mustLeaveIn = DataCenter.InCombat ? MustLeaveIn() : float.MaxValue;
 
 		if (!float.IsNaN(_candidateLead))
 		{
@@ -101,7 +150,7 @@ internal static class MoveForecast
 			}
 			else if (_mustLeaveIn == float.MaxValue)
 			{
-				Learn(_leads, _candidateLead, value => Lead = value, "lead before a hit");
+				Lead = Learn(_leads, _candidateLead, "lead before a hit");
 				_candidateLead = float.NaN;
 			}
 		}
@@ -125,7 +174,7 @@ internal static class MoveForecast
 				var stood = (float)(now - _stoppedAt).TotalSeconds;
 				if (stood <= DataCenter.DefaultGCDTotal)
 				{
-					Learn(_pauses, stood, value => Pause = value, "pause in a walking phase");
+					Learn(_pauses, stood, "pause in a walking phase");
 				}
 			}
 		}
@@ -136,7 +185,9 @@ internal static class MoveForecast
 
 		if (_inPhase && !moving && (now - _stoppedAt).TotalSeconds > DataCenter.DefaultGCDTotal)
 		{
+			// A halt longer than a GCD breaks no spell of that length: it counts among the pauses as one that never ends.
 			_inPhase = false;
+			_pauses.Add(float.PositiveInfinity);
 		}
 
 		var casting = player.IsCasting;
@@ -148,7 +199,13 @@ internal static class MoveForecast
 		if (casting)
 		{
 			var info = ((FFXIVClientStructs.FFXIV.Client.Game.Character.Character*)player.Address)->GetCastInfo();
-			_castAnswered = info != null && info->SourceSequence != 0 && info->ResponseSourceSequence == info->SourceSequence;
+			var answered = info != null && info->SourceSequence != 0 && info->ResponseSourceSequence == info->SourceSequence;
+			if (answered && !_castAnswered && _wasCasting)
+			{
+				_slide = Math.Max(0f, info->TotalCastTime - info->CurrentCastTime);
+			}
+
+			_castAnswered = answered;
 			_castAction = player.CastActionId;
 			_castElapsed = player.CurrentCastTime;
 		}
@@ -158,10 +215,15 @@ internal static class MoveForecast
 			{
 				_inPhase = true;
 				DefenseTrace.Line($"cast broken by moving: #{_castAction} {_castElapsed:F2} s in | lead {Lead:F2} s ({_leads.Count})"
-					+ $" | pause {Pause:F2} s ({_pauses.Count})");
+					+ $" | pauses ({_pauses.Count})");
 			}
 			else if (_castAnswered)
 			{
+				if (_inPhase)
+				{
+					_pauses.Add(float.PositiveInfinity);
+				}
+
 				_inPhase = false;
 			}
 		}
@@ -170,12 +232,12 @@ internal static class MoveForecast
 		_wasMoving = moving;
 	}
 
-	private static void Learn(List<float> samples, float value, Action<float> set, string what)
+	private static float Learn(List<float> samples, float value, string what)
 	{
 		samples.Add(value);
 		var median = Median(samples);
-		set(median);
 		DefenseTrace.Line($"move forecast: {what} {value:F2} s, median {median:F2} s from {samples.Count}");
+		return median;
 	}
 
 	private static float Median(List<float> samples)

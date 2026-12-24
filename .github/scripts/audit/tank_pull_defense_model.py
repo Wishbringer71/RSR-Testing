@@ -14,13 +14,16 @@ is 30 s past (the two exclude each other), then Reprisal.
 
 Rules compared:
   COUNT    that rule
-  COUNTNS  COUNT without the 60 s / 30 s stagger - only the mutual exclusion
+  COUNTNS  COUNT without the 60 s / 30 s stagger - only the mutual exclusion; built where the hold is off (A1519)
   ADD      COUNT, and the defence also opens with fewer enemies when his health would fall below 65 % within the short
            mitigation's duration
   HOLD     COUNT, but the big mitigation and Rampart only once his health would fall below the hold line within their
            own duration - the count still opens the short one, Arm's Length and Reprisal at once
   HOLD6    HOLD, but with at least six enemies on him the big one and Rampart go at once as before
   HOLDNS   HOLD without the stagger - the measured fall alone decides when the second big tool goes; built (A359)
+  HOLDALL  HOLDNS, and Reprisal, Arm's Length and the mid cooldown wait for the measured fall too, each within its own
+           duration - the count still opens the short one at once; built (A1331)
+  HOLDSHRT HOLDALL, and the short one waits too
 
 Without a healer (A361): the party's healer has died in this fight, and
 nobody heals until it ends - a dead player can return to the duty's start only once nobody is in combat (Return), so
@@ -37,10 +40,13 @@ Rules there:
   TODAY    as before A361; at a tankbuster the plan presses the cheapest set of the ready tools that leaves him above
            15 % (the invulnerability line) and holds the rest while the cast runs
   PLAN     the plan's hold lifted: the rest goes on the tankbuster too, by the stagger
+  SPEND    OPEN without the stagger, the fair counterpart of BUILT
   OPEN     PLAN, and the defence opens while the enemy attacks him, by the stagger
   BUILT    PLAN, and the defence opens while the enemy attacks him; no hold and no stagger, but a tool goes only once
            its recast is over before the next tankbuster is due - the last one plus the shortest gap seen in this
-           fight, the fight's start to the first included; none seen yet, none due (built, A361)
+           fight, the fight's start to the first included; none seen yet, none due (built, A361). A hit that Rampart
+           pressed for the one before would still cover belongs to the same tankbuster and is no gap (A1545)
+  EACH     BUILT, but every hit counts as a gap of its own
   KNOW     BUILT with the true time of the next tankbuster (what BossModReborn's prediction gives when a module runs)
 In the pull, BUILT is FREE: no tankbuster is due, so neither the hold nor the stagger applies; STAG lifts the hold
 and keeps the stagger.
@@ -51,14 +57,19 @@ Measured over random dungeon runs (twenty pulls with walks between them; small p
 6-12, single strong enemies): deaths, seconds below 30 %, seconds below 30 % in the first 5 s of a big pull, big
 mitigations and Ramparts spent, and the healer's GCD heals (each a damage GCD he does not cast). Four cases: the base,
 25 % more damage, a weaker healer (GCD heal 14 %), and big pulls whose first 4 s hit twice as hard. And a sweep of the
-hold line for HOLDNS.
+hold line for HOLDALL with the net the plugin has (net=True): in the critical class - the health a GCD on at 15 % or
+below - the hold is lifted and the invulnerability drawn, 10 s every 300 s; how often it is drawn counts beside the
+deaths. Without the net a deeper line looks safer than it is, because only the fall to zero counts and not the time in
+which every further hit draws the invulnerability.
 
 ASSUMPTIONS, not from a source - the conclusions are only as good as these: an enemy auto-attacks for 0.6-1.2 % of
 the tank's health per second through his stance, a single strong one for 2-4 %; a pack dies between half and all of
 12 + 2.5 s per enemy; walks of 8-20 s; one weave slot each 1.25 s. Mitigation values from the effect texts (concept
 09): short 15 % for 8 s every 25 s, big 40 % for 15 s every 120 s, Rampart 20 % for 20 s every 90 s, Reprisal 10 % for
-15 s every 60 s, Arm's Length's Slow 20 % for 15 s every 120 s, all on whatever is on him at the press. Tank self-heals,
-barriers and the mid cooldowns (60-90 s, such as Camouflage, Dark Mind, Bulwark) are not modelled.
+15 s every 60 s, Arm's Length's Slow 20 % for 15 s every 120 s, all on whatever is on him at the press. The mid cooldown
+stands for Camouflage (10 % and half the attacks parried, 20 s every 90 s), Bulwark (every attack blocked, 10 s every
+90 s), Dark Mind (10 % physical, 20 % magical, 10 s every 60 s) and Oblation (10 % for 10 s, two charges of 60 s) as one
+of 15 % for 15 s every 90 s. Tank self-heals and barriers are not modelled.
 
 Usage: python3 .github/scripts/audit/tank_pull_defense_model.py [runs]
 """
@@ -82,7 +93,7 @@ OGCD_RECAST = 20.0
 ANIMATION_LOCK = 0.6
 WEAVE = 1.25
 AUTO_DEFENSE_NUMBER = 2
-HOLD_LINE = 0.30  # the shipped default of "Health the big mitigation waits for" (A359)
+HOLD_LINE = 0.30  # the shipped default of "Health your mitigation waits for" (A359)
 
 TOOLS = {
     # name: (reduction, duration, recast)
@@ -91,11 +102,29 @@ TOOLS = {
     "rampart": (0.20, 20.0, 90.0),
     "reprisal": (0.10, 15.0, 60.0),
     "arms": (0.20, 15.0, 120.0),
+    "mid": (0.15, 15.0, 90.0),
 }
-RULES = ("COUNT", "COUNTNS", "ADD", "HOLD", "HOLD6", "HOLDNS")
+RULES = ("COUNT", "COUNTNS", "ADD", "HOLD", "HOLD6", "HOLDNS", "HOLDALL", "HOLDSHRT")
+UNSTAGGERED = ("COUNTNS", "HOLDNS", "HOLDALL", "HOLDSHRT", "FREE")
 SELF_HEAL = (0.15, 25.0, 0.75)  # amount, recast, below this health - assumption, without a healer only
 INVULNERABILITY = (10.0, 300.0, 0.15)  # duration, recast, drawn at this health ("HealthForDyingTanks")
 BUSTER_CAST = 5.0
+# Tankbusters on the tank in 84 fights of more than 60 s from 27 recordings of December 2026: seconds from the start of
+# the fight to each, the last number the length of the fight.
+MEASURED = [
+    (28, 301), (48, 116), (76, 107), (57, 147, 180), (529, 576, 680), (457, 505, 555, 661), (577, 625, 675, 770),
+    (473, 521, 571, 639), (492, 543, 645), (68, 117, 132), (75, 143), (106, 204), (11, 87, 123), (11, 85, 130, 189),
+    (48, 115), (77, 107), (56, 146, 161), (39, 105, 155), (47, 123, 133), (60, 169, 200), (47, 116), (76, 106),
+    (55, 145, 168), (15, 83, 268, 334, 383), (57, 94), (9, 53, 93, 98), (23, 86, 213, 363), (22, 65, 292, 360),
+    (346, 392, 499), (47, 129), (77, 126), (56, 146, 187), (45, 204, 433, 438), (47, 114), (76, 116), (55, 145, 160),
+    (98, 138), (50, 131, 139), (62, 110, 128), (12, 111, 133), (22, 88, 173), (49, 98), (78, 100), (57, 147, 148),
+    (9, 83, 149), (30, 146), (21, 191, 235, 258), (81, 301), (94, 334), (48, 135, 139), (76, 134), (56, 146, 211),
+    (12, 66, 283, 327), (12, 66, 287, 298), (25, 320, 422), (47, 129), (77, 118), (56, 146, 177), (60, 109, 161),
+    (12, 111, 169), (21, 87, 225), (17, 47, 68), (48, 113), (76, 116), (56, 147, 179), (14, 206, 262), (32, 166, 273),
+    (115, 140), (18, 82, 142), (497, 545, 595, 658), (477, 526), (478, 526, 576, 652), (47, 134, 139), (77, 139),
+    (56, 146, 217), (146, 248), (9, 62, 64), (10, 63, 461), (32, 54, 63), (13, 60, 256, 335, 357), (14, 136, 139),
+    (18, 135, 189), (479, 527, 577, 632), (462, 511, 561, 620),
+]
 BOSS_RULES = ("TODAY", "PLAN", "OPEN", "BUILT", "KNOW")
 
 
@@ -147,7 +176,7 @@ class Tank:
 
     def factor(self, t, enemy):
         f = 1.0
-        for k in ("short", "big", "rampart"):
+        for k in ("short", "big", "rampart", "mid"):
             if self.active(k, t):
                 f *= 1 - TOOLS[k][0]
         if self.active("reprisal", t) and enemy in self.reprised:
@@ -164,16 +193,23 @@ def falls_within(fc, r, seconds, line):
     return r * max(0.0, 1.0 - seconds / fc.ttk) < line
 
 
-def decide(rule, tank, fc, r, t, alive_ids, count, line=HOLD_LINE):
-    """One weave slot of the single-target defence; returns the tool pressed or None."""
+def critical(fc, r):
+    """The critical class: the health a GCD on is at the line of the invulnerability or below."""
+    return fc.forecast(r, GCD) <= INVULNERABILITY[2]
+
+
+def decide(rule, tank, fc, r, t, alive_ids, count, line=HOLD_LINE, net=False):
+    """One weave slot of the single-target defence; returns the tool pressed or None. net: a hold yields in the critical
+    class, as the plugin's does."""
     if t < tank.next_weave:
         return None
     by_count = count >= AUTO_DEFENSE_NUMBER
     add = rule == "ADD" and falls_within(fc, r, TOOLS["short"][1], T_SPELL)
     if not (by_count or add):
         return None
-    hold = rule.startswith("HOLD") and not (rule == "HOLD6" and count >= 6)
-    stagger = not (rule.endswith("NS") or rule == "FREE")
+    hold = rule.startswith("HOLD") and not (rule == "HOLD6" and count >= 6) and not (net and critical(fc, r))
+    stagger = rule not in UNSTAGGERED
+    waits = {"HOLDALL": ("arms", "mid", "reprisal"), "HOLDSHRT": ("arms", "mid", "reprisal", "short")}.get(rule, ())
 
     def ready(k):
         return t >= tank.ready[k] and not tank.active(k, t)
@@ -181,22 +217,29 @@ def decide(rule, tank, fc, r, t, alive_ids, count, line=HOLD_LINE):
     def needed(k):
         return not hold or falls_within(fc, r, TOOLS[k][1], line)
 
-    if count >= AUTO_DEFENSE_NUMBER and ready("arms"):
+    def goes(k):
+        return ready(k) and (k not in waits or needed(k))
+
+    if count >= AUTO_DEFENSE_NUMBER and goes("arms"):
         return "arms"
-    if ready("short"):
+    if goes("short"):
         return "short"
+    if goes("mid"):
+        return "mid"
     if ready("big") and not tank.active("rampart", t) and needed("big") \
             and (not stagger or t >= tank.ready["rampart"] or t - tank.used_at["rampart"] > 60):
         return "big"
     if ready("rampart") and not tank.active("big", t) and needed("rampart") \
             and (not stagger or t - tank.used_at["big"] > 30):
         return "rampart"
-    if alive_ids and ready("reprisal"):
+    if alive_ids and goes("reprisal"):
         return "reprisal"
     return None
 
 
-def simulate(rule, seed, scale=1.0, heal_gcd=HEAL_GCD, spike=False, line=HOLD_LINE):
+def simulate(rule, seed, scale=1.0, heal_gcd=HEAL_GCD, spike=False, line=HOLD_LINE, net=False):
+    """One dungeon run: (deaths, s below 30 %, of these in a big pull's first 5 s, big mitigations and Ramparts, GCD heals,
+    invulnerabilities). net: the critical class lifts the hold and draws the invulnerability."""
     pulls, end = make_run(seed, scale=scale, spike=spike)
     fc = Forecaster("ANCHOR")
     tank = Tank()
@@ -204,7 +247,8 @@ def simulate(rule, seed, scale=1.0, heal_gcd=HEAL_GCD, spike=False, line=HOLD_LI
     next_gcd = 0.0
     ogcd_ready = 0.0
     pending = []
-    deaths = heals = 0
+    deaths = heals = invulnerable = 0
+    invulnerable_ready, invulnerable_until = 0.0, -1.0
     below = below_open = 0.0
     starts_big = [s for s, _, k in pulls if k == "big"]
     current = 0
@@ -214,7 +258,7 @@ def simulate(rule, seed, scale=1.0, heal_gcd=HEAL_GCD, spike=False, line=HOLD_LI
             current += 1
         start, group, _ = pulls[current]
         alive = [((current, j), dps) for j, (dps, d) in enumerate(group) if start <= t < d]
-        for eid, dps in alive:
+        for eid, dps in alive if t >= invulnerable_until else ():
             r -= dps * tank.factor(t, eid) * DT
         for land, amount in [p for p in pending if p[0] <= t]:
             r = min(1.0, r + amount)
@@ -224,7 +268,10 @@ def simulate(rule, seed, scale=1.0, heal_gcd=HEAL_GCD, spike=False, line=HOLD_LI
             r = 0.5
         if step % round(1 / DT) == 0:
             fc.sample(round(t), r)
-        choice = decide(rule, tank, fc, r, t, [e for e, _ in alive], len(alive), line)
+        if net and alive and t >= invulnerable_ready and critical(fc, r):
+            invulnerable += 1
+            invulnerable_until, invulnerable_ready = t + INVULNERABILITY[0], t + INVULNERABILITY[1]
+        choice = None if t < invulnerable_until else decide(rule, tank, fc, r, t, [e for e, _ in alive], len(alive), line, net)
         if choice:
             tank.press(choice, t, [e for e, _ in alive])
         if t >= ogcd_ready and fc.forecast(r, ANIMATION_LOCK) < T_ABILITY:
@@ -239,7 +286,7 @@ def simulate(rule, seed, scale=1.0, heal_gcd=HEAL_GCD, spike=False, line=HOLD_LI
             below += DT
             if any(0 <= t - s < 5 for s in starts_big):
                 below_open += DT
-    return deaths, below, below_open, tank.spent["big"] + tank.spent["rampart"], heals
+    return deaths, below, below_open, tank.spent["big"] + tank.spent["rampart"], heals, invulnerable
 
 
 def single_pull(rule, seed, scale=1.0):
@@ -270,8 +317,8 @@ def single_pull(rule, seed, scale=1.0):
         if step % round(1 / DT) == 0:
             fc.sample(round(t), r)
         healer = t < died
-        after = {"TODAY": "HOLDNS", "STAG": "COUNT"}.get(rule, "FREE")
-        choice = decide("HOLDNS" if healer else after, tank, fc, r, t, [e for e, _ in alive], len(alive))
+        after = {"TODAY": "HOLDALL", "STAG": "COUNT"}.get(rule, "FREE")
+        choice = decide("HOLDALL" if healer else after, tank, fc, r, t, [e for e, _ in alive], len(alive))
         if choice:
             tank.press(choice, t, [e for e, _ in alive])
         if healer:
@@ -307,16 +354,42 @@ def cheapest_set(tank, t, r, size, ready_tools):
     return None if best is None else best[1]
 
 
-def boss_fight(rule, seed, scale=1.0, case="mid"):
+def measured_hits(rng):
+    """Tankbuster times over more than 720 s, measured fights strung together."""
+    out, start = [], 0.0
+    while start < 720.0:
+        *hits, length = rng.choice(MEASURED)
+        out += [start + h for h in hits]
+        start += length
+    return out
+
+
+def held_for(rule, gaps):
+    """How long after the last tankbuster a mitigation is still kept for an overdue one: "X<n>" - n times the shortest
+    gap, "LONGEST" - the longest one, "SPREAD" - the longest and the span between both; every other rule twice."""
+    if rule == "LONGEST":
+        return max(gaps)
+    if rule == "SPREAD":
+        return 2 * max(gaps) - min(gaps)
+    return (float(rule[1:]) if rule.startswith("X") else 2.0) * min(gaps)
+
+
+def boss_fight(rule, seed, scale=1.0, case="mid", measured=False, share=(0.35, 0.60), double=False):
     """Seconds the tank lives after the healer's death against one boss, up to 600. case: "mid" - the healer dies
-    40-120 s into the fight, its tankbusters before known; "pull" - before the first one; "none" - no tankbusters."""
+    40-120 s into the fight, its tankbusters before known; "pull" - before the first one; "none" - no tankbusters.
+    measured: the tankbusters come at measured times instead of every 30-45 s; double: each one hits a second time 3-8 s
+    later."""
     rng = random.Random(seed)
     dps = scale * rng.uniform(0.010, 0.020)
     died = rng.uniform(40.0, 120.0) if case == "mid" else 0.0
     hits = []
     t = 20.0 - died
-    while case != "none" and t < 600.0:
-        hits.append((t, scale * rng.uniform(0.35, 0.60)))
+    if measured:
+        hits = [(at - died, scale * rng.uniform(*share)) for at in measured_hits(rng)]
+    while not measured and case != "none" and t < 600.0:
+        hits.append((t, scale * rng.uniform(*share)))
+        if double:
+            hits.append((t + rng.uniform(3.0, 8.0), scale * rng.uniform(*share)))
         t += rng.uniform(30.0, 45.0)
     tank = Tank()
     r = 1.0
@@ -366,16 +439,18 @@ def boss_fight(rule, seed, scale=1.0, case="mid"):
                     break
             if choice is None and not (rule == "TODAY" and plan is not None):
                 choice = next((k for k in order if ready(k) and not excluded(k) and (not stagger or staggered(k))), None)
-        elif rule in ("OPEN", "BUILT", "KNOW"):
+        elif rule in ("OPEN", "BUILT", "EACH", "KNOW", "SPEND", *LIMITS):
             if rule == "KNOW":
                 due = next((hit for hit, _ in hits if hit > t), float("inf"))
             else:
                 seen = [hit for hit, _ in hits if hit <= t]
                 gaps = [b - a for a, b in zip([-died] + seen[:-1], seen)]
+                if rule != "EACH":
+                    gaps = gaps[:1] + [g for g in gaps[1:] if g > TOOLS["rampart"][1]]
                 due = seen[-1] + min(gaps) if seen else float("inf")
-                due = float("inf") if seen and t - seen[-1] > 2 * min(gaps) else due
+                due = float("inf") if seen and t - seen[-1] > held_for(rule, gaps) else due
             for k in order:
-                back = rule == "OPEN" or t + TOOLS[k][2] <= due - (TOOLS[k][1] - GCD)
+                back = rule in ("OPEN", "SPEND") or t + TOOLS[k][2] <= due - (TOOLS[k][1] - GCD)
                 if ready(k) and not excluded(k) and back and (not stagger or staggered(k)):
                     choice = k
                     break
@@ -385,7 +460,7 @@ def boss_fight(rule, seed, scale=1.0, case="mid"):
 
 
 def total(rule, runs, **case):
-    out = [0, 0.0, 0.0, 0, 0]
+    out = [0, 0.0, 0.0, 0, 0, 0]
     for seed in range(runs):
         for i, v in enumerate(simulate(rule, seed, **case)):
             out[i] += v
@@ -398,6 +473,9 @@ CASES = [
     ("weaker healer (GCD heal 14 %)", {"heal_gcd": 0.14}),
     ("big pulls hit twice as hard for 4 s", {"spike": True}),
 ]
+
+# The rules compared for how long an overdue tankbuster is waited for, all without the stagger; X2 is BUILT.
+LIMITS = ("X1.5", "X1.75", "X2", "X2.5", "LONGEST", "SPREAD")
 
 BOSS_CASES = [
     ("healer dies 40-120 s in", {"case": "mid"}),
@@ -426,12 +504,24 @@ def self_test():
     assert {"big", "rampart"} & set(pull("COUNT", steady, 2)), "the old rule spends a big mitigation on two enemies"
     assert not {"big", "rampart"} & set(pull("HOLDNS", steady, 2)), "the hold keeps them while the health holds"
     assert "big" in pull("HOLDNS", falling, 2), "the hold releases the big one once the fall would cross the line"
+    assert pull("HOLDNS", steady, 2)[:3] == ["arms", "short", "mid"] and "reprisal" in pull("HOLDNS", steady, 2), \
+        "under HOLDNS a pull that holds still spends Arm's Length, the mid cooldown and Reprisal at once"
+    assert set(pull("HOLDALL", steady, 2)) == {"short"}, "under HOLDALL a pull that holds costs only the short one"
+    assert {"arms", "mid", "big"} <= set(pull("HOLDALL", falling, 2)), "a fall across the line releases the rest"
     assert pull("COUNT", steady, 1) == [], "one enemy does not open the old rule"
     assert {"big", "rampart"} <= set(pull("HOLDNS", falling, 8)) or "big" in pull("HOLDNS", falling, 8), \
         "a falling tank in a big pull gets the big one"
     assert pull("ADD", falling, 1), "a measured fall opens the defence for one enemy under ADD"
     assert {"big", "rampart"} <= set(pull("FREE", steady, 2)), "without a healer a steady pull of two gets both at once"
     assert "arms" not in pull("FREE", steady, 1), "Arm's Length only on a pack"
+    tank, fc = Tank(), Forecaster("ANCHOR")
+    for s in range(5):
+        fc.sample(s, 0.14)
+    assert decide("HOLDALL", tank, fc, 0.14, 5.0, [0, 1], 2, line=0.05) == "short", "the short one first, net or not"
+    tank.press("short", 5.0, [0, 1])
+    assert decide("HOLDALL", tank, fc, 0.14, 7.0, [0, 1], 2, line=0.05) is None \
+        and decide("HOLDALL", tank, fc, 0.14, 7.0, [0, 1], 2, line=0.05, net=True), \
+        "in the critical class the hold yields with the net, and only with it"
     tank = Tank()
     assert cheapest_set(tank, 0.0, 1.0, 0.50, ["short", "big", "rampart", "reprisal"]) == [], \
         "a tankbuster survivable as it stands gets nothing from the plan"
@@ -440,19 +530,47 @@ def self_test():
     assert cheapest_set(tank, 0.0, 0.2, 0.60, ["short", "rampart"]) is None, "no set survives: the invulnerability's case"
     assert boss_fight("BUILT", 1, case="none") > boss_fight("TODAY", 1, case="none"), \
         "without tankbusters the defence against the auto-attacks lengthens his life"
+    assert [held_for(r, [30.0, 40.0]) for r in ("BUILT", "X1.5", "LONGEST", "SPREAD")] == [60.0, 45.0, 40.0, 50.0], \
+        "each rule waits its own time for an overdue tankbuster"
+    assert boss_fight("X2", 3) == boss_fight("BUILT", 3), "X2 is the rule built"
+    regular = [sum(boss_fight(r, seed) for seed in range(40)) for r in ("SPEND", "X2")]
+    assert regular[0] < regular[1], "against regular tankbusters keeping the mitigation outlives spending it"
+    doubled = [sum(boss_fight(r, seed, double=True) for seed in range(40)) for r in ("EACH", "BUILT", "KNOW")]
+    assert doubled[0] < doubled[1] and abs(doubled[1] - doubled[2]) < 0.05 * doubled[2], \
+        "a second hit seconds after the first is no gap: read as one, the mitigation no longer waits for the next tankbuster"
+    times = measured_hits(random.Random(1))
+    assert times == sorted(times) and times[-1] > 600.0, "the measured fights follow one another"
     print("self-test ok: the old rule spends a big mitigation on a steady pull of two and the hold none; a fall that "
-          "would cross the line releases it; one enemy opens only ADD; without a healer FREE spends both, the plan takes "
+          "would cross the line releases it, and under HOLDALL the rest with it; the net lifts the hold in the critical class; one enemy opens only ADD; without a healer FREE spends both, the plan takes "
           "the cheapest set, and against a boss without tankbusters BUILT outlives TODAY")
+
+
+def limits(runs):
+    """Seconds he lives after the healer, by how long an overdue tankbuster is waited for (concept 09)."""
+    rules = ("SPEND", "EACH") + LIMITS
+    print(f"{'':34s}" + "".join(f"{r:>9s}" for r in rules))
+    for measured, double in ((False, False), (False, True), (True, False)):
+        for share in ((0.35, 0.60), (0.20, 0.40)):
+            for case in ("mid", "pull"):
+                name = f"{'measured' if measured else 'double' if double else 'regular'}, {share[0]:.0%}-{share[1]:.0%}, {case}"
+                lives = [sum(boss_fight(r, s, case=case, measured=measured, share=share, double=double) for s in range(runs)) / runs
+                         for r in rules]
+                print(f"{name:34s}" + "".join(f"{x:9.1f}" for x in lives))
 
 
 def main():
     self_test()
+    if "--self-test" in sys.argv:
+        return
+    if "--limits" in sys.argv:
+        limits(int(sys.argv[-1]) if sys.argv[-1].isdigit() else 300)
+        return
     runs = int(sys.argv[1]) if len(sys.argv) > 1 else 100
     header = f"  {'rule':8s} {'deaths':>6s} {'s<30%':>8s} {'open':>6s} {'big+rampart':>12s} {'GCD heals':>10s}"
     for name, case in CASES:
         print(f"\n{name}, {runs} runs of 20 pulls (sums)\n{header}")
         for rule in RULES:
-            d, below, opening, spent, heals = total(rule, runs, **case)
+            d, below, opening, spent, heals, _ = total(rule, runs, **case)
             print(f"  {rule:8s} {d:6d} {below:8.1f} {opening:6.1f} {spent:12d} {heals:10d}")
     print(f"\nWithout a healer: one big pull, the healer dying in its first 60 %, {4 * runs} pulls")
     today = [single_pull("TODAY", seed) for seed in range(4 * runs)]
@@ -473,10 +591,12 @@ def main():
             mean = sum(diff) / len(diff)
             se = math.sqrt(sum((x - mean) ** 2 for x in diff) / (len(diff) - 1) / len(diff))
             print(f"  {rule:8s} {sum(lives) / len(lives):6.1f}  {mean:+6.1f} against TODAY (standard error {se:.1f})")
-    print(f"\nHOLDNS by the hold line, base, {runs} runs\n{header}")
-    for line in (0.15, 0.30, 0.45, 0.65):
-        d, below, opening, spent, heals = total("HOLDNS", runs, line=line)
-        print(f"  {line:<8.2f} {d:6d} {below:8.1f} {opening:6.1f} {spent:12d} {heals:10d}")
+    for name, case in CASES:
+        print(f"\nHOLDALL by the hold line with the critical class and the invulnerability, {name}, {runs} runs\n"
+              f"{header} {'invulnerable':>12s}")
+        for line in (0.10, 0.15, 0.20, 0.25, 0.30, 0.40):
+            d, below, opening, spent, heals, drawn = total("HOLDALL", runs, line=line, net=True, **case)
+            print(f"  {line:<8.2f} {d:6d} {below:8.1f} {opening:6.1f} {spent:12d} {heals:10d} {drawn:12d}")
 
 
 if __name__ == "__main__":

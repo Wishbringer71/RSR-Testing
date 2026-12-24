@@ -22,6 +22,38 @@ internal partial class OtherConfiguration
 	// A layer of the old file falls only by a steady drop over this many clean readings (concept 13, A482).
 	private const int SteadyReadings = 3;
 
+	// The scatter of a marker's delay to its hit, in seconds (concept 13, "Stufe 6", A1262): where the hit follows at a set
+	// time it is at most 0.14 s, at 5 s as at 13 s; markers before several hits scatter by 0.31 s and more.
+	private const float MarkerDelayScatter = 0.2f;
+
+	/// <summary>A copy of a learned store taken under its lock, for the save that runs beside the game thread.</summary>
+	private static Dictionary<uint, T> CopyUnder<T>(object gate, Dictionary<uint, T> store)
+	{
+		lock (gate)
+		{
+			return new Dictionary<uint, T>(store);
+		}
+	}
+
+	/// <summary>
+	/// A file that was there when the load began and is still there unread: held by another program, or unreadable and
+	/// not set aside. Writing its store this session would lay an empty or partial table over it and over its backup,
+	/// so the store stays unmarked (concept 13, "Die Werte und ihr Schutz").
+	/// </summary>
+	private static bool KeptUnread(string name, string path, bool existed, object? value)
+	{
+		if (value != null || !existed || !File.Exists(path))
+		{
+			return false;
+		}
+
+		var file = Path.GetFileName(path);
+		DefenseTrace.Line($"load: {file} LOAD FAILED - could not be read and is kept as it is, not written this session");
+		_ = BasicWarningHelper.AddSystemWarning($"{Path.GetFileNameWithoutExtension(path)} could not be read; it is kept and not saved this session.");
+		PluginLog.Warning($"{name}: {path} could not be read; kept and not written this session.");
+		return true;
+	}
+
 	/// <summary>What the area table's revisions hold now, for the trace's head line.</summary>
 	internal static string AreaRevisionState => AreaRevision.Summary();
 
@@ -47,21 +79,34 @@ internal partial class OtherConfiguration
 
 	/// <summary>What the revisions of the hit series, their gaps and the area series spans hold now, for the trace's head line.</summary>
 	internal static string SeriesRevisionState
-		=> $"hits {HitSeriesRevision.Summary()}; gaps {HitSeriesGapRevision.Summary()}; area spans {AreaSeriesSpanRevision.Summary()}";
+		=> $"hits {HitSeriesRevision.Summary()}; gaps {HitSeriesGapRevision.Summary()}; damage {HitSeriesShareRevision.Summary()};"
+			+ $" area spans {AreaSeriesSpanRevision.Summary()}";
 
 	/// <summary>
 	/// One reading of a series of hits on the player into its revisions (concept 13, "Stufe 6"): how many hits it counted,
-	/// and the longest gap between two of them in milliseconds. <paramref name="clean"/> for a whole series, at its end; a
-	/// rise in the middle of one goes in unclean - it raises the figure, and only whole series count for a refutation.
+	/// the longest gap between two of them in milliseconds, and the damage all its hits did to him, unmitigated (concept
+	/// 08, "Die Menge der Serie"). <paramref name="clean"/> for a whole series, at its end; a rise in the middle of one goes
+	/// in unclean - it raises the figure, and only whole series confirm it or count for a refutation.
 	/// </summary>
-	internal static void MeasureHitSeries(uint actionId, int count, int gapMilliseconds, bool clean)
+	internal static void MeasureHitSeries(uint actionId, int count, int gapMilliseconds, float share, bool clean)
 	{
 		HitSeriesRevision.Measure(actionId, count, clean);
 		if (gapMilliseconds > 0)
 		{
 			HitSeriesGapRevision.Measure(actionId, gapMilliseconds, clean);
 		}
+
+		if (share > 0f)
+		{
+			HitSeriesShareRevision.Measure(actionId, share, clean);
+		}
 	}
+
+	/// <summary>
+	/// Whether the running game version has confirmed the learned damage of a series of <paramref name="actionId"/> with a
+	/// whole series, as <see cref="AreaShareConfirmed"/>: asked before the figure holds a party heal tool back.
+	/// </summary>
+	internal static bool HitSeriesShareConfirmed(uint actionId) => HitSeriesShareRevision.Confirmed(actionId);
 
 	/// <summary>
 	/// One reading of how long a listed area series hit after its first landing, in seconds, into its revisions; clean for
@@ -73,7 +118,7 @@ internal partial class OtherConfiguration
 	/// One hit of <paramref name="actionId"/> <paramref name="delay"/> seconds after the tankbuster marker of
 	/// <paramref name="key"/> into <see cref="TankbusterMarkerHits"/> (concept 09, A340; concept 13, "Stufe 6",
 	/// Markertreffer). Another action than stored replaces the entry. The same action confirms the stored delay unless it
-	/// comes later by more than the tolerance; the shorter delay stays. In another game version, three readings in a row
+	/// comes later by more than the tolerance; the shorter delay stays, and the longest is kept beside it. In another game version, three readings in a row
 	/// later than that and within the tolerance of each other refute it - the steady drop of stage 3, with the delay's
 	/// reciprocal as the figure -, and the shortest of them becomes the delay. Returns whether the entry changed;
 	/// <paramref name="refuted"/> is the trace line of a refutation.
@@ -84,13 +129,17 @@ internal partial class OtherConfiguration
 		var game = GameVersion;
 		if (!TankbusterMarkerHits.TryGetValue(key, out var known) || known.ActionId != actionId)
 		{
-			TankbusterMarkerHits[key] = new TankbusterMarkerHit { ActionId = actionId, Delay = delay, Game = game };
+			TankbusterMarkerHits[key] = new TankbusterMarkerHit { ActionId = actionId, Delay = delay, Longest = delay, Game = game };
 			return true;
 		}
 
-		if (delay <= known.Delay * Roll)
+		// The end of the plan follows every later hit at once, in any version; when the defence has to stand follows below.
+		var changed = delay > known.Latest || known.Missed;
+		known.Longest = Math.Max(known.Latest, delay);
+		known.Missed = false;
+
+		if (delay <= known.Delay + MarkerDelayScatter)
 		{
-			var changed = false;
 			if (delay < known.Delay)
 			{
 				known.Delay = delay;
@@ -118,7 +167,7 @@ internal partial class OtherConfiguration
 		// Later beyond the tolerance: in the version that confirmed the delay it changes nothing - the shorter one stays.
 		if (game == null || game == known.Game)
 		{
-			return false;
+			return changed;
 		}
 
 		if (known.LaterGame != game)
@@ -135,7 +184,7 @@ internal partial class OtherConfiguration
 			known.LaterLongest = Math.Max(known.LaterLongest, delay);
 		}
 
-		if (known.LaterReadings >= SteadyReadings && known.LaterLongest <= known.LaterShortest * Roll)
+		if (known.LaterReadings >= SteadyReadings && known.LaterLongest <= known.LaterShortest + MarkerDelayScatter)
 		{
 			refuted = $"tankbuster marker {key}: hit #{actionId} {known.Delay:F1} s after it, taken over from game"
 				+ $" {known.Game ?? "unknown"}, refuted by {known.LaterReadings} later reading(s) in game {game}; now {known.LaterShortest:F1} s";
@@ -314,16 +363,19 @@ internal partial class OtherConfiguration
 				var existed = File.Exists(path);
 				var file = ReadFile<RevisionFile<TValue>>(path);
 				var source = !existed ? "no revision file yet" : "from the revision file";
-				if (file == null && existed && !File.Exists(path))
+				var kept = KeptUnread(name, path, existed, file);
+				if (file == null && existed)
 				{
-					// The file is there but unreadable, set aside as .corrupt. A missing file is not replaced by its backup:
-					// he deleted it, and that stands.
+					// The file is there but unreadable, set aside as .corrupt or kept where it is (held by another
+					// program): read from its backup, and a kept file is not written over this session. A missing file
+					// is not replaced by its backup: he deleted it, and that stands.
+					var aside = kept ? "kept as it is, not written this session" : "set aside as .corrupt";
 					file = ReadFile<RevisionFile<TValue>>(path + ".bak");
-					source = file != null ? "REVISION FILE UNREADABLE, set aside as .corrupt, read from its backup"
-						: "REVISION FILE UNREADABLE, set aside as .corrupt, no readable backup";
+					source = file != null ? $"REVISION FILE UNREADABLE, {aside}, read from its backup"
+						: $"REVISION FILE UNREADABLE, {aside}, no readable backup";
 				}
 
-				_writable = true;
+				_writable = !kept;
 				if (file != null && file.Format > RevisionFormat)
 				{
 					// A newer RSR wrote it in a form this one may read wrongly: left as it is, never written over.
@@ -516,7 +568,7 @@ internal partial class OtherConfiguration
 			{
 				_saved = $"NOT SAVED {DateTime.Now:HH:mm:ss}: " + (_loaded == NotLoaded
 					? "the table was never loaded this session, revision file left as it is"
-					: "the revision file is of a newer form, left as it is");
+					: "the revision file is of a newer form or could not be read at load, left as it is");
 				return;
 			}
 
@@ -593,6 +645,8 @@ internal partial class OtherConfiguration
 		{
 			lock (_memory)
 			{
+				// Loaded with the game itself, before it could be read.
+				_game ??= ReadGameVersion();
 				var running = 0;
 				var confirmed = 0;
 				var earlier = 0;

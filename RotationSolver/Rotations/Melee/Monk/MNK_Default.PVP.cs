@@ -12,13 +12,14 @@ public sealed class MNK_DefaultPvP : MonkRotation
 
 	[Range(0, 1, ConfigUnitType.Percent)]
 	[RotationConfig(CombatType.PvP, Name = "Enemy health threshold needed for Smite use")]
-	public float SmitePvPPercent { get; set; } = 0.25f;
+	public float SmitePvPPercent { get; set; } = 0.5f;
 
 	[Range(0, 1, ConfigUnitType.Percent)]
 	[RotationConfig(CombatType.PvP, Name = "Personal health threshold needed for Earth's Reply use without hostiles nearby")]
 	public float EarthsReplyPercent { get; set; } = 0.5f;
 
-	[RotationConfig(CombatType.PvP, Name = "Use Earth's Reply if a hositle is within range")]
+	[RotationConfig(CombatType.PvP, Name = "Use Earth's Reply if a hositle is within range",
+		Tooltip = "In a fight: with an enemy in reach and none on you, Earth's Reply goes at once.\nWhile enemies attack you it waits, because the damage you take raises its healing and damage.\nOff: it goes only at the settings around this one.")]
 	public bool EarthsReplyAttack { get; set; } = true;
 
 	[RotationConfig(CombatType.PvP, Name = "Use Earth's Reply if the status will end within the next GCD")]
@@ -36,7 +37,7 @@ public sealed class MNK_DefaultPvP : MonkRotation
 			}
 		}
 
-		if (Player?.GetHealthRatio() <= EarthsReplyPercent && StatusHelper.PlayerHasStatus(true, StatusID.EarthResonance))
+		if (Player?.GetForecastHealthRatio(true) <= EarthsReplyPercent && StatusHelper.PlayerHasStatus(true, StatusID.EarthResonance))
 		{
 			if (EarthsReplyPvP.CanUse(out action, usedUp: true, skipAoeCheck: true, skipStatusNeed: true))
 			{
@@ -44,7 +45,8 @@ public sealed class MNK_DefaultPvP : MonkRotation
 			}
 		}
 
-		if (RiddleOfEarthPvP.CanUse(out action) && InCombat && Player?.GetHealthRatio() < 0.8)
+		// It compiles the damage taken from here on, so it begins with the attack, not after it (concept 25, A1504).
+		if (RiddleOfEarthPvP.CanUse(out action) && InCombat && Player?.EnemiesOn() > 0)
 		{
 			return true;
 		}
@@ -69,12 +71,17 @@ public sealed class MNK_DefaultPvP : MonkRotation
 
 	protected override bool AttackAbility(IAction nextGCD, out IAction? action)
 	{
-		if (NumberOfHostilesInRangeOf(6) > 0 && RisingPhoenixPvP.CanUse(out action, usedUp: true) && InCombat)
+		if (InCombat && RisingPhoenixPays(nextGCD, out action))
 		{
 			return true;
 		}
 
-		if (EarthsReplyAttack && EarthsReplyPvP.CanUse(out action, usedUp: true) && HasHostilesInRange)
+		if (EarthsReplyAttack && EarthsReplyPvP.CanUse(out action, usedUp: true) && HasHostilesInRange && Player?.EnemiesOn() == 0)
+		{
+			return true;
+		}
+
+		if (ThunderclapShields(out action))
 		{
 			return true;
 		}
@@ -86,17 +93,22 @@ public sealed class MNK_DefaultPvP : MonkRotation
 	#region GCDs
 	protected override bool GeneralGCD(out IAction? action)
 	{
+		if (FiresReplyOnPressurePoint(out action))
+		{
+			return true;
+		}
+
 		if (PhantomRushPvP.CanUse(out action))
 		{
 			return true;
 		}
 
-		if (FiresReplyPvP.CanUse(out action, usedUp: true, skipAoeCheck: true))
+		if (FiresReplyPays(out action))
 		{
 			return true;
 		}
 
-		if (WindsReplyPvP.CanUse(out action))
+		if (WindsReplyPays(out action))
 		{
 			return true;
 		}

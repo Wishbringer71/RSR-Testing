@@ -40,7 +40,8 @@ public partial class BlueMageRotation
 	}
 
 	// The current health of the enemies an action reaches as its CanUse chose them. With onlyAffected, an enemy the fixed-or-
-	// lethal class does nothing to - of higher level, or of a kind seen unaffected - adds nothing.
+	// lethal class does nothing to - of higher level, or of a kind seen unaffected - adds nothing, and each try in a row a
+	// spell of low chance did nothing to its kind halves what it adds.
 	private static float HealthReached(IBaseAction action, bool onlyAffected)
 	{
 		var sum = 0f;
@@ -53,12 +54,13 @@ public partial class BlueMageRotation
 		foreach (var enemy in targets)
 		{
 			if (enemy == null || !enemy.IsEnemy()
-				|| (onlyAffected && (enemy.Level > DataCenter.PlayerSyncedLevel() || OwnHitWatch.FlatOrLethalDoesNothing(enemy))))
+				|| (onlyAffected && (enemy.Level > DataCenter.PlayerSyncedLevel() || OwnHitWatch.FlatOrLethalDoesNothing(enemy)
+					|| MaskedCarnivaleHelper.LostOn(enemy, CarnivaleControl.FlatOrDeath))))
 			{
 				continue;
 			}
 
-			sum += enemy.CurrentHp;
+			sum += onlyAffected ? enemy.CurrentHp / float.Exp2(OwnHitWatch.TriesInVain(enemy, action.ID)) : enemy.CurrentHp;
 		}
 
 		return sum;
@@ -77,6 +79,7 @@ public partial class BlueMageRotation
 	{
 		if (flame.Target.Target is not { } target
 			|| !target.StatusFlags.HasFlag(Dalamud.Game.ClientState.Objects.Enums.StatusFlags.InCombat)
+			|| AnotherPlayerBurns(StatusID.MortalFlame_3643)
 			|| !ActionTooltip.TryStatedPotency(flame.ID, out var potency) || potency <= 0f
 			|| !TryFiller(out var fillerPotency, out var fillerTime))
 		{
@@ -85,33 +88,24 @@ public partial class BlueMageRotation
 
 		var cost = fillerPotency * SpellTime(flame) / fillerTime;
 		var ahead = TicksAhead(target);
-		IBattleChara? bearer = null;
-		foreach (var hostile in DataCenter.AllHostileTargets)
-		{
-			if (hostile != null && hostile.EntityId != target.EntityId && !hostile.IsDead
-				&& hostile.HasStatus(true, StatusID.MortalFlame_3643))
-			{
-				bearer = hostile;
-				break;
-			}
-		}
-
-		if (bearer == null)
+		var bearer = OwnBearer(StatusID.MortalFlame_3643);
+		if (bearer == null || bearer.EntityId == target.EntityId)
 		{
 			return float.IsPositiveInfinity(ahead) || potency * ahead > cost;
 		}
 
 		var behind = TicksAhead(bearer);
 		return !float.IsPositiveInfinity(ahead) && !float.IsPositiveInfinity(behind) && potency * (ahead - behind) > cost;
-
-		static float TicksAhead(IBattleChara enemy)
-		{
-			var ttk = enemy.GetCorrectedTTK();
-			return float.IsNaN(ttk)
-				? float.PositiveInfinity
-				: MathF.Floor(ttk / (float)TimeSpan.FromMilliseconds(DotTickTracker.TickMs).TotalSeconds);
-		}
 	}
+
+	// The ticks of a damage over time until the enemy's estimated death; without an estimate the enemy counts as long-lived.
+	private static float TicksAhead(IBattleChara enemy)
+	{
+		var ttk = enemy.GetCorrectedTTK();
+		return float.IsNaN(ttk) ? float.PositiveInfinity : TicksIn(ttk);
+	}
+
+	private static float TicksIn(float seconds) => MathF.Floor(seconds / (float)TimeSpan.FromMilliseconds(DotTickTracker.TickMs).TotalSeconds);
 
 	/// <summary>
 	/// Whether <paramref name="action"/>, a spell without a recast of its own, should go before Sonic Boom: it brings more
@@ -150,124 +144,6 @@ public partial class BlueMageRotation
 	}
 
 	/// <summary>
-	/// Whether a Moon Flute window begun now gains more than its Waning Nocturne costs (concept 01, "Mondflöte", "Wert").
-	/// </summary>
-	/// <remarks>
-	/// Gained: the damage increase on what falls into Waxing - every damaging spell in the set with a recast of its own
-	/// longer than the GCD that is ready within it, at the first potency its text states, once per charge at hand, and the
-	/// filler for the GCDs left. Lost: the flute's own GCD and the GCDs of Waning at the filler's potency. Where the target is
-	/// the last enemy in range and its time to kill is known, both count only up to it, so a flute just before the end costs
-	/// its own GCD alone. No window while BossModReborn predicts downtime within Waxing. Multiple hits count with their first
-	/// potency, so the window errs towards going too rarely.
-	/// </remarks>
-	/// <param name="why">The figures, for the trace.</param>
-	/// <param name="net">What the window gains over what it costs, in potency.</param>
-	/// <returns>True when the window gains more than it costs.</returns>
-	protected bool MoonFluteWindowWorth(out string why, out float net)
-	{
-		net = 0f;
-		var gcd = WeaponTotal;
-		if (!TryMoonFluteText(out var damageUp, out var waxing, out var waning) || !TryFiller(out var filler, out _) || gcd <= 0f)
-		{
-			why = "Moon Flute's or the filler's effect text states no figure";
-			return false;
-		}
-
-		if (BMRDowntimeWithin(waxing))
-		{
-			why = $"BossMod predicts downtime in {BMRDowntimeIn:F0} s";
-			return false;
-		}
-
-		var left = float.PositiveInfinity;
-		if (NumberOfHostilesInRange <= 1 && CurrentTarget is { } target && target.GetCorrectedTTK() is var ttk && !float.IsNaN(ttk) && ttk > 0f)
-		{
-			left = ttk;
-		}
-
-		var gainSpan = Math.Min(waxing, left);
-		var lossSpan = Math.Min(waning, Math.Max(0f, left - waxing));
-
-		// One entry per recast group: J Kick and Quasar, Feather Rain and Eruption, Nightbloom and Both Ends share theirs, and
-		// only the stronger of a pair goes in the window.
-		_windowGroups.Clear();
-		foreach (var action in AllBaseActions)
-		{
-			if (action == null || action.ID == MoonFlutePvE.ID || action.Setting.IsFriendly || !action.Info.IsOnSlot
-				|| !action.EnoughLevel || action.Cooldown.RecastTimeOneChargeRaw <= gcd)
-			{
-				continue;
-			}
-
-			if (!action.Cooldown.HasOneCharge && action.Cooldown.RecastTimeRemainOneChargeRaw > gainSpan)
-			{
-				continue;
-			}
-
-			if (!ActionTooltip.TryPotencyOn(action.ID, 1, out var potency))
-			{
-				continue;
-			}
-
-			var charges = Math.Max((int)action.Cooldown.CurrentCharges, 1);
-			var group = action.Cooldown.CoolDownGroup;
-			if (!_windowGroups.TryGetValue(group, out var known) || known.Potency < potency * charges)
-			{
-				_windowGroups[group] = (potency * charges, action.Info.IsRealGCD ? charges : 0);
-			}
-		}
-
-		var burst = 0f;
-		var burstGcds = 0;
-		foreach (var (potency, gcds) in _windowGroups.Values)
-		{
-			burst += potency;
-			burstGcds += gcds;
-		}
-
-		var fillers = Math.Max(0f, (gainSpan / gcd) - burstGcds);
-		var gain = damageUp / 100f * (burst + (filler * fillers));
-		var cost = filler * (1f + (lossSpan / gcd));
-		why = $"window {burst + (filler * fillers):F0} potency in {gainSpan:F0} s: +{gain:F0} against {cost:F0} lost";
-		net = gain - cost;
-		return net > 0f;
-	}
-
-	/// <summary>
-	/// The potency per second that holding the burst abilities ready now costs over a long fight: each of them comes back that
-	/// much later, a share of a use per second of its recast. Holding them for the Moon Flute pays while the time held, times
-	/// this, stays below what the window gains (concept 01, "Der Burst wartet").
-	/// </summary>
-	protected float BurstHoldCostPerSecond()
-	{
-		_windowGroups.Clear();
-		foreach (var action in AllBaseActions)
-		{
-			if (action == null || action.Info.IsRealGCD || action.Setting.IsFriendly || !action.Info.IsOnSlot
-				|| !action.Cooldown.HasOneCharge || action.Cooldown.RecastTimeOneChargeRaw <= WeaponTotal
-				|| !ActionTooltip.TryPotencyOn(action.ID, 1, out var potency))
-			{
-				continue;
-			}
-
-			var perSecondOfIt = potency / action.Cooldown.RecastTimeOneChargeRaw;
-			var group = action.Cooldown.CoolDownGroup;
-			if (!_windowGroups.TryGetValue(group, out var known) || known.Potency < perSecondOfIt)
-			{
-				_windowGroups[group] = (perSecondOfIt, 0);
-			}
-		}
-
-		var perSecond = 0f;
-		foreach (var (potency, _) in _windowGroups.Values)
-		{
-			perSecond += potency;
-		}
-
-		return perSecond;
-	}
-
-	/// <summary>
 	/// The most stacks of Spick-and-span the Status sheet allows, 0 without a row (Deep Clean then never goes).
 	/// </summary>
 	protected static byte SpickAndSpanMaxStacks
@@ -295,7 +171,7 @@ public partial class BlueMageRotation
 	/// <summary>
 	/// Whether a spell sharing its recast with Chelonian Gate - the Rose of Destruction, Ruby Dynamics - may take it: always,
 	/// except under tank mimicry with the gate in the set while a tankbuster on the player is announced within that recast;
-	/// then the gate keeps it for the hit (concept 01, "Gemeinsame Abklingzeit mit dem Schildkrötentor", A946). Without an
+	/// then the gate keeps it for the hit (concept 01, "Gemeinsame Abklingzeit mit der Barriere", A946). Without an
 	/// announcement the damage goes, and an unannounced buster meets the tank without the gate.
 	/// </summary>
 	/// <param name="spell">The spell that would take the shared recast.</param>
@@ -305,7 +181,7 @@ public partial class BlueMageRotation
 	}
 
 	/// <summary>
-	/// Whether Peat Pelt opens a Deep Clean for the tank (concept 01, "Matschkuchen und Reinemachen", A942): Deep Clean in
+	/// Whether Peat Pelt opens a Deep Clean for the tank (concept 01, "Mjam Mjam Matschkuchen und Großes Reinemachen", A942): Deep Clean in
 	/// the set and at level, Peat Pelt reaching more than one enemy, and Spick-and-span missing or ending before both land.
 	/// </summary>
 	/// <param name="pelt">Peat Pelt, asked after its <c>CanUse</c> chose its targets.</param>
@@ -434,8 +310,8 @@ public partial class BlueMageRotation
 
 		var slots = DataCenter.BluSlots;
 
-		// A set the player changed themselves - a saved set loaded, a spell for a Masked Carnivale stage put in - is his
-		// decision: from then on RSR writes nothing into it in this session. Inside the Carnivale never.
+		// A set the player changed themselves - a saved set loaded, a spell for a Masked Carnivale stage put in - is
+		// the player's: from then on RSR writes nothing into it in this session. Inside the Carnivale never.
 		if (_setSeen != null && !_setEditedByPlayer)
 		{
 			for (var i = 0; i < slots.Length && i < _setSeen.Length; i++)
@@ -573,6 +449,7 @@ public partial class BlueMageRotation
 		Pair(PeripheralSynthesisPvE, MustardBombPvE, "Mustard Bomb on Lightheaded");
 		Pair(MatraMagicPvE, BristlePvE, "Bristle before Matra Magic");
 		Pair(SongOfTormentPvE, BristlePvE, "Bristle before Song of Torment");
+		Pair(BreathOfMagicPvE, BristlePvE, "Bristle before Breath of Magic");
 		Pair(PeatPeltPvE, DeepCleanPvE, "Deep Clean after Peat Pelt");
 		Pair(DeepCleanPvE, PeatPeltPvE, "Peat Pelt before Deep Clean");
 
@@ -614,8 +491,8 @@ public partial class BlueMageRotation
 
 		foreach (var (spell, value, reason) in wanted)
 		{
-			// A free slot first, then a filler RSR does not cast. A cooldown in the set stays: its first potency undervalues
-			// Triple Trident's three hits and Winged Reprobation's four casts. A slot whose spell recasts is left alone.
+			// A free slot first, then a filler RSR does not cast. A cooldown in the set stays: which one to hold there is the
+			// player's choice. A slot whose spell recasts is left alone.
 			var best = -1;
 			var bestHeld = float.MaxValue;
 			for (var i = 0; i < slots.Length; i++)
@@ -660,6 +537,7 @@ public partial class BlueMageRotation
 			}
 		}
 
+		NoteLeftOut(wanted, inSet);
 		return false;
 	}
 
@@ -674,14 +552,57 @@ public partial class BlueMageRotation
 			&& !text.Contains("enmity", StringComparison.Ordinal);
 	}
 
-	// The potency a second a damaging spell with a recast of its own brings over a long fight: its first stated potency,
-	// over its recast. Zero for anything else.
-	private static float CooldownValue(IBaseAction action)
+	// The potency a second a damaging spell with a recast of its own brings over a long fight: all its hits, charges and
+	// damage over time, as the Moon Flute's window counts them, less the filler in the GCDs it takes, over the recast. Zero
+	// for anything else and for a spell that brings less than the filler (concept 01, "Verbessern statt ersetzen", A1512).
+	private float CooldownValue(IBaseAction action)
 	{
-		var recast = action.Cooldown.RecastTimeOneChargeRaw;
-		return action.Setting.IsFriendly || recast <= WeaponTotal || !ActionTooltip.TryPotencyOn(action.ID, 1, out var potency)
+		var recast = action.Cooldown.RecastTimeOneChargeRaw * action.Cooldown.MaxCharges;
+		_ = TryFiller(out var filler, out _);
+		return action.Setting.IsFriendly || action.Cooldown.RecastTimeOneChargeRaw <= WeaponTotal
+			|| !TryWindowPotency(action, filler, out var potency, out var gcds)
 			? 0f
-			: potency / recast;
+			: Math.Max(0f, potency - (gcds * filler)) / recast;
+	}
+
+	private static readonly HashSet<uint> _setLeftOut = [];
+	private static bool _setLeftOutNoted;
+
+	// Which learned spells of value found no slot, once per state of the set. While a spell in the set recasts, its slot
+	// cannot be judged.
+	private static void NoteLeftOut(List<(IBaseAction Spell, float Value, string Why)> wanted, Dictionary<uint, IBaseAction> inSet)
+	{
+		foreach (var action in inSet.Values)
+		{
+			if (action.Cooldown.IsCoolingDown)
+			{
+				return;
+			}
+		}
+
+		var known = _setLeftOutNoted && wanted.Count == _setLeftOut.Count;
+		foreach (var (spell, _, _) in wanted)
+		{
+			known &= _setLeftOut.Contains(spell.ID);
+		}
+
+		if (known)
+		{
+			return;
+		}
+
+		_setLeftOutNoted = true;
+		_setLeftOut.Clear();
+		var text = new System.Text.StringBuilder("blue mage set: ");
+		text.Append(wanted.Count == 0 ? "every learned spell of value has its slot" : "no slot for");
+		foreach (var (spell, value, why) in wanted)
+		{
+			text.Append(_setLeftOut.Count == 0 ? " " : ", ").Append($"{spell.Name} #{spell.ID} ({why}");
+			text.Append(value > 0f ? $", {value:F1} potency a second)" : ")");
+			_ = _setLeftOut.Add(spell.ID);
+		}
+
+		DefenseTrace.Line(text.ToString());
 	}
 
 	/// <summary>

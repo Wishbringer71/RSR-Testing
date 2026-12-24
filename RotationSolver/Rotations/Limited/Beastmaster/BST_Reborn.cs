@@ -53,15 +53,17 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 			+ "none of these.")]
 	private bool UseCrucibleSafetyItems { get; set; } = true;
 
-	[RotationConfig(CombatType.PvE, Name = "Use the board's damage items and buffs: damage on a pack once a fight, all of them in the final fight (Crucible only)",
-		Tooltip = "In a fight: on a board, a fang or Celestial Sand goes on a pack once a fight, and every "
-			+ "damage item and buff in the final fight.\nOff: RSR uses none of these.")]
+	// K8 of the Crucible (concept 21, "Schaden dorthin, wo er am meisten bringt", A664).
+	[RotationConfig(CombatType.PvE, Name = "Use the board's damage items and buffs: each in the fight where it does the most, all of them in the final fight (Crucible only)",
+		Tooltip = "In a fight: a fang or Celestial Sand goes on a pack doing at least as much as in any fight still to "
+			+ "come.\nEvery damage item and buff goes in the final fight.\nOff: RSR uses none of these.")]
 	private bool UseCrucibleDamageItems { get; set; } = true;
 
-	// K10 of the Crucible (concept 21, Campsite, A564): who rests with you; resting stays your click.
+	// K10 of the Crucible (concept 21, Campsite, A564, A661): who rests with you; resting stays your click.
 	[RotationConfig(CombatType.PvE, Name = "Pick who rests with you at a Crucible campsite (Crucible only)",
-		Tooltip = "In a fight: at a campsite, RSR selects the familiars that rest with you only while you still "
-			+ "come out at full HP, the most wounded first.\nResting stays your click.\nOff: RSR selects nobody.")]
+		Tooltip = "In a fight: at a campsite, RSR selects who rests with you, the most wounded first; resting stays your "
+			+ "click.\nIt selects only while your HP after the rest still carry the heaviest way to the next campsite; an "
+			+ "unmeasured fight needs full HP.\nOff: RSR selects nobody.")]
 	private bool PickCampsiteRest { get; set; } = true;
 
 	// K10 of the Crucible (concept 21, Laden, A569): what to buy in a shop; buying stays your click.
@@ -83,13 +85,14 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 			+ "and recommends the safe one that scores most.\nOff: no window.")]
 	private bool RecommendCrucibleRoute { get; set; } = true;
 
-	// K7, "Ziel des Laufs" (concept 21, A804, A806): three goals, chosen in the team window; the
-	// team follows them, the board plays safe, then for the highest score, under each. It replaces "Prefer familiars that lag
+	// K7, "Ziel des Laufs" (concept 21, A804, A806; Safe win Z28, A1060, A1062; Score Z29, A1062): three goals, chosen in
+	// the team window; the team follows them. It replaces "Prefer familiars that lag
 	// behind in rank" (A579, A796), whose "off" carries over as Score.
 	[RotationConfig(CombatType.PvE, Name = "Goal of a Crucible run (also the three buttons of the team window)",
-		Tooltip = "In a fight: Level gives familiars below the board's cap the places, Safe win the full team "
-			+ "that passes safely, Score the strongest few that are safe.\nUnder every goal, safety comes before "
-			+ "points.")]
+		Tooltip = "In a fight: nothing. Level gives the team's places to familiars below the board's cap.\nSafe win: the "
+			+ "highest-scoring team at a size measured to carry on this board, with familiars below the cap only while safe."
+			+ "\nScore: the size with the most points that would have won over half the board's counted runs; a risk Level and "
+			+ "Safe win avoid.")]
 	private CrucibleGoal CrucibleGoal { get; set; } = CrucibleGoal.Level;
 
 	// A804: "Prefer familiars that lag behind in rank" set off carries over as the goal Score, once.
@@ -106,10 +109,11 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 	private bool FamiliarTankSwap { get; set; } = true;
 
 	[RotationConfig(CombatType.PvE, Name = "Only use Snarl and Challenge on Last Horn", Parent = nameof(FamiliarTankSwap),
-		Tooltip = "On: Snarl only on the last horn. Challenge comes on every horn as soon as the familiar would fall and you would not - "
-			+ "a fallen familiar misses every fight left on the board -, and to bring your target to you when the familiar holds it "
-			+ "out of your reach. On the other horns no Snarl relieves you afterwards: you hold that target until it dies, so it is "
-			+ "brought only while your HP carry that.")]
+		Tooltip = "On: Snarl by the settings below only on the last horn. On every horn Snarl comes when your HP are at the floor or "
+			+ "would fall to it before Snarl is ready again, and when an enemy is about to blow up; Challenge as soon as the familiar "
+			+ "would fall and you would not - a fallen familiar misses every fight left on the board -, and to bring your target to "
+			+ "you when the familiar holds it out of your reach. On the other horns you then hold that target until it dies, so it "
+			+ "is brought only while your HP carry that.")]
 	private bool LasthornOnly { get; set; } = true;
 
 	[RotationConfig(CombatType.PvE, Name = "How to decide who takes damage", Parent = nameof(FamiliarTankSwap))]
@@ -157,9 +161,9 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 	protected override bool EmergencyAbility(IAction nextGCD, out IAction? act)
 	{
 		// B2: in danger the barrier Borrow left you goes up at once, not only for an announced hit.
-		if (HornBySituation && InCombat && InDanger && ScaleskinPvE.CanUse(out act))
+		if (HornBySituation && InCombat && InDanger && ScaleskinReaches && ScaleskinPvE.CanUse(out act))
 		{
-			TraceHorn("Scaleskin: you are in danger");
+			TraceHorn("Scaleskin: you are in danger, magic hits you");
 			return true;
 		}
 
@@ -169,12 +173,18 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 		// Not while Snarl has the familiar taking your damage (Crucible): then it is the one sparing you.
 		HornOrder? swapTo = null;
 		var why = "you are in danger";
+		var brings = "heals, protects or stops your attackers";
 		if (HornBySituation && InCombat && ActiveBattlehorn != 0 && !HornIsSafe((HornOrder)ActiveBattlehorn)
 			&& !StatusHelper.PlayerHasStatus(false, StatusID.Covered_2413))
 		{
 			if (InDanger && FirstSafeReadyHorn() is { } ready)
 			{
 				swapTo = ready;
+			}
+			else if (InDanger && KeptOn((HornOrder)ActiveBattlehorn) == HornKept.Neither && FirstPartlyWardingHorn() is { } weaker)
+			{
+				swapTo = weaker;
+				brings = "keeps off a part of the damage";
 			}
 			// Not in danger yet, so the familiar out first spends its One with Nature - unless its Release is the retreat.
 			else if ((!WaitsForNature(EffectiveNature((HornOrder)ActiveBattlehorn))
@@ -194,37 +204,36 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 				&& EffectiveNature((HornOrder)ActiveBattlehorn) == OneWithNatureOrder.Tempered && TemperedReleaseNow(out act))
 			{
 				TraceHorn($"{(HornOrder)ActiveBattlehorn} ({CurrentPet}) leaves by its Release: {why}, {safe}"
-					+ $" ({PetOnHorn(safe)}) heals, protects or stops your attackers");
+					+ $" ({PetOnHorn(safe)}) {brings}");
 				return true;
 			}
 
 			if (PartingBlowPvE.CanUse(out act))
 			{
 				TraceHorn($"{(HornOrder)ActiveBattlehorn} ({CurrentPet}) leaves by Parting Blow: {why}, {safe}"
-					+ $" ({PetOnHorn(safe)}) heals, protects or stops your attackers");
+					+ $" ({PetOnHorn(safe)}) {brings}");
 				return true;
 			}
 		}
 
-		// A800 (concept 01, B6 "Vorrang des Rufs"): with no familiar out, the next horn's call goes before every other ability -
-		// Beastskin, Rally and Gale Axe took its window, and the next familiar came a GCD later (3.4 s against 0.9 s).
-		if (InCombat && CallNextHorn(out act))
+		// A1238: a healing Trick owed in danger goes before the axes, and before the call below what the enemy sets the time of.
+		if (InCombat && (HealingTrickNow(out act) || LeaveBeforePoison(out act) || BeforeTheCall(out act)))
+		{
+			return true;
+		}
+
+		// A800 (concept 01, B6 "Vorrang des Rufs"): with no familiar out, the next horn's call goes before the abilities for
+		// damage and TP - Rally and Gale Axe took its window, and the next familiar came a GCD later (3.4 s against 0.9 s).
+		if (InCombat && CallNextHornNow(out act))
 		{
 			return true;
 		}
 
 		if (InCombat && FamiliarTankSwap)
 		{
-			if (!LasthornOnly || OnLastHorn)
-			{
-				if (FamiliarTankSwapAbility(false, out act))
-				{
-					return true;
-				}
-			}
-			// A1021 (concept 21, K9): on every horn, Challenge when the familiar would fall and you would not - a fallen
-			// familiar misses the rest of the board -, and the pull of your target (rule 4, A1066); Snarl stays on the last horn.
-			else if (FamiliarTankSwapAbility(true, out act))
+			// A1021, A1236 (concept 21, K9): on an earlier horn only what has to be - Snarl when you would fall or an enemy
+			// blows up, Challenge when the familiar would, the pull of your target; the swap by the settings on the last horn.
+			if (FamiliarTankSwapAbility(LasthornOnly && !OnLastHorn, out act))
 			{
 				return true;
 			}
@@ -476,24 +485,9 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 		return stream;
 	}
 
-	// K8 item 7 (concept 21, A642): what the familiar out can lose before the next weave window - its largest hit in this
-	// fight (K9), and while enemies attack it its holding rate over a GCD's lead, the larger. A hit counts once; a stream of
-	// small ones from several enemies shows only in the rate. A658: before its first hit in this fight, the largest hit a
-	// familiar took on this board - one that comes out with fewer HP falls to the first such hit otherwise.
-	private static uint FamiliarLossAhead(IBattleChara? familiar)
-	{
-		var loss = (float)(_familiarLargestHit > 0u ? _familiarLargestHit : _familiarLargestHitOnBoard);
-		if (familiar != null && IsFamiliarTanking(familiar))
-		{
-			loss = Math.Max(loss, HoldingRate(_familiarHeldLoss, _familiarHeldSeconds) * ObjectHelper.GetHealLeadTime());
-		}
-
-		return (uint)loss;
-	}
-
-	// `fallOnly` (A1021): Snarl does not come on this horn - only the Challenge that saves a familiar the next loss would
-	// fell, and the pull of your target (K9 rule 4, A1066).
-	private bool FamiliarTankSwapAbility(bool fallOnly, out IAction? act)
+	// `needOnly` (A1021, A1236): no swap by the situation on this horn (K9 rule 6) - Snarl only for your floor, your window or
+	// an enemy about to blow up, Challenge only for a familiar the next loss would fell and for the pull of your target.
+	private bool FamiliarTankSwapAbility(bool needOnly, out IAction? act)
 	{
 		act = null;
 
@@ -511,7 +505,12 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 
 		bool shouldSnarl;
 		bool shouldChallenge;
-		if (TankSwap == TankSwapMode.Dynamic)
+		if (needOnly)
+		{
+			shouldSnarl = playerCritical;
+			shouldChallenge = false;
+		}
+		else if (TankSwap == TankSwapMode.Dynamic)
 		{
 			shouldSnarl = playerCritical || familiarHp >= playerHp;
 			shouldChallenge = !playerCritical && playerHp > familiarHp + DynamicSwapMargin;
@@ -524,25 +523,26 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 
 		// K9 rule 0 (concept 21, A1066): Snarl and Challenge each have their own recast (measured 14.12.2026, C252), so
 		// whoever holds after a swap holds until the other's counter is ready, plus the lead to the next weave window: the
-		// familiar until Challenge is ready again, you until Snarl is; on a horn where Snarl does not come, its whole recast.
-		// The loss in a window is the holder's measured rate over it, at least its largest hit in this fight. Rules 1 to 3: at your floor the familiar takes everything; Challenge when the familiar would fall and you
-		// would not, no Snarl onto a familiar that would fall; Snarl when you would not hold your window.
+		// familiar until Challenge is ready again, you until Snarl is, on every horn (rule 3 comes on each).
+		// The loss in a window is the holder's measured rate over it, at least its largest hit in this fight. Rules 1 to 3:
+		// at your floor the familiar takes everything; Challenge and no Snarl when the familiar would fall and you hold your
+		// window; Snarl when you would not hold it.
 		var lead = ObjectHelper.GetHealLeadTime();
 		var familiarWindow = ChallengePvE.Cooldown.RecastTimeRemainOneChargeRaw + lead;
-		var playerWindow = fallOnly ? SnarlPvE.Cooldown.RecastTimeOneChargeRaw : SnarlPvE.Cooldown.RecastTimeRemainOneChargeRaw + lead;
-		var familiarLoss = Math.Max(HoldingRate(_familiarHeldLoss, _familiarHeldSeconds) * familiarWindow, _familiarLargestHit);
-		var playerLoss = Math.Max(HoldingRate(_playerHeldLoss, _playerHeldSeconds) * playerWindow, _playerLargestHit);
+		var playerWindow = SnarlPvE.Cooldown.RecastTimeRemainOneChargeRaw + lead;
+		// A1218: at least what the attackers of both take together in a GCD - a swap takes them along.
+		var familiarLoss = Math.Max(Math.Max(HoldingRate(_familiarHeldLoss, _familiarHeldSeconds) * familiarWindow, _familiarLargestHit),
+			HitBurst.Sum(false, familiar!.GameObjectId, Player.GameObjectId));
+		var playerLoss = Math.Max(Math.Max(HoldingRate(_playerHeldLoss, _playerHeldSeconds) * playerWindow, _playerLargestHit),
+			HitBurst.Sum(true, Player.GameObjectId, familiar.GameObjectId));
 		var nextHitFells = !playerCritical && familiarLoss > 0f && familiar!.CurrentHp <= familiarLoss;
 		var playerHoldsWindow = Player.CurrentHp - playerLoss > PlayerHpFloor * Player.MaxHp;
 		var why = playerCritical ? SnarlWhy.Floor : SnarlWhy.Situation;
-		if (nextHitFells)
+		// Rule 2 only while you hold your window; when you would not, rule 3 below takes it, even onto a familiar that falls.
+		if (nextHitFells && playerHoldsWindow)
 		{
 			shouldSnarl = false;
-			shouldChallenge = playerHoldsWindow;
-		}
-		else if (fallOnly)
-		{
-			return !playerCritical && PullTarget(Player, familiar!, false, out act);
+			shouldChallenge = true;
 		}
 		else if (!playerCritical && !playerHoldsWindow)
 		{
@@ -570,20 +570,13 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 			}
 		}
 
-		// K11 stage 2 (A590): before the final fight, not on a familiar the final fight needs to heal or protect while its HP
-		// would not keep a loss for it - under Snarl it takes all that was yours, and only items and the campsite give it
-		// back; your HP its Tricks heal again there. Unless your HP are at the floor.
-		if (shouldSnarl && !playerCritical && IsInCrucible && CrucibleBoard.Fight != 0
-			&& !CrucibleBoard.IsFinalBattle(CrucibleBoard.Fight)
-			&& ShortForFinal(CurrentPet, familiar!.CurrentHp, LossPerUse(CrucibleBoard.Fight)))
+		// K11 (concept 21, "Zähnefletschen und Campsite nach Bedarf", A590): before the final fight, not on a familiar
+		// the final fight needs to heal or protect while its HP would not keep a loss for it - under Snarl it takes all
+		// that was yours, and only items and the campsite give it back; your HP its Tricks heal again there. Unless
+		// your HP are at the floor.
+		if (shouldSnarl && SparedForFinal(familiar!, playerCritical))
 		{
 			shouldSnarl = false;
-			if (_sparedForFinal != (CrucibleBoard.Fight, CurrentPet))
-			{
-				_sparedForFinal = (CrucibleBoard.Fight, CurrentPet);
-				DefenseTrace.Line($"beastmaster: no Snarl on {CurrentPet} at {familiar.CurrentHp} HP - the final fight needs it to "
-					+ $"heal or protect; a use costs up to {LossPerUse(CrucibleBoard.Fight)} HP here and {FinalLossPerUse} there");
-			}
 		}
 
 		// K9 rule 5: a Snarl by the situation waits while your target comes to you under Enmity Up - whoever provoked.
@@ -641,134 +634,32 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 		}
 
 		// K9 rule 4: the pull of your target, while the familiar would not fall; PullTarget checks your window after it.
-		return !playerCritical && !nextHitFells && PullTarget(Player, familiar!, true, out act);
+		return !playerCritical && !nextHitFells && PullTarget(Player, familiar!, !needOnly, out act);
 	}
 	#endregion
 
 	#region oGCD Logic
 	protected override bool AttackAbility(IAction nextGCD, out IAction? act)
 	{
-		// A886 (concept 01, "Ketten"): in a chain, the refill whose skill then completes the next combo.
-		if (CarryChain(out act))
-		{
-			return true;
-		}
-
-		var resultingTP = TPCount + RallyTPRestore;
-
-		var shouldRally =
-			(MasteredInstinct == 3 && InstinctualMasteryTrait.EnoughLevel && (HasMoonstalker || HasSunstrider)) ||
-			(resultingTP >= AxeTPNeed && resultingTP <= GaugeFullTP && !InstinctualMasteryTrait.EnoughLevel && !RefillWaitsForChain(MasteredInstinct));
-
-		if (shouldRally)
-		{
-			if (RallyPvE.CanUse(out act))
-			{
-				return true;
-			}
-		}
-
-		var resultingPetTP = PetTPCount + RallyingCheerTPRestore;
-
-		var shouldRallyCheer = resultingPetTP >= TrickTPNeed && resultingPetTP <= GaugeFullTP && !RefillWaitsForChain(NaturalInstinct);
-
-		if (shouldRallyCheer)
-		{
-			if (RallyingCheerPvE.CanUse(out act))
-			{
-				return true;
-			}
-		}
-
-		if (Finisher(skipStatusNeed: false, out act))
+		// Concept 01, "Die Rotation als Ganzes: Wohin die TP gehen" (A1533): first, because a heart stands only for seconds.
+		if (SpendTP(out act))
 		{
 			return true;
 		}
 
 		// W5 (concept 01, A524, A525): Shield Charge on a pack before the actions that come back within seconds - 300 on
 		// every enemy within 6 y of the target, on a 60 s recast; within 3 y, on the enemy in
-		// the middle of the pack, so it reaches the most, every charge. On one enemy it stays last, as before.
-		if (ShieldChargePvE.CanUse(out act, usedUp: true)
+		// the middle of the pack, so it reaches the most. One charge stays for the way to the next pack (A1529). On one
+		// enemy it stays last.
+		if (ShieldChargeFree
+			&& ShieldChargePvE.CanUse(out act, usedUp: true)
 			&& ShieldChargePvE.Target.AffectedTargets is { Length: > 1 } hit)
 		{
-			TraceHorn($"Shield Charge on {ShieldChargePvE.Target.Target?.Name}: {hit.Length} enemies in its reach");
+			TraceHorn($"Shield Charge on {ShieldChargePvE.Target.Target?.Name}: {hit.Length} enemies in its reach, {ShieldChargePvE.Cooldown.CurrentCharges} of {ShieldChargePvE.Cooldown.MaxCharges} charges{(ShieldChargeWayFollows ? string.Empty : ", no way follows")}");
 			return true;
 		}
 
 		WatchChargeHeld();
-
-		// A889 (concept 01, "Die Rotation als Ganzes"): on a pack the axes wait for the finisher, and Trick with them
-		// outside a chain - unless the familiar's gauge is full - so it pairs with the finisher.
-		var holdForFinisher = HoldsAxesForFinisher();
-		var trickHeld = holdForFinisher && ChainTimeLeft <= 0f && PetTPCount < GaugeFullTP;
-
-		if (!holdForFinisher && (NaturalInstinct == FullInstinctStacks || MasteredInstinct < FullInstinctStacks))
-		{
-			if (TPCount >= 100 && !IsLastAction(true, PartingBlowPvE))
-			{
-				if (TrickPvE.CanUse(out act, skipStatusNeed: true))
-				{
-					return true;
-				}
-			}
-
-			if (AvalancheAxePvE.CanUse(out act, usedUp: true))
-			{
-				return true;
-			}
-			if (MistralAxePvE.CanUse(out act, usedUp: true))
-			{
-				return true;
-			}
-			if (SpinningAxePvE.CanUse(out act, usedUp: true))
-			{
-				return true;
-			}
-			if (GaleAxePvE.CanUse(out act, usedUp: true))
-			{
-				return true;
-			}
-		}
-
-		if (MasteredInstinct == FullInstinctStacks || NaturalInstinct < FullInstinctStacks || holdForFinisher)
-		{
-			if (PetTPCount >= TrickTPNeed && !holdForFinisher)
-			{
-				// K1 (concept 01, A487): the axe that keeps the compass clockwise, so the Trick closes intentionally.
-				if (CompassAxe(out act))
-				{
-					return true;
-				}
-
-				if (GaleAxePvE.CanUse(out act, skipStatusNeed: true, usedUp: true))
-				{
-					return true;
-				}
-
-				if (SpinningAxePvE.CanUse(out act, skipStatusNeed: true, usedUp: true))
-				{
-					return true;
-				}
-
-				if (MistralAxePvE.CanUse(out act, skipStatusNeed: true, usedUp: true))
-				{
-					return true;
-				}
-
-				if (AvalancheAxePvE.CanUse(out act, skipStatusNeed: true, usedUp: true))
-				{
-					return true;
-				}
-			}
-
-			if (!IsLastAction(true, PartingBlowPvE) && !trickHeld)
-			{
-				if (TrickPvE.CanUse(out act))
-				{
-					return true;
-				}
-			}
-		}
 
 		// B0: what the active horn spends One with Nature on, as far as the player has it.
 		var nature = EffectiveNature((HornOrder)ActiveBattlehorn);
@@ -777,9 +668,12 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 		// C3 (A491): a Release that deals damage over time to the party (Hypodermic Hustle) waits while you are in danger.
 		// A530: and one after which the familiar leaves waits while it covers you after Snarl, as Parting Blow does below.
 		// A624: in a board's final fight it goes before the pack falls when no other familiar could follow before then -
-		// held, it was lost, and after the final fight no horn is needed.
+		// held, it was lost, and after the final fight no horn is needed. A1261: as late as the longest Release of this
+		// session took to come, plus a GCD - the familiar fights until then; at once while none has been measured.
 		var releaseBeforeFall = ReleaseRetreatsFamiliar && InCombat && IsInCrucible && CrucibleBoard.IsFinalFight
-			&& DataCenter.IsPackTimeToKillKnown && !ReplacementHornReadyWithin(DataCenter.PackTimeToKill);
+			&& DataCenter.IsPackTimeToKillKnown && !ReplacementHornReadyWithin(DataCenter.PackTimeToKill)
+			&& (FamiliarAreas.LongestReleaseDelay <= 0f
+				|| DataCenter.PackTimeToKill <= FamiliarAreas.LongestReleaseDelay + DataCenter.DefaultGCDTotal);
 		if (nature == OneWithNatureOrder.Tempered
 			&& (!ReleaseRetreatsFamiliar
 				|| (((ReplacementHornReady && ReliefCanFollow()) || releaseBeforeFall) && !IsCoveredByFamiliar))
@@ -805,8 +699,7 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 		// B0: Parting Blow waits only for the use the horn spends One with Nature on - none on "Neither", none for an
 		// action the player has not got. B2: a familiar whose Trick heals you is not sent off while the danger lasts.
 		var waitsForNature = WaitsForNature(nature);
-		var keepForDanger = HornBySituation && ActiveBattlehorn != 0
-			&& ((InDanger && TrickHealsOnHorn((HornOrder)ActiveBattlehorn)) || HealerFamiliarHolds());
+		var keepForDanger = HealingTrickOwed || StoppingTrickOwed;
 
 		// A530: a familiar that covers you after Snarl (Crucible) is not sent off for the cycle - it is taking the damage
 		// meant for you, and there the enemy attacks only you. The cover ends with its time, Challenge, or its fall.
@@ -835,12 +728,7 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 			}
 		}
 
-		if (Finisher(skipStatusNeed: true, out act))
-		{
-			return true;
-		}
-
-		if (ShieldChargePvE.CanUse(out act, usedUp: CurrentPet != BeastmasterPet.None))
+		if (ShieldChargeFree && ShieldChargePvE.CanUse(out act, usedUp: CurrentPet != BeastmasterPet.None))
 		{
 			return true;
 		}
@@ -855,12 +743,13 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 
 	protected override bool GeneralAbility(IAction nextGCD, out IAction? act)
 	{
-		// The Beast Mode actions that protect go out as soon as Borrow grants them (concept 01, B2): Beastskin, and
-		// Seedsower, which lowers the damage of the enemies it reaches. Seedsower stood last among the attacks and rarely
-		// found a slot; B2 and B5 count a Seedkin familiar on a Borrow horn as protection (A524).
+		// The Beast Mode actions that protect (concept 01, "Bestienkönnen nach Borgen"): Beastskin once it meets a hit
+		// (A1232), and as soon as Borrow grants it Seedsower, which lowers the damage of the enemies it reaches and poisons
+		// them. Seedsower stood last among the attacks and rarely found a slot; B2 and B5 count a Seedkin familiar on a
+		// Borrow horn as protection (A524).
 		if (InCombat)
 		{
-			if (BeastskinPvE.CanUse(out act))
+			if (BeastskinReaches && BeastskinPvE.CanUse(out act))
 			{
 				return true;
 			}
@@ -871,9 +760,12 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 			}
 		}
 
-		// this unbound usage is for UnnamedStatus_2552, special mech in crucible board 1 fight 1
-		// A582: not on a familiar that is leaving.
-		if (InCombat && !FamiliarLeaving)
+		// Status 2552 rides with the Bone Knight's Directional Parry in the first fight of the first board: attacks from
+		// its front deal 0 (A734), and Snarl turns it to the familiar (concept 21, K9 rule 3). Bound like every Snarl: the
+		// switch and its text ("Off: Snarl is never used"), the limit to the last horn, and K11's spare for the
+		// final fight unless your HP are at the floor. A582: not on a familiar that is leaving.
+		if (InCombat && !FamiliarLeaving && FamiliarTankSwap && (!LasthornOnly || OnLastHorn) && Familiar is { } snarlFamiliar
+			&& Player != null && !SparedForFinal(snarlFamiliar, Player.GetHealthRatio() <= PlayerHpFloor))
 		{
 			if (SnarlPvE.CanUse(out act))
 			{
@@ -887,7 +779,7 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 			}
 		}
 
-		if (CallNextHorn(out act))
+		if (CallNextHornNow(out act))
 		{
 			return true;
 		}
@@ -895,77 +787,9 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 		return base.GeneralAbility(nextGCD, out act);
 	}
 
-	// The call of the next horn while no familiar is out - by the situation (B1 to B5), else in horn order.
-	private bool CallNextHorn(out IAction? act)
-	{
-		act = null;
-		// B5: while an assignment waits for the server, no horn is called, so a call never brings the familiar it replaces.
-		var assigning = BattlehornAssignmentPending;
-		if (ActiveBattlehorn == 0 && !assigning && HornBySituation && SituationalHorn(out act))
-		{
-			return true;
-		}
-
-		if (ActiveBattlehorn == 0 && !assigning)
-		{
-			act = null;
-
-			if (FirstHorn switch
-			{
-				HornOrder.FirstBattlehorn => FirstBattlehornPvE.CanUse(out act),
-				HornOrder.SecondBattlehorn => SecondBattlehornPvE.CanUse(out act),
-				HornOrder.ThirdBattlehorn => ThirdBattlehornPvE.CanUse(out act),
-				_ => false,
-			})
-			{
-				return true;
-			}
-
-			if (SecondHorn switch
-			{
-				HornOrder.FirstBattlehorn => FirstBattlehornPvE.CanUse(out act),
-				HornOrder.SecondBattlehorn => SecondBattlehornPvE.CanUse(out act),
-				HornOrder.ThirdBattlehorn => ThirdBattlehornPvE.CanUse(out act),
-				_ => false,
-			})
-			{
-				return true;
-			}
-
-			if (ThirdHorn switch
-			{
-				HornOrder.FirstBattlehorn => FirstBattlehornPvE.CanUse(out act),
-				HornOrder.SecondBattlehorn => SecondBattlehornPvE.CanUse(out act),
-				HornOrder.ThirdBattlehorn => ThirdBattlehornPvE.CanUse(out act),
-				_ => false,
-			})
-			{
-				return true;
-			}
-
-			// Horn order fallback if the above fails for some reason
-			if (FirstBattlehornPvE.CanUse(out act))
-			{
-				return true;
-			}
-
-			if (SecondBattlehornPvE.CanUse(out act))
-			{
-				return true;
-			}
-
-			if (ThirdBattlehornPvE.CanUse(out act))
-			{
-				return true;
-			}
-		}
-
-		return false;
-	}
-
 	protected override bool DefenseSingleAbility(IAction nextGCD, out IAction? act)
 	{
-		if (InCombat)
+		if (InCombat && ScaleskinReaches)
 		{
 			if (ScaleskinPvE.CanUse(out act))
 			{
@@ -978,7 +802,7 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 
 	protected override bool DefenseAreaAbility(IAction nextGCD, out IAction? act)
 	{
-		if (InCombat)
+		if (InCombat && ScaleskinReaches)
 		{
 			if (ScaleskinPvE.CanUse(out act))
 			{
@@ -1271,36 +1095,6 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 		return false;
 	}
 
-	// Whether the familiar on `horn` heals or protects you, by what the player has: its Trick, or what the horn spends One
-	// with Nature on - and that only when it comes with the call (the recast reset of Battlehorn Mastery II and III, or
-	// the action not recasting), not up to 30 s later.
-	private bool HornIsSafe(HornOrder horn)
-	{
-		if (FamiliarOf(PetOnHorn(horn)) is not { } familiar)
-		{
-			return false;
-		}
-
-		// C1 (concept 01, A491): a Release that stops every enemy of a pack attacking you protects like one that lowers
-		// the damage you take.
-		// K5 stage 2 (A644): one that lowers their accuracy by a stated figure, where it lands, too.
-		return SafeBy(familiar, EffectiveNature(horn), StopsAttackers(familiar, CurrentTarget) || LowersAttackersAccuracy(familiar),
-			BattlehornMasteryIiTrait.EnoughLevel || !TemperedReleasePvE.Cooldown.IsCoolingDown,
-			BattlehornMasteryIiiTrait.EnoughLevel || !BorrowPvE.Cooldown.IsCoolingDown);
-	}
-
-	// Whether `familiar` heals or protects you on a horn that spends One with Nature on `nature`: its Trick heals, once the
-	// player has Trick, or the action the horn spends it on heals, protects, or holds the attackers off (`stops`: stops
-	// them, or lowers their accuracy by a stated figure - K5 stage 2, A644), as far as that action comes with the call. One
-	// judgement for B2 in a fight and B5 before it.
-	private bool SafeBy(FamiliarProfile familiar, OneWithNatureOrder nature, bool stops, bool releaseComes, bool borrowComes)
-	{
-		return (familiar.TrickHeals && TrickPvE.Info.EnoughLevelAndQuest())
-			|| (nature == OneWithNatureOrder.Tempered && releaseComes
-				&& (familiar.ReleaseHeals || familiar.ReleaseProtects || stops))
-			|| (nature == OneWithNatureOrder.Borrow && borrowComes && familiar.BorrowProtects);
-	}
-
 	// The first ready horn whose familiar's Tempered Release stops the pack coming at you, on a horn that spends One with
 	// Nature on it and with the Release coming with the call (C1 at the pull, concept 01, A542).
 	private HornOrder? FirstPackStopperReadyHorn()
@@ -1310,7 +1104,7 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 			if (HornReady(horn) && FamiliarOf(PetOnHorn(horn)) is { } familiar
 				&& EffectiveNature(horn) == OneWithNatureOrder.Tempered
 				&& (BattlehornMasteryIiTrait.EnoughLevel || !TemperedReleasePvE.Cooldown.IsCoolingDown)
-				&& StopsPackComingAtYou(familiar, CurrentTarget))
+				&& StopsPackComingAtYou(familiar, AttackTarget))
 			{
 				return horn;
 			}
@@ -1334,7 +1128,7 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 
 	// B2 and B3 of concept 01: in danger a familiar that heals or protects; otherwise the one whose Trick brings least
 	// against the enemies around the target first, so the best stays last; at equal value one that heals or protects
-	// stays, then the configured order. A horn without a familiar does not count (B0). Without a catalog, or with no
+	// stays, of those one whose Trick heals (A1238), then the configured order. A horn without a familiar does not count (B0). Without a catalog, or with no
 	// horn ready, the configured order below decides.
 	// K2 (concept 21, A548): the first ready horn, in the configured order, whose familiar hits the weakness of an enemy that
 	// came after the fight began.
@@ -1349,127 +1143,6 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 		}
 
 		return null;
-	}
-
-	private bool SituationalHorn(out IAction? act)
-	{
-		act = null;
-		HornOrder? chosen = null;
-		var why = string.Empty;
-		// B2 (A636): the danger counts before the pull too - on a board your HP does not return between fights.
-		if (InDanger && FirstSafeReadyHorn() is { } safe)
-		{
-			chosen = safe;
-			why = DangerReason;
-		}
-		else if (InDanger && SafeHornReadyWithin(DataCenter.DefaultGCDTotal))
-		{
-			// A636: one that heals or protects is back within a GCD - another called now would be sent off for it at once,
-			// its horn spent for a second.
-			return false;
-		}
-		else if (InCombat && FirstPackStopperReadyHorn() is { } stopper)
-		{
-			// C1 at the pull (A542): a pack comes at you and nobody holds it; the familiar whose Release stops it comes
-			// first, before any danger, while its Release still finds the pack fresh and no other Release has taken the
-			// shared recast. On 04.11.2026 the Raptor came first by the configured order, its Release went for damage, and
-			// War Cry lay in the recast when the danger came 1.5 s later.
-			chosen = stopper;
-			why = "a pack comes at you and nobody holds it, its Release stops it";
-		}
-		else if (InCombat && HealingHornWhileFalling(out var fallsIn) is { } healing)
-		{
-			// B2 (A639): one healing familiar follows another - B3 below would put it last at equal value, after a short
-			// stint of another familiar without healing.
-			chosen = healing;
-			why = $"without healing you fall in {fallsIn:F1} s, before the enemies; its Trick heals";
-		}
-		else if (InCombat && FirstHornForEnemiesThatCame() is { } came)
-		{
-			// K2 (concept 21, A548): enemies that came later are here, and a ready familiar hits their weakness.
-			chosen = came;
-			why = "enemies that came later are weak to it";
-		}
-		else
-		{
-			var bestValue = float.MaxValue;
-			var bestSafe = true;
-			var ready = 0;
-			var hasTrick = TrickPvE.Info.EnoughLevelAndQuest();
-
-			// K2 (A548): a familiar that hits only enemies still to come waits for them, while another horn is ready.
-			var anotherReady = false;
-			foreach (var horn in ConfiguredHornOrder())
-			{
-				if (HornReady(horn) && FamiliarOf(PetOnHorn(horn)) is { } candidate && !HitsOnlyEnemiesToCome(candidate))
-				{
-					anotherReady = true;
-					break;
-				}
-			}
-
-			foreach (var horn in ConfiguredHornOrder())
-			{
-				if (!HornReady(horn) || PetOnHorn(horn) == BeastmasterPet.None)
-				{
-					continue;
-				}
-
-				if (FamiliarOf(PetOnHorn(horn)) is not { } familiar)
-				{
-					return false;
-				}
-
-				if (anotherReady && HitsOnlyEnemiesToCome(familiar))
-				{
-					continue;
-				}
-
-				ready++;
-				// Before the player has Trick no familiar brings one: all alike, the configured order decides.
-				var value = hasTrick ? TrickValue(familiar, CurrentTarget, EffectiveNature(horn) == OneWithNatureOrder.Tempered) : 0f;
-				var isSafe = HornIsSafe(horn);
-				if (value < bestValue || (value == bestValue && bestSafe && !isSafe))
-				{
-					bestValue = value;
-					bestSafe = isSafe;
-					chosen = horn;
-				}
-			}
-
-			why = ready > 1 ? $"its Trick brings least here ({bestValue:F0}), the best stays last" : "the only horn ready";
-		}
-
-		if (chosen is not { } call)
-		{
-			return false;
-		}
-
-		// W1 keeps a horn's 1 s cast out of the next GCD; a horn called in danger may run into it (A486): a fraction of a
-		// GCD against the healing or protecting familiar up to a GCD sooner.
-		var clipping = IBaseAction.IgnoreClipping;
-		IBaseAction.IgnoreClipping = clipping || why == DangerReason;
-		bool pressed;
-		try
-		{
-			pressed = call switch
-			{
-				HornOrder.FirstBattlehorn => FirstBattlehornPvE.CanUse(out act),
-				HornOrder.SecondBattlehorn => SecondBattlehornPvE.CanUse(out act),
-				HornOrder.ThirdBattlehorn => ThirdBattlehornPvE.CanUse(out act),
-				_ => false,
-			};
-		}
-		finally
-		{
-			IBaseAction.IgnoreClipping = clipping;
-		}
-		if (pressed)
-		{
-			TraceHorn($"{call} ({PetOnHorn(call)}) called: {why}");
-		}
-
-		return pressed;
 	}
 
 	private const string DangerReason = "you are in danger, it heals, protects or stops your attackers";
@@ -1529,6 +1202,7 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 			{
 				DefenseTrace.Line($"horn relief: {(now - _noneOutSince).TotalSeconds:F1} s without a familiar until "
 					+ $"{(HornOrder)ActiveBattlehorn} ({CurrentPet}) came{StretchDetail(now)}");
+				TraceLongestStand(now);
 			}
 
 			_noneOutSince = DateTime.MinValue;
@@ -1537,8 +1211,9 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 
 
 	// B6: whether the familiar that follows can be called as soon as the one out is gone - the retreat ends before the
-	// call window of the next GCD closes (the GCD's rest, a whole GCD, less the horn's cast time and the window kept free
-	// ahead of the GCD), and a cast could begin now. Asked for the cycle's retreats only, never in danger. The window
+	// call window of the next GCD closes that pushes no GCD back (the GCD's rest, a whole GCD, less the horn's cast time and the window kept free
+	// ahead of the GCD), a cast could begin now, and the player is not walking off a hit by then (his measured lead, moved
+	// ahead by the time the retreat takes). Asked for the cycle's retreats only, never in danger. The window
 	// holds only while a GCD rolls - without one the horn is called whenever the familiar is gone - and for one GCD at
 	// most: where the next GCD's first window does not fit either (a shorter GCD under haste), waiting gains nothing.
 	private bool ReliefCanFollow()
@@ -1560,6 +1235,10 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 		if (!horn.Info.CastCouldStartNow)
 		{
 			why = "a horn's cast cannot begin now (you are moving, or your spot is in danger)";
+		}
+		else if (DataCenter.NoPoslock && MoveForecast.WalksWithin(_leaveSeconds, _leaveSeconds + horn.Info.CastTime))
+		{
+			why = "by your measured lead you step off the next hit when its successor could be called";
 		}
 		else if (missesWindow && (now - _windowHoldSince).TotalSeconds <= WeaponTotal)
 		{
@@ -1642,10 +1321,12 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 		FollowFamiliarHits(FamiliarLeaving);
 		FollowEnmity();
 		FollowRelief();
+		CheckPoisonRetreat(FamiliarLeaving);
 		RetreatBeforeNextFight();
 		if ((UseCrucibleSafetyItems || UseCrucibleDamageItems) && DataCenter.State)
 		{
-			UseCrucibleItems(Service.Config.UseHpPotionsPercent, FamiliarLossAhead(Familiar), UseCrucibleSafetyItems,
+			UseCrucibleItems(Service.Config.UseHpPotionsPercent, FamiliarLossAhead(Familiar),
+				Math.Max(FamiliarLossAhead(Familiar, true), PoisonForPotion), UseCrucibleSafetyItems,
 				UseCrucibleDamageItems);
 		}
 		// A1019: a fallen familiar revived on the board, between fights.
@@ -1663,67 +1344,8 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 		CountFight();
 	}
 
-	// A681 (concept 01, B5 "Rückzug vor dem nächsten Kampf"): a familiar left out after a fight without One with Nature goes
-	// by Away out of combat - a retreat there costs no recast - and the call out of combat brings the next one with it, so
-	// the next pull opens with a Release or Borrow instead of a Parting Blow and B5 sets all three horns. Not for the
-	// familiar of your Kinship (it stands still while that one is out, and a new call of its horn takes it), not where a
-	// call gives no One with Nature. RSR measures the command itself: a familiar still out a GCD after it ends it for the
-	// session.
-	private static bool _awayFailed;
+	// A681: the reasons the game has refused Away for, each traced once.
 	private static readonly HashSet<uint> _awayRefusals = [];
-	private byte _awayHorn;
-	private DateTime _awaySentAt;
-
-	private void RetreatBeforeNextFight()
-	{
-		if (_awayHorn != 0)
-		{
-			if (ActiveBattlehorn != _awayHorn)
-			{
-				TraceHorn($"beastmaster: Away retreated the familiar of {(HornOrder)_awayHorn} after {(DateTime.Now - _awaySentAt).TotalSeconds:F2} s");
-				_awayHorn = 0;
-			}
-			else if (InCombat)
-			{
-				// A pull right after the command: the fight, not the command, may have kept the familiar; no verdict.
-				_awayHorn = 0;
-			}
-			else if ((DateTime.Now - _awaySentAt).TotalSeconds >= DataCenter.DefaultGCDTotal)
-			{
-				_awayFailed = true;
-				DefenseTrace.Line($"beastmaster: Away did not retreat {CurrentPet} ({(HornOrder)_awayHorn}) within a GCD - RSR does not send it again this session; it leaves by Parting Blow at the next pull");
-				_awayHorn = 0;
-			}
-
-			return;
-		}
-
-		// A683: not on a board - its horn screen sets the horns before every fight and the familiar out goes with it.
-		if (_awayFailed || !DataCenter.State || InCombat || IsInCrucible || ActiveBattlehorn == 0 || HasOneWithNature
-			|| !BattlehornMasteryTrait.EnoughLevel || ActiveBattlehorn == KinshipBattlehorn || BattlehornAssignmentPending
-			|| Player is not { IsDead: false } player || player.IsCasting)
-		{
-			return;
-		}
-
-		var status = AwayStatus;
-		if (status != 0)
-		{
-			if (_awayRefusals.Add(status))
-			{
-				DefenseTrace.Line($"beastmaster: the game refuses Away (status {status}) - {CurrentPet} stays out until Parting Blow at the next pull");
-			}
-
-			return;
-		}
-
-		if (SendAway())
-		{
-			_awayHorn = ActiveBattlehorn;
-			_awaySentAt = DateTime.Now;
-			TraceHorn($"{(HornOrder)_awayHorn} ({CurrentPet}) retreats before the next fight (Away): it has no One with Nature, a call out of combat brings it and costs no recast");
-		}
-	}
 
 	// A576: what happens between fights, RSR on or off - "Turn off after combat ends" turned RSR off 30 s after each fight,
 	// and the Crucible's horn screen, team screen, campsite and shop came later; none of them ran.
@@ -1760,6 +1382,12 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 		WatchHand();
 		if (HornsBetweenFights)
 		{
+			// The next enemy is read from the list, which nobody builds while RSR and its automatic start are off (A1444).
+			if (!InCombat && !IsInCrucible && !_heldByHand)
+			{
+				DataCenter.AskForHostileList();
+			}
+
 			if (DataCenter.HostileListLive)
 			{
 				AssignBetweenFights();
@@ -1817,17 +1445,20 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 	// A familiar on a horn, as the choice weighs it; on a Crucible board with the share of its HP left (1 elsewhere).
 	// A637: `Lasts` - its HP stand above the largest loss of one use measured on this board (always outside the Crucible).
 	private readonly record struct HornOption(BeastmasterPet Pet, bool Safe, bool Fitting, float Damage, bool TrickHeals,
-		float Health = 1f, int Rank = 0, bool Interrupts = false, bool Lasts = true);
+		float Health = 1f, int Rank = 0, bool Interrupts = false, bool Lasts = true, bool WardsPartly = false);
 
 	// The order of the choice (concept 01, B5): the required familiars that heal or protect; among them the kind that
 	// covers this fight best; the most damage; after a danger in this area more that heal or protect; his familiars on
 	// their horns; more that heal or protect; more whose Trick heals. A637: before the damage, more that outlast a use.
 	private readonly record struct HornPlanScore(int Required, int Fitting, float Damage, int SafeAfterDanger, int Kept,
-		int Safe, int TrickHeals, float Health, int Rank = 0, int Interrupt = 0, int Lasting = 0) : IComparable<HornPlanScore>
+		int Safe, int TrickHeals, float Health, int Rank = 0, int Interrupt = 0, int Lasting = 0,
+		int Partly = 0) : IComparable<HornPlanScore>
 	{
 		public int CompareTo(HornPlanScore other)
 		{
 			var order = Required.CompareTo(other.Required);
+			// C4 (A1239): a required place none that heals or protects fills goes to one that keeps off a part of the damage.
+			order = order != 0 ? order : Partly.CompareTo(other.Partly);
 			order = order != 0 ? order : Fitting.CompareTo(other.Fitting);
 			// K4 (A587): before a fight with an enemy kind seen casting interruptibly, a Soul Crush ready to stop it.
 			order = order != 0 ? order : Interrupt.CompareTo(other.Interrupt);
@@ -1937,56 +1568,6 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 	private bool _counting;
 	private string _chargeHeld = string.Empty;
 
-	// W5 (A525, A528): Shield Charge stands ready with more than one enemy within reach and does not go - why, once per
-	// fight and kind of reason, with the values at that moment. On 04.11.2026 it stood so for 23 s in a pull in the South
-	// Shroud, and the files could not say why; the line then came 1,051 times in one afternoon, because the distance it
-	// names changed every frame.
-	private void WatchChargeHeld()
-	{
-		if (!InCombat || !ShieldChargePvE.EnoughLevel || !ShieldChargePvE.Cooldown.HasOneCharge || NumberOfHostilesInRange <= 1)
-		{
-			return;
-		}
-
-		string kind;
-		string why;
-		if (!ShieldChargePvE.IsEnabled)
-		{
-			kind = why = "the action is switched off in RSR";
-		}
-		else if (Service.Config.AoEType != RotationSolver.Configuration.ConfigTypes.AoEType.Full)
-		{
-			kind = "AoE setting";
-			why = $"the AoE setting is {Service.Config.AoEType}";
-		}
-		else if (!ShieldChargePvE.CanUse(out _, usedUp: true))
-		{
-			var nearest = float.MaxValue;
-			foreach (var hostile in DataCenter.AllHostileTargets)
-			{
-				if (hostile != null && !hostile.IsDead)
-				{
-					nearest = Math.Min(nearest, hostile.DistanceToPlayer());
-				}
-			}
-
-			kind = "no target";
-			why = $"no target it may take: nearest enemy {nearest:F1} y, melee range {DataCenter.JobRange:F0} y, no new "
-				+ $"enemies {Service.Config.NoNewHostiles}, else BossModReborn's dash check or the action's own conditions";
-		}
-		else
-		{
-			kind = "reach";
-			why = $"its target reaches {ShieldChargePvE.Target.AffectedTargets?.Length ?? 0} enemy";
-		}
-
-		if (kind != _chargeHeld)
-		{
-			_chargeHeld = kind;
-			DefenseTrace.Line($"Shield Charge held with {NumberOfHostilesInRange} enemies in range: {why}");
-		}
-	}
-
 	private static readonly ActionID[] CountedActions = [ActionID.ShieldChargePvE, ActionID.BorrowPvE, ActionID.BeastskinPvE,
 		ActionID.VileskinPvE, ActionID.CloudSkimPvE, ActionID.SeedsowerPvE, ActionID.QuellingWavePvE, ActionID.ScaleskinPvE,
 		ActionID.SoulCrushPvE, ActionID.ScouringAshPvE];
@@ -2036,7 +1617,8 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 
 			_lastUseSeen = newest;
 
-			if (ShieldChargePvE.EnoughLevel && ShieldChargePvE.Cooldown.HasOneCharge && NumberOfHostilesInRange > 1)
+			if (ShieldChargePvE.EnoughLevel && ShieldChargePvE.Cooldown.HasOneCharge && ShieldChargeFree
+				&& NumberOfHostilesInRange > 1)
 			{
 				_chargeIdle += (float)(now - _lastCount).TotalSeconds;
 			}
@@ -2296,56 +1878,10 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 		return true;
 	}
 
-	// What `pet` brings on `horn` before the next fight: whether it heals or protects you there (a stopping Release only
-	// before a pack, C1); whether it is the kind that covers that fight best - its Trick heals before a boss, its Tempered
-	// Release stops a pack; the damage of its Trick and, on a horn that spends One with Nature on it, its Tempered Release,
-	// each its potency times the enemies its area reaches.
-	private HornOption Option(BeastmasterPet pet, HornOrder horn, bool boss, int pack, CrucibleBoard.Enemy[]? battle = null)
-	{
-		if (FamiliarOf(pet) is not { } familiar)
-		{
-			return new HornOption(pet, false, false, 0f, false);
-		}
-
-		var nature = EffectiveNature(horn);
-		var stops = !boss && familiar.ReleaseStops && familiar.ReleaseRadius > 0f && OpenToStop(familiar, battle);
-		// K5 stage 2 (A644): a Release that lowers the enemies' accuracy by a stated figure protects where none resists Blind.
-		var blinds = familiar.ReleaseLowersAccuracy && OpenTo(battle, CrucibleBoard.Ailment.Blind);
-		var safe = SafeBy(familiar, nature, stops || blinds, releaseComes: true, borrowComes: true);
-		var trickHeals = familiar.TrickHeals && TrickPvE.Info.EnoughLevelAndQuest();
-		var fitting = safe && (boss ? trickHeals : stops && nature == OneWithNatureOrder.Tempered);
-		var damage = TrickPvE.Info.EnoughLevelAndQuest()
-			? (familiar.TrickPotency > 0f ? familiar.TrickPotency : 1f) * Hits(familiar.TrickRadius, boss, pack)
-			: 0f;
-		if (nature == OneWithNatureOrder.Tempered)
-		{
-			damage += familiar.ReleasePotency * Hits(familiar.ReleaseRadius, boss, pack);
-		}
-
-		// K6: on a board, the weakness bonus on the share of the familiar's damage whose source strikes each enemy's weakness,
-		// over the battle's enemies (K1 over every source, A586).
-		if (battle is { Length: > 0 })
-		{
-			var weak = 0f;
-			foreach (var enemy in battle)
-			{
-				weak += WeakShare(familiar, enemy.Weakness, nature == OneWithNatureOrder.Tempered);
-			}
-
-			damage *= 1f + (CrucibleBoard.WeaknessBonus * weak / battle.Length);
-		}
-
-		// K4 (A587): a Soulkin familiar on a horn that spends One with Nature on Borrow brings Soul Crush, which interrupts -
-		// worth it before a battle whose sheet names a kind seen casting interruptibly.
-		var interrupts = battle is { Length: > 0 } && nature == OneWithNatureOrder.Borrow
-			&& KinOf(pet) == BeastmasterKinType.Soulkin && CrucibleBoard.CastsInterruptibly(battle);
-		return new HornOption(pet, safe, fitting, damage, trickHeals, Interrupts: interrupts);
-	}
-
-	// K6 (concept 21, "Stufe 4: K6, Hörner im Hornfenster", A562): on a Crucible board the horn screen before each battle
-	// (AgentXBMPetParty active in mode 2). The team in screen order with its HP (SelectedPets, PetCurrentHealth), the chosen
-	// positions in horn order (SelectedPetIds), the battle about to start (the stage list's battle entry); a click on a
-	// team member sends [1, position] to the screen and toggles it (Daedalus 74659a6, recorded 22.10.2026).
+	// K6 (concept 21, "K6: Hörner im Hornfenster", A562): on a Crucible board the horn screen before each battle
+	// (AgentXBMPetParty active in mode 2). The team in screen order with its HP (SelectedPets, PetCurrentHealth), the
+	// chosen positions in horn order (SelectedPetIds), the battle about to start (the stage list's battle entry); a
+	// click on a team member sends [1, position] to the screen and toggles it (Daedalus 74659a6, recorded 22.10.2026).
 	private bool _hornScreenHeldByHand;
 	private int _hornScreenClicks;
 	private DateTime _hornScreenClickAt;
@@ -2499,7 +2035,9 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 			return;
 		}
 
-		if (_hornScreenClicks >= team.Length * Horns.Length)
+		// The worst order needs every horn cleared once and picked once; twice that covers clicks the screen swallows.
+		var worstClicks = 2 * Horns.Length;
+		if (_hornScreenClicks >= 2 * worstClicks)
 		{
 			if (plan != _hornScreenTraced)
 			{
@@ -2571,44 +2109,6 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 		}
 
 		return candidates;
-	}
-
-	// K6, K14 (A662): a familiar as the horn choice weighs it on a board - its share of HP, synced rank, whether its HP
-	// outlast the largest loss of a use on this board, and its feed: damage times its feed's pace (damage dealt, haste,
-	// critical hit rate; A830), the loss times (1 - its Damage Taken). The same for the battle about to start and for the
-	// final fight's plan.
-	private HornOption BoardOption(BeastmasterPet pet, HornOrder horn, bool boss, int pack, CrucibleBoard.Enemy[] enemies,
-		uint hp, uint full, int rank, uint battle = 0)
-	{
-		var (dealt, taken) = FeedFactors(pet);
-		var option = Option(pet, horn, boss, pack, enemies);
-		return option with
-		{
-			// K16 (A711): the estimate corrected by the familiar's measured damage per potency in this fight against what the
-			// estimate expects of it, over the same ratio of the others measured there.
-			Damage = option.Damage * dealt * CrucibleBoard.FamiliarHitFactor(battle, pet, familiar => ExpectedPerPotency(familiar, enemies)),
-			Health = hp / (float)full,
-			Rank = rank,
-			Lasts = LossPerUse(battle) is var loss && (loss == 0u || hp > loss * taken),
-		};
-	}
-
-	// K16 (A711): the factor the estimate lays on a familiar's potency against these enemies - the weakness bonus on the
-	// share of its damage that strikes each enemy's weakness, as Option counts it with its Release.
-	private static float ExpectedPerPotency(BeastmasterPet pet, CrucibleBoard.Enemy[] enemies)
-	{
-		if (FamiliarOf(pet) is not { } familiar || enemies.Length == 0)
-		{
-			return 1f;
-		}
-
-		var weak = 0f;
-		foreach (var enemy in enemies)
-		{
-			weak += WeakShare(familiar, enemy.Weakness, true);
-		}
-
-		return 1f + (CrucibleBoard.WeaknessBonus * weak / enemies.Length);
 	}
 
 	// K14 (A631, A662): the final fight's plan from these candidates - the choice its horn screen makes with them - for the
@@ -2752,56 +2252,9 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 	// as large as the largest of the board would leave less than another such use for the final; as long as without them
 	// the horns fill and as many heal or protect as this fight requires. Else the one with the most HP comes back first.
 	// None before a use has been measured.
-	// K11 stage 3 (A643): the Soulkin familiars the reserve keeps for a later battle's interrupt, for the trace.
+	// K11 (concept 21, "Der einzige Unterbrecher für einen späteren Kampf", A643): the Soulkin familiars the reserve
+	// keeps for a later battle's interrupt, for the trace.
 	private static readonly HashSet<BeastmasterPet> InterrupterHeld = [];
-
-	// K11 stage 3 (A643): the only Soulkin familiar of the living team and its HP, when a horn spends One with Nature on
-	// Borrow, the battle about to start has no enemy kind seen casting interruptibly and a battle still reachable on the board
-	// has one (all the board's battles while its ways are unread); else null.
-	private (BeastmasterPet Pet, uint Hp)? SoleInterrupterAhead(uint board,
-		List<(BeastmasterPet Pet, int Position, uint Hp, uint Full, int Rank)> candidates, CrucibleBoard.Enemy[] enemies)
-	{
-		if (CrucibleBoard.CastsInterruptibly(enemies))
-		{
-			return null;
-		}
-
-		var borrowHorn = false;
-		foreach (var horn in Horns)
-		{
-			borrowHorn |= EffectiveNature(horn) == OneWithNatureOrder.Borrow;
-		}
-
-		(BeastmasterPet Pet, uint Hp)? soul = null;
-		foreach (var candidate in candidates)
-		{
-			if (KinOf(candidate.Pet) == BeastmasterKinType.Soulkin)
-			{
-				if (soul != null)
-				{
-					return null;
-				}
-
-				soul = (candidate.Pet, candidate.Hp);
-			}
-		}
-
-		if (soul == null || !borrowHorn)
-		{
-			return null;
-		}
-
-		IEnumerable<uint> ahead = CrucibleRoute.BattlesAhead() is { } reachable ? reachable : CrucibleBoard.FightsOfBoard(board);
-		foreach (var battle in ahead)
-		{
-			if (CrucibleBoard.CastsInterruptibly(CrucibleBoard.EnemiesOf(battle)))
-			{
-				return soul;
-			}
-		}
-
-		return null;
-	}
 
 	// K11 (A710): what a use costs a familiar in `battle` - the most learned for that fight, without a measure there the
 	// largest of any use on this board in this session; 0 before any.
@@ -2834,15 +2287,15 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 			}
 		}
 
-		// K11 stage 3 (concept 21, A643): the team's only Soulkin familiar - Soul Crush over Borrow, the board's only
-		// interrupt - when a battle still reachable has an enemy kind seen casting interruptibly and this one has none; by
-		// the same measure as the final fight's healers.
-		// The later battle is not known by its row: the largest loss of this session's uses stands for it.
-		if (SoleInterrupterAhead(board, candidates, enemies) is { } soul
-			&& (soul.Hp < loss || soul.Hp - loss < Math.Max(loss, _largestLossPerUse))
+		// K11 (concept 21, "Der einzige Unterbrecher für einen späteren Kampf", A643, A1215): the team's only Soulkin
+		// familiar - Soul Crush over Borrow, the board's only interrupt - when a battle still reachable has an interrupt
+		// and this one has none; short when a use here would leave it less than a use costs in the dearest of those
+		// (learned there, else the largest of this session's uses on the board, at least this fight's).
+		if (SoleInterrupterAhead(board, candidates, battle, Math.Max(loss, _largestLossPerUse)) is { } soul
+			&& (soul.Hp < loss || soul.Hp - loss < soul.Need)
 			&& !reserve.Exists(r => r.Pet == soul.Pet))
 		{
-			reserve.Add(soul);
+			reserve.Add((soul.Pet, soul.Hp));
 			_ = InterrupterHeld.Add(soul.Pet);
 		}
 
@@ -2887,13 +2340,6 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 		}
 	}
 
-	// The enemies an area reaches in the next fight: one for a single target or a boss, else the pack - every enemy of
-	// it within the area, as the model assumes (a tank gathers them).
-	private static int Hits(float radius, bool boss, int pack)
-	{
-		return radius <= 0f || boss ? 1 : pack;
-	}
-
 	private HornPlanScore Score(HornOption a, HornOption b, HornOption c, BeastmasterPet[] current, int required)
 	{
 		// A637: one that could fall in this fight heals or protects only until it falls - it counts as neither.
@@ -2902,10 +2348,11 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 		var fitting = (a.Fitting ? 1 : 0) + (b.Fitting ? 1 : 0) + (c.Fitting ? 1 : 0);
 		var kept = (a.Pet == current[I] ? 1 : 0) + (b.Pet == current[II] ? 1 : 0) + (c.Pet == current[III] ? 1 : 0);
 		var healers = (a.TrickHeals ? 1 : 0) + (b.TrickHeals ? 1 : 0) + (c.TrickHeals ? 1 : 0);
+		var partly = (a.WardsPartly && a.Lasts ? 1 : 0) + (b.WardsPartly && b.Lasts ? 1 : 0) + (c.WardsPartly && c.Lasts ? 1 : 0);
 		var interrupts = a.Interrupts || b.Interrupts || c.Interrupts ? 1 : 0;
 		return new HornPlanScore(Math.Min(safe, required), required > 0 ? Math.Min(fitting, 1) : 0,
 			a.Damage + b.Damage + c.Damage, _dangerInArea ? safe : 0, kept, safe, healers, a.Health + b.Health + c.Health,
-			a.Rank + b.Rank + c.Rank, interrupts, lasting);
+			a.Rank + b.Rank + c.Rank, interrupts, lasting, Math.Min(partly, Math.Max(0, required - safe)));
 	}
 	#endregion
 
@@ -2923,14 +2370,16 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 		// A1, A2 (concept 01, A487, A525, A527): Capture first, on the last weaponskill whose mark is sure to arrive before
 		// a familiar you lack falls. Out of combat only on the enemy RSR attacks anyway, so it pulls no other: trash that
 		// falls within a weaponskill is marked with the pull.
-		if (CaptureFamiliars && CapturePvE.CanUse(out act)
+		if (CaptureFamiliars && CaptureOwed(out act)
 			&& (InCombat || (CurrentTarget is { } attacked && CapturePvE.Target.Target?.GameObjectId == attacked.GameObjectId)))
 		{
 			var why = string.Empty;
 			if (CapturePvE.Target.Target is { } marked)
 			{
 				CaptureAimed(marked);
-				_ = CaptureNow(marked, out why);
+				why = marked.HasStatus(true, StatusID.InterestCaptured)
+					? $"second Capture on the marked, it holds {marked.GetHealthRatio():P1}"
+					: CaptureNow(marked, out var due) ? due : string.Empty;
 			}
 
 			// A530: the choice repeats every frame until the weaponskill goes and its figures move with it; one line per

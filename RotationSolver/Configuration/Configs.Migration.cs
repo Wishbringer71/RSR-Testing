@@ -32,6 +32,33 @@ internal partial class Configs
 			oldConfigs.ForkVersion = 1;
 		}
 
+		if (oldConfigs.ForkVersion < 2)
+		{
+			// The old file wrote every default out, so a value still at upstream's default was never chosen; it takes the
+			// fork's (concept 18, A1484): a raise and the sprint after a fight that wait for nothing, and Lucid Dreaming at
+			// a line where a healer keeps the MP of a raise.
+			if (oldConfigs.RaiseDelay2 == new Vector2(3f, 3f))
+			{
+				oldConfigs.RaiseDelay2 = Vector2.Zero;
+			}
+
+			if (oldConfigs.NotInCombatDelay == new Vector2(2f, 3f))
+			{
+				oldConfigs.NotInCombatDelay = Vector2.Zero;
+			}
+
+			const int oldLucidLine = 6000;
+			foreach (var line in oldConfigs.LucidDreamingMpThresholdScopes)
+			{
+				if (line.Value == oldLucidLine)
+				{
+					_ = oldConfigs.LucidDreamingMpThresholdScopes.TryRemove(line);
+				}
+			}
+
+			oldConfigs.ForkVersion = 2;
+		}
+
 		return oldConfigs;
 	}
 }

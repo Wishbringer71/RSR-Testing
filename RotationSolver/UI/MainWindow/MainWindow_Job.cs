@@ -229,22 +229,22 @@ public partial class MainWindow
 		return ShouldShowRotationConfigInternal(config, configSet, _visitingConfigs);
 	}
 
-	private static readonly Dictionary<(Type RotationType, string ConfigName), string?> _attributeTooltips = [];
+	private static readonly Dictionary<(Type RotationType, string ConfigName), (PropertyInfo Option, string Text)?> _attributeTooltips = [];
 	private static readonly Dictionary<Type, PropertyInfo?> _tooltipProperties = [];
 
-	private static string? GetRotationConfigTooltip(ICustomRotation rotation, IRotationConfig config)
+	private static string? GetRotationConfigTooltip(object rotation, IRotationConfig config)
 	{
 		var attributeKey = (rotation.GetType(), config.Name);
-		if (!_attributeTooltips.TryGetValue(attributeKey, out var tooltip))
+		if (!_attributeTooltips.TryGetValue(attributeKey, out var option))
 		{
-			tooltip = attributeKey.Item1.GetProperty(config.Name, BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
-				?.GetCustomAttribute<RotationConfigAttribute>()?.Tooltip;
-			_attributeTooltips[attributeKey] = tooltip;
+			var property = attributeKey.Item1.GetProperty(config.Name, BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
+			option = property?.GetCustomAttribute<RotationConfigAttribute>()?.Tooltip is { Length: > 0 } text ? (property, text) : null;
+			_attributeTooltips[attributeKey] = option;
 		}
 
-		if (!string.IsNullOrEmpty(tooltip))
+		if (option is { } own)
 		{
-			return tooltip;
+			return RotationConfigBase.Translated(own.Option, own.Text, nameof(RotationConfigAttribute.Tooltip));
 		}
 
 		var configType = config.GetType();
@@ -327,7 +327,7 @@ public partial class MainWindow
 					}
 
 					var isMatch = parentConfig is RotationConfigCombo parentCombo
-						? parentCombo.MatchesValue(parentCombo.Value, parentValueStr)
+						? parentCombo.MatchesValue(parentCombo.ShownValue, parentValueStr)
 						: parentConfig.Value != null
 							&& string.Equals(parentConfig.Value.Trim(), parentValueStr?.Trim(),
 								StringComparison.OrdinalIgnoreCase);
@@ -349,18 +349,18 @@ public partial class MainWindow
 		return config switch
 		{
 			RotationConfigBoolean => M3Widgets.SwitchSize(),
-			RotationConfigCombo combo when combo.IsSegmented => new Vector2(SegmentedWidth(combo), M3Widgets.SegmentedHeight),
+			RotationConfigCombo combo when ShowsSegments(combo) => new Vector2(SegmentedWidth(combo), M3Widgets.SegmentedHeight),
 			RotationConfigCombo combo => new Vector2(ComboWidth(combo), M3Widgets.ComboHeight),
 			RotationConfigString => new Vector2(240f * Scale, M3Widgets.ComboHeight),
 			_ => new Vector2((Searchable.DRAG_WIDTH * Scale) + M3Widgets.SliderValueGutter("000.00%"), M3Widgets.ButtonHeight),
 		};
 
 		static float SegmentedWidth(RotationConfigCombo combo) =>
-			MathF.Min(M3Widgets.SegmentedWidth(combo.Segments), M3SettingRow.MaxControlWidth());
+			MathF.Min(M3Widgets.SegmentedWidth(combo.Shown.Segments), M3SettingRow.MaxControlWidth());
 
 		static float ComboWidth(RotationConfigCombo combo)
 		{
-			var names = combo.DisplayValues;
+			var names = combo.Shown.Names;
 			var index = SelectedComboIndex(combo);
 			var label = index < names.Length ? names[index] : string.Empty;
 			return MathF.Min(MathF.Max(M3Widgets.ComboWidthFor(label), Searchable.DRAG_WIDTH * Scale),
@@ -370,10 +370,11 @@ public partial class MainWindow
 
 	private static int SelectedComboIndex(RotationConfigCombo combo)
 	{
+		var shown = combo.ShownValue;
 		for (var i = 0; i < combo.DisplayValues.Length; i++)
 		{
-			if (combo.DisplayValues[i].Equals(combo.Value, StringComparison.OrdinalIgnoreCase)
-				|| combo.EnumNames[i].Equals(combo.Value, StringComparison.OrdinalIgnoreCase))
+			if (combo.DisplayValues[i].Equals(shown, StringComparison.OrdinalIgnoreCase)
+				|| combo.EnumNames[i].Equals(shown, StringComparison.OrdinalIgnoreCase))
 			{
 				return i;
 			}
@@ -386,13 +387,13 @@ public partial class MainWindow
 	{
 		switch (config)
 		{
-			case RotationConfigCombo combo when combo.IsSegmented:
+			case RotationConfigCombo combo when ShowsSegments(combo):
 				{
 					var index = SelectedComboIndex(combo);
-					var picked = M3Widgets.SegmentedButtons($"{id}_segmented", combo.Segments, index, controlWidth);
+					var picked = M3Widgets.SegmentedButtons($"{id}_segmented", combo.Shown.Segments, index, controlWidth);
 					if (picked >= 0 && picked < combo.DisplayValues.Length)
 					{
-						combo.Value = combo.DisplayValues[picked];
+						combo.Value = combo.EnumNames[picked];
 					}
 
 					break;
@@ -400,11 +401,11 @@ public partial class MainWindow
 
 			case RotationConfigCombo combo:
 				{
-					var names = combo.DisplayValues;
+					var names = combo.Shown.Names;
 					var index = SelectedComboIndex(combo);
 					if (M3Widgets.Combo($"{id}_combo", ref index, names, controlWidth) && index < names.Length)
 					{
-						combo.Value = names[index];
+						combo.Value = combo.EnumNames[index];
 					}
 
 					break;
@@ -480,8 +481,8 @@ public partial class MainWindow
 		}
 
 		var enable = rotation.IsEnabled;
-		var enableRow = M3SettingRow.Begin(rotation.Name ?? "Rotation",
-			"Turn this rotation off to stop Rotation Solver from driving it.", M3Widgets.SwitchSize());
+		var enableRow = M3SettingRow.Begin(rotation.Name ?? Loc.Text("Rotation"),
+			Loc.Text("Turn this rotation off to stop Rotation Solver from driving it."), M3Widgets.SwitchSize());
 		ImGui.SetCursorScreenPos(enableRow.ControlPosition);
 		if (M3Widgets.Switch("##rotation_enabled_switch", ref enable))
 		{
@@ -527,7 +528,7 @@ public partial class MainWindow
 
 		if (Player.Object.IsJobs(Job.DNC))
 		{
-			DrawJobPriorityList("Dance Partner Priority", "DancePartner",
+			DrawJobPriorityList(Loc.Text("Dance Partner Priority"), "DancePartner",
 				OtherConfiguration.DancePartnerPriority,
 				OtherConfiguration.ResetDancePartnerPriority,
 				list =>
@@ -539,7 +540,7 @@ public partial class MainWindow
 
 		if (Player.Object.IsJobs(Job.SGE))
 		{
-			DrawJobPriorityList("Kardia Tank Priority", "KardiaTank",
+			DrawJobPriorityList(Loc.Text("Kardia Tank Priority"), "KardiaTank",
 				OtherConfiguration.KardiaTankPriority,
 				OtherConfiguration.ResetKardiaTankPriority,
 				list =>
@@ -551,7 +552,7 @@ public partial class MainWindow
 
 		if (Player.Object.IsJobs(Job.SCH))
 		{
-			DrawJobPriorityList("Adloquium Tank Priority", "AdloquiumTank",
+			DrawJobPriorityList(Loc.Text("Adloquium Tank Priority"), "AdloquiumTank",
 				OtherConfiguration.AdloquiumTankPriority,
 				OtherConfiguration.ResetAdloquiumTankPriority,
 				list =>
@@ -578,7 +579,7 @@ public partial class MainWindow
 		}
 
 		ImGui.TableNextColumn();
-		DrawJobPriorityList("Spear Card Priority", "Spear",
+		DrawJobPriorityList(Loc.Text("Spear Card Priority"), "Spear",
 			OtherConfiguration.TheSpearPriority,
 			OtherConfiguration.ResetTheSpearPriority,
 			list =>
@@ -588,7 +589,7 @@ public partial class MainWindow
 			});
 
 		ImGui.TableNextColumn();
-		DrawJobPriorityList("Balance Card Priority", "Balance",
+		DrawJobPriorityList(Loc.Text("Balance Card Priority"), "Balance",
 			OtherConfiguration.TheBalancePriority,
 			OtherConfiguration.ResetTheBalancePriority,
 			list =>
@@ -604,7 +605,7 @@ public partial class MainWindow
 		ImGui.Text(title);
 		ImGui.Spacing();
 
-		if (ImGui.Button($"Reset to Default##{id}"))
+		if (ImGui.Button($"{Loc.Text("Reset to Default")}##{id}"))
 		{
 			reset();
 		}

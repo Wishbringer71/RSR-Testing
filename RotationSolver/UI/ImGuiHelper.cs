@@ -13,7 +13,9 @@ internal static class ImGuiHelper
 {
 	private const float INDENT_WIDTH = 180;
 
-	internal static readonly string[] DeleteHint = ["Delete"];
+	internal static string[] DeleteHint => _deleteHintPerLanguage.Value;
+
+	private static readonly PerLanguage<string[]> _deleteHintPerLanguage = new(static () => [Loc.Text("Delete")]);
 	internal static readonly string[] MoveUpHint = ["↑"];
 	internal static readonly string[] MoveDownHint = ["↓"];
 
@@ -355,8 +357,8 @@ internal static class ImGuiHelper
 				}
 				if (!string.IsNullOrEmpty(command))
 				{
-					DrawHotKeys($"Execute \"{command}\"", () => ExecuteCommand(command), showKeys);
-					DrawHotKeys($"Copy \"{command}\"", () => CopyCommand(command), showKeys);
+					DrawHotKeys(Loc.Text("Execute \"{0}\"", command), () => ExecuteCommand(command), showKeys);
+					DrawHotKeys(Loc.Text("Copy \"{0}\"", command), () => CopyCommand(command), showKeys);
 				}
 			}
 		}
@@ -366,7 +368,7 @@ internal static class ImGuiHelper
 	{
 		ArgumentNullException.ThrowIfNull(reset);
 
-		DrawHotKeysPopup(key, command, ("Reset to Default Value.", reset, []));
+		DrawHotKeysPopup(key, command, (Loc.Text("Reset to Default Value."), reset, []));
 	}
 
 	public static void ReactPopup(string key, bool showHand = true)
@@ -410,7 +412,8 @@ internal static class ImGuiHelper
 			}
 		}
 
-		if (pairs != null)
+		// Only with the window focused (concept 18): the arrows also turn the camera while the pointer rests on the window.
+		if (pairs != null && ImGui.IsWindowFocused(ImGuiFocusedFlags.RootAndChildWindows))
 		{
 			foreach ((var action, var keys) in pairs)
 			{
@@ -432,7 +435,7 @@ internal static class ImGuiHelper
 	private static void CopyCommand(string command)
 	{
 		ImGui.SetClipboardText(command);
-		Notify.Success($"\"{command}\" copied to clipboard.");
+		Notify.Success(Loc.Text("\"{0}\" copied to clipboard.", command));
 	}
 
 	private static readonly SortedList<string, bool> _lastChecked = [];
@@ -514,7 +517,7 @@ internal static class ImGuiHelper
 	{
 		if (type == CombatType.None)
 		{
-			ImGui.TextColored(M3.TextColor(ImGuiColors.DalamudRed), " None of PvE or PvP!");
+			ImGui.TextColored(M3.TextColor(ImGuiColors.DalamudRed), Loc.Text(" None of PvE or PvP!"));
 			return;
 		}
 

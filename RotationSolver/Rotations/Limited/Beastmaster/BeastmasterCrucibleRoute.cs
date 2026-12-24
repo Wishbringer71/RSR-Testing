@@ -17,16 +17,16 @@ namespace RotationSolver.Rotations.Limited.Beastmaster;
 public partial class BeastmasterRotation
 {
 	/// <summary>One way at the next fork: its side and spaces, where it leaves the player and the healers, whether it is safe.</summary>
-	public readonly record struct CrucibleRouteOption(string Way, string Outcome, bool Safe, bool Recommended);
+	public readonly record struct CrucibleRouteOption(Phrase Way, Phrase Outcome, bool Safe, bool Recommended);
 
 	/// <summary>The ways at the next fork, left to right, the recommended one marked; empty without a fork ahead.</summary>
 	public static IReadOnlyList<CrucibleRouteOption> CrucibleRouteHint { get; private set; } = [];
 
 	/// <summary>Why the recommended way, against the others.</summary>
-	public static string CrucibleRouteWhy { get; private set; } = string.Empty;
+	public static Phrase CrucibleRouteWhy { get; private set; } = Phrase.None;
 
 	/// <summary>From which space RSR computes, and with what load.</summary>
-	public static string CrucibleRouteBasis { get; private set; } = string.Empty;
+	public static Phrase CrucibleRouteBasis { get; private set; } = Phrase.None;
 
 	private static string _routeTraced = string.Empty;
 
@@ -85,7 +85,9 @@ public partial class BeastmasterRotation
 		var at = CrucibleRoute.Current;
 		if (!hint || InCombat || boardWindowOpen || GenericHelpers.IsOccupied() || !CrucibleRoute.CurrentDone
 			|| CrucibleRoute.Map is not { } map || at < 0 || at >= map.Next.Length
-			|| map.Next[at].Count <= 1 || Player is not { MaxHp: > 0 } player)
+			|| map.Next[at].Count <= 1 || Player is not { MaxHp: > 0 } player
+			// A1231: no way back on a board - the hint stands while the player stands at the fork.
+			|| (CrucibleRoute.GroundKnown && CrucibleRoute.StandingOn() != at))
 		{
 			ClearRouteHint();
 			return;
@@ -138,12 +140,13 @@ public partial class BeastmasterRotation
 		// A671: the smoke bombs held, and what the gear worn does on the way.
 		var (escapeChance, treasureItems) = WornWayEffects();
 		var start = new RouteState(self, healer, 0, false, -1, healer, Escapes: SmokeBombsHeld(), Low: self);
-		var options = new List<(int Next, float Turn, string Side, string Way, RouteState End)>();
+		var options = new List<(int Next, float Turn, Phrase Side, Phrase Way, RouteState End)>();
 		foreach (var next in map.Next[at])
 		{
-			var (turn, side) = SideOf(next);
+			var turn = TurnOf(next);
+			var side = SideName(turn, true);
 			var fields = Fields(next);
-			options.Add((next, turn, side, side.Length > 0 ? $"{side}: {fields}" : fields, Walk(next, start, false, 0)));
+			options.Add((next, turn ?? 0f, SideName(turn, false), side.IsEmpty ? fields : Loc.Say($"{side}: {fields}"), Walk(next, start, false, 0)));
 		}
 
 		// Left first, as the board is drawn from the start towards the final fight.
@@ -173,21 +176,23 @@ public partial class BeastmasterRotation
 		{
 			var end = options[i].End;
 			hintList.Add(new CrucibleRouteOption(options[i].Way, !weighed
-				? $"you {self:P0}, final healers {healer:P0} now"
-				: $"after {StopName(end.Stop)}: you ~{end.Player:P0} (+{potions:P0} in healing items), final healers ~{end.HealerAtFinal:P0} as it starts"
-					+ (end.Rested ? ", rested" : string.Empty) + (end.Items > 0 ? $", {end.Items} item(s)" : string.Empty)
-					+ (end.FleeMove >= 0 ? $", fleeing the fight at move {end.FleeMove} with a smoke bomb" : string.Empty),
+				? Loc.Say($"you {self:P0}, final healers {healer:P0} now")
+				: Loc.Say($"after {StopName(end.Stop)}: you ~{end.Player:P0} (+{potions:P0} in healing items), final healers ~{end.HealerAtFinal:P0} as it starts")
+					+ (end.Rested ? Loc.Say(", rested") : Phrase.None) + (end.Items > 0 ? Loc.Say($", {end.Items} item(s)") : Phrase.None)
+					+ (end.FleeMove >= 0 ? Loc.Say($", fleeing the fight at move {end.FleeMove} with a smoke bomb") : Phrase.None),
 				weighed && IsSafe(end), i == best));
 		}
 
 		CrucibleRouteHint = hintList;
 		CrucibleRouteWhy = Why();
-		CrucibleRouteBasis = $"From the {map.Nodes[at].Kind} at move {map.Nodes[at].Move}, after its fight; "
+		CrucibleRouteBasis = Loc.Say($"From the {FieldName(map.Nodes[at])} at move {map.Nodes[at].Move}, after its fight; ")
 			+ (!weighed
-				? "a fight ahead was never measured"
-				: "each fight with the most it ever cost you - what you lost in it and how deep it took you, with your familiars' "
-					+ "healing and without your own, else its damage -, all fights up to the final one")
-			+ (escapeChance > 0f ? $"; your gear offers escape from {escapeChance:P0} of the enemy spaces - take it when it does, it spares the fight's damage" : string.Empty);
+				? Loc.Say("a fight ahead was never measured")
+				: Loc.Say("each fight with the most it ever cost you - what you lost in it and how deep it took you, with your familiars' "
+					+ "healing and without your own, else its damage -, all fights up to the final one"))
+			+ (escapeChance > 0f
+				? Loc.Say($"; your gear offers escape from {escapeChance:P0} of the enemy spaces - take it when it does, it spares the fight's damage")
+				: Phrase.None);
 		var traced = $"{at}:{best}";
 		if (traced != _routeTraced)
 		{
@@ -234,17 +239,18 @@ public partial class BeastmasterRotation
 		}
 
 		// The recommended way against each other one, in what the other would have brought.
-		string Why()
+		Phrase Why()
 		{
 			var (_, _, side, way, end) = options[best];
-			var name = side.Length > 0 ? side.ToLowerInvariant() : way;
+			var name = side.IsEmpty ? way : side;
 			if (!weighed)
 			{
-				return $"Take the {name} way: a fight ahead was never measured - "
-					+ (self < 1f || healer < 1f ? "the campsite while you or a final healer is hurt" : "the way with items, nothing is hurt");
+				return Loc.Say($"Take the {name} way: ") + (self < 1f || healer < 1f
+					? Loc.Say("a fight ahead was never measured - the campsite while you or a final healer is hurt")
+					: Loc.Say("a fight ahead was never measured - the way with items, nothing is hurt"));
 			}
 
-			var reasons = new List<string>();
+			var reasons = new List<Phrase>();
 			for (var i = 0; i < options.Count; i++)
 			{
 				if (i == best)
@@ -253,50 +259,52 @@ public partial class BeastmasterRotation
 				}
 
 				var other = options[i];
-				var otherName = other.Side.Length > 0 ? $"the {other.Side.ToLowerInvariant()} way" : other.Way;
+				var otherName = other.Side.IsEmpty ? other.Way : Loc.Say($"the {other.Side} way");
 				if (!IsSafe(end))
 				{
-					reasons.Add($"no way is safe; this one leaves you highest (~{end.Player + potions:P0} with items after {StopName(end.Stop)})");
+					reasons.Add(Loc.Say($"no way is safe; this one leaves you highest (~{end.Player + potions:P0} with items after {StopName(end.Stop)})"));
 				}
 				else if (!IsSafe(other.End))
 				{
 					reasons.Add(other.End.Low + potions <= 0f
-						? $"{otherName} would take you down to ~{other.End.Low:P0} before {StopName(other.End.Stop)} is over, with {potions:P0} in items - "
-							+ "the fights up to it can cost more than you hold"
-						: $"{otherName} would bring a final healer to the final fight at ~{other.End.HealerAtFinal:P0}, not full and under one of its losses a use");
+						? Loc.Say($"{otherName} would take you down to ~{other.End.Low:P0} before {StopName(other.End.Stop)} is over, with {potions:P0} in items - "
+							+ $"the fights up to it can cost more than you hold")
+						: Loc.Say($"{otherName} would bring a final healer to the final fight at ~{other.End.HealerAtFinal:P0}, not full and under one of its losses a use"));
 				}
 				else if (end.Points > other.End.Points)
 				{
-					reasons.Add($"both ways are safe up to {StopName(end.Stop)}; this one scores {end.Points - other.End.Points} more "
-						+ $"points with its fights (enemy space {EnemySpacePoints}, elite space {EliteSpacePoints})");
+					reasons.Add(Loc.Say($"both ways are safe up to {StopName(end.Stop)}; this one scores {end.Points - other.End.Points} more "
+						+ $"points with its fights (enemy space {EnemySpacePoints}, elite space {EliteSpacePoints})"));
 				}
 				else if (ItemBonusAtStake && IsSafeBare(end) && !IsSafeBare(other.End))
 				{
-					reasons.Add($"both ways are safe up to {StopName(end.Stop)}; this one is safe without using an item, which keeps "
-						+ $"the no-item bonus (Sparsamkeit), {otherName} needs the items held");
+					reasons.Add(Loc.Say($"both ways are safe up to {StopName(end.Stop)}; this one is safe without using an item, which keeps "
+						+ $"the no-item bonus ({BonusWords(CrucibleBoard.ScoreBonus.EconomicEthos)}), {otherName} needs the items held"));
 				}
 				else if (end.Items > other.End.Items)
 				{
-					reasons.Add($"both ways are safe up to {StopName(end.Stop)}; {otherName}"
-						+ (other.End.Rested ? " and its campsite" : string.Empty)
+					var kept = other.End.Rested ? Loc.Say($"{otherName} and its campsite") : otherName;
+					reasons.Add(Loc.Say($"both ways are safe up to {StopName(end.Stop)}; {kept}"
 						+ $" would leave you {other.End.Player - end.Player:+0%;-0%;+0%} and the final healers "
-						+ $"{other.End.HealerAtFinal - end.HealerAtFinal:+0%;-0%;+0%}, this one passes {end.Items - other.End.Items} more space(s) with items");
+						+ $"{other.End.HealerAtFinal - end.HealerAtFinal:+0%;-0%;+0%}, this one passes {end.Items - other.End.Items} more space(s) with items"));
 				}
 				else
 				{
-					reasons.Add($"both ways are safe; this one leaves you {end.Player - other.End.Player:+0%;-0%;+0%} and the final healers "
-						+ $"{end.HealerAtFinal - other.End.HealerAtFinal:+0%;-0%;+0%} against {otherName} after {StopName(end.Stop)}");
+					reasons.Add(Loc.Say($"both ways are safe; this one leaves you {end.Player - other.End.Player:+0%;-0%;+0%} and the final healers "
+						+ $"{end.HealerAtFinal - other.End.HealerAtFinal:+0%;-0%;+0%} against {otherName} after {StopName(end.Stop)}"));
 				}
 			}
 
-			return $"Take the {name} way: {string.Join("; ", reasons)}."
-				+ (end.FleeMove >= 0 ? $" Flee the fight at move {end.FleeMove} with a smoke bomb: it is the one that spares you most on this way." : string.Empty);
+			return Loc.Say($"Take the {name} way: ") + Phrase.Join("; ", reasons) + Phrase.Raw(".")
+				+ (end.FleeMove >= 0
+					? Loc.Say($" Flee the fight at move {end.FleeMove} with a smoke bomb: it is the one that spares you most on this way.")
+					: Phrase.None);
 		}
 
 		// The side of a way as the board is drawn, seen from the start towards the final fight: the sign of the turn from the
-		// board's direction to the step onto the way (the grid's rows grow south, so they are turned round). Empty when the map
+		// board's direction to the step onto the way (the grid's rows grow south, so they are turned round). None when the map
 		// draws none of the spaces.
-		(float Turn, string Side) SideOf(int next)
+		float? TurnOf(int next)
 		{
 			int first = -1, last = -1;
 			for (var i = 0; i < map.Nodes.Length; i++)
@@ -313,21 +321,20 @@ public partial class BeastmasterRotation
 
 			if (first < 0 || last < 0 || !Drawn(first) || !Drawn(last) || !Drawn(at) || !Drawn(next))
 			{
-				return (0f, string.Empty);
+				return null;
 			}
 
 			float forwardX = map.Cells[last].X - map.Cells[first].X, forwardY = map.Cells[first].Y - map.Cells[last].Y;
 			float stepX = map.Cells[next].X - map.Cells[at].X, stepY = map.Cells[at].Y - map.Cells[next].Y;
-			var turn = (forwardX * stepY) - (forwardY * stepX);
-			return (turn, turn > 0f ? "Left" : turn < 0f ? "Right" : "Straight on");
+			return (forwardX * stepY) - (forwardY * stepX);
 		}
 
 		bool Drawn(int index) => index < map.Cells.Length && map.Cells[index].X >= 0 && map.Cells[index].Y >= 0;
 
 		// The spaces of a way up to where the ways meet again.
-		string Fields(int next)
+		Phrase Fields(int next)
 		{
-			var parts = new List<string>();
+			var parts = new List<Phrase>();
 			var index = next;
 			while (index >= 0 && index != merge && parts.Count < map.Nodes.Length)
 			{
@@ -336,7 +343,7 @@ public partial class BeastmasterRotation
 				{
 					if (map.Next[index].Count > 1)
 					{
-						parts.Add("a fork");
+						parts.Add(Loc.Say("a fork"));
 					}
 
 					break;
@@ -345,7 +352,13 @@ public partial class BeastmasterRotation
 				index = map.Next[index][0];
 			}
 
-			return string.Join(", then ", parts);
+			var way = Phrase.None;
+			foreach (var part in parts)
+			{
+				way = way.IsEmpty ? part : Loc.Say($"{way}, then {part}");
+			}
+
+			return way;
 		}
 
 		HashSet<int> Reachable(int from)
@@ -370,9 +383,9 @@ public partial class BeastmasterRotation
 			return seen;
 		}
 
-		string StopName(int stop) => stop < 0
-			? "the end of the board"
-			: map.Nodes[stop].Kind == Space.Boss ? "the final fight" : $"the campsite at move {map.Nodes[stop].Move}";
+		Phrase StopName(int stop) => stop < 0
+			? Loc.Say("the end of the board")
+			: map.Nodes[stop].Kind == Space.Boss ? Loc.Say("the final fight") : Loc.Say($"the campsite at move {map.Nodes[stop].Move}");
 
 		// A way from a space: through it and on to the final fight, included, as the sum of the coming fights decides (A663);
 		// at a fork the better way, a random space at worst.
@@ -456,7 +469,7 @@ public partial class BeastmasterRotation
 					}
 
 					var resting = 0;
-					var need = CrucibleRoute.WorstAhead(index, true, true, LoadNow);
+					var need = StretchNeed(index);
 					for (var n = 1; n <= limit && n <= team; n++)
 					{
 						if (Carries(state.Player + RestShare(n), need))
@@ -478,11 +491,12 @@ public partial class BeastmasterRotation
 					return state with { Items = state.Items + treasureItems };
 				// A721: a fight with what it costs you - its learned net loss for where you stand after it and its deepest dip
 				// for the lowest you stand in it, both without your own healing (K15); before those were measured its
-				// heaviest damage (A661); one never measured with the mean or heaviest here, and with neither unknown.
+				// heaviest damage (A661); an ordinary one never measured with the mean here, and with none measured unknown; an
+				// elite or final fight never measured with a full bar (A1214).
 				// A663: the final fight's healer loses a use only while one would be left after it - else K11 holds it -
 				// and the final fight itself takes none from the share it starts it with.
 				case Space.Enemy or Space.Elite or Space.Boss:
-					var fallback = loads == null ? (float?)null : kind == Space.Enemy ? mean : heaviest;
+					var fallback = CrucibleRoute.IsHeavyBattle(battle) ? 1f : loads == null ? (float?)null : kind == Space.Enemy ? mean : heaviest;
 					var measured = NeedNow(battle);
 					var cost = measured?.Through ?? LoadNow(battle) ?? fallback;
 					var dip = measured?.Peak ?? cost;
@@ -510,24 +524,34 @@ public partial class BeastmasterRotation
 	private static void ClearRouteHint()
 	{
 		CrucibleRouteHint = [];
-		CrucibleRouteWhy = string.Empty;
-		CrucibleRouteBasis = string.Empty;
+		CrucibleRouteWhy = Phrase.None;
+		CrucibleRouteBasis = Phrase.None;
 	}
 
-	private static string FieldName(CrucibleRoute.Node node)
+	private static Phrase SideName(float? turn, bool heading) => turn switch
 	{
-		return node.Kind switch
-		{
-			Space.Enemy => "fight",
-			Space.Elite => "elite fight",
-			Space.Boss => "final fight",
-			Space.Shop => "shop",
-			Space.Campsite => "campsite",
-			Space.Treasure => "treasure",
-			Space.Random => $"random ({string.Join(" or ", node.Options.ConvertAll(static o => o.Kind.ToString().ToLowerInvariant()))})",
-			_ => node.Kind.ToString().ToLowerInvariant(),
-		};
-	}
+		null => Phrase.None,
+		> 0f => heading ? Loc.Say("Left") : Loc.Say("left"),
+		< 0f => heading ? Loc.Say("Right") : Loc.Say("right"),
+		_ => heading ? Loc.Say("Straight on") : Loc.Say("straight on"),
+	};
+
+	private static Phrase FieldName(CrucibleRoute.Node node) => node.Kind == Space.Random
+		? Loc.Say($"random ({Phrase.Join(" / ", node.Options.ConvertAll(static o => FieldName(o.Kind)))})")
+		: FieldName(node.Kind);
+
+	private static Phrase FieldName(Space kind) => kind switch
+	{
+		Space.Start => Loc.Say("start"),
+		Space.Enemy => Loc.Say("fight"),
+		Space.Elite => Loc.Say("elite fight"),
+		Space.Boss => Loc.Say("final fight"),
+		Space.Shop => Loc.Say("shop"),
+		Space.Campsite => Loc.Say("campsite"),
+		Space.Treasure => Loc.Say("treasure"),
+		Space.Random => Loc.Say("random"),
+		_ => Phrase.Raw(kind.ToString().ToLowerInvariant()),
+	};
 
 	// A671: the smoke bombs held in the board's inventory.
 	private static unsafe int SmokeBombsHeld()

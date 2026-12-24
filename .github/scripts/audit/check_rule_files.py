@@ -7,7 +7,9 @@ table with its occasion (in the repository, editable, no copies). What can go wr
 is silent: a rule file the table does not name is read by chance only; a path rule whose globs match nothing never
 loads; a rule file without `paths:` loads every session and saves nothing; a rule standing in two files ages in one
 of them; a skill without its name or description is never offered. This fails on each, and on a hook of any event
-that points at a script that does not exist. The REGEL at the top of CLAUDE.md is held against
+that points at a script that does not exist. A rule is a working instruction: a date, an archive number (A123, C45) or
+a quotation right after an attribution of origin, outside code blocks and code spans, belongs in the
+commentary docs/method/03-regel-kommentar.md, where it does not load into every session, and fails here. The REGEL at the top of CLAUDE.md is held against
 the checksum in regel.sha256, so no change to it passes unseen (issue #26, 16.11.2026); a deliberate change is recorded.
 
   check_rule_files.py                the repository
@@ -82,6 +84,31 @@ def bullets(text):
 
 
 REGEL_RECORD = Path(".github/scripts/audit/regel.sha256")
+DATE = re.compile(r"\b\d{1,2}\.\d{1,2}\.(?:19|20)\d{2}\b")
+ARCHIVE_NUMBER = re.compile(r"\b[AC]\d{2,5}\b")
+ATTRIBUTED_QUOTE = re.compile(
+    r"\b(?:sein|seine|seiner|seinen|seinem)\s+(?:Vorgabe|Präzisierung|Rüge|Rügen|Frage|Angabe|Hinweis|Einschätzung|"
+    r"Worte|Worten|Befehl|Auftrag|Anweisung|Aussage|Einstellung)\b[^„()\n]{0,80}?[:,]\s*„")
+CODE_SPAN = re.compile(r"`[^`\n]*`")
+
+
+def history_findings(rel, text):
+    """Dates, archive numbers and attributed quotations in a rule file, outside fenced blocks and code spans."""
+    found, fenced = [], False
+    for number, line in enumerate(text.split("\n"), 1):
+        if line.lstrip().startswith("```"):
+            fenced = not fenced
+            continue
+        if fenced:
+            continue
+        prose = CODE_SPAN.sub("", line)
+        for pattern, what in ((DATE, "a date"), (ARCHIVE_NUMBER, "an archive number"),
+                              (ATTRIBUTED_QUOTE, "a quotation after its attribution")):
+            hit = pattern.search(prose)
+            if hit:
+                found.append(f"{rel}:{number}: {what} ('{hit.group(0)}') - origin, wording and cases belong in the "
+                             "commentary docs/method/03-regel-kommentar.md under the rule's title")
+    return found
 
 
 def regel_block(claude):
@@ -130,6 +157,8 @@ def check(root, tracked):
             errors.append(f"{rel}: no description - the skill is never offered")
         elif len(desc) + len(field(fm, "when_to_use")) > SKILL_LISTING_LIMIT:
             errors.append(f"{rel}: description longer than the listing shows ({SKILL_LISTING_LIMIT} characters)")
+    for rel in ["CLAUDE.md"] + rule_files + skill_files:
+        errors += history_findings(rel, (root / rel).read_text(encoding="utf-8"))
     seen = {}
     for rel in ["CLAUDE.md"] + rule_files + skill_files:
         for b in bullets((root / rel).read_text(encoding="utf-8")):
@@ -174,6 +203,8 @@ def self_test():
     files = ["src/x/y.cs", "CLAUDE.md"]
     regel_claude = good_claude.replace("# REGEL\n", "# REGEL (Priorität 1)\n\nText.\n\n```\nREGEL: Stopp bei Plateau\n```\n", 1)
     regel_record = regel_sum(regel_claude)
+    allowed = ("\n- Befunde als Wirkung: „die Beschwörung kommt einen GCD später und mit ihr jede weitere\" (seine Vorgabe)."
+               "\n- Archiv: `archive.py show <A123>`, Version 7.5.8.16, Konzept 20, D10, Stufe C3 fehlt nicht.\n")
 
     def tree(tmp, claude=good_claude, rule=good_rule, skill=good_skill, extra=None, settings=None):
         root = Path(tmp)
@@ -205,6 +236,15 @@ def self_test():
         "REGEL as recorded passes": (dict(claude=regel_claude, extra={str(REGEL_RECORD): regel_record}), 0),
         "REGEL changed": (dict(claude=regel_claude.replace("Stopp", "Weiter"), extra={str(REGEL_RECORD): regel_record}), 1),
         "REGEL block gone": (dict(claude=good_claude, extra={str(REGEL_RECORD): regel_record}), 1),
+        "dates, numbers and quotes in code and fences pass": (dict(claude=regel_claude.replace(
+            "REGEL: Stopp bei Plateau", "REGEL: Stopp, gesetzt 16.11.2026 (A841)") + allowed,
+            extra={str(REGEL_RECORD): regel_sum(regel_claude.replace(
+                "REGEL: Stopp bei Plateau", "REGEL: Stopp, gesetzt 16.11.2026 (A841)"))}), 0),
+        "date in a rule": (dict(claude=good_claude + "- Eine Regel (seine Vorgabe, 27.10.2026).\n"), 1),
+        "archive number in a rule": (dict(rule=good_rule + "- Noch eine Regel mit Fall (A853).\n"), 1),
+        "archive number in a skill": (dict(skill=good_skill + "Muster: C180.\n"), 1),
+        "quotation after its attribution": (dict(claude=good_claude + "- Regel (seine Rüge: „das ist falsch und so nicht gewollt“).\n"), 1),
+        "quotation in his words": (dict(rule=good_rule + "- Grund in seinen Worten, „was nutzt eigener Schaden“.\n"), 1),
     }
     failed = []
     for name, (kwargs, expected) in cases.items():

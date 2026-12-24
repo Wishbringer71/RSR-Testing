@@ -34,8 +34,9 @@ public static partial class ObjectHelper
 	}
 
 	/// <summary>
-	/// How long a heal decided on now takes to land: what is left of this GCD, plus one GCD for the
-	/// cast. Read from the game, so a shortened GCD shortens the look-ahead with it.
+	/// How far ahead the decision for a heal GCD looks: what is left of this GCD, plus one GCD - until then the healer
+	/// decides once, whether the heal has a cast or lands at once (concept 08, "Der Verbraucher: vorausberechnete
+	/// Gesundheit statt zweiter Mechanismus", A1307). Read from the game, so a shortened GCD shortens it.
 	/// </summary>
 	internal static float GetHealLeadTime() => _healLead.Value;
 
@@ -74,7 +75,7 @@ public static partial class ObjectHelper
 	/// Is anybody in the party going to fall before a heal decided on now could reach them?
 	/// </summary>
 	/// <remarks>
-	/// The user's bound on every rule that yields a GCD: suspending something is only right while
+	/// The bound on every rule that yields a GCD: suspending something is only right while
 	/// the incoming damage is still manageable. Manageable is not a number of enemies and not a sum
 	/// of their output - it is whether the group holds, and that is measured rather than set.
 	///
@@ -90,8 +91,8 @@ public static partial class ObjectHelper
 	///
 	/// It answers for the whole party rather than for the tank alone, which is deliberately
 	/// conservative: a damage dealer standing in fire blocks the hold even though the stun would not
-	/// have helped him. The cost of that is one GCD of stun stretching, and the user's standing
-	/// order puts the group's survival ahead of output.
+	/// have helped him. The cost of that is one GCD of stun stretching, and the group's
+	/// survival ranks ahead of output.
 	/// </remarks>
 	internal static bool AnyPartyMemberFallingWithinHealWindow()
 	{
@@ -150,6 +151,12 @@ public static partial class ObjectHelper
 			return 0f;
 		}
 
+		var unlisted = DataCenter.LastResortUnlisted;
+		if (unlisted.Action != 0)
+		{
+			LastResortHeal.NoteFreed(member, unlisted.Action, unlisted.LandsIn, heal.ID);
+		}
+
 		return deficit;
 	}
 
@@ -167,7 +174,12 @@ public static partial class ObjectHelper
 			return false;
 		}
 
-		LastResortHeal.NoteCovered(member, heal.ID, cover, shortfall);
+		// Against a hit already reported it can come too late, which says nothing about its size (concept 07, A1276).
+		if (!member.FallsToReportedHit())
+		{
+			LastResortHeal.NoteCovered(member, heal.ID, cover, shortfall);
+		}
+
 		return true;
 	}
 
@@ -214,6 +226,6 @@ public static partial class ObjectHelper
 	/// </summary>
 	internal static uint GetForecastEffectiveHp(this IBattleChara battleChara, bool instant = false)
 	{
-		return (uint)(battleChara.GetEffectiveHp() * battleChara.GetForecastSurvivingShare(instant));
+		return (uint)(battleChara.GetEffectiveHpAfterReport() * battleChara.GetForecastSurvivingShare(instant));
 	}
 }

@@ -12,7 +12,7 @@ public sealed class NIN_DefaultPvP : NinjaRotation
 
 	[Range(0, 1, ConfigUnitType.Percent)]
 	[RotationConfig(CombatType.PvP, Name = "Enemy health threshold needed for Smite use")]
-	public float SmitePvPPercent { get; set; } = 0.25f;
+	public float SmitePvPPercent { get; set; } = 0.5f;
 	#endregion
 
 	#region oGCDs
@@ -90,15 +90,7 @@ public sealed class NIN_DefaultPvP : NinjaRotation
 			return true;
 		}
 
-		if (Player?.GetHealthRatio() < .5)
-		{
-			if (MeisuiPvP.CanUse(out action))
-			{
-				return true;
-			}
-		}
-
-		if (ForkedRaijuPvP.CanUse(out action))
+		if (NinjutsuPvP(out action))
 		{
 			return true;
 		}
@@ -108,22 +100,12 @@ public sealed class NIN_DefaultPvP : NinjaRotation
 			return true;
 		}
 
-		if (GokaMekkyakuPvP.CanUse(out action))
-		{
-			return true;
-		}
-
-		if (HyoshoRanryuPvP.CanUse(out action))
-		{
-			return true;
-		}
-
 		if (StatusHelper.PlayerWillStatusEnd(1, true, StatusID.ThreeMudra) && HutonPvP.CanUse(out action))
 		{
 			return true;
 		}
 
-		if (FumaShurikenPvP.CanUse(out action, usedUp: true))
+		if (FumaShurikenPays(out action))
 		{
 			return true;
 		}
@@ -139,6 +121,11 @@ public sealed class NIN_DefaultPvP : NinjaRotation
 		}
 
 		if (SpinningEdgePvP.CanUse(out action))
+		{
+			return true;
+		}
+
+		if (FumaShurikenPvP.CanUse(out action, usedUp: true))
 		{
 			return true;
 		}

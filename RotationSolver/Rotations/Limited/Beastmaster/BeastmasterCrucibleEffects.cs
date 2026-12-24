@@ -37,7 +37,7 @@ public partial class BeastmasterRotation
 
 	/// <summary>A1016: a status a piece grants - on what, by what chance, what it does (its share), how long, how many stacks.</summary>
 	private readonly record struct CrucibleProc(ProcTrigger Trigger, float Chance, ProcEffect Effect, float Share, float Duration,
-		int MaxStacks, string Status, float Dealt = 0f, float Haste = 0f);
+		int MaxStacks, string Status, float Dealt = 0f, float Haste = 0f, float Evasion = 0f);
 
 	// A1023 (stage 3): damage the gear deals beside the attacks, and its yield.
 	private static readonly Regex GearAutoAdd = new(@"Deals additional [a-z]+ damage with a potency of (?<share>\d+) after each auto-attack",
@@ -54,6 +54,8 @@ public partial class BeastmasterRotation
 	private static readonly Regex GearCritPower = new(@"Critical Hit Power \+(?<share>\d+)", RegexOptions.CultureInvariant);
 	private static readonly Regex EffectDealt = new(@"increases damage dealt by (?<share>\d+)%", RegexOptions.CultureInvariant | RegexOptions.IgnoreCase);
 	private static readonly Regex EffectHaste = new(@"auto-attack delay by (?<share>\d+)%", RegexOptions.CultureInvariant);
+	// A1222: the evasion a granted status adds ("... and evasion by 4%"), a chance to escape a physical hit as the stat's.
+	private static readonly Regex EffectEvasion = new(@"evasion by (?<share>\d+)%", RegexOptions.CultureInvariant | RegexOptions.IgnoreCase);
 
 	private static float PotencyOf(Regex regex, string text)
 		=> regex.Match(text) is { Success: true } match ? float.Parse(match.Groups["share"].Value, CultureInfo.InvariantCulture) : 0f;
@@ -130,8 +132,12 @@ public partial class BeastmasterRotation
 				? float.Parse(described.Groups["duration"].Value, CultureInfo.InvariantCulture) : 0f;
 			var stacks = described.Groups["stacks"].Success
 				? int.Parse(described.Groups["stacks"].Value, CultureInfo.InvariantCulture) : 1;
-			var chance = grant.Groups["chance"].Success ? Share(grant.Groups["chance"].Value) : 1f;
-			procs.Add(new CrucibleProc(on, chance, kind, share, duration, stacks, status, ShareOf(EffectDealt, effect), ShareOf(EffectHaste, effect)));
+			// A1222: a status granted on fleeing comes with the escape the same piece offers, at its chance an enemy space.
+			var chance = grant.Groups["chance"].Success ? Share(grant.Groups["chance"].Value)
+				: on == ProcTrigger.Flee ? (GearEscape.Match(text) is { Success: true } escape ? Share(escape.Groups["chance"].Value) : 0f)
+				: 1f;
+			procs.Add(new CrucibleProc(on, chance, kind, share, duration, stacks, status, ShareOf(EffectDealt, effect), ShareOf(EffectHaste, effect),
+				ShareOf(EffectEvasion, effect)));
 		}
 
 		return procs;
@@ -161,8 +167,10 @@ public partial class BeastmasterRotation
 	/// A1016: the share of the damage of the heaviest fight a set of gear prevents or heals back by what it does on an event -
 	/// an element absorbed, and the statuses granted on a block or on a hit: Blink, Stoneskin, Reflect, Magic Vulnerability
 	/// Down, Rehabilitation -, as an expectation over that fight's hits in their order. 0 without such a piece or such a fight.
+	/// A1221: with <paramref name="nullifiedInLoad"/>, without what it nullifies (Blink, Excellence) - for taking a measured
+	/// load back to no gear, as the load holds the nullified hits already ("Aufgehobene Treffer").
 	/// </summary>
-	private static float EventCover(List<CrucibleGear> gear)
+	private static float EventCover(List<CrucibleGear> gear, bool nullifiedInLoad = false)
 	{
 		var hits = CrucibleBoard.HeaviestHits;
 		var set = 0;
@@ -177,6 +185,8 @@ public partial class BeastmasterRotation
 		{
 			return 0f;
 		}
+
+		set = HashCode.Combine(set, nullifiedInLoad, CrucibleBoard.ReflectRate);
 
 		// A1022: the rates stage 2 weighs with change with each fight timed.
 		var key = ((object)hits, hits.Count + (CrucibleBoard.FightsTimed << 16), set);
@@ -220,7 +230,7 @@ public partial class BeastmasterRotation
 					case ProcEffect.TakenCut:
 						takenCut += proc.Share * ProcStacks(proc);
 						break;
-					case ProcEffect.NullAll:
+					case ProcEffect.NullAll when !nullifiedInLoad:
 						nullAll = 1d - ((1d - nullAll) * (1d - ProcStacks(proc)));
 						break;
 					case ProcEffect.Regen when proc.Trigger is ProcTrigger.Crit or ProcTrigger.Combo:
@@ -250,6 +260,9 @@ public partial class BeastmasterRotation
 
 			if (hit.Kind == CrucibleBoard.HitKind.Magic)
 			{
+				// A1223: Reflect turns a magic hit away at its measured rate only; in a load that holds the turned hits
+				// already, not at all.
+				var reflectRate = nullifiedInLoad ? 0d : CrucibleBoard.ReflectRate;
 				var notReflected = 1d;
 				var stacks = 0d;
 				var cut = 0f;
@@ -258,7 +271,7 @@ public partial class BeastmasterRotation
 				{
 					if (proc.Effect == ProcEffect.NullMagic)
 					{
-						notReflected *= 1d - weight;
+						notReflected *= 1d - (weight * reflectRate);
 					}
 					else if (proc.Effect == ProcEffect.MagicCut)
 					{
@@ -274,7 +287,7 @@ public partial class BeastmasterRotation
 				left -= reflected + lowered;
 			}
 
-			if (hit.Kind == CrucibleBoard.HitKind.Physical)
+			if (hit.Kind == CrucibleBoard.HitKind.Physical && !nullifiedInLoad)
 			{
 				var blinks = 0d;
 				foreach (var (proc, _, weight) in active)
@@ -328,12 +341,15 @@ public partial class BeastmasterRotation
 					switch (proc.Effect)
 					{
 						case ProcEffect.Shield:
+							// A second Stoneskin takes the first one's place.
+							Renew(proc.Effect, hit.At, chance, 1d - chance);
 							active.Add((proc, hit.At, chance * proc.Share * maxHp));
 							break;
 						case ProcEffect.Regen:
 							saved += chance * proc.Share * maxHp * Math.Floor(proc.Duration / RegenTickSeconds);
 							break;
 						case ProcEffect.NullPhysical or ProcEffect.NullMagic or ProcEffect.MagicCut:
+							Renew(proc.Effect, hit.At, chance, 1d);
 							active.Add((proc, hit.At, chance));
 							break;
 					}
@@ -348,6 +364,18 @@ public partial class BeastmasterRotation
 		void Expire(double now)
 		{
 			_ = active.RemoveAll(entry => entry.Proc.Duration > 0f && now - entry.At > entry.Proc.Duration);
+		}
+
+		// A1247: a new stack renews the duration of those standing, as far as its chance goes; what of them stays is `kept`.
+		void Renew(ProcEffect effect, double now, double chance, double kept)
+		{
+			for (var i = 0; i < active.Count; i++)
+			{
+				if (active[i].Proc.Effect == effect)
+				{
+					active[i] = active[i] with { At = active[i].At + (chance * (now - active[i].At)), Weight = active[i].Weight * kept };
+				}
+			}
 		}
 
 		void Consume(ProcEffect effect, double amount)
@@ -367,7 +395,8 @@ public partial class BeastmasterRotation
 	/// <summary>
 	/// A1022, A1023: the stacks of a status granted on a critical hit, a kill, a combo or an evasion that stand on the mean,
 	/// by the measured rates - for a status that stands a while after one trigger (Excellence), the share of the time it
-	/// stands; 0 for the triggers of the hits (block, damage), which the hit sequence weighs.
+	/// stands; 0 for the triggers of the hits (block, damage), which the hit sequence weighs. A1222: for a status granted on
+	/// fleeing, the share of the fights it stands in (<see cref="FleeShare"/>).
 	/// </summary>
 	private static double ProcStacks(CrucibleProc proc)
 	{
@@ -381,11 +410,47 @@ public partial class BeastmasterRotation
 		return proc.Trigger switch
 		{
 			ProcTrigger.Kill => Math.Min(CrucibleBoard.EnemiesPerFight(CrucibleBoard.CurrentBoard) * proc.Chance, proc.MaxStacks),
-			ProcTrigger.Crit or ProcTrigger.Combo or ProcTrigger.Evade => proc.MaxStacks > 1
-				? Math.Min(perSecond * proc.Duration, proc.MaxStacks)
-				: Math.Min(1d, perSecond * proc.Duration),
+			ProcTrigger.Flee => FleeShare(proc),
+			ProcTrigger.Crit or ProcTrigger.Combo or ProcTrigger.Evade => MeanStacks(perSecond, proc.Duration,
+				Math.Max(1, proc.MaxStacks), CrucibleBoard.MeanFightSeconds),
 			_ => 0d,
 		};
+	}
+
+	// The points of a fight MeanStacks averages over: finer changes nothing a weighing shows.
+	private const int StackSamples = 16;
+
+	/// <summary>
+	/// A1247: the mean number of stacks over a fight of <paramref name="length"/> seconds, granted at a rate per second, none
+	/// standing at its start. Every stack renews the duration of all of them, as the logs show, so k stand at a time when k
+	/// were granted by then and each came before the one before it ran out - the smaller of the two chances, within 0.11
+	/// stacks of a simulation. The rate times the duration counted neither the start of the fight nor the renewal.
+	/// </summary>
+	internal static double MeanStacks(double perSecond, double duration, int maxStacks, double length)
+	{
+		if (perSecond <= 0d || duration <= 0d || length <= 0d)
+		{
+			return 0d;
+		}
+
+		var renewed = 1d - Math.Exp(-perSecond * duration);
+		var sum = 0d;
+		for (var sample = 0; sample < StackSamples; sample++)
+		{
+			var expected = perSecond * length * (sample + 0.5d) / StackSamples;
+			var exactly = Math.Exp(-expected);
+			var fewer = exactly;
+			var chain = 1d;
+			for (var stack = 1; stack <= maxStacks; stack++)
+			{
+				chain *= renewed;
+				sum += Math.Min(Math.Max(0d, 1d - fewer), chain);
+				exactly *= expected / stack;
+				fewer += exactly;
+			}
+		}
+
+		return sum / StackSamples;
 	}
 
 	/// <summary>
@@ -460,13 +525,83 @@ public partial class BeastmasterRotation
 		return (float)((1d + added) * dealt / Math.Max(1d - haste, double.Epsilon));
 	}
 
+	/// <summary>
+	/// A1222 (concept 21, "Guerrilla Tactics nach einer Flucht"): the share of the fights a status granted on fleeing stands
+	/// in, one stack. 1 while it stands on you - the status sheet makes it permanent. Otherwise the mean over the fights of a
+	/// stretch between two camps (n, measured; 0 before the first) that an escape came before them, at a chance q a fight -
+	/// the piece's chance on an enemy space times the share of the fights on enemy spaces, as elite and boss spaces offer
+	/// none: 1 - (1 - (1 - q)^n) / (n q). A lower bound: the status outlasts the stretch, and further stacks are not
+	/// counted, as their effect is unproven; it assumes you flee when the escape is offered.
+	/// </summary>
+	private static double FleeShare(CrucibleProc proc)
+	{
+		if (Player is { } player && PlayerHasStatusNamed(player, proc.Status))
+		{
+			return 1d;
+		}
+
+		var fights = (double)CrucibleBoard.FightsPerStretch;
+		var chance = (double)proc.Chance * CrucibleBoard.EnemySpaceShare;
+		return fights <= 0d || chance <= 0d ? 0d : 1d - ((1d - Math.Pow(1d - chance, fights)) / (fights * chance));
+	}
+
+	/// <summary>A1222: the factor on physical damage taken from the evasion the statuses of <paramref name="gear"/> add, by their share.</summary>
+	private static float ProcEvasion(List<CrucibleGear> gear)
+	{
+		var factor = 1d;
+		foreach (var piece in gear)
+		{
+			if (piece.Procs is not { } procs)
+			{
+				continue;
+			}
+
+			foreach (var proc in procs)
+			{
+				if (proc.Evasion > 0f)
+				{
+					factor *= 1d - (proc.Evasion * Math.Min(1d, ProcStacks(proc)));
+				}
+			}
+		}
+
+		return (float)factor;
+	}
+
+	/// <summary>A1222: whether a status the gear grants on fleeing stands on you - it changes what the pieces granting it weigh.</summary>
+	private static bool FleeStatusStands()
+	{
+		if (Player is not { } player)
+		{
+			return false;
+		}
+
+		foreach (var piece in CrucibleGearTable.Values)
+		{
+			if (piece.Procs is not { } procs)
+			{
+				continue;
+			}
+
+			foreach (var proc in procs)
+			{
+				if (proc.Trigger == ProcTrigger.Flee && PlayerHasStatusNamed(player, proc.Status))
+				{
+					return true;
+				}
+			}
+		}
+
+		return false;
+	}
+
 	/// <summary>A1026: the TP a second a set with <paramref name="accumulation"/> and <paramref name="recover"/> gains beyond none.</summary>
 	private static double TPExtraPerSecond(float accumulation, float recover)
 	{
 		return accumulation <= 0f && recover <= 0f ? 0d : TPPerSecondOf(accumulation, recover) - TPPerSecondOf(0f, 0f);
 
 		static double TPPerSecondOf(float accumulation, float recover)
-			=> CrucibleBoard.TPGainPerSecond(accumulation) + (CrucibleBoard.UsesPerSecond(CrucibleBoard.IntentionalCombos) * recover
+			=> CrucibleBoard.TPGainPerSecond(accumulation) + (CrucibleBoard.UsesPerSecond(BST_Reborn.ComboActions) * recover
 				* CrucibleBoard.TPRecoveryRate * CrucibleBoard.RecoveryAmount(accumulation));
 	}
 
@@ -529,38 +664,45 @@ public partial class BeastmasterRotation
 	/// A1016: what the event effects of <paramref name="piece"/> rest on - the measured rates and shares -, and those of its
 	/// triggers the scale does not weigh yet (crit, kill, combo, flight, evasion: stage 2), for the shop's line.
 	/// </summary>
-	private static string EffectBasis(CrucibleGear piece)
+	private static Phrase EffectBasis(CrucibleGear piece)
 	{
-		var parts = new List<string>();
+		var parts = new List<Phrase>();
 		if (piece.BlockStrength > 0f)
 		{
-			parts.Add($"block strength {piece.BlockStrength:+0%}: {CrucibleBoard.BlockShare:P0} of the hits on you blocked, a block cuts "
-				+ $"{CrucibleBoard.BlockCut:P0} x (1 + block strength)");
+			parts.Add(Loc.Say($"block strength {piece.BlockStrength:+0%}: {CrucibleBoard.BlockShare:P0} of the hits on you blocked, a block cuts "
+				+ $"{CrucibleBoard.BlockCut:P0} x (1 + block strength)"));
 		}
 
 		if (piece.AbsorbChance > 0f)
 		{
-			parts.Add($"absorbs {(Aspect)piece.AbsorbAspect} at {piece.AbsorbChance:P0}: {CrucibleBoard.AspectShare(piece.AbsorbAspect):P0} "
-				+ "of your damage taken was of it");
+			var aspect = ((Aspect)piece.AbsorbAspect).ToString();
+			var row = CrucibleBoard.ElementNamed(aspect);
+			var element = row == 0 ? Phrase.Raw(aspect) : ElementWords(row);
+			parts.Add(Loc.Say($"absorbs {element} at {piece.AbsorbChance:P0}: {CrucibleBoard.AspectShare(piece.AbsorbAspect):P0} "
+				+ $"of your damage taken was of it"));
 		}
 
 		if (piece.Procs is { } procs)
 		{
 			foreach (var proc in procs)
 			{
+				var status = StatusWords(proc.Status);
 				parts.Add(proc.Trigger switch
 				{
-					ProcTrigger.Block => $"{proc.Status} at {proc.Chance:P0} of your blocks",
-					ProcTrigger.Damage => $"{proc.Status} at {proc.Chance:P0} of the hits landing",
+					ProcTrigger.Block => Loc.Say($"{status} at {proc.Chance:P0} of your blocks"),
+					ProcTrigger.Damage => Loc.Say($"{status} at {proc.Chance:P0} of the hits you take"),
 					// A1022: the rates measured over the fights timed since RSR loaded.
-					ProcTrigger.Crit => $"{proc.Status} at {proc.Chance:P0} of your critical hits, {CrucibleBoard.CritsPerSecond:0.00} a second over "
-						+ $"{CrucibleBoard.FightsTimed} fight(s)",
-					ProcTrigger.Combo => $"{proc.Status} after each combo, {CrucibleBoard.UsesPerSecond(BST_Reborn.ComboActions):0.000} a second over "
-						+ $"{CrucibleBoard.FightsTimed} fight(s)",
-					ProcTrigger.Kill => $"{proc.Status} on each kill, {CrucibleBoard.EnemiesPerFight(CrucibleBoard.CurrentBoard):0.0} enemies a fight "
-						+ "on this board",
-					ProcTrigger.Flee => $"{proc.Status} after fleeing: not weighed - the text gives no duration",
-					_ => $"{proc.Status} on {proc.Trigger.ToString().ToLowerInvariant()}: pace, not weighed on this scale yet",
+					ProcTrigger.Crit => Loc.Say($"{status} at {proc.Chance:P0} of your critical hits, {CrucibleBoard.CritsPerSecond:0.00} a second over "
+						+ $"{CrucibleBoard.FightsTimed} fight(s)"),
+					ProcTrigger.Combo => Loc.Say($"{status} after each combo, {CrucibleBoard.UsesPerSecond(BST_Reborn.ComboActions):0.000} a second over "
+						+ $"{CrucibleBoard.FightsTimed} fight(s)"),
+					ProcTrigger.Kill => Loc.Say($"{status} on each kill, {CrucibleBoard.EnemiesPerFight(CrucibleBoard.CurrentBoard):0.0} enemies a fight "
+						+ $"on this board"),
+					// A1222: the share of the fights the status stands in, from the escape chance and the fights a stretch.
+					ProcTrigger.Flee => Loc.Say($"{status} after fleeing: stands in {FleeShare(proc):P0} of the fights - escape offered at "
+						+ $"{proc.Chance:P0} of the enemy spaces, {CrucibleBoard.EnemySpaceShare:P0} of your fights on them, "
+						+ $"{CrucibleBoard.FightsPerStretch:0.0} fights a stretch; one stack, as you flee when offered"),
+					_ => Loc.Say($"{status} on evade: pace, not weighed on this scale yet"),
 				});
 			}
 		}
@@ -568,30 +710,30 @@ public partial class BeastmasterRotation
 		// A1026 (stage 4): what TP, recast, critical hit power and movement rest on.
 		if (piece.TPAccumulation > 0f || piece.TPRecover > 0f)
 		{
-			parts.Add($"TP {piece.TPAccumulation:+0%;-0%;+0%} accumulation, {piece.TPRecover:P0} recovery: ~{TPExtraPerSecond(piece.TPAccumulation, piece.TPRecover):0.0} TP "
-				+ $"a second more at {PotencyPerTP():0.0} potency a TP ({CrucibleBoard.FightsTimed} fight(s) measured; recoveries {CrucibleBoard.TPRecoveryMeasured})");
+			parts.Add(Loc.Say($"TP {piece.TPAccumulation:+0%;-0%;+0%} accumulation, {piece.TPRecover:P0} recovery: ~{TPExtraPerSecond(piece.TPAccumulation, piece.TPRecover):0.0} TP "
+				+ $"a second more at {PotencyPerTP():0.0} potency a TP ({CrucibleBoard.FightsTimed} fight(s) measured; recoveries {CrucibleBoard.TPRecoveryMeasured})"));
 		}
 
 		if (piece.RapidRecast > 0f)
 		{
-			parts.Add($"rapid recast {piece.RapidRecast:+0%}: ~{RecastExtraPerSecond(piece.RapidRecast):0.0} potency a second from the abilities that wait "
-				+ "on their recast");
+			parts.Add(Loc.Say($"rapid recast {piece.RapidRecast:+0%}: ~{RecastExtraPerSecond(piece.RapidRecast):0.0} potency a second from the abilities that wait "
+				+ $"on their recast"));
 		}
 
 		if (piece.CritPower > 0f)
 		{
 			var perPoint = CrucibleBoard.CritPowerPerPoint;
 			parts.Add(float.IsNaN(perPoint)
-				? $"critical hit power +{piece.CritPower:0}: not weighed - {CrucibleBoard.CritsWithPower} of 10 critical hits with it measured"
-				: $"critical hit power +{piece.CritPower:0}: {perPoint:P2} more critical damage a point, {CrucibleBoard.PlayerCritRate:P0} of your hits critical");
+				? Loc.Say($"critical hit power +{piece.CritPower:0}: not weighed - {CrucibleBoard.CritsWithPower} of 10 critical hits with it measured")
+				: Loc.Say($"critical hit power +{piece.CritPower:0}: {perPoint:P2} more critical damage a point, {CrucibleBoard.PlayerCritRate:P0} of your hits critical"));
 		}
 
 		if (piece.Movement != 0f)
 		{
-			parts.Add($"movement {piece.Movement:+0%;-0%}: {1f - CrucibleBoard.PaceBasis.Auto:P0} of your damage taken came from named actions, "
-				+ $"they count 1/(1 + speed) - your load x{MovementFactor(piece.Movement):0.00}");
+			parts.Add(Loc.Say($"movement {piece.Movement:+0%;-0%}: {1f - CrucibleBoard.PaceBasis.Auto:P0} of your damage taken came from named actions, "
+				+ $"they count 1/(1 + speed) - your load x{MovementFactor(piece.Movement):0.00}"));
 		}
 
-		return string.Join("; ", parts);
+		return Phrase.Join("; ", parts);
 	}
 }

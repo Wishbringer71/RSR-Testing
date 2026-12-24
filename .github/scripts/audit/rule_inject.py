@@ -20,6 +20,8 @@ session_brief.py clears the record then.
   rule_inject.py --self-test  constructed calls against a constructed rule tree, and every rule of this repository
 """
 
+import contextlib
+import fcntl
 import json
 import re
 import subprocess
@@ -36,10 +38,35 @@ PATH_TOKEN = re.compile(r"[\w.\-/*]+")
 RULES_DIR = ".claude/rules/"
 
 
-def marker_path(session_id, scratch=None):
+def marker_path(session_id, scratch=None, agent_id=None):
+    """The record of one context: the session's main thread, or one subagent of it (hook input `agent_id`).
+
+    Subagents run in the same session with their own context; a rule one of them loaded is not in the main thread's
+    context, and calls of several of them at once overwrote one shared record (measured 15.12.2026: the main thread was
+    refused for rules it had loaded, while subagents ran)."""
     base = Path(scratch) if scratch else Path(tempfile.gettempdir())
     safe = re.sub(r"[^\w-]", "_", session_id or "none")
+    if agent_id:
+        safe += "__" + re.sub(r"[^\w-]", "_", agent_id)
     return base / f"rule_inject_{safe}.json"
+
+
+def read_record(marker):
+    try:
+        return set(json.loads(marker.read_text(encoding="utf-8")))
+    except (OSError, ValueError):
+        return set()
+
+
+@contextlib.contextmanager
+def locked(marker):
+    """Read and write a record under an exclusive lock: parallel calls of one context must not drop an entry."""
+    with open(str(marker) + ".lock", "a", encoding="utf-8") as handle:
+        fcntl.flock(handle, fcntl.LOCK_EX)
+        try:
+            yield
+        finally:
+            fcntl.flock(handle, fcntl.LOCK_UN)
 
 
 def rules(root):
@@ -109,20 +136,20 @@ def hook(data, root):
     tool = data.get("tool_name")
     if tool not in ("Bash", "Read", "Edit", "Write", "MultiEdit", "NotebookEdit"):
         return None
-    marker = marker_path(data.get("session_id"), data.get("scratchpad_dir"))
-    try:
-        done = set(json.loads(marker.read_text(encoding="utf-8")))
-    except (OSError, ValueError):
-        done = set()
+    marker = marker_path(data.get("session_id"), data.get("scratchpad_dir"), data.get("agent_id"))
     tool_input = data.get("tool_input", {})
     if tool == "Read":
         target = tool_input.get("file_path") or ""
         tokens = named_paths(target, root)
         loaded = {rel for rel, globs in rules(root) for t in tokens if any(g.match(t) for g in globs)}
         loaded |= {t for t in tokens if t.startswith(RULES_DIR) and t.endswith(".md")}
-        if loaded - done:
-            marker.write_text(json.dumps(sorted(done | loaded)), encoding="utf-8")
+        if loaded:
+            with locked(marker):
+                done = read_record(marker)
+                if loaded - done:
+                    marker.write_text(json.dumps(sorted(done | loaded)), encoding="utf-8")
         return None
+    done = read_record(marker)
     touched = tool_input.get("command", "") if tool == "Bash" else (
         tool_input.get("file_path") or tool_input.get("notebook_path") or "")
     return answer(touched, root, done)
@@ -146,13 +173,19 @@ def self_test():
         scratch = root / "scratch"
         scratch.mkdir()
 
-        def run(command, session="s1"):
-            return hook({"tool_name": "Bash", "session_id": session, "scratchpad_dir": str(scratch),
-                         "tool_input": {"command": command}}, root)
+        def run(command, session="s1", agent=None):
+            data = {"tool_name": "Bash", "session_id": session, "scratchpad_dir": str(scratch),
+                    "tool_input": {"command": command}}
+            if agent:
+                data["agent_id"] = agent
+            return hook(data, root)
 
-        def tool(name, path, session):
-            return hook({"tool_name": name, "session_id": session, "scratchpad_dir": str(scratch),
-                         "tool_input": {"file_path": f"{root}/{path}"}}, root)
+        def tool(name, path, session, agent=None):
+            data = {"tool_name": name, "session_id": session, "scratchpad_dir": str(scratch),
+                    "tool_input": {"file_path": f"{root}/{path}"}}
+            if agent:
+                data["agent_id"] = agent
+            return hook(data, root)
 
         first = run("head -3 SrcBasic/Actions/A.cs")
         checks = {
@@ -179,6 +212,17 @@ def self_test():
                 tool("Read", ".claude/rules/log.md", "s11") is None and run("cat LOG.md", session="s11") is None,
             "a rule whose occasion has no file names the rule file itself":
                 "`.claude/rules/gone.md` mit Read" in (run("ls gone/x", session="s12") or ""),
+            "a subagent's Read does not load the rule for the main thread":
+                tool("Read", "LOG.md", "s13", agent="a1") is None and run("cat LOG.md", session="s13") is not None,
+            "the main thread's Read does not load the rule for a subagent":
+                tool("Read", "LOG.md", "s14") is None and run("cat LOG.md", session="s14", agent="a2") is not None,
+            "a subagent keeps what it loaded while another subagent and the main thread load other rules":
+                tool("Read", "LOG.md", "s15", agent="a3") is None
+                and tool("Read", "SrcBasic/B.cs", "s15", agent="a4") is None
+                and tool("Read", "SrcBasic/B.cs", "s15") is None
+                and run("cat LOG.md", session="s15", agent="a3") is None
+                and run("cat LOG.md", session="s15", agent="a4") is not None
+                and run("cat SrcBasic/B.cs", session="s15") is None,
         }
         marker_path("s10", scratch).unlink()
         checks["an Edit after a cleared record (a compaction) is refused"] = tool("Edit", "LOG.md", "s10") is not None

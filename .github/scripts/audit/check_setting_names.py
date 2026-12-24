@@ -67,8 +67,10 @@ def matches(candidate, known):
     k = key(candidate)
     if k in known:
         return True
-    if '…' in k or '...' in k:
-        parts = [re.escape(p.strip()) for p in re.split(r'…|\.\.\.', k)]
+    # Split before the closing full stops go: three of them at the end are an ellipsis too.
+    pieces = re.split(r'…|\.\.\.', candidate)
+    if len(pieces) > 1:
+        parts = [re.escape(key(p)) for p in pieces]
         pattern = re.compile('^' + '.*'.join(parts))
         return any(pattern.match(label) for label in known)
     return False
@@ -116,6 +118,8 @@ def self_test():
         ('The option "Skip mitigation … area casts" is on.', 0),
         ('The option "Skip mitigation … small" is on.', 0),
         ('The option "Skip healing … small" is on.', 1),
+        ('The option "Skip mitigation for small..." is on.', 0),
+        ('The option "Skip mitigation for big..." is on.', 1),
         ('The trace line "Sleep resisted by an enemy" names it.\n\nThe setting is on.', 0),
         ('The setting "Target colour of the ring" was removed.', 0),
         ('The setting "Target colour of the ring" is on.', 1),

@@ -25,6 +25,13 @@ public static partial class Watcher
 				if (IsOnYourSide(effect.TargetID, player))
 				{
 					EnemyDanger.RecordHit(source.GameObjectId, FullAmount(damage));
+
+					// Concept 21, K9, "Messung" (A1218): per enemy, the most it took within a GCD from the player or his own objects.
+					if (StatusHelper.IsPlayerOrOwned(effect.TargetID, player.GameObjectId))
+					{
+						HitBurst.Record(effect.TargetID == player.GameObjectId, source.GameObjectId, FullAmount(damage),
+							AttackTypeKind.IsMagic(damage.AttackType));
+					}
 				}
 
 				// Concept 07, "Ohne Gefahr trägt der HoT" (A1041): every enemy hit on a member, for the floor and the end of it.
@@ -43,9 +50,23 @@ public static partial class Watcher
 				if (effect.TargetID == player.GameObjectId && DataCenter.IsInCrucible && set.Action is { } action)
 				{
 					// A1016: with whether he blocked or parried it and its aspect (the upper half of the second parameter, as K1 reads it).
-					CrucibleBoard.RecordTaken(action.AttackType.RowId, FullAmount(damage), action.GetActionCate() == ActionCate.Autoattack,
-						damage.type == ActionEffectType.BlockedDamage, damage.type == ActionEffectType.ParriedDamage,
-						CrucibleBoard.AspectOf(damage), action.RowId);
+					// A1221: damage of 0 under a status that nullifies it is a hit Blink or Excellence took away, not one that missed.
+					var amount = FullAmount(damage);
+					// A1242: the element this kind of enemy strikes with, for a familiar's protection against it.
+					CrucibleBoard.NoteElement((set.Source as IBattleChara)?.NameId ?? 0u, CrucibleBoard.AspectOf(damage));
+					// A1223: whether Reflect turned a magic hit away is measured here, before the hit counts.
+					CrucibleBoard.NoteReflect(player, action.AttackType.RowId, amount, action.RowId);
+					if (amount == 0 && CrucibleBoard.Nullified(player, action.AttackType.RowId))
+					{
+						CrucibleBoard.RecordNullified(action.AttackType.RowId, damage.type == ActionEffectType.BlockedDamage,
+							damage.type == ActionEffectType.ParriedDamage, CrucibleBoard.AspectOf(damage), action.RowId);
+					}
+					else
+					{
+						CrucibleBoard.RecordTaken(action.AttackType.RowId, amount, action.GetActionCate() == ActionCate.Autoattack,
+							damage.type == ActionEffectType.BlockedDamage, damage.type == ActionEffectType.ParriedDamage,
+							CrucibleBoard.AspectOf(damage), action.RowId);
+					}
 				}
 			}
 			// A1023: a physical hit the player evaded, for the statuses granted on an evasion (Ninja Suit) - a gaze looked away
@@ -197,10 +218,11 @@ public static partial class Watcher
 	// second: it never reaches the party. Read as untargetable combatants only, the parts and helpers of other
 	// kinds went unread everywhere below (trace of 18.10.2026, A327); without the helper kind, the helpers of trials
 	// and raids still did (A334).
-	// A818: whether an enemy's packet dealt damage to the player - the fight's proof that he is attacked, not only held.
+	// A818: whether an enemy's packet dealt damage to the player - the fight's proof that he is attacked, not only held. And
+	// the hit a marker on him announced, for the movement lock (A1338).
 	private static void NoteHitOnPlayer(ActionEffectSet set, IBattleChara player)
 	{
-		if (DataCenter.EnemyHitPlayerThisFight || !DataCenter.InCombat || !IsHostileSource(set))
+		if (!DataCenter.InCombat || !IsHostileSource(set))
 		{
 			return;
 		}
@@ -210,6 +232,11 @@ public static partial class Watcher
 			if (effect.TargetID == player.GameObjectId && TryGetDamageEntry(effect, out _))
 			{
 				DataCenter.EnemyHitPlayerThisFight = true;
+				if (set.Action?.GetActionCate() != ActionCate.Autoattack)
+				{
+					DataCenter.NoteOwnMarkerHit();
+				}
+
 				return;
 			}
 		}
@@ -265,7 +292,8 @@ public static partial class Watcher
 	}
 
 	// What a set did to stuns, target by target, for StunWatch: a stun put on, a stun the game reports as
-	// fully resisted, and damage - an action that stunned before and now only damages has met immunity.
+	// fully resisted, one it reports as without effect while a longer stun runs, and damage - an action that
+	// stunned before and now only damages has met immunity.
 	private static void ObserveStuns(ActionEffectSet set)
 	{
 		if (set.Action is not { } action || set.TargetEffects.Length == 0)
@@ -276,10 +304,15 @@ public static partial class Watcher
 		List<StunWatch.Observation>? found = null;
 		foreach (var effect in set.TargetEffects)
 		{
-			bool applied = false, resisted = false, damaged = false;
+			bool applied = false, resisted = false, outlasted = false, damaged = false;
 			effect.ForEach(e =>
 			{
-				if (e.type == ActionEffectType.ApplyStatusEffectTarget && IsStun(e.value))
+				if (e.value == (uint)StatusID.Nightmare && e.type is (ActionEffectType.ApplyStatusEffectTarget
+					or ActionEffectType.FullResistStatus or ActionEffectType.FullResistStatus2))
+				{
+					NightmareWatch.Observe(effect.TargetID, e.type == ActionEffectType.ApplyStatusEffectTarget);
+				}
+				else if (e.type == ActionEffectType.ApplyStatusEffectTarget && IsStun(e.value))
 				{
 					applied = true;
 				}
@@ -290,6 +323,10 @@ public static partial class Watcher
 				{
 					resisted = true;
 				}
+				else if (e.type == ActionEffectType.StatusNoEffect && IsStun(e.value))
+				{
+					outlasted = true;
+				}
 				else if (IsDamageEntry(e.type))
 				{
 					damaged = true;
@@ -298,7 +335,7 @@ public static partial class Watcher
 
 			if (applied || resisted || damaged)
 			{
-				(found ??= []).Add(new StunWatch.Observation(effect.TargetID, applied, resisted, damaged));
+				(found ??= []).Add(new StunWatch.Observation(effect.TargetID, applied, resisted, outlasted, damaged));
 			}
 		}
 

@@ -308,7 +308,7 @@ internal abstract class Searchable(PropertyInfo property) : ISearchable
 		}
 	}
 
-	private static float GutterSize => 22f * Scale;
+	internal static float GutterSize => 22f * Scale;
 
 
 	protected string? OverrideOwner => Setting is { } setting && ConfigStore.Instance is { } store ? store.OverrideOwner(setting) : null;
@@ -464,7 +464,7 @@ internal abstract class Searchable(PropertyInfo property) : ISearchable
 
 		if (Setting is { Scoped: true } setting)
 		{
-			ImGuiHelper.DrawHotKeysPopup(PopupKey, Command, ("Reset to Default Value.", ResetToDefault, []),
+			ImGuiHelper.DrawHotKeysPopup(PopupKey, Command, (Loc.Text("Reset to Default Value."), ResetToDefault, []),
 				(UiString.ConfigRow_ResetAllJobs.GetDescription(), () => ConfigStore.Instance?.Reset(setting, true), []));
 		}
 		else
@@ -516,7 +516,7 @@ internal abstract class Searchable(PropertyInfo property) : ISearchable
 	protected void RowInteractions(in M3RowInfo row)
 	{
 		RecordRow(row);
-		RowTooltip(row, "Right-click for the matching chat command.");
+		RowTooltip(row, Loc.Text("Right-click for the matching chat command."));
 		ImGuiHelper.ReactPopupAt(row.Hovered, PopupKey, false);
 	}
 

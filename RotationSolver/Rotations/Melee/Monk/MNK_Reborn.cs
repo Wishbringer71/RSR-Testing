@@ -136,8 +136,8 @@ public sealed partial class MNK_Reborn : MonkRotation
 		// Fire, and the window then lost its first Perfect Balance and, with the second, a charge (A412)
 		if (AutoPB_Boss
 			&& !HasRiddleOfFire
-			&& (!RiddleOfFirePvE.EnoughLevel || RiddleOfFireDueWithinPerfectBalance)
-			&& (HasBrotherhood || BrotherhoodPvE.Cooldown.WillHaveOneCharge(RiddleOfFirePvE.Cooldown.RecastTimeRemainOneCharge))
+			&& (!BlitzGetsRiddleOfFire || (RiddleOfFireDueWithinPerfectBalance
+				&& (HasBrotherhood || BrotherhoodPvE.Cooldown.WillHaveOneCharge(RiddleOfFirePvE.Cooldown.RecastTimeRemainOneCharge))))
 			&& IsLastGCD(true, DragonKickPvE, LeapingOpoPvE, BootshinePvE)) // PB must follow an Opo
 		{
 			if (PerfectBalancePvE.CanUse(out act, usedUp: true))
@@ -257,7 +257,7 @@ public sealed partial class MNK_Reborn : MonkRotation
 
 	protected override bool AttackAbility(IAction nextGCD, out IAction? act)
 	{
-		if (RiddleOfFirePvE.CanUse(out _))
+		if (IsBurst && RiddleOfFirePvE.CanUse(out _))
 		{
 			switch (ROFFirst)
 			{
@@ -316,7 +316,7 @@ public sealed partial class MNK_Reborn : MonkRotation
 		}
 
 		// rof needs to be used on cd or after x gcd in opener
-		if (!CombatElapsedLessGCD(3) && RiddleOfFirePvE.CanUse(out act))
+		if (IsBurst && !CombatElapsedLessGCD(3) && RiddleOfFirePvE.CanUse(out act))
 		{
 			return true; // Riddle Of Fire
 		}
@@ -344,7 +344,7 @@ public sealed partial class MNK_Reborn : MonkRotation
 	// 'More opos in the fight is better than... in lunar PBs'
 	private bool OpoOpoForm(out IAction? act)
 	{
-		if (ArmOfTheDestroyerPvE.CanUse(out act, skipComboCheck: true))
+		if (ArmOfTheDestroyerPvE.CanUse(out act, skipComboCheck: true) && !OpoOpoSinglesBeatArea)
 		{
 			return true; // Arm Of The Destoryer - aoe
 		}
@@ -367,12 +367,12 @@ public sealed partial class MNK_Reborn : MonkRotation
 			return true; //Bootshine - low level
 		}
 
-		return false;
+		return ArmOfTheDestroyerPvE.CanUse(out act, skipComboCheck: true);
 	}
 
 	private bool RaptorForm(out IAction? act)
 	{
-		if (FourpointFuryPvE.CanUse(out act, skipComboCheck: true))
+		if (FourpointFuryPvE.CanUse(out act, skipComboCheck: true) && !RaptorSinglesBeatArea)
 		{
 			return true; //Fourpoint Fury - aoe
 		}
@@ -395,12 +395,12 @@ public sealed partial class MNK_Reborn : MonkRotation
 			return true; //True Strike - low level
 		}
 
-		return false;
+		return FourpointFuryPvE.CanUse(out act, skipComboCheck: true);
 	}
 
 	private bool CoerlForm(out IAction? act)
 	{
-		if (RockbreakerPvE.CanUse(out act, skipComboCheck: true))
+		if (RockbreakerPvE.CanUse(out act, skipComboCheck: true) && !CoeurlSinglesBeatArea)
 		{
 			return true; // Rockbreaker - aoe
 		}
@@ -423,7 +423,7 @@ public sealed partial class MNK_Reborn : MonkRotation
 			return true; // Snap Punch - low level
 		}
 
-		return false;
+		return RockbreakerPvE.CanUse(out act, skipComboCheck: true);
 	}
 
 	protected override bool GeneralGCD(out IAction? act)
@@ -474,7 +474,7 @@ public sealed partial class MNK_Reborn : MonkRotation
 
 				break;
 
-				case MasterfulBlitzUse.RiddleOfFireUse:
+				case MasterfulBlitzUse.RiddleOfFireUse when BlitzGetsRiddleOfFire:
 				if (HasRiddleOfFire || RiddleOfFirePvE.Cooldown.JustUsedAfter(42))
 				{
 					// Both Nadi and 3 beasts
@@ -599,6 +599,10 @@ public sealed partial class MNK_Reborn : MonkRotation
 				return true;
 			}
 			if (!ForbiddenMeditationPvE.Info.EnoughLevelAndQuest() && SteeledMeditationPvE.CanUse(out act))
+			{
+				return true;
+			}
+			if (FormForTheReturn(out act))
 			{
 				return true;
 			}

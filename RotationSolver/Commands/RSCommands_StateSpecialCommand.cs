@@ -7,7 +7,7 @@ namespace RotationSolver.Commands
 {
 	public static partial class RSCommands
 	{
-		public static string _stateString = "Off", _specialString = string.Empty;
+		public static string _stateString = string.Empty, _specialString = string.Empty;
 
 		internal static string EntryString
 		{
@@ -15,11 +15,11 @@ namespace RotationSolver.Commands
 			{
 				if (DataCenter.SpecialType == SpecialCommandType.EndSpecial)
 				{
-					return _stateString;
+					return State();
 				}
 
 				var timeLeft = DataCenter.SpecialTimeLeft;
-				return timeLeft < 0 ? _stateString : $"{_stateString} - {_specialString}: {timeLeft:F2}s";
+				return timeLeft < 0 ? State() : $"{State()} - {_specialString}: {timeLeft:F2}s";
 			}
 		}
 
@@ -371,7 +371,7 @@ namespace RotationSolver.Commands
 
 			if (DataCenter.PvPAutomationBlocked && stateType != StateCommandType.Off)
 			{
-				Svc.Chat.PrintError("Rotation Solver Reborn: Autorotation is blocked in PvP while 'Auto PVP Series Grind' is enabled. It is an AI generated plugin and an AI slop RSR clone.");
+				Svc.Chat.PrintError(Loc.Text("Rotation Solver Reborn: Autorotation is blocked in PvP while 'Auto PVP Series Grind' is enabled. It is an AI generated plugin and an AI slop RSR clone."));
 				stateType = StateCommandType.Off;
 			}
 
@@ -404,9 +404,9 @@ namespace RotationSolver.Commands
 			{
 				Svc.Chat.Print(stateType switch
 				{
-					StateCommandType.Auto => $"Auto Targeting : {DataCenter.TargetingType}",
-					StateCommandType.TargetOnly => $"Auto Targeting Only : {DataCenter.TargetingType}",
-					_ => $"Targeting : {stateType}",
+					StateCommandType.Auto => Loc.Text("Auto Targeting : {0}", DataCenter.TargetingType.GetDescription()),
+					StateCommandType.TargetOnly => Loc.Text("Auto Targeting Only : {0}", DataCenter.TargetingType.GetDescription()),
+					_ => Loc.Text("Targeting : {0}", stateType.ToStateString()),
 				});
 			}
 

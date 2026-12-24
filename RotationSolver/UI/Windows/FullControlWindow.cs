@@ -25,48 +25,50 @@ internal class FullControlWindow : FullCtrlWindow, IM3BackgroundBlur
 
 	private readonly record struct SpecialGroup(string Title, SpecialTile[] Tiles);
 
-	private static readonly SpecialGroup[] SpecialGroups =
-	[
-		new("Healing and mitigation",
+	private static SpecialGroup[] SpecialGroups => _specialGroupsPerLanguage.Value;
+
+	private static readonly PerLanguage<SpecialGroup[]> _specialGroupsPerLanguage = new(static () => [
+		new(Loc.Text("Healing and mitigation"),
 		[
-			new(SpecialCommandType.HealArea, "Heal AoE", FontAwesomeIcon.HandHoldingMedical, s => s.Success,
+			new(SpecialCommandType.HealArea, Loc.Text("Heal AoE"), FontAwesomeIcon.HandHoldingMedical, s => s.Success,
 				r => r.ActionHealAreaGCD, r => r.ActionHealAreaAbility),
-			new(SpecialCommandType.HealSingle, "Heal ST", FontAwesomeIcon.Heart, s => s.Success,
+			new(SpecialCommandType.HealSingle, Loc.Text("Heal ST"), FontAwesomeIcon.Heart, s => s.Success,
 				r => r.ActionHealSingleGCD, r => r.ActionHealSingleAbility),
-			new(SpecialCommandType.DefenseArea, "Def AoE", FontAwesomeIcon.ShieldAlt, s => s.Info,
+			new(SpecialCommandType.DefenseArea, Loc.Text("Def AoE"), FontAwesomeIcon.ShieldAlt, s => s.Info,
 				r => r.ActionDefenseAreaGCD, r => r.ActionDefenseAreaAbility),
-			new(SpecialCommandType.DefenseSingle, "Def ST", FontAwesomeIcon.UserShield, s => s.Info,
+			new(SpecialCommandType.DefenseSingle, Loc.Text("Def ST"), FontAwesomeIcon.UserShield, s => s.Info,
 				r => r.ActionDefenseSingleGCD, r => r.ActionDefenseSingleAbility),
 		]),
-		new("Movement",
+		new(Loc.Text("Movement"),
 		[
-			new(SpecialCommandType.MoveForward, "Forward", FontAwesomeIcon.AngleDoubleUp, s => s.Warning,
+			new(SpecialCommandType.MoveForward, Loc.Text("Forward"), FontAwesomeIcon.AngleDoubleUp, s => s.Warning,
 				r => r.ActionMoveForwardGCD, r => r.ActionMoveForwardAbility),
-			new(SpecialCommandType.MoveBack, "Back", FontAwesomeIcon.AngleDoubleDown, s => s.Warning,
+			new(SpecialCommandType.MoveBack, Loc.Text("Back"), FontAwesomeIcon.AngleDoubleDown, s => s.Warning,
 				Ability: r => r.ActionMoveBackAbility),
-			new(SpecialCommandType.AntiKnockback, "Anti-KB", FontAwesomeIcon.Anchor, s => s.Warning,
+			new(SpecialCommandType.AntiKnockback, Loc.Text("Anti-KB"), FontAwesomeIcon.Anchor, s => s.Warning,
 				Ability: r => r.ActionAntiKnockbackAbility),
-			new(SpecialCommandType.Speed, "Speed", FontAwesomeIcon.Running, s => s.Warning,
+			new(SpecialCommandType.Speed, Loc.Text("Speed"), FontAwesomeIcon.Running, s => s.Warning,
 				Ability: r => r.ActionSpeedAbility),
 		]),
-		new("Rotation",
+		new(Loc.Text("Rotation"),
 		[
-			new(SpecialCommandType.DispelStancePositional, "Dispel", FontAwesomeIcon.Magic, s => s.Tertiary,
+			new(SpecialCommandType.DispelStancePositional, Loc.Text("Dispel"), FontAwesomeIcon.Magic, s => s.Tertiary,
 				r => r.ActionDispelStancePositionalGCD, r => r.ActionDispelStancePositionalAbility),
-			new(SpecialCommandType.RaiseShirk, "Raise", FontAwesomeIcon.Ankh, s => s.Primary,
+			new(SpecialCommandType.RaiseShirk, Loc.Text("Raise"), FontAwesomeIcon.Ankh, s => s.Primary,
 				r => r.ActionRaiseShirkGCD, r => r.ActionRaiseShirkAbility),
-			new(SpecialCommandType.NoCasting, "No cast", FontAwesomeIcon.Ban, s => s.Error),
-			new(SpecialCommandType.Burst, "Burst", FontAwesomeIcon.FireAlt, s => s.Primary),
-			new(SpecialCommandType.EndSpecial, "End", FontAwesomeIcon.Stop, s => s.OnSurfaceVariant),
+			new(SpecialCommandType.NoCasting, Loc.Text("No cast"), FontAwesomeIcon.Ban, s => s.Error),
+			new(SpecialCommandType.Burst, Loc.Text("Burst"), FontAwesomeIcon.FireAlt, s => s.Primary),
+			new(SpecialCommandType.EndSpecial, Loc.Text("End"), FontAwesomeIcon.Stop, s => s.OnSurfaceVariant),
 		]),
-	];
+	]);
 
-	private static readonly M3Segment[] AoeSegments =
-	[
-		new("Full", Tooltip: "Use all available AoE actions."),
-		new("Cleave", Tooltip: "Use only AoE actions that need just one target, such as cleaves."),
-		new("Off", Tooltip: "Do not use any AoE actions."),
-	];
+	private static M3Segment[] AoeSegments => _aoeSegmentsPerLanguage.Value;
+
+	private static readonly PerLanguage<M3Segment[]> _aoeSegmentsPerLanguage = new(static () => [
+		new(Loc.Text("Full"), Tooltip: Loc.Text("Use all available AoE actions.")),
+		new(Loc.Text("Cleave"), Tooltip: Loc.Text("Use only AoE actions that need just one target, such as cleaves.")),
+		new(Loc.Text("Off"), Tooltip: Loc.Text("Do not use any AoE actions.")),
+	]);
 
 	private static readonly ConfigTypes.AoEType[] AoeTypes =
 	[
@@ -77,15 +79,16 @@ internal class FullControlWindow : FullCtrlWindow, IM3BackgroundBlur
 
 	private readonly record struct StateLink(string Id, string LinkedTooltip, string UnlinkedTooltip);
 
-	private static readonly StateLink[] Links =
-	[
+	private static StateLink[] Links => _linksPerLanguage.Value;
+
+	private static readonly PerLanguage<StateLink[]> _linksPerLanguage = new(static () => [
 		new("##rsr_link_auto",
-			"Auto and Full are linked: choosing Auto here also sets AoE to Full. Click to unlink.",
-			"Link Auto and Full, so choosing Auto here also sets AoE to Full."),
+			Loc.Text("Auto and Full are linked: choosing Auto here also sets AoE to Full. Click to unlink."),
+			Loc.Text("Link Auto and Full, so choosing Auto here also sets AoE to Full.")),
 		new("##rsr_link_manual",
-			"Manual and Cleave are linked: choosing Manual here also sets AoE to Cleave. Click to unlink.",
-			"Link Manual and Cleave, so choosing Manual here also sets AoE to Cleave."),
-	];
+			Loc.Text("Manual and Cleave are linked: choosing Manual here also sets AoE to Cleave. Click to unlink."),
+			Loc.Text("Link Manual and Cleave, so choosing Manual here also sets AoE to Cleave.")),
+	]);
 
 	private static readonly Vector2 DefaultSize = new(700f, 380f);
 	private const float NextGcdBaseSize = 40f;
@@ -93,9 +96,15 @@ internal class FullControlWindow : FullCtrlWindow, IM3BackgroundBlur
 	private const float SpecialGcdBaseSize = 40f;
 	private const float SpecialAbilityBaseSize = 30f;
 
-	private static readonly M3WindowAction HideSpecialsAction = new("##rsr_specials", FontAwesomeIcon.CompressAlt, "Hide the special buttons");
-	private static readonly M3WindowAction ShowSpecialsAction = new("##rsr_specials", FontAwesomeIcon.ExpandAlt, "Show the special buttons");
-	private static readonly M3WindowAction SettingsAction = new("##rsr_settings", FontAwesomeIcon.Cog, "Open the settings");
+	private static M3WindowAction HideSpecialsAction => _hideSpecialsActionPerLanguage.Value;
+
+	private static readonly PerLanguage<M3WindowAction> _hideSpecialsActionPerLanguage = new(static () => new("##rsr_specials", FontAwesomeIcon.CompressAlt, Loc.Text("Hide the special buttons")));
+	private static M3WindowAction ShowSpecialsAction => _showSpecialsActionPerLanguage.Value;
+
+	private static readonly PerLanguage<M3WindowAction> _showSpecialsActionPerLanguage = new(static () => new("##rsr_specials", FontAwesomeIcon.ExpandAlt, Loc.Text("Show the special buttons")));
+	private static M3WindowAction SettingsAction => _settingsActionPerLanguage.Value;
+
+	private static readonly PerLanguage<M3WindowAction> _settingsActionPerLanguage = new(static () => new("##rsr_settings", FontAwesomeIcon.Cog, Loc.Text("Open the settings")));
 
 	private static float PanePadding => 6f * M3.PaddingScale;
 	private static float PaneGap => M3.Space1;
@@ -248,6 +257,7 @@ internal class FullControlWindow : FullCtrlWindow, IM3BackgroundBlur
 
 	public override void Draw()
 	{
+		LockedWindow.KeepInSight(Service.Config.IsControlWindowLock && !_fold.IsActive);
 		_fold.BeginDraw();
 		ImGuiP.GetCurrentWindow().InheritNoInputs = IsClickthrough;
 		if (AllowBackgroundBlur && _backgroundBlur is { } blur && blur > 0f)
@@ -304,7 +314,7 @@ internal class FullControlWindow : FullCtrlWindow, IM3BackgroundBlur
 		var pressed = _fold.DrawBar("##rsr_control_actions", _actions.AsSpan(0, _shownActions), default, Brand,
 			ShowCloseButton, IsPinned, IsClickthrough, true,
 			out var unpinned, out var closed, out var menuClicked, out var unclickthrough,
-			M3.Scheme.SurfaceContainerHigh, "Hide the Control window. Turn it back on in the Windows settings.", IsClickthrough);
+			M3.Scheme.SurfaceContainerHigh, Loc.Text("Hide the Control window. Turn it back on in the Windows settings."), IsClickthrough);
 
 		if (unpinned)
 		{
@@ -445,8 +455,8 @@ internal class FullControlWindow : FullCtrlWindow, IM3BackgroundBlur
 		ReadOnlySpan<M3Segment> labelled =
 		[
 			new(AutoLabel(), FontAwesomeIcon.Play, StateCommandType.Auto.GetDescription()),
-			new(DataCenter.IsHenched ? "Henched" : "Manual", FontAwesomeIcon.HandPointer, StateCommandType.Manual.GetDescription()),
-			new("Off", FontAwesomeIcon.PowerOff, StateCommandType.Off.GetDescription(), M3.Scheme.Error),
+			new(DataCenter.IsHenched ? Loc.Text("Henched") : Loc.Text("Manual"), FontAwesomeIcon.HandPointer, StateCommandType.Manual.GetDescription()),
+			new(Loc.Text("Off"), FontAwesomeIcon.PowerOff, StateCommandType.Off.GetDescription(), M3.Scheme.Error),
 		];
 
 		ReadOnlySpan<M3Segment> compact =
@@ -550,11 +560,11 @@ internal class FullControlWindow : FullCtrlWindow, IM3BackgroundBlur
 
 		using (ImRaii.PushFont(M3.LabelSmall))
 		{
-			var caption = ImGui.CalcTextSize("AOE");
+			var caption = ImGui.CalcTextSize(Loc.Text("AOE"));
 			if (caption.X + M3.Space1 <= (columnWidth - size.X) * 0.5f)
 			{
 				drawList.AddText(new Vector2(origin.X, origin.Y + ((rowHeight - caption.Y) * 0.5f)),
-					M3.TextU32(s.OnSurfaceVariant, 0.9f), "AOE");
+					M3.TextU32(s.OnSurfaceVariant, 0.9f), Loc.Text("AOE"));
 			}
 		}
 
@@ -647,10 +657,10 @@ internal class FullControlWindow : FullCtrlWindow, IM3BackgroundBlur
 
 	private static string AutoLabel()
 	{
-		return DataCenter.IsAutoDuty ? "AutoDuty"
-			: DataCenter.IsTargetOnly ? "Target only"
+		return DataCenter.IsAutoDuty ? Loc.Text("AutoDuty")
+			: DataCenter.IsTargetOnly ? Loc.Text("Target only")
 			: DataCenter.IsPvPStateEnabled ? "PvP"
-			: "Auto";
+			: Loc.Text("Auto");
 	}
 
 	#endregion
@@ -666,7 +676,7 @@ internal class FullControlWindow : FullCtrlWindow, IM3BackgroundBlur
 
 	private static float StatusPaneMinimumWidth()
 	{
-		var chips = MathF.Max(M3Widgets.ChipWidth("Burst", FontAwesomeIcon.FireAlt), M3Widgets.ChipWidth("Burst", FontAwesomeIcon.Check));
+		var chips = MathF.Max(M3Widgets.ChipWidth(Loc.Text("Burst"), FontAwesomeIcon.FireAlt), M3Widgets.ChipWidth(Loc.Text("Burst"), FontAwesomeIcon.Check));
 		chips = MathF.Max(chips, M3Widgets.ChipWidth(DataCenter.TargetingType.GetDescription(), trailingIcon: FontAwesomeIcon.CaretDown));
 		foreach (var type in Service.Config.TargetingTypes)
 		{
@@ -680,17 +690,17 @@ internal class FullControlWindow : FullCtrlWindow, IM3BackgroundBlur
 	{
 		var config = Service.Config;
 
-		Overline("Next action");
+		Overline(Loc.Text("Next action"));
 
 		var gcd = ActionUpdater.NextGCDAction;
-		if (ActionIcon.Draw("##next_gcd", gcd, NextGcdSize, config.ShowCooldownsAlways))
+		if (ActionIcon.DrawOnControlWindow("##next_gcd", gcd, NextGcdSize))
 		{
 			UseOrQueue(gcd);
 		}
 
 		var ability = gcd != ActionUpdater.NextAction ? ActionUpdater.NextAction : null;
 		ImGui.SameLine(0f, M3.Space2);
-		if (ActionIcon.Draw("##next_ability", ability, NextAbilitySize, config.ShowCooldownsAlways))
+		if (ActionIcon.DrawOnControlWindow("##next_ability", ability, NextAbilitySize))
 		{
 			UseOrQueue(ability);
 		}
@@ -705,8 +715,8 @@ internal class FullControlWindow : FullCtrlWindow, IM3BackgroundBlur
 		var config = Service.Config;
 		bool burst = config.AutoBurst;
 
-		if (M3Widgets.Chip("##rsr_burst", "Burst", burst, burst ? FontAwesomeIcon.Check : FontAwesomeIcon.FireAlt,
-			"Allow the rotation to spend its burst cooldowns."))
+		if (M3Widgets.Chip("##rsr_burst", Loc.Text("Burst"), burst, burst ? FontAwesomeIcon.Check : FontAwesomeIcon.FireAlt,
+			Loc.Text("Allow the rotation to spend its burst cooldowns.")))
 		{
 			config.AutoBurst.Value = !burst;
 		}
@@ -722,7 +732,7 @@ internal class FullControlWindow : FullCtrlWindow, IM3BackgroundBlur
 		}
 
 		if (M3Widgets.Chip("##rsr_targeting", targeting, false, icon,
-			"How Auto mode picks its target. Click to choose from your targeting list.",
+			Loc.Text("How Auto mode picks its target. Click to choose from your targeting list."),
 			trailingIcon: FontAwesomeIcon.CaretDown))
 		{
 			ImGui.OpenPopup(TargetingMenuId);
@@ -755,8 +765,8 @@ internal class FullControlWindow : FullCtrlWindow, IM3BackgroundBlur
 
 	private static void DrawStatusLines(float width)
 	{
-		const string HostileLabel = "HOSTILE";
-		const string TriggerLabel = "STATE TRIGGER";
+		var HostileLabel = Loc.Text("HOSTILE");
+		var TriggerLabel = Loc.Text("STATE TRIGGER");
 
 		float labelWidth;
 		using (ImRaii.PushFont(M3.LabelSmall))
@@ -767,7 +777,7 @@ internal class FullControlWindow : FullCtrlWindow, IM3BackgroundBlur
 		var stacked = labelWidth + M3.Space2 + (64f * M3.Scale) > width;
 
 		var hostile = DataCenter.CurrentTargetToHostileType.GetDescription();
-		StatusLine(HostileLabel, DataCenter.ActiveIpcOverrides?.HostileType is not null ? $"{hostile} (IPC)" : hostile, labelWidth, width, stacked);
+		StatusLine(HostileLabel, DataCenter.ActiveIpcOverrides?.HostileType is not null ? Loc.Text("{0} (IPC)", hostile) : hostile, labelWidth, width, stacked);
 		StatusLine(TriggerLabel, DataCenter.AutoStatus.ToString(), labelWidth, width, stacked);
 	}
 
@@ -942,11 +952,11 @@ internal class FullControlWindow : FullCtrlWindow, IM3BackgroundBlur
 			var help = tile.Command.GetDescription();
 			if (gcd != null)
 			{
-				help += $"\nGCD: {gcd.Name}";
+				help += Loc.Text("\nGCD: {0}", gcd.Name);
 			}
 			if (ability != null)
 			{
-				help += $"\nAbility: {ability.Name}";
+				help += Loc.Text("\nAbility: {0}", ability.Name);
 			}
 
 			ImguiTooltips.ShowTooltip(help);

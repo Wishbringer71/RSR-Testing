@@ -22,7 +22,8 @@ public sealed partial class WHM_Reborn : WhiteMageRotation
 
 	[RotationConfig(CombatType.PvE, Name = "Also into an enemy attack that hits in a series", Parent = nameof(MultiHitRestrict),
 		Tooltip = "In a fight: the bell also goes at the first hit of an attack learned to hit the party several "
-			+ "times in a row, healing after each hit.")]
+			+ "times in a row, healing after each hit.\nWith \"Keep the party heal tools out of a light hit series\", "
+			+ "only if its remaining damage drops the party below the area ability threshold.")]
 	public bool LiturgyOnSeries { get; set; } = true;
 
 	[RotationConfig(CombatType.PvE, Name = "Press Liturgy of the Bell a second time when the party needs an area heal",
@@ -105,8 +106,8 @@ public sealed partial class WHM_Reborn : WhiteMageRotation
 	// a freshly raised member counts only hits after his protection, and it is not the first choice
 	// there - Tetragrammaton goes first where it covers what is missing.
 	//
-	// On by default: this implements a reported malfunction against the user's own requirement.
-	// Whoever wants the upstream behaviour back turns it off.
+	// On by default: a Benediction spent on a member the heals would have kept alive is missing for the next hit
+	// that would kill. Whoever wants the upstream behaviour back turns it off.
 	[RotationConfig(CombatType.PvE, Name = "Benediction only as the last resort",
 		Tooltip = "In a fight: Benediction only for a member the next hit would leave near death; Tetragrammaton first where it covers.\n"
 			+ "Adds up the measured hits a heal spell can no longer answer; an attacking enemy counts unmeasured; after a raise, only after the protection.\nOff: the health threshold alone decides.")]
@@ -165,15 +166,15 @@ public sealed partial class WHM_Reborn : WhiteMageRotation
 			+ "Holy goes into a well-slowed pack.")]
 	public int HoldHolyMinSlowedHostiles { get; set; } = 3;
 
-	// Holding the stun only pays while the incoming stream is still manageable - the user's bound on
-	// this rule. That bound is now measured rather than set: ObjectHelper.AnyPartyMemberFalling-
+	// Holding the stun only pays while the incoming stream is still manageable - the bound on
+	// this rule. That bound is measured rather than set: ObjectHelper.AnyPartyMemberFalling-
 	// WithinHealWindow asks whether anyone actually goes down inside the GCD the hold costs, which
 	// is what "manageable" means. A head count of enemies never was: a nine-enemy pull the healing
 	// keeps up with is where stretching the throttle pays most, and three enemies killing the tank
 	// is where it pays least.
 	//
-	// This sum stays as an optional ceiling on top, and defaults to 0 = off. Its old default was a
-	// figure I invented, sitting between two numbers the user had named; removing the setting
+	// This sum stays as an optional ceiling on top, and defaults to 0 = off: a set figure of enemy
+	// output measures the pack, not whether the party holds (A95). Removing the setting
 	// outright would discard a value already stored in user configuration.
 	[Range(0, 1200, ConfigUnitType.None, 100)]
 	[RotationConfig(CombatType.PvE, Name = "Extra cap on total enemy output", Parent = nameof(HoldHolyWhilePackSlowed),
@@ -244,7 +245,7 @@ public sealed partial class WHM_Reborn : WhiteMageRotation
 
 		// The tincture when Presence of Mind is about to go, whenever it is usable and at hand; where is "Tincture usage"
 		// alone (A500) - the rotation's own switch asked it a second time.
-		if (InCombat && !PresenceOfMindPvE.Cooldown.IsCoolingDown && UseBurstMedicine(out act))
+		if (InCombat && ((IsBurst && !PresenceOfMindPvE.Cooldown.IsCoolingDown) || HasPresenceOfMind) && UseBurstMedicine(out act))
 		{
 			return true;
 		}
@@ -265,10 +266,11 @@ public sealed partial class WHM_Reborn : WhiteMageRotation
 	{
 		// The bell into a series already hitting, or just before its first hit when a cast announces it: every further
 		// hit of it triggers the bell (A349, A365).
-		if (MultiHitRestrict && LiturgyOnSeries && LiturgyTriggersLeft is var triggers and > 0
-			&& LiturgyOfTheBellPvE.CanUse(out act, skipAoeCheck: true))
+		// Only into a series heavy enough to take the party under the area threshold (concept 08, "Die Menge der Serie").
+		if (MultiHitRestrict && LiturgyOnSeries && LiturgyTriggersLeft > 0
+			&& LiturgyOfTheBellPvE.CanUse(out act, skipAoeCheck: true) && HitSeries.CallsForPartyHeal(out var why))
 		{
-			DefenseTrace.Decision($"bell into a hit series, {triggers} trigger(s) to come", act);
+			DefenseTrace.Decision($"bell into a hit series, {why}", act);
 			return true;
 		}
 
@@ -402,7 +404,8 @@ public sealed partial class WHM_Reborn : WhiteMageRotation
 			return base.HealSingleAbility(nextGCD, out act);
 		}
 
-		if (AsylumSingle && !IsMoving && AsylumPvE.CanUse(out act))
+		if (AsylumSingle && IsMoving && CanUseWhileMoving(AsylumPvE, out act)
+			&& DamageAreaSettled(AsylumPvE.Target.Position, AsylumPvE.Info.EffectRange))
 		{
 			return true;
 		}
@@ -426,7 +429,7 @@ public sealed partial class WHM_Reborn : WhiteMageRotation
 		{
 			if (!IsInHighEndDuty || !UseOpenerHighEnd || (IsInHighEndDuty && UseOpenerHighEnd && !CombatElapsedLessGCD(3)))
 			{
-				if (PresenceOfMindPvE.CanUse(out act, skipTTKCheck: IsInHighEndDuty))
+				if (IsBurst && PresenceOfMindPvE.CanUse(out act, skipTTKCheck: IsInHighEndDuty))
 				{
 					return true;
 				}
@@ -594,7 +597,12 @@ public sealed partial class WHM_Reborn : WhiteMageRotation
 		var liliesNearlyFull = Lily == 2 && LilyAfterGCD((uint)LilyOvercapTime);
 		var liliesFullNoBlood = Lily == 3;
 
-		if (!IsInHighEndDuty || !UseOpenerHighEnd || (IsInHighEndDuty && UseOpenerHighEnd && (HasBuffs || HasPresenceOfMind || ((liliesNearlyFull || liliesFullNoBlood) && !CombatElapsedLessGCD(3)))))
+		if (NoBurstWindowLeft && AfflatusMiseryPvE.CanUse(out act, skipAoeCheck: true))
+		{
+			return true;
+		}
+
+		if (!IsInHighEndDuty || !UseOpenerHighEnd || (IsInHighEndDuty && UseOpenerHighEnd && (DamageWindowOpen || HasPresenceOfMind || ((liliesNearlyFull || liliesFullNoBlood) && !CombatElapsedLessGCD(3)))))
 		{
 			if (AfflatusMiseryPvE.CanUse(out act, skipAoeCheck: true))
 			{
@@ -635,6 +643,11 @@ public sealed partial class WHM_Reborn : WhiteMageRotation
 		if (HolyPvE.EnoughLevel && !ShouldStretchHolyStun() && !ShouldHoldHolyForBarrier()
 			&& !ShouldHoldHolyWhilePackSlowed())
 		{
+			if (DotGoesBeforeHoly(out act))
+			{
+				return true;
+			}
+
 			if (HolyIiiPvE.EnoughLevel && HolyIiiPvE.CanUse(out act))
 			{
 				return true;
@@ -720,15 +733,17 @@ public sealed partial class WHM_Reborn : WhiteMageRotation
 
 		if (AeroPvE.EnoughLevel)
 		{
-			if (DiaPvE.EnoughLevel && DiaPvE.CanUse(out act, skipStatusProvideCheck: DOTUpkeep))
+			// Put on again before it is due only while the filler heal would not heal (concept 03, "Ein DoT vor seiner Zeit").
+			var upkeep = DOTUpkeep && !FillerHealDue;
+			if (DiaPvE.EnoughLevel && DiaPvE.CanUse(out act, skipStatusProvideCheck: upkeep))
 			{
 				return true;
 			}
-			if (AeroIiPvE.EnoughLevel && !DiaPvE.EnoughLevel && AeroIiPvE.CanUse(out act, skipStatusProvideCheck: DOTUpkeep))
+			if (AeroIiPvE.EnoughLevel && !DiaPvE.EnoughLevel && AeroIiPvE.CanUse(out act, skipStatusProvideCheck: upkeep))
 			{
 				return true;
 			}
-			if (AeroPvE.EnoughLevel && !AeroIiPvE.EnoughLevel && AeroPvE.CanUse(out act, skipStatusProvideCheck: DOTUpkeep))
+			if (AeroPvE.EnoughLevel && !AeroIiPvE.EnoughLevel && AeroPvE.CanUse(out act, skipStatusProvideCheck: upkeep))
 			{
 				return true;
 			}

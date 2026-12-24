@@ -108,7 +108,7 @@ public sealed partial class SMN_Reborn : SummonerRotation
 		ImGui.Text($"Another Summoner in party: {AnotherSummonerInParty}");
 		ImGui.Text(HostileTarget == null
 			? "Fallback block: no hostile target - Titan only"
-			: $"Fallback block: {HostileTarget.DistanceToPlayer():F1} y to the target - Ifrit only at 0 y, else Titan");
+			: $"Fallback block: {HostileTarget.DistanceToPlayer():F1} y to the target - Ifrit at 0 y or with a primal still to come, else Titan");
 		var pair = SummonSolarBahamutPvE.EnoughLevel ? " (Bahamut and Phoenix booked as one)" : string.Empty;
 		ImGui.Text($"Searing Light phases taken by others: Solar {PhaseBookText(SearingPhase.Solar)}"
 			+ $" / Bahamut {PhaseBookText(SearingPhase.Bahamut)} / Phoenix {PhaseBookText(SearingPhase.Phoenix)}{pair}"
@@ -302,7 +302,7 @@ public sealed partial class SMN_Reborn : SummonerRotation
 	}
 
 	/// <summary>
-	/// Whether Lux Solaris should go out now - concept 08, "Wann Lux Solaris zündet", asked in
+	/// Whether Lux Solaris should go out now - concept 01, "Wann Lux Solaris zündet", asked in
 	/// its order: prohibitions, the radius, the heal landing in full, a member in
 	/// danger, and the expiry of Refulgent Lux.
 	/// </summary>
@@ -327,7 +327,7 @@ public sealed partial class SMN_Reborn : SummonerRotation
 		foreach (var member in PartyMembers)
 		{
 			if (member != null && !member.IsDead && member.DistanceToPlayer() <= radius
-				&& !member.HasStatus(false, StatusHelper.HealingIneffectiveStatus))
+				&& !member.HealingDoesNothing())
 			{
 				inRadius.Add(member);
 			}
@@ -425,11 +425,10 @@ public sealed partial class SMN_Reborn : SummonerRotation
 		// 5. Refulgent Lux about to run out: any heal beats none. It gives way only to a damage
 		// ability whose enabling status ends before the next weave window - that one loses its value
 		// by waiting, a small heal does not lose much. In this window (after the demi phase) that is
-		// Mountain Buster under Titan's Favor, and only while there is an enemy to hit and the action
-		// is enabled and learnt - otherwise nothing would take the slot. Not CanUse: that would also
-		// write Mountain Buster's target into the target state. Searing Flash
-		// is left out: outside a demi this rotation casts it only on a dying boss, so giving way to it
-		// would hold Lux for an ability that does not come.
+		// Mountain Buster under Titan's Favor, and Searing Flash in its last window before Ruby's Glimmer
+		// ends (concept 01, "Searing Flash vor dem Ende von Ruby's Glimmer") - only while there is an
+		// enemy to hit and the action is enabled and learnt, otherwise nothing would take the slot. Not
+		// CanUse: that would also write the action's target into the target state.
 		if (StatusHelper.PlayerWillStatusEndGCD(3, 0, true, StatusID.RefulgentLux))
 		{
 			var nextWindow = DataCenter.DefaultGCDRemain + DataCenter.DefaultGCDTotal;
@@ -437,6 +436,13 @@ public sealed partial class SMN_Reborn : SummonerRotation
 				&& StatusEndsBefore(StatusID.TitansFavor, nextWindow))
 			{
 				why = "Refulgent Lux runs out - one slot for Mountain Buster first, its Titan's Favor ends sooner";
+				return false;
+			}
+
+			if (HasHostilesInRange && SearingFlashPvE.IsEnabled && SearingFlashPvE.EnoughLevel
+				&& StatusEndsBefore(StatusID.RubysGlimmer, nextWindow))
+			{
+				why = "Refulgent Lux runs out - one slot for Searing Flash first, its Ruby's Glimmer ends sooner";
 				return false;
 			}
 
@@ -513,11 +519,12 @@ public sealed partial class SMN_Reborn : SummonerRotation
 		// whose buff lands in the same window all but one charge is wasted, so once another Summoner's
 		// Searing Light has stood in our Solar window the firing window widens - to any big summon, not
 		// just Solar, because the minor windows carry 78% of a Solar window and are the natural place for
-		// a second caster. Until then the charge stays with Solar (BurstPhaseHeldByAnother).
+		// a second caster. Until then the charge stays with Solar (BurstPhaseHeldByAnother),
+		// unless a faster GCD brings Solar round before the buff (SolarOutrunsSearingLight).
 		//
 		// Outside a summon the charge goes out only when every burst phase is held by somebody who
 		// keeps coming back, and then into a primal block: one carries at best 632 potency per GCD
-		// against 947 to 1217 inside a demi, so leaving a burst phase costs more than firing early
+		// against 825 to 1083 inside a demi, so leaving a burst phase costs more than firing early
 		// gains. Which primal block is the question below. Skipping a chance costs nothing by comparison - the charge stays up,
 		// its recast only starts when it is spent, and the next burst phase is at most one minor
 		// window away.
@@ -529,33 +536,31 @@ public sealed partial class SMN_Reborn : SummonerRotation
 		// from the situation instead of from the buff timer.
 		//
 		// Which block to fall back into, and the answer is not fixed: it depends on where the player
-		// is standing. Ifrit is the strongest on paper - 632 potency per GCD against Titan's 464 -
+		// is standing. Ifrit is the strongest on paper - 632 potency per GCD against Titan's 560 -
 		// but that figure includes Crimson Cyclone, which is a gap closer into melee range. Run into
 		// a burst phase for it and the block is bought with a position risk: the dash leaves a safe spot.
-		// Without the gap closer the ranking inverts inside the buff: Titan three attacks for 1300
-		// potency, Ifrit one to two for 800 to 1420, and Titan's are instant while Ifrit's second
-		// slot waits on Ruby Rite's cast time (concept 12).
+		// Without it Ifrit has two Ruby Rites in 6 s, and the rest of the 20 s belongs to what follows: with
+		// another primal still to come this round the buff carries 4200 to 4480 potency against 3320 to 3420
+		// from Titan's block on; with Ifrit last only fillers follow until the demi, 3360 against 3420 to 3880
+		// (smn_phase_potency.py, question 5; concept 12).
 		//
-		// So Ifrit takes precedence only where its premise already holds - the player stands at the
-		// target anyway, so there is nothing to run into and the full block is free. Standing at the
+		// So Ifrit's block is open with another primal still to come, or where the full block is free - the
+		// player stands at the target anyway, so there is nothing to run into. Standing at the
 		// target means 0 yalms, hitbox to hitbox, the distance the game shows: a Summoner already
 		// standing at the boss moves nowhere, so the gap closer is damage and no risk there. Crimson
 		// Strike's reach (3 yalms) was used here before, and Crimson
 		// Cyclone pulls the player across exactly that distance. The movement safety check reads the
 		// same measure (ActionTargetInfo.StandsAtTarget), so both places answer "does the gap closer
 		// move him" alike. CrimsonCycloneDistance stays the player's limit for the gap closer itself.
-		// Otherwise Titan, the only block whose value depends on neither position nor an open cast.
-		//
-		// Waiting for Titan rather than firing into a distant Ifrit costs nothing: the charge stays
-		// up and its recast only starts when it is spent.
+		// Otherwise Titan: the charge stays up while it waits, and its recast only starts when it is spent.
 		//
 		// Outside a demi only onto an expired buff, not into the last seconds of a running one. The
 		// guard lets a charge refresh a buff that is about to end, which pays inside a burst phase and
 		// wastes the rest of somebody else's buff outside one - the reason concept 12 gives for V7's
 		// second condition. Measured with the plugin's own book: without it the fallback gives away
-		// 1.4 points of damage under a buff at three Summoners (searing_light_coverage.py, "guard").
+		// 1.3 points of damage under a buff at three Summoners (searing_light_coverage.py, "guard").
 		var standingAtTheTarget = HostileTarget != null && ActionTargetInfo.StandsAtTarget(HostileTarget);
-		var fallbackBlockIsWorthIt = TitanActive || (IfritActive && standingAtTheTarget);
+		var fallbackBlockIsWorthIt = TitanActive || (IfritActive && (standingAtTheTarget || AnyPrimalReady));
 
 		// The phase is entered with the buff already up, not a weave slot later. `burstInSolar` only
 		// turns true once the demi stands, so the earliest slot it can offer is the one AFTER the
@@ -603,10 +608,13 @@ public sealed partial class SMN_Reborn : SummonerRotation
 				|| (SummonSolarBahamutPvE.EnoughLevel
 					&& SummonSolarBahamutPvE.Cooldown.WillHaveOneCharge(WeaponRemain)));
 
+		// Solar, Bahamut and Phoenix share one recast (cooldown group 10): "a big summon ready" holds before each of them, and
+		// only the one that opens the burst leaves the decision to the burst rule (concept 12, "Läuft Solar dem Buff davon").
+		var burstSummonReady = bigSummonReady && NextBigSummonIsBurst;
 		var mayFireSearingLight = burstInSolar
 			|| burstAboutToStart
-			|| SearingLightOnCooldownAlone(bigSummonReady)
-			|| SearingLightInAnyDemiAlone(bigSummonReady, inBigInvocation || demiAboutToStart)
+			|| SearingLightOnCooldownAlone(burstSummonReady)
+			|| SearingLightInAnyDemi(burstSummonReady, inBigInvocation || demiAboutToStart)
 			|| (AnotherSummonerInParty
 				&& ((inBigInvocation && BurstPhaseHeldByAnother)
 					|| (AllSearingPhasesHeld && fallbackBlockIsWorthIt && !HasAnySearingLight)));
@@ -767,7 +775,7 @@ public sealed partial class SMN_Reborn : SummonerRotation
 		// Asked every pass, outside the chain below, so the time the summon stands ready is never left over from an earlier
 		// window: the wait ends when the summon stood ready for a GCD and the window did not open (A952).
 		var burstSummonHeld = BurstSummonHeldElsewhere(burstSummon);
-		var aetherflowWaitsForBurst = !inBigInvocation && IsBurst && NextBigSummonIsBurst && SearingLightPvE.EnoughLevel
+		var aetherflowWaitsForBurst = !inBigInvocation && IsBurst && NextBigSummonIsBurst && Presses(SearingLightPvE)
 			&& burstSummon.Cooldown.WillHaveOneCharge(drainIn) && SearingLightPvE.Cooldown.WillHaveOneCharge(drainIn)
 			&& !burstSummonHeld;
 
@@ -833,10 +841,11 @@ public sealed partial class SMN_Reborn : SummonerRotation
 				return true;
 			}
 
-			// Outside a demi it waited for a dying boss only. With other Summoners the charge falls back
-			// into a Titan or Ifrit block, the next demi is further off than Ruby's Glimmer lasts, and the
-			// action was lost with the status (xivanalysis: one Searing Flash per Searing Light, concept 16).
-			if (IsLastChanceBeforeStatusEnds(SearingFlashPvE, StatusID.RubysGlimmer))
+			// Upstream's rule outside a demi asks for a dying boss only. A charge that falls into a Titan or Ifrit block has
+			// the next demi further off than Ruby's Glimmer lasts, and the action would be lost with the status
+			// (xivanalysis: one Searing Flash per Searing Light). It goes under the buff where no demi comes in time,
+			// otherwise in the last window of its status (concept 01, SMN, "Searing Flash vor dem Ende von Ruby's Glimmer").
+			if (SearingFlashBelongsToThisBuff || IsLastChanceBeforeStatusEnds(SearingFlashPvE, StatusID.RubysGlimmer))
 			{
 				return true;
 			}
@@ -962,9 +971,8 @@ public sealed partial class SMN_Reborn : SummonerRotation
 		// that is already spent is not coming back inside this window, and below level 66 there is no
 		// Searing Light at all. Waiting in either case would trade a 5% buff for the whole burst.
 		//
-		// This also settles a defect recorded in TODO.md: the same summon was asked twice, once with
-		// no condition and once with this one, so the conditional call could never be reached and the
-		// coupling it expressed never applied. One call, one condition.
+		// The summon is asked once, with this condition: a second, unconditional call before it would make
+		// the wait unreachable.
 		//
 		// Waiting is also the smaller risk here, and naming the branches of THIS job rather than the
 		// generic categories is what shows it. Ahead of the summon the Summoner's own heal branches
@@ -982,7 +990,7 @@ public sealed partial class SMN_Reborn : SummonerRotation
 		//
 		// The residual risk of waiting is therefore a defence flag standing while the charge is up.
 		// Guarding against it with a CanUse probe would be the "CanUse as a question, with targeting as
-		// a side effect" pattern recorded as a defect class in TODO.md, so it is not done.
+		// a side effect" pattern - the probe chooses a target and leaves it standing - so it is not done.
 		// Settled means: the summon has nothing left to wait for. Four ways to get there.
 		//
 		// The buff is up. Or it does not exist at this level. Or the player has switched it off -
@@ -1054,9 +1062,14 @@ public sealed partial class SMN_Reborn : SummonerRotation
 
 	private bool UsePrimalFollowUps(out IAction? act)
 	{
+		if (SlipstreamMissesSearingLight && (PreciousBrillianceTime(out act) || GemshineTime(out act)))
+		{
+			return true;
+		}
+
 		// Slipstream's windstorm stays where it is laid; until the enemies around its target have stayed there for a GCD
 		// it waits for the Emerald Rites left, and goes once they are spent - the hit outweighs the area (A350).
-		if (SlipstreamPvE.CanUse(out act, skipCastingCheck: !SwiftcastMovementUptime && AddSwiftcastOnGaruda && ((!SwiftcastPvE.Cooldown.IsCoolingDown && MovingPastGrace) || HasSwift))
+		if (SlipstreamPvE.CanUse(out act, skipCastingCheck: !SwiftcastMovementUptime && AddSwiftcastOnGaruda && ((WaitsFor(SwiftcastPvE) && MovingPastGrace) || HasSwift))
 			&& (!Service.Config.DamageAreasWhereEnemiesStay || !EmeraldAttunement
 				|| DamageAreaSettled(SlipstreamPvE, SlipstreamPvE.Target.Target)))
 		{

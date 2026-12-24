@@ -1,7 +1,7 @@
 namespace RotationSolver.Rotations.Duties;
 
 /// <summary>
-/// Concept 07, "Sternenfall vor einer laufenden Phantom-Verjüngung" (A885): Starfall, which costs up to nine tenths of
+/// Concept 03, "Sternenregen vor einer laufenden Phantom-Genesung" (A885): Starfall, which costs up to nine tenths of
 /// your HP, waits for the last GCD before a running Phantom Rejuvenation heals, while its card outlasts that heal.
 /// </summary>
 public sealed partial class PhantomDefault

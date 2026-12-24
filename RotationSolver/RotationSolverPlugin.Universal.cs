@@ -38,4 +38,15 @@ public sealed partial class RotationSolverPlugin : IAsyncDalamudPlugin
 	private static CrucibleTreasureWindow? _crucibleTreasureWindow;
 
 	private static CrucibleSpoilsWindow? _crucibleSpoilsWindow;
+
+	private static void FollowOccasions()
+	{
+		_crucibleTeamWindow?.FollowOccasion();
+		_crucibleShopWindow?.FollowOccasion();
+		_crucibleCampWindow?.FollowOccasion();
+		_crucibleRouteWindow?.FollowOccasion();
+		_carnivaleSetWindow?.FollowOccasion();
+		_crucibleTreasureWindow?.FollowOccasion();
+		_crucibleSpoilsWindow?.FollowOccasion();
+	}
 }

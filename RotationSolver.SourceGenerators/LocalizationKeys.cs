@@ -2,10 +2,11 @@
 
 namespace RotationSolver.SourceGenerators;
 
-public static class LocalizationKeys
+public static partial class LocalizationKeys
 {
 	public const string DescriptionAttribute = "System.ComponentModel.DescriptionAttribute";
 	public const string UIAttribute = "RotationSolver.Engine.Attributes.UIAttribute";
+	public const string RotationConfigAttribute = "RotationSolver.Engine.Attributes.RotationConfigAttribute";
 	public const string LocalizedNamesAttribute = "RotationSolver.Engine.Attributes.LocalizedNamesAttribute";
 	public const string NotLocalizedAttribute = "RotationSolver.Engine.Attributes.NotLocalizedAttribute";
 
@@ -59,6 +60,7 @@ public static class LocalizationKeys
 			return;
 
 			case IFieldSymbol or IPropertySymbol:
+			CollectRotationConfig(symbol, output);
 			var ui = FindAttribute(symbol, UIAttribute);
 			if (ui == null || symbol.ContainingType == null)
 			{
@@ -90,6 +92,7 @@ public static class LocalizationKeys
 	{
 		List<KeyValuePair<string, string>> output = [];
 		Visit(compilation.Assembly.GlobalNamespace, output);
+		CollectWindowTexts(compilation, output);
 		return output;
 	}
 

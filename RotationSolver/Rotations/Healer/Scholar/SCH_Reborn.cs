@@ -17,7 +17,8 @@ public sealed partial class SCH_Reborn : ScholarRotation
 
 	[RotationConfig(CombatType.PvE, Name = "Also into an enemy attack that hits in a series", Parent = nameof(MultiHitRestrict),
 		Tooltip = "In a fight: Seraphism also goes into an attack learned to hit the party several times in a "
-			+ "row, healing between its hits.")]
+			+ "row, healing between its hits.\nWith \"Keep the party heal tools out of a light hit series\", "
+			+ "only if its remaining damage drops the party below the area ability threshold.")]
 	public bool SeraphismOnSeries { get; set; } = true;
 
 	[Range(0, 1, ConfigUnitType.Percent)]
@@ -119,6 +120,10 @@ public sealed partial class SCH_Reborn : ScholarRotation
 		[Description("Use when a party member has Catalyze or Galvanize status")]
 		CatalyzeOrGalvanize,
 	}
+
+	[RotationConfig(CombatType.PvE, Name = "Spread a critical Adloquium before a predicted raidwide",
+		Tooltip = "In a fight: when a BossMod module predicts a raidwide early enough, Deployment Tactics spreads a critical Adloquium: about twice the barrier of Concitation.\nOff: Concitation covers it; Recitation and Deployment Tactics stay with you.")]
+	public bool SpreadBeforeRaidwide { get; set; } = true;
 	#endregion
 
 	#region Tracking Properties
@@ -168,6 +173,11 @@ public sealed partial class SCH_Reborn : ScholarRotation
 	#region oGCD Logic
 	protected override bool EmergencyAbility(IAction nextGCD, out IAction? act)
 	{
+		if (SpreadShieldAbility(out act))
+		{
+			return true;
+		}
+
 		// Verified Excog and Indomitability are NOT recognized by "next GCD"
 		if (ShouldUseRecitation(nextGCD) && RecitationPvE.CanUse(out act))
 		{
@@ -266,7 +276,7 @@ public sealed partial class SCH_Reborn : ScholarRotation
 			return true;
 		}
 
-		if (WhisperingDawnPvE.Cooldown.IsCoolingDown && FeyBlessingPvE.Cooldown.IsCoolingDown)
+		if (!WaitsFor(WhisperingDawnPvE) && !WaitsFor(FeyBlessingPvE))
 		{
 			if (SummonSeraphPvE.CanUse(out act))
 			{
@@ -281,7 +291,7 @@ public sealed partial class SCH_Reborn : ScholarRotation
 		}
 
 		// Seraphism is really good but we want to save it if we can, and should alternate it with Summon Seraph defensively outside of the hardest content
-		if ((SummonSeraphPvE.Cooldown.IsCoolingDown || CurrentMp <= EmergencyHealingMPThreshold) && SeraphismPvE.CanUse(out act))
+		if ((!WaitsFor(SummonSeraphPvE) || CurrentMp <= EmergencyHealingMPThreshold) && SeraphismPvE.CanUse(out act))
 		{
 			return true;
 		}
@@ -399,7 +409,7 @@ public sealed partial class SCH_Reborn : ScholarRotation
 		// Deployment Tactics is modified in the base rotation to only use if they have galvanize so can trust that targets are at least valid?
 		// The number of times that we adlo to heal a DPS and then would like to use this is actually reasonably high in dungeons
 		// TODO: This is typically skipping because the target it's trying to cast the area defense on isn't the galvanized target
-		if (DeploymentTacticsPvE.EnoughLevel && InCombat && (!RecitationPvE.EnoughLevel || RecitationPvE.Cooldown.IsCoolingDown))
+		if (DeploymentTacticsPvE.EnoughLevel && InCombat && !WaitsFor(RecitationPvE))
 		{
 			if (DeploymentTacticsUsage == DeploymentTacticsUsageStrategy.CatalyzeOnly)
 			{
@@ -438,6 +448,12 @@ public sealed partial class SCH_Reborn : ScholarRotation
 			return true;
 		}
 
+		// Not above: Consolation's charges end with Seraph, and Deployment Tactics needs the shield that stands now.
+		if (AreaDefenseStretched("Scholar: party mitigation still in effect", SacredSoilPvE, ExpedientPvE, FeyIlluminationPvE))
+		{
+			return base.DefenseAreaAbility(nextGCD, out act);
+		}
+
 		// It's always good as a defensive ability
 		if (ShouldUseSacredSoil(out act))
 		{
@@ -453,13 +469,13 @@ public sealed partial class SCH_Reborn : ScholarRotation
 		// Seraphism is really good but we want to save it if we can, and should alternate it with Summon Seraph outside of the hardest content
 		if (!MultiHitRestrict || MultiHitAhead(SeraphismOnSeries, SeraphismBeforeDanger))
 		{
-			if ((SummonSeraphPvE.Cooldown.IsCoolingDown || CurrentMp <= EmergencyHealingMPThreshold) && SeraphismPvE.CanUse(out act))
+			if ((!WaitsFor(SummonSeraphPvE) || CurrentMp <= EmergencyHealingMPThreshold) && SeraphismPvE.CanUse(out act))
 			{
 				return true;
 			}
 		}
 
-		if (WhisperingDawnPvE.Cooldown.IsCoolingDown && FeyBlessingPvE.Cooldown.IsCoolingDown)
+		if (!WaitsFor(WhisperingDawnPvE) && !WaitsFor(FeyBlessingPvE))
 		{
 			if (SummonSeraphPvE.CanUse(out act))
 			{
@@ -517,7 +533,7 @@ public sealed partial class SCH_Reborn : ScholarRotation
 
 		if (BanefulImpactionPvE.CanUse(out act) &&
 			(closeTargetCount > 3 // Mobs are grouped up
-			|| Target.IsBossFromTTK() // Or it's a boss
+			|| ((AttackTarget?.IsBossFromTTK() ?? false) && BanefulImpactionDue) // Or it's a boss, under the raid buffs
 			|| Player != null && StatusHelper.PlayerWillStatusEndGCD(2, 0, true, StatusID.ImpactImminent))) // Or we'll lose the ability if we don't use it
 		{
 			return true;
@@ -532,16 +548,17 @@ public sealed partial class SCH_Reborn : ScholarRotation
 
 			// We could likely make better decisions for both this and energy drain if JobGauge.Aetherflow was available
 			if (!HasAetherflow && AetherflowPvE.Cooldown.IsCoolingDown && // No Aether and aetherflow is on cooldown
-				((SummonSeraphPvE.Cooldown.IsCoolingDown && SeraphTime <= 0 && WhisperingDawnPvE.Cooldown.IsCoolingDown && FeyBlessingPvE.Cooldown.IsCoolingDown) // And all our fairy abilities on are cooldown
-				|| (Target.IsBossFromTTK() && Target.IsDying()) // Or the boss is dying and we can snag some aether to carry forward
-				|| (ShouldDissipate && Target.HasStatus(true, StatusID.ChainStratagem))) // Or we've marked dissipation as part of our burst phase and we're in 2 minute cycle
+				((!WaitsFor(SummonSeraphPvE) && SeraphTime <= 0 && !WaitsFor(WhisperingDawnPvE) && !WaitsFor(FeyBlessingPvE)) // And all our fairy abilities on are cooldown
+				|| (AttackTarget is { } boss && boss.IsBossFromTTK() && boss.IsDying()) // Or the boss is dying and we can snag some aether to carry forward
+				|| (ShouldDissipate && (AttackTarget?.HasStatus(true, StatusID.ChainStratagem) ?? false))) // Or we've marked dissipation as part of our burst phase and we're in 2 minute cycle
 				&& DissipationPvE.CanUse(out act))
 			{
 				return true;
 			}
 		}
 
-		if ((ShouldDissipate && DissipationPvE.EnoughLevel && DissipationPvE.Cooldown.WillHaveOneChargeGCD(2) && DissipationPvE.IsEnabled) || AetherflowPvE.Cooldown.WillHaveOneChargeGCD(2))
+		// One GCD ahead per stack left, a weave for each: Aetherflow and Dissipation need the gauge empty (A1298).
+		if ((ShouldDissipate && DissipationPvE.EnoughLevel && DissipationPvE.Cooldown.WillHaveOneChargeGCD(SCHAetherFlowStacks) && DissipationPvE.IsEnabled) || AetherflowPvE.Cooldown.WillHaveOneChargeGCD(SCHAetherFlowStacks))
 		{
 			if (EnergyDrainPvE.CanUse(out act, usedUp: true))
 			{
@@ -554,7 +571,7 @@ public sealed partial class SCH_Reborn : ScholarRotation
 			return true;
 		}
 
-		if (HasBuffs && UseBurstMedicine(out act))
+		if ((GroupBurstWindow || AttackTarget?.HasStatus(true, StatusID.ChainStratagem) == true) && UseBurstMedicine(out act))
 		{
 			return true;
 		}
@@ -631,6 +648,16 @@ public sealed partial class SCH_Reborn : ScholarRotation
 			return base.DefenseAreaGCD(out act);
 		}
 
+		if (SpreadShieldGCD(out act))
+		{
+			return true;
+		}
+
+		if (ShieldSpreadPending)
+		{
+			return base.DefenseAreaGCD(out act);
+		}
+
 		// Only have all 3 checks in case players have added their own custom configurations.
 		if (AccessionPvE.CanUse(out act, skipCastingCheck: true))
 		{
@@ -682,9 +709,14 @@ public sealed partial class SCH_Reborn : ScholarRotation
 
 		// Recitation about to run out, Excogitation on cooldown (EmergencyAbility): a critical Adloquium on the tank,
 		// whose barrier the next hits on him use up (A314).
-		if (HasRecitation && ExcogitationPvE.Cooldown.IsCoolingDown
+		if (HasRecitation && !WaitsFor(ExcogitationPvE)
 			&& IsLastChanceBeforeStatusEnds(AdloquiumPvE, StatusID.Recitation)
 			&& AdloquiumPvE.CanUse(out act, targetOverride: TargetType.Tank))
+		{
+			return true;
+		}
+
+		if (SpreadShieldGCD(out act))
 		{
 			return true;
 		}
@@ -841,6 +873,11 @@ public sealed partial class SCH_Reborn : ScholarRotation
 			}
 		}
 
+		if (EarlyBio(expectedHPToLive12Seconds, out act))
+		{
+			return true;
+		}
+
 		// Starting at 38, we always default to Ruin II when moving and no bio targets
 		if (MovingTime > RuinTime && RuinIiPvE.CanUse(out act))
 		{
@@ -863,7 +900,7 @@ public sealed partial class SCH_Reborn : ScholarRotation
 		}
 
 		// Big Excog the tank if they look dangerous
-		if (!ExcogitationPvE.Cooldown.IsCoolingDown)
+		if (WaitsFor(ExcogitationPvE))
 		{
 			var tankNeedsExcog = false;
 			var tanks = PartyMembers.GetJobCategory(JobRole.Tank);
@@ -901,7 +938,7 @@ public sealed partial class SCH_Reborn : ScholarRotation
 		}
 
 		// Check average hp as a quick check on whether we're in a raid wide healing situation
-		if (!IndomitabilityPvE.Cooldown.IsCoolingDown && PartyMembersForecastAverHP(true) <= ReciteIndomitability)
+		if (WaitsFor(IndomitabilityPvE) && PartyMembersForecastAverHP(true) <= ReciteIndomitability)
 		{
 			return true;
 		}
@@ -913,15 +950,13 @@ public sealed partial class SCH_Reborn : ScholarRotation
 
 	private bool ShouldUseSacredSoil(out IAction? act)
 	{
-		var passedSacredMoveCheck = false;
-
 		// Check if we are allowed to use sacred soil while moving or have stopped moving for long enough
-		if (SacredSoilTimeStill == 0 || StopMovingTime >= SacredSoilTimeStill || (SacredSoilBossExemption && Target.IsBossFromTTK()))
+		if (SacredSoilBossExemption && (AttackTarget?.IsBossFromTTK() ?? false))
 		{
-			passedSacredMoveCheck = true;
+			return CanUseWhileMoving(SacredSoilPvE, out act);
 		}
 
-		if (passedSacredMoveCheck && SacredSoilPvE.CanUse(out act))
+		if ((SacredSoilTimeStill == 0 || StopMovingTime >= SacredSoilTimeStill) && SacredSoilPvE.CanUse(out act))
 		{
 			return true;
 		}

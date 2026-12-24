@@ -3,12 +3,11 @@ using RebornMaterial;
 
 namespace RotationSolver.UI;
 
-internal class CollapsingHeaderGroup(Dictionary<Func<string>, Action> headers)
+internal partial class CollapsingHeaderGroup(Dictionary<Func<string>, Action> headers)
 {
 	private static int _nextGroupId;
 
 	private readonly Dictionary<Func<string>, Action> _headers = headers ?? throw new ArgumentNullException(nameof(headers));
-	private readonly Dictionary<string, FontAwesomeIcon> _icons = [];
 	private readonly int _groupId = Interlocked.Increment(ref _nextGroupId);
 	private int _openedIndex = -1;
 
@@ -26,12 +25,9 @@ internal class CollapsingHeaderGroup(Dictionary<Func<string>, Action> headers)
 		_icons.Clear();
 	}
 
-	public void SetHeaderIcon(string title, FontAwesomeIcon icon)
+	public void SetHeaderIcon(Func<string> title, FontAwesomeIcon icon)
 	{
-		if (!string.IsNullOrEmpty(title))
-		{
-			_icons[title] = icon;
-		}
+		_icons.Add((title, icon));
 	}
 
 	public void OpenHeaderByTitle(string? title, bool ignoreCase = true)
@@ -81,9 +77,8 @@ internal class CollapsingHeaderGroup(Dictionary<Func<string>, Action> headers)
 			{
 				var expanded = index == _openedIndex;
 				var wasExpanded = expanded;
-				_ = _icons.TryGetValue(name, out var icon);
 
-				using (var card = M3ExpandableCard.Begin($"section_{_groupId}_{index}", name, ref expanded, icon, M3.AccentFor(index)))
+				using (var card = M3ExpandableCard.Begin($"section_{_groupId}_{index}", name, ref expanded, IconOf(name), M3.AccentFor(index)))
 				{
 					if (card.Expanded)
 					{

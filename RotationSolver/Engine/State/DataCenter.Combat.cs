@@ -76,7 +76,7 @@ internal static partial class DataCenter
 		if (!InEffectTime || !HealHP.TryGetValue(id, out var healedHp))
 		{
 			_lastHp[id] = member.CurrentHp;
-			return (float)member.CurrentHp / member.MaxHp;
+			return member.RatioAfterReportedDamage(member.CurrentHp);
 		}
 
 		var currentHp = member.CurrentHp;
@@ -88,12 +88,12 @@ internal static partial class DataCenter
 			{
 				_ = HealHP.Remove(id);
 				_lastHp[id] = currentHp;
-				return (float)currentHp / member.MaxHp;
+				return member.RatioAfterReportedDamage(currentHp);
 			}
 
 			_lastHp[id] = lastHp;
 
-			return Math.Min(1, (healedHp + currentHp) / (float)member.MaxHp);
+			return member.RatioAfterReportedDamage(healedHp + currentHp);
 		}
 
 		return (float)currentHp / member.MaxHp;
@@ -446,6 +446,10 @@ internal static partial class DataCenter
 		DotTickTracker.Clear();
 		DotOnParty.Clear();
 		HealFromOthers.Clear();
+		HitSeries.CutShort();
+		OwnHitWatch.EndFight();
+		Watcher.ClearLandings();
+		NoteOwnMarkerHit();
 		ActionPenaltyWatch.Clear();
 		_partyHpStatsCacheTick = long.MinValue;
 		_refinedHpCache.Clear();
@@ -463,6 +467,7 @@ internal static partial class DataCenter
 		lock (_damagesLock)
 		{
 			_damages.Clear();
+			_streamHits.Clear();
 		}
 
 		DefenseHolds.Clear();
@@ -473,12 +478,7 @@ internal static partial class DataCenter
 			AttackedTargets.Clear();
 		}
 
-		// The hold's record is per fight. Carrying it across would judge one boss by another's
-		// pattern - a fight where the hold was always right would keep it holding through a fight
-		// where it is always wrong, and vice versa.
-		_holdExpectsHitUntil = DateTime.MinValue;
-		_holdsVindicated = 0;
-		_holdsWasted = 0;
+		ForgetSmallCastHold();
 		while (VfxDataQueue.TryDequeue(out _))
 		{ }
 		lock (_tankbusterLock)
@@ -506,7 +506,7 @@ internal static partial class DataCenter
 	internal static void AddDamageRec(float damageRatio)
 	{
 		// Only what did damage: the queue keeps a fixed number of records, and every enemy action that missed the
-		// player filled it with zeros - in a large party a few seconds' worth, too short for DamageTakenWithin (A340).
+		// player filled it with zeros - in a large party a few seconds' worth, too short for the stream before a barrier (A340).
 		if (damageRatio <= 0f)
 		{
 			return;
@@ -701,7 +701,7 @@ internal static partial class DataCenter
 	}
 
 	/// <summary>
-	/// True while the Lich's Alexandrian Quake (46419, 46427) in the quest battle resolves within 3 seconds.
+	/// True while the Lich's Alexandrian Quake (46419) or Alexandrian Thunder (46427) in the quest battle resolves within 3 seconds.
 	/// </summary>
 	public static bool IsLichCastingSpecialIndicator()
 	{
@@ -709,18 +709,26 @@ internal static partial class DataCenter
 	}
 
 	/// <summary>
-	/// True while one of Lakshmi's raid-wide casts resolves within 3 seconds. In the Extreme version, The Path of Light (8539)
-	/// and The Pull of Light (8543) only count while she has Chanchala.
+	/// True while an attack of Lakshmi that Vril is for resolves within 3 seconds, or Alluring Embrace is to come. In the Extreme
+	/// version a charge returns rarely, so Stotram, The Pall of Light and The Pull of Light count only while she has Chanchala and
+	/// they reach the player; without it Vril only turns them into a heal (concept 03, A1486).
 	/// </summary>
 	public static bool IsLakshmiCastingSpecialIndicator()
 	{
-		if (Emanation)
+		if ((Emanation || EmanationEX) && EncounterGuard.EmbraceAhead())
 		{
-			return AnyHostile(static h => IsCastResolving(h, 3f, "Lakshmi", 9349));
+			return true;
 		}
 
-		return EmanationEX && AnyHostile(static h => IsCastResolving(h, 3f, "Lakshmi", 8519, 8521, 8522, 8523)
-			|| (h != null && h.HasStatus(false, StatusID.Chanchala_1410) && IsCastResolving(h, 3f, "Lakshmi", 8539, 8543)));
+		if (Emanation)
+		{
+			return AnyHostile(static h => IsCastResolving(h, 3f, "Lakshmi", 9349, 9374));
+		}
+
+		return EmanationEX && AnyHostile(static h => IsCastResolving(h, 3f, "Lakshmi", 8521, 8522, 8523)
+			|| (h != null && h.HasStatus(false, StatusID.Chanchala_1410) && (IsCastResolving(h, 3f, "Lakshmi", 8519)
+				|| (IsCastResolving(h, 3f, "Lakshmi", 8540, 8541) && CastReachesPlayer(h))
+				|| (IsCastResolving(h, 3f, "Lakshmi", 8542, 8543) && h.CastTargetObjectId == Player.Object?.GameObjectId))));
 	}
 
 	private static bool IsCastResolving(IBattleChara? hostile, float seconds, string source, params ReadOnlySpan<uint> castIds)
@@ -746,9 +754,9 @@ internal static partial class DataCenter
 
 	private static readonly FrozenSet<string> TankbusterPaths = FrozenSet.ToFrozenSet(
 	[
-		// Prefixes, matched with StartsWith: every tank marker ("tank_lockon", "tank_laser", ...) and
-		// every shared tank laser. A marker the prefix catches wrongly is learned away by
-		// TankbusterMarkerWatch (concept 15, V2).
+		// Prefixes, matched with StartsWith: every tank marker ("tank_lockon", "tank_laser", ...) and every shared tank
+		// laser. A marker the prefix catches wrongly is learned away by TankbusterMarkerWatch (concept 09,
+		// "Tankbuster-Marker: Erkennung und Negativliste").
 		"vfx/lockon/eff/tank",
 		"vfx/lockon/eff/sharelaser2tank",
 		"vfx/lockon/eff/x6fe_fan100_50_0t1",     // Necron Blue Shockwave - Cone Tankbuster
@@ -834,92 +842,6 @@ internal static partial class DataCenter
 		}
 
 		return false;
-	}
-
-	/// <summary>
-	/// Whether the area hit that opens the area defence reaches the player himself - the question for
-	/// the actions that protect only him (concept 13, A218). The flag asks for the party; Radiant Aegis
-	/// spent on a tankbuster circle around the tank protected nobody it was hitting.
-	/// </summary>
-	/// <remarks>
-	/// Sources, read without side effects: a stack marker (a stack involves everyone who stacks), a
-	/// spread marker on the player, a listed area cast within its landing window that reaches him -
-	/// rated worth mitigating, or unrated - interruptible ones included under "mitigate big area casts
-	/// even if interruptible", and a BossModReborn raidwide inside the mitigation window, unless its own list of
-	/// whom it hits leaves him out (A273).
-	/// </remarks>
-	public static bool AreaHitReachesPlayer
-	{
-		get
-		{
-			if (!InCombat || Player.Object == null)
-			{
-				return false;
-			}
-
-			if (IsAreaVfxReachingPlayer())
-			{
-				return true;
-			}
-
-			// Unless the prediction names whom it hits and leaves him out (A273).
-			if (BMRRaidwideHitsPlayer ?? true)
-			{
-				if (Service.Config.UseBmrTimeline && BMRNextRaidwideIn <= Service.Config.BMRRaidwideMitWindow
-					&& PressReachesBeforeSnapshot(BMRNextRaidwideIn))
-				{
-					return true;
-				}
-			}
-
-			var targets = AreaCasters;
-			if (targets == null)
-			{
-				return false;
-			}
-
-			var actionSheet = Service.GetSheet<Action>();
-			for (var i = 0; i < targets.Count; i++)
-			{
-				var h = targets[i];
-				if (h == null || !h.IsValid() || !h.IsCasting)
-				{
-					continue;
-				}
-
-				// The same recognition the flag uses, asked of the player instead of the party.
-				if (IsHostileCastingBase(h, act => OtherConfiguration.HostileCastingArea.Contains(act.RowId)
-					&& AreaCastCanReachPlayer(h, act)
-					&& AreaCastIsWorthMitigating(act.RowId, h)))
-				{
-					return true;
-				}
-
-				// The large interruptible cast, as IsHostileCastingLargeArea recognises it, without its
-				// recording.
-				if (!h.IsCastInterruptible || !Service.Config.MitigateBigAreaCastsEvenIfInterruptible
-					|| !OtherConfiguration.HostileCastingArea.Contains(h.CastActionId)
-					|| !AreaShareNow(h.CastActionId, h, out var share)
-					|| share < LargeShieldShare)
-				{
-					continue;
-				}
-
-				var remaining = h.TotalCastTime - h.CurrentCastTime;
-				if (remaining <= 0f || remaining > GCDTime(1))
-				{
-					continue;
-				}
-
-				var action = actionSheet.GetRowOrDefault(h.CastActionId) ?? default;
-				if (action.RowId != 0 && AreaCastCanReachPlayer(h, action))
-				{
-					return true;
-				}
-			}
-
-			return false;
-		}
 	}
 
 	public static bool IsHostileCastingStopBase(IBattleChara h, Func<Action, bool> check)

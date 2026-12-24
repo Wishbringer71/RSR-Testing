@@ -1,6 +1,6 @@
 # NIN — Abhängigkeitsmatrix
 
-Erzeugt von `.github/scripts/audit/generate_action_matrix.py` am 2026-12-06; nicht von Hand bearbeiten. Methode und Grenzen: `docs/rotation-flow/14-action-dependency-matrix.md`.
+Erzeugt von `.github/scripts/audit/generate_action_matrix.py` am 2026-12-24; nicht von Hand bearbeiten. Methode und Grenzen: `docs/rotation-flow/14-action-dependency-matrix.md`.
 
 - Basisrotation: `NinjaRotation`
 - Rotation: `RotationSolver/Rotations/Melee/Ninja/NIN_Reborn.cs`
@@ -191,6 +191,7 @@ direkt: 52 · nur gelesen: 1 · ungenutzt: 1 · über andere Aktion: 8
 | Ten | ActionCheck liest | Ten |
 | Tenri Jindo | Regel prüft | Bunshin |
 | Tenri Jindo | Regel prüft | Mug |
+| Throwing Dagger | Regel prüft | Bhavacakra |
 | Throwing Dagger | Regel prüft | Spinning Edge |
 | Trick Attack | StatusNeed Hidden | Hide |
 | Trick Attack | Regel prüft | Kunai's Bane |
@@ -239,7 +240,7 @@ Der Wirktext lässt Werte aus, die eine Eigenschaft oder die Stufe setzt (Potenz
 
 ## Nicht in der Matrix: Limit Breaks
 
-Ohne Eintrag in `ActionId.resx` und ohne Wirktext; RSR castet keine PvE-Limit-Breaks (Konzept 05). `BladedancePvE`, `BraverPvE`, `ChimatsuriPvE`
+Ohne Eintrag in `ActionId.resx` und ohne Wirktext; RSR wirkt den Limit Break der vollen Leiste nur ohne anderen Spieler in der Gruppe, über die Stufe, die das Spiel nennt, nicht über die Aktion je Job (Konzept 03, „Limit Break allein“). `BladedancePvE`, `BraverPvE`, `ChimatsuriPvE`
 
 ## Nicht direkt genutzt
 

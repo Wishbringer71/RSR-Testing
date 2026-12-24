@@ -22,11 +22,14 @@ internal static class BurstWatch
 		public float Held;
 		public int Stretches;
 		public int Refusals;
+		public bool AcceptedNow;
+		public int NotTaken;
 	}
 
 	private static ICustomRotation? _rotation;
 	private static readonly List<Watched> _watched = [];
 	private static readonly Dictionary<uint, Watched> _byId = [];
+	private static readonly List<Watched> _accepted = [];
 	private static DateTime _lastFrame = DateTime.MinValue;
 
 	/// <summary>
@@ -42,6 +45,35 @@ internal static class BurstWatch
 
 		watched.Refusals++;
 		watched.Reasons[reason] = watched.Reasons.TryGetValue(reason, out var count) ? count + 1 : 1;
+	}
+
+	/// <summary><c>CanUse</c> agreed to <paramref name="action"/>; whether it was taken shows at the end of the choice.</summary>
+	internal static void Accepted(IBaseAction action)
+	{
+		if (_byId.TryGetValue(action.ID, out var watched) && watched.Current > 0f && !watched.AcceptedNow)
+		{
+			watched.AcceptedNow = true;
+			_accepted.Add(watched);
+		}
+	}
+
+	/// <summary>
+	/// The frame's choice is made: an action <c>CanUse</c> agreed to that is neither the next action nor the next GCD was
+	/// dropped by a check behind it (A1452).
+	/// </summary>
+	internal static void Chosen(IAction? next, IAction? gcd)
+	{
+		for (var i = 0; i < _accepted.Count; i++)
+		{
+			var watched = _accepted[i];
+			watched.AcceptedNow = false;
+			if (watched.Action.ID != next?.ID && watched.Action.ID != gcd?.ID)
+			{
+				watched.NotTaken++;
+			}
+		}
+
+		_accepted.Clear();
 	}
 
 	/// <summary>Once per frame: how long each watched action has stood ready without coming.</summary>
@@ -101,20 +133,28 @@ internal static class BurstWatch
 
 			_ = line.Append(line.Length == 0 ? string.Empty : "; ")
 				.Append($"{watched.Action.Name} {watched.Held:F1} s in {watched.Stretches}");
-			if (watched.Refusals == 0)
+			if (watched.Refusals == 0 && watched.NotTaken == 0)
 			{
 				_ = line.Append(" (not asked)");
+				continue;
 			}
-			else
+
+			_ = line.Append(" (");
+			if (watched.Refusals > 0)
 			{
-				_ = line.Append(" (refused");
+				_ = line.Append("refused");
 				foreach (var (reason, count) in watched.Reasons)
 				{
 					_ = line.Append($" {reason} {count}");
 				}
-
-				_ = line.Append(')');
 			}
+
+			if (watched.NotTaken > 0)
+			{
+				_ = line.Append(watched.Refusals > 0 ? ", " : string.Empty).Append($"accepted, not taken {watched.NotTaken}");
+			}
+
+			_ = line.Append(')');
 		}
 
 		if (line.Length > 0)
@@ -126,7 +166,7 @@ internal static class BurstWatch
 		{
 			var watched = _watched[i];
 			watched.Current = watched.Held = 0f;
-			watched.Stretches = watched.Refusals = 0;
+			watched.Stretches = watched.Refusals = watched.NotTaken = 0;
 			watched.Reasons.Clear();
 		}
 
@@ -155,6 +195,7 @@ internal static class BurstWatch
 		_rotation = rotation;
 		_watched.Clear();
 		_byId.Clear();
+		_accepted.Clear();
 		if (rotation == null)
 		{
 			return;
@@ -172,6 +213,7 @@ internal static class BurstWatch
 				// A960: the damaging leaps count as well (Stardiver stood unasked in 9 of 11 windows, unseen here).
 				|| action.Setting.SpecialType is not (SpecialActionType.None or SpecialActionType.MeleeRangedAttack
 					or SpecialActionType.HostileMovingAttack)
+				|| ActionTooltip.OnlyInvestigates(action.ID)
 				|| _byId.ContainsKey(action.ID))
 			{
 				continue;

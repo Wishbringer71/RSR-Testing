@@ -51,10 +51,11 @@ public partial class BeastmasterRotation
 
 	/// <summary>
 	/// K15 (A695): the final fight's last enemy falls before the next GCD by the time-to-kill forecast - what the score counts
-	/// at the end is decided now.
+	/// at the end is decided now. A1228: by the forecast corrected for each enemy's measured error (concept 03, "Die
+	/// korrigierte Restzeit der Gruppe"); the uncorrected one ran long just before the fall, and the window opened late.
 	/// </summary>
 	private static bool FinalFightEndsNow => InCombat && CrucibleBoard.IsFinalFight && DataCenter.IsPackTimeToKillKnown
-		&& DataCenter.PackTimeToKill <= DataCenter.DefaultGCDTotal;
+		&& DataCenter.PackTimeToKillCorrected <= DataCenter.DefaultGCDTotal;
 
 	/// <summary>
 	/// K15 (A908): the final fight ends within as many GCDs as healing items are held, plus one for the item to land - the
@@ -62,7 +63,7 @@ public partial class BeastmasterRotation
 	/// worthless after the fight; one that comes too late cost "Unversehrter Bändiger" in three measured runs.
 	/// </summary>
 	private static bool FinalFightEndsWithin(int healItems) => InCombat && CrucibleBoard.IsFinalFight && DataCenter.IsPackTimeToKillKnown
-		&& DataCenter.PackTimeToKill <= DataCenter.DefaultGCDTotal * (healItems + 1);
+		&& DataCenter.PackTimeToKillCorrected <= DataCenter.DefaultGCDTotal * (healItems + 1);
 
 	/// <summary>
 	/// K11 (A585): what each familiar last left a fight with, beside what the team agent showed for it then; filled by the
@@ -113,11 +114,12 @@ public partial class BeastmasterRotation
 	}
 
 	/// <summary>
-	/// A1011 (concept 21, P6): in the last shop before the final fight - no spoils to come before it - the gear that brings the
-	/// most points for <paramref name="tokens"/>: "Wettrüsten" once the pieces held and chosen fill every gear slot, and per
-	/// piece the points of its maximum HP at the end (the learned points a HP, P7, times your maximum HP times its share). A
-	/// choice is taken only above <paramref name="above"/> points - the no-spending bonus it would end. A1012 (review N1, N4):
-	/// no piece that slows you; every choice that fits the free slots is weighed, at a tie the cheaper.
+	/// A1011 (concept 21, "Punktephase im letzten Laden"): in the last shop before the final fight - no spoils to come
+	/// before it - the gear that brings the most points for <paramref name="tokens"/>: "Wettrüsten" once the pieces
+	/// held and chosen fill every gear slot, and per piece the points of its maximum HP at the end (the learned points
+	/// a HP times your maximum HP times its share). A choice is taken only above <paramref name="above"/> points - the
+	/// no-spending bonus it would end. A1012 (review N1, N4): no piece that slows you; every choice that fits the free
+	/// slots is weighed, at a tie the cheaper.
 	/// <paramref name="owned"/> grows with each pick.
 	/// </summary>
 	private static List<CrucibleShopPick> PointPicks(List<(int Row, ushort Item, int Price)> offers, int tokens,
@@ -164,10 +166,10 @@ public partial class BeastmasterRotation
 			var (row, id, price, piece, points) = candidates[i];
 			owned.Add(piece);
 			spent += price;
-			picks.Add(new CrucibleShopPick(row, ClientItemName(id, piece.Name), price, "points before the final fight: "
-				+ (fills ? $"with it your gear fills all {gearSlots} places - Wettrüsten ({armory})" : string.Empty)
-				+ (fills && points > 0f ? ", and " : string.Empty)
-				+ (points > 0f ? $"+{points:0} for its maximum HP {piece.MaxHp:+0%} at the end" : string.Empty)));
+			picks.Add(new CrucibleShopPick(row, ClientItemName(id, piece.Name), price,
+				!fills ? Loc.Say($"points before the final fight: +{points:0} for its maximum HP {piece.MaxHp:+0%} at the end")
+				: Loc.Say($"points before the final fight: with it your gear fills all {gearSlots} places - {BonusWords(CrucibleBoard.ScoreBonus.WalkingArmory)} ({armory})")
+					+ (points > 0f ? Loc.Say($", and +{points:0} for its maximum HP {piece.MaxHp:+0%} at the end") : Phrase.None)));
 		}
 
 		return picks;
@@ -210,7 +212,7 @@ public partial class BeastmasterRotation
 	/// way left (nothing on the scale, not a kept piece) for one with more maximum HP, while the points of the difference lie
 	/// above <paramref name="above"/> and the tokens with what the piece sells for pay it; one trade after the other against
 	/// what is then held. Walking Armory stays, the count of pieces does not change. Each trade waits for its sale
-	/// (<see cref="_shopSwaps"/>).
+	/// (<see cref="_shopSwaps"/>). Never sold: a piece bought in the open shop or chosen by an earlier trade here.
 	/// </summary>
 	private static List<CrucibleShopPick> PointTrades(List<(int Row, ushort Item, int Price)> offers, int tokens,
 		List<CrucibleGear> owned, List<ushort> heldItems, uint board, int above, out int spent)
@@ -227,6 +229,9 @@ public partial class BeastmasterRotation
 
 		var gear = CrucibleGearTable;
 		var taken = new HashSet<int>();
+		// Concept 21, "Nichts verkaufen, was eben gekauft wurde, und nichts ohne Ertrag": a piece bought in the open shop,
+		// or chosen by an earlier trade of this list, is never the one sold.
+		var chosen = new List<ushort>();
 		while (true)
 		{
 			var load = BoardLoad(owned, board, out var harms);
@@ -241,7 +246,8 @@ public partial class BeastmasterRotation
 				foreach (var drop in owned)
 				{
 					var dropId = GearIdOf(drop);
-					if (dropId == 0 || KeptPiece(dropId, harms) || HeldWorth(dropId, heldItems, owned, load) > 0f)
+					if (dropId == 0 || chosen.Contains(dropId) || !MaySellHere(dropId, heldItems, true) || KeptPiece(dropId, harms)
+						|| HeldWorth(dropId, heldItems, owned, load) > 0f)
 					{
 						continue;
 					}
@@ -262,6 +268,7 @@ public partial class BeastmasterRotation
 			}
 
 			_ = taken.Add(trade.Row);
+			chosen.Add(trade.Id);
 			_ = owned.Remove(trade.Drop);
 			owned.Add(trade.Piece);
 			spent += trade.Net;
@@ -269,8 +276,8 @@ public partial class BeastmasterRotation
 			_shopSwaps.Add((trade.Row, dropName));
 			_shopTradeDrops.Add((trade.DropId, true, dropName));
 			picks.Add(new CrucibleShopPick(trade.Row, ClientItemName(trade.Id, trade.Piece.Name), trade.Price,
-				$"points before the final fight: +{trade.Gain:0} for its maximum HP {trade.Piece.MaxHp:+0%} against "
-				+ $"{trade.Drop.MaxHp:+0%}; sell {dropName} (+{SellPriceOf(trade.DropId)} tokens) first - it brings nothing on the way left"));
+				Loc.Say($"points before the final fight: +{trade.Gain:0} for its maximum HP {trade.Piece.MaxHp:+0%} against "
+				+ $"{trade.Drop.MaxHp:+0%}; sell {dropName} (+{SellPriceOf(trade.DropId)} tokens) first - it brings nothing on the way left")));
 		}
 	}
 
@@ -322,9 +329,9 @@ public partial class BeastmasterRotation
 		return load is { } heaviest && share > heaviest;
 	}
 
-	// A709: a fight's net loss and deepest dip with the gear worn, as LoadNow takes the raw load. A799: a fight never measured
-	// but the final one counts as heavy as the heaviest measured of the board, as the shop counts it (K13); an unmeasured
-	// final fight leaves the way unknown - it is heavier than the others (A661).
+	// A709: a fight's net loss and deepest dip with the gear worn, as LoadNow takes the raw load. A799: an ordinary fight never
+	// measured counts as heavy as the heaviest measured of the board, as the shop counts it (K13); an unmeasured elite or
+	// final fight leaves the way unknown - it is heavier than the others (A661, A1214).
 	private static (float Through, float Peak)? NeedNow(uint battle)
 	{
 		if (CrucibleBoard.NetLoad(battle) is { } net && CrucibleBoard.DipLoad(battle) is { } dip)
@@ -332,7 +339,7 @@ public partial class BeastmasterRotation
 			return (WornShare(net), WornShare(dip));
 		}
 
-		if (!CrucibleBoard.IsFinalBattle(battle) && HeaviestMeasuredOfBoard() is { } heaviest)
+		if (!CrucibleRoute.IsHeavyBattle(battle) && HeaviestMeasuredOfBoard() is { } heaviest)
 		{
 			return (WornShare(heaviest.Net), WornShare(heaviest.Dip));
 		}
@@ -385,6 +392,31 @@ public partial class BeastmasterRotation
 
 			return !_scoreRested;
 		}
+	}
+
+	private static int _scoreGearRun = -1;
+	private static bool _scoreGearTaken;
+
+	/// <summary>
+	/// K15 (A690): whether "Mit leeren Händen" (XBMScoreBonus row 13) still stands - no beast gear acquired in this run. Gear
+	/// listed once in the run gives the bonus up, even after it is sold: the bonus counts what was acquired, not what is
+	/// worn (concept 21, K15, "keine Ausrüstung").
+	/// </summary>
+	private static bool NoGearBonusStands(int gearHeld)
+	{
+		if (CrucibleBoard.Run != _scoreGearRun)
+		{
+			_scoreGearRun = CrucibleBoard.Run;
+			_scoreGearTaken = false;
+		}
+
+		if (gearHeld > 0 && !_scoreGearTaken)
+		{
+			_scoreGearTaken = true;
+			DefenseTrace.Line("crucible score: beast gear acquired in this run - the bonus Mit leeren Händen is gone");
+		}
+
+		return !_scoreGearTaken;
 	}
 
 	private static void NoteRestOffered()
@@ -467,12 +499,12 @@ public partial class BeastmasterRotation
 	/// holds it before it falls under one, so it comes with one). A716: for a rest a full healer counts too - a rest lifts
 	/// it no higher; not for feed, which raises its maximum and lowers what it takes.
 	/// </summary>
-	private static unsafe bool NeedsNoRestOrFeed(bool rest, out string why)
+	private static unsafe bool NeedsNoRestOrFeed(bool rest, out Phrase why)
 	{
 		var carries = CarriesToFinal(true, out var share, out var load);
 		FinalHealerShare(AgentXBMPetParty.Instance(), out var healer, out var loss);
-		why = $"you carry the heaviest way to the final fight with your HP and healing held ({share:P0} against {load:P0})"
-			+ (loss > 0f ? $", the weakest final healer stands at {healer:P0} against {loss:P0} a use" : string.Empty);
+		why = Loc.Say($"you carry the heaviest way to the final fight with your HP and healing held ({share:P0} against {load:P0})")
+			+ (loss > 0f ? Loc.Say($", the weakest final healer stands at {healer:P0} against {loss:P0} a use") : Phrase.None);
 		return carries && HealerHoldsUse(healer, loss, rest);
 	}
 
@@ -545,7 +577,9 @@ public partial class BeastmasterRotation
 				: load is { } need
 					? $"crucible score: items go again - the heaviest way to the final fight, {need:P0}, is more than your {share:P0}"
 					: _scoreUnmeasured != 0
-						? $"crucible score: items go again - fight {_scoreUnmeasured} on the way, the final fight, was never measured on this board"
+						? CrucibleBoard.IsFinalBattle(_scoreUnmeasured)
+							? $"crucible score: items go again - fight {_scoreUnmeasured} on the way, the final fight, was never measured on this board"
+							: $"crucible score: items go again - fight {_scoreUnmeasured} on the way was never measured, nor any other on this board"
 						: "crucible score: items go again - where the run stands on the board is not known before its first fight is told");
 		}
 
@@ -557,6 +591,8 @@ public partial class BeastmasterRotation
 	// K15 (A829, rule 2): the tokens the shop showed last in this run and the fights the run had ended by then; by board, the
 	// least tokens a fight earned between two shops of one run over the session.
 	private static (int Run, int Tokens, int Fights) _tokensSeen = (-1, 0, 0);
+	// A1230: the fights since the last shop in which Merchant's Eye was used.
+	private static int _tokenBoostedFights;
 	private static readonly Dictionary<uint, float> _tokenIncome = [];
 	// A1031: what the Talerregen line said last in which run - written again in each run's first shop and on each change.
 	private static (int Run, string State) _richesTraced = (-1, string.Empty);
@@ -575,9 +611,16 @@ public partial class BeastmasterRotation
 		if (_tokensSeen.Run == run && fights > _tokensSeen.Fights && tokens >= _tokensSeen.Tokens)
 		{
 			// Review A830: the least earned a fight between two shops - treasure and random spaces make the mean too large.
-			var each = (tokens - _tokensSeen.Tokens) / (float)(fights - _tokensSeen.Fights);
+			// A1230: a fight won under Merchant's Eye paid twice, so it counts as two.
+			var each = (tokens - _tokensSeen.Tokens) / (float)(fights - _tokensSeen.Fights + _tokenBoostedFights);
 			_tokenIncome[board] = _tokenIncome.TryGetValue(board, out var known) ? Math.Min(known, each) : each;
-			DefenseTrace.Line($"crucible tokens: {tokens - _tokensSeen.Tokens} earned in {fights - _tokensSeen.Fights} fight(s) since the last shop");
+			DefenseTrace.Line($"crucible tokens: {tokens - _tokensSeen.Tokens} earned in {fights - _tokensSeen.Fights} fight(s) since the last shop, "
+				+ $"{_tokenBoostedFights} of them with Merchant's Eye");
+		}
+
+		if (_tokensSeen.Run != run || fights > _tokensSeen.Fights)
+		{
+			_tokenBoostedFights = 0;
 		}
 
 		_tokensSeen = (run, tokens, fights);

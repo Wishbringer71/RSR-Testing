@@ -1,6 +1,6 @@
 # SAM — Abhängigkeitsmatrix
 
-Erzeugt von `.github/scripts/audit/generate_action_matrix.py` am 2026-12-06; nicht von Hand bearbeiten. Methode und Grenzen: `docs/rotation-flow/14-action-dependency-matrix.md`.
+Erzeugt von `.github/scripts/audit/generate_action_matrix.py` am 2026-12-24; nicht von Hand bearbeiten. Methode und Grenzen: `docs/rotation-flow/14-action-dependency-matrix.md`.
 
 - Basisrotation: `SamuraiRotation`
 - Rotation: `RotationSolver/Rotations/Melee/Samurai/SAM_Reborn.cs`
@@ -102,6 +102,7 @@ direkt: 43 · nur gelesen: 2 · über andere Aktion: 1
 | Aktion | Beziehung | zu |
 |---|---|---|
 | Enpi | Regel prüft | Hakaze |
+| Enpi | Regel prüft | Hissatsu: Shinten |
 | Gekko | ComboIds | Jinpu |
 | Hagakure | Regel prüft | Midare Setsugekka |
 | Higanbana | Regel sperrt vorher | Ogi Namikiri |
@@ -110,14 +111,17 @@ direkt: 43 · nur gelesen: 2 · über andere Aktion: 1
 | Hissatsu: Guren | Regel prüft | Ikishoten |
 | Hissatsu: Guren | Regel sperrt vorher | Tendo Kaeshi Setsugekka |
 | Hissatsu: Guren | Regel prüft | Zanshin |
+| Hissatsu: Kyuten | Regel prüft | Hissatsu: Guren |
 | Hissatsu: Kyuten | Regel prüft | Hissatsu: Shinten |
 | Hissatsu: Kyuten | Regel prüft | Ikishoten |
 | Hissatsu: Kyuten | Regel sperrt vorher | Tendo Kaeshi Setsugekka |
 | Hissatsu: Kyuten | Regel prüft | Zanshin |
+| Hissatsu: Senei | Regel prüft | Hissatsu: Guren |
 | Hissatsu: Senei | Regel prüft | Hissatsu: Shinten |
 | Hissatsu: Senei | Regel prüft | Ikishoten |
 | Hissatsu: Senei | Regel sperrt vorher | Tendo Kaeshi Setsugekka |
 | Hissatsu: Senei | Regel prüft | Zanshin |
+| Hissatsu: Shinten | Regel prüft | Hissatsu: Guren |
 | Hissatsu: Shinten | Regel prüft | Ikishoten |
 | Hissatsu: Shinten | Regel sperrt vorher | Tendo Kaeshi Setsugekka |
 | Hissatsu: Shinten | Regel prüft | Zanshin |
@@ -183,7 +187,7 @@ Der Wirktext lässt Werte aus, die eine Eigenschaft oder die Stufe setzt (Potenz
 
 ## Nicht in der Matrix: Limit Breaks
 
-Ohne Eintrag in `ActionId.resx` und ohne Wirktext; RSR castet keine PvE-Limit-Breaks (Konzept 05). `BladedancePvE`, `BraverPvE`, `DoomOfTheLivingPvE`
+Ohne Eintrag in `ActionId.resx` und ohne Wirktext; RSR wirkt den Limit Break der vollen Leiste nur ohne anderen Spieler in der Gruppe, über die Stufe, die das Spiel nennt, nicht über die Aktion je Job (Konzept 03, „Limit Break allein“). `BladedancePvE`, `BraverPvE`, `DoomOfTheLivingPvE`
 
 ## Nicht direkt genutzt
 

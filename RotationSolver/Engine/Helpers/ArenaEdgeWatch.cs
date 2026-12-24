@@ -5,7 +5,7 @@ using ECommons.Hooks.ActionEffectTypes;
 namespace RotationSolver.Engine.Helpers;
 
 /// <summary>
-/// Concept 05, "Arenagrenzen ohne BossMod-Modul" (A935): the first runtime contact with a death wall - an enemy ring with
+/// Concept 03, "Arenagrenzen ohne BossMod-Modul" (A935): the first runtime contact with a death wall - an enemy ring with
 /// no cast and no name in the action sheet that reaches a party member. Written once per action and area, with how far the
 /// member stood from the ring's source and how far the ring reaches, so the learning rule by sectors can be built on what
 /// the game shows. Nothing decides on it yet.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Git without the repository a hook runs in (concept 24, "Prüfen in dieser Umgebung statt auf GitHub", A986).
+"""Git without the repository a hook runs in (concept 24, "Kosten der CI", point 7, A986).
 
 Git sets GIT_DIR for a hook: relative (".git") from the main checkout, absolute from a linked worktree. A check started
 from the pre-push gate inherits it, and a self-test that builds its own repository with `git -C <temp>` then writes into

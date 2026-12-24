@@ -176,7 +176,8 @@ public partial class NinjaRotation
 	/// <summary>
 	/// Whether Hellfrog Medium (Deathfrog Medium under Higi) on <paramref name="targets"/> enemies deals more than
 	/// Bhavacakra (Zesho Meppo) on one - raised under Meisui to the figure its tooltip names. Both cost the same 50
-	/// Ninki. At level 100: from two enemies, unless Meisui raises the single hit (concept 14, A345).
+	/// Ninki. At level 100: from two enemies, unless Meisui raises the single hit (concept 01,
+	/// "Flächenwahl nach Potenz", A345).
 	/// </summary>
 	/// <param name="targets">The enemies Hellfrog Medium would hit.</param>
 	/// <returns>True when it deals more, or a figure cannot be read.</returns>
@@ -223,9 +224,10 @@ public partial class NinjaRotation
 	}
 
 	/// <summary>
-	/// Whether the enemies live through Doton's duration, its tooltip's "Duration": The Balance, Ninja Basic Guide, "Use
-	/// on 2+ targets if targets remain in it for the full duration". Read against the time until the last hostile in combat
-	/// falls (concept 14, "Das Ende der Gruppe", A591); true while that is unknown or the duration cannot be read, as before.
+	/// Whether the enemies live through Doton's duration, its tooltip's "Duration": The Balance, Ninja Basic Guide,
+	/// "Use on 2+ targets if targets remain in it for the full duration". Read against the time until the last hostile
+	/// in combat falls (concept 03, "Das Ende der Gruppe", A591); true while that is unknown or the duration cannot be
+	/// read, as before.
 	/// </summary>
 	protected bool DotonOutlived => !DataCenter.IsPackTimeToKillKnown
 		|| !ActionTooltip.TryStatedDuration(DotonPvE.ID, out var duration)
@@ -423,7 +425,7 @@ public partial class NinjaRotation
 	{
 		// "Move quickly to the specified location", cast on Move Forward (MoveForwardAbility): placed ahead by the area-move
 		// logic, its way checked, a press of the player's own not intercepted. Untyped it went to the hostile area
-		// placement, onto enemies (concept 05, A520).
+		// placement, onto enemies (concept 03, A520).
 		setting.TargetType = TargetType.Move;
 		setting.SpecialType = SpecialActionType.GroundTargetMove;
 		setting.UnlockedByQuestID = 65752;
@@ -790,7 +792,7 @@ public partial class NinjaRotation
 
 	static partial void ModifyShukuchiPvP(ref ActionSetting setting)
 	{
-		// "Move quickly to the specified location" (effect text), as Shukuchi in PvE (concept 05, A520; concept 25, A756).
+		// "Move quickly to the specified location" (effect text), as Shukuchi in PvE (concept 03, A520; concept 25, A756).
 		setting.TargetType = TargetType.Move;
 		setting.SpecialType = SpecialActionType.GroundTargetMove;
 	}

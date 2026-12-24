@@ -51,7 +51,8 @@ internal partial class Configs
 	private static readonly bool _blockheavyimmuneBLU = false;
 
 	[Node("duties.themaskedcarnivale")]
-	[ConditionBool, UI("Don't use aspected actions on enemies immune to that aspect", Filter = DutySpecificTheMaskedCarnivale)]
+	[ConditionBool, UI("Don't use aspected actions on enemies immune to that aspect", Filter = DutySpecificTheMaskedCarnivale,
+		Description = "In a fight: a spell is held back from an enemy immune to its element or attack type.\nAn interrupt still stops a cast, and a spell that deals no damage still goes out.\nOff: spells go at immune enemies too and deal nothing.")]
 	private static readonly bool _blockimmuneBLU = true;
 
 	[Node("duties.themaskedcarnivale")]
@@ -184,9 +185,9 @@ internal partial class Configs
 
 	[Node("duties.fieldops")]
 	[ConditionBool, UI("Occult Crescent - Track elemental weaknesses",
-	Description = "Tracks enemies' elemental weaknesses so you can report them to the developers. See Debug > Occult Crescent Weaknesses.",
+	Description = "Remembers which elemental weakness Occult Libra showed on an enemy, and prefers the phantom action of that element against it from then on. See Debug > Occult Crescent Weaknesses.",
 	Filter = DutySpecificFieldOps)]
-	private static readonly bool _elementalWeaknessTracking = false;
+	private static readonly bool _elementalWeaknessTracking = true;
 
 	[Node("duties.deepdungeon")]
 	[ConditionBool, UI("Deep dungeons: heals that also deal damage don't pull new enemies",
@@ -293,7 +294,7 @@ internal partial class Configs
 	Filter = DutySpecificCrucibleOfTheUnbroken)]
 	private static readonly bool _crucibleSiren = true;
 
-	// Concept 01, K12 (A572): Daedalus 74659a6 in the field - every egg broken before it hatches makes the Zu stronger, and a
+	// Concept 21, K12 (A572): Daedalus 74659a6 in the field - every egg broken before it hatches makes the Zu stronger, and a
 	// run died after three were broken.
 	[Node("duties.crucibleoftheunbroken")]
 	[ConditionBool, UI("Crucible of the Unbroken - Zu logic",
@@ -330,6 +331,14 @@ internal partial class Configs
 	[ConditionBool, UI("Turn off when you die in PvP",
 		 Filter = DutySpecificPvP, Section = 1)]
 	private static readonly bool _autoOffWhenDeadPvP = true;
+
+	// You die several times in a match and return each time: off, RSR stood still for the rest of it (concept 25, A1488).
+	[Node("duties.pvp")]
+	[ConditionBool, UI("Turn back on when you respawn in PvP",
+		Description = "When RSR turned off because you died, it comes back on as it was once you return to the match.\n"
+			+ "Off: RSR stays off until you turn it on.",
+		Parent = nameof(AutoOffWhenDeadPvP))]
+	private static readonly bool _autoOnWhenRespawnedPvP = true;
 
 	[Node("duties.pvp")]
 	[ConditionBool, UI("Turn off when a PvP match ends",
@@ -384,6 +393,7 @@ internal partial class Configs
 
 	[Node("duties.pvp")]
 	[ConditionBool, UI("Use Purify on Bind",
+		 Description = "In a fight: Purify lifts every Bind at once, for its full MP cost.\nOff: only for your move command, or for an action you press that Bind blocks.",
 		 Filter = DutySpecificPvP, Section = 2)]
 	private static readonly bool _pvpPurifyBind = false;
 

@@ -207,6 +207,8 @@ public partial class DarkKnightRotation
 	static partial void ModifyUnmendPvE(ref ActionSetting setting)
 	{
 		//setting.SpecialType = SpecialActionType.MeleeRangedAttack;
+		// Without the type it opens from melee range too; the hold after Shadowstride applies all the same (A1448).
+		setting.ActionCheck = static () => !IActionHelper.LastActionMovedForward();
 	}
 
 	static partial void ModifySouleaterPvE(ref ActionSetting setting)
@@ -376,7 +378,8 @@ public partial class DarkKnightRotation
 
 	static partial void ModifyOblationPvE(ref ActionSetting setting)
 	{
-		setting.StatusProvide = [StatusID.Oblation];
+		// Asked of the target: two charges go to two people (as The Blackest Night above).
+		setting.TargetStatusProvide = [StatusID.Oblation];
 		setting.CreateConfig = () => new ActionConfig()
 		{
 			AoeCount = 1,
