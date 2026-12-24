@@ -43218,6 +43218,15 @@ Konzept 03 den Anfang des Punkts „Wann“ entfernt (mein Bearbeitungsskript er
 *Vorhersage:* Im nächsten Mitschnitt einer Revolverklinge zwischen 90 und 99 geht No Mercy im Rudel; bei einem Drachenreiter folgt Life Surge im Rudel auf Sonic Thrust.
 *Prüfgrad:* Code, Wirktexte, Compile; im Spiel nicht beobachtet.
 
+### A1539 · Mönch: Masterful Blitz wartet nur auf ein Riddle of Fire, das kommt (24.12.2026)
+
+*Befund (Audit):* Die Voreinstellung der Blitz-Option gibt den Masterful Blitz nur unter Riddle of Fire oder bis 42 s danach frei. Auf Stufe 60 bis 67 gibt es Riddle of Fire nicht (Stufe 68); dasselbe gilt, wenn es abgewählt oder der Burst ausgeschaltet ist. Der erste Blitz lag dann den ganzen Kampf bereit, und Perfect Balance, das leere Chakren verlangt, ging auch nicht mehr. Die Bedingung stammt von Upstream.
+*Behoben:* Der Blitz geht sofort, wenn Riddle of Fire nicht kommt (`WaitsFor`, wie bei den übrigen Jobs, A1294).
+*Verworfen:* Freigabe am letzten Boss, wenn Riddle of Fire erst nach dessen Tod zurückkommt. Im Modell lag in 300 Kämpfen nie ein Blitz so spät bereit.
+*Preis:* Wer den Burst kurz ausschaltet, bekommt den aufgehobenen Blitz ohne Riddle of Fire.
+*Vorhersage:* In einem Mitschnitt eines Mönchs zwischen 60 und 67 folgt auf jeden Perfect Balance ein Blitz.
+*Prüfgrad:* Code, Modell, Compile; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

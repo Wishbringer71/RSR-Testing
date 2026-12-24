@@ -32,10 +32,6 @@ Code-Review; was diese finden, kommt wieder hierher und in dieselbe Reihenfolge,
 `ComputeTTK` lässt Proben mit 100 % aus. Nach einer Zeit bei vollen LP rechnet sie den Fall ab einem alten Stand kurz unter voll und
 sieht ihn um ein Vielfaches zu langsam. Nächster Schritt: Varianten im Heilmodell, dann Umbau. Konzept 08.
 
-### Mönch, Stufe 60 bis 67: Masterful Blitz geht nie · N, U
-Die Voreinstellung wartet auf Riddle of Fire, das erst mit Stufe 68 kommt; danach sperrt auch Perfect Balance. Ort:
-`MNK_Reborn`, `MasterfulBlitzUse.RiddleOfFireUse`. Nächster Schritt: Loop. Konzept 01.
-
 ### Warten auf eine abgewählte Aktion · N
 Ist Swiftcast in der Aktionsliste abgewählt, belebt RSR niemanden wieder; ohne Provoke holt der Tank den Gegner nicht vom Heiler;
 ohne Mondflöte hält der Blaumagier seinen Burst. Ort: `SwiftcastComingForRaise`, `HardCastBeatsWaitingForSwiftcast`,

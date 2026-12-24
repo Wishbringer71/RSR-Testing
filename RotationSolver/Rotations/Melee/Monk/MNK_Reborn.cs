@@ -474,7 +474,7 @@ public sealed partial class MNK_Reborn : MonkRotation
 
 				break;
 
-				case MasterfulBlitzUse.RiddleOfFireUse:
+				case MasterfulBlitzUse.RiddleOfFireUse when BlitzGetsRiddleOfFire:
 				if (HasRiddleOfFire || RiddleOfFirePvE.Cooldown.JustUsedAfter(42))
 				{
 					// Both Nadi and 3 beasts

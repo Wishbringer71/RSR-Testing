@@ -256,6 +256,8 @@ two misses in a row.
 - **Gunbreaker and Dragoon use their burst in packs again.** From level 90 to 99 the Gunbreaker never used No Mercy on three or more
   enemies, and with it Double Down and Bow Shock stayed out. From level 40 to 61 the Dragoon held every ability in a pack. Life
   Surge now goes on the last step of the Dragoon's area combo.
+- **Monk uses Masterful Blitz below level 68.** With the default setting it waited for Riddle of Fire, which is learned at 68; the
+  first one stayed ready all fight and locked Perfect Balance as well.
 
 ## Beastmaster (The Masked Crucible)
 

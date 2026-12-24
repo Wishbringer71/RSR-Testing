@@ -814,6 +814,13 @@ oder Wind's Reply geht vor.
 auch wenn er nur für eine Mechanik herausläuft. Das beantwortet eine andere Frage als die Pause aller Jobs (Konzept 03,
 „Pause im Kampf“) und bleibt, wie es ist.
 
+**Masterful Blitz wartet nur auf ein Riddle of Fire, das kommt** (A1539). Die Voreinstellung der Option hält die Blitze ab 42 s nach dem
+letzten Riddle of Fire für das nächste zurück. Sie gehen sofort, wenn keines kommt: unter Stufe 68, abgewählt oder mit ausgeschaltetem
+Burst. *Im Kampf ohne diese Regel:* Auf Stufe 60 bis 67 ging kein Blitz. Der erste lag den ganzen Kampf bereit
+und sperrte mit seinen drei Chakren auch Perfect Balance. *Verworfen:* (a) den Blitz am letzten Boss freigeben, wenn Riddle of Fire erst
+nach dessen Tod zurückkommt: In 300 gerechneten Kämpfen (2 bis 10 Minuten, drei GCD-Längen) lag dort nie einer. (b) Die Voreinstellung auf sofortige Nutzung stellen – ab Stufe 68 kostete das die 15 % von Riddle of Fire.
+*Preis:* Wer den Burst nur kurz ausschaltet, verliert in dieser Zeit einen aufgehobenen Blitz an die Lage ohne Riddle of Fire.
+
 #### Perfect Balance und das Burstfenster
 
 **Das gerade Fenster beginnt nach der Regel von The Balance** (26.10.2026, A412). The Balance (Monk Basic Guide und
