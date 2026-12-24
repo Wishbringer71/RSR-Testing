@@ -70,8 +70,13 @@ public partial class CustomRotation
 				return Player.IsInCriticalClass() && limitBreak.CanUse(out act, skipAoeCheck: true);
 
 			case PvPLimitBreakRow.SkyHigh:
-				// Sky High lands as Sky Shatter around the player; its own row has no radius.
-				return NumberOfHostilesInRangeOf(EffectRangeOf(PvPLimitBreakRow.SkyShatter)) > 0 && limitBreak.CanUse(out act);
+				// Sky High lands as Sky Shatter around the player; its own row has no radius. Its evasion and its barrier are
+				// worth as much at any health, but only while someone attacks him; a second enemy struck makes up for them (A1497).
+				var struck = NumberOfHostilesInRangeOf(EffectRangeOf(PvPLimitBreakRow.SkyShatter));
+				return (struck > 1 || (struck > 0 && Player.EnemiesOn() > 0)) && limitBreak.CanUse(out act);
+
+			case PvPLimitBreakRow.Eventide:
+				return limitBreak.CanUse(out act) && EventidePaysForHisHp(limitBreak);
 
 			case PvPLimitBreakRow.SouthernCross:
 				return SouthernCross(limitBreak, out act);
@@ -149,7 +154,10 @@ public partial class CustomRotation
 		return DataCenter.IsPvP && limitBreak != null && IsGaugeLimitBreak(limitBreak)
 			&& limitBreak.ID is PvPLimitBreakRow.Phalanx or PvPLimitBreakRow.Mesotes or PvPLimitBreakRow.SkyHigh
 				or PvPLimitBreakRow.Eventide
-			&& limitBreak.CanUse(out act, skipAoeCheck: true);
+			// Its protection is the healing his weaponskills bring; without an enemy in their reach he stays at 1 HP (A1497).
+			&& (limitBreak.ID != PvPLimitBreakRow.Eventide || HasHostilesInRange)
+			// As a protection it needs nobody in its line.
+			&& (limitBreak.ID == PvPLimitBreakRow.Eventide ? OnMembers(limitBreak) : limitBreak).CanUse(out act, skipAoeCheck: true);
 	}
 
 	/// <summary>

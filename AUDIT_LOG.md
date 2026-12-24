@@ -42824,6 +42824,15 @@ Konzept 03 den Anfang des Punkts „Wann“ entfernt (mein Bearbeitungsskript er
 *Vorhersage:* Im ACT-Mitschnitt einer Partie trifft Southern Cross (41498) Gegner, oder sein Ziel ist ein Mitglied mit großem Fehlbetrag; Summon Bahamut (29673) erscheint bei Gegnern.
 *Prüfgrad:* statisch, Compile. Im Spiel nicht beobachtet.
 
+### A1497 · PvP: Sky High und Eventide, wann ihr ganzer Wert ankommt (24.12.2026)
+
+*Befund:* Beide gingen für Schaden, sobald Gegner im Bereich standen, und fehlten dann, wenn Guard nicht ging. Eventide nimmt alle LP bis auf einen; volle LP bringen 16.000 mehr Potenz je Gegner.
+*Behoben:* Eventide geht für Schaden nur, wenn der Zuwachs über alle Gegner in der Linie (16.000 mal ihrem Anteil am Schaden) die maximalen LP erreicht, sonst bleibt es Schutz; der LP-Stand kürzt sich heraus [Schätzung: gleichmäßiger Anstieg]. Als Schutz verlangt es einen Gegner in Reichweite der Waffenfertigkeiten, weil nur sie heilen, und keinen in der Linie. Die Linie zählt jetzt vor und hinter dem Spieler, wie der Wirktext sagt; vorher nur vor ihm. Sky High geht bei einem Gegner im Radius von Sky Shatter, wenn ein Gegner den Spieler zum Ziel hat, oder bei zwei.
+*Verworfen:* beide nur als Schutz: Die volle Leiste lädt nicht weiter, und Ausweichen und Barriere von Sky High sparen bei jedem LP-Stand gleich viel.
+*Preis:* In kleinen Gefechten bleibt Eventide liegen, bis der Schutz nötig ist.
+*Vorhersage:* Im ACT-Mitschnitt einer Partie als Dunkelritter fällt Eventide (29097) bei wenigen Gegnern nur bei niedrigen LP.
+*Prüfgrad:* statisch, Compile. Im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

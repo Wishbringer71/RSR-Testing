@@ -1007,7 +1007,9 @@ public partial struct ActionTargetInfo
 			}
 			else if (castType == CastType.StraightLine)
 			{
-				if (Vector3.Dot(faceVec, toTarget) < 0)
+				// A line "before and behind you" reaches both ways (Eventide, concept 25, A1497).
+				if (Vector3.Dot(faceVec, toTarget) < 0
+					&& !ActionTooltip.Text(action.ID).Contains("before and behind you", StringComparison.Ordinal))
 				{
 					continue;
 				}

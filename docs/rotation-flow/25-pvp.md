@@ -452,23 +452,31 @@ mit einer Bedingung je Art:
   einer (A1348). Einer genügt, weil jeder dieser Limit Breaks auch gegen einen Gegner seinen vollen Teil für dich hat –
   Schaden je Ziel, eigene Verstärkung, Kontrolle – und eine volle Leiste, die auf einen dritten Gegner wartet, nicht weiter
   lädt; wer Gruppen abwarten will, stellt die Zahl höher.
-  Sky High (über Sky Shatter, 10 y) geht bei einem Gegner im Radius: Die Aktion selbst hat keinen Radius und zeigt deshalb
-  keine Gegnerzahl.
+- *Sky High (A1497):* 4 s nicht anvisierbar, dann Sky Shatter mit 16.000 in 10 y (32.000 in 5 y) und eine Barriere von
+  24.000 für 10 s. Schaden und Schutz kommen immer zusammen; ganz genutzt sind sie, wenn dich jemand angreift. Es geht
+  deshalb bei einem Gegner im Radius von Sky Shatter, wenn ein Gegner dich zum Ziel hat oder ein zweiter im Radius steht,
+  dessen Schaden die ungenutzte Barriere aufwiegt. Auf niedrige LP zu warten bringt nichts: Ausweichen und Barriere sparen
+  bei jedem LP-Stand gleich viel. Als Schutz geht es wie Phalanx (*Schutz*).
 - *Zone zu deinen Füßen:* Advent of Chocobastion (8 y; stößt Gegner in 15 y zurück, die Zone mindert den Schaden der
   Mitglieder darin um 25 % und stärkt ihre Heilung um 25 %, 15 s). Danach ist Star Prism frei: 16.000 Schaden aus 25 y, 16.000
   Heilung und 10 % mehr Schaden für die Mitglieder. Es geht deshalb (A1496), wenn in der Reichweite von Star Prism so viele Gegner stehen, wie
   „AoE Count“ verlangt, ab Werk einer – nicht erst bei einem Gegner in 8 y, denn dort steht ein Magier ungern. Eine eigene
   Bedingung als Schutz braucht es nicht: Die volle Leiste geht mit Beginn des Gefechts, und die Zone liegt dann um dich. Preis: Stehst du
   allein weit hinten, schützt sie nur dich.
-- *Linie, Kegel oder Ort am Boden von dir aus:* Eventide (Linie 30 y; die LP fallen auf 1, Undead Redemption hält sie
-  10 s darüber): mit der Gegnerzahl ihrer Einstellung („AoE Count", ab Werk 3), weil er nur trifft, was in der Richtung steht.
+- *Eventide (A1497):* eine Linie von 30 y vor und hinter dir (6 y breit) mit 8.000 bis 24.000, je voller deine LP; danach
+  stehst du bei 1 LP, Undead Redemption hält dich 10 s am Leben, und jede Waffenfertigkeit heilt dich um ihren Schaden.
+  Volle LP bringen also 16.000 mehr je Gegner und kosten alle LP. Ertrag und Preis wachsen mit deinen LP gleich
+  [Schätzung: gleichmäßiger Anstieg; der Wirktext nennt nur die Enden], deshalb hängt die Antwort nicht am LP-Stand: Für
+  Schaden geht es nur, wenn die Gegner in der Linie zusammen 16.000 mal ihrem Anteil am Schaden mindestens auf deine
+  maximalen LP bringen – bei 60.000 LP vier Gegner –, und mindestens die Zahl aus „AoE Count“ (ab Werk 3) dort steht.
+  Darunter bleibt es Schutz: Bei wenig LP kostet es fast nichts, und die Heilung bleibt. Als Schutz geht es nur mit einem
+  Gegner in Reichweite deiner Waffenfertigkeiten, sonst stündest du nach 10 s noch bei 1 LP.
 - *Verstärkung nur für dich* (kein Radius im Blatt): Final Fantasia, Soul Resonance: im Kampf mit einem Gegner in
   Reichweite der Rotation.
 - *Schutz:* Phalanx, Mesotes, Sky High, Eventide: wo die Schwelle von Guard erreicht ist und Guard nicht reicht („PvP:
   Wechselwirkungen und Synergien“, *Schutz-Limit-Break und Guard*); Phalanx und Mesotes außerdem, wenn du in der kritischen Klasse stehst (effektive Gesundheit höchstens
   „HealthForDyingTanks“, Konzept 07, „Gefährdungsklassen statt einer Kette von Kurzschlüssen“). Sky High und Eventide
-  stehen damit unter zwei Arten; ob beide Bedingungen gelten oder eine vorgeht, legt das Konzept nicht fest (TODO,
-  „PvP: Bedingung von Sky High und Eventide zwischen Schaden und Schutz“).
+  gehen, wenn eine von beiden Bedingungen gilt, ihre eigene oder die des Schutzes.
 
 Die Aktionen, die ein Limit Break freischaltet (Blade of Faith, Disesteem, Star Prism, Flare Star …), führen die
 Rotationen schon. Der Limit-Break-Pfad greift deshalb nur, solange der Knopf einen Limit Break der Leiste trägt: den
@@ -476,6 +484,14 @@ eigenen oder einen, dessen Wirktext die volle Leiste verlangt (Summon Phoenix na
 Folgeaktion (A760). Sonst drückte er Terminal Trigger sofort nach Relentless Rush (Ende der Schadensminderung und des
 Schadens über Zeit nach weniger als 4 s) oder Sky Shatter mitten in Sky High (Ende der Unerreichbarkeit, gerade wenn sie
 als Flucht diente); beide lösen sich am Ende von selbst aus.
+
+*Optionen, Sky High und Eventide:* (0) beide für Schaden, sobald Gegner im Bereich stehen: Eventide nimmt dir bei drei
+Gegnern bis zu 60.000 LP für 48.000 Schaden mehr, und die Leiste fehlt, wenn Guard nicht geht. (A) beide nur als Schutz: Die
+volle Leiste liegt, solange dich niemand bedrängt, und Sky High verliert Einsätze, die denselben Schutz gebracht hätten. (B)
+Gewählt: je Limit Break, wann sein ganzer Wert ankommt. *Preis von (B):* Wer nie an die Schwelle von Guard kommt, drückt
+Eventide in kleinen Gefechten nicht. *Falsifikation:* (1) *Kein Defekt:* widerlegt, die Rechnung zu Eventide. (2) *Option
+falsch:* wenn du nach Eventide deine Waffenfertigkeiten nicht triffst (Stun, Gegner läuft weg); dann bleibt Recuperate. (3)
+*Ausgeliefert, und nichts ändert sich?* Bei Sky High nur, wenn dich niemand anvisiert und nur einer im Radius steht.
 
 *Optionen, Southern Cross:* (0) nur auf Gegner: ein Mitglied in der kritischen Klasse fällt, während 24.000 Heilung bereitliegen. (A) nur auf
 Mitglieder: Die Leiste wartet auf Not und lädt derweil nicht. (B) Gewählt: Not zuerst, sonst der größere Betrag in der Mitte.

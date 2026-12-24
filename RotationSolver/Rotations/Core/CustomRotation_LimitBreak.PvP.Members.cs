@@ -5,7 +5,8 @@ namespace RotationSolver.Rotations;
 public partial class CustomRotation
 {
 	// The same Limit Breaks once more, aimed at the party: an action looks for enemies or for members, not for both, and
-	// these two have a part for each (concept 25, "PvP: Limit Break", A1496).
+	// these have a part for each - Southern Cross, Summon Phoenix, and Eventide as a protection (concept 25, "PvP: Limit
+	// Break", A1496, A1497).
 	private static readonly Dictionary<uint, IBaseAction> _limitBreakOnMembers = [];
 
 	// The member the Southern Cross of this frame goes on; read by a condition that is not created per call.
@@ -99,6 +100,31 @@ public partial class CustomRotation
 		}
 
 		return sum;
+	}
+
+	private static readonly System.Text.RegularExpressions.Regex PotencyUpTo = new(@"Potency increases up to (?<value>\d[\d,]*)",
+		System.Text.RegularExpressions.RegexOptions.Compiled);
+
+	/// <summary>
+	/// Eventide's potency rises with the player's HP and takes all but one of them: both grow alike with his health, so at any
+	/// health it pays as an attack where the rise over the enemies it strikes covers his maximum HP. Below that it is kept
+	/// as a protection, which costs next to nothing at low HP (concept 25, "PvP: Limit Break", A1497).
+	/// </summary>
+	private static bool EventidePaysForHisHp(IBaseAction limitBreak)
+	{
+		if (Player == null || !ActionTooltip.TryStatedPotency(limitBreak.ID, out var least)
+			|| !ActionTooltip.TryStated(limitBreak.ID, PotencyUpTo, out var most))
+		{
+			return false;
+		}
+
+		var rise = 0f;
+		foreach (var enemy in limitBreak.Target.AffectedTargets)
+		{
+			rise += (most - least) * PvPDamageTaken.FactorOf(enemy);
+		}
+
+		return rise >= Player.MaxHp;
 	}
 
 	private static float ReachOf(uint row)

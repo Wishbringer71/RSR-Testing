@@ -127,14 +127,6 @@ Keine Wirkung im Kampf; ein frisch angelegter Branch ohne eigenen Commit wird ih
 gearbeitet werden kann. Ort: `check_sync_state.py`, Löschfälle der Remote-Branches.
 Nächster Schritt: Konstruktion im Konzept prüfen, dann Code. Konzept 24, „Zustand der Remote-Branches“.
 
-### PvP: Bedingung von Sky High und Eventide zwischen Schaden und Schutz · N
-
-Sky High und Eventide stehen unter einer Schadensart und unter Schutz; ob beide Bedingungen gelten oder eine vorgeht,
-ist nicht festgelegt. Geht der Limit Break für Schaden, fehlt er als Schutz, wenn Guard fällig wird.
-Ort: Limit-Break-Pfad in PvP.
-Nächster Schritt: im Loop festlegen, welche Bedingung gilt; dann Code.
-Konzept 25, „PvP: Limit Break“.
-
 ### WrathCombo: PvP-Regeln je Job nicht abgeglichen · N
 
 Konzept 25 führt WrathCombo als Quelle für PvP; ein Abgleich seiner PvP-Regeln mit den PvP-Rotationen je Job ist nicht
