@@ -43700,6 +43700,61 @@ Spuren 510 Halte, kein Fehlschlag. Unverändert.
 **Prüfgrad:** Compile, Prüfskripte (`check_emergency_heal_threat.py` mit sechs neuen Fehlerfällen, schlägt am alten Stand an).
 Im Spiel nicht beobachtet.
 
+### A1569 · Flächentabelle: Ein verwundbares Mitglied macht nicht mehr die ganze Landung unsauber (24.12.2026)
+
+**Anlass:** Upload vom 24.12.2026; Vorhersage `area-series-measured-whole` (A1401) traf nicht ein: „Explosion“ (#42286) lief als
+Serie, ihr Endstand ging nicht als saubere Messung ein.
+
+**Befund:** Sieben der acht Mitglieder trugen seit 20 s eine Verwundbarkeit, eines nicht. `IsCleanAreaReading` verlangte, dass
+niemand eine trägt. „Ersticken des Fleisches“ (#48882) stand nach sieben Messungen bei null sauberen, weil in einer Serie ein einziges Mitglied
+verwundbar war und in der anderen der Kampf vor ihrem Ende schloss. Gemessen in 29 Mitschnitten: 460 von 1224 Flächenlandungen auf
+mindestens drei Mitglieder trafen ein verwundbares, 457 davon auch ein anderes. Der Treffer auf den Verwundbaren war im Median 24 %
+höher (Nicht-Tanks, 423 Landungen; ein Viertel über 52 %).
+
+**Wirkung im Kampf:** Ein Wert ohne saubere Messung in der laufenden Spielversion gilt als unbestätigt: RSR gibt dem Angriff
+die Gruppenminderung, auch wo er klein ist, und ein zu hoher Altwert sinkt nicht. „Ersticken des Fleisches“ stand mit 100 % statt
+der gemessenen 66 %; RSR heilte fünfmal voraus, weil es „100 % of max HP“ erwartete.
+
+**Änderung:** Der höchste Wert hebt die Zahl weiter, auch von einem Verwundbaren. Daneben geht der höchste Wert der Übrigen als
+eigene saubere Messung ein, wenn unter ihnen ein Nicht-Tank ist. In einer Serie zählt, wer bei keiner Landung verwundbar war
+(`SoundSum`).
+
+**Verworfen:** den Verwundbaren gar nicht aufzunehmen (der Höchstwert schützt auch ihn); seinen Wert herunterzurechnen (die Höhe
+der Verwundbarkeit kennt RSR nicht).
+
+**Preis:** Stirbt der einzige Unverwundbare mitten in einer Serie, geht seine Teilsumme als zu kleine saubere Messung ein. Sie
+bestätigt den Eintrag, aber gelesen wird der Höchstwert; gesenkt wird erst nach mehreren gleichbleibenden Messungen.
+
+*Vorhersage:* `area-series-clean-beside-vulnerable` – nach „Ersticken des Fleisches“ im Clyteum steht „… over, … in all - one
+clean reading“; `area-series-measured-whole` trifft wieder ein.
+
+**Prüfgrad:** Compile, Prüfskript (`check_learned_writes.py`, sieben neue Fehlerfälle, schlägt am alten Stand an), Messung an 29
+Mitschnitten. Im Spiel nicht beobachtet.
+
+### A1570 · Trefferserie: Ein geschluckter Treffer zählt zur Serie (24.12.2026)
+
+**Anlass:** Upload vom 24.12.2026: Zwei von 14 Glocken lösten erst beim Ablauf aus (gesetzt 19:25:06 und 20:01:50).
+
+**Befund:** `HitSeries` zählte nur Treffer, die Gesundheit kosteten (A1281). Schluckte die Barriere des Weißmagiers sie ganz,
+stand die Serie nicht weiter. „Knallender Impakt“: drei Einschläge zu 0 %, der letzte 3,8 s vorbei, und RSR erwartete „6 trigger(s) to come“.
+„Vortex“: der letzte von fünf Einschlägen, „4 trigger(s) to come“. Dazu wuchs der gelernte Abstand auf rund das Doppelte: „Chemiebombe“ von
+3108 auf 5927 ms, „Vortex“ steht bei 2165 statt rund 1080 ms. „Vortex“ hat in acht von neun Serien der Mitschnitte fünf Treffer, RSR zählte vier. In
+allen Spuren gingen vielen der Glocken in eine Serie geschluckte Treffer voraus.
+
+**Wirkung im Kampf:** Die Glocke (180 s) fiel in eine Serie, die vorbei war, und fehlte bei der nächsten; die Gruppe bekam nur
+die Heilung beim Ablauf, 20 s später. Dasselbe gilt für Makrokosmos, Panhaima und Seraphenlehre, die dieselbe Zählung lesen.
+
+**Änderung:** Ein geschluckter Treffer zählt, sobald feststeht, dass die Barriere etwas verlor, zum Zeitpunkt seines
+Einschlags. Weil das erst nach dem nächsten Treffer bekannt sein kann, zählt die Serie aus der geordneten Liste ihrer Einschläge.
+
+**Preis:** Steht der Schild auch für die übrigen Treffer, erwartet RSR mehr Auslösungen, als kommen; die alte Zählung erwartete
+noch mehr. Zu lang gelernte Abstände bleiben, bis die Regeln der Schichten sie senken (Konzept 13, „Stufe 6“).
+
+*Vorhersage:* `hit-series-whole-length` – jede ganze Serie von „Vortex“ (#44399) endet mit „5 hits“.
+
+**Prüfgrad:** Compile, Prüfskript (`check_learned_writes.py`, drei neue Fehlerfälle), Messung an 29 Mitschnitten. Im Spiel nicht
+beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
@@ -44152,3 +44207,4 @@ geben den Stand vom 14.10.2026 wieder.
 | C295 | A1298 bis A1483: Messungen über „30 Mitschnitte“ | Widerrufen in A1485: Es waren 27 verschiedene, einer dreifach und einer doppelt gezählt; die berichtigten Werte stehen dort und in den Konzepten | A1485 |
 | C296 | Eine Kombo ist rund 715 bis 920 Potenz wert, und ab zwei Gegnern lohnt es, die Äxte für den Abschluss zu halten (A889) | Widerrufen in A1533: Der Zusatzschaden ist ein Vielfaches des Schadens der schließenden Fertigkeit; Halten verliert auch bei drei Gegnern | A1533 |
 | C297 | Unter rund 8100 MP läuft bei Lucid Dreaming nichts über, solange der Heiler wirkt; die Linie steht deshalb auf 8000 (A1482) | Widerrufen in A1566: Gemessen verfallen bei 8000 je Einsatz 619 bis 796 der 3850 MP, weil Heiler weniger ausgeben als durchgehendes Angreifen kostet | A1566 |
+| C298 | Ein Treffer, den die Barriere ganz schluckt, zählt nicht zur Trefferserie, weil er die Glocke nicht auslöst (A1281) | Widerrufen in A1570: Er löst sie nicht aus, aber die Serie ist um einen Treffer weiter; ohne ihn fiel die Glocke in beendete Serien, und gelernte Abstände verdoppelten sich | A1570 |

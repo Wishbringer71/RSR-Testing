@@ -69,6 +69,10 @@ SERIES_MEASURES = (
     (HIT_SERIES, 'the rise of a hit series measured unclean', re.compile(
         r'void\s+Rise\([^)]*\)\s*\{.*?MeasureHitSeries\(actionId,\s*series\.Counted,\s*gap,\s*series\.Share,\s*false\)',
         re.S)),
+    (HIT_SERIES, 'a hit a barrier swallowed counted into its series when it landed', re.compile(
+        r'void\s+AddAbsorbed\([^)]*\bDateTime\s+at\b[^)]*\)\s*\{(?:(?!\bstatic\b).)*?\bLand\(actionId,\s*at,', re.S)),
+    (HIT_SERIES, 'the hits of a series counted in the order they landed', re.compile(
+        r'void\s+Land\(uint[^)]*\)\s*\{(?:(?!\bstatic\b).)*?series\.Land\(at\);', re.S)),
     (HIT_SERIES, 'the series closed when its window passed', re.compile(
         r'if\s*\(\s*_open\.Remove\(id,\s*out\s+var\s+ended\)\s*\)\s*\{\s*Close\(id,\s*ended\);')),
     (AREA_SERIES, 'the whole area series span measured clean at its end', re.compile(
@@ -77,10 +81,18 @@ SERIES_MEASURES = (
         r'var\s+cut\s*=\s*!DataCenter\.InCombat\s*\|\|\s*!DataCenter\.PartyMembers\.Exists\(.*?series\.Cut\s*\|=\s*cut\b', re.S)),
     (AREA_SERIES, 'the whole sum of an area series measured clean at its end', re.compile(
         r'void\s+CloseAreaSeries\([^)]*\)\s*\{(?:(?!\bstatic\b).)*?series\.Owed\s*&&\s*series\.Clean\s*&&\s*!series\.Cut\s*\)\s*\{\s*'
-        r'OtherConfiguration\.MeasureAreaShare\(listed,\s*series\.Highest,\s*true\)', re.S)),
+        r'OtherConfiguration\.MeasureAreaShare\(listed,\s*series\.Sound,\s*true\)', re.S)),
     (AREA_SERIES, 'a running sum of an area series measured unclean', re.compile(
-        r'MeasureAreaShare\(id,\s*highest,\s*NoteSeriesReading\(id,\s*highest,\s*clean\)\).*?return\s+clean\s*&&\s*!series\.Owed;',
-        re.S)),
+        r'var\s+counts\s*=\s*NoteSeriesReading\(id,\s*sound,\s*clean\s*&&\s*sound\s*>\s*0f\);\s*'
+        r'OtherConfiguration\.MeasureAreaShare\(id,\s*highest,\s*counts\s*&&\s*sound\s*>=\s*highest\);'
+        r'.*?return\s+clean\s*&&\s*!series\.Owed;', re.S)),
+    (AREA_SERIES, 'the hardest hit on a member without a vulnerability measured clean beside a higher one with it', re.compile(
+        r'if\s*\(\s*counts\s*&&\s*sound\s*<\s*highest\s*\)\s*\{\s*OtherConfiguration\.MeasureAreaShare\(id,\s*sound,\s*true\);')),
+    (AREA_SERIES, 'the vulnerable members left out of the clean reading', re.compile(
+        r'float\s+SoundSum\([^)]*\)\s*\{(?:(?!\bstatic\b).)*?if\s*\(\s*!series\.Vulnerable\.Contains\(member\)\s*\)\s*\{\s*'
+        r'sound\s*=\s*Math\.Max\(sound,\s*sum\);\s*party\s*\|=\s*!series\.Tanks\.Contains\(member\);', re.S)),
+    (AREA_SERIES, 'a member vulnerable at one landing left out of the whole series', re.compile(
+        r'series\.Vulnerable\.UnionWith\(landing\.Vulnerable\);.*?sound\s*=\s*SoundSum\(series\);', re.S)),
     (AREA_SERIES, 'an area series closed when the next one starts', re.compile(
         r'if\s*\(\s*fresh\s*\)\s*\{.*?CloseAreaSeries\(listed,\s*series\);.*?series\s*=\s*new\s+AreaSeries', re.S)),
     (AREA_SERIES, 'an area series closed once nothing can follow it', re.compile(
@@ -198,6 +210,8 @@ def self_test():
             {
                 if (series.Counted > 1) { OtherConfiguration.MeasureHitSeries(actionId, series.Counted, Milliseconds(series.LongestGap), series.Share, !series.Cut); }
             }
+            internal static void AddAbsorbed(uint actionId, DateTime at, float unmitigatedShare) { Land(actionId, at, share); }
+            private static void Land(uint actionId, DateTime at, float share) { series.Share += share; series.Land(at); }
             internal static void CutShort() { foreach (var (id, series) in _open) { series.Cut |= !Over(id, series, now); } }
             internal static void Update() { if (Player.Object?.IsDead == true) { CutShort(); } }''',
         COMBAT: '''
@@ -206,12 +220,23 @@ def self_test():
                 HitSeries.CutShort();
             }''',
         AREA_SERIES: '''
-            OtherConfiguration.MeasureAreaShare(id, highest, NoteSeriesReading(id, highest, clean));
+            var counts = NoteSeriesReading(id, sound, clean && sound > 0f);
+            OtherConfiguration.MeasureAreaShare(id, highest, counts && sound >= highest);
+            if (counts && sound < highest) { OtherConfiguration.MeasureAreaShare(id, sound, true); }
+            private static float SoundSum(AreaSeries series)
+            {
+                foreach (var (member, sum) in series.Sums)
+                {
+                    if (!series.Vulnerable.Contains(member)) { sound = Math.Max(sound, sum); party |= !series.Tanks.Contains(member); }
+                }
+            }
+            series.Vulnerable.UnionWith(landing.Vulnerable);
+            sound = SoundSum(series);
             private static bool NoteSeriesReading(uint listed, float sum, bool clean) { return clean && !series.Owed; }
             private static void CloseAreaSeries(uint listed, AreaSeries series)
             {
                 if (series.Last > series.First) { OtherConfiguration.MeasureAreaSeriesSpan(listed, span, !series.Cut); }
-                if (series.Owed && series.Clean && !series.Cut) { OtherConfiguration.MeasureAreaShare(listed, series.Highest, true); }
+                if (series.Owed && series.Clean && !series.Cut) { OtherConfiguration.MeasureAreaShare(listed, series.Sound, true); }
             }
             internal static void CloseEndedAreaSeries()
             {
@@ -330,12 +355,24 @@ def self_test():
         (STORE, 'revision: HitSeriesShareRevision)', ')', 'the learned file of HitSeriesShareOnPlayer loaded through its revision'),
         (STORE, 'RevisedStore<float> HitSeriesShareRevision', 'RevisedStore<float> SeriesShareRevision',
          'the revision of HitSeriesShareOnPlayer'),
+        (HIT_SERIES, 'Land(actionId, at, share);', 'series.Share += share;', 'a hit a barrier swallowed counted into its series when it landed'),
+        (HIT_SERIES, 'Land(actionId, at, share);', 'Land(actionId, DateTime.Now, share);',
+         'a hit a barrier swallowed counted into its series when it landed'),
+        (HIT_SERIES, 'series.Land(at);', '', 'the hits of a series counted in the order they landed'),
         (HIT_SERIES, 'Close(id, ended);', '', 'the series closed when its window passed'),
         (AREA_SERIES, 'MeasureAreaSeriesSpan(listed, span, !series.Cut)', 'MeasureAreaSeriesSpan(listed, span, false)',
          'the whole area series span measured clean at its end'),
-        (AREA_SERIES, 'MeasureAreaShare(listed, series.Highest, true)', 'MeasureAreaShare(listed, series.Highest, false)',
+        (AREA_SERIES, 'MeasureAreaShare(listed, series.Sound, true)', 'MeasureAreaShare(listed, series.Sound, false)',
          'the whole sum of an area series measured clean at its end'),
-        (AREA_SERIES, 'NoteSeriesReading(id, highest, clean));', 'clean);', 'a running sum of an area series measured unclean'),
+        (AREA_SERIES, 'NoteSeriesReading(id, sound, clean && sound > 0f)', 'clean', 'a running sum of an area series measured unclean'),
+        (AREA_SERIES, 'highest, counts && sound >= highest)', 'highest, counts)', 'a running sum of an area series measured unclean'),
+        (AREA_SERIES, 'clean && sound > 0f', 'clean', 'a running sum of an area series measured unclean'),
+        (AREA_SERIES, 'if (counts && sound < highest) {', 'if (sound < highest) {',
+         'the hardest hit on a member without a vulnerability measured clean beside a higher one with it'),
+        (AREA_SERIES, 'if (!series.Vulnerable.Contains(member)) {', '{', 'the vulnerable members left out of the clean reading'),
+        (AREA_SERIES, 'party |= !series.Tanks.Contains(member);', 'party = true;', 'the vulnerable members left out of the clean reading'),
+        (AREA_SERIES, 'series.Vulnerable.UnionWith(landing.Vulnerable);', '',
+         'a member vulnerable at one landing left out of the whole series'),
         (AREA_SERIES, 'return clean && !series.Owed;', 'return clean;', 'a running sum of an area series measured unclean'),
         (AREA_SERIES, 'if (series != null) { CloseAreaSeries(listed, series); }', '', 'an area series closed when the next one starts'),
         (AREA_SERIES, '_ = _areaSeries.Remove(listed);', '', 'an area series closed once nothing can follow it'),

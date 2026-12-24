@@ -10,5 +10,11 @@ What this release changes in the fight. For the whole distance from upstream, se
   counts, so the 180 s heal is still there when it is needed.
 
 ## White Mage
+- **Liturgy of the Bell no longer goes into a series of hits that is already over.** Hits your barrier swallowed whole
+  were not counted, so RSR expected more to come and placed the bell after the last one, where it healed only when it ran
+  out. The same count serves Macrocosmos, Panhaima and Seraphism.
 
 ## All jobs
+- **Learned area damage gets confirmed sooner.** One member with Vulnerability Up made the whole hit count as unreliable,
+  so RSR kept spending party mitigation on small attacks and kept figures that were too high. The members without
+  the debuff now give the reliable figure. The highest hit still counts for protection.

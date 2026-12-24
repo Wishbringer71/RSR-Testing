@@ -821,9 +821,14 @@ Abklingzeit 180 s.
   nur steigend; das erste Treffen lehrt. Eine Serie auf ihm allein zählt nicht – die Glocke heilt die Gruppe. Ein
   Treffer, den eine Barriere ganz schluckt, löst die Glocke nicht aus
   („The healing blossom will not heal if damage is entirely absorbed by barriers", Fan-Wiki consolegameswiki, gelesen
-  25.10.2026) und zählt deshalb nicht als Auslösung: Das Spiel meldet ihn mit null, und `HitSeries` zählt nur Treffer mit
-  Betrag (A1281). In den Gesamtschaden der Serie geht er ein: Ohne die Barriere hätte er die Gruppe getroffen (*Die Menge
-  der Serie*). Die meisten Serien in seinen Kämpfen sind Sofortaktionen ohne Wirkzeit, die die
+  25.10.2026). In die Zahl der Serie geht er trotzdem ein, sobald feststeht, dass die Barriere etwas verlor, zum
+  Zeitpunkt seines Einschlags, ebenso in ihren Gesamtschaden: Die Länge der Serie gehört dem Gegner, nicht dem Schild,
+  und „noch ausstehend“ ist die gelernte Länge weniger das, was gelandet ist. Zählte er nicht, stünde die Serie nach drei
+  geschluckten Treffern noch bei null: Am 24.12.2026 fiel die Glocke 3,8 s nach dem letzten von drei Einschlägen von
+  „Knallender Impakt“ („6 trigger(s) to come“) und beim letzten der fünf von „Vortex“ („4 trigger(s) to come“); beide
+  lösten nur beim Ablauf aus. Dazu verdoppelte ein geschluckter Treffer in der Mitte den gelernten Abstand („Chemiebombe“
+  3,1 auf 5,9 s), und jede spätere Serie galt so viel länger als laufend. *Preis:* Steht der Schild auch für die übrigen
+  Treffer, erwartet RSR mehr Auslösungen, als kommen; ohne die Zählung erwartete es noch mehr. Die meisten Serien in seinen Kämpfen sind Sofortaktionen ohne Wirkzeit, die die
   Flächentabelle gar nicht misst (Konzept 13, „Treffer unter einer anderen Id als der Cast"); für sie bleibt der erste Treffer der
   früheste Zeitpunkt. Unter Stufe 90 gibt es die Glocke nicht (Job-Guide); dort ändert keine Regel zu ihr etwas.
 - *Erkennen und speichern* (seine Frage vom 25.10.2026, wie solche Mechaniken als anwendbar abgelegt werden): Das tut
@@ -834,7 +839,7 @@ Abklingzeit 180 s.
   derselben Aktion abzuleiten. Ob solche Casts zusammen genommen werden (Türme) oder einzeln auszuweichen sind
   (nacheinander fallende Flächen), zeigt der Cast nicht, und eine Glocke vor einer ausgewichenen Folge heilt niemanden,
   bei 180 s Abklingzeit. Gelernt wird nur, was ihn und die Gruppe tatsächlich getroffen hat.
-- *Wann eine Serie vorbei ist (A732):* sobald seit ihrem letzten gezählten Treffer mehr Zeit vergangen ist als der
+- *Wann eine Serie vorbei ist (A732):* sobald seit ihrem letzten gezählten Treffer – geschluckte eingeschlossen – mehr Zeit vergangen ist als der
   größte Abstand zwischen zwei gezählten Treffern, den RSR bei dieser Aktion je gemessen hat
   (`HitSeriesGapOnPlayer.json`, nur steigend). Bis dahin gilt sie bis zum Ende der Glockendauer. Grund: Die gelernte
   Zahl ist der Höchstwert über alle Treffen. Fällt eine Serie kürzer aus – ein Teil wurde ausgewichen, zwei Gegner

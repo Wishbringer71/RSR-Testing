@@ -1912,7 +1912,10 @@ deshalb nicht abgelegt (A452), ebenso eine Messung in einer Gruppe ohne Beschrä
 
 **Verwundbarkeitsstapel verfälschen nach oben.** Zutreffend, und die Fehlerrichtung ist die sichere:
 Überschätzung kostet eine Abklingzeit, die dem nächsten Treffer fehlen kann (Abschnitt „Maßstab: wofür ein gelernter
-Wert gelesen wird“), Unterschätzung trifft ein Mitglied ohne Schutz.
+Wert gelesen wird“), Unterschätzung trifft ein Mitglied ohne Schutz. Der Höchstwert nimmt deshalb auch den Treffer auf
+ein verwundbares Mitglied. Als saubere Messung zählt daneben, was die Übrigen nahmen (Stufe 1, „Messung: jede, nicht nur
+eine Erhöhung“): In 29 Mitschnitten trafen 460 von 1224 Flächenlandungen mindestens ein verwundbares Mitglied, 457 davon
+auch ein anderes; der Treffer auf den Verwundbaren war im Median um 24 % höher.
 
 **Die Rechnung misst am falschen Mittel.** Was `DefenseArea` auslöst, ist überwiegend prozentuale
 Minderung und nicht Absorption, während „Puffer minus Einschlag" Absorption beschreibt. Zutreffend und
@@ -2206,7 +2209,8 @@ Wert Schutz einsparen.
 **2. Eintrag.** Je Eintrag zwei Schichten, die laufende und die übernommene, je mit: Revision, höchster Messung, Zahl
 der Messungen, Zahl der sauberen Messungen, niedrigster und höchster sauberer Messung. *Sauber* heißt: ohne Schadensplus
 am Gegner, ohne Verwundbarkeit auf dem Gemessenen – beides verfälscht nach oben und weitet sonst die Streuung, an der
-Regel 5 die Varianten einer Aktion erkennt –, und ohne einen geschluckten Teil, der offen blieb. Eine Messung ohne
+Regel 5 die Varianten einer Aktion erkennt –, und ohne einen geschluckten Teil, der offen blieb. Bei einer Fläche ist der
+Gemessene das am härtesten getroffene Mitglied ohne Verwundbarkeit, nicht die ganze Gruppe. Eine Messung ohne
 Stufensynchronisation wird gar nicht abgelegt (Regel 8). Dazu ein dritter Platz für einen widerlegten Wert (gelöscht
 wird er nicht, nur nicht mehr gelesen) und der Name des Wirkenden (Blattzeile, für die Anzeige; für die Aktionsspeicher
 in einer eigenen Datei, Abschnitt „Stufe 5: Anzeige (Regel 10)“, *Wirkender und Gebiet*). Mehr Schichten entstehen nicht: Ein
@@ -2416,8 +2420,17 @@ Verfahren 0).
 jede Messung, die er ablegen würde, mit ihrem Wert und ob sie sauber ist; Höchstwert und Zählung führt der Speicher.
 Ohne das bliebe nach einem Patch jede unveränderte Aktion übernommen, bis ein Treffer ihren alten Höchstwert überböte.
 - *Fläche:* jede Landung, die einen Anteil über 0 misst, und die Bewertung 0 einer Aktion ohne Wert (A366) – dieselben
-  Bedingungen wie für die alte Datei, ohne „nur höher". Sauber: der Wirkende ohne Schadensplus und kein gemessenes
-  Mitglied mit Verwundbarkeit; die Minderung, die `MitigationFactor` herausrechnet, kennt beide nicht. Eine
+  Bedingungen wie für die alte Datei, ohne „nur höher". Sauber: der Wirkende ohne Schadensplus und der Wert eines
+  Mitglieds ohne Verwundbarkeit; die Minderung, die `MitigationFactor` herausrechnet, kennt beide nicht. Trägt ein
+  getroffenes Mitglied eine Verwundbarkeit, hebt der höchste Wert die Zahl unsauber, und der höchste Wert der Übrigen
+  geht als eigene saubere Messung ein, wenn unter ihnen ein Nicht-Tank ist (ein Tank nimmt vom selben Treffer einen
+  kleineren Anteil). *Im Kampf:* Ein einziges Mitglied, das eine Mechanik verfehlt hat, machte sonst jede Landung der
+  nächsten Minute unsauber: „Explosion“ (#42286) hatte nach drei, „Ersticken des Fleisches“ (#48882) nach sieben Messungen
+  keine saubere. Ohne saubere Messung – am 24.12.2026 bei 15 der 44 gemessenen Aktionen, aus diesem und den anderen
+  Gründen – gilt ein Wert als unbestätigt: RSR gibt dem Angriff die Minderung, auch wo er klein ist, und ein zu hoher
+  Altwert sinkt nicht. *Verworfen:* den Treffer auf den
+  Verwundbaren gar nicht aufzunehmen – der Höchstwert schützt auch ihn, und er fällt oft in Mechaniken, die alle
+  verwundbar machen; durch die Verwundbarkeit zu teilen – ihre Höhe kennt RSR nicht. Eine
   Verwundbarkeit, die erst der Treffer legt, macht die Messung unsauber, wo sie beim Eintreffen schon steht – das zählt
   eine saubere zu wenig: In der laufenden Schicht hemmt das Regel 5, nach dem nächsten Versionssprung in der
   übernommenen lockert es sie (eine Widerlegung braucht dann eine saubere Messung weniger); tritt es bei einer Aktion in
@@ -2670,7 +2683,8 @@ Einträge.
 - *Ohne Stufensynchronisation* wird nichts abgelegt (Regel 8), also senkt nichts.
 - *Flächenserien* (A349, A1401): Eine Aktion, die schon als Serie bekannt ist (`AreaSeriesSpan`), legt jede laufende Summe
   als unsaubere Messung ab: Sie hebt den Wert sofort, zählt aber weder zur Streuung noch für eine Widerlegung. Endet die
-  Serie, geht ihr Endstand als eine saubere Messung ein, wenn jede ihrer Landungen sauber war. Sie endet, wenn seit ihrer
+  Serie, geht ihr Endstand als eine saubere Messung ein, wenn jede ihrer Landungen sauber war: die höchste Summe eines
+  Mitglieds, das bei keiner ihrer Landungen verwundbar war. Sie endet, wenn seit ihrer
   letzten Landung mehr als ihre Wirkzeit vergangen ist oder derselbe anvisierbare Gegner sie neu wirkt; mit ihr endet die
   Messung ihrer Dauer (Stufe 6). So senken die Regeln 5, 5b und der gleichbleibende Abfall eine Serie wie
   einen einzelnen Treffer, auch eine aus der alten Datei.
