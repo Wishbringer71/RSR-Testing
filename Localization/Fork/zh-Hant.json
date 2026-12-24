@@ -134,7 +134,6 @@
   "All targets when solo, or previously engaged.": "單人時為所有目標，否則為已交戰的目標。",
   "Alliance Raid": "團隊任務",
   "Allow Hissatsu Soten to be used on any target regardless of distance (good luck)": "允許不論距離對任何目標使用必殺劍·早天（祝你好運）",
-  "Allow Mineuchi to be used on any target rather than just targets that already have Kuzushi status.": "允許對任何目標使用刀背擊打，而不只是已有崩破狀態的目標。",
   "Allow Sacred Soil while moving if fighting a boss": "與首領戰鬥時，允許在移動中使用野戰治療陣",
   "Allow Uncoiled Fury and Writhing Snap to overwrite oGCDs when at range": "在遠距離時，允許飛蛇之尾與飛蛇之牙覆蓋 oGCD",
   "Allow intercepting this action": "允許攔截此技能",
@@ -2773,5 +2772,7 @@
   "When RSR turned off because you died, it comes back on as it was once you return to the match.\nOff: RSR stays off until you turn it on.": "若 RSR 因你陣亡而關閉，返回對局後會按原狀態重新開啟。\n關閉：RSR 保持關閉，直到你手動開啟。",
   "In PvP members are always healed: its heals cost no MP and are ready again within seconds.": "PvP 中始終會治療：其治療不消耗 MP，數秒內即可再次使用。",
   "In combat, automatic healing stops when the enemies' average time to kill is below this. Not in PvP, where enemies come back.": "戰鬥中，敵人的平均擊殺時間低於此值時，停止自動治療。PvP 中敵人會復活，因此不適用。",
-  "In a fight: RSR does not attack an enemy whose spikes, counter or reflection would turn your kind of attack back on you.\nAn action that removes that status may still target it, and in PvP a hit that kills or is the better trade.\nOff: RSR attacks it and takes the damage it returns.": "戰鬥中：若敵人的尖刺、反擊或反射會把你這類攻擊的傷害反彈給你，RSR 就不攻擊牠。\n能解除該狀態的技能仍可以牠為目標。PvP 中，能擊殺或收益更大的攻擊也可以。\n關閉：RSR 照常攻擊，並承受反彈的傷害。"
+  "In a fight: RSR does not attack an enemy whose spikes, counter or reflection would turn your kind of attack back on you.\nAn action that removes that status may still target it, and in PvP a hit that kills or is the better trade.\nOff: RSR attacks it and takes the damage it returns.": "戰鬥中：若敵人的尖刺、反擊或反射會把你這類攻擊的傷害反彈給你，RSR 就不攻擊牠。\n能解除該狀態的技能仍可以牠為目標。PvP 中，能擊殺或收益更大的攻擊也可以。\n關閉：RSR 照常攻擊，並承受反彈的傷害。",
+  "Use Mineuchi on any target as soon as it is ready": "刀背擊打就緒後立即對任何目標使用",
+  "In a fight: Mineuchi stuns and marks whoever stands in reach, but may be missing when Hissatsu: Chiten marks an attacker with Kuzushi.\nOff: it goes on a target with Kuzushi, on any other only when it is back before the next Chiten.": "戰鬥中：刀背擊打會擊暈並削弱範圍內的目標，但在必殺劍·地天給攻擊者附加崩破時可能尚未就緒。\n關閉：對處於崩破狀態的目標使用，對其他目標僅在下一次地天之前能夠冷卻完畢時使用。"
 }

@@ -134,7 +134,6 @@
   "All targets when solo, or previously engaged.": "ソロのときはすべてのターゲット、それ以外は交戦済みのターゲット",
   "Alliance Raid": "アライアンスレイド",
   "Allow Hissatsu Soten to be used on any target regardless of distance (good luck)": "距離に関係なく、どのターゲットにも必殺剣・早天を使えるようにする（幸運を祈る）",
-  "Allow Mineuchi to be used on any target rather than just targets that already have Kuzushi status.": "「崩し」が付いているターゲットだけでなく、どのターゲットにも峰打ちを使えるようにする",
   "Allow Sacred Soil while moving if fighting a boss": "ボス戦では移動中でも野戦治療の陣を許可する",
   "Allow Uncoiled Fury and Writhing Snap to overwrite oGCDs when at range": "離れているとき、飛蛇の尾と飛蛇の牙がoGCDに割り込むことを許可する",
   "Allow intercepting this action": "このアクションのインターセプトを許可する",
@@ -2773,5 +2772,7 @@
   "When RSR turned off because you died, it comes back on as it was once you return to the match.\nOff: RSR stays off until you turn it on.": "戦闘不能でRSRがオフになった場合、試合に復帰すると元の状態でオンに戻ります。\nオフ：自分でオンにするまでRSRはオフのままです。",
   "In PvP members are always healed: its heals cost no MP and are ready again within seconds.": "PvPでは常に回復します。PvPの回復はMPを消費せず、数秒で再使用できます。",
   "In combat, automatic healing stops when the enemies' average time to kill is below this. Not in PvP, where enemies come back.": "戦闘中、敵の撃破までの平均時間がこれを下回ると、自動回復を止めます。PvPでは敵が復帰するため適用されません。",
-  "In a fight: RSR does not attack an enemy whose spikes, counter or reflection would turn your kind of attack back on you.\nAn action that removes that status may still target it, and in PvP a hit that kills or is the better trade.\nOff: RSR attacks it and takes the damage it returns.": "実戦での動作：スパイク、カウンター、反射によって自分の種類の攻撃を跳ね返す敵を、RSRは攻撃しません。\nそのステータスを消すアクションは使うことがあります。PvPでは、倒せる攻撃や損得で勝る攻撃も対象にします。\nオフ：RSRは攻撃し、跳ね返ったダメージを受けます。"
+  "In a fight: RSR does not attack an enemy whose spikes, counter or reflection would turn your kind of attack back on you.\nAn action that removes that status may still target it, and in PvP a hit that kills or is the better trade.\nOff: RSR attacks it and takes the damage it returns.": "実戦での動作：スパイク、カウンター、反射によって自分の種類の攻撃を跳ね返す敵を、RSRは攻撃しません。\nそのステータスを消すアクションは使うことがあります。PvPでは、倒せる攻撃や損得で勝る攻撃も対象にします。\nオフ：RSRは攻撃し、跳ね返ったダメージを受けます。",
+  "Use Mineuchi on any target as soon as it is ready": "峰打ちを使用可能になり次第、どのターゲットにも使う",
+  "In a fight: Mineuchi stuns and marks whoever stands in reach, but may be missing when Hissatsu: Chiten marks an attacker with Kuzushi.\nOff: it goes on a target with Kuzushi, on any other only when it is back before the next Chiten.": "戦闘中：峰打ちは届くターゲットをスタンさせて弱らせますが、必殺剣・地天が攻撃者に「崩し」を付けたときに使えないことがあります。\nオフ：「崩し」が付いているターゲットに使い、それ以外には次の地天までにリキャストが戻る場合だけ使います。"
 }

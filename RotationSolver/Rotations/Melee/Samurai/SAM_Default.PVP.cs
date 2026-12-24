@@ -14,7 +14,8 @@ public sealed class SAM_DefaultPvP : SamuraiRotation
 	[RotationConfig(CombatType.PvP, Name = "Enemy health threshold needed for Smite use")]
 	public float SmitePvPPercent { get; set; } = 0.5f;
 
-	[RotationConfig(CombatType.PvP, Name = "Allow Mineuchi to be used on any target rather than just targets that already have Kuzushi status.")]
+	[RotationConfig(CombatType.PvP, Name = "Use Mineuchi on any target as soon as it is ready",
+		Tooltip = "In a fight: Mineuchi stuns and marks whoever stands in reach, but may be missing when Hissatsu: Chiten marks an attacker with Kuzushi.\nOff: it goes on a target with Kuzushi, on any other only when it is back before the next Chiten.")]
 	public bool MineuchiAny { get; set; } = false;
 
 	[RotationConfig(CombatType.PvP, Name = "Allow Hissatsu Soten to be used on any target regardless of distance (good luck)")]
@@ -63,7 +64,7 @@ public sealed class SAM_DefaultPvP : SamuraiRotation
 
 	protected override bool DefenseSingleAbility(IAction nextGCD, out IAction? action)
 	{
-		if (HissatsuChitenPvP.CanUse(out action))
+		if (HissatsuChitenPvP.CanUse(out action) && ChitenPays())
 		{
 			return true;
 		}
@@ -88,14 +89,15 @@ public sealed class SAM_DefaultPvP : SamuraiRotation
 			return true;
 		}
 
-		if (MineuchiPvP.CanUse(out action, skipTargetStatusNeedCheck: MineuchiAny))
+		if (MineuchiPvP.CanUse(out action)
+			|| ((MineuchiAny || MineuchiIsBackForChiten()) && MineuchiPvP.CanUse(out action, skipTargetStatusNeedCheck: true)))
 		{
 			return true;
 		}
 
 		if (HissatsuChitenPvP.CanUse(out action))
 		{
-			if (HasHostilesInRange)
+			if (ChitenPays())
 			{
 				return true;
 			}

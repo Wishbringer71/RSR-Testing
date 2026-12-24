@@ -134,7 +134,6 @@
   "All targets when solo, or previously engaged.": "혼자일 때는 모든 대상, 그 외에는 이미 교전 중인 대상",
   "Alliance Raid": "연합 레이드",
   "Allow Hissatsu Soten to be used on any target regardless of distance (good luck)": "거리와 관계없이 모든 대상에게 필살검: 조천 사용 허용 (행운을 빕니다)",
-  "Allow Mineuchi to be used on any target rather than just targets that already have Kuzushi status.": "이미 무너짐 상태인 대상뿐 아니라 모든 대상에게 칼등치기 사용 허용",
   "Allow Sacred Soil while moving if fighting a boss": "보스와 싸우는 중이면 이동 중에도 야전치유진 사용 허용",
   "Allow Uncoiled Fury and Writhing Snap to overwrite oGCDs when at range": "거리가 떨어져 있으면 날뱀의 꼬리와 날뱀의 송곳니가 oGCD보다 우선하도록 허용",
   "Allow intercepting this action": "이 기술 가로채기 허용",
@@ -2773,5 +2772,7 @@
   "When RSR turned off because you died, it comes back on as it was once you return to the match.\nOff: RSR stays off until you turn it on.": "사망으로 RSR이 꺼졌다면 경기에 복귀했을 때 이전 상태로 다시 켜집니다.\n끔: 직접 켤 때까지 RSR은 꺼져 있습니다.",
   "In PvP members are always healed: its heals cost no MP and are ready again within seconds.": "PvP에서는 항상 치유합니다. PvP 치유는 MP를 쓰지 않고 몇 초 안에 다시 준비됩니다.",
   "In combat, automatic healing stops when the enemies' average time to kill is below this. Not in PvP, where enemies come back.": "전투 중 적의 평균 예상 처치 시간이 이 값보다 짧으면 자동 회복을 멈춥니다. 적이 부활하는 PvP에서는 적용되지 않습니다.",
-  "In a fight: RSR does not attack an enemy whose spikes, counter or reflection would turn your kind of attack back on you.\nAn action that removes that status may still target it, and in PvP a hit that kills or is the better trade.\nOff: RSR attacks it and takes the damage it returns.": "전투 중: 가시, 반격, 반사 효과로 자신의 공격 유형을 되돌려 줄 적은 RSR이 공격하지 않습니다.\n그 효과를 제거하는 기술은 대상으로 삼을 수 있습니다. PvP에서는 처치하거나 이득이 더 큰 공격도 대상으로 삼습니다.\n꺼짐: 그대로 공격하고 되돌아오는 피해를 받습니다."
+  "In a fight: RSR does not attack an enemy whose spikes, counter or reflection would turn your kind of attack back on you.\nAn action that removes that status may still target it, and in PvP a hit that kills or is the better trade.\nOff: RSR attacks it and takes the damage it returns.": "전투 중: 가시, 반격, 반사 효과로 자신의 공격 유형을 되돌려 줄 적은 RSR이 공격하지 않습니다.\n그 효과를 제거하는 기술은 대상으로 삼을 수 있습니다. PvP에서는 처치하거나 이득이 더 큰 공격도 대상으로 삼습니다.\n꺼짐: 그대로 공격하고 되돌아오는 피해를 받습니다.",
+  "Use Mineuchi on any target as soon as it is ready": "칼등치기를 사용할 수 있는 즉시 모든 대상에게 사용",
+  "In a fight: Mineuchi stuns and marks whoever stands in reach, but may be missing when Hissatsu: Chiten marks an attacker with Kuzushi.\nOff: it goes on a target with Kuzushi, on any other only when it is back before the next Chiten.": "전투 중: 칼등치기가 닿는 대상을 기절시키고 약화하지만, 필살검: 지천이 공격자에게 무너짐을 걸었을 때 쓸 수 없을 수 있습니다.\n끔: 무너짐 상태인 대상에게 사용하고, 그 밖의 대상에게는 다음 지천 전에 다시 쓸 수 있을 때만 사용합니다."
 }

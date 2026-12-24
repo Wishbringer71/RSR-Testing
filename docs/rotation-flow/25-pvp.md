@@ -575,6 +575,26 @@ sind Prioritätslisten von Upstream; was hier nicht steht, ist geprüft und ohne
   - *Falsifikation:* (1) *Kein Defekt:* widerlegt, keine Stelle rief Snake Scales auf. (2) *Option falsch:* wenn das Festhalten
     öfter tötet, als die Minderung rettet; unter ihr trifft dich die Hälfte, und Guard bleibt möglich (A1343). (3) *Ausgeliefert,
     und nichts ändert sich?* Wenn dich niemand anwählt oder du nur aus der Ferne kämpfst.
+- *Samurai, Hissatsu: Chiten und Mineuchi (A1500):* Chiten (24 s Abklingzeit) senkt 4 s lang den Schaden um 33 %, gibt je
+  erlittenem Treffer 4.000 zurück und setzt Kuzushi auf den Angreifer (+25 % deines Schadens, 4 s; die Bedingung für Zantetsuken);
+  dazu kommt in jedem Fall Zanshin (6.000 auf alle in 8 y, heilt den vollen Schaden). Mineuchi (16 s) trifft mit 2.000, betäubt 2 s und setzt Debana (+15 %, 4 s) oder
+  verlängert Kuzushi.
+  - *Befund:* Chiten ging, sobald ein Gegner in Nahkampfreichweite stand, auch wenn dich niemand angriff; Kuzushi blieb dann aus, und mit
+    ihm der sichere Kill einer vollen Leiste. Mineuchi ging ab Werk nur auf ein Ziel mit Kuzushi; ohne eines blieb es den ganzen Kampf liegen.
+  - *Chiten* geht, wenn ein Gegner dich zum Ziel hat. Ohne Angreifer geht es bei einem Gegner in Nahkampfreichweite nur, solange die
+    Limit-Break-Leiste nicht voll ist: Dann zählt Zanshin allein (12.000 aus Schaden und Heilung), und auf den nächsten Angreifer
+    zu warten bringt nur den Rückschlag. Mit voller Leiste ist Kuzushi ein Kill, und Chiten wartet auf den, der dich angreift.
+  - *Mineuchi* geht zuerst auf ein Ziel mit Kuzushi. Ohne eines geht es, wenn Chiten vorbei ist und noch mindestens so lange lädt wie
+    Mineuchi selbst: Dann ist es zum nächsten Kuzushi zurück und kostet nichts. Die Option für jedes Ziel lässt es sofort gehen.
+  - *Optionen, Mineuchi:* (0) nur mit Kuzushi: Betäubung, 2.000 Schaden und 15 % für zwei GCDs verfallen alle 24 s, wenn dich niemand trifft.
+    (A) immer sofort: fehlt dann oft, wenn Kuzushi steht. (B) auf die letzten 2 s von Kuzushi warten, weil es höchstens 6 s hält: bringt
+    bis zu 2 s mehr, verliert alles, wenn das Ziel in dieser Zeit aus den 5 y läuft. (C) gebaut.
+  - *Geprüft, ohne Änderung:* Hissatsu: Soten erst vor Yukikaze, wie WrathCombo es anbietet: Kaiten hält 10 s, vier GCDs; vor Gekko
+    begonnen fallen drei der stärkeren Schläge hinein, vor Yukikaze zwei. Ogi Namikiri vor Meikyo Shisui: beide haben eine eigene Abklingzeit, die Reihenfolge verschiebt nichts.
+  - *Preis:* Mit voller Leiste und ohne Angreifer bleiben Zanshins 6.000 liegen, bis dich jemand angreift.
+  - *Falsifikation:* (1) *Kein Defekt:* widerlegt für Mineuchi am Code (`TargetStatusNeed`), für Chiten am Wirktext: Kuzushi entsteht nur
+    am Treffer. (2) *Option falsch:* wenn dich fast nie jemand angreift, während die Leiste voll ist; dann verliert Chiten einen
+    Einsatz je 24 s. (3) *Ausgeliefert, und nichts ändert sich?* Wenn du die Option für jedes Ziel eingeschaltet hast und immer angegriffen wirst.
 - *Weißmagier, Barde:* ohne Befund („PvP: Gemeinsame Aktionen“).
 - *Alle Nahkämpfer, Smite (A1495):* bei höchstens dem Anteil der Einstellung „Enemy health threshold needed for Smite use“ an
   den LP des Ziels, je Rotation, ab Werk 50 %. Smite (6.000 bis 18.000, 10 y, 15 s Abklingzeit, neu bei Kill oder Assist)

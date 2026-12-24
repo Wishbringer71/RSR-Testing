@@ -184,6 +184,7 @@ recorded cases his own attacks brought most of the healing Walking Dead asks for
 - PvP: Eventide goes for damage only where it strikes enough enemies to pay for your HP, otherwise it is kept for when Guard cannot save you; Sky High waits until an enemy targets you or two stand in its reach.
 - PvP: defensive actions such as Radiant Aegis, Arcane Crest, Forte, Heart of Corundum or Stoneskin II now go whenever an enemy targets you or a party member, onto the member most enemies target; with a living healer in the party they hardly went at all. Rampart waits until your HP are falling fast.
 - PvP, Viper: Snake Scales now goes when an enemy targets you and one stands close enough for Backlash, and Backlash is pressed as soon as waiting gains nothing more. You keep attacking under Hardened Scales; before, the rotation paused for its whole duration. Rattling Coil waits until both charges of Uncoiled Fury are spent.
+- PvP, Samurai: Hissatsu: Chiten waits for an enemy that targets you once your limit gauge is full, because Zantetsuken needs its mark. Mineuchi now also goes on a target without Kuzushi when it will be ready again before the next Chiten; before, it stayed unused for a whole fight without one.
 
 ## Blue Mage
 

@@ -42851,6 +42851,15 @@ Konzept 03 den Anfang des Punkts „Wann“ entfernt (mein Bearbeitungsskript er
 *Vorhersage:* In einer PvP-Partie als Viper stehen im ACT-Mitschnitt Snake Scales (39185) und danach Backlash (39186, von selbst 39187 oder 39188), und zwischen beiden eigene Waffenfertigkeiten.
 *Prüfgrad:* statisch, Compile. Im Spiel nicht beobachtet.
 
+### A1500 · PvP, Samurai: Chiten wartet auf einen Angreifer, Mineuchi geht auch ohne Kuzushi (24.12.2026)
+
+*Befund:* Beim Abgleich mit WrathCombo gefunden. Chiten ging, sobald ein Gegner in Nahkampfreichweite stand, auch ohne Angreifer; Kuzushi entsteht aber nur am Treffer, und eine volle Leiste blieb ohne ihr Ziel. Mineuchi verlangte ab Werk Kuzushi am Ziel und blieb ohne eines den ganzen Kampf liegen.
+*Behoben:* Chiten geht, wenn ein Gegner den Spieler zum Ziel hat, sonst bei einem Gegner in Reichweite nur ohne volle Limit-Break-Leiste (Zanshin allein); auf Befehl sofort. Mineuchi geht zuerst auf ein Ziel mit Kuzushi, sonst wenn Chiten vorbei ist und noch mindestens so lange lädt wie Mineuchi. Der Text der Option nennt beides, in sieben Sprachen.
+*Verworfen:* Mineuchi auf die letzten 2 s von Kuzushi legen (bis 2 s mehr Verlängerung gegen den Verlust, wenn das Ziel aus 5 y läuft); Soten erst vor Yukikaze (Kaiten hält vier GCDs, vor Gekko begonnen fallen mehr starke Schläge hinein).
+*Preis:* Mit voller Leiste und ohne Angreifer bleiben Zanshins 6.000 liegen.
+*Vorhersage:* In einer PvP-Partie als Samurai steht im ACT-Mitschnitt Mineuchi (29535) auch auf Zielen ohne Kuzushi (3202), dann 4 bis 8 s nach Chiten (29533).
+*Prüfgrad:* statisch, Compile. Im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

@@ -84,7 +84,6 @@
   "All targets when solo in duty (includes Occult Crescent), or previously engaged.": "单人执行任务时所有目标（包括蜃景幻界新月岛），或先前已交战的目标。",
   "Alliance Raid": "团队任务",
   "Allow Hissatsu Soten to be used on any target regardless of distance (good luck)": "允许无视距离对任意目标使用必杀剑·早天（祝你好运）",
-  "Allow Mineuchi to be used on any target rather than just targets that already have Kuzushi status.": "允许对任意目标使用刀背击打，而不仅限于已有崩破状态的目标。",
   "Allow Sacred Soil while moving if fighting a boss": "Boss 战中允许移动时使用野战治疗阵",
   "Allow Uncoiled Fury and Writhing Snap to overwrite oGCDs when at range": "处于远程距离时，允许飞蛇之尾和飞蛇之牙顶掉 oGCD",
   "Allow the duty rotation to use duty actions, such as Bozja Lost Actions, Occult Crescent Phantom actions and Variant actions. Manually used or intercepted duty actions are unaffected.": "允许任务循环使用任务专用技能（如博兹雅失传技能、蜃景幻界新月岛辅助技能和多变技能）。不影响手动使用或拦截的任务技能。",
@@ -1922,5 +1921,7 @@
   "When RSR turned off because you died, it comes back on as it was once you return to the match.\nOff: RSR stays off until you turn it on.": "若RSR因你阵亡而关闭，返回对局后会按原状态重新开启。\n关闭：RSR保持关闭，直到你手动开启。",
   "In PvP members are always healed: its heals cost no MP and are ready again within seconds.": "PvP中始终会治疗：其治疗不消耗MP，数秒内即可再次使用。",
   "In combat, automatic healing stops when the enemies' average time to kill is below this. Not in PvP, where enemies come back.": "战斗中，当敌人的平均击杀时间低于此值时停止自动治疗。PvP中敌人会复活，因此不适用。",
-  "In a fight: RSR does not attack an enemy whose spikes, counter or reflection would turn your kind of attack back on you.\nAn action that removes that status may still target it, and in PvP a hit that kills or is the better trade.\nOff: RSR attacks it and takes the damage it returns.": "战斗中：如果敌人的尖刺、反击或反射会将你这类攻击的伤害返还给你，RSR 就不攻击它。\n能解除该状态的技能仍可以它为目标。PvP中，能击杀或收益更大的攻击也可以。\n关闭：RSR 照常攻击，并承受返还的伤害。"
+  "In a fight: RSR does not attack an enemy whose spikes, counter or reflection would turn your kind of attack back on you.\nAn action that removes that status may still target it, and in PvP a hit that kills or is the better trade.\nOff: RSR attacks it and takes the damage it returns.": "战斗中：如果敌人的尖刺、反击或反射会将你这类攻击的伤害返还给你，RSR 就不攻击它。\n能解除该状态的技能仍可以它为目标。PvP中，能击杀或收益更大的攻击也可以。\n关闭：RSR 照常攻击，并承受返还的伤害。",
+  "Use Mineuchi on any target as soon as it is ready": "刀背击打就绪后立即对任意目标使用",
+  "In a fight: Mineuchi stuns and marks whoever stands in reach, but may be missing when Hissatsu: Chiten marks an attacker with Kuzushi.\nOff: it goes on a target with Kuzushi, on any other only when it is back before the next Chiten.": "战斗中：刀背击打会眩晕并削弱范围内的目标，但在必杀剑·地天给攻击者附加崩破时可能尚未就绪。\n关闭：对处于崩破状态的目标使用，对其他目标仅在下一次地天之前能够冷却完毕时使用。"
 }
