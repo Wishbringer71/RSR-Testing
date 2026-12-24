@@ -190,6 +190,7 @@ recorded cases his own attacks brought most of the healing Walking Dead asks for
 - PvP, Monk: Riddle of Earth starts when an enemy attacks you, and Earth's Reply waits while the damage you take still raises it. Wind's Reply is followed by Fire's Reply so Pressure Point lands, Rising Phoenix keeps a charge for Phantom Rush, and Thunderclap shields you or an attacked party member within your leap distance.
 - PvP, Ninja: Three Mudra goes into Goka Mekkyaku and Hyosho Ranryu before Forked Raiju, Huton shields you when your HP are falling towards the critical range, and Meisui heals you instead of the member the target order names. Fuma Shuriken keeps its charges for the moments without an enemy in melee range.
 - PvP, tanks: Paladin uses Shield Smite before Confiteor and the blades, and Intervene within your leap distance. Warrior spares his HP in the critical range. Dark Knight draws enemies in with Salted Earth from its full radius and heals with Impalement as soon as the healing fits. Gunbreaker lines Rough Divide up with Gnashing Fang and Fated Circle and keeps one charge for your own command.
+- PvP, ranged: Bard spends Harmonic Arrow with all four charges or to finish a target, and casts The Warden's Paean on himself before an affliction lands. Machinist keeps a charge of Analysis for Drill and fires Scattergun earlier. Dancer has a new option "Dash with En Avant for damage" (off by default), and Honing Dance also goes under En Avant.
 
 ## Blue Mage
 

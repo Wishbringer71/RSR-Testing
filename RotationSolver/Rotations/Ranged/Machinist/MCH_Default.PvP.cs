@@ -26,9 +26,10 @@ public sealed class MCH_DefaultPvP : MachinistRotation
 
 	protected override bool AttackAbility(IAction nextGCD, out IAction? action)
 	{
+		// Drill gains most from it: the last charge waits for Drill (concept 25, "PvP: Jobs", A1507).
 		if (nextGCD.IsTheSameTo(false, ActionID.DrillPvP, ActionID.BioblasterPvP, ActionID.AirAnchorPvP, ActionID.ChainSawPvP))
 		{
-			if (AnalysisPvP.CanUse(out action, usedUp: true))
+			if (AnalysisPvP.CanUse(out action, usedUp: nextGCD.IsTheSameTo(false, ActionID.DrillPvP)))
 			{
 				return true;
 			}
@@ -83,6 +84,15 @@ public sealed class MCH_DefaultPvP : MachinistRotation
 			return true;
 		}
 
+		// It knocks the target 10 yalms away: Air Anchor and Chain Saw still reach him, Bioblaster would not.
+		if (ScattergunPvP.CanUse(out action))
+		{
+			if (!StatusHelper.PlayerHasStatus(true, StatusID.Overheated_3149))
+			{
+				return true;
+			}
+		}
+
 		if (AirAnchorPvP.CanUse(out action, usedUp: true))
 		{
 			return true;
@@ -91,14 +101,6 @@ public sealed class MCH_DefaultPvP : MachinistRotation
 		if (ChainSawPvP.CanUse(out action, usedUp: true))
 		{
 			return true;
-		}
-
-		if (ScattergunPvP.CanUse(out action))
-		{
-			if (!StatusHelper.PlayerHasStatus(true, StatusID.Overheated_3149))
-			{
-				return true;
-			}
 		}
 
 		if (BlastChargePvP.CanUse(out action))

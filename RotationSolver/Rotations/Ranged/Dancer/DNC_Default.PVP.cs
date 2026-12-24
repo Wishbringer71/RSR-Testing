@@ -6,6 +6,8 @@
 public sealed class DNC_DefaultPvP : DancerRotation
 {
 	#region Configurations
+	[RotationConfig(CombatType.PvP, Name = "Dash with En Avant for damage", Tooltip = "In a fight: RSR dashes 10 yalms forward with En Avant when a charge is to spare; your combo hits harder and opens Saber Dance.\nThe dash can end among enemies.\nOff: you dash yourself, and RSR uses the stronger combo after it.")]
+	public bool EnAvantForDamage { get; set; } = false;
 	#endregion
 
 	#region oGCDs
@@ -61,6 +63,11 @@ public sealed class DNC_DefaultPvP : DancerRotation
 			return true;
 		}
 
+		if (EnAvantForDamage && nextGCD.IsTheSameTo(true, ActionID.CascadePvP, ActionID.FountainPvP) && EnAvantPvP.CanUse(out action))
+		{
+			return true;
+		}
+
 		if (EagleEyeShotPvP.CanUse(out action))
 		{
 			return true;
@@ -88,7 +95,7 @@ public sealed class DNC_DefaultPvP : DancerRotation
 			return true;
 		}
 
-		if (NumberOfHostilesInRangeOf(6) > 0 && HoningDancePvP.CanUse(out action) && !StatusHelper.PlayerHasStatus(true, StatusID.EnAvant))
+		if (NumberOfHostilesInRangeOf(EffectRangeOf((uint)ActionID.HoningDancePvP)) > 0 && HoningDancePvP.CanUse(out action))
 		{
 			return true;
 		}

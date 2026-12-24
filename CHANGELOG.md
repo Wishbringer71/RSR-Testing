@@ -15,6 +15,10 @@ are not reconstructed here.
 
 ## Unreleased
 
+### New in RotationSolver: `DNC_DefaultPvP.EnAvantForDamage`
+
+A setting of the PvP rotation, off by default: En Avant goes for the stronger combo it grants, with its last charge kept.
+
 ### New in RotationSolver: `Configs.AutoOnWhenRespawnedPvP`
 
 RSR turned off by "Turn off when you die in PvP" comes back on when the player returns to the match, on by default.

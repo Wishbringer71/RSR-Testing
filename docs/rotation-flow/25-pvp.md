@@ -688,7 +688,24 @@ sind Prioritätslisten von Upstream; was hier nicht steht, ist geprüft und ohne
   - *Preis:* Shield Smite schiebt eine bereite Folge um einen GCD auf; verlässt das Ziel in dem Moment die Reichweite, fehlt nichts, die Folge reicht 25 y. Salted Earth holt Gegner zu dir, die sonst fern geblieben wären.
   - *Falsifikation:* (1) *Kein Defekt:* am Code widerlegt; Intervene stand in keiner Rotation. (2) *Option falsch:* für die letzte Ladung Rough Divide wäre sie es, wenn sie Schaden kostete; Ladungen kommen gleich schnell nach,
     solange nicht alle voll sind. (3) *Ausgeliefert, und nichts ändert sich?* Beim Paladin ohne Gegner innerhalb der 8 y von Shield Smite.
-- *Weißmagier, Barde:* ohne Befund („PvP: Gemeinsame Aktionen“).
+- *Barde, Maschinist, Tänzer (A1507):*
+  - *Barde, Harmonic Arrow* verbraucht alle Ladungen (vier, je 12 s; jeder Powerful Shot und Pitch Perfect kürzt um 4 s) und trifft mit 9.000, 12.000, 15.000 oder 18.000. RSR schoss ab
+    zwei Ladungen. Abzüglich des Powerful Shot, den der GCD verdrängt, bringt eine Ladung bei zwei 2.500, bei vier 2.750 Potenz; dazu kommt der Treffer auf einmal, bevor Guard
+    oder eine Heilung antwortet. Jetzt geht es, wenn die Ladungen voll sind oder es im nächsten GCD wären, und vorher, sobald es mit den vorhandenen tötet.
+  - *Barde, The Warden's Paean* entfernt einen Bannzustand oder fängt 10 s lang den nächsten ab und gibt dann 5 s lang 25 % weniger Schaden und mehr Heilung. RSR wirkte es nur, wenn der Zustand schon saß. Greift
+    dich ein Gegner an, geht es jetzt vorher. Preis: Es lädt 24 s; trifft in den 10 s kein Bannzustand, bleibt für den nächsten nur Purify.
+  - *Maschinist, Analysis* (zwei Ladungen zu 20 s) stärkt das nächste Werkzeug. Bei Drill sind es 10.000 mehr, bei Air Anchor 4.000 und Betäubung statt Bind, bei Bioblaster 50 % und bei Chain Saw 20 % mehr
+    Schaden am Ziel für 6 s. Die vier Werkzeuge wechseln sich ab, eines je 10 s; RSR gab Analysis dem jeweils nächsten, und wer im falschen Takt begann, stärkte Drill nie. Die letzte Ladung wartet jetzt auf Drill.
+  - *Maschinist, Scattergun* trifft einen einzelnen Gegner zweimal, zusammen 20.000 in 12 y, und stößt ihn weg. Es kam nach allen Werkzeugen; jetzt vor Air Anchor und Chain Saw, die den Weggestoßenen aus 25 y noch
+    erreichen, aber nach Bioblaster, das es nicht könnte.
+  - *Tänzer, En Avant* (vier Ladungen zu 10 s) macht 10 s lang aus Cascade 7.000 statt 5.000 und aus Fountain 9.000 statt 7.000, und nur diese beiden öffnen Saber Dance (12.000, 10 % mehr Schaden für dich und
+    deinen Partner). Ohne En Avant kommt Saber Dance nie. RSR stürmt nicht von selbst 10 y vor; die Option „Dash with En Avant for damage“ erlaubt es, ab Werk aus, weil der Sprung aus der sicheren Entfernung unter die Gegner führt. Eine
+    Ladung bleibt für den Bewegungsbefehl. Honing Dance ging unter En Avant nicht; es geht jetzt auch dann: 4.500 und bis zu 12.000 in 3 s, dazu eine Barriere, sind mehr als die verdrängte Kombo.
+  - *Optionen:* (0) wie bisher. (A) WrathCombo: Harmonic Arrow ab einstellbarer Ladungszahl oder zum Töten, Full Metal Field nur mit Wildfire, Analysis für Drill und ein zweites Werkzeug, En Avant als Einstellung. (B) gebaut. Full Metal Field
+    für Wildfire (24 s gegen 30 s) zurückzuhalten kostet Schüsse; es öffnet Overheated selbst, und Wildfire folgt im nächsten freien Moment.
+  - *Falsifikation:* (1) *Kein Defekt:* für Analysis hängt es am Takt, für The Warden's Paean und En Avant am Wirktext widerlegt. (2) *Option falsch:* stirbt der Barde vor der vierten Ladung, fehlen bis zu 15.000; der Vorteil beim
+    Töten gleicht das nur teils aus. (3) *Ausgeliefert, und nichts ändert sich?* Beim Tänzer ab Werk nur Honing Dance.
+- *Weißmagier:* ohne Befund („PvP: Gemeinsame Aktionen“).
 - *Alle Nahkämpfer, Smite (A1495):* bei höchstens dem Anteil der Einstellung „Enemy health threshold needed for Smite use“ an
   den LP des Ziels, je Rotation, ab Werk 50 %. Smite (6.000 bis 18.000, 10 y, 15 s Abklingzeit, neu bei Kill oder Assist)
   erreicht seinen Höchstwert bei 25 % LP. Bei 50 % trifft es mit 14.000 [Schätzung: gleichmäßiger Anstieg; der Wirktext nennt nur

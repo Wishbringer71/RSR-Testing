@@ -2776,5 +2776,7 @@
   "Use Mineuchi on any target as soon as it is ready": "刀背擊打就緒後立即對任何目標使用",
   "In a fight: Mineuchi stuns and marks whoever stands in reach, but may be missing when Hissatsu: Chiten marks an attacker with Kuzushi.\nOff: it goes on a target with Kuzushi, on any other only when it is back before the next Chiten.": "戰鬥中：刀背擊打會擊暈並削弱範圍內的目標，但在必殺劍·地天給攻擊者附加崩破時可能尚未就緒。\n關閉：對處於崩破狀態的目標使用，對其他目標僅在下一次地天之前能夠冷卻完畢時使用。",
   "In a fight: Perfectio goes on an enemy at or below this share of HP; below 25% it defeats him outright.\nIt goes at any health when its damage defeats him, or when Perfectio Parata is about to end.": "戰鬥中：對 HP 不高於此比例的敵人使用完人；低於 25% 時直接擊敗。\n當傷害足以擊敗目標，或完人可用狀態即將結束時，無論 HP 多少都會使用。",
-  "In a fight: with an enemy in reach and none on you, Earth's Reply goes at once.\nWhile enemies attack you it waits, because the damage you take raises its healing and damage.\nOff: it goes only at the settings around this one.": "戰鬥中：範圍內有敵人且沒有敵人以你為目標時，立即使用金剛轉輪。\n受到攻擊期間會等待，因為承受的傷害會提高其治療量和傷害。\n關閉：僅依相鄰的設定使用。"
+  "In a fight: with an enemy in reach and none on you, Earth's Reply goes at once.\nWhile enemies attack you it waits, because the damage you take raises its healing and damage.\nOff: it goes only at the settings around this one.": "戰鬥中：範圍內有敵人且沒有敵人以你為目標時，立即使用金剛轉輪。\n受到攻擊期間會等待，因為承受的傷害會提高其治療量和傷害。\n關閉：僅依相鄰的設定使用。",
+  "Dash with En Avant for damage": "為了傷害使用前衝步突進",
+  "In a fight: RSR dashes 10 yalms forward with En Avant when a charge is to spare; your combo hits harder and opens Saber Dance.\nThe dash can end among enemies.\nOff: you dash yourself, and RSR uses the stronger combo after it.": "戰鬥中：有多餘充能時使用前衝步向前突進10公尺；連擊更強並可發動劍舞。\n突進可能停在敵人之中。\n關閉：由你自己突進，之後RSR使用強化連擊。"
 }

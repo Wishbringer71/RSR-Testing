@@ -42915,6 +42915,16 @@ Konzept 03 den Anfang des Punkts „Wann“ entfernt (mein Bearbeitungsskript er
 *Vorhersage:* In einer PvP-Partie stehen im ACT-Mitschnitt: als Paladin Intervene (29065) mindestens einmal, und Shield Smite (41430) ist nie länger als einen GCD bereit, während Confiteor (42194) trifft; als Dunkelritter folgt auf Shadowbringer (29091) nie ein Impalement (41438) vor Torcleaver (41436) bei mehr als halben LP; als Revolverklinge folgt auf Rough Divide (29123) im Kampf ohne Befehl Gnashing Fang (29102) oder Fated Circle (41511).
 *Prüfgrad:* statisch, Compile. Im Spiel nicht beobachtet.
 
+### A1507 · PvP, Barde, Maschinist, Tänzer: Ladungen gebündelt, The Warden's Paean vorab, En Avant als Option (24.12.2026)
+
+*Befund:* Beim Abgleich mit WrathCombo gefunden. *Barde:* Harmonic Arrow, das alle Ladungen verbraucht, ging ab zwei; The Warden's Paean erst, wenn der Bannzustand schon saß, seine Barriere gegen den nächsten blieb ungenutzt. *Maschinist:* Analysis ging an das jeweils nächste Werkzeug; weil ein Werkzeug alle 10 s und eine Analysis alle 20 s kommt, entschied der Takt, ob Drill (10.000 mehr) sie je bekam. Scattergun (20.000 auf ein einzelnes Ziel in 12 y) kam nach allen Werkzeugen. *Tänzer:* Ohne En Avant öffnet die Kombo Saber Dance nie; RSR nutzte En Avant nur auf Befehl und sperrte unter ihm Honing Dance.
+*Behoben:* Harmonic Arrow bei vollen Ladungen oder wenn es tötet; The Warden's Paean auf den Spieler, sobald ein Gegner ihn zum Ziel hat; die letzte Ladung Analysis wartet auf Drill; Scattergun vor Air Anchor und Chain Saw. Neue Option „Dash with En Avant for damage“, ab Werk aus, weil der Sprung unter die Gegner führt; Honing Dance auch unter En Avant, Radius aus dem Aktionsblatt.
+*Verworfen:* WrathCombo: Full Metal Field nur mit Wildfire (24 s gegen 30 s, kostet Schüsse); Zahl der Ladungen von Harmonic Arrow als Einstellung.
+*Preis:* Stirbt der Barde vor der vierten Ladung, fehlen bis zu 15.000; trifft in 10 s kein Bannzustand, fehlt The Warden's Paean bis zu 24 s.
+*Prüfmittel:* `check_doc_currency.py` (D3) meldete einen noch zitierten fremden Text als unbenutzt, sobald Wörter daraus als Teil eines Aktionsnamens im deutschen Text standen (hier „Powerful“). Ein gelisteter Text zählt jetzt unabhängig von dieser Einstufung als zitiert; Regressionsfall im Selbsttest, er schlägt am alten Stand an.
+*Vorhersage:* In einer PvP-Partie zeigt der ACT-Mitschnitt: als Barde höchstens jedes vierte Harmonic Arrow (41464–41466, 41964) mit weniger als vier Treffern auf ein überlebendes Ziel; als Maschinist jedes Drill (29405) unter Analysis, sobald mehr als 20 s seit der letzten vergangen sind; als Tänzer mit eingeschalteter Option Saber Dance (29420) alle 8 bis 12 s.
+*Prüfgrad:* statisch, Compile, Selbsttest des Prüfskripts. Im Spiel nicht beobachtet; Übersetzungen ohne Muttersprachler.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

@@ -383,12 +383,13 @@ def check(root):
     quoted_foreign = set()
     for doc in docs:
         joined, starts = wrapped(texts[doc])
+        # A listed text counts as quoted however its words are classed: a game name in the prose makes its words German.
+        quoted_foreign |= {q for m in QUOTE.finditer(joined)
+                           if (q := norm(m.group(1) or m.group(2) or m.group(3))) in foreign}
         for start, q in english_quotes(joined, german):
             if q in titles or q.rstrip(".:") in titles:
                 continue
-            if q in foreign:
-                quoted_foreign.add(q)
-            elif not quote_found(q, blob, composer):
+            if q not in foreign and not quote_found(q, blob, composer):
                 found["D3"].append(f"{doc}:{bisect.bisect_right(starts, start)}: quote not in the code: {q}")
         concept = doc.startswith(CONCEPTS) and doc not in CONCEPT_EXEMPT
         for number, line in enumerate(texts[doc].split("\n"), 1):
@@ -501,6 +502,7 @@ def self_test():
         (root / "docs" / "rotation-flow" / "06-fork-audit.md").write_text("Bis A12 galt.\n`docs/gone/x.md`\n",
                                                                          encoding="utf-8")
         (root / "foreign.json").write_text(json.dumps({"Remove extra animation lock delay": "BossModReborn",
+                                                       "mach das jetzt wie immer": "listed, its words stand in the prose",
                                                        "An entry nobody quotes any more": "BossModReborn"}),
                                            encoding="utf-8")
         (root / "RotationSolver" / "Engine" / "Ids.resx").write_text(
@@ -530,6 +532,8 @@ def self_test():
                 lines["D3"] == [5, 13, 16, 17, 20, 22, 23, 35, 37, 40, 43, 44, 46, 47, 48, 49],
             "an entry no document quotes any more is found":
                 any("An entry nobody quotes" in x for x in found["D3"]),
+            "a listed text whose words the prose uses counts as quoted":
+                not any("mach das jetzt" in x for x in found["D3"]),
             "'Bis A592' and 'erste Fassung' are found; a range 'A85 bis A104' and a quoted example are not":
                 lines["D5"] == [7, 8],
             "the closed archive document 06 is exempt": not any("06-fork-audit" in x for v in found.values() for x in v),
