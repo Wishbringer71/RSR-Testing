@@ -832,7 +832,7 @@ internal static class TankbusterTable
 	/// <summary>
 	/// The enemy whose debuffs reduce the hits of <paramref name="attacker"/> beside its own: for a figure nobody can target,
 	/// the one enemy of its name that has been targetable in this area. Reprisal, Addle and Feint on a boss take the same off
-	/// its helpers' hits as off its own - measured over 13,153 helper hits in 30 logs (concept 08, "Gegner-Debuffs am
+	/// its helpers' hits as off its own - measured over 9,293 helper hits in 27 logs (concept 08, "Gegner-Debuffs am
 	/// Tankbuster und am Raidwide", A1310). Null for a targetable attacker, and where no enemy or several carry the name:
 	/// that is not measured, and counting a debuff that does not reach the hit would make it look smaller than it is.
 	/// </summary>

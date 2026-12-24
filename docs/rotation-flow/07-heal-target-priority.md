@@ -495,7 +495,7 @@ Ein laufender HoT senkt die Schwellen von `HealthSingleSpell` (65 %) zu `HealthS
 seiner Restzeit über pauschal 15 s (`StateUpdater.GetHealingOfTimeRatio`), aus jeder Quelle – ohne zu wissen, wie stark
 er gegen den Strom ist. Die 15 s bleiben (A1402): Die Senkung von 65 auf 55 % setzt voraus, dass der HoT die zehn Punkte noch heilt.
 Was er noch heilt, hängt an seiner Restzeit und der Größe seiner Ticks, nicht daran, wie lang er einmal war. Gemessen an
-201.960 Ticks auf Spielern (30 Mitschnitte bis 22.12.2026) heilt einer im Median 5,9 % der maximalen LP, in den kleinsten
+201.960 Ticks auf Spielern (27 Mitschnitte bis 22.12.2026) heilt einer im Median 5,9 % der maximalen LP, in den kleinsten
 fünf Prozent höchstens 2,7 %; fünf Ticks, also 15 s, heilen auch dort rund 13 %. Ab 15 s Restzeit trägt damit fast jeder
 HoT die volle Senkung, darunter fällt sie schneller, als seine Heilung abnimmt – der Fehler liegt auf der sicheren Seite,
 eine Heilung zu früh. *Verworfen:* die Restzeit am eigenen Wirktext zu messen – ein Asylum (24 s) mit 15 s Rest senkte die
@@ -1386,10 +1386,10 @@ Einzelschwelle, während die übrigen knapp darüber stehen: Vitra hebt dieses e
 darunter, und nach drei GCDs hat jeder eine eigene Heilung bekommen, wo eine Fläche alle gehoben hätte. Der nächste
 unangekündigte Treffer findet die noch nicht Geheilten bei 65 bis 70 %.
 
-**Gemessen** an 30 Mitschnitten bis 22.12.2026 (eigene Afflatus solatii und Vitra auf Gruppenmitglieder; die Fläche mit
+**Gemessen** an 27 Mitschnitten bis 22.12.2026 (eigene Afflatus solatii und Vitra auf Gruppenmitglieder; die Fläche mit
 halber Heilmenge auf alle in 20 Yalm gerechnet): In der Leichtgruppe hätte die Fläche bei Zielen ab 50 % Gesundheit in
-186 von 368 Fällen mehr geheilt, unter 30 % in einem von 23. In der Vollgruppe waren es ab 50 % 111 von 247, unter 30 %
-17 von 49.
+142 von 298 Fällen mehr geheilt, unter 30 % in einem von 19. In der Vollgruppe waren es ab 50 % 95 von 196, unter 30 %
+14 von 41.
 
 **Im Modell** (`heal_policy_model.py --rules`, Regel YIELD; je Lage 6000 Kämpfe von 180 s auf denselben Zufallszahlen,
 gerechnet 24.12.2026; Tote je 100 Kämpfe · Heilzauber je Kampf):
@@ -1890,7 +1890,7 @@ braucht mehr Heilung, nicht später.
   Sitzung, höchstens 1. Kritische Heilungen vergleicht sie nur mit kritischen und gewöhnliche nur mit gewöhnlichen (A1316);
   fehlt der Bezug derselben Art, misst der Wurf diesen Träger nicht. Das Kritflag liefert das Spiel je Ziel mit (Byte
   `param1`, 0x20): Gegen die gewöhnlichen Heilungen desselben Wurfs liegen 98 % der gewöhnlichen zwischen dem 0,96- und
-  1,04-Fachen, die kritischen beim 1,45- bis 1,67-Fachen (30 Mitschnitte, 75 683 und 21 016 Werte, 23.12.2026). Ohne die
+  1,04-Fachen, die kritischen beim 1,45- bis 1,67-Fachen (27 Mitschnitte, 63 590 und 17 715 Werte, 23.12.2026). Ohne die
   Trennung läse ein Wurf, dessen einziges Bezugsmitglied kritisch getroffen wird, 0,8 Durchlass als 0,51, und ein Träger auf
   30 % zählte wie einer auf 64 % statt 44 %: Die Flächenheilung käme für ihn später als ohne die Regel. Die Menge ist die
   gewirkte, nicht die am fast vollen Mitglied gekappte – sonst lägen die gewöhnlichen Werte nicht so eng –, ein voller Träger
@@ -1935,17 +1935,17 @@ Heilung, misst ein volles Mitglied ohne Status gleich viel wie sonst.
 **Geltender Stand:** RSR wartet mit der eigenen Flächenheilung nicht auf den Stern oder Makrokosmos eines anderen
 Astrologen (A1389). Fällt die Gruppe unter die Heilschwelle, heilt es sofort; der Stern überheilt danach zum Teil.
 
-**Gemessen** (30 Mitschnitte, eigener Job Heiler): 208 Sterne eines anderen Astrologen heilten die Gruppe, und 88 % ihrer Heilung war
+**Gemessen** (27 Mitschnitte, eigener Job Heiler): 208 Sterne eines anderen Astrologen heilten die Gruppe, und 88 % ihrer Heilung war
 Überheilung – 90 % auch dort, wo er in den fünf Sekunden davor keine Flächenheilung gab. In 57 Fällen ging eine solche
 Heilung voraus, zusammen 59 Aktionen: 35-mal Afflatus Rapture, 20-mal Assize, viermal ein Heilzauber mit Mana.
 
 **Warum kein Warten:**
-- *Ersparnis:* vier Schadens-GCDs in 30 Mitschnitten. Afflatus Rapture gibt seinen Schaden über Afflatus Misery zurück,
+- *Ersparnis:* vier Schadens-GCDs in 27 Mitschnitten. Afflatus Rapture gibt seinen Schaden über Afflatus Misery zurück,
   Assize geht ohnehin als Schaden.
 - *Preis:* Die Gruppe steht länger tief, solange der Stern nicht platzt; wann der andere ihn auslöst, ist eine Annahme
   über sein Verhalten. Trifft in dieser Zeit ein Raidwide, fehlt die Heilung.
 - *Gegenposition:* Ein Stern, der binnen eines GCDs von selbst platzt, ist keine Annahme mehr. Dort bringt Warten
-  denselben einen GCD, höchstens viermal in 30 Mitschnitten, und RSR müsste dafür Alter und Reichweite fremder Sterne führen.
+  denselben einen GCD, höchstens viermal in 27 Mitschnitten, und RSR müsste dafür Alter und Reichweite fremder Sterne führen.
 
 **Umfang:** Die elf ausgelösten Mikrokosmen melden ihre Heilung nicht im gelesenen Aktionseffekt; ihre Überheilung ist
 unbelegt. Makrokosmos heilt nach dem erlittenen Schaden; die Bilanz oben ändert er nicht, weil das Warten dieselbe

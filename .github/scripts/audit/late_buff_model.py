@@ -16,7 +16,7 @@ import math
 import random
 import statistics
 
-LAG, SCATTER, LOCK = 0.624, 0.05, 0.63   # s; median of 1,669 presses in 30 logs, above their scatter (P10 to P90: 0.62 to 0.67); usual lock plus its rest
+LAG, SCATTER, LOCK = 0.624, 0.05, 0.63   # s; median of 1,863 presses in 27 logs, above their scatter (P10 to P90: 0.62 to 0.67); usual lock plus its rest
 WORTH = 48                               # GCD units of one window: 8 GCDs and the burst bound to it
 
 

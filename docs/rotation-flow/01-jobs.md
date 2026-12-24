@@ -608,7 +608,7 @@ zu Sonic Break sind aus den Wirktexten nicht hergeleitet; sie stehen als Zahlen 
 **Der Hinweis.** Ein Bekannter, von ihm weitergegeben (31.10.2026): Unter RSR (Upstream) erzeuge die Revolverklinge bei
 Flächen und bei einzelnen Gegnern weniger Feindseligkeit als die anderen Tanks. Sein Zusatz, ebenfalls ein Hinweis
 (31.10.2026):
-„gerade bei wall to wall pulls, wenn die gunblade in die gegnergruppe rennt, dauert es gefühlt länger, dass sie bei allen gegnern aggro hat, als bei den anderen tankklassen. und beim weiterziehen zur nächsten gegnergruppe scheint sie schneller wieder die aggro zu verlieren, wenn die damagedealer beim laufen schaden auf die gegner machen." Der Teil „bei einzelnen Gegnern“ des Bekannten ist weder erklärt noch behoben: Am einzelnen Gegner folgt die Feindseligkeit dem Schaden und der Haltung, und Royal Guard trägt denselben Wirktext wie die Haltungen der drei anderen Tanks („Significantly increases enmity generation“, Job-Guide). RSR hält Royal Guard wie die Haltungen der anderen Tanks, auch nach dem eigenen Tod und nach einer Stufensynchronisation; aus bleibt sie nur, solange ein anderer lebender Tank der Gruppe eine Haltung trägt, was es in einem Dungeon mit einem Tank nicht gibt (Konzept 09, „Tankwechsel nach einem Tankbuster: Geteiltes Leid auf den anderen Tank“, „Wechselwirkungen und Lagen“; am Code bestimmt 19.12.2026). Die Haltung erklärt den Teil also nicht. Gemessen ist er auch nicht: Von 53 Gegnern, die sich in 30 Mitschnitten vom Tank abwandten, kämpfte keiner allein (Konzept 02, „Ein Gegner, den der Tank erst einmal getroffen hat, geht vor den Einzelzielketten“). Der Teil bleibt ein unbestätigter Hinweis, aus dem keine Regel folgt.
+„gerade bei wall to wall pulls, wenn die gunblade in die gegnergruppe rennt, dauert es gefühlt länger, dass sie bei allen gegnern aggro hat, als bei den anderen tankklassen. und beim weiterziehen zur nächsten gegnergruppe scheint sie schneller wieder die aggro zu verlieren, wenn die damagedealer beim laufen schaden auf die gegner machen." Der Teil „bei einzelnen Gegnern“ des Bekannten ist weder erklärt noch behoben: Am einzelnen Gegner folgt die Feindseligkeit dem Schaden und der Haltung, und Royal Guard trägt denselben Wirktext wie die Haltungen der drei anderen Tanks („Significantly increases enmity generation“, Job-Guide). RSR hält Royal Guard wie die Haltungen der anderen Tanks, auch nach dem eigenen Tod und nach einer Stufensynchronisation; aus bleibt sie nur, solange ein anderer lebender Tank der Gruppe eine Haltung trägt, was es in einem Dungeon mit einem Tank nicht gibt (Konzept 09, „Tankwechsel nach einem Tankbuster: Geteiltes Leid auf den anderen Tank“, „Wechselwirkungen und Lagen“; am Code bestimmt 19.12.2026). Die Haltung erklärt den Teil also nicht. Gemessen ist er auch nicht: Von 53 Gegnern, die sich in 27 Mitschnitten vom Tank abwandten, kämpfte keiner allein (Konzept 02, „Ein Gegner, den der Tank erst einmal getroffen hat, geht vor den Einzelzielketten“). Der Teil bleibt ein unbestätigter Hinweis, aus dem keine Regel folgt.
 
 **Ursache am Code.** `GNB_Reborn.GeneralGCD` prüfte Burst Strike, die Gnashing-Fang-Kette (Gnashing Fang, Savage Claw,
 Wicked Talon) und Sonic Break vor Fated Circle und der Flächen-Combo, ohne die Gegner zu zählen. Unter No Mercy – im
@@ -1380,7 +1380,7 @@ erst mit dem nächsten Standard Finish.
 
 **Improvisation schließt sofort ab** (`DNC_Reborn`). RSR beginnt Improvisation für die Heilung nach einem Treffer und
 schließt den Tanz sofort mit Improvised Finish ab: 5 % Barriere für 30 s für die Gruppe in 8 y (0 Stapel, Job-Guide).
-Verloren geht nichts: Das Regen läuft nach dem Abschluss 15 s weiter (26 von 27 früh beendeten Tänzen in 30 Mitschnitten).
+Verloren geht nichts: Das Regen läuft nach dem Abschluss 15 s weiter (26 von 27 früh beendeten Tänzen in 27 Mitschnitten).
 RSR beginnt sie nur, wo der Abschluss vor dem nächsten GCD noch passt und die Figur steht, außer ein Mitglied steht in
 der kritischen Klasse (Konzept 03, „Bewegungssperre beim Wirken und die KI von BossMod“). Improvised Finish ruft
 `DNC_Reborn` eigens, weil `ImprovisationPvE` den gewechselten Knopf sperrt (Konzept 14, „Antwort“).
@@ -1809,7 +1809,7 @@ den Anteil der Raidbuffs mehr wert als außerhalb. The Balance bereitet beide da
 gelesen 24.12.2026).
 - *Mechanik* (Spielblätter über xivapi, 24.12.2026): Eine Muse lädt in 40 s, drei Ladungen; jede zweite malt ein Porträt.
   Beide Porträts teilen eine Abklingzeit von 30 s: In ein Fenster von 20 s passt eines. Unter Starry Muse malt die Rotation kein
-  Motiv, also passt auch höchstens die eine Muse hinein, deren Motiv schon steht. Ein neues Porträt überschreibt das wartende: In 30
+  Motiv, also passt auch höchstens die eine Muse hinein, deren Motiv schon steht. Ein neues Porträt überschreibt das wartende: In 27
   Mitschnitten folgte zweimal Winged Muse auf Fanged Muse ohne Porträt dazwischen, und beide Male kam danach nur Mog of the Ages.
 - *Regel:* Mit „Burst automatically“ und Starry Muse auf der Stufe warten das Porträt und die letzte Ladung der Musen, wenn Starry
   Muse innerhalb einer Abklingzeit der Porträts zurückkommt. Die Muse geht trotzdem, wenn ihre Ladungen bis dahin voll stünden
@@ -1832,8 +1832,8 @@ gelesen 24.12.2026).
 - *Bilanz:* In der Gruppe rund 100 bis 270 Potenz je zwei Minuten mehr, allein (5 %) zwischen 0 und 50. *Schwäche:* Endet der Kampf unerkannt
   während des Wartens, verfallen ein Porträt und eine Muse; die Frist begrenzt das auf die letzten 30 s vor Starry Muse. *Bedrohung:* ein
   Boss, der verschwindet, bevor Starry Muse fällt; Porträt und Ladung bleiben, verloren geht nur Zeit.
-- *Falsifikation:* *Kein Defekt* – der Takt von 40 s bringt jede dritte Muse von selbst ins Fenster? In 30 Mitschnitten (51-mal ein
-  Pictomancer mit Starry Muse, 343 Fenster) lagen 22 bis 25 % der Porträts und 8 bis 22 % der Musen darunter. *Option falsch* – im
+- *Falsifikation:* *Kein Defekt* – der Takt von 40 s bringt jede dritte Muse von selbst ins Fenster? In 27 Mitschnitten (46-mal ein
+  Pictomancer mit Starry Muse, 306 Fenster) lagen 18 bis 23 % der Porträts und 6 bis 21 % der Musen darunter. *Option falsch* – im
   Fenster fehlt der Platz zum Weben? Striking Muse, Subtractive Palette, ein Porträt und eine Muse sind vier Einsätze auf neun Zauber.
   *Ausgeliefert, und nichts ändert sich* – mit dem Burst aus oder unter Stufe 70; gewollt. Tragende Annahme bleibt der ungestörte Takt gegen einen
   Gegner, den das Modell rechnet; ein Mitschnitt mit RSR auf dem Pictomancer prüft sie: Mehr als ein Drittel der Porträts liegt dann unter Starry Muse.

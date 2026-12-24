@@ -420,7 +420,7 @@ Id der Figur.
 - *Im Kampf:* Wird der Tank im Duty Support nicht erkannt, gilt die Gruppe als ohne Tank. Dann öffnet jeder angesagte
   Tankbuster mit fremder Maske die Einzelabwehr der Schadensausteiler, und Radiant Aegis fehlt beim nächsten Raidwide.
   Ein Heiler heilt ihn außerdem nach den Schwellen eines Schadensausteilers.
-- *Belegt:* In 30 Mitschnitten tragen verbündete NPCs in Soloinstanzen und Geschichtsinhalten ihren Job an der Figur
+- *Belegt:* In 27 Mitschnitten tragen verbündete NPCs in Soloinstanzen und Geschichtsinhalten ihren Job an der Figur
   (Jullus, Alisaie, Soldaten; das Feld der Mitschnitte). Ein Duty Support kommt darin nicht vor; ob dessen Figuren ihn
   tragen, bleibt unbelegt. Zwei andere Rotationswerkzeuge lesen für sie die Gruppenliste, ein Hinweis, keine Spielquelle.
 - *Warum beide:* Trägt die Figur den Job, ändert sich nichts. Trägt sie ihn nicht, entscheidet die Liste. Findet sich dort
@@ -538,7 +538,7 @@ kommt und unverknüpft bleibt.
 **Casts unsichtbarer Helfer zählen wie die sichtbarer Gegner** (A277). Viele Raidwides löst ein nicht anvisierbarer
 Helfer aus, oft mit einer anderen Id als der sichtbare Cast des Bosses (Akhmorning, „Raiding Fundamentals“, 02.10.2026:
 bei Zaubern, deren Wirkung später eintritt oder weiterläuft, sind „often invisible, untargetable entities responsible“;
-dass ein Debuff auf dem Boss deren Schaden meist nicht mindere, ist an 30 Mitschnitten widerlegt, Konzept 08, „Gegner-Debuffs am Tankbuster und am Raidwide“). Ebenso wirkt ein Boss außerhalb des Felds seine Raidwides nicht anvisierbar. Die Flächenerkennung liest deshalb
+dass ein Debuff auf dem Boss deren Schaden meist nicht mindere, ist an 27 Mitschnitten widerlegt, Konzept 08, „Gegner-Debuffs am Tankbuster und am Raidwide“). Ebenso wirkt ein Boss außerhalb des Felds seine Raidwides nicht anvisierbar. Die Flächenerkennung liest deshalb
 neben der Gegnerliste jede nicht anvisierbare Figur der Gegnerseite – Kämpfer (`BattleNpcSubKind.Combatant`), Teil eines
 Gegners (`BNpcPart`), Helfer (Unterart 11, in FFXIVClientStructs ohne Namen, bei BossModReborn `Helper`) oder ohne
 Unterart, und kein Gruppenmitglied (`ObjectHelper.IsEnemySideFigure`, A327, A334) –, solange sie eine Aktion der
@@ -847,7 +847,7 @@ GCDs Gesamtzeit antwortet deshalb vom Wirkbeginn an einen GCD lang, solange ein 
 unbewertet mindern, klein auslassen.
 - *Warum ein GCD:* In einem GCD liegt mindestens ein Einschiebeplatz. Mehr braucht die Minderung nicht, und ein längeres
   Fenster nähme sie einem Cast, dem sie schon einmal angeboten war.
-- *Gemessen* (30 Mitschnitte bis 22.12.2026, 1.217 Landungen gelisteter Casts auf mindestens zwei Mitglieder): 64 Landungen
+- *Gemessen* (27 Mitschnitte bis 22.12.2026, 1.217 Landungen gelisteter Casts auf mindestens zwei Mitglieder): 64 Landungen
   von 13 Aktionen kamen aus einem Cast bis 2,5 s, 43 von 17 Aktionen aus einem bis 3,2 s. Je 25 davon nahmen mindestens 25 %
   oder ließen ein Mitglied unter 65 %, darunter Tödliche Wiedergeburt (1,7 s, 68 bis 137 % der Gesundheit), Welt des Nichts
   (0,2 s) und Kosmospeicher (0,9 s, bis 82 %). Die gemessenen ab 25 % öffnet im letzten GCD schon der zweite Weg; ohne
@@ -991,9 +991,9 @@ stammen vom 19.11.2026 (A921, A922), an allen 19 Mitschnitten seiner Uploads bis
 
 **BossModReborns Anzeige in der Welt** (e5bdd0b6d, 19.12.2026): „Enable projecting radar into the 3D world“
 (`BossModuleConfig.ProjectRadarInto3DWorld`, ab Werk aus) projiziert das Radar eines laufenden Moduls in die Welt – nur
-mit Modul. *Gemessen (24.12.2026, 30 Mitschnitte, A1479):* Von 7.334 Kreisen und Linien ohne Omen gehören 6.753 zu einer
-Aktion, die ein Modul in einer Komponente verwendet, 469 listet ein Modul, ohne sie zu verwenden, 112 kennt kein Modul.
-Die häufigsten der 469 sind zu Recht ohne Anzeige: Angriffe verbündeter Begleiter (Balanced Edge, Whirling Assault, Holy
+mit Modul. *Gemessen (24.12.2026, 27 Mitschnitte, A1479):* Von 6.175 Kreisen und Linien ohne Omen gehören 5.617 zu einer
+Aktion, die ein Modul in einer Komponente verwendet, 448 listet ein Modul, ohne sie zu verwenden, 110 kennt kein Modul.
+Die häufigsten der 448 sind zu Recht ohne Anzeige: Angriffe verbündeter Begleiter (Balanced Edge, Whirling Assault, Holy
 von Alxaal), Bewegungen und Vorboten, deren Treffer eine andere Aktion trägt (Combusting Blades, Invitation), Wirken ohne
 Schaden (Healing Water) und Raidwides ab 30 Yalm; zeichnete Splatoon oder RSR sie nach dem Blatt, stünde eine Fläche am
 Boden, die niemanden trifft. 1.298 von 1.307 Modulen tragen ihre Aktionsliste im eigenen Namensraum. *Seine Spuren* (zwölf,
@@ -1120,7 +1120,7 @@ Haltgründe und die Zurückhaltung bei kleinem Cast.
 - *Jede Aktion einmal:* Wirken mehrere Gegner dieselbe Aktion, steht ihre Summe schon in der Tabelle („Eine Serie zählt als
   ein Angriff“). Das gilt auch für den letzten Ausweg der Heiler, der je Mitglied summiert.
 - *Nicht mitgezählt:* ein Blick (er verfehlt, wer wegschaut) und ein unterbrechbarer Cast vor seinem letzten GCD.
-- *Gemessen* (30 Mitschnitte bis 22.12.2026, 1.218 Landungen gelisteter Casts auf mindestens zwei Mitglieder): 14-mal trafen
+- *Gemessen* (27 Mitschnitte bis 22.12.2026, 1.218 Landungen gelisteter Casts auf mindestens zwei Mitglieder): 14-mal trafen
   verschiedene Aktionen binnen 2,5 s dieselben Mitglieder. In drei Fällen blieb jede einzeln unter 25 %, zusammen waren es
   35 bis 47 % (Aegis der Furie, Brodelnder Kampfgeist, Wirbellichtklinge). In den übrigen verlangte meist schon die stärkere
   die Minderung, Vorausheilung und „wen er tötet“ rechneten aber mit ihr allein: Asche zu Asche 70 % und 0,36 s später
@@ -1643,8 +1643,8 @@ gesicherten Weg wie die Flächentabelle.
       entfernt; jeder Leser übergeht es (`IsLearned`, `PredictedShare`). Ein Raidwide, der noch nicht in der Liste
       steht, kommt beim ersten Mal noch hinein und wird übergangen, sobald die Liste ihn aufnimmt.
   - *Was die Liste belegt:* Ein Eintrag, den RSR selbst aufgenommen hat, traf jedes Mitglied einer Gruppe ab vier; die
-    gelieferten Einträge sagt cactbot als Raidwide an oder führt Upstream. Gemessen an 30 Mitschnitten (A1382): 283
-    gelistete Aktionen trafen zusammen 1.637-mal mindestens vier Ziele, und keine traf je allein einen Tank. Darin
+    gelieferten Einträge sagt cactbot als Raidwide an oder führt Upstream. Gemessen an 27 Mitschnitten (A1382): 283
+    gelistete Aktionen trafen zusammen 1.294-mal mindestens vier Ziele, und keine traf je allein einen Tank. Darin
     liegen Dungeons, Allianzraids und Prüfungen bis Extreme und Unreal, kein epischer Raid. Zwei
     Aktionen stehen auf beiden gelieferten Listen, Dread Wind (#23470, 50 y um den Wirkenden) und Light of Judgment
     (#50722, 100 y); beide sind nach dem Aktionsblatt Raidwides, und die Flächenliste entscheidet dort richtig.
@@ -1680,7 +1680,7 @@ gesicherten Weg wie die Flächentabelle.
   - Der Limit Break eines Tanks steht nicht unter den Aktionen des Generators; seine Werte sind dort eingetragen: Shield
     Wall 20 %, Stronghold 40 %, Last Bastion 80 % (Aktionsblatt 197 bis 199, xivapi, 23.12.2026). Land Waker, Dark Force
     und Gunmetal Soul sind dieselbe dritte Stufe, ihr Text im Blatt ist leer; für sie gilt der Wert von Last Bastion.
-  - *Warum es zählt:* In 30 Mitschnitten landeten 2.792 der 51.536 Treffer von Gegnern auf Mitglieder unter mindestens
+  - *Warum es zählt:* In 27 Mitschnitten landeten 2.792 der 51.536 Treffer von Gegnern auf Mitglieder unter mindestens
     einem dieser Status. Ohne ihren Wert lernt RSR den Treffer um 10 bis 15 % zu klein, unter einem Limit Break um bis
     zu vier Fünftel, und Plan, Heilung im Voraus und „Skip mitigation for small area casts“ halten dann Schutz zurück.
   - Setzt ein Merkmal die Zahl und lässt der Wirktext sie leer („Improves Troubadour's damage reduction effect to 15%",
@@ -1923,7 +1923,7 @@ nicht.
 **Treffer unter einer anderen Id als der Cast.** Viele Flächen landen in zwei Teilen: der Cast unter der gelisteten Id und
 kurz danach eine gleichnamige Aktion ohne Wirkzeit. RSR rechnet ihre Treffer dem gelisteten Cast zu, in zwei Lagen
 (`Watcher.RecordFollowUpOfEmptyLanding`):
-- *Der Cast landet leer:* Jeder gleichnamige Treffer danach ist seiner, bis er erneut landet oder der Kampf endet. In 30
+- *Der Cast landet leer:* Jeder gleichnamige Treffer danach ist seiner, bis er erneut landet oder der Kampf endet. In 27
   Mitschnitten hatten alle 64 Fälle diese Form; der Cast landete stets zuerst (Henkersmahl, Neutronenring,
   Venenriss, Gewitter des Urteils).
 - *Der Cast trifft selbst, und der zweite Teil trifft wieder* (A1383): Er zählt zur Serie des Casts, wenn er jedes noch
@@ -1978,7 +1978,7 @@ Spielversionen: Revision, Absicherung, Anzeige“, Regeln 5 und 5b, für Einträ
   Barriere schluckte, zählt mit (A1281). Bleibt eine Minderung, deren Wirkung kein Text beziffert; dann hebt ihn der nächste
   Treffer unter weniger davon, und bis dahin kann die Größenregel eine Minderung auslassen, die er braucht.
 - *Zu hoch* setzt ihn eine harte Variante: ein Stack mit wenigen Teilenden, eine Serie mehrerer Wirkender, ein Stand nahe an
-  der Mitte. Gezählt in 30 Mitschnitten bis 22.12.2026, Anteile wie angekommen: Von 85 gelisteten Aktionen mit mindestens
+  der Mitte. Gezählt in 27 Mitschnitten bis 22.12.2026, Anteile wie angekommen: Von 85 gelisteten Aktionen mit mindestens
   vier Landungen auf zwei oder mehr Mitglieder erreichten sieben wenigstens einmal 25 % und lagen im Mittel darunter; 161
   ihrer 190 Landungen waren kleiner, 139 davon bei Ersticken des Fleisches und Meteoreinschlag. Dort fällt eine Minderung, die der
   einzelne Treffer nicht gebraucht hätte. Die harte Variante derselben Aktion nahm bis zu 99 % (Schlangenpeitsche).
@@ -3093,7 +3093,7 @@ Tabelle; die festen Listen von Upstream mit eingebautem Inhalt und die Einstellu
     Gegner erreicht, widerlegt also keinen Status auf Mitgliedern; ein Wirken, das nur einen Gegner stärkt, lässt sich
     widerlegen. Ein Mitglied, das den gelernten Status beim Eintreffen schon trug, zählt als erreicht, anders als bei 4c
     („das Ziel trug den gelernten nicht schon“): Das Spiel meldet einen schon liegenden Status bei der nächsten Landung
-    erneut. In 30 Mitschnitten bis 22.12.2026 stand er in 2.264 von 2.344 Treffern von Gegnern, deren Ziel ihn schon trug,
+    erneut. In 27 Mitschnitten bis 22.12.2026 stand er in 2.264 von 2.344 Treffern von Gegnern, deren Ziel ihn schon trug,
     wieder in der Wirkung (A1403); 62 der 80 ohne ihn kamen von zwei Aktionen. Zwei Casts kurz nacheinander zeigen den
     Status also beide. Verworfen: ein solches Mitglied nicht als erreicht zu zählen – eine Aktion, die nur Mitglieder mit
     dem Status trifft, ließe sich dann nicht widerlegen, gegen einen Fall, den die Messung nicht zeigt. Ein Mitglied gilt

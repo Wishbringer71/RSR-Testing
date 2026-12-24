@@ -125,7 +125,7 @@ public partial class CustomRotation
 		return gain >= (player.MaxMp - player.CurrentMp) / (float)(player.MaxMp - LucidRefillsFrom(player.MaxMp));
 	}
 
-	// One potency of Lucid Dreaming's tooltip is ten MP: 55 a tick there, 550 measured in 30 logs (750 with the 200 of
+	// One potency of Lucid Dreaming's tooltip is ten MP: 55 a tick there, 550 measured in 27 logs (750 with the 200 of
 	// natural regeneration).
 	private const float MpPerPotency = 10f;
 

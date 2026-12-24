@@ -115,7 +115,7 @@ recorded cases his own attacks brought most of the healing Walking Dead asks for
 - "AoE usage: Off" no longer keeps Assize, Macrocosmos and Pneuma back in a boss fight: they heal the party and go, as long as they would hit no enemy that is not fighting yet - also with "Don't pull new enemies with AoE" off. Earthly Star spares such enemies there too.
 - **Healers on the move refresh their damage over time by the MP they have.** When no spell can be cast, Astrologian and Sage used to refresh early only in the second half of its duration. Now a full MP bar allows it at any time and it stops at the line of "Use Lucid Dreaming below this MP", so the MP stay for heals and raises. Scholar refreshes Biolysis early in its last seconds, where that beats Ruin II.
 - When only one member needs healing but the whole party has taken damage, the healer now casts the area heal instead, if it restores more in total and also lifts that member over your single-target threshold. In our model this costs about two heal casts less per three minutes and fewer members die. The heal thresholds stay as you set them.
-- Lucid Dreaming now goes below 8,000 MP by default instead of 6,000. Replayed on 30 logs, healers were short of the MP for a raise in 39 of 482 fights instead of 66. A value you set yourself stays.
+- Lucid Dreaming now goes below 8,000 MP by default instead of 6,000. Replayed on 27 logs, healers were short of the MP for a raise in 37 of 414 fights instead of 58. A value you set yourself stays.
 
 ## White Mage
 

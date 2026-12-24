@@ -811,7 +811,7 @@ allen übrigen. Der Trefferkreis des Gegners zählt mit: Steht sein Mittelpunkt 
 in ihn hineinragt.
 
 *Beleg:* Kein Blatt führt den Winkel (die Spalte Omen ist bei eigenen Aktionen leer), und der Job-Guide nennt ihn nicht.
-Gemessen ist er an 30 ACT-Mitschnitten (23.12.2026): der Winkel zwischen Hauptziel und jedem weiteren Getroffenen, abzüglich
+Gemessen ist er an 27 ACT-Mitschnitten (23.12.2026): der Winkel zwischen Hauptziel und jedem weiteren Getroffenen, abzüglich
 des Trefferkreises (Radius des Modells mal Größe des Gegners), nur Einsätze, bei denen die Figur zum Hauptziel sah.
 
 | Aktionen | Getroffene | davon weiter als 45° | weiter als 60° | BossMod, Halbwinkel |
@@ -947,7 +947,7 @@ der Teil der Spanne zwischen voller Leiste und dem Stand, von dem aus ein Lucid 
 R = 20 s: 10/30 × 270 = 90 Potenz statt eines leeren GCD; bei 6500 MP und demselben R bleiben die 400 MP für Heilung und
 Wiederbelebung (2400 MP). Astrologe: Combust III 70 je 3 s über 30 s, 400 MP, Fall Malefic
 270, 400 MP; Weiser: Eukrasian Dosis III 90 je 3 s über 30 s, 400 MP, Dosis III 400 MP (Spielblätter über xivapi,
-06.11.2026; Job-Guide Astrologian und Sage, 16.12.2026). *Messung* (30 Mitschnitte, MP der Heiler im Kampf):
+06.11.2026; Job-Guide Astrologian und Sage, 16.12.2026). *Messung* (27 Mitschnitte, MP der Heiler im Kampf):
 unter 6000 MP standen die Heiler anderer Spieler in 7 bis 16 % der Meldungen, sein Weißmagier in 1,7 %; die MP sind also
 meist da, und eine feste Grenze der Restzeit (R ≤ D/2) ließe GCDs leer, während sie bei knappen MP trotzdem ausgäbe.
 *Verworfen:* die Schwelle allein (über der Linie jeder, darunter keiner) – sie gäbe kurz über der Linie 400 MP für einen
@@ -1250,7 +1250,7 @@ merklich schneller zu beenden; sie kostet Geld, und sie für einen gewöhnlichen
     (Ultimates der Stufen 70 und 80). Sie rufen im Fenster der Gruppe (`GroupBurstWindow`): Ein Verstärker eines anderen
     liegt auf dem Spieler oder am Gegner; bringt niemand in der Gruppe einen mit, ist jeder Zeitpunkt gleich gut, und sie
     rufen immer. Schwarzmagier und Gelehrter rufen dort zusätzlich.
-  - *Warum nicht „alle Verstärker zugleich“ (`HasBuffs`):* Je Buffart 20 s lang liegen sie oft nicht übereinander: in 30
+  - *Warum nicht „alle Verstärker zugleich“ (`HasBuffs`):* Je Buffart 20 s lang liegen sie oft nicht übereinander: in 27
     Mitschnitten lagen in 179 von 489 Burstphasen mit mindestens zwei Buffarten alle zugleich (37 %; bei vier Arten 19 von
     86). Ein toter Träger schließt das Fenster ganz. Die Tinktur wirkt 30 s und deckt ab dem ersten Verstärker die
     meisten der folgenden.
@@ -1910,9 +1910,9 @@ Getroffenen in seiner Zielwahl. Beim Weißmagier nur, solange im Wirkradius kein
   Stufe und Restzeit).
 
 **DoT im letzten GCD fremder Raidbuffs auffrischen: gemessen, nicht gebaut (A1473).** Ein DoT hält die Raidbuffs seines
-Anwendens bis zu seinem Ablauf fest. *Gemessen* (30 Mitschnitte, DoTs der vier Heiler, Tick gegen den Median ohne
-Raidbuff): unter einem Raidbuff von im Mittel 6,8 % angewendet, tickt er nach dessen Ende 4,4 % stärker (Median, 205 Ticks);
-ohne Raidbuff angewendet, während jetzt einer von 6 % liegt, 0,8 % (232); ohne beides 0 % (4.418). Die Heiler von BossMod
+Anwendens bis zu seinem Ablauf fest. *Gemessen* (27 Mitschnitte, DoTs der vier Heiler, Tick gegen den Median ohne
+Raidbuff): unter einem Raidbuff von im Mittel 6,8 % angewendet, tickt er nach dessen Ende 4,4 % stärker (Median, 203 Ticks);
+ohne Raidbuff angewendet, während jetzt einer von 6 % liegt, 0,6 % (220); ohne beides 0 % (4.185). Die Heiler von BossMod
 frischen deshalb im letzten GCD unter Raidbuffs auf.
 - *Rechnung:* D die Ticks über die volle Laufzeit T, C der Füller minus Direkttreffer, M der Zuschlag. Früh aufzufrischen bringt
   (M − 1) · (D − C) und kostet C · Rest/T für den abgeschnittenen Rest; es lohnt nur, solange der Rest unter T · (M − 1) · (D − C)/C liegt:
@@ -2015,7 +2015,7 @@ Heilung, nicht die Reihenfolge der Ziele. *Ausgeliefert, und nichts ändert sich
 der Job im Rudel nur Flächen wirkt; der Heiler etwa merkt sie fast nur unter der Schwelle.
 
 **Ein Ziel, das vor dem Einschlag fällt,** wird nicht nach hinten gestellt (A1416). Das Spiel bricht den Zauber dann ab, und die
-schon gewirkte Zeit ist verloren. Gemessen an 13.252 eigenen Zaubern auf Gegner (30 Mitschnitte; gefallen heißt null LP, denn die
+schon gewirkte Zeit ist verloren. Gemessen an 13.252 eigenen Zaubern auf Gegner (27 Mitschnitte; gefallen heißt null LP, denn die
 Todesmeldung kommt erst 2 s danach): In 187 Fällen fiel das Ziel mehr als 0,5 s vor dem Ende, zusammen 86 s. Nur in 47 davon
 stand ein anderer kämpfender Gegner in Reichweite, zusammen 23 s. Eine Regel, die ein Ziel mit geschätzter Restzeit unter der
 Wirkzeit nach hinten stellt, hätte 8 dieser 47 erkannt und 3 s gespart; in 19 weiteren Fällen hätte sie ein Ziel gewechselt, das
@@ -2397,7 +2397,7 @@ steht in den unteren Bits des Zusatzwerts: 1 vorn, 2 hinten, 4 links, 8 rechts (
 `DirectionalParry`, Werkzeugquelle). Am Spiel belegt sind vorn (Knochen-Ritter, Zusatzwert 01, 11.11.2026) und „alles außer
 vorn“ (Hänsel, Gretel und Calcobrina, Zusatzwert 0E, 21.12.2026); welches Flankenbit links ist, belegt nur das Werkzeug.
 
-*Gemessen* an 30 Mitschnitten, drei Gegner, alle Spieler der Gruppe:
+*Gemessen* an 27 Mitschnitten, drei Gegner, alle Spieler der Gruppe:
 - *Die Diagonale trennt:* 375 von 393 Treffern sagt sie richtig voraus. Von den 18 übrigen fielen sieben mitten im Gegner, wo es
   keine Richtung gibt, und sechs liegen höchstens 5° neben der Grenze.
 - *Pariert heißt wirkungslos:* 88 von 88 parierten Treffern machten null Schaden. Dia, Dokumori, Sturmbiss, Kaustischer Biss
@@ -2812,7 +2812,7 @@ Wirkung auf den Angriff: RSR hebt es nach 0,14 s wieder auf („Use Unhide“), 
 | Beastmaster ohne Tank und Heiler: weniger Gegner, weniger Schaden (04.11.2026); Maß ist der Schutz des Spielers (05.11.2026) | Im Rudel fällt zuerst der Gegner mit dem größten Vorrang; gewechselt wird nur über der Messunsicherheit | „Zielart ohne Tank und Heiler“ | A525, A526, A541; Sägerschrei 04.11.2026, gerechnet rund 250 LP weniger Schaden | `DefenseTrace.log` „targeting by danger“ |
 | Blaumagier (sein Vorschlag, 04.11.2026) | Allein dieselbe Regel; neben einem Tank oder Heiler, auch in Mimikry, seine Zielart | „Blaumagier (sein Vorschlag, geprüft; A526)“; „Die Rolle eines Gruppenmitglieds: Blaumagier nach Mimikry“ | A526, A559 | `DefenseTrace.log`, Zeile beim Wechsel zwischen „gilt“ und „gilt nicht“ |
 | Sicherheit vor Schaden (CLAUDE.md, „Spielweise“) | Kein Angriff, den ein Rückwurf trifft, solange der Gegner steht; Bannen geht vor Meiden | „Gegner mit Stacheln“ | A571, A588; Daedalus 74659a6 | `DefenseTrace.log`, je gemiedenem Gegner eine Zeile „target: … left alone“ |
-| Nichts, was dich für Schaden aus einer sicheren Position holt (CLAUDE.md, „Spielweise“) | Kein Schlag in eine geschützte Seite, solange ein anderer Gegner erreichbar ist, und nichts mit Abklingzeit oder Leistenkosten; keine Bewegung | „Gegner, die deine Seite pariert“ | A734, A1422; 30 Mitschnitte, 393 Treffer | ACT: Effektart 06 auf Angriffen des Spielers gegen einen Gegner mit Status 680 |
+| Nichts, was dich für Schaden aus einer sicheren Position holt (CLAUDE.md, „Spielweise“) | Kein Schlag in eine geschützte Seite, solange ein anderer Gegner erreichbar ist, und nichts mit Abklingzeit oder Leistenkosten; keine Bewegung | „Gegner, die deine Seite pariert“ | A734, A1422; 27 Mitschnitte, 393 Treffer | ACT: Effektart 06 auf Angriffen des Spielers gegen einen Gegner mit Status 680 |
 | Der Text einer Einstellung bindet (`code.md`); Sicherheit vor Schaden | Keine Fläche trifft einen Gegner mit Stacheln, Stopp-Markierung, ein Ei des Zu oder einen, den eine Tötungsregel zurückhält | „Gegner, die keine Fläche treffen darf“ | A572 | ACT: keine Zeile 22 einer Fläche des Spielers trifft einen Gegner mit dem Status der Stacheln (Zeile 26 ohne Zeile 30), mit einem Zielmarker (Zeile 29), ein Ei des Zu oder einen, den eine Tötungsregel zurückhält |
 | Keine neuen Gegner durch Assise (seine Meldung und sein Ziel, 15.11.2026) | „AoE usage: Off“ sperrt jede Fläche, die Gegner trifft, eine mit Gruppenheilung dort, wo sie einen ruhenden Gegner träfe; „Don't pull new enemies with AoE“ lässt keine los, die einen Gegner trifft, der noch nicht kämpft | „Flächen, die Gegner treffen, und Gegner, die noch nicht kämpfen“ | A826, A832, A833, A1425 | ACT: keine Zeile 22 einer Fläche des Spielers trifft einen Gegner, der vorher weder ein Mitglied traf noch getroffen wurde (Zeilen 21 und 22); ob „AoE usage“ aus war, zeigt der Mitschnitt nicht |
 | keine eigene; Daedalus a6d3148 und ac7d09c1 | Kein Irdischer Stern zieht ein Rudel, das noch nicht kämpft | „Eine Fläche, die an anderem Ort Schaden macht“; „Ein Gegner, der in den liegenden Stern läuft“ | A1035, A1055 | `DefenseTrace.log` „earthly star set off early“ und „earthly star went off with an enemy not fighting yet in reach“; Vorhersage `earthly-star-no-pull-after-rule` |
@@ -3599,7 +3599,7 @@ nennt das Spiel (`GetActionId`).
 - **Der letzte Kampf** (A1445): Folgt im Inhalt kein Kampf mehr (`DataCenter.NoFightFollowsInThisDuty`), ist mindestens ein
   Balken voll und fallen die Gegner, bevor der nächste voll wird, geht die Stufe der vollen Balken. Die Zeit bis zum nächsten Balken
   misst RSR am Anstieg der Leiste in diesem Kampf; ist sie oder die Restzeit der Gegner noch unbekannt, wartet es. *Messung*
-  (34 Kämpfe gegen den letzten Boss eines Dungeons in 30 Mitschnitten, 88–279 s lang, 28 davon mit einem vollen Balken
+  (34 Kämpfe gegen den letzten Boss eines Dungeons in 27 Mitschnitten, 88–279 s lang, 28 davon mit einem vollen Balken
   begonnen): Die Leiste füllt mit rund 60 Einheiten je Sekunde, der zweite Balken braucht 167 s. Im Modell mit diesen
   Kampflängen bringt „nur volle Leiste“ 18 Einsätze der Stufe 2, die Regel dazu 14 der Stufe 1: ein Drittel mehr
   Limit-Break-Schaden. Eine um 60 % zu lange Restzeit ändert daran nichts, eine um 40 % zu kurze kostet ein Zwanzigstel,
@@ -4119,7 +4119,7 @@ Zeile schreibt. Welche Zeilen eine Regel schreibt, steht in ihrem Konzept (die A
   Abklingzeit und Sperre gut. Gutgeschrieben wird höchstens eine mittlere Frame-Zeit des Gebiets. Das Verfahren stammt
   von BossModReborn, ohne dessen feste Obergrenze von 100 ms. Ein Ruckler darüber hinaus wird nicht gutgeschrieben (A1462):
   - *Was es kostet:* Sein nächster GCD käme mit der ganzen Gutschrift um den Rest des Rucklers früher, bei 80 ms und 60
-    Bildern je Sekunde um 63 ms. Unter 3.838 eigenen GCDs in gleichmäßiger Folge (30 Mitschnitte) kamen 16 um 70 bis 200 ms
+    Bildern je Sekunde um 63 ms. Unter 3.838 eigenen GCDs in gleichmäßiger Folge (27 Mitschnitte) kamen 16 um 70 bis 200 ms
     später als ihr Takt, Ruckler und alle anderen Ursachen zusammen; der Verlust liegt damit im Mittel unter 1 ms je GCD
     (unter 0,04 %).
   - *Was dagegen steht:* Dass der Server einen GCD so viel früher annimmt, ist unbelegt. Unter 54.491 Abständen gleicher
@@ -4139,7 +4139,7 @@ Zeile schreibt. Welche Zeilen eine Regel schreibt, steht in ihrem Konzept (die A
     einem Trank nichts mehr, bis die nächste Sofortaktion kam, beim Weißmagier also bis zur nächsten Dia oder Lilie. In
     seinen Spuren stand das Fenster am Ende von 15 der 1.013 Kämpfe über 1,1 s.
   - *Tränke* gehen im selben Fenster wie eine Fähigkeit mit üblicher Sperre und können den GCD deshalb verschieben. Gemessen
-    in 30 Mitschnitten: Unter 28 eigenen Tränken im Kampf folgte der GCD in vieren 0,2 bis 0,3 s zu spät. Mit 1,1 s als
+    in 27 Mitschnitten: Unter 28 eigenen Tränken im Kampf folgte der GCD in vieren 0,2 bis 0,3 s zu spät. Mit 1,1 s als
     Maß fände ein Heiler zwischen Zaubern von 1,5 s nie einen Platz dafür, die Tinktur verpasste den Burst und der
     Heiltrank käme zu spät.
   - *Welcher Rest vor der ersten Messung im Gebiet zählt* (A1463): der des vorigen Gebiets, und zwar die ungekürzte
@@ -5147,7 +5147,7 @@ letzten Aktion sagt, ob es ein solcher Sprung war (`IActionHelper.LastActionMove
 - *Unmend* trägt die Sperre, nicht die Mindestentfernung von 3 y der anderen. Steht der Dunkelritter am Gegner, geht
   Hard Slash in der Rangfolge vor Unmend; im Countdown hat er die Eröffnung mit Unmend selbst gewählt, und sie fällt
   auch aus der Nahkampfreichweite.
-- *Messung* (30 Mitschnitte, Sprünge über 8 y zum Ziel): 0,6 s nach dem Sprung hatten 79 % der Figuren neun Zehntel des Wegs
+- *Messung* (27 Mitschnitte, Sprünge über 8 y zum Ziel): 0,6 s nach dem Sprung hatten 79 % der Figuren neun Zehntel des Wegs
   hinter sich, nach 0,7 s 92 %; bei seiner eigenen Figur nach 0,6 s vier von zwölf, nach 0,7 s acht von zehn. Seine nächste Aktion fiel
   in 14 von 18 Fällen nach 0,49 bis 0,71 s.
 
@@ -5361,7 +5361,7 @@ party member in danger before an announced hit and no other party mitigation is 
     (`DataCenter.AreaHitPending`), du selbst stehst nicht in der kritischen Klasse, kein Ersatz ist bereit, und für ein
     anderes Mitglied der kritischen Klasse mit Arms Up gilt beides:
     - *Der Treffer landet nach dem liegenden Arms Up.* Arms Up (Status 1176, 15 % weniger Schaden) bleibt nach einem Schritt
-      liegen, bis es abläuft; RSR liest die Restzeit am Mitglied. Gemessen an 64 Waffengängen in 30 Mitschnitten: Er
+      liegen, bis es abläuft; RSR liest die Restzeit am Mitglied. Gemessen an 64 Waffengängen in 27 Mitschnitten: Er
       liegt mit dem Druck auf der Gruppe, dauert 5,0 s und wird alle 3 s erneuert, auch wenn der Kanal nach 0,2 s endete.
       Landet der Treffer in dieser Restzeit, verliert die Gruppe durch das Gehen nichts.
     - *Die 15 % entscheiden über sein Leben.* Ist der Treffer gemessen (Flächentabelle, in dieser Spielversion bestätigt),
@@ -5379,7 +5379,7 @@ party member in danger before an announced hit and no other party mitigation is 
     erneuert danach nur das Regen im Ring. Was das Regen nach dem Gang nicht mehr heilt, heilt RSRs Heilung nach den LP.
     Tanzimprovisation: nächster Punkt.
   - *Tanzimprovisation hält bis zum Abschluss* (A1394). Ihr Regen liegt mit dem Druck auf der Gruppe und bleibt nach dem Abbruch:
-    Endete der Kanal binnen 3 s, lief das Regen auf dem Tänzer in 26 von 27 Fällen trotzdem 15 s (43 Tanzimprovisationen in 30
+    Endete der Kanal binnen 3 s, lief das Regen auf dem Tänzer in 26 von 27 Fällen trotzdem 15 s (43 Tanzimprovisationen in 27
     Mitschnitten). Der Kanal trägt nur die Barriere von Improvised Finish – 5 % (ohne Stapel) bis 10 % (4 Stapel Rising
     Rhythm, einer je 3 s) der maximalen LP auf dem Tänzer und der Gruppe in 8 Yalm für 30 s (Wirktexte 16014 und 25789,
     xivapi, 17.12.2026) –, denn Improvised Finish lässt sich nur wirken, solange er läuft. RSR schließt sofort ab, sobald
@@ -5728,7 +5728,7 @@ stehen blieb, widerlegt sie nicht, weil die Freigabe niemanden zum Gehen zwingt.
 **Tragende Annahmen**
 - Die Sperre des Spiels hält auch BossMods Gehen an (Schluss aus `MovementOverride`, nicht gemessen). Prüft: die
   Spurzeile je Episode; hält sie die KI nicht, beginnt RSR keinen Kanal mehr, den die KI sofort bräche.
-- Arms Up dauert 5,0 s ab jeder Erneuerung (529 Meldungen in 30 Mitschnitten; das Spielblatt nennt keine Dauer). Für das
+- Arms Up dauert 5,0 s ab jeder Erneuerung (529 Meldungen in 27 Mitschnitten; das Spielblatt nennt keine Dauer). Für das
   Halten liest RSR die Restzeit am Mitglied; nur der Kanalbeginn stützt sich auf den Wert.
 - Deine gemessenen Vorläufe trennen ein Gehen wegen einer Mechanik hinreichend vom Zufall [Schätzung]. Prüft: die
   *Vorhersage* des Zauberbeginns.
@@ -6514,8 +6514,8 @@ Omen, keine Blicke (A773).
         einen solchen Kreis um den, der ihn wirkt. Dieselbe Mechanik steht in BossModReborn zweimal: In Extrem liest das Modul
         den Ort des Wirkens, in Unreal die Position des Wirkenden. Das zweite Auge des Kampfs (#5258, #35273) wirkt ein Helfer,
         der am Drachenauge steht. Bei „Break IV“ streicht das Modul ein Auge erst, wenn der Helfer mit der Wirkung am selben
-        Ort steht wie der sichtbare Wirkende. *Gemessen* an 30 Mitschnitten: 7.055 Wirken von 651 Kreisaktionen ohne Bodenziel;
-        bei 6.706 (95 %) lag der Paketort höchstens 1 Yalm neben dem Wirkenden, und die übrigen lesen zum Teil eine alte
+        Ort steht wie der sichtbare Wirkende. *Gemessen* an 27 Mitschnitten: 5.981 Wirken von 651 Kreisaktionen ohne Bodenziel;
+        bei 5.714 (96 %) lag der Paketort höchstens 1 Yalm neben dem Wirkenden, und die übrigen lesen zum Teil eine alte
         Position. Diese Blicke selbst enthält kein Mitschnitt.
       - *Draußen bleibt* P8N (#30972): Dort steht das Auge zwar beim Wirkenden, der Blick fällt aber 1,5 s nach dem Balken. RSR
         gäbe die Drehung zu früh frei.
@@ -6745,7 +6745,7 @@ Alle Jobs (A1007).
     - *Nicht dabei:* Fore, Rear, Left und Right Mark of the Tides (Himmelsrichtungen), Paying the Piper und Looming
       Crescendo (vom Boss bestimmt), die Portents (zum Mitspieler). Bei Rite of Passage (3277) ist unbelegt, worauf sich
       „specified direction“ bezieht.
-    - *Gemessen* (30 Mitschnitte, Lindwurm): Bei acht Würfen war die letzte bekannte Richtung der Figur höchstens 0,6 s
+    - *Gemessen* (27 Mitschnitte, Lindwurm): Bei acht Würfen war die letzte bekannte Richtung der Figur höchstens 0,6 s
       alt; sieben gingen bis auf 3° genau in sie (Flesh Back in die Gegenrichtung).
 - *Wo das vorkommt:* BossModReborn führt `StatusDrivenForcedMarch` oder `ActionDrivenForcedMarch` in 29 Modulen
   (BossModReborn 30dea8fa2, gezählt am 05.12.2026). Darunter sind aus seinem Profil Brett 2 (Voidmancer, Mindjack) und
@@ -6879,7 +6879,7 @@ spielgeschehen reagieren und sich im kampf anpassen“. *Einordnung:* Vorgabe (F
 - K3: (0) keine Beobachtung; (a) Status mit dem Text eines Raidbuffs zählen – verworfen (*Störquellen mit demselben
   Text*); (b) Aktionen der anderen zählen – gebaut; (c) auf den vorhergesagten Gruppenburst warten – verworfen
   („Gemessen: Warten auf die Uhr verworfen“).
-- K4: (0) nichts – geltend; (a) allgemeine Halteregel für Sofortzauber – verworfen, an 30 Mitschnitten gemessen.
+- K4: (0) nichts – geltend; (a) allgemeine Halteregel für Sofortzauber – verworfen, an 27 Mitschnitten gemessen.
 - K5: (0) jeder Gegner in der Fläche zählt; (a) nur, wer den Treffer erlebt – gebaut; (b) dazu die Schwelle jeder Fläche
   nach Stufe – gebaut (A1465).
 - K6: je Job, bei ihm in Konzept 01.
@@ -7325,7 +7325,7 @@ Phantom Aim“).
   Pause, liegt er an ihrem Ende. Gezählt wird in Sekunden des eigenen Schadens außerhalb eines Fensters, je Einsatz:
   - die Zeit des Fensters, in der das Ziel getroffen werden kann, mal dem Anteil des Verstärkers und mal dem Schaden, der
     in ihm liegt. Im eigenen Fenster liegt der Burst, ein *Überschuss* über den gewöhnlichen Schaden: gemessen 0,29 bis
-    1,09, im Median 0,65 (zwölf Verstärker, 30 Mitschnitte, Schaden je Sekunde im Fenster gegen den in der Minute davor und
+    1,09, im Median 0,65 (zwölf Verstärker, 27 Mitschnitte, Schaden je Sekunde im Fenster gegen den in der Minute davor und
     danach, der eigene Verstärker herausgerechnet, 24.12.2026; fremde Buffs im Fenster sind darin enthalten, der Wert liegt
     also etwas zu hoch). Erreicht der Verstärker die Gruppe, zählt jedes weitere lebende Mitglied mit, und dessen
     Überschuss dort, wo die Raidbuffs der anderen liegen;
@@ -7416,7 +7416,7 @@ Phantom Aim“).
     wieder am Gegner steht; neben starken Raidbuffs mit langem Restkampf sofort.
   - *Modell* (`burst_downtime_model.py`, Weg 1 bis 15 s, sonst das Raster oben): je Fall verliert sofort Drücken 0,620 s eigenen Schaden
     gegen die bessere Wahl, Warten bis zur Reichweite 2,371 s, die Rechnung 0,004 s.
-  - *Wie oft* (30 Mitschnitte, Einsätze im Kampf, erster eigener Treffer später als 3 s nach dem Druck, 24.12.2026): Nahkämpfer und
+  - *Wie oft* (27 Mitschnitte, Einsätze im Kampf, erster eigener Treffer später als 3 s nach dem Druck, 24.12.2026): Nahkämpfer und
     Tanks 2 bis 4 %, Beschwörer, Rotmagier und Barde 4 bis 5 %, Tänzer 9 %, Piktomant 12 %, Astrologe 21 % (diese drei
     wirken danach oft etwas anderes); seine Figur 0 von 29 als Schnitter, 1 von 56 als Beschwörer. Der Nutzen ist also klein.
   - *Ist der Fall des Ziels unbekannt,* wartet nur, wer in diesem Kampf keinen fremden Raidbuff gesehen hat.
@@ -7425,8 +7425,8 @@ Phantom Aim“).
     ihren Verstärker schon an Gegner in Reichweite bindet, stimmt das. *Nicht gelesen* wird, ob BossMod dich gleich wegführt:
     Solange ein Gegner in Reichweite steht, geht der Verstärker. In PvP gilt die Regel nicht: Die Verstärker dort wirken
     rund 6 s und tragen oft Schutz oder Bewegung; geprüft ist das nicht.
-- *Der Tanz (A1477):* Die Komplexe Choreographie öffnet ihr Fenster erst mit dem Komplexen Finale, 5,5 s nach dem Druck (Median von 405
-  Tänzen in 30 Mitschnitten, 24.12.2026). Sie fällt deshalb unter dieselbe Rechnung, mit dem Fenster des Finales (20 s, 5 % für
+- *Der Tanz (A1477):* Die Komplexe Choreographie öffnet ihr Fenster erst mit dem Komplexen Finale, 5,5 s nach dem Druck (Median von 344
+  Tänzen in 27 Mitschnitten, 24.12.2026). Sie fällt deshalb unter dieselbe Rechnung, mit dem Fenster des Finales (20 s, 5 % für
   die Gruppe) und Beginn nach dem Tanz: jetzt tanzen gegen nach der Pause tanzen. Beginnt die Pause während des Tanzes,
   wartet das Finale bis zu 14 s auf den Gegner; endet sie vorher, geht der Tanz sofort, denn seine Schritte kosten in der Pause nichts.
   Devilment und Flourish warten mit, weil die Rotation sie an Finale und Abklingzeit bindet. Last Dance geht, solange der Tanz wartet: Es verfällt
@@ -7471,8 +7471,8 @@ Hälfte des GCD fällt: Seine Uhr beginnt mit der Wirkung, und der neunte GCD be
 - The Balance nennt für No Mercy drei Bereiche (Gunbreaker Basic Guide, Stand Patch 7.4, 17.12.2025, wörtlich gelesen 24.12.2026): bei 2,48 bis
   2,50 s früh, bei 2,45 bis 2,47 s abwechselnd, bei 2,40 bis 2,44 s spät.
 - Zwischen Druck und Status liegen 0,624 s im Median (No Mercy, Lance Charge, Fight or Flight; 10. bis 90. Hundertstel 0,62 bis 0,67),
-  bei Raging Strikes 0,535 s, bei Riddle of Fire 0 s (30 Mitschnitte, 2.921 Einsätze).
-- In ununterbrochenen Fenstern stimmt die Zahl der gedeckten GCDs in 139 von 168 Fällen mit der Rechnung aus Landung, Dauer und GCD überein.
+  bei Raging Strikes 0,535 s, bei Riddle of Fire 0 s (27 Mitschnitte, 2.514 Einsätze).
+- In ununterbrochenen Fenstern stimmt die Zahl der gedeckten GCDs in 110 von 138 Fällen mit der Rechnung aus Landung, Dauer und GCD überein.
 
 *Regel:*
 - *Wann es sich lohnt:* Es gibt im GCD einen Augenblick, ab dem ein GCD mehr hineinpasst, er liegt hinter dem frühesten Druck und mindestens 0,1 s
@@ -7527,7 +7527,7 @@ Einsatz. Ein Verstärker von 20 % auf einen GCD sind bei No Mercy rund 90 Potenz
   alle 60 s; eine Ladung ging also frei, obwohl ihr Fenster vor dem Tod noch kam. Der Gewinn ist klein: der Aufschlag des
   Verstärkers auf einen Einsatz, rund 50 Potenz je Boss.
 - *Gegenthese 1 – Dungeon:* Nach einem Rudel kommt das nächste, und die Ladung trägt hinüber. Darum nur am Ende eines
-  Bosses (`IsBossFromTTK`), nicht beim Rudel. *Gemessen* (30 Mitschnitte, alle Spieler, Pausen von 8 bis 120 s zwischen zwei
+  Bosses (`IsBossFromTTK`), nicht beim Rudel. *Gemessen* (27 Mitschnitte, alle Spieler, Pausen von 8 bis 120 s zwischen zwei
   eigenen Treffern, 24.12.2026; enthält auch Pausen im Bosskampf): Auf dem Weg läuft über, was am Ende noch zurückgehalten
   war – Phlegma 134,6 von 1.512 Einsätzen, Vicewinder 73,9 von 1.187, Double Check und Checkmate je 1,3 %, Shadowbringer 3,9 %; bei
   den Aktionen, die seine eigene Figur nutzte (Maschinist, Dunkelritter), 1,9 von 583. Je Pause mit einer Ladung sind das bei
@@ -7724,7 +7724,7 @@ Gegenprobe stehen unter „Gemessen: Warten auf die Uhr verworfen“.
   Zauber mehr, nimmt die Rotation einen Sofortzauber (C6, `NoCastFitsNow`). Was fehlt, ist die Gegenrichtung: einen
   begrenzten Sofortzauber (aus einem Proc, einer Leiste, Ladungen) im Stehen nicht verbrauchen, wenn gleich bewegt
   werden muss.
-- *Gemessen* (30 Mitschnitte, Zaubernde und Heiler, 24.12.2026): GCDs, die in der Bewegung leer blieben (0,6 bis 6 s
+- *Gemessen* (27 Mitschnitte, Zaubernde und Heiler, 24.12.2026): GCDs, die in der Bewegung leer blieben (0,6 bis 6 s
   über der Folge, mindestens 1,5 Yalm gelaufen), obwohl in den vier GCDs davor ein begrenzter Sofortzauber im Stehen ging.
   Das ist die Obergrenze dessen, was eine Regel holen könnte; ob BossModReborn die Bewegung angesagt hätte, steht im
   Mitschnitt nicht:
@@ -7829,7 +7829,7 @@ ist.
   Jobs; die übrigen halten Bewegung, Schutz oder Vorbereitungen zurück oder geben jede Ladung sofort aus:
   - *Weiser, Phlegma:* eine Ladung bleibt für die Bewegung, bis die zweite voll wird. Im Raidbuff statt eines Dosis III
     ausgegeben, bringt sie bei 5 bis 25 % Raidbuffs 16 bis 78 Potenz (Anteil mal 690 − 380). Fehlt sie dann in der Bewegung,
-    bleibt ein GCD leer, 380 Potenz. Gemessen an fremden Weisen (1.441 Phlegma, 30 Mitschnitte, 24.12.2026) folgte binnen 20 s in
+    bleibt ein GCD leer, 380 Potenz. Gemessen an fremden Weisen (1.441 Phlegma, 27 Mitschnitte, 24.12.2026) folgte binnen 20 s in
     57 % der Fälle ein leerer GCD in der Bewegung, binnen 40 s in 76 %: im Mittel 217 gegen höchstens 78. Das widerspricht The
     Balance (Sage Basic Guide, wörtlich gelesen 24.12.2026), das Phlegma zuerst unter die Raidbuffs legt und danach in die
     Bewegung; das setzt voraus, dass der Spieler seine Wege kennt und plant.
@@ -7839,7 +7839,7 @@ ist.
   - *Rotmagier, Engagement:* 180 Potenz, im Raidbuff 9 bis 45 mehr, höchstens einmal je zwei Minuten: unter einem Promille.
 - *In der Pause auf die Rückkehr vorbereiten (A1472;* Vorbild BossMod, „Vorbild: die Kampfrotationen von BossMod“): Ein GCD,
   der nur vorbereitet, kostet in der Pause nichts und nach der Rückkehr einen Angriff. Er geht deshalb in der Pause
-  (`InCombatPause`), wenn seine Wirkung bis zur Rückkehr hält. *Gemessen* (30 Mitschnitte, 35 Stunden im Kampf, Lücken von
+  (`InCombatPause`), wenn seine Wirkung bis zur Rückkehr hält. *Gemessen* (27 Mitschnitte, 29,5 Stunden im Kampf, Lücken von
   mindestens 5 s, in denen niemand aus der Gruppe einen Gegner traf): 647 Pausen; 57 % unter 10 s, 23 % 10 bis 15 s,
   12 % 15 bis 30 s, 8 % länger. Je Job geprüft, alle Kampfjobs ohne die begrenzten:
   - *Tänzer, Einfache Choreographie:* Getanzt wird in der Pause, das Finale fällt auf den zurückgekehrten Gegner

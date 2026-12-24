@@ -270,6 +270,7 @@ auswerten: Fall A855, A856 (die Messzeile wurde umgebaut, statt die vorliegende 
   wird. Im vollen Loop prüfen, wie du das sicherstellen kannst“ (A1290). Muster der Auswertung: A371, A420; Klassenbehebung zentral: A433; Merge-Basis: A324; Referenzprüfung: A972.
 - `upload-auswertung`: allgemeine Auswertung: seine Vorgabe vom 25.10.2026; Rolle statt Name: meine Ableitung (A364),
   sein Hinweis vom 17.11.2026; Prüfung vor und nach dem Log: seine Vorgabe vom 07.11.2026; FFLogs-Zugang eingetragen am
-  07.11.2026. Muster: A418, A419, A456, A782, A792.
+  07.11.2026. Muster: A418, A419, A456, A782, A792. Mitschnitte vor der Zählung nach Inhalt vereinzeln: meine Ableitung
+  (A1485, 24.12.2026); die Liste führte zwei Mitschnitte mehrfach, und rund ein Dutzend Zählungen war zu hoch.
 - `spielpatch`: Anlass seine Vorgabe vom 31.10.2026, Cast- und Wirkzeiten seine Präzisierung vom selben Tag; Muster
   A685 mit Widerruf C180.

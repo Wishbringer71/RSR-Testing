@@ -113,7 +113,7 @@ geprüft, nicht im Spiel beobachtet; „Modell“: gegen ein Modell der Regel, n
   „round trip … s“ und die Entscheidungszeile der Meldung gegen das Zufügen im Mitschnitt.
 - *Gemeldeter Treffer (M1):* Die Unverwundbarkeit, nach der Meldung gedrückt, ist vor dem Zufügen beim Server (Median
   0,58 s, kürzest 0,18 s); ihr Status steht mit der Aktion, nicht erst nach deren Verzug. Stimmt sie nicht, kostet die Regel nichts außer dem Druck; der Tank fällt wie ohne sie.
-- *Ein Debuff auf dem Boss mindert auch den Treffer seines Helfers (P4):* belegt an 30 Mitschnitten für Helfer mit dem
+- *Ein Debuff auf dem Boss mindert auch den Treffer seines Helfers (P4):* belegt an 27 Mitschnitten für Helfer mit dem
   Namen genau eines anvisierbaren Gegners (Konzept 08, „Gegner-Debuffs am Tankbuster und am Raidwide“); für jeden anderen
   Helfer zählt kein Debuff.
 - *Ziel eines Wirkens (F1, T5):* Ein gezieltes Wirken trifft das Ziel, das es beim Wirkbeginn hatte (BossModReborn,
@@ -597,7 +597,7 @@ Ein Druck, der nach dem Snapshot ankäme, unterbleibt; er kostete eine Abklingze
 **Warum so, und was ausgeschlossen ist:**
 - Vorbeugend vor einem Stun zu drücken scheidet aus: Kein Signal kündigt ihn an. BossModReborn reicht Schaden, Rückstoß,
   Pausen und die Sondermodi Pyretic, Stillstand, Frost und Irreführung weiter, aber keinen Stun; der steht nur in
-  einzelnen Modulen als Hinweistext (`IPCProvider`, e5bdd0b6d, 18.12.2026). Gebraucht wurde es bisher nicht: In 30
+  einzelnen Modulen als Hinweistext (`IPCProvider`, e5bdd0b6d, 18.12.2026). Gebraucht wurde es bisher nicht: In 27
   Mitschnitten lag bei keinem der 178 Tankbuster, die ein Gegner auf einen Spieler wirkte, während des Wirkens ein Status
   auf dem Ziel, der seine Aktionen sperrt; die Mitschnitte reichen bis Extreme und Unreal, ein epischer Raid fehlt. Kommt
   ein Stun dort vor, gelten die Punkte 2, 5 und 6: Nach ihm gehen die Glieder, die noch hineinpassen, sonst die
@@ -826,7 +826,7 @@ kommen `share_1` und der Sammelmarker aus San d'Oria: The Second Walk dazu. Die 
   Treffer folgte. Das gilt nur, wo der nächste Treffer wieder ins Fenster fällt („Wie lange ein Marker gilt“ in diesem
   Abschnitt, *Restrisiko*). Hat RSR dagegen schon gelernt, welcher Treffer dem Marker im Gebiet folgt, listet ihn erst
   ein zweiter Fehlschlag in Folge (A1322): Der erste wird am gelernten Treffer vermerkt, und jeder Treffer löscht den
-  Vermerk. Grund: Von 522 Tankbustermarkern in 30 Mitschnitten blieben 39 ohne Treffer, fast alle von Pfaden, denen
+  Vermerk. Grund: Von 460 Tankbustermarkern in 27 Mitschnitten blieben 39 ohne Treffer, fast alle von Pfaden, denen
   sonst einer folgt [Schätzung: Phasenwechsel, abgebrochener Zauber, Tod des Bosses]; listete schon einer, bekäme der Markierte
   beim nächsten Auftreten keine Abwehr, die nur am Marker hängt, in Savage oder Extreme ein ungeminderter Tankbuster.
   *Verworfen:* einen einmal bestätigten Pfad nie zu listen – fremder Schaden im Fenster hielte einen Marker ohne
@@ -860,7 +860,7 @@ fünf Sekunden (Upstreams Wert für eine unbekannte Dauer, `MajorUpdater`), die 
 (`tank_lockonae_6m_8s_01x`, `tank_laser_7sec_lockon01p`, `tank_lockon04_7sk1`), und der längste im Gebiet nach ihm
 gemessene Verzug. Bis dahin steht er in der Warteschlange, aus der Erkennung, Plan, Hilfe und Beobachtung lesen
 (`TankbusterMarkerWatch.StillDue`). Nach seinem Treffer bleibt er nur noch bis zu den fünf Sekunden.
-- *Gemessen* an 30 Mitschnitten (522 Tankbustermarker auf Spielern, 483 mit einem gegnerischen Treffer binnen 20 s): 226
+- *Gemessen* an 27 Mitschnitten (460 Tankbustermarker auf Spielern, 421 mit einem gegnerischen Treffer binnen 20 s): 202
   Treffer kamen später als fünf Sekunden, 13 später als 7,5 s. Die Dauer im Pfad trifft zu: „5s“ 4,7 bis 6,2 s, „6s“
   5,5 s, „7s“ 7,0 bis 8,0 s, „8s“ 8,3 bis 8,5 s [Schätzung: der erste Treffer einer Aktion ohne Auto-Attacke ist der des
   Markers; eine Aktion mit 11 bis 17 s nach einem „8s“-Marker ist eine andere].
@@ -907,7 +907,7 @@ ohne Wirken in der Entscheidungszeile, darunter vor Blitzga und Blitzbogen, die 
   Wer nur den kürzesten Verzug kennt, beendet den Plan vor jedem Treffer, der später kommt. 
 - **Der Boss gehört zum Schlüssel** (A1388): Ein Eintrag gilt für Gebiet, Pfad und den Gegner mit den meisten maximalen
   LP unter den Angreifbaren, während der Marker erscheint (Namenszeile, sprachunabhängig).
-  - *Im Kampf:* In 30 Mitschnitten kündigte derselbe Marker in 24 von 64 Paaren aus Gebiet und Pfad verschiedene Aktionen
+  - *Im Kampf:* In 27 Mitschnitten kündigte derselbe Marker in 24 von 64 Paaren aus Gebiet und Pfad verschiedene Aktionen
     an, meist die von verschiedenen Bossen: in Mistwake Goldene Klauen und Blitzbogen, 20- und 10-mal; in the Tower at
     Paradigm's Breach vier. Vor 83 von 412 Treffern stand der Eintrag einer anderen Aktion, und der Tank plante mit deren
     Schaden und Verzug: in Windurst mit 5,1 statt 6,2 s.
@@ -1217,22 +1217,22 @@ er ohne sie übersteht.
 | Boss ohne Tankbuster | 135,8 | 135,8 | 183,3 | 185,9 (+37 %) | 185,9 |
 
 *Die Grenze von zwei Abständen* (A1381). Bleibt der nächste Tankbuster aus, hält RSR die Minderungen noch bis zum
-Doppelten des kürzesten Abstands dieses Kampfs. Gemessen an 30 Mitschnitten (110 Kämpfe mit 200 Tankbustern auf ihn):
-Die Abstände sind unregelmäßig; der nächste kam in 41 % der Fälle später als nach dem Doppelten des bis dahin kürzesten.
-Gerechnet mit gleicher Staffel für alle Regeln, je 1500 Kämpfe, gezogen aus den 104 über 60 s; Sekunden, die er nach dem Heiler lebt („regelmäßig“: alle 30–45 s;
+Doppelten des kürzesten Abstands dieses Kampfs. Gemessen an 27 Mitschnitten (90 Kämpfe mit 164 Tankbustern auf ihn):
+Die Abstände sind unregelmäßig; der nächste kam in 47 % der Fälle später als nach dem Doppelten des bis dahin kürzesten.
+Gerechnet mit gleicher Staffel für alle Regeln, je 1500 Kämpfe, gezogen aus den 84 über 60 s; Sekunden, die er nach dem Heiler lebt („regelmäßig“: alle 30–45 s;
 „gemessen“: die Abstände der Mitschnitte; Treffer 35–60 % oder 20–40 % seiner LP; Heiler stirbt nach 40–120 s oder zu
 Beginn):
 
 | Abstände, Treffer, Heiler stirbt | nie halten | 1,5 | 1,75 | **2** | 2,5 | längster Abstand | längster + Spanne |
 |---|---|---|---|---|---|---|---|
-| regelmäßig, groß, im Kampf | 70,3 | 77,9 | 80,0 | 81,0 | 81,0 | 80,1 | 80,5 |
-| regelmäßig, groß, zu Beginn | 65,8 | 65,0 | 65,8 | 66,2 | 66,2 | 63,7 | 63,7 |
-| regelmäßig, klein, im Kampf | 89,6 | 95,8 | 97,3 | 98,2 | 98,2 | 97,5 | 97,7 |
-| regelmäßig, klein, zu Beginn | 87,5 | 85,2 | 86,7 | 87,2 | 87,2 | 83,2 | 83,2 |
-| gemessen, groß, im Kampf | 131,1 | 131,9 | 131,5 | 131,2 | 130,8 | 130,7 | 130,0 |
-| gemessen, groß, zu Beginn | 117,7 | 115,3 | 115,3 | 115,4 | 114,6 | 115,5 | 115,4 |
-| gemessen, klein, im Kampf | 145,6 | 143,8 | 143,1 | 142,6 | 141,8 | 142,4 | 141,5 |
-| gemessen, klein, zu Beginn | 136,4 | 133,2 | 133,1 | 132,8 | 132,0 | 133,7 | 133,2 |
+| regelmäßig, groß, im Kampf | 69,4 | 77,9 | 79,5 | 80,1 | 80,1 | 79,5 | 79,9 |
+| regelmäßig, groß, zu Beginn | 66,2 | 65,3 | 66,0 | 66,5 | 66,5 | 64,4 | 64,4 |
+| regelmäßig, klein, im Kampf | 89,7 | 95,0 | 96,7 | 97,4 | 97,4 | 97,1 | 97,1 |
+| regelmäßig, klein, zu Beginn | 86,7 | 84,7 | 86,1 | 86,5 | 86,5 | 83,2 | 83,2 |
+| gemessen, groß, im Kampf | 126,4 | 127,0 | 126,8 | 126,3 | 127,0 | 125,9 | 124,5 |
+| gemessen, groß, zu Beginn | 111,0 | 108,7 | 108,7 | 108,8 | 108,0 | 108,8 | 108,5 |
+| gemessen, klein, im Kampf | 139,7 | 138,1 | 137,6 | 137,7 | 137,0 | 137,0 | 135,5 |
+| gemessen, klein, zu Beginn | 130,8 | 127,3 | 127,1 | 127,1 | 125,9 | 127,2 | 126,5 |
 
 In der Summe steht 2 vorn, 1,75 und 2,5 dicht dahinter. *Nie halten* gewinnt bei unregelmäßigen Tankbustern höchstens
 4 s und verliert bei regelmäßigen bis 11 s. Grenzen aus der Streuung des laufenden Kampfs verlieren, weil er nach ein
@@ -1453,7 +1453,7 @@ Einstellung: „Most in danger of dying first …" (`ByDanger`) — die Heilziel
   Drachen, Chaoserde; Konzept 07, „Heilziele außerhalb der Gruppe: Figuren, die nur Einzelheilung besiegt“, A516) ebenfalls — in allen vier Zielwahlen.
   - *Minderung und Barriere wirken unter Fluch des Drachen trotzdem:* In einem Mitschnitt vom 09.12.2026 hob Stem the Tide
     die Barriere eines Verfluchten von 0 auf 7 %; Divine Veil und Radiant Aegis wirkten in anderen Kämpfen ebenso.
-  - *Warum er kein Ziel wird:* Von 72 Trägern in 30 Mitschnitten starb keiner, und nur zwei fielen unter die Schwelle von
+  - *Warum er kein Ziel wird:* Von 72 Trägern in 27 Mitschnitten starb keiner, und nur zwei fielen unter die Schwelle von
     60 % (9 % und 42 %). Der Heilanteil verfiele an ihm, und Urflackern nähme dem Krieger Urimpuls.
   - *Wo der Schutz zählt, bekommt er ihn:* Gilt ihm ein Tankbuster, geht die Hilfe an ihn (Abschnitt „Hilfe für das Ziel
     eines Tankbusters“); dieser Weg fragt nicht nach der Heilung.
@@ -2053,7 +2053,7 @@ Modul DMU steht zu „Lightning Resistance Down II“, dass der Status auch am T
   das Abnehmen vom Co-Tank.
 - *Tankbuster-Tabelle:* Ein Treffer unter einem solchen Status wird wie einer unter Verwundbarkeit getrennt abgelegt und
   gelesen; sonst stünde der verstärkte Anteil als gewöhnlicher in der Tabelle, und der Plan gäbe zu viel aus.
-- *Warum nicht jede Resistenzsenkung:* In 30 Mitschnitten legten Flächen gewöhnlicher Gegner sie auf Tanks und andere
+- *Warum nicht jede Resistenzsenkung:* In 27 Mitschnitten legten Flächen gewöhnlicher Gegner sie auf Tanks und andere
   (Räuberklauen, Drachenfall, Jagdmond, Schweifknall). Für den nächsten Tankbuster sagt sie dort nichts, und ein Wechsel
   wäre grundlos.
 - *Preis:* Senkt der Status eine andere Art, als der nächste Tankbuster hat, wechselt RSR einmal zu oft. Beim ersten
@@ -2705,7 +2705,7 @@ an ist die Heilmenge für Walking Dead nicht gesichert –, nimmst du ihm den Ge
 
 Fehlt eines, wird der Träger geheilt wie mit der Option aus, auch in Schwelle und Zielordnung
 (`IsUnprotectedForHealing`).
-- *Beleg:* Drei Walking Dead in 30 Mitschnitten, alle drei erfüllt, nach 2,8, 5,9 und 7,3 s. Jede Waffenfertigkeit und
+- *Beleg:* Drei Walking Dead in 27 Mitschnitten, alle drei erfüllt, nach 2,8, 5,9 und 7,3 s. Jede Waffenfertigkeit und
   jeder Zauber gab ihm rund 28 bis 30 % seiner maximalen LP je getroffenem Gegner (53.678, 53.552, 52.516 und 53.377 von
   187.189; 92.163 und 89.413 von 309.266), kritisch 42 bis 49 %; ein Flächentreffer auf sechs Gegner füllte die Summe
   allein. Vier Treffer gegen einen Gegner genügen, und in zehn Sekunden fallen vier GCDs. Fremde Heilung trug 41.365

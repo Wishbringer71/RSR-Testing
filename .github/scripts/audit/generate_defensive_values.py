@@ -142,7 +142,7 @@ GENERIC_NAMES = {"PhysicalVulnerabilityDown", "MagicVulnerabilityDown"}
 # target, so it rates the status on the members and not the action (A1393).
 AREA_REMAINDER = re.compile(r"party members will only suffer (\d{1,2})% of all damage inflicted")
 # The status such an area lays where it does not share the action's name; Passage of Arms puts Arms Up on
-# the party with the press (529 of 529 readings in 30 logs come from the paladin channelling it).
+# the party with the press (529 of 529 readings in 27 logs come from the paladin channelling it).
 AREA_STATUS = {"PassageOfArmsPvE": "ArmsUp"}
 # What stands ON a member: the marker of the area's owner ("reducing damage taken for all who enter") does
 # not reduce anything by itself, and counted beside the member's own status it would take the figure twice.

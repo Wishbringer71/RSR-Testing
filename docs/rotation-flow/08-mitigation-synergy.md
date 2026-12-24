@@ -337,7 +337,7 @@ der Größe des Treffers.
 
 *Warum:* Gab die Streckung nur bei Lebensgefahr nach, bekam ein Treffer von 60 % ein Mittel, und das zweite wartete auf
 einen Treffer, der oft erst kam, als auch das erste wieder bereit war. Gerechnet an 1.076 gemessenen Raidwides aus
-30 Mitschnitten (260 Folgen; Median des Abstands 33 s, 254 von 816 Abständen höchstens 20 s; je Job die Mittel mit
+27 Mitschnitten (260 Folgen; Median des Abstands 33 s, 254 von 816 Abständen höchstens 20 s; je Job die Mittel mit
 Abklingzeit, Dauer und Wert ihrer Wirktexte, Barrieren mit 8 % angenommen, jeder Druck 3 s vor dem Treffer, LP dazwischen
 nicht geführt). „Verhindert“ ist die Summe der verhinderten Anteile in ganzen LP-Balken, „ohne“ die Zahl der Treffer
 ohne jedes Mittel des Jobs:
@@ -368,7 +368,7 @@ in zwölf Spuren hielt die Streckung des Weißmagiers ein Mittel in 200 Lagen vo
 28 % (je Aktion und zehn Sekunden einmal gezählt). (2) Option
 falsch? Sie wäre es, wenn die Größe der Treffer nichts über ihre Gefahr sagte; die Schranke der Lebensgefahr bleibt
 daneben. (3) Ausgeliefert, und nichts ändert sich? So im ersten Kampf mit einem Boss: Ungemessen gilt weiter „ein Mittel“.
-*Tragende Annahme:* Die Raidwides der 30 Mitschnitte stehen für die Inhalte mit Vierer- und Achtergruppen; ein epischer Raid
+*Tragende Annahme:* Die Raidwides der 27 Mitschnitte stehen für die Inhalte mit Vierer- und Achtergruppen; ein epischer Raid
 ist nicht darunter.
 
 ### Rückhaltung für Schaden: der letzte Einschub gehört der Abwehr
@@ -988,7 +988,7 @@ Efflux (O12S), Dispersivity (Tsukuyomi), Exalted Wing (Innocence), Radiate Heat 
 von Savage, Extreme und Ultimate ist keiner ohne Modul dabei.
 - *Was RSR dort schon tut:* Eine solche Reihe zählt `HitSeries` von selbst mit; ab der zweiten Begegnung öffnet der erste
   Treffer die großen Gruppenheilungen für die übrigen („Die Menge der Serie“). Es fehlt nur die Gruppenminderung.
-- *Was sie brächte:* In seinen 30 Mitschnitten stehen 70 Reihen ab drei Treffern auf mehrere Mitglieder. Bei denen, die
+- *Was sie brächte:* In seinen 27 Mitschnitten stehen 70 Reihen ab drei Treffern auf mehrere Mitglieder. Bei denen, die
   nach dem ersten Treffer noch mindestens 25 % seiner Maximalgesundheit nahmen, ging außer bei neun ein Wirkbalken voraus, auch bei den
   schweren (Ultimative Illusion: 21,7 s). Die neun nahmen 28 bis 36 %; eine Gruppenminderung von 10 bis 15 % hätte 3 bis
   5 % verhindert und wäre dem nächsten großen Raidwide 90 bis 120 s lang entzogen.
@@ -1296,15 +1296,15 @@ was der Tankbuster-Plan ausgibt, und die Flächenabwehr.
   - Schaden, den unsichtbare Hilfsfiguren austeilen, mindere ein Debuff auf dem sichtbaren Boss „usually" nicht. Das
     ist für die gemessenen Kämpfe widerlegt (folgender Absatz).
 
-**Ein Debuff auf dem Boss mindert auch die Treffer seiner unsichtbaren Hilfsfiguren** (A1310). Gemessen an 13.153 Treffern
-nie anvisierter Figuren, die den Namen genau eines anvisierbaren Gegners tragen, aus 30 Mitschnitten; Reflexion, Stumpfsinn
+**Ein Debuff auf dem Boss mindert auch die Treffer seiner unsichtbaren Hilfsfiguren** (A1310). Gemessen an 9.293 Treffern
+nie anvisierter Figuren, die den Namen genau eines anvisierbaren Gegners tragen, aus 27 Mitschnitten; Reflexion, Stumpfsinn
 und Zermürben lagen dabei nur auf dem Boss:
 
 | Debuff | Treffer der Hilfsfigur, alle (n) | gleiche Aktion, gleiches Ziel, gleiche Status auf ihm: Median (Paare) | Treffer des Bosses selbst |
 |---|---|---|---|
-| Reflexion | 11,5 % ± 0,5 (2.993) | 11,7 % (29) | 10,9 % ± 0,4 |
-| Stumpfsinn | 11,8 % ± 0,7 (2.224) | 10,2 % (16) | 12,2 % ± 0,7 |
-| Zermürben | 9,1 % ± 0,8 (1.884) | 7,0 % (6) | 7,1 % ± 0,6 |
+| Reflexion | 12,4 % ± 0,7 (2.018) | 11,7 % (29) | 11,2 % ± 0,5 |
+| Stumpfsinn | 10,3 % ± 0,9 (1.549) | 10,2 % (16) | 11,6 % ± 0,8 |
+| Zermürben | 7,4 % ± 1,1 (1.370) | 7,0 % (6) | 6,3 % ± 0,8 |
 
 Die Paare der Reflexion stammen aus zwölf Aktionen von elf Bossen; bei elf Aktionen liegt der Median zwischen 6,7 und
 14,3 %, die zwölfte ist ein einzelnes Paar mit mehr statt weniger Schaden. Damit wirkt der Debuff auf Hilfsfigur und Boss
@@ -2243,7 +2243,7 @@ Wirkung einmal gesehen hat und die Zeit reicht. Messweg: die Zeile „learned: �
 - Schwächen: Die erste Landung je Aktion trifft. Ein schädlicher Status von kurzer Dauer kostet einen GCD ohne Schaden
   für wenig. Dass der Status sicher landet, wenn niemand stoppt, sagt nicht, dass er sicher schadet: Seine Spielweise
   wiegt die Wahrscheinlichkeit des Schadens, und diese Regel misst nur, dass ein Status der Kategorie „schädlich“ landete
-  Gemessen ist, was solche Wirken legen (30 Mitschnitte, Aktionsblatt, 23.12.2026): 51 Landungen eines Wirkens auf ein
+  Gemessen ist, was solche Wirken legen (27 Mitschnitte, Aktionsblatt, 23.12.2026): 51 Landungen eines Wirkens auf ein
   einzelnes Mitglied von Gegnern, die das Blatt BNpcBase nicht als Boss führt, legten einen schädlichen Status, aus acht
   Aktionen: Gift 23-mal, Fessel 15-mal, Gemach siebenmal, Kummer dreimal, Verwünschung, Paralyse und Erhöhte
   Verwundbarkeit mit Gewicht je einmal. Nur Kummer hebt allein den erlittenen Schaden. Er kommt vom Gremlin nach 0,7 s
@@ -2321,7 +2321,7 @@ Wirkung einmal gesehen hat und die Zeit reicht. Messweg: die Zeile „learned: �
 - *Betäubung erschöpft:* Nach wiederholter Betäubung ist ein Gegner vorübergehend immun (`StunWatch`); dann bleibt der
   Schlaf.
 - *Lange Kämpfe:* Die Abnutzung endet nach einer Weile wieder; die Regel sperrt den Gegner trotzdem bis zum Kampfende,
-  weil ihre Dauer für den Schlaf unbelegt ist. *Gemessen* (30 Mitschnitte): Schlaf landete auf 16 Gegnern, auf einem davon
+  weil ihre Dauer für den Schlaf unbelegt ist. *Gemessen* (27 Mitschnitte): Schlaf landete auf 16 Gegnern, auf einem davon
   dreimal (30, 15 und 7 s), auf keinem öfter. Einen Widerstand hatte bis 16.12.2026 keine Art gelehrt. Die Sperre traf
   also noch nie. An der Betäubung, die getrennt zählt, war die Dauer nach bis zu 40 s Pause noch verkürzt und nach 104 s
   einmal wieder voll. Ein Gegner müsste demnach alle Schlafe bekommen haben und danach noch mindestens 40 s leben, ohne

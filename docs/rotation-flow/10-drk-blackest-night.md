@@ -61,7 +61,7 @@ eigenen Minderungen, weil dieser Pfad ihn selbst verteidigt. Auf der Heilerseite
 **Die Stufen „alle“ und „Rolle“ bleiben leer (A1430).** Für die Minderungen anderer Jobs auf dem Träger gibt es unter RSR keinen Fall, den eine
 Sperre hielte: Heiler und Damage Dealer öffnen ihre Einzelabwehr für einen Tank nur auf einen Tankbuster, nie auf das Rudel, und dort gilt
 die Sperre nicht (V3); ein Raidwide trifft die ganze Gruppe; was zugleich heilt (Taurochole, Kerachole im Heilpfad), ist Heilung; ein zweiter
-Tank mindert im Pull seinen eigenen Strom. Gemessen (30 Mitschnitte, 80 Barrieren auf dem Dunkelritter selbst bei mindestens vier Angreifern):
+Tank mindert im Pull seinen eigenen Strom. Gemessen (27 Mitschnitte, 80 Barrieren auf dem Dunkelritter selbst bei mindestens vier Angreifern):
 Eine fremde Schadensminderung begann unter der Barriere siebenmal, auf sechs Barrieren, und alle sechs liefen aus. Am Ende standen noch
 Schilde von mindestens 6 % der Maximalgesundheit; ein zehn oder 15 % stärkerer Strom hätte höchstens 4 Punkte mehr aufgezehrt.
 
@@ -709,7 +709,7 @@ The Balance: Dark Knight Basic Guide, „Last Updated: 14 Aug, 2026“, „Patch
   Tankbuster-Zweig einen Tankbuster, der Notfall die Gesundheitsschwelle. Zum Opener:
   „In some fights, the boss’ auto-attacks are too weak to break The Blackest Night (TBN) used at -3s in the opener. In many cases, you can leave TBN out of the opener with no loss"
   („Opener und gespeicherte Stufen“).
-- *Kein Zweig für die Auto-Angriffe eines Bosses (A1430).* Gemessen (30 Mitschnitte): Traf während der Barriere nichts als Auto-Angriffe, brach sie in 3 von 13 Fällen; der
+- *Kein Zweig für die Auto-Angriffe eines Bosses (A1430).* Gemessen (27 Mitschnitte): Traf während der Barriere nichts als Auto-Angriffe, brach sie in 3 von 13 Fällen; der
   Anteil der Auto-Angriffe davor sagte den Bruch nicht voraus. In diesen Inhalten – Dungeons, Allianz-Raids, Prüfungen – kostete der Zweig meist 3000 MP. Savage und Ultimate enthalten die
   Mitschnitte nicht; dort trägt der Tankbuster-Zweig. *Preis:* Wo die Auto-Angriffe reichen, fehlt eine Barriere, die sich selbst bezahlt.
 - *Unter einer großen Minderung* brachen 3 von 11, ohne sie 42 von 69. Seine Vorgabe „allein“ trägt also auch nach der Messung; an ihr ändert sich nichts.

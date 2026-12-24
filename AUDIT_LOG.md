@@ -42695,6 +42695,23 @@ Konzept 03 den Anfang des Punkts „Wann“ entfernt (mein Bearbeitungsskript er
 *Falsifikation:* kein Defekt – widerlegt, das Warten hat keinen Nutzen und einen Preis; Option falsch – ein Wert aus der Lage bräuchte eine erkennbare Lücke, die es nicht gibt; ausgeliefert, und nichts ändert sich – bei Dateien im neuen Format wirkt die Vorgabe sofort, bei alten der neue Schritt.
 *Prüfgrad:* Messung, Compile, Prüfskripte. Im Spiel nicht beobachtet; der Schritt beim Einlesen lief nicht gegen eine echte Datei.
 
+### A1485 · Messgrundlage berichtigt: 27 verschiedene Mitschnitte statt 30 (24.12.2026)
+
+*Was falsch war:* Die Liste, über die seit dem 23.12.2026 gemessen wurde, führte den Mitschnitt vom 09.12. dreifach und den vom 22.12., 11:00 Uhr, doppelt, weil dieselben Dateien in mehreren Archiven lagen. Jede Aussage „30 Mitschnitte“ in A1298 bis A1483 beruht auf 27 verschiedenen; Zählungen, die Doppel nicht selbst aussortierten, waren zu hoch. Aufgefallen an drei gleichen Countdown-Folgen.
+*Berichtigt:* Die Liste enthält jeden Inhalt einmal; die übrigen 27 überschneiden sich zeitlich nicht (erste und letzte Zeitmarke jeder Datei). Rund 120 Messläufe liefen mit alter und neuer Liste, die Ausgaben wurden verglichen. Gleich blieben alle, die Doppel über den Zeitstempel aussortierten, darunter die Raidwides (1.076), die Pausen (647), die Paraden, die Zündungen fremder Sterne und die Limit Breaks.
+*Geänderte Werte, alt → neu:*
+- Abstände der Tankbuster (A1381): 110 Kämpfe mit 200 → 90 mit 164; der nächste kam später als nach dem Doppelten des kürzesten Abstands in 41 → 47 %. `tank_pull_defense_model.py` rechnet jetzt mit 84 statt 104 Kämpfen über 60 s; die Grenze von zwei Abständen steht weiter vorn (Summe der acht Lagen 830 s, 1,75 und 2,5 je 828 s, nie halten 820 s).
+- Tankbustermarker: 522 → 460, mit Treffer 483 → 421, später als 5 s 226 → 202; 39 ohne Treffer wie vorher.
+- Bosse (A1483): 485 → 435, erkannt in 67 → 66 % der Kampfsekunden, nie 169 → 153; Rudelgegner der Dungeons in den ersten acht Sekunden als Boss 21 → 22 %. Gemach: 0 von 42 → 0 von 33 mit Bossrang, 222 von 265 → 189 von 223 im Rudel.
+- Lucid Dreaming (A1482): Heiler anderer Spieler 482 → 414 Abschnitte; unter 2400 MP bei 6000/7000/8000/9000/10000: 58, 44, 37, 33, 31 (vorher 66, 48, 39, 37, 37). Der Gewinn endet bei 8000 nicht, er flacht ab; darüber verfallen je Einsatz 1000 MP und mehr. 8000 bleibt, weil darunter ein Einsatz im durchgehenden Wirken nicht überläuft.
+- Fläche statt Einzelheilung (A1481): Leichtgruppe ab 50 % 186 von 368 → 142 von 298, unter 30 % 1 von 23 → 1 von 19; Vollgruppe 111 von 247 → 95 von 196 und 17 von 49 → 14 von 41.
+- Debuff auf dem Boss gegen den Treffer seiner Hilfsfigur (A1310): 13.153 → 9.293 Treffer; Reflexion 11,5 → 12,4 %, Stumpfsinn 11,8 → 10,3 %, Zermürben 9,1 → 7,4 %, je mit dem Boss selbst im Rahmen der Streuung gleich.
+- Flächen ohne Omen (A1479): 7.334 → 6.175 Wirken, davon 5.617 verwendet, 448 nur gelistet, 110 unbekannt.
+- Kampfstunden der Pausen (A1472) 35 → 29,5; Einsätze der eigenen Verstärker (A1475) 2.921 → 2.514, Fenster mit stimmender Rechnung 139 von 168 → 110 von 138; Tänze (A1477) 405 → 344; Pictomancer (A1476) 343 → 306 Fenster, darin 18 bis 23 % der Porträts und 6 bis 21 % der Musen; DoT-Ticks unter Raidbuffs 205/232/4.418 → 203/220/4.185; kritische Heilungen 21.016 → 17.715; Wirkorte 7.055 → 5.981; Raidwide-Aktionen, die nie einen Tank allein trafen, 1.637 → 1.294 Landungen.
+*Entscheidungen:* Keine kippt; jede hängt an einem Verhältnis oder Median, und die verschoben sich um höchstens wenige Punkte.
+*Gegen die Wiederholung:* Der Skill `upload-auswertung` verlangt vor der ersten Zählung, die Dateien nach Inhalt zu vereinzeln. *Optionen:* nichts (kommt wieder), ein Prüfskript in der CI (die Mitschnitte liegen nie im Repository, es sähe sie nicht), der Schritt im Skill – gewählt.
+*Prüfgrad:* Messung. Kein Verhalten im Kampf geändert.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
@@ -43144,3 +43161,4 @@ geben den Stand vom 14.10.2026 wieder.
 | C292 | Konzept 13 und 08 (aus einer Gemeinschaftsquelle): Treffer unsichtbarer Helfer tragen die Debuffs des Bosses nicht | Widerrufen in A1310: Gemessen an 13.153 Helfertreffern mindern Reflexion, Stumpfsinn und Zermürben auf dem Boss sie so stark wie seine eigenen Treffer | A1310 |
 | C293 | Die Linie ab Werk der Pull-Rückhaltung (30 %) liegt nicht beim Minimum der Toten; bei 15 % sterben weniger Tanks | Widerrufen in A1332: gerechnet ohne kritische Klasse und Unverwundbarkeit; mit beiden liegen 15 bis 30 % beieinander | A1332 |
 | C294 | Doppelschach und Schachmatt für ein Fenster der Gruppe zu sammeln bringt Schaden (A1078, nach The Balance) | Widerrufen in A1336: An den gemessenen Buffzeiten kostet das Halten 2,6 % des Schadens beider Aktionen, weil die Überhitzung auf volle Ladungen trifft; ihre Einsätze liegen ohne Sammeln 1,42-mal so oft im Fenster wie seine Zeit | A1336 |
+| C295 | A1298 bis A1483: Messungen über „30 Mitschnitte“ | Widerrufen in A1485: Es waren 27 verschiedene, einer dreifach und einer doppelt gezählt; die berichtigten Werte stehen dort und in den Konzepten | A1485 |

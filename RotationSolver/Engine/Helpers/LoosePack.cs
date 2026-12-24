@@ -39,7 +39,7 @@ internal static class LoosePack
 	/// <summary>
 	/// Concept 02, "Ein Gegner, den der Tank erst einmal getroffen hat, geht vor den Einzelzielketten" (A1426): whether this
 	/// enemy is about to leave the tank - it attacks a member who is no tank, or it attacks him and he has hit it at most
-	/// once. Measured on 1,644 enemies in 30 logs: after one hit 26 of 750 left the tank, after two 11 of 770.
+	/// once. Measured on 1,644 enemies in 27 logs: after one hit 26 of 750 left the tank, after two 11 of 770.
 	/// </summary>
 	internal static bool MayEscape(IBattleChara enemy, ulong playerId)
 	{

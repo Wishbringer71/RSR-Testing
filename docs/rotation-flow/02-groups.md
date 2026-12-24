@@ -268,7 +268,7 @@ flowchart TD
    auslöst; sein Wert ist die Verlangsamung der folgenden Angriffe eines Rudels, und an einem Boss-Tankbuster bringt er
    nichts (sein Hinweis vom 01.10.2026, Boss allein in der Arena). Ein Pull sind so viele Gegner in Reichweite wie die
    globale Zahl „Use tank mitigation when this many enemies target you" der Abwehr (Dunkelritter: seine Barrierenzahl,
-   dazu die Barrierenrückhaltung); Bosse zählen nicht (`SlowableHostilesInRange`): Von 42 Gegnern mit Bossrang, die in Abtausch schlugen, nahm in 30 Mitschnitten keiner Gemach an, von 265 Rudelgegnern der Dungeons 222 (A1483). Nicht, solange die Gruppe schon
+   dazu die Barrierenrückhaltung); Bosse zählen nicht (`SlowableHostilesInRange`): Von 33 Gegnern mit Bossrang, die in Abtausch schlugen, nahm in 27 Mitschnitten keiner Gemach an, von 223 Rudelgegnern der Dungeons 189 (A1483). Nicht, solange die Gruppe schon
    verlangsamt ist, und nicht, solange BossModReborn einen Rückstoß nach Wirkende (6 s, Wirktext) und vor Ende der
    Abklingzeit ankündigt (A212, A219); einen Rückstoß innerhalb der Wirkung deckt der Einsatz mit ab. Ohne Modul gibt es
    keine Ankündigung: Abtausch fällt im Pull, und ein Rückstoß in den folgenden 120 s (Abklingzeit, Wirktext) trifft
@@ -387,7 +387,7 @@ Damage Dealer sie zieht. Schwäche: der *Preis gegen genau zwei Gegner* (110, 10
 Die Gegnerzahl ist je Aktion einstellbar. Bedrohung: Zwei Gegner, die beide schon den Tank angreifen, kosten denselben
 Preis ohne Nutzen. (0) und (B) lassen den zweiten Gegner beim Krieger und beim Dunkelritter ohne Feindseligkeit aus
 GCDs. (C) zahlt den Preis nur, wo ein Gegner nicht auf dem Tank steht; ihr Preis: Wendet sich der zweite Gegner einem
-Damage Dealer zu, trifft er ihn, bis der nächste GCD des Tanks die Flächen-Combo wirkt. *Messung (30 Mitschnitte, Gruppen aus vier):*
+Damage Dealer zu, trifft er ihn, bis der nächste GCD des Tanks die Flächen-Combo wirkt. *Messung (27 Mitschnitte, Gruppen aus vier):*
 Genau zwei Gegner traf die Flächen-Combo in 4 bis 14 % der Combo-GCDs eines Tanks (Revolverklinge 45 von 1.109, Dunkelritter unter RSR
 51 von 766, Krieger 147 von 1.890, Paladin 98 von 694). (C) brächte dem Dunkelritter dort 107 Potenz je GCD, [Schätzung: rund ein Prozent
 seines Schadens, zwei Promille des Schadens der Gruppe]. Dafür endeten nach dem zweiten Treffer alle weiteren auf dem zweiten Gegner,
@@ -406,7 +406,7 @@ nur mit einem weiteren Mitglied in der Gruppe. Eine Aktion, die ihn selbst mittr
 Quietus), bleibt. Eine begonnene Gnashing-Fang- oder Reign-Kette läuft zu Ende, und unter Inner Release, Berserk, Delirium und
 Requiescat wartet die Flächen-Combo, sobald ein weiterer GCD eine Ladung verfallen ließe.
 
-*Messung (30 Mitschnitte, Gruppen aus vier mit einem Tank, 1.644 Gegner mit Autoangriffen):* 53-mal wandte sich ein Gegner nach
+*Messung (27 Mitschnitte, Gruppen aus vier mit einem Tank, 1.644 Gegner mit Autoangriffen):* 53-mal wandte sich ein Gegner nach
 Autoangriffen auf den Tank einem anderen Mitglied zu, je nach Zahl der Treffer, die der Tank bis dahin auf ihm hatte:
 
 | Treffer des Tanks | alle Dungeons: verloren von | fünf Dungeons ab Stufe 80 mit Verlusten: verloren von |
@@ -449,7 +449,7 @@ Protokolldatei schreibt jeden Eingriff und jeden solchen Verlust.
 | F1 | Sicherheit vor Schaden (CLAUDE.md, „Spielweise“); die Regel ist meine Ableitung | Gegen zwei und mehr Gegner in Reichweite der Flächen-Combo wirken alle vier Tanks sie als Füll-GCD | „Identisch in allen vier“, Punkt 3 | Wirktexte (Feindseligkeit als Zusatzeffekt) | Mitschnitt eines Pulls: Zeile 22 der Flächen-Combo mit zwei Zielen, keine Zeile 21 der Einzelziel-Combo, solange zwei Gegner stehen |
 | F2 | Schaden, wo die Sicherheit es zulässt; die Regel ist meine Ableitung (A473) | Eine Ausgabe geht in die Fläche ab der Gegnerzahl der Tabelle, darunter auf das Ziel | dieser Abschnitt | Wirktexte des laufenden Patches | Mitschnitt: Zeile 22 der Flächenversion mit mindestens der Zahl der Tabelle als Ziele, Zeile 21 der Einzelversion bei weniger |
 | F3 | Sein Hinweis vom 31.10.2026 (Feindseligkeit der Revolverklinge im Pull) | Ab Stufe 72 geht eine Patrone gegen zwei Gegner auf Fated Circle, Gnashing Fang beginnt gegen drei nicht | Konzept 01, „GNB“, „Feindseligkeit im Pull: Patronen in der Fläche“ | The Balance, Wirktexte | Mitschnitt eines Pulls der Revolverklinge: Zeile 22 von Fated Circle, keine Zeile 21 von Gnashing Fang bei drei und mehr Gegnern |
-| F4 | Sein Hinweis vom 31.10.2026, auf alle Tanks übertragen; Sicherheit vor Schaden | Jeder Gegner in Reichweite der Flächen-Combo, der auf dem Tank steht, hat zwei Treffer von ihm, bevor eine Einzelzielaktion ihn auslässt | „Ein Gegner, den der Tank erst einmal getroffen hat, geht vor den Einzelzielketten“ | Messung an 30 Mitschnitten | Protokollzeile „enmity: area first“, danach keine Zeile „turned to a member“ für diesen Gegner |
+| F4 | Sein Hinweis vom 31.10.2026, auf alle Tanks übertragen; Sicherheit vor Schaden | Jeder Gegner in Reichweite der Flächen-Combo, der auf dem Tank steht, hat zwei Treffer von ihm, bevor eine Einzelzielaktion ihn auslässt | „Ein Gegner, den der Tank erst einmal getroffen hat, geht vor den Einzelzielketten“ | Messung an 27 Mitschnitten | Protokollzeile „enmity: area first“, danach keine Zeile „turned to a member“ für diesen Gegner |
 
 **Tragende Annahme (F1, F2):** *Die Flächen-Combo zwischen den Ausgaben hält die übrigen Gegner, während unter Inner
 Release bis zu vier GCDs auf ein Ziel gehen* (*Schätzung* unter *Preis*). Stimmt sie nicht, wendet sich ein Nebengegner

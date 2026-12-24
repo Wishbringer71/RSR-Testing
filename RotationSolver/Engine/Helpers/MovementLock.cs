@@ -25,7 +25,7 @@ internal static class MovementLock
 		bool PauseFiller, bool OutlastsBreak, Func<bool> Ticked, ActionID? Finish = null);
 
 	// How long Arms Up lies on the party from the press on, also when the channel ends at once: 5.0 s in all 529 readings
-	// of 30 logs, renewed every 3 s while the channel runs. The game's sheets name no duration.
+	// of 27 logs, renewed every 3 s while the channel runs. The game's sheets name no duration.
 	private const float ArmsUpSeconds = 5f;
 
 	/// <summary>

@@ -20,7 +20,7 @@ internal static class DowntimeHold
 	// The buffs that wait now, each with the time of its last answer and the end of the downtime.
 	private static readonly List<(IBaseAction Action, float At, float Until)> _held = [];
 
-	// How much more the own attacks deal inside an own window than outside it: the median of twelve buffs in 30 logs (0.29 to
+	// How much more the own attacks deal inside an own window than outside it: the median of twelve buffs in 27 logs (0.29 to
 	// 1.09), the buff itself taken out. The job's own value would gain 0.009 s of damage per downtime (burst_downtime_model.py).
 	private const float BurstSurplus = 0.65f;
 

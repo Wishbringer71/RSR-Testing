@@ -231,15 +231,15 @@ Sichtkegel, Übungspuppen: Absichten, die das Spiel nicht kennt.
   „Flächen, die Gegner treffen, und Gegner, die noch nicht kämpfen“).
 - **„Boss time to kill" (90 s)** entscheidet nur noch über Gegner, denen das Spiel keinen Bossrang gibt (A1483). Der Rang
   im Blatt `BNpcBase` (2 oder 6, `IsBossFromIcon`) sagt, ob ein Gegner ein Boss ist, und er geht der Schätzung vor.
-  *Gemessen* (30 Mitschnitte, 485 gefallene Bosse, 2.989 gewöhnliche Gegner, Schätzung über 30 s wie im Code): Die 90 s
-  erkannten einen Boss in 67 % seiner Kampfsekunden, 169 von 485 nie; einen gewöhnlichen Gegner hielten sie in 11 % der
-  Sekunden für einen Boss, die Rudelgegner der Dungeons (Rang 3) in den ersten acht Sekunden in 21 %. *Folge:*
+  *Gemessen* (27 Mitschnitte, 435 gefallene Bosse, 2.506 gewöhnliche Gegner, Schätzung über 30 s wie im Code): Die 90 s
+  erkannten einen Boss in 66 % seiner Kampfsekunden, 153 von 435 nie; einen gewöhnlichen Gegner hielten sie in 11 % der
+  Sekunden für einen Boss, die Rudelgegner der Dungeons (Rang 3) in den ersten acht Sekunden in 22 %. *Folge:*
   `IsBossFromTTK` nennt jeden Gegner mit Bossrang einen Boss, sofort und in jeder Phase; ohne Rang gilt weiter die Zahl
   (langlebige Gegner der offenen Welt). Wo ein falscher Boss schadet, zählt der Rang allein: bei der Zahl der Gegner für
   Abtausch und beim Ansturm der Tanks als Schaden (Konzept 02).
 - **„Dying time to kill" (10 s), „Dying HP" (2 %)** bleiben als gemeinsame Antwort auf „stirbt gleich“. *Gemessen* an
-  denselben Mitschnitten: Unter 10 s geschätzter Restzeit lebt ein Boss im Median noch 6,2 s, ein gewöhnlicher Gegner
-  4,2 s; über 20 s sind es bei 13 % und 1 %. Unter 2 % LP sind es 2,3 s und 1,3 s. Ihre Verbraucher brauchen genau
+  denselben Mitschnitten: Unter 10 s geschätzter Restzeit lebt ein Boss im Median noch 6,3 s, ein gewöhnlicher Gegner
+  4,2 s; über 20 s sind es bei 14 % und 1 %. Unter 2 % LP sind es 2,4 s und 1,3 s. Ihre Verbraucher brauchen genau
   diese Größenordnung: ob True North (10 s) noch lohnt, ob ein Schlaf noch lohnt, ob ein Schalter des Spielers für das
   Kampfende greift. Wo die Rechnung eine andere Frist verlangt, fragt die Regel selbst: Leisten und Ladungen am
   Kampfende nach den verbleibenden GCDs und dem nächsten Fenster (Konzept 03, „K2 – Kampfende: Grundlagen“), DoTs nach
@@ -422,19 +422,19 @@ für Bodenflächen (Konzept 07, „Bodenflächen dort, wo die Gruppe steht“).
   solange er wirkt; das ist die Linie, unter der die Entscheidung oben ihren Zweck behält. Eine tiefere Linie gibt
   dieselbe Erholung nur später: Bis zu jedem Zeitpunkt hat der früher Drückende mindestens so viel MP erhalten, und
   seine Abklingzeit läuft früher ab.
-  *Nachgespielt* an 30 Mitschnitten (MP-Verlauf je Kampfabschnitt ab 90 s ohne die tatsächlichen Lucid-Ticks, darauf die
+  *Nachgespielt* an 27 Mitschnitten (MP-Verlauf je Kampfabschnitt ab 90 s ohne die tatsächlichen Lucid-Ticks, darauf die
   Regel; in Klammern, in wie vielen Abschnitten die MP unter 2400 fielen, den Preis einer Wiederbelebung):
 
-  | Linie | Heiler anderer Spieler (482) | Beschwörer und Rotmagier anderer Spieler: Abschnitte unter 2400 | sein Weißmagier (148): Abschnitte unter 4800 |
+  | Linie | Heiler anderer Spieler (414) | Beschwörer und Rotmagier anderer Spieler: Abschnitte unter 2400 | sein Weißmagier (121): Abschnitte unter 4800 |
   |---|---|---|---|
-  | 6000 | 66 (1,25 % der Zeit) | 53 | 43 |
-  | 7000 | 48 (0,91 %) | 45 | 11 |
-  | 8000 | 39 (0,65 %) | 34 | 9 |
-  | 9000 | 37 (0,79 %) | 31 | 10 |
-  | 10000 | 37 (0,59 %) | 19 | 8 |
+  | 6000 | 58 (1,32 % der Zeit) | 51 | 37 |
+  | 7000 | 44 (0,98 %) | 43 | 11 |
+  | 8000 | 37 (0,71 %) | 34 | 9 |
+  | 9000 | 33 (0,82 %) | 29 | 10 |
+  | 10000 | 31 (0,59 %) | 19 | 8 |
 
-  Bei den Heilern beginnt bei 8000 das Plateau; darüber verfallen je Einsatz 1000 MP und mehr, ohne dass sie seltener
-  leer laufen. The Balance nennt 70 bis 80 % MP (Konzept 14). Bei Beschwörer und Rotmagier brächte eine noch höhere Linie
+  Bei den Heilern flacht der Gewinn bei 8000 ab: Bis dahin laufen 21 Abschnitte weniger leer, darüber je 1000 MP noch zwei bis vier,
+  und je Einsatz verfallen 1000 MP und mehr. The Balance nennt 70 bis 80 % MP (Konzept 14). Bei Beschwörer und Rotmagier brächte eine noch höhere Linie
   etwas mehr; sie widerspräche seiner Entscheidung gegen den Einsatz bei vollem MP, und wer es will, stellt sie für den
   Job höher. *Im Kampf:* Der Heiler, der zwei Gefallene nacheinander aufhebt, hat dafür häufiger die 4800 MP.
   *Preis:* In Kämpfen mit wenig Verbrauch verfallen MP, die niemand brauchte.
