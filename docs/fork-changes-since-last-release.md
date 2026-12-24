@@ -704,3 +704,4 @@ turn you away from the real one. Now only a cast that ends with the marker count
 - What is remembered within a fight now ends with it: a hit series cut short by a death no longer counts as a whole one, another healer's heal that never showed is no longer credited later, and Peripheral Synthesis is tried again after a while on an enemy that shook it off.
 - Tankbusters and area attacks that a barrier absorbed in part are measured whole again: the barrier is read after it has dropped, so a tankbuster behind The Blackest Night no longer counts as harmless.
 - With "Hold HP and MP potions for the tincture" on, a healing potion that waited for a Phoenix Down raise stopped every ability until the dead player was up. Abilities now go on.
+- An action on yourself waits for its own status to run out, as on any other target: the second Oblation or Aurora no longer covers the running first, and Emanation (Extreme) no longer spends every charge of Vril on one attack.

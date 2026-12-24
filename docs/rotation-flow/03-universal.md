@@ -7267,6 +7267,19 @@ und trifft unter dem Buff, solange er liegt; keine Grenze nötig.
 
 **Betroffen:** alle Jobs (Endnutzer), jede abgeleitete Rotation mit `StatusNeed` (Paketnutzer), Upstream-Pflege.
 
+### Eine Aktion auf dich selbst wartet auf ihren stehenden Status
+
+**Stufe „alle“** (A1556): Eine Aktion, die ihrem Ziel einen Status gibt (`TargetStatusProvide`), geht auch dann nicht, solange er noch steht,
+wenn das Ziel du selbst bist – gleich, ob die Aktion immer auf dich geht oder die Rotation dich für diesen Einsatz als Ziel nennt. Es gilt derselbe
+Horizont wie bei jedem anderen Ziel (`StatusRefreshGcdCount`) und dieselbe Obergrenze für volle Statuslisten.
+- *Was sonst geschieht:* Die Zielwahl nimmt dich ungeprüft. Der Dunkelritter legt die zweite Ladung Oblation über die laufende erste (10 % Minderung
+  für 10 s statt für 20), die Revolverklinge mit Aurora nur auf sich ebenso, der Weise erneuert in Kampfpausen Eukrasian Diagnosis auf sich in jedem
+  zweiten GCD, und in Zenit der Götter gehen alle drei Ladungen Vril während eines einzigen Wirkens, sodass für Göttliche Leugnung und
+  Lockung keine bleibt.
+- *Nur der gegebene Status zählt, nicht der verlangte:* `TargetStatusNeed` beschreibt, was ein fremdes Ziel tragen soll; nennt eine Rotation dich, hat sie das
+  schon entschieden (PvP-Aquaveil, The Warden's Paean).
+- *Wer erneuern will,* sagt es mit `skipStatusProvideCheck`, wie der Tankbuster-Plan.
+
 ### Rückfälle vor Ablauf
 
 Wartet ein Verbraucher auf eine Ausrichtung (Burst, Debuff), verfällt sein Fenster, wenn die Ausrichtung nicht kommt.

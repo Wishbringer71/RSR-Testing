@@ -1,9 +1,20 @@
 using ECommons.DalamudServices;
+using ECommons.GameHelpers;
 
 namespace RotationSolver.Engine.Actions;
 
 public partial struct ActionTargetInfo
 {
+	/// <summary>
+	/// Whether the action goes to the player - its own target type, or the caller's <paramref name="targetOverride"/> - and
+	/// the status it gives its target still stands there. The choice by type answers with the player unasked, so a second
+	/// charge went over the first (concept 03, "Eine Aktion auf dich selbst wartet auf ihren stehenden Status", A1556). Only
+	/// the granted status: what a target needs is the caller's matter once he names the player.
+	/// </summary>
+	private readonly bool SelfStillCarriesGrant(TargetType targetOverride, bool skipStatusProvideCheck)
+		=> (targetOverride == TargetType.Self || action.Setting.TargetType == TargetType.Self)
+			&& Player.Object is { } player && !CheckStatus(player, skipStatusProvideCheck, true);
+
 	/// <summary>
 	/// Concept 03, "Gegner mit Stacheln" (A571, A1335): whether hitting this enemy with this action turns back on the player -
 	/// a status of the enemy counters the action's own kind of attack and the action does not remove it (Quelling Wave on

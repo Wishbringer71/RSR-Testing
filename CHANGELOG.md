@@ -15,6 +15,12 @@ are not reconstructed here.
 
 ## Unreleased
 
+### Changed in RotationSolver: `IBaseAction.CanUse` on the player waits for the status the action gives
+
+The signature stays. An action whose target is the player - `TargetType.Self` as its own type or as `targetOverride` - is
+now refused while the status in its `TargetStatusProvide` still stands on the player, as it is on any other target.
+`skipStatusProvideCheck: true` renews it on purpose.
+
 ### Removed in RotationSolver: `BST_Reborn.KeepRefillsForChains`, `BST_Reborn.HoldAxesForFinisher`
 
 The rotation works out from the gauges when Rally and Rallying Cheer carry a chain and when a finisher is worth more, so

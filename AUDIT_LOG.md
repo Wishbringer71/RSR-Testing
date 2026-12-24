@@ -43459,6 +43459,29 @@ und die günstigere Heilung im letzten Ausweg als zu klein vermerkt werden. Die 
 
 *Prüfgrad:* Compile, Reihenfolge am Code; im Spiel nicht beobachtet.
 
+### A1556 · Aktionen auf dich selbst prüfen den stehenden Status (24.12.2026)
+
+*Befund* (Code-Review, Teile 1 und 6; am Code bestätigt): Geht eine Aktion auf den Spieler, gab die Zielwahl ihn zurück, ohne zu fragen, ob der
+Status der Aktion dort noch steht. *Im Kampf:* Der Dunkelritter legte die zweite Ladung Oblation auf die laufende erste (10 % Minderung 10 s statt
+zweimal 10 s) – eigener Fehler aus A1293, das die Prüfung vom Dunkelritter auf das Ziel verlegte; der Weise erneuerte in
+Kampfpausen Eukrasian Diagnosis immer wieder auf sich, bis MP oder Pause endeten (A1472); Aurora der Revolverklinge mit „nur auf dich“ ebenso.
+*Beim Beheben gefunden:* In Zenit der Götter (Lakshmi) gingen während eines einzigen Wirkens alle drei Ladungen Vril; Göttliche
+Leugnung und Lockung töten ohne.
+
+*Behoben* an einer Stelle der Zielwahl für jede Aktion, die auf den Spieler geht. Geprüft wird nur der gegebene Status, nicht der verlangte.
+*Umfang:* alle Aufrufe mit dem Spieler als genanntem Ziel und alle Aktionen mit dem Spieler als eigenem Ziel, die ihrem Ziel einen Status geben:
+Oblation, Aurora, Eukrasian Diagnosis, Adloquium, The Blackest Night, Vril, Philosophia, Lost Reraise, Cactguard, Phantom Invulnerability.
+
+*Verworfen:* je Rotation prüfen – dieselbe Lage bleibt an der nächsten Stelle offen; die leere Kandidatenliste allein – die Wahl
+nach Typ antwortet trotzdem mit dem Spieler.
+
+*Kein Defekt:* Aktionen, deren eigenes Ziel der Spieler ist und die ein Aufruf auf andere lenkt (Oblation auf das schwächste Mitglied, Aurora, Heart of
+Corundum, Krasis, Pledge), erreichen diese: Heil- und Abwehrpfad ersetzen den eigenen Zieltyp.
+
+*Preis:* keiner; `skipStatusProvideCheck` erneuert weiter mit Absicht (Tankbuster-Plan).
+
+*Prüfgrad:* Compile, am Code; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

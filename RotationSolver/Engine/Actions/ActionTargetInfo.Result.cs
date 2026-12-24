@@ -58,6 +58,11 @@ public partial struct ActionTargetInfo
 			}
 		}
 
+		if (SelfStillCarriesGrant(targetOverride, skipStatusProvideCheck))
+		{
+			return null;
+		}
+
 		if (Range == 0 && EffectRange == 0)
 		{
 			return new TargetResult(Player.Object, [], Player.Object.Position);

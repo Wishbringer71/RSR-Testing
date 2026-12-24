@@ -28,9 +28,6 @@ Code-Review; was diese finden, kommt wieder hierher und in dieselbe Reihenfolge,
 
 ## Defekte
 
-### Aktion auf dich selbst prüft den stehenden Status nicht · N
-Zweite Ladung Oblation auf die laufende erste, Eukrasian Diagnosis in Kampfpausen immer wieder auf dich. `ActionTargetInfo.cs`. *Konzept:* 10, 14.
-
 ### Rotationen warten weiter auf Aktionen, die RSR nicht drückt · N
 Paladin (Imperator ohne Fight or Flight), Mönch (Perfect Balance), Rotmagier (Acceleration), Tänzer (Devilment), Ninja (Assassinate vor Suiton), Gelehrter (Recitation ohne Adloquium), Blaumagier (Lucid Dreaming, Partnerzauber). *Konzept:* 14.
 
