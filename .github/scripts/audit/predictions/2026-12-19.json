@@ -566,6 +566,13 @@
   "match": "area count of .+ at level \\d+: \\d+ \\(per GCD"
  },
  {
+  "id": "downtime-hold-weighed",
+  "archive": "A1466",
+  "kind": "each",
+  "situation": "downtime hold: ",
+  "match": "downtime hold: .+ \\(([0-9]+[.,][0-9] s of buff on the target against [0-9]+[.,][0-9] s now|the fall of the target is not known yet)\\) waits - pause in "
+ },
+ {
   "id": "bell-follow-up-not-chosen",
   "archive": "A1207",
   "kind": "absent",

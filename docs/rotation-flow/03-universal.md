@@ -6831,7 +6831,7 @@ spielgeschehen reagieren und sich im kampf anpassen“. *Einordnung:* Vorgabe (F
 
 | Vorgabe | Kriterium im Kampf | Konzeptstelle | Beleg | Messweg |
 |---|---|---|---|---|
-| sein Auftrag vom 19.11.2026 (bessere Rotationen aus Wechselwirkungen, dynamisch im Kampf) | Ein eigener Verstärker fällt nicht in eine vorhergesagte Pause, wo Halten gewinnt: allein bei jedem t < d, in der Gruppe innerhalb eines GCD | „K1, erster Schritt – Grundlagen“ | Modell `burst_downtime_model.py` (Gegenthese 1 dort) | Spurzeile „downtime hold:“, Vorhersage `downtime-hold-line-form` |
+| sein Auftrag vom 19.11.2026 (bessere Rotationen aus Wechselwirkungen, dynamisch im Kampf) | Ein eigener Verstärker fällt nicht in eine vorhergesagte Pause, wo Halten bis zum Fall des Ziels mehr Verstärkerzeit bringt | „K1, erster Schritt – Grundlagen“ | Modell `burst_downtime_model.py` (Gegenthese 1 dort) | Spurzeile „downtime hold:“, Vorhersage `downtime-hold-weighed` |
 | ebenso | Keine Fähigkeit mit Ladungen hält beim Tod des letzten Bosses eine Ladung, die vor dem Tod in kein eigenes Fenster mehr käme | „K2 – Kampfende: Grundlagen“ | Rechnung (1 − q) > q · P (*Die Rechnung* dort) | Spurzeile „fight end: … charges released“, Vorhersage `fight-end-charges-line-form` |
 | ebenso | Das Fenster der Gruppe gilt als offen nur, solange ein beobachteter Raidbuff eines anderen auf dem Spieler oder seinem Ziel liegt oder er unter dem Trank steht; kein Verstärker wartet auf eine Vorhersage | „K3 – Fenster der Gruppe am Spiel messen“ | Spur vom 21. bis 25.11.2026 (A977) | Spurzeile „group burst:“ |
 | ebenso | Ein begrenzter Sofortzauber fällt nicht im Stehen kurz vor einer vorhergesagten Bewegung; nicht gebaut, zuerst das Messmittel | „K4 – Bewegung: Sofortzauber für eine vorhergesagte Bewegung aufheben“ | keiner | unbelegt (TODO, „K4: Messmittel für einen verbrauchten Sofortzauber vor der Bewegung“) |
@@ -6971,7 +6971,7 @@ sinnvoll? gibt es ein besseres optimum? hybrid?"):
   dafür den Rest des Kampfes mit gemessenen Größen – Kampfende aus `GetCorrectedTTK`, Pause aus BossMod, ob ein Raidbuff
   der Gruppe anliegt (K3) – und rechnet bei jeder Entscheidung neu, statt einem einmal gefassten Plan zu folgen.
 - *Gebaut ist davon kein Planer,* sondern zwei einzelne Haltefragen an der allgemeinen Stelle ihrer Aktion: Verstärker
-  vor einer Pause (K1, `HeldForDowntime` in `BasicCheck`), Ladungen vor dem Tod des Bosses (K2, `CooldownCheck`).
+  vor einer Pause (K1, `HeldForDowntime` in `BasicCheck`; Aktionen mit mindestens seiner Abklingzeit warten mit), Ladungen vor dem Tod des Bosses (K2, `CooldownCheck`).
   Jede entscheidet für sich; das Fenster der Gruppe geht in keine ein (K3). Phantom Aim (`HoldCostsUse`) zählt Einsätze bis zum
   Kampfende; das Modell zu K1 ist ein Skript außerhalb des Spiels, das Schwellen herleitet.
 - *Wo ein Plan je Job dazukommt (K6):* nur wo der Job eine echte kombinatorische Wahl hat und ein Modell den Gewinn
@@ -6979,8 +6979,8 @@ sinnvoll? gibt es ein besseres optimum? hybrid?"):
 - *Gegenposition, nicht widerlegt:* Beantwortet der Planer eine Frage nach der anderen, können sich zwei Entscheidungen
   stören. Ein Beispiel: Halten des Verstärkers und Sparen der Leiste für dasselbe Fenster, jede für sich richtig,
   zusammen zu spät. Die Antwort wäre ein Planer für alle offenen Haltefragen eines Frames, der sie gemeinsam rechnet; er
-  ist nicht gebaut. Die gebauten Fragen entscheiden einzeln: Der Verstärker hält vor der Pause, seine Burst-Aktionen
-  gehen („K1, erster Schritt – Grundlagen“); zurückgehaltene Ladungen gehen vor dem Tod des Bosses (K2). *Tragende Annahme:* Einzeln
+  ist nicht gebaut. Die gebauten Fragen entscheiden einzeln: Der Verstärker hält vor der Pause, die
+  Aktionen mit mindestens seiner Abklingzeit warten mit, die Leiste geht weiter („K1, erster Schritt – Grundlagen“); zurückgehaltene Ladungen gehen vor dem Tod des Bosses (K2). *Tragende Annahme:* Einzeln
   entschieden kosten sie zusammen nicht mehr, als ein gemeinsamer Planer gewönne. *Lauf:* `burst_downtime_model.py` mit
   einem Verstärker und einer Leiste im selben Fenster, einzeln gegen gemeinsam entschieden. *Vorhersage:* Der Saldo der
   einzeln entschiedenen Fragen liegt in keiner Lage des Modells unter dem gemeinsamen; widerlegt, wenn eine Lage
@@ -7290,7 +7290,7 @@ Phantom Aim“).
 
 ### K1, erster Schritt – Grundlagen
 
-*Stand:* gebaut (A914); verworfen: Halten nach der Uhr der Gruppe (K3, „Gemessen: Warten auf die Uhr verworfen“).
+*Stand:* gebaut (A914, A1466); verworfen: Halten nach der Uhr der Gruppe ohne Pause (K3, „Gemessen: Warten auf die Uhr verworfen“).
 
 - *Der Burst-Schalter ist kein Hebel.* `IsBurst` (`AutoStatus.Burst`, in `StateUpdater` gesetzt, solange
   „Burst automatically" an ist) gibt in vielen Rotationen den Burstbeginn frei (Technical Step, Devilment, Embolden,
@@ -7303,89 +7303,71 @@ Phantom Aim“).
   increased", kritische Treffer, Direkttreffer; wie der DoT an „Sustaining damage over time", „Wahl des DoT-Ziels“), seine Dauer am Wirktext
   der Aktion („Duration: 20s"), sein Takt an der Abklingzeit. Eine Prüfung dort deckt alle Jobs ohne eine Zeile in den
   Rotationen.
-- *Die Rechnung (Modell):* Fängt die Pause t s nach jetzt an und wirkt der Verstärker d s, trifft er jetzt
-  nur den Anteil f = t/d seines Fensters. Liegen gerade Raidbuffs der anderen auf dir (Summe P ihrer Schadensanteile,
-  am Status gelesen), wiegt das jetzige Fenster f · (1 + P), ein volles nach der Pause 1 – solange dort keine liegen.
-  Halten lohnt, wenn f · (1 + P) < 1 und das Warten bis zum Ende der Pause keinen Einsatz bis zum Kampfende kostet
-  (`HoldCostsUse`).
-- *Gegenthese 1 – Halten verschiebt jedes spätere Fenster gegen die Gruppe: trägt* (Modell `burst_downtime_model.py`,
-  Kampf 600 s, Verstärker 20 s je 120 s, Pause 30 s, Raidbuffs der Gruppe P = 0,25 *[Annahme]*). Beginnt die Pause s
-  Sekunden nach dem Fenster:
-  - *allein:* Halten gewinnt bei jedem s unter 20 – es kostet keinen Einsatz und trifft das ganze Fenster;
-  - *Gruppe drückt bei Abklingzeit:* Halten gewinnt nur bei s ≤ 2. Schon ab s = 4 gleicht der verlorene Teil des
-    jetzigen Fensters nicht auf, dass jedes spätere Fenster neben dem der Gruppe liegt. Die örtliche Rechnung („Die
-    Rechnung“, f · (1 + P) < 1) hielte bis s = 14 und läge dazwischen falsch;
-  - *Gruppe hält ebenso:* Halten gewinnt bei jedem s unter 20.
-- *Die Schwelle hängt an P und am Rest des Kampfes* (Rechnung aus denselben Annahmen, 17.12.2026): Drückt die Gruppe bei
-  Abklingzeit, bringt Drücken jetzt f · (1 + P) + N · (1 + P), Halten 1 + N, mit N der Zahl der eigenen Fenster, die
-  nach diesem bis zum Fall des Ziels noch kommen. Halten gewinnt also, wenn f < (1 − N · P)/(1 + P). Für d = 20 s und
-  P = 0,25: N = 3 → s < 4 (das Ergebnis des Modells), N = 2 → s < 8, N = 1 → s < 12, N = 0 → s < 16, ab N = 4 nie. Für
-  P = 0,05 (ein einzelner Raidbuff von 5 %) und N = 3: s < 16; ohne Raidbuffs anderer (P = 0) gilt die Rechnung
-  „allein“. Die Grenze „ein GCD“ ist der Sonderfall P = 0,25, N = 3.
-- *Folge:* Die Entscheidung braucht den Rest des Kampfes und die Raidbuffs der Gruppe, nicht nur das eine Fenster. Die
-  Messung in K3 sagt nicht verlässlich voraus, wann die Raidbuffs der anderen auf dir liegen (A977); es gilt deshalb die
-  sichere Annahme „die Gruppe drückt“. Gebaut ist davon die feste Grenze „ein GCD“ in der Gruppe, nicht die Rechnung
-  über P und N. *Offen, mit Preis* (TODO, „Pausen: Abgrenzung allein, Schwelle nach Raidbuffs und Restkampf, Echtzeit, Burst-Aktionen mit dem Verstärker“): Konstruktion – in der Gruppe wartet ein Verstärker, wenn
-  f < (1 − N · P)/(1 + P); P ist die Summe der Raidbuffs, die andere Mitglieder in diesem Kampf gesetzt haben
-  (`GroupBurstWatch`, Prozentwert aus dem Wirktext, unbeobachtet 0), N die Zahl der eigenen Fenster bis zum Fall des
-  Ziels. Preis bis dahin: In Gruppen mit wenigen Raidbuffs und gegen Ende eines Kampfes fällt der Verstärker bis zu 15 s
-  vor einer Pause in sie, obwohl Halten gewinnt.
-- *Allein* entfällt Gegenthese 1 gegen die Gruppe: Halten, wann immer die Pause ins Fenster fällt und das Warten keinen
-  Einsatz kostet. Gebaut zählt als allein nur, wer keine weiteren Gruppenmitglieder hat; Trust und Duty Support zählen
-  als Gruppe (*Er wartet* unter *Gebaut, erster Schritt*). Nach dem Grund der Regel – Gegenthese 1 beschreibt nur den
-  Verlust der Überlagerung mit fremden Raidbuffs – zählt aber, ob ein anderes Mitglied in diesem Kampf einen Raidbuff
-  setzt; ob Begleiter (Trust, Duty Support) Raidbuffs setzen, ist unbelegt. *Offen, mit Preis* (TODO,
-  „Pausen: Abgrenzung allein, Schwelle nach Raidbuffs und Restkampf, Echtzeit, Burst-Aktionen mit dem Verstärker“):
-  Konstruktion – „allein“ heißt: Kein anderes Mitglied hat in diesem Kampf einen Raidbuff gesetzt (`GroupBurstWatch`),
-  wie beim Beschwörer (Konzept 12, „Ein Beschwörer: Zündung vor der Burst-Beschwörung“) und im Raster („Grundlage jedes Burstfensters: das Raster der Gruppe“); in der
-  Rechnung ist das P = 0. Preis bis dahin: Im Duty Support fällt ein Verstärker mehr als einen GCD vor einer Pause in
-  sie und trifft nur t/d seines Fensters.
-- *Gebaut, erster Schritt (A914): was ohne die Messung der Gruppe schon trägt.* Zentral in `BasicCheck`
-  (`HeldForDowntime`, „BasicCheck:HeldForDowntime"), für jeden Job, ohne eine Zeile in den Rotationen:
-  - *Ein eigener Verstärker* ist eine Aktion, die einen Status gibt (`StatusProvide`), dessen englischer Text den Schaden,
-    die Kritrate oder die Direkttrefferrate erhöht (`RaisesDamageDealt`, dieselbe Erkennung wie K3), oder einen auf den
-    Gegner, der den erlittenen Schaden erhöht (`RaisesDamageTaken`). Seine Dauer d nennt sein Wirktext („Duration: 20s").
-  - *Er wartet,* wenn BossMods Zeitleiste eine Pause in t < d Sekunden vorhersagt und ihr Ende kennt, das Warten bis zu
-    ihrem Ende keinen Einsatz bis zum Tod des Ziels kostet (`HoldCostsUse`), und: *allein* (keine weiteren
-    Gruppenmitglieder) bei jedem solchen t, weil das ganze Fenster nach der Pause mehr trifft als ein Teil davor
-    (Gegenthese 1, allein); *in der Gruppe* (auch Trust und Duty Support) nur, wenn t kürzer als ein GCD ist – die
-    sichere Annahme „die Gruppe drückt“: Im Modell gewinnt Halten dann nur, wenn die Pause in den ersten 2 s des
-    Fensters beginnt, also bevor ein zweiter GCD darin landet.
-  - *Spur:* je Aktion und Pause eine Zeile der Form „downtime hold: Name waits - pause in X s for Y s, its window is
-    N s, …“ und am Ende „alone“ oder „in a group“; X ist die Zeit bis zur Pause, Y ihre Länge, N das Fenster des
-    Verstärkers.
-  - *Nicht davon berührt:* Ohne BossMod-Modul (keine Pause vorhergesagt) oder ohne bekanntes Ende wartet nichts.
-    Gehalten wird nur ein Verstärker; Schaden, DoTs und Ladungen bleiben K2 und K5. Allein trägt das die Rechnung „das
-    ganze Fenster nach der Pause“ nur zum Teil: Die Burst-Aktionen, die die Rotation an den Verstärker bindet, warten
-    nicht mit und fallen in den t Sekunden vor der Pause unverstärkt; und ging im selben Burst ein zweiter eigener
-    Verstärker schon, bleiben beide für den Rest des Kampfes getrennt (Dragoon: Lance Charge, 20 s je 60 s, bei
-    t = 21 s gedrückt; Battle Litany, 20 s je 120 s, einen GCD später bei t = 18,5 s gehalten; xivapi, 17.12.2026).
-    *Tragende Annahme:* Allein gewinnt Halten bei jedem t < d. *Lauf:* ein Modell mit zwei eigenen Verstärkern und den
-    gebundenen Burst-Aktionen; *Vorhersage:* sein Saldo bleibt für jedes t < d positiv. Konstruktion, falls nicht (TODO,
-    „Pausen: Abgrenzung allein, Schwelle nach Raidbuffs und Restkampf, Echtzeit, Burst-Aktionen mit dem Verstärker“): Hält ein Verstärker, halten die an ihn gebundenen Burst-Aktionen mit; ging im selben Burst ein anderer
-    eigener Verstärker, wartet keiner mehr.
-  - *Falsifikation:* (1) *Kein Defekt:* Ein Verstärker in eine Pause trifft kaum etwas. Allein trifft er nur t/d seines
-    Fensters, gehalten das ganze; in der Gruppe innerhalb eines GCD höchstens einen GCD. (2) *Option falsch:* In der Gruppe
-    trennt Halten den Burst von den Raidbuffs der anderen. Darum hält sie dort nur im ersten GCD, wo das Modell den
-    Gewinn zeigt. *Preis:* Wo die Gruppe ebenso hält, wäre längeres Halten besser; die Messung in K3 trägt das nicht (A977). (3) *Ausgeliefert,
-    und nichts ändert sich:* Erkennt RSR den Verstärker nicht (kein Status in `StatusProvide`, Text ohne die Wendung), oder
-    sagt BossMod keine Pause voraus, wartet nichts. Messweg: die Spurzeile, Vorhersage `downtime-hold-line-form`.
-- *Gegenthese 2 – Die Gruppe drückt ohnehin:* Halten trennt den eigenen Burst von den Raidbuffs der anderen. Liegt nur
-  ein Teil des Fensters in der Pause, bringt das gemeinsame Fenster mehr als ein eigenes volles danach. Deshalb hält die
-  Regel in der Gruppe nur im ersten GCD des Fensters; allein zählt nur das eigene Fenster (wer allein ist:
-  „K1, erster Schritt – Grundlagen“, *Allein*).
-- *Gegenthese 3 – Die Zeitleiste stimmt nicht:* Ohne Modul liefert BossMod nichts (`float.MaxValue`), dann wartet
-  nichts. Mit Modul ist die Pause je Kampf aus BossMods Zeitleiste; eine falsche Vorhersage kostet ein verschobenes
-  Fenster, nie Sicherheit.
-- *Gegenthese 4 – Halten kostet einen Einsatz:* Wie bei Phantom Aim zählt `HoldCostsUse` die Einsätze bis zum Kampfende;
-  kostet das Warten einen, wird nicht gehalten. Über eine Pause muss die Zählung in Echtzeit laufen: Während der Pause
-  verliert das Ziel keine LP, die Abklingzeit läuft weiter. Rechnet die Zeit bis zum Tod R ohne die Pause p, fällt das
-  Ziel bei R + p; Drücken jetzt bringt ⌊(R + p − d)/r⌋ + 1 Einsätze, Halten ⌊(R − t − d)/r⌋ + 1, mit r der Abklingzeit
-  und einem Einsatz nur, wenn seine Wirkdauer vor dem Fall liegt. Beispiel r = 120 s, d = 20 s, t = 10 s, p = 30 s, R =
-  230 s: Drücken bei 0, 120 und 240 s (Fall bei 260 s) sind drei Einsätze, Halten bei 40 und 160 s zwei; die Zählung wie
-  bei Phantom Aim (⌊R/r⌋ gegen ⌊(R − w)/r⌋ mit w = t + p, beide 1) sähe keinen Verlust und hielte. Ob `GetCorrectedTTK`
-  die Pause enthält und ob `HoldCostsUse` die Wirkdauer zählt, legt das Konzept nicht fest (offen,
-  „Pausen: Abgrenzung allein, Schwelle nach Raidbuffs und Restkampf, Echtzeit, Burst-Aktionen mit dem Verstärker“).
+- *Die Rechnung (A1466, `DowntimeHold`):* Beide Wahlen werden bis zum Fall des Ziels durchgespielt, jetzt drücken und bis
+  zum Ende der Pause halten; gehalten wird, wenn das die größere Summe gibt. Gezählt wird je eigenem Einsatz die Zeit
+  seines Fensters, in der das Ziel getroffen werden kann – nicht in der Pause, nicht nach dem Fall –, und dazu je
+  Raidbuff eines anderen Mitglieds sein Anteil am Schaden mal der Zeit, in der er über diesem Fenster liegt. Fällt ein
+  Einsatz in die Pause, liegt er an ihrem Ende. Die Uhr ist die Echtzeit: Das Ziel verliert in der Pause keine LP, sein
+  Fall rückt um ihre Länge nach hinten (`GetCorrectedTTK` enthält eine kommende Pause nicht, weil es die LP durch den
+  gemessenen Verlust teilt); die Abklingzeit läuft weiter. Ein verlorener Einsatz und ein letztes, vom Fall
+  abgeschnittenes Fenster stecken damit in der Summe; eine eigene Frage danach entfällt.
+- *Die Raidbuffs der anderen* kommen aus `GroupBurstWatch`: je Buff der Anteil und die Dauer aus dem Wirktext seiner
+  Aktion, der letzte Einsatz und die Abklingzeit. Ein Buff auf den Schaden zählt mit seinem Prozentwert, einer auf die
+  Direkttrefferrate mit einem Viertel (ein Direkttreffer macht das 1,25-Fache), einer auf die Kritrate mit dem
+  kleinsten Aufschlag eines kritischen Treffers, 40 % (der wirkliche Aufschlag hängt an den Werten des Spielers und liegt
+  darüber; die Entscheidung kippt daran selten, weil sie an der Summe aller Buffs hängt). Hängt der Prozentwert an
+  Coda oder Schritten, gilt der höchste. Ist die Abklingzeit noch nicht gemessen (Komplexes Finale vor seinem zweiten
+  Einsatz), gilt die des eigenen Verstärkers. Ein Buff, der mehr als einen GCD überfällig ist, wird gehalten oder kommt
+  nicht: er zählt ab dem Ende der Pause.
+- *Allein* heißt: Kein anderes Mitglied hat in diesem Kampf einen Raidbuff gesetzt. Dann gibt es nichts, wogegen Halten
+  verschiebt, auch in einer vollen Gruppe und mit Begleitern (Trust, Duty Support), gleich ob sie Raidbuffs setzen: Tun sie
+  es, sieht `GroupBurstWatch` es. Eine Zählung der Mitglieder kommt nicht vor.
+- *Gegenthese 1 – Halten verschiebt jedes spätere Fenster gegen die Gruppe: trägt, und die Rechnung enthält sie.* Modell
+  `burst_downtime_model.py` (Kampf 600 s, Verstärker 20 s je 120 s, Pause 30 s, Raidbuffs der Gruppe 0,25 *[Annahme]*),
+  die Pause beginnt s Sekunden nach dem Fenster: allein gewinnt Halten bei jedem s unter 20; drückt die Gruppe bei
+  Abklingzeit, nur bei s unter 4; hält sie ebenso, bei jedem s unter 20. Mit N eigenen Fenstern nach diesem gewinnt Halten,
+  wenn f < (1 − N · P)/(1 + P), mit f = s/20 und P der Summe der Raidbuffs: N = 3 → s < 4, N = 2 → s < 8, N = 1 → s < 12,
+  N = 0 → s < 16, ab N = 4 nie; bei P = 0,05 und N = 3 s < 16. Eine feste Grenze ist deshalb für die meisten Lagen falsch. Über
+  ein Raster aus Raidbuffs (0 bis 0,25), Abklingzeit (60 und 120 s), Beginn und Länge der Pause und Rest des Kampfes, mit
+  der Gruppe auf die Sekunde oder 5 s daneben, verliert die feste Grenze „ein GCD“ 3,05 s von 20 s Verstärkerzeit je Pause
+  gegen die bessere Wahl, die Rechnung 0,04 s (24.12.2026). Das Raster gewichtet alle Lagen gleich; wie oft sie im Spiel
+  vorkommen, ist nicht erhoben.
+- *Was ein Fenster ist:* ein Status, den der Spieler gibt (`StatusProvide`) und dessen englischer Text den Schaden, die
+  Kritrate oder die Direkttrefferrate erhöht (`RaisesDamageDealt`, dieselbe Erkennung wie K3), oder einer auf dem Gegner,
+  der den erlittenen Schaden erhöht (`RaisesDamageTaken`), und dessen Wirkung kürzer ist als die Abklingzeit seiner
+  Aktion. *Nicht gehalten* wird, was denselben Text trägt und kein Fenster ist:
+  - ein Dauerverstärker, der nie ablaufen soll (Disembowel und Spiral Blow, Storm's Eye, Hunter's Sting, Darkside, das
+    Einfache Finale): Seine Aktion kommt öfter, als er dauert; zurückgehalten fehlt ein GCD, und die Kombination
+    stockt;
+  - ein Finale: Der Tanz läuft schon und verfällt nach 15 s; seine Aktion hat keine eigene lange Abklingzeit;
+  - die drei Lieder des Barden: Ihr Wert ist das Repertoire, das im Kampf alle 3 s kommen kann, und sie lösen einander
+    ab; zurückgehalten liefe bis zu 45 s keines.
+- *Was mitwartet:* Die Rotationen binden ihre Burst-Aktionen an den Status des Verstärkers oder an seine Abklingzeit; fehlt der
+  Status, warten die ersten von selbst. Die zweiten, und jede Aktion mit Schaden, deren Abklingzeit mindestens die des
+  Verstärkers ist, gehören in jedes seiner Fenster; sie warten mit, solange er wartet, wenn ihnen das bis zum Fall
+  des Ziels keinen Einsatz nimmt. Aktionen mit kürzerer Abklingzeit, mit mehreren Ladungen und Leisten gehen weiter.
+  *Preis:* Was eine Rotation allein aus der Leiste und der nahen Abklingzeit beginnt (Schnitter: Enshroud vor dem
+  Arcane Circle), geht unverstärkt vor der Pause.
+- *Zwei eigene Verstärker:* Liegt schon einer dieses Bursts (seine Abklingzeit läuft kürzer, als er wirkt), wartet keiner
+  mehr. Sonst blieben beide für den Rest des Kampfes getrennt.
+- *Ohne Messung:* Ist der Fall des Ziels noch nicht messbar, hält allein jede Pause im Fenster, in der Gruppe nur eine,
+  die vor dem nächsten GCD beginnt: Dann trifft das Fenster höchstens einen GCD. Ohne BossMod-Modul und ohne bekanntes
+  Ende der Pause wartet nichts. Die Option „Use BossModReborn's timeline for proactive mitigation“ gilt nach ihrem Text
+  der Abwehr und sperrt diese Regel nicht.
+- *Gegenthese 2 – Die Gruppe hält ebenfalls:* Halten vor einer Pause ist üblich. Dann deckt sich Halten mit ihr und
+  gewinnt immer; die Rechnung nimmt an, dass sie drückt, bis ein Buff mehr als einen GCD überfällig ist. *Preis:* Hält die
+  Gruppe und läuft ihr Buff mit dem eigenen zugleich ab, drückt RSR zu früh. Eine Beobachtung, die das vorher wüsste, gibt es
+  nicht (K3, „Gemessen: Warten auf die Uhr verworfen“).
+- *Gegenthese 3 – Die Zeitleiste stimmt nicht:* Eine falsche Vorhersage kostet ein verschobenes Fenster, nie Sicherheit.
+  Pausen nennen in BossModReborn (e12406745) die Module von 37 Kämpfen, vor allem Extreme, Savage und die epischen Raids.
+- *Falsifikation:* (1) *Kein Defekt:* In zwölf Spuren (05. bis 22.12.) steht keine Zeile dazu; seine Kämpfe darin haben
+  kein Modul mit Pause. Die Regel wirkt also selten, wo sie wirkt aber mit bis zu einem ganzen Fenster: ein Verstärker von
+  10 % über 20 s sind rund 2 s Schaden des Spielers. (2) *Option falsch:* Das Modell teilt die Annahme „gleichmäßiger
+  Schaden“ mit der Regel. Fällt der Burst in die ersten Sekunden des Fensters, verliert Drücken weniger, als die Zeit
+  sagt; deshalb warten die Burst-Aktionen mit. (3) *Ausgeliefert, und nichts ändert sich:* Erkennt RSR den Verstärker nicht
+  oder sagt BossMod keine Pause voraus, wartet nichts. *Tragende Annahme, geprüft durch die Spur:* Der Verstärker geht nach
+  der Pause wirklich; Zeile „downtime hold: Name waits - pause in X s for Y s, its window is N s“ mit beiden Summen,
+  Vorhersage `downtime-hold-weighed`.
 
 ### K2 – Kampfende: Grundlagen
 

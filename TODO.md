@@ -77,13 +77,6 @@ Mit Tänzer, Barde oder Dragoon und Gelehrtem in der Gruppe steigen Krit- und Di
 Nächster Schritt: messen, ob ein Überschuss wirkt (Mitschnitt aus Kreszentia mit diesen Jobs). Konzept 03, „Ein Verstärker,
 der ihm folgt: Phantom Aim“.
 
-### Pausen: Abgrenzung allein, Schwelle nach Raidbuffs und Restkampf, Echtzeit, Burst-Aktionen mit dem Verstärker · N
-
-Wer „allein“ ist, steht dreimal verschieden (gebaut: Trust und Duty Support als Gruppe); in der Gruppe gilt die feste
-Grenze „ein GCD“ statt der Rechnung über Raidbuffs und Restkampf; `HoldCostsUse` zählt über eine Pause womöglich in Kampfzeit statt Echtzeit, und ob `GetCorrectedTTK` die Pause enthält, ist offen; allein warten die gebundenen Burst-Aktionen nicht mit. Im Kampf: ein Verstärker in der Pause,
-wo Halten gewinnt, oder gehalten, wo es ein Fenster kostet. Nächster Schritt: Loop zu den Konstruktionen, Modell mit
-zwei eigenen Verstärkern. Konzept 03, „K1, erster Schritt – Grundlagen“.
-
 ### Kampfende: Rücklage an das Fenster ihrer Rotation, Ladungen zwischen zwei Rudeln · N
 
 K2 gibt eine Ladung nach der Uhr des eigenen Bursts frei (ob `TinctureClock` dieselbe ist wie `BurstClock`, ist offen), die Rotationen binden sie an ihren eigenen Verstärker; ob Ladungen auf dem

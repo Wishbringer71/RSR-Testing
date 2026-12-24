@@ -4444,6 +4444,76 @@
    "status": "exception",
    "loop": "A1465",
    "reason": "unit: percent to share"
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/DowntimeHold.cs",
+   "code": "private const float LongestFight = 1200f;",
+   "values": [
+    "1200"
+   ],
+   "status": "exception",
+   "loop": "A1466",
+   "reason": "bounds a loop, decides nothing: no fight in the game lasts twenty minutes"
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/ActionTooltip.RaidBuff.cs",
+   "code": "private const float DirectHitBonus = 0.25f;",
+   "values": [
+    "0.25"
+   ],
+   "status": "exception",
+   "loop": "A1466",
+   "reason": "game rule: a direct hit deals 1.25 times the damage; no sheet or tooltip states it"
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/ActionTooltip.RaidBuff.cs",
+   "code": "private const float LeastCriticalBonus = 0.4f;",
+   "values": [
+    "0.4"
+   ],
+   "status": "exception",
+   "loop": "A1466",
+   "reason": "game rule: a critical hit deals at least 1.4 times the damage; the share above it depends on the attribute of the member who hits"
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/ActionTooltip.RaidBuff.cs",
+   "code": "return TryStatedKept(actionId, StatedRaidDamage, out var percent) ? percent / 100f",
+   "values": [
+    "100"
+   ],
+   "status": "exception",
+   "loop": "A1466",
+   "reason": "unit: percent to share"
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/ActionTooltip.RaidBuff.cs",
+   "code": ": TryStatedKept(actionId, StatedRaidByCount, out percent) ? percent / 100f",
+   "values": [
+    "100"
+   ],
+   "status": "exception",
+   "loop": "A1466",
+   "reason": "unit: percent to share"
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/ActionTooltip.RaidBuff.cs",
+   "code": ": TryStatedKept(actionId, StatedRaidCritical, out percent) ? percent / 100f * LeastCriticalBonus",
+   "values": [
+    "100"
+   ],
+   "status": "exception",
+   "loop": "A1466",
+   "reason": "unit: percent to share"
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/ActionTooltip.RaidBuff.cs",
+   "code": ": TryStatedKept(actionId, StatedRaidDirect, out percent) ? percent / 100f * DirectHitBonus",
+   "values": [
+    "100"
+   ],
+   "status": "exception",
+   "loop": "A1466",
+   "reason": "unit: percent to share"
   }
  ]
 }

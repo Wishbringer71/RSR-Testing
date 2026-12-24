@@ -11,7 +11,7 @@ namespace RotationSolver.Engine.Helpers;
 /// Technical Step carries) after the measured gap between the caster's last two uses of the same status. A first step: it
 /// observes and traces; nothing waits on it yet (Gegenthese 6).
 /// </summary>
-internal static class GroupBurstWatch
+internal static partial class GroupBurstWatch
 {
 	private sealed class Use
 	{

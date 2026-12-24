@@ -164,23 +164,35 @@ public readonly partial struct ActionBasicInfo
 	private static readonly System.Collections.Concurrent.ConcurrentDictionary<uint, DateTime> _downtimeHoldTracedUntil = new();
 
 	/// <summary>
-	/// Concept 03, "F · Über den Augenblick hinaus", K1 (A914): an own damage buff waits while BossMod's timeline predicts a
-	/// downtime inside its window and knows its end, if the wait costs no use before the target dies. Alone at any point of
-	/// the window - the whole window after the downtime hits more than a part before it; in a group only within the first
-	/// GCD, the safe assumption that the group presses on cooldown until K3 measures it.
+	/// Concept 03, "K1, erster Schritt – Grundlagen" (A914, A1466): an own damage buff waits while BossMod's timeline predicts
+	/// a downtime inside its window and knows its end, where that brings more of the buff onto the target until it falls
+	/// (<see cref="DowntimeHold"/>), and the attacks of its window wait with it.
 	/// </summary>
 	private bool HeldForDowntime()
 	{
 		var downtimeIn = DataCenter.BMRNextDowntimeIn;
 		var downtimeEndIn = DataCenter.BMRNextDowntimeEndIn;
-		if (downtimeIn == float.MaxValue || downtimeEndIn == float.MaxValue || downtimeEndIn <= downtimeIn || !DataCenter.InCombat
-			|| !IsOwnDamageBuff() || !ActionTooltip.TryStatedDuration(AdjustedID, out var window) || downtimeIn >= window)
+		if (downtimeIn == float.MaxValue || downtimeEndIn == float.MaxValue || downtimeEndIn <= downtimeIn || !DataCenter.InCombat)
 		{
 			return false;
 		}
 
-		var alone = DataCenter.PartyMembers.Count <= 1;
-		if ((!alone && downtimeIn >= DataCenter.DefaultGCDTotal) || CustomRotation.HoldCostsUse(_action, downtimeEndIn))
+		string line;
+		if (IsOwnDamageWindow(out var window, out var recast))
+		{
+			if (downtimeIn >= window || !DowntimeHold.Waits(_action, window, recast, downtimeIn, downtimeEndIn, out var why))
+			{
+				return false;
+			}
+
+			line = $"downtime hold: {Name} ({why}) waits - pause in {downtimeIn:F1} s for {downtimeEndIn - downtimeIn:F1} s, "
+				+ $"its window is {window:F0} s, {(GroupBurstWatch.AnySeen ? "in a group" : "alone")}";
+		}
+		else if (DowntimeHold.WaitsWithBuff(_action, downtimeIn, downtimeEndIn))
+		{
+			line = $"downtime hold with the buff: {Name} waits - pause in {downtimeIn:F1} s for {downtimeEndIn - downtimeIn:F1} s";
+		}
+		else
 		{
 			return false;
 		}
@@ -189,11 +201,27 @@ public readonly partial struct ActionBasicInfo
 		if (!_downtimeHoldTracedUntil.TryGetValue(AdjustedID, out var until) || now > until)
 		{
 			_downtimeHoldTracedUntil[AdjustedID] = now.AddSeconds(downtimeEndIn);
-			DefenseTrace.Line($"downtime hold: {Name} waits - pause in {downtimeIn:F1} s for {downtimeEndIn - downtimeIn:F1} s, "
-				+ $"its window is {window:F0} s, {(alone ? "alone" : "in a group")}");
+			DefenseTrace.Line(line);
 		}
 
 		return true;
+	}
+
+	/// <summary>
+	/// A buff that opens a window: it ends before its action is back. One that is kept up all the time (Storm's Eye, Darkside,
+	/// Standard Finish) and a finish of a dance that already runs have none, nor has a song, whose worth is the Repertoire.
+	/// </summary>
+	private bool IsOwnDamageWindow(out float window, out float recast)
+	{
+		recast = 0f;
+		if (!IsOwnDamageBuff() || !ActionTooltip.TryStatedDuration(AdjustedID, out window))
+		{
+			window = 0f;
+			return false;
+		}
+
+		recast = _action.Cooldown.RecastTimeOneChargeRaw;
+		return window < recast && !ActionTooltip.GrantsRepertoire(AdjustedID);
 	}
 
 	// Keyed by the action and where it waits (A1034): a hold traced in the open world kept the one in a sanctuary out of the
