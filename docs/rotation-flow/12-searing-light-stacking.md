@@ -128,10 +128,10 @@ unter S2: Die Lage bestimmt die Wahl, und mit Gruppen-Buffs ist ihr Zwei-Minuten
   nichts ändert sich? Wo der Platz vor der Beschwörung frei ist, fiel der Buff schon dort; die Regel wirkt nur, wo
   Schild, Addle oder Ruby Rite ihn nehmen.
 - *Das Zündfenster mehrerer Beschwörer.* Kein Defekt? Widerlegt im Modell: Gegen Gegenspieler auf Solar bringt nur Solar
-  im synchronen Pull 26,4 % gegen 46,1 % mit V8 (drei Beschwörer). Option falsch? Die weite Fassung verliert bis zu 5,5
+  im synchronen Pull 24,7 % gegen 43,2 % mit V8 (drei Beschwörer). Option falsch? Die weite Fassung verliert bis zu 4,1
   Punkte, wo die eigene Ladung mitten im Zyklus frei wird („Gemessen: was im Kampf ankommt“). Ausgeliefert, und nichts
   ändert sich? Bei auseinandergelaufenen Rotationen liegen alle Fassungen gleichauf; sie wirkt im synchronen Fall.
-- *Das Phasenbuch.* Nullvariante: kein Ausweichen (V2) – gegen Gegenspieler in jeder Phasenart 47,6 % gegen 53,6 % (drei
+- *Das Phasenbuch.* Nullvariante: kein Ausweichen (V2) – gegen Gegenspieler in jeder Phasenart 44,6 % gegen 51,2 % (drei
   Beschwörer, synchron). Option falsch? Ausweichen ohne Buch (V7) gibt die eigene Burstphase ohne Kollision auf
   („Ausgeschlossen“). Ausgeliefert, und nichts ändert sich? Es greift erst ab drei Beschwörern, deren andere jede Phase
   belegen, und frühestens nach drei Minuten; in den übrigen Gruppen gewollt nie.
@@ -343,7 +343,7 @@ Kampfende kann dadurch eine Zündung entfallen.
 
 **Warum nur auf einen abgelaufenen Buff:** Die Sperre lässt eine Ladung in den letzten GCDs eines laufenden
 Buffs zu. In einer Burstphase lohnt das, außerhalb verschenkt es den Rest eines fremden Buffs; ohne diese
-Bedingung gäbe der Ausweichblock bei drei Beschwörern 1,4 Punkte Schaden unter Buff ab
+Bedingung gäbe der Ausweichblock bei drei Beschwörern 1,3 Punkte Schaden unter Buff ab
 (`searing_light_coverage.py`, „guard").
 
 ### Das Phasenbuch
@@ -556,16 +556,13 @@ acht nicht gemessen, weil der maßgebliche Bereich bei fünf endet.
 **Ein Solar-Bahamut-Fenster trägt 6500 Potenz, ein Bahamut- oder Phoenix-Fenster 76 bis 78 Prozent davon und ein gleich
 langes Primalfenster 48 Prozent.** Der Zwei-Minuten-Zyklus ist damit nicht annähernd gleichmäßig: Auf ein Viertel der
 Zeit – die beiden Demi-Fenster – entfallen 39 Prozent des Schadens (11 550 von 29 950 Potenz je Zyklus aus Solar,
-Bahamut, zweimal jedem Primal-Block und zwei Füllern), mit den Fähigkeiten, die RSR zusätzlich in Solar legt, 44
+Bahamut, zweimal jedem Primal-Block und vier Füllern), mit den Fähigkeiten, die RSR zusätzlich in Solar legt, 44
 Prozent. Gerechnet bei 2,50 s GCD mit der Beschwörung als GCD (fünf Füller je Demi), vier Mountain Buster je
 Titan-Block, Einzelziel, Stufe 100, ohne Searing Light; Aufbau der Phasen aus der Dispatch-Reihenfolge in
-`SMN_Reborn.cs`, Dauer 15 s aus dem Tooltip-Text der drei Beschwörungen in `ActionId.resx`. Das Modell
-`.github/scripts/audit/smn_phase_potency.py` zählt einen Mountain Buster je Titan-Block, webt ihn ohne Bindung an
-Titan's Favor und rechnet den Zuschlag der Fähigkeiten in Solar gegen die Lesart ohne GCD für die Beschwörung; es weist
-Titan-Block, Primalmittel, Zyklus und Ausweichblock deshalb zu niedrig aus (*Offen, mit Preis*, TODO,
-„Modell der Beschwörerphasen: ein Mountain Buster je Titan-Block“: Konstruktion: ein Mountain Buster je Topaz Rite unter
-Titan's Favor, der Zuschlag in Solar in der Lesart mit GCD für die Beschwörung; Preis: keiner im Kampf, es ändern sich
-nur die Zahlen dieses Konzepts).
+`SMN_Reborn.cs`, Dauer 15 s aus dem Tooltip-Text der drei Beschwörungen in `ActionId.resx`. So rechnet
+`.github/scripts/audit/smn_phase_potency.py`: ein Mountain Buster hinter jedem Topaz Rite, weil jeder Ritus Titan's
+Favor für einen gewährt, eine Ausführungssperre (0,6 s) nach ihm. `searing_light_coverage.py` liest die Phasenwerte
+daraus.
 
 | Fenster (15 s) | Potenz | je GCD | gegen Solar | gegen Primalfenster |
 |---|---|---|---|---|
@@ -633,7 +630,8 @@ Buster wird gewebt — deshalb liefert Titan die meisten Attacken bei fast derse
 
 **Bei schnellerer Wiederholzeit ändert sich die Rangfolge nicht.** Bei 2,45 s und 2,40 s trägt das
 Beschwörungsfenster sieben statt sechs Zauber, die Restzeit schrumpft auf 2,85 beziehungsweise 3,20
-Sekunden — es bleiben dieselben zwei Plätze und dieselben Werte.
+Sekunden — es bleiben dieselben zwei Plätze. Bei 2,45 s fällt nur der Mountain Buster hinter dem ersten Topaz Rite aus
+dem Buff (Titan 1140 statt 1300), weil er frühestens eine Ausführungssperre nach dem Ritus geht.
 
 **Wer nicht heranspringt, verliert bei Ifrit doppelt.** Crimson Strike entsteht erst aus Crimson
 Cyclone („Grants Crimson Strike Ready", `ActionId.resx`); wird der Anlauf aus Sicherheitsgründen
@@ -657,7 +655,7 @@ und der schlechtesten Reihenfolge liegen 560 Potenz innerhalb des Buffs; der Buf
 also 28 Potenz gegen 29 950 Potenz Zyklusleistung — 0,09 Prozent. Zwischen Ifrit und der Voreinstellung
 Titan sind es 60 Potenz, drei Potenz Schaden, 0,01 Prozent. Liegt der Buff ganz außerhalb eines
 Beschwörungsfensters — im Ausweichblock —, füllen ihn 20 s Primalblock: Ifrit zuerst 4960 Potenz, Titan
-zuerst 4400, Garuda zuerst bis 4740 (je nachdem, ob der dritte Mountain Buster noch im Buff fällt); zwischen bester
+zuerst 4400, Garuda zuerst 4580 (4740, falls der dritte Mountain Buster bei rund 20 s noch in den Buff fällt); zwischen bester
 und schlechtester Reihenfolge liegen dann 560 Potenz, 28 Potenz Buffwert, 0,09 Prozent des Zyklus. Ifrit zuerst lohnt nur, wenn man ohnehin am Ziel steht; der
 Anlauf von Crimson Cyclone in eine Burstphase hinein ist ein Positionsrisiko, das 0,01 Prozent Schaden
 nicht rechtfertigen. Titan ist sicher, erlaubt Bewegung und kostet drei Potenz Schaden je Zyklus.
@@ -698,8 +696,7 @@ Sekunden zu zählen beantwortet eine andere Frage als „wo zahlt sich die Ladun
 Abdeckungstabellen in „Abdeckung in Sekunden, ein bis fünf Beschwörer“ sind Zwischengröße.
 
 **Die Gruppe, die tatsächlich vorkommt, ist die gemischte:** Ein Beschwörer folgt dieser Regel, die anderen sind fremde
-Spieler mit eigener Rotation. Gemessen mit `searing_light_coverage.py` (Abschnitt „V8", Lauf am 18.12.2026, Stand
-7f89e4f90), drei Beschwörer, über alle Reihenfolgen gemittelt, wer bei gleichzeitiger Gelegenheit zuerst zündet.
+Spieler mit eigener Rotation. Gemessen mit `searing_light_coverage.py` (Abschnitt „V8", Lauf am 24.12.2026), drei Beschwörer, über alle Reihenfolgen gemittelt, wer bei gleichzeitiger Gelegenheit zuerst zündet.
 Zwischen den Demis laufen die drei Primals in der voreingestellten Reihenfolge Titan, Garuda, Ifrit; ausgewichen wird in
 den Titan-Block. „V2" ist die Regel ohne Ausweichklausel (jede große Beschwörung mit zweitem Beschwörer), „V8" die
 gebaute mit ihr; „V8 (Plugin)" bildet das Buch nach, das `SummonerRotation` führt (von Hand, „Grenzen“),
@@ -711,7 +708,7 @@ jede große Beschwörung öffnet.
 
 | Lage | nur Solar | V2 | V8 (Plugin) | V8 (Modellbuch) |
 |---|---|---|---|---|
-| synchroner Pull | 26,4 % | 46,1 % | 46,1 % | 46,1 % |
+| synchroner Pull | 24,7 % | 43,2 % | 43,2 % | 43,2 % |
 | halb versetzt | 44,4 % | 44,4 % | 44,4 % | 44,4 % |
 | voll versetzt | 59,4 % | 59,4 % | 59,4 % | 59,4 % |
 
@@ -719,14 +716,14 @@ jede große Beschwörung öffnet.
 
 | Lage | nur Solar | V2 | **V8 (Plugin)** | V8 (Modellbuch) |
 |---|---|---|---|---|
-| synchroner Pull | 47,6 % | 47,6 % | **53,6 %** | 57,1 % |
+| synchroner Pull | 44,6 % | 44,6 % | **51,2 %** | 55,3 % |
 | halb versetzt | 44,4 % | 44,4 % | 44,4 % | 44,4 % |
 | voll versetzt | 59,4 % | 59,4 % | 59,4 % | 59,4 % |
 
-(Bei vier und fünf Beschwörern liegt V8 im Plugin bei 56,3 und 56,6 %, das Modellbuch bei 57,7 und
-57,9 %; bei zwei greift die Klausel mangels Belegung nicht.)
+(Bei vier und fünf Beschwörern liegt V8 im Plugin bei 54,3 und 54,6 %, das Modellbuch bei 55,8 und
+56,1 %; bei zwei greift die Klausel mangels Belegung nicht.)
 
-**V8 ist nirgends schlechter als V2** und in der einen Lage, für die seine Klausel gebaut ist, um sechs
+**V8 ist nirgends schlechter als V2** und in der einen Lage, für die seine Klausel gebaut ist, um 6,6
 Prozentpunkte besser. Das ist die Bedingung, die eine Anpassung erfüllen muss — sie darf keine Lage
 verschlechtern, um eine andere zu gewinnen; der Selbsttest des Modells hält sie für das Buch des
 Plugins fest. **Sobald die Rotationen auseinanderlaufen, ist schon die reine Solar-Regel optimal** — jeder
@@ -737,36 +734,37 @@ Alle Unterschiede entstehen im synchronen Fall.
 
 | Unterschied | Wirkung bei drei Beschwörern | Stand |
 |---|---|---|
-| Bahamut und Phoenix als ein Paar buchen | +3,2 Punkte | gebaut |
-| Ausweichen nur auf einen vollständig abgelaufenen Buff | +1,4 Punkte | gebaut |
+| Bahamut und Phoenix als ein Paar buchen | +3,7 Punkte | gebaut |
+| Ausweichen nur auf einen vollständig abgelaufenen Buff | +1,3 Punkte | gebaut |
 | Beim Betreten der Phase buchen statt während des ganzen Fensters | Beobachtung über das ganze Fenster **kostet** 2,7 Punkte | Plugin bucht beim Betreten |
 | Keine Rücksetzung, wenn eine Phase ohne fremden Buff betreten wird | +2,1 Punkte | nicht übernommen: Die Rücksetzung ist die Selbstheilung ohne Uhr — wer ausfällt, gibt seine Phase beim nächsten Durchgang frei |
 
-Die beiden ersten Zeilen gibt der Lauf vom 18.12.2026 aus (Spalten „kinds" 49,0 %, „guard" 52,2 %, „plugin" 53,6 %):
-Ohne die beiden gebauten Punkte erreichte das Plugin 49,0 % — anderthalb Punkte über V2. Die beiden letzten Zeilen
-stammen aus einem früheren Lauf; die heutige Ausgabe weist diese Fassungen nicht aus, ihre Zahlen sind am heutigen Stand
+Die beiden ersten Zeilen gibt der Lauf vom 24.12.2026 aus (Spalten „kinds" 46,2 %, „guard" 49,9 %, „plugin" 51,2 %):
+Ohne die beiden gebauten Punkte erreichte das Plugin 46,2 % — 1,6 Punkte über V2. Die beiden letzten Zeilen
+stammen aus einem Lauf mit älteren Phasenwerten; die heutige Ausgabe weist diese Fassungen nicht aus, ihre Zahlen sind am heutigen Stand
 unbelegt. Das Modellbuch führt je Phasenart den zuletzt beobachteten fremden Zünder samt Zeitstempel und lässt den
 Eintrag nach Wiederholzeit plus Nachfrist verfallen; das Plugin bleibt beim Merker ohne Uhr und Urheber (Begründung
 unter „Das Phasenbuch").
 
 **Wird die eigene Ladung mitten im Zyklus frei, entscheidet die Bedingung für Bahamut und Phoenix.**
 Gemessen im Abschnitt „Own charge free mid-cycle" (eigene Ladung nach 30 oder 65 s frei, die der anderen
-sofort; 20-Minuten-Kampf; 12.10.2026). „Weit" öffnet mit zweitem Beschwörer jede große Beschwörung, „eng"
+sofort; 20-Minuten-Kampf; 24.12.2026). „Weit" öffnet mit zweitem Beschwörer jede große Beschwörung, „eng"
 ist die gebaute:
 
 | Lage | weit | eng (gebaut) |
 |---|---|---|
-| zwei Beschwörer, der andere zündet nie, Ladung nach 65 s | 18,1 % | 23,6 % |
-| zwei Beschwörer, der andere bei Solar oder in jeder Demi, halb versetzt, Ladung nach 65 s | 30,0 % | 35,5 % |
-| drei Beschwörer, Gegenspieler in jeder Demi, synchron | 51,7 und 51,0 % | gleich |
-| drei Beschwörer, Gegenspieler bei Solar oder in jeder Demi, halb versetzt, Ladung nach 30 s | 42,2 % | 42,0 % |
+| zwei Beschwörer, der andere zündet nie, Ladung nach 65 s | 18,1 % | 22,1 % |
+| zwei Beschwörer, der andere bei Solar oder in jeder Demi, halb versetzt, Ladung nach 65 s | 30,1 % | 34,2 % |
+| drei Beschwörer, Gegenspieler in jeder Demi, synchron | 49,2 und 48,3 % | gleich |
+| drei Beschwörer, Gegenspieler bei Solar oder in jeder Demi, halb versetzt, Ladung nach 30 s | 42,9 % | 42,0 % |
 
-Die enge Fassung gewinnt bis zu 5,5 Punkte, wo kein anderer Solar hält: Die weite zündet die frei
+Die enge Fassung gewinnt bis zu 4,1 Punkte, wo kein anderer Solar hält: Die weite zündet die frei
 gewordene Ladung in Bahamut oder Phoenix und bleibt für den Rest des Kampfes dort. Hält ein anderer Solar,
-sind beide gleich. **Der einzige Verlust (0,2 Punkte) hängt an der Kampflänge, nicht an der Regel:** Das
+sind beide gleich. **Der einzige Verlust (0,9 Punkte) hängt an der Kampflänge, nicht an der Regel:** Das
 einmalige Warten bis Solar verschiebt den eigenen Takt um bis zu 60 s, und ob dabei am Ende eine Zündung
-entfällt, hängt davon ab, wo das Ende liegt. In derselben Lage gewinnt die enge Fassung bei 19, 20,5 und
-21 Minuten 2,0 Punkte und verliert bei 19,5 und 20 Minuten 0,2 (gemessen 12.10.2026). Entschieden ist die
+entfällt, hängt davon ab, wo das Ende liegt. In derselben Lage gewinnt die enge Fassung bei 18,5, 19, 20,5 und
+21 Minuten 1,1 bis 1,2 Punkte und verliert bei 18, 19,5, 20, 21,5 und 22 Minuten 0,7 bis 1,1; wird die Ladung nach 65 s
+frei, gewinnt sie bei jeder dieser Längen (0,7 bis 2,9 Punkte; gemessen 24.12.2026). Entschieden ist die
 Fassung durch seine Vorgabe — Punkte 2 bis 4 rücken erst weiter, wenn ein anderer zuvorgekommen ist —; das
 Modell zeigt, dass sie dafür nichts Messbares hergibt. Der Selbsttest hält fest, dass keine Fassung unter
 V2 fällt und dass die enge den Fall gewinnt, für den sie gebaut ist.
@@ -944,7 +942,7 @@ Verlust, aber der Pfad gibt das nicht her: `AttackAbility` wird in `CustomRotati
   Ladungen dann kollidieren.
 - **Jede große Beschwörung öffnet mit zweitem Beschwörer das Zündfenster, ohne Beobachtung** (die weite Fassung). Wo
   alle mit freier Ladung beginnen, gleich; wird die eigene Ladung mitten im Zyklus frei, ohne dass ein anderer Solar
-  hält, bis zu 5,5 Punkte weniger, weil sie dann für den Rest des Kampfes in Bahamut und Phoenix bleibt
+  hält, bis zu 4,1 Punkte weniger, weil sie dann für den Rest des Kampfes in Bahamut und Phoenix bleibt
   („Gemessen: was im Kampf ankommt“). Sie rückte zudem weiter, ohne dass jemand zuvorgekommen ist, was Punkt 2 seiner
   Vorgabe nicht vorsieht.
 - **Upstreams Schalter „Restrict Searing Light with (Solar) Bahamut" und „Opener/Burst open window"** (33cd2a99b,
@@ -1012,6 +1010,5 @@ nicht überschätzt.
 In `TODO.md`: „Searing Light mit zweitem Beschwörer: Solar läuft dem Buff davon“;
 „Searing Light: Ausweichen in den Ifrit-Block ohne Anlauf“;
 „Garuda nach einer Demi: Emerald Rite vor Slipstream unter Searing Light“;
-„Modell der Beschwörerphasen: ein Mountain Buster je Titan-Block“;
 „Searing-Light-Abdeckungsmodell bildet die Phasenbuchung von Hand nach“. Jeder Eintrag nennt den Abschnitt dieses
 Konzepts, den er betrifft.

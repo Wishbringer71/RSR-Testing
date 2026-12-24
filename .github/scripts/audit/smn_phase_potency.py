@@ -14,6 +14,9 @@ Answers two questions that the Searing Light concept left open:
 4. Ifrit ahead of the configured order while the Crimson Cyclone may follow at
    once (A499): what does a round gain where Ifrit would otherwise come last and
    lose the Cyclone to the next summon, against Garuda coming last instead?
+5. With every burst phase held by others: what does Searing Light buff behind
+   Ifrit's summon without the Crimson Cyclone approach, against Titan's, in each
+   summon order the rotation offers?
 
 Every potency carries its source.  ``resx`` means the value was read from
 ``RotationSolver.SourceGenerators/Properties/ActionId.resx`` in this
@@ -119,12 +122,13 @@ def pot(name):
 
 # --- phases --------------------------------------------------------------
 # A demi window holds DEMI_DURATION / GCD casts.  Whether the summon itself
-# eats one of those slots is the one open point in the model: the tooltip of
+# eats one of those slots is not in the tooltip: the text of
 # all three demi summons says the action "does not share a recast timer with
 # any other actions" and, unlike Slipstream, does not add the sentence that
 # applies its recast to every other spell, which reads as off-GCD; but
-# RotationSolver dispatches the summons from GeneralGCD, which reads as a GCD.
-# Both readings are reported.
+# RotationSolver dispatches the summons from GeneralGCD, and the Action sheet
+# lists the GCD group as their additional cooldown group.  The report takes them
+# as a GCD.
 
 def demi_window(filler, pet, flow, enkindle, summon_costs_gcd):
     slots = int(round(DEMI_DURATION / GCD))
@@ -146,13 +150,14 @@ def demi_phases(summon_costs_gcd):
 
 # A primal block is a list of (name, costs_a_gcd).  The summon spell itself
 # costs a GCD and makes the egi fire its signature attack; attunement stacks
-# come from the summon tooltips in the resx (Ifrit 2, Titan 4, Garuda 4).
+# come from the summon tooltips in the resx (Ifrit 2, Titan 4, Garuda 4).  Every
+# Topaz Rite grants Titan's Favor for one Mountain Buster (resx: "Additional
+# Effect: Grants Titan's Favor"), so an ability stands behind the GCD that
+# grants it and is woven there.
 PRIMAL_BLOCKS = {
     'Ifrit': [('Inferno', True), ('Crimson Cyclone', True),
               ('Crimson Strike', True), ('Ruby Rite', True), ('Ruby Rite', True)],
-    'Titan': [('Earthen Fury', True), ('Topaz Rite', True), ('Topaz Rite', True),
-              ('Topaz Rite', True), ('Topaz Rite', True),
-              ('Mountain Buster', False)],
+    'Titan': [('Earthen Fury', True)] + 4 * [('Topaz Rite', True), ('Mountain Buster', False)],
     'Garuda': [('Aerial Blast', True), ('Slipstream', True),
                ('Emerald Rite', True), ('Emerald Rite', True),
                ('Emerald Rite', True), ('Emerald Rite', True)],
@@ -170,7 +175,7 @@ PRIMAL_BLOCKS_AT_RANGE['Ifrit'] = [('Inferno', True), ('Ruby Rite', True),
 # forms -- the action Astral Flow or the favor turns into.
 PRIMAL_SIGNATURE = {
     'Ifrit': ['Crimson Cyclone', 'Crimson Strike'],
-    'Titan': ['Mountain Buster'],
+    'Titan': ['Mountain Buster'] * 4,
     'Garuda': ['Slipstream'],
 }
 
@@ -250,7 +255,8 @@ def summon_block_cases(moving=1):
         run_timeline(ifrit_melee + idle + [('Ruby Rite', True)] * 2 + titan + garuda + fillers(False), ROUND_AFTER_DEMI))
     return cases
 
-WEAVES_PER_GCD = 2
+# The animation lock of an instant action, the least an ability woven behind it waits.
+WEAVE_DELAY = 0.6
 
 
 # --- Ifrit ahead while the Cyclone may follow (question 4) -------------------
@@ -302,9 +308,12 @@ def tail_window(order, gcd=GCD, swiftcast=False, after_demi=True, blocks=None,
     unknown = []
     for block_name in order:
         block = (blocks or PRIMAL_BLOCKS)[block_name]
-        weave_slots = 0
+        began = None
         for name, costs_gcd in block:
             if not costs_gcd:
+                # Woven behind the GCD that granted it; without that GCD there is nothing to weave.
+                if began is not None and began + WEAVE_DELAY < SEARING_LIGHT:
+                    hits.append((name, began + WEAVE_DELAY, pot(name)))
                 continue
             if t >= SEARING_LIGHT:
                 break
@@ -319,19 +328,51 @@ def tail_window(order, gcd=GCD, swiftcast=False, after_demi=True, blocks=None,
                 cast = 0.0
             if t + cast < SEARING_LIGHT:
                 hits.append((name, t + cast, pot(name)))
-            weave_slots += WEAVES_PER_GCD
+            began = t + cast
             t += recast(name, gcd)
-        # off-GCD actions of this block ride along with its GCDs
-        for name, costs_gcd in block:
-            if costs_gcd or weave_slots <= 0:
-                continue
-            weave_slots -= 1
-            hits.append((name, t, pot(name)))
         if t >= SEARING_LIGHT:
             break
     return {'demi_casts': demi_casts, 'start': demi_casts * gcd,
             'hits': hits, 'potency': sum(p for _, _, p in hits),
             'unknown_cast': unknown}
+
+
+# --- the fallback block at range (question 5) ----------------------------
+#
+# Where every burst phase is held, the charge goes out behind the summon of a
+# primal block (concept 12, "Welcher Block beim Ausweichen").  What it buffs is
+# that block and what the configured order puts behind it, until the next demi;
+# the summon itself has landed before the buff.
+SUMMON_ORDERS = (('Titan', 'Garuda', 'Ifrit'), ('Titan', 'Ifrit', 'Garuda'),
+                 ('Garuda', 'Titan', 'Ifrit'), ('Ifrit', 'Garuda', 'Titan'))
+
+
+def fallback_potency(order, lead, blocks=None):
+    """Potency landing within a buff woven behind the summon of block lead, in the round order gives."""
+    blocks = blocks or PRIMAL_BLOCKS_AT_RANGE
+    steps = []
+    begin = 0.0
+    for name in order:
+        if name == lead:
+            break
+        begin += block_time(blocks[name])
+    for name in order[order.index(lead):]:
+        steps.extend(blocks[name])
+    steps.extend(fillers())
+    until_demi = ROUND_AFTER_DEMI - begin
+    start, end = WEAVE_DELAY, WEAVE_DELAY + SEARING_LIGHT
+    t = began = 0.0
+    total = 0
+    for name, costs_gcd in steps:
+        if t >= until_demi - 1e-9:
+            break
+        lands = t + cast_time(name) if costs_gcd else began + WEAVE_DELAY
+        if start < lands < end:
+            total += pot(name)
+        if costs_gcd:
+            began = lands
+            t += recast(name)
+    return total
 
 
 def cycle_potency(summon_costs_gcd):
@@ -424,6 +465,8 @@ def report():
               % buff_slots)
         for order, value in inside_free.items():
             print('    %-24s %5d potency inside the buff' % (' -> '.join(order), value))
+        ranged = tail_window(('Ifrit', 'Titan', 'Garuda'), after_demi=False, blocks=PRIMAL_BLOCKS_AT_RANGE)['potency']
+        print('    %-24s %5d potency inside the buff, no Crimson Cyclone' % ('Ifrit -> Titan -> Garuda', ranged))
         print('  best minus worst is worth %.1f potency, %.3f %% of the cycle.'
               % (gain_free, 100.0 * gain_free / cycle))
         print()
@@ -498,7 +541,7 @@ def report():
     # Energy Drain grants two more.
     parked = [('Energy Drain', 1), ('Necrotize', 4), ('Searing Flash', 1)]
     extra = sum(pot(n) * c for n, c in parked)
-    solar = demi_phases(False)['Solar Bahamut']['potency']
+    solar = demi_phases(True)['Solar Bahamut']['potency']
     print('bound to Searing Light and therefore not part of the comparison above:')
     for name, count in parked:
         print('  %-16s %d x %4d' % (name, count, pot(name)))
@@ -519,6 +562,12 @@ def report():
     print('  Cyclone and Strike no longer lost as the last primal  %+6.0f' % gain)
     print('  Slipstream lost more often with Garuda last           %+6.0f' % -cost)
     print('  balance                                               %+6.0f potency' % net)
+    print()
+
+    print('fallback at range (question 5): potency under a buff woven behind the summon of the block, per summon order:')
+    for order in SUMMON_ORDERS:
+        print('  %-26s Titan %5d   Ifrit %5d' % (' -> '.join(order), fallback_potency(order, 'Titan'),
+                                                 fallback_potency(order, 'Ifrit')))
     print()
 
     from_guide = sorted(n for n, (_, s) in POTENCY.items() if s == GAME)
@@ -569,12 +618,20 @@ def self_test():
     if tail_window(('Ifrit', 'Titan', 'Garuda'))['potency'] != expect:
         raise AssertionError('the tail did not match the Ifrit opening')
 
-    # the tail accounting must not drop an off-GCD action of the leading
-    # block -- the first version of this function did exactly that, because
-    # Mountain Buster is listed behind four Topaz Rites that no longer fit
-    titan = tail_window(('Titan', 'Garuda', 'Ifrit'))
-    if 'Mountain Buster' not in [n for n, _, _ in titan['hits']]:
-        raise AssertionError('the off-GCD action of the leading block was lost')
+    # every Topaz Rite grants a Mountain Buster of its own: four a block, and in
+    # the tail exactly as many as rites fit - neither the one after a rite that
+    # no longer fits nor none at all
+    if [n for n, _ in PRIMAL_BLOCKS['Titan']].count('Mountain Buster') != 4 or block_potency(PRIMAL_BLOCKS['Titan']) != 2800:
+        raise AssertionError('the Titan block does not carry a Mountain Buster per Topaz Rite')
+    for free in (False, True):
+        names = [n for n, _, _ in tail_window(('Titan', 'Garuda', 'Ifrit'), after_demi=not free)['hits']]
+        if names.count('Mountain Buster') != names.count('Topaz Rite') or 'Mountain Buster' not in names:
+            raise AssertionError('the abilities of the Titan block do not follow its rites')
+
+    # the fallback block at range: Ifrit without the approach still puts more into 20 s than Titan first
+    at_range = tail_window(('Ifrit', 'Titan', 'Garuda'), after_demi=False, blocks=PRIMAL_BLOCKS_AT_RANGE)['potency']
+    if at_range <= tail_window(('Titan', 'Garuda', 'Ifrit'), after_demi=False)['potency']:
+        raise AssertionError('Ifrit without the approach fell behind Titan over a whole buff')
 
     # a cast that starts inside the buff but lands after it must not count,
     # and Swiftcast must bring it back
@@ -622,6 +679,14 @@ def self_test():
     worst = dict(LOG_20261026, slipstream_lost_when_last=(1, 1), slipstream_lost_when_not_last=(0, 1))
     if abs(ifrit_ahead_case(worst)[1] - pot('Slipstream')) > 1e-9:
         raise AssertionError('a Slipstream always lost as the last primal did not cost the whole Slipstream')
+
+    # question 5: the summon ahead of the buff does not count, and the demi cuts what the order leaves
+    order = SUMMON_ORDERS[0]
+    if fallback_potency(order, 'Titan') != 4 * (pot('Topaz Rite') + pot('Mountain Buster')) + pot('Aerial Blast') \
+            + pot('Slipstream') + 2 * pot('Emerald Rite'):
+        raise AssertionError('the buff behind Titan does not hold his rites and the opening of Garuda')
+    if fallback_potency(order, 'Ifrit') >= fallback_potency(order, 'Titan'):
+        raise AssertionError('Ifrit at range as the last primal was not behind Titan')
 
     print('self-test ok: budget, source coverage, order conservation, window '
           'accounting and a constructed defect all check out')

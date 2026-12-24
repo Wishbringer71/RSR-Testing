@@ -337,14 +337,6 @@ Ort: Reihenfolge des Garuda-Blocks in `SMN_Reborn`.
 Nächster Schritt: Reihenfolge am Code lesen, Preis der späteren Slipstream rechnen; dann Code.
 Konzept 12, „Was in die Restzeit von Searing Light noch hineingeht“.
 
-### Modell der Beschwörerphasen: ein Mountain Buster je Titan-Block · N
-
-Kein Kampfverhalten; die Zahlen, mit denen Konzept 12 die Primals und den Ausweichblock abwägt, liegen im Modell zu
-tief (Titan-Block 2320 statt 2800 Potenz, Zyklus 28 990 statt 29 950).
-Ort: `.github/scripts/audit/smn_phase_potency.py` (`PRIMAL_BLOCKS`, Webplätze ohne Titan's Favor, Zuschlag in Solar).
-Nächster Schritt: Modell gegen das Konzept berichtigen, mit Selbsttest; dann Code.
-Konzept 12, „Was eine Phase wert ist“.
-
 ### Flächenanzeige: Abstimmung mit BossMods Anzeige in der Welt · N
 
 In einem Kampf mit BossMod-Modul und dessen Anzeige in der Welt zeichnet RSR womöglich auch die Flächen nicht, die das

@@ -42416,6 +42416,14 @@ davon rund zehn auf die ganze Gruppe, keine ohne Modul aus den aktuellen Stufen 
 25 % Restschaden neun, je 28 bis 36 %. *Entschieden:* Nullvariante; die Gruppenheilungen beantworten die Reihe schon (`HitSeries`), eine Minderung hätte 3 bis 5 % verhindert und beim nächsten Raidwide gefehlt.
 *Prüfgrad:* Erhebung und Mitschnitt; kein Code geändert.
 
+### A1434 · Modell der Beschwörerphasen: ein Mountain Buster je Topaz Rite, Abdeckungsmodell liest die Phasenwerte daraus (24.12.2026)
+
+*Defekt am Prüfmittel:* `smn_phase_potency.py` zählte einen Mountain Buster je Titan-Block statt vier und rechnete den Zuschlag in Solar gegen die Lesart ohne GCD für die Beschwörung; `searing_light_coverage.py` trug die Phasenwerte
+derselben Lesart als feste Zahlen (1217, 950, 947 und Titan 464 statt 1083, 842, 825 und 560). *Behoben:* Fähigkeiten hängen am GCD, der sie gewährt; das Abdeckungsmodell liest die Werte aus dem Phasenmodell. *Ergebnis:*
+Titan-Block 2800 statt 2320, Zyklus 29 950 statt 28 990, Zuschlag in Solar 45 statt 40 %. Die Rangfolge aller Regeln zu Searing Light bleibt; die Anteile unter Buff sinken um bis zu 3 Punkte. Der Preis der engen Fassung ist in
+ungünstigen Kampflängen 0,7 bis 1,1 statt 0,2 Punkte, ihr größter Gewinn 4,1 statt 5,5; entschieden ist sie durch Punkte 2 bis 4 seiner Vorgabe. *Neu im Modell:* Frage 5, was ein Buff hinter der Beschwörung eines Primal-Blocks
+je eingestellter Reihenfolge trägt. *Prüfgrad:* Modell mit Selbsttest; kein Kampfverhalten geändert.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
