@@ -42582,6 +42582,10 @@ Konzept 03 den Anfang des Punkts „Wann“ entfernt (mein Bearbeitungsskript er
 
 *Befund:* Reassemble ging ab Chain Saw nie auf Drill. Alle vier Werkzeuge haben dieselbe Potenz (660), im Fenster ist die Ladung mehr wert. *Geändert:* Liegt ein Raidbuff eines anderen oder die eigene Tinktur (`DamageWindowOpen`) und ist höchstens ein Gegner in Reichweite, zählt Drill mit. *Modell:* 528 Lagen (Versatz der Fenster 0 bis 115 s, Kampf 180 bis 600 s): im Mittel 0,56 Reassembles mehr im Fenster je Kampf, nie eines weniger, die Gesamtzahl sinkt nie; der Selbsttest hält das. Gewinn 15 bis 185 Potenz je Ladung. *Verworfen:* eine Ladung für die eigene Tinktur zu halten (höchstens eine mehr im Fenster, rund 50 Potenz, gegen 485, wenn das Ziel vorher fällt). *Prüfgrad:* Modell ohne Überhitzung, Compile; nicht beobachtet. *Prüfmittel:* `reassemble_buff_model.py` und `tank_mitigation_stagger_model.py` standen in keiner Liste und liefen nirgends (ein falsch formulierter neuer Selbsttest blieb deshalb in der Prüfkette unbemerkt); beide sind eingetragen, und `run_ci_checks.py` bricht ab, wenn ein Modell fehlt.
 
+### A1459 · Rotationswerte ohne Wahl gehören der Standardrotation des Jobs, nicht der, die einspringt (24.12.2026)
+
+*Defekt:* Wer nie eine Rotation gewählt hat, hatte ihre Werte unter dem leeren Schlüssel, und lesen und schreiben durfte ihn die erste gerade ladbare. Scheiterte der Konstruktor der Standardrotation, liefen ihre Werte bei der einspringenden mit (etwa die Benediktion-Schwelle), und deren Änderungen landeten bei ihr. *Geändert:* Geschrieben wird immer unter der Wahl oder dem vollen Typnamen; den leeren Schlüssel liest nur die erste eingetragene Rotation ohne `[ExtraRotation]` des Jobs und der Kampfart (`RotationUpdater.OwnsUnchosenValues`), ob geladen oder nicht. Im Baum ist das je Job und Kampfart genau eine; keine Option heißt in PvE- und PvP-Rotation desselben Jobs gleich. *Preis:* Ein Build vor A1459 sieht nur die Werte von davor. *Prüfgrad:* Code, Compile; nicht beobachtet, kein Vorfall belegt.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

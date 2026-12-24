@@ -22,16 +22,56 @@ internal static partial class RotationUpdater
 		return rotations[0];
 	}
 
+	// The answers of OwnsUnchosenValues for the rotations registered; the settings window asks for each option per frame.
+	private static readonly Dictionary<(Job, CombatType), Type?> _unchosenOwners = [];
+	private static CustomRotationGroup[]? _unchosenOwnersOf;
+
 	/// <summary>
-	/// Whether <paramref name="rotation"/> is the one that runs for the player's job and its combat type when nothing is
-	/// chosen - the rotation whose settings a player who never chose one has stored under the empty choice (concept 03,
-	/// "Jede Rotation ihre eigenen Werte", A1057).
+	/// Whether the values a player who never chose a rotation stored under the empty choice belong to
+	/// <paramref name="rotation"/>: the first registered for the player's job and the combat type that is no extra rotation.
+	/// Registered, not loaded - while it cannot be built another one runs in its place, and that one must not take its
+	/// values (concept 03, "Jede Rotation ihre eigenen Werte", A1057, A1459).
 	/// </summary>
-	internal static bool IsFallback(ICustomRotation rotation, CombatType combatType)
-		=> CustomRotationsLookup.TryGetValue(DataCenter.Job, out var byType)
-			&& byType.TryGetValue(combatType, out var rotations)
-			&& rotations.Count > 0
-			&& Fallback(rotations).GetType() == rotation.GetType();
+	internal static bool OwnsUnchosenValues(ICustomRotation rotation, CombatType combatType)
+	{
+		if (!ReferenceEquals(_unchosenOwnersOf, CustomRotations))
+		{
+			_unchosenOwners.Clear();
+			_unchosenOwnersOf = CustomRotations;
+		}
+
+		var job = DataCenter.Job;
+		if (!_unchosenOwners.TryGetValue((job, combatType), out var owner))
+		{
+			_unchosenOwners[(job, combatType)] = owner = UnchosenOwner(job, combatType);
+		}
+
+		return owner == rotation.GetType();
+	}
+
+	private static Type? UnchosenOwner(Job job, CombatType combatType)
+	{
+		foreach (var group in CustomRotations)
+		{
+			if (Array.IndexOf(group.ClassJobIds, job) < 0)
+			{
+				continue;
+			}
+
+			foreach (var type in group.Rotations)
+			{
+				if (type.GetCustomAttribute<RotationAttribute>() is { Disabled: false } attribute
+					&& attribute.Type == combatType
+					&& DataCenter.IsRotationTypeAllowed(job, attribute.RotationType)
+					&& type.GetCustomAttribute<ExtraRotationAttribute>() == null)
+				{
+					return type;
+				}
+			}
+		}
+
+		return null;
+	}
 
 	// Names a rotation was stored under that its class name does not give. "WHM_Reborn" of the former ExtraRotations would
 	// otherwise name the rotation RSR ships.

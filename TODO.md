@@ -77,12 +77,6 @@ Mit Tänzer, Barde oder Dragoon und Gelehrtem in der Gruppe steigen Krit- und Di
 Nächster Schritt: messen, ob ein Überschuss wirkt (Mitschnitt aus Kreszentia mit diesen Jobs). Konzept 03, „Ein Verstärker,
 der ihm folgt: Phantom Aim“.
 
-### Einstellungen der Ersatzrotation unter dem leeren Schlüssel · N
-
-Wechselt die Ersatzrotation, liest eine andere Rotation die Werte unter dem leeren Schlüssel (etwa eine fremde
-Benediktion-Schwelle), ohne Spurzeile. Nächster Schritt: Loop zum Schreiben unter dem vollen Typnamen. Konzept 03,
-„Jede Rotation ihre eigenen Werte“.
-
 ### Dragoon: Piercing Talon im Opener für ein Ziel, das vor dem Pull nicht erreichbar ist · N
 
 Ein Ziel, das erst mit dem Pull anwählbar wird, trifft der Dragoon erst nach dem Weg zu Fuß; The Balance führt dafür

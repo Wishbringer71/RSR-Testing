@@ -1666,9 +1666,11 @@ schreibt „starfall: waits for phantom rejuvenation …“. *Herkunft:* Anlass 
     das ist der Preis.
 - *Jede Rotation ihre eigenen Werte* (A1057). Die Einstellungen einer Rotation liegen je Job unter einem Schlüssel
   (`RotationChoice`, `[JobChoiceConfig]`). Jede Rotation liest und schreibt unter dem Schlüssel, der sie selbst nennt
-  (`RotationConfigBase`): unter der Wahl, wenn sie diese Rotation nennt; unter dem leeren Schlüssel, wenn nichts gewählt
-  ist und sie die Ersatzrotation ist (so liegen die Werte aller, die nie gewählt haben); sonst unter ihrem vollen
-  Typnamen, den auch das Fenster beim Wählen schreibt. Die Wahl bleibt stehen; kommt die gewählte zurück, liest sie
+  (`RotationConfigBase`): unter der Wahl, wenn sie diese Rotation nennt, sonst unter ihrem vollen Typnamen, den auch das
+  Fenster beim Wählen schreibt. Wer nie gewählt hat, hat ältere Werte unter dem leeren Schlüssel; sie gehören genau einer
+  Rotation je Job und Kampfart, der ersten eingetragenen ohne `[ExtraRotation]`, auch wenn sie gerade nicht läuft
+  (`RotationUpdater.OwnsUnchosenValues`, A1459). Sie liest ihn, solange unter ihrem Namen nichts steht; geschrieben wird er
+  nicht mehr. Die Wahl bleibt stehen; kommt die gewählte zurück, liest sie
   wieder ihre Werte. Grund: Fallen gewählte und laufende Rotation auseinander, trüge die laufende sonst die Werte der
   gewählten.
   - *Wann sie auseinanderfallen:* `RotationUpdater.UpdateCustomRotation` nimmt die gewählte, wenn sie unter den ladbaren
@@ -1694,7 +1696,7 @@ schreibt „starfall: waits for phantom rejuvenation …“. *Herkunft:* Anlass 
     Gleiche Namen bedeuten in zwei Rotationen nicht dasselbe.
   - *Frühere Schlüssel (A1296):* Fehlt ein Wert unter dem eigenen Schlüssel, liest die Rotation ihn unter jedem Schlüssel
     des Jobs, der sie früher nannte (`RotationUpdater.FormerlyNamed`): derselbe Klassenname in einem anderen Namensraum,
-    ein eingetragener früherer Name und, für die Ersatzrotation, der leere Schlüssel. Geschrieben wird nur unter dem
+    ein eingetragener früherer Name und, für die Standardrotation, der leere Schlüssel. Geschrieben wird nur unter dem
     eigenen. Dienstrotationen lesen ebenso. *Ohne das* begänne eine Rotation bei Werkswerten, obwohl sie eingestellt ist,
     in drei Lagen: Wer nie gewählt hat und seine laufende Rotation in der Liste anklickt, wechselte vom leeren Schlüssel
     auf den Typnamen; wer nach dem Umzug der Namensräume (Upstream a1013370d, 17.11.2026) neu wählt, vom alten auf den
@@ -1708,13 +1710,12 @@ schreibt „starfall: waits for phantom rejuvenation …“. *Herkunft:* Anlass 
       auf Werk zurück, steht der Werkswert unter dem eigenen Schlüssel; der alte bleibt liegen und wirkt nicht mehr.
   - *Falsifikation:* (1) Kein Defekt: Seine Zeile zeigt den Wechsel mit fremden Werten. Hält nicht. (2) Option falsch:
     Die Werte eines Spielers, der nie gewählt hat, liegen unter dem leeren Schlüssel; (c) liest ihn für die
-    Ersatzrotation weiter. Hält nicht, solange die Ersatzrotation dieselbe bleibt. *Offen, mit Preis* (TODO,
-    „Einstellungen der Ersatzrotation unter dem leeren Schlüssel“): Die Ersatzrotation ist die erste ladbare ohne
-    `[ExtraRotation]`; dieselben Gründe, aus denen eine gewählte fehlt (Konstruktor scheitert, abgeschaltet, Typ nicht
-    zugelassen, entfernt), treffen auch sie, und Upstream kann die Reihenfolge ändern. Dann liest und schreibt eine andere
-    Rotation unter dem leeren Schlüssel, und für jeden, der nie gewählt hat, bleibt der Defekt, den (c) beseitigt: etwa
-    WHM_Reborn mit einer fremden Benediktion-Schwelle, ohne Spurzeile. Konstruktion: Die Ersatzrotation schreibt unter
-    ihrem vollen Typnamen und liest den leeren Schlüssel nur, solange darunter nichts steht. (3) Ausgeliefert, und nichts ändert sich: wenn die gewählte gar nicht fehlte,
+    mitgelieferte Standardrotation weiter. Hält nicht. Auch dieser Schlüssel darf nicht wandern: Dieselben Gründe, aus denen
+    eine gewählte fehlt (Konstruktor scheitert, Upstream ändert die Reihenfolge der ladbaren), treffen die
+    Standardrotation, und eine Rotation, die nur für sie einspringt, läse sonst etwa eine fremde Benediktion-Schwelle.
+    Deshalb entscheidet die Eintragung, nicht, was gerade geladen ist: Je Job und Kampfart steht genau eine Rotation ohne
+    `[ExtraRotation]` im Baum (23 Jobs, 24.12.2026). PvE- und PvP-Rotation teilten sich den leeren Schlüssel; neue Werte
+    trennt ihr Typname. *Preis:* Wer zu einem Build vor A1459 zurückkehrt, sieht dort seine Werte von davor. (3) Ausgeliefert, und nichts ändert sich: wenn die gewählte gar nicht fehlte,
     sondern er im Fenster wechselte. Dann wäre sie gewählt und nennte sich selbst; die Zeile käme nicht.
   - *Grenze (A1071):* (c) trennt nur, was ab ihrer Einführung (13.12.2026, A1057) geschrieben wird; was vorher unter
     einem Schlüssel landete, bleibt dort. Belegt am 15.12.2026: Im Build 1e910399c, der (c) enthält, kam dieselbe Zeile

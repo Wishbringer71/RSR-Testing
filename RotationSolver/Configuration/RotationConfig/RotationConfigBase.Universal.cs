@@ -19,9 +19,9 @@ internal abstract partial class RotationConfigBase
 			: english;
 
 	/// <summary>
-	/// The key this rotation's settings are stored under for the player's job: the choice when it names this rotation;
-	/// the empty choice when nothing is chosen and this is the rotation that then runs - where the settings of a player
-	/// who never chose one are stored; otherwise its full type name, which the window writes when it is chosen. Settings were read
+	/// The key this rotation's settings are stored under for the player's job: the choice when it names this rotation,
+	/// otherwise its full type name, which the window writes when it is chosen. What a player who never chose one stored
+	/// under the empty choice is read as a former value (<see cref="FormerValue"/>, A1459). Settings were read
 	/// and written under the choice alone, so a rotation running in place of a chosen one that could not be loaded took
 	/// the chosen one's values for its settings of the same name (concept 03, "Jede Rotation ihre eigenen Werte", A1057).
 	/// </summary>
@@ -36,11 +36,6 @@ internal abstract partial class RotationConfigBase
 			return choice;
 		}
 
-		if (choice.Length == 0 && RotationUpdater.IsFallback(rotation, pvp ? CombatType.PvP : CombatType.PvE))
-		{
-			return choice;
-		}
-
 		return type.FullName ?? type.Name;
 	}
 
@@ -50,12 +45,13 @@ internal abstract partial class RotationConfigBase
 		return combatType == CombatType.PvP || (combatType != CombatType.PvE && DataCenter.IsPvP);
 	}
 
-	/// <summary>The value under a name this rotation was stored by before; the empty choice is that of the fallback.</summary>
+	/// <summary>The value under a name this rotation was stored by before; the empty choice is that of the job's
+	/// own default rotation.</summary>
 	private string? FormerValue()
 	{
 		var rotation = _rotation!;
 		return Service.Config.FormerRotationConfiguration(rotation.GetType(),
-			RotationUpdater.IsFallback(rotation, RunsInPvP(rotation) ? CombatType.PvP : CombatType.PvE), Name);
+			RotationUpdater.OwnsUnchosenValues(rotation, RunsInPvP(rotation) ? CombatType.PvP : CombatType.PvE), Name);
 	}
 
 	private static readonly HashSet<string> _unusableReported = [];
