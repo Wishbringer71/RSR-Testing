@@ -2405,7 +2405,8 @@ dem neuen Feld von einer älteren Fassung falsch gelesen würde.
 Dawntrail und folgende), verbunden; lesbar nur, wenn der Hauptteil aus Ziffern und Punkten besteht. Das schließt ein
 Feld aus, das nach einer Verschiebung Fremdes liest – es hielte sonst jeden Patch für keinen. Ein Platz der
 Erweiterungen, der keine Version hält, bleibt außen vor: Der Hauptteil zeigt einen Patch auch allein, und ein
-ungenutzter Platz darf die Version nicht auf Dauer unlesbar machen.
+ungenutzter Platz darf die Version nicht auf Dauer unlesbar machen. Lädt RSR mit dem Spiel, ist sie noch nicht lesbar; jede Messung, jede
+Abfrage und die Kopfzeile der Spur lesen sie dann nach (A1552).
 Messverfahren je Speicher: 1 ab Stufe 1; für die vier Schadenstabellen (Fläche, Tankbuster, gezielte Treffer,
 Gesamtschaden der Trefferserie) 2, seit der geschluckte Teil mitzählt (A1281), und 3, seit die Barriere erst nach ihrem Fallen gelesen
 wird (A1551). Werte der alten Datei tragen die Revision „unbekannt" (leere Spielversion,

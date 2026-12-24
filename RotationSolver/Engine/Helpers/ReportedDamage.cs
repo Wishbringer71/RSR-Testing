@@ -320,7 +320,8 @@ internal static unsafe class ReportedDamage
 				return;
 			}
 
-			DefenseTrace.Line($"reported death: {job} {(who.IsDead ? "died" : "lived")} after {Environment.TickCount64 - _fatalSince} ms");
+			// The client marks him dead a few frames after his health has reached zero.
+			DefenseTrace.Line($"reported death: {job} {(who.IsDead || who.CurrentHp == 0 ? "died" : "lived")} after {Environment.TickCount64 - _fatalSince} ms");
 			_fatalSince = 0;
 		}
 	}

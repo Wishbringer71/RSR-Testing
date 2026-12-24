@@ -43381,6 +43381,41 @@ bleibt bis zur Frist offen; fällt die Barriere in dieser Zeit durch einen ander
 *Vorhersage:* `barrier-share-read-after-its-fall`.
 *Prüfgrad:* Mitschnitt gegen Spur je Treffer, Code, Compile; die Behebung im Spiel nicht beobachtet.
 
+### A1552 · Auswertung des Uploads vom 24.12.2026; Vorhersagen und Spurzeilen berichtigt (24.12.2026)
+
+*Umfang:* Mitschnitte 1 neu von 3 (zwei vom 22.12. sind dieselben Dateien wie in A1282), Kämpfe 33 von 33, Spurzeilen 1.812 von 1.812 nach
+Arten, gelernte Tabellen alle gegen die Fassung vom 22.12., Vorhersagen 245 von 245. Gespielt: Burg Doma (Stufe 68), Mistwake, Jeuno als Weißmagier, dazu
+Außengebiete als Beschwörer und Maschinist; Build bb01f991d.
+
+*Tode:* keiner des Spielers. In den Dungeons zwei: Ein Dragoon starb mit 159.596 LP ohne einen Treffer im Mitschnitt, 30,6 y entfernt; ein Schnitter stand in zwei
+Donnerkeilen zugleich (211.372 bei 164.579 LP). Beide sind nicht zu heilen; belebt nach 35 s, sobald er in Reichweite lag, und nach 4 s. In Jeuno fielen drei der eigenen
+Gruppe: RSR belebte einen mit Spontaneität, zwei belebten andere. Der Rest starb in fremden Gruppen oder in der offenen Welt.
+
+*Rotation:* An den Bossen kommen die Zauber lückenlos (Beispiel Schattenlord: 124 in 294 s bei 2,35 s je Zauber); dort kein Leerlauf außer einmal 2,6 s in Bewegung. In einem Außengebiet lehnte das
+Spiel 11 s lang jede Aktion ab, während eine Fledermaus zuschlug [Schätzung: beritten]; RSR kann daran nichts ändern. Dia fällt
+über seinen Bedarf hinaus als Sofortzauber in Bewegung, wie vorgesehen.
+
+*Defekt:* Barrieren beim Messen von Tankbustern, behoben mit A1551.
+
+*Dateien:* Die Überführung in das neue Dateiformat (A1289) hat jeden Eintrag erhalten: neun von neun Dateien ohne Verlust.
+
+*Vorhersagen am Build bb01f991d:* 34 Flächenheilungen an Stelle einer Einzelheilung (A1481), Flächenabwehr schont die großen Treffer (A1409) und die Meldung einer
+angenommenen, nicht ausgeführten Aktion (A1452) beobachtet. Sechs Vorhersagen ab A880 meldeten „nicht eingetroffen“; keine zeigt einen Fehler im Kampf, alle sechs lagen
+an der Vorhersage oder der Spurzeile:
+- `move-forecast-line-form` las die Zeilenform vor A1339.
+- `bmr-names-other-tank-gets-help` suchte englische Namen, der Client schreibt deutsche. Die Hilfe kam: Wasserschleier vor Goldenen Klauen.
+- `hot-against-dot-counts-announced-hit` und `dead-the-ray-misses-seen-by-the-game` verlangten eine Lage, die nicht eintrat; jetzt bleiben sie offen.
+- `series-revisions-head`, `crucible-revisions-head`: RSR lud mit dem Spiel, bevor die Spielversion lesbar war, und die Kopfzeile fragte nicht nach. Die Tabellen selbst
+  lasen sie nach; kein Wert landete in der falschen Schicht.
+Dazu `crucible-end-heal-arrives`: ohne Lage geschrieben und deshalb auch ohne Crucible „nicht eingetroffen“.
+
+Zwei ältere (`positional-move-arrives`, `last-resort-unlisted-area-frees`) scheiterten an früheren Builds derselben Datei; ausgewertet in A1270 und A1282.
+
+*Behoben:* fünf Vorhersagen; die Kopfzeile liest die Version nach; die Zeile „reported death“ nennt einen Gefallenen „died“, sobald seine LP 0 sind – der
+Client führt ihn 0,04 bis 0,1 s länger als lebend.
+*Preis:* keiner im Kampf; eine geänderte Vorhersage zählt erst ab dem nächsten Build.
+*Prüfgrad:* Mitschnitt, Spur, Compile, Prüfskripte.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

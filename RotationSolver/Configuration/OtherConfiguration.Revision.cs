@@ -645,6 +645,8 @@ internal partial class OtherConfiguration
 		{
 			lock (_memory)
 			{
+				// Loaded with the game itself, before it could be read.
+				_game ??= ReadGameVersion();
 				var running = 0;
 				var confirmed = 0;
 				var earlier = 0;

@@ -30,10 +30,6 @@ Code-Review; was diese finden, kommt wieder hierher und in dieselbe Reihenfolge,
 
 ## Offene Arbeit
 
-### Upload vom 24.12. auswerten · N
-Mitschnitt vom 24.12.2026 (Burg Doma, Mistwake, Jeuno) mit Spur des Builds bb01f991d; die beiden Mitschnitte vom 22.12. darin sind schon
-ausgewertet. Nächster Schritt: Skill `upload-auswertung` – alle Kämpfe, Tode, Zeilenarten, Tabellen und Vorhersagen.
-
 ## Technische Schuld
 
 Ohne Wirkung im Kampf oder bewusst eingegangen; je Kosten und Auflösungsbedingung.

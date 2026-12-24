@@ -143,6 +143,7 @@
   "id": "crucible-end-heal-arrives",
   "archive": "A1228",
   "kind": "present",
+  "situation": "crucible item: the healing in the final fight's end window",
   "match": "crucible item: the healing in the final fight's end window arrived"
  },
  {
@@ -402,7 +403,7 @@
   "archive": "A1357",
   "kind": "present",
   "situation": "names every other tank",
-  "match": "used (Intervention|Nascent Flash|The Blackest Night|Heart of Corundum|Heart of Stone|Aquaveil|Divine Benison|Exaltation|Celestial Intersection|Taurochole|Haima|Protraction|Excogitation) #"
+  "match": "used .+ #(7382|16464|7393|25758|16161|25861|7432|25873|16556|24303|24305|25867|7434)\\b"
  },
  {
   "id": "unnamed-tankbuster-was-the-other-tanks",
@@ -456,8 +457,8 @@
  {
   "id": "hot-against-dot-counts-announced-hit",
   "archive": "A1407",
-  "kind": "present",
-  "situation": "heal over time against damage over time: ",
+  "kind": "each",
+  "situation": "heal over time against damage over time: .*announced hits",
   "match": "heal over time against damage over time: .*announced hits \\d+"
  },
  {
@@ -491,8 +492,8 @@
  {
   "id": "dead-the-ray-misses-seen-by-the-game",
   "archive": "A1414",
-  "kind": "present",
-  "situation": "raise: .+ dead .+ y - ",
+  "kind": "each",
+  "situation": "line of sight: the game .+ for 125, ",
   "match": "line of sight: the game (sees|does not see) .+ for 125, RSR's ray"
  },
  {
