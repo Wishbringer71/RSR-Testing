@@ -277,15 +277,6 @@ Die Sonderfälle für M10S, M11S, Orbonne, Lakshmi und Lich in `DataCenter` sind
 geprüft (Konzept 19, Zeile „`DataCenter`, inhaltlich“). Nächster Schritt: je Sonderfall das BossMod-Modul und, wo
 vorhanden, einen FFLogs-Report des Kampfes dagegenhalten; was nicht stimmt, als Defekt erfassen.
 
-### DoT vor dem Ende fremder Raidbuffs auffrischen
-
-Die Original-BossMod (awgil/ffxiv_bossmod, 7a76de0d vom 16.12.2026, Heiler von xan) frischt Aero/Dia und Bio im
-letzten GCD unter Raidbuffs auf, auch wenn der DoT noch läuft; RSR frischt nur nach Restzeit auf. Im Kampf: Hält ein
-DoT die Buffs seines Anwendens fest, tickt die letzte Auffrischung im Buff-Fenster bis zu ihrem Ablauf verstärkt; der
-Preis ist der abgeschnittene Rest des alten DoT. Ob DoTs in der laufenden Spielversion die Buffs beim Anwenden
-festhalten und ob der Gewinn den abgeschnittenen Rest übersteigt: unbelegt. Ebene: alle Jobs mit DoT (Konzept 03).
-Nächster Schritt: Mechanik an Spielquellen und The Balance belegen, Gewinn je Job rechnen, dann Konzept.
-
 ## Technische Schuld
 
 Ohne Wirkung im Kampf oder bewusst eingegangen; je Kosten und Auflösungsbedingung.

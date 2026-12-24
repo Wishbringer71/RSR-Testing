@@ -1909,6 +1909,22 @@ Getroffenen in seiner Zielwahl. Beim Weißmagier nur, solange im Wirkradius kein
 - *Verworfen:* der DoT-Block vor dem Flächenblock (setzte den DoT auch bei acht Gegnern), eine feste Zielzahl (hinge an
   Stufe und Restzeit).
 
+**DoT im letzten GCD fremder Raidbuffs auffrischen: gemessen, nicht gebaut (A1473).** Ein DoT hält die Raidbuffs seines
+Anwendens bis zu seinem Ablauf fest. *Gemessen* (30 Mitschnitte, DoTs der vier Heiler, Tick gegen den Median ohne
+Raidbuff): unter einem Raidbuff von im Mittel 6,8 % angewendet, tickt er nach dessen Ende 4,4 % stärker (Median, 205 Ticks);
+ohne Raidbuff angewendet, während jetzt einer von 6 % liegt, 0,8 % (232); ohne beides 0 % (4.418). Die Heiler von BossMod
+frischen deshalb im letzten GCD unter Raidbuffs auf.
+- *Rechnung:* D die Ticks über die volle Laufzeit T, C der Füller minus Direkttreffer, M der Zuschlag. Früh aufzufrischen bringt
+  (M − 1) · (D − C) und kostet C · Rest/T für den abgeschnittenen Rest; es lohnt nur, solange der Rest unter T · (M − 1) · (D − C)/C liegt:
+  beim Weißmagier (Dia 850 Ticks, 85 Treffer, Glare III 350) 3,3 s bei 5 %, 6,6 s bei 10 %, 14,6 s bei 22 %.
+- *Gewinn im Mittel je Raidbuff-Fenster* (Rest gleichverteilt), bei 5 / 10 / 22 %: Weißmagier 2, 7 und 32 Potenz, Gelehrter
+  1, 5 und 22, Weiser 1, 4 und 18, Astrologe 1, 4 und 17 – auf rund 16.800 Potenz in zwei Minuten höchstens zwei Promille und nur, wenn
+  vier Raidbuffs zusammenfallen; in Zufallsgruppen liegen sie auseinander („Gemessen: Warten auf die Uhr verworfen“).
+- *Entscheidung:* nicht gebaut. Die Regel brauchte an der zentralen Restzeitprüfung jedes DoTs eine zweite, vom Buffende abhängige
+  Grenze, für einen Gewinn, den kein Lauf zeigt. *Gegenthese (feste Gruppe, vier Raidbuffs zugleich):* bleibt unter zwei
+  Promille. *Barde:* Iron Jaws erneuert beide DoTs für 120 Potenz Einsatz; dort lohnt es deutlich, und seine Rotation
+  frischt sie schon im eigenen Verstärker vor (Konzept 01, „BRD“).
+
 **Kein DoT auf Gegner, die bald sterben – gemessen** (seine Frage, 17.11.2026: „gerade bei mehreren gegnern ist doch die
 nutzung dot schneller, oder?“, und sein Einwand: „wenn alle denken, dass der gegner bald stirbt und ihre aktionen
 einstellen, wird er nie sterben“). `DotPlanner` setzt den DoT nur, wenn Direkttreffer und Ticks bis zum geschätzten Tod
