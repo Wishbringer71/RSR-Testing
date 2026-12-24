@@ -428,6 +428,7 @@ für Bodenflächen (Konzept 07, „Bodenflächen dort, wo die Gruppe steht“).
   | Linie | sein Weißmagier (124): Verfall, leer | Heiler anderer Spieler (428): Verfall, leer | Beschwörer und Rotmagier anderer Spieler (230): Verfall, leer |
   |---|---|---|---|
   | 6000 | 27, 5 | 65, 58 | 40, 52 |
+  | 6310 | 68, 4 | 103, 54 | 76, 49 |
   | 6400 | 89, 4 | 117, 53 | 84, 49 |
   | 7000 | 228, 3 | 239, 44 | 273, 44 |
   | 8000 | 733, 3 | 619, 37 | 796, 34 |

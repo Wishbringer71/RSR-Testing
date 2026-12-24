@@ -43809,6 +43809,20 @@ Defekt steht im TODO, kein Code geändert.
 
 **Prüfgrad:** Mitschnitt und Spur; die Folge ohne die Heilung ist nur aus dem Schaden gerechnet, ohne Heilungen anderer.
 
+### A1573 · Seine Frage: Lucid Dreaming mit einer Grenze von 6310 MP (24.12.2026)
+
+**Frage:** Was wäre bei 6310 statt 6400?
+
+**Gerechnet** mit dem Nachspiel aus A1566 (28 Mitschnitte; die Werte für 6400 und 8000 kommen gleich heraus): Je Einsatz verfallen bei seinem Weißmagier 68 statt 89 MP (0,37 statt 0,49 s
+der 21 s), bei anderen Heilern 103 statt 117, bei Beschwörer und Rotmagier 76 statt 84. Unter 2400 MP fielen gleich viele Abschnitte, bei anderen Heilern 54 statt 53 von 428. Lucid Dreaming fällt
+seltener: 328 statt 334 Einsätze seines Weißmagiers.
+
+**Am Mitschnitt vom 24.12.2026, Abend** (zehn Kampfabschnitte ab 90 s, 33 tatsächliche Einsätze): In keinem war die Leiste innerhalb der 21 s voll; nachgespielt sind 6310 und 6400 gleich (je 33 Einsätze, 0 und 1 MP Verfall je Einsatz).
+
+**Ergebnis:** Kein im Kampf spürbarer Unterschied; die Voreinstellung bleibt 6400. Konzept 18 führt die Zeile.
+
+**Prüfgrad:** Nachspielen an Mitschnitten.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
