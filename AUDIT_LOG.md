@@ -43319,6 +43319,17 @@ Zeitpunkt als unbekannt: Heiltränke gehen, Äther warten wie sonst bei unbekann
 *Preis:* Gelehrter und Weiser trinken in den Verstärkern der Gruppe auch mit ausgeschaltetem Burst; ein Trank davor schiebt ihre Tinktur um ein Fenster.
 *Prüfgrad:* Code, Compile; im Spiel nicht beobachtet.
 
+### A1547 · Nach 60 s gilt ein Gegner wieder als betäubbar (24.12.2026)
+
+*Befund:* Nach drei gelandeten Betäubungen oder einem Widerstand sperrte `StunWatch` den Gegner bis zum Kampfende. Die Immunität endet aber: In langen
+Kämpfen gingen Tiefschlag, Sanctga als Stopp und die Betäubungen von Blaumagier und Begleiter nicht mehr gegen ihn.
+*Gemessen* (27 Mitschnitte, 3.908 Landungen, 8.803 Widerstände): spätester Widerstand rund 58 s nach der letzten Landung; einmal volle Länge nach
+104,5 s, 46,4 s nach dem letzten Widerstand. Forenquelle: 60 s, nur Zusammenfassung der Suche.
+*Behoben:* 60 s nach der letzten Landung gelten Zahl und Immunität als abgelaufen, sofern an diesem Gegner schon eine gelandet ist; ein Widerstand
+danach beginnt die Frist neu.
+*Preis:* Hält die Immunität länger, kostet das je 60 s einen vergeblichen Versuch.
+*Prüfgrad:* Messung, Compile; im Spiel nicht beobachtet. Zwischen 58 und 104 s gibt es keine Landung in den Daten; die Frist selbst trägt die Forenquelle.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

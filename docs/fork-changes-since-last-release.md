@@ -698,3 +698,4 @@ turn you away from the real one. Now only a cast that ends with the marker count
 - When RSR pauses on purpose, its way out of a stalled rotation no longer breaks the pause: Phantom Flurry runs to its finisher, and Passage of Arms and Collective Unconscious stand until the announced hit.
 - A status that has just run out no longer reads as lasting forever in its last second. The client shows 0 s until the server takes it away, so healing for a tank coming out of Hallowed Ground or Walking Dead now starts in time.
 - "Hold HP and MP potions for the tincture" no longer holds potions while the burst is switched off, or when the first burst does not come with the pull.
+- An enemy worn out by stuns can be stunned again 60 seconds after the last one landed, instead of not for the rest of the fight.

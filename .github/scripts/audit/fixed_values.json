@@ -5658,6 +5658,16 @@
    "status": "exception",
    "loop": "A1540",
    "reason": "Upstream's figure, unchanged; the line only asks now whether RSR presses the action it waits for."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/StunWatch.cs",
+   "code": "private const float SecondsUntilFresh = 60f;",
+   "values": [
+    "60"
+   ],
+   "status": "exception",
+   "loop": "A1547",
+   "reason": "The game states neither the count nor how long it lasts; in 27 recordings (3,908 landings, 8,803 resisted) the latest resisted stun on a stunned enemy came 58 s after its last landing, a stun after 104.5 s ran at full length, and a community source names 60 s. A resisted attempt after it starts the time anew."
   }
  ]
 }

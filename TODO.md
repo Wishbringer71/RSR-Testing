@@ -28,10 +28,6 @@ Code-Review; was diese finden, kommt wieder hierher und in dieselbe Reihenfolge,
 
 ## Defekte
 
-### Betäubung: nach drei Betäubungen nie wieder versucht · N
-`StunWatch` hält einen Gegner nach drei Betäubungen oder einem Widerstand bis zur nächsten gelandeten Betäubung für immun, fragt sie
-aber nicht mehr an. Nächster Schritt: Loop. Konzept 03.
-
 ### Kleine Zustände, die einen Kampf überdauern · N
 Blaumagier: Peripheral Synthesis gilt nach einem Treffer ohne Status bis Kampfende als wirkungslos (`OwnHitWatch.LastLanded`).
 `Watcher._emptyLandingByName` überlebt den Kampf. `HitSeries._open` nimmt eine durch Tod abgebrochene Serie als ganze.

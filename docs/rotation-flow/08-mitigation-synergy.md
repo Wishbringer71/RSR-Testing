@@ -2319,14 +2319,13 @@ Wirkung einmal gesehen hat und die Zeit reicht. Messweg: die Zeile „learned: �
 - *Kurzes Wirken:* Beide brauchen ihre Wirkzeit, den laufenden GCD, die Laufzeit und den Rest; ein kurzes Wirken lässt
   keinen Platz – Boshaftigkeit des Mimiks etwa nie für einen Schlaf („Was seine Protokolle zeigen“). Rotmagier mit
   Dualcast und Schwarzmagier mit Triplecast schlafen sofort und verbrauchen den Sofortzauber.
-- *Betäubung erschöpft:* Nach wiederholter Betäubung ist ein Gegner vorübergehend immun (`StunWatch`); dann bleibt der
+- *Betäubung erschöpft:* Nach drei Betäubungen ist ein Gegner für rund 60 s immun (`StunWatch`); so lange bleibt der
   Schlaf.
 - *Lange Kämpfe:* Die Abnutzung endet nach einer Weile wieder; die Regel sperrt den Gegner trotzdem bis zum Kampfende,
   weil ihre Dauer für den Schlaf unbelegt ist. *Gemessen* (27 Mitschnitte): Schlaf landete auf 16 Gegnern, auf einem davon
   dreimal (30, 15 und 7 s), auf keinem öfter. Einen Widerstand hatte bis 16.12.2026 keine Art gelehrt. Die Sperre traf
-  also noch nie. An der Betäubung, die getrennt zählt, war die Dauer nach bis zu 40 s Pause noch verkürzt und nach 104 s
-  einmal wieder voll. Ein Gegner müsste demnach alle Schlafe bekommen haben und danach noch mindestens 40 s leben, ohne
-  Boss zu sein. *Preis:* In diesem Fall fehlen die Schlafe, die er wieder vertrüge. Eine Frist für neue Versuche ist
+  also noch nie. An der Betäubung, die getrennt zählt, endet die Abnutzung nach 60 s. Ein Gegner müsste nach diesem Maß
+  alle Schlafe bekommen haben und danach noch mindestens 60 s leben, ohne Boss zu sein. *Preis:* In diesem Fall fehlen die Schlafe, die er wieder vertrüge. Eine Frist für neue Versuche ist
   deshalb nicht gebaut; ihr erster Irrtum kostete denselben GCD, den sie sparen soll.
 - *Wiederholtes Wirken:* Wirkt der geweckte Gegner erneut, kostet jeder Abbruch wieder einen GCD.
 - *Gewählt, aber nicht gewirkt:* Die Wahl gilt nur für den Augenblick; bewegt er sich danach oder fällt ein Mitglied in
@@ -2867,6 +2866,14 @@ Statusliste. Gemessen an jedem Sanctus und Sanctga aller Weißmagier in 26 Mitsc
   dieselbe Summe nennt The Balance, „Die Größenordnung“), und `StunWatch.CanStillBeStunned` verneint ab der dritten,
   ohne erst einen Sanctus daran zu verlieren. Ohne diese Zählung hielte die Regel ein verlangsamtes Rudel weiter
   zurück, das nichts mehr zu sparen hat: Solange kein Sanctus fällt, meldet auch niemand die Immunität.
+- **Nach 60 s zählt es von vorn** (A1547). Gezählt ab der letzten gelandeten Betäubung, gelten Zahl und Immunität danach als
+  abgelaufen, sofern an diesem Gegner schon eine gelandet ist; wer noch nie eine annahm, bleibt immun. *Gemessen* (27
+  Mitschnitte, 3.908 Landungen, 8.803 Widerstände): An betäubten Gegnern lag der späteste Widerstand rund 58 s nach der letzten
+  Landung, danach keiner mehr; einmal landete eine nach 104,5 s wieder mit voller Länge, 46,4 s nach dem letzten Widerstand – ein
+  Widerstand verlängert die Frist also nicht. Eine Gemeinschaftsquelle nennt 60 s (Square-Enix-Forum, Beitrag 1787274, nur als
+  Zusammenfassung der Suche gelesen). *Im Kampf:* Ohne die Frist bliebe ein dreimal betäubter Gegner bis Kampfende gesperrt; Tiefschlag,
+  Sanctga als Stopp und die Betäubungen von Blaumagier und Begleiter fielen in langen Kämpfen gegen ihn weg. *Preis:* Hält die
+  Immunität doch länger, kostet das je 60 s einen vergeblichen Versuch; ein Widerstand nach Ablauf beginnt die Frist neu.
 - **Zwei Anwendungen im Flug.** Kommt der zweite Treffer, bevor die erste Betäubung gelandet ist, bekommt er noch die
   volle Dauer (4 s, 4 s, dann 1 s). Die Länge richtet sich nach dem, was beim Treffer schon gelandet war; gezählt werden
   beide. Schlägt eine vierte an, solange welche der ersten drei noch im Flug sind (mehrere Weißmagier im Allianzraid),

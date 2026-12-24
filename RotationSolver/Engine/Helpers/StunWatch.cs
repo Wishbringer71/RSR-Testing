@@ -24,7 +24,8 @@ namespace RotationSolver.Engine.Helpers;
 ///
 /// <para>The count corrects itself. The halving needs the count since the last immunity ended, which no
 /// clock gives; when the stun shows up in the status list, its length at that moment says which application
-/// it was, and that replaces the count. An immunity ends the same way - the next stun that lands.</para>
+/// it was, and that replaces the count. An immunity ends the same way - the next stun that lands - or once the last landing
+/// is <see cref="SecondsUntilFresh"/> ago (A1547); an enemy no stun ever landed on stays immune.</para>
 ///
 /// <para>A stun lands well after the effect that announces it: 2.41 s in the median, 2.14 to 2.93 s between the
 /// 5th and 95th percentile. The delay is measured per action in the running session (<see cref="LandingDelay"/>).</para>
@@ -40,11 +41,18 @@ public static class StunWatch
 		// Stuns seen landing, never corrected: which landings an application still in flight has missed.
 		public int Landings;
 		public bool Immune;
+		// When the last stun landed, or when an attempt after the wear had run out was resisted all the same: the wear is
+		// counted from here.
+		public DateTime WornSince;
 		// The action whose stun landed last: whose stun the status list shows.
 		public uint LastLanded;
 		public readonly List<Flight> InFlight = [];
 
 		public int Applications => Landed + InFlight.Count;
+
+		// The wear of the earlier stuns is over: the enemy takes a stun of full length again.
+		public bool Fresh => Landings > 0 && InFlight.Count == 0
+			&& (DateTime.Now - WornSince).TotalSeconds > SecondsUntilFresh;
 	}
 
 	// A stun reported as put on, not in the status list yet. The game sets its length by what had landed when it hit:
@@ -58,6 +66,10 @@ public static class StunWatch
 	// Three stuns use an enemy up: after a landed stun of 1 s, the third of Holy's, 1,579 of 1,581 further hits were
 	// resisted, the latest 34.6 s later (26 logs, concept 08, A1267).
 	private const int StunsUntilImmune = 3;
+
+	// How long the wear and the immunity last from the last landing. No sheet and no status gives it: in 27 recordings the
+	// latest resisted stun came 58 s after it, none later, and a stun after 104 s ran at full length (concept 08, A1547).
+	private const float SecondsUntilFresh = 60f;
 
 	/// <summary>One target of an action set, as far as stuns are concerned.</summary>
 	/// <param name="Target">The target's object id.</param>
@@ -134,7 +146,7 @@ public static class StunWatch
 			if (t.Applied)
 			{
 				var record = _records.GetOrAdd(t.Target, _ => new Record());
-				if (record.Immune || record.Landed >= StunsUntilImmune)
+				if (record.Immune || record.Landed >= StunsUntilImmune || record.Fresh)
 				{
 					// It was used up and takes a stun again: the immunity is over and the count starts anew. Stuns still in
 					// flight have used nothing up yet - a fourth that hits before they land is put on as well.
@@ -155,6 +167,7 @@ public static class StunWatch
 			else if (t.Resisted || (t.Damaged && !t.Outlasted))
 			{
 				var record = _records.GetOrAdd(t.Target, _ => new Record());
+				record.WornSince = record.Fresh ? now : record.WornSince;
 				record.Immune = true;
 				record.InFlight.Clear();
 			}
@@ -223,6 +236,7 @@ public static class StunWatch
 
 		record.LastLanded = flight.ActionId;
 		record.Landings++;
+		record.WornSince = now;
 		record.InFlight.RemoveAt(0);
 	}
 
@@ -310,7 +324,8 @@ public static class StunWatch
 
 	/// <summary>
 	/// Whether another stun could still land on <paramref name="enemy"/>: it is neither permanently immune nor
-	/// found immune by the last attempt, and its three stuns are not used up. A stun running now does not count against it.
+	/// found immune by the last attempt, and its three stuns are not used up - or the wear of them has run out. A stun running
+	/// now does not count against it.
 	/// </summary>
 	/// <param name="enemy">The enemy.</param>
 	/// <returns>True while a stun can still land.</returns>
@@ -322,7 +337,7 @@ public static class StunWatch
 		}
 
 		return !_records.TryGetValue(enemy.GameObjectId, out var record)
-			|| (!record.Immune && record.Applications < StunsUntilImmune);
+			|| record.Fresh || (!record.Immune && record.Applications < StunsUntilImmune);
 	}
 
 	/// <summary>Whether a stun has landed on an enemy of <paramref name="enemy"/>'s kind in this session.</summary>
@@ -335,7 +350,7 @@ public static class StunWatch
 	/// <param name="enemy">The enemy.</param>
 	/// <returns>The count, zero when none is known.</returns>
 	public static int Applications(IBattleChara enemy)
-		=> enemy != null && _records.TryGetValue(enemy.GameObjectId, out var record) && !record.Immune
+		=> enemy != null && _records.TryGetValue(enemy.GameObjectId, out var record) && !record.Immune && !record.Fresh
 			? record.Applications
 			: 0;
 
