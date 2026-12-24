@@ -15,6 +15,12 @@ are not reconstructed here.
 
 ## Unreleased
 
+### Removed in RotationSolver: `BlueMageRotation.MoonFluteWindowWorth`, `BlueMageRotation.BurstHoldCostPerSecond`
+
+The Moon Flute is planned over every start within Waxing's length instead of judged at the current GCD only, inside the
+plugin (`TryPlanMoonFlute`). A rotation that asked the two weighs its window with `TryMoonFluteText` and `TryFiller`.
+`MortalFlamePays` is false while another player's Mortal Flame burns on an enemy. Quasar's `AoeCount` defaults to 1.
+
 ### Changed in RotationSolver: `WHM_DefaultPVP.AquaveilEsuna`
 
 On by default instead of off, and it now also covers the barrier of Aquaveil for a member whose HP is falling.

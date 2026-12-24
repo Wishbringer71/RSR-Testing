@@ -38,6 +38,4 @@ public partial class BlueMageRotation
 			& ActionTooltip.TryStatedDuration(MoonFlutePvE.ID, out waxing)
 			& ActionTooltip.TrySecondStatedDuration(MoonFlutePvE.ID, out waning);
 	}
-
-	private readonly Dictionary<byte, (float Potency, int Gcds)> _windowGroups = [];
 }

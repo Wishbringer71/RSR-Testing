@@ -36,6 +36,14 @@ internal static class ActionEffectReading
 		=> type is ActionEffectType.Damage or ActionEffectType.BlockedDamage or ActionEffectType.ParriedDamage;
 
 	/// <summary>
+	/// Whether a damage entry is neither a critical nor a direct hit (bits 0x20 and 0x40 of the byte ECommons calls param0;
+	/// on 2,674 recorded hits the two bits part them as the recording's own marks do). Only such a hit tells two potencies of one spell apart: a
+	/// critical direct hit alone nearly doubles the damage.
+	/// </summary>
+	internal static bool IsPlainHit(EffectEntry entry)
+		=> (entry.param0 & (0x20 | 0x40)) == 0;
+
+	/// <summary>
 	/// The damage this entry does to the target it stands under: its full amount for damage, blocked and parried damage,
 	/// nothing for any other effect or for a part that lands on the source.
 	/// </summary>

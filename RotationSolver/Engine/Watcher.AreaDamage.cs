@@ -742,6 +742,8 @@ public static partial class Watcher
 			return;
 		}
 
+		OwnHitWatch.StunChain(action.RowId, set);
+
 		// The class's immunity is learned from the spells that take health (Missile, Launcher, Dimensional Shift, Tail Screw):
 		// they answer a failed chance with a miss. Doom, Level 5 Death and Petrify, Ultravibration put on a status or kill,
 		// and how the game answers their failed chance is not known, so they teach nothing.
@@ -802,7 +804,7 @@ public static partial class Watcher
 
 			MaskedCarnivaleHelper.NoteInterrupt(target, action, kinds);
 			OwnHitWatch.Landed(target.GameObjectId, action.RowId, applied);
-			if (againstUndead && TryGetDamageEntry(effect, out var undeadEntry))
+			if (againstUndead && TryGetDamageEntry(effect, out var undeadEntry) && ActionEffectReading.IsPlainHit(undeadEntry))
 			{
 				OwnHitWatch.UndeadHit(action.RowId, target, FullAmount(undeadEntry), basePotency, undeadPotency);
 			}

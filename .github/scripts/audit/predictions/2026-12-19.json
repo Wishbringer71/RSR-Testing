@@ -636,6 +636,20 @@
   "match": "PvP: Guard halved on the target of action (29716|41430), \\d+[.,]\\d s of it left"
  },
  {
+  "id": "moon-flute-planned",
+  "archive": "A1511",
+  "kind": "present",
+  "situation": "moon flute comes",
+  "match": "moon flute comes: window with \\d+ burst potency: \\+\\d+ after \\d+ lost"
+ },
+ {
+  "id": "stun-chain-held",
+  "archive": "A1511",
+  "kind": "present",
+  "situation": "stun chain: Sharpened Knife",
+  "match": "the stun held \\(\\d+\\)"
+ },
+ {
   "id": "bell-follow-up-not-chosen",
   "archive": "A1207",
   "kind": "absent",

@@ -341,7 +341,7 @@
    "reason": "Enemy count that marks a group pull for holding Holy under The Blackest Night - the owner's qualification 'group pulls only' (concept 10), a player's judgement and a user setting; no sheet says how many enemies make a pull (A340)."
   },
   {
-   "file": "RotationSolver/Rotations/Limited/BlueMage/BLU_Reborn.cs",
+   "file": "RotationSolver/Rotations/Limited/BlueMage/BLU_Reborn.Spells.cs",
    "code": "if (DevourPvE.CanUse(out act, skipStatusProvideCheck: Player?.GetEffectiveHpPercent() <= DevourHealThreshold * 100f || IsTank))",
    "values": [
     "100"
@@ -351,7 +351,7 @@
    "reason": "Unit conversion, not a game value: the setting is a share and the method answers in percent; in his profile since 03.11.2026 - the Blue Mage named, Occult Crescent played (A518, C153)."
   },
   {
-   "file": "RotationSolver/Rotations/Limited/BlueMage/BLU_Reborn.cs",
+   "file": "RotationSolver/Rotations/Limited/BlueMage/BLU_Reborn.Spells.cs",
    "code": "if (MissilePvE.Target.Target != null && MissilePvE.Target.Target.GetEffectiveHpPercent() >= TheMissileKnowsWhereItIs * 100f)",
    "values": [
     "100"
@@ -1237,16 +1237,6 @@
    "status": "exception",
    "loop": "A507",
    "reason": "Unit conversion, not a game value: GetEffectiveHpPercent answers in percent and HealthForDyingTanks is a share, as in the critical class (A154, A340, A507)."
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/BlueMage/BlueMageRotation.Jobs.cs",
-   "code": "var gain = damageUp / 100f * (burst + (filler * fillers));",
-   "values": [
-    "100"
-   ],
-   "status": "exception",
-   "loop": "A507",
-   "reason": "Unit conversion, not a game value: Moon Flute's effect text states the damage increase in percent (A507)."
   },
   {
    "file": "RotationSolver/Rotations/Limited/Beastmaster/BeastmasterCrucibleTeam.cs",
@@ -4946,6 +4936,67 @@
    "status": "exception",
    "loop": "A1502",
    "reason": "percent to ratio; the share itself is read from the effect text"
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/ActionEffectReading.cs",
+   "code": "=> (entry.param0 & (0x20 | 0x40)) == 0;",
+   "values": [
+    "0x20",
+    "0x40"
+   ],
+   "status": "exception",
+   "loop": "A1511",
+   "reason": "Protocol bits of an action effect entry, critical and direct hit; parted 2,674 recorded hits as the recording marks them (A1511)."
+  },
+  {
+   "file": "RotationSolver/Rotations/Limited/BlueMage/BLU_Reborn.MoonFlute.cs",
+   "code": "raise += damageUp / 100f;",
+   "values": [
+    "100"
+   ],
+   "status": "exception",
+   "loop": "A1511",
+   "reason": "Unit conversion, not a game value: the effect text states the raise in percent (A1511)."
+  },
+  {
+   "file": "RotationSolver/Rotations/Limited/BlueMage/BlueMageRotation.MoonFlute.cs",
+   "code": "var raise = damageUp / 100f;",
+   "values": [
+    "100"
+   ],
+   "status": "exception",
+   "loop": "A1511",
+   "reason": "Unit conversion, not a game value: the effect text states the raise in percent (A1511)."
+  },
+  {
+   "file": "RotationSolver/Rotations/Limited/BlueMage/BlueMageRotation.MoonFlute.cs",
+   "code": "? potency * share / 100f",
+   "values": [
+    "100"
+   ],
+   "status": "exception",
+   "loop": "A1511",
+   "reason": "Unit conversion, not a game value: the effect text states the raise in percent (A1511)."
+  },
+  {
+   "file": "RotationSolver/Rotations/Limited/BlueMage/BlueMageRotation.MoonFlute.cs",
+   "code": "potency *= 1f + (share / 100f);",
+   "values": [
+    "100"
+   ],
+   "status": "exception",
+   "loop": "A1511",
+   "reason": "Unit conversion, not a game value: the effect text states the raise in percent (A1511)."
+  },
+  {
+   "file": "RotationSolver/Rotations/Limited/BlueMage/BlueMageRotation.MoonFlute.cs",
+   "code": "chain += potency * (1f + (use * rise / 100f));",
+   "values": [
+    "100"
+   ],
+   "status": "exception",
+   "loop": "A1511",
+   "reason": "Unit conversion, not a game value: the effect text states the raise in percent (A1511)."
   }
  ]
 }

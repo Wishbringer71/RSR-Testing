@@ -2092,20 +2092,19 @@ zu seinem Profil. Namen: deutsch nach den Spielblättern (xivapi, `language=de`,
 | Äther-Mimikry (18322) | DPS / Tank / Heiler | Matra-Magie ×2; Verschlingen 70 s, Katarakt 1000, Drachenkraft 40 %, Skiltron 100; Vitakupo 500, Gobhaut 250, Exuviation 300, Stotram heilt | Rolle | Ziel ist ein anderer Spieler der Rolle in Gruppe oder Allianz, nicht man selbst (Blatt 18322). Die Rolle wählt der Spieler; RSR liest sie (`IsTank`, `IsHealer`) |
 | Totalabwehr (11417) | −40 % Schaden erlitten und ausgeteilt | Goblingruß (34563): 220, von vorn 320 | Tank | nur als Tank oder allein |
 | Kampfinstinkt (23276) | +100 % Schaden und Heilung, hebt die Strafe der Totalabwehr auf | alles | ×2 | nur allein in Inhalten für mehrere Spieler |
-| Wetter Regen, Schauer, Gewitter | – | Pitsche, patsche (34580): 1000 statt 500 | +500 | Wetter des Gebiets; RSR liest es nicht und wartet nicht darauf (Stufe 2, „Bewusst nicht“); das Fenster der Mondflöte zählt Pitsche, patsche mit 500 (unter „Mondflöte“, die Lücken der Wertrechnung) |
+| Wetter Regen, Schauer, Gewitter | – | Pitsche, patsche (34580): 1000 statt 500 | +500 | Wetter des Gebiets; RSR wartet nicht darauf (Stufe 2, „Bewusst nicht“), zählt es aber im Wert des Mondflöten-Fensters |
 | eigener Chocobo in der Gruppe | – | Choco-Meteo (23284): 300 | Fläche | |
 | Untote | – | Heiligenstrahl: 500, Fläche ohne Abschlag | +290 | nach „Füllreihenfolge (D5)“; das Lernen unter Stufe 2, „Heiligenstrahl gegen Untote“ |
 
 **Ziel-Rotation nach Rolle** (Blue Academy 7.5, WrathCombo, BossMod; die Rolle aus der Äther-Mimikry):
 - *DPS, Einzelziel:* Füllzauber Schallwelle. Gesang der Gemarterten erneuern; Zauberatem (eine Wirkung je Gruppe) oder
   Ewige Flammen (34579, eine je Gruppe, bis zum Kampfende).
-  - Zermalmender Geist (23275, 400, 30 s) auf Abklingzeit. Sein Wirktext nennt 10 Yalm Rückstoß; denselben Maßstab, der
-    Laserauge ausschließt (der Rückstoß nimmt Gegner aus Flächen und Nahkampfreichweite), legt die Ziel-Rotation hier
-    nicht an. Gegen Bosse, die Rückstoß nicht bewegt, kostet er nichts; im Rudel stößt er alle 30 s einen Gegner aus der
-    Gruppe. Offen: TODO, „Blaumagier: geteilte Abklingzeiten, Rückstoß und Schaden über Zeit im Fenster“.
+  - Zermalmender Geist (23275, 400, 30 s) auf Abklingzeit, wo sein Rückstoß niemandem schadet (unter „Zauber mit
+    Rückstoß“).
   - Schwinge des Urteils mit Pfeife und Kribbeln, dann Mette marcato.
-  - Quasar (18324, 300, teilt die Abklingzeit mit Gewissenstritt, ohne Bewegung) nutzt RSR nicht; Gewissenstritt bewegt
-    den Spieler zum Ziel. Offen: TODO, „Blaumagier: geteilte Abklingzeiten, Rückstoß und Schaden über Zeit im Fenster“.
+  - Quasar (18324, 300 um den Spieler, 15 Yalm) und Gewissenstritt (18325, 300 um das Ziel) teilen 60 s Abklingzeit.
+    Quasar geht vor, ab einem Gegner: gleiche Potenz, ohne Sprung. Gewissenstritt bleibt für ein Set ohne Quasar und für
+    ein Ziel außerhalb der 15 Yalm, innerhalb der Sprunggrenze (`GapCloserAllowed`).
   - Alle 2 Minuten das Mondflöten-Fenster. Vorher: Pfeife, Kribbeln, Zermalmender Geist. Im Fenster: Gewissenstritt (J
     Kick), Dreizack, Monddämmerung (Nightbloom), Schwinge, Federregen, Pitsche, patsche, Schwinge, Schockschlag,
     Sterblichkeit (Being Mortal), Borstigkeit, Swiftcast, viermal Surpanakha, Matra-Magie, Phantomhast. Phantomhast
@@ -2118,11 +2117,8 @@ zu seinem Profil. Namen: deutsch nach den Spielblättern (xivapi, `language=de`,
 - *Tank:* Totalabwehr; Goblingruß von vorn als Füllzauber, sonst Schallwelle; Verschlingen.
   - Vor Tankbustern Barriere und Drachenkraft; Katarakt, sobald er bereit ist.
   - Drachenkraft teilt 120 s Abklingzeit mit Matra-Magie und Engelspeise (Abklinggruppe 16; Wirktexte 23280, 23285,
-    23272). Geht Matra-Magie nach Wert (unter Tank- oder Heiler-Mimikry 8 × 50 = 400 gegen 210), fehlt dem Tank 120 s
-    die Drachenkraft (unter Tank-Mimikry 40 % weniger Schaden, 15 s) und dem Heiler die Engelspeise (400 auf alle, dazu
-    Regen 200 über 15 s). Für die Gruppe aus Barriere, Zermalmendem Geist und Rubin-Dynamo regelt das Konzept dieselbe
-    Lage (unter „Angriffs- und Kontrollzauber“); für diese Gruppe fehlt die Regel. Offen: TODO, „Blaumagier: geteilte
-    Abklingzeiten, Rückstoß und Schaden über Zeit im Fenster“.
+    23272). Unter Tank-Mimikry mit Drachenkraft im Set und unter Heiler-Mimikry mit Engelspeise im Set geht Matra-Magie
+    nicht (unter „Gemeinsame Abklingzeit mit Drachenkraft und Engelspeise“).
   - Einschüchtern; Schlechter Atem als Minderung; Mjam Mjam Matschkuchen und Großes Reinemachen zur Erhaltung.
 - *Heiler:* Vitakupo, Weißer Wind, Engelspeise, Stotram (Heilung), Gobhaut, Exuviation (reinigt).
   - *Gruppenheilung, Reihenfolge* (A1295): Weißer Wind, Engelspeise, Stotram, Exuviation. Engelspeise heilt 400 und als
@@ -2208,13 +2204,6 @@ Abklingzeiten aus dem Blatt (xivapi v2, 20.11.2026).
 - *Bewusst nicht:*
   - Laserauge (34577): 220 um das Ziel (8 Yalm) und 5 Yalm Rückstoß für alle Gegner darin – der Rückstoß zerstreut das
     Rudel, auf das sein Flächenwert zählt; auf ein Ziel schlägt ihn die Schallwelle (2 s gegen 1 s Wirkzeit).
-  - Perpetueller Strahl (18314) als Öffner für Blankes Messer: Seine Betäubung hält 1 s und übergeht den
-    Betäubungswiderstand, Blankes Messer wirkt 1 s und trifft ein betäubtes Ziel mit 450 statt 220 (Blatt). Ob die
-    Betäubung beim Treffer des Messers noch liegt, ist unbelegt: Die Blattzeiten ergeben Gleichstand, wann das Spiel den
-    Zustand am Ziel prüft, nennt keine Quelle, und WrathCombo kombiniert beide (Werkzeugquelle, a457838). RSR wirkt die
-    Folge nicht, bis ein Mitschnitt es entscheidet. Preis, falls sie trägt: 670 gegen 462 Potenz in 5,5 s, nur in
-    3 Yalm, wiederholbar; RSR bewegt niemanden dafür. Als Füller ist der Strahl ohnehin ausgeschlossen
-    (Füllreihenfolge). Offen: TODO, „Blaumagier: geteilte Abklingzeiten, Rückstoß und Schaden über Zeit im Fenster“.
   - Eichelbombe (11392): Schlaf auf Ziel und Umgebung; der erste Treffer weckt, und RSR plant keine Kontrolle (Konzept
     14, „Antwort“, Zeile „Hilfsaktionen“). Schlaf (25880) dagegen nutzt RSR zentral, um einen gegnerischen Zauber zu
     stoppen (`StopEnemyCast`, A944).
@@ -2228,7 +2217,41 @@ Abklingzeiten aus dem Blatt (xivapi v2, 20.11.2026).
   je Sekunde, eine Werkzeugquelle, am Spiel unbelegt, A1005); RSR drückt ihn nicht, hält ihn aber, wenn der Spieler ihn
   drückt (Konzept 03, „Kanäle halten, solange sie nützen“). Warten auf einen Mitschnitt: TODO,
   „Blaumagier: Apokalypsis“.
-- *Optionen der geteilten Abklingzeit:* (0) Nullvariante: Zermalmender Geist und Rubin-Dynamo nehmen die 30 s ohne
+- *Gemeinsame Abklingzeit mit Drachenkraft und Engelspeise:* Matra-Magie bringt unter Tank- und Heiler-Mimikry 8 × 50 =
+  400 statt 210, also 190 Potenz je 120 s, knapp 2 % des Füllschadens dieser Zeit (48 GCDs × 210). Dafür fehlten dem Tank
+  bis zu 120 s die 40 % der Drachenkraft und dem Heiler die Engelspeise (400 auf alle, dazu 200 je Tick über 15 s). Sie
+  geht deshalb dort nicht, solange der jeweilige Zauber im Set liegt. *Optionen:* (0) Matra-Magie immer; (A) gebaut:
+  zurückhalten; (B) wie bei der Barriere nur bei angekündigtem Tankbuster zurückhalten. (B) trägt bei 30 s Abklingzeit;
+  über 120 s reicht keine Ansage: Ein Wirkbeginn liegt Sekunden vorher, und ein Tankbuster in den nächsten zwei Minuten
+  ist im Bosskampf die Regel. *Preis:* 190 Potenz je zwei Minuten. Unter DPS-Mimikry (800, mit Borstigkeit 1200) und
+  ohne Mimikry geht sie wie bisher.
+- *Zauber mit Rückstoß:* Zermalmender Geist (10 Yalm, 400), Proteische Welle (18296, 15 Yalm, 220 im Kegel) und
+  Verfluchung des Wassers (23283, 10 Yalm, 200, stößt auch Gruppenmitglieder) nennen den Rückstoß im Wirktext, Laserauge
+  ebenso.
+  - *Regel:* Gegen einen Gegner mit Bossrang gehen sie. Gegen jeden anderen nur, wenn der Blaumagier allein kämpft und
+    nur dieser eine Gegner da ist. Was laut Wirktext auch Mitglieder stößt, geht nie mit einem lebenden Mitglied in der
+    Gruppe.
+  - *Grund im Kampf:* Der Rückstoß trägt einen Gegner des Rudels aus den Flächen aller, aus der Reichweite der
+    Nahkämpfer und vom Tank weg; er braucht rund zwei Sekunden zurück [Schätzung: Laufgeschwindigkeit 6 Yalm je
+    Sekunde]. Zermalmender Geist gewinnt dagegen 190 Potenz auf den Füllzauber, bei zwei Gegnern 70 auf einen
+    Flächenzauber (330), und ab drei Gegnern bringt der Flächenzauber (440) mehr.
+  - *Preis:* Auf einen einzelnen Gegner ohne Bossrang in der Gruppe fehlen 190 Potenz je 30 s. Ob sich ein Gegner mit
+    Bossrang stoßen lässt, ist unbelegt; Blue Academy wirkt Zermalmenden Geist im Bosskampf in jedem Öffner.
+- *Perpetueller Strahl (18314), dann Blankes Messer:* Der Strahl (220, 3 s Wirkzeit) betäubt 1 s und übergeht den
+  Betäubungswiderstand; Blankes Messer (1 s Wirkzeit, 3 Yalm) trifft ein betäubtes Ziel mit 450 statt 220. Trägt die
+  Folge, bringt sie 670 Potenz in 5,5 s, 122 je Sekunde gegen 84 der Schallwelle; trägt sie nicht, 440 in 5,5 s, 80 je
+  Sekunde – 22 Potenz weniger als der Füllzauber in derselben Zeit.
+  - *Ob sie trägt,* entscheidet der Zeitpunkt, zu dem das Spiel die Betäubung am Ziel prüft; die Blattzeiten ergeben
+    Gleichstand, keine Quelle nennt ihn, WrathCombo kombiniert beide (Werkzeugquelle, e34e8b8). RSR misst es deshalb
+    selbst: Ein Messer nach dem Strahl, das weder kritisch noch direkt trifft, liegt nach dem gemessenen Schaden je Potenz
+    näher an 450 oder an 220. Nach zwei Fehlschlägen ohne Erfolg geht die Folge in dieser Sitzung nicht mehr.
+  - *Wann:* im Rang der Füllzauber mit ihrem Wert je Zeit, also gegen ein Ziel; ab zwei Gegnern bringt ein
+    Flächenzauber mehr. Nur wenn der Spieler schon in 3 Yalm steht und das Ziel die Folge überlebt. Nach dem Strahl geht
+    das Messer vor jedem anderen Angriffszauber, weil die Betäubung nur 1 s hält.
+  - *Optionen:* (0) nie, bis ein Mitschnitt entscheidet: verschenkt 38 Potenz je Sekunde in jedem Nahkampf, falls sie
+    trägt; (A) gebaut: messen und danach entscheiden; (B) immer. *Preis von (A):* zweimal 22 Potenz je Sitzung, falls sie
+    nicht trägt, und kein Webplatz während des Strahls – eine Fähigkeit geht bis zu 3 s später.
+- *Optionen der Abklingzeit der Barriere:* (0) Nullvariante: Zermalmender Geist und Rubin-Dynamo nehmen die 30 s ohne
   Bedingung – vor einem angekündigten Tankbuster bliebe dem Tank keine Barriere. (A) Gebaut: nur ohne angekündigten
   Tankbuster auf den Spieler innerhalb der Abklingzeit. (B) Unter Tank-Mimikry mit der Barriere im Set nie: Im Trash
   läge die Abklingzeit ungenutzt. *Abwägung im Kampf:* (A) stärkt: Die Barriere steht für jeden angekündigten Tankbuster
@@ -2285,19 +2308,27 @@ ohne Regel fehlt in jedem längeren Kampf sein Schaden über Zeit.
   Umzug unbekannt, bleibt die Wirkung, wo sie ist.
 - *Reihenfolge:* nach dem Gesang der Gemarterten und Zauberatem, die mehr Potenz je Tick bringen und ablaufen; vor dem
   Füllzauber.
-- *Nicht behandelt, offen:*
-  - Mehrere Blaumagier: Die Regel kennt nur die eigene Wirkung. Blue Academy führt Zauberatem und Ewige Flammen als
-    „One per group“ (17.12.2026, wörtlich); was das Spiel mit einer zweiten Wirkung eines anderen Blaumagiers tut
-    (ersetzen oder verwerfen), ist unbelegt. In beiden Fällen ist der GCD des zweiten verloren.
-  - Verstärker auf dem Schaden über Zeit: Blue Academy, wörtlich: Zauberatem „deals 120 potency every three seconds
-    (2,400 potency per minute), rising to 3,600 when applied under Bristle. A Moon Flute window on top of that adds
-    another 1,800 potency to the tick“, und der Träger soll die Flöte jede Minute ziehen. Dass ein Schaden über Zeit die
-    Verstärker beim Legen über seine Dauer hält, ist dort für Zauberatem belegt, für Ewige Flammen nur nahegelegt (ein
-    eigener Öffner im Fenster). Die Regel legt Ewige Flammen am zweiten GCD, vor jedem Fenster und ohne Borstigkeit,
-    deren eigene Schwelle (420) er nach elf Ticks überschreitet; der Fensterwert der Mondflöte zählt keinen Schaden
-    über Zeit. Im Kampf [Schätzung, falls Ewige Flammen die Verstärker hält]: über zehn Minuten 8.000 Potenz statt
-    12.000 in Waxing, 18.000 mit Borstigkeit davor, für höchstens einen GCD.
-  - Beides ist neue Mechanik: TODO, „Blaumagier: geteilte Abklingzeiten, Rückstoß und Schaden über Zeit im Fenster“.
+- *Eine Wirkung je Zauber, auch bei mehreren Blaumagiern:* Trägt ein lebender Gegner Ewige Flammen oder Zauberatem eines
+  anderen Blaumagiers, wirkt RSR den Zauber nicht. Blue Academy, wörtlich (24.12.2026): „Only one player maintains it -
+  others will overwrite it.“ Ohne die Regel legten zwei Blaumagier ihn abwechselnd übereinander, jeder für einen GCD.
+  Stirbt der Träger oder läuft die fremde Wirkung ab, geht der eigene. Ebenso bleibt der eigene Zauberatem auf seinem
+  Träger, bis er abläuft oder der Träger fällt: Der Wirktext lässt nur eine Wirkung zu, und jedes Ziel ohne sie hätte
+  sonst im Rudel jeden GCD einen neuen verlangt. *Preis:* Wirkt der Kegel von Zauberatem doch auf mehrere Gegner
+  zugleich, bleibt ein später hinzugekommener ohne ihn.
+- *Verstärker beim Legen:* Ein Schaden über Zeit hält die Verstärker, unter denen er gelegt wurde, über seine ganze Dauer
+  (Blue Academy, wörtlich, 24.12.2026: „Snapshots all active buffs at application time“ für Ewige Flammen; Zauberatem
+  „deals 120 potency every three seconds (2,400 potency per minute), rising to 3,600 when applied under Bristle“).
+  - *Borstigkeit* geht vor Zauberatem und Ewige Flammen, wenn ihr halber Zuschlag auf die Ticks bis zum Ablauf oder Tod
+    mehr bringt als der Füllzauber in ihrem GCD: +1200 gegen 210 bei Zauberatem über 60 s, bei Ewige Flammen ab elf
+    Ticks (33 s).
+  - *Mondflöte:* Beide warten auf ein geplantes Fenster wie eine Fähigkeit (unter „Mondflöte“) und zählen in seinem Wert.
+    Zauberatem, der sonst in Waning abliefe, wird in den letzten GCDs von Waxing erneuert.
+  - *Ewige Flammen neu legen:* Brennt sie schwächer verstärkt, als sie jetzt gelegt werden könnte, legt RSR sie in Waxing
+    neu, wenn der Zuwachs über die Ticks bis zum Tod die GCDs dafür übersteigt. Ohne Verstärker gelegt bringt sie in Waxing
+    unter Borstigkeit 50 Potenz mehr je Tick; die zwei GCDs, deren Füllzauber Waxing ebenfalls hebt (630 Potenz), sind
+    nach 13 Ticks (39 s) wieder drin. Über zehn Minuten sind es 18.000 statt 8.000 Potenz. Ohne geschätzten Tod des Ziels
+    bleibt sie liegen. Wie stark sie gelegt wurde, merkt sich RSR; nach einem Neustart des Plugins
+    ist es unbekannt, und sie bleibt liegen.
 - *Im Kampf anders:* Gegen einen Boss trägt Ewige Flammen vom zweiten GCD an bis zum Ende; über zehn Minuten sind das
   200 Ticks, 8.000 Potenz für einen GCD. Ein Gegner, der stirbt, bevor sich der GCD bezahlt macht, bekommt ihn nicht.
 - *Setverbesserung* (A945): Ist Ewige Flammen gelernt und fehlt im Set, nimmt sie ihn nach den Kettenpartnern und vor
@@ -2307,19 +2338,17 @@ ohne Regel fehlt in jedem längeren Kampf sein Schaden über Zeit.
   Schaden über Zeit ist er kein schlichter Füller (`IsPlainFiller` liest „over time“ als Bedingung) und macht später
   keinem anderen Zauber Platz.
 - *Gegenthese:* „Ewige Flammen lohnt nur im Boss" – trifft die Regel, weil sie an der Lebenszeit rechnet, nicht an der
-  Gegnerart. „Zauberatem trägt dieselbe Einschränkung und verschiebt sich ebenso" – Zauberatem dauert 60 s und erneuert
-  sich über `TargetStatusProvide` am Ziel; ein Umzug kostet dort einen GCD, gewinnt aber eine volle Dauer am neuen
-  Ziel; nicht geändert, ohne Messung kein Befund.
+  Gegnerart.
 - *Optionen:* (0) Nullvariante: keine Regel – in jedem längeren Kampf fehlt der Schaden über Zeit. (A) Gebaut: auf das
   Ziel, wenn die Ticks bis zum Tod den Füller in der belegten Zeit schlagen, Umzug nur bei mehr Ticks. (B) Immer am
-  zweiten GCD, gleich wie lange das Ziel lebt: Ein Gegner, der vor sechs Ticks stirbt, kostet einen GCD. (C) Unter
-  Borstigkeit oder im Fenster der Mondflöte legen: offen (*Verstärker auf dem Schaden über Zeit*). *Abwägung im Kampf:*
-  (A) stärkt: gegen einen Boss 8.000 Potenz über zehn Minuten für einen GCD. Schwäche: Mehrere Blaumagier kennt sie
-  nicht. Chance: Die geschätzte Lebenszeit trennt kurze Ziele. Bedrohung: Eine unbekannte Lebenszeit zählt als lang. (0)
-  verliert den Schaden, (B) GCDs an kurzen Zielen. Es überwiegt (A); (C) bleibt offen im TODO. *Falsifikation:* (1)
-  *Kein Defekt:* widerlegt – die Ziel-Rotation nennt Ewige Flammen, ohne Regel fiel sie nie. (2) *Option falsch:* (C),
-  offen. (3) *Ausgeliefert, und nichts ändert sich?* Ohne Ewige Flammen gelernt und gegen Ziele, die vor sechs Ticks
-  sterben.
+  zweiten GCD, gleich wie lange das Ziel lebt: Ein Gegner, der vor sechs Ticks stirbt, kostet einen GCD. (C) Gebaut: unter
+  Borstigkeit und im Fenster der Mondflöte, wo es sich rechnet (*Verstärker beim Legen*). *Abwägung im Kampf:* (A) mit (C)
+  stärkt: gegen einen Boss 8.000 bis 18.000 Potenz über zehn Minuten für zwei bis vier GCDs. Chance: Die geschätzte
+  Lebenszeit trennt kurze Ziele. Bedrohung: Eine unbekannte Lebenszeit zählt als lang. (0) verliert den Schaden, (B) GCDs
+  an kurzen Zielen. *Falsifikation:* (1) *Kein Defekt:* widerlegt – die Ziel-Rotation nennt Ewige Flammen, ohne Regel fiel
+  sie nie. (2) *Option falsch:* Hielte das Spiel die Verstärker nicht über die Dauer, kostete jedes Legen einen GCD der
+  Borstigkeit und einmal das Neulegen; Blue Academy belegt es für beide Zauber. (3) *Ausgeliefert, und nichts ändert
+  sich?* Ohne Ewige Flammen gelernt und gegen Ziele, die vor sechs Ticks sterben.
 
 **Wert statt Reihenfolge** (die Behebung von D1, D3 bis D5 und D8 bis D10 als Klasse,
 „Ursachen am alten Code: Befund vor Stufe 1“; Stufe 1, gebaut mit A507):
@@ -2369,17 +2398,18 @@ ohne Regel fehlt in jedem längeren Kampf sein Schaden über Zeit.
     Füllzauber, auch gegen Flammensturm mit 220 in 2 s.
   - Steht sein verstärkender Zustand schon auf dem Ziel (Bind, Slow, Stun, Petrifikation, Deep Freeze), gilt die
     verstärkte Potenz, und er geht vor ihr.
-  - Ohne Schallwelle im Set gilt die Reihenfolge der Füllregel im Code (`OverSonicBoom` lässt dann jeden Zauber durch).
+  - Ohne Schallwelle im Set lässt `OverSonicBoom` jeden Zauber durch; dann entscheidet allein der Wert je Zeit.
   - Im Masked Carnivale zählt jede Potenz mit dem Faktor des Ziels für den Zauber (Konzept 22,
     „Schwäche und Immunität der Stufe“).
-  - Schlagen mehrere Zauber die Schallwelle, legt dieser Abschnitt nicht fest, welcher geht – der mit dem höchsten
-    Wert oder der erste in der Liste. Am Beispiel: Bei drei Gegnern bringt Heiligenstrahl 300, ein Flächenzauber mit
-    220 und Abschlag 440; nach Wert fällt Heiligenstrahl gegen Nicht-Untote nie, und RSR lernt dann keine Art als untot
-    (gelernt wird nur, wo er fiel). Offen: TODO, „Blaumagier: geteilte Abklingzeiten, Rückstoß und Schaden über Zeit im
-    Fenster“.
+  - Schlagen mehrere Zauber die Schallwelle, geht der mit dem höchsten Wert je Zeit, bei Gleichstand der frühere der Liste.
+    Bei drei Gegnern steht ein Flächenzauber mit 220 und halbem Abschlag (440) vor Heiligenstrahl (300). Ohne den Rang
+    ging der erste der Liste.
+  - Tötet die Kette aus Stimme des Widders und Ultravibration, geht der Widder vor diesem Rang: zwei GCDs räumen das Rudel
+    ab, statt dass jeder Flächenzauber, der die Schallwelle schlägt, ihn verdrängt.
   - Heiligenstrahl geht damit ab drei Gegnern (100 je Gegner gegen 210), soweit kein stärkerer Flächenzauber im Set
     ist; auf einem Ziel erst, wenn RSR dessen Art als untot gelernt hat (Stufe 2). Perpetueller
-    Strahl (220 in 3 s) geht nie als Füllzauber.
+    Strahl (220 in 3 s) geht nie allein als Füllzauber, nur mit Blankem Messer danach (unter „Angriffs- und
+    Kontrollzauber“).
 - *Verstärker (D4, D8):*
   - Pfeife nur vor einem physischen Zauber, der damit über einen Füllzauber kommt: vor dem Dreizack (dreimal 150, +80 %:
     +360 gegen 210). Nicht vor dem Gesang der Gemarterten, einem magischen Zauber.
@@ -2395,36 +2425,43 @@ ohne Regel fehlt in jedem längeren Kampf sein Schaden über Zeit.
 **Mondflöte** (D2, D7; Stufe 1, gebaut mit A507; seine Regel, mit der Wahrscheinlichkeit gewichtet):
 - *Wert:* Das Fenster geht, wenn der Zuschlag auf das, was in Waxing fällt, den Verlust durch Waning übersteigt.
   - Zuschlag und beide Dauern stehen im Wirktext der Mondflöte (+50 %, 15 s, 15 s).
-  - In Waxing fällt jeder Schadenszauber im Set mit eigener Abklingzeit länger als der GCD, der innerhalb von Waxing
-    bereit ist: seine erste Potenz aus dem Wirktext, je verfügbarer Ladung. Teilen sich zwei die Abklingzeit (Gewissenstritt
-    und Quasar, Federregen und Eruption, Monddämmerung und Beide Enden, Schockschlag und Bergsprenger; Wirktexte), zählt nur
-    der stärkere. Dazu der Füllzauber für die übrigen GCDs.
-  - Verlust: der GCD der Mondflöte und die GCDs in Waning, je mit der Potenz des Füllzaubers.
+  - In Waxing fällt jeder Schadenszauber im Set mit eigener Abklingzeit länger als der GCD, der spätestens einen GCD vor
+    dem Ende von Waxing bereit ist, dazu Zauberatem, Gesang der Gemarterten und Ewige Flammen, wo sie dort gelegt würden.
+    Gezählt wird die ganze Potenz aus dem Wirktext: jeder Treffer (Dreizack 3 × 150, dazu Pfeife und Kribbeln im Set;
+    Matra-Magie 8 × 100 unter DPS-Mimikry), die volle Surpanakha-Kette (nur mit allen Ladungen), der Schaden über Zeit
+    bis zum Ablauf oder Tod, Pitsche, patsche mit 1000 bei Regen, Schauer oder Gewitter. Phantomhast zählt nur
+    mit seiner ersten Potenz (200): Wie oft der Kanal in 5 s trifft, nennt der Wirktext nicht. Teilen sich zwei die
+    Abklingzeit (Gewissenstritt und Quasar, Federregen und Eruption, Monddämmerung und Beide Enden, Schockschlag und
+    Bergsprenger; Wirktexte), zählt nur der stärkere.
+  - Zauber mit Wirkzeit zählen nach Potenz je GCD, bis die GCDs von Waxing voll sind; für die übrigen der Füllzauber.
+  - Verlust: der GCD der Mondflöte und die GCDs in Waning, je mit der Potenz des Füllzaubers; dazu, was in Waning
+    stillsteht (bereit, aber gesperrt) und was bis zum Fenster gehalten wird, je mit seiner Potenz durch seine Abklingzeit
+    mal die Zeit.
+  - *Das beste statt des ersten Fensters:* RSR rechnet diesen Wert für einen Beginn jetzt und für jeden GCD innerhalb der
+    Länge von Waxing. Ein späterer Beginn zählt um den Anteil weniger, den er vom Zyklus kostet (die längste Abklingzeit
+    im Set). Die Flöte geht, wenn jetzt am meisten bringt und das Fenster im Plus liegt; sonst ist sie geplant.
+  - *Einzeln warten:* Ist das Fenster geplant, wartet eine bereite Fähigkeit nur, solange die Wartezeit kürzer ist als der
+    Zuschlag mal ihre Abklingzeit (bei 60 s also 30 s, bei 30 s 15 s) und sie das vor dem Tod des Ziels keinen Einsatz
+    kostet (`HoldCostsUse`). Sonst geht sie sofort.
+  - *Modell* (`moon_flute_model.py`, 60 bis 600 s Kampf, ein Ziel, ohne kritische Treffer und Bewegung): gegen das erste
+    lohnende Fenster im Mittel 5,9 % mehr Schaden mit ganzem Set, 2,1 % ohne 120-s-Zauber, 1,3 % mit drei Zaubern, in
+    keiner gerechneten Kampflänge weniger. Für den Träger von Zauberatem 7,6 bis 13,4 % im Mittel, im schlechtesten Kampf
+    0,6 % weniger: Dort fällt die letzte Erneuerung kurz vor das Kampfende. Mit Zauberatem kommt die Flöte so jede Minute, wie Blue
+    Academy es verlangt.
   - Kampfende: Ist der Gegner, den RSR angreift (`HostileTarget`, wie `HoldCostsUse`), der letzte in Reichweite und
     seine korrigierte Restzeit bekannt, zählt nur die Zeit bis dahin. Eine Mondflöte kurz vor dem Ende kostet dann nur
     ihren eigenen GCD.
   - Sagt BossMod in Waxing eine Downtime voraus, geht kein Fenster.
-  - Mehrfachtreffer (Dreizack, Matra-Magie, die Steigerung der Surpanakha) zählen nur mit der ersten Potenz. Mit dem
-    Burst liegt das Fenster weit über der Schwelle: Blue Academy, wörtlich:
-    „a full opener does roughly ~15,000 potency … you gained about 5,000 potency just from using Moon Flute“
-    (17.12.2026), gegen 1470 Verlust.
-  - Vier Lücken der Wertrechnung (offen, TODO
-    „Blaumagier: geteilte Abklingzeiten, Rückstoß und Schaden über Zeit im Fenster“): Eine Fähigkeit, die in der letzten
-    Sekunde von Waxing bereit wird, zählt wie eine, die zu Beginn bereit ist, obwohl für sie kein Platz mehr bleiben
-    kann; Fähigkeiten, die in Waning bereit werden, stehen dort bis zu 15 s still, und dieser Preis (den
-    „Der Burst wartet“ für das Halten selbst kennt) fehlt im Verlust; „je verfügbarer Ladung“ zählt Ladungen der
-    Surpanakha, die RSR erst bei vollen Ladungen ausgibt; Pitsche, patsche zählt mit 500, auch unter Regen, Schauer oder
-    Gewitter, wo es 1000 bringt. Die gierige Regel nimmt so das erste lohnende Fenster, nicht das beste; vor der zweiten
-    Minute kann die Flöte deshalb einige GCDs zu früh gehen [Schätzung: wie früh, hängt an der Reihenfolge im ersten
-    Fenster], und Teile des 2-Minuten-Bursts fallen in Waning.
-- *Der Burst wartet:* Kommt die Mondflöte (Wert und Sicherheit erfüllt, weder Waxing noch Waning), warten die
-  Schadensfähigkeiten mit Abklingzeit und der Beginn der Surpanakha-Kette.
+- *Der Burst wartet:* Ist die Mondflöte geplant (Wert und Sicherheit erfüllt, weder Waxing noch Waning), wartet jeder
+  Schadenszauber mit eigener Abklingzeit, der Beginn der Surpanakha-Kette und der Schaden über Zeit nach der Regel unter
+  „Mondflöte“ (*Einzeln warten*).
   - Vorher gehen Pfeife und Kribbeln, wenn der Dreizack in Waxing bereit ist; sie fallen so nicht in die Waxing-GCDs.
-  - Das Warten reicht bis zur Mondflöte, gewöhnlich die GCDs für Pfeife, Kribbeln und Flöte. Es endet, sobald es mehr
-    kostet, als das Fenster bringt: Jede gehaltene Fähigkeit kommt um die gehaltene Zeit später zurück, über einen langen
-    Kampf ein Anteil eines Einsatzes je Sekunde ihrer Abklingzeit. Übersteigt die gehaltene Zeit mal diese Kosten den
-    Gewinn des Fensters, gehen sie ohne Flöte; das trifft, wenn der Spieler sich bewegt und die Flöte (2 s Wirkzeit) nicht
-    wirken kann. Kostet das Warten nach der Restzeit des Ziels einen Einsatz, wartet nichts (`HoldCostsUse`).
+    Ohne Dreizack geht dort Borstigkeit vor, wenn in Waxing Zauberatem, Ewige Flammen oder Matra-Magie unter
+    DPS-Mimikry folgt: Die Flöte verbraucht sie nicht (Blue Academy setzt in beiden ungeraden Öffnern Borstigkeit, Flöte,
+    dann den verstärkten Zauber; Spielerquelle).
+  - Ist die Flöte fällig und kann nicht wirken – der Spieler bewegt sich durch ihre 2 s Wirkzeit –, endet das Warten,
+    sobald es mehr kostet, als das Fenster bringt: Jede gehaltene Fähigkeit kommt um die gehaltene Zeit später zurück,
+    über einen langen Kampf ein Anteil eines Einsatzes je Sekunde ihrer Abklingzeit. Dann gehen alle ohne Flöte.
 - *Sicherheit* (Option „Moon Flute only when it is safe", ab Werk an; seine Regel als Voreinstellung). Die Mondflöte
   geht nur, wenn alles davon zutrifft:
   - nicht unter Tank- oder Heiler-Mimikry: 15 s Waning ohne Abwehr und ohne Heilung;
@@ -2464,8 +2501,8 @@ ohne Regel fehlt in jedem längeren Kampf sein Schaden über Zeit.
     (vier Würfe, danach Mette); ein Tausch nach ihr nähme gerade die Ketten heraus.
   - *Hinzu kommen*, in dieser Reihenfolge, auf freie oder ersetzbare Plätze: Schallwelle als Füllzauber, wenn sie fehlt;
     die Partner der Ketten, deren einer Teil schon im Set steht (Dreizack mit Pfeife und Kribbeln, Schwinge mit Mette,
-    Stimme des Widders mit Ultravibration, ein Rösselsprung mit dem anderen, Replikator mit Senfbombe, Matra-Magie mit
-    Borstigkeit, Mjam Mjam Matschkuchen und Großes Reinemachen je mit dem anderen, A942); Ewige Flammen, wenn gelernt
+    Stimme des Widders mit Ultravibration, ein Rösselsprung mit dem anderen, Replikator mit Senfbombe, Matra-Magie und
+    Zauberatem je mit Borstigkeit, Mjam Mjam Matschkuchen und Großes Reinemachen je mit dem anderen, A942); Ewige Flammen, wenn gelernt
     (A945); dann gelernte Schadenszauber mit Abklingzeit aus Abklinggruppen ohne Vertreter im Set, nach Potenz je
     Sekunde.
   - Ein Platz wird nur überschrieben, wenn sein Zauber nicht abklingt; UltimateCombo tauscht ebenso nur bereite Zauber.
@@ -2522,12 +2559,11 @@ ohne Regel fehlt in jedem längeren Kampf sein Schaden über Zeit.
     Die Zielprüfung liest „Enemy level must be a multiple of 5" aus dem Wirktext, für Todesstufe 5 ebenso.
   - *Heiligenstrahl gegen Untote:* RSR lernt Untote je Art am Treffer: Liegt der Schaden näher an der erhöhten Potenz
     (500) als an der einfachen (100), gemessen am Schaden je Potenz, ist die Art untot; dann geht der Strahl auch auf
-    einem Ziel vor Schallwelle. Gelernt wird nur, wo er schon fiel (ab drei Gegnern). Schwäche, offen: Die Schwelle
-    liegt beim Dreifachen des mittleren Schadens je Potenz, und ein einzelner Treffer genügt. Ein kritischer
-    Direkttreffer in Waxing erreicht sie ohne Untote [Schätzung der Faktoren: kritisch rund 1,5, Direkttreffer 1,25,
-    Waxing 1,5, zusammen 2,8; mit Borstigkeit 4,2]; die Art gilt dann bis zum Ende der Sitzung als untot, und
-    Heiligenstrahl geht auf einem Ziel mit 100 statt der Schallwelle mit 210. TODO, „Blaumagier: geteilte
-    Abklingzeiten, Rückstoß und Schaden über Zeit im Fenster“.
+    einem Ziel vor Schallwelle. Es zählt nur ein Treffer, der weder kritisch noch direkt ist: Die Schwelle liegt beim
+    Dreifachen des mittleren Schadens je Potenz, und ein kritischer Direkttreffer in Waxing unter Borstigkeit
+    erreichte sie ohne Untote [Schätzung der Faktoren: 1,5 × 1,25 × 1,5 × 1,5 = 4,2], ein gewöhnlicher Treffer unter
+    beiden Verstärkern höchstens das 2,3-Fache. Gelernt wird nur, wo er schon fiel. Eine Probe je Art, um Untote zu
+    finden, geht nicht: Sie kostet auf einem Ziel 110 Potenz, und wie oft eine Art untot ist, sagt kein Blatt.
   - *Bewusst nicht:* Pitsche, patsche wartet nicht auf Regen (das Wetter wechselt nach Spielstunden, Warten kostete den
     Einsatz); Aqua-Atem → Hochstrom bleibt Flächenwert (180 bzw. 220 in 2 s schlägt Schallwelle nur auf mehreren
     Zielen).
@@ -2548,21 +2584,14 @@ ohne Regel fehlt in jedem längeren Kampf sein Schaden über Zeit.
   - Ein Set im Kampf umzuschreiben, verbietet das Spiel.
 - *Ausgeliefert, und nichts ändert sich?*
   - Steht ein Zauber nicht im Set, bleibt jede Regel stumm. Darum misst Stufe 0 das Set, und Stufe 3 setzt es.
-  - Ohne DPS-Mimikry bringt Matra-Magie die Hälfte; das trägt die Wertregel. Was sie unter Tank- und Heiler-Mimikry
-    an Drachenkraft und Engelspeise kostet, trägt sie nicht (unter „Ziel-Rotation nach Rolle“, Tank).
+  - Ohne DPS-Mimikry bringt Matra-Magie die Hälfte; unter Tank- und Heiler-Mimikry bleibt ihre Abklingzeit für
+    Drachenkraft und Engelspeise.
 - *Stufe 1, gebaut:*
   - *Kein Defekt?* D7 bis D10 sind wie D1 bis D3 am Code und am Wirktext belegt.
-  - *Option falsch?* Die Mondflöte geht nach Wert gierig: Sie geht, sobald ein Fenster jetzt mehr bringt als kostet,
-    auch zur Minute. Dort liegen je Abklinggruppe eine 30- und 60-s-Fähigkeit (Gewissenstritt 300, Schockschlag 400,
-    Eruption 300, zwei Ladungen Surpanakha 400, Zermalmender Geist 400 als GCD) mit fünf Füllzaubern bei 2850 Potenz,
-    also +1425 gegen 1470: knapp darunter, die Flöte geht dort gewöhnlich nicht. Die zwei Ladungen der Surpanakha zählen
-    darin, obwohl RSR sie erst bei vollen Ladungen ausgibt; ohne sie sind es 1225. Geht sie doch, weil mehr bereit ist,
-    bringt das Fenster mehr als es kostet. Dass sich das 2-Minuten-Fenster nicht verschiebt, ist damit nicht gezeigt:
-    Vor der zweiten Minute werden die 120-s-Fähigkeiten über mehrere Sekunden bereit, und die gierige Regel kann die
-    Flöte ziehen, bevor sie alle in Waxing passen (unter „Mondflöte“, die Lücken der Wertrechnung). Für den Träger von
-    Zauberatem fehlt in der Rechnung zur Minute der Zuschlag auf die Ticks (Blue Academy: 1800 je Fenster), mit dem die
-    Flöte dort lohnt. Eine Ankerregel (nur mit Monddämmerung) trüge auf niedriger Stufe ohne Monddämmerung gar kein
-    Fenster.
+  - *Option falsch?* Die Mondflöte geht nach dem Wert des Fensters, nicht zu festen Zeiten. Eine Ankerregel (nur mit
+    Monddämmerung) trüge auf niedriger Stufe ohne Monddämmerung gar kein Fenster und für den Träger von Zauberatem nur
+    jedes zweite. Die gierige Fassung derselben Rechnung – das erste Fenster im Plus – zieht die Flöte, bevor alle
+    120-s-Fähigkeiten in Waxing passen; das Modell unter „Mondflöte“ zeigt ihren Preis.
   - *Ausgeliefert, und nichts ändert sich?*
     - Liest RSR den Wirktext der Mondflöte nicht, geht sie nicht. Das ist die sichere
       Richtung, und `DefenseTrace.log` nennt jeden Wirktext ohne Potenz einmal.

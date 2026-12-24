@@ -1,4 +1,5 @@
 using System.Collections.Concurrent;
+using ECommons.Hooks.ActionEffectTypes;
 
 namespace RotationSolver.Engine.Helpers;
 
@@ -315,6 +316,62 @@ internal static class OwnHitWatch
 		{
 			DefenseTrace.Line($"undead kind: {target.Name.TextValue} (kind {target.BaseId}) took {amount} from action {actionId}"
 				+ $" - about {undeadPotency:F0} potency, not {basePotency:F0}");
+		}
+	}
+
+	private static uint _lastBlueSpell;
+	private static bool _stunChainPaid;
+	private static int _stunChainMissed;
+
+	/// <summary>
+	/// Whether Perpetual Ray's 1 s stun has been seen to end before Sharpened Knife's hit: twice at the plain potency and
+	/// never at the raised one. Kept for the session (concept 01, "Perpetueller Strahl", A1511).
+	/// </summary>
+	public static bool StunChainFails => !_stunChainPaid && _stunChainMissed > 1;
+
+	/// <summary>
+	/// Reads from Sharpened Knife's hit right after Perpetual Ray which of its two potencies it dealt. Only a hit that is
+	/// neither critical nor direct, outside Waxing Nocturne - half as much again puts the plain potency beside the
+	/// raised one - and with a damage per potency measured.
+	/// </summary>
+	internal static void StunChain(uint actionId, ActionEffectSet set)
+	{
+		if (set.Action?.CooldownGroup != ActionHelper.GCDCooldownGroup)
+		{
+			return;
+		}
+
+		var before = _lastBlueSpell;
+		_lastBlueSpell = actionId;
+		var perPotency = DamagePerPotency;
+		if (actionId != (uint)ActionID.SharpenedKnifePvE || before != (uint)ActionID.PerpetualRayPvE || _stunChainPaid
+			|| float.IsNaN(perPotency) || StatusHelper.PlayerHasStatus(true, StatusID.WaxingNocturne)
+			|| !ActionTooltip.TryPotencyOn(actionId, 1, out var plain) || !ActionTooltip.TryStunnedPotency(actionId, out var raised))
+		{
+			return;
+		}
+
+		foreach (var effect in set.TargetEffects)
+		{
+			var amount = 0u;
+			effect.ForEach(entry =>
+			{
+				if (ActionEffectReading.IsPlainHit(entry))
+				{
+					amount += ActionEffectReading.DamageOnTarget(entry);
+				}
+			});
+			if (amount == 0)
+			{
+				continue;
+			}
+
+			var dealt = amount / perPotency;
+			_stunChainPaid = Math.Abs(dealt - raised) < Math.Abs(dealt - plain);
+			_stunChainMissed += _stunChainPaid ? 0 : 1;
+			DefenseTrace.Line($"stun chain: Sharpened Knife after Perpetual Ray dealt about {dealt:F0} potency - "
+				+ (_stunChainPaid ? $"the stun held ({raised:F0})" : $"the stun was over ({plain:F0}), time {_stunChainMissed}"));
+			return;
 		}
 	}
 

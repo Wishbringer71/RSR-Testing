@@ -6,7 +6,7 @@ Erzeugt am 2026-12-24 von `.github/scripts/audit/generate_action_matrix.py`. Met
 |---|---|---|---|---|---|---|---|---|---|---|
 | [AST](AST.md) | 55 | 50 | 0 | 0 | 0 | 5 | 5 | 1 | 0 | 0 |
 | [BLM](BLM.md) | 40 | 40 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
-| [BLU](BLU.md) (begrenzter Job) | 137 | 125 | 0 | 0 | 1 | 11 | 3 | 17 | 0 | 1 |
+| [BLU](BLU.md) (begrenzter Job) | 137 | 103 | 0 | 0 | 23 | 11 | 3 | 17 | 0 | 1 |
 | [BRD](BRD.md) | 41 | 39 | 0 | 0 | 0 | 2 | 4 | 0 | 0 | 0 |
 | [BST](BST.md) (begrenzter Job) | 48 | 33 | 8 | 0 | 1 | 6 | 2 | 1 | 0 | 0 |
 | [DNC](DNC.md) | 48 | 40 | 6 | 0 | 0 | 2 | 12 | 1 | 0 | 0 |

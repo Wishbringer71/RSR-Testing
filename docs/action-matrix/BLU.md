@@ -8,13 +8,13 @@ Erzeugt von `.github/scripts/audit/generate_action_matrix.py` am 2026-12-24; nic
 
 ## Nutzung
 
-direkt: 125 · nur gelesen: 1 · ungenutzt: 11
+direkt: 103 · nur gelesen: 23 · ungenutzt: 11
 
 | Stufe | Aktion | Id | Art | Nutzung |
 |---|---|---|---|---|
 | Job | 1000 Needles (`_1000NeedlesPvE`) | 11397 | Spell | direkt |
-| Job | 4-tonze Weight (`_4TonzeWeightPvE`) | 11384 | Spell | direkt |
-| Job | Abyssal Transfixion (`AbyssalTransfixionPvE`) | 18300 | Spell | direkt |
+| Job | 4-tonze Weight (`_4TonzeWeightPvE`) | 11384 | Spell | nur gelesen |
+| Job | Abyssal Transfixion (`AbyssalTransfixionPvE`) | 18300 | Spell | nur gelesen |
 | Job | Acorn Bomb (`AcornBombPvE`) | 11392 | Spell | ungenutzt |
 | Job | Addle (`AddlePvE`) | 7560 | Ability | direkt |
 | Job | Aetherial Spark (`AetherialSparkPvE`) | 23281 | Spell | direkt |
@@ -22,17 +22,17 @@ direkt: 125 · nur gelesen: 1 · ungenutzt: 11
 | Job | Aetheric Mimicry (`AethericMimicryPvE_19238`) | 19238 | Spell | ungenutzt |
 | Job | Aetheric Mimicry (`AethericMimicryPvE_19239`) | 19239 | Spell | ungenutzt |
 | Job | Aetheric Mimicry (`AethericMimicryPvE_19240`) | 19240 | Spell | ungenutzt |
-| Job | Alpine Draft (`AlpineDraftPvE`) | 18295 | Spell | direkt |
+| Job | Alpine Draft (`AlpineDraftPvE`) | 18295 | Spell | nur gelesen |
 | Job | Angel Whisper (`AngelWhisperPvE`) | 18317 | Spell | direkt |
 | Job | Angel's Snack (`AngelsSnackPvE`) | 23272 | Spell | direkt |
 | Job | Apokalypsis (`ApokalypsisPvE`) | 34581 | Ability | ungenutzt |
-| Job | Aqua Breath (`AquaBreathPvE`) | 11390 | Spell | direkt |
+| Job | Aqua Breath (`AquaBreathPvE`) | 11390 | Spell | nur gelesen |
 | Job | Avail (`AvailPvE`) | 18306 | Spell | ungenutzt |
 | Job | Bad Breath (`BadBreathPvE`) | 11388 | Spell | direkt |
 | Job | Basic Instinct (`BasicInstinctPvE`) | 23276 | Spell | direkt |
 | Job | Being Mortal (`BeingMortalPvE`) | 34582 | Ability | direkt |
 | Job | Black Knight's Tour (`BlackKnightsTourPvE`) | 18311 | Spell | direkt |
-| Job | Blaze (`BlazePvE`) | 23278 | Spell | direkt |
+| Job | Blaze (`BlazePvE`) | 23278 | Spell | nur gelesen |
 | Job | Blood Drain (`BloodDrainPvE`) | 11395 | Spell | direkt |
 | Job | Bomb Toss (`BombTossPvE`) | 11396 | Spell | direkt |
 | Job | Both Ends (`BothEndsPvE`) | 23287 | Ability | direkt |
@@ -56,29 +56,29 @@ direkt: 125 · nur gelesen: 1 · ungenutzt: 11
 | Job | Dragon Force (`DragonForcePvE`) | 23280 | Spell | direkt |
 | Job | Drill Cannons (`DrillCannonsPvE`) | 11398 | Spell | direkt |
 | Job | Eerie Soundwave (`EerieSoundwavePvE`) | 18302 | Spell | direkt |
-| Job | Electrogenesis (`ElectrogenesisPvE`) | 18298 | Spell | direkt |
+| Job | Electrogenesis (`ElectrogenesisPvE`) | 18298 | Spell | nur gelesen |
 | Job | Eruption (`EruptionPvE`) | 11427 | Ability | direkt |
 | Job | Exuviation (`ExuviationPvE`) | 18318 | Spell | direkt |
 | Job | Faze (`FazePvE`) | 11403 | Spell | direkt |
 | Job | Feather Rain (`FeatherRainPvE`) | 11426 | Ability | direkt |
-| Job | Feculent Flood (`FeculentFloodPvE`) | 23271 | Spell | direkt |
+| Job | Feculent Flood (`FeculentFloodPvE`) | 23271 | Spell | nur gelesen |
 | Job | Final Sting (`FinalStingPvE`) | 11407 | Spell | ungenutzt |
-| Job | Fire Angon (`FireAngonPvE`) | 11425 | Spell | direkt |
-| Job | Flame Thrower (`FlameThrowerPvE`) | 11402 | Spell | direkt |
-| Job | Flying Frenzy (`FlyingFrenzyPvE`) | 11389 | Spell | direkt |
+| Job | Fire Angon (`FireAngonPvE`) | 11425 | Spell | nur gelesen |
+| Job | Flame Thrower (`FlameThrowerPvE`) | 11402 | Spell | nur gelesen |
+| Job | Flying Frenzy (`FlyingFrenzyPvE`) | 11389 | Spell | nur gelesen |
 | Job | Flying Sardine (`FlyingSardinePvE`) | 11423 | Spell | direkt |
 | Job | Force Field (`ForceFieldPvE`) | 34575 | Spell | direkt |
 | Job | Frog Legs (`FrogLegsPvE`) | 18307 | Spell | direkt |
 | Job | Glass Dance (`GlassDancePvE`) | 11430 | Ability | direkt |
-| Job | Glower (`GlowerPvE`) | 11404 | Spell | direkt |
+| Job | Glower (`GlowerPvE`) | 11404 | Spell | nur gelesen |
 | Job | Goblin Punch (`GoblinPunchPvE`) | 34563 | Spell | direkt |
 | Job | Gobskin (`GobskinPvE`) | 18304 | Spell | direkt |
-| Job | High Voltage (`HighVoltagePvE`) | 11387 | Spell | direkt |
-| Job | Hydro Pull (`HydroPullPvE`) | 23282 | Spell | direkt |
+| Job | High Voltage (`HighVoltagePvE`) | 11387 | Spell | nur gelesen |
+| Job | Hydro Pull (`HydroPullPvE`) | 23282 | Spell | nur gelesen |
 | Job | Ice Spikes (`IceSpikesPvE`) | 11418 | Spell | direkt |
-| Job | Ink Jet (`InkJetPvE`) | 11422 | Spell | direkt |
+| Job | Ink Jet (`InkJetPvE`) | 11422 | Spell | nur gelesen |
 | Job | J Kick (`JKickPvE`) | 18325 | Ability | direkt |
-| Job | Kaltstrahl (`KaltstrahlPvE`) | 18299 | Spell | direkt |
+| Job | Kaltstrahl (`KaltstrahlPvE`) | 18299 | Spell | nur gelesen |
 | Job | Laser Eye (`LaserEyePvE`) | 34577 | Spell | ungenutzt |
 | Job | Launcher (`LauncherPvE`) | 18313 | Spell | direkt |
 | Job | Level 5 Death (`Level5DeathPvE`) | 18312 | Spell | direkt |
@@ -86,34 +86,34 @@ direkt: 125 · nur gelesen: 1 · ungenutzt: 11
 | Job | Loom (`LoomPvE`) | 11401 | Spell | direkt |
 | Job | Lucid Dreaming (`LucidDreamingPvE`) | 7562 | Ability | direkt |
 | Job | Magic Hammer (`MagicHammerPvE`) | 18305 | Spell | direkt |
-| Job | Malediction of Water (`MaledictionOfWaterPvE`) | 23283 | Spell | direkt |
+| Job | Malediction of Water (`MaledictionOfWaterPvE`) | 23283 | Spell | nur gelesen |
 | Job | Matra Magic (`MatraMagicPvE`) | 23285 | Spell | direkt |
 | Job | Mighty Guard (`MightyGuardPvE`) | 11417 | Spell | direkt |
-| Job | Mind Blast (`MindBlastPvE`) | 11394 | Spell | direkt |
+| Job | Mind Blast (`MindBlastPvE`) | 11394 | Spell | nur gelesen |
 | Job | Missile (`MissilePvE`) | 11405 | Spell | direkt |
 | Job | Moon Flute (`MoonFlutePvE`) | 11415 | Spell | direkt |
 | Job | Mortal Flame (`MortalFlamePvE`) | 34579 | Spell | direkt |
 | Job | Mountain Buster (`MountainBusterPvE`) | 11428 | Ability | direkt |
 | Job | Mustard Bomb (`MustardBombPvE`) | 23279 | Spell | direkt |
 | Job | Nightbloom (`NightbloomPvE`) | 23290 | Ability | direkt |
-| Job | Northerlies (`NortherliesPvE`) | 18297 | Spell | direkt |
+| Job | Northerlies (`NortherliesPvE`) | 18297 | Spell | nur gelesen |
 | Job | Off-guard (`OffguardPvE`) | 11411 | Spell | direkt |
 | Job | Peat Pelt (`PeatPeltPvE`) | 34569 | Spell | direkt |
 | Job | Peculiar Light (`PeculiarLightPvE`) | 11421 | Spell | direkt |
 | Job | Peripheral Synthesis (`PeripheralSynthesisPvE`) | 23286 | Spell | direkt |
-| Job | Perpetual Ray (`PerpetualRayPvE`) | 18314 | Spell | nur gelesen |
+| Job | Perpetual Ray (`PerpetualRayPvE`) | 18314 | Spell | direkt |
 | Job | Phantom Flurry (`PhantomFlurryPvE`) | 23288 | Ability | direkt |
 | Job | Phantom Flurry (`PhantomFlurryPvE_23289`) | 23289 | Ability | direkt |
-| Job | Plaincracker (`PlaincrackerPvE`) | 11391 | Spell | direkt |
+| Job | Plaincracker (`PlaincrackerPvE`) | 11391 | Spell | nur gelesen |
 | Job | Pom Cure (`PomCurePvE`) | 18303 | Spell | direkt |
-| Job | Protean Wave (`ProteanWavePvE`) | 18296 | Spell | direkt |
+| Job | Protean Wave (`ProteanWavePvE`) | 18296 | Spell | nur gelesen |
 | Job | Quasar (`QuasarPvE`) | 18324 | Ability | direkt |
-| Job | Reflux (`RefluxPvE`) | 18319 | Spell | direkt |
+| Job | Reflux (`RefluxPvE`) | 18319 | Spell | nur gelesen |
 | Job | Rehydration (`RehydrationPvE`) | 34566 | Spell | direkt |
 | Job | Revenge Blast (`RevengeBlastPvE`) | 18316 | Spell | direkt |
 | Job | Right Round (`RightRoundPvE`) | 34564 | Spell | ungenutzt |
 | Job | Ruby Dynamics (`RubyDynamicsPvE`) | 34571 | Spell | direkt |
-| Job | Saintly Beam (`SaintlyBeamPvE`) | 23270 | Spell | direkt |
+| Job | Saintly Beam (`SaintlyBeamPvE`) | 23270 | Spell | nur gelesen |
 | Job | Schiltron (`SchiltronPvE`) | 34565 | Spell | direkt |
 | Job | Sea Shanty (`SeaShantyPvE`) | 34580 | Ability | direkt |
 | Job | Self-destruct (`SelfdestructPvE`) | 11408 | Spell | ungenutzt |
@@ -146,7 +146,7 @@ direkt: 125 · nur gelesen: 1 · ungenutzt: 11
 | Job | White Wind (`WhiteWindPvE`) | 11406 | Spell | direkt |
 | Job | Wild Rage (`WildRagePvE`) | 34568 | Spell | direkt |
 | Job | Winged Reprobation (`WingedReprobationPvE`) | 34576 | Spell | direkt |
-| Job | the Dragon's Voice (`TheDragonsVoicePvE`) | 11420 | Spell | direkt |
+| Job | the Dragon's Voice (`TheDragonsVoicePvE`) | 11420 | Spell | nur gelesen |
 | Job | the Look (`TheLookPvE`) | 11399 | Spell | direkt |
 | Job | the Ram's Voice (`TheRamsVoicePvE`) | 11419 | Spell | direkt |
 
@@ -194,26 +194,17 @@ direkt: 125 · nur gelesen: 1 · ungenutzt: 11
 
 | Aktion | Beziehung | zu |
 |---|---|---|
-| Abyssal Transfixion | Regel sperrt vorher | the Ram's Voice |
-| Abyssal Transfixion | Regel sperrt vorher | Ultravibration |
-| Aqua Breath | Regel sperrt vorher | the Ram's Voice |
-| Aqua Breath | Regel sperrt vorher | Ultravibration |
 | Black Knight's Tour | StatusNeed Slow | Bad Breath |
 | Black Knight's Tour | Regel sperrt vorher | Missile |
-| Black Knight's Tour | Regel sperrt vorher | the Ram's Voice |
-| Black Knight's Tour | Regel sperrt vorher | Ultravibration |
 | Black Knight's Tour | Regel prüft | White Knight's Tour |
 | Black Knight's Tour | StatusNeed Slow | White Knight's Tour |
 | Blood Drain | Regel sperrt vorher | Goblin Punch |
 | Blood Drain | Regel sperrt vorher | Missile |
 | Bomb Toss | Regel sperrt vorher | Missile |
 | Bomb Toss | Regel prüft | Sharpened Knife |
-| Bomb Toss | Regel sperrt vorher | the Ram's Voice |
-| Bomb Toss | Regel sperrt vorher | Ultravibration |
 | Bristle | Regel prüft | Matra Magic |
 | Bristle | Regel prüft | Song of Torment |
-| Choco Meteor | Regel sperrt vorher | the Ram's Voice |
-| Choco Meteor | Regel sperrt vorher | Ultravibration |
+| Bristle | Regel sperrt vorher | Song of Torment |
 | Deep Clean | StatusNeed Begrimed | Peat Pelt |
 | Dimensional Shift | Regel sperrt vorher | Missile |
 | Divination Rune | Regel sperrt vorher | Goblin Punch |
@@ -224,37 +215,22 @@ direkt: 125 · nur gelesen: 1 · ungenutzt: 11
 | Drill Cannons | StatusNeed Petrification_1511 | Status Petrification_1511 |
 | Drill Cannons | StatusNeed Petrification_3007 | Status Petrification_3007 |
 | Drill Cannons | StatusNeed Petrification_4445 | Status Petrification_4445 |
-| Drill Cannons | Regel sperrt vorher | the Ram's Voice |
-| Drill Cannons | Regel sperrt vorher | Ultravibration |
 | Eerie Soundwave | StatusNeed CriticalStrikes_1797 | Status CriticalStrikes_1797 |
 | Eerie Soundwave | StatusNeed VulnerabilityDown | Status VulnerabilityDown |
 | Faze | Regel sperrt vorher | Missile |
 | Faze | Regel prüft | Sharpened Knife |
-| Fire Angon | Regel sperrt vorher | the Ram's Voice |
-| Fire Angon | Regel sperrt vorher | Ultravibration |
-| Flying Frenzy | Regel sperrt vorher | the Ram's Voice |
-| Flying Frenzy | Regel sperrt vorher | Ultravibration |
-| Flying Sardine | Regel sperrt vorher | the Ram's Voice |
-| Flying Sardine | Regel sperrt vorher | Ultravibration |
 | Goblin Punch | StatusNeed MightyGuard | Mighty Guard |
 | Goblin Punch | Regel sperrt vorher | Missile |
-| Goblin Punch | Regel sperrt vorher | the Ram's Voice |
-| Goblin Punch | Regel sperrt vorher | Ultravibration |
 | High Voltage | StatusNeed Dropsy_1736 | Aqua Breath |
-| High Voltage | Regel sperrt vorher | the Ram's Voice |
-| High Voltage | Regel sperrt vorher | Ultravibration |
-| Ink Jet | Regel sperrt vorher | the Ram's Voice |
-| Ink Jet | Regel sperrt vorher | Ultravibration |
 | Launcher | Regel sperrt vorher | Missile |
-| Malediction of Water | Regel sperrt vorher | the Ram's Voice |
-| Malediction of Water | Regel sperrt vorher | Ultravibration |
 | Northerlies | StatusNeed Dropsy_1736 | Aqua Breath |
+| Perpetual Ray | Regel prüft | Sharpened Knife |
 | Phantom Flurry | StatusNeed PhantomFlurry | Phantom Flurry |
 | Revenge Blast | Regel sperrt vorher | Missile |
-| Saintly Beam | Regel sperrt vorher | Missile |
 | Sharpened Knife | StatusNeed Stun | Bomb Toss |
 | Sharpened Knife | StatusNeed Stun | Faze |
 | Sharpened Knife | Regel sperrt vorher | Missile |
+| Sharpened Knife | Regel prüft | Perpetual Ray |
 | Sharpened Knife | StatusNeed Stun | Perpetual Ray |
 | Sharpened Knife | StatusNeed Stun_1343 | Status Stun_1343 |
 | Sharpened Knife | StatusNeed Stun_142 | Status Stun_142 |
@@ -273,36 +249,25 @@ direkt: 125 · nur gelesen: 1 · ungenutzt: 11
 | Sharpened Knife | StatusNeed Stun_5043 | Status Stun_5043 |
 | Sharpened Knife | StatusNeed Stun | Sticky Tongue |
 | Sharpened Knife | StatusNeed Stun | Tatami-gaeshi |
-| Sharpened Knife | Regel sperrt vorher | the Ram's Voice |
-| Sharpened Knife | Regel sperrt vorher | Ultravibration |
-| Sonic Boom | Regel sperrt vorher | the Ram's Voice |
-| Sonic Boom | Regel sperrt vorher | Ultravibration |
+| Song of Torment | Regel prüft | Bristle |
 | Stotram | Regel sperrt vorher | Missile |
 | Tatami-gaeshi | Regel sperrt vorher | Missile |
 | Tatami-gaeshi | Regel prüft | Sharpened Knife |
-| the Dragon's Voice | Regel prüft | the Ram's Voice |
-| the Dragon's Voice | Regel sperrt vorher | the Ram's Voice |
 | the Dragon's Voice | StatusNeed DeepFreeze_1731 | the Ram's Voice |
-| the Dragon's Voice | Regel sperrt vorher | Ultravibration |
 | the Dragon's Voice | StatusNeed DeepFreeze_1731 | White Death |
+| the Ram's Voice | Regel prüft | Ultravibration |
 | Tingle | Regel prüft | Triple Trident |
 | Ultravibration | StatusNeed Petrification | Level 5 Petrify |
 | Ultravibration | StatusNeed DeepFreeze_1731 | the Ram's Voice |
 | Ultravibration | StatusNeed DeepFreeze_1731 | White Death |
-| Water Cannon | Regel sperrt vorher | the Ram's Voice |
-| Water Cannon | Regel sperrt vorher | Ultravibration |
 | Whistle | Regel prüft | Triple Trident |
 | White Death | Regel sperrt vorher | Missile |
 | White Death | StatusNeed TouchOfFrost | Status TouchOfFrost |
 | White Knight's Tour | Regel prüft | Black Knight's Tour |
 | White Knight's Tour | StatusNeed Bind | Black Knight's Tour |
 | White Knight's Tour | Regel sperrt vorher | Missile |
-| White Knight's Tour | Regel sperrt vorher | the Ram's Voice |
-| White Knight's Tour | Regel sperrt vorher | Ultravibration |
 | Wild Rage | Regel sperrt vorher | Missile |
 | 1000 Needles | Regel sperrt vorher | Missile |
-| 4-tonze Weight | Regel sperrt vorher | the Ram's Voice |
-| 4-tonze Weight | Regel sperrt vorher | Ultravibration |
 
 ## Wechselwirkungen und Zeit
 
@@ -357,18 +322,40 @@ Der Wirktext lässt Werte aus, die eine Eigenschaft oder die Stufe setzt (Potenz
 
 Maschinelle Liste; die Bewertung je Eintrag steht im Konzept.
 
+- 4-tonze Weight (`_4TonzeWeightPvE`, Spell): nur gelesen
+- Abyssal Transfixion (`AbyssalTransfixionPvE`, Spell): nur gelesen
 - Acorn Bomb (`AcornBombPvE`, Spell): ungenutzt
 - Aetheric Mimicry (`AethericMimicryPvE`, Spell): ungenutzt
 - Aetheric Mimicry (`AethericMimicryPvE_19238`, Spell): ungenutzt
 - Aetheric Mimicry (`AethericMimicryPvE_19239`, Spell): ungenutzt
 - Aetheric Mimicry (`AethericMimicryPvE_19240`, Spell): ungenutzt
+- Alpine Draft (`AlpineDraftPvE`, Spell): nur gelesen
 - Apokalypsis (`ApokalypsisPvE`, Ability): ungenutzt
+- Aqua Breath (`AquaBreathPvE`, Spell): nur gelesen
 - Avail (`AvailPvE`, Spell): ungenutzt
+- Blaze (`BlazePvE`, Spell): nur gelesen
+- Electrogenesis (`ElectrogenesisPvE`, Spell): nur gelesen
+- Feculent Flood (`FeculentFloodPvE`, Spell): nur gelesen
 - Final Sting (`FinalStingPvE`, Spell): ungenutzt
+- Fire Angon (`FireAngonPvE`, Spell): nur gelesen
+- Flame Thrower (`FlameThrowerPvE`, Spell): nur gelesen
+- Flying Frenzy (`FlyingFrenzyPvE`, Spell): nur gelesen
+- Glower (`GlowerPvE`, Spell): nur gelesen
+- High Voltage (`HighVoltagePvE`, Spell): nur gelesen
+- Hydro Pull (`HydroPullPvE`, Spell): nur gelesen
+- Ink Jet (`InkJetPvE`, Spell): nur gelesen
+- Kaltstrahl (`KaltstrahlPvE`, Spell): nur gelesen
 - Laser Eye (`LaserEyePvE`, Spell): ungenutzt
-- Perpetual Ray (`PerpetualRayPvE`, Spell): nur gelesen
+- Malediction of Water (`MaledictionOfWaterPvE`, Spell): nur gelesen
+- Mind Blast (`MindBlastPvE`, Spell): nur gelesen
+- Northerlies (`NortherliesPvE`, Spell): nur gelesen
+- Plaincracker (`PlaincrackerPvE`, Spell): nur gelesen
+- Protean Wave (`ProteanWavePvE`, Spell): nur gelesen
+- Reflux (`RefluxPvE`, Spell): nur gelesen
 - Right Round (`RightRoundPvE`, Spell): ungenutzt
+- Saintly Beam (`SaintlyBeamPvE`, Spell): nur gelesen
 - Self-destruct (`SelfdestructPvE`, Spell): ungenutzt
+- the Dragon's Voice (`TheDragonsVoicePvE`, Spell): nur gelesen
 
 ## Abgleich Wirktext ↔ Code
 

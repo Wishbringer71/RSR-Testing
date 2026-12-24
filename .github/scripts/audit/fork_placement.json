@@ -1036,66 +1036,6 @@
   {
    "file": "RotationSolver/Rotations/Limited/BlueMage/BLU_Reborn.cs",
    "member": "protected override void UpdateServices()"
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/BlueMage/BLU_Reborn.cs",
-   "member": "private bool UseUtilityAndDebuffs(out IAction? act)"
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/BlueMage/BLU_Reborn.cs",
-   "member": "private bool MaintainDoTs(out IAction? act)"
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/BlueMage/BLU_Reborn.cs",
-   "member": "private bool SpendCooldowns(out IAction? act)"
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/BlueMage/BLU_Reborn.cs",
-   "member": "private bool UseSituational(out IAction? act)"
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/BlueMage/BLU_Reborn.cs",
-   "member": "private bool UseFiller(out IAction? act)"
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/BlueMage/BLU_Reborn.cs",
-   "member": "private FrameCached<bool>? _moonFluteComing;"
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/BlueMage/BLU_Reborn.cs",
-   "member": "private bool _moonFluteWasComing;"
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/BlueMage/BLU_Reborn.cs",
-   "member": "private float _moonFluteNet;"
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/BlueMage/BLU_Reborn.cs",
-   "member": "private bool BurstWaits => MoonFluteComing && !BurstWaitCostsUse();"
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/BlueMage/BLU_Reborn.cs",
-   "member": "private bool MoonFluteComing => (_moonFluteComing ??= new(DecideMoonFlute)).Value;"
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/BlueMage/BLU_Reborn.cs",
-   "member": "private bool DecideMoonFlute()"
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/BlueMage/BLU_Reborn.cs",
-   "member": "private bool TridentInWaxing"
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/BlueMage/BLU_Reborn.cs",
-   "member": "private bool BurstWaitCostsUse()"
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/BlueMage/BLU_Reborn.cs",
-   "member": "private bool KnifeCanFollow(IBaseAction stun, IBaseAction knife)"
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/BlueMage/BLU_Reborn.cs",
-   "member": "private bool KnightsTourCanBegin(IBaseAction opener, IBaseAction payoff)"
   }
  ]
 }

@@ -40,18 +40,6 @@ Zitate im Code; D3 prüft aber Texte des Plugins, die ein Konzept wiedergibt (Op
 Literale des Codes ohne Kommentare, und berichtigt wird das Konzept. Ohne Wirkung im Kampf. Nächster Schritt: Wortlaut
 und Richtung der Berichtigung in Konzept 20, „Aktualität der Dokumente“, D3, festschreiben.
 
-### Blaumagier: geteilte Abklingzeiten, Rückstoß und Schaden über Zeit im Fenster · N
-
-Konzept 01 nennt für den Blaumagier offene Lagen: Matra-Magie nimmt unter Tank- und Heiler-Mimikry Drachenkraft und
-Engelspeise die gemeinsame Abklingzeit; Zermalmender Geist stößt im Rudel 10 Yalm zurück; Perpetueller Strahl vor
-Blankem Messer ist ungemessen; Ewige Flammen und Zauberatem kennen keinen zweiten Blaumagier und keine Verstärker beim
-Legen; die Mondflöte nimmt das erste lohnende Fenster statt des besten; der Rang unter mehreren Zaubern, die die
-Schallwelle schlagen, ist nicht festgelegt; ein kritischer Direkttreffer lehrt „untot“. Im Kampf: der Tank ohne
-Drachenkraft vor dem Tankbuster, ein Gegner aus dem Rudel gestoßen, Schaden über Zeit ohne den Zuschlag des Fensters,
-Heiligenstrahl mit 100 statt 210; Quasar (gleiche Abklingzeit wie Gewissenstritt, 300, ohne Bewegung) bleibt
-ungenutzt; das Fenster der Mondflöte zählt Pitsche, patsche unter Regen mit 500 statt 1000. Nächster Schritt: je Lage Loop mit Rechnung aus den Wirktexten, gegen
-den Code. Konzept 01, Blaumagier.
-
 ### Konzept 01: kein Messweg für das Blaumagier-Set und Deployment Tactics · N
 
 Für die Wahl des Blaumagier-Sets nach dem Wert in der Lage und für die Annahme, dass Deployment Tactics einen kleineren

@@ -77,6 +77,7 @@ public partial class BlueMageRotation
 	{
 		if (flame.Target.Target is not { } target
 			|| !target.StatusFlags.HasFlag(Dalamud.Game.ClientState.Objects.Enums.StatusFlags.InCombat)
+			|| AnotherPlayerBurns(StatusID.MortalFlame_3643)
 			|| !ActionTooltip.TryStatedPotency(flame.ID, out var potency) || potency <= 0f
 			|| !TryFiller(out var fillerPotency, out var fillerTime))
 		{
@@ -85,33 +86,24 @@ public partial class BlueMageRotation
 
 		var cost = fillerPotency * SpellTime(flame) / fillerTime;
 		var ahead = TicksAhead(target);
-		IBattleChara? bearer = null;
-		foreach (var hostile in DataCenter.AllHostileTargets)
-		{
-			if (hostile != null && hostile.EntityId != target.EntityId && !hostile.IsDead
-				&& hostile.HasStatus(true, StatusID.MortalFlame_3643))
-			{
-				bearer = hostile;
-				break;
-			}
-		}
-
-		if (bearer == null)
+		var bearer = OwnBearer(StatusID.MortalFlame_3643);
+		if (bearer == null || bearer.EntityId == target.EntityId)
 		{
 			return float.IsPositiveInfinity(ahead) || potency * ahead > cost;
 		}
 
 		var behind = TicksAhead(bearer);
 		return !float.IsPositiveInfinity(ahead) && !float.IsPositiveInfinity(behind) && potency * (ahead - behind) > cost;
-
-		static float TicksAhead(IBattleChara enemy)
-		{
-			var ttk = enemy.GetCorrectedTTK();
-			return float.IsNaN(ttk)
-				? float.PositiveInfinity
-				: MathF.Floor(ttk / (float)TimeSpan.FromMilliseconds(DotTickTracker.TickMs).TotalSeconds);
-		}
 	}
+
+	// The ticks of a damage over time until the enemy's estimated death; without an estimate the enemy counts as long-lived.
+	private static float TicksAhead(IBattleChara enemy)
+	{
+		var ttk = enemy.GetCorrectedTTK();
+		return float.IsNaN(ttk) ? float.PositiveInfinity : TicksIn(ttk);
+	}
+
+	private static float TicksIn(float seconds) => MathF.Floor(seconds / (float)TimeSpan.FromMilliseconds(DotTickTracker.TickMs).TotalSeconds);
 
 	/// <summary>
 	/// Whether <paramref name="action"/>, a spell without a recast of its own, should go before Sonic Boom: it brings more
@@ -147,124 +139,6 @@ public partial class BlueMageRotation
 
 		// A target weaker to it than to Sonic Boom: the doubled hit outweighs the weaving room a longer cast costs.
 		return targets > 1 || factor > boomFactor || action.Info.CastTime <= SonicBoomPvE.Info.CastTime;
-	}
-
-	/// <summary>
-	/// Whether a Moon Flute window begun now gains more than its Waning Nocturne costs (concept 01, "Mondflöte", "Wert").
-	/// </summary>
-	/// <remarks>
-	/// Gained: the damage increase on what falls into Waxing - every damaging spell in the set with a recast of its own
-	/// longer than the GCD that is ready within it, at the first potency its text states, once per charge at hand, and the
-	/// filler for the GCDs left. Lost: the flute's own GCD and the GCDs of Waning at the filler's potency. Where the target is
-	/// the last enemy in range and its time to kill is known, both count only up to it, so a flute just before the end costs
-	/// its own GCD alone. No window while BossModReborn predicts downtime within Waxing. Multiple hits count with their first
-	/// potency, so the window errs towards going too rarely.
-	/// </remarks>
-	/// <param name="why">The figures, for the trace.</param>
-	/// <param name="net">What the window gains over what it costs, in potency.</param>
-	/// <returns>True when the window gains more than it costs.</returns>
-	protected bool MoonFluteWindowWorth(out string why, out float net)
-	{
-		net = 0f;
-		var gcd = WeaponTotal;
-		if (!TryMoonFluteText(out var damageUp, out var waxing, out var waning) || !TryFiller(out var filler, out _) || gcd <= 0f)
-		{
-			why = "Moon Flute's or the filler's effect text states no figure";
-			return false;
-		}
-
-		if (BMRDowntimeWithin(waxing))
-		{
-			why = $"BossMod predicts downtime in {BMRDowntimeIn:F0} s";
-			return false;
-		}
-
-		var left = float.PositiveInfinity;
-		if (NumberOfHostilesInRange <= 1 && HostileTarget is { } target && target.GetCorrectedTTK() is var ttk && !float.IsNaN(ttk) && ttk > 0f)
-		{
-			left = ttk;
-		}
-
-		var gainSpan = Math.Min(waxing, left);
-		var lossSpan = Math.Min(waning, Math.Max(0f, left - waxing));
-
-		// One entry per recast group: J Kick and Quasar, Feather Rain and Eruption, Nightbloom and Both Ends share theirs, and
-		// only the stronger of a pair goes in the window.
-		_windowGroups.Clear();
-		foreach (var action in AllBaseActions)
-		{
-			if (action == null || action.ID == MoonFlutePvE.ID || action.Setting.IsFriendly || !action.Info.IsOnSlot
-				|| !action.EnoughLevel || action.Cooldown.RecastTimeOneChargeRaw <= gcd)
-			{
-				continue;
-			}
-
-			if (!action.Cooldown.HasOneCharge && action.Cooldown.RecastTimeRemainOneChargeRaw > gainSpan)
-			{
-				continue;
-			}
-
-			if (!ActionTooltip.TryPotencyOn(action.ID, 1, out var potency))
-			{
-				continue;
-			}
-
-			var charges = Math.Max((int)action.Cooldown.CurrentCharges, 1);
-			var group = action.Cooldown.CoolDownGroup;
-			if (!_windowGroups.TryGetValue(group, out var known) || known.Potency < potency * charges)
-			{
-				_windowGroups[group] = (potency * charges, action.Info.IsRealGCD ? charges : 0);
-			}
-		}
-
-		var burst = 0f;
-		var burstGcds = 0;
-		foreach (var (potency, gcds) in _windowGroups.Values)
-		{
-			burst += potency;
-			burstGcds += gcds;
-		}
-
-		var fillers = Math.Max(0f, (gainSpan / gcd) - burstGcds);
-		var gain = damageUp / 100f * (burst + (filler * fillers));
-		var cost = filler * (1f + (lossSpan / gcd));
-		why = $"window {burst + (filler * fillers):F0} potency in {gainSpan:F0} s: +{gain:F0} against {cost:F0} lost";
-		net = gain - cost;
-		return net > 0f;
-	}
-
-	/// <summary>
-	/// The potency per second that holding the burst abilities ready now costs over a long fight: each of them comes back that
-	/// much later, a share of a use per second of its recast. Holding them for the Moon Flute pays while the time held, times
-	/// this, stays below what the window gains (concept 01, "Der Burst wartet").
-	/// </summary>
-	protected float BurstHoldCostPerSecond()
-	{
-		_windowGroups.Clear();
-		foreach (var action in AllBaseActions)
-		{
-			if (action == null || action.Info.IsRealGCD || action.Setting.IsFriendly || !action.Info.IsOnSlot
-				|| !action.Cooldown.HasOneCharge || action.Cooldown.RecastTimeOneChargeRaw <= WeaponTotal
-				|| !ActionTooltip.TryPotencyOn(action.ID, 1, out var potency))
-			{
-				continue;
-			}
-
-			var perSecondOfIt = potency / action.Cooldown.RecastTimeOneChargeRaw;
-			var group = action.Cooldown.CoolDownGroup;
-			if (!_windowGroups.TryGetValue(group, out var known) || known.Potency < perSecondOfIt)
-			{
-				_windowGroups[group] = (perSecondOfIt, 0);
-			}
-		}
-
-		var perSecond = 0f;
-		foreach (var (potency, _) in _windowGroups.Values)
-		{
-			perSecond += potency;
-		}
-
-		return perSecond;
 	}
 
 	/// <summary>
@@ -573,6 +447,7 @@ public partial class BlueMageRotation
 		Pair(PeripheralSynthesisPvE, MustardBombPvE, "Mustard Bomb on Lightheaded");
 		Pair(MatraMagicPvE, BristlePvE, "Bristle before Matra Magic");
 		Pair(SongOfTormentPvE, BristlePvE, "Bristle before Song of Torment");
+		Pair(BreathOfMagicPvE, BristlePvE, "Bristle before Breath of Magic");
 		Pair(PeatPeltPvE, DeepCleanPvE, "Deep Clean after Peat Pelt");
 		Pair(DeepCleanPvE, PeatPeltPvE, "Peat Pelt before Deep Clean");
 

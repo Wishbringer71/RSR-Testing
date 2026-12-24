@@ -909,7 +909,7 @@ public partial class BlueMageRotation
 		setting.IsFriendly = false;
 		setting.CreateConfig = () => new ActionConfig()
 		{
-			AoeCount = 3,
+			AoeCount = 1,
 		};
 	}
 
