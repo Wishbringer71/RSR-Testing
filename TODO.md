@@ -77,12 +77,6 @@ Mit Tänzer, Barde oder Dragoon und Gelehrtem in der Gruppe steigen Krit- und Di
 Nächster Schritt: messen, ob ein Überschuss wirkt (Mitschnitt aus Kreszentia mit diesen Jobs). Konzept 03, „Ein Verstärker,
 der ihm folgt: Phantom Aim“.
 
-### K6: in der Pause auf die Rückkehr vorbereiten · N
-
-Keine Rotation nutzt eine vorhergesagte Pause, um auf die Rückkehr vorzubereiten (Vorbild BossMod: der Mönch mit Form
-und Perfect Balance). Im Kampf: Nach der Pause beginnt der Job mit dem Aufbau, statt mit dem Ergebnis. Nächster Schritt:
-je Job die Vorbereitungen erheben, die über eine Pause tragen, Loop. Konzept 03, „K6 – Aufbauende Abläufe je Job“.
-
 ### Totenerweckung als Deckung: Bündel zurückgehalten, Walking Dead in Kauf genommen · N
 
 Steht Totenerweckung, hält der Plan jedes Bündel zurück; der Tank fällt auf 0 und stirbt, wenn er in 10 s keine Heilung

@@ -602,6 +602,10 @@ public sealed partial class MNK_Reborn : MonkRotation
 			{
 				return true;
 			}
+			if (FormForTheReturn(out act))
+			{
+				return true;
+			}
 		}
 
 		return base.GeneralGCD(out act);

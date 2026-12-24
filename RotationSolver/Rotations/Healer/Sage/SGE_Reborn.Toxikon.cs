@@ -23,7 +23,7 @@ public sealed partial class SGE_Reborn : SageRotation
 			return true;
 		}
 
-		if (gain > given || (gain >= given && Addersting >= AdderstingMax && OwnBarrierStands()))
+		if (gain > given || (gain >= given && Addersting >= AdderstingMax && OwnBarriers() > 0))
 		{
 			act = toxikon;
 		}
@@ -35,16 +35,17 @@ public sealed partial class SGE_Reborn : SageRotation
 	private static int TargetsHit(IBaseAction action) =>
 		action.Target.AffectedTargets is { Length: > 0 } hit ? hit.Length : 1;
 
-	private static bool OwnBarrierStands()
+	private static int OwnBarriers()
 	{
+		var standing = 0;
 		foreach (var member in PartyMembers)
 		{
 			if (member.HasStatus(true, StatusID.EukrasianDiagnosis))
 			{
-				return true;
+				standing++;
 			}
 		}
 
-		return false;
+		return standing;
 	}
 }

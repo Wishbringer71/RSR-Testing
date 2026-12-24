@@ -1074,7 +1074,8 @@ Grundlagen“, *Außer Reichweite*).
 BossModReborn lesbar. Die vorhergesagte Pause liest `BMRDowntimeWithin`, nur mit Modul. Die Pause selbst ist eine Regel
 für alle, was darin fällt, eine Regel des Jobs (Konzept 01 beim Job: SAM „Meditate in der Pause“, RPR
 „Soulsow in der Pause“, MCH „Queen Overdrive vor einer Pause und vor dem Fall der Gruppe“, MNK
-„Six-sided Star als letzte Waffenfertigkeit“).
+„Six-sided Star als letzte Waffenfertigkeit“; Tänzer, Mönch und Weiser: „K6 – Aufbauende Abläufe je Job“, *In der Pause auf die
+Rückkehr vorbereiten*).
 - *Optionen:* (0) nichts tun; (a) eine Pausenregel je Job; (b) eine allgemeine Erkennung und die Aktion beim Job –
   gebaut, weil die Erkennung für jeden Job dieselbe ist und nur die Aktion wechselt.
 - *Falsifikation:* Kein Nutzen? Widerlegt für Meditate (Kenki statt nichts) und Queen Overdrive (Abschluss statt
@@ -7575,9 +7576,10 @@ Phantom Aim“).
   Verstärker von 20 s mit 120 s Wiederverwendung, erster Einsatz 0 bis 40 s nach dem Pull, gehalten nur, wo das keinen
   Einsatz kostet (mit bekannter Kampflänge, also zugunsten des Haltens). Ohne Warten überlagert jeder Einsatz 18,0
   Buff-Sekunden der Gruppe, mit höchstens 10 s Warten 19,3, mit höchstens 60 s 21,5. Ein Raidbuff hebt den Schaden um rund
-  5 %: Der Gewinn beträgt 0,3 % und 0,9 % der Wirkung des Verstärkers, der Verlust an Einsätzen (wenn der erwartete Buff
-  ausbleibt) 0,2 % und 0,6 %. Es bleibt weniger als ein halbes Prozent eines Verstärkers, und jede Regel dafür setzte auf
-  das Verhalten der anderen. Die Beobachtung bleibt: Sie sagt, *ob* Gruppen-Buffs kommen; ihre Leser sind der Beschwörer
+  5 %: Mit dem Verstärker wandert sein Burst, gemessen 0,65 zusätzlicher eigener Schaden je Sekunde Fenster („K1, erster Schritt – Grundlagen“): Der
+  Gewinn beträgt 0,05 und 0,13 s eigenen Schadens je Einsatz, der Verlust an Einsätzen (0,2 % und 0,6 %, wenn der erwartete
+  Buff ausbleibt) 0,03 und 0,10 s. Es bleiben 0,02 bis 0,03 s je zwei Minuten, und jede Regel dafür setzte auf das
+  Verhalten der anderen. Die Beobachtung bleibt: Sie sagt, *ob* Gruppen-Buffs kommen; ihre Leser sind der Beschwörer
   (`GroupBurstWatch.AnySeen`; Konzept 12, „Ein Beschwörer: Zündung vor der Burst-Beschwörung“, A974: Searing Light bei Abklingzeit nur dann). *Gegenthese (feste Gruppe, Savage):*
   Dort hielte der Takt. Nicht widerlegt, aber nicht sein Profil; diese Messung ist das Werkzeug, mit dem ein späterer
   Upload aus einer festen Gruppe das zeigen würde (Skript im Archiv A977).
@@ -7743,9 +7745,47 @@ ist.
     voll sind (30 s je Ladung, No Mercy alle 60 s), also nur in den ersten Sekunden nach dem eigenen Fenster; die
     Patrone dafür fehlte unter No Mercy.
   - *Rotmagier, Engagement:* 180 Potenz, im Raidbuff 9 bis 45 mehr, höchstens einmal je zwei Minuten: unter einem Promille.
-- *In der Pause auf die Rückkehr vorbereiten* (Vorbild BossMod: der Mönch nutzt die Pause für Form und Perfect Balance
-  bis zur Rückkehr, `UptimeIn`; „Vorbild: die Kampfrotationen von BossMod“): nicht gebaut; je Job, welche Vorbereitung
-  über die Pause trägt. Offen (TODO, „K6: in der Pause auf die Rückkehr vorbereiten“).
+- *In der Pause auf die Rückkehr vorbereiten (A1472;* Vorbild BossMod, „Vorbild: die Kampfrotationen von BossMod“): Ein GCD,
+  der nur vorbereitet, kostet in der Pause nichts und nach der Rückkehr einen Angriff. Er geht deshalb in der Pause
+  (`InCombatPause`), wenn seine Wirkung bis zur Rückkehr hält. *Gemessen* (30 Mitschnitte, 35 Stunden im Kampf, Lücken von
+  mindestens 5 s, in denen niemand aus der Gruppe einen Gegner traf): 647 Pausen; 57 % unter 10 s, 23 % 10 bis 15 s,
+  12 % 15 bis 30 s, 8 % länger. Je Job geprüft, alle Kampfjobs ohne die begrenzten:
+  - *Tänzer, Einfache Choreographie:* Getanzt wird in der Pause, das Finale fällt auf den zurückgekehrten Gegner
+    (`FinishTheDance` hält es bis dahin, höchstens die 15 s des Tanzes). Vorher verlangte `DNC_Reborn` einen Gegner in
+    25 Yalm und tanzte in der Pause nur, wenn der Buff des letzten Finales in 5 s ablief. Gewinn: 3,5 s Tanz, für die
+    sonst Angriffe ausfallen, rund 390 Potenz (Füller im Mittel 280 je 2,5 s). Kommt der Gegner erst nach den 15 s, verpufft das
+    Finale, und das nächste kommt um den Rest seiner 30 s später: höchstens 15 s, rund 230 Potenz; dauert die Pause 30 s,
+    kostet es nichts. Bei den gemessenen Längen trifft das 20 % der Pausen. Nennt BossMod das Ende und liegt es zwischen
+    15 und 30 s, wartet der Tanz, bis es in seine 15 s fällt. Die Option „Holds Standard Step if no targets in range“ hält
+    ihn weiter.
+  - *Tänzer, Komplexe Choreographie:* in der Pause nur, wenn BossMod ihr Ende innerhalb der 15 s nennt. Verpufft ihr Finale, liegt der
+    Raidbuff von 20 s in der Pause und ist 120 s weg. Die Option „Holds Tech Step if no targets in range“ (ab Werk an) hält sie
+    ohne diese Kenntnis.
+  - *Mönch, Form Shift:* Die Form hält 30 s; nach einer längeren Pause steht er ohne, und der erste Schlag bringt weder
+    Bonus noch Fury (200 Potenz beim nächsten Leaping Opo). Sind die fünf Chakren offen und ist keine Form mehr da, geht
+    Form Shift, erneuert vor Ablauf. Solange eine Form steht, nicht: Formless Fist statt der laufenden Form zieht nur einen
+    Opo-Schlag vor (unter 60 Potenz *[Schätzung]*), und kommt der Gegner während seines GCDs von 2,5 s zurück, fehlen bis zu
+    2,5 s Schläge.
+  - *Weiser, Eukrasian Diagnosis:* Bricht ihr Schild, gibt sie eine Ladung für Toxikon (Merkmal Addersting, ab Stufe 66,
+    höchstens drei), den Sofortzauber für die Bewegung. In der Pause geht sie auf den Tank, dann auf den Weisen, solange
+    offene Schilde und Ladungen zusammen unter drei bleiben und die MP über der Linie von „Use Lucid Dreaming below this
+    MP“ liegen. Der Schild des Tanks bricht an den ersten Hieben nach der Rückkehr, der eigene am nächsten Raidwide.
+    Nutzen: je Ladung ein GCD in der Bewegung, der sonst leer bleibt (380 Potenz; andere Weise ließen 2.930 von 18.343
+    GCDs in der Bewegung leer, „K4 – Bewegung: Sofortzauber für eine vorhergesagte Bewegung aufheben“), dazu 540 Potenz Schild.
+    The Balance rät dasselbe (Sage Basic Guide, wörtlich gelesen 24.12.2026). Preis: die MP; bricht der Schild in 30 s nicht, war er umsonst.
+    Eine angekündigte Fläche oder ein Tankbuster geht vor, wie sonst.
+  - *Schon gebaut:* Schnitter (Soulsow), Samurai (Meditate), Mönch (Chakren), Schwarzmagier (Umbral Soul, Manafont),
+    Weißmagier (Lilien), Piktomant (Motive: `RefreshMotifsAsFallback` malt jede leere Leinwand, sobald kein Angriff geht),
+    Barde (Lieder verlangen keinen Gegner).
+  - *Nicht gebaut, mit Grund:* Perfect Balance und Meikyo Shisui halten 20 s; sie brächten nur den Rest einer vollen
+    Ladung (bei 10 s Vorlauf ein Viertel bis ein Sechstel), und ihre Schläge fehlten im eigenen Verstärker. Mudra des Ninjas
+    halten 6 s: ein um 6 s verfehltes Ende kostet das ganze Ninjutsu, ein getroffenes bringt 1,5 s. Vercure des Rotmagiers
+    für Dualcast (15 s) zieht nur einen Verthunder vor, unter einem Promille des Kampfes.
+  - *Übrige:* Bei Paladin, Krieger, Dunkelritter, Revolverklinge, Dragoon, Viper, Maschinist, Beschwörer, Gelehrtem und Astrologen nennt
+    kein Wirktext einen GCD, der ohne Gegner Schaden vorbereitet.
+  - *Falsifikation:* „Kein Defekt“ – widerlegt am Code für die drei Jobs. „Option falsch“ – der Tanz verlöre, wenn die meisten
+    Pausen zwischen 15 und 30 s lägen; es sind 12 %. „Ausgeliefert, und nichts ändert sich“ – möglich, wo die Pause den
+    Kampf beendet; dann gilt die Vorbereitung außerhalb des Kampfs.
 
 ## Offene Punkte zu diesem Konzept
 

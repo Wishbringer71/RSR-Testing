@@ -22,6 +22,12 @@ public partial class CustomRotation
 	public static bool InCombatPause => InCombat && !HasHostilesInMaxRange;
 
 	/// <summary>
+	/// Seconds until the running pause ends, where BossModReborn's timeline names it; null where nobody knows.
+	/// </summary>
+	private protected static float? PauseEndIn
+		=> Service.Config.UseBmrTimeline && BMRActive && BMRDowntimeEndIn is > 0f and < float.MaxValue ? BMRDowntimeEndIn : null;
+
+	/// <summary>
 	/// Whether you can strike now: in combat, a hostile within your job's range, BossMod neither moving you nor forbidding
 	/// your spot, and no hit you dodge landing on you within a GCD. A buff that raises your damage for some seconds spends
 	/// them on nothing otherwise (concept 03, "Zuschlagen können"). It answers for this moment, not for the buff's whole time.

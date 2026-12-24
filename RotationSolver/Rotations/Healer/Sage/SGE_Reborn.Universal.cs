@@ -10,9 +10,9 @@ public sealed partial class SGE_Reborn : SageRotation
 		(HasSwift || IsLastAction(ActionID.SwiftcastPvE)) && SwiftLogic && MergedStatus.HasFlag(AutoStatus.Raise)
 		&& RunningSwiftGoesToRaise;
 
-	// Set while the aim is the pull upkeep: the barrier then goes on the tank rather than on whoever the
-	// action's own targeting picks.
-	private bool _eukrasiaDiagnosisForTank;
+	// Whom the barrier goes on while the aim is the pull upkeep or a pause in the fight; default leaves it to the
+	// action's own targeting.
+	private TargetType _eukrasiaDiagnosisOn;
 
 	// Set while the aim is Eukrasian Dosis before it is due because no spell with a cast time can start (concept 03, "C6"):
 	// the dosis then skips its refresh window.
@@ -53,6 +53,31 @@ public sealed partial class SGE_Reborn : SageRotation
 		UsePreEukrasianDiagnosis && (InCombat || HasHostilesInMaxRange)
 		&& TryPullUpkeepOnTank(EukrasianDiagnosisPvE, PreEukrasianDiagnosisMinHostiles, PreEukrasianDiagnosisMinWallToWallHostiles,
 			0f, EgeiroPvE, TankBarrierHeld, out _);
+
+	/// <summary>
+	/// In a pause of the fight a barrier costs no damage, and once it breaks it grants the Toxikon that fills a GCD in a
+	/// later move (concept 03, "K6 – Aufbauende Abläufe je Job", A1472): the tank first, whose barrier breaks on the first
+	/// hits after the return, then the sage. Not beyond the three the gauge holds, and not below the MP Lucid Dreaming
+	/// refills from. Where BossModReborn names the end of the pause, only while both GCDs still fit.
+	/// </summary>
+	private bool PauseBarrierDue(out TargetType on)
+	{
+		on = TargetType.Tank;
+		if (!InCombatPause || !AdderstingTrait.EnoughLevel || !EukrasianDiagnosisPvE.IsEnabled
+			|| CurrentMp < Service.Config.LucidDreamingMpThreshold || Addersting + OwnBarriers() >= AdderstingMax
+			|| (PauseEndIn is { } end && end < WeaponRemain + WeaponTotal))
+		{
+			return false;
+		}
+
+		if (EukrasianDiagnosisPvE.CanUse(out _, targetOverride: TargetType.Tank))
+		{
+			return true;
+		}
+
+		on = TargetType.Self;
+		return EukrasianDiagnosisPvE.CanUse(out _, targetOverride: TargetType.Self);
+	}
 
 	public override bool CanHealSingleSpell => base.CanHealSingleSpell && GcdHealsAllowed(GCDHeal);
 

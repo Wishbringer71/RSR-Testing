@@ -3,7 +3,7 @@ namespace RotationSolver.Rotations.Ranged.Dancer;
 [Rotation("Reborn", CombatType.PvE, GameVersion = "7.58", RotationType = RotationType.Reborn)]
 [SourceCode(Path = "main/Rotations/Ranged/Dancer/DNC_Reborn.cs")]
 
-public sealed class DNC_Reborn : DancerRotation
+public sealed partial class DNC_Reborn : DancerRotation
 {
 	#region Config Options
 	[RotationConfig(CombatType.PvE, Name = "Holds Tech Step if no targets in range (Warning, will drift)")]
@@ -291,7 +291,7 @@ public sealed class DNC_Reborn : DancerRotation
 		}
 		else
 		{
-			if (IsBurst && InCombat && TechnicalStepPvE.CanUse(out act, skipAoeCheck: true))
+			if (IsBurst && InCombat && (!InCombatPause || ReturnKnownWithinDance) && TechnicalStepPvE.CanUse(out act, skipAoeCheck: true))
 			{
 				return true;
 			}
@@ -457,7 +457,7 @@ public sealed class DNC_Reborn : DancerRotation
 		}
 
 		// Check for hostiles in range and technical step conditions
-		if (!HasHostilesInRange)
+		if (!HasHostilesInRange && !DanceFitsThePause)
 		{
 			return false;
 		}

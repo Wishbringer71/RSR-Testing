@@ -1061,10 +1061,14 @@ Mit dem Reaper (Enhanced Gallows/Gibbet, Enhanced Cross/Void Reaping) einer von 
 ```
 ├ 1  DoT        Iron Jaws (zwei Zweige: normal + Vorzieh-Refresh)
 ├ 2  Burst      Resonant Arrow / Apex / Radiant Encore / Blast Arrow
-├ 3  AoE        Shadowbite → Wide Volley → Ladonsbite → Quick Nock
-├ 4  DoT        Stormbite / Caustic Bite (je ±Level)
-└ 5  Filler     Refulgent → Straight Shot → Burst Shot
+├ 3  DoT        Stormbite / Caustic Bite, wo der Biss mehr bringt als die Fläche
+├ 4  AoE        Shadowbite → Wide Volley → Ladonsbite → Quick Nock
+├ 5  DoT        Stormbite / Caustic Bite (je ±Level)
+└ 6  Filler     Refulgent → Straight Shot → Burst Shot
 ```
+
+Ein noch nicht gesetzter Biss geht vor die Fläche, solange er bis zum Fall des Gegners mehr bringt (Konzept 03,
+„Fälliger DoT vor dem Flächenzauber“, A1465); unter Barrage nicht.
 
 Slots, die nur der Barde unter den Fernkämpfern belegt (`DispelAbility`): Konzept 02,
 „Physische Fernkämpfer (BRD · MCH · DNC)“, „Wo die Gruppe auseinanderläuft“.

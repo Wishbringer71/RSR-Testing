@@ -220,7 +220,7 @@ public sealed partial class SGE_Reborn : SageRotation
 		{
 			_lastEukrasiaActionAim = _EukrasiaActionAim;
 			_EukrasiaActionAim = null;
-			_eukrasiaDiagnosisForTank = false;
+			_eukrasiaDiagnosisOn = default;
 			_eukrasiaDotWhileCastBlocked = false;
 			StatusHelper.StatusOff(StatusID.Eukrasia);
 		}
@@ -581,7 +581,7 @@ public sealed partial class SGE_Reborn : SageRotation
 		{
 			_lastEukrasiaActionAim = _EukrasiaActionAim;
 			_EukrasiaActionAim = null;
-			_eukrasiaDiagnosisForTank = false;
+			_eukrasiaDiagnosisOn = default;
 			_eukrasiaDotWhileCastBlocked = false;
 			if (HasEukrasia && !InCombat && !HasHostilesInMaxRange)
 			{
@@ -628,7 +628,7 @@ public sealed partial class SGE_Reborn : SageRotation
 			&& EukrasianDiagnosisPvE.CanUse(out _))
 		{
 			SetEukrasia(EukrasianDiagnosisPvE);
-			_eukrasiaDiagnosisForTank = false;
+			_eukrasiaDiagnosisOn = default;
 		}
 		// After the defence shields, ahead of the damage-over-time: in a pull the tank's damage is certain.
 		else if (EukrasianDiagnosisPvE.EnoughLevel && EukrasianDiagnosisPvE.IsEnabled && PullBarrierDue())
@@ -636,8 +636,13 @@ public sealed partial class SGE_Reborn : SageRotation
 			if (_EukrasiaActionAim != EukrasianDiagnosisPvE)
 			{
 				SetEukrasia(EukrasianDiagnosisPvE);
-				_eukrasiaDiagnosisForTank = _EukrasiaActionAim == EukrasianDiagnosisPvE;
+				_eukrasiaDiagnosisOn = _EukrasiaActionAim == EukrasianDiagnosisPvE ? TargetType.Tank : default;
 			}
+		}
+		else if (PauseBarrierDue(out var barrierOn))
+		{
+			SetEukrasia(EukrasianDiagnosisPvE);
+			_eukrasiaDiagnosisOn = _EukrasiaActionAim == EukrasianDiagnosisPvE ? barrierOn : default;
 		}
 		else if (EukrasianDyskrasiaPvE.EnoughLevel && EukrasianDyskrasiaPvE.IsEnabled && (!MergedStatus.HasFlag(AutoStatus.DefenseSingle) && !MergedStatus.HasFlag(AutoStatus.DefenseArea))
 			&& EukrasianDyskrasiaPvE.CanUse(out _))
@@ -738,7 +743,7 @@ public sealed partial class SGE_Reborn : SageRotation
 				return false;
 			}
 
-			if (EukrasianDiagnosisPvE.CanUse(out act, targetOverride: _eukrasiaDiagnosisForTank ? TargetType.Tank : default))
+			if (EukrasianDiagnosisPvE.CanUse(out act, targetOverride: _eukrasiaDiagnosisOn))
 			{
 				return true;
 			}

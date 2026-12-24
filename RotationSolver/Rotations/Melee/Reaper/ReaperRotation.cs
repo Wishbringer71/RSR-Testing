@@ -450,8 +450,7 @@ public partial class ReaperRotation
 	/// done before it. Without a prediction the length of the pause is unknown, and the cast goes.
 	/// </summary>
 	protected static bool SoulsowFitsThePause => InCombatPause
-		&& !(Service.Config.UseBmrTimeline && BMRActive && BMRDowntimeEndIn is > 0f and < float.MaxValue
-			&& BMRDowntimeEndIn < WeaponRemain + ActionID.SoulsowPvE.GetCastTime());
+		&& !(PauseEndIn is { } end && end < WeaponRemain + ActionID.SoulsowPvE.GetCastTime());
 
 	static partial void ModifyPlentifulHarvestPvE(ref ActionSetting setting)
 	{
