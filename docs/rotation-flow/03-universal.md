@@ -7382,19 +7382,25 @@ Phantom Aim“).
   alle Ladungen frei, wenn er Heilung befiehlt (`IBaseAction.AllEmpty`). Für das Kampfende fragt dieselbe Prüfung je
   Aktion, ob eine zurückgehaltene Ladung vor dem Tod des Ziels überhaupt noch in ein eigenes Fenster käme. Wenn nicht,
   ist sie frei („Gebaut (A916)“). Kein Eingriff in die Rotationen.
-- *Wofür eine Ladung zurückgehalten wird:* für den eigenen Burst (Burst-Uhr). Frei ist sie, wenn der Boss stirbt, bevor
-  der nächste eigene Burst kommt (die Uhr des eigenen Bursts, wie *Gebaut* sie nennt; `GetCorrectedTTK`). Das ist eine
-  Annahme: Die Rotationen binden `usedUp` an ihren eigenen Verstärker, nicht an die Burst-Uhr. Kommt
-  der eigene Verstärker vor dem Tod, die Uhr aber danach, gibt K2 eine Ladung frei, die im Verstärker gefallen wäre;
-  Preis: höchstens der Aufschlag des Verstärkers auf einen Einsatz, in einem schmalen Band vor dem Tod. *Offen, mit
-  Preis* (TODO, „Kampfende: Rücklage an das Fenster ihrer Rotation, Ladungen zwischen zwei Rudeln“): Konstruktion – eine
-  Ladung wartet auf das Fenster, an das ihre Rotation sie bindet, und ist frei, wenn dieses Fenster vor dem Tod nicht
-  mehr kommt.
+- *Wofür eine Ladung zurückgehalten wird:* für das Fenster, an das ihre Rotation sie bindet – den eigenen Verstärker (Life
+  Surge unter Lance Charge, Engagement unter Embolden, Ninjutsu unter Kunai's Bane, Gnashing Fang unter No Mercy). Frei ist
+  sie, wenn kein solches Fenster vor dem Tod des Bosses mehr aufgeht (A1467, `OwnWindows`): Ein Verstärker geht noch auf, wenn
+  seine Abklingzeit endet, solange der Boss danach mindestens so lange lebt, wie die Aktion verlangt („Time to kill“; am
+  letzten Boss nichts). Welche Aktion ein Fenster öffnet, sagt „K1, erster Schritt – Grundlagen“, *Was ein Fenster ist*. Hat
+  der Job auf dieser Stufe keines (Maschinist, Schwarzmagier, Dunkelritter, Krieger, Weiser), gilt die Uhr seines Bursts: der
+  gemessene Takt, in dem die Rotation nach der Tinktur fragt (`TinctureClock`, eine Uhr der Klasse `BurstClock` für die Dauer
+  der Tinktur). Diese Uhr allein genügte nicht: Beim Dragoon fragt die Rotation unter Battle Litany alle 120 s, Lance Charge kommt
+  alle 60 s; eine Ladung ging also frei, obwohl ihr Fenster vor dem Tod noch kam. Der Gewinn ist klein: der Aufschlag des
+  Verstärkers auf einen Einsatz, rund 50 Potenz je Boss.
 - *Gegenthese 1 – Dungeon:* Nach einem Rudel kommt das nächste, und die Ladung trägt hinüber. Darum nur am Ende eines
-  Bosses (`IsBossFromTTK`), nicht beim Rudel. Grund: Wie lang der Weg zum nächsten Rudel ist, ist unbekannt; ist er
-  kurz, fehlt die verbrauchte Ladung dort im Burst. Ist er lang, läuft eine zurückgehaltene auf dem Weg über; das ist
-  ungemessen (offen, „Kampfende: Rücklage an das Fenster ihrer Rotation, Ladungen zwischen zwei Rudeln“; Messweg: volle
-  Ladungen bei Pullbeginn im Mitschnitt).
+  Bosses (`IsBossFromTTK`), nicht beim Rudel. *Gemessen* (30 Mitschnitte, alle Spieler, Pausen von 8 bis 120 s zwischen zwei
+  eigenen Treffern, 24.12.2026; enthält auch Pausen im Bosskampf): Auf dem Weg läuft über, was am Ende noch zurückgehalten
+  war – Phlegma 134,6 von 1.512 Einsätzen, Vicewinder 73,9 von 1.187, Double Check und Checkmate je 1,3 %, Shadowbringer 3,9 %; bei
+  den Aktionen, die seine eigene Figur nutzte (Maschinist, Dunkelritter), 1,9 von 583. Je Pause mit einer Ladung sind das bei
+  Phlegma 0,22 Einsätze. *Bilanz:* Eine am Ende des Rudels freigegebene Ladung trifft dort einen oder zwei Gegner
+  (Phlegma III statt Dosis III auf einem: 690 gegen 380, 310 mehr), im nächsten Rudel drei und mehr (statt Dyskrasia II bei
+  dreien: 1380 gegen 510, 870 mehr). Halten bringt 870, Freigeben 310 + 0,22 · 870 = 501; auf zwei Gegnern 846. Freigeben
+  gewinnt auf einem Gegner erst, wo der Überlauf 0,64 einer Ladung übersteigt; so lange Wege sind vorab nicht bekannt. Nicht gebaut.
 - *Gegenthese 2 – Die Zeit bis zum Tod schätzt zu früh:* Stirbt der Boss später, als die Schätzung sagt, fehlt die
   verbrauchte Ladung im nächsten Burst. `GetCorrectedTTK` steuert ihren Fehler nach; was bleibt, ist eine Ladung, die
   eine Abklingzeit früher wiederkommt – der Preis ist klein, weil die Ladung bis zum Burst ohnehin nachlädt, wenn der
@@ -7406,10 +7412,8 @@ Phantom Aim“).
   Schätzung müsste also in vier von fünf Fällen um mehr als den Abstand zum Burst danebenliegen, damit sie schadet.
 - *Gebaut (A916):* In `CooldownCheck`, an der Stelle „Cooldown:ChargesKept“: Eine Fähigkeit mit Ladungen, die nur aus
   Sparsamkeit wartet, geht, wenn der Gegner, den RSR angreift (`HostileTarget`), ein Boss (`IsBossFromTTK`) und der letzte in Reichweite ist
-  und laut `GetCorrectedTTK` stirbt, bevor ihre Ladungen voll wären und bevor der nächste eigene Burst fällig ist
-  (`TinctureClock.SecondsToNext`; unbekannt zählt nur der Überlauf; ob sie dieselbe Uhr ist wie `BurstClock`, die
-  Burst-Uhr aus „Grundlage: wie RSR entscheidet“, ist offen: TODO,
-  „Kampfende: Rücklage an das Fenster ihrer Rotation, Ladungen zwischen zwei Rudeln“). Nicht für freundliche Aktionen
+  und laut `GetCorrectedTTK` stirbt, bevor ihre Ladungen voll wären und bevor ihr Fenster wiederkommt (*Wofür eine Ladung
+  zurückgehalten wird*; ohne Fenster und ohne gemessenen Takt zählt nur der Überlauf). Nicht für freundliche Aktionen
   (Heilung, Schutz – deren letzte Ladung wartet auf Gefahr, Konzept 07, „Gilt für jeden Heiler, nicht nur den Weißmagier“) und nicht für Bewegungsaktionen jeder
   Art (`SpecialType`), auch nicht für den Sprung mit Schaden: Ihre zurückgehaltene Ladung ist der Weg zum nächsten
   Rudel, und ein Boss in der Mitte einer Instanz ist nicht ihr Ende (CLAUDE.md, „Spielweise“, Ansturm mit Ladungen beim

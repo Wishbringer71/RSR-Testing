@@ -22,8 +22,8 @@ public readonly partial struct ActionCooldownInfo
 
 	/// <summary>
 	/// Concept 03, "F · Über den Augenblick hinaus", K2 (A916): charges kept for later go when the boss - the last enemy in
-	/// range - dies by its corrected time to kill before they would cap and before the own burst is due; kept, they would
-	/// be lost with the fight. Not for friendly actions, whose last charge waits for danger, nor for any movement action,
+	/// range - dies by its corrected time to kill before they would cap and before the own damage buff opens another window (A1467); kept, they
+	/// would be lost with the fight. Not for friendly actions, whose last charge waits for danger, nor for any movement action,
 	/// damaging dashes included: their kept charge is the way to the next pack, and a boss halfway through a duty is not its
 	/// end. The boss is the enemy RSR attacks, not the game's target, which for a healer is often a member.
 	/// </summary>
@@ -36,10 +36,19 @@ public readonly partial struct ActionCooldownInfo
 		}
 
 		var ttk = target.GetCorrectedTTK();
-		var burstIn = CustomRotation.TinctureClock.SecondsToNext;
-		if (float.IsNaN(ttk) || ttk >= RecastTimeRemain || (!float.IsNaN(burstIn) && ttk >= burstIn))
+		if (float.IsNaN(ttk) || ttk >= RecastTimeRemain || OwnWindows.OpensBefore(ttk, out var burstIn))
 		{
 			return false;
+		}
+
+		// A rotation keeps charges for its own damage buff; without one at this level, for the burst its clock measures.
+		if (float.IsNaN(burstIn))
+		{
+			burstIn = CustomRotation.TinctureClock.SecondsToNext;
+			if (ttk >= burstIn)
+			{
+				return false;
+			}
 		}
 
 		var id = _action.Info.AdjustedID;

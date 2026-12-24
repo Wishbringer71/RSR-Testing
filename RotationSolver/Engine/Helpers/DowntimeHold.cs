@@ -1,5 +1,3 @@
-using ECommons.ExcelServices;
-
 namespace RotationSolver.Engine.Helpers;
 
 /// <summary>
@@ -16,11 +14,9 @@ internal static class DowntimeHold
 
 	private static readonly List<RaidBuff> _buffs = [];
 
-	// The buff that waits now, and every window buff asked about so far: two of one burst belong together.
+	// The buff that waits now.
 	private static IBaseAction? _held;
 	private static float _heldAt;
-	private static readonly Dictionary<uint, (IBaseAction Action, float Lasts)> _windows = [];
-	private static Job _job;
 
 	// Bounds the loops below: an enemy barely scratched has a time to kill of hours, and no fight lasts longer than this.
 	private const float LongestFight = 1200f;
@@ -30,16 +26,8 @@ internal static class DowntimeHold
 	internal static bool Waits(IBaseAction action, float lasts, float recast, float start, float end, out string why)
 	{
 		why = string.Empty;
-		if (_job != DataCenter.Job)
-		{
-			// The recast groups of another job mean other actions.
-			_job = DataCenter.Job;
-			_held = null;
-			_windows.Clear();
-		}
-
-		_windows[action.ID] = (action, lasts);
-		if (!NearlyReady(action) || AnotherWindowRuns(action))
+		// Two buffs of one burst belong together: once one runs, the other follows.
+		if (!NearlyReady(action) || OwnWindows.AnotherRuns(action))
 		{
 			return false;
 		}
@@ -111,19 +99,6 @@ internal static class DowntimeHold
 	private static bool NearlyReady(IBaseAction action)
 	{
 		return !action.Cooldown.IsCoolingDown || action.Cooldown.RecastTimeRemain < DataCenter.DefaultGCDTotal;
-	}
-
-	private static bool AnotherWindowRuns(IBaseAction action)
-	{
-		foreach (var (id, (other, lasts)) in _windows)
-		{
-			if (id != action.ID && other.EnoughLevel && other.Cooldown.IsCoolingDown && other.Cooldown.RecastTimeElapsedRaw < lasts)
-			{
-				return true;
-			}
-		}
-
-		return false;
 	}
 
 	/// <summary>The seconds of all windows from the first <paramref name="use"/> on that meet the target, each raid buff over

@@ -77,13 +77,6 @@ Mit Tänzer, Barde oder Dragoon und Gelehrtem in der Gruppe steigen Krit- und Di
 Nächster Schritt: messen, ob ein Überschuss wirkt (Mitschnitt aus Kreszentia mit diesen Jobs). Konzept 03, „Ein Verstärker,
 der ihm folgt: Phantom Aim“.
 
-### Kampfende: Rücklage an das Fenster ihrer Rotation, Ladungen zwischen zwei Rudeln · N
-
-K2 gibt eine Ladung nach der Uhr des eigenen Bursts frei (ob `TinctureClock` dieselbe ist wie `BurstClock`, ist offen), die Rotationen binden sie an ihren eigenen Verstärker; ob Ladungen auf dem
-Weg zwischen zwei Rudeln überlaufen, ist ungemessen. Im Kampf: höchstens der Aufschlag eines Verstärkers auf einen
-Einsatz vor dem Tod des Bosses. Nächster Schritt: Loop zur Konstruktion, Messung am Mitschnitt. Konzept 03, „K2 –
-Kampfende: Grundlagen“.
-
 ### K4: Messmittel für einen verbrauchten Sofortzauber vor der Bewegung · N
 
 Ob ein Zaubernder seinen begrenzten Sofortzauber kurz vor einer Bewegung im Stehen verbraucht und dann einen GCD

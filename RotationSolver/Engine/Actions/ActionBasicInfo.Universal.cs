@@ -211,7 +211,7 @@ public readonly partial struct ActionBasicInfo
 	/// A buff that opens a window: it ends before its action is back. One that is kept up all the time (Storm's Eye, Darkside,
 	/// Standard Finish) and a finish of a dance that already runs have none, nor has a song, whose worth is the Repertoire.
 	/// </summary>
-	private bool IsOwnDamageWindow(out float window, out float recast)
+	internal bool IsOwnDamageWindow(out float window, out float recast)
 	{
 		recast = 0f;
 		if (!IsOwnDamageBuff() || !ActionTooltip.TryStatedDuration(AdjustedID, out window))
