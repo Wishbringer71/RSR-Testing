@@ -139,6 +139,7 @@ public partial struct ActionTargetInfo(IBaseAction action)
 			}
 		}
 
+		AddOtherSide(validTargets, skipStatusProvideCheck, skipTargetStatusNeedCheck, type, targetOverride, targetFilter);
 		AddSpikedTargets(validTargets, skipStatusProvideCheck, skipTargetStatusNeedCheck, targetFilter);
 		LeaveParrying(validTargets);
 

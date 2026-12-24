@@ -226,11 +226,12 @@ public partial struct ActionTargetInfo
 			return FindTargetArea(canTargets, canAffects, Range, Player.Object, targetOverride, skipAoeCheck);
 		}
 
+		canTargets = ForMoveCommand(canTargets, type, targetOverride, out var named);
 		List<IBattleChara> targetsList = [.. GetMostCanTargetObjects(canTargets, canAffects, skipAoeCheck ? 0 : AreaCount.Of(action))];
 
 		var commandTargeting = commandTarget?.TargetingType;
 		var dotOrder = DotSpreadOrder(skipStatusProvideCheck, targetOverride, commandTargeting);
-		var target = FindTargetByType(targetsList, type, HealRatio, action.Setting.SpecialType, targetOverride, action.Setting.IsFriendly, InstantHeal, commandTargeting, dotOrder);
+		var target = named ?? FindTargetByType(targetsList, type, HealRatio, action.Setting.SpecialType, targetOverride, action.Setting.IsFriendly, InstantHeal, commandTargeting, dotOrder);
 		if (target == null)
 		{
 			return null;

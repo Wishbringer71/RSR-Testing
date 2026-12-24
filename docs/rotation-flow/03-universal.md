@@ -5103,9 +5103,7 @@ Shukuchi (Ninja) und Cloud Skim (Beastmaster, alle fünf Fassungen) bewegen den 
   3 Yalm) nicht. Ihr Text nimmt den Bewegungsbefehl aus („Not limited: a move-forward command"), und diese Zielwahl läuft nur
   auf ihn: für die Bodenziele, für die Sprünge mit Schaden (`HostileMovingAttack`) und für Freundessprünge ohne
   Fokus. Upstream setzte die Grenze dort im Oktober 2026 (6b52e1dfd). Der Text bindet: Dort begrenzt nur die Reichweite
-  der Aktion (A520). Im Kampf: Auf „Move Forward" springen Intervene, Gewissenstritt oder Icarus ohne Fokus auf den
-  entferntesten Kandidaten im Kegel, nicht nur auf einen bis 3 Yalm. Vorstöße auf Gegner (`HostileMovingForward`) nehmen
-  auf den Befehl dein Ziel.
+  der Aktion (A520). Welches Ziel ein Sprung auf den Befehl nimmt, regelt „Sprung zu einem Ziel auf den Befehl“.
 
 *Optionen, Abwägung im Kampf und Falsifikation (Ort am Boden):*
 - (0) Nullvariante, die Zielwahl einer Bodenheilung (Fall A520): Der Ort lag an einem gespeicherten Punkt, an der
@@ -5122,7 +5120,20 @@ Shukuchi (Ninja) und Cloud Skim (Beastmaster, alle fünf Fassungen) bewegen den 
   besteht; ohne Kandidaten volle Reichweite in Blickrichtung wie (B). Sie bringt den Bezug von A und die Weite von B und
   beseitigt die Bedrohung von A. *Preis:* Der Befehl springt auch, wo niemand steht; ihn halten dort nur BossModReborn und
   die Bodenprüfung.
-- *Dieselbe Regel für Sprünge zu einem Ziel:* Lehnt die Prüfung auf „Move Forward“ das entfernteste Ziel ab, gilt das
+- *Sprung zu einem Ziel auf den Befehl* (A1503): PvE und PvP gleich. Zuerst gilt das Ziel, auf das du zeigst: bei Aktionen zu einem Mitglied oder zu
+  Freund und Feind das Mitglied im Fokus, sonst dein angewähltes Ziel, soweit die Aktion es trifft. Ohne beides springst du zum
+  entferntesten Kandidaten im Kegel vor dir; steht dort keiner, bleibst du stehen. Aktionen zu Freund oder Feind (Icarus,
+  Thunderclap, Slither) haben Mitglieder und Gegner als Kandidaten. Ein Gegner, der noch nicht kämpft, zählt nur, wenn du ihn angewählt hast.
+  - *Fall A1503:* In PvE lief der Befehl ohne die Zielwahl für Bewegung; nur das Kontrollfenster zeigte sie. Gewissenstritt und
+    Icarus sprangen ohne Fokus zum Mitglied, das die Zielreihenfolge nennt, ab Werk das mit den meisten LP und damit meist zum Tank, auch
+    wenn er hinter dir stand. Icarus nahm nie einen Gegner, auch nicht den angewählten Boss; Thunderclap und Slither in PvE nie ein Mitglied, in PvP nie einen Gegner:
+    Jede Aktion hatte nur eine der beiden Seiten als Kandidaten. Beim abgelehnten Landepunkt blieb der Sprung in PvE ganz aus.
+  - *Optionen:* (0) wie im Fall. (A) nur das angewählte Ziel, sonst nichts: Ohne Ziel wäre der Befehl tot, und Gewissenstritt trifft einen Gegner nie. (B) gebaut.
+  - *Preis:* Hast du den Boss angewählt und willst mit Icarus zu einem Mitglied, musst du es anwählen oder in den Fokus nehmen.
+  - *Falsifikation:* (1) *Kein Defekt:* widerlegt am Text von „Movement target angle“, der den Kegel verspricht, und am Wirktext von Icarus, der beide Ziele nennt.
+    (2) *Option falsch:* wenn du den Gegner im Ziel hast und trotzdem meist zum Mitglied willst; dagegen steht der Fokus, der vorgeht. (3) *Ausgeliefert, und nichts ändert
+    sich?* Bei Schadenssprüngen auf den angewählten Gegner: Sie trafen ihn schon.
+- *Abgelehntes Ziel bei Sprüngen zu einem Ziel:* Lehnt die Prüfung auf „Move Forward“ das entfernteste Ziel ab, gilt das
   nächstnähere im Kegel, das sie besteht. Hat der Spieler das abgelehnte Ziel selbst angewählt oder im Fokus, bleibt der
   Sprung aus: Ein anderes Ziel hat er nicht gemeint.
 - *Falsifikation:* (1) Kein Defekt? Widerlegt am Fall A520. (2) Option falsch? Wäre sie, wenn „Move Forward“ einen

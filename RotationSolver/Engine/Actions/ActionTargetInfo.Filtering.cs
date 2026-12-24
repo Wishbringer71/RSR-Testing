@@ -99,7 +99,7 @@ public partial struct ActionTargetInfo
 							return IsHostiletarg;
 						}
 					}
-					else
+					else if (!DataCenter.MergedStatus.HasFlag(AutoStatus.MoveForward))
 					{
 						var filtered = new List<IBattleChara>();
 						foreach (var t in battleChara)

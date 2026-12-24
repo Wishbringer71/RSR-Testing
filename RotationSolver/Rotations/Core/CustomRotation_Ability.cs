@@ -409,6 +409,9 @@ public partial class CustomRotation
 		IBaseAction.AllEmpty = true;
 		if (DataCenter.MergedStatus.HasFlag(AutoStatus.MoveForward) && Player != null && !StatusHelper.PlayerHasStatus(false, StatusID.Bind))
 		{
+			// The target of a leap on the command: the one the player points at, else the farthest in the cone before him
+			// (concept 03, "Bewegung zu einem Ort am Boden", A1503).
+			IBaseAction.TargetOverride = TargetType.Move;
 			if (ActiveDutyRotation?.MoveForwardAbility(nextGCD, out act) == true)
 			{
 				return true;
@@ -417,6 +420,7 @@ public partial class CustomRotation
 			{
 				return true;
 			}
+			IBaseAction.TargetOverride = null;
 		}
 		IBaseAction.ShouldEndSpecial = false;
 

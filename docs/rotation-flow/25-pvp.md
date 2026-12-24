@@ -332,7 +332,7 @@ Jump (29494, „Executes a jump to a location 15 yalms behind you“) trägt es 
   3.000 Potenz, bis 25 y).
 - *Sprung zu einem Gruppenmitglied* (`FriendlyMovingForward`): Guardian.
 - *Zu Freund oder Feind* (`HostileFriendlyMovingForward`): Thunderclap, Slither, Icarus und Aetherial Manipulation
-  (Schwarzmagier; „Rush to a target's side“, Freund oder Feind).
+  (Schwarzmagier; „Rush to a target's side“, Freund oder Feind). Kandidaten sind Mitglieder und Gegner (Konzept 03, „Sprung zu einem Ziel auf den Befehl“).
 - *Fester Sprung nach vorn* (`FixedDistanceMoveForward`, Weite aus dem Wirktext): En Avant 10 y, Smudge, Hell's Ingress
   und Epicycle je 15 y.
 - *Fester Sprung zurück:* Elusive Jump 15 y.

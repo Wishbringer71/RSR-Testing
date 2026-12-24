@@ -42878,6 +42878,15 @@ Konzept 03 den Anfang des Punkts „Wann“ entfernt (mein Bearbeitungsskript er
 *Vorhersage:* In einer PvP-Partie als Dragoon liegen im ACT-Mitschnitt zwischen Geirskogul (29491) und Nastrond (29492) mindestens zwei Waffenfertigkeiten.
 *Prüfgrad:* statisch, Compile. Im Spiel nicht beobachtet.
 
+### A1503 · „Move Forward“: Sprünge zu einem Ziel nehmen dein Ziel, sonst den Kegel vor dir; Icarus erreicht auch Gegner (24.12.2026)
+
+*Befund:* Beim Abgleich des Mönchs in PvP aufgefallen. (1) Jeder Sprung zu Freund oder Feind hatte nur die Seite als Kandidaten, die seine Einstufung nennt: Icarus in PvE sowie Thunderclap, Slither, Icarus und Aetherial Manipulation in PvP nur Mitglieder, Thunderclap und Slither in PvE nur Gegner. Die Stelle, die das angewählte Ziel beider Seiten vorzieht, fand die andere Seite nie. (2) In PvE lief der Befehl ohne die Zielwahl für Bewegung; der Kegel aus „Movement target angle“ galt nur im Kontrollfenster. Gewissenstritt und Icarus gingen ohne Fokus zum Mitglied der Zielreihenfolge, auch hinter dem Spieler. Damit griff in PvE auch die Regel aus A1447 nicht, nach einem abgelehnten Landepunkt das nächste Ziel im Kegel zu nehmen.
+*Behoben:* Beide Seiten sind Kandidaten: immer das Ziel, auf das der Spieler zeigt (angewählt, Mitglied im Fokus), alle übrigen auf den Bewegungsbefehl und für Regeln, die ihr Ziel selbst nennen. Der Befehl setzt in PvE dieselbe Zielwahl wie in PvP: angewähltes Ziel, sonst der entfernteste Kandidat im Kegel. Gegner, die noch nicht kämpfen, zählen dabei nur angewählt. Trajectory und Winged Glide sind auf den Befehl ohne angewähltes Ziel nicht mehr auf den eingestellten Abstand begrenzt, wie sein Text sagt. Der Sprung am Ende des Countdowns nennt seinen Gegner selbst.
+*Eigener Fehler:* A1349 und A1447 beschrieben diese Zielwahl als wirksam; in PvP fehlten die Gegner bei Sprüngen zu Freund oder Feind, in PvE die Zielwahl ganz.
+*Preis:* Mit angewähltem Boss springt Icarus zum Boss; für ein Mitglied muss es angewählt oder im Fokus sein.
+*Vorhersage:* Im ACT-Mitschnitt eines Kampfes als Weiser trifft Icarus (24295) auf den Befehl das angewählte Ziel, als Schwarzmagier trifft Gewissenstritt (155) ohne Mitglied im Fokus oder im Ziel eines, das vor der Figur steht.
+*Prüfgrad:* statisch, Compile. Im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

@@ -272,7 +272,8 @@ public partial class CustomRotation
 		}
 
 		// A dash that may also go to a party member picks the focus target first; it has to land on the enemy.
-		return dash.CanUse(out act) && dash.Target.Target?.GameObjectId == target.GameObjectId;
+		return dash.CanUse(out act, targetFilter: static t => t.GameObjectId == Svc.Targets.Target?.GameObjectId)
+			&& dash.Target.Target?.GameObjectId == target.GameObjectId;
 	}
 
 	/// <summary>

@@ -161,6 +161,7 @@ public partial class CustomRotation
 			}
 			if (DataCenter.MergedStatus.HasFlag(AutoStatus.MoveForward))
 			{
+				IBaseAction.TargetOverride = TargetType.Move;
 				if (ActiveDutyRotation?.MoveForwardGCD(out act) == true)
 				{
 					if (act is IBaseAction b && ObjectHelper.DistanceToPlayer(b.Target.Target) > 5)
