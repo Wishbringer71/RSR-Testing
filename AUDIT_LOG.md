@@ -43658,6 +43658,18 @@ Bei 6400 sind es 89, 117 und 84 MP, rund eine halbe Sekunde. A1482 hatte den Ver
 *Prüfgrad:* Nachspielen an Mitschnitten, Compile; im Spiel nicht beobachtet. *Vorhersage:* Im nächsten ACT-Mitschnitt fällt sein Lucid Dreaming bei 5500 bis 6400 MP, wenn die Einstellung ab Werk steht. Die Vorhersage von A1482 (7000 bis 8000) entfällt.
 *Release-Text:* Überblick vorangestellt, Abschnitte nach ihrem Inhalt benannt; `CHANGELOG.md` führt die Einträge unter 7.5.8.30+wsh1.
 
+### A1567 · Release 7.5.8.30+wsh1 und neuer Arbeits-Branch (24.12.2026)
+
+- *Auftrag:* „ci auf github einmal laufen lassen“, „danach branch zu main, compile, release, neuer branch“ (24.12.2026).
+- *CI:* `build.yaml` per `workflow_dispatch` an dc7f20db8 grün (Lauf 51642579389, 103 von 103 Schritten, darunter der Build und die Prüfung der Verweise fertig gebauter Bibliotheken). Danach kam A1566 (Lucid Dreaming ab 6400 MP);
+  `build.yaml` am neuen Kopf 0faf01fd2 grün (Lauf 51645612851, vom Fertigmelden des PR ausgelöst).
+- *main:* PR #33 gemergt (c97888020); der Baum ist gleich dem geprüften Kopf, deshalb kein dritter Lauf. Upstream 7.5.8.30 war davor ganz enthalten.
+- *Release:* `publish.yaml` per `workflow_dispatch` mit 7.5.8.30+wsh1 grün (Lauf 51647796762, windows-latest). Das Release zeigt auf c97888020, trägt `latest.zip` (5.412.417 Bytes, über die Release-API gemessen) und den Text (105.134 Zeichen).
+- *Neuer Branch:* `claude/fixes-after-7.5.8.30` von `main`. `fork-changes-in-play.md` übernimmt alle 364 Einträge des Release-Texts nach Thema und nennt 7.5.8.30+wsh1; neu sind die Abschnitte „PvP“ und „Settings, windows and languages“.
+  Überholte Absätze sind ersetzt, unter ihnen der Abbruch von Einzelheilungen, die Rangfolge der Reinigung, die Haltungen im Pull und vor dem Burst, Pyretic, Tränke und Tinkturen und im Crucible die Regeln zu Kompass, Gauge und Laden. `fork-changes-since-last-release.md` beginnt neu bei 7.5.8.30+wsh1.
+- *Löschfall:* `claude/fixes-after-7.5.8.25` ist vollständig gemergt; das Löschen von Refs ist dieser Sitzung gesperrt.
+- *Prüfgrad:* Workflow-Läufe, Release und Anhang über die API gemessen; das Paket ist nicht im Spiel geladen. Die Übernahme ist per Skript auf Vollständigkeit geprüft (Zuordnung, Wörter, Optionsnamen, Zahlen) und in Teilen gelesen.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
