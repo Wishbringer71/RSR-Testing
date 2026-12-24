@@ -77,19 +77,6 @@ Mit Tänzer, Barde oder Dragoon und Gelehrtem in der Gruppe steigen Krit- und Di
 Nächster Schritt: messen, ob ein Überschuss wirkt (Mitschnitt aus Kreszentia mit diesen Jobs). Konzept 03, „Ein Verstärker,
 der ihm folgt: Phantom Aim“.
 
-### Dragoon: Piercing Talon im Opener für ein Ziel, das vor dem Pull nicht erreichbar ist · N
-
-Ein Ziel, das erst mit dem Pull anwählbar wird, trifft der Dragoon erst nach dem Weg zu Fuß; The Balance führt dafür
-einen Opener mit Piercing Talon. Nächster Schritt: Loop gegen die Lagen, in denen der Sprung am Ende des Countdowns
-das Ziel nicht erreicht. Konzept 03, „Countdown und Notfallslot“.
-
-### Sprünge der Nahkämpfer: Landeseite am Pull, Wall-to-wall als Option · N
-
-Der Sprung am Ende des Countdowns landet vor dem Boss, und ohne Modul sieht die Landeprüfung keinen Frontalangriff;
-sein Vorschlag Wall-to-wall ist mit seiner Sicherheitsregel verworfen statt als Option ab Werk aus geprüft. Nächster
-Schritt: Loop mit Optionen (0), (a), (b) und dem Preis am Pull. Konzept 02, „Der Sprung zum Ziel am Ende des
-Countdowns“.
-
 ### Tooltips: drei Zeilen zu je 25 Wörtern gegen den Maßstab von 25 Wörtern · N
 
 Die Regel lässt 75 Wörter je Tooltip zu, der Maßstab (Windows UX Guide) 25 für den ganzen Infotip; längere werden

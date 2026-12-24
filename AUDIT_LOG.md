@@ -42586,6 +42586,10 @@ Konzept 03 den Anfang des Punkts „Wann“ entfernt (mein Bearbeitungsskript er
 
 *Defekt:* Wer nie eine Rotation gewählt hat, hatte ihre Werte unter dem leeren Schlüssel, und lesen und schreiben durfte ihn die erste gerade ladbare. Scheiterte der Konstruktor der Standardrotation, liefen ihre Werte bei der einspringenden mit (etwa die Benediktion-Schwelle), und deren Änderungen landeten bei ihr. *Geändert:* Geschrieben wird immer unter der Wahl oder dem vollen Typnamen; den leeren Schlüssel liest nur die erste eingetragene Rotation ohne `[ExtraRotation]` des Jobs und der Kampfart (`RotationUpdater.OwnsUnchosenValues`), ob geladen oder nicht. Im Baum ist das je Job und Kampfart genau eine; keine Option heißt in PvE- und PvP-Rotation desselben Jobs gleich. *Preis:* Ein Build vor A1459 sieht nur die Werte von davor. *Prüfgrad:* Code, Compile; nicht beobachtet, kein Vorfall belegt.
 
+### A1460 · Nahkämpfer am Pull: keine Eröffnung mit Piercing Talon, kein selbsttätiger Sprung ins Rudel (24.12.2026)
+
+*Nur Konzept, Code unverändert.* (1) Dragoon, Piercing Talon vor dem Pull: verschiebt die ganze Folge um 1,25 bis 1,65 s (200 bis 265 Potenz) für 200 Potenz; The Balance nennt beide Eröffnungen vergleichbar. Wird das Ziel erst mit dem Pull anwählbar, geht Piercing Talon schon heute, weil die Warteregel nur greift, wenn der Spieler schnell genug herankommt; die Prämisse des TODO, er treffe erst zu Fuß, war falsch. (2) Landeseite des Sprungs: Zu Fuß kommt der Spieler an derselben Stelle an. (3) Wall-to-wall: Zwei bis drei Schritte weiter ins Rudel erreichen dieselben Gegner wie der Sprung; eine Option sparte rund eine halbe Sekunde je Rudel und kostete die Ladung für den Weg zum nächsten. *Prüfgrad:* Rechnung aus Wirktexten und Modell (`melee_gapcloser_model.py`), Code gelesen; Laufgeschwindigkeit und Sperre des Sprungs sind Annahmen.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

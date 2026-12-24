@@ -3032,12 +3032,16 @@ Reassemble und Air Anchor beim Maschinisten. Beim Trank liegen einige um Sekunde
 nach dem zweiten GCD, Dancer im Kampf statt bei −1 s); seine 30 s decken die Fenster in beiden Fällen. Monk, Viper und
 Dragoon springen am Ende des Countdowns ans Ziel, wenn es außerhalb der Nahkampfreichweite steht; die Regel gilt nur für
 diese Nahkämpfer und steht in Konzept 02, „Der Sprung zum Ziel am Ende des Countdowns“. Dragoon sonst: Standard-Opener
-ohne Vorlauf, True Thrust zum Pull, Trank nach dem zweiten GCD. Die Variante mit Piercing Talon für ein Ziel, das vor
-dem Pull nicht erreichbar ist (laut The Balance mit vergleichbarem Schaden), ist nicht gebaut, und das Archiv nennt
-keinen Grund. [Schätzung: Ein entferntes Ziel überbrückt der Sprung; für ein Ziel, das erst mit dem Pull anwählbar wird,
-fehlt sie.] *Offen, mit Preis* (TODO,
-„Dragoon: Piercing Talon im Opener für ein Ziel, das vor dem Pull nicht erreichbar ist“): Ein solches Ziel trifft der
-Dragoon erst, wenn er zu Fuß ankommt.
+ohne Vorlauf, True Thrust zum Pull, Trank nach dem zweiten GCD.
+
+*Die Variante mit Piercing Talon zum Pull* (The Balance, Dragoon Openers, Stand 27.06.2026, Patch 7.5, wörtlich gelesen
+24.12.2026) gilt einem Ziel, an das niemand vor dem Pull in Nahkampfreichweite darf; der Schaden sei vergleichbar, und eine
+einzige Eröffnung für alles sei ebenso gut. Sie ist im Countdown nicht gebaut (A1460): Piercing Talon mit 200 Potenz ginge rund 0,85 s vor dem Pull und
+schöbe True Thrust auf 1,65 s danach; mit dem Sprung fällt er 0 bis 0,4 s danach. Das sind 1,25 bis 1,65 s oder ein halber bis
+zwei Drittel GCD Verschiebung der ganzen Folge, bei rund 400 Potenz je GCD also 200 bis 265 gegen 200. Wird das Ziel erst mit dem Pull
+anwählbar, geht der Sprung nicht, weil RSR im Kampf nur auf Befehl springt; Piercing Talon geht dann ohne eigene Regel, sobald
+das Ziel angreifbar und der Spieler außer Reichweite ist und nicht so schnell herankommt, dass der Nahkampf-GCD mehr bringt
+(„C4“, `MeleeWorthWaitingFor`).
 
 Den Rollen-Notfall stellt `CustomRotation.EmergencyAbility` für jeden Job; welche Jobs eine eigene Notfallaktion haben,
 steht in Konzept 02, „Wo die Gruppe auseinanderläuft“, bei Tanks und Nahkämpfern.

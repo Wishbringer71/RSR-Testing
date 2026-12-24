@@ -596,12 +596,11 @@ Anzeige des Spiels.
   holen. Zum Pull hat der Gegner noch nichts gewirkt, und die Position eines Nahkämpfers ist dann am Ziel (sein
   Hinweis). Wer zum Pull bewusst Abstand hält – ein Gegner, der zum Kampfbeginn springt oder zurückstößt –, schaltet die
   Einstellung ab. Vor dem Sprung prüft „Check where movement actions land" (ab Werk an) den Landepunkt gegen die
-  Gefahrenzonen von BossModReborn und den Boden von vnavmesh (Konzept 03, „Sicherheit des Landepunkts“, A934). *Offen,
-  mit Preis* (TODO, „Sprünge der Nahkämpfer: Landeseite am Pull, Wall-to-wall als Option“): Der Sprung endet am
-  Trefferkreis des Ziels auf der Seite, von der er kommt; am Pull ist das die Seite der wartenden Gruppe, vor dem Boss,
-  bis der Tank ihn dreht. Ohne Modul kennt die Landeprüfung keinen Frontalangriff, und zum Pull hat ein Modul noch keine
-  Gefahrenzone gemeldet. Preis: Ein Frontalangriff als erste Aktion des Bosses trifft den Nahkämpfer, der vorn gelandet
-  ist; wie oft Bosse so eröffnen, ist unbelegt.
+  Gefahrenzonen von BossModReborn und den Boden von vnavmesh (Konzept 03, „Sicherheit des Landepunkts“, A934).
+- *Landeseite:* Der Sprung endet am Trefferkreis des Ziels auf der Seite, von der er kommt, am Pull also vor dem Boss, bis
+  der Tank ihn dreht. Zu Fuß kommt er an derselben Stelle an, 0,4 bis 2,8 s später; ein Frontalangriff als erste Aktion
+  träfe ihn dort ebenso. Den Unterschied macht nur ein Angriff in genau dieser Zeitspanne, und kein Weg des Spielers führt in ihr auf
+  die andere Seite. Es bleibt bei der Einstellung (A1460).
 - *Nicht gebaut:* eine Schwelle an der Stelle, ab der der Sprung schneller ist als die Schritte. Sie bräuchte die
   Laufgeschwindigkeit und die Animationssperre des Sprungs, die keine Quelle nennt; messen ließen sich beide erst aus
   früheren Sprüngen und Wegen. Der Unterschied ist höchstens 0,4 s einmal je Pull, der Gewinn darüber Sekunden.
@@ -610,20 +609,24 @@ Anzeige des Spiels.
   Fernangriff kurz vor dem Pull, beim Dark Knight The Blackest Night und Unmend, Konzept 03,
   „Countdown und Notfallslot“).
 
-**Sein Vorschlag Wall-to-wall: offen; RSR springt im Kampf nur auf seinen Befehl.** Ein Sprung auf einen Gegner eines
-gesammelten Rudels bringt die Flächenangriffe (5 y um den Spieler) an fast alle: Modell, 5 Gegner im Umkreis 4 y, im
-Mittel 4,6 bis 4,8 erreicht, beim Halt am ersten erreichbaren Gegner 2,5; der Sprung zum mittigsten Gegner bringt
-gegenüber dem eigenen Ziel nur bei lockeren Rudeln mehr (6 y: 4,1 gegen 3,4). Auf seinen Befehl (Vorwärtsbewegung)
-springt RSR zum Ziel und holt damit den Großteil. Automatisch im Kampf landet der Sprung wie am Pull auf der Seite, von
-der er kommt, vor Gegnern, die zum Tank schauen („Warum seine Regel zur Bewegung nicht dagegen steht“); wie oft
-Trash-Gruppen frontal angreifen, ist unbelegt. *Offen, mit Preis* (TODO,
-„Sprünge der Nahkämpfer: Landeseite am Pull, Wall-to-wall als Option“): Seine Sicherheitsregel trägt die Voreinstellung,
-nicht das Verwerfen: Wo ein Spieler Schaden gegen Sicherheit anders gewichten kann, wird die Wahl eine Option mit seiner
-Regel als Voreinstellung (CLAUDE.md, „Spielweise“); für Anstürme mit Ladungen im Kampf gilt ebenso
-„als Option, ab Werk aus“. Optionen: (0) nur auf Befehl (Nullvariante); (a) eine Option, ab Werk aus, für den Sprung in
-ein gebundenes Rudel, mit der Landeprüfung und dem Preis ohne Modul im Text der Option; (b) Verwerfen mit einem Grund,
-der nicht seine Regel ist. Im Kampf: Wer im Rudelzug mittig herauskommen will, hat ohne Option nur den Befehl, und beim
-Halt am ersten Gegner erreichen die Flächen im Modell 2,5 statt 4,6 bis 4,8 von 5 Gegnern.
+**Sein Vorschlag Wall-to-wall: RSR springt ins Rudel auf seinen Befehl, nicht von selbst** (A1460). Ein Sprung auf einen
+Gegner eines gesammelten Rudels bringt die Flächenangriffe (5 y um den Spieler) an fast alle: Modell, 5 Gegner im Umkreis
+4 y, im Mittel 4,6 bis 4,8 erreicht, beim Halt am ersten erreichbaren Gegner 2,5. Der Befehl zur Vorwärtsbewegung holt
+das.
+
+*Optionen:* (0) nur auf Befehl; (a) eine Option, ab Werk aus, die von selbst springt; (b) der Befehl wählt den mittigsten Gegner.
+*Gewählt:* (0). Der Grund ist nicht die Sicherheitsregel, sondern der Nutzen im Kampf:
+- Den Abstand zwischen 2,5 und 4,8 Gegnern schafft nicht der Sprung, sondern wo der Spieler stehen bleibt. Zwei bis drei
+  Schritte weiter ins Rudel (3 y, rund eine halbe Sekunde) erreichen dasselbe ohne Ladung und ohne Animationssperre, und
+  Sofortangriffe laufen dabei weiter. Die Option sparte diese halbe Sekunde je Rudel.
+- Sie nähme die Ladung, die beim Rudelzug den Anschluss an den Tank hält, aus demselben Grund, aus dem der Ansturm der
+  Tanks im Kampf zurückgehalten wird („Ansturm der Tanks im Kampf“).
+- Sie gälte nur Monk und Viper: Der Flächenangriff des Dragoons ist eine Linie vor ihm und trifft vom Rand mehr als aus der
+  Mitte; Gyoten kostet Kenki, Shukuchi und Hell's Ingress zielen auf einen Ort.
+- (b) brächte im lockeren Rudel (6 y) 4,1 statt 3,4 Gegner, nähme dem Befehl aber, was sein Text zusagt: das Ziel, das der
+  Spieler gewählt hat, oder die größte Entfernung (Konzept 03, „Bewegung zu einem Ort am Boden“).
+*Gegenthese:* „Wer Schaden gegen Sicherheit anders gewichtet, braucht eine Option.“ Das gilt, wo die Option Schaden bringt;
+hier bringt derselbe Weg zu Fuß ihn ebenso.
 
 ### Positionals: wo stehen, wer bewegt, wann True North
 
