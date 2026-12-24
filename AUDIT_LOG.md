@@ -43626,6 +43626,25 @@ laufende Rotation und die des Inhalts lesen ihre Optionen gleich danach. (3) Let
 
 *Prüfgrad:* am Code gelesen, Compile; im Spiel nicht beobachtet.
 
+### A1565 · Code-Review der Änderungen seit 30947fd06 und Quellenabgleich (24.12.2026)
+
+*Umfang des Reviews:* 470 von 470 C#-Dateien, die sich zwischen 30947fd06 und 428d32f3a geändert haben, jeder Hunk gelesen, in sechs Teilen von je einem unabhängigen
+Prüfer (LLM). Einschränkung: Die umgebende Funktion wurde nicht überall mitgelesen; Sprachdateien und zwei Dateien mit reinen Einstellungsattributen prüfte nur ein Skript.
+
+*Ergebnis:* 26 Befunde und zwei Vermutungen, jeder am Code geprüft. Behoben mit A1554 bis A1564; dort steht je Befund Wirkung und Preis. Kein Defekt war der Vermerk zu den
+Tankbuster-Markern, die ein anderer Gegner setzt (A1338; Begründung in A1563).
+
+*Geprüft ohne Defekt:* Der Knopfdruck prüft seit A1284 auch in PvP, ob ein Status das Handeln bestraft; vorher war PvP ausgenommen. Unter den Status, die der Text
+(22 Zeilen des Blatts) oder die eingebaute Liste (31 Zeilen) nennt, beschreibt keiner eine PvP-Aktion; es sind Mechaniken von Gegnern. Trüge ein Spieler dort einen, wäre das Halten richtig.
+
+*Quellen:* 52 geprüft, 49 unverändert, zwei neu ausgewertet, eine nicht erreichbar (Landelor/XelsCombatAI).
+- *BossmodReborn* eeefd1076 bis 0d49a80c0 (42 Dateien, nur Kampfmodule aus Dawntrail; Rahmen und Schnittstelle unverändert): Serien gruppenweiter Treffer melden jeden Schlag neu
+  (Fafnir, Schattenlord, M03N, M04N, M07N), Zeitpunkte sind berichtigt (M02N 6,3 statt 8,3 s), Tankbuster in M06N, M07N und M09N als solche gekennzeichnet, gruppenweite Treffer in M08S erstmals gemeldet. *Im Kampf:* Minderung und Heilung
+  treffen dort den richtigen Schlag. RSR liest es ohne Änderung mit. Die Blickliste bleibt gleich (101 Blicke, 3 umgekehrte).
+- *Dalamud* e77897956 bis 9ba2d91da: nur Plugin-Installer und Übersetzung. Keine Wirkung.
+
+*Prüfgrad:* gelesen, Prüfskripte, Compile; die Korrekturen aus dem Review sah kein zweiter Prüfer.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

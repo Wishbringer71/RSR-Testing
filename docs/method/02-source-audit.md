@@ -71,6 +71,10 @@ Aus den Befunden der bisherigen Loops; jede mit dem Fall, an dem sie auffiel.
 Nicht gelesen: Dateien, die der Fork nicht ändert und auf denen keine seiner Regeln ruht, und der Inhalt fremder Rotationen. Der lesende Durchgang ist die Arbeit
 eines LLM; jeden Befund belegt der Code, „ohne Befund“ belegt nur, dass keiner gesehen wurde.
 
+**Code-Review vom 24.12.2026 (428d32f3a gegen 30947fd06):** 470 von 470 geänderten C#-Dateien, jeder Hunk gelesen, in sechs Teilen von je einem
+unabhängigen Prüfer (LLM); jeder Befund danach am Code geprüft, die zutreffenden behoben (A1554 bis A1564). Die umgebende Funktion las nicht jeder Prüfer überall;
+Sprachdateien und zwei Dateien mit reinen Einstellungsattributen prüfte nur ein Skript. Die Korrekturen selbst sah kein zweiter Prüfer.
+
 ### Mechanische Durchgänge vom 12.11.2026 (alle Dateien)
 
 | Durchgang | Werkzeug | Stand | Ergebnis |
