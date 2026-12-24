@@ -692,3 +692,4 @@ turn you away from the real one. Now only a cast that ends with the marker count
   In 104 of 270 recorded moments in which the hits together would kill, neither the invulnerability nor the priority of the
   heal saw it. It now sees all of them.
 - An action you switch off no longer blocks the ones that wait for it. Among them: raises without Swiftcast, a tank's ranged attack to pick up an enemy without Provoke, Kerachole and Druochole without Taurochole, the Bard's other buffs without Battle Voice, Hypercharge without one of the tools, Ten Chi Jin without Kunai's Bane, and the Blue Mage's burst without Moon Flute.
+- When RSR pauses on purpose, its way out of a stalled rotation no longer breaks the pause: Phantom Flurry runs to its finisher, and Passage of Arms and Collective Unconscious stand until the announced hit.

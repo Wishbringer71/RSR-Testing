@@ -43243,6 +43243,18 @@ Konzept 03 den Anfang des Punkts „Wann“ entfernt (mein Bearbeitungsskript er
 
 *Prüfgrad:* Code gelesen, Compile, Prüfskripte. Im Spiel nicht beobachtet.
 
+### A1541 · Der Ausweg der Dynamischen Rotation achtet jede absichtliche Pause (24.12.2026)
+
+*Befund:* `GCD()` gibt aus neun Gründen absichtlich keinen GCD. `DynamicFallback` kannte davon drei (gesendeter Schritt, Mudra, Wehr in PvP). Bei den übrigen sechs griff nach einem freien GCD der stärkste Schadens-GCD: Phantom Flurry (Blaumagier) endete vor seinem Abschluss, Waffengang und Collective Unconscious vor dem angekündigten Treffer, Himmlischer Schild in Orbonne vor seinem Schlag; dazu die Sperre aus „NoCasting“ und in PvP die Pause für Genesung. Beobachtet ist davon keiner: In zwölf Spuren vom 05. bis 22.12.2026 steht keine der Zeilen „instead of none“ unter einem solchen Status.
+
+*Behoben:* `_gcdHeldOnPurpose`: `GCD()` setzt es vor den Pausen und löscht es vor der Wahl; der Ausweg greift nur ohne es. Die Einzelprüfungen im Ausweg entfallen. Die Pause für Genesung in PvP gilt nur noch, solange Genesung angewählt ist; abgewählt hätte sie unter halben LP nie geendet, und bisher löste sie nur der Ausweg.
+
+*Preis:* keiner; jede Pause endet mit ihrem Status, dem Treffer oder der Aktion, auf die sie wartet.
+
+*Vorhersage:* keine maschinenlesbare; die Spur nennt den laufenden Kanal in der Zeile nicht.
+
+*Prüfgrad:* Code, Compile, Prüfskripte. Im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

@@ -13,6 +13,9 @@ public partial class CustomRotation
 	private readonly HashSet<uint> _ownGcds = [];
 	// The fallback has stepped in and the rotation has chosen no GCD since: the same hold goes on (A1449).
 	private bool _holdGoesOn;
+	// GCD() gave none because RSR pauses on purpose - a channel kept, a mechanic that forbids acting - not because the
+	// rotation's conditions refused every GCD (A1541).
+	private bool _gcdHeldOnPurpose;
 
 	private IAction? OwnGcdOrFallback(IAction? own)
 	{
@@ -33,9 +36,8 @@ public partial class CustomRotation
 	/// a fight for longer than a GCD and the rotation chose none - its own conditions hold every GCD, as the samurai's Kenki
 	/// guards did for 28 s (A923, A925). Then the rotation's damage GCD with the highest potency its text states goes that the
 	/// game takes now, asked without the rotation's own conditions but with every central check. Not during a sequence a
-	/// foreign GCD breaks (mudras, Ten Chi Jin, dance steps), nor while the rotation waits for a step it has sent to show
-	/// (<see cref="WaitingForActionUpdate"/>, under which GCD() holds on purpose; D2 would bypass that hold, A1052), not under
-	/// the own Guard in PvP while the setting holds every action there, not an action that costs the life (Final Sting and
+	/// foreign GCD breaks (mudras, Ten Chi Jin, dance steps), nor while GCD() pauses on purpose (a sent step still to show, a
+	/// mechanic that forbids acting, a channel kept until its hit, Guard and Recuperate in PvP; A1052, A1541), not an action that costs the life (Final Sting and
 	/// Self-destruct state the highest potency), and not while a raise is due. A GCD the rotation has chosen before goes ahead
 	/// of the others, and once the fallback has stepped in, the next GCD of the same hold comes without the wait (A1449).
 	/// An action whose button shows another one of this rotation is passed over for that one, whose own target and movement
@@ -51,8 +53,7 @@ public partial class CustomRotation
 
 		if (DataCenter.DefaultGCDTotal <= 0f || GcdIdleWatch.IdleSeconds <= 0f
 			|| (!_holdGoesOn && GcdIdleWatch.IdleSeconds < DataCenter.DefaultGCDTotal)
-			|| DataCenter.DeathTarget != null || WaitingForActionUpdate || Player is not { } player
-			|| (DataCenter.IsPvP && Service.Config.PvpGuardControl && HasPVPGuard)
+			|| DataCenter.DeathTarget != null || _gcdHeldOnPurpose || Player is not { } player
 			|| StatusHelper.PlayerHasStatus(true, StatusID.Mudra, StatusID.TenChiJin, StatusID.StandardStep, StatusID.TechnicalStep))
 		{
 			return null;

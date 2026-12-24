@@ -28,6 +28,9 @@ public partial class CustomRotation
 			}
 		}
 
+		// Every return from here to the choice below is a pause RSR makes on purpose; the way out of a stall keeps it (A1541).
+		_gcdHeldOnPurpose = true;
+
 		if (WaitingForActionUpdate || DataCenter.MergedStatus.HasFlag(AutoStatus.NoCasting))
 		{
 			return null;
@@ -68,11 +71,13 @@ public partial class CustomRotation
 
 		// Only while Recuperate can go: with its MP reserve for Purify a GCD held without it would wait for nothing (concept 25,
 		// "PvP: Gemeinsame Aktionen", A756).
-		if (Player != null && DataCenter.IsPvP && Service.Config.PvpGcdLockControl && Player.GetEffectiveHpPercent() < 50f
+		if (Player != null && DataCenter.IsPvP && Service.Config.PvpGcdLockControl && Presses(RecuperatePvP) && Player.GetEffectiveHpPercent() < 50f
 			&& RecuperatePvPAllowed())
 		{
 			return null;
 		}
+
+		_gcdHeldOnPurpose = false;
 
 		try
 		{

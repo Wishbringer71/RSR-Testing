@@ -32,10 +32,6 @@ Code-Review; was diese finden, kommt wieder hierher und in dieselbe Reihenfolge,
 `ComputeTTK` lässt Proben mit 100 % aus. Nach einer Zeit bei vollen LP rechnet sie den Fall ab einem alten Stand kurz unter voll und
 sieht ihn um ein Vielfaches zu langsam. Nächster Schritt: Varianten im Heilmodell, dann Umbau. Konzept 08.
 
-### Dynamische Rotation bricht gehaltene Kanäle · N
-Der Rückfall nach einem GCD ohne Aktion fragt die bewussten Pausen in `GCD()` nicht: Phantom Flurry endet vor seinem Abschluss,
-Passage of Arms vor dem Treffer. Ort: `DynamicFallback`. Nächster Schritt: Loop. Konzept 03.
-
 ### Status mit Laufzeit, der 0 s zeigt, gilt als endlos · N
 Kurz vor dem Ende zeigt der Client 0 s; drei Leser nehmen das als „ohne Ende“ (`TankbusterVulnerabilityRemaining`, `StatusesOf`,
 die Heilung über Zeit). Folge: Provoke ohne Grund, Tankbuster bis zu eine Sekunde zu klein geschätzt. Nächster Schritt: Loop.

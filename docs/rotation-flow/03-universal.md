@@ -4698,11 +4698,19 @@ annimmt (D2).
   Absicht, und D2 höbe den Halt sonst auf; beim Ninja greift D2 dort ohnehin nicht, weil jeder Mudra die Abklingzeit der
   Waffenfertigkeiten von 0,5 s mit auslöst und damit die Leerlaufstrecke beendet, Action 2259 und 18805, xivapi v2,
   12.12.2026; A1052),
-  solange RSR in PvP unter dem eigenen Guard anhält (jede Aktion beendet ihn), und solange eine Wiederbelebung als nächste Aktion ansteht.
+  in jeder anderen Pause, die `GCD()` mit Absicht macht (A1541), und solange eine Wiederbelebung als nächste Aktion ansteht.
   Eine Aktion, die laut Wirktext den Wirker kampfunfähig macht, nimmt der Ausweg nie (Blaumagier: Final Sting und
   Self-destruct); sonst gilt er für jeden Job, auch die begrenzten, und in PvP (A1449). Die Rotation eines Inhalts
   (Kreszentia, Bozja) ist keine eigene Rotation, sondern eine Schicht über der des Jobs; der Ausweg fragt die GCDs des
   Jobs.
+- *Absichtliche Pausen gelten auch für den Ausweg (A1541):* `GCD()` gibt keinen GCD, solange „NoCasting“ steht (BossModReborns Halt vor Pyretisch und gleichartigen
+  Mechaniken, ein Wirken der Liste „Gaze/Stop“), Himmlischer Schild einen Treffer abfängt (Kloster von Orbonne), Waffengang oder Collective Unconscious auf den
+  angekündigten Treffer warten, Phantom Flurry läuft, ein Mudra-Schritt fällig ist, in PvP Wehr steht oder unter halben LP Genesung
+  zuerst geht. Jede davon dauert länger als einen GCD oder darf es, und jeder GCD beendete sie: Phantom Flurry verlöre seinen
+  Abschluss, Waffengang den Block für die Gruppe vor dem Treffer. `GCD()` merkt sich deshalb, ob es vor der Wahl angehalten hat, und der
+  Ausweg greift dann nicht. Eine neue Pause dort gilt ohne weiteres Zutun auch für ihn. *Verworfen:* jede Pause im Ausweg
+  einzeln wiederholen; so fehlten sechs von neun. *Preis:* keiner; jede Pause endet mit ihrem Status, dem Treffer oder der Aktion, auf die sie
+  wartet. In PvP wartet die Pause für Genesung nur, solange Genesung angewählt ist, sonst endete sie unter halben LP nie.
 - *Eine anhaltende Sperre füllt D2 ohne neue Wartezeit (A1449):* Hat der Ausweg gegriffen und wählt die Rotation seither keinen GCD selbst,
   gilt die Sperre als dieselbe, und der nächste kommt, sobald der GCD frei steht. Sobald die Rotation wieder einen GCD wählt oder der Kampf
   endet, gilt wieder die volle Strecke. Grund: Die Strecke unterscheidet eine Sperre von einem Augenblick ohne Wahl; ist die Sperre
@@ -4721,9 +4729,9 @@ annimmt (D2).
   Sperre wiederholt der Ausweg den Kombo-Beginn, ohne Sen aufzubauen (Wirktexte 36963 und 7481, xivapi, 17.12.2026).
   Ein verlorener GCD wiegt trotzdem mehr als ein Überlauf einer Leiste: Ein Kombo-Schlag trägt ein Vielfaches der
   Potenz von 10 Kenki (Shinten 250 für 25 Kenki). Bedrohung – eine Rotation, die absichtlich keinen GCD wählt;
-  RSRs absichtliche Pausen sind zentrale Prüfungen (Blick, Kanal, Bewegungssperre, Wiederbelebung) und bleiben, und eine
-  Rotation, die auf einen gesendeten Schritt wartet, meldet das selbst (`WaitingForActionUpdate`, Upstream 207d2414c);
-  D2 hält dann.
+  RSRs absichtliche Pausen sind zentrale Prüfungen (Blick, Kanal, Bewegungssperre, Wiederbelebung) oder stehen am Anfang
+  von `GCD()`; beide halten auch D2. Eine Rotation, die auf einen gesendeten Schritt wartet, meldet das selbst
+  (`WaitingForActionUpdate`, Upstream 207d2414c).
 - *Bilanz:* beide; D1 ohne Preis außer einem Druck, D2 mit dem Preis eines nicht gewollten GCD gegen einen Stillstand.
 
 **Falsifikation**
@@ -4742,7 +4750,7 @@ annimmt (D2).
 |---|---|---|---|---|---|
 | R1 | Geht etwas nicht, kommt eine Alternative (19.11.) | nach einer Ablehnung durch das Spiel wird die Aktion bis zur Annahme nicht mehr gewählt | D1 | statisch | „dynamic rotation: … refused by the game“ |
 | R2 | dieselbe | nach höchstens einem leeren GCD je Sperre ein Schadens-GCD, sofern das Spiel einen annimmt und keine zentrale Prüfung hält | D2 | statisch | „dynamic rotation: … instead of none“; zwischen zwei solchen Zeilen derselben Sperre höchstens eine GCD-Länge und ein Bild |
-| R3 | Sicherheit vor Schaden | jede zentrale Prüfung gilt auch im Ausweg | D2 | Code | – |
+| R3 | Sicherheit vor Schaden | jede zentrale Prüfung und jede absichtliche Pause von `GCD()` gilt auch im Ausweg | D2 | Code | keine Zeile „instead of none“ unter einem gehaltenen Kanal |
 | R4 | Alle Jobs (Universell zuerst) | an einer Stelle für jede Rotation | `BaseAction`, `CustomRotation_Invoke` | Code | Zeilen bei mehreren Jobs |
 
 **Tragende Annahmen**

@@ -2236,7 +2236,7 @@
   },
   {
    "file": "RotationSolver/Rotations/Core/CustomRotation_GCD.cs",
-   "code": "if (Player != null && DataCenter.IsPvP && Service.Config.PvpGcdLockControl && Player.GetEffectiveHpPercent() < 50f",
+   "code": "if (Player != null && DataCenter.IsPvP && Service.Config.PvpGcdLockControl && Presses(RecuperatePvP) && Player.GetEffectiveHpPercent() < 50f",
    "values": [
     "50"
    ],
