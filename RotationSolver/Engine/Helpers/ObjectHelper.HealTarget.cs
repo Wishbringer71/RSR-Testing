@@ -45,14 +45,31 @@ public static partial class ObjectHelper
 	}
 
 	/// <summary>
+	/// Whether this member is near death as he stands: the line of <see cref="IsInCriticalClass(IBattleChara)"/> without the
+	/// forecast. For a verdict on what a decision led to; the forecast says where he is heading, and a member at full health
+	/// can be heading below the line (concept 07, "Der letzte Ausweg", A1568).
+	/// </summary>
+	internal static bool StandsNearDeath(this IBattleChara battleChara)
+	{
+		return battleChara.IsUnprotectedForHealing()
+			&& !battleChara.IsLostToReportedHit()
+			&& battleChara.GetReportedEffectiveHpPercent() <= Service.Config.HealthForDyingTanks * 100f;
+	}
+
+	/// <summary>
 	/// <see cref="GetEffectiveHpPercent"/> carried forward to the moment a heal begun now would land.
 	/// </summary>
 	internal static int GetForecastEffectiveHpPercent(this IBattleChara battleChara)
 	{
-		var percent = battleChara.ReportedLoss() == 0 || battleChara.MaxHp == 0
+		return (int)(battleChara.GetReportedEffectiveHpPercent() * battleChara.GetForecastSurvivingShare());
+	}
+
+	/// <summary>Effective health in percent after the damage the server already reported and the health bar does not show yet.</summary>
+	internal static float GetReportedEffectiveHpPercent(this IBattleChara battleChara)
+	{
+		return battleChara.ReportedLoss() == 0 || battleChara.MaxHp == 0
 			? battleChara.GetEffectiveHpPercent()
 			: battleChara.GetEffectiveHpAfterReport() * 100f / battleChara.MaxHp;
-		return (int)(percent * battleChara.GetForecastSurvivingShare());
 	}
 
 	/// <summary>

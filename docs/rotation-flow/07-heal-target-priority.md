@@ -76,7 +76,7 @@ geprüft, nicht im Spiel beobachtet („Grenzen des Nachweises“).
 | L2 | Wie viel Schaden voraussichtlich entsteht (10.12.) | gemessene Anteile aller Treffer in der Reichweite, zusammengezählt, gegen die vorausberechnete effektive Gesundheit; ungemessen frei, auch ein Wurf ohne Listeneintrag, dessen Fläche das Mitglied erreicht, von einem Gegner oder einem unanwählbaren Hilfsobjekt | *Was gilt*, „Wie viel fehlt“; „Ungelistete Flächenwürfe im letzten Ausweg“ | Code; Fall 13.12., 12:02:56 | „… measured survivable“, „last-resort heal freed …“ |
 | L3 | Frisch Wiederbelebte nur bei Schaden danach, nicht für den eigenen frühen Angriff (10.12.) | im Fenster ab Status 418 bis zu seinem ursprünglichen Ende zählt nur Schaden danach, auch nach einer frühen Aktion | *Was gilt*, „Nach der Wiederbelebung“ | Code; Fall 09.12., 11:45 | keiner im Protokoll; Fall nachrechenbar am Mitschnitt |
 | L4 | Nicht das Mittel erster Wahl (10.12.) | die günstigere Sofortheilung statt der teuersten, wo ihre gemessene Heilmenge mehr als das Fehlende deckt, und dann sofort: Tetragrammaton statt Benediktion, Revitalisierung statt Weise Voraussicht, Druochole statt Taurochole, Kongruenz statt der letzten Ladung Essenzielle Würde | *Was gilt*, „Nicht das Mittel erster Wahl“; „Die günstigere Sofortheilung je Heiler“ | Code | „last-resort heal covered …“ |
-| L5 | Kein Supergau, im Spiel lernen (14.11.) | steht das Mitglied nach einem Halt tot oder kritisch da, irgendwann vom Landen bis eine GCD-Länge danach, auch wenn der Kampf dazwischen endet und es tot ist, gilt jeder Treffer, auf dem der Halt ruhte, im Gebiet als ungemessen; eine Deckung, die so endete, gilt im Gebiet nicht mehr | *Was gilt*, „Lernen im Spiel“ | Code | „… hold underestimated …“, „… cover failed …“ |
+| L5 | Kein Supergau, im Spiel lernen (14.11.) | steht das Mitglied nach einem Halt tot da oder mit seiner Gesundheit jetzt an der Linie der kritischen Klasse, irgendwann vom Landen bis eine GCD-Länge danach, auch wenn der Kampf dazwischen endet und es tot ist, gilt jeder Treffer, auf dem der Halt ruhte, im Gebiet als ungemessen; eine Deckung, die so endete, gilt im Gebiet nicht mehr | *Was gilt*, „Lernen im Spiel“ | Code | „… hold underestimated …“, „… cover failed …“ |
 | L6 | Sicherheit vor Schaden, gewichtet (Spielweise) | Linie der kritischen Klasse als Rest; im Zweifel (ungemessen, Marker, Tankbuster aus BossModReborn) frei | *Was gilt*, „Wie viel fehlt“ | Code | – |
 | L7 | Aggro ist Gefahr (seine Vorgabe, A180, wie L1; sein Vorschlag vom 10.12. sagt dasselbe: „erst bei aggro oder schadensevent müsste stärker geheilt werden, damit es überstanden werden kann“) | greift ein Gegner das Mitglied an, gilt der Schaden in der Reichweite als ungemessen: Autoangriffe, Sofortaktionen ohne Zauberleiste, Folgetreffer und DoT-Ticks; gemessene Autoangriffe ersetzen das nicht | „Autoangriffe im letzten Ausweg“ | Code; Nachstellung am Mitschnitt 09.12. | – |
 
@@ -195,12 +195,17 @@ kein Heil-GCD mehr erreicht, Gesundheit fehlt.
   ein Fehlbetrag besteht. Die übrigen Heiler: „Die günstigere Sofortheilung je Heiler“.
 - *Lernen im Spiel* (`code.md`, „Entscheidung zur Laufzeit“): Hält die Regel die Vollheilung zurück, weil ein gemessener
   Treffer überlebbar schien, merkt sie sich Mitglied, jeden Treffer, auf dem der Halt ruht, und seine Landezeit. Ist das
-  Mitglied tot oder in der kritischen Klasse, irgendwann vom Landen eines Treffers bis eine GCD-Länge danach, gilt dieser
-  Treffer im Gebiet als ungemessen – das Verhalten ohne die Regel. Alle Treffer, nicht nur der größte: Ruhte der Halt auf
+  Mitglied tot oder dem Tod nahe, irgendwann vom Landen eines Treffers bis eine GCD-Länge danach, gilt dieser
+  Treffer im Gebiet als ungemessen – das Verhalten ohne die Regel. *Dem Tod nahe* heißt: ohne Unverwundbarkeit und mit
+  seiner Gesundheit samt Schild, nach Abzug des gemeldeten Schadens, höchstens an `HealthForDyingTanks`
+  (`StandsNearDeath`). Die Vorausschau der kritischen Klasse zählt hier nicht: Sie sagt, wie es bis zur nächsten Heilung
+  weiterginge, und gehört in die Wahl der Heilung; ob der Halt gescheitert ist, sagt, was geschah. Mit ihr standen
+  Mitglieder mit 65, 76 und 100 % ihrer Gesundheit als gescheitert da – drei von sechs Fehlschlägen aller Spuren bis zum
+  24.12.2026 –, Tetragrammaton zählte im ganzen Gebiet nicht mehr, und Benediktion ging, wo es gereicht hätte. Alle Treffer, nicht nur der größte: Ruhte der Halt auf
   zweien, und der kleinere war unterschätzt, hielte er sonst beim nächsten Mal allein wieder. Jeder Stand, nicht nur der
   am Ende: Fiel das Mitglied auf 3 % und fing die dann freie Benediktion es auf, stünde es am Ende über der Linie, und
   der Halt wiederholte sich. Ebenso die Deckung: Hielt Tetragrammaton die Benediktion zurück, und steht das Mitglied von
-  der Reichweite bis eine GCD-Länge danach tot oder kritisch da, zählt die Deckung im Gebiet nicht mehr. Jeder Schritt
+  der Reichweite bis eine GCD-Länge danach tot oder dem Tod nahe da, zählt die Deckung im Gebiet nicht mehr. Jeder Schritt
   schreibt eine Zeile in `DefenseTrace.log` („last-resort heal held …“, „… covered …“, „… underestimated …“, „… cover
   failed …“). Endet der Kampf, gilt ein Halt, dessen Treffer gelandet ist, als gescheitert, wenn das Mitglied tot ist; die
   übrigen verfallen. Stirbt es am Halt und die Gruppe in den Sekunden danach, lernte die Regel sonst nichts, und der
@@ -534,7 +539,9 @@ Status, dessen Wirktext „is healing party members“ sagt (`StatusHelper.IsHea
 - *Falsifikation:* (1) Kein Defekt? Widerlegt an der Messung. (2) Option falsch? Sie wäre es, wenn die Fläche schwächer
   heilte als ein HoT; sie heilt gleich viel. (3) Ausgeliefert, und nichts ändert sich? Das träfe zu, wenn der Tick ohne
   Status käme; der Mitschnitt nennt ihn bei jedem, und RSR liest dasselbe Ereignis. Die Spur schreibt je Fläche, die zu
-  heilen beginnt, eine Zeile „area heal“ mit Status und Restzeit.
+  heilen beginnt, eine Zeile „area heal“ mit Status und Restzeit – im ersten Durchlauf, in dem ein Mitglied den Status
+  trägt, weil der erste Tick vor der Statusliste ankommt (39 von 44 Zeilen nannten sonst 0,0 s). Trägt ihn bis zum
+  nächsten fälligen Tick keines, gehört die Fläche einer anderen Gruppe, und die Zeile sagt das.
 
 ## Ohne Gefahr trägt der HoT
 

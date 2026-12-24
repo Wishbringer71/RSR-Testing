@@ -43670,6 +43670,36 @@ Bei 6400 sind es 89, 117 und 84 MP, rund eine halbe Sekunde. A1482 hatte den Ver
 - *Löschfall:* `claude/fixes-after-7.5.8.25` ist vollständig gemergt; das Löschen von Refs ist dieser Sitzung gesperrt.
 - *Prüfgrad:* Workflow-Läufe, Release und Anhang über die API gemessen; das Paket ist nicht im Spiel geladen. Die Übernahme ist per Skript auf Vollständigkeit geprüft (Zuordnung, Wörter, Optionsnamen, Zahlen) und in Teilen gelesen.
 
+### A1568 · Letzter Ausweg: Der Halt gilt nur als gescheitert, wenn das Mitglied dem Tod nahe steht (24.12.2026)
+
+**Anlass:** Upload vom 24.12.2026 (Build afcb4b7c3); Vorhersage `last-resort-cover-held` (A1040) traf nicht ein.
+
+**Befund:** Zwei Zeilen „last-resort heal cover failed“ nannten Mitglieder mit 65 % (18:36:29) und 76 % (20:01:54). Über alle
+Spuren bis heute: sechs Fehlschläge, drei echt (6 %, zweimal tot), drei falsch (65, 76, 100 %). Ursache: `ScoreHolds` fragte
+`IsInCriticalClass`, und die liest die Vorausschau. Sie sagt, wohin die Gesundheit läuft, wenn niemand heilt; ob der Halt
+gescheitert ist, sagt nur, was geschah.
+
+**Wirkung im Kampf:** Nach einem falschen Fehlschlag zählte Tetragrammaton im ganzen Gebiet nicht mehr als Deckung, und
+Benediktion ging, wo Tetragrammaton gereicht hätte; 180 s später fehlte sie. Für einen angekündigten Treffer galt dasselbe Urteil
+(„hold underestimated“): Er zählte danach als ungemessen und gab die Vollheilung immer frei.
+
+**Änderung:** `StandsNearDeath` – ohne Unverwundbarkeit, Gesundheit samt Schild nach dem gemeldeten Schaden höchstens an
+`HealthForDyingTanks`. `ScoreHolds` liest sie; die Zeile nennt dieselbe Gesundheit, über die geurteilt wird.
+
+**Verworfen:** nur der Tod – ein Mitglied bei 3 %, das die Benediktion auffängt, lehrte dann nichts. Eine höhere Linie – sie
+hätte keinen Bezug zum Spiel.
+
+**Gleiche Bauart geprüft:** `HotCarry` liest die kritische Klasse mit der Zusatzbedingung, dass die Gesundheit fiel; in 14
+Spuren 510 Halte, kein Fehlschlag. Unverändert.
+
+**Preis:** Ein Mitglied, das nach dem Halt knapp über der Linie steht und erst nach der Frist stirbt, lehrt nichts – wie bisher.
+
+*Vorhersage:* `last-resort-verdict-near-death` – jede Zeile „cover failed“ und „hold underestimated“ nennt „dead“ oder unter
+50 %; die drei falschen lagen bei 65 bis 100 %.
+
+**Prüfgrad:** Compile, Prüfskripte (`check_emergency_heal_threat.py` mit sechs neuen Fehlerfällen, schlägt am alten Stand an).
+Im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

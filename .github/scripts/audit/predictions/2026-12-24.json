@@ -1,0 +1,23 @@
+[
+ {
+  "id": "last-resort-verdict-near-death",
+  "archive": "A1568",
+  "kind": "each",
+  "situation": "last-resort heal (cover failed|hold underestimated): ",
+  "match": "(dead|at ([0-9]|[1-4][0-9])\\s?%) without "
+ },
+ {
+  "id": "area-series-clean-beside-vulnerable",
+  "archive": "A1569",
+  "kind": "present",
+  "situation": "area cast landed: .* #48882 from ",
+  "match": "area series .* #48882: over, .* in all - one clean reading"
+ },
+ {
+  "id": "hit-series-whole-length",
+  "archive": "A1570",
+  "kind": "each",
+  "situation": "hit series .* #44399 ended: .*learned [0-9]+\\s?%$",
+  "match": "#44399 ended: 5 hits, "
+ }
+]
