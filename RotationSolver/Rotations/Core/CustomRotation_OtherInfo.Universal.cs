@@ -109,8 +109,8 @@ public partial class CustomRotation
 	/// Whether a damage over time on <paramref name="target"/> is worth putting on again before it is due, because no spell
 	/// with a cast time can start (<see cref="CastStartBlocked"/>) and the GCD would otherwise stay empty. With R seconds left
 	/// of its duration D it pushes the next refresh back by D - R and so saves the share (D - R) / D of a later filler, for
-	/// the MP of a whole GCD. It goes while that share is at least the share of the MP between a full bar and Lucid
-	/// Dreaming's line the healer has spent: with a full bar always, at the line never (A1450). It yields while the filler
+	/// the MP of a whole GCD. It goes while that share is at least the share the healer has spent of the MP one Lucid
+	/// Dreaming gives back: with a full bar always, once more than that is gone never (A1450, A1482). It yields while the filler
 	/// heal would heal, which only runs when no attack does (concept 03, "Ein DoT vor seiner Zeit").
 	/// </summary>
 	/// <param name="dot">The damage over time, with its <see cref="ActionSetting.Dot"/> duration and target statuses.</param>
@@ -122,9 +122,29 @@ public partial class CustomRotation
 			return false;
 		}
 
-		// A line at the full bar or above asks for Lucid Dreaming at any time and says nothing about need: the empty bar then.
-		var line = Service.Config.LucidDreamingMpThreshold < player.MaxMp ? Service.Config.LucidDreamingMpThreshold : 0;
-		return gain >= (player.MaxMp - player.CurrentMp) / (float)(player.MaxMp - line);
+		return gain >= (player.MaxMp - player.CurrentMp) / (float)(player.MaxMp - LucidRefillsFrom(player.MaxMp));
+	}
+
+	// One potency of Lucid Dreaming's tooltip is ten MP: 55 a tick there, 550 measured in 30 logs (750 with the 200 of
+	// natural regeneration).
+	private const float MpPerPotency = 10f;
+
+	private static float _lucidRefill;
+
+	/// <summary>
+	/// The MP from which one Lucid Dreaming fills the bar again, never above the player's line for it: over it MP are to
+	/// spare for what heals and raises do not need (concept 18, "Wiederbelebung, Verbrauchsgüter, MP", A1482). Without a
+	/// readable tooltip the line itself, and the empty bar where that says nothing.
+	/// </summary>
+	private protected static float LucidRefillsFrom(uint maxMp)
+	{
+		if (_lucidRefill <= 0f && ActionTooltip.TryStatedDamageOverTime((uint)ActionID.LucidDreamingPvE, out var tick, out var seconds))
+		{
+			_lucidRefill = tick * MpPerPotency * seconds * 1000f / DotTickTracker.TickMs;
+		}
+
+		var line = Math.Min(Service.Config.LucidDreamingMpThreshold, maxMp - _lucidRefill);
+		return line < maxMp ? Math.Max(0f, line) : 0f;
 	}
 
 	/// <summary>

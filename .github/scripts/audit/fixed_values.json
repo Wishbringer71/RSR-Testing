@@ -4594,6 +4594,36 @@
    "status": "exception",
    "loop": "A1478",
    "reason": "every second spell is the strong one (Dualcast); redmage_balance_model.py: a gain of 2.6 to 4.5 per GCD costs nothing"
+  },
+  {
+   "file": "RotationSolver/Configuration/Configs.cs",
+   "code": "private readonly int _lucidDreamingMpThreshold = 8000;",
+   "values": [
+    "8000"
+   ],
+   "status": "exception",
+   "loop": "A1482",
+   "reason": "Default of a setting: under about 8,100 MP one Lucid Dreaming does not overflow while a healer keeps casting (3,850 from it, 1,400 of regeneration, about 3,400 spent in its 21 s); replayed on 30 logs, the runs short of a raise's MP level off there."
+  },
+  {
+   "file": "RotationSolver/Rotations/Core/CustomRotation_OtherInfo.Universal.cs",
+   "code": "private const float MpPerPotency = 10f;",
+   "values": [
+    "10"
+   ],
+   "status": "exception",
+   "loop": "A1482",
+   "reason": "The game states Lucid Dreaming as potency 55 and gives 550 MP a tick, measured in 30 logs (750 with the 200 of natural regeneration); no sheet names the factor."
+  },
+  {
+   "file": "RotationSolver/Rotations/Core/CustomRotation_OtherInfo.Universal.cs",
+   "code": "_lucidRefill = tick * MpPerPotency * seconds * 1000f / DotTickTracker.TickMs;",
+   "values": [
+    "1000"
+   ],
+   "status": "exception",
+   "loop": "A1482",
+   "reason": "Milliseconds in a second."
   }
  ]
 }

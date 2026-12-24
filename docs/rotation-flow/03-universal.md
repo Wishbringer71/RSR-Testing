@@ -941,8 +941,8 @@ R)/D der ersparten Erneuerung, zuzüglich (D − R)/D der MP des Füllers, der i
 MP kostet der frühe DoT also immer die vollen MP eines GCD und bringt (D − R)/D eines Füllers. Je MP ist er damit für
 jedes R über 0 schlechter als der Füller im Stand, um den Faktor (D − R)/D; er lohnt, soweit die MP nicht gebraucht
 werden. Maß ist deshalb der MP-Stand (A1450): Der frühe DoT geht, wenn sein Ertrag (D − R)/D mindestens so groß ist wie
-der Teil der Spanne zwischen voller Leiste und der Linie für Lucid Dreaming („Use Lucid Dreaming below this MP“, ab Werk
-6000), den der Heiler schon verbraucht hat. Bei voller Leiste geht jeder, denn die nächste Erholung liefe sonst über; bei
+der Teil der Spanne zwischen voller Leiste und dem Stand, von dem aus ein Lucid Dreaming sie wieder füllt (6150, höchstens
+„Use Lucid Dreaming below this MP“; Konzept 18), den der Heiler schon verbraucht hat. Bei voller Leiste geht jeder, denn die nächste Erholung liefe sonst über; bei
 8000 MP geht er in der zweiten Hälfte seiner Laufzeit, unter der Linie keiner. Beispiel Astrologe bei 9000 MP mit
 R = 20 s: 10/30 × 270 = 90 Potenz statt eines leeren GCD; bei 6500 MP und demselben R bleiben die 400 MP für Heilung und
 Wiederbelebung (2400 MP). Astrologe: Combust III 70 je 3 s über 30 s, 400 MP, Fall Malefic
@@ -7857,8 +7857,8 @@ ist.
     2,5 s Schläge.
   - *Weiser, Eukrasian Diagnosis:* Bricht ihr Schild, gibt sie eine Ladung für Toxikon (Merkmal Addersting, ab Stufe 66,
     höchstens drei), den Sofortzauber für die Bewegung. In der Pause geht sie auf den Tank, dann auf den Weisen, solange
-    offene Schilde und Ladungen zusammen unter drei bleiben und die MP über der Linie von „Use Lucid Dreaming below this
-    MP“ liegen. Der Schild des Tanks bricht an den ersten Hieben nach der Rückkehr, der eigene am nächsten Raidwide.
+    offene Schilde und Ladungen zusammen unter drei bleiben und die MP nicht unter dem Stand liegen, von dem aus ein Lucid
+    Dreaming die Leiste wieder füllt (6150; Konzept 18, „Wiederbelebung, Verbrauchsgüter, MP“). Der Schild des Tanks bricht an den ersten Hieben nach der Rückkehr, der eigene am nächsten Raidwide.
     Nutzen: je Ladung ein GCD in der Bewegung, der sonst leer bleibt (380 Potenz; andere Weise ließen 2.930 von 18.343
     GCDs in der Bewegung leer, „K4 – Bewegung: Sofortzauber für eine vorhergesagte Bewegung aufheben“), dazu 540 Potenz Schild.
     The Balance rät dasselbe (Sage Basic Guide, wörtlich gelesen 24.12.2026). Preis: die MP; bricht der Schild in 30 s nicht, war er umsonst.

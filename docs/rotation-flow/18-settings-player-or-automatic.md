@@ -33,7 +33,7 @@ sind, die durch routinen und ingame auswertungen besser geregelt werden können.
 - **Eingeordnet ist der Bestand vom 25.10.2026 im damaligen Profil.** Die übrigen Zahlen, die eine Spieltatsache tragen,
   haben entweder keinen messbaren Gewinn (Vorlaufzeiten der BossModReborn-Zeitleiste), oder ihre Ableitung gehört in den
   Abgleich mit The Balance (Leisten- und Statusgrenzen der Rotationen). Offen sind die festen Zahlen, die eine Größe zur
-  Laufzeit tragen – Boss- und Sterbegrenzen, die Höhe der Lucid-Schwelle, die zwei Entprellungen, der Countdown-Vorlauf
+  Laufzeit tragen – Boss- und Sterbegrenzen, die zwei Entprellungen, der Countdown-Vorlauf
   (TODO, „Einstellungen mit fester Zahl für eine Größe zur Laufzeit“) –, und die Einstellungen von PvP, des Masked
   Carnivale, des Blaumagiers und des Beastmasters (TODO,
   „Einstellungen von PvP, Masked Carnivale, Blaumagier und Beastmaster einordnen“).
@@ -402,16 +402,39 @@ für Bodenflächen (Konzept 07, „Bodenflächen dort, wo die Gruppe steht“).
   ohnehin, die Einstellung wirkt erst darüber, als Rücklage für Heilungen. Seine Haltung. Der Weißmagier wirkt unter Thin
   Air auch darunter (`WhiteMageRotation`).
 - **Tränke, Tinkturen, Phönixfeder:** Sie kosten außerhalb des Kampfes; seine Entscheidung.
-- **„Use Lucid Dreaming below this MP"** (6000): Lucid Dreaming fällt unter einer MP-Schwelle, nicht auf
+- **„Use Lucid Dreaming below this MP"** (ab Werk 8000): Lucid Dreaming fällt unter einer MP-Schwelle, nicht auf
   Abklingzeit – seine Entscheidung (01.10.2026):
   „lucid dreaming ist absichtlich an mp gebunden, da ansonsten evtl. cast, wenn full mp und das fehlt später, wenn dann wirklicher bedarf an mp herrscht. auch das ist sicherheit!"
-  Bei vollem MP verfiele die Wirkung, und die Abklingzeit fehlte, wenn MP wirklich gebraucht wird. Offen ist nur die
-  Höhe der Schwelle. Sie trägt eine Spieltatsache: Lucid Dreaming gibt über 21 s MP (Potenz 55,
-  Wirktext), und sie laufen nicht über, solange MP jetzt plus Lucid plus natürliche Regeneration minus Verbrauch in
-  diesen 21 s unter dem Höchststand bleiben. Der Verbrauch ist aus dem eigenen MP-Verlauf messbar. Bei Heilern tragen MP
-  Heilungen und Wiederbelebung, also die Sicherheit: Ein Heiler mit geringem Verbrauch verschenkt MP, einer mit hohem
-  setzt Lucid spät und kann vor der nächsten Abklingzeit unter die Rücklage fallen. Die 6000 sind nicht hergeleitet.
-  *Offen* (TODO, „Einstellungen mit fester Zahl für eine Größe zur Laufzeit“).
+  Die Höhe folgt aus dem Spiel (A1482): Lucid Dreaming gibt je 3-s-Tick 550 MP (Potenz 55 im Wirktext, gemessen 750 je
+  Tick mit den 200 der natürlichen Regeneration), über seine 21 s also 3850 und mit der Regeneration 5250. Ein Heiler,
+  der durchgehend angreift, gibt in 21 s rund 3400 MP aus (400 MP je 2,5 s). Unter rund 8100 MP läuft deshalb nichts über,
+  solange er wirkt; das ist die Linie, unter der die Entscheidung oben ihren Zweck behält. Eine tiefere Linie gibt
+  dieselbe Erholung nur später: Bis zu jedem Zeitpunkt hat der früher Drückende mindestens so viel MP erhalten, und
+  seine Abklingzeit läuft früher ab.
+  *Nachgespielt* an 30 Mitschnitten (MP-Verlauf je Kampfabschnitt ab 90 s ohne die tatsächlichen Lucid-Ticks, darauf die
+  Regel; in Klammern, in wie vielen Abschnitten die MP unter 2400 fielen, den Preis einer Wiederbelebung):
+
+  | Linie | Heiler anderer Spieler (482) | Beschwörer und Rotmagier anderer Spieler: Abschnitte unter 2400 | sein Weißmagier (148): Abschnitte unter 4800 |
+  |---|---|---|---|
+  | 6000 | 66 (1,25 % der Zeit) | 53 | 43 |
+  | 7000 | 48 (0,91 %) | 45 | 11 |
+  | 8000 | 39 (0,65 %) | 34 | 9 |
+  | 9000 | 37 (0,79 %) | 31 | 10 |
+  | 10000 | 37 (0,59 %) | 19 | 8 |
+
+  Bei den Heilern beginnt bei 8000 das Plateau; darüber verfallen je Einsatz 1000 MP und mehr, ohne dass sie seltener
+  leer laufen. The Balance nennt 70 bis 80 % MP (Konzept 14). Bei Beschwörer und Rotmagier brächte eine noch höhere Linie
+  etwas mehr; sie widerspräche seiner Entscheidung gegen den Einsatz bei vollem MP, und wer es will, stellt sie für den
+  Job höher. *Im Kampf:* Der Heiler, der zwei Gefallene nacheinander aufhebt, hat dafür häufiger die 4800 MP.
+  *Preis:* In Kämpfen mit wenig Verbrauch verfallen MP, die niemand brauchte.
+  *Warum keine Automatik statt der Zahl:* Aus dem gemessenen Verbrauch der letzten Minute hergeleitet, fällt Lucid
+  später (47 Abschnitte unter 2400 statt 39), weil der Verbrauch vor der teuren Phase klein ist. Die Zahl steht auf dem
+  Plateau, die Einstellung bleibt je Job seine.
+  *Andere Leser:* Zwei Regeln fragen nicht, wann Lucid fällt, sondern ob MP übrig sind: der frühe DoT in der Bewegung
+  (Konzept 03, „Ein DoT vor seiner Zeit“) und der Schild des Weisen in der Pause (Konzept 03, „K6 – Aufbauende Abläufe je
+  Job“). Sie lesen den Stand, von dem aus ein Lucid Dreaming die Leiste wieder füllt (`LucidRefillsFrom`: volle Leiste
+  abzüglich der 3850, höchstens die Einstellung). Thin Air (Weißmagier) bleibt an der Linie der Einstellung: Fällt die MP
+  unter sie, während Lucid abklingt, spart es früher; die letzte Ladung bleibt der Wiederbelebung.
 
 ### Takt
 

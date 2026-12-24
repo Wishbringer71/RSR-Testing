@@ -57,14 +57,14 @@ public sealed partial class SGE_Reborn : SageRotation
 	/// <summary>
 	/// In a pause of the fight a barrier costs no damage, and once it breaks it grants the Toxikon that fills a GCD in a
 	/// later move (concept 03, "K6 – Aufbauende Abläufe je Job", A1472): the tank first, whose barrier breaks on the first
-	/// hits after the return, then the sage. Not beyond the three the gauge holds, and not below the MP Lucid Dreaming
-	/// refills from. Where BossModReborn names the end of the pause, only while both GCDs still fit.
+	/// hits after the return, then the sage. Not beyond the three the gauge holds, and not below the MP from which
+	/// one Lucid Dreaming fills the bar again. Where BossModReborn names the end of the pause, only while both GCDs still fit.
 	/// </summary>
 	private bool PauseBarrierDue(out TargetType on)
 	{
 		on = TargetType.Tank;
 		if (!InCombatPause || !AdderstingTrait.EnoughLevel || !EukrasianDiagnosisPvE.IsEnabled
-			|| CurrentMp < Service.Config.LucidDreamingMpThreshold || Addersting + OwnBarriers() >= AdderstingMax
+			|| CurrentMp < LucidRefillsFrom(Player!.MaxMp) || Addersting + OwnBarriers() >= AdderstingMax
 			|| (PauseEndIn is { } end && end < WeaponRemain + WeaponTotal))
 		{
 			return false;
