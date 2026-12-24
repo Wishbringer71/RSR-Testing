@@ -431,6 +431,7 @@ two misses in a row.
 - Sprint and Peloton no longer wait two to three seconds after a fight. Waiting told nothing about whether the fight was over and only made the way to the next pack longer.
 - A settings file from before 7.5.8.29 no longer keeps old defaults nobody chose: the three-second wait before a raise, the wait after a fight and Lucid Dreaming at 6000 MP take the current defaults. Any other value stays.
 - **Shield Charge keeps one charge for the way to the next pack.** RSR spent all three as damage, so none was left when you ran on. It now uses the others on the pack and leaves the last one to you. In the Crucible and while a boss fights, no pack follows, and every charge goes as before.
+- **Alone, you strike the more dangerous enemy first more often.** The danger of an enemy now counts over the time it fights, not from its first hit, so an enemy that has just landed its first hit no longer jumps to the front. Replaying 147 Crucible battles, you and your familiars take about 4 % less damage. Beastmaster and Blue Mage without a living tank or healer.
 
 ## Deep dungeons
 

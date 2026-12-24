@@ -375,8 +375,8 @@ Schwäche (K1). *Start und Nachsteuern:* vor der ersten Messung die Werte des Bl
 Aktionen), dann der gemessene Schaden je Gegner und Sekunde (`hit you` je Quelle, Treffer auf Begleiter) und die
 korrigierte Restzeit. *Gebaut* (A541, A549, A582, `EnemyDanger`): Gefahr je Sekunde aus den Treffern auf die Gruppe und
 auf deinen Begleiter, angekündigte Treffer, die sein Fall noch verhindert (A1391), Heilungen auf andere Gegner, geteilt durch die LP, Wechsel über der
-Messunsicherheit; vor jeder Messung die Werte des Blatts; ein Gegner ohne eigene Messung mit einer Gefahr, die aus den
-gemessenen geschätzt ist; der Zuschlag der Schwäche auf die Zeit bis zum Fall; für ein laufendes Raise der Schaden des zweiten Lebens (A1443, Konzept
+Messunsicherheit; vor jeder Messung die Werte des Blatts; je Gegner über seine Zeit im Kampf, einen GCD lang gewichtet mit
+dem, was seine Art oder die übrigen Gegner zeigten (A1531); der Zuschlag der Schwäche auf die Zeit bis zum Fall; für ein laufendes Raise der Schaden des zweiten Lebens (A1443, Konzept
 03, „Zielart ohne Tank und Heiler“, *Wer einen anderen zurückholt*). Geprüft und verworfen (A660): Schaden an Begleitern nach ihrem Bedarf
 über das Brett gewichten – die Gefahr eines Gegners ist, was er austeilt, gleich wen es trifft; wer es nimmt,
 entscheidet K9 nach den LP und K11 nach dem Bedarf. Eine Umrechnung zwischen deinen LP und denen eines Begleiters gibt
@@ -388,8 +388,8 @@ ebenso, „Sonde" in K4, A665). *Gemessen (Endkampf von Brett 1, 05.11.2026):* U
 nach 55 s mit einem gemessenen Treffer unter 1 LP je Sekunde, solange die Treffer auf den Begleiter nicht zählten. Ohne
 Schätzung für Ungemessene sprang das Ziel 3 s nach dem Erscheinen der Sukkubus-Magierin (2.020 LP; laut Blatt stärkt sie
 die anderen) zurück auf die Seelenlose (10.409 LP); mit dem Blatt (Seelenlose 5, Magierin 2) steht die Magierin mit 40 %
-der Gefahr der Seelenlose bei einem Fünftel ihrer LP vorn (Konzept 03, „Zielart ohne Tank und Heiler“, *Ungemessene
-Gegner*). *Im Kampf:* Atomos-Kampf mit acht Gegnern: Pudding, Creme und Fran (Fire III, Water III, Thunder III) vor den
+der Gefahr der Seelenlose bei einem Fünftel ihrer LP vorn (Konzept 03, „Zielart ohne Tank und Heiler“, *Vorwissen und
+Kampfzeit*). *Im Kampf:* Atomos-Kampf mit acht Gegnern: Pudding, Creme und Fran (Fire III, Water III, Thunder III) vor den
 Gremlins, auch wenn ein Gremlin weniger LP hat; Medusa-Kampf: die Lamia, sobald sie Raise wirkt und davor noch fallen kann; Oger-Kampf: die
 Irrlichter, bevor sie den Oger erreichen. *Gegenthese 1:* Zu Kampfbeginn fehlen Messungen. Widerlegt: Das Blatt gibt
 Werte je Gegner, die Messung ersetzt sie nach den ersten Treffern. *Gegenthese 2:* Zielwechsel kosten Laufwege und
@@ -508,16 +508,18 @@ Down legt (BMR 27be422 `TaurusPiece.AethericCharge`, CrucibleSux-Recherche 12; T
 Ahrimane, deren Blick Verhängnis legt und die sich selbst sprengen). Die Charge wirkt ihre Platzer selbst (48146–48148,
 je 1,5 s Wirkzeit; BMR 27be422), zwölf im Abstand von 3,07 s, je vier auf 6, 12 und 18 Yalm (Tekz
 `AethericChargeBursts`); sie ist angreifbar (Tekz-Vorrang 3). Ihre Treffer zählen damit bei ihr selbst. Bis zum ersten
-Platzen hat sie nicht getroffen und zählt in K3 wie jeder Ungemessene das Mittel der übrigen. *Was gilt:* Ein
-ungemessener Gegner zählt zuerst mit der gemessenen Gefahr seiner Art in diesem Gebiet (Konzept 03,
-„Ungemessene Gegner", A674) – die zweite Charge eines Kampfs, und jede in einem späteren Kampf desselben Bretts, steht
-damit von ihrem Erscheinen an mit der Gefahr der ersten. Die erste zählt bis dahin mit dem Mittel des Kampfs, nach dem
-Blatt gewichtet (A582), und mit ihrem Wirken, sobald sie es ankündigt. *Die Sanduhr des Todes beim
+Platzen hat sie nicht getroffen. *Was gilt:* Ein Gegner zählt bei seinem Erscheinen mit der gemessenen Gefahr seiner Art
+in diesem Gebiet (Konzept 03, „Vorwissen und Kampfzeit“, A674) – die zweite Charge eines Kampfs, und jede in einem späteren
+Kampf desselben Bretts, erscheint damit mit der Gefahr der ersten, deren eigene Wartezeit darin steckt. Die erste erscheint
+mit dem Mittel des Kampfs, nach dem Blatt gewichtet (A582); beide zählen mit ihrem Wirken, sobald sie es ankündigen, wenn
+ihr Fall es noch verhindert. *Preis:* Bis zum ersten Platzen sinkt ihr Rang mit der Zeit ohne Treffer, nach einem GCD auf die
+Hälfte. Den Artwert bis zum ersten Treffer festzuhalten ist gerechnet und verworfen: über 147 Kämpfe −3,5 statt −3,8 % Schaden
+(A1531). *Die Sanduhr des Todes beim
 Königs-Ahriman-Ebenbild* (Zweites Meisterbrett, Elite 4, Zug 13 rechts) schadet erst mit ihrem Fall; Regel und Quellen:
 K12, „Königs-Ahriman-Ebenbild". *Gegenthesen zu „Art vor Mittel“ (A674)* – eine Art schade je Kampf anders, ein
 gefallener Gegner verdünne seine Art, unsichtbare Helfer mit dem Namen des Bosses blähten sie auf – sind in Konzept 03,
-„Ungemessene Gegner“, widerlegt oder beseitigt: Gemessen wird je Gegner bis zu seinem Fall, es zählen nur Gegner der
-Gegnerliste, die eigene Messung geht der Art vor, und das Gebiet grenzt die Art ein; ein anderes Brett ist ein anderes
+„Vorwissen und Kampfzeit“, widerlegt oder beseitigt: Gemessen wird je Gegner bis zu seinem Fall, es zählen nur Gegner der
+Gegnerliste, die eigene Messung überwiegt nach einem GCD die der Art, und das Gebiet grenzt die Art ein; ein anderes Brett ist ein anderes
 Gebiet.
 
 #### K1 bis K3 zur Laufzeit: Daten des Bretts und K2

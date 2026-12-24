@@ -2047,14 +2047,15 @@ folgt dem Verlauf der LP, und ein Gegner fällt am Ende meist durch einen große
 **Geltende Regel** (`DataCenter.DangerFirstAlone`, `EnemyDanger`, A525, A526, A541): Spielt er den Beastmaster oder den
 Blaumagier und lebt neben ihm in der Gruppe kein Tank und kein Heiler (`DataCenter.NoTankNoHealerBeside`), greift RSR
 unter den Gegnern, die eine Aktion erreichen kann, zuerst den an, dessen Gefahr je Sekunde im Verhältnis zu seinen LP am
-größten ist (Regel von Smith, „Erfüllt eine andere Regel seinen Grund besser?“). Ohne eigene Messung gilt für einen
-Gegner eine Schätzung („Ungemessene Gegner“): die gemessene Gefahr seiner Art in diesem Gebiet, sonst das Mittel der
-gemessenen Gegner des Kampfs; hat noch kein Gegner getroffen und hat keine Art einen Wert, ordnet im Crucible das Blatt,
-sonst die LP in Punkten, wenigste zuerst. Seine eingestellte Zielart gilt dann nicht, auch ohne Option.
+größten ist (Regel von Smith, „Erfüllt eine andere Regel seinen Grund besser?“). Seine Treffer zählen über die Zeit, die
+er kämpft, dazu ein GCD lang ein Vorwissen („Vorwissen und Kampfzeit“): die gemessene Gefahr seiner Art in diesem
+Gebiet, sonst das Mittel der gemessenen Gegner des Kampfs; hat noch kein Gegner getroffen und hat keine Art einen Wert,
+ordnet im Crucible das Blatt, sonst die LP in Punkten, wenigste zuerst. Seine eingestellte Zielart gilt dann nicht, auch ohne Option.
 - *Gefahr je Sekunde eines Gegners* (`EnemyDanger.Rate`): der Schaden, den er der Gruppe – ihm, den Mitgliedern und
   seinem Begleiter – in diesem Kampf zugefügt hat, samt dem, was Barrieren davon schluckten (Konzept 13, „Der
-  geschluckte Teil eines Treffers“), geteilt durch die Zeit seit seinem ersten Treffer (mindestens ein
-  GCD), Auto-Attacken eingeschlossen; dazu ein angekündigter Treffer, sofort: ein Zauber auf ihn oder einer, der ihn
+  geschluckte Teil eines Treffers“), Auto-Attacken eingeschlossen, geteilt durch eine Zeit: für die Reihenfolge der Ziele
+  die Zeit, die er kämpft („Vorwissen und Kampfzeit“), für die Leser, die den ankommenden Schadensstrom brauchen, die Zeit
+  seit seinem ersten Treffer (*Zwei Zeiten*), je mindestens ein GCD; dazu ein angekündigter Treffer, sofort: ein Zauber auf ihn oder einer, der ihn
   erreicht, mit seiner gelernten Größe (Tabelle gezielter Treffer, Flächentabelle), verteilt auf die Restzeit des
   Zaubers; bei einem Gegner, der andere Gegner heilt, dazu der Schaden, den die Geheilten in der gewonnenen Zeit machen:
   geheilte LP je Sekunde mal ihrer Restzeit je LP (`GetCorrectedTTK`) mal ihrer Gefahr je Sekunde.
@@ -2080,20 +2081,37 @@ sonst die LP in Punkten, wenigste zuerst. Seine eingestellte Zielart gilt dann n
     seinem Bedarf ist geprüft und verworfen: Die Gefahr eines Gegners ist, was er austeilt, gleich wen es trifft
     (Konzept 21, K3, A660). Im Crucible lenkt Zähnefletschen alles, was dir galt, auf ihn; Messung und Beispiel: Konzept
     21, K3.
-- *Ungemessene Gegner* (A582): Hat ein Gegner noch nicht getroffen, andere aber schon, gilt für ihn eine geschätzte
-  Gefahr: das Mittel der gemessenen Gegner des Kampfs, im Crucible je mit dem Verhältnis ihrer Blattwerte umgerechnet
-  (größerer Wert aus Stärke und Intelligenz), wo das Blatt beide führt; ihre Unsicherheit ist die der Messungen, auf
-  denen sie steht. Grund: Zählte er null, verlöre er gegen jeden gemessenen, auch ein Gegner, der die anderen stärkt und
-  selbst erst spät trifft (Beispiel aus dem Crucible: Konzept 21, K3). Hat noch kein Gegner getroffen, gilt im Crucible
-  das Blatt allein, außerhalb wenigste LP. *Art vor Mittel (A674):* Hat in diesem Gebiet schon ein Gegner derselben Art
-  (Name) getroffen – in diesem Kampf oder einem früheren –, gilt zuerst die gemessene Gefahr der Art (Mittel über ihre
-  gemessenen Gegner), ihre Unsicherheit die ihrer Treffer; erst ohne sie das Mittel des Kampfs. Grund: Ein zweiter
-  Gegner derselben Art – im Crucible etwa eine zweite Aetheric Charge (Konzept 21, K3) – zählte sonst das Mittel fremder
-  Gegner, obwohl seine Art schon gemessen ist. Gemessen wird je Gegner seine Gefahr je Sekunde bis zu seinem Fall: vom
-  ersten Treffer bis zuletzt in der Gegnerliste gesehen oder zuletzt getroffen – ein gefallener Gegner verdünnt sich
-  nicht über die Zeit nach seinem Tod. Es zählen nur Gegner, die in der Gegnerliste standen; unsichtbare Helfer, die den
-  Namen ihres Bosses tragen und je einmal treffen, blähten die Art sonst auf. Das Gebiet grenzt die Art ein, weil
-  derselbe Name in einem Inhalt anderer Stufe anders schadet.
+- *Vorwissen und Kampfzeit* (A582, A674, A1531): Die Gefahr eines Gegners für die Reihenfolge ist (Schaden bisher +
+  Vorwissen × ein GCD) ÷ (Zeit im Kampf + ein GCD). Das Vorwissen ist eine Gefahr je Sekunde; es trägt allein, bevor er
+  trifft, wiegt nach einem GCD noch die Hälfte und nach zehn Sekunden ein Fünftel.
+  - *Zeit im Kampf:* seit er in der Gegnerliste steht und kämpft (Kampfkennzeichen), spätestens seit seinem ersten
+    Treffer. Grund: Ab dem ersten Treffer gerechnet, zählt gerade der Gegner zu hoch, der eben zum ersten Mal traf – ein
+    Treffer von 90 LP nach 10 s Kampf gälte als 36 LP je Sekunde, obwohl er bisher 9 brachte –, und die Einzelzielangriffe liefen jedem
+    neuen Erstschlag nach. Verlässt er mit dir den Kampf, ohne zu fallen, endet seine Messung.
+  - *Vorwissen:* zuerst die Art – das Mittel der gemessenen Gegner desselben Namens in diesem Gebiet, in diesem Kampf und
+    in früheren, je bis zu ihrem Fall –, sonst das Mittel der übrigen gemessenen Gegner des Kampfs, im Crucible je mit dem
+    Verhältnis ihrer Blattwerte umgerechnet (größerer Wert aus Stärke und Intelligenz), wo das Blatt beide führt. Hat
+    noch kein Gegner getroffen, gilt im Crucible das Blatt allein, außerhalb wenigste LP. Zählte ein Gegner ohne Treffer
+    null, verlöre er gegen jeden gemessenen, auch einer, der die anderen stärkt und selbst erst spät trifft (Beispiel:
+    Konzept 21, K3).
+  - *Was zur Art zählt:* nur Gegner, die in der Gegnerliste standen; unsichtbare Helfer, die den Namen ihres Bosses tragen
+    und je einmal treffen, blähten die Art sonst auf. Das Gebiet grenzt sie ein, weil derselbe Name in einem Inhalt
+    anderer Stufe anders schadet. Die Messung eines Gefallenen endet mit seinem Fall und verdünnt sich danach nicht.
+  - *Gewicht ein GCD:* derselbe kürzeste Zeitraum, über den eine Rate hier überhaupt gilt. Kleinere und größere Gewichte
+    (1 und 5 s) liegen im Modell bei −5,0 und −2,7 % Schaden gegen −3,8 %; auf zehn Mitschnitte abgestimmt wird es nicht.
+  - *Gemessen* (24.12.2026; 147 Crucible-Kämpfe mit mehreren Gegnern aus zehn Mitschnitten, je Kampf mit den Treffern jedes
+    Gegners nachgespielt, Einzelzielschaden aus dem Kampf, Zielwahl je GCD): Schaden an dir und deinen Begleitern bis zum
+    letzten Fall gegen die Rechnung ab dem ersten Treffer mit Schätzung nur für Ungemessene −3,8 % (90 %: −4,4 bis −2,7),
+    in 74 Kämpfen weniger, in 3 mehr; bei 60 % deines Schadens −6,7 %, bei 160 % −3,3 %. „Wenigste LP zuerst“ +1,7 %, mit
+    Kenntnis der künftigen Treffer −7,6 %. Annahmen: Ein Gegner, der länger lebt als im Mitschnitt, wiederholt sein
+    Muster; Flächenschaden, Laufwege und Blattwerte bleiben außen vor.
+  - *Zwei Zeiten:* Der heilende Begleiter (Konzept 01, *Der heilende Begleiter bleibt*), die Rate beim Halten (Konzept 21,
+    K9) und der Wurf für den Begleiter (Konzept 21, K8) fragen, wie bald jemand fällt. Für sie zählt weiter die Zeit seit dem ersten
+    Treffer: In der Summe überschätzt sie den Strom der nächsten 10 s um 34 %, die Kampfzeit um 13 % (9.143 Zeitpunkte) –
+    zu früh gehalten kostet einen Einsatz, zu spät das Leben. Gegen den Riesen-Tunnelwurm (06.11.2026) gab sie nach zwei
+    Treffern 89 LP je Sekunde, die Kampfzeit 44; gemessen waren 65 bis 80. Kardia liest dieselbe Zahl; dort trifft die eine
+    Rechnung so gut wie die andere das Mitglied mit dem meisten Schaden (80 gegen 81 % davon, 1.268 Zeitpunkte aus 18
+    Mitschnitten).
 - *Vorrang* = Gefahr je Sekunde ÷ Zeit bis zum Fall. Dein Schaden je Sekunde ist für alle Gegner derselbe und fällt aus
   dem Vergleich; es bleiben die LP, im Crucible geteilt durch den Zuschlag der Schwäche (`CrucibleBoard.FallSpeedup`,
   Konzept 21, K3, *Zeit bis zum Fall*). Bei gleicher Gefahr ist das „wenigste LP zuerst", mit der Schwäche der schneller fallende.
@@ -2116,8 +2134,10 @@ sonst die LP in Punkten, wenigste zuerst. Seine eingestellte Zielart gilt dann n
     die Zurückgeholte ein zweites Leben lang zu; (a) die LP des Zurückgeholten als geheilte LP, erst wenn er steht –
     dann ist nichts mehr zu verhindern; (b) gebaut. Preis von (b): ein Zielwechsel, sobald ein Raise beginnt, das zu verhindern ist.
 - *Wechsel nur über der Messunsicherheit:* Der Gegner, den er gerade angreift, bleibt, bis ein anderer sicher dringender
-  ist: dessen Vorrang abzüglich seiner Unsicherheit über dem eigenen zuzüglich dessen. Die Unsicherheit eines gemessenen
-  Werts ist 1/√n bei n Treffern (relative Streuung einer Zählung), die eines angekündigten Treffers null.
+  ist: dessen Vorrang abzüglich seiner Unsicherheit über dem eigenen zuzüglich dessen. Die Unsicherheit ist 1/√n bei n
+  Treffern (relative Streuung einer Zählung), seine eigenen und die seines Vorwissens zusammen; die eines angekündigten
+  Treffers ist null. Im Nachspiel („Vorwissen und Kampfzeit“) kostet die Schwelle keinen Schaden und spart jeden
+  sechzehnten Wechsel (4,30 statt 4,58 je Kampf).
 - *Ablesbar:* `DefenseTrace.log` schreibt jeden Wechsel der Führung, höchstens einmal je GCD:
   „targeting by danger: … first, … per second over … HP".
 - *Wann sie nicht gilt:* Lebt ein Tank oder ein Heiler neben ihm, gilt wieder seine Zielart; ein Blaumagier neben ihm
@@ -2146,14 +2166,14 @@ hatte einen grund. wenn der grund bei anderer entscheidung besser erfüllt wird,
   kleinsten). Bei gleichem Schaden aller Gegner ist sie „wenigste LP zuerst"; treffen sie verschieden hart, ist sie
   bei bekannter, gleichbleibender Gefahr besser, nie schlechter. Gemessen wird der Mittelwert der Vergangenheit; ein
   Gegner mit einem einzelnen frühen großen Treffer oder ein geschätzter Wert kann die Reihenfolge schlechter machen als
-  „wenigste LP“. Die Wechselschwelle begrenzt das im Rahmen der Messunsicherheit, sie hebt es nicht auf.
+  „wenigste LP“. Das Vorwissen dämpft einen einzelnen Treffer, die Wechselschwelle begrenzt den Rest, beide heben es nicht auf.
 - *Im Kampf, sein Tod in Sägerschrei (04.11.2026, gemessen):* Myrmidonen-Wache etwa 23 bis 39 LP/s bei 606 LP, sechs
   Soldaten je 3 bis 7 LP/s bei 227 LP, Myrmidonen-Marschall 39 LP/s bei 2.424 LP, die Prinzessin 30 LP/s bei 25.452 LP.
   „Wenigste LP" schlägt erst die sechs Soldaten (je etwa 2,5 s), die Wache trifft so rund 15 s länger; die bessere Regel
   schlägt erst die Wache (etwa 7 s). Gerechnet, nicht gemessen: etwa 250 LP weniger Schaden, ein Zehntel seiner LP; er
   starb bei 135 LP.
-- *Gegenthese 1 – zu Beginn ist der Schaden je Gegner unbekannt:* Ohne Messung gilt die Schätzung unter
-  „Ungemessene Gegner“; ein angekündigter Treffer, den sein Fall noch verhindert, zählt sofort. Teilweise
+- *Gegenthese 1 – zu Beginn ist der Schaden je Gegner unbekannt:* Ohne Messung gilt das Vorwissen unter
+  „Vorwissen und Kampfzeit“; ein angekündigter Treffer, den sein Fall noch verhindert, zählt sofort. Teilweise
   widerlegt: Außerhalb des Crucible und ohne gemessene Art ordnet die Regel ohne Messung wie „wenigste LP“, also nie
   schlechter. Mit gemessener Art oder nach dem Blatt ordnet eine Schätzung; sie kann die Reihenfolge schlechter machen
   als „wenigste LP“ (*Die bessere Regel*), und die Wechselschwelle begrenzt das nur im Rahmen ihrer Unsicherheit.
@@ -2172,7 +2192,7 @@ hatte einen grund. wenn der grund bei anderer entscheidung besser erfüllt wird,
   Wiederbelebung ohne Wirkbalken oder ohne den Gefallenen als Ziel erkennt die Regel nicht.
 
 **Was im Kampf anders wird:** In einem Rudel aus fünf Gegnern fällt zuerst der, dessen Gefahr je Sekunde im Verhältnis
-zu seinen LP am größten ist; ohne Messung nach der Schätzung unter „Ungemessene Gegner“, außerhalb des Crucible ohne
+zu seinen LP am größten ist; ohne Messung nach dem Vorwissen („Vorwissen und Kampfzeit“), außerhalb des Crucible ohne
 gemessene Art der schwächste. Mit jedem toten Gegner schlägt einer weniger auf ihn ein; ohne die Regel gingen
 Einzelzielangriffe nach seiner Zielart, bei „High HP" auf den stärksten. Flächenangriffe treffen weiter alle. Gegen
 einen Boss allein ändert sich nichts.
@@ -2833,8 +2853,9 @@ Wirkung auf den Angriff: RSR hebt es nach 0,14 s wieder auf („Use Unhide“), 
 | Seine Meldungen an der Puppenreihe (19. und 20.11.2026) | Flächen an der Puppenreihe wie an einer Puppe; Einzelzielangriffe nur auf die anvisierte Puppe; kein Stillstand nach dem Fallenlassen | „Trainingspuppen kämpfen nie und ziehen nichts“; „Welche Puppe dein Kampf ist“; „Die Puppe lässt dich fallen“ | A923, A948, A956 | ACT: GCD-Lücken an der Puppe; nächste Aktion binnen eines GCD nach dem Fallenlassen |
 
 **Tragende Annahmen**
-- Die Gefahr eines Gegners in der Vergangenheit sagt seine Gefahr bis zu seinem Fall voraus. Prüft: Spurzeile
-  „targeting by danger“ gegen die Treffer danach im Mitschnitt; nicht ausgewertet.
+- Die Gefahr eines Gegners in der Vergangenheit sagt seine Gefahr bis zu seinem Fall voraus. Gemessen, soweit die
+  Reihenfolge sie braucht („Vorwissen und Kampfzeit“): Die Reihenfolge danach bringt die Hälfte dessen, was die Kenntnis
+  der künftigen Treffer brächte.
 - Dein Begleiter folgt deinem Ziel. Prüft: Brett 1, 05.11.2026, 202 von 221 seiner Treffer auf deinem aktuellen Ziel
   („Gegner mit Stacheln“, *Im Kampf*).
 - Jeder Zustand, der Angreifer trifft, trägt eines der Textmuster. Prüft: das ganze Statusblatt gegen die Muster; zwei

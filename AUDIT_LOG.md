@@ -43138,6 +43138,16 @@ Konzept 03 den Anfang des Punkts „Wann“ entfernt (mein Bearbeitungsskript er
 *Vorhersage:* die bestehenden zu A1003 (Zeile „movement mode PositionalOnly given back“).
 *Prüfgrad:* Compile, Schnittstelle am Quelltext von BossModReborn; im Spiel nicht beobachtet.
 
+### A1531 · Zielwahl ohne Tank und Heiler: Die Gefahr zählt über die Zeit im Kampf, nicht ab dem ersten Treffer (24.12.2026)
+
+*Befund:* Die Annahme „die Gefahr in der Vergangenheit sagt die künftige voraus“ (Konzept 03) stand als nicht ausgewertet da. An den Mitschnitten hielt sie schlecht: Gerechnet ab dem ersten Treffer (A541), zählte ein Gegner, der eben zum ersten Mal traf, mit seinem Treffer durch einen GCD, auch wenn er zehn Sekunden gekämpft hatte. Der Vorrang ging an jeden neuen Erstschlag; „wenigste LP“ war bei kurzen Kämpfen ebenso gut oder besser.
+*Behoben:* Für die Reihenfolge zählen die Treffer über die Zeit, die ein Gegner kämpft, und einen GCD lang wiegt ein Vorwissen mit: die gemessene Gefahr seiner Art im Gebiet, sonst das Mittel der übrigen. Die Unsicherheit für den Wechsel zählt eigene Treffer und die des Vorwissens. Verlässt ein lebender Gegner den Kampf mit dem Spieler, endet seine Messung.
+*Messung:* 147 Crucible-Kämpfe aus zehn Mitschnitten nachgespielt: Schaden bis zum letzten Fall −3,8 % (90 %: −4,4 bis −2,7), 74 Kämpfe besser, 3 schlechter; bei 60 % Tempo −6,7 %, bei 160 % −3,3 %. „Wenigste LP“ +1,7 %, Vorauswissen −7,6 %.
+*Verworfen:* dieselbe Zahl für alle Leser – der heilende Begleiter, die Rate beim Halten und der Wurf für den Begleiter brauchen den Strom, und dort ist die Überschätzung (34 gegen 13 %) die sichere Seite (Riesen-Tunnelwurm: 89 gegen 44 LP je Sekunde, gemessen 65 bis 80); Kardia: kein Unterschied (80 gegen 81 % des Schadens getroffen). Ohne Wechselschwelle: gleicher Schaden, mehr Wechsel. Artwert bis zum ersten Treffer festhalten: −3,5 %. Ein anderes Gewicht des Vorwissens (1 s −5,0 %, 5 s −2,7 %): an zehn Mitschnitten angepasst, nicht hergeleitet.
+*Preis:* Ein Gegner, der erst spät und ohne Ankündigung trifft, sinkt bis dahin im Rang.
+*Vorhersage:* `danger-over-fight-time`: Zeilen „targeting by danger“ nennen Treffer über Kampfzeit und das Gewicht des Vorwissens.
+*Prüfgrad:* Nachspiel an Mitschnitten (Annahmen im Konzept), Compile; im Spiel nicht beobachtet; kein Mitschnitt eines Blaumagiers.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
