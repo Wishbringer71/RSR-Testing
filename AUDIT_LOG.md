@@ -42474,6 +42474,12 @@ einen GCD außer Reichweite steht. *Prüfgrad:* Wirktexte, Messung, Compile; kei
 scheitern. *Geändert:* Die Zeile nennt „it had walked in for a GCD“ mit dem Weg, wenn der Gegner vor einem GCD draußen stand und in beiden Hälften dieses GCD näher kam (`HostileMovement.IdleWalkedIn`), sonst „no approach to see“. Die
 Vorhersage schlägt nur noch auf den ersten Fall an und ist damit widerlegbar. In den zwölf Spuren steht keine der beiden Zeilen, die Lage kam darin nicht vor. *Im Kampf:* nichts geändert. *Prüfgrad:* Compile.
 
+### A1442 · Eigene Begleiter werden auch bei ausgeschaltetem RSR gemerkt (24.12.2026)
+
+*Defekt:* `StatusHelper.NoteOwnedObjects` lief nur bei eingeschaltetem RSR oder eingeschaltetem automatischem Start. RSR schaltet sich ab Werk 30 s nach jedem Kampf ab; ein Begleiterwechsel danach blieb ungesehen, der Status des alten Begleiters
+galt als fremd. *Im Kampf:* Der Beschwörer legte nach dem Einschalten eine zweite Ladung Schimmerschild auf den stehenden Schild, und sie fehlte beim nächsten Treffer. *Geändert:* Ist beides aus, erhebt `NoteOwnedObjectsWhileOff` alle 200 ms.
+*Preis:* ein Lauf über die Objekttabelle alle 200 ms bei ausgeschaltetem RSR. *Prüfgrad:* am Code belegt, Compile; nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

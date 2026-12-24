@@ -85,13 +85,6 @@ Potenz), bei Knappheit gehen 400 MP für höchstens einen Füller, die der Heilu
 nicht an (höchstens rund 70 Potenz je Lauf-GCD). Nächster Schritt: Loop zum MP-Stand gegen den Bedarf als Maß, gegen
 Konzept 07 und 11. Konzept 03, C6, „Ein DoT vor seiner Zeit“.
 
-### Eigene Objekte bei ausgeschaltetem RSR · N
-
-Ob `StatusHelper.NoteOwnedObjects` bei ausgeschaltetem RSR erhebt, ist nicht erhoben. Erhebt es nicht, zählt RSR nach
-einem Begleiterwechsel bei ausgeschaltetem RSR den Status des alten Begleiters als fremd; der Beschwörer legt dann eine
-zweite Ladung Schimmerschild auf einen stehenden Schild. Nächster Schritt: am Code messen, ob die Erhebung ohne den
-Rahmen läuft; sonst Loop zum Ort der Erhebung. Konzept 03, „„Vom Spieler" heißt auch: von einem Objekt, das ihm gehörte“.
-
 ### Zielart nach Gefahr: Wiederbeleber, Schwäche und Gleichstand der Flächen widersprüchlich beschrieben · N
 
 Konzept 03 teilt die Gefahr eines Gegners durch seine LP, gibt einem Wiederbeleber keinen Zuschlag und lässt bei

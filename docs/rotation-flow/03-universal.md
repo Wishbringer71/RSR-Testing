@@ -241,11 +241,13 @@ ein Objekt, das ihm in diesem Gebiet gehört hat, auch wenn es nicht mehr da ist
 `StatusHelper.NoteOwnedObjects` einmal je Frame aus dem Update, direkt nach den Zielen (`MajorUpdater`), und behält sie
 bis zum Gebietswechsel; eine Statusabfrage außerhalb des Updates erhebt selbst, wenn die letzte Erhebung älter als ein
 Frame ist. Je Frame statt nur bei Bedarf, damit auch ein Begleiter gesehen wird, der nur zwischen zwei Statusabfragen
-lebt. Eine Id, unter der die Tabelle ein Objekt eines anderen Besitzers zeigt, fällt heraus. *Offen, mit Preis* (TODO,
-„Eigene Objekte bei ausgeschaltetem RSR“): ob die Erhebung auch bei ausgeschaltetem RSR läuft; der Rahmen läuft dann
-nicht („Vierte Invariante“). Läuft sie nicht, kennt RSR nach einem Begleiterwechsel bei ausgeschaltetem RSR das alte
-Objekt nicht und zählt dessen Status als fremd – beim Beschwörer eine zweite Ladung Schimmerschild auf einen stehenden
-Schild, wenn er RSR erst danach einschaltet [Schätzung: seltene Lage].
+lebt. Eine Id, unter der die Tabelle ein Objekt eines anderen Besitzers zeigt, fällt heraus.
+Bei ausgeschaltetem RSR (und ausgeschaltetem automatischem Start) erhebt `StatusHelper.NoteOwnedObjectsWhileOff` alle
+200 ms, im Takt der Gegnerliste ohne eingeschaltetes RSR (`TargetUpdater.AutoOnTargetIntervalMs`, A1442): RSR schaltet sich ab Werk 30 s
+nach jedem Kampf selbst ab; beschwört er dann ein neues Karfunkel, kennte RSR das alte sonst nicht und legte nach dem
+Einschalten eine zweite Ladung Schimmerschild auf den stehenden Schild. Ein Begleiter, der einen Status legt, steht länger als
+200 ms; je Frame zu erheben, brächte dort nichts und kostete ein Vielfaches. Nicht erhoben wird beim
+Gebietswechsel, der die Ids ohnehin vergisst, und in Zwischensequenzen.
 
 **Anlass, seine Meldung (03.11.2026):** „ich caste am anfang als smn schimmerschild und dann obwohl es noch da ist, vor
 schadenseingang nochmal" – die Doppelzündung, die A9 als einen der ersten Fehler des Forks behoben hatte.
@@ -304,11 +306,10 @@ am 03.11.2026). (A) Gebaut: die Ids aller Objekte, die ihm im Gebiet gehörten, 
 „Ausgeschlossen“. *Abwägung im Kampf:* (A) stärkt: Die zweite Ladung bleibt für die nächste Gefahr; in beiden
 Shinryu-Läufen kam Flutwelle 24 und 25 s danach. Schwäche: ein Lauf über die Objekttabelle je Frame. Chance: Dieselbe
 Stelle trägt die Fee des Gelehrten und die Begleiter des Beastmasters. Bedrohung: ein Begleiterwechsel bei
-ausgeschaltetem RSR (offen, unter *Sachstand*). (0) wiederholt die Doppelzündung, (B) übersieht kurzlebige Objekte bei
+ausgeschaltetem RSR (gedeckt, unter *Sachstand*). (0) wiederholt die Doppelzündung, (B) übersieht kurzlebige Objekte bei
 fast gleichen Kosten. Es überwiegt (A). *Falsifikation:* (1) *Kein Defekt:* widerlegt an den drei Doppelzündungen. (2)
 *Option falsch:* eine wiederverwendete Id; begrenzt durch die Streichung und den Gebietswechsel, unter „Wiederverwendung
-einer Id“. (3) *Ausgeliefert, und nichts ändert sich?* Ohne Objekt, das einen Status legt, und wenn er RSR erst nach dem
-Wechsel einschaltet (TODO, „Eigene Objekte bei ausgeschaltetem RSR“).
+einer Id“. (3) *Ausgeliefert, und nichts ändert sich?* Ohne Objekt, das einen Status legt.
 
 **Messmittel:** Der nächste Mitschnitt zeigt es ohne neue Zeile. Steht im ACT-Mitschnitt ein zweiter Schimmerschild,
 während der erste noch läuft, nennt die `DefenseTrace.log` den Pfad, der ihn gewählt hat.

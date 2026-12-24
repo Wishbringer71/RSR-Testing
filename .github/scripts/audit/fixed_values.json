@@ -4354,6 +4354,16 @@
    "status": "exception",
    "loop": "A1441",
    "reason": "The middle of the GCD: an approach seen in both halves is one the rate of the rule could read."
+  },
+  {
+   "file": "RotationSolver/Updaters/TargetUpdater.cs",
+   "code": "internal const long AutoOnTargetIntervalMs = 200;",
+   "values": [
+    "200"
+   ],
+   "status": "exception",
+   "loop": "A1442",
+   "reason": "Upstream's pace of the hostile list while RSR is off (5c0ae7580), a deliberate throttle of an idle scan; the player's own objects follow it, since a familiar that lays a status stands far longer."
   }
  ]
 }

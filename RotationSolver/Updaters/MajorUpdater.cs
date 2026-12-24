@@ -205,6 +205,10 @@ internal static class MajorUpdater
 			// The player's objects, every frame: a status keeps the id of the object that put it on (A514).
 			Run("(RSRActivatedCore): StatusHelper.NoteOwnedObjects", StatusHelper.NoteOwnedObjects);
 		}
+		else
+		{
+			Run("StatusHelper.NoteOwnedObjectsWhileOff", StatusHelper.NoteOwnedObjectsWhileOff);
+		}
 
 		if (!isActivated)
 		{

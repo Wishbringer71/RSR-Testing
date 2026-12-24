@@ -37,7 +37,7 @@ internal static partial class TargetUpdater
 	private static long _lastUpdateTimeToKill;
 	private const long TimeToKillUpdateIntervalMs = 1000;
 	private static long _lastAutoOnTargetTick = long.MinValue;
-	private const long AutoOnTargetIntervalMs = 200;
+	internal const long AutoOnTargetIntervalMs = 200;
 	private static DateTime _lastTargetFrame;
 	internal static bool UpdatedThisFrame => _lastTargetFrame == Svc.Framework.LastUpdateUTC;
 

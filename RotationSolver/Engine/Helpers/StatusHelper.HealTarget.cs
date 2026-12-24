@@ -365,6 +365,25 @@ public static partial class StatusHelper
 	private static uint _playerOwnedIn;
 
 	/// <summary>
+	/// <see cref="NoteOwnedObjects"/> while RSR is off and no automatic start is set, at the pace the hostile list is built
+	/// then: a familiar replaced in that time leaves its status standing, and turned on again, RSR would take a Carbuncle's
+	/// Radiant Aegis for another player's and lay a second one over it (concept 03, "Vom Spieler", A1442).
+	/// </summary>
+	internal static void NoteOwnedObjectsWhileOff()
+	{
+		var now = Environment.TickCount64;
+		if (now - _ownedNotedOffAt < Updaters.TargetUpdater.AutoOnTargetIntervalMs)
+		{
+			return;
+		}
+
+		_ownedNotedOffAt = now;
+		NoteOwnedObjects();
+	}
+
+	private static long _ownedNotedOffAt;
+
+	/// <summary>
 	/// Whether <paramref name="objectId"/> is the player or an object the player owns or has owned in this area - pet,
 	/// summons, companions -, read from the same ids as the "from self" test of the statuses.
 	/// </summary>
