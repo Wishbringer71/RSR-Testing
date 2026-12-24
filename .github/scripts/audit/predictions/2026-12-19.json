@@ -706,6 +706,13 @@
   "match": "bst tp: Trick \\| .* (Volant|Rampant|Durant|Eldritch)Heart, chain [0-9]"
  },
  {
+  "id": "crucible-cut-fight",
+  "archive": "A1535",
+  "kind": "present",
+  "situation": "crucible fight \\d+: cut short",
+  "match": "crucible fight \\d+: cut short, cost you at least \\d+ %"
+ },
+ {
   "id": "bell-follow-up-not-chosen",
   "archive": "A1207",
   "kind": "absent",

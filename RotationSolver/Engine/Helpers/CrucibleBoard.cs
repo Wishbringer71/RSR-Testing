@@ -630,9 +630,13 @@ internal static partial class CrucibleBoard
 		_fightLowHp = Math.Min(_fightLowHp, _fightLastHp);
 	}
 
+	// A1535: whether a reading may stand as the first one of a fight. A fight the player fell in or left tells only what it cost
+	// at least, no more than the HP he entered with; an unmeasured fight counts as heavier than that until a full bar is told.
+	private static bool Tells(int percent, bool whole) => whole || percent >= PercentScale;
+
 	// A706, A709 (K15): the fight's net loss (start less end) and its deepest dip below the start, both without his own
 	// healing, into the learned heaviest, in whole percent of his HP without gear.
-	private static void LearnNetAndDip()
+	private static void LearnNetAndDip(bool whole)
 	{
 		if (_fightStartHp == 0 || Player.Object is not { MaxHp: > 0u } player)
 		{
@@ -648,25 +652,25 @@ internal static partial class CrucibleBoard
 		var byRank = false;
 		lock (OtherConfiguration.CrucibleFightNetGate)
 		{
-			if (!OtherConfiguration.CrucibleFightNet.TryGetValue(_fight, out var knownNet) || knownNet < netPercent)
+			if (OtherConfiguration.CrucibleFightNet.TryGetValue(_fight, out var knownNet) ? knownNet < netPercent : Tells(netPercent, whole))
 			{
 				OtherConfiguration.CrucibleFightNet[_fight] = netPercent;
 				changed = true;
 			}
 
 			var dipKey = _fight * FamiliarKeyStride;
-			if (!OtherConfiguration.CrucibleFightNet.TryGetValue(dipKey, out var knownDip) || knownDip < dipPercent)
+			if (OtherConfiguration.CrucibleFightNet.TryGetValue(dipKey, out var knownDip) ? knownDip < dipPercent : Tells(dipPercent, whole))
 			{
 				OtherConfiguration.CrucibleFightNet[dipKey] = dipPercent;
 				changed = true;
 			}
 
 			// A729: and at the team's rank, the run counted with the net loss.
-			// A1050: a fight at its end is a whole reading.
+			// A1050: a fight won is a whole reading; a cut one only raises and counts no run (A1535).
 			byRank = LearnByRank(OtherConfiguration.CrucibleFightNetByRank, OtherConfiguration.CrucibleRankStore.Net, _fight,
-				_teamRank, netPercent, true, true);
+				_teamRank, netPercent, whole, whole);
 			byRank |= LearnByRank(OtherConfiguration.CrucibleFightNetByRank, OtherConfiguration.CrucibleRankStore.Net, dipKey,
-				_teamRank, dipPercent, false, true);
+				_teamRank, dipPercent, false, whole);
 		}
 
 		if (changed)
@@ -1715,9 +1719,10 @@ internal static partial class CrucibleBoard
 		if (_fight != 0)
 		{
 			TraceTeamAndField($"fight {_fight} over");
-			FinishLoad();
+			var whole = onBoard && Player.Object is { IsDead: false };
+			FinishLoad(whole);
 			LearnFamiliarHits();
-			LearnNetAndDip();
+			LearnNetAndDip(whole);
 			if (_finalFights.Contains(_fight))
 			{
 				_finalOverRun = _run;
@@ -1726,7 +1731,7 @@ internal static partial class CrucibleBoard
 
 				// A1062: won only where the final fight ended on the board with the player alive; fallen, or left during it,
 				// the run is lost.
-				RecordRun(onBoard && Player.Object is { IsDead: false });
+				RecordRun(whole);
 			}
 		}
 
@@ -2885,11 +2890,11 @@ internal static partial class CrucibleBoard
 
 	// A570: the fight just over joins the loads of its area and of every board. A661: and, without the gear worn, the
 	// learned load of this fight, should it be its heaviest.
-	private static void FinishLoad()
+	private static void FinishLoad(bool whole)
 	{
 		// A1221: the nullified hits with the whole fight's estimate, before the load is learned.
 		SettleNullified();
-		LearnLoad();
+		LearnLoad(whole);
 
 		// A1022: the fight's length, from its telling.
 		if (_fightToldAt != DateTime.MinValue)
@@ -3332,7 +3337,7 @@ internal static partial class CrucibleBoard
 
 	// A661: the damage of the fight just over, taken back to the player without his gear - his maximum HP, the damage he
 	// takes, his physical and magic vulnerability and evasion, as the shop weighs them -, in whole percent rounded up.
-	private static void LearnLoad()
+	private static void LearnLoad(bool whole)
 	{
 		if (_fight == 0 || _fightLoad.Damage <= 0d || Player.Object is not { MaxHp: > 0u } player)
 		{
@@ -3345,21 +3350,27 @@ internal static partial class CrucibleBoard
 		bool byRank;
 		lock (OtherConfiguration.CrucibleFightLoadsGate)
 		{
-			heaviest = !OtherConfiguration.CrucibleFightLoads.TryGetValue(_fight, out var known) || known < percent;
+			heaviest = OtherConfiguration.CrucibleFightLoads.TryGetValue(_fight, out var known) ? known < percent : Tells(percent, whole);
 			if (heaviest)
 			{
 				OtherConfiguration.CrucibleFightLoads[_fight] = percent;
 			}
 
 			// A729: and at the team's rank, the run counted.
-			// A1050: a fight at its end is a whole reading.
+			// A1050: a fight won is a whole reading; a cut one only raises and counts no run (A1535).
 			byRank = LearnByRank(OtherConfiguration.CrucibleFightLoadsByRank, OtherConfiguration.CrucibleRankStore.Load, _fight,
-				_teamRank, percent, true, true);
+				_teamRank, percent, whole, whole);
 		}
 
 		if (byRank)
 		{
 			_ = OtherConfiguration.SaveCrucibleFightLoadsByRank();
+		}
+
+		if (!whole)
+		{
+			DefenseTrace.Line($"crucible fight {_fight}: cut short, cost you at least {percent} % of your HP without gear - "
+				+ (heaviest ? "stored" : "not taken as its measure"));
 		}
 
 		if (!heaviest)

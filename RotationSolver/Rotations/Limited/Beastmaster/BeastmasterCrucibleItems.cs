@@ -113,6 +113,10 @@ public partial class BeastmasterRotation
 	private static readonly HashSet<uint> _notCuredByRemedy = [];
 	private static readonly Dictionary<uint, DateTime> _ailmentUnderRemedySince = [];
 
+	// The dangerous statuses that stood before Auto-remedy began: it cures the next one suffered, so they tell nothing (A1535).
+	private static readonly HashSet<uint> _ailmentBeforeRemedy = [];
+	private static bool _remedyStood;
+
 	private static readonly Regex HealsShare = new(@"^Restores (?<share>\d+)% of HP to self (?<whom>or familiar|and nearby allies)",
 		RegexOptions.CultureInvariant);
 	private static readonly Regex GrantsReraise = new(@"^Grants Reraise to self\..*?(?<share>\d+)% chance of automatic revival",
@@ -1080,21 +1084,36 @@ public partial class BeastmasterRotation
 		return FirstOf(crucible, CrucibleItemKind.AutoRemedy);
 	}
 
-	// The self-correction of 8: a dangerous status of the fight that stands on the player for longer than a GCD while
-	// Auto-remedy stands is one the kit does not cure.
+	// The self-correction of 8: a dangerous status of the fight that comes on the player under Auto-remedy and stands for
+	// longer than a GCD is one the kit does not cure.
 	private static void FollowRemedy(IBattleChara player)
 	{
 		if (!InCombat || !PlayerHasStatusNamed(player, "Auto-remedy"))
 		{
 			_ailmentUnderRemedySince.Clear();
+			_ailmentBeforeRemedy.Clear();
+			_remedyStood = false;
 			return;
 		}
 
+		var begins = !_remedyStood;
+		_remedyStood = true;
 		foreach (var ailment in CrucibleBoard.Ailments)
 		{
 			if (!HasStatusId(player, ailment))
 			{
 				_ = _ailmentUnderRemedySince.Remove(ailment);
+				_ = _ailmentBeforeRemedy.Remove(ailment);
+				continue;
+			}
+
+			if (begins)
+			{
+				_ = _ailmentBeforeRemedy.Add(ailment);
+			}
+
+			if (_ailmentBeforeRemedy.Contains(ailment))
+			{
 				continue;
 			}
 

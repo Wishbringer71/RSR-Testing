@@ -108,12 +108,15 @@ SERIES_MEASURES = (
     (BOARD, 'every reading at a rank into its revision', re.compile(
         r'bool\s+LearnByRank\([^)]*\)\s*\{\s*if\s*\(rank\s*<=\s*0.*?return\s+false;\s*\}\s*'
         r'OtherConfiguration\.MeasureCrucibleByRank\(which,\s*at,\s*value,\s*clean\);', re.S)),
-    (BOARD, 'the load at the end of a fight clean', re.compile(
-        r'CrucibleRankStore\.Load,\s*_fight,\s*_teamRank,\s*percent,\s*true,\s*true\)')),
-    (BOARD, 'the net loss at the end of a fight clean', re.compile(
-        r'CrucibleRankStore\.Net,\s*_fight,\s*_teamRank,\s*netPercent,\s*true,\s*true\)')),
-    (BOARD, 'the deepest dip at the end of a fight clean', re.compile(
-        r'CrucibleRankStore\.Net,\s*dipKey,\s*_teamRank,\s*dipPercent,\s*false,\s*true\)')),
+    (BOARD, 'the load at the end of a fight clean only when whole', re.compile(
+        r'CrucibleRankStore\.Load,\s*_fight,\s*_teamRank,\s*percent,\s*whole,\s*whole\)')),
+    (BOARD, 'the net loss at the end of a fight clean only when whole', re.compile(
+        r'CrucibleRankStore\.Net,\s*_fight,\s*_teamRank,\s*netPercent,\s*whole,\s*whole\)')),
+    (BOARD, 'the deepest dip at the end of a fight clean only when whole', re.compile(
+        r'CrucibleRankStore\.Net,\s*dipKey,\s*_teamRank,\s*dipPercent,\s*false,\s*whole\)')),
+    (BOARD, 'a fight whole only where it ended on the board with the player alive', re.compile(
+        r'var\s+whole\s*=\s*onBoard\s*&&\s*Player\.Object\s+is\s*\{\s*IsDead:\s*false\s*\};\s*FinishLoad\(whole\);.*?'
+        r'LearnNetAndDip\(whole\);', re.S)),
     (BOARD, 'a use unclean', re.compile(
         r'CrucibleRankStore\.FamiliarLoss,\s*key,\s*_teamRank,\s*value,[^;]*,\s*false\);')),
     (BOARD, 'the run before closed when the next reports its first loss', re.compile(
@@ -254,12 +257,15 @@ def self_test():
 
                 OtherConfiguration.MeasureCrucibleByRank(which, at, value, clean);
             }
+            var whole = onBoard && Player.Object is { IsDead: false };
+            FinishLoad(whole);
+            LearnNetAndDip(whole);
             byRank = LearnByRank(OtherConfiguration.CrucibleFightNetByRank, OtherConfiguration.CrucibleRankStore.Net, _fight,
-                _teamRank, netPercent, true, true);
+                _teamRank, netPercent, whole, whole);
             byRank |= LearnByRank(OtherConfiguration.CrucibleFightNetByRank, OtherConfiguration.CrucibleRankStore.Net, dipKey,
-                _teamRank, dipPercent, false, true);
+                _teamRank, dipPercent, false, whole);
             byRank = LearnByRank(OtherConfiguration.CrucibleFightLoadsByRank, OtherConfiguration.CrucibleRankStore.Load, _fight,
-                _teamRank, percent, true, true);
+                _teamRank, percent, whole, whole);
             byRank = LearnByRank(OtherConfiguration.CrucibleFamiliarLossByRank, OtherConfiguration.CrucibleRankStore.FamiliarLoss, key,
                 _teamRank, value, _teamRank > 0 && _useRunCounted.Add(battle), false);
             if (_lossRun != _run)
@@ -331,11 +337,13 @@ def self_test():
         (BOARD, '                OtherConfiguration.MeasureCrucibleByRank(which, at, value, clean);',
          '                if (!store.TryGetValue(at, out var known) || known < value) { store[at] = value; }',
          'every reading at a rank into its revision'),
-        (BOARD, '_teamRank, percent, true, true);', '_teamRank, percent, true, false);', 'the load at the end of a fight clean'),
-        (BOARD, '_teamRank, netPercent, true, true);', '_teamRank, netPercent, true, false);',
-         'the net loss at the end of a fight clean'),
-        (BOARD, '_teamRank, dipPercent, false, true);', '_teamRank, dipPercent, false, false);',
-         'the deepest dip at the end of a fight clean'),
+        (BOARD, '_teamRank, percent, whole, whole);', '_teamRank, percent, true, true);', 'the load at the end of a fight clean only when whole'),
+        (BOARD, '_teamRank, netPercent, whole, whole);', '_teamRank, netPercent, true, true);',
+         'the net loss at the end of a fight clean only when whole'),
+        (BOARD, 'var whole = onBoard && Player.Object is { IsDead: false };', 'var whole = onBoard;',
+         'a fight whole only where it ended on the board with the player alive'),
+        (BOARD, '_teamRank, dipPercent, false, whole);', '_teamRank, dipPercent, false, true);',
+         'the deepest dip at the end of a fight clean only when whole'),
         (BOARD, '_useRunCounted.Add(battle), false);', '_useRunCounted.Add(battle), true);', 'a use unclean'),
         (BOARD, '                CloseRunLosses();\n', '', 'the run before closed when the next reports its first loss'),
         (BOARD, '(int)Math.Min(int.MaxValue, heaviest), false, true);', '(int)Math.Min(int.MaxValue, heaviest), false, false);',

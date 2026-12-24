@@ -28,6 +28,80 @@ Code-Review; was diese finden, kommt wieder hierher und in dieselbe Reihenfolge,
 
 ## Defekte
 
+### Beastmaster: das Warten auf das heilende Horn ruft ein anderes · N
+Ist kein Begleiter da und das heilende oder schützende Horn binnen eines GCD zurück, ruft RSR trotzdem ein anderes und schickt
+dessen Begleiter gleich wieder fort. Ort: `SituationalHorn`, `CallNextHorn`. Nächster Schritt: „warten“ von „keine Wahl“
+trennen. Konzept 01.
+
+### Beastmaster: Scheidender Schlag verwirft gesparte TP des Begleiters · N
+Wartet der TP-Plan mit voller Dressur, kann im selben Durchgang der Begleiter gehen, und seine TP sind weg; Rallying Cheer kann
+ohne Begleiter fallen. Ort: `BST_Reborn.AttackAbility`, `BST_Reborn.Chains.cs`. Nächster Schritt: Loop. Konzept 01.
+
+### Gefahr eines Gegners: gelernte Schläge überleben Kampf und Gebiet · N
+`EnemyDanger.Clear` läuft nicht nach jedem Kampf; ein Gegner gleichen Namens aus leichterem Inhalt senkt die erwartete Gefahr.
+Betrifft Beastmaster und Blaumagier ohne Tank und Heiler. Nächster Schritt: Loop. Konzept 21.
+
+### Ein landender Treffer löscht andere, die noch unterwegs sind · N
+Sind mehrere Treffer gemeldet, schreibt `ReportedDamage` einen LP-Fall jedem gleich großen oder kleineren gut. Von 270 Lagen in
+27 Mitschnitten, in denen die gemeldeten Treffer zusammen töteten, übersah die Regel 104; Unverwundbarkeit und Heilung kommen
+dort nicht. Nächster Schritt: der LP-Fall zählt einmal. Konzept 09.
+
+### Vorausrechnung der LP überspringt volle LP · N
+`ComputeTTK` lässt Proben mit 100 % aus. Nach einer Zeit bei vollen LP rechnet sie den Fall ab einem alten Stand kurz unter voll und
+sieht ihn um ein Vielfaches zu langsam. Nächster Schritt: Varianten im Heilmodell, dann Umbau. Konzept 08.
+
+### Revolverklinge, Stufe 90 bis 99: No Mercy geht im Rudel nie · N
+Ab drei Gegnern wartet No Mercy auf Double Down und Double Down auf No Mercy; der ganze Burst fehlt. Ort:
+`GNB_Reborn.AttackAbility`. Nächster Schritt: Loop. Konzept 01.
+
+### Mönch, Stufe 60 bis 67: Masterful Blitz geht nie · N, U
+Die Voreinstellung wartet auf Riddle of Fire, das erst mit Stufe 68 kommt; danach sperrt auch Perfect Balance. Ort:
+`MNK_Reborn`, `MasterfulBlitzUse.RiddleOfFireUse`. Nächster Schritt: Loop. Konzept 01.
+
+### Warten auf eine abgewählte Aktion · N
+Ist Swiftcast in der Aktionsliste abgewählt, belebt RSR niemanden wieder; ohne Provoke holt der Tank den Gegner nicht vom Heiler;
+ohne Mondflöte hält der Blaumagier seinen Burst. Ort: `SwiftcastComingForRaise`, `HardCastBeatsWaitingForSwiftcast`,
+`TankRangedPickUp`, `DecideMoonFlute`, `CollectWindowSpells`. Nächster Schritt: `IsEnabled` wie in `WaitsFor`. Konzept 14.
+
+### Dynamische Rotation bricht gehaltene Kanäle · N
+Der Rückfall nach einem GCD ohne Aktion fragt die bewussten Pausen in `GCD()` nicht: Phantom Flurry endet vor seinem Abschluss,
+Passage of Arms vor dem Treffer. Ort: `DynamicFallback`. Nächster Schritt: Loop. Konzept 03.
+
+### Status mit Laufzeit, der 0 s zeigt, gilt als endlos · N
+Kurz vor dem Ende zeigt der Client 0 s; drei Leser nehmen das als „ohne Ende“ (`TankbusterVulnerabilityRemaining`, `StatusesOf`,
+die Heilung über Zeit). Folge: Provoke ohne Grund, Tankbuster bis zu eine Sekunde zu klein geschätzt. Nächster Schritt: Loop.
+Konzept 09.
+
+### Tiefe Gewölbe: zweiter gleicher Stein gilt als abgelehnt · N
+Liegen zwei gleiche Steine nebeneinander, liest RSR den nachgerückten als „nicht genommen“ und sperrt ihn bis Kampfende. Ort:
+`DeepDungeonStones`. Nächster Schritt: Loop. Konzept 23.
+
+### Tankbuster in zwei Schlägen verkürzt den gelernten Abstand · N
+Der kleinste Abstand gewinnt für den ganzen Kampf; ohne Heiler und ohne BossMod geht die Minderung danach auf gewöhnliche
+Schläge. Ort: `TankbusterForecast.NextOnPlayerIn`. Nächster Schritt: Loop. Konzept 09.
+
+### Tränke warten auf eine Tinktur, die nicht kommt · N
+Mit „Hold HP and MP potions for the tincture“ (ab Werk aus) gilt die Tinktur als sofort fällig, solange in diesem Kampf keine
+ging, auch wenn der Burst den ganzen Kampf aus ist. Ort: `TinctureDueIn`. Nächster Schritt: Loop. Konzept 03.
+
+### Betäubung: nach drei Betäubungen nie wieder versucht · N
+`StunWatch` hält einen Gegner nach drei Betäubungen oder einem Widerstand bis zur nächsten gelandeten Betäubung für immun, fragt sie
+aber nicht mehr an. Nächster Schritt: Loop. Konzept 03.
+
+### Kleine Zustände, die einen Kampf überdauern · N
+Blaumagier: Peripheral Synthesis gilt nach einem Treffer ohne Status bis Kampfende als wirkungslos (`OwnHitWatch.LastLanded`).
+`Watcher._emptyLandingByName` überlebt den Kampf. `HitSeries._open` nimmt eine durch Tod abgebrochene Serie als ganze.
+`HealFromOthers._held` schreibt eine ausgebliebene fremde Heilung später gut. Die eigene Zielmarke
+(`DataCenter.MechanicSigns.cs`) und `_tpBlockedAt` des Beastmasters gelten bis in den nächsten Kampf. Nächster Schritt: je Stelle
+Loop. Konzepte 03, 08, 13.
+
+### Astrologe, Stufe 80 bis 95: Neutral Sect ohne Flächenbarriere · N, U
+Unter Neutral Sect fragt die Rotation nur Helios Conjunction (Stufe 96), nicht Aspected Helios. Nächster Schritt: Loop. Konzept 01.
+
+### Unverwundbare Gegner fehlen in den Listen gegen Flächenangriffe · N
+Ein Rest des Merges 2540b0feb macht die Prüfung in `TargetUpdater` unerreichbar; Vorkommen im Kampf unbelegt. Nächster Schritt:
+Reihenfolge wiederherstellen. Konzept 03.
+
 ## Offene Arbeit
 
 ## Technische Schuld

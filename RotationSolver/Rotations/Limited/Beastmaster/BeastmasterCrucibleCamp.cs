@@ -138,8 +138,6 @@ public partial class BeastmasterRotation
 
 		if (ReadOfferedShare(selected.Count, filling))
 		{
-			// K15 (A691): the game offers the rest's share - the prompt before a rest.
-			NoteRestOffered();
 			return;
 		}
 
@@ -538,8 +536,12 @@ public partial class BeastmasterRotation
 			|| OfferedShare.Match(prompt->PromptText->NodeText.ToString()) is not { Success: true } match
 			|| !float.TryParse(match.Groups["share"].Value, NumberStyles.Integer, CultureInfo.InvariantCulture, out var percent))
 		{
+			// The question on leaving without a rest names no share and gives no bonus up (A1535).
 			return true;
 		}
+
+		// K15 (A691): the game offers the rest's share - the prompt before a rest.
+		NoteRestOffered();
 
 		// Capped at all of one's HP, a share tells only "at least": the whole is known from a share below it.
 		var share = percent / (float)CrucibleBoard.PercentScale;

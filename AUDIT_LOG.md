@@ -43184,6 +43184,14 @@ Konzept 03 den Anfang des Punkts „Wann“ entfernt (mein Bearbeitungsskript er
 *Daneben:* zwei Absätze zu den mit A1533 entfallenen Regeln aus `docs/fork-changes-in-play.md` entfernt.
 *Prüfgrad:* Messung an Mitschnitten, Compile, Wirkkette am Code (`KardiaDue`, `FindKardia`); im Spiel nicht beobachtet.
 
+### A1535 · Crucible: verlorene Kämpfe, Lager und Heilmittelsammlung falsch gelernt (24.12.2026)
+
+*Befund (Audit, drei Stellen):* (1) Ein Kampf, in dem der Spieler fällt oder den er verlässt, ging als vollständige Messung in Last, Nettoverlust und Senke ein und zählte als Lauf. Er misst nur eine Untergrenze: höchstens die LP, mit denen er hineinging. Ein mit 40 % LP verlorener Endkampf stand danach mit rund 40 % statt mit der vollen Leiste des ungemessenen; Lager, Laden und Weg hielten 45 % für genug. (2) Jede Ja-Nein-Frage am Lager galt als angebotene Rast, auch die beim Weiterziehen ohne Rast (Blatt Addon, Zeile 17656, ohne Prozentwert; die Rastfrage 17660 nennt ihn); Schlaflose Nächte (1.000 Punkte) galt dann als verloren, und das nächste Lager riet zur Rast. (3) Ein gefährlicher Status, der schon stand, als Auto-remedy begann, galt nach einem GCD als von der Sammlung nicht heilbar, für die ganze Sitzung; der Wirktext heilt den nächsten Zustand.
+*Behoben:* (1) Ein abgebrochener Kampf hebt nur einen bekannten Wert, zählt keinen Lauf, geht unsauber in die Revision und setzt einen ungemessenen erst ab einer vollen Leiste. (2) Als gerastet gilt der Lauf nur, wenn die Frage den Anteil nennt. (3) Nur ein Status, der unter Auto-remedy kommt, urteilt über die Sammlung.
+*Preis:* (1) Nach einer Niederlage unter voller Leiste plant RSR den Kampf weiter mit einer vollen Leiste: mehr Marken in Heilung und öfter die Rast, bis er einmal gewonnen ist.
+*Vorhersage:* Nach einem verlorenen Kampf steht in der Spur „cut short, cost you at least … %“; „a rest offered in this run“ steht nie ohne eine Rastfrage im selben Lager.
+*Prüfgrad:* Compile, Wirkkette am Code, Spielblatt; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

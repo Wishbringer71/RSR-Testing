@@ -436,6 +436,13 @@ two misses in a row.
   weaker of axe and Trick now opens and the stronger completes. RSR works out from both gauges, the standing heart and the
   recasts whether an axe, a finisher, Trick, Rally or Rallying Cheer comes next. Modelled against the rule before, your TP deal
   5 to 26 % more, by level and number of enemies. The two settings of the old rules are gone.
+- **A lost fight no longer counts as measured.** Falling in a fight, or leaving it, tells only what it costs at least. RSR stored
+  it as the fight's full cost, so campsite, shop and route sent you in too low the next time. It now keeps planning with a full
+  HP bar until you have won that fight once.
+- **Leaving a campsite without resting keeps the no-rest bonus.** RSR took the question on leaving for a rest and then advised
+  resting at the next campsite.
+- **The Beast Remedy Kit is judged only by an ailment that comes after it.** One that already stood when you used the kit ruled
+  it out for the rest of the session.
 
 ## Deep dungeons
 

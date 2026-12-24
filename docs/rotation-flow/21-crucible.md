@@ -2137,8 +2137,9 @@ Einsatz über das ganze Brett: „Plätze über das Brett“.
   Animationssperre und den Verbrauch. Zu Beginn und am Ende jedes Kampfes nennt die Spur, was du hältst („crucible items
   at the start of fight …", „… after it"); wartet ein Schadensgegenstand auf kommende Gegner, nennt sie es einmal je
   Kampf. Was nach dem Endkampf übrig ist, steht damit in der Spur (A665; seine Meldung, zu viel verfalle).
-- *Selbstkorrektur der Sammlung:* Steht ein gefährlicher Status des Kampfes länger als einen GCD auf dir, während
-  Auto-remedy steht, heilt die Sammlung ihn nicht. Die Spur nennt ihn, und gegen einen Kampf, dessen gefährliche Status
+- *Selbstkorrektur der Sammlung:* Kommt ein gefährlicher Status des Kampfes unter Auto-remedy auf dich und steht länger als
+  einen GCD, heilt die Sammlung ihn nicht. Einer, der schon stand, als Auto-remedy begann, belegt nichts, denn der
+  Wirktext heilt den nächsten Zustand (A1535). Die Spur nennt ihn, und gegen einen Kampf, dessen gefährliche Status
   alle so erkannt sind, kommt keine Sammlung mehr.
 - *Gegenthesen:*
   - Gegenstände sind ein Vorrat für das ganze Brett. Teilweise widerlegt: Heilung erst an deiner Trankschwelle und die
@@ -5019,7 +5020,8 @@ ohne Ausrüstung.
   Maximum und senkt, was er nimmt, und kann ihm den Einsatz erst tragen. Dann:
   - *Lager:* Solange im Lauf nicht gerastet wurde, rät das Fenster, ohne Rast weiterzugehen, nennt den Punktpreis und
     wählt niemanden aus; die Rast bestätigt er selbst. Als gerastet gilt ein Lauf, sobald das Spiel den Anteil der
-    Rast anbietet (die Abfrage vor der Rast); bricht er dort ab, gibt RSR den Bonus trotzdem auf – die sichere Seite.
+    Rast anbietet (die Abfrage vor der Rast); bricht er dort ab, gibt RSR den Bonus trotzdem auf – die sichere Seite. Die Frage beim
+    Weiterziehen ohne Rast nennt keinen Anteil und zählt nicht (A1535).
   - *Futter:* Solange im Lauf kein Begleiter gefüttert wurde, empfiehlt der Laden kein Futter für den Endkampf.
     Gefüttert gilt, sobald RSR an einem Begleiter belegte Futterplätze liest.
   - *Im Kampf:* In Lauf 3 vom 11.11.2026 stand er vor der Rast bei 83 % (Anteil mit Ausrüstung); der Endkampf verlangte
@@ -5278,7 +5280,12 @@ Nettoverlust und Senke (`CrucibleFightNet`), der Verlust der Begleiter je Lauf, 
     Brett je lief. Senkten ihn die Läufe eines starken Kaders, läse ein schwacher (Nachzügler zum Leveln, K7) die Last
     des starken, und Rast oder Begleiter fehlten. Je Rangstufe ist der Kader gleich stark; dort trennt eine neue
     Spielversion die Messungen, nicht der Kader.
-  - *Was eine Messung ist:* je Kampfende eine saubere – Last, Nettoverlust und Senke. Die Werte je Lauf – Verlust der
+  - *Was eine Messung ist:* je Kampf, den du auf dem Brett lebend beendest, eine saubere – Last, Nettoverlust und Senke.
+    Ein Kampf, in dem du fällst oder den du verlässt, misst nur eine Untergrenze: höchstens die LP, mit denen du
+    hineingingst, dazu deine Heilung. Er hebt einen bekannten Wert, zählt keinen Lauf und widerlegt nichts. Einen
+    ungemessenen Kampf setzt er nur ab einer vollen Leiste; darunter bleibt er ungemessen und zählt weiter wie unter
+    *Ungelernte Elite und Endkampf (A1214)*, denn wer mit 40 % LP in einem Endkampf fällt, weiß nur, dass er mehr als 40 %
+    kostet. Als Messung gelesen hieße das, 45 % LP reichten beim nächsten Mal (A1535). Die Werte je Lauf – Verlust der
     Begleiter im Lauf, die Einsätze der Größe nach, der schwerste Einsatz je Kampf – stehen erst fest, wenn der letzte
     Begleiter das Brett verließ, und das kann nach dem Endkampf sein. Sie gehen beim Einsatz als unsaubere ein (heben
     sofort, zählen für keine Widerlegung) und als saubere, sobald der nächste Lauf seinen ersten Verlust meldet. Der
