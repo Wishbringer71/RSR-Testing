@@ -22,6 +22,10 @@ public partial interface IBaseAction : IAction
 	// RotationCheck); every central check stays (concept 03, "Dynamische Rotation", D2, A930).
 	internal static bool IgnoreRotationChecks { get; set; }
 
+	// Set while a rotation asks for an area on the ground whose own option says it goes while the player moves: the general
+	// switch for that does not hold it (concept 07, "Bodenflächen dort, wo die Gruppe steht", A1564).
+	internal static bool PlacesWhileMoving { get; set; }
+
 	// Set by the defence dispatch while a defence path runs: whether the hit that opened it reaches the
 	// player. False rejects the actions that protect only him (concept 13, A233); null outside the paths.
 	internal static bool? SelfProtectionHitsMe { get; set; }

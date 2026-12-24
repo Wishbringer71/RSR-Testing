@@ -495,7 +495,8 @@ public sealed partial class AST_Reborn : AstrologianRotation
 				return true;
 			}
 
-			if (((!StarMove && !IsMoving) || StarMove) && !HasGiantDominance && !HasEarthlyDominance && EarthlyStarPvE.CanUse(out act))
+			if (!HasGiantDominance && !HasEarthlyDominance
+				&& (StarMove ? CanUseWhileMoving(EarthlyStarPvE, out act) : !IsMoving && EarthlyStarPvE.CanUse(out act)))
 			{
 				return true;
 			}

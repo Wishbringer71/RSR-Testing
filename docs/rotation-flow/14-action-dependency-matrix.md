@@ -485,7 +485,7 @@ Heilung sagt, prüft RSR an seinen Sicherheitsregeln, nicht am Schaden.
 | Wasserschleier | für einen gewöhnlichen Tankbuster nie nötig; für ungeplanten Schaden | gefahrbezogen; nicht für einen gemessenen kleinen Tankbuster (Konzept 09, A373) | deckt sich in der Richtung; für große Treffer gibt RSR ihn weiter, Sicherheit vor Schaden |
 | Tetragrammaton, Benediction | nicht für Notfälle zurückhalten | Tetragrammaton im Einzelheilpfad mit allen Ladungen; Benediction unter seiner Schwelle | Benediction weicht ab: seine Einstellung |
 | Plenary Indulgence | vor GCD-Flächenheilungen | vor Afflatus Rapture, Medica und Cure III | deckt sich |
-| Asylum | in Dungeon-Pulls als Regen auf den Tank | bei Flächenheilbedarf; mit „Use Asylum as soon as a single player heal …" auch für einen Einzelnen, während du läufst und keinen Heilzauber wirken kannst, und nur, wo die Gegner stehen bleiben (`DamageAreaSettled`, A1295): Zieht die Gruppe weiter, bliebe die Fläche leer zurück | weicht ab: Im Pull hält RSR Regen auf dem Tank (`TrySustainRegenOnTank`); Asylum bleibt für die Gruppe |
+| Asylum | in Dungeon-Pulls als Regen auf den Tank | bei Flächenheilbedarf; mit „Use Asylum as soon as a single player heal …" auch für einen Einzelnen, während du läufst (unabhängig von „Use them while moving“, A1564) und keinen Heilzauber wirken kannst, und nur, wo die Gegner stehen bleiben (`DamageAreaSettled`, A1295): Zieht die Gruppe weiter, bliebe die Fläche leer zurück | weicht ab: Im Pull hält RSR Regen auf dem Tank (`TrySustainRegenOnTank`); Asylum bleibt für die Gruppe |
 | Lucid Dreaming | bei rund 80 % MP | Schwelle in MP, ab Werk 8000 von 10000 | deckt sich; die Bindung an MP ist seine Entscheidung, die Höhe hergeleitet und nachgespielt (Konzept 18, „Wiederbelebung, Verbrauchsgüter, MP“) |
 | Thin Air | für MP-teure Heilungen und Wiederbelebung | Einstellungen, ab Werk nur unter MP-Druck | deckt sich |
 | Wiederbelebung | mit Swiftcast und Thin Air | Swiftcast bleibt dafür (seine Regel); Thin Air vor der Wiederbelebung | deckt sich |
@@ -569,7 +569,7 @@ Senei oder Blast Arrow.
   - *Rotmagier:* jede Ladung Acceleration, Engagement und Corps-a-corps auf Embolden. *Tänzer:* Devilment auf Technical Step (es geht dann nach dem
     Standard Finish wie unter Stufe 70), die Tinktur auf Devilment statt auf einen Technical Step, der nicht kommt. *Barde:* Barrage auf Raging Strikes.
     *Schnitter:* Gluttony auf Plentiful Harvest.
-  - *Gelehrter:* Recitation vor einem Raidwide auf Adloquium. *Blaumagier:* Blutsauger und Prophezeiungsrune auf Klartraum; Pfeife, Kitzeln und Knurren,
+  - *Gelehrter:* Recitation vor einem Raidwide auf Adloquium. *Blaumagier:* Blutsauger und Prophezeiungsrune auf Klartraum; Pfeife, Kribbeln und Borstigkeit,
     die betäubenden Zauber und der Einstieg in die Rösselsprünge auf den Zauber, den sie vorbereiten.
 - *Nicht gelernt zählt gleich:* Der Gelehrte wirkt Dissipation auf Stufe 60 bis 79 wieder nach Whispering Dawn und Fey Blessing; vorher
   wartete sie dort auf ein Summon Seraph, das erst mit Stufe 80 kommt. Preis: Die Fee fehlt dann 30 s, deshalb erst, wenn ihre Heilungen abklingen.

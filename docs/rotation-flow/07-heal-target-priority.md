@@ -768,6 +768,15 @@ Prüfung einer Bodenfläche (die übliche Stelle und acht Mitgliederstellen), nu
 Die 5 s nach einer Ablehnung sind Upstreams feste Zahl; in dieser Zeit liegt die Fläche am Wirker, auch wenn die Gruppe
 woanders steht. Danach steht die Aktion bei einer gewirkten Fläche ohnehin in ihrer Abklingzeit.
 
+**In Bewegung** (A1564): Ab Werk legt RSR keine Bodenfläche, solange du läufst („Use them while moving“ aus). Nennt eine Option der Rotation die
+Bewegung selbst, geht ihr Aufruf trotzdem: Asylum für ein einzelnes Mitglied (ab Werk aus), Earthly Star als Angriff (ab Werk an), Sacred Soil gegen
+einen Boss (ab Werk an). Die Option der Rotation nennt Aktion und Lage, der allgemeine Schalter nur die Gattung; der genauere Text gilt.
+- *Fall:* Der allgemeine Schalter hielt alle drei auf, und jede dieser Optionen tat nichts, ohne dass ein Text es sagte. Im Kampf fehlten Sacred Soil vor einem
+  Raidwide, den du laufend erwartest, die 10 % Minderung, und Earthly Star wartete, bis du stehst.
+- *Optionen:* (0) wie im Fall. (A) Den allgemeinen Schalter öffnen: Auch Asylum im Flächenpfad fiele dann beim Weiterlaufen zum nächsten Rudel.
+  (B) Die Abhängigkeit in jeden Text schreiben: Der Text bindet, nicht der Code. (C) Gewählt: Der eine Aufruf übergeht den Schalter.
+- *Preis:* Läuft die Gruppe nach dem Wirken aus der Fläche, ist sie verloren; wer das nicht will, schaltet die Option der Rotation aus.
+
 **Im Kampf:** Prüfung, Boss in der Mitte bei 100/100, die Gruppe sammelt sich am Südrand, 20 Yalm von der Mitte, für
 einen Stack, dann kommt der Raidwide. Ohne die Option landet Sacred Soil (Wirkradius 15 Yalm laut Blatt) in der Mitte
 und deckt Tank und Nahkämpfer, die Gruppe am Stack nimmt den Treffer ohne die 10 % Minderung. Mit ihr liegt sie am

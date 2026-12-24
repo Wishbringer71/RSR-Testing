@@ -169,14 +169,14 @@ public partial class CustomRotation
 				IBaseAction.TargetOverride = TargetType.Move;
 				if (ActiveDutyRotation?.MoveForwardGCD(out act) == true)
 				{
-					if (act is IBaseAction b && ObjectHelper.DistanceToPlayer(b.Target.Target) > 5)
+					if (act is IBaseAction b && LeapDistance(b) > 5)
 					{
 						return act;
 					}
 				}
 				if (MoveForwardGCD(out var action))
 				{
-					if (action is IBaseAction b && ObjectHelper.DistanceToPlayer(b.Target.Target) > 5)
+					if (action is IBaseAction b && LeapDistance(b) > 5)
 					{
 						return action;
 					}

@@ -26,6 +26,12 @@ public partial class CustomRotation
 			return fallback;
 		}
 
+		// One the player queued says nothing about what the rotation chooses, nor that it chooses again (A1564).
+		if (ReferenceEquals(own, DataCenter.CommandNextAction))
+		{
+			return own;
+		}
+
 		_ = _ownGcds.Add(own.ID);
 		_holdGoesOn = false;
 		return own;

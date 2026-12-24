@@ -5749,6 +5749,26 @@
    "status": "exception",
    "loop": "A1559",
    "reason": "unit: the sheet's Recast100ms counts tenths of a second, 100 ms each"
+  },
+  {
+   "file": "RotationSolver/Rotations/Core/CustomRotation_GCD.cs",
+   "code": "if (act is IBaseAction b && LeapDistance(b) > 5)",
+   "values": [
+    "5"
+   ],
+   "status": "exception",
+   "loop": "1564",
+   "reason": "Upstream's threshold in the GCD slot of the move-forward command, unchanged; only how the distance is measured changed"
+  },
+  {
+   "file": "RotationSolver/Rotations/Core/CustomRotation_GCD.cs",
+   "code": "if (action is IBaseAction b && LeapDistance(b) > 5)",
+   "values": [
+    "5"
+   ],
+   "status": "exception",
+   "loop": "1564",
+   "reason": "Upstream's threshold in the GCD slot of the move-forward command, unchanged; only how the distance is measured changed"
   }
  ]
 }

@@ -4719,7 +4719,8 @@ annimmt (D2).
   Bedingung der Rotation (`ActionCheck`, `RotationCheck` und was sie vor ihrer Frage selbst prüft), auch ein Schalter.
 - *Zuerst, was die Rotation selbst schon gewählt hat (A1449):* Der Ausweg nimmt den stärksten GCD unter denen, die die Rotation seit
   ihrem Laden schon einmal von sich aus wählte. Erst wenn das Spiel davon keinen annimmt, fragt er die übrigen. Grund: Ein GCD hinter einem
-  ausgeschalteten Schalter wird nie gewählt und fällt damit heraus, ohne dass RSR den Schalter kennen muss. *Preis:* Ein
+  ausgeschalteten Schalter wird nie gewählt und fällt damit heraus, ohne dass RSR den Schalter kennen muss. Eine Aktion, die der Spieler von Hand
+  einreiht, zählt nicht dazu und beendet auch die Sperre nicht (A1564): Sonst drückte RSR sie im nächsten Stillstand vor allen anderen, obwohl die Rotation sie nicht will. *Preis:* Ein
   Schalter, den der Spieler erst danach ausschaltet, zählt bis zum nächsten Laden nicht.
 - *D2 nicht:* solange ein Ablauf läuft, den ein fremder GCD zerstört (Mudra, Ten Chi Jin, Standard und Technical Step),
   und solange die Rotation auf einen gesendeten Schritt wartet (`WaitingForActionUpdate`: Unter ihm hält `GCD()` mit
@@ -5182,6 +5183,9 @@ Shukuchi (Ninja) und Cloud Skim (Beastmaster, alle fünf Fassungen) bewegen den 
   (A1447). Ein Gegner, der noch nicht kämpft, zählt nur, wenn der Spieler ihn selbst angewählt hat. Bleibt kein Kandidat,
   liegt der Ort in voller Reichweite in Blickrichtung wie mit der Option. Der Ort selbst wird geprüft (`MovementSafety`, wie beim Objekt-Sprung). Drückt er die Aktion selbst, fängt RSR sie nicht ab
   (`ActionQueueManager`): Den Ort, den er setzt, ersetzte sonst die Zielwahl.
+- *Ein Sprung im GCD-Platz muss sich lohnen:* Böse Ahnung und Forked Raiju (Ninja) gehen auf den Befehl nur, wenn sie mehr als 5 Yalm weit tragen. Gemessen
+  wird bei einem Sprung zu einem Ort der Weg dorthin, sonst der Abstand zum Ziel. Ohne Kandidaten im Kegel ist das „Ziel“ eines Ortes der Spieler selbst;
+  daran gemessen, betrug der Weg 0, und Böse Ahnung ging nie in Blickrichtung (A1564).
 - *Die Grenze im Kegel:* Die Zielwahl für Bewegung liest „Only use damaging gap closers within this distance" (ab Werk
   3 Yalm) nicht. Ihr Text nimmt den Bewegungsbefehl aus („Not limited: a move-forward command"), und diese Zielwahl läuft nur
   auf ihn: für die Bodenziele, für die Sprünge mit Schaden (`HostileMovingAttack`) und für Freundessprünge ohne

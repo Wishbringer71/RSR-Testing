@@ -87,7 +87,6 @@ direkt: 43 · ungenutzt: 1
 | Afflatus Rapture | Regel prüft | Afflatus Solace |
 | Afflatus Solace | Regel prüft | Afflatus Misery |
 | Aquaveil | Regel prüft | Divine Benison |
-| Asylum | Regel sperrt vorher | Benediction |
 | Cure II | Regel prüft | Cure |
 | Cure II | Regel prüft | Regen |
 | Cure | Regel prüft | Cure II |

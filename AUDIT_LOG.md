@@ -43607,6 +43607,25 @@ laufende Rotation und die des Inhalts lesen ihre Optionen gleich danach. (3) Let
 
 *Prüfgrad:* am Code gelesen, Compile; die Quelle der Frist am Mitschnitt; im Spiel nicht beobachtet.
 
+### A1564 · Loom auf Befehl, Bodenflächen in Bewegung, Ausweg nach einem Druck von Hand (24.12.2026)
+
+*Befund* (Code-Review; am Code bestätigt):
+- *Loom* (Böse Ahnung, eigener Fehler A1447): „Move Forward“ gibt einen GCD nur für einen Weg über 5 Yalm. Ohne Kandidaten im Kegel ist das Ziel des Ortes der Spieler selbst,
+  der Abstand also 0. *Im Kampf:* Der Befehl tat beim Blaumagier nichts, wenn niemand vor ihm stand oder „Move as far as possible …“ an war. Jetzt zählt der Weg zum Ort.
+- *Bodenflächen:* „Use Asylum … while moving“ (ab Werk aus), „Use Earthly Star as an attack while moving“ und „Allow Sacred Soil while moving if fighting a boss“ (beide ab Werk
+  an) taten nichts, solange der allgemeine Schalter „Use them while moving“ aus ist, und das ist er ab Werk. *Im Kampf:* Vor einem Raidwide, den du laufend erwartest, fehlte
+  Sacred Soil, und Earthly Star kam erst im Stehen. Jetzt gilt die Option der Rotation für ihren Aufruf.
+- *Ausweg bei Stillstand* (eigener Fehler A1449): Ein GCD, den der Spieler von Hand einreiht, zählte als Wahl der Rotation. *Im Kampf:* Im nächsten Stillstand drückte RSR ihn vor
+  allen anderen, auch wenn die Rotation ihn hinter einem ausgeschalteten Schalter hält. Jetzt zählt er nicht.
+
+*Umfang:* Alle Aufrufe freundlicher Bodenflächen in den Rotationen des Forks, die von Bewegung sprechen: 3 von 3. Fremde Rotationen fragen den allgemeinen Schalter wie bisher.
+
+*Dazu:* Zwei deutsche Namen des Blaumagiers in Konzept 14 berichtigt (eigener Fehler A1558): Tingle heißt Kribbeln, Bristle Borstigkeit.
+
+*Preis:* Läuft die Gruppe nach dem Wirken aus Sacred Soil, Earthly Star oder Asylum heraus, ist die Fläche verloren. Die Stelle ist wie im Stehen die mit den meisten Mitgliedern.
+
+*Prüfgrad:* am Code gelesen, Compile; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

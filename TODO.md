@@ -28,9 +28,6 @@ Code-Review; was diese finden, kommt wieder hierher und in dieselbe Reihenfolge,
 
 ## Defekte
 
-### Loom auf Befehl, Asylum in Bewegung, Ausweg bei Stillstand · N
-„Move Forward“ löst Loom ohne Gegner im Kegel nicht aus; „Asylum … while moving“ tut ab Werk nichts; der Ausweg zieht eine von Hand gedrückte Aktion vor. *Konzept:* 03.
-
 ## Offene Arbeit
 
 ## Technische Schuld

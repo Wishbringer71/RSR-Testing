@@ -313,7 +313,7 @@ public partial struct ActionTargetInfo
 				}
 				else
 				{
-					if (!Service.Config.UseGroundBeneficialAbilityWhenMoving && DataCenter.IsMoving)
+					if (!Service.Config.UseGroundBeneficialAbilityWhenMoving && DataCenter.IsMoving && !IBaseAction.PlacesWhileMoving)
 					{
 						return null;
 					}

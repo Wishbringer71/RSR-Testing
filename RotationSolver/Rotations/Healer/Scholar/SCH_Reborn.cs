@@ -950,15 +950,13 @@ public sealed partial class SCH_Reborn : ScholarRotation
 
 	private bool ShouldUseSacredSoil(out IAction? act)
 	{
-		var passedSacredMoveCheck = false;
-
 		// Check if we are allowed to use sacred soil while moving or have stopped moving for long enough
-		if (SacredSoilTimeStill == 0 || StopMovingTime >= SacredSoilTimeStill || (SacredSoilBossExemption && (AttackTarget?.IsBossFromTTK() ?? false)))
+		if (SacredSoilBossExemption && (AttackTarget?.IsBossFromTTK() ?? false))
 		{
-			passedSacredMoveCheck = true;
+			return CanUseWhileMoving(SacredSoilPvE, out act);
 		}
 
-		if (passedSacredMoveCheck && SacredSoilPvE.CanUse(out act))
+		if ((SacredSoilTimeStill == 0 || StopMovingTime >= SacredSoilTimeStill) && SacredSoilPvE.CanUse(out act))
 		{
 			return true;
 		}
