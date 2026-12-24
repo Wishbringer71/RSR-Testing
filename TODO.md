@@ -33,13 +33,6 @@ Wirkung im Kampf).
 
 ## Offene Arbeit
 
-### Übersetzungen: PvP-Optionen nennen Aktionen beim PvE-Namen · N
-
-Wer im Client die PvP-Aktion sucht, findet sie unter dem Namen der Option nicht (gefunden an Earth's Reply, dessen deutscher und französischer PvP-Name vom PvE-Namen abweicht).
-Ort: `Localization/Fork/*.json`, Texte der Optionen mit `CombatType.PvP`.
-Nächster Schritt: jeden Aktionsnamen darin gegen die PvP-Zeile der Spielblätter (xivapi, Deutsch, Französisch, Japanisch) halten.
-Konzept 25, „PvP: Jobs“.
-
 ### Konzept 20, D3: „steht im Code“ lässt die Richtung der Prüfung offen
 
 Die Beschreibung von D3 („Jeder zitierte englische Text ab drei Wörtern steht im Code“) liest sich, als verlange D3

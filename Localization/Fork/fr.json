@@ -428,7 +428,7 @@
   "Enemies that will never be targeted": "Ennemis qui ne seront jamais ciblés",
   "Enemy HP threshold needed to use burst oGCDs on if previous config disabled": "Seuil de PV de l'ennemi pour utiliser les oGCD de burst sur lui si le réglage précédent est désactivé",
   "Enemy health threshold needed for Perfectio use": "Seuil de PV de l'ennemi pour utiliser Perfectio",
-  "Enemy health threshold needed for Smite use": "Seuil de PV de l'ennemi pour utiliser Frappe féroce",
+  "Enemy health threshold needed for Smite use": "Seuil de PV de l'ennemi pour utiliser Châtiment",
   "Enemy targeting logic. Adding more options cycles them when using /rotation Auto.\nUse /rotation Settings TargetingTypes add <option> to add,\n/rotation Settings TargetingTypes remove <option> to remove,\nand /rotation Settings TargetingTypes removeall to remove all options.": "Logique de ciblage des ennemis. Si vous ajoutez plusieurs options, /rotation Auto les fait défiler.\nUtilisez /rotation Settings TargetingTypes add <option> pour ajouter,\n/rotation Settings TargetingTypes remove <option> pour retirer,\net /rotation Settings TargetingTypes removeall pour retirer toutes les options.",
   "Engage settings": "Règles d'engagement",
   "Enshroud when Arcane Circle is ready within this many seconds": "Utiliser Linceul du lémure quand Cercle arcanique est prêt dans ce nombre de secondes au plus",

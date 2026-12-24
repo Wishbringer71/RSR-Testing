@@ -42943,6 +42943,14 @@ Konzept 03 den Anfang des Punkts „Wann“ entfernt (mein Bearbeitungsskript er
 *Vorhersage:* In einer PvP-Partie zeigt der ACT-Mitschnitt: Cure II (29224) zweimal innerhalb von 12 s; zwischen zwei Expedient (29236) meist zwei Biolysis (29233); Kardia (29264) mehrmals im Leben des Weisen, mit wechselndem Ziel; Psyche (41658) unmittelbar nach Phlegma III (29259).
 *Prüfgrad:* statisch, Compile, Rechnung an den Wirktexten. Im Spiel nicht beobachtet; Übersetzungen ohne Muttersprachler; unbelegt, ob ein anderer Zauber die Folge Psyche abbricht.
 
+### A1510 · Übersetzungen: Aktionen in den PvP-Texten heißen wie im Client (24.12.2026)
+
+*Befund:* Elf PvP-Aktionen tragen im Client einen anderen Namen als die gleichnamige PvE-Aktion (Earth's Reply, Guardian, Mineuchi, Smite, Serpent's Tail, Lemure's Slice, Fan Dance, Hard Slash, Megaflare, Draw and Junction, Fleeting Raiju nur durch einen Zeilenumbruch). Jeder Text mit einer PvP-Option oder mit Purify, Guard, Recuperate wurde gegen die Spielblätter gehalten: Deutsch, Französisch, Japanisch an xivapi v2, Koreanisch und vereinfachtes Chinesisch an ffxiv-datamining-ko und ffxiv-datamining-cn. Umfang: 225 von 225 Paaren aus Text, Aktionsname und Sprache. Falsch waren Smite im Französischen („Frappe féroce“ statt „Châtiment“) und im Koreanischen En Avant (englisch geblieben statt „앞걸음“) und Saber Dance („칼춤“ statt „검무“); Earth's Reply steht seit A1504 richtig. Die Zustandsnamen der sechs Purify-Optionen stimmen in Deutsch, Französisch und Japanisch.
+*Behoben:* vier Stellen in zwei Sprachen.
+*Verworfen:* ein Prüfskript dafür in der CI. Es bräuchte die Blätter dreier Quellen im Netz, und ein falscher Name kostet im Kampf nichts.
+*Nicht erfasst:* traditionelles Chinesisch, weil keine Quelle seiner Spielblätter erreichbar war (zwei vermutete Ablagen antworteten nicht).
+*Prüfgrad:* Abgleich mit den Spielblättern; ohne Muttersprachler.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
