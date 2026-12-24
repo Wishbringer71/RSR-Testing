@@ -65,7 +65,7 @@ public partial class CustomRotation
 				return ActionTooltip.TryStatedTotalPotency(limitBreak.ID, out var potency)
 					&& limitBreak.CanUse(out act, skipAoeCheck: true, targetOverride: TargetType.LowHP)
 					&& limitBreak.Target.Target is { } target
-					&& PvPDamageTaken.DamageToKill(target) <= potency * PvPDamagePerPotency;
+					&& PvPDamageTaken.DamageToKill(target, ActionTooltip.HandlesGuard(limitBreak.ID)) <= potency * PvPDamagePerPotency;
 
 			case PvPLimitBreakRow.SeitonTenchu:
 				return ActionTooltip.TryStatedHealthBelow(limitBreak.ID, out var below)

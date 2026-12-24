@@ -629,6 +629,13 @@
   "match": "PvP damage taken: 0 states"
  },
  {
+  "id": "pvp-guard-halved",
+  "archive": "A1490",
+  "kind": "present",
+  "situation": "PvP: Guard halved on the target",
+  "match": "PvP: Guard halved on the target of action (29716|41430), \\d+[.,]\\d s of it left"
+ },
+ {
   "id": "bell-follow-up-not-chosen",
   "archive": "A1207",
   "kind": "absent",

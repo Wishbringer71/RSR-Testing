@@ -694,6 +694,11 @@ public static partial class Watcher
 	private static void ObserveOwnHits(ActionEffectSet set, Lumina.Excel.Sheets.Action action)
 	{
 		var mainId = set.Target?.GameObjectId ?? 0;
+		foreach (var effect in set.TargetEffects)
+		{
+			PvPDamageTaken.NoteOwnHit(action.RowId, effect.TargetID);
+		}
+
 		if (ParryWatch.Watching)
 		{
 			foreach (var effect in set.TargetEffects)

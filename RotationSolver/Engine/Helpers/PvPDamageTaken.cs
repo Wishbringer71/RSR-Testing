@@ -15,19 +15,20 @@ namespace RotationSolver.Engine.Helpers;
 /// from the client's English sheets, so a patch that changes a figure needs no change here.
 /// </summary>
 /// <remarks>
-/// Guard is left out: a target under Guard is chosen only by an action that ignores, removes or halves it. A status whose
-/// figure no text states counts as 1, and so does every status until the sheets are read.
+/// Guard counts only once it is halved (<see cref="GuardHalved"/>): a target under full Guard is chosen only by an action
+/// that ignores, removes or halves it. A status whose figure no text states counts as 1, and so does every status until the
+/// sheets are read.
 /// </remarks>
-internal static class PvPDamageTaken
+internal static partial class PvPDamageTaken
 {
-	private readonly record struct Change(float PerStack, int MaxStacks, bool OwnOnly);
+	private readonly record struct Change(float PerStack, int MaxStacks, bool OwnOnly, uint ActionId, bool HalvesGuard, float Seconds);
 
 	// Where an action states what a status does; the first named place wins.
 	private enum Place { Heading, OwnAction, GrantingSentence }
 
 	private const string EffectHeading = " Effect: ";
 
-	private readonly record struct Grant(Place Place, float Percent, int MaxStacks);
+	private readonly record struct Grant(Place Place, float Percent, int MaxStacks, uint ActionId, string Text);
 
 	private static readonly Regex Increased = new(@"[Dd]amage taken (?:is|are) (?:also )?increased|damage taken are increased", RegexOptions.Compiled);
 	private static readonly Regex Reduced = new(@"[Dd]amage taken (?:is|are) (?:also )?reduced|reducing damage taken|portion of damage taken", RegexOptions.Compiled);
@@ -66,11 +67,14 @@ internal static class PvPDamageTaken
 		}
 
 		var self = Player.Object?.GameObjectId ?? 0;
-		var factor = 1f;
+		var halved = GuardHalved(target);
+		var factor = halved ? 1f - HalfGuard : 1f;
 		foreach (ref readonly var status in target.GetStatuses())
 		{
 			if (status.StatusId != 0 && changes.TryGetValue(status.StatusId, out var change)
-				&& (!change.OwnOnly || status.SourceObject.Id == self))
+				&& (!change.OwnOnly || status.SourceObject.Id == self)
+				// "Halves the defensive bonus of Guard instead": there its own figure does not apply.
+				&& !(halved && change.HalvesGuard))
 			{
 				factor *= 1f + (change.PerStack * Math.Clamp((int)status.Param, 1, change.MaxStacks));
 			}
@@ -80,10 +84,18 @@ internal static class PvPDamageTaken
 		return factor;
 	}
 
-	/// <summary>The damage that takes <paramref name="target"/> down: its HP and barrier over its factor.</summary>
-	public static float DamageToKill(IBattleChara target)
+	/// <summary>
+	/// The damage that takes <paramref name="target"/> down: its HP and barrier over its factor. A halved Guard is left out
+	/// for an action that ignores or removes Guard (<paramref name="throughGuard"/>).
+	/// </summary>
+	public static float DamageToKill(IBattleChara target, bool throughGuard = false)
 	{
 		var factor = FactorOf(target);
+		if (throughGuard && GuardHalved(target))
+		{
+			factor /= 1f - HalfGuard;
+		}
+
 		return factor > 0f ? target.GetEffectiveHp() / factor : float.MaxValue;
 	}
 
@@ -121,7 +133,7 @@ internal static class PvPDamageTaken
 			return changes;
 		}
 
-		List<(string Name, string Text)> pvp = [];
+		List<(uint Id, string Name, string Text)> pvp = [];
 		foreach (var row in actions)
 		{
 			if (row.IsPvP && texts.TryGetRow(row.RowId, out var text))
@@ -129,7 +141,13 @@ internal static class PvPDamageTaken
 				var plain = Whitespace.Replace(text.Description.ExtractText(), " ");
 				if (StatedShare.IsMatch(plain) || StatedOwnShare.IsMatch(plain))
 				{
-					pvp.Add((row.Name.ExtractText(), plain));
+					var action = row.Name.ExtractText();
+					pvp.Add((row.RowId, action, plain));
+					if (action == "Guard")
+					{
+						_guardShare = Share(Figure(StatedShare.Match(plain)));
+						_guardSeconds = Seconds(plain);
+					}
 				}
 			}
 		}
@@ -151,9 +169,9 @@ internal static class PvPDamageTaken
 			}
 
 			Grant? best = null;
-			foreach (var (actionName, actionText) in pvp)
+			foreach (var (actionId, actionName, actionText) in pvp)
 			{
-				if (GrantedBy(name, actionName, actionText, ownOnly) is { } grant && (best is not { } known || grant.Place < known.Place))
+				if (GrantedBy(name, actionId, actionName, actionText, ownOnly) is { } grant && (best is not { } known || grant.Place < known.Place))
 				{
 					best = grant;
 				}
@@ -161,8 +179,9 @@ internal static class PvPDamageTaken
 
 			if (best is { } found)
 			{
-				var share = found.Percent / 100f;
-				changes[row.RowId] = new Change(increased ? share : -share, found.MaxStacks, ownOnly);
+				var share = Share(found.Percent);
+				changes[row.RowId] = new Change(increased ? share : -share, found.MaxStacks, ownOnly, found.ActionId,
+					HalvesGuard.IsMatch(found.Text), Seconds(found.Text));
 			}
 		}
 
@@ -172,7 +191,7 @@ internal static class PvPDamageTaken
 	// Where an action's text states what the status does: under its own heading ("Catalyze Effect: ..."), in the text of the
 	// action of the same name (Rampart), or after the sentence that grants it ("Grants Protect to self ..."). The nearest
 	// of the three wins.
-	private static Grant? GrantedBy(string status, string actionName, string text, bool ownOnly)
+	private static Grant? GrantedBy(string status, uint actionId, string actionName, string text, bool ownOnly)
 	{
 		Place place;
 		int start, end = text.Length;
@@ -209,7 +228,7 @@ internal static class PvPDamageTaken
 		}
 
 		var stacks = StatedStacks.Match(text, Math.Min(text.Length, share.Index + share.Length + 1));
-		return new Grant(place, Figure(share), stacks.Success ? Math.Max(1, (int)Figure(stacks)) : 1);
+		return new Grant(place, Figure(share), stacks.Success ? Math.Max(1, (int)Figure(stacks)) : 1, actionId, text);
 	}
 
 	private static int IndexOrEnd(string text, string part, int from)
@@ -217,6 +236,8 @@ internal static class PvPDamageTaken
 		var index = text.IndexOf(part, from, StringComparison.Ordinal);
 		return index < 0 ? text.Length : index;
 	}
+
+	private static float Share(float percent) => percent / 100f;
 
 	private static float Figure(Match match)
 	{

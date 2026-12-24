@@ -624,7 +624,8 @@ public partial struct ActionTargetInfo(IBaseAction action)
 				// (concept 25, "PvP: Ziele unter Guard und Unverwundbarkeit", A757).
 				if (battleChara.HasStatus(false, StatusHelper.PvPGuardStatuses)
 					&& !battleChara.WillStatusEnd((float)action.Info.CastTime, false, StatusHelper.PvPGuardStatuses)
-					&& !ActionTooltip.HandlesGuard(action.Info.ID))
+					&& !ActionTooltip.HandlesGuard(action.Info.ID)
+					&& !PvPDamageTaken.GuardHalved(battleChara))
 				{
 					return false;
 				}

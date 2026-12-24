@@ -19,6 +19,8 @@ public partial struct ActionTargetInfo
 			return;
 		}
 
+		KeepVulnerabilityTarget(targets);
+
 		var landsIn = action.Info.CastTime;
 		var mortal = 0;
 		foreach (var target in targets)
@@ -40,6 +42,43 @@ public partial struct ActionTargetInfo
 			{
 				targets.RemoveAt(i);
 			}
+		}
+	}
+
+	/// <summary>
+	/// Chain Stratagem and Phantom Dart raise what everyone deals to their target: only the one where the most of it lands
+	/// stays, by the members that attack it, equal ones by who falls first; none where nothing is added, so the action waits
+	/// (concept 25, "PvP: Ziele unter Guard und Unverwundbarkeit", A1490). The others that do so are a leap (Onslaught), a
+	/// crowd control (Miracle of Nature) or an area, and choose by that.
+	/// </summary>
+	private readonly void KeepVulnerabilityTarget(List<IBattleChara> targets)
+	{
+		if ((ActionID)action.ID is not (ActionID.ChainStratagemPvP or ActionID.PhantomDartPvP))
+		{
+			return;
+		}
+
+		IBattleChara? best = null;
+		var most = 0f;
+		foreach (var target in targets)
+		{
+			var worth = PvPDamageTaken.VulnerabilityWorth(action.ID, target);
+			if (float.IsNaN(worth))
+			{
+				return;
+			}
+
+			if (worth > most || (worth > 0f && worth >= most && best != null && FallsFirstCompare(target, best) < 0))
+			{
+				most = worth;
+				best = target;
+			}
+		}
+
+		targets.Clear();
+		if (best != null)
+		{
+			targets.Add(best);
 		}
 	}
 }

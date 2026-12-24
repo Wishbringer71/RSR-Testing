@@ -4800,13 +4800,23 @@
   },
   {
    "file": "RotationSolver/Engine/Helpers/PvPDamageTaken.cs",
-   "code": "var share = found.Percent / 100f;",
+   "code": "private static float Share(float percent) => percent / 100f;",
    "values": [
     "100"
    ],
    "status": "exception",
    "loop": "A1489",
    "reason": "Percent to a share, a unit."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/PvPDamageTaken.Guard.cs",
+   "code": "private static float HalfGuard => _guardShare / 2f;",
+   "values": [
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1490",
+   "reason": "The effect text says \"Halves\"; no figure to read."
   }
  ]
 }

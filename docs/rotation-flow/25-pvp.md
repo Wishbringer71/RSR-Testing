@@ -245,22 +245,35 @@ ihn), und nur, solange Guard die Aktion überdauert. RSR liest das aus dem engli
 `IgnoreGuard` je Aktion gilt daneben. Das Flag fehlt bei Seiton Tenchu, Zantetsuken, Meteodrive und Shield Smite: Ohne
 den Wirktext ließe RSR für sie gerade die Ziele aus, gegen die sie am meisten bringen.
 „Cancel casts when the target gains Guard" bricht ein Wirken auf ihn ab. Guard hat zwei Zeilen im Statusblatt, 3054 und
-3673, beide „Guard" mit demselben Text; RSR prüft beide. Der Gelehrte wirkt Chain Stratagem nur auf ein Ziel unter
-Guard.
-*Offen, mit Preis* (TODO, „PvP: Chain Stratagem nur auf Guard, halbierter Guard ausgelassen“): Chain Stratagem gibt
-sonst 10 % mehr genommenen Schaden für 10 s, alle 20 s (Aktionsblatt 29716); unter Guard halbiert es dessen Minderung,
-das Ziel nimmt dann 50,5 % statt 1 % des Schadens. Die Festlegung hält es zurück, bis ein Gegner Guard zieht, und RSR
-selbst greift ein Ziel mit halbiertem Guard weiter nur mit Aktionen an, die Guard übergehen; der Nutzen hängt damit am
-Verhalten der Mitspieler. Konstruktion: Chain Stratagem geht auf das Ziel der Gruppe; ist ein Gegner in Reichweite unter
-Guard, geht es auf ihn. Ein Ziel, dessen Guard halbiert ist (Chain Stratagem, Shield Smite), ist für jede Aktion ein
-Ziel. Preis: Ob die Halbierung am Ziel lesbar ist (eigener Status oder nur Wirkung), ist unbelegt; ohne sie bleibt nur
-die Erinnerung an den eigenen Treffer.
+3673, beide „Guard" mit demselben Text; RSR prüft beide.
+
+*Halbierter Guard (A1490):* Chain Stratagem und Shield Smite halbieren den Guard ihres Ziels: Es nimmt 50,5 % des Schadens statt 1 %. Ein
+solches Ziel darf jede Aktion wählen; es zählt mit diesem Faktor („PvP: Wechselwirkungen und Synergien“, *Effektive Gesundheit*), geht also
+nur vor, wo es trotzdem früher fällt. Erkannt wird die Halbierung an zwei Stellen: an deinem eigenen Treffer mit einer der beiden Aktionen
+auf ein Ziel unter Guard, und an einem Zustand dieser Aktionen, der jünger ist als der Guard des Ziels – auch von einem Mitspieler. Ein
+Zustand, der vor dem Guard da war, halbiert ihn nicht.
+*Unbelegt:* ob das Spiel bei der Halbierung überhaupt einen Zustand auf das Ziel setzt. Setzt es keinen, erkennt RSR nur die eigene.
+
+*Verwundbarkeit auf das Ziel der Gruppe (A1490):* Chain Stratagem (+10 % für 10 s, alle 20 s) und Phantom Dart (+25 % für 5 s) wirken auf
+den Schaden aller. Beide gehen auf den Gegner, bei dem am meisten davon ankommt: Zahl der Gruppenmitglieder, die ihn als Ziel haben, du
+eingerechnet, mal Anteil mal verbleibende Sekunden; bei Gleichstand auf den, der zuerst fällt. Für Chain Stratagem auf ein Ziel unter
+Guard ist der Anteil 49,5 % für den Rest des Guards: Bei gleich vielen Angreifern lohnt das ab gut 2 s Rest. Trägt ein Ziel dieselbe
+Verwundbarkeit schon, zählt nur, was der neue Einsatz verlängert; bringt keiner etwas, wartet die Aktion.
+*Optionen:* (0) Nullvariante, Chain Stratagem nur auf Guard: Es ruht, bis ein Gegner Guard zieht, und nützt dann nur, wer in den Guard
+hineinschlägt. (A) auf das Ziel deiner Zielart, sobald bereit: verfehlt oft den Gegner, den die anderen schlagen. (B) Gebaut: nach den
+Zielen der Mitglieder. *Abwägung im Kampf:* (B) stärkt: fünf Angreifer auf einem Ziel machen aus 10 % für 10 s eine volle Sekunde
+Schaden der ganzen Gruppe, alle 20 s. Schwäche: Zieht ein Gegner kurz danach Guard, fehlt Chain Stratagem bis zu 20 s. Chance: Ein
+Gegner, der unter Fokus Guard zieht, behält seine Angreifer als Ziel und verliert die Hälfte des Schutzes. Bedrohung: Wer einen Gegner als
+Ziel hat, schlägt nicht immer auf ihn; gemessen ist das Ziel, nicht der Schlag.
+*Falsifikation:* (1) *Kein Defekt:* widerlegt, die Nullvariante lässt die 10 % ungenutzt, solange niemand Guard zieht. (2) *Option falsch:*
+wenn die Gruppe unter halbiertem Guard mehr Kills holt als aus 10 % auf offene Ziele; dafür müssten die Mitspieler die Halbierung sehen
+und weiterschlagen. (3) *Ausgeliefert, und nichts ändert sich?* Wenn du allein kämpfst: Dann entscheidet nur, wer zuerst fällt.
 
 *Optionen:* (0) Nullvariante: Ziele unter Guard wie alle anderen – 99 % des Schadens gehen verloren. (A) Nur das Flag
 `IgnoreGuard`: Seiton Tenchu, Zantetsuken, Meteodrive und Shield Smite ließen gerade die Ziele aus, gegen die sie am
 meisten bringen. (B) Gebaut: Wirktext und Flag. (C) Ein Ziel unter Guard nie: Aktionen, die Guard entfernen oder
 halbieren, verlören ihr bestes Ziel. *Abwägung im Kampf:* (B) stärkt: Jede Aktion trifft, wo sie wirkt, und Full Swing
-nimmt Guard. Schwäche: Ein Ziel mit halbiertem Guard bleibt für andere Aktionen ausgelassen (*Offen, mit Preis*).
+nimmt Guard. Schwäche: Die Halbierung durch einen Mitspieler bleibt unerkannt, wenn das Spiel keinen Zustand setzt (*Halbierter Guard*).
 Chance: Der Text des Clients folgt dem Patch ohne Codeänderung. Bedrohung: Der englische Text des Clients trägt die
 Sätze zu Guard anders als der Job-Guide (dritte tragende Annahme unter „PvP: Anforderungen und tragende Annahmen“). (0)
 verschwendet den Schaden, (A) verfehlt vier Aktionen, (C) nimmt Guard-Brechern ihren Zweck. Es überwiegt (B).

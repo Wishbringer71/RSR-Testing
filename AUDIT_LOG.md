@@ -42754,6 +42754,17 @@ Konzept 03 den Anfang des Punkts „Wann“ entfernt (mein Bearbeitungsskript er
 *Vorhersage:* `pvp-damage-taken-read`: Die Spur nennt nach dem ersten PvP-Kampf die Zahl der gelesenen Zustände, nicht 0.
 *Prüfgrad:* Compile, der Leser an den Blättern gemessen. Im Spiel nicht beobachtet.
 
+### A1490 · PvP: Chain Stratagem und Phantom Dart auf das Ziel der Gruppe, halbierter Guard angreifbar (24.12.2026)
+
+*Befund:* Der Gelehrte hielt Chain Stratagem (+10 % genommener Schaden, 10 s, alle 20 s) zurück, bis ein Gegner Guard zog; die Bedingung stand so in Upstreams Rotation. Ein Ziel mit halbiertem Guard (50,5 % statt 1 % Schaden) ließ RSR weiter aus, sodass die Halbierung nur den Mitspielern nützte.
+*Behoben:* Beide Aktionen gehen auf den Gegner, bei dem am meisten ankommt: Mitglieder, die ihn als Ziel haben, mal Anteil mal Sekunden, unter Guard 49,5 % für dessen Rest. Ein Ziel mit halbiertem Guard darf jede Aktion wählen, und es zählt mit dem Faktor 0,505. Alle Zahlen aus den Wirktexten.
+*Erkennung der Halbierung:* der eigene Treffer mit Chain Stratagem oder Shield Smite auf ein Ziel unter Guard; dazu ein Zustand dieser Aktionen, der jünger ist als der Guard.
+*Verworfen:* auf das Ziel der eigenen Zielart (verfehlt oft den Gegner, den die anderen schlagen); weiter nur auf Guard (ruht, bis jemand Guard zieht).
+*Preis:* Zieht ein Gegner kurz danach Guard, fehlt Chain Stratagem bis zu 20 s. Gemessen ist das Ziel der Mitglieder, nicht ihr Schlag.
+*Unbelegt:* ob das Spiel bei der Halbierung einen Zustand setzt; ohne ihn bleibt die eines Mitspielers unerkannt.
+*Vorhersage:* `pvp-guard-halved`: In einer PvP-Partie als Gelehrter geht Chain Stratagem hinaus, auch wenn kein Gegner Guard zieht; die Spur schreibt die ausgeführte Aktion. Halbiert ein eigener Treffer einen Guard, steht „Guard halved“.
+*Prüfgrad:* statisch, Compile. Im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

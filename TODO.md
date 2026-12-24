@@ -127,14 +127,6 @@ Keine Wirkung im Kampf; ein frisch angelegter Branch ohne eigenen Commit wird ih
 gearbeitet werden kann. Ort: `check_sync_state.py`, Löschfälle der Remote-Branches.
 Nächster Schritt: Konstruktion im Konzept prüfen, dann Code. Konzept 24, „Zustand der Remote-Branches“.
 
-### PvP: Chain Stratagem nur auf Guard, halbierter Guard ausgelassen · N
-
-Der Gelehrte hält Chain Stratagem zurück, bis ein Gegner Guard zieht; einen Gegner mit halbiertem Guard greift RSR
-selbst nur mit Aktionen an, die Guard übergehen.
-Ort: Gelehrten-Rotation in PvP, Zielwahl unter Guard.
-Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
-Konzept 25, „PvP: Ziele unter Guard und Unverwundbarkeit“.
-
 ### PvP: Nebula auch vor einem sicheren Kill gemieden · N
 
 RSR verzichtet 8 s auf eine Revolverklinge unter Nebula, auch wenn eine Hinrichtung sie töten würde oder
