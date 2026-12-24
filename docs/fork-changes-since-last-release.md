@@ -8,6 +8,10 @@ What this release changes in the fight. For the whole distance from upstream, se
   Tetragrammaton go first when it covers what is missing, and stops trusting it in an area once that failed. It counted
   as failed when a member was merely heading down, even at full health. Now only a member who died or stands near death
   counts, so the 180 s heal is still there when it is needed.
+- **Fewer heals after a single light hit.** "Heal ahead of incoming damage" read one hit as damage that keeps coming, so healers
+  spent a GCD on members well above the threshold although nothing followed. It now acts when damage repeats, or when one
+  more hit of the largest size seen lately would take the member down to the healing threshold. Tanks under steady attacks
+  and members after a heavy hit are healed as early as before.
 
 ## White Mage
 - **Liturgy of the Bell no longer goes into a series of hits that is already over.** Hits your barrier swallowed whole

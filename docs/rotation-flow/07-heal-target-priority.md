@@ -104,7 +104,7 @@ geprüft, nicht im Spiel beobachtet („Grenzen des Nachweises“).
 | E8 | Das Mittel richtet sich nach der Gefahr; sein Hinweis vom 05.11.2026 zur Blutung | eine Reinigung geht nur vor einer Heilung, wenn sie selbst ein Leben rettet, einen Umschlag verhindert oder dem angegriffenen Tank seine Aktionen zurückgibt, und weicht dann der kritischen Klasse | „Reinigung oder Heilung“ | Odin-Kampf, Upload vom 05.11.2026; statisch | keine Spurzeile: unbelegt, ob eine Rotation an der zentralen Reinigungswahl vorbei reinigt |
 | E9 | Oberstes Ziel ist das Überleben der Gruppe | eine Flächenheilung um den Wirkenden misst ihren Bedarf an den Mitgliedern in ihrem Radius, nicht am Wirkenden | „Flächenheilungen um den Wirkenden messen den Bedarf an den Getroffenen“ | statisch | keiner |
 | E10 | Sicherheit vor Schaden | eine freundliche Bodenfläche geht an die Stelle, die mehr Mitglieder deckt, nie an eine mit weniger | „Bodenflächen dort, wo die Gruppe steht“ | statisch | keiner |
-| E11 | Heilungen nach Heilschwelle und Umfang beurteilen, manaeffizient, ohne die Fähigkeiten für spontane Heilungen sinnlos zu verbrauchen (seine Vorgabe, 16.12.2026) | ein Heilzauber auf ein Mitglied über der Schwelle seiner Aktion nur, wenn die Vorausschau es beim Eintreffen darunter sieht; eine Heilfähigkeit nur unter ihrer Schwelle; eine Heilung, die unabhängig vom Bedarf fällt, nur, wo sie nichts kostet | „Heilungen über der Schwelle“ | Mitschnitt vom 16.12.2026, alle 258 Heilwürfe; Modell `heal_policy_model.py --sample-cap` | „heal on forecast -> …“; „critical heal GCD -> …“ mit Gesundheit und Faktor; für die großen Gruppenheilungen in eine Serie „hit series … called light“, „held to its end“ und „was held, the party fell to …“ (Konzept 08, R11) |
+| E11 | Heilungen nach Heilschwelle und Umfang beurteilen, manaeffizient, ohne die Fähigkeiten für spontane Heilungen sinnlos zu verbrauchen (seine Vorgabe, 16.12.2026) | ein Heilzauber auf ein Mitglied über der Schwelle seiner Aktion nur, wenn die Vorausschau es beim Eintreffen darunter sieht, und die zählt nur mit einem Grund (Konzept 08, R12); eine Heilfähigkeit nur unter ihrer Schwelle; eine Heilung, die unabhängig vom Bedarf fällt, nur, wo sie nichts kostet | „Heilungen über der Schwelle“ | Mitschnitt vom 16.12.2026, alle 258 Heilwürfe; Modell `heal_policy_model.py --sample-cap` | „heal on forecast -> …“; „critical heal GCD -> …“ mit Gesundheit und Faktor; für die großen Gruppenheilungen in eine Serie „hit series … called light“, „held to its end“ und „was held, the party fell to …“ (Konzept 08, R11) |
 
 **Tragende Annahmen.** Jede trägt eine Regel; was geschieht, wenn sie nicht stimmt, und welcher Lauf es zeigt:
 - *Letzter Ausweg, Anteil:* Der kleinste gemessene Anteil eines Treffers sagt den nächsten nicht zu klein voraus. Stimmt
@@ -123,7 +123,8 @@ geprüft, nicht im Spiel beobachtet („Grenzen des Nachweises“).
   „emergency heal ahead of the queue: …“ mit dem Stand der Warteschlange davor und danach.
 - *Klasse 1:* Die Vorausschau korrigiert sich selbst gegen den Verlauf (`ScoreTtkForecast`). Stimmt sie nicht, geht ein
   GCD an ein Mitglied, das ihn nicht braucht, oder einer zu spät an eines, das fällt. Nach einem einzelnen großen
-  Treffer liegt sie bewusst zu tief (Konzept 08, „Die Schätzung prüft sich selbst“). Lauf: „critical heal GCD -> …“
+  Treffer liegt sie bewusst zu tief und zählt nur, wenn ein weiterer solcher Treffer das Mitglied an die Heilschwelle brächte (Konzept 08,
+  „Ein einzelner Treffer ist noch kein Fall“). Lauf: „critical heal GCD -> …“
   mit der Gesundheit des kritischen Mitglieds und dem Faktor; Vorhersage zu A1206.
 - *Ohne Kampf:* Das Ruhebonus-Flag des Spiels deckt sich mit „kein Gegner greift an“. Stimmt sie nicht, wirkt RSR dort
   wie im offenen Gebiet, nur der einfache HoT. Lauf: „… in a sanctuary no enemy attacks …“ gegen den Mitschnitt.
@@ -1571,7 +1572,9 @@ Linie nie. Das Modell prüft die Entscheidung, nicht Heilmengen.
 
 **Was gilt (E11).** Ein Heilzauber kostet Mana und einen Schadens-GCD; er fällt auf ein Mitglied über der Schwelle
 seiner Aktion nur, wenn die Vorausschau es beim Eintreffen der Heilung darunter sieht (Konzept 08,
-„Der Verbraucher: vorausberechnete Gesundheit statt zweiter Mechanismus“), und schreibt dann die Spurzeile
+„Der Verbraucher: vorausberechnete Gesundheit statt zweiter Mechanismus“). Die Vorausschau zählt nur bei wiederholtem
+Schaden oder wenn ein weiterer Treffer in der Größe der letzten 30 s das Mitglied an die Heilschwelle brächte
+(Konzept 08, „Ein einzelner Treffer ist noch kein Fall“). Ein solcher Zauber schreibt die Spurzeile
 „heal on forecast -> <Aktion> #<Id> on <Ziel> at <Gesundheit>, forecast <Vorausschau>, threshold <Schwelle>,
 factor <Faktor>“, bei einer Flächenheilung „party at <Gesundheit>“ statt des Ziels und ohne Faktor. Eine Heilfähigkeit
 fällt nur unter ihrer eigenen Schwelle; ihre Abklingzeit bleibt sonst für die spontane Heilung frei. Eine Heilung, die
@@ -1606,15 +1609,18 @@ Treffer mehr als 5 % genommen, in 63 stand der Korrekturfaktor an seiner Grenze 
 | Tank | 50 | 12 | 23 | 30 | 5 |
 | andere Mitglieder | 91 | 70 | 15 | 29 | 7 |
 
-Auf dem Tank im Dauerbeschuss trägt die Vorausschau. Bei den anderen liest sie einen einzelnen Gruppentreffer als anhaltenden Fall und
-liegt in 70 von 91 Fällen falsch: Die Gesundheit steht danach still, und der Text der Einstellung verspricht dafür „While HP holds steady, nothing changes.“
-Das ist ein offener Defekt (`TODO.md`, „Vorausschau nach einem einzelnen Treffer“). Weitere 26 Regena gingen ohne Bedarf auf den Tank, weil
+Auf dem Tank im Dauerbeschuss trägt die Vorausschau. Bei den anderen las sie einen einzelnen Gruppentreffer als anhaltenden Fall und
+lag in 70 von 91 Fällen falsch: Die Gesundheit stand danach still, und der Text der Einstellung verspricht dafür „While HP holds steady, nothing changes.“
+Mit den Gründen der Vorausschau (Konzept 08, „Ein einzelner Treffer ist noch kein Fall“, A1574) blieben 122 der 141 Heilungen,
+bei den anderen Mitgliedern 81 von 91: Es entfallen die nach leichten Treffern; die nach mittleren und großen sind die
+Versicherung gegen den nächsten. Weitere 26 Regena gingen ohne Bedarf auf den Tank, weil
 „Keep Regen on the tank through a pull“ ihn im Pull damit trägt.
 
 **Abwägung im Kampf.** Die Heilzauber auf die Vorausschau sind der Preis der Heilung vor dem nächsten
 unangekündigten Treffer: Die Variante, die sie seltener macht, kostet im Heilmodell bei seinen Schwellen 1,7 Tote je
 100 Kämpfe in der Leichtgruppe und spart 0,2 bis 1,2 Heilzauber je Heiler und 180 s (Konzept 08,
-„Die Schätzung prüft sich selbst“). Sicherheit der Gruppe geht vor. Der Preis ist gemessen ein Zauber je 33 s Kampf; am Mitschnitt vom
+„Die Schätzung prüft sich selbst“). Sicherheit der Gruppe geht vor. Der Preis war gemessen ein Zauber je 33 s Kampf, wo jeder Abfall
+zählte, und beträgt mit den Gründen der Vorausschau einen je 38 s; am Mitschnitt vom
 16.12.2026 fehlte Regena in der Zählung, und sie stellt die Hälfte (71 von 141).
 
 ## Heilung außerhalb des Kampfes

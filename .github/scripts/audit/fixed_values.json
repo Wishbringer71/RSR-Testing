@@ -5789,6 +5789,47 @@
    "status": "exception",
    "loop": "A1568",
    "reason": "Umrechnung Anteil gegen Prozent: effektive Gesundheit in Prozent, Linie und Anzeige als Anteil"
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/FallGrounds.cs",
+   "code": "private const long MemoryMs = 30_000;",
+   "values": [
+    "30000"
+   ],
+   "status": "exception",
+   "loop": "A1574",
+   "reason": "30 s: how long a largest hit counts, set in the heal model (15 s loses 5.4 members per 100 fights with large hits without a cast bar, 60 and 240 s are no better within noise and save fewer heals); 2 GCDs and two samples: the reach in which a fall counts as repeated; long.MinValue / 2 keeps the difference from overflowing"
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/FallGrounds.cs",
+   "code": "if (!_courses.TryGetValue(id, out var course) || now - course.At > 2 * interval)",
+   "values": [
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1574",
+   "reason": "30 s: how long a largest hit counts, set in the heal model (15 s loses 5.4 members per 100 fights with large hits without a cast bar, 60 and 240 s are no better within noise and save fewer heals); 2 GCDs and two samples: the reach in which a fall counts as repeated; long.MinValue / 2 keeps the difference from overflowing"
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/FallGrounds.cs",
+   "code": "course = new Course { Fall = long.MinValue / 2, FallBefore = long.MinValue / 2 };",
+   "values": [
+    "2",
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1574",
+   "reason": "30 s: how long a largest hit counts, set in the heal model (15 s loses 5.4 members per 100 fights with large hits without a cast bar, 60 and 240 s are no better within noise and save fewer heals); 2 GCDs and two samples: the reach in which a fall counts as repeated; long.MinValue / 2 keeps the difference from overflowing"
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/FallGrounds.cs",
+   "code": "private static long ReachMs => (long)TimeSpan.FromSeconds(DataCenter.DefaultGCDTotal * 2).TotalMilliseconds;",
+   "values": [
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1574",
+   "reason": "30 s: how long a largest hit counts, set in the heal model (15 s loses 5.4 members per 100 fights with large hits without a cast bar, 60 and 240 s are no better within noise and save fewer heals); 2 GCDs and two samples: the reach in which a fall counts as repeated; long.MinValue / 2 keeps the difference from overflowing"
   }
  ]
 }

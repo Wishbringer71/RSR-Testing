@@ -43823,6 +43823,47 @@ seltener: 328 statt 334 Einsätze seines Weißmagiers.
 
 **Prüfgrad:** Nachspielen an Mitschnitten.
 
+### A1574 · Die Vorausschau zählt nach einem einzelnen Treffer nur mit Grund (24.12.2026)
+
+**Anlass:** A1572. Nach einem einzelnen Gruppentreffer liest die Vorausschau die Gesundheit als weiter fallend, und RSR heilt mit einem GCD, obwohl nichts
+mehr folgt. Der Text der Einstellung sagt für stehende Gesundheit „While HP holds steady, nothing changes.“
+
+**Gebaut:** `FallGrounds`. Die Vorausschau zählt nur, wenn zwei Abfälle höchstens zwei GCDs auseinander liegen oder wenn ein weiterer Treffer in der
+Größe des größten der letzten 30 s das Mitglied an die Schwelle für Einzelzauber brächte. Ein tödlicher Treffer zählt mit der Gesundheit, die er nahm. Nach
+einem Fehlschlag gilt im Gebiet wieder jeder Abfall. Konzept 08, „Ein einzelner Treffer ist noch kein Fall“ (R12).
+
+**Prüfrunde:** ein frischer Hilfsagent, drei Befunde hoher Schwere gegen die erste Bauart mit der Linie 45/40 % (Schwellen der Heilreihenfolge). Am Modell
+nachgerechnet und bestätigt:
+- Der Satz „kostet messbar nur im Raid“ war falsch: in der Vollgruppe +1,45 (0,86), mit anderen Zufallszahlen +2,57 (0,56) Tote je 100 Kämpfe.
+- Dem Modell fehlte die Lage, in der eine zurückgehaltene Heilung am meisten kostet: große Treffer ohne Zauberleiste auf ein Mitglied. Dort +11,75 (0,89).
+- Die Selbstprüfung greift erst nach dem ersten Fall und fängt das nicht auf.
+
+Folge war kein Flicken, sondern eine andere Linie: die Heilschwelle selbst. Damit entfällt auch die Abhängigkeit von einer fremden Einstellung, und der
+blinde Fleck der Selbstprüfung unter der Schwelle mit HoT. Diese Fassung hat keine weitere Prüfrunde gesehen.
+
+**Heilmodell** (`heal_policy_model.py --grounds`, 6000 Kämpfe je Lage, Differenz zu „jeder Abfall zählt“ mit Standardfehler):
+
+| Lage | Tote je 100 Kämpfe: jeder Abfall zählt | Zauberschwelle 1 Punkt tiefer | 2 Punkte tiefer | nur wiederholter Schaden | Linie 40 % | mit Grund (gewählt) | Heilzauber je Kampf in derselben Folge |
+|---|---|---|---|---|---|---|---|
+| Dungeon | 0 | 0 | 0 | 0 | 0 | 0 | 2,9 · 2,6 · 2,4 · 1,3 · 1,3 · 1,9 |
+| Boss mit angekündigten Treffern | 0 | 0 | 0 | 0 | 0 | 0 | 13,6 · 13,2 · 12,9 · 12,5 · 12,8 · 13,5 |
+| Leichtgruppe, Treffer von 40 bis 90 % ohne Vorwarnung | 87,70 | 91,6 (0,7) | 96,8 (0,9) | 147,3 (1,5) | 99,5 (0,9) | 87,85 (0,18) | 11,2 · 10,8 · 10,4 · 6,1 · 10,1 · 11,2 |
+| Leichtgruppe, kleinere Treffer ohne Vorwarnung | 5,07 | 5,9 (0,4) | 6,9 (0,5) | 6,5 (0,5) | 5,3 (0,4) | 5,05 (0,04) | 22,4 · 22,1 · 21,8 · 22,2 · 22,2 · 22,4 |
+| Raid, zwei Heiler | 3,83 | 3,8 (0,1) | 4,0 (0,2) | 4,8 (0,2) | 4,1 (0,1) | 3,85 (0,02) | 26,8 · 25,9 · 24,9 · 25,6 · 26,1 · 26,7 |
+| Vollgruppe, Treffer auf zwei bis sechs | 82,12 | 83,0 (0,7) | 84,5 (0,8) | 132,5 (1,9) | 83,6 (0,9) | 82,18 (0,06) | 45,5 · 44,8 · 44,1 · 35,3 · 43,0 · 45,5 |
+
+**An 29 Mitschnitten:** Warnsekunden der Nicht-Tanks 19.964 → 19.460, der Tanks 8.864 → 8.159; rettbare Tode mit Warnung unverändert (2 von 7, 1 von 2);
+Fehlschlag in 2 von 1.085 Gebietsbesuchen, beide Male ohne Tod. Von den 141 Heilungen vom 24.12.2026 bleiben 122.
+
+**Bilanz:** im Dungeon ein Drittel der Heilzauber weniger, sonst nahe null; kein messbarer Verlust in einer Lage. Die erste Bauart hätte mehr gespart (42 statt 19 der 141)
+und Mitglieder gekostet.
+
+*Vorhersage:* `forecast-held-with-reason`: Jede Zeile „forecast held -> “ nennt ein Mitglied, dessen größter Treffer unter 36 % liegt; eine mit mehr
+widerlegt die Linie bei Schwellen ab Werk. „forecast held: … off in this area“ bleibt selten; steht es in mehr als einem von 100 Gebietsbesuchen, ist die
+Annahme „was zuletzt traf, steht für den nächsten Treffer“ widerlegt.
+
+**Prüfgrad:** Modell, Messung an Mitschnitten, Compile, eine Prüfrunde für die erste Bauart. Im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
