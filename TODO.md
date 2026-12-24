@@ -102,11 +102,6 @@ Spalte „plugin" rechnet. *Konzept:* 12.
 Fehler in die gefährliche Richtung. *Auflösung:* eine Quelle für die Aufteilung des Schildwerts je Status. *Konzept:*
 08, 09.
 
-### Statuslisten ohne die Geschwister-Ids ihrer Wirkung · N, R
-`scan14.py` erhebt die Klasse; offen u. a. `TankStanceStatus` und die Einzelprüfungen von Addle und Feint in
-`GetCurrentMitigationPercent`. WrathCombo prüft dieselben Ids wie RSR. *Auflösung:* eine Quelle für die Id je Stufe.
-*Konzept:* 03.
-
 ### Die Minderungsbilanz kennt zwei Schadensarten, die Datenquelle mehr · N, R
 `GetCurrentMitigationPercent` rechnet „kein Cast", breath und sound als physisch; einziger Leser ist die Debug-Anzeige.
 `IsPhysicalDamageIncoming` hat keinen Kampfleser. *Auflösung:* ein Verbraucher im Kampf; dann „unbekannt" eigens führen.
@@ -168,6 +163,14 @@ löst sie später aus, kommt Guard gegen einen Einzelschlag zu spät.
 Ort: Guard in `TryPvPEmergency`.
 Auflösung: ein ACT-Mitschnitt einer PvP-Partie mit Guard; die Vorhersage steht im Konzept.
 Konzept 25, „PvP: Anforderungen und tragende Annahmen“.
+
+### Occult Crescent: welche Status Occult Dispel entfernt · N
+
+RSR wirkt Occult Dispel nur auf Gegner mit einem der sechs Status in `StatusHelper.PhantomDispellable`. Trägt ein Gegner
+Damage Up unter einer anderen Id, behält er den Schadensbonus. Der Wirktext nennt „some exceptions“, das Statusblatt
+trennt sie nicht (`CanDispel` ist auch bei Damage Up aus).
+Auflösung: ein ACT-Mitschnitt aus Kreszentia mit Occult Dispel oder einem Gegner mit einem solchen Status.
+Konzept 03.
 
 ### Occult Crescent: Aufnahme in die Flächenliste ungeprüft · N
 

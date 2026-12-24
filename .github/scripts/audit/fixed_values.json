@@ -4979,6 +4979,17 @@
    "status": "exception",
    "loop": "A1520",
    "reason": "Levels of three invented actions in the self-test, not a value of the game: any three in ascending order do."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/DotOnParty.cs",
+   "code": "return (now - tick.At).TotalMilliseconds * 2 <= DotTickTracker.TickMs * 3;",
+   "values": [
+    "2",
+    "3"
+   ],
+   "status": "exception",
+   "loop": "A1521",
+   "reason": "One and a half server ticks, the midpoint between the next tick being due (3.0 s, 95 % within 3.03 s) and the one after it (6.0 s), measured over 48,115 ticks (A1521)."
   }
  ]
 }

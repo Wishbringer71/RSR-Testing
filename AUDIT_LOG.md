@@ -43047,6 +43047,16 @@ Konzept 03 den Anfang des Punkts „Wann“ entfernt (mein Bearbeitungsskript er
 *Grenze:* Eine Stufe hinter einer Eigenschaft, Methode oder Variablen gilt als offen.
 *Prüfgrad:* Selbsttest beider Seiten; Lauf über alle Dateien unter `Rotations`.
 
+### A1521 · Alle Heiler: heilende Flächen am Boden als HoT erkannt; Geschwister-Ids der Statuslisten (24.12.2026)
+
+*Befund:* Asylum und Sacred Soil heilen je Takt im Median 4,2 bis 6,1 % der maximalen LP, legen den Status, der das sagt, aber nur auf den Wirkenden. RSR las jedes andere Mitglied darin als ohne Regeneration: 23.096 von 48.115 Ticks solcher Flächen (27 Mitschnitte) fielen auf Mitglieder ohne erkannten HoT. Folge: Heilzauber an der Schwelle für Mitglieder ohne HoT (65 statt 55 %), kein Überlassen ohne Gefahr, und die Fläche eines anderen Heilers brach keinen überflüssigen eigenen Heilzauber ab.
+*Behoben:* `StatusHelper.IsHealingArea` erkennt die Fläche am Wirktext, `DotOnParty.HealingAreaLeft` am Tick auf dem Mitglied (höchstens anderthalb Takte alt) mit der Restzeit des Status auf dem Wirkenden. Der Wirkende außerhalb der eigenen Fläche zählt nicht mehr. HoT gegen DoT rechnet sie mit, `HealFromOthers` zählt ihren Tick als Heilung eines anderen. `GetCurrentMitigationPercent` (nur Anzeige) liest Sacred Soil über 299 statt 298.
+*Die Klasse:* Umfang: 202 von 202 fehlenden Geschwister-Ids aus `scan14.py` gegen die Mitschnitte gehalten, 57 davon kommen vor. Haltungen setzt das Spiel auf den Stufen 11 bis 100 nur mit 79, 91, 743 und 1833, Addle nur mit 1203 (Stufe 43 bis 100), Feint nur mit 1195, Dismantled nur mit 860, Reprisal nur mit 1193 (Stufe 20 bis 100): `TankStanceStatus` und die Einzelprüfungen sind vollständig. Verhängnis erkennt der Wirktext; die Listen für PvP und Kreszentia treffen in den Mitschnitten auf keinen ihrer Inhalte. Offen bleibt `PhantomDispellable` (TODO).
+*Verworfen:* 1912 und 299 in `AreaHots` (299 auch ohne Heilung, unter Asylum bis Stufe 77 kein Status, beide 5 s nach dem Verlassen); jeder Tick mit eigenem Status (Kardia, Excogitation, Nascent Glint heilen auf ein Ereignis).
+*Preis:* Wer die Fläche verlässt, gilt bis zu 4,5 s weiter als regenerierend; bis zum ersten Tick kann eine Heilung zu früh fallen.
+*Vorhersage:* `healing-area-seen`: In jedem Kampf mit Asylum oder Sacred Soil ab Stufe 78 steht je Fläche eine Zeile „area heal“ mit einer Restzeit über null.
+*Prüfgrad:* Messung an Mitschnitten und Compile; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

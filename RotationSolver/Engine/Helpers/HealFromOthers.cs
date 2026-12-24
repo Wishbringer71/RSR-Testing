@@ -85,6 +85,7 @@ internal static class HealFromOthers
 
 	private static bool CarriesHealOverTimeOfOthers(IBattleChara member, uint statusId, ulong playerId)
 	{
+		var carried = false;
 		foreach (ref readonly var status in member.GetStatuses())
 		{
 			if (status.StatusId == 0)
@@ -99,9 +100,37 @@ internal static class HealFromOthers
 			{
 				return true;
 			}
+
+			carried |= matches;
 		}
 
-		return false;
+		return !carried && statusId != 0 && OnlyOthersCarry(statusId, playerId);
+	}
+
+	// A tick whose status the member himself does not carry - a healing area's, Kardia's: another's while a member carries
+	// that status from another and nobody carries the player's.
+	private static bool OnlyOthersCarry(uint statusId, ulong playerId)
+	{
+		var others = false;
+		foreach (var member in DataCenter.PartyMembers)
+		{
+			foreach (ref readonly var status in member.GetStatuses())
+			{
+				if (status.StatusId != statusId)
+				{
+					continue;
+				}
+
+				if (StatusHelper.IsPlayerOrOwned(status.SourceObject.ObjectId, playerId))
+				{
+					return false;
+				}
+
+				others = true;
+			}
+		}
+
+		return others;
 	}
 
 	/// <summary>

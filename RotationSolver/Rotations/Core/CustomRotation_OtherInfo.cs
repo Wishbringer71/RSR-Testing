@@ -654,7 +654,7 @@ public partial class CustomRotation
 			damageFactor *= 0.2f;
 		}
 
-		if (HasPartyStatus(StatusID.SacredSoil))
+		if (HasPartyStatus(StatusID.SacredSoil_299))
 		{
 			damageFactor *= 0.90f;
 		}

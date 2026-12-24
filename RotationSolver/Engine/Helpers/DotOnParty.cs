@@ -85,10 +85,84 @@ internal static class DotOnParty
 	/// </summary>
 	internal static void RecordHotTick(uint entityId, uint statusId, uint amount)
 	{
-		if (_party.Contains(entityId))
+		if (!_party.Contains(entityId))
 		{
-			_hot[(entityId, statusId)] = new Tick(DateTime.Now, amount);
+			return;
 		}
+
+		var now = DateTime.Now;
+		if (StatusHelper.IsHealingArea((StatusID)statusId) && !HealsAnyone(statusId, now))
+		{
+			DefenseTrace.Line($"area heal: status {statusId} begins to tick, {LongestCarried(statusId):F1} s left, {amount} HP");
+		}
+
+		_hot[(entityId, statusId)] = new Tick(now, amount);
+	}
+
+	/// <summary>
+	/// How long the healing area ticking on the member <paramref name="entityId"/> still runs, by the status on the one who
+	/// laid it; 0 when none ticks on him. Concept 07, "Ein laufender HoT senkt die Heilschwellen" (A1521).
+	/// </summary>
+	internal static float HealingAreaLeft(uint entityId)
+	{
+		var now = DateTime.Now;
+		var longest = 0f;
+		foreach (var (key, tick) in _hot)
+		{
+			if (key.Member == entityId && StillTicks(tick, now) && StatusHelper.IsHealingArea((StatusID)key.Status))
+			{
+				longest = Math.Max(longest, LongestCarried(key.Status));
+			}
+		}
+
+		return longest;
+	}
+
+	/// <summary>
+	/// Whether the healing area <paramref name="statusId"/> heals others and not <paramref name="entityId"/>, who carries its
+	/// status as the one who laid it. Before its first tick on anyone it is taken to reach him.
+	/// </summary>
+	internal static bool StandsOutside(uint entityId, uint statusId)
+	{
+		var now = DateTime.Now;
+		return HealsAnyone(statusId, now) && !(_hot.TryGetValue((entityId, statusId), out var own) && StillTicks(own, now));
+	}
+
+	private static bool HealsAnyone(uint statusId, DateTime now)
+	{
+		foreach (var (key, tick) in _hot)
+		{
+			if (key.Status == statusId && StillTicks(tick, now))
+			{
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	// Halfway between the next tick being due and the one after it: measured, the next comes after 3.0 s and one left out
+	// shows as 6.
+	private static bool StillTicks(Tick tick, DateTime now)
+	{
+		return (now - tick.At).TotalMilliseconds * 2 <= DotTickTracker.TickMs * 3;
+	}
+
+	private static float LongestCarried(uint statusId)
+	{
+		var longest = 0f;
+		foreach (var member in DataCenter.PartyMembers)
+		{
+			foreach (ref readonly var status in member.GetStatuses())
+			{
+				if (status.StatusId == statusId)
+				{
+					longest = Math.Max(longest, status.RemainingTime);
+				}
+			}
+		}
+
+		return longest;
 	}
 
 	/// <summary>
@@ -224,6 +298,13 @@ internal static class DotOnParty
 					anyHot = true;
 					hotLeft = Math.Min(hotLeft, status.RemainingTime > 0f ? status.RemainingTime : window);
 				}
+			}
+
+			var areaLeft = HealingAreaLeft(member.EntityId);
+			if (areaLeft > 0f)
+			{
+				anyHot = true;
+				hotLeft = Math.Min(hotLeft, areaLeft);
 			}
 
 			var hotTick = 0u;

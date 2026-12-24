@@ -117,6 +117,7 @@ recorded cases his own attacks brought most of the healing Walking Dead asks for
 - When only one member needs healing but the whole party has taken damage, the healer now casts the area heal instead, if it restores more in total and also lifts that member over your single-target threshold. In our model this costs about two heal casts less per three minutes and fewer members die. The heal thresholds stay as you set them.
 - Lucid Dreaming now goes below 8,000 MP by default instead of 6,000. Replayed on 27 logs, healers were short of the MP for a raise in 37 of 414 fights instead of 58. A value you set yourself stays.
 - Scholar: Deployment Tactics goes only when the members around its target gain more barrier than they already carry, and the barrier lasts until the announced hit. Before, it could be spent on a party already under barriers of the same size, where the game changes nothing.
+- **Members standing in Asylum or Sacred Soil count as regenerating.** The game puts the healing status only on the healer who laid the area, so everyone else in it was treated as if nothing healed them and got a heal earlier than needed. RSR now reads the area's own healing ticks: the thresholds for members with a heal over time apply, and the option that cancels a heal another healer made needless counts those ticks as well.
 
 ## White Mage
 

@@ -130,6 +130,17 @@ public static partial class StatusHelper
 	}
 
 	/// <summary>
+	/// Whether this status is a healing area on the ground, by its own text in the English status sheet ("A veil of succor
+	/// is healing party members in the area.": Asylum, Sacred Soil, Collective Unconscious). The one who laid it carries
+	/// it, a member standing in it does not: what heals him shows in the tick, which names this status (concept 07, "Ein
+	/// laufender HoT senkt die Heilschwellen", A1521).
+	/// </summary>
+	internal static bool IsHealingArea(StatusID statusId)
+	{
+		return TextSays(_healingArea, statusId, "is healing party members");
+	}
+
+	/// <summary>
 	/// How long the heal over time running longest on <paramref name="battleChara"/> lasts, from any source - the healer's,
 	/// the co-healer's, a tank's own (Aurora), a ground effect's (Kerachole); <see cref="float.MaxValue"/> while an action
 	/// that lays one is on its way to it, or for one without an end; 0 when none runs.
@@ -137,7 +148,8 @@ public static partial class StatusHelper
 	/// <remarks>
 	/// The lists alone left out Kerachole's and Celestial Opposition's regeneration and the tanks' own, and the heal
 	/// thresholds treated a member under them as if nothing ticked (A442). The longest, not the earliest to end: a member
-	/// keeps regenerating for as long as one still runs.
+	/// keeps regenerating for as long as one still runs. A healing area counts by its ticks on the member; its caster's own
+	/// status counts unless the area heals others while it leaves him out.
 	/// </remarks>
 	internal static float HealOverTimeLeft(this IBattleChara battleChara)
 	{
@@ -150,13 +162,15 @@ public static partial class StatusHelper
 		var longest = 0f;
 		foreach (ref readonly var status in battleChara.GetStatuses())
 		{
-			if (status.StatusId != 0 && IsAnyHealOverTime((StatusID)status.StatusId))
+			if (status.StatusId != 0 && (IsHealingArea((StatusID)status.StatusId)
+				? !DotOnParty.StandsOutside(battleChara.EntityId, status.StatusId)
+				: IsAnyHealOverTime((StatusID)status.StatusId)))
 			{
 				longest = Math.Max(longest, status.RemainingTime == 0f ? float.MaxValue : status.RemainingTime);
 			}
 		}
 
-		return longest;
+		return Math.Max(longest, DotOnParty.HealingAreaLeft(battleChara.EntityId));
 	}
 
 	// Whether the status's own text in the English sheet holds the phrase, once per status and phrase.
@@ -418,6 +432,7 @@ public static partial class StatusHelper
 		System.Text.RegularExpressions.RegexOptions.IgnoreCase | System.Text.RegularExpressions.RegexOptions.CultureInvariant);
 
 	private static readonly System.Collections.Concurrent.ConcurrentDictionary<uint, bool> _healOverTime = new();
+	private static readonly System.Collections.Concurrent.ConcurrentDictionary<uint, bool> _healingArea = new();
 
 	/// <summary>
 	/// The subset of <see cref="NoNeedHealingStatus"/> under which a hit does no damage at all - the

@@ -15,6 +15,11 @@ are not reconstructed here.
 
 ## Unreleased
 
+### Changed in RotationSolver: `CustomRotation.GetCurrentMitigationPercent` counts Sacred Soil on the members in it
+
+The signature stays. It read status 298, which lies on the Scholar alone and only below level 78; it now reads 299, which
+every member standing in the area carries.
+
 ### Changed in RotationSolver: `CustomRotation.StaggeredBigMitigation` spaces the two only by their statuses
 
 The signature stays. Rampart no longer waits 30 seconds after the big mitigation, nor the big one 60 seconds after

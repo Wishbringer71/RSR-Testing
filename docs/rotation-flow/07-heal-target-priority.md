@@ -512,6 +512,30 @@ abseits des Spielers legt, zählt, ein Regen auf dem Spieler allein nur für ihn
 nur einen Listen-HoT auf dem Spieler, die Einzelschwelle nur einen Einzel-HoT der Liste, heilte RSR unter Kerachole,
 Celestial Opposition oder Aurora, als liefe nichts. Der Spaltentext der Schwellen sagt „Targets with Heal-over-Time".
 
+*Eine heilende Fläche am Boden erkennt RSR am Tick (A1521).* Asylum (Status 739 bis Stufe 77, dann 1911) und Sacred Soil
+(1944, ab Stufe 78) legen den Status, dessen Text die Heilung nennt, nur auf den Wirkenden. Ein Mitglied in der Fläche
+trägt einen anderen, der von Heilung nichts sagt (1912, 299), unter Asylum bis Stufe 77 gar keinen. Der Heil-Tick nennt
+dagegen den Status der Fläche. Sie gilt auf einem Mitglied als HoT, solange ihr letzter Tick auf ihm höchstens
+anderthalb Takte her ist und ein Mitglied ihren Status trägt; dessen Restzeit ist ihre. Der Wirkende zählt über seinen
+Status, außer sie heilt zur selben Zeit andere und ihn nicht: Dann steht er außerhalb. Als heilende Fläche gilt jeder
+Status, dessen Wirktext „is healing party members“ sagt (`StatusHelper.IsHealingArea`), keine Liste.
+- *Gemessen* (27 Mitschnitte bis 22.12.2026): 48.115 Ticks solcher Flächen auf Spielern, im Median 4,2 bis 6,1 % der
+  maximalen LP, also so viel wie jeder andere HoT (5,9 %). Bei 23.096 davon, 48 %, trug das Mitglied keinen Status, den
+  RSR sonst als HoT liest. Der erste Tick kommt im Median 1,3 bis 1,7 s nach dem Legen, jeder weitere nach 2,99 s (95 %
+  bis 3,03 s), nach einem ausgelassenen Takt nach 6 s; anderthalb Takte liegen dazwischen. Den Wirkenden selbst trafen
+  8 bis 13 % weniger Ticks, als die Dauer seines Status ergäbe.
+- *Im Kampf:* Unter Asylum oder Sacred Soil fällt die nächste Heilung erst an der Schwelle für Mitglieder mit HoT, und ein
+  Mitglied ohne Gefahr bleibt der Fläche überlassen, wie unter Kerachole. Der freie GCD geht in Schaden. *Preis:* Wer die
+  Fläche verlässt, gilt noch bis zu anderthalb Takte als regenerierend; wer in ihr steht, zählt erst ab seinem ersten
+  Tick, bis dahin kann eine Heilung zu früh fallen.
+- *Verworfen:* 1912 und 299 in die Liste – 299 trägt ein Mitglied auch unter Stufe 78, wo Sacred Soil nicht heilt, unter
+  Asylum bis Stufe 77 trägt es nichts, und beide bleiben nach dem Verlassen rund 5 s stehen. Jeden Heil-Tick mit eigenem
+  Status zu zählen – so melden sich auch Kardia, Excogitation und Nascent Glint, die auf ein Ereignis heilen.
+- *Falsifikation:* (1) Kein Defekt? Widerlegt an der Messung. (2) Option falsch? Sie wäre es, wenn die Fläche schwächer
+  heilte als ein HoT; sie heilt gleich viel. (3) Ausgeliefert, und nichts ändert sich? Das träfe zu, wenn der Tick ohne
+  Status käme; der Mitschnitt nennt ihn bei jedem, und RSR liest dasselbe Ereignis. Die Spur schreibt je Fläche, die zu
+  heilen beginnt, eine Zeile „area heal“ mit Status und Restzeit.
+
 ## Ohne Gefahr trägt der HoT
 
 *Sein Vorschlag (Gedankenspiel, 10.12.2026, im Wortlaut):*
@@ -1967,7 +1991,9 @@ und Lost Cure (20726, 2 s Wirkzeit) aus Bozja (A1296): Der Text der Option nennt
 - Seitdem ist Heilung eines anderen auf ihm gelandet (`HealFromOthers`). Das ist zum einen eine Aktion, deren
   LP-Anstieg während des Wirkens ankam; als Quelle zählt jeder außer dem Spieler, seinen Objekten und den Gegnern, also
   ein anderer Heiler, ein NPC oder das Ziel selbst (Sturmkeil, Blutbad). Ihre Wirkung darf schon vor dem Beginn gemeldet sein, es
-  zählt die Landung. Zum anderen zählt ein Tick über Zeit, während das Ziel eine Heilung über Zeit eines anderen trägt.
+  zählt die Landung. Zum anderen zählt ein Tick über Zeit, während das Ziel eine Heilung über Zeit eines anderen trägt;
+  nennt der Tick einen Status, den das Ziel nicht trägt (Asylum, Sacred Soil, Kardia), zählt er als der eines anderen,
+  wenn ein anderes Mitglied diesen Status trägt und der Spieler keinen eigenen (A1521).
   Nicht zählen die eigene Heilung, die des eigenen Begleiters (Eos, Selene, Mondstein-Karfunkel; Blatt `Pet`, Zeilen 6,
   7, 16) und die natürliche Regeneration.
 - Seine Gesundheit liegt über dem Stand bei Beginn.

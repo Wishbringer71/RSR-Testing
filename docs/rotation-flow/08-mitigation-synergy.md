@@ -1458,7 +1458,8 @@ Schwelle („Entscheidung über die Wege“).
 
 - *Ticks:* Jeder DoT und jeder HoT tickt alle 3 s auf dem eigenen Takt des Ziels (`DotTickTracker`, Werkzeugquelle).
   Das Spiel meldet je Ziel einen zusammengefassten Tick aller DoTs und einen aller HoTs, „an aggregated tick for every
-  DoT/HoT source on that target from all sources"; Bodeneffekte gesondert (cactbot LogGuide, Zeile 24). Den Betrag
+  DoT/HoT source on that target from all sources"; Bodeneffekte gesondert (cactbot LogGuide, Zeile 24), mit ihrem Status: Eine heilende Fläche zählt
+  damit als HoT des Mitglieds (Konzept 07, „Ein laufender HoT senkt die Heilschwellen“). Den Betrag
   sieht also, wer das Ereignis liest, nicht aber, welcher Anteil von welchem Status stammt.
 - *Gegnerische DoTs erkennen:* 386 Status des Blatts `Status` nennen „damage over time" in ihrem Wirktext, 340 davon an
   keinen Job gebunden (xivapi v2, 27.10.2026), in wechselnder Fügung: „Taking damage over time",
