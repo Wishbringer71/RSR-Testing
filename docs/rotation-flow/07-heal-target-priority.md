@@ -1596,11 +1596,26 @@ jedes getroffene Mitglied stand beim Eintreffen der Heilung bei oder über der S
   Tickzeile des Mitschnitts vor oder nach dem Tick steht, ist unbelegt; ohne das lässt sich die Überheilung je Wurf
   nicht trennen.
 
-**Abwägung im Kampf.** Die 16 Heilzauber auf die Vorausschau sind der Preis der Heilung vor dem nächsten
+**Befund am Mitschnitt vom 24.12.2026** (Weißmagier, Steinerne Wacht, Klyteum, San d'Oria: Die zweite Etappe zweimal, AAC
+Cruiserweight M3; 76 Minuten Kampf; gezählt am Zeitpunkt der Entscheidung, Regena eingeschlossen): 141 von 305 Einzelheilungen als GCD
+fielen auf ein Mitglied ab 65 %, weil die Vorausschau es darunter sah, also eine je 33 s. In 129 Fällen hatte in den 6 s davor ein
+Treffer mehr als 5 % genommen, in 63 stand der Korrekturfaktor an seiner Grenze 4. Danach:
+
+| Ziel | Heilungen | kein Schaden in 5 s | allein durch Schaden unter 65 % in 5 s | in 10 s | tödlich in 10 s |
+|---|---|---|---|---|---|
+| Tank | 50 | 12 | 23 | 30 | 5 |
+| andere Mitglieder | 91 | 70 | 15 | 29 | 7 |
+
+Auf dem Tank im Dauerbeschuss trägt die Vorausschau. Bei den anderen liest sie einen einzelnen Gruppentreffer als anhaltenden Fall und
+liegt in 70 von 91 Fällen falsch: Die Gesundheit steht danach still, und der Text der Einstellung verspricht dafür „While HP holds steady, nothing changes.“
+Das ist ein offener Defekt (`TODO.md`, „Vorausschau nach einem einzelnen Treffer“). Weitere 26 Regena gingen ohne Bedarf auf den Tank, weil
+„Keep Regen on the tank through a pull“ ihn im Pull damit trägt.
+
+**Abwägung im Kampf.** Die Heilzauber auf die Vorausschau sind der Preis der Heilung vor dem nächsten
 unangekündigten Treffer: Die Variante, die sie seltener macht, kostet im Heilmodell bei seinen Schwellen 1,7 Tote je
 100 Kämpfe in der Leichtgruppe und spart 0,2 bis 1,2 Heilzauber je Heiler und 180 s (Konzept 08,
-„Die Schätzung prüft sich selbst“). Sicherheit der Gruppe geht vor; der Preis ist ein Zauber je rund 9 Minuten in diesen
-sechs Instanzen (141 Minuten).
+„Die Schätzung prüft sich selbst“). Sicherheit der Gruppe geht vor. Der Preis ist gemessen ein Zauber je 33 s Kampf; am Mitschnitt vom
+16.12.2026 fehlte Regena in der Zählung, und sie stellt die Hälfte (71 von 141).
 
 ## Heilung außerhalb des Kampfes
 

@@ -43790,6 +43790,25 @@ Rahmen und Schnittstelle unverändert. RSR liest die Module nur über die Schnit
 
 *Prüfgrad:* Mitschnitt, Spur, Compile, Prüfskripte.
 
+### A1572 · Seine Frage: GCD-Einzelheilungen, obwohl niemand unter der Schwelle steht (24.12.2026)
+
+**Frage:** Er sah Einzelheilungen als GCD, während seines Wissens niemand unter der Heilschwelle stand, und fragt nach dem Grund.
+
+**Gemessen** am Upload vom 24.12.2026, Abend (Mitschnitt gegen Spur, 76 Minuten Kampf, 305 von 305 Einzelheilungen als GCD): 185 fielen auf ein Ziel, dessen
+Gesundheitsbalken ab 65 % stand. 141 davon wegen der Vorausschau (108 „heal on forecast“, 33 „critical heal GCD“), 26 als Regena
+auf den Tank im Pull, 18 ohne Spurzeile. Von den 18 fielen 12 binnen 6 s nach Treffern von mindestens 39 % der Gesundheit; dort zeigt der Mitschnitt [Schätzung: den Balken vor
+dem Treffer]. Für die übrigen 6 ist der Grund unbelegt.
+
+**Trefferquote der Vorausschau:** In 82 der 141 Fälle nahm das Ziel in den nächsten 5 s keinen Schaden, in 65 auch in 10 s nicht. Auf Tanks lag
+sie überwiegend richtig (12 von 50 ohne Schaden), auf anderen Mitgliedern überwiegend falsch (70 von 91). In 12 Fällen kam binnen 10 s tödlicher Schaden.
+
+**Ursache:** `GetTTK` und der Korrekturfaktor lesen einen einzelnen Treffer als anhaltenden Fall; der Faktor springt dabei auf bis zu 4.
+
+**Folge:** Konzept 07 nannte als Preis einen Zauber je 9 Minuten; gezählt war dort ohne Regena. Gemessen ist einer je 33 s; berichtigt (C299). Der
+Defekt steht im TODO, kein Code geändert.
+
+**Prüfgrad:** Mitschnitt und Spur; die Folge ohne die Heilung ist nur aus dem Schaden gerechnet, ohne Heilungen anderer.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
@@ -44243,3 +44262,4 @@ geben den Stand vom 14.10.2026 wieder.
 | C296 | Eine Kombo ist rund 715 bis 920 Potenz wert, und ab zwei Gegnern lohnt es, die Äxte für den Abschluss zu halten (A889) | Widerrufen in A1533: Der Zusatzschaden ist ein Vielfaches des Schadens der schließenden Fertigkeit; Halten verliert auch bei drei Gegnern | A1533 |
 | C297 | Unter rund 8100 MP läuft bei Lucid Dreaming nichts über, solange der Heiler wirkt; die Linie steht deshalb auf 8000 (A1482) | Widerrufen in A1566: Gemessen verfallen bei 8000 je Einsatz 619 bis 796 der 3850 MP, weil Heiler weniger ausgeben als durchgehendes Angreifen kostet | A1566 |
 | C298 | Ein Treffer, den die Barriere ganz schluckt, zählt nicht zur Trefferserie, weil er die Glocke nicht auslöst (A1281) | Widerrufen in A1570: Er löst sie nicht aus, aber die Serie ist um einen Treffer weiter; ohne ihn fiel die Glocke in beendete Serien, und gelernte Abstände verdoppelten sich | A1570 |
+| C299 | Heilzauber auf die Vorausschau kosten einen Zauber je rund 9 Minuten (A1206, Konzept 07) | Widerrufen in A1572: Die Zählung ließ Regena aus; gemessen am 24.12.2026 ist es einer je 33 s Kampf | A1572 |

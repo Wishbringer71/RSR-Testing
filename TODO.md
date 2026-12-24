@@ -28,6 +28,14 @@ Code-Review; was diese finden, kommt wieder hierher und in dieselbe Reihenfolge,
 
 ## Defekte
 
+### Vorausschau nach einem einzelnen Treffer · N
+Nach einem einzelnen Gruppentreffer heilt RSR Mitglieder über der Schwelle mit einem GCD, obwohl kein Schaden mehr folgt: 70 von 91
+Einzelheilungen auf Nicht-Tanks am 24.12.2026. Regena und Vitra kosten je einen Schadens-GCD und Mana, Afflatus solatii eine Lilie. Der Text der Einstellung sagt für stehende Gesundheit
+„nothing changes“. *Ort:* `ObjectHelper.ScoreTtkForecast`, `GetTTK`, `GetForecastSurvivingShare`. *Nächster Schritt:* anhaltenden Schaden
+vom Einzeltreffer trennen (Autoangriffe, DoT, laufende Serie, angekündigter Treffer) und im Heilmodell wie an 29 Mitschnitten prüfen; die 7 der 91 Fälle,
+in denen binnen 10 s tödlicher Schaden kam, dürfen nicht verloren gehen. Konzept 07, „Heilungen über der Schwelle“; Konzept 08, „Die Schätzung
+prüft sich selbst“.
+
 ## Offene Arbeit
 
 ## Technische Schuld
