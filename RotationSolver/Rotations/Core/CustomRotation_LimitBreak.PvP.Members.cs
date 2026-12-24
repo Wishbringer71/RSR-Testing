@@ -13,7 +13,7 @@ public partial class CustomRotation
 	private static ulong _crossMember;
 	private static readonly Func<IBattleChara, bool> IsCrossMember = static member => member.GameObjectId == _crossMember;
 
-	private static IBaseAction OnMembers(IBaseAction limitBreak)
+	private protected static IBaseAction OnMembers(IBaseAction limitBreak)
 	{
 		if (!_limitBreakOnMembers.TryGetValue(limitBreak.ID, out var onMembers))
 		{

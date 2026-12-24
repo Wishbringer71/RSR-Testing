@@ -33,6 +33,13 @@ Wirkung im Kampf).
 
 ## Offene Arbeit
 
+### Übersetzungen: PvP-Optionen nennen Aktionen beim PvE-Namen · N
+
+Wer im Client die PvP-Aktion sucht, findet sie unter dem Namen der Option nicht (gefunden an Earth's Reply, dessen deutscher und französischer PvP-Name vom PvE-Namen abweicht).
+Ort: `Localization/Fork/*.json`, Texte der Optionen mit `CombatType.PvP`.
+Nächster Schritt: jeden Aktionsnamen darin gegen die PvP-Zeile der Spielblätter (xivapi, Deutsch, Französisch, Japanisch) halten.
+Konzept 25, „PvP: Jobs“.
+
 ### Konzept 20, D3: „steht im Code“ lässt die Richtung der Prüfung offen
 
 Die Beschreibung von D3 („Jeder zitierte englische Text ab drei Wörtern steht im Code“) liest sich, als verlange D3
@@ -126,14 +133,6 @@ Konzept 24, „Kosten der CI“.
 Keine Wirkung im Kampf; ein frisch angelegter Branch ohne eigenen Commit wird ihm als Löschfall gemeldet, obwohl an ihm
 gearbeitet werden kann. Ort: `check_sync_state.py`, Löschfälle der Remote-Branches.
 Nächster Schritt: Konstruktion im Konzept prüfen, dann Code. Konzept 24, „Zustand der Remote-Branches“.
-
-### WrathCombo: PvP-Regeln je Job nicht abgeglichen · N
-
-Konzept 25 führt WrathCombo als Quelle für PvP; ein Abgleich seiner PvP-Regeln mit den PvP-Rotationen je Job ist nicht
-dokumentiert. Eine Regel, die dort ein Optimum trägt, fehlt RSR dann unbemerkt.
-Ort: WrathCombo (Klon, PvP-Dateien je Job) gegen `<JOB>_Default.PVP.cs`.
-Nächster Schritt: je Job abgleichen wie in Konzept 15 für PvE; Ergebnis in Konzept 25, „PvP: Quellen“.
-Konzept 15, „Antwort“; Konzept 25, „PvP: Quellen“.
 
 ## Technische Schuld
 

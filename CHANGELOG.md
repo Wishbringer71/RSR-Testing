@@ -15,6 +15,15 @@ are not reconstructed here.
 
 ## Unreleased
 
+### Changed in RotationSolver: `WHM_DefaultPVP.AquaveilEsuna`
+
+On by default instead of off, and it now also covers the barrier of Aquaveil for a member whose HP is falling.
+
+### New in RotationSolver: `WHM_DefaultPVP.DefenseSingleAbility`, `SCH_DefaultPVP.DefenseSingleAbility`, `SCH_DefaultPVP.HealSingleAbility`
+
+Overrides of the default PvP rotations: Aquaveil as a barrier, Deployment Tactics to spread Galvanize, and Summon Seraph for a single hurt
+member. A rotation derived from one of them that overrides the same method calls `base` to keep them.
+
 ### New in RotationSolver: `DNC_DefaultPvP.EnAvantForDamage`
 
 A setting of the PvP rotation, off by default: En Avant goes for the stronger combo it grants, with its last charge kept.

@@ -86,9 +86,16 @@ public partial class CustomRotation
 	/// </summary>
 	private protected static bool FallsWithin(ActionID protection)
 	{
-		return Player is { } player && (player.IsInCriticalClass()
-			|| (ActionTooltip.TryStatedDuration((uint)protection, out var lasts)
-				&& player.GetHealthRatioIn(lasts) <= Service.Config.HealthForDyingTanks));
+		return Player is { } player && FallsWithin(player, protection);
+	}
+
+	/// <summary>
+	/// <see cref="FallsWithin(ActionID)"/> for a member a healer protects.
+	/// </summary>
+	private protected static bool FallsWithin(IBattleChara member, ActionID protection)
+	{
+		return member.IsInCriticalClass() || (ActionTooltip.TryStatedDuration((uint)protection, out var lasts)
+			&& member.GetHealthRatioIn(lasts) <= Service.Config.HealthForDyingTanks);
 	}
 
 	/// <summary>

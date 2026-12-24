@@ -42934,6 +42934,15 @@ Konzept 03 den Anfang des Punkts „Wann“ entfernt (mein Bearbeitungsskript er
 *Vorhersage:* In einer PvP-Partie zeigt der ACT-Mitschnitt: als Schwarzmagier im Stand Fire III (30896) und Fire IV (29650) öfter als Fire (29649); als Beschwörer Necrotize (41483) zwischen Summon Bahamut und dem Ende seiner 20 s; als Rotmagier Corps-a-corps (29699) kurz vor Enchanted Riposte (41488); als Pictomancer Holy in White (39198) und Tempera Grassa (39212) überhaupt.
 *Prüfgrad:* statisch, Compile. Im Spiel nicht beobachtet; unbelegt, ob Ruin IV unter Dreadwyrm Trance wirkbar ist.
 
+### A1509 · PvP, Heiler: Kardion folgt dem Angegriffenen, beide Ladungen Cure II, Biolysis ohne Leerlauf (24.12.2026)
+
+*Befund:* Beim Abgleich mit WrathCombo gefunden; damit sind dessen PvP-Regeln aller 21 Kampfjobs gegen die Rotationen gehalten (A1499 bis A1509). *Weißmagier:* Die letzte Ladung Cure II ging nie; Aquaveil nur gegen Bannzustände, ab Werk nur auf den Spieler; Miracle of Nature und Seraph Strike standen als Fähigkeiten unter den Zaubern. *Gelehrter:* Biolysis (16 s) wartete auf Recitation aus Expedient (30 s), jeder zweite Einsatz fiel aus; Deployment Tactics ging auch ohne zweiten Gegner; Summon Seraph nur bei mehreren Verletzten. *Astrologe:* Beide Ladungen Double Cast gingen an den Schaden. *Weiser:* Kardion blieb die ganze Partie auf dem ersten Träger; Pneuma stand zwischen Phlegma III und seiner Folge Psyche; die zweite Ladung Toxikon verlängerte nichts.
+*Behoben:* Cure II mit beiden Ladungen; Aquaveil ab Werk auch auf andere und als Barriere für den, den der gemessene LP-Verlauf in die kritische Klasse führt; Fähigkeiten zwischen den GCDs, Miracle of Nature nur auf Spieler, die ihm nicht gefeit sind. Biolysis wartet nur, wenn Expedient innerhalb von 4 s zurück ist (Abklingzeit weniger Dauer); Deployment Tactics nur, wenn ein Gegner in 15 y ohne Biolysis steht, und mit voller Ladung für Galvanize auf Mitglieder; Adloquium bei vollen Ladungen als Schutz; Summon Seraph auch für einen. Double Cast behält eine Ladung für Aspected Benefic, außer der Schlag tötet. Kardion geht an den Angegriffenen in der kritischen Klasse, sonst an den mit mehr Angreifern als der Träger; Psyche zuerst; Toxikon wartet auf das Ende der ersten Erhöhung, Toxikon II nicht.
+*Verworfen:* WrathCombo: LP-Schwellen je Heilung und für Diabrosis, Macrocosmos nur nach dem doppelten Gravity II, eine Ladung Double Cast für Gravity II.
+*Preis:* Aquaveil auf einen anderen lässt dem Spieler 18 s lang nur Purify. Adloquium als Schutz kostet ein Broil IV (6.000). Seraph lädt 60 s.
+*Vorhersage:* In einer PvP-Partie zeigt der ACT-Mitschnitt: Cure II (29224) zweimal innerhalb von 12 s; zwischen zwei Expedient (29236) meist zwei Biolysis (29233); Kardia (29264) mehrmals im Leben des Weisen, mit wechselndem Ziel; Psyche (41658) unmittelbar nach Phlegma III (29259).
+*Prüfgrad:* statisch, Compile, Rechnung an den Wirktexten. Im Spiel nicht beobachtet; Übersetzungen ohne Muttersprachler; unbelegt, ob ein anderer Zauber die Folge Psyche abbricht.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

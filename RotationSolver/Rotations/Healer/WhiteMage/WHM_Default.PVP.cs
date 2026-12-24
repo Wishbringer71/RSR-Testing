@@ -3,12 +3,13 @@ namespace RotationSolver.Rotations.Healer.WhiteMage;
 [Rotation("Default PVP", CombatType.PvP, GameVersion = "7.58", RotationType = RotationType.Reborn)]
 [SourceCode(Path = "main/Rotations/Healer/WhiteMage/WHM_Default.PVP.cs")]
 
-public class WHM_DefaultPVP : WhiteMageRotation
+public partial class WHM_DefaultPVP : WhiteMageRotation
 {
 	#region Configurations
 
-	[RotationConfig(CombatType.PvP, Name = "Use Aquaveil on other players")]
-	public bool AquaveilEsuna { get; set; } = false;
+	[RotationConfig(CombatType.PvP, Name = "Use Aquaveil on other players",
+		Tooltip = "In a fight: Aquaveil frees a party member of a stun, bind or silence, and shields one about to fall. For yourself you have Purify.\nOff: Aquaveil stays for you.")]
+	public bool AquaveilEsuna { get; set; } = true;
 	#endregion
 
 	#region oGCDs
@@ -64,6 +65,17 @@ public class WHM_DefaultPVP : WhiteMageRotation
 
 	protected override bool AttackAbility(IAction nextGCD, out IAction? action)
 	{
+		// Abilities, so between the GCDs (concept 25, "PvP: Jobs", A1509).
+		if (MiracleOfNaturePvP.CanUse(out action, targetFilter: TakesMiracle))
+		{
+			return true;
+		}
+
+		if (SeraphStrikePvP.CanUse(out action))
+		{
+			return true;
+		}
+
 		if (DiabrosisPvP.CanUse(out action))
 		{
 			return true;
@@ -146,7 +158,7 @@ public class WHM_DefaultPVP : WhiteMageRotation
 			return true;
 		}
 
-		if (CureIiPvP.CanUse(out action))
+		if (CureIiPvP.CanUse(out action, usedUp: true))
 		{
 			return true;
 		}
@@ -157,16 +169,6 @@ public class WHM_DefaultPVP : WhiteMageRotation
 	protected override bool GeneralGCD(out IAction? action)
 	{
 		if (AfflatusMiseryPvP.CanUse(out action))
-		{
-			return true;
-		}
-
-		if (SeraphStrikePvP.CanUse(out action))
-		{
-			return true;
-		}
-
-		if (MiracleOfNaturePvP.CanUse(out action))
 		{
 			return true;
 		}

@@ -726,7 +726,31 @@ sind Prioritätslisten von Upstream; was hier nicht steht, ist geprüft und ohne
     16 s rund 5.400, springt aber 15 y rückwärts, wo RSR den Boden nicht prüft; es bleibt beim Bewegungsbefehl.
   - *Falsifikation:* (1) *Kein Defekt:* Fire III, Fire IV, Holy in White, Tempera Grassa und Corps-a-corps standen in keiner Regel der Rotationen. (2) *Option falsch:* Das Feuer verliert, wenn mindestens jeder dritte Zauber unterbrochen
     wird; dann bewegst du dich meist, und dort gilt weiter Eis. (3) *Ausgeliefert, und nichts ändert sich?* Beim Schwarzmagier nur, wenn er nie länger als drei GCDs steht.
-- *Weißmagier:* ohne Befund („PvP: Gemeinsame Aktionen“).
+- *Weißmagier, Gelehrter, Astrologe, Weiser (A1509):*
+  - *Weißmagier, Cure II* (12.000, zwei Ladungen zu 12 s) ging nur bei vollen Ladungen; die letzte blieb für immer liegen, und nach einer Heilung war 12 s lang keine zweite möglich. Jetzt gehen beide, wie beim
+    Gelehrten und Astrologen.
+  - *Weißmagier, Aquaveil* nimmt einen Bannzustand und gibt eine Barriere von 10.000, mit genommenem Zustand 20.000. RSR wirkte es nur bei einem Bannzustand, und ab Werk nur auf dich. Die Option „Use Aquaveil on other players“ steht jetzt
+    ab Werk an: Du hast für dich Purify, die anderen nur ihres, und in einer Gruppe trägt fast immer jemand einen Bannzustand. Führt der gemessene Verlauf dich (mit der Option auch ein Mitglied) innerhalb der 10 s in die kritische Klasse, geht es auch ohne
+    Bannzustand. Preis: Es lädt 18 s; dein eigener Bannzustand braucht in dieser Zeit Purify.
+  - *Weißmagier, Miracle of Nature und Seraph Strike* sind Fähigkeiten, standen aber unter den Zaubern und verschoben den nächsten um ihre Ausführungssperre. Sie gehen jetzt zwischen den GCDs. Miracle of Nature lässt Gegner aus,
+    bei denen es laut Wirktext nichts bewirkt: gefeite und solche, die keine Spieler sind.
+  - *Gelehrter, Biolysis* (vier Ticks zu 3.000, mit Recitation 4.500; 16 s Abklingzeit) wartete immer auf Recitation, das Expedient alle 30 s gibt; jeder zweite Einsatz fiel aus. Jetzt wartet es nur, wenn Expedient innerhalb der Lücke zurück ist, die sein
+    eigener Schaden ohnehin lässt (16 s Abklingzeit weniger 12 s Dauer). Rechnung: Der verlorene Einsatz bringt 12.000; jede Sekunde, die der nächste später kommt, kostet im Mittel 1.000. Früher zu wirken lohnt also, wenn Expedient mehr als 4 s fehlt.
+  - *Gelehrter, Deployment Tactics* (zwei Ladungen zu 12 s) ging auf ein Ziel mit Biolysis, auch wenn kein zweiter Gegner in 15 y stand oder alle es schon trugen. Jetzt geht es nur, wenn dort einer ohne dein Biolysis steht.
+    Eine volle Ladung verteilt außerdem Galvanize und Catalyze (4.000 Barriere, 10 % weniger Schaden) von einem Mitglied auf die anderen in 15 y.
+  - *Gelehrter, Adloquium* geht auch als Schutz auf das Mitglied mit den meisten Angreifern, solange beide Ladungen bereit sind; eine bleibt für die Heilung. Preis: ein Broil IV (6.000) gegen 4.000 Barriere, 10 % weniger Schaden und bis zu
+    4.000 Heilung.
+  - *Gelehrter, Summon Seraph* (20 s lang heilt der Seraph mit je 6.000 und 6.000 Barriere) ging nur, wenn mehrere zugleich Heilung brauchten, also in kleinen Gefechten nicht. Jetzt auch, wenn einer sie braucht. Preis: Es lädt 60 s.
+  - *Astrologe, Double Cast* (zwei Ladungen zu 12 s) gab beide Ladungen an Fall Malefic und Gravity II. Auf Aspected Benefic bringt es bis zu 9.000 Heilung, 6.000 Barriere und 3.000 über Zeit statt 6.000 Schaden. Die letzte Ladung bleibt jetzt dafür, außer der
+    Schlag tötet. Das kostet einmal eine Ladung, danach laden beide weiter wie zuvor.
+  - *Weiser, Kardia* ist kostenlos und nach 1 s wieder bereit; Dosis III heilt seinen Träger um 4.000, Eukrasian Dosis III gibt ihm 8.000 Barriere. RSR setzte Kardion einmal und nie um. Jetzt wechselt es auf das Mitglied, das
+    mehr Gegner zum Ziel haben als den Träger, und auf eines in der kritischen Klasse, das angegriffen wird; bei Gleichstand bleibt es.
+  - *Weiser, Psyche* (12.000) ist die Folge auf Phlegma III und stand hinter Pneuma. Es geht jetzt zuerst: Phlegma III zieht die Gegner zusammen und hält sie 2 s, und außerhalb von 3 y trifft Psyche nur mit 8.000.
+  - *Weiser, Toxikon* erhöht den erlittenen Schaden 7 s lang um 10 %. Beide Ladungen gingen nacheinander, die zweite Erhöhung verfiel; die zweite wartet jetzt, bis die erste endet. Toxikon II (8.000) hat eine eigene Regel und geht sofort.
+  - *Optionen:* (0) wie bisher. (A) WrathCombo: LP-Schwellen für Aquaveil, Cure II, Adloquium und Diabrosis, Macrocosmos nur nach dem doppelten Gravity II, eine Ladung Double Cast für Gravity II, Kardia unter einer LP-Schwelle umsetzen. (B) gebaut. Die Ladung des Astrologen
+    dient der Heilung statt Gravity II, weil Sicherheit vor Schaden geht; Macrocosmos (30 s) wartet auf nichts, weil es die Gruppe auch heilt.
+  - *Falsifikation:* (1) *Kein Defekt:* An Wirktext, Abklingzeiten und Reihenfolge widerlegt. (2) *Option falsch:* Ohne Angriff auf ein Mitglied ändern Adloquium, Aquaveil und Kardia nichts. Bekommt der Gegner sein Ziel oft neu, folgt Kardion ihm höchstens
+    einmal je Fähigkeitsplatz. (3) *Ausgeliefert, und nichts ändert sich?* Beim Astrologen nur, wenn niemand Heilung braucht.
 - *Alle Nahkämpfer, Smite (A1495):* bei höchstens dem Anteil der Einstellung „Enemy health threshold needed for Smite use“ an
   den LP des Ziels, je Rotation, ab Werk 50 %. Smite (6.000 bis 18.000, 10 y, 15 s Abklingzeit, neu bei Kill oder Assist)
   erreicht seinen Höchstwert bei 25 % LP. Bei 50 % trifft es mit 14.000 [Schätzung: gleichmäßiger Anstieg; der Wirktext nennt nur
@@ -937,9 +961,9 @@ mit einer Heilschwelle oder einer festen Zahl schlägt an, außer an den genannt
 ## PvP: Quellen
 
 Job-Guide (`na.finalfantasyxiv.com/jobguide/<job>/`, PvP-Abschnitte, abgerufen 13.11.2026, Stand 7.55); xivapi v2
-(Aktionen mit `IsPvP`, Status); consolegameswiki „PvP" (1 Potenz = 1 LP). Werkzeugquellen, je Commit: WrathCombo a457838
-(09.11.2026, PvP aller Jobs; rechnet noch mit Recuperate 15.000 und 2500 MP; keine Regel übernommen, ein Abgleich je Job
-ist nicht dokumentiert), BossModReborn 8ad17f97f (`RolePvPUtility`: Guard nach Zahl der Angreifer, Guard früh beenden;
+(Aktionen mit `IsPvP`, Status); consolegameswiki „PvP" (1 Potenz = 1 LP). Werkzeugquellen, je Commit: WrathCombo e34e8b8
+(02.12.2026; seine PvP-Regeln aller 21 Kampfjobs mit PvP-Aktionen gegen die Rotationen hier gehalten, Ergebnis je Job unter
+„PvP: Jobs“, gemeinsame Aktionen unter „PvP: Gemeinsame Aktionen“; rechnet noch mit Recuperate 15.000 und 2500 MP), BossModReborn 8ad17f97f (`RolePvPUtility`: Guard nach Zahl der Angreifer, Guard früh beenden;
 vier PvP-Rotationen). Gefunden, ohne Regel für RSR: priestkos/FrontlineAdvisor 301a95e (12.11.2026; seit Dezember 2026
 als App in priestkos/KosHome, 36070ad, gleiche Anzeige, A1005; „Fokus" ist dort die Staatliche Gesellschaft (Addon 337),
 die in Frontline zuerst aufzuhalten ist, eine Strategieanzeige, keine Zielwahl je Aktion); nur nach ihrer Beschreibung

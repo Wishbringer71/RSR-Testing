@@ -77,12 +77,20 @@ public class AST_DefaultPVP : AstrologianRotation
 			return true;
 		}
 
-		if (GravityIiPvP_29248.CanUse(out action, usedUp: true))
+		// The last charge of Double Cast is for Aspected Benefic, or to defeat a target (concept 25, "PvP: Jobs", A1509).
+		if (GravityIiPvP_29248.CanUse(out action) || FallMaleficPvP_29246.CanUse(out action))
 		{
 			return true;
 		}
 
-		if (FallMaleficPvP_29246.CanUse(out action, usedUp: true))
+		if (GravityIiPvP_29248.CanUse(out action, usedUp: true) && GravityIiPvP_29248.Target.Target is { } weighed
+			&& PvPDamageTaken.Kills(GravityIiPvP_29248.ID, weighed))
+		{
+			return true;
+		}
+
+		if (FallMaleficPvP_29246.CanUse(out action, usedUp: true) && FallMaleficPvP_29246.Target.Target is { } struck
+			&& PvPDamageTaken.Kills(FallMaleficPvP_29246.ID, struck))
 		{
 			return true;
 		}

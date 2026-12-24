@@ -565,6 +565,8 @@ public partial class SageRotation
 
 	static partial void ModifyToxikonPvP(ref ActionSetting setting)
 	{
+		// The second charge waits for the first one's increase to end (concept 25, "PvP: Jobs", A1509).
+		setting.TargetStatusProvide = [StatusID.Toxikon];
 		setting.CreateConfig = () => new ActionConfig()
 		{
 			AoeCount = 1,
