@@ -43082,6 +43082,14 @@ Konzept 03 den Anfang des Punkts „Wann“ entfernt (mein Bearbeitungsskript er
 *Mitbehoben:* Der Hinweis auf zwei deutsche Namen schlug auch bei zweimal demselben an (Verhängnis als Aktion und Status); mit Regressionsfall.
 *Prüfgrad:* Selbsttest und Lauf gegen xivapi: alle 309 Einträge stimmen mit dem Spiel überein.
 
+### A1525 · D3: Eigennamen in deutscher Prosa überspringen kein englisches Zitat mehr (24.12.2026)
+
+*Befund:* Der Punkt nannte zwei Folgen. Die falsche Anweisung, einen Eintrag aus `doc_quotes_foreign.json` zu löschen, ist seit 850efb3df (A1507) weg: Ein geführtes Zitat zählt, gleich wie seine Wörter eingestuft sind, mit Regressionsfall. Offen war, ob D3 deshalb ein ungeführtes englisches Zitat überspringt.
+*Messung:* D3 über alle Dokumente mit einer deutschen Wortliste ohne die Wörter der Fremdzitate (110), ohne die Wörter der Aktions- und Statustexte (1.078) und ohne beide: 1, 4 und 6 zusätzliche Treffer, alle deutsch („ab wieviel personen“, „75 % LP“, „BossModReborn ab 7.5.8.16“). Kein englisches Zitat wird übersprungen.
+*Verworfen:* Eigennamen aus der Wortliste zu nehmen: nur Fehlalarme, kein Fund.
+*Preis:* Ein künftiges englisches Zitat, dessen Wörter zur Hälfte Eigennamen deutscher Prosa sind, fiele weiter durch.
+*Prüfgrad:* Lauf über den ganzen Dokumentbestand.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

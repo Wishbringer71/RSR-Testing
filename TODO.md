@@ -75,15 +75,6 @@ und die alte Form im Build sperren – eine übersehene Mischung wäre ganzjähr
 Stelle in Upstreams Dateien, die jeder Merge wieder berührt. *Auflösung:* wenn Upstream seine Stellen umstellt (begonnen
 mit 5c0ae7580), im selben Zug alle des Forks. *Konzept:* 24.
 
-### D3: ein englischer Eigenname in deutscher Prosa macht ein Zitat „deutsch“
-`check_doc_currency.py` zählt ein Zitat als deutsch, wenn die Hälfte seiner Wörter in deutscher Prosa der Dokumente
-und nicht im Code steht. Steht ein Spielname wie „Shinryu's Domain“ ohne Anführungszeichen in einem Konzept, gilt das
-Zitat „Shinryu's Domain (Unreal)“ in Konzept 07 als deutsch und wird übersprungen; D3 meldet dann, kein Dokument
-zitiere den Eintrag in `doc_quotes_foreign.json` mehr, und verlangt, ihn zu löschen (gemessen 19.12.2026, A1203).
-*Kosten:* Eine falsche Löschanweisung; folgt man ihr, prüft D3 das Zitat nicht mehr. *Auflösung:* Eigennamen aus der
-Wortliste der deutschen Prosa nehmen (etwa Wörter, die in einem Blatt des Spiels oder einem Fremdzitat stehen), mit
-Selbsttest beider Seiten. *Konzept:* 20, „Aktualität der Dokumente“, D3.
-
 ### Searing-Light-Abdeckungsmodell bildet die Phasenbuchung von Hand nach · R
 *Kosten:* Ändert sich die Buchung in `UpdateSearingPhaseBook`, `AllSearingPhasesHeld` oder `BurstPhaseHeldByAnother`,
 rechnet `searing_light_coverage.py` weiter die alte Regel, und Konzept 12 argumentiert mit ihren Zahlen. *Auflösung:*
