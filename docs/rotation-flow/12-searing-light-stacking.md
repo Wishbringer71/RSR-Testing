@@ -18,8 +18,8 @@ Angabe. Das Dokument benutzt den englischen Bezeichner, weil der Code ihn trägt
 - **Mehrere Beschwörer:** Die Ladung bleibt bei Solar, bis ein anderer dort zuvorkommt. Stand im letzten
   eigenen Solar-Fenster ein fremder Searing Light oder läuft Solar dem Buff bei schnellerem GCD davon, ist jede große
   Beschwörung ein Zündfenster. Sind alle
-  Burstphasen dauerhaft von anderen belegt, weicht die Ladung in den Titan-Block aus, in den Ifrit-Block nur,
-  wenn der Spieler ohnehin am Ziel steht. Die Beschwörung wartet auf keinen abkühlenden Buff, nur auf einen,
+  Burstphasen dauerhaft von anderen belegt, weicht die Ladung in den Titan-Block aus, in den Ifrit-Block,
+  wenn der Spieler ohnehin am Ziel steht oder in dieser Runde noch eine Primal folgt. Die Beschwörung wartet auf keinen abkühlenden Buff, nur auf einen,
   der bis zum nächsten GCD bereit ist.
 - **Immer:** Ein fremder Searing Light zählt als Buff-Fenster für die eigenen Aetherflow-Ausgaben. Über einen
   laufenden Buff gleich welcher Herkunft zündet RSR nicht, außer in seinen letzten GCDs. Ein fälliger
@@ -89,7 +89,7 @@ negativfall auf den stärksten primal." Er gilt („Die Beschwörung wartet nur,
 |---|---|---|---|---|---|
 | S1 | Searing Light ist aktiv, bevor der erste Burstschaden entsteht (seine Vorgabe, A115) | Beim einzigen Beschwörer mit 2,50 s GCD steht der Buff vor dem ersten Umbral Impulse jeder Solar-Phase | „Ein Beschwörer: Zündung vor der Burst-Beschwörung“, Punkte 1 und 2 | Wirktext von Summon Solar Bahamut ohne Potenz („Der erste Burstschaden kommt nach der Beschwörung“) | ACT-Mitschnitt: Searing Light an (Zeile 26) vor dem ersten Umbral Impulse (Zeile 21) der Phase |
 | S2 | Die Regel passt sich der Lage an; Zurückhalten nur für die Phase, in der ein anderer zuvorkam (seine Vorgabe, Punkte 1 bis 5) | Die Ladung bleibt bei Solar, bis ein anderer im eigenen Solar-Fenster zündet oder Solar ihr bei schnellerem GCD davonläuft; danach öffnet jede große Beschwörung | „Mehrere Beschwörer: das Zündfenster“ | A70, Modell V8 | `searing_light_coverage.py`, Abschnitt „V8"; ACT: Zündzeitpunkte beider Beschwörer |
-| S3 | Ausweichen in eine Zwischenphase erst, wenn ein anderer wiederholt zuvorkommt (seine Vorgabe, Punkt 6) | Außerhalb einer Burstphase nur bei dauerhaft belegten Phasenarten, in den Titan-Block, in den Ifrit-Block nur am Ziel, nur auf einen abgelaufenen Buff | „Das Phasenbuch“, „Welcher Block beim Ausweichen“ | Modell: Gegenspieler in jeder Phasenart; nur der Titan-Block, weil das Modell keinen Standort kennt („Grenzen“) | `searing_light_coverage.py`, Spalte „plugin" (Modus `plugin_narrow`) |
+| S3 | Ausweichen in eine Zwischenphase erst, wenn ein anderer wiederholt zuvorkommt (seine Vorgabe, Punkt 6) | Außerhalb einer Burstphase nur bei dauerhaft belegten Phasenarten, in den Titan-Block, in den Ifrit-Block am Ziel oder solange noch eine Primal folgt, nur auf einen abgelaufenen Buff | „Das Phasenbuch“, „Welcher Block beim Ausweichen“ | Modell: Gegenspieler in jeder Phasenart; nur der Titan-Block, weil das Modell keinen Standort kennt („Grenzen“) | `searing_light_coverage.py`, Spalte „plugin" (Modus `plugin_narrow`) |
 | S4 | Die Prüfung der Abklingzeit verzögert nicht alle Demis (sein Prüfvorschlag) | Die Beschwörung wartet nur auf einen Buff, der bis zum nächsten GCD bereit ist, nie auf einen laufenden fremden | „Die Beschwörung wartet nur, wo sie den Burst nicht verschiebt“ | Rechnung: ein verschobenes Fenster kostet 1450 Potenz | ACT: Abstand der großen Beschwörungen gegen ihre Abklingzeit |
 | S5 | Schimmerschild vor der Demi, wenn er nötig ist (sein Hinweis) | Ein fälliger und wirkbarer Schild nimmt den Platz vor jeder Demi vor Searing Light | „Der Schimmerschild geht vor“ | Wirktext „Can only be executed while Carbuncle is summoned", A129 | ACT: Radiant Aegis (Zeile 21) vor der Beschwörung bei angekündigtem Raidwide |
 | S6 | Sicherheit der Gruppe vor Schaden (Spielweise) | Vor einer Wiederbelebung oder Heilung als nächstem GCD wartet der Buff; Swiftcast bleibt für Wiederbelebungen | „Ein Beschwörer: Zündung vor der Burst-Beschwörung“, Punkt 3; „Was in die Restzeit von Searing Light noch hineingeht“ | A206 | ACT: Resurrection oder Physick vor der Beschwörung, Searing Light danach |
@@ -278,7 +278,7 @@ bliebe die ganze Phase aus.
 
 **Das Zündfenster** (`SMN_Reborn.AttackAbility`):
 
-`burstInSolar || burstAboutToStart || SearingLightOnCooldownAlone(burstSummonReady) || SearingLightInAnyDemi(burstSummonReady, inBigInvocation || demiAboutToStart) || (AnotherSummonerInParty && ((inBigInvocation && BurstPhaseHeldByAnother) || (AllSearingPhasesHeld && (TitanActive || (IfritActive && am Ziel stehend)) && !HasAnySearingLight)))`
+`burstInSolar || burstAboutToStart || SearingLightOnCooldownAlone(burstSummonReady) || SearingLightInAnyDemi(burstSummonReady, inBigInvocation || demiAboutToStart) || (AnotherSummonerInParty && ((inBigInvocation && BurstPhaseHeldByAnother) || (AllSearingPhasesHeld && (TitanActive || (IfritActive && (am Ziel stehend || AnyPrimalReady))) && !HasAnySearingLight)))`
 
 Die beiden mittleren Glieder (`SMN_Reborn.Aetherflow.cs`) gelten mit Burst: das erste nur dem einzigen Beschwörer, das
 zweite auch mit einem zweiten, solange Solar öfter wiederkommt als der Buff. Wann welches greift, steht unter „Ein
@@ -303,8 +303,9 @@ BurstPhaseHeldByAnother`, auch den vor Bahamut und Phoenix.
   andere schon hält. Ein früherer Lauf des Modells bezifferte das mit bis zu zehn Punkten; die Ausgabe vom 18.12.2026
   weist diese Fassung nicht aus, die Zahl ist am heutigen Stand unbelegt.
 - **Ausweichen** (Punkt 6 seiner Vorgabe): außerhalb einer Burstphase nur, wenn **alle** Phasenarten
-  dauerhaft belegt sind (`AllSearingPhasesHeld`), dann in den Titan-Block, in den Ifrit-Block nur am Ziel
-  stehend, und nur auf einen vollständig abgelaufenen Buff.
+  dauerhaft belegt sind (`AllSearingPhasesHeld`), dann in den Titan-Block, in den Ifrit-Block am Ziel
+  stehend oder solange in dieser Runde noch eine Primal folgt (`AnyPrimalReady`), und nur auf einen vollständig
+  abgelaufenen Buff.
 
 **Im Kampf (2,50 s GCD):** Zündet der andere Beschwörer nicht im eigenen Solar-Fenster — er spielt von Hand ohne Searing
 Light, hat es abgeschaltet oder liegt mit seinem Takt daneben —, und wird die eigene Ladung erst nach
@@ -318,17 +319,35 @@ seine Rotation dieselbe ist oder ob er von Hand spielt. Sie beantwortet nur „k
 Searing Light kommen". Ob er tatsächlich kommt, beantwortet die Beobachtung des Solar-Fensters; erst beide
 zusammen öffnen die schwächeren Phasen.
 
-**Welcher Block beim Ausweichen.** Ifrit ist auf dem Papier der stärkste (632 Potenz je GCD gegen Titans
-560), aber die Zahl enthält Crimson Cyclone, einen Gapcloser in den Nahkampf. Ifrit gilt deshalb nur, wo seine
-Voraussetzung ohnehin erfüllt ist; der Grund ist die Sicherheit (keine Bewegung für Schaden), nicht der Schaden:
-Über die 20 s eines Ausweichblocks bringt Ifrit zuerst auch ohne Anlauf mehr in den Buff als Titan zuerst – Inferno
-und zweimal Ruby Rite (2040 Potenz in 8,5 s), danach Earthen Fury und viermal Topaz Rite samt Mountain Buster
-(2800), zusammen 4840 gegen 4400 [Rechnung bei 2,50 s GCD; ob der letzte Mountain Buster bei rund 19 s noch im Buff
-fällt, ist unbelegt]. Die Umkehr „Titan drei Attacken für 1300, Ifrit eine für 800“ gilt nur für die 5 s Restzeit
-nach einer Demi („Was in die Restzeit von Searing Light noch hineingeht“). *Offen, mit Preis* (TODO, „Searing Light:
-Ausweichen in den Ifrit-Block ohne Anlauf“: Konstruktion: das Ausweichen öffnet auch im Ifrit-Block, wenn der Anlauf
-ausbleibt; Preis: keiner im Schaden, die Ladung fällt früher, und wo die eingestellte Reihenfolge danach keinen
-Titan-Block bringt, ist der Wert nicht gerechnet).
+**Welcher Block beim Ausweichen.** Ifrit ist auf dem Papier der stärkste (632 Potenz je GCD gegen Titans 560), aber die
+Zahl enthält Crimson Cyclone, einen Gapcloser in den Nahkampf, für den RSR ihn nicht aus einer sicheren Position holt.
+Ohne Anlauf bleiben von Ifrit zwei Ruby Rite (1240 Potenz in 6 s), und der Rest der 20 s gehört dem, was danach kommt.
+Deshalb entscheidet, ob in dieser Runde noch eine Primal folgt. Potenz, die unter einem Buff hinter der Beschwörung des
+Blocks landet, ohne Anlauf, je eingestellter Reihenfolge (`smn_phase_potency.py`, Frage 5):
+
+| Reihenfolge | Titan-Block | Ifrit-Block |
+|---|---|---|
+| Titan, Garuda, Ifrit (Voreinstellung) | **3880** | 3360 |
+| Titan, Ifrit, Garuda | 3420 | **4200** |
+| Garuda, Titan, Ifrit | **3420** | 3360 |
+| Ifrit, Garuda, Titan | 3320 | **4480** |
+
+Folgt noch eine Primal, trägt der Ifrit-Block in jeder Reihenfolge mehr als der Titan-Block; ist Ifrit die letzte, folgen
+bis zur Demi nur Füller, und Titan trägt mehr. Das ist seine Vorgabe, Punkt 6: die Zwischenphase, in der der eigene
+Schaden am größten ist, Ifrit oder Titan.
+- *Nullvariante* (Ifrit nur am Ziel stehend): In zwei der vier Reihenfolgen wartet die Ladung auf den schwächeren Block,
+  780 bis 1160 Potenz unter dem Buff weniger, also 39 bis 58 Potenz je Zündung, und die Gruppe bekommt den Buff bis zu
+  zwei Blöcke später.
+- *Ifrit immer öffnen:* In der Voreinstellung 520 Potenz weniger unter dem Buff bei jeder weiteren Zündung, weil die
+  Ladung nach 120 s in denselben Block zurückkehrt; dafür fiele die erste bis zu 36 s früher. Verworfen: Es
+  widerspräche Punkt 6.
+- *Garuda-Block:* nicht geöffnet, weil Punkt 6 Ifrit oder Titan nennt.
+- *Falsifikation.* Kein Defekt? In der Voreinstellung gab es keinen; der Unterschied liegt in den Reihenfolgen mit einer
+  Primal nach Ifrit und dort, wo RSR Ifrit wegen des nahen Ziels vorzieht („Summon Ifrit first while Crimson Cyclone can
+  follow“). Falsch gewählt? Wird die Ladung erst am Ende des Ifrit-Blocks frei, trägt der Buff die nächste Primal ganz,
+  also mindestens deren Block. Ausgeliefert, und nichts ändert sich? Bei höchstens zwei Beschwörern gewollt nie: Das
+  Ausweichen verlangt, dass andere jede Burstphase belegen.
+- *Preis:* keiner im Schaden gefunden; das Modell rechnet ohne Bewegung.
 **Am Ziel steht, wer 0 Yalm Abstand hat** — seine Präzisierung: „wenn der beschwörer bereits beim boss steht
 (0 yalm), dann wäre der gapcloser nur noch damage und kein risiko." Gemessen wird von Trefferfläche zu
 Trefferfläche (`ActionTargetInfo.StandsAtTarget`, A138): Die Trefferflächen berühren sich. Ob das Spiel
@@ -1008,7 +1027,6 @@ nicht überschätzt.
 ## Offene Punkte
 
 In `TODO.md`: „Searing Light mit zweitem Beschwörer: Solar läuft dem Buff davon“;
-„Searing Light: Ausweichen in den Ifrit-Block ohne Anlauf“;
 „Garuda nach einer Demi: Emerald Rite vor Slipstream unter Searing Light“;
 „Searing-Light-Abdeckungsmodell bildet die Phasenbuchung von Hand nach“. Jeder Eintrag nennt den Abschnitt dieses
 Konzepts, den er betrifft.

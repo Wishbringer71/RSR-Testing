@@ -108,7 +108,7 @@ public sealed partial class SMN_Reborn : SummonerRotation
 		ImGui.Text($"Another Summoner in party: {AnotherSummonerInParty}");
 		ImGui.Text(HostileTarget == null
 			? "Fallback block: no hostile target - Titan only"
-			: $"Fallback block: {HostileTarget.DistanceToPlayer():F1} y to the target - Ifrit only at 0 y, else Titan");
+			: $"Fallback block: {HostileTarget.DistanceToPlayer():F1} y to the target - Ifrit at 0 y or with a primal still to come, else Titan");
 		var pair = SummonSolarBahamutPvE.EnoughLevel ? " (Bahamut and Phoenix booked as one)" : string.Empty;
 		ImGui.Text($"Searing Light phases taken by others: Solar {PhaseBookText(SearingPhase.Solar)}"
 			+ $" / Bahamut {PhaseBookText(SearingPhase.Bahamut)} / Phoenix {PhaseBookText(SearingPhase.Phoenix)}{pair}"
@@ -524,7 +524,7 @@ public sealed partial class SMN_Reborn : SummonerRotation
 		//
 		// Outside a summon the charge goes out only when every burst phase is held by somebody who
 		// keeps coming back, and then into a primal block: one carries at best 632 potency per GCD
-		// against 947 to 1217 inside a demi, so leaving a burst phase costs more than firing early
+		// against 825 to 1083 inside a demi, so leaving a burst phase costs more than firing early
 		// gains. Which primal block is the question below. Skipping a chance costs nothing by comparison - the charge stays up,
 		// its recast only starts when it is spent, and the next burst phase is at most one minor
 		// window away.
@@ -536,33 +536,31 @@ public sealed partial class SMN_Reborn : SummonerRotation
 		// from the situation instead of from the buff timer.
 		//
 		// Which block to fall back into, and the answer is not fixed: it depends on where the player
-		// is standing. Ifrit is the strongest on paper - 632 potency per GCD against Titan's 464 -
+		// is standing. Ifrit is the strongest on paper - 632 potency per GCD against Titan's 560 -
 		// but that figure includes Crimson Cyclone, which is a gap closer into melee range. Run into
 		// a burst phase for it and the block is bought with a position risk: the dash leaves a safe spot.
-		// Without the gap closer the ranking inverts inside the buff: Titan three attacks for 1300
-		// potency, Ifrit one to two for 800 to 1420, and Titan's are instant while Ifrit's second
-		// slot waits on Ruby Rite's cast time (concept 12).
+		// Without it Ifrit has two Ruby Rites in 6 s, and the rest of the 20 s belongs to what follows: with
+		// another primal still to come this round the buff carries 4200 to 4480 potency against 3320 to 3420
+		// from Titan's block on; with Ifrit last only fillers follow until the demi, 3360 against 3420 to 3880
+		// (smn_phase_potency.py, question 5; concept 12).
 		//
-		// So Ifrit takes precedence only where its premise already holds - the player stands at the
-		// target anyway, so there is nothing to run into and the full block is free. Standing at the
+		// So Ifrit's block is open with another primal still to come, or where the full block is free - the
+		// player stands at the target anyway, so there is nothing to run into. Standing at the
 		// target means 0 yalms, hitbox to hitbox, the distance the game shows: a Summoner already
 		// standing at the boss moves nowhere, so the gap closer is damage and no risk there. Crimson
 		// Strike's reach (3 yalms) was used here before, and Crimson
 		// Cyclone pulls the player across exactly that distance. The movement safety check reads the
 		// same measure (ActionTargetInfo.StandsAtTarget), so both places answer "does the gap closer
 		// move him" alike. CrimsonCycloneDistance stays the player's limit for the gap closer itself.
-		// Otherwise Titan, the only block whose value depends on neither position nor an open cast.
-		//
-		// Waiting for Titan rather than firing into a distant Ifrit costs nothing: the charge stays
-		// up and its recast only starts when it is spent.
+		// Otherwise Titan: the charge stays up while it waits, and its recast only starts when it is spent.
 		//
 		// Outside a demi only onto an expired buff, not into the last seconds of a running one. The
 		// guard lets a charge refresh a buff that is about to end, which pays inside a burst phase and
 		// wastes the rest of somebody else's buff outside one - the reason concept 12 gives for V7's
 		// second condition. Measured with the plugin's own book: without it the fallback gives away
-		// 1.4 points of damage under a buff at three Summoners (searing_light_coverage.py, "guard").
+		// 1.3 points of damage under a buff at three Summoners (searing_light_coverage.py, "guard").
 		var standingAtTheTarget = HostileTarget != null && ActionTargetInfo.StandsAtTarget(HostileTarget);
-		var fallbackBlockIsWorthIt = TitanActive || (IfritActive && standingAtTheTarget);
+		var fallbackBlockIsWorthIt = TitanActive || (IfritActive && (standingAtTheTarget || AnyPrimalReady));
 
 		// The phase is entered with the buff already up, not a weave slot later. `burstInSolar` only
 		// turns true once the demi stands, so the earliest slot it can offer is the one AFTER the

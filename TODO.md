@@ -321,14 +321,6 @@ Ort: Zustand Z1 und Invariante 2 des Tankbuster-Plans, Abwehr ohne Heiler.
 Nächster Schritt: Vorlage an ihn im Loop ausarbeiten (seine Präzisierung zu „alles“ gegen die Rangordnung); dann Code.
 Konzept 09, „Die Zustände je Wirken“.
 
-### Searing Light: Ausweichen in den Ifrit-Block ohne Anlauf · N
-
-Sind alle Burstphasen von anderen belegt und steht der Beschwörer nicht am Ziel, wartet die Ladung auf den
-Titan-Block, obwohl der Ifrit-Block auch ohne Anlauf über 20 s mehr in den Buff bringt (4840 gegen 4400 Potenz).
-Ort: Ausweichglied im Zündausdruck von `SMN_Reborn.AttackAbility`.
-Nächster Schritt: Ausweichen auch im Ifrit-Block ohne Anlauf, Reihenfolge der Primals danach rechnen; dann Code.
-Konzept 12, „Mehrere Beschwörer: das Zündfenster“.
-
 ### Garuda nach einer Demi: Emerald Rite vor Slipstream unter Searing Light · N
 
 Mit Slipstream auf dem zweiten Platz fällt nach einer Demi nur Aerial Blast (800) in den Rest des Buffs; mit Emerald

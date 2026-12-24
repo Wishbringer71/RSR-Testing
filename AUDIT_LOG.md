@@ -42424,6 +42424,14 @@ Titan-Block 2800 statt 2320, Zyklus 29 950 statt 28 990, Zuschlag in Solar 45 st
 ungünstigen Kampflängen 0,7 bis 1,1 statt 0,2 Punkte, ihr größter Gewinn 4,1 statt 5,5; entschieden ist sie durch Punkte 2 bis 4 seiner Vorgabe. *Neu im Modell:* Frage 5, was ein Buff hinter der Beschwörung eines Primal-Blocks
 je eingestellter Reihenfolge trägt. *Prüfgrad:* Modell mit Selbsttest; kein Kampfverhalten geändert.
 
+### A1435 · Searing Light: Ausweichen in den Ifrit-Block auch ohne Anlauf, solange noch eine Primal folgt (24.12.2026)
+
+*Lage:* mehrere Beschwörer, jede Burstphase dauerhaft belegt, der Spieler nicht am Ziel. *Prämisse des TODO widerlegt:* 4840 gegen 4400 Potenz galt für Ifrit vor Titan und zählte die Beschwörung mit, die vor dem Buff landet. Je
+Reihenfolge gerechnet (`smn_phase_potency.py`, Frage 5): mit Ifrit als letzter Primal, also in der Voreinstellung, 3360 gegen 3880 für Titan; folgt noch eine Primal, 4200 bis 4480 gegen 3320 bis 3420. *Geändert:* Der Ifrit-Block
+öffnet am Ziel stehend oder mit `AnyPrimalReady`; das ist Punkt 6 seiner Vorgabe, die Zwischenphase mit dem größten eigenen Schaden. *Verworfen:* Ifrit immer öffnen (520 Potenz weniger unter dem Buff in der Voreinstellung).
+*Preis:* keiner gefunden; das Modell rechnet ohne Bewegung. *Vorhersage:* In einem ACT-Mitschnitt mit drei Beschwörern und der Reihenfolge Topaz-Ruby-Emerald oder Ruby-Emerald-Topaz fällt das eigene Searing Light außerhalb einer
+Demi hinter Ifrits Beschwörung; fällt es dort trotz bereiter Ladung erst im Titan-Block, wirkt die Regel nicht. *Prüfgrad:* Modell, Compile; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
