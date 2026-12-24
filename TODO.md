@@ -77,12 +77,6 @@ Mit Tänzer, Barde oder Dragoon und Gelehrtem in der Gruppe steigen Krit- und Di
 Nächster Schritt: messen, ob ein Überschuss wirkt (Mitschnitt aus Kreszentia mit diesen Jobs). Konzept 03, „Ein Verstärker,
 der ihm folgt: Phantom Aim“.
 
-### K4: Messmittel für einen verbrauchten Sofortzauber vor der Bewegung · N
-
-Ob ein Zaubernder seinen begrenzten Sofortzauber kurz vor einer Bewegung im Stehen verbraucht und dann einen GCD
-verliert, ist bei keinem Job gemessen; die Zählung vom 19.11.2026 belegte nichts. Nächster Schritt: Spurzeile als
-Messmittel, dann je Job die Regel gegen den gemessenen Schaden. Konzept 03, „K4 – Bewegung: Sofortzauber für eine vorhergesagte Bewegung aufheben“.
-
 ### K6: in der Pause auf die Rückkehr vorbereiten · N
 
 Keine Rotation nutzt eine vorhergesagte Pause, um auf die Rückkehr vorzubereiten (Vorbild BossMod: der Mönch mit Form

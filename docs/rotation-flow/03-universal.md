@@ -6834,7 +6834,7 @@ spielgeschehen reagieren und sich im kampf anpassen“. *Einordnung:* Vorgabe (F
 | sein Auftrag vom 19.11.2026 (bessere Rotationen aus Wechselwirkungen, dynamisch im Kampf) | Ein eigener Verstärker fällt nicht in eine vorhergesagte Pause, wo Halten bis zum Fall des Ziels mehr Verstärkerzeit bringt | „K1, erster Schritt – Grundlagen“ | Modell `burst_downtime_model.py` (Gegenthese 1 dort) | Spurzeile „downtime hold:“, Vorhersage `downtime-hold-weighed` |
 | ebenso | Keine Fähigkeit mit Ladungen hält beim Tod des letzten Bosses eine Ladung, die vor dem Tod in kein eigenes Fenster mehr käme | „K2 – Kampfende: Grundlagen“ | Rechnung (1 − q) > q · P (*Die Rechnung* dort) | Spurzeile „fight end: … charges released“, Vorhersage `fight-end-charges-line-form` |
 | ebenso | Das Fenster der Gruppe gilt als offen nur, solange ein beobachteter Raidbuff eines anderen auf dem Spieler oder seinem Ziel liegt oder er unter dem Trank steht; kein Verstärker wartet auf eine Vorhersage | „K3 – Fenster der Gruppe am Spiel messen“ | Spur vom 21. bis 25.11.2026 (A977) | Spurzeile „group burst:“ |
-| ebenso | Ein begrenzter Sofortzauber fällt nicht im Stehen kurz vor einer vorhergesagten Bewegung; nicht gebaut, zuerst das Messmittel | „K4 – Bewegung: Sofortzauber für eine vorhergesagte Bewegung aufheben“ | keiner | unbelegt (TODO, „K4: Messmittel für einen verbrauchten Sofortzauber vor der Bewegung“) |
+| ebenso | Ein begrenzter Sofortzauber fällt nicht im Stehen kurz vor einer vorhergesagten Bewegung; verworfen, weil die Rotationen im Stehen nur ausgeben, was Halten verlöre | „K4 – Bewegung: Sofortzauber für eine vorhergesagte Bewegung aufheben“ | keiner | gemessen (A1469) |
 | ebenso | Eine Fläche zählt nur Gegner, die den Treffer erleben | „K5 – Mehrere Ziele: wer noch lebt, wenn der Treffer ankommt“ | 19 Mitschnitte vom 19.11.2026 | Holy-Würfe mit weniger als drei Getroffenen nach einem Tod in den 3 s davor (*Vorhersage* dort) |
 | ebenso | Was ein Job zwischen zwei Rudeln und für ein Fenster vorbereiten kann, nutzt seine Rotation | „K6 – Aufbauende Abläufe je Job“ | Wirktexte aller Jobs (A978) | je Job bei ihm in Konzept 01 |
 | ebenso (A380, A733) | Ein Kanal, den eine weitere Aktion beendet, endet nicht durch RSRs nächste Aktion, solange er nützt; ein Sicherheitsweg und seine Folgeaktion gehen durch | „Kanäle halten, solange sie nützen“ | Wirktexte der Kanäle | Spurzeile `DefenseTrace.log` am Ende des Kanals (Dauer, letzte Aktion, Bewegung) |
@@ -6862,8 +6862,7 @@ spielgeschehen reagieren und sich im kampf anpassen“. *Einordnung:* Vorgabe (F
 - K3: (0) keine Beobachtung; (a) Status mit dem Text eines Raidbuffs zählen – verworfen (*Störquellen mit demselben
   Text*); (b) Aktionen der anderen zählen – gebaut; (c) auf den vorhergesagten Gruppenburst warten – verworfen
   („Gemessen: Warten auf die Uhr verworfen“).
-- K4: (0) nichts – geltend; (a) allgemeine Halteregel für Sofortzauber – erwogen, nicht gebaut; (b) erst das Messmittel
-  – offen (TODO, „K4: Messmittel für einen verbrauchten Sofortzauber vor der Bewegung“).
+- K4: (0) nichts – geltend; (a) allgemeine Halteregel für Sofortzauber – verworfen, an 30 Mitschnitten gemessen.
 - K5: (0) jeder Gegner in der Fläche zählt; (a) nur, wer den Treffer erlebt – gebaut; (b) dazu die Schwelle jeder Fläche
   nach Stufe – gebaut (A1465).
 - K6: je Job, bei ihm in Konzept 01.
@@ -6928,9 +6927,9 @@ vorhergesagte bewegungen nicht von allen jobs gelesen? gründe?"; an der Version
 - *Raidbuffs:* Allein der Schnitter liest sie, mit einer Liste von Hand aus Beirutas Überarbeitung (d5fb87b69,
   09.11.2026). Die allgemeine Erkennung über die Texte der Raidbuffs ist K3; sie liest der Beschwörer (ob in
   diesem Kampf Raidbuffs kommen, A974).
-- *Bewegung:* Die Vorhersage *liest* RSR für jeden Job zentral (Tabelle). Die Rotationen brauchen sie dafür nicht. Was
-  fehlt, ist die umgekehrte Richtung: Sofortzauber für eine kommende Bewegung aufheben, solange man noch steht (K4). Das
-  ist je Job verschieden, weil jeder andere Sofortzauber hat.
+- *Bewegung:* Die Vorhersage *liest* RSR für jeden Job zentral (Tabelle). Die Rotationen brauchen sie dafür nicht. Die
+  umgekehrte Richtung, Sofortzauber für eine kommende Bewegung aufheben, solange man noch steht, ist gemessen und
+  verworfen (K4).
 
 **Vorbild: die Kampfrotationen von BossMod** (seine Frage, 19.11.2026: „bringt eigentlich der ai-kampf modus in bossmod
 reborn oder in bossmod was? ist da was, dass rsr verbessern könnte? … ich meine die dortige kampfrotation";
@@ -6999,8 +6998,8 @@ sinnvoll? gibt es ein besseres optimum? hybrid?"):
 3. *Fenster der Gruppe (K3):* Die Raidbuffs der anderen kommen nicht immer zum eigenen Takt – Tod, späte Wiederkehr,
    andere Eröffnung. RSR liest am Spiel, ob einer anliegt (`DamageWindowOpen`), und ob in diesem Kampf welche kommen;
    auf eine Vorhersage wartet kein Verstärker („Gemessen: Warten auf die Uhr verworfen“).
-4. *Bewegung (K4):* Sofortzauber und Bewegungsmittel für vorhergesagte Bewegung aufheben, Zauber wirken, solange man
-   steht (BossMod sagt Bewegung voraus; keine Rotation liest das, zentral nur der Zauberbeginn, C6).
+4. *Bewegung (K4):* Zauber wirken, solange man steht (zentral am Zauberbeginn, C6); Sofortzauber dafür aufzuheben bringt
+   den Reborn-Rotationen nichts (gemessen).
 5. *Mehrere Ziele (K5):* ob sich AoE, DoT oder ein langer Aufbau lohnt, hängt an Zahl *und* Restleben des Rudels; die
    Schwelle an der Aktion (C3) zählt nur, wer den Treffer erlebt (K5).
 6. *Aufbauende Abläufe (K6):* Ressourcen über mehrere GCDs so ordnen, dass die stärksten Aktionen im Fenster landen
@@ -7605,21 +7604,40 @@ Gegenprobe stehen unter „Gemessen: Warten auf die Uhr verworfen“.
 
 ### K4 – Bewegung: Sofortzauber für eine vorhergesagte Bewegung aufheben
 
-*Stand:* geprüft, nicht gebaut (A919).
+*Stand:* gemessen, verworfen (A919, A1469).
 
 - *Was RSR schon weiß:* wann eine Fläche auf deinem Platz aktiv wird (`MovementLock.SpotDangerIn`, aus BossModReborns
   Zonen, `Hints.ForbiddenZonesNextActivation`), und wie lange gezaubert werden darf (`Hints.MaxCastTime`). Passt kein
   Zauber mehr, nimmt die Rotation einen Sofortzauber (C6, `NoCastFitsNow`). Was fehlt, ist die Gegenrichtung: einen
   begrenzten Sofortzauber (aus einem Proc, einer Leiste, Ladungen) im Stehen nicht verbrauchen, wenn gleich bewegt
   werden muss.
-- *Gemessen ist nichts:* Die Wurfzahlen des Beschwörers in allen 19 Mitschnitten (19.11.2026: 105 Ruin III, 26 Ruin IV,
-  kein Ruin II) belegen nichts: Ruin II des Beschwörers (172) hat 1,5 s Wirkzeit und wird ab Stufe 54 zu Ruin III;
-  sofort ist nur das Ruin II des Gelehrten (17870). Die 4 „Ruinator“ derselben Zählung sind Primal Ruination des
-  Kriegers (36925), keine Aktion des Beschwörers. Auch Jolt III wirkt 2 s (37004; xivapi, 17.12.2026). Ob ein Zaubernder
-  seinen begrenzten Sofortzauber kurz vor einer Bewegung im Stehen verbraucht und dann in der Bewegung einen GCD
-  verliert, ist bei keinem Job gemessen.
+- *Gemessen* (30 Mitschnitte, Zaubernde und Heiler, 24.12.2026): GCDs, die in der Bewegung leer blieben (0,6 bis 6 s
+  über der Folge, mindestens 1,5 Yalm gelaufen), obwohl in den vier GCDs davor ein begrenzter Sofortzauber im Stehen ging.
+  Das ist die Obergrenze dessen, was eine Regel holen könnte; ob BossModReborn die Bewegung angesagt hätte, steht im
+  Mitschnitt nicht:
+
+  | Job | Fälle je GCDs | Womit |
+  |---|---|---|
+  | Weißmagier, seine Figur | 51 von 24.655 (0,2 %) | 37 Heilungen mit Lilien, 14 Afflatus Misery |
+  | Weißmagier, andere | 167 von 21.814 (0,8 %) | 102 Heilungen, 65 Afflatus Misery |
+  | Schwarzmagier, andere | 184 von 18.219 (1,0 %) | Xenoglossy, Foul |
+  | Weiser, andere | 90 von 16.724 (0,5 %) | Toxikon |
+  | Piktomant, andere | 134 von 2.628 (5,1 %) | Holy in White, Hammer Stamp, Comet in Black, Rainbow Drip |
+  | Beschwörer, seine Figur und andere | 0 von 9.995, 2 von 2.043 | Ruin IV |
 - *Erwogen, allgemein:*
-  „Ein Sofortzauber-GCD, der einen von einer anderen Aktion gegebenen Status braucht, wartet, solange ein Zauber passt und eine Bewegung auf deinem Platz vor dem Ende des Status vorhergesagt ist.“ Er träfe Ruin IV (Further Ruin) und Hammer Stamp (Hammer Time), nicht Holy in White (kostet White Paint, 34662), Xenoglossy oder Toxikon (Leiste) – welche Sofortzauber Bewegungsmittel sind, ist je Job verschieden, wie oft sie nachkommen auch. *Nicht gebaut, offen:* Der Schaden ohne die Regel ist ein ausgefallener GCD in der Bewegung, wenn der begrenzte Sofortzauber kurz davor im Stehen fiel; er ist weder gemessen noch widerlegt, und seine Mitschnitte begrenzen ihn nicht. Gebaut wird erst gegen gemessenen Schaden; das Halten im Burst verlöre den Burst-Aufschlag des einen GCD. Die Regel selbst geht je Job zu K6, mit dessen Bewegungsmitteln. *Offen, mit Preis* (TODO, „K4: Messmittel für einen verbrauchten Sofortzauber vor der Bewegung“): zuerst das Messmittel – eine Spurzeile, wenn in der Bewegung kein Sofortzauber bereitliegt und ein begrenzter Sofortzauber fiel, solange sein Status noch gelaufen wäre –, dann die Regel gegen den gemessenen Schaden. Preis bis dahin: ein ungemessener GCD je solcher Bewegung.
+  „Ein Sofortzauber-GCD, der einen von einer anderen Aktion gegebenen Status braucht, wartet, solange ein Zauber passt und eine Bewegung auf deinem Platz vor dem Ende des Status vorhergesagt ist.“ Er träfe Ruin IV (Further Ruin) und Hammer Stamp (Hammer Time), nicht Holy in White (kostet White Paint, 34662), Xenoglossy oder Toxikon (Leiste) – welche Sofortzauber Bewegungsmittel sind, ist je Job verschieden, wie oft sie nachkommen auch.
+- *Verworfen, weil die Reborn-Rotationen es schon tun oder Halten mehr kostet:* Xenoglossy und Foul gehen im Stehen nur
+  im Burst, vor dem Überlauf oder am Kampfende (dazu die Option „Keep one Polyglot stack for movement“). Holy in White geht
+  im Stehen in den ersten 5 s des Kampfs und vor dem Überlauf, sonst in der Bewegung („Use HolyInWhite or CometInBlack while moving“).
+  Hammer Stamp folgt Striking Muse, das am Fenster von Starry Muse hängt; gehalten verlöre er das Fenster. Rainbow Drip mit
+  Rainbow Bright schließt den Burst. Toxikon geht im Stehen, wo er mehr Schaden macht als der Füllzauber, bei Gleichstand nur mit
+  voller Leiste. Afflatus Misery wartet in High-End auf den Burst; sonst geht sie sofort, weil bis dahin keine Blutlilie
+  dazukommt. Die Heilungen mit Lilien gehen nach dem Bedarf der Gruppe; sie für eine Bewegung aufzuheben, kostete
+  Sicherheit.
+- *Was übrig bleibt:* Bei seiner Figur 14 GCDs auf 24.655, unter einem Promille des Schadens. Die Fälle der anderen
+  zeigen, was Spieler verlieren, nicht was RSR verlöre.
+- *Gegenthese:* 5 % beim Piktomanten sind viel. Sie stammen aus 2.628 GCDs, in denen zwei von fünf Abständen zu lang waren,
+  mit und ohne Bewegung; und von den vier Aktionen hält die Rotation die eine, die nicht am Burst hängt, schon zurück.
 
 ### K5 – Mehrere Ziele: wer noch lebt, wenn der Treffer ankommt
 
