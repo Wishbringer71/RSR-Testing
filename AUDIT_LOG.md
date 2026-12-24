@@ -43003,6 +43003,14 @@ Konzept 03 den Anfang des Punkts „Wann“ entfernt (mein Bearbeitungsskript er
 *Unbelegt:* wie oft fremde Plugins werfen; ab 20 bis 80 je Bild wäre es rund 1 ms.
 *Prüfgrad:* Messung im Testprogramm auf dem Rechner dieser Sitzung, nicht im Spiel.
 
+### A1516 · Abhängigkeiten: begründete Ausnahme für eine Fassung, die beim Spieler nicht läuft (24.12.2026)
+
+*Befund:* `check_package_updates.py` sperrte jeden Push, sobald eine neue stabile Fassung erschien, auch eine, die nicht baut oder ein Dalamud verlangt, das beim Spieler noch nicht läuft. Seine Vorgabe lässt eine ältere Fassung aus technischer Notwendigkeit zu; das Prüfskript kannte diesen Fall nicht.
+*Behoben:* `package_exceptions.json` (derzeit leer): Abhängigkeit, abgelehnte Fassung, Dalamud-Fassung des Versuchs, Grund; dazu eine Stelle in Konzept 24. Die Ausnahme endet mit einer anderen neuesten Fassung oder einer anderen Dalamud-Verteilung; ein nicht mehr gebrauchter Eintrag sperrt.
+*Verworfen:* ein Ablaufdatum (sagt nichts darüber, ob die Fassung läuft).
+*Preis:* Scheitert eine Fassung am Code von RSR, bleibt sie bis zur nächsten zurück; das Skript nennt sie bei jedem Push.
+*Prüfgrad:* Selbsttest beider Seiten; kein echter Fall.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

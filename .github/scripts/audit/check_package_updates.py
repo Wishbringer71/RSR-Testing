@@ -18,6 +18,11 @@ This measures each dependency the repository pins against its source and names t
 A source that cannot be reached is named as not measured and does not fail the run: an outage of nuget.org or GitHub
 says nothing about the repository. Everything else that is behind fails it.
 
+A release that does not build, or asks for a Dalamud the player does not run yet, is no improvement for him: it stands in
+package_exceptions.json with the refused version, the Dalamud distribution it failed on and the technical reason, and in
+concept 24. It is named instead of failing the run - until another newest release or another distribution appears, because
+either can change the outcome of the attempt. An entry nothing needs any more fails the run.
+
 Usage: python3 .github/scripts/audit/check_package_updates.py [--self-test]
 """
 import json
@@ -31,6 +36,9 @@ ROOT = Path(__file__).resolve().parents[3]
 TIMEOUT = 30
 NUGET_INDEX = 'https://api.nuget.org/v3-flatcontainer/{}/index.json'
 DOTNET_INDEX = 'https://builds.dotnet.microsoft.com/dotnet/release-metadata/releases-index.json'
+DALAMUD_VERSION = 'https://goatcorp.github.io/dalamud-distrib/version'
+EXCEPTIONS = ROOT / '.github/scripts/audit/package_exceptions.json'
+CONCEPT = ROOT / 'docs/rotation-flow/24-code-structure-and-cost.md'
 SUPPORTED = ('active', 'maintenance')
 
 PACKAGE = re.compile(r'<PackageReference\s+(?:Include|Update)="([^"]+)"\s+Version="([^"]+)"')
@@ -84,6 +92,39 @@ def action_majors(repo):
     if result.returncode != 0:
         return None
     return [int(m) for m in re.findall(r'refs/tags/v(\d+)$', result.stdout, re.M)]
+
+
+def dalamud_version():
+    """The version of the Dalamud distribution the build uses, or None when it cannot be reached."""
+    data = fetch_json(DALAMUD_VERSION)
+    return None if data is None else data.get('AssemblyVersion')
+
+
+def apply_exceptions(behind, exceptions, dalamud, concept):
+    """(still behind, held, faults): a finding is held only by an entry that names its dependency and exactly its newest
+    version, was made on the current Dalamud distribution (an unreachable one does not end it), and is explained."""
+    held, faults, used = [], [], set()
+    left = []
+    for finding in behind:
+        what, _, newest = finding
+        for index, entry in enumerate(exceptions):
+            if what.split(' ')[0] != entry.get('dependency') or newest != entry.get('refused'):
+                continue
+            used.add(index)
+            if dalamud is not None and dalamud != entry.get('dalamud'):
+                faults.append(f'{what} {newest}: refused on Dalamud {entry.get("dalamud")}, now {dalamud} - try it again')
+            elif not entry.get('reason', '').strip():
+                faults.append(f'{what} {newest}: exception without a technical reason')
+            elif f'{entry["dependency"]} {newest}' not in concept:
+                faults.append(f'{what} {newest}: exception not explained in concept 24')
+            else:
+                held.append((finding, entry['reason']))
+                break
+        else:
+            left.append(finding)
+    faults += [f'exception for {e.get("dependency")} {e.get("refused")}: no longer the newest release behind - remove it'
+               for i, e in enumerate(exceptions) if i not in used]
+    return left, held, faults
 
 
 def tracked(pattern):
@@ -216,12 +257,19 @@ def main():
     scripts = [(p, t) for p, t in scripts if t.startswith('#:') or '\n#:package' in t]
     behind, unmeasured = run(projects, props, locks, sdk_texts, workflows, nuget_versions, sdk_channels, action_majors,
                              scripts)
+    exceptions = json.loads(EXCEPTIONS.read_text(encoding='utf-8'))
+    behind, held, faults = apply_exceptions(behind, exceptions, dalamud_version() if exceptions else None,
+                                            CONCEPT.read_text(encoding='utf-8'))
+    for (what, current, newest), reason in held:
+        print(f'held back: {what}: {current}, newest {newest} - {reason}')
+    for fault in faults:
+        print(f'exception: {fault}')
     for what, current, newest in behind:
         print(f'behind: {what}: {current}, newest {newest}')
     for what in unmeasured:
         print(f'not measured (source unreachable): {what}')
     print(f'{len(behind)} dependency finding(s), {len(unmeasured)} source(s) not measured.')
-    return 1 if behind else 0
+    return 1 if behind or faults else 0
 
 
 def self_test():
@@ -270,9 +318,24 @@ def self_test():
     behind, unmeasured = run(projects, props, locks, [script], [], index.get, lambda: None, majors.get)
     assert '.NET release index' in unmeasured, unmeasured
     assert not [b for b in behind if b[0].startswith('.NET')], behind
+    # A refused release is held only while the refusal can still be true.
+    old = [('Sdk.Thing (A.csproj)', '15.0.0', '16.0.0'), ('Pkg.Old (A.csproj)', '1.0.0', '2.0.0')]
+    entry = {'dependency': 'Sdk.Thing', 'refused': '16.0.0', 'dalamud': '15.0.4.3', 'reason': 'needs Dalamud 16'}
+    text = 'Sdk.Thing 16.0.0 needs a Dalamud nobody runs yet.'
+    left, held, faults = apply_exceptions(old, [entry], '15.0.4.3', text)
+    assert left == old[1:] and [h[0] for h in held] == old[:1] and not faults, (left, held, faults)
+    assert apply_exceptions(old, [entry], None, text)[1:] == (held, []), 'an unreachable distribution ended it'
+    for changed, dalamud, concept in ((entry, '16.0.0.0', text),                             # new distribution
+                                      (dict(entry, reason=' '), '15.0.4.3', text),           # no reason
+                                      (entry, '15.0.4.3', 'nothing'),                        # not in the concept
+                                      (dict(entry, refused='15.9.0'), '15.0.4.3', text)):    # another newest release
+        left, held, faults = apply_exceptions(old, [changed], dalamud, concept)
+        assert left == old and not held and len(faults) == 1, (changed, dalamud, left, held, faults)
+    assert len(apply_exceptions([], [entry], '15.0.4.3', text)[2]) == 1, 'an entry nothing needs was not named'
     print('self-test ok: an older package, SDK, property, lock entry and action are named; the current ones, a newer '
           'pre-release, a property newer in only one of its packages, transitive lock entries and unreachable sources '
-          'are not counted as behind; a script package is held at its property or at the newest release')
+          'are not counted as behind; a script package is held at its property or at the newest release; a refused release is held only with '
+          'reason and concept, on its Dalamud and as the newest')
 
 
 if __name__ == '__main__':

@@ -1041,15 +1041,20 @@ statt 5.13.0 und ECommons 3.2.1.28 statt 3.2.1.30.
 Fassung von ECommons, RebornMaterial oder Dalamud.NET.Sdk kann gegen eine andere Dalamud-Fassung gebaut sein und braucht
 deshalb `refscan`. Über dieses Prüfskript eingetragen, geht sie ohne `refscan` durch; offen unter
 „Referenzen fertig gebauter Bibliotheken gegen Dalamud“ (TODO, „refscan: läuft nur beim Upstream-Sync“).
-*Offen, mit Preis* (TODO, „Abhängigkeiten: keine begründete Ausnahme für eine nicht übernehmbare Fassung“): Eine neue
-Fassung, die nicht baut oder ein Dalamud verlangt, das beim Spieler noch nicht läuft, sperrt jeden Push, bis sie
-eingetragen ist, auch eine dringende Korrektur einer Kampfregel; eingetragen wäre sie eine Fassung, mit der RSR bei ihm
-nicht lädt [Schätzung: Ein neues Dalamud.NET.Sdk erscheint um den Patchtag, die Verteilung, gegen die gebaut wird, kann
-Tage später folgen]. Konstruktion: Eine solche Fassung steht in diesem Abschnitt mit technischem Grund und
-Auflösungsbedingung, und `check_package_updates.py` nennt sie als begründete Ausnahme, statt zu sperren; die Bedingung
-misst es selbst (etwa die Fassung der Dalamud-Verteilung), damit die Ausnahme nicht stehen bleibt, wenn sie entfällt.
-Eine Ausnahme ohne technischen Grund bleibt ausgeschlossen: Die Vorgabe will jede Verbesserung nutzen, und nur eine
-Fassung, die beim Spieler nicht läuft, ist keine. Preis: ein Eintrag je Ausnahme und eine Messung mehr im Prüfskript.
+*Begründete Ausnahme* (A1516): Eine neue Fassung, die nicht baut oder ein Dalamud verlangt, das beim Spieler noch nicht
+läuft, ist keine Verbesserung für ihn: Eingetragen lädt RSR bei ihm nicht; nicht eingetragen sperrte sie jeden Push,
+auch eine dringende Korrektur einer Kampfregel [Schätzung: Ein neues Dalamud.NET.Sdk erscheint um den Patchtag, die
+Verteilung, gegen die gebaut wird, kann Tage später folgen]. Eine solche Fassung steht deshalb in
+`package_exceptions.json` mit Abhängigkeit, abgelehnter Fassung, der Dalamud-Fassung, an der sie scheiterte, und dem
+technischen Grund; hier im Abschnitt steht sie mit Name, Fassung und Grund. Das Prüfskript nennt sie, statt zu sperren.
+Die Ausnahme endet von selbst: Erscheint eine andere neueste Fassung oder eine andere Dalamud-Verteilung, sperrt es
+wieder, und die Fassung wird erneut versucht; ist die Abhängigkeit nicht mehr zurück, verlangt es, den Eintrag zu
+entfernen. Ohne Grund oder ohne Stelle hier gilt sie nicht. Derzeit besteht keine Ausnahme.
+*Optionen dazu:* (0) keine Ausnahme – der Push bliebe gesperrt, und der einzige Ausweg wäre, die Prüfung zu umgehen. (1)
+eine Ausnahme mit Ablaufdatum – das Datum sagt nichts darüber, ob die Fassung jetzt läuft. (2) gewählt: gebunden an die
+abgelehnte Fassung und die Dalamud-Verteilung, weil nur ein Wechsel von einem der beiden das Ergebnis des Versuchs
+ändern kann. *Preis:* Scheitert eine Fassung aus einem Grund im Code von RSR, bleibt die Ausnahme stehen, bis eine neue
+erscheint; das Prüfskript nennt sie so lange bei jedem Push.
 *Preis:* Eine neue Fassung kann Verhalten ändern oder brechen; Build, Prüfungen und `refscan` fangen, was übersetzt oder
 verweist, nicht was erst im Spiel anders wirkt. Hebt Upstream eine Fassung anders, steht der Konflikt in der einen
 Zeile.

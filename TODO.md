@@ -64,13 +64,6 @@ Ort: Zustand Z1 und Invariante 2 des Tankbuster-Plans, Abwehr ohne Heiler.
 Nächster Schritt: Vorlage an ihn im Loop ausarbeiten (seine Präzisierung zu „alles“ gegen die Rangordnung); dann Code.
 Konzept 09, „Die Zustände je Wirken“.
 
-### Abhängigkeiten: keine begründete Ausnahme für eine nicht übernehmbare Fassung · N
-
-Eine neue Fassung, die nicht baut oder ein Dalamud verlangt, das bei ihm noch nicht läuft, sperrt jeden Push, auch eine
-dringende Korrektur einer Kampfregel; eingetragen lüde RSR bei ihm nicht.
-Ort: `check_package_updates.py`. Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
-Konzept 24, „Abhängigkeiten auf dem neuesten Stand“.
-
 ### CI: Build und Schalterproben ohne Vergleichsbasis · N
 
 Keine Wirkung im Kampf; ein PR nur mit Konzepten baut trotzdem, und eine neue Compilerfassung startet die
