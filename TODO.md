@@ -28,9 +28,6 @@ Code-Review; was diese finden, kommt wieder hierher und in dieselbe Reihenfolge,
 
 ## Defekte
 
-### „Heilung bewirkt nichts“ aus einer kleinen Heilung · N
-`HealReduction.cs`: Der Träger eines Heildebuffs fällt aus der Heilzielwahl, wenn nur eine schwache Heilung ihn traf. *Konzept:* 07.
-
 ### Mehrere Pomander oder Steine schieben den nächsten GCD · N
 `DeepDungeonPomanders.cs`. *Konzept:* 23.
 

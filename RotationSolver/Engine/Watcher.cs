@@ -728,7 +728,7 @@ public static partial class Watcher
 					_ownHeals.Add((target, amount, HealedCritically(set, target)));
 				}
 
-				HealReduction.RecordOwnHeal(_ownHeals, !StrikesSomeone(set));
+				HealReduction.RecordOwnHeal(action.Value.RowId, _ownHeals, !StrikesSomeone(set));
 			}
 
 			if (action.Value.RowId == (uint)ActionID.ShirkPvE)

@@ -27,8 +27,14 @@ internal static partial class HealReduction
 	// Those of the lowering statuses whose text nullifies healing, filled with them.
 	private static readonly HashSet<uint> _nullifying = [];
 
-	// Per lowering status the most a heal of the player ever brought a bearer carrying no other one, in HP.
-	private static readonly Dictionary<uint, uint> _bestArrived = [];
+	// Per lowering status the largest share of a heal that ever reached a bearer carrying no other one: against what the same
+	// action brings a member without one, as a weak heal brings little by itself (A1560).
+	private static readonly Dictionary<uint, float> _bestShare = [];
+
+	// What each own heal last brought a member without a lowering status, not critical, and the strongest of them: per job and level.
+	private static readonly Dictionary<uint, uint> _full = [];
+	private static uint _strongest;
+	private static (uint Job, int Level) _measuredAs;
 
 	// One tick of natural regeneration in combat, as a share of maximum HP: what a member gets without any heal.
 	private const float NaturalRegenerationTick = 0.01f;
@@ -109,8 +115,8 @@ internal static partial class HealReduction
 
 	/// <summary>
 	/// Whether a heal on <paramref name="member"/> is wasted, so he is no heal target: a status of
-	/// <see cref="StatusHelper.HealingIneffectiveStatus"/>, one whose text nullifies healing, or one under which the best own
-	/// heal so far brought less than a tick of natural regeneration. He stayed the lowest otherwise and took every heal while
+	/// <see cref="StatusHelper.HealingIneffectiveStatus"/>, one whose text nullifies healing, or one that lets so little through
+	/// that even the strongest own heal would bring less than a tick of natural regeneration. He stayed the lowest otherwise and took every heal while
 	/// another, whom it would have saved, went without (concept 07, "Heilung, die nur geschwächt ankommt", A1317).
 	/// </summary>
 	internal static bool HealingDoesNothing(this IBattleChara member)
@@ -125,7 +131,7 @@ internal static partial class HealReduction
 		{
 			if (status.StatusId != 0 && reducing.Contains(status.StatusId)
 				&& (_nullifying.Contains(status.StatusId)
-					|| (_bestArrived.TryGetValue(status.StatusId, out var best) && best < member.MaxHp * NaturalRegenerationTick)))
+					|| (_bestShare.TryGetValue(status.StatusId, out var best) && BringsNothing(best, member))))
 			{
 				return true;
 			}
@@ -134,8 +140,11 @@ internal static partial class HealReduction
 		return false;
 	}
 
+	private static bool BringsNothing(float share, IBattleChara member)
+		=> _strongest > 0 && share * _strongest < member.MaxHp * NaturalRegenerationTick;
+
 	// What an own heal brought a bearer of exactly one lowering status; with two, it is not known which one lowered it.
-	private static void NoteArrived(IBattleChara member, uint amount)
+	private static void NoteArrived(IBattleChara member, uint amount, uint full)
 	{
 		var only = 0u;
 		foreach (ref readonly var status in member.GetStatuses())
@@ -158,18 +167,19 @@ internal static partial class HealReduction
 			return;
 		}
 
-		var known = _bestArrived.TryGetValue(only, out var best);
-		if (known && amount <= best)
+		var share = Math.Min(1f, amount / (float)full);
+		var known = _bestShare.TryGetValue(only, out var best);
+		if (known && share <= best)
 		{
 			return;
 		}
 
-		_bestArrived[only] = amount;
-		var nothing = amount < member.MaxHp * NaturalRegenerationTick;
-		if (nothing ? !known : known && best < member.MaxHp * NaturalRegenerationTick)
+		_bestShare[only] = share;
+		var nothing = BringsNothing(share, member);
+		if (nothing ? !known : known && BringsNothing(best, member))
 		{
-			DefenseTrace.Line($"heal reduction: status #{only} on {member.Name.TextValue} let {amount} of {member.MaxHp} HP arrive"
-				+ (nothing ? " - less than natural regeneration, no heal target while it lasts" : " - a heal target again"));
+			DefenseTrace.Line($"heal reduction: status #{only} on {member.Name.TextValue} let {amount} of a heal of {full} arrive"
+				+ (nothing ? " - the strongest heal would bring less than natural regeneration, no heal target while it lasts" : " - a heal target again"));
 		}
 	}
 
@@ -189,9 +199,17 @@ internal static partial class HealReduction
 	/// <paramref name="heal"/> - the action healed and struck nobody, so the amount is that of a heal and not of its damage -
 	/// also what arrived at each bearer. Effect handler, game thread.
 	/// </summary>
-	internal static void RecordOwnHeal(IReadOnlyList<(ulong Target, uint Amount, bool Critical)> heals, bool heal)
+	internal static void RecordOwnHeal(uint action, IReadOnlyList<(ulong Target, uint Amount, bool Critical)> heals, bool heal)
 	{
 		var reducing = ReducingStatuses;
+		var measuredAs = ((uint)DataCenter.Job, DataCenter.PlayerSyncedLevel());
+		if (_measuredAs != measuredAs)
+		{
+			_measuredAs = measuredAs;
+			_full.Clear();
+			_strongest = 0;
+		}
+
 		_amounts.Clear();
 		_bearers.Clear();
 		foreach (var (target, amount, critical) in heals)
@@ -214,14 +232,23 @@ internal static partial class HealReduction
 			if (bears)
 			{
 				_bearers.Add((member, amount, critical));
-				if (heal)
-				{
-					NoteArrived(member, amount);
-				}
 			}
 			else if (amount > 0)
 			{
 				_amounts.Add((amount, critical));
+				if (heal && !critical)
+				{
+					_full[action] = amount;
+					_strongest = Math.Max(_strongest, amount);
+				}
+			}
+		}
+
+		if (heal && _bearers.Count > 0 && _full.TryGetValue(action, out var full))
+		{
+			foreach (var (member, amount, _) in _bearers)
+			{
+				NoteArrived(member, amount, full);
 			}
 		}
 

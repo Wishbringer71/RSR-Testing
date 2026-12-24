@@ -43535,6 +43535,22 @@ der Status. Die Spur merkt sich die Lage je Wirkendem.
 
 *Prüfgrad:* Compile, Werte aus dem Blatt (Aktion 14415) und dem Mitschnitt vom 07.12.; im Spiel nicht beobachtet.
 
+### A1560 · „Heilung bewirkt nichts“ misst den Anteil, nicht die Menge (24.12.2026)
+
+*Befund* (Code-Review, Teil 3; eigener Fehler aus A1317, am Code bestätigt): RSR nahm ein Mitglied aus der Heilzielwahl, wenn unter seinem Heildebuff die beste
+bisherige Heilung unter 1 % seiner LP brachte – gemessen als Menge. Traf ihn zuerst eine schwache Flächenheilung, etwa Eukrasian Prognosis (100
+Potenz), reichte dafür schon ein halber Durchlass. *Im Kampf:* Der Tank unter dem Debuff bekam keine Einzelheilung mehr, obwohl die Hälfte angekommen
+wäre, bis eine stärkere Flächenheilung für andere ihn wieder maß.
+
+*Behoben:* Gemessen wird der Anteil gegen dieselbe Aktion auf ein Mitglied ohne Debuff; „nichts“ heißt, dass auch die stärkste eigene
+Heilung dieses Jobs und dieser Stufe unter einem Tick der natürlichen Regeneration bliebe.
+
+*Verworfen:* die Potenz aus dem Wirktext als Bezug – sie kennt weder Stufe noch Ausrüstung und fehlt bei Heilungen, deren Menge nicht an ihr hängt.
+
+*Preis:* Hat dieselbe Aktion vorher niemanden ohne Debuff geheilt, geht eine weitere Heilung verloren, bis das Urteil steht.
+
+*Prüfgrad:* Compile, am Code; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

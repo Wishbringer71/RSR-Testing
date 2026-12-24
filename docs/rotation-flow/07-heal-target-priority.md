@@ -1885,9 +1885,12 @@ braucht mehr Heilung, nicht später.
 - *Kommt nichts an, ist das Mitglied kein Heilziel* (A1317, `HealReduction.HealingDoesNothing`): Es bliebe sonst das
   tiefste und Ziel jeder Heilung, die verpufft, während ein anderes, das Heilung annimmt, ohne sie stirbt. Nichts kommt an
   bei den Status aus `HealingIneffectiveStatus`; bei jedem, dessen Wirktext die Erholung ganz aufhebt („HP recovery/HP
-  restoration … nullified“, „reduced by 100%“: „Unheilbar“ 1488 und 2398, „Heilung -“ 2978); und bei jedem anderen, unter dem die beste eigene Heilung bisher weniger brachte als ein Tick der
-  natürlichen Regeneration im Kampf (1 % der maximalen LP). Gemessen wird jede eigene Heilung auf einen Träger mit genau
-  einem solchen Status, auch die Einzelheilung – sonst bliebe ein Status ungemessen, der nur Einzelne trifft –, ohne
+  restoration … nullified“, „reduced by 100%“: „Unheilbar“ 1488 und 2398, „Heilung -“ 2978); und bei jedem anderen, unter dem selbst die stärkste eigene Heilung weniger brächte als ein Tick der
+  natürlichen Regeneration im Kampf (1 % der maximalen LP). Gemessen wird der Anteil: was eine Heilung dem Träger genau eines solchen Status
+  brachte, geteilt durch das, was dieselbe Aktion einem Mitglied ohne ihn bringt; der beste Anteil mal die stärkste eigene Heilung
+  dieser Stufe entscheidet (A1560). Die Menge selbst taugt nicht: Eine schwache Flächenheilung bringt auch bei halbem Durchlass unter 1 %, und
+  der Träger fiele aus der Wahl für die starke, die ihn rettet. Ist die Aktion noch auf niemanden ohne den Status gefallen, gibt es kein Urteil,
+  und er bleibt Ziel. Auch die Einzelheilung misst – sonst bliebe ein Status ungemessen, der nur Einzelne trifft –, nicht aber
   Heilungen, die Beiwerk eines Angriffs sind (Blutbad, Assise), weil ihre Menge vom Schaden abhängt. Kommt später mehr an,
   gilt der Träger wieder als Ziel: Jede Flächenheilung für andere misst ihn weiter.
 - *Der Maßstab 1 %:* Die Lücke zwischen „nichts“ und „weniger“ ist weit: Bei 2 % Durchlass bringt eine Heilung mit 40 % der
@@ -1900,8 +1903,8 @@ braucht mehr Heilung, nicht später.
 - *Windurst:* Die Einzelheilung lässt Träger von 2852 dort von Anfang an aus (Upstream); das erspart die eine messende
   Heilung und bleibt.
 - *Bilanz:* besser: Die Heilung geht an ein Mitglied, das sie annimmt, oder der GCD in Schaden. Schlechter: je Sitzung und
-  Status geht eine Heilung verloren, die misst. Irrt die Messung nach unten, fehlt dem Mitglied die Heilung, bis eine
-  Flächenheilung mehr bringt; dafür müsste eine reine Heilung unter 1 % der LP bringen, ohne dass der Status schuld ist.
+  Status geht eine Heilung verloren, die misst, und eine weitere, wenn dieselbe Aktion vorher niemanden ohne den Status heilte. Irrt die
+  Messung nach unten, fehlt dem Mitglied die Heilung, bis eine Flächenheilung mehr bringt.
 - *Welche Status:* Jeder, dessen Wirktext im Statusblatt sagt, dass die erhaltene Heilung sinkt oder aufgehoben ist,
   beim ersten Gebrauch aus dem Blatt gelesen – aus dem englischen, gleich welche Sprache der Client spricht. Erkannt an
   der Aussage über die erhaltene Heilung selbst: „HP recovery“, „HP recovered“, „HP restoration“, „HP restored by“ oder
