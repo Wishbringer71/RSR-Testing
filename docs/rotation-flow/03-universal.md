@@ -7314,9 +7314,8 @@ Phantom Aim“).
   keine Dauer; vor einer Pause soll nur warten, wessen Fenster in sie hineinreicht (t < d je Aktion). Als
   „im Fenster verbrauchen" liest ihn nur der Astrologe bei Astral Draw (`usedUp: IsBurst`), ohne Wirkung, weil Astral
   Draw keine Ladungen hat.
-- *Der allgemeine Ort:* Jede Aktion nennt die Status, die sie gibt (`ActionSetting.StatusProvide`), und
-  `BasicCheck` prüft jede Aktion. Ein Verstärker ist erkennbar am englischen Wirktext seines Status („damage dealt is
-  increased", kritische Treffer, Direkttreffer; wie der DoT an „Sustaining damage over time", „Wahl des DoT-Ziels“), seine Dauer am Wirktext
+- *Der allgemeine Ort:* `BasicCheck` prüft jede Aktion. Ein Verstärker ist erkennbar an seinem eigenen englischen
+  Wirktext oder dem seines Status (*Was ein Fenster ist*), seine Dauer am Wirktext
   der Aktion („Duration: 20s"), sein Takt an der Abklingzeit. Eine Prüfung dort deckt alle Jobs ohne eine Zeile in den
   Rotationen.
 - *Die Rechnung (A1466, A1468, `DowntimeHold`):* Beide Wahlen werden bis zum Fall des Ziels durchgespielt, jetzt drücken
@@ -7366,10 +7365,20 @@ Phantom Aim“).
 
   Eine feste Grenze ist deshalb für die meisten Lagen falsch. Das Raster gewichtet alle Lagen gleich; wie oft sie im
   Spiel vorkommen, ist nicht erhoben.
-- *Was ein Fenster ist:* ein Status, den der Spieler gibt (`StatusProvide`) und dessen englischer Text den Schaden, die
-  Kritrate oder die Direkttrefferrate erhöht (`RaisesDamageDealt`, dieselbe Erkennung wie K3), oder einer auf dem Gegner,
-  der den erlittenen Schaden erhöht (`RaisesDamageTaken`), und dessen Wirkung kürzer ist als die Abklingzeit seiner
-  Aktion. *Nicht gehalten* wird, was denselben Text trägt und kein Fenster ist:
+- *Was ein Fenster ist:* eine Aktion, deren eigener Wirktext den Schaden, den Schaden am Ziel, die Kritrate oder die
+  Direkttrefferrate um einen Prozentsatz erhöht (`ActionTooltip.RaisesDamage`), oder die einen Status gibt, dessen englischer Text das
+  sagt (`RaisesDamageDealt`, `RaisesDamageTaken`), wenn die Wirkung kürzer ist als ihre Abklingzeit. Der Statustext allein
+  reicht nicht (A1474): Die Rotationen nennen bei No Mercy und Devilment keinen Status, bei Fight or Flight und Starry Muse
+  nur die Nebenwirkungen, und Kunai's Bane und Trick Attack beschreiben ihren Schaden anders. Diese sechs galten nicht als
+  Fenster; bei Revolverklinge, Paladin, Tänzer, Ninja und Piktomant wartete nichts vor einer Pause, und Ladungen vor dem
+  Tod des Bosses richteten sich nach der gemessenen Burstuhr statt nach dem eigenen Fenster. *Zusammen bleiben:*
+  - *Bloodfest wartet mit No Mercy:* No Mercy geht ab Stufe 100 nur unter Bloodfest (30 s); ginge Bloodfest vor der Pause
+    allein, fehlte No Mercy danach bis zum nächsten Bloodfest, eine Minute lang;
+  - *Devilment wartet nicht, solange das eigene Komplexe Finale liegt:* Beide sind ein Burst, und das Finale läuft nach 20 s ab;
+  - *Kunai's Bane* braucht Shadow Walker (20 s). Dauert die Pause länger, wirkt der Ninja danach noch einmal Suiton; das kostet rund 160
+    Potenz (Suiton 580 statt Raiton 740) gegen ein Fenster von 10 % über 15 s mit seinem Burst.
+
+  *Nicht gehalten* wird, was denselben Text trägt und kein Fenster ist:
   - ein Dauerverstärker, der nie ablaufen soll (Disembowel und Spiral Blow, Storm's Eye, Hunter's Sting, Darkside, das
     Einfache Finale): Seine Aktion kommt öfter, als er dauert; zurückgehalten fehlt ein GCD, und die Kombination
     stockt;

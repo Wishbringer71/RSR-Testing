@@ -23,7 +23,8 @@ internal static class OwnWindows
 			}
 		}
 
-		return false;
+		// The finish of a dance has the recast of a GCD, so it is no window above; Devilment belongs to it (A1474).
+		return StatusHelper.PlayerHasStatus(true, StatusID.TechnicalFinish);
 	}
 
 	/// <summary>

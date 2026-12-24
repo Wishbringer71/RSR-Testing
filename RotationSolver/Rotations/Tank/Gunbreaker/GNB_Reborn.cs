@@ -369,7 +369,8 @@ public sealed partial class GNB_Reborn : GunbreakerRotation
 			}
 		}
 
-		if (BloodfestPvE.CanUse(out act))
+		// No Mercy goes only under Bloodfest: while it waits for the end of a pause, Bloodfest would run out before it (A1474).
+		if (DowntimeHold.HeldFor(NoMercyPvE) <= 0f && BloodfestPvE.CanUse(out act))
 		{
 			return true;
 		}

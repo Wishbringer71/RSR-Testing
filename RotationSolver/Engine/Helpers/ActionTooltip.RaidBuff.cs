@@ -18,6 +18,12 @@ internal static partial class ActionTooltip
 		return Text(actionId).Contains("chance to grant Repertoire", StringComparison.Ordinal);
 	}
 
+	// A buff names the damage dealt, the damage of the player on the target or the damage the target takes; a defence that reduces
+	// damage taken, or raises critical hits as its side effect ("and increases ..."), is none.
+	private static readonly Regex StatedDamageBuff = new(
+		@"(?:Increases|increasing) (?:damage dealt|damage you deal|target's damage taken|critical hit rate|direct hit rate|rate at which target takes critical hits)[^.\n]* by \d+%",
+		RegexOptions.Compiled);
+
 	private const float DirectHitBonus = 0.25f;
 	private const float LeastCriticalBonus = 0.4f;
 
@@ -32,6 +38,15 @@ internal static partial class ActionTooltip
 			: TryStatedKept(actionId, StatedRaidByCount, out percent) ? percent / 100f
 			: (TryStatedKept(actionId, StatedRaidCritical, out percent) ? percent / 100f * LeastCriticalBonus : 0f)
 				+ (TryStatedKept(actionId, StatedRaidDirect, out percent) ? percent / 100f * DirectHitBonus : 0f);
+	}
+
+	/// <summary>
+	/// Whether <paramref name="actionId"/> says itself that it raises the player's damage: No Mercy, Fight or Flight, Devilment, Starry
+	/// Muse, Trick Attack and Kunai's Bane carry no status whose text says it (concept 03, "K1, erster Schritt – Grundlagen", A1474).
+	/// </summary>
+	public static bool RaisesDamage(uint actionId)
+	{
+		return StatedDamageBuff.IsMatch(Text(actionId));
 	}
 
 	/// <summary>Whether the damage buff of <paramref name="actionId"/> reaches the party: it lies on the members, or on the enemy

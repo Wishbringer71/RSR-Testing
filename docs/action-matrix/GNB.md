@@ -130,6 +130,7 @@ direkt: 44 · nur gelesen: 1 · ungenutzt: 1
 | Bloodfest | Regel sperrt vorher | Fated Circle |
 | Bloodfest | Regel sperrt vorher | Gnashing Fang |
 | Bloodfest | Regel sperrt vorher | Keen Edge |
+| Bloodfest | Regel prüft | No Mercy |
 | Bloodfest | Regel sperrt vorher | Reign of Beasts |
 | Bloodfest | Regel sperrt vorher | Solid Barrel |
 | Bow Shock | Regel sperrt vorher | Bloodfest |

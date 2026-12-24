@@ -377,7 +377,8 @@ public readonly partial struct ActionBasicInfo
 		}
 
 		var setting = _action.Setting;
-		var buff = AnyRaises(setting.StatusProvide, false) || AnyRaises(setting.TargetStatusProvide, true);
+		var buff = AnyRaises(setting.StatusProvide, false) || AnyRaises(setting.TargetStatusProvide, true)
+			|| ActionTooltip.RaisesDamage(AdjustedID);
 		_ownDamageBuff[AdjustedID] = buff;
 		return buff;
 
