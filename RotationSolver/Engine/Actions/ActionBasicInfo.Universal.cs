@@ -166,13 +166,28 @@ public readonly partial struct ActionBasicInfo
 	/// <summary>
 	/// Concept 03, "K1, erster Schritt – Grundlagen" (A914, A1466): an own damage buff waits while BossMod's timeline predicts
 	/// a downtime inside its window and knows its end, where that brings more of the buff onto the target until it falls
-	/// (<see cref="DowntimeHold"/>), and the attacks of its window wait with it.
+	/// (<see cref="DowntimeHold"/>), and the attacks of its window wait with it. Out of reach of every enemy (A1470) the buff
+	/// is weighed the same way: a downtime that runs and lasts at least one more GCD, the player's alone while the others
+	/// still have an enemy to hit.
 	/// </summary>
 	private bool HeldForDowntime()
 	{
+		if (!DataCenter.InCombat)
+		{
+			return false;
+		}
+
+		if (!DataCenter.HasHostilesInRange && !DataCenter.IsPvP && IsOwnDamageWindow(out var lasts, out var comesBack)
+			&& DowntimeHold.Waits(_action, lasts, comesBack, 0f, DataCenter.DefaultGCDTotal, DataCenter.HasHostilesInMaxRange, out var reason))
+		{
+			TraceHold($"reach hold: {Name} ({reason}) waits - no enemy within {DataCenter.JobRange:F0} y, "
+				+ $"{(GroupBurstWatch.AnySeen ? "in a group" : "alone")}", lasts);
+			return true;
+		}
+
 		var downtimeIn = DataCenter.BMRNextDowntimeIn;
 		var downtimeEndIn = DataCenter.BMRNextDowntimeEndIn;
-		if (downtimeIn == float.MaxValue || downtimeEndIn == float.MaxValue || downtimeEndIn <= downtimeIn || !DataCenter.InCombat)
+		if (downtimeIn == float.MaxValue || downtimeEndIn == float.MaxValue || downtimeEndIn <= downtimeIn)
 		{
 			return false;
 		}
@@ -180,7 +195,7 @@ public readonly partial struct ActionBasicInfo
 		string line;
 		if (IsOwnDamageWindow(out var window, out var recast))
 		{
-			if (downtimeIn >= window || !DowntimeHold.Waits(_action, window, recast, downtimeIn, downtimeEndIn, out var why))
+			if (downtimeIn >= window || !DowntimeHold.Waits(_action, window, recast, downtimeIn, downtimeEndIn, false, out var why))
 			{
 				return false;
 			}
@@ -197,14 +212,19 @@ public readonly partial struct ActionBasicInfo
 			return false;
 		}
 
+		TraceHold(line, downtimeEndIn);
+		return true;
+	}
+
+	// One line per hold: the next one for this action only after the time the hold lasts at most.
+	private void TraceHold(string line, float seconds)
+	{
 		var now = DateTime.Now;
 		if (!_downtimeHoldTracedUntil.TryGetValue(AdjustedID, out var until) || now > until)
 		{
-			_downtimeHoldTracedUntil[AdjustedID] = now.AddSeconds(downtimeEndIn);
+			_downtimeHoldTracedUntil[AdjustedID] = now.AddSeconds(seconds);
 			DefenseTrace.Line(line);
 		}
-
-		return true;
 	}
 
 	/// <summary>

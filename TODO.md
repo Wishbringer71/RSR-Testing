@@ -299,14 +299,6 @@ Preis ist der abgeschnittene Rest des alten DoT. Ob DoTs in der laufenden Spielv
 festhalten und ob der Gewinn den abgeschnittenen Rest übersteigt: unbelegt. Ebene: alle Jobs mit DoT (Konzept 03).
 Nächster Schritt: Mechanik an Spielquellen und The Balance belegen, Gewinn je Job rechnen, dann Konzept.
 
-### Eigene Verstärker ohne Gegner in Reichweite · N
-
-Ein Nahkämpfer, der wegen einer Mechanik vom Gegner wegläuft, zündet seinen Verstärker trotzdem; die ersten Sekunden
-treffen nichts. Allein kostet Warten nichts, in der Gruppe verschiebt es ihn gegen die Raidbuffs der anderen.
-Ort: `HeldForDowntime` in `BasicCheck`, `CanStrikeNow`.
-Nächster Schritt: im Modell zu den Pausen (`burst_downtime_model.py`) rechnen, ab welcher Wartezeit Halten verliert, dann
-die Regel für alle Jobs. Konzept 03, „Pause im Kampf“, *Zuschlagen können*.
-
 ## Technische Schuld
 
 Ohne Wirkung im Kampf oder bewusst eingegangen; je Kosten und Auflösungsbedingung.

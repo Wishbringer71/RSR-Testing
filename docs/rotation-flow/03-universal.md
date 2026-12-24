@@ -1066,9 +1066,9 @@ für Tanks und Nahkämpfer, sonst 25), BossMod bewegt dich nicht und verbietet d
 ausweichst, landet binnen eines GCD auf dir (dieselbe Gefahrfrage wie vor einem Zauber, `MovementLock.PreCastYields`). Ohne BossModReborn
 bleiben Reichweite und die Treffer, die RSR selbst sieht. Die Frage beantwortet nur den Augenblick; was in der Laufzeit
 eines Verstärkers noch kommt, sagt sie nicht. Leser: die Stärkungsmittel des Crucible (Konzept 21, K8, *Stärkung nur, wo
-sie wirkt*) und Biesthaut (Konzept 01, „Bestienkönnen nach Borgen“). Die eigenen Verstärker der übrigen Jobs lesen sie
-nicht: In der Gruppe verschiebt jedes Warten den Verstärker gegen die Raidbuffs der anderen, und ob ein GCD außer
-Reichweite mehr kostet als diese Verschiebung, ist nicht gerechnet (TODO, „Eigene Verstärker ohne Gegner in Reichweite“).
+sie wirkt*) und Biesthaut (Konzept 01, „Bestienkönnen nach Borgen“). Die eigenen Verstärker der übrigen Jobs lesen nur
+ihren ersten Teil, die Reichweite, und wägen das Warten gegen die Raidbuffs der anderen („K1, erster Schritt –
+Grundlagen“, *Außer Reichweite*).
 
 **Pause im Kampf** (`CustomRotation.InCombatPause`, A162): im Kampf, kein Gegner in 25 Yalm; nichts zu schlagen. Ohne
 BossModReborn lesbar. Die vorhergesagte Pause liest `BMRDowntimeWithin`, nur mit Modul. Die Pause selbst ist eine Regel
@@ -7289,7 +7289,7 @@ Phantom Aim“).
 
 ### K1, erster Schritt – Grundlagen
 
-*Stand:* gebaut (A914, A1466, A1468); verworfen: Halten nach der Uhr der Gruppe ohne Pause (K3, „Gemessen: Warten auf die Uhr verworfen“).
+*Stand:* gebaut (A914, A1466, A1468, A1470); verworfen: Halten nach der Uhr der Gruppe ohne Pause (K3, „Gemessen: Warten auf die Uhr verworfen“).
 
 - *Der Burst-Schalter ist kein Hebel.* `IsBurst` (`AutoStatus.Burst`, in `StateUpdater` gesetzt, solange
   „Burst automatically" an ist) gibt in vielen Rotationen den Burstbeginn frei (Technical Step, Devilment, Embolden,
@@ -7359,7 +7359,7 @@ Phantom Aim“).
   - ein Finale: Der Tanz läuft schon und verfällt nach 15 s; seine Aktion hat keine eigene lange Abklingzeit;
   - die drei Lieder des Barden: Ihr Wert ist das Repertoire, das im Kampf alle 3 s kommen kann, und sie lösen einander
     ab; zurückgehalten liefe bis zu 45 s keines.
-- *Was mitwartet:* der ganze Burst. Ginge er, während der Verstärker wartet, kostete das im Mittel 1,43 s eigenen Schaden
+- *Was mitwartet:* der ganze Burst. Ginge er, während der Verstärker wartet, kostete das im Mittel 1,42 s eigenen Schaden
   je Pause, im schlimmsten Fall 5,98 s (Modell). Drei Wege decken ihn:
   - was die Rotation an den Status des Verstärkers bindet, wartet von selbst;
   - was sie an seine nahe Abklingzeit bindet, wartet, weil `WillHaveOneCharge` für einen wartenden Verstärker das Ende
@@ -7374,6 +7374,26 @@ Phantom Aim“).
   Pause.
 - *Zwei eigene Verstärker:* Liegt schon einer dieses Bursts (seine Abklingzeit läuft kürzer, als er wirkt), wartet keiner
   mehr. Sonst blieben beide für den Rest des Kampfes getrennt.
+- *Außer Reichweite (A1470):* Steht im Kampf kein Gegner in der Reichweite des Jobs (3 Yalm für Tanks und Nahkämpfer, sonst
+  25), ist das für den Verstärker eine Pause, die jetzt läuft und deren Ende unbekannt ist. Dieselbe Rechnung entscheidet,
+  jeden Augenblick neu, mit einer Pause von einem GCD: Ob Warten gewinnt, hängt nicht an seiner Länge – Gewinn und Preis
+  wachsen beide mit ihr –, sondern an der Zahl der späteren Fenster und den Raidbuffs; kostet der nächste GCD einen
+  Einsatz, kippt sie. Steht noch ein Gegner in 25 Yalm, ist die Pause nur die eigene: Die anderen treffen weiter, ihre
+  Raidbuffs kommen in ihrem Takt, und das Ziel fällt ohne Aufschub. Ein Verstärker für die ganze Gruppe wartet deshalb seltener
+  als einer nur für den Spieler.
+  - *Im Kampf:* Ein Nahkämpfer, der vor einer Mechanik wegläuft, zündet allein und vor dem letzten Fenster erst, wenn er
+    wieder am Gegner steht; neben starken Raidbuffs mit langem Restkampf sofort.
+  - *Modell* (`burst_downtime_model.py`, Weg 1 bis 15 s, sonst das Raster oben): je Fall verliert sofort Drücken 0,620 s eigenen Schaden
+    gegen die bessere Wahl, Warten bis zur Reichweite 2,371 s, die Rechnung 0,004 s.
+  - *Wie oft* (30 Mitschnitte, Einsätze im Kampf, erster eigener Treffer später als 3 s nach dem Druck, 24.12.2026): Nahkämpfer und
+    Tanks 2 bis 4 %, Beschwörer, Rotmagier und Barde 4 bis 5 %, Tänzer 9 %, Piktomant 12 %, Astrologe 21 % (diese drei
+    wirken danach oft etwas anderes); seine Figur 0 von 29 als Schnitter, 1 von 56 als Beschwörer. Der Nutzen ist also klein.
+  - *Ist der Fall des Ziels unbekannt,* wartet nur, wer in diesem Kampf keinen fremden Raidbuff gesehen hat.
+  - *Falsifikation:* (1) *Kein Defekt* – selten, aber je Fall ein verlorener Teil des Fensters. (2) *Option falsch* – ein
+    Sprung schließt den Weg in unter 1 s; dann kostet das Warten ebenso wenig. (3) *Nichts ändert sich* – wo die Rotation
+    ihren Verstärker schon an Gegner in Reichweite bindet, stimmt das. *Nicht gelesen* wird, ob BossMod dich gleich wegführt:
+    Solange ein Gegner in Reichweite steht, geht der Verstärker. In PvP gilt die Regel nicht: Die Verstärker dort wirken
+    rund 6 s und tragen oft Schutz oder Bewegung; geprüft ist das nicht.
 - *Ohne Messung:* Ist der Fall des Ziels noch nicht messbar, hält allein jede Pause im Fenster, in der Gruppe nur eine,
   die vor dem nächsten GCD beginnt: Dann trifft das Fenster höchstens einen GCD. Ohne BossMod-Modul und ohne bekanntes
   Ende der Pause wartet nichts. Die Option „Use BossModReborn's timeline for proactive mitigation“ gilt nach ihrem Text

@@ -6,7 +6,8 @@ namespace RotationSolver.Engine.Helpers;
 /// Concept 03, "K1, erster Schritt – Grundlagen" (A914, A1466, A1468): whether an own damage buff waits for the end of a downtime
 /// BossModReborn announces inside its window. Both choices are played to the fall of the target, in real time: the
 /// downtime takes no HP, the recasts run on. What counts is the damage the windows meet the target with - the burst goes with
-/// the buff - and how long the raid buffs of the others lie over them. Game thread.
+/// the buff - and how long the raid buffs of the others lie over them. The same forecast answers for a player out of reach
+/// (A1470): a downtime of the player alone. Game thread.
 /// </summary>
 internal static class DowntimeHold
 {
@@ -27,8 +28,9 @@ internal static class DowntimeHold
 	private const float LongestFight = 1200f;
 
 	/// <summary>Whether <paramref name="action"/>, a buff of <paramref name="lasts"/> seconds, waits for the end of the
-	/// downtime from <paramref name="start"/> to <paramref name="end"/>; <paramref name="why"/> names both sums.</summary>
-	internal static bool Waits(IBaseAction action, float lasts, float recast, float start, float end, out string why)
+	/// downtime from <paramref name="start"/> to <paramref name="end"/>; <paramref name="why"/> names both sums. With
+	/// <paramref name="onlyPlayer"/> the others go on hitting the target meanwhile.</summary>
+	internal static bool Waits(IBaseAction action, float lasts, float recast, float start, float end, bool onlyPlayer, out string why)
 	{
 		why = string.Empty;
 		// Two buffs of one burst belong together: once one runs, the other follows.
@@ -41,7 +43,7 @@ internal static class DowntimeHold
 		var left = DataCenter.HostileTarget is { } target ? target.GetCorrectedTTK() : float.NaN;
 		if (float.IsNaN(left))
 		{
-			if (_buffs.Count > 0 && start >= DataCenter.DefaultGCDTotal)
+			if (_buffs.Count > 0 && (onlyPlayer || start >= DataCenter.DefaultGCDTotal))
 			{
 				return false;
 			}
@@ -50,11 +52,11 @@ internal static class DowntimeHold
 		}
 		else
 		{
-			var fall = Fall(left, start, end);
+			var fall = onlyPlayer ? Math.Min(left, LongestFight) : Fall(left, start, end);
 			var own = ActionTooltip.RaidBuffShare(action.Info.AdjustedID);
 			var others = ActionTooltip.ReachesParty(action.Info.AdjustedID) ? OtherLivingMembers() : 0;
-			var now = Worth(0f, start, end, fall, lasts, recast, own, others);
-			var held = Worth(end, start, end, fall, lasts, recast, own, others);
+			var now = Worth(0f, start, end, fall, lasts, recast, own, others, onlyPlayer);
+			var held = Worth(end, start, end, fall, lasts, recast, own, others, onlyPlayer);
 			if (held <= now)
 			{
 				return false;
@@ -167,32 +169,43 @@ internal static class DowntimeHold
 	/// <summary>
 	/// What the windows from the first <paramref name="use"/> on bring until the target falls, in seconds of the own damage
 	/// outside them: the buff over the burst bound to it, the same for the <paramref name="others"/> it reaches, the burst
-	/// itself once per use, and the raid buffs of the others over all of it (burst_downtime_model.py, forecast).
+	/// itself once per use, and the raid buffs of the others over all of it (burst_downtime_model.py, forecast). With
+	/// <paramref name="onlyPlayer"/> neither the hits nor the raid buffs of the others stop from start to end.
 	/// </summary>
-	private static float Worth(float use, float start, float end, float fall, float lasts, float recast, float own, int others)
+	private static float Worth(float use, float start, float end, float fall, float lasts, float recast, float own, int others,
+		bool onlyPlayer)
 	{
 		var sum = 0f;
 		for (; use < fall; use = After(use + recast, start, end))
 		{
 			var onTarget = OnTarget(use, use + lasts, start, end, fall);
+			var othersOnTarget = onlyPlayer ? OnTarget(use, use + lasts, 0f, 0f, fall) : onTarget;
 			var underBuffs = 0f;
+			var othersUnderBuffs = 0f;
 			var longest = 0f;
 			foreach (var buff in _buffs)
 			{
 				var over = 0f;
+				var othersOver = 0f;
 				var until = Math.Min(use + lasts, fall);
-				for (var at = buff.First; at < until; at = After(at + buff.Recast, start, end))
+				for (var at = buff.First; at < until; at = onlyPlayer ? at + buff.Recast : After(at + buff.Recast, start, end))
 				{
-					over += OnTarget(Math.Max(at, use), Math.Min(at + buff.Lasts, use + lasts), start, end, fall);
+					var from = Math.Max(at, use);
+					var to = Math.Min(at + buff.Lasts, use + lasts);
+					var met = OnTarget(from, to, start, end, fall);
+					over += met;
+					othersOver += onlyPlayer ? OnTarget(from, to, 0f, 0f, fall) : met;
 				}
 
 				underBuffs += buff.Share * over;
-				longest = Math.Max(longest, over);
+				othersUnderBuffs += buff.Share * othersOver;
+				longest = Math.Max(longest, othersOver);
 			}
 
-			sum += own * (((1f + BurstSurplus) * onTarget) + (others * (onTarget + (BurstSurplus * longest))));
+			sum += own * (((1f + BurstSurplus) * onTarget) + (others * (othersOnTarget + (BurstSurplus * longest))));
 			sum += BurstSurplus * Math.Min(lasts, OnTarget(use, use + recast, start, end, fall));
-			sum += underBuffs * ((own * (1 + others) * (1f + BurstSurplus)) + BurstSurplus);
+			sum += (underBuffs * ((own * (1f + BurstSurplus)) + BurstSurplus))
+				+ (othersUnderBuffs * own * others * (1f + BurstSurplus));
 		}
 
 		return sum;

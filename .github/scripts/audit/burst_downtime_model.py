@@ -47,14 +47,18 @@ def better(fight, downtime, party_share, party):
     return "hold" if held > used + 1e-6 else "recast" if used > held + 1e-6 else "equal"
 
 
-def forecast(hold, start, end, fall, duration, recast, buffs, own=1.0, surplus=0.0, members=1, bound=None):
+def forecast(hold, start, end, fall, duration, recast, buffs, own=1.0, surplus=0.0, members=1, bound=None,
+             only_player=False):
     """What the windows of a buff bring until the target falls, in seconds of the own damage outside them; now is 0.
     own: the buff's share; surplus: how much more the own attacks deal in a window than outside it (the burst bound to
     it), the same for the others under their raid buffs; members: who the buff reaches; buffs: (share, seconds until the next
     use or minus the seconds since the last one, duration, recast). bound: whether the burst waits with the buff - if not,
-    it goes now and only its later uses follow the buff (the questions of one frame answered one by one)."""
-    def met(a, b):
+    it goes now and only its later uses follow the buff (the questions of one frame answered one by one). only_player: the
+    pause is the player's own - out of reach while the others go on hitting, their raid buffs on their recast."""
+    def met(a, b, others=False):
         a, b = max(a, 0.0), min(b, fall)
+        if others and only_player:
+            return max(0.0, b - a)
         return 0.0 if b <= a else (b - a) - max(0.0, min(b, end) - max(a, start))
 
     total, use, first_use = 0.0, end if hold else 0.0, True
@@ -65,19 +69,21 @@ def forecast(hold, start, end, fall, duration, recast, buffs, own=1.0, surplus=0
             total += surplus * min(duration, met(0.0, fall))
             for share, first, lasts, _ in buffs:
                 total += share * surplus * met(max(first, 0.0), min(first + lasts, duration))
-        under, longest = 0.0, 0.0
+        under, longest, shares = 0.0, 0.0, 0.0
         for share, first, lasts, again in buffs:
-            at, over = first, 0.0
+            at, over, theirs = first, 0.0, 0.0
             while at < min(use + duration, fall):
                 over += met(max(at, use), min(at + lasts, use + duration))
+                theirs += met(max(at, use), min(at + lasts, use + duration), True)
                 at += again
-                at = end if start <= at < end else at
+                at = end if start <= at < end and not only_player else at
             under += share * over
-            longest = max(longest, over)
+            shares += share * theirs
+            longest = max(longest, theirs)
         on_target = met(use, use + duration)
-        total += own * (1 + burst) * on_target + own * (members - 1) * (on_target + surplus * longest)
+        total += own * (1 + burst) * on_target + own * (members - 1) * (met(use, use + duration, True) + surplus * longest)
         total += burst * min(duration, met(use, use + recast))
-        total += under * (own * members * (1 + burst) + burst)
+        total += under * (own * (1 + burst) + burst) + shares * own * (members - 1) * (1 + surplus)
         use += recast
         use = end if start <= use < end else use
     return total
@@ -135,6 +141,33 @@ def one_by_one():
     return worst, mean / cases
 
 
+def out_of_reach():
+    """Mean loss per use of a buff that is back while the player is out of reach for a while nobody knows, against the better
+    choice, in seconds of own damage: press at once, wait until in reach, and the forecast for one GCD, asked again each GCD."""
+    lost, cases = dict.fromkeys(("press", "wait", "forecast"), 0.0), 0
+    for own, members in ((0.05, 6), (0.03, 6), (0.10, 1), (0.15, 1), (0.25, 1)):
+        for surplus in (0.3, 0.65, 1.1):
+            for share in (0.0, 0.05, 0.11, 0.17, 0.25):
+                for recast in (60.0, 120.0):
+                    for away in (1.0, 2.5, 5.0, 7.5, 10.0, 15.0):
+                        for fall in range(30, 420, 15):
+                            def played(wait, gone, back, assumed):
+                                # From the moment the player has been out of reach for `gone` seconds; back in `back` more.
+                                buffs = [(share, -gone, 20.0, 120.0)] if share else []
+                                return forecast(wait, 0.0, back, fall - gone, 20.0, recast, buffs, own, assumed, members,
+                                                only_player=True)
+
+                            gone = 0.0
+                            while gone < away and played(True, gone, 2.5, 0.65) > played(False, gone, 2.5, 0.65):
+                                gone += 2.5
+                            sums = {rule: played(False, after, away - after, surplus)
+                                    for rule, after in (("press", 0.0), ("wait", away), ("forecast", min(gone, away)))}
+                            for rule, value in sums.items():
+                                lost[rule] += max(sums.values()) - value
+                            cases += 1
+    return {rule: total / cases for rule, total in lost.items()}
+
+
 def report():
     print("downtime 30 s starting s seconds into the window at 120 s, fight 600 s, buff 20 s / 120 s")
     print(" s   alone   party on recast (P 0.25)   party holds (P 0.25)   local rule f(1+P)<1")
@@ -148,6 +181,7 @@ def report():
         print(f"{offset:2d}   {alone:6s}  {on_recast:25s}  {holds:21s}  {local}")
     print("lost per downtime against the better choice, in seconds of own damage: "
           + ", ".join(f"{rule} {lost:.3f}" for rule, lost in regret().items()))
+    print("out of reach when the buff is back, lost per use: " + ", ".join(f"{rule} {lost:.3f}" for rule, lost in out_of_reach().items()))
     print("the bound burst goes while the buff waits, against both waiting: worst %.2f s, mean %.2f s" % one_by_one())
     return failures
 
@@ -173,6 +207,12 @@ def self_test():
     # The burst bound to the buff moves with it: beside a raid buff it weighs more than the buff, so the hold loses earlier.
     held, now = (forecast(hold, 8, 38, 128, 20, 120, [(0.15, 0.0, 20.0, 120.0)], 0.15, 0.65) for hold in (True, False))
     assert held < now, (held, now)
+    # Out of reach the others go on hitting: a party buff loses less to a press now than in a downtime for all.
+    press, wait = (forecast(hold, 0, 5, 128, 20, 120, [], 0.05, 0.65, 6, only_player=True) for hold in (False, True))
+    all_out = [forecast(hold, 0, 5, 128, 20, 120, [], 0.05, 0.65, 6) for hold in (False, True)]
+    assert wait - press < all_out[1] - all_out[0], (press, wait, all_out)
+    lost = out_of_reach()
+    assert lost["forecast"] < min(lost["press"], lost["wait"]), lost
     lost = regret()
     assert lost["own surplus"] <= lost["median surplus"] < lost["buff seconds"] and lost["median surplus"] < lost["one GCD"], lost
     # A party that holds as well: hold.
