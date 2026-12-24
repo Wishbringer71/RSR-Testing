@@ -30,6 +30,14 @@ method document numbered like a concept is not mistaken for it. CLAUDE.md and th
 too, because they point the work at concept sections (A1169: two references in concept 03 named a section of concept 25
 that never existed, in the file-name form nothing checked).
 
+A reference to an entry of TODO.md is held the same way (concept 20, "Wie die Ordnung gehalten wird", A1532): in a
+document TODO, TODO-Punkt or `TODO.md`, then the title in German quotation marks, and every further title a semicolon
+joins to it; in code the word TODO or TODO.md, then the title in straight quotation marks. The title has to be the
+start of an entry of TODO.md - a heading (`### Title · N`) or a bold list-item title. An entry that a loop closed leaves
+the file, and a document that still names it calls open what is built. A C# comment that names TODO.md without a title
+is reported as well: nobody finds it again when the entry closes. The archive is not read, it names closed entries
+rightly.
+
 Usage:
   check_concept_refs.py              report every reference whose section is not in its file; exit 1 if any
   check_concept_refs.py --self-test  constructed files and comments, right and wrong ones
@@ -54,6 +62,12 @@ NAMED_DIR = Path('docs')
 ID_REF = re.compile(r'(?i:concept|Konzept)\s+(\d{2}),\s+(?!A\d)([A-Z][A-Za-z]?\d+[a-z]?)(?![\w\-–]|\.\d)')
 DOC_REF = re.compile(r'Konzept\s+(\d{2}),\s+(?:[A-Z]{3},\s+)?„([^“"]+)[“"]')
 DOC_FILE_REF = re.compile(r'`?(\d{2}-[a-z0-9-]+\.md)`?(?:,\s+|\s*\(\s*)„([^“"]+)[“"]')
+TODO_FILE = Path('TODO.md')
+TODO_DOC_REF = re.compile(r'`?TODO(?:\.md|-Punkte?)?`?[,:]?\s+(?=„)((?:„[^“"]+[“"](?:\s*\([^()]*\))?(?:;\s*(?:und\s+)?(?=„))?)+)')
+TODO_TITLE = re.compile(r'„([^“"]+)[“"]')
+TODO_CODE_REF = re.compile(r'\bTODO(?:\.md)?,?\s+"([^"]+)"')
+TODO_BARE = re.compile(r'\bTODO\.md\b(?!,?\s+")')
+TODO_ENTRY = re.compile(r'^(?:### +(?P<h>.+?)(?: · [A-Z, ]+)?\s*$|- \*\*(?P<b>[^*]+)\*\*)', re.M)
 TITLE = re.compile(r'^(?:#{1,6} +(?P<h>.+?)\s*$|\s*(?:> )?(?:- )?\*\*(?P<b>[^*]+)\*\*|\s*(?:- )?\*(?P<i>[^*]+)\*)')
 BOLD_OPEN = re.compile(r'^\s*(?:> )?(?:- )?\*\*[^*]+$')
 QUOTES = str.maketrans('', '', '„“”"‚‘’`')
@@ -208,6 +222,86 @@ def findings(code_dirs, files, doc_dirs=(), doc_files_=(), names=None, texts=Non
     return out
 
 
+def todo_titles(path):
+    """The titles of the entries of TODO.md, in both forms it uses."""
+    if not path.is_file():
+        return []
+    return [norm(m.group('h') or m.group('b')) for m in TODO_ENTRY.finditer(path.read_text(encoding='utf-8'))]
+
+
+def comment_text(path):
+    """A code file with its comments run together over line breaks, and the offset of every line in it: a title a
+    comment wraps onto its next line reads as one."""
+    starts, parts, length = [], [], 0
+    for line in path.read_text(encoding='utf-8', errors='replace').splitlines():
+        text = COMMENT_LEAD.sub('', line).rstrip() + ' '
+        starts.append(length)
+        parts.append(text)
+        length += len(text)
+    return ''.join(parts), starts
+
+
+def todo_findings(code_dirs, entries, doc_dirs=(), doc_files_=()):
+    """[(file, line number, title or '', reason)] for every reference to a TODO entry that is not in TODO.md."""
+    out = []
+    gone = 'no entry of TODO.md starts with it - closed? then say what holds now'
+    for path in doc_files(doc_dirs, doc_files_):
+        text = path.read_text(encoding='utf-8')
+        for m in TODO_DOC_REF.finditer(text):
+            for t in TODO_TITLE.finditer(text, m.start(1), m.end(1)):
+                if not t.group(1).startswith('<') and not any(e.startswith(norm(t.group(1))) for e in entries):
+                    out.append((path, text.count('\n', 0, t.start()) + 1, norm(t.group(1)), gone))
+    for path in code_files(code_dirs):
+        if path.suffix == '.json':
+            continue
+        text, starts = comment_text(path)
+        hits = [(m.start(), norm(m.group(1)), gone) for m in TODO_CODE_REF.finditer(text)
+                if not any(e.startswith(norm(m.group(1))) for e in entries)]
+        if path.suffix == '.cs':
+            hits += [(m.start(), '', 'names TODO.md without the title of an entry') for m in TODO_BARE.finditer(text)]
+        out.extend((path, sum(1 for s in starts if s <= at), title, reason) for at, title, reason in sorted(hits))
+    return out
+
+
+def self_test_todo():
+    """Constructed documents and comments that name entries of a constructed TODO.md, open and closed ones."""
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        todo = root / 'TODO.md'
+        todo.write_text('# TODO\n\n## Defekte\n\n### Status mit `LockActions`: gesperrt · N\n\nText\n\n'
+                        '### Ein Titel ohne Betroffene\n\n- **Blaumagier: Apokalypsis** (A944). Text\n', encoding='utf-8')
+        docs = root / 'docs'
+        docs.mkdir()
+        (docs / 'a.md').write_text('Offen (TODO, „Status mit `LockActions`:\ngesperrt“).\n'
+                                   'Zu (TODO, „Pausen: Abgrenzung“).\n'
+                                   'In `TODO.md`: „Blaumagier: Apokalypsis“;\n„Längst gebaut“ (A1); „Ein Titel“.\n'
+                                   'Im TODO-Punkt „Auch zu“ und TODO „Blaumagier“.\n'
+                                   'Die TODO-Arbeit unter „Defekte“ und das TODO (REGEL „Input“) sind keine Verweise,\n'
+                                   'die Vorlage TODO, „<Titel>“ auch nicht.\n',
+                                   encoding='utf-8')
+        code = root / 'code'
+        code.mkdir()
+        (code / 'A.cs').write_text('// right (TODO, "Blaumagier: Apokalypsis")\n'
+                                   '// closed (TODO, "Zustandsabfragen, die\n'
+                                   '// neu laufen")\n'
+                                   '/// right, wrapped (TODO.md, "Ein Titel\n'
+                                   '/// ohne Betroffene")\n'
+                                   '// recorded in TODO.md.\n'
+                                   '// TODO: a note of its own, no reference\n', encoding='utf-8')
+        (code / 'b.py').write_text("DOC_FILES = ('TODO.md',)  # a script may read the file\n"
+                                   '# closed (TODO "Tempo")\n', encoding='utf-8')
+        got = [(f[0].name, f[1], f[2]) for f in todo_findings((code,), todo_titles(todo), (docs,))]
+        expected = [('a.md', 3, 'Pausen: Abgrenzung'), ('a.md', 5, 'Längst gebaut'), ('a.md', 6, 'Auch zu'),
+                    ('A.cs', 2, 'Zustandsabfragen, die neu laufen'), ('A.cs', 6, ''), ('b.py', 2, 'Tempo')]
+        if got != expected:
+            print(f'self-test FAILED (TODO entries): {got}')
+            return False
+    print('self-test ok: a document or comment that names a closed TODO entry is reported - in a list of titles, over a'
+          ' line break, as TODO-Punkt - and so is a C# comment naming TODO.md without a title; open entries in both'
+          ' forms, a shortened title, a plain "TODO:" note and a script that reads the file pass')
+    return True
+
+
 def self_test():
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
@@ -316,7 +410,7 @@ def self_test():
 
 
 def main():
-    if not self_test():
+    if not self_test() or not self_test_todo():
         return 1
     if '--self-test' in sys.argv:
         return 0
@@ -328,9 +422,17 @@ def main():
     for path, number, concept, title, reason in found:
         what = concept if concept.endswith('.md') else f'concept {concept}'
         print(f'{path}:{number}: {what}, "{title}" - {reason}')
+    entries = todo_titles(TODO_FILE)
+    if not entries:
+        print('no entries found in TODO.md - run from the repository root')
+        return 1
+    stale = todo_findings(CODE_DIRS, entries, DOC_DIRS, DOC_FILES)
+    for path, number, title, reason in stale:
+        print(f'{path}:{number}: TODO.md{f', "{title}"' if title else ''} - {reason}')
     total = sum(1 for _ in all_references(CODE_DIRS, DOC_DIRS, DOC_FILES))
     print(f'{total} reference(s) to a concept section in code and documents, {len(found)} not where they say.')
-    return 1 if found else 0
+    print(f'{len(stale)} reference(s) to a TODO entry that is not there.')
+    return 1 if found or stale else 0
 
 
 if __name__ == '__main__':

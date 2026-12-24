@@ -221,6 +221,8 @@ auswerten: Fall A855, A856 (die Messzeile wurde umgebaut, statt die vorliegende 
 - TODO nur RSR: seine Präzisierung vom 29.10.2026. Nur offene Arbeit: seine Rüge vom 18.10.2026. Abarbeiten nach
   Wichtigkeit: seine Vorgabe vom 17.10.2026; „einfach umsetzbar“ sortiert nur: seine Präzisierung vom 24.10.2026; neu
   Erkanntes im selben Schema: seine Vorgabe vom 05.11.2026. „Zur Entscheidung“ ohne Vorlage: seine Rüge vom 14.10.2026.
+- Konzeptstellen eines geschlossenen Punkts nachziehen: durchgesetzt seit dem 24.12.2026, nachdem acht Verweise in fünf
+  Konzepten und drei Code-Kommentare geschlossene Einträge noch offen nannten (A1532).
 - Vorhersagen: A792 (Verfahren aus seinen anderen Repositories), Ergebnis im Eintrag nach KSP-MyContracts, Konzept 07
   (A782). Erster Kontakt zur Laufzeit: Fall A855, A856.
 

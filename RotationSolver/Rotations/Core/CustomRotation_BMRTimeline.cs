@@ -144,7 +144,7 @@ public partial class CustomRotation
 	/// single-weave case - late window, nothing weaved - Riddle of Fire would then be skipped
 	/// entirely. Whether the disjunction or a conjunction was meant is not decidable from this tree,
 	/// and neither reading is verifiable without playing the two affected rotations, so the
-	/// established behaviour stands and the question is recorded in TODO.md.
+	/// established behaviour stands.
 	/// </remarks>
 	public static bool CanEarlyWeave => WeaponRemain > LateWeaveWindow && CanWeave;
 

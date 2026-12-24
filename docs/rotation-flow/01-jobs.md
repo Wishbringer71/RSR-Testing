@@ -86,7 +86,7 @@ nicht, und RSR schreibt keine Zeile dazu.
 | Text der Einstellung „Only use damaging gap closers within this distance" bindet | Kein Ansturm über die Einstellung hinaus, außer von Hand, Vorwärts-Befehl, Countdown | W2 | A486; Konzept 03, „Abstand für Sprungangriffe“ | Abstand zwischen Spieler und Ziel aus den Positionsfeldern jeder Zeile 21 eines Ansturms gegen die Einstellung; von Hand gedrückt trennt der Mitschnitt nicht |
 | „ansturm unter 3y nutzen, auf den gegner in der mitte der gruppe“ (04.11.2026, Entscheidung B) | Schildansturm bis 3 y auf das Ziel, dessen 6 y die meisten Gegner erreichen; eine Ladung bleibt für den Weg zum nächsten Rudel | W5 | A524, A529, A1529 | Haltezeile |
 | keine eigene; sein Auftrag vom 02.11.2026 | Zweig 2 schließt nie weniger absichtliche Glieder als die feste Reihenfolge | „Kompass: Dressur und Axt im Uhrzeigersinn“ | A487; `bst_compass_model.py` | Mitschnitt mit Beastmaster: die Folge der Zeilen 21 von Dressur und Axt mit den Herzen (Zeilen 26 und 30) je Kompass; Zahl der absichtlichen Glieder gegen die feste Reihenfolge in `bst_compass_model.py` |
-| keine eigene; TODO-Punkt „Beastmaster: Ketten aus mehr als einer Kombo“ (A885) | Rally und Rallying Cheer tragen eine Kette über mehr als eine Kombo | „Ketten: Rally und Rallying Cheer tragen die Kette weiter“ | A886 | Spurzeile „bst chain: …“, Vorhersage `bst-chain-carried` (`predictions/2026-11-18.json`) |
+| keine eigene (A885) | Rally und Rallying Cheer tragen eine Kette über mehr als eine Kombo | „Ketten: Rally und Rallying Cheer tragen die Kette weiter“ | A886 | Spurzeile „bst chain: …“, Vorhersage `bst-chain-carried` (`predictions/2026-11-18.json`) |
 | „aufbau einer richtigen umfassenden schadensrotation so wie bei anderen jobs“ (18.11.2026) | Die Äxte warten auf einen Abschluss, wenn 1.200 · n + K > 1.000 + 2,5 · K und das Rudel lange genug lebt | „Die Rotation als Ganzes: Wann die TP in Äxte gehen und wann in den Abschluss“ | A889 | Spurzeile „bst finisher: axes held …“, Vorhersage `bst-finisher-hold-line-form` (ebenda) |
 | keine eigene | Eine bereite Aktion wartet nur aus den zugeordneten Teilgründen | „Bereit, aber nicht genutzt im Crucible“ | A869, A1024 | Vorhersagen `bst-horn-refused-by-condition`, `bst-axe-refused-by-condition` (`predictions/2026-12-06.json`) |
 
@@ -124,17 +124,20 @@ nicht, und RSR schreibt keine Zeile dazu.
   derselben Art.
 - Der Begleiterbefehl „Lauf" schickt den Begleiter fort (Werkzeugquellen). Prüft: die Selbstmessung
   „Away did not retreat“.
-- Die Kombofaktoren 1,2, 1,5 und 2,0 und die Kettenfaktoren bis 3,0 (Community-Wiki). Prüft: Schaden der Kombos je
-  Kettenplatz aus seinen ACT-Mitschnitten; nicht ausgewertet.
+- Die Kettenfaktoren ab der dritten Kombo, 2,0 bis 3,0 (Community-Wiki). Gemessen sind die Kombofaktoren 1,2, 1,5 und
+  2,0 und die Kettenfaktoren 1,0 und 1,5, jeder auf drei Stellen („Ketten: Rally und Rallying Cheer tragen die Kette
+  weiter“, *Gemessen*). Prüft: dieselbe Auswertung an einer Kette mit drei Kombos; bis zum 22.12.2026 gab es keine.
 - Die Potenz der Äxte und Dressuren steigt zwischen 100 und 250 TP linear *[Annahme]*. Prüft: Schaden bei anderen TP aus
   seinen ACT-Mitschnitten; gemessen ist nur der Wert bei rund 100 TP.
-- Die Kombo eines Abschlusses trifft nur das Ziel (unbelegt). Prüft: die ACT-Zeile des ersten Abschlusses; in seinen
-  Läufen gab es keinen.
-- C1: Ein Treffer beendet Betäubung, Versteinerung und Tiefkühlung nicht (unbelegt). Prüft: nach Zeile 26 eines dieser
-  Status keine Zeile 30 vor ihrer Dauer, obwohl Zeilen 21 auf den Gegner fallen.
+- Die Kombo eines Abschlusses trifft nur das Ziel. Gemessen an einem Abschluss, der drei Gegner traf (Mitschnitte bis
+  22.12.2026): Die Kombo traf einen. An einem Fall belegt, an den übrigen 14 stand nur ein Gegner im Kreis.
+- C1: Ein Treffer beendet Versteinerung nicht (unbelegt). Prüft: nach Zeile 26 des Status keine Zeile 30 vor seiner
+  Dauer, obwohl Zeilen 21 auf den Gegner fallen; in 27 Mitschnitten lag keine auf einem Gegner. Für Betäubung und
+  Tiefkühlung ist es gemessen (BST, *C1 – Aufhalten zählt als
+  Schutz gegen ein Rudel*).
 - Kardia: Die gemessene Gefahr je Sekunde (`EnemyDanger.Rate`) trennt die Gegner, vor dem ersten Treffer ihre maximalen
-  LP. Prüft: Mitschnitt mit Weisem und zwei Tanks, Kardion auf dem Tank, dessen Angreifer in den Zeilen 21 und 22
-  mehr Schaden je Sekunde machen.
+  LP. Gemessen an 1.268 Zeitpunkten mit Gegnern auf mehreren Mitgliedern (18 Mitschnitte bis 22.12.2026): Auf das
+  gewählte Mitglied fielen in den nächsten 10 s 80 % des Schadens, den das meistgetroffene bekam.
 
 ## Heiler
 
@@ -330,8 +333,11 @@ Schadensrate.
   die Liste. Allein bleibt Kardion beim Spieler, ohne Tank bei Nahkämpfern und anderen (Upstream).
 - *Nicht-Tanks mit Aggro (A1362):* Ein Heiler oder Schadensausteiler, auf den mehr Gefahr zielt als auf jeden Tank, bekommt Kardion ebenso: Der Tank
   ist gerade wiederbelebt oder ohne Haltung, oder ein Mitglied ist im Wall-to-Wall vorausgelaufen. Für ihn zählt ein Gegner nicht, der gerade
-  wirkt: Für einen gezielten Zauber wendet sich ein Boss einem beliebigen Mitglied zu und danach wieder dem Tank [Schätzung: übliches
-  Verhalten, nicht ausgezählt]; Kardion liefe sonst jedem solchen Zauber nach. Zählt niemand, bleibt es liegen.
+  wirkt: Für einen gezielten Zauber wendet sich ein Boss einem beliebigen Mitglied zu und danach wieder dem Tank; Kardion
+  liefe sonst jedem solchen Zauber nach. Zählt niemand, bleibt es liegen. Gemessen (27 Mitschnitte bis 22.12.2026): 24-mal
+  kehrte ein Gegner nach dem Zauber zum vorigen Ziel zurück, fast nur Bosse; kleine Gegner blieben 79-mal beim neuen Ziel –
+  dort ist die Zuwendung ein echter Wechsel der Aggro. *Preis:* Ein kleiner Gegner, der wirkend zu einem Nicht-Tank
+  wechselt, zählt für ihn erst nach dem Ende des Wirkens.
 - *Nur ein erreichbares Mitglied:* Steht das Mitglied mit der Aggro außer Reichweite (30 Yalm) oder Sicht, bleibt ein liegendes
   Kardion, wo es ist, und RSR setzt um, sobald er erreichbar wird. Liegt noch keines, geht es nach der Liste an einen
   erreichbaren. Ohne diese Prüfung wählte RSR Kardia auf den Unerreichbaren, das Spiel lehnte ab, und das Webfenster
@@ -2732,8 +2738,8 @@ the Unbroken"); er hat ihn am 31.10.2026 genannt („z.B. Optimierung beastmaste
 - Eine Referenz für die Rotation gibt es nicht: Der offizielle Job-Guide beschreibt nur Mechanik (Stand „Last Update: -"),
   The Balance führt keinen Beastmaster, icy-veins nur das Leveln. Die Reihenfolge von Äxten, Dressur und Abschlüssen
   folgt deshalb der Rechnung aus den Wirktexten und seinen Läufen seit dem 05.11.2026 (unter „Kompass: Dressur und Axt
-  im Uhrzeigersinn“, „Ketten“ und „Die Rotation als Ganzes“). Der Multiplikator bis 3,0 ab der fünften Kombo stammt aus
-  consolegameswiki (Gemeinschaftsquelle, ungeprüft).
+  im Uhrzeigersinn“, „Ketten“ und „Die Rotation als Ganzes“). Die Kettenfaktoren ab der dritten Kombo stammen aus
+  consolegameswiki (Gemeinschaftsquelle); alle kleineren Faktoren sind gemessen.
 
 **Bereit, aber nicht genutzt im Crucible** (A869): Die Messzeile (Konzept 03, „Bereit, aber nicht genutzt") zählt eine
 Aktion als bereit, sobald ihre Abklinggruppe frei ist. Beim Beastmaster hängt fast jede an einer weiteren Bedingung des
@@ -3810,7 +3816,10 @@ situation" ordnet die bereiten Hörner nach Lage.
     21 s im Kegel), Tiefkühlung (The Ram's Voice, Chimäre, 20 s). Das Statusblatt trägt bei allen drei `LockActions`
     („preventing the execution of actions"). Das trennt nicht: Schlaf und Albtraum tragen es auch (Status 3, 423). Was
     zählt, hindert am Handeln und endet nicht mit dem nächsten Treffer; dass ein Treffer Betäubung, Versteinerung und
-    Tiefkühlung nicht beendet, sagt kein Wirktext (unbelegt).
+    Tiefkühlung nicht beendet, sagt kein Wirktext. Gemessen (27 Mitschnitte bis 22.12.2026): Von 3.413 gewöhnlichen
+    Betäubungen auf Gegnern, in die Treffer fielen, liefen 3.301 voll. Die Betäubung der Begleiter hielt an einem Gegner
+    15 s über vier Treffer; an den übrigen vier und bei allen drei Tiefkühlungen endete sie mit dem Tod des Gegners. Für
+    Versteinerung gibt es keinen Mitschnitt (unbelegt).
     - *Bedingungen:* mindestens zwei Gegner im Kampf greifen dich an; jeder von ihnen steht in der Reichweite um das Ziel
       (Kegel wie Kreis, wie B3); keiner trägt das Boss-Symbol; bei Betäubung ist keiner immun (`StunWatch`), und auf
       keinem liegt eine Betäubung seit seiner letzten Immunität. Die nächste wäre halbiert (The Balance).
@@ -4415,7 +4424,7 @@ nicht mit fehlenden Äxten.
   (eines sicher, eines zu einem Viertel), aber ein anderer Stapel – kein Gewinn, belegt durch dasselbe Modell.
 - Die Dressur zurückhalten, bis sie absichtlich schließt: Die Kette bricht nach 7 s. Absichtlich statt
   instinktiv bringt nach der Werkzeugquelle 1,5 statt 1,2, also ein Viertel mehr auf diese eine Kombo; wartet die Dressur
-  länger, als das Herz steht, verliert sie dafür ihren Kettenplatz (Faktor bis 3,0) *[Schätzung, Faktoren des Wikis]*.
+  länger, als das Herz steht, verliert sie dafür ihren Kettenplatz (Faktor bis 3,0) *[Schätzung, ab der dritten Kombo Faktoren des Wikis]*.
 - Eine Tabelle der 50 Affinitäten (WrathCombo): Der Tooltip hat sie.
 
 *Gegenhypothesen:* Kein Gewinn, weil der Unterschied klein ist? Den Betrag nennt kein Wirktext (Werkzeugquelle:
@@ -4445,7 +4454,12 @@ Rampant-Begleiter ist Gale auch in fester Reihenfolge die richtige Axt; ohne Kat
 *Grund:* Mechanik unter „Was der Beastmaster hat“ (Äxte, Dressur, Kombos, Rally und Rallying Cheer).
 - *Werkzeugquelle* (Community-Wiki „Beastmaster", abgerufen 18.11.2026; kein Wirktext nennt Beträge): Die Kombo zählt
   1,2-fach (instinktiv), 1,5-fach (absichtlich), 2,0-fach (Universality), mal 1,0, 1,5, 2,0, 2,5 und ab der fünften 3,0
-  nach ihrem Platz in der Kette. Kombos treffen weder kritisch noch direkt.
+  nach ihrem Platz in der Kette.
+- *Gemessen* (zehn Mitschnitte des Beastmasters, 02. bis 21.12.2026; 426 von 427 Kombos mit Schaden auf drei
+  Stellen): Der Zusatzschaden ist Faktor mal Schaden der Fertigkeit, die die Kombo schließt, auf dem Ziel – samt ihrem
+  kritischen oder direkten Treffer. Instinktiv 1,2, absichtlich 1,5, Universality 2,0; als zweite Kombo der Kette dazu
+  1,5-mal (1,8, 2,25, 3,0). Weitere Kettenplätze kamen nicht vor. Eine Kombo hat also keinen eigenen festen Wert: Sie ist
+  so stark wie ihr Abschluss.
 - *Gemessen* (seine Mitschnitte vom 11. und 14.11.2026, Aktionen 44910 bis 44916; je Kombo eine Zeile ohne und 2,1 s
   später eine mit Wirkung): 58 und 43 Kombos, jede Kette genau eine; die nächste kam 26 bis 150 s später. Rallying Cheer
   und Rally gingen vor die Dressur und die Axt derselben ersten Kombo. Kombos trugen am 14.11. 5,1 und 7,0 % des

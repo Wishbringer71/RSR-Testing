@@ -647,7 +647,7 @@ public partial class CustomRotation
 
 			// Invariant 5: its window (the hit no further away than its duration less a GCD and the series' span) has to
 			// open before the last GCD, in which the hold ends for a missing member, so its duration has to be known and
-			// longer than two GCD and the span. Below their trait level Reprisal and Sheltron state none (TODO.md) and stay
+			// longer than two GCD and the span. Below their trait level Reprisal and Sheltron state none and stay
 			// out. A refused member stays only while its refusal runs out before the last GCD (invariant 1).
 			if (!action.EnoughLevel || !action.Config.IsEnabled
 				|| WindowOpensAt(DefensiveValues.DurationOf(action.ID), cast, gcd, false) <= gcd
@@ -961,8 +961,7 @@ public partial class CustomRotation
 		}
 
 		// Aimed at the player: the plan counted it on him (The Blackest Night would otherwise pick its own
-		// target), and a GCD path that returned early can leave its override standing (TODO.md,
-		// "Zielüberschreibung"). The status check is skipped because the plan has already asked whether
+		// target), and a GCD path that returned early can leave its override standing. The status check is skipped because the plan has already asked whether
 		// this mitigation stands at impact; the game's blocking group of big mitigations is the stagger the
 		// plan replaces for a measured hit. A refusal while an animation lock runs, the player casts or a block on
 		// every ability stands (stun, amnesia) is not an answer about the action: retried in the next cycle. One

@@ -2200,7 +2200,8 @@ Einsatz über das ganze Brett: „Plätze über das Brett“.
 nach dem Endkampf übrig ist, ist wertlos, außer für die Gegenstandsboni (*Der Endkampf*). Es gilt:
 - *Heilung, die keiner mehr braucht (zu 1):* Liegt die Heilung, die du hältst, über dem, was die anstehenden Kämpfe dich
   kosten können – die Summe auf dem schwersten Weg bis einschließlich Endkampf, jeder Kampf mit seiner Last je Kampf
-  (K10 Campsite), ein ungelernter so schwer wie dein schwerster gemessener, dazu was dir jetzt fehlt –, ist der Rest
+  (K10 Campsite), ein ungelernter so schwer wie dein schwerster gemessener, eine ungelernte Elite oder ein ungelernter
+  Endkampf mit einer vollen Leiste (A1214), dazu was dir jetzt fehlt –, ist der Rest
   übrig. Davon geht im Kampf der größte Heilgegenstand, der dich nicht überheilt (dir fehlt mindestens, was er heilt),
   auch über deiner Trankschwelle. Grund: Ein Trank heilt früh, was er spät heilt, solange er nicht überheilt; früh hält
   er dich höher gegen den nächsten großen Treffer. Im Endkampf ist alles übrig, geht aber erst im Fenster vor seinem
@@ -3620,7 +3621,7 @@ RSR führt sie, auch wo andere Werkzeuge es tun (seine Vorgabe vom 05.11.2026: S
   Bestien-Ausdauermittel zählt hier mit seinem Heilanteil, weil K8 es unter der Trankschwelle nimmt (A973, K8 Regel 1). Ein
   Heilgegenstand zählt höchstens, was du noch heilen kannst: die Kämpfe auf dem schwersten Weg bis einschließlich des
   Endkampfs, jeder mit seiner Last je Kampf (K10, „Campsite", A661), ein noch ungelernter so schwer wie dein
-  schwerster gemessener, plus was dir jetzt fehlt, abzüglich der Heilung, die du schon hältst und die die Auswahl
+  schwerster gemessener, eine ungelernte Elite oder ein ungelernter Endkampf mit einer vollen Leiste (A1214), plus was dir jetzt fehlt, abzüglich der Heilung, die du schon hältst und die die Auswahl
   schon nahm. Grund (Fall A659): Mit jeder Ausrüstung mit messbarem Gewinn vor jedem Trank empfahl RSR im Laden auf
   Zug 8 von Brett 1 (nur noch der Endgegner, 07.11.2026) die Mithril-Rüstung für 858 Marken mit „+4 %"; der
   Bestien-Heiltrank I für 35 Marken bringt 10 %, sofern du sie noch heilen kannst. Die Obergrenze verhindert das
@@ -3759,8 +3760,8 @@ RSR führt sie, auch wo andere Werkzeuge es tun (seine Vorgabe vom 05.11.2026: S
   wiegen schmaler. Es überwiegt die gebaute Empfehlung.
   *Falsifikation:* (1) *Kein Defekt ohne Empfehlung:* widerlegt durch seine Vorgabe (Z49) – die Wahl braucht den
   gemessenen Schaden und den Weg bis zum Endkampf, die das Fenster des Spiels nicht zeigt. (2) *Option falsch:*
-  *Gegenthese 1* und *Gegenthese 2* und der ungelernte Endkampf (*Offen, mit Preis*, TODO „Crucible: ungelernter
-  Endkampf zählt so schwer wie der schwerste gemessene“). (3) *Ausgeliefert, und nichts ändert sich?* Wenn du nicht
+  *Gegenthese 1* und *Gegenthese 2* und der ungelernte Endkampf (*Ungelernte Elite und Endkampf
+  (A1214)*). (3) *Ausgeliefert, und nichts ändert sich?* Wenn du nicht
   über „Buy“ kaufst oder die Marken für keine Zeile reichen; „Buy“ kauft nur auf deinen Klick (*Verworfen* (a)).
 - *Punktephase im letzten Laden (A1011, A1013):* Liegt zwischen Laden und Endkampf kein Kampf mehr, wählt der Laden nach
   den Schritten der Sicherheit Ausrüstung nach Punkten: Wettrüsten, wenn die gehaltenen und gekauften Teile alle Plätze

@@ -43148,6 +43148,21 @@ Konzept 03 den Anfang des Punkts „Wann“ entfernt (mein Bearbeitungsskript er
 *Vorhersage:* `danger-over-fight-time`: Zeilen „targeting by danger“ nennen Treffer über Kampfzeit und das Gewicht des Vorwissens.
 *Prüfgrad:* Nachspiel an Mitschnitten (Annahmen im Konzept), Compile; im Spiel nicht beobachtet; kein Mitschnitt eines Blaumagiers.
 
+### A1532 · Tragende Annahmen ausgezählt; Verweise auf geschlossene TODO-Einträge berichtigt und durchgesetzt (24.12.2026)
+
+*Anlass:* Schritt „Konzeptverbesserungen“ nach leerem TODO. *Verweise:* Acht Stellen in fünf Konzepten nannten geschlossene Einträge offen; daneben standen zwei überholte Annahmen (K1: „allein gewinnt Halten immer“, Grenze „ein GCD“ aus P = 0,25; gebaut ist seit A1466 die Vorausrechnung). Berichtigt, dazu acht Code-Kommentare. *Durchsetzung:* `check_concept_refs.py` hält jeden Verweis auf `TODO.md` in Dokumenten und Kommentaren an den Titeln der Datei; am alten Stand meldete es alle 17.
+*Ausgezählt an 27 Mitschnitten bis 22.12.2026:*
+- Treffer beenden Betäubung und Tiefkühlung nicht (3.301 von 3.413 gewöhnlichen Betäubungen liefen voll; frühe Enden bei den Begleitern fielen mit dem Tod zusammen). Versteinerung: kein Fall.
+- Von rund 34.000 vollendeten Gegnerwirken schlugen 0,3 % nicht ein.
+- Bosse kehren nach einem gezielten Zauber zum vorigen Ziel zurück (24-mal), kleine Gegner bleiben beim neuen (79-mal).
+- Warten auf Nahkampfreichweite (C4), Schritt für Schritt nachgespielt: Ankunft im Median 0,05 s neben der Vorhersage, 0,09 bis 0,18 GCD Gewinn je Fall.
+- LP einen GCD voraus ohne Heiler: 11 von 28 Unterschreitungen von 60 % traten binnen 2,5 s ein, 17 binnen 10 s; der Trank geht dann zu früh, Preis im Konzept.
+- Kombos des Beastmasters: genau Faktor mal Schaden der schließenden Fertigkeit, 426 von 427.
+- Sieglängen: kein dritter Sieg am selben Tag in High-End-Inhalt, Paare höchstens 13 % auseinander.
+*Folgen als eigene Punkte:* welche Fertigkeit die Kombo schließt; Kardion nach maximalen LP.
+*Eigene Fehler dabei:* Die erste Messung des Wartens rechnete ein starres Warten und zeigte einen Verlust; die Regel fragt jedes Bild neu.
+*Offen ohne Daten:* ruhender Gegner ohne Kampfkennzeichen, Kettenfaktoren ab der dritten Kombo. *Prüfgrad:* Messung an Mitschnitten, Selbsttest beider Seiten; kein geändertes Kampfverhalten.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

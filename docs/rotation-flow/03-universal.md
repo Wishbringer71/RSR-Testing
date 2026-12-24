@@ -1102,10 +1102,15 @@ dem ein Lauf sie bestätigt oder widerlegt. „Unbelegt“ heißt: Das Konzept n
 - Der Wirktext im englischen Blatt trennt die Art „Schaden bei jeder Aktion“ („with every action“,
   „each time an action“); kein Feld der Blätter tut es. Prüft: ein Status dieser Art ohne den Text im Mitschnitt; nicht
   gesucht.
-- Ein Wirken, dessen Balken an seinem Ende verschwindet, landet; eines, das vorher verschwindet, nicht. Prüft: ACT,
-  Zeile 20 gegen Zeile 21/22 desselben Wirkers; nicht ausgewertet.
+- Ein Wirken, dessen Balken an seinem Ende verschwindet, landet; eines, das vorher verschwindet, nicht. Gemessen (27
+  Mitschnitte bis 22.12.2026, Zeilen 20 bis 23): Von rund 34.000 vollendeten Wirken der Gegner schlugen 115 (0,3 %) nicht
+  ein, viele davon Heilungen ohne Ziel; 499 trugen am Balkenende eine Abbruchmeldung, meist traf die Aktion trotzdem,
+  sofort oder über einen Helfer.
 - Die Geschwindigkeit, mit der der Abstand zum Ziel schrumpft, aus zwei Lesungen, sagt die Ankunft voraus
-  (`DataCenter.ClosingSpeed`). Prüft: Ankunft gegen Vorhersage im Mitschnitt; nicht ausgewertet.
+  (`DataCenter.ClosingSpeed`). Gemessen an Nahkämpfern in 27 Mitschnitten, die Regel aus C4 Schritt für Schritt nachgespielt:
+  Die Ankunft lag im Median 0,05 s neben der Vorhersage. In gut der Hälfte der Fälle kam er an, sonst drehte er nach rund
+  0,4 s ab, und der Fernangriff ging dann. Je Fall bringt das Warten 0,09 bis 0,18 Nahkampf-GCDs, je nach Potenz des
+  Fernangriffs.
 
 ## Arzneien: Tinktur, Heiltrank, Äther
 
@@ -1490,9 +1495,14 @@ merklich schneller zu beenden; sie kostet Geld, und sie für einen gewöhnlichen
 - Jede Rotation ruft `UseBurstMedicine` in jedem eigenen Burst: am Code erhoben („Im Kampf trinken“). Prüft im Spiel:
   Tinktur je Burst im Mitschnitt eines langen High-End-Kampfs; nicht beobachtet.
 - Der nächste Sieg ist nicht kürzer als der kürzeste dieser Sitzung, um ihre Streuung gekürzt. Prüft: Längen
-  aufeinanderfolgender Siege im Mitschnitt; nicht ausgezählt.
-- Die Gesundheitshistorie sagt die eigenen LP einen GCD voraus. Prüft: Vorhersage gegen LP im Mitschnitt; nicht
-  ausgewertet.
+  aufeinanderfolgender Siege im Mitschnitt. In den Mitschnitten bis 22.12.2026 liegt in keinem High-End-Inhalt ein dritter
+  Sieg am selben Tag; die Paare lagen höchstens 13 % auseinander (Shinryu, Unreal: 680 und 770 s, 639 und 645 s, 659 und
+  653 s, 632 und 621 s).
+- Die Gesundheitshistorie sagt die eigenen LP einen GCD voraus. Gemessen ohne Heiler in der Nähe (27 Mitschnitte bis
+  22.12.2026, vor allem Crucible, vereinfachte Vorhersage aus den letzten 10 s): Sie sagt den Fall zu früh. Von 28
+  vorhergesagten Unterschreitungen einer Schwelle von 60 % traten 11 binnen 2,5 s ein, 17 binnen 10 s, bei 50 % 6 und 10 von
+  25; der Trank geht dann über der Schwelle. Das ist der Preis unter „Die Schwelle nach der Vorhersage, wo kein Heiler
+  lebt“; der Wächter gegen Überheilung begrenzt ihn. Mit Heiler trat sie in 6 % der Fälle ein, deshalb gilt sie dort nicht.
 
 ## Der Burst des Jobs als Uhr
 
@@ -2858,8 +2868,8 @@ Wirkung auf den Angriff: RSR hebt es nach 0,14 s wieder auf („Use Unhide“), 
   der künftigen Treffer brächte.
 - Dein Begleiter folgt deinem Ziel. Prüft: Brett 1, 05.11.2026, 202 von 221 seiner Treffer auf deinem aktuellen Ziel
   („Gegner mit Stacheln“, *Im Kampf*).
-- Jeder Zustand, der Angreifer trifft, trägt eines der Textmuster. Prüft: das ganze Statusblatt gegen die Muster; zwei
-  Zustände fehlen (TODO, „Stacheln: Magier und Heiler als Fernangriff, Muster, magische Aktionen der Krieger“).
+- Jeder Zustand, der Angreifer trifft, trägt eines der Textmuster. Geprüft am ganzen Statusblatt (23.12.2026, A1335):
+  Kein Zustand dieser Art fehlt.
 - Ein ruhender Gegner hält kein Ziel und trägt das Kampfkennzeichen nicht. Prüft: Spur und Mitschnitt eines Pulls mit
   wartender Fläche; nicht ausgewertet.
 
@@ -4451,8 +4461,8 @@ Spiels), die Wirkzeit (`GetAdjustedCastTime`), die Sperre, die der Server gab, d
 stecken in den ersten beiden schon; ein eigener Leser der Werte änderte keine Entscheidung. Was Tempo am Weben ändert:
 Ein schnellerer GCD lässt weniger Platz, ein langsamerer mehr Platz und weniger GCDs; die 0,02 s des Essens verschieben
 die Zahl der Weaves nur, wo ein Fenster auf 0,02 s genau passt (Dreifach-Weaves an der Puppe: „Gemessen am 15.11.2026“).
-Fest bleibt nur das Fenster vor der ersten Messung einer Sperre (*Webregel* unter „Geltender Stand (A753)“; offen im
-TODO, „Webregel: festes Fenster von 0,5 s vor der ersten Messung“).
+Fest bleiben nur die 0,5 s bis zur ersten Sofortaktion nach dem Start des Spiels; ein neues Gebiet beginnt mit dem Fenster
+des vorigen (*Webregel* unter „Geltender Stand (A753)“, A1463).
 
 **Wie stark das Tempo sich ändern müsste** (seine Frage, 17.11.2026; A873): Ein GCD ohne Wirkzeit trägt n Weaves, solange
 (n + 1) Webfenster in ihn passen – die Sperre des GCD selbst und je Weave eine. Das Webfenster ist die Sperre des Servers
@@ -6991,20 +7001,21 @@ spielgeschehen reagieren und sich im kampf anpassen“. *Einordnung:* Vorgabe (F
 | ebenso (A464, A604) | Eine Abklingzeit wartet auf einen Buff nur, solange das keinen Einsatz kostet und ihre Ladungen nicht voll stünden | „Eine Abklingzeit wartet auf einen Buff nur, wo das keinen Einsatz kostet“ | Modell A464 | ACT-Mitschnitt: Abstände der Zeilen 21 derselben Abklingzeit über ihre Abklingzeit hinaus und die Zahl ihrer Einsätze gegen die mögliche im Kampf |
 
 *Tragende Annahmen:*
-- Die Raidbuffs der Gruppe heben das Fenster um P = 0,25 *[Annahme]*; daraus folgen die Grenze „ein GCD“ in K1 und die
-  Schwelle q < 0,8 in K2. Kleineres P verschiebt beide (K1, „Die Schwelle hängt an P und am Rest des Kampfes“).
+- Die Raidbuffs der Gruppe heben das Fenster um P = 0,25 *[Annahme]*; daraus folgt die Schwelle q < 0,8 in K2. K1 nimmt
+  P nicht an, es rechnet mit den in diesem Kampf gesehenen Raidbuffs.
 - `GetCorrectedTTK` irrt um mehr als den Abstand zum nächsten Burst seltener als in vier von fünf Fällen (K2).
-- Allein gewinnt Halten bei jedem t < d (K1, *Nicht davon berührt*, mit Lauf und Vorhersage).
 - Einzeln entschiedene Haltefragen kosten zusammen nicht mehr, als ein gemeinsamer Planer gewönne
   („Bauart: Plan, Vorrangliste oder beides“, mit Lauf und Vorhersage).
 
 *Optionen je Klasse, mit Nullvariante:*
 - K1: (0) kein Halten; (a) Halten nach der örtlichen Rechnung f · (1 + P) < 1 – verworfen, hält in der Gruppe bis s = 14
-  falsch; (b) allein bei jedem t < d, in der Gruppe innerhalb eines GCD – gebaut; (c) in der Gruppe nach P und N – offen
-  (TODO, „Pausen: Abgrenzung allein, Schwelle nach Raidbuffs und Restkampf, Echtzeit, Burst-Aktionen mit dem Verstärker“).
+  falsch; (b) allein bei jedem t < d, in der Gruppe innerhalb eines GCD – verworfen: Allein gewinnt Halten nur in einem
+  Teil der Lagen, in der Gruppe auch über einen GCD hinaus; (c) „jetzt“ und „nach der Pause“ bis zum Fall des Ziels
+  durchrechnen, mit den gesehenen Raidbuffs (`DowntimeHold`) – gebaut (A1466, A1468, A1470).
 - K2: (0) Rücklage bis kurz vor dem Überlaufen; (a) Freigabe vor dem Tod des letzten Bosses nach der Uhr des eigenen
-  Bursts – gebaut; (b) nach dem Fenster, an das die Rotation die Ladung bindet – offen (TODO,
-  „Kampfende: Rücklage an das Fenster ihrer Rotation, Ladungen zwischen zwei Rudeln“).
+  Bursts – gebaut; (b) nach dem Fenster, an das die Rotation die Ladung bindet (`OwnWindows`) – gebaut (A1467), (a) gilt nur
+  noch ohne eigenen Verstärker auf der Stufe; (c) die Ladungen am Ende eines Rudels freigeben – verworfen, gemessen 501 statt
+  870 Potenz.
 - K3: (0) keine Beobachtung; (a) Status mit dem Text eines Raidbuffs zählen – verworfen (*Störquellen mit demselben
   Text*); (b) Aktionen der anderen zählen – gebaut; (c) auf den vorhergesagten Gruppenburst warten – verworfen
   („Gemessen: Warten auf die Uhr verworfen“).

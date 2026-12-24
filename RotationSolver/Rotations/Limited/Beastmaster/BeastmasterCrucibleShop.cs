@@ -2744,7 +2744,7 @@ public partial class BeastmasterRotation
 	{
 		var basis = CrucibleBoard.PaceBasis;
 
-		// A830 (TODO "Tempo für Begleiter und Futter"): the familiars' feed, as the mean over the team of each one's factor.
+		// A830: the familiars' feed, as the mean over the team of each one's factor.
 		float fed = 0f;
 		var pets = 0;
 		foreach (var pet in _feedSlots.Keys)

@@ -1055,7 +1055,4 @@ die ab Werk aus oder anders stehen; eine Spielbeobachtung ist keine offene Aufga
 
 ## Offene Punkte
 
-In `TODO.md`:
-„Spontaneität für die Wiederbelebung, während ein Mitglied kritisch ist“;
-„Wiederbelebung anderer unter der eigenen Temporären Unverwundbarkeit“. Jeder Eintrag endet mit dem Abschnitt dieses
-Konzepts, den er betrifft.
+Keine.

@@ -971,9 +971,8 @@ public sealed partial class SMN_Reborn : SummonerRotation
 		// that is already spent is not coming back inside this window, and below level 66 there is no
 		// Searing Light at all. Waiting in either case would trade a 5% buff for the whole burst.
 		//
-		// This also settles a defect recorded in TODO.md: the same summon was asked twice, once with
-		// no condition and once with this one, so the conditional call could never be reached and the
-		// coupling it expressed never applied. One call, one condition.
+		// The summon is asked once, with this condition: a second, unconditional call before it would make
+		// the wait unreachable.
 		//
 		// Waiting is also the smaller risk here, and naming the branches of THIS job rather than the
 		// generic categories is what shows it. Ahead of the summon the Summoner's own heal branches
@@ -991,7 +990,7 @@ public sealed partial class SMN_Reborn : SummonerRotation
 		//
 		// The residual risk of waiting is therefore a defence flag standing while the charge is up.
 		// Guarding against it with a CanUse probe would be the "CanUse as a question, with targeting as
-		// a side effect" pattern recorded as a defect class in TODO.md, so it is not done.
+		// a side effect" pattern - the probe chooses a target and leaves it standing - so it is not done.
 		// Settled means: the summon has nothing left to wait for. Four ways to get there.
 		//
 		// The buff is up. Or it does not exist at this level. Or the player has switched it off -

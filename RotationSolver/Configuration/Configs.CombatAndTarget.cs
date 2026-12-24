@@ -1263,8 +1263,8 @@ internal partial class Configs
 
 	// The AoE list learns an action once it hit every party member, and cannot tell a raidwide from an
 	// area the party could have dodged, or from a hit centred on someone else that happened to catch
-	// everyone once. The resolution the TODO named was an observation in play; the fight can measure
-	// it instead (A205): when a listed cast lands and leaves no damage entry on the living player, it
+	// everyone once. The fight measures
+	// it (A205): when a listed cast lands and leaves no damage entry on the living player, it
 	// did not reach him, and the next cast of it opens no area defence for him - until one does reach
 	// him again, or unless it hit two others, who need the party mitigation. On by default, as it spends no defence on a hit that misses; the risk is a cast dodged
 	// last time and not dodged now, met without the area defence.

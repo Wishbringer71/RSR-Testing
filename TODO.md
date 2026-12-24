@@ -30,6 +30,23 @@ Code-Review; was diese finden, kommt wieder hierher und in dieselbe Reihenfolge,
 
 ## Offene Arbeit
 
+### Beastmaster: Die falsche Fertigkeit schließt die Kombo · N
+
+Der Zusatzschaden einer Kombo ist 1,2- bis 2-mal der Schaden der Fertigkeit, die sie schließt. RSR lässt in 381 von 426
+Kombos die Axt schließen, die in 74 % der Paare schwächer trifft als die Dressur; ebenso rechnet die Wahl zwischen Äxten
+und Abschluss mit einem festen Kombowert.
+Ort: `BST_Reborn.AttackAbility`, `HoldsAxesForFinisher`.
+Nächster Schritt: Modell über Reihenfolge, Stapel und Abschluss, dann die Regel.
+Konzept 01, „Kompass: Dressur und Axt im Uhrzeigersinn“.
+
+### Weiser: Kardion nach den maximalen LP der Angreifer · N
+
+Nach den maximalen LP gewählt, liegt Kardion auf dem Mitglied mit 84 statt 80 % des erreichbaren Schadens (1.268
+Zeitpunkte, 15 Mitschnitte besser, 3 schlechter).
+Ort: `ObjectHelper.Jobs.cs`.
+Nächster Schritt: Gewicht umstellen, Konzept nachziehen.
+Konzept 01, „Kardia folgt der Aggro“.
+
 ## Technische Schuld
 
 Ohne Wirkung im Kampf oder bewusst eingegangen; je Kosten und Auflösungsbedingung.

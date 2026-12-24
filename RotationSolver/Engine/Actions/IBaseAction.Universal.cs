@@ -43,7 +43,7 @@ public partial interface IBaseAction : IAction
 	internal static bool AreaDefenceRunning { get; set; }
 
 	// Set while a heal path runs: the hold above spares it (a tank Superbolide left at 1 HP needs the heal
-	// in Heart of Corundum). Its own flag, because TargetOverride can outlive its path (TODO.md).
+	// in Heart of Corundum). Its own flag, because TargetOverride can outlive its path.
 	internal static bool HealPathRunning { get; set; }
 
 	// Set only while the Limit Break path of a party without other players runs (concept 03, "Limit Break allein", A628):

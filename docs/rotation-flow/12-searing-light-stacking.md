@@ -1042,6 +1042,4 @@ nicht überschätzt.
 
 ## Offene Punkte
 
-In `TODO.md`: „Searing Light mit zweitem Beschwörer: Solar läuft dem Buff davon“;
-„Searing-Light-Abdeckungsmodell bildet die Phasenbuchung von Hand nach“. Jeder Eintrag nennt den Abschnitt dieses
-Konzepts, den er betrifft.
+In `TODO.md`: „Searing-Light-Abdeckungsmodell bildet die Phasenbuchung von Hand nach“.

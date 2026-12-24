@@ -125,6 +125,11 @@ hat dafür zwei Achsen, Ebenen und Inhalte, und einen Index, der beide zeigt (`R
   Regeln aus Konzept 14 an ihre Ebene (A1149) zeigten Verweise in Konzepten, TODO, Code und Skripten auf Abschnitte,
   die dort nicht mehr standen; die Prüfung fand davon nur die zwei kleingeschriebenen im C#-Code. In Konzept 03 zeigten
   zwei Verweise mit Dateinamen auf einen Abschnitt von Konzept 25, den es nie gab (A1169). Drei Code-Kommentare und neun Begründungen in `fixed_values.json` nannten K12 als Abschnitt von Konzept 01, nachdem er mit dem Crucible in Konzept 21 gezogen war (A1161).
+- `check_concept_refs.py` hält ebenso jeden Verweis auf einen TODO-Eintrag („TODO, „<Titel>““, „`TODO.md`: „<Titel>“; „<Titel>““,
+  in Code-Kommentaren mit geraden Anführungszeichen) an den Titeln in `TODO.md`. Ein Kommentar im C#-Code, der
+  `TODO.md` ohne Titel nennt, bricht den Lauf ebenso: Ihn findet niemand wieder, wenn der Eintrag schließt. Grund: Schließt
+  ein Loop einen Eintrag, nennt sonst eine Konzeptstelle offen, was gebaut ist; am 24.12.2026 standen so acht
+  Verweise in fünf Konzepten, zwei davon neben Regeln, die dem gebauten Stand widersprachen (A1532).
 - Wohin eine neue Regel gehört, sagt `.claude/rules/konzepte.md` nach dieser Ordnung; ein neues Konzept steht im selben
   Zug im Index.
 
@@ -189,7 +194,7 @@ nachgeprüft (Umfang je Datei und Prüfgrad: A1076). Die Defekte fallen in diese
 | D8 | Eine Tatsache steht einmal; jede andere Stelle verweist auf sie | Textregel (`konzepte.md`) | – nicht maschinell entscheidbar: dieselbe Tatsache in anderen Worten findet keine Textsuche |
 | D9 | Ein Upstream-Sync lässt die Prüfungen D1 bis D6 laufen | Pre-Push-Gate, das sie samt der übrigen Prüfungen ausführt | – |
 | D10 | Jede Änderung des Forks an einer öffentlichen oder geschützten Deklaration eines öffentlichen Typs unter `RotationSolver/` seit dem letzten Fork-Release nennt ihren Namen in `CHANGELOG.md` oberhalb des Abschnitts dieses Releases (A1063, A1080) | `check_changelog_surface.py`, im Pre-Push-Gate; ein Release geht nur von einem gepushten Commit aus | eine Änderung, deren Deklaration über mehrere Zeilen läuft und deren erste Zeile gleich bleibt; geerbtes Verhalten ohne geänderte Deklaration; ob der Eintrag stimmt |
-| D11 | Schließt ein Loop einen Punkt, zieht derselbe Zug jede Konzeptstelle nach, die ihn offen oder in Arbeit nennt (K8) | Textregel (`archiv-todo.md`: Suche nach dem Titel des Punkts und nach „offen“); die Wendung „(in Arbeit, A…)“ hält D5 | – nicht maschinell entscheidbar: ein Arbeitsstand in anderen Worten („entschieden, nicht gebaut“, „künftig“) ist von einer geltenden Aussage nicht zu trennen |
+| D11 | Schließt ein Loop einen Punkt, zieht derselbe Zug jede Konzeptstelle nach, die ihn offen oder in Arbeit nennt (K8) | `check_concept_refs.py` meldet jeden Verweis, der einen geschlossenen Eintrag mit Titel nennt; die Wendung „(in Arbeit, A…)“ hält D5; sonst Textregel (`archiv-todo.md`) | ein Arbeitsstand ohne Titel des Eintrags – nicht maschinell entscheidbar: andere Worte („entschieden, nicht gebaut“, „künftig“) ist von einer geltenden Aussage nicht zu trennen |
 | D12 | Eine Regel, die in jeder Lage gilt, steht in `CLAUDE.md`, jede andere in der Regeldatei ihres Anlasses (K10, U4) | Textregel (`regeldateien.md`); `check_rule_files.py` hält, dass jede Regeldatei in der Lesetabelle steht und ihre Pfadregel Dateien trifft | ob eine Regel an ihrem Anlass steht: Das hängt an ihrem Inhalt |
 | D13 | Jedes Konzept nennt vor seinem ersten Abschnitt seine Leitfrage („**Leitfrage:** …?“), und der Index (`README.md`) gibt sie wörtlich wieder | `check_concept_structure.py` (S4), scheiternd | ob die Leitfrage zum Inhalt passt; was im Index nach dem Fragezeichen steht |
 | D14 | Auf eine Tabelle folgt eine Leerzeile oder der Beginn eines anderen Blocks (Überschrift, Liste, Zitat, Codeblock, Trennlinie); eine Textzeile direkt danach setzt GitHub als weitere Tabellenzeile | `check_md_tables.py`, scheiternd | eine Zeile, die mit HTML oder vier Leerzeichen beginnt, gilt als Textzeile, auch wo GitHub sie als eigenen Block setzt |
