@@ -43864,6 +43864,29 @@ Annahme „was zuletzt traf, steht für den nächsten Treffer“ widerlegt.
 
 **Prüfgrad:** Modell, Messung an Mitschnitten, Compile, eine Prüfrunde für die erste Bauart. Im Spiel nicht beobachtet.
 
+### A1575 · Vier tragende Annahmen ohne Vorhersage gemessen: Flächengröße und Blickwache (24.12.2026)
+
+**Gegenstand:** Konzept 13 und Konzept 03 führten je zwei tragende Annahmen ohne Vorhersage (TODO). Gemessen an 29 Mitschnitten und
+14 Spuren bis 24.12.2026.
+
+**Ergebnis:**
+- *Ein großer unterbrechbarer Cast wird nicht zuverlässig unterbrochen:* gilt. 71 Zauber aus 25 Aktionen landeten nach Interject oder
+  Head Graze nicht mehr. Nur eine davon ist eine große Fläche, die je landete: Elektroschlag, in 10 von 19 Wirken.
+- *Die Treffer eines Rudels landen vor jeder Heilung dazwischen:* gilt bis 2 s Dauer (0 von 21 Serien mit Heilung dazwischen), darüber
+  in drei von vier Fällen. Die Summe bleibt, ihre Fehlerrichtung ist sicher.
+- *T3, Aktionskegel 45°:* Der Server begann Zauber bei 5°, 20°, 37° und 44° neben dem Ziel. Der Kegel eines laufenden Zaubers
+  ist nicht beobachtet; ist er enger, bricht der Zauber ab, und niemand dreht sich in den Blick.
+- *T5, jede Aktion läuft durch den Haken:* FFXIVClientStructs 8de5337f nennt es im Kommentar zu `UseActionLocation`. Gemessen wird es
+  künftig je Kampf: Die Zeile „action timing over the fight“ endet mit der Zahl der Antworten, deren Anfrage RSR nie gesehen hat.
+
+**Berichtigt beim Messen:** Interject und Head Graze hinterlassen im Mitschnitt keine Abbruchzeile; gezählt wurde deshalb das Ausbleiben der
+Landung. Ein erster Lauf zählte mit einer falschen Aktions-Id und ist verworfen.
+
+*Vorhersage:* `actions-pass-the-hook`: Jede Zeile „action timing over the fight“ endet mit „0 answered without a request seen“. Eine andere
+Zahl widerlegt T5.
+
+**Prüfgrad:** Messung an Mitschnitten und Spuren, Compile. Der neue Zähler ist im Spiel nicht beobachtet; ohne Wirkung im Kampf.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

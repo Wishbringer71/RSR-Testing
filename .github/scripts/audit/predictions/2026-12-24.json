@@ -26,5 +26,12 @@
   "kind": "each",
   "situation": "forecast held -> .* largest hit ",
   "match": "largest hit ([0-9]|[12][0-9]|3[0-5])([.,][0-9]+)?\\s?%"
+ },
+ {
+  "id": "actions-pass-the-hook",
+  "archive": "A1575",
+  "kind": "each",
+  "situation": "action timing over the fight: .*answered without a request seen",
+  "match": "; 0 answered without a request seen"
  }
 ]

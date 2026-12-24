@@ -6693,7 +6693,7 @@ seinen Mitschnitten und im Spiel zum Teil. Beobachtet ist am Tödlichen Strahl d
   Ginge die Aktion, liefe sie mit der Richtung auf das Auge. Preis: Ein eigener Druck auf den Wirkenden geht in diesem
   Zeitraum nicht; die Spur sagt es einmal je Blick („gaze: refused …“, mit dem Blick, der die Richtung nimmt, auch
   einem, der nur noch sperrt). Legt das Spiel RSRs Druck in die Warteschlange und weist RSR ihn bei der Ausführung ab,
-  zählt RSR ihn trotzdem als gedrückt (T5; TODO, „Blickwache: Annahmen T3 und T5 ohne Vorhersage“); da die Sperre der
+  zählt RSR ihn trotzdem als gedrückt; da die Sperre der
   Ziele dieselben Blicke zählt, geschieht das nur, wenn sich die Lage zwischen Druck und Ausführung ändert. Mit
   „Turn away from gaze attacks“ aus und ohne gemessenen Vorlauf weist RSR nichts ab.
 - *Rand der Messung* (B4; A809): RSR wählt seine Richtung mit 1° Abstand zur Grenze von 45°. Gemessen: der letzte
@@ -6805,20 +6805,29 @@ seinen Mitschnitten und im Spiel zum Teil. Beobachtet ist am Tödlichen Strahl d
   und sein Preis ist Sperre in genau dieser Lage. Er bleibt, weil er im Stand nichts kostet; zeigt keine Aufnahme einen
   Treffer in Bewegung, ist er ein Kandidat zum Rückbau (TODO, „Blickwache: Abstand aus Bewegung ohne Beobachtung“).
 
-*Tragende Annahmen, je mit dem Lauf, der sie prüft* (ohne Vorhersage: TODO,
-„Blickwache: Annahmen T3 und T5 ohne Vorhersage“):
+*Tragende Annahmen, je mit dem Lauf, der sie prüft:*
 
 | Nr. | Annahme | Beleg | Lauf | Vorhersage |
 |---|---|---|---|---|
 | T1 | Der Server liest die Richtung bei der Auflösung, eine Aktion hält ihre Richtung eine Weile | zwei Fälle, 11. und 13.11. | Angra Mainyu | `gaze-3499-landed-model` |
 | T2 | Der Blickkegel ist 45° | gemessen an #3499, #44355 | jeder Blick | dieselbe |
-| T3 | Aktionskegel 45°, Zauber 75° | BossModReborn, empirisch | jede Drehung beim Auslösen | – |
+| T3 | Aktionskegel 45°, laufender Zauber 75° | BossModReborn, empirisch; der Aktionskegel gemessen (unter der Tabelle) | jede Drehung beim Auslösen | unter der Tabelle |
 | T4 | Die Drehung über `AutoFaceTargetPosition` sieht der Server sofort | unbelegt | Angra Mainyu | `gaze-3499-avoided` |
-| T5 | Jede ausgeführte Aktion läuft durch `UseActionLocation` | Code, Schluss | jede Aktion aus der Warteschlange | – |
+| T5 | Jede ausgeführte Aktion läuft durch `UseActionLocation` | FFXIVClientStructs 8de5337f, Kommentar zu `UseActionLocation`: gerufen für alle Aktionen | jede Aktion aus der Warteschlange | `actions-pass-the-hook` |
 | T6 | Das Auge liegt am Wirkenden, außer bei Bodenzielen | Paketort (Zeile 263) = Wirkender | jeder Blick | `gaze-3499-landed-model` |
 | T7 | Ein nicht gelisteter Blick mit `VFX` 25 ist normal | von 60 gelisteten (Liste 8ad17f97f, 14.11.2026): 57 normal, 1 umgekehrt, 2 unsicher | Pilgers Pfad, Destrudo | `gaze-no-hit-after-turn` |
 | T8 | Das Auge eines Markers ist der Wirkende, dessen Wirken mit ihm endet; der Blick fällt mit dessen Balken | Auge an 63 Trägern gemessen, Zeitpunkt aus zwei Treffern geschlossen | Windurst | `gaze-marker-by-the-bar` |
 | T9 | Der Fehlschlag steht im Paket des Blicks | gemessen an #3499 | jeder Blick | `gaze-no-hit-after-turn` |
+
+- *T3, gemessen (A1575):* In vier Lagen drehte RSR beim Auslösen, und der Server begann den Zauber: 5°, 20°, 37° und 44° neben
+  dem Ziel (Blendga, Steinga, Schlummer, Blendga; Spuren und ACT-Mitschnitte vom 06., 16. und 24.12.2026). Der Aktionskegel
+  trägt also bis an seinen Rand. Der Kegel eines laufenden Zaubers ist nicht beobachtet: Keine Drehung in den Spuren fiel in
+  einen. Ist er enger, bricht der Zauber ab; das kostet einen GCD und dreht niemanden in den Blick. *Vorhersage:* Auf eine
+  Spurzeile „gaze: turned … away from“ ohne „for an action“ während eines Zaubers folgt im ACT-Mitschnitt dessen Landung,
+  nicht Zeile 23 mit „Cancelled“.
+- *T5, Messweg:* Die Antwort des Servers nennt die Nummer der Anfrage. RSR zählt je Kampf die beantworteten Nummern, die es
+  im Haken nie gesehen hat; die Kampfzeile „action timing over the fight“ endet mit dieser Zahl. Steht dort nicht 0, führt
+  das Spiel Aktionen am Haken vorbei aus, und die Blickwache hält sie nicht.
 
 ## Blickrichtung halten vor einem Zwangsmarsch
 

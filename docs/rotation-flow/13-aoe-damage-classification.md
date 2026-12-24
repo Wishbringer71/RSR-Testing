@@ -165,11 +165,20 @@ Messung, ob ein Cast ihn erreichte (A205, A272). Sie bestimmen, wen ein Treffer 
   sie gilt mit der Option an (ab Werk an), und sein Stand der Option ist von hier nicht lesbar.
 - *Ein großer unterbrechbarer Cast wird nicht zuverlässig unterbrochen* (A120: der Beschwörer hat keinen Interrupt, und
   ein Tank setzt Interject nicht immer ein). Stimmt es nicht, geht je unterbrochenem großem Cast eine Minderung umsonst
-  aus, ihre Abklingzeit fehlt am nächsten Treffer. *Vorhersage:* offen (TODO, „Flächengröße: Annahmen ohne Vorhersage“);
-  prüfbar im ACT-Mitschnitt an der Zahl unterbrochener gegen gelandeter großer Casts.
-- *Die Treffer eines Rudels landen, bevor eine Heilung dazwischen landet* (Serie angreifbarer Gegner, A480: höchstens
-  drei Landungen in 2,9 s). Stimmt es nicht, bewertet die Summe das Rudel zu hoch, und die Minderung fällt öfter als
-  nötig; die Fehlerrichtung ist sicher. *Vorhersage:* offen (TODO, „Flächengröße: Annahmen ohne Vorhersage“).
+  aus, ihre Abklingzeit fehlt am nächsten Treffer. *Gemessen* (29 Mitschnitte bis 24.12.2026, A1575): 71 Zauber
+  aus 25 Aktionen landeten nach Interject oder Head Graze nicht mehr. Von diesen 25 ist eine zugleich eine große Fläche, die je
+  landete: Elektroschlag (51 % der Maximalgesundheit) fiel in 10 von 19 Wirken, 7 wurden unterbrochen, 2 brachen anders ab. Die Annahme gilt
+  dort. Aktionen, die nie landeten, stehen nicht in der Tabelle und öffnen diesen Weg nicht. *Vorhersage:* Auch in
+  künftigen Mitschnitten landet von den Wirken einer großen Fläche, die je unterbrochen wurde, mindestens ein Drittel;
+  landet weniger, überwiegt der Preis.
+- *Die Treffer eines Rudels landen, bevor eine Heilung dazwischen landet* (Serie angreifbarer Gegner, A480). Stimmt es
+  nicht, bewertet die Summe das Rudel zu hoch, und die Minderung fällt öfter als nötig; die Fehlerrichtung ist sicher.
+  *Gemessen* (29 Mitschnitte bis 24.12.2026, je Mitglied, A1575): 82 Serien mehrerer angreifbarer Gegner, 25 davon gleichzeitig.
+  Bis 2 s Dauer landete in keiner der 21 gestaffelten eine Heilung dazwischen; zwischen 2 und 3 s in 3 von 5, darüber in 8 von
+  31. Die Heilung ersetzte in diesen 11 Serien zusammen ein Drittel des Schadens. Die Annahme gilt also bis 2 s streng und
+  darüber in drei von vier Fällen. Die Summe bleibt: Die Maximalgesundheit deckelt sie, und sie um Heilung zu kürzen, hieße
+  im Voraus auf eine zu zählen, die erst noch gewirkt wird. *Vorhersage:* In künftigen Mitschnitten bleibt der Anteil der
+  Serien mit Heilung dazwischen unter der Hälfte.
 - *Die Maske von BossModReborn nennt die Getroffenen* (A220, A273). Stimmt es nicht, fehlt bei „hits you False“ der
   Selbstschutz für einen Treffer, der ihn doch erreicht. *Vorhersage:* Auf eine Abwehrzeile mit „hits you False“ folgt
   kein gegnerischer Treffer auf ihn zum vorhergesagten Zeitpunkt; folgt einer, ist sie für dieses Modul widerlegt.
@@ -1068,7 +1077,7 @@ beim zweiten und dritten Wirken jeweils einen Treffer. Zwei Arten kommen in sein
   entfernt, alle 3 s ein Blick, 21 s); dazu gleichzeitige Gruppen (Großer Meteorit, Dunkler Regen, Kritzelei). Eine
   Mechanik; ihre Summe ist ihr Schaden.
 - *Ein Rudel angreifbarer Gegner:* Schockwelle (drei Gegner in 2,9 s), Augen auf mich (zwei in 3,6 s), Schlangenpeitsche
-  (zwei in 2,0 s). Die Treffer kommen, bevor eine Heilung dazwischen landet. Wirkt ein Gegner allein, bewertet die Summe
+  (zwei in 2,0 s). Die Treffer kommen meist, bevor eine Heilung dazwischen landet („Tragende Annahmen“). Wirkt ein Gegner allein, bewertet die Summe
   ihn zu hoch – Fehlerrichtung sicher.
 
 Verfluchter Blick steht mit 38 % in der Tabelle: zwei Blicke zu je 18 bis 19 % auf ein Mitglied, das sich nicht

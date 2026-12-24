@@ -440,7 +440,7 @@ public sealed unsafe partial class AnimationLockTweak
 
 	private struct FightTiming
 	{
-		public int Answers, Reduced, Gcds, Abilities, Clips, Unanswered;
+		public int Answers, Reduced, Gcds, Abilities, Clips, Unanswered, Unseen;
 		public float Delay, Kept, MaxKept, ReducedTotal, ClipTotal, Idle;
 	}
 
@@ -486,6 +486,13 @@ public sealed unsafe partial class AnimationLockTweak
 	/// <summary>An answer of the server to the player's request <paramref name="sequence"/>; a gap is a request without one.</summary>
 	internal void NoteAnswer(ushort sequence)
 	{
+		// A1575 (concept 03, T5): an answered number that no request had means an action ran past the hook, and the gaze
+		// watch cannot hold such an action. A second packet of an action repeats its number or comes after a later answer.
+		if (DataCenter.InCombat && sequence > _lastAnswered && !SawRequest(sequence))
+		{
+			_fight.Unseen++;
+		}
+
 		if (_lastAnswered != 0 && sequence > _lastAnswered + 1)
 		{
 			// Only an instant seen as a request and left without an answer counts; a cast's sequence in the gap was broken, not
@@ -533,6 +540,19 @@ public sealed unsafe partial class AnimationLockTweak
 	private readonly List<ushort> _castSequences = [];
 	private readonly List<(ushort Sequence, uint Action, bool Gcd, float SinceAnswer)> _instantRequests = [];
 	private DateTime _lastAnswerAt = DateTime.MinValue;
+
+	private bool SawRequest(ushort sequence)
+	{
+		foreach (var request in _instantRequests)
+		{
+			if (request.Sequence == sequence)
+			{
+				return true;
+			}
+		}
+
+		return _castSequences.Contains(sequence);
+	}
 
 	// A765 (concept 03, "Weben, Animationssperre und Latenz"): an instant request without an answer, with what it was and
 	// how long after the previous answer it left, against that answer's lock - whether the server refused it as early.
@@ -621,6 +641,6 @@ public sealed unsafe partial class AnimationLockTweak
 			+ $" {f.ReducedTotal * 1000:F0} ms in all; weave window {(window is { } w ? $"{w:F3} s" : "not measured")}; frame"
 			+ $" {MeanFrameTime * 1000:F1} ms; {f.Gcds} GCDs, {f.Abilities} abilities ({(f.Gcds > 0 ? (float)f.Abilities / f.Gcds : 0):F2}"
 			+ $" per GCD); GCD held back by a lock {f.Clips} times, {f.ClipTotal:F2} s in all; GCD free with nothing queued"
-			+ $" {f.Idle:F2} s; {f.Unanswered} request(s) without an answer");
+			+ $" {f.Idle:F2} s; {f.Unanswered} request(s) without an answer; {f.Unseen} answered without a request seen");
 	}
 }
