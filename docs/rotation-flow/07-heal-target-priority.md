@@ -1362,6 +1362,69 @@ Mitglied (Reichweite, Bewegung) – dann gilt der Heilpfad ohne Vorgabe, und die
 Mitglied>“ oder keine; nie zwei Regen hintereinander auf andere, solange eine Heilung dieses Mitglied erreichen kann
 (nicht in Bewegung, in Reichweite, MP genug).
 
+### Die Fläche statt der Einzelheilung, wo sie mehr heilt
+
+**Regel (Ebene Heiler; A1481).** Verlangt nur die Einzelschwelle eine Heilung, geht der Heil-GCD trotzdem als Fläche,
+wenn alles zutrifft:
+- niemand steht in der kritischen Klasse („Der Heil-GCD für ein Mitglied der kritischen Klasse“);
+- die Fläche schließt über alle Mitglieder in ihrem Radius zusammen mehr Fehlbetrag als die Einzelheilung an ihrem Ziel;
+- sie erreicht dieses Ziel und hebt es über seine Einzelschwelle.
+
+Welche Fläche und welche Einzelheilung zur Wahl stehen, sagt die Rotation (`HealAreaGCD`, `HealSingleGCD`); beim
+Weißmagier stehen so Lilie gegen Lilie und Zauber gegen Zauber. Verglichen werden die im Gebiet gemessenen Heilmengen
+(`GetObservedHealPerCast`, die kleinste volle Heilung). Ist erst eine der beiden gemessen, folgt die andere aus dem
+Verhältnis der Potenzen in den Wirktexten, sofern beide Texte mit der sofortigen Heilung beginnen; ein HoT-Zauber wie
+Regen zählt deshalb nicht als Sofortheilung. Ist keine gemessen, gilt die Einzelheilung. Nicht gezählt wird, wen eine
+Heilung nicht braucht oder nicht erreicht: das seinem HoT überlassene Mitglied („Ohne Gefahr trägt der HoT“), das für
+einen Todesauslöser zurückgehaltene, das an den gemeldeten Treffer verlorene; ein Status, der Heilung senkt, verkleinert
+den Fehlbetrag. HoT und Barriere einer Fläche zählen nicht mit – die Regel unterschätzt sie und bleibt dann bei der
+Einzelheilung. Spur: „area heal in place of a single one -> <Aktion> …“ mit beiden Beträgen, einmal je Aktion und GCD.
+
+**Was ohne die Regel geschieht.** Die Flächenflagge verlangt den Gruppendurchschnitt unter der Flächenschwelle oder mehr
+als zwei Mitglieder unter der Einzelschwelle. Fällt die Gruppe gleichmäßig, unterschreitet zuerst ein Mitglied die
+Einzelschwelle, während die übrigen knapp darüber stehen: Vitra hebt dieses eine, im nächsten GCD fällt das nächste
+darunter, und nach drei GCDs hat jeder eine eigene Heilung bekommen, wo eine Fläche alle gehoben hätte. Der nächste
+unangekündigte Treffer findet die noch nicht Geheilten bei 65 bis 70 %.
+
+**Gemessen** an 30 Mitschnitten bis 22.12.2026 (eigene Afflatus solatii und Vitra auf Gruppenmitglieder; die Fläche mit
+halber Heilmenge auf alle in 20 Yalm gerechnet): In der Leichtgruppe hätte die Fläche bei Zielen ab 50 % Gesundheit in
+186 von 368 Fällen mehr geheilt, unter 30 % in einem von 23. In der Vollgruppe waren es ab 50 % 111 von 247, unter 30 %
+17 von 49.
+
+**Im Modell** (`heal_policy_model.py --rules`, Regel YIELD; je Lage 6000 Kämpfe von 180 s auf denselben Zufallszahlen,
+gerechnet 24.12.2026; Tote je 100 Kämpfe · Heilzauber je Kampf):
+
+| Lage | ohne | mit | Unterschied der Toten (Standardfehler) |
+|---|---|---|---|
+| Dungeon | 0 · 1,8 | 0 · 1,9 | 0 |
+| Boss, nur angekündigte Treffer | 0 · 12,8 | 0 · 12,3 | 0 |
+| Leichtgruppe, Treffer ohne Vorwarnung | 4,9 · 22,2 | 2,0 · 20,3 | −2,9 (0,5) |
+| Raid | 5,2 · 24,8 | 3,1 · 22,9 | −2,1 (0,3) |
+| Vollgruppe, Treffer auf zwei bis sechs | 104 · 41,5 | 88 · 38,0 | −16,4 (1,4) |
+
+Die Richtung hält, wenn der andere Heiler der alten Regel folgt, ohne Lilien und mit einer um ein Viertel kleineren oder
+größeren Flächenheilung (je 700 Kämpfe). Preis: im Dungeon ein Zehntel Heilzauber je Kampf mehr, und die Überheilung
+steigt um 2 bis 10 Punkte.
+
+**Optionen und Bilanz.**
+- *N, ohne Regel:* mehr Heil-GCDs, also weniger Schaden, und mehr Tote.
+- *Flächenschwelle ab Werk von 65 auf 75 % heben:* im Modell ähnlich gut, ändert aber seine Einstellung (Vorgabe, die
+  Einstellungen zu belassen) und feuert auch, wo die Fläche weniger heilt als die Einzelheilung. Verworfen.
+- *Jeder Tank behält die Einzelheilung:* Der Tank ist oft das tiefste Mitglied; der Gewinn schrumpft auf 28 bis
+  46 %. Seine Heilpriorität (Vorgabe V3) wahrt die dritte Bedingung: Die Fläche geht nur, wenn sie auch ihn über
+  die Schwelle hebt.
+- *Die Regel (gewählt).* Stärke: ein GCD für alle statt je eines. Schwäche: Das Ziel bekommt weniger auf einmal – die
+  halbe Heilung, aber über seine Schwelle. Chance: Je mehr verletzt sind, desto größer der Gewinn; der gesparte GCD ist
+  ein Schadenszauber. Bedrohung: Mitglieder laufen während der Wirkzeit aus dem Radius; dann verlangt die Schwelle im
+  nächsten GCD die nächste Heilung, und niemand steht in der kritischen Klasse.
+
+**Falsifikation.** (1) *Kein Defekt:* widerlegt an den Mitschnitten – in der Hälfte der Einzelheilungen der Leichtgruppe
+ab 50 % hätte die Fläche mehr geheilt. (2) *Option falsch, weil das Ziel danach stirbt:* Das Modell rechnet Treffer ohne
+Vorwarnung und zeigt weniger Tote, weil die übrigen höher stehen; einen Tankbuster fängt die Hilfe davor ab (Konzept 08),
+die kritische Klasse behält die Einzelheilung. (3) *Ausgeliefert, nichts ändert sich:* möglich beim Weisen, der mit
+Eukrasia beginnt (keine Heilmenge), und beim Gelehrten, dessen Fläche 200 bis 240 Potenz heilt; dort gilt die Schwelle.
+Beim Weißmagier und Astrologen zeigt die Spurzeile, ob sie greift. *Rückbau:* der Aufruf im Heilpfad.
+
 ### Die Füllheilung: heilen, wenn nichts anderes zu tun ist
 
 **Was sie tut.** „Use GCD heals when there's nothing else to do" (ab Werk an) läuft am Ende des GCD-Pfads, nach Heilung,

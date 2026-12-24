@@ -757,7 +757,7 @@ internal static partial class StateUpdater
 			return false;
 		}
 
-		if (without > 0f)
+		if (without != 0f)
 		{
 			h *= Math.Max(0f, actual - without) / actual;
 		}

@@ -26,8 +26,8 @@ sind, die durch routinen und ingame auswertungen besser geregelt werden können.
 - **Die Heilschwellen bleiben Einstellungen – gegen Messregeln geprüft, keine ersetzt** (seine Frage vom 31.10.2026;
   „Heilung"; A470). Was das Spiel messen lässt, urteilt schon zur Laufzeit; was bleibt, ist sein Puffer gegen
   Schaden ohne Vorwarnung. Jede gemessene Ersatzregel kostet in einer Lage Leben oder erzwingt eine höhere Sicherheit,
-  als seine Schwellen setzen; eine davon bringt diese höhere Sicherheit etwas billiger als höhere Schwellen und ist als
-  wählbare Haltung offen (TODO, „Heilung: „Heilen, wo die Heilung ganz trifft“ als wählbare Haltung“; „Heilung“).
+  als seine Schwellen setzen. Wer mehr Sicherheit will, hebt die vier Startschwellen um 10 Punkte; das ist so sicher wie
+  die beste Messregel und billiger („Heilung“, A1481).
 - **Die Wiederbelebung wartet ab Werk nicht.** „Raise delay range" steht ab Werk auf 0 bis 0 s; die Wartezeit ist eine
   Tarnung ohne Nutzen im Kampf („Tarnung: Zufallsverzögerungen“; Konzept 11, „Zeitlicher Ablauf: Wirken, Landen, Annehmen“).
 - **Eingeordnet ist der Bestand vom 25.10.2026 im damaligen Profil.** Die übrigen Zahlen, die eine Spieltatsache tragen,
@@ -283,6 +283,7 @@ Prüfung).
   | heilen, wo die Heilung ganz trifft | 0,2 · 26,2 | 2,2 · 32,2 | 75 · 51,2 | 15 · 33 · 41 % |
   | dasselbe nur mit Fähigkeiten und Lilien | 2,7 · 23,7 | 3,0 · 27,7 | 99 · 44,4 | 9 · 24 · 33 % |
   | gelernte Startschwelle je Mitglied | 6,7 · 20,6 | 3,7 · 28,7 | 99 · 43,4 | 4 · 24 · 31 % |
+  | feste Schwellen, Fläche statt Einzelheilung, wo sie mehr heilt | 2,0 · 20,3 | 3,1 · 22,9 | 88 · 38,0 | 10 · 24 · 36 % |
   | nur bei Gefahr | 68 · 17,7 | 57 · 22,8 | 162 · 35,2 | 4 · 20 · 29 % |
 
   Im Dungeon stirbt unter keiner Regel jemand; am Boss mit nur angekündigten Treffern unter keiner außer der gelernten
@@ -297,11 +298,17 @@ Prüfung).
     Schwellen und kostet außerhalb des Dungeons trotzdem 1 bis 3 Heilzauber: Was früh fällt, fehlt später und wird mit Zaubern ersetzt. In der
     Leichtgruppe und bei Treffern auf einen Teil ist es weniger sicher als um 10 Punkte höhere Schwellen. Fähigkeiten nur
     bei vollen Ladungen zu verbrauchen, ändert nichts (im Rauschen).
-  Als Ersatz der Schwellen ist keine davon gebaut: Die gelernte Startschwelle und das Heilen nur bei Gefahr kosten in
+  - Die festen Schwellen mit der Regel „Die Fläche statt der Einzelheilung, wo sie mehr heilt“ (Konzept 07, A1481) sind in
+    jeder Lage mindestens so sicher wie ohne sie und kosten außerhalb des Dungeons weniger Heilzauber. So gelten sie im
+    Plugin; die erste Zeile der Tabelle ist der Vergleich ohne diese Regel.
+  Als Ersatz der Schwellen ist keine Messregel gebaut: Die gelernte Startschwelle und das Heilen nur bei Gefahr kosten in
   einer Lage Leben; „Heilen, wo die Heilung ganz trifft“ zwänge jedem Spieler die höhere Sicherheit auf, die er sonst mit
-  den Schwellen selbst wählt (seine Vorgabe, die Einstellungen zu belassen). *Offen, mit Preis* (TODO, „Heilung:
-  „Heilen, wo die Heilung ganz trifft“ als wählbare Haltung“): Konstruktion: eine Haltung neben den Schwellen, ab Werk
-  aus; Preis: eine weitere Einstellung, und ihr Vorteil gegen höhere Schwellen ist nur im Modell gemessen.
+  den Schwellen selbst wählt (seine Vorgabe, die Einstellungen zu belassen).
+  *Auch nicht als wählbare Haltung* (A1481): Mit der Flächenregel erreichen die vorhandenen Regler dieselbe Sicherheit
+  billiger. Alle vier Startschwellen um 10 Punkte höher (Einzelziel: Fähigkeit 80, Zauber 75; Fläche: Fähigkeit 85,
+  Zauber 75) gegen „Heilen, wo die Heilung ganz trifft“, je 2000 Kämpfe, Tote · Heilzauber: Leichtgruppe 0,3 · 23,3
+  gegen 0,2 · 26,1; Raid 2,6 · 29,3 gegen 2,3 · 32,0; Treffer auf einen Teil 79 · 47,5 gegen 80 · 51,1. Eine eigene
+  Einstellung brächte dem Spieler nichts, was er nicht schon wählen kann.
 - **Je Einstellung:** Die vier Startschwellen bleiben (Haltung gegen Treffer ohne Vorwarnung). Die HoT-Spalte bleibt: Ab
   Werk senkt ein voller HoT die Schwelle der Zauber um 10 Punkte (Einzelziel 65 auf 55, Fläche 65 auf 55), die der
   Fähigkeiten um 5 (Einzelziel 70 auf 65) und 20 (Fläche 75 auf 55); 10 Punkte sind etwa ein Tick von Regena auf einem

@@ -243,9 +243,9 @@ public partial class CustomRotation
 					return act;
 				}
 
-				if (CanHealSingleSpell && CanCastHeals && !RunningSwiftHeldForRaise(false) && HealSingleGCD(out var action))
+				if (CanHealSingleSpell && CanCastHeals && !RunningSwiftHeldForRaise(false) && SingleOrAreaHealGcd(out var action))
 				{
-					return TraceForecastHeal(action, false);
+					return action;
 				}
 
 				IBaseAction.AutoHealCheck = false;

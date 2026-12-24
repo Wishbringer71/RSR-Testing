@@ -37,7 +37,7 @@ internal static partial class StateUpdater
 	/// <see cref="AutoStatus.HealSingleSpell"/> for him - for a reader that weighs one cast against its target.
 	/// </summary>
 	/// <param name="member">The member asked about.</param>
-	/// <param name="without">A share of his maximum HP to leave out of his health.</param>
+	/// <param name="without">A share of his maximum HP to leave out of his health; negative for one a heal would add.</param>
 	internal static bool NeedsSingleHealSpell(IBattleChara member, float without = 0f)
 	{
 		// The cast stop reads it, and its text names the threshold: the heal over time left alone does not count there

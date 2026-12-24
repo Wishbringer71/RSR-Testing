@@ -293,6 +293,16 @@ internal static partial class ActionTooltip
 	}
 
 	/// <summary>
+	/// The potency of the heal <paramref name="actionId"/> gives the moment it lands: its tooltip begins with it. False for
+	/// a heal over time, and where the heal comes with an attack.
+	/// </summary>
+	public static bool TryStatedDirectHeal(uint actionId, out float potency)
+	{
+		potency = 0f;
+		return Text(actionId).StartsWith("Restores", StringComparison.Ordinal) && TryStatedCurePotency(actionId, out potency);
+	}
+
+	/// <summary>
 	/// Every damage potency the tooltip of <paramref name="actionId"/> states, added up: an attack and the additional damage
 	/// it deals after it, as Meteodrive's two hits of 12,000 (concept 25, "PvP: Limit Break", A756). False when it states none.
 	/// </summary>

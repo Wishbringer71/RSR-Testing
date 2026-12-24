@@ -85,14 +85,6 @@ Ort: Zustand Z1 und Invariante 2 des Tankbuster-Plans, Abwehr ohne Heiler.
 Nächster Schritt: Vorlage an ihn im Loop ausarbeiten (seine Präzisierung zu „alles“ gegen die Rangordnung); dann Code.
 Konzept 09, „Die Zustände je Wirken“.
 
-### Heilung: „Heilen, wo die Heilung ganz trifft“ als wählbare Haltung · N
-
-Wer die Gruppe voller halten will, bekommt mit um 20 Punkte höheren Schwellen dieselbe Sicherheit wie mit der Messregel,
-aber mit knapp einem Heilzauber und bis zu 7 Punkten Überheilung mehr.
-Ort: Heilschwellen der Heiler.
-Nächster Schritt: Loop zur Konstruktion im Konzept, dann Code.
-Konzept 18, „Heilung“.
-
 ### Einstellungen von PvP, Masked Carnivale, Blaumagier und Beastmaster einordnen · N
 
 Die Erhebung vom 25.10.2026 hat PvP, den Masked Carnivale und die Rotationseinstellungen von Blaumagier und Beastmaster

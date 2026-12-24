@@ -26,7 +26,10 @@ modelled as an instant single heal, else a spell, for every rule alike.
 
 Rules compared (each healer of the party follows the same one; the co-healer of a full party follows THRESH in the
 second set, since other players' behaviour is never a carrying reason):
-  THRESH   the plugin today at its defaults: the four flags at 70/65 % (single) and 75/65 % (area), each on the
+  YIELD    the plugin: THRESH, and where only the single spell is called for, the area spell in its place when nobody
+           stands in the critical class, it restores more over the party than the single spell on its target, and it lifts
+           that target over the single threshold (concept 07, "Die Fläche statt der Einzelheilung, wo sie mehr heilt")
+  THRESH   the plugin without that rule, at its defaults: the four flags at 70/65 % (single) and 75/65 % (area), each on the
            health forecast for the heal's landing (party_ttk_model.Forecaster, ANCHOR); the area flag on the lowest
            four when more than four members, average under the threshold and spread under 25 %, or three members under
            the single threshold; heal target the lowest forecast under the heal's own ratio of 80 %; the heal ahead of
@@ -58,7 +61,9 @@ Result of --rules (23.12.2026; the figures are in concept 18, "Heilung"): no rul
 price. NEAR is as safe as THRESHHI2 for 1 to 5 spells less a fight and 4 to 10 points less overheal
 (the dungeon apart, 12 more). LEARN is safer in
 the raid and more dangerous in the light party; DANGER loses members in every scenario but the dungeon; NEARFREE is safer
-than THRESH and costs 1 to 3 spells more outside the dungeon; AREAFULL, CAPLILY and CAPALL stay within noise.
+than THRESH and costs 1 to 3 spells more outside the dungeon; AREAFULL, CAPLILY and CAPALL stay within noise. YIELD
+(24.12.2026) is safer than THRESH wherever members die and saves 0.5 to 3.5 spells a fight outside the dungeon, so the
+plugin carries it.
 
 --sample-cap compares, at THRESH on the same seeds, the plugin's correction of the forecast with the variant that
 counts one sample at most up to the factor's upper limit before smoothing. One large hit then no longer sets the factor
@@ -124,7 +129,7 @@ CRITICAL = 0.15
 TANK_MAX = 1.55
 HEALER_MAX = 0.95
 
-RULES = ["THRESH", "THRESHHI", "THRESHHI2", "AREAFULL", "CAPLILY", "CAPALL", "NEARFREE", "NEAR", "LEARN", "DANGER"]
+RULES = ["THRESH", "YIELD", "THRESHHI", "THRESHHI2", "AREAFULL", "CAPLILY", "CAPALL", "NEARFREE", "NEAR", "LEARN", "DANGER"]
 
 
 class Forecaster:
@@ -277,6 +282,16 @@ def flags(party, healer, t, announced):
     return sa > 0, ss > 0, aa, as_, ahead
 
 
+def area_covers_single(party, healer, target, lead):
+    """The area spell restores more than the single one and lifts its target over the single threshold; a member in the
+    critical class keeps the single spell."""
+    single, area_amount = (LILY_SINGLE, LILY_AREA) if healer.lily > 0 else (SPELL, AREA_SPELL)
+    if any(m.alive and m.f.forecast(m.hp, GCD) <= CRITICAL for m in party):
+        return False
+    return (area_effective(party, area_amount) > min(single, target.deficit())
+            and target.f.forecast(target.hp, lead) + area_amount / target.max >= T_SINGLE_SPELL)
+
+
 def heal_target(party, lead, ratio=AUTO_HEAL_RATIO):
     best = None
     for m in party:
@@ -400,10 +415,11 @@ def act(party, healer, t, announced, buster, pending, stats):
     if ss:
         target = heal_target(party, lead_spell, DANGER_LINE if rule == "DANGER" else AUTO_HEAL_RATIO)
         if target is not None:
+            wide = rule == "YIELD" and area_covers_single(party, healer, target, lead_spell)
             if healer.lily > 0:
-                lily(target)
+                lily(None if wide else target, area=wide)
             else:
-                spell(target)
+                spell(None if wide else target, area=wide)
             return
     if rule == "NEARFREE" and healer.lily > 0:
         target = most_lacking(party, LILY_SINGLE)
@@ -702,6 +718,15 @@ def self_test():
                    "T_SINGLE_ABILITY": 0.0, "T_AREA_ABILITY": 0.0})}, 0, 20, [SCENARIOS[3]], 10)
     assert pair["raid", "b"][1:3] == (0.0, 0.0) and pair["raid", "none"][1] > 0, pair
     assert T_SINGLE_SPELL > 0 and SPELL_LEAD == "GCD"
+    # The area spell in place of the single one: a party that fell evenly, yes; one member short of an otherwise full
+    # party, a target too low for the area spell to lift, and a member in the critical class, no.
+    def wide(*health):
+        members = [Member(role) for role in "TDDH"]
+        for member, hp in zip(members, health):
+            member.hp = hp
+        return area_covers_single(members, Healer(3, "YIELD"), min(members, key=lambda x: x.hp), 0.0)
+    cases = [wide(0.68, 0.60, 0.68, 0.70), wide(1.0, 0.60, 1.0, 1.0), wide(0.68, 0.40, 0.60, 0.60), wide(0.68, 0.10, 0.60, 0.60)]
+    assert cases == [True, False, False, False], cases
     # A longer look-ahead never reads a falling member higher.
     healer = Healer(0, "THRESH")
     healer.lily = 1
