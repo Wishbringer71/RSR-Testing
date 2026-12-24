@@ -43192,6 +43192,13 @@ Konzept 03 den Anfang des Punkts „Wann“ entfernt (mein Bearbeitungsskript er
 *Vorhersage:* Nach einem verlorenen Kampf steht in der Spur „cut short, cost you at least … %“; „a rest offered in this run“ steht nie ohne eine Rastfrage im selben Lager.
 *Prüfgrad:* Compile, Wirkkette am Code, Spielblatt; im Spiel nicht beobachtet.
 
+### A1536 · Beastmaster: Warten auf das heilende Horn, TP beim Wechsel, Gefahr über Gebiete (24.12.2026)
+
+*Befund (Audit, drei Stellen):* (1) In Gefahr und ohne Begleiter soll RSR höchstens einen GCD auf das heilende oder schützende Horn warten (A636). `SituationalHorn` meldete das Warten wie „keine Wahl“, und `CallNextHorn` rief das nächste Horn nach der eingestellten Reihenfolge; B2 schickte es gleich wieder fort. (2) „Scheidender Schlag verwirft die TP des Begleiters“: widerlegt. In 494 Einsätzen (Leiste aus Zeile 31, 27 Mitschnitte) stehen die TP nach dem Schlag und nach dem nächsten Ruf weiter, der Ätherstoß legt 24 dazu; ebenso verliert Rallying Cheer ohne Begleiter nichts. Kein Code; Konzept 01 nannte den Verlust an einer Stelle und ist berichtigt. (3) Die Treffer noch geführter Gegner zählten für ihre Art ohne Prüfung des Gebiets; geräumt wurde nur, wenn die Zielliste ganz leer war. Ein Namensvetter aus anderem Inhalt verschob dann das Vorwissen.
+*Behoben:* (1) Das Warten ist eine eigene Antwort und sperrt auch die eingestellte Reihenfolge. (3) `EnemyDanger.Seen` räumt beim Gebietswechsel und am Ende des Kampfs auf; die Messungen der Art bleiben im selben Gebiet.
+*Preis:* (1) bis zu einem GCD ohne Begleiter; dafür spart der andere sein Horn (90 s). (3) keiner.
+*Prüfgrad:* (2) Messung; (1) und (3) Compile und Wirkkette am Code, im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

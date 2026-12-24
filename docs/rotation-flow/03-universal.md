@@ -2097,7 +2097,8 @@ ordnet im Crucible das Blatt, sonst die LP in Punkten, wenigste zuerst. Seine ei
   - *Zeit im Kampf:* seit er in der Gegnerliste steht und kämpft (Kampfkennzeichen), spätestens seit seinem ersten
     Treffer. Grund: Ab dem ersten Treffer gerechnet, zählt gerade der Gegner zu hoch, der eben zum ersten Mal traf – ein
     Treffer von 90 LP nach 10 s Kampf gälte als 36 LP je Sekunde, obwohl er bisher 9 brachte –, und die Einzelzielangriffe liefen jedem
-    neuen Erstschlag nach. Verlässt er mit dir den Kampf, ohne zu fallen, endet seine Messung.
+    neuen Erstschlag nach. Verlässt er mit dir den Kampf, ohne zu fallen, endet seine Messung;
+    kämpft keiner mehr oder wechselst du das Gebiet, enden alle (A1536).
   - *Vorwissen:* zuerst die Art – das Mittel der gemessenen Gegner desselben Namens in diesem Gebiet, in diesem Kampf und
     in früheren, je bis zu ihrem Fall –, sonst das Mittel der übrigen gemessenen Gegner des Kampfs, im Crucible je mit dem
     Verhältnis ihrer Blattwerte umgerechnet (größerer Wert aus Stärke und Intelligenz), wo das Blatt beide führt. Hat
@@ -2119,9 +2120,8 @@ ordnet im Crucible das Blatt, sonst die LP in Punkten, wenigste zuerst. Seine ei
     K9) und der Wurf für den Begleiter (Konzept 21, K8) fragen, wie bald jemand fällt. Für sie zählt weiter die Zeit seit dem ersten
     Treffer: In der Summe überschätzt sie den Strom der nächsten 10 s um 34 %, die Kampfzeit um 13 % (9.143 Zeitpunkte) –
     zu früh gehalten kostet einen Einsatz, zu spät das Leben. Gegen den Riesen-Tunnelwurm (06.11.2026) gab sie nach zwei
-    Treffern 89 LP je Sekunde, die Kampfzeit 44; gemessen waren 65 bis 80. Kardia liest dieselbe Zahl; dort trifft die eine
-    Rechnung so gut wie die andere das Mitglied mit dem meisten Schaden (80 gegen 81 % davon, 1.268 Zeitpunkte aus 18
-    Mitschnitten).
+    Treffern 89 LP je Sekunde, die Kampfzeit 44; gemessen waren 65 bis 80. Kardion folgt den maximalen LP der Angreifer
+    (Konzept 01, Weiser) und liest diese Zahl nur bei Gleichstand.
 - *Vorrang* = Gefahr je Sekunde ÷ Zeit bis zum Fall. Dein Schaden je Sekunde ist für alle Gegner derselbe und fällt aus
   dem Vergleich; es bleiben die LP, im Crucible geteilt durch den Zuschlag der Schwäche (`CrucibleBoard.FallSpeedup`,
   Konzept 21, K3, *Zeit bis zum Fall*). Bei gleicher Gefahr ist das „wenigste LP zuerst", mit der Schwäche der schneller fallende.

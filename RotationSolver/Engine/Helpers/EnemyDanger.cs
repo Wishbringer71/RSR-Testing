@@ -46,6 +46,7 @@ internal static partial class EnemyDanger
 	// their rates, how many, and their hits.
 	private static readonly Dictionary<uint, (double Rate, int Enemies, int Hits)> _byKind = [];
 	private static uint _byKindIn;
+	private static uint _recordsIn;
 
 	private static Record NewRecord(ulong source, IBattleChara? known = null)
 	{
@@ -102,12 +103,21 @@ internal static partial class EnemyDanger
 	{
 		FollowSummons(hostiles);
 		var fighting = DataCenter.InCombat;
+
+		// The records belong to one area: what an enemy of the same name deals in content of another level tells nothing here.
+		if (_recordsIn != DataCenter.TerritoryID)
+		{
+			Clear();
+			_recordsIn = DataCenter.TerritoryID;
+		}
+
 		if (!fighting && _bySource.Count == 0)
 		{
 			return;
 		}
 
 		var now = DateTime.Now;
+		var stillFighting = fighting;
 		foreach (var hostile in hostiles)
 		{
 			if (hostile == null)
@@ -115,6 +125,7 @@ internal static partial class EnemyDanger
 				continue;
 			}
 
+			stillFighting |= hostile.InCombat();
 			if (!_bySource.TryGetValue(hostile.GameObjectId, out var record))
 			{
 				if (!fighting || !hostile.InCombat())
@@ -135,6 +146,12 @@ internal static partial class EnemyDanger
 
 			record.Listed = true;
 			record.Last = now;
+		}
+
+		// The fight is over: the fallen ones' records go to their kinds.
+		if (!stillFighting)
+		{
+			Clear();
 		}
 	}
 

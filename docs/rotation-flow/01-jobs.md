@@ -3139,8 +3139,8 @@ eingearbeitet werden, situationsbezogen"; A487, A488, A522):
       der zweite Zweck, ein freies Horn für B5 (A1260): Kommt ein Boss, heilt die Dressur des Begleiters draußen nicht und
       hast du einen, dessen Dressur heilt, geht der Begleiter draußen einmal je Kampf mit „Lauf“ fort. Sonst ginge er auf
       Stufe 8 bis 17 in den Boss, obwohl B5 einen heilenden setzt (unter Stufe 10 gibt es nur ein Horn, und kein
-      Scheidender Schlag schickt seinen Begleiter fort, R1). Preis: seine gesammelten Begleiter-TP, höchstens eine Dressur;
-      vor einem Rudel bleibt er deshalb draußen. Der Begleiter draußen ist nicht der deiner
+      Scheidender Schlag schickt seinen Begleiter fort, R1). Vor einem Rudel bleibt er draußen.
+      Der Begleiter draußen ist nicht der deiner
       Kinship (`KinshipBattlehorn`): Ihr Ablauf steht still, solange er draußen ist, und sein Horn neu zu rufen nähme
       sie (BossMods BST-Rotation von xan, awgil/ffxiv_bossmod 6e410ef8b, 03.11.2026, Werkzeugquelle). Keine Zuweisung
       wartet auf den Server, er tritt nicht schon ab. Das Spiel nimmt den Befehl an
@@ -3376,7 +3376,10 @@ Beastmaster noch, nicht alle Fähigkeiten stehen am Anfang zur Verfügung.
   einmal Entfesseln oder Borrow. Ab Stufe 30 setzt der Ruf die Abklingzeit von Entfesseln zurück, ab 34 die von Borrow.
 - *Dressur* (3 s): die Instinktfertigkeit des Begleiters, ab 100 Begleiter-TP, Attacke-Wert 500 bis 1.250 (bei neun
   Begleitern 450 bis 1.500) mit den Begleiter-TP; sie gibt das Herz seiner Affinität. Begleiter-TP kommen aus seinen
-  automatischen Angriffen und dem Ätherstoß (Stufe 8) und aus Rallying Cheer.
+  automatischen Angriffen und dem Ätherstoß (Stufe 8) und aus Rallying Cheer. Sie gehören deiner Leiste, nicht dem
+  Begleiter: Nach einem Scheidenden Schlag bleiben sie stehen und stehen dem nächsten offen (494 Einsätze in den
+  Mitschnitten vom 01. bis 22.12.2026, etwa 144 vor dem Schlag samt Ätherstoß und 144 nach dem nächsten Ruf). Ein Begleiter
+  muss deshalb vor dem Abtreten nichts ausgeben, und Rallying Cheer verliert ohne Begleiter nichts (A1536).
 - *Entfesseln* (30 s) und *Borrow* (30 s): je Begleiter verschieden („Die 50 Begleiter“). Beide geben ab Stufe 44 und 46 Lingering
   Vantage für 60 s: Ein Scheidender Schlag in dieser Zeit trifft mit 1.500 statt 1.000 (Trait 749, 750). Bleibt der
   Begleiter länger – langer Einsatz im Zyklus, Gefahr, Deckung –, verfällt es, und der Schlag trifft mit 1.000. *Hingenommen* (A1260): In 26
@@ -3703,7 +3706,7 @@ situation" ordnet die bereiten Hörner nach Lage.
       steht weiter B2 im Augenblick.
   - *Ruf in der Gefahr wartet auf den heilenden oder schützenden Begleiter* (A636; Brett 1, Kampf 5, 06.11.2026). Ist in
     der Gefahr keines dieser Hörner bereit, aber eines innerhalb eines GCD (`DefaultGCDTotal`), ruft RSR kein anderes:
-    B2 schickte es im nächsten Augenblick wieder fort, und sein Horn liefe seine ganze Erholung (90 s, auf dem Brett
+    auch nicht nach der eingestellten Reihenfolge (A1536): B2 schickte es im nächsten Augenblick wieder fort, und sein Horn liefe seine ganze Erholung (90 s, auf dem Brett
     rund 66 s) ohne seinen Einsatz. Die Gefahr zählt für den Ruf auch vor dem Kampf: Stehen deine LP schon unter der
     Linie – im Brett kehren sie zwischen den Kämpfen nicht zurück (Konzept 21, K10) –, kommt schon vor dem Pull einer,
     der heilt oder schützt.

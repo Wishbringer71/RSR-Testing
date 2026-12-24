@@ -28,19 +28,6 @@ Code-Review; was diese finden, kommt wieder hierher und in dieselbe Reihenfolge,
 
 ## Defekte
 
-### Beastmaster: das Warten auf das heilende Horn ruft ein anderes · N
-Ist kein Begleiter da und das heilende oder schützende Horn binnen eines GCD zurück, ruft RSR trotzdem ein anderes und schickt
-dessen Begleiter gleich wieder fort. Ort: `SituationalHorn`, `CallNextHorn`. Nächster Schritt: „warten“ von „keine Wahl“
-trennen. Konzept 01.
-
-### Beastmaster: Scheidender Schlag verwirft gesparte TP des Begleiters · N
-Wartet der TP-Plan mit voller Dressur, kann im selben Durchgang der Begleiter gehen, und seine TP sind weg; Rallying Cheer kann
-ohne Begleiter fallen. Ort: `BST_Reborn.AttackAbility`, `BST_Reborn.Chains.cs`. Nächster Schritt: Loop. Konzept 01.
-
-### Gefahr eines Gegners: gelernte Schläge überleben Kampf und Gebiet · N
-`EnemyDanger.Clear` läuft nicht nach jedem Kampf; ein Gegner gleichen Namens aus leichterem Inhalt senkt die erwartete Gefahr.
-Betrifft Beastmaster und Blaumagier ohne Tank und Heiler. Nächster Schritt: Loop. Konzept 21.
-
 ### Ein landender Treffer löscht andere, die noch unterwegs sind · N
 Sind mehrere Treffer gemeldet, schreibt `ReportedDamage` einen LP-Fall jedem gleich großen oder kleineren gut. Von 270 Lagen in
 27 Mitschnitten, in denen die gemeldeten Treffer zusammen töteten, übersah die Regel 104; Unverwundbarkeit und Heilung kommen

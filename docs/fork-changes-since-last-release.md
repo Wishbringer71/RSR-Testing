@@ -443,6 +443,9 @@ two misses in a row.
   resting at the next campsite.
 - **The Beast Remedy Kit is judged only by an ailment that comes after it.** One that already stood when you used the kit ruled
   it out for the rest of the session.
+- **In danger, RSR waits for the familiar that heals or protects you.** When its horn was less than one GCD away, RSR called
+  another familiar and sent it off again a second later, which spent that horn for 90 s.
+- **Danger measured in one area no longer counts for enemies of the same name in another.**
 
 ## Deep dungeons
 

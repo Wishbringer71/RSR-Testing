@@ -161,12 +161,13 @@ public sealed partial class BST_Reborn
 		act = null;
 		// B5: while an assignment waits for the server, no horn is called, so a call never brings the familiar it replaces.
 		var assigning = BattlehornAssignmentPending;
-		if (ActiveBattlehorn == 0 && !assigning && HornBySituation && SituationalHorn(out act))
+		var waits = false;
+		if (ActiveBattlehorn == 0 && !assigning && HornBySituation && SituationalHorn(out act, out waits))
 		{
 			return true;
 		}
 
-		if (ActiveBattlehorn == 0 && !assigning)
+		if (ActiveBattlehorn == 0 && !assigning && !waits)
 		{
 			act = null;
 
@@ -223,9 +224,11 @@ public sealed partial class BST_Reborn
 		return false;
 	}
 
-	private bool SituationalHorn(out IAction? act)
+	// `waits`: no horn at all for now, unlike a false without it, which leaves the call to the configured order (A1536).
+	private bool SituationalHorn(out IAction? act, out bool waits)
 	{
 		act = null;
+		waits = false;
 		HornOrder? chosen = null;
 		var why = string.Empty;
 		// B2 (A636): the danger counts before the pull too - on a board your HP does not return between fights.
@@ -238,6 +241,7 @@ public sealed partial class BST_Reborn
 		{
 			// A636: one that heals or protects is back within a GCD - another called now would be sent off for it at once,
 			// its horn spent for a second.
+			waits = true;
 			return false;
 		}
 		else if (InDanger && FirstPartlyWardingHorn() is { } weaker)
