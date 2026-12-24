@@ -4046,13 +4046,17 @@ Zeile schreibt. Welche Zeilen eine Regel schreibt, steht in ihrem Konzept (die A
 - *Verzug durch die Bildrate* („Remove framerate-induced cooldown delay“, ab Werk an): Löst das Spiel eine eingereihte
   Aktion erst einen Frame nach dem Ende von Sperre oder Abklingzeit aus, schreibt RSR den Überhang der nächsten
   Abklingzeit und Sperre gut. Gutgeschrieben wird höchstens eine mittlere Frame-Zeit des Gebiets. Das Verfahren stammt
-  von BossModReborn, ohne dessen feste Obergrenze von 100 ms. *Offen, mit Preis* (TODO,
-  „Bildraten-Ausgleich: Obergrenze eine mittlere Frame-Zeit“): Für die Grenze gibt es keinen belegten Grund: Der Server
-  kennt keinen Frame des Clients, weder den mittleren noch einen Ruckler. Nach einem Ruckler von 80 ms bei 60 Bildern je
-  Sekunde schreibt RSR rund 17 ms gut, BossModReborn 80 ms; der nächste GCD kommt mit RSR rund 63 ms später als mit dem
-  Werkzeug, das RSR abschaltet. Ob die größere Gutschrift beim Server trägt, ist unbelegt. Konstruktion: belegen, dass
-  der Server eine um mehr als eine Frame-Zeit frühere Anfrage zurückhält, oder die Grenze am gemessenen Überhang führen
-  und im Modell gegen 100 ms rechnen. Es gilt wie die Verkürzung in PvE und PvP.
+  von BossModReborn, ohne dessen feste Obergrenze von 100 ms. Ein Ruckler darüber hinaus wird nicht gutgeschrieben (A1462):
+  - *Was es kostet:* Sein nächster GCD käme mit der ganzen Gutschrift um den Rest des Rucklers früher, bei 80 ms und 60
+    Bildern je Sekunde um 63 ms. Unter 3.838 eigenen GCDs in gleichmäßiger Folge (30 Mitschnitte) kamen 16 um 70 bis 200 ms
+    später als ihr Takt, Ruckler und alle anderen Ursachen zusammen; der Verlust liegt damit im Mittel unter 1 ms je GCD
+    (unter 0,04 %).
+  - *Was dagegen steht:* Dass der Server einen GCD so viel früher annimmt, ist unbelegt. Unter 54.491 Abständen gleicher
+    GCDs aller Spieler in gleichmäßiger Folge lagen 12 mehr als 70 ms unter dem Takt, und nach 112 verspäteten kam einer
+    entsprechend früher. Eine abgelehnte Anfrage kostet mindestens eine Netzlaufzeit.
+  - *Verworfen:* die feste Grenze von 100 ms; eine gelernte Grenze, die nach einer Ablehnung zurückgeht, weil Mechanik für
+    einen Gewinn dieser Größe nur eine Fehlerquelle ist.
+  Es gilt wie die Verkürzung in PvE und PvP.
 - *Webregel* (`ActionHelper.AbilityClipWindow`, `AbilityWindowFor`): Eine Fähigkeit beginnt nur, wenn ihre Sperre samt
   erwartetem Rest endet, bevor der GCD frei wird.
   - Der erwartete Rest ist das, was der aktuelle Schnitt von den Verzögerungen des Gebiets übrig lässt, als Mittel plus

@@ -14,8 +14,8 @@ public sealed class CooldownDelayTweak
 	/// If > 0 while using an action, cooldown/animation lock will be reduced by this amount as if action was used a bit in the past
 	/// </summary>
 	public float Adjustment { get; private set; }
-	// At most one mean frame of the zone: what a frame costs is credited back, a hitch beyond it is not, as the server knows
-	// nothing of it (A753, measured instead of a set maximum).
+	// At most one mean frame of the zone: what a frame costs is credited back (A753). The rest of a hitch is not: crediting it
+	// would gain under a millisecond per GCD on average, and that the server takes a GCD that much early is not shown (A1462).
 	private static float MaxCooldownAdjust => AnimationLockTweak.MeanFrameTime;
 
 	/// <summary>

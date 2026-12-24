@@ -77,12 +77,6 @@ Mit Tänzer, Barde oder Dragoon und Gelehrtem in der Gruppe steigen Krit- und Di
 Nächster Schritt: messen, ob ein Überschuss wirkt (Mitschnitt aus Kreszentia mit diesen Jobs). Konzept 03, „Ein Verstärker,
 der ihm folgt: Phantom Aim“.
 
-### Bildraten-Ausgleich: Obergrenze eine mittlere Frame-Zeit · N
-
-Nach einem Ruckler schreibt RSR höchstens eine mittlere Frame-Zeit gut, BossModReborn bis 100 ms; der nächste GCD kommt
-mit RSR später, ohne belegten Grund für die Grenze. Nächster Schritt: Verhalten des Servers belegen oder die Grenze am
-Überhang führen, im Modell gegen 100 ms. Konzept 03, „Weben, Animationssperre und Latenz“.
-
 ### Webregel: festes Fenster von 0,5 s vor der ersten Messung · N
 
 Vor der ersten Antwort auf eine Sofortaktion im Gebiet rechnet die Webregel mit 0,5 s statt der üblichen 0,6 s; eine Fähigkeit in dieser Lücke verschiebt den GCD um bis zu 0,1 s plus Rest, höchstens einmal je Gebiet (vor allem Magier nach einem gewirkten Opener). Nächster Schritt: Loop zum Fenster des vorigen Gebiets bis zur ersten Messung. Konzept 03, „Weben, Animationssperre und Latenz“.

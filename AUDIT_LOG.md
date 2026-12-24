@@ -42594,6 +42594,10 @@ Konzept 03 den Anfang des Punkts „Wann“ entfernt (mein Bearbeitungsskript er
 
 *Nur Konzept und Kommentar des Prüfskripts.* Die 25 Wörter des Windows UX Guide stehen dort unter den Infotips des Startmenüs und der Systemsteuerung, nicht als Grenze für jeden Infotip (Seite wörtlich gelesen am 24.12.2026); allgemein gilt nur, große Infotips zu vermeiden und sie zu gliedern. Konzept 03 zitierte den Satz ohne diesen Geltungsbereich, die TODO-Prämisse war damit falsch. Eine Einstellung nennt Wirkung, Grenze und den Zustand ohne sie; drei Zeilen zu je 25 Wörtern bleiben. *Verworfen:* 25 Wörter für den ganzen Text, dann fiele die Grenze oder „Off:“ weg. *Prüfgrad:* Quelle gelesen, Prüfskript unverändert streng.
 
+### A1462 · Bildraten-Ausgleich: Ein Ruckler über die mittlere Frame-Zeit hinaus wird weiter nicht gutgeschrieben (24.12.2026)
+
+*Nur Konzept und Kommentar.* Gemessen an 30 Mitschnitten, je Spieler Abstände desselben GCDs in gleichmäßiger Folge: Von 3.838 eigenen kamen 16 um 70 bis 200 ms zu spät, aus allen Ursachen zusammen; mehr als 1 ms je GCD (0,04 %) ist mit einer größeren Gutschrift nicht zu holen. Ob der Server einen GCD so viel früher annimmt, ist unbelegt: Unter 54.491 Abständen aller Spieler lagen 12 mehr als 70 ms unter dem Takt, nach 112 verspäteten GCDs folgte einer entsprechend früher. *Verworfen:* 100 ms wie BossModReborn; eine Grenze, die aus Ablehnungen lernt. Der frühere Grund im Kommentar („der Server weiß davon nichts“) trug nicht, weil er für den mittleren Frame ebenso gälte. *Prüfgrad:* Messung an Mitschnitten; ob die zwölf kurzen Abstände von einem Werkzeug mit größerer Gutschrift stammen, ist unbekannt.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
