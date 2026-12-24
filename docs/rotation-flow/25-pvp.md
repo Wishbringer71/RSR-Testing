@@ -418,14 +418,14 @@ mit einer Bedingung je Art:
   LP und Barriere zusammen über seinen maximalen LP liegen, überlebt. Es scheidet deshalb als Ziel aus, und ein anderer
   Gegner mit Kuzushi bekommt den Schlag. Preis: Fällt die Barriere erst nach Ablauf von Kuzushi, bleibt die Leiste voll.
   *Meteodrive tötet mit 24.000 (A1492):* Beide Teile zählen, denn das Ziel kann den zweiten nicht abwenden: Es handelt
-  unter dem Zustand 3 s lang gar nicht, nichts entfernt ihn, und der volle Schaden trifft auch ein Ziel unter Guard
-  (consolegameswiki, „Meteodrive (PvP)“, 24.12.2026 wörtlich gelesen; Community-Quelle, der Wirktext nennt nur „unable to
-  move“). Recuperate und Guard des Ziels scheiden damit aus. *Optionen:* (0) 24.000, geltend. (A) nur 12.000: ließe jedes
+  unter dem Zustand 3 s lang gar nicht (Statusblatt 3174: „Unable to move or execute actions.“). Nichts entfernt ihn, und der
+  volle Schaden trifft auch ein Ziel unter Guard (beides consolegameswiki, „Meteodrive (PvP)“, 24.12.2026 wörtlich gelesen;
+  Community-Quelle). Recuperate und Guard des Ziels scheiden damit aus. *Optionen:* (0) 24.000, geltend. (A) nur 12.000: ließe jedes
   Ziel zwischen 12.000 und 24.000 LP leben. (B) 12.000, sobald ein gegnerischer Heiler nahe steht: Der steht in fast jedem
   Mannschaftskampf nahe, also käme es (A) gleich. *Preis von (0):* Heilt ein Mitspieler das Ziel in den 3 s über den Rest, überlebt
   es; es war dann 3 s ausgeschaltet, und deine Gruppe konnte es derweil treffen. *Falsifikation:* (1) *Kein Defekt:* trifft zu, die
   Regel stimmt. (2) *Option falsch:* wenn das Ziel doch handeln kann; dann hält Recuperate (16.000) es am Leben, und es
-  gälte 12.000. Zwei Seiten derselben Quelle nennen die Handlungsunfähigkeit („Meteodrive (PvP)“, „Guard (PvP)“); im Spiel ist sie hier nicht beobachtet. (3) *Ausgeliefert, und nichts ändert
+  gälte 12.000. Das Statusblatt schließt es aus. (3) *Ausgeliefert, und nichts ändert
   sich:* gewollt.
 - *Auf ein Ziel gerichtet* (das Blatt erlaubt ein feindliches Ziel mit Reichweite): World-swallower, Afflatus Purgation,
   Southern Cross, Primal Scream: auf ein Ziel, das sie in jedem Fall trifft. Southern Cross geht auch unter ein Mitglied
@@ -560,17 +560,18 @@ Ziel. Erhoben an den Wirktexten aller 21 Jobs (Job-Guide) und den PvP-Rotationen
   1. Das Ziel stirbt an dem Treffer (Schaden je Potenz wie bei den Hinrichtungen, „PvP: Limit Break“), ohne Guard.
   2. Es greift dich oder ein Mitglied in der kritischen Klasse an, abgelesen an seinem Ziel: Der Stoß nimmt dem Nahkämpfer
      die Reichweite und dem Fernkämpfer (25 y) meist auch.
-  3. Es steht unter Guard, und ein Mitglied der Gruppe mit Fernangriffen (Heiler, Magier, physischer Fernkämpfer) erreicht
-     den Ort, an den der Stoß es trägt, binnen 25 y: Der Guard ist weg, und das Ziel bleibt angreifbar.
+  3. Es steht unter Guard (A1493): Guard hebt den Stoß auf (Statusblatt 3054: Rückstöße „are nullified“), Full Swing nimmt nur
+     den Guard, und das Ziel steht ungeschützt in deiner Reichweite (consolegameswiki, Seite zu Full Swing, 24.12.2026 wörtlich
+     gelesen: kein Stoß gegen ein Ziel unter Guard; Community-Quelle).
   4. Ein Zustand hebt Rückstöße auf (Resilience, Swift, Inner Release, Hardened Scales, Meikyo Shisui): Es bleibt stehen, und
-     der Schaden kostet nichts. Guard zählt hier nicht, weil Full Swing ihn entfernt.
+     der Schaden kostet nichts.
 
   Drückst du Full Swing selbst, geht es auf jedes Ziel.
   *Optionen:* (0) Nullvariante, sobald bereit: Alle 30 s verliert die Gruppe ihr Ziel an den Rückstoß, oft das angeschlagene.
   (A) nie: Guard des Gegners und der Angreifer auf ein sterbendes Mitglied bleiben stehen. (B) gebaut: nach den vier Fällen.
-  *Preis:* Der Schaden von Full Swing fehlt in den übrigen Lagen. Dass die Fernkämpfer in Fall 3 wirklich nachsetzen, ist eine
-  Annahme; ohne sie hat der Gegner seinen Guard verloren und steht 30 y weit weg. Ob ein Ziel unter Guard gestoßen wird oder
-  Guards Immunität gegen Rückstoß noch gilt, sagt kein Text; bleibt es stehen, verlangt Fall 3 mehr als nötig. Den Stoß von
+  *Preis:* Der Schaden von Full Swing fehlt in den übrigen Lagen. Verlangte Fall 3 einen Fernkämpfer, der das
+  gestoßene Ziel noch erreicht, bliebe der Guard ohne einen stehen, obwohl das Ziel sich nicht bewegt. Entfernte das Spiel den
+  Guard doch vor dem Stoß, stünde das Ziel 30 y weit weg, ungeschützt nur für Fernkämpfer. Den Stoß von
   einem Ziel des Modus herunter (Kristall) oder über eine Kante erkennt RSR nicht; das bleibt dein Tastendruck.
   *Falsifikation:* (1) *Kein Defekt:* widerlegt, der Text nennt 30 Yalm, die Reichweite eines Nahkämpfers ist 5. (2) *Option
   falsch:* wenn 8.000 Schaden mehr wert sind als das Ziel in Reichweite; ein ausgelassener eigener Schlag gleicht sie aus,

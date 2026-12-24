@@ -4066,16 +4066,6 @@
    "reason": "Rows of the game's Status sheet, each read by its English text; identities, not tuned values."
   },
   {
-   "file": "RotationSolver/Rotations/Core/CustomRotation_Actions.FullSwing.cs",
-   "code": "private const float RangedReach = 25f;",
-   "values": [
-    "25"
-   ],
-   "status": "exception",
-   "loop": "A1346",
-   "reason": "The range the action sheet gives the filler attacks of healers, casters and physical ranged jobs; the client gives no range for the job of another player, and reading one action per job would only repeat this figure."
-  },
-  {
    "file": "RotationSolver/Engine/Helpers/StatusCountdown.cs",
    "code": "private const float HurriedPace = 5f;",
    "values": [

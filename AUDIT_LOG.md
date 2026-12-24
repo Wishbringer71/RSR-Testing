@@ -42785,6 +42785,16 @@ Konzept 03 den Anfang des Punkts „Wann“ entfernt (mein Bearbeitungsskript er
 *Vorhersage:* In PvP geht Zantetsuken nie auf ein Ziel mit vollen LP und Barriere; ein ACT-Mitschnitt zeigt LP und Schildwert vor dem Treffer. Im Mitschnitt führt ein von Meteodrive getroffener Gegner 3 s lang keine Aktion aus; tut er es doch, gilt 12.000.
 *Prüfgrad:* statisch, Compile. Im Spiel nicht beobachtet.
 
+### A1493 · PvP: Full Swing nimmt jedem Ziel in Reichweite den Guard, ohne einen Fernkämpfer abzuwarten (24.12.2026)
+
+*Befund:* A1346 nahm an, Full Swing könne ein Ziel unter Guard 30 Yalm wegstoßen, und verlangte deshalb ein Mitglied mit Fernangriffen, das es dort noch erreicht. Ohne eines blieb der Guard stehen.
+*Ergebnis:* Guard hebt Rückstöße auf (Statusblatt 3054), und die Wiki-Seite zu Full Swing nennt gegen ein Ziel unter Guard nur das Entfernen, keinen Stoß (consolegameswiki, wörtlich gelesen; Community-Quelle). Das Ziel bleibt in Reichweite des Tanks.
+*Behoben:* Full Swing geht auf jedes Ziel unter Guard. Die Berechnung des Landeorts entfällt.
+*Preis:* Entfernte das Spiel den Guard doch vor dem Stoß, stünde das Ziel 30 Yalm weit weg.
+*Ergänzt zu A1492:* Dass das Ziel von Meteodrive nicht handeln kann, belegt auch das Statusblatt (3174: „Unable to move or execute actions.“).
+*Vorhersage:* Im ACT-Mitschnitt folgt auf Full Swing gegen ein Ziel mit Status 3054 das Ende des Status ohne Ortswechsel um 30 Yalm.
+*Prüfgrad:* statisch, Compile. Im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
