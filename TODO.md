@@ -30,15 +30,6 @@ Code-Review; was diese finden, kommt wieder hierher und in dieselbe Reihenfolge,
 
 ## Offene Arbeit
 
-### Beastmaster: Schildansturm mit Ladungen gegen die Vorgabe zu Anstürmen der Tanks · N
-
-Der Schildansturm geht ab Werk mit jeder Ladung als Schaden; seine Vorgabe vom 20.11.2026 lässt Anstürme mit Ladungen
-nur hinter einer Option zu, weil die Ladung für den Weg zum nächsten Rudel fehlt, seine Vorgabe vom 04.11.2026 verlangt
-den Schildansturm auf das Rudel. Upstream (8f258dbc5) gibt ohne Begleiter draußen auf einen Gegner nur die Ladung aus,
-die sonst verfiele; das gehört in dieselbe Frage. Im Kampf: nach einem Rudel keine Ladung für den Weg. Nächster Schritt:
-Vorlage an ihn nach dem Loop (Problem, Empfehlung, Begründung, Plateau), nach Abarbeitung des TODO. Konzept 01,
-Beastmaster, W5.
-
 ## Technische Schuld
 
 Ohne Wirkung im Kampf oder bewusst eingegangen; je Kosten und Auflösungsbedingung.

@@ -680,11 +680,13 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 
 		// W5 (concept 01, A524, A525): Shield Charge on a pack before the actions that come back within seconds - 300 on
 		// every enemy within 6 y of the target, on a 60 s recast; within 3 y, on the enemy in
-		// the middle of the pack, so it reaches the most, every charge. On one enemy it stays last, as before.
-		if (ShieldChargePvE.CanUse(out act, usedUp: true)
+		// the middle of the pack, so it reaches the most. One charge stays for the way to the next pack (A1529). On one
+		// enemy it stays last.
+		if (ShieldChargeFree
+			&& ShieldChargePvE.CanUse(out act, usedUp: true)
 			&& ShieldChargePvE.Target.AffectedTargets is { Length: > 1 } hit)
 		{
-			TraceHorn($"Shield Charge on {ShieldChargePvE.Target.Target?.Name}: {hit.Length} enemies in its reach");
+			TraceHorn($"Shield Charge on {ShieldChargePvE.Target.Target?.Name}: {hit.Length} enemies in its reach, {ShieldChargePvE.Cooldown.CurrentCharges} of {ShieldChargePvE.Cooldown.MaxCharges} charges{(ShieldChargeWayFollows ? string.Empty : ", no way follows")}");
 			return true;
 		}
 
@@ -835,7 +837,7 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 			return true;
 		}
 
-		if (ShieldChargePvE.CanUse(out act, usedUp: CurrentPet != BeastmasterPet.None))
+		if (ShieldChargeFree && ShieldChargePvE.CanUse(out act, usedUp: CurrentPet != BeastmasterPet.None))
 		{
 			return true;
 		}
@@ -1675,56 +1677,6 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 	private bool _counting;
 	private string _chargeHeld = string.Empty;
 
-	// W5 (A525, A528): Shield Charge stands ready with more than one enemy within reach and does not go - why, once per
-	// fight and kind of reason, with the values at that moment. On 04.11.2026 it stood so for 23 s in a pull in the South
-	// Shroud, and the files could not say why; the line then came 1,051 times in one afternoon, because the distance it
-	// names changed every frame.
-	private void WatchChargeHeld()
-	{
-		if (!InCombat || !ShieldChargePvE.EnoughLevel || !ShieldChargePvE.Cooldown.HasOneCharge || NumberOfHostilesInRange <= 1)
-		{
-			return;
-		}
-
-		string kind;
-		string why;
-		if (!ShieldChargePvE.IsEnabled)
-		{
-			kind = why = "the action is switched off in RSR";
-		}
-		else if (Service.Config.AoEType != RotationSolver.Configuration.ConfigTypes.AoEType.Full)
-		{
-			kind = "AoE setting";
-			why = $"the AoE setting is {Service.Config.AoEType}";
-		}
-		else if (!ShieldChargePvE.CanUse(out _, usedUp: true))
-		{
-			var nearest = float.MaxValue;
-			foreach (var hostile in DataCenter.AllHostileTargets)
-			{
-				if (hostile != null && !hostile.IsDead)
-				{
-					nearest = Math.Min(nearest, hostile.DistanceToPlayer());
-				}
-			}
-
-			kind = "no target";
-			why = $"no target it may take: nearest enemy {nearest:F1} y, melee range {DataCenter.JobRange:F0} y, no new "
-				+ $"enemies {Service.Config.NoNewHostiles}, else BossModReborn's dash check or the action's own conditions";
-		}
-		else
-		{
-			kind = "reach";
-			why = $"its target reaches {ShieldChargePvE.Target.AffectedTargets?.Length ?? 0} enemy";
-		}
-
-		if (kind != _chargeHeld)
-		{
-			_chargeHeld = kind;
-			DefenseTrace.Line($"Shield Charge held with {NumberOfHostilesInRange} enemies in range: {why}");
-		}
-	}
-
 	private static readonly ActionID[] CountedActions = [ActionID.ShieldChargePvE, ActionID.BorrowPvE, ActionID.BeastskinPvE,
 		ActionID.VileskinPvE, ActionID.CloudSkimPvE, ActionID.SeedsowerPvE, ActionID.QuellingWavePvE, ActionID.ScaleskinPvE,
 		ActionID.SoulCrushPvE, ActionID.ScouringAshPvE];
@@ -1774,7 +1726,8 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 
 			_lastUseSeen = newest;
 
-			if (ShieldChargePvE.EnoughLevel && ShieldChargePvE.Cooldown.HasOneCharge && NumberOfHostilesInRange > 1)
+			if (ShieldChargePvE.EnoughLevel && ShieldChargePvE.Cooldown.HasOneCharge && ShieldChargeFree
+				&& NumberOfHostilesInRange > 1)
 			{
 				_chargeIdle += (float)(now - _lastCount).TotalSeconds;
 			}

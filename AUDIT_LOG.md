@@ -43115,6 +43115,17 @@ Konzept 03 den Anfang des Punkts „Wann“ entfernt (mein Bearbeitungsskript er
 *Vorhersage:* `living-dead-not-a-cover`.
 *Prüfgrad:* Modell (`tankbuster_model.py`, O13: 900 Läufe ohne Sturz; mit dem alten Verhalten 368 Stürze, obwohl ein Bündel gereicht hätte), Compile; im Spiel nicht beobachtet, von keinem unabhängigen Prüfer gelesen.
 
+### A1529 · Schildansturm: Eine Ladung bleibt für den Weg zum nächsten Rudel (24.12.2026)
+
+*Befund:* Der Schildansturm ging mit jeder seiner drei Ladungen als Schaden. Schon ein Rudel konnte alle drei nehmen, dann fehlte er bis zu 60 s für den Weg zum nächsten.
+*Entschieden ohne Vorlage:* Seine Vorgabe vom 04.11.2026 verlangt den Ansturm auf das Rudel, die vom 20.11.2026 die Ladung für den Weg. „Jede Ladung ins Rudel“ stand nur in meiner Fassung von Konzept 01, nicht in seinem Wortlaut; ohne sie widersprechen sich beide nicht.
+*Behoben:* Von mehreren Ladungen geht die letzte nicht als Schaden (`ShieldChargeFree`). Alle gehen im Crucible und solange ein Boss nach Rang kämpft, weil bis zum Ende des Kampfes kein Weg folgt. Unter Stufe 36 gibt es nur eine Ladung; sie geht wie bisher. Von Hand und per Vorwärts-Befehl geht jede.
+*Verworfen:* eine Option, ab Werk aus, wie bei den vier Tanks (dem Rudel fehlte je Minute ein Flächentreffer von 300); nur die Ladung, die sonst verfiele (auf dem Weg verfiele Ladezeit).
+*Preis:* einmal je Reihe von Rudeln ein Einsatz, 300 je Gegner.
+*Daten:* In seinen 27 Mitschnitten steht der Schildansturm nur im Crucible (931 Einsätze); für die übrige Welt gibt es keinen.
+*Vorhersage:* `shield-charge-keeps-one`.
+*Prüfgrad:* Compile, statisch; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

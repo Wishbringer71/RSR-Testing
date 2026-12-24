@@ -678,6 +678,13 @@
   "match": "tankbuster #[0-9]+: Living Dead stands, but (no enemy in reach of his weaponskills|he cannot act|a downtime is announced before Walking Dead could end|no healer in reach who can act) - the plan keeps him above zero$"
  },
  {
+  "id": "shield-charge-keeps-one",
+  "archive": "A1529",
+  "kind": "each",
+  "situation": "Shield Charge on .+ enemies in its reach",
+  "match": "enemies in its reach, ([23] of [23] charges|1 of 1 charges|[0-3] of [0-3] charges, no way follows)$"
+ },
+ {
   "id": "bell-follow-up-not-chosen",
   "archive": "A1207",
   "kind": "absent",

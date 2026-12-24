@@ -2661,7 +2661,7 @@
       "RotationSolver/RebornRotations/Limited Jobs/BST_Reborn.cs"
      ],
      "goal": "Der Bestienmeister schickte seinen Begleiter fort, obwohl dessen Dressur noch ausstand, und verbrauchte alle Ladungen Shield Charge auch ohne Begleiter; beides soll erst nach der Dressur beziehungsweise nur mit Begleiter geschehen.",
-     "fork": "Die Ladungsbedingung der Dressur steht wörtlich am HEAD, daneben verlangt der Fork, dass ein anderes Horn bereit ist und sein Begleiter sofort folgen kann. Shield Charge fällt am Einzelziel mit derselben Bedingung, am Rudel davor mit jeder Ladung.",
+     "fork": "Die Ladungsbedingung der Dressur steht wörtlich am HEAD, daneben verlangt der Fork, dass ein anderes Horn bereit ist und sein Begleiter sofort folgen kann. Shield Charge fällt am Einzelziel mit derselben Bedingung, am Rudel davor; eine Ladung bleibt für den Weg zum nächsten Rudel, außer im Crucible und am Boss (A1529).",
      "better": "Upstreams Reihenfolge – erst der Nutzen des Begleiters, dann sein Rückzug – ist richtig und bleibt die erste von drei Bedingungen des Forks.",
      "synergy": "Zusammen verhindern sie die Lücke, die jede für sich offen lässt: Die Dressur ist genutzt, und es steht trotzdem kein Kampf ohne Begleiter an, weil der nächste erst gerufen werden muss.",
      "counter": "Stärkster Einwand: Wartet Scheidender Schlag auf ein bereites Horn, verfällt sein Schaden, wenn der Kampf vorher endet. Diesen Fall führt der Fork gesondert (Endkampf eines Bretts, gemessene Restzeit der Gruppe), daher trägt der Einwand nicht.",

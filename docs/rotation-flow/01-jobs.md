@@ -84,7 +84,7 @@ nicht, und RSR schreibt keine Zeile dazu.
 | wie B5 | Am Pull steht ein Begleiter mit One with Nature | „Rückzug vor dem nächsten Kampf“ | A681, A683 (30 Rückzüge, 08.11.2026) | Zeile „beastmaster: Away did not retreat …“ |
 | Sicherheit vor Schaden (CLAUDE.md, „Spielweise“) | In der Gefahr ruft RSR zuerst einen Begleiter, der heilt oder schützt, und hält ihn, solange du ohne ihn vor der Entlastung fällst | „Was gilt“, B2; A636, A639, A642 | A624, A636; `bst_horn_model.py` | Mitschnitt mit Beastmaster: nach einem LP-Verlauf in der Gefahr (LP des Ziels in den Zeilen 21 und 22 auf ihn) ist der nächste Ruf eines Horns der eines Begleiters, der heilt oder schützt (Name des Begleiters in Zeile 03) |
 | Text der Einstellung „Only use damaging gap closers within this distance" bindet | Kein Ansturm über die Einstellung hinaus, außer von Hand, Vorwärts-Befehl, Countdown | W2 | A486; Konzept 03, „Abstand für Sprungangriffe“ | Abstand zwischen Spieler und Ziel aus den Positionsfeldern jeder Zeile 21 eines Ansturms gegen die Einstellung; von Hand gedrückt trennt der Mitschnitt nicht |
-| „ansturm unter 3y nutzen, auf den gegner in der mitte der gruppe“ (04.11.2026, Entscheidung B) | Schildansturm bis 3 y auf das Ziel, dessen 6 y die meisten Gegner erreichen | W5 | A524, A529 | Haltezeile |
+| „ansturm unter 3y nutzen, auf den gegner in der mitte der gruppe“ (04.11.2026, Entscheidung B) | Schildansturm bis 3 y auf das Ziel, dessen 6 y die meisten Gegner erreichen; eine Ladung bleibt für den Weg zum nächsten Rudel | W5 | A524, A529, A1529 | Haltezeile |
 | keine eigene; sein Auftrag vom 02.11.2026 | Zweig 2 schließt nie weniger absichtliche Glieder als die feste Reihenfolge | „Kompass: Dressur und Axt im Uhrzeigersinn“ | A487; `bst_compass_model.py` | Mitschnitt mit Beastmaster: die Folge der Zeilen 21 von Dressur und Axt mit den Herzen (Zeilen 26 und 30) je Kompass; Zahl der absichtlichen Glieder gegen die feste Reihenfolge in `bst_compass_model.py` |
 | keine eigene; TODO-Punkt „Beastmaster: Ketten aus mehr als einer Kombo“ (A885) | Rally und Rallying Cheer tragen eine Kette über mehr als eine Kombo | „Ketten: Rally und Rallying Cheer tragen die Kette weiter“ | A886 | Spurzeile „bst chain: …“, Vorhersage `bst-chain-carried` (`predictions/2026-11-18.json`) |
 | „aufbau einer richtigen umfassenden schadensrotation so wie bei anderen jobs“ (18.11.2026) | Die Äxte warten auf einen Abschluss, wenn 1.200 · n + K > 1.000 + 2,5 · K und das Rudel lange genug lebt | „Die Rotation als Ganzes: Wann die TP in Äxte gehen und wann in den Abschluss“ | A889 | Spurzeile „bst finisher: axes held …“, Vorhersage `bst-finisher-hold-line-form` (ebenda) |
@@ -4236,21 +4236,30 @@ endet, bevor der GCD frei wird.
   den gegner in der mitte der gruppe, so dass großmöglichster schaden auf die höchste gegnerzahl gewirkt werden kann";
   A524, A525). Schildansturm (Action 44893, ab Stufe 24, 60 s, ab Stufe 36 drei Ladungen) trifft das Ziel und jeden
   Gegner bis 6 y darum mit 300. *Gilt:*
-  - Trifft er mehr als einen Gegner, kommt er nach dem Abschluss und vor Dressur und Äxten, mit jeder Ladung; auf einen
-    Gegner bleibt er zuletzt, und ohne Begleiter draußen hält er dort Ladungen zurück (Upstream 8f258dbc5). Gemessen am
-    Code (19.12.2026): Ohne Begleiter draußen gibt er auf einen Gegner nur die Ladung aus, die sonst verfiele – er geht
-    erst, wenn alle Ladungen bis zum Ende des laufenden GCD wieder voll wären, oder wenn der Kampf endet, bevor die
-    gehaltenen Ladungen gingen (`CanUse` ohne `usedUp`); mit Begleiter draußen geht jede Ladung auch auf einen Gegner.
-    Wofür Upstream die Ladungen hält, sagt seine Commit-Nachricht nicht; [Schätzung: für den Weg zum nächsten Rudel,
-    solange kein Begleiter kämpft]. Das gehört zur Frage unter „Offen: seine Vorgabe zu Anstürmen mit Ladungen“ und in
-    deren TODO-Punkt.
-  - *Offen: seine Vorgabe zu Anstürmen mit Ladungen.* Seine Vorgabe vom 20.11.2026 (Konzept 02,
-    „Ansturm der Tanks im Kampf“) lässt einen Ansturm mit Ladungen im Kampf als Schaden nur hinter einer Option zu, ab
-    Werk aus, weil die Ladung für den Weg zum nächsten Rudel fehlt. Der Schildansturm hat ab Stufe 36 drei Ladungen und
-    geht hier ab Werk mit jeder als Schaden; der Beastmaster zieht allein von Rudel zu Rudel, der Grund der Vorgabe
-    trifft ihn ebenso. Dagegen steht seine Vorgabe vom 04.11.2026 für genau diese Aktion („ansturm unter 3y nutzen“) mit
-    seiner Entscheidung B. Bis zu seiner Entscheidung gilt die Vorgabe vom 04.11.2026. TODO,
-    „Beastmaster: Schildansturm mit Ladungen gegen die Vorgabe zu Anstürmen der Tanks“.
+  - Trifft er mehr als einen Gegner, kommt er nach dem Abschluss und vor Dressur und Äxten; auf einen Gegner bleibt er
+    zuletzt.
+  - *Eine Ladung bleibt für den Weg.* Von mehreren Ladungen geht die letzte nicht als Schaden, damit der Ansturm zum
+    nächsten Rudel bereitsteht, sobald dieses liegt; der Beastmaster zieht allein von Rudel zu Rudel. Alle Ladungen gehen,
+    wo bis zum Ende des Kampfes kein Weg folgt: im Crucible und solange ein Boss nach Rang kämpft (`BossInCombat`).
+    Unter Stufe 36 gibt es nur eine Ladung; sie geht wie bisher.
+  - *Zwei Vorgaben, beide erfüllt:* „ansturm unter 3y nutzen“ (04.11.2026) verlangt den Schaden auf das Rudel, die
+    Vorgabe zu Anstürmen der Tanks (20.11.2026, Konzept 02, „Ansturm der Tanks im Kampf“) die Ladung für den Weg.
+    Dass jede Ladung ins Rudel geht, verlangt keine von beiden. Von Hand, per Vorwärts-Befehl und im Countdown geht jede
+    Ladung.
+  - *Optionen:* (0) jede Ladung als Schaden: Schon im ersten Rudel können alle drei gehen, dann fehlt sie bis zu 60 s für den Weg.
+    (A) als Schaden nur hinter einer Option, ab Werk aus, wie bei den vier Tanks: Dem Rudel fehlen je Minute 300 auf jeden
+    Gegner; die Tanks verlieren dabei Schaden auf ein einzelnes Ziel, der Beastmaster eine seiner Flächen. (B) nur die Ladung,
+    die sonst verfiele: Gleicher Schaden je Minute, solange immer ein Rudel steht; läuft er, während alle drei voll sind,
+    verfällt Ladezeit. (C) gebaut: eine behalten; bis zu zwei stehen für das Rudel bereit, und auf dem Weg lädt er weiter.
+  - *Preis:* einmal je Reihe von Rudeln ein Einsatz (300 je Gegner), denn die übrigen Ladungen laden im selben Takt nach.
+    Nutzt er die gehaltene für den Weg und landet im Rudel, trifft sie dort ebenso mit 300; dann kostet sie nichts.
+  - *Ein einzelner Gegner ohne Begleiter draußen* bekommt nur die Ladung, die sonst verfiele: Der Ansturm geht erst, wenn
+    alle Ladungen bis zum Ende des laufenden GCD wieder voll wären, oder wenn der Kampf endet, bevor die gehaltenen
+    gingen (`CanUse` ohne `usedUp`; Upstream 8f258dbc5).
+  - *Falsifikation:* (1) *Kein Defekt:* Drei Ladungen reichen für den Weg auch so – nicht, wenn schon das erste
+    Rudel alle drei nimmt und die nächste 60 s braucht. (2) *Option falsch:* Er nutzt den Ansturm nie für den Weg –
+    dann kostet die Regel den einen Einsatz, mehr nicht. (3) *Ausgeliefert, und nichts ändert sich?* Im Crucible und am
+    Boss mit Absicht; sonst nennt die Haltezeile die gehaltene Ladung.
   - Nur auf Gegner bis zur Nahkampfreichweite des Jobs (3 y, `DataCenter.JobRange`), unabhängig von der Einstellung aus
     W2 (seine Entscheidung B vom 04.11.2026: „schildansturm entscheidung b"; A529): Steht sie tiefer, etwa auf 0 y,
     springt der Schildansturm dennoch bis 3 y; steht sie höher, nie weiter als 3 y. Alle anderen Anstürme halten die
@@ -4273,7 +4282,7 @@ endet, bevor der GCD frei wird.
     Fläche ausgewichen ist, wenn BossModReborn die Fläche nicht kennt.
   - *Haltezeile:* Liegt er bereit, mit mehr als einem Gegner in Reichweite, und kommt nicht, schreibt RSR einmal je
     Kampf und Art des Grundes (nicht je Wortlaut, weil der den Abstand nennt, der sich jeden Frame ändert; A528), woran es
-    liegt – ausgeschaltet, AoE-Einstellung, kein erlaubtes Ziel (mit Abstand zum nächsten
+    liegt – ausgeschaltet, AoE-Einstellung, die gehaltene Ladung, kein erlaubtes Ziel (mit Abstand zum nächsten
     Gegner, Nahkampfreichweite, Abstandseinstellung und „Don't pull new enemies with AoE"), oder das Ziel erreicht nur einen Gegner.
   - *Preis:* Dressur oder Axt kommen dann einen Platz später; ihre Abklingzeiten sind kurz, die 60 s des Ansturms laufen
     früher an. Steht er weiter als 3 y vom nächsten Gegner, kommt der Ansturm nicht, auch nicht als Einzelziel innerhalb
@@ -4325,7 +4334,7 @@ endet, bevor der GCD frei wird.
     Kämpfen kommt es oft gar nicht an die Reihe; sein Bestienkönnen dann auch nicht.
 - *Kampfzeile* (A524): Am Ende jedes Kampfes schreibt RSR, wie oft Schildansturm, Borgen und jedes Bestienkönnen kamen –
   von RSR oder von ihm, gezählt an den Wirkungen – und wie lange Schildansturm bei mehr als einem Gegner in Reichweite
-  bereit lag, ohne zu kommen. Sie zählt die Aufzeichnung der Aktionen nach ihrer Zeit (A525).
+  bereit lag, ohne zu kommen; die für den Weg gehaltene Ladung zählt nicht als bereit. Sie zählt die Aufzeichnung der Aktionen nach ihrer Zeit (A525).
 
 *Was WrathCombo hat* (PunishXIV/WrathCombo d9c63e468 vom 27.10.2026, BST-Dateien zuletzt am 28.09.2026 geändert;
 Werkzeugquelle, nur gelesen):
@@ -4338,8 +4347,8 @@ Werkzeugquelle, nur gelesen):
   `XBMManager.IsPetUnlocked`, laufender Versuch am Status „Interest Captured" (4626). Umgesetzt in A1 („Was gilt beim
   Anfreunden"); WrathComboʼs Weg über `Pet.AllowedPetMirage` heißt in der gebauten Lumina `Pet.Unknown8`.
 - Entfesseln nicht für Vespula (Final Sting), ein Burst aus Dressur, Axt, Rally und Rallying Cheer, eine Ladung Shield
-  Charge zurückgehalten: ohne Begründung in der Quelle, nicht übernommen. Einen Grund für das Zurückhalten nennt seit
-  dem 20.11.2026 seine Vorgabe zu Anstürmen der Tanks (offen unter W5).
+  Charge zurückgehalten: ohne Begründung in der Quelle. Die Ladung hält RSR aus eigenem Grund zurück, für den Weg zum
+  nächsten Rudel (W5); das Übrige ist nicht übernommen.
 
 *Gegenhypothesen:* W1 steht unter „Optionen und Abwägung“. W2 falsch, weil der Ansturm Schaden bringt? Den Wert hat Risen
 Fall ohne Ansturm; nur Hawkish Talons über 10 y wartet. Ausgeliefert, und nichts ändert sich? Steht er im Nahkampf, ändert
