@@ -42869,6 +42869,15 @@ Konzept 03 den Anfang des Punkts „Wann“ entfernt (mein Bearbeitungsskript er
 *Vorhersage:* In einer PvP-Partie als Schnitter liegt im ACT-Mitschnitt jedes Plentiful Harvest (29546) innerhalb von 8 s nach Death Warrant (29549) auf demselben Ziel oder mehr als 24 s vor dem nächsten, und auf jedes Communio (29554) folgt ein Perfectio (41458).
 *Prüfgrad:* statisch, Compile. Im Spiel nicht beobachtet.
 
+### A1502 · PvP, Dragoon: Nastrond wartet auf das Ende von Life of the Dragon (24.12.2026)
+
+*Befund:* Beim Abgleich mit WrathCombo gefunden. Nastrond ging gleich nach Geirskogul und beendete damit Life of the Dragon (+25 % eigener Schaden, 10 s) alle 20 s vor seiner Nutzung, rund 11.000 je Fenster. Horrid Roar ging bei Bereitschaft, auch wenn keiner der Getroffenen den Spieler angriff; Chaotic Spring auch bei vollen LP, seine 18.000 Heilung verfielen.
+*Behoben:* Nastrond geht im letzten GCD des Status, früher bei einem Kill oder in der kritischen Klasse (+15 % erlittener Schaden endet). Horrid Roar geht, wenn ein Gegner in seinem Radius den Spieler zum Ziel hat. Chaotic Spring geht, wenn seine Heilung fehlt, es tötet oder das Ziel unter Guard steht. Neue Bausteine für alle Jobs: `AbsorbedHealingFits`, `AttackedFromWithin`.
+*Verworfen:* High Jump auf Life of the Dragon halten: Jeder zweite Sprung liegt ohnehin darin.
+*Preis:* Verlässt das Ziel in den 10 s die Linie, fehlt Nastrond; ohne Angreifer und bei vollen LP bleiben Horrid Roar und Chaotic Spring liegen, rund 300 LP Schaden je Sekunde.
+*Vorhersage:* In einer PvP-Partie als Dragoon liegen im ACT-Mitschnitt zwischen Geirskogul (29491) und Nastrond (29492) mindestens zwei Waffenfertigkeiten.
+*Prüfgrad:* statisch, Compile. Im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

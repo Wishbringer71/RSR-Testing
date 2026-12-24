@@ -41,7 +41,7 @@ public sealed class DRG_DefaultPvP : DragoonRotation
 
 	protected override bool AttackAbility(IAction nextGCD, out IAction? action)
 	{
-		if (HorridRoarPvP.CanUse(out action))
+		if (HorridRoarPvP.CanUse(out action) && HorridRoarPays())
 		{
 			return true;
 		}
@@ -51,7 +51,7 @@ public sealed class DRG_DefaultPvP : DragoonRotation
 			return true;
 		}
 
-		if (NastrondPvP.CanUse(out action))
+		if (NastrondPvP.CanUse(out action) && NastrondPays())
 		{
 			return true;
 		}
@@ -83,7 +83,7 @@ public sealed class DRG_DefaultPvP : DragoonRotation
 			return true;
 		}
 
-		if (ChaoticSpringPvP.CanUse(out action))
+		if (ChaoticSpringPvP.CanUse(out action) && AbsorbedHealingFits(ChaoticSpringPvP))
 		{
 			return true;
 		}

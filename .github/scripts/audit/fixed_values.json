@@ -4947,6 +4947,16 @@
    "status": "exception",
    "loop": "A1501",
    "reason": "percent to ratio; the share itself is read from the effect text of Death Warrant"
+  },
+  {
+   "file": "RotationSolver/Rotations/Core/CustomRotation_Actions.PvP.cs",
+   "code": "var heals = potency * PvPDamageTaken.DamagePerPotency * PvPDamageTaken.FactorOf(target) * percent / 100f;",
+   "values": [
+    "100"
+   ],
+   "status": "exception",
+   "loop": "A1502",
+   "reason": "percent to ratio; the share itself is read from the effect text"
   }
  ]
 }

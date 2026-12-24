@@ -618,6 +618,22 @@ sind Prioritätslisten von Upstream; was hier nicht steht, ist geprüft und ohne
   - *Falsifikation:* (1) *Kein Defekt:* für Perfectio und den letzten Stapel am Code widerlegt; die übrigen sind Reihenfolge. (2) *Option falsch:* wenn das Ziel mit
     Death Warrant meist entkommt, bevor Plentiful Harvest trifft; dessen Reichweite von 15 y und der eine GCD Abstand sprechen dagegen. (3) *Ausgeliefert, und
     nichts ändert sich?* Bei ausgeschaltetem Death Warrant entfällt jedes Warten.
+- *Dragoon (A1502):*
+  - *Nastrond* (5.000, ab 50 % LP des Ziels 10.000) beendet Life of the Dragon, das 10 s lang deinen Schaden um 25 % und den
+    erlittenen um 15 % erhöht. RSR löste es gleich nach Geirskogul aus und warf damit alle 20 s ein Viertel auf Starcross, Heavens' Thrust, Chaotic
+    Spring, High Jump und einen Schlag der Kombo weg, zusammen rund 11.000. Es geht jetzt im letzten GCD von Life of the Dragon, früher, wenn es das Ziel tötet
+    oder du in der kritischen Klasse stehst und die 15 % loswerden musst.
+  - *Horrid Roar* (3.000 auf alle in 10 y; sie treffen dich 10 s lang halb so hart; 20 s Abklingzeit) ging bei Bereitschaft. Sein Wert ist die Minderung: Es
+    geht, wenn ein Gegner in 10 y dich zum Ziel hat, auf deinen Abwehrbefehl sofort.
+  - *Chaotic Spring* (9.000, übergeht Guard, heilt das Doppelte; eigene Abklingzeit 16 s) heilt mit 18.000 mehr als Recuperate und kostet keine MP. Bei
+    vollen LP verfällt das; der Schlag, den es ersetzt, trifft mit 5.000 bis 8.000. Es geht, wenn dir seine Heilung fehlt, wenn es tötet oder das Ziel unter Guard steht.
+  - *Preis:* Verlässt das Ziel in den 10 s die Linie von 15 y, fehlt Nastrond. Stehst du bei vollen LP und niemand greift dich an, bleiben Horrid Roar
+    und Chaotic Spring liegen, zusammen rund 300 LP Schaden je Sekunde.
+  - *Optionen:* (0) alles bei Bereitschaft. (A) wie WrathCombo: Schwellen je Aktion als Einstellung. (B) gebaut: Dauer, Heilmenge und Radius aus
+    Status und Wirktext. High Jump wartet nicht auf Life of the Dragon: Seine 10 s Abklingzeit gegen 20 s von Geirskogul legt jeden zweiten Sprung von selbst hinein.
+  - *Falsifikation:* (1) *Kein Defekt:* widerlegt am Wirktext („Life of the Dragon effect fades upon execution“). (2) *Option falsch:* wenn das Ziel in über
+    der Hälfte der Fälle vor dem Ende aus der Linie ist; dann wiegt Nastronds Verlust den Gewinn auf. (3) *Ausgeliefert, und nichts ändert
+    sich?* Wenn Life of the Dragon früher endet, als seine Restzeit sagt.
 - *Weißmagier, Barde:* ohne Befund („PvP: Gemeinsame Aktionen“).
 - *Alle Nahkämpfer, Smite (A1495):* bei höchstens dem Anteil der Einstellung „Enemy health threshold needed for Smite use“ an
   den LP des Ziels, je Rotation, ab Werk 50 %. Smite (6.000 bis 18.000, 10 y, 15 s Abklingzeit, neu bei Kill oder Assist)

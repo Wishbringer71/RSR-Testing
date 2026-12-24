@@ -37,6 +37,49 @@ public partial class CustomRotation
 			|| FallsWithin(ActionID.RampartPvP);
 	}
 
+	private static readonly System.Text.RegularExpressions.Regex Absorbs = new(@"Absorbs (?<value>\d+)% of damage dealt as HP",
+		System.Text.RegularExpressions.RegexOptions.Compiled);
+
+	/// <summary>
+	/// Whether an attack that heals the player by a share of its damage may go now, where the attack it replaces costs no
+	/// recast: its healing is missing, it defeats its target, or that target stands under a Guard it passes. Both figures come
+	/// from its effect text (concept 25, "PvP: Jobs", A1502).
+	/// </summary>
+	private protected static bool AbsorbedHealingFits(IBaseAction attack)
+	{
+		if (Player is not { } player || attack.Target.Target is not { } target
+			|| !ActionTooltip.TryStated(attack.ID, Absorbs, out var percent)
+			|| !ActionTooltip.TryStatedPotency(attack.ID, out var potency))
+		{
+			return true;
+		}
+
+		var heals = potency * PvPDamageTaken.DamagePerPotency * PvPDamageTaken.FactorOf(target) * percent / 100f;
+		return player.MaxHp - player.CurrentHp >= heals || PvPDamageTaken.Kills(attack.ID, target)
+			|| target.HasStatus(false, StatusHelper.PvPGuardStatuses);
+	}
+
+	/// <summary>
+	/// Whether an enemy within <paramref name="range"/> yalms has the player as his target.
+	/// </summary>
+	private protected static bool AttackedFromWithin(float range)
+	{
+		if (Player is not { } player)
+		{
+			return false;
+		}
+
+		foreach (var enemy in DataCenter.AllHostileTargets)
+		{
+			if (enemy.TargetObjectId == player.GameObjectId && enemy.DistanceToPlayer() <= range)
+			{
+				return true;
+			}
+		}
+
+		return false;
+	}
+
 	/// <summary>
 	/// Whether the player stands in the critical class, or the measured course of his HP brings him there while
 	/// <paramref name="protection"/> would last by its effect text.
