@@ -84,13 +84,6 @@ zitiere den Eintrag in `doc_quotes_foreign.json` mehr, und verlangt, ihn zu lös
 Wortliste der deutschen Prosa nehmen (etwa Wörter, die in einem Blatt des Spiels oder einem Fremdzitat stehen), mit
 Selbsttest beider Seiten. *Konzept:* 20, „Aktualität der Dokumente“, D3.
 
-### Namensliste: Statusnamen ohne Prüfung gegen die deutschen Spielblätter · N
-`check_action_names.py` kennt nur Aktionen, Gegenstände, Crucible-Gegenstände und Jobs; ein deutscher Statusname steht
-nur im Konzept, mit Zeilen-Id oder ohne. *Kosten:* Ein selbst gebildeter Name bleibt unbemerkt und führt seine Suche
-in die Irre: „Leben des Drachen“ stand für Drachengeist (Status 3177) in Konzept 03 und 18 (A1154). *Auflösung:* die
-Art `status` gegen das Blatt `Status` mit Selbsttest, dann Drachengeist und Verhängnis eintragen. *Konzept:* CLAUDE.md,
-„Namen“.
-
 ### Searing-Light-Abdeckungsmodell bildet die Phasenbuchung von Hand nach · R
 *Kosten:* Ändert sich die Buchung in `UpdateSearingPhaseBook`, `AllSearingPhasesHeld` oder `BurstPhaseHeldByAnother`,
 rechnet `searing_light_coverage.py` weiter die alte Regel, und Konzept 12 argumentiert mit ihren Zahlen. *Auflösung:*

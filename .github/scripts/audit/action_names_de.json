@@ -6,7 +6,7 @@
     "the user's own statement, the Square Enix job guide, and the game's German sheets (xivapi v2,",
     "language=de, with the row id).",
     "Anything else belongs in 'note', not in 'de'.",
-    "Validated by check_action_names.py, which resolves every 'en' against the generated resources."
+    "Validated by check_action_names.py: an action resolves against the generated resources, a status, item or Crucible item carries its row id, and every name is held against the German sheet."
   ],
   "entries": [
     {
@@ -2332,6 +2332,86 @@
       "kind": "action",
       "source": "game data, xivapi v2 Action 23283 language=de, 2026-12-24",
       "note": "Blue Mage (Konzept 01, BLU)."
+    },
+    {
+      "de": "Drachengeist",
+      "en": "Life of the Dragon",
+      "identifier": "3177",
+      "kind": "status",
+      "source": "xivapi v2, sheet Status, language=de, 2026-12-24",
+      "note": "The state of the Dragoon, not an action."
+    },
+    {
+      "de": "Verhängnis",
+      "en": "Doom",
+      "identifier": "1769",
+      "kind": "status",
+      "source": "xivapi v2, sheet Status, language=de, 2026-12-24",
+      "note": "One of several rows of the name; this one ends once its bearer is fully healed."
+    },
+    {
+      "de": "Gemach",
+      "en": "Slow",
+      "identifier": "9",
+      "kind": "status",
+      "source": "xivapi v2, sheet Status, language=de, 2026-12-24",
+      "note": "What Arm's Length (Abtausch) lays on the attacker, as row 3464 does."
+    },
+    {
+      "de": "Temporäre Unverwundbarkeit",
+      "en": "Transcendent",
+      "identifier": "418",
+      "kind": "status",
+      "source": "xivapi v2, sheet Status, language=de, 2026-12-24",
+      "note": "After a raise."
+    },
+    {
+      "de": "Pyretisch",
+      "en": "Pyretic",
+      "identifier": "3522",
+      "kind": "status",
+      "source": "xivapi v2, sheet Status, language=de, 2026-12-24",
+      "note": "Any action hurts the bearer."
+    },
+    {
+      "de": "Gerichtete Parade",
+      "en": "Directional Parry",
+      "identifier": "680",
+      "kind": "status",
+      "source": "xivapi v2, sheet Status, language=de, 2026-12-24",
+      "note": "Hits from the shown side are parried."
+    },
+    {
+      "de": "Dynamisieren",
+      "en": "Galvanize",
+      "identifier": "297",
+      "kind": "status",
+      "source": "xivapi v2, sheet Status, language=de, 2026-12-24",
+      "note": "The Scholar's barrier."
+    },
+    {
+      "de": "Talerregen",
+      "en": "Token Benefits",
+      "identifier": "4856",
+      "kind": "status",
+      "source": "xivapi v2, sheet Status, language=de, 2026-12-24",
+      "note": "Crucible of the Unbroken."
+    },
+    {
+      "de": "Sterbenselend",
+      "en": "Brink of Death",
+      "identifier": "44",
+      "kind": "status",
+      "source": "xivapi v2, sheet Status, language=de, 2026-12-24",
+      "note": "The second, longer weakness after a raise."
+    },
+    {
+      "de": "Halbverschlungen",
+      "en": "Devoured",
+      "identifier": "421",
+      "kind": "status",
+      "source": "xivapi v2, sheet Status, language=de, 2026-12-24",
+      "note": "Swallowed by an enemy."
     }
   ]
 }

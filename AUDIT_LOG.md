@@ -43075,6 +43075,13 @@ Konzept 03 den Anfang des Punkts „Wann“ entfernt (mein Bearbeitungsskript er
 *Vorhersage:* `burstwatch-no-gauge`: Keine solche Zeile nennt „Analysieren“.
 *Prüfgrad:* Wirktexte aller Aktionen durchsucht, Compile; im Spiel nicht beobachtet.
 
+### A1524 · Namensliste: deutsche Statusnamen gegen das Spielblatt geprüft (24.12.2026)
+
+*Befund:* `check_action_names.py` nahm die Art `status` an, hielt sie aber gegen nichts; ein selbst gebildeter Statusname blieb unbemerkt (A1154).
+*Behoben:* Status, Gegenstand und Crucible-Gegenstand brauchen eine Zeilen-Id; Statusnamen prüft das Skript gegen das Blatt `Status` (deutsch). Selbsttest: richtiger Name, widersprochener Name, Name statt Id. Eingetragen: Drachengeist, Verhängnis, Gemach, Temporäre Unverwundbarkeit, Pyretisch, Gerichtete Parade, Dynamisieren, Talerregen, Sterbenselend, Halbverschlungen.
+*Mitbehoben:* Der Hinweis auf zwei deutsche Namen schlug auch bei zweimal demselben an (Verhängnis als Aktion und Status); mit Regressionsfall.
+*Prüfgrad:* Selbsttest und Lauf gegen xivapi: alle 309 Einträge stimmen mit dem Spiel überein.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
