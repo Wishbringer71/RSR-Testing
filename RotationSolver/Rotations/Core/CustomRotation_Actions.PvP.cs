@@ -5,6 +5,27 @@ namespace RotationSolver.Rotations;
 public partial class CustomRotation
 {
 	/// <summary>
+	/// Swift lifts no crowd control, it keeps the next one off for 4 s: it goes while an enemy has the player as his target
+	/// and nothing else keeps crowd control off him; the player's own press goes at once (concept 25, "PvP: Jobs", A1495).
+	/// </summary>
+	private static bool SwiftHelps()
+	{
+		return DataCenter.CommandNextAction?.ID == (uint)ActionID.SwiftPvP
+			|| (Player is { } player && player.EnemiesOn() > 0 && !player.IsCrowdControlImmune());
+	}
+
+	/// <summary>
+	/// Whether the barrier of Holy Sheltron pays: an enemy has the player as his target and spends it, or one stands where it
+	/// bursts when nobody does (concept 25, "PvP: Jobs", A1495).
+	/// </summary>
+	private protected static bool HolySheltronPays()
+	{
+		// The burst has a row of its own in the Action sheet.
+		const uint burst = 29068;
+		return Player is { } player && (player.EnemiesOn() > 0 || NumberOfHostilesInRangeOf(EffectRangeOf(burst)) > 0);
+	}
+
+	/// <summary>
 	/// Whether Recuperate may go now (concept 25, "PvP: Gemeinsame Aktionen", A756): at least its healing is missing - read
 	/// from the client's effect text ("Cure Potency: 16,000"; one potency is one HP in PvP), where upstream had 15,000 from
 	/// before 7.5 - and it leaves the MP for one Purify, unless the player stands in the critical class. Until A756

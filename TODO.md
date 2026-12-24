@@ -127,15 +127,6 @@ Keine Wirkung im Kampf; ein frisch angelegter Branch ohne eigenen Commit wird ih
 gearbeitet werden kann. Ort: `check_sync_state.py`, Löschfälle der Remote-Branches.
 Nächster Schritt: Konstruktion im Konzept prüfen, dann Code. Konzept 24, „Zustand der Remote-Branches“.
 
-### PvP: Zeitpunkte von Holy Sheltron, Smite, Swift und Elixir ohne Abwägung · N
-
-Smite wartet auf 25 % LP, auch gegen ein Ziel unter Guard, das nur Smite träfe; Swift verbraucht sich bei Bereitschaft
-und fehlt beim Stun; Holy Sheltron lässt Gegner bei 5 bis 6 y aus; das Elixir beginnt, während ein Gegner aus 25 y
-trifft.
-Ort: Rotationen der Nahkämpfer, des Paladins, Elixir in `TryPvPEmergency`.
-Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
-Konzept 25, „PvP: Jobs“.
-
 ### PvP: Limit Breaks mit Schutz- oder Heilteil nur gegen Gegner · N
 
 Southern Cross und Advent of Chocobastion gehen nur nach Gegnern, nie zur Rettung eines Mitglieds.

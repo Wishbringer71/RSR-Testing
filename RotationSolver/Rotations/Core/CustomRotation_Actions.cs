@@ -283,6 +283,7 @@ public partial class CustomRotation
 	static partial void ModifySwiftPvP(ref ActionSetting setting)
 	{
 		setting.StatusNeed = [StatusID.PvPRoleActionSwift];
+		setting.ActionCheck = SwiftHelps;
 	}
 
 	static partial void ModifySmitePvP(ref ActionSetting setting)

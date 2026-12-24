@@ -220,6 +220,21 @@ public static partial class ObjectHelper
 			&& StatusHelper.Carries(battleChara, static id => StatusHelper.CounteredAttacks(id) != AttackKinds.None);
 	}
 
+	/// <summary>How many enemies have <paramref name="battleChara"/> as their target, itself left out.</summary>
+	internal static int EnemiesOn(this IBattleChara battleChara)
+	{
+		var count = 0;
+		foreach (var enemy in DataCenter.AllHostileTargets)
+		{
+			if (enemy.TargetObjectId == battleChara.GameObjectId && enemy.GameObjectId != battleChara.GameObjectId)
+			{
+				count++;
+			}
+		}
+
+		return count;
+	}
+
 	/// <summary>The status by which <see cref="HasSpikes"/> leaves this enemy alone, or null.</summary>
 	internal static FFXIVClientStructs.FFXIV.Client.Game.Status? SpikeOf(IBattleChara battleChara)
 	{

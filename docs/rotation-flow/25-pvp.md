@@ -210,19 +210,20 @@ The Warden's Paean) und eigener Purify-Zeile.
   falsch:* wenn das MP als Heilung mehr brächte als der Sprung; das entscheidest du mit dem Befehl. (3) *Ausgeliefert, und
   nichts ändert sich?* Wo die PvP-Rotation deines Jobs auf den Befehl keine Bewegung hat (Konzept 05, „Bewegungsfähigkeiten“,
   „In PvP“), wirkt nur die abgefangene Aktion. Im Spiel nicht beobachtet.
-- *Elixir* (4,5 s, bricht bei Schaden ab): unter einem Drittel LP oder MP, ohne Gegner in Reichweite der Rotation oder unter dem Schutz eines Paladins (Covered, 1301, der den Schaden auf ihn lenkt), und nicht zweimal hintereinander. Welche
-  Reichweite gilt, legt das Konzept nicht fest: die der eigenen Rotation, oder die, aus der ein Gegner dich in 4,5 s
-  treffen kann (bis 25 Yalm, mit Sprüngen weiter) – offen unter
-  „PvP: Zeitpunkte von Holy Sheltron, Smite, Swift und Elixir ohne Abwägung“.
+- *Elixir* (4,5 s, bricht bei Schaden ab): unter einem Drittel LP oder MP, ohne Gegner binnen 25 y oder unter dem Schutz
+  eines Paladins (Covered, 1301, der den Schaden auf ihn lenkt), und nicht zweimal hintereinander. 25 y gelten für jeden Job,
+  auch für Nahkämpfer: Es ist die Weite, aus der Magier, Heiler und Fernkämpfer dich im selben Moment treffen.
 
 *Optionen, Elixir:* (0) Nullvariante: RSR setzt kein Elixir. (A) Unter einem Drittel, ohne Blick auf die Gegner: Schaden
 bricht es ab, und die 4,5 s sind verloren. (B) Gebaut: ohne Gegner in Reichweite, unter einem Drittel LP oder MP. (C)
-Die Reichweite, aus der ein Gegner dich in 4,5 s trifft: offen (*Elixir*). *Abwägung im Kampf:* (B) stärkt: LP und MP
-voll, ohne Abbruch, wo kein Gegner in Reichweite steht. Schwäche: Welche Reichweite gilt, ist nicht festgelegt. Chance:
-Zwischen zwei Gefechten füllt es beides. Bedrohung: Ein Gegner springt aus 25 y heran und bricht es ab. (0) lässt die
-volle Heilung liegen, (A) verliert sie im Gefecht. Es überwiegt (B), (C) bleibt offen. *Falsifikation:* (1) *Kein Defekt
+Auch ohne Gegner, der dich in 4,5 s erreichen könnte: Er liefe 27 y und träfe aus 25 y, also bliebe das Elixir bis 52 y
+aus, fast das ganze Gefecht. *Abwägung im Kampf:* (B) stärkt: LP und MP voll, wo dich niemand sofort trifft. Schwäche: Ein
+Gegner springt heran, und die begonnene Wirkzeit ist verloren; das Elixir ist nach 5 s wieder bereit. Chance: Zwischen
+zwei Gefechten füllt es beides. Bedrohung: Schaden über Zeit an dir bricht es ab. (0) lässt die volle Heilung liegen, (A)
+verliert sie im Gefecht, (C) wartet auf eine Lage, die selten kommt. Es überwiegt (B). *Falsifikation:* (1) *Kein Defekt
 ohne Regel:* widerlegt durch V1, dasselbe Optimum wie in PvE: Ohne Regel füllt das Elixir LP und MP nur auf deinen
-Tastendruck. (2) *Option falsch:* die Reichweite, offen. (3) *Ausgeliefert, und nichts ändert sich?* Wenn stets ein
+Tastendruck. (2) *Option
+falsch:* wenn der Abbruch mehr kostete als einige Sekunden; er kostet weder MP noch Abklingzeit über 5 s. (3) *Ausgeliefert, und nichts ändert sich?* Wenn stets ein
 Gegner in Reichweite steht oder LP und MP über einem Drittel bleiben.
 
 *Optionen, Guard:* (a) Nullvariante, aktuelle Gesundheit; (b) Zahl der Gegner, die dich anvisieren, wie BossModReborn
@@ -512,22 +513,33 @@ sind Prioritätslisten von Upstream; was hier nicht steht, ist geprüft und ohne
   weder als Zustand des Spielers (`StatusProvide`), den er nie trägt, noch auf der Seite des Ziels: Dort hielte die
   Prüfung die Kombo an, solange der Schaden des vorigen Durchgangs noch läuft.
 - *Paladin:* Holy Sheltron ist eine Barriere (8.000) für 4 s; bleibt sie stehen, schlägt sie mit 150 % ihres Rests auf
-  Gegner in der Nähe und gibt 15 % Schaden. Jede Seite des Ausgangs nützt. Sie geht deshalb im Kampf, sobald ein Gegner
-  in Nahkampfreichweite steht, nicht erst, wenn RSR Abwehr verlangt. Der Wirktext nennt den Radius des Ausbruchs nicht
-  („all nearby enemies“); die zweite Zeile „Holy Sheltron“ des Aktionsblatts (29068, ohne Wirktext, Kreis) führt 6 y
-  [Schätzung: Das ist der Ausbruch]. Ein Gegner bei 5 bis 6 y wäre getroffen, löst sie aber nicht aus (offen unter
-  „PvP: Zeitpunkte von Holy Sheltron, Smite, Swift und Elixir ohne Abwägung“). Smite, eine Rollenaktion der Nahkämpfer, setzt die Paladin-Rotation nicht ein; ihr Shield Smite ist eine eigene Aktion.
+  Gegner in der Nähe und gibt 15 % Schaden. Jede Seite des Ausgangs nützt. Sie geht deshalb im Kampf, nicht erst, wenn RSR
+  Abwehr verlangt, sobald (A1495) ein Gegner dich zum Ziel hat – seine Treffer verbrauchen die Barriere, 8.000 LP alle 16 s –
+  oder einer im Radius des Ausbruchs steht. Der Radius, 6 y, steht in der zweiten Zeile „Holy Sheltron“ des Aktionsblatts
+  (29068); die Nahkampfreichweite von 5 y ließ einen Gegner zwischen 5 und 6 y aus und jeden Fernkämpfer, der dich beschießt.
+  Preis: Der Ausbruch folgt 4 s später; wer bis dahin wegläuft, wird nicht getroffen. Smite, eine Rollenaktion der Nahkämpfer, setzt die Paladin-Rotation nicht ein; ihr Shield Smite ist eine eigene Aktion.
 - *Weißmagier, Barde:* ohne Befund („PvP: Gemeinsame Aktionen“).
-- *Alle Nahkämpfer:* Smite bei höchstens dem Anteil der Einstellung „Enemy health threshold needed for Smite use“ an den LP des Ziels, je Rotation, ab Werk 25 %: die Grenze aus dem Wirktext („reaching its maximum value when the target has 25% HP or less"). Swift geht bei Bereitschaft (4 s
-  Immunität und Tempo).
-  *Offen, mit Preis* (TODO, „PvP: Zeitpunkte von Holy Sheltron, Smite, Swift und Elixir ohne Abwägung“): Für Smite trägt
-  der Wirktext die Zahl, nicht das Warten. Smite (6.000 bis 18.000, 15 s Abklingzeit, neu bei Kill oder Assist) übergeht
-  Guard; wer auf 25 % wartet, verschenkt Einsätze und den Durchgriff gegen ein Ziel mit mehr LP unter Guard. Swift löst
-  keinen bestehenden Bannzustand; bei Bereitschaft verbraucht, fehlt er, wenn ein Stun ansteht. Konstruktion: Smite auch
-  auf ein Ziel unter Guard, unabhängig von seinen LP, und eine Rechnung, ob Warten auf 18.000 mit Rücksetzung mehr
-  bringt als Einsätze je Abklingzeit; Swift in der kritischen Klasse oder vor einem angekündigten Bannzustand; Holy
-  Sheltron nach dem Radius des Blatts; für das Elixir die Reichweite, aus der dich ein Gegner in 4,5 s trifft. Preis: je
-  Aktion eine Bedingung, die an Messungen aus PvP hängt, die nicht vorliegen.
+- *Alle Nahkämpfer, Smite (A1495):* bei höchstens dem Anteil der Einstellung „Enemy health threshold needed for Smite use“ an
+  den LP des Ziels, je Rotation, ab Werk 50 %. Smite (6.000 bis 18.000, 10 y, 15 s Abklingzeit, neu bei Kill oder Assist)
+  erreicht seinen Höchstwert bei 25 % LP. Bei 50 % trifft es mit 14.000 [Schätzung: gleichmäßiger Anstieg; der Wirktext nennt nur
+  die Enden]. Wer auf 25 % wartet, gewinnt 4.000 und verliert 14.000, wenn das Ziel vorher entkommt. Das Warten lohnt also nur, wenn weniger als
+  22 % der Ziele zwischen 50 % und 25 % entkommen; ein Gegner hat dort Recuperate (16.000, rund ein Viertel seiner LP), Guard
+  und seine Heiler [Schätzung: mehr als 22 %]. Bei 75 % (10.000) müssten 44 % entkommen; das trägt keine Schätzung mehr. Fällt das Ziel danach durch
+  die Gruppe, ist Smite durch den Assist wieder bereit. Guard des Ziels spielt für die Grenze keine Rolle: Smite trifft
+  hindurch gleich hart, und ein Ziel unter Guard steht meist unter 50 %.
+  *Optionen, Smite:* (0) 25 %, der Höchstwert; (A) sobald bereit: 6.000 an einem vollen Ziel, und beim nächsten angeschlagenen
+  fehlt es bis zu 15 s; (B) 50 %. Gewählt: (B); ein selbst gesetzter Wert bleibt.
+- *Alle Nahkämpfer, Swift (A1495):* 4 s Tempo und Immunität gegen Stun, Heavy, Bind, Silence, Deep Freeze und Rückstoß, alle 30 s.
+  Es löst keinen bestehenden Zustand; nur wer angegriffen wird, bekommt einen. Swift geht deshalb, wenn ein Gegner dich zum
+  Ziel hat und kein anderer Zustand dich schon schützt (Resilience, Inner Release, Meikyo Shisui …). *Optionen:* (0) bei
+  Bereitschaft: verbraucht sich auf dem Anmarsch und fehlt danach bis zu 26 s. (A) vor einem angekündigten Bannzustand: Fast
+  jeder kommt sofort, ohne Wirkzeit; anzukündigen ist nichts. (B) in der kritischen Klasse: hilft der Flucht, nicht gegen den
+  Stun, der dich dorthin bringt. (C) Gebaut: wenn dich jemand angreift. Preis: Ein Bannzustand nach den 4 s trifft dich; dagegen
+  bleibt Purify. Drückst du es selbst, geht es sofort.
+  *Falsifikation, alle vier:* (1) *Kein Defekt:* gilt für das Elixir, seine Regel stand schon so; für die übrigen widerlegt. (2)
+  *Option falsch:* wenn Ziele zwischen 50 % und 25 % kaum entkommen oder Gegner dich anwählen, ohne zu schlagen; der Verlust ist
+  dann ein Teil eines Einsatzes. (3) *Ausgeliefert, und nichts ändert sich?* Bei Smite, wenn du den alten Wert von 25 % gespeichert
+  hast; bei Smite und Swift, wenn du eine andere Rollenaktion gewählt hast.
 
 ## PvP: Wechselwirkungen und Synergien
 

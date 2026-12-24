@@ -4807,6 +4807,76 @@
    "status": "exception",
    "loop": "A1490",
    "reason": "The effect text says \"Halves\"; no figure to read."
+  },
+  {
+   "file": "RotationSolver/Rotations/Core/CustomRotation_Actions.PvP.cs",
+   "code": "const uint burst = 29068;",
+   "values": [
+    "29068"
+   ],
+   "status": "exception",
+   "loop": "A1495",
+   "reason": "Row of the Action sheet that carries the radius of the burst; the generated ActionID names none for it."
+  },
+  {
+   "file": "RotationSolver/Rotations/Melee/Reaper/RPR_Default.PVP.cs",
+   "code": "public float SmitePvPPercent { get; set; } = 0.5f;",
+   "values": [
+    "0.5"
+   ],
+   "status": "exception",
+   "loop": "A1495",
+   "reason": "Estimate: Smite deals 14,000 there against 18,000 at 25 %, so waiting pays only if fewer than 22 % of the targets escape in between; the text states the ends of the rise, not its course."
+  },
+  {
+   "file": "RotationSolver/Rotations/Melee/Samurai/SAM_Default.PVP.cs",
+   "code": "public float SmitePvPPercent { get; set; } = 0.5f;",
+   "values": [
+    "0.5"
+   ],
+   "status": "exception",
+   "loop": "A1495",
+   "reason": "Estimate: Smite deals 14,000 there against 18,000 at 25 %, so waiting pays only if fewer than 22 % of the targets escape in between; the text states the ends of the rise, not its course."
+  },
+  {
+   "file": "RotationSolver/Rotations/Melee/Viper/VPR_Default.PVP.cs",
+   "code": "public float SmitePvPPercent { get; set; } = 0.5f;",
+   "values": [
+    "0.5"
+   ],
+   "status": "exception",
+   "loop": "A1495",
+   "reason": "Estimate: Smite deals 14,000 there against 18,000 at 25 %, so waiting pays only if fewer than 22 % of the targets escape in between; the text states the ends of the rise, not its course."
+  },
+  {
+   "file": "RotationSolver/Rotations/Melee/Monk/MNK_Default.PVP.cs",
+   "code": "public float SmitePvPPercent { get; set; } = 0.5f;",
+   "values": [
+    "0.5"
+   ],
+   "status": "exception",
+   "loop": "A1495",
+   "reason": "Estimate: Smite deals 14,000 there against 18,000 at 25 %, so waiting pays only if fewer than 22 % of the targets escape in between; the text states the ends of the rise, not its course."
+  },
+  {
+   "file": "RotationSolver/Rotations/Melee/Dragoon/DRG_Default.PVP.cs",
+   "code": "public float SmitePvPPercent { get; set; } = 0.5f;",
+   "values": [
+    "0.5"
+   ],
+   "status": "exception",
+   "loop": "A1495",
+   "reason": "Estimate: Smite deals 14,000 there against 18,000 at 25 %, so waiting pays only if fewer than 22 % of the targets escape in between; the text states the ends of the rise, not its course."
+  },
+  {
+   "file": "RotationSolver/Rotations/Melee/Ninja/NIN_Default.PVP.cs",
+   "code": "public float SmitePvPPercent { get; set; } = 0.5f;",
+   "values": [
+    "0.5"
+   ],
+   "status": "exception",
+   "loop": "A1495",
+   "reason": "Estimate: Smite deals 14,000 there against 18,000 at 25 %, so waiting pays only if fewer than 22 % of the targets escape in between; the text states the ends of the rise, not its course."
   }
  ]
 }

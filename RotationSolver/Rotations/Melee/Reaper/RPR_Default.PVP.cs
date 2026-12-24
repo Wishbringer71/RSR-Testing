@@ -12,7 +12,7 @@ public sealed class RPR_DefaultPvP : ReaperRotation
 
 	[Range(0, 1, ConfigUnitType.Percent)]
 	[RotationConfig(CombatType.PvP, Name = "Enemy health threshold needed for Smite use")]
-	public float SmitePvPPercent { get; set; } = 0.25f;
+	public float SmitePvPPercent { get; set; } = 0.5f;
 
 	[Range(0, 1, ConfigUnitType.Percent)]
 	[RotationConfig(CombatType.PvP, Name = "Enemy health threshold needed for Perfectio use")]

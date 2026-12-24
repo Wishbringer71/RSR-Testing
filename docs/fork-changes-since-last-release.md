@@ -179,6 +179,7 @@ recorded cases his own attacks brought most of the healing Walking Dead asks for
 - PvP: Zantetsuken leaves out an enemy whose barrier would let them survive it and takes another one with Kuzushi.
 - PvP: Full Swing strips Guard from any enemy in reach; Guard keeps that enemy in place, so no ranged party member has to be near.
 - PvP: Bravery goes to whoever of your party the most enemies are attacking, or to you while nobody is attacked.
+- PvP: Smite goes by default at 50 % of the target's HP instead of 25 %; Swift waits until an enemy targets you; Holy Sheltron also goes while an enemy targets you from afar.
 
 ## Blue Mage
 

@@ -12,7 +12,7 @@ public sealed class MNK_DefaultPvP : MonkRotation
 
 	[Range(0, 1, ConfigUnitType.Percent)]
 	[RotationConfig(CombatType.PvP, Name = "Enemy health threshold needed for Smite use")]
-	public float SmitePvPPercent { get; set; } = 0.25f;
+	public float SmitePvPPercent { get; set; } = 0.5f;
 
 	[Range(0, 1, ConfigUnitType.Percent)]
 	[RotationConfig(CombatType.PvP, Name = "Personal health threshold needed for Earth's Reply use without hostiles nearby")]

@@ -76,15 +76,7 @@ public partial struct ActionTargetInfo
 				continue;
 			}
 
-			var attackers = 0;
-			foreach (var enemy in DataCenter.AllHostileTargets)
-			{
-				if (enemy.TargetObjectId == target.GameObjectId)
-				{
-					attackers++;
-				}
-			}
-
+			var attackers = target.EnemiesOn();
 			if (attackers == 0 ? best == null && isSelf
 				: attackers > most || (attackers == most && best != null && FallsFirstCompare(target, best) < 0))
 			{

@@ -42804,6 +42804,17 @@ Konzept 03 den Anfang des Punkts „Wann“ entfernt (mein Bearbeitungsskript er
 *Vorhersage:* Im ACT-Mitschnitt einer Partie trägt Bravery (Status 4479, Aktion 43250) auch ein Mitglied, auf das in den Sekunden davor mehrere Gegner schlugen.
 *Prüfgrad:* statisch, Compile. Im Spiel nicht beobachtet.
 
+### A1495 · PvP: Zeitpunkte von Smite, Swift, Holy Sheltron und Elixir gewogen (24.12.2026)
+
+*Smite:* Ab Werk ging es erst bei 25 % LP des Ziels (18.000), von Upstream. Jetzt bei 50 % (14.000 [Schätzung: gleichmäßiger Anstieg]): Warten lohnt nur, wenn weniger als 22 % der Ziele zwischen 50 % und 25 % entkommen; ein Gegner hat dort Recuperate, Guard und Heiler [Schätzung: mehr als 22 %]. Ein gespeicherter Wert bleibt.
+*Swift:* ging bei Bereitschaft, auch auf dem Anmarsch, und fehlte dann bis zu 26 s. Jetzt, wenn ein Gegner den Spieler zum Ziel hat und kein anderer Zustand gegen Bannzustände schützt; ein eigener Tastendruck geht sofort.
+*Holy Sheltron:* ging bei einem Gegner binnen 5 y. Jetzt auch, wenn ein Gegner den Spieler zum Ziel hat (die Barriere von 8.000 wird verbraucht), und bei einem Gegner im Radius des Ausbruchs, 6 y, aus dem Aktionsblatt.
+*Elixir:* Kein Defekt. Die Regel prüfte schon 25 y für jeden Job, nicht die Reichweite der eigenen Rotation, wie das Konzept offen ließ. Eine weitere Grenze (52 y, was ein Gegner in 4,5 s erreicht) verworfen: Das Elixir käme kaum noch.
+*Preis:* Bei Smite fehlen gegen ein Ziel, das doch auf 25 % fällt, 4.000 Potenz. Bei Swift trifft ein Bannzustand nach den 4 s. Das Ziel eines Gegners zählt, nicht sein Schlag.
+*Unbelegt:* der Verlauf der Potenz von Smite zwischen den Enden und der Anteil der Ziele, die entkommen; keine PvP-Partie liegt vor.
+*Vorhersage:* Im ACT-Mitschnitt einer Partie fällt Swift (43247) nur, nachdem ein Gegner den Spieler angriff, und Smite (43248) auf Ziele bis 50 % LP.
+*Prüfgrad:* statisch, Compile. Im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
