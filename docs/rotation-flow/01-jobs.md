@@ -1696,7 +1696,9 @@ während der Demi-Takt 60 s beträgt. Gäbe RSR den Aetherflow allein nach dem S
   halten (Nullvariante): kostet die 43 s.
   *Falsifikation:* (1) *Kein Defekt:* widerlegt, die Leiste war leer und die Abklingzeit seit 43 s um. (2) *Option falsch:*
   Ginge der Schaden ins Fenster verloren, wäre es so; die Ladungen dort bleiben gleich viele. (3) *Ausgeliefert, und nichts
-  ändert sich?* Wo Energy Drain früh in der Demi fällt, trifft das zu; das waren 49 von 51 Fällen. *Vorhersage:* Kein Abstand über
+  ändert sich?* Wo Energy Drain früh in der Demi fällt, trifft das zu; das waren 49 von 51 Fällen.
+  Eine Sperre könnte sie aufheben: Upstream lässt Energy Drain ruhen, solange der Status `FurtherRuin` steht. Das Spiel vergibt aber
+  immer die Zeile 2701 (`FurtherRuin_2701`, 1.129 von 1.129 Vergaben in 29 Mitschnitten), die Sperre greift also nie. *Vorhersage:* Kein Abstand über
   66 s ohne Tod, Kampfende oder ein Ziel außer Reichweite in den nächsten Beschwörer-Mitschnitten.
 - *Schmerzensflare (Painflare)*, die Flächenausgabe derselben Leiste, geht auf denselben drei Wegen wie Miasma-Nova:
   Fenster, sterbendes Ziel, vor der Rückkehr von Energy Drain/Energy Siphon (gemeinsame Abklingzeit), ohne Rücklage für

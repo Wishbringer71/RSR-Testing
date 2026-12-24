@@ -2623,8 +2623,8 @@ Standardfehler der Differenz zur ersten Spalte):
 
 Die Regel spart im Dungeon ein Drittel der Heilzauber und in den übrigen Lagen höchstens ein Zehntel Zauber je Kampf; in keiner
 Lage unterscheiden sich die Toten messbar. Eine niedrigere Heilschwelle ist der Maßstab, denn sie spart ebenfalls Zauber: Ein Punkt weniger
-kostet bei Treffern ohne Vorwarnung 0,9 und 3,9 Tote je 100 Kämpfe und spart im Dungeon ein Viertel dessen, was die Regel spart. Nur im Raid
-kostet er nichts Messbares und spart einen Zauber.
+kostet bei Treffern ohne Vorwarnung 0,9 und 3,9 Tote je 100 Kämpfe und spart im Dungeon ein Viertel dessen, was die Regel spart. Im Raid
+und in der Vollgruppe liegt sein Preis im Rauschen (−0,1 und +0,9), dafür spart er dort knapp einen Zauber.
 
 **Bilanz.**
 - *Stärke:* weniger Heil-GCDs, wo leichte Treffer einzeln fallen, vor allem im Dungeon – jeder ist ein Schadens-GCD oder eine
@@ -2645,7 +2645,8 @@ Treffer, „forecast held: … off in this area“ beim Fehlschlag. Geführt nur
 und als Heiler für die Gruppe.
 
 **Wo sie nicht gilt.** In PvP, wo sie nicht gemessen ist; für Gegner und Figuren außerhalb der Gruppe; ohne Messung, etwa
-gleich nach dem Betreten. Alle Leser der vorausberechneten Gesundheit folgen ihr, auch die kritische Klasse, der letzte
+gleich nach dem Betreten. Fähigkeiten und Gruppenheilungen haben eigene Schwellen, ab Werk 75 % für Fähigkeiten und 65 % für
+Gruppenzauber; die Linie bleibt auch für sie die der Einzelzauber, und das Modell rechnet sie so mit. Alle Leser der vorausberechneten Gesundheit folgen ihr, auch die kritische Klasse, der letzte
 Ausweg und die Heilung vor dem angekündigten Treffer. Das ist gewollt: Gehalten wird nur, wer nach einem weiteren solchen Treffer
 noch über der Heilschwelle stünde, und einen größeren angekündigten rechnen diese Leser selbst ab. Wer
 `GetCorrectedTTK` unmittelbar liest – der Halt des Sanctus, die Reihenfolge unter 0 Punkten –, sieht weiter jeden Abfall.

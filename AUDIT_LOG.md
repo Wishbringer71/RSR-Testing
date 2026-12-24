@@ -43908,6 +43908,28 @@ bei leerer Leiste widerlegt die Behebung.
 
 **Prüfgrad:** Messung an Mitschnitten, statisch, Compile. Im Spiel nicht beobachtet.
 
+### A1577 · Audit und Code-Review der Änderungen seit 7.5.8.30+wsh1 (24.12.2026)
+
+*Umfang:* `origin/main..11ade53c0` (A1567 bis A1576), 15 von 15 geänderten C#-Dateien, jeder Hunk samt den gerufenen Stellen; dazu die beiden geänderten Prüfskripte `check_emergency_heal_threat.py`
+und `check_learned_writes.py`. Das Heilmodell deckt sein Selbsttest.
+
+*Befunde, behoben:*
+- Der Zähler „answered without a request seen“ (A1575) hätte ein zweites Antwortpaket derselben Aktion als unbeobachtete Aktion gezählt und die Vorhersage
+  `actions-pass-the-hook` zu Unrecht widerlegt. Er zählt nur eine Nummer über der letzten beantworteten.
+- Konzept 08 sagte, eine um einen Punkt tiefere Heilschwelle koste nur im Raid nichts Messbares; in der Vollgruppe sind es +0,92 (0,66), ebenfalls im Rauschen.
+
+*Befund, belassen:* `SummonerRotation` sperrt Energieentzug und Energiesiphon unter dem Status `FurtherRuin`, das Spiel vergibt aber immer die Zeile 2701
+(1.129 von 1.129 in 29 Mitschnitten). Die Sperre greift nie. Mit der richtigen Zeile griffe sie nach jedem Einsatz, bis Ruin IV gefallen oder der Status nach 60 s
+abgelaufen ist; das wäre höchstens ein Verlust. Upstreams Stelle, ohne Wirkung im Kampf.
+
+*Geprüft ohne Defekt:* Entfernen aus einem Wörterbuch während seines Durchlaufs (`DotOnParty`, ab .NET Core 3 erlaubt); `AbsorbedDamage.Follow` zweimal je Treffer
+(gibt den bekannten Eintrag zurück); tödlicher Treffer zählt in `FallGrounds` einmal; Überlauf der Anfragenummer (der Vergleich setzt einmal aus);
+`EnergyDrainBetweenDemis` zu Kampfbeginn und unter der Stufe von Bahamut (fällt auf das bisherige Verhalten zurück).
+
+*Quellen:* 52 geprüft, 51 aktuell, eine nicht erreichbar (Landelor/XelsCombatAI). Upstream: keine neuen Commits.
+
+*Prüfgrad:* gelesen, 80 Prüfschritte, Compile, Statusvergaben an Mitschnitten. Selbstkontrolle, kein unabhängiger Prüfer.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
