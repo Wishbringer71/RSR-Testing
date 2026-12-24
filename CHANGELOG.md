@@ -24,6 +24,11 @@ RSR turned off by "Turn off when you die in PvP" comes back on when the player r
 `CustomRotation.AreaDefenseStretched` (and `TankAreaDefenseStretched` with it) also lets the rest of the area defense go
 when the announced hit takes at least what a large shield absorbs, as measured. Before, only danger to a member ended it.
 
+### Changed in RotationSolver: `PCT_DefaultPvP.TempuraThreshold`
+
+Defaults to 1 instead of 0.8: the barrier absorbs as much at any health, and in PvP the single-target defence now opens only while an enemy
+targets someone. A saved value stays.
+
 ### Changed in RotationSolver: `WillHaveOneCharge` of a held damage buff
 
 `ActionCooldownInfo.WillHaveOneCharge` (and `WillHaveOneChargeGCD`) answers false for an own damage buff that waits for the end

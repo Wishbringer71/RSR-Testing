@@ -243,6 +243,13 @@ internal static partial class StateUpdater
 			return false;
 		}
 
+		// In PvP nothing announces a hit; an enemy's target is the sign of one. The conditions below are PvE's and left the
+		// barriers of every job unused while a healer lived (concept 25, "PvP: Wechselwirkungen und Synergien", A1498).
+		if (DataCenter.IsPvP)
+		{
+			return DataCenter.AnyMemberAttacked();
+		}
+
 		// No healer alive: nothing restores what the player loses but his own heals, so every hit on him is for good,
 		// and the time he stays alive is the time left for a Phoenix Down or a raise -
 		// within this fight; a dead player can return to the start only once nobody is in combat. Asked before the

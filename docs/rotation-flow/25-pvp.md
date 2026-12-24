@@ -654,9 +654,37 @@ Ziel. Erhoben an den Wirktexten aller 21 Jobs (Job-Guide) und den PvP-Rotationen
 *Untergruppen:* Keine Regel gilt für genau eine Untergruppe. Was Nahkämpfer teilen (Sprünge), steht bei der Rolle.
 
 *Zwischen den Spielern einer Gruppe:* Schutz und Heilung, die auch auf ein Mitglied gehen (Heart of Corundum, The
-Blackest Night, Aquaveil, Haelan, Adloquium, Aspected Benefic, Cure II), wählen ihr Ziel über die allgemeine Zielwahl
-wie in PvE: Heilungen das Mitglied mit dem größten Bedarf (`07-heal-target-priority.md`), Schutz das Mitglied, das
-Gegner angreifen (`FindBeAttackedTarget`), Aquaveil das Mitglied mit einem Bannzustand. Keine PvP-eigene Regel nötig.
+Blackest Night, Radiant Aegis, Aquaveil, Haelan, Adloquium, Aspected Benefic, Cure II), wählen ihr Ziel über die allgemeine
+Zielwahl: Heilungen wie in PvE das Mitglied mit dem größten Bedarf (`07-heal-target-priority.md`), Aquaveil das Mitglied mit
+einem Bannzustand, Schutz das Mitglied, das die meisten Gegner zum Ziel haben, bei Gleichstand den, der zuerst fällt; wer
+unter Guard steht oder an keinem Treffer stirbt, zählt nicht (A1498). Die Frage aus PvE – wer steht mit einem Gegner in gegenseitigem Zielen –
+findet hier den Falschen: Ein Mitglied, das einen anderen Gegner schlägt als den, der es verfolgt, bekäme nichts.
+
+*Abwehr auf Einzelne: wann sie öffnet (A1498).* In PvP kündigt nichts einen Treffer an; der Hinweis ist, dass ein Gegner dich
+zum Ziel hat. Der Abwehrpfad öffnet deshalb, solange ein Gegner dich oder ein Mitglied deiner Gruppe zum Ziel hat, mit „Use
+defensive actions“ und „Use single-target defensive actions“ an. Was nur dich schützt, geht nur, wenn du selbst das Ziel bist.
+- *Befund:* Die Bedingungen aus PvE (Tankbuster, Pull, BossModReborn, kein lebender Heiler) treffen in PvP fast nie zu. Lebte ein
+  Heiler in der Gruppe, blieben Radiant Aegis, Arcane Crest, Forte, Tempera Coat, Wreath of Ice und Stoneskin II liegen, bei
+  Tanks bis auf zwei Gegner in 3 y auch Rampart, Bloodwhetting und Heart of Corundum. Eine Barriere von 12.000 alle 20 s ist je Minute so
+  viel wie gut zwei Recuperate, ohne MP.
+- *Barrieren und kurze Minderungen (Abklingzeit rund 20 bis 30 s)* gehen sofort, wenn du Ziel bist. Eine Barriere fängt bei
+  jedem LP-Stand gleich viel ab; Warten auf niedrige LP spart nur den Einsatz, der verfällt, und lässt andere aus. Die eigene
+  Schwelle des Piktomanten für Tempera Coat steht deshalb ab Werk auf 100 % (vorher 80 %).
+- *Rampart* (50 %, 15 s, alle 60 s) wirkt nach dem Schaden in seinem Fenster: Es geht, wenn dein gemessener LP-Verlauf dich innerhalb
+  seiner Dauer in die kritische Klasse bringt, wie der Schutz-Limit-Break (*Schutz-Limit-Break und Guard*), oder du schon in ihr
+  stehst. Auf deinen Befehl geht es sofort.
+- *Stoneskin II* (12.000 für alle in 15 y, 30 s, ein GCD): wenn dort jemand Ziel ist.
+- *Bloodwhetting* gibt neben Barriere (20 % der maximalen LP) und Heilung auch Chaotic Cyclone (8.000 auf alle in 6 y). Es geht deshalb auch, wenn ein
+  Gegner in Reichweite deiner Waffenfertigkeiten steht; dort bist du fast immer Ziel, und Barriere, Heilung und Schaden kommen zusammen.
+- *Bannzustände:* Offene Abwehr hält in PvE die Reinigung ungefährlicher Zustände zurück. In PvP nicht: Sie stünde sonst dauernd still.
+*Optionen:* (0) wie PvE, der Befund. (A) nach LP-Schwelle je Aktion, wie WrathCombo (Forte 50 %, Chiten 70 %, Rampart nach
+Regler): der erste Teil des Schadens trifft ungeschützt, und wer in einer Sekunde von 70 % auf 0 fällt, hat nichts genutzt. (B) sobald ein
+Gegner in Reichweite steht: verfällt oft. (C) Gebaut: sobald du Ziel bist; Rampart nach dem Verlauf. *Preis von (C):* Wählt dich ein
+Gegner an, ohne zu schlagen, verfällt die Barriere, und sie fehlt bis zu 10 s. *Falsifikation:* (1) *Kein Defekt:* widerlegt am
+Code, mit lebendem Heiler lieferte keine Bedingung außer den Tank-Fällen ja. (2) *Option falsch:* wenn Gegner dich meist nur
+anwählen; dieselbe Annahme tragen Swift und Holy Sheltron (A1495). (3) *Ausgeliefert, und nichts ändert sich?* Mit
+ausgeschalteter Abwehr, unter Guard, oder wenn der Client das Ziel eines Gegners nicht meldet; `TargetObjectId` liefert es
+für jede Figur.
 
 Die feindliche Zielwahl folgt in PvP der Zielart des Spielers („Targeting Type", ab Werk zuerst die wenigsten LP); die
 Einstellung bindet. Ein Ziel unter Guard wählen Aktionen, die ihn nicht übergehen, ohnehin nicht.

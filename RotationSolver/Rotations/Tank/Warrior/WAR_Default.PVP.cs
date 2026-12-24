@@ -27,6 +27,12 @@ public sealed class WAR_DefaultPvP : WarriorRotation
 
 	protected override bool AttackAbility(IAction nextGCD, out IAction? action)
 	{
+		// Barrier, healing and Chaotic Cyclone in one: where his weaponskills land, all three do (concept 25, A1498).
+		if (InCombat && HasHostilesInRange && BloodwhettingPvP.CanUse(out action))
+		{
+			return true;
+		}
+
 		if (PrimalWrathPvP.CanUse(out action))
 		{
 			return true;

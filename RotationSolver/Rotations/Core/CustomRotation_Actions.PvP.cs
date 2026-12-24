@@ -26,6 +26,31 @@ public partial class CustomRotation
 	}
 
 	/// <summary>
+	/// Rampart takes half of what lands within its duration and is back after four of them: it goes when the measured course
+	/// of the player's HP brings him within that time where the protecting Limit Breaks go too, or he stands in the critical
+	/// class; on the player's command at once (concept 25, "PvP: Wechselwirkungen und Synergien", A1498).
+	/// </summary>
+	private static bool RampartPvPPays()
+	{
+		return DataCenter.CommandStatus.HasFlag(AutoStatus.DefenseSingle)
+			|| DataCenter.CommandNextAction?.ID == (uint)ActionID.RampartPvP
+			|| (Player is { } player && (player.IsInCriticalClass()
+				|| (ActionTooltip.TryStatedDuration((uint)ActionID.RampartPvP, out var lasts)
+					&& player.GetHealthRatioIn(lasts) <= Service.Config.HealthForDyingTanks)));
+	}
+
+	/// <summary>
+	/// Stoneskin II costs a GCD and shields whoever stands near: it goes while an enemy has one of them as his target
+	/// (concept 25, "PvP: Wechselwirkungen und Synergien", A1498).
+	/// </summary>
+	private static bool StoneskinPvPPays()
+	{
+		return DataCenter.CommandStatus.HasFlag(AutoStatus.DefenseSingle)
+			|| DataCenter.CommandNextAction?.ID == (uint)ActionID.StoneskinIiPvP
+			|| DataCenter.AnyMemberAttacked(EffectRangeOf((uint)ActionID.StoneskinIiPvP));
+	}
+
+	/// <summary>
 	/// Whether Recuperate may go now (concept 25, "PvP: Gemeinsame Aktionen", A756): at least its healing is missing - read
 	/// from the client's effect text ("Cure Potency: 16,000"; one potency is one HP in PvP), where upstream had 15,000 from
 	/// before 7.5 - and it leaves the MP for one Purify, unless the player stands in the critical class. Until A756

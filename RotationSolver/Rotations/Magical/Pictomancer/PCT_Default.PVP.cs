@@ -8,7 +8,7 @@ public class PCT_DefaultPvP : PictomancerRotation
 	#region Configurations
 	[Range(0, 1, ConfigUnitType.Percent)]
 	[RotationConfig(CombatType.PvP, Name = "Health threshold needed to use Tempura Coat")]
-	public float TempuraThreshold { get; set; } = 0.8f;
+	public float TempuraThreshold { get; set; } = 1f;
 
 	[RotationConfig(CombatType.PvP, Name = "Freely use burst damage oGCDs")]
 	public bool FreeBurst { get; set; } = true;

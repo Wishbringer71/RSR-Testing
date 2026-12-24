@@ -340,6 +340,12 @@ internal static partial class DataCenter
 				return false;
 			}
 
+			// Concept 25, "PvP: Wechselwirkungen und Synergien" (A1498): in PvP an enemy's target takes the hits.
+			if (IsPvP)
+			{
+				return player.EnemiesOn() > 0;
+			}
+
 			if (IsHostileCastingTankBusterAtMe)
 			{
 				return true;

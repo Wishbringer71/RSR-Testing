@@ -1221,6 +1221,11 @@ public partial struct ActionTargetInfo
 				return null;
 			}
 
+			if (DataCenter.IsPvP && MostAttacked(battleChara) is { } attacked)
+			{
+				return attacked;
+			}
+
 			// A tankbuster aimed at one of them names whom the help is for (TankbusterHelp.IsTargetToProtect): a healer's
 			// Aquaveil or Exaltation in the single-target defence went to whoever their own target attacks - the main
 			// tank - while the marker or the cast named the off-tank (A328). Without one among them, as before.

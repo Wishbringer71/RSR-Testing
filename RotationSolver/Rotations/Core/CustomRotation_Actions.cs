@@ -242,6 +242,7 @@ public partial class CustomRotation
 	static partial void ModifyRampartPvP(ref ActionSetting setting)
 	{
 		setting.StatusNeed = [StatusID.PvPRoleActionRampart];
+		setting.ActionCheck = RampartPvPPays;
 	}
 
 	static partial void ModifyFullSwingPvP(ref ActionSetting setting)
@@ -260,6 +261,7 @@ public partial class CustomRotation
 	static partial void ModifyStoneskinIiPvP(ref ActionSetting setting)
 	{
 		setting.StatusNeed = [StatusID.PvPRoleActionStoneskinIi];
+		setting.ActionCheck = StoneskinPvPPays;
 		setting.CreateConfig = () => new ActionConfig()
 		{
 			AoeCount = 1,

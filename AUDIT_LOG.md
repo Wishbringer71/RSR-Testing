@@ -42833,6 +42833,15 @@ Konzept 03 den Anfang des Punkts „Wann“ entfernt (mein Bearbeitungsskript er
 *Vorhersage:* Im ACT-Mitschnitt einer Partie als Dunkelritter fällt Eventide (29097) bei wenigen Gegnern nur bei niedrigen LP.
 *Prüfgrad:* statisch, Compile. Im Spiel nicht beobachtet.
 
+### A1498 · PvP: Abwehr auf Einzelne öffnet, sobald ein Gegner jemanden zum Ziel hat (24.12.2026)
+
+*Befund:* Beim Abgleich mit WrathCombo gefunden. `ShouldAddDefenseSingle` fragte in PvP nur die Bedingungen aus PvE (Tankbuster, Pull, BossModReborn, kein lebender Heiler). Mit einem lebenden Heiler in der Gruppe blieben Radiant Aegis, Arcane Crest, Forte, Tempera Coat, Wreath of Ice und Stoneskin II liegen, bei Tanks bis auf zwei Gegner in 3 y auch Rampart, Bloodwhetting und Heart of Corundum. Die Zielwahl der Schutzaktionen fand nur Mitglieder, die ihren Angreifer selbst zum Ziel haben.
+*Behoben:* In PvP öffnet der Pfad, solange ein Gegner den Spieler oder ein lebendes Mitglied zum Ziel hat; was nur den Spieler schützt, geht nur, wenn er selbst Ziel ist. Schutz auf Mitglieder geht an das, das die meisten Gegner zum Ziel haben. Rampart geht nach dem gemessenen LP-Verlauf (kritische Klasse innerhalb seiner Dauer), Stoneskin II bei einem Angegriffenen in 15 y, Bloodwhetting auch bei einem Gegner in Nahkampfreichweite, Tempera Coat ab Werk ohne LP-Schwelle. Die offene Abwehr hält in PvP keine Reinigung zurück.
+*Verworfen:* LP-Schwellen je Aktion wie WrathCombo: Der erste Teil des Schadens trifft ungeschützt.
+*Preis:* Wählt ein Gegner nur an, ohne zu schlagen, verfällt eine Barriere und fehlt bis zu 10 s. Ein gespeicherter Wert von Tempera Coat bleibt.
+*Vorhersage:* In einer PvP-Partie mit Heiler steht in der Spur „single defence:“ mit der Barriere des Jobs.
+*Prüfgrad:* statisch, Compile. Im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

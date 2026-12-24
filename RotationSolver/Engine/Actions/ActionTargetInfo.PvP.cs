@@ -54,6 +54,33 @@ public partial struct ActionTargetInfo
 	}
 
 	/// <summary>
+	/// Whom a protection goes to in PvP: the member the most enemies have as their target, equal ones by who falls first; no
+	/// one under Guard or whom no hit kills. Null while nobody is attacked (concept 25, "PvP: Wechselwirkungen und
+	/// Synergien", A1498).
+	/// </summary>
+	private static IBattleChara? MostAttacked(IEnumerable<IBattleChara> members)
+	{
+		IBattleChara? best = null;
+		var most = 0;
+		foreach (var member in members)
+		{
+			if (member.IsDead || member.OutlivesHit(0f) || member.HasStatus(false, StatusHelper.PvPGuardStatuses))
+			{
+				continue;
+			}
+
+			var attackers = member.EnemiesOn();
+			if (attackers > most || (attackers > 0 && attackers == most && best != null && FallsFirstCompare(member, best) < 0))
+			{
+				most = attackers;
+				best = member;
+			}
+		}
+
+		return best;
+	}
+
+	/// <summary>
 	/// Bravery adds a quarter to what its bearer deals and takes a quarter off what each attacker deals to him: it goes on
 	/// whom the most enemies have as their target, equal ones by who falls first, and on the player while nobody is attacked.
 	/// Not on a member under Guard (concept 25, "PvP: Wechselwirkungen und Synergien", A1494).

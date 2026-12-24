@@ -628,7 +628,8 @@ internal static partial class TargetUpdater
 			const AutoStatus busyStatus = AutoStatus.HealAreaAbility | AutoStatus.HealAreaSpell
 				| AutoStatus.HealSingleAbility | AutoStatus.HealSingleSpell
 				| AutoStatus.DefenseArea | AutoStatus.DefenseSingle;
-			var canDispelNonDangerous = (DataCenter.MergedStatus & busyStatus) == 0;
+			// In PvP the defence is open as long as anyone is attacked; it holds no cleanse back there (concept 25, A1498).
+			var canDispelNonDangerous = DataCenter.IsPvP || (DataCenter.MergedStatus & busyStatus) == 0;
 
 			// A healer's cleanse is a GCD with MP against a heal (concept 07, "Reinigung oder Heilung", A565).
 			if (DataCenter.Role == JobRole.Healer)
