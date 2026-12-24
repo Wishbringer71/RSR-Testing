@@ -32,9 +32,7 @@ sind, die durch routinen und ingame auswertungen besser geregelt werden können.
   Tarnung ohne Nutzen im Kampf („Tarnung: Zufallsverzögerungen“; Konzept 11, „Zeitlicher Ablauf: Wirken, Landen, Annehmen“).
 - **Eingeordnet ist der Bestand vom 25.10.2026 im damaligen Profil.** Die übrigen Zahlen, die eine Spieltatsache tragen,
   haben entweder keinen messbaren Gewinn (Vorlaufzeiten der BossModReborn-Zeitleiste), oder ihre Ableitung gehört in den
-  Abgleich mit The Balance (Leisten- und Statusgrenzen der Rotationen). Offen sind die festen Zahlen, die eine Größe zur
-  Laufzeit tragen – Boss- und Sterbegrenzen, die zwei Entprellungen, der Countdown-Vorlauf
-  (TODO, „Einstellungen mit fester Zahl für eine Größe zur Laufzeit“) –, und die Einstellungen von PvP, des Masked
+  Abgleich mit The Balance (Leisten- und Statusgrenzen der Rotationen). Offen sind die Einstellungen von PvP, des Masked
   Carnivale, des Blaumagiers und des Beastmasters (TODO,
   „Einstellungen von PvP, Masked Carnivale, Blaumagier und Beastmaster einordnen“).
 - **Die Pull-Abwehr der Tanks liest den gemessenen Verlauf.** Die Gegnerzahl öffnet sie weiter, jede Minderung außer
@@ -82,12 +80,9 @@ mit ihr mehr Zauber und Überheilung (Abschnitt „Heilung").
 - Treffer ohne Vorwarnung kommen so oft, wie das Modell sie zieht. Unbelegt; davon hängt ab, ob die festen Schwellen
   oder um 10 bis 20 Punkte höhere die bessere Voreinstellung wären. Prüft: nichts; deshalb bleibt die Wahl seine
   („Heilung“).
-- Eine Lücke zwischen zwei Rudeln ist meist kürzer als die Spannen der Entprellungen. Unbelegt (TODO, „Einstellungen mit
-  fester Zahl für eine Größe zur Laufzeit“).
 
 Optionen und Falsifikation stehen bei ihrem Gegenstand: „Tarnung: Zufallsverzögerungen“, *Optionen und Falsifikation*;
-„Heilung“, *Im Modell*. Für die festen Zahlen unter „Ziele“, „Wiederbelebung, Verbrauchsgüter, MP“ und „Takt“ fehlen
-sie (TODO, „Einstellungen mit fester Zahl für eine Größe zur Laufzeit“).
+„Heilung“, *Im Modell*; „Ziele“, „Wiederbelebung, Verbrauchsgüter, MP“ und „Takt“ führen sie bei der Einstellung.
 
 ## Bestand
 
@@ -164,20 +159,28 @@ dort nicht, wo Warten etwas kostet:
 | Einstellung | ab Werk | Begründung |
 |---|---|---|
 | „Interrupt delay range", „Provoke delay range" | 0 bis 0 s; Upstreams alte Vorgabe 0,5 bis 1 s wird beim Laden auf 0 gekürzt (A500) | eine wartende Unterbrechung verpasst ihr Wirken; eine wartende Provokation lässt den Gegner länger beim Falschen. Beide warten nie über die Schwelle, an der sie zu spät kämen (Absatz „Unterbrechung und Provokation“ unter der Tabelle) |
-| „Raise delay range" | 0 bis 0 s | der Gefallene liegt länger; er nimmt selbst an, wann er aufsteht (Konzept 11, „Zeitlicher Ablauf: Wirken, Landen, Annehmen“) |
+| „Raise delay range" | 0 bis 0 s; Upstreams Vorgabe 3 bis 3 s wird ebenso auf 0 gesetzt (A1484) | der Gefallene liegt länger; er nimmt selbst an, wann er aufsteht (Konzept 11, „Zeitlicher Ablauf: Wirken, Landen, Annehmen“) |
 | „Dispel delay range", „Auto-target delay range" | 0 bis 0 s | schon so. Die Reinigung wartet nie über die Schwelle, an der sie zu spät käme: Ein gefährlicher Zustand, der innerhalb von zwei GCDs abläuft (Verhängnis und ähnliche), wird beim nächsten freien GCD gereinigt (A500, A1323, Klasse zu seiner Vorgabe für Unterbrechung und Provokation). Zwei, weil Esuna ein GCD mit Wirkzeit ist: Der nächste freie GCD kann einen ganzen GCD entfernt sein, der zweite bleibt für Wirken und Landen. Endete das Warten erst bei einem GCD Rest, käme die Reinigung nur noch, wenn der nächste GCD innerhalb von 1,5 s frei wird; sonst ließe RSR den Zustand als nicht mehr erreichbar laufen, und Verhängnis tötet. Preis: Mit einer gewählten Verzögerung wartet die Reinigung bei solchen Zuständen einen GCD kürzer, als gewählt |
-| „Downtime healing delay range" | 0,5 bis 1 s; Laufzeitgröße, offen (Absatz unter der Tabelle) | sie entprellt „nichts zu tun": Ein Augenblick ohne Ziel – ein Rudel stirbt, das nächste ist noch nicht gewählt – löste sonst eine Füllheilung statt des nächsten Angriffs aus (Upstream 5b16e58ed, „fix: add delay for heal when nothing to do") |
-| „Out of combat delay range" | 2 bis 3 s; Laufzeitgröße, offen (Absatz unter der Tabelle) | sie entprellt das Kampfende für Sprint und Peloton; zwischen zwei Rudeln fällt der Kampfzustand kurz ab |
+| „Downtime healing delay range" | 0,5 bis 1 s, bleibt | sie entprellt „nichts zu tun": Ein Augenblick ohne Ziel – ein Rudel stirbt, das nächste ist noch nicht gewählt – löste sonst eine Füllheilung statt des nächsten Angriffs aus (Upstream 5b16e58ed, „fix: add delay for heal when nothing to do"). Der Wert liegt auf einem flachen Stück (Absatz unter der Tabelle) |
+| „Out of combat delay range" | 0 bis 0 s; Upstreams Vorgabe 2 bis 3 s wird beim Einlesen einer alten Datei auf 0 gesetzt (A1484) | Sprint und Peloton nach dem Kampf: Warten kostet Weg und erspart nichts (Absatz unter der Tabelle) |
 | „Stop casting delay range" | 0,5 bis 1 s, bleibt | nur mit „Stop casting when the target dies" (ab Werk aus); beide ohne Wirkung: Stirbt das Ziel mitten im Wirken, bricht das Spiel den Zauber selbst ab, im Median 0,1 s nach dem Tod (134 von 134 Zaubern, deren Ziel mehr als 0,7 s vor dem Ende starb; 26 Mitschnitte, 22.12.2026). In den letzten 0,7 s geht der Zauber noch durch. Eine Verzögerung von mindestens 0,5 s läuft damit immer hinter dem Abbruch des Spiels her. Beide stammen von Upstream und bleiben, weil sie im Kampf nichts kosten |
 | „Delay between clicks" | 0,1 bis 0,2 s, bleibt | kürzer als die Animationssperre jeder Aktion (das Spiel sperrt nach einer Aktion länger, als die Spanne höchstens erlaubt, 0,25 s): kein Preis im Kampf |
 | Tastendrücke je Aktion | fest 2 bis 3 | simulierte Tastendrücke auf der Leiste, kein Einfluss auf die Aktion; die Einstellung „Presses per action" hat Upstream entfernt (f1ef35ea1) |
 
-Die beiden Entprellungen („Downtime healing delay range“, „Out of combat delay range“) sind keine Tarnung: Sie
-überbrücken eine Lücke im Kampf – kein Ziel gewählt zwischen zwei Rudeln, der Kampfzustand kurz abgefallen –, und
-ihr Wert trägt deren Länge, eine Größe zur Laufzeit. Nach dem Maßstab gilt für sie „Keine festen Werte“. Im Kampf: Ist
-die Lücke länger als die Spanne, kommt die Füllheilung doch statt des nächsten Angriffs; ist sie kürzer, aber das
-nächste Rudel schon gezogen, wartet Peloton oder Sprint unnötig. *Offen* (TODO, „Einstellungen mit fester Zahl für eine
-Größe zur Laufzeit“).
+**Die beiden Entprellungen** („Downtime healing delay range“, „Out of combat delay range“; A1484) sind keine Tarnung: Sie
+warten ab, ob der Kampf gleich weitergeht. Ihr Wert hätte eine Größe zur Laufzeit, wenn eine Lücke eine erkennbare Länge
+hätte – wenn also das Weiterkämpfen nach einer bestimmten Zeit unwahrscheinlicher würde. *Gemessen* (27 Mitschnitte):
+- *Kampfzustand* (858 Lücken innerhalb eines Gebiets): Je Sekunde Warten kehrt der Kampf in den ersten fünf Sekunden
+  gleichbleibend in 2 bis 3 % der Fälle zurück (13, 27, 19, 19 und 22 Lücken je Sekunde); neun Lücken waren kürzer als
+  0,5 s. 93 % dauerten über 3 s, mehr als die Hälfte über 20 s. Warten sagt also nichts darüber, ob der Weg beginnt. Bei 2 bis 3 s
+  geht der Heiler oder Tank jeden Weg zum nächsten Rudel um rund 0,75 s später zu Ende (2,5 s ohne die 30 % des
+  Sprints). Peloton hat keinen Preis: Es endet mit dem nächsten Kampf und steht nach 5 s wieder bereit. Ab Werk 0.
+  *Preis:* In 7 % der Lücken beginnt der Kampf binnen 3 s wieder, und Sprint fehlt ihm für höchstens eine Minute.
+- *Füllheilung* (leere GCDs der Heiler anderer Spieler im Kampf, 13.048 ab 0,5 s): Ob seit 0,3, 0,5, 1 oder 2 s nichts
+  ging, der nächste Angriff folgt in 22, 19, 16 und 13 % der Fälle binnen einer halben Sekunde. Auch hier gibt es
+  keine Länge, nach der die Lücke „echt“ ist. Kürzer warten heißt mehr Heilung und je begonnener Heilung höchstens ihre
+  Wirkzeit später angreifen; länger warten umgekehrt. Beides hält sich in etwa die Waage, deshalb bleibt der Wert und
+  bleibt wählbar. Wer unter einer Heilschwelle steht, wartet nie: Die regulären Heilpfade laufen davor.
 
 *Optionen und Falsifikation* für die Voreinstellungen der Tarnung (A338, A358, A500):
 - (0) Nullvariante, Upstreams Vorgaben (Unterbrechung und Provokation 0,5 bis 1 s, Wiederbelebung 3 s): Eine
@@ -190,7 +193,8 @@ Größe zur Laufzeit“).
   verpasst; (2) Option falsch – (b) nimmt ihm nur die Verzögerung über der Schwelle, an der sie zu spät käme;
   darunter wählt er die Tarnung selbst; (3) ausgeliefert, und nichts
   ändert sich – gespeicherte Konfigurationen behielten Upstreams alte Werte; deshalb setzt `Configs.Migrate` genau diese
-  beim Laden auf 0.
+  beim Laden auf 0, ebenso die der Wiederbelebung und des Wartens nach dem Kampf. Der Wert war die Vorgabe, die alte
+  Datei schrieb ihn ungefragt mit; wer eine Wartezeit will, stellt sie danach neu ein.
 
 **Unterbrechung und Provokation** (A338, A500). „Interrupt delay range" und „Provoke delay range" verzögern vom
 Erscheinen des Ziels bis zur Wahl. Upstream hatte sie beim Umbau der Zielsuche vom Leser getrennt (527414d60, 2024) und
@@ -437,6 +441,9 @@ für Bodenflächen (Konzept 07, „Bodenflächen dort, wo die Gruppe steht“).
   *Warum keine Automatik statt der Zahl:* Aus dem gemessenen Verbrauch der letzten Minute hergeleitet, fällt Lucid
   später (47 Abschnitte unter 2400 statt 39), weil der Verbrauch vor der teuren Phase klein ist. Die Zahl steht auf dem
   Plateau, die Einstellung bleibt je Job seine.
+  *Gespeicherte Werte:* Das heutige Dateiformat schreibt nur, was von der Vorgabe abweicht; eine neue Vorgabe gilt dort sofort.
+  Die ältere Datei führt für jeden Job die alte Vorgabe. Beim Einlesen fällt deshalb genau die 6000 weg
+  (`Configs.Migrate`); jeder andere Wert bleibt.
   *Andere Leser:* Zwei Regeln fragen nicht, wann Lucid fällt, sondern ob MP übrig sind: der frühe DoT in der Bewegung
   (Konzept 03, „Ein DoT vor seiner Zeit“) und der Schild des Weisen in der Pause (Konzept 03, „K6 – Aufbauende Abläufe je
   Job“). Sie lesen den Stand, von dem aus ein Lucid Dreaming die Leiste wieder füllt (`LucidRefillsFrom`: volle Leiste
@@ -448,8 +455,11 @@ für Bodenflächen (Konzept 07, „Bodenflächen dort, wo die Gruppe steht“).
 „Countdown lead time" (`CountDownAhead`, 0 bis 0,7 s, ab Werk 0,4 s) legt fest, wie lange vor dem Ende des Countdowns
 der erste Angriff fällt: Ein Vorabzauber beginnt seine Wirkzeit plus diese Spanne vor dem Ende und endet um sie zu früh
 (Rotmagier Veraero, Piktomant, Beschwörer, Schnitter Harpe, Paladin Holy Spirit); eine Sofortaktion fällt um sie vor dem
-Ende (Ninja, die Provokation des Dunkelritters). Sie trägt eine Größe zur Laufzeit wie der übrige Takt; woraus sie sich
-ableiten ließe, ist unbelegt (TODO, „Einstellungen mit fester Zahl für eine Größe zur Laufzeit“). „Minimum update
+Ende (Ninja, die Provokation des Dunkelritters). Die 0,4 s treffen den Augenblick, in dem auch die anderen zuschlagen
+(A1484): An 24 Countdowns aus 27 Mitschnitten lag der erste Treffer eines anderen Spielers im Median 0,85 s vor dem Ende des mitgeschriebenen Countdowns, der erste eigene, wo
+seine Figur den Kampf begann, 0,63 bis 0,86 s davor. Eine Automatik hätte nichts, woran sie sich hielte: Wann eine
+Gruppe zuschlägt, ist ihre Gewohnheit, und schlägt jemand früher zu, beginnt der Kampf ohnehin, und die Rotation läuft
+sofort. Ein kleinerer Wert ließe ihn nach der Gruppe beginnen, ein größerer zöge vor dem Tank. „Minimum update
 interval“ (`MinUpdatingTime`, je Job, ab Werk 0) ist die Aktualisierung: RSR lässt die Durchläufe aus, bis seit dem
 letzten diese Spanne vergangen ist (`MajorUpdater.OnUpdate`); bei 0 entscheidet es jeden Frame. Die Gruppe „Takt“ der
 Tabelle zählt den Bestand vom 25.10.2026; am Code sind es heute (gezählt am 19.12.2026) diese drei – „Countdown lead

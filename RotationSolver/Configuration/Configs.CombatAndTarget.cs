@@ -1504,7 +1504,9 @@ internal partial class Configs
 		Description = "How long after combat ends RSR waits before using out-of-combat actions, such as speed buffs.",
 		Filter = BasicTimer, Section = 1)]
 	[Range(0, 10, ConfigUnitType.Seconds, 0.002f)]
-	public Vector2 NotInCombatDelay { get; set; } = new(2, 3);
+	// Default none: over the first five seconds the fight resumes in 2 to 3 % of the gaps a second, whatever was waited, and
+	// more than half of the gaps last over 20 s - waiting only shortens the sprint to the next pack (concept 18, A1484).
+	public Vector2 NotInCombatDelay { get; set; } = new(0, 0);
 
 	[Node("ui.windows")]
 	[UI("Next action size",

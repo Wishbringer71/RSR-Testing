@@ -4624,6 +4624,58 @@
    "status": "exception",
    "loop": "A1482",
    "reason": "Milliseconds in a second."
+  },
+  {
+   "file": "RotationSolver/Configuration/Configs.Migration.cs",
+   "code": "if (oldConfigs.ForkVersion < 2)",
+   "values": [
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1484",
+   "reason": "Counter of the fork's own import steps, not a game quantity."
+  },
+  {
+   "file": "RotationSolver/Configuration/Configs.Migration.cs",
+   "code": "if (oldConfigs.RaiseDelay2 == new Vector2(3f, 3f))",
+   "values": [
+    "3",
+    "3"
+   ],
+   "status": "exception",
+   "loop": "A1484",
+   "reason": "Upstream's old default of the setting, recognised to replace it; not a game quantity."
+  },
+  {
+   "file": "RotationSolver/Configuration/Configs.Migration.cs",
+   "code": "if (oldConfigs.NotInCombatDelay == new Vector2(2f, 3f))",
+   "values": [
+    "2",
+    "3"
+   ],
+   "status": "exception",
+   "loop": "A1484",
+   "reason": "Upstream's old default of the setting, recognised to replace it; not a game quantity."
+  },
+  {
+   "file": "RotationSolver/Configuration/Configs.Migration.cs",
+   "code": "const int oldLucidLine = 6000;",
+   "values": [
+    "6000"
+   ],
+   "status": "exception",
+   "loop": "A1484",
+   "reason": "Upstream's old default of the setting, recognised to replace it; not a game quantity."
+  },
+  {
+   "file": "RotationSolver/Configuration/Configs.Migration.cs",
+   "code": "oldConfigs.ForkVersion = 2;",
+   "values": [
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1484",
+   "reason": "Counter of the fork's own import steps, not a game quantity."
   }
  ]
 }

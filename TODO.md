@@ -91,14 +91,6 @@ Die Erhebung vom 25.10.2026 hat PvP, den Masked Carnivale und die Rotationseinst
 nicht bewertet; eine feste Zahl, die das Spiel beantworten könnte, bleibt dort ungeprüft. Ort: Einstellungen von PvP,
 Masked Carnivale, Blaumagier, Beastmaster. Nächster Schritt: Erhebung und Einordnung im Konzept. Konzept 18, „Bestand“.
 
-### Einstellungen mit fester Zahl für eine Größe zur Laufzeit · N
-
-„Downtime healing delay range“, „Out of combat delay range“ und „Countdown lead time“ tragen eine Größe, die das Spiel oder
-RSR misst, als feste Zahl.
-Ort: die genannten Einstellungen und ihre Leser.
-Nächster Schritt: je Einstellung den Nachteil der Automatik bestimmen, Loop zur Konstruktion im Konzept, dann Code.
-Konzept 18, „Ziele“, „Tarnung: Zufallsverzögerungen“, „Takt“.
-
 ### Masked Carnivale: Kontrollketten gegen die anfälligen Hauptgegner der Stufen 6 und 24 nicht gewogen · N
 
 Auf Stufe 6 sind die Katoblepas für Bind und Slow anfällig und nicht mit dem Vibe Check zu lösen, auf Stufe 24 der

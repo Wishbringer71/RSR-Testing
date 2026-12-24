@@ -399,6 +399,8 @@ two misses in a row.
 - Beastmaster: "Set the battlehorns between fights for the next one" also works once RSR has turned itself off after a fight, so a long way to the boss no longer ends with the pack's familiars on the horns.
 - Enemy areas without a ground marker: with a BossMod module projected into the world, only the casts that module lists are left to it; every other one is drawn as without a module. Splatoon's projection no longer draws a second shape beside the module.
 - Cones the game marks on the ground are no longer covered by a half circle from Splatoon's projection where it cannot read their angle.
+- Sprint and Peloton no longer wait two to three seconds after a fight. Waiting told nothing about whether the fight was over and only made the way to the next pack longer.
+- A settings file from before 7.5.8.29 no longer keeps old defaults nobody chose: the three-second wait before a raise, the wait after a fight and Lucid Dreaming at 6000 MP take the current defaults. Any other value stays.
 
 ## Deep dungeons
 
