@@ -1039,8 +1039,8 @@ statt 5.13.0 und ECommons 3.2.1.28 statt 3.2.1.30.
 *Grenze, technisch:* Das Plugin zielt auf `net10.0`, weil Dalamud .NET 10 ausführt; das SDK 11 baut dieses Ziel, und
 `cloud_build.sh` holt die Laufzeit 10 für die eigenen Werkzeuge daneben (`refscan`, `revision_harness`). Eine neue
 Fassung von ECommons, RebornMaterial oder Dalamud.NET.Sdk kann gegen eine andere Dalamud-Fassung gebaut sein und braucht
-deshalb `refscan`. Über dieses Prüfskript eingetragen, geht sie ohne `refscan` durch; offen unter
-„Referenzen fertig gebauter Bibliotheken gegen Dalamud“ (TODO, „refscan: läuft nur beim Upstream-Sync“).
+deshalb `refscan`; das läuft nach jedem Build im Pre-Push-Gate und in `build.yaml` („Referenzen fertig gebauter
+Bibliotheken gegen Dalamud“).
 *Begründete Ausnahme* (A1516): Eine neue Fassung, die nicht baut oder ein Dalamud verlangt, das beim Spieler noch nicht
 läuft, ist keine Verbesserung für ihn: Eingetragen lädt RSR bei ihm nicht; nicht eingetragen sperrte sie jeden Push,
 auch eine dringende Korrektur einer Kampfregel [Schätzung: Ein neues Dalamud.NET.Sdk erscheint um den Patchtag, die
@@ -1221,8 +1221,9 @@ brauchen unter 30 s; sie aufzublähen ist nicht die Ursache.
   auf Linux: Plugin, `latest.zip` (genau die 5 Dateien), die Commit-Kennung in der Baugruppe und der Datengenerator.
   Ersparnis: rund 2,3 von 4,3 Minuten (der Build-Teil braucht auf Linux 41 s, also 1 Minute statt 3,3; Messung unter
   (7)).
-- (2) *Build nur, wenn der Push eine Build-Eingabe ändert:* Docs, Archiv, TODO, Prüfskripte, Regeln und Hooks übersetzt
-  der Compiler nicht. Ein solcher Push braucht den Build nicht; er kostet dann nur die Prüfungen (1 Minute statt 4,3).
+- (2) *Build nur, wenn der Lauf eine Build-Eingabe ändert:* Docs, Archiv, TODO, Prüfskripte, Regeln und Hooks übersetzt
+  der Compiler nicht. Solange jeder Push einen Lauf startete, sparte das bei einem solchen Push den Build. Mit (7)
+  bleiben ein PR und der Handstart; verworfen, siehe „Gewählt“.
 - (3) *Neuere Läufe brechen ältere ab:* Zwei Pushes kurz nacheinander bezahlen den ersten nicht ganz.
 - (4) *Ein Job statt zwei* (seine Vorgabe vom 19.11.2026:
   „ci minuten generell senken durch optimierungen und synergien"): ein Checkout statt zwei, einmal Aufrunden statt
@@ -1230,9 +1231,7 @@ brauchen unter 30 s; sie aufzublähen ist nicht die Ursache.
   fehlgeschlagenen Prüfschritt (`!cancelled()`). Die Prüfungen laufen zuerst, ihr Befund kommt also nicht später.
 - (5) *Selbsttests der Compilerschalter nur bei Änderung:* Die vier Proben prüfen, ob der Compiler die Schalter befolgt;
   sie übergeben die Schalter selbst. Ändern kann sich das mit den Proben (`build.yaml`, `ci_switch_probe.sh`) und mit
-  dem Compiler (`RoslynVersion`, Kanal des SDK); gemessen kosteten sie 16 s je Lauf. Sie laufen bei Änderung der Proben
-  und bei unbekanntem Vorstand; anders als die Modelle (Option 8) vergleichen sie ohne Vorstand nicht gegen die
-  Merge-Basis (TODO, „CI: Build und Schalterproben ohne Vergleichsbasis“).
+  dem Compiler (`RoslynVersion`, Kanal des SDK); gemessen kosteten sie 16 s je Lauf. Verworfen, siehe „Gewählt“.
 - (6) *Seltener pushen:* ein Push je abgeschlossenem Auftragspunkt statt je Commit. Das ist eine Arbeitsregel
   (CLAUDE.md, „Commits und Branches").
 - (7) *Prüfen in dieser Umgebung statt auf GitHub* (seine Frage vom 19.11.2026: „kann eigentlich auch was in der claude
@@ -1291,28 +1290,22 @@ brauchen unter 30 s; sie aufzublähen ist nicht die Ursache.
   Kleinschreibung; was dort baut, findet seine Dateien auch unter Windows. Der Release-Lauf fängt nur, was unter Windows
   nicht übersetzt; er lädt das Plugin nicht, und gespielt hat er den Branch dann schon, weil er ihn vor dem Spielen
   selbst baut.
-- (2) verliert nichts: Ohne Änderung an einer Eingabe baut derselbe Code wie im letzten Lauf. Ist der vorige Stand
-  unbekannt (neuer PR, Force-Push, Handstart), baut es immer.
-
-*Gewählt:* (1), (3), (4), (7) und (8) sparen; (2) und (5) sind gebaut, greifen aber erst mit einer Vergleichsbasis
-(offen, unten); (6) ist Arbeitsregel und spart seit (7) keine Minute. Mit (7) startet ein Push keinen Lauf auf GitHub;
-`build.yaml` läuft beim Öffnen, Wiedereröffnen und Fertigmelden eines PR und auf Anforderung. Je Lauf ein Linux-Job,
-Prüfungen 30 s und Build-Teil 41 s (gemessen unter (7)), also 2 Minuten statt 4,3, dazu die Modelle mit geändertem Code
-(8). Weil keiner der vier Auslöser einen Vorstand liefert (Option 8, „Anforderung“), baut jeder Lauf und prüft die
-Compilerschalter. Der Release-Lauf (`publish.yaml`, Windows) bleibt; er läuft nur bei einem Release.
-*Offen, mit Preis* (TODO, „CI: Build und Schalterproben ohne Vergleichsbasis“): Ein PR nur mit Konzepten baut trotzdem,
-und eine neue Compilerfassung startet die Schalterproben nicht, sobald (5) greift. Konstruktion: (2) und (5) vergleichen
-ohne Vorstand gegen dieselbe Basis wie die Modelle, die Merge-Basis mit `main`; die Proben laufen zusätzlich bei
-Änderung von `RoslynVersion` oder des Kanals des SDK. Preis: Ordnet die Auswahl eine Build-Eingabe falsch ein, bleibt
-ein Lauf ohne Build grün; dagegen schützt nur die Liste der Build-Eingaben und ihr Selbsttest.
+*Gewählt:* (1), (3), (4), (7) und (8); (6) ist Arbeitsregel und spart seit (7) keine Minute. Mit (7) startet ein Push
+keinen Lauf auf GitHub; `build.yaml` läuft beim Öffnen, Wiedereröffnen und Fertigmelden eines PR und auf Anforderung. Je
+Lauf ein Linux-Job, Prüfungen 30 s und Build-Teil 41 s (gemessen unter (7)), also 2 Minuten statt 4,3, dazu die Modelle
+mit geändertem Code (8). Der Release-Lauf (`publish.yaml`, Windows) bleibt; er läuft nur bei einem Release.
+*Verworfen, (2) und (5)* (A1517): Jeder Lauf baut und prüft die Compilerschalter. Ein Handstart geschieht vor einem
+Release oder für eine Frage, die nur GitHub beantwortet; beides verlangt den Build, und auf `main` wäre der Vergleich mit
+der Merge-Basis leer und ließe ihn aus. Ein PR trägt den Arbeits-Branch, der immer Code ändert. Die Auswahl spart damit
+nichts, und ordnete sie eine Datei falsch ein, bliebe ein Lauf ohne Build grün. *Preis:* höchstens eine Minute für einen
+PR, der nur Dokumente ändert; bisher gab es keinen, der den Aufwand trüge [Schätzung aus der Merge-Geschichte: Jeder
+gemergte Branch heißt nach einem Release und trägt dessen Korrekturen].
 *Falsifikation:*
 - *Kein Defekt:* Er hat ihn gemessen (1.850 von 2.000).
 - *Option falsch:* Ein Linux-Lauf kostet so viel wie ein Windows-Lauf. Widerlegt durch seinen Hinweis und die Preise je
   Minute unter „Gemessen am 18.11.2026“.
-- *Ausgeliefert, und nichts ändert sich:* Für (2) trifft das zu: Die Entscheidung über den Build fällt in jedem Lauf auf
-  „bauen“, weil keiner einen Vorstand hat; die Zeile „build inputs changed: previous head unknown - build“ im Lauf zeigt
-  es. Die Ersparnis trägt (7): Ein Push kostet keine Minute. Die Dauer des Jobs zeigt, ob ein Lauf unter zwei Minuten
-  bleibt.
+- *Ausgeliefert, und nichts ändert sich:* Die Ersparnis trägt (7): Ein Push kostet keine Minute. Die Dauer des Jobs
+  zeigt, ob ein Lauf unter zwei Minuten bleibt.
 
 ### Pre-Push-Gate: keine Prüfung schreibt in das pushende Repository
 

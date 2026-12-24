@@ -64,13 +64,6 @@ Ort: Zustand Z1 und Invariante 2 des Tankbuster-Plans, Abwehr ohne Heiler.
 Nächster Schritt: Vorlage an ihn im Loop ausarbeiten (seine Präzisierung zu „alles“ gegen die Rangordnung); dann Code.
 Konzept 09, „Die Zustände je Wirken“.
 
-### CI: Build und Schalterproben ohne Vergleichsbasis · N
-
-Keine Wirkung im Kampf; ein PR nur mit Konzepten baut trotzdem, und eine neue Compilerfassung startet die
-Schalterproben nicht, sobald sie nur bei Änderung laufen. Ort: `build.yaml`, Schritte zu Build-Eingaben und
-Schalterproben. Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
-Konzept 24, „Kosten der CI“.
-
 ### Remote-Branches: Branch ohne eigenen Commit gilt als Löschfall · N
 
 Keine Wirkung im Kampf; ein frisch angelegter Branch ohne eigenen Commit wird ihm als Löschfall gemeldet, obwohl an ihm

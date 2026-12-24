@@ -43011,6 +43011,15 @@ Konzept 03 den Anfang des Punkts „Wann“ entfernt (mein Bearbeitungsskript er
 *Preis:* Scheitert eine Fassung am Code von RSR, bleibt sie bis zur nächsten zurück; das Skript nennt sie bei jedem Push.
 *Prüfgrad:* Selbsttest beider Seiten; kein echter Fall.
 
+### A1517 · CI: Auswahl des Builds nach geänderten Dateien entfernt (24.12.2026)
+
+*Befund:* `build.yaml` verglich mit dem vorigen Stand des Branches, um den Build und die Proben der Compilerschalter auszulassen. Seit A895 startet kein Auslöser mehr, der einen solchen Stand liefert: Jeder Lauf baute, die Auswahl lief nie.
+*Geprüft:* Sie gegen die Merge-Basis mit `main` zu rechnen (die im TODO vorgesehene Konstruktion). Ein Handstart geschieht vor einem Release oder für eine Frage an GitHub und braucht den Build; auf `main` wäre der Vergleich leer und ließe ihn aus. Ein PR trägt den Arbeits-Branch, der Code ändert.
+*Behoben:* Schritt, Bedingungen und `build_inputs.py` entfernt; der Modellschritt vergleicht nur noch mit der Merge-Basis, wie er es schon immer tat. Verhalten jedes Laufs unverändert.
+*Bilanz:* ohne die Auswahl höchstens eine Minute mehr für einen PR nur mit Dokumenten; mit ihr dieselbe Dauer sonst und ein Weg, auf dem eine falsch eingeordnete Datei einen Lauf ohne Build grün macht.
+*Mitberichtigt:* Konzept 24 nannte `refscan` bei neuen Paketfassungen noch als offen; seit A1341 läuft es nach jedem Build.
+*Prüfgrad:* Prüfskripte hier; auf GitHub nicht gelaufen.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
