@@ -735,7 +735,6 @@
   "In a fight: you stand still while Collective Unconscious runs, so its ring keeps renewing the regen on the party in it.\nDanger on your spot lets you go.": "전투 중: 운명의 수레바퀴가 지속되는 동안 제자리에 멈춰, 범위 안에 있는 파티원의 지속 회복을 계속 갱신합니다.\n자신의 자리가 위험해지면 움직일 수 있습니다.",
   "In a fight: you stand still while Phantom Flurry runs, so it keeps hitting up to its finishing blow.\nDanger on your spot lets you go; another action still ends it.": "전투 중: 귀수각이 지속되는 동안 제자리에 멈춰, 마무리 일격까지 계속 공격하게 합니다.\n자신의 자리가 위험해지면 움직일 수 있습니다. 다른 기술을 쓰면 끝납니다.",
   "In a pull, use The Blackest Night only once the damage you take would break it": "몰이 중에는 받는 피해로 보호막이 깨질 때만 흑야 사용",
-  "In combat, automatic healing stops when the enemies' average time to kill is below this.": "전투 중 적의 평균 예상 처치 시간이 이 값보다 짧으면 자동 회복을 멈춥니다.",
   "In combat, stop using HP potions when the enemies' average time to kill is below this. Set to 0 to disable.": "전투 중 적의 평균 예상 처치 시간이 이 값보다 짧으면 HP 포션을 사용하지 않습니다. 0으로 설정하면 이 제한을 끕니다.",
   "In combat, when nothing is targeted and there's no valid action target nearby. Works in Manual mode too.": "전투 중 지정된 대상이 없고 근처에 기술을 쓸 수 있는 대상이 없을 때 적용됩니다. 수동 모드에서도 작동합니다.",
   "Includes chaotic alliance raids.": "멸 연합 레이드에도 적용됩니다.",
@@ -2770,5 +2769,9 @@
   "In a fight: where your job drinks tinctures and holds one, a potion waits if its recast would keep the tincture from its next burst.\nAn HP potion still goes against a tankbuster on you, and before you fall with no healer alive.\nOff: potions go at their threshold.": "전투 중: 직업이 강화약을 쓰고 강화약을 가지고 있으면, 재사용 대기시간 때문에 강화약이 다음 버스트를 놓치게 될 포션은 아껴 둡니다.\n자신을 향한 탱크버스터에 대비한 HP 포션과, 살아 있는 힐러가 없을 때 쓰러지기 전의 HP 포션은 사용합니다.\n꺼짐: 포션을 각자의 기준에 따라 사용합니다.",
   "In a fight: a filler area attack goes from the number of enemies on which it beats its single target counterpart at your level.\nYour own number replaces that; setting the default again brings it back.": "전투 중: 이 범위 공격은 현재 레벨에서 단일 대상 공격보다 위력이 높아지는 적의 수부터 사용합니다.\n직접 정한 수가 우선하며, 기본값으로 되돌리면 자동 계산으로 돌아갑니다.",
   "In a fight: circles and lines an enemy casts without the game's ground marker are drawn where they land. Needs Splatoon.\nLeft to BossMod's world projection or Splatoon's projection where they draw; their blacklist is respected.\nWhile Splatoon's projection is on, rings and cones it draws against the game's marker go into its blacklist; casts BossMod shows only while they run.": "전투 중: 적이 게임의 바닥 표시 없이 시전하는 원형과 직선 공격을 떨어질 위치에 표시합니다. Splatoon이 필요합니다.\nBossMod의 월드 표시나 Splatoon의 표시가 이미 그리는 곳은 맡기고, 그 블랙리스트를 따릅니다.\nSplatoon의 표시가 켜진 동안, 게임 표시와 다르게 그린 고리와 부채꼴은 Splatoon의 블랙리스트에 추가합니다. BossMod가 표시하는 공격은 시전 중에만 추가합니다.",
-  "Targets the game ranks as bosses always count as such. Any other counts as one with a longer time to kill than this.": "게임에서 보스로 분류된 대상은 항상 보스로 취급합니다. 그 외의 대상은 예상 처치 시간이 이 값보다 길면 보스로 취급합니다."
+  "Targets the game ranks as bosses always count as such. Any other counts as one with a longer time to kill than this.": "게임에서 보스로 분류된 대상은 항상 보스로 취급합니다. 그 외의 대상은 예상 처치 시간이 이 값보다 길면 보스로 취급합니다.",
+  "Turn back on when you respawn in PvP": "PvP에서 부활하면 다시 켜기",
+  "When RSR turned off because you died, it comes back on as it was once you return to the match.\nOff: RSR stays off until you turn it on.": "사망으로 RSR이 꺼졌다면 경기에 복귀했을 때 이전 상태로 다시 켜집니다.\n끔: 직접 켤 때까지 RSR은 꺼져 있습니다.",
+  "In PvP members are always healed: its heals cost no MP and are ready again within seconds.": "PvP에서는 항상 치유합니다. PvP 치유는 MP를 쓰지 않고 몇 초 안에 다시 준비됩니다.",
+  "In combat, automatic healing stops when the enemies' average time to kill is below this. Not in PvP, where enemies come back.": "전투 중 적의 평균 예상 처치 시간이 이 값보다 짧으면 자동 회복을 멈춥니다. 적이 부활하는 PvP에서는 적용되지 않습니다."
 }

@@ -190,16 +190,6 @@ Ort: Limit-Break-Pfad in PvP.
 Nächster Schritt: im Loop festlegen, welche Bedingung gilt; dann Code.
 Konzept 25, „PvP: Limit Break“.
 
-### PvP: Trank, Heilung außerhalb des Kampfes und Wiedereinschalten nach dem Tod ohne belegten Grund · N
-
-In PvP drückt RSR keinen Trank, sperrt Heilungen außerhalb des Kampfes nicht und schaltet sich nach der eigenen
-Wiederbelebung nicht wieder ein; mit „Ignore time to kill in PvP“ (ab Werk an) übergeht jede Aktion die Zeit bis zum
-Tod ihres Ziels. Kein Konzept nennt den Grund. Ohne technischen Grund fehlt ein Trank, wo das Spiel ihn
-zuließe, und Heilungen ohne Gefahr kosten MP und Abklingzeiten.
-Ort: Arzneien, Sperre der Heilung außerhalb des Kampfes, Wiedereinschalten nach dem Tod, `BaseAction.CanUse`.
-Nächster Schritt: je Ausnahme den Grund an Spiel und Code belegen; ohne technischen Grund aufheben.
-Konzept 25, „PvP: Einschränkungen“.
-
 ### WrathCombo: PvP-Regeln je Job nicht abgeglichen · N
 
 Konzept 25 führt WrathCombo als Quelle für PvP; ein Abgleich seiner PvP-Regeln mit den PvP-Rotationen je Job ist nicht

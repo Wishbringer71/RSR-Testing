@@ -42732,6 +42732,17 @@ Konzept 03 den Anfang des Punkts „Wann“ entfernt (mein Bearbeitungsskript er
 *Falsifikation:* kein Defekt – widerlegt, die Regel fragte die Abklingzeit nicht; Option falsch – läuft kein GCD, wartet sie nicht, der Einsatz geht nie verloren; ausgeliefert, und nichts ändert sich – wenn er vor dem Boss alles schon gesetzt hat, was die Pomander betrifft; der Demiklon geht immer im Kampf.
 *Prüfgrad:* statisch, Compile. Im Spiel nicht beobachtet.
 
+### A1488 · PvP: vier Ausnahmen geprüft, drei aufgehoben, drei mit Grund behalten (24.12.2026)
+
+*Frage:* Haben die Sonderregeln in PvP – kein Trank, Heilung ohne Schalter, kein Wiedereinschalten nach dem Tod, keine Grenze der Zeit bis zum Tod – einen Grund?
+*Herkunft:* alle von Upstream (Heilung 5bd8112b5, 29.04.2023; Zeit bis zum Tod 508f04b0e, 15.01.2025; Trank d8230df73, 18.11.2026), keiner der Commits nennt einen.
+*Aufgehoben:* (1) Heiltrank und Äther: RSR fragt das Spiel vor jedem Trank, und dessen Absage für PvP (LogMessage 639, `ActionStatus.NotInPvP`) steht seit A683 in der Ablehnungsliste. Ob das Spiel sie zulässt, belegt das Blatt nicht eindeutig: `ItemAction.CondPVP` ist bei Tränken und Begleitern gesetzt, bei Augentropfen nicht. Deshalb entscheidet das Spiel. (2) Die Schalter „Automatic healing thresholds“ und „Use healing abilities as a non-healer“ wirkten in PvP nicht; jetzt binden sie dort. Ab Werk an, also ohne Änderung für den, der sie nicht ausschaltet. (3) Nach dem eigenen Tod blieb RSR in PvP aus, bis man es einschaltete; neue Option „Turn back on when you respawn in PvP“, ab Werk an.
+*Behalten, mit Grund:* Heilung außerhalb des Kampfes geht in PvP immer, weil die Job-Heilungen dort kein MP kosten und in 12 bis 28 s nachladen (Aktionsblatt); „Stop healing when enemies will die within“ gilt dort nicht, weil mit den Gegnern in Reichweite kein Kampf endet; „Ignore time to kill in PvP“ bleibt ab Werk an. Die Texte der beiden Heiloptionen nennen das jetzt.
+*Preis:* Wer nach dem Tod RSR ausgeschaltet lassen will, stellt die neue Option aus.
+*Falsifikation:* kein Defekt – widerlegt für die drei aufgehobenen, zwei Einstellungstexte galten nicht; Option falsch – ein Wiedereinschalten ohne Spieler wählt kein Ziel, also greift nichts von selbst an; ausgeliefert, und nichts ändert sich – beim Trank wahrscheinlich ja, wenn das Spiel ihn ablehnt.
+*Vorhersage:* `pvp-back-on-after-death`: auf „RSR off: you died in PvP“ folgt „back in the PvP match“.
+*Prüfgrad:* statisch, Compile. Im Spiel nicht beobachtet; Übersetzungen ohne Muttersprachler.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

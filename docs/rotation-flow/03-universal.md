@@ -1276,7 +1276,7 @@ merklich schneller zu beenden; sie kostet Geld, und sie für einen gewöhnlichen
   („Auto > Item Usage"). Upstream ergänzt eigene Bedingungen des Tranks. Er geht nur im Kampf, außer „Use HP potions
   out of combat" ist an; ab Werk aus: Außerhalb des Kampfs kehren die LP von selbst zurück. „Stop using HP potions when enemies will die within" ist ab Werk 0, also aus. „Only when no healer is present
   or alive" ist ab Werk aus: Die Sicherheit der Gruppe geht vor, und ein lebender Heiler heißt nicht, dass er rechtzeitig
-  heilt. Dazu kein Trank im PvP und keiner, solange in AAC Heavyweight M3 (Savage) ein Gegner Charybdistopia wirkt
+  heilt. In PvP entscheidet das Spiel, ob es den Trank zulässt (Konzept 25, „PvP: Einschränkungen“). Kein Trank geht, solange in AAC Heavyweight M3 (Savage) ein Gegner Charybdistopia wirkt
   (Aktion 46117, 5 s, xivapi v2, 16.12.2026): Der Zauber setzt die LP der Gruppe auf 1 (BossModReborn e124067, Modul
   M11S, „Drop to 1hp“, Werkzeugquelle), ein Trank davor wäre verloren; für Äther gilt „Use MP potions out
   of combat". Die Wahl selbst bleibt die des Forks:

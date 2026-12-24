@@ -332,6 +332,14 @@ internal partial class Configs
 		 Filter = DutySpecificPvP, Section = 1)]
 	private static readonly bool _autoOffWhenDeadPvP = true;
 
+	// You die several times in a match and return each time: off, RSR stood still for the rest of it (concept 25, A1488).
+	[Node("duties.pvp")]
+	[ConditionBool, UI("Turn back on when you respawn in PvP",
+		Description = "When RSR turned off because you died, it comes back on as it was once you return to the match.\n"
+			+ "Off: RSR stays off until you turn it on.",
+		Parent = nameof(AutoOffWhenDeadPvP))]
+	private static readonly bool _autoOnWhenRespawnedPvP = true;
+
 	[Node("duties.pvp")]
 	[ConditionBool, UI("Turn off when a PvP match ends",
 		 Filter = DutySpecificPvP, Section = 1)]

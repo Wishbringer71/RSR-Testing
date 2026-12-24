@@ -172,6 +172,7 @@ recorded cases his own attacks brought most of the healing Walking Dead asks for
 - **"AoE Count" works for Limit Breaks around you.** Relentless Rush, Tenebrae Lemurum, Contradance, Celestial River and Seraphism ignored it; they now wait for the number of enemies you set, one by default.
 - **"Move Forward" and "Move Back" move every job in PvP that has an action for it.** Only Dragoon, Samurai and Summoner moved before. Forward goes to the enemy you selected, otherwise to the farthest target inside "Movement target angle"; Reaper and Astrologian go back to where their own dash began.
 - PvP: Orogeny, Rampage and Backlash no longer go off when every enemy around you is under Guard or invulnerable, and "AoE usage" on Off holds them.
+- PvP: RSR turns back on when you respawn, as it was before you died (Turn back on when you respawn in PvP, on by default). Turning off automatic healing or healing as a non-healer now holds in PvP too.
 
 ## Blue Mage
 

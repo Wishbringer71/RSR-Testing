@@ -735,7 +735,6 @@
   "In a fight: you stand still while Collective Unconscious runs, so its ring keeps renewing the regen on the party in it.\nDanger on your spot lets you go.": "戰鬥中：命運之輪持續期間讓你站定不動，讓光環持續為其中的隊員更新持續恢復效果。\n你的位置有危險時會放開你。",
   "In a fight: you stand still while Phantom Flurry runs, so it keeps hitting up to its finishing blow.\nDanger on your spot lets you go; another action still ends it.": "戰鬥中：鬼宿腳持續期間讓你站定不動，讓它持續命中直到最後一擊。\n你的位置有危險時會放開你；使用其他技能仍會使它結束。",
   "In a pull, use The Blackest Night only once the damage you take would break it": "拉怪時，只在你受到的傷害足以打破護盾時才使用至黑之夜",
-  "In combat, automatic healing stops when the enemies' average time to kill is below this.": "戰鬥中，敵人的平均擊殺時間低於此值時，停止自動治療。",
   "In combat, stop using HP potions when the enemies' average time to kill is below this. Set to 0 to disable.": "戰鬥中，敵人的平均擊殺時間低於此值時，停止使用 HP 藥水。設為 0 可停用。",
   "In combat, when nothing is targeted and there's no valid action target nearby. Works in Manual mode too.": "戰鬥中沒有選取目標，且附近沒有有效的技能目標時。手動模式下也有效。",
   "Includes chaotic alliance raids.": "包含 Chaotic 團隊任務。",
@@ -2770,5 +2769,9 @@
   "In a fight: where your job drinks tinctures and holds one, a potion waits if its recast would keep the tincture from its next burst.\nAn HP potion still goes against a tankbuster on you, and before you fall with no healer alive.\nOff: potions go at their threshold.": "戰鬥中：若你的職業會喝爆發藥且身上帶有，冷卻時間會讓爆發藥趕不上下一次爆發的藥水會先保留。\n為應付針對你的死刑，以及沒有存活補師時在你倒下之前的 HP 藥水仍會使用。\n關閉：藥水到達門檻就使用。",
   "In a fight: a filler area attack goes from the number of enemies on which it beats its single target counterpart at your level.\nYour own number replaces that; setting the default again brings it back.": "戰鬥中：在目前等級下，敵人數量足以讓此範圍攻擊超過對應的單體攻擊時才會使用。\n自行設定的數量優先；改回預設值即恢復自動計算。",
   "In a fight: circles and lines an enemy casts without the game's ground marker are drawn where they land. Needs Splatoon.\nLeft to BossMod's world projection or Splatoon's projection where they draw; their blacklist is respected.\nWhile Splatoon's projection is on, rings and cones it draws against the game's marker go into its blacklist; casts BossMod shows only while they run.": "戰鬥中：敵人詠唱但遊戲沒有顯示地面標記的圓形與直線攻擊，會畫在實際命中的位置。需要 Splatoon。\nBossMod 的世界投影或 Splatoon 的投影會畫的部分就交給它們；並遵守它們的黑名單。\nSplatoon 的投影開啟期間，若它畫出的環形或扇形與遊戲標記不符，會將其加入它的黑名單；BossMod 已顯示的攻擊只在詠唱期間加入。",
-  "Targets the game ranks as bosses always count as such. Any other counts as one with a longer time to kill than this.": "遊戲歸類為首領的目標一律視為首領。其他目標的擊殺時間超過此值時視為首領。"
+  "Targets the game ranks as bosses always count as such. Any other counts as one with a longer time to kill than this.": "遊戲歸類為首領的目標一律視為首領。其他目標的擊殺時間超過此值時視為首領。",
+  "Turn back on when you respawn in PvP": "在 PvP 中復活後重新開啟",
+  "When RSR turned off because you died, it comes back on as it was once you return to the match.\nOff: RSR stays off until you turn it on.": "若 RSR 因你陣亡而關閉，返回對局後會按原狀態重新開啟。\n關閉：RSR 保持關閉，直到你手動開啟。",
+  "In PvP members are always healed: its heals cost no MP and are ready again within seconds.": "PvP 中始終會治療：其治療不消耗 MP，數秒內即可再次使用。",
+  "In combat, automatic healing stops when the enemies' average time to kill is below this. Not in PvP, where enemies come back.": "戰鬥中，敵人的平均擊殺時間低於此值時，停止自動治療。PvP 中敵人會復活，因此不適用。"
 }

@@ -1407,6 +1407,7 @@ internal partial class Configs
 
 	[Node("healing")]
 	[ConditionBool, UI("Heal party members out of combat",
+		Description = "In PvP members are always healed: its heals cost no MP and are ready again within seconds.",
 		Filter = HealingActionCondition, Section = 2)]
 	private static readonly bool _healOutOfCombat = false;
 
@@ -1529,7 +1530,7 @@ internal partial class Configs
 
 	[Node("healing")]
 	[UI("Stop healing when enemies will die within",
-		Description = "In combat, automatic healing stops when the enemies' average time to kill is below this.",
+		Description = "In combat, automatic healing stops when the enemies' average time to kill is below this. Not in PvP, where enemies come back.",
 		Filter = HealingActionCondition, Section = 1)]
 	[Range(0, 30, ConfigUnitType.Seconds, 0.02f)]
 	public float AutoHealTimeToKill { get; set; } = 8f;

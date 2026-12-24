@@ -1565,7 +1565,8 @@ sechs Instanzen (141 Minuten).
 „bei heilungen ausserhalb des kampfes prüfen, ob dort wirklich die gesamten sprüche verbraucht werden. das wäre kontraproduktiv. wenn kein kampf, dann eigene regeneration und ein einfacher hot sollten reichen bis zum nächsten gegner. im loop kritisch prüfen“. *Einordnung:* Vorgabe, Anwendung seiner Regel „Das Mittel richtet sich nach der Gefahr“ auf den Fall ohne Kampf. **Seine Meldung (05.12.2026):** „nach einem jobwechsel heilen sich heiler unter verbrauch von vielen heilzaubern voll, obwohl dafür überhaupt kein bedarf besteht, da nicht im kampf oder nicht in instanz. absolut überflüssige aktion“; **seine Präzisierung vom selben Tag:** „es geht nicht nur um instanzen, openworld wäre genauso betroffen, alles wo man von gegnern angegriffen wird. aber wenn keine gefahr herrscht, dann ist eine heilung in der gegebenen form überflüssig“. *Einordnung:* ein Defekt der Regel für Gebiete mit Gegnern und eine Präzisierung: Wo keine Gefahr herrscht, ist jede Heilung überflüssig.
 
 **Was gilt** (A915, A1010; zentral in `BasicCheck` („BasicCheck:OutOfCombatHeal“), ohne eine Zeile in den Rotationen;
-außerhalb des Kampfes heißt `DataCenter.InCombat` aus, die Bedingung des Spiels; nicht im PvP):
+außerhalb des Kampfes heißt `DataCenter.InCombat` aus, die Bedingung des Spiels; nicht in PvP, Grund in
+Konzept 25, „PvP: Einschränkungen“):
 - *Erkennung:* Eine Heilung im Sinn der Sperre ist jede Aktion, deren Wirktext HP wiederherstellt, Heilung über Zeit,
   eine Barriere, Regen oder weniger erlittenen Schaden nennt, erkannt am Wirktext und am Status, den die Aktion gibt.
   Eine Aktion, die auch Schaden macht (Assise), fällt nicht darunter. Assise heilt die Gruppe in der Nähe (400 Potenz)

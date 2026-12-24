@@ -15,6 +15,12 @@ are not reconstructed here.
 
 ## Unreleased
 
+### New in RotationSolver: `Configs.AutoOnWhenRespawnedPvP`
+
+RSR turned off by "Turn off when you die in PvP" comes back on when the player returns to the match, on by default.
+`Configs.AutoHeal` and `Configs.UseHealWhenNotAHealer` now hold in PvP too, and `Configs.UseHpPotions` and
+`Configs.UseMpPotions` are left to the game's own answer there.
+
 `CustomRotation.AreaDefenseStretched` (and `TankAreaDefenseStretched` with it) also lets the rest of the area defense go
 when the announced hit takes at least what a large shield absorbs, as measured. Before, only danger to a member ended it.
 

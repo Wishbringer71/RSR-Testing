@@ -615,6 +615,13 @@
   "match": "heavenly shield against #14430"
  },
  {
+  "id": "pvp-back-on-after-death",
+  "archive": "A1488",
+  "kind": "present",
+  "situation": "RSR off: you died in PvP",
+  "match": "RSR on again .+ back in the PvP match"
+ },
+ {
   "id": "bell-follow-up-not-chosen",
   "archive": "A1207",
   "kind": "absent",

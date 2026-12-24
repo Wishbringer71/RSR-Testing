@@ -406,22 +406,27 @@ namespace RotationSolver.Commands
 
 				var diesInPvE = Service.Config.AutoOffWhenDead && DataCenter.Territory != null && !DataCenter.Territory.IsPvP
 					&& Player.Object.CurrentHp == 0;
+				var diesInPvP = Service.Config.AutoOffWhenDeadPvP && DataCenter.Territory != null && DataCenter.Territory.IsPvP
+					&& Player.Object.CurrentHp == 0;
 
 				// Turned off by death in a fight, by RSR's own state - not by AutoDuty, the henched mode or another plugin's
-				// IPC state, which keep theirs.
-				if (diesInPvE && DataCenter.State && DataCenter.InCombat && !DataCenter.IsAutoDuty && !DataCenter.IsHenched
+				// IPC state, which keep theirs. In PvP you return to the match on your own, in or out of combat.
+				if (((diesInPvE && DataCenter.InCombat) || diesInPvP) && DataCenter.State && !DataCenter.IsAutoDuty && !DataCenter.IsHenched
 					&& DataCenter.IpcOverrides == null)
 				{
 					_offByDeath = DataCenter.IsTargetOnly ? StateCommandType.TargetOnly
+						: DataCenter.IsPvPStateEnabled ? StateCommandType.PvP
 						: DataCenter.IsManual ? StateCommandType.Manual
 						: StateCommandType.Auto;
 					_offByDeathTerritory = DataCenter.TerritoryID;
-					DefenseTrace.Line($"RSR off: you died in combat (Turn off when you die), {_offByDeath} again if you are raised in this fight"
+					DefenseTrace.Line(diesInPvP ? $"RSR off: you died in PvP, {_offByDeath} again when you respawn"
+							+ (Service.Config.AutoOnWhenRespawnedPvP ? string.Empty : " - Turn back on when you respawn in PvP is off")
+						: $"RSR off: you died in combat (Turn off when you die), {_offByDeath} again if you are raised in this fight"
 						+ (Service.Config.AutoOnWhenRaised ? string.Empty : " - Turn back on when you are raised in combat is off"));
 				}
 
 				if (diesInPvE ||
-					(Service.Config.AutoOffWhenDeadPvP && DataCenter.Territory != null && DataCenter.Territory.IsPvP && Player.Object.CurrentHp == 0) ||
+					diesInPvP ||
 					(Service.Config.AutoOffPvPMatchEnd && Svc.Condition[ConditionFlag.PvPDisplayActive]) ||
 					(Service.Config.AutoOffCutScene && !DataCenter.IsAutoDuty && Svc.Condition[ConditionFlag.OccupiedInCutSceneEvent]) ||
 					(Service.Config.AutoOffSwitchClass && jobChanged) ||
@@ -433,6 +438,12 @@ namespace RotationSolver.Commands
 						CancelState();
 					}
 
+					// The match is over.
+					if (Svc.Condition[ConditionFlag.PvPDisplayActive])
+					{
+						_offByDeath = null;
+					}
+
 					ActionUpdater.AutoCancelTick = 0;
 					return;
 				}
@@ -441,16 +452,17 @@ namespace RotationSolver.Commands
 				// once he switched RSR himself, changed zones or the fight ended (wipe, return to the start).
 				if (_offByDeath is { } wasOn)
 				{
-					if (DataCenter.State || !DataCenter.InCombat || DataCenter.TerritoryID != _offByDeathTerritory)
+					var pvp = DataCenter.Territory?.IsPvP ?? false;
+					if (DataCenter.State || (!pvp && !DataCenter.InCombat) || DataCenter.TerritoryID != _offByDeathTerritory)
 					{
 						_offByDeath = null;
 					}
 					else if (Player.Object.CurrentHp > 0)
 					{
 						_offByDeath = null;
-						if (Service.Config.AutoOnWhenRaised)
+						if (pvp ? Service.Config.AutoOnWhenRespawnedPvP : Service.Config.AutoOnWhenRaised)
 						{
-							DefenseTrace.Line($"RSR on again ({wasOn}): raised in combat");
+							DefenseTrace.Line($"RSR on again ({wasOn}): {(pvp ? "back in the PvP match" : "raised in combat")}");
 							DoStateCommandType(wasOn);
 							return;
 						}

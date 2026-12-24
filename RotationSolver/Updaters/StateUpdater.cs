@@ -9,16 +9,17 @@ internal static partial class StateUpdater
 	private static bool _wasInCombat;
 
 	private static bool CanUseHealAction =>
-		DataCenter.IsPvP
-		// Job. "Stop healing when enemies will die within" holds for every role, as its text states, and yields like
+		// "Stop healing when enemies will die within" holds for every role, as its text states, and yields like
 		// every strategic hold when a member is in the critical class or an announced hit would put one there: without
 		// that, a white mage cast Holy over a tank under 20 % because the pack's time to kill dipped under eight seconds
 		// (concept 18, "Heilung").
-		|| (Service.Config.AutoHeal
-			&& (DataCenter.Role == JobRole.Healer || Service.Config.UseHealWhenNotAHealer)
-			&& (!DataCenter.InCombat || CustomRotation.IsLongerThan(Service.Config.AutoHealTimeToKill)
+		Service.Config.AutoHeal
+		&& (DataCenter.Role == JobRole.Healer || Service.Config.UseHealWhenNotAHealer)
+		// PvP (concept 25, "PvP: Einschränkungen", A1488): its heals cost no MP and recharge in seconds, and no fight ends with the enemies
+		// in reach, so neither a dying enemy nor the end of combat holds them back.
+		&& (DataCenter.IsPvP || ((!DataCenter.InCombat || CustomRotation.IsLongerThan(Service.Config.AutoHealTimeToKill)
 				|| CustomRotation.AreaDefenseDanger(out _))
-			&& (DataCenter.InCombat || Service.Config.HealOutOfCombat));
+			&& (DataCenter.InCombat || Service.Config.HealOutOfCombat)));
 
 	public static void UpdateState()
 	{

@@ -118,16 +118,26 @@ jede, die ein Konzept nennt. Die Bestandsaufnahme umfasst Fork, Upstream und all
    - Der Ausweg der dynamischen Rotation aus einer Selbstsperre (D2; Konzept 03,
      „Dynamische Rotation: geht eine Aktion nicht, kommt eine Alternative“): gilt in PvP, außer solange die eigene
      Einstellung RSR unter Guard anhält (A1449).
-3. *Ohne technischen Grund, nicht aufgehoben:*
-   - Kein Trank in PvP (Konzept 03, „Arzneien: Tinktur, Heiltrank, Äther“), die Sperre der Heilung außerhalb des Kampfes
-     gilt nicht in PvP (Konzept 07, „Heilung außerhalb des Kampfes“), und nach dem eigenen Tod schaltet
-     „Turn back on when you are raised in combat“ RSR in PvP nicht wieder an, dort gilt eine eigene Einstellung (Konzept
-     11, „Nach der eigenen Wiederbelebung“). Für keine der drei nennt ein Konzept den Grund: offen (TODO,
-     „PvP: Trank, Heilung außerhalb des Kampfes und Wiedereinschalten nach dem Tod ohne belegten Grund“). Ebenso übergeht
-     jede Aktion in PvP die Zeit bis zum Tod ihres Ziels, solange „Ignore time to kill in PvP“ an ist (ab Werk an,
-     `BaseAction.CanUse`); den Grund nennt kein Konzept, offen im selben Eintrag. [Schätzung:
-     Das Spiel lässt in PvP keine Arznei zu; dann lehnt es sie ohnehin ab (Konzept 03, „Was das Spiel hier ablehnt“),
-     und die Ausnahme ist ohne Folge.]
+   - Heiltrank und Äther (A1488): Ob das Spiel eine Arznei in PvP zulässt, entscheidet es selbst; RSR fragt es vor jedem
+     Trank und trinkt nichts, was es mit „Unable to use in PvP areas.“ (LogMessage 639) ablehnt. Eine eigene Sperre
+     braucht es daneben nicht. Es gelten dieselben Optionen wie in PvE, ab Werk aus.
+   - Ausgeschaltete Heilung (A1488): „Automatic healing thresholds“ und „Use healing abilities as a non-healer“ gelten in
+     PvP mit; aus heißt dort wie in PvE, dass RSR nicht von selbst heilt.
+   - Wiedereinschalten nach dem eigenen Tod (A1488): „Turn back on when you respawn in PvP“, ab Werk an, schaltet RSR nach
+     der Rückkehr in derselben Art wieder ein, in der es beim Tod lief. Ohne sie stand RSR nach jedem Tod still, bis du
+     es von Hand einschaltest, und in PvP stirbt man mehrmals je Partie. Endet die Partie oder wechselst du das Gebiet,
+     bleibt es aus. Ein Ziel wählt es deshalb nicht von selbst: Das tust weiter du (Fall 4).
+3. *Mit Grund aus dem Kampf, bleibt (A1488):*
+   - Heilung außerhalb des Kampfes geht in PvP immer, ohne „Heal party members out of combat“ und ohne die Sperre aus
+     Konzept 07, „Heilung außerhalb des Kampfes“. Die Sperre schont in PvE MP und lange Abklingzeiten für den nächsten
+     Pull. Die PvP-Heilungen der Jobs kosten kein MP und laden in 12 bis 28 s nach (Cure II, Adloquium, Aspected Benefic 12 s
+     mit zwei Ladungen, Pneuma 28 s; Aktionsblatt, xivapi v2, 24.12.2026); wer mit vollen LP in das nächste Gefecht geht,
+     überlebt den ersten Burst. Nur Haelan kostet 2000 MP, soviel wie ein Purify.
+   - „Stop healing when enemies will die within“ gilt nicht in PvP: Mit dem Tod der Gegner in Reichweite endet dort kein
+     Kampf, der nächste steht hinter der Ecke, und die Gefallenen kehren zurück.
+   - „Ignore time to kill in PvP“, ab Werk an: Die Grenze der Zeit bis zum Tod spart in PvE eine Aktion, deren Wirkung ein
+     sterbender Gegner nicht mehr erlebt. In PvP entscheidet der Kill, und die Zeit bis zum Tod eines Spielers trägt keine
+     Vorhersage, weil er sich mit Recuperate heilt oder Guard zieht. Wer sie trotzdem will, schaltet die Option aus.
 4. *Nicht aufgehoben, meine Grenze:* Upstream sperrt in PvP die Steuerung von RSR durch andere Plugins über IPC,
    schaltet RSR in PvP ab, solange „Auto PVP Series Grind" geladen ist, und wählt in PvP kein Ziel von selbst, wenn
    keines gewählt ist (Upstream 26.07.2025: „Enhanced target logic for botters"). Diese drei Sperren verhindern, dass

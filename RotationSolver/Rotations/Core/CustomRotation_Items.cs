@@ -191,7 +191,7 @@ public partial class CustomRotation
 	private static bool UseMpPotion(IAction nextGCD, float? tinctureDue, out IAction? act)
 	{
 		act = null;
-		if (DataCenter.IsPvP || !Service.Config.UseMpPotions)
+		if (!Service.Config.UseMpPotions)
 		{
 			return false;
 		}
@@ -238,7 +238,7 @@ public partial class CustomRotation
 	private static bool UseHpPotion(IAction nextGCD, float? tinctureDue, out IAction? act)
 	{
 		act = null;
-		if (DataCenter.IsPvP || !Service.Config.UseHpPotions || DataCenter.IsTyrantCastingSpecialIndicator())
+		if (!Service.Config.UseHpPotions || DataCenter.IsTyrantCastingSpecialIndicator())
 		{
 			return false;
 		}

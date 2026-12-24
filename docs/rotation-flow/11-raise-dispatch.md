@@ -915,8 +915,8 @@ nicht messbar. Ohne Upstreams Einschränkung auf feindliche Ziele holte, wer sie
   `Turn back on when you are raised in combat` (ab Werk an, unter `Turn off when you die`) es in derselben Art (Auto,
   Manuell, nur Ziel) wieder an, sobald er lebt und noch im Kampf ist. Nicht danach: Hat er RSR zwischendurch selbst
   geschaltet, die Zone gewechselt oder endete der Kampf (Wipe, Rückkehr zum Startpunkt), bleibt es aus. AutoDuty, der
-  Henched-Modus und ein Zustand, den ein anderes Plugin mit eigenen Vorgaben über IPC gesetzt hat, bleiben unberührt; PvP
-  ebenso, dort gilt die eigene Einstellung. `DefenseTrace.log` schreibt das Aus beim Tod („RSR off: you died in combat
+  Henched-Modus und ein Zustand, den ein anderes Plugin mit eigenen Vorgaben über IPC gesetzt hat, bleiben unberührt.
+  In PvP gilt die eigene Option „Turn back on when you respawn in PvP“ (Konzept 25, „PvP: Einschränkungen“). `DefenseTrace.log` schreibt das Aus beim Tod („RSR off: you died in combat
   …") und das Wiedereinschalten („RSR on again (<Art>): raised in combat").
 - **Welches Heilmittel ein Wiederbelebter bekommt**, regelt Konzept 07, „Der letzte Ausweg“: die Vollheilung nur für
   Schaden nach dem Fenster (A1040).

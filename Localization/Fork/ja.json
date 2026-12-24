@@ -735,7 +735,6 @@
   "In a fight: you stand still while Collective Unconscious runs, so its ring keeps renewing the regen on the party in it.\nDanger on your spot lets you go.": "実戦での動作：運命の輪の間は静止し、範囲内のパーティの継続回復を更新し続けます。\n自分の位置に危険があれば移動できます。",
   "In a fight: you stand still while Phantom Flurry runs, so it keeps hitting up to its finishing blow.\nDanger on your spot lets you go; another action still ends it.": "実戦での動作：鬼宿脚の間は静止し、最後のとどめの一撃まで攻撃を続けます。\n自分の位置に危険があれば移動できます。他のアクションを使うと終了します。",
   "In a pull, use The Blackest Night only once the damage you take would break it": "まとめ中、受けるダメージでバリアが割れるようになってからブラックナイトを使う",
-  "In combat, automatic healing stops when the enemies' average time to kill is below this.": "戦闘中、敵の撃破までの平均時間がこれを下回ると、自動回復を止めます。",
   "In combat, stop using HP potions when the enemies' average time to kill is below this. Set to 0 to disable.": "戦闘中、敵の撃破までの平均時間がこれを下回ると、HP回復薬を使いません。0で無効になります。",
   "In combat, when nothing is targeted and there's no valid action target nearby. Works in Manual mode too.": "戦闘中、何もターゲットしておらず、近くにアクションの有効なターゲットがいないときに動作します。マニュアルモードでも有効です。",
   "Includes chaotic alliance raids.": "滅アライアンスレイドも含みます。",
@@ -2770,5 +2769,9 @@
   "In a fight: where your job drinks tinctures and holds one, a potion waits if its recast would keep the tincture from its next burst.\nAn HP potion still goes against a tankbuster on you, and before you fall with no healer alive.\nOff: potions go at their threshold.": "実戦での動作：自分のジョブが強化薬を使い、手持ちもある場合、リキャストのせいで強化薬が次のバーストに間に合わなくなる回復薬は控えます。\n自分へのタンク強攻撃に対するHP回復薬と、生存ヒーラーがいないまま倒れる前のHP回復薬は使います。\nオフ：回復薬をしきい値に従って使います。",
   "In a fight: a filler area attack goes from the number of enemies on which it beats its single target counterpart at your level.\nYour own number replaces that; setting the default again brings it back.": "戦闘中：この範囲攻撃は、現在のレベルで単体攻撃の威力を上回る敵の数から使います。\n自分で数を設定するとそちらが優先され、初期値に戻すと自動計算に戻ります。",
   "In a fight: circles and lines an enemy casts without the game's ground marker are drawn where they land. Needs Splatoon.\nLeft to BossMod's world projection or Splatoon's projection where they draw; their blacklist is respected.\nWhile Splatoon's projection is on, rings and cones it draws against the game's marker go into its blacklist; casts BossMod shows only while they run.": "実戦での動作：敵がゲームの地面マーカーなしで詠唱する円形・直線の範囲を、着弾位置に描画します。Splatoonが必要です。\nBossModの空間表示やSplatoonの表示が描画する場合はそちらに任せ、それぞれのブラックリストに従います。\nSplatoonの表示がオンの間、ゲームのマーカーと食い違って描かれたドーナツ範囲と扇形範囲をSplatoonのブラックリストに追加します。BossModが表示する範囲は詠唱中だけ追加します。",
-  "Targets the game ranks as bosses always count as such. Any other counts as one with a longer time to kill than this.": "ゲーム内でボスに分類されるターゲットは常にボスとして扱います。それ以外は、撃破までの時間がこれより長い場合にボスとして扱います。"
+  "Targets the game ranks as bosses always count as such. Any other counts as one with a longer time to kill than this.": "ゲーム内でボスに分類されるターゲットは常にボスとして扱います。それ以外は、撃破までの時間がこれより長い場合にボスとして扱います。",
+  "Turn back on when you respawn in PvP": "PvPで復帰したら再びオンにする",
+  "When RSR turned off because you died, it comes back on as it was once you return to the match.\nOff: RSR stays off until you turn it on.": "戦闘不能でRSRがオフになった場合、試合に復帰すると元の状態でオンに戻ります。\nオフ：自分でオンにするまでRSRはオフのままです。",
+  "In PvP members are always healed: its heals cost no MP and are ready again within seconds.": "PvPでは常に回復します。PvPの回復はMPを消費せず、数秒で再使用できます。",
+  "In combat, automatic healing stops when the enemies' average time to kill is below this. Not in PvP, where enemies come back.": "戦闘中、敵の撃破までの平均時間がこれを下回ると、自動回復を止めます。PvPでは敵が復帰するため適用されません。"
 }
