@@ -102,6 +102,7 @@ direkt: 43 · nur gelesen: 2 · über andere Aktion: 1
 | Aktion | Beziehung | zu |
 |---|---|---|
 | Enpi | Regel prüft | Hakaze |
+| Enpi | Regel prüft | Hissatsu: Shinten |
 | Gekko | ComboIds | Jinpu |
 | Hagakure | Regel prüft | Midare Setsugekka |
 | Higanbana | Regel sperrt vorher | Ogi Namikiri |

@@ -42460,6 +42460,14 @@ Aktion. Shadow of the Destroyer bleibt ab drei. Dieselben Schwellen nennt The Ba
 Fläche. *Preis:* zwei von drei Gegnern behalten länger ihre LP, bei höherer Gesamtsumme. *Vorhersage:* In einem ACT-Mitschnitt als Monk auf Stufe 100 fällt vor genau drei Gegnern kein Four-point Fury, solange Twin Snakes oder Rising Raptor ein Ziel
 hat. *Prüfgrad:* Rechnung aus Wirktexten, Compile; kein Monk-Mitschnitt unter RSR.
 
+### A1440 · Fernangriff der Nahkämpfer: Leiste zählt mit, Enpi auch in den ersten 15 GCDs (24.12.2026)
+
+*Defekte:* (1) Die Warteregel beim Herankommen rechnete die Leiste nicht mit; der Samurai wartete zwischen 0,31 und 0,58 GCD zu lang. (2) Enpi ging in den ersten 15 GCDs eines High-End-Kampfs nicht, Upstreams Bedingung vom 12.04.2026 ohne
+genannten Grund; außer Reichweite blieb der GCD rund 32 s lang leer. *Geändert:* `MeleeWorthWaitingFor` zählt die Punkte auf der Leiste mit der Potenz ihres Verbrauchers (Samurai, Ninja, Schnitter); Enpi geht ab Kampfbeginn und eröffnet in
+High-End-Inhalten nicht. *Messung (30 Mitschnitte, fremde Samurai):* 270 Enpi, 64 in den ersten 35 s, 32 unter Meikyo Shisui; bei keinem der 19 mit folgender Statuszeile sank die Stapelzahl binnen 1,5 s. *Berichtigt:* Konzept 03 sagte, gleich
+viel Ressource verschiebe die Grenze nicht. *Preis:* höchstens 90 Potenz, wenn er direkt nach einem Enpi heranspringt. *Vorhersage:* In einem ACT-Mitschnitt als Samurai aus einem High-End-Kampf fällt Enpi auch in den ersten 30 s, wenn er länger als
+einen GCD außer Reichweite steht. *Prüfgrad:* Wirktexte, Messung, Compile; kein Samurai-Mitschnitt unter RSR.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

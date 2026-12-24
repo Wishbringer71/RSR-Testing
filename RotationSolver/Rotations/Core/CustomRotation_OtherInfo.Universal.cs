@@ -58,12 +58,14 @@ public partial class CustomRotation
 	/// Whether a melee job's ranged attack should wait because the player is closing on his target: reaching the range of
 	/// the combo starter in t seconds, waiting pays while t &lt; GCD * (1 - ranged potency / starter potency) - the whole
 	/// sequence shifts by t and loses t / GCD of a melee GCD at the end, while the first GCD lands as a melee hit instead of
-	/// the ranged one. Potencies from the tooltips; standing, stepping aside or moving away the ranged attack goes as before
+	/// the ranged one. Potencies from the tooltips, what each puts on the gauge counted at the potency of
+	/// <paramref name="spender"/> per point (A1440); standing, stepping aside or moving away the ranged attack goes as before
 	/// (concept 03, "C4", A605).
 	/// </summary>
 	/// <param name="starter">The job's melee combo starter.</param>
 	/// <param name="ranged">The job's ranged attack.</param>
-	protected static bool MeleeWorthWaitingFor(IBaseAction starter, IBaseAction ranged)
+	/// <param name="spender">The single-target action that spends the gauge both of them fill, if the job has one.</param>
+	protected static bool MeleeWorthWaitingFor(IBaseAction starter, IBaseAction ranged, IBaseAction? spender = null)
 	{
 		if (AttackTarget is not { } target || !target.IsAttackable())
 		{
@@ -74,8 +76,19 @@ public partial class CustomRotation
 		var speed = DataCenter.ClosingSpeed(target);
 		if (gap <= 0f || speed <= 0f
 			|| !ActionTooltip.TryStatedPotency(starter.Info.AdjustedID, out var meleePotency)
-			|| !ActionTooltip.TryStatedPotency(ranged.Info.AdjustedID, out var rangedPotency)
-			|| meleePotency <= rangedPotency)
+			|| !ActionTooltip.TryStatedPotency(ranged.Info.AdjustedID, out var rangedPotency))
+		{
+			return false;
+		}
+
+		if (spender is { EnoughLevel: true })
+		{
+			var perPoint = ActionTooltip.PotencyPerGaugePoint(spender.Info.AdjustedID);
+			meleePotency += perPoint * ActionTooltip.GaugeGain(starter.Info.AdjustedID);
+			rangedPotency += perPoint * ActionTooltip.GaugeGain(ranged.Info.AdjustedID);
+		}
+
+		if (meleePotency <= rangedPotency)
 		{
 			return false;
 		}

@@ -679,7 +679,7 @@ public sealed class RPR_Reborn : ReaperRotation
 		}
 
 		// Closing on the target: the melee GCD a moment later beats the ranged one (concept 03, "C4", A605).
-		if (!MeleeWorthWaitingFor(SlicePvE, HarpePvE) && HarpePvE.CanUse(out act))
+		if (!MeleeWorthWaitingFor(SlicePvE, HarpePvE, BloodStalkPvE) && HarpePvE.CanUse(out act))
 		{
 			return true;
 		}

@@ -792,9 +792,8 @@ Tanks und Nahkämpfer: letzter Zweig vor `base.GeneralGCD`; der Mönch hat keine
 `CanUse`. Beim Schnitter gilt neben dem eigenen `CanUse` nur die Warteregel der Nahkämpfer
 („Beim Herankommen wartet der Nahkämpfer“); sie greift bei ihm nur mit Enhanced Harpe, weil Harpe sonst 1,3 s Wirkzeit
 hat und im Laufen nicht beginnt (Job-Guide Reaper, 16.12.2026: Harpe 300, Slice 420, die Grenze nach der Formel 1 −
-300/420 = 0,29 GCD). Eigene Bedingungen haben der Samurai (nicht in den ersten 15 GCDs eines High-End-Kampfs,
-`CombatElapsedLessGCD(15)`), der Ninja (nicht während Mudra), der Dragoon (nicht direkt nach `WingedGlidePvE`) und die
-Viper (Option `UFGhosting`); was die Bedingung des Samurai kostet: Konzept 01, „SAM“, „Fernangriff“.
+300/420 = 0,29 GCD, mit der Leiste 0,25). Eigene Bedingungen haben der Samurai (in High-End-Inhalten nicht vor Kampfbeginn), der Ninja (nicht während Mudra), der Dragoon (nicht direkt nach `WingedGlidePvE`) und die
+Viper (Option `UFGhosting`); zum Samurai: Konzept 01, „SAM“, „Fernangriff“.
 
 **Beim Herankommen wartet der Nahkämpfer** (A605; Anlass Daedalus' Feldnotiz vom 24.09.2026, Shinryu: der Samurai warf
 Enpi, während er schon auf sein Ziel zulief). Ist der Rückfall bereit und läuft der Spieler gerade auf sein Ziel zu,
@@ -802,11 +801,11 @@ nimmt der Fernangriff einen GCD, den der Nahkampf einen Augenblick später besse
 wartet dann die volle Wiederaufladung ab. Wartet der GCD stattdessen t Sekunden bis zur Reichweite, verschiebt sich die
 ganze Folge um t, und am Kampfende fehlt im Mittel t/GCD eines Nahkampf-GCD; gewonnen ist der Unterschied zwischen
 Nahkampf und Fernangriff. Warten lohnt also, solange t < GCD · (1 − P_Fern / P_Nah) (meine Ableitung). P_Nah ist die
-Potenz des Kombo-Starters laut Wirktext – der schwächste Nahkampf-GCD, die Rechnung wartet so eher zu kurz als zu lang,
-solange kein GCD eine Ressource einbringt –, P_Fern die des Fernangriffs. Bringt der Fernangriff mehr Ressource ein als
-der Starter, verschiebt das die Grenze, und die Formel rechnet es nicht ein; das trifft nur den Samurai (Konzept 01,
-„SAM“, „Fernangriff“). Bei Ninja (Throwing Dagger und Spinning Edge je 5 Ninki), Dragoon und Viper verschiebt keine
-Ressource die Grenze. Liegt die verstärkte Form des Fernangriffs an (Enhanced Enpi, Enhanced Piercing Talon), geht er. t
+Potenz des Kombo-Starters laut Wirktext – der schwächste Nahkampf-GCD, die Rechnung wartet so eher zu kurz als zu lang –,
+P_Fern die des Fernangriffs. Was beide auf die Leiste legen, zählt mit der Potenz ihres Verbrauchers je Punkt (A1440), aus
+den Wirktexten: Samurai über Shinten (10 gegen 5 Kenki, Grenze 0,31 statt 0,58 GCD), Ninja über Bhavacakra (je 5 Ninki, 0,29
+statt 0,33), Schnitter über Blood Stalk (je 10 Soul, 0,25 statt 0,29). Auch eine gleiche Gabe verschiebt die Grenze, weil sie
+den Abstand lässt und beide Seiten hebt. Dragoon und Viper haben keine solche Leiste. Liegt die verstärkte Form des Fernangriffs an (Enhanced Enpi, Enhanced Piercing Talon), geht er. t
 ist der Abstand bis zur Reichweite des Starters geteilt durch die Geschwindigkeit, mit der der Abstand zum aktuellen
 Ziel schrumpft (`DataCenter.ClosingSpeed`, aus zwei Lesungen; nach mehr als einem GCD ohne Lesung neu). Steht er, weicht
 er seitlich aus oder läuft er weg, ist die Geschwindigkeit null oder negativ, und der Fernangriff geht. Die Regel sitzt
@@ -820,7 +819,7 @@ bindet die Gegner, bevor die Schadensausteiler treffen (Konzept 01, „GNB“,
   entfernten Ziel bliebe der GCD so lange leer, wie er läuft. (C) Im Anlauf nie werfen, auch nicht die verstärkte Form:
   Enhanced Enpi und Enhanced Piercing Talon verfielen ungenutzt.
 - *Abwägung im Kampf:* (A) stärkt: Wo das Warten kürzer ist als die Grenze, trifft der Nahkampf-GCD statt des
-  schwächeren Fernangriffs. Schwäche: Die Ressource des Samurai rechnet die Formel nicht ein. Chance: Die Ankunft kommt
+  schwächeren Fernangriffs. Schwäche: Der Wert einer Leiste ist der ihres Verbrauchers auf ein Ziel; was sie darüber hinaus freischaltet (Soul Reaver), zählt nicht. Chance: Die Ankunft kommt
   aus dem gemessenen Schrumpfen des Abstands, nicht aus einer festen Zeit. Bedrohung: Ändert das Ziel den Weg, liegt die
   Vorhersage falsch, und der GCD wartet länger als die Grenze. (0) wirft im Anlauf auch dort, wo Warten mehr bringt, (B)
   lässt GCDs leer, (C) verschenkt die verstärkte Form. Es überwiegt (A).

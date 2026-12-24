@@ -554,10 +554,12 @@ public sealed partial class SAM_Reborn : SamuraiRotation
 			}
 		}
 
-		if (!IsInHighEndDuty || (IsInHighEndDuty && !CombatElapsedLessGCD(15)))
+		// It does not open a high-end fight, the pull belongs to the tank there; from the pull on an empty GCD out of reach is
+		// worth less than Enpi, in the opener as well (concept 01, SAM, "Fernangriff", A1440).
+		if (!IsInHighEndDuty || InCombat)
 		{
 			// Closing on the target: the melee GCD a moment later beats the ranged one (concept 03, "C4", A605).
-			if ((StatusHelper.PlayerHasStatus(true, StatusID.EnhancedEnpi) || !MeleeWorthWaitingFor(HakazePvE, EnpiPvE))
+			if ((StatusHelper.PlayerHasStatus(true, StatusID.EnhancedEnpi) || !MeleeWorthWaitingFor(HakazePvE, EnpiPvE, HissatsuShintenPvE))
 				&& EnpiPvE.CanUse(out act))
 			{
 				return true;

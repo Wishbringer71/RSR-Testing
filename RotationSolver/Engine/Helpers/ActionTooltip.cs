@@ -29,6 +29,8 @@ internal static class ActionTooltip
 	private static readonly Regex StatedHealerCurePotency = new(@"[Cc]ure potency is increased to (?<value>\d[\d,]*) when you are under", RegexOptions.Compiled);
 	private static readonly Regex StatedPositionalPotency = new(@"(?m)^(?<value>\d[\d,]*) when executed from a target's", RegexOptions.Compiled);
 	private static readonly Regex StatedFuryPotency = new(@"Fury Potency: (?<value>\d[\d,]*)", RegexOptions.Compiled);
+	private static readonly Regex StatedGaugeGain = new(@"Increases (?:[A-Z]\w+ )+Gauge by (?<value>\d+)", RegexOptions.Compiled);
+	private static readonly Regex StatedGaugeCost = new(@"Gauge Cost: (?<value>\d+)", RegexOptions.Compiled);
 	private static readonly Regex StatedHealthBelow = new(@"HP is below (?<value>\d{1,3})%", RegexOptions.Compiled);
 	private static readonly Regex StatedRaisedPotencyLowHealth = new(@"[Pp]otency is increased to (?<value>\d[\d,]*) when your HP is below", RegexOptions.Compiled);
 	private static readonly Regex StatedHealthCost = new(@"Consumes (?<value>\d{1,3})% of your maximum HP", RegexOptions.Compiled);
@@ -508,6 +510,22 @@ internal static class ActionTooltip
 		}
 
 		return stated;
+	}
+
+	/// <summary>The points <paramref name="actionId"/> puts on its job's gauge, as its tooltip states them; 0 without any (A1440).</summary>
+	public static float GaugeGain(uint actionId)
+	{
+		return TryStatedKept(actionId, StatedGaugeGain, out var points) ? points : 0f;
+	}
+
+	/// <summary>
+	/// What a point of the gauge is worth when <paramref name="spenderId"/> spends it: its stated potency over its stated
+	/// cost; 0 where the tooltip states either not (A1440).
+	/// </summary>
+	public static float PotencyPerGaugePoint(uint spenderId)
+	{
+		return TryStatedKept(spenderId, StatedGaugeCost, out var cost) && cost > 0f
+			&& TryStatedKept(spenderId, StatedPotency, out var potency) ? potency / cost : 0f;
 	}
 
 	// The highest figure a pattern matches in the text, kept like TryStatedKept.

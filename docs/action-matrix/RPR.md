@@ -151,6 +151,7 @@ direkt: 42 · über andere Aktion: 3
 | Gluttony | Regel prüft | Feint |
 | Gluttony | Regel prüft | Plentiful Harvest |
 | Grim Swathe | Regel prüft | Gluttony |
+| Harpe | Regel prüft | Blood Stalk |
 | Harpe | Regel prüft | Slice |
 | Harvest Moon | Regel prüft | Shadow of Death |
 | Infernal Slice | Regel prüft | Slice |

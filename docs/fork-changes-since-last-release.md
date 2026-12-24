@@ -212,6 +212,7 @@ two misses in a row.
   found you at the old place too, such as a marker on you, no longer stops the move for that target. Setting: "Move into
   positionals through BossMod".
 - Monk: on exactly three enemies Four-point Fury gives way to Twin Snakes and Rising Raptor, and Rockbreaker to Demolish and Pouncing Coeurl while you stand for the positional, because they deal more there. Below level 82 the same goes for Arm of the Destroyer. From four enemies on nothing changes.
+- Samurai: Enpi is used out of reach from the start of a high-end fight, no longer only after the first 15 GCDs. Closing in, Samurai, Ninja and Reaper now count the gauge their ranged attack fills when they decide whether to wait for the first melee hit; Samurai waits up to 0.6 seconds less.
 
 ## Beastmaster (The Masked Crucible)
 

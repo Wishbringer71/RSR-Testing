@@ -191,6 +191,7 @@ direkt: 52 · nur gelesen: 1 · ungenutzt: 1 · über andere Aktion: 8
 | Ten | ActionCheck liest | Ten |
 | Tenri Jindo | Regel prüft | Bunshin |
 | Tenri Jindo | Regel prüft | Mug |
+| Throwing Dagger | Regel prüft | Bhavacakra |
 | Throwing Dagger | Regel prüft | Spinning Edge |
 | Trick Attack | StatusNeed Hidden | Hide |
 | Trick Attack | Regel prüft | Kunai's Bane |

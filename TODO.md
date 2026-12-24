@@ -85,12 +85,6 @@ Potenz), bei Knappheit gehen 400 MP für höchstens einen Füller, die der Heilu
 nicht an (höchstens rund 70 Potenz je Lauf-GCD). Nächster Schritt: Loop zum MP-Stand gegen den Bedarf als Maß, gegen
 Konzept 07 und 11. Konzept 03, C6, „Ein DoT vor seiner Zeit“.
 
-### Samurai: Fernangriff beim Herankommen und in den ersten 15 GCDs · N
-
-Die Warteregel rechnet Enpi ohne seine 10 Kenki und wartet zwischen 0,31 und 0,58 GCD zu lang (bis rund 80 Potenz je
-Anlauf); in den ersten 15 GCDs eines High-End-Kampfs bleibt der GCD außer Reichweite ohne erhobenen Grund leer.
-Nächster Schritt: Herkunft der 15 GCDs erheben, Loop zur Ressource in der Formel. Konzept 01, „SAM“, „Fernangriff“.
-
 ### Eigene Objekte bei ausgeschaltetem RSR · N
 
 Ob `StatusHelper.NoteOwnedObjects` bei ausgeschaltetem RSR erhebt, ist nicht erhoben. Erhebt es nicht, zählt RSR nach

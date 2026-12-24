@@ -1211,7 +1211,7 @@ public sealed partial class NIN_Reborn : NinjaRotation
 
 		//Range
 		// Closing on the target: the melee GCD a moment later beats the ranged one (concept 03, "C4", A605).
-		if (!IsExecutingMudra && !MeleeWorthWaitingFor(SpinningEdgePvE, ThrowingDaggerPvE))
+		if (!IsExecutingMudra && !MeleeWorthWaitingFor(SpinningEdgePvE, ThrowingDaggerPvE, BhavacakraPvE))
 		{
 			if (ThrowingDaggerPvE.CanUse(out act))
 			{

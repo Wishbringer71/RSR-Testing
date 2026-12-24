@@ -916,16 +916,17 @@ Einziger Job mit zweistufiger Gegnerzahl-Staffelung direkt in `GeneralGCD`: die 
 nicht in Nahkampfreichweite (3 Yalm), sondern in der Gestalt seiner Flächenkombo: ab Stufe 86 Fuko, 5 Yalm um ihn;
 darunter Fuga, im Spiel ein Kegel von 8 Yalm vor ihm (Job-Guide Samurai, 16.12.2026). Gezählt wird in beiden Fällen ein Kreis mit der Wirkreichweite um ihn (`AoeComboReaches`, `EffectRange`): Unter Stufe 86 zählen auch Gegner neben und hinter ihm, die Fuga nicht trifft; der Samurai nimmt dann die Flächenkombo, wo sie weniger Gegner trifft als gezählt. *Preis:* in stufensynchronen Inhalten unter 86 einzelne Flächen-GCDs zu viel, wenn das Rudel nicht vor ihm steht.
 
-**Fernangriff** (allgemeine Regel: Konzept 03, „Beim Herankommen wartet der Nahkämpfer“). Enpi geht nicht in den ersten
-15 GCDs eines High-End-Kampfs (`CombatElapsedLessGCD(15)`). Die Formel der Warteregel rechnet seine Ressource nicht ein:
-Enpi bringt 10 Kenki, Gyofu 5; 25 Kenki sind ein Shinten zu 250 Potenz (Job-Guide Samurai, 16.12.2026). Mit Kenki steht
-Enpi bei 200 gegen 290, die Grenze bei 1 − 200/290 = 0,31 GCD statt 0,58; der Samurai wartet in Anläufen dazwischen (bei
-2,14 s GCD 0,66 bis 1,25 s) zu lang, höchstens rund 80 Potenz je Anlauf. *Offen, mit Preis* (TODO,
-„Samurai: Fernangriff beim Herankommen und in den ersten 15 GCDs“): Die 15 GCDs sind eine feste Zahl ohne Herkunft und
-Grund im Konzept. In den ersten rund 32 s eines High-End-Kampfs bleibt der GCD des Samurai außer Reichweite leer, auch
-wenn er steht oder wegläuft; je GCD fehlen 100 Potenz und 10 Kenki. Ob die Bedingung neben der Warteregel noch etwas
-schützt, ist zu erheben, bevor sie bleibt oder geht. Konstruktion: die Ressource in Potenz ihres Verbrauchers in die
-Formel einrechnen.
+**Fernangriff** (allgemeine Regel: Konzept 03, „Beim Herankommen wartet der Nahkämpfer“). Enpi geht, sobald der Kampf läuft; vor Kampfbeginn
+eröffnet er in High-End-Inhalten nicht (`SAM_Reborn.UseComboStarters`, `InCombat`, A1440), weil der Pull dort dem Tank gehört.
+Die Warteregel rechnet seine Leiste mit: Enpi bringt 10 Kenki, Gyofu 5; 25 Kenki sind ein Shinten zu 250 Potenz (Wirktexte).
+Enpi steht damit bei 200 gegen 290, die Grenze bei 1 − 200/290 = 0,31 GCD (bei 2,14 s GCD 0,66 s) statt 0,58 ohne Leiste.
+- *Keine Sperre am Kampfanfang.* Upstream hielt Enpi in den ersten 15 GCDs eines High-End-Kampfs zurück (seit dem
+  12.04.2026, ohne Begründung im Commit): Rund 32 s lang blieb der GCD außer Reichweite leer, je GCD 200 Potenz einschließlich Kenki.
+  Der denkbare Grund, ein verlorener Stapel Meikyo Shisui im Opener, trifft nicht zu: In den Mitschnitten fielen 32 von
+  270 Enpi unter Meikyo Shisui, und bei keinem der 19 mit folgender Statuszeile sank die Stapelzahl binnen 1,5 s danach
+  (24.12.2026). Andere Samurai nutzen Enpi dort: 64 der 270 fielen in den ersten 35 s eines Kampfs.
+- *Preis:* Steht er beim Kampfbeginn noch außer Reichweite und springt einen Augenblick später heran, wartet der erste
+  Nahkampf-GCD die Wiederaufladung von Enpi ab, höchstens 90 Potenz; läuft er schon, greift die Warteregel.
 
 **Meditate in der Pause** (allgemeine Erkennung: Konzept 03, „Pause im Kampf“). Meditate
 („Gradually increases your Kenki Gauge", nur im Kampf) fällt in der Pause; die Basiseinstellung verweigert es in
