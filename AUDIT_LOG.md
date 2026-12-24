@@ -43482,6 +43482,26 @@ Corundum, Krasis, Pledge), erreichen diese: Heil- und Abwehrpfad ersetzen den ei
 
 *Prüfgrad:* Compile, am Code; im Spiel nicht beobachtet.
 
+### A1557 · Riddle of Fire, Trick Attack und Kunai's Bane achten den Burst-Schalter (24.12.2026)
+
+*Befund* (Code-Review, Teil 4; am Code bestätigt, danach alle eigenen Rotationen nach Schadensbuffs ohne den Schalter abgesucht): Konzept 14 hält mit
+„Burst automatically“ aus jeden Schadensbuff zurück. Der Mönch drückte Riddle of Fire (15 % für 20 s), der Ninja Trick Attack und Kunai's Bane
+(10 % für 15 s) trotzdem, dazu der Barde Raging Strikes unter der Stufe der ersten Ballade. *Im Kampf:* Der Spieler hält seinen Burst
+für die Phase nach einer Mechanik, und der Buff ist verbraucht.
+
+*Behoben:* Alle vier fragen den Schalter. Was sie nur vorbereitet oder auf ihr Fenster wartet, rechnet dann nicht mehr mit ihnen: Der Mönch setzt
+Perfect Balance nach jeder Opo-opo-Waffenfertigkeit – auch mit abgewähltem Riddle of Fire, wo die Ladungen vorher bis auf die ersten 3 s
+und den Flächenfall liegen blieben (Review, Teil 2). Der Ninja legt kein Suiton, spart keine Mudra-Ladungen, und Assassinate geht auf Stufe 40 bis 44,
+wo ihm Suiton (Stufe 45) für das Fenster noch fehlt, auf Abklingzeit statt nie.
+
+*Verworfen:* Suiton mit ausgeschaltetem Burst weiter für den Spieler bereithalten – es läuft nach 20 s ab und kostet jedes Mal ein stärkeres Ninjutsu.
+Riddle of Wind bleibt auf Abklingzeit: Es zieht keinen Schaden in ein Fenster.
+
+*Preis:* Wer den Burst aus hat und selbst drückt, legt Suiton selbst und findet Perfect Balance manchmal verbraucht. Schaltet er den Burst ein,
+kommt Kunai's Bane erst nach dem Suiton, rund zwei GCDs später [Schätzung].
+
+*Prüfgrad:* Compile, am Code; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

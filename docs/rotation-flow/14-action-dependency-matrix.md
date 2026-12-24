@@ -568,11 +568,17 @@ Senei oder Blast Arrow.
   einmal, kehrt aber andere um: Das Fenster des Ninjas läuft laut derselben Abfrage, solange die Aktion abklingt – es stünde dann den ganzen
   Kampf offen. Auch fremde Rotationen lesen sie. Deshalb entscheidet die wartende Stelle.
 - *Welche Buffs der Schalter hält:* jeden Schadensbuff einer Rotation, auch No Mercy, Fight or Flight, Inner Release,
-  Berserk und Presence of Mind (A1294). Der Text des Schalters bindet: Aus heißt, der Spieler setzt seinen Burst selbst;
+  Berserk und Presence of Mind (A1294), Riddle of Fire, Trick Attack, Kunai's Bane und Raging Strikes auch unter der Stufe der ersten Ballade
+  (A1557). Der Text des Schalters bindet: Aus heißt, der Spieler setzt seinen Burst selbst;
   drückt RSR ihn trotzdem, ist er in der Phase verbraucht, für die er ihn aufspart. Der Samurai und der Weise haben keinen
   Buff, der ihren ganzen Schaden in ein Fenster zieht; Ikishoten, Senei und Phlegma gehen auf Abklingzeit.
 - *Gilt nicht für* Regeln, die einen Buff für sich verlangen, statt auf ihn zu warten: Dort ist ohne den Buff keine Aktion
   verloren, sie geht später auf anderem Weg (Barrage unter Raging Strikes, die Tinktur im Burst).
+- *Was einen gehaltenen Buff nur vorbereitet, geht ohne ihn weiter* (A1557): Mit ausgeschaltetem Burst oder ohne einen Weg zu Shadow Walker
+  (Suiton und Huton abgewählt oder unter Stufe 45) rechnet der Ninja mit keinem Fenster: kein Suiton dafür, keine gesparten Mudra-Ladungen, kein
+  wartendes Kassatsu; Assassinate, Dream Within a Dream und Ten Chi Jin gehen auf Abklingzeit. Der Mönch setzt Perfect Balance nach jeder
+  Opo-opo-Waffenfertigkeit. Meisui bleibt liegen, solange Kunai's Bane bereitsteht: Es löschte Shadow Walker, das der Spieler für seinen eigenen
+  Burst gelegt hat. *Preis:* Dieses Suiton legt er selbst; es liefe sonst alle 20 s ab und kostete jedes Mal ein stärkeres Ninjutsu.
 - *Preis:* Wer den Burst selbst drückt, findet Sidewinder oder Jump manchmal schon verbraucht. Das kostet den Anteil des
   Buffs an einem Einsatz; ohne die Regel fehlt jeder Einsatz.
 - *Optionen:* (0) Nullvariante: ab Werk unauffällig, weil Burst und Aktionen an sind; mit eigener Steuerung ein stiller

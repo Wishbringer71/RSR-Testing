@@ -31,9 +31,6 @@ Code-Review; was diese finden, kommt wieder hierher und in dieselbe Reihenfolge,
 ### Rotationen warten weiter auf Aktionen, die RSR nicht drückt · N
 Paladin (Imperator ohne Fight or Flight), Mönch (Perfect Balance), Rotmagier (Acceleration), Tänzer (Devilment), Ninja (Assassinate vor Suiton), Gelehrter (Recitation ohne Adloquium), Blaumagier (Lucid Dreaming, Partnerzauber). *Konzept:* 14.
 
-### Riddle of Fire und Trick Attack gehen bei ausgeschaltetem Burst · N
-Mönch und Ninja. *Konzept:* 14.
-
 ### Himmlischer Schild sperrt alles, auch wenn er weg ist · N
 `EncounterGuard.cs`, Orbonne. Dazu eine Protokollzeile je Bild bei zwei Rittern. *Konzept:* 03.
 

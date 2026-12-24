@@ -838,7 +838,8 @@ Perfect Balance „after an opo gcd in the 3 to 1 gcd range before RoF". `MNK_Re
 nach dem laufenden Einschubfenster und spätestens im Einschub vor dem Masterful Blitz abklingt
 (`MonkRotation.RiddleOfFireDueWithinPerfectBalance`: Stapel von Perfect Balance aus dem Statusblatt, GCD-Länge,
 Einschubgrenze von RSR) und Brotherhood mit diesem Riddle of Fire kommt – schon gedrückt oder bis dahin bereit.
-Unterhalb der Stufe von Riddle of Fire geht Perfect Balance nach jeder Opo-opo-Waffenfertigkeit.
+Kommt kein Riddle of Fire – unter seiner Stufe, abgewählt oder mit ausgeschaltetem Burst –, geht Perfect Balance nach jeder
+Opo-opo-Waffenfertigkeit; sonst liefen seine Ladungen den ganzen Kampf über (A1557).
 
 - *Ohne die Regel* (Perfect Balance nur, solange Brotherhood binnen 3 s zurückkommt; Brotherhood selbst geht bis zu 3 s
   vor Riddle of Fire hinaus): Fällt die Opo-opo-Waffenfertigkeit danach, bekommt das gerade Fenster seinen ersten

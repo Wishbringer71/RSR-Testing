@@ -5568,7 +5568,7 @@
   },
   {
    "file": "RotationSolver/Rotations/Melee/Ninja/NIN_Reborn.cs",
-   "code": "if ((InTrickAttack || !Presses(TrickAction)) && (!IsShadowWalking || !MeisuiPvE.EnoughLevel) && !TenPvE.Cooldown.ElapsedAfter(30) && TenChiJinPvE.CanUse(out act))",
+   "code": "if ((InTrickAttack || !TrickComes) && (!IsShadowWalking || !MeisuiPvE.EnoughLevel) && !TenPvE.Cooldown.ElapsedAfter(30) && TenChiJinPvE.CanUse(out act))",
    "values": [
     "30"
    ],
@@ -5668,6 +5668,36 @@
    "status": "exception",
    "loop": "A1550",
    "reason": "Upstream's radius of the enemy scan, unchanged: only the condition on invulnerable enemies behind it on the line is gone."
+  },
+  {
+   "file": "RotationSolver/Rotations/Melee/Monk/MNK_Reborn.cs",
+   "code": "if (IsBurst && !CombatElapsedLessGCD(3) && RiddleOfFirePvE.CanUse(out act))",
+   "values": [
+    "3"
+   ],
+   "status": "exception",
+   "loop": "A1557",
+   "reason": "Upstream's number, unchanged; the line only asks the burst switch and whether the window comes"
+  },
+  {
+   "file": "RotationSolver/Rotations/Melee/Ninja/NIN_Reborn.cs",
+   "code": "private bool KassatsuWindow => InTrickAttack || !TrickComes || (IsShadowWalking && TrickAttackPvE.Cooldown.WillHaveOneCharge(5));",
+   "values": [
+    "5"
+   ],
+   "status": "exception",
+   "loop": "A1557",
+   "reason": "Upstream's number, unchanged; the line only asks the burst switch and whether the window comes"
+  },
+  {
+   "file": "RotationSolver/Rotations/Melee/Ninja/NIN_Reborn.cs",
+   "code": "private bool KeepKassatsuinBurst => !StatusHelper.PlayerWillStatusEndGCD(2, 0, true, StatusID.Kassatsu) && HasKassatsu && !InTrickAttack && !IsExecutingMudra && !_sawActiveNinjutsu && TrickComes;",
+   "values": [
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1557",
+   "reason": "Upstream's number, unchanged; the line only asks the burst switch and whether the window comes"
   }
  ]
 }

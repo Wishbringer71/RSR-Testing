@@ -262,6 +262,7 @@ two misses in a row.
 - **Monk uses Masterful Blitz below level 68.** With the default setting it waited for Riddle of Fire, which is learned at 68; the
   first one stayed ready all fight and locked Perfect Balance as well.
 - With no healer alive, a tankbuster that hits twice counts as one: mitigation is kept for the next tankbuster instead of being spent on auto-attacks.
+- Monk and Ninja: with "Burst automatically" off, RSR no longer presses Riddle of Fire, Trick Attack or Kunai's Bane, and what waits for them goes on its own recast. Assassinate goes from level 40, before Suiton is learned.
 
 ## Beastmaster (The Masked Crucible)
 

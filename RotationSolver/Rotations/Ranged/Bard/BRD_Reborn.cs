@@ -360,7 +360,7 @@ public sealed partial class BRD_Reborn : BardRotation
 				return true;
 			}
 		}
-		else if (!MagesBalladPvE.EnoughLevel)
+		else if (IsBurst && !MagesBalladPvE.EnoughLevel)
 		{
 			if (!StraightShotPvE.EnoughLevel && RagingStrikesPvE.CanUse(out act))
 			{

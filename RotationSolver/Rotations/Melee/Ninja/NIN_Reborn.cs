@@ -90,11 +90,11 @@ public sealed partial class NIN_Reborn : NinjaRotation
 
 	private IBaseAction TrickAction => KunaisBanePvE.EnoughLevel ? KunaisBanePvE : TrickAttackPvE;
 	private bool SuitonWindow => ShadowWalkerNeeded && TrickAttackPvE.Cooldown.WillHaveOneCharge(10);
-	private bool KassatsuWindow => InTrickAttack || !TrickAction.IsEnabled || (IsShadowWalking && TrickAttackPvE.Cooldown.WillHaveOneCharge(5));
+	private bool KassatsuWindow => InTrickAttack || !TrickComes || (IsShadowWalking && TrickAttackPvE.Cooldown.WillHaveOneCharge(5));
 
-	private bool KeepKassatsuinBurst => !StatusHelper.PlayerWillStatusEndGCD(2, 0, true, StatusID.Kassatsu) && HasKassatsu && !InTrickAttack && !IsExecutingMudra && !_sawActiveNinjutsu && TrickAction.IsEnabled;
+	private bool KeepKassatsuinBurst => !StatusHelper.PlayerWillStatusEndGCD(2, 0, true, StatusID.Kassatsu) && HasKassatsu && !InTrickAttack && !IsExecutingMudra && !_sawActiveNinjutsu && TrickComes;
 	private bool HoldEnhancedKassatsu => !IsExecutingMudra && !_sawActiveNinjutsu
-		&& TrickAction.IsEnabled
+		&& TrickComes
 		&& !StatusHelper.PlayerWillStatusEndGCD(2, 0, true, StatusID.Kassatsu)
 		&& TrickAttackPvE.Cooldown.WillHaveOneCharge(StatusHelper.PlayerStatusTime(true, StatusID.Kassatsu));
 
@@ -279,14 +279,14 @@ public sealed partial class NIN_Reborn : NinjaRotation
 			// Attempts to use Trick Attack if it's available.
 			if (!KunaisBanePvE.EnoughLevel)
 			{
-				if (TrickAttackPvE.CanUse(out act, skipStatusProvideCheck: IsShadowWalking))
+				if (IsBurst && TrickAttackPvE.CanUse(out act, skipStatusProvideCheck: IsShadowWalking))
 				{
 					return true;
 				}
 			}
 			else if (KunaisBanePvE.EnoughLevel)
 			{
-				if (KunaisBanePvE.CanUse(out act, skipAoeCheck: true, skipStatusProvideCheck: IsShadowWalking))
+				if (IsBurst && KunaisBanePvE.CanUse(out act, skipAoeCheck: true, skipStatusProvideCheck: IsShadowWalking))
 				{
 					return true;
 				}
@@ -335,7 +335,7 @@ public sealed partial class NIN_Reborn : NinjaRotation
 
 		// If the player is within Trick Attack's effective window, and Ten Chi Jin hasn't recently been used,
 		// then Ten Chi Jin is set as the next action to perform.
-		if ((InTrickAttack || !Presses(TrickAction)) && (!IsShadowWalking || !MeisuiPvE.EnoughLevel) && !TenPvE.Cooldown.ElapsedAfter(30) && TenChiJinPvE.CanUse(out act))
+		if ((InTrickAttack || !TrickComes) && (!IsShadowWalking || !MeisuiPvE.EnoughLevel) && !TenPvE.Cooldown.ElapsedAfter(30) && TenChiJinPvE.CanUse(out act))
 		{
 			return true;
 		}
@@ -347,7 +347,7 @@ public sealed partial class NIN_Reborn : NinjaRotation
 		}
 
 		// Special handling if within Trick Attack's effective window:
-		if (InTrickAttack || !Presses(TrickAction))
+		if (InTrickAttack || !TrickComes)
 		{
 			// If Dream Within A Dream is not yet available, checks if Assassinate can be used.
 			if (DreamWithinADreamPvE.CanUse(out act))
@@ -451,7 +451,7 @@ public sealed partial class NIN_Reborn : NinjaRotation
 			var canKaton = CanPrepare(KatonPvE) && CanPrepare(ChiPvE);
 			var canRaiton = CanPrepare(RaitonPvE) && CanPrepare(ChiPvE);
 
-			if (!IsShadowWalking && SuitonWindow && !TrickWaits && !InTrickAttack && TrickAction.IsEnabled && CanPrepare(JinPvE))
+			if (!IsShadowWalking && SuitonWindow && !TrickWaits && !InTrickAttack && TrickComes && CanPrepare(JinPvE))
 			{
 				if (hasKatonTargets && CanPrepare(HutonPvE))
 				{
@@ -499,7 +499,7 @@ public sealed partial class NIN_Reborn : NinjaRotation
 		{
 			var hasKatonTargets = HasMudraTargets(KatonPvE);
 			var canUseJin = JinPvE.CanUse(out _, usedUp: true);
-			var poolForTrick = ShadowWalkerNeeded && !InTrickAttack && CanPrepare(JinPvE) && TrickAction.IsEnabled
+			var poolForTrick = ShadowWalkerNeeded && !InTrickAttack && CanPrepare(JinPvE) && TrickComes
 				&& !TenPvE.Cooldown.WillHaveXChargesGCD(TenPvE.Cooldown.MaxCharges, 1, 0);
 			if (hasKatonTargets)
 			{
@@ -519,7 +519,7 @@ public sealed partial class NIN_Reborn : NinjaRotation
 			}
 
 			//Vulnerable
-			if (SuitonWindow && !TrickWaits && !IsShadowWalking && !HasTenChiJin && canUseJin && TrickAction.IsEnabled)
+			if (SuitonWindow && !TrickWaits && !IsShadowWalking && !HasTenChiJin && canUseJin && TrickComes)
 			{
 				if (hasKatonTargets && CanPrepare(HutonPvE))
 				{

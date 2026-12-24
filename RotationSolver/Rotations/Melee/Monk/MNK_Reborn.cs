@@ -136,8 +136,8 @@ public sealed partial class MNK_Reborn : MonkRotation
 		// Fire, and the window then lost its first Perfect Balance and, with the second, a charge (A412)
 		if (AutoPB_Boss
 			&& !HasRiddleOfFire
-			&& (!RiddleOfFirePvE.EnoughLevel || RiddleOfFireDueWithinPerfectBalance)
-			&& (HasBrotherhood || BrotherhoodPvE.Cooldown.WillHaveOneCharge(RiddleOfFirePvE.Cooldown.RecastTimeRemainOneCharge))
+			&& (!BlitzGetsRiddleOfFire || (RiddleOfFireDueWithinPerfectBalance
+				&& (HasBrotherhood || BrotherhoodPvE.Cooldown.WillHaveOneCharge(RiddleOfFirePvE.Cooldown.RecastTimeRemainOneCharge))))
 			&& IsLastGCD(true, DragonKickPvE, LeapingOpoPvE, BootshinePvE)) // PB must follow an Opo
 		{
 			if (PerfectBalancePvE.CanUse(out act, usedUp: true))
@@ -257,7 +257,7 @@ public sealed partial class MNK_Reborn : MonkRotation
 
 	protected override bool AttackAbility(IAction nextGCD, out IAction? act)
 	{
-		if (RiddleOfFirePvE.CanUse(out _))
+		if (IsBurst && RiddleOfFirePvE.CanUse(out _))
 		{
 			switch (ROFFirst)
 			{
@@ -316,7 +316,7 @@ public sealed partial class MNK_Reborn : MonkRotation
 		}
 
 		// rof needs to be used on cd or after x gcd in opener
-		if (!CombatElapsedLessGCD(3) && RiddleOfFirePvE.CanUse(out act))
+		if (IsBurst && !CombatElapsedLessGCD(3) && RiddleOfFirePvE.CanUse(out act))
 		{
 			return true; // Riddle Of Fire
 		}
