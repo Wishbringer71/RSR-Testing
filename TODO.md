@@ -165,15 +165,6 @@ Die Messzeile nennt „not asked“ auch, wenn `CanUse` zusagte und die Rotation
 fehlender Burst hinter einer Prüfung nach `CanUse` bleibt unerklärt. Nächster Schritt: eigene Angabe „accepted, not
 taken“ im Loop. Konzept 03, „Bereit, aber nicht genutzt“.
 
-### Fernangriff nach einem Sprung: Unmend, Sprung nach vorn ohne Nahkampf, Hell's Ingress · N
-
-Unmend trägt keine Mindestentfernung und keine Sperre nach dem Sprung (Upstream 94f91a16e, im selben Commit wie die
-Eröffnung mit Unmend vor dem Pull), ein Sprung nach vorn sperrt den Fernangriff auch außerhalb des Nahkampfs, und nach
-Hell's Ingress bleibt der freigeschaltete Harpe aus. Im Kampf: Dunkelritter mit Unmend statt Nahkampf-GCD, auch auf
-einen Gegner neben sich, Schnitter ohne sofortigen Harpe (300). Nächster Schritt: im Mitschnitt messen, ob die Position
-nach dem Sprung zur nächsten GCD-Wahl steht (Option C), dann Code gegen Option (B) oder (C) des Konzepts. Konzept 03,
-„Bewegungsaktionen: Landepunkt, Bewegungstyp, Zielwahl“.
-
 ### Kampf vor dem Laden: Trankregel, fremde Rotationen mit direktem Vergleich · N
 
 Die Trankregel der Lernphase und fremde Rotationen, die `CombatTime` direkt vergleichen, behandeln einen Kampf mit unbekanntem Beginn wie einen frischen. Im Kampf: die Tinktur wartet im ersten Burst nach dem Laden des Plugins, eine fremde Rotation spielt ihren Opener mitten im Kampf. Dazu Option (D): unbekannt nur mit einem Gegner, der beim Laden schon kämpft; sonst fehlen

@@ -42515,6 +42515,13 @@ Cloud Skim) gehen zum entferntesten Kandidaten mit sicherem Platz, ruhende Gegne
 angewählt oder im Fokus. Text zu „Move as far as possible with ground-targeted movement actions“ in sechs Sprachen. *Preis:* Der Befehl springt auch, wo niemand steht. *Verworfen:* ein Nein von BossModReborn zu übergehen, wenn die Fläche am Landepunkt später trifft: Es nennt seinen Grund
 nicht, und der kann der Arenarand sein. *Prüfgrad:* Code, Compile; nicht beobachtet, Übersetzungen ohne Muttersprachler.
 
+### A1448 · Fernangriff nach einem Sprung: ein GCD Sperre, Harpe nach Hell's Ingress, Unmend mit Sperre (24.12.2026)
+
+*Defekt:* Upstreams Sperre galt nach jeder Bewegung nach vorn, bis eine andere Aktion fiel: Nach Hell's Ingress blieb der freigeschaltete Harpe (300) aus, und lief das Ziel nach einem Sprung davon, stand der GCD. Unmend trug keine Sperre und konnte nach Shadowstride statt eines Nahkampf-GCD fallen.
+*Messung* (30 Mitschnitte): Die Position ist 0,6 s nach einem Sprung zum Ziel bei 79 %, nach 0,7 s bei 92 % der Figuren angekommen; bei der eigenen Figur nach 0,6 s in vier von zwölf, nach 0,7 s in acht von zehn Fällen; die eigene nächste Aktion fiel in 14 von 18 Fällen nach 0,49 bis 0,71 s. Eine Sperre
+bleibt also nötig. *Geändert:* Sie gilt nur nach einem Sprung auf das Ziel, längstens einen GCD, und auch für Unmend; die Eröffnung mit Unmend aus der Nahkampfreichweite bleibt. *Preis:* Entkommt das Ziel im selben GCD, wartet der Fernangriff dessen Rest ab. *Prüfgrad:* Messung, Code, Compile; nicht beobachtet, kein Schnitter-Mitschnitt mit Harpe nach eigenem Hell's Ingress.
+*Vorhersage:* In einem ACT-Mitschnitt folgt auf Hell's Ingress außerhalb des Nahkampfs Harpe als erste GCD.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

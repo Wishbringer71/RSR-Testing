@@ -5019,48 +5019,40 @@ Shukuchi (Ninja) und Cloud Skim (Beastmaster, alle fünf Fassungen) bewegen den 
 - *Messweg:* die Spurzeile „movement check: … held - …“ für Böse Ahnung, Shukuchi und Cloud Skim; im ACT-Mitschnitt die
   Position nach der Aktion (Quelle x/y der nächsten eigenen Zeile 21) gegen die Positionen der Kandidaten.
 
-**Nach einem Sprung zum Ziel kein Fernangriff** (`MeleeRangedAfterMove`, Upstream). Die Fernangriffe mit diesem Typ –
-Piercing Talon, Throwing Dagger, Lightning Shot, Writhing Snap, Enpi, Shield Lob, Tomahawk, Harpe; beim Dunkelritter ist
-Unmend nicht so markiert (Upstream 94f91a16e, 31.05.2026, im selben Commit wie die Eröffnung mit Unmend 1 s vor dem
-Pull, die ohne den Typ auch aus der Nahkampfreichweite fällt) – bleiben einen Zug aus, wenn die letzte Aktion den
-Spieler zum Ziel oder nach vorn bewegt hat – dort ist er jetzt im Nahkampf, und die Entfernung von vorher wählte sonst
-den schwächeren Fernangriff. Welche Aktion das ist, sagt ihr Bewegungstyp (`IActionHelper.LastActionMovedForward`). Ein
-Rücksprung zählt nicht: Nach Elusive Jump ist Piercing Talon gerade die Folge, die der Sprung freischaltet. Drei Lagen
-trägt diese Begründung nicht: Unmend ist nicht markiert, obwohl der Dunkelritter mit Shadowstride ebenso zum Ziel
-springt (nach Shadowstride käme Unmend mit 150 Potenz statt eines Nahkampf-GCD); ein Sprung nach vorn bringt nicht in
-den Nahkampf (Hell's Ingress trägt 15 Yalm, Harpe reicht 25); und Hell's Ingress schaltet Harpe ebenso frei wie Elusive
-Jump Piercing Talon („Next Harpe can be cast immediately“, xivapi, 17.12.2026). Was „einen Zug“ hier heißt – eine
-GCD-Wahl oder mehr –, ist nicht festgelegt.
-*Offen, mit Preis* (TODO, „Fernangriff nach einem Sprung: Unmend, Sprung nach vorn ohne Nahkampf, Hell's Ingress“):
-Konstruktion – die Fernangriffe bleiben für die nächste GCD-Wahl aus, wenn die letzte Aktion den Spieler auf sein Ziel
-getragen hat; ein fester Sprung nach vorn zählt nur, wenn der Spieler danach in Nahkampfreichweite steht; ein Sprung,
-der den Fernangriff freischaltet, zählt nie; Unmend trägt den Typ, und die Mindestentfernung von 3 y gilt nicht im
-Countdown, damit die Eröffnung mit Unmend aus der Nahkampfreichweite bleibt. Preis bis dahin: Der Schnitter nach Hell's
-Ingress außerhalb des Nahkampfs lässt den sofortigen Harpe (300) aus.
+**Nach einem Sprung zum Ziel kein Fernangriff** (`MeleeRangedAfterMove`; A1448). Trug die letzte Aktion den Spieler auf
+sein Ziel, bleiben die Fernangriffe der Nahkämpfer und Tanks höchstens einen GCD lang aus: Piercing Talon, Throwing
+Dagger, Lightning Shot, Writhing Snap, Enpi, Shield Lob, Tomahawk, Harpe und Unmend. Grund: Der Client führt die eigene
+Figur erst rund 0,7 s nach dem Druck am Ziel, der nächste Druck kommt schon ab 0,6 s. Bis dahin steht das Ziel für RSR noch in
+der Ferne, der Nahkampf-GCD scheidet aus, und der schwächere Fernangriff ginge an seiner Stelle. Der Bewegungstyp der
+letzten Aktion sagt, ob es ein solcher Sprung war (`IActionHelper.LastActionMovedForward`).
+- *Ein GCD, nicht länger:* Danach steht er am Ziel oder das Ziel ist fort. Ist es fort, muss der Fernangriff gehen, sonst steht der
+  GCD, bis eine andere Aktion fällt.
+- *Ein fester Sprung nach vorn sperrt nicht:* Hell's Ingress trägt 15 Yalm, Harpe reicht 25, und Hell's Ingress
+  schaltet den sofortigen Harpe frei („Next Harpe can be cast immediately“, xivapi, 17.12.2026). Ein Rücksprung ebenso:
+  Nach Elusive Jump ist Piercing Talon die Folge, die er freischaltet.
+- *Unmend* trägt die Sperre, nicht die Mindestentfernung von 3 y der anderen. Steht der Dunkelritter am Gegner, geht
+  Hard Slash in der Rangfolge vor Unmend; im Countdown hat er die Eröffnung mit Unmend selbst gewählt, und sie fällt
+  auch aus der Nahkampfreichweite.
+- *Messung* (30 Mitschnitte, Sprünge über 8 y zum Ziel): 0,6 s nach dem Sprung hatten 79 % der Figuren neun Zehntel des Wegs
+  hinter sich, nach 0,7 s 92 %; bei seiner eigenen Figur nach 0,6 s vier von zwölf, nach 0,7 s acht von zehn. Seine nächste Aktion fiel
+  in 14 von 18 Fällen nach 0,49 bis 0,71 s.
 
 *Optionen, Abwägung im Kampf und Falsifikation (Fernangriff nach dem Sprung):*
-- (0) Nullvariante, die Regel entfällt: Nach einem Sprung zum Ziel wählt die Entfernung von vorher den Fernangriff, und
-  im Nahkampf fällt ein Fernangriff statt eines Nahkampf-GCD, je Sprung einmal.
-- (A) Gebaut (Upstream): Sperre nach dem Bewegungstyp der letzten Aktion. Stärke: kein Fernangriff im Nahkampf nach
-  einem Sprung zum Ziel. Schwäche: die drei Lagen dieses Abschnitts – Unmend ohne Sperre, Sperre nach einem Sprung nach
-  vorn ohne Nahkampf, Sperre des freigeschalteten Harpe.
-- (B) Konstruktion aus *Offen, mit Preis*: Sperre für die nächste GCD-Wahl nach einem Sprung, der ihn auf sein Ziel
-  trug; ein fester Sprung nach vorn zählt nur mit Nahkampfreichweite danach; ein Sprung, der den Fernangriff
-  freischaltet, zählt nie; Unmend trägt den Typ, die Mindestentfernung gilt nicht im Countdown. Sie behält die Stärke
-  von A und beseitigt alle drei Schwächen. Ob ein Fernangriff vor dem Pull aus der Nahkampfreichweite auch bei Krieger
-  und Revolverklinge richtig ist, die heute 3 y verlangen, ist unbelegt und Teil desselben TODO-Eintrags.
-- (C) Die Entfernung nach der Landung messen statt den Bewegungstyp zu lesen: trifft die Ursache, die veraltete
-  Entfernung, unmittelbar. Schwäche: Wann der Client die Position nach dem Sprung führt, ist unbelegt; führt er sie zur
-  nächsten GCD-Wahl schon, braucht es keine Sperre, führt er sie später, misst (C) die alte.
-- *Abwägung:* (B) überwiegt, bis belegt ist, wann die Position steht; dann entscheidet sich zwischen (B) und (C). Offen
-  im TODO, „Fernangriff nach einem Sprung: Unmend, Sprung nach vorn ohne Nahkampf, Hell's Ingress“.
-- *Falsifikation:* (1) Kein Defekt? Widerlegt an den Wirktexten: Hell's Ingress trägt 15 Yalm, Harpe reicht 25, und
-  Hell's Ingress schaltet Harpe frei. (2) Option falsch? (B) wäre überflüssig, wenn die Position zur nächsten GCD-Wahl
-  schon stimmt. Prüft: im ACT-Mitschnitt nach einem Sprung zum Ziel der Abstand zwischen Quelle und Ziel der nächsten
-  eigenen Zeile 21 und welche Aktion fiel. (3) Ausgeliefert, und nichts ändert sich? Wenn nach jedem Sprung der
-  Nahkampf-GCD ohnehin vor dem Fernangriff steht; dann wirkt nur der Teil für Hell's Ingress.
-- *Messweg:* im ACT-Mitschnitt ein Fernangriff mit diesem Typ als erste GCD nach einem eigenen Sprung, mit dem Abstand
-  Quelle–Ziel aus Zeile 21; ein Harpe nach Hell's Ingress außerhalb des Nahkampfs.
+- (0) Nullvariante, keine Sperre: ein Fernangriff statt eines Nahkampf-GCD, wo die Position beim Druck noch fehlt.
+- (A) Sperre nach jeder Aktion, die nach vorn bewegt, bis eine andere Aktion fällt, und Unmend ohne Sperre (Upstream):
+  Unmend mit 150 Potenz fällt nach Shadowstride statt eines Nahkampf-GCD, der sofortige Harpe (300) bleibt nach
+  Hell's Ingress aus, und läuft das Ziel davon, steht der GCD.
+- (B) Gewählt: Sperre nach einem Sprung auf das Ziel, längstens einen GCD, auch für Unmend. *Preis:* Entkommt das Ziel im selben
+  GCD, wartet der Fernangriff dessen Rest ab.
+- (C) Keine Sperre, die Entfernung nach der Landung lesen: scheitert an der Messung, denn beim nächsten Druck fehlt oft noch ein
+  Teil des Wegs.
+- *Falsifikation:* (1) Kein Defekt? Hell's Ingress und Shadowstride widerlegen es an Wirktext und Code. (2) Option
+  falsch? (B) sperrte zu Unrecht, wenn der Sprung nicht im Nahkampf endete; ein Sprung auf ein Ziel endet an dessen
+  Rand. (3) Ausgeliefert, und nichts ändert sich? In (A) fiel Unmend nach Shadowstride nur, wenn der GCD in den ersten 0,1 bis
+  0,3 s nach der Animationssperre frei wurde; in seinen 34 Fällen kam das nicht vor. Beim Schnitter wirkt die Änderung bei jedem
+  Hell's Ingress außerhalb des Nahkampfs.
+- *Messweg:* im ACT-Mitschnitt ein Harpe als erste GCD nach Hell's Ingress; kein Unmend als erste GCD nach Shadowstride,
+  außer das Ziel ist fort.
 
 **Eine Prüfung, zwei Leser** (A465, für feste Sprünge A498). Das Aktionsfenster („BMR Safetycheck")
 zeigt das Ergebnis und den Grund der Prüfung, die im Kampf entscheidet (`ActionTargetInfo.MovementSafety`), ohne eine
@@ -5195,7 +5187,7 @@ abseits zu stehen; der Verlust ist ein verschobener oder einzelner verlorener An
 | dieselbe; Blaumagier und Inhaltsaktionen in seinem Profil (A519) | Jede Aktion mit `AffectsPosition` trägt einen Bewegungstyp | „Welche Aktion bewegt, sagen die Blätter“ | A174, A519 | `check_movement_types.py` in der CI |
 | Nichts empfehlen, was ihn für Schaden aus einer sicheren Position holt (CLAUDE.md, „Spielweise“); der Text einer Einstellung bindet (code.md, „Kausalität“) | Ein Sprungangriff geht ohne Vorwärts-Befehl, eigenen Druck, Countdown oder Gefahrenschalter nur innerhalb der Grenze „Only use damaging gap closers within this distance“; steht dort ein Ziel, springt er auf eines davon | „Welche Aktion bewegt, sagen die Blätter“, *Es gilt*; „Abstand für Sprungangriffe“ | A358, A519, A961 | Vorhersage A961: Sternensturz in jedem Fenster von Drachengeist auf die Puppe, an der er steht |
 | Der Text einer Einstellung bindet (code.md, „Kausalität“) | Auf den Bewegungsbefehl begrenzt nur die Reichweite der Aktion den Ort am Boden; drückt er die Aktion selbst, fängt RSR sie nicht ab | „Bewegung zu einem Ort am Boden“ | A520 | ACT-Mitschnitt: Position nach Böse Ahnung, Shukuchi oder Cloud Skim (Quelle x/y der nächsten eigenen Zeile 21) gegen Reichweite und Kandidaten |
-| keine eigene; Regel von Upstream | Nach einem Sprung auf das Ziel kein schwächerer Fernangriff im Nahkampf | „Nach einem Sprung zum Ziel kein Fernangriff“ | Upstream | ACT-Mitschnitt: erste GCD nach einem eigenen Sprung, Aktion und Abstand Quelle–Ziel aus Zeile 21 |
+| keine eigene; Regel von Upstream, begrenzt | Nach einem Sprung auf das Ziel einen GCD lang kein schwächerer Fernangriff | „Nach einem Sprung zum Ziel kein Fernangriff“ | Mitschnitte: Position 0,6 bis 0,7 s nach dem Sprung | ACT-Mitschnitt: erste GCD nach einem eigenen Sprung, Aktion und Abstand Quelle–Ziel aus Zeile 21 |
 | keine eigene | Das Aktionsfenster zeigt dieselbe Prüfung, die im Kampf entscheidet | „Eine Prüfung, zwei Leser“ | A465, A498 | Aktionsfenster gegen „movement check“ |
 
 **Tragende Annahmen**
@@ -5210,9 +5202,6 @@ abseits zu stehen; der Verlust ist ein verschobener oder einzelner verlorener An
 - Der Server trifft einen springenden Spieler nicht an einem Zwischenpunkt seines Wegs. Unbelegt; davon hängt ab, ob für
   den Landepunkt Option (A) in „Sicherheit des Landepunkts“ trägt. Prüft: ein Flächentreffer auf ihn innerhalb der
   Animationssperre eines Sprungs, an einer Stelle zwischen Start und Landepunkt.
-- Der Client führt die Position nach einem Sprung erst nach der nächsten GCD-Wahl. Unbelegt; davon hängt ab, ob „Nach
-  einem Sprung zum Ziel kein Fernangriff“ eine Sperre braucht (B) oder die Entfernung nach der Landung reicht (C).
-  Prüft: Abstand Quelle–Ziel der ersten GCD nach einem Sprung im Mitschnitt.
 
 ## Bewegungssperre beim Wirken und die KI von BossMod
 

@@ -471,11 +471,10 @@ Herausforderung (Provoke) in diesem GCD nicht bereit wird, nimmt der Tank ihn mi
 (Paladin), Tomahawk (Krieger), Unmend (Dunkelritter), Lightning Shot (Revolverklinge). Ein Gegner, den RSR einem Co-Tank
 abnehmen soll (`TakesEnemyFromCoTank`), bleibt Herausforderung vorbehalten. Shield Lob, Tomahawk und Lightning Shot
 nehmen nur Ziele ab 3 y (`MeleeRangedAttack`); ein Gegner neben diesen Tanks bleibt ihren Nahkampf-GCDs. Unmend trägt
-den Typ nicht: Upstream nahm ihn am 31.05.2026 heraus (94f91a16e, laut Commit-Nachricht Anpassungen für Tests an der
-Puppe), im selben Commit wie die Eröffnung mit Unmend 1 s vor dem Pull; ohne den Typ fällt sie auch aus der
-Nahkampfreichweite, etwa an der Puppe. Im Kampf nimmt der Dunkelritter deshalb auch einen Gegner neben sich mit Unmend
-(150 Potenz, erhöhte Feindschaft) statt mit dem fälligen GCD; offen im TODO, „Fernangriff nach einem Sprung: Unmend,
-Sprung nach vorn ohne Nahkampf, Hell's Ingress“. Die Bedingung sitzt einmal für die Rolle
+den Typ nicht, damit die gewählte Eröffnung mit Unmend 1 s vor dem Pull auch aus der Nahkampfreichweite fällt (Upstream
+94f91a16e, 31.05.2026). Der Dunkelritter nimmt deshalb auch einen Gegner neben sich mit Unmend statt mit dem fälligen GCD.
+Das bleibt: Die erhöhte Feindschaft holt genau diesen Gegner vom Mitglied, während der fällige GCD einem anderen Ziel
+gelten kann; der Preis ist einmal der Unterschied zwischen 150 Potenz und diesem GCD. Die Bedingung sitzt einmal für die Rolle
 (`CustomRotation.TankRangedPickUp`); jeder Tank nennt nur seinen Fernangriff (`ProvokeGCD`).
 *Spieldaten (xivapi v2, 09.12.2026, wörtlich gelesen):* alle vier Waffenfertigkeit oder Zauber mit 20 y Reichweite und
 `PreservesCombo` (die Kombo bricht nicht); Tomahawk:
