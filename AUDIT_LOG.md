@@ -42570,6 +42570,14 @@ dem Blatt gelesen: heute 760; dazu die V&C-Dungeons Another Merchant's Tale und 
 Tranks je Trank. *Geändert:* Erwartet wird jede Länge vom kürzesten Sieg der Sitzung, um die Streuung gekürzt, bis zum längsten; mit weniger als zwei Siegen geht sie im Opener. *Preis:* In den ersten zwei Siegen eines Abends das etwas schwächere Fenster. *Prüfgrad:* Code, Compile; nicht beobachtet. *Berichtigt:* A1455 hatte im
 Konzept 03 den Anfang des Punkts „Wann“ entfernt (mein Bearbeitungsskript ersetzte die Endmarke mit); wiederhergestellt.
 
+### A1457 · Misery, Polyglot und Perfectio gehen unter dem ersten Raidbuff eines anderen; Warten auf die Gruppe bleibt verworfen (24.12.2026)
+
+*Defekt:* Afflatus Misery (High-End mit Opener-Option) und die Polyglot-Stapel im Burst verlangten alle Raidbuffs der Gruppe zugleich; das galt in 37 % von 489 Burstphasen (A1454). Sonst ging Misery erst mit Presence of Mind oder an der vollen Lilienleiste, Polyglot ohne Ley Lines am Überlauf. *Geändert:* `DamageWindowOpen` – ein Raidbuff eines anderen auf dem Spieler oder am Ziel, oder die eigene Tinktur. Ohne Raidbuff in der Gruppe ändert sich sonst nichts. Der Schnitter liest für „Release Perfectio under other raid buffs“ keine Id-Liste mehr, sondern denselben Beobachter (`GroupBurstWatch.ActiveOn`): Chain Stratagem und Dokumori zählen neu, ein Buff nur auf einem anderen Mitglied nicht mehr. *Nicht geändert:* Baneful Impaction des Gelehrten (A1301) wartet weiter auf alle Buffs, längstens bis Chain Stratagem ausläuft. *Preis:* Misery geht unter dem ersten Buff; folgen Sekunden später weitere, fehlen ihm je rund 5 %.
+
+*Nachmessung zu A977:* 128 Kämpfe ab 180 s, 1.166 Raidbuffs, zwölf Spuren (05. bis 22.12.2026), ein Verstärker von 20 s mit 120 s Wiederverwendung, erster Einsatz 0 bis 40 s nach dem Pull. Überlagerung je Einsatz ohne Warten 18,0 Buff-Sekunden, mit höchstens 10, 20, 30, 60 und 120 s Warten 19,3, 20,1, 20,4, 21,5 und 22,7; ganze Einsätze 3.530 gegen 3.523, 3.516, 3.516, 3.510 und 3.502. Mit 5 % je Raidbuff sind das 0,3 bis 1,2 % der Wirkung eines Verstärkers gegen 0,2 bis 0,8 % verlorene Einsätze. *Entscheidung:* Kein Verstärker wartet auf die vorhergesagte Gruppe. *Grenze:* Zufallsgruppen; das Modell kennt die Kampflänge, was das Warten begünstigt.
+
+*Prüfgrad:* Code, Compile, Messung an Spuren; nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

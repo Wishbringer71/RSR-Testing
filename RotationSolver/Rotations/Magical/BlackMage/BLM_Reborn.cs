@@ -1697,7 +1697,7 @@ public sealed class BLM_Reborn : BlackMageRotation
 		var overcapping = (IsPolyglotStacksMaxed && (EnochianEndAfterGCD(2) || (AmplifierPvE.EnoughLevel && AmplifierPvE.Cooldown.WillHaveOneChargeGCD(2))))
 			|| (AmplifierPvE.EnoughLevel && PolyglotStacks >= MaxPolyglotStacks - 1 && AmplifierPvE.Cooldown.WillHaveOneChargeGCD(1) && EnochianEndAfterGCD(3));
 
-		var burstDump = !HasPendingFlareStar && (HasBuffs || (IsBurst && HasLeyLines)) && (!KeepOnePolyglotForMovement || PolyglotStacks > 1);
+		var burstDump = !HasPendingFlareStar && (DamageWindowOpen || (IsBurst && HasLeyLines)) && (!KeepOnePolyglotForMovement || PolyglotStacks > 1);
 
 		if (!forceSpend && !overcapping && !burstDump && !FightEndsWithin(PolyglotStacks))
 		{

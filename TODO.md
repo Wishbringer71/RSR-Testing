@@ -33,12 +33,6 @@ Wirkung im Kampf).
 
 ## Offene Arbeit
 
-### Weißmagier und Schwarzmagier: Verbrauch im Burst fragt alle Gruppenbuffs zugleich · N
-
-Afflatus Misery (High-End) und die Polyglot-Stapel gehen im Burst der Gruppe nur, wenn jeder Raidbuff der Gruppe zugleich
-liegt; das gilt in 37 % der Burstphasen (A1454). Ort: `HasBuffs` in `WHM_Reborn` und `BLM_Reborn`. Nächster Schritt: Fenster der
-Gruppe (`GroupBurstWindow`) je Stelle prüfen. Konzept 03, „Im Kampf trinken“.
-
 ### Konzept 20, D3: „steht im Code“ lässt die Richtung der Prüfung offen
 
 Die Beschreibung von D3 („Jeder zitierte englische Text ab drei Wörtern steht im Code“) liest sich, als verlange D3
@@ -177,13 +171,6 @@ Die Rotationen außer dem Maschinisten binden ihre Ladungen an den eigenen Verst
 Gruppe ohne eigenen Buff nutzen sollen, ist nicht geprüft. Im Kampf: eine Ladung, die neben einem Raidbuff der Gruppe
 fällt oder auf ihn wartet. Nächster Schritt: je Job Ladungen und Abklingzeiten gegen `DamageWindowOpen`, Loop. Konzept 03,
 „K3 – Fenster der Gruppe am Spiel messen“.
-
-### K3: Warten auf die Gruppe nach Überlagerung nachmessen, Liste des Schnitters · N
-
-Die Verwerfung des Wartens auf die vorhergesagte Gruppe misst ±5 s statt Überlagerung und ohne Gegenprobe; der
-Schnitter liest eine Id-Liste statt `DamageWindowOpen`. Im Kampf: ein Verstärker neben dem Burst der anderen; nach einer
-Statusänderung sieht der Schnitter den Burst der Gruppe nicht. Nächster Schritt: Nachmessung an der Spur vom 21. bis
-25.11.2026, Loop zur Liste. Konzept 03, „K3 – Fenster der Gruppe am Spiel messen“.
 
 ### Totenerweckung als Deckung: Bündel zurückgehalten, Walking Dead in Kauf genommen · N
 

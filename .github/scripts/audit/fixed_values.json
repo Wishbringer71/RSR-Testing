@@ -4404,6 +4404,16 @@
    "status": "exception",
    "loop": "A1454",
    "reason": "Upstream's 5 s before Technical Step's 120 s recast ends, unchanged; the opener's Technical Step and Devilment were added beside it."
+  },
+  {
+   "file": "RotationSolver/Rotations/Healer/WhiteMage/WHM_Reborn.cs",
+   "code": "if (!IsInHighEndDuty || !UseOpenerHighEnd || (IsInHighEndDuty && UseOpenerHighEnd && (DamageWindowOpen || HasPresenceOfMind || ((liliesNearlyFull || liliesFullNoBlood) && !CombatElapsedLessGCD(3)))))",
+   "values": [
+    "3"
+   ],
+   "status": "exception",
+   "loop": "A1457",
+   "reason": "Upstream's opener rule, unchanged by A1457 (only the buff question in the line changed): Misery does not go for a full lily gauge in the first three GCDs, before the party's opener buffs."
   }
  ]
 }

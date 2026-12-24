@@ -476,7 +476,7 @@ Heilung sagt, prüft RSR an seinen Sicherheitsregeln, nicht am Schaden.
 | Glare IV | drei Einsätze unter Presence of Mind | sobald verfügbar | deckt sich |
 | Bewegung | Lilien decken „the majority of movement requirements“; Dia vor seiner Zeit nur „for when you are truly out of options“ (Basic Guide 7.3, gelesen 19.11.2026) | ab zwei Lilien eine Lilie vor Dia vor seiner Zeit, eine bleibt (Konzept 01, „WHM“, „Eine Lilie statt einer frühen Dia im Laufen“) | deckt sich (A933) |
 | Holy | in Dungeons stark (Betäubung), im Raid ab drei Gegnern | AoE-Zahl 3 (A344), dazu Streckung und Rückhaltungen der Betäubung | deckt sich |
-| Afflatus Misery | unter Buffs, wo es geht; keine Blutlilie überlaufen lassen | mit Opener-Option unter Buffs oder Presence of Mind; Lilien nur bei weniger als drei Blutlilien | deckt sich |
+| Afflatus Misery | unter Buffs, wo es geht; keine Blutlilie überlaufen lassen | mit Opener-Option unter dem ersten Raidbuff eines anderen, der Tinktur oder Presence of Mind; Lilien nur bei weniger als drei Blutlilien | deckt sich |
 | Angefangene Lilien-Sätze | vor Kampfende abschließen | keine eigene Regel | nicht gebaut: Schaden im Promillebereich, und am Kampfende ist eine Heilung ohne Bedarf keine Sicherheit |
 | Assize, Presence of Mind | auf Abklingzeit | auf Abklingzeit, im Opener verzögert | deckt sich |
 | Göttlicher Segen | Ladungen nicht überlaufen lassen | gefahrbezogen, an der Ladungsgrenze auf den Angegriffenen (Konzept 08, „Die Stufen“, Zeile „Heiler“) | deckt sich (A376) |

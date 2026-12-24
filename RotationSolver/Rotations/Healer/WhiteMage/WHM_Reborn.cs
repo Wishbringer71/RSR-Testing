@@ -602,7 +602,7 @@ public sealed partial class WHM_Reborn : WhiteMageRotation
 			return true;
 		}
 
-		if (!IsInHighEndDuty || !UseOpenerHighEnd || (IsInHighEndDuty && UseOpenerHighEnd && (HasBuffs || HasPresenceOfMind || ((liliesNearlyFull || liliesFullNoBlood) && !CombatElapsedLessGCD(3)))))
+		if (!IsInHighEndDuty || !UseOpenerHighEnd || (IsInHighEndDuty && UseOpenerHighEnd && (DamageWindowOpen || HasPresenceOfMind || ((liliesNearlyFull || liliesFullNoBlood) && !CombatElapsedLessGCD(3)))))
 		{
 			if (AfflatusMiseryPvE.CanUse(out act, skipAoeCheck: true))
 			{

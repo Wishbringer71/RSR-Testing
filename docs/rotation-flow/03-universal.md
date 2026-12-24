@@ -7419,16 +7419,12 @@ Phantom Aim“).
   786), „Direct hit rate is increased." (Battle Voice 141), beides (Devilment 1825); auf dem Gegner
   „Damage taken is increased." (Dokumori 3849) und „Rate at which critical hits are taken is increased." (Chain
   Stratagem 1221). Derselbe Text steht auch an eigenen Verstärkern; ein Raidbuff ist er, wenn ein *anderes*
-  Gruppenmitglied ihn auf dich legt (oder auf dein Ziel). Eine Liste der Ids braucht das nicht; der Schnitter führt eine
-  eigene (`burstStatusIds`). Wie leicht eine Liste veraltet, zeigt Upstreams Merge d1e376bdd (19.11.2026): Er strich
-  Radiant Finale (2722, der Status des Barden selbst) ohne Ersatz, und der Schnitter sah den Burst des Barden nicht
-  mehr; der Fork führt dort den Status der Gruppe (2964, A907). Die Liste ist entbehrlich: Sie liest nur, ob jetzt ein
-  Burst-Status anliegt, und das liefert `DamageWindowOpen` aus den Wirktexten ohne Id-Liste; der Grund, sie zu behalten
-  – das Warten auf die Gruppe –, ist verworfen (A977).
-  *Offen, mit Preis* (TODO, „K3: Warten auf die Gruppe nach Überlagerung nachmessen, Liste des Schnitters“):
-  Konstruktion – der Schnitter liest das Fenster über `DamageWindowOpen`; Status der Liste, die die Erkennung
-  ausschließt (Status auf nur einem Mitglied, eigene Verstärker), bleiben eigene Bedingung. Preis bis dahin: Ändert ein
-  Patch einen Status, sieht der Schnitter den Burst der Gruppe nicht mehr, wie nach d1e376bdd.
+  Gruppenmitglied ihn auf dich legt (oder auf dein Ziel). Eine Liste der Ids braucht das nicht. Wie leicht
+  eine Liste veraltet, zeigt Upstreams Merge d1e376bdd (19.11.2026): Er strich Radiant Finale (2722, der Status des Barden
+  selbst) ohne Ersatz, und der Schnitter sah den Burst des Barden nicht mehr. Seine Liste ist deshalb entfernt (A1457):
+  Perfectio fragt, ob ein Raidbuff eines anderen auf dem Spieler oder am Ziel liegt (`GroupBurstWatch.ActiveOn`). Neu
+  zählen damit Chain Stratagem und Dokumori; ein Buff, der nur auf einem anderen Mitglied liegt, zählt nicht mehr, weil er
+  den Treffer des Schnitters nicht hebt.
 - *Störquellen mit demselben Text* (xivapi v2, 19.11.2026): Standard Finish (1821, „Damage dealt is increased.") liegt
   auf dem Tanzpartner fast ständig, weil der Tänzer es alle 30 s erneuert; die Karten des Astrologen The Balance (3887)
   und The Spear (3889) tragen ihn je Minute einzeln. Eine Uhr, die jeden solchen Status zählt, sähe beim Tanzpartner
@@ -7467,17 +7463,14 @@ Phantom Aim“).
   mindestens zwei Buffs und 120 s Takt traf 23 von 44 Mal. Auch eine Uhr, die sich selbst prüft – halten nur, wenn die
   letzte Vorhersage im selben Kampf eintraf –, lag danach 14 von 17 Mal (±2,5 s) und 16 von 24 Mal (±5 s) daneben. In
   seinen Inhalten (Allianzraids, Prüfungen und Dungeons in Zufallsgruppen) setzen die Mitspieler ihre Buffs nicht im
-  festen Takt. *Folge:* Kein eigener Verstärker wartet auf die vorhergesagte Gruppe. Die Messung trägt das nur zum Teil:
-  Das Maß ±5 s passt nicht zur Mechanik – zwei Fenster von 20 s überlagern sich bei 10 s Fehler noch zur Hälfte –; die
-  Gegenprobe, die Überlagerung in Sekunden mit Halten gegen ohne, fehlt; die Uhr aus Bursts mit mindestens zwei Buffs
-  traf 23 von 44, mehr als die Hälfte; und ein Fehlgriff kostet keine Laufzeit, solange `HoldCostsUse` keinen Einsatz
-  verliert, nur Überlagerung. Unabhängig von der Messung bleibt ein Grund: Das Verhalten der anderen ist eine Annahme,
-  kein tragender Grund (CLAUDE.md, „Maßstab: das Spielgeschehen“), und in einem Zehntel der Fälle kam ihr Burst 49 s
-  oder mehr vor der Vorhersage. *Offen, mit Preis* (TODO,
-  „K3: Warten auf die Gruppe nach Überlagerung nachmessen, Liste des Schnitters“): an derselben Spur nachmessen mit dem
-  Maß Überlagerung in Sekunden; verworfen bleibt das Warten, wenn Halten im Mittel nicht mehr Überlagerung bringt, als
-  es an verschobenen eigenen Fenstern kostet. Preis bis dahin: Wo die Uhr trägt, liegt ein Verstärker neben dem Burst
-  der anderen. Die Beobachtung bleibt: Sie sagt, *ob* Gruppen-Buffs kommen; ihre Leser sind der Beschwörer
+  festen Takt. *Folge:* Kein eigener Verstärker wartet auf die vorhergesagte Gruppe. *Gegenprobe
+  nach Überlagerung (A1457):* 128 Kämpfe ab 180 s mit 1.166 Raidbuffs aus zwölf Spuren (05. bis 22.12.2026), ein eigener
+  Verstärker von 20 s mit 120 s Wiederverwendung, erster Einsatz 0 bis 40 s nach dem Pull, gehalten nur, wo das keinen
+  Einsatz kostet (mit bekannter Kampflänge, also zugunsten des Haltens). Ohne Warten überlagert jeder Einsatz 18,0
+  Buff-Sekunden der Gruppe, mit höchstens 10 s Warten 19,3, mit höchstens 60 s 21,5. Ein Raidbuff hebt den Schaden um rund
+  5 %: Der Gewinn beträgt 0,3 % und 0,9 % der Wirkung des Verstärkers, der Verlust an Einsätzen (wenn der erwartete Buff
+  ausbleibt) 0,2 % und 0,6 %. Es bleibt weniger als ein halbes Prozent eines Verstärkers, und jede Regel dafür setzte auf
+  das Verhalten der anderen. Die Beobachtung bleibt: Sie sagt, *ob* Gruppen-Buffs kommen; ihre Leser sind der Beschwörer
   (`GroupBurstWatch.AnySeen`; Konzept 12, „Ein Beschwörer: Zündung vor der Burst-Beschwörung“, A974: Searing Light bei Abklingzeit nur dann). *Gegenthese (feste Gruppe, Savage):*
   Dort hielte der Takt. Nicht widerlegt, aber nicht sein Profil; diese Messung ist das Werkzeug, mit dem ein späterer
   Upload aus einer festen Gruppe das zeigen würde (Skript im Archiv A977).
@@ -7499,9 +7492,10 @@ Phantom Aim“).
     liegen fast ständig an, das Fenster stünde fast immer offen); die Burst-Uhr (`BurstClock.InBurstNow`: beim
     Maschinisten fragt die Rotation die Tinktur nur im Wildfeuer, derselbe Einwand); der vorhergesagte Gruppenburst
     (`GroupBurstWatch.NextIn`, „Gemessen: Warten auf die Uhr verworfen“).
-  - *Leser:* keiner im Fork; Autoren abgeleiteter Rotationen steht er offen, und drei offene Fragen hängen an ihm (TODO,
-    „Maschinist: Reassemble unter liegendem Buff und im eigenen Trankfenster“, „K6: Ladungen im Fenster der Gruppe ohne
-    eigenen Buff je Job“, „K3: Warten auf die Gruppe nach Überlagerung nachmessen, Liste des Schnitters“). Doppelschach
+  - *Leser* (A1457): Weißmagier (Afflatus Misery in High-End) und Schwarzmagier (Polyglot im Burst), die vorher alle
+    Raidbuffs der Gruppe zugleich verlangten; das galt nur in 37 % der Burstphasen („Im Kampf trinken“). Zwei offene Fragen
+    hängen an ihm (TODO, „Maschinist: Reassemble unter liegendem Buff und im eigenen Trankfenster“, „K6: Ladungen im
+    Fenster der Gruppe ohne eigenen Buff je Job“). Doppelschach
     und Schachmatt des Maschinisten für das Fenster zu sammeln kostet Schaden (Konzept 01, „MCH“, „Doppelschach und
     Schachmatt gehen, sobald eine Ladung bereit ist“). Wo die Rotationen
     des Forks `usedUp` an ein Fenster binden, lesen sie ihren eigenen Verstärker (Dragoon Lance Charge, Rotmagier
@@ -7518,8 +7512,8 @@ Phantom Aim“).
 
 *Verworfen (A977): auf die vorhergesagte Gruppe warten.* Ein eigener Verstärker (Abklingzeit ab 60 s) hätte bis zum
 nächsten Gruppenburst nach der Uhr der Gruppe gewartet, höchstens bis zu ihm plus einen GCD und nur, wenn das bis zum
-Kampfende keinen Einsatz kostet (`HoldCostsUse`), wie Phantom Aim auf den eigenen Burst. Die Begründung und ihre offene
-Nachmessung stehen unter „Gemessen: Warten auf die Uhr verworfen“.
+Kampfende keinen Einsatz kostet (`HoldCostsUse`), wie Phantom Aim auf den eigenen Burst. Die Begründung und die
+Gegenprobe stehen unter „Gemessen: Warten auf die Uhr verworfen“.
 
 ### K4 – Bewegung: Sofortzauber für eine vorhergesagte Bewegung aufheben
 

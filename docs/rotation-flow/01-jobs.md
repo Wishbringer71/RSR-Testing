@@ -199,6 +199,14 @@ geschätzten Restzeit: ein Misery außerhalb der Buffs, also einige Prozent sein
 Schwelle („stirbt bald“), weil sie den Zeitpunkt nicht kennt, zu dem das letzte Fenster vorbei ist, und das Halten ganz
 abzuschaffen, weil es im laufenden Kampf den Buff bringt.
 
+**Welche Buffs Misery und Polyglot meinen (A1457).** Ein Raidbuff eines anderen auf dem Spieler oder am Ziel genügt, ebenso
+die eigene Tinktur (`DamageWindowOpen`; Konzept 03, „K3 – Fenster der Gruppe am Spiel messen“). Alle Raidbuffs der Gruppe
+zugleich zu verlangen, verfehlt das Fenster in 63 % der Burstphasen; Misery ging dann erst mit Presence of Mind oder an der
+vollen Lilienleiste, die Polyglot-Stapel ohne Ley Lines erst am Überlauf, beide oft ohne jeden Buff. Dasselbe Fenster gilt
+beim Schwarzmagier für die Stapel im Burst („Bewegung“ und Überlauf unverändert). Preis: Misery ist ein einziger GCD und geht
+unter dem ersten Buff; liegen Sekunden später drei übereinander, fehlen ihm deren je rund 5 %. Bringt niemand einen Raidbuff
+mit, ändert sich außer unter der eigenen Tinktur nichts. Ausgeschlossen: auf den nächsten Buff zu warten, weil er in Zufallsgruppen keinem Takt folgt.
+
 ### AST
 
 ```
