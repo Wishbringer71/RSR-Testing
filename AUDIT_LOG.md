@@ -42432,6 +42432,14 @@ Reihenfolge gerechnet (`smn_phase_potency.py`, Frage 5): mit Ifrit als letzter P
 *Preis:* keiner gefunden; das Modell rechnet ohne Bewegung. *Vorhersage:* In einem ACT-Mitschnitt mit drei Beschwörern und der Reihenfolge Topaz-Ruby-Emerald oder Ruby-Emerald-Topaz fällt das eigene Searing Light außerhalb einer
 Demi hinter Ifrits Beschwörung; fällt es dort trotz bereiter Ladung erst im Titan-Block, wirkt die Regel nicht. *Prüfgrad:* Modell, Compile; im Spiel nicht beobachtet.
 
+### A1436 · Garuda unter auslaufendem Searing Light: Emerald Rites vor Slipstream (24.12.2026)
+
+*Defekt:* Slipstream (3,0 s Gießzeit) begann im Buff und landete dahinter; der Rest des Buffs trug nichts. *Geändert:* Deckt ein Searing Light, eigener oder fremder, noch den nächsten GCD, Slipstream aber nicht mehr, gehen die
+sofortigen Emerald Rites vor (`SlipstreamMissesSearingLight`); danach folgt Slipstream. Die Regel ruht mit Swiftcast oder „Use Swiftcast on Garuda“. *Modell:* 1360 statt 800 Potenz im Rest des Buffs, wenn Garuda die erste Primal nach
+der Demi ist. *Bilanz:* 14 bis 28 Potenz je Fall gegen 4 bis 7 durch öfter verlorenen Slipstream [Schätzung]. In der Voreinstellung steht dort Titan; sie wirkt vor allem mit der Reihenfolge Emerald-Topaz-Ruby. *Vorhersage:* In einem
+ACT-Mitschnitt des Beschwörers fällt, solange Searing Light keine 3 s mehr hat und Garudas Gunst steht, Emerald Rite statt eines Wirkbeginns von Slipstream; ein solcher Wirkbeginn widerlegt sie. *Prüfgrad:* Modell mit Selbsttest,
+Compile; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

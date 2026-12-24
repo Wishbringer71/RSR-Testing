@@ -321,14 +321,6 @@ Ort: Zustand Z1 und Invariante 2 des Tankbuster-Plans, Abwehr ohne Heiler.
 Nächster Schritt: Vorlage an ihn im Loop ausarbeiten (seine Präzisierung zu „alles“ gegen die Rangordnung); dann Code.
 Konzept 09, „Die Zustände je Wirken“.
 
-### Garuda nach einer Demi: Emerald Rite vor Slipstream unter Searing Light · N
-
-Mit Slipstream auf dem zweiten Platz fällt nach einer Demi nur Aerial Blast (800) in den Rest des Buffs; mit Emerald
-Rite zuerst wären es 1360 Potenz.
-Ort: Reihenfolge des Garuda-Blocks in `SMN_Reborn`.
-Nächster Schritt: Reihenfolge am Code lesen, Preis der späteren Slipstream rechnen; dann Code.
-Konzept 12, „Was in die Restzeit von Searing Light noch hineingeht“.
-
 ### Flächenanzeige: Abstimmung mit BossMods Anzeige in der Welt · N
 
 In einem Kampf mit BossMod-Modul und dessen Anzeige in der Welt zeichnet RSR womöglich auch die Flächen nicht, die das

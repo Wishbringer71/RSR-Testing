@@ -625,7 +625,7 @@ GCDs), Garuda 407.
 
 ### Was in die Restzeit von Searing Light noch hineingeht
 
-**Zwei bis drei Attacken, zusammen 800 bis 1360 Potenz — und welche es sind, entscheidet nicht die
+**Zwei bis drei Attacken, zusammen 1300 bis 1360 Potenz — und welche es sind, entscheidet nicht die
 Potenz, sondern die Gießzeit.** Searing Light deckt 20 Sekunden, das Solar-Fenster 15; nach dem
 letzten Beschwörungs-GCD bleiben bei 2,50 s Wiederholzeit 5,0 Sekunden Buff, also zwei GCD-Plätze und
 die daran gewebten Fähigkeiten. Gezählt wird nicht nach Plätzen, sondern auf der Uhr: Ein Zauber, der
@@ -635,14 +635,30 @@ innerhalb des Buffs beginnt und nach seinem Ende fertig wird, bekommt ihn nicht.
 |---|---|---|---|
 | **Ifrit** | 2 | **1360** | Inferno 800, Crimson Cyclone 560 |
 | Titan (Voreinstellung) | 3 | 1300 | Earthen Fury 800, Topaz Rite 340, Mountain Buster 160 |
-| Garuda | 1 | 800 | Aerial Blast 800 — **Slipstream fällt heraus** |
+| Garuda, Slipstream zuerst | 1 | 800 | Aerial Blast 800 — **Slipstream fällt heraus** |
+| Garuda, Emerald Rite zuerst (gebaut) | 3 | **1360** | Aerial Blast 800, zweimal Emerald Rite 280 |
 
-**Der Ausreißer ist Garuda, nicht Ifrit.** Slipstream beginnt auf dem zweiten Platz bei 17,5 Sekunden
+**Garuda wäre der Ausreißer, stünde Slipstream dort zuerst.** Er beginnt auf dem zweiten Platz bei 17,5 Sekunden
 und ist mit seiner Gießzeit erst nach dem Buffende fertig; der Buff greift beim Fertigwerden, nicht
-beim Anfangen. Kommt Emerald Rite vor Slipstream, fallen zwei Emerald Rite (sofort, 1,5 s Wiederholzeit) bei 17,5
-und 19,0 s in den Buff: 1360 Potenz, so viel wie Ifrit. *Offen, mit Preis* (TODO, „Garuda nach einer Demi: Emerald
-Rite vor Slipstream unter Searing Light“: Konstruktion: läuft der Buff vor dem Ende von Slipstream aus, zuerst
-Emerald Rite; Preis: Slipstream fällt zwei GCDs später, unbeziffert). Rechnerisch käme Slipstream mit Swiftcast auf 1320, und RSR hat dafür die Option
+beim Anfangen. Deshalb gehen die Emerald Rites voran, wenn der Buff noch den nächsten GCD deckt, Slipstream aber erst
+nach seinem Ende fertig würde (`SlipstreamMissesSearingLight`): Zwei Emerald Rite (sofort, 1,5 s Wiederholzeit) fallen
+bei 17,5 und 19,0 s in den Buff, 1360 Potenz, so viel wie Ifrit; Slipstream folgt, sobald der Buff vorbei ist. Es zählt
+jeder Searing Light, auch ein fremder, und jeder Garuda-Block, in dem er ausläuft, nicht nur der erste nach einer Demi.
+In der Voreinstellung steht nach der Demi Titan; dort greift die Regel nur bei einem Buff, der außerhalb einer Demi fiel.
+- *Bilanz:* Gewinn 280 bis 560 Potenz unter dem Buff, also 14 bis 28 Potenz je Fall. Preis: Slipstream fällt 1,5 bis
+  3 s später und geht damit öfter an Bewegung oder die nächste Beschwörung verloren. Gemessen gingen 7 von 33 verloren,
+  wenn Garuda nicht zuletzt kam (Konzept 01, „Eine offene Gunst verfällt mit der nächsten Beschwörung“); verteilt auf
+  die 12 s des Blocks sind das rund 2 % je Sekunde, also 4 bis 7 Potenz (520 gegen den Füller 400) [Schätzung: ohne
+  Messung, wie der Verlust über den Block verteilt ist].
+- *Nullvariante:* Slipstream zuerst – der Buff läuft während der 3 s Gießzeit ungenutzt aus.
+- *Falsifikation.* Kein Defekt? Widerlegt an den Gießzeiten des Aktionsblatts. Falsch gewählt? Steht Swiftcast oder darf
+  RSR ihn auf Slipstream setzen („Use Swiftcast on Garuda“), landet Slipstream sofort, und die Regel ruht; ist kein Rite
+  wirkbar, geht Slipstream wie bisher. Ausgeliefert, und nichts ändert sich? In der Voreinstellung am einzelnen
+  Beschwörer mit 2,50 s GCD gewollt fast nie.
+- *Eine Stufe höher nicht gebaut:* Zwei Pflichtaktionen desselben Blocks, eine mit und eine ohne Gießzeit, in freier
+  Reihenfolge hat nur dieser Block; Ifrits Sofortaktionen gehen Ruby Rite ohnehin vor.
+
+Rechnerisch käme Slipstream mit Swiftcast auf 1320, und RSR hat dafür die Option
 `AddSwiftcastOnGaruda` — **diese Möglichkeit steht hier nicht offen**, weil der Auftraggeber Swiftcast für
 Wiederbelebungen zurückhält. Titan verliert dagegen nichts: Seine GCDs sind sofort wirksam, und Mountain
 Buster wird gewebt — deshalb liefert Titan die meisten Attacken bei fast derselben Potenz.
@@ -661,17 +677,17 @@ Bei 17,5 s begonnen, landet es nach dem Buffende.
 
 | Zuerst gerufen, ohne Anlauf | Attacken im Buff | Potenz |
 |---|---|---|
-| **Titan** | 3 | **1300** |
+| Titan | 3 | 1300 |
 | Ifrit | 1 | 800 |
-| Garuda | 1 | 800 |
+| Garuda, Emerald Rite zuerst (gebaut) | 3 | **1360** |
 
 **Titan ist der einzige Block, dessen Wert nicht an der Position hängt.** The Balance empfiehlt Titan nach
 der Beschwörung ebenso: „Titan first after the demi-primal phase should generally be prioritized" (Summoner
 Basic Guide, abgerufen 02.10.2026).
 
 **Die Reihenfolge der Primals bleibt, und das ist die Entscheidung des Auftraggebers.** Zwischen der besten
-und der schlechtesten Reihenfolge liegen 560 Potenz innerhalb des Buffs; der Buff steigert um 5 Prozent,
-also 28 Potenz gegen 29 950 Potenz Zyklusleistung — 0,09 Prozent. Zwischen Ifrit und der Voreinstellung
+und der schlechtesten Reihenfolge liegen nach einer Demi 60 Potenz innerhalb des Buffs, ohne Anlauf 560 (Ifrit
+zuerst); der Buff steigert um 5 Prozent, also höchstens 28 Potenz gegen 29 950 Potenz Zyklusleistung — 0,09 Prozent. Zwischen Ifrit und der Voreinstellung
 Titan sind es 60 Potenz, drei Potenz Schaden, 0,01 Prozent. Liegt der Buff ganz außerhalb eines
 Beschwörungsfensters — im Ausweichblock —, füllen ihn 20 s Primalblock: Ifrit zuerst 4960 Potenz, Titan
 zuerst 4400, Garuda zuerst 4580 (4740, falls der dritte Mountain Buster bei rund 20 s noch in den Buff fällt); zwischen bester
@@ -1027,6 +1043,5 @@ nicht überschätzt.
 ## Offene Punkte
 
 In `TODO.md`: „Searing Light mit zweitem Beschwörer: Solar läuft dem Buff davon“;
-„Garuda nach einer Demi: Emerald Rite vor Slipstream unter Searing Light“;
 „Searing-Light-Abdeckungsmodell bildet die Phasenbuchung von Hand nach“. Jeder Eintrag nennt den Abschnitt dieses
 Konzepts, den er betrifft.

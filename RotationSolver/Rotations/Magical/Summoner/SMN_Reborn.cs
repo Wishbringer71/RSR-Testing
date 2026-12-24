@@ -1063,6 +1063,11 @@ public sealed partial class SMN_Reborn : SummonerRotation
 
 	private bool UsePrimalFollowUps(out IAction? act)
 	{
+		if (SlipstreamMissesSearingLight && (PreciousBrillianceTime(out act) || GemshineTime(out act)))
+		{
+			return true;
+		}
+
 		// Slipstream's windstorm stays where it is laid; until the enemies around its target have stayed there for a GCD
 		// it waits for the Emerald Rites left, and goes once they are spent - the hit outweighs the area (A350).
 		if (SlipstreamPvE.CanUse(out act, skipCastingCheck: !SwiftcastMovementUptime && AddSwiftcastOnGaruda && ((!SwiftcastPvE.Cooldown.IsCoolingDown && MovingPastGrace) || HasSwift))

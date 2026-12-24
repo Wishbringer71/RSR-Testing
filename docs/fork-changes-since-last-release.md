@@ -27,6 +27,7 @@ What this release changes in the fight. For the whole distance from upstream, se
   when your GCD is faster than 2.50 s: it goes out with the next big summon, Bahamut or Phoenix, so the party has the buff
   more often. At a 2.50 s GCD nothing changes.
 - With other Summoners holding every burst phase, Searing Light also falls back into Ifrit's phase from range while Garuda or Titan is still to come: the buff then carries more of your damage than one kept for Titan. With Ifrit last, the default order, it still waits for Titan unless you stand at the target.
+- When Searing Light would run out during the cast of Slipstream, the instant Emerald Rites go first and Slipstream follows: two more hits under the buff instead of none. This matters mostly with the order Emerald-Topaz-Ruby.
 
 ## Bard
 

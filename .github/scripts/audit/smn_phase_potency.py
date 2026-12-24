@@ -171,6 +171,12 @@ PRIMAL_BLOCKS_AT_RANGE = dict(PRIMAL_BLOCKS)
 PRIMAL_BLOCKS_AT_RANGE['Ifrit'] = [('Inferno', True), ('Ruby Rite', True),
                                    ('Ruby Rite', True)]
 
+# SMN_Reborn puts the rites ahead of Slipstream while Searing Light ends within
+# its cast (concept 12, "Was in die Restzeit von Searing Light noch hineingeht").
+PRIMAL_BLOCKS_RITES_FIRST = dict(PRIMAL_BLOCKS)
+PRIMAL_BLOCKS_RITES_FIRST['Garuda'] = [('Aerial Blast', True), ('Emerald Rite', True), ('Emerald Rite', True),
+                                       ('Slipstream', True), ('Emerald Rite', True), ('Emerald Rite', True)]
+
 # The one-off action each primal grants on top of its two repeatable gemshine
 # forms -- the action Astral Flow or the favor turns into.
 PRIMAL_SIGNATURE = {
@@ -498,6 +504,10 @@ def report():
                           'not established: %s' % ', '.join(w['unknown_cast']))
             print()
 
+    rites = tail_window(('Garuda', 'Titan', 'Ifrit'), blocks=PRIMAL_BLOCKS_RITES_FIRST)
+    print('    Garuda  first, two rites ahead of Slipstream, GCD 2.50 s: %d potency' % rites['potency'])
+    print()
+
     # The same tail, but with the summoner staying at range.  Declining the
     # Crimson Cyclone approach costs Crimson Strike with it.
     print('== the same tail with the Crimson Cyclone approach declined ==')
@@ -643,6 +653,12 @@ def self_test():
         raise AssertionError('Swiftcast did not bring the cast back into the buff')
     if swift['potency'] <= plain['potency']:
         raise AssertionError('Swiftcast did not raise the buffed potency')
+
+    # the rites ahead of Slipstream: the same block, more of it inside the buff
+    rites = tail_window(('Garuda', 'Titan', 'Ifrit'), blocks=PRIMAL_BLOCKS_RITES_FIRST)['potency']
+    if block_potency(PRIMAL_BLOCKS_RITES_FIRST['Garuda']) != block_potency(PRIMAL_BLOCKS['Garuda']) \
+            or rites != pot('Aerial Blast') + 2 * pot('Emerald Rite'):
+        raise AssertionError('two rites ahead of Slipstream did not land in the buff')
 
     # an action of unproven cast time must be named when it reaches the window,
     # so that a silent zero cannot pass for a measured one

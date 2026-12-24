@@ -61,6 +61,25 @@ public sealed partial class SMN_Reborn
 	}
 
 	/// <summary>
+	/// Concept 12, "Was in die Restzeit von Searing Light noch hineingeht" (A1436): whether Searing Light, anyone's, still
+	/// covers the next GCD but ends before a Slipstream cast now would land. The buff counts when a cast lands, so the instant
+	/// Emerald Rites go first and Slipstream follows once the buff is over. Not where Swiftcast stands or may be spent on it.
+	/// </summary>
+	private bool SlipstreamMissesSearingLight
+	{
+		get
+		{
+			if (!EmeraldAttunement || HasSwift || AddSwiftcastOnGaruda || !HasGarudaFavor)
+			{
+				return false;
+			}
+
+			var left = StatusHelper.PlayerStatusTime(false, StatusID.SearingLight);
+			return left > WeaponRemain && left <= WeaponRemain + SlipstreamPvE.Info.CastTime;
+		}
+	}
+
+	/// <summary>
 	/// Concept 12, "Läuft Solar dem Buff davon" (A1330): whether the burst summon comes round before Searing Light does. It is
 	/// every second demi, and the demis' recast shortens with spell speed while the buff's does not. At a 2.50 s GCD both take
 	/// 120 s and a loose charge would never return to Solar by itself; below it Solar moves towards the charge every cycle.
