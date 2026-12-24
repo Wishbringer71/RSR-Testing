@@ -32,6 +32,7 @@ internal static partial class ActionTooltip
 	private static readonly Regex StatedGaugeGain = new(@"Increases (?:[A-Z]\w+ )+Gauge by (?<value>\d+)", RegexOptions.Compiled);
 	private static readonly Regex StatedGaugeCost = new(@"Gauge Cost: (?<value>\d+)", RegexOptions.Compiled);
 	private static readonly Regex StatedHealthBelow = new(@"HP is below (?<value>\d{1,3})%", RegexOptions.Compiled);
+	private static readonly Regex StatedPeakHealth = new(@"maximum value when the target has (?<value>\d{1,3})% HP or less", RegexOptions.Compiled);
 	private static readonly Regex StatedRaisedPotencyLowHealth = new(@"[Pp]otency is increased to (?<value>\d[\d,]*) when your HP is below", RegexOptions.Compiled);
 	private static readonly Regex StatedHealthCost = new(@"Consumes (?<value>\d{1,3})% of your maximum HP", RegexOptions.Compiled);
 	private static readonly Regex DealsWithGuard = new(@"Ignores the effects of Guard|Removes (?:target's )?Guard|Removes Guard from|defensive bonus of Guard",
@@ -458,6 +459,17 @@ internal static partial class ActionTooltip
 	public static bool TryStatedHealthBelow(uint actionId, out float ratio)
 	{
 		var stated = TryStatedKept(actionId, StatedHealthBelow, out var percent);
+		ratio = percent / 100f;
+		return stated;
+	}
+
+	/// <summary>
+	/// The share of its HP at which <paramref name="actionId"/> reaches its highest potency on a target ("reaching its
+	/// maximum value when the target has 50% HP or less"), as a ratio; false when it states none (concept 25, "PvP: Jobs", A1501).
+	/// </summary>
+	public static bool TryStatedPeakHealth(uint actionId, out float ratio)
+	{
+		var stated = TryStatedKept(actionId, StatedPeakHealth, out var percent);
 		ratio = percent / 100f;
 		return stated;
 	}

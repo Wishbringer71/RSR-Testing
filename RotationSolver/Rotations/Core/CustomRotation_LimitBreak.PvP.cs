@@ -17,12 +17,18 @@ public partial class CustomRotation
 	/// </summary>
 	private bool PvPLimitBreak(out IAction? act)
 	{
-		return PvPLimitBreakFor(out act) && act is IBaseAction limitBreak
+		act = null;
+		return !HoldsLimitBreakPvP && PvPLimitBreakFor(out act) && act is IBaseAction limitBreak
 			&& (!IsFinishingBlow(limitBreak.ID) || limitBreak.Target.Target is not { } finished
 				|| !finished.OutlivesHit(limitBreak.Info.CastTime))
 			&& (!Rushes.IsMatch(ActionTooltip.Text(limitBreak.ID))
 				|| GapCloserAllowed(limitBreak.Target.Target, pressed: (ActionID)limitBreak.ID));
 	}
+
+	/// <summary>
+	/// Whether the job keeps its Limit Break in PvP for an own action that is about to come back and belongs with it.
+	/// </summary>
+	private protected virtual bool HoldsLimitBreakPvP => false;
 
 	// A Limit Break that carries the player onto its target ("Rushes target", "Swiftly charges forward", "a jumping ...
 	// attack") goes within the reach he allows damaging gap closers, as every other leap (concept 25, "PvP: Bewegung").

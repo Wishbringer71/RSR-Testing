@@ -595,6 +595,29 @@ sind Prioritätslisten von Upstream; was hier nicht steht, ist geprüft und ohne
   - *Falsifikation:* (1) *Kein Defekt:* widerlegt für Mineuchi am Code (`TargetStatusNeed`), für Chiten am Wirktext: Kuzushi entsteht nur
     am Treffer. (2) *Option falsch:* wenn dich fast nie jemand angreift, während die Leiste voll ist; dann verliert Chiten einen
     Einsatz je 24 s. (3) *Ausgeliefert, und nichts ändert sich?* Wenn du die Option für jedes Ziel eingeschaltet hast und immer angegriffen wirst.
+- *Schnitter (A1501):* fünf Stellen, je mit eigener Regel.
+  - *Perfectio* (12.000 auf alle in 5 y um das Ziel, tötet unter 25 % LP, 15 s lang verfügbar) ging nur auf ein Ziel unter der eingestellten
+    Schwelle; fand sich in den 15 s keines, verfielen 12.000. Es geht jetzt auch, bevor Perfectio Parata endet, und wenn sein Schaden tötet.
+  - *Letzter Stapel Enshrouded:* Communio (16.000, 1,5 s Wirkzeit) schaltet Perfectio frei, zusammen 28.000. Läufst du beim letzten
+    Stapel, verbrauchte Void Reaping oder Cross Reaping ihn für 12.000. Jetzt geht zuerst Harvest Moon, solange es Ladungen hat und Enshrouded
+    noch einen GCD hält: Du verlierst nichts und hast ein bis zwei GCDs Zeit, stehen zu bleiben. Danach geht der Reaping-Schlag wie bisher; länger leer zu
+    warten (WrathCombo hält bis 2 s vor Ablauf an) kostet nach zwei leeren GCDs mehr, als Communio bringt.
+  - *Harvest Moon* (8.000, ab 50 % LP des Ziels 12.000; heilt die Hälfte; zwei Ladungen zu 16 s) verbrauchte beide Ladungen sofort. Die letzte
+    wartet jetzt auf ein Ziel, an dem es seinen Höchstwert erreicht oder das daran stirbt, oder auf den Moment, in dem niemand in Nahkampfreichweite steht. Die
+    Ladungen kommen gleich schnell nach, solange nicht beide voll sind; verloren geht nichts.
+  - *Plentiful Harvest* (8.000 bis 24.000 mit acht Stapeln Immortal Sacrifice, alle 60 s) ging erst ab vier Stapeln. Jeder Stapel bringt seine
+    2.000 [Schätzung: gleichmäßig; der Wirktext nennt nur die Enden], wann immer er verbraucht wird; Warten kostet nur Einsätze zu 8.000. Die Schwelle entfällt. Dafür trifft es, wo
+    möglich, das Ziel mit deinem Death Warrant, das 50 % des Schadens aus 8 s noch einmal austeilt. Auf Death Warrant (24 s) wartet es, solange die Wartezeit
+    unter der Hälfte seiner eigenen Abklingzeit bleibt, geteilt durch die Zahl der Getroffenen: Ein Einsatz mehr je 60 s wiegt bei zwei Getroffenen doppelt.
+  - *Tenebrae Lemurum* (Limit Break) gibt rund 11 s lang den höchsten Schaden des Jobs: vier Schläge zu 12.000, Communio, Perfectio, zusammen 76.000. Es wartet auf Death Warrant,
+    wenn dieser innerhalb seiner Dauer von 8 s zurück ist: Jede Sekunde Warten kostet 1.300 (76.000 in 60 s Ladezeit), jede Sekunde mehr Überdeckung bringt
+    rund 3.500. Drückst du es selbst, geht es sofort.
+  - *Optionen:* (0) wie bisher. (A) WrathCombo: Stapelschwelle als Option, Plentiful Harvest nur mit Death Warrant am Ziel, Communio mit Stillstand
+    bis 2 s vor Ablauf. (B) gebaut: dieselbe Kopplung, aber die Grenze aus Abklingzeit und Zahl der Getroffenen, keine leeren GCDs.
+  - *Preis:* Plentiful Harvest kommt im Einzelkampf bis zu 24 s später; stirbst du vorher, fehlt es. Tenebrae Lemurum kommt bis zu 8 s später.
+  - *Falsifikation:* (1) *Kein Defekt:* für Perfectio und den letzten Stapel am Code widerlegt; die übrigen sind Reihenfolge. (2) *Option falsch:* wenn das Ziel mit
+    Death Warrant meist entkommt, bevor Plentiful Harvest trifft; dessen Reichweite von 15 y und der eine GCD Abstand sprechen dagegen. (3) *Ausgeliefert, und
+    nichts ändert sich?* Bei ausgeschaltetem Death Warrant entfällt jedes Warten.
 - *Weißmagier, Barde:* ohne Befund („PvP: Gemeinsame Aktionen“).
 - *Alle Nahkämpfer, Smite (A1495):* bei höchstens dem Anteil der Einstellung „Enemy health threshold needed for Smite use“ an
   den LP des Ziels, je Rotation, ab Werk 50 %. Smite (6.000 bis 18.000, 10 y, 15 s Abklingzeit, neu bei Kill oder Assist)

@@ -119,6 +119,15 @@ internal static partial class PvPDamageTaken
 	}
 
 	/// <summary>
+	/// Whether <paramref name="actionId"/> gains nothing more by waiting for <paramref name="target"/> to lose HP: it
+	/// defeats him, or he stands where its text puts its highest potency (concept 25, "PvP: Jobs", A1501).
+	/// </summary>
+	public static bool AtItsPeak(uint actionId, IBattleChara target)
+	{
+		return !ActionTooltip.TryStatedPeakHealth(actionId, out var peak) || target.GetHealthRatio() <= peak || Kills(actionId, target);
+	}
+
+	/// <summary>
 	/// Whether damage equal to all of his maximum HP defeats <paramref name="target"/>: nothing reduces it, a barrier absorbs
 	/// it (Zantetsuken; concept 25, "PvP: Limit Break", A1492).
 	/// </summary>

@@ -4937,6 +4937,16 @@
    "status": "exception",
    "loop": "A1496",
    "reason": "Half the width of the arms, which the sheet states."
+  },
+  {
+   "file": "RotationSolver/Rotations/Melee/Reaper/ReaperRotation.PvP.cs",
+   "code": "? DeathWarrantPvP.Cooldown.RecastTimeRemain < PlentifulHarvestPvP.Cooldown.RecastTimeOneChargeRaw * share / 100f / struck",
+   "values": [
+    "100"
+   ],
+   "status": "exception",
+   "loop": "A1501",
+   "reason": "percent to ratio; the share itself is read from the effect text of Death Warrant"
   }
  ]
 }

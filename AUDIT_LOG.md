@@ -42860,6 +42860,15 @@ Konzept 03 den Anfang des Punkts „Wann“ entfernt (mein Bearbeitungsskript er
 *Vorhersage:* In einer PvP-Partie als Samurai steht im ACT-Mitschnitt Mineuchi (29535) auch auf Zielen ohne Kuzushi (3202), dann 4 bis 8 s nach Chiten (29533).
 *Prüfgrad:* statisch, Compile. Im Spiel nicht beobachtet.
 
+### A1501 · PvP, Schnitter: Perfectio verfällt nicht, Communio überlebt die Bewegung, Death Warrant deckt den Burst (24.12.2026)
+
+*Befund:* Beim Abgleich mit WrathCombo gefunden. Perfectio wartete auf ein Ziel unter der Schwelle und verfiel nach 15 s (12.000 auf alle in 5 y). Beim letzten Stapel Enshrouded in Bewegung verbrauchte ein Reaping-Schlag (12.000) den Stapel für Communio und Perfectio (28.000). Harvest Moon gab beide Ladungen sofort aus, statt eine für seinen Höchstwert ab 50 % LP zu behalten. Plentiful Harvest ging erst ab vier Stapeln und ohne Rücksicht auf Death Warrant, Tenebrae Lemurum ebenso.
+*Behoben:* Perfectio geht auch vor dem Ablauf und wenn sein Schaden tötet. In Bewegung überbrückt Harvest Moon den letzten Stapel. Die letzte Ladung Harvest Moon wartet auf Höchstwert, Kill oder niemanden in Nahkampfreichweite. Plentiful Harvest geht ohne Stapelschwelle, bevorzugt auf das Ziel mit eigenem Death Warrant, und wartet auf diesen, solange die Wartezeit unter der Hälfte seiner Abklingzeit je Getroffenem bleibt. Tenebrae Lemurum wartet auf Death Warrant, wenn er innerhalb seiner 8 s zurück ist. Die Schwelle „50 % HP or less“ und die 50 % aus Death Warrant liest RSR aus den Wirktexten.
+*Verworfen:* bis 2 s vor Ablauf ohne Aktion auf Communio warten (WrathCombo): nach zwei leeren GCDs teurer als der Gewinn.
+*Preis:* Plentiful Harvest bis 24 s, Tenebrae Lemurum bis 8 s später. Der Wert je Stapel ist gleichmäßig angenommen; der Wirktext nennt nur die Enden.
+*Vorhersage:* In einer PvP-Partie als Schnitter liegt im ACT-Mitschnitt jedes Plentiful Harvest (29546) innerhalb von 8 s nach Death Warrant (29549) auf demselben Ziel oder mehr als 24 s vor dem nächsten, und auf jedes Communio (29554) folgt ein Perfectio (41458).
+*Prüfgrad:* statisch, Compile. Im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

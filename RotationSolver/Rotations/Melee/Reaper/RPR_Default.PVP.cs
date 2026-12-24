@@ -15,7 +15,8 @@ public sealed class RPR_DefaultPvP : ReaperRotation
 	public float SmitePvPPercent { get; set; } = 0.5f;
 
 	[Range(0, 1, ConfigUnitType.Percent)]
-	[RotationConfig(CombatType.PvP, Name = "Enemy health threshold needed for Perfectio use")]
+	[RotationConfig(CombatType.PvP, Name = "Enemy health threshold needed for Perfectio use",
+		Tooltip = "In a fight: Perfectio goes on an enemy at or below this share of HP; below 25% it defeats him outright.\nIt goes at any health when its damage defeats him, or when Perfectio Parata is about to end.")]
 	public float PerfectioPvPPercent { get; set; } = 0.25f;
 
 	[RotationConfig(CombatType.PvP, Name = "Use Communio immediately after Enshroud (For frontline)")]
@@ -104,7 +105,13 @@ public sealed class RPR_DefaultPvP : ReaperRotation
 			}
 		}
 
-		if (PerfectioPvP.CanUse(out action) && PerfectioPvP.Target.Target.GetHealthRatio() <= PerfectioPvPPercent)
+		if (PerfectioPvP.CanUse(out action) && (PerfectioRunsOut || PerfectioPvP.Target.Target.GetHealthRatio() <= PerfectioPvPPercent
+			|| PvPDamageTaken.Kills((uint)ActionID.PerfectioPvP, PerfectioPvP.Target.Target)))
+		{
+			return true;
+		}
+
+		if (BridgesToCommunio(out action))
 		{
 			return true;
 		}
@@ -119,18 +126,12 @@ public sealed class RPR_DefaultPvP : ReaperRotation
 			return true;
 		}
 
-		if (HasImmortalSacrificePvP)
+		if (PlentifulHarvestPays(out action))
 		{
-			if (PlentifulHarvestPvP.CanUse(out action))
-			{
-				if (StatusHelper.PlayerStatusStack(true, StatusID.ImmortalSacrifice_3204) > 3)
-				{
-					return true;
-				}
-			}
+			return true;
 		}
 
-		if (HarvestMoonPvP.CanUse(out action, usedUp: true))
+		if (HarvestMoonPays(out action))
 		{
 			return true;
 		}
