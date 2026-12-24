@@ -1543,10 +1543,25 @@ das Warten dort einen Einsatz, geht Aim. *Die Wirkdauer
   *[Schätzung, Schadensformel der Community, mit 25 % Grund-Krit, 30 % Grund-Direkttreffer und 1,6-fachem Krit]*.
   Verloren geht also rund ein Drittel des Zuschlags gegen einen Burst ohne Kappung und fast die Hälfte gegen ein Fenster
   außerhalb des Bursts. Die Schadensbuffs desselben Fensters (Divination 6 %, Radiant Finale bis 6 %, Embolden,
-  Brotherhood, Searing Light je 5 %; Action 16552, 25785, 7520, 7396, 25801) heben jeden Treffer. Das Warten lohnt in
-  dieser Lage nur, wenn das Burstfenster mehr als das 1,8-Fache eines gewöhnlichen bringt (0,22 × B > 0,41 × N). RSR
-  wartet auch in dieser Lage nach derselben Zählung; ob das lohnt, ist nicht belegt (TODO,
-  „Phantom Aim: Raten über 100 % im Burst der Gruppe“). Kommt der Burst nicht binnen
+  Brotherhood, Searing Light je 5 %; Action 16552, 25785, 7520, 7396, 25801) heben jeden Treffer. Das Warten lohnt,
+  wenn das Burstfenster mehr bringt als ein gewöhnliches, geteilt durch dieses Verhältnis der Zuschläge. Die Schwelle
+  steigt mit den eigenen Raten, gemessen ist das Verhältnis der Schadenssummen (30 s ab dem ersten Raidbuff gegen die
+  gewöhnlichen 30 s danach, 27 Mitschnitte, nur Spieler mit Devilment, DoT-Ticks ausgenommen, Fenster je Spieler):
+
+  | Auf dem Spieler | Schwelle bei 25 % Krit und 30 % Direkttreffer | höchste Schwelle (35 % und 40 %) | gemessen | Fenster |
+  |---|---|---|---|---|
+  | Devilment | 1,09 | 1,28 | 1,55 | 398 |
+  | dazu Battle Voice | 1,29 | 1,53 | 1,79 | 62 |
+  | dazu Battle Litany | 1,21 | 1,58 | 1,62 | 51 |
+  | dazu Battle Litany und Chain Stratagem | 1,46 | 2,02 | 1,58 | 22 |
+  | alle vier | 1,81 | 2,65 | 1,90 | 6 |
+
+  RSR wartet deshalb auch hier nach derselben Zählung. Schlechter ist das nur mit hohen eigenen Raten in den beiden
+  letzten Zeilen, 22 von 5.768 Fenstern: Dort kostet jeder gehaltene Aim höchstens den Schaden von rund 3 s
+  *[Schätzung]*. Eine eigene Rechnung über Raten und erwartete Gruppenbuffs ist dafür nicht gebaut; sie brächte über alle
+  Kämpfe weniger als ein Zehntausendstel Schaden. Tragende Annahme: Eine Trefferchance über 100 % wirkt bei gewöhnlichen
+  Treffern wie 100 %; wirkte der Überschuss, lohnte das Warten noch mehr. Ebenso angenommen: Das Verhältnis gilt in
+  Kreszentia wie in den Mitschnitten, die keinen Kampf von dort enthalten. Kommt der Burst nicht binnen
   eines GCD nach seiner Zeit, endet das Warten.
 - *Im Kampf:* Gefecht mit 330 s Restzeit, Aim bereit 60 s vor dem nächsten Burst. Ohne Halten: Aim bei 0, 120, 240 s,
   jeweils 60 s neben dem Burst. Mit Halten: bei 60, 180, 300 s, jeder im Burst, ebenfalls drei volle Fenster (das letzte

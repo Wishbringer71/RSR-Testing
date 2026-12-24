@@ -39,13 +39,6 @@ die sonst verfiele; das gehört in dieselbe Frage. Im Kampf: nach einem Rudel ke
 Vorlage an ihn nach dem Loop (Problem, Empfehlung, Begründung, Plateau), nach Abarbeitung des TODO. Konzept 01,
 Beastmaster, W5.
 
-### Phantom Aim: Raten über 100 % im Burst der Gruppe · N
-
-Mit Tänzer, Barde oder Dragoon und Gelehrtem in der Gruppe steigen Krit- und Direkttrefferrate unter Phantom Aim über
-100 %; dann kann das Warten auf den Burst weniger bringen als der sofortige Einsatz.
-Nächster Schritt: messen, ob ein Überschuss wirkt (Mitschnitt aus Kreszentia mit diesen Jobs). Konzept 03, „Ein Verstärker,
-der ihm folgt: Phantom Aim“.
-
 ### Totenerweckung als Deckung: Bündel zurückgehalten, Walking Dead in Kauf genommen · N
 
 Steht Totenerweckung, hält der Plan jedes Bündel zurück; der Tank fällt auf 0 und stirbt, wenn er in 10 s keine Heilung

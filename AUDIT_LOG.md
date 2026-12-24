@@ -43096,6 +43096,14 @@ Konzept 03 den Anfang des Punkts „Wann“ entfernt (mein Bearbeitungsskript er
 *Behoben:* D3 sagt jetzt, was geprüft wird: Gibt ein Dokument einen Text des Plugins wieder (Option, Tooltip, Fenster- oder Spurzeile), lautet er wie im Code; weicht er ab, wird das Dokument berichtigt. Der Code trägt kein Zitat; ein Text aus anderer Quelle steht mit Herkunft in der Liste. Der Kopf von `check_doc_currency.py` sagt dasselbe; die Prüfung selbst ist unverändert.
 *Prüfgrad:* Wortlaut gegen den Code der Prüfung gelesen.
 
+### A1527 · Phantom Aim: Auch mit Raten über 100 % lohnt das Warten auf den Burst (24.12.2026)
+
+*Befund:* Mit Devilment, Battle Voice, Battle Litany und Chain Stratagem kommt Phantom Aim über 100 % kritische oder direkte Treffer; offen war, ob das Warten auf den Burst dann schadet. Der Punkt wartete auf einen Mitschnitt aus Kreszentia. Entscheidend ist aber, um wie viel das Burstfenster ein gewöhnliches übertrifft, und das zeigen die vorhandenen.
+*Messung:* 27 Mitschnitte, 5.768 Fenster je Spieler, 398 mit Devilment auf dem Spieler, DoT-Ticks ausgenommen. Verhältnis der Schadenssummen gegen die Schwelle bei 25 % Krit und 30 % Direkttreffer, Überschuss ohne Wirkung gerechnet: Devilment 1,55 gegen 1,09; mit Battle Voice 1,79 gegen 1,29; mit Battle Litany 1,62 gegen 1,21; dazu Chain Stratagem 1,58 gegen 1,46 (22 Fenster); alle vier 1,90 gegen 1,81 (6 Fenster).
+*Entschieden:* RSR wartet weiter, kein Code. Eine Rechnung über Raten und erwartete Gruppenbuffs beträfe 22 von 5.768 Fenstern.
+*Preis:* Mit eigenen Raten um 35 % und 40 % liegt die Schwelle in den beiden letzten Fällen über dem Gemessenen (2,02 und 2,65): je gehaltenem Aim höchstens der Schaden von rund 3 s [Schätzung].
+*Prüfgrad:* Messung und Schadensformel der Community; kein Kampf aus Kreszentia dabei.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
