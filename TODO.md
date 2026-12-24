@@ -150,12 +150,6 @@ Die Messzeile nennt „not asked“ auch, wenn `CanUse` zusagte und die Rotation
 fehlender Burst hinter einer Prüfung nach `CanUse` bleibt unerklärt. Nächster Schritt: eigene Angabe „accepted, not
 taken“ im Loop. Konzept 03, „Bereit, aber nicht genutzt“.
 
-### Kampf vor dem Laden: Trankregel, fremde Rotationen mit direktem Vergleich · N
-
-Die Trankregel der Lernphase und fremde Rotationen, die `CombatTime` direkt vergleichen, behandeln einen Kampf mit unbekanntem Beginn wie einen frischen. Im Kampf: die Tinktur wartet im ersten Burst nach dem Laden des Plugins, eine fremde Rotation spielt ihren Opener mitten im Kampf. Dazu Option (D): unbekannt nur mit einem Gegner, der beim Laden schon kämpft; sonst fehlen
-Opener und Trank in einem Zug, der in den Rest eines Kampfstatus fällt. Nächster Schritt: Code gegen das Konzept.
-Konzept 03, „Ein Kampf, der vor dem Laden begann“.
-
 ### Pausen: Abgrenzung allein, Schwelle nach Raidbuffs und Restkampf, Echtzeit, Burst-Aktionen mit dem Verstärker · N
 
 Wer „allein“ ist, steht dreimal verschieden (gebaut: Trust und Duty Support als Gruppe); in der Gruppe gilt die feste

@@ -65,16 +65,42 @@ internal static partial class DataCenter
 	/// </summary>
 	internal static bool CombatStartUnknown { get; private set; }
 
+	/// <summary>
+	/// The combat status was on at the plugin's load with no enemy fighting the party: the rest of a status, not a fight.
+	/// The start is the first moment an enemy fights the party (A1451).
+	/// </summary>
+	internal static bool CombatStartPending { get; private set; }
+
+	/// <summary>Whether a living enemy fights the party, read from the game's own objects and enemy list.</summary>
+	private static bool AnyEnemyFightsParty()
+	{
+		foreach (var obj in Svc.Objects)
+		{
+			if (obj is IBattleChara { IsDead: false } enemy && enemy.IsEnemy() && enemy.IsEngagedWithParty())
+			{
+				return true;
+			}
+		}
+
+		return false;
+	}
+
 	/// <summary>Called by <c>ActionUpdater</c> every frame it reads the combat state, after it did.</summary>
 	internal static void CombatFrame(bool starts, bool ends)
 	{
 		if (starts)
 		{
-			CombatStartUnknown = !_combatFrameSeen;
+			CombatStartUnknown = !_combatFrameSeen && AnyEnemyFightsParty();
+			CombatStartPending = !_combatFrameSeen && !CombatStartUnknown;
 		}
 		else if (ends)
 		{
 			CombatStartUnknown = false;
+			CombatStartPending = false;
+		}
+		else if (CombatStartPending && AnyEnemyFightsParty())
+		{
+			CombatStartPending = false;
 		}
 
 		_combatFrameSeen = true;

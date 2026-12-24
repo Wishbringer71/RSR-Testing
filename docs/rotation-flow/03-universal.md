@@ -4378,9 +4378,11 @@ GCD-Tabelle der Spur macht ihn messbar.
   wenig. Chance: Die Spurzeile „combat joined at plugin load“ zeigt jeden solchen Kampf. Bedrohung: Fiele der
   Kampfstatus beim Laden nur kurz an und gälte ein echter Zug danach noch als unbekannt, fehlte dort der Opener; der
   Status endet aber mit dem Kampf (Vanaspati: nach 3 s), und der nächste Zug ist wieder ein bekannter.
-- *Umsetzung:* `DataCenter.CombatStartUnknown` wird beim ersten Bild nach dem Laden gesetzt, wenn schon Kampf herrscht,
-  und endet mit dem Kampf. `CombatElapsedLess` antwortet dann „nein“; die direkten Vergleiche in `PCT_Reborn`,
-  `BLM_Reborn` und `MCH_Reborn` fragen `CombatElapsedLess`. `CombatElapsedLessGCD` fragt `CombatElapsedLess` und antwortet ebenso. Nach Wahl A muss auch die Trankregel der Lernphase so antworten; offen (*Falsifikation*): Sie zählt die Bursts ab dem Laden, hält die Tinktur im ersten gesehenen Burst, als wäre er der des Zugs, und gibt sie erst im nächsten frei. Die Leser, die mit dem Abstand zum Beginn rechnen,
+- *Umsetzung:* `DataCenter.CombatStartUnknown` wird beim ersten Bild nach dem Laden gesetzt, wenn schon Kampf herrscht
+  und ein Gegner mit der Gruppe kämpft (Option D der Gegenlage), und endet mit dem Kampf. `CombatElapsedLess` antwortet dann „nein“; die direkten Vergleiche in `PCT_Reborn`,
+  `BLM_Reborn` und `MCH_Reborn` fragen `CombatElapsedLess`. `CombatElapsedLessGCD` fragt `CombatElapsedLess` und antwortet ebenso. Die Trankregel der Lernphase
+  hält in einem solchen Kampf nichts zurück (A1451): Der erste gesehene Burst ist nicht der des Zugs, und die Tinktur geht in ihm. Eine Rotation, die `CombatTime` direkt vergleicht, bekommt sie in diesem Kampf um einen
+  vollen Zwei-Minuten-Takt erhöht: Jeder Opener-Vergleich fällt aus, und jede Rechnung nach geraden und ungeraden Minuten bleibt die, die sie ab dem Laden wäre (A1451). Die Leser, die mit dem Abstand zum Beginn rechnen,
   lassen ihn in diesem Kampf aus: Die Länge des Kampfs gilt dem nächsten Zug im Gebiet nicht als „letzter Zug“
   (`LastPullTime` 0, wie ohne Zug), der zweite Burst dieses Kampfs prägt nicht die Trankplanung des Gebiets, und die
   Tankbuster-Abstände zählen den Abstand vom Beginn zum ersten Treffer nicht mit (ein einzelner Treffer sagt dann keinen
@@ -4392,13 +4394,10 @@ GCD-Tabelle der Spur macht ihn messbar.
   „GCDs recast/cast“). Sie sagt dann „GCD table follows once a rotation is loaded“, und das erste Bild mit Rotation schreibt
   „combat GCDs … s into the fight, once a rotation loaded; GCDs recast/cast …“ (`OwnSpeed`).
 - *Falsifikation:* Kein Defekt? Widerlegt am Code: Der Beginn ist der Moment des Ladens. Option falsch? Nein: Die Regel
-  kostet in einem Kampf mit bekanntem Beginn nichts und nimmt im anderen nur den Opener und den Trank „zum Zug“. Eine
-  fremde Rotation, die `CombatTime` direkt vergleicht, rechnet weiter ab dem Laden und spielt dann ihren Opener mitten
-  im Kampf. Sie auf `CombatElapsedLess` umzustellen verlangt keine Richtungsentscheidung, wie bei `PCT_Reborn`,
-  `BLM_Reborn` und `MCH_Reborn`. *Offen, mit Preis* (TODO,
-  „Kampf vor dem Laden: Trankregel, fremde Rotationen mit direktem Vergleich“): Konstruktion – alle Leser der Kampfzeit, die Trankregel eingeschlossen, antworten für einen Kampf mit unbekanntem Beginn wie
-  A. Preis bis dahin: In diesen Fällen kommen Opener oder Trank mitten im Kampf. Ausgeliefert, und nichts ändert sich?
-  Im Normalfall gewollt. *Tragende Annahme:* Der Kampfstatus beim Laden zeigt den laufenden Kampf. *Vorhersage:* Nach
+  kostet in einem Kampf mit bekanntem Beginn nichts und nimmt im anderen nur den Opener und den Trank „zum Zug“. *Fremde Rotationen:* Jeden ihrer Vergleiche auf `CombatElapsedLess` umzustellen, hieße rund zwanzig Zeilen in fremden Dateien
+  gegen Upstream zu pflegen; der Aufschlag von zwei Minuten an der einen Stelle, die alle lesen, wirkt gleich. Er ist keine Schätzung des Beginns (Option C), sondern der kleinste Wert, der die Minutenzählung nicht verschiebt; kein Vergleich dieser Rotationen
+  fragt nach einem Opener jenseits von 65 s. *Preis:* Die von Hand eingetragenen Trankzeiten der Churin-Rotationen lesen die Rohzeit und zählen weiter ab dem Laden. Ausgeliefert, und nichts ändert sich?
+  Im Normalfall gewollt. *Tragende Annahme:* Ein Gegner, der beim Laden mit der Gruppe kämpft, ist im ersten Bild lesbar. *Vorhersage:* Nach
   einem Laden mitten im Kampf steht „combat joined at plugin load“ in der Spur, und in diesem Kampf folgt kein
   Opener-Trank.
 - *Gegenlage: ein Kampfstatus beim Laden ohne Kampf.* Für einen Status beim Betreten ist die tragende Annahme nicht
@@ -4409,21 +4408,17 @@ GCD-Tabelle der Spur macht ihn messbar.
   anliegt, wird der Zug Teil dieses Kampfs [Schätzung: Das Spiel hält den Kampfstatus durchgehend, statt ihn zu beenden
   und neu zu setzen; unbelegt]; dann fehlen in genau diesem Zug Opener und Trank, im Dungeon also für das erste Rudel
   oder den ersten Boss. Wahrscheinlichkeit: klein, weil zwischen Betreten und erstem Gegner ein Weg liegt [Schätzung:
-  länger als die 3 s des Befunds; gemessen ist nur der eine Fall]. *Optionen dazu:* (A) wie gebaut, mit diesem Preis.
-  (D) Unbekannt ist der Beginn nur, wenn beim Laden ein Gegner schon mit der Gruppe kämpft; sonst gilt als Beginn der
-  erste Moment, in dem einer mit ihr kämpft. Das trennt den Rest eines Status vom laufenden Kampf an der Größe, nach der
-  die Regel fragt – ob ein Zug stattfand –, ohne feste Zeit; Schwäche: Ob RSR beim Laden den Kampf eines Gegners mit der
-  Gruppe lesen kann, ist unbelegt. (E) Eine Mindestdauer des Status vor „unbekannt“ – ein Wert ohne Herleitung,
-  verworfen wie C. *Abwägung:* (D) bringt den Nutzen von A ohne dessen Preis und überwiegt, offen (TODO, „Kampf vor dem
-  Laden: Trankregel, fremde Rotationen mit direktem Vergleich“). *Falsifikation von (D):* (1) Kein Defekt?
+  länger als die 3 s des Befunds; gemessen ist nur der eine Fall]. *Optionen dazu:* (A) unbekannt bei jedem Kampfstatus beim Laden, mit diesem Preis.
+  (D, gewählt) Unbekannt ist der Beginn nur, wenn beim Laden ein Gegner schon mit der Gruppe kämpft (`IsEngagedWithParty`: Ziel, Feindliste des Spiels, in Instanzen der Kampfstatus des Gegners; alles steht im Speicher des Spiels, unabhängig davon, wann RSR lud); sonst gilt als Beginn der
+  erste Moment, in dem einer mit ihr kämpft, und bis dahin bleibt die Kampfzeit null. Das trennt den Rest eines Status vom laufenden Kampf an der Größe, nach der
+  die Regel fragt – ob ein Zug stattfand –, ohne feste Zeit. (E) Eine Mindestdauer des Status vor „unbekannt“ – ein Wert ohne Herleitung,
+  verworfen wie C. *Abwägung:* (D) bringt den Nutzen von A ohne dessen Preis (A1451). *Falsifikation von (D):* (1) Kein Defekt?
   Gilt, solange kein Zug in den Rest eines Status fällt; der Mitschnitt kann es nicht ausschließen. (2) Option falsch?
   Hielte, wenn ein laufender Kampf beim Laden keinen kämpfenden Gegner zeigte, etwa in einer Pause zwischen zwei Wellen;
   dann gälte der nächste Gegner als Zug und bekäme den Opener – derselbe Preis wie heute ohne die Regel, nicht mehr. (3)
   Ausgeliefert, und nichts ändert sich? Wenn der Rest eines Status nie in einen Zug fällt; dann kostet (D) nur die Frage
-  nach dem kämpfenden Gegner. *Messweg:* in der Spur „combat joined at plugin load“, danach „combat ended after at least
-  … s“; ein Kampf von wenigen Sekunden ohne eigenen Treffer ist ein Rest, ein langer mit Treffern ein verschmolzener Zug
-  oder ein laufender Kampf, und Zeile 260 des ACT-Mitschnitts (Kampfstatus) mit den Zeilen 21/22 der Gegner trennt
-  beide.
+  nach dem kämpfenden Gegner. *Messweg:* Die Spur nennt den Fall beim
+  Laden: „combat joined at plugin load“ oder „combat status on at plugin load“ ohne kämpfenden Gegner, danach den Moment, in dem einer kämpft.
 
 ### Anforderungen und tragende Annahmen (Limit Break, Zielkreis, Weben, Kampf vor dem Laden)
 
@@ -4449,9 +4444,8 @@ GCD-Tabelle der Spur macht ihn messbar.
   open: RSR holds its presses, removed RSR's queued #…“, gefolgt von „… closed after … s: cast of it“.
 - Der Server hält zu frühe Anfragen zurück, statt sie abzulehnen. Prüft: Messung vom 15.11.2026 (0 Anfragen ohne
   Antwort) und die Zeile „request without an answer“ in jedem weiteren Kampf.
-- Der Kampfstatus beim Laden zeigt einen laufenden Kampf, oder er endet vor dem ersten Zug (Vanaspati: 3 s beim
-  Betreten). Prüft: „combat joined at plugin load“ und „combat ended after at least … s“ gegen Zeile 260 und die Treffer
-  der Gegner im Mitschnitt.
+- Ein Gegner, der beim Laden mit der Gruppe kämpft, steht im ersten Bild schon auf der Feindliste des Spiels oder hat
+  ein Ziel. Prüft: „combat joined at plugin load“ nach einem Laden mitten im Kampf.
 
 ## Dynamische Rotation: geht eine Aktion nicht, kommt eine Alternative
 

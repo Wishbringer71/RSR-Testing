@@ -42535,6 +42535,12 @@ Compile; nicht beobachtet.
 Astrologen in 7 %, Weißmagier in 10 %, Weise in 14 %, Gelehrte in 16 % der Meldungen, der eigene Weißmagier in 1,7 %. *Geändert:* Er geht, wenn sein Ertrag mindestens so groß ist wie der verbrauchte Teil der Spanne zwischen voller Leiste und der Linie für Lucid Dreaming; unter der Linie nie. Beim Gelehrten geht Biolysis früh, wo sie mehr
 bringt als Ruin II (letzte rund 9 s, höchstens 70 Potenz). *Preis:* Zwischen Linie und voller Leiste bleibt ein GCD leer, solange der DoT frisch ist; die frühe Dia des Weißmagiers folgt weiter ihrer Option. *Prüfgrad:* Messung der MP, Code, Compile; nicht beobachtet.
 
+### A1451 · Kampf vor dem Laden: Trankregel, fremde Rotationen, Rest eines Kampfstatus (24.12.2026)
+
+*Defekt:* Lud RSR mitten in einem Kampf, hielt die Trankregel der Lernphase die Tinktur im ersten gesehenen Burst zurück, als wäre er der des Zugs, und fremde Rotationen, die `CombatTime` vergleichen, spielten ihren Opener. Umgekehrt nahm ein bloßer Rest des Kampfstatus beim Betreten dem ersten Zug Opener und Trank. *Geändert:* Unbekannt ist der Beginn
+nur, wenn beim Laden ein Gegner mit der Gruppe kämpft; sonst beginnt der Kampf mit dem ersten, der es tut. Bei unbekanntem Beginn hält die Trankregel nichts zurück, und `CombatTime` zählt ab zwei Minuten. *Verworfen:* rund zwanzig Vergleiche in fremden Rotationen einzeln umzustellen (Pflege gegen Upstream, gleiche Wirkung).
+*Preis:* Von Hand eingetragene Trankzeiten der Churin-Rotationen zählen weiter ab dem Laden. *Prüfgrad:* Code, Compile; nicht beobachtet. *Vorhersage:* Nach einem Laden mitten im Kampf steht „combat joined at plugin load“ in der Spur; nach einem Laden mit einem Rest des Status „combat status on at plugin load“.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

@@ -138,12 +138,17 @@ public partial class CustomRotation
 	/// </summary>
 	internal static bool TinctureWaitsForLaterBurst(float effectSeconds, float recastSeconds)
 	{
+		// The first burst seen in a fight joined at load is not the pull's (concept 03, "Ein Kampf, der vor dem Laden begann").
+		if (DataCenter.CombatStartUnknown)
+		{
+			return false;
+		}
+
 		var territory = DataCenter.Territory?.Id ?? 0;
 		var at = TinctureClock.LaterBurstAt;
 		if (!float.IsNaN(at))
 		{
-			// A fight joined at load counts its bursts from the load: its second one is no time in this territory (A1033).
-			if (territory != 0 && !DataCenter.CombatStartUnknown && (!_secondBurstAt.TryGetValue(territory, out var known) || at < known))
+			if (territory != 0 && (!_secondBurstAt.TryGetValue(territory, out var known) || at < known))
 			{
 				_secondBurstAt[territory] = at;
 			}

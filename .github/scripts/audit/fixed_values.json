@@ -4364,6 +4364,16 @@
    "status": "exception",
    "loop": "A1442",
    "reason": "Upstream's pace of the hostile list while RSR is off (5c0ae7580), a deliberate throttle of an idle scan; the player's own objects follow it, since a familiar that lays a status stands far longer."
+  },
+  {
+   "file": "RotationSolver/Rotations/Core/CustomRotation_TerritoryInfo.cs",
+   "code": "var before = DataCenter.CombatStartUnknown ? 120f : 0f;",
+   "values": [
+    "120"
+   ],
+   "status": "exception",
+   "loop": "A1451",
+   "reason": "the smallest amount that leaves the parity of the minutes unchanged and lies past every opener a rotation asks for"
   }
  ]
 }

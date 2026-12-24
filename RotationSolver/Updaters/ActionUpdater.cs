@@ -158,7 +158,18 @@ internal static partial class ActionUpdater
 		var ends = lastInCombat && !DataCenter.InCombat;
 		// Read before the end clears it: the length of a fight joined at load is not its length (A1033).
 		var joined = DataCenter.CombatStartUnknown;
+		var pending = DataCenter.CombatStartPending;
 		DataCenter.CombatFrame(starts, ends);
+		if (pending && DataCenter.InCombat)
+		{
+			// No enemy has fought the party since the load: the combat time stays at zero until one does (A1451).
+			_startCombatTick = now;
+			if (!DataCenter.CombatStartPending)
+			{
+				DefenseTrace.Line("an enemy fights the party - the combat status from the plugin load counts as this pull from here");
+			}
+		}
+
 		if (starts)
 		{
 			_startCombatTick = now;
@@ -172,6 +183,11 @@ internal static partial class ActionUpdater
 			if (DataCenter.CombatStartUnknown)
 			{
 				DefenseTrace.Line("combat joined at plugin load - its start is not known, so no rule takes it for the opener");
+			}
+
+			if (DataCenter.CombatStartPending)
+			{
+				DefenseTrace.Line("combat status on at plugin load with no enemy fighting the party - the start is the first one that does");
 			}
 
 			DefenseTrace.Line($"combat started; ordinary GCD {ordinary:F2} s "

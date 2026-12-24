@@ -23,6 +23,11 @@ when the announced hit takes at least what a large shield absorbs, as measured. 
 `DotWorthWhileCastBlocked(dot, target)` weighs what an early refresh saves against the MP the healer has spent; the MP of the
 filler no longer count. Drop the second argument of the call. With a full MP bar it now answers true at any time left.
 
+### Changed in RotationSolver: `CustomRotation.CombatTime` in a fight that was on when the plugin loaded
+
+The start of such a fight is not known. `CombatTime` then counts from 120 s at the load instead of 0, so a comparison for the
+opener answers no in the middle of a fight; the count of even and odd minutes is unchanged.
+
 ### New in RotationSolver: `ActionTooltip.CareKind.Amplify`
 
 `ActionTooltip.CareOf` answers `Amplify` for an action that only strengthens a heal to come (Zoe, Krasis, Soteria, Synastry,
