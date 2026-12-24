@@ -259,6 +259,7 @@ two misses in a row.
   Surge now goes on the last step of the Dragoon's area combo.
 - **Monk uses Masterful Blitz below level 68.** With the default setting it waited for Riddle of Fire, which is learned at 68; the
   first one stayed ready all fight and locked Perfect Balance as well.
+- With no healer alive, a tankbuster that hits twice counts as one: mitigation is kept for the next tankbuster instead of being spent on auto-attacks.
 
 ## Beastmaster (The Masked Crucible)
 

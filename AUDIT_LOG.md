@@ -43298,6 +43298,18 @@ der zweite. Die Sperre hing außerdem am Platz und traf nach dem Aufrücken eine
 *Vorhersage:* `deep-dungeon-stone-refused-kind`: Eine Abweisung nennt die Zahl der noch liegenden Steine ihrer Sorte.
 *Prüfgrad:* Spur (Bestand), Code, Compile; im Spiel nicht beobachtet, Einsätze gibt es nur allein.
 
+### A1545 · Ein Tankbuster in mehreren Schlägen zählt als einer (24.12.2026)
+
+*Befund:* Ohne lebenden Heiler hält RSR Minderungen für den nächsten Tankbuster zurück, erwartet nach dem kürzesten Abstand dieses
+Kampfs. Kam der zweite Schlag desselben Tankbusters mehr als einen GCD nach dem ersten, galt sein Abstand (einige Sekunden) als der des
+Kampfs: Wenige Sekunden später galt keiner mehr als fällig, und die Minderungen gingen auf Autoattacken.
+*Behoben:* Ein Treffer, den ein gegen den vorigen gedrückter Schutzwall noch deckte (20 s, aus dem Wirktext), zählt nicht als Abstand.
+*Modell* (`tank_pull_defense_model.py --limits`, je 1500 Kämpfe): Mit Doppelschlägen lebt der Tank nach dem Tod des Heilers 58,6 statt 52,5 s (große
+Treffer) bzw. 73,8 statt 67,6 s (kleine); stirbt der Heiler zu Beginn, kein Unterschied über die Streuung hinaus. Einfache Tankbuster unverändert.
+*Gemessen:* In 27 Mitschnitten liegen zwei Tankbuster auf den Tank nie näher als 22 s beieinander; das Modell nimmt 3 bis 8 s an.
+*Preis:* Ohne Ansage kennt RSR den zweiten Schlag nicht; die Phönixfeder kann zwischen beiden beginnen.
+*Prüfgrad:* Modell mit Selbsttest, Compile; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

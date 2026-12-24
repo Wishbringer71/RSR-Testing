@@ -44,7 +44,9 @@ Rules there:
   OPEN     PLAN, and the defence opens while the enemy attacks him, by the stagger
   BUILT    PLAN, and the defence opens while the enemy attacks him; no hold and no stagger, but a tool goes only once
            its recast is over before the next tankbuster is due - the last one plus the shortest gap seen in this
-           fight, the fight's start to the first included; none seen yet, none due (built, A361)
+           fight, the fight's start to the first included; none seen yet, none due (built, A361). A hit that Rampart
+           pressed for the one before would still cover belongs to the same tankbuster and is no gap (A1545)
+  EACH     BUILT, but every hit counts as a gap of its own
   KNOW     BUILT with the true time of the next tankbuster (what BossModReborn's prediction gives when a module runs)
 In the pull, BUILT is FREE: no tankbuster is due, so neither the hold nor the stagger applies; STAG lifts the hold
 and keeps the stagger.
@@ -372,10 +374,11 @@ def held_for(rule, gaps):
     return (float(rule[1:]) if rule.startswith("X") else 2.0) * min(gaps)
 
 
-def boss_fight(rule, seed, scale=1.0, case="mid", measured=False, share=(0.35, 0.60)):
+def boss_fight(rule, seed, scale=1.0, case="mid", measured=False, share=(0.35, 0.60), double=False):
     """Seconds the tank lives after the healer's death against one boss, up to 600. case: "mid" - the healer dies
     40-120 s into the fight, its tankbusters before known; "pull" - before the first one; "none" - no tankbusters.
-    measured: the tankbusters come at measured times instead of every 30-45 s."""
+    measured: the tankbusters come at measured times instead of every 30-45 s; double: each one hits a second time 3-8 s
+    later."""
     rng = random.Random(seed)
     dps = scale * rng.uniform(0.010, 0.020)
     died = rng.uniform(40.0, 120.0) if case == "mid" else 0.0
@@ -385,6 +388,8 @@ def boss_fight(rule, seed, scale=1.0, case="mid", measured=False, share=(0.35, 0
         hits = [(at - died, scale * rng.uniform(*share)) for at in measured_hits(rng)]
     while not measured and case != "none" and t < 600.0:
         hits.append((t, scale * rng.uniform(*share)))
+        if double:
+            hits.append((t + rng.uniform(3.0, 8.0), scale * rng.uniform(*share)))
         t += rng.uniform(30.0, 45.0)
     tank = Tank()
     r = 1.0
@@ -434,12 +439,14 @@ def boss_fight(rule, seed, scale=1.0, case="mid", measured=False, share=(0.35, 0
                     break
             if choice is None and not (rule == "TODAY" and plan is not None):
                 choice = next((k for k in order if ready(k) and not excluded(k) and (not stagger or staggered(k))), None)
-        elif rule in ("OPEN", "BUILT", "KNOW", "SPEND", *LIMITS):
+        elif rule in ("OPEN", "BUILT", "EACH", "KNOW", "SPEND", *LIMITS):
             if rule == "KNOW":
                 due = next((hit for hit, _ in hits if hit > t), float("inf"))
             else:
                 seen = [hit for hit, _ in hits if hit <= t]
                 gaps = [b - a for a, b in zip([-died] + seen[:-1], seen)]
+                if rule != "EACH":
+                    gaps = gaps[:1] + [g for g in gaps[1:] if g > TOOLS["rampart"][1]]
                 due = seen[-1] + min(gaps) if seen else float("inf")
                 due = float("inf") if seen and t - seen[-1] > held_for(rule, gaps) else due
             for k in order:
@@ -528,6 +535,9 @@ def self_test():
     assert boss_fight("X2", 3) == boss_fight("BUILT", 3), "X2 is the rule built"
     regular = [sum(boss_fight(r, seed) for seed in range(40)) for r in ("SPEND", "X2")]
     assert regular[0] < regular[1], "against regular tankbusters keeping the mitigation outlives spending it"
+    doubled = [sum(boss_fight(r, seed, double=True) for seed in range(40)) for r in ("EACH", "BUILT", "KNOW")]
+    assert doubled[0] < doubled[1] and abs(doubled[1] - doubled[2]) < 0.05 * doubled[2], \
+        "a second hit seconds after the first is no gap: read as one, the mitigation no longer waits for the next tankbuster"
     times = measured_hits(random.Random(1))
     assert times == sorted(times) and times[-1] > 600.0, "the measured fights follow one another"
     print("self-test ok: the old rule spends a big mitigation on a steady pull of two and the hold none; a fall that "
@@ -537,13 +547,13 @@ def self_test():
 
 def limits(runs):
     """Seconds he lives after the healer, by how long an overdue tankbuster is waited for (concept 09)."""
-    rules = ("SPEND",) + LIMITS
+    rules = ("SPEND", "EACH") + LIMITS
     print(f"{'':34s}" + "".join(f"{r:>9s}" for r in rules))
-    for measured in (False, True):
+    for measured, double in ((False, False), (False, True), (True, False)):
         for share in ((0.35, 0.60), (0.20, 0.40)):
             for case in ("mid", "pull"):
-                name = f"{'measured' if measured else 'regular'}, {share[0]:.0%}-{share[1]:.0%}, {case}"
-                lives = [sum(boss_fight(r, s, case=case, measured=measured, share=share) for s in range(runs)) / runs
+                name = f"{'measured' if measured else 'double' if double else 'regular'}, {share[0]:.0%}-{share[1]:.0%}, {case}"
+                lives = [sum(boss_fight(r, s, case=case, measured=measured, share=share, double=double) for s in range(runs)) / runs
                          for r in rules]
                 print(f"{name:34s}" + "".join(f"{x:9.1f}" for x in lives))
 

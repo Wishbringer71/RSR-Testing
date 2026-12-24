@@ -1260,23 +1260,31 @@ Doppelten des kürzesten Abstands dieses Kampfs. Gemessen an 27 Mitschnitten (90
 Die Abstände sind unregelmäßig; der nächste kam in 47 % der Fälle später als nach dem Doppelten des bis dahin kürzesten.
 Gerechnet mit gleicher Staffel für alle Regeln, je 1500 Kämpfe, gezogen aus den 84 über 60 s; Sekunden, die er nach dem Heiler lebt („regelmäßig“: alle 30–45 s;
 „gemessen“: die Abstände der Mitschnitte; Treffer 35–60 % oder 20–40 % seiner LP; Heiler stirbt nach 40–120 s oder zu
-Beginn):
+Beginn; 24.12.2026):
 
 | Abstände, Treffer, Heiler stirbt | nie halten | 1,5 | 1,75 | **2** | 2,5 | längster Abstand | längster + Spanne |
 |---|---|---|---|---|---|---|---|
-| regelmäßig, groß, im Kampf | 69,4 | 77,9 | 79,5 | 80,1 | 80,1 | 79,5 | 79,9 |
-| regelmäßig, groß, zu Beginn | 66,2 | 65,3 | 66,0 | 66,5 | 66,5 | 64,4 | 64,4 |
-| regelmäßig, klein, im Kampf | 89,7 | 95,0 | 96,7 | 97,4 | 97,4 | 97,1 | 97,1 |
-| regelmäßig, klein, zu Beginn | 86,7 | 84,7 | 86,1 | 86,5 | 86,5 | 83,2 | 83,2 |
-| gemessen, groß, im Kampf | 126,4 | 127,0 | 126,8 | 126,3 | 127,0 | 125,9 | 124,5 |
-| gemessen, groß, zu Beginn | 111,0 | 108,7 | 108,7 | 108,8 | 108,0 | 108,8 | 108,5 |
-| gemessen, klein, im Kampf | 139,7 | 138,1 | 137,6 | 137,7 | 137,0 | 137,0 | 135,5 |
-| gemessen, klein, zu Beginn | 130,8 | 127,3 | 127,1 | 127,1 | 125,9 | 127,2 | 126,5 |
+| regelmäßig, groß, im Kampf | 70,3 | 77,9 | 80,0 | 81,0 | 81,0 | 80,1 | 80,5 |
+| regelmäßig, groß, zu Beginn | 65,8 | 65,0 | 65,8 | 66,2 | 66,2 | 63,7 | 63,7 |
+| regelmäßig, klein, im Kampf | 89,6 | 95,8 | 97,3 | 98,2 | 98,2 | 97,5 | 97,7 |
+| regelmäßig, klein, zu Beginn | 87,5 | 85,2 | 86,7 | 87,2 | 87,2 | 83,2 | 83,2 |
+| gemessen, groß, im Kampf | 126,2 | 127,1 | 126,9 | 126,6 | 126,3 | 125,0 | 124,1 |
+| gemessen, groß, zu Beginn | 112,7 | 110,3 | 110,2 | 110,4 | 109,9 | 110,5 | 110,4 |
+| gemessen, klein, im Kampf | 141,0 | 139,4 | 139,3 | 138,7 | 137,7 | 137,4 | 136,0 |
+| gemessen, klein, zu Beginn | 133,1 | 129,1 | 128,9 | 128,8 | 127,8 | 129,2 | 128,7 |
 
 In der Summe steht 2 vorn, 1,75 und 2,5 dicht dahinter. *Nie halten* gewinnt bei unregelmäßigen Tankbustern höchstens
-4 s und verliert bei regelmäßigen bis 11 s. Grenzen aus der Streuung des laufenden Kampfs verlieren, weil er nach ein
+4,3 s und verliert bei regelmäßigen bis 11 s. Grenzen aus der Streuung des laufenden Kampfs verlieren, weil er nach ein
 oder zwei Tankbustern keine Streuung kennt (`tank_pull_defense_model.py --limits`). *Preis der 2:* Kommt nach einer Phase keiner mehr, treffen ihn die
 Autoattacken noch einen Abstand lang ohne die lange Minderung.
+
+*Ein Tankbuster in mehreren Schlägen* (A1545). Trifft der zweite Schlag, solange ein Schutzwall gegen den ersten noch läge (20 s, aus
+dem Wirktext), gehört er zum selben Tankbuster und zählt nicht als Abstand. Als eigener Abstand gezählt, gälte der Kampf nach dem ersten
+Doppelschlag als einer mit einem Tankbuster alle paar Sekunden: Nach dem Doppelten davon wartete nichts mehr auf den nächsten, und die
+Minderungen gingen auf Autoattacken. Gerechnet (`tank_pull_defense_model.py --limits`, zweiter Schlag 3 bis 8 s nach dem ersten, alle 30–45 s, je
+1500 Kämpfe): Stirbt der Heiler im Kampf, lebt er im Mittel 58,6 statt 52,5 s (große Treffer) und 73,8 statt 67,6 s (kleine), so lange wie mit bekanntem nächstem Tankbuster; stirbt der Heiler zu Beginn, ändert es nichts über die Streuung hinaus. In den 27
+Mitschnitten liegen zwei Tankbuster auf ihn nie näher als 22 s beieinander, dort ändert sich nichts. Preis: Sagt weder BossModReborn noch
+ein Wirken den zweiten Schlag an, kennt RSR ihn nicht; die Abwehr gegen den ersten deckt ihn, die Phönixfeder kann zwischen beiden beginnen.
 
 Gerechnet vor der Bedingung „getroffen“ (A818): Im Modell öffnet die Abwehr, sobald ein Gegner ihn als Ziel hat; im
 Kampf erst nach dem ersten Treffer eines Gegners. [Schätzung: Die Werte ändern sich wenig, weil die Bedingung nur den

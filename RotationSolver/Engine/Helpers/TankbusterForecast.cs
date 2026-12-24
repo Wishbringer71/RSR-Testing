@@ -610,7 +610,8 @@ internal static class TankbusterForecast
 	/// Seconds until the next tankbuster on the player is due. BossModReborn's prediction while it has one - for a tank,
 	/// or for anyone else while its mask names him or no tank is in the party, as everywhere its tankbuster is read
 	/// (A220); otherwise the spacing measured in this fight: the last hit plus the shortest gap seen, the one from the
-	/// start of the fight to the first hit included. Positive infinity when none is due - none in this fight yet, or
+	/// start of the fight to the first hit included. A hit that Rampart pressed for the one before would still cover is a
+	/// further part of the same tankbuster and no gap (concept 09, "Ein Tankbuster in mehreren Schlägen", A1545). Positive infinity when none is due - none in this fight yet, or
 	/// none for two such gaps after the last, the fight having moved on -, zero when one is due now.
 	/// </summary>
 	/// <remarks>
@@ -644,12 +645,14 @@ internal static class TankbusterForecast
 				var gap = DataCenter.CombatStartUnknown
 					? float.PositiveInfinity
 					: SecondsSince(now - (long)(DataCenter.CombatTimeRaw * System.Diagnostics.Stopwatch.Frequency), _hitsOnPlayer[0]);
+				var samePart = DefensiveValues.DurationOf((uint)ActionID.RampartPvE);
 				for (var i = 1; i < _hitsOnPlayer.Count; i++)
 				{
-					gap = Math.Min(gap, SecondsSince(_hitsOnPlayer[i - 1], _hitsOnPlayer[i]));
+					var between = SecondsSince(_hitsOnPlayer[i - 1], _hitsOnPlayer[i]);
+					gap = between > samePart ? Math.Min(gap, between) : gap;
 				}
 
-				if (gap <= 0f)
+				if (gap <= 0f || float.IsPositiveInfinity(gap))
 				{
 					return float.PositiveInfinity;
 				}

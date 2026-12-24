@@ -28,10 +28,6 @@ Code-Review; was diese finden, kommt wieder hierher und in dieselbe Reihenfolge,
 
 ## Defekte
 
-### Tankbuster in zwei Schlägen verkürzt den gelernten Abstand · N
-Der kleinste Abstand gewinnt für den ganzen Kampf; ohne Heiler und ohne BossMod geht die Minderung danach auf gewöhnliche
-Schläge. Ort: `TankbusterForecast.NextOnPlayerIn`. Nächster Schritt: Loop. Konzept 09.
-
 ### Tränke warten auf eine Tinktur, die nicht kommt · N
 Mit „Hold HP and MP potions for the tincture“ (ab Werk aus) gilt die Tinktur als sofort fällig, solange in diesem Kampf keine
 ging, auch wenn der Burst den ganzen Kampf aus ist. Ort: `TinctureDueIn`. Nächster Schritt: Loop. Konzept 03.
