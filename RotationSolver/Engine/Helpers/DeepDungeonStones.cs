@@ -163,6 +163,7 @@ internal static class DeepDungeonStones
 
 				var copies = Copies(dungeon, value);
 				dungeon->UseStone((uint)slot);
+				DeepDungeonPomanders.NoteUse();
 				switch (Kinds[kind].For)
 				{
 					case Purpose.Rescue or Purpose.RescueOffBossFloor:

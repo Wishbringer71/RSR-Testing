@@ -207,8 +207,9 @@ im selben Bild vor). Option
 - **Im Kampf erst nach einem GCD (A1487):** Jeder Einsatz sperrt die Aktionen 2,1 s (BossModReborn, Werkzeugquelle).
   Ein Demiklon und Barkbalm gehen deshalb im Kampf im ersten freien Moment nach einem GCD, sodass die Sperre in dessen
   Abklingzeit fällt: Nach einem Sofort-GCD von 2,5 s bleiben 1,9 s, der nächste GCD kommt 0,2 s später statt bis zu
-  2,1 s; nach einem Zauber mit 1,5 s Wirkzeit 1,1 s. Verloren geht der Platz für ein bis zwei Fähigkeiten. Läuft kein
-  GCD, wartet RSR nicht. Eine Rettung und Elder-Magicite warten nie: Dort zählt der Augenblick.
+  2,1 s; nach einem Zauber mit 1,5 s Wirkzeit 1,1 s. Verloren geht der Platz für ein bis zwei Fähigkeiten. Je GCD
+  geht ein Einsatz, Pomander und Steine zusammen: Ein zweiter nach dem Ende der Sperre fiele an das Ende der Abklingzeit und schöbe den nächsten
+  GCD um weitere 2,1 s (A1561). Läuft kein GCD und steht kein Gegner in Reichweite, wartet RSR nicht. Eine Rettung und Elder-Magicite warten nie: Dort zählt der Augenblick.
 - **Gegen einen Boss vor dem Pull**, sobald er in Sicht steht, sonst im Kampf: Barkbalm-Weihrauch (für das Stockwerk
   +100 % maximale LP der Gruppe; eine Fee, die Schaden macht und unter 70 % LP heilt; „Particularly useful for bosses").
 - **Nie:** Mazeroot-Weihrauch – Karte, Fallen, Durchgang: eine Entscheidung über den Weg, nicht über den Kampf.

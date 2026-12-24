@@ -43551,6 +43551,18 @@ Heilung dieses Jobs und dieser Stufe unter einem Tick der natürlichen Regenerat
 
 *Prüfgrad:* Compile, am Code; im Spiel nicht beobachtet.
 
+### A1561 · Ein Pomander oder Stein je GCD (24.12.2026)
+
+*Befund* (Code-Review, Teil 3; eigener Fehler aus A1487, am Code bestätigt): Im Kampf gegen einen Boss soll ein Pomander nur im ersten freien Moment nach
+einem GCD gehen. Der Moment nach seiner eigenen Sperre von 2,1 s galt wieder als solcher, ebenso jeder, in dem kein GCD mehr lief. *Im Kampf:* Mit
+Steel, Strength und Haste im Bestand gingen alle drei hintereinander, und der nächste GCD kam rund 4 s später.
+
+*Behoben:* je GCD ein Einsatz, Pomander und Steine zusammen; „kein GCD läuft“ zählt nur, wenn kein Gegner in Reichweite steht. Rettungen und Elder warten weiter nie.
+
+*Preis:* Der dritte Pomander wirkt zwei GCDs später.
+
+*Prüfgrad:* Compile, am Code; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

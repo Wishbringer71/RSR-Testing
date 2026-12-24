@@ -28,9 +28,6 @@ Code-Review; was diese finden, kommt wieder hierher und in dieselbe Reihenfolge,
 
 ## Defekte
 
-### Mehrere Pomander oder Steine schieben den nächsten GCD · N
-`DeepDungeonPomanders.cs`. *Konzept:* 23.
-
 ### Wiederherstellen einer Sicherung setzt alles zurück oder wirkt erst nach Jobwechsel · N
 `ConfigStore.cs`, `Configs.cs`; dazu alte Listensicherungen, die niemand liest. *Konzept:* 24.
 
