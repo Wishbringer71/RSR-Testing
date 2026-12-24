@@ -57,7 +57,7 @@ Beobachter ist dafür nicht nötig; die Regeln, die darauf aufsetzen, erben die 
 | Vorausschau auch in der **Flächenheilung** | umgesetzt (A182): die Flächenschwellen lesen eigene vorausberechnete Gruppenwerte (`DataCenter.ComputeForecastAreaStats`); `PartyMembersAverHP` und Geschwister bleiben unverändert, weil sie viele Leser außerhalb der Heilkette haben („Der Verbraucher: vorausberechnete Gesundheit statt zweiter Mechanismus“). Die Heilschwellen der Standardrotationen auf den Gruppendurchschnitt (Horoscope, Lady of Crowns, Holos, Pneuma, Fey Blessing und Indomitability des Gelehrten, Recitation mit Indomitability) lesen `PartyMembersForecastAverHP`, die Füllheilung („When the lowest party HP is below") das vorausberechnete Minimum und die vorausberechnete Streuung (A358) |
 | Minderungen des Tanks **rechnerisch** erfassen (Vorausschau vor dem ersten Treffer) | nicht nötig (A340): Vor dem ersten Treffer gibt es keine Rate, die eine Minderung skalieren könnte; einen angekündigten, gemessenen Treffer sagt der gemessene Anteil voraus (Abschnitt „Was ein Baustein mehrfach trägt“) |
 | **Derselbe Satz je Aktion trägt zwei Zwecke**: die Vorausschau (Zeile „Vorausschau als Ersatzgröße an allen Heilentscheidungen“) **und** die Wahl des Mittels nach Treffergröße (Vorgabe 5) | Sätze erzeugt (`generate_defensive_values.py`); die Wahl nach Treffergröße ist für Flächen zurückgebaut, weil kein Job zwei Barrieren zur Wahl hält (A118; „Die Antwort auf einen eingehenden Treffer“); für Tankbuster trägt sie der Tankbuster-Plan (Konzept 09, „Gemessener Tankbuster: das geringste Mittel“) |
-| Restzeit der Barriere (`HasSurvivingShield` misst die kürzeste Schildrestzeit; welche richtig wäre, hängt an der Aufteilung des Schildwerts je Status) | offen, `TODO.md`, „`HasSurvivingShield` misst die kürzeste Schildrestzeit“ |
+| Restzeit der Barriere: Bei mehreren zählt sie nur, wenn auch die kürzeste bis zum Treffer hält | umgesetzt im Tankbuster-Plan (`TankbusterForecast.BarrierAt`); die Aufteilung je Status ist nicht nötig (A1522, „Der Verbraucher: vorausberechnete Gesundheit statt zweiter Mechanismus“) |
 | Erhebung der übrigen Doppelnutzen-Aktionen | umgesetzt als `scan16.py`; im Tank- und Heilerprofil ein Fund, Abtausch (Lauf vom 10.09.2026 über 1457 PvE-Aktionen, A51) |
 | Abtausch auch **als** Minderungswerkzeug wirken | umgesetzt (A194, A236): Abtausch im Pull für seine Verlangsamung (Konzept 02, „Identisch in allen vier“, Punkt 6) |
 | Wirksamkeitsmessung im Spiel | ersetzt durch die Selbstkorrektur der Vorausschau (`ScoreTtkForecast`) |
@@ -2722,11 +2722,16 @@ je Mitglied steht (`RecordedHP`, `GetCorrectedTTK`, A91), und die Vorausschau
 („Der Verbraucher: vorausberechnete Gesundheit statt zweiter Mechanismus“) rechnet aus beiden. Die Barriere hebt den
 Puffer, aus dem die Überlebensbewertung ihre Antwort zieht.
 
-**Die Restzeit der Barriere selbst wäre die zweite Hälfte dieser Frage:** Eine Barriere, die vor der Heilung ausläuft,
-kauft keine Zeit. `StatusHelper.HasSurvivingShield` hat keinen Leser (gemessen 16.12.2026); der Tankbuster-Plan liest
-die Schildrestzeit selbst. Sie misst die kürzeste Schildrestzeit, und das Maximum wäre ebenso falsch, nur in der
-gefährlichen Richtung: Ohne die Aufteilung des Schildwerts je Status bleibt offen, welcher Schild den Puffer trägt
-(TODO, „`HasSurvivingShield` misst die kürzeste Schildrestzeit“).
+**Die Restzeit der Barriere** ist die zweite Hälfte dieser Frage: Eine Barriere, die vor dem Treffer ausläuft, fängt
+nichts ab. Der einzige Leser, der vorausrechnet, ist der Tankbuster-Plan (`TankbusterForecast.BarrierAt`). Das Spiel nennt
+nur die Summe aller Barrieren, nicht den Anteil je Status; deshalb zählt sie nur, wenn auch die kürzeste bis zum Treffer
+hält, sonst gar nicht.
+- *Fehler und Preis* (A1522, 27 Mitschnitte): Bei 34 von 1.634 Zauberleisten auf einen Tank, 2 %, stand eine kurze
+  Barriere neben einer längeren, meist Divine Caress neben Divine Benison oder Divine Benison neben Brutal Shell. Der Plan
+  zählt dann die lange nicht mit und setzt bis zu eine Minderung mehr ein; gestorben wird daran nicht.
+- *Verworfen:* die längste Restzeit – sie zählt eine Barriere mit, die vor dem Treffer ausläuft, und der Tank fällt; den
+  Anteil je Status aus dem Anstieg beim Legen mitzuschreiben – für 14 der 34 Fälle war er messbar, und eine Minderung mehr
+  in 2 % der Zauberleisten trägt keinen eigenen Speicher.
 
 **Unter The Blackest Night ist der Zielkonflikt mit der Barrierenregel aufgelöst, durch eine Rangregel des
 Auftraggebers: Heilung vor Minderung.** Seine Vorgabe zu The Blackest Night bleibt unverändert — bei einem Gruppenpull

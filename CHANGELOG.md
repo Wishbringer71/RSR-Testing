@@ -15,6 +15,11 @@ are not reconstructed here.
 
 ## Unreleased
 
+### Removed in RotationSolver: `StatusHelper.HasSurvivingShield`
+
+Nothing in this solution called it. The same question - does a barrier still stand in some seconds - is
+`battleChara.GetObjectShield() > 0 && !battleChara.WillStatusEnd(seconds, false, StatusHelper.ShieldStatus)`.
+
 ### Changed in RotationSolver: `CustomRotation.GetCurrentMitigationPercent` counts Sacred Soil on the members in it
 
 The signature stays. It read status 298, which lies on the Scholar alone and only below level 78; it now reads 299, which

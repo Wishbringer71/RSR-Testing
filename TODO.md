@@ -97,11 +97,6 @@ rechnet `searing_light_coverage.py` weiter die alte Regel, und Konzept 12 argume
 jede solche Änderung trägt im selben Commit die Anpassung der Modi in `PLUGIN_MODES`, vor allem `plugin_narrow`, den die
 Spalte „plugin" rechnet. *Konzept:* 12.
 
-### `HasSurvivingShield` misst die kürzeste Schildrestzeit · N, R
-Öffentlich, ohne Leser im Baum; der Tankbuster-Plan liest dieselbe Regel aus der Statusliste. Das Maximum tauschte den
-Fehler in die gefährliche Richtung. *Auflösung:* eine Quelle für die Aufteilung des Schildwerts je Status. *Konzept:*
-08, 09.
-
 ### Die Minderungsbilanz kennt zwei Schadensarten, die Datenquelle mehr · N, R
 `GetCurrentMitigationPercent` rechnet „kein Cast", breath und sound als physisch; einziger Leser ist die Debug-Anzeige.
 `IsPhysicalDamageIncoming` hat keinen Kampfleser. *Auflösung:* ein Verbraucher im Kampf; dann „unbekannt" eigens führen.

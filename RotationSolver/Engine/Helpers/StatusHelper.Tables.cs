@@ -374,10 +374,9 @@ public static partial class StatusHelper
 	/// shield-aware heal prioritization.
 	/// <para>
 	/// A missing id here does not merely lose precision, it inverts the answer:
-	/// <see cref="HasSurvivingShield"/> reads <c>GetObjectShield() &gt; 0 &amp;&amp;
-	/// !WillStatusEnd(..., ShieldStatus)</c>, and <c>WillStatusEnd</c> reports an *absent* status as
-	/// ending. A real barrier whose id is not listed therefore counts as no barrier at all, and its
-	/// bearer looks more hurt than they are.
+	/// <see cref="TankbusterForecast.BarrierAt"/> counts a barrier only while the shortest status of this list lasts, and
+	/// reads an *absent* status as ended. A real barrier whose id is not listed therefore counts as no barrier at all, and
+	/// its bearer looks more hurt than they are.
 	/// </para>
 	/// <para>
 	/// The game gives most barriers several ids under one display name - one per version of the

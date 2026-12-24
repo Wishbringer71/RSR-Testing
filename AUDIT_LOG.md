@@ -43057,6 +43057,15 @@ Konzept 03 den Anfang des Punkts „Wann“ entfernt (mein Bearbeitungsskript er
 *Vorhersage:* `healing-area-seen`: In jedem Kampf mit Asylum oder Sacred Soil ab Stufe 78 steht je Fläche eine Zeile „area heal“ mit einer Restzeit über null.
 *Prüfgrad:* Messung an Mitschnitten und Compile; im Spiel nicht beobachtet.
 
+### A1522 · Tankbuster-Plan: kürzeste Barriere entscheidet; ungenutzter Schildtest entfernt (24.12.2026)
+
+*Befund:* `StatusHelper.HasSurvivingShield` (Fork, öffentlich) hat seit A85 keinen Aufrufer, Upstream kennt sie nicht; `TankbusterForecast.BarrierAt` führt dieselbe Regel und ist der einzige Leser im Kampf. Offen war, ob die Regel falsch ist, weil eine kurze Barriere eine lange verdeckt.
+*Messung* (27 Mitschnitte): 1.634 Zauberleisten von Gegnern auf einen Tank, 397 mit Barriere, 34 mit einer kurzen neben einer längeren (2 %); in 14 davon war der Anteil der kurzen aus dem Anstieg beim Legen bestimmbar, dort blieb jedes Mal ein Rest, in 7 mindestens 10 % der maximalen LP. Der Fehler setzt eine Minderung mehr ein als nötig.
+*Entschieden:* Die Regel bleibt, die doppelte Methode ist entfernt; ihr Ersatz steht im CHANGELOG.
+*Verworfen:* längste Restzeit (zählt eine auslaufende Barriere mit, der Tank fällt); Anteil je Status mitschreiben (eigener Speicher für 2 % der Zauberleisten, ohne ein gerettetes Leben).
+*Preis:* unverändert bis zu eine Minderung zu viel in diesen 2 %.
+*Prüfgrad:* Messung und Compile; kein geändertes Verhalten im Kampf.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

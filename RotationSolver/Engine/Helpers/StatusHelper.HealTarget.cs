@@ -364,16 +364,6 @@ public static partial class StatusHelper
 		return Carries(character, static id => EndsWhenFullyHealed(id));
 	}
 
-	/// <summary>
-	/// Whether <paramref name="battleChara"/> has an active shield (see <see cref="ShieldStatus"/>) that will
-	/// still be up in <paramref name="horizon"/> seconds. A shield about to expire shouldn't be credited toward
-	/// the target's effective health, since it won't be there to absorb the damage that matters.
-	/// </summary>
-	public static bool HasSurvivingShield(this IBattleChara battleChara, float horizon)
-	{
-		return battleChara.GetObjectShield() > 0 && !battleChara.WillStatusEnd(horizon, false, ShieldStatus);
-	}
-
 	private static ulong _playerOwnedFor;
 
 	private static uint _playerOwnedIn;

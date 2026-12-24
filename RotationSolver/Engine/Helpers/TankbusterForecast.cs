@@ -847,7 +847,8 @@ internal static class TankbusterForecast
 	}
 
 	// The barrier counts only when it still stands at the horizon; the earliest barrier's end decides, so a short one
-	// beside a long one counts none, and one without a known status counts none (as in StatusHelper.HasSurvivingShield).
+	// beside a long one counts none, and one without a known status counts none. The game states only the sum of all
+	// barriers, not each one's share (concept 08, A1522: one mitigation more than needed in 2 % of the casts).
 	// Read from the status list itself, like every status here. Also read for another member (DataCenter.AimedTankbusterLeaves).
 	internal static float BarrierAt(IBattleChara chara, float horizon, float maxHp)
 	{
