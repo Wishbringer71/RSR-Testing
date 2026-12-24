@@ -578,12 +578,14 @@ Ausnahme dort, die RSR auslöst, bleibt gemeldet, ebenso eine in RSRs IPC-Anbiet
 *Optionen:* (0) Nullvariante – Ursachen bleiben unsichtbar. (1) Jede der 154 Fangstellen umbauen – Merge-Logistik in
 Upstreams Dateien, und eine neue Fangstelle fällt wieder heraus. (2) Gewählt: eine Stelle für alle, auch künftige.
 *Kosten:* ein Stapel je geworfener Ausnahme im Prozess (alle Plugins teilen ihn), auch einer fremden, die der Melder
-danach verwirft. Diese Kosten fallen außerhalb von RSRs Durchlauf an und stehen in keiner Kostenzeile; wie oft fremde
-Plugins werfen, ist nicht gemessen [Schätzung: selten]. Ein fremdes Plugin, das je Bild wirft, ließe RSR je Bild einen
-Stapel erheben.
-
-*Offen, mit Preis* (TODO, „ExceptionTrace: Kosten fremder Ausnahmen ungemessen“): Konstruktion: Zahl und Zeit der
-gemeldeten und der verworfenen Ausnahmen in die Kostenzeile; Preis: eine Zeitmessung je Ausnahme.
+danach verwirft. Diese Kosten fallen außerhalb von RSRs Durchlauf an und stehen in keiner Kostenzeile. Gemessen mit der
+Klasse selbst in einem Testprogramm, die Ausnahme aus einem zweiten Ladekontext (24.12.2026, A1515): 13 µs und 9 KB
+bei 20 Rahmen Stapeltiefe, 18 bis 19 µs und 19 KB bei 60, 32 bis 52 µs und 40 KB bei 150; ohne Melder 1,4 bis 2,4 µs.
+Wirft ein Plugin in jedem Bild einmal, sind das bei 120 Bildern je Sekunde 0,2 bis 0,6 % der Bildzeit. Spürbar, ab
+rund 1 ms je Bild, wird es erst mit 20 bis 80 Ausnahmen in jedem Bild; wie oft fremde Plugins werfen, ist unbelegt.
+*Verworfen:* Zahl und Zeit in die Kostenzeile zu schreiben: Sie änderten keine Entscheidung, solange die Kosten je
+Ausnahme so klein sind. Den Melder bei vielen fremden Ausnahmen abzuschalten, verbärge RSRs eigene Ursachen gerade in
+der Sitzung, in der vieles fehlschlägt.
 
 *Sicherheit:* Der Melder fängt alles selbst ab und ruft sich nicht erneut auf (eine Ausnahme im Melder würde sonst
 wieder gemeldet). *Vorhersage* („exception-none", `predictions/2026-11-14.json`): In einer Sitzung mit Kampf steht keine

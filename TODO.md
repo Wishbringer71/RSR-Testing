@@ -64,13 +64,6 @@ Ort: Zustand Z1 und Invariante 2 des Tankbuster-Plans, Abwehr ohne Heiler.
 Nächster Schritt: Vorlage an ihn im Loop ausarbeiten (seine Präzisierung zu „alles“ gegen die Rangordnung); dann Code.
 Konzept 09, „Die Zustände je Wirken“.
 
-### ExceptionTrace: Kosten fremder Ausnahmen ungemessen · N
-
-Wirft ein fremdes Plugin je Bild, erhebt RSRs Melder je Bild einen Stapel; diese Framezeit sieht keine Kostenzeile.
-Ort: `ExceptionTrace`, Kostenzeile.
-Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
-Konzept 24, „Fehlertoleranz: Code, den das Spiel aufruft“.
-
 ### Abhängigkeiten: keine begründete Ausnahme für eine nicht übernehmbare Fassung · N
 
 Eine neue Fassung, die nicht baut oder ein Dalamud verlangt, das bei ihm noch nicht läuft, sperrt jeden Push, auch eine

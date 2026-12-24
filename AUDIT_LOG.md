@@ -42994,6 +42994,15 @@ Konzept 03 den Anfang des Punkts „Wann“ entfernt (mein Bearbeitungsskript er
 *Vorhersage:* Im Satz der Stufe 6 stehen beide Rösselsprünge, im Satz der Stufen 22 und 24 Rakete, wo sie gelernt sind; nach „Apply“ nennt die Spur sie in „carnivale set: stage 6“, „stage 22“ und „stage 24“.
 *Prüfgrad:* statisch, Compile. Fenster nicht gesehen, im Spiel nicht beobachtet.
 
+### A1515 · Ausnahmen-Melder: Kosten fremder Ausnahmen gemessen, kein Umbau (24.12.2026)
+
+*Frage:* RSRs Melder erhebt je geworfener Ausnahme im Prozess einen Stapel, auch für die eines fremden Plugins. Kostet das Bildzeit?
+*Messung:* Testprogramm mit `ExceptionTrace.cs` selbst, die Ausnahme geworfen aus einem zweiten Ladekontext wie bei einem fremden Plugin, je 5000 Ausnahmen nach dem Aufwärmen: 13 µs (20 Rahmen), 18 bis 19 µs (60), 32 bis 52 µs (150), je 9 bis 40 KB; ohne Melder 1,4 bis 2,4 µs. Keine der fremden Ausnahmen wurde gemeldet.
+*Ergebnis:* Bei einer Ausnahme in jedem Bild 0,2 bis 0,6 % der Bildzeit bei 120 Bildern je Sekunde. Kein Umbau.
+*Verworfen:* eine Zählung in der Kostenzeile (änderte keine Entscheidung) und eine Abschaltung bei vielen fremden Ausnahmen (verbärge eigene Ursachen).
+*Unbelegt:* wie oft fremde Plugins werfen; ab 20 bis 80 je Bild wäre es rund 1 ms.
+*Prüfgrad:* Messung im Testprogramm auf dem Rechner dieser Sitzung, nicht im Spiel.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
