@@ -187,19 +187,20 @@ internal static class MajorUpdater
 			|| Service.Config.StartOnFieldOpInCombat2
 			|| Service.Config.StartOnPartyIsInCombat2) && !DataCenter.IsInDutyReplay();
 
+		var buildsList = DataCenter.TakeHostileListAsk() || autoOnEnabled;
 		UpdateCost.Step("targets");
 		if (isActivated)
 		{
 			Run("(RSRActivatedCore): TargetUpdater.UpdateTargets", TargetUpdater.UpdateTargets);
 		}
-		else if (autoOnEnabled)
+		else if (buildsList)
 		{
 			Run("(RSRActivatedCore): TargetUpdater.UpdateTargetsForAutoOn", TargetUpdater.UpdateTargetsForAutoOn);
 		}
 
 		// The hostile lists count as built only in a frame that built them: with RSR off and only auto-on, out of combat
 		// they are rebuilt every few frames (upstream 5c0ae7580), and a service reading them in between saw old ones.
-		DataCenter.HostileListLive = (autoOnEnabled || isActivated) && TargetUpdater.UpdatedThisFrame;
+		DataCenter.HostileListLive = (buildsList || isActivated) && TargetUpdater.UpdatedThisFrame;
 		if (autoOnEnabled || isActivated)
 		{
 			// The player's objects, every frame: a status keeps the id of the object that put it on (A514).

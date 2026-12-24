@@ -388,6 +388,7 @@ two misses in a row.
 - **Shield Charge picks the middle of the pack again.** With "Only use damaging gap closers within this distance" at 0, it went to the enemy you touch, even at the edge of the pack. It has its own reach of 3 yalms and now picks the enemy there whose 6 yalms cover the most others.
 - **Paired enemies fall together even when your hits are large.** With "Kill rules of known fights" on, RSR now also spares the weaker of two such enemies once your largest hit on this board could fell it while the other is far fuller. Before, one big hit could kill the first and set off the other's enrage.
 - Beastmaster and Blue Mage without a tank and healer: an enemy raising a fallen one counts with the damage of that second life, so it is attacked first while it can still fall before the cast ends (the Lamia in the Medusa fight).
+- Beastmaster: "Set the battlehorns between fights for the next one" also works once RSR has turned itself off after a fight, so a long way to the boss no longer ends with the pack's familiars on the horns.
 
 ## Deep dungeons
 

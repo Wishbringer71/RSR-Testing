@@ -100,11 +100,31 @@ internal static partial class DataCenter
 
 	/// <summary>
 	/// Whether <see cref="AllHostileTargets"/> and the other target lists were built in this frame: while RSR is on or an
-	/// automatic start is set (<c>MajorUpdater</c>). Off, the lists keep the objects of the last frame they were built in,
+	/// automatic start is set (<c>MajorUpdater</c>), or a service asked for them (<see cref="AskForHostileList"/>). Off, the lists keep the objects of the last frame they were built in,
 	/// and those are not valid any more (concept 03, "Dritte Invariante"). A rotation service that reads them asks this
 	/// first (A576).
 	/// </summary>
 	public static bool HostileListLive { get; internal set; }
+
+	private static bool _hostileListAsked;
+
+	/// <summary>
+	/// A rotation service has something to do that reads the hostile lists: with RSR and its automatic start off they are
+	/// built for it too, from the next frame on, as often as with the automatic start alone. Asked again in each frame it
+	/// still needs them; turns nothing else on (concept 03, "Vierte Invariante", A1444).
+	/// </summary>
+	internal static void AskForHostileList()
+	{
+		_hostileListAsked = true;
+	}
+
+	/// <summary>Whether a service asked since the last call. Main update.</summary>
+	internal static bool TakeHostileListAsk()
+	{
+		var asked = _hostileListAsked;
+		_hostileListAsked = false;
+		return asked;
+	}
 
 	/// <summary>
 	/// The most cast time left on any untargetable enemy-side figure, whatever it casts, in seconds - zero when none

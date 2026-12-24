@@ -156,12 +156,15 @@ Spiels, hängt deshalb nicht an ihm:
   statt in jedem Frame (Upstream 5c0ae7580, Kosten). Ein Dienst, der Gegner liest, fragt `DataCenter.HostileListLive`
   (in diesem Frame gebaut, `TargetUpdater.UpdatedThisFrame`, auch leer gebaut, wenn es kein Objekt gibt) und wartet
   sonst; zwischen zwei Aufbauten sähe er die Gegner des vorigen. Mit automatischem Start läuft ein solcher Dienst bei
-  ausgeschaltetem RSR deshalb seltener, nicht später als 200 ms. Ist RSR aus und der automatische Start aus, baut
-  niemand die Listen, und ein Dienst, der Gegner liest, läuft nicht: Der Beastmaster geht dann nach einem Weg von mehr
-  als 30 s mit der Belegung des letzten Kampfes in den Bosskampf (Konzept 01, „B5 – Belegung vor dem nächsten Kampf“).
-  Die Dienste ohne Gegnerliste (Hornfenster, Teamfenster, Rast, Laden, Set des Blaumagiers) laufen weiter. *Offen:* ob
-  `UpdateServices` die Liste für einen Dienst, der sie braucht, selbst bauen lässt; Preis ist der Aufbau alle 200 ms,
-  den sonst der automatische Start trägt (TODO, „Dienste mit Gegnerliste ohne automatischen Start“).
+  ausgeschaltetem RSR deshalb seltener, nicht später als 200 ms. Ist beides aus, baut niemand die Listen von selbst; ein
+  Dienst, der Gegner braucht, bittet darum (`DataCenter.AskForHostileList`, A1444), solange er etwas zu tun hat, und
+  `MajorUpdater` baut sie im nächsten Frame im selben Takt wie mit automatischem Start. Die Bitte schaltet nichts ein:
+  RSR wählt weiter keine Aktion. *Wer bittet:* der Beastmaster außerhalb des Kampfes für die Belegung der Hörner
+  (Konzept 01, „B5 – Belegung vor dem nächsten Kampf“); er ginge sonst nach einem Weg von mehr als 30 s – so spät
+  schaltet sich RSR ab Werk ab – mit der Belegung des letzten Kampfes in den Bosskampf. Die Dienste ohne Gegnerliste
+  (Hornfenster, Teamfenster, Rast, Laden, Set des Blaumagiers) brauchen keine. *Optionen:* (0) ohne Bitte: die Flächen-Begleiter
+  des Rudels stehen im Bosskampf; (a) die Listen immer bauen: jeder Job trüge die Kosten, die Upstream 5c0ae7580 abgeschafft hat; (b) gebaut: Kosten nur beim
+  Beastmaster, ein Aufbau je 200 ms.
 - *Gebietswechsel:* Ein Dienst, der etwas schreibt, das das Spiel beim Laden ersetzt (das Set des Blaumagiers), prüft
   den Gebietswechsel selbst.
 - *Was „aus" weiter heißt:* Aus wählt RSR keine Kampfaktion. Ein Dienst handelt nur unter seiner eigenen Einstellung,

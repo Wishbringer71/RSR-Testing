@@ -92,12 +92,6 @@ Burst-Uhr bekommt keinen Takt; Phantom Aim und die Phantom-Angriffe gehen dann, 
 Schritt: je Rotation den Auslöser im Burst erheben. Konzept 03, „Arzneien: Tinktur, Heiltrank, Äther“, „Im Kampf
 trinken“.
 
-### Dienste mit Gegnerliste ohne automatischen Start · N
-
-Mit RSR aus und automatischem Start aus baut niemand die Gegnerliste; der Beastmaster geht nach mehr als 30 s Weg mit der
-Belegung des letzten Kampfes in den Bosskampf. Nächster Schritt: Loop, ob `UpdateServices` die Liste für einen Dienst,
-der sie braucht, selbst bauen lässt. Konzept 03, „Vierte Invariante“.
-
 ### Tinktur: laufende Extreme-Prüfung ohne High-End-Kennzeichen · N
 
 Mit „nur High-End“ (ab Werk) trinkt RSR in der laufenden Extreme-Prüfung keine Tinktur, obwohl sie angleicht und die

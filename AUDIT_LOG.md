@@ -42488,6 +42488,12 @@ zweiten Lebens zu seiner Gefahr (`EnemyDanger.ReviveRate`). *Im Kampf:* Medusa-K
 unbelegt. *Preis:* ein Zielwechsel, sobald ein solches Raise beginnt. *Prüfgrad:* Code, BossModReborn-Modul, Compile; kein Mitschnitt mit einem Raise eines Gegners. *Vorhersage:* Beginnt im Medusa-Kampf eine Lamia Raise und fällt vor dem
 Ende, nennt die Spur sie in „targeting by danger“ mit dem Zusatz „it is raising a fallen enemy“.
 
+### A1444 · Beastmaster belegt die Hörner vor dem Boss auch, wenn RSR schon aus ist (24.12.2026)
+
+*Defekt:* Die Belegung zwischen zwei Kämpfen liest den nächsten Gegner aus der Gegnerliste. Bei ausgeschaltetem RSR ohne automatischen Start baut sie niemand; RSR schaltet sich ab Werk 30 s nach jedem Kampf ab. *Im Kampf:* Nach einem längeren Weg
+ging der Beastmaster mit den Flächen-Begleitern des letzten Rudels in den Bosskampf. *Geändert:* Ein Dienst bittet um die Liste (`DataCenter.AskForHostileList`), solange er sie braucht; `MajorUpdater` baut sie alle 200 ms. *Preis:* dieser
+Aufbau beim Beastmaster außerhalb des Kampfes und des Crucible. *Prüfgrad:* Code, Compile; nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

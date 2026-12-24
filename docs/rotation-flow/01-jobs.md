@@ -2857,8 +2857,8 @@ eingearbeitet werden, situationsbezogen"; A487, A488, A522):
   bosse/einzelgegener. zwischen den trashmob-kämpfen feststellung ob eher schutz oder dmg benötigt wird, bzw. heilung.
   wechsel wenn ausserhalb des aggrobereiches"; Option „Set the battlehorns between fights for the next one", ab Werk an):
   - *Wann:* nur außerhalb des Kampfes. „Außerhalb des Aggrobereichs" heißt für den Server: nicht im Kampf („Im Kampf
-    nimmt der Server keine Zuweisung an"). Auch bei ausgeschaltetem RSR, solange die Gegnerliste gebaut wird (automatischer Start an); ohne sie sieht die Wahl den
-    nächsten Gegner nicht und wartet (A576, Konzept 03, „Vierte Invariante"). RSR
+    nimmt der Server keine Zuweisung an"). Auch bei ausgeschaltetem RSR: Der Dienst bittet dann um die Gegnerliste, aus der die Wahl den
+    nächsten Gegner liest (A576, A1444, Konzept 03, „Vierte Invariante"). RSR
     plant neu, sobald sich ändert, was die Wahl liest – ein Kampf endet, ein anderer Gegner wird zum nächsten, ein Boss
     taucht auf, Gebiet, Stufe oder Hörner wechseln –, und schickt eine Zuweisung nur, wenn die beste Belegung von der
     stehenden abweicht. Nicht beim Wirken, nicht tot, nicht ohne geladene Begleiterliste oder Katalog, nicht im Crucible:

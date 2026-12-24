@@ -1489,6 +1489,12 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 		WatchHand();
 		if (HornsBetweenFights)
 		{
+			// The next enemy is read from the list, which nobody builds while RSR and its automatic start are off (A1444).
+			if (!InCombat && !IsInCrucible && !_heldByHand)
+			{
+				DataCenter.AskForHostileList();
+			}
+
 			if (DataCenter.HostileListLive)
 			{
 				AssignBetweenFights();
