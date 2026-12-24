@@ -28,10 +28,6 @@ Code-Review; was diese finden, kommt wieder hierher und in dieselbe Reihenfolge,
 
 ## Defekte
 
-### Tränke warten auf eine Tinktur, die nicht kommt · N
-Mit „Hold HP and MP potions for the tincture“ (ab Werk aus) gilt die Tinktur als sofort fällig, solange in diesem Kampf keine
-ging, auch wenn der Burst den ganzen Kampf aus ist. Ort: `TinctureDueIn`. Nächster Schritt: Loop. Konzept 03.
-
 ### Betäubung: nach drei Betäubungen nie wieder versucht · N
 `StunWatch` hält einen Gegner nach drei Betäubungen oder einem Widerstand bis zur nächsten gelandeten Betäubung für immun, fragt sie
 aber nicht mehr an. Nächster Schritt: Loop. Konzept 03.

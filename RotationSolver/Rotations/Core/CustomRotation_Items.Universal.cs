@@ -244,7 +244,8 @@ public partial class CustomRotation
 	/// Every medicine shares one recast (cooldown group 59), so a potion that can go now finds the tincture ready too: it goes
 	/// in the burst running now, else in the next one. A tincture would come where the rotation asks for one in a fight, the
 	/// content allows it, and one of the job's type is enabled and in the inventory (concept 03, "Vorrang: Tränke warten auf
-	/// die Tinktur").
+	/// die Tinktur"). With the burst switched off none comes once the running one is over; a first burst missing for longer
+	/// than a tincture lasts is no longer the pull's, and its time is not known (A1546).
 	/// </remarks>
 	private float? TinctureDueIn()
 	{
@@ -261,7 +262,17 @@ public partial class CustomRotation
 			}
 
 			var waits = TinctureWaitsForLaterBurst(medicine.EffectSeconds, medicine.RecastSeconds);
-			if (!waits && (TinctureClock.StartsThisFight == 0 || BurstClock.InBurstNow))
+			if (!waits && BurstClock.InBurstNow)
+			{
+				return 0f;
+			}
+
+			if (!IsBurst)
+			{
+				return null;
+			}
+
+			if (!waits && TinctureClock.StartsThisFight == 0 && DataCenter.CombatTimeRaw <= medicine.EffectSeconds)
 			{
 				return 0f;
 			}

@@ -43310,6 +43310,15 @@ Treffer) bzw. 73,8 statt 67,6 s (kleine); stirbt der Heiler zu Beginn, kein Unte
 *Preis:* Ohne Ansage kennt RSR den zweiten Schlag nicht; die Phönixfeder kann zwischen beiden beginnen.
 *Prüfgrad:* Modell mit Selbsttest, Compile; im Spiel nicht beobachtet.
 
+### A1546 · Ohne Burst wartet kein Trank mehr auf die Tinktur (24.12.2026)
+
+*Befund:* „Hold HP and MP potions for the tincture“ (ab Werk aus) hielt jeden Heiltrank und Äther, bis der erste Burst des Kampfs begann. Mit ausgeschaltetem
+Burst kommen die Verstärker nicht, an denen fast jede Rotation ihre Tinktur festmacht: Der Spieler hatte den ganzen Kampf über keinen Trank.
+*Behoben:* Ist der Burst aus und läuft keiner mehr, wartet nichts. Bleibt der erste Burst länger aus, als eine Tinktur wirkt (30 s), gilt sein
+Zeitpunkt als unbekannt: Heiltränke gehen, Äther warten wie sonst bei unbekanntem Burst.
+*Preis:* Gelehrter und Weiser trinken in den Verstärkern der Gruppe auch mit ausgeschaltetem Burst; ein Trank davor schiebt ihre Tinktur um ein Fenster.
+*Prüfgrad:* Code, Compile; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

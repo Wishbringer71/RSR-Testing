@@ -1454,7 +1454,12 @@ merklich schneller zu beenden; sie kostet Geld, und sie für einen gewöhnlichen
     (`BurstClock`), im Lernen eines Kampfs vor dem ersten Takt der gemessene zweite Burst dieses Gebiets.
   - *Kein bekannter Burst:* Ein Heiltrank geht (75 s Wiederverwendung, meist vor dem nächsten Burst zurück), ein Äther
     wartet (300 s, länger als jeder Burstzyklus). Wer einen Kampf lernt und nie den zweiten Burst erreicht, hat also seine
-    Heiltränke, und die Tinktur käme dort ohnehin nicht.
+    Heiltränke, und die Tinktur käme dort ohnehin nicht. Unbekannt ist auch der erste Burst, sobald er länger ausbleibt, als eine
+    Tinktur wirkt (30 s, aus dem Gegenstand): Er kommt dann nicht mehr mit dem Kampfbeginn.
+  - *Burst ausgeschaltet* (A1546): Läuft kein Burst mehr, wartet nichts, weder Heiltrank noch Äther – die eigenen Verstärker, an denen fast
+    jede Rotation ihre Tinktur festmacht, kommen nicht. Hielte die Option weiter, hätte ein Spieler ohne Burst den ganzen Kampf über
+    keinen Trank für eine Tinktur, die nie käme. *Preis:* Gelehrter und Weiser trinken in den Verstärkern der Gruppe, auch mit
+    ausgeschaltetem Burst; nehmen sie vorher einen Trank, kommt ihre Tinktur ein Fenster später.
   - *Trotz der Option geht ein Heiltrank* gegen einen Tankbuster auf den Spieler und, wenn kein Heiler lebt, sobald die
     vorhergesagten LP vor dem nächsten Webfenster null erreichen: Ein Tod kostet mehr Schaden, als die Tinktur bringt, also
     spricht auch die Schadensabwägung für ihn.
