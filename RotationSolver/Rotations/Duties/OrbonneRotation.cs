@@ -19,7 +19,7 @@ public partial class DutyRotation
 		setting.IsFriendly = true;
 		setting.TargetType = TargetType.Self;
 		setting.StatusNeed = [StatusID.Shieldbearer];
-		setting.ActionCheck = () => IsAgriasCastingJudgementBlade;
+		setting.ActionCheck = EncounterGuard.HeavenlyShieldTakesAHit;
 		setting.CreateConfig = () => new ActionConfig()
 		{
 			AoeCount = 1,
@@ -55,7 +55,9 @@ public partial class DutyRotation
 		}
 
 		const float range = 6f;
-		var halfAngleRad = 12.5 * Math.PI / 180.0;
+		// In a fight of 24 players the sword struck targets up to 63 degrees off the facing and missed at 66, and reached them from the
+		// edge of their hitbox; 12.5 degrees from their centre left the shields and traps standing (A1486).
+		var halfAngleRad = 60 * Math.PI / 180.0;
 		var thresholdCos = Math.Cos(halfAngleRad);
 
 		var faceVec = Vector3.Normalize(player.GetFaceVector());
@@ -68,7 +70,9 @@ public partial class DutyRotation
 			}
 
 			var dir = t.Position - player.Position;
-			if (dir.LengthSquared() > range * range)
+			dir.Y = 0;
+			var reach = range + t.HitboxRadius;
+			if (dir.LengthSquared() > reach * reach)
 			{
 				continue;
 			}

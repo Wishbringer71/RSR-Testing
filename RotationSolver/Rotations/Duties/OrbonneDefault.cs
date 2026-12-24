@@ -2,7 +2,7 @@
 
 [Rotation("Orbonne Monastery", CombatType.PvE)]
 
-internal class OrbonneDefault : OrbonneRotation
+internal partial class OrbonneDefault : OrbonneRotation
 {
 	public override bool GeneralAbility(IAction nextGCD, out IAction? act)
 	{

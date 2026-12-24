@@ -6831,6 +6831,78 @@ Alle Jobs (A1007).
 | ZT2 | Eine Drehung während des Marschs lenkt ihn um | unbelegt; deshalb hält RSR bis zum Marschende | ein Marsch mit Drehung | nur aus einer eigenen Drehung des Spielers im Marsch: Der Weg knickt mit der Drehung ab (heading und x/y seiner Zeilen 21 davor und danach, ACT) |
 | ZT3 | Laudas Unseen Force wirft relativ zur Blickrichtung | BossModReborn 30dea8fa2, `UnseenForce`, `Kind.DirForward` (Werkzeugquelle) | Lauda, Crucible | Der Weg nach Unseen Force liegt in seiner Blickrichtung davor (heading seiner letzten Zeile 21 vor dem Wurf, x/y seiner nächsten danach, ACT) |
 
+## Sonderaktionen und Ausnahmen einzelner Kämpfe
+
+Ein Kampf, der eine eigene Aktion verleiht oder eine Regel für alle Jobs außer Kraft setzt, steht hier mit dem Beleg
+seiner Mechanik. Jede Ausnahme gilt nur in ihrem Gebiet.
+
+### Kloster von Orbonne, Agrias: Himmlischer Schild und Himmlisches Schwert
+
+*Mechanik* (ACT-Mitschnitt vom 07.12.2026, 24 Spieler; Führer und BossModReborn stimmen überein): Der Himmlische Schild
+nimmt einen Treffer von vorn ganz auf. Er deckte Klinge des Urteils, Tödlicher Hieb und Göttliche Zerstörung; alle
+Treffer bis 42° neben der Blickrichtung waren geblockt, ab 52° keiner. Er wirkt ab 0,2 s nach dem Status, und der liegt
+0,4 s nach dem Druck. Jede Aktion und jede Bewegung beendet ihn. Ohne Schild trafen:
+
+| Wirken | Wen | Schaden |
+|---|---|---|
+| Klinge des Urteils (Agrias, 8 s) | alle, dazu Rückstoß 30 Yalm | 26 % der maximalen LP der eigenen Figur, bis 60 % bei anderen |
+| Tödlicher Hieb (zwei Schwertritter zugleich, 5 s) | Umkreis 30 Yalm um jeden Ritter | 56 und 63 % der maximalen LP der eigenen Figur, zusammen tödlich |
+| Göttliche Zerstörung (Agrias, 8 s) | die mit ihr verbundenen Spieler, Linie | hoch, trifft zweifach |
+
+*Regel:* RSR setzt den Schild gegen jedes der drei Wirken, sobald es binnen eines GCD einschlägt, dich erreicht und der
+Wirkende höchstens 45° neben deiner Blickrichtung steht. Es reicht einer der Ritter: Der gedeckte Treffer fällt weg,
+und einer allein tötet nicht. Göttliche Zerstörung gilt nur dem, der mit Agrias verbunden ist. Der Schild geht vor den
+Minderungen der Gruppe, weil er den Treffer ganz nimmt. Solange er steht oder gerade gedrückt ist und eines der Wirken
+noch aussteht, drückt RSR nichts. RSR dreht nicht: Steht niemand der Wirkenden vorn, bleibt der Schild liegen und jede
+andere Abwehr frei; dreht sich die Figur dorthin, geht er im selben Bild.
+
+*Optionen:* (0) nur gegen Klinge des Urteils – der Tod durch zwei Tödliche Hiebe bleibt. (1) Gegen die drei Wirken, nur
+bei passender Blickrichtung – gewählt. (2) Auch ohne passende Blickrichtung – kostet einen GCD und hält die Figur still,
+ohne zu schützen. (3) Gegen jeden Treffer von vorn, auch Donnerhieb und Göttliches Licht – im Mitschnitt schützte sich
+niemand damit dagegen, der Nutzen ist unbelegt, und jeder Einsatz kostet einen GCD.
+*Preis:* ein GCD je Einsatz; ein Schritt der Figur beendet den Schild, das hält RSR nicht auf.
+
+*Himmlisches Schwert:* Es zerstört mit einem Hieb die Schilde des Schildritters, das Falsche Heiligtum und die Makellosen
+Seelen, die ihre Verwundbarkeit verringern. Im Mitschnitt traf es bis 63° neben der Blickrichtung, bei 66° nicht mehr,
+und bis 6 Yalm vor den Rand der Figur. RSR drückt es bei höchstens 60° und dieser Reichweite. *Preis:* Dreht sich die
+Figur beim Druck weg, verfehlt der Hieb; er kommt nach 1,2 s wieder.
+
+### Götterdämmerung und Zenit der Götter, Lakshmi: Vril
+
+*Mechanik* (consolegameswiki, beide Seiten wörtlich gelesen am 24.12.2026; BossModReborn): Vril hält 30 s, in der
+schweren Fassung 50 s, und verbraucht sich an einer Attacke. Unter Chanchala hebt es deren Verstärkung auf; ohne
+Chanchala macht es aus der Attacke eine Heilung. In der leichten Fassung trägt man eine Ladung, in der schweren drei, die
+nur selten zurückkommen. Göttliche Leugnung wirft ohne Vril von der Plattform, die Lockende Umarmung tötet ohne Vril jeden.
+Ihr geht Jagadishwari ohne Wirkzeit voraus.
+
+*Regel, leichte Fassung:* gegen Göttliche Leugnung, gegen das zweite Stotram (9374) und nach Jagadishwari.
+*Regel, schwere Fassung:* gegen Göttliche Leugnung, Göttliche Bestürzung und Göttliche Lockung immer; unter Chanchala
+gegen Stotram, gegen Flut des Lichts, wenn sie dich erreicht, und gegen Strom des Lichts, wenn er dir gilt; nach
+Jagadishwari. Ein gewöhnliches Stotram bekommt keine Ladung: Zwei davon kommen vor der ersten Göttlichen Leugnung, und
+danach fehlten die Ladungen für Leugnung und Lockung. Strom des Lichts verbraucht die Ladung nur bei dem Tank, den er
+trifft, nicht bei der ganzen Gruppe.
+
+*Nicht erfasst, mit Preis:* Pfad des Lichts trifft ohne Wirkzeit nach einer Markierung und die Hand der Schönheit
+verlangsamt nur; dort bleibt dem Tank seine Minderung. *Tragende Annahme:* Jagadishwari geht auch in der schweren Fassung
+der Lockenden Umarmung voraus; trifft sie nicht zu, bleibt es dort beim Druck von Hand.
+
+### M10S und M11S
+
+*M11S, Charybdis des Herrschers:* Sie setzt alle auf 1 LP, gleich wie viel vorher da war (drei FFLogs-Berichte von 2026,
+gelesen am 24.12.2026); der nächste Treffer kommt 15 s später. Während des Wirkens von 5 s fallen deshalb Heilung,
+Minderung und Heiltrank weg, danach heilt RSR wie sonst. Die Regel stimmt mit dem Kampf überein.
+*M10S, Ultimatives Extremmanöver:* Beide Gegner sind 0,7 s nach dem Wirken nicht mehr angreifbar. Der Maschinist hält
+Reassemble in diesen 4 s zurück; fällt noch ein Werkzeug, fehlt ihm der sichere kritische Direkttreffer, und der nächste
+bekommt ihn. Die Bilanz ist nahezu null, die Regel bleibt.
+
+### Anforderungen und tragende Annahmen (Sonderaktionen einzelner Kämpfe)
+
+| Nr. | Vorgabe | prüfbares Kriterium | Konzeptstelle | Beleg | Messweg |
+|---|---|---|---|---|---|
+| SK1 | Sicherheit vor Schaden (Spielweise) | in Orbonne geht der Schild gegen jedes der drei Wirken, das dich von vorn erreicht | *Regel* zu Agrias | Mitschnitt, statisch | „heavenly shield against #…“ |
+| SK2 | dito | nach dem Druck folgt bis zum Einschlag keine Aktion von RSR | ebenda | statisch | Zeilen 21 der eigenen Figur bis zum Einschlag (ACT) |
+| SK3 | dito | in Zenit der Götter geht keine Ladung Vril an ein gewöhnliches Stotram | *Regel, schwere Fassung* | Führer, statisch | Zeilen 21 mit Vril gegen Zeilen 20 von Lakshmi (ACT) |
+
 ## E · Strukturschwächen der Codebasis
 
 Welche Schwächen der Codebasis alle Jobs gleich treffen und wie weit sie behoben sind, steht in Konzept 04,

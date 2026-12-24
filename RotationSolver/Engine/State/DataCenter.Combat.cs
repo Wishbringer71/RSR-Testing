@@ -697,7 +697,7 @@ internal static partial class DataCenter
 	}
 
 	/// <summary>
-	/// True while the Lich's Alexandrian Quake (46419, 46427) in the quest battle resolves within 3 seconds.
+	/// True while the Lich's Alexandrian Quake (46419) or Alexandrian Thunder (46427) in the quest battle resolves within 3 seconds.
 	/// </summary>
 	public static bool IsLichCastingSpecialIndicator()
 	{
@@ -705,18 +705,26 @@ internal static partial class DataCenter
 	}
 
 	/// <summary>
-	/// True while one of Lakshmi's raid-wide casts resolves within 3 seconds. In the Extreme version, The Path of Light (8539)
-	/// and The Pull of Light (8543) only count while she has Chanchala.
+	/// True while an attack of Lakshmi that Vril is for resolves within 3 seconds, or Alluring Embrace is to come. In the Extreme
+	/// version a charge returns rarely, so Stotram, The Pall of Light and The Pull of Light count only while she has Chanchala and
+	/// they reach the player; without it Vril only turns them into a heal (concept 03, A1486).
 	/// </summary>
 	public static bool IsLakshmiCastingSpecialIndicator()
 	{
-		if (Emanation)
+		if ((Emanation || EmanationEX) && EncounterGuard.EmbraceAhead())
 		{
-			return AnyHostile(static h => IsCastResolving(h, 3f, "Lakshmi", 9349));
+			return true;
 		}
 
-		return EmanationEX && AnyHostile(static h => IsCastResolving(h, 3f, "Lakshmi", 8519, 8521, 8522, 8523)
-			|| (h != null && h.HasStatus(false, StatusID.Chanchala_1410) && IsCastResolving(h, 3f, "Lakshmi", 8539, 8543)));
+		if (Emanation)
+		{
+			return AnyHostile(static h => IsCastResolving(h, 3f, "Lakshmi", 9349, 9374));
+		}
+
+		return EmanationEX && AnyHostile(static h => IsCastResolving(h, 3f, "Lakshmi", 8521, 8522, 8523)
+			|| (h != null && h.HasStatus(false, StatusID.Chanchala_1410) && (IsCastResolving(h, 3f, "Lakshmi", 8519)
+				|| (IsCastResolving(h, 3f, "Lakshmi", 8540, 8541) && CastReachesPlayer(h))
+				|| (IsCastResolving(h, 3f, "Lakshmi", 8542, 8543) && h.CastTargetObjectId == Player.Object?.GameObjectId))));
 	}
 
 	private static bool IsCastResolving(IBattleChara? hostile, float seconds, string source, params ReadOnlySpan<uint> castIds)

@@ -56,6 +56,7 @@ allgemeinen Regel steht.
 | PvP | `25`; Abweichungen von den Regeln für alle Jobs dort, die Regeln selbst in `03` |
 | Dungeon, Pull | `09` („Die Abwehr im Pull“), `01` („Feindseligkeit im Pull: Patronen in der Fläche“) |
 | Savage, High-End | `03` („Tinktur nur in schwierigen Kämpfen“), `13` (gelernte Flächen und Tankbuster) |
+| Kämpfe mit eigener Sonderaktion oder Ausnahme (Agrias, Lakshmi, M10S, M11S) | `03` („Sonderaktionen und Ausnahmen einzelner Kämpfe“) |
 | Unreal | `07` („Heilziele außerhalb der Gruppe: Figuren, die nur Einzelheilung besiegt“), `03` („Limit Break allein“) |
 | Occult Crescent, Eureka, Bozja | `11` („Tote, die nur die Wiederbelebung des Inhalts aufhebt“), `07` („Die Füllheilung: heilen, wenn nichts anderes zu tun ist“), `08` („Der Verbraucher: vorausberechnete Gesundheit statt zweiter Mechanismus“, Heilschwellen der Inhaltsrotationen), `10` (Occult Falcon), `03` („Welche Aktion bewegt, sagen die Blätter“, Phantomjobs; „Der Burst des Jobs als Uhr“, „Ein Verstärker, der ihm folgt: Phantom Aim“, „Sternenregen vor einer laufenden Phantom-Genesung“) |
 

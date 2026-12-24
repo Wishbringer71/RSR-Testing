@@ -42712,6 +42712,17 @@ Konzept 03 den Anfang des Punkts „Wann“ entfernt (mein Bearbeitungsskript er
 *Gegen die Wiederholung:* Der Skill `upload-auswertung` verlangt vor der ersten Zählung, die Dateien nach Inhalt zu vereinzeln. *Optionen:* nichts (kommt wieder), ein Prüfskript in der CI (die Mitschnitte liegen nie im Repository, es sähe sie nicht), der Schritt im Skill – gewählt.
 *Prüfgrad:* Messung. Kein Verhalten im Kampf geändert.
 
+### A1486 · Sonderfälle einzelner Kämpfe geprüft: Schild gegen alle drei Angriffe in Orbonne, Vril nur, wo es nützt (24.12.2026)
+
+*Frage:* Stimmen die Sonderfälle von Upstream für Agrias, Lakshmi, M10S, M11S und den Lich mit ihren Kämpfen überein?
+*Agrias, am ACT-Mitschnitt vom 07.12.2026 (24 Spieler):* RSR setzte den Himmlischen Schild nur gegen Klinge des Urteils. Gegen Tödlicher Hieb der zwei Schwertritter fehlte er: Beide trafen die eigene Figur für 11.853 und 13.298 bei 20.596 LP, sie starb. Der Schild blockte alle drei Wirken bis 42° neben der Blickrichtung, ab 52° keines. *Jetzt:* Schild gegen Klinge des Urteils, Tödlicher Hieb und, bei Verbindung mit Agrias, Göttliche Zerstörung; nur wenn der Wirkende vorn steht; vor den Minderungen der Gruppe; danach keine Aktion bis zum Einschlag. Das Himmlische Schwert ging nur bei höchstens 12,5° neben der Blickrichtung und 6 Yalm von der Mitte; es trifft bis 63° und bis zum Rand der Figur: jetzt 60° und mit Trefferradius.
+*Im Kampf:* zwei Treffer von zusammen über 100 % der LP werden zu einem oder keinem; Schilde und Fallen fallen früher. *Preis:* ein GCD je Schild; ein Schritt der Figur bricht ihn.
+*Lakshmi:* Die schwere Fassung gibt drei Ladungen Vril, die selten zurückkommen; RSR gab sie an jedes Stotram und bei Strom des Lichts bei der ganzen Gruppe statt beim getroffenen Tank. Pfad des Lichts (8539) hat keine Wirkzeit, der Eintrag griff nie. *Jetzt* zählen Stotram, Flut und Strom des Lichts nur unter Chanchala und nur, wenn sie dich treffen. Neu in beiden Fassungen: Vril nach Jagadishwari, der die Lockende Umarmung folgt, die ohne Vril tötet; in der leichten Fassung dazu das zweite Stotram. *Quellen:* consolegameswiki (wörtlich), BossModReborn e12406745. FFLogs führt die Berichte dieses Kampfes nur für Abonnenten.
+*M11S:* an drei FFLogs-Berichten bestätigt: alle auf 1 LP, nächster Treffer 15 s später. *M10S:* beide Gegner 0,7 s nach dem Wirken nicht angreifbar; Bilanz nahezu null, bleibt. *Lich:* einmaliger Auftragskampf, Wirkzeiten 6,0 und 5,4 s im Blatt bestätigt; der Kommentar nannte 46427 falsch, berichtigt.
+*Falsifikation:* kein Defekt – widerlegt durch den Tod im Mitschnitt; Option falsch – ein Schild ohne passende Blickrichtung kostet einen GCD ohne Schutz, deshalb die Winkelprüfung; ausgeliefert, und nichts ändert sich – möglich, wenn beide Ritter seitlich stehen, die Spur nennt dann den Winkel.
+*Ungeprüft:* dass Jagadishwari auch in der schweren Fassung vorausgeht. *Vorhersage:* `heavenly-shield-answers`: In Orbonne erscheint „heavenly shield against“ auch für #14430.
+*Prüfgrad:* Mitschnitt, Compile, Prüfskripte. Im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

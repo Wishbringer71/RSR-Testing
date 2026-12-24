@@ -4676,6 +4676,127 @@
    "status": "exception",
    "loop": "A1484",
    "reason": "Counter of the fork's own import steps, not a game quantity."
+  },
+  {
+   "file": "RotationSolver/Engine/State/DataCenter.Combat.cs",
+   "code": "return AnyHostile(static h => IsCastResolving(h, 3f, \"Lakshmi\", 9349, 9374));",
+   "values": [
+    "3",
+    "9349",
+    "9374"
+   ],
+   "status": "exception",
+   "loop": "A1486",
+   "reason": "Upstream's lead of three seconds before the landing; the ids are casts of Lakshmi from the Action sheet, named in concept 03."
+  },
+  {
+   "file": "RotationSolver/Engine/State/DataCenter.Combat.cs",
+   "code": "return EmanationEX && AnyHostile(static h => IsCastResolving(h, 3f, \"Lakshmi\", 8521, 8522, 8523)",
+   "values": [
+    "3",
+    "8521",
+    "8522",
+    "8523"
+   ],
+   "status": "exception",
+   "loop": "A1486",
+   "reason": "Upstream's lead of three seconds before the landing; the ids are casts of Lakshmi from the Action sheet, named in concept 03."
+  },
+  {
+   "file": "RotationSolver/Engine/State/DataCenter.Combat.cs",
+   "code": "|| (h != null && h.HasStatus(false, StatusID.Chanchala_1410) && (IsCastResolving(h, 3f, \"Lakshmi\", 8519)",
+   "values": [
+    "3",
+    "8519"
+   ],
+   "status": "exception",
+   "loop": "A1486",
+   "reason": "Upstream's lead of three seconds before the landing; the ids are casts of Lakshmi from the Action sheet, named in concept 03."
+  },
+  {
+   "file": "RotationSolver/Engine/State/DataCenter.Combat.cs",
+   "code": "|| (IsCastResolving(h, 3f, \"Lakshmi\", 8540, 8541) && CastReachesPlayer(h))",
+   "values": [
+    "3",
+    "8540",
+    "8541"
+   ],
+   "status": "exception",
+   "loop": "A1486",
+   "reason": "Upstream's lead of three seconds before the landing; the ids are casts of Lakshmi from the Action sheet, named in concept 03."
+  },
+  {
+   "file": "RotationSolver/Engine/State/DataCenter.Combat.cs",
+   "code": "|| (IsCastResolving(h, 3f, \"Lakshmi\", 8542, 8543) && h.CastTargetObjectId == Player.Object?.GameObjectId))));",
+   "values": [
+    "3",
+    "8542",
+    "8543"
+   ],
+   "status": "exception",
+   "loop": "A1486",
+   "reason": "Upstream's lead of three seconds before the landing; the ids are casts of Lakshmi from the Action sheet, named in concept 03."
+  },
+  {
+   "file": "RotationSolver/Rotations/Duties/OrbonneRotation.cs",
+   "code": "var halfAngleRad = 60 * Math.PI / 180.0;",
+   "values": [
+    "60",
+    "180.0"
+   ],
+   "status": "exception",
+   "loop": "A1486",
+   "reason": "The sheet gives the cone no angle; 28 hits up to 63 degrees and a miss at 66 in a fight of 24 players."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/EncounterGuard.cs",
+   "code": "private const uint JudgmentBlade = 14423;",
+   "values": [
+    "14423"
+   ],
+   "status": "exception",
+   "loop": "A1486",
+   "reason": "Id of an enemy action from the Action sheet; no game value is derived from it."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/EncounterGuard.cs",
+   "code": "private const uint MortalBlow = 14430;",
+   "values": [
+    "14430"
+   ],
+   "status": "exception",
+   "loop": "A1486",
+   "reason": "Id of an enemy action from the Action sheet; no game value is derived from it."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/EncounterGuard.cs",
+   "code": "private const uint DivineRuination = 14424;",
+   "values": [
+    "14424"
+   ],
+   "status": "exception",
+   "loop": "A1486",
+   "reason": "Id of an enemy action from the Action sheet; no game value is derived from it."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/EncounterGuard.cs",
+   "code": "private const uint Jagadishwari = 9026;",
+   "values": [
+    "9026"
+   ],
+   "status": "exception",
+   "loop": "A1486",
+   "reason": "Id of an enemy action from the Action sheet; no game value is derived from it."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/EncounterGuard.cs",
+   "code": "private const double ShieldHalfAngle = Math.PI / 4;",
+   "values": [
+    "4"
+   ],
+   "status": "exception",
+   "loop": "A1486",
+   "reason": "The action text only says frontal; blocked up to 42 degrees, not from 52 on, in a fight of 24 players."
   }
  ]
 }

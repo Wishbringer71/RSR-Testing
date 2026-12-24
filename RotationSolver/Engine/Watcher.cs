@@ -214,6 +214,8 @@ public static partial class Watcher
 			NoCastingStatusHelper.ObserveHitOnSelf(set, playerObject.GameObjectId);
 			// A783: whether a gaze RSR turned for still harmed the player.
 			GazeWatch.ObserveLanding(set);
+			// Concept 03, "Sonderaktionen und Ausnahmen einzelner Kämpfe" (A1486): what comes before Lakshmi's Alluring Embrace.
+			EncounterGuard.ObserveLanding(set);
 			// Concept 03, "Arenagrenzen ohne BossMod-Modul" (A935): a death wall's ring on a party member, the first contact with the arena's edge.
 			ArenaEdgeWatch.ObserveLanding(set);
 			// Concept 03, F, K3 (A904): the raid buffs of the other members, for when the group's next window comes.

@@ -33,7 +33,7 @@ public partial class CustomRotation
 			return null;
 		}
 
-		if (DataCenter.Orbonne && IsLastAction(ActionID.HeavenlyShieldPvE) && DataCenter.IsAgriasCastingSpecialIndicator())
+		if (EncounterGuard.HoldsHeavenlyShield())
 		{
 			return null;
 		}

@@ -216,12 +216,6 @@ Ort: WrathCombo (Klon, PvP-Dateien je Job) gegen `<JOB>_Default.PVP.cs`.
 Nächster Schritt: je Job abgleichen wie in Konzept 15 für PvE; Ergebnis in Konzept 25, „PvP: Quellen“.
 Konzept 15, „Antwort“; Konzept 25, „PvP: Quellen“.
 
-### Begegnungsspezifische Sonderfälle von Upstream ungeprüft · N, U
-
-Die Sonderfälle für M10S, M11S, Orbonne, Lakshmi und Lich in `DataCenter` sind gelesen, nicht gegen ihre Kämpfe
-geprüft (Konzept 19, Zeile „`DataCenter`, inhaltlich“). Nächster Schritt: je Sonderfall das BossMod-Modul und, wo
-vorhanden, einen FFLogs-Report des Kampfes dagegenhalten; was nicht stimmt, als Defekt erfassen.
-
 ## Technische Schuld
 
 Ohne Wirkung im Kampf oder bewusst eingegangen; je Kosten und Auflösungsbedingung.

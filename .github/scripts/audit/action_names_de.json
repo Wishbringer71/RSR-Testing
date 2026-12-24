@@ -2220,6 +2220,22 @@
       "kind": "action",
       "source": "game data, xivapi v2 Action 16499 language=de, 2026-12-19",
       "note": "Machinist, shares recast group 5 with Drill (Konzept 03, \"Bereit, aber nicht genutzt\")."
+    },
+    {
+      "de": "Himmlischer Schild",
+      "en": "Heavenly Shield",
+      "identifier": "HeavenlyShieldPvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 14415 language=de, 2026-12-24",
+      "note": "Duty action against Agrias (Konzept 03, \"Sonderaktionen und Ausnahmen einzelner Kämpfe\")."
+    },
+    {
+      "de": "Himmlisches Schwert",
+      "en": "Heavenly Sword",
+      "identifier": "HeavenlySwordPvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 14414 language=de, 2026-12-24",
+      "note": "Duty action against Agrias (Konzept 03, \"Sonderaktionen und Ausnahmen einzelner Kämpfe\")."
     }
   ]
 }
