@@ -7439,6 +7439,49 @@ Phantom Aim“).
   der Pause wirklich; Zeile „downtime hold: Name waits - pause in X s for Y s, its window is N s“ mit beiden Summen,
   Vorhersage `downtime-hold-weighed`.
 
+### Der eigene Verstärker spät im GCD
+
+*Stand:* gebaut (A1475, `LateBuff`, `CustomRotation_LateBuff.cs`); im Spiel nicht beobachtet.
+
+*Problem:* Ein Verstärker von 20 s deckt bei 2,42 s GCD acht GCDs, wenn er gleich nach dem GCD fällt, und neun, wenn er erst nach der
+Hälfte des GCD fällt: Seine Uhr beginnt mit der Wirkung, und der neunte GCD beginnt dann noch vor ihrem Ende. RSR drückt sofort.
+
+*Grundlagen:*
+- The Balance nennt für No Mercy drei Bereiche (Gunbreaker Basic Guide, Stand Patch 7.4, 17.12.2025, wörtlich gelesen 24.12.2026): bei 2,48 bis
+  2,50 s früh, bei 2,45 bis 2,47 s abwechselnd, bei 2,40 bis 2,44 s spät.
+- Zwischen Druck und Status liegen 0,624 s im Median (No Mercy, Lance Charge, Fight or Flight; 10. bis 90. Hundertstel 0,62 bis 0,67),
+  bei Raging Strikes 0,535 s, bei Riddle of Fire 0 s (30 Mitschnitte, 2.921 Einsätze).
+- In ununterbrochenen Fenstern stimmt die Zahl der gedeckten GCDs in 139 von 168 Fällen mit der Rechnung aus Landung, Dauer und GCD überein.
+
+*Regel:*
+- *Wann es sich lohnt:* Es gibt im GCD einen Augenblick, ab dem ein GCD mehr hineinpasst, er liegt hinter dem frühesten Druck und mindestens 0,1 s
+  vor der Mitte des Rests, in dem der Verstärker den nächsten GCD nicht verschiebt; und der Aufschub je Einsatz bleibt unter
+  einem halben GCD. Der Aufschub ist die Zeit, um die die Abklingzeit vor derselben Stelle des GCD endet: bei 2,44 s 1,0 s, bei 2,45 s 1,25 s.
+- *Was geschieht:* Der Verstärker fällt in der Mitte zwischen diesem Augenblick und dem letzten möglichen Druck. Bis dahin gehen andere Fähigkeiten,
+  solange ihre Sperre vor dem letzten Druck endet; danach keine Angriffsfähigkeit mehr. Heilung, Abwehr und Wiederbelebung gehen immer.
+- *Für wen:* jeder eigene Verstärker, der nur dir gilt (*Was ein Fenster ist*, K1) und dessen Status auf dir liegt: No Mercy, Fight or Flight,
+  Lance Charge, Raging Strikes, Riddle of Fire. Einer für die Gruppe wartet nicht, sonst verschöbe er sich gegen die Raidbuffs
+  der anderen. Läuft schon ein anderes eigenes Fenster, wartet er auch nicht.
+- *Nicht:* in PvP, ohne laufenden GCD und in einem GCD abweichender Länge (nach einem Finale des Tänzers).
+- *Selbstmessung:* Den Verzug zwischen Druck und Status misst RSR bei jedem Einsatz; vor dem ersten geht der Verstärker sofort.
+
+*Modell* (`late_buff_model.py`, GCD 1,90 bis 2,50 s, Abklingzeit 60 und 120 s): In jeder Lage, in der die Regel wartet, gewinnt sie 0,88 bis 0,98 GCDs je
+Einsatz. Ein Verstärker von 20 % auf einen GCD sind bei No Mercy rund 90 Potenz je Minute (0,55 %), bei Fight or Flight 0,7 %, bei Lance Charge 0,3 %.
+
+| Option | Wirkung | Urteil |
+|---|---|---|
+| Nichts ändern | Bei 2,40 bis 2,44 s fehlt in jedem Fenster ein GCD | verworfen |
+| Immer spät | Bei 2,46 bis 2,50 s rutscht der Einsatz oft einen GCD weiter; bis 1,4 GCDs Verlust je Einsatz | verworfen |
+| Nur für No Mercy, nach den Zahlen des Guides | Dieselbe Lage bleibt bei Paladin, Dragoon und Barde offen; andere Laufzeit, falsche Grenze | verworfen |
+| Rechnung aus GCD, Laufzeit, Abklingzeit und gemessenem Verzug | wartet nur, wo es gewinnt | gebaut |
+
+- *Schwächen und Bedrohungen:* Eine zweite Angriffsfähigkeit im selben GCD kann um einen GCD weiterrutschen; sie geht dann im Fenster. Läufst du
+  im neunten GCD vom Gegner weg, bringt er nichts; verloren ist dann höchstens der Aufschub, unter einem halben GCD je Einsatz.
+- *Falsifikation:* (1) *Kein Defekt:* Bei 2,50 s stimmt das; bei Ausrüstung mit Tempo nicht. (2) *Option falsch:* Der Aufschub könnte am Kampfende
+  einen Einsatz kosten; er wächst in zehn Minuten auf höchstens zehnmal einen halben GCD, und das Modell zählt ihn als Anteil eines Einsatzes mit.
+  (3) *Nichts ändert sich:* Bei 2,45 bis 2,50 s, bei Riddle of Fire (zwischen 1,93 und 2,00 s GCD passt der Druck nicht mehr) und in jedem ersten Einsatz nach dem
+  Start stimmt das. *Tragende Annahme:* Der Druck landet, wo er geplant ist; Zeile „late buff: Name went at … s of the GCD“, Vorhersage `late-buff-covers-one-more`.
+
 ### K2 – Kampfende: Grundlagen
 
 *Stand:* gebaut (A916).

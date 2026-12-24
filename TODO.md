@@ -120,14 +120,13 @@ Konzept 01, RDM, „Mana vor Embolden“.
 
 ### Abgleich mit The Balance: ungeprüfte Punkte · N
 
-Ob No Mercy (Revolverklinge) an der Einwebposition fällt, die The Balance je GCD-Geschwindigkeit nennt, und ob Barde
-(Bloodletter nicht bei drei Ladungen) und Pictomancer (Musen nicht überlaufen) über die Ladungsregeln hinaus mit The
-Balance übereinstimmen, ist ungeprüft; weicht eine ab, fehlt in jedem Fenster Schaden, ohne dass der Abgleich es zeigt.
-Ort: Abgleich der Revolverklinge, des Barden und des Pictomancers mit The Balance.
-Beim Pictomancer dazu die Bausteine aus Upstreams `BeirutaPCT` prüfen: Hämmer für Starry Muse aufheben, wenn sie es
+Ob der Pictomancer (Musen nicht überlaufen) über die Ladungsregeln hinaus mit The Balance übereinstimmt, ist ungeprüft;
+weicht er ab, fehlt in jedem Fenster Schaden, ohne dass der Abgleich es zeigt.
+Ort: Abgleich des Pictomancers mit The Balance.
+Dazu die Bausteine aus Upstreams `BeirutaPCT` prüfen: Hämmer für Starry Muse aufheben, wenn sie es
 erreichen; Motive malen, bevor eine Muse voll steht; Rainbow Drip, wenn der Boss gleich fällt.
-Nächster Schritt: die Guides der drei Jobs lesen und gegen die Konzeptstellen halten; dann Code.
-Konzept 14, „Tanks“ und „Schadensausteiler: Ressourcen und Buffs“.
+Nächster Schritt: den Guide lesen und gegen die Konzeptstelle halten; dann Code.
+Konzept 14, „Schadensausteiler: Ressourcen und Buffs“.
 
 ### Heilung: „Heilen, wo die Heilung ganz trifft“ als wählbare Haltung · N
 

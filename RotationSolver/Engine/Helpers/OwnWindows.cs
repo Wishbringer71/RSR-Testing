@@ -11,6 +11,16 @@ internal static class OwnWindows
 	private static int _level;
 	private static readonly List<(IBaseAction Action, float Lasts)> _windows = [];
 
+	/// <summary>The windows of the running rotation, each with the seconds it lasts.</summary>
+	internal static List<(IBaseAction Action, float Lasts)> All
+	{
+		get
+		{
+			Sync();
+			return _windows;
+		}
+	}
+
 	/// <summary>Whether another window than <paramref name="action"/>'s runs: they belong to one burst.</summary>
 	internal static bool AnotherRuns(IBaseAction action)
 	{

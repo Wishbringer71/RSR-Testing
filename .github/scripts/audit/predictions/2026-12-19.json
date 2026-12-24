@@ -580,6 +580,13 @@
   "match": "reach hold: .+ \\(([0-9]+[.,][0-9] s of own damage against [0-9]+[.,][0-9] s now|the fall of the target is not known yet)\\) waits - no enemy within [0-9]+ y, (alone|in a group)$"
  },
  {
+  "id": "late-buff-covers-one-more",
+  "archive": "A1475",
+  "kind": "each",
+  "situation": "late buff: .+ went at ",
+  "match": "late buff: .+ went at [0-9]+[.,][0-9]+ s of the GCD, landed after [0-9]+[.,][0-9]+ s - 1 GCD\\(s\\) more under it$"
+ },
+ {
   "id": "bell-follow-up-not-chosen",
   "archive": "A1207",
   "kind": "absent",

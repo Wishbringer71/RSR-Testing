@@ -88,6 +88,7 @@ internal static class MajorUpdater
 		Run("TankbusterMarkerWatch.Update", TankbusterMarkerWatch.Update);
 		Run("TankSwapWatch.Update", TankSwapWatch.Update);
 		Run("TankbusterForecast.Update", TankbusterForecast.Update);
+		Run("LateBuff.Update", LateBuff.Update);
 		Run("StunWatch.Update", StunWatch.Update);
 		Run("NightmareWatch.Update", NightmareWatch.Update);
 		Run("SleepInterruptWatch.Update", SleepInterruptWatch.Update);

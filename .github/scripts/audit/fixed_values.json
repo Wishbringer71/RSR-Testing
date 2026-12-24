@@ -4524,6 +4524,46 @@
    "status": "exception",
    "loop": "A1468",
    "reason": "Median surplus of the own damage per second inside twelve own damage windows in 30 logs (0.29 to 1.09), the buff taken out. The value of the job itself would gain 0.009 s of damage per downtime over the median (burst_downtime_model.py, regret)."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/LateBuff.cs",
+   "code": "private const float LeastRoom = 0.1f;",
+   "values": [
+    "0.1"
+   ],
+   "status": "exception",
+   "loop": "A1475",
+   "reason": "room for the scatter of the landing (P10 to P90 0.05 s) and for a GCD the recast divides evenly; late_buff_model.py: 0.05 to 0.15 change the gain by a tenth"
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/LateBuff.cs",
+   "code": "private const float MostDrift = 0.5f;",
+   "values": [
+    "0.5"
+   ],
+   "status": "exception",
+   "loop": "A1475",
+   "reason": "break-even of a moved use against one GCD more; late_buff_model.py: 0.5 to 0.7 gain the same within a tenth, and 0.5 meets the range of the guide"
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/LateBuff.cs",
+   "code": "private const float Rounding = 0.0001f;",
+   "values": [
+    "0.0001"
+   ],
+   "status": "exception",
+   "loop": "A1475",
+   "reason": "float rounding of a recast over the GCD, no game value"
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/LateBuff.cs",
+   "code": "var room = (last - first) / 2f;",
+   "values": [
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1475",
+   "reason": "the middle of the range, no game value"
   }
  ]
 }

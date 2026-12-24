@@ -108,7 +108,8 @@ public partial class CustomRotation
 		{
 			return true;
 		}
-		if (!DataCenter.MergedStatus.HasFlag(AutoStatus.NoCasting) && EmergencyAbility(nextGCD, out act))
+		if (!DataCenter.MergedStatus.HasFlag(AutoStatus.NoCasting) && EmergencyAbility(nextGCD, out act)
+			&& WithLateBuff(EmergencyAbility, nextGCD, ref act))
 		{
 			return true;
 		}
@@ -477,7 +478,7 @@ public partial class CustomRotation
 		{
 			return true;
 		}
-		if (HasHostilesInRange && AttackAbility(nextGCD, out act))
+		if (HasHostilesInRange && AttackAbility(nextGCD, out act) && WithLateBuff(AttackAbility, nextGCD, ref act))
 		{
 			return true;
 		}

@@ -177,6 +177,11 @@ public readonly partial struct ActionBasicInfo
 			return false;
 		}
 
+		if (LateBuff.Held == ID)
+		{
+			return true;
+		}
+
 		if (!DataCenter.HasHostilesInRange && !DataCenter.IsPvP && IsOwnDamageWindow(out var lasts, out var comesBack)
 			&& DowntimeHold.Waits(_action, lasts, comesBack, 0f, DataCenter.DefaultGCDTotal, DataCenter.HasHostilesInMaxRange, out var reason))
 		{
