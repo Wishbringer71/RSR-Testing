@@ -422,15 +422,18 @@ public static partial class ObjectHelper
 
 		foreach ((var time, var hpRatiosDict) in DataCenter.RecordedHP)
 		{
-			if (hpRatiosDict != null && hpRatiosDict.TryGetValue(objId, out var ratio) && ratio != 1f)
+			if (hpRatiosDict != null && hpRatiosDict.TryGetValue(objId, out var ratio))
 			{
 				// The fall is measured from the last time the member stood this high: a sample at or above the start moves
 				// it on. Kept at the first one, a hard first hit of a pull left every later level above it, and no fall
-				// was seen for the four minutes that sample stayed in the history (A356).
+				// was seen for the four minutes that sample stayed in the history (A356). Full health counts like any other
+				// level, and the mean takes only samples since the start: otherwise a member who stood full for a minute and
+				// then dropped was measured from an old level just below full, over all that time (A1543).
 				if (startTime == DateTime.MinValue || ratio >= initialHpRatio)
 				{
 					startTime = time;
 					initialHpRatio = ratio;
+					wCount = 0;
 				}
 
 				if (wCount < movingAverageWindow)

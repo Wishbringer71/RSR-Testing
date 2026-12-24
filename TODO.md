@@ -28,10 +28,6 @@ Code-Review; was diese finden, kommt wieder hierher und in dieselbe Reihenfolge,
 
 ## Defekte
 
-### Vorausrechnung der LP überspringt volle LP · N
-`ComputeTTK` lässt Proben mit 100 % aus. Nach einer Zeit bei vollen LP rechnet sie den Fall ab einem alten Stand kurz unter voll und
-sieht ihn um ein Vielfaches zu langsam. Nächster Schritt: Varianten im Heilmodell, dann Umbau. Konzept 08.
-
 ### Tiefe Gewölbe: zweiter gleicher Stein gilt als abgelehnt · N
 Liegen zwei gleiche Steine nebeneinander, liest RSR den nachgerückten als „nicht genommen“ und sperrt ihn bis Kampfende. Ort:
 `DeepDungeonStones`. Nächster Schritt: Loop. Konzept 23.

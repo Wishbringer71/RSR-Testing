@@ -43269,6 +43269,22 @@ Konzept 03 den Anfang des Punkts „Wann“ entfernt (mein Bearbeitungsskript er
 
 *Prüfgrad:* Messung der Restzeit aus A1058, Code, Compile. Im Spiel nicht beobachtet.
 
+### A1543 · Die Vorausrechnung der LP zählt auch Sekunden bei voller Gesundheit (24.12.2026)
+
+*Befund:* `ObjectHelper.ComputeTTK` übersprang Proben mit 100 %. Stand ein Mitglied lange voll und nahm dann einen großen Treffer, rechnete RSR
+den Abfall von einem alten Stand knapp unter voll über die ganze Zeit und sah ihn um ein Vielfaches zu langsam: Die Warnung vor dem
+nächsten Treffer blieb aus.
+*Behoben:* Volle Sekunden zählen; der Abfall beginnt, wo das Mitglied zuletzt voll stand. Der gewogene Mittelwert beginnt mit dem neuen Bezugspunkt.
+*Gemessen* an 27 Mitschnitten (1,28 Mio. Mitgliedssekunden): Fälle auf 15 % oder tiefer binnen 4 s sieht RSR beim Tank in 24 statt 14 % der Sekunden
+voraus, bei den übrigen in 15 statt 6 %.
+*Modell* (`heal_policy_model.py --full-samples`, 6000 Kämpfe je Lage, Tote je 100 Kämpfe): Treffer auf zwei bis sechs Mitglieder 76 statt 88, Leichtgruppe
+1,3 statt 2,0, Raid 2,8 statt 3,1. Alle Modelltabellen, die auf der Vorausrechnung stehen (Konzepte 07, 08, 09, 18), sind neu gerechnet; keine
+Entscheidung kippt. Bei 25 % mehr Schaden am Tank liegt die Rückhaltelinie von 30 % mit 13,2 Toten über der von 25 % (10,6), innerhalb der Streuung.
+*Verworfen:* erst nach zwei getrennten Abfällen rechnen (101 statt 73 Tote bei Teiltreffern), Korrekturfaktor höchstens 2 (Raid 3,3 statt 2,6),
+gleich viele Heilzauber über höhere Schwellen (82 statt 76).
+*Preis:* 0,7 bis 5 Heilzauber mehr je Kampf und Heiler; bei mindestens 60 % Gesundheit gilt ein Mitglied 15 statt 5 s je Stunde als kritisch.
+*Prüfgrad:* Messung an Mitschnitten, Modell mit Selbsttest, Compile; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

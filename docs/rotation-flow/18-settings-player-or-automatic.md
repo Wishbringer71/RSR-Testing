@@ -280,34 +280,35 @@ Prüfung).
   bezahlt von Afflatus miseriae) und Assise, eine Schadensfähigkeit auf ihrer Abklingzeit (84–97 %).
 - **Im Modell** (`heal_policy_model.py --rules`; ein Heiler in der Leichtgruppe, zwei in der Vollgruppe; Treffer je Lage
   zufällig; die Heilung vor dem angekündigten Treffer und die Hilfe vor dem Tankbuster wie im Plugin; natürliche
-  Regeneration wie gemessen; 6000 Kämpfe von 180 s je Lage auf denselben Zufallszahlen, gerechnet 23.12.2026) ist keine
+  Regeneration wie gemessen; 6000 Kämpfe von 180 s je Lage auf denselben Zufallszahlen, gerechnet 24.12.2026) ist keine
   Messregel in jeder Lage mindestens so gut wie die festen Schwellen bei gleichem Preis. Tote je 100 Kämpfe, daneben die
-  Heilzauber je Kampf über alle Heiler; der Standardfehler der Differenz zu den festen Schwellen liegt bei höchstens 0,5
-  in der Leichtgruppe, 0,4 im Raid und 1,8 bei Treffern auf einen Teil (für „nur bei Gefahr“ 1,4, 2,0 und 2,6):
+  Heilzauber je Kampf über alle Heiler; der Standardfehler der Differenz zu den festen Schwellen liegt bei höchstens 0,6
+  in der Leichtgruppe, 0,3 im Raid und 1,4 bei Treffern auf einen Teil (für „nur bei Gefahr“ 1,6, 2,1 und 2,1):
 
   | Regel | Leichtgruppe, Treffer ohne Vorwarnung | Raid | Vollgruppe, Treffer auf zwei bis sechs | Überheilung (dieselbe Folge) |
   |---|---|---|---|---|
-  | feste Schwellen | 4,9 · 22,2 | 5,2 · 24,8 | 104 · 41,5 | 4 · 18 · 29 % |
-  | um 10 Punkte höher | 1,0 · 24,5 | 3,2 · 29,1 | 84 · 48,7 | 8 · 24 · 39 % |
-  | um 20 Punkte höher | 0,2 · 27,4 | 2,4 · 36,4 | 76 · 55,8 | 19 · 38 · 51 % |
-  | heilen, wo die Heilung ganz trifft | 0,2 · 26,2 | 2,2 · 32,2 | 75 · 51,2 | 15 · 33 · 41 % |
-  | dasselbe nur mit Fähigkeiten und Lilien | 2,7 · 23,7 | 3,0 · 27,7 | 99 · 44,4 | 9 · 24 · 33 % |
-  | gelernte Startschwelle je Mitglied | 6,7 · 20,6 | 3,7 · 28,7 | 99 · 43,4 | 4 · 24 · 31 % |
-  | feste Schwellen, Fläche statt Einzelheilung, wo sie mehr heilt | 2,0 · 20,3 | 3,1 · 22,9 | 88 · 38,0 | 10 · 24 · 36 % |
-  | nur bei Gefahr | 68 · 17,7 | 57 · 22,8 | 162 · 35,2 | 4 · 20 · 29 % |
+  | feste Schwellen | 5,1 · 22,4 | 3,8 · 26,8 | 82 · 45,5 | 5 · 21 · 35 % |
+  | um 10 Punkte höher | 0,4 · 25,3 | 2,6 · 30,0 | 77 · 48,0 | 10 · 25 · 40 % |
+  | um 20 Punkte höher | 0,0 · 28,2 | 2,2 · 34,5 | 76 · 49,1 | 21 · 34 · 45 % |
+  | heilen, wo die Heilung ganz trifft | 0,3 · 26,8 | 2,2 · 32,7 | 75 · 48,6 | 15 · 33 · 39 % |
+  | dasselbe nur mit Fähigkeiten und Lilien | 1,8 · 24,6 | 2,8 · 29,4 | 82 · 46,4 | 10 · 27 · 36 % |
+  | gelernte Startschwelle je Mitglied | 6,6 · 20,9 | 3,1 · 27,8 | 82 · 44,8 | 4 · 24 · 35 % |
+  | feste Schwellen, Fläche statt Einzelheilung, wo sie mehr heilt | 1,3 · 21,5 | 2,8 · 26,0 | 76 · 42,8 | 12 · 27 · 39 % |
+  | nur bei Gefahr | 85 · 17,1 | 52 · 25,4 | 130 · 40,0 | 3 · 22 · 31 % |
 
   Im Dungeon stirbt unter keiner Regel jemand; am Boss mit nur angekündigten Treffern unter keiner außer der gelernten
-  Schwelle (0,2) und „nur bei Gefahr“ (6,0).
+  Schwelle (0,2) und „nur bei Gefahr“ (8,4).
   - „Heilen, wo die Heilung ganz trifft" (sein Bild wörtlich) ist so sicher wie um 20 Punkte höhere Schwellen und braucht
-    dafür 1 bis 5 Heilzauber weniger je Kampf bei 4 bis 10 Punkten weniger Überheilung (im Dungeon 12 mehr). Gegen die
-    festen Schwellen kostet es bis zu 10 Heilzauber und 14 bis 30 Punkte genutzte Regeneration. Die Messgröße ist also keine neue
+    dafür 0,5 bis 2 Heilzauber weniger je Kampf bei bis zu 6 Punkten weniger Überheilung (im Raid gleich viel, im Dungeon 5 mehr). Gegen die
+    festen Schwellen kostet es bis zu 6 Heilzauber und 4 bis 20 Punkte genutzte Regeneration. Die Messgröße ist also keine neue
     Fähigkeit, sondern dieselbe Haltung zum Risiko zu einem kleineren Preis; die Haltung wählt er mit den Schwellen.
   - Eine aus den bisherigen Treffern je Mitglied gelernte Startschwelle ist im Raid sicherer, in der Leichtgruppe
     gefährlicher: Bis zum ersten großen Treffer setzt sie zu tief an. Nur bei Gefahr zu heilen kostet überall Tote.
-  - Aufstocken nur mit kostenlosen Mitteln – Fähigkeiten und Lilien, wo sie ganz treffen – ist sicherer als die festen
-    Schwellen und kostet außerhalb des Dungeons trotzdem 1 bis 3 Heilzauber: Was früh fällt, fehlt später und wird mit Zaubern ersetzt. In der
-    Leichtgruppe und bei Treffern auf einen Teil ist es weniger sicher als um 10 Punkte höhere Schwellen. Fähigkeiten nur
-    bei vollen Ladungen zu verbrauchen, ändert nichts (im Rauschen).
+  - Aufstocken nur mit kostenlosen Mitteln – Fähigkeiten und Lilien, wo sie ganz treffen – ist in der Leichtgruppe und im Raid sicherer als die festen
+    Schwellen, bei Treffern auf einen Teil nicht, und kostet außerhalb des Dungeons trotzdem 1 bis 3 Heilzauber: Was früh fällt, fehlt später und wird mit Zaubern ersetzt. In keiner
+    Lage ist es so sicher wie um 10 Punkte höhere Schwellen. Fähigkeiten schon
+    bei vollen Ladungen zu verbrauchen, bringt neben der Flächenregel nichts über die Streuung hinaus (6000 Kämpfe: Treffer auf einen
+    Teil 74,7 statt 76,4 Tote ± 1,1, sonst höchstens 0,03 Unterschied, gleich viele Heilzauber).
   - Die festen Schwellen mit der Regel „Die Fläche statt der Einzelheilung, wo sie mehr heilt“ (Konzept 07, A1481) sind in
     jeder Lage mindestens so sicher wie ohne sie und kosten außerhalb des Dungeons weniger Heilzauber. So gelten sie im
     Plugin; die erste Zeile der Tabelle ist der Vergleich ohne diese Regel.
@@ -316,8 +317,9 @@ Prüfung).
   den Schwellen selbst wählt (seine Vorgabe, die Einstellungen zu belassen).
   *Auch nicht als wählbare Haltung* (A1481): Mit der Flächenregel erreichen die vorhandenen Regler dieselbe Sicherheit
   billiger. Alle vier Startschwellen um 10 Punkte höher (Einzelziel: Fähigkeit 80, Zauber 75; Fläche: Fähigkeit 85,
-  Zauber 75) gegen „Heilen, wo die Heilung ganz trifft“, je 2000 Kämpfe, Tote · Heilzauber: Leichtgruppe 0,3 · 23,3
-  gegen 0,2 · 26,1; Raid 2,6 · 29,3 gegen 2,3 · 32,0; Treffer auf einen Teil 79 · 47,5 gegen 80 · 51,1. Eine eigene
+  Zauber 75) gegen „Heilen, wo die Heilung ganz trifft“, je 2000 Kämpfe, Tote · Heilzauber: Leichtgruppe 0,3 · 24,7
+  gegen 0,5 · 26,7; Raid 2,2 · 30,8 gegen 2,0 · 32,6; Treffer auf einen Teil 78 · 47,2 gegen 75 · 48,1, alle Unterschiede der Toten in der
+  Streuung. Eine eigene
   Einstellung brächte dem Spieler nichts, was er nicht schon wählen kann.
 - **Je Einstellung:** Die vier Startschwellen bleiben (Haltung gegen Treffer ohne Vorwarnung). Die HoT-Spalte bleibt: Ab
   Werk senkt ein voller HoT die Schwelle der Zauber um 10 Punkte (Einzelziel 65 auf 55, Fläche 65 auf 55), die der
@@ -336,9 +338,9 @@ Prüfung).
   „Stop single-target GCD heals once the target is above the threshold" für Einzelheilungen tut (Konzept 07, „Einen Heilzauber abbrechen, den andere überflüssig gemacht haben“), hätte 2
   von 15 Flächenheilungen betroffen.
 - **Wenn er die Gruppe voller halten will:** Um 10 Punkte höhere Schwellen senken im Modell die Tote in der Leichtgruppe
-  mit Treffern ohne Vorwarnung von 4,9 auf 1,0 je 100 Kämpfe und die Zeit unter 30 % auf zwei Fünftel, im Raid von 5,2 auf
-  3,2 und auf drei Fünftel – für rund 2 Heilzauber mehr je Heiler und 180 s (rund 3 % seiner GCDs), 4 bis 6 Punkte mehr
-  Überheilung und 5 bis 6 Punkte weniger genutzte Regeneration. 20 Punkte höher ist sein Bild (*Im Modell*). Wie oft
+  mit Treffern ohne Vorwarnung von 5,1 auf 0,4 je 100 Kämpfe und die Zeit unter 30 % auf gut ein Drittel, im Raid von 3,8 auf
+  2,6 und auf zwei Drittel – für rund 2 bis 3 Heilzauber mehr je Heiler und 180 s (2 bis 4 % seiner GCDs), 4 bis 5 Punkte mehr
+  Überheilung und 3 bis 9 Punkte weniger genutzte Regeneration. 20 Punkte höher ist sein Bild (*Im Modell*). Wie oft
   Treffer ohne Vorwarnung kommen, ist die Annahme des Modells; deshalb bleibt die Wahl seine.
 
 - **Die Schwellen auf den Gruppendurchschnitt.** Horoscope und Lady of Crowns (Astrologe), Holos und Pneuma (Weiser),

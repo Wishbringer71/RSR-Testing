@@ -1420,22 +1420,22 @@ gerechnet 24.12.2026; Tote je 100 Kämpfe · Heilzauber je Kampf):
 
 | Lage | ohne | mit | Unterschied der Toten (Standardfehler) |
 |---|---|---|---|
-| Dungeon | 0 · 1,8 | 0 · 1,9 | 0 |
-| Boss, nur angekündigte Treffer | 0 · 12,8 | 0 · 12,3 | 0 |
-| Leichtgruppe, Treffer ohne Vorwarnung | 4,9 · 22,2 | 2,0 · 20,3 | −2,9 (0,5) |
-| Raid | 5,2 · 24,8 | 3,1 · 22,9 | −2,1 (0,3) |
-| Vollgruppe, Treffer auf zwei bis sechs | 104 · 41,5 | 88 · 38,0 | −16,4 (1,4) |
+| Dungeon | 0 · 2,9 | 0 · 2,6 | 0 |
+| Boss, nur angekündigte Treffer | 0 · 13,6 | 0 · 13,1 | 0 |
+| Leichtgruppe, Treffer ohne Vorwarnung | 5,1 · 22,4 | 1,3 · 21,5 | −3,8 (0,5) |
+| Raid | 3,8 · 26,8 | 2,8 · 26,0 | −1,1 (0,2) |
+| Vollgruppe, Treffer auf zwei bis sechs | 82 · 45,5 | 76 · 42,8 | −5,8 (0,9) |
 
 Die Richtung hält, wenn der andere Heiler der alten Regel folgt, ohne Lilien und mit einer um ein Viertel kleineren oder
-größeren Flächenheilung (je 700 Kämpfe). Preis: im Dungeon ein Zehntel Heilzauber je Kampf mehr, und die Überheilung
-steigt um 2 bis 10 Punkte.
+größeren Flächenheilung (je 700 Kämpfe); mit der kleineren schrumpft der Gewinn bei Treffern auf zwei bis sechs in die Streuung
+(−2,3; 2,3). Preis: Die Überheilung steigt um 2 bis 12 Punkte.
 
 **Optionen und Bilanz.**
 - *N, ohne Regel:* mehr Heil-GCDs, also weniger Schaden, und mehr Tote.
-- *Flächenschwelle ab Werk von 65 auf 75 % heben:* im Modell ähnlich gut, ändert aber seine Einstellung (Vorgabe, die
+- *Flächenschwelle ab Werk von 65 auf 75 % heben:* im Modell ähnlich gut (gerechnet mit einer Vorausrechnung, die Sekunden bei voller Gesundheit auslässt), ändert aber seine Einstellung (Vorgabe, die
   Einstellungen zu belassen) und feuert auch, wo die Fläche weniger heilt als die Einzelheilung. Verworfen.
 - *Jeder Tank behält die Einzelheilung:* Der Tank ist oft das tiefste Mitglied; der Gewinn schrumpft auf 28 bis
-  46 %. Seine Heilpriorität (Vorgabe V3) wahrt die dritte Bedingung: Die Fläche geht nur, wenn sie auch ihn über
+  46 % (gerechnet wie der Punkt davor). Seine Heilpriorität (Vorgabe V3) wahrt die dritte Bedingung: Die Fläche geht nur, wenn sie auch ihn über
   die Schwelle hebt.
 - *Die Regel (gewählt).* Stärke: ein GCD für alle statt je eines. Schwäche: Das Ziel bekommt weniger auf einmal – die
   halbe Heilung, aber über seine Schwelle. Chance: Je mehr verletzt sind, desto größer der Gewinn; der gesparte GCD ist

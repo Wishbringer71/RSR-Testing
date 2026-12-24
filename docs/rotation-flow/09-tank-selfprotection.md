@@ -1047,41 +1047,41 @@ großen Abklingzeiten zurückhält –, also eine Einstellung; die Laufzeit urte
 
 **Modell** (`tank_pull_defense_model.py`, Regelkreis: ein Heiler heilt nach der Vorausschau, der Tank antwortet nach der
 Regel; je Fall 600 zufällige Dungeon-Läufe zu 20 Pulls – kleine Rudel, Wall-to-Wall-Pulls von 6 bis 12 Gegnern,
-einzelne starke Gegner; je 100 Läufe, gerechnet am 23.12.2026; die mittlere Abklingzeit als eine zu 15 % für 15 s alle
+einzelne starke Gegner; je 100 Läufe, gerechnet am 24.12.2026; die mittlere Abklingzeit als eine zu 15 % für 15 s alle
 90 s). „Große“ ist die Rückhaltung nur für große Minderung und Schutzwall, „alle“ die gebaute für alles außer der kurzen
 Minderung, „auch kurze“ hält auch diese:
 
 | Fall | ohne: Tote / s unter 30 % / GCD-Heilungen | große | alle (gebaut) | auch kurze |
 |---|---|---|---|---|
-| Grundfall | 11,0 / 455 / 5887 | 3,2 / 177 / 5970 | 3,2 / 110 / 6125 | 3,2 / 144 / 6496 |
-| 25 % mehr Schaden | 136,3 / 2000 / 7781 | 68,5 / 1312 / 7824 | 55,2 / 1007 / 7915 | 55,3 / 1175 / 8315 |
-| schwächerer Heiler | 66,2 / 1534 / 7186 | 28,8 / 909 / 7270 | 20,5 / 567 / 7324 | 20,7 / 640 / 7758 |
-| großer Pull, die ersten 4 s doppelt hart | 48,0 / 1343 / 7004 | 24,7 / 833 / 6965 | 21,2 / 725 / 7060 | 25,0 / 1260 / 7446 |
+| Grundfall | 10,2 / 447 / 5883 | 4,8 / 218 / 6034 | 3,0 / 127 / 6086 | 2,2 / 146 / 6478 |
+| 25 % mehr Schaden | 134,7 / 2007 / 7787 | 90,5 / 1551 / 7954 | 59,2 / 1001 / 7877 | 62,5 / 1232 / 8294 |
+| schwächerer Heiler | 65,7 / 1550 / 7186 | 36,2 / 1049 / 7392 | 21,2 / 594 / 7298 | 21,8 / 662 / 7719 |
+| großer Pull, die ersten 4 s doppelt hart | 47,7 / 1337 / 6999 | 26,0 / 938 / 7052 | 19,2 / 714 / 7050 | 23,3 / 1260 / 7426 |
 
-Gegen „große“ sterben unter „alle“ in denselben Läufen weniger (je 100 Läufe, ± Standardfehler): 13,3 ± 3,5 bei mehr
-Schaden, 8,3 ± 2,4 beim schwächeren Heiler, 3,5 ± 2,1 beim harten Auftakt, im Grundfall kein Unterschied. Bei 10 und
-15 % Linie liegt „alle“ in jedem der vier Fälle vorn (im Grundfall innerhalb der Streuung). Der Preis: 0,7 bis 2,6 % mehr GCD-Heilungen, und beim harten Auftakt steht er in den ersten 5 s
-der großen Pulls 116 statt 74 s je 100 Läufe unter 30 %.
+Gegen „große“ sterben unter „alle“ in denselben Läufen weniger (je 100 Läufe, ± Standardfehler): 31,3 ± 4,0 bei mehr
+Schaden, 15,0 ± 2,6 beim schwächeren Heiler, 6,8 ± 2,4 beim harten Auftakt, 1,8 ± 1,0 im Grundfall. Bei 10 und
+15 % Linie liegt „alle“ in jedem der vier Fälle vorn. Der Preis: Im Grundfall 0,9 % mehr GCD-Heilungen (sonst gleich viele oder weniger), und beim
+harten Auftakt steht er in den ersten 5 s der großen Pulls 119 statt 77 s je 100 Läufe unter 30 %.
 
 **Die Linie.** Sie wird mit dem Netz gerechnet, das RSR im Kampf hat: In der kritischen Klasse (15 % einen GCD voraus)
 fällt die Rückhaltung weg, und die Unverwundbarkeit wird gezogen (Modell: 10 s, alle 300 s). Tote / gezogene
-Unverwundbarkeiten / GCD-Heilungen je 100 Läufe, 500 Läufe je Zelle, gerechnet am 23.12.2026:
+Unverwundbarkeiten / GCD-Heilungen je 100 Läufe, 500 Läufe je Zelle, gerechnet am 24.12.2026:
 
 | Linie | Grundfall | 25 % mehr Schaden | schwächerer Heiler | harter Auftakt |
 |---|---|---|---|---|
-| 10 % | 0,0 / 18 / 6585 | 12,2 / 107 / 8002 | 3,0 / 75 / 7549 | 1,8 / 72 / 7391 |
-| 15 % | 0,2 / 10 / 6484 | 9,6 / 83 / 7942 | 2,4 / 55 / 7496 | 1,4 / 68 / 7267 |
-| 20 % | 0,0 / 13 / 6353 | 10,4 / 82 / 7843 | 1,0 / 49 / 7379 | 2,0 / 62 / 7153 |
-| 25 % | 0,0 / 13 / 6208 | 10,4 / 83 / 7720 | 1,8 / 50 / 7242 | 0,8 / 61 / 7012 |
-| 30 % (ab Werk) | 0,0 / 17 / 6054 | 9,2 / 89 / 7606 | 1,2 / 52 / 7119 | 2,8 / 64 / 6854 |
-| 40 % | 0,4 / 27 / 5707 | 17,6 / 100 / 7377 | 5,0 / 67 / 6826 | 4,6 / 72 / 6590 |
+| 10 % | 0,0 / 15 / 6547 | 11,8 / 103 / 7964 | 2,4 / 73 / 7524 | 1,8 / 80 / 7324 |
+| 15 % | 0,0 / 12 / 6435 | 10,8 / 82 / 7913 | 2,4 / 58 / 7439 | 2,4 / 73 / 7205 |
+| 20 % | 0,2 / 16 / 6290 | 9,0 / 77 / 7835 | 1,8 / 48 / 7325 | 3,0 / 70 / 7086 |
+| 25 % | 0,0 / 15 / 6162 | 10,6 / 85 / 7700 | 2,2 / 53 / 7215 | 2,8 / 59 / 6968 |
+| 30 % (ab Werk) | 0,2 / 18 / 6004 | 13,2 / 85 / 7573 | 2,8 / 56 / 7073 | 2,4 / 65 / 6810 |
+| 40 % | 0,4 / 29 / 5689 | 21,8 / 103 / 7356 | 4,8 / 69 / 6819 | 3,8 / 72 / 6558 |
 
-30 % bleibt: Von 15 bis 30 % liegen die Toten beieinander, in den vier Fällen zusammen 13,0 bis 13,6; nur beim harten
-Auftakt hat 25 % weniger (2,0 ± 0,7 je 100 Läufe). Jede tiefere Linie kostet den Heiler mehr GCDs (25 %: 1,5 bis 2,5 %, 15 %: 4 bis 7 %) und
-lässt den Tank länger tief stehen; 10 % zieht die Unverwundbarkeit öfter, 40 % kostet Tote in jedem Fall. Ohne das Netz gerechnet sah
-eine tiefere Linie sicherer aus (Grundfall 1,2 statt 3,2, mehr Schaden 31,5 statt 55,2 Tote bei 10 statt 30 %), weil dann erst der Fall auf null
+30 % bleibt: Von 15 bis 25 % sterben in den vier Fällen zusammen 14,0 bis 15,6, bei 30 % 18,6; der Unterschied zu 25 % liegt in der
+Streuung (3,0 ± 2,2) und fällt fast ganz auf den Fall mit 25 % mehr Schaden. Jede tiefere Linie kostet den Heiler in jedem Fall mehr GCDs
+(25 %: 1,7 bis 2,6 %, 15 %: 4 bis 7 %) und lässt den Tank meist länger tief stehen; 10 % zieht die Unverwundbarkeit öfter, 40 % kostet Tote in jedem Fall. Ohne das Netz gerechnet sah
+eine tiefere Linie sicherer aus (Grundfall 1,5 statt 3,0, mehr Schaden 35,7 statt 59,2 Tote bei 10 statt 30 %), weil dann erst der Fall auf null
 zählt und nicht, dass der Tank schon vorher seine Unverwundbarkeit braucht. Mit dem Netz hält auch der Vorsprung der
-Regel „alle“ vor „große“: 9,2 statt 18,6 Tote bei mehr Schaden, 1,2 statt 5,4 beim schwächeren Heiler, 2,8 statt 3,4 beim harten Auftakt,
+Regel „alle“ vor „große“: 13,2 statt 29,8 Tote bei mehr Schaden, 2,8 statt 7,4 beim schwächeren Heiler, 2,4 statt 6,2 beim harten Auftakt,
 und in jedem Fall weniger gezogene Unverwundbarkeiten.
 
 **Bilanz im Kampf.** *Stärke:* Ein Rudel, durch das ihn sein Heiler trägt, kostet keine große Abklingzeit; der

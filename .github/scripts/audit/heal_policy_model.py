@@ -54,34 +54,40 @@ second set, since other players' behaviour is never a carrying reason):
 Measured per rule over the random fights of each scenario: deaths per 100 fights and their paired difference to THRESH with
 its standard error, member-seconds under 30 %, heal spells per fight (each one a damage GCD lost; a lily spell is not,
 Afflatus Misery pays it back), overheal as a share of all healing, and natural regeneration used as a share of what full
-health had cost. Without an argument 80 fights per scenario, with --rules 6000: 300 fights were too few - they put THRESH
-at 2.7 deaths where 6000 give 4.9.
+health had cost. Without an argument 80 fights per scenario, with --rules 6000: 300 fights are too few - the standard
+error of the deaths is then more than four times as large.
 
-Result of --rules (23.12.2026; the figures are in concept 18, "Heilung"): no rule beats THRESH in every scenario at the same
-price. NEAR is as safe as THRESHHI2 for 1 to 5 spells less a fight and 4 to 10 points less overheal
-(the dungeon apart, 12 more). LEARN is safer in
+Result of --rules (24.12.2026; the figures are in concept 18, "Heilung"): no rule beats THRESH in every scenario at the same
+price. NEAR is as safe as THRESHHI2 for 0.5 to 2 spells less a fight and up to 6 points less overheal
+(the dungeon apart, 5 more). LEARN is safer in
 the raid and more dangerous in the light party; DANGER loses members in every scenario but the dungeon; NEARFREE is safer
-than THRESH and costs 1 to 3 spells more outside the dungeon; AREAFULL, CAPLILY and CAPALL stay within noise. YIELD
-(24.12.2026) is safer than THRESH wherever members die and saves 0.5 to 3.5 spells a fight outside the dungeon, so the
-plugin carries it.
+than THRESH and costs 1 to 3 spells more outside the dungeon; AREAFULL and CAPLILY stay within noise, and so does
+CAPALL on top of YIELD. YIELD
+is safer than THRESH wherever members die and saves 0.3 to 2.7 spells a fight, so the plugin carries it.
 
 --sample-cap compares, at THRESH on the same seeds, the plugin's correction of the forecast with the variant that
 counts one sample at most up to the factor's upper limit before smoothing. One large hit then no longer sets the factor
-to its limit, and the forecast warns less often after it. Result (23.12.2026, 6000 fights per scenario): the cap costs
-members wherever members die - light party with unannounced hits 6.4 against 4.9 deaths per 100 fights, raid 5.8 against
-5.1, partial hits 112 against 106 - and saves 0.3 to 4 heal spells a fight; the plugin keeps the uncapped sample.
+to its limit, and the forecast warns less often after it. Result (24.12.2026, 6000 fights per scenario): the cap costs
+members wherever members die - light party with unannounced hits 7.5 against 5.3 deaths per 100 fights, raid 4.3 against
+3.7, partial hits 87 against 83 - and saves 0.6 to 3.7 heal spells a fight; the plugin keeps the uncapped sample.
 
 --lead compares how far ahead of the free GCD a heal spell reads the health: a full GCD as the plugin does, the cast of the
-spell, or nothing for a lily - and the cast with both spell thresholds a little higher. Result (23.12.2026): the shorter
+spell, or nothing for a lily - and the cast with both spell thresholds a little higher. Result (24.12.2026): the shorter
 look-ahead saves spells and costs members wherever members die; at the same number of spells neither is better in every
 scenario. A healer decides once per GCD, so the full GCD is the time to his next decision (concept 08, A1307).
 
 --constants moves each constant of the forecast and its correction below and above its value, and the spell thresholds
 beside them. Every constant that warns earlier saves members and costs spells, and so do higher thresholds, so a constant
-is worth changing only below their curve. Result (23.12.2026, 6000 fights per scenario): none is - an upper limit of 8
-loses 3.6 members at 23.8 spells in the light party, thresholds 4 points higher 2.9 at 23.6 (concept 08, A1311).
+is worth changing only below their curve. Result (24.12.2026, 6000 fights per scenario): none is - an upper limit of 8
+loses 2.5 members at 24.2 spells in the light party, thresholds 4 points higher 2.0 at 24.1 (concept 08, A1311).
 
-Usage: python3 .github/scripts/audit/heal_policy_model.py [--self-test | --rules | --sample-cap | --lead | --constants]
+--full-samples compares counting the seconds at full health, as the plugin does, with skipping them, at the same and at
+higher spell thresholds. Skipped, the fall after a stretch at full health is measured from an old level just below full,
+over all that time, and looks many times too slow. Result (24.12.2026, 6000 fights): skipping them loses 88 instead of 76
+members per 100 fights with partial hits and saves 0.7 to 4.9 spells a fight.
+
+Usage: python3 .github/scripts/audit/heal_policy_model.py [--self-test | --rules | --sample-cap | --lead | --constants |
+       --full-samples]
 """
 import multiprocessing
 import random
@@ -102,6 +108,8 @@ FACTOR_HIGH = 4.0
 FACTOR_KEEP = 3
 # The rejected variant: one sample counts at most up to the factor's upper limit before smoothing.
 SAMPLE_CAP = False
+# Whether seconds at full health count: the fall then starts where the member last stood full (A1543).
+FULL_SAMPLES = True
 # How far ahead of the free GCD a heal spell reads the health: "GCD" as the plugin (GetHealLeadTime), "CAST" the cast of
 # the spell, "OWN" the cast of the heal that goes, nothing for a lily.
 SPELL_LEAD = "GCD"
@@ -144,9 +152,11 @@ class Forecaster:
         self.ttk = float("nan")
 
     def sample(self, t, ratio):
-        if ratio != 1.0:
+        if FULL_SAMPLES or ratio != 1.0:
             if self.anchor is None or ratio >= self.anchor[1]:
                 self.anchor = (t, ratio)
+                if FULL_SAMPLES:
+                    self.recent = []
             self.recent.append(ratio)
             self.recent = self.recent[-SINCE_WINDOW:]
         rate = float("nan")
@@ -773,6 +783,14 @@ def main():
     if "--sample-cap" in sys.argv:
         print_comparison("the correction factor: the plugin's against the sample capped before smoothing",
                          {"plugin": ("THRESH", {}), "capped": ("THRESH", {"SAMPLE_CAP": True})}, 300, runs)
+        return
+    if "--full-samples" in sys.argv:
+        skipping = {"FULL_SAMPLES": False}
+        variants = {"plugin": ("YIELD", {}), "skipping": ("YIELD", skipping)}
+        for up in (2, 4, 6):
+            variants[f"skip+{up}"] = ("YIELD", {**skipping, "T_SINGLE_SPELL": T_SINGLE_SPELL + up / 100,
+                                                "T_AREA_SPELL": T_AREA_SPELL + up / 100})
+        print_comparison("seconds at full health counted, or skipped with the same or higher thresholds", variants, 0, runs)
         return
     if "--constants" in sys.argv:
         print_comparison("the constants of the forecast", constant_variants(), 0, runs)

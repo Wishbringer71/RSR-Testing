@@ -122,6 +122,7 @@ recorded cases his own attacks brought most of the healing Walking Dead asks for
 - **Sage: Kardion goes where the biggest enemies strike.** With enemies on several members, RSR picked the bearer by the damage
   measured so far. It now picks by the maximum HP of the enemies on each member, which named the member about to take the most
   damage more often (84 % against 80 % of the possible damage, 18 logs). The measured damage decides between equals.
+- The health forecast now counts the seconds a member stood at full health, so the fall after a long safe stretch is no longer read as far too slow: more members survive repeated unannounced hits, for 0.7 to 5 more heal spells a fight.
 
 ## White Mage
 
