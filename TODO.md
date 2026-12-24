@@ -127,14 +127,6 @@ Keine Wirkung im Kampf; ein frisch angelegter Branch ohne eigenen Commit wird ih
 gearbeitet werden kann. Ort: `check_sync_state.py`, Löschfälle der Remote-Branches.
 Nächster Schritt: Konstruktion im Konzept prüfen, dann Code. Konzept 24, „Zustand der Remote-Branches“.
 
-### PvP: Meteodrive tötet mit 12.000 oder 24.000 · N
-
-Mit 24.000 als Maß geht Meteodrive auf ein Ziel, das sich in den 3 s bis zum Nachschlag über die Grenze heilt und
-überlebt; mit 12.000 bleibt ein Ziel verschont, das der Nachschlag sicher tötete.
-Ort: Limit-Break-Pfad in PvP, Meteodrive.
-Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
-Konzept 25, „PvP: Limit Break“.
-
 ### PvP: Bravery nur auf dich · N
 
 Ein Mitglied in der kritischen Klasse, das Bravery 25 % weniger Schaden nehmen ließe, bekommt es nicht.

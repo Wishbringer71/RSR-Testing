@@ -18,6 +18,9 @@ internal static partial class PvPDamageTaken
 	// "deals damage equal to 100% of their maximum HP" (Zantetsuken).
 	private static readonly Regex TakesAllHp = new(@"100% of (?:their|its|target's) maximum HP", RegexOptions.Compiled);
 
+	// "Afflicts target with Meteodrive, and deals additional damage with a potency of 12,000": the target cannot act against it.
+	private static readonly Regex SecondHit = new(@"Afflicts target with [^,.]+, and deals additional damage", RegexOptions.Compiled);
+
 	private static readonly ConcurrentDictionary<uint, (float Potency, bool Marks)> _counters = new();
 
 	/// <summary>
@@ -107,10 +110,21 @@ internal static partial class PvPDamageTaken
 	public static bool Kills(uint actionId, IBattleChara target)
 	{
 		return !target.OutlivesHit(0f)
-			&& ((ActionTooltip.TryStatedPotency(actionId, out var potency)
+			&& (((SecondHit.IsMatch(ActionTooltip.Text(actionId))
+						? ActionTooltip.TryStatedTotalPotency(actionId, out var potency)
+						: ActionTooltip.TryStatedPotency(actionId, out potency))
 					&& DamageToKill(target, ActionTooltip.HandlesGuard(actionId)) <= potency * DamagePerPotency)
 				|| (ActionTooltip.TryStatedHealthBelow(actionId, out var below) && target.GetHealthRatio() < below)
-				|| TakesAllHp.IsMatch(ActionTooltip.Text(actionId)));
+				|| (TakesAllHp.IsMatch(ActionTooltip.Text(actionId)) && DiesToAllHisHp(target)));
+	}
+
+	/// <summary>
+	/// Whether damage equal to all of his maximum HP defeats <paramref name="target"/>: nothing reduces it, a barrier absorbs
+	/// it (Zantetsuken; concept 25, "PvP: Limit Break", A1492).
+	/// </summary>
+	public static bool DiesToAllHisHp(IBattleChara target)
+	{
+		return target.GetEffectiveHp() <= target.MaxHp;
 	}
 
 	private static bool AnotherWithin(float range, IBattleChara target)

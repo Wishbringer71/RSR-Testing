@@ -42776,6 +42776,15 @@ Konzept 03 den Anfang des Punkts „Wann“ entfernt (mein Bearbeitungsskript er
 *Vorhersage:* In PvP nimmt der Spieler in einem Zweikampf gegen Nebula Rückschläge und schlägt weiter; steht ein zweiter Gegner in Reichweite, trifft er diesen. `DefenseTrace.log` trägt dazu keine eigene Zeile; ein ACT-Mitschnitt zeigt es an den Treffern (Status 3051).
 *Prüfgrad:* statisch, Compile, Leser an den Blättern. Im Spiel nicht beobachtet.
 
+### A1492 · PvP: Meteodrive zählt zu Recht 24.000, Zantetsuken nicht auf ein Ziel mit überzähliger Barriere (24.12.2026)
+
+*Frage:* Konzept 25 nahm an, das Ziel von Meteodrive könne sich in den 3 s bis zum zweiten Schaden heilen oder Guard ziehen; 24.000 wären dann zu viel.
+*Ergebnis:* Die Annahme trägt nicht. Unter dem Zustand Meteodrive handelt das Ziel gar nicht, nichts entfernt ihn, und die vollen 24.000 treffen auch durch Guard (consolegameswiki, „Meteodrive (PvP)“ und „Guard (PvP)“, wörtlich gelesen; Community-Quelle, im Spiel nicht beobachtet). Das Maß bleibt 24.000. Preis: Heilt ein Mitspieler das Ziel in den 3 s über den Rest, überlebt es.
+*Dabei gefunden und behoben:* Zantetsuken nimmt dem Ziel seine maximalen LP; eine Barriere fängt davon ab (dieselbe Quelle). RSR schlug auch ein Ziel, dessen LP und Barriere zusammen darüber liegen, und verbrauchte die Leiste (120 s) ohne Kill. Ein solches Ziel scheidet jetzt aus; ein anderer Gegner mit Kuzushi bekommt den Schlag.
+*Nachgezogen in A1491:* Die Abwägung eines Rückschlags rechnete Meteodrive mit 12.000 statt 24.000 und Zantetsuken ohne Barriere.
+*Vorhersage:* In PvP geht Zantetsuken nie auf ein Ziel mit vollen LP und Barriere; ein ACT-Mitschnitt zeigt LP und Schildwert vor dem Treffer. Im Mitschnitt führt ein von Meteodrive getroffener Gegner 3 s lang keine Aktion aus; tut er es doch, gilt 12.000.
+*Prüfgrad:* statisch, Compile. Im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

@@ -176,6 +176,7 @@ recorded cases his own attacks brought most of the healing Walking Dead asks for
 - PvP: the Low HP targeting type and the finishing Limit Breaks count the barrier and the damage taken of the target: an enemy under Rampart is no longer hit before a vulnerable one that falls sooner.
 - PvP: Chain Stratagem and Phantom Dart go on the enemy most of your party attacks, no longer waiting for a target under Guard; an enemy whose Guard is halved can be attacked with every action.
 - PvP: an enemy under Nebula, Chiten or Wreath of Ice is attacked when the hit kills, or - except Chiten - when nobody else is in reach and the hit takes more than it costs you.
+- PvP: Zantetsuken leaves out an enemy whose barrier would let them survive it and takes another one with Kuzushi.
 
 ## Blue Mage
 

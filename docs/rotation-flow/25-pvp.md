@@ -413,11 +413,20 @@ mit einer Bedingung je Art:
   Hissatsu: Chiten trifft; Mineuchi verlängert es auf bis zu 6 s und betäubt. Zantetsuken wählt sein Ziel unter den
   Gegnern mit Kuzushi (`TargetStatusNeed`, A761), nicht das Ziel der Zielart, das Kuzushi oft nicht trägt: Prüfte RSR
   Kuzushi erst an diesem Ziel, ließe es den sicheren Kill an einem anderen aus.
-  *Offen, mit Preis* (TODO, „PvP: Meteodrive tötet mit 12.000 oder 24.000“): Meteodrive zählt heute die Summe beider Schläge aus dem Wirktext (`TryStatedTotalPotency`, 24.000). In den 3 s bis zum Nachschlag kann das Ziel sich heilen (Recuperate 16.000) oder geheilt
-  werden; Meteodrive hält es nur am Ort, nicht am Handeln. Konstruktion: Meteodrive tötet, wenn 12.000 das Ziel samt
-  Barriere tötet, oder wenn 24.000 es tötet und es in den 3 s weder Recuperate (MP und Bereitschaft) noch einen Heiler
-  in Reichweite hat. Preis: Ein Ziel mit Recuperate bereit bleibt bis 12.000 verschont, obwohl es Recuperate nicht immer
-  drückt.
+  *Zantetsuken und Barrieren (A1492):* Der Schaden beträgt die maximalen LP des Ziels, keine Minderung senkt ihn, eine
+  Barriere fängt ihn ab (consolegameswiki, „Guard (PvP)“, 24.12.2026 wörtlich gelesen; Community-Quelle). Ein Ziel, dessen
+  LP und Barriere zusammen über seinen maximalen LP liegen, überlebt. Es scheidet deshalb als Ziel aus, und ein anderer
+  Gegner mit Kuzushi bekommt den Schlag. Preis: Fällt die Barriere erst nach Ablauf von Kuzushi, bleibt die Leiste voll.
+  *Meteodrive tötet mit 24.000 (A1492):* Beide Teile zählen, denn das Ziel kann den zweiten nicht abwenden: Es handelt
+  unter dem Zustand 3 s lang gar nicht, nichts entfernt ihn, und der volle Schaden trifft auch ein Ziel unter Guard
+  (consolegameswiki, „Meteodrive (PvP)“, 24.12.2026 wörtlich gelesen; Community-Quelle, der Wirktext nennt nur „unable to
+  move“). Recuperate und Guard des Ziels scheiden damit aus. *Optionen:* (0) 24.000, geltend. (A) nur 12.000: ließe jedes
+  Ziel zwischen 12.000 und 24.000 LP leben. (B) 12.000, sobald ein gegnerischer Heiler nahe steht: Der steht in fast jedem
+  Mannschaftskampf nahe, also käme es (A) gleich. *Preis von (0):* Heilt ein Mitspieler das Ziel in den 3 s über den Rest, überlebt
+  es; es war dann 3 s ausgeschaltet, und deine Gruppe konnte es derweil treffen. *Falsifikation:* (1) *Kein Defekt:* trifft zu, die
+  Regel stimmt. (2) *Option falsch:* wenn das Ziel doch handeln kann; dann hält Recuperate (16.000) es am Leben, und es
+  gälte 12.000. Zwei Seiten derselben Quelle nennen die Handlungsunfähigkeit („Meteodrive (PvP)“, „Guard (PvP)“); im Spiel ist sie hier nicht beobachtet. (3) *Ausgeliefert, und nichts ändert
+  sich:* gewollt.
 - *Auf ein Ziel gerichtet* (das Blatt erlaubt ein feindliches Ziel mit Reichweite): World-swallower, Afflatus Purgation,
   Southern Cross, Primal Scream: auf ein Ziel, das sie in jedem Fall trifft. Southern Cross geht auch unter ein Mitglied
   und heilt die Mitglieder im Bereich mit 12.000 Potenz, in der Mitte doppelt (Aktionsblatt 41498).
@@ -462,7 +471,7 @@ Schaden je Potenz folgt den Minderungen und Verstärkungen des Gebiets. Bedrohun
 Bedingung (Southern Cross, Chocobastion; offen). (a) verliert den stärksten Knopf, (b) verschwendet ihn. Es überwiegt
 (c). *Falsifikation:* (1) *Kein Defekt, weil er ihn selbst drückt:* widerlegt durch O1, dasselbe Optimum wie in PvE, und
 den Verlust des stärksten Knopfs (*Optionen*). (2) *Option falsch:* Eine Hinrichtung träfe ein Ziel
-unter Rampart, das überlebt; seine Zustände zählen mit (*Schaden je Potenz (A759)*). Welche Potenz bei Meteodrive zählt, ist offen. (3) *Ausgeliefert, und nichts
+unter Rampart, das überlebt; seine Zustände zählen mit (*Schaden je Potenz (A759)*). (3) *Ausgeliefert, und nichts
 ändert sich?* Solange die Leiste nicht voll ist, der Knopf eine Folgeaktion trägt oder kein Ziel die Bedingung seiner
 Art erfüllt.
 
