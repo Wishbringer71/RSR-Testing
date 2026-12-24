@@ -43744,15 +43744,20 @@ allen Spuren gingen vielen der Glocken in eine Serie geschluckte Treffer voraus.
 **Wirkung im Kampf:** Die Glocke (180 s) fiel in eine Serie, die vorbei war, und fehlte bei der nächsten; die Gruppe bekam nur
 die Heilung beim Ablauf, 20 s später. Dasselbe gilt für Makrokosmos, Panhaima und Seraphenlehre, die dieselbe Zählung lesen.
 
-**Änderung:** Ein geschluckter Treffer zählt, sobald feststeht, dass die Barriere etwas verlor, zum Zeitpunkt seines
-Einschlags. Weil das erst nach dem nächsten Treffer bekannt sein kann, zählt die Serie aus der geordneten Liste ihrer Einschläge.
+**Änderung:** Ein Treffer zählt mit seiner Meldung, sobald sie einen Schadenseintrag auf den Spieler trägt, auch einen mit null;
+sein Schaden kommt dazu, sobald der Verlust der Barriere feststeht. Eine Folge ohne jeden Schaden, auch an Barrieren, lehrt nichts:
+in 29 Mitschnitten 2 von 263 Serien, 93 enthielten einen Treffer mit null.
+
+**Verworfen:** erst zu zählen, wenn die Barriere sichtbar gesunken ist (mein erster Stand, Commit cf1d1ac93, durch diesen ersetzt). Das
+Spiel zeigt sie in ganzen Prozent, ein Treffer darunter hätte nie gezählt; und der nächste Treffer kann vor der Bestätigung
+kommen, dann hätte RSR kurz den doppelten Abstand gelernt.
 
 **Preis:** Steht der Schild auch für die übrigen Treffer, erwartet RSR mehr Auslösungen, als kommen; die alte Zählung erwartete
 noch mehr. Zu lang gelernte Abstände bleiben, bis die Regeln der Schichten sie senken (Konzept 13, „Stufe 6“).
 
 *Vorhersage:* `hit-series-whole-length` – jede ganze Serie von „Vortex“ (#44399) endet mit „5 hits“.
 
-**Prüfgrad:** Compile, Prüfskript (`check_learned_writes.py`, drei neue Fehlerfälle), Messung an 29 Mitschnitten. Im Spiel nicht
+**Prüfgrad:** Compile, Prüfskript (`check_learned_writes.py`, vier neue Fehlerfälle), Messung an 29 Mitschnitten. Im Spiel nicht
 beobachtet.
 
 ### A1571 · Auswertung des Uploads vom 24.12.2026, Abend; Vorhersagen berichtigt; zwei Quellen nachgelesen (24.12.2026)

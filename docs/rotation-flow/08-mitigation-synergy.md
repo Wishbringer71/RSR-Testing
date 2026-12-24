@@ -821,13 +821,15 @@ Abklingzeit 180 s.
   nur steigend; das erste Treffen lehrt. Eine Serie auf ihm allein zählt nicht – die Glocke heilt die Gruppe. Ein
   Treffer, den eine Barriere ganz schluckt, löst die Glocke nicht aus
   („The healing blossom will not heal if damage is entirely absorbed by barriers", Fan-Wiki consolegameswiki, gelesen
-  25.10.2026). In die Zahl der Serie geht er trotzdem ein, sobald feststeht, dass die Barriere etwas verlor, zum
-  Zeitpunkt seines Einschlags, ebenso in ihren Gesamtschaden: Die Länge der Serie gehört dem Gegner, nicht dem Schild,
+  25.10.2026). In die Zahl der Serie geht er trotzdem ein, sobald das Spiel ihn meldet (ein Schadenseintrag
+  mit null), in ihren Gesamtschaden, sobald der Verlust der Barriere feststeht: Die Länge der Serie gehört dem Gegner, nicht dem Schild,
   und „noch ausstehend“ ist die gelernte Länge weniger das, was gelandet ist. Zählte er nicht, stünde die Serie nach drei
   geschluckten Treffern noch bei null: Am 24.12.2026 fiel die Glocke 3,8 s nach dem letzten von drei Einschlägen von
   „Knallender Impakt“ („6 trigger(s) to come“) und beim letzten der fünf von „Vortex“ („4 trigger(s) to come“); beide
   lösten nur beim Ablauf aus. Dazu verdoppelte ein geschluckter Treffer in der Mitte den gelernten Abstand („Chemiebombe“
-  3,1 auf 5,9 s), und jede spätere Serie galt so viel länger als laufend. *Preis:* Steht der Schild auch für die übrigen
+  3,1 auf 5,9 s), und jede spätere Serie galt so viel länger als laufend. Eine Folge, die niemandem etwas nahm, auch
+  keiner Barriere, lehrt nichts (2 von 263 Serien in 29 Mitschnitten; 93 enthielten einen Treffer mit null).
+  *Preis:* Steht der Schild auch für die übrigen
   Treffer, erwartet RSR mehr Auslösungen, als kommen; ohne die Zählung erwartete es noch mehr. Die meisten Serien in seinen Kämpfen sind Sofortaktionen ohne Wirkzeit, die die
   Flächentabelle gar nicht misst (Konzept 13, „Treffer unter einer anderen Id als der Cast"); für sie bleibt der erste Treffer der
   früheste Zeitpunkt. Unter Stufe 90 gibt es die Glocke nicht (Job-Guide); dort ändert keine Regel zu ihr etwas.

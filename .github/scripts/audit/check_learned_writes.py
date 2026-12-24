@@ -46,6 +46,7 @@ TABLES = ('HostileCastingAreaPotential', 'TankbusterPotential', 'AimedHitPotenti
 COMBAT = Path('RotationSolver/Engine/State/DataCenter.Combat.cs')
 HIT_SERIES = Path('RotationSolver/Engine/Helpers/HitSeries.cs')
 AREA_SERIES = Path('RotationSolver/Engine/Watcher.AreaDamage.cs')
+HITS = Path('RotationSolver/Engine/Watcher.cs')
 STORE = Path('RotationSolver/Configuration/OtherConfiguration.cs')
 HARMFUL = Path('RotationSolver/Engine/Helpers/HarmfulCasts.cs')
 UNIVERSAL = Path('RotationSolver/Engine/Watcher.Universal.cs')
@@ -69,10 +70,14 @@ SERIES_MEASURES = (
     (HIT_SERIES, 'the rise of a hit series measured unclean', re.compile(
         r'void\s+Rise\([^)]*\)\s*\{.*?MeasureHitSeries\(actionId,\s*series\.Counted,\s*gap,\s*series\.Share,\s*false\)',
         re.S)),
-    (HIT_SERIES, 'a hit a barrier swallowed counted into its series when it landed', re.compile(
-        r'void\s+AddAbsorbed\([^)]*\bDateTime\s+at\b[^)]*\)\s*\{(?:(?!\bstatic\b).)*?\bLand\(actionId,\s*at,', re.S)),
-    (HIT_SERIES, 'the hits of a series counted in the order they landed', re.compile(
-        r'void\s+Land\(uint[^)]*\)\s*\{(?:(?!\bstatic\b).)*?series\.Land\(at\);', re.S)),
+    (HIT_SERIES, 'a hit a barrier swallowed counted into its series when it is reported', re.compile(
+        r'void\s+RecordHit\(uint\s+actionId,\s*bool\s+dealtDamage\b[^)]*\)\s*\{(?:(?!\bstatic\b).)*?'
+        r'if\s*\(!dealtDamage\s*\|\|\s*!damagedOthers\s*\|\|\s*window\s*<=\s*0f\)', re.S)),
+    (HITS, 'a hit of zero handed to the hit series as damage', re.compile(
+        r'HitSeries\.RecordHit\(marked\.RowId,\s*hitShare\s*>\s*0f\s*\|\|\s*AbsorbedDamage\.Follow\(set,\s*playerObject\)\s*!=\s*null,')),
+    (HIT_SERIES, 'a run that took nothing from him or his barrier learned as no series', re.compile(
+        r'void\s+Rise\((?:(?!\bstatic\b).)*?series\.Counted\s*<=\s*1\s*\|\|\s*series\.Share\s*<=\s*0f'
+        r'.*?void\s+Close\((?:(?!\bstatic\b).)*?series\.Counted\s*>\s*1\s*&&\s*series\.Share\s*>\s*0f', re.S)),
     (HIT_SERIES, 'the series closed when its window passed', re.compile(
         r'if\s*\(\s*_open\.Remove\(id,\s*out\s+var\s+ended\)\s*\)\s*\{\s*Close\(id,\s*ended\);')),
     (AREA_SERIES, 'the whole area series span measured clean at its end', re.compile(
@@ -203,15 +208,16 @@ def self_test():
             }
             private static void Rise(uint actionId, Series series)
             {
+                if (series.Counted <= 1 || series.Share <= 0f) { return; }
                 var gap = Milliseconds(series.LongestGap);
                 if (higher) { OtherConfiguration.MeasureHitSeries(actionId, series.Counted, gap, series.Share, false); }
             }
             private static void Close(uint actionId, Series series)
             {
-                if (series.Counted > 1) { OtherConfiguration.MeasureHitSeries(actionId, series.Counted, Milliseconds(series.LongestGap), series.Share, !series.Cut); }
+                if (series.Counted > 1 && series.Share > 0f) { OtherConfiguration.MeasureHitSeries(actionId, series.Counted, Milliseconds(series.LongestGap), series.Share, !series.Cut); }
             }
-            internal static void AddAbsorbed(uint actionId, DateTime at, float unmitigatedShare) { Land(actionId, at, share); }
-            private static void Land(uint actionId, DateTime at, float share) { series.Share += share; series.Land(at); }
+            internal static void RecordHit(uint actionId, bool dealtDamage, float unmitigatedShare, bool damagedOthers) {
+                if (!dealtDamage || !damagedOthers || window <= 0f) { return; } }
             internal static void CutShort() { foreach (var (id, series) in _open) { series.Cut |= !Over(id, series, now); } }
             internal static void Update() { if (Player.Object?.IsDead == true) { CutShort(); } }''',
         COMBAT: '''
@@ -219,6 +225,8 @@ def self_test():
             {
                 HitSeries.CutShort();
             }''',
+        HITS: '''
+            HitSeries.RecordHit(marked.RowId, hitShare > 0f || AbsorbedDamage.Follow(set, playerObject) != null, share, others);''',
         AREA_SERIES: '''
             var counts = NoteSeriesReading(id, sound, clean && sound > 0f);
             OtherConfiguration.MeasureAreaShare(id, highest, counts && sound >= highest);
@@ -355,10 +363,14 @@ def self_test():
         (STORE, 'revision: HitSeriesShareRevision)', ')', 'the learned file of HitSeriesShareOnPlayer loaded through its revision'),
         (STORE, 'RevisedStore<float> HitSeriesShareRevision', 'RevisedStore<float> SeriesShareRevision',
          'the revision of HitSeriesShareOnPlayer'),
-        (HIT_SERIES, 'Land(actionId, at, share);', 'series.Share += share;', 'a hit a barrier swallowed counted into its series when it landed'),
-        (HIT_SERIES, 'Land(actionId, at, share);', 'Land(actionId, DateTime.Now, share);',
-         'a hit a barrier swallowed counted into its series when it landed'),
-        (HIT_SERIES, 'series.Land(at);', '', 'the hits of a series counted in the order they landed'),
+        (HIT_SERIES, 'if (!dealtDamage ||', 'if (unmitigatedShare <= 0f ||',
+         'a hit a barrier swallowed counted into its series when it is reported'),
+        (HITS, 'hitShare > 0f || AbsorbedDamage.Follow(set, playerObject) != null', 'hitShare > 0f',
+         'a hit of zero handed to the hit series as damage'),
+        (HIT_SERIES, 'series.Counted <= 1 || series.Share <= 0f', 'series.Counted <= 1',
+         'a run that took nothing from him or his barrier learned as no series'),
+        (HIT_SERIES, 'series.Counted > 1 && series.Share > 0f', 'series.Counted > 1',
+         'a run that took nothing from him or his barrier learned as no series'),
         (HIT_SERIES, 'Close(id, ended);', '', 'the series closed when its window passed'),
         (AREA_SERIES, 'MeasureAreaSeriesSpan(listed, span, !series.Cut)', 'MeasureAreaSeriesSpan(listed, span, false)',
          'the whole area series span measured clean at its end'),

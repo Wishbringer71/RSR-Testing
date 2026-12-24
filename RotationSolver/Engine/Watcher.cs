@@ -406,7 +406,7 @@ public static partial class Watcher
 						TankbusterForecast.RecordHitOnPlayer();
 						DataCenter.CheckUnnamedTankbuster(marked.Name.ExtractText());
 					}
-					HitSeries.RecordHit(marked.RowId, hitShare, UnmitigatedShare(hitShare, marked.RowId, playerObject, source),
+					HitSeries.RecordHit(marked.RowId, hitShare > 0f || AbsorbedDamage.Follow(set, playerObject) != null, UnmitigatedShare(hitShare, marked.RowId, playerObject, source),
 						DamagedPartyMembers(set) > 1);
 					AddAbsorbedToSeriesAndSwap(set, playerObject, source, marked.RowId,
 						tankbusterForPlayer != 0 ? tankbusterForPlayer : marked.RowId, hitShare);
