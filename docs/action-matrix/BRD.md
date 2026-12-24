@@ -123,7 +123,9 @@ direkt: 39 · ungenutzt: 2
 | Pitch Perfect | Regel sperrt vorher | Radiant Finale |
 | Quick Nock | Regel sperrt vorher | Barrage |
 | Radiant Encore | StatusNeed RadiantEncoreReady | Radiant Finale |
+| Radiant Finale | Regel prüft | Battle Voice |
 | Radiant Finale | Regel prüft | Mage's Ballad |
+| Radiant Finale | Regel prüft | Raging Strikes |
 | Raging Strikes | Regel prüft | Battle Voice |
 | Raging Strikes | Regel prüft | Mage's Ballad |
 | Raging Strikes | Regel prüft | Radiant Finale |

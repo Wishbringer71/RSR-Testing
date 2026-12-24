@@ -536,7 +536,7 @@ Gelehrter (7.4, 27.12.2025), Weiser (7.3, 07.08.2025). Keine Änderung außer de
 
 ### Alle Jobs: warten auf eine Aktion, die RSR nicht drückt
 
-**Geltende Regel** (`CustomRotation.WaitsFor`, A1294): Hält eine Rotation eine Aktion zurück, bis eine andere gefallen ist,
+**Geltende Regel** (`CustomRotation.WaitsFor` und `CustomRotation.Presses`, A1294, A1540): Hält eine Rotation eine Aktion zurück, bis eine andere gefallen ist,
 wartet sie nur, solange RSR die andere auch drücken wird. Hat der Spieler sie abgeschaltet, ist sie nicht gelernt, oder
 gehört sie zum Burst und „Burst automatically“ ist aus, gilt sie als erledigt. Sonst bliebe die wartende Aktion den ganzen
 Kampf ungenutzt: Mit abgeschaltetem Burst drückte der Barde nie Sidewinder (400 Potenz je Minute), der Dragoon nie Jump
@@ -546,6 +546,27 @@ Senei oder Blast Arrow.
   auf Lance Charge, High Jump auf Geirskogul, Dragonfire Dive auf Battle Litany), Revolverklinge (Danger Zone und Blasting Zone auf No Mercy
   und Bloodfest, Bow Shock auf Sonic Break), Paladin (Circle of Scorn, Expiacion, Spirits Within auf Fight or Flight und
   Imperator), Samurai (Senei, Guren auf Ikishoten).
+- *Dazu* (A1540, alle Kopplungen an die Abklingzeit einer anderen Aktion in den Rotationen des Forks und im Kern durchgesehen):
+  - *Alle Jobs mit Wiederbelebung:* Ohne Spontaneität wird hart gewirkt, soweit „Hard-cast raise“ es erlaubt; sonst belebte RSR niemanden.
+  - *Tanks:* Der Fernangriff holt den Gegner vom Heiler, auch wenn Herausforderung abgewählt ist.
+  - *Weiser:* Druochole und Kerachole auf Taurochole, Panhaima auf Haima. *Gelehrter:* Seraphism auf Summon Seraph, dieser und
+    Dissipation auf Whispering Dawn und Fey Blessing, Deployment Tactics auf Recitation; Recitation geht nicht für eine abgewählte
+    Excogitation oder Indomitability. *Astrologe:* die Karten für Schaden und Lord of Crowns auf Divination.
+  - *Revolverklinge:* Danger Zone (unter Stufe 90) auf Gnashing Fang, No Mercy auf Burst Strike statt auf Gnashing Fang. *Paladin:* Atonement auf Fight or Flight.
+  - *Ninja:* Dream Within a Dream, Ten Chi Jin und Meisui auf das Fenster von Kunai's Bane, Bhavacakra auf Bunshin. *Schnitter:*
+    Enshroud auf Arcane Circle, Blood Stalk auf Gluttony. *Mönch:* Masterful Blitz auf Riddle of Fire (Konzept 01).
+  - *Barde:* Barrage auf Empyreal Arrow, Apex Arrow auf Battle Voice; von Battle Voice, Radiant Finale und Raging Strikes fällt jede
+    auch ohne die anderen. *Maschinist:* Hypercharge auf Wildfire und auf jedes Werkzeug, Wildfire auf Barrel Stabilizer.
+    *Tänzer:* Flourish auf Technical Step.
+  - *Rotmagier:* Spontaneität für Schaden auf Embolden. *Pictomancer:* Striking Muse auf Starry Muse. *Schwarzmagier:* die Feuerphase rechnet
+    nicht mit einem abgewählten Manafont. *Beschwörer:* die Aetherflow-Ausgaben auf Searing Light; Slipstream beginnt nicht in Bewegung für eine Spontaneität, die nicht kommt.
+  - *Blaumagier:* der Burst auf die Mondflöte, die Verstärker auf Dreizack und Matra-Magie; ein abgewählter Zauber zählt nicht ins Fenster.
+    *Beastmaster:* Ein Kampfhorn gilt nicht als heilend oder schützend durch eine Dressur oder ein Entfesseln, das abgewählt ist.
+- *Nicht gelernt zählt gleich:* Der Gelehrte wirkt Dissipation auf Stufe 60 bis 79 wieder nach Whispering Dawn und Fey Blessing; vorher
+  wartete sie dort auf ein Summon Seraph, das erst mit Stufe 80 kommt. Preis: Die Fee fehlt dann 30 s, deshalb erst, wenn ihre Heilungen abklingen.
+- *Warum kein Umbau an der Abklingzeit selbst:* Eine abgewählte Aktion überall als „nicht bereit“ zu melden, träfe alle Stellen auf
+  einmal, kehrt aber andere um: Das Fenster des Ninjas läuft laut derselben Abfrage, solange die Aktion abklingt – es stünde dann den ganzen
+  Kampf offen. Auch fremde Rotationen lesen sie. Deshalb entscheidet die wartende Stelle.
 - *Welche Buffs der Schalter hält:* jeden Schadensbuff einer Rotation, auch No Mercy, Fight or Flight, Inner Release,
   Berserk und Presence of Mind (A1294). Der Text des Schalters bindet: Aus heißt, der Spieler setzt seinen Burst selbst;
   drückt RSR ihn trotzdem, ist er in der Phase verbraucht, für die er ihn aufspart. Der Samurai und der Weise haben keinen

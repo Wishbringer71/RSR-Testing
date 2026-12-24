@@ -3452,7 +3452,7 @@
   },
   {
    "file": "RotationSolver/Rotations/Tank/Gunbreaker/GNB_Reborn.cs",
-   "code": "if (!GnashingFangPvE.EnoughLevel && (HasNoMercy || !WaitsFor(NoMercyPvE, inBurst: true, notWithin: 15)))",
+   "code": "if (!Presses(GnashingFangPvE) && (HasNoMercy || !WaitsFor(NoMercyPvE, inBurst: true, notWithin: 15)))",
    "values": [
     "15"
    ],
@@ -3538,7 +3538,7 @@
   },
   {
    "file": "RotationSolver/Rotations/Healer/Astrologian/AST_Reborn.cs",
-   "code": "if ((HasDivination || !DivinationPvE.Cooldown.WillHaveOneCharge(66) || !DivinationPvE.EnoughLevel || SavedForNothing(DivinationPvE)) && InCombat && TheBalancePvE.CanUse(out act))",
+   "code": "if ((HasDivination || !WaitsFor(DivinationPvE, inBurst: true, notWithin: 66) || SavedForNothing(DivinationPvE)) && InCombat && TheBalancePvE.CanUse(out act))",
    "values": [
     "66"
    ],
@@ -3548,7 +3548,7 @@
   },
   {
    "file": "RotationSolver/Rotations/Healer/Astrologian/AST_Reborn.cs",
-   "code": "if ((HasDivination || !DivinationPvE.Cooldown.WillHaveOneCharge(66) || !DivinationPvE.EnoughLevel || SavedForNothing(DivinationPvE)) && InCombat && TheSpearPvE.CanUse(out act))",
+   "code": "if ((HasDivination || !WaitsFor(DivinationPvE, inBurst: true, notWithin: 66) || SavedForNothing(DivinationPvE)) && InCombat && TheSpearPvE.CanUse(out act))",
    "values": [
     "66"
    ],
@@ -3558,7 +3558,7 @@
   },
   {
    "file": "RotationSolver/Rotations/Melee/Ninja/NIN_Reborn.cs",
-   "code": "&& (!BunshinPvE.Cooldown.WillHaveOneCharge(10) || HasPhantomKamaitachi || MugPvE.Cooldown.WillHaveOneCharge(2) || SavedForNothing(BunshinPvE)))",
+   "code": "&& (!WaitsFor(BunshinPvE, notWithin: 10) || HasPhantomKamaitachi || MugPvE.Cooldown.WillHaveOneCharge(2) || SavedForNothing(BunshinPvE)))",
    "values": [
     "10",
     "2"
@@ -3612,7 +3612,7 @@
   },
   {
    "file": "RotationSolver/Rotations/Ranged/Machinist/MCH_Reborn.cs",
-   "code": "if (!LowLevelHyperCheck && !HasReassembled && (!WildfirePvE.Cooldown.WillHaveOneCharge(30) || (Heat == 100) || SavedForNothing(WildfirePvE)))",
+   "code": "if (!LowLevelHyperCheck && !HasReassembled && (!WaitsFor(WildfirePvE, inBurst: true, notWithin: 30) || (Heat == 100) || SavedForNothing(WildfirePvE)))",
    "values": [
     "30",
     "100"
@@ -5515,6 +5515,149 @@
    "status": "exception",
    "loop": "A1533",
    "reason": "The factor by the place in the chain: the first two measured on 426 combos to three digits, the rest from the community wiki; no effect text states one."
+  },
+  {
+   "file": "RotationSolver/Rotations/Duties/PhantomDefault.cs",
+   "code": "if (OracleLevel >= 6 && InvulnerabilityPvE.IsEnabled && !InvulnerabilityPvE.Cooldown.IsCoolingDown && SaveInvulnForStarfall) // We can use invuln, so this is fine",
+   "values": [
+    "6"
+   ],
+   "status": "exception",
+   "loop": "A1540",
+   "reason": "Upstream's figure, unchanged; the line only asks now whether RSR presses the action it waits for."
+  },
+  {
+   "file": "RotationSolver/Rotations/Healer/Astrologian/AST_Reborn.cs",
+   "code": "|| !WaitsFor(DivinationPvE, inBurst: true, notWithin: 45)",
+   "values": [
+    "45"
+   ],
+   "status": "exception",
+   "loop": "A1540",
+   "reason": "Upstream's figure, unchanged; the line only asks now whether RSR presses the action it waits for."
+  },
+  {
+   "file": "RotationSolver/Rotations/Healer/Sage/SGE_Reborn.cs",
+   "code": "if ((!Presses(HaimaPvE) || HaimaPvE.Cooldown.ElapsedAfter(20)) && PanhaimaPvE.CanUse(out act))",
+   "values": [
+    "20"
+   ],
+   "status": "exception",
+   "loop": "A1540",
+   "reason": "Upstream's figure, unchanged; the line only asks now whether RSR presses the action it waits for."
+  },
+  {
+   "file": "RotationSolver/Rotations/Healer/Sage/SGE_Reborn.cs",
+   "code": "if ((!Presses(TaurocholePvE) || TaurocholePvE.Cooldown.ElapsedAfter(20)) && KeracholePvE.CanUse(out act))",
+   "values": [
+    "20"
+   ],
+   "status": "exception",
+   "loop": "A1540",
+   "reason": "Upstream's figure, unchanged; the line only asks now whether RSR presses the action it waits for."
+  },
+  {
+   "file": "RotationSolver/Rotations/Magical/RedMage/RDM_Reborn.cs",
+   "code": "if (HasEmbolden || !WaitsFor(EmboldenPvE, inBurst: true, notWithin: 30))",
+   "values": [
+    "30"
+   ],
+   "status": "exception",
+   "loop": "A1540",
+   "reason": "Upstream's figure, unchanged; the line only asks now whether RSR presses the action it waits for."
+  },
+  {
+   "file": "RotationSolver/Rotations/Melee/Ninja/NIN_Reborn.cs",
+   "code": "if ((!Presses(TrickAction) || (TrickAttackPvE.Cooldown.IsCoolingDown && !TrickAttackPvE.Cooldown.WillHaveOneCharge(19))) && !WaitsFor(TenChiJinPvE) && MeisuiPvE.CanUse(out act))",
+   "values": [
+    "19"
+   ],
+   "status": "exception",
+   "loop": "A1540",
+   "reason": "Upstream's figure, unchanged; the line only asks now whether RSR presses the action it waits for."
+  },
+  {
+   "file": "RotationSolver/Rotations/Melee/Ninja/NIN_Reborn.cs",
+   "code": "if ((InTrickAttack || !Presses(TrickAction)) && (!IsShadowWalking || !MeisuiPvE.EnoughLevel) && !TenPvE.Cooldown.ElapsedAfter(30) && TenChiJinPvE.CanUse(out act))",
+   "values": [
+    "30"
+   ],
+   "status": "exception",
+   "loop": "A1540",
+   "reason": "Upstream's figure, unchanged; the line only asks now whether RSR presses the action it waits for."
+  },
+  {
+   "file": "RotationSolver/Rotations/Melee/Ninja/NIN_Reborn.cs",
+   "code": "&& !WaitsFor(TenChiJinPvE, notWithin: 6)",
+   "values": [
+    "6"
+   ],
+   "status": "exception",
+   "loop": "A1540",
+   "reason": "Upstream's figure, unchanged; the line only asks now whether RSR presses the action it waits for."
+  },
+  {
+   "file": "RotationSolver/Rotations/Melee/Reaper/RPR_Reborn.cs",
+   "code": "var GluttonySoon = Presses(GluttonyPvE) && GluttonyPvE.Cooldown.WillHaveOneCharge(9);",
+   "values": [
+    "9"
+   ],
+   "status": "exception",
+   "loop": "A1540",
+   "reason": "Upstream's figure, unchanged; the line only asks now whether RSR presses the action it waits for."
+  },
+  {
+   "file": "RotationSolver/Rotations/Melee/Reaper/RPR_Reborn.cs",
+   "code": "if (!HasBloodsownCircleSelf && (!HasPerfectioParata || !ShouldUsePerfectio()) && !HasExecutioner && !HasImmortalSacrifice && !HasIdealHost && Shroud < 100 && (!GluttonyPvE.Cooldown.WillHaveOneChargeGCD(4) || !Presses(GluttonyPvE) || Soul == 100 || (Shroud == 40 && ArcaneCircleSoon)))",
+   "values": [
+    "100",
+    "4",
+    "100",
+    "40"
+   ],
+   "status": "exception",
+   "loop": "A1540",
+   "reason": "Upstream's figure, unchanged; the line only asks now whether RSR presses the action it waits for."
+  },
+  {
+   "file": "RotationSolver/Rotations/Ranged/Bard/BRD_Reborn.cs",
+   "code": "if (((EmpyrealArrowPvE.Cooldown.IsCoolingDown && !EmpyrealArrowPvE.Cooldown.WillHaveOneChargeGCD(1)) || !Presses(EmpyrealArrowPvE)) && Repertoire != 3)",
+   "values": [
+    "3"
+   ],
+   "status": "exception",
+   "loop": "A1540",
+   "reason": "Upstream's figure, unchanged; the line only asks now whether RSR presses the action it waits for."
+  },
+  {
+   "file": "RotationSolver/Rotations/Ranged/Bard/BRD_Reborn.cs",
+   "code": "if (Song == Song.WanderersMinuet && SoulVoice >= 80 && !HasRagingStrikes && Presses(RagingStrikesPvE, inBurst: true))",
+   "values": [
+    "80"
+   ],
+   "status": "exception",
+   "loop": "A1540",
+   "reason": "Upstream's figure, unchanged; the line only asks now whether RSR presses the action it waits for."
+  },
+  {
+   "file": "RotationSolver/Rotations/Ranged/Bard/BRD_Reborn.cs",
+   "code": "if (SoulVoice >= SoulVoiceConfig && WaitsFor(BattleVoicePvE, inBurst: true, notWithin: 25))",
+   "values": [
+    "25"
+   ],
+   "status": "exception",
+   "loop": "A1540",
+   "reason": "Upstream's figure, unchanged; the line only asks now whether RSR presses the action it waits for."
+  },
+  {
+   "file": "RotationSolver/Rotations/Ranged/Dancer/DNC_Reborn.cs",
+   "code": "if (!HasThreefoldFanDance && !WaitsFor(TechnicalStepPvE, notWithin: 35) && FlourishPvE.CanUse(out act))",
+   "values": [
+    "35"
+   ],
+   "status": "exception",
+   "loop": "A1540",
+   "reason": "Upstream's figure, unchanged; the line only asks now whether RSR presses the action it waits for."
   }
  ]
 }

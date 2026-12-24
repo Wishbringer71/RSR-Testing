@@ -3,6 +3,18 @@ namespace RotationSolver.Rotations;
 public partial class CustomRotation
 {
 	/// <summary>
+	/// Whether RSR presses <paramref name="action"/> at all: learned, switched on, and where it belongs to the burst, the
+	/// burst on. What only prepares it, or keeps clear of it, asks this (concept 14, "Alle Jobs: warten auf eine Aktion, die RSR
+	/// nicht drückt", A1540).
+	/// </summary>
+	/// <param name="action">The action asked about.</param>
+	/// <param name="inBurst">Whether the rotation presses it only while it may burst.</param>
+	private protected static bool Presses(IBaseAction action, bool inBurst = false)
+	{
+		return action.IsEnabled && action.Info.EnoughLevelAndQuest() && (!inBurst || IsBurst);
+	}
+
+	/// <summary>
 	/// Whether an action held back until <paramref name="partner"/> has gone still has to wait. RSR presses a partner that is
 	/// switched off, not learned or, as part of the burst, held by the player never: waiting for it would keep the held
 	/// action back the whole fight (concept 14, "Alle Jobs: warten auf eine Aktion, die RSR nicht drückt", A1294).
@@ -12,11 +24,12 @@ public partial class CustomRotation
 	/// <param name="notWithin">Seconds before the partner's return from which the held action waits for it again.</param>
 	private protected static bool WaitsFor(IBaseAction partner, bool inBurst = false, float notWithin = 0f)
 	{
-		if (!partner.IsEnabled || !partner.Info.EnoughLevelAndQuest() || (inBurst && !IsBurst))
+		if (!Presses(partner, inBurst))
 		{
 			return false;
 		}
 
-		return !partner.Cooldown.IsCoolingDown || (notWithin > 0f && partner.Cooldown.WillHaveOneCharge(notWithin));
+		// WillHaveOneCharge also reads a partner that stands ready but waits for the end of a pause (DowntimeHold).
+		return notWithin > 0f ? partner.Cooldown.WillHaveOneCharge(notWithin) : !partner.Cooldown.IsCoolingDown;
 	}
 }

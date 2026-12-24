@@ -160,7 +160,7 @@ public sealed partial class PCT_Reborn : PictomancerRotation
 		// Striking Muse waits for Starry Muse within one of its charge recasts (upstream's 60 s), and only while its charges
 		// would not stand full before it (A604). With the burst off RSR never presses Starry Muse, so the wait has no end.
 		var burstTimingCheckerStriking = !ScenicMusePvE.Cooldown.WillHaveOneCharge(StrikingMusePvE.Cooldown.RecastTimeOneChargeRaw)
-			|| HasStarryMuse || !StarryMusePvE.EnoughLevel
+			|| HasStarryMuse || !Presses(StarryMusePvE)
 			|| HoldCapsCharges(StrikingMusePvE, IsBurst ? ScenicMusePvE.Cooldown.RecastTimeRemainOneCharge : float.MaxValue);
 		// Bursts
 		var adjustCombatTimeForOpener = DataCenter.PlayerSyncedLevel() < 92 ? 2 : 5;

@@ -1408,7 +1408,7 @@ public sealed partial class PhantomDefault : PhantomRotation
 				}
 
 				// Otherwise it must be the last card
-				if (OracleLevel >= 6 && !InvulnerabilityPvE.Cooldown.IsCoolingDown && SaveInvulnForStarfall) // We can use invuln, so this is fine
+				if (OracleLevel >= 6 && InvulnerabilityPvE.IsEnabled && !InvulnerabilityPvE.Cooldown.IsCoolingDown && SaveInvulnForStarfall) // We can use invuln, so this is fine
 				{
 					return false;
 				}

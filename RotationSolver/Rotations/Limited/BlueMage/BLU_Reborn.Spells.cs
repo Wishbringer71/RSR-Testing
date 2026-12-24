@@ -104,7 +104,7 @@ public sealed partial class BLU_Reborn
 
 		// Whistle, then Tingle, then Triple Trident: each enhancer as many GCDs ahead as enhancers are still missing. The old
 		// condition asked for Tingle as the last GCD, which Tingle's own status never let happen (D8, A507).
-		if (TripleTridentPvE.Info.IsOnSlot && !WaitsForFlute(TripleTridentPvE))
+		if (TripleTridentPvE.Info.IsOnSlot && Presses(TripleTridentPvE) && !WaitsForFlute(TripleTridentPvE))
 		{
 			var tingleMissing = TinglePvE.Info.IsOnSlot && !StatusHelper.PlayerHasStatus(true, StatusID.Tingling);
 			if (TripleTridentPvE.Cooldown.WillHaveOneChargeGCD((uint)((tingleMissing ? 1 : 0) + 1)) && WhistlePvE.CanUse(out act))
@@ -130,7 +130,7 @@ public sealed partial class BLU_Reborn
 
 		// Bristle lifts Matra Magic's eight hits by half where that beats the filler in its GCD - under damage mimicry; as
 		// tank or healer the recast stays with Dragon Force or Angel's Snack (concept 01, A1511).
-		if (MatraMagicPvE.Info.IsOnSlot && MayTakeSharedRecast(MatraMagicPvE) && !WaitsForFlute(MatraMagicPvE))
+		if (MatraMagicPvE.Info.IsOnSlot && Presses(MatraMagicPvE) && MayTakeSharedRecast(MatraMagicPvE) && !WaitsForFlute(MatraMagicPvE))
 		{
 			if (MatraMagicPvE.Cooldown.WillHaveOneChargeGCD(1) && !MoonFluteComing && BristlePays(MatraPotency)
 				&& BristlePvE.CanUse(out act))
@@ -336,7 +336,7 @@ public sealed partial class BLU_Reborn
 
 		// Ram's Voice freezes for Ultravibration only where Ultravibration can kill: not against a higher level, a kind it was
 		// seen to do nothing to, or a kind Deep Freeze does not land on (A508). Before the fillers: two GCDs clear the pack.
-		if (UltravibrationPvE.Info.IsOnSlot && UltravibrationPvE.Cooldown.HasOneCharge
+		if (UltravibrationPvE.Info.IsOnSlot && WaitsFor(UltravibrationPvE)
 			&& AttackTarget is { } frozen && frozen.Level <= DataCenter.PlayerSyncedLevel()
 			&& !OwnHitWatch.FlatOrLethalDoesNothing(frozen) && !OwnHitWatch.Resists(frozen, StatusID.DeepFreeze_1731)
 			&& TheRamsVoicePvE.CanUse(out act, skipAoeCheck: true))

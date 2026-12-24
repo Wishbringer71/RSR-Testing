@@ -419,7 +419,7 @@ public sealed class PLD_Reborn : PaladinRotation
 		}
 
 		// Atonement Combo
-		if ((!FightOrFlightPvE.Cooldown.WillHaveOneCharge(1) || HasFightOrFlight || StatusHelper.PlayerWillStatusEndGCD(1, 0, true, StatusID.AtonementReady)) && AtonementPvE.CanUse(out act))
+		if ((!WaitsFor(FightOrFlightPvE, inBurst: true, notWithin: 1) || HasFightOrFlight || StatusHelper.PlayerWillStatusEndGCD(1, 0, true, StatusID.AtonementReady)) && AtonementPvE.CanUse(out act))
 		{
 			return true;
 		}

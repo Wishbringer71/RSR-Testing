@@ -210,13 +210,13 @@ public sealed class RPR_Reborn : ReaperRotation
 
 	protected override bool AttackAbility(IAction nextGCD, out IAction? act)
 	{
-		var GluttonySoon = GluttonyPvE.EnoughLevel && GluttonyPvE.Cooldown.WillHaveOneCharge(9);
+		var GluttonySoon = Presses(GluttonyPvE) && GluttonyPvE.Cooldown.WillHaveOneCharge(9);
 		var SoulSoon = Soul >= 40 || SoulSlicePvE.Cooldown.WillHaveOneCharge(9);
 		var IsTargetBoss = AttackTarget?.IsBossFromTTK() ?? false;
 		var IsTargetDying = AttackTarget?.IsDying() ?? false;
 		var InBurstWindow = IsBurst && (HasArcaneCircle || ArcaneCirclePvE.Cooldown.WillHaveOneCharge(EnshroudArcaneCircleWindow + 9f));
 		var PoolingOn = Pooling != PoolingType.None;
-		var BurstEnshroud = !ArcaneCirclePvE.EnoughLevel || HasArcaneCircle
+		var BurstEnshroud = !Presses(ArcaneCirclePvE, inBurst: true) || HasArcaneCircle
 		|| (IsBurst && ArcaneCirclePvE.Cooldown.WillHaveOneCharge(EnshroudArcaneCircleWindow));
 		var OffBurstEnshroud = !HasArcaneCircle && (Pooling == PoolingType.Standard
 		? (ArcaneCirclePvE.Cooldown.WillHaveOneCharge(65) && !ArcaneCirclePvE.Cooldown.WillHaveOneCharge(50) && !GluttonySoon) || (Shroud >= 90 && !ArcaneCirclePvE.Cooldown.WillHaveOneCharge(22))
@@ -273,7 +273,7 @@ public sealed class RPR_Reborn : ReaperRotation
 			}
 		}
 
-		if (!HasBloodsownCircleSelf && (!HasPerfectioParata || !ShouldUsePerfectio()) && !HasExecutioner && !HasImmortalSacrifice && !HasIdealHost && Shroud < 100 && ((GluttonyPvE.EnoughLevel && !GluttonyPvE.Cooldown.WillHaveOneChargeGCD(4)) || !GluttonyPvE.EnoughLevel || Soul == 100 || (Shroud == 40 && ArcaneCircleSoon)))
+		if (!HasBloodsownCircleSelf && (!HasPerfectioParata || !ShouldUsePerfectio()) && !HasExecutioner && !HasImmortalSacrifice && !HasIdealHost && Shroud < 100 && (!GluttonyPvE.Cooldown.WillHaveOneChargeGCD(4) || !Presses(GluttonyPvE) || Soul == 100 || (Shroud == 40 && ArcaneCircleSoon)))
 		{
 			if (GrimSwathePvE.CanUse(out act))
 			{

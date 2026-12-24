@@ -188,7 +188,7 @@ public sealed class MCH_Reborn : MachinistRotation
 		// Machinist special rule: Overheat, Wildfire and Full Metal Field keep their weave slots for
 		// damage. On the universal layer, so it yields when the party is in danger (concept 08,
 		// "Die Abwehrsperren").
-		if (HoldAreaDefenseForDamage(IsOverheated || HasWildfire || HasFullMetalMachinist || (WildfirePvE.EnoughLevel && WildfirePvE.Cooldown.HasOneCharge),
+		if (HoldAreaDefenseForDamage(IsOverheated || HasWildfire || HasFullMetalMachinist || WaitsFor(WildfirePvE, inBurst: true),
 			"Machinist: Overheat or Wildfire window"))
 		{
 			return base.DefenseAreaAbility(nextGCD, out act);
@@ -353,7 +353,7 @@ public sealed class MCH_Reborn : MachinistRotation
 					// Overheat, once Hypercharge may (The Balance: "Not drifting ... Wildfire"). It waited for the next
 					// Full Metal Field; a window without one carries the same six stacks.
 					if (!IsOverheated && !HasFullMetalMachinist && CanLateWeave
-						&& !BarrelStabilizerPvE.Cooldown.WillHaveOneCharge(DefensiveValues.DurationOf(WildfirePvE.ID))
+						&& !WaitsFor(BarrelStabilizerPvE, notWithin: DefensiveValues.DurationOf(WildfirePvE.ID))
 						&& ToolChargeSoon(out _) && WildfirePvE.CanUse(out act)
 						&& (!WildfireBoss || WildfirePvE.Target.Target.IsBossFromIcon()))
 					{
@@ -395,7 +395,7 @@ public sealed class MCH_Reborn : MachinistRotation
 		}
 
 		// Use Hypercharge if wildfire will not be up in 30 seconds or if you hit 100 heat
-		if (!LowLevelHyperCheck && !HasReassembled && (!WildfirePvE.Cooldown.WillHaveOneCharge(30) || (Heat == 100) || SavedForNothing(WildfirePvE)))
+		if (!LowLevelHyperCheck && !HasReassembled && (!WaitsFor(WildfirePvE, inBurst: true, notWithin: 30) || (Heat == 100) || SavedForNothing(WildfirePvE)))
 		{
 			if (!(LiveComboTime <= 9f && LiveComboTime > 0f) && ToolChargeSoon(out act))
 			{
@@ -637,16 +637,16 @@ public sealed class MCH_Reborn : MachinistRotation
 			(!SpreadShotPvE.CanUse(out _)
 			&&
 			// AirAnchor Enough Level % AirAnchor 
-			((AirAnchorPvE.EnoughLevel && AirAnchorPvE.Cooldown.WillHaveOneCharge(REST_TIME))
+			(WaitsFor(AirAnchorPvE, notWithin: REST_TIME)
 			||
 			// HotShot Charge Detection
-			(!AirAnchorPvE.EnoughLevel && HotShotPvE.EnoughLevel && HotShotPvE.Cooldown.WillHaveOneCharge(REST_TIME))
+			(!AirAnchorPvE.EnoughLevel && WaitsFor(HotShotPvE, notWithin: REST_TIME))
 			||
 			// Drill Charge Detection
-			(DrillPvE.EnoughLevel && DrillPvE.Cooldown.WillHaveXCharges(DrillPvE.Cooldown.MaxCharges, REST_TIME))
+			(Presses(DrillPvE) && DrillPvE.Cooldown.WillHaveXCharges(DrillPvE.Cooldown.MaxCharges, REST_TIME))
 			||
 			// Chainsaw Charge Detection
-			(ChainSawPvE.EnoughLevel && ChainSawPvE.Cooldown.WillHaveOneCharge(REST_TIME))))
+			WaitsFor(ChainSawPvE, notWithin: REST_TIME)))
 		{
 			act = null;
 			return false;

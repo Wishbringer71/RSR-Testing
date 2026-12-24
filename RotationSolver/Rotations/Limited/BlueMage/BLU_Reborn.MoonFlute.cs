@@ -27,7 +27,7 @@ public sealed partial class BLU_Reborn
 			_moonFluteHeldFor = string.Empty;
 		}
 
-		if (!InCombat || HasWaxingNocturne || HasWaningNocturne || !MoonFlutePvE.Info.IsOnSlot || !MoonFlutePvE.EnoughLevel
+		if (!InCombat || HasWaxingNocturne || HasWaningNocturne || !MoonFlutePvE.Info.IsOnSlot || !Presses(MoonFlutePvE)
 			|| !TryPlanMoonFlute(out var plan))
 		{
 			_moonFluteWasComing = false;

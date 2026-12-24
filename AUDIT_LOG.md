@@ -43227,6 +43227,22 @@ Konzept 03 den Anfang des Punkts „Wann“ entfernt (mein Bearbeitungsskript er
 *Vorhersage:* In einem Mitschnitt eines Mönchs zwischen 60 und 67 folgt auf jeden Perfect Balance ein Blitz.
 *Prüfgrad:* Code, Modell, Compile; im Spiel nicht beobachtet.
 
+### A1540 · Keine Aktion wartet mehr auf eine abgewählte (24.12.2026)
+
+*Befund:* Eine Aktion, die in der Aktionsliste abgewählt ist, klingt nie ab. Wer sie über `IsCoolingDown`, `WillHaveOneCharge` oder `ElapsedAfter` fragt, liest sie den ganzen Kampf als „steht bereit“ und hält zurück, was auf sie wartet. A1294 hatte das für fünf Jobs behoben. Umfang: Kopplungen an die Abklingzeit einer anderen Aktion durchgesehen in allen Rotationen des Forks und im Kern (rund 260 Fundstellen; fremde Rotationen und PvP ausgenommen). Dauersperren unter anderem: ohne Swiftcast belebte RSR niemanden; ohne Provoke holte der Tank den Gegner nicht mit dem Fernangriff vom Heiler; ohne Taurochole gingen beim Weisen Kerachole und Druochole nie; ohne Recitation beim Gelehrten Deployment Tactics nie; ohne Battle Voice beim Barden weder Radiant Finale noch Raging Strikes; ohne eines der Werkzeuge beim Maschinisten Hypercharge nie; ohne Kunai's Bane beim Ninja Ten Chi Jin und Dream Within a Dream nie; ohne Mondflöte beim Blaumagier der Burst nie.
+
+*Behoben:* `CustomRotation.Presses` (gelernt, angewählt, Burst an, wo sie dazugehört) neben `WaitsFor`; jede Stelle fragt eine der beiden. `WaitsFor` mit Frist liest jetzt auch einen Partner, der vor einer Pause zurückgehalten wird (`DowntimeHold`), als „kommt nicht“. Die Stellen je Job stehen im Konzept 14.
+
+*Mitbehoben:* Gelehrter Stufe 60 bis 79: Dissipation wartete auf Summon Seraph (Stufe 80) und ging nur im Zwei-Minuten-Takt oder am sterbenden Boss.
+
+*Verworfen:* Die Abklingzeit selbst eine abgewählte Aktion als „nicht bereit“ melden zu lassen: Das Fenster des Ninjas läuft nach derselben Abfrage und stünde dann immer offen; fremde Rotationen lesen sie auch.
+
+*Preis:* Wer eine Aktion abwählt, um sie selbst zu drücken, bekommt ihre Partner nach deren eigener Abklingzeit. Dissipation nimmt auf 60 bis 79 die Fee für 30 s weg.
+
+*Vorhersage:* keine; ob eine Aktion abgewählt ist, steht nicht in der Spur.
+
+*Prüfgrad:* Code gelesen, Compile, Prüfskripte. Im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

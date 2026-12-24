@@ -293,7 +293,7 @@ public sealed partial class NIN_Reborn : NinjaRotation
 			}
 
 			// If Trick Attack is on cooldown but will not be ready soon, considers using Meisui to recover Ninki.
-			if (TrickAttackPvE.Cooldown.IsCoolingDown && !TrickAttackPvE.Cooldown.WillHaveOneCharge(19) && TenChiJinPvE.Cooldown.IsCoolingDown && TrickAttackPvE.Cooldown.IsCoolingDown && MeisuiPvE.CanUse(out act))
+			if ((!Presses(TrickAction) || (TrickAttackPvE.Cooldown.IsCoolingDown && !TrickAttackPvE.Cooldown.WillHaveOneCharge(19))) && !WaitsFor(TenChiJinPvE) && MeisuiPvE.CanUse(out act))
 			{
 				return true;
 			}
@@ -335,7 +335,7 @@ public sealed partial class NIN_Reborn : NinjaRotation
 
 		// If the player is within Trick Attack's effective window, and Ten Chi Jin hasn't recently been used,
 		// then Ten Chi Jin is set as the next action to perform.
-		if (InTrickAttack && (!IsShadowWalking || !MeisuiPvE.EnoughLevel) && !TenPvE.Cooldown.ElapsedAfter(30) && TenChiJinPvE.CanUse(out act))
+		if ((InTrickAttack || !Presses(TrickAction)) && (!IsShadowWalking || !MeisuiPvE.EnoughLevel) && !TenPvE.Cooldown.ElapsedAfter(30) && TenChiJinPvE.CanUse(out act))
 		{
 			return true;
 		}
@@ -347,7 +347,7 @@ public sealed partial class NIN_Reborn : NinjaRotation
 		}
 
 		// Special handling if within Trick Attack's effective window:
-		if (InTrickAttack)
+		if (InTrickAttack || !Presses(TrickAction))
 		{
 			// If Dream Within A Dream is not yet available, checks if Assassinate can be used.
 			if (DreamWithinADreamPvE.CanUse(out act))
@@ -364,7 +364,7 @@ public sealed partial class NIN_Reborn : NinjaRotation
 		// - Not in the Mug's effective window or within Trick Attack's window
 		// - Certain cooldown conditions are met, or specific statuses are active.
 		if ((!InMug || InTrickAttack)
-			&& (!BunshinPvE.Cooldown.WillHaveOneCharge(10) || HasPhantomKamaitachi || MugPvE.Cooldown.WillHaveOneCharge(2) || SavedForNothing(BunshinPvE)))
+			&& (!WaitsFor(BunshinPvE, notWithin: 10) || HasPhantomKamaitachi || MugPvE.Cooldown.WillHaveOneCharge(2) || SavedForNothing(BunshinPvE)))
 		{
 			if (HellfrogMediumPvE.CanUse(out act, skipAoeCheck: !BhavacakraPvE.EnoughLevel)
 				&& (!BhavacakraPvE.EnoughLevel || HellfrogOutdamagesBhavacakra(HellfrogMediumPvE.Target.AffectedTargets.Length)))
@@ -507,7 +507,7 @@ public sealed partial class NIN_Reborn : NinjaRotation
 				// of the area (A350); else Katon.
 				var dotonHolds = DotonOutlived && (!Service.Config.DamageAreasWhereEnemiesStay || DamageAreaSettled(DotonPvE));
 				if (dotonHolds && canUseJin && CanPrepare(DotonPvE) && !HasDoton && !IsMoving && !IsLastGCD(true, DotonPvE)
-					&& (!TenChiJinPvE.EnoughLevel || !TenChiJinPvE.Cooldown.WillHaveOneCharge(6))
+					&& !WaitsFor(TenChiJinPvE, notWithin: 6)
 					&& HasMudraTargets(DotonPvE))
 				{
 					SetNinjutsu(DotonPvE);

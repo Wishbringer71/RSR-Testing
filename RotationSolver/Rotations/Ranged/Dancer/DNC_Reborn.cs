@@ -218,7 +218,7 @@ public sealed partial class DNC_Reborn : DancerRotation
 				// Check for conditions to use Flourish
 				if ((HasDevilment && HasTechnicalFinish) || ((!HasDevilment) && (!HasTechnicalFinish)))
 				{
-					if (!HasThreefoldFanDance && TechnicalStepPvE.Cooldown.IsCoolingDown && !TechnicalStepPvE.Cooldown.WillHaveOneCharge(35) && FlourishPvE.CanUse(out act))
+					if (!HasThreefoldFanDance && !WaitsFor(TechnicalStepPvE, notWithin: 35) && FlourishPvE.CanUse(out act))
 					{
 						return true;
 					}

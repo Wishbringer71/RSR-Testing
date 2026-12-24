@@ -513,7 +513,8 @@ Ohne eine Stufenprüfung meldete der Ausdruck für jeden Rezzer unterhalb der Sp
 in älterem Inhalt — dauerhaft „Spontaneität ist bereit", schloss damit jeden Hartwirk-Zweig, während der
 Spontaneitätspfad an `CanUse` scheiterte: **niemand wurde wiederbelebt.** Die Wiederbelebung kommt im Stufenaufstieg
 deutlich vor der Spontaneität, die Lücke ist also eine ganze Stufenspanne und kein Randfall. `SwiftcastComingForRaise`
-und `HardCastBeatsWaitingForSwiftcast` prüfen deshalb `EnoughLevel` mit; auf voller Stufe ändert das nichts (A86).
+und `HardCastBeatsWaitingForSwiftcast` prüfen deshalb `EnoughLevel` mit; auf voller Stufe ändert das nichts (A86). Dasselbe gilt für eine Spontaneität, die der Spieler in
+der Aktionsliste abgewählt hat: Sie klingt nie ab, stünde also immer bereit; beide prüfen deshalb auch `IsEnabled` (A1540).
 
 ### Die Bezugsmenge: wer gilt als lebender Rezzer
 

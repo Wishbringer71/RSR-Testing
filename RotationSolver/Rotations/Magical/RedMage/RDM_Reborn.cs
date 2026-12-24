@@ -154,7 +154,7 @@ public sealed partial class RDM_Reborn : RedMageRotation
 		act = null;
 
 		//Swiftcast usage
-		if (HasEmbolden || (EmboldenPvE.EnoughLevel && !EmboldenPvE.Cooldown.WillHaveOneCharge(30)) || !EmboldenPvE.EnoughLevel)
+		if (HasEmbolden || !WaitsFor(EmboldenPvE, inBurst: true, notWithin: 30))
 		{
 			// Only where Swiftcast is not held for Verraise, or the player chose it for damage (A503)
 			if (SwiftcastForDamage && !HasAccelerate && !HasDualcast && !Meleecheck)

@@ -14,8 +14,8 @@ public sealed partial class SCH_Reborn : ScholarRotation
 			var afterNextGcd = BMRRaidwideIn - WeaponRemain;
 			var spreadTakes = WeaponTotal + WeaponTotal;
 			return SpreadBeforeRaidwide && InCombat && !IsMoving
-				&& RecitationPvE.EnoughLevel && DeploymentTacticsPvE.EnoughLevel && !DeploymentTacticsPvE.Cooldown.IsCoolingDown
-				&& (HasRecitation || !RecitationPvE.Cooldown.IsCoolingDown)
+				&& RecitationPvE.EnoughLevel && WaitsFor(DeploymentTacticsPvE)
+				&& (HasRecitation || WaitsFor(RecitationPvE))
 				&& BMRRaidwideWithin(WeaponRemain + spreadTakes + WeaponTotal) && afterNextGcd >= spreadTakes
 				&& DataCenter.BMRRaidwideHitsPlayer != false
 				&& !MergedStatus.HasFlag(AutoStatus.DefenseSingle)
@@ -26,7 +26,7 @@ public sealed partial class SCH_Reborn : ScholarRotation
 	/// <summary>The critical barrier lies on the scholar and Deployment Tactics has not spread it yet. Ends with the next
 	/// GCD, so a spread that does not come holds Concitation back once at most.</summary>
 	private bool ShieldSpreadPending =>
-		SpreadBeforeRaidwide && IsLastGCD(true, AdloquiumPvE) && !DeploymentTacticsPvE.Cooldown.IsCoolingDown
+		SpreadBeforeRaidwide && IsLastGCD(true, AdloquiumPvE) && WaitsFor(DeploymentTacticsPvE)
 		&& StatusHelper.PlayerHasStatus(true, StatusID.Catalyze);
 
 	private bool SpreadShieldGCD(out IAction? act)

@@ -276,7 +276,7 @@ public sealed partial class SCH_Reborn : ScholarRotation
 			return true;
 		}
 
-		if (WhisperingDawnPvE.Cooldown.IsCoolingDown && FeyBlessingPvE.Cooldown.IsCoolingDown)
+		if (!WaitsFor(WhisperingDawnPvE) && !WaitsFor(FeyBlessingPvE))
 		{
 			if (SummonSeraphPvE.CanUse(out act))
 			{
@@ -291,7 +291,7 @@ public sealed partial class SCH_Reborn : ScholarRotation
 		}
 
 		// Seraphism is really good but we want to save it if we can, and should alternate it with Summon Seraph defensively outside of the hardest content
-		if ((SummonSeraphPvE.Cooldown.IsCoolingDown || CurrentMp <= EmergencyHealingMPThreshold) && SeraphismPvE.CanUse(out act))
+		if ((!WaitsFor(SummonSeraphPvE) || CurrentMp <= EmergencyHealingMPThreshold) && SeraphismPvE.CanUse(out act))
 		{
 			return true;
 		}
@@ -409,7 +409,7 @@ public sealed partial class SCH_Reborn : ScholarRotation
 		// Deployment Tactics is modified in the base rotation to only use if they have galvanize so can trust that targets are at least valid?
 		// The number of times that we adlo to heal a DPS and then would like to use this is actually reasonably high in dungeons
 		// TODO: This is typically skipping because the target it's trying to cast the area defense on isn't the galvanized target
-		if (DeploymentTacticsPvE.EnoughLevel && InCombat && (!RecitationPvE.EnoughLevel || RecitationPvE.Cooldown.IsCoolingDown))
+		if (DeploymentTacticsPvE.EnoughLevel && InCombat && !WaitsFor(RecitationPvE))
 		{
 			if (DeploymentTacticsUsage == DeploymentTacticsUsageStrategy.CatalyzeOnly)
 			{
@@ -469,13 +469,13 @@ public sealed partial class SCH_Reborn : ScholarRotation
 		// Seraphism is really good but we want to save it if we can, and should alternate it with Summon Seraph outside of the hardest content
 		if (!MultiHitRestrict || MultiHitAhead(SeraphismOnSeries, SeraphismBeforeDanger))
 		{
-			if ((SummonSeraphPvE.Cooldown.IsCoolingDown || CurrentMp <= EmergencyHealingMPThreshold) && SeraphismPvE.CanUse(out act))
+			if ((!WaitsFor(SummonSeraphPvE) || CurrentMp <= EmergencyHealingMPThreshold) && SeraphismPvE.CanUse(out act))
 			{
 				return true;
 			}
 		}
 
-		if (WhisperingDawnPvE.Cooldown.IsCoolingDown && FeyBlessingPvE.Cooldown.IsCoolingDown)
+		if (!WaitsFor(WhisperingDawnPvE) && !WaitsFor(FeyBlessingPvE))
 		{
 			if (SummonSeraphPvE.CanUse(out act))
 			{
@@ -548,7 +548,7 @@ public sealed partial class SCH_Reborn : ScholarRotation
 
 			// We could likely make better decisions for both this and energy drain if JobGauge.Aetherflow was available
 			if (!HasAetherflow && AetherflowPvE.Cooldown.IsCoolingDown && // No Aether and aetherflow is on cooldown
-				((SummonSeraphPvE.Cooldown.IsCoolingDown && SeraphTime <= 0 && WhisperingDawnPvE.Cooldown.IsCoolingDown && FeyBlessingPvE.Cooldown.IsCoolingDown) // And all our fairy abilities on are cooldown
+				((!WaitsFor(SummonSeraphPvE) && SeraphTime <= 0 && !WaitsFor(WhisperingDawnPvE) && !WaitsFor(FeyBlessingPvE)) // And all our fairy abilities on are cooldown
 				|| (AttackTarget is { } boss && boss.IsBossFromTTK() && boss.IsDying()) // Or the boss is dying and we can snag some aether to carry forward
 				|| (ShouldDissipate && (AttackTarget?.HasStatus(true, StatusID.ChainStratagem) ?? false))) // Or we've marked dissipation as part of our burst phase and we're in 2 minute cycle
 				&& DissipationPvE.CanUse(out act))
@@ -709,7 +709,7 @@ public sealed partial class SCH_Reborn : ScholarRotation
 
 		// Recitation about to run out, Excogitation on cooldown (EmergencyAbility): a critical Adloquium on the tank,
 		// whose barrier the next hits on him use up (A314).
-		if (HasRecitation && ExcogitationPvE.Cooldown.IsCoolingDown
+		if (HasRecitation && !WaitsFor(ExcogitationPvE)
 			&& IsLastChanceBeforeStatusEnds(AdloquiumPvE, StatusID.Recitation)
 			&& AdloquiumPvE.CanUse(out act, targetOverride: TargetType.Tank))
 		{
@@ -900,7 +900,7 @@ public sealed partial class SCH_Reborn : ScholarRotation
 		}
 
 		// Big Excog the tank if they look dangerous
-		if (!ExcogitationPvE.Cooldown.IsCoolingDown)
+		if (WaitsFor(ExcogitationPvE))
 		{
 			var tankNeedsExcog = false;
 			var tanks = PartyMembers.GetJobCategory(JobRole.Tank);
@@ -938,7 +938,7 @@ public sealed partial class SCH_Reborn : ScholarRotation
 		}
 
 		// Check average hp as a quick check on whether we're in a raid wide healing situation
-		if (!IndomitabilityPvE.Cooldown.IsCoolingDown && PartyMembersForecastAverHP(true) <= ReciteIndomitability)
+		if (WaitsFor(IndomitabilityPvE) && PartyMembersForecastAverHP(true) <= ReciteIndomitability)
 		{
 			return true;
 		}

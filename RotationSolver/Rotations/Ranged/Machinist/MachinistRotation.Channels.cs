@@ -75,11 +75,11 @@ public partial class MachinistRotation
 			&& !ComesReady(ChainSawPvE, channel)
 			&& !(IsBurst && ComesReady(BarrelStabilizerPvE, channel))
 			&& !(IsBurst && !wildfireHeld && ComesReady(WildfirePvE, channel))
-			&& !(DrillPvE.EnoughLevel && DrillPvE.Cooldown.WillHaveXCharges(DrillPvE.Cooldown.MaxCharges, channel));
+			&& !(Presses(DrillPvE) && DrillPvE.Cooldown.WillHaveXCharges(DrillPvE.Cooldown.MaxCharges, channel));
 
 		static bool ComesReady(IBaseAction action, float within)
 		{
-			return action.EnoughLevel && action.Cooldown.WillHaveOneCharge(within);
+			return WaitsFor(action, notWithin: within);
 		}
 	}
 

@@ -208,11 +208,11 @@ public partial class CustomRotation
 	/// content, reported "Swiftcast is ready" forever. With the setting on that shut every hard cast
 	/// branch while the Swiftcast path itself failed on CanUse, and nobody was raised by either.
 	/// Raise comes well before Swiftcast, so the gap is a real span of levels rather than a corner
-	/// case. At full level EnoughLevel is true and nothing changes.
+	/// case. At full level EnoughLevel is true and nothing changes. The same holds for a Swiftcast switched off (A1540).
 	/// </summary>
 	private bool SwiftcastComingForRaise =>
 		Service.Config.RaisePlayerBySwift
-		&& SwiftcastPvE.EnoughLevel
+		&& SwiftcastPvE.EnoughLevel && SwiftcastPvE.IsEnabled
 		&& !SwiftcastPvE.Cooldown.IsCoolingDown;
 
 	/// <summary>
@@ -230,7 +230,7 @@ public partial class CustomRotation
 	/// </summary>
 	private bool HardCastBeatsWaitingForSwiftcast =>
 		!Service.Config.RaisePlayerBySwift
-		|| !SwiftcastPvE.EnoughLevel
+		|| !SwiftcastPvE.EnoughLevel || !SwiftcastPvE.IsEnabled
 		|| (SwiftcastPvE.Cooldown.IsCoolingDown && Raise != null
 			&& Raise.Info.CastTime < SwiftcastPvE.Cooldown.RecastTimeRemainOneCharge);
 

@@ -36,8 +36,8 @@ public sealed partial class BST_Reborn
 	private bool SafeBy(FamiliarProfile familiar, OneWithNatureOrder nature, bool stops, bool trickStops, bool releaseComes,
 		bool borrowComes)
 	{
-		return ((familiar.TrickHeals || trickStops) && TrickPvE.Info.EnoughLevelAndQuest())
-			|| (nature == OneWithNatureOrder.Tempered && releaseComes
+		return ((familiar.TrickHeals || trickStops) && Presses(TrickPvE))
+			|| (nature == OneWithNatureOrder.Tempered && releaseComes && Presses(TemperedReleasePvE)
 				&& (familiar.ReleaseHeals || familiar.ReleaseProtects || stops))
 			|| (nature == OneWithNatureOrder.Borrow && borrowComes && familiar.BorrowProtects);
 	}
@@ -56,7 +56,7 @@ public sealed partial class BST_Reborn
 	private bool WardsPartlyOnHorn(HornOrder horn)
 	{
 		return FamiliarOf(PetOnHorn(horn)) is { } familiar && EffectiveNature(horn) == OneWithNatureOrder.Tempered
-			&& (BattlehornMasteryIiTrait.EnoughLevel || !TemperedReleasePvE.Cooldown.IsCoolingDown)
+			&& Presses(TemperedReleasePvE) && (BattlehornMasteryIiTrait.EnoughLevel || !TemperedReleasePvE.Cooldown.IsCoolingDown)
 			&& (LowersAttackersAccuracy(familiar) || WardsAttackersElement(familiar));
 	}
 

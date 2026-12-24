@@ -109,7 +109,7 @@ public sealed partial class BRD_Reborn : BardRotation
 		}
 		else if (!RagingStrikesPvE.EnoughLevel || HasRagingStrikes)
 		{
-			if (((EmpyrealArrowPvE.Cooldown.IsCoolingDown && !EmpyrealArrowPvE.Cooldown.WillHaveOneChargeGCD(1)) || !EmpyrealArrowPvE.EnoughLevel) && Repertoire != 3)
+			if (((EmpyrealArrowPvE.Cooldown.IsCoolingDown && !EmpyrealArrowPvE.Cooldown.WillHaveOneChargeGCD(1)) || !Presses(EmpyrealArrowPvE)) && Repertoire != 3)
 			{
 				if (!StatusHelper.PlayerHasStatus(true, StatusID.HawksEye_3861) && BarragePvE.CanUse(out act))
 				{
@@ -340,21 +340,21 @@ public sealed partial class BRD_Reborn : BardRotation
 
 		if (IsBurst && Song != Song.None && MagesBalladPvE.EnoughLevel)
 		{
-			if (((!RadiantFinalePvE.EnoughLevel && !RagingStrikesPvE.Cooldown.IsCoolingDown)
-					|| (RadiantFinalePvE.EnoughLevel && !RadiantFinalePvE.Cooldown.IsCoolingDown && RagingStrikesPvE.EnoughLevel && (!RagingStrikesPvE.Cooldown.IsCoolingDown || RagingStrikesPvE.Cooldown.WillHaveOneCharge(BuffAlignment))))
+			if (((!Presses(RadiantFinalePvE) && !RagingStrikesPvE.Cooldown.IsCoolingDown)
+					|| (WaitsFor(RadiantFinalePvE) && RagingStrikesPvE.EnoughLevel && (!RagingStrikesPvE.Cooldown.IsCoolingDown || RagingStrikesPvE.Cooldown.WillHaveOneCharge(BuffAlignment))))
 					&& ((AttackTarget?.HasStatus(true, StatusID.Windbite, StatusID.Stormbite) == true && AttackTarget?.HasStatus(true, StatusID.VenomousBite, StatusID.CausticBite) == true) || DOTBarrage) && BattleVoicePvE.CanUse(out act))
 			{
 				return true;
 			}
 
-			if (StatusHelper.PlayerHasStatus(true, StatusID.BattleVoice) && RadiantFinalePvE.CanUse(out act))
+			if ((StatusHelper.PlayerHasStatus(true, StatusID.BattleVoice)
+					|| (!Presses(BattleVoicePvE) && RagingStrikesPvE.Cooldown.WillHaveOneCharge(BuffAlignment)))
+				&& RadiantFinalePvE.CanUse(out act))
 			{
 				return true;
 			}
 
-			if (((RadiantFinalePvE.EnoughLevel && HasRadiantFinale && HasBattleVoice)
-				|| (!RadiantFinalePvE.EnoughLevel && BattleVoicePvE.EnoughLevel && HasBattleVoice)
-				|| (!RadiantFinalePvE.EnoughLevel && !BattleVoicePvE.EnoughLevel))
+			if ((HasRadiantFinale || !Presses(RadiantFinalePvE)) && (HasBattleVoice || !Presses(BattleVoicePvE))
 				&& RagingStrikesPvE.CanUse(out act))
 			{
 				return true;
@@ -373,7 +373,7 @@ public sealed partial class BRD_Reborn : BardRotation
 			}
 		}
 
-		if (RadiantFinalePvE.EnoughLevel && RadiantFinalePvE.Cooldown.IsCoolingDown && BattleVoicePvE.EnoughLevel && !BattleVoicePvE.Cooldown.IsCoolingDown)
+		if (RadiantFinalePvE.EnoughLevel && RadiantFinalePvE.Cooldown.IsCoolingDown && WaitsFor(BattleVoicePvE, inBurst: true))
 		{
 			return base.AttackAbility(nextGCD, out act);
 		}
@@ -652,12 +652,12 @@ public sealed partial class BRD_Reborn : BardRotation
 			return true;
 		}
 
-		if (Song == Song.WanderersMinuet && SoulVoice >= 80 && !HasRagingStrikes)
+		if (Song == Song.WanderersMinuet && SoulVoice >= 80 && !HasRagingStrikes && Presses(RagingStrikesPvE, inBurst: true))
 		{
 			return false;
 		}
 
-		if (SoulVoice >= SoulVoiceConfig && BattleVoicePvE.Cooldown.WillHaveOneCharge(25))
+		if (SoulVoice >= SoulVoiceConfig && WaitsFor(BattleVoicePvE, inBurst: true, notWithin: 25))
 		{
 			return false;
 		}

@@ -691,3 +691,4 @@ turn you away from the real one. Now only a cast that ends with the marker count
 - **Several hits on their way are now all counted.** When one of them landed, RSR also dropped the smaller ones still to come.
   In 104 of 270 recorded moments in which the hits together would kill, neither the invulnerability nor the priority of the
   heal saw it. It now sees all of them.
+- An action you switch off no longer blocks the ones that wait for it. Among them: raises without Swiftcast, a tank's ranged attack to pick up an enemy without Provoke, Kerachole and Druochole without Taurochole, the Bard's other buffs without Battle Voice, Hypercharge without one of the tools, Ten Chi Jin without Kunai's Bane, and the Blue Mage's burst without Moon Flute.

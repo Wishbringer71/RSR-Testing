@@ -324,7 +324,7 @@ public sealed partial class GNB_Reborn : GunbreakerRotation
 				return true;
 			}
 
-			if (!GnashingFangPvE.EnoughLevel && nextGCD.IsTheSameTo(false, (ActionID)BurstStrikePvE.ID))
+			if (!Presses(GnashingFangPvE) && nextGCD.IsTheSameTo(false, (ActionID)BurstStrikePvE.ID))
 			{
 				return true;
 			}
@@ -390,7 +390,7 @@ public sealed partial class GNB_Reborn : GunbreakerRotation
 				return true;
 			}
 
-			if (!GnashingFangPvE.EnoughLevel && (HasNoMercy || !WaitsFor(NoMercyPvE, inBurst: true, notWithin: 15)))
+			if (!Presses(GnashingFangPvE) && (HasNoMercy || !WaitsFor(NoMercyPvE, inBurst: true, notWithin: 15)))
 			{
 				return true;
 			}

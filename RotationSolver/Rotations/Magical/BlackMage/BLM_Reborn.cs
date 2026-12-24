@@ -234,7 +234,7 @@ public sealed partial class BLM_Reborn : BlackMageRotation
 	private bool HasPendingFlareStar => CanUseFlareStar && AstralSoulStacks >= 6;
 
 	private bool ManafontReady =>
-		ManafontPvE.Info.EnoughLevelAndQuest() && !ManafontPvE.Cooldown.IsCoolingDown;
+		WaitsFor(ManafontPvE);
 
 	private static int FireIvCost => UmbralHearts > 0 ? HeartFireIvCost : BaseFireIvCost;
 

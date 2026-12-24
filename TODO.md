@@ -32,11 +32,6 @@ Code-Review; was diese finden, kommt wieder hierher und in dieselbe Reihenfolge,
 `ComputeTTK` lässt Proben mit 100 % aus. Nach einer Zeit bei vollen LP rechnet sie den Fall ab einem alten Stand kurz unter voll und
 sieht ihn um ein Vielfaches zu langsam. Nächster Schritt: Varianten im Heilmodell, dann Umbau. Konzept 08.
 
-### Warten auf eine abgewählte Aktion · N
-Ist Swiftcast in der Aktionsliste abgewählt, belebt RSR niemanden wieder; ohne Provoke holt der Tank den Gegner nicht vom Heiler;
-ohne Mondflöte hält der Blaumagier seinen Burst. Ort: `SwiftcastComingForRaise`, `HardCastBeatsWaitingForSwiftcast`,
-`TankRangedPickUp`, `DecideMoonFlute`, `CollectWindowSpells`. Nächster Schritt: `IsEnabled` wie in `WaitsFor`. Konzept 14.
-
 ### Dynamische Rotation bricht gehaltene Kanäle · N
 Der Rückfall nach einem GCD ohne Aktion fragt die bewussten Pausen in `GCD()` nicht: Phantom Flurry endet vor seinem Abschluss,
 Passage of Arms vor dem Treffer. Ort: `DynamicFallback`. Nächster Schritt: Loop. Konzept 03.
@@ -77,6 +72,10 @@ Ein Rest des Merges 2540b0feb macht die Prüfung in `TargetUpdater` unerreichbar
 Reihenfolge wiederherstellen. Konzept 03.
 
 ## Offene Arbeit
+
+### Upload vom 24.12. auswerten · N
+Mitschnitt vom 24.12.2026 (Burg Doma, Mistwake, Jeuno) mit Spur des Builds bb01f991d; die beiden Mitschnitte vom 22.12. darin sind schon
+ausgewertet. Nächster Schritt: Skill `upload-auswertung` – alle Kämpfe, Tode, Zeilenarten, Tabellen und Vorhersagen.
 
 ## Technische Schuld
 

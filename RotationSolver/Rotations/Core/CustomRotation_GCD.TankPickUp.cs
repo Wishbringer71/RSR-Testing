@@ -44,7 +44,7 @@ public partial class CustomRotation
 		}
 
 		// Provoke, when it comes within this GCD, sets the enemy at the top of the enmity list by itself.
-		if (ProvokePvE.EnoughLevel && ProvokePvE.Cooldown.WillHaveOneCharge(DataCenter.DefaultGCDRemain))
+		if (Presses(ProvokePvE) && ProvokePvE.Cooldown.WillHaveOneCharge(DataCenter.DefaultGCDRemain))
 		{
 			return false;
 		}
@@ -58,7 +58,7 @@ public partial class CustomRotation
 		{
 			_pickUpTraced = enemy.GameObjectId;
 			DefenseTrace.Line($"tank ranged pick-up: {ranged.Name} on {enemy.Name.TextValue} - it attacks a member who is no tank, "
-				+ $"Provoke ready in {(ProvokePvE.EnoughLevel ? ProvokePvE.Cooldown.RecastTimeRemainOneCharge : 0f):F0} s");
+				+ $"Provoke ready in {(Presses(ProvokePvE) ? ProvokePvE.Cooldown.RecastTimeRemainOneCharge : 0f):F0} s");
 		}
 
 		return true;

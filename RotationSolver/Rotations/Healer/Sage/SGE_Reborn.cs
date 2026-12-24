@@ -324,13 +324,13 @@ public sealed partial class SGE_Reborn : SageRotation
 
 		if (Addersgall <= 1)
 		{
-			if ((!HaimaPvE.EnoughLevel || HaimaPvE.Cooldown.ElapsedAfter(20)) && PanhaimaPvE.CanUse(out act))
+			if ((!Presses(HaimaPvE) || HaimaPvE.Cooldown.ElapsedAfter(20)) && PanhaimaPvE.CanUse(out act))
 			{
 				return true;
 			}
 		}
 
-		if ((!TaurocholePvE.EnoughLevel || TaurocholePvE.Cooldown.ElapsedAfter(20)) && KeracholePvE.CanUse(out act))
+		if ((!Presses(TaurocholePvE) || TaurocholePvE.Cooldown.ElapsedAfter(20)) && KeracholePvE.CanUse(out act))
 		{
 			return true;
 		}
@@ -442,7 +442,7 @@ public sealed partial class SGE_Reborn : SageRotation
 		// Druochole waits for Taurochole while that can go. Taurochole held for the last resort lets Druochole through:
 		// otherwise the target gets no heal from the sage where "Taurochole as a heal only as the last resort" gives him
 		// the smaller heals (A405).
-		if ((!TaurocholePvE.EnoughLevel || TaurocholePvE.Cooldown.IsCoolingDown || taurocholeHeld) && DruocholePvE.CanUse(out act))
+		if ((!WaitsFor(TaurocholePvE) || taurocholeHeld) && DruocholePvE.CanUse(out act))
 		{
 			return KrasisAhead(DruocholePvE, ref act);
 		}
@@ -480,7 +480,7 @@ public sealed partial class SGE_Reborn : SageRotation
 					return true;
 				}
 
-				if ((!HaimaPvE.EnoughLevel || HaimaPvE.Cooldown.ElapsedAfter(20)) && PanhaimaPvE.CanUse(out act))
+				if ((!Presses(HaimaPvE) || HaimaPvE.Cooldown.ElapsedAfter(20)) && PanhaimaPvE.CanUse(out act))
 				{
 					return true;
 				}

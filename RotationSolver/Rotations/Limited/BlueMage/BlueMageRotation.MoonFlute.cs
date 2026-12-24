@@ -144,7 +144,7 @@ public partial class BlueMageRotation
 		foreach (var action in AllBaseActions)
 		{
 			if (action == null || action.ID == MoonFlutePvE.ID || action.Setting.IsFriendly || !action.Info.IsOnSlot
-				|| !action.EnoughLevel || action.Cooldown.RecastTimeOneChargeRaw <= WeaponTotal
+				|| !Presses(action) || action.Cooldown.RecastTimeOneChargeRaw <= WeaponTotal
 				|| !MayTakeSharedRecast(action) || !KnockbackHarmless(action)
 				|| !TryWindowPotency(action, filler, out var potency, out var gcds))
 			{
@@ -162,7 +162,7 @@ public partial class BlueMageRotation
 
 		AddOverTime(BreathOfMagicPvE, StatusID.BreathOfMagic, filler);
 		AddOverTime(SongOfTormentPvE, StatusID.None, filler);
-		if (MortalFlamePvE.Info.IsOnSlot && MortalFlamePvE.EnoughLevel && cycle > 0f && OwnBearer(StatusID.MortalFlame_3643) == null
+		if (MortalFlamePvE.Info.IsOnSlot && Presses(MortalFlamePvE) && cycle > 0f && OwnBearer(StatusID.MortalFlame_3643) == null
 			&& !AnotherPlayerBurns(StatusID.MortalFlame_3643) && ActionTooltip.TryStatedPotency(MortalFlamePvE.ID, out var tick))
 		{
 			AddWindowSpell(Boosted(-(int)MortalFlamePvE.ID, tick * TicksIn(cycle), 0f, cycle, filler));
@@ -193,7 +193,7 @@ public partial class BlueMageRotation
 	// bearer decides; Song of Torment is asked at the enemy RSR attacks.
 	private void AddOverTime(IBaseAction spell, StatusID single, float filler)
 	{
-		if (!spell.Info.IsOnSlot || !spell.EnoughLevel || !ActionTooltip.TryStatedDuration(spell.ID, out var lasts) || lasts <= 0f
+		if (!spell.Info.IsOnSlot || !Presses(spell) || !ActionTooltip.TryStatedDuration(spell.ID, out var lasts) || lasts <= 0f
 			|| (single != StatusID.None && AnotherPlayerBurns(single)))
 		{
 			return;

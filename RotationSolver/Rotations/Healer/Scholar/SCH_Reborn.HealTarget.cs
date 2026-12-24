@@ -40,6 +40,6 @@ public sealed partial class SCH_Reborn : ScholarRotation
 	private bool RecitationMakesExcogitationCheaper(IBattleChara? target)
 	{
 		return HasRecitation && target != null && target.GetForecastHealthRatio(true) <= ExcogitationHealsAtOnce && !ShieldSpreadDue
-			&& (IndomitabilityPvE.Cooldown.IsCoolingDown || PartyMembersForecastAverHP(true) > ReciteIndomitability);
+			&& (!WaitsFor(IndomitabilityPvE) || PartyMembersForecastAverHP(true) > ReciteIndomitability);
 	}
 }
