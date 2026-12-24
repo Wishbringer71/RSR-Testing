@@ -124,6 +124,7 @@ recorded cases his own attacks brought most of the healing Walking Dead asks for
   damage more often (84 % against 80 % of the possible damage, 18 logs). The measured damage decides between equals.
 - The health forecast now counts the seconds a member stood at full health, so the fall after a long safe stretch is no longer read as far too slow: more members survive repeated unannounced hits, for 0.7 to 5 more heal spells a fight.
 - Astrologian, levels 80 to 95: under Neutral Sect the party now gets the Aspected Helios barrier before an announced hit, and Horoscope goes before Aspected Helios.
+- A hit that lands is no longer taken off the health a second time in the frame it lands. That could mark a light series of hits as heavy or end a hold on heal over time too early.
 
 ## White Mage
 

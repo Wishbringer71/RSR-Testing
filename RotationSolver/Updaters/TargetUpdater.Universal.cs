@@ -7,11 +7,10 @@ namespace RotationSolver.Updaters;
 
 internal static partial class TargetUpdater
 {
-	// What the game has reported and not yet applied: the damage on its way, and what barriers took of the hits applied
-	// since (concept 13, "Der geschluckte Teil eines Treffers", A1281).
-	private static void UpdateReportedDamage(bool party)
+	// What barriers took of the hits applied since the last frame (concept 13, "Der geschluckte Teil eines Treffers",
+	// A1281), after the damage on its way was read.
+	private static void UpdateAbsorbedDamage()
 	{
-		ReportedDamage.Update(party);
 		AbsorbedDamage.Update();
 		Watcher.CloseEndedAreaSeries();
 	}

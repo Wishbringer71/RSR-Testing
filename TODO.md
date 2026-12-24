@@ -28,9 +28,6 @@ Code-Review; was diese finden, kommt wieder hierher und in dieselbe Reihenfolge,
 
 ## Defekte
 
-### Gemeldeter Schaden wird im Landungsbild doppelt abgezogen · N
-`TargetUpdater.cs` liest die Meldungen erst nach den Regeln, die sie brauchen. *Konzept:* 13.
-
 ### Aktion auf dich selbst prüft den stehenden Status nicht · N
 Zweite Ladung Oblation auf die laufende erste, Eukrasian Diagnosis in Kampfpausen immer wieder auf dich. `ActionTargetInfo.cs`. *Konzept:* 10, 14.
 

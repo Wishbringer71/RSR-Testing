@@ -43444,6 +43444,21 @@ wegnimmt.
 
 *Prüfgrad:* Compile, am Code; im Spiel nicht beobachtet.
 
+### A1555 · Der gemeldete Treffer wurde im Landungsbild doppelt abgezogen (24.12.2026)
+
+*Befund* (Code-Review, Teil 1; am Code bestätigt, eigener Fehler aus A1281): RSR las die Liste gemeldeter Treffer erst, nachdem die Regeln
+des Bildes die LP gelesen hatten. In dem Bild, in dem die LP fallen, stand der Treffer deshalb noch als offen und wurde von den schon gefallenen LP
+ein zweites Mal abgezogen. *Im Kampf:* für ein Bild zu niedrige LP bei der Wahl des zu entfernenden Debuffs und der Zeit bis zum Tod; bleibend, was
+daraus festgehalten wird: Eine leichte Trefferserie konnte als schwer gelten, das Überlassen an eine Heilung über Zeit für ein Mitglied enden
+und die günstigere Heilung im letzten Ausweg als zu klein vermerkt werden. Die eigentliche Heilentscheidung fiel danach und war richtig.
+
+*Behoben:* Die Meldungen werden gleich nach der Gruppenliste gelesen, vor jeder Regel. Was die Barrieren schluckten, folgt wie bisher am Ende.
+*Preis:* keiner. *Verworfen:* die LP der betroffenen Regeln einzeln berichtigen – jede neue Regel fiele wieder hinein.
+
+*Gegenprobe:* Vor diesem Schritt liest je Bild nichts die LP (Reihenfolge in `MajorUpdater` durchgesehen).
+
+*Prüfgrad:* Compile, Reihenfolge am Code; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

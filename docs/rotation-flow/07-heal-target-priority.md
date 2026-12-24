@@ -1025,6 +1025,9 @@ gemeldet ist: Ihre Gesundheit eines Mitglieds ist die angezeigte, plus die eigen
 noch nicht zugefügte Schaden (`GetPartyMemberHPRatio`, `ReportedDamage`). Das gehört zu „Heal ahead of incoming damage“;
 mit der Option aus zählt die angezeigte. Den Eintrag selbst – wann er beginnt, endet und warum die Barriere schon
 abgezogen ist – trägt Konzept 09, „Ein gemeldeter Treffer, der tötet“.
+- *Gelesen wird er in jedem Bild, bevor eine Regel die LP liest* (A1555), gleich nach der Gruppenliste: In dem Bild, in dem die LP fallen, ist
+  der Treffer damit schon keiner mehr. Läse man ihn erst nach den Regeln, zögen Debuffwahl, letzter Ausweg, Heilung über Zeit und Trefferserien
+  ihn von den schon gefallenen LP noch einmal ab, und was sie daraus festhalten, bliebe.
 - *Warum er zählt:* Ein gemeldeter Treffer ist keine Vorhersage. Von 34.089 Meldungen auf Mitglieder blieben 434 (1,3 %)
   ohne Bestätigung. Die Vorausschau über den Verlauf sieht ihn erst, wenn die LP gefallen sind.
 - *Tötet er* – erreicht er die LP –, sind zwei Fälle zu trennen:
