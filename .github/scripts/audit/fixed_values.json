@@ -5769,6 +5769,26 @@
    "status": "exception",
    "loop": "1564",
    "reason": "Upstream's threshold in the GCD slot of the move-forward command, unchanged; only how the distance is measured changed"
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/LastResortHeal.cs",
+   "code": "+ $\" {(member.IsDead ? \"dead\" : $\"at {member.GetReportedEffectiveHpPercent() / 100f:P0}\")} without {NameOf(hold.HealId)};\"",
+   "values": [
+    "100"
+   ],
+   "status": "exception",
+   "loop": "A1568",
+   "reason": "Umrechnung Anteil gegen Prozent: effektive Gesundheit in Prozent, Linie und Anzeige als Anteil"
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/ObjectHelper.HealTarget.cs",
+   "code": "&& battleChara.GetReportedEffectiveHpPercent() <= Service.Config.HealthForDyingTanks * 100f;",
+   "values": [
+    "100"
+   ],
+   "status": "exception",
+   "loop": "A1568",
+   "reason": "Umrechnung Anteil gegen Prozent: effektive Gesundheit in Prozent, Linie und Anzeige als Anteil"
   }
  ]
 }

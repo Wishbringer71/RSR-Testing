@@ -39,7 +39,7 @@
   },
   {
    "repo": "FFXIV-CombatReborn/BossmodReborn",
-   "commit": "0d49a80c0be5000bebde735f95d16dc5c88bea79",
+   "commit": "bcd3087af331061d8a498c8f3d68a299506af527",
    "date": "2026-12-24",
    "use": "Crucible-Module, Mechaniken, Vertrag mit RSR (Konzept 21, Code.md), Blickliste GazeActions.g.cs (Konzept 13), Projektion in die 3D-Welt und Ringe im Modulcode (Konzept 13, A921)"
   },
@@ -57,7 +57,7 @@
   },
   {
    "repo": "goatcorp/Dalamud",
-   "commit": "9ba2d91da0ece86b41c46ed69ff520b3d20bd7d6",
+   "commit": "bdfa9ffeb4af83a88fb72613e0770c851259dafe",
    "date": "2026-12-24",
    "use": "Client-API"
   },

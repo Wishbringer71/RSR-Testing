@@ -43755,6 +43755,36 @@ noch mehr. Zu lang gelernte Abstände bleiben, bis die Regeln der Schichten sie 
 **Prüfgrad:** Compile, Prüfskript (`check_learned_writes.py`, drei neue Fehlerfälle), Messung an 29 Mitschnitten. Im Spiel nicht
 beobachtet.
 
+### A1571 · Auswertung des Uploads vom 24.12.2026, Abend; Vorhersagen berichtigt; zwei Quellen nachgelesen (24.12.2026)
+
+*Umfang:* Mitschnitt 1 von 1 (17:46–20:08, 586.771 Zeilen), Spurzeilen 4.253 von 4.253 der neuen Sitzung nach Arten, gelernte Tabellen alle gegen die
+Fassung vom Nachmittag, Vorhersagen 247 von 247 maschinell, Tode der eigenen Gruppe 39 von 39. Build afcb4b7c3 (A1548), also ohne A1549 bis A1567.
+Gespielt: Östliches Thanalan als Beschwörer (22 s Kampf); als Weißmagier Steinerne Wacht, zweimal San d'Oria: Die zweite Etappe, Klyteum und AAC Cruiserweight M3.
+
+*Tode:* keiner des Spielers; 39 der eigenen Gruppe (18 und 15 im Allianzraid, 6 in M3), keiner in den Dungeons. Über 29 Mitschnitte
+starben von 358 tödlich Gemeldeten ohne Heilung 302; die rechtzeitige, ausreichende Heilung rettete 12 von 43. Das stützt Konzept 07.
+
+*Defekte:* vier, behoben: das Urteil des letzten Auswegs und die Spurzeile der Bodenflächen (A1568), die saubere Flächenmessung (A1569), die Zählung
+geschluckter Treffer (A1570). Die Zeile „area heal“ entstand im Durchlauf vor dem Status und nannte in 39 von 44 Fällen 0,0 s Restzeit; sie entsteht
+jetzt, sobald ein Mitglied den Status trägt.
+
+*Kein Defekt:* 502 abgelehnte Aktionen ohne Grund des Spiels, 493 davon mit einer Aktion binnen 0,8 s; Leerlauf durch Fesselung, Bewegungssensor, „Am
+Boden“ und die MP-Reserve; 221 Zeilen „area defence open, nothing chosen“, fast alle wegen Abklingzeit; 57 Abbrüche durch eigene Bewegung.
+510 gehaltene Heilungen über Zeit, kein Fehlschlag. Klartraum fiel 43-mal zwischen 4188 und 6580 MP, meist 5400 bis 6400: passt zur Linie aus A1566.
+
+*Vorhersagen am Build afcb4b7c3:* 55 eingetroffen, 10 nicht, 176 offen, 6 nicht an den Build gebunden. Die zehn:
+- `last-resort-cover-held`, `area-series-measured-whole`, `healing-area-seen`: Defekte, oben.
+- `hit-series-hold-ends-in-success`, `hit-series-hold-never-fails`: der in Konzept 08 benannte Preis trat ein; bei Kam'lanaut (19:56:14) fiel die Gruppe
+  unter die Schwelle, niemand starb, und RSR hielt von dieser Aktion nichts mehr zurück.
+- `series-revisions-head`, `crucible-revisions-head`: behoben in A1552, im gespielten Build nicht enthalten.
+- `pull-held-names-enemy`: las die Zeilenform vor `PullGuard`; berichtigt.
+- `bst-tp-second-combo`, `bst-tp-familiar-closes`: als Lage genügte das Wort „crucible“, ohne Kampf; berichtigt. Die Lage von `healing-area-seen` nennt jetzt nur Flächen der eigenen Gruppe.
+
+*Quellen:* BossmodReborn 0d49a80c0 bis bcd3087af – Kegelbreiten in vier alten Allianzraid-Modulen, Ziele wandernder Flächen und der Zeitpunkt eines Sammelmarkers in Jeuno;
+Rahmen und Schnittstelle unverändert. RSR liest die Module nur über die Schnittstelle und bekommt den späteren Zeitpunkt von selbst. Dalamud 9ba2d91da bis bdfa9ffe: eine Übersetzung.
+
+*Prüfgrad:* Mitschnitt, Spur, Compile, Prüfskripte.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
