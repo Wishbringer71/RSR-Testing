@@ -4574,6 +4574,26 @@
    "status": "exception",
    "loop": "A1477",
    "reason": "Technical Step to its finish: median 5.57 s of 405 dances in 30 logs (P10 5.49); the step actions state their recast without the lock of the step before"
+  },
+  {
+   "file": "RotationSolver/Rotations/Magical/RedMage/RedMageRotation.Mana.cs",
+   "code": "private const float ManaCap = 100f;",
+   "values": [
+    "100"
+   ],
+   "status": "exception",
+   "loop": "A1478",
+   "reason": "the gauge of the red mage ends at 100; the client states no limit in its sheets"
+  },
+  {
+   "file": "RotationSolver/Rotations/Magical/RedMage/RedMageRotation.Mana.cs",
+   "code": "var limit = (int)Math.Ceiling(ManaCap - (strong / 2f * ((until / gcd) + 1f)));",
+   "values": [
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1478",
+   "reason": "every second spell is the strong one (Dualcast); redmage_balance_model.py: a gain of 2.6 to 4.5 per GCD costs nothing"
   }
  ]
 }

@@ -103,14 +103,6 @@ Ort: Flächenanzeige, Sperrliste der Projection.
 Nächster Schritt: diese Kegel wie die falschen Ringe in Splatoons Sperrliste eintragen; dann Code.
 Konzept 13, „Flächenanzeige: eine richtige Anzeige je Wirken (Spiel, BossMod, Splatoon, RSR)“.
 
-### Rotmagier: Manaleiter vor Embolden ohne Herleitung · N
-
-Die Schwellen 60, 70, 90 und ihre Grenzen 80, 40, 15 s sind feste Werte; ändern sich GCD, Embolden oder Kosten, wartet
-die Kombo zu lange oder zu kurz.
-Ort: Manaschwellen des Rotmagiers vor Embolden.
-Nächster Schritt: Schwellen aus Zeit bis Embolden, Manazuwachs und Kosten herleiten und am Modell prüfen; dann Code.
-Konzept 01, RDM, „Mana vor Embolden“.
-
 ### Heilung: „Heilen, wo die Heilung ganz trifft“ als wählbare Haltung · N
 
 Wer die Gruppe voller halten will, bekommt mit um 20 Punkte höheren Schwellen dieselbe Sicherheit wie mit der Messregel,

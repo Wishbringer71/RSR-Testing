@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """The Red Mage against The Balance: when the melee combo starts, against Embolden (concept 01, "Mana vor
-Embolden"; TODO "Rotmagier: Manaleiter vor Embolden ohne Herleitung", A966).
+Embolden"; A966, A1478).
 
-Not a code scanner - a model calculator. The question: RedMageRotation.ManaNeededNoPooling starts the combo once both
-gauges reach 60 (Embolden back in more than 80 s), 50 (40 to 80 s), 70 (15 to 40 s), 90 (the last 15 s), 50 under
+Not a code scanner - a model calculator. The question: RedMageRotation.ManaNeededNoPooling starts the combo where the
+mana would run over before Embolden ("derived"); "rsr" is upstream's ladder, which it replaced: once both gauges reach 60 (Embolden back in more than 80 s), 50 (40 to 80 s), 70 (15 to 40 s), 90 (the last 15 s), 50 under
 Embolden - upstream's figures (5dd3dac18), read as the time remaining since A957. The Balance (Red Mage Basic Guide,
 patch 7.4, read 20.11.2026): "Melee combo at 50|50+ mana"; "Always save enough mana for one melee combo under buffs";
 the two-minute window "with 73|73 or above mana (starting 15 seconds before Embolden ...)"; "avoid overcapping mana".
@@ -71,16 +71,15 @@ def balance(remaining, emboldened):
     return 73 if remaining <= 15 else sum(COST)
 
 
-def derived(gcd):
-    """The combo at its cost, except where it would end before Embolden starts and Embolden is near enough that
-    waiting costs no mana: held while the gauges plus what the spells bring until Embolden stay within the cap."""
-    def rule(remaining, emboldened, black=0, white=0):
-        if emboldened:
+def derived(gcd, gain=VER_GAIN / 2):
+    """RedMageRotation.ManaNeededNoPooling: the combo at its cost under Embolden and when Embolden returns only after the target
+    dies, else once both gauges would reach the cap before Embolden - half the strong spell's mana per GCD, the running one
+    counted."""
+    def rule(remaining, emboldened, black, white, left):
+        if emboldened or remaining >= left:
             return sum(COST)
-        gain = (remaining / gcd) * (JOLT_GAIN + VER_GAIN / 2 + PROC_GAIN / 4)
-        if remaining <= SEQUENCE * gcd * 2 and max(black, white) + gain <= CAP:
-            return CAP + 1
-        return sum(COST)
+        limit = max(sum(COST), CAP - gain * (remaining / gcd + 1))
+        return limit
     rule.reads_gauge = True
     return rule
 
@@ -111,7 +110,7 @@ def run(policy, fight=600.0, gcd=GCD_DEFAULT):
             if getattr(policy, "reads_left", False):
                 need = policy(remaining, up, fight - t)
             elif getattr(policy, "reads_gauge", False):
-                need = policy(remaining, up, black, white)
+                need = policy(remaining, up, black, white, fight - t)
             else:
                 need = policy(remaining, up)
             if free == len(COST) or (black >= need and white >= need and need <= CAP):
@@ -175,6 +174,15 @@ def self_test():
     assert sum(COST) == 50 and balance(100.0, False) == 50 and rsr(60.0, False) == 50
     # The Balance holds 73 in the last 15 s; RSR 90.
     assert balance(10.0, False) == 73 and rsr(10.0, False) == 90
+    # The derived threshold: 97 at Embolden, 79 at 15 s, the cost from 40 s on, and no loss against the ladder in any case.
+    held = derived(2.5)
+    assert held(0, False, 96, 96, 500) == 97 and held(15, False, 79, 60, 500) == 79
+    assert held(40, False, 50, 50, 500) == 50 and held(30, False, 60, 60, 20) == 50 and held(15, True, 0, 0, 500) == 50
+    values = grid()
+    mean = {name: sum(v[0] for v in rows) / len(rows) for name, rows in values.items()}
+    assert mean["derived"] > mean["rsr_until_death"] - 1e-4 and mean["derived"] > mean["balance"], mean
+    # A gain set too low lets mana run over.
+    assert sum(run(derived(2.5, 1.0), minutes * 60.0)["mana lost"] for minutes in range(3, 16)) > 0
     s = run(rsr)
     assert s["combos"] > 0 and s["combos under Embolden"] > 0, s
     # Constructed defect: a threshold above the cap never starts a paid combo - mana must show as lost.

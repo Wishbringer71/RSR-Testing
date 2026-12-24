@@ -51,6 +51,7 @@ internal static partial class ActionTooltip
 	private const string DamageAreaText = "enemies who enter";
 	private static readonly Regex AdditionalDamageArea = new(@"Additional Effect: Creates [^.]*enemies who enter", RegexOptions.Compiled);
 	private static readonly Regex StatedDuration = new(@"Duration: (?<value>\d{1,3})s", RegexOptions.Compiled);
+	private static readonly Regex StatedManaGain = new(@"(?:White|Black) Mana by (?<value>\d+)", RegexOptions.Compiled);
 	private static readonly Regex StatedDamageOverTime = new(@"(?<!Cure )Potency: (?<tick>\d[\d,]*)\s+Duration: (?<seconds>\d{1,3})s", RegexOptions.Compiled);
 	private static readonly Regex PotencyWord = new(@"[Pp]otenc", RegexOptions.Compiled);
 	private static readonly Regex ConditionalWording = new(@"\b(when|while|increase[sd]?|over time|fold|each hit|[Cc]ombo|rear|flank|front|[Bb]onus|[Cc]ure)\b", RegexOptions.Compiled);
@@ -654,6 +655,12 @@ internal static partial class ActionTooltip
 	public static bool TryStatedDuration(uint actionId, out float seconds)
 	{
 		return TryStated(actionId, StatedDuration, out seconds);
+	}
+
+	/// <summary>The mana the text of <paramref name="actionId"/> adds to a gauge of the red mage.</summary>
+	public static bool TryStatedManaGain(uint actionId, out float mana)
+	{
+		return TryStated(actionId, StatedManaGain, out mana);
 	}
 
 	/// <summary>

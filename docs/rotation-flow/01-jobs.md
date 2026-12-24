@@ -106,7 +106,7 @@ nicht, und RSR schreibt keine Zeile dazu.
 | sein Ziel vom 19.11.2026 | Higanbana geht auch unter Meikyo Shisui; Meikyo wartet nicht, bis Higanbana in sein Erneuerungsfenster fällt | SAM, „Meikyo Shisui und Higanbana“ | A962; `samurai_balance_model.py` | nächster Samurai-Mitschnitt an einem Ziel: Higanbana unter Meikyo (A962, keine Spurzeile) |
 | keine eigene; sein Mitschnitt vom 19.11.2026 | Bei voller Kenki-Leiste und bereitem, unbrauchbarem Zanshin bleibt kein GCD aus | SAM, „Kenki-Verklemmung, wenn Zanshin bereit ist und nicht gehen kann“ | A925 | Mitschnitt mit Samurai: bei voller Leiste (Zeile 31) kein Abstand zwischen zwei GCD-Zeilen 21 über der GCD-Länge, solange Zanshin bereit ist |
 | keine eigene; Abgleich mit The Balance | Manafication wartet auf Embolden, außer das Warten kostet vor dem Tod des Ziels einen Einsatz | RDM, „Manafication wartet auf Embolden nur, wo das keinen Einsatz kostet“ | A464 | Mitschnitt mit Rotmagier: jede Zeile 21 von Manafication unter Embolden (Zeilen 26 und 30), außer das Ziel fällt (Zeile 25), bevor Embolden bereit wäre |
-| sein Ziel vom 19.11.2026; seine Frage vom 20.11.2026 | Die Kombo beginnt unter Embolden und 40 bis 80 s davor an ihren Kosten, am Kampfende ohne Halten | RDM, „Mana vor Embolden“ | A957, A966; `redmage_balance_model.py` | nächster Rotmagier-Mitschnitt an einer Puppe oder einem Boss (A966, keine Spurzeile) |
+| sein Ziel vom 19.11.2026; seine Frage vom 20.11.2026 | Die Kombo beginnt unter Embolden an ihren Kosten, davor erst, wenn das Mana bis Embolden überliefe, am Kampfende ohne Halten | RDM, „Mana vor Embolden“ | A957, A966, A1478; `redmage_balance_model.py` | nächster Rotmagier-Mitschnitt an einer Puppe oder einem Boss (A966, keine Spurzeile) |
 | keine eigene; Abgleich mit WrathCombo | Gegen einen Nicht-Boss mit „Only use Wildfire on Boss targets“ geht Hypercharge über Heat, sobald die Werkzeuge es zulassen und die Kombo die Überhitzung überdauert | MCH, „Hypercharge über Heat gegen Trash ohne Wildfire-Ausrichtung“ | A169 | Maschinist-Mitschnitt in einem Dungeon mit der Einstellung an: Zeilen 21 von Hypercharge in Rudelkämpfen ohne Zeile 21 von Wildfire |
 | seine Vorgabe vom 27.09.2026 | Ist der Tanzpartner tot, oder ist er geschwächt und ein verfügbares Mitglied ohne Schwäche in 30 y, fällt Ending vor Closed Position, nie während eines Tanzes; nach der Schwäche wechselt die Partnerschaft zum Mitglied mit höherem Rang | DNC, „Tanzpartner neu wählen“ | A186, A211, A223 | Mitschnitt mit Tänzer: Zeile 26 des Partnerstatus auf einem anderen Mitglied nach Zeile 25 (Tod) des Partners |
 | keine eigene; Upstream 33cd2a99b | Unter Stufe 92 malt der Opener kein Motiv unter Starry Muse | PCT, „Die Opener-Prioritäten enden mit Starry Muse“ | A462 | Pictomancer-Mitschnitt unter Stufe 92: keine Zeile 21 eines Motivs in den ersten 5 s des Kampfes nach einer Zeile 21 von Starry Muse |
@@ -1748,35 +1748,36 @@ Embolden-Anteil eines Einsatzes; die Sicherheit berührt die Regel nicht.
 Die Nahkampf-Kombo beginnt, sobald beide Mana-Leisten die Schwelle erreichen; die Entfernung entscheidet nur, ob
 Enchanted Riposte das Ziel erreicht (3 Yalm). Nah am Boss beginnt sie an der Schwelle, auf Abstand erst beim Herangehen
 – darum füllen sich die Leisten nur auf Abstand bis 100.
-- *Die Schwellen* (ohne „Attempt to pool …“, ab Werk aus): unter Embolden und 40 bis 80 s vor seiner Rückkehr die Kosten
-  der Kombo, die RSR aus dem Aktionsblatt liest (Enchanted Riposte 20, Zwerchhau und Redoublement je 15; je nach Stufe
-  20, 35 oder 50); sonst nach der Zeit bis zur Rückkehr von Embolden 60 (mehr als 80 s), 70 (15 bis 40 s), 90 (die
-  letzten 15 s). Die Leiter 60, 70, 90 und ihre Grenzen 80, 40 und 15 s sind Upstreams feste Werte, nicht hergeleitet.
+- *Die Schwelle* (ohne „Attempt to pool …“, ab Werk aus; A1478): Unter Embolden beginnt die Kombo an ihren Kosten, die RSR aus dem
+  Aktionsblatt liest (Enchanted Riposte 20, Zwerchhau und Redoublement je 15; je nach Stufe 20, 35 oder 50). Davor wartet sie auf
+  Embolden, solange das Mana bis dahin nicht überliefe: Sie beginnt, sobald beide Leisten 100 minus den Zuwachs bis Embolden erreichen,
+  frühestens an ihren Kosten. Der Zuwachs je GCD ist die Hälfte dessen, was der stärkste Zauber laut Wirktext gibt (Veraero III 6, also 3),
+  weil jeder zweite Zauber der schwache ist; der laufende GCD zählt mit. Bei 2,50 s GCD sind das 97 kurz vor Embolden, 79 bei 15 s, 61 bei 30 s und ab rund 40 s
+  die Kosten. Geht Embolden nicht (Burst aus, abgeschaltet), gibt es nichts, worauf zu warten wäre: die Kosten.
 - *Kampfende:* Kommt Embolden erst nach dem Tod des Ziels zurück (`BuffReturnsAfterDeath`, die korrigierte Zeit bis zum
   Tod wie `HoldCostsUse`, nur wenn das Ziel der letzte Gegner in Reichweite ist), beginnt die Kombo an ihren Kosten.
-  Ohne Messung der Zeit bis zum Tod gilt die Leiter.
+  Ohne Messung der Zeit bis zum Tod gilt die Schwelle.
 - *Grund* (seine Frage vom 20.11.2026, A953; Ursache A957): Upstreams Fassung (5dd3dac18) las die verstrichene Zeit
   statt der verbleibenden, mit denselben Grenzen. In den letzten 40 s vor Embolden galt 60, und der Fall „bis 15 s“
   griff nie, weil Embolden in seinen ersten 20 s noch läuft. Gemessen am 20.11.2026 mit dieser Fassung: Kombo um
   19:04:57 bei 67|60, 24 s vor Embolden, und um 19:07:11 bei 68|62, 10 s davor; der Rotmagier kam beide Male mit 36|40
   und 26|31 ins Fenster und hatte darunter keine Kombo ohne Manafication. Mit der verbleibenden Zeit wartet die Kombo an
   denselben Stellen bis 70 beziehungsweise 90 und fällt unter Embolden.
-- *Im Modell* (`redmage_balance_model.py`, Wirktexte 21.11.2026, 39 Fälle aus GCD 2,40 bis 2,50 s und 3 bis 15 min,
-  A966): Die Leiter bringt mehr Kombos unter Embolden als die Regel von The Balance (50, in den letzten 15 s 73) – bei
-  zehn Minuten 5 statt 3 – und liegt in 32 Fällen vor ihr (The Balance bis 0,19 % dahinter); ein Halten, das nur das
-  Überlaufen bis Embolden prüft, bringt nichts darüber. Ihr einziger Verlust war das Kampfende: Sie hielt Mana für ein
-  Embolden, das erst nach dem Tod des Ziels zurückkam, und es fehlte eine Kombo (4, 8 und 14 min, bis 2,41 %). Mit der
-  Regel zum Kampfende liegt sie nie unter der Leiter allein (+0,24 % im Mittel) und nie unter The Balance (+0,13 % im
-  Mittel, bis +1,43 %).
+- *Im Modell* (`redmage_balance_model.py`, Wirktexte 21.11.2026, 39 Fälle aus GCD 2,40 bis 2,50 s und 3 bis 15 min; dazu Läufe mit 5 bis 20 %
+  ausgelassener GCDs): Die Schwelle bringt mehr Kombos unter Embolden als die Regel von The Balance (50, in den letzten 15 s 73) – bei
+  zehn Minuten 5 statt 3. Gegen die feste Leiter von Upstream (60, 50, 70, 90 an den Grenzen 80, 40 und 15 s) mit der Regel zum Kampfende liegt sie im
+  Mittel gleichauf (+0,01 %, je Kampf -0,15 bis +1,34 %; 130 Fälle aus GCD 2,20 bis 2,50 s). Ein zu klein angesetzter Zuwachs verliert, weil Mana überläuft
+  (2,6 je GCD: bis 1,7 % in einem Kampf); ein zu großer kaum (3,5: im Mittel gleich). Die Regel zum Kampfende allein bringt im Mittel 0,24 %, in Kämpfen von 4, 8 und 14 min bis 2,41 %:
+  Ohne sie hielt die Kombo Mana für ein Embolden, das nach dem Tod des Ziels kam.
+- *Optionen* (A1478): (0) die feste Leiter – gleich gut bei 2,50 s, aber Zahlen ohne Bezug zu GCD, Embolden und Kosten; (A) der Zuwachs aus dem Wirktext, gewählt;
+  (B) den Zuwachs im Kampf messen – mehr Code, und der Fehler, den er behebt, kostet im Modell unter 0,1 %. *Bilanz:* Im Kampf ändert sich
+  wenig: Mehr als 40 s vor Embolden beginnt die Kombo bei 50 statt 60, in den letzten 15 s etwas früher als bei 90. *Schwäche:* Auf Abstand
+  kommt die Kombo erst beim Herangehen, wie zuvor.
 - *Gegenthesen* (A966): *Modell zu grob* – Procs als Erwartungswert, keine Strafe für ungleiche Leisten, oGCDs
   ausgelassen; die Frage hängt an der Zahl der Kombos unter Embolden und am Kampfende, und beides bildet es ab. *Zeit
   bis zum Tod falsch geschätzt* – zu kurz geschätzt beginnt die Kombo vor Embolden, wie in Upstreams Fassung; ohne
-  Messung gilt die Leiter. *Ausgeliefert, und nichts ändert sich* – unter mehreren Gegnern oder ohne Messung bleibt die
-  Leiter allein.
-- *Offen, mit Preis* (TODO, „Rotmagier: Manaleiter vor Embolden ohne Herleitung“): Konstruktion: die Schwellen aus der
-  Zeit bis Embolden, dem Manazuwachs je GCD und den Kosten der Kombo herleiten – so viel Mana, dass bis Embolden keine
-  Kombo verloren geht und darunter eine mehr fällt; Preis: keiner im Kampf, solange die Herleitung das Modellergebnis
-  der Leiter mindestens hält. Leser: `RDM_Reborn` und `BeirutaRDM`.
+  Messung gilt die Schwelle. *Ausgeliefert, und nichts ändert sich* – unter mehreren Gegnern oder ohne Messung bleibt die
+  Schwelle allein.
 - *The Balance* (Red Mage Basic Guide, Patch 7.4, vom Abrufwerkzeug gelesen, wörtliche Ausschnitte, 20.11.2026):
   „Melee combo at 50|50+ mana“; „Always save enough mana for one melee combo under buffs“; Dreifach-Kombo zu zwei
   Minuten „with 73|73 or above mana (starting 15 seconds before Embolden …)“;
