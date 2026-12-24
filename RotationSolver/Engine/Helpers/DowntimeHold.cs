@@ -1,10 +1,12 @@
+using ECommons.GameHelpers;
+
 namespace RotationSolver.Engine.Helpers;
 
 /// <summary>
-/// Concept 03, "K1, erster Schritt – Grundlagen" (A914, A1466): whether an own damage buff waits for the end of a downtime
+/// Concept 03, "K1, erster Schritt – Grundlagen" (A914, A1466, A1468): whether an own damage buff waits for the end of a downtime
 /// BossModReborn announces inside its window. Both choices are played to the fall of the target, in real time: the
-/// downtime takes no HP, the recasts run on. What counts is how long the windows meet the target, and how long the raid
-/// buffs of the others lie over them. Game thread.
+/// downtime takes no HP, the recasts run on. What counts is the damage the windows meet the target with - the burst goes with
+/// the buff - and how long the raid buffs of the others lie over them. Game thread.
 /// </summary>
 internal static class DowntimeHold
 {
@@ -14,9 +16,12 @@ internal static class DowntimeHold
 
 	private static readonly List<RaidBuff> _buffs = [];
 
-	// The buff that waits now.
-	private static IBaseAction? _held;
-	private static float _heldAt;
+	// The buffs that wait now, each with the time of its last answer and the end of the downtime.
+	private static readonly List<(IBaseAction Action, float At, float Until)> _held = [];
+
+	// How much more the own attacks deal inside an own window than outside it: the median of twelve buffs in 30 logs (0.29 to
+	// 1.09), the buff itself taken out. The job's own value would gain 0.009 s of damage per downtime (burst_downtime_model.py).
+	private const float BurstSurplus = 0.65f;
 
 	// Bounds the loops below: an enemy barely scratched has a time to kill of hours, and no fight lasts longer than this.
 	private const float LongestFight = 1200f;
@@ -46,19 +51,73 @@ internal static class DowntimeHold
 		else
 		{
 			var fall = Fall(left, start, end);
-			var now = Met(0f, start, end, fall, lasts, recast);
-			var held = Met(end, start, end, fall, lasts, recast);
+			var own = ActionTooltip.RaidBuffShare(action.Info.AdjustedID);
+			var others = ActionTooltip.ReachesParty(action.Info.AdjustedID) ? OtherLivingMembers() : 0;
+			var now = Worth(0f, start, end, fall, lasts, recast, own, others);
+			var held = Worth(end, start, end, fall, lasts, recast, own, others);
 			if (held <= now)
 			{
 				return false;
 			}
 
-			why = $"{held:F1} s of buff on the target against {now:F1} s now";
+			why = $"{held:F1} s of own damage against {now:F1} s now";
 		}
 
-		_held = action;
-		_heldAt = DataCenter.CombatTimeRaw;
+		for (var i = _held.Count - 1; i >= 0; i--)
+		{
+			if (_held[i].Action.ID == action.ID || !StillWaits(_held[i]))
+			{
+				_held.RemoveAt(i);
+			}
+		}
+
+		_held.Add((action, DataCenter.CombatTimeRaw, DataCenter.CombatTimeRaw + end));
 		return true;
+	}
+
+	/// <summary>
+	/// Seconds until <paramref name="action"/> goes although its recast is over: until the end of the downtime for a buff
+	/// that waits, else 0. What a rotation keeps for a buff that is about to come back waits with it. By the action the game
+	/// presses now: a rotation asks Trick Attack for the recast of Kunai's Bane.
+	/// </summary>
+	internal static float HeldFor(IBaseAction action)
+	{
+		if (_held.Count == 0)
+		{
+			return 0f;
+		}
+
+		var id = action.Info.AdjustedID;
+		foreach (var held in _held)
+		{
+			if (held.Action.Info.AdjustedID == id && StillWaits(held))
+			{
+				return Math.Max(0f, held.Until - DataCenter.CombatTimeRaw);
+			}
+		}
+
+		return 0f;
+	}
+
+	// A rotation asks for its buff at least once per GCD while it may go; without that answer nothing waits any more.
+	private static bool StillWaits((IBaseAction Action, float At, float Until) held)
+	{
+		var since = DataCenter.CombatTimeRaw - held.At;
+		return since >= 0f && since <= DataCenter.DefaultGCDTotal && NearlyReady(held.Action);
+	}
+
+	private static int OtherLivingMembers()
+	{
+		var others = 0;
+		foreach (var member in DataCenter.PartyMembers)
+		{
+			if (!member.IsDead && member.GameObjectId != Player.Object?.GameObjectId)
+			{
+				others++;
+			}
+		}
+
+		return others;
 	}
 
 	/// <summary>
@@ -67,15 +126,19 @@ internal static class DowntimeHold
 	/// </summary>
 	internal static bool WaitsWithBuff(IBaseAction action, float start, float end)
 	{
-		var since = DataCenter.CombatTimeRaw - _heldAt;
-		if (_held is not { } held || since < 0f || since > DataCenter.DefaultGCDTotal || !NearlyReady(held)
-			|| action.Cooldown.MaxCharges > 1 || !NearlyReady(action))
+		if (_held.Count == 0 || action.Cooldown.MaxCharges > 1 || !NearlyReady(action))
 		{
 			return false;
 		}
 
 		var recast = action.Cooldown.RecastTimeOneChargeRaw;
-		if (recast < held.Cooldown.RecastTimeOneChargeRaw || !ActionTooltip.StatesDamage(action.Info.AdjustedID))
+		var belongs = false;
+		foreach (var held in _held)
+		{
+			belongs |= StillWaits(held) && recast >= held.Action.Cooldown.RecastTimeOneChargeRaw;
+		}
+
+		if (!belongs || !ActionTooltip.StatesDamage(action.Info.AdjustedID))
 		{
 			return false;
 		}
@@ -101,22 +164,35 @@ internal static class DowntimeHold
 		return !action.Cooldown.IsCoolingDown || action.Cooldown.RecastTimeRemain < DataCenter.DefaultGCDTotal;
 	}
 
-	/// <summary>The seconds of all windows from the first <paramref name="use"/> on that meet the target, each raid buff over
-	/// them adding its share.</summary>
-	private static float Met(float use, float start, float end, float fall, float lasts, float recast)
+	/// <summary>
+	/// What the windows from the first <paramref name="use"/> on bring until the target falls, in seconds of the own damage
+	/// outside them: the buff over the burst bound to it, the same for the <paramref name="others"/> it reaches, the burst
+	/// itself once per use, and the raid buffs of the others over all of it (burst_downtime_model.py, forecast).
+	/// </summary>
+	private static float Worth(float use, float start, float end, float fall, float lasts, float recast, float own, int others)
 	{
 		var sum = 0f;
 		for (; use < fall; use = After(use + recast, start, end))
 		{
-			sum += OnTarget(use, use + lasts, start, end, fall);
+			var onTarget = OnTarget(use, use + lasts, start, end, fall);
+			var underBuffs = 0f;
+			var longest = 0f;
 			foreach (var buff in _buffs)
 			{
+				var over = 0f;
 				var until = Math.Min(use + lasts, fall);
 				for (var at = buff.First; at < until; at = After(at + buff.Recast, start, end))
 				{
-					sum += buff.Share * OnTarget(Math.Max(at, use), Math.Min(at + buff.Lasts, use + lasts), start, end, fall);
+					over += OnTarget(Math.Max(at, use), Math.Min(at + buff.Lasts, use + lasts), start, end, fall);
 				}
+
+				underBuffs += buff.Share * over;
+				longest = Math.Max(longest, over);
 			}
+
+			sum += own * (((1f + BurstSurplus) * onTarget) + (others * (onTarget + (BurstSurplus * longest))));
+			sum += BurstSurplus * Math.Min(lasts, OnTarget(use, use + recast, start, end, fall));
+			sum += underBuffs * ((own * (1 + others) * (1f + BurstSurplus)) + BurstSurplus);
 		}
 
 		return sum;

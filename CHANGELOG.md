@@ -18,6 +18,12 @@ are not reconstructed here.
 `CustomRotation.AreaDefenseStretched` (and `TankAreaDefenseStretched` with it) also lets the rest of the area defense go
 when the announced hit takes at least what a large shield absorbs, as measured. Before, only danger to a member ended it.
 
+### Changed in RotationSolver: `WillHaveOneCharge` of a held damage buff
+
+`ActionCooldownInfo.WillHaveOneCharge` (and `WillHaveOneChargeGCD`) answers false for an own damage buff that waits for the end
+of an announced downtime, until that end is within the time asked for. A burst that starts because its buff is about to come
+back waits with it. `HasOneCharge` and `IsCoolingDown` are unchanged.
+
 ### Changed in RotationSolver: `ActionConfig.AoeCount` of filler area attacks
 
 `CanUse` of a filler area attack (healers, Bard, Dancer, Machinist, Summoner, Red Mage, Ninja, Reaper) now asks for the number of

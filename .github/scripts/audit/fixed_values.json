@@ -4497,7 +4497,7 @@
   },
   {
    "file": "RotationSolver/Engine/Helpers/ActionTooltip.RaidBuff.cs",
-   "code": ": TryStatedKept(actionId, StatedRaidCritical, out percent) ? percent / 100f * LeastCriticalBonus",
+   "code": ": (TryStatedKept(actionId, StatedRaidCritical, out percent) ? percent / 100f * LeastCriticalBonus : 0f)",
    "values": [
     "100"
    ],
@@ -4507,13 +4507,23 @@
   },
   {
    "file": "RotationSolver/Engine/Helpers/ActionTooltip.RaidBuff.cs",
-   "code": ": TryStatedKept(actionId, StatedRaidDirect, out percent) ? percent / 100f * DirectHitBonus",
+   "code": "+ (TryStatedKept(actionId, StatedRaidDirect, out percent) ? percent / 100f * DirectHitBonus : 0f);",
    "values": [
     "100"
    ],
    "status": "exception",
    "loop": "A1466",
    "reason": "unit: percent to share"
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/DowntimeHold.cs",
+   "code": "private const float BurstSurplus = 0.65f;",
+   "values": [
+    "0.65"
+   ],
+   "status": "exception",
+   "loop": "A1468",
+   "reason": "Median surplus of the own damage per second inside twelve own damage windows in 30 logs (0.29 to 1.09), the buff taken out. The value of the job itself would gain 0.009 s of damage per downtime over the median (burst_downtime_model.py, regret)."
   }
  ]
 }

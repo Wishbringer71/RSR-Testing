@@ -83,13 +83,6 @@ Ob ein Zaubernder seinen begrenzten Sofortzauber kurz vor einer Bewegung im Steh
 verliert, ist bei keinem Job gemessen; die Zählung vom 19.11.2026 belegte nichts. Nächster Schritt: Spurzeile als
 Messmittel, dann je Job die Regel gegen den gemessenen Schaden. Konzept 03, „K4 – Bewegung: Sofortzauber für eine vorhergesagte Bewegung aufheben“.
 
-### F: gemeinsame Haltefragen eines Frames im Modell prüfen · N
-
-Die gebauten Haltefragen (Verstärker vor der Pause, Ladungen vor dem Tod, Ladungen für ein Fenster) entscheiden
-einzeln. Im Kampf: Halten des Verstärkers und Sparen der Leiste für dasselbe Fenster, jede für sich richtig, zusammen zu
-spät. Nächster Schritt: `burst_downtime_model.py` mit Verstärker und Leiste im selben Fenster, einzeln gegen gemeinsam.
-Konzept 03, „Bauart: Plan, Vorrangliste oder beides“.
-
 ### K6: in der Pause auf die Rückkehr vorbereiten · N
 
 Keine Rotation nutzt eine vorhergesagte Pause, um auf die Rückkehr vorzubereiten (Vorbild BossMod: der Mönch mit Form

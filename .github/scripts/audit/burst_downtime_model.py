@@ -8,9 +8,9 @@ hold when the window share f before the downtime times (1 + P) is below 1 - is w
 recast: holding then shifts every later window off theirs. The decision needs the rest of the fight and the party's
 observed timing.
 
-`forecast` is the plugin's rule (DowntimeHold.Worth, A1466): both choices played to the fall of the target - the own uses on
-their recast, each raid buff seen on its own, one due in the downtime after it - and `rule_against_truth` holds it and the
-fixed limit of one GCD against the best choice over a grid of fights.
+`forecast` is the plugin's rule (DowntimeHold, A1466, A1468): both choices played to the fall of the target - the own uses on
+their recast, each raid buff seen on its own, one due in the downtime after it, and the burst that waits with the buff.
+`regret` holds it and simpler rules against the best choice over a grid of fights.
 
 Assumptions (named, not measured): the party's raid buffs share one recast with yours and start at the pull; damage is
 even outside the downtime; the fight ends at L. Usage: burst_downtime_model.py [--self-test]
@@ -47,52 +47,92 @@ def better(fight, downtime, party_share, party):
     return "hold" if held > used + 1e-6 else "recast" if used > held + 1e-6 else "equal"
 
 
-def forecast(hold, start, end, fall, duration, recast, buffs):
-    """Seconds of the own buff's window that meet the target, weighted with the raid buffs over them; now is 0.
-    buffs: (share, seconds until the next use or minus the seconds since the last one, duration, recast)."""
+def forecast(hold, start, end, fall, duration, recast, buffs, own=1.0, surplus=0.0, members=1, bound=None):
+    """What the windows of a buff bring until the target falls, in seconds of the own damage outside them; now is 0.
+    own: the buff's share; surplus: how much more the own attacks deal in a window than outside it (the burst bound to
+    it), the same for the others under their raid buffs; members: who the buff reaches; buffs: (share, seconds until the next
+    use or minus the seconds since the last one, duration, recast). bound: whether the burst waits with the buff - if not,
+    it goes now and only its later uses follow the buff (the questions of one frame answered one by one)."""
     def met(a, b):
         a, b = max(a, 0.0), min(b, fall)
         return 0.0 if b <= a else (b - a) - max(0.0, min(b, end) - max(a, start))
 
-    total, use = 0.0, end if hold else 0.0
+    total, use, first_use = 0.0, end if hold else 0.0, True
     while use < fall:
-        total += met(use, use + duration)
+        burst = surplus
+        if first_use and hold and bound is False:
+            burst, first_use = 0.0, False
+            total += surplus * min(duration, met(0.0, fall))
+            for share, first, lasts, _ in buffs:
+                total += share * surplus * met(max(first, 0.0), min(first + lasts, duration))
+        under, longest = 0.0, 0.0
         for share, first, lasts, again in buffs:
-            at = first
+            at, over = first, 0.0
             while at < min(use + duration, fall):
-                total += share * met(max(at, use), min(at + lasts, use + duration))
+                over += met(max(at, use), min(at + lasts, use + duration))
                 at += again
                 at = end if start <= at < end else at
+            under += share * over
+            longest = max(longest, over)
+        on_target = met(use, use + duration)
+        total += own * (1 + burst) * on_target + own * (members - 1) * (on_target + surplus * longest)
+        total += burst * min(duration, met(use, use + recast))
+        total += under * (own * members * (1 + burst) + burst)
         use += recast
         use = end if start <= use < end else use
     return total
 
 
-def rule_against_truth():
-    """Lost buff seconds against the better choice: the fixed limit (alone always, in a group below one GCD) and the
-    forecast, where the group's buffs start up to `late` s beside their recast - what the forecast cannot see."""
-    lost_fixed = lost_rule = worst_rule = cases = 0
-    for share in (0.0, 0.05, 0.11, 0.17, 0.25):
-        for recast in (60.0, 120.0):
-            for offset in range(1, 20, 2):
-                for pause in (8.0, 15.0, 30.0, 60.0):
-                    for rest in (30.0, 90.0, 180.0, 300.0, 420.0):
-                        for late in (0.0, 5.0):
-                            end = offset + pause
-                            fall = rest + pause if rest > offset else rest
-                            seen = [(share, 0.0, 20.0, 120.0)] if share else []
-                            true = [(share, late, 20.0, 120.0)] if share else []
-                            real = {h: forecast(h, offset, end, fall, 20.0, recast, true) for h in (True, False)}
-                            best = max(real.values())
-                            rule = forecast(True, offset, end, fall, 20.0, recast, seen) > \
-                                forecast(False, offset, end, fall, 20.0, recast, seen)
-                            uses = int(rest // recast) + 1 > (int((rest - end) // recast) + 1 if rest >= end else 0)
-                            fixed = (not share or offset < 2.5) and not uses
-                            lost_fixed += best - real[fixed]
-                            lost_rule += best - real[rule]
-                            worst_rule = max(worst_rule, best - real[rule])
-                            cases += 1
-    return lost_fixed / cases, lost_rule / cases, worst_rule
+def fights():
+    """A grid of downtimes with an own buff: its share, reach, surplus and recast, the raid buffs of the group and how far they
+    start beside theirs."""
+    for own, members in ((0.05, 6), (0.03, 6), (0.10, 1), (0.15, 1), (0.25, 1)):
+        for surplus in (0.3, 0.65, 1.1):
+            for share in (0.0, 0.05, 0.11, 0.17, 0.25):
+                for recast in (60.0, 120.0):
+                    for offset in range(1, 20, 3):
+                        for pause in (8.0, 15.0, 30.0, 60.0):
+                            for rest in (30.0, 90.0, 180.0, 300.0, 420.0):
+                                for late in (0.0, 5.0) if share else (0.0,):
+                                    yield own, members, surplus, share, recast, offset, offset + pause, \
+                                        rest + pause if rest > offset else rest, rest, late
+
+
+def regret():
+    """Mean loss per downtime against the better choice, in seconds of own damage: the limit of one GCD in a group, the forecast
+    that counts buff seconds only, the one with the median surplus for every job, the one with the job's own."""
+    lost, cases = dict.fromkeys(("one GCD", "buff seconds", "median surplus", "own surplus"), 0.0), 0
+    for own, members, surplus, share, recast, start, end, fall, rest, late in fights():
+        def play(hold, buffs, assumed):
+            return forecast(hold, start, end, fall, 20.0, recast, buffs, own, assumed, members)
+
+        true = [(share, late, 20.0, 120.0)] if share else []
+        seen = [(share, 0.0, 20.0, 120.0)] if share else []
+        real = {hold: play(hold, true, surplus) for hold in (True, False)}
+        uses = int(rest // recast) + 1 > (int((rest - end) // recast) + 1 if rest >= end else 0)
+        choice = {
+            "one GCD": (not share or start < 2.5) and not uses,
+            "buff seconds": forecast(True, start, end, fall, 20.0, recast, seen) > forecast(False, start, end, fall, 20.0, recast, seen),
+            "median surplus": play(True, seen, 0.65) > play(False, seen, 0.65),
+            "own surplus": play(True, seen, surplus) > play(False, seen, surplus),
+        }
+        for rule, hold in choice.items():
+            lost[rule] += max(real.values()) - real[hold]
+        cases += 1
+    return {rule: total / cases for rule, total in lost.items()}
+
+
+def one_by_one():
+    """The largest and the mean loss when the buff waits but the burst bound to it goes now, against both waiting."""
+    worst = mean = cases = 0
+    for own, members, surplus, share, recast, start, end, fall, _, _ in fights():
+        seen = [(share, 0.0, 20.0, 120.0)] if share else []
+        args = (start, end, fall, 20.0, recast, seen, own, surplus, members)
+        together, now = forecast(True, *args), forecast(False, *args)
+        if together > now:
+            loss = together - forecast(True, *args, bound=False)
+            worst, mean, cases = max(worst, loss), mean + loss, cases + 1
+    return worst, mean / cases
 
 
 def report():
@@ -106,9 +146,9 @@ def report():
         holds = better(600, down, 0.25, "hold")
         local = "hold" if offset / 20 * 1.25 < 1 else "recast"
         print(f"{offset:2d}   {alone:6s}  {on_recast:25s}  {holds:21s}  {local}")
-    fixed, rule, worst = rule_against_truth()
-    print(f"lost buff seconds per downtime against the better choice: one GCD limit {fixed:.2f}, forecast {rule:.2f} "
-          f"(worst {worst:.1f}) of 20 s")
+    print("lost per downtime against the better choice, in seconds of own damage: "
+          + ", ".join(f"{rule} {lost:.3f}" for rule, lost in regret().items()))
+    print("the bound burst goes while the buff waits, against both waiting: worst %.2f s, mean %.2f s" % one_by_one())
     return failures
 
 
@@ -130,8 +170,11 @@ def self_test():
     assert forecast(True, 10, 40, 8, 20, 120, []) == 0.0 < forecast(False, 10, 40, 8, 20, 120, [])
     # In real time: 230 s of damage left, 10 s before a downtime of 30 s - the third use exists only without the hold.
     assert forecast(False, 10, 40, 260, 20, 120, []) == 50.0 and forecast(True, 10, 40, 260, 20, 120, []) == 40.0
-    fixed, rule, _ = rule_against_truth()
-    assert rule < fixed, (rule, fixed)
+    # The burst bound to the buff moves with it: beside a raid buff it weighs more than the buff, so the hold loses earlier.
+    held, now = (forecast(hold, 8, 38, 128, 20, 120, [(0.15, 0.0, 20.0, 120.0)], 0.15, 0.65) for hold in (True, False))
+    assert held < now, (held, now)
+    lost = regret()
+    assert lost["own surplus"] <= lost["median surplus"] < lost["buff seconds"] and lost["median surplus"] < lost["one GCD"], lost
     # A party that holds as well: hold.
     assert better(600, (130, 160), 0.25, "hold") == "hold"
     print("self-test ok: alone hold, party on recast mid-window recast (against the local rule), at the start hold, "

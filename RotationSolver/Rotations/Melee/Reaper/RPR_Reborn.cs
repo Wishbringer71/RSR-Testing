@@ -217,7 +217,7 @@ public sealed class RPR_Reborn : ReaperRotation
 		var InBurstWindow = IsBurst && (HasArcaneCircle || ArcaneCirclePvE.Cooldown.WillHaveOneCharge(EnshroudArcaneCircleWindow + 9f));
 		var PoolingOn = Pooling != PoolingType.None;
 		var BurstEnshroud = !ArcaneCirclePvE.EnoughLevel || HasArcaneCircle
-		|| (IsBurst && (ArcaneCirclePvE.Cooldown.WillHaveOneCharge(EnshroudArcaneCircleWindow) || !ArcaneCirclePvE.Cooldown.IsCoolingDown));
+		|| (IsBurst && ArcaneCirclePvE.Cooldown.WillHaveOneCharge(EnshroudArcaneCircleWindow));
 		var OffBurstEnshroud = !HasArcaneCircle && (Pooling == PoolingType.Standard
 		? (ArcaneCirclePvE.Cooldown.WillHaveOneCharge(65) && !ArcaneCirclePvE.Cooldown.WillHaveOneCharge(50) && !GluttonySoon) || (Shroud >= 90 && !ArcaneCirclePvE.Cooldown.WillHaveOneCharge(22))
 		: (Shroud == 100 && !ArcaneCirclePvE.Cooldown.WillHaveOneCharge(EnshroudArcaneCircleWindow + 9f)) || (!ArcaneCirclePvE.Cooldown.WillHaveOneCharge(EnshroudArcaneCircleWindow + 15f) && ((Shroud >= 80 && GluttonySoon) || (Shroud >= 90 && SoulSoon))));

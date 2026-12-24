@@ -190,7 +190,8 @@ public readonly partial struct ActionCooldownInfo : ICooldown
 	/// <returns>True if the action will have one charge; otherwise, false.</returns>
 	public bool WillHaveOneCharge(float remain)
 	{
-		return HasOneCharge || RecastTimeRemainOneCharge <= remain;
+		return (HasOneCharge || RecastTimeRemainOneCharge <= remain)
+			&& DowntimeHold.HeldFor(_action) - DataCenter.DefaultGCDRemain <= Math.Max(remain, 0f);
 	}
 
 	/// <summary>
