@@ -77,10 +77,6 @@ Mit Tänzer, Barde oder Dragoon und Gelehrtem in der Gruppe steigen Krit- und Di
 Nächster Schritt: messen, ob ein Überschuss wirkt (Mitschnitt aus Kreszentia mit diesen Jobs). Konzept 03, „Ein Verstärker,
 der ihm folgt: Phantom Aim“.
 
-### Webregel: festes Fenster von 0,5 s vor der ersten Messung · N
-
-Vor der ersten Antwort auf eine Sofortaktion im Gebiet rechnet die Webregel mit 0,5 s statt der üblichen 0,6 s; eine Fähigkeit in dieser Lücke verschiebt den GCD um bis zu 0,1 s plus Rest, höchstens einmal je Gebiet (vor allem Magier nach einem gewirkten Opener). Nächster Schritt: Loop zum Fenster des vorigen Gebiets bis zur ersten Messung. Konzept 03, „Weben, Animationssperre und Latenz“.
-
 ### Pausen: Abgrenzung allein, Schwelle nach Raidbuffs und Restkampf, Echtzeit, Burst-Aktionen mit dem Verstärker · N
 
 Wer „allein“ ist, steht dreimal verschieden (gebaut: Trust und Duty Support als Gruppe); in der Gruppe gilt die feste

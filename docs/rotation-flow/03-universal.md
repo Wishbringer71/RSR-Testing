@@ -4061,13 +4061,24 @@ Zeile schreibt. Welche Zeilen eine Regel schreibt, steht in ihrem Konzept (die A
   erwartetem Rest endet, bevor der GCD frei wird.
   - Der erwartete Rest ist das, was der aktuelle Schnitt von den Verzögerungen des Gebiets übrig lässt, als Mittel plus
     mittlere Abweichung. Kürzt ein anderes Werkzeug, ist es der gemessene Rest nach allen Werkzeugen.
-  - Die eigene Sperre der Fähigkeit zählt, sobald der Server sie einmal gegeben hat; bis dahin die zuletzt gegebene
-    Sperre irgendeiner Aktion, auch aus einem früheren Gebiet. Den Rest danach misst RSR je Gebiet neu. Vor der ersten
-    Antwort auf eine Sofortaktion im Gebiet gilt deshalb Upstreams festes Fenster von 0,5 s (Wirkzeit-GCDs liefern keine
-    Messung). *Offen, mit Preis* (TODO, „Webregel: festes Fenster von 0,5 s vor der ersten Messung“): 0,5 s liegt unter
-    der üblichen Sperre von 0,6 s; eine Fähigkeit, die vor der ersten gemessenen Sofortaktion des Gebiets mit 0,5 bis 0,6 s
-    GCD-Rest beginnt, verschiebt den GCD um bis zu 0,1 s plus Rest, höchstens einmal je Gebiet – bei Nahkämpfern kaum, weil
-    ihr erster GCD schon misst, bei Magiern die erste Fähigkeit nach einem gewirkten Opener. Konstruktion ohne festen Wert: das Fenster des vorigen Gebiets bis zur ersten Messung im neuen.
+  - *Welche Sperre zählt* (A1463): die eigene der Fähigkeit, sobald der Server sie einmal gegeben hat; bis dahin, und wo
+    noch keine bestimmte Fähigkeit gewählt ist, die übliche – der Median über die gesehenen Aktionen, meist 0,6 s. Die
+    zuletzt gegebene taugt dafür nicht: Ein Trank sperrt 1,1 s, und Zauber mit Wirkzeit liefern keine neue Messung. Ein
+    Heiler, dessen Füllzauber 1,5 s wirkt, hat danach rund 1 s Platz vor dem nächsten GCD; mit 1,1 s als Maß webte er nach
+    einem Trank nichts mehr, bis die nächste Sofortaktion kam, beim Weißmagier also bis zur nächsten Dia oder Lilie. In
+    seinen Spuren stand das Fenster am Ende von 15 der 1.013 Kämpfe über 1,1 s.
+  - *Tränke* gehen im selben Fenster wie eine Fähigkeit mit üblicher Sperre und können den GCD deshalb verschieben. Gemessen
+    in 30 Mitschnitten: Unter 28 eigenen Tränken im Kampf folgte der GCD in vieren 0,2 bis 0,3 s zu spät. Mit 1,1 s als
+    Maß fände ein Heiler zwischen Zaubern von 1,5 s nie einen Platz dafür, die Tinktur verpasste den Burst und der
+    Heiltrank käme zu spät.
+  - *Welcher Rest vor der ersten Messung im Gebiet zählt* (A1463): der des vorigen Gebiets, und zwar die ungekürzte
+    Verzögerung als Mittel plus Abweichung, weil RSR auch die ersten beiden Antworten im neuen Gebiet nicht kürzt; kürzt
+    ein anderes Werkzeug, der Rest, den es ließ. Upstreams festes Fenster von 0,5 s gilt nur noch bis zur ersten
+    Sofortaktion nach dem Start. Es lag unter der üblichen Sperre; eine Fähigkeit mit 0,5 bis 0,7 s GCD-Rest verschob dort
+    den GCD, vor allem bei Magiern nach einem gewirkten Opener. *Preis:* Führt das neue Gebiet über eine bessere Route,
+    unterbleibt vor der ersten Sofortaktion höchstens eine Fähigkeit, die noch gepasst hätte.
+    *Verworfen:* den Rest über das Beenden hinaus zu speichern (gewinnt höchstens eine Fähigkeit je Spielstart); die
+    kleinste gesehene Sperre als übliche (eine einzelne kurze ließe jede unbekannte zu früh beginnen).
   - *Ausnahmen:* Die Notfallheilung zwischen zwei Zaubern (`IsEmergencyHealAhead`; Konzept 07, „Die Notfallheilung
     zwischen zwei Zaubern“) beginnt auch im Fenster: Ein Mitglied, das sonst stirbt, ist den verschobenen GCD wert. Die
     Mudras des Ninja nimmt nur die Prüfung beim Senden aus (`DoAction`, Upstream 92f109d3d); die Prüfung vor jedem

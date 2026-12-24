@@ -273,7 +273,7 @@ public sealed unsafe partial class ActionManagerEx : IDisposable
 
 			if (AnimationLockTweak.LastMatched)
 			{
-				AnimationLockTweak.Observe(header->ActionId, packetAnimLock, delay, actionManager->AnimationLock);
+				AnimationLockTweak.Observe(header->ActionId, header->ActionType == (byte)ActionType.Action, packetAnimLock, delay, actionManager->AnimationLock);
 			}
 		}
 		catch (Exception ex)

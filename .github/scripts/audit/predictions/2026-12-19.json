@@ -552,6 +552,13 @@
   "match": "accepted, not taken [0-9]+"
  },
  {
+  "id": "weave-window-not-an-items-lock",
+  "archive": "A1463",
+  "kind": "absent",
+  "situation": "action timing over the fight",
+  "match": "weave window 1[.,]\\d+ s"
+ },
+ {
   "id": "bell-follow-up-not-chosen",
   "archive": "A1207",
   "kind": "absent",

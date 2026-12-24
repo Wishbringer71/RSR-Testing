@@ -4414,6 +4414,16 @@
    "status": "exception",
    "loop": "A1457",
    "reason": "Upstream's opener rule, unchanged by A1457 (only the buff question in the line changed): Misery does not go for a full lily gauge in the first three GCDs, before the party's opener buffs."
+  },
+  {
+   "file": "RotationSolver/Engine/Tweaks/AnimationLockTweak.Timing.cs",
+   "code": "_usualLock = locks[(locks.Length - 1) / 2];",
+   "values": [
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1463",
+   "reason": "Median: the middle of the sorted locks"
   }
  ]
 }

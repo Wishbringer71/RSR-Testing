@@ -45,6 +45,14 @@ public sealed unsafe partial class AnimationLockTweak
 	private readonly Dictionary<uint, float> _lockByAction = [];
 	private float _lastLock = -1f;
 
+	// The lock the server gives most actions, the median over those seen: for an action it has not given one yet, and where
+	// none is chosen yet. The last lock does not serve: an item locks for longer, and a spell with a cast time brings no
+	// new measurement, so a healer wove nothing after a potion until the next instant (A1463).
+	private float _usualLock = -1f;
+
+	// What an action kept after its lock in the zone before, uncut: until the first answer in this one (A1463).
+	private float _restBefore;
+
 	// Mean frame time in the zone: the controller's step and the framerate tweak's cap.
 	private int _frames;
 	private float _frameMean;
@@ -93,6 +101,12 @@ public sealed unsafe partial class AnimationLockTweak
 		}
 
 		_zone = zone;
+		if (_delayCount > 0)
+		{
+			// Uncut, as the first answers of a zone are: the cut needs two of them.
+			_restBefore = ReductionAllowed ? _delayMean + _delayDeviation : _keptMean + _keptDeviation;
+		}
+
 		_delayCount = _keptCount = _frames = 0;
 		_delayMean = _delayDeviation = _delayLeast = _delayMost = _keptMean = _keptDeviation = _frameMean = 0f;
 		_extra = _keptByCut = 0f;
@@ -239,17 +253,24 @@ public sealed unsafe partial class AnimationLockTweak
 
 	/// <summary>
 	/// An answer to the player's own instant action: the delay from the request, the lock the packet gave, and the game's
-	/// lock right after every tool handled it.
+	/// lock right after every tool handled it. An item's lock says nothing about an action, and its number may be one's.
 	/// </summary>
-	internal void Observe(uint actionId, float packetLock, float delay, float lockAfter)
+	internal void Observe(uint actionId, bool isAction, float packetLock, float delay, float lockAfter)
 	{
 		if (packetLock <= 0f || delay < 0f)
 		{
 			return;
 		}
 
-		_lockByAction[actionId] = packetLock;
 		_lastLock = packetLock;
+		if (isAction && (!_lockByAction.TryGetValue(actionId, out var before) || before != packetLock))
+		{
+			_lockByAction[actionId] = packetLock;
+			float[] locks = [.. _lockByAction.Values];
+			Array.Sort(locks);
+			_usualLock = locks[(locks.Length - 1) / 2];
+		}
+
 		var kept = Math.Max(0f, delay + lockAfter - packetLock);
 		var n = _keptCount;
 		_keptDeviation = n == 0 ? 0f : (_keptDeviation * n + Math.Abs(kept - _keptMean)) / (n + 1);
@@ -266,18 +287,19 @@ public sealed unsafe partial class AnimationLockTweak
 	}
 
 	/// <summary>
-	/// Seconds an ability blocks before the GCD: its lock as the server last gave it (else the last lock seen) plus the rest
-	/// expected after it. Null before the first measurement.
+	/// Seconds an ability blocks before the GCD: its lock as the server last gave it (else the usual lock) plus the rest
+	/// expected after it, before the first answer in the zone the rest of the one before. Null before the first
+	/// measurement since the start.
 	/// </summary>
 	internal float? AbilityWindow(uint actionId)
 	{
-		if (_lastLock < 0f || _delayCount == 0)
+		if (_usualLock < 0f)
 		{
 			return null;
 		}
 
-		var lockTime = actionId != 0 && _lockByAction.TryGetValue(actionId, out var known) ? known : _lastLock;
-		return lockTime + KeptEstimate;
+		var lockTime = actionId != 0 && _lockByAction.TryGetValue(actionId, out var known) ? known : _usualLock;
+		return lockTime + (_delayCount > 0 ? KeptEstimate : _restBefore);
 	}
 
 	/// <summary>A reduction RSR applied, for the fight's line.</summary>
