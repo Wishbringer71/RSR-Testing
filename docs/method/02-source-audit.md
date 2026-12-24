@@ -2,14 +2,14 @@
 
 Sein Auftrag vom 12.11.2026: „den eigenen quellcodes des Plugins vollständig prüfen, inwieweit darin probleme
 existieren … alles in kompletten loops". Dieses Dokument hält fest, wie geprüft wurde und was geprüft ist – damit der
-Stand eine Kontextkomprimierung übersteht und „vollständig" messbar bleibt. Die Prüfung ist abgeschlossen (A728);
-offen ist nur, was als Eintrag im `TODO.md` steht.
+Stand eine Kontextkomprimierung übersteht und „vollständig" messbar bleibt. Zwei Prüfungen sind abgeschlossen, die vom
+12.11.2026 (A728) und die vom 24.12.2026 (A1553); offen ist nur, was als Eintrag im `TODO.md` steht.
 
 ## Umfang
 
-Der Quelltext unter `RotationSolver/`, `RotationSolver.GameData/` und `RotationSolver.SourceGenerators/`: 407 Dateien,
-161.370 Zeilen, davon 53.526 Zeilen, die der Fork gegenüber `upstream/main` hinzugefügt hat (gemessen 12.11.2026,
-`git diff --numstat upstream/main...HEAD`). Nicht im Umfang: ECommons, RebornMaterial, Dalamud, die erzeugten
+Der Quelltext unter `RotationSolver/`, `RotationSolver.GameData/` und `RotationSolver.SourceGenerators/`. Am 12.11.2026: 407 Dateien,
+161.370 Zeilen, davon 53.526 Zeilen, die der Fork gegenüber `upstream/main` hinzugefügt hat (`git diff --numstat upstream/main...HEAD`).
+Am 24.12.2026 (bfad2f868): 754 C#-Dateien im ganzen Baum mit 215.703 Zeilen, 597 davon mit zusammen 98.599 Zeilen des Forks. Nicht im Umfang: ECommons, RebornMaterial, Dalamud, die erzeugten
 `*.g.cs`.
 
 ## Vorige Prüfungen
@@ -51,10 +51,27 @@ Aus den Befunden der bisherigen Loops; jede mit dem Fall, an dem sie auffiel.
 | F10 | Nebenläufigkeit | Wird eine Sammlung vom Spiel-Thread und von einem Pool-Thread berührt, ohne Sperre? | A224 |
 | F11 | Reihenfolge der Zweige | Verdrängt ein früher Zweig einen späteren, der wichtiger ist; läuft ein Pfad nie? | A693: Swiftcast hinter einem anderen oGCD |
 | F12 | Annahme über das Spiel ohne Beleg | Welche Spielmechanik setzt die Stelle voraus, und wo ist sie belegt? | A707/C183 |
+| F13 | Warten auf etwas, das nie kommt | Was geschieht, wenn die Aktion, auf die gewartet wird, abgewählt, noch nicht gelernt oder an eine Option gebunden ist? | A1540: ohne Kunai's Bane fiel Dream Within a Dream nie; A1539 |
+| F14 | Zu früh gelesen | Hat der Client den Wert schon geändert, wenn die Stelle ihn liest – LP, Barriere, Restzeit, Todeskennzeichen? | A1551: Barriere gelesen, bevor sie gefallen war; A1537, A1542 |
+| F15 | Behebung nur an einem Teil der Klasse | Welche anderen Jobs, Stufen und Leser tragen dasselbe Muster? | A1540: dieselbe Klasse war nur für fünf Jobs behoben |
 
 ## Stand
 
-### Mechanische Durchgänge (alle Dateien)
+### Prüfung vom 24.12.2026 (bfad2f868)
+
+| Durchgang | Umfang | Ergebnis |
+|---|---|---|
+| Mechanisch: Compiler mit allen Analysen, leere `catch`, Division durch `MaxHp`, Sammlung in der eigenen Aufzählung geändert, Zugriffe aus fremden Threads | 754 von 754 C#-Dateien | kein Defekt; gelesen CA1508 (23), CA1823, CA2000 (2), CA1851 (5), CA1304, CA1305, CA1310, CA1311; zehn `catch` ohne Anweisung: vier nennen ihren Grund, die übrigen betreffen Anzeige, Statistik, ein Prüfwerkzeug und die Verbindungslinien zwischen Figuren – dort gilt bei einem Lesefehler „keine Linie“, und `ExceptionTrace` meldet ihn |
+| Lesend: `Engine/Helpers` | 136 von 136 Dateien | Befunde behoben (A1537, A1542, A1543, A1547, A1548) |
+| Lesend: Zustand, `Watcher`, Eingriffe in den Client, Taktgeber, Befehle, Schnittstellen, Wurzel | 77 von 77 Dateien, Upstreams Teile nur, wo Fork-Code auf ihnen ruht | Befunde behoben (A1541, A1548, A1550) |
+| Lesend: Aktionen, Rotationsbasis, Inhaltsrotationen, Blaumagier | jede Datei mit Fork-Zeilen | Befunde behoben (A1541, A1544 bis A1546) |
+| Lesend: Beastmaster | 29 von 29 Dateien | Befunde behoben (A1535, A1536) |
+| Lesend: Jobrotationen, Konfiguration, Oberfläche, Spieldaten, Generatoren | 230 von 230 Dateien mit Fork-Zeilen; die Übersetzungstexte in `FirstStartTutorialWindow.cs` nur überflogen | Befunde behoben (A1538 bis A1540, A1549) |
+
+Nicht gelesen: Dateien, die der Fork nicht ändert und auf denen keine seiner Regeln ruht, und der Inhalt fremder Rotationen. Der lesende Durchgang ist die Arbeit
+eines LLM; jeden Befund belegt der Code, „ohne Befund“ belegt nur, dass keiner gesehen wurde.
+
+### Mechanische Durchgänge vom 12.11.2026 (alle Dateien)
 
 | Durchgang | Werkzeug | Stand | Ergebnis |
 |---|---|---|---|
@@ -68,7 +85,7 @@ Dazu laufen vor jedem Push die Prüfschritte der CI im Pre-Push-Gate (`run_ci_ch
 darunter Struktur, Basisaufrufe, gelernte Dateien (geschrieben, gelesen, angezeigt), Blattsprache, feste Werte,
 Konzeptverweise.
 
-### Lesender Durchgang (Fork-Code nach Bereich)
+### Lesender Durchgang vom 12.11.2026 (Fork-Code nach Bereich)
 
 Abgeschlossen am 12.11.2026 (A728): jeder Bereich gelesen, die Befunde unter „Befunde“; offen bleiben nur die als TODO
 geführten.

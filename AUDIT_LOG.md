@@ -43416,6 +43416,19 @@ Client führt ihn 0,04 bis 0,1 s länger als lebend.
 *Preis:* keiner im Kampf; eine geänderte Vorhersage zählt erst ab dem nächsten Build.
 *Prüfgrad:* Mitschnitt, Spur, Compile, Prüfskripte.
 
+### A1553 · Audit des Quellcodes abgeschlossen (24.12.2026)
+
+*Umfang:* mechanisch 754 von 754 C#-Dateien (bfad2f868); lesend alle Dateien mit Zeilen des Forks, dazu die Teile von Upstream, auf denen Fork-Code ruht. Tabelle je
+Bereich: `docs/method/02-source-audit.md`, „Prüfung vom 24.12.2026“.
+
+*Ergebnis:* mechanisch kein Defekt. Lesend A1535 bis A1550, alle behoben; ein Befund der Lesung hielt der Prüfung am Mitschnitt nicht stand (A1536, Punkt 2).
+
+*Neue Fehlerklassen:* Warten auf etwas, das nie kommt (F13); zu früh gelesen (F14); Behebung nur an einem Teil der Klasse (F15). Die drei standen hinter den meisten
+Befunden mit Wirkung im Kampf.
+
+*Leere `catch`:* zehn, gelesen, keiner verschluckt einen Fehler, von dem eine Entscheidung im Kampf abhängt, ohne Meldung.
+*Prüfgrad:* Compiler, Musterdurchgang, Lesung.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
