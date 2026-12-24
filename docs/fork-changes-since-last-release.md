@@ -191,6 +191,7 @@ recorded cases his own attacks brought most of the healing Walking Dead asks for
 - PvP, Ninja: Three Mudra goes into Goka Mekkyaku and Hyosho Ranryu before Forked Raiju, Huton shields you when your HP are falling towards the critical range, and Meisui heals you instead of the member the target order names. Fuma Shuriken keeps its charges for the moments without an enemy in melee range.
 - PvP, tanks: Paladin uses Shield Smite before Confiteor and the blades, and Intervene within your leap distance. Warrior spares his HP in the critical range. Dark Knight draws enemies in with Salted Earth from its full radius and heals with Impalement as soon as the healing fits. Gunbreaker lines Rough Divide up with Gnashing Fang and Fated Circle and keeps one charge for your own command.
 - PvP, ranged: Bard spends Harmonic Arrow with all four charges or to finish a target, and casts The Warden's Paean on himself before an affliction lands. Machinist keeps a charge of Analysis for Drill and fires Scattergun earlier. Dancer has a new option "Dash with En Avant for damage" (off by default), and Honing Dance also goes under En Avant.
+- PvP, casters: Black Mage stays in the fire phase while standing instead of alternating with ice, and uses Burst for its barrier when his HP is falling. Summoner keeps using Necrotize during Bahamut and Phoenix. Red Mage opens his melee combo with Corps-a-corps when already in reach. Pictomancer uses Holy in White when its heal is missing, keeps Comet in Black while moving, and shares his barrier with Tempera Grassa.
 
 ## Blue Mage
 

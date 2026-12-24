@@ -42925,6 +42925,15 @@ Konzept 03 den Anfang des Punkts „Wann“ entfernt (mein Bearbeitungsskript er
 *Vorhersage:* In einer PvP-Partie zeigt der ACT-Mitschnitt: als Barde höchstens jedes vierte Harmonic Arrow (41464–41466, 41964) mit weniger als vier Treffern auf ein überlebendes Ziel; als Maschinist jedes Drill (29405) unter Analysis, sobald mehr als 20 s seit der letzten vergangen sind; als Tänzer mit eingeschalteter Option Saber Dance (29420) alle 8 bis 12 s.
 *Prüfgrad:* statisch, Compile, Selbsttest des Prüfskripts. Im Spiel nicht beobachtet; Übersetzungen ohne Muttersprachler.
 
+### A1508 · PvP, Magier: im Feuer bleiben, Holy in White und Tempera Grassa gehen, Corps-a-corps in Reichweite (24.12.2026)
+
+*Befund:* Beim Abgleich mit WrathCombo gefunden. Fire III, Fire IV, Holy in White, Tempera Grassa und Corps-a-corps standen in keiner Regel der PvP-Rotationen. *Schwarzmagier:* Im Stand folgte auf High Fire II immer Blizzard; der Wechsel zwischen Feuer und Eis bringt im Mittel 8.625 Potenz je GCD, das Feuer allein 11.250. Burst verlangte einen Gegner in 6 y, auch wenn seine Barriere gebraucht wurde. *Beschwörer:* Necrotize war während Bahamut und Phoenix gesperrt, bis zu zwei Ladungen verfielen. *Pictomancer:* In Bewegung legte RSR die Palette ab und damit Comet in Black, das keine Wirkzeit hat; Tempera Grassa verlangte den Zustand der PvE-Aktion (3686 statt 4114).
+*Behoben:* Schwarzmagier: Fire IV, Fire III, Fire vor Blizzard; führt der gemessene LP-Verlauf in die kritische Klasse, Burst auch ohne Gegner im Radius und der Wechsel ins Eis für Wreath of Ice; Xenoglossy, wenn es tötet. Beschwörer: Necrotize bei vollen Ladungen immer, die letzte, wenn sie tötet. Rotmagier: Corps-a-corps vor der Nahkampfkombo, innerhalb der Sprunggrenze, letzte Ladung für den Befehl. Pictomancer: Holy in White, sobald seine Heilung fehlt; die Palette bleibt für eine Ladung Comet in Black; Tempera Grassa, wenn ein anderes Mitglied in 30 y angegriffen wird, sonst im letzten GCD von Tempera Coat.
+*Verworfen:* WrathCombo: LP-Schwellen des Ziels für Lethargy, Resolution, Portraits und Musen; Flare Star und Frost Star nach Restzeit; Crimson Cyclone ohne Entfernungsgrenze (stürmt aus 25 y unter die Gegner); Displacement nach der Kombo (15 y rückwärts ohne Prüfung des Bodens).
+*Preis:* Der Schwarzmagier hat im Stand drei Wirkzeiten statt dreier Sofortzauber; das lohnt, solange weniger als ein Drittel unterbrochen wird. Holy in White trifft um 3.000 schwächer als Comet in Black. Nach Tempera Grassa lädt Tempera Coat nicht schneller.
+*Vorhersage:* In einer PvP-Partie zeigt der ACT-Mitschnitt: als Schwarzmagier im Stand Fire III (30896) und Fire IV (29650) öfter als Fire (29649); als Beschwörer Necrotize (41483) zwischen Summon Bahamut und dem Ende seiner 20 s; als Rotmagier Corps-a-corps (29699) kurz vor Enchanted Riposte (41488); als Pictomancer Holy in White (39198) und Tempera Grassa (39212) überhaupt.
+*Prüfgrad:* statisch, Compile. Im Spiel nicht beobachtet; unbelegt, ob Ruin IV unter Dreadwyrm Trance wirkbar ist.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

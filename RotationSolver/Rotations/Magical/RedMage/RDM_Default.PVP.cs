@@ -38,6 +38,14 @@ public class RDM_DefaultPvP : RedMageRotation
 			return true;
 		}
 
+		// Its 15 % lie on the melee combo; the last charge stays for the player's command (concept 25, "PvP: Jobs", A1508).
+		if ((EnchantedRipostePvP.Cooldown.HasOneCharge || nextGCD.IsTheSameTo(false, ActionID.EnchantedRipostePvP,
+				ActionID.EnchantedZwerchhauPvP, ActionID.EnchantedRedoublementPvP))
+			&& CorpsacorpsPvP.CanUse(out action))
+		{
+			return true;
+		}
+
 		if (nextGCD.IsTheSameTo(false, ActionID.ResolutionPvP, ActionID.EnchantedRedoublementPvP, ActionID.ScorchPvP))
 		{
 			if (EmboldenPvP.CanUse(out action))

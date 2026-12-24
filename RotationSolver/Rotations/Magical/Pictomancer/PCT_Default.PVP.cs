@@ -26,6 +26,11 @@ public class PCT_DefaultPvP : PictomancerRotation
 			return true;
 		}
 
+		if (OtherMemberAttackedPvP && TemperaGrassaPvP.CanUse(out action))
+		{
+			return true;
+		}
+
 		return base.DefenseSingleAbility(nextGCD, out action);
 	}
 
@@ -37,6 +42,11 @@ public class PCT_DefaultPvP : PictomancerRotation
 		}
 
 		if (PhantomDartPvP.CanUse(out action))
+		{
+			return true;
+		}
+
+		if (TemperaCoatEndsPvP && TemperaGrassaPvP.CanUse(out action))
 		{
 			return true;
 		}
@@ -65,22 +75,11 @@ public class PCT_DefaultPvP : PictomancerRotation
 			}
 		}
 
-		switch (IsMoving)
+		// Comet in Black has no cast time, so its charge keeps the palette while moving; without a charge the palette's
+		// other spells need standing (concept 25, "PvP: Jobs", A1508).
+		if (PaletteWantedPvP ? SubtractivePalettePvP.CanUse(out action) : ReleaseSubtractivePalettePvP.CanUse(out action))
 		{
-			case true:
-			if (ReleaseSubtractivePalettePvP.CanUse(out action))
-			{
-				return true;
-			}
-
-			break;
-			case false:
-			if (SubtractivePalettePvP.CanUse(out action))
-			{
-				return true;
-			}
-
-			break;
+			return true;
 		}
 
 		return base.AttackAbility(nextGCD, out action);
@@ -107,6 +106,11 @@ public class PCT_DefaultPvP : PictomancerRotation
 		}
 
 		if (RetributionOfTheMadeenPvP.CanUse(out action))
+		{
+			return true;
+		}
+
+		if (HolyHealsPvP && HolyInWhitePvP.CanUse(out action, usedUp: true))
 		{
 			return true;
 		}

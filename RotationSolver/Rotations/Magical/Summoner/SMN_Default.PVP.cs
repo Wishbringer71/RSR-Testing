@@ -43,7 +43,15 @@ public class SMN_DefaultPvP : SummonerRotation
 			return true;
 		}
 
-		if (NecrotizePvP.CanUse(out action) && !StatusHelper.PlayerHasStatus(true, StatusID.FirebirdTrance) && !StatusHelper.PlayerHasStatus(true, StatusID.DreadwyrmTrance_3228))
+		// At full charges, under a demi too, where up to two of them ran to waste; the last one to defeat its target
+		// (concept 25, "PvP: Jobs", A1508).
+		if (NecrotizePvP.CanUse(out action))
+		{
+			return true;
+		}
+
+		if (NecrotizePvP.CanUse(out action, usedUp: true) && NecrotizePvP.Target.Target is { } struck
+			&& PvPDamageTaken.Kills(NecrotizePvP.ID, struck))
 		{
 			return true;
 		}

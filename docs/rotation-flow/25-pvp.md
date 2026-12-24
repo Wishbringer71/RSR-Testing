@@ -705,6 +705,27 @@ sind Prioritätslisten von Upstream; was hier nicht steht, ist geprüft und ohne
     für Wildfire (24 s gegen 30 s) zurückzuhalten kostet Schüsse; es öffnet Overheated selbst, und Wildfire folgt im nächsten freien Moment.
   - *Falsifikation:* (1) *Kein Defekt:* für Analysis hängt es am Takt, für The Warden's Paean und En Avant am Wirktext widerlegt. (2) *Option falsch:* stirbt der Barde vor der vierten Ladung, fehlen bis zu 15.000; der Vorteil beim
     Töten gleicht das nur teils aus. (3) *Ausgeliefert, und nichts ändert sich?* Beim Tänzer ab Werk nur Honing Dance.
+- *Schwarzmagier, Beschwörer, Rotmagier, Pictomancer (A1508):*
+  - *Schwarzmagier, im Stand:* RSR wirkte Fire (6.750), Paradox (9.000), High Fire II (13.500) und sprang dann zurück zu Blizzard (4.500), Paradox (9.000), High Blizzard II (9.000): im Mittel 8.625 je GCD.
+    Fire III und Fire IV standen in keiner Regel. Wer im Feuer bleibt, wechselt zwischen Fire III (9.000), Fire IV (11.250) und High Fire II (13.500), im Mittel 11.250, rund 30 % mehr. So geht es jetzt; Eis geht in Bewegung,
+    weil Feuerzauber 1,5 s Wirkzeit haben und Eiszauber keine. Preis: drei Wirkzeiten statt dreier Sofortzauber; das lohnt, solange weniger als ein Drittel davon unterbrochen wird.
+  - *Schwarzmagier, Wreath of Ice und Wreath of Fire* teilen eine Abklingzeit (20 s); welches geht, bestimmt das Element. Im Feuer gäbe es Wreath of Ice (20 % weniger Schaden, 3.000 zurück je Treffer) nicht. Führt der gemessene
+    Verlauf dich innerhalb seiner 10 s in die kritische Klasse, hält RSR Wreath of Fire zurück und wechselt mit Blizzard ins Eis; die Abwehr setzt danach Wreath of Ice.
+  - *Schwarzmagier, Burst* gibt neben dem Schaden eine Barriere von 15.000. RSR verlangte dafür einen Gegner in 6 y; im selben Verlauf in die kritische Klasse geht es jetzt auch ohne ihn und vor allen Angriffen.
+    Xenoglossy geht zusätzlich in jeder Lage deiner LP, wenn es tötet.
+  - *Beschwörer, Necrotize* (zwei Ladungen zu 10 s, 5.000 und danach ein sofortiges Ruin IV) war während Bahamut und Phoenix gesperrt; in den 20 s verfielen bis zu zwei Ladungen. Jetzt geht es auch dort, sobald beide voll sind, und die
+    letzte Ladung, wenn sie tötet. Unbelegt, ob Ruin IV unter Dreadwyrm Trance wirkbar ist; ist es das nicht, bleiben die 5.000.
+  - *Rotmagier, Corps-a-corps* (zwei Ladungen zu 16 s, 3.000; 8 s lang 15 % mehr Schaden an diesem Gegner und 15 % weniger von ihm) setzte RSR nie ein. Es geht jetzt vor der Nahkampfkombo, innerhalb der Sprunggrenze der Einstellungen
+    (ab Werk 3 y), also nur, wo du schon stehst; die letzte Ladung bleibt für den Bewegungsbefehl. Bei der Kombo (26.000 ohne den Schaden über Zeit) sind das bis zu 3.900 mehr und die 3.000.
+  - *Pictomancer, Holy in White* (9.000 und 12.000 Heilung für dich) teilt seine Ladungen mit Comet in Black (12.000) und stand in keiner Regel. Fehlt dir die volle Heilung, gehen die Ladungen jetzt dorthin: 12.000 LP gegen 3.000 Schaden.
+  - *Pictomancer, Subtractive Palette:* In Bewegung legte RSR die Palette sofort ab und verlor damit Comet in Black, das keine Wirkzeit hat. Jetzt bleibt sie, solange eine Ladung bereit ist, und kommt in Bewegung dafür auch zurück.
+  - *Pictomancer, Tempera Grassa* verlangte den Zustand des gleichnamigen PvE-Schilds und stand in keiner Regel. Es löst Tempera Coat (12.000 für dich) ab und gibt dir und jedem Mitglied in 30 y 8.000 für neue 10 s. Es geht, sobald ein Gegner
+    ein anderes Mitglied dort zum Ziel hat (zwei Barrieren sind 16.000), sonst im letzten GCD von Tempera Coat, das sonst verfiele. Preis: Bricht Tempera Coat ganz, lädt es 5 s schneller; Tempera Grassa nimmt ihm das.
+  - *Optionen:* (0) wie bisher. (A) WrathCombo: Flare Star und Frost Star nach Restzeit, Lethargy und Resolution ab einer LP-Schwelle des Ziels, Crimson Cyclone ohne Entfernungsgrenze, Displacement nach der Kombo, Portraits und Musen erst unter
+    einer LP-Schwelle, Tempera Grassa kurz vor Ablauf. (B) gebaut; übernommen ist daraus nur der letzte Punkt. Schwellen halten Aktionen mit 10 bis 20 s Abklingzeit zurück und verlieren Einsätze. Crimson Cyclone stürmt aus 25 y unter die Gegner. Displacement brächte je
+    16 s rund 5.400, springt aber 15 y rückwärts, wo RSR den Boden nicht prüft; es bleibt beim Bewegungsbefehl.
+  - *Falsifikation:* (1) *Kein Defekt:* Fire III, Fire IV, Holy in White, Tempera Grassa und Corps-a-corps standen in keiner Regel der Rotationen. (2) *Option falsch:* Das Feuer verliert, wenn mindestens jeder dritte Zauber unterbrochen
+    wird; dann bewegst du dich meist, und dort gilt weiter Eis. (3) *Ausgeliefert, und nichts ändert sich?* Beim Schwarzmagier nur, wenn er nie länger als drei GCDs steht.
 - *Weißmagier:* ohne Befund („PvP: Gemeinsame Aktionen“).
 - *Alle Nahkämpfer, Smite (A1495):* bei höchstens dem Anteil der Einstellung „Enemy health threshold needed for Smite use“ an
   den LP des Ziels, je Rotation, ab Werk 50 %. Smite (6.000 bis 18.000, 10 y, 15 s Abklingzeit, neu bei Kill oder Assist)

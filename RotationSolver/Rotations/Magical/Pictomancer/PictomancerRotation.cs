@@ -741,6 +741,7 @@ public partial class PictomancerRotation
 
 	static partial void ModifyHolyInWhitePvP(ref ActionSetting setting)
 	{
+		setting.ActionCheck = () => !StatusHelper.PlayerHasStatus(true, StatusID.SubtractivePalette_4102);
 		setting.CreateConfig = () => new ActionConfig()
 		{
 			AoeCount = 1,
@@ -977,8 +978,8 @@ public partial class PictomancerRotation
 
 	static partial void ModifyTemperaGrassaPvP(ref ActionSetting setting)
 	{
-		setting.StatusNeed = [StatusID.TemperaCoat];
-		setting.StatusProvide = [StatusID.TemperaGrassa];
+		setting.StatusNeed = [StatusID.TemperaCoat_4114];
+		setting.StatusProvide = [StatusID.TemperaGrassa_4115];
 		setting.CreateConfig = () => new ActionConfig()
 		{
 			AoeCount = 1,
