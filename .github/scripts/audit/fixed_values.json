@@ -3967,17 +3967,6 @@
    "reason": "Excogitation's effect text: restoring HP when member's HP falls to 50% or below (ActionTransient 7434)"
   },
   {
-   "file": "RotationSolver/Rotations/Tank/Gunbreaker/GNB_Default.PVP.cs",
-   "code": "if (AttackTarget?.GetHealthRatio() * 100 <= 50 && BlastingZonePvP.CanUse(out action))",
-   "values": [
-    "100",
-    "50"
-   ],
-   "status": "exception",
-   "loop": "A1334",
-   "reason": "Blasting Zone (PvP, 29128) states it: \"reaching its maximum value when the target has 50% HP or less\"; 100 turns the ratio into percent."
-  },
-  {
    "file": "RotationSolver/Rotations/Melee/Reaper/RPR_Reborn.cs",
    "code": "|| (prePot && IsBurst && AttackTarget != null && ArcaneCirclePvE.Cooldown.WillHaveOneCharge(3));",
    "values": [

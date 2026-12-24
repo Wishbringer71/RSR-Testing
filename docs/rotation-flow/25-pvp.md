@@ -671,6 +671,23 @@ sind Prioritätslisten von Upstream; was hier nicht steht, ist geprüft und ohne
   - *Preis:* Forked Raiju betäubt kaum noch von selbst. Huton kostet rund 25.000 Schaden, wenn der Treffer ausbleibt, den der LP-Verlauf ankündigt.
   - *Falsifikation:* (1) *Kein Defekt:* für Meisui am Code widerlegt. (2) *Option falsch:* wäre die Potenz von Goka Mekkyaku die Summe, läge es an einem Ziel mit 10.000 hinter Hyosho
     Ranryu; da dasselbe Ninjutsu nie zweimal nacheinander geht, wechseln sich beide trotzdem ab. (3) *Ausgeliefert, und nichts ändert sich?* Ohne Gegner innerhalb der Sprunggrenze war die Rangfolge schon so.
+- *Tanks (A1506):*
+  - *Paladin.* Shield Smite (8.000 im Kegel, das Ziel nimmt 10 s lang 10 % mehr Schaden, unter Guard halbiert es dessen Schutz) geht vor Confiteor und den drei Klingen
+    des Limit Breaks; vorher kamen sie zuerst und trafen ohne den Zuschlag. Ihre 15 s reichen für den einen GCD. Intervene (2.000, 2 s Betäubung, 15 s, keine Ladungen) setzte die Rotation
+    nie ein; es geht jetzt innerhalb deiner Grenze für Sprünge. Die letzte Ladung Holy Spirit (8.000, heilt 6.000) geht in der kritischen Klasse auch im Nahkampf, sonst bleibt sie für die Ferne.
+  - *Krieger.* Onslaught und Orogeny kosten 10 % deiner aktuellen LP und treffen umso schwächer, je weniger LP du hast (500 bis 5.000, 1.000 bis 10.000). In der kritischen Klasse
+    warten sie; auf Befehl springt Onslaught weiter.
+  - *Dunkelritter.* Salted Earth zieht Gegner aus 10 y heran, wartete aber auf einen in Nahkampfreichweite, also darauf, dass das Heranziehen nichts mehr bringt; jetzt genügt einer im Radius aus dem Aktionsblatt.
+    Impalement (6.000 bis 12.000, heilt den ganzen Schaden) ging erst unter festen 60 % LP; jetzt, wenn seine Heilung fehlt, es tötet oder das Ziel unter Guard steht. Unter Blackblood
+    (10 s, Scarlet Delirium, Comeuppance, Torcleaver mit bis zu 42.000 zusammen) geht es nur in der kritischen Klasse, weil jeder GCD dazwischen Torcleaver an den Ablauf rückt.
+  - *Revolverklinge.* Rough Divide (drei Ladungen zu 14 s) gibt No Mercy: 10 % mehr Schaden für 7 s, also drei GCDs. RSR gab jede Ladung sofort aus, die letzte eingeschlossen; dem Bewegungsbefehl fehlte sie. Jetzt geht es
+    vor Gnashing Fang und Fated Circle, deren Folge mit 36.000 und 12.000 am meisten vom Zuschlag hat, oder wenn eine Ladung verfiele; die letzte bleibt für den Befehl. Blasting Zone liest die Schwelle seines Höchstwerts
+    aus dem Wirktext und geht auch, wenn es tötet. Heart of Corundum (10 % weniger Schaden, 12.000 Heilung unter 50 % LP oder nach 10 s) geht außerhalb der Abwehr nach deinem LP-Verlauf statt unter festen 30 %.
+  - *Optionen:* (0) wie bisher. (A) WrathCombo: Holy Spirit nach fehlenden LP, Blota nur vor oder nach Primal Rend und nicht auf Betäubte, Fated Circle nur unter No Mercy. (B) gebaut. Aus (A) verworfen: Holy Spirit
+    nach fehlenden LP lässt volle Ladungen verfallen; Blota zurückzuhalten kostet Inner Chaos (12.000 je 16 s); Fated Circle zurückzuhalten kostet Nebula (4.000 je Angriff auf dich).
+  - *Preis:* Shield Smite schiebt eine bereite Folge um einen GCD auf; verlässt das Ziel in dem Moment die Reichweite, fehlt nichts, die Folge reicht 25 y. Salted Earth holt Gegner zu dir, die sonst fern geblieben wären.
+  - *Falsifikation:* (1) *Kein Defekt:* am Code widerlegt; Intervene stand in keiner Rotation. (2) *Option falsch:* für die letzte Ladung Rough Divide wäre sie es, wenn sie Schaden kostete; Ladungen kommen gleich schnell nach,
+    solange nicht alle voll sind. (3) *Ausgeliefert, und nichts ändert sich?* Beim Paladin ohne Gegner innerhalb der 8 y von Shield Smite.
 - *Weißmagier, Barde:* ohne Befund („PvP: Gemeinsame Aktionen“).
 - *Alle Nahkämpfer, Smite (A1495):* bei höchstens dem Anteil der Einstellung „Enemy health threshold needed for Smite use“ an
   den LP des Ziels, je Rotation, ab Werk 50 %. Smite (6.000 bis 18.000, 10 y, 15 s Abklingzeit, neu bei Kill oder Assist)

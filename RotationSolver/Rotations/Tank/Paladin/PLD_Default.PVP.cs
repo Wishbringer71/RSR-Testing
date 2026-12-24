@@ -95,6 +95,11 @@ public sealed class PLD_DefaultPvP : PaladinRotation
 			return true;
 		}
 
+		if (IntervenePvP.CanUse(out action))
+		{
+			return true;
+		}
+
 		return base.AttackAbility(nextGCD, out action);
 	}
 
@@ -103,6 +108,12 @@ public sealed class PLD_DefaultPvP : PaladinRotation
 	#region GCDs
 	protected override bool GeneralGCD(out IAction? action)
 	{
+		// Its 10 % more damage taken covers what follows (concept 25, "PvP: Jobs", A1506).
+		if (ShieldSmitePvP.CanUse(out action))
+		{
+			return true;
+		}
+
 		if (BladeOfFaithPvP.CanUse(out action))
 		{
 			return true;
@@ -123,12 +134,7 @@ public sealed class PLD_DefaultPvP : PaladinRotation
 			return true;
 		}
 
-		if (ShieldSmitePvP.CanUse(out action))
-		{
-			return true;
-		}
-
-		if (HolySpiritPvP.CanUse(out action))
+		if (HolySpiritPvP.CanUse(out action, usedUp: Player?.IsInCriticalClass() == true))
 		{
 			return true;
 		}

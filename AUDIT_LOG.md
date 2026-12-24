@@ -42906,6 +42906,15 @@ Konzept 03 den Anfang des Punkts „Wann“ entfernt (mein Bearbeitungsskript er
 *Vorhersage:* In einer PvP-Partie als Ninja stehen im ACT-Mitschnitt Goka Mekkyaku (29504) und Hyosho Ranryu (29506) zusammen häufiger als Forked Raiju (29510), und jedes Meisui (29508) trifft den Spieler.
 *Prüfgrad:* statisch, Compile. Im Spiel nicht beobachtet.
 
+### A1506 · PvP, Tanks: Shield Smite zuerst, Intervene geht, Salted Earth zieht heran, Rough Divide behält eine Ladung (24.12.2026)
+
+*Befund:* Beim Abgleich mit WrathCombo gefunden. *Paladin:* Confiteor und die Klingen gingen vor Shield Smite und damit ohne dessen 10 % mehr Schaden; Intervene stand in keiner Rotation. *Krieger:* Onslaught und Orogeny zogen auch in der kritischen Klasse 10 % der LP ab, wo sie am schwächsten treffen. *Dunkelritter:* Salted Earth, das Gegner aus 10 y heranzieht, wartete auf einen Gegner in Nahkampfreichweite; Impalement auf feste 60 % LP, und es ging mitten in die Folge aus Scarlet Delirium, Comeuppance und Torcleaver, die an 10 s Blackblood hängt. *Revolverklinge:* Rough Divide gab alle drei Ladungen sofort aus, ohne Bezug zu Gnashing Fang und Fated Circle und ohne eine für den Bewegungsbefehl zu lassen; Blasting Zone und Heart of Corundum hingen an festen Zahlen.
+*Behoben:* Shield Smite vor der Folge; Intervene innerhalb der Grenze für Sprünge; letzte Ladung Holy Spirit in der kritischen Klasse; Onslaught und Orogeny warten dort. Salted Earth bei einem Gegner im Radius des Aktionsblatts; Impalement, wenn seine Heilung fehlt, es tötet oder das Ziel unter Guard steht, unter Blackblood nur in der kritischen Klasse. Rough Divide vor Gnashing Fang und Fated Circle oder bevor eine Ladung verfällt, die letzte bleibt; Blasting Zone nach dem Höchstwert im Wirktext oder wenn es tötet; Heart of Corundum außerhalb der Abwehr nach dem LP-Verlauf.
+*Verworfen:* WrathCombo: Holy Spirit nach fehlenden LP (volle Ladungen verfielen), Blota nur vor oder nach Primal Rend (kostet Inner Chaos), Fated Circle nur unter No Mercy (kostet Nebula).
+*Preis:* Shield Smite schiebt eine bereite Folge um einen GCD auf; Salted Earth holt Gegner zu dir, die sonst fern geblieben wären; in der kritischen Klasse fehlen Onslaughts 10 % mehr Schaden am Ziel.
+*Vorhersage:* In einer PvP-Partie stehen im ACT-Mitschnitt: als Paladin Intervene (29065) mindestens einmal, und Shield Smite (41430) ist nie länger als einen GCD bereit, während Confiteor (42194) trifft; als Dunkelritter folgt auf Shadowbringer (29091) nie ein Impalement (41438) vor Torcleaver (41436) bei mehr als halben LP; als Revolverklinge folgt auf Rough Divide (29123) im Kampf ohne Befehl Gnashing Fang (29102) oder Fated Circle (41511).
+*Prüfgrad:* statisch, Compile. Im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

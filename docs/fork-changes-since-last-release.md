@@ -189,6 +189,7 @@ recorded cases his own attacks brought most of the healing Walking Dead asks for
 - PvP, Dragoon: Nastrond waits until Life of the Dragon is about to end instead of cutting it short, so your strongest attacks get its bonus. Horrid Roar goes when an enemy it reaches targets you, and Chaotic Spring when you need its healing.
 - PvP, Monk: Riddle of Earth starts when an enemy attacks you, and Earth's Reply waits while the damage you take still raises it. Wind's Reply is followed by Fire's Reply so Pressure Point lands, Rising Phoenix keeps a charge for Phantom Rush, and Thunderclap shields you or an attacked party member within your leap distance.
 - PvP, Ninja: Three Mudra goes into Goka Mekkyaku and Hyosho Ranryu before Forked Raiju, Huton shields you when your HP are falling towards the critical range, and Meisui heals you instead of the member the target order names. Fuma Shuriken keeps its charges for the moments without an enemy in melee range.
+- PvP, tanks: Paladin uses Shield Smite before Confiteor and the blades, and Intervene within your leap distance. Warrior spares his HP in the critical range. Dark Knight draws enemies in with Salted Earth from its full radius and heals with Impalement as soon as the healing fits. Gunbreaker lines Rough Divide up with Gnashing Fang and Fated Circle and keeps one charge for your own command.
 
 ## Blue Mage
 

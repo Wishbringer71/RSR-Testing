@@ -11,4 +11,17 @@ public partial class GunbreakerRotation
 			AoeCount = 1,
 		};
 	}
+
+	/// <summary>
+	/// Rough Divide grants No Mercy: it goes ahead of Gnashing Fang and Fated Circle, whose follow-ups gain most from it, or
+	/// where a charge would be lost. The last charge stays for the player's movement command (concept 25, "PvP: Jobs", A1506).
+	/// </summary>
+	private protected bool RoughDividePays(IAction nextGCD, out IAction? act)
+	{
+		act = null;
+		return !StatusHelper.PlayerHasStatus(true, StatusID.NoMercy_3042)
+			&& (nextGCD.IsTheSameTo(true, ActionID.GnashingFangPvP, ActionID.FatedCirclePvP)
+				|| RoughDividePvP.Cooldown.WillHaveXChargesGCD(RoughDividePvP.Cooldown.MaxCharges, 1))
+			&& RoughDividePvP.CanUse(out act);
+	}
 }
