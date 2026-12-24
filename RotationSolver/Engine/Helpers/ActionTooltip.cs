@@ -17,7 +17,7 @@ namespace RotationSolver.Engine.Helpers;
 /// the patch that is running. Whether the evaluation follows a level sync is not documented; a reader whose answer
 /// depends on it says how it guards against a figure of the unsynced level.
 /// </remarks>
-internal static class ActionTooltip
+internal static partial class ActionTooltip
 {
 	private static readonly Dictionary<(uint ActionId, int Level), string> _texts = [];
 	private static readonly Dictionary<(Regex Pattern, uint ActionId, int Level), float> _statedFigures = [];

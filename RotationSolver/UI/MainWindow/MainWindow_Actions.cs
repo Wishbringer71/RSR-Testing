@@ -273,11 +273,15 @@ public partial class MainWindow
 
 				if (!a.TargetInfo.IsSingleTarget)
 				{
-					int aoeCount = config.AoeCount;
+					int aoeCount = AreaCount.Of(a);
 					if (M3Widgets.RowDragInt($"{UiString.ConfigWindow_Actions_AoeCount.GetDescription()}##{a}",
 						ref aoeCount, 1, 10))
 					{
 						config.AoeCount = (byte)Math.Clamp(aoeCount, 1, byte.MaxValue);
+					}
+					if (AreaCount.FollowsPotency(a))
+					{
+						ImguiTooltips.HoveredTooltip(UiString.ConfigWindow_Actions_AoeCount_Tooltip.GetDescription());
 					}
 				}
 

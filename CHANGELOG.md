@@ -18,6 +18,12 @@ are not reconstructed here.
 `CustomRotation.AreaDefenseStretched` (and `TankAreaDefenseStretched` with it) also lets the rest of the area defense go
 when the announced hit takes at least what a large shield absorbs, as measured. Before, only danger to a member ended it.
 
+### Changed in RotationSolver: `ActionConfig.AoeCount` of filler area attacks
+
+`CanUse` of a filler area attack (healers, Bard, Dancer, Machinist, Summoner, Red Mage, Ninja, Reaper) now asks for the number of
+enemies on which it beats its single target counterpart at the level played, by the potencies of the tooltips. `AoeCount`
+counts there only when it differs from the default the rotation provides in `CreateConfig`.
+
 ### Changed in RotationSolver: `UseBurstMedicine` in a countdown
 
 `UseBurstMedicine` answers false in a countdown while the burst is held ("Burst automatically" off and no burst command).

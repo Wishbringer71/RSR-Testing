@@ -4424,6 +4424,26 @@
    "status": "exception",
    "loop": "A1463",
    "reason": "Median: the middle of the sorted locks"
+  },
+  {
+   "file": "RotationSolver/Engine/Actions/AreaCount.cs",
+   "code": "private const float BarrageHits = 3f;",
+   "values": [
+    "3"
+   ],
+   "status": "exception",
+   "loop": "A1465",
+   "reason": "Barrage: \"Refulgent Arrow will strike the selected target three times\" - the tooltip gives the number as a word"
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/ActionTooltip.AreaCount.cs",
+   "code": "further = TryStatedKept(actionId, StatedFalloff, out var falloff) ? first * (1f - (falloff / 100f)) : first;",
+   "values": [
+    "100"
+   ],
+   "status": "exception",
+   "loop": "A1465",
+   "reason": "unit: percent to share"
   }
  ]
 }

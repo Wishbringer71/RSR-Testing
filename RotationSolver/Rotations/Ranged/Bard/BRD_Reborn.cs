@@ -4,7 +4,7 @@ namespace RotationSolver.Rotations.Ranged.Bard;
 	Description = "Please make sure that the three song times add up to 120 seconds, Wanderers default first song for now.")]
 [SourceCode(Path = "main/Rotations/Ranged/Bard/BRD_Reborn.cs")]
 
-public sealed class BRD_Reborn : BardRotation
+public sealed partial class BRD_Reborn : BardRotation
 {
 	#region Config Options
 
@@ -509,6 +509,11 @@ public sealed class BRD_Reborn : BardRotation
 			{
 				return true;
 			}
+		}
+
+		if (DotGoesBeforeArea(out act))
+		{
+			return true;
 		}
 
 		//aoe

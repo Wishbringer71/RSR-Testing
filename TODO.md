@@ -91,13 +91,6 @@ Weg zwischen zwei Rudeln überlaufen, ist ungemessen. Im Kampf: höchstens der A
 Einsatz vor dem Tod des Bosses. Nächster Schritt: Loop zur Konstruktion, Messung am Mitschnitt. Konzept 03, „K2 –
 Kampfende: Grundlagen“.
 
-### Holy: Schwelle nach Stufe und K5 unter Stufe 72 · N
-
-Unter Stufe 72 bringt Holy auf zwei Gegner mehr als der Steinzauber der Stufe; die feste Schwelle 3 und K5 nehmen es
-dort zurück. Im Kampf: in stufensynchronen Dungeons 20 bis 90 Potenz je Fall und die Betäubung. Nächster Schritt: Loop
-zur Schwelle nach dem Potenzvergleich. *Konzept:* 03, „K5 – Mehrere Ziele: wer noch lebt, wenn der Treffer ankommt“; 14,
-„Weißmagier“.
-
 ### K4: Messmittel für einen verbrauchten Sofortzauber vor der Bewegung · N
 
 Ob ein Zaubernder seinen begrenzten Sofortzauber kurz vor einer Bewegung im Stehen verbraucht und dann einen GCD

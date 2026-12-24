@@ -146,6 +146,9 @@
 		[Description("Targets needed to use this action")]
 		ConfigWindow_Actions_AoeCount,
 
+		[Description("In a fight: a filler area attack goes from the number of enemies on which it beats its single target counterpart at your level.\nYour own number replaces that; setting the default again brings it back.")]
+		ConfigWindow_Actions_AoeCount_Tooltip,
+
 		[Description("Check the statuses this action needs")]
 		ConfigWindow_Actions_CheckStatus,
 

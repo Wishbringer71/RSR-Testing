@@ -736,6 +736,56 @@ wo eine Rotation selbst zählt, liest sie Reichweite und AoE-Zahl der Aktion, de
 vergleicht die Potenzen aus den Tooltips. Für einen Angriff zählt dabei nur ein Gegner, der den Treffer erlebt
 („K5 – Mehrere Ziele: wer noch lebt, wenn der Treffer ankommt“).
 
+**Die AoE-Zahl folgt den Wirktexten der Stufe** (A1465; `AreaCount`). Eine Fläche, die nur den Füller ersetzt, geht ab der
+kleinsten Zahl von Gegnern, auf der sie mehr Potenz je GCD bringt als er – auf der Stufe, auf der gespielt wird, auch
+stufensynchron. Beide Seiten sind der Schnitt ihrer Kombination, jeder Schritt mit seiner Kombinationspotenz, dazu der
+Abschlag auf weitere Ziele. Bei Gleichstand bleibt das Einzelziel: Es fällt früher und schlägt nicht mehr zu. Eine feste Zahl trifft es
+nicht, weil Füller und Fläche auf verschiedenen Stufen steigen:
+
+| Fläche | gegen | ab so vielen Gegnern |
+|---|---|---|
+| Weißmagier, Holy | Steinzauber, Glare | 2 bis Stufe 71, danach 3 |
+| Astrologe, Gravity | Malefic | 2 |
+| Gelehrter, Art of War | Ruin, Broil | 1 bis Stufe 53, danach 2 (die Rotation zählte schon so) |
+| Weiser, Dyskrasia | Dosis | 2 bis Stufe 71, danach 3 |
+| Tänzer, Windmill und Bladeshower | Cascade und Fountain | 3 bis Stufe 24, danach 2 |
+| Tänzer, Rising Windmill · Bloodshower · Fan Dance II | Reverse Cascade · Fountainfall · Fan Dance | 2 |
+| Barde, Quick Nock und Ladonsbite | Heavy Shot, Burst Shot | 2; 3 von Stufe 76 bis 81 |
+| Barde, Wide Volley und Shadowbite | Straight Shot, Refulgent Arrow | 2; 3 auf Stufe 70 und 71 und unter Barrage |
+| Barde, Rain of Death | Bloodletter, Heartbreak Shot | 2 |
+| Maschinist, Spread Shot und Scattergun | Split, Slug und Clean Shot | 2 bis Stufe 25, danach 3 |
+| Beschwörer, Outburst und Tri-disaster | Ruin | 3; 5 von Stufe 54 bis 73, danach 4 |
+| Beschwörer, Astral Flare · Brand of Purgatory · Umbral Flare | Astral Impulse · Fountain of Fire · Umbral Impulse | 3 |
+| Beschwörer, Flächen der Primae | Rubin-, Topas- und Smaragdzauber | 3; von Stufe 72 bis 81 Rubin 4, Smaragd 5, ab 74 4, Topas 4, ab 74 3 |
+| Rotmagier, Scatter und Impact | Verthunder | 4 bis Stufe 65, 2 bis Stufe 81, danach 3, unter Acceleration 2 |
+| Rotmagier, Verthunder II und Veraero II | Jolt, ab Stufe 26 Verfire | 2 bis Stufe 25, danach 3 |
+| Ninja, Death Blossom und Hakke Mujinsatsu | Spinning Edge, Gust Slash, Aeolian Edge | 4; ab Stufe 86 im eigenen Doton 3 |
+| Schnitter, Spinning und Nightmare Scythe | Slice, Waxing und Infernal Slice | 4 |
+
+- *Im Kampf:* Auf einem Boss mit einem Begleiter wirkt der Astrologe Gravity II (280) statt Fall Malefic (270), der Barde
+  Ladonsbite (280) statt Burst Shot (220) und Shadowbite (400) statt Refulgent Arrow (280), der Tänzer Bloodshower (400) statt Fountainfall (340).
+  Stufensynchron unter 72 bringt Holy auf zwei Gegnern 20 bis 90 Potenz mehr als der Steinzauber und betäubt beide.
+  Umgekehrt bleibt der Ninja auf drei Gegnern bei seiner Kombination (367 gegen 330 je GCD).
+- *Quelle:* The Balance (Skills Overview und Basic Guides, 7.05 bis 7.55, wörtlich gelesen 24.12.2026) nennt zwei Gegner für
+  Gravity II und Ladonsbite, drei für Holy III, Dyskrasia II und Impact, vier für die Fläche des Ninja und drei im Doton,
+  zwei für Impact unter Acceleration. Beim Schnitter nennt es drei; nach den Wirktexten bringt die Fläche dort 480
+  gegen 507 je GCD, RSR folgt dem Wirktext.
+- *Leisten:* Füllt das Einzelziel seine Leiste schneller, hebt der Vergleich die Zahl nur an und senkt sie nicht: Kein Wirktext nennt,
+  was ein Punkt wert ist. Das trifft den Maschinisten ab Clean Shot (Batterie) und den Ninja.
+- *Lagen aus Wirktexten:* Barrage lässt Refulgent Arrow dreimal treffen und hebt Shadowbite auf den genannten Wert;
+  Acceleration hebt Impact; Hollow Nozuchi trifft mit Hakke Mujinsatsu jeden Gegner im Doton.
+- *Eigene Zahl des Spielers:* Wer „Targets needed to use this action“ ändert, bekommt seine Zahl. Das Feld zeigt sonst die geltende; auf den Wert ab
+  Werk gestellt, folgt sie wieder den Wirktexten.
+- *Nicht erfasst, mit Grund:* Dragoon und Piktomant (gerechnet, auf jeder Stufe 3); Samurai (Sen) und Viper (Venom-Boni, die der
+  Schnitt der Texte nicht enthält; The Balance: 3); Schwarzmagier, Mönch und Blaumagier (eigene Rechnung oder eigenes
+  Set); Tanks (2 der Feindseligkeit wegen, Konzept 14, „AoE-Schwellen aller Jobs“); die Kombination Enchanted Moulinet (1260 gegen 1280 auf drei Gegnern, The Balance: 3).
+- *Falsifikation:* (1) *Kein Defekt, die 3 ist üblich:* widerlegt an den Wirktexten und The Balance. (2) *Option falsch –
+  auf zwei Gegnern hält die Fläche beide länger am Leben:* Der Schaden ist derselbe oder größer, aber der erste fällt
+  später und schlägt so lange weiter zu. Das ist der *Preis*, und er gilt für jede Fläche auf jeder Zahl; bei Gleichstand geht deshalb das
+  Einzelziel vor. (3) *Ausgeliefert, und nichts ändert sich:* Wo die Rotation selbst zählt (Gelehrter), gilt ihre
+  Zählung; `DefenseTrace.log` nennt je Fläche, Stufe und Lage einmal die geltende Zahl mit beiden Potenzen.
+- *Preis der wechselnden Zahl:* Tritt ein Gegner mitten in der Kombination dazu oder fällt, bricht sie einmal ab.
+
 | Ort | Jobs | Mechanik |
 |---|---|---|
 | implizit über `AoeCount` in `CanUse` | alle | Zielsystem entscheidet |
@@ -1831,8 +1881,8 @@ Restzeit unter einem GCD, fehlt der DoT dort je neuem Gegner ohne DoT höchstens
 Gegnern außerhalb einer Fläche zwei. Kandidat für die Erneuerung ist er bei einem DoT ohne Planer erst, wenn er in
 höchstens zwei GCDs ausläuft (Voreinstellung), mit Planer auf dem letzten GCD ohne Tickverlust.
 
-**Fälliger DoT vor dem Flächenzauber** (Weißmagier, Astrologe, Weiser; `DotPlanner.BeatsArea`). Ab drei Gegnern nimmt
-der Flächenzauber jeden GCD, und der DoT läuft auch auf einem Boss mit zwei Begleitern aus. Ist er auf seinem Ziel
+**Fälliger DoT vor dem Flächenzauber** (Weißmagier, Astrologe, Weiser, Barde; `DotPlanner.BeatsArea`). Ab der AoE-Zahl nimmt
+die Fläche jeden GCD, und der DoT läuft auch auf einem Boss mit Begleitern aus. Ist er auf seinem Ziel
 fällig, geht er vor, wenn Direkttreffer und Ticks bis zum geschätzten Tod mehr bringen als der Flächenzauber auf alle,
 die er träfe: volle 30 s Dia (935) gegen Sanctga (150 je Ziel) bis sechs Ziele, volle 30 s Combust III (700)
 gegen Gravity II (140 je Ziel) bis vier. Die Potenz des Flächenzaubers steht im Spielblatt, die Zahl der
@@ -1850,6 +1900,10 @@ Getroffenen in seiner Zielwahl. Beim Weißmagier nur, solange im Wirkradius kein
   höchstens 400 Potenz und verliert ab drei Zielen gegen Dyskrasia (160 je Ziel); von 72 bis 81 bringt er 600 und
   gewinnt bei genau drei; ab 82 trägt Eukrasian Dyskrasia den DoT auf alle. Die Rechnung ist dieselbe, die Stufen folgen
   aus ihr.
+- *Barde* (A1465): Stormbite (475 über 45 s) und Caustic Bite (450) schlagen Ladonsbite (140 je Ziel) bis drei Gegner; die
+  Rotation setzte neue DoTs erst nach der Fläche, also auf keinem Boss mit Begleitern. Iron Jaws steht weiter vor allem und erneuert
+  beide. Verglichen wird mit Ladonsbite, nicht mit Shadowbite: Hawk's Eye hält 30 s und verfällt durch den einen GCD
+  nicht. Unter Barrage geht die Fläche vor.
 - *Gelehrter:* vergleicht schon selbst nach der Zahl der Ziele, mit eigener Einstellung (`GetAoWBreakevenTargets`).
 - *Verworfen:* der DoT-Block vor dem Flächenblock (setzte den DoT auch bei acht Gegnern), eine feste Zielzahl (hinge an
   Stufe und Restzeit).
@@ -1872,7 +1926,7 @@ Gruppe. Endet der Burst, lebt der Gegner länger als geschätzt. *Gemessen* in s
     „Time DoT refreshes from DoT ticks and time to kill (Experimental)“.
 
 **Wann DoTs überhaupt auf mehreren Gegnern fallen** (sein Hinweis, 16.10.2026): im Wall-to-Wall, solange der Tank zieht;
-in der Stun-Streckung des Weißmagiers zwischendurch; bei weniger als drei Gegnern, dann auf alle. Ab drei Gegnern stehen
+in der Stun-Streckung des Weißmagiers zwischendurch; unter der AoE-Zahl der Fläche, dann auf alle. Ab ihr stehen
 Flächenangriffe an (Konzept 02, „Heiler (WHM · AST · SGE · SCH)“, „Identisch in allen vier“: Fläche vor DoT). The
 Balance deckt sich damit:
 „When doing trash pulls, Aero the mobs as your tank moves to gather everything up and use Stone when they stop", und auf
@@ -6810,8 +6864,8 @@ spielgeschehen reagieren und sich im kampf anpassen“. *Einordnung:* Vorgabe (F
   („Gemessen: Warten auf die Uhr verworfen“).
 - K4: (0) nichts – geltend; (a) allgemeine Halteregel für Sofortzauber – erwogen, nicht gebaut; (b) erst das Messmittel
   – offen (TODO, „K4: Messmittel für einen verbrauchten Sofortzauber vor der Bewegung“).
-- K5: (0) jeder Gegner in der Fläche zählt; (a) nur, wer den Treffer erlebt – gebaut; (b) dazu die Schwelle von Holy
-  nach Stufe – offen (TODO, „Holy: Schwelle nach Stufe und K5 unter Stufe 72“).
+- K5: (0) jeder Gegner in der Fläche zählt; (a) nur, wer den Treffer erlebt – gebaut; (b) dazu die Schwelle jeder Fläche
+  nach Stufe – gebaut (A1465).
 - K6: je Job, bei ihm in Konzept 01.
 
 **Grundlage: wie RSR entscheidet.** Je Frame genau eine Aktion aus einer festen Vorrangliste je Job („A · Der Rahmen: eine
@@ -7573,12 +7627,9 @@ Gegenprobe stehen unter „Gemessen: Warten auf die Uhr verworfen“.
   zwischen Stufe 72 und 81 liegen Glare (290) und Holy (2 × 140 = 280) fast gleichauf; darunter bringt Holy auf zwei
   Gegner mehr als der Steinzauber der Stufe (Stone II 190, Stone III 220, Stone IV 260) und betäubt die zwei
   Überlebenden 4 s (Wirktexte 139, 25860, 25859, 16533, 7431, 3568, 127, xivapi, 17.12.2026). In stufensynchronen
-  Dungeons unter Stufe 72 kostet K5 deshalb je Fall 20 bis 90 Potenz und die Betäubung. Die Ursache ist die feste
-  Schwelle 3 von Holy (Konzept 14, „Weißmagier“), die dort jede Lage mit zwei Gegnern trifft; ob der Einzelzauber einen
-  Gegner meidet, der in seiner Wirkzeit fällt, legt K5 nicht fest. *Offen, mit Preis* (TODO,
-  „Holy: Schwelle nach Stufe und K5 unter Stufe 72“): Konstruktion – die Schwelle von Holy folgt dem Potenzvergleich mit
-  dem Füller der Stufe (zwei Gegner unter Stufe 72), K5 nimmt Holy unter Stufe 72 erst unter zwei Überlebenden zurück,
-  und der Einzelzauber nimmt keinen Gegner, dessen Zeit bis zum Tod unter seiner Wirkzeit liegt. *Größe:* klein – 28
+  Dungeons unter Stufe 72 geht Holy deshalb auch auf die zwei Überlebenden: Seine AoE-Zahl folgt dem Potenzvergleich der
+  Stufe („Die AoE-Zahl folgt den Wirktexten der Stufe“, A1465), und K5 nimmt es erst unter dieser Zahl zurück. Der
+  Einzelzauber meidet keinen Gegner, der in seiner Wirkzeit fällt; gemessen bringt das nichts (A1416). *Größe:* klein – 28
   Fälle in allen Mitschnitten *[Schätzung: unter einem Promille des Schadens]*; gebaut, weil der Eingriff eine Bedingung
   an der allgemeinen Stelle ist und jede Fläche jedes Jobs trifft.
 - *Falsifikation:* (1) *Kein Defekt:* Die übrigen 28 Fälle ohne Tod ändert die Regel nicht; ihre Ursache ist nicht

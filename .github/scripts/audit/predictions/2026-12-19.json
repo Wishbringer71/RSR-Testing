@@ -559,6 +559,13 @@
   "match": "weave window 1[.,]\\d+ s"
  },
  {
+  "id": "area-count-by-potency",
+  "archive": "A1465",
+  "kind": "present",
+  "situation": "White Mage, Holy stretch",
+  "match": "area count of .+ at level \\d+: \\d+ \\(per GCD"
+ },
+ {
   "id": "bell-follow-up-not-chosen",
   "archive": "A1207",
   "kind": "absent",

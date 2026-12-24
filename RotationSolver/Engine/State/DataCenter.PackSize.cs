@@ -38,7 +38,7 @@ internal static partial class DataCenter
 				largest = LargestPack(radius);
 			}
 
-			if (largest >= action.Config.AoeCount)
+			if (largest >= AreaCount.Of(action))
 			{
 				return true;
 			}

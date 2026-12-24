@@ -72,7 +72,7 @@ public partial struct ActionTargetInfo
 				return null;
 			}
 
-			var required = skipAoeCheck ? 0 : action.Config.AoeCount;
+			var required = skipAoeCheck ? 0 : AreaCount.Of(action);
 
 			if (required > 1 && (Service.Config.AoEType == AoEType.Cleave || (DataCenter.IsInM9S && Service.Config.M9SCleaveOnly)))
 			{
@@ -226,7 +226,7 @@ public partial struct ActionTargetInfo
 			return FindTargetArea(canTargets, canAffects, Range, Player.Object, targetOverride, skipAoeCheck);
 		}
 
-		List<IBattleChara> targetsList = [.. GetMostCanTargetObjects(canTargets, canAffects, skipAoeCheck ? 0 : action.Config.AoeCount)];
+		List<IBattleChara> targetsList = [.. GetMostCanTargetObjects(canTargets, canAffects, skipAoeCheck ? 0 : AreaCount.Of(action))];
 
 		var commandTargeting = commandTarget?.TargetingType;
 		var dotOrder = DotSpreadOrder(skipStatusProvideCheck, targetOverride, commandTargeting);
@@ -319,7 +319,7 @@ public partial struct ActionTargetInfo
 			}
 			else
 			{
-				return FindTargetAreaHostile(canTargets, canAffects, skipAoeCheck ? 0 : action.Config.AoeCount, targetOverride);
+				return FindTargetAreaHostile(canTargets, canAffects, skipAoeCheck ? 0 : AreaCount.Of(action), targetOverride);
 			}
 		}
 	}

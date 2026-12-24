@@ -394,9 +394,11 @@ Erhoben am 24.10.2026 (A344): die Schwellen, die The Balance je Job nennt, gegen
 mit den Potenzen von 7.5 aus dem Job-Guide nachgerechnet. Den Potenzvergleich zur Laufzeit führt Konzept 03,
 „C3 · AoE-vs-ST-Verzweigung“, Zeile „Potenzvergleich“.
 
-- *Deckt sich (3+):* Dragoon, Viper, Samurai, Red Mage, Summoner, Bard, Black Mage (AoE-Rotation), Reaper bis auf die
-  Fälle unter *Reaper*. Monk: Konzept 01, „MNK“, „Perfect Balance in der Fläche“. Ohne ausdrückliche Zahl im Guide: Pictomancer, Dancer und die Heiler außer dem Weißmagier
-  (Holy ab drei, unter „Weißmagier“); nicht nachgerechnet.
+- *Nach den Wirktexten der Stufe* rechnet RSR die Zahl bei Heilern, Barde, Tänzer, Maschinist, Beschwörer, Rotmagier, Ninja und
+  Schnitter (Konzept 03, „C3 · AoE-vs-ST-Verzweigung“, *Die AoE-Zahl folgt den Wirktexten der Stufe*, dort die Tabelle und
+  der Abgleich mit The Balance).
+- *Deckt sich (3+):* Dragoon, Viper, Samurai, Pictomancer, Black Mage (AoE-Rotation), Reaper bis auf die Fälle unter *Reaper*.
+  Monk: Konzept 01, „MNK“, „Perfect Balance in der Fläche“.
 - *Tanks (2 statt 3):* RSR wirkt die AoE-Kombos von Paladin, Krieger, Dark Knight und Gunbreaker ab 2 Gegnern, The
   Balance nennt für den Schaden 3 (Dark Knight unter Stufe 94: 2). Bleibt: Der zweite Gegner hält sonst nur die
   Feindseligkeit vom Pull, und The Balance selbst rät für Dungeons „In multi-target situations, use AoE so that you can
@@ -475,7 +477,7 @@ Heilung sagt, prüft RSR an seinen Sicherheitsregeln, nicht am Schaden.
 | Dia | dauerhaft, außer das Ziel stirbt in unter 15 s | DoT-Regel nach Zeit bis zum Tod gegen den Füller (`DotEffect`) | deckt sich, genauer: rechnet die Gewinnschwelle statt fester 15 s |
 | Glare IV | drei Einsätze unter Presence of Mind | sobald verfügbar | deckt sich |
 | Bewegung | Lilien decken „the majority of movement requirements“; Dia vor seiner Zeit nur „for when you are truly out of options“ (Basic Guide 7.3, gelesen 19.11.2026) | ab zwei Lilien eine Lilie vor Dia vor seiner Zeit, eine bleibt (Konzept 01, „WHM“, „Eine Lilie statt einer frühen Dia im Laufen“) | deckt sich (A933) |
-| Holy | in Dungeons stark (Betäubung), im Raid ab drei Gegnern | AoE-Zahl 3 (A344), dazu Streckung und Rückhaltungen der Betäubung | deckt sich |
+| Holy | in Dungeons stark (Betäubung), im Raid ab drei Gegnern | ab 3, bis Stufe 71 ab 2 (A1465), dazu Streckung und Rückhaltungen der Betäubung | deckt sich |
 | Afflatus Misery | unter Buffs, wo es geht; keine Blutlilie überlaufen lassen | mit Opener-Option unter dem ersten Raidbuff eines anderen, der Tinktur oder Presence of Mind; Lilien nur bei weniger als drei Blutlilien | deckt sich |
 | Angefangene Lilien-Sätze | vor Kampfende abschließen | keine eigene Regel | nicht gebaut: Schaden im Promillebereich, und am Kampfende ist eine Heilung ohne Bedarf keine Sicherheit |
 | Assize, Presence of Mind | auf Abklingzeit | auf Abklingzeit, im Opener verzögert | deckt sich |
