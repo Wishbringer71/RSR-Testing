@@ -83,13 +83,6 @@ Keine Rotation nutzt eine vorhergesagte Pause, um auf die Rückkehr vorzubereite
 und Perfect Balance). Im Kampf: Nach der Pause beginnt der Job mit dem Aufbau, statt mit dem Ergebnis. Nächster Schritt:
 je Job die Vorbereitungen erheben, die über eine Pause tragen, Loop. Konzept 03, „K6 – Aufbauende Abläufe je Job“.
 
-### K6: Ladungen im Fenster der Gruppe ohne eigenen Buff je Job · N
-
-Die Rotationen außer dem Maschinisten binden ihre Ladungen an den eigenen Verstärker; ob sie zusätzlich ein Fenster der
-Gruppe ohne eigenen Buff nutzen sollen, ist nicht geprüft. Im Kampf: eine Ladung, die neben einem Raidbuff der Gruppe
-fällt oder auf ihn wartet. Nächster Schritt: je Job Ladungen und Abklingzeiten gegen `DamageWindowOpen`, Loop. Konzept 03,
-„K3 – Fenster der Gruppe am Spiel messen“.
-
 ### Totenerweckung als Deckung: Bündel zurückgehalten, Walking Dead in Kauf genommen · N
 
 Steht Totenerweckung, hält der Plan jedes Bündel zurück; der Tank fällt auf 0 und stirbt, wenn er in 10 s keine Heilung

@@ -7601,16 +7601,15 @@ Phantom Aim“).
     (`GroupBurstWatch.NextIn`, „Gemessen: Warten auf die Uhr verworfen“).
   - *Leser* (A1457): Weißmagier (Afflatus Misery in High-End) und Schwarzmagier (Polyglot im Burst), die vorher alle
     Raidbuffs der Gruppe zugleich verlangten; das galt nur in 37 % der Burstphasen („Im Kampf trinken“); dazu der
-    Maschinist, dessen Reassemble im Fenster auch Drill nimmt (Konzept 17, A1458). Eine offene Frage hängt an ihm (TODO,
-    „K6: Ladungen im Fenster der Gruppe ohne eigenen Buff je Job“). Doppelschach
+    Maschinist, dessen Reassemble im Fenster auch Drill nimmt (Konzept 17, A1458). Doppelschach
     und Schachmatt des Maschinisten für das Fenster zu sammeln kostet Schaden (Konzept 01, „MCH“, „Doppelschach und
     Schachmatt gehen, sobald eine Ladung bereit ist“). Wo die Rotationen
     des Forks `usedUp` an ein Fenster binden, lesen sie ihren eigenen Verstärker (Dragoon Lance Charge, Rotmagier
     Embolden, Revolverklinge No Mercy, Paladin Fight or Flight, Krieger Inner Release, Ninja Trick Attack; Suche über
     `RotationSolver/Rotations` ohne Churin, Beiruta, PvP und begrenzte Jobs, 16.12.2026); ihr Fenster ist ihr eigener
     Buff, auf den die Gruppe ihren legt. Die übrigen binden es an Bewegung oder eine eigene Ressource (Weiser,
-    Schwarzmagier, Samurai, Weißmagier). Ob sie zusätzlich ein Fenster der Gruppe ohne den eigenen Buff nutzen sollen,
-    ist offen (TODO, „K6: Ladungen im Fenster der Gruppe ohne eigenen Buff je Job“). Der Astrologe liest
+    Schwarzmagier, Samurai, Weißmagier). Ein Fenster der Gruppe ohne den eigenen Buff nutzen sie nicht zusätzlich („K6 – Aufbauende
+    Abläufe je Job“, *Eine zurückgehaltene Ladung im Fenster der Gruppe*). Der Astrologe liest
     `usedUp: IsBurst` bei Astral Draw ohne Wirkung: Astral Draw hat keine Ladungen (xivapi v2, 16.12.2026), und die
     Rücklage gilt nur für Aktionen mit mehr als einer Ladung („K2 – Kampfende: Grundlagen“, *Nur Fähigkeiten mit
     Ladungen*).
@@ -7638,12 +7637,12 @@ Gegenprobe stehen unter „Gemessen: Warten auf die Uhr verworfen“.
 
   | Job | Fälle je GCDs | Womit |
   |---|---|---|
-  | Weißmagier, seine Figur | 51 von 24.655 (0,2 %) | 37 Heilungen mit Lilien, 14 Afflatus Misery |
+  | Weißmagier, seine Figur | 51 von 24.692 (0,2 %) | 37 Heilungen mit Lilien, 14 Afflatus Misery |
   | Weißmagier, andere | 167 von 21.814 (0,8 %) | 102 Heilungen, 65 Afflatus Misery |
   | Schwarzmagier, andere | 184 von 18.219 (1,0 %) | Xenoglossy, Foul |
-  | Weiser, andere | 90 von 16.724 (0,5 %) | Toxikon |
+  | Weiser, andere | 82 von 18.343 (0,4 %) | Toxikon |
   | Piktomant, andere | 134 von 2.628 (5,1 %) | Holy in White, Hammer Stamp, Comet in Black, Rainbow Drip |
-  | Beschwörer, seine Figur und andere | 0 von 9.995, 2 von 2.043 | Ruin IV |
+  | Beschwörer, seine Figur und andere | 0 von 10.305, 3 von 2.497 | Ruin IV |
 - *Erwogen, allgemein:*
   „Ein Sofortzauber-GCD, der einen von einer anderen Aktion gegebenen Status braucht, wartet, solange ein Zauber passt und eine Bewegung auf deinem Platz vor dem Ende des Status vorhergesagt ist.“ Er träfe Ruin IV (Further Ruin) und Hammer Stamp (Hammer Time), nicht Holy in White (kostet White Paint, 34662), Xenoglossy oder Toxikon (Leiste) – welche Sofortzauber Bewegungsmittel sind, ist je Job verschieden, wie oft sie nachkommen auch.
 - *Verworfen, weil die Reborn-Rotationen es schon tun oder Halten mehr kostet:* Xenoglossy und Foul gehen im Stehen nur
@@ -7654,7 +7653,7 @@ Gegenprobe stehen unter „Gemessen: Warten auf die Uhr verworfen“.
   voller Leiste. Afflatus Misery wartet in High-End auf den Burst; sonst geht sie sofort, weil bis dahin keine Blutlilie
   dazukommt. Die Heilungen mit Lilien gehen nach dem Bedarf der Gruppe; sie für eine Bewegung aufzuheben, kostete
   Sicherheit.
-- *Was übrig bleibt:* Bei seiner Figur 14 GCDs auf 24.655, unter einem Promille des Schadens. Die Fälle der anderen
+- *Was übrig bleibt:* Bei seiner Figur 14 GCDs auf 24.692, unter einem Promille des Schadens. Die Fälle der anderen
   zeigen, was Spieler verlieren, nicht was RSR verlöre.
 - *Gegenthese:* 5 % beim Piktomanten sind viel. Sie stammen aus 2.628 GCDs, in denen zwei von fünf Abständen zu lang waren,
   mit und ohne Bewegung; und von den vier Aktionen hält die Rotation die eine, die nicht am Burst hängt, schon zurück.
@@ -7731,6 +7730,19 @@ ist.
     „Grants Umbral Ice III and 3 Umbral Hearts, and also restores 10,000 MP when used while outside of combat. Can only be executed while under the effect of Umbral Ice.“ Genutzt, ohne Gegner in Reichweite außerhalb des Kampfs und im Kampf (Konzept 01, „BLM“, „Pause zwischen zwei Rudeln (Stufe 1)“).
 - *Ladungen für das Fenster der Gruppe sammeln:* beim Maschinisten gerechnet und verworfen (Konzept 01, „MCH“,
   „Doppelschach und Schachmatt gehen, sobald eine Ladung bereit ist“, A1336).
+- *Eine zurückgehaltene Ladung im Fenster der Gruppe, wenn der eigene Verstärker fehlt (A1471):* geprüft an jeder Stelle
+  der Reborn-Rotationen, die eine Ladung zurückhält, und verworfen. Angriffe mit zurückgehaltener Ladung haben nur drei
+  Jobs; die übrigen halten Bewegung, Schutz oder Vorbereitungen zurück oder geben jede Ladung sofort aus:
+  - *Weiser, Phlegma:* eine Ladung bleibt für die Bewegung, bis die zweite voll wird. Im Raidbuff statt eines Dosis III
+    ausgegeben, bringt sie bei 5 bis 25 % Raidbuffs 16 bis 78 Potenz (Anteil mal 690 − 380). Fehlt sie dann in der Bewegung,
+    bleibt ein GCD leer, 380 Potenz. Gemessen an fremden Weisen (1.441 Phlegma, 30 Mitschnitte, 24.12.2026) folgte binnen 20 s in
+    57 % der Fälle ein leerer GCD in der Bewegung, binnen 40 s in 76 %: im Mittel 217 gegen höchstens 78. Das widerspricht The
+    Balance (Sage Basic Guide, wörtlich gelesen 24.12.2026), das Phlegma zuerst unter die Raidbuffs legt und danach in die
+    Bewegung; das setzt voraus, dass der Spieler seine Wege kennt und plant.
+  - *Revolverklinge, Gnashing Fang:* bleibt für No Mercy. Ohne Verlust ginge die Ladung nur, wenn beide bis dahin wieder
+    voll sind (30 s je Ladung, No Mercy alle 60 s), also nur in den ersten Sekunden nach dem eigenen Fenster; die
+    Patrone dafür fehlte unter No Mercy.
+  - *Rotmagier, Engagement:* 180 Potenz, im Raidbuff 9 bis 45 mehr, höchstens einmal je zwei Minuten: unter einem Promille.
 - *In der Pause auf die Rückkehr vorbereiten* (Vorbild BossMod: der Mönch nutzt die Pause für Form und Perfect Balance
   bis zur Rückkehr, `UptimeIn`; „Vorbild: die Kampfrotationen von BossMod“): nicht gebaut; je Job, welche Vorbereitung
   über die Pause trägt. Offen (TODO, „K6: in der Pause auf die Rückkehr vorbereiten“).
