@@ -43199,6 +43199,14 @@ Konzept 03 den Anfang des Punkts „Wann“ entfernt (mein Bearbeitungsskript er
 *Preis:* (1) bis zu einem GCD ohne Begleiter; dafür spart der andere sein Horn (90 s). (3) keiner.
 *Prüfgrad:* (2) Messung; (1) und (3) Compile und Wirkkette am Code, im Spiel nicht beobachtet.
 
+### A1537 · Gemeldete Treffer: Ein LP-Fall gehört genau einem Treffer (24.12.2026)
+
+*Befund (Audit):* `ReportedDamage` hielt jeden gemeldeten, noch offenen Treffer für zugefügt, sobald die LP seit seinem ersten Sehen um seinen Betrag gefallen waren. Fiel ein großer Treffer, erfüllten das alle kleineren mit. Über 59.624 zugefügte Treffer aus 27 Mitschnitten galten 4.902 zu früh als erledigt; von 270 Augenblicken, in denen die offenen Treffer zusammen die LP erreichten, übersah die Regel 104. Dort kamen weder Unverwundbarkeit noch der Vorrang der Heilung.
+*Behoben:* Bestätigte Treffer zuerst, dann die offenen vom ältesten an; jeder nimmt seinen Betrag aus dem Bezugswert der übrigen. Nachgerechnet: 42 zu früh, kein übersehener. Ein Eintrag über seiner Wartezeit nimmt keinen Fall mehr an sich.
+*Preis:* keiner gemessen. Ein Treffer, der nie zugefügt wird, kann bis zum Ende seiner Wartezeit den Fall eines anderen nehmen; den beendet dann die Bestätigung des Clients im selben Augenblick.
+*Vorhersage:* Zeilen „reported death“ mit „lived“ und unter 100 ms bleiben selten; ein Tod an mehreren gemeldeten Treffern trägt davor eine Zeile „reported death“.
+*Prüfgrad:* Nachrechnung an Mitschnitten, Compile; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

@@ -28,11 +28,6 @@ Code-Review; was diese finden, kommt wieder hierher und in dieselbe Reihenfolge,
 
 ## Defekte
 
-### Ein landender Treffer löscht andere, die noch unterwegs sind · N
-Sind mehrere Treffer gemeldet, schreibt `ReportedDamage` einen LP-Fall jedem gleich großen oder kleineren gut. Von 270 Lagen in
-27 Mitschnitten, in denen die gemeldeten Treffer zusammen töteten, übersah die Regel 104; Unverwundbarkeit und Heilung kommen
-dort nicht. Nächster Schritt: der LP-Fall zählt einmal. Konzept 09.
-
 ### Vorausrechnung der LP überspringt volle LP · N
 `ComputeTTK` lässt Proben mit 100 % aus. Nach einer Zeit bei vollen LP rechnet sie den Fall ab einem alten Stand kurz unter voll und
 sieht ihn um ein Vielfaches zu langsam. Nächster Schritt: Varianten im Heilmodell, dann Umbau. Konzept 08.

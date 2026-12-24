@@ -19,7 +19,9 @@ namespace RotationSolver.Engine.Helpers;
 /// 4,580 (A1275). So it is held against the health, never against health and barrier.</para>
 ///
 /// <para>An entry counts until the game confirms it or the health has fallen by it since it was first
-/// seen. One that never lands - damage past death, under an invulnerability - ends after a GCD, or after the longest
+/// seen. Each fall belongs to one entry, the confirmed one or else the oldest it covers, and lowers the health the others are
+/// held against: over 59,624 landed hits, one landing ended 4,902 others still on their way when each was held against
+/// the whole fall, 42 this way (A1537). One that never lands - damage past death, under an invulnerability - ends after a GCD, or after the longest
 /// wait from report to damage measured in this session where that is longer. What stood in the list when
 /// the reading began - on loading, after a death, in a new area - never counts: the server's sequence only rises.</para>
 ///
@@ -28,8 +30,14 @@ namespace RotationSolver.Engine.Helpers;
 /// </remarks>
 internal static unsafe class ReportedDamage
 {
-	// When each unconfirmed entry was first seen, and the health then: its landing is a fall by its amount.
-	private readonly record struct Seen(long Tick, long Hp);
+	// When each unconfirmed entry was first seen, and the health then, less what other entries took since: its landing is a
+	// fall by its amount.
+	private sealed class Seen(long tick, long hp, uint amount)
+	{
+		public readonly long Tick = tick;
+		public readonly uint Amount = amount;
+		public long Hp = hp;
+	}
 
 	private static readonly Watch _player = new();
 	private static readonly Dictionary<ulong, Watch> _members = [];
@@ -147,6 +155,7 @@ internal static unsafe class ReportedDamage
 		private readonly HashSet<uint> _landed = [];
 		private readonly HashSet<uint> _present = [];
 		private readonly List<uint> _gone = [];
+		private readonly List<uint> _open = [];
 		private uint _baseline;
 		private bool _reading;
 		private long _fatalSince;
@@ -189,7 +198,21 @@ internal static unsafe class ReportedDamage
 			var now = Environment.TickCount64;
 			long hp = who.CurrentHp;
 			var window = LongestWaitMs;
+
+			// The confirmed ones first: their falls are theirs, before an open entry is held against the health.
+			if (_firstSeen.Count > 0)
+			{
+				foreach (ref readonly var entry in handler->IncomingEffects)
+				{
+					if (entry.TargetConfirmed && _firstSeen.TryGetValue(entry.GlobalSequence, out var confirmed))
+					{
+						Land(entry.GlobalSequence, confirmed, now);
+					}
+				}
+			}
+
 			_present.Clear();
+			_open.Clear();
 			foreach (ref readonly var entry in handler->IncomingEffects)
 			{
 				var sequence = entry.GlobalSequence;
@@ -208,11 +231,6 @@ internal static unsafe class ReportedDamage
 
 				if (entry.TargetConfirmed)
 				{
-					if (_firstSeen.Remove(sequence, out var confirmed))
-					{
-						MeasureWait(now - confirmed.Tick);
-					}
-
 					continue;
 				}
 
@@ -223,25 +241,27 @@ internal static unsafe class ReportedDamage
 				}
 
 				_ = _present.Add(sequence);
-				if (!_firstSeen.TryGetValue(sequence, out var first))
+				if (!_firstSeen.ContainsKey(sequence))
 				{
-					first = new Seen(now, hp);
-					_firstSeen[sequence] = first;
+					_firstSeen[sequence] = new Seen(now, hp, amount);
 				}
+
+				_open.Add(sequence);
+			}
+
+			// The oldest first: the server takes them in the order it reported them.
+			_open.Sort();
+			foreach (var sequence in _open)
+			{
+				var first = _firstSeen[sequence];
 
 				// The health has fallen by it since it was first seen: it has landed, whether or not the confirmation flag
 				// was set - what counts on the flag alone would linger a whole window and add itself to the next hit.
-				if (hp + amount <= first.Hp)
+				// One past its window will not land and takes no other's fall.
+				if (now - first.Tick <= window && hp + first.Amount <= first.Hp)
 				{
-					MeasureWait(now - first.Tick);
-					_ = _firstSeen.Remove(sequence);
+					Land(sequence, first, now);
 					_ = _landed.Add(sequence);
-					continue;
-				}
-
-				if (now - first.Tick <= window)
-				{
-					Pending += amount;
 				}
 			}
 
@@ -260,8 +280,27 @@ internal static unsafe class ReportedDamage
 				_ = _firstSeen.Remove(sequence);
 			}
 
+			foreach (var first in _firstSeen.Values)
+			{
+				if (now - first.Tick <= window)
+				{
+					Pending += first.Amount;
+				}
+			}
+
 			_landed.IntersectWith(_present);
 			TraceFatal(who, now);
+		}
+
+		// This entry has landed: its fall of the health is spent for the others still on their way.
+		private void Land(uint sequence, Seen landed, long now)
+		{
+			MeasureWait(now - landed.Tick);
+			_ = _firstSeen.Remove(sequence);
+			foreach (var other in _firstSeen.Values)
+			{
+				other.Hp -= landed.Amount;
+			}
 		}
 
 		// One line when the reported damage reaches the health, one for what came of it. By job, never by name.

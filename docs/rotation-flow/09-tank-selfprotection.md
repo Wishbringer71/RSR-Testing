@@ -1341,7 +1341,12 @@ Notschwelle „Use invulnerability below this HP" bleiben, wie sie sind.
   „Die Abwehr der vier Tanks“); bei einem tödlichen Treffer ist der Unterschied der beiden Wirktexte ohne Belang.
 - *Wie lange ein Eintrag zählt:* von seinem ersten Sehen, bis das Spiel ihn bestätigt oder die LP seitdem um
   ihn gefallen sind – die zweite Prüfung trägt die Regel auch, wenn die Markierung des Clients (nur durch ClientStructs
-  belegt) ausbliebe; ohne sie zählte jeder Treffer ein ganzes Fenster und addierte sich zum nächsten. Wird er nie
+  belegt) ausbliebe; ohne sie zählte jeder Treffer ein ganzes Fenster und addierte sich zum nächsten. Jeder LP-Fall gehört
+  genau einem Treffer: erst dem bestätigten, sonst dem ältesten offenen, dessen Schaden er deckt; für die übrigen sinkt der
+  Bezugswert um denselben Betrag. Ohne diese Zuordnung löschte ein großer Treffer jeden gleich großen oder kleineren, der noch
+  unterwegs war. Gemessen an 59.624 zugefügten Treffern (27 Mitschnitte, 01.–22.12.2026): 4.902 galten zu früh als zugefügt, mit
+  der Zuordnung 42; von 270 Augenblicken, in denen die offenen Treffer zusammen die LP erreichten, übersah die Regel 104, mit
+  der Zuordnung keinen (A1537). Wird er nie
   zugefügt – Schaden über den Tod hinaus, unter einer Unverwundbarkeit, ganz in einer Barriere (BossModReborn:
   „we won't get confirmation") –, endet er nach dem Größeren aus einem GCD und der längsten Wartezeit von Meldung bis
   Zufügen, die RSR in dieser Sitzung gemessen hat. Der GCD liegt über dem 99. Perzentil von 2,1 s der Mitschnitte; die
