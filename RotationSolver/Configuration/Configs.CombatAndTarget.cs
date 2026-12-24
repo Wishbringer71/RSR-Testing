@@ -161,7 +161,7 @@ internal partial class Configs
 
 	[Node("ui.information")]
 	[ConditionBool, UI("Draw enemy areas without a ground marker through Splatoon",
-	Description = "In a fight: circles and lines an enemy casts without the game's ground marker are drawn where they land. Needs Splatoon.\nLeft to BossMod's world projection or Splatoon's projection where they draw; their blacklist is respected.\nWhile Splatoon's projection is on, a ring it draws against the game's marker goes into its blacklist.",
+	Description = "In a fight: circles and lines an enemy casts without the game's ground marker are drawn where they land. Needs Splatoon.\nLeft to BossMod's world projection or Splatoon's projection where they draw; their blacklist is respected.\nWhile Splatoon's projection is on, rings and cones it draws against the game's marker go into its blacklist; casts BossMod shows only while they run.",
 	Filter = UiInformation)]
 	private static readonly bool _drawAreasWithoutMarker = true;
 

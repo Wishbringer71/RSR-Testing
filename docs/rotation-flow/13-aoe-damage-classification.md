@@ -135,7 +135,7 @@ einen abgeschalteten Baustein als unwirksamen gemeldet.
 | F5 | Seine Meldung: Radiant Aegis bei Tankbustern auf den Tank (28. und 29.09.2026) | Eine Aktion, die nur ihn schützt, fällt im Abwehrpfad nur, wenn der öffnende Treffer ihn erreicht | „Selbstschutz in jedem Abwehrpfad, zentral“ | A233 | `DefenseTrace.log` „area hit reaches you“ und „single hit reaches you“ mit der Wahl dazu |
 | F6 | Seine Meldung: Schimmerschild und Addle fallen mal, mal nicht (20.09.2026) | Ein großer gemessener Flächencast (erwarteter Anteil ab 0,25) öffnet die Minderung im letzten GCD vor dem Treffer, auch wenn er unterbrechbar ist; ein gemessener großer Treffer wird ohne Blick auf die Gesundheit gemindert | „Der Vorfilter davor: der unterbrechbare Cast“; „Der Maßstab: der gemessene Anteil, mit belegter Obergrenze“ | A108, A120 | ACT-Mitschnitt: Minderung vor der Landung eines unterbrechbaren großen Casts; die Flächenliste markiert jede so geminderte Aktion (`DataCenter.MitigatedInterruptibleCast`), `DefenseTrace.log` nennt den Weg nicht |
 | F7 | Der Gewinn zeigt sich bei Wiederholung, etwa im Training von Extreme und Savage (seine Vorgabe, A99) | Jeder Anstieg des Werts wirkt beim nächsten Cast; innerhalb einer Spielversion sinkt er nicht | „Was die Bewertung im Kampf ändert“; „Fortgeschrieben wird als Höchstwert über alle Durchläufe einer Spielversion“ | A99 | `HostileCastingAreaPotential.json` nach zwei Versuchen desselben Kampfs |
-| F8 | Sein Auftrag vom 19.11.2026: Splatoons nachweislich falsche Anzeigen unterbinden, Wechselwirkung mit BossMods Anzeige klären | Für jedes Flächenwirken zeigt genau die Quelle, die seine Form kennt; ein Ring mit Omen, den Splatoon nachweislich falsch zeichnet, steht in Splatoons Sperrliste | „Flächenanzeige: eine richtige Anzeige je Wirken (Spiel, BossMod, Splatoon, RSR)“ | A921, A922 | `DefenseTrace.log` „area display:“ (Vorhersagen `area-display-blocked-ring-line-form`, `area-display-settings-readable`) |
+| F8 | Sein Auftrag vom 19.11.2026: Splatoons nachweislich falsche Anzeigen unterbinden, Wechselwirkung mit BossMods Anzeige klären | Für jedes Flächenwirken zeigt genau die Quelle, die seine Form kennt; ein Ring oder Kegel mit Omen, den Splatoon nachweislich falsch zeichnet, steht in Splatoons Sperrliste | „Flächenanzeige: eine richtige Anzeige je Wirken (Spiel, BossMod, Splatoon, RSR)“ | A921, A922, A1479, A1480 | `DefenseTrace.log` „area display:“ (Vorhersagen `area-display-module-list`, `area-display-blocked-ring-line-form`, `area-display-settings-readable`) |
 | F9 | Sein Auftrag vom 04.10.2026: eine Tankbuster-Liste mit Auswertung im Spiel wie für Flächen, „beim speichern nicht die gleichen fehler“ (A258, A259) | Je Tankbuster-Cast liegen die Summe aller Treffer auf einen Tank, ungemindert und unter Verwundbarkeit getrennt, und die Dauer der Serie ab; kein Weg, auf dem die Flächentabelle Werte verlor, verliert sie hier | „Die Tankbuster-Tabelle“; „Die Werte und ihr Schutz“ | A259, A454 | `TankbusterPotential.json`; `DefenseTrace.log` „tankbuster measured: … stored“ |
 | F10 | Seine Präzisierungen zur Tabelle: Das Zurücksetzen der Liste lässt die Erfahrungswerte stehen (A99); verworfen wird von Hand, ohne Knopf im Spiel (A173) | „Reset AOE List“ und „Reset RSR Plugin Settings“ lassen die Werte; kein Knopf im Spiel löscht eine gelernte Tabelle | „Die Werte und ihr Schutz“ | A99, A173 | `HostileCastingAreaPotential.json` vor und nach „Reset AOE List“ |
 
@@ -915,7 +915,8 @@ die mit den eigenen?“ *Einordnung:* Vorschlag und Auftrag; Prüfaufgabe im Loo
 widerspricht ihr. In dieser Reihenfolge:
 1. *Wirken mit Omen:* Das Spiel zeichnet es selbst, richtig. RSR zeichnet nichts. Hat Splatoons Projection für dieses
    Wirken eine Form, die dem Omen nachweislich widerspricht – einen Ring, dessen Außenradius aus dem Omen-Namen nicht
-   die Reichweite der Aktion ist („Ringe – nachweislich falsch“) –, trägt RSR die Aktion in Splatoons Sperrliste der Projection ein, sobald sie
+   die Reichweite der Aktion ist („Ringe – nachweislich falsch“), oder einen Kegel, dessen Winkel es aus dem Omen-Namen nicht
+   liest und als 180° zeichnet („Kegel“) –, trägt RSR die Aktion in Splatoons Sperrliste der Projection ein, sobald sie
    gewirkt wird, mit Gebiet, Gegner-Id, Namens-Id und Modell wie Splatoons eigener Knopf. Das geschieht nur für Wirken
    mit Omen; die Sperre nimmt deshalb nie die einzige Anzeige weg, die Markierung des Spiels bleibt.
 2. *Kreis oder Linie ohne Omen:* Es zeichnet die erste Quelle, die es zeichnet:
@@ -976,9 +977,10 @@ stammen vom 19.11.2026 (A921, A922), an allen 19 Mitschnitten seiner Uploads bis
   Kegeln ohne Omen und 181 mit einem Omen anderer Benennung. Die Richtung stimmt; ob die Hälfte den wahren Winkel
   einschließt, ist unbelegt. RSR sperrt die 874 nicht, weil ohne Omen sonst keine Anzeige bliebe; *Preis:* Ist ein Kegel
   breiter als 180°, zeigt die Hälfte einen Teil der Fläche als sicher. Bei den 181 mit Omen zeichnet das Spiel die
-  wahre Form, und Splatoons Hälfte steht darüber. *Offen, mit Preis* (TODO, „Flächenanzeige: Splatoons Kegel über einem
-  Omen“): Konstruktion: RSR trägt auch diese Kegel in Splatoons Sperrliste ein, wie die falschen Ringe; Preis: keiner,
-  die Markierung des Spiels bleibt.
+  wahre Form, und Splatoons Hälfte steht darüber. RSR trägt diese Kegel deshalb wie die falschen Ringe in Splatoons
+  Sperrliste ein (A1480), wenn die drei Zeichen nach „fan“ keine Zahl sind oder „fan“ fehlt – dieselbe Prüfung wie bei Splatoon.
+  *Gegenthesen:* Die Hälfte könnte zufällig stimmen – dann nimmt die Sperre nur eine Doppelung weg. Splatoon könnte den Winkel
+  später lesen – dann verbirgt der Eintrag eine richtige Doppelung; die Markierung des Spiels bleibt in jedem Fall.
 - *Ausgelassen:* Kreise ab 30 Yalm (`RaidwideSize`), Formarten 6, 7, 8 und 14.
 - *Steuerung:* Splatoon bietet keine Schnittstelle dafür (IPC nur `IsLoaded`, `Loaded`, `Unloaded`,
   `GetActiveDrawGeometryV1`, `GetRoleOf`). Abschalten oder Sperren geht nur über seine Einstellungen: `EnableProjection`

@@ -18,6 +18,10 @@ internal static class SplatoonProjection
 	private const string RingKey = "sircle_";
 	private const string RingDigits = "00";
 
+	// It reads a cone's angle from "fan" and three digits (Projection.DetermineConeAngle).
+	private const string ConeKey = "fan";
+	private const string ConeDigits = "000";
+
 	private static int _readForVersion = -1;
 	private static FieldInfo? _config, _enable, _actions, _duties, _whitelist;
 	private static FieldInfo? _entryAction, _entryTerritory, _entryDataId, _entryNameId, _entryModelId;
@@ -97,6 +101,21 @@ internal static class SplatoonProjection
 
 		_misreadRings[act.RowId] = ring;
 		return ring;
+	}
+
+	/// <summary>
+	/// Whether Splatoon draws the cone of <paramref name="act"/> as a half circle: the three characters after "fan" in the
+	/// omen's path are no number (Projection.DetermineConeAngle, A1480).
+	/// </summary>
+	internal static bool HalfCone(Lumina.Excel.Sheets.Action act)
+	{
+		if (!DataCenter.IsConeCastType(act.CastType) || act.Omen.ValueNullable?.Path.ExtractText() is not { Length: > 0 } path)
+		{
+			return false;
+		}
+
+		var at = path.IndexOf(ConeKey, StringComparison.Ordinal) + ConeKey.Length;
+		return at < ConeKey.Length || at + ConeDigits.Length > path.Length || !int.TryParse(path.AsSpan(at, ConeDigits.Length), out _);
 	}
 
 	/// <summary>

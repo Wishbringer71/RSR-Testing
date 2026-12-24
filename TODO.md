@@ -85,14 +85,6 @@ Ort: Zustand Z1 und Invariante 2 des Tankbuster-Plans, Abwehr ohne Heiler.
 Nächster Schritt: Vorlage an ihn im Loop ausarbeiten (seine Präzisierung zu „alles“ gegen die Rangordnung); dann Code.
 Konzept 09, „Die Zustände je Wirken“.
 
-### Flächenanzeige: Splatoons Kegel über einem Omen · N
-
-Für 181 Kegel mit Omen ohne Winkelziffern zeichnet Splatoon eine 180°-Hälfte über die Markierung des Spiels; er sieht
-zwei Formen für eine Fläche.
-Ort: Flächenanzeige, Sperrliste der Projection.
-Nächster Schritt: diese Kegel wie die falschen Ringe in Splatoons Sperrliste eintragen; dann Code.
-Konzept 13, „Flächenanzeige: eine richtige Anzeige je Wirken (Spiel, BossMod, Splatoon, RSR)“.
-
 ### Heilung: „Heilen, wo die Heilung ganz trifft“ als wählbare Haltung · N
 
 Wer die Gruppe voller halten will, bekommt mit um 20 Punkte höheren Schwellen dieselbe Sicherheit wie mit der Messregel,

@@ -594,6 +594,13 @@
   "match": "area display: .+ lists [0-9]+ actions"
  },
  {
+  "id": "area-display-half-cone-line-form",
+  "archive": "A1480",
+  "kind": "absent",
+  "situation": "area display: .+ kept out of Splatoon's projection",
+  "match": "area display: Splatoon's projection settings are not readable"
+ },
+ {
   "id": "bell-follow-up-not-chosen",
   "archive": "A1207",
   "kind": "absent",

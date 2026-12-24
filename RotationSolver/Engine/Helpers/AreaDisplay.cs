@@ -9,7 +9,8 @@ namespace RotationSolver.Engine.Helpers;
 /// source that knows its shape, and no second one contradicts it.
 /// <list type="number">
 /// <item>With a ground marker the game draws it. A ring Splatoon's projection would draw against that marker (it reads the
-/// omen's digits as yalms) goes into Splatoon's projection blacklist; the game's marker stays.</item>
+/// omen's digits as yalms), or a cone whose angle it cannot read and draws as a half circle, goes into Splatoon's projection
+/// blacklist; the game's marker stays.</item>
 /// <item>A cast without one that the running module lists, while BossMod projects it into the world: BossMod alone, Splatoon's
 /// projection is silenced for the cast.</item>
 /// <item>Any other circle or line without one: Splatoon's
@@ -78,6 +79,7 @@ internal static class AreaDisplay
 			if (act.Omen.RowId != 0)
 			{
 				BlockMisreadRing(h, act);
+				BlockHalfCone(h, act);
 			}
 			else if (LeftToBossMod(h, act))
 			{
@@ -104,6 +106,16 @@ internal static class AreaDisplay
 		}
 
 		DefenseTrace.Line($"area display: {act.Name.ExtractText()} #{act.RowId} blocked in Splatoon's projection - it draws {ring.Inner}-{ring.Outer} from the marker's name, the game lays the marker to {act.EffectRange}");
+	}
+
+	// Concept 13 (A1480): the same for a cone the projection draws as a half circle over the game's marker.
+	private static void BlockHalfCone(IBattleChara h, Lumina.Excel.Sheets.Action act)
+	{
+		var territory = DataCenter.TerritoryID;
+		if (SplatoonProjection.HalfCone(act) && SplatoonProjection.DrawsIn(territory) && SplatoonProjection.Block(h, act.RowId, territory))
+		{
+			DefenseTrace.Line($"area display: {act.Name.ExtractText()} #{act.RowId} kept out of Splatoon's projection - it draws a half circle, the marker's name gives it no angle");
+		}
 	}
 
 	// Concept 13 (A1479): the running module knows the shape from recordings, or judged that there is none to show. Splatoon

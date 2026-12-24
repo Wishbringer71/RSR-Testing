@@ -42668,6 +42668,10 @@ Konzept 03 den Anfang des Punkts „Wann“ entfernt (mein Bearbeitungsskript er
 
 *Berichtigt zu A1478:* Dort steht, die Kombo des Rotmagiers habe bei abgeschaltetem Embolden dauerhaft bis 90 Mana gewartet. Belegt ist nur, dass sie über ihre Kosten hinaus wartete; ob bis 60 oder bis 90, hängt davon ab, was der Client für eine ruhende Abklingzeit führt, und das ist unbelegt.
 
+### A1480 · Flächenanzeige: Splatoons halbe Kreise über Kegeln mit Markierung gesperrt (24.12.2026)
+
+*Vorher:* Nennt der Omen-Name eines Kegels keinen Winkel mit drei Ziffern nach „fan“, zeichnet Splatoons Projection einen Halbkreis über die Markierung des Spiels; er sieht zwei Formen für eine Fläche. *Jetzt:* RSR trägt diese Kegel wie die falschen Ringe in Splatoons Sperrliste ein, sobald sie gewirkt werden; die Markierung des Spiels bleibt. *Umfang:* 181 Kegel im Blatt; in 30 Mitschnitten 259 Wirken von 31 Aktionen, die häufigsten Great Typhoon (72) und Concerted Dissolution (24). Dieselbe Prüfung wie in Splatoon (`Projection.DetermineConeAngle`, 3d64cc0, 08.12.2026). *Preis:* Liest Splatoon den Winkel später, verbirgt der Eintrag eine richtige Doppelung; er steht sichtbar in Splatoons Liste. Der Text der Einstellung nennt Ringe, Kegel und die Wirken, die BossMod zeigt (A1479). *Prüfgrad:* statisch am Quelltext, Messung an Mitschnitten, Compile; im Spiel nicht beobachtet. *Vorhersage:* `area-display-half-cone-line-form`.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
