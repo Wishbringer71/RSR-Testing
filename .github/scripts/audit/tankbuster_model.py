@@ -27,6 +27,8 @@ Checked per run, against the true world state:
       invulnerability (Z1) or drew one survives every hit of the series under what truly stands at it - the bundle
       sized for the sum of the series and standing until H_S = H + its span, the invulnerability pressed late enough
       to stand until H_S where it can and counted as covering only until H_I (concept 09, "H_S").
+  O13 a tank under Living Dead whose healing after the fall is not secured does not fall where a bundle survived the hit
+      (concept 09, "Totenerweckung als Deckung").
 
 Impact follows the snapshot: a mitigation counts when the server has applied it by the end of the cast there,
 which the client sees half a round trip later; Holmgang's floor counts when the damage is dealt, after that. A later
@@ -106,6 +108,7 @@ class Defects:
     invul_early: bool = False     # the invulnerability pressed once it covers the first hit, its window without the span
     z1_first_hit: bool = False    # an invulnerability counts as covering the cast once it lasts until the first hit
     z1_series_only: bool = False  # ... only once it lasts until the series' last hit, even where none can reach that far
+    fall_covers: bool = False     # Living Dead covers the cast though the healing Walking Dead asks for is not secured
 
 
 @dataclass
@@ -136,6 +139,7 @@ class World:
     refused_by_stun: dict = field(default_factory=dict)
     invul_pressed: bool = False
     line: float = 0.0             # "The HP% for tank to use invulnerability" (0 = no line)
+    falls: bool = False           # the invulnerability standing is Living Dead with the healing after the fall not secured
     stun_at: float | None = None  # a block on every ability (stun, amnesia), from every path
     stun_len: float = 0.0
     apply_delay: float = 0.6      # from the snapshot to the damage being dealt (Holmgang counts then)
@@ -235,10 +239,10 @@ def plan(w, d, t, read_t, R_read, H_read, P_read, B_read):
     plan.counted = set()
     plan.double = set()
     # Z1: an invulnerability over H_I - status, or a record that stands
-    for r in w.records:
-        if r.act.invul and not r.seen and (r.covered or r.act.duration - (t - r.press) >= HI):
-            return 'Z1', [], R, H
-    if any(s.act.invul and t >= s.shown and s.left(t) >= HI for s in w.statuses):
+    covers = any(r.act.invul and not r.seen and (r.covered or r.act.duration - (t - r.press) >= HI) for r in w.records) \
+        or any(s.act.invul and t >= s.shown and s.left(t) >= HI for s in w.statuses)
+    # Living Dead lets the tank fall; with the healing after it not secured a bundle that survives goes first
+    if covers and (not w.falls or d.fall_covers):
         return 'Z1', [], R, H
 
     pending, standing_live = [], set()
@@ -322,6 +326,8 @@ def plan(w, d, t, read_t, R_read, H_read, P_read, B_read):
     plan.double = {a.name for a in pending} & plan.in_reading
     if best is not None:
         return 'Z2', best[1], R, H
+    if covers:
+        return 'Z1', [], R, H
     if w.opt_a and w.invul_ready and ready_by(w, HOLMGANG, t, max(0.0, R - GCD)) \
             and not (d.invul_refusal_everything and not invul_retry_left(w, t, R)):
         return 'Z3', [HOLMGANG], R, H
@@ -397,6 +403,7 @@ def run(w, d):
     rng = random.Random(w.seed)
     plan.in_reading = set()
     run.slot_after_stun = False
+    bundle_at_first = w.falls and bundle_exists_true(w, w.frames[0])
     for i, dt in enumerate(w.frames):
         t += dt
         next_dt = w.frames[i + 1] if i + 1 < len(w.frames) else dt
@@ -528,6 +535,15 @@ def run(w, d):
                 survived = False
         margin = b - taken
     series = len(w.offsets) > 1
+    # O13: under Living Dead with the healing not secured the tank does not fall where a bundle survived the hit
+    if bundle_at_first:
+        f, b = 1.0, w.hp
+        for s in w.statuses:
+            if not s.act.invul and counts_at_impact(w, s, w.offsets[0]):
+                f *= s.act.factor
+                b += s.act.barrier
+        if w.hit * f >= b:
+            violations.append(('O13', w.seed, w.cast_time, 'the tank fell into Walking Dead though a bundle survived the hit'))
     if last_state == 'Z2' and not survived:
         violations.append(('O12' if series else 'O1', w.seed, w.cast_time, 'survivable plan did not survive'))
     if series and (last_state == 'Z1' or (w.invul_pressed and last_state == 'Z3')) and not survived:
@@ -603,7 +619,7 @@ def world(seed, scenario):
         shares = [x / sum(weights) for x in weights]
     statuses = []
     cooldown = {DAMNATION.name: 1e9} if scenario.get('no_damnation') else {}
-    if scenario.get('invul_standing'):
+    if scenario.get('invul_standing') or scenario.get('falls'):
         # pressed by hand before the cast, ending during the series; on cooldown for this cast
         applied = cast_time - rng.uniform(4.0, 8.0)
         statuses.append(Status(HOLMGANG, applied, applied))
@@ -634,6 +650,7 @@ def world(seed, scenario):
         cooldown_until=cooldown,
         statuses=statuses,
         line=scenario.get('line', 0.0),
+        falls=bool(scenario.get('falls')),
         offsets=offsets,
         shares=shares,
     )
@@ -667,6 +684,8 @@ SCENARIOS = [
     {'series': 'lead_hook', 'no_rtt': True},
     {'series': 'whirlwind', 'invul_standing': True}, {'series': 'crush_helm', 'invul_standing': True},
     {'series': 'random', 'invul_standing': True},
+    # Living Dead stands and the healing Walking Dead asks for is not secured
+    {'falls': True}, {'falls': True, 'tight': True}, {'falls': True, 'line': 0.15},
     # Left out: a long stun before the spacing of presses has been measured. Until then the plan does not count
     # presses, as before the deadline was built, and a set that no longer fits after the stun kills (O1, O11). The
     # measurement comes from any instant press without a lock running, so it stands from the first press after the
@@ -674,10 +693,13 @@ SCENARIOS = [
 ]
 
 
-def check(defects, runs_per_scenario=300, seed0=1, first=False):
-    """Every violation over all scenarios; with first, stop at the first one (enough for the self-test)."""
+def check(defects, runs_per_scenario=300, seed0=1, first=False, key=None):
+    """Every violation over all scenarios, or over those that set key; with first, stop at the first one (enough for the
+    self-test)."""
     found = {}
     for si, sc in enumerate(SCENARIOS):
+        if key and key not in sc:
+            continue
         for i in range(runs_per_scenario):
             if first and found:
                 return found
@@ -716,10 +738,12 @@ def self_test():
         'invul_early': Defects(invul_early=True),
         'z1_first_hit': Defects(z1_first_hit=True),
         'z1_series_only': Defects(z1_series_only=True),
+        'fall_covers': Defects(fall_covers=True),
     }
     missed = []
     for name, d in variants.items():
-        if not check(d, runs_per_scenario=120, first=True):
+        # a defect that acts only under Living Dead is sought there; elsewhere the runs are those of the rules
+        if not check(d, runs_per_scenario=120, first=True, key='falls' if d.fall_covers else None):
             missed.append(name)
     if missed:
         print('SELF-TEST FAILED: the model does not catch the constructed defect(s):', ', '.join(missed))

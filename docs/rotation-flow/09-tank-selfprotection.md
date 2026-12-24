@@ -297,7 +297,7 @@ beiden Optionen an ist:
 | Zustand | Wann | Was gedrückt wird | Was zurückgehalten wird |
 |---|---|---|---|
 | Z0 kein Plan | kein gemessenes Wirken auf dich, oder jede Fähigkeit ist über das Ende des Wirkens hinaus gesperrt | nichts | nichts; unter Heiligem Boden oder Meteoritenfall über den nächsten GCD: alles Bewertete auf dich |
-| Z1 gedeckt | eine Unverwundbarkeit steht über H_I (Status oder eigener Druck; „Die Rechnung") | nichts | alles Bewertete auf dich |
+| Z1 gedeckt | eine Unverwundbarkeit steht über H_I (Status oder eigener Druck; „Die Rechnung"); Totenerweckung ohne gesicherte Heilmenge nur, wenn kein Bündel c übersteht („Totenerweckung als Deckung“) | nichts | alles Bewertete auf dich |
 | Z2 Bündel S | das billigste Bündel S übersteht c, und seine ungedrückten Glieder passen in die Druckplätze bis zur Frist; S darf leer sein | jedes Glied von S in seinem Fenster, bis zur Frist | alles Bewertete auf dich außer S; ein Glied von S erst ab seinem Fenster; im letzten GCD nichts mehr, wenn ein Glied fehlt; nach der Frist nichts mehr |
 | Z3 Unverwundbarkeit | kein Bündel übersteht c, sie ist einen GCD vor dem Einschlag verfügbar | sie, in ihrem Fenster; nach einer Ablehnung im nächsten Durchlauf neu | alles Bewertete auf dich, solange R > GCD |
 | Z4 alles | kein Bündel, keine verfügbare Unverwundbarkeit | jedes verfügbare Glied in seinem Fenster bis zur Frist, das wertvollste zuerst | nichts |
@@ -332,19 +332,39 @@ Wirken zurück, wenn die Deckung über jedes Wirken reicht.
 1. Die Unverwundbarkeit wird nie geplant, solange ein Bündel reicht, dessen Glieder bis zum letzten GCD noch gedrückt
    werden können – auch eines mit einem eben abgelehnten Glied.
 2. Steht eine Unverwundbarkeit über H_I oder ist sie für c gedrückt, geht für c keine Minderung mehr hinaus (Z1), auch
-   nicht vom Plan selbst und auch ohne „Spend only …" (seine Präzisierung zu „alles"). Holmgang und Totenerweckung
-   eingeschlossen; wie viele LP nach ihrem Ende bleiben, rechnet der Plan nicht. Für Totenerweckung steht das gegen die
-   Rangordnung („Rangordnung“, Living Dead): Hält der Plan unter ihr ein Bündel zurück, das den Treffer überstünde,
-   fällt der Tank auf 0 und lebt nur unter den Bedingungen von Walking Dead weiter (Abschnitt „Mechanik (Belege)“,
-   *Totenerweckung*; Wirktext 3638: „If this amount is not restored, you will be KO'd.“). Seine Präzisierung nennt den
-   Fall einer Totenerweckung, die aus anderem Grund schon steht, nicht (*Offen*, TODO,
-   „Totenerweckung als Deckung: Bündel zurückgehalten, Walking Dead in Kauf genommen“).
+   nicht vom Plan selbst und auch ohne „Spend only …" (seine Präzisierung zu „alles"). Holmgang
+   eingeschlossen; wie viele LP nach ihrem Ende bleiben, rechnet der Plan nicht. Totenerweckung deckt nur mit gesicherter
+   Heilmenge („Totenerweckung als Deckung“).
 3. Das Zurückhalten trifft nie Heilung, Hilfe für andere, nach außen wirkende Flächenabwehr oder das Befohlene; ein
    Befehl gibt nur sich selbst frei.
 4. Ein Glied von S geht aus keinem Pfad vor seinem Fenster hinaus; fehlt im letzten GCD eines, endet das Zurückhalten.
 5. Ein Kandidat braucht eine bekannte Wirkdauer von mehr als zwei GCD plus der Dauer der Serie: Sein Fenster – der
    Druck, ab dem er bis H_S steht – muss sich vor dem letzten GCD öffnen.
 6. Nach einem Druck gibt es keinen Durchlauf, in dem die Aktion weder Kandidat noch stehend ist.
+
+**Totenerweckung als Deckung.** Sie hält den Treffer nicht ab: Der Dunkelritter fällt auf 0 und stirbt nach 10 s
+Walking Dead, wenn er bis dahin nicht seine maximalen LP an Heilung aufnimmt (Wirktext 3638). Steht sie, während ein
+Tankbuster kommt, gilt deshalb:
+- Ist die Heilmenge gesichert – dieselben Bedingungen wie für die Rückhaltung der Heilung („Die
+  Living-Dead-Rückhaltung“, *Fall 1b*: er kann handeln, ein Gegner steht in Reichweite, keine Auszeit ist angesagt, ein
+  Heiler steht bereit) –, deckt sie wie jede andere, und nichts geht hinaus.
+- Ist sie es nicht, drückt der Plan das billigste Bündel, das den Treffer übersteht (Z2); mit ihm fällt er nicht auf 0.
+- Übersteht ihn kein Bündel, bleibt alles zurückgehalten (Z1): Die Minderung bewahrte ihn nicht vor dem Fall.
+- *Grund:* Wer die Heilmenge nicht aufbringen kann, darf den Weg über den Tod nicht einschlagen (Anforderung L2). Seine
+  Entscheidung D1 („alles“ geht nicht neben der Unverwundbarkeit) gilt dem Treffer, den kein Bündel übersteht, und
+  bleibt.
+- *Im Kampf:* Der Dunkelritter drückt Totenerweckung im Pull, der Heiler stirbt, dann wirkt ein Gegner einen
+  Tankbuster, den Schwärzeste Nacht und Schutzwall überstehen ließen. Ohne die Regel fiele er auf 0 und müsste sich in 10 s allein
+  ganz heilen; vier Waffenfertigkeiten zu je 28 bis 30 % reichen dafür knapp, eine verpasste ist der Tod. Mit ihr nimmt
+  er den Treffer und lebt.
+- *Optionen:* (0) immer als Deckung: der beschriebene Tod. (A) nie als Deckung: Mit Heiler und Gegner in Reichweite
+  kostete jeder Tankbuster unter ihr Abklingzeiten, obwohl er sich selbst wieder heilt. (B) gebaut.
+- *Preis:* ohne gesicherte Heilmenge die Abklingzeiten des Bündels.
+- *Falsifikation:* (1) *Kein Defekt:* Er heilt sich mit vier Treffern selbst – nur mit einem Gegner in Reichweite und
+  ohne Betäubung; ohne Heiler fängt ihn beim ersten verpassten GCD niemand auf. (2) *Option falsch:* Der Plan drückte das
+  Bündel, und er fiele dennoch, weil der Treffer höher ist als gemessen; dann steht Totenerweckung weiter und fängt ihn
+  wie ohne die Regel. (3) *Ausgeliefert, und nichts ändert sich?* Ohne gemessenen Tankbuster gibt es keinen Plan, und mit
+  „Spend only …“ aus drückt er kein Bündel; dann hält er auch nichts zurück.
 
 ### Die Rechnung
 
@@ -1217,10 +1237,8 @@ und ihn als Ziel hält, und eine Minderung wartet nur auf den nächsten fällige
    schließen einander nur über ihren Status aus (`DefenceSpentWithoutHealer` in `StaggeredBigMitigation`).
 2. *Gemessener Tankbuster:* Der Plan drückt sein billigstes Bündel wie sonst; den Rest hält er nicht mehr für den
    nächsten zurück (`HoldDefenceForTankbuster`), er geht über die Einzelabwehr mit auf diesen. Unter einer
-   Unverwundbarkeit über den Treffer bleibt alles zurückgehalten, auch unter Totenerweckung. Dort fällt der Dunkelritter
-   in Walking Dead und überlebt ohne Heiler nur, wenn seine eigene Heilung in 10 s seine vollen maximalen LP erreicht;
-   ob sie das tut, ist unbelegt (*Offen*, TODO,
-   „Totenerweckung als Deckung: Bündel zurückgehalten, Walking Dead in Kauf genommen“).
+   Unverwundbarkeit über den Treffer bleibt alles zurückgehalten; Totenerweckung zählt ohne Heiler nur dann dazu, wenn
+   kein Bündel den Treffer übersteht („Totenerweckung als Deckung“).
 
 **Modell** (`tank_pull_defense_model.py`, Abschnitt ohne Heiler; der Heiler stirbt zu einem zufälligen Zeitpunkt des
 Kampfs; Selbstheilung des Tanks pauschal 15 % alle 25 s unter 75 %, Unverwundbarkeit bei 15 %; der Pull gerechnet am
@@ -1275,10 +1293,10 @@ Blackest Night, die auch dann nur fällt, wenn der Schaden sie brechen würde (A
 *Überwiegt:* der Nutzen, in jedem gerechneten Fall gleich oder besser als ohne die Regel.
 
 **Ausgeschlossen.** *Die Staffel behalten:* im Pull 163 statt 133 Tote. *Living Dead, Holmgang, Superbolide:*
-unverändert; ob der Dunkelritter Walking Dead ohne Heiler mit seinen eigenen Angriffen trägt – 1500 Potenz Heilung je
-Waffenfertigkeit oder Zauber gegen die volle maximale LP in 10 s, Wirktext 3638 –, ist unbelegt (TODO,
-„Totenerweckung als Deckung: Bündel zurückgehalten, Walking Dead in Kauf genommen“; Abschnitt
-„Living Dead ist ein Zeitproblem, kein Zustandsproblem“).
+unverändert; Walking Dead trägt der Dunkelritter ohne Heiler
+nur, wenn er in den 10 s vier Angriffe trifft (gemessen 28 bis 30 % seiner maximalen LP je Angriff und Gegner, „Die
+Living-Dead-Rückhaltung“, *Fall 1b*); deshalb geht vor ihm das Bündel, das den Treffer übersteht
+(„Totenerweckung als Deckung“).
 
 **Grenzen.** Das Modell trägt Annahmen ohne Quelle (Selbstheilung pauschal, Bosswerte, Zeitpunkt des Heilertods); ein
 Tankbuster in mehreren Teilen zählt als einer, wenn die Teile innerhalb eines GCD fallen. *Prüfgrad:* Modell mit
@@ -2441,8 +2459,9 @@ kommt.
    zum Ablauf kumuliert Heilung in Höhe der **maximalen** Gesundheit aufgenommen,
    folgt Phase 3; sonst tritt der Tod ein. Die Quelle sagt „an amount of HP totaling
    your maximum HP is restored" ohne Einschränkung auf die Quelle — fremde Heilung
-   zählt mit. Wie viel der maximalen LP die Selbstheilung in 10 s trägt, ist unbelegt;
-   der Kurs (Abschnitt „Phase 2: Walking Dead") misst es je Fall.
+   zählt mit. Gemessen gibt jeder Angriff rund 28 bis 30 % der maximalen LP je getroffenem
+   Gegner („Die Living-Dead-Rückhaltung“, *Fall 1b*); der Kurs (Abschnitt
+   „Phase 2: Walking Dead") misst es je Fall.
 3. **Undead Rebirth**, Restlaufzeit von Walking Dead. Die meisten Angriffe senken
    die LP nicht unter 1 („most attacks cannot reduce your HP to less than 1“, Status
    3255), und der Auslöser ist eingelöst. Neben Hallowed Ground mit hohen LP (Zeile 9

@@ -43104,6 +43104,17 @@ Konzept 03 den Anfang des Punkts „Wann“ entfernt (mein Bearbeitungsskript er
 *Preis:* Mit eigenen Raten um 35 % und 40 % liegt die Schwelle in den beiden letzten Fällen über dem Gemessenen (2,02 und 2,65): je gehaltenem Aim höchstens der Schaden von rund 3 s [Schätzung].
 *Prüfgrad:* Messung und Schadensformel der Community; kein Kampf aus Kreszentia dabei.
 
+### A1528 · Totenerweckung deckt einen Tankbuster nur noch mit gesicherter Heilung (24.12.2026)
+
+*Befund:* Steht Totenerweckung, hielt der Tankbuster-Plan jede Minderung zurück wie unter jeder Unverwundbarkeit. Sie hält den Treffer aber nicht ab: Der Dunkelritter fällt auf 0 und stirbt nach 10 s, wenn er bis dahin nicht seine maximalen LP an Heilung aufnimmt. Ohne Heiler, ohne Gegner in Reichweite, betäubt oder vor einer Auszeit war das sein Tod, auch wo Schutzwall gereicht hätte.
+*Entschieden ohne Vorlage:* Die Rangordnung beantwortet es (Konzept 09, L2: wer die Heilmenge nicht aufbringen kann, darf den Weg über den Tod nicht einschlagen), und die Heilmenge ist seit A1324 gemessen (28 bis 30 % der maximalen LP je Angriff). Seine Entscheidung, neben der Unverwundbarkeit nicht „alles“ zu drücken, gilt dem Treffer, den kein Bündel übersteht; sie bleibt.
+*Behoben:* Ist die Heilmenge nicht gesichert (`StatusHelper.WalkingDeadRisk`, dieselben Bedingungen wie für die Rückhaltung der Heilung), drückt der Plan das billigste Bündel, das den Treffer übersteht. Gibt es keines oder ist sie gesichert, bleibt alles zurückgehalten.
+*Verworfen:* Totenerweckung nie als Deckung zu zählen; mit Heiler und Gegner in Reichweite kostete das bei jedem Tankbuster Abklingzeiten.
+*Preis:* die Abklingzeiten des Bündels, wo die Heilung nicht gesichert ist.
+*Berichtigt:* Konzept 09 nannte den Anteil der Selbstheilung an zwei Stellen noch unbelegt.
+*Vorhersage:* `living-dead-not-a-cover`.
+*Prüfgrad:* Modell (`tankbuster_model.py`, O13: 900 Läufe ohne Sturz; mit dem alten Verhalten 368 Stürze, obwohl ein Bündel gereicht hätte), Compile; im Spiel nicht beobachtet, von keinem unabhängigen Prüfer gelesen.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

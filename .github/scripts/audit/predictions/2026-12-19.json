@@ -671,6 +671,13 @@
   "match": "(Analysieren|Gauge) [0-9]"
  },
  {
+  "id": "living-dead-not-a-cover",
+  "archive": "A1528",
+  "kind": "each",
+  "situation": "Living Dead stands, but ",
+  "match": "tankbuster #[0-9]+: Living Dead stands, but (no enemy in reach of his weaponskills|he cannot act|a downtime is announced before Walking Dead could end|no healer in reach who can act) - the plan keeps him above zero$"
+ },
+ {
   "id": "bell-follow-up-not-chosen",
   "archive": "A1207",
   "kind": "absent",

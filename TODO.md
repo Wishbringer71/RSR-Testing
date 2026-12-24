@@ -39,14 +39,6 @@ die sonst verfiele; das gehört in dieselbe Frage. Im Kampf: nach einem Rudel ke
 Vorlage an ihn nach dem Loop (Problem, Empfehlung, Begründung, Plateau), nach Abarbeitung des TODO. Konzept 01,
 Beastmaster, W5.
 
-### Totenerweckung als Deckung: Bündel zurückgehalten, Walking Dead in Kauf genommen · N
-
-Steht Totenerweckung, hält der Plan jedes Bündel zurück; der Tank fällt auf 0 und stirbt, wenn er in 10 s keine Heilung
-in Höhe seiner vollen maximalen LP aufnimmt – ohne Heiler hängt das allein an der Selbstheilung, die unbelegt ist.
-Ort: Zustand Z1 und Invariante 2 des Tankbuster-Plans, Abwehr ohne Heiler.
-Nächster Schritt: Vorlage an ihn im Loop ausarbeiten (seine Präzisierung zu „alles“ gegen die Rangordnung); dann Code.
-Konzept 09, „Die Zustände je Wirken“.
-
 ## Technische Schuld
 
 Ohne Wirkung im Kampf oder bewusst eingegangen; je Kosten und Auflösungsbedingung.

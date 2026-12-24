@@ -140,16 +140,7 @@ public static partial class StatusHelper
 	/// </summary>
 	internal static bool WalkingDeadIsSecured(IBattleChara darkKnight)
 	{
-		var why = !HasEnemyInWeaponskillReach(darkKnight)
-			? "no enemy in reach of his weaponskills"
-			: IsKeptFromActing(darkKnight)
-			? "he cannot act"
-			: DataCenter.BMRNextDowntimeIn < darkKnight.StatusTime(false, DeathTriggeredStatus) + WalkingDeadSeconds
-			? "a downtime is announced before Walking Dead could end"
-			: !HasHealerReadyFor(darkKnight)
-			? "no healer in reach who can act"
-			: string.Empty;
-
+		var why = WalkingDeadRisk(darkKnight);
 		if (why != _walkingDeadInsecure)
 		{
 			_walkingDeadInsecure = why;
@@ -159,6 +150,20 @@ public static partial class StatusHelper
 		}
 
 		return why.Length == 0;
+	}
+
+	/// <summary>What leaves the healing of <see cref="WalkingDeadIsSecured"/> open; empty when it is secured.</summary>
+	internal static string WalkingDeadRisk(IBattleChara darkKnight)
+	{
+		return !HasEnemyInWeaponskillReach(darkKnight)
+			? "no enemy in reach of his weaponskills"
+			: IsKeptFromActing(darkKnight)
+			? "he cannot act"
+			: DataCenter.BMRNextDowntimeIn < darkKnight.StatusTime(false, DeathTriggeredStatus) + WalkingDeadSeconds
+			? "a downtime is announced before Walking Dead could end"
+			: !HasHealerReadyFor(darkKnight)
+			? "no healer in reach who can act"
+			: string.Empty;
 	}
 
 	private static bool HasHealerReadyFor(IBattleChara member)

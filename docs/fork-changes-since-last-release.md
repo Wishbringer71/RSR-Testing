@@ -14,6 +14,7 @@ What this release changes in the fight. For the whole distance from upstream, se
 - **Dark Knight: Darkside and full MP no longer wait ten seconds into a pull.** In the first four GCDs Edge of Shadow went only after Hard Slash or Unmend, so a pull opened with Unleash or a running combo hit without Darkside and let MP run over. Edge or Flood now goes there too when Darkside is missing or MP would overflow. Against three or more enemies the first one is Flood, and below level 74 the lower versions go.
 - Dark Knight: in a pull, The Blackest Night no longer goes on a pack that is about to die. It now counts each attacker's recent damage only for as long as that enemy still lives. In the measured fights this drops 13 of 29 barriers that ran out unbroken, at the cost of 3 of 38 that broke.
 - Dark Knight: before a pull, The Blackest Night goes only with your tank stance on, and is left out of later countdowns in an area where it ran out unbroken once.
+- **Dark Knight: Living Dead no longer counts as cover for a tankbuster when nobody can heal you afterwards.** With Living Dead up, RSR held every mitigation back, so the hit dropped you to zero and Walking Dead killed you without a healer, without an enemy in reach, or before a downtime. RSR now presses the cheapest set that survives the hit in that case. With the healing secured, or when nothing would survive the hit, it still holds everything back.
 
 ## Summoner
 

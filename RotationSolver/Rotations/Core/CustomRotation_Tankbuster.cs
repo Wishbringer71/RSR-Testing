@@ -67,6 +67,7 @@ public partial class CustomRotation
 
 	// The cast for which the line "no healer alive, nothing held" was written.
 	private static int _unhealedTraced;
+	private static int _livingDeadLeftTraced;
 	private static int _unconfirmedTraced;
 
 
@@ -145,7 +146,11 @@ public partial class CustomRotation
 
 		// Z1 (concept 09, "Die Zustände je Wirken"): an invulnerability over the hit - its status, or the
 		// own press of it - and for this cast no mitigation goes out on top of it (invariant 2).
-		if (InvulnerabilityCovers(cast, true))
+		// Living Dead lets the tank fall to zero: with the healing after it not secured, it covers only a hit no bundle
+		// survives (concept 09, "Totenerweckung als Deckung").
+		var covered = InvulnerabilityCovers(cast, true);
+		var fallRisk = covered ? LivingDeadRisk() : string.Empty;
+		if (covered && fallRisk.Length == 0)
 		{
 			SetPlan(new TankbusterPlan(cast, [], true, true, 0f, Covered: true));
 			return;
@@ -236,9 +241,14 @@ public partial class CustomRotation
 			&& InvulnerabilityReadyBy(cast.Remaining - gcd);
 		if (bestMask >= 0)
 		{
+			TraceLivingDeadLeft(cast, fallRisk);
 			SetPlan(new TankbusterPlan(cast, Pick(candidates, bestMask), false, true, bestAfter, ReprisalKept: reprisalKept));
 			FindNeeded(candidates, bestMask, pending, standing, predicted, budget, slots);
 			_invulnerabilityCanTakeOver = invulnerabilityAvailable;
+		}
+		else if (covered)
+		{
+			SetPlan(new TankbusterPlan(cast, [], true, true, 0f, Covered: true));
 		}
 		else if (invulnerabilityAvailable)
 		{
@@ -757,6 +767,28 @@ public partial class CustomRotation
 		var covered = cast with { Horizon = horizon, Span = 0f };
 		return TankbusterForecast.PlayerInvulnerableThrough(horizon)
 			|| (invulnerability != null && PendingStands(invulnerability.AdjustedID, true, covered, windowCounts));
+	}
+
+	/// <summary>
+	/// Living Dead alone keeps the player alive - no Walking Dead, Undead Rebirth or another tank's invulnerability beside
+	/// it - and the healing Walking Dead would ask for is not secured: why not. Empty otherwise.
+	/// </summary>
+	private static string LivingDeadRisk()
+	{
+		return Player is { } player && StatusHelper.PlayerHasStatus(false, StatusHelper.DeathTriggeredStatus)
+			? StatusHelper.WalkingDeadRisk(player)
+			: string.Empty;
+	}
+
+	private static void TraceLivingDeadLeft(TankbusterForecast.Cast cast, string risk)
+	{
+		if (risk.Length == 0 || _livingDeadLeftTraced == cast.Serial)
+		{
+			return;
+		}
+
+		_livingDeadLeftTraced = cast.Serial;
+		DefenseTrace.Line($"tankbuster #{cast.ActionId}: Living Dead stands, but {risk} - the plan keeps him above zero");
 	}
 
 	/// <summary>
