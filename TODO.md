@@ -144,12 +144,6 @@ mit RSR später, ohne belegten Grund für die Grenze. Nächster Schritt: Verhalt
 
 Vor der ersten Antwort auf eine Sofortaktion im Gebiet rechnet die Webregel mit 0,5 s statt der üblichen 0,6 s; eine Fähigkeit in dieser Lücke verschiebt den GCD um bis zu 0,1 s plus Rest, höchstens einmal je Gebiet (vor allem Magier nach einem gewirkten Opener). Nächster Schritt: Loop zum Fenster des vorigen Gebiets bis zur ersten Messung. Konzept 03, „Weben, Animationssperre und Latenz“.
 
-### Bereit, aber nicht genutzt: ‚not asked‘ trennt Nichtfragen und Ablehnung nach CanUse nicht · N
-
-Die Messzeile nennt „not asked“ auch, wenn `CanUse` zusagte und die Rotation die Aktion danach verwarf. Im Kampf: Ein
-fehlender Burst hinter einer Prüfung nach `CanUse` bleibt unerklärt. Nächster Schritt: eigene Angabe „accepted, not
-taken“ im Loop. Konzept 03, „Bereit, aber nicht genutzt“.
-
 ### Pausen: Abgrenzung allein, Schwelle nach Raidbuffs und Restkampf, Echtzeit, Burst-Aktionen mit dem Verstärker · N
 
 Wer „allein“ ist, steht dreimal verschieden (gebaut: Trust und Duty Support als Gruppe); in der Gruppe gilt die feste

@@ -545,6 +545,13 @@
   "match": "limit break: .* - .*(?:no announced hit|announced hit|pull rule|no healer|about to die|dead to raise)"
  },
  {
+  "id": "accepted-not-taken-named",
+  "archive": "A1452",
+  "kind": "present",
+  "situation": "ready but unused over the fight",
+  "match": "accepted, not taken [0-9]+"
+ },
+ {
   "id": "bell-follow-up-not-chosen",
   "archive": "A1207",
   "kind": "absent",

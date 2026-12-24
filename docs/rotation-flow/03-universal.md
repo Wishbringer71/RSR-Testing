@@ -4623,13 +4623,13 @@ in der Abklinggruppe der GCDs (58; xivapi, 18.12.2026) und fallen unter *GCD-Lee
 Bewegung und Schutz (A960). Grund: Am 20.11.2026 kam Sternensturz in 2 von 11 Fenstern von Drachengeist (Life of the
 Dragon), und die Zeile nannte ihn nicht, weil sie Sprünge ausnahm. Die Ursache stand erst im Mitschnitt: Der Sprung
 wählte eine fernere Puppe, und die Grenze für Sprungangriffe lehnte ihn nach `CanUse` ab, ohne dass die Zeile einen
-Grund sah („Abstand für Sprungangriffe“, *Welches Ziel ein Sprung nimmt*, A961). Eine Ablehnung nach `CanUse` erscheint
-in der Zeile als „not asked“: `CanUse` sagte zu, die Rotation nahm die Aktion danach nicht. Damit steht „not asked“ für
-zwei Lagen – nie gefragt, und gefragt, zugesagt, danach verworfen –, und die zweite ist gerade eine Sperre durch eine
-Prüfung, die die Zeile zeigen soll. *Offen, mit Preis* (TODO,
-„Bereit, aber nicht genutzt: ‚not asked‘ trennt Nichtfragen und Ablehnung nach CanUse nicht“): Konstruktion – eine
-eigene Angabe für „zugesagt, nicht genommen“ mit der Zahl der Zusagen. Preis bis dahin: Ein fehlender Burst hinter einer
-Prüfung nach `CanUse` bleibt unerklärt, wie Sternensturz am 20.11.2026.
+Grund sah („Abstand für Sprungangriffe“, *Welches Ziel ein Sprung nimmt*, A961). Sagt `CanUse` zu
+und nimmt die Rotation die Aktion in diesem Bild trotzdem nicht, zählt die Zeile das eigens: „accepted, not taken“ mit
+der Zahl der Bilder (A1452). „not asked“ heißt damit nur noch, dass die Rotation nie fragte, und eine Sperre hinter der
+Zusage ist als solche zu sehen. Genommen ist eine Aktion, wenn sie in diesem Bild als nächste Aktion oder nächster GCD
+steht; die Zusage an eine Vorausfrage (`ActionTracer.Suppressed`) zählt nicht. *Preis:* Ein Bild, in dem eine andere,
+wichtigere Aktion nach der Zusage gewählt wurde, zählt mit; die Zahl sagt, wo zu suchen ist, nicht, dass dort ein Fehler
+liegt.
 
 - *Anlass:* In seiner Puppensitzung vom 15.11.2026 (Build 9036b6874) kam der erste Burst bei Tänzer, Maschinist und
   Rotmagier 44 bis 73 s nach Kampfbeginn, und die Spur nannte keinen Grund, weil sie nur Entscheidungen der Abwehr
@@ -4691,7 +4691,7 @@ Prüfung nach `CanUse` bleibt unerklärt, wie Sternensturz am 20.11.2026.
 - *Wann gezählt wird:* solange eine Ladung bereit ist und die Aktion nicht kommt. Eine Zeile entsteht nur, wenn die Zeit
   einen GCD übersteigt.
 - *Gründe:* Jede Ablehnung über `ActionTracer.Reject` wird je Aktion gezählt (der Grund ist eine feste Zeichenkette).
-  Fragt die Rotation die Aktion gar nicht, steht „not asked". Die Grundprüfung (`ActionBasicInfo.BasicCheck`) nennt die
+  Fragt die Rotation die Aktion gar nicht, steht „not asked"; sagt `CanUse` zu und kommt sie nicht, „accepted, not taken“. Die Grundprüfung (`ActionBasicInfo.BasicCheck`) nennt die
   Teilprüfung, die abgelehnt hat, als `BasicCheck:<Teil>` – Stufe, Slot, MP, Nutzbarkeitsauskunft des Spiels, benötigter
   oder schon gegebener Status, Combo, Wirkzeit, Prüfung der Aktion, Prüfung der Rotation und die übrigen. Grund (A855):
   Im Upload vom 16.11.2026 abends stand für Geistesgegenwart je Kampf rund hundertmal „BasicCheck“, und welche

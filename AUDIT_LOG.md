@@ -42541,6 +42541,11 @@ bringt als Ruin II (letzte rund 9 s, höchstens 70 Potenz). *Preis:* Zwischen Li
 nur, wenn beim Laden ein Gegner mit der Gruppe kämpft; sonst beginnt der Kampf mit dem ersten, der es tut. Bei unbekanntem Beginn hält die Trankregel nichts zurück, und `CombatTime` zählt ab zwei Minuten. *Verworfen:* rund zwanzig Vergleiche in fremden Rotationen einzeln umzustellen (Pflege gegen Upstream, gleiche Wirkung).
 *Preis:* Von Hand eingetragene Trankzeiten der Churin-Rotationen zählen weiter ab dem Laden. *Prüfgrad:* Code, Compile; nicht beobachtet. *Vorhersage:* Nach einem Laden mitten im Kampf steht „combat joined at plugin load“ in der Spur; nach einem Laden mit einem Rest des Status „combat status on at plugin load“.
 
+### A1452 · Bereit, aber nicht genutzt: zugesagt und nicht genommen als eigene Angabe (24.12.2026)
+
+*Defekt:* Die Messzeile nannte „not asked“ auch, wenn `CanUse` zusagte und eine Prüfung dahinter die Aktion verwarf; Sternensturz am 20.11.2026 blieb deshalb unerklärt. *Geändert:* Sie zählt die Bilder, in denen eine zugesagte Aktion weder nächste Aktion noch nächster GCD wurde, als „accepted, not taken“. Im Kampf ändert sich nichts.
+*Preis:* Bilder, in denen eine wichtigere Aktion gewählt wurde, zählen mit. *Prüfgrad:* Code, Compile. *Vorhersage:* `accepted-not-taken-named`.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

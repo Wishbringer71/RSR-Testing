@@ -132,6 +132,7 @@ internal static partial class ActionUpdater
 			ActionTracer.EndFrame(NextAction);
 			// A923: a stretch with the GCD free and none coming, with what was chosen and refused.
 			GcdIdleWatch.Frame(NextGCDAction);
+			BurstWatch.Chosen(NextAction, NextGCDAction);
 			// A819: True North and the target's status change without a new GCD; the side is asked again each frame.
 			DesiredPositional = CalculateDesiredPositional();
 		}
