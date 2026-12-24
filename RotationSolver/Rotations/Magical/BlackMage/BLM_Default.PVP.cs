@@ -95,8 +95,9 @@ public class BLM_DefaultPVP : BlackMageRotation
 
 		// The health now, not the forecast: the game reads it as the spell goes, and only below half it heals for twice the
 		// damage (concept 25, "PvP: Prüfmittel", A1347).
+		// With both charges full a third would be lost, so it goes at any health (A1513).
 		if (XenoglossyPvP.CanUse(out action, usedUp: true)
-			&& (Player?.GetHealthRatio() < XenoglossyLowHP || Player?.GetHealthRatio() > XenoglossyHighHP
+			&& (XenoglossyPvP.Cooldown.CurrentCharges >= XenoglossyPvP.Cooldown.MaxCharges || Player?.GetHealthRatio() < XenoglossyLowHP || Player?.GetHealthRatio() > XenoglossyHighHP
 				|| (XenoglossyPvP.Target.Target is { } struck && PvPDamageTaken.Kills(XenoglossyPvP.ID, struck))))
 		{
 			return true;

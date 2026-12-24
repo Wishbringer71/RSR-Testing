@@ -804,6 +804,12 @@ public static partial class Watcher
 
 			MaskedCarnivaleHelper.NoteInterrupt(target, action, kinds);
 			OwnHitWatch.Landed(target.GameObjectId, action.RowId, applied);
+			// Level 5 Death has a recast of its own, which bounds its tries.
+			if (!invulnerable && action.AdditionalCooldownGroup == 0 && ActionTooltip.HasLowChance(action.RowId))
+			{
+				OwnHitWatch.Tried(action.RowId, target, damaged || applied);
+			}
+
 			if (againstUndead && TryGetDamageEntry(effect, out var undeadEntry) && ActionEffectReading.IsPlainHit(undeadEntry))
 			{
 				OwnHitWatch.UndeadHit(action.RowId, target, FullAmount(undeadEntry), basePotency, undeadPotency);

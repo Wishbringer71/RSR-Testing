@@ -8,7 +8,7 @@ Erzeugt von `.github/scripts/audit/generate_action_matrix.py` am 2026-12-24; nic
 
 ## Nutzung
 
-direkt: 103 · nur gelesen: 23 · ungenutzt: 11
+direkt: 102 · nur gelesen: 23 · ungenutzt: 12
 
 | Stufe | Aktion | Id | Art | Nutzung |
 |---|---|---|---|---|
@@ -120,7 +120,7 @@ direkt: 103 · nur gelesen: 23 · ungenutzt: 11
 | Job | Sharpened Knife (`SharpenedKnifePvE`) | 11400 | Spell | direkt |
 | Job | Shock Strike (`ShockStrikePvE`) | 11429 | Ability | direkt |
 | Job | Sleep (`SleepPvE`) | 25880 | Spell | direkt |
-| Job | Snort (`SnortPvE`) | 11383 | Spell | direkt |
+| Job | Snort (`SnortPvE`) | 11383 | Spell | ungenutzt |
 | Job | Song of Torment (`SongOfTormentPvE`) | 11386 | Spell | direkt |
 | Job | Sonic Boom (`SonicBoomPvE`) | 18308 | Spell | direkt |
 | Job | Sprint (`SprintPvE`) | 3 | System | direkt |
@@ -195,41 +195,30 @@ direkt: 103 · nur gelesen: 23 · ungenutzt: 11
 | Aktion | Beziehung | zu |
 |---|---|---|
 | Black Knight's Tour | StatusNeed Slow | Bad Breath |
-| Black Knight's Tour | Regel sperrt vorher | Missile |
 | Black Knight's Tour | Regel prüft | White Knight's Tour |
 | Black Knight's Tour | StatusNeed Slow | White Knight's Tour |
 | Blood Drain | Regel sperrt vorher | Goblin Punch |
-| Blood Drain | Regel sperrt vorher | Missile |
-| Bomb Toss | Regel sperrt vorher | Missile |
 | Bomb Toss | Regel prüft | Sharpened Knife |
 | Bristle | Regel prüft | Matra Magic |
 | Bristle | Regel prüft | Song of Torment |
 | Bristle | Regel sperrt vorher | Song of Torment |
 | Deep Clean | StatusNeed Begrimed | Peat Pelt |
-| Dimensional Shift | Regel sperrt vorher | Missile |
 | Divination Rune | Regel sperrt vorher | Goblin Punch |
-| Divination Rune | Regel sperrt vorher | Missile |
 | Divine Cataract | StatusNeed AuspiciousTrance | Status AuspiciousTrance |
 | Drill Cannons | StatusNeed Petrification | Level 5 Petrify |
-| Drill Cannons | Regel sperrt vorher | Missile |
 | Drill Cannons | StatusNeed Petrification_1511 | Status Petrification_1511 |
 | Drill Cannons | StatusNeed Petrification_3007 | Status Petrification_3007 |
 | Drill Cannons | StatusNeed Petrification_4445 | Status Petrification_4445 |
 | Eerie Soundwave | StatusNeed CriticalStrikes_1797 | Status CriticalStrikes_1797 |
 | Eerie Soundwave | StatusNeed VulnerabilityDown | Status VulnerabilityDown |
-| Faze | Regel sperrt vorher | Missile |
 | Faze | Regel prüft | Sharpened Knife |
 | Goblin Punch | StatusNeed MightyGuard | Mighty Guard |
-| Goblin Punch | Regel sperrt vorher | Missile |
 | High Voltage | StatusNeed Dropsy_1736 | Aqua Breath |
-| Launcher | Regel sperrt vorher | Missile |
 | Northerlies | StatusNeed Dropsy_1736 | Aqua Breath |
 | Perpetual Ray | Regel prüft | Sharpened Knife |
 | Phantom Flurry | StatusNeed PhantomFlurry | Phantom Flurry |
-| Revenge Blast | Regel sperrt vorher | Missile |
 | Sharpened Knife | StatusNeed Stun | Bomb Toss |
 | Sharpened Knife | StatusNeed Stun | Faze |
-| Sharpened Knife | Regel sperrt vorher | Missile |
 | Sharpened Knife | Regel prüft | Perpetual Ray |
 | Sharpened Knife | StatusNeed Stun | Perpetual Ray |
 | Sharpened Knife | StatusNeed Stun_1343 | Status Stun_1343 |
@@ -250,8 +239,6 @@ direkt: 103 · nur gelesen: 23 · ungenutzt: 11
 | Sharpened Knife | StatusNeed Stun | Sticky Tongue |
 | Sharpened Knife | StatusNeed Stun | Tatami-gaeshi |
 | Song of Torment | Regel prüft | Bristle |
-| Stotram | Regel sperrt vorher | Missile |
-| Tatami-gaeshi | Regel sperrt vorher | Missile |
 | Tatami-gaeshi | Regel prüft | Sharpened Knife |
 | the Dragon's Voice | StatusNeed DeepFreeze_1731 | the Ram's Voice |
 | the Dragon's Voice | StatusNeed DeepFreeze_1731 | White Death |
@@ -261,13 +248,9 @@ direkt: 103 · nur gelesen: 23 · ungenutzt: 11
 | Ultravibration | StatusNeed DeepFreeze_1731 | the Ram's Voice |
 | Ultravibration | StatusNeed DeepFreeze_1731 | White Death |
 | Whistle | Regel prüft | Triple Trident |
-| White Death | Regel sperrt vorher | Missile |
 | White Death | StatusNeed TouchOfFrost | Status TouchOfFrost |
 | White Knight's Tour | Regel prüft | Black Knight's Tour |
 | White Knight's Tour | StatusNeed Bind | Black Knight's Tour |
-| White Knight's Tour | Regel sperrt vorher | Missile |
-| Wild Rage | Regel sperrt vorher | Missile |
-| 1000 Needles | Regel sperrt vorher | Missile |
 
 ## Wechselwirkungen und Zeit
 
@@ -355,6 +338,7 @@ Maschinelle Liste; die Bewertung je Eintrag steht im Konzept.
 - Right Round (`RightRoundPvE`, Spell): ungenutzt
 - Saintly Beam (`SaintlyBeamPvE`, Spell): nur gelesen
 - Self-destruct (`SelfdestructPvE`, Spell): ungenutzt
+- Snort (`SnortPvE`, Spell): ungenutzt
 - the Dragon's Voice (`TheDragonsVoicePvE`, Spell): nur gelesen
 
 ## Abgleich Wirktext ↔ Code

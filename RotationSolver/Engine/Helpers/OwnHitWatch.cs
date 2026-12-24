@@ -277,6 +277,31 @@ internal static class OwnHitWatch
 		}
 	}
 
+	private static readonly ConcurrentDictionary<(uint Kind, uint Action), int> _inVain = new();
+
+	/// <summary>
+	/// Counts how often in a row an own spell of low chance did nothing to an enemy kind, a miss included: how the game
+	/// answers the failed chance of a spell that puts on a status is not known, so the count, not the answer, bounds the
+	/// tries against an immune kind.
+	/// </summary>
+	internal static void Tried(uint actionId, IBattleChara target, bool worked)
+	{
+		if (target.BaseId == 0)
+		{
+			return;
+		}
+
+		var tries = _inVain.AddOrUpdate((target.BaseId, actionId), worked ? 0 : 1, (_, n) => worked ? 0 : n + 1);
+		DefenseTrace.Line(worked
+			? $"low-chance spell landed: action {actionId} on {target.Name.TextValue} (kind {target.BaseId})"
+			: $"low-chance spell in vain: action {actionId} on {target.Name.TextValue} (kind {target.BaseId}),"
+				+ $" {tries} in a row - each halves what the next is worth against this kind");
+	}
+
+	/// <summary>How often in a row the low-chance spell did nothing to this enemy's kind (concept 01, A1513).</summary>
+	public static int TriesInVain(IBattleChara? target, uint actionId)
+		=> target != null && _inVain.TryGetValue((target.BaseId, actionId), out var tries) ? tries : 0;
+
 	/// <summary>
 	/// Records whether an own spell put a status on one target when it last hit it, for a status that wears off with
 	/// repeated use (Lightheaded): a hit without it says this enemy is immune for now, not its kind.

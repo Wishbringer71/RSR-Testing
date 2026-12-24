@@ -40,7 +40,8 @@ public partial class BlueMageRotation
 	}
 
 	// The current health of the enemies an action reaches as its CanUse chose them. With onlyAffected, an enemy the fixed-or-
-	// lethal class does nothing to - of higher level, or of a kind seen unaffected - adds nothing.
+	// lethal class does nothing to - of higher level, or of a kind seen unaffected - adds nothing, and each try in a row a
+	// spell of low chance did nothing to its kind halves what it adds.
 	private static float HealthReached(IBaseAction action, bool onlyAffected)
 	{
 		var sum = 0f;
@@ -58,7 +59,7 @@ public partial class BlueMageRotation
 				continue;
 			}
 
-			sum += enemy.CurrentHp;
+			sum += onlyAffected ? enemy.CurrentHp / float.Exp2(OwnHitWatch.TriesInVain(enemy, action.ID)) : enemy.CurrentHp;
 		}
 
 		return sum;

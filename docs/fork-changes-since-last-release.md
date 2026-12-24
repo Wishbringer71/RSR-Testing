@@ -162,6 +162,7 @@ recorded cases his own attacks brought most of the healing Walking Dead asks for
 
 ## PvP
 
+- Black Mage: Xenoglossy goes at any health while both charges are full. Dark Knight: Shadowbringer keeps its HP cost while you are falling towards the critical range, unless Dark Arts makes it safe.
 - **Aetherial Manipulation rushes to a friend or a foe**, and **Corps-a-corps is held by the gap closer limit** like
   every other damaging jump.
 - **Guard comes before a shielding Limit Break.** Phalanx, Mesotes, Sky High and Eventide went first wherever "Use Guard below this HP" was reached, spending the gauge on damage Guard would have stopped. They now go first only when you are near death, and otherwise once Guard cannot be used and you are still falling - under Primal Scream's Unguarded as well, where they never went.
@@ -203,6 +204,7 @@ recorded cases his own attacks brought most of the healing Walking Dead asks for
 - **Masked Carnivale: "Apply" keeps the spells every stage needs.** With a full set it overwrote whatever the stage guide does not name, a heal or Flying Sardine included, because the guides take them for granted. Aetheric Mimicry, a heal, a magic and a physical filler and an interrupt are now part of every stage's list, so they stay or are added. Each spell the window would add names the one it replaces before you click.
 - **Blue Mage: Flying Sardine interrupts first, stuns only where they work.** RSR cast Bomb Toss and Faze (2 s) before the instant Flying Sardine, even at enemies immune to stuns. A stun now goes only at an enemy that can be stunned and only when it lands before the cast ends. "Stop an enemy's cast with the job's stun or a sleep (experimental)" uses the stuns of your set before Sleep, against casts the game does not mark interruptible as well.
 - Blue Mage: Moon Flute now waits for the best window within reach instead of taking the first one that pays, and each ability waits for it only as long as that pays. Breath of Magic and Mortal Flame get Bristle and are left alone while another Blue Mage keeps them up. The Rose of Destruction, Protean Wave and Malediction of Water no longer knock enemies out of a pack. As tank or healer, Matra Magic leaves its recast to Dragon Force and Angel's Snack. Quasar goes on a single enemy too, so J Kick jumps less often. Perpetual Ray into Sharpened Knife is used in melee range and dropped if its stun turns out too short.
+- Blue Mage: "Use Low Chance abilities" is on by default. Level 5 Death goes first, then Missile, with Doom and Tail Screw only without Missile in the set, each only where the HP it can take beat the filler, and less and less often against a kind of enemy they do nothing to. Bad Breath lowers the damage of announced hits on the party by default and interrupts casts when Flying Sardine cannot. Blood Drain and Divination Rune wait until the MP for Angel Whisper or White Wind run short. The thresholds for Devour, Missile and MP are gone, and so is Snort as an interrupt, which it is not.
 
 ## Tanks and melee
 

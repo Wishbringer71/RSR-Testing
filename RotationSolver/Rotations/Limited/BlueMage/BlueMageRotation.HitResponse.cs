@@ -3,8 +3,8 @@ namespace RotationSolver.Rotations.Limited.BlueMage;
 public partial class BlueMageRotation
 {
 	/// <summary>
-	/// Flying Sardine stops a cast the game marks interruptible, at once and with "Interrupt enemy casts" on; else a stun of
-	/// the set that can land in time (concept 08, "Der Blaumagier stoppt mit eigenen Zaubern", A1356). Sleep comes after.
+	/// Flying Sardine stops a cast the game marks interruptible, at once and with "Interrupt enemy casts" on; else Bad Breath
+	/// or a stun of the set that can land in time (concept 08, "Der Blaumagier stoppt mit eigenen Zaubern", A1356). Sleep comes after.
 	/// </summary>
 	protected override bool StopEnemyCastByJob(IBattleChara enemy, float left, float lag, out IAction? act)
 	{
@@ -17,7 +17,33 @@ public partial class BlueMageRotation
 			return true;
 		}
 
-		return StunStopsCast(enemy, left, lag, out act);
+		return BadBreathStopsCast(enemy, left, lag, out act) || StunStopsCast(enemy, left, lag, out act);
+	}
+
+	/// <summary>
+	/// Bad Breath, whose text says it interrupts, on a cast the game marks interruptible, when it lands in time: where Flying
+	/// Sardine is not in the set or cannot go (concept 01, "MP, Minderung und Unterbrechung", A1513).
+	/// </summary>
+	private protected bool BadBreathStopsCast(IBattleChara enemy, float left, float lag, out IAction? act)
+	{
+		act = null;
+		var needed = BadBreathPvE.Info.NeededStatusMargin + lag + SleepInterruptWatch.LandingMargin;
+		if (Player is not { } player || !Service.Config.InterruptibleMoreCheck || !enemy.IsCastInterruptible || left <= needed
+			|| StatusHelper.PlayerHasStatus(true, StatusID.Swiftcast) || AreaReachesNewMob(player, BadBreathPvE.Info.EffectRange))
+		{
+			return false;
+		}
+
+		var id = enemy.GameObjectId;
+		if (!BadBreathPvE.CanUse(out act, skipAoeCheck: true, skipTTKCheck: true, skipStatusProvideCheck: true,
+			targetFilter: t => t.GameObjectId == id))
+		{
+			act = null;
+			return false;
+		}
+
+		SleepInterruptWatch.JobStop(enemy, BadBreathPvE, left, needed);
+		return true;
 	}
 
 	/// <summary>

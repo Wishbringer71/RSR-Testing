@@ -828,7 +828,6 @@
   "M9S - Cell targeting logic": "M9S - Zielwahl bei den Zellen",
   "M9S - Only use cleave logic": "M9S - nur Logik für Cleaves nutzen",
   "MP Spending Strategy": "Strategie für die MP",
-  "MP needed to use Blood Drain/Divination Rune for MP gain": "MP-Wert, bis zu dem Blutsauger/Prophezeiungsrune zur MP-Gewinnung genutzt werden",
   "Macro No.": "Makro Nr.",
   "Mage's Ballad Uptime": "Dauer von Ballade des Weisen",
   "Main": "Übersicht",
@@ -851,8 +850,6 @@
   "Melee ranged action offset": "Zusatzabstand für Fernangriffe im Nahkampf",
   "Member Name": "Name des Members",
   "Minimum Fairy Gauge required before prioritizing Fey Union (link)": "Mindeststand des Feenbalkens, bevor Feenbund (Verbindung) Vorrang bekommt",
-  "Minimum HP percent allowed for the use of Devour as a heal": "LP-Prozentwert, bis zu dem Verschlingen als Heilung erlaubt ist",
-  "Minimum HP percent allowed for the use of Missile": "Mindest-LP des Ziels in Prozent, ab denen Rakete erlaubt ist",
   "Minimum HP percent to use Excogitation as a heal instead of a defensive buff": "LP-Prozentwert, unter dem Weise Voraussicht als Heilung statt als Schutzbuff genutzt wird",
   "Minimum HP threshold among party member needed to use Horoscope": "LP-Schwelle eines Gruppenmitglieds für Horoskop",
   "Minimum HP threshold party member needs to be to use Aspected Benefic": "LP-Schwelle eines Gruppenmitglieds für Harmonischer Orbis",
@@ -1558,7 +1555,6 @@
   "Use Sheltron at minimum X Oath to prevent over cap (Set to 0 to disable)": "Schiltron ab diesem Stand des Eidbalkens nutzen, damit er nicht überläuft (0 schaltet das ab)",
   "Use Six-sided Star as the last weaponskill before the target dies or goes untargetable": "Sechsstern-Tritt als letzte Waffenfertigkeit, bevor das Ziel stirbt oder nicht mehr anvisierbar ist",
   "Use Snarl and Challenge based on your HP and your familiar's HP (Crucible only)": "Zähnefletschen und Provozieren nach deinen LP und denen deiner Bestie nutzen (nur Brett der Bestie)",
-  "Use Snort to interrupt": "Nieser zum Unterbrechen nutzen",
   "Use Stardiver while moving": "Sternensturz in Bewegung nutzen",
   "Use Starfall": "Sternenregen nutzen",
   "Use Suspend in combat": "Schweben im Kampf nutzen",
@@ -2779,5 +2775,7 @@
   "In a fight: with an enemy in reach and none on you, Earth's Reply goes at once.\nWhile enemies attack you it waits, because the damage you take raises its healing and damage.\nOff: it goes only at the settings around this one.": "Im Kampf: Steht ein Gegner in Reichweite und greift dich keiner an, geht Echo der Erde sofort.\nSolange dich Gegner angreifen, wartet es, weil der erlittene Schaden seine Heilung und seinen Schaden erhöht.\nAus: Es geht nur nach den Einstellungen daneben.",
   "Dash with En Avant for damage": "Mit En Avant für Schaden vorstürmen",
   "In a fight: RSR dashes 10 yalms forward with En Avant when a charge is to spare; your combo hits harder and opens Saber Dance.\nThe dash can end among enemies.\nOff: you dash yourself, and RSR uses the stronger combo after it.": "Im Kampf: RSR stürmt mit En Avant 10 y vor, wenn eine Ladung übrig ist; deine Kombo trifft härter und öffnet Schwerttanz.\nDer Sprung kann unter Gegnern enden.\nAus: Du springst selbst, und RSR nutzt danach die stärkere Kombo.",
-  "In a fight: Aquaveil frees a party member of a stun, bind or silence, and shields one about to fall. For yourself you have Purify.\nOff: Aquaveil stays for you.": "Im Kampf: Wasserschleier befreit ein Mitglied von Betäubung, Fessel oder Stummheit und schirmt eines ab, das zu fallen droht. Für dich hast du Purifikation.\nAus: Wasserschleier bleibt für dich."
+  "In a fight: Aquaveil frees a party member of a stun, bind or silence, and shields one about to fall. For yourself you have Purify.\nOff: Aquaveil stays for you.": "Im Kampf: Wasserschleier befreit ein Mitglied von Betäubung, Fessel oder Stummheit und schirmt eines ab, das zu fallen droht. Für dich hast du Purifikation.\nAus: Wasserschleier bleibt für dich.",
+  "In a fight: before a hit on the party, Bad Breath lowers the damage of the enemies before you by 10% for 15 s, for one spell of damage.\nOff: only to interrupt a cast.": "Im Kampf: Vor einem Treffer auf die Gruppe senkt Schlechter Atem den Schaden der Gegner vor dir 15 s lang um 10 %, für einen Schadenszauber.\nAus: nur zum Unterbrechen eines Zaubers.",
+  "In a fight: Level 5 Death, Missile, Doom and Tail Screw go where the HP they can take beat the filler.\nEach try without effect halves what the next is worth against that kind of enemy.\nOff: none of them.": "Im Kampf: Todesstufe 5, Rakete, Verhängnis und Schweifschraube gehen, wo die LP, die sie nehmen können, den Füllzauber übertreffen.\nJeder Versuch ohne Wirkung halbiert den Wert des nächsten gegen diese Gegnerart.\nAus: keiner davon."
 }

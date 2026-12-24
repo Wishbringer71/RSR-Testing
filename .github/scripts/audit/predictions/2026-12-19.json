@@ -650,6 +650,13 @@
   "match": "the stun held \\(\\d+\\)"
  },
  {
+  "id": "low-chance-counted",
+  "archive": "A1513",
+  "kind": "present",
+  "situation": "low-chance spell",
+  "match": "low-chance spell (landed|in vain): action \\d+ on"
+ },
+ {
   "id": "bell-follow-up-not-chosen",
   "archive": "A1207",
   "kind": "absent",

@@ -15,6 +15,15 @@ are not reconstructed here.
 
 ## Unreleased
 
+### Removed in RotationSolver: `BLU_Reborn.DevourHealThreshold`, `BLU_Reborn.TheMissileKnowsWhereItIs`, `BLU_Reborn.MPGainNeed`, `BLU_Reborn.UseSnort`
+
+Devour's threshold had no effect, Missile and the spells that restore MP now go by what they are worth in the fight, and
+Snort does not interrupt.
+
+### Changed in RotationSolver: `BLU_Reborn.UseBadBreath`, `BLU_Reborn.LowChance`
+
+Both are on by default. A saved value stays.
+
 ### Removed in RotationSolver: `BlueMageRotation.MoonFluteWindowWorth`, `BlueMageRotation.BurstHoldCostPerSecond`
 
 The Moon Flute is planned over every start within Waxing's length instead of judged at the current GCD only, inside the

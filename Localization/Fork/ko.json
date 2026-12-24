@@ -828,7 +828,6 @@
   "M9S - Cell targeting logic": "M9S - 파탈 감옥 대상 지정 로직",
   "M9S - Only use cleave logic": "M9S - Cleave 로직만 사용",
   "MP Spending Strategy": "MP 소비 방식",
-  "MP needed to use Blood Drain/Divination Rune for MP gain": "MP 회복용으로 흡혈/마법의 룬을 사용할 MP 기준",
   "Macro No.": "매크로 번호",
   "Mage's Ballad Uptime": "현인의 담시곡 유지 시간",
   "Main": "메인",
@@ -851,8 +850,6 @@
   "Melee ranged action offset": "근접 직업의 원거리 기술 추가 거리",
   "Member Name": "멤버 이름",
   "Minimum Fairy Gauge required before prioritizing Fey Union (link)": "요정의 결합(연결)을 우선하는 데 필요한 최소 요정 에테르",
-  "Minimum HP percent allowed for the use of Devour as a heal": "포식을 회복용으로 사용할 최소 HP 비율",
-  "Minimum HP percent allowed for the use of Missile": "미사일을 사용할 최소 HP 비율",
   "Minimum HP percent to use Excogitation as a heal instead of a defensive buff": "심모원려책을 방어 버프가 아니라 회복기로 사용할 최소 HP 비율",
   "Minimum HP threshold among party member needed to use Horoscope": "별점운을 사용할 파티원의 최소 HP 기준",
   "Minimum HP threshold party member needs to be to use Aspected Benefic": "별읽기: 베네피크를 사용할 파티원의 최소 HP 기준",
@@ -1558,7 +1555,6 @@
   "Use Sheltron at minimum X Oath to prevent over cap (Set to 0 to disable)": "충의 넘침을 막기 위해 방벽을 사용할 최소 충의 (0이면 사용 안 함)",
   "Use Six-sided Star as the last weaponskill before the target dies or goes untargetable": "대상이 죽거나 대상 지정이 불가능해지기 전 마지막 무기 기술로 육합성도각 사용",
   "Use Snarl and Challenge based on your HP and your familiar's HP (Crucible only)": "자신과 사역마수의 HP에 따라 시선 끌기와 도발하기 사용 (마수 시련장 전용)",
-  "Use Snort to interrupt": "콧김을 시전 차단용으로 사용",
   "Use Stardiver while moving": "이동 중 천체 강하 사용",
   "Use Starfall": "운석 사용",
   "Use Suspend in combat": "전투 중 부유 사용",
@@ -2779,5 +2775,7 @@
   "In a fight: with an enemy in reach and none on you, Earth's Reply goes at once.\nWhile enemies attack you it waits, because the damage you take raises its healing and damage.\nOff: it goes only at the settings around this one.": "전투 중: 사거리 안에 적이 있고 아무도 나를 노리지 않으면 금강전륜을 바로 사용합니다.\n공격받는 동안에는 받은 피해가 회복량과 피해를 높이므로 기다립니다.\n끔: 주변 설정에 따를 때만 사용합니다.",
   "Dash with En Avant for damage": "피해를 위해 앞걸음으로 돌진",
   "In a fight: RSR dashes 10 yalms forward with En Avant when a charge is to spare; your combo hits harder and opens Saber Dance.\nThe dash can end among enemies.\nOff: you dash yourself, and RSR uses the stronger combo after it.": "전투 중: 충전이 남으면 앞걸음으로 10m 돌진합니다. 콤보가 강해지고 검무를 쓸 수 있게 됩니다.\n적들 사이에서 멈출 수 있습니다.\n끔: 직접 돌진하면 RSR이 이후 강화된 콤보를 사용합니다.",
-  "In a fight: Aquaveil frees a party member of a stun, bind or silence, and shields one about to fall. For yourself you have Purify.\nOff: Aquaveil stays for you.": "전투 중: 물의 장막으로 파티원의 기절, 속박, 침묵을 해제하고 쓰러지기 직전의 파티원을 보호합니다. 자신에게는 정화가 있습니다.\n끔: 물의 장막을 자신을 위해 남겨 둡니다."
+  "In a fight: Aquaveil frees a party member of a stun, bind or silence, and shields one about to fall. For yourself you have Purify.\nOff: Aquaveil stays for you.": "전투 중: 물의 장막으로 파티원의 기절, 속박, 침묵을 해제하고 쓰러지기 직전의 파티원을 보호합니다. 자신에게는 정화가 있습니다.\n끔: 물의 장막을 자신을 위해 남겨 둡니다.",
+  "In a fight: before a hit on the party, Bad Breath lowers the damage of the enemies before you by 10% for 15 s, for one spell of damage.\nOff: only to interrupt a cast.": "전투 중: 파티가 공격받기 전에 역한 입냄새로 앞쪽 적의 피해를 15초 동안 10% 낮춥니다. 공격 마법 한 번을 대신합니다.\n끔: 시전을 끊을 때만 사용합니다.",
+  "In a fight: Level 5 Death, Missile, Doom and Tail Screw go where the HP they can take beat the filler.\nEach try without effect halves what the next is worth against that kind of enemy.\nOff: none of them.": "전투 중: 레벨 5 데스, 미사일, 죽음의 선고, 꼬리 후려치기를 깎을 수 있는 HP가 기본 공격 마법보다 클 때 사용합니다.\n효과가 없을 때마다 그 종류의 적에게 다음 시도의 가치를 절반으로 봅니다.\n끔: 모두 사용하지 않습니다."
 }

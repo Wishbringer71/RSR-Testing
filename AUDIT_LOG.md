@@ -42972,6 +42972,17 @@ Konzept 03 den Anfang des Punkts „Wann“ entfernt (mein Bearbeitungsskript er
 *Vorhersage:* Im ACT-Mitschnitt mit eigenem Gelehrten folgt auf jedes Deployment Tactics (3585) binnen 2,5 s mindestens eine Zeile 26 von Galvanize auf einem anderen Mitglied. Als Blaumagier steht außerhalb des Kampfes „blue mage set: no slot for …“ oder „every learned spell of value has its slot“ im `DefenseTrace.log`, solange der Spieler das Set nicht selbst ändert.
 *Prüfgrad:* Messung an Mitschnitten, statisch, Compile. Die Regel lief nicht im Spiel.
 
+### A1513 · Einstellungen von PvP, Masked Carnivale, Blaumagier und Beastmaster eingeordnet; Blaumagier: Zauber mit geringer Chance nach Wert (24.12.2026)
+
+*Umfang:* 32 von 32 PvP-Einstellungen der eigenen Rotationen, 20 von 20 der Seite PvP, 13 von 13 des Masked Carnivale, 13 von 13 des Blaumagiers, 25 von 25 des Beastmasters (Konzept 18, „PvP, Masked Carnivale, Blaumagier, Beastmaster“).
+*Befund:* (1) Die Schwelle für Verschlingen hatte keine Wirkung: Der Zustand hält 15 s, der Zauber lädt 60 s. (2) Rakete ging nur auf Ziele über 60 % LP, obwohl sie die Hälfte der aktuellen LP nimmt. (3) Bis 5000 MP ging jeder Füllzauber an Blutsauger (50 Potenz statt 210), auch mit bereitem Klartraum. (4) Nieser zum Unterbrechen: Der Wirktext nennt nur 20 Yalm Rückstoß. (5) Schlechter Atem unterbricht laut Wirktext, wurde dafür nie benutzt und stand als Minderung ab Werk aus. (6) Von den Zaubern mit geringer Chance ging Verhängnis (33 %) vor Todesstufe 5 (90 %), keiner nach Wert, ab Werk keiner. (7) PvP: Zwischen den Schwellen blieb Xenoglossy mit zwei vollen Ladungen liegen, je 15 s 12.000 Schaden und 6.000 Heilung. (8) PvP: Shadowbringer nahm 12.000 LP auch dann, wenn der Verlauf in die kritische Klasse führte.
+*Behoben:* (1)–(4) Einstellungen entfernt, Rakete geht nach Wert, MP-Zauber erst unter den Kosten von Engelsflüstern, Weißem Wind und Füllzauber ohne Klartraum. (5) Ab Werk an, nicht über einen liegenden Zustand; dazu Unterbrechung nach der Spucksardine, wenn er rechtzeitig landet. (6) Reihenfolge Todesstufe 5, Rakete, ohne Rakete Verhängnis und Schweifschraube, je nur über dem Füllschaden; jeder Versuch ohne Wirkung halbiert den Wert des nächsten gegen die Art; ab Werk an. (7) Bei vollen Ladungen immer. (8) Wartet, außer unter Dark Arts.
+*Verworfen:* fester Abbruch nach zwei Fehlversuchen (gibt einen anfälligen Boss gegen Verhängnis in 45 %, gegen Schweifschraube in 72 % der Fälle auf); die Trefferquote als Zahl; MP ab der Hälfte auffüllen, wie das Wiki rät: Schallwelle kostet kaum mehr, als die Erholung bringt.
+*Preis:* gegen eine immune Art ein GCD, ohne Rakete im Set bis zu neun an einem Boss von 300 Füllzaubern; Schlechter Atem kostet je angekündigtem Treffer einen GCD Schaden.
+*Unbelegt:* wie das Spiel eine verfehlte Chance bei Verhängnis und Petrifikation meldet; die Trefferquoten sind Messungen von Spielern.
+*Vorhersage:* `low-chance-counted`: In einem Kampf als Blaumagier folgt auf jeden dieser Zauber eine Zeile „low-chance spell landed“ oder „low-chance spell in vain“.
+*Prüfgrad:* statisch, Compile, Wirktexte. Im Spiel nicht beobachtet: Kein Mitschnitt enthält einen eigenen Blaumagier oder eine PvP-Partie.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

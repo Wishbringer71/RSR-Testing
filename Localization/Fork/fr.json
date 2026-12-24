@@ -828,7 +828,6 @@
   "M9S - Cell targeting logic": "M9S - logique de ciblage des Cells",
   "M9S - Only use cleave logic": "M9S - N'utiliser que la logique de cleave",
   "MP Spending Strategy": "Stratégie de dépense des PM",
-  "MP needed to use Blood Drain/Divination Rune for MP gain": "Seuil de PM pour utiliser Suceur de sang/Rune de malice afin de récupérer des PM",
   "Macro No.": "Macro n°",
   "Mage's Ballad Uptime": "Durée active de Ballade du mage",
   "Main": "Principal",
@@ -851,8 +850,6 @@
   "Melee ranged action offset": "Écart pour l'attaque à distance en mêlée",
   "Member Name": "Nom du membre",
   "Minimum Fairy Gauge required before prioritizing Fey Union (link)": "Jauge d'éther féerique minimum avant de privilégier Union féérique (lien)",
-  "Minimum HP percent allowed for the use of Devour as a heal": "Pourcentage de PV minimum autorisé pour utiliser Dévoration comme soin",
-  "Minimum HP percent allowed for the use of Missile": "Pourcentage de PV minimum autorisé pour utiliser Missile",
   "Minimum HP percent to use Excogitation as a heal instead of a defensive buff": "Pourcentage de PV minimum pour utiliser Traité de l'excogitation comme soin plutôt que comme buff défensif",
   "Minimum HP threshold among party member needed to use Horoscope": "Seuil de PV minimum d'un équipier pour utiliser Horoscope",
   "Minimum HP threshold party member needs to be to use Aspected Benefic": "Seuil de PV minimum de l'équipier pour utiliser Bienfaisance aspectée",
@@ -1558,7 +1555,6 @@
   "Use Sheltron at minimum X Oath to prevent over cap (Set to 0 to disable)": "Utiliser Schiltron à partir de X de Jauge du serment pour éviter le surplus (mettre 0 pour désactiver)",
   "Use Six-sided Star as the last weaponskill before the target dies or goes untargetable": "Utiliser Étoile à six branches comme dernière technique d'arme avant que la cible meure ou devienne inciblable",
   "Use Snarl and Challenge based on your HP and your familiar's HP (Crucible only)": "Utiliser Ordre de provocation et Provoquer selon vos PV et ceux de votre bête (Dédale uniquement)",
-  "Use Snort to interrupt": "Utiliser Souffle nasal pour interrompre",
   "Use Stardiver while moving": "Utiliser Plongeon céleste en déplacement",
   "Use Starfall": "Utiliser Météorites",
   "Use Suspend in combat": "Utiliser Flottement en combat",
@@ -2779,5 +2775,7 @@
   "In a fight: with an enemy in reach and none on you, Earth's Reply goes at once.\nWhile enemies attack you it waits, because the damage you take raises its healing and damage.\nOff: it goes only at the settings around this one.": "En combat : si un ennemi est à portée et qu'aucun ne vous vise, Cercles de terre part aussitôt.\nTant que des ennemis vous attaquent, il attend, car les dégâts subis augmentent ses soins et ses dégâts.\nDésactivé : il ne suit que les réglages voisins.",
   "Dash with En Avant for damage": "Foncer avec En avant pour les dégâts",
   "In a fight: RSR dashes 10 yalms forward with En Avant when a charge is to spare; your combo hits harder and opens Saber Dance.\nThe dash can end among enemies.\nOff: you dash yourself, and RSR uses the stronger combo after it.": "En combat : RSR avance de 10 m avec En avant s'il reste une charge ; votre combo frappe plus fort et ouvre Danse du sabre.\nLe bond peut finir parmi les ennemis.\nDésactivé : vous bondissez vous-même, puis RSR utilise le combo renforcé.",
-  "In a fight: Aquaveil frees a party member of a stun, bind or silence, and shields one about to fall. For yourself you have Purify.\nOff: Aquaveil stays for you.": "En combat : Aquavoile libère un équipier d'un étourdissement, d'une entrave ou d'un silence, et protège celui qui va tomber. Vous gardez Dépuration.\nDésactivé : Aquavoile reste pour vous."
+  "In a fight: Aquaveil frees a party member of a stun, bind or silence, and shields one about to fall. For yourself you have Purify.\nOff: Aquaveil stays for you.": "En combat : Aquavoile libère un équipier d'un étourdissement, d'une entrave ou d'un silence, et protège celui qui va tomber. Vous gardez Dépuration.\nDésactivé : Aquavoile reste pour vous.",
+  "In a fight: before a hit on the party, Bad Breath lowers the damage of the enemies before you by 10% for 15 s, for one spell of damage.\nOff: only to interrupt a cast.": "En combat : avant un coup sur l'équipe, Mauvaise haleine réduit de 10 % pendant 15 s les dégâts des ennemis devant vous, au prix d'un sort offensif.\nDésactivé : seulement pour interrompre une incantation.",
+  "In a fight: Level 5 Death, Missile, Doom and Tail Screw go where the HP they can take beat the filler.\nEach try without effect halves what the next is worth against that kind of enemy.\nOff: none of them.": "En combat : Mort niveau 5, Missile, Glas et Queue forante servent quand les PV qu'ils peuvent retirer dépassent le sort de base.\nChaque essai sans effet divise par deux la valeur du suivant contre ce type d'ennemi.\nDésactivé : aucun d'eux."
 }

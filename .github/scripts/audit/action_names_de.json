@@ -2236,6 +2236,102 @@
       "kind": "action",
       "source": "game data, xivapi v2 Action 14414 language=de, 2026-12-24",
       "note": "Duty action against Agrias (Konzept 03, \"Sonderaktionen und Ausnahmen einzelner Kämpfe\")."
+    },
+    {
+      "de": "Blutsauger",
+      "en": "Blood Drain",
+      "identifier": "BloodDrainPvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 11395 language=de, 2026-12-24",
+      "note": "Blue Mage (Konzept 01, BLU)."
+    },
+    {
+      "de": "Prophezeiungsrune",
+      "en": "Divination Rune",
+      "identifier": "DivinationRunePvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 34572 language=de, 2026-12-24",
+      "note": "Blue Mage (Konzept 01, BLU)."
+    },
+    {
+      "de": "Schlechter Atem",
+      "en": "Bad Breath",
+      "identifier": "BadBreathPvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 11388 language=de, 2026-12-24",
+      "note": "Blue Mage (Konzept 01, BLU)."
+    },
+    {
+      "de": "Rakete",
+      "en": "Missile",
+      "identifier": "MissilePvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 11405 language=de, 2026-12-24",
+      "note": "Blue Mage (Konzept 01, BLU)."
+    },
+    {
+      "de": "Engelsflüstern",
+      "en": "Angel Whisper",
+      "identifier": "AngelWhisperPvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 18317 language=de, 2026-12-24",
+      "note": "Blue Mage (Konzept 01, BLU)."
+    },
+    {
+      "de": "Weißer Wind",
+      "en": "White Wind",
+      "identifier": "WhiteWindPvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 11406 language=de, 2026-12-24",
+      "note": "Blue Mage (Konzept 01, BLU)."
+    },
+    {
+      "de": "Nieser",
+      "en": "Snort",
+      "identifier": "SnortPvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 11383 language=de, 2026-12-24",
+      "note": "Blue Mage (Konzept 01, BLU)."
+    },
+    {
+      "de": "Todesstufe 5",
+      "en": "Level 5 Death",
+      "identifier": "Level5DeathPvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 18312 language=de, 2026-12-24",
+      "note": "Blue Mage (Konzept 01, BLU)."
+    },
+    {
+      "de": "Verhängnis",
+      "en": "Doom",
+      "identifier": "DoomPvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 11416 language=de, 2026-12-24",
+      "note": "Blue Mage (Konzept 01, BLU)."
+    },
+    {
+      "de": "Schweifschraube",
+      "en": "Tail Screw",
+      "identifier": "TailScrewPvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 11413 language=de, 2026-12-24",
+      "note": "Blue Mage (Konzept 01, BLU)."
+    },
+    {
+      "de": "Proteische Welle",
+      "en": "Protean Wave",
+      "identifier": "ProteanWavePvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 18296 language=de, 2026-12-24",
+      "note": "Blue Mage (Konzept 01, BLU)."
+    },
+    {
+      "de": "Verfluchung des Wassers",
+      "en": "Malediction of Water",
+      "identifier": "MaledictionOfWaterPvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 23283 language=de, 2026-12-24",
+      "note": "Blue Mage (Konzept 01, BLU)."
     }
   ]
 }

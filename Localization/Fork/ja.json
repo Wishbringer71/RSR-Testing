@@ -828,7 +828,6 @@
   "M9S - Cell targeting logic": "M9S - Cellのターゲットロジック",
   "M9S - Only use cleave logic": "M9S - Cleaveロジックだけを使う",
   "MP Spending Strategy": "MPの使い方",
-  "MP needed to use Blood Drain/Divination Rune for MP gain": "MP回復のために吸血／魔のルーンを使うMPのしきい値",
   "Macro No.": "マクロ番号",
   "Mage's Ballad Uptime": "賢人のバラードの継続時間",
   "Main": "メイン",
@@ -851,8 +850,6 @@
   "Melee ranged action offset": "近接ジョブの遠隔攻撃のオフセット",
   "Member Name": "メンバー名",
   "Minimum Fairy Gauge required before prioritizing Fey Union (link)": "フェイユニオン（リンク）を優先し始めるフェアリーゲージの最小値",
-  "Minimum HP percent allowed for the use of Devour as a heal": "捕食を回復として使う自分のHPのしきい値（%）",
-  "Minimum HP percent allowed for the use of Missile": "ミサイルを使うターゲットのHPの下限（%）",
   "Minimum HP percent to use Excogitation as a heal instead of a defensive buff": "防御バフではなく回復として深謀遠慮の策を使うHP（%）",
   "Minimum HP threshold among party member needed to use Horoscope": "ホロスコープを使うパーティメンバーのHPしきい値",
   "Minimum HP threshold party member needs to be to use Aspected Benefic": "アスペクト・ベネフィクを使うパーティメンバーのHPしきい値",
@@ -1558,7 +1555,6 @@
   "Use Sheltron at minimum X Oath to prevent over cap (Set to 0 to disable)": "オウスのあふれを防ぐため、オウスがこの値以上ならシェルトロンを使う（0で無効）",
   "Use Six-sided Star as the last weaponskill before the target dies or goes untargetable": "ターゲットが倒れるかターゲット不可になる前の最後のウェポンスキルとして六合星導脚を使う",
   "Use Snarl and Challenge based on your HP and your familiar's HP (Crucible only)": "自分とペットのHPに応じて「ひきつけろ」と「ちょうはつ」を使う（闘獣練のみ）",
-  "Use Snort to interrupt": "鼻息を詠唱中断に使う",
   "Use Stardiver while moving": "移動中にスターダイバーを使う",
   "Use Starfall": "「いんせき」を使う",
   "Use Suspend in combat": "戦闘中に「ふゆう」を使う",
@@ -2779,5 +2775,7 @@
   "In a fight: with an enemy in reach and none on you, Earth's Reply goes at once.\nWhile enemies attack you it waits, because the damage you take raises its healing and damage.\nOff: it goes only at the settings around this one.": "戦闘中：射程内に敵がいて、誰にも狙われていなければ、金剛転輪をすぐに使います。\n攻撃されている間は、受けたダメージで回復量と威力が上がるため待ちます。\nオフ：隣の設定に従う場合だけ使います。",
   "Dash with En Avant for damage": "ダメージのためにアン・アヴァンで前進する",
   "In a fight: RSR dashes 10 yalms forward with En Avant when a charge is to spare; your combo hits harder and opens Saber Dance.\nThe dash can end among enemies.\nOff: you dash yourself, and RSR uses the stronger combo after it.": "戦闘中：チャージに余裕があればアン・アヴァンで10m前進します。コンボが強化され、剣の舞いが使えるようになります。\n敵の中に飛び込むことがあります。\nオフ：前進は自分で行い、その後RSRが強化コンボを使います。",
-  "In a fight: Aquaveil frees a party member of a stun, bind or silence, and shields one about to fall. For yourself you have Purify.\nOff: Aquaveil stays for you.": "戦闘中：アクアヴェールで仲間のスタン・バインド・沈黙を解除し、倒れそうな仲間をバリアで守ります。自分には「浄化」があります。\nオフ：アクアヴェールは自分用に残します。"
+  "In a fight: Aquaveil frees a party member of a stun, bind or silence, and shields one about to fall. For yourself you have Purify.\nOff: Aquaveil stays for you.": "戦闘中：アクアヴェールで仲間のスタン・バインド・沈黙を解除し、倒れそうな仲間をバリアで守ります。自分には「浄化」があります。\nオフ：アクアヴェールは自分用に残します。",
+  "In a fight: before a hit on the party, Bad Breath lowers the damage of the enemies before you by 10% for 15 s, for one spell of damage.\nOff: only to interrupt a cast.": "戦闘中：パーティへの攻撃の前に、臭い息で前方の敵の与ダメージを15秒間10%下げます。攻撃魔法1回分と引き換えです。\nオフ：詠唱の中断にだけ使います。",
+  "In a fight: Level 5 Death, Missile, Doom and Tail Screw go where the HP they can take beat the filler.\nEach try without effect halves what the next is worth against that kind of enemy.\nOff: none of them.": "戦闘中：レベル5デス、ミサイル、死の宣告、テールスクリューを、奪えるHPが通常の攻撃魔法を上回る場合に使います。\n効果がなかった試行のたびに、その種類の敵への次の価値を半分に見積もります。\nオフ：どれも使いません。"
 }

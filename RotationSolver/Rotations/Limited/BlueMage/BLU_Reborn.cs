@@ -17,14 +17,13 @@ public sealed partial class BLU_Reborn : BlueMageRotation
 	[RotationConfig(CombatType.PvE, Name = "Use Transfusion to heal")]
 	public bool UseTransfusion { get; set; } = false;
 
-	[RotationConfig(CombatType.PvE, Name = "Use Snort to interrupt")]
-	public bool UseSnort { get; set; } = false;
+	[RotationConfig(CombatType.PvE, Name = "Use Bad Breath for AOE mitigation",
+		Tooltip = "In a fight: before a hit on the party, Bad Breath lowers the damage of the enemies before you by 10% for 15 s, for one spell of damage.\nOff: only to interrupt a cast.")]
+	public bool UseBadBreath { get; set; } = true;
 
-	[RotationConfig(CombatType.PvE, Name = "Use Bad Breath for AOE mitigation")]
-	public bool UseBadBreath { get; set; } = false;
-
-	[RotationConfig(CombatType.PvE, Name = "Use Low Chance abilities")]
-	public bool LowChance { get; set; } = false;
+	[RotationConfig(CombatType.PvE, Name = "Use Low Chance abilities",
+		Tooltip = "In a fight: Level 5 Death, Missile, Doom and Tail Screw go where the HP they can take beat the filler.\nEach try without effect halves what the next is worth against that kind of enemy.\nOff: none of them.")]
+	public bool LowChance { get; set; } = true;
 
 	[RotationConfig(CombatType.PvE, Name = "Use Wild Rage for damage",
 		Tooltip = "In a fight: Wild Rage hits a pack at the HP cost its effect text states. Skipped as tank or healer, and while a hit is announced.")]
@@ -40,19 +39,6 @@ public sealed partial class BLU_Reborn : BlueMageRotation
 			+ "learned spells it can cast, like Sonic Boom.\nOnce you change the set yourself, RSR leaves it "
 			+ "alone.\nOff: your set stays as you made it.")]
 	public bool ImproveBlueMageSet { get; set; } = true;
-
-	[Range(0, 1, ConfigUnitType.Percent)]
-	[RotationConfig(CombatType.PvE, Name = "Minimum HP percent allowed for the use of Devour as a heal")]
-	public float DevourHealThreshold { get; set; } = 0.6f;
-
-	[Range(0, 1, ConfigUnitType.Percent)]
-	[RotationConfig(CombatType.PvE, Name = "Minimum HP percent allowed for the use of Missile")]
-	public float TheMissileKnowsWhereItIs { get; set; } = 0.6f;
-
-	[Range(0, 10000, ConfigUnitType.None, 100)]
-	[RotationConfig(CombatType.PvE, Name = "MP needed to use Blood Drain/Divination Rune for MP gain")]
-
-	public float MPGainNeed { get; set; } = 5000;
 
 	/// <inheritdoc/>
 	// A576: out of combat whether RSR is on or not - before, only in the 30 s after a fight until RSR turned itself off.
@@ -318,15 +304,8 @@ public sealed partial class BLU_Reborn : BlueMageRotation
 
 		foreach (var enemy in DataCenter.InterruptCandidates)
 		{
-			if (StunStopsCast(enemy, enemy.TotalCastTime - enemy.CurrentCastTime, StopLag(), out act))
-			{
-				return true;
-			}
-		}
-
-		if (UseSnort)
-		{
-			if (SnortPvE.CanUse(out act))
+			if (BadBreathStopsCast(enemy, enemy.TotalCastTime - enemy.CurrentCastTime, StopLag(), out act)
+				|| StunStopsCast(enemy, enemy.TotalCastTime - enemy.CurrentCastTime, StopLag(), out act))
 			{
 				return true;
 			}
@@ -471,7 +450,9 @@ public sealed partial class BLU_Reborn : BlueMageRotation
 	{
 		if (UseBadBreath)
 		{
-			if (BadBreathPvE.CanUse(out act, targetOverride: TargetType.HighHP, skipAoeCheck: true))
+			// Whether two Blue Mages' damage downs add up is not known: one is enough.
+			if (BadBreathPvE.CanUse(out act, targetOverride: TargetType.HighHP, skipAoeCheck: true,
+				targetFilter: static t => !t.HasStatus(false, StatusID.Malodorous)))
 			{
 				return true;
 			}

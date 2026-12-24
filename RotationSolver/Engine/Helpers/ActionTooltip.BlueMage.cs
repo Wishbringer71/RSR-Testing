@@ -90,4 +90,8 @@ internal static partial class ActionTooltip
 
 	/// <summary>Whether the text says the action's stun lands on a target that resists stuns (Perpetual Ray).</summary>
 	public static bool IgnoresStunResistance(uint actionId) => Text(actionId).Contains("Ignores target's Stun resistance", StringComparison.Ordinal);
+
+	/// <summary>Whether the text of <paramref name="actionId"/> calls its chance to land low.</summary>
+	public static bool HasLowChance(uint actionId)
+		=> Text(actionId).Contains("Chance of successful attack is low", StringComparison.Ordinal);
 }

@@ -429,7 +429,6 @@
   "Lower HP threshold you need to be to use Xenoglossy as a heal oGCD": "将异言作为治疗 oGCD 使用：自身 HP 须低于此值",
   "M9S - Cell targeting logic": "M9S - 致命棘狱目标逻辑",
   "MP Spending Strategy": "MP 消耗策略",
-  "MP needed to use Blood Drain/Divination Rune for MP gain": "为恢复 MP 而使用吸血/魔之符文的 MP 阈值",
   "Mage's Ballad Uptime": "贤者的叙事谣持续时间",
   "Max distance you can be from target for Phantom Kick use (Danger, you will die)": "使用踢击时与目标的最大距离（危险，你会死）",
   "Max distance you can be from the boss for Primal Rend use (Danger, setting too high will get you killed)": "使用蛮荒崩裂时与 Boss 的最大距离（危险，设得过高会害死你）",
@@ -438,8 +437,6 @@
   "Max distance you need to be from the target for Stardiver useage": "使用坠星冲时与目标的最大距离",
   "Meikyo Shisui countdown timing.": "明镜止水倒计时时机。",
   "Minimum Fairy Gauge required before prioritizing Fey Union (link)": "优先使用异想的融光（连接）所需的最低异想以太",
-  "Minimum HP percent allowed for the use of Devour as a heal": "将捕食作为治疗使用的自身 HP 百分比阈值",
-  "Minimum HP percent allowed for the use of Missile": "允许使用导弹的目标最低 HP 百分比",
   "Minimum HP percent to use Excogitation as a heal instead of a defensive buff": "将深谋远虑之策用作治疗而非防御增益的 HP 百分比阈值",
   "Minimum HP threshold among party member needed to use Horoscope": "使用天宫图所需的队员 HP 阈值",
   "Minimum HP threshold party member needs to be to use Aspected Benefic": "使用吉星相位所需的队员 HP 阈值",
@@ -748,7 +745,6 @@
   "Use Sheltron at minimum X Oath to prevent over cap (Set to 0 to disable)": "忠义达到 X 点时使用盾阵以防溢出（设为 0 可禁用）",
   "Use Six-sided Star as the last weaponskill before the target dies or goes untargetable": "在目标死亡或变为不可选中前，将六合星导脚作为最后一个战技使用",
   "Use Snarl and Challenge based on your HP and your familiar's HP (Crucible only)": "根据你和魔兽的 HP 使用吸引注意和挑衅（仅限斗兽奇弈）",
-  "Use Snort to interrupt": "使用鼻息打断咏唱",
   "Use Stardiver while moving": "移动时使用坠星冲",
   "Use Starfall": "使用陨石",
   "Use Suspend in combat": "战斗中使用浮空",
@@ -1928,5 +1924,7 @@
   "In a fight: with an enemy in reach and none on you, Earth's Reply goes at once.\nWhile enemies attack you it waits, because the damage you take raises its healing and damage.\nOff: it goes only at the settings around this one.": "战斗中：范围内有敌人且没有敌人以你为目标时，立即使用金刚转轮。\n受到攻击期间会等待，因为承受的伤害会提高其治疗量和伤害。\n关闭：仅按相邻的设置使用。",
   "Dash with En Avant for damage": "为了伤害使用前冲步突进",
   "In a fight: RSR dashes 10 yalms forward with En Avant when a charge is to spare; your combo hits harder and opens Saber Dance.\nThe dash can end among enemies.\nOff: you dash yourself, and RSR uses the stronger combo after it.": "战斗中：有多余充能时使用前冲步向前突进10米；连击更强并可发动剑舞。\n突进可能停在敌人之中。\n关闭：由你自己突进，之后RSR使用强化连击。",
-  "In a fight: Aquaveil frees a party member of a stun, bind or silence, and shields one about to fall. For yourself you have Purify.\nOff: Aquaveil stays for you.": "战斗中：用水流幕解除队友的眩晕、止步或沉默，并为即将倒下的队友提供护盾。自己可用净化。\n关闭：水流幕留给自己。"
+  "In a fight: Aquaveil frees a party member of a stun, bind or silence, and shields one about to fall. For yourself you have Purify.\nOff: Aquaveil stays for you.": "战斗中：用水流幕解除队友的眩晕、止步或沉默，并为即将倒下的队友提供护盾。自己可用净化。\n关闭：水流幕留给自己。",
+  "In a fight: before a hit on the party, Bad Breath lowers the damage of the enemies before you by 10% for 15 s, for one spell of damage.\nOff: only to interrupt a cast.": "战斗中：小队受到攻击前，用臭气使前方敌人造成的伤害在15秒内降低10%，代价是一次攻击魔法。\n关闭：只用于打断咏唱。",
+  "In a fight: Level 5 Death, Missile, Doom and Tail Screw go where the HP they can take beat the filler.\nEach try without effect halves what the next is worth against that kind of enemy.\nOff: none of them.": "战斗中：5级即死、导弹、死亡宣告和螺旋尾在能夺走的体力超过普通攻击魔法时使用。\n每次尝试无效，对该种敌人的下一次价值减半。\n关闭：都不使用。"
 }

@@ -32,9 +32,8 @@ sind, die durch routinen und ingame auswertungen besser geregelt werden können.
   Tarnung ohne Nutzen im Kampf („Tarnung: Zufallsverzögerungen“; Konzept 11, „Zeitlicher Ablauf: Wirken, Landen, Annehmen“).
 - **Eingeordnet ist der Bestand vom 25.10.2026 im damaligen Profil.** Die übrigen Zahlen, die eine Spieltatsache tragen,
   haben entweder keinen messbaren Gewinn (Vorlaufzeiten der BossModReborn-Zeitleiste), oder ihre Ableitung gehört in den
-  Abgleich mit The Balance (Leisten- und Statusgrenzen der Rotationen). Offen sind die Einstellungen von PvP, des Masked
-  Carnivale, des Blaumagiers und des Beastmasters (TODO,
-  „Einstellungen von PvP, Masked Carnivale, Blaumagier und Beastmaster einordnen“).
+  Abgleich mit The Balance (Leisten- und Statusgrenzen der Rotationen). PvP, Masked Carnivale, Blaumagier und
+  Beastmaster stehen unter „PvP, Masked Carnivale, Blaumagier, Beastmaster“.
 - **Die Pull-Abwehr der Tanks liest den gemessenen Verlauf.** Die Gegnerzahl öffnet sie weiter, jede Minderung außer
   der kurzen wartet aber, bis der Verlauf sie braucht (Konzept 09, „Die Abwehr im Pull").
 - **„Engage settings" bleibt seine Entscheidung** (der erste belegte Fall des Auftrags: Konzept 03,
@@ -91,9 +90,9 @@ ohne eigene Beschriftung (in der Tabelle unter „Automatic healing thresholds")
 (PvE, die mitgelieferten `<JOB>_Reborn`) 243 Rotationseinstellungen, davon 151 Schalter, 74 Zahlen, 18 Auswahlen und
 Texte. Erfasst, nicht bewertet: 19 PvP-Einstellungen, 13 des Masked Carnivale, die Rotationen für PvP, Inhalte und
 begrenzte Jobs, die Zusatzrotationen. Seit der Erhebung liegen davon in seinem Profil: der Beastmaster (31.10.2026), der
-Blaumagier mit dem Masked Carnivale (03.11.2026), PvP (13.11.2026, mit demselben Optimum wie in PvE). *Offen* (TODO,
-„Einstellungen von PvP, Masked Carnivale, Blaumagier und Beastmaster einordnen“); außerhalb seines Profils bleiben die
-Zusatzrotationen und die Rotationen anderer Inhalte.
+Blaumagier mit dem Masked Carnivale (03.11.2026), PvP (13.11.2026, mit demselben Optimum wie in PvE); eingeordnet
+unter „PvP, Masked Carnivale, Blaumagier, Beastmaster“. Außerhalb seines Profils bleiben die Zusatzrotationen und die
+Rotationen anderer Inhalte.
 
 | Gruppe | Zahl | Einordnung |
 |---|---|---|
@@ -581,6 +580,44 @@ Konzept 01, SMN, „Eine offene Gunst verfällt mit der nächsten Beschwörung�
 Entfernen kostet Pflege: `SMN_Reborn` ändert Upstream oft (33cd2a99b, 444388102 und df7215872 zwischen dem 29.10. und
 dem 02.11.2026), und jede entfernte Zeile ist eine Stelle, an der ein Merge kollidieren kann. Im Kampf ändert das
 Entfernen ab Werk nichts.
+
+### PvP, Masked Carnivale, Blaumagier, Beastmaster
+
+Umfang, gezählt am 24.12.2026: 32 von 32 PvP-Einstellungen der eigenen Rotationen, 20 von 20 der Seite PvP, 13 von 13
+des Masked Carnivale, 13 von 13 des Blaumagiers, 25 von 25 des Beastmasters.
+
+| Gruppe | Einordnung |
+|---|---|
+| PvP, Seite: Guard-Schwelle, Purify je Zustand, Ein- und Ausschalten, Ziele in Shatter, Unverwundbarkeit, Guard halten | seine Entscheidung; die Guard-Schwelle liest den gemessenen Verlauf (Konzept 25) |
+| PvP, LP-Schwellen: Bloodbath, Smite, Guardian, Earth's Reply, Tempera Coat, Burst des Piktomanten | Haltung zum Risiko; Smite und Tempera Coat stehen ab Werk dort, wo Warten nichts bringt (Konzept 25) |
+| PvP, Schalter mit Preis: Soten auf jedes Ziel, Mineuchi und Communio sofort, En Avant für Schaden, Paean und Aquaveil auf Mitglieder, High Jump im Nahkampf | seine Entscheidung |
+| PvP, Xenoglossy (untere und obere LP-Schwelle) | Haltung mit Laufzeiturteil: Zwischen den Schwellen geht es, wenn beide Ladungen voll sind oder der Schlag tötet |
+| PvP, Shadowbringer (LP-Schwelle) | Haltung mit Laufzeiturteil: Seine 12.000 LP Kosten fallen nicht an, solange dich der gemessene Verlauf in die kritische Klasse führt |
+| Masked Carnivale: zehn Sperren je Kontrolle, Element, Schwäche | Notausschalter; Grund und Voreinstellung: Konzept 22, „Die Kontrollfelder bedeuten Immunität“ |
+| Blaumagier: Kampfinstinkt, Totalabwehr, Gobhaut, Transfusion, Bestialischer Zorn, sichere Mondflöte, Set verbessern | seine Entscheidung |
+| Blaumagier: Schlechter Atem als Minderung | seine Entscheidung, ab Werk an |
+| Blaumagier: Zauber mit geringer Chance | Notausschalter, ab Werk an: Welcher Zauber lohnt, misst der Kampf |
+| Blaumagier: LP-Schwelle der Rakete, LP-Schwelle für Verschlingen, MP-Schwelle, Nieser zum Unterbrechen | entfernt (A1513) |
+| Beastmaster: Reihenfolge der Hörner, Ziel des Laufs, Empfehlungen, Gegenstände des Bretts, Einfangen | seine Entscheidung |
+| Beastmaster: LP-Schwellen für Zähnefletschen und Provozieren | Haltung mit Laufzeiturteil: Sie weichen, sobald der gemessene Verlust dich oder den Begleiter vor dem nächsten Wechsel fällt (Konzept 21, „K9 – Feindseligkeit: wer die Treffer nimmt und wo gekämpft wird (Zähnefletschen, Provozieren)“) |
+
+**Warum dem Blaumagier vier Einstellungen fehlen** (Regeln und Rechnung: Konzept 01, BLU, „Zauber mit geringer
+Chance“ und „MP, Minderung und Unterbrechung“):
+- *Verschlingen:* Die Schwelle hatte keine Wirkung. Sie überging nur die Prüfung, ob die erhöhten LP noch liegen; die
+  halten 15 s, der Zauber lädt 60 s. Als Tank (70 s) galt die Ausnahme ohnehin.
+- *Rakete:* Ein Treffer nimmt die Hälfte der aktuellen LP. Die Schwelle von 60 % ließ sie nach dem ersten Treffer
+  liegen, obwohl der nächste bei einem Boss noch ein Vielfaches des Füllzaubers bringt.
+- *MP:* Bis 5000 MP ging jeder Füllzauber an Blutsauger (50 Potenz statt 210), auch wenn Klartraum bereitstand und
+  nichts die MP brauchte.
+- *Nieser:* Sein Wirktext nennt nur einen Rückstoß von 20 Yalm und keine Unterbrechung; bei Schlechtem Atem und
+  Spucksardine nennt das Spiel sie. Eingeschaltet warf er das Rudel aus den Flächen der Gruppe.
+
+*Optionen:* (0) Alles belassen: Die Schwellen kosten Schaden oder tun nichts. (A) Voreinstellungen ändern, Zahlen
+belassen: Der beste Wert wechselt mit LP, Stufe und Set. (B) Gebaut: Zahlen durch die Messung ersetzt, Haltungen
+belassen. *Falsifikation:* (1) *Kein Defekt:* am Wirktext und an den Abklingzeiten widerlegt. (2) *Option falsch:* Gegen
+eine immune Art kosten die Zauber mit geringer Chance einen GCD, ohne Rakete im Set mehrere, begrenzt durch den
+halbierten Wert je Fehlversuch; ein Treffer auf eine anfällige nimmt die Hälfte bis alle ihrer LP. (3) *Ausgeliefert, und nichts ändert sich?* Wo jeder
+Gegner immun oder höherer Stufe ist, ändert sich nur die Minderung.
 
 ## Bilanz im Kampf
 

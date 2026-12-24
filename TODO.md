@@ -64,12 +64,6 @@ Ort: Zustand Z1 und Invariante 2 des Tankbuster-Plans, Abwehr ohne Heiler.
 Nächster Schritt: Vorlage an ihn im Loop ausarbeiten (seine Präzisierung zu „alles“ gegen die Rangordnung); dann Code.
 Konzept 09, „Die Zustände je Wirken“.
 
-### Einstellungen von PvP, Masked Carnivale, Blaumagier und Beastmaster einordnen · N
-
-Die Erhebung vom 25.10.2026 hat PvP, den Masked Carnivale und die Rotationseinstellungen von Blaumagier und Beastmaster
-nicht bewertet; eine feste Zahl, die das Spiel beantworten könnte, bleibt dort ungeprüft. Ort: Einstellungen von PvP,
-Masked Carnivale, Blaumagier, Beastmaster. Nächster Schritt: Erhebung und Einordnung im Konzept. Konzept 18, „Bestand“.
-
 ### Masked Carnivale: Kontrollketten gegen die anfälligen Hauptgegner der Stufen 6 und 24 nicht gewogen · N
 
 Auf Stufe 6 sind die Katoblepas für Bind und Slow anfällig und nicht mit dem Vibe Check zu lösen, auf Stufe 24 der

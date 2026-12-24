@@ -678,6 +678,7 @@ sind Prioritätslisten von Upstream; was hier nicht steht, ist geprüft und ohne
   - *Krieger.* Onslaught und Orogeny kosten 10 % deiner aktuellen LP und treffen umso schwächer, je weniger LP du hast (500 bis 5.000, 1.000 bis 10.000). In der kritischen Klasse
     warten sie; auf Befehl springt Onslaught weiter.
   - *Dunkelritter.* Salted Earth zieht Gegner aus 10 y heran, wartete aber auf einen in Nahkampfreichweite, also darauf, dass das Heranziehen nichts mehr bringt; jetzt genügt einer im Radius aus dem Aktionsblatt.
+    Shadowbringer kostet 12.000 LP: Es bleibt auch über seiner LP-Schwelle liegen, solange dich der gemessene Verlauf binnen 10 s (Dauer von Blackblood) in die kritische Klasse führt, außer unter Dark Arts, das die Mindest-LP aufhebt (A1513).
     Impalement (6.000 bis 12.000, heilt den ganzen Schaden) ging erst unter festen 60 % LP; jetzt, wenn seine Heilung fehlt, es tötet oder das Ziel unter Guard steht. Unter Blackblood
     (10 s, Scarlet Delirium, Comeuppance, Torcleaver mit bis zu 42.000 zusammen) geht es nur in der kritischen Klasse, weil jeder GCD dazwischen Torcleaver an den Ablauf rückt.
   - *Revolverklinge.* Rough Divide (drei Ladungen zu 14 s) gibt No Mercy: 10 % mehr Schaden für 7 s, also drei GCDs. RSR gab jede Ladung sofort aus, die letzte eingeschlossen; dem Bewegungsbefehl fehlte sie. Jetzt geht es
@@ -712,7 +713,8 @@ sind Prioritätslisten von Upstream; was hier nicht steht, ist geprüft und ohne
   - *Schwarzmagier, Wreath of Ice und Wreath of Fire* teilen eine Abklingzeit (20 s); welches geht, bestimmt das Element. Im Feuer gäbe es Wreath of Ice (20 % weniger Schaden, 3.000 zurück je Treffer) nicht. Führt der gemessene
     Verlauf dich innerhalb seiner 10 s in die kritische Klasse, hält RSR Wreath of Fire zurück und wechselt mit Blizzard ins Eis; die Abwehr setzt danach Wreath of Ice.
   - *Schwarzmagier, Burst* gibt neben dem Schaden eine Barriere von 15.000. RSR verlangte dafür einen Gegner in 6 y; im selben Verlauf in die kritische Klasse geht es jetzt auch ohne ihn und vor allen Angriffen.
-    Xenoglossy geht zusätzlich in jeder Lage deiner LP, wenn es tötet.
+    Xenoglossy geht zusätzlich in jeder Lage deiner LP, wenn es tötet, und zwischen den beiden Schwellen, sobald beide Ladungen voll sind: Dort verfielen sonst
+    alle 15 s 12.000 Schaden und 6.000 Heilung (A1513). Eine Ladung bleibt für den Fall unter 50 % (16.000 Heilung).
   - *Beschwörer, Necrotize* (zwei Ladungen zu 10 s, 5.000 und danach ein sofortiges Ruin IV) war während Bahamut und Phoenix gesperrt; in den 20 s verfielen bis zu zwei Ladungen. Jetzt geht es auch dort, sobald beide voll sind, und die
     letzte Ladung, wenn sie tötet. Unbelegt, ob Ruin IV unter Dreadwyrm Trance wirkbar ist; ist es das nicht, bleiben die 5.000.
   - *Rotmagier, Corps-a-corps* (zwei Ladungen zu 16 s, 3.000; 8 s lang 15 % mehr Schaden an diesem Gegner und 15 % weniger von ihm) setzte RSR nie ein. Es geht jetzt vor der Nahkampfkombo, innerhalb der Sprunggrenze der Einstellungen

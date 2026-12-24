@@ -828,7 +828,6 @@
   "M9S - Cell targeting logic": "M9S - Cell 目標邏輯",
   "M9S - Only use cleave logic": "M9S - 只使用順劈邏輯",
   "MP Spending Strategy": "MP 使用策略",
-  "MP needed to use Blood Drain/Divination Rune for MP gain": "MP 低於此值時使用吸血／魔之符文恢復 MP",
   "Macro No.": "巨集編號",
   "Mage's Ballad Uptime": "賢者的敘事謠持續時間",
   "Main": "主頁",
@@ -851,8 +850,6 @@
   "Melee ranged action offset": "近戰職業遠程技能的額外距離",
   "Member Name": "成員名稱",
   "Minimum Fairy Gauge required before prioritizing Fey Union (link)": "優先使用異想的融光（連結）所需的最低異想乙太量譜",
-  "Minimum HP percent allowed for the use of Devour as a heal": "把捕食當作治療使用的 HP 百分比門檻",
-  "Minimum HP percent allowed for the use of Missile": "目標 HP 高於此百分比時才使用導彈",
   "Minimum HP percent to use Excogitation as a heal instead of a defensive buff": "HP 低於此百分比時，把深謀遠慮之策當作治療而非防禦增益使用",
   "Minimum HP threshold among party member needed to use Horoscope": "隊員 HP 低於此門檻時使用天宮圖",
   "Minimum HP threshold party member needs to be to use Aspected Benefic": "隊員 HP 低於此門檻時使用吉星相位",
@@ -1558,7 +1555,6 @@
   "Use Sheltron at minimum X Oath to prevent over cap (Set to 0 to disable)": "忠義至少達到 X 時使用盾陣以防止溢出（設為 0 可停用）",
   "Use Six-sided Star as the last weaponskill before the target dies or goes untargetable": "目標死亡或無法選取前，以六合星導腳作為最後一個戰技",
   "Use Snarl and Challenge based on your HP and your familiar's HP (Crucible only)": "依你與使魔的 HP 使用 Snarl 和 Challenge（僅限 Crucible）",
-  "Use Snort to interrupt": "使用鼻息打斷詠唱",
   "Use Stardiver while moving": "移動時使用墜星衝",
   "Use Starfall": "使用 Starfall",
   "Use Suspend in combat": "戰鬥中使用 Suspend",
@@ -2779,5 +2775,7 @@
   "In a fight: with an enemy in reach and none on you, Earth's Reply goes at once.\nWhile enemies attack you it waits, because the damage you take raises its healing and damage.\nOff: it goes only at the settings around this one.": "戰鬥中：範圍內有敵人且沒有敵人以你為目標時，立即使用金剛轉輪。\n受到攻擊期間會等待，因為承受的傷害會提高其治療量和傷害。\n關閉：僅依相鄰的設定使用。",
   "Dash with En Avant for damage": "為了傷害使用前衝步突進",
   "In a fight: RSR dashes 10 yalms forward with En Avant when a charge is to spare; your combo hits harder and opens Saber Dance.\nThe dash can end among enemies.\nOff: you dash yourself, and RSR uses the stronger combo after it.": "戰鬥中：有多餘充能時使用前衝步向前突進10公尺；連擊更強並可發動劍舞。\n突進可能停在敵人之中。\n關閉：由你自己突進，之後RSR使用強化連擊。",
-  "In a fight: Aquaveil frees a party member of a stun, bind or silence, and shields one about to fall. For yourself you have Purify.\nOff: Aquaveil stays for you.": "戰鬥中：用水流幕解除隊友的暈眩、止步或沉默，並為即將倒下的隊友提供護盾。自己可用淨化。\n關閉：水流幕留給自己。"
+  "In a fight: Aquaveil frees a party member of a stun, bind or silence, and shields one about to fall. For yourself you have Purify.\nOff: Aquaveil stays for you.": "戰鬥中：用水流幕解除隊友的暈眩、止步或沉默，並為即將倒下的隊友提供護盾。自己可用淨化。\n關閉：水流幕留給自己。",
+  "In a fight: before a hit on the party, Bad Breath lowers the damage of the enemies before you by 10% for 15 s, for one spell of damage.\nOff: only to interrupt a cast.": "戰鬥中：小隊受到攻擊前，用臭氣使前方敵人造成的傷害在15秒內降低10%，代價是一次攻擊魔法。\n關閉：只用於打斷詠唱。",
+  "In a fight: Level 5 Death, Missile, Doom and Tail Screw go where the HP they can take beat the filler.\nEach try without effect halves what the next is worth against that kind of enemy.\nOff: none of them.": "戰鬥中：5級即死、導彈、死亡宣告和螺旋尾在能奪走的體力超過普通攻擊魔法時使用。\n每次嘗試無效，對該種敵人的下一次價值減半。\n關閉：都不使用。"
 }

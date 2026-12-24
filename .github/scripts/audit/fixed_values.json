@@ -341,26 +341,6 @@
    "reason": "Enemy count that marks a group pull for holding Holy under The Blackest Night - the owner's qualification 'group pulls only' (concept 10), a player's judgement and a user setting; no sheet says how many enemies make a pull (A340)."
   },
   {
-   "file": "RotationSolver/Rotations/Limited/BlueMage/BLU_Reborn.Spells.cs",
-   "code": "if (DevourPvE.CanUse(out act, skipStatusProvideCheck: Player?.GetEffectiveHpPercent() <= DevourHealThreshold * 100f || IsTank))",
-   "values": [
-    "100"
-   ],
-   "status": "exception",
-   "loop": "A518",
-   "reason": "Unit conversion, not a game value: the setting is a share and the method answers in percent; in his profile since 03.11.2026 - the Blue Mage named, Occult Crescent played (A518, C153)."
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/BlueMage/BLU_Reborn.Spells.cs",
-   "code": "if (MissilePvE.Target.Target != null && MissilePvE.Target.Target.GetEffectiveHpPercent() >= TheMissileKnowsWhereItIs * 100f)",
-   "values": [
-    "100"
-   ],
-   "status": "exception",
-   "loop": "A518",
-   "reason": "Unit conversion, not a game value: the setting is a share and the method answers in percent; in his profile since 03.11.2026 - the Blue Mage named, Occult Crescent played (A518, C153)."
-  },
-  {
    "file": "RotationSolver/Rotations/Magical/Pictomancer/PCT_Reborn.cs",
    "code": "&& (MergedStatus.HasFlag(AutoStatus.DefenseArea) || StatusHelper.PlayerWillStatusEndGCD(2, 0, true, StatusID.TemperaCoat)) && TemperaGrassaPvE.CanUse(out act))",
    "values": [
@@ -4997,6 +4977,16 @@
    "status": "exception",
    "loop": "A1511",
    "reason": "Unit conversion, not a game value: the effect text states the raise in percent (A1511)."
+  },
+  {
+   "file": "RotationSolver/Rotations/Tank/DarkKnight/DRK_Default.PVP.cs",
+   "code": "if (!StatusHelper.PlayerHasStatus(true, StatusID.Blackblood) && ((Player?.GetHealthRatio() * 100) > ShadowbringerThreshold && !FallsWithin(ActionID.ShadowbringerPvP) || StatusHelper.PlayerHasStatus(true, StatusID.DarkArts_3034)) && ShadowbringerPvP.CanUse(out action))",
+   "values": [
+    "100"
+   ],
+   "status": "exception",
+   "loop": "A1513",
+   "reason": "Unit conversion: the option is stated in percent (A1513)."
   }
  ]
 }

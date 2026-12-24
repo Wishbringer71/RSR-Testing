@@ -2373,10 +2373,7 @@ ohne Regel fehlt in jedem längeren Kampf sein Schaden über Zeit.
   gegen den Füllschaden über seine Wirkzeit. Ohne Messung geht er nicht.
 - *Raketenwerfer, Dimensionsverschiebung:* der Anteil aus dem Wirktext mal die HP aller erreichten Gegner, gegen den
   Füllschaden über die Wirkzeit. Beim Raketenwerfer ist der Anteil das Mittel der vier zufälligen Anteile im Text.
-- *Geringe Chance:* Die Einstellung „Use Low Chance abilities" bindet nach ihrem Text.
-  - Rakete nennt im Wirktext eine geringe Trefferchance und geht nur unter ihr.
-  - Der Raketenwerfer nennt keine und geht nach Wert.
-  - Schweifschraube, Verhängnis und Todesstufe 5 bleiben darunter.
+- *Geringe Chance:* unter „Zauber mit geringer Chance“. Der Raketenwerfer nennt keine und geht immer nach Wert.
 - *Höhere Stufe:* Ein Zauber, dessen Wirktext „Has no effect on enemies whose level is higher than your own" trägt,
   geht nicht gegen einen Gegner höherer Stufe. Maßgeblich ist der Satz, nicht die Art des Schadens: 1000 Nadeln macht
   festen Schaden, trägt den Satz aber nicht (Wirktext 11397) und geht nach Wert, auch gegen einen höherstufigen Gegner –
@@ -2566,7 +2563,8 @@ ohne Regel fehlt in jedem längeren Kampf sein Schaden über Zeit.
     ein Messer) oder Bombenwurf (200, 3 s), nur wenn der Spieler schon in Messerreichweite (3 Yalm) steht, das Ziel
     nicht betäubt ist, noch betäubt werden kann (`StunWatch`) und Stun und ein Messer überlebt. Gewöhnlich als Tank-
     Mimikry im Nahkampf; RSR bewegt niemanden dafür.
-  - *Petrifikation Stufe 5 → Bohrkanone, Ultravibration:* unter „Use Low Chance abilities" (Wirktext: geringe Chance).
+  - *Petrifikation Stufe 5 → Bohrkanone, Ultravibration:* unter „Use Low Chance abilities" (Wirktext: geringe Chance),
+    nur mit einer der beiden im Set nach zwei Zaubern ohne Wirkung in Folge nicht mehr gegen diese Art.
     Die Zielprüfung liest „Enemy level must be a multiple of 5" aus dem Wirktext, für Todesstufe 5 ebenso.
   - *Heiligenstrahl gegen Untote:* RSR lernt Untote je Art am Treffer: Liegt der Schaden näher an der erhöhten Potenz
     (500) als an der einfachen (100), gemessen am Schaden je Potenz, ist die Art untot; dann geht der Strahl auch auf
@@ -2585,6 +2583,44 @@ ohne Regel fehlt in jedem längeren Kampf sein Schaden über Zeit.
     tut, ist meist auch gegen Tod immun).
 - *Stufe 3, Set* (gebaut mit A509): „Verbessern statt ersetzen"; dazu im Masked Carnivale Konzept 22,
   „Satz je Stufe aus den Stufenführern“ (A627) und „Schwäche und Immunität der Stufe“ (A647).
+
+**Zauber mit geringer Chance** (Einstellung „Use Low Chance abilities“, ab Werk an, A1513):
+- *Quellen:* Trefferquoten, die Spieler gemessen haben (Blue Academy, FAQ, Stand 03.11.2026): Todesstufe 5 90 %, Rakete
+  67 %, Verhängnis 33 %, Schweifschraube 15 %; Limited-Job-Data nennt dieselben, für Schweifschraube 10 %. Der Wirktext
+  sagt bei allen nur, die Chance sei gering. Wer gegen einen dieser Zauber immun ist, ist es laut Blue Academy gegen
+  alle.
+- *Reihenfolge:* Todesstufe 5, weil sie fast immer trifft, alle Gegner im Umkreis nimmt und ihre Abklingzeit
+  Fehlversuche begrenzt; dann Rakete; Verhängnis und Schweifschraube nur ohne Rakete im Set. Rakete bringt im Mittel so
+  viel wie Verhängnis (ein Drittel der LP je Zauber), aber sofort statt nach 15 s.
+- *Wert:* Jeder geht nur, wo die LP, die er nehmen kann, den gemessenen Füllschaden seiner Wirkzeit übersteigen. Damit
+  endet die Rakete von selbst, wenn die halben LP des Ziels weniger sind als ein Füllzauber. Verhängnis braucht ein
+  Ziel, das seine 15 s überlebt. Rakete geht auf das Ziel mit den meisten LP.
+- *Immunität:* Rakete und Schweifschraube lehren sie mit dem ersten Zauber, der weder verfehlt noch wirkt. Bei
+  Verhängnis und Petrifikation Stufe 5 ist unbelegt, wie das Spiel eine verfehlte Chance meldet. Deshalb halbiert jeder
+  Zauber ohne Wirkung in Folge, auch ein Fehlschlag, den Wert des nächsten gleichen gegen diese Art; ein Treffer stellt
+  ihn wieder her. Ein Boss mit den LP von 300 Füllzaubern bekommt so höchstens acht bis neun Versuche, ein Gegner mit
+  denen von fünf zwei bis drei. Todesstufe 5 zählt nicht mit, ihre Abklingzeit begrenzt sie. Petrifikation, die selbst
+  nichts nimmt, endet nach zwei.
+- *Verworfen:* ein fester Abbruch nach zwei Versuchen für alle. Er gäbe einen anfälligen Boss gegen Verhängnis in 45 %
+  der Fälle auf (0,67²), gegen Schweifschraube in 72 %.
+- *Bilanz:* Stark allein und in alten Inhalten: Ein anfälliger Boss verliert mit einer Rakete im Mittel ein Drittel
+  seiner LP. Schwäche: gegen eine immune Art einen GCD, mit Verhängnis oder Schweifschraube bis zu neun an einem
+  Boss von 300 Füllzaubern (3 %). Chance: Todesstufe 5 räumt ein Rudel passender Stufe
+  mit einem GCD. Bedrohung: keine für die Sicherheit, alle stehen hinter Heilung und Abwehr.
+- *Verworfen:* Die Trefferquote als Zahl in der Rechnung. Sie steht in keinem Blatt, und der Unterschied (Faktor 1,5 bei
+  Rakete) betrifft nur den letzten Zauber vor dem Tod des Ziels.
+
+**MP, Minderung und Unterbrechung** (A1513):
+- *Blutsauger und Prophezeiungsrune* bringen 500 MP bzw. 200 je Gegner (consolegameswiki, gelesen 24.12.2026; der
+  Wirktext nennt keine Zahl) für 50 bzw. 100 Potenz. Schallwelle kostet 200 MP je GCD, die eigene Erholung bringt rund
+  167 [Schätzung: 200 MP je 3 s]; ein Kampf nur aus Füllzaubern braucht sie nie. Beide gehen erst, wenn die MP für
+  Engelsflüstern (nur in der Gruppe), Weißen Wind und einen Füllzauber nicht mehr reichen, je nachdem, was im Set
+  liegt, und nur, solange Klartraum weder bereit ist noch läuft.
+- *Schlechter Atem* (2 s) senkt den Schaden aller getroffenen Gegner 15 s lang um 10 %, wie Reflexion. Er geht vor
+  einem angekündigten Treffer auf die Gruppe: ein GCD Füllschaden gegen ein Zehntel weniger Schaden an jedem. Liegt der
+  Zustand schon, auch von einem anderen Blaumagier, wartet er; ob zwei zusammen wirkten, ist unbelegt.
+- *Unterbrechen:* Spucksardine sofort; geht sie nicht, Schlechter Atem, wenn er vor dem Ende des Zaubers landet; dann
+  die Betäubungen. Nieser unterbricht laut Wirktext nicht und geht nicht.
 
 **Falsifikation:**
 - *Kein Defekt?* D1, D2 und D3 sind am Code und an den Blättern belegt. Die Rechnung zeigt D2 als Verlust auch an

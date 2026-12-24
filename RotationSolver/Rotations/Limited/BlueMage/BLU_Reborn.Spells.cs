@@ -37,29 +37,9 @@ public sealed partial class BLU_Reborn
 			return true;
 		}
 
-		if (LowChance)
+		if (LowChance && UseLowChance(out act))
 		{
-			if (DoomPvE.CanUse(out act))
-			{
-				return true;
-			}
-
-			if (Level5DeathPvE.CanUse(out act))
-			{
-				return true;
-			}
-
-			if (TailScrewPvE.CanUse(out act))
-			{
-				return true;
-			}
-
-			// Petrification opens Drill Cannons at 600 and Ultravibration; the effect text names a low chance and a level
-			// that must be a multiple of five, which the target check reads (concept 01, Synergien, A508).
-			if (Level5PetrifyPvE.CanUse(out act))
-			{
-				return true;
-			}
+			return true;
 		}
 
 		if (CondensedLibraPvE.CanUse(out act))
@@ -208,7 +188,7 @@ public sealed partial class BLU_Reborn
 			return true;
 		}
 
-		if (DevourPvE.CanUse(out act, skipStatusProvideCheck: Player?.GetEffectiveHpPercent() <= DevourHealThreshold * 100f || IsTank))
+		if (DevourPvE.CanUse(out act, skipStatusProvideCheck: IsTank))
 		{
 			return true;
 		}
@@ -227,15 +207,6 @@ public sealed partial class BLU_Reborn
 		if (NumberOfHostilesInMaxRange > 0 && SchiltronPvE.CanUse(out act))
 		{
 			return true;
-		}
-
-		// Missile's effect text says its chance is low: it goes under "Use Low Chance abilities" only (D1, A507).
-		if (LowChance && MissilePvE.CanUse(out act))
-		{
-			if (MissilePvE.Target.Target != null && MissilePvE.Target.Target.GetEffectiveHpPercent() >= TheMissileKnowsWhereItIs * 100f)
-			{
-				return true;
-			}
 		}
 
 		// Fixed and percentage damage only where it beats the filler in the same time, by the measured damage per potency
@@ -324,7 +295,7 @@ public sealed partial class BLU_Reborn
 			}
 		}
 
-		if (Player?.CurrentMp <= MPGainNeed)
+		if (MpRunsShort)
 		{
 			if (DivinationRunePvE.CanUse(out act))
 			{
