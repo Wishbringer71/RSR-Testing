@@ -674,10 +674,14 @@ drei Arten (`FileReplace.Write`).
   letzten geschriebenen Standes, sonst aus der des vorigen, und gelten nur für die Sitzung.
   Ohne das legte die neue Ablage bei der ersten gehaltenen Datei ohne `.bak` die Voreinstellungen über alles Eingestellte.
 - Eine fehlende Liste bleibt gelöscht; ihre `.bak` bringt sie nicht zurück (Konzept 13, Regel 7). Eine unlesbare fällt
-  auf den letzten geschriebenen Stand zurück (`.standard.json`), dann auf den vorigen (`.bak`).
+  auf den letzten geschriebenen Stand zurück (`.standard.json`), dann auf den vorigen (`.bak`), zuletzt auf die Sicherung einer Fassung vor
+  7.5.8.29 (`.json.bak`).
 - *Sicherung der Einstellungen:* „Backup“ und die Kopie vor dem Wiederherstellen schreiben den Stand aus dem Speicher,
   nicht die Datei; steht ein Schreiben noch aus, hielte die Datei den alten Stand. Scheitert das Schreiben der Kopie,
   sagt RSR es, statt sie zu bestätigen.
+- *Wiederherstellen* (A1562): Eine Sicherung, die sich nicht lesen lässt oder keine Einstellungen enthält, ändert nichts; RSR sagt es, und die Datei bleibt,
+  wo sie liegt. Sonst liefen nach „Restore configs“ lauter Voreinstellungen, bestätigt als wiederhergestellt. Eine lesbare gilt sofort, auch für die
+  Optionen der laufenden Rotation und der des Inhalts: Eine Rotation hält ihre Werte in eigenen Feldern und liest sie sonst erst beim Jobwechsel. Dasselbe gilt nach dem Zurücksetzen aller Einstellungen.
 - Die Spur nennt jede Verweigerung mit Dateiname und Windows-Fehlernummer und den Ausgang; ins Dalamud-Protokoll kommt
   nur der endgültige Fehlschlag als Warnung.
 
@@ -685,7 +689,7 @@ drei Arten (`FileReplace.Write`).
 Start, wenn einer fehlt; dann gelten für die Sitzung lauter Voreinstellungen, und nichts wird gespeichert. Der Build
 merkt das nicht. `settingscheck` lädt deshalb in Gate und CI das fertige Plugin außerhalb des Spiels: Jede Einstellung hat
 ihren Bereich, jede Voreinstellung liegt in ihrem Wertebereich – sonst zöge das Laden sie hinein –, eine Datei der früheren
-Ablage mit verstellten Werten kommt vollständig an, und Schreiben und Lesen ergeben denselben Stand. Mit einer Datei als
+Ablage mit verstellten Werten kommt vollständig an, Schreiben und Lesen ergeben denselben Stand, und eine Datei ohne Einstellungen gilt nicht als Sicherung. Mit einer Datei als
 Argument vergleicht es deren Werte vor und nach der Übernahme.
 
 *Bilanz:* Besser: Kein Klick kostet mehr die Fenster oder ein Schreiben im Spielthread, das Entladen läuft zu Ende, ein

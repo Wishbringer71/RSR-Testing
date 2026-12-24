@@ -23,7 +23,7 @@ internal sealed partial class OtherConfiguration
 		var value = ReadFile<T>(path);
 		kept = KeptUnread(name, path, existed, value);
 		return value != null || !existed ? value
-			: ReadFile<T>(ConfigFiles.StandardCopyPath(path)) ?? ReadFile<T>(ConfigFiles.BackupPath(path));
+			: ReadFile<T>(ConfigFiles.StandardCopyPath(path)) ?? ReadFile<T>(ConfigFiles.BackupPath(path)) ?? ReadFile<T>(path + ".bak");
 	}
 
 	/// <summary>The content of a list file, in upstream's envelope or, as before 7.5.8.29 and in the learned tables, without.</summary>

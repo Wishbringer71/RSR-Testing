@@ -1,4 +1,7 @@
 using ECommons.DalamudServices;
+using ECommons.Logging;
+using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
 
 namespace RotationSolver.Configuration;
 
@@ -27,5 +30,30 @@ internal partial class Configs
 		}
 
 		store.ResetAll();
+		Updaters.RotationUpdater.ApplyStoredOptions();
+	}
+
+	/// <summary>
+	/// Whether a text holds settings, in the present format or the one before it. Anything else loads as defaults, which a
+	/// restore would then put in place of the running settings (concept 24, "Schreiben von Dateien: verweigert ist kein Fehler", A1562).
+	/// </summary>
+	private static bool IsSettingsFile(string? text)
+	{
+		if (text == null)
+		{
+			return false;
+		}
+
+		try
+		{
+			var root = JObject.Parse(text);
+			return root.ContainsKey("Format")
+				|| (root.ContainsKey(nameof(Version)) && JsonConvert.DeserializeObject<Configs>(text) != null);
+		}
+		catch (Exception ex)
+		{
+			PluginLog.Warning($"Failed to read backup configs: {ex.Message}");
+			return false;
+		}
 	}
 }

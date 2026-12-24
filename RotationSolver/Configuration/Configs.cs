@@ -288,13 +288,8 @@ internal partial class Configs : IPluginConfiguration, IM3Settings
 			return;
 		}
 
-		try
+		if (!IsSettingsFile(FileReplace.ReadText(backupPath)))
 		{
-			_ = Newtonsoft.Json.Linq.JObject.Parse(File.ReadAllText(backupPath));
-		}
-		catch (Exception ex)
-		{
-			PluginLog.Warning($"Failed to read backup configs: {ex.Message}");
 			Svc.Toasts.ShowNormal(Loc.Text("Backed up configs could not be read."));
 			return;
 		}
@@ -305,7 +300,13 @@ internal partial class Configs : IPluginConfiguration, IM3Settings
 			return;
 		}
 
-		ConfigStore.Restore(backupPath);
+		if (!ConfigStore.Restore(backupPath))
+		{
+			Svc.Toasts.ShowNormal(Loc.Text("Backed up configs could not be read."));
+			return;
+		}
+
+		Updaters.RotationUpdater.ApplyStoredOptions();
 		Svc.Toasts.ShowNormal(Loc.Text("Configs restored."));
 		DataCenter.HoldingRestore = true;
 	}

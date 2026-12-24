@@ -1,11 +1,12 @@
 // settingscheck <plugin folder> <Dalamud folder> <work folder> [settings file]
 //
-// Three questions to the settings store the plugin was built with (concept 24, "Schreiben von Dateien: verweigert ist kein
+// Four questions to the settings store the plugin was built with (concept 24, "Schreiben von Dateien: verweigert ist kein
 // Fehler"):
 //   1. Does its schema build - every setting in one node that exists, no key twice, no retired key used again?
 //   2. Does every default survive the store's own validation? One outside its range would be pulled in at the first load.
 //   3. Does a file of the format before nodes keep every value - each setting set off its default, per job where it is kept
 //      per job, of the current version and of an older one - and does the new file read back as it was written?
+//   4. Does a text without settings count as none, so that restoring it changes nothing?
 // Self-test: a file with one value taken out must be reported with exactly that setting.
 using System.Collections;
 using System.Reflection;
@@ -52,7 +53,7 @@ object Call(object setting, string method, params object[] arguments) => setting
 object Read(object setting, string property) => setting.GetType().GetProperty(property, All).GetValue(setting);
 string Text(object value) => (string)values.GetMethod("ToJson", All).Invoke(null, [value]);
 object Parse(string text) => json.GetMethod("DeserializeObject", [typeof(string), typeof(Type)]).Invoke(null, [text, configs]);
-object Load(string file) => storeType.GetMethod("LoadFrom", All).Invoke(null, [file, new[] { file }]);
+object Load(string file) => storeType.GetMethod("LoadFrom", All).Invoke(null, [file, new[] { file }, null]);
 object Validate(object setting, object value) => values.GetMethod("Validate", All).Invoke(null, [setting, value, null]);
 string Written(object store)
 {
@@ -201,6 +202,21 @@ foreach (var version in new[] { current, current - 1 })
 	if (seen.Count != 1 || !seen[0].EndsWith(Taken))
 	{
 		Fail($"self-test failed: a lost {Taken} was reported as [{string.Join(", ", seen)}]");
+	}
+}
+
+{
+	var standard = Written(Load(Path.Combine(work, "selftest.json")));
+	foreach (var (text, holds, what) in new[]
+	{
+		(whole, true, "the format before nodes"), (standard, true, "the present format"), (null, false, "no text"), ("{}", false, "an empty object"),
+		(whole[..^1], false, "a file cut short"), ("{\"Version\":\"x\"}", false, "a version that is no number"),
+	})
+	{
+		if ((bool)configs.GetMethod("IsSettingsFile", All).Invoke(null, [text]) != holds)
+		{
+			Fail($"{what} counts as {(holds ? "no settings" : "settings")}, a restore would act on that");
+		}
 	}
 }
 

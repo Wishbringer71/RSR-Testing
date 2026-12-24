@@ -43563,6 +43563,23 @@ Steel, Strength und Haste im Bestand gingen alle drei hintereinander, und der n�
 
 *Prüfgrad:* Compile, am Code; im Spiel nicht beobachtet.
 
+### A1562 · Eine Sicherung wiederherstellen: nur lesbare, und sofort (24.12.2026)
+
+*Befund* (Code-Review, Teil 6; am Code bestätigt): Drei Fälle. (1) „Restore configs“ prüfte nur, ob die Sicherung gültiges JSON ist. Eine alte, die sich nicht
+als Einstellungen lesen lässt, oder eine leere ersetzte alles Eingestellte durch die Voreinstellungen, legte die Sicherung beiseite und meldete
+„Configs restored.“. (2) Nach einer gelungenen Wiederherstellung und nach dem Zurücksetzen aller Einstellungen lief die Rotation mit ihren alten Optionen weiter, bis der Job
+wechselte. *Im Kampf:* Eine zurückgenommene Option wirkte weiter, während das Fenster sie schon anders zeigte. (3) War eine Liste unlesbar, die
+eine Fassung vor 7.5.8.29 zuletzt schrieb, blieb deren Sicherung (`.json.bak`) ungelesen.
+
+*Behoben:* (1) Vor dem Ersetzen wird geprüft, ob die Datei Einstellungen enthält; sonst bleibt alles, auch die Datei, und RSR sagt es. (2) Die
+laufende Rotation und die des Inhalts lesen ihre Optionen gleich danach. (3) Letzter Rückfall auf die alte Sicherung; eine gelöschte Liste bleibt gelöscht.
+
+*Unverändert:* `DataCenter.HoldingRestore` liest niemand; es ist Upstreams öffentliches Feld, und sein Entfernen brächte nur einen Konflikt beim nächsten Merge.
+
+*Preis:* keiner; das Prüfen liest die Datei zweimal, einmal je Klick.
+
+*Prüfgrad:* Compile; `settingscheck` prüft sechs Texte am fertigen Plugin; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

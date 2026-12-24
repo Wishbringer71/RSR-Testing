@@ -28,9 +28,6 @@ Code-Review; was diese finden, kommt wieder hierher und in dieselbe Reihenfolge,
 
 ## Defekte
 
-### Wiederherstellen einer Sicherung setzt alles zurück oder wirkt erst nach Jobwechsel · N
-`ConfigStore.cs`, `Configs.cs`; dazu alte Listensicherungen, die niemand liest. *Konzept:* 24.
-
 ### Kleinere Lesefehler der Helfer · N
 Verwundbarkeit eines Nicht-Tanks (`TankbusterTable.cs`), überlebter Treffer hinter Barriere (`RaiseProtection.cs`), Marker zweimal in Folge (`TankbusterMarkerWatch.cs`), Tankbusterliste je Gegner (`LearnedSources.cs`), gemerkte Potenz des Mönchs (`ActionTooltip.cs`), verlassene Heilfläche (`DotOnParty.cs`), Restzeit 0 im ersten Bild (`StatusHelper.Lasting.cs`), doppelter Status (`StatusCountdown.cs`). *Konzept:* 13, 07, 03.
 

@@ -79,7 +79,7 @@ internal sealed class ConfigStore
 			Report($"An older version of Rotation Solver Reborn replaced the settings file. The settings this version saved last were restored, and the older file was kept as {Path.GetFileName(downgraded)}.");
 		}
 
-		var store = LoadFrom(file.FullName, [file.FullName, ConfigFiles.StandardCopyPath(file.FullName), ConfigFiles.BackupPath(file.FullName)]);
+		var store = LoadFrom(file.FullName, [file.FullName, ConfigFiles.StandardCopyPath(file.FullName), ConfigFiles.BackupPath(file.FullName)], out _);
 		if (store._dirty || !File.Exists(file.FullName))
 		{
 			store._firstChange = store._lastChange = Environment.TickCount64;
@@ -90,14 +90,20 @@ internal sealed class ConfigStore
 		return store;
 	}
 
-	public static void Restore(string source)
+	/// <summary>Puts the settings of another file in place of the running ones; false, with nothing changed, where it holds none.</summary>
+	public static bool Restore(string source)
 	{
 		if (Instance is not { } current)
 		{
-			return;
+			return false;
 		}
 
-		var store = LoadFrom(current.FilePath, [source]);
+		var store = LoadFrom(current.FilePath, [source], out var read);
+		if (!read)
+		{
+			return false;
+		}
+
 		Instance = store;
 		Service.Config = store.Config;
 		store.MarkChanged();
@@ -106,10 +112,12 @@ internal sealed class ConfigStore
 		{
 			store.Raise(setting.Path);
 		}
+		return true;
 	}
 
-	private static ConfigStore LoadFrom(string path, string[] candidates)
+	private static ConfigStore LoadFrom(string path, string[] candidates, out bool read)
 	{
+		read = true;
 		// The settings file is there, but another program holds it: what is loaded instead counts for this session and is never
 		// written over the file (concept 24, "Schreiben von Dateien: verweigert ist kein Fehler").
 		var unread = false;
@@ -173,6 +181,7 @@ internal sealed class ConfigStore
 			Report("No readable settings were found, so every setting is back to its default.");
 		}
 
+		read = false;
 		var fresh = new ConfigStore(path, new Configs());
 		fresh._dirty = true;
 		fresh._readOnly = unread;

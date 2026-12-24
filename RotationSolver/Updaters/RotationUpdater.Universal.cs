@@ -6,6 +6,29 @@ namespace RotationSolver.Updaters;
 internal static partial class RotationUpdater
 {
 	/// <summary>
+	/// Reads the stored options into the rotations that run now. A rotation keeps them in its own properties and takes them over
+	/// when it is chosen, so settings replaced as a whole acted on it only after a change of job (A1562).
+	/// </summary>
+	internal static void ApplyStoredOptions()
+	{
+		Apply(DataCenter.CurrentRotation?.Configs);
+		Apply(DataCenter.CurrentDutyRotation?.Configs);
+
+		static void Apply(IRotationConfigSet? set)
+		{
+			if (set == null)
+			{
+				return;
+			}
+
+			foreach (var config in set.Configs)
+			{
+				(config as RotationConfigBase)?.ApplyStoredValue();
+			}
+		}
+	}
+
+	/// <summary>
 	/// The rotation that runs when none of <paramref name="rotations"/> is the chosen one: the first that is no extra
 	/// rotation, else the first.
 	/// </summary>

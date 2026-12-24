@@ -710,3 +710,4 @@ turn you away from the real one. Now only a cast that ends with the marker count
 - An action on yourself waits for its own status to run out, as on any other target: the second Oblation or Aurora no longer covers the running first, and Emanation (Extreme) no longer spends every charge of Vril on one attack.
 - Paladin, Red Mage, Dancer, Bard, Reaper, Gunbreaker, Scholar and Blue Mage: more actions no longer wait the whole fight for one you switched off or, with "Burst automatically" off, for the buff you press yourself; Paladin uses Imperator and its Confiteor chain then.
 - Orbonne Monastery: after a step has ended Heavenly Shield, RSR acts again at once instead of holding everything until the cast lands.
+- Restoring the settings backup keeps your settings when it cannot be read, instead of putting every default in place. A restore and a reset of all settings now also act on the running rotation at once.
