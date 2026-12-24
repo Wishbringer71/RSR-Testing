@@ -4522,7 +4522,7 @@
    ],
    "status": "exception",
    "loop": "A1478",
-   "reason": "every second spell is the strong one (Dualcast); redmage_balance_model.py: a gain of 2.6 to 4.5 per GCD costs nothing"
+   "reason": "every second spell is the strong one (Dualcast); redmage_balance_model.py: half its mana loses nothing, below that mana runs over, up to twice it costs 0.05 % on average"
   },
   {
    "file": "RotationSolver/Configuration/Configs.cs",

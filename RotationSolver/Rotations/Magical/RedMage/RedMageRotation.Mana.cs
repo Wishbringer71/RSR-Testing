@@ -8,7 +8,7 @@ public partial class RedMageRotation
 	/// <summary>
 	/// The mana the combo waits for before Embolden (concept 01, "Mana vor Embolden", A1478): it goes once both
 	/// gauges would run over until Embolden returns, at its cost at the earliest. A GCD brings half of what the strong spell states, since every second
-	/// one is the weak spell; the running GCD counts. redmage_balance_model.py: too much gain costs nothing, too little lets
+	/// one is the weak spell; the running GCD counts. redmage_balance_model.py: too much gain costs next to nothing, too little lets
 	/// mana run over.
 	/// </summary>
 	private int ManaHeldForEmbolden(int comboCost)

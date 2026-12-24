@@ -43126,6 +43126,18 @@ Konzept 03 den Anfang des Punkts „Wann“ entfernt (mein Bearbeitungsskript er
 *Vorhersage:* `shield-charge-keeps-one`.
 *Prüfgrad:* Compile, statisch; im Spiel nicht beobachtet.
 
+### A1530 · Todeszähler: RSR liest den Modus, nach dem BossMods KI wirklich geht; 17 Quellen ausgewertet (24.12.2026)
+
+*Umfang:* 17 von 17 bewegten Quellen, von 50; eine ist nicht erreichbar (Landelor/XelsCombatAI).
+*Befund:* BossModReborn (02022cf0e) lässt ein anderes Plugin den Modus der KI übersteuern. RSR las dafür nur die Einstellung. Steht sie auf „Full“ und die Übersteuerung auf „PositionalOnly“, geht bei einem Todeszähler niemand zur Heilung, und er tötet.
+*Behoben:* Nennt BossMod den wirksamen Modus (`AI.GetMovementMode`), liest RSR ihn, stellt über dieselbe Übersteuerung auf „Full“ und hebt sie am Ende auf oder gibt die fremde zurück. Ohne diese Schnittstelle gilt der Weg über die Einstellung.
+*Verworfen:* die neuen `Config.*`-Aufrufe statt `Configuration` – die alten antworten unverändert (Feldnamen `ActionTweaksConfig`, `AIConfig`, `BossModuleConfig` gegen eeefd1076 geprüft), der Wechsel ändert im Kampf nichts.
+*Geprüft ohne Folge:* BossMod (awgil) f078ceb29: Knochen-Bischof vor Knochen-Ritter; RSR ordnet nach gemessener Gefahr und LP und kommt aus denselben Gründen dahin. cactbot 3b179f895: Zeitleiste und chinesische Namen für das Nordhorn, keine neue Ansage eines Raidwides oder Tankbusters, also nichts für die mitgelieferten Listen. Dalamud e77897956: Lumina 8.0.1 eingeführt und zurückgenommen, der Punkt zu `ExtractText` bleibt offen. ClientStructs, RebornMaterial, ECommons, Daedalus, DalamudPlugins, xivanalysis, XIV in the Shell, gear-planner, dalamudmcp, XivAlexander, BLUnion, KosHome, lalalazy: keine Änderung, die eine Regel berührt.
+*Kleinpunkte:* Die Begründung der Manaschwelle nannte „2,6 bis 4,5 je GCD kosten nichts“; im Modell verlieren 2,6 Mana (im Mittel 0,02 %, bis 0,56 % je Kampf; 39 Kämpfe), 3 verliert nichts, 4,5 kosten 0,02 %. Text berichtigt, Regel unverändert. Quelling Wave: 26 Einsätze in 27 Mitschnitten, keiner auf einen Gegner mit Vorteil; dazu und zu Energy Field je ein Punkt unter „Warten“.
+*Preis:* keiner gegenüber dem bisherigen Weg.
+*Vorhersage:* die bestehenden zu A1003 (Zeile „movement mode PositionalOnly given back“).
+*Prüfgrad:* Compile, Schnittstelle am Quelltext von BossModReborn; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

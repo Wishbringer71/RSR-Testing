@@ -5937,6 +5937,16 @@ Strecke und die Ladezeit (beim Taurus rund 8 s abseits) und nur, solange der Zä
   auf „Full“, ist das von RSRs Wert nicht zu unterscheiden und wird zurückgestellt; gespeichert bleibt deine Wahl.
   Endet RSR mitten im Zähler unsauber (Absturz), bleibt „Full“ bis zum nächsten Laden von BossMod; gespeichert wird es
   nicht. Kennt BossMod das Feld nicht (ältere Fassung), antwortet es mit einer Fehlermeldung, und RSR ändert nichts.
+
+  *Übersteuerung des Modus (BossModReborn 02022cf0e, 20.12.2026):* Ein anderes Plugin kann der KI einen Modus geben, der
+  vor der Einstellung gilt (`AI.SetMovementModeOverride`). Die Einstellung sagt dann nicht mehr, wie die KI geht: Steht
+  sie auf „Full“ und die Übersteuerung auf „PositionalOnly“, ginge niemand zur Heilung, und der Zähler tötete. Nennt
+  BossMod den wirksamen Modus (`AI.GetMovementMode`), liest RSR deshalb ihn und stellt über dieselbe Übersteuerung auf
+  „Full“; danach hebt es sie auf oder gibt die fremde zurück. Deine Einstellung bleibt dabei unberührt, auch wenn du sie
+  währenddessen änderst. Antwortet BossMod nicht (ältere Fassung), gilt der Weg über die Einstellung. *Preis:* keiner
+  gegenüber dem Weg über die Einstellung. *Annahme:* [Schätzung: Kein bekanntes Plugin setzt die Übersteuerung bisher;
+  dann ändert sich nur, dass deine Wahl während des Zählers erhalten bleibt.]
+
   Spur: „death counter move: … runs, … s left - BossMod's AI walks you in movement mode Full“, „death counter move: movement mode X given back“ (X: der Modus davor, etwa PositionalOnly).
 - *Im Fenster:* RSR legt einmal je Sitzung die Voreinstellung „RSR Death Counter“ an („Automatic movement“: Ziel Pathfind)
   und aktiviert sie; das Positional-Fenster schließt solange („a death counter runs“). Endet der Zähler oder eine

@@ -108,6 +108,21 @@ trennt sie nicht (`CanDispel` ist auch bei Damage Up aus).
 Auflösung: ein ACT-Mitschnitt aus Kreszentia mit Occult Dispel oder einem Gegner mit einem solchen Status.
 Konzept 03.
 
+### Beastmaster und Blaumagier: welche Status Quelling Wave und Eerie Soundwave entfernen · N
+
+Beide Aktionen gehen als Bannen nur auf Gegner mit einem Status aus einer von Hand geführten Liste (`ModifyQuellingWavePvE`,
+`ModifyEerieSoundwavePvE`). Trägt ein Gegner einen anderen entfernbaren Vorteil, behält er ihn, und dem Beastmaster fehlen
+50 TP. In 27 Mitschnitten trafen 26 Einsätze von Quelling Wave nie einen Gegner mit einem Vorteil.
+Auflösung: ein ACT-Mitschnitt, in dem eine der beiden einen Gegner mit einem Vorteil trifft.
+Konzept 01, „Brechende Welle“.
+
+### Energy Field: sperrt der Status auch Zauber · N
+
+RSR hält ab 20 y jede Aktion auf einen Gegner unter Energy Field zurück (`CheckResistance`), auch Zauber; der Statustext
+nennt „ranged attacks“. Träfen Zauber, stünde ein Magier oder Heiler vor ihm still, statt anzugreifen.
+Auflösung: ein ACT-Mitschnitt mit einem Zauber auf einen Gegner unter dem Status 584; in 27 Mitschnitten kommt er nicht vor.
+Konzept 03.
+
 ### Occult Crescent: Aufnahme in die Flächenliste ungeprüft · N
 
 Bis zum 17.10.2026 stand aus Occult Crescent kein Cast in der Flächenliste. Bleibt ein Raidwide dort ungelistet, öffnet

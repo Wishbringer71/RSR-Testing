@@ -41,6 +41,8 @@ internal static class DeathCounterMove
 	private const string ModeNode = "AIConfig", ModeField = "MovementMode", ModeFull = "Full", ModePositional = "PositionalOnly";
 	private static uint _modeAskedFor;
 	private static string? _modeLentFrom;
+	// A1530: BossMod named its effective mode, so "Full" stands as its override; whether another plugin had set one before.
+	private static bool _modeByOverride, _modeOverriddenBefore;
 
 	// A1396: BossMod reads its goal zones only while the player is not casting, and computes the way beside the game thread:
 	// one frame asks, one computes, one takes the answer. RSR's updates come at most once a frame, so counting them never
@@ -333,7 +335,8 @@ internal static class DeathCounterMove
 	// Concept 03, the section on BossMod's AI in "Positional only" mode (A1003): in that mode BossMod's AI only walks to positionals, and while it
 	// is on BossMod's own movement module - RSR's preset - does nothing. RSR cannot read whether the AI is on, so it sets
 	// the mode to "Full" whenever it reads "PositionalOnly"; with the AI off the field does nothing. True while it stands
-	// on "Full" by RSR for this counter.
+	// on "Full" by RSR for this counter. Where BossMod names its effective mode, that is read and overridden: another
+	// plugin's override goes before the player's setting, and the setting stays the player's (A1530).
 	private static bool LendFullMovement(uint status, float left)
 	{
 		if (_modeLentFrom != null)
@@ -341,8 +344,7 @@ internal static class DeathCounterMove
 			return true;
 		}
 
-		if (_modeAskedFor == status || BMRInfo_IPCSubscriber.Configuration is not { } configuration
-			|| BMRInfo_IPCSubscriber.SetTransient is not { } setTransient)
+		if (_modeAskedFor == status)
 		{
 			return false;
 		}
@@ -350,6 +352,31 @@ internal static class DeathCounterMove
 		_modeAskedFor = status;
 		try
 		{
+			if (BMRInfo_IPCSubscriber.AiGetMovementMode?.Invoke() is { } effective)
+			{
+				if (effective != ModePositional)
+				{
+					return false;
+				}
+
+				_modeOverriddenBefore = BMRInfo_IPCSubscriber.AiIsMovementModeOverridden?.Invoke() == true;
+				if (BMRInfo_IPCSubscriber.AiSetMovementModeOverride?.Invoke(ModeFull) != true)
+				{
+					TraceWhyNot("BossMod did not take movement mode Full");
+					return false;
+				}
+
+				_modeByOverride = true;
+				ModeLent(status, left);
+				return true;
+			}
+
+			if (BMRInfo_IPCSubscriber.Configuration is not { } configuration
+				|| BMRInfo_IPCSubscriber.SetTransient is not { } setTransient)
+			{
+				return false;
+			}
+
 			// An older BossMod without the field answers with one line of error text, never the mode's name.
 			if (configuration([ModeNode, ModeField], false) is not [ModePositional])
 			{
@@ -369,10 +396,16 @@ internal static class DeathCounterMove
 			return false;
 		}
 
+		_modeByOverride = false;
+		ModeLent(status, left);
+		return true;
+	}
+
+	private static void ModeLent(uint status, float left)
+	{
 		_modeLentFrom = ModePositional;
 		Begin(status, left);
 		DefenseTrace.Line($"death counter move: {_statusName} runs, {left:F1} s left - BossMod's AI walks you in movement mode Full");
-		return true;
 	}
 
 	// The mode back, unsaved, as RSR gives back BossMod's lock tweaks - only while it still stands on RSR's "Full".
@@ -386,10 +419,8 @@ internal static class DeathCounterMove
 		_modeLentFrom = null;
 		try
 		{
-			if (BMRInfo_IPCSubscriber.Configuration is { } configuration && configuration([ModeNode, ModeField], false) is [ModeFull])
+			if (_modeByOverride ? OverrideGivenBack(original) : SettingGivenBack(original))
 			{
-				// An explicit set, unsaved, replaces the transient override of this one field only.
-				_ = configuration([ModeNode, ModeField, original], false);
 				DefenseTrace.Line($"death counter move: movement mode {original} given back");
 			}
 			else
@@ -401,6 +432,26 @@ internal static class DeathCounterMove
 		{
 			DefenseTrace.Line($"death counter move: giving back movement mode {original} failed: {ex.Message}");
 		}
+	}
+
+	// An override another plugin removed or changed meanwhile is no longer RSR's.
+	private static bool OverrideGivenBack(string original)
+		=> BMRInfo_IPCSubscriber.AiIsMovementModeOverridden?.Invoke() == true
+			&& BMRInfo_IPCSubscriber.AiGetMovementMode?.Invoke() == ModeFull
+			&& (_modeOverriddenBefore
+				? BMRInfo_IPCSubscriber.AiSetMovementModeOverride?.Invoke(original)
+				: BMRInfo_IPCSubscriber.AiClearMovementModeOverride?.Invoke()) == true;
+
+	// An explicit set, unsaved, touches this one field only.
+	private static bool SettingGivenBack(string original)
+	{
+		if (BMRInfo_IPCSubscriber.Configuration is not { } configuration || configuration([ModeNode, ModeField], false) is not [ModeFull])
+		{
+			return false;
+		}
+
+		_ = configuration([ModeNode, ModeField, original], false);
+		return true;
 	}
 
 	private static void ClosePreset()

@@ -3,8 +3,8 @@
  "sources": [
   {
    "repo": "aers/FFXIVClientStructs",
-   "commit": "a437db38d6152d8cd574581da3c3823646a23c65",
-   "date": "2026-12-19",
+   "commit": "996502744f041bcdef47e3b57498bca4a8fe7518",
+   "date": "2026-12-24",
    "use": "Client-API"
   },
   {
@@ -21,8 +21,8 @@
   },
   {
    "repo": "awgil/ffxiv_bossmod",
-   "commit": "116430bae442174c87baca1f5dbe968de7736170",
-   "date": "2026-12-19",
+   "commit": "f078ceb299fa9513e9fea13dd7e705fbdd81cbe6",
+   "date": "2026-12-24",
    "use": "BossMod (Original)"
   },
   {
@@ -33,14 +33,14 @@
   },
   {
    "repo": "dajoey/lalalazy",
-   "commit": "aa187196970e5771bd2e754974f1e074b66f194d",
-   "date": "2026-12-19",
+   "commit": "bcc135a06000af92c580d0ed844c8ceeffc42e7f",
+   "date": "2026-12-24",
    "use": "GluttonyCombo, LazyCrucible: Crucible-Aufzeichnungen, Sanduhr, Futter (A674, A679)"
   },
   {
    "repo": "FFXIV-CombatReborn/BossmodReborn",
-   "commit": "e5bdd0b6dbf98b52f8db98f7de0122cf2c140c25",
-   "date": "2026-12-19",
+   "commit": "eeefd107636588a7d0918438088d45a226c3495d",
+   "date": "2026-12-24",
    "use": "Crucible-Module, Mechaniken, Vertrag mit RSR (Konzept 21, Code.md), Blickliste GazeActions.g.cs (Konzept 13), Projektion in die 3D-Welt und Ringe im Modulcode (Konzept 13, A921)"
   },
   {
@@ -51,14 +51,14 @@
   },
   {
    "repo": "getsetmind/dalamudmcp",
-   "commit": "7d485aa7a",
-   "date": "2026-12-06",
+   "commit": "58ce67fc127de453d47e6032594eee5388455b12",
+   "date": "2026-12-24",
    "use": "Automatisierung (A160)"
   },
   {
    "repo": "goatcorp/Dalamud",
-   "commit": "ccac3bfac84ca2538148ede23ff390c1bf1197e9",
-   "date": "2026-12-12",
+   "commit": "e77897956b24b7d69b36cd5c06e17d9b04cf8b6c",
+   "date": "2026-12-24",
    "use": "Client-API"
   },
   {
@@ -99,8 +99,8 @@
   },
   {
    "repo": "letsI-MA/BLUnion",
-   "commit": "ba7a51dc19e09e3e1353b4ea4f9eca078196a48c",
-   "date": "2026-10-28",
+   "commit": "48997e2eaa4cf05109dbc2489125ec2b4ec42be6",
+   "date": "2026-12-24",
    "use": "Blaumagier"
   },
   {
@@ -111,14 +111,14 @@
   },
   {
    "repo": "LTS-FFXIV/RebornMaterial",
-   "commit": "35a90b204c8f729f3813cf9aac7485a2c26d8c4d",
-   "date": "2026-12-16",
+   "commit": "df5c52e2de3f6053cf01830c64d556ee12a10bd8",
+   "date": "2026-12-24",
    "use": "Oberfläche (Hilfsfenster)"
   },
   {
    "repo": "NightmareXIV/ECommons",
-   "commit": "8669f3d44c113c54b0fa1e22f9338be6ad634c01",
-   "date": "2026-12-16",
+   "commit": "6542b452201d1ef2ba9198d6459f47695078ffd9",
+   "date": "2026-12-24",
    "use": "Client-API"
   },
   {
@@ -129,14 +129,14 @@
   },
   {
    "repo": "ofnature/Daedalus",
-   "commit": "44ab139edb1474b1ffbdff2299d3bb8b6e79ebc8",
-   "date": "2026-12-19",
+   "commit": "f6d1bcb4e3560e4b2eafa93f6bee78f4f3bd17e9",
+   "date": "2026-12-24",
    "use": "Feldnotizen, Rotationen aller Jobs, Crucible (A600, A660)"
   },
   {
    "repo": "OverlayPlugin/cactbot",
-   "commit": "36b206c78",
-   "date": "2026-12-10",
+   "commit": "3b179f895b994fdd7c40fb3643b0b7dd1778b68d",
+   "date": "2026-12-24",
    "use": "Mitschnittformat, Zeitleisten"
   },
   {
@@ -195,8 +195,8 @@
   },
   {
    "repo": "t3knical/DalamudPlugins",
-   "commit": "5410cc05ff34186d84b5d319997119b21df14c8e",
-   "date": "2026-12-19",
+   "commit": "546f5487ad6a25791d008f10a92e484477ed251f",
+   "date": "2026-12-24",
    "use": "Tekz-BossmodReborn-Fork (Zielvorrang je Kampf), BeastMasterHelper (A667)"
   },
   {
@@ -213,8 +213,8 @@
   },
   {
    "repo": "xivanalysis/xivanalysis",
-   "commit": "9ff56fbf9f10bc7efd0cccb2e21790e79ef0bb90",
-   "date": "2026-12-05",
+   "commit": "449ae54a6296c66d513c56b3e93de522b8dcddf9",
+   "date": "2026-12-24",
    "use": "Bewertung je Job (konzepte.md)"
   },
   {
@@ -237,8 +237,8 @@
   },
   {
    "repo": "Soreepeong/XivAlexander",
-   "commit": "e18b193f20bd2a951ceae6af738a45f59d94a739",
-   "date": "2026-12-09",
+   "commit": "f20c2ff58ac50af26c811655165cdb7e525262b2",
+   "date": "2026-12-24",
    "use": "Animationssperre: Netzlaufzeit am Socket, Serveranteil (A753)"
   },
   {
@@ -249,8 +249,8 @@
   },
   {
    "repo": "priestkos/KosHome",
-   "commit": "55f559e6ee0bcac93dfcdf5d25578c14d669ff9f",
-   "date": "2026-12-19",
+   "commit": "8f191733f2b8f95c82fb350c5a00aeb7c0395410",
+   "date": "2026-12-24",
    "use": "PvP: Frontline-Strategie, FrontlineAdvisor als App darin (Konzept 25, Quellen; A1005)"
   },
   {
@@ -285,14 +285,14 @@
   },
   {
    "repo": "xivintheshell/xivintheshell",
-   "commit": "beef6940fc689cb8a83c867f09461c1a31cab3c1",
-   "date": "2026-12-13",
+   "commit": "3c2ea72e00ad1d3cf3bc844eaa05526a9b17dcb3",
+   "date": "2026-12-24",
    "use": "Jobsimulatoren aller Jobs samt Blaumagier: Potenzen, Ticks, Zeiten (Konzept 14, A1005)"
   },
   {
    "repo": "xiv-gear-planner/gear-planner",
-   "commit": "23ad511336d61c5111037ce3f903987bfbe31016",
-   "date": "2026-12-18",
+   "commit": "bbb59d0cc459382577bb807c4930a5ddb0778f99",
+   "date": "2026-12-24",
    "use": "Formeln der Charakterwerte, Grenze je Gegenstand, Kappe bei Synchronisation, Materia-Löser (Konzept 26, A1171)"
   },
   {
@@ -300,6 +300,18 @@
    "commit": "0e4b68c689ca8b66f1146bc5e39746597b43855d",
    "date": "2026-12-18",
    "use": "Stufenwerte und Stufen je Charakterwert im Charakterfenster (Konzept 26, A1171)"
+  },
+  {
+   "repo": "thewakingsands/ffxiv-datamining-cn",
+   "commit": "8e2848311c2b15a0c675752ab234851cd866a34c",
+   "date": "2026-12-24",
+   "use": "Chinesische Aktionsnamen für die Übersetzungen (A1510)"
+  },
+  {
+   "repo": "Ra-Workspace/ffxiv-datamining-ko",
+   "commit": "6785cef83d62da676610c413f547744f1c3967ca",
+   "date": "2026-12-24",
+   "use": "Koreanische Aktionsnamen für die Übersetzungen (A1510)"
   }
  ]
 }
