@@ -769,11 +769,17 @@ Bewegungsmodul“). Seine Vorgabe dazu: minimale Bewegung in die richtige Stellu
   einmal zunichtemacht. Hält der Gegner ihn nicht mehr als Ziel, öffnen wieder Fenster: Ein gezielter Zauber auf ihn
   macht aus einem Boss keinen Gegner, der sich dauerhaft mitdreht. Ein positionaler oGCD, der vor diesem GCD ansteht
   (Trick Attack), hält das Fenster zu, bis er gedrückt ist.
-- *Kein Höchstweg:* Das Fenster öffnet aus jeder Stellung außerhalb der gebrauchten Seite, auch von vorn, und es
-  bleibt offen, wenn sich das Ziel im Fenster zu einem anderen Spieler dreht. Von der Mitte vorn bis zur Grenze hinten
-  sind es 135°, bei 5 y Abstand 11,8 y Weg, bei 6 y/s rund 2 s – ein Lauf um das Ziel, kein Zittern an der Kante. Seine
-  Vorgabe verlangt die minimale Bewegung; ein Höchstweg fehlt („Anforderungen“, P1 und P6; TODO, „Bewegung in die
-  Seite: Höchstweg, Kampf ohne BossMod-Modul, Fehlschläge ohne Bezug zum Schritt“).
+- *Höchstweg (A1432):* Das Fenster öffnet und bleibt nur, solange die Grenze zur gebrauchten Seite höchstens eine
+  Achteldrehung um das Ziel entfernt ist, also näher als jede andere Grenze: aus dem Rücken in die Flanke immer, aus der
+  Flanke in den Rücken nur aus ihrer hinteren Hälfte. Bei 5 y Abstand sind das höchstens 3,5 y bis zur Grenze und 0,5 y
+  Puffer, bei 6 y/s 0,7 s. Von vorn oder aus der vorderen Hälfte der Flanke in den Rücken geht er nicht: Das wäre ein Lauf
+  um das Ziel (von der Mitte vorn 11,8 y Weg), kein Zittern an der Kante; dort deckt True North, oder der GCD verfehlt.
+  Dreht sich das Ziel im Fenster weiter weg, endet es.
+- *Ohne laufendes BossMod-Modul des Kampfes (A1432)* öffnet es nur, wo er schon an der Kante steht: höchstens 1 y bis zur
+  Grenze, der Puffer und ein Feld der BossMod-Karte (0,5 y), auf dem der vorige Schritt geendet haben kann. So zittert er
+  an der Trainingspuppe und in Kämpfen ohne Modul zwischen den Seiten, sobald er sich selbst an die Kante gestellt hat.
+  Grund: Ohne Modul führt BossMods Karte nur Flächen mit Wirkbalken, deren Form es aus den Spieldaten errät, keine
+  Raidwides und nichts ohne Wirkbalken (BossModReborn e124067, `AIHintsBuilder`).
 - *Voraussetzungen*, in dieser Reihenfolge geprüft, der erste fehlende Grund geht einmal in die Spur („not now –
   <Grund>“):
   - kein Fehlschlag an diesem Ziel und kein zweiter in diesem Gebiet (Selbstkontrolle);
@@ -798,19 +804,20 @@ Bewegungsmodul“). Seine Vorgabe dazu: minimale Bewegung in die richtige Stellu
   `ActionUpdater.DesiredPositional`. Die Strategie trägt die Seite, wo er den Schalter abstellt. Ohne das Ereignis
   („Wer sie liest“, A985) las das Modul die Seite von BossMods Start und blieb bei „Any“ untätig.
 - *Selbstkontrolle* (code.md, „Entscheidung zur Laufzeit“):
-  - Fehlschlag ist: Er stand beim Druck ohne True North auf der Seite, und das Spiel verfehlt trotzdem; oder ein
-    gegnerischer Treffer, der nicht die ganze Gruppe trifft (kein Raidwide), erreicht ihn im Fenster. Nicht: BossMod
-    hielt ihn an (Gefahr), er ging selbst, das Ziel drehte sich.
+  - Fehlschlag ist: Er stand beim Druck ohne True North seit mindestens 0,3 s still auf der Seite, und das Spiel verfehlt
+    trotzdem; oder ein gegnerischer Treffer im Fenster, den der Schritt verursacht haben kann. Nicht: BossMod hielt ihn an
+    (Gefahr), er ging selbst, das Ziel drehte sich.
+  - *Welcher Treffer zählt (A1432):* jeder, außer er hätte ihn auch am Ort erreicht, an dem das Fenster öffnete. Das steht
+    fest bei einer Aktion, die auf ihn selbst gezielt ist (Marker, gezielter Zauber, Kegel eines Tankbusters: sie folgt
+    ihm), bei einem Raidwide und bei einem Kreis, der beide Orte deckt (Sammelmarker auf einem anderen, Kreis um den
+    Gegner). Kegel, Linien und Ringe zählen immer: Sie treffen nach Seite und Richtung, und ihre Form ist nicht für jede
+    Aktion bekannt; der Kegel in den Rücken ist genau der Fall, gegen den die Selbstkontrolle schützt. *Preis:* Ein
+    Kegel, der auch die alte Stelle getroffen hätte, stellt die Bewegung am Ziel zu Unrecht ab.
+  - *Welches Verfehlen zählt (A1432):* Der Server urteilt mit dem zuletzt gemeldeten Ort („Wann geurteilt wird“). Bewegte er
+    sich beim Druck noch oder stand er kürzer als einen Meldetakt still (0,3 s, unbestätigt), sagt das Verfehlen nichts
+    über die Seite und zählt nicht. *Preis:* Ist der Takt länger, zählt gelegentlich ein richtiger Schritt als Fehlschlag;
+    ist er kürzer, dauert es einen Fehlschlag länger, bis die Bewegung aufhört. Beides kostet höchstens den Positionsbonus.
   - Erster Fehlschlag: keine Fenster mehr für dieses Ziel. Zweiter im Gebiet: keine bis zum Gebietswechsel; dann gilt N.
-  - *Schwäche, der Treffer:* Er zählt auch, wenn er mit dem Schritt nichts zu tun hat – ein Verteil- oder
-    Sammelmarker, ein gezielter Zauber auf ihn, der Kegel eines Tankbusters. In einem Kampf mit häufigem gezieltem
-    Schaden stellt der erste solche Treffer die Bewegung für den Boss ab, der zweite für das Gebiet, und er verfehlt
-    wieder jedes Positional ohne Ladung.
-  - *Schwäche, das Verfehlen:* Der Server urteilt mit dem zuletzt gemeldeten Ort („Wann geurteilt wird“). Erreicht er
-    die Seite erst im letzten Meldetakt vor dem Druck, verfehlt das Spiel, und das zählt als Fehlschlag, obwohl der
-    Schritt richtig war. Eine Vorlaufzeit vor dem Druck verlangt das Fenster nicht.
-  - Beide Schwächen sind offen (TODO, „Bewegung in die Seite: Höchstweg, Kampf ohne BossMod-Modul, Fehlschläge ohne
-    Bezug zum Schritt“).
   - Spur: „positional move: BossMod walks you to the <Seite> for <Aktion>“, „positional move: <Aktion> pressed <x>°
     inside its side, true north yes/no - hit/miss/unknown“, „positional move: off for <Aktion> - <Grund>“, „positional
     move: not now - <Grund>“ (einmal je Grund), „positional move: stopped for this target - <Grund>“ und „positional
@@ -938,8 +945,8 @@ Rückbau von B3: nichts wird gespeichert; ohne die Teile gilt N.
 
 | Gegenthese | Antwort |
 |---|---|
-| E1 Weg unbegrenzt | BossMods Ziel ist die nächste Stelle der Seite; Weg und Ort prüft seine Wegsuche. Nicht behoben: Ein Höchstweg fehlt („Was gilt“, „Kein Höchstweg“) |
-| E2 schädlicher Fehlschlag nicht erkannt | Treffer im Fenster zählt als Fehlschlag (Selbstkontrolle) |
+| E1 Weg unbegrenzt | BossMods Ziel ist die nächste Stelle der Seite; Weg und Ort prüft seine Wegsuche. Weiter als eine Achteldrehung geht er nicht („Was gilt“, „Höchstweg“) |
+| E2 schädlicher Fehlschlag nicht erkannt | Ein Treffer im Fenster, den der Schritt verursacht haben kann, zählt als Fehlschlag (Selbstkontrolle) |
 | E3 Stillstand, Fehlleitung fehlen | BossMods „Special“ und sein Hook decken sie |
 | E4 nur Endpunkt geprüft | BossMods Wegsuche plant über die Karte |
 | E5 Signatur nach Patch | kein eigener Hook |
@@ -957,45 +964,51 @@ Rückbau von B3: nichts wird gespeichert; ohne die Teile gilt N.
 - (1) *Kein Defekt:* widerlegt am Mitschnitt (viermal Demolieren mit 0 %, dreimal Kasha mit 56 %; „Messung an der
   Puppe“).
 - (2) *Option falsch:* nicht widerlegt, sondern begrenzt. BossMod bewegt ihn in eine Fläche, die es nicht kennt; die
-  Selbstkontrolle stellt erst nach dem Treffer ab. Restpreis: ein Treffer je Ziel, zwei je Gebiet, in einer Fläche, die
-  BossMods Karte nicht führt – in schweren Inhalten kann ein Treffer töten. Der Vergleich mit BossMods KI trägt nicht:
-  Die KI schaltet er selbst ein, diese Bewegung ist ab Werk an. Die Hypothese steht als tragende Annahme T3.
+  Selbstkontrolle stellt erst nach dem Treffer ab. Mit Modul kennt BossMod die Mechanik des Kampfes; ohne Modul geht er
+  höchstens 1,5 y über die Kante. Restpreis: ein Treffer je Ziel, zwei je Gebiet, in einer Fläche ohne Wirkbalken, die
+  genau an der Kante beginnt – in schweren Inhalten kann ein Treffer töten. Wer an der Kante steht, ist diesem Treffer
+  auch ohne RSR nah: Jedes zweite Positional verlangt den Schritt ohnehin von ihm. Die Hypothese steht als tragende
+  Annahme T3.
 - (3) *Ausgeliefert, nichts ändert sich – warum?* Eine der Voraussetzungen fehlt (BossMod fehlt oder lehnt die
   Voreinstellung ab, seine KI geht, eine eigene Voreinstellung ist aktiv, das Ziel dreht sich mit ihm), oder die
-  Selbstkontrolle hat für das Ziel oder das Gebiet abgestellt – auch nach einem Treffer oder Verfehlen ohne Bezug zum
-  Schritt („Selbstkontrolle“, Schwächen). Jeder Fall schreibt seinen Grund einmal in die Spur.
+  Selbstkontrolle hat für das Ziel oder das Gebiet abgestellt, oder er steht nicht an der Kante. Jeder Fall schreibt seinen Grund einmal in die Spur.
 
 **Anforderungen (seine Vorgaben → Kriterium → Ort → Beleg → Messweg)**
 
 | # | Vorgabe | prüfbares Kriterium | Ort | Beleg | Messweg |
 |---|---|---|---|---|---|
-| P1 | Minimale Bewegung in die richtige Stellung (15.11., 19.11.) | Ziel ist die nächste Stelle der Seite mit 0,5 y Puffer; nach dem Fenster keine Bewegung | „Was gilt“, Fenster | BossMod-Quelltext | „positional move: … pressed …° inside its side, true north no - hit“ |
+| P1 | Minimale Bewegung in die richtige Stellung (15.11., 19.11.) | Ziel ist die nächste Stelle der Seite mit 0,5 y Puffer, höchstens eine Achteldrehung weit; nach dem Fenster keine Bewegung | „Was gilt“, Fenster, Höchstweg | BossMod-Quelltext, Code | „positional move: … pressed …° inside its side, true north no - hit“; „positional move: … y further after the window“ |
 | P2 | Sicherheit vor Schaden | Weg und Ziel aus BossMods Gefahrenkarte; kein Fenster unter seiner KI oder fremden Voreinstellung | Voraussetzungen | BossMod-Quelltext | „positional move: not now - <Grund>“ mit „BossMod's AI walks you in this fight“ oder „your BossMod preset <Name> is active“ |
 | P3 | Kein Supergau, im Spiel lernen (14.11.) | nach einem Fehlschlag kein Fenster für das Ziel, nach dem zweiten im Gebiet keines | Selbstkontrolle | statisch | „positional move: stopped for this target/area - …“ |
-| P4 | Seine Taste geht vor (Spielweise) | Eingabe von ihm überstimmt BossMods Bewegung | BossMods Hook | BossMod-Quelltext | – |
+| P4 | Seine Taste geht vor (Spielweise) | Eingabe von ihm überstimmt BossMods Bewegung | BossMods Hook | BossMod-Quelltext (e124067, `MovementOverride`: Die Richtung des Moduls gilt nur, solange die eigene Eingabe null ist) | nicht nötig: Der Vorrang steht in der einen Bedingung, durch die jede Bewegung des Moduls läuft |
 | P5 | Alle Nahkämpfer (Universell zuerst) | jeder GCD in `ActionPositional`; positionale oGCDs halten das Fenster | Fenster | Code | Zeilen bei MNK, SAM, DRG, RPR, VPR, NIN |
-| P6 | Nichts, was ihn für Schaden aus einer sicheren Position holt (Spielweise), mit P1 als seiner Ausnahme | Bewegung nur an der Kante, mit Höchstweg; nur wo die Sicherheit des Schritts belegt ist | Fenster, Voraussetzungen | nicht erfüllt: kein Höchstweg („Kein Höchstweg“), kein Modul des Kampfes verlangt (T3) | – (offen, TODO, „Bewegung in die Seite: Höchstweg, Kampf ohne BossMod-Modul, Fehlschläge ohne Bezug zum Schritt“) |
-
-P1 ist nur zum Teil erfüllt: Das Ziel ist die nächste Stelle der Seite, der Weg dorthin ist nicht begrenzt; der Messweg
-zeigt die Ankunft, nicht das Stehenbleiben nach dem Fenster (T2). P4 hat keinen Messweg; offen (TODO,
-„Bewegung in die Seite: Höchstweg, Kampf ohne BossMod-Modul, Fehlschläge ohne Bezug zum Schritt“).
+| P6 | Nichts, was ihn für Schaden aus einer sicheren Position holt (Spielweise), mit P1 als seiner Ausnahme | Bewegung nur an der Kante, mit Höchstweg; ohne Modul des Kampfes höchstens 1 y bis zur Grenze | Fenster, Höchstweg, „Ohne laufendes BossMod-Modul“ | Code | „positional move: not now - …“ mit „the side is more than an eighth of a turn away“ oder „no BossMod module runs and you do not stand at the edge“ |
 
 **Tragende Annahmen**
 - T1: Modul-, Spur- und Optionsnamen gelten in seinem BossMod wie in e124067 (16.12.2026). Prüfung: `Presets.Create`
   antwortet „false“, die Spur schreibt „BossMod refused the preset“.
 - T2: Deaktivieren hält die Bewegung im selben Frame an. Bis BossModReborn 7.5.8.15 [Schätzung: BossMods Modul läuft nur
   aus der aktiven Voreinstellung]; ab 7.5.8.16 am Quelltext: `Presets.ClearActive` schaltet die von der Voreinstellung
-  eingeschaltete KI aus und leert ihr Ziel im selben Aufruf (`SwitchToIdle`, `Controller.Clear`). Prüfung: unbelegt –
-  keine Spurzeile misst die Stellung nach dem Fenster, und deshalb gibt es keine Vorhersage; offen (TODO,
-  „Bewegung in die Seite: Höchstweg, Kampf ohne BossMod-Modul, Fehlschläge ohne Bezug zum Schritt“). Hält die Annahme
-  nicht, bewegt BossMod ihn nach dem Fenster weiter („Absturz“ nennt die Folge für eine verbliebene Voreinstellung).
-- T3: BossMods Karte führt die Gefahren am Weg. Sicher ist das nur mit dem Modul des Kampfes (Konzept 03,
-  „Tödlicher Zähler: BossMod führt dich zur Heilung“: die Mechanik kennt nur das Modul); was die Karte ohne Modul
-  enthält, ist unbelegt. Die Voraussetzungen verlangen kein Modul. Hält die Annahme nicht – neuer Inhalt, Sonderinhalt,
-  Kampf ohne Modul –, führt das Fenster ihn für den Positionsbonus 0,5 y und mehr über die Kante, etwa in einen
-  Rückenkegel; erst der Treffer stellt ab („Falsifikation der Bewegung“, 2). Prüfung: Spurzeile
-  „positional move: stopped for this target - …“ nach einem Treffer im Fenster. Offen (TODO,
-  „Bewegung in die Seite: Höchstweg, Kampf ohne BossMod-Modul, Fehlschläge ohne Bezug zum Schritt“).
+  eingeschaltete KI aus und leert ihr Ziel im selben Aufruf (`SwitchToIdle`, `Controller.Clear`). Prüfung: Spurzeile
+  „positional move: … y further after the window, your own keys yes/no“, 0,3 s nach jedem Fenster; mehr als 1 y ohne eigene
+  Taste widerlegt die Annahme (Vorhersage `positional-move-stops-with-window`; Gegenfall: ein Rückstoß im selben
+  Augenblick). Hält sie nicht, bewegt BossMod ihn nach dem Fenster weiter („Absturz“ nennt die Folge für eine verbliebene
+  Voreinstellung).
+- T3: BossMods Karte führt die Gefahren am Weg. Mit Modul des Kampfes trägt es die Mechanik; ohne Modul fehlen Treffer
+  ohne Wirkbalken und geratene Formen können falsch sein. Deshalb geht er ohne Modul höchstens 1 y bis zur Grenze. Hält
+  die Annahme nicht, führt ihn der Schritt für den Positionsbonus in einen Rückenkegel, der an der Kante beginnt.
+  Prüfung: Spurzeile „positional move: stopped for this target - …“ nach einem Treffer im Fenster.
+
+*Gemessen* (Spur vom 22.12.2026, Schnitter): sechs Schritte. In zweien stand er beim Druck in der Seite (15 und 43°
+tief), beide trafen. Bei vieren verfehlte er sie um 4, 27, 90 und 115°; bei den letzten beiden hatte sich das Ziel
+weggedreht, und ein Weg dorthin hätte um den Gegner geführt. Warum er bei 27° in 1,8 s nicht ankam, sagt die Spur nicht;
+die neue Zeile nach dem Fenster nennt seine eigene Taste. Eine Zeile „stopped“ kam nicht vor: Die Abstellung durch fremde
+Treffer ist am Code begründet, nicht beobachtet.
+
+*Verworfen:* Höchstweg nur 1 y auch mit Modul – aus der Mitte der Flanke käme er nie an die Kante, und jedes zweite
+Positional verfehlte weiter; ohne Modul gar kein Schritt – an der Puppe und in Kämpfen ohne Modul verfehlte wieder jedes
+zweite Positional ohne Ladung („Messung an der Puppe“), bei einem Weg von höchstens 1,5 y; Höchstweg nach der Zeit bis
+zum GCD – 2,5 s erlauben 15 y, also jeden Weg um das Ziel.
 
 **Wechselwirkungen**
 - *Bewegungssperre beim Wirken (Konzept 03, „Bewegungssperre beim Wirken und die KI von BossMod“):* BossMods Gehen für

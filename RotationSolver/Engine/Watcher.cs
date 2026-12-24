@@ -391,7 +391,7 @@ public static partial class Watcher
 					// reaches him anywhere and says nothing about the spot.
 					if (!partyWide)
 					{
-						PositionalMove.HitOnPlayer(marked.Name.ExtractText());
+						PositionalMove.HitOnPlayer(set, marked, markedForPlayer);
 					}
 
 					TankSwapWatch.RecordHitOnPlayer(tankbusterForPlayer != 0 ? tankbusterForPlayer : marked.RowId, marked.Name.ExtractText(),

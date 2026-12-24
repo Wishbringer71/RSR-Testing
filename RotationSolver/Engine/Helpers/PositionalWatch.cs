@@ -17,12 +17,18 @@ namespace RotationSolver.Engine.Helpers;
 internal static class PositionalWatch
 {
 	// Front, flank and rear meet half a quarter turn off the target's front and back.
-	private static readonly float HalfQuarter = MathF.Atan(1f);
+	internal static readonly float HalfQuarter = MathF.Atan(1f);
 
 	private readonly record struct Key(uint Action, bool Comboed, int Level);
 
 	private readonly record struct Press(Key Key, ulong TargetId, EnemyPositional Needed, float Margin, bool Deep, bool DeepWrong,
-		bool TrueNorth);
+		bool TrueNorth, bool Reported);
+
+	/// <summary>
+	/// Seconds after which the server knows where the player stands: the client reports the place in steps, and a weaponskill
+	/// is judged by the last one (concept 02, "Wann geurteilt wird").
+	/// </summary>
+	internal const float ReportStep = 0.3f;
 
 	private static Press? _pending;
 	private static readonly Dictionary<Key, HashSet<byte>> _hits = [];
@@ -76,7 +82,7 @@ internal static class PositionalWatch
 		var side = SideAt(angle);
 		_pending = new Press(new Key(adjusted, comboed, DataCenter.PlayerSyncedLevel()), targetId, needed,
 			SideMargin(angle, needed), side == needed && DeepIn(angle, side), side != needed && DeepIn(angle, side),
-			StatusHelper.PlayerHasStatus(true, StatusID.TrueNorth));
+			StatusHelper.PlayerHasStatus(true, StatusID.TrueNorth), DataCenter.StopMovingRaw >= ReportStep);
 	}
 
 	/// <summary>
@@ -108,7 +114,7 @@ internal static class PositionalWatch
 		}
 
 		// A928 (concept 02): the press after BossMod walked the player into the side judges that move.
-		PositionalMove.Judged(actionId, targetId, press.Margin, hit, miss, press.TrueNorth);
+		PositionalMove.Judged(actionId, targetId, press.Margin, hit, miss, press.TrueNorth, press.Reported);
 
 		var name = Service.GetSheet<Lumina.Excel.Sheets.Action>().GetRowOrDefault(actionId)?.Name.ExtractText() ?? actionId.ToString();
 		DefenseTrace.Line($"positional: {name} needs {press.Needed}{(press.Key.Comboed ? " in combo" : string.Empty)}, "
@@ -134,6 +140,15 @@ internal static class PositionalWatch
 		}
 
 		values.Add(bonus);
+	}
+
+	/// <summary>
+	/// How far inside <paramref name="side"/> of <paramref name="target"/> the player stands, in radians around it, negative
+	/// outside; null with the player on its centre.
+	/// </summary>
+	internal static float? MarginTo(IBattleChara target, EnemyPositional side)
+	{
+		return FromFront(target) is { } angle ? SideMargin(angle, side) : null;
 	}
 
 	// Radians from the target's front to the player, 0 in front and pi behind; null with the player on its centre.

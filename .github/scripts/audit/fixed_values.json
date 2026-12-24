@@ -4314,6 +4314,16 @@
    "status": "exception",
    "loop": "A1430",
    "reason": "Zeitpunkt aus dem Opener von The Balance (−3 s, „used at -3s in the opener“): Die Barriere steht 7 s und deckt die ersten vier Kampfsekunden, ihre 15 s Abklingzeit enden bei +12 s, und kein Webeplatz des Openers geht an sie. Später gedrückt nähme sie einen; der Wirktext nennt keinen Zeitpunkt."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/PositionalWatch.cs",
+   "code": "internal const float ReportStep = 0.3f;",
+   "values": [
+    "0.3"
+   ],
+   "status": "exception",
+   "loop": "A1432",
+   "reason": "The step in which the client reports its place, named by the Square Enix forum and unconfirmed; it only decides whether a miss counts against the positional move and when the trace measures, at most one positional bonus is at stake."
   }
  ]
 }

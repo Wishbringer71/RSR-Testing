@@ -531,6 +531,13 @@
   "match": "The Blackest Night on you broke \\(Dark Arts\\); (?:[2-9]\\d|\\d{3})(?:[.,]\\d+)?\\D{0,2}% of max HP expected in its"
  },
  {
+  "id": "positional-move-stops-with-window",
+  "archive": "A1432",
+  "kind": "absent",
+  "situation": "positional move: .+ further after the window",
+  "match": "positional move: ([1-9]|[1-9][0-9]+)[.,][0-9] y further after the window, your own keys no"
+ },
+ {
   "id": "bell-follow-up-not-chosen",
   "archive": "A1207",
   "kind": "absent",

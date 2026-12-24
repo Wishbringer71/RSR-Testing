@@ -55,18 +55,6 @@ Minuten (O5, Modell), der Preis gegen mehrere Ziele nicht gerechnet; für den Tr
 voller Loop am Modell (`reassemble_buff_model.py`, um das Trankfenster erweitert; mehrere Ziele, weil Chain Saw und
 Excavator den garantierten Treffer auf mehrere legen), dann Konzept 17, dann Code.
 
-### Bewegung in die Seite: Höchstweg, Kampf ohne BossMod-Modul, Fehlschläge ohne Bezug zum Schritt · N
-
-Seine Vorgabe ist die minimale Bewegung an der Kante („zittern“). Nach Konzept 02 öffnet das Fenster aus jeder Stellung,
-auch von vorn (bei 5 y Abstand bis 11,8 y Weg um das Ziel), verlangt kein BossMod-Modul des Kampfes, und die
-Selbstkontrolle zählt auch Treffer und Verfehlen, die der Schritt nicht verursacht. Im Kampf: Er läuft für 60 Potenz um
-den halben Gegner; ohne Modul kann der Schritt in eine Fläche führen, erst der Treffer stellt ab; ein Marker auf ihm
-stellt die Bewegung für den ganzen Boss ab. Nächster Schritt im Loop: Höchstweg aus Kantenpuffer und Abstand,
-Voraussetzung „Modul des Kampfes aktiv“ (am BossMod-Quelltext belegen, was die Karte ohne Modul führt), Fehlschlag nur
-bei Treffern, die die alte Stellung nicht genommen hätte, Vorlaufzeit von einem Meldetakt, Spurzeile für die Stellung
-nach dem Fenster (tragende Annahme T2); ein Messweg für P4 (seine Eingabe überstimmt BossMods Bewegung). Konzept 02,
-„Anforderungen“ P1, P4 und P6, „Tragende Annahmen“.
-
 ### Blaumagier: geteilte Abklingzeiten, Rückstoß und Schaden über Zeit im Fenster · N
 
 Konzept 01 nennt für den Blaumagier offene Lagen: Matra-Magie nimmt unter Tank- und Heiler-Mimikry Drachenkraft und

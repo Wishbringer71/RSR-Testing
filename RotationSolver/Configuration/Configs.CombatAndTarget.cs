@@ -924,9 +924,10 @@ internal partial class Configs
 
 	[Node("auto.actionusage")]
 	[ConditionBool, UI("Move into positionals through BossMod",
-		Description = "In a fight: when your next weaponskill needs rear or flank and True North does not cover it, "
-			+ "BossMod's \"Automatic movement\" walks you inside that side.\nNeeds BossMod; not while its AI "
-			+ "moves you or another BossMod preset is active.\nAdds the BossMod preset \"RSR Positionals\".",
+		Description = "In a fight: when your next weaponskill needs another side and True North is off, "
+			+ "BossMod walks you there, at most an eighth turn.\nNot while BossMod's AI or another "
+			+ "preset is active; without a BossMod module for the fight, only when you stand at the edge.\n"
+			+ "Off: you walk yourself.",
 		Parent = nameof(UseAbility),
 		PvEFilter = JobFilterType.Melee)]
 	private static readonly bool _moveIntoPositionals = true;

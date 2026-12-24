@@ -42398,6 +42398,16 @@ tatsächlich gedrückten lief aus. *Entschieden:* Nullvariante; das geringste no
 sonst 42 von 69; seine Vorgabe „allein“ bleibt. *Eigener Fehler:* Der erste Entwurf war eine Vorlage mit der Empfehlung, sie freizugeben, und stützte sich auf den angesagten statt den angekommenen Schaden;
 vor dem Commit verworfen. *Prüfgrad:* Spuren und Mitschnitt, Code gelesen; kein Code geändert.
 
+### A1432 · Schritt in die Positional-Seite: Höchstweg, ohne Modul nur an der Kante, nur eigene Fehlschläge (24.12.2026)
+
+*Defekt:* Seine Vorgabe ist die minimale Bewegung an der Kante. Das Fenster öffnete aus jeder Stellung (von vorn bis 11,8 y Weg um das Ziel), verlangte kein BossMod-Modul, und jeder
+Treffer im Fenster stellte die Bewegung am Ziel ab, auch ein Marker auf ihm. *Quelle:* BossModReborn e124067: Ohne Modul führt die Karte nur Flächen mit Wirkbalken, deren Form aus den Spieldaten geraten ist
+(`AIHintsBuilder`); seine eigene Taste geht der Bewegung immer vor (`MovementOverride.RMIWalkDetour`), damit ist P4 belegt. *Gebaut:* höchstens eine Achteldrehung um das Ziel; ohne
+laufendes Modul höchstens 1 y bis zur Kante; ein Treffer zählt nicht, wenn er auf ihn gezielt war oder sein Kreis auch die alte Stelle deckt, Kegel und Linien zählen immer; ein Verfehlen
+zählt nur, wenn er beim Druck mindestens 0,3 s stillstand; Spurzeile 0,3 s nach jedem Fenster. Tooltip neu in sechs Sprachen. *Gemessen* (Spur 22.12.2026, sechs Schritte): zweimal kam er an und
+traf, viermal nicht, davon zweimal, weil das Ziel sich um mehr als 90° wegdrehte. *Preis:* Von vorn oder aus der vorderen Hälfte der Flanke bleibt der GCD ohne True North ohne Bonus.
+*Prüfgrad:* Quelltext, Compile, Prüfskripte; nicht beobachtet, kein zweiter Prüfer. *Vorhersage:* `positional-move-stops-with-window`.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

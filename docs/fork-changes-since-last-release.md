@@ -203,6 +203,11 @@ two misses in a row.
 - **Paladin: Passage of Arms protects the party even when you have to walk.** Its mitigation lies on the party for five seconds from the press on, so RSR now starts it for a raidwide in that time even if you stand in an area. With "Lock movement while casting", it holds you in danger only when that decides whether a member survives.
 - A tank's area attack around himself no longer waits for an enemy with spikes while another enemy it would hit is attacking a member who is no tank. It needs his stance, stops when his own HP are critical, and is tried at most twice per loose enemy.
 - All four tanks hit every enemy around them twice before single-target chains: when the chosen weaponskill would miss an enemy that attacks a member who is no tank, or one the tank has hit at most once, the area combo goes first. Actions that hit it anyway stay, and a running Gnashing Fang chain or expiring stacks of Inner Release, Delirium or Requiescat are not interrupted. Below level 72 the Gunbreaker also uses the Gnashing Fang chain and Burst Strike in a pack only where they deal more than the Demon Slice combo.
+- **The step into a positional's side stays a step.** BossMod now walks you at most an eighth of a turn around the
+  target; before, it could lead you from the front all the way behind it. Without a BossMod module for the fight it only
+  takes you over an edge you already stand at, because BossMod then knows only areas with a cast bar. A hit that would have
+  found you at the old place too, such as a marker on you, no longer stops the move for that target. Setting: "Move into
+  positionals through BossMod".
 
 ## Beastmaster (The Masked Crucible)
 

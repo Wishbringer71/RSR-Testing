@@ -1,4 +1,6 @@
+using ECommons.DalamudServices;
 using ECommons.GameHelpers;
+using ECommons.Hooks.ActionEffectTypes;
 using RotationSolver.Integrations.IPC;
 using RotationSolver.Updaters;
 
@@ -9,8 +11,10 @@ namespace RotationSolver.Engine.Helpers;
 /// player is not on and True North does not cover it, BossMod's "Automatic movement" with "Goes to specified positional"
 /// walks him into that side - BossMod's pathfinding, danger map, special modes and input handling, no hook of RSR's own.
 /// RSR switches its own preset on only for that window and off when the GCD is pressed or a condition falls, and never
-/// while BossMod's AI steers or another preset is active. It judges itself: a press on the side that the game still judges
-/// a miss, or an enemy hit on the player while BossMod walks him, stops it for that target, a second one for the area.
+/// while BossMod's AI steers or another preset is active. The step is short (A1432): at most an eighth of a turn around the
+/// target, and without a BossMod module of the fight only over an edge the player already stands at. It judges itself: a
+/// press from a reported place on the side that the game still judges a miss, or an enemy hit the step may have caused,
+/// stops it for that target, a second one for the area.
 /// </summary>
 internal static class PositionalMove
 {
@@ -23,6 +27,9 @@ internal static class PositionalMove
 		+ "\"BossMod.Autorotation.MiscAI.NormalMovement\":[{\"Track\":\"Destination\",\"Option\":\"Pathfind\"}],"
 		+ "\"" + PositionalModule + "\":[{\"Track\":\"EdgeBuffer\",\"Option\":\"Small\"}]}}";
 
+	// The buffer of "Small" and one cell of BossMod's map (ArenaBounds, 0.5 y): where the last step into the other side ends.
+	private const float EdgeReach = 1f;
+
 	private static bool _created, _refused, _active, _leftoverChecked;
 
 	/// <summary>RSR's preset walks the player into a positional's side now.</summary>
@@ -31,6 +38,14 @@ internal static class PositionalMove
 	private static ulong _windowTarget;
 	private static EnemyPositional _windowSide;
 	private static string _windowName = string.Empty;
+
+	// Where the player stood when the window opened: a hit that reaches this place too is not the step's.
+	private static Vector3 _windowFrom;
+
+	// Where he stood when it closed, until PositionalWatch.ReportStep later: BossMod stops walking with the window.
+	private static Vector3? _closedAt;
+	private static DateTime _closedTime;
+	private static bool _ownKeys;
 
 	// The window that ended with its GCD pressed, judged when the game's answer arrives (PositionalWatch.Landed).
 	private static uint _judgeAction;
@@ -60,6 +75,8 @@ internal static class PositionalMove
 			}
 		}
 
+		MeasureAfterWindow();
+
 		if (Wanted(out var why) is { } window)
 		{
 			Open(window);
@@ -71,7 +88,7 @@ internal static class PositionalMove
 	}
 
 	/// <summary>The game judged a positional press: on the side by <paramref name="margin"/> radians, hit or missed.</summary>
-	internal static void Judged(uint actionId, ulong targetId, float margin, bool hit, bool miss, bool trueNorth)
+	internal static void Judged(uint actionId, ulong targetId, float margin, bool hit, bool miss, bool trueNorth, bool reported)
 	{
 		if (actionId != _judgeAction || targetId != _judgeTarget || _judgeAction == 0)
 		{
@@ -81,22 +98,61 @@ internal static class PositionalMove
 		_judgeAction = 0;
 		var verdict = hit == miss ? "unknown" : hit ? "hit" : "miss";
 		DefenseTrace.Line($"positional move: {_windowName} pressed {float.RadiansToDegrees(margin):F1}° inside its side, "
-			+ $"true north {(trueNorth ? "yes" : "no")} - {verdict}");
+			+ $"true north {(trueNorth ? "yes" : "no")} - {verdict}{(reported ? string.Empty : ", still walking or just arrived")}");
 
-		if (!trueNorth && margin >= 0f && miss && !hit)
+		// Pressed before the server had the new place, the miss says nothing about the side.
+		if (!trueNorth && margin >= 0f && miss && !hit && reported)
 		{
 			Fail(targetId, "on the side the game still judged a miss");
 		}
 	}
 
-	/// <summary>An enemy action reached the player: while BossMod walks him for a positional, the move stops.</summary>
-	internal static void HitOnPlayer(string action)
+	/// <summary>
+	/// An enemy action other than a raidwide reached the player: while BossMod walks him for a positional, the move stops,
+	/// unless the hit would have found him where he stood before (concept 02, "Welcher Treffer zählt", A1432).
+	/// </summary>
+	internal static void HitOnPlayer(ActionEffectSet set, Lumina.Excel.Sheets.Action action, bool marked)
 	{
-		if (_active)
+		if (!_active)
 		{
-			Fail(_windowTarget, $"{action} hit you while BossMod walked you");
+			return;
 		}
+
+		var name = action.Name.ExtractText();
+		if (marked || HitsOldPlaceToo(set, action))
+		{
+			DefenseTrace.Line($"positional move: {name} hit you, it would have at the old place too - not counted");
+			return;
+		}
+
+		Fail(_windowTarget, $"{name} hit you while BossMod walked you");
 	}
+
+	// What is aimed at the player follows him; a circle covers both places or not. A cone, a line and a ring hit by side
+	// and direction, and their shape is not known for every action: they count.
+	private static bool HitsOldPlaceToo(ActionEffectSet set, Lumina.Excel.Sheets.Action action)
+	{
+		if (Player.Object is not { } player)
+		{
+			return false;
+		}
+
+		if (set.Target?.GameObjectId == player.GameObjectId)
+		{
+			return true;
+		}
+
+		if ((CastType)action.CastType != CastType.Circle || action.TargetArea || (set.Target ?? set.Source) is not { } centre)
+		{
+			return false;
+		}
+
+		var reach = action.EffectRange + player.HitboxRadius
+			+ (centre.GameObjectId == set.Source?.GameObjectId ? 0f : centre.HitboxRadius);
+		return Flat(player.Position - centre.Position) <= reach && Flat(_windowFrom - centre.Position) <= reach;
+	}
+
+	private static float Flat(Vector3 way) => new Vector2(way.X, way.Z).Length();
 
 	internal static void AreaChanged()
 	{
@@ -105,6 +161,7 @@ internal static class PositionalMove
 		_firstFacing.Clear();
 		_failedInArea = _offInArea = false;
 		_judgeAction = 0;
+		_closedAt = null;
 		_tracedWhyNot = null;
 	}
 
@@ -153,7 +210,7 @@ internal static class PositionalMove
 			: GazeWatch.AnyPending() ? "a gaze is due"
 			: FacingHold.Pending() ? "a forced march is due"
 			: BossModMove.ForeignPreset() is { } other ? $"your BossMod preset {other} is active"
-			: string.Empty;
+			: TooFar(target, player, side);
 		if (why.Length > 0)
 		{
 			TraceWhyNot(why);
@@ -161,6 +218,25 @@ internal static class PositionalMove
 		}
 
 		return new Window(gcd.ID, target.GameObjectId, side, gcd.Name);
+	}
+
+	// Concept 02, "Höchstweg" and "Ohne laufendes BossMod-Modul" (A1432): the edge of the needed side is the nearest one, or
+	// the player would be led around the target; without a module BossMod's map only knows areas with a cast bar.
+	private static string TooFar(IBattleChara target, IGameObject player, EnemyPositional side)
+	{
+		if (PositionalWatch.MarginTo(target, side) is not { } margin || margin >= 0f)
+		{
+			return string.Empty;
+		}
+
+		if (-margin > PositionalWatch.HalfQuarter)
+		{
+			return "the side is more than an eighth of a turn away";
+		}
+
+		var toEdge = Flat(player.Position - target.Position) * MathF.Sin(-margin);
+		return DataCenter.BMRHasActiveModule || toEdge <= EdgeReach ? string.Empty
+			: "no BossMod module runs and you do not stand at the edge";
 	}
 
 	private static bool TurnsWithPlayer(IBattleChara target, IGameObject player)
@@ -201,6 +277,11 @@ internal static class PositionalMove
 			return;
 		}
 
+		if (!_active || window.Target != _windowTarget)
+		{
+			_windowFrom = Player.Object?.Position ?? default;
+		}
+
 		_active = true;
 		(_windowAction, _windowTarget, _windowSide, _windowName) = (window.Action, window.Target, window.Side, window.Name);
 		_tracedWhyNot = null;
@@ -215,6 +296,7 @@ internal static class PositionalMove
 		}
 
 		_active = false;
+		(_closedAt, _closedTime, _ownKeys) = (Player.Object?.Position, DateTime.Now, false);
 		BossModMove.Clear(PresetName, "positional move");
 
 		// Pressed: the next GCD is another one now; its answer judges the move.
@@ -224,6 +306,26 @@ internal static class PositionalMove
 		}
 
 		DefenseTrace.Line($"positional move: off for {_windowName} - {why}");
+	}
+
+	// Concept 02, "Tragende Annahmen" (A1432): whether BossMod stopped walking with the window, or the player walked on by his own keys.
+	private static void MeasureAfterWindow()
+	{
+		if (_closedAt is not { } from)
+		{
+			return;
+		}
+
+		_ownKeys |= DataCenter.BMRMoveRequested;
+		if (_active || Player.Object is not { } player)
+		{
+			_closedAt = null;
+		}
+		else if ((DateTime.Now - _closedTime).TotalSeconds >= PositionalWatch.ReportStep)
+		{
+			_closedAt = null;
+			DefenseTrace.Line($"positional move: {Flat(player.Position - from):F1} y further after the window, your own keys {(_ownKeys ? "yes" : "no")}");
+		}
 	}
 
 	private static void Fail(ulong targetId, string why)
