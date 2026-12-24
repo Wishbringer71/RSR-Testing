@@ -831,7 +831,7 @@ sie anders liegt:
   Doton ab 3 Gegnern selbst, sobald der Ninja steht und das Rudel bleibt (Konzept 03,
   „Schadensflächen erst, wo die Gegner bleiben"); im Anlauf eines Rudels kommt Katon.
 
-**Armor Crush nur bei höchstens 3 Kazematoi** (`NIN_Reborn`, `Kazematoi < 4`). Armor Crush gibt 2 Kazematoi, die Leiste fasst 5; darüber verfiele ein Stapel und mit ihm +100 Potenz eines Aeolian Edge. Bei mehr als 3 fällt deshalb Aeolian Edge. Die Sperre der Basisrotation (`NinjaRotation`, Upstream) lässt Armor Crush bis 4 Kazematoi zu; sie greift nur in Rotationen ohne eigene Grenze, und dort verfällt bei 4 ein Stapel (TODO, „Ninja-Basis: Armor Crush bei 4 Kazematoi“).
+**Armor Crush nur bei höchstens 3 Kazematoi** (`NIN_Reborn`, `Kazematoi < 4`). Armor Crush gibt 2 Kazematoi, die Leiste fasst 5; darüber verfiele ein Stapel und mit ihm +100 Potenz eines Aeolian Edge. Bei mehr als 3 fällt deshalb Aeolian Edge. Die Sperre der Basisrotation (`NinjaRotation`, Upstream) lässt Armor Crush bis 4 Kazematoi zu und bleibt so: Sie sagt, wann er noch einen Stapel bringt, nicht, wann er der bessere Finisher ist. Beide mitgelieferten Ninja-Rotationen (`NIN_Reborn`, `BeirutaNIN`) ziehen ihre Grenze bei 3 selbst, im Kampf ändert eine engere Sperre bei ihnen nichts; sie nähme aber einem Druck des Spielers und einer fremden Rotation die Wahl, bei 4 an der Flanke Armor Crush mit Positional und einem Stapel statt Aeolian Edge ohne Positional zu nehmen.
 The Balance (Ninja Basic Guide): Kazematoi nicht überlaufen lassen (Konzept 14,
 „Schadensausteiler: Ressourcen und Buffs“).
 

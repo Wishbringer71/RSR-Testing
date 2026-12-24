@@ -85,13 +85,6 @@ Potenz), bei Knappheit gehen 400 MP für höchstens einen Füller, die der Heilu
 nicht an (höchstens rund 70 Potenz je Lauf-GCD). Nächster Schritt: Loop zum MP-Stand gegen den Bedarf als Maß, gegen
 Konzept 07 und 11. Konzept 03, C6, „Ein DoT vor seiner Zeit“.
 
-### Ninja-Basis: Armor Crush bei 4 Kazematoi · N
-
-Die Sperre von Armor Crush in `NinjaRotation` lässt ihn bei 4 Kazematoi zu; die Leiste fasst 5, ein Stapel verfällt und
-mit ihm +100 Potenz eines Aeolian Edge. `NIN_Reborn` sperrt selbst ab 4; betroffen sind Rotationen ohne eigene Grenze.
-Nächster Schritt: Grenze in der Basis aus Leiste und Gewinn ableiten, Wirkung auf fremde Rotationen nennen. Konzept 01,
-„NIN“, „Armor Crush nur bei höchstens 3 Kazematoi“.
-
 ### Monk: Flächen-GCDs bei drei Gegnern mit Fury · N
 
 Mit Fury gewinnt die Fläche erst ab vier Gegnern; die Flächen-GCDs kommen ab drei (`AoeCount` 3), auf genau drei verliert

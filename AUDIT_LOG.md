@@ -42447,6 +42447,11 @@ fremder, und kommt keine Demi vor dessen Ende, geht Searing Flash sofort; kommt 
 Buff, dazu fremde Buffs, die noch liegen; kein Preis gefunden, weil es hinter Lux Solaris, Mountain Buster und Necrotize steht. *Vorhersage:* In einem ACT-Mitschnitt des Beschwörers fällt kein Searing Flash mehr ohne Searing Light auf ihm;
 eines ohne den Buff widerlegt sie, außer der Gegner war in seinen letzten 20 s nicht angreifbar. *Prüfgrad:* Compile, Wirktexte; im Spiel nicht beobachtet.
 
+### A1438 · Ninja: Die Sperre von Armor Crush in der Basisrotation bleibt bei 4 Kazematoi (24.12.2026)
+
+*Geprüft:* `NinjaRotation` lässt Armor Crush bei 4 Kazematoi zu, die Leiste fasst 5, ein Stapel verfällt. *Kein Defekt im Kampf:* Beide mitgelieferten Rotationen grenzen selbst bei 3 ab. *Verworfen:* engere Sperre in der Basis – sie änderte
+bei keiner mitgelieferten Rotation etwas und nähme einem Druck des Spielers die Aktion, die noch einen Stapel bringt. *Prüfgrad:* alle Aufrufstellen von Armor Crush gelesen; nur Konzept geändert.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
