@@ -1110,7 +1110,7 @@ merklich schneller zu beenden; sie kostet Geld, und sie für einen gewöhnlichen
     das nicht will, stellt „nie“ ein. *Falsifikation:* Kein Defekt? Seine Regel heißt „schwieriger Kampf“, nicht
     „Kennzeichen“. Option falsch? Nur, wenn eine neue Savage-Stufe erscheint und die alten Extreme weiter schwer wären; dann
     trägt man aber deren Ausrüstung. Nichts ändert sich? In beiden Extreme-Prüfungen fällt die Tinktur ab Werk.
- Im Kampf: In einem Savage-Kampf von acht
+- *Wann:* in jeder Burstphase des Jobs, in der sie nutzbar und vorhanden ist. Im Kampf: In einem Savage-Kampf von acht
   bis zehn Minuten sind das zwei Tinkturen: Pull und sechste Minute, oder zweite und achte Minute, wo die Tinktur auf
   den zweiten Burst wartet („Opener oder später“, „In der Lernphase“); Wiederverwendung 300 s
   („Eine Wiederverwendung für alle Arzneien“).
@@ -1136,21 +1136,23 @@ merklich schneller zu beenden; sie kostet Geld, und sie für einen gewöhnlichen
     Tränke bei 0, 6, 12 min, aus dem 2-Minuten-Burst bei 2, 8, 14 min. Je nach Kampflänge bringt der Opener einen Trank
     mehr. Ein ganzer Trank wiegt mehr als jeder gemessene Unterschied zwischen zwei Fenstern.
   - *Regel* (`UseBurstMedicine`, für alle Jobs; nur die Liste der Jobs ist je Job):
-    - Bei einem Job mit stärkerem 2-Minuten-Burst wartet die Tinktur des ersten Bursts, wenn beide Pläne bei der zu
+    - Bei einem Job mit stärkerem 2-Minuten-Burst wartet die Tinktur des ersten Bursts, wenn beide Pläne bei jeder zu
       erwartenden Kampflänge gleich viele Tränke bringen.
-    - Die Kampflänge ist der letzte Zug im Gebiet (`LastPullTime`). Der Burst-Takt kommt aus der Burst-Uhr
-      („Der Burst des Jobs als Uhr“, „Die Uhr“). Wiederverwendung und Wirkdauer kommen aus dem Gegenstand.
-    - Ohne Kampflänge, im ersten Zug eines Gebiets, trinkt der Job im Opener, auch wenn die Uhr aus einem anderen Gebiet
-      schon einen Takt kennt, denn der Opener bringt nie weniger Tränke.
-    - *Offen, mit Preis* (TODO, „Tinktur: erwartete Kampflänge nach einem Wipe und bei streuenden Siegen“): Der letzte
-      Zug ist die Kampflänge nur, wenn er ein Sieg war und der nächste gleich lang wird. Nach einem Wipe bei 3:00 sagt die
-      Rechnung „je ein Trank“, und der Job wartet; dauert der Sieg danach 7:00, bringt der spätere Plan einen Trank (2),
-      der Opener zwei (0 und 6). Ebenso bei streuenden Siegen: letzter Sieg 8:40 (beide Pläne zwei), dieser 7:55 – der
-      Trank bei 8:00 kommt nie. Gleich viele Tränke bringen beide Pläne nur, wenn der Rest der Kampflänge über vollen
-      sechs Minuten mindestens 2:30 beträgt. Verloren ist dann ein Trank von zweien, gewonnen höchstens der gemessene
-      Unterschied der Fenster (0,89 bis 1,00). Konstruktion: nur Züge zählen, die mit dem Fall des Gegners endeten, und
-      warten nur, wenn beide Pläne auch bei einer um die gemessene Streuung der Siege kürzeren Länge gleich viele Tränke
-      bringen.
+    - Die Kampflänge kommt aus den Siegen dieser Sitzung im Gebiet (A1456): Erwartet wird jede Länge vom kürzesten Sieg,
+      noch um die Streuung aller Siege gekürzt, bis zum längsten. Ein Wipe sagt nichts über die Länge des nächsten Siegs.
+      Der Burst-Takt kommt aus der Burst-Uhr („Der Burst des Jobs als Uhr“, „Die Uhr“), Wiederverwendung und Wirkdauer aus
+      dem Gegenstand.
+    - Mit weniger als zwei Siegen trinkt der Job im Opener, denn der Opener bringt nie weniger Tränke, und aus einem Sieg
+      ist keine Streuung zu lesen.
+    - *Warum so vorsichtig:* Ein falsch vorhergesagter Kampf kostet einen Trank von zweien; das Warten bringt höchstens den
+      gemessenen Unterschied der Fenster (0,89 bis 1,00), also höchstens rund ein Zehntel eines Tranks je Trank. Letzter
+      Sieg 8:40 und dieser 7:55: Der Trank bei 8:00 käme nie. *Verworfen:* der letzte Zug als Kampflänge – nach einem Wipe
+      bei 3:00 wartete der Job, und ein Sieg nach 7:00 bekäme einen Trank statt zwei. *Verworfen:* die Siege über Sitzungen
+      zu speichern; der Gewinn trägt keine weitere Datei. *Preis:* In den ersten zwei Siegen eines Abends trinkt der Job im
+      etwas schwächeren Fenster.
+    - Ein Job mit einem Burst je Minute (Krieger, Paladin, Revolverklinge, Ninja) trinkt die zweite Tinktur im Burst bei
+      fünf Minuten statt in dem der Gruppe bei sechs. Halten brächte denselben kleinen Gewinn gegen dasselbe Risiko und ist
+      nicht gebaut.
   - *Im Kampf:*
     - Schnitter, Kampf von 11 min: Tränke bei 2 und 8 statt 0 und 6 min, beide im stärkeren Fenster.
     - Schnitter, Kampf von 7 min: Trank im Opener. Er trinkt dann bei 0 und 6, statt nur einmal bei 2 min.
@@ -1437,8 +1439,8 @@ merklich schneller zu beenden; sie kostet Geld, und sie für einen gewöhnlichen
 **Tragende Annahmen**
 - Jede Rotation ruft `UseBurstMedicine` in jedem eigenen Burst: am Code erhoben („Im Kampf trinken“). Prüft im Spiel:
   Tinktur je Burst im Mitschnitt eines langen High-End-Kampfs; nicht beobachtet.
-- Der letzte Zug im Gebiet ist so lang wie der nächste. Prüft: Kampflängen aufeinanderfolgender Züge (TODO,
-  „Tinktur: erwartete Kampflänge nach einem Wipe und bei streuenden Siegen“).
+- Der nächste Sieg ist nicht kürzer als der kürzeste dieser Sitzung, um ihre Streuung gekürzt. Prüft: Längen
+  aufeinanderfolgender Siege im Mitschnitt; nicht ausgezählt.
 - Die Gesundheitshistorie sagt die eigenen LP einen GCD voraus. Prüft: Vorhersage gegen LP im Mitschnitt; nicht
   ausgewertet.
 

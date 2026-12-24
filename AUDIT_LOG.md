@@ -42564,6 +42564,12 @@ Auslöser ergänzt; „Use Intelligence potions“ des Schwarzmagiers entfernt (
 dem Blatt gelesen: heute 760; dazu die V&C-Dungeons Another Merchant's Tale und The Merchant's Tale (Advanced)). *Berichtigt:* Das Konzept behauptete, die laufende Extreme-Prüfung gleiche die Gegenstandsstufe an; `ItemLevelSync` ist 0 (xivapi v2, alle 1118 Zeilen, 24.12.2026). *Preis:* Tinkturen auch beim Farmen dieser Prüfungen.
 *Prüfgrad:* Blattdaten, Compile; nicht beobachtet.
 
+### A1456 · Tinktur: Die Kampflänge kommt aus den Siegen, nicht aus dem letzten Zug (24.12.2026)
+
+*Defekt:* Schnitter, Viper, Barde, Dragoon und Tänzer warteten mit der ersten Tinktur auf den Burst bei zwei Minuten, wenn beide Pläne bei der Länge des letzten Zugs gleich viele Tränke brachten. Nach einem Wipe bei 3:00 oder bei einem schnelleren Sieg kostete das einen Trank von zweien; der Gewinn beträgt höchstens rund ein Zehntel eines
+Tranks je Trank. *Geändert:* Erwartet wird jede Länge vom kürzesten Sieg der Sitzung, um die Streuung gekürzt, bis zum längsten; mit weniger als zwei Siegen geht sie im Opener. *Preis:* In den ersten zwei Siegen eines Abends das etwas schwächere Fenster. *Prüfgrad:* Code, Compile; nicht beobachtet. *Berichtigt:* A1455 hatte im
+Konzept 03 den Anfang des Punkts „Wann“ entfernt (mein Bearbeitungsskript ersetzte die Endmarke mit); wiederhergestellt.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

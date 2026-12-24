@@ -84,12 +84,6 @@ die sonst verfiele; das gehört in dieselbe Frage. Im Kampf: nach einem Rudel ke
 Vorlage an ihn nach dem Loop (Problem, Empfehlung, Begründung, Plateau), nach Abarbeitung des TODO. Konzept 01,
 Beastmaster, W5.
 
-### Tinktur: erwartete Kampflänge nach einem Wipe und bei streuenden Siegen · N
-
-Nach einem Wipe oder bei einem schnelleren Sieg trinken Schnitter, Viper, Barde, Dragoon und Tänzer einmal statt zweimal.
-Nächster Schritt: Loop zu Siegen als Grundlage und zur Streuung als Sicherheitsabstand. Konzept 03, „Opener oder
-später, alle Jobs“.
-
 ### Phantom Aim: Raten über 100 % im Burst der Gruppe · N
 
 Mit Tänzer, Barde oder Dragoon und Gelehrtem in der Gruppe steigen Krit- und Direkttrefferrate unter Phantom Aim über

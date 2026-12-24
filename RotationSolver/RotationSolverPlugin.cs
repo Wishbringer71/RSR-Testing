@@ -188,6 +188,7 @@ public sealed partial class RotationSolverPlugin : IAsyncDalamudPlugin
 
 	private static void DutyState_DutyCompleted(IDutyStateEventArgs e)
 	{
+		CustomRotation.NoteVictory();
 		var delay = TimeSpan.FromSeconds(_random.Next(4, 6));
 		_ = Svc.Framework.RunOnTick(() =>
 		{
