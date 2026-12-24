@@ -28,9 +28,6 @@ Code-Review; was diese finden, kommt wieder hierher und in dieselbe Reihenfolge,
 
 ## Defekte
 
-### Himmlischer Schild sperrt alles, auch wenn er weg ist · N
-`EncounterGuard.cs`, Orbonne. Dazu eine Protokollzeile je Bild bei zwei Rittern. *Konzept:* 03.
-
 ### „Heilung bewirkt nichts“ aus einer kleinen Heilung · N
 `HealReduction.cs`: Der Träger eines Heildebuffs fällt aus der Heilzielwahl, wenn nur eine schwache Heilung ihn traf. *Konzept:* 07.
 

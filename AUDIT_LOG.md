@@ -43520,6 +43520,21 @@ ganzen Kampf, fehlt jede Minute die Confiteor-Kette.
 
 *Prüfgrad:* Compile, am Code; im Spiel nicht beobachtet. Ab Werk und mit allen Aktionen an ändert sich nichts.
 
+### A1559 · Himmlischer Schild sperrt nur, solange er steht (24.12.2026)
+
+*Befund* (Code-Review, Teil 3; eigener Fehler aus A1486, am Code bestätigt): RSR drückte nichts, solange der Himmlische Schild die letzte Aktion war und
+Agrias oder ein Ritter noch wirkte – auch wenn ein Schritt den Schild schon beendet hatte. *Im Kampf:* bis zu 8 s ohne Angriff, Heilung und Abwehr,
+und der Treffer kam ungeschützt. Der Schild selbst ging auch nicht noch einmal. Bei zwei Rittern mit ungleicher Lage schrieb die Spur dazu je Bild zwei Zeilen.
+
+*Behoben:* Der Druck zählt nur bis zum Ende der Abklingzeit des Schildes, 1 s aus dem Spielblatt; der Status liegt nach rund 0,4 s. Danach entscheidet
+der Status. Die Spur merkt sich die Lage je Wirkendem.
+
+*Verworfen:* sofort nur nach dem Status zu fragen – in den 0,4 s bis dahin bräche die nächste Aktion den Schild, bevor er steht.
+
+*Preis:* Beendet ein Schritt den Schild sofort, fehlt höchstens 1 s.
+
+*Prüfgrad:* Compile, Werte aus dem Blatt (Aktion 14415) und dem Mitschnitt vom 07.12.; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

@@ -6954,8 +6954,10 @@ Treffer bis 42° neben der Blickrichtung waren geblockt, ab 52° keiner. Er wirk
 *Regel:* RSR setzt den Schild gegen jedes der drei Wirken, sobald es binnen eines GCD einschlägt, dich erreicht und der
 Wirkende höchstens 45° neben deiner Blickrichtung steht. Es reicht einer der Ritter: Der gedeckte Treffer fällt weg,
 und einer allein tötet nicht. Göttliche Zerstörung gilt nur dem, der mit Agrias verbunden ist. Der Schild geht vor den
-Minderungen der Gruppe, weil er den Treffer ganz nimmt. Solange er steht oder gerade gedrückt ist und eines der Wirken
-noch aussteht, drückt RSR nichts. RSR dreht nicht: Steht niemand der Wirkenden vorn, bleibt der Schild liegen und jede
+Minderungen der Gruppe, weil er den Treffer ganz nimmt. Solange er steht und eines der Wirken noch aussteht, drückt RSR nichts. Bis
+der Status nach dem Druck da ist, zählt der Druck selbst, längstens für die Abklingzeit des Schildes (1 s im Spielblatt). Danach
+entscheidet allein der Status: Hat eine Bewegung den Schild beendet, greift RSR weiter an und wehrt ab, und er geht erneut, solange
+der Wirkende vorn steht (A1559). RSR dreht nicht: Steht niemand der Wirkenden vorn, bleibt der Schild liegen und jede
 andere Abwehr frei; dreht sich die Figur dorthin, geht er im selben Bild.
 
 *Optionen:* (0) nur gegen Klinge des Urteils – der Tod durch zwei Tödliche Hiebe bleibt. (1) Gegen die drei Wirken, nur

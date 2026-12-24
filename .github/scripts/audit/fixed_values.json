@@ -5739,6 +5739,16 @@
    "status": "exception",
    "loop": "A1558",
    "reason": "Upstream's number, unchanged; the line only asks whether RSR presses the partner"
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/EncounterGuard.cs",
+   "code": "&& DataCenter.TimeSinceLastAction.TotalMilliseconds < shield.Recast100ms * 100;",
+   "values": [
+    "100"
+   ],
+   "status": "exception",
+   "loop": "A1559",
+   "reason": "unit: the sheet's Recast100ms counts tenths of a second, 100 ms each"
   }
  ]
 }
