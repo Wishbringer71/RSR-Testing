@@ -136,14 +136,6 @@ sein Vorschlag Wall-to-wall ist mit seiner Sicherheitsregel verworfen statt als 
 Schritt: Loop mit Optionen (0), (a), (b) und dem Preis am Pull. Konzept 02, „Der Sprung zum Ziel am Ende des
 Countdowns“.
 
-### Limit Break allein: zweiter Balken am letzten Boss, NPC-Begleiter, Raidwide beim Damage Dealer · N
-
-Stufe 1 kurz vor dem letzten Boss kostet den Vorsprung auf Stufe 2; NPC-Begleiter wie Alisaie setzen die Leiste selbst;
-ein Raidwide sperrt das Limit Break des Damage Dealers ohne belegten Grund, sodass es in dichten Kämpfen stehen bleibt;
-offen ist auch, ob eine bereite Flächenheilung dem Limit Break des Heilers vorgeht. Baustein vorhanden:
-`DataCenter.NoFightFollowsInThisDuty` erkennt den letzten Boss an der Balkenzahl. Nächster Schritt: Loop mit Bilanz je
-Lage. Konzept 03, „Limit Break allein“.
-
 ### Tooltips: drei Zeilen zu je 25 Wörtern gegen den Maßstab von 25 Wörtern · N
 
 Die Regel lässt 75 Wörter je Tooltip zu, der Maßstab (Windows UX Guide) 25 für den ganzen Infotip; längere werden

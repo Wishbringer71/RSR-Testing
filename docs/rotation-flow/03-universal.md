@@ -3478,7 +3478,8 @@ nichts ändert sich?* In jedem Gebiet, dessen Blatt eine Zeile nennt.
 ## Limit Break allein
 
 *Was gilt (A628, A630):* Ist kein anderer Spieler in der Gruppe – Duty Support, Trust, allein –, setzt RSR das Limit
-Break des Jobs, sobald die Leiste voll ist und seine Rolle es verlangt – Option „Use the Limit Break when no other player
+Break des Jobs, sobald die Leiste voll ist – im letzten Kampf des Inhalts auch der gefüllte Teil, wenn der nächste Balken
+nicht mehr voll wird – und seine Rolle es verlangt – Option „Use the Limit Break when no other player
 is in the party", ab Werk an. Die Regel sitzt für alle Jobs an einer Stelle (`CustomRotation_LimitBreak.cs`); die Rollen
 unterscheiden nur, wann es lohnt. Eine Jobstufe gibt es nicht: Die Stufe-3-Limit-Breaks einer Rolle wirken gleich, nur
 ihre Aktion ist je Job eine andere („functionally identical", consolegameswiki, Limit Break, 06.11.2026), und welche,
@@ -3490,17 +3491,26 @@ nennt das Spiel (`GetActionId`).
   weiteren Balken hinzufügt, geht jede weitere Füllung verloren. In Dungeons kommt der zweite Balken beim Beginn des
   Kampfs mit dem letzten Boss hinzu, ohne die Füllung zu löschen; gelöscht wird sie nur, wenn ein dritter Balken
   hinzukommt (consolegameswiki, „Limit Break“, wörtlich gelesen 17.12.2026: „The second bar is added when engaging the
-  final boss.“, „The addition of a third bar resets the progress of the gauge.“). *Offen, mit Preis* (TODO, „Limit
-  Break allein: zweiter Balken am letzten Boss, NPC-Begleiter, Raidwide beim Damage Dealer“): Ein Einsatz der Stufe 1
-  kurz vor dem letzten Boss kostet dort den Vorsprung auf Stufe 2; dafür geht bis dahin keine Füllung verloren. Die
-  Bilanz dieser Lage fehlt. Die Balkenzahl liest RSR schon als Zeichen für den letzten Boss („Das Ende der Gruppe“).
+  final boss.“, „The addition of a third bar resets the progress of the gauge.“). Vor dem letzten Boss geht die volle
+  Leiste sofort: Je Balken bringt die höhere Stufe kaum mehr (Schaden Stufe 1/2/3 beim Nahkämpfer 1 / 2,2 / 3,5, also je
+  Balken 1 / 1,1 / 1,17; Wiki, wörtlich gelesen 24.12.2026), und wer spart, verliert jede Füllung bis zum Boss.
+- **Der letzte Kampf** (A1445): Folgt im Inhalt kein Kampf mehr (`DataCenter.NoFightFollowsInThisDuty`), ist mindestens ein
+  Balken voll und fallen die Gegner, bevor der nächste voll wird, geht die Stufe der vollen Balken. Die Zeit bis zum nächsten Balken
+  misst RSR am Anstieg der Leiste in diesem Kampf; ist sie oder die Restzeit der Gegner noch unbekannt, wartet es. *Messung*
+  (34 Kämpfe gegen den letzten Boss eines Dungeons in 30 Mitschnitten, 88–279 s lang, 28 davon mit einem vollen Balken
+  begonnen): Die Leiste füllt mit rund 60 Einheiten je Sekunde, der zweite Balken braucht 167 s. Im Modell mit diesen
+  Kampflängen bringt „nur volle Leiste“ 18 Einsätze der Stufe 2, die Regel dazu 14 der Stufe 1: ein Drittel mehr
+  Limit-Break-Schaden. Eine um 60 % zu lange Restzeit ändert daran nichts, eine um 40 % zu kurze kostet ein Zwanzigstel,
+  weil dann zwei Einsätze der Stufe 1 einen der Stufe 2 ersetzen. Mit NPCs dauern Kämpfe länger [Schätzung: der Gewinn
+  bleibt, weil fast jeder Kampf mitten in einem Balken endet].
 - **Allein:** In der Gruppenliste von RSR steht kein Spieler außer dir; NPCs zählen nicht. Mit einem Spieler entscheiden
   Menschen über die Leiste, und RSR nimmt sie ihnen nicht weg. Einzelne NPC-Begleiter setzen das Limit Break selbst:
   Alisaie „Uses Limit Break against bosses as soon as it becomes available“, Estinien „similarly uses it often“,
   Minfilia „Never uses Limit Break if the player is a DPS“ (consolegameswiki, „Duty Support“ und „Trust“, wörtlich
-  gelesen 17.12.2026, Gemeinschaftsquelle). Mit einem solchen Begleiter ist die Leiste am Boss oft schon verbraucht, und
-  wo RSR zuerst setzt, nimmt es sie dem NPC-Damage-Dealer (offen, (TODO,
-  „Limit Break allein: zweiter Balken am letzten Boss, NPC-Begleiter, Raidwide beim Damage Dealer“)). Eine Leiste gibt
+  gelesen 17.12.2026, Gemeinschaftsquelle). Mit einem solchen Begleiter setzt am Boss, wer zuerst frei ist. RSR lässt ihm
+  den Vortritt nicht: Welcher Begleiter wartet, nennt kein Spieldatum, und eine Leiste, auf die beide warten, verfällt.
+  *Preis:* Setzt RSR zuerst, kostet es dich die 5 bis 8 s des Fensters, die der Begleiter dir abgenommen hätte, und als
+  Fernkämpfer oder Magier bringst du einem einzelnen Gegner nur 54 bis 60 % dessen, was ein Nahkämpfer unter den Begleitern brächte. Eine Leiste gibt
   es erst ab vier Gruppenmitgliedern (Wiki); ganz allein ist sie leer, und die Regel ruht.
 - **Das Fenster** ist Wirkzeit (Action-Blatt) plus Animationssperre; in ihm kannst du weder handeln noch gehen
   („noticeable animation lock … higher-level limit breaks have longer animation locks", Wiki).
@@ -3527,14 +3537,11 @@ nennt das Spiel (`GetActionId`).
 angekündigter Treffer auf dich liegt – ein Cast auf dich oder dich erreichend, ein Marker, ein Raidwide oder Tankbuster
 von BossMod (`RaiseProtection.FirstWithin`, dieselbe Frage wie beim Schutz nach der Wiederbelebung) – und du nicht in
 der kritischen Klasse stehst. Schaden lohnt immer; gesperrt wird nur, was dich im Fenster treffen kann. Ein Raidwide
-trifft dich mit und ohne Limit Break gleich; im Fenster kostet es nur, dass du in der Sperre weder deine
-Gruppenminderung (Feint, Addle, Troubadour) noch eine Selbstheilung setzen kannst. Ob das die Sperre trägt, ist
-unbelegt.
-*Offen, mit Preis* (TODO,
-„Limit Break allein: zweiter Balken am letzten Boss, NPC-Begleiter, Raidwide beim Damage Dealer“): In Kämpfen mit
-dichter Folge von Raidwides findet das Limit Break kein freies Fenster von 8,8 bis 12,9 s, und die volle Leiste bleibt
-stehen. Konstruktion: wie bei Tank und Heiler nur Treffer sperren, denen du durch Gehen ausweichst, oder belegen, dass
-Gruppenminderung und Selbstheilung in der Sperre den Preis rechtfertigen.
+trifft dich mit und ohne Limit Break gleich; im Fenster kostet es aber die Gruppenminderung (Feint, Addle, Troubadour)
+und die Selbstheilung, die du in der Sperre nicht setzen kannst. Warten kostet wenig: In den 34 gemessenen Kämpfen gegen
+letzte Bosse kam ein Fenster von 6,4 s spätestens nach 11 s, eines von 8,8 s spätestens nach 16 s; je Sekunde gehen
+60 von 10.000 Einheiten eines Balkens verloren. Deshalb sperrt ein Raidwide den Damage Dealer weiter. Das Fenster der
+Stufe 3 (12,9 s) ließ in einem Kampf 48 s auf sich warten; drei Balken gibt es nur zu acht, also nicht mit NPCs.
 
 **Tank** (A630): Das Limit Break mindert den Schaden aller Mitglieder in 50 Yalm, dich eingeschlossen (Stufe 1 20 %,
 Stufe 2 40 %, Stufe 3 80 %; Action-Blatt), ohne Wirkzeit. Es geht, wenn die Abwehr ohnehin fragt:
@@ -3555,12 +3562,10 @@ Stufe 2 40 %, Stufe 3 80 %; Action-Blatt), ohne Wirkzeit. Es geht, wenn die Abwe
 **Heiler** (A630): Das Limit Break heilt dich und alle Mitglieder in 50 Yalm um 25 / 60 / 100 % der maximalen LP nach 2 s
 Wirkzeit (Action-Blatt); Stufe 3 belebt dazu alle Toten mit vollen LP und MP und ohne Schwäche (Wiki; Wirktext von Pulse of Life, Aktion 208, xivapi v2, gelesen 18.12.2026: „Restores 100% of own HP and the HP of all nearby party members, including ones KO'd.“). Es geht,
 - wenn mehr als ein Mitglied in Reichweite in der kritischen Klasse steht – die volle Leiste kostet nichts außer der
-  Sperre, und ihre Füllung ginge sonst verloren; ob eine bereite sofortige Flächenheilung vorgeht, die ebenfalls alle
-  heilt, ist offen (TODO,
-  „Limit Break allein: zweiter Balken am letzten Boss, NPC-Begleiter, Raidwide beim Damage Dealer“) –, oder
+  Sperre, und ihre Füllung ginge sonst verloren –, oder
 - als Stufe 3, wenn ein Mitglied in Reichweite tot ist und noch nicht belebt wird.
-- Nach der Notfall-Fähigkeit: Ein sofortiger Heilzauber für ein Mitglied in der kritischen Klasse (Benediction,
-  Essential Dignity) geht vor, denn in den 2 s Wirkzeit kann es sterben. Das Limit Break nimmt den Platz des nächsten
+- Nach der Notfall-Fähigkeit: Eine sofortige Heilung, die ein Mitglied der kritischen Klasse erreicht, geht vor, die
+  Flächenheilung zuerst (`EmergencyHealAheadOfGcd`), denn in den 2 s Wirkzeit kann es sterben. Das Limit Break nimmt den Platz des nächsten
   Heilzaubers ein.
 - Kein Treffer, dem du ausweichen musst, im Fenster.
 
@@ -3634,13 +3639,14 @@ Fenster nur ohne angekündigten Treffer beginnt.
 
 *Nicht gebaut, mit Grund:*
 - Tank und Heiler sofort bei voller Leiste wie die Damage Dealer: Eine Minderung ohne Treffer und eine Heilung ohne
-  Verletzte nützen nichts, und die Sperre kostet trotzdem.
+  Verletzte nützen nichts, und die Sperre kostet trotzdem. Das gilt auch im letzten Kampf: Dort ändert sich nur, welche
+  Stufe auf ihren Ruf hin geht.
 - Eine Schwelle, ab der die Heilmenge des Limit Breaks die der Heilzauber in derselben Zeit übertrifft: Das hinge an
   Zahlen, die nur gemessen gälten (Heilung je Zauber bei Stufensynchronisation); ausgelöst wird stattdessen von der Gefahr
   selbst, und dort zählt, dass die volle Leiste außer der Sperre nichts kostet.
-- Ein Limit Break vor voller Leiste am Ende eines Kampfs: Die Leiste bleibt in der Instanz stehen, außer an Prüfpunkten
-  mancher Prüfungen und Raids, an denen das Spiel sie zurücksetzt („the limit break gauge will reset when reaching a
-  certain point in the duty", Wiki); dort geht ein Rest verloren. Preis benannt.
+- Ein Limit Break vor voller Leiste am Ende eines Kampfs, dem im Inhalt ein weiterer folgt: Die Leiste bleibt in der
+  Instanz stehen, außer an Prüfpunkten mancher Prüfungen und Raids, an denen das Spiel sie zurücksetzt („the limit break
+  gauge will reset when reaching a certain point in the duty", Wiki); dort geht ein Rest verloren.
 
 *Gegenthese 1 – Ein Treffer ohne Ankündigung:* Eine Fläche ohne Cast trifft in der Sperre. Preis benannt; RSR sieht sie
 nicht, ebenso wenig ohne Limit Break bei jedem anderen Zauber mit Wirkzeit.
@@ -4421,7 +4427,7 @@ GCD-Tabelle der Spur macht ihn messbar.
 
 | Vorgabe | Kriterium | Konzeptstelle | Beleg | Messweg |
 |---|---|---|---|---|
-| Sicherheit der Gruppe vor Schaden (CLAUDE.md, „Spielweise“); ohne andere Spieler nimmt RSR Menschen nichts weg | Ein Limit Break nur ohne anderen Spieler, nur bei voller Leiste, nie mit einem angekündigten Treffer im Fenster, dem man ausweichen muss | „Limit Break allein“ | A628, A630 | `DefenseTrace.log`, je Einsatz eine Zeile mit Rolle, Grund, Stufe und Fenster; je gemessener Sperre und Dauer eine |
+| Sicherheit der Gruppe vor Schaden (CLAUDE.md, „Spielweise“); ohne andere Spieler nimmt RSR Menschen nichts weg | Ein Limit Break nur ohne anderen Spieler, nur bei voller Leiste oder, wenn der nächste Balken im letzten Kampf nicht mehr voll wird, mit den vollen Balken, nie mit einem angekündigten Treffer im Fenster, dem man ausweichen muss | „Limit Break allein“ | A628, A630 | `DefenseTrace.log`, je Einsatz eine Zeile mit Rolle, Grund, Stufe und Fenster; je gemessener Sperre und Dauer eine |
 | Seine Vorgaben vom 13.11.2026: volle Funktion der Werkzeuge, keine festen Werte, besser als sie | Keine Zahl zum Eintragen; kein GCD später als ohne Weben; Schnitt aus der gemessenen Verbindung | „Weben, Animationssperre und Latenz“ | A753, A820, A871, A873 | `DefenseTrace.log`, eine Zeile je Kampf; „request without an answer“ |
 | Feststellen statt annehmen (sein Auftrag, 17.11.2026) | Tempo, Essen und GCD-Zeiten stehen je Kampf in der Spur, ein Ende des Essens im Kampf ebenso | „Die eigene Geschwindigkeit: Ausrüstung, Materia, Essen“ | A865, A872, A877 | „combat started“, „food ended in combat“, „food eaten in combat“ |
 | Seine Meldung vom 06.11.2026 und sein Auftrag vom 16.12.2026: das Limit Break, das du von Hand drückst, muss fallen | Solange dein Zielkreis steht, drückt RSR nichts außer einer Lebensrettung, und seine eingereihte Aktion schließt ihn nicht | „Zielkreis von Hand: RSR drückt nicht dazwischen“ | A1203, A1204 | „manual placement of #… closed after … s: cast of it“; *Vorhersage* in A1204 |
@@ -4431,8 +4437,8 @@ GCD-Tabelle der Spur macht ihn messbar.
 - Die Obergrenze der Sperre je Stufe aus seinen Mitschnitten deckt jedes Limit Break bis zur ersten eigenen Messung.
   Prüft: die Spurzeile je gemessener Sperre („Limit Break allein“, Gegenthese 2).
 - Duty Support und Trust zählen als „kein anderer Spieler“, weil ihre Begleiter keine Spieler sind. Prüft: die
-  Gruppenliste von RSR; ein Begleiter, der die Leiste selbst nutzt, ist offen (TODO,
-  „Limit Break allein: zweiter Balken am letzten Boss, NPC-Begleiter, Raidwide beim Damage Dealer“).
+  Gruppenliste von RSR; ein Begleiter, der die Leiste selbst nutzt, bleibt unberücksichtigt („Allein“ unter „Für alle
+  Rollen“).
 - Jede ausgeführte Aktion ohne Bodenziel schließt den Zielkreis, eine mit Bodenziel nicht; der Stand der exe vom
   2026.11.25 gilt, bis ein Spielpatch `UseActionLocation` ändert. Prüft: die Spurzeile „manual placement … closed“ und
   im Mitschnitt der Wirkbeginn der platzierten Aktion.

@@ -42494,6 +42494,14 @@ Ende, nennt die Spur sie in „targeting by danger“ mit dem Zusatz „it is ra
 ging der Beastmaster mit den Flächen-Begleitern des letzten Rudels in den Bosskampf. *Geändert:* Ein Dienst bittet um die Liste (`DataCenter.AskForHostileList`), solange er sie braucht; `MajorUpdater` baut sie alle 200 ms. *Preis:* dieser
 Aufbau beim Beastmaster außerhalb des Kampfes und des Crucible. *Prüfgrad:* Code, Compile; nicht beobachtet.
 
+### A1445 · Limit Break mit NPC-Begleitern: der volle Balken verfällt am letzten Boss nicht mehr (24.12.2026)
+
+*Befund:* Am letzten Boss eines Dungeons kommt ein zweiter Balken hinzu, und RSR wartete, bis beide voll sind. Gemessen an 34 solchen Kämpfen in 30 Mitschnitten (88–279 s; Zeile 36, rund 60 Einheiten je Sekunde, 167 s je Balken) wird er in 16 davon nicht mehr
+voll; der volle erste verfiel mit dem Kampf. *Geändert:* Folgt im Inhalt kein Kampf mehr und fallen die Gegner vor dem nächsten vollen Balken, geht die Stufe der vollen Balken; Füllrate im Kampf gemessen. Modell: 53,6 statt 39,6 Braver-Einheiten, bei einer
+um 40 % zu kurzen Restzeit noch 51,2. *Geklärt:* Vor dem letzten Boss geht die Leiste weiter sofort (je Balken 1 / 1,1 / 1,17). Ein Raidwide sperrt den Damage Dealer weiter: Die Annahme, das Limit Break bleibe in dichten Kämpfen stehen, trifft nicht zu (längstes Warten 11 s
+für 6,4 s Fenster, 16 s für 8,8 s). Eine bereite sofortige Flächenheilung ging dem Limit Break des Heilers im Code schon vor. NPC-Begleiter, die die Leiste selbst nutzen, bekommen keinen Vortritt. *Preis:* Der Schaden eines Begleiters ist als Nahkämpfer höher.
+*Prüfgrad:* Messung an Kämpfen mit Spielern, Modell, Compile; kein Mitschnitt aus dem Duty Support, nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

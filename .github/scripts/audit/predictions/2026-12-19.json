@@ -538,6 +538,13 @@
   "match": "positional move: ([1-9]|[1-9][0-9]+)[.,][0-9] y further after the window, your own keys no"
  },
  {
+  "id": "limit-break-last-chance",
+  "archive": "A1445",
+  "kind": "present",
+  "situation": "limit break: .*\\(level",
+  "match": "limit break: .* - .*(?:no announced hit|announced hit|pull rule|no healer|about to die|dead to raise)"
+ },
+ {
   "id": "bell-follow-up-not-chosen",
   "archive": "A1207",
   "kind": "absent",

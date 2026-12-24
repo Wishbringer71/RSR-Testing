@@ -13,7 +13,8 @@ public partial class CustomRotation
 	private static (IBaseAction? Action, int Level, float Window, string Reason) _limitBreakChosen;
 
 	/// <summary>
-	/// The job's Limit Break of the full bar with no other player in the party, when the player's role calls for it: a damage dealer
+	/// The job's Limit Break of the full gauge - in the duty's last fight of the bars already full, when the next one will not fill
+	/// before the enemies fall (A1445) - with no other player in the party, when the player's role calls for it: a damage dealer
 	/// while no announced hit on him lands within its cast and lock; a tank against an announced hit on the party or on him; a
 	/// healer with more than one member about to die, or at level 3 with a member to raise. For every role BossMod must not need to
 	/// move him within the cast and lock, and the enemies must outlive it.
@@ -25,19 +26,27 @@ public partial class CustomRotation
 		var controller = &UIState.Instance()->LimitBreakController;
 		MeasureLimitBreakDuration();
 		MeasureLimitBreakLock(controller);
+		NoteLimitBreakFill(controller);
 		var player = Player;
 		var role = DataCenter.Role;
 		if (!Service.Config.UseLimitBreakWhenAlone || !DataCenter.InCombat || DataCenter.IsPvP || player == null || player.IsDead
 			|| role is not (JobRole.Tank or JobRole.Healer or JobRole.Melee or JobRole.RangedPhysical or JobRole.RangedMagical)
 			|| controller->BarCount == 0 || controller->BarUnits == 0
-			|| controller->CurrentUnits < controller->BarCount * controller->BarUnits || OtherPlayerInParty(player))
+			|| controller->CurrentUnits < controller->BarUnits || OtherPlayerInParty(player))
 		{
 			return false;
 		}
 
-		// The game names the Limit Break of the player's class for the level the full bar gives.
+		var level = Math.Min(controller->CurrentUnits / controller->BarUnits, controller->BarCount);
+		var lastChance = string.Empty;
+		if (level < controller->BarCount && !NextBarComesTooLate(controller, level, out lastChance))
+		{
+			return false;
+		}
+
+		// The game names the Limit Break of the player's class for the level the full bars give.
 		var id = controller->GetActionId((FFXIVClientStructs.FFXIV.Client.Game.Character.Character*)player.Address,
-			(byte)(controller->BarCount - 1));
+			(byte)(level - 1));
 		// The three levels read one by one: this runs every frame the full bar waits, and an array of them would be allocated each time.
 		var limitBreak = LimitBreak3?.ID == id ? LimitBreak3 : LimitBreak2?.ID == id ? LimitBreak2 : LimitBreak1?.ID == id ? LimitBreak1 : null;
 
@@ -47,7 +56,7 @@ public partial class CustomRotation
 		}
 
 		var window = limitBreak.Info.CastTime
-			+ (_limitBreakLock.TryGetValue(limitBreak.ID, out var measured) ? measured : LockBound(controller->BarCount));
+			+ (_limitBreakLock.TryGetValue(limitBreak.ID, out var measured) ? measured : LockBound(level));
 		// BossMod's MaxCastTime is the time the player may stand before he has to move; the lock holds him as the cast does.
 		if (DataCenter.BMRIsMoving || DataCenter.BMRMaxCastTime < window || !IsLongerThan(window))
 		{
@@ -60,7 +69,7 @@ public partial class CustomRotation
 			JobRole.Healer => HealerLimitBreakReason(limitBreak, window),
 			_ => player.IsInCriticalClass() || RaiseProtection.FirstWithin(window) != null
 				? null
-				: $"full bar, no announced hit within {window:F1} s",
+				: $"no announced hit within {window:F1} s",
 		};
 		if (reason == null)
 		{
@@ -80,7 +89,53 @@ public partial class CustomRotation
 			IBaseAction.LimitBreakPathRunning = false;
 		}
 
-		_limitBreakChosen = (limitBreak, controller->BarCount, window, reason);
+		_limitBreakChosen = (limitBreak, level, window, reason + lastChance);
+		return true;
+	}
+
+	// The gauge's rise in this fight, from its first to its latest rise: both ends lie on one, so the pause between two does not
+	// count as a gauge that stands still.
+	private static (int Bars, int First, int Last, DateTime FirstAt, DateTime LastAt) _limitBreakFill;
+
+	private static unsafe void NoteLimitBreakFill(LimitBreakController* controller)
+	{
+		var (bars, first, last, firstAt, lastAt) = _limitBreakFill;
+		int units = controller->CurrentUnits;
+		if (bars != controller->BarCount || units < last || !DataCenter.InCombat)
+		{
+			_limitBreakFill = (controller->BarCount, 0, units, DateTime.MinValue, DateTime.MinValue);
+			return;
+		}
+
+		if (units > last)
+		{
+			var now = DateTime.Now;
+			_limitBreakFill = firstAt == DateTime.MinValue ? (bars, units, units, now, now) : (bars, first, units, firstAt, now);
+		}
+	}
+
+	/// <summary>
+	/// In the last fight of the duty the enemies fall before the next bar is full: what is full now goes, or it is lost with the
+	/// fight. Per bar a higher level brings little more, so a rest estimated too short costs little (concept 03, "Limit Break
+	/// allein"). False while the rise of the gauge or the enemies' rest is not measured yet.
+	/// </summary>
+	private static unsafe bool NextBarComesTooLate(LimitBreakController* controller, int fullBars, out string reason)
+	{
+		reason = string.Empty;
+		var (_, first, last, firstAt, lastAt) = _limitBreakFill;
+		if (last <= first || lastAt <= firstAt || !DataCenter.NoFightFollowsInThisDuty || !DataCenter.IsPackTimeToKillKnown)
+		{
+			return false;
+		}
+
+		var perSecond = (last - first) / (float)(lastAt - firstAt).TotalSeconds;
+		var nextBarIn = (((fullBars + 1) * controller->BarUnits) - controller->CurrentUnits) / perSecond;
+		if (IsLongerThan(nextBarIn))
+		{
+			return false;
+		}
+
+		reason = $"; last fight, enemies fall in {DataCenter.PackTimeToKill:F0} s, next bar full in {nextBarIn:F0} s";
 		return true;
 	}
 

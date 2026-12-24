@@ -352,7 +352,8 @@ internal partial class Configs
 	[Node("auto.actionusage")]
 	[ConditionBool, UI("Use the Limit Break when no other player is in the party",
 	Description = "In a fight: with only NPC companions, you use your full Limit Break: a damage dealer when safe, a "
-		+ "tank against big hits, a healer when several die.\nWith another player the bar stays theirs too.",
+		+ "tank against big hits, a healer when several die.\nIn a duty's last fight, full bars also go when the next "
+		+ "would not fill in time.\nWith another player the bar stays theirs too.",
 	Filter = AutoActionUsage)]
 	private static readonly bool _useLimitBreakWhenAlone = true;
 
