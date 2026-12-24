@@ -581,12 +581,24 @@ Ziel. Erhoben an den Wirktexten aller 21 Jobs (Job-Guide) und den PvP-Rotationen
   Stoneskin II (Barriere für die Gruppe) ohne Wechselwirkung mit einer anderen Regel.
 - *Nahkampf:* Smite übergeht Guard und lädt nach Kill oder Assist neu. Die Sprünge stehen unter der Grenze für Sprünge
   („PvP: Bewegung").
-- *Physischer Fernkampf:* Bravery geht auf dich (`TargetType.Self`). Eagle Eye Shot übergeht Guard.
-  *Offen, mit Preis* (TODO, „PvP: Bravery nur auf dich“): Bravery gibt 25 % mehr Schaden und 25 % weniger genommenen
-  Schaden, 15 s, auf ein Mitglied oder dich (Aktionsblatt 43250). Für Bravery nur auf dich gibt es keinen tragenden
-  Grund: Seine Vorgabe verlangt dasselbe Optimum wie in PvE, wo RSR Stärkungen auf Mitglieder setzt, und die Partie
-  gewinnt die Gruppe. Konstruktion: Bravery geht auf ein Mitglied in der kritischen Klasse, das Gegner angreifen, sonst
-  auf dich. Preis: In dieser Lage fehlen dir 15 s lang 25 % Schaden.
+- *Physischer Fernkampf:* Eagle Eye Shot übergeht Guard.
+  *Bravery (A1494)* gibt einem Mitglied oder dir 15 s lang 25 % mehr Schaden und 25 % weniger genommenen Schaden (Aktionsblatt
+  43250, 30 y, 30 s Abklingzeit). Beide Teile zählen in derselben Einheit: Der Träger teilt ein Viertel mehr aus, und jeder
+  Gegner, der ihn schlägt, richtet ein Viertel weniger an. Wer von zwei Gegnern angegriffen wird, bringt damit das Dreifache
+  dessen, den niemand angreift. Bravery geht deshalb auf den von euch, den die meisten Gegner zum Ziel haben, bei gleicher
+  Zahl auf den, der zuerst fällt (LP und Barriere über seinem Schadensfaktor); greift niemand einen von euch an, auf dich. Ein
+  Mitglied unter Guard scheidet aus: Es nimmt ohnehin 1 %.
+  *Optionen:* (0) Nullvariante, immer auf dich: verschenkt den Schutz, solange dich niemand angreift. (A) auf ein Mitglied in der
+  kritischen Klasse, das angegriffen wird, sonst auf dich: greift erst bei den letzten LP, wo 25 % weniger Schaden kaum einen
+  Treffer ausmacht, und stirbt es doch, ist auch der Schaden verloren. (B) auf den mit dem höchsten Schaden: Den Schaden anderer
+  Spieler misst RSR nicht. (C) Gebaut: nach Angreifern. *Abwägung im Kampf:* (C) stärkt: Das Mitglied im Fokus hält länger und
+  schlägt härter zurück. Schwäche: Der Zuschlag fehlt dir, sobald ein anderer mehr Gegner auf sich zieht. Chance: Die
+  Angreifer treffen in eine verlängerte Lebenszeit, in der Heiler nachkommen. Bedrohung: Ein Gegner hat ein Mitglied nur
+  angewählt und schlägt es nicht; das Ziel ist die einzige Größe, die der Client vor dem Treffer kennt.
+  *Falsifikation:* (1) *Kein Defekt:* widerlegt; bei einem Angreifer auf dem Mitglied und keinem auf dir wiegt Bravery dort das
+  Doppelte. (2) *Option falsch:* wenn das Mitglied binnen weniger Sekunden doch stirbt; das Risiko steigt mit den Angreifern, der
+  verhinderte Schaden ebenso. (3) *Ausgeliefert, und nichts ändert sich?* Wenn du eine andere Rollenaktion gewählt hast oder
+  selbst im Fokus stehst.
 - *Magie:* Phantom Dart (+25 % Schaden genommen, 5 s) geht als zweite Fähigkeit nach Rust, vor den übrigen; Rust (−33 %
   Schaden und Heilung des Ziels) ohne Wechselwirkung.
 

@@ -42795,6 +42795,15 @@ Konzept 03 den Anfang des Punkts „Wann“ entfernt (mein Bearbeitungsskript er
 *Vorhersage:* Im ACT-Mitschnitt folgt auf Full Swing gegen ein Ziel mit Status 3054 das Ende des Status ohne Ortswechsel um 30 Yalm.
 *Prüfgrad:* statisch, Compile. Im Spiel nicht beobachtet.
 
+### A1494 · PvP: Bravery auf den, den die meisten Gegner angreifen (24.12.2026)
+
+*Befund:* Barde, Maschinist und Tänzer setzten Bravery (25 % mehr Schaden, 25 % weniger genommener Schaden, 15 s, alle 30 s) immer auf sich. Ein Mitglied, das zwei Gegner schlugen, bekam den Schutz nicht, während den Spieler niemand angriff.
+*Behoben:* Beide Teile zählen in einer Einheit: ein Viertel mehr vom Träger, ein Viertel weniger von jedem seiner Angreifer. Bravery geht auf den mit den meisten Gegnern, die ihn zum Ziel haben, bei gleicher Zahl auf den, der zuerst fällt; ohne Angreifer auf den Spieler. Ein Mitglied unter Guard oder mit Bravery scheidet aus.
+*Verworfen:* nur Mitglieder in der kritischen Klasse (greift zu spät, 25 % weniger machen dort kaum einen Treffer aus); der mit dem höchsten Schaden (nicht messbar).
+*Preis:* Dem Spieler fehlen 25 % Schaden, sobald ein anderer mehr Gegner auf sich zieht. Gemessen ist das Ziel der Gegner, nicht ihr Schlag; ein nur angewähltes Mitglied zählt mit. Ob zwei Bravery verschiedener Spieler zusammen wirken, ist unbelegt; RSR legt keine zweite.
+*Vorhersage:* Im ACT-Mitschnitt einer Partie trägt Bravery (Status 4479, Aktion 43250) auch ein Mitglied, auf das in den Sekunden davor mehrere Gegner schlugen.
+*Prüfgrad:* statisch, Compile. Im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

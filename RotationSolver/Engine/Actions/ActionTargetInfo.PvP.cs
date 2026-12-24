@@ -1,3 +1,5 @@
+using ECommons.GameHelpers;
+
 namespace RotationSolver.Engine.Actions;
 
 public partial struct ActionTargetInfo
@@ -14,8 +16,14 @@ public partial struct ActionTargetInfo
 	/// </summary>
 	private readonly void PreferMortalTargets(List<IBattleChara> targets)
 	{
-		if (!DataCenter.IsPvP || action.Setting.IsFriendly)
+		if (!DataCenter.IsPvP)
 		{
+			return;
+		}
+
+		if (action.Setting.IsFriendly)
+		{
+			KeepBraveryTarget(targets);
 			return;
 		}
 
@@ -42,6 +50,53 @@ public partial struct ActionTargetInfo
 			{
 				targets.RemoveAt(i);
 			}
+		}
+	}
+
+	/// <summary>
+	/// Bravery adds a quarter to what its bearer deals and takes a quarter off what each attacker deals to him: it goes on
+	/// whom the most enemies have as their target, equal ones by who falls first, and on the player while nobody is attacked.
+	/// Not on a member under Guard (concept 25, "PvP: Wechselwirkungen und Synergien", A1494).
+	/// </summary>
+	private readonly void KeepBraveryTarget(List<IBattleChara> targets)
+	{
+		if ((ActionID)action.ID is not ActionID.BraveryPvP)
+		{
+			return;
+		}
+
+		var self = Player.Object?.GameObjectId ?? 0;
+		IBattleChara? best = null;
+		var most = 0;
+		foreach (var target in targets)
+		{
+			var isSelf = target.GameObjectId == self;
+			if (target.IsDead || (!isSelf && target.HasStatus(false, StatusHelper.PvPGuardStatuses)))
+			{
+				continue;
+			}
+
+			var attackers = 0;
+			foreach (var enemy in DataCenter.AllHostileTargets)
+			{
+				if (enemy.TargetObjectId == target.GameObjectId)
+				{
+					attackers++;
+				}
+			}
+
+			if (attackers == 0 ? best == null && isSelf
+				: attackers > most || (attackers == most && best != null && FallsFirstCompare(target, best) < 0))
+			{
+				most = attackers;
+				best = target;
+			}
+		}
+
+		targets.Clear();
+		if (best != null)
+		{
+			targets.Add(best);
 		}
 	}
 

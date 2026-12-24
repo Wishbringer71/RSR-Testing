@@ -127,13 +127,6 @@ Keine Wirkung im Kampf; ein frisch angelegter Branch ohne eigenen Commit wird ih
 gearbeitet werden kann. Ort: `check_sync_state.py`, Löschfälle der Remote-Branches.
 Nächster Schritt: Konstruktion im Konzept prüfen, dann Code. Konzept 24, „Zustand der Remote-Branches“.
 
-### PvP: Bravery nur auf dich · N
-
-Ein Mitglied in der kritischen Klasse, das Bravery 25 % weniger Schaden nehmen ließe, bekommt es nicht.
-Ort: Bravery in den Rotationen des physischen Fernkampfs.
-Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
-Konzept 25, „PvP: Wechselwirkungen und Synergien“.
-
 ### PvP: Zeitpunkte von Holy Sheltron, Smite, Swift und Elixir ohne Abwägung · N
 
 Smite wartet auf 25 % LP, auch gegen ein Ziel unter Guard, das nur Smite träfe; Swift verbraucht sich bei Bereitschaft

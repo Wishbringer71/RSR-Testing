@@ -178,6 +178,7 @@ recorded cases his own attacks brought most of the healing Walking Dead asks for
 - PvP: an enemy under Nebula, Chiten or Wreath of Ice is attacked when the hit kills, or - except Chiten - when nobody else is in reach and the hit takes more than it costs you.
 - PvP: Zantetsuken leaves out an enemy whose barrier would let them survive it and takes another one with Kuzushi.
 - PvP: Full Swing strips Guard from any enemy in reach; Guard keeps that enemy in place, so no ranged party member has to be near.
+- PvP: Bravery goes to whoever of your party the most enemies are attacking, or to you while nobody is attacked.
 
 ## Blue Mage
 

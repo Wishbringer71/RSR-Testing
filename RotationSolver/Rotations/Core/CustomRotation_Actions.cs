@@ -193,8 +193,10 @@ public partial class CustomRotation
 	static partial void ModifyBraveryPvP(ref ActionSetting setting)
 	{
 		setting.StatusNeed = [StatusID.PvPRoleActionBravery];
-		setting.StatusProvide = [StatusID.Bravery];
-		setting.TargetType = TargetType.Self;
+		// Whom it goes on: ActionTargetInfo.KeepBraveryTarget (concept 25, "PvP: Wechselwirkungen und Synergien", A1494).
+		setting.TargetStatusProvide = [StatusID.Bravery];
+		setting.StatusFromSelf = false;
+		setting.IsFriendly = true;
 	}
 
 	static partial void ModifyEagleEyeShotPvP(ref ActionSetting setting)
