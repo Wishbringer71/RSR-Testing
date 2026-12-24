@@ -2616,14 +2616,13 @@ Kampf“ als nicht abgedeckt. (3) Ausgeliefert, und nichts ändert sich: wenn di
 `StatusNeed` scheitert (übersprungen) oder wenn die Figur nicht gefunden wird (Besitzer und BNpcName aus dem Mitschnitt).
 *Messmittel:* `DefenseTrace.log` schreibt je Stern einmal „earthly star set off early: …“ mit Abstand und Zeit bis zum
 Rand, und „earthly star went off with an enemy not fighting yet in reach“, wenn ein Stern verschwindet, während ein
-geschützter Gegner drinstand – der Fall, den die Regel nicht abwenden konnte. *Vorhersage* (predictions/2026-12-13.json,
-`earthly-star-no-pull-after-rule`): Hat die Regel in einer Sitzung ausgelöst, folgt keine Zeile, dass ein Stern mit
-einem ungezogenen Gegner im Kreis platzte. So gefasst kann sie nicht scheitern, wenn jede Gegenzeile als nicht
-abgedeckter Fall oder Messfehler gilt. Widerlegt ist die Regel, wenn ein Stern mit einem ungezogenen Gegner im Kreis
-platzt, der sich vorher mindestens einen GCD lang auf den Rand zubewegt hat; die nicht abgedeckten Fälle (Losgehen aus
-dem Stand am Rand, Erscheinen im Kreis) trennt davon nur eine Spurzeile mit Abstand und Bewegung des Gegners. Ob die
-Zeile beides nennt, ist unbelegt (TODO,
-„Irdischer Stern: Vorhersage ohne widerlegenden Fall, Spurzeile ohne Abstand und Bewegung“).
+geschützter Gegner drinstand. Diese Zeile sagt dazu, wie der erste von ihnen hineinkam (`HostileMovement.IdleWalkedIn`,
+gemessen in dem Bild, in dem er zum ersten Mal drin ist): „it had walked in for a GCD“ mit dem Weg, wenn er vor einem GCD
+draußen stand und in beiden Hälften dieses GCD näher kam – den Fall soll die Regel abwenden –, sonst „no approach to see“:
+aus dem Stand am Rand losgegangen, im Kreis erschienen oder beim Legen schon drin. *Vorhersage*
+(predictions/2026-12-13.json, `earthly-star-no-pull-after-rule`): Hat die Regel in einer Sitzung ausgelöst, platzt kein
+Stern mit einem ungezogenen Gegner, der zuvor einen GCD lang auf den Rand zugegangen ist; eine Zeile mit „it had walked in
+for a GCD“ widerlegt sie, die andere nicht.
 
 ## Wen RSR angreift: schon im Kampf, Trainingspuppen
 

@@ -101,15 +101,6 @@ ein Gegner mit Schwäche je nach Fassung vor oder nach einem gleich gefährliche
 Raise. Nächster Schritt: am Code (`EnemyDanger`, `DataCenter.DangerFirstAlone`) feststellen, was gebaut ist, und beide
 Konzepte auf eine Fassung bringen. Konzept 03, „Zielart ohne Tank und Heiler“; Konzept 21, K3.
 
-### Irdischer Stern: Vorhersage ohne widerlegenden Fall, Spurzeile ohne Abstand und Bewegung · N
-
-Die Vorhersage `earthly-star-no-pull-after-rule` gilt als erfüllt, solange jede Gegenzeile als nicht abgedeckter Fall
-gelesen werden kann; die Zeile „earthly star went off with an enemy not fighting yet in reach“ trennt die nicht
-abgedeckten Fälle vom Versagen der Regel nur, wenn sie Abstand und Bewegung des Gegners nennt. Im Kampf: Ein Stern, der
-trotz der Regel ein Rudel auf den Heiler zieht, bliebe unbemerkt. Nächster Schritt: am Code prüfen, was die Zeile
-nennt; die Vorhersage so fassen, dass ein Stern mit einem Gegner, der sich vorher mindestens einen GCD lang auf den Rand
-zubewegt hat, sie widerlegt. Konzept 03, „Ein Gegner, der in den liegenden Stern läuft“.
-
 ### Tinktur: Ruf der Rotationen in jeder Burstphase unbelegt · N
 
 Ruft eine Rotation `UseBurstMedicine` nur im Opener, kommt die zweite Tinktur eines High-End-Kampfs nie, und die

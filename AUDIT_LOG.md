@@ -42468,6 +42468,12 @@ High-End-Inhalten nicht. *Messung (30 Mitschnitte, fremde Samurai):* 270 Enpi, 6
 viel Ressource verschiebe die Grenze nicht. *Preis:* höchstens 90 Potenz, wenn er direkt nach einem Enpi heranspringt. *Vorhersage:* In einem ACT-Mitschnitt als Samurai aus einem High-End-Kampf fällt Enpi auch in den ersten 30 s, wenn er länger als
 einen GCD außer Reichweite steht. *Prüfgrad:* Wirktexte, Messung, Compile; kein Samurai-Mitschnitt unter RSR.
 
+### A1441 · Irdischer Stern: Die Spurzeile trennt ein Versagen der Regel vom nicht abwendbaren Fall (24.12.2026)
+
+*Defekt am Messmittel:* „earthly star went off with an enemy not fighting yet in reach“ sagte nicht, wie der Gegner in den Kreis kam; jede solche Zeile ließ sich als nicht abgedeckter Fall lesen, und `earthly-star-no-pull-after-rule` konnte nicht
+scheitern. *Geändert:* Die Zeile nennt „it had walked in for a GCD“ mit dem Weg, wenn der Gegner vor einem GCD draußen stand und in beiden Hälften dieses GCD näher kam (`HostileMovement.IdleWalkedIn`), sonst „no approach to see“. Die
+Vorhersage schlägt nur noch auf den ersten Fall an und ist damit widerlegbar. In den zwölf Spuren steht keine der beiden Zeilen, die Lage kam darin nicht vor. *Im Kampf:* nichts geändert. *Prüfgrad:* Compile.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

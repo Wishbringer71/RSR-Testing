@@ -12,6 +12,8 @@ public partial class AstrologianRotation
 	private static DateTime _starSeenAt;
 	private static bool _starHadIdleInside;
 	private static ulong _starSetOff;
+	private static ulong _starEntryOf;
+	private static string _starEntry = string.Empty;
 
 	/// <summary>
 	/// Sets the player's Earthly Star off while an enemy not fighting yet that the pull guard spares is still outside its
@@ -32,7 +34,7 @@ public partial class AstrologianRotation
 			// the rule could not avert.
 			if (_starSeen != 0 && _starHadIdleInside && now - _starSeenAt <= TimeSpan.FromSeconds(DataCenter.DefaultGCDTotal))
 			{
-				DefenseTrace.Line("earthly star went off with an enemy not fighting yet in reach");
+				DefenseTrace.Line($"earthly star went off with an enemy not fighting yet in reach: {_starEntry}");
 			}
 
 			_starSeen = 0;
@@ -50,6 +52,14 @@ public partial class AstrologianRotation
 
 		var seconds = HostileMovement.IdleArrival(star.Position, EarthlyStarPvE.Info.EffectRange, true, out var inside, out var gap);
 		_starHadIdleInside = inside;
+		if (inside && _starEntryOf != star.GameObjectId)
+		{
+			_starEntryOf = star.GameObjectId;
+			_starEntry = HostileMovement.IdleWalkedIn(star.Position, EarthlyStarPvE.Info.EffectRange, true, out var walked)
+				? $"it had walked in for a GCD, {walked:F1} y"
+				: "no approach to see";
+		}
+
 		if (inside || seconds > DataCenter.DefaultGCDTotal
 			|| !StellarDetonationPvE.CanUse(out act, skipStatusNeed: true, skipAoeCheck: true))
 		{

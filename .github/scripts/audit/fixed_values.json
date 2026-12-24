@@ -4344,6 +4344,16 @@
    "status": "exception",
    "loop": "A1439",
    "reason": "The mean of two weaponskills, the one that grants the Fury and the one that spends it."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/HostileMovement.cs",
+   "code": "var middle = start + (now - start).Divide(2);",
+   "values": [
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1441",
+   "reason": "The middle of the GCD: an approach seen in both halves is one the rate of the rule could read."
   }
  ]
 }
