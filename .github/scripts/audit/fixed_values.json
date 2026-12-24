@@ -877,26 +877,6 @@
    "reason": "Not a rule value: it recognises upstream's former default of the interrupt and provoke delays in a stored configuration, to cut exactly that to none on load"
   },
   {
-   "file": "RotationSolver/Rotations/Core/CustomRotation_DefenseHold.cs",
-   "code": "&& (measured || !RampartPvE.Cooldown.IsCoolingDown || RampartPvE.Cooldown.ElapsedAfter(60))",
-   "values": [
-    "60"
-   ],
-   "status": "exception",
-   "loop": "A359",
-   "reason": "Upstream's spacing of the big mitigation after Rampart, moved unchanged from the four tank rotations into one place for the path with the pull hold off or the defence opened by something else than the pull. With the hold on in a pull the measured fall replaces it - the model found the spacing only cost there (A359)."
-  },
-  {
-   "file": "RotationSolver/Rotations/Core/CustomRotation_DefenseHold.cs",
-   "code": "if ((!big.EnoughLevel || measured || (current.Cooldown.IsCoolingDown && current.Cooldown.ElapsedAfter(30)))",
-   "values": [
-    "30"
-   ],
-   "status": "exception",
-   "loop": "A359",
-   "reason": "Upstream's spacing of Rampart after the big mitigation, moved unchanged from the four tank rotations for the same paths as the 60 s beside it; replaced by the measured fall under the pull hold (A359)."
-  },
-  {
    "file": "RotationSolver/Engine/Helpers/TankbusterForecast.cs",
    "code": "return since > 2f * gap ? float.PositiveInfinity : Math.Max(0f, gap - since);",
    "values": [

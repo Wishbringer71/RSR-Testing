@@ -14,7 +14,7 @@ is 30 s past (the two exclude each other), then Reprisal.
 
 Rules compared:
   COUNT    that rule
-  COUNTNS  COUNT without the 60 s / 30 s stagger - only the mutual exclusion
+  COUNTNS  COUNT without the 60 s / 30 s stagger - only the mutual exclusion; built where the hold is off (A1519)
   ADD      COUNT, and the defence also opens with fewer enemies when his health would fall below 65 % within the short
            mitigation's duration
   HOLD     COUNT, but the big mitigation and Rampart only once his health would fall below the hold line within their

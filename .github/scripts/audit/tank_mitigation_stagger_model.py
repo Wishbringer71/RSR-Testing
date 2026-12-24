@@ -1,18 +1,17 @@
 #!/usr/bin/env python3
 """How the tanks' two personal mitigations are spread over a pull and over a boss (concept 09, Warrior).
 
-Not a code scanner - a model calculator for the decision to be worked through: the
-second big mitigation of every tank waits behind the first (Upstream abe6132d3). Rampart goes out
-only 30 s after the big one (Damnation, Guardian, Shadowed Vigil, Great Nebula and their lower
-forms), the big one only while Rampart is ready or 60 s after it; both lock each other out while
-either status runs (StatusProvide = RampartStatus).
+Not a code scanner - a model calculator for a decision: whether the second big mitigation of a tank waits a fixed time
+behind the first (Upstream abe6132d3: Rampart 30 s after the big one - Damnation, Guardian, Shadowed Vigil, Great Nebula
+and their lower forms -, the big one while Rampart is ready or 60 s after it), or only while the other's status runs
+(StatusProvide = RampartStatus), which StaggeredBigMitigation does (concept 09, A1519).
 
 Game data (job guide, 01.10.2026; DefensiveValues): Rampart -20 % for 20 s, recast 90 s; the big
 one -40 % for 15 s (-30 % below level 92 and its counterparts), recast 120 s. Mitigations multiply.
 
 Policies:
-  P0  today: big when Rampart is ready or 60 s gone, Rampart when the big one is 30 s gone
-  P1  status only: each goes out as soon as it is ready and the other is not running
+  P0  fixed gaps: big when Rampart is ready or 60 s gone, Rampart when the big one is 30 s gone
+  P1  status only, built: each goes out as soon as it is ready and the other is not running
   P3  both at once at the first chance (no stagger at all)
 
 Situations:
@@ -20,13 +19,16 @@ Situations:
     dies (ASSUMPTION; a constant stream is reported beside it), damage taken relative to none
   - wall-to-wall: pulls back to back with a short gap, cooldowns carried over
   - a boss without BossModReborn: the defence opens only when a tankbuster cast shows, every T
-    seconds; reported is the share of tankbusters that land under at least one of the two
+    seconds or at uneven gaps drawn evenly from a range (4000 fights of 8 minutes); reported is the share of tankbusters
+    that land under at least one of the two
 
 The decision cadence is one second (a weave slot); a cast lands in the same second. The self-test
 checks the arithmetic on hand-computed cases.
 
 Usage: python3 .github/scripts/audit/tank_mitigation_stagger_model.py
 """
+
+import random
 
 RAMPART = (0.20, 20.0, 90.0)
 BIG = (0.40, 15.0, 120.0)
@@ -116,12 +118,23 @@ def wall_to_wall(policy, pulls, length, gap, falling=True):
     return shares
 
 
-def boss_busters(policy, every, fight=600.0, lead=4.0):
-    """Share of tankbusters landing under at least one of the two, the defence opening at the cast."""
+def even_hits(every, fight=600.0):
+    return [every * k for k in range(1, int(fight / every) + 1) if every * k < fight]
+
+
+def uneven_hits(rng, low, high, fight=480.0):
+    hits, t = [], rng.uniform(8, 30)
+    while t < fight:
+        hits.append(t)
+        t += rng.uniform(low, high)
+    return hits
+
+
+def boss_busters(policy, hits, lead=4.0):
+    """Tankbusters landing under at least one of the two and their number, the defence opening at the cast."""
     tank = Tank()
     covered = total = 0
-    hit = every
-    while hit < fight:
+    for hit in hits:
         cast_at = hit - lead
         t = cast_at
         while t <= hit - 1.0:
@@ -129,7 +142,6 @@ def boss_busters(policy, every, fight=600.0, lead=4.0):
             t += 1.0
         total += 1
         covered += tank.factor(hit) < 1.0
-        hit += every
     return covered, total
 
 
@@ -154,6 +166,9 @@ def self_test():
     assert abs(pull_damage('P1', 35, falling=False) - 25.0 / 35.0) < 1e-9
     # P0 on the same pull: 15 s at 0.6, 15 s bare, 5 s at 0.8 -> (9 + 15 + 4) / 35.
     assert abs(pull_damage('P0', 35, falling=False) - 28.0 / 35.0) < 1e-9
+    # Tankbusters at 10 and 32 s: the big one covers the first; Rampart is ready for the second, but the fixed gap holds it.
+    assert boss_busters('P0', [10, 32]) == (1, 2), boss_busters('P0', [10, 32])
+    assert boss_busters('P1', [10, 32]) == (2, 2), boss_busters('P1', [10, 32])
     print('self-test ok: P0, P1 and P3 cast where hand-computed; pull arithmetic matches\n')
 
 
@@ -174,8 +189,17 @@ def report():
                   + f'   mean {sum(shares) / len(shares):.3f}  worst {max(shares):.3f}')
     print('\nBoss without BossModReborn - tankbusters landing under Rampart or the big one (10 minutes):')
     for every in (20, 30, 40, 45, 60, 90):
-        row = '  '.join(f'{p} {c}/{n}' for p, (c, n) in ((p, boss_busters(p, every)) for p in ('P0', 'P1', 'P3')))
+        row = '  '.join(f'{p} {c}/{n}' for p, (c, n) in ((p, boss_busters(p, even_hits(every))) for p in ('P0', 'P1', 'P3')))
         print(f'  every {every:>3} s: {row}')
+    print('  uneven gaps, share covered:')
+    for low, high in ((12, 25), (15, 45), (20, 60), (30, 90), (45, 120)):
+        rng = random.Random(1)
+        fights = [uneven_hits(rng, low, high) for _ in range(4000)]
+        shares = []
+        for p in ('P0', 'P1', 'P3'):
+            results = [boss_busters(p, hits) for hits in fights]
+            shares.append(f'{p} {sum(c for c, _ in results) / sum(n for _, n in results):.3f}')
+        print(f'    {low}-{high} s: ' + '  '.join(shares))
 
 
 if __name__ == '__main__':

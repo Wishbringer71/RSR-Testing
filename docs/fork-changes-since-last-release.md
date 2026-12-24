@@ -247,6 +247,7 @@ two misses in a row.
 - Monk: on exactly three enemies Four-point Fury gives way to Twin Snakes and Rising Raptor, and Rockbreaker to Demolish and Pouncing Coeurl while you stand for the positional, because they deal more there. Below level 82 the same goes for Arm of the Destroyer. From four enemies on nothing changes.
 - Samurai: Enpi is used out of reach from the start of a high-end fight, no longer only after the first 15 GCDs. Closing in, Samurai, Ninja and Reaper now count the gauge their ranged attack fills when they decide whether to wait for the first melee hit; Samurai waits up to 0.6 seconds less.
 - **Reaper uses the instant Harpe after Hell's Ingress.** Ranged attacks of melee jobs and tanks now wait after a leap onto a target only, and for one GCD at most: after Hell's Ingress the free Harpe goes, and a target that runs off after your leap no longer leaves the GCD empty. Unmend waits after Shadowstride as well, so it no longer takes the place of a melee GCD.
+- **Rampart and the big mitigation no longer wait a fixed time for each other.** Outside a pull and without a measured tankbuster, Rampart waited 30 seconds after Sentinel, Vengeance, Shadow Wall or Nebula, and those waited 60 seconds after Rampart. A tankbuster in between hit you with neither although one was ready. Now each goes once it is ready and the other has run out.
 
 ## Beastmaster (The Masked Crucible)
 

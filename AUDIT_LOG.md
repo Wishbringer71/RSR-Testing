@@ -43027,6 +43027,17 @@ Konzept 03 den Anfang des Punkts „Wann“ entfernt (mein Bearbeitungsskript er
 *Preis:* Ein per Fast-Forward übernommener Branch steht ebenfalls in der gesonderten Zeile; Git bildet beide Fälle gleich ab.
 *Prüfgrad:* Selbsttest mit frischem, älterem, gemergtem, als Patch übernommenem und offenem Branch; am Stand vor der Änderung schlägt der neue Fall fehl.
 
+### A1519 · Tanks: große Minderung und Schutzwall ohne feste Abstände (24.12.2026)
+
+*Befund:* Wo kein Plan und keine Pull-Rückhaltung entscheidet, wartete Schutzwall 30 s nach der großen Minderung und die große 60 s nach Schutzwall (Upstream abe6132d3), ohne Herleitung. Kommt der nächste Tankbuster in unregelmäßigem Abstand, traf er den Tank ohne beide, obwohl eine bereit war.
+*Behoben:* `StaggeredBigMitigation` schließt die beiden nur noch über ihren Status aus.
+*Messung (Modell):* Boss mit unregelmäßigen Tankbustern, 4000 Kämpfe je Spanne, Anteil gedeckter Treffer mit fester Frist → ohne: 12–25 s 36,6 → 41,9 %, 15–45 s 50,0 → 52,5 %, 20–60 s 60,8 → 63,0 %, 30–90 s 79,3 → 82,9 %, 45–120 s 93,2 → 97,1 %. Pull ohne Rückhaltung, je 600 gepaarte Läufe, Tode: 61/61, 773/774, 375/390, 298/299 – kein Unterschied (höchstens 0,025 ± 0,028 je Lauf).
+*Berichtigt:* Konzept 09 sagte, die Reihenfolge ändere am Boss nichts; das galt nur für einen festen Takt von 20 bis 90 s, den das Modell allein kannte.
+*Verworfen:* die Zahlen aus Abklingzeiten herzuleiten; beide zugleich (deckt weniger).
+*Preis:* In 5 bis 8 % der Kämpfe mit Abständen unter 45 s deckte die Frist einen Treffer mehr.
+*Vorhersage:* Mitschnitt mit ihm als Tank an einem Boss, zwei angekündigte Tankbuster ohne gemessene Höhe 15 bis 30 s auseinander: große Minderung am ersten, Schutzwall am zweiten.
+*Prüfgrad:* Modell und Compile; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

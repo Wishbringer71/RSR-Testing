@@ -556,10 +556,10 @@ public partial class CustomRotation
 	/// <summary>
 	/// The tank's big mitigation - <paramref name="upgraded"/> once learned, else <paramref name="big"/> - and Rampart
 	/// outside an announced hit, the part every tank rotation carried as its own copy. The two exclude each other through
-	/// their statuses. In a pull under <see cref="BigMitigationHeldInPull"/> each goes once the measured fall would cross
-	/// the line within its own duration; in the model a fixed spacing on top only cost (A359). With no healer alive
-	/// neither holds (<see cref="DefenceSpentWithoutHealer"/>). Otherwise spaced as before: the big one while Rampart is
-	/// ready or 60 s past, Rampart 30 s after the big one; below the big one's level Rampart alone.
+	/// their statuses, and nothing else spaces them: a fixed gap left tankbusters that come at uneven intervals under neither
+	/// of the two while one was ready, and saved nothing in a pull (concept 09, "Ohne Vorhersage: eine zur Zeit", A1519). In
+	/// a pull under <see cref="BigMitigationHeldInPull"/> each goes once the measured fall would cross the line within its
+	/// own duration.
 	/// </summary>
 	/// <param name="big">The job's big mitigation (Sentinel, Vengeance, Shadow Wall, Nebula).</param>
 	/// <param name="upgraded">Its upgrade (Guardian, Damnation, Shadowed Vigil, Great Nebula).</param>
@@ -568,17 +568,12 @@ public partial class CustomRotation
 	protected bool StaggeredBigMitigation(IBaseAction big, IBaseAction upgraded, out IAction? act)
 	{
 		var current = upgraded.EnoughLevel ? upgraded : big;
-		var measured = (Service.Config.HoldBigTankMitigationInPull && PullDefenseOnly) || DefenceSpentWithoutHealer;
-
-		if (current.EnoughLevel
-			&& (measured || !RampartPvE.Cooldown.IsCoolingDown || RampartPvE.Cooldown.ElapsedAfter(60))
-			&& !BigMitigationHeldInPull(current) && current.CanUse(out act))
+		if (current.EnoughLevel && !BigMitigationHeldInPull(current) && current.CanUse(out act))
 		{
 			return true;
 		}
 
-		if ((!big.EnoughLevel || measured || (current.Cooldown.IsCoolingDown && current.Cooldown.ElapsedAfter(30)))
-			&& !BigMitigationHeldInPull(RampartPvE) && RampartPvE.CanUse(out act))
+		if (!BigMitigationHeldInPull(RampartPvE) && RampartPvE.CanUse(out act))
 		{
 			return true;
 		}

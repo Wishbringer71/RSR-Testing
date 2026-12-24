@@ -14,7 +14,7 @@
 - **Kein Heiler lebt:** In diesem Kampf stellt niemand mehr her, was er verliert; jede Sekunde, die er länger lebt, ist
   Zeit für eine Phönixfeder oder eine Wiederbelebung. Für jede Rolle öffnet die Einzelabwehr, und eine Minderung wartet
   nur auf den nächsten fälligen Tankbuster (Konzept 08, „Ohne Heiler: den eigenen Tod hinauszögern“); beim Tank
-  entfallen dazu Pull-Rückhaltung, feste Staffel und die Reserve des Tankbuster-Plans (Abschnitt
+  entfallen dazu Pull-Rückhaltung und die Reserve des Tankbuster-Plans (Abschnitt
   „Ohne Heiler: der Tank“).
 - **Tankbuster ohne Messung** (Vorhersage ohne Wirken, nie gemessene Aktion, erstes Auftreten eines Markers im
   Gebiet): die Einzelabwehr der Tank-Rotationen, je vorhergesagtem Tankbuster eine große Minderung oder Schutzwall und
@@ -62,7 +62,7 @@ geprüft, nicht im Spiel beobachtet; „Modell“: gegen ein Modell der Regel, n
 | U1 | Sicherheit vor Schaden, gewichtet; die Linie ist seine Haltung (Einstellung) | hat allein der Pull die Einzelabwehr geöffnet, gehen große Minderung, Schutzwall, Reflexion, Abtausch und die mittleren Abklingzeiten erst, wenn die Gesundheit beim gemessenen Verlauf innerhalb ihrer Wirkdauer unter die eingestellte Linie fiele; ein bekannter Tankbuster, eine Tankbuster-Vorhersage von BossModReborn, sein Befehl und die kritische Klasse heben die Rückhaltung auf | „Die Abwehr im Pull“ | Modell `tank_pull_defense_model.py` | keiner; die Selbstkorrektur der Zeit bis zum Tod (`ScoreTtkForecast`) steuert nach |
 | E1 | Sicherheit vor Schaden; sein Protokoll vom 01.10.2026 (große Minderung zu spät, beide auf einen Tankbuster) | vor einem vorhergesagten Tankbuster ohne Messung fällt die große Minderung oder Schutzwall vor den kurzen, nicht beide | „Die große Minderung zuerst“; „Je vorhergesagtem Tankbuster eine große Minderung oder Schutzwall“ | Protokoll vom 01.10.2026; The Balance | keiner |
 | E2 | Strecken statt verdoppeln, solange die Gruppe hält (sein Grundsatz, Konzept 08, „Wozu die Aussetzbedingungen da sind“) | nach Reflexion oder dem Gruppenwerkzeug wartet das andere, solange das erste wirkt, außer der angekündigte Treffer nimmt mindestens, was ein großer Schild schluckt, oder ein Mitglied steht in Gefährdungsklasse 1 oder käme dorthin | „Reflexion und Gruppenwerkzeug wechseln sich über eine Folge von Raidwides ab“ | Protokoll vom 01.10.2026 | keiner |
-| O1 | Ohne Heiler den eigenen Tod hinauszögern (Konzept 08, „Ohne Heiler: den eigenen Tod hinauszögern“) | ohne lebenden Heiler entfallen Pull-Rückhaltung, feste Staffel und die Reserve des Plans; unter einer Unverwundbarkeit bleibt zurückgehalten | „Ohne Heiler: der Tank“ | Modell `tank_pull_defense_model.py` | keiner |
+| O1 | Ohne Heiler den eigenen Tod hinauszögern (Konzept 08, „Ohne Heiler: den eigenen Tod hinauszögern“) | ohne lebenden Heiler entfallen Pull-Rückhaltung und die Reserve des Plans; unter einer Unverwundbarkeit bleibt zurückgehalten | „Ohne Heiler: der Tank“ | Modell `tank_pull_defense_model.py` | keiner |
 | M1 | Sicherheit vor Schaden | erreicht gemeldeter, noch nicht zugefügter Schaden die LP, geht die Unverwundbarkeit vor jeder anderen Notfähigkeit | „Ein gemeldeter Treffer, der tötet“ | 690 Treffer, Mitschnitte 25.10.–05.11.2026 | Entscheidungszeile mit gemeldetem Schaden und LP; je Sitzung die wachsende längste Wartezeit |
 
 *Hilfe für andere* (Krieger und alle Tanks):
@@ -158,11 +158,11 @@ falsch* (eine andere wäre besser), *ausgeliefert, und nichts ändert sich – w
   BossModReborn-Vorhersage vor ihm hält der Plan nichts zurück; die Plan-Zeilen zeigen, wo er greift.
 - *Pull.* Kein Defekt: widerlegt – im Modell ohne Rückhaltung 11,0 statt 3,2 Tote je 100 Läufe im Grundfall. Option falsch: eine
   tiefere Linie spart keine Toten, sobald kritische Klasse und Unverwundbarkeit mitgerechnet sind, und eine höhere kostet
-  welche („Die Linie“ unter „Die Abwehr im Pull“). Nichts ändert sich: an einem Boss mit bekanntem Tankbuster gilt die feste Staffel; die Rückhaltung wirkt nur in Pulls.
+  welche („Die Linie“ unter „Die Abwehr im Pull“). Nichts ändert sich: an einem Boss mit bekanntem Tankbuster fällt, was bereit ist, eine zur Zeit; die Rückhaltung wirkt nur in Pulls.
 - *Ohne Messung.* Kein Defekt: widerlegt – sein Protokoll vom 01.10.2026 zeigt Treffer von 85 % ohne Abwehr nach
   Tankbustern mit beiden großen. Option falsch: ein Treffer nahe der Maximalgesundheit braucht beide; ohne Messung kennt
   RSR die Höhe nicht, der Rückfall ist die Unverwundbarkeit über die Meldung. Nichts ändert sich: ohne Vorhersage
-  greifen die Zweige nicht, dann staffelt die Zeitregel.
+  greifen die Zweige nicht, dann fällt eine zur Zeit („Ohne Vorhersage: eine zur Zeit“).
 - *Ohne Heiler.* Kein Defekt: widerlegt – im Modell stirbt der Tank im großen Pull in 109 statt 102 von 400 Pulls.
   Option falsch: stirbt der Heiler vor dem ersten Tankbuster und sagt kein Modul ihn voraus, findet der erste weniger
   bereit (66,8 statt 80,9 s), noch über dem Wert ohne die Regel. Nichts ändert sich: solange ein Heiler lebt.
@@ -999,17 +999,17 @@ gebraucht wird; feste Abstände gibt es dann nicht, sie schließen einander nur 
 
 Die Rückhaltung gilt nur, wenn allein der Pull die Abwehr geöffnet hat. Ein bekannter Tankbuster auf ihn oder den
 anderen Tank – Marker, Wirken aus der Tankbuster-Liste oder der gemessenen Tabelle –, eine Tankbuster-Vorhersage von
-BossModReborn oder sein Befehl öffnen sie ohne Rückhaltung und mit der festen Staffel. Das ungelistete Wirken eines
+BossModReborn oder sein Befehl öffnen sie ohne Rückhaltung. Das ungelistete Wirken eines
 Gegners auf sein Ziel öffnet die Abwehr, hebt die Rückhaltung aber nicht auf: Es trifft jeden nicht unterbrechbaren
-Trash-Zauber im Pull, und mit dem ersten kam die Staffel zurück (A395). Sein Preis: Wirkt ein Boss mit Adds an ihm (oder
+Trash-Zauber im Pull, und mit dem ersten fiel die Rückhaltung weg (A395). Sein Preis: Wirkt ein Boss mit Adds an ihm (oder
 allein, wenn die Gegnerzahl auf 1 steht) einen Tankbuster, den weder Liste noch Tabelle noch Marker noch BossModReborn
 kennen, trifft der erste ohne große Minderung – die kurze liegt, und die kritische Klasse hebt die Rückhaltung auf. Die
 Tabelle lernt ihn aus diesem ersten Treffer (A452), gekennzeichnet als nur als Wirken auf das Ziel bekannt. Ab dem
 zweiten plant RSR für ihn (Abschnitt „Gemessener Tankbuster: das geringste Mittel"), die Unverwundbarkeit eingeschlossen.
 Ein bekannter Tankbuster ist er damit nicht: Er öffnet die Abwehr nicht ohne Rückhaltung, und der Plan hält für ihn
-nichts weiter zurück – sonst hätte jeder gelernte Trash-Zauber im Pull die Staffel zurückgebracht.
+nichts weiter zurück – sonst höbe jeder gelernte Trash-Zauber im Pull die Rückhaltung auf.
 Als strategische Rückhaltung läuft sie über die universelle Schicht (`HoldSingleDefense`): Steht er oder ein Tank in
-der kritischen Klasse, fällt sie weg. Lebt kein Heiler, entfallen Rückhaltung und Staffel ganz (Abschnitt „Ohne
+der kritischen Klasse, fällt sie weg. Lebt kein Heiler, entfällt die Rückhaltung ganz (Abschnitt „Ohne
 Heiler: den eigenen Tod hinauszögern").
 
 Eine Methode für alle vier Tanks: `StaggeredBigMitigation(big, upgraded)`; Paladin, Krieger, Dunkelritter und
@@ -1146,19 +1146,40 @@ seine Dauer aus dem Wirktext, keine feste Zahl.
   geht nichts. Die Notschwelle „Use invulnerability below this HP" greift bei einem solchen Treffer nicht, weil er sie
   überspringt. Ab seinem zweiten Wirken misst die Tabelle ihn, und der Plan entscheidet. Ein Tankbuster gleich nach dem
   ersten bekäme mit beiden auf dem ersten gar nichts mehr, wie im Protokoll.
-- *Ausgeliefert, nichts ändert sich:* Ohne Vorhersage greifen diese Zweige nicht. Dann staffelt die Zeitregel darunter,
+- *Ausgeliefert, nichts ändert sich:* Ohne Vorhersage greifen diese Zweige nicht. Dann fällt darunter eine zur Zeit,
   die beide schon nicht zugleich zulässt.
 
-### Ohne Vorhersage: die Zeitregel
+### Ohne Vorhersage: eine zur Zeit
 
-**Sachstand.** Ohne Vorhersage und außerhalb der Pull-Rückhaltung staffelt die gemeinsame Methode
-`StaggeredBigMitigation` (Abschnitt „Die Abwehr im Pull“): Schutzwall 30 s nach der großen Minderung, die große 60 s
-nach Schutzwall (Upstream abe6132d3). Durchgerechnet mit `tank_mitigation_stagger_model.py`: Direkt aneinander schützt
-einen einzelnen Pull um 2–7 % besser. In einer Wall-to-Wall-Folge verschiebt es nur, welcher Pull ganz ohne beide
-bleibt; im Mittel liegen beide Varianten höchstens 3 Prozentpunkte auseinander, mal die eine, mal die andere vorn. Am
-Boss ohne Vorhersage ändert die Reihenfolge nichts. Ohne einen Unterschied im Kampf gibt es keinen Grund, die
-Reihenfolge zu ändern. Die Zahlen 30 und 60 sind feste Werte ohne Herleitung und ohne Loop zu genau diesem Wert (TODO,
-„Tanks: Zeitregel der großen Minderungen mit 30 und 60 s ohne Herleitung“).
+**Sachstand** (A1519). Ohne Vorhersage und außerhalb der Pull-Rückhaltung fällt, was bereit ist, die große Minderung vor
+Schutzwall. Beide schließen einander über den Status aus (`RampartStatus`), sonst hält nichts sie zurück: kein fester
+Abstand. Die gemeinsame Methode ist `StaggeredBigMitigation` (Abschnitt „Die Abwehr im Pull“).
+
+**Warum kein fester Abstand.** Upstreams Regel (abe6132d3) hielt Schutzwall bis 30 s nach der großen Minderung und die
+große bis 60 s nach Schutzwall. Verglichen mit dem Ausschluss über den Status (24.12.2026):
+
+| Lage | mit festem Abstand | ohne |
+|---|---|---|
+| Boss, Tankbuster alle 12–25 s, gedeckt | 36,6 % | 41,9 % |
+| alle 15–45 s | 50,0 % | 52,5 % |
+| alle 20–60 s | 60,8 % | 63,0 % |
+| alle 30–90 s | 79,3 % | 82,9 % |
+| alle 45–120 s | 93,2 % | 97,1 % |
+| Pull, Tode in 600 Läufen (Grundfall · 25 % mehr Schaden · schwächerer Heiler · harte erste 4 s) | 61 · 773 · 375 · 298 | 61 · 774 · 390 · 299 |
+
+Am Boss kommt der nächste Tankbuster selten in festem Takt; fällt er, während die feste Frist noch läuft, traf er den
+Tank ohne beide, obwohl eine bereit war. In einem festen Takt von 20 bis 90 s sind beide Regeln gleich. Im Pull ohne
+Rückhaltung unterscheiden sie sich nicht (Differenz höchstens 0,025 ± 0,028 Tode je Lauf). Ein einzelner Pull von
+20–90 s kostet ohne die Frist 2–7 % weniger; in einer Wall-to-Wall-Folge verschiebt sich nur, welcher Pull ohne beide
+bleibt (im Mittel höchstens 3 Prozentpunkte, mal so, mal so). Modelle: `tank_mitigation_stagger_model.py` (Boss, Folge),
+`tank_pull_defense_model.py` (`COUNT` gegen `COUNTNS`, Tode).
+*Verworfen:* die Zahlen aus Abklingzeiten herzuleiten (30 = 120 − 90 s, 60 = die Hälfte von 120 s) – die Herleitung
+änderte nichts daran, dass die Frist Treffer ungedeckt lässt. Beide zugleich (ohne Ausschluss) deckt weniger Treffer
+(47,4 % statt 52,5 % bei 15–45 s).
+*Falsifikation:* „Kein Defekt“ – widerlegt durch die Tabelle. „Ohne Frist fehlt Schutzwall beim übernächsten Treffer“ –
+kommt vor (in 5 bis 8 % der Kämpfe mit Abständen unter 45 s deckte die Frist mehr), überwiegt aber nie. „Ausgeliefert,
+nichts ändert sich“ – die Regel greift nur, wo die Einzelabwehr für einen angekündigten Treffer ohne gemessene Höhe
+öffnet oder die Pull-Rückhaltung aus ist; im Pull ab Werk und unter dem Plan entscheiden diese.
 
 ### Reflexion und Gruppenwerkzeug wechseln sich über eine Folge von Raidwides ab
 
@@ -1192,7 +1213,7 @@ der Treffer ein ungeschütztes dorthin brächte – die Schranke der allgemeinen
 und ihn als Ziel hält, und eine Minderung wartet nur auf den nächsten fälligen Tankbuster (Konzept 08,
 „Ohne Heiler: den eigenen Tod hinauszögern“). Für den Tank gilt dazu:
 
-1. Die große Minderung und Schutzwall warten weder auf den Verlauf (Pull-Rückhaltung) noch auf die feste Staffel; sie
+1. Die große Minderung und Schutzwall warten nicht auf den Verlauf (Pull-Rückhaltung); sie
    schließen einander nur über ihren Status aus (`DefenceSpentWithoutHealer` in `StaggeredBigMitigation`).
 2. *Gemessener Tankbuster:* Der Plan drückt sein billigstes Bündel wie sonst; den Rest hält er nicht mehr für den
    nächsten zurück (`HoldDefenceForTankbuster`), er geht über die Einzelabwehr mit auf diesen. Unter einer
@@ -1603,9 +1624,8 @@ getroffen). Je Einwebeplatz fällt die erste passende Fähigkeit in dieser Reihe
    Kern jedes Stapels und heilt im Pull je Treffer.
 4. **Kampfrausch** vor einem Tankbuster auf ihn innerhalb seiner Wirkdauer (A237).
 5. **Verdammnis/Rachsucht** und **Schutzwall** ohne Vorhersage, über die gemeinsame Methode aller Tanks
-   (`StaggeredBigMitigation`, Abschnitte „Die Abwehr im Pull“ und „Ohne Vorhersage: die Zeitregel“): im Pull erst, wenn
-   der gemessene Verlauf sie braucht; sonst gestaffelt – Verdammnis, wenn Schutzwall bereit ist oder vor mehr als 60 s
-   fiel; Schutzwall, wenn Verdammnis vor mehr als 30 s fiel (unterhalb der Stufe von Rachsucht ohne Bedingung). Beide
+   (`StaggeredBigMitigation`, Abschnitte „Die Abwehr im Pull“ und „Ohne Vorhersage: eine zur Zeit“): im Pull erst, wenn
+   der gemessene Verlauf sie braucht; sonst, sobald sie bereit sind, Verdammnis zuerst. Beide
    schließen einander über `StatusHelper.RampartStatus` aus.
 6. **Reflexion**, nachgeführt oder sobald sie fehlt; am Tankbuster zurückgehalten, wenn er gedeckt ist und ein
    Raidwide nach ihrem Ende ansteht (`KeepsEnemyDebuffForRaidwide`, A244).

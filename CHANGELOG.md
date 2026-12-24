@@ -15,6 +15,11 @@ are not reconstructed here.
 
 ## Unreleased
 
+### Changed in RotationSolver: `CustomRotation.StaggeredBigMitigation` spaces the two only by their statuses
+
+The signature stays. Rampart no longer waits 30 seconds after the big mitigation, nor the big one 60 seconds after
+Rampart: each goes once it is ready and the other's status is gone.
+
 ### Removed in RotationSolver: `BLU_Reborn.DevourHealThreshold`, `BLU_Reborn.TheMissileKnowsWhereItIs`, `BLU_Reborn.MPGainNeed`, `BLU_Reborn.UseSnort`
 
 Devour's threshold had no effect, Missile and the spells that restore MP now go by what they are worth in the fight, and

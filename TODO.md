@@ -165,15 +165,6 @@ erfasst nur dieselbe Aktion in einer Bedingung ohne `||`. *Auflösung:* ein Prü
 Ketten mit fremdem Gate auf tote Zweige liest, mit Selbsttest. *Konzept:* 04, „A2′ · Wächter gegen widersprüchliche
 Level-Prädikate“.
 
-### Tanks: Zeitregel der großen Minderungen mit 30 und 60 s ohne Herleitung · N
-
-Ohne Vorhersage fällt Schutzwall 30 s nach der großen Minderung und die große 60 s nach Schutzwall; die Zahlen sind
-feste Werte von Upstream ohne Herleitung. Das Modell zeigt keinen Unterschied der Reihenfolge im Kampf.
-Ort: `StaggeredBigMitigation`.
-Auflösung: Werte aus Wirkdauer und Abklingzeit ableiten oder als Ausnahme mit Loop und Beleg im Archiv führen
-(`code.md`, „Keine festen Werte“).
-Konzept 09, „Ohne Vorhersage: die Zeitregel“.
-
 ## Warten auf Daten oder Fremde
 
 ### PvP: Guard-Vorhersage an einer PvP-Partie prüfen · N
