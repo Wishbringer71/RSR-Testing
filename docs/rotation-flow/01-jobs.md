@@ -718,7 +718,35 @@ Formen-Zustandsautomat statt linearer Combo. Die Heilslots: Konzept 02,
 Thunderclap zum Ziel, nur von außerhalb der Nahkampfreichweite (`PullGapCloser`; Konzept 02,
 „Der Sprung zum Ziel am Ende des Countdowns“, A347).
 
-**Perfect Balance in der Fläche** (allgemeine Regel: Konzept 03, „C3 · AoE-vs-ST-Verzweigung“). Was gilt: Mit der Einstellung „Auto Use Perfect Balance (aoe aggressive PB dump …)“ (ab Werk an) setzt der Monk Perfect Balance, sobald zwei Gegner in seiner Reichweite (3 Yalm) stehen, damit er in der Mitte des Rudels steht („position yourself in the centre of the mobs“, Upstreams Kommentar); die Schwelle 2 ist Upstreams Zahl, nicht hergeleitet. Welche GCDs er darunter nimmt, entscheidet nicht diese Schwelle, sondern die Gegnerzahl der Flächen-GCDs selbst: Arm of the Destroyer (mit Shadow of the Destroyer), Four-point Fury und Rockbreaker kommen ab drei Gegnern (`AoeCount` 3, in der Aktionsliste einstellbar); auf zwei Gegnern bleiben die Einzelziel-GCDs. Nach den Wirktexten (Job-Guide Monk, 16.12.2026) ist das ohne Fury richtig: Shadow of the Destroyer 120, Four-point Fury 140, Rockbreaker 150 je Gegner (5 Yalm um den Spieler) gegen Leaping Opo 260, Rising Raptor 340, Pouncing Coeurl 310 – auf drei Gegnern 360, 420, 450. *Offen, mit Preis* (TODO, „Monk: Flächen-GCDs bei drei Gegnern mit Fury“): Mit Fury (Leaping Opo 460, Rising Raptor 540, Pouncing Coeurl 460) gewinnt die Fläche erst ab vier Gegnern; auf genau drei verliert der Monk je Flächen-GCD 10 bis 120 Potenz. Konstruktion: die Schwelle über den Potenzvergleich wie beim Dunkelritter (`ActionTooltip.AreaOutdamagesSingle`), die 3 Yalm für die Stellung in der Mitte bleiben davon getrennt.
+**Perfect Balance in der Fläche** (allgemeine Regel: Konzept 03, „C3 · AoE-vs-ST-Verzweigung“). Was gilt: Mit der Einstellung „Auto Use Perfect Balance (aoe aggressive PB dump …)“ (ab Werk an) setzt der Monk Perfect Balance, sobald zwei Gegner in seiner Reichweite (3 Yalm) stehen, damit er in der Mitte des Rudels steht („position yourself in the centre of the mobs“, Upstreams Kommentar); die Schwelle 2 ist Upstreams Zahl, nicht hergeleitet. Welche GCDs er darunter nimmt, entscheidet nicht diese Schwelle, sondern je Form der Potenzvergleich:
+
+**Je Form die Fläche oder die Einzelziel-Aktion, was mehr bringt** (`MNK_Reborn.SinglesBeat`, A1439). Fury verfällt nicht:
+Eine Aktion füllt sie (Dragon Kick, Twin Snakes, Demolish), die andere zehrt sie auf (Leaping Opo, Rising Raptor, Pouncing
+Coeurl). Der Fläche steht deshalb der Schnitt aus beiden gegenüber, nicht die stärkere allein, und die Antwort hängt nicht
+am augenblicklichen Stand der Fury. Ein garantierter kritischer Treffer zählt mit dem kleinsten Kritfaktor des Spiels
+(1,4), eine Positional nur, wenn der Monk jetzt so steht. Auf drei Gegnern, Stufe 100, nach den Wirktexten:
+
+| Form | Fläche auf drei | Schnitt Einzelziel | geht |
+|---|---|---|---|
+| Opo-Opo | Shadow of the Destroyer, garantiert kritisch: 504 | 482 | Fläche |
+| Raptor | Four-point Fury: 420 | 480 | Einzelziel; Fläche ab vier (560) |
+| Coeurl, Positional getroffen | Rockbreaker: 450 | 470 | Einzelziel; Fläche ab vier (600) |
+| Coeurl, Positional verfehlt | Rockbreaker: 450 | 410 | Fläche |
+
+Unter Stufe 82 ist Arm of the Destroyer nicht garantiert kritisch (360 auf drei gegen 454): Fläche ab vier. The Balance
+(Monk Basic Guide, „Patch Applicable: 7.4“, wörtlich gelesen 24.12.2026) nennt dieselben Schwellen: Shadow of the Destroyer
+ab drei, Four-point Fury und Rockbreaker ab vier.
+- *Im Kampf:* auf genau drei Gegnern 60 Potenz je Raptor-GCD mehr, 20 je Coeurl-GCD mit Positional, unter Stufe 82 rund 90 je
+  Opo-Opo-GCD; ein Gegner fällt dabei früher. Preis: Die beiden anderen Gegner behalten länger ihre LP; die Gesamtsumme
+  steigt trotzdem. Auf zwei Gegnern und ab vier ändert sich nichts.
+- *Optionen:* (0) Nullvariante: Fläche ab drei in jeder Form. (A) `AoeCount` 4 für Four-point Fury und Rockbreaker: eine feste
+  Zahl, falsch bei verfehlter Positional und nach dem nächsten Patch. (B) Potenzvergleich aus den Wirktexten, gebaut.
+- *Falsifikation:* (1) *Kein Defekt?* Widerlegt am Text von The Balance und an der Rechnung. (2) *Option falsch,* weil die
+  Stapel der Coeurl-Fury zwei je Füllung sind: Der gewichtete Schnitt läge mit Positional bei 487, ohne bei 427; keine Zeile der
+  Tabelle kippt. (3) *Ausgeliefert, und nichts ändert sich?* Nennt ein Text keine Potenz oder ist keine Einzelziel-Aktion
+  wirkbar, geht die Fläche wie bisher ab ihrer Zahl aus der Aktionsliste, die Untergrenze bleibt.
+
+Die 3 Yalm für die Stellung in der Mitte bleiben davon getrennt.
 
 **Six-sided Star als letzte Waffenfertigkeit** auf dem Ziel (A413; Erkennung: Konzept 03,
 „Der letzte Schlag auf ein Ziel“; Option

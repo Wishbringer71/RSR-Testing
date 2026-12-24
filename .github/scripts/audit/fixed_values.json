@@ -4324,6 +4324,26 @@
    "status": "exception",
    "loop": "A1432",
    "reason": "The step in which the client reports its place, named by the Square Enix forum and unconfirmed; it only decides whether a miss counts against the positional move and when the trace measures, at most one positional bonus is at stake."
+  },
+  {
+   "file": "RotationSolver/Rotations/Melee/Monk/MNK_Reborn.AreaForm.cs",
+   "code": "private const float LeastCriticalFactor = 1.4f;",
+   "values": [
+    "1.4"
+   ],
+   "status": "exception",
+   "loop": "A1439",
+   "reason": "The least factor of a critical hit, a constant of the game; the stat only raises it. The thresholds hold for every factor from 1.4 to 1.6."
+  },
+  {
+   "file": "RotationSolver/Rotations/Melee/Monk/MNK_Reborn.AreaForm.cs",
+   "code": "single = (single + built) / 2;",
+   "values": [
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1439",
+   "reason": "The mean of two weaponskills, the one that grants the Fury and the one that spends it."
   }
  ]
 }

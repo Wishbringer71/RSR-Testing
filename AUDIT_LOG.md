@@ -42452,6 +42452,14 @@ eines ohne den Buff widerlegt sie, außer der Gegner war in seinen letzten 20 s 
 *Geprüft:* `NinjaRotation` lässt Armor Crush bei 4 Kazematoi zu, die Leiste fasst 5, ein Stapel verfällt. *Kein Defekt im Kampf:* Beide mitgelieferten Rotationen grenzen selbst bei 3 ab. *Verworfen:* engere Sperre in der Basis – sie änderte
 bei keiner mitgelieferten Rotation etwas und nähme einem Druck des Spielers die Aktion, die noch einen Stapel bringt. *Prüfgrad:* alle Aufrufstellen von Armor Crush gelesen; nur Konzept geändert.
 
+### A1439 · Monk: Fläche oder Einzelziel je Form nach dem Schnitt des Fury-Kreislaufs (24.12.2026)
+
+*Defekt:* Arm of the Destroyer, Four-point Fury und Rockbreaker gingen in jeder Form ab drei Gegnern. Auf genau drei bringt Four-point Fury 420 gegen 480 im Schnitt aus Twin Snakes und Rising Raptor, Rockbreaker 450 gegen 470 mit
+getroffener Positional, Arm of the Destroyer unter Stufe 82 360 gegen 454. *Geändert:* `MNK_Reborn.SinglesBeat` vergleicht je Form die Potenzen aus den Wirktexten; Fury verfällt nicht, deshalb zählt der Schnitt aus füllender und zehrender
+Aktion. Shadow of the Destroyer bleibt ab drei. Dieselben Schwellen nennt The Balance (Monk Basic Guide, wörtlich gelesen 24.12.2026). *Untergrenze:* die Zahl aus der Aktionsliste; ohne Potenz im Text oder ohne wirkbare Einzelziel-Aktion geht die
+Fläche. *Preis:* zwei von drei Gegnern behalten länger ihre LP, bei höherer Gesamtsumme. *Vorhersage:* In einem ACT-Mitschnitt als Monk auf Stufe 100 fällt vor genau drei Gegnern kein Four-point Fury, solange Twin Snakes oder Rising Raptor ein Ziel
+hat. *Prüfgrad:* Rechnung aus Wirktexten, Compile; kein Monk-Mitschnitt unter RSR.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

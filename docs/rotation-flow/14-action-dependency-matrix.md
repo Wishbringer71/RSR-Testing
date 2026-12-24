@@ -395,7 +395,7 @@ mit den Potenzen von 7.5 aus dem Job-Guide nachgerechnet. Den Potenzvergleich zu
 „C3 · AoE-vs-ST-Verzweigung“, Zeile „Potenzvergleich“.
 
 - *Deckt sich (3+):* Dragoon, Viper, Samurai, Red Mage, Summoner, Bard, Black Mage (AoE-Rotation), Reaper bis auf die
-  Fälle unter *Reaper*. Ohne ausdrückliche Zahl im Guide: Monk, Pictomancer, Dancer und die Heiler außer dem Weißmagier
+  Fälle unter *Reaper*. Monk: Konzept 01, „MNK“, „Perfect Balance in der Fläche“. Ohne ausdrückliche Zahl im Guide: Pictomancer, Dancer und die Heiler außer dem Weißmagier
   (Holy ab drei, unter „Weißmagier“); nicht nachgerechnet.
 - *Tanks (2 statt 3):* RSR wirkt die AoE-Kombos von Paladin, Krieger, Dark Knight und Gunbreaker ab 2 Gegnern, The
   Balance nennt für den Schaden 3 (Dark Knight unter Stufe 94: 2). Bleibt: Der zweite Gegner hält sonst nur die

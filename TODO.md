@@ -85,12 +85,6 @@ Potenz), bei Knappheit gehen 400 MP für höchstens einen Füller, die der Heilu
 nicht an (höchstens rund 70 Potenz je Lauf-GCD). Nächster Schritt: Loop zum MP-Stand gegen den Bedarf als Maß, gegen
 Konzept 07 und 11. Konzept 03, C6, „Ein DoT vor seiner Zeit“.
 
-### Monk: Flächen-GCDs bei drei Gegnern mit Fury · N
-
-Mit Fury gewinnt die Fläche erst ab vier Gegnern; die Flächen-GCDs kommen ab drei (`AoeCount` 3), auf genau drei verliert
-der Monk je Flächen-GCD 10 bis 120 Potenz. Nächster Schritt: Loop zur Schwelle über den Potenzvergleich, die Stellung in
-3 Yalm getrennt. Konzept 01, „MNK“, „Perfect Balance in der Fläche“.
-
 ### Samurai: Fernangriff beim Herankommen und in den ersten 15 GCDs · N
 
 Die Warteregel rechnet Enpi ohne seine 10 Kenki und wartet zwischen 0,31 und 0,58 GCD zu lang (bis rund 80 Potenz je

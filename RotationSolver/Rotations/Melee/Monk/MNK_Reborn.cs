@@ -344,7 +344,7 @@ public sealed partial class MNK_Reborn : MonkRotation
 	// 'More opos in the fight is better than... in lunar PBs'
 	private bool OpoOpoForm(out IAction? act)
 	{
-		if (ArmOfTheDestroyerPvE.CanUse(out act, skipComboCheck: true))
+		if (ArmOfTheDestroyerPvE.CanUse(out act, skipComboCheck: true) && !OpoOpoSinglesBeatArea)
 		{
 			return true; // Arm Of The Destoryer - aoe
 		}
@@ -367,12 +367,12 @@ public sealed partial class MNK_Reborn : MonkRotation
 			return true; //Bootshine - low level
 		}
 
-		return false;
+		return ArmOfTheDestroyerPvE.CanUse(out act, skipComboCheck: true);
 	}
 
 	private bool RaptorForm(out IAction? act)
 	{
-		if (FourpointFuryPvE.CanUse(out act, skipComboCheck: true))
+		if (FourpointFuryPvE.CanUse(out act, skipComboCheck: true) && !RaptorSinglesBeatArea)
 		{
 			return true; //Fourpoint Fury - aoe
 		}
@@ -395,12 +395,12 @@ public sealed partial class MNK_Reborn : MonkRotation
 			return true; //True Strike - low level
 		}
 
-		return false;
+		return FourpointFuryPvE.CanUse(out act, skipComboCheck: true);
 	}
 
 	private bool CoerlForm(out IAction? act)
 	{
-		if (RockbreakerPvE.CanUse(out act, skipComboCheck: true))
+		if (RockbreakerPvE.CanUse(out act, skipComboCheck: true) && !CoeurlSinglesBeatArea)
 		{
 			return true; // Rockbreaker - aoe
 		}
@@ -423,7 +423,7 @@ public sealed partial class MNK_Reborn : MonkRotation
 			return true; // Snap Punch - low level
 		}
 
-		return false;
+		return RockbreakerPvE.CanUse(out act, skipComboCheck: true);
 	}
 
 	protected override bool GeneralGCD(out IAction? act)

@@ -485,13 +485,23 @@ internal static class ActionTooltip
 	/// </summary>
 	public static bool TryHitPotency(uint actionId, bool fury, out float potency)
 	{
-		if (fury && TryStatedHighestKept(actionId, StatedFuryPotency, out potency))
+		return TryHitPotency(actionId, fury, true, out potency);
+	}
+
+	/// <summary>
+	/// The same; with <paramref name="positionalMet"/> false, the first figure the text states, the one from any side.
+	/// </summary>
+	public static bool TryHitPotency(uint actionId, bool fury, bool positionalMet, out float potency)
+	{
+		if (fury && (positionalMet
+			? TryStatedHighestKept(actionId, StatedFuryPotency, out potency)
+			: TryStatedKept(actionId, StatedFuryPotency, out potency)))
 		{
 			return true;
 		}
 
 		var stated = TryStatedKept(actionId, StatedPotency, out potency);
-		if (TryStatedHighestKept(actionId, StatedPositionalPotency, out var positional) && positional > potency)
+		if (positionalMet && TryStatedHighestKept(actionId, StatedPositionalPotency, out var positional) && positional > potency)
 		{
 			potency = positional;
 			stated = true;

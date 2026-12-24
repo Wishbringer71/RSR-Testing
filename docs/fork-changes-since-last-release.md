@@ -211,6 +211,7 @@ two misses in a row.
   takes you over an edge you already stand at, because BossMod then knows only areas with a cast bar. A hit that would have
   found you at the old place too, such as a marker on you, no longer stops the move for that target. Setting: "Move into
   positionals through BossMod".
+- Monk: on exactly three enemies Four-point Fury gives way to Twin Snakes and Rising Raptor, and Rockbreaker to Demolish and Pouncing Coeurl while you stand for the positional, because they deal more there. Below level 82 the same goes for Arm of the Destroyer. From four enemies on nothing changes.
 
 ## Beastmaster (The Masked Crucible)
 
