@@ -634,6 +634,27 @@ sind Prioritätslisten von Upstream; was hier nicht steht, ist geprüft und ohne
   - *Falsifikation:* (1) *Kein Defekt:* widerlegt am Wirktext („Life of the Dragon effect fades upon execution“). (2) *Option falsch:* wenn das Ziel in über
     der Hälfte der Fälle vor dem Ende aus der Linie ist; dann wiegt Nastronds Verlust den Gewinn auf. (3) *Ausgeliefert, und nichts ändert
     sich?* Wenn Life of the Dragon früher endet, als seine Restzeit sagt.
+- *Mönch (A1504):*
+  - *Riddle of Earth und Earth's Reply:* Riddle of Earth (24 s Abklingzeit) sammelt 8 s lang den Schaden, den du nimmst; Earth's Reply trifft danach alle in
+    6 y mit 4.000 und einem Viertel davon und heilt dich um 8.000 und die Hälfte. RSR zündete es erst unter 80 % LP, also nach dem Schaden,
+    und löste es im nächsten freien Moment wieder aus, sobald ein Gegner in Nahkampfreichweite stand: gesammelt war nichts. Jetzt
+    beginnt es, wenn dich ein Gegner zum Ziel hat, und endet, wenn dich keiner mehr angreift, kurz vor Ablauf oder unter deiner LP-Schwelle. Bei 30.000 LP Schaden in
+    den 8 s sind das 23.000 Heilung statt 8.000 und 11.500 Schaden statt 4.000.
+  - *Rising Phoenix* (4.000 auf alle in 6 y, die nächste Waffenfertigkeit +50 %; zwei Ladungen zu 12 s) verbrauchte beide Ladungen sofort. Die letzte wartet
+    jetzt auf Phantom Rush (12.000, der stärkste Schlag der Kombo); solange beide voll sind, geht eine auf den nächsten Schlag.
+  - *Wind's Reply und Fire's Reply:* Wind's Reply (8.000) stößt das erste Ziel 15 y weg und legt Pressure Point darauf: Deine nächste Waffenfertigkeit
+    an ihm trifft in 4 s mit 12.000 mehr. Das gestoßene Ziel erreicht nur noch Fire's Reply (8.000, 20 y, zwei Ladungen). RSR verbrauchte beide
+    Ladungen vorher, und Pressure Point verfiel. Jetzt bleibt eine Ladung für Wind's Reply, Wind's Reply geht nur mit ihr oder wenn es tötet, und Fire's Reply
+    geht sofort auf das Ziel mit Pressure Point. Auf ein Ziel, das kein Rückstoß bewegt, geht Wind's Reply nicht: Pressure Point entsteht dort nicht.
+  - *Thunderclap* (20 y, zwei Ladungen zu 8 s) gibt dir eine Barriere von 8.000, wenn du zu einem Gegner springst, sonst dem Mitglied. RSR nutzte es nur auf Befehl.
+    Es geht jetzt, wenn dich jemand angreift und ein Gegner innerhalb deiner Grenze für Sprünge steht („PvP: Bewegung“); ebenso zu einem angegriffenen Mitglied in dieser Grenze. Die letzte
+    Ladung bleibt für deinen Sprungbefehl, außer du stehst in der kritischen Klasse.
+  - *Optionen:* (0) wie bisher. (A) WrathCombo: letzte Ladung für Phantom Rush, Thunderclap nach Abstand als Sprung. (B) gebaut; der Sprung über deine
+    Grenze hinaus bleibt dein Befehl.
+  - *Preis:* Greift dich niemand an, geht Riddle of Earth nicht (12.000 aus Schaden und Heilung je 24 s). Wind's Reply trägt das Ziel wie bisher aus deiner Reichweite.
+  - *Falsifikation:* (1) *Kein Defekt:* widerlegt: Die Bedingung für Earth's Reply war im Nahkampf immer erfüllt. (2) *Option falsch:* wenn die 8 s
+    selten Schaden bringen; dann verliert Earth's Reply bis zu 8 s, nicht seinen Grundwert. (3) *Ausgeliefert, und nichts ändert sich?* Bei
+    Thunderclap, wenn du die Grenze für Sprünge auf 0 stellst und der Gegner nicht an dir steht.
 - *Weißmagier, Barde:* ohne Befund („PvP: Gemeinsame Aktionen“).
 - *Alle Nahkämpfer, Smite (A1495):* bei höchstens dem Anteil der Einstellung „Enemy health threshold needed for Smite use“ an
   den LP des Ziels, je Rotation, ab Werk 50 %. Smite (6.000 bis 18.000, 10 y, 15 s Abklingzeit, neu bei Kill oder Assist)

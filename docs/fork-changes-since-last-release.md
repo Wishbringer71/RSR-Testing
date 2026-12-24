@@ -187,6 +187,7 @@ recorded cases his own attacks brought most of the healing Walking Dead asks for
 - PvP, Samurai: Hissatsu: Chiten waits for an enemy that targets you once your limit gauge is full, because Zantetsuken needs its mark. Mineuchi now also goes on a target without Kuzushi when it will be ready again before the next Chiten; before, it stayed unused for a whole fight without one.
 - PvP, Reaper: Perfectio no longer runs out unused when no enemy drops below its threshold. A moving Reaper keeps the last stack of Enshrouded for Communio while Harvest Moon can fill the gap, and Harvest Moon keeps one charge for a target below half HP or out of melee reach. Plentiful Harvest and Tenebrae Lemurum are lined up with Death Warrant.
 - PvP, Dragoon: Nastrond waits until Life of the Dragon is about to end instead of cutting it short, so your strongest attacks get its bonus. Horrid Roar goes when an enemy it reaches targets you, and Chaotic Spring when you need its healing.
+- PvP, Monk: Riddle of Earth starts when an enemy attacks you, and Earth's Reply waits while the damage you take still raises it. Wind's Reply is followed by Fire's Reply so Pressure Point lands, Rising Phoenix keeps a charge for Phantom Rush, and Thunderclap shields you or an attacked party member within your leap distance.
 
 ## Blue Mage
 

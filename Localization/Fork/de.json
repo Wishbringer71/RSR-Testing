@@ -998,7 +998,7 @@
   "Paint overcap protection.": "Überlaufschutz für Pikto-Farbe.",
   "Party HP percent threshold to use Emergency Tactics with Succor": "Schwelle der Gruppen-LP in Prozent für Apotropaion mit Kurieren",
   "Perfect Balance": "Improvisation",
-  "Personal health threshold needed for Earth's Reply use without hostiles nearby": "Eigene LP-Schwelle für Erdumrundung ohne Gegner in der Nähe",
+  "Personal health threshold needed for Earth's Reply use without hostiles nearby": "Eigene LP-Schwelle für Echo der Erde ohne Gegner in der Nähe",
   "Phantom Rush": "Phantomstoß",
   "Pick who rests with you at a Crucible campsite (Crucible only)": "Auswählen, wer mit dir im Zelt rastet (nur Brett der Bestie)",
   "Pilgrim's Traverse - Eminent Grief logic": "Pilgers Pfad - Logik für Eminente Trauer",
@@ -1483,8 +1483,8 @@
   "Use Drain Touch for DPS": "Saugtatscher für Schaden nutzen",
   "Use Drain Touch for Heal": "Saugtatscher zum Heilen nutzen",
   "Use Drain Touch only in when low HP": "Saugtatscher nur bei niedrigen LP nutzen",
-  "Use Earth's Reply if a hositle is within range": "Erdumrundung nutzen, wenn ein Gegner in Reichweite ist",
-  "Use Earth's Reply if the status will end within the next GCD": "Erdumrundung nutzen, wenn der Status innerhalb des nächsten GCDs endet",
+  "Use Earth's Reply if a hositle is within range": "Echo der Erde nutzen, wenn ein Gegner in Reichweite ist",
+  "Use Earth's Reply if the status will end within the next GCD": "Echo der Erde nutzen, wenn der Status innerhalb des nächsten GCDs endet",
   "Use Earthly Star as an attack while moving": "Irdischer Stern in Bewegung als Angriff nutzen",
   "Use Earthly Star during countdown timer.": "Irdischer Stern während des Countdowns setzen",
   "Use Enshroud when the boss is about to die": "Lemurenschleier nutzen, wenn der Boss gleich stirbt",
@@ -2775,5 +2775,6 @@
   "In a fight: RSR does not attack an enemy whose spikes, counter or reflection would turn your kind of attack back on you.\nAn action that removes that status may still target it, and in PvP a hit that kills or is the better trade.\nOff: RSR attacks it and takes the damage it returns.": "Im Kampf: RSR greift keinen Gegner an, dessen Stacheln, Konter oder Reflexion deine Angriffsart auf dich zurückwerfen würde.\nEine Aktion, die diesen Status entfernt, darf ihn trotzdem anvisieren, im PvP auch ein Treffer, der tötet oder sich mehr lohnt als er kostet.\nAus: RSR greift ihn an und nimmt den zurückgeworfenen Schaden hin.",
   "Use Mineuchi on any target as soon as it is ready": "Mineuchi auf jedes Ziel, sobald es bereit ist",
   "In a fight: Mineuchi stuns and marks whoever stands in reach, but may be missing when Hissatsu: Chiten marks an attacker with Kuzushi.\nOff: it goes on a target with Kuzushi, on any other only when it is back before the next Chiten.": "Im Kampf: Mineuchi betäubt und schwächt, wer in Reichweite steht, fehlt aber womöglich, wenn Hissatsu: Chiten einen Angreifer mit Kuzushi belegt.\nAus: Es geht auf ein Ziel mit Kuzushi, auf jedes andere nur, wenn es vor dem nächsten Chiten wieder bereit ist.",
-  "In a fight: Perfectio goes on an enemy at or below this share of HP; below 25% it defeats him outright.\nIt goes at any health when its damage defeats him, or when Perfectio Parata is about to end.": "Im Kampf: Perfectio geht auf einen Gegner mit höchstens diesem Anteil seiner LP; unter 25 % besiegt es ihn sofort.\nBei jedem LP-Stand geht es, wenn sein Schaden ihn besiegt oder Perfectio Parata gleich endet."
+  "In a fight: Perfectio goes on an enemy at or below this share of HP; below 25% it defeats him outright.\nIt goes at any health when its damage defeats him, or when Perfectio Parata is about to end.": "Im Kampf: Perfectio geht auf einen Gegner mit höchstens diesem Anteil seiner LP; unter 25 % besiegt es ihn sofort.\nBei jedem LP-Stand geht es, wenn sein Schaden ihn besiegt oder Perfectio Parata gleich endet.",
+  "In a fight: with an enemy in reach and none on you, Earth's Reply goes at once.\nWhile enemies attack you it waits, because the damage you take raises its healing and damage.\nOff: it goes only at the settings around this one.": "Im Kampf: Steht ein Gegner in Reichweite und greift dich keiner an, geht Echo der Erde sofort.\nSolange dich Gegner angreifen, wartet es, weil der erlittene Schaden seine Heilung und seinen Schaden erhöht.\nAus: Es geht nur nach den Einstellungen daneben."
 }

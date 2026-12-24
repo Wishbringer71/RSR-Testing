@@ -998,7 +998,7 @@
   "Paint overcap protection.": "Protection contre le surplus de peinture.",
   "Party HP percent threshold to use Emergency Tactics with Succor": "Seuil de pourcentage de PV de l'équipe pour utiliser Stratagème de l'urgence avec Traité du soulagement",
   "Perfect Balance": "Équilibre parfait",
-  "Personal health threshold needed for Earth's Reply use without hostiles nearby": "Seuil de vos PV pour utiliser Réaction de la terre sans ennemi à proximité",
+  "Personal health threshold needed for Earth's Reply use without hostiles nearby": "Seuil de vos PV pour utiliser Cercles de terre sans ennemi à proximité",
   "Phantom Rush": "Rixe évanescente",
   "Pick who rests with you at a Crucible campsite (Crucible only)": "Choisir qui se repose avec vous à un campement du Dédale (Dédale uniquement)",
   "Pilgrim's Traverse - Eminent Grief logic": "Sanctuaire des pèlerins - logique d'Eminent Grief",
@@ -1483,8 +1483,8 @@
   "Use Drain Touch for DPS": "Utiliser Sangsue pour les dégâts",
   "Use Drain Touch for Heal": "Utiliser Sangsue pour soigner",
   "Use Drain Touch only in when low HP": "N'utiliser Sangsue que quand vos PV sont bas",
-  "Use Earth's Reply if a hositle is within range": "Utiliser Réaction de la terre si un ennemi est à portée",
-  "Use Earth's Reply if the status will end within the next GCD": "Utiliser Réaction de la terre si son statut expire avant la fin du prochain GCD",
+  "Use Earth's Reply if a hositle is within range": "Utiliser Cercles de terre si un ennemi est à portée",
+  "Use Earth's Reply if the status will end within the next GCD": "Utiliser Cercles de terre si son statut expire avant la fin du prochain GCD",
   "Use Earthly Star as an attack while moving": "Utiliser Étoile terrestre comme attaque en déplacement",
   "Use Earthly Star during countdown timer.": "Utiliser Étoile terrestre pendant le compte à rebours.",
   "Use Enshroud when the boss is about to die": "Utiliser Linceul du lémure quand le boss est sur le point de mourir",
@@ -2775,5 +2775,6 @@
   "In a fight: RSR does not attack an enemy whose spikes, counter or reflection would turn your kind of attack back on you.\nAn action that removes that status may still target it, and in PvP a hit that kills or is the better trade.\nOff: RSR attacks it and takes the damage it returns.": "En combat : RSR n'attaque pas un ennemi dont les pics, la riposte ou le renvoi retourneraient votre type d'attaque contre vous.\nUne action qui retire ce statut peut toujours le cibler, ainsi qu'en PvP un coup qui tue ou qui rapporte plus qu'il ne coûte.\nDésactivé : RSR l'attaque et encaisse les dégâts renvoyés.",
   "Use Mineuchi on any target as soon as it is ready": "Utiliser Mineuchi sur n'importe quelle cible dès qu'il est prêt",
   "In a fight: Mineuchi stuns and marks whoever stands in reach, but may be missing when Hissatsu: Chiten marks an attacker with Kuzushi.\nOff: it goes on a target with Kuzushi, on any other only when it is back before the next Chiten.": "En combat : Mineuchi étourdit et affaiblit la cible à portée, mais peut manquer quand Hissatsu : Chiten marque un attaquant avec Kuzushi.\nDésactivé : il va sur une cible sous Kuzushi, sur une autre seulement s'il est de retour avant le prochain Chiten.",
-  "In a fight: Perfectio goes on an enemy at or below this share of HP; below 25% it defeats him outright.\nIt goes at any health when its damage defeats him, or when Perfectio Parata is about to end.": "En combat : Perfectio vise un ennemi dont les PV sont à ce pourcentage ou en dessous ; sous 25 %, il le vainc aussitôt.\nIl part quels que soient les PV si ses dégâts suffisent ou si Perfectio Parata va expirer."
+  "In a fight: Perfectio goes on an enemy at or below this share of HP; below 25% it defeats him outright.\nIt goes at any health when its damage defeats him, or when Perfectio Parata is about to end.": "En combat : Perfectio vise un ennemi dont les PV sont à ce pourcentage ou en dessous ; sous 25 %, il le vainc aussitôt.\nIl part quels que soient les PV si ses dégâts suffisent ou si Perfectio Parata va expirer.",
+  "In a fight: with an enemy in reach and none on you, Earth's Reply goes at once.\nWhile enemies attack you it waits, because the damage you take raises its healing and damage.\nOff: it goes only at the settings around this one.": "En combat : si un ennemi est à portée et qu'aucun ne vous vise, Cercles de terre part aussitôt.\nTant que des ennemis vous attaquent, il attend, car les dégâts subis augmentent ses soins et ses dégâts.\nDésactivé : il ne suit que les réglages voisins."
 }

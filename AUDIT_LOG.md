@@ -42887,6 +42887,15 @@ Konzept 03 den Anfang des Punkts „Wann“ entfernt (mein Bearbeitungsskript er
 *Vorhersage:* Im ACT-Mitschnitt eines Kampfes als Weiser trifft Icarus (24295) auf den Befehl das angewählte Ziel, als Schwarzmagier trifft Gewissenstritt (155) ohne Mitglied im Fokus oder im Ziel eines, das vor der Figur steht.
 *Prüfgrad:* statisch, Compile. Im Spiel nicht beobachtet.
 
+### A1504 · PvP, Mönch: Riddle of Earth sammelt den Schaden, Pressure Point wird genutzt, Thunderclap schützt (24.12.2026)
+
+*Befund:* Beim Abgleich mit WrathCombo gefunden. Riddle of Earth ging erst unter 80 % LP, und Earth's Reply löste es im Nahkampf im nächsten freien Moment aus, bevor es Schaden gesammelt hatte. Rising Phoenix gab beide Ladungen sofort aus. Wind's Reply stößt das Ziel 15 y weg und legt Pressure Point (12.000 bei der nächsten Waffenfertigkeit, 4 s) darauf; erreichen kann es dort nur Fire's Reply, dessen Ladungen RSR vorher verbrauchte. Thunderclap ging nur auf Befehl, seine Barriere von 8.000 blieb ungenutzt.
+*Behoben:* Riddle of Earth beginnt, wenn ein Gegner den Spieler zum Ziel hat; Earth's Reply geht, wenn keiner mehr angreift, kurz vor Ablauf oder unter der eingestellten LP-Schwelle. Die letzte Ladung Rising Phoenix wartet auf Phantom Rush. Fire's Reply behält eine Ladung für das Ziel mit Pressure Point; Wind's Reply geht mit ihr auf ein Ziel, das ein Rückstoß bewegt, oder wenn es tötet. Thunderclap geht auf einen Gegner, wenn der Spieler angegriffen wird, sonst zu einem angegriffenen Mitglied, beides innerhalb der Grenze für Sprünge. Der Radius von Rising Phoenix kommt aus dem Spielblatt. Deutsche und französische Optionsnamen nannten die PvE-Aktion (Erdumrundung) statt der PvP-Aktion (Echo der Erde); berichtigt.
+*Verworfen:* Thunderclap als Sprung über die Grenze hinaus (WrathCombo, nach Abstand): Der Weg zum Gegner bleibt der Bewegungsbefehl.
+*Preis:* Ohne Angreifer geht Riddle of Earth nicht (12.000 aus Schaden und Heilung je 24 s).
+*Vorhersage:* In einer PvP-Partie als Mönch folgt im ACT-Mitschnitt auf Wind's Reply (41509) binnen 4 s Fire's Reply (41448) auf dasselbe Ziel, und zwischen Riddle of Earth (29482) und Earth's Reply (29483) liegen im Mittel mehr als 4 s.
+*Prüfgrad:* statisch, Compile. Im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
