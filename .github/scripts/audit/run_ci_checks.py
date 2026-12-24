@@ -47,6 +47,12 @@ def models(text):
     return match.group(1).split() if match else []
 
 
+def unlisted_models(names, scripts):
+    """The model scripts (*_model.py) the MODELS line does not name: they would run nowhere, and a self-test that fails
+    in one of them would stay unseen."""
+    return sorted(s for s in scripts if s.endswith('_model') and s not in names)
+
+
 def working_read(rev, name):
     """The source of module name at rev, or in the working tree for rev None; None where it does not exist."""
     if rev is not None:
@@ -101,6 +107,8 @@ def self_test():
                      'python3 .github/scripts/audit/check_b.py --check'], found
     assert models('        run: |\n          MODELS="m_one m_two"\n') == ['m_one', 'm_two'], 'the models line is read'
     assert models("no such line") == [], "without a models line there are none"
+    assert unlisted_models(['a_model', 'phases'], ['a_model', 'b_model', 'check_x']) == ['b_model'], \
+        'a model script the line does not name is reported, a listed one and a check are not'
     # A1190: a model runs when a module it imports changed, not when only a comment of its own did.
     sources = {('base', 'm'): 'import h\nprint(h.f())\n', ('base', 'h'): 'def f():\n    return 1\n',
                (None, 'm'): 'import h\nprint(h.f())  # reworded\n', (None, 'h'): 'def f():\n    return 2\n',
@@ -109,7 +117,7 @@ def self_test():
         return sources.get(('base' if rev is not None else None, name))
     assert changed_models(['m', 'n'], read) == ['m'], 'an imported module\'s code runs a model, a comment does not'
     print('self-test ok: single-line Python steps are read with their arguments; '
-          'block scripts and other tools are left out; a model runs on changed code of an imported module, '
+          'block scripts and other tools are left out; a model missing from the list is reported; a model runs on changed code of an imported module, '
           'not on a comment')
 
 
@@ -135,6 +143,10 @@ def main():
     text = WORKFLOW.read_text(encoding='utf-8')
     found = steps(text)
     named = models(text)
+    unlisted = unlisted_models(named, [path.stem for path in pathlib.Path(AUDIT).glob('*.py')])
+    if unlisted:
+        print('model(s) missing from the MODELS line of the workflow, so nothing runs them:', ', '.join(unlisted))
+        return 2
     chosen = named if '--models' in sys.argv[1:] else changed_models(named)
     found += [f'python3 {AUDIT}{name}.py' for name in chosen]
     skipped = [name for name in named if name not in chosen]

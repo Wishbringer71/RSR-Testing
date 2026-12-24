@@ -73,8 +73,8 @@ Bewegungsregel; verfällt Primal Rend Ready, weil das Ziel weiter weg steht, ist
 
 **Maschinist.** Battery nicht überlaufen (Automaton Queen vor 100), Heat nicht überlaufen, Wildfire mit Hypercharge,
 Automaton Queen vor einer vorhergesagten Pause beenden, Double Check und Checkmate nicht über die Ladungen —
-abgedeckt. Reassemble: xivanalysis erlaubt Drill, Air Anchor, Chain Saw, Excavator; RSR nimmt Drill erst
-unterhalb von Chain Saw. Kein Verlust, gerechnet aus Spieldaten (xivapi, 01.10.2026): Alle vier treffen mit
+abgedeckt. Reassemble: xivanalysis erlaubt Drill, Air Anchor, Chain Saw, Excavator; RSR nimmt Drill
+unterhalb von Chain Saw und unter einem offenen Schadensfenster (A1458). Sonst kein Verlust, gerechnet aus Spieldaten (xivapi, 01.10.2026): Alle vier treffen mit
 Potenz 660, ein Reassemble auf Drill brächte also nicht mehr. Reassemble lädt alle 55 s, höchstens zwei
 Ladungen. Air Anchor (40 s), Chain Saw (60 s) und Excavator (nach Chain Saw) geben in zwei Minuten sieben
 geeignete GCDs auf gut zwei Ladungen; der längste Abstand zwischen zwei geeigneten GCDs ist höchstens 40 s,
@@ -82,8 +82,8 @@ kürzer als eine Ladezeit — eine Ladung läuft nie über.
 
 Für die Potenz ist Drill gleichwertig, für den Zeitpunkt nicht: Unter Gruppenbuffs auf Kritische- oder
 Direkttrefferrate wirkt Reassemble als Schaden. Ob RSR dafür eine Ladung hält (nein, weil der Grund das Verhalten
-anderer Spieler wäre), Drill unter einem liegenden Buff zulässt oder eine Ladung für das eigene Trankfenster hält:
-Konzept 17, „Entscheidung“ und „Offen“.
+anderer Spieler wäre), Drill unter einem liegenden Buff zulässt (ja) oder eine Ladung für das eigene Trankfenster hält
+(nein): Konzept 17, „Entscheidung“ und „Die zwei Fälle ohne fremdes Verhalten“.
 
 ## Übrige Kampfjobs
 

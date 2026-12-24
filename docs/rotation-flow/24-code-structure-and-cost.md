@@ -1248,7 +1248,8 @@ brauchen unter 30 s; sie aufzublähen ist nicht die Ursache.
   - *Bedrohung:* Diese Umgebung ist ein Linux-Container, kein frischer Läufer. Ein Werkzeug, das hier liegt und dort
     fehlt, fiele erst beim nächsten GitHub-Lauf auf, spätestens vor dem Release.
 
-- (8) *Modelle nur bei geändertem Code* (A1056): Der Schritt „Run the models whose script changed“ startete ein Modell,
+- (8) *Modelle nur bei geändertem Code* (A1056; jedes Skript `*_model.py` muss in der Liste des Schritts stehen, sonst
+  bricht `run_ci_checks.py` ab, weil ein nicht genanntes Modell nie läuft und sein Selbsttest still versagt, A1458): Der Schritt „Run the models whose script changed“ startete ein Modell,
   sobald sein Skript sich textlich änderte. Nach den Kommentar-Umschreibungen von A1051 liefen beim PR #31 alle 21
   geänderten Modelle, 6:49 min, ohne dass sich eine Rechnung geändert hatte (A1053). Umgekehrt lief ein Modell nicht,
   dessen Rechnung sich mit einem importierten Modell änderte: `bst_assign_model` importiert `bst_horn_model`,

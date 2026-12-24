@@ -271,6 +271,9 @@ public sealed class MCH_Reborn : MachinistRotation
 			|| (!ChainSawPvE.EnoughLevel && nextGCD.IsTheSameTo(true, SpreadShotPvE) && ((IBaseAction)nextGCD).Target.AffectedTargets.Length >= (SpreadShotMasteryTrait.EnoughLevel ? 4 : 5))
 			|| nextGCD.IsTheSameTo(false, [AirAnchorPvE])
 			|| (!ChainSawPvE.EnoughLevel && nextGCD.IsTheSameTo(true, DrillPvE))
+			// Under an open damage window the next of the four tools, all of one potency, takes it, Drill too; against several
+			// enemies it stays with Chain Saw and Excavator, which carry the guaranteed hit to all of them (concept 17, A1458).
+			|| (DamageWindowOpen && NumberOfHostilesInMaxRange <= 1 && nextGCD.IsTheSameTo(true, DrillPvE))
 			|| (!DrillPvE.EnoughLevel && nextGCD.IsTheSameTo(true, CleanShotPvE))
 			|| (!CleanShotPvE.EnoughLevel && nextGCD.IsTheSameTo(false, HotShotPvE)));
 		// Attempt to use Reassemble if it's ready

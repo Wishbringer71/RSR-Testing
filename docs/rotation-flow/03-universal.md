@@ -7493,9 +7493,9 @@ Phantom Aim“).
     Maschinisten fragt die Rotation die Tinktur nur im Wildfeuer, derselbe Einwand); der vorhergesagte Gruppenburst
     (`GroupBurstWatch.NextIn`, „Gemessen: Warten auf die Uhr verworfen“).
   - *Leser* (A1457): Weißmagier (Afflatus Misery in High-End) und Schwarzmagier (Polyglot im Burst), die vorher alle
-    Raidbuffs der Gruppe zugleich verlangten; das galt nur in 37 % der Burstphasen („Im Kampf trinken“). Zwei offene Fragen
-    hängen an ihm (TODO, „Maschinist: Reassemble unter liegendem Buff und im eigenen Trankfenster“, „K6: Ladungen im
-    Fenster der Gruppe ohne eigenen Buff je Job“). Doppelschach
+    Raidbuffs der Gruppe zugleich verlangten; das galt nur in 37 % der Burstphasen („Im Kampf trinken“); dazu der
+    Maschinist, dessen Reassemble im Fenster auch Drill nimmt (Konzept 17, A1458). Eine offene Frage hängt an ihm (TODO,
+    „K6: Ladungen im Fenster der Gruppe ohne eigenen Buff je Job“). Doppelschach
     und Schachmatt des Maschinisten für das Fenster zu sammeln kostet Schaden (Konzept 01, „MCH“, „Doppelschach und
     Schachmatt gehen, sobald eine Ladung bereit ist“). Wo die Rotationen
     des Forks `usedUp` an ein Fenster binden, lesen sie ihren eigenen Verstärker (Dragoon Lance Charge, Rotmagier

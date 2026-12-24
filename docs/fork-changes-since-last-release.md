@@ -148,6 +148,7 @@ recorded cases his own attacks brought most of the healing Walking Dead asks for
 - **Queen Overdrive before the last enemy falls** goes by the corrected forecast of the group's end; the old one ran
   long in the last seconds, so the finisher could come too late to land.
 - **Double Check and Checkmate go as soon as a charge is ready**, also with `Burst automatically` off. Before, with it off, they waited until their charges were nearly full, so the recast each Blazing Shot takes off them in Overheated was lost.
+- **Reassemble takes Drill too while a damage window is open.** Under a raid buff another member set, or under your own tincture, Reassemble goes on whichever tool comes next; Drill hits as hard as the others. Against several enemies it still waits for Chain Saw or Excavator.
 
 ## Black Mage
 

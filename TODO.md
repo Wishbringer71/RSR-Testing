@@ -40,14 +40,6 @@ Zitate im Code; D3 prüft aber Texte des Plugins, die ein Konzept wiedergibt (Op
 Literale des Codes ohne Kommentare, und berichtigt wird das Konzept. Ohne Wirkung im Kampf. Nächster Schritt: Wortlaut
 und Richtung der Berichtigung in Konzept 20, „Aktualität der Dokumente“, D3, festschreiben.
 
-### Maschinist: Reassemble unter liegendem Buff und im eigenen Trankfenster · N
-
-Zwei Fälle ohne fremdes Verhalten sind in Konzept 17 offen: unter einem liegenden Gruppenbuff Reassemble auch auf Drill
-(O5) und eine Ladung für den eigenen Trank unter Wildfire. Im Kampf: höchstens ein Reassemble mehr im Buff je zehn
-Minuten (O5, Modell), der Preis gegen mehrere Ziele nicht gerechnet; für den Trank nichts gerechnet. Nächster Schritt:
-voller Loop am Modell (`reassemble_buff_model.py`, um das Trankfenster erweitert; mehrere Ziele, weil Chain Saw und
-Excavator den garantierten Treffer auf mehrere legen), dann Konzept 17, dann Code.
-
 ### Blaumagier: geteilte Abklingzeiten, Rückstoß und Schaden über Zeit im Fenster · N
 
 Konzept 01 nennt für den Blaumagier offene Lagen: Matra-Magie nimmt unter Tank- und Heiler-Mimikry Drachenkraft und

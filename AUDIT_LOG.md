@@ -42578,6 +42578,10 @@ Konzept 03 den Anfang des Punkts „Wann“ entfernt (mein Bearbeitungsskript er
 
 *Prüfgrad:* Code, Compile, Messung an Spuren; nicht beobachtet.
 
+### A1458 · Maschinist: Unter einem offenen Schadensfenster nimmt Reassemble auch Drill (24.12.2026)
+
+*Befund:* Reassemble ging ab Chain Saw nie auf Drill. Alle vier Werkzeuge haben dieselbe Potenz (660), im Fenster ist die Ladung mehr wert. *Geändert:* Liegt ein Raidbuff eines anderen oder die eigene Tinktur (`DamageWindowOpen`) und ist höchstens ein Gegner in Reichweite, zählt Drill mit. *Modell:* 528 Lagen (Versatz der Fenster 0 bis 115 s, Kampf 180 bis 600 s): im Mittel 0,56 Reassembles mehr im Fenster je Kampf, nie eines weniger, die Gesamtzahl sinkt nie; der Selbsttest hält das. Gewinn 15 bis 185 Potenz je Ladung. *Verworfen:* eine Ladung für die eigene Tinktur zu halten (höchstens eine mehr im Fenster, rund 50 Potenz, gegen 485, wenn das Ziel vorher fällt). *Prüfgrad:* Modell ohne Überhitzung, Compile; nicht beobachtet. *Prüfmittel:* `reassemble_buff_model.py` und `tank_mitigation_stagger_model.py` standen in keiner Liste und liefen nirgends (ein falsch formulierter neuer Selbsttest blieb deshalb in der Prüfkette unbemerkt); beide sind eingetragen, und `run_ci_checks.py` bricht ab, wenn ein Modell fehlt.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

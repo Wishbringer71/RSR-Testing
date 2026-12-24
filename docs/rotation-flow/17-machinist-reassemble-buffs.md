@@ -9,9 +9,10 @@ meisten?
 entschieden am 02.10.2026, A246). Die Frage kommt aus dem Abgleich mit xivanalysis (Konzept 16, „Beschwörer,
 Weißmagier, Krieger, Maschinist: Regel für Regel“).
 
-**Offen** sind die zwei Fälle, die nicht am Verhalten anderer Spieler hängen: unter einem liegenden Buff Reassemble
-auch auf Drill (O5) und eine Ladung für das eigene Trankfenster. Beide sind nicht gebaut und nicht zu Ende geprüft
-(Abschnitt „Offen“; TODO, „Maschinist: Reassemble unter liegendem Buff und im eigenen Trankfenster“).
+**Liegt ein Fenster schon offen, zählt auch Drill** (O5, A1458): Liegt ein Raidbuff eines anderen auf dem Spieler oder am
+Ziel, oder steht er unter der eigenen Tinktur (`DamageWindowOpen`, Konzept 03, „K3 – Fenster der Gruppe am Spiel messen“),
+und ist nur ein Gegner in Reichweite, nimmt Reassemble das nächste der vier Werkzeuge, Drill eingeschlossen. Eine Ladung für
+das eigene Trankfenster hält RSR nicht („Die zwei Fälle ohne fremdes Verhalten“).
 
 **Sein Auftrag (01.10.2026):** prüfen, „wer alles in der gruppe ist und gruppenbuffs liefern kann, wie häufig diese
 gecasted werden könnten und wie die abklingzeit wäre, und welcher der gerade möglichen gruppenbuffs den größten
@@ -85,26 +86,28 @@ halbe 660er-Potenz je zwei Minuten.
   tragenden Grund auf. Unter Stufe 84 (eine Ladung) hätte sie ohnehin nicht halten dürfen.
 - **Nur für das eigene Zwei-Minuten-Fenster halten, um die Gruppenbuffs zu treffen (O2):** trifft die Gruppe nur
   zufällig. Der Maschinist trägt in seinem Fenster keinen eigenen Schadensbuff; das eigene Trankfenster ist ein
-  anderer Fall (Abschnitt „Offen“).
+  anderer Fall (Abschnitt „Die zwei Fälle ohne fremdes Verhalten“).
 - **Ein Planer über alle kommenden Fenster (O3):** dieselbe Abhängigkeit mit mehr Vorhersagen.
 - **Full Metal Field als Ziel im Fenster:** Der Wirktext sagt „Delivers a critical direct hit … This action is not
   affected by Reassemble."
 
-## Offen
+## Die zwei Fälle ohne fremdes Verhalten
 
-Zwei Fälle stützen sich nicht auf fremdes Verhalten; der Grund der Entscheidung trifft sie nicht, und die Größe des
-Gewinns allein verwirft keine Lösung, die im Kampf besser ist.
-
-- **Unter einem liegenden Buff Reassemble auch auf Drill (O5):** RSR sieht den Buff, es sagt ihn nicht voraus. Laut
-  Simulation kommt höchstens ein Reassemble mehr ins Fenster je zehn Minuten (70 s versetzt: 3 statt 2 von 11), bei
-  gleicher Gesamtzahl; in einer vollen Gruppe sind das rund 185 Potenz-Gegenwert, knapp 0,1 %. Ein Preis ist nicht
-  gerechnet: Gegen mehrere Ziele trägt Chain Saw oder Excavator den garantierten Treffer auf alle, Drill auf eines –
-  eine Ladung, die auf Drill fiel, kann dort fehlen.
-- **Eine Ladung für das eigene Trankfenster:** Den Trank setzt RSR selbst, im Countdown vor dem Pull und danach im
-  Kampf unter Wildfire (Konzept 14, „Maschinist“, Zeile „Trank im Opener“). Im Opener liegen beide Ladungen ohnehin
-  bereit; die Frage stellt sich für den Trank unter Wildfire. The Balance (Leitfaden, keine Spielquelle):
-  „Reassemble charges can be held for a pot window at two minutes". Nicht gerechnet: wie viele Reassembles ohne Halten
-  schon im Trankfenster liegen und was eine gehaltene Ladung dort mehr bringt.
+- **Unter einem liegenden Fenster auch auf Drill (O5, gebaut A1458):** RSR sieht den Buff, es sagt ihn nicht voraus. Drill,
+  Air Anchor, Chain Saw und Excavator haben dieselbe Potenz (660, Wirktexte 24.12.2026); eine Ladung ist auf jedem gleich viel
+  wert, im Fenster mehr. *Gerechnet* (`reassemble_buff_model.py`): Über 24 Lagen des Fensters (Versatz 0 bis 115 s) und 22 Kampflängen
+  (180 bis 600 s) liegt je Kampf im Mittel ein halbes Reassemble mehr im Fenster (0,56), in keiner der 528 Lagen eines
+  weniger, und in keiner sinkt die Gesamtzahl. Je Ladung sind das 15 bis 39 Potenz je Buff, in einer vollen Gruppe rund 185.
+  *Preis gegen mehrere Ziele:* Chain Saw und Excavator tragen den garantierten Treffer auf alle, mit 25 % weniger ab dem
+  zweiten; schon das zweite Ziel brächte dort 364 mehr als der Buff. Deshalb gilt O5 nur, solange höchstens ein Gegner in
+  Reichweite ist. *Gegenthese:* „Die Ladung fehlt dem nächsten Air Anchor.“ Sie fehlt ihm, und er ist gleich stark; fällt er
+  noch in dasselbe Fenster, ist es gleich.
+- **Eine Ladung für das eigene Trankfenster halten (verworfen A1458):** Mit O5 liegt über zehn Minuten schon ein
+  Reassemble mehr im Trankfenster als ohne (drei statt zwei von elf, Tränke bei 0:00 und 6:00); Halten bringt dort nichts
+  dazu, bei Tränken alle vier Minuten eines. Dieses eine ist rund 10 % seines Werts von 485 wert, also rund 50 Potenz. Stirbt
+  das Ziel, während die Ladung gehalten wird, fehlen 485: Das Halten lohnt erst, wenn die Vorhersage in mehr als neun von
+  zehn Fällen stimmt, und der Trank unter Wildfire hängt an Beutel, Option und Restkampf. The Balance (Leitfaden, keine
+  Spielquelle) nennt das Halten als Möglichkeit für ein geplantes Fenster.
 
 ## Anforderungen und tragende Annahmen
 
@@ -125,9 +128,9 @@ Gewinns allein verwirft keine Lösung, die im Kampf besser ist.
 **Falsifikation.** *Kein Defekt:* Das Halten (O1) brächte in voller Gruppe netto −0,15 bis +0,55 % je zehn
 Minuten; sein einziger Grund ist fremdes Verhalten, die Nullvariante ist nach R1 kein Defekt. *Option falsch:*
 O1 wäre richtig, wenn RSR ein fremdes Fenster sähe, statt es vorherzusagen; fremde Abklingzeiten sind nicht lesbar
-(„Was RSR zur Laufzeit weiß“). Nicht widerlegt sind O5 und das Trankfenster („Offen“). *Ausgeliefert, und nichts
-ändert sich:* Die Entscheidung ändert den Code nicht; unter Stufe 84 (eine Ladung) und ohne Buff-Jobs in der Gruppe
-gäbe es auch mit O1 nichts zu halten.
+(„Was RSR zur Laufzeit weiß“). O5 sieht das Fenster und ist gebaut. *Ausgeliefert, und nichts
+ändert sich:* O5 greift nur, wenn unter dem Fenster Drill das nächste Werkzeug ist und eine Ladung liegt; ohne Buff-Jobs und
+ohne Tinktur ändert sich nichts. Unter der Stufe von Chain Saw zählt Drill ohnehin immer.
 
 ## Grenzen der Zahlen
 
