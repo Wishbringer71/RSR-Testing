@@ -2123,8 +2123,7 @@ off.
   with its learned load (one never measured as heavy as your heaviest), plus what you miss now, less the healing you
   hold. Covers against the board's statuses that cost control or deal
   damage over time now come before this scale.
-- **Beastmaster combo chains longer than one combo.** With "Keep Rally and Rallying Cheer to carry a combo chain on",
-  **on by default**, Rally and Rallying Cheer wait outside a chain while their stacks can still grow, and in a chain the
+- **Beastmaster combo chains longer than one combo.** Rally and Rallying Cheer wait outside a chain while their stacks can still grow, and in a chain the
   one whose skill can then follow refills - Rallying Cheer for Trick, Rally for an axe - so that skill completes the
   next combo. An axe or Trick loses nothing by the split: their potency rises evenly with the TP spent. Rallying Cheer
   is counted with its own 30 base TP.
@@ -2147,8 +2146,7 @@ off.
   the axes now wait and Brutal Rage or its kin hits every enemy around your target, when that is worth more than the
   axes and their combos. An axe hits one enemy with 4 potency per TP, a finisher every enemy within 6 yalms of the
   target with 1,200, and each combo is weighed with the damage your own combos dealt. Trick waits with the axes
-  outside a chain, so it pairs with the finisher. In your runs no finisher came at all. Setting: "Hold the axes for a
-  finisher on a pack while it is worth more", on by default. The trace writes "bst finisher: axes held ...".
+  outside a chain, so it pairs with the finisher. In your runs no finisher came at all. The trace writes "bst finisher: axes held ...".
 - **Spoils after a fight (Crucible).** A window "RSR - Crucible spoils" now shows which spoils to take and why. It
   says "Take all" when everything fits and nothing costs more than it brings. It names a piece to leave when your
   slots are full, when you already wear it, when it would harm you, or when gear would cost the bonus Mit leeren

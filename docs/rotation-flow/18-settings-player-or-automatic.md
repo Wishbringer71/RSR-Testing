@@ -584,7 +584,7 @@ Entfernen ab Werk nichts.
 ### PvP, Masked Carnivale, Blaumagier, Beastmaster
 
 Umfang, gezählt am 24.12.2026: 32 von 32 PvP-Einstellungen der eigenen Rotationen, 20 von 20 der Seite PvP, 13 von 13
-des Masked Carnivale, 13 von 13 des Blaumagiers, 25 von 25 des Beastmasters.
+des Masked Carnivale, 13 von 13 des Blaumagiers, 23 von 23 des Beastmasters.
 
 | Gruppe | Einordnung |
 |---|---|
@@ -599,6 +599,7 @@ des Masked Carnivale, 13 von 13 des Blaumagiers, 25 von 25 des Beastmasters.
 | Blaumagier: Zauber mit geringer Chance | Notausschalter, ab Werk an: Welcher Zauber lohnt, misst der Kampf |
 | Blaumagier: LP-Schwelle der Rakete, LP-Schwelle für Verschlingen, MP-Schwelle, Nieser zum Unterbrechen | entfernt (A1513) |
 | Beastmaster: Reihenfolge der Hörner, Ziel des Laufs, Empfehlungen, Gegenstände des Bretts, Einfangen | seine Entscheidung |
+| Beastmaster: Auffüller für die Kombokette sparen, Äxte für den Abschluss auf Rudel halten | entfernt (A1533): Beides rechnet RSR aus den TP (Konzept 01, „Die Rotation als Ganzes: Wohin die TP gehen“) |
 | Beastmaster: LP-Schwellen für Zähnefletschen und Provozieren | Haltung mit Laufzeiturteil: Sie weichen, sobald der gemessene Verlust dich oder den Begleiter vor dem nächsten Wechsel fällt (Konzept 21, „K9 – Feindseligkeit: wer die Treffer nimmt und wo gekämpft wird (Zähnefletschen, Provozieren)“) |
 
 **Warum dem Blaumagier vier Einstellungen fehlen** (Regeln und Rechnung: Konzept 01, BLU, „Zauber mit geringer

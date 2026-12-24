@@ -4,155 +4,213 @@ using System.Text.RegularExpressions;
 namespace RotationSolver.Rotations.Limited.Beastmaster;
 
 /// <summary>
-/// Concept 01, "Ketten: Rally und Rallying Cheer tragen die Kette weiter" (A886): in a chain, Rally or Rallying Cheer
-/// refills the side whose instinctual skill then completes the next combo; otherwise they wait while their stacks can
-/// still grow.
+/// Concept 01, "Die Rotation als Ganzes: Wohin die TP gehen" (A1533): the TP of both gauges go as
+/// <see cref="BeastmasterTPPlan"/> works out from the gauges, the standing heart and the recasts.
 /// </summary>
 public sealed partial class BST_Reborn
 {
-	[RotationConfig(CombatType.PvE, Name = "Keep Rally and Rallying Cheer to carry a combo chain on",
-		Tooltip = "In a fight: outside a chain, Rally and Rallying Cheer wait while their stacks can grow; in a "
-			+ "chain they refill the side completing the next combo.\nOff: both refill whenever their TP fit.")]
-	public bool KeepRefillsForChains { get; set; } = true;
-
-	/// <summary>
-	/// Whether Rally or Rallying Cheer waits unless <see cref="CarryChain"/> takes it: the setting is on and a further
-	/// combo could still add a stack (<paramref name="stacks"/> below full). In a chain whose side can follow anyway, the
-	/// refill would merge its TP into that skill instead of carrying a further combo; outside a chain it fills a side
-	/// that starts none. With full stacks the next combo's stack would be lost, so it fills now.
-	/// </summary>
-	private bool RefillWaitsForChain(int stacks)
-	{
-		return KeepRefillsForChains && stacks < FullInstinctStacks;
-	}
-
 	// The most stacks of Mastered or Natural Instinct the gauge holds (the gauge's three notches each).
 	private const int FullInstinctStacks = 3;
 
-	/// <summary>
-	/// In a chain that stands longer than a GCD, when neither Trick nor an axe can follow before it ends: Rallying Cheer
-	/// when its TP lift the familiar to what Trick needs and Trick is ready in time, else Rally when its TP lift yours to
-	/// what an axe needs and the axes are ready in time.
-	/// </summary>
-	private bool CarryChain(out IAction? act)
-	{
-		act = null;
-		var chain = ChainTimeLeft;
-		if (!KeepRefillsForChains || chain <= DataCenter.DefaultGCDTotal)
-		{
-			return false;
-		}
-
-		var before = chain - DataCenter.DefaultGCDTotal;
-		var trickInTime = TrickPvE.EnoughLevel && TrickPvE.Cooldown.RecastTimeRemainOneCharge < before;
-		var axeInTime = AvalancheAxePvE.Cooldown.RecastTimeRemainOneCharge < before;
-		if ((trickInTime && PetTPCount >= TrickTPNeed) || (axeInTime && TPCount >= AxeTPNeed))
-		{
-			return false;
-		}
-
-		if (trickInTime && PetTPCount + RallyingCheerTPRestore >= TrickTPNeed && RallyingCheerPvE.CanUse(out act))
-		{
-			TraceHorn($"bst chain: Rallying Cheer carries chain {ChainCount} on, {chain:F1} s left | familiar TP {PetTPCount} + {RallyingCheerTPRestore}");
-			return true;
-		}
-
-		if (axeInTime && TPCount + RallyTPRestore >= AxeTPNeed && RallyPvE.CanUse(out act))
-		{
-			TraceHorn($"bst chain: Rally carries chain {ChainCount} on, {chain:F1} s left | TP {TPCount} + {RallyTPRestore}");
-			return true;
-		}
-
-		return false;
-	}
-
-	[RotationConfig(CombatType.PvE, Name = "Hold the axes for a finisher on a pack while it is worth more",
-		Tooltip = "In a fight: on a pack that lives long enough, the axes wait for 250 TP, and a finisher hits "
-			+ "every enemy around your target where worth more.\nOff: an axe goes at 100 TP.")]
-	public bool HoldAxesForFinisher { get; set; } = true;
-
-	// Concept 01, "Die Rotation als Ganzes" (A889): the combos, whose texts state no potency - their worth is measured.
+	// The combos, whose texts state no potency.
 	internal static readonly uint[] ComboActions = [44910, 44911, 44912, 44913, 44914, 44915, 44916];
 	private static readonly Regex StatedPotency = new(@"potency of (?<value>\d[\d,]*)", RegexOptions.Compiled);
 
-	// The TP the player gains per second in combat, measured from the gauge.
-	private int _tpSeen = -1;
-	private DateTime _tpSeenAt;
-	private double _tpGained;
-	private double _tpSeconds;
-	private bool _finisherHoldWritten;
+	// The hearts clockwise, as the plan counts them.
+	private static readonly StatusID[] Hearts = [StatusID.VolantHeart, StatusID.RampantHeart, StatusID.DurantHeart, StatusID.EldritchHeart];
 
-	private float TPPerSecond
-	{
-		get
-		{
-			var now = DateTime.Now;
-			var tp = (int)TPCount;
-			if (InCombat && _tpSeen >= 0)
-			{
-				var seconds = (now - _tpSeenAt).TotalSeconds;
-				// A gap longer than a GCD is no sample of the gain (out of combat, another job, a loading screen).
-				if (seconds <= DataCenter.DefaultGCDTotal)
-				{
-					_tpSeconds += seconds;
-					if (tp > _tpSeen)
-					{
-						_tpGained += tp - _tpSeen;
-					}
-				}
-			}
-
-			_tpSeen = tp;
-			_tpSeenAt = now;
-			return _tpSeconds > 0d && _tpGained > 0d ? (float)(_tpGained / _tpSeconds) : float.NaN;
-		}
-	}
+	private (int Level, BeastmasterPet Pet) _tpRulesFor = (-1, BeastmasterPet.None);
+	private BeastmasterTPPlan.Rules _tpRules;
+	private BeastmasterTPPlan.Step _tpBlocked;
+	private long _tpBlockedAt;
 
 	/// <summary>
-	/// Whether the axes wait for the finisher at a full gauge: from level 50, on a pack whose enemies around the target
-	/// the finisher reaches and that live until the gauge is full (n), where F·n + K &gt; a·Full + (Full/Need)·K - F the finisher's potency, a an axe's potency
-	/// per TP, K a combo's measured worth in potency - and the pack lives longer than the TP need to fill.
+	/// The next use of the TP: an axe or a finisher, Trick, Rally or Rallying Cheer, or none while waiting is worth more.
+	/// A step that cannot go for a GCD - out of reach, a familiar kept from acting - leaves the slot to the other side.
 	/// </summary>
-	private bool HoldsAxesForFinisher()
+	private bool SpendTP(out IAction? act)
 	{
-		var tpRate = TPPerSecond;
-		if (!HoldAxesForFinisher || !InCombat || !InstinctualMasteryTrait.EnoughLevel || HostileTarget is not { } target
-			|| !DataCenter.IsPackTimeToKillKnown || float.IsNaN(tpRate))
+		act = null;
+		var rules = TPRules();
+		if (rules.AxeNeed <= 0 || rules.Full <= rules.AxeNeed)
 		{
-			_finisherHoldWritten = false;
 			return false;
 		}
 
-		var combo = OwnHitWatch.MeasuredPotency(ComboActions);
-		var finisher = PotencyOf(ActionID.BrutalRagePvE);
-		var axe = PotencyOf(ActionID.AvalancheAxePvE);
-		var full = GaugeFullTP;
-		var need = AxeTPNeed;
-		if (float.IsNaN(combo) || finisher <= 0f || axe <= 0f || full <= need || need <= 0)
+		var state = TPState(rules);
+
+		// Trick's heart comes with its hit, a median 1.25 s after it is pressed and 2.2 s in nine of ten (517 uses). An axe
+		// before it would complete nothing, or the combo Trick was to complete.
+		if ((state.Heart == BeastmasterTPPlan.NoHeart || state.Heart != rules.TrickAffinity)
+			&& DataCenter.LastUseOf(TrickPvE.ID, TrickPvE.AdjustedID) is { } used
+			&& (DateTime.Now - used).TotalSeconds < DataCenter.DefaultGCDTotal)
 		{
-			_finisherHoldWritten = false;
 			return false;
 		}
 
-		var fillIn = (full - TPCount) / tpRate;
-		var enemies = EnemiesAround(target, BrutalRagePvE.Info.EffectRange, fillIn);
-		var withFinisher = (finisher * enemies) + combo;
-		var withAxes = (axe / need * full) + ((float)full / need * combo);
-		if (withFinisher <= withAxes || fillIn >= DataCenter.PackTimeToKill)
+		var step = BeastmasterTPPlan.Choose(state, rules);
+		if (step == BeastmasterTPPlan.Step.Wait)
 		{
-			_finisherHoldWritten = false;
+			_tpBlocked = step;
 			return false;
 		}
 
-		if (!_finisherHoldWritten)
+		if (!TakeStep(step, out act))
 		{
-			_finisherHoldWritten = true;
-			TraceHorn($"bst finisher: axes held for {enemies} enemies | {withFinisher:F0} against {withAxes:F0} potency, combo {combo:F0}"
-				+ $" | TP {TPCount} full in {fillIn:F0} s, pack falls in {DataCenter.PackTimeToKill:F0} s");
+			var now = Environment.TickCount64;
+			if (step != _tpBlocked)
+			{
+				_tpBlocked = step;
+				_tpBlockedAt = now;
+			}
+
+			if (now - _tpBlockedAt <= DataCenter.DefaultGCDTotal * 1000f)
+			{
+				return false;
+			}
+
+			var other = step switch
+			{
+				BeastmasterTPPlan.Step.Trick => state.Own >= rules.Full && rules.HasFinisher ? BeastmasterTPPlan.Step.Finisher : BeastmasterTPPlan.Step.Axe,
+				BeastmasterTPPlan.Step.Axe or BeastmasterTPPlan.Step.Finisher => BeastmasterTPPlan.Step.Trick,
+				_ => BeastmasterTPPlan.Step.Wait,
+			};
+			if (!BeastmasterTPPlan.Ready(state, other, rules) || !TakeStep(other, out act))
+			{
+				return false;
+			}
+
+			step = other;
+		}
+		else
+		{
+			_tpBlocked = BeastmasterTPPlan.Step.Wait;
 		}
 
+		var standing = state.Heart switch
+		{
+			BeastmasterTPPlan.NoHeart => "no heart",
+			BeastmasterTPPlan.FinisherHeart => "a finisher's heart",
+			_ => Hearts[state.Heart].ToString(),
+		};
+		TraceHorn($"bst tp: {step} | TP {state.Own:F0}, familiar {state.Familiar:F0} | {standing}, chain {state.Combos}{(state.Glow ? ", glow" : string.Empty)}"
+			+ $" | stacks {state.Mastered} and {state.Natural}");
 		return true;
 	}
+
+	private bool TakeStep(BeastmasterTPPlan.Step step, out IAction? act)
+	{
+		act = null;
+		return step switch
+		{
+			// The axe that keeps the compass clockwise, so that it or the Trick after it completes intentionally.
+			BeastmasterTPPlan.Step.Axe => CompassAxe(out act)
+				|| GaleAxePvE.CanUse(out act, skipStatusNeed: true, usedUp: true)
+				|| SpinningAxePvE.CanUse(out act, skipStatusNeed: true, usedUp: true)
+				|| MistralAxePvE.CanUse(out act, skipStatusNeed: true, usedUp: true)
+				|| AvalancheAxePvE.CanUse(out act, skipStatusNeed: true, usedUp: true),
+			BeastmasterTPPlan.Step.Finisher => Finisher(skipStatusNeed: false, out act) || Finisher(skipStatusNeed: true, out act),
+			BeastmasterTPPlan.Step.Trick => !IsLastAction(true, PartingBlowPvE) && TrickPvE.CanUse(out act, skipStatusNeed: true),
+			BeastmasterTPPlan.Step.Rally => RallyPvE.CanUse(out act),
+			BeastmasterTPPlan.Step.RallyingCheer => RallyingCheerPvE.CanUse(out act),
+			_ => false,
+		};
+	}
+
+	private BeastmasterTPPlan.State TPState(in BeastmasterTPPlan.Rules rules)
+	{
+		var heart = BeastmasterTPPlan.NoHeart;
+		var left = 0f;
+		for (var i = 0; i < Hearts.Length; i++)
+		{
+			var time = StatusHelper.PlayerStatusTime(false, Hearts[i]);
+			if (time > left)
+			{
+				(heart, left) = (i, time);
+			}
+		}
+
+		var glow = MathF.Max(StatusHelper.PlayerStatusTime(false, StatusID.Sunstrider), StatusHelper.PlayerStatusTime(false, StatusID.Moonstalker));
+		if (heart == BeastmasterTPPlan.NoHeart && glow > 0f)
+		{
+			(heart, left) = (BeastmasterTPPlan.FinisherHeart, glow);
+		}
+
+		// The next familiar is on its way while another horn is ready: its Trick cannot go yet.
+		var trickIn = SlotsUntil(TrickPvE);
+		return new BeastmasterTPPlan.State
+		{
+			Own = TPCount,
+			Familiar = PetTPCount,
+			Mastered = MasteredInstinct,
+			Natural = NaturalInstinct,
+			RallyIn = SlotsUntil(RallyPvE),
+			CheerIn = SlotsUntil(RallyingCheerPvE),
+			AxeIn = SlotsUntil(AvalancheAxePvE),
+			TrickIn = ActiveBattlehorn != 0 ? trickIn : Math.Max(1, trickIn),
+			Heart = heart,
+			HeartLeft = Slots(MathF.Min(left, rules.HeartLasts * WeaveSlot)),
+			Combos = ChainCount,
+			Glow = glow > 0f,
+		};
+	}
+
+	// What the plan needs of the sheets and effect texts, read once per level and familiar.
+	private BeastmasterTPPlan.Rules TPRules()
+	{
+		var read = (DataCenter.PlayerSyncedLevel(), CurrentPet);
+		if (read != _tpRulesFor)
+		{
+			var axe = (uint)ActionID.AvalancheAxePvE;
+			var axeLeast = PotencyOf(ActionID.AvalancheAxePvE);
+			var profile = FamiliarOf(CurrentPet);
+
+			// Kept only once everything was readable; the familiar's row can come a moment after the familiar.
+			_tpRulesFor = axeLeast > 0f && (profile != null || CurrentPet == BeastmasterPet.None) ? read : (-1, BeastmasterPet.None);
+			var trickLeast = profile is { TrickPotency: > 0f } ? profile.TrickPotency : axeLeast;
+			var trickAffinity = Array.IndexOf(Hearts, profile?.TrickHeart ?? 0);
+			_tpRules = new BeastmasterTPPlan.Rules
+			{
+				AxeNeed = AxeTPNeed,
+				TrickNeed = TrickTPNeed,
+				Full = GaugeFullTP,
+				AxeLeast = axeLeast,
+				AxeMost = ActionTooltip.TryStatedHighestPotency(axe, out var axeMost) ? axeMost : axeLeast,
+				TrickLeast = trickLeast,
+				TrickMost = profile != null && ActionTooltip.TryStatedHighestPotency(profile.TrickId, out var trickMost) ? trickMost : trickLeast,
+				FinisherPotency = PotencyOf(ActionID.BrutalRagePvE),
+				RallyBase = RestoredByStacks(ActionID.RallyPvE, 0),
+				RallyEach = RestoredByStacks(ActionID.RallyPvE, 1) - RestoredByStacks(ActionID.RallyPvE, 0),
+				CheerBase = RestoredByStacks(ActionID.RallyingCheerPvE, 0),
+				CheerEach = RestoredByStacks(ActionID.RallyingCheerPvE, 1) - RestoredByStacks(ActionID.RallyingCheerPvE, 0),
+				MostStacks = FullInstinctStacks,
+				RefillRecast = Slots(RallyPvE.Cooldown.RecastTimeOneChargeRaw),
+				AxeRecast = Slots(AvalancheAxePvE.Cooldown.RecastTimeOneChargeRaw),
+				TrickRecast = Slots(TrickPvE.Cooldown.RecastTimeOneChargeRaw),
+				HeartLasts = ActionTooltip.TryStatedDuration(axe, out var lasts) ? Slots(lasts) : 0,
+				HasTrick = false,
+				HasRally = false,
+				HasCheer = false,
+				HasFinisher = InstinctualMasteryTrait.EnoughLevel,
+				TrickAffinity = trickAffinity,
+			};
+		}
+
+		var trick = TrickPvE.EnoughLevel && TrickPvE.IsEnabled && (ActiveBattlehorn != 0 || ReplacementHornReady);
+		return _tpRules with
+		{
+			HasTrick = trick,
+			HasRally = InCombat && RallyPvE.EnoughLevel && RallyPvE.IsEnabled,
+			HasCheer = InCombat && trick && RallyingCheerPvE.EnoughLevel && RallyingCheerPvE.IsEnabled,
+		};
+	}
+
+	// The plan counts in weave slots, two to a GCD.
+	private static float WeaveSlot => DataCenter.DefaultGCDTotal / 2;
+
+	private static int Slots(float seconds) => WeaveSlot > 0f ? (int)MathF.Ceiling(seconds / WeaveSlot) : 0;
+
+	private static int SlotsUntil(IBaseAction action) => action.Cooldown.HasOneCharge ? 0 : Slots(action.Cooldown.RecastTimeRemainOneChargeRaw);
 
 	// The first potency the effect text states (an axe: at the least TP; a finisher: on each enemy), 0 without one.
 	internal static float PotencyOf(ActionID action)
@@ -161,31 +219,5 @@ public sealed partial class BST_Reborn
 		return match.Success && float.TryParse(match.Groups["value"].Value.Replace(",", ""), NumberStyles.Float, CultureInfo.InvariantCulture, out var value)
 			? value
 			: 0f;
-	}
-
-	// Enemies the finisher's circle around the target reaches: the target and every hostile within the radius of it,
-	// counted to the hitbox's edge as the game counts an area - those still alive when the gauge is full (A1261); one whose
-	// fall is not measured counts.
-	private static int EnemiesAround(IBattleChara target, float radius, float livingPast)
-	{
-		var count = 0;
-		var hostiles = DataCenter.AllHostileTargets;
-		for (int i = 0, n = hostiles.Count; i < n; i++)
-		{
-			var hostile = hostiles[i];
-			if (hostile.GetCorrectedTTK() < livingPast)
-			{
-				continue;
-			}
-
-			var dx = hostile.Position.X - target.Position.X;
-			var dz = hostile.Position.Z - target.Position.Z;
-			if (hostile.GameObjectId == target.GameObjectId || MathF.Sqrt((dx * dx) + (dz * dz)) - hostile.HitboxRadius <= radius)
-			{
-				count++;
-			}
-		}
-
-		return count;
 	}
 }

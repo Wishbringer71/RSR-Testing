@@ -43163,6 +43163,17 @@ Konzept 03 den Anfang des Punkts „Wann“ entfernt (mein Bearbeitungsskript er
 *Eigene Fehler dabei:* Die erste Messung des Wartens rechnete ein starres Warten und zeigte einen Verlust; die Regel fragt jedes Bild neu.
 *Offen ohne Daten:* ruhender Gegner ohne Kampfkennzeichen, Kettenfaktoren ab der dritten Kombo. *Prüfgrad:* Messung an Mitschnitten, Selbsttest beider Seiten; kein geändertes Kampfverhalten.
 
+### A1533 · Beastmaster: Die TP gehen nach dem gemessenen Gesetz der Kombos (24.12.2026)
+
+*Befund:* Der Zusatzschaden einer Kombo ist Faktor mal Schaden der Fertigkeit, die sie schließt. RSR ließ in 381 von 426 gemessenen Kombos die Axt schließen, in 74 % der Paare die schwächere; die Wahl zwischen Äxten und Abschluss rechnete mit einem festen Kombowert (A889), die Auffüller folgten einer eigenen Regel (A886).
+*Behoben:* `BeastmasterTPPlan` spielt in jedem Webeplatz zwei Spielweisen mit den stehenden TP bis zum Ende der Kette durch und gibt den ersten Schritt der besseren: Axt, Abschluss, Dressur, Rally, Rallying Cheer oder Warten. Eine volle Leiste wartet nie. Nach der Dressur wartet RSR auf ihr Herz, höchstens einen GCD (517 Dressuren: Median 1,25 s, 2,2 s in 90 %). Ein Schritt, der einen GCD lang nicht geht, gibt den Platz der anderen Seite. Die beiden Einstellungen der alten Regeln sind entfallen.
+*Gerechnet* (`.github/tools/tpplan`, übersetzt die Datei des Plugins und läuft vor jedem Build): Potenz aus TP gegen die alte Regel bei einem bis drei Gegnern Stufe 16 +25 bis +19 %, 30 +6 bis +5 %, 45 +25 bis +26 %, 50 +23 bis +12 %. TP-Fertigkeiten und Kombos machten 17,6 % des Schadens von Beastmaster und Begleiter aus; auf Stufe 50 sind das 2 bis 4 % Gesamtschaden [Schätzung].
+*Verworfen:* Suche über alle Schrittfolgen, Rechnen mit Restzeit, TP-Gewinn, Gegnerzahl und Schadensverhältnis (höchstens ein bis zwei Prozent), Äxte für den Abschluss halten (verliert auch bei drei Gegnern).
+*Preis:* 2 bis 11 % der Einzelkämpfe gehen im Modell schlechter aus, auf Stufe 50 bei zwei und drei Gegnern 19 und 30 %. Am Ende eines Kampfes bleiben bis zu 100 TP ungenutzt.
+*Eigene Fehler dabei:* Die ersten Fassungen verlangten Restzeit und TP-Gewinn und rechneten mit bis zu 42 % Gewinn; darin durfte eine Fertigkeit im letzten Webeplatz des Herzens nicht mehr folgen, was die alte Regel zu schlecht stellte. Die Zahlen hier sind die berichtigten.
+*Vorhersage:* Im nächsten Lauf als Beastmaster stehen in `DefenseTrace.log` Zeilen „bst tp: Trick …“ mit einem stehenden Herz (der Begleiter schließt) und Schritte auf „chain 1“ (zweite Kombo); im Mitschnitt schließt die Dressur auf Stufe 50 rund die Hälfte der Kombos statt 11 %. Bleibt der Anteil unter einem Viertel, wirkt die Regel nicht.
+*Prüfgrad:* Modell mit Selbsttest (fünf schlechtere Regeln fallen durch), Compile, Wirkkette am Code; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
@@ -43613,3 +43624,4 @@ geben den Stand vom 14.10.2026 wieder.
 | C293 | Die Linie ab Werk der Pull-Rückhaltung (30 %) liegt nicht beim Minimum der Toten; bei 15 % sterben weniger Tanks | Widerrufen in A1332: gerechnet ohne kritische Klasse und Unverwundbarkeit; mit beiden liegen 15 bis 30 % beieinander | A1332 |
 | C294 | Doppelschach und Schachmatt für ein Fenster der Gruppe zu sammeln bringt Schaden (A1078, nach The Balance) | Widerrufen in A1336: An den gemessenen Buffzeiten kostet das Halten 2,6 % des Schadens beider Aktionen, weil die Überhitzung auf volle Ladungen trifft; ihre Einsätze liegen ohne Sammeln 1,42-mal so oft im Fenster wie seine Zeit | A1336 |
 | C295 | A1298 bis A1483: Messungen über „30 Mitschnitte“ | Widerrufen in A1485: Es waren 27 verschiedene, einer dreifach und einer doppelt gezählt; die berichtigten Werte stehen dort und in den Konzepten | A1485 |
+| C296 | Eine Kombo ist rund 715 bis 920 Potenz wert, und ab zwei Gegnern lohnt es, die Äxte für den Abschluss zu halten (A889) | Widerrufen in A1533: Der Zusatzschaden ist ein Vielfaches des Schadens der schließenden Fertigkeit; Halten verliert auch bei drei Gegnern | A1533 |

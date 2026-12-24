@@ -641,39 +641,8 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 	#region oGCD Logic
 	protected override bool AttackAbility(IAction nextGCD, out IAction? act)
 	{
-		// A886 (concept 01, "Ketten"): in a chain, the refill whose skill then completes the next combo.
-		if (CarryChain(out act))
-		{
-			return true;
-		}
-
-		var resultingTP = TPCount + RallyTPRestore;
-
-		var shouldRally =
-			(MasteredInstinct == 3 && InstinctualMasteryTrait.EnoughLevel && (HasMoonstalker || HasSunstrider)) ||
-			(resultingTP >= AxeTPNeed && resultingTP <= GaugeFullTP && !InstinctualMasteryTrait.EnoughLevel && !RefillWaitsForChain(MasteredInstinct));
-
-		if (shouldRally)
-		{
-			if (RallyPvE.CanUse(out act))
-			{
-				return true;
-			}
-		}
-
-		var resultingPetTP = PetTPCount + RallyingCheerTPRestore;
-
-		var shouldRallyCheer = resultingPetTP >= TrickTPNeed && resultingPetTP <= GaugeFullTP && !RefillWaitsForChain(NaturalInstinct);
-
-		if (shouldRallyCheer)
-		{
-			if (RallyingCheerPvE.CanUse(out act))
-			{
-				return true;
-			}
-		}
-
-		if (Finisher(skipStatusNeed: false, out act))
+		// Concept 01, "Die Rotation als Ganzes: Wohin die TP gehen" (A1533): first, because a heart stands only for seconds.
+		if (SpendTP(out act))
 		{
 			return true;
 		}
@@ -691,79 +660,6 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 		}
 
 		WatchChargeHeld();
-
-		// A889 (concept 01, "Die Rotation als Ganzes"): on a pack the axes wait for the finisher, and Trick with them
-		// outside a chain - unless the familiar's gauge is full - so it pairs with the finisher.
-		var holdForFinisher = HoldsAxesForFinisher();
-		var trickHeld = holdForFinisher && ChainTimeLeft <= 0f && PetTPCount < GaugeFullTP;
-
-		if (!holdForFinisher && (NaturalInstinct == FullInstinctStacks || MasteredInstinct < FullInstinctStacks))
-		{
-			if (TPCount >= 100 && !IsLastAction(true, PartingBlowPvE))
-			{
-				if (TrickPvE.CanUse(out act, skipStatusNeed: true))
-				{
-					return true;
-				}
-			}
-
-			if (AvalancheAxePvE.CanUse(out act, usedUp: true))
-			{
-				return true;
-			}
-			if (MistralAxePvE.CanUse(out act, usedUp: true))
-			{
-				return true;
-			}
-			if (SpinningAxePvE.CanUse(out act, usedUp: true))
-			{
-				return true;
-			}
-			if (GaleAxePvE.CanUse(out act, usedUp: true))
-			{
-				return true;
-			}
-		}
-
-		if (MasteredInstinct == FullInstinctStacks || NaturalInstinct < FullInstinctStacks || holdForFinisher)
-		{
-			if (PetTPCount >= TrickTPNeed && !holdForFinisher)
-			{
-				// K1 (concept 01, A487): the axe that keeps the compass clockwise, so the Trick closes intentionally.
-				if (CompassAxe(out act))
-				{
-					return true;
-				}
-
-				if (GaleAxePvE.CanUse(out act, skipStatusNeed: true, usedUp: true))
-				{
-					return true;
-				}
-
-				if (SpinningAxePvE.CanUse(out act, skipStatusNeed: true, usedUp: true))
-				{
-					return true;
-				}
-
-				if (MistralAxePvE.CanUse(out act, skipStatusNeed: true, usedUp: true))
-				{
-					return true;
-				}
-
-				if (AvalancheAxePvE.CanUse(out act, skipStatusNeed: true, usedUp: true))
-				{
-					return true;
-				}
-			}
-
-			if (!IsLastAction(true, PartingBlowPvE) && !trickHeld)
-			{
-				if (TrickPvE.CanUse(out act))
-				{
-					return true;
-				}
-			}
-		}
 
 		// B0: what the active horn spends One with Nature on, as far as the player has it.
 		var nature = EffectiveNature((HornOrder)ActiveBattlehorn);
@@ -830,11 +726,6 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 					return true;
 				}
 			}
-		}
-
-		if (Finisher(skipStatusNeed: true, out act))
-		{
-			return true;
 		}
 
 		if (ShieldChargeFree && ShieldChargePvE.CanUse(out act, usedUp: CurrentPet != BeastmasterPet.None))

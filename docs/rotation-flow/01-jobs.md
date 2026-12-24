@@ -85,9 +85,9 @@ nicht, und RSR schreibt keine Zeile dazu.
 | Sicherheit vor Schaden (CLAUDE.md, „Spielweise“) | In der Gefahr ruft RSR zuerst einen Begleiter, der heilt oder schützt, und hält ihn, solange du ohne ihn vor der Entlastung fällst | „Was gilt“, B2; A636, A639, A642 | A624, A636; `bst_horn_model.py` | Mitschnitt mit Beastmaster: nach einem LP-Verlauf in der Gefahr (LP des Ziels in den Zeilen 21 und 22 auf ihn) ist der nächste Ruf eines Horns der eines Begleiters, der heilt oder schützt (Name des Begleiters in Zeile 03) |
 | Text der Einstellung „Only use damaging gap closers within this distance" bindet | Kein Ansturm über die Einstellung hinaus, außer von Hand, Vorwärts-Befehl, Countdown | W2 | A486; Konzept 03, „Abstand für Sprungangriffe“ | Abstand zwischen Spieler und Ziel aus den Positionsfeldern jeder Zeile 21 eines Ansturms gegen die Einstellung; von Hand gedrückt trennt der Mitschnitt nicht |
 | „ansturm unter 3y nutzen, auf den gegner in der mitte der gruppe“ (04.11.2026, Entscheidung B) | Schildansturm bis 3 y auf das Ziel, dessen 6 y die meisten Gegner erreichen; eine Ladung bleibt für den Weg zum nächsten Rudel | W5 | A524, A529, A1529 | Haltezeile |
-| keine eigene; sein Auftrag vom 02.11.2026 | Zweig 2 schließt nie weniger absichtliche Glieder als die feste Reihenfolge | „Kompass: Dressur und Axt im Uhrzeigersinn“ | A487; `bst_compass_model.py` | Mitschnitt mit Beastmaster: die Folge der Zeilen 21 von Dressur und Axt mit den Herzen (Zeilen 26 und 30) je Kompass; Zahl der absichtlichen Glieder gegen die feste Reihenfolge in `bst_compass_model.py` |
-| keine eigene (A885) | Rally und Rallying Cheer tragen eine Kette über mehr als eine Kombo | „Ketten: Rally und Rallying Cheer tragen die Kette weiter“ | A886 | Spurzeile „bst chain: …“, Vorhersage `bst-chain-carried` (`predictions/2026-11-18.json`) |
-| „aufbau einer richtigen umfassenden schadensrotation so wie bei anderen jobs“ (18.11.2026) | Die Äxte warten auf einen Abschluss, wenn 1.200 · n + K > 1.000 + 2,5 · K und das Rudel lange genug lebt | „Die Rotation als Ganzes: Wann die TP in Äxte gehen und wann in den Abschluss“ | A889 | Spurzeile „bst finisher: axes held …“, Vorhersage `bst-finisher-hold-line-form` (ebenda) |
+| keine eigene; sein Auftrag vom 02.11.2026 | Die Axt vor der Dressur schließt nie weniger absichtliche Glieder als die feste Reihenfolge | „Kompass: Dressur und Axt im Uhrzeigersinn“ | A487; `bst_compass_model.py` | Mitschnitt mit Beastmaster: die Folge der Zeilen 21 von Dressur und Axt mit den Herzen (Zeilen 26 und 30) je Kompass; Zahl der absichtlichen Glieder gegen die feste Reihenfolge in `bst_compass_model.py` |
+| keine eigene (A885) | Rally und Rallying Cheer tragen eine Kette über mehr als eine Kombo | „Ketten: Rally und Rallying Cheer tragen die Kette weiter“ | A886, A1533 | Spurzeile „bst tp: …“, Vorhersage `bst-tp-second-combo` |
+| „aufbau einer richtigen umfassenden schadensrotation so wie bei anderen jobs“ (18.11.2026) | Von zwei Fertigkeiten einer Kombo schließt die stärkere; die TP bringen auf jeder Stufe mehr Potenz als „Äxte ab 100 TP“ | „Die Rotation als Ganzes: Wohin die TP gehen“ | A1533; `.github/tools/tpplan` | Mitschnitt mit Beastmaster: Kombos (Aktionen 44910 bis 44916) nach der Fertigkeit, die sie schließt; Vorhersage `bst-tp-familiar-closes` |
 | keine eigene | Eine bereite Aktion wartet nur aus den zugeordneten Teilgründen | „Bereit, aber nicht genutzt im Crucible“ | A869, A1024 | Vorhersagen `bst-horn-refused-by-condition`, `bst-axe-refused-by-condition` (`predictions/2026-12-06.json`) |
 
 **Schadensregeln**, aus dem Abgleich mit The Balance (Konzept 14) und WrathCombo (Konzept 15)
@@ -2784,7 +2784,7 @@ A507, A508):
 - *Brechende Welle* (Quelling Wave, 44900): Wert, Reichweite und Platz hinter der Axtkombo unter
   „Bestienkönnen nach Borgen“, *Brechende Welle*.
 - `OwnHitWatch` misst auch beim Beastmaster den Schaden je Potenz (A507; Smash Axe nennt eine bedingungslose Potenz);
-  die Regel „Die Rotation als Ganzes“ liest ihn für den Wert einer Kombo.
+  gelesen wird er für den Wert der Ausrüstung im Crucible (Konzept 21).
 
 **Anfreunden und Analysieren** (seine Frage vom 02.11.2026, ob sich vor dem Tod eines Gegners prüfen lässt, ob man sich
 mit ihm anfreunden kann, und das Talent dann so einsetzen, dass es wahrscheinlich gelingt; A483):
@@ -3322,7 +3322,7 @@ ofnature/Daedalus e3a16de vom 01.11.2026, GPL-3.0 und LGPL-3.0). Alle Werkzeugqu
   Einfrieren, Verwundbarkeit, Gruppenstärkung) – daraus C1 bis C3 unter „Was gilt" (A491). Geprüft ohne Defekt: Daedalus
   wartet nach der Dressur, bis die Aktion des Begleiters gelandet ist, weil eine sofort folgende Axt sonst vor ihr
   auflöst und die Kombo verkehrt herum schließt; in RSR verlangt die Axt nach der Dressur das Herz, das erst die
-  gelandete Dressur gibt (`StatusNeed`, Zweig 1 des Kompasses). Anfreunden: Daedalus markiert etwa 20 s vor dem
+  gelandete Dressur gibt („Die Rotation als Ganzes: Wohin die TP gehen“). Anfreunden: Daedalus markiert etwa 20 s vor dem
   geschätzten Tod; für RSR verworfen unter A2, „Verworfen“ (noch mehr LP beim Markieren).
 - *BeastmasterAssist* (Anzeige, keine Automatik): Empfehlungen zu den Aktionen der Kinships (Soul Crush, Scouring Ash,
   Vileskin, Scaleskin, Beastskin, Seedsower, Quelling Wave); RSR setzt alle schon ein. Neu wäre nur „TP für die
@@ -3358,8 +3358,9 @@ Beastmaster noch, nicht alle Fähigkeiten stehen am Anfang zur Verfügung.
   gibt ihr eigenes Herz; jede Fertigkeit nach der ersten schließt also eine weitere Kombo, solange keine Lücke über 7 s
   entsteht. Im Uhrzeigersinn (Volant → Rampant → Durant → Eldritch → Volant) ist es eine absichtliche Kombo
   („greater additional damage"), dazu leuchtet Sunstrider oder Moonstalker; Sunstrider mit Moonstalker ist die Kombo
-  Universality. Die Kettenzahl erhöht den Zusatzschaden. Wie viel Zusatzschaden eine Kombo bringt, nennt kein Wirktext;
-  die Kombo-Aktionen (44910–44916) haben keinen. Eine Kombo mit einer Fertigkeit des Begleiters gibt einen Stapel
+  Universality. Die Kettenzahl erhöht den Zusatzschaden. Wie viel eine Kombo bringt, nennt kein Wirktext – die
+  Kombo-Aktionen (44910–44916) haben keinen –; gemessen steht es unter „Ketten: Rally und Rallying Cheer tragen die Kette
+  weiter“. Eine Kombo mit einer Fertigkeit des Begleiters gibt einen Stapel
   Natural Instinct (ab Stufe 40, Wild Heart IV), eine mit einer eigenen einen Stapel Mastered Instinct (ab Stufe 28,
   Wild Heart III; xivapi Trait 693, 694, 16.12.2026). Rally (Stufe 28) gibt 40 TP plus 70 je Mastered Instinct, Rallying
   Cheer (Stufe 40) 30 Begleiter-TP plus 70 je Natural Instinct; je 120 s, ab Stufe 42 (Rally) und 48 (Rallying Cheer)
@@ -4397,20 +4398,18 @@ W2 nichts; die Wahl von W3 schreibt keine Zeile, sie ist ohne Bewegung gleichwer
 
 **Kompass: Dressur und Axt im Uhrzeigersinn** (A487).
 
-*Was gilt (ohne Option)* (`BST_Reborn.AttackAbility`):
-- Zweig 1, wenn Mastered Instinct fehlt (deine Axt soll schließen): Dressur, dann die Axt, deren Bedingung das
-  stehende Herz ist – also die im Uhrzeigersinn folgende. Absichtlich.
-- Zweig 2, wenn Natural Instinct fehlt (der Begleiter soll schließen): eine Axt, danach die Dressur. Die Axt ist die,
-  die den Kompass im Uhrzeigersinn hält:
-  - Steht ein Herz, die Axt, die ihm folgt (ihre Bedingung ist dieses Herz).
-  - Steht keines, die Axt vor der Affinität der Dressur, damit die Dressur danach absichtlich schließt: vor Eldritch
-    Mistral, vor Volant Spinning, vor Rampant Gale, vor Durant Avalanche.
-  - Fehlt diese Axt (Stufe), oder ist die Affinität unbekannt (kein Katalog), die feste Reihenfolge.
-  - Kosten wie in fester Reihenfolge: eine Axt, dieselben TP, dieselbe Abklingzeit; nur welche der vier.
+*Was gilt:* Wann eine Axt geht, entscheidet „Die Rotation als Ganzes: Wohin die TP gehen“. Welche der vier geht,
+entscheidet der Kompass (`BST_Reborn.CompassAxe`):
+- Steht ein Herz, die Axt, die ihm im Uhrzeigersinn folgt (ihre Bedingung ist dieses Herz). Sie schließt absichtlich.
+- Steht keines, die Axt vor der Affinität der Dressur, damit die Dressur danach absichtlich schließt: vor Eldritch
+  Mistral, vor Volant Spinning, vor Rampant Gale, vor Durant Avalanche.
+- Fehlt diese Axt (Stufe), oder ist die Affinität unbekannt (kein Katalog), die feste Reihenfolge Gale, Spinning,
+  Mistral, Avalanche.
+- Kosten wie in fester Reihenfolge: eine Axt, dieselben TP, dieselbe Abklingzeit; nur welche der vier.
 
 *Grund:* Mechanik unter „Was der Beastmaster hat“, *Kombos*. In der festen Reihenfolge Gale, Spinning, Mistral,
-Avalanche würde Zweig 2 nur zufällig absichtlich: nach Gale nur mit einem Rampant-Begleiter, und Gale selbst nur nach
-einem Eldritch-Herz. Die Dressur trägt die Affinität ihres Begleiters, im Tooltip „Instinctual Affinity" (Digest:
+Avalanche schlösse die Dressur nur zufällig absichtlich: nach Gale nur mit einem Rampant-Begleiter, und Gale selbst nur
+nach einem Eldritch-Herz. Die Dressur trägt die Affinität ihres Begleiters, im Tooltip „Instinctual Affinity" (Digest:
 Eldritch). Die Faktoren der Werkzeugquelle und die gemessenen Werte stehen unter
 „Ketten: Rally und Rallying Cheer tragen die Kette weiter“.
 
@@ -4420,125 +4419,123 @@ eines mehr (ohne Herz und Gale als Starter waren es nur bei einem Rampant-Beglei
 nicht mit fehlenden Äxten.
 
 *Verworfen:*
-- Zweig 1 umdrehen (erst die Axt, die dem Herz folgt, dann die Dressur): gleiche Erwartung an absichtlichen Gliedern
-  (eines sicher, eines zu einem Viertel), aber ein anderer Stapel – kein Gewinn, belegt durch dasselbe Modell.
 - Die Dressur zurückhalten, bis sie absichtlich schließt: Die Kette bricht nach 7 s. Absichtlich statt
   instinktiv bringt nach der Werkzeugquelle 1,5 statt 1,2, also ein Viertel mehr auf diese eine Kombo; wartet die Dressur
   länger, als das Herz steht, verliert sie dafür ihren Kettenplatz (Faktor bis 3,0) *[Schätzung, ab der dritten Kombo Faktoren des Wikis]*.
 - Eine Tabelle der 50 Affinitäten (WrathCombo): Der Tooltip hat sie.
 
-*Gegenhypothesen:* Kein Gewinn, weil der Unterschied klein ist? Den Betrag nennt kein Wirktext (Werkzeugquelle:
-absichtlich 1,5 statt instinktiv 1,2); die Regel kostet nichts und verliert nirgends. Option falsch? Eine feste
+*Gegenhypothesen:* Kein Gewinn, weil der Unterschied klein ist? Gemessen ist absichtlich 1,5 statt instinktiv 1,2, ein
+Viertel mehr Zusatzschaden; die Regel kostet nichts und verliert nirgends. Option falsch? Eine feste
 Reihenfolge, die immer mit Gale beginnt, wäre nur bei Rampant-Begleitern gleich gut, sonst schlechter (im Modell in 12
 von 20 Fällen mindestens ein absichtliches Glied weniger). Ausgeliefert, und nichts ändert sich? Mit einem
 Rampant-Begleiter ist Gale auch in fester Reihenfolge die richtige Axt; ohne Katalog gilt die feste Reihenfolge.
 
-**Ketten: Rally und Rallying Cheer tragen die Kette weiter** (A886).
+**Ketten: Rally und Rallying Cheer tragen die Kette weiter** (A886, A1533). Das Gesetz der Kombos, auf dem
+„Die Rotation als Ganzes: Wohin die TP gehen“ rechnet.
 
-*Was gilt* (Option „Keep Rally and Rallying Cheer to carry a combo chain on", ab Werk an):
-- *In der Kette* – ein Herz, Sunstrider oder Moonstalker steht noch länger als ein GCD: Kann weder die Dressur
-  (Begleiter-TP ab 100) noch eine Axt (TP ab 100) folgen, kommt Rallying Cheer, wenn seine TP die des Begleiters auf 100
-  heben und die Dressur vor dem Ende des Herzens bereit ist; sonst Rally, wenn seine TP deine auf 100 heben und die Äxte
-  bereit sind. Die folgende Fertigkeit schließt die nächste Kombo. Kann die Dressur oder eine Axt ohnehin folgen, wartet der Auffüller: Vorher eingesetzt, gingen seine TP in diese eine Fertigkeit statt in eine weitere Kombo.
-- *Sonst* – außerhalb einer Kette und in einer Kette, die keiner der beiden trägt – warten beide, außer ihre Stapel sind voll (drei): Dann ginge der Stapel der nächsten Kombo verloren, und sie füllen sofort auf, sobald ihre TP die Seite auf 100 bis 250 heben (darüber verfiele der Rest); Rally so nur unter Stufe 50.
-- *Rally ab Stufe 50* geht, wenn drei Mastered Instinct stehen und Sunstrider oder Moonstalker leuchtet, gleich ob eine Kette steht: 40 + 3 · 70 = 250 TP für den Abschluss, der die Kombo zu Universality schließt.
+*Was gilt:* Zusatzschaden einer Kombo = Kombofaktor · Kettenfaktor · Schaden der Fertigkeit, die sie schließt, auf dem
+Ziel allein.
+- Kombofaktor: instinktiv 1,2, absichtlich 1,5, Universality 2,0.
+- Kettenfaktor nach dem Platz in der Kette: 1,0, 1,5, 2,0, 2,5 und ab dem fünften 3,0. Gemessen sind die ersten beiden
+  Plätze; die übrigen nennt nur das Community-Wiki („Beastmaster“, abgerufen 18.11.2026).
+- *Gemessen* (zehn Mitschnitte des Beastmasters, 02. bis 21.12.2026; 426 von 427 Kombos mit Schaden auf drei Stellen):
+  1,2, 1,5 und 2,0, als zweite Kombo der Kette 1,8, 2,25 und 3,0, samt dem kritischen oder direkten Treffer der
+  schließenden Fertigkeit. Eine Kombo hat also keinen eigenen festen Wert: Sie ist so stark wie ihr Abschluss.
+- *Auffüller:* Rally und Rallying Cheer geben TP, während ein Herz steht; die Fertigkeit, die sie freigeben, schließt
+  die nächste Kombo der Kette. Wie viele TP sie geben, liest RSR je Aktion aus dem Wirktext der laufenden Fassung
+  (`ActionTooltip`, `RestoredByStacks`).
 - *Für die Heilung ohne Kette:* In der Gefahr geht Rallying Cheer auch außerhalb einer Kette, wenn es die Dressur eines
   heilenden Begleiters freigibt (B2, „Heilung und Schutz vor Schaden und TP“).
-- Wie viele TP Rally und Rallying Cheer geben, liest RSR je Aktion aus dem Wirktext der laufenden Fassung
-  (`ActionTooltip`, `RestoredByStacks`).
-- *Auch für die neun Begleiter, deren Dressur von 450 auf 1.500 steigt* (A1261): Sammeln brächte bei ihnen erst ab drei
-  bis vier getroffenen Gegnern mehr (unter „Falsifikation“, (2)). Ihre Dressuren reichen höchstens 9 y, eine trifft ein
-  einzelnes Ziel; gemessen trifft eine Fläche von 8 y bei drei Gegnern 1,85, bei vieren 2,60 (B5, *Flächen treffen nicht
-  das ganze Rudel*).
 
-*Grund:* Mechanik unter „Was der Beastmaster hat“ (Äxte, Dressur, Kombos, Rally und Rallying Cheer).
-- *Werkzeugquelle* (Community-Wiki „Beastmaster", abgerufen 18.11.2026; kein Wirktext nennt Beträge): Die Kombo zählt
-  1,2-fach (instinktiv), 1,5-fach (absichtlich), 2,0-fach (Universality), mal 1,0, 1,5, 2,0, 2,5 und ab der fünften 3,0
-  nach ihrem Platz in der Kette.
-- *Gemessen* (zehn Mitschnitte des Beastmasters, 02. bis 21.12.2026; 426 von 427 Kombos mit Schaden auf drei
-  Stellen): Der Zusatzschaden ist Faktor mal Schaden der Fertigkeit, die die Kombo schließt, auf dem Ziel – samt ihrem
-  kritischen oder direkten Treffer. Instinktiv 1,2, absichtlich 1,5, Universality 2,0; als zweite Kombo der Kette dazu
-  1,5-mal (1,8, 2,25, 3,0). Weitere Kettenplätze kamen nicht vor. Eine Kombo hat also keinen eigenen festen Wert: Sie ist
-  so stark wie ihr Abschluss.
-- *Gemessen* (seine Mitschnitte vom 11. und 14.11.2026, Aktionen 44910 bis 44916; je Kombo eine Zeile ohne und 2,1 s
-  später eine mit Wirkung): 58 und 43 Kombos, jede Kette genau eine; die nächste kam 26 bis 150 s später. Rallying Cheer
-  und Rally gingen vor die Dressur und die Axt derselben ersten Kombo. Kombos trugen am 14.11. 5,1 und 7,0 % des
-  Schadens von Spieler und Begleiter.
-- *Warum die Auffüller warten:* Setzt RSR Rallying Cheer, sobald seine TP mit denen des Begleiters 100 bis 250 ergeben,
-  füllt es die Seite einer Kombo auf, die ohnehin kommt; seine TP gehen in eine stärkere Axt oder Dressur derselben
-  Kombo. Die Axt und 41 der 50 Dressuren verlieren nichts, wenn dieselben TP auf zwei Einsätze verteilt werden: Ihre
-  Potenz ist an beiden Enden proportional zu den TP (Axt 4 je TP; Dressur 5 je TP; zwei Äxte zu 100 TP 800 wie eine zu
-  200), sofern sie dazwischen linear steigt – das sagt kein Wirktext, der nur den Höchstwert nennt, und gemessen ist nur
-  der Wert bei rund 100 TP *[Annahme]*. Neun Dressuren steigen von 450 auf 1.500 (4,5 je TP bei 100, 6 bei 250; xivapi
-  v2, 17.12.2026): Bei ihnen bringen zwei Einsätze zu 100 TP 900 je getroffenem Gegner, einer zu 200 TP bei linearem
-  Verlauf 1.150. Getrennt schließt jeder Einsatz eine weitere Kombo mit dem höheren Kettenfaktor.
-- *Im Kampf* (Brett 1, ein Kampf von 90 s, mit einem Stapel Natural Instinct aus einer früheren Kombo): Ohne die Regel
-  Cheer, Rally, Dressur, Axt – eine Kombo zum Faktor 1,0, die nächste 30 s später. Mit ihr Dressur, Axt (Kombo 1, Faktor
-  1,0), Cheer, Dressur (Kombo 2, 1,5), Rally, Axt (Kombo 3, 2,0): dieselben TP, drei Kombos statt einer, 4,5-facher statt
-  einfacher Kombowert in diesem Fenster *[Schätzung, aus den Faktoren des Wikis]*. Ohne Stapel gibt Cheer nur 30 TP, und
-  die zweite Dressur fehlt: Rally (40 plus 70 aus Kombo 1) trägt dann eine zweite Axt, zwei Kombos, 2,5-fach.
-- *Verworfen:* Daedalus' feste Folge der Stufe 50 („beast → you → Rallying Cheer → beast → Rally → finisher"). Sie ist
-  ein Fall dieser Regel, wenn Rally den Abschluss trägt; die Regel gilt dazu auf jeder Stufe und in jeder Reihenfolge.
-  Ebenso verworfen: TP zurückhalten, um zwei Äxte hintereinander zu setzen – eine Axt verbraucht alle TP.
-- *SWOT:* Stärke: höherer Kettenfaktor aus denselben TP, auch mehr Natural und Mastered Instinct. Schwäche: Wartende
-  Auffüller fehlen dem nächsten Paar; kommt binnen ihrer Abklingzeit (90 s ab Stufe 42 und 48) keine Kette, verfallen ihre Einsätze nicht, sie warten nur.
-  Chance: lange Kämpfe, in denen Rally und Cheer alle 90 s eine Kette tragen. Bedrohung: Die Faktoren stammen aus dem Wiki, nicht aus
-  einem Wirktext – deshalb die Option.
-- *Falsifikation:* (1) Kein Defekt, weil RSR schon Kombos schließt? Die Mitschnitte zeigen keine einzige zweite Kombo in
-  einer Kette. (2) Option falsch, weil eine stärkere Axt mehr bringt? Für die Axt und 41 Dressuren nicht (proportional,
-  dazwischen linear angenommen). Für die neun Dressuren von 450 bis 1.500 hält die Gegenthese: Je 250 Begleiter-TP
-  bringt Sammeln 375 Potenz je getroffenem Gegner mehr und kostet 1,5 Kombos; ab drei bis vier Gegnern (K rund 715 bis
-  920, „Die Rotation als Ganzes: Wann die TP in Äxte gehen und wann in den Abschluss“) überwiegt das Sammeln
-  *[Schätzung]*. So viele treffen sie in Rudeln bis vier Gegner nicht (unter *Was gilt*). (3) Ausgeliefert, und nichts ändert sich? Wenn Rally
-  und Cheer nie bereit sind, solange ein Herz steht – die Spur zeigt es: „bst chain: …" je Auffüllen in einer Kette mit
-  der Kettenzahl; die Vorhersage dazu steht in `predictions/2026-11-18.json`.
+*Folge für die Reihenfolge:* Von zwei Fertigkeiten, die eine Kombo bilden, eröffnet die schwächere, und die stärkere
+schließt. Beispiel mit 100 eigenen TP (Axt 400) und 200 Begleiter-TP (Dressur rund 1.000): Axt, dann Dressur bringt
+400 + 1.000 + 1,5 · 1.000 = 2.900; Dressur, dann Axt 1.000 + 400 + 1,5 · 400 = 2.000 *[Schätzung: Dressur zwischen 500
+und 1.250 linear]*. Gemessen lag die schwächere Fertigkeit in 74 % der Paare auf der Seite der Axt.
 
-**Die Rotation als Ganzes: Wann die TP in Äxte gehen und wann in den Abschluss** (A889; seine Vorgabe vom 18.11.2026:
-„aufbau einer richtigen umfassenden schadensrotation so wie bei anderen jobs“).
+**Die Rotation als Ganzes: Wohin die TP gehen** (A1533; seine Vorgabe vom 18.11.2026: „aufbau einer richtigen
+umfassenden schadensrotation so wie bei anderen jobs“).
 
-*Was gilt* (Option „Hold the axes for a finisher on a pack while it is worth more", ab Werk an; ab Stufe 50, wo es die
-Abschlüsse gibt):
-- *Wert je 250 TP:* Mit Äxten bringen sie 2,5 Äxte zu je 400 Potenz und 2,5 Kombos, mit dem Abschluss 1.200 auf jeden
-  der n Gegner und eine Kombo. Die Äxte warten, wenn 1.200 · n + K > 4 · 250 + 2,5 · K; K ist der gemessene Wert einer
-  Kombo in Potenz (ihr mittlerer Schaden durch den gemessenen Schaden je Potenz, `OwnHitWatch`). Mit den Werten vom
-  14.11. (Kombo 558 bis 716 Schaden bei rund 0,78 Schaden je Potenz – Smash Axe 125 bei 160, Shieldsplitter 463 bei 600 –,
-  also K rund 715 bis 920) lohnt das ab zwei Gegnern, knapp; ab K über 933 erst ab drei *[Schätzung]*. Die Zahlen kommen aus den Wirktexten der laufenden
-  Fassung (Potenz, TP-Kosten), K aus der Messung; vor der ersten gemessenen Kombo gilt die Regel nicht.
-- *Zeit:* Nur wenn das Rudel länger lebt (`PackTimeToKill`) als die TP bis 250 brauchen, beim gemessenen TP-Gewinn je
-  Sekunde. Sonst gingen Äxte verloren, und das Rudel fiele ohne Abschluss.
-- *Gezählte Gegner* (A1261): n zählt nur Gegner im Umkreis, deren eigene gemessene Fallzeit länger ist als die Zeit bis
-  250 TP; ein Gegner ohne Messung zählt mit. Ein Rudel fällt nacheinander: Leben nach 40 s von dreien noch einer bis zwei
-  *[Schätzung]*, bringt der Abschluss 1.200 bis 2.400 statt 3.600, und jede übersprungene Axt war eine Kombo. *Preis:* Die
-  Fallzeit nimmt an, dass der Schaden sich weiter verteilt wie bisher; konzentriert sich die Gruppe auf ein Ziel, leben
-  die übrigen länger, und eine Axt geht, wo der Abschluss mehr gebracht hätte.
-- *Während des Wartens* wartet auch die Dressur, damit sie sich mit dem Abschluss zur Kombo paart, außer die TP des
-  Begleiters stehen voll (250) – dann ginge mehr verloren. Eine heilende Dressur wartet in der Gefahr nicht (B2, „Heilung und Schutz vor Schaden
-  und TP“); die Äxte warten weiter.
-- *Im Kampf* (Brett 3, drei Gegner im Kreis um das Ziel, 60 s Lebenszeit, ab 100 TP; von 0 TP brauchte der Abschluss
-  rund 67 s, länger als das Rudel lebt): Ohne die Regel alle 27 s eine Axt (400) mit Kombo, je Ziel nur eines. Mit ihr
-  nach etwa 40 s ein Abschluss: 1.200 auf alle drei und eine Kombo, 3.600 + K statt 1.000 + 2,5 · K aus denselben TP
-  (mit K 715 bis 920 rund 4.300 bis 4.500 statt 2.800 bis 3.300 Potenz) *[Schätzung]*.
+*Was gilt* (`BeastmasterTPPlan`, `BST_Reborn.SpendTP`): In jedem Webeplatz spielt RSR zwei Spielweisen mit den TP, die
+jetzt stehen, nach dem Gesetz der Kombos bis zum Ende ihrer Kette durch und nimmt den ersten Schritt der besseren. Ein
+Schritt ist Axt, Abschluss, Dressur, Rally, Rallying Cheer oder Warten.
+- *Für die Kombo von jetzt:* Die schwächere Fertigkeit eröffnet, sobald beide Seiten 100 TP haben, die stärkere
+  schließt; fehlen einer Seite danach die TP, trägt ein Auffüller die Kette weiter. Steht deine Leiste ab Stufe 50 bei
+  250, geht der Abschluss.
+- *Für die Auffüller:* Es schließt die Seite, der noch Stapel fehlen; eine volle Seite füllt auf, sobald nichts davon
+  verfällt, Rally ab Stufe 50 erst unter Sunstrider oder Moonstalker, damit der Abschluss Universality schließt.
+- *Eine volle Leiste wartet nie:* Gäbe die Rechnung Warten, geht mit 250 eigenen TP die Axt, mit 250 Begleiter-TP die
+  Dressur. Was darüber hereinkommt, verfiele.
+- *Ohne Begleiter:* Axt oder Abschluss, sobald die TP reichen, Rally, wo nichts verfällt. Kommt gerade kein Begleiter,
+  steht aber ein anderes Horn bereit, zählt er als unterwegs, und die Axt wartet auf ihn.
+- *Nach der Dressur* wartet jede TP-Aktion, bis ihr Herz da ist, höchstens einen GCD: Das Herz kommt erst mit ihrem
+  Treffer, und eine Axt davor schlösse keine Kombo oder nähme der Dressur ihren Platz. Gemessen (517 Dressuren, 27
+  Mitschnitte bis 22.12.2026): 1,25 s nach dem Druck im Median, 2,2 s in 90 % der Fälle.
+- *Geht der Schritt nicht* – du stehst außer Reichweite, oder der Begleiter ist verhindert –, wartet RSR einen GCD und
+  nimmt dann die andere Seite. Eine Kombo Verzug kostet weniger als eine volle Leiste.
+- *Was die Rechnung nicht fragt,* weil es im Modell höchstens ein bis zwei Prozent der TP-Potenz ändert: die Restzeit des
+  Kampfes, den TP-Gewinn je Sekunde, die Zahl der Gegner um das Ziel und wie viel mehr Schaden ein Begleiter je Potenz
+  macht (gemessen rund 1,36- bis 1,4-mal so viel).
+- *Rang unter den übrigen Aktionen:* Die TP gehen zuerst, dann Schildansturm auf ein Rudel, Entfesseln, Borrow und
+  Scheidender Schlag. Ein Herz steht 7 s; die übrigen verlieren durch einen Webeplatz Verzug nichts.
 
-*Grund:* Mechanik unter „Was der Beastmaster hat“ (TP der GCD-Kombo, Äxte, Abschlüsse; Wirktexte aller 32 Aktionen des
-Jobs, xivapi v2, 18.11.2026).
-- *Gemessen* (seine Mitschnitte vom 14.11.2026, ACT, Schaden auf dem Hauptziel, Median): Smash Axe 125, Shieldsplitter
-  463, Axt bei 100 TP 374 bis 416, absichtliche Kombo 568 bis 716, instinktive 558. Kombos und Äxte treffen je nur ihr
-  Ziel (nur Zeilen mit einem Ziel). Abschlüsse treffen laut Wirktext jeden Gegner im Kreis um das Ziel; gemessen ist das
-  nicht, einen Abschluss gab es in seinen Läufen nie, und ob die Kombo eines Abschlusses nur das Ziel trifft, ist
-  unbelegt.
-- *Folge:* Eine Kombo ist mehr wert als die Axt, die sie schließt. Deshalb gehen die TP in Äxte, sobald 100 stehen –
-  jeder Einsatz ist eine Kombo mehr („Ketten: Rally und Rallying Cheer tragen die Kette weiter“). Auf einem Rudel dreht
-  sich das: Ein Abschluss trifft jeden Gegner um das Ziel.
-- *Verworfen:* Immer bis 250 sparen – gegen einen Gegner verliert das 1,5 Kombos je 250 TP. Den Abschluss nur über Rally – Rally kommt auf Stufe 50 alle 90 s; in der Zeit dazwischen fallen mehrere Rudel ohne
-  Abschluss.
-- *SWOT:* Stärke: Fläche aus denselben TP. Schwäche: Fällt das Rudel früher als vorhergesagt, gehen die gesparten TP in
-  den nächsten Kampf (ob TP ohne Kampf stehen bleiben: unbelegt), und eine Kombo fällt aus. Chance: Rudel auf den
-  Brettern und in der offenen Welt. Bedrohung: Die Lebenszeit des Rudels ist eine Vorhersage; Gegner fallen oder laufen aus dem Kreis, bevor
-  250 TP stehen.
-- *Falsifikation:* (1) Kein Defekt, weil die Äxte auf Rudeln genug treffen? Sie treffen ein Ziel; der Abschluss alle.
-  (2) Option falsch, weil der Kombowert schwankt? K ist gemessen und wird mit jeder Kombo neu; die Regel vergleicht nur.
-  (3) Ausgeliefert, und nichts ändert sich? Wenn Rudel nie lange genug leben – die Spur zeigt es: „bst finisher: axes
-  held …“ je Warten, mit Gegnern, K und Zeiten; die Vorhersage steht in `predictions/2026-11-18.json`.
+*Keine Option:* Das Gesetz ist gemessen, und die Rechnung enthält beide früheren Entscheidungen – wann die Auffüller
+warten und wann ein Abschluss lohnt – als Ergebnis. Ein Schalter könnte nur die schlechtere Seite wählen.
+
+*Gerechnet* (`.github/tools/tpplan`; es übersetzt die Datei des Plugins selbst; je Stufe Kämpfe von 35 bis 300 s, ein
+Fünftel der Webeplätze anderweitig belegt), Potenz aus TP gegen die Regel „Äxte ab 100 TP, Auffüller nur für die Kette“
+bei einem, zwei und drei Gegnern:
+
+| Stufe | 1 Gegner | 2 | 3 | Einzelkämpfe, die schlechter ausgehen |
+|---|---|---|---|---|
+| 16 | +25 % | +22 % | +19 % | 2 bis 3 % |
+| 30 | +6 % | +6 % | +5 % | 9 bis 11 % |
+| 45 | +25 % | +26 % | +26 % | 6 bis 7 % |
+| 50 | +23 % | +20 % | +12 % | 8, 19 und 30 % |
+
+*Gewicht:* Äxte, Dressuren, Abschlüsse und Kombos machten 17,6 % des Schadens von Beastmaster und Begleiter aus (27
+Mitschnitte bis 22.12.2026, nur Abschnitte als Beastmaster, Stufe 50). Auf Stufe 50 sind +12 bis +23 % davon 2 bis 4 %
+des Gesamtschadens *[Schätzung]*.
+
+*Mechanik:* „Was der Beastmaster hat“ (TP der GCD-Kombo, Äxte, Dressur, Abschlüsse, Kombos, Rally und Rallying Cheer).
+- *Abschluss:* 1.200 auf jeden Gegner im Kreis um das Ziel, dazu die Kombo mit 1.200 als schließendem Schaden – nach
+  einer Dressur 1,5-mal, nach einem fertigen Paar als Universality auf Platz 2 dreimal.
+- *TP zwischen zwei Kämpfen* (27 Mitschnitte bis 22.12.2026): Nach einem Gebietswechsel – im Crucible jeder Kampf –
+  beginnen sie bei 0 (36 von 36 ersten Äxten kamen erst nach mindestens 112 im Kampf gewonnenen TP). Im selben Gebiet
+  bleiben sie mindestens teilweise stehen (17 von 195 ersten Äxten sind nur mit einem Rest erklärbar).
+
+*Verworfen:*
+- *Fester Wert je Kombo* (etwa 715 bis 920 Potenz) für die Wahl zwischen Axt und Abschluss: widerlegt durch das
+  Gesetz; der Wert folgt dem Abschluss der Kombo.
+- *Auf Rudeln für den Abschluss sparen:* Mit Halten verlor das Modell auch bei drei Gegnern gegen die Rechnung ohne
+  Halten. Die gesparten TP fehlen als Kombos, und Rally bringt den Abschluss ohnehin.
+- *Suche über alle Schrittfolgen:* Gegen einen Gegner ohne Störung besser, bei verlorenen Webeplätzen und ungenauen
+  Werten nur 4 bis 7 % über der alten Regel; dazu ein Vielfaches an Rechenzeit.
+- *Mit Restzeit und TP-Gewinn rechnen:* Je nach Stufe zwischen 2 % besser und 2 % schlechter als ohne sie.
+- *Nur eine der beiden Spielweisen:* Die Paare allein verlieren auf Stufe 30 rund 6 % gegen die alte Regel, die
+  Stapel allein sind sie.
+- *Dressur vor einem Abschluss bei voller Leiste ohne Herz:* im Modell gleich; das Warten kostet, was die Kombo bringt.
+- *Daedalus' feste Folge der Stufe 50* (Begleiter, du, Rallying Cheer, Begleiter, Rally, Abschluss): ein Fall der
+  Rechnung, wenn Stapel und TP dafür stehen.
+
+*SWOT:*
+- Stärke: Die stärkere Fertigkeit schließt; ab Stufe 45 stehen auch mehr Kombos auf dem zweiten Platz der Kette (im
+  Modell auf Stufe 50 rund 1,8-mal so viele).
+- Schwäche: Ein Paar beginnt erst, wenn beide Seiten 100 TP haben. Fällt der letzte Gegner davor, bleiben bis zu 100 TP
+  ungenutzt; das steckt in der Rechnung ab 35 s.
+- Chance: Begleiter mit Dressuren von 450 bis 1.500 schließen noch stärker.
+- Bedrohung: Bewegung und Mechanik nehmen Webeplätze. Das Modell nimmt ein Fünftel an *[Schätzung]*; dazu der Rückfall
+  auf die andere Seite.
+
+*Falsifikation:*
+1. Kein Defekt, weil RSR schon Kombos schließt? In 381 von 426 gemessenen Kombos schloss die Axt, in 74 % der Paare die
+   schwächere Fertigkeit.
+2. Option falsch, weil das Modell die alte Regel zu schlecht spielt? Es setzt auf Stufe 50 je 90 s 1,8 Dressuren, 1,8
+   Äxte und 0,34 Abschlüsse; gemessen sind 2,5, 2,1 und 0,25. Dressuren hat das Modell weniger als das Spiel, für beide
+   Regeln gleich. Widerlegt wäre die Regel, wenn der Unterschied an der Zahl der Dressuren hinge; er kommt aus der
+   Reihenfolge und besteht schon auf Stufe 16 ohne Auffüller.
+3. Ausgeliefert, und nichts ändert sich? Wenn eine Seite nie 100 TP erreicht, während die andere wartet. Die Spur zeigt
+   jeden Schritt („bst tp: …“ mit TP, Herz und Kettenplatz); Vorhersagen `bst-tp-second-combo` und
+   `bst-tp-familiar-closes`.
 
 
 **Crucible of the Unbroken:** eigenes Konzept `21-crucible.md` – Bretter, Kämpfe, Strategien K1 bis K17 und ihre

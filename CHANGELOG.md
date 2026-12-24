@@ -15,6 +15,15 @@ are not reconstructed here.
 
 ## Unreleased
 
+### Removed in RotationSolver: `BST_Reborn.KeepRefillsForChains`, `BST_Reborn.HoldAxesForFinisher`
+
+The rotation works out from the gauges when Rally and Rallying Cheer carry a chain and when a finisher is worth more, so
+neither question is left to a setting.
+
+### New in RotationSolver: `ActionTooltip.TryStatedHighestPotency`
+
+The potency an action reaches at a full gauge, where its text states one ("Potency increases up to ...").
+
 ### Removed in RotationSolver: `StatusHelper.HasSurvivingShield`
 
 Nothing in this solution called it. The same question - does a barrier still stand in some seconds - is

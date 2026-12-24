@@ -51,6 +51,7 @@ internal static partial class ActionTooltip
 	private static readonly Regex StatedFalloff = new(@"(?<value>\d{1,2})% less for all remaining enemies", RegexOptions.Compiled);
 	private const string DamageAreaText = "enemies who enter";
 	private static readonly Regex AdditionalDamageArea = new(@"Additional Effect: Creates [^.]*enemies who enter", RegexOptions.Compiled);
+	private static readonly Regex StatedHighestPotency = new(@"Potency increases up to (?<value>\d[\d,]*)", RegexOptions.Compiled);
 	private static readonly Regex StatedDuration = new(@"Duration: (?<value>\d{1,3})s", RegexOptions.Compiled);
 	private static readonly Regex StatedManaGain = new(@"(?:White|Black) Mana by (?<value>\d+)", RegexOptions.Compiled);
 	private static readonly Regex StatedDamageOverTime = new(@"(?<!Cure )Potency: (?<tick>\d[\d,]*)\s+Duration: (?<seconds>\d{1,3})s", RegexOptions.Compiled);
@@ -271,6 +272,15 @@ internal static partial class ActionTooltip
 	public static bool TryStatedPotency(uint actionId, out float potency)
 	{
 		return TryStated(actionId, StatedPotency, out potency);
+	}
+
+	/// <summary>
+	/// The potency <paramref name="actionId"/> reaches at a full gauge ("Potency increases up to 1,000 as TP nears maximum",
+	/// the Beastmaster's axes and Tricks); false when the text states none (A1533).
+	/// </summary>
+	public static bool TryStatedHighestPotency(uint actionId, out float potency)
+	{
+		return TryStated(actionId, StatedHighestPotency, out potency);
 	}
 
 	/// <summary>

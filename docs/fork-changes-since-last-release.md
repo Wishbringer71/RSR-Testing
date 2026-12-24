@@ -344,8 +344,6 @@ two misses in a row.
   item advice count only the way you are on. It also waits until you are back on the board after a fight.
 
 - **Capture is blocked only by your own Interest Captured mark**, not by another player's.
-- **Rally and Rallying Cheer wait in a chain whose side follows anyway**, as the option text says; only full stacks
-  fill at once.
 - **Snarl against status 2552 follows `Use Snarl and Challenge ...` and `Only use Snarl and Challenge on Last Horn`**,
   and spares a Snarl for the final fight like the other Snarl path.
 - **No item is bought for tokens alone while Economic Ethos stands**, and the last shop's point trades never sell a
@@ -415,7 +413,6 @@ two misses in a row.
 - A battlehorn no longer waits for the next GCD when it comes up late: the familiar out deals more than the fraction of a
   GCD it costs.
 - In a board's final fight, Final Sting now waits until shortly before the pack falls, so the Vespula fights on until then.
-- The finisher on a pack counts only the enemies that live until your TP are full.
 - A familiar poisoned so badly that it would fall is now sent off before that, so it stays available for the rest of the board; the
   Beast Potion counts the poison where no other horn is ready.
 - **Shop: "Sell and buy" now buys what it sold for.** A sale could free a slot that was then kept for spoils, and the purchase
@@ -432,6 +429,10 @@ two misses in a row.
 - A settings file from before 7.5.8.29 no longer keeps old defaults nobody chose: the three-second wait before a raise, the wait after a fight and Lucid Dreaming at 6000 MP take the current defaults. Any other value stays.
 - **Shield Charge keeps one charge for the way to the next pack.** RSR spent all three as damage, so none was left when you ran on. It now uses the others on the pack and leaves the last one to you. In the Crucible and while a boss fights, no pack follows, and every charge goes as before.
 - **Alone, you strike the more dangerous enemy first more often.** The danger of an enemy now counts over the time it fights, not from its first hit, so an enemy that has just landed its first hit no longer jumps to the front. Replaying 147 Crucible battles, you and your familiars take about 4 % less damage. Beastmaster and Blue Mage without a living tank or healer.
+- **Your TP now go where the combos hit hardest.** A combo's extra damage is a multiple of the skill that completes it, so the
+  weaker of axe and Trick now opens and the stronger completes. RSR works out from both gauges, the standing heart and the
+  recasts whether an axe, a finisher, Trick, Rally or Rallying Cheer comes next. Modelled against the rule before, your TP deal
+  5 to 26 % more, by level and number of enemies. The two settings of the old rules are gone.
 
 ## Deep dungeons
 

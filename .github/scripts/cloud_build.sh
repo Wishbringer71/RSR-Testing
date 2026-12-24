@@ -62,6 +62,8 @@ dotnet run .github/tools/initorder/SelfTest.cs
 dotnet run .github/tools/levelgates/LevelGates.cs --self-test
 dotnet run .github/tools/levelgates/LevelGates.cs RotationSolver/Rotations .github/tools/levelgates/action_levels.json \
 	.github/tools/levelgates/known.json || [ -n "${RSR_TEXTS_MAY_LACK_TRANSLATION:-}" ]
+# The Beastmaster's TP plan against the rule it replaced (concept 01, "Die Rotation als Ganzes: Wohin die TP gehen").
+dotnet run .github/tools/tpplan/TPPlan.cs --self-test
 translations=",RS008"
 [ -n "${RSR_TEXTS_MAY_LACK_TRANSLATION:-}" ] && translations=""
 dotnet build -c Release RotationSolver/RotationSolver.csproj "-p:SolutionDir=$root/" -nologo -v q \

@@ -5719,7 +5719,7 @@ fehlenden freien Platz nennt, ließe das bessere Stück liegen.
         unter dem Wert ohne. Eine Wirkung belegen sie nicht (unbelegt).
     - *Bewertung:*
       - TP: Was ein TP bringt, ist die Potenz der Hieblawine je TP ihrer Kosten, wie in Konzept 01,
-        „Die Rotation als Ganzes: Wann die TP in Äxte gehen und wann in den Abschluss“. RSR zählt im Kampf jeden
+        „Die Rotation als Ganzes: Wohin die TP gehen“. RSR zählt im Kampf jeden
         TP-Gewinn, auf den Wert ohne getragenen TP-Aufbau zurückgerechnet. Die TP je Sekunde eines Satzes sind die
         Gewinne mit seinem TP-Aufbau, abgerundet wie im Spiel, und die Erholungen: Kombos je Sekunde ×
         Chance × gemessene Rate × 100 TP mit TP-Aufbau. Bis zu fünf erwarteten Erholungen gilt die Chance des Wirktexts
