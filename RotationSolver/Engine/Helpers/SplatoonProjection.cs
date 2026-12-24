@@ -137,6 +137,60 @@ internal static class SplatoonProjection
 		}
 	}
 
+	// The actions RSR keeps out of the projection for the length of a cast (A1479); by id, so that an entry Splatoon saved
+	// while it unloaded is found again after a reconnect.
+	private static readonly List<uint> _silenced = [];
+
+	/// <summary>Keeps the action out of the projection until <see cref="ReleaseEnded"/> finds no caster of it.</summary>
+	internal static void Silence(IBattleChara caster, uint actionId, uint territory)
+	{
+		if (Block(caster, actionId, territory))
+		{
+			_silenced.Add(actionId);
+		}
+	}
+
+	/// <summary>Takes the actions of <see cref="Silence"/> that none of <paramref name="casters"/> casts out of the blacklist.</summary>
+	internal static void ReleaseEnded(List<IBattleChara>? casters)
+	{
+		if (_silenced.Count == 0 || Config() is not { } config || _actions?.GetValue(config) is not IList list || _entryAction == null)
+		{
+			return;
+		}
+
+		for (var i = _silenced.Count - 1; i >= 0; i--)
+		{
+			var action = _silenced[i];
+			if (casters != null && Casts(casters, action))
+			{
+				continue;
+			}
+
+			for (var at = list.Count - 1; at >= 0; at--)
+			{
+				if (list[at] is { } entry && _entryAction.GetValue(entry) is uint id && id == action)
+				{
+					list.RemoveAt(at);
+				}
+			}
+
+			_silenced.RemoveAt(i);
+		}
+	}
+
+	private static bool Casts(List<IBattleChara> casters, uint actionId)
+	{
+		for (var i = 0; i < casters.Count; i++)
+		{
+			if (casters[i] is { } c && c.IsValid() && c.IsCasting && c.CastActionId == actionId)
+			{
+				return true;
+			}
+		}
+
+		return false;
+	}
+
 	private static object? Config()
 		=> Bind() && _config != null ? _config.GetValue(Splatoon.Instance) : null;
 

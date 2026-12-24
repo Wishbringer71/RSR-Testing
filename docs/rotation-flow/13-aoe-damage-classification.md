@@ -919,7 +919,18 @@ widerspricht ihr. In dieser Reihenfolge:
    gewirkt wird, mit Gebiet, Gegner-Id, Namens-Id und Modell wie Splatoons eigener Knopf. Das geschieht nur für Wirken
    mit Omen; die Sperre nimmt deshalb nie die einzige Anzeige weg, die Markierung des Spiels bleibt.
 2. *Kreis oder Linie ohne Omen:* Es zeichnet die erste Quelle, die es zeichnet:
-   - *BossMod*, wenn ein Modul läuft und „Enable projecting radar into the 3D world“ an ist (gelesen über BossMods Schnittstelle `Configuration`, neu nur, wenn `Configuration.LastModified` sich ändert): Dann zeichnet RSR im ganzen Modulkampf keinen Kreis und keine Linie ohne Omen und überlässt sie dem Modul. Das Modul kennt die Form aus Mitschnitten, auch wo das Wirken anders trifft, als sein Blatt sagt. *Offen, mit Preis* (TODO, „Flächenanzeige: Abstimmung mit BossMods Anzeige in der Welt“): Ziel ist das Weichen nur für die Wirken, die das Modul zeichnet – eines, das es nicht kennt, zeichnete die nächste Quelle –, und eine Sperre der Wirken des Moduls in Splatoons Projection, solange es läuft; RSR kann Splatoon nur über die Sperrliste stillen (A921). Preis bis dahin: in einem Modulkampf keine Anzeige von RSR für Wirken, die das Modul nicht kennt, und bei eingeschalteter Projection zwei Formen, wo das Modul vom Blatt abweicht.
+   - *BossMod*, wenn ein Modul läuft, das die Aktion kennt, und „Enable projecting radar into the 3D world“ an ist
+     (gelesen über BossMods Schnittstelle `Configuration`, neu nur, wenn `Configuration.LastModified` sich ändert): Dann
+     zeichnen weder RSR noch Splatoon dieses Wirken. Das Modul kennt die Form aus Mitschnitten, auch wo das Wirken anders
+     trifft, als sein Blatt sagt. *Kennen* heißt: Die Aktion steht in der Aktionsliste des Moduls – dem Aufzählungstyp
+     `AID` im Namensraum des laufenden Moduls, den RSR je Modul einmal aus BossMods geladenem Programm liest. Listet das
+     Modul sie, ohne sie zu zeichnen, ist auch das sein Urteil („BossModReborns Anzeige in der Welt“), und niemand
+     zeichnet. Eine Aktion, die nicht in der Liste steht, zeichnet die nächste Quelle. Ist die Liste nicht lesbar,
+     überlässt RSR dem Modul jedes Wirken und sperrt bei Splatoon nichts.
+   - *Splatoon schweigt solange:* Zeichnet die Projection hier, trägt RSR eine Aktion ohne Omen, die das Modul kennt, für
+     die Dauer ihres Wirkens in Splatoons Sperrliste ein – jede Form, auch Kegel und Ringe – und nimmt sie danach wieder
+     heraus. Ein Eintrag, den er selbst gesetzt hat, bleibt. Beendet sich Splatoon mitten im Wirken, speichert es den
+     Eintrag; RSR nimmt ihn nach dem erneuten Verbinden heraus.
    - *Splatoons Projection*, wenn sie an ist und das Gebiet nicht gesperrt hat: Sie zeichnet Kreise und Linien wie RSR,
      bis auf Kreise auf einem Ziel: dort ohne dessen Trefferkreis, rund 0,5 Yalm kleiner („Splatoons Projection am
      Quelltext“); welches Maß das Spiel trifft, ist unbelegt. RSR zeichnet dann nur die Kreise, die Splatoon wegen ihrer Größe auslässt (Reichweite ab
@@ -976,12 +987,15 @@ stammen vom 19.11.2026 (A921, A922), an allen 19 Mitschnitten seiner Uploads bis
   seine Einstellungen beim Entladen; eine Sperre von RSR bleibt deshalb und steht in Splatoons Liste „Blacklisted
   actions“ mit ihrem Gebiet.
 
-**BossModReborns Anzeige in der Welt** (8d5ff8e21, 15.11.2026): „Enable projecting radar into the 3D world“
+**BossModReborns Anzeige in der Welt** (e5bdd0b6d, 19.12.2026): „Enable projecting radar into the 3D world“
 (`BossModuleConfig.ProjectRadarInto3DWorld`, ab Werk aus) projiziert das Radar eines laufenden Moduls in die Welt – nur
-mit Modul. *Gemessen (alle 19 Mitschnitte seiner Uploads bis 19.11.2026, A921):* Von 2.240 Kreisen und Linien ohne Omen
-gehören 1.748 zu einer Aktion, die ein Modul in einer Komponente verwendet, 175 listet ein Modul ohne Komponente (fast
-alle Raidwides von 30 bis 100 Yalm), 317 kennt kein Modul. Ohne Abstimmung zeichneten BossMod und RSR die 1.748 doppelt,
-bei einem Wirken, das anders trifft, als sein Blatt sagt, zwei verschiedene Formen.
+mit Modul. *Gemessen (24.12.2026, 30 Mitschnitte, A1479):* Von 7.334 Kreisen und Linien ohne Omen gehören 6.753 zu einer
+Aktion, die ein Modul in einer Komponente verwendet, 469 listet ein Modul, ohne sie zu verwenden, 112 kennt kein Modul.
+Die häufigsten der 469 sind zu Recht ohne Anzeige: Angriffe verbündeter Begleiter (Balanced Edge, Whirling Assault, Holy
+von Alxaal), Bewegungen und Vorboten, deren Treffer eine andere Aktion trägt (Combusting Blades, Invitation), Wirken ohne
+Schaden (Healing Water) und Raidwides ab 30 Yalm; zeichnete Splatoon oder RSR sie nach dem Blatt, stünde eine Fläche am
+Boden, die niemanden trifft. 1.298 von 1.307 Modulen tragen ihre Aktionsliste im eigenen Namensraum. *Seine Spuren* (zwölf,
+05. bis 22.12.2026): Beide Anzeigen sind bei ihm an – 116-mal überließ RSR einem Modul die Wirken, 54-mal der Projection.
 
 **Optionen:**
 - (0) Nichts: Er schaltet Splatoons Projection aus oder sperrt die falschen Ringe von Hand – er erkennt sie nur am
@@ -996,12 +1010,17 @@ bei einem Wirken, das anders trifft, als sein Blatt sagt, zwei verschiedene Form
   Wirken, bleibt sie trotzdem.
 - Für BossMod und Splatoon gleich: RSR zeichnet immer (A920) – doppelt, bei abweichendem Modul widersprüchlich – oder
   weicht der Quelle, die zeichnet (gewählt).
+- Woran RSR erkennt, was ein Modul zeichnet (A1479): (a) Modul läuft, also alles – lässt die Wirken unsichtbar, die es nicht
+  kennt, und Splatoon doppelt daneben; (b) die Aktionsliste des Moduls (gewählt); (c) BossMods Auskunft, ob ein Punkt in der
+  Fläche sicher ist – sagt bei Stacks, Türmen und verbündeten Angriffen ebenso „sicher“, RSR zeichnete dort eine Fläche zum
+  Meiden, wo man stehen soll; (d) die Komponenten des laufenden Moduls – private Felder, je Komponente anders, und eine
+  Komponente ohne Aktions-Id bleibt unerkannt.
 
 **Abwägung im Kampf:** (A) nimmt genau die Ringe weg, die einen falschen sicheren Platz zeigen; die Markierung des Spiels
 bleibt, also verliert er keine Anzeige. (0) lässt sie stehen, bis er sie im Kampf erkennt. Das Weichen vor BossMod zeigt
-im Modulkampf die Form aus dem Mitschnitt statt der aus dem Blatt; *Preis:* Die 175 Wirken, die ein Modul listet, aber
-nicht zeichnet, zeigt dann niemand – fast alle sind Raidwides, denen man nicht entkommt und die RSR ohnehin nicht
-zeichnet. Das Weichen vor Splatoon entfernt nur Doppelungen; die Sperrliste als gemeinsame Liste respektiert, was er
+im Modulkampf die Form aus dem Mitschnitt statt der aus dem Blatt, und nur diese; ein Wirken, das das Modul nicht kennt
+(etwa Knuckle Sandwich, Tempestuous Temper, Kreise von 8 Yalm), zeigt die nächste Quelle. *Preis:* Listet ein Modul ein
+treffendes Wirken und zeichnet es versehentlich nicht, zeigt es niemand. Das Weichen vor Splatoon entfernt nur Doppelungen; die Sperrliste als gemeinsame Liste respektiert, was er
 nicht sehen will.
 
 **Falsifikation:**
@@ -1011,10 +1030,13 @@ nicht sehen will.
 2. *Option falsch – die Sperre schadet:* Sie trifft nur Wirken mit Omen; die Markierung des Spiels bleibt. Behebt
    Splatoon seine Lesart später, bleiben RSRs Einträge und verbergen dann eine richtige Doppelung; er sieht sie in
    Splatoons Liste und kann sie dort löschen. Ändert Splatoon Namen oder Typen, findet RSR die Einstellungen nicht,
-   schreibt nichts und nennt es einmal in der Spur.
+   schreibt nichts und nennt es einmal in der Spur. Die Sperre für die Dauer eines Wirkens trifft auch Wirken ohne Omen;
+   dort zeichnet das Modul, und nach dem Wirken steht nichts mehr in der Liste. Endet das Spiel mitten im Wirken ohne
+   Entladen, hat Splatoon nichts gespeichert.
 3. *Ausgeliefert, und nichts ändert sich:* Seine Projection ist aus (Splatoons Voreinstellung) – dann zeigt sie keine
    falschen Ringe, und RSR zeichnet wie bisher. Eine ältere BossMod-Fassung ohne `Configuration`: RSR nimmt die
-   3D-Anzeige als aus und zeichnet. *Messweg:* die Spurzeilen „area display:“ (Quelle je Lage, Sperre je Aktion).
+   3D-Anzeige als aus und zeichnet. Benennt BossMod seine Aktionslisten um, überlässt RSR
+   dem laufenden Modul jedes Wirken, und die Spur nennt es. *Messweg:* die Spurzeilen „area display:“ (Quelle je Lage, Sperre je Aktion).
 
 **Ausgeschlossen:** Kegel und Ringe ohne Omen mit geratener Form zu zeichnen (so unbelegt wie Splatoons 180°);
 Wirkformen 6, 7, 8, 14; eine eigene Zeichnung neben Splatoon (Projektion, Clipping, Kosten je Bild für eine Aufgabe, die

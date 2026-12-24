@@ -587,6 +587,13 @@
   "match": "late buff: .+ went at [0-9]+[.,][0-9]+ s of the GCD, landed after [0-9]+[.,][0-9]+ s - 1 GCD\\(s\\) more under it$"
  },
  {
+  "id": "area-display-module-list",
+  "archive": "A1479",
+  "kind": "present",
+  "situation": "area display: BossMod projects its module",
+  "match": "area display: .+ lists [0-9]+ actions"
+ },
+ {
   "id": "bell-follow-up-not-chosen",
   "archive": "A1207",
   "kind": "absent",

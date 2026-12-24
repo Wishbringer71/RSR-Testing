@@ -10,7 +10,9 @@ namespace RotationSolver.Engine.Helpers;
 /// <list type="number">
 /// <item>With a ground marker the game draws it. A ring Splatoon's projection would draw against that marker (it reads the
 /// omen's digits as yalms) goes into Splatoon's projection blacklist; the game's marker stays.</item>
-/// <item>A circle or line without one: BossMod while a module runs and it projects into the world; else Splatoon's
+/// <item>A cast without one that the running module lists, while BossMod projects it into the world: BossMod alone, Splatoon's
+/// projection is silenced for the cast.</item>
+/// <item>Any other circle or line without one: Splatoon's
 /// projection, which draws them as RSR would, except the circles it leaves out by size; else RSR, through Splatoon
 /// (<see cref="DataCenter.PlainAreaShape"/>, the shape <see cref="DataCenter.CastReachesPlayer"/> tests). An action in
 /// Splatoon's blacklist RSR never draws, and a fixed circle only while one can still leave it.</item>
@@ -31,6 +33,7 @@ internal static class AreaDisplay
 	{
 		if (!Service.Config.DrawAreasWithoutMarker)
 		{
+			SplatoonProjection.ReleaseEnded(null);
 			return;
 		}
 
@@ -44,9 +47,12 @@ internal static class AreaDisplay
 		var casters = DataCenter.CastingEnemies;
 		if (!connected || casters == null)
 		{
+			SplatoonProjection.ReleaseEnded(null);
 			_drawn.Clear();
 			return;
 		}
+
+		SplatoonProjection.ReleaseEnded(casters);
 
 		for (var i = 0; i < casters.Count; i++)
 		{
@@ -73,6 +79,10 @@ internal static class AreaDisplay
 			{
 				BlockMisreadRing(h, act);
 			}
+			else if (LeftToBossMod(h, act))
+			{
+				continue;
+			}
 			else if (Drawable(h, act, left) is { } shape)
 			{
 				Splatoon.AddDynamicElement(Namespace, Build(shape), Environment.TickCount64 + (long)TimeSpan.FromSeconds(left).TotalMilliseconds);
@@ -96,6 +106,25 @@ internal static class AreaDisplay
 		DefenseTrace.Line($"area display: {act.Name.ExtractText()} #{act.RowId} blocked in Splatoon's projection - it draws {ring.Inner}-{ring.Outer} from the marker's name, the game lays the marker to {act.EffectRange}");
 	}
 
+	// Concept 13 (A1479): the running module knows the shape from recordings, or judged that there is none to show. Splatoon
+	// would draw the sheet's shape beside it, so its projection is silenced while the cast runs. An unreadable list leaves
+	// every cast to the module and Splatoon alone.
+	private static bool LeftToBossMod(IBattleChara h, Lumina.Excel.Sheets.Action act)
+	{
+		if (!BossModDrawsInWorld() || BossModActions.Knows(act.RowId) is false)
+		{
+			return false;
+		}
+
+		TraceSource("BossMod projects its module into the world - casts without a marker are left to it");
+		if (BossModActions.Knows(act.RowId) is true && SplatoonProjection.DrawsIn(DataCenter.TerritoryID))
+		{
+			SplatoonProjection.Silence(h, act.RowId, DataCenter.TerritoryID);
+		}
+
+		return true;
+	}
+
 	// The shape RSR draws for a cast without a marker; null where another source draws it or none knows it.
 	private static DataCenter.AreaShape? Drawable(IBattleChara h, Lumina.Excel.Sheets.Action act, float left)
 	{
@@ -104,12 +133,6 @@ internal static class AreaDisplay
 		if ((CastType)act.CastType == CastType.Donut || DataCenter.IsConeCastType(act.CastType)
 			|| DataCenter.PlainAreaShape(h, act) is not { } shape || SplatoonProjection.Blacklisted(act.RowId))
 		{
-			return null;
-		}
-
-		if (BossModDrawsInWorld())
-		{
-			TraceSource("BossMod projects its module into the world - casts without a marker are left to it");
 			return null;
 		}
 

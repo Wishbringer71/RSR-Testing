@@ -85,16 +85,6 @@ Ort: Zustand Z1 und Invariante 2 des Tankbuster-Plans, Abwehr ohne Heiler.
 Nächster Schritt: Vorlage an ihn im Loop ausarbeiten (seine Präzisierung zu „alles“ gegen die Rangordnung); dann Code.
 Konzept 09, „Die Zustände je Wirken“.
 
-### Flächenanzeige: Abstimmung mit BossMods Anzeige in der Welt · N
-
-In einem Kampf mit BossMod-Modul und dessen Anzeige in der Welt zeichnet RSR womöglich auch die Flächen nicht, die das
-Modul nicht kennt; sind dazu Splatoons Projection an, zeigen BossMod und Splatoon dasselbe Wirken, bei abweichendem
-Modul in zwei Formen.
-Ort: Flächenanzeige, Wahl der Quelle.
-Nächster Schritt: RSR weicht BossMod je Aktion, die das Modul zeichnet; Doppelung mit Splatoon nur für die Dauer des
-Moduls sperren; dann Code.
-Konzept 13, „Flächenanzeige: eine richtige Anzeige je Wirken (Spiel, BossMod, Splatoon, RSR)“.
-
 ### Flächenanzeige: Splatoons Kegel über einem Omen · N
 
 Für 181 Kegel mit Omen ohne Winkelziffern zeichnet Splatoon eine 180°-Hälfte über die Markierung des Spiels; er sieht
