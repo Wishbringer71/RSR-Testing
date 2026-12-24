@@ -61,6 +61,21 @@ public sealed partial class SMN_Reborn
 	}
 
 	/// <summary>
+	/// Concept 01, SMN, "Searing Flash vor dem Ende von Ruby's Glimmer" (A1437): whether Searing Light, anyone's, stands and
+	/// no demi comes before it ends. A demi still to come carries the party's buffs as well, so Searing Flash waits for it;
+	/// one that is ready and held back does not cost the buff, because the last window before its end counts too.
+	/// </summary>
+	private bool SearingFlashBelongsToThisBuff
+	{
+		get
+		{
+			var left = StatusHelper.PlayerStatusTime(false, StatusID.SearingLight);
+			return left > 0 && (left <= DataCenter.DefaultGCDRemain + DataCenter.DefaultGCDTotal
+				|| !SummonBahamutPvE.Cooldown.WillHaveOneCharge(left));
+		}
+	}
+
+	/// <summary>
 	/// Concept 12, "Was in die Restzeit von Searing Light noch hineingeht" (A1436): whether Searing Light, anyone's, still
 	/// covers the next GCD but ends before a Slipstream cast now would land. The buff counts when a cast lands, so the instant
 	/// Emerald Rites go first and Slipstream follows once the buff is over. Not where Swiftcast stands or may be spent on it.

@@ -1499,37 +1499,35 @@ Spiel abgeleitet: Trägt ein Fenster nur einen Platz und gehen beide Schadensfä
 
 #### Searing Flash vor dem Ende von Ruby's Glimmer
 
-**Searing Flash fällt außerhalb einer Demi auch im letzten Einschiebefenster vor dem Ende von Ruby's Glimmer**
-(`IsLastChanceBeforeStatusEnds(SearingFlashPvE, StatusID.RubysGlimmer)`, A234; Baustein: Konzept 03,
-„Rückfälle vor Ablauf“). Sonst wirkt die Rotation es in der Demi und außerhalb nur auf einen sterbenden Boss (Code von
-Upstream, d566eda86).
+**Searing Flash fällt außerhalb einer Demi, solange Searing Light noch liegt und keine Demi mehr vor dessen Ende kommt,
+sonst spätestens im letzten Einschiebefenster vor dem Ende von Ruby's Glimmer** (`SearingFlashBelongsToThisBuff`, A1437;
+`IsLastChanceBeforeStatusEnds(SearingFlashPvE, StatusID.RubysGlimmer)`, A234; Baustein: Konzept 03, „Rückfälle vor
+Ablauf“). Kommt noch eine Demi unter dem Buff, wartet es auf sie, weil dort die Buffs der Gruppe liegen; bleibt sie aus,
+geht es im letzten Fenster vor dem Ende des Buffs. Es zählt auch ein fremder Searing Light, weil er denselben Zuschlag
+gibt. In der Demi und auf einen sterbenden Boss wirkt die Rotation es ohnehin (Code von Upstream, d566eda86).
 - *Lage:* Searing Light gewährt Ruby's Glimmer für 30 s, Searing Light selbst wirkt 20 s; Searing Flash geht nur unter
   Ruby's Glimmer, kostet keinen GCD und trifft mit Potenz 700 das Ziel und Gegner um es (Wirktexte, xivapi v2
   ActionTransient 25801 und 36991, 18.12.2026). Als einziger Beschwörer liegt Searing Light vor Solar Bahamut, Searing
   Flash fällt in der Demi, und die Regel greift nicht. Mit weiteren Beschwörern fällt Searing Light auch in einen
   Titan- oder Ifrit-Block (Konzept 12, „Mehrere Beschwörer: das Zündfenster“); die nächste Demi liegt dann weiter weg, als Ruby's Glimmer hält, und ohne die
-  Regel verfiele die Aktion.
-- *Im Kampf:* Im letzten Fenster vor Ablauf verdrängt Searing Flash nichts, was später noch ginge. Trifft es mit dem
+  Regel verfiele die Aktion. Dasselbe gilt für den einzelnen Beschwörer, dessen Ladung außerhalb einer Demi fällt.
+- *Im Kampf:* Außerhalb der Demi landet Searing Flash unter Searing Light statt rund 10 s nach dessen Ende: 5 % von 700,
+  35 Potenz je Auftreten, dazu der Anteil fremder Buffs, die noch liegen. Es steht in der Rangfolge der Fähigkeiten hinter
+  Lux Solaris, Mountain Buster und Necrotize und nimmt keiner davon den Platz. Im letzten Fenster vor Ablauf verdrängt Searing Flash nichts, was später noch ginge. Trifft es mit dem
   Verfallsfenster von Lux Solaris zusammen, geht es vor, weil sein Status bis zum nächsten Fenster endet und Lux noch
   Plätze hat (Punkt „Searing Flash“ der Lux-Regel, „Die Regel, in der Reihenfolge der Prüfung:“).
-- *Gegenthese, offen:* Im letzten Fenster vor dem Ende von Ruby's Glimmer, rund 30 s nach Searing Light, ist Searing
-  Light seit etwa 10 s abgelaufen; Searing Flash trifft ohne die eigenen 5 % und ohne die Buffs der Gruppe, die mit ihm
-  lagen. Außerhalb einer Demi gleich nach Searing Light, wenn keine Demi vor dem Ende von Ruby's Glimmer kommt, läge
-  es darunter: je Auftreten 5 % von 700 Potenz, 35 Potenz, aus dem eigenen Buff; der Teil aus fremden Buffs ist eine
-  Annahme über die anderen. Einen Preis im Kampf hat die frühe Lage nicht gezeigt: Außerhalb der Demi gibt es mehr
-  Einschiebeplätze als Fähigkeiten [Schätzung: aus der Zahl der Fähigkeiten außerhalb der Demi, nicht gezählt]. TODO,
-  „Beschwörer: Searing Flash außerhalb der Demi erst nach Searing Light“.
-- *Optionen:* (0) Nullvariante: Upstreams Regel allein, in der Demi und auf einen sterbenden Boss – mit weiteren
-  Beschwörern verfällt Searing Flash, 700 Potenz je Auftreten. (A) Gebaut: dazu das letzte Fenster vor dem Ende von
-  Ruby's Glimmer. (B) Außerhalb einer Demi gleich nach Searing Light, wenn keine Demi vor dem Ende von Ruby's Glimmer
-  kommt (*Gegenthese, offen*). *Abwägung im Kampf:* (A) stärkt: Searing Flash verfällt nie, und im letzten Fenster
-  verdrängt es nichts, was später noch ginge. Schwäche: Es fällt rund 10 s nach dem Ende von Searing Light, ohne die
-  eigenen 5 % (35 Potenz). Chance: Der Baustein der Rückfälle vor Ablauf gilt für jeden Status mit Ende. Bedrohung:
-  Nimmt ein höherer Zweig das letzte Fenster, verfällt es doch (*Grenze*). (0) verliert 700 Potenz je Auftreten, (B)
-  gewinnt 35 und muss wissen, ob vor dem Ende eine Demi kommt. Es überwiegt (A); (B) bleibt offen im TODO.
-  *Falsifikation:* (1) *Kein Defekt:* widerlegt – mit weiteren Beschwörern liegt die nächste Demi weiter weg, als Ruby's
-  Glimmer hält. (2) *Option falsch:* (B), offen. (3) *Ausgeliefert, und nichts ändert sich?* Als einziger Beschwörer:
-  Searing Flash fällt dann in der Demi, und die Regel greift nicht.
+- *Optionen:* (0) Nullvariante: Upstreams Regel allein, in der Demi und auf einen sterbenden Boss – fällt Searing Light
+  außerhalb einer Demi, verfällt Searing Flash, 700 Potenz je Auftreten. (A) Dazu nur das letzte Fenster vor dem Ende von
+  Ruby's Glimmer: Es verfällt nicht, trifft aber ohne die eigenen 5 %. (B) Gebaut: dazu sofort unter liegendem Searing
+  Light, wenn keine Demi mehr vor dessen Ende kommt. (C) Immer sofort nach Searing Light, auch kurz vor einer Demi: ein
+  Einschiebeplatz vor der Beschwörung statt in ihr; das nähme den Treffer aus dem Fenster der Gruppe und gewönne nichts.
+  *Abwägung im Kampf:* (B) stärkt: jeder Searing Flash unter dem Buff, und ein früher Treffer kommt auch dann an, wenn der
+  Gegner in den nächsten 20 s unangreifbar wird oder fällt. Schwäche: keine gefunden. Bedrohung: Nimmt ein höherer Zweig
+  jedes Fenster, greift wieder (A) (*Grenze*).
+  *Falsifikation:* (1) *Kein Defekt:* widerlegt – im Titan- oder Ifrit-Block liegt die nächste Demi weiter weg, als der
+  Buff hält. (2) *Option falsch,* weil eine beschworene Demi sich verspätet: Dann steht die Wiederholzeit auf bereit, und
+  das letzte Fenster vor dem Ende des Buffs fängt es. (3) *Ausgeliefert, und nichts ändert sich?* Fällt Searing Light vor
+  Solar Bahamut, gewollt: Searing Flash geht dann in der Demi.
 - *Grenze:* Ein Fenster, das an anderer Stelle verfällt, etwa weil ein höherer Zweig den Platz nimmt, findet die
   Aktionsmatrix nicht; das zeigt erst ein Report.
 

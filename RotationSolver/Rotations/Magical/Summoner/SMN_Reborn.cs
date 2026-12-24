@@ -841,11 +841,11 @@ public sealed partial class SMN_Reborn : SummonerRotation
 				return true;
 			}
 
-			// Outside a demi it waited for a dying boss only. With other Summoners the charge falls back into a Titan
-			// or Ifrit block, the next demi is further off than Ruby's Glimmer lasts, and the action was lost with the
-			// status (xivanalysis: one Searing Flash per Searing Light; concept 01, SMN, "Searing Flash vor dem Ende
-			// von Ruby's Glimmer").
-			if (IsLastChanceBeforeStatusEnds(SearingFlashPvE, StatusID.RubysGlimmer))
+			// Upstream's rule outside a demi asks for a dying boss only. A charge that falls into a Titan or Ifrit block has
+			// the next demi further off than Ruby's Glimmer lasts, and the action would be lost with the status
+			// (xivanalysis: one Searing Flash per Searing Light). It goes under the buff where no demi comes in time,
+			// otherwise in the last window of its status (concept 01, SMN, "Searing Flash vor dem Ende von Ruby's Glimmer").
+			if (SearingFlashBelongsToThisBuff || IsLastChanceBeforeStatusEnds(SearingFlashPvE, StatusID.RubysGlimmer))
 			{
 				return true;
 			}

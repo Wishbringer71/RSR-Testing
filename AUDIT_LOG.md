@@ -42440,6 +42440,13 @@ der Demi ist. *Bilanz:* 14 bis 28 Potenz je Fall gegen 4 bis 7 durch öfter verl
 ACT-Mitschnitt des Beschwörers fällt, solange Searing Light keine 3 s mehr hat und Garudas Gunst steht, Emerald Rite statt eines Wirkbeginns von Slipstream; ein solcher Wirkbeginn widerlegt sie. *Prüfgrad:* Modell mit Selbsttest,
 Compile; im Spiel nicht beobachtet.
 
+### A1437 · Beschwörer: Searing Flash außerhalb der Demi unter Searing Light statt danach (24.12.2026)
+
+*Defekt:* Fiel Searing Light außerhalb einer Demi und kam keine vor dem Ende von Ruby's Glimmer, ging Searing Flash erst im letzten Fenster des Status, rund 10 s nach dem Ende des Buffs. *Geändert:* Liegt Searing Light, eigener oder
+fremder, und kommt keine Demi vor dessen Ende, geht Searing Flash sofort; kommt eine, wartet es auf sie, und bleibt sie aus, geht es im letzten Fenster des Buffs (`SearingFlashBelongsToThisBuff`). *Bilanz:* 35 Potenz je Auftreten aus dem
+Buff, dazu fremde Buffs, die noch liegen; kein Preis gefunden, weil es hinter Lux Solaris, Mountain Buster und Necrotize steht. *Vorhersage:* In einem ACT-Mitschnitt des Beschwörers fällt kein Searing Flash mehr ohne Searing Light auf ihm;
+eines ohne den Buff widerlegt sie, außer der Gegner war in seinen letzten 20 s nicht angreifbar. *Prüfgrad:* Compile, Wirktexte; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

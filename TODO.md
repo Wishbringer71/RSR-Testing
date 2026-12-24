@@ -40,13 +40,6 @@ Zitate im Code; D3 prüft aber Texte des Plugins, die ein Konzept wiedergibt (Op
 Literale des Codes ohne Kommentare, und berichtigt wird das Konzept. Ohne Wirkung im Kampf. Nächster Schritt: Wortlaut
 und Richtung der Berichtigung in Konzept 20, „Aktualität der Dokumente“, D3, festschreiben.
 
-### Beschwörer: Searing Flash außerhalb der Demi erst nach Searing Light · N
-
-Fällt Searing Light außerhalb einer Demi und kommt keine Demi vor dem Ende von Ruby's Glimmer, wirkt RSR Searing Flash
-erst im letzten Fenster, rund 10 s nach dem Ende von Searing Light: je Auftreten 35 Potenz aus dem eigenen Buff
-weniger, dazu der Teil fremder Buffs. Nur mit weiteren Beschwörern. Nächster Schritt: Optionen mit Nullvariante, Preis
-der frühen Lage, dann Konzept 01, dann Code. Konzept 01, SMN, „Searing Flash vor dem Ende von Ruby's Glimmer“.
-
 ### Maschinist: Reassemble unter liegendem Buff und im eigenen Trankfenster · N
 
 Zwei Fälle ohne fremdes Verhalten sind in Konzept 17 offen: unter einem liegenden Gruppenbuff Reassemble auch auf Drill
