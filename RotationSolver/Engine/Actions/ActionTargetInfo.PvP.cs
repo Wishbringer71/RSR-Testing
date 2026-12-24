@@ -2,6 +2,11 @@ namespace RotationSolver.Engine.Actions;
 
 public partial struct ActionTargetInfo
 {
+	// "Low HP" in PvP: who falls soonest - HP and barrier over the share of a hit his statuses let through (concept 25, "PvP:
+	// Wechselwirkungen und Synergien", A1489).
+	private static readonly Comparison<IBattleChara> FallsFirstCompare = static (a, b) =>
+		PvPDamageTaken.DamageToKill(a).CompareTo(PvPDamageTaken.DamageToKill(b));
+
 	/// <summary>
 	/// In PvP leaves out the enemies no hit kills before this action lands (<see cref="StatusHelper.OutlivesHit"/>) as long
 	/// as another one stands within reach. At 1 HP such an enemy would draw every attack that goes for the lowest health

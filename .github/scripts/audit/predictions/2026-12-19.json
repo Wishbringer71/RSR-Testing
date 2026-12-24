@@ -622,6 +622,13 @@
   "match": "RSR on again .+ back in the PvP match"
  },
  {
+  "id": "pvp-damage-taken-read",
+  "archive": "A1489",
+  "kind": "absent",
+  "situation": "PvP damage taken: \\d+ states",
+  "match": "PvP damage taken: 0 states"
+ },
+ {
   "id": "bell-follow-up-not-chosen",
   "archive": "A1207",
   "kind": "absent",

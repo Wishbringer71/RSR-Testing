@@ -19,7 +19,7 @@ oder widerlegt. „Unbelegt“ heißt: Das Konzept nennt keinen Messweg.
 
 | Nr. | Vorgabe | prüfbares Kriterium | Konzeptstelle | Beleg | Messweg |
 |---|---|---|---|---|---|
-| V1 | In PvP dasselbe Optimum wie in PvE; eine Einschränkung nur bei technischer Notwendigkeit (13.11.2026) | Jede Bedingung, die in PvP anders handelt als in PvE, steht unter einem der vier Fälle; eine ohne technischen Grund steht als aufgehoben, als ohne Folge im Kampf oder offen mit TODO-Eintrag | „PvP: Einschränkungen“ | A755 | Suche nach PvP-Bedingungen im Code gegen diese Liste (Abgleich mit dem Code) |
+| V1 | In PvP dasselbe Optimum wie in PvE; eine Einschränkung nur bei technischer Notwendigkeit (13.11.2026) | Jede Bedingung, die in PvP anders handelt als in PvE, steht unter einem der vier Fälle; eine ohne technischen Grund steht als aufgehoben oder mit ihrem Grund aus dem Kampf | „PvP: Einschränkungen“ | A755 | Suche nach PvP-Bedingungen im Code gegen diese Liste (Abgleich mit dem Code) |
 | V2 | Sein Hinweis: In PvP nutzt man andere Fähigkeiten (13.11.2026) | In einem PvP-Gebiet lädt RSR die PvP-Rotation des Jobs und lässt nur PvP-Aktionen zu | „PvP: Grundlagen“ | A755 | Zeile der geladenen Rotation im `DefenseTrace.log` mit „PvP“ |
 | S1 | Sicherheit vor Schaden (CLAUDE.md, „Spielweise“) | Guard geht, wenn die vorhergesagte Gesundheit bis zur Landung einer jetzt begonnenen Aktion unter „Use Guard below this HP“ fällt, nie unter einem Zustand, unter dem er nichts bringt oder nicht geht | „PvP: Gemeinsame Aktionen“, *Guard* | A756 | ACT-Mitschnitt einer PvP-Partie (erste tragende Annahme) |
 | S2 | Sicherheit vor Schaden | Recuperate und Haelan lassen das MP für ein Purify, außer in der kritischen Klasse | „PvP: Gemeinsame Aktionen“, *Recuperate* | A756 | unbelegt |
@@ -440,21 +440,22 @@ als Flucht diente); beide lösen sich am Ende von selbst aus.
 der Verlust des stärksten Knopfs. Gewählt: (c). Drückt er ihn selbst, fängt RSR ihn nicht ab
 („PvP: Abfangen eigener Tastendrücke“).
 *Abwägung im Kampf:* (c) stärkt: Eine Hinrichtung geht nur, wo sie tötet, eine Fläche nur, wo ein Gegner steht.
-Schwäche: Ein Ziel mit eigener Minderung über dem Mittel überlebt (*Schaden je Potenz (A759)*). Chance: Der gemessene
+Schwäche: Ein Ziel, das nach dem Tastendruck Schutz zieht, überlebt. Chance: Der gemessene
 Schaden je Potenz folgt den Minderungen und Verstärkungen des Gebiets. Bedrohung: Teile für die Gruppe liest keine
 Bedingung (Southern Cross, Chocobastion; offen). (a) verliert den stärksten Knopf, (b) verschwendet ihn. Es überwiegt
 (c). *Falsifikation:* (1) *Kein Defekt, weil er ihn selbst drückt:* widerlegt durch O1, dasselbe Optimum wie in PvE, und
-den Verlust des stärksten Knopfs (*Optionen*). (2) *Option falsch:* Eine Hinrichtung nach dem Mittel trifft ein Ziel
-unter Rampart, das überlebt (*Preis*); welche Potenz bei Meteodrive zählt, ist offen. (3) *Ausgeliefert, und nichts
+den Verlust des stärksten Knopfs (*Optionen*). (2) *Option falsch:* Eine Hinrichtung träfe ein Ziel
+unter Rampart, das überlebt; seine Zustände zählen mit (*Schaden je Potenz (A759)*). Welche Potenz bei Meteodrive zählt, ist offen. (3) *Ausgeliefert, und nichts
 ändert sich?* Solange die Leiste nicht voll ist, der Knopf eine Folgeaktion trägt oder kein Ziel die Bedingung seiner
 Art erfüllt.
 
 *Schaden je Potenz (A759):* Die Potenz einer Hinrichtung wird mit dem Schaden je Potenz verrechnet, den deine eigenen
 schlichten Treffer im Gebiet gezeigt haben (`OwnHitWatch.DamagePerPotency`, für jeden Job gemessen, A507). Darin stecken
-die Minderungen der Gegner und deine Verstärkungen. Treffer auf ein Ziel unter Guard zählen in PvP nicht mit: 99 %
+deine Verstärkungen; die Minderung jedes getroffenen Ziels ist herausgerechnet. Treffer auf ein Ziel unter Guard zählen in PvP nicht mit: 99 %
 weniger für 4 s sind kein Maß für die übrigen Ziele. Vor dem ersten gemessenen Treffer gilt 1 Potenz = 1 LP.
-*Preis:* Der Faktor ist ein Mittel über alle Ziele des Gebiets; ein Ziel mit eigener starker Minderung (Rampart −50 %)
-überlebt eine Hinrichtung, die nach dem Mittel tötet. Die Hinrichtung geht dann trotzdem und trifft mit voller Potenz.
+Der Faktor des einzelnen Ziels kommt aus seinen Zuständen („PvP: Wechselwirkungen und Synergien“, *Effektive Gesundheit*): Ein Ziel unter
+Rampart (−50 %) zählt doppelt, und eine Hinrichtung, die es überlebte, geht nicht.
+*Preis:* Eine Minderung, die das Ziel erst nach dem Tastendruck zieht, kennt niemand.
 
 ## PvP: Abfangen eigener Tastendrücke
 
@@ -570,15 +571,34 @@ wie in PvE: Heilungen das Mitglied mit dem größten Bedarf (`07-heal-target-pri
 Gegner angreifen (`FindBeAttackedTarget`), Aquaveil das Mitglied mit einem Bannzustand. Keine PvP-eigene Regel nötig.
 
 Die feindliche Zielwahl folgt in PvP der Zielart des Spielers („Targeting Type", ab Werk zuerst die wenigsten LP); die
-Einstellung bindet. Ein Ziel unter Guard wählen Aktionen, die ihn nicht übergehen, ohnehin nicht. *Offen, mit Preis*
-(TODO, „PvP: Zielwahl ohne Verwundbarkeit und Minderung des Ziels“): „Die wenigsten LP“ ist nicht
-„fällt am schnellsten“: Es trennt ein Ziel unter Rampart (−50 %) nicht von einem unter Rampage (+25 %). Die Zahlen
-fehlen nur im Statusblatt („Damage taken is increased“); die Wirktexte der Aktionen, die den Zustand setzen, nennen sie
-(Rampage und Phantom Dart +25 %, Shield Smite, Chain Stratagem und Onslaught +10 %, Rampart −50 %, Hissatsu: Chiten −33
-%, Bravery −25 %), und RSR liest Potenzen ohnehin aus dem Wirktext. Konstruktion: Innerhalb der Zielart des Spielers
-zählt die effektive Gesundheit (LP samt Barriere, geteilt durch den Faktor aus Verwundbarkeit und Minderung, beide aus
-dem Wirktext ihrer Quelle); dieselbe Rechnung prüft die Hinrichtung („PvP: Limit Break“). Preis: eine Zuordnung von
-Status zu Wirktext je Quelle, die mit jedem PvP-Patch zu prüfen ist.
+Einstellung bindet. Ein Ziel unter Guard wählen Aktionen, die ihn nicht übergehen, ohnehin nicht.
+
+*Effektive Gesundheit (A1489):* „Low HP“ heißt in PvP: wer am schnellsten fällt. Verglichen werden die LP samt Barriere, geteilt durch den
+Faktor, mit dem das Ziel Schaden nimmt. Ein Ziel mit 30.000 LP unter Rampart (−50 %) braucht 60.000 Schaden, eines mit 40.000 LP unter
+Rampage (+25 %) nur 32.000; nach den LP allein ginge jeder Schlag auf das erste. Dieselbe Rechnung prüft jede Hinrichtung und den Kill
+durch Full Swing.
+- *Woher der Faktor kommt:* Das Statusblatt nennt nur die Richtung („Damage taken is increased“), der Wirktext der Aktion, die den Zustand
+  setzt, die Zahl. RSR ordnet beide über den Namen des Zustands zu und liest sie einmal je Sitzung aus den Blättern des Clients: 44 Zeilen
+  des Statusblatts tragen so ihre Zahl (24.12.2026, xivapi v2). Zwei davon sind Rampart aus PvE; dort liest sie niemand. Ein PvP-Patch, der eine Zahl ändert, wirkt ohne Codeänderung.
+- *Nur für den, der ihn gesetzt hat:* Kuzushi und Noxious Gnash (+25 %), Debana und Monomachy (+15 %) zählen nur, wenn sie von dir sind;
+  der Text des Zustands sagt es („from the samurai who applied this effect“). Relentless Shrapnel zählt je Stapel (5 %, höchstens fünf).
+- *Guard zählt nicht als Minderung:* Ein Ziel unter Guard erreicht die Wahl nur bei Aktionen, die ihn übergehen, entfernen oder halbieren
+  (*Ziele unter Guard*); für sie steht der Faktor 0,01 falsch.
+- *Schaden je Potenz:* Jeder gemessene eigene Treffer wird durch den Faktor seines Ziels geteilt. Der Mittelwert enthält damit nur noch
+  deine eigenen Verstärkungen, und eine Hinrichtung rechnet die Minderung ihres Ziels genau einmal.
+- *Andere Zielarten* (nach dem LP-Anteil, nach den höchsten LP …) bleiben, was ihr Name sagt.
+
+*Optionen:* (0) Nullvariante, LP allein: schlägt in ein halbiertes Ziel und lässt das verwundbare stehen, das die Gruppe gerade
+vorbereitet. (A) Eine feste Liste der Zustände mit Zahlen: veraltet mit dem nächsten Patch, ohne dass es jemand merkt. (B) Gebaut: aus den
+Blättern. (C) Ein eigener Eintrag in der Liste der Zielarten: Niemand, der „Low HP“ gewählt hat, will das Ziel, das langsamer fällt; die
+Wahl hätte nur eine sinnvolle Seite. *Abwägung im Kampf:* (B) stärkt: Rampage, Shield Smite, Chain Stratagem und Phantom Dart der Gruppe
+ziehen deine Schläge an, Rampart und Forte weisen sie ab. Schwäche: Ein Schutz, der gleich endet (Hissatsu: Chiten, 4 s), zählt voll; der
+nächste Schlag trifft aber noch in ihn, und danach ändert sich die Wahl. Bedrohung: Ein Zustand, dessen Name in keinem Wirktext steht,
+zählt mit Faktor 1, also wie in (0).
+*Falsifikation:* (1) *Kein Defekt:* widerlegt, die Faktoren reichen von 0,5 bis 1,25. (2) *Option falsch:* wenn das Wechseln der Ziele
+mehr kostet als die Minderung; Kandidat ist nur, wer in Reichweite der Aktion steht, der Wechsel kostet keinen GCD. (3) *Ausgeliefert, und
+nichts ändert sich?* Bei nur einem Ziel in Reichweite, ohne Zustände, oder wenn der englische Text des Clients anders lautet als im
+Blatt; die Spur nennt die Zahl der gelesenen Zustände.
 
 *Falsifikation:* „Ausgeliefert, und nichts ändert sich": für Guard-Aktionen, wenn der Text im Client anders lautet als
 im Job-Guide. RSR liest den englischen Text des Clients, wie für die Potenz; die Gegenprobe ist die Liste der Aktionen

@@ -173,6 +173,7 @@ recorded cases his own attacks brought most of the healing Walking Dead asks for
 - **"Move Forward" and "Move Back" move every job in PvP that has an action for it.** Only Dragoon, Samurai and Summoner moved before. Forward goes to the enemy you selected, otherwise to the farthest target inside "Movement target angle"; Reaper and Astrologian go back to where their own dash began.
 - PvP: Orogeny, Rampage and Backlash no longer go off when every enemy around you is under Guard or invulnerable, and "AoE usage" on Off holds them.
 - PvP: RSR turns back on when you respawn, as it was before you died (Turn back on when you respawn in PvP, on by default). Turning off automatic healing or healing as a non-healer now holds in PvP too.
+- PvP: the Low HP targeting type and the finishing Limit Breaks count the barrier and the damage taken of the target: an enemy under Rampart is no longer hit before a vulnerable one that falls sooner.
 
 ## Blue Mage
 

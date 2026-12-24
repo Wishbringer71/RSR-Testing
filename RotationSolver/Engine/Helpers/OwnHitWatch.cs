@@ -107,6 +107,13 @@ internal static class OwnHitWatch
 			return;
 		}
 
+		// The share his statuses let through is taken out here and put in again for the target a kill is weighed against
+		// (PvPDamageTaken, A1489); 1 outside PvP.
+		if (target != null)
+		{
+			potency *= PvPDamageTaken.FactorOf(target);
+		}
+
 		var resistance = MobResistance.Normal;
 		if (target != null && DataCenter.IsInMaskedCarnivale
 			&& Service.GetSheet<Lumina.Excel.Sheets.Action>().GetRowOrDefault(actionId) is { } row)

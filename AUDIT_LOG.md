@@ -42743,6 +42743,17 @@ Konzept 03 den Anfang des Punkts „Wann“ entfernt (mein Bearbeitungsskript er
 *Vorhersage:* `pvp-back-on-after-death`: auf „RSR off: you died in PvP“ folgt „back in the PvP match“.
 *Prüfgrad:* statisch, Compile. Im Spiel nicht beobachtet; Übersetzungen ohne Muttersprachler.
 
+### A1489 · PvP: „Low HP“ und Hinrichtungen rechnen mit Barriere, Minderung und Verwundbarkeit des Ziels (24.12.2026)
+
+*Befund:* Die Zielart „Low HP“ verglich nur die LP. Ein Ziel mit 30.000 LP unter Rampart (−50 %) ging vor eines mit 40.000 LP unter Rampage (+25 %), obwohl das zweite mit 32.000 statt 60.000 Schaden fällt. Hinrichtungen rechneten mit einem Mittel über alle Ziele und gingen auf ein Ziel unter Rampart, das überlebt.
+*Behoben:* `PvPDamageTaken` ordnet jedem Zustand die Zahl aus dem Wirktext seiner Aktion zu, gelesen aus den englischen Blättern des Clients, und teilt LP samt Barriere durch den Faktor. „Low HP“ in PvP, Marksman's Spite, Meteodrive und der Kill durch Full Swing nutzen ihn; der gemessene Schaden je Potenz ist um den Faktor des getroffenen Ziels bereinigt.
+*Gemessen:* Der Leser lief mit seinem C#-Code gegen die Blätter (xivapi v2, 24.12.2026): 44 Zeilen des Statusblatts mit Zahl, je Zeile richtig in Richtung und Betrag; Kuzushi, Debana, Monomachy und Noxious Gnash nur für den, der sie gesetzt hat.
+*Verworfen:* eine feste Liste (veraltet mit dem Patch), eine eigene Zielart (hätte nur eine sinnvolle Seite).
+*Preis:* Ein Schutz, der gleich endet, zählt bis dahin voll; ein Zustand ohne Zahl im Wirktext zählt nicht.
+*Falsifikation:* kein Defekt – widerlegt, Faktoren von 0,5 bis 1,25; Option falsch – der Wechsel des Ziels kostet keinen GCD, weil nur Ziele in Reichweite zählen; ausgeliefert, und nichts ändert sich – bei einem Ziel in Reichweite oder einer anderen Zielart.
+*Vorhersage:* `pvp-damage-taken-read`: Die Spur nennt nach dem ersten PvP-Kampf die Zahl der gelesenen Zustände, nicht 0.
+*Prüfgrad:* Compile, der Leser an den Blättern gemessen. Im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

@@ -4797,6 +4797,16 @@
    "status": "exception",
    "loop": "A1486",
    "reason": "The action text only says frontal; blocked up to 42 degrees, not from 52 on, in a fight of 24 players."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/PvPDamageTaken.cs",
+   "code": "var share = found.Percent / 100f;",
+   "values": [
+    "100"
+   ],
+   "status": "exception",
+   "loop": "A1489",
+   "reason": "Percent to a share, a unit."
   }
  ]
 }

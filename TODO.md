@@ -135,14 +135,6 @@ Ort: Gelehrten-Rotation in PvP, Zielwahl unter Guard.
 Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
 Konzept 25, „PvP: Ziele unter Guard und Unverwundbarkeit“.
 
-### PvP: Zielwahl ohne Verwundbarkeit und Minderung des Ziels · N
-
-Bei gleichen LP schlägt RSR das Ziel unter Rampart (−50 %) statt das unter Rampage (+25 %), und eine Hinrichtung geht
-auf ein Ziel, das sie überlebt.
-Ort: Zielwahl in PvP, Hinrichtungen.
-Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
-Konzept 25, „PvP: Wechselwirkungen und Synergien“.
-
 ### PvP: Nebula auch vor einem sicheren Kill gemieden · N
 
 RSR verzichtet 8 s auf eine Revolverklinge unter Nebula, auch wenn eine Hinrichtung sie töten würde oder

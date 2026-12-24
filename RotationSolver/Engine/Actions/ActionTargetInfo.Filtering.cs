@@ -1598,7 +1598,7 @@ public partial struct ActionTargetInfo
 		{
 			TargetType.Small => Service.Config.SmallHp ? SmallMinHpCompare : SmallMaxHpCompare,
 			TargetType.HighHP => HighHpCompare,
-			TargetType.LowHP => LowHpCompare,
+			TargetType.LowHP => DataCenter.IsPvP ? FallsFirstCompare : LowHpCompare,
 			TargetType.HighHPPercent => HighHpPercentCompare,
 			TargetType.LowHPPercent => LowHpPercentCompare,
 			TargetType.HighMaxHP => HighMaxHpCompare,
