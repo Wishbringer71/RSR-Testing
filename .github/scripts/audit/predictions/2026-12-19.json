@@ -713,6 +713,13 @@
   "match": "crucible fight \\d+: cut short, cost you at least \\d+ %"
  },
  {
+  "id": "deep-dungeon-stone-refused-kind",
+  "archive": "A1544",
+  "kind": "each",
+  "situation": "deep dungeon: (?!.*[(]slot ).* not taken by the game",
+  "match": "not taken by the game, still [1-3] of it"
+ },
+ {
   "id": "bell-follow-up-not-chosen",
   "archive": "A1207",
   "kind": "absent",

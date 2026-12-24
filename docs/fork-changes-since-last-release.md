@@ -464,6 +464,7 @@ two misses in a row.
 - Heaven-on-High alone: with no other magicite left and no Raising up, Elder Magicite now saves you from dying too
   instead of waiting for the boss.
 - Deep dungeons: demiclones, Barkbalm and the pomanders against a boss are used in combat right after a weaponskill or spell, so their 2.1 s lock costs almost no time.
+- Alone in a deep dungeon, a second magicite, demiclone or incense of the same kind can be used again in the same fight; it was taken for refused when it moved up into the used slot.
 
 ## All jobs
 

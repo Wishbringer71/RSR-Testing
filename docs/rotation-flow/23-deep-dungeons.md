@@ -194,7 +194,7 @@ im selben Bild vor). Option
   Poisonfruit nur Schaden am Boss und rettet nicht; dort bleibt er liegen. Das Spiel lässt immer nur einen Weihrauch
   zugleich zu („Your beautiful branch is already by your side and granting you succor. Don't be greedy.“,
   consolegameswiki, Pilgrim's Traverse, 17.12.2026): Hat der Spieler auf dem Stockwerk Mazeroot gebrannt, das für das
-  ganze Stockwerk wirkt, weist es Poisonfruit ab, der Platz gilt bis Kampfende als abgewiesen, und auf diesem Stockwerk
+  ganze Stockwerk wirkt, weist es Poisonfruit ab, die Sorte gilt bis Kampfende als abgewiesen, und auf diesem Stockwerk
   rettet nur noch ein Raising im Bestand – der Preis von Mazeroot, das der Spieler mit seinem Weg wählt. Elder-Magicite
   hat dieselbe Wirkung und tötet dazu Bosse („Same effect as other magicite but will instantly kill bosses“,
   consolegameswiki, Heaven-on-High, 17.12.2026). In der Rettung steht es an letzter Stelle (A1328): Liegt kein anderer
@@ -232,9 +232,12 @@ im selben Bild vor). Option
     derselbe Lauf mit sinnlosen Einträgen; RSR liest ihn nicht.
 - **Spur:** Je Stockwerk eine Zeile im `DefenseTrace.log` mit den drei Werten und der Sorte je Platz, dazu eine Zeile je
   Einsatz und je Abweisung.
-- **Einsatz wie bei den Pomandern:** einmal je Bild, solange RSR läuft, ohne Animationssperre und ohne Wirken; gilt, bis
-  der Platz einen anderen Wert zeigt, höchstens einen GCD; ein abgewiesener Platz erst nach dem Kampf oder auf dem
-  nächsten Stockwerk wieder. Je Anlass einer: eine Rettung erst wieder, nachdem der Spieler die kritische Klasse
+- **Einsatz wie bei den Pomandern:** einmal je Bild, solange RSR läuft, ohne Animationssperre und ohne Wirken. Genommen ist ein
+  Stein, sobald weniger Steine seiner Sorte liegen als vor dem Einsatz; geschieht das binnen eines GCD nicht, hat das Spiel ihn
+  abgewiesen, und die Sorte geht erst nach dem Kampf oder auf dem nächsten Stockwerk wieder. Gezählt wird die Sorte, nicht der
+  Platz (A1544), weil die übrigen Steine nach vorn rücken und mehrere gleiche die Regel sind: Von den 19 Stockwerken seines Laufs
+  vom 12.11.2026 lagen auf sieben zwei oder drei gleiche. Am Platz abgelesen, zeigte ein nachgerückter gleicher Stein denselben Wert
+  und galt als abgewiesen; der zweite Poisonfruit fehlte dann bis Kampfende als Rettung. Je Anlass einer: eine Rettung erst wieder, nachdem der Spieler die kritische Klasse
   verlassen hat (die Gegner fallen, bevor die Unverwundbarkeit sichtbar ist, und ohne Sperre folgte der zweite Stein);
   Elder und ein Demiklon einmal je Kampf; Barkbalm einmal je Stockwerk, er gilt für das ganze. Nie in der Gruppe: Der
   Bestand ist geteilt (Wiki, Heaven-on-High: „kept in a shared inventory"), dieselbe Prüfung wie bei den Pomandern.

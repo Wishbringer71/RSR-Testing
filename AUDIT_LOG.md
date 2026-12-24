@@ -43285,6 +43285,19 @@ gleich viele Heilzauber über höhere Schwellen (82 statt 76).
 *Preis:* 0,7 bis 5 Heilzauber mehr je Kampf und Heiler; bei mindestens 60 % Gesundheit gilt ein Mitglied 15 statt 5 s je Stunde als kritisch.
 *Prüfgrad:* Messung an Mitschnitten, Modell mit Selbsttest, Compile; im Spiel nicht beobachtet.
 
+### A1544 · Tiefe Gewölbe: Ein nachgerückter gleicher Stein gilt nicht mehr als abgewiesen (24.12.2026)
+
+*Befund:* RSR hielt einen Stein für genommen, sobald sein Platz einen anderen Wert zeigte. Ein benutzter Stein lässt die übrigen nach
+vorn rücken (A737); liegt dahinter ein gleicher, zeigt der Platz denselben Wert, und RSR sperrte ihn bis Kampfende. Gleiche Steine sind
+die Regel: In der Spur vom 12.11.2026 (Pilgers Pfad, Stockwerke 71 bis 99) lagen auf sieben von 19 Stockwerken zwei oder drei gleiche; das
+Wiki nennt drei Steine in beliebiger Mischung (consolegameswiki, Pilgrim's Traverse, 24.12.2026).
+*Im Kampf:* Allein in der kritischen Klasse rettet der erste Poisonfruit; fällt der Spieler im selben Kampf noch einmal so tief, fehlte
+der zweite. Die Sperre hing außerdem am Platz und traf nach dem Aufrücken einen anderen Stein.
+*Behoben:* RSR zählt die Steine der Sorte vor und nach dem Einsatz; weniger heißt genommen. Die Abweisung gilt der Sorte.
+*Preis:* Hebt der Spieler in der Sekunde des Einsatzes denselben Stein aus einer Truhe auf, gilt der Einsatz als abgewiesen, bis der Kampf endet.
+*Vorhersage:* `deep-dungeon-stone-refused-kind`: Eine Abweisung nennt die Zahl der noch liegenden Steine ihrer Sorte.
+*Prüfgrad:* Spur (Bestand), Code, Compile; im Spiel nicht beobachtet, Einsätze gibt es nur allein.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

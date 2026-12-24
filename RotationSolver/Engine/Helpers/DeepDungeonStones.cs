@@ -45,7 +45,8 @@ internal static class DeepDungeonStones
 		("mazeroot", Purpose.Never),
 	];
 
-	private static readonly HashSet<int> _refused = [];
+	// The slot values, so the kinds, the game did not take in this fight.
+	private static readonly HashSet<byte> _refused = [];
 	private static bool _fought;
 	private static byte _floor;
 	private static byte _tracedFloor;
@@ -56,7 +57,8 @@ internal static class DeepDungeonStones
 	private static bool _allyCalled;
 	private static bool _bossKillerUsed;
 	private static bool _barkbalmUsed;
-	private static (int Slot, byte Value, DateTime At, string Name) _pending = (-1, 0, DateTime.MinValue, string.Empty);
+	// The kind in use and how many of it lay there before: a used stone moves the others up, so the slot may show an equal one at once.
+	private static (byte Value, int Copies, DateTime At, string Name) _pending;
 
 	/// <summary>Called every frame RSR runs, after the pomanders had none to use. Uses at most one stone.</summary>
 	internal static unsafe void Use()
@@ -67,7 +69,7 @@ internal static class DeepDungeonStones
 		if (dungeon == null || player == null || player.IsDead || !Service.Config.UseDeepDungeonStones)
 		{
 			_refused.Clear();
-			_pending = (-1, 0, DateTime.MinValue, string.Empty);
+			_pending = default;
 			_tracedFloor = 0;
 			return;
 		}
@@ -101,13 +103,13 @@ internal static class DeepDungeonStones
 
 		TraceFloor(dungeon, names, sources);
 
-		// A use is pending until its slot shows another value, at most one GCD; a slot the game did not take is not tried
-		// again in this fight.
-		if (_pending.Slot >= 0)
+		// A use is pending until fewer stones of its kind lie there, at most one GCD; a kind the game did not take is not
+		// tried again in this fight (A1544).
+		if (_pending.Value != 0)
 		{
-			if (dungeon->Magicite[_pending.Slot] != _pending.Value)
+			if (Copies(dungeon, _pending.Value) < _pending.Copies)
 			{
-				_pending = (-1, 0, DateTime.MinValue, string.Empty);
+				_pending = default;
 			}
 			else if ((DateTime.Now - _pending.At).TotalSeconds < DataCenter.DefaultGCDTotal)
 			{
@@ -115,10 +117,10 @@ internal static class DeepDungeonStones
 			}
 			else
 			{
-				_ = _refused.Add(_pending.Slot);
-				DefenseTrace.Line($"deep dungeon: {_pending.Name} (stone slot {_pending.Slot}) not taken by the game "
+				_ = _refused.Add(_pending.Value);
+				DefenseTrace.Line($"deep dungeon: {_pending.Name} not taken by the game, still {_pending.Copies} of it "
 					+ "- not tried again in this fight");
-				_pending = (-1, 0, DateTime.MinValue, string.Empty);
+				_pending = default;
 			}
 		}
 
@@ -153,12 +155,13 @@ internal static class DeepDungeonStones
 
 			for (var slot = 0; slot < kinds.Length; slot++)
 			{
-				if (kinds[slot] != kind || _refused.Contains(slot))
+				var value = dungeon->Magicite[slot];
+				if (kinds[slot] != kind || _refused.Contains(value))
 				{
 					continue;
 				}
 
-				var value = dungeon->Magicite[slot];
+				var copies = Copies(dungeon, value);
 				dungeon->UseStone((uint)slot);
 				switch (Kinds[kind].For)
 				{
@@ -177,7 +180,7 @@ internal static class DeepDungeonStones
 						break;
 				}
 
-				_pending = (slot, value, DateTime.Now, names[slot]);
+				_pending = (value, copies, DateTime.Now, names[slot]);
 				var why = Kinds[kind].For switch
 				{
 					Purpose.Rescue or Purpose.RescueOffBossFloor => "you stand in the critical class",
@@ -189,6 +192,17 @@ internal static class DeepDungeonStones
 				return;
 			}
 		}
+	}
+
+	private static unsafe int Copies(InstanceContentDeepDungeon* dungeon, byte value)
+	{
+		var copies = 0;
+		for (var slot = 0; slot < dungeon->Magicite.Length; slot++)
+		{
+			copies += dungeon->Magicite[slot] == value ? 1 : 0;
+		}
+
+		return copies;
 	}
 
 	// A737: the stone sheets a MagiciteSlot list names.

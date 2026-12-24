@@ -28,10 +28,6 @@ Code-Review; was diese finden, kommt wieder hierher und in dieselbe Reihenfolge,
 
 ## Defekte
 
-### Tiefe Gewölbe: zweiter gleicher Stein gilt als abgelehnt · N
-Liegen zwei gleiche Steine nebeneinander, liest RSR den nachgerückten als „nicht genommen“ und sperrt ihn bis Kampfende. Ort:
-`DeepDungeonStones`. Nächster Schritt: Loop. Konzept 23.
-
 ### Tankbuster in zwei Schlägen verkürzt den gelernten Abstand · N
 Der kleinste Abstand gewinnt für den ganzen Kampf; ohne Heiler und ohne BossMod geht die Minderung danach auf gewöhnliche
 Schläge. Ort: `TankbusterForecast.NextOnPlayerIn`. Nächster Schritt: Loop. Konzept 09.
