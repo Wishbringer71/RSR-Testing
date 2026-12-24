@@ -42497,10 +42497,16 @@ Aufbau beim Beastmaster außerhalb des Kampfes und des Crucible. *Prüfgrad:* Co
 ### A1445 · Limit Break mit NPC-Begleitern: der volle Balken verfällt am letzten Boss nicht mehr (24.12.2026)
 
 *Befund:* Am letzten Boss eines Dungeons kommt ein zweiter Balken hinzu, und RSR wartete, bis beide voll sind. Gemessen an 34 solchen Kämpfen in 30 Mitschnitten (88–279 s; Zeile 36, rund 60 Einheiten je Sekunde, 167 s je Balken) wird er in 16 davon nicht mehr
-voll; der volle erste verfiel mit dem Kampf. *Geändert:* Folgt im Inhalt kein Kampf mehr und fallen die Gegner vor dem nächsten vollen Balken, geht die Stufe der vollen Balken; Füllrate im Kampf gemessen. Modell: 53,6 statt 39,6 Braver-Einheiten, bei einer
+voll; in 14 verfiel dabei ein voller Balken mit dem Kampf. *Geändert:* Folgt im Inhalt kein Kampf mehr und fallen die Gegner vor dem nächsten vollen Balken, geht die Stufe der vollen Balken; Füllrate im Kampf gemessen. Modell: 53,6 statt 39,6 Braver-Einheiten, bei einer
 um 40 % zu kurzen Restzeit noch 51,2. *Geklärt:* Vor dem letzten Boss geht die Leiste weiter sofort (je Balken 1 / 1,1 / 1,17). Ein Raidwide sperrt den Damage Dealer weiter: Die Annahme, das Limit Break bleibe in dichten Kämpfen stehen, trifft nicht zu (längstes Warten 11 s
 für 6,4 s Fenster, 16 s für 8,8 s). Eine bereite sofortige Flächenheilung ging dem Limit Break des Heilers im Code schon vor. NPC-Begleiter, die die Leiste selbst nutzen, bekommen keinen Vortritt. *Preis:* Der Schaden eines Begleiters ist als Nahkämpfer höher.
 *Prüfgrad:* Messung an Kämpfen mit Spielern, Modell, Compile; kein Mitschnitt aus dem Duty Support, nicht beobachtet.
+
+### A1446 · Erster Aufbau der Rotationen: Frist von einem GCD bleibt (24.12.2026)
+
+*Gemessen* an zwölf Spuren (05. bis 22.12.2026): 60 Vorübersetzungen einer Jobgruppe dauerten 0,21 bis 2,18 s (Median 0,48; Weißmagier höchstens 1,18), der Bau danach 2 bis 62 ms; jeder Bau fand die Gruppe übersetzt, keiner lief im Kampf. Die Frist griff nie; das Warten liegt in
+der Größe des vermiedenen stehenden Bilds (0,45 bis 1,1 s). *Verworfen:* die Frist an die Dauer des letzten Baus zu binden – der dauert nur noch Millisekunden, das stehende Bild käme zurück. Kein Code geändert. *Grenze:* kein Laden im Kampf in den Spuren.
+Dazu berichtigt: A1445 nannte 16 verfallene volle Balken, das Modell ergibt 14.
 
 ## B · Commit-Register (Fork vs. `upstream/main`)
 

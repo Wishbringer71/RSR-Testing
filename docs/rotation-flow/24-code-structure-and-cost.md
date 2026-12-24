@@ -211,17 +211,15 @@ Bau bis dahin aufschieben. Ohne Kampf wird nicht begrenzt. Im Kampf wartet der B
 ohne Aufschub. (c) Die Rotationen im Hintergrund bauen: Ihre Konstruktoren lesen Blätter und den Zustand des Spiels,
 deshalb verworfen.
 *Gewählt:* (b). Im Kampf ändert sich gegenüber (0): Die Rotation setzt ihre erste Aktion nach der Übersetzung der Gruppe
-im Hintergrund statt nach einem stehenden Bild gleicher Größenordnung, und das Spiel läuft weiter. Die Grenze von einem
-GCD ist nicht hergeleitet: Solange das Warten nicht länger dauert als das stehende Bild von (0) (gemessen 0,45 bis
-1,1 s), verliert (b) nichts und gewinnt die Bewegung; zwischen dieser Dauer und einem GCD (2,35 bis 2,5 s) setzt die
-Rotation länger keine Aktion als unter (0), auch keine Heilung und keine Abwehr, dafür kann er ausweichen. Läuft die
-Frist ab, übersetzt der Spielthread den Rest der Gruppe selbst; schlechtester Fall: die Frist und danach ein Rest des
-stehenden Bilds. Begann der Bau außerhalb des Kampfes zu warten, sagt die Regel nicht, ab wann die Frist läuft, wenn der
-Kampf währenddessen beginnt. *Offen, mit Preis* (TODO,
-„Erster Aufbau der Rotationen: Frist von einem GCD nicht hergeleitet“): Konstruktion: Im Kampf wartet der Bau höchstens
-so lange, wie der letzte gemessene Bau im Spielthread dauerte (Zeile „rotations of … built on the game thread“), ohne
-Messung einen GCD; die Frist beginnt mit dem Kampfbeginn; Preis: Ist die Übersetzung langsamer als der letzte Bau – etwa
-während das Vorübersetzen des Kerns noch läuft –, steht danach doch ein Rest des Bilds. *Preis:* Nach dem Login und nach
+im Hintergrund statt nach einem stehenden Bild gleicher Größenordnung, und das Spiel läuft weiter. *Messung* (zwölf
+Spuren vom 05. bis 22.12.2026, sein Rechner): Das Vorübersetzen der Gruppe dauerte in 60 Fällen 0,21 bis 2,18 s, im Median 0,48 s (Weißmagier höchstens 1,18 s,
+Beastmaster als längste 2,18 s), der Bau danach 2 bis 62 ms, im Median 6 ms; jeder fand die Gruppe übersetzt, keiner lief im Kampf. Die Wartezeit liegt also in der Größe
+des vermiedenen stehenden Bilds (0,45 bis 1,1 s), und die Frist von einem GCD (2,35 bis 2,5 s) griff nie. Sie ist nur die Grenze für den
+Fall, dass das Vorübersetzen hängt oder ein langsamerer Rechner es dehnt, und so gewählt: Mehr als ein GCD-Platz geht
+durch das Warten nie verloren. Sie läuft ab dem Beginn des Vorübersetzens, auch wenn der Kampf erst danach beginnt; das verkürzt das
+Warten im Kampf. Verworfen: die Frist an die Dauer des letzten Baus im Spielthread zu binden – der dauert seit dem Vorübersetzen nur
+noch Millisekunden, die Frist liefe sofort ab, und das stehende Bild käme zurück. Läuft die Frist ab, übersetzt der
+Spielthread den Rest der Gruppe selbst. *Preis:* Nach dem Login und nach
 jedem ersten Wechsel auf einen Job handelt die Rotation erst nach der Übersetzung der Gruppe (bei ihm 0,3 bis 0,5 s für
 eine Rotation samt Basisklassen). Übersetzt werden dabei auch die nicht gewählten Rotationen der Gruppe; ihre
 Konstruktoren und Aktionen laufen beim Bau ohnehin. Das Fenster „Rotation wechseln“ baut die Gruppe beim Öffnen weiter

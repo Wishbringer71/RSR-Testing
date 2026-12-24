@@ -334,14 +334,6 @@ Ort: Einsatz der Demiklone gegen einen Boss.
 Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
 Konzept 23, „Tiefe Gewölbe: Magicite, Demiklone und Weihrauch“.
 
-### Erster Aufbau der Rotationen: Frist von einem GCD nicht hergeleitet · N
-
-Lädt das Plugin im Kampf oder wechselt er im Kampf erstmals auf einen Job, setzt die Rotation bis zu einen GCD lang
-keine Aktion, auch keine Heilung, wo ein stehendes Bild 0,45 bis 1,1 s gekostet hätte.
-Ort: Aufschub des Baus der Rotationen eines Jobs.
-Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
-Konzept 24, „Der erste Aufbau der Rotationen eines Jobs“.
-
 ### ExceptionTrace: Kosten fremder Ausnahmen ungemessen · N
 
 Wirft ein fremdes Plugin je Bild, erhebt RSRs Melder je Bild einen Stapel; diese Framezeit sieht keine Kostenzeile.
