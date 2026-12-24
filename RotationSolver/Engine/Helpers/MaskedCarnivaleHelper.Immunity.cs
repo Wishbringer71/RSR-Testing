@@ -49,6 +49,24 @@ public static partial class MaskedCarnivaleHelper
 		return target != null && MobDataByNameId.TryGetValue(target.NameId, out var data) && ImmuneFlag(data, control);
 	}
 
+	/// <summary>
+	/// <see cref="IsImmuneTo(IBattleChara?, CarnivaleControl)"/> for an enemy known only by its name row, as the briefing
+	/// lists it.
+	/// </summary>
+	public static bool IsImmuneTo(uint nameId, CarnivaleControl control)
+	{
+		return MobDataByNameId.TryGetValue(nameId, out var data) && ImmuneFlag(data, control);
+	}
+
+	/// <summary>
+	/// Whether a spell that lives on the effect is lost on the enemy: in the Masked Carnivale the briefing lists it as immune
+	/// (concept 22, "Kontrollketten im Satz", A1514).
+	/// </summary>
+	public static bool LostOn(IBattleChara? target, CarnivaleControl control)
+	{
+		return DataCenter.IsInMaskedCarnivale && IsImmuneTo(target, control);
+	}
+
 	// Kinds immune to an interrupt's element or attack type that it hit during an interruptible cast without stopping it.
 	private static readonly HashSet<uint> _interruptFails = [];
 

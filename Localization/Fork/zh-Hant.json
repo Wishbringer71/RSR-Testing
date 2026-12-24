@@ -2777,5 +2777,7 @@
   "In a fight: RSR dashes 10 yalms forward with En Avant when a charge is to spare; your combo hits harder and opens Saber Dance.\nThe dash can end among enemies.\nOff: you dash yourself, and RSR uses the stronger combo after it.": "戰鬥中：有多餘充能時使用前衝步向前突進10公尺；連擊更強並可發動劍舞。\n突進可能停在敵人之中。\n關閉：由你自己突進，之後RSR使用強化連擊。",
   "In a fight: Aquaveil frees a party member of a stun, bind or silence, and shields one about to fall. For yourself you have Purify.\nOff: Aquaveil stays for you.": "戰鬥中：用水流幕解除隊友的暈眩、止步或沉默，並為即將倒下的隊友提供護盾。自己可用淨化。\n關閉：水流幕留給自己。",
   "In a fight: before a hit on the party, Bad Breath lowers the damage of the enemies before you by 10% for 15 s, for one spell of damage.\nOff: only to interrupt a cast.": "戰鬥中：小隊受到攻擊前，用臭氣使前方敵人造成的傷害在15秒內降低10%，代價是一次攻擊魔法。\n關閉：只用於打斷詠唱。",
-  "In a fight: Level 5 Death, Missile, Doom and Tail Screw go where the HP they can take beat the filler.\nEach try without effect halves what the next is worth against that kind of enemy.\nOff: none of them.": "戰鬥中：5級即死、導彈、死亡宣告和螺旋尾在能奪走的體力超過普通攻擊魔法時使用。\n每次嘗試無效，對該種敵人的下一次價值減半。\n關閉：都不使用。"
+  "In a fight: Level 5 Death, Missile, Doom and Tail Screw go where the HP they can take beat the filler.\nEach try without effect halves what the next is worth against that kind of enemy.\nOff: none of them.": "戰鬥中：5級即死、導彈、死亡宣告和螺旋尾在能奪走的體力超過普通攻擊魔法時使用。\n每次嘗試無效，對該種敵人的下一次價值減半。\n關閉：都不使用。",
+  "{0} - takes half the HP of {1} when it lands": "{0} - 命中時奪走{1}一半體力",
+  "{0} - in turn with the other tour, on {1}": "{0} - 與另一個騎士之旅交替使用，對{1}"
 }

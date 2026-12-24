@@ -64,15 +64,6 @@ Ort: Zustand Z1 und Invariante 2 des Tankbuster-Plans, Abwehr ohne Heiler.
 Nächster Schritt: Vorlage an ihn im Loop ausarbeiten (seine Präzisierung zu „alles“ gegen die Rangordnung); dann Code.
 Konzept 09, „Die Zustände je Wirken“.
 
-### Masked Carnivale: Kontrollketten gegen die anfälligen Hauptgegner der Stufen 6 und 24 nicht gewogen · N
-
-Auf Stufe 6 sind die Katoblepas für Bind und Slow anfällig und nicht mit dem Vibe Check zu lösen, auf Stufe 24 der
-Viking für Bind und Slow, Viking und Magus für Tod und festen Schaden; kein Führer löst sie mit eigener Mechanik, und ob
-eine Kette die Akte kürzt, ist nicht gerechnet.
-Ort: Kontrollketten im Satz.
-Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
-Konzept 22, „Kontrollketten im Satz“.
-
 ### ExceptionTrace: Kosten fremder Ausnahmen ungemessen · N
 
 Wirft ein fremdes Plugin je Bild, erhebt RSRs Melder je Bild einen Stapel; diese Framezeit sieht keine Kostenzeile.

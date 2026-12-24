@@ -215,7 +215,9 @@ direkt: 102 · nur gelesen: 23 · ungenutzt: 12
 | Goblin Punch | StatusNeed MightyGuard | Mighty Guard |
 | High Voltage | StatusNeed Dropsy_1736 | Aqua Breath |
 | Northerlies | StatusNeed Dropsy_1736 | Aqua Breath |
+| Perpetual Ray | Regel sperrt vorher | Black Knight's Tour |
 | Perpetual Ray | Regel prüft | Sharpened Knife |
+| Perpetual Ray | Regel sperrt vorher | White Knight's Tour |
 | Phantom Flurry | StatusNeed PhantomFlurry | Phantom Flurry |
 | Sharpened Knife | StatusNeed Stun | Bomb Toss |
 | Sharpened Knife | StatusNeed Stun | Faze |

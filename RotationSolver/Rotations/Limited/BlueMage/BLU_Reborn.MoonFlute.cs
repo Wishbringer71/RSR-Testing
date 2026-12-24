@@ -279,19 +279,31 @@ public sealed partial class BLU_Reborn
 	}
 
 	/// <summary>
-	/// Whether a Knight's Tour cycle may begin with <paramref name="opener"/>: the other tour that pays for it is in the set,
-	/// the target's kind has not been seen to resist Bind or Slow, and the target lives long enough for the opener and one
-	/// payoff where its time to kill is known.
+	/// Whether the Knight's Tour cycle should begin with <paramref name="opener"/>, chosen by its <c>CanUse</c>: the other
+	/// tour is in the set, the target takes Bind and Slow, the raised tours bring more potency per second over the enemies in
+	/// the line than <paramref name="best"/>, and the target lives long enough for them to make up for the weaker opener
+	/// (concept 01, "D10, Einstieg in den Rösselsprung-Kreislauf", A1514).
 	/// </summary>
-	private bool KnightsTourCanBegin(IBaseAction opener, IBaseAction payoff)
+	private bool KnightsTourCanBegin(IBaseAction opener, IBaseAction payoff, float best)
 	{
-		if (!payoff.Info.IsOnSlot || AttackTarget is not { } target
-			|| OwnHitWatch.Resists(target, StatusID.Bind) || OwnHitWatch.Resists(target, StatusID.Slow))
+		if (!payoff.Info.IsOnSlot || opener.Target.Target is not { } target
+			|| OwnHitWatch.Resists(target, StatusID.Bind) || OwnHitWatch.Resists(target, StatusID.Slow)
+			|| MaskedCarnivaleHelper.LostOn(target, CarnivaleControl.Bind) || MaskedCarnivaleHelper.LostOn(target, CarnivaleControl.Slow)
+			|| !ActionTooltip.TryControlledPotency(opener.ID, out var raised) || !ActionTooltip.TryPotencyOn(opener.ID, 1, out var plain))
 		{
 			return false;
 		}
 
+		var opens = FillerRate(opener);
+		var pays = opens * raised / plain;
+		if (pays <= best)
+		{
+			return false;
+		}
+
+		var payoffs = Math.Max(1f, (best - opens) / (pays - best));
 		var ttk = target.GetCorrectedTTK();
-		return float.IsNaN(ttk) || ttk > SpellTime(opener) + SpellTime(payoff);
+		return float.IsNaN(ttk) || ttk > SpellTime(opener) + (payoffs * SpellTime(payoff));
 	}
+
 }

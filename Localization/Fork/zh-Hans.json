@@ -1926,5 +1926,7 @@
   "In a fight: RSR dashes 10 yalms forward with En Avant when a charge is to spare; your combo hits harder and opens Saber Dance.\nThe dash can end among enemies.\nOff: you dash yourself, and RSR uses the stronger combo after it.": "战斗中：有多余充能时使用前冲步向前突进10米；连击更强并可发动剑舞。\n突进可能停在敌人之中。\n关闭：由你自己突进，之后RSR使用强化连击。",
   "In a fight: Aquaveil frees a party member of a stun, bind or silence, and shields one about to fall. For yourself you have Purify.\nOff: Aquaveil stays for you.": "战斗中：用水流幕解除队友的眩晕、止步或沉默，并为即将倒下的队友提供护盾。自己可用净化。\n关闭：水流幕留给自己。",
   "In a fight: before a hit on the party, Bad Breath lowers the damage of the enemies before you by 10% for 15 s, for one spell of damage.\nOff: only to interrupt a cast.": "战斗中：小队受到攻击前，用臭气使前方敌人造成的伤害在15秒内降低10%，代价是一次攻击魔法。\n关闭：只用于打断咏唱。",
-  "In a fight: Level 5 Death, Missile, Doom and Tail Screw go where the HP they can take beat the filler.\nEach try without effect halves what the next is worth against that kind of enemy.\nOff: none of them.": "战斗中：5级即死、导弹、死亡宣告和螺旋尾在能夺走的体力超过普通攻击魔法时使用。\n每次尝试无效，对该种敌人的下一次价值减半。\n关闭：都不使用。"
+  "In a fight: Level 5 Death, Missile, Doom and Tail Screw go where the HP they can take beat the filler.\nEach try without effect halves what the next is worth against that kind of enemy.\nOff: none of them.": "战斗中：5级即死、导弹、死亡宣告和螺旋尾在能夺走的体力超过普通攻击魔法时使用。\n每次尝试无效，对该种敌人的下一次价值减半。\n关闭：都不使用。",
+  "{0} - takes half the HP of {1} when it lands": "{0} - 命中时夺走{1}一半体力",
+  "{0} - in turn with the other tour, on {1}": "{0} - 与另一个骑士之旅交替使用，对{1}"
 }

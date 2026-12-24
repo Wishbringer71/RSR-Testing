@@ -349,22 +349,6 @@ public sealed partial class BLU_Reborn
 			return true;
 		}
 
-		// The Knight's Tour cycle begins with one tour at 200 against Sonic Boom's 210 and pays 400 for every one after it, as
-		// long as Bind and Slow land. It begins only against a kind not seen to resist them, and where the target lives for the
-		// opener and one payoff (concept 01, "D3, die beiden Rösselsprünge", A507). The opener skipped the player's own status need before,
-		// not the target's, and never went (D10).
-		if (KnightsTourCanBegin(BlackKnightsTourPvE, WhiteKnightsTourPvE)
-			&& BlackKnightsTourPvE.CanUse(out act, skipTargetStatusNeedCheck: true))
-		{
-			return true;
-		}
-
-		if (KnightsTourCanBegin(WhiteKnightsTourPvE, BlackKnightsTourPvE)
-			&& WhiteKnightsTourPvE.CanUse(out act, skipTargetStatusNeedCheck: true))
-		{
-			return true;
-		}
-
 		if (SonicBoomPvE.CanUse(out act))
 		{
 			return true;
@@ -427,6 +411,18 @@ public sealed partial class BLU_Reborn
 				act = candidate;
 				best = rate;
 			}
+		}
+
+		// The Knight's Tour cycle: one tour at 200, then 400 each as long as Bind and Slow land. It begins only where that beats
+		// the best filler, Sonic Boom included, and the target lives to pay for the opener (concept 01, D3 and D10, A1514).
+		var rival = SonicBoomPvE.CanUse(out _) ? Math.Max(best, FillerRate(SonicBoomPvE)) : best;
+		if ((BlackKnightsTourPvE.CanUse(out var tour, skipTargetStatusNeedCheck: true)
+				&& KnightsTourCanBegin(BlackKnightsTourPvE, WhiteKnightsTourPvE, rival))
+			|| (WhiteKnightsTourPvE.CanUse(out tour, skipTargetStatusNeedCheck: true)
+				&& KnightsTourCanBegin(WhiteKnightsTourPvE, BlackKnightsTourPvE, rival)))
+		{
+			act = tour;
+			return true;
 		}
 
 		if (!OwnHitWatch.StunChainFails && KnifeCanFollow(PerpetualRayPvE, SharpenedKnifePvE)

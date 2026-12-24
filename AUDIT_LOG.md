@@ -42983,6 +42983,17 @@ Konzept 03 den Anfang des Punkts „Wann“ entfernt (mein Bearbeitungsskript er
 *Vorhersage:* `low-chance-counted`: In einem Kampf als Blaumagier folgt auf jeden dieser Zauber eine Zeile „low-chance spell landed“ oder „low-chance spell in vain“.
 *Prüfgrad:* statisch, Compile, Wirktexte. Im Spiel nicht beobachtet: Kein Mitschnitt enthält einen eigenen Blaumagier oder eine PvP-Partie.
 
+### A1514 · Masked Carnivale: Rakete und Rösselsprünge im Satz, wo der Führer eine Anfälligkeit nicht nutzt; der Kreislauf der Sprünge beginnt nach Wert (24.12.2026)
+
+*Befund:* (1) Auf Stufe 22 (Granaten) und 24 (Viking) sind Gegner für Tod oder festen Schaden anfällig, auf Stufe 6 die Katoblepas für Bind und Slow, und kein Punkt des Führers nutzt es. (2) Klassenfund: Der Kreislauf der Rösselsprünge stand hinter jedem Füllzauber, der Schallwelle übertrifft, und begann in einem solchen Set nie. (3) Rakete, Verhängnis und Schweifschraube (seit A1513 ab Werk an) hätten an jedem Boss des Masked Carnivale einen GCD verloren, obwohl das Blatt ihn als immun führt.
+*Behoben:* (1) Empfohlener Punkt für Rakete, wo ein Gegner anfällig ist und die Stufe weder Ultravibration noch einen nötigen Punkt nennt; für beide Rösselsprünge, wo ein Gegner Bind und Slow nimmt, Tod aber nicht. (2) Der Kreislauf vergleicht seine Potenz je Zeit über die Gegner in der Linie mit dem besten Füllzauber und beginnt, wenn das Ziel lange genug lebt. (3) Gegen einen als immun geführten Gegner gehen sie nicht.
+*Rechnung:* erster Sprung 200, danach 400 statt 210 je GCD: bei LP von vier Füllzaubern ein GCD weniger, bei zehn vier weniger. Die LP der Gegner stehen in keinem Blatt.
+*Verworfen:* Ketten auf jeder Stufe mit einem anfälligen Gegner: Der Führer tötet sie dort schneller.
+*Preis:* ein oder zwei Plätze im Set auf drei Stufen, nur nach „Apply“.
+*Berichtigt:* Das Konzept führte auch den Magus als Ziel fester Schadenszauber; er ist gegen Magie immun, und Rakete ist Magie.
+*Vorhersage:* Im Satz der Stufe 6 stehen beide Rösselsprünge, im Satz der Stufen 22 und 24 Rakete, wo sie gelernt sind; nach „Apply“ nennt die Spur sie in „carnivale set: stage 6“, „stage 22“ und „stage 24“.
+*Prüfgrad:* statisch, Compile. Fenster nicht gesehen, im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

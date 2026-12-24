@@ -15,7 +15,7 @@ public partial class BlueMageRotation
 			return true;
 		}
 
-		if (MissilePvE.CanUse(out act, targetOverride: TargetType.HighHP) && HealthShareBeatsFiller(MissilePvE))
+		if (MissilePvE.CanUse(out act, targetOverride: TargetType.HighHP, targetFilter: CanDie) && HealthShareBeatsFiller(MissilePvE))
 		{
 			return true;
 		}
@@ -27,7 +27,7 @@ public partial class BlueMageRotation
 				return true;
 			}
 
-			if (TailScrewPvE.CanUse(out act, targetOverride: TargetType.HighHP) && LifeBeatsFiller(TailScrewPvE))
+			if (TailScrewPvE.CanUse(out act, targetOverride: TargetType.HighHP, targetFilter: CanDie) && LifeBeatsFiller(TailScrewPvE))
 			{
 				return true;
 			}
@@ -45,9 +45,11 @@ public partial class BlueMageRotation
 		return false;
 	}
 
+	private static bool CanDie(IBattleChara target) => !MaskedCarnivaleHelper.LostOn(target, CarnivaleControl.FlatOrDeath);
+
 	// Doom kills when it runs out: an enemy that falls before gives nothing for it.
 	private static bool OutlivesDoom(IBattleChara target)
-		=> !(ActionTooltip.TryStatedDuration((uint)ActionID.DoomPvE, out var lasts) && target.GetCorrectedTTK() <= lasts);
+		=> CanDie(target) && !(ActionTooltip.TryStatedDuration((uint)ActionID.DoomPvE, out var lasts) && target.GetCorrectedTTK() <= lasts);
 
 	/// <summary>
 	/// Whether the lives of the enemies a lethal spell reaches are worth more than the filler in the time it takes. Asked

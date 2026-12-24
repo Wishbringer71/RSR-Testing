@@ -203,9 +203,64 @@ public partial class BlueMageRotation
 		}
 
 		AddWeaknessFillers(stage, points, learned, slots, picks);
+		AddChains(stage, points, learned, slots, picks);
 		AddBasics(stage, learned, slots, picks);
 		AddCoverageFillers(stage, learned, slots, picks);
 		return picks;
+	}
+
+	// Spells for a weakness to control no point of the guide uses (concept 22, "Kontrollketten im Satz", A1514): Missile for
+	// an enemy fixed damage works on, where the stage names neither Ultravibration nor a required point; both Knight's Tours
+	// for one that takes Bind and Slow but no fixed damage.
+	private void AddChains(int stage, CarnivaleSets.Pick[] points, Dictionary<uint, IBaseAction> learned, uint[] slots, List<CarnivalePick> picks)
+	{
+		var solved = false;
+		foreach (var point in points)
+		{
+			solved |= point.Required;
+			foreach (var number in point.Spells)
+			{
+				solved |= SpellOf(number) == UltravibrationPvE.ID;
+			}
+		}
+
+		Phrase? halved = null, chained = null;
+		var acts = StageEnemies(stage);
+		for (var act = 0; act < acts.Count; act++)
+		{
+			foreach (var enemy in acts[act])
+			{
+				var nameId = enemy.BNpcName.RowId;
+				if (!MaskedCarnivaleHelper.IsImmuneTo(nameId, CarnivaleControl.FlatOrDeath))
+				{
+					if (MaskedCarnivaleHelper.ResistanceTo(nameId, MissilePvE.Action) != MobResistance.Immune)
+					{
+						halved ??= Loc.Say($"{EnemyName(enemy)} (act {act + 1})");
+					}
+				}
+				else if (!MaskedCarnivaleHelper.IsImmuneTo(nameId, CarnivaleControl.Bind)
+					&& !MaskedCarnivaleHelper.IsImmuneTo(nameId, CarnivaleControl.Slow)
+					&& MaskedCarnivaleHelper.ResistanceTo(nameId, WhiteKnightsTourPvE.Action) != MobResistance.Immune)
+				{
+					chained ??= Loc.Say($"{EnemyName(enemy)} (act {act + 1})");
+				}
+			}
+		}
+
+		if (halved is { } half && !solved && learned.ContainsKey(MissilePvE.ID))
+		{
+			picks.Add(new CarnivalePick(false, MissilePvE.ID, Loc.Say($"{MissilePvE.Name} - takes half the HP of {half} when it lands"),
+				Array.IndexOf(slots, MissilePvE.ID) >= 0));
+		}
+
+		if (chained is { } chain && learned.ContainsKey(WhiteKnightsTourPvE.ID) && learned.ContainsKey(BlackKnightsTourPvE.ID))
+		{
+			foreach (var tour in new[] { WhiteKnightsTourPvE, BlackKnightsTourPvE })
+			{
+				picks.Add(new CarnivalePick(false, tour.ID, Loc.Say($"{tour.Name} - in turn with the other tour, on {chain}"),
+					Array.IndexOf(slots, tour.ID) >= 0));
+			}
+		}
 	}
 
 	// The set the guides take for granted and do not name (concept 22, "Das Grundset", A1355).

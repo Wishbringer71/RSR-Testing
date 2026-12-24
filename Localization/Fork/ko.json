@@ -2777,5 +2777,7 @@
   "In a fight: RSR dashes 10 yalms forward with En Avant when a charge is to spare; your combo hits harder and opens Saber Dance.\nThe dash can end among enemies.\nOff: you dash yourself, and RSR uses the stronger combo after it.": "전투 중: 충전이 남으면 앞걸음으로 10m 돌진합니다. 콤보가 강해지고 검무를 쓸 수 있게 됩니다.\n적들 사이에서 멈출 수 있습니다.\n끔: 직접 돌진하면 RSR이 이후 강화된 콤보를 사용합니다.",
   "In a fight: Aquaveil frees a party member of a stun, bind or silence, and shields one about to fall. For yourself you have Purify.\nOff: Aquaveil stays for you.": "전투 중: 물의 장막으로 파티원의 기절, 속박, 침묵을 해제하고 쓰러지기 직전의 파티원을 보호합니다. 자신에게는 정화가 있습니다.\n끔: 물의 장막을 자신을 위해 남겨 둡니다.",
   "In a fight: before a hit on the party, Bad Breath lowers the damage of the enemies before you by 10% for 15 s, for one spell of damage.\nOff: only to interrupt a cast.": "전투 중: 파티가 공격받기 전에 역한 입냄새로 앞쪽 적의 피해를 15초 동안 10% 낮춥니다. 공격 마법 한 번을 대신합니다.\n끔: 시전을 끊을 때만 사용합니다.",
-  "In a fight: Level 5 Death, Missile, Doom and Tail Screw go where the HP they can take beat the filler.\nEach try without effect halves what the next is worth against that kind of enemy.\nOff: none of them.": "전투 중: 레벨 5 데스, 미사일, 죽음의 선고, 꼬리 후려치기를 깎을 수 있는 HP가 기본 공격 마법보다 클 때 사용합니다.\n효과가 없을 때마다 그 종류의 적에게 다음 시도의 가치를 절반으로 봅니다.\n끔: 모두 사용하지 않습니다."
+  "In a fight: Level 5 Death, Missile, Doom and Tail Screw go where the HP they can take beat the filler.\nEach try without effect halves what the next is worth against that kind of enemy.\nOff: none of them.": "전투 중: 레벨 5 데스, 미사일, 죽음의 선고, 꼬리 후려치기를 깎을 수 있는 HP가 기본 공격 마법보다 클 때 사용합니다.\n효과가 없을 때마다 그 종류의 적에게 다음 시도의 가치를 절반으로 봅니다.\n끔: 모두 사용하지 않습니다.",
+  "{0} - takes half the HP of {1} when it lands": "{0} - 적중하면 {1}의 HP를 절반 깎습니다",
+  "{0} - in turn with the other tour, on {1}": "{0} - 다른 기사 행진과 번갈아 {1}에게 사용"
 }

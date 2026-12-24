@@ -2777,5 +2777,7 @@
   "In a fight: RSR dashes 10 yalms forward with En Avant when a charge is to spare; your combo hits harder and opens Saber Dance.\nThe dash can end among enemies.\nOff: you dash yourself, and RSR uses the stronger combo after it.": "戦闘中：チャージに余裕があればアン・アヴァンで10m前進します。コンボが強化され、剣の舞いが使えるようになります。\n敵の中に飛び込むことがあります。\nオフ：前進は自分で行い、その後RSRが強化コンボを使います。",
   "In a fight: Aquaveil frees a party member of a stun, bind or silence, and shields one about to fall. For yourself you have Purify.\nOff: Aquaveil stays for you.": "戦闘中：アクアヴェールで仲間のスタン・バインド・沈黙を解除し、倒れそうな仲間をバリアで守ります。自分には「浄化」があります。\nオフ：アクアヴェールは自分用に残します。",
   "In a fight: before a hit on the party, Bad Breath lowers the damage of the enemies before you by 10% for 15 s, for one spell of damage.\nOff: only to interrupt a cast.": "戦闘中：パーティへの攻撃の前に、臭い息で前方の敵の与ダメージを15秒間10%下げます。攻撃魔法1回分と引き換えです。\nオフ：詠唱の中断にだけ使います。",
-  "In a fight: Level 5 Death, Missile, Doom and Tail Screw go where the HP they can take beat the filler.\nEach try without effect halves what the next is worth against that kind of enemy.\nOff: none of them.": "戦闘中：レベル5デス、ミサイル、死の宣告、テールスクリューを、奪えるHPが通常の攻撃魔法を上回る場合に使います。\n効果がなかった試行のたびに、その種類の敵への次の価値を半分に見積もります。\nオフ：どれも使いません。"
+  "In a fight: Level 5 Death, Missile, Doom and Tail Screw go where the HP they can take beat the filler.\nEach try without effect halves what the next is worth against that kind of enemy.\nOff: none of them.": "戦闘中：レベル5デス、ミサイル、死の宣告、テールスクリューを、奪えるHPが通常の攻撃魔法を上回る場合に使います。\n効果がなかった試行のたびに、その種類の敵への次の価値を半分に見積もります。\nオフ：どれも使いません。",
+  "{0} - takes half the HP of {1} when it lands": "{0} - 命中すると{1}のHPを半分奪います",
+  "{0} - in turn with the other tour, on {1}": "{0} - もう一方のナイツツアーと交互に、{1}へ"
 }

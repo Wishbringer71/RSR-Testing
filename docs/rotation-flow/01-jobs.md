@@ -2708,6 +2708,9 @@ und A508; die geltenden Regeln stehen unter „Wert statt Reihenfolge", „Mondf
 - *D10, Einstieg in den Rösselsprung-Kreislauf:* Er übersprang die eigene Statusvoraussetzung des Spielers statt der des
   Ziels (`skipStatusNeed` statt `skipTargetStatusNeedCheck`) und ging nie; ein Rösselsprung fiel nur, wenn Bind oder
   Slow schon von anderswo auf dem Ziel standen.
+  Er beginnt jetzt, wenn die 400er je Zeit über den Gegnern in der Linie den besten Füllzauber schlagen und das Ziel so
+  lange lebt, dass sie den ersten Sprung einholen (A1514). Vorher ging jeder Füllzauber, der Schallwelle übertrifft,
+  davor, und in einem Set mit einem solchen begann er nie.
 - *D11, Mette marcato:* Die vierte Schwinge des Urteils gibt Winged Redemption (10 s, Mette 440 statt 220); RSR wirkte
   Mette nie. Replikator (Peripheral Synthesis) stand ohne Bedingung vor allen Füllzaubern (220 in 2 s), auch gegen ein
   Ziel, das gegen Lightheaded schon immun war. (Behoben mit A508, Stufe 2.)

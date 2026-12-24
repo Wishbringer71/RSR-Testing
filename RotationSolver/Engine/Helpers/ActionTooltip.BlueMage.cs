@@ -10,6 +10,7 @@ internal static partial class ActionTooltip
 	private static readonly Regex StatedFold = new(@"\b(?<value>[a-z]+)fold attack, each hit", RegexOptions.Compiled);
 	private static readonly Regex StatedMimicryPotency = new(@"[Pp]otency is increased to (?<value>\d[\d,]*) when you are under the effect of Aetheric Mimicry: DPS", RegexOptions.Compiled);
 	private static readonly Regex StatedStunnedPotency = new(@"[Pp]otency is increased to (?<value>\d[\d,]*) when target is stunned", RegexOptions.Compiled);
+	private static readonly Regex StatedControlledPotency = new(@"[Pp]otency is increased to (?<value>\d[\d,]*) when enemies are", RegexOptions.Compiled);
 	private static readonly Regex StatedWeatherPotency = new(@"[Pp]otency increases to (?<value>\d[\d,]*) during (?<weather>[^.\n]+)", RegexOptions.Compiled);
 	private static readonly Regex StatedStackPotency = new(@"Execution at \d stacks increases potency to (?<value>\d[\d,]*)", RegexOptions.Compiled);
 	private static readonly Regex StatedMaximumStacks = new(@"Maximum Stacks: (?<value>\d+)", RegexOptions.Compiled);
@@ -56,6 +57,9 @@ internal static partial class ActionTooltip
 	/// <summary>The potency of the last use in a chain of stacks, and the stacks it takes (Winged Reprobation).</summary>
 	public static bool TryStackPotency(uint actionId, out float potency, out float stacks)
 		=> TryStatedKept(actionId, StatedStackPotency, out potency) & TryStatedKept(actionId, StatedMaximumStacks, out stacks);
+
+	/// <summary>The potency the text raises the action to on enemies under a control effect (both Knight's Tours).</summary>
+	public static bool TryControlledPotency(uint actionId, out float potency) => TryStatedKept(actionId, StatedControlledPotency, out potency);
 
 	/// <summary>What each use raises the next one of the same action by, in percent (Surpanakha).</summary>
 	public static bool TryChainRise(uint actionId, out float percent) => TryStatedKept(actionId, StatedChainRise, out percent);

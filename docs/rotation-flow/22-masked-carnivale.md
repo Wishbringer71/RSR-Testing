@@ -365,25 +365,38 @@ Element oder Angriffsart, sonst der Schwächefaktor. Es ist dieselbe Regel wie d
 
 ## Kontrollketten im Satz
 
-Gegen die Bosse stehen Ketten aus der Synergietabelle (Rösselsprünge gegen Bind und Slow, Rakete gegen Tod/fest) nicht
-im Satz (A762): Nach der Deutung als Immunität ist kein Boss zugleich für Bind und Slow anfällig (der Kreislauf braucht
-beide), und keiner für Tod oder festen Schaden (Abschnitt „Übersicht der Stufen“). Anfällig sind Gegner neben anderen in
-einem Akt (Übersicht, Spalte „anfällig für“): für Bind und Slow auf den Stufen 1, 2, 4, 6, 7, 8, 13, 17 und 24, für Tod
-oder festen Schaden auf den Stufen 1, 2, 4, 5, 6, 7, 8, 12, 13, 17, 21, 22 und 24. Die Führer lösen sie mit eigener
-Mechanik (Blue Academy 0f5aaf1): mit dem Vibe Check auf den Stufen 1, 2, 4, 5, 6 (außer den Katoblepas:
-„cannot be Vibe Checked, but the other enemies can“), 13 (Akt 1), 17 und 21 (die Imps); auf Stufe 7 explodiert der lava
-slime und tötet die ice sprites (Spitze Zunge, xivapi v2 `Action` 11412, nötiger Punkt, zieht ihn heran), auf Stufe 8
-zündet die arena cherry bomb die übrigen Bomben in Kette; auf Stufe 5 dazu 1000 Nadeln als nötiger Punkt
-(„always does 1,000 damage regardless of mitigation“, Führer 05), auf Stufe 12 Eisstachel, deren Rückschaden die
-Roselets sofort tötet, auf Stufe 22 der Angriff auf die schlafenden Granaten. Ohne Lösung im Führer bleiben die
-Katoblepas der Stufe 6 (Bind und Slow) sowie Viking und Magus der Stufe 24 (der Viking für Bind und Slow, beide für Tod
-oder festen Schaden); für sie ist die Bilanz einer Kette gegen den Füllzauber über die Lebensdauer der Gruppe nicht
-gerechnet. *Offen* (TODO,
-„Masked Carnivale: Kontrollketten gegen die anfälligen Hauptgegner der Stufen 6 und 24 nicht gewogen“): Konstruktion: je
-Stufe die Zeit bis zum Fall mit und ohne Kette aus Potenzen und LP der Gegner; eine Kette kommt als empfohlener Punkt in
-den Satz, wo sie die Akte kürzt; Preis: ein Platz im Set. Wo ein Boss für eine Wirkung anfällig ist (Kreios: Slow,
-Petrifikation), wählt die Rotation unter den Zaubern im Set nach Wert (Konzept 01, BLU, „Wert statt Reihenfolge“). Die
-Stufe gewinnt man mit der Mechanik, nicht mit 190 Potenz je GCD mehr.
+Drei Ketten nutzen eine Anfälligkeit: Stimme des Widders mit Ultravibration (tötet), Rakete (halbiert die LP) und die
+beiden Rösselsprünge (Bind und Slow im Wechsel). Gegen die Bosse stehen sie nicht im Satz: Kein Boss ist zugleich für
+Bind und Slow anfällig, keiner für Tod oder festen Schaden („Übersicht der Stufen“). Gegen die übrigen Gegner (A1514):
+
+- *Der Führer löst sie selbst.* Mit Stimme des Widders und Ultravibration, die als Punkte aus dem Fließtext im Satz
+  stehen: Stufen 1, 2, 4, 5, 6 (außer den Katoblepas), 8, 13, 17 und 21. Mit einem nötigen Punkt: Spitze Zunge zieht auf
+  Stufe 7 den lava slime heran, der die ice sprites mit seiner Explosion tötet (xivapi v2 `Action` 11412); Eisstachel
+  tötet auf Stufe 12 die Roselets. Quelle: Blue Academy 0f5aaf1. Dort kommt nichts dazu.
+- *Rakete, Stufen 22 und 24:* Die Granaten (Stufe 22) und der Viking (Stufe 24) sind für Tod oder festen Schaden
+  anfällig, und kein Punkt des Führers nutzt es. Rakete bekommt einen empfohlenen Punkt, wo ein Gegner so anfällig und
+  gegen ihre Angriffsart nicht immun ist und die Stufe weder Ultravibration noch einen nötigen Punkt nennt. Sie trifft
+  in 67 % der Fälle (Konzept 01, BLU, „Zauber mit geringer Chance“) und nimmt dann die Hälfte der LP; gegen einen
+  Gegner mit den LP von zehn Füllzaubern spart der erste Zauber im Mittel mehr als zwei GCDs. Der Magus ist gegen Magie
+  immun; Rakete geht nicht gegen ihn.
+- *Rösselsprünge, Stufe 6:* Die Katoblepas sind für Bind und Slow anfällig und für Tod nicht. Beide Sprünge bekommen
+  einen empfohlenen Punkt, wo ein Gegner genau so anfällig ist und beide gelernt sind. Der erste Sprung macht 200, jeder
+  weitere 400 statt der 210 der Schallwelle: Ein Gegner mit den LP von vier Füllzaubern fällt einen GCD früher, einer
+  mit zehn vier GCDs früher (6 statt 10). Stehen beide in der Linie, bekommt der zweite je Sprung die Hälfte dazu. Die
+  Stufe hat zwei Katoblepas im ersten Akt und einen im zweiten.
+- *Im Kampf:* Der Kreislauf beginnt, wenn seine Potenz je Zeit über der des besten Füllzaubers liegt und das Ziel lange
+  genug lebt, dass die 400er den schwächeren ersten Sprung einholen (Konzept 01, BLU, *D10*). Gegen einen Gegner, den
+  das Blatt als immun gegen Bind oder Slow führt, beginnt RSR ihn nicht, und Rakete und die übrigen Zauber mit geringer
+  Chance gehen nicht gegen einen, den es als immun gegen Tod oder festen Schaden führt – auch ohne die Sperren aus „Die
+  Kontrollfelder bedeuten Immunität“, denn der Zauber wäre ein verlorener GCD.
+- *Preis:* ein oder zwei Plätze im Set, nur auf diesen drei Stufen und nur nach „Apply“.
+- *Optionen:* (0) nichts vorschlagen: Die Akte dauern länger, die Katoblepas wirken öfter. (A) Ketten auf jeder Stufe
+  mit einem anfälligen Gegner: Der Führer tötet sie dort schneller, der Platz ginge verloren. (B) Gebaut: nur, wo der
+  Führer die Anfälligkeit nicht nutzt, aus dem Blatt bestimmt, ohne Stufennummern.
+- *Falsifikation:* (1) *Kein Defekt:* Mit dem empfohlenen Flächenzauber gewinnt man Stufe 6 auch; die Kette verkürzt
+  sie nur. (2) *Option falsch:* Die LP der Gegner stehen in keinem Blatt; die Rechnung trägt ab vier Füllzaubern je
+  Gegner, und wo der erste Sprung nicht eingeholt wird, beginnt der Kreislauf nicht. (3) *Ausgeliefert, und nichts
+  ändert sich?* Vor den Sprüngen ging jeder Füllzauber, der Schallwelle übertraf; der Vergleich der Raten behebt das.
 
 ## Übersicht der Stufen
 
