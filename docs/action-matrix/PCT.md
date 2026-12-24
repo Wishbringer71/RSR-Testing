@@ -130,7 +130,9 @@ direkt: 43 · nur gelesen: 6
 |---|---|---|
 | Claw Motif | Regel prüft | Creature Motif |
 | Claw Motif | Regel prüft | Living Muse |
+| Clawed Muse | Regel sperrt vorher | Living Muse |
 | Comet in Black | Regel prüft | Scenic Muse |
+| Fanged Muse | Regel sperrt vorher | Living Muse |
 | Hammer Brush | ComboIds | Hammer Stamp |
 | Hammer Motif | Regel prüft | Steel Muse |
 | Hammer Motif | Regel prüft | Weapon Motif |
@@ -139,6 +141,7 @@ direkt: 43 · nur gelesen: 6
 | Polishing Hammer | ComboIds | Hammer Brush |
 | Pom Motif | Regel prüft | Creature Motif |
 | Pom Motif | Regel prüft | Living Muse |
+| Pom Muse | Regel sperrt vorher | Living Muse |
 | Star Prism | StatusNeed Starstruck | Starry Muse |
 | Starry Sky Motif | Regel prüft | Scenic Muse |
 | Striking Muse | Regel prüft | Rainbow Drip |
@@ -152,6 +155,7 @@ direkt: 43 · nur gelesen: 6
 | Tempera Grassa | StatusNeed TemperaCoat | Tempera Coat |
 | Wing Motif | Regel prüft | Creature Motif |
 | Wing Motif | Regel prüft | Living Muse |
+| Winged Muse | Regel sperrt vorher | Living Muse |
 
 ## Wechselwirkungen und Zeit
 
@@ -189,6 +193,7 @@ keine im Wirktext
 Jeder Aufruf der Aktion trägt eine eigene Bedingung; hält sie an, verfällt das Fenster (Konzept 14, „Werden die Fenster genutzt"). Kandidaten, von Hand bewertet.
 
 - Comet in Black: 4 Aufruf(e), **ohne Rückfall vor Ablauf**
+- Mog of the Ages: 1 Aufruf(e), **ohne Rückfall vor Ablauf**
 - Star Prism: 1 Aufruf(e), **ohne Rückfall vor Ablauf**
 - Subtractive Palette: 1 Aufruf(e), **ohne Rückfall vor Ablauf**
 - Tempera Grassa: 2 Aufruf(e), mit Rückfall vor Ablauf

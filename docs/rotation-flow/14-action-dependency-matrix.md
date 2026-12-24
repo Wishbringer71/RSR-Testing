@@ -622,7 +622,7 @@ Die Regel zum Opener steht in Konzept 01, PCT, „Die Opener-Prioritäten enden 
 | Starry Muse und Vorbereitung | Striking Muse, Starry Sky Motif und Wing- oder Maw-Muse vor dem Fenster bereit | Starry Muse im Burst nach der Opener-Zeit; Striking Muse hält eine Ladung, solange Starry Muse in 60 s zurückkommt und die Ladungen bis dahin nicht voll stünden (A604); Motive vor Starry Muse gemalt, unter ihr keines | deckt sich |
 | Subtractive Palette | ab 50 Palette, Starry Muse gibt einen freien Einsatz | sobald nutzbar und nicht schon aktiv | deckt sich |
 | Farbe | höchstens fünf Ladungen White Paint; Holy in White fürs Laufen, Comet in Black stärker | Überlaufschutz bei der eingestellten Grenze (ab Werk 5, die Obergrenze des Spiels) außerhalb von Starry Muse, Comet vor Holy; Holy/Comet im Laufen als Einstellung | deckt sich |
-| Living Muses, Mog, Madeen | 1000 Potenz je Muse, drei Ladungen zu 40 s; keine Haltevorgabe | Fanged Muse und Madeen in Starry Muse, sonst auf Ladung | deckt sich |
+| Living Muses, Mog, Madeen | Musen und Porträts für das Fenster von Starry Muse vorbereiten; ein Porträt nicht überschreiben | das Porträt und die letzte Ladung der Musen warten in den letzten 30 s auf Starry Muse, ein Porträt geht vor der Muse, die das nächste malt (Konzept 01, PCT, „Porträt und letzte Muse warten auf Starry Muse“) | deckt sich |
 | Rainbow Drip | mit Swiftcast vor Phasenwechsel oder Tod des Bosses | hart nur vor dem Pull, sonst mit Rainbow Bright aus Starry Muse; Swiftcast darauf als Einstellung – der Pictomancer hat keine Wiederbelebung (Konzept 18, „Rotationseinstellungen“) | deckt sich im Zweck |
 
 ### Schwarzmagier: Feuer und Eis, Ley Lines
@@ -734,5 +734,5 @@ des Reaper unter „Schnitter: Enshroud", die Mudra-Planung des Ninja unter „N
 | Schwarzmagier | Polyglot nicht überlaufen | Xenoglossy bei vollem Polyglot, bevor Enochian endet oder Amplifier zurückkommt | deckt sich |
 | Rotmagier, Mana | „Melee combo at 50|50+ mana“; „Always save enough mana for one melee combo under buffs“ | Schwellen nach der Zeit bis Embolden (Konzept 01, RDM, „Mana vor Embolden“) | weicht ab; im Modell nie unter The Balance (A966) |
 | Barde | Bloodletter nicht bei drei Ladungen | geht 3 s vor der dritten Ladung, unter Mage's Ballad 7,5 s davor, weil deren Repertoire Ladungen zurückgibt | deckt sich |
-| Pictomancer | Musen nicht überlaufen | Ladungsregel der Rotation | deckt sich, nicht vertieft (TODO, „Abgleich mit The Balance: ungeprüfte Punkte“) |
+| Pictomancer | Musen nicht überlaufen | jede Muse geht, bevor ihre Ladungen vor Starry Muse voll stünden; ihr Motiv wird ab der ersten Ladung gemalt | deckt sich |
 

@@ -1798,6 +1798,46 @@ Enchanted Riposte das Ziel erreicht (3 Yalm). Nah am Boss beginnt sie an der Sch
 Die 12 Farbaktionen sind faktisch eine Level-Kette mit sechs parallelen
 Strängen — die breiteste Filler-Struktur im Repo.
 
+**Porträt und letzte Muse warten auf Starry Muse** (`PCT_Reborn.AttackAbility`, A1476). Unter Starry Muse liegen auch die Raidbuffs
+der Gruppe. Ein Porträt (Mog of the Ages 1.000, Retribution of the Madeen 1.100 Potenz) und eine Muse (800) sind dort 5 % und
+den Anteil der Raidbuffs mehr wert als außerhalb. The Balance bereitet beide dafür vor (Basic Guide, Stand Patch 7.4, wörtlich
+gelesen 24.12.2026).
+- *Mechanik* (Spielblätter über xivapi, 24.12.2026): Eine Muse lädt in 40 s, drei Ladungen; jede zweite malt ein Porträt.
+  Beide Porträts teilen eine Abklingzeit von 30 s: In ein Fenster von 20 s passt eines. Unter Starry Muse malt die Rotation kein
+  Motiv, also passt auch höchstens die eine Muse hinein, deren Motiv schon steht. Ein neues Porträt überschreibt das wartende: In 30
+  Mitschnitten folgte zweimal Winged Muse auf Fanged Muse ohne Porträt dazwischen, und beide Male kam danach nur Mog of the Ages.
+- *Regel:* Mit „Burst automatically“ und Starry Muse auf der Stufe warten das Porträt und die letzte Ladung der Musen, wenn Starry
+  Muse innerhalb einer Abklingzeit der Porträts zurückkommt. Die Muse geht trotzdem, wenn ihre Ladungen bis dahin voll stünden
+  (Konzept 03, *Ladungen, die voll stehen*). Malt die nächste Muse ein Porträt, geht zuerst das wartende; kann es noch nicht, wartet
+  sie, bis ihre Ladungen voll stehen. Fällt der letzte Boss vor dem nächsten Starry Muse, wartet nichts.
+- *Optionen* (`pictomancer_muse_model.py`; Potenz aus Musen und Porträts je zwei Minuten gegen „alles sofort“, Kampfende
+  bekannt / nicht bekannt, Kämpfe von 150 bis 700 s):
+
+  | Frist Porträt / Muse | Zuschlag 5 % | 15 % | 25 % |
+  |---|---|---|---|
+  | (A) 30 s / keine | +26 / +5 | +79 / +57 | +131 / +110 |
+  | (B) keine / 30 s | +53 / -4 | +160 / +103 | +267 / +210 |
+  | (C) 30 s / 30 s, gebaut | +53 / -4 | +160 / +103 | +267 / +210 |
+  | (D) 60 s / 30 s | +66 / -77 | +199 / +56 | +332 / +188 |
+  | (E) ohne Frist | -112 / -504 | +5 / -387 | +123 / -269 |
+
+  Im Modell ändert die Frist des Porträts neben der der Muse nichts, weil dort das Porträt schon zur wartenden Muse gehört. Sie
+  bleibt, weil das nächste Motiv im Kampf später fertig sein kann und das Porträt dann allein steht (Zeile A). (D) bringt mehr, wo das
+  Kampfende bekannt ist, und verliert, wo nicht; bekannt ist es nur am letzten Boss mit gemessener Restzeit.
+- *Bilanz:* In der Gruppe rund 100 bis 270 Potenz je zwei Minuten mehr, allein (5 %) zwischen 0 und 50. *Schwäche:* Endet der Kampf unerkannt
+  während des Wartens, verfallen ein Porträt und eine Muse; die Frist begrenzt das auf die letzten 30 s vor Starry Muse. *Bedrohung:* ein
+  Boss, der verschwindet, bevor Starry Muse fällt; Porträt und Ladung bleiben, verloren geht nur Zeit.
+- *Falsifikation:* *Kein Defekt* – der Takt von 40 s bringt jede dritte Muse von selbst ins Fenster? In 30 Mitschnitten (51-mal ein
+  Pictomancer mit Starry Muse, 343 Fenster) lagen 22 bis 25 % der Porträts und 8 bis 22 % der Musen darunter. *Option falsch* – im
+  Fenster fehlt der Platz zum Weben? Striking Muse, Subtractive Palette, ein Porträt und eine Muse sind vier Einsätze auf neun Zauber.
+  *Ausgeliefert, und nichts ändert sich* – mit dem Burst aus oder unter Stufe 70; gewollt. Tragende Annahme bleibt der ungestörte Takt gegen einen
+  Gegner, den das Modell rechnet; ein Mitschnitt mit RSR auf dem Pictomancer prüft sie: Mehr als ein Drittel der Porträts liegt dann unter Starry Muse.
+- *Verworfen:*
+  - Hämmer für Starry Muse aufheben (`BeirutaPCT`): Striking Muse geht, sobald feststeht, dass ihre Ladungen vor Starry Muse voll stünden, im Gleichtakt
+    rund 60 s vorher; Hammer Time dauert 30 s und erreicht das Fenster dann nicht.
+  - Rainbow Drip mit Swiftcast auf den fallenden Boss: 1.000 Potenz statt 490 bis 940 des nächsten Zaubers, einmal je Kampf. Lebt der Boss
+    länger als geschätzt, sperrt Rainbow Drip 6 s und kostet mehr als einen Zauber. Der Schalter für Swiftcast auf Rainbow Drip bleibt.
+
 **Die Opener-Prioritäten enden mit Starry Muse** (`PCT_Reborn.UseOpenerAndPriority`, A462). In den ersten 5 s des
 Kampfes gehen Holy in White und die Motive allem anderen vor. Ab Stufe 92 kommt Starry Muse erst danach; darunter schon
 nach 2 s (`AttackAbility`), also mitten in diesen 5 s. Die Opener-Prioritäten gelten deshalb nur ohne Starry Muse; sonst

@@ -3,7 +3,7 @@
 [Rotation("Reborn", CombatType.PvE, GameVersion = "7.58", RotationType = RotationType.Reborn)]
 [SourceCode(Path = "main/Rotations/Magical/Pictomancer/PCT_Reborn.cs")]
 
-public sealed class PCT_Reborn : PictomancerRotation
+public sealed partial class PCT_Reborn : PictomancerRotation
 {
 	#region Config Options
 	[RotationConfig(CombatType.PvE, Name = "Use HolyInWhite or CometInBlack while moving")]
@@ -179,30 +179,37 @@ public sealed class PCT_Reborn : PictomancerRotation
 			return true;
 		}
 
-		if (HasStarryMuse)
+		// A muse that paints a portrait overwrites the one that waits, so the portrait goes first; while its recast runs, that
+		// muse waits until its charges stand full.
+		var paints = WingedMusePvE.CanUse(out _, usedUp: true) || FangedMusePvE.CanUse(out _, usedUp: true);
+		var waits = CreaturesWaitForStarry;
+		var museWaits = waits && LivingMusePvE.Cooldown.CurrentCharges <= 1
+			&& !HoldCapsCharges(LivingMusePvE, ScenicMusePvE.Cooldown.RecastTimeRemainOneCharge);
+		if (!waits || (!museWaits && paints))
 		{
-			if (FangedMusePvE.CanUse(out act, usedUp: true))
-			{
-				return true;
-			}
-
 			if (RetributionOfTheMadeenPvE.CanUse(out act))
 			{
 				return true;
 			}
-		}
 
-		if (RetributionOfTheMadeenPvE.CanUse(out act))
-		{
-			return true;
-		}
-
-		if (MogOfTheAgesPvE.CanUse(out act))
-		{
-			return true;
+			if (MogOfTheAgesPvE.CanUse(out act))
+			{
+				return true;
+			}
 		}
 
 		if (StrikingMusePvE.CanUse(out act, usedUp: true) && burstTimingCheckerStriking)
+		{
+			return true;
+		}
+
+		if (museWaits || (paints && (MooglePortraitReady || MadeenPortraitReady)
+			&& LivingMusePvE.Cooldown.CurrentCharges < LivingMusePvE.Cooldown.MaxCharges))
+		{
+			return base.AttackAbility(nextGCD, out act);
+		}
+
+		if (FangedMusePvE.CanUse(out act, usedUp: true))
 		{
 			return true;
 		}

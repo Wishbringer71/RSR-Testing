@@ -154,6 +154,7 @@ recorded cases his own attacks brought most of the healing Walking Dead asks for
 
 - **Ley Lines waits for any announced area attack**, for the same reason as Flamethrower.
 - When the enemies are out of reach for a moment in a fight, you stay in Astral Fire while Flare Star is still ahead (below its level: with at least half your MP) or Manafont is ready, instead of dropping your fire phase with Transpose after 2.5 s. With no MP left and Manafont ready, Manafont goes in the pause.
+- Pictomancer: in the last 30 s before Starry Muse the portrait (Mog of the Ages, Retribution of the Madeen) and the last charge of the Living Muses wait for it. A waiting portrait goes before the muse that paints the next one, and Fanged Muse no longer goes only under Starry Muse.
 
 ## PvP
 

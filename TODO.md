@@ -118,16 +118,6 @@ Ort: Manaschwellen des Rotmagiers vor Embolden.
 Nächster Schritt: Schwellen aus Zeit bis Embolden, Manazuwachs und Kosten herleiten und am Modell prüfen; dann Code.
 Konzept 01, RDM, „Mana vor Embolden“.
 
-### Abgleich mit The Balance: ungeprüfte Punkte · N
-
-Ob der Pictomancer (Musen nicht überlaufen) über die Ladungsregeln hinaus mit The Balance übereinstimmt, ist ungeprüft;
-weicht er ab, fehlt in jedem Fenster Schaden, ohne dass der Abgleich es zeigt.
-Ort: Abgleich des Pictomancers mit The Balance.
-Dazu die Bausteine aus Upstreams `BeirutaPCT` prüfen: Hämmer für Starry Muse aufheben, wenn sie es
-erreichen; Motive malen, bevor eine Muse voll steht; Rainbow Drip, wenn der Boss gleich fällt.
-Nächster Schritt: den Guide lesen und gegen die Konzeptstelle halten; dann Code.
-Konzept 14, „Schadensausteiler: Ressourcen und Buffs“.
-
 ### Heilung: „Heilen, wo die Heilung ganz trifft“ als wählbare Haltung · N
 
 Wer die Gruppe voller halten will, bekommt mit um 20 Punkte höheren Schwellen dieselbe Sicherheit wie mit der Messregel,
