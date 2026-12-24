@@ -71,6 +71,10 @@ internal static partial class ActionTooltip
 	// The wording of a weaponskill: "Delivers an attack ... to all nearby enemies" (A1428).
 	private static readonly Regex AttacksAllNearby = new(@"(?:^|\.\s)Delivers an attack[^.]*to all nearby enemies", RegexOptions.Compiled | RegexOptions.Multiline);
 
+	// The other wordings of an attack without a target of its own in PvP: "a flurry of blade strikes on nearby enemies",
+	// "Afflicts nearby enemies with ...", "to all enemies in a straight line before and behind you" (concept 25, A1496).
+	private static readonly Regex StrikesEnemiesUnaimed = new(@"\bon nearby enemies|Afflicts nearby enemies|to all enemies in a straight line", RegexOptions.Compiled);
+
 	/// <summary>
 	/// The evaluated effect text of <paramref name="actionId"/>, empty when the sheet has no row for it or the
 	/// evaluation fails.
@@ -217,6 +221,12 @@ internal static partial class ActionTooltip
 	/// wording of a weaponskill (Standard Finish, Tenka Goken; concept 03, A1428). Read as <see cref="DamagesEnemiesAround"/>.
 	/// </summary>
 	public static bool DeliversAttackAround(uint actionId) => TextMatches(actionId, AttacksAllNearby);
+
+	/// <summary>
+	/// Whether the effect text of <paramref name="actionId"/> strikes or afflicts enemies without one as its target, in the
+	/// wordings only PvP has (concept 25, "PvP: Limit Break", A1496). Read as <see cref="DamagesEnemiesAround"/>.
+	/// </summary>
+	internal static bool StrikesEnemiesWithoutTarget(uint actionId) => TextMatches(actionId, StrikesEnemiesUnaimed);
 
 	private static bool TextMatches(uint actionId, Regex wording)
 	{

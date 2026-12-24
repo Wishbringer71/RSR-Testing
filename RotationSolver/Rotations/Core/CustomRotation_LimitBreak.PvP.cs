@@ -72,6 +72,19 @@ public partial class CustomRotation
 			case PvPLimitBreakRow.SkyHigh:
 				// Sky High lands as Sky Shatter around the player; its own row has no radius.
 				return NumberOfHostilesInRangeOf(EffectRangeOf(PvPLimitBreakRow.SkyShatter)) > 0 && limitBreak.CanUse(out act);
+
+			case PvPLimitBreakRow.SouthernCross:
+				return SouthernCross(limitBreak, out act);
+
+			case PvPLimitBreakRow.AdventOfChocobastion:
+				// Its damage is Star Prism, which it frees: the enemies within that one's reach count, not those in the zone.
+				return NumberOfHostilesInRangeOf(ReachOf((uint)ActionID.StarPrismPvP)) >= Math.Max(1, (int)limitBreak.Config.AoeCount)
+					&& limitBreak.CanUse(out act, skipAoeCheck: true);
+
+			case PvPLimitBreakRow.SummonBahamut when limitBreak.AdjustedID == PvPLimitBreakRow.SummonPhoenix:
+				// Phoenix heals around its place and looks for its enemies itself.
+				return NumberOfHostilesInRangeOf(ReachOf(PvPLimitBreakRow.SummonPhoenix)) > 0
+					&& OnMembers(limitBreak).CanUse(out act, skipAoeCheck: true);
 		}
 
 		var row = limitBreak.Action;
@@ -171,5 +184,9 @@ public partial class CustomRotation
 		public const uint SkyHigh = 29497;
 		public const uint SkyShatter = 29498;
 		public const uint Eventide = 29097;
+		public const uint SouthernCross = 41498;
+		public const uint AdventOfChocobastion = 39215;
+		public const uint SummonBahamut = 29673;
+		public const uint SummonPhoenix = 29678;
 	}
 }

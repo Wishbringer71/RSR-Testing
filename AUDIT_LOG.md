@@ -42815,6 +42815,15 @@ Konzept 03 den Anfang des Punkts „Wann“ entfernt (mein Bearbeitungsskript er
 *Vorhersage:* Im ACT-Mitschnitt einer Partie fällt Swift (43247) nur, nachdem ein Gegner den Spieler angriff, und Smite (43248) auf Ziele bis 50 % LP.
 *Prüfgrad:* statisch, Compile. Im Spiel nicht beobachtet.
 
+### A1496 · PvP: Limit Breaks suchten Mitglieder statt Gegner; Southern Cross heilt oder trifft, was mehr bringt (24.12.2026)
+
+*Befund:* Der TODO-Punkt nahm an, Southern Cross und Advent of Chocobastion gingen nur nach Gegnern. Am Code gilt das Gegenteil: `LoadActionSetting` stuft als Hilfe ein, was ein Mitglied als Ziel erlaubt oder ohne Ziel weiter als 5 y wirkt. Southern Cross ging deshalb im Kampf auf ein beliebiges Mitglied, auch bei voller Gesundheit und ohne Gegner in Reichweite; Summon Bahamut erschien am Platz der Gruppe; Eventide zählte Mitglieder in der Linie; Relentless Rush, Honing Dance, Tenebrae Lemurum und Contradance liefen ohne die Prüfungen eines Angriffs (Guard des Gegners).
+*Behoben:* In PvP ist ein Angriff, was laut Wirktext Gegner in der Nähe oder in einer Linie trifft oder lähmt; Southern Cross und Summon Bahamut sind ausdrücklich Angriffe. Southern Cross geht zuerst auf ein Mitglied in der kritischen Klasse, sonst dorthin, wo in der Mitte mehr ankommt (24.000 je Gegner mal seinem Anteil, je Mitglied sein Fehlbetrag bis 24.000). Summon Phoenix geht zu den Mitgliedern, die er heilt. Summon Bahamut geht ab Werk bei einem Gegner und an den Platz mit den meisten. Advent of Chocobastion zählt die Gegner in der Reichweite von Star Prism (25 y) statt keiner.
+*Verworfen:* Chocobastion als eigener Schutz an der Schwelle von Guard: Die volle Leiste geht mit Beginn des Gefechts, die Zone liegt dann schon.
+*Preis:* Die Heilung von Southern Cross kommt spät an; wer vorher fällt, bekommt sie nicht. Die Arme des Kreuzes zählen nicht mit, weil keine Quelle ihre Richtung nennt (unbelegt).
+*Vorhersage:* Im ACT-Mitschnitt einer Partie trifft Southern Cross (41498) Gegner, oder sein Ziel ist ein Mitglied mit großem Fehlbetrag; Summon Bahamut (29673) erscheint bei Gegnern.
+*Prüfgrad:* statisch, Compile. Im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

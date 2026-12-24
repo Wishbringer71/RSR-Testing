@@ -1,0 +1,109 @@
+using ECommons.DalamudServices;
+
+namespace RotationSolver.Rotations;
+
+public partial class CustomRotation
+{
+	// The same Limit Breaks once more, aimed at the party: an action looks for enemies or for members, not for both, and
+	// these two have a part for each (concept 25, "PvP: Limit Break", A1496).
+	private static readonly Dictionary<uint, IBaseAction> _limitBreakOnMembers = [];
+
+	// The member the Southern Cross of this frame goes on; read by a condition that is not created per call.
+	private static ulong _crossMember;
+	private static readonly Func<IBattleChara, bool> IsCrossMember = static member => member.GameObjectId == _crossMember;
+
+	private static IBaseAction OnMembers(IBaseAction limitBreak)
+	{
+		if (!_limitBreakOnMembers.TryGetValue(limitBreak.ID, out var onMembers))
+		{
+			onMembers = new BaseAction((ActionID)limitBreak.ID);
+			onMembers.Setting.IsFriendly = true;
+			_limitBreakOnMembers[limitBreak.ID] = onMembers;
+		}
+
+		return onMembers;
+	}
+
+	/// <summary>
+	/// Southern Cross heals members and strikes enemies alike, twice as much at its centre. It goes on a member in the
+	/// critical class first, else where the most arrives at the centre, one potency being one HP for both; without an enemy
+	/// in reach only for as much as one enemy would take. The arms are left out: no source states which way they point
+	/// (concept 25, "PvP: Limit Break", A1496).
+	/// </summary>
+	private static bool SouthernCross(IBaseAction limitBreak, out IAction? act)
+	{
+		act = null;
+		if (!ActionTooltip.TryStatedCurePotency(limitBreak.ID, out var once))
+		{
+			return limitBreak.CanUse(out act, skipAoeCheck: true);
+		}
+
+		var atCentre = 2f * once;
+		var centre = limitBreak.Action.XAxisModifier / 2f;
+		IBattleChara? best = null;
+		var most = 0f;
+		var saves = false;
+		foreach (var member in DataCenter.PartyMembers)
+		{
+			if (member == null || member.IsDead || member.DistanceToPlayer() > limitBreak.Action.Range)
+			{
+				continue;
+			}
+
+			var endangered = member.IsInCriticalClass();
+			var arrives = ArrivesAt(member, atCentre, centre);
+			if (best == null || (endangered && !saves) || (endangered == saves && arrives > most))
+			{
+				best = member;
+				most = arrives;
+				saves = endangered;
+			}
+		}
+
+		var onEnemy = limitBreak.CanUse(out var enemyAct, skipAoeCheck: true) && limitBreak.Target.Target is not null;
+		var owed = onEnemy ? ArrivesAt(limitBreak.Target.Target!, atCentre, centre) : atCentre;
+		if (best != null && (saves || (onEnemy ? most > owed : most >= owed)))
+		{
+			_crossMember = best.GameObjectId;
+			if (OnMembers(limitBreak).CanUse(out act, skipAoeCheck: true, targetFilter: IsCrossMember))
+			{
+				return true;
+			}
+		}
+
+		act = onEnemy ? enemyAct : null;
+		return onEnemy;
+	}
+
+	/// <summary>
+	/// What a doubled Southern Cross brings within <paramref name="radius"/> of <paramref name="centre"/>: to each member what
+	/// he lacks, to each enemy the share his statuses let through.
+	/// </summary>
+	private static float ArrivesAt(IBattleChara centre, float amount, float radius)
+	{
+		var sum = 0f;
+		foreach (var member in DataCenter.PartyMembers)
+		{
+			if (member != null && !member.IsDead && Vector3.Distance(member.Position, centre.Position) <= radius)
+			{
+				sum += Math.Min(amount * HealReduction.Factor(member), member.MaxHp - member.CurrentHp);
+			}
+		}
+
+		foreach (var enemy in DataCenter.AllHostileTargets)
+		{
+			if (Vector3.Distance(enemy.Position, centre.Position) <= radius)
+			{
+				sum += amount * PvPDamageTaken.FactorOf(enemy);
+			}
+		}
+
+		return sum;
+	}
+
+	private static float ReachOf(uint row)
+	{
+		var sheet = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Action>();
+		return sheet != null && sheet.TryGetRow(row, out var action) ? action.Range : 0f;
+	}
+}

@@ -428,9 +428,25 @@ mit einer Bedingung je Art:
   Regel stimmt. (2) *Option falsch:* wenn das Ziel doch handeln kann; dann hält Recuperate (16.000) es am Leben, und es
   gälte 12.000. Das Statusblatt schließt es aus. (3) *Ausgeliefert, und nichts ändert
   sich:* gewollt.
+- *Angriff oder Hilfe (A1496):* RSR stuft eine Aktion nach dem Blatt ein: Was ein Mitglied als Ziel erlaubt oder kein Ziel
+  braucht und weiter als 5 y wirkt, gilt als Hilfe und sucht Mitglieder statt Gegner. Der Wirktext geht vor: Was Gegnern um
+  dich oder in einer Linie schadet oder sie lähmt (Relentless Rush, Honing Dance, Tenebrae Lemurum, Contradance, Eventide),
+  dazu Southern Cross und Summon Bahamut, ist ein Angriff. Als Hilfe eingestuft, ging Southern Cross auf ein
+  beliebiges Mitglied, auch bei voller Gesundheit und ohne Gegner in Reichweite, Summon Bahamut an den Platz der Gruppe, und
+  Eventide zählte Mitglieder in der Linie. Salted Earth bleibt Hilfe: Es ist eine Zone zu deinen Füßen, und die Rotation
+  verlangt selbst einen Gegner.
 - *Auf ein Ziel gerichtet* (das Blatt erlaubt ein feindliches Ziel mit Reichweite): World-swallower, Afflatus Purgation,
-  Southern Cross, Primal Scream: auf ein Ziel, das sie in jedem Fall trifft. Southern Cross geht auch unter ein Mitglied
-  und heilt die Mitglieder im Bereich mit 12.000 Potenz, in der Mitte doppelt (Aktionsblatt 41498).
+  Primal Scream: auf ein Ziel, das sie in jedem Fall trifft.
+- *Southern Cross (A1496):* ein Kreuz (Arme 15 y lang, 6 y breit) unter einem Gegner oder Mitglied; Schaden an Gegnern und Heilung
+  der Mitglieder je 12.000, in der Mitte je 24.000 (Aktionsblatt 41498). Beides ist in PvP dasselbe Maß, eine Potenz ist ein LP. Es geht zuerst
+  auf ein Mitglied in der kritischen Klasse. Sonst entscheidet, was in der Mitte ankommt: je Gegner 24.000 mal dem
+  Anteil, den seine Zustände durchlassen, je Mitglied, was ihm fehlt, höchstens 24.000. Ohne Gegner in Reichweite geht es nur, wenn
+  dieser Betrag 24.000 erreicht. Gezählt wird nur die Mitte (3 y um das Ziel): Wohin die Arme zeigen, sagt keine
+  Quelle (unbelegt). Die Heilung kommt nach der Aktion an ([Wiki](https://ffxiv.consolegameswiki.com/wiki/Southern_Cross_(PvP))); wer bis dahin fällt oder wegläuft, bekommt sie nicht.
+- *Summon Bahamut und Summon Phoenix (A1496):* Bahamut trifft beim Erscheinen Gegner in 15 y mit 20.000 und geht dorthin,
+  wo die meisten Gegner stehen, ab Werk bei einem. Phoenix heilt beim Erscheinen Mitglieder in 15 y (4.000 über Zeit, dazu 16.000 unter 25 % LP
+  oder am Ende); sein Schaden sucht sich Gegner in 30 y selbst. Er geht deshalb dorthin, wo er die meisten Mitglieder
+  erfasst, sobald ein Gegner in Reichweite steht.
 - *Kreis um dich:* Relentless Rush (6 y), Tenebrae Lemurum (10 y), Contradance (15 y), Celestial River (15 y), Seraphism
   (30 y): wenn im Radius des Blatts so viele Gegner stehen, wie die Einstellung „AoE Count“ der Aktion verlangt, ab Werk
   einer (A1348). Einer genügt, weil jeder dieser Limit Breaks auch gegen einen Gegner seinen vollen Teil für dich hat –
@@ -439,14 +455,13 @@ mit einer Bedingung je Art:
   Sky High (über Sky Shatter, 10 y) geht bei einem Gegner im Radius: Die Aktion selbst hat keinen Radius und zeigt deshalb
   keine Gegnerzahl.
 - *Zone zu deinen Füßen:* Advent of Chocobastion (8 y; stößt Gegner in 15 y zurück, die Zone mindert den Schaden der
-  Mitglieder darin um 25 % und stärkt ihre Heilung um 25 %): mit der Gegnerzahl ihrer Einstellung, ab Werk einer.
+  Mitglieder darin um 25 % und stärkt ihre Heilung um 25 %, 15 s). Danach ist Star Prism frei: 16.000 Schaden aus 25 y, 16.000
+  Heilung und 10 % mehr Schaden für die Mitglieder. Es geht deshalb (A1496), wenn in der Reichweite von Star Prism so viele Gegner stehen, wie
+  „AoE Count“ verlangt, ab Werk einer – nicht erst bei einem Gegner in 8 y, denn dort steht ein Magier ungern. Eine eigene
+  Bedingung als Schutz braucht es nicht: Die volle Leiste geht mit Beginn des Gefechts, und die Zone liegt dann um dich. Preis: Stehst du
+  allein weit hinten, schützt sie nur dich.
 - *Linie, Kegel oder Ort am Boden von dir aus:* Eventide (Linie 30 y; die LP fallen auf 1, Undead Redemption hält sie
-  10 s darüber), Summon Bahamut: mit der Gegnerzahl ihrer Einstellung („AoE Count", ab Werk 3), weil sie nur treffen,
-  was in der Richtung oder am Ort steht. *Offen, mit Preis* (TODO,
-  „PvP: Limit Breaks mit Schutz- oder Heilteil nur gegen Gegner“): Southern Cross und Advent of Chocobastion haben einen
-  Teil für die Gruppe (Heilung, Schutzzone), den keine Bedingung liest; sie gehen nur nach Gegnern. Konstruktion:
-  Southern Cross geht auch unter ein Mitglied in der kritischen Klasse mit weiteren Mitgliedern im Bereich, Chocobastion
-  auch als Schutz wie Phalanx. Preis: Die Leiste (90 s, 105 s) geht dann an einen Schutz statt an Schaden.
+  10 s darüber): mit der Gegnerzahl ihrer Einstellung („AoE Count", ab Werk 3), weil er nur trifft, was in der Richtung steht.
 - *Verstärkung nur für dich* (kein Radius im Blatt): Final Fantasia, Soul Resonance: im Kampf mit einem Gegner in
   Reichweite der Rotation.
 - *Schutz:* Phalanx, Mesotes, Sky High, Eventide: wo die Schwelle von Guard erreicht ist und Guard nicht reicht („PvP:
@@ -462,14 +477,20 @@ Folgeaktion (A760). Sonst drückte er Terminal Trigger sofort nach Relentless Ru
 Schadens über Zeit nach weniger als 4 s) oder Sky Shatter mitten in Sky High (Ende der Unerreichbarkeit, gerade wenn sie
 als Flucht diente); beide lösen sich am Ende von selbst aus.
 
+*Optionen, Southern Cross:* (0) nur auf Gegner: ein Mitglied in der kritischen Klasse fällt, während 24.000 Heilung bereitliegen. (A) nur auf
+Mitglieder: Die Leiste wartet auf Not und lädt derweil nicht. (B) Gewählt: Not zuerst, sonst der größere Betrag in der Mitte.
+*Falsifikation:* (1) *Kein Defekt:* widerlegt, siehe *Angriff oder Hilfe*. (2) *Option falsch:* wenn die Heilung zu spät kommt; dann
+bleibt der Schaden an Gegnern, die in der Mitte neben dem Mitglied stehen. (3) *Ausgeliefert, und nichts ändert sich?* Nur
+wenn die Leiste nie voll wird.
+
 *Optionen:* (a) Nullvariante, der Spieler drückt ihn selbst; (b) sobald bereit, ohne Bedingung; (c) Bedingung je Art.
 (b) verschwendet die Hinrichtungen auf volle Ziele und die Flächen ins Leere. (a) ist für ihn, der PvP selten spielt,
 der Verlust des stärksten Knopfs. Gewählt: (c). Drückt er ihn selbst, fängt RSR ihn nicht ab
 („PvP: Abfangen eigener Tastendrücke“).
 *Abwägung im Kampf:* (c) stärkt: Eine Hinrichtung geht nur, wo sie tötet, eine Fläche nur, wo ein Gegner steht.
 Schwäche: Ein Ziel, das nach dem Tastendruck Schutz zieht, überlebt. Chance: Der gemessene
-Schaden je Potenz folgt den Minderungen und Verstärkungen des Gebiets. Bedrohung: Teile für die Gruppe liest keine
-Bedingung (Southern Cross, Chocobastion; offen). (a) verliert den stärksten Knopf, (b) verschwendet ihn. Es überwiegt
+Schaden je Potenz folgt den Minderungen und Verstärkungen des Gebiets. Bedrohung: Southern Cross auf ein
+Mitglied ist für den Schaden verloren, und umgekehrt. (a) verliert den stärksten Knopf, (b) verschwendet ihn. Es überwiegt
 (c). *Falsifikation:* (1) *Kein Defekt, weil er ihn selbst drückt:* widerlegt durch O1, dasselbe Optimum wie in PvE, und
 den Verlust des stärksten Knopfs (*Optionen*). (2) *Option falsch:* Eine Hinrichtung träfe ein Ziel
 unter Rampart, das überlebt; seine Zustände zählen mit (*Schaden je Potenz (A759)*). (3) *Ausgeliefert, und nichts

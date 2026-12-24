@@ -224,6 +224,8 @@ public partial struct ActionTargetInfo
 		switch (castType)
 		{
 			case CastType.Circle:
+			// A zone placed on the ground: the enemies within it, for the spot that takes in the most (Summon Bahamut, A1496).
+			case CastType.Unique when IsTargetArea:
 			return Vector3.Distance(targetPos, subPos) - subRadius <= effectRange;
 
 			case CastType.Cone:

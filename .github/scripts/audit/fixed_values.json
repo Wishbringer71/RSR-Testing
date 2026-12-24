@@ -4877,6 +4877,66 @@
    "status": "exception",
    "loop": "A1495",
    "reason": "Estimate: Smite deals 14,000 there against 18,000 at 25 %, so waiting pays only if fewer than 22 % of the targets escape in between; the text states the ends of the rise, not its course."
+  },
+  {
+   "file": "RotationSolver/Rotations/Core/CustomRotation_LimitBreak.PvP.cs",
+   "code": "public const uint SouthernCross = 41498;",
+   "values": [
+    "41498"
+   ],
+   "status": "exception",
+   "loop": "A1496",
+   "reason": "Row of the Action sheet; the generated ActionID names no Limit Break."
+  },
+  {
+   "file": "RotationSolver/Rotations/Core/CustomRotation_LimitBreak.PvP.cs",
+   "code": "public const uint AdventOfChocobastion = 39215;",
+   "values": [
+    "39215"
+   ],
+   "status": "exception",
+   "loop": "A1496",
+   "reason": "Row of the Action sheet; the generated ActionID names no Limit Break."
+  },
+  {
+   "file": "RotationSolver/Rotations/Core/CustomRotation_LimitBreak.PvP.cs",
+   "code": "public const uint SummonBahamut = 29673;",
+   "values": [
+    "29673"
+   ],
+   "status": "exception",
+   "loop": "A1496",
+   "reason": "Row of the Action sheet; the generated ActionID names no Limit Break."
+  },
+  {
+   "file": "RotationSolver/Rotations/Core/CustomRotation_LimitBreak.PvP.cs",
+   "code": "public const uint SummonPhoenix = 29678;",
+   "values": [
+    "29678"
+   ],
+   "status": "exception",
+   "loop": "A1496",
+   "reason": "Row of the Action sheet; the generated ActionID names no Limit Break."
+  },
+  {
+   "file": "RotationSolver/Rotations/Core/CustomRotation_LimitBreak.PvP.Members.cs",
+   "code": "var atCentre = 2f * once;",
+   "values": [
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1496",
+   "reason": "The effect text: at the centre the effects arrive twice."
+  },
+  {
+   "file": "RotationSolver/Rotations/Core/CustomRotation_LimitBreak.PvP.Members.cs",
+   "code": "var centre = limitBreak.Action.XAxisModifier / 2f;",
+   "values": [
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1496",
+   "reason": "Half the width of the arms, which the sheet states."
   }
  ]
 }

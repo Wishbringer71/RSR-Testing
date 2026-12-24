@@ -127,13 +127,6 @@ Keine Wirkung im Kampf; ein frisch angelegter Branch ohne eigenen Commit wird ih
 gearbeitet werden kann. Ort: `check_sync_state.py`, Löschfälle der Remote-Branches.
 Nächster Schritt: Konstruktion im Konzept prüfen, dann Code. Konzept 24, „Zustand der Remote-Branches“.
 
-### PvP: Limit Breaks mit Schutz- oder Heilteil nur gegen Gegner · N
-
-Southern Cross und Advent of Chocobastion gehen nur nach Gegnern, nie zur Rettung eines Mitglieds.
-Ort: Limit-Break-Pfad in PvP.
-Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
-Konzept 25, „PvP: Limit Break“.
-
 ### PvP: Bedingung von Sky High und Eventide zwischen Schaden und Schutz · N
 
 Sky High und Eventide stehen unter einer Schadensart und unter Schutz; ob beide Bedingungen gelten oder eine vorgeht,
