@@ -5,8 +5,9 @@ A document copies facts of the code: a path, an English text the window or the t
 history. When the code changes, the copy stays and reads well. Four checks, each answerable from the files:
 
   D2  every repository path a document names exists - `RotationSolver/Basic` outlived the folder by a month;
-  D3  every English text of three words or more a document quotes stands in the code (a string literal or a .resx
-      value), or in doc_quotes_foreign.json with its source - option labels were renamed by a localisation sync, and
+  D3  a text of the plugin a document quotes, English and of three words or more, reads as it does in the code (a string
+      literal or a .resx value, comments left out) - where it does not, the document is what gets corrected; a quote
+      from elsewhere stands in doc_quotes_foreign.json with its source. Option labels were renamed by a localisation sync, and
       eight of them stood under their old names in the text he reads; an entry no document quotes any more fails too;
   D5  no concept carries the phrases of its own version history ("bis A123" for an earlier state, "Prüfrunde",
       "erste Fassung", "Ergänzt (A…)", "(in Arbeit, A…)", "stand hier") - a reader of the section alone gets the

@@ -43090,6 +43090,12 @@ Konzept 03 den Anfang des Punkts „Wann“ entfernt (mein Bearbeitungsskript er
 *Preis:* Ein künftiges englisches Zitat, dessen Wörter zur Hälfte Eigennamen deutscher Prosa sind, fiele weiter durch.
 *Prüfgrad:* Lauf über den ganzen Dokumentbestand.
 
+### A1526 · Konzept 20, D3: Das Dokument wird am Code geprüft, nicht umgekehrt (24.12.2026)
+
+*Befund:* „Jeder zitierte englische Text ab drei Wörtern steht im Code“ las sich, als verlange D3 Zitate im Code, gegen seine Vorgabe vom 19.12.2026, dass Zitate dort nichts verloren haben.
+*Behoben:* D3 sagt jetzt, was geprüft wird: Gibt ein Dokument einen Text des Plugins wieder (Option, Tooltip, Fenster- oder Spurzeile), lautet er wie im Code; weicht er ab, wird das Dokument berichtigt. Der Code trägt kein Zitat; ein Text aus anderer Quelle steht mit Herkunft in der Liste. Der Kopf von `check_doc_currency.py` sagt dasselbe; die Prüfung selbst ist unverändert.
+*Prüfgrad:* Wortlaut gegen den Code der Prüfung gelesen.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
