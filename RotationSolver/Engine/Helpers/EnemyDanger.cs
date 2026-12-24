@@ -359,7 +359,7 @@ internal static partial class EnemyDanger
 			uncertainty = 1f / MathF.Sqrt(basis);
 		}
 
-		return rate;
+		return CanFallBeforeCastEnds(enemy) ? rate + ReviveRate(enemy) : rate;
 	}
 
 	private static readonly FrameCached<Dictionary<ulong, (float Priority, float Uncertainty)>> _priorities = new(() => []);
@@ -462,6 +462,6 @@ internal static partial class EnemyDanger
 		DefenseTrace.Line($"targeting by danger: {lead.Name.TextValue} first, {rate:F1} HP per second over {lead.CurrentHp} HP"
 			+ $" ({hits} hit(s) measured{(announced ? ", an announced hit counted" : string.Empty)}"
 			+ $"{(estimated ? $", estimated from the other enemies' {basis} hit(s)" : string.Empty)}"
-			+ $"{SummonsNote(lead)})");
+			+ $"{SummonsNote(lead)}{ReviveNote(lead)})");
 	}
 }

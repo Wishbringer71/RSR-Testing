@@ -1979,14 +1979,27 @@ sonst die LP in Punkten, wenigste zuerst. Seine eingestellte Zielart gilt dann n
   nicht über die Zeit nach seinem Tod. Es zählen nur Gegner, die in der Gegnerliste standen; unsichtbare Helfer, die den
   Namen ihres Bosses tragen und je einmal treffen, blähten die Art sonst auf. Das Gebiet grenzt die Art ein, weil
   derselbe Name in einem Inhalt anderer Stufe anders schadet.
-- *Vorrang* = Gefahr je Sekunde ÷ LP. Bei gleicher Gefahr ist das „wenigste LP zuerst".
-  - *Offen* (TODO,
-    „Zielart nach Gefahr: Wiederbeleber, Schwäche und Gleichstand der Flächen widersprüchlich beschrieben“): Konzept 21
-    (K3) teilt für dieselbe Regel durch die Zeit bis zum Fall, die eine Schwäche verkürzt, und zählt die LP eines
-    zurückgeholten Gegners zur Gefahr des Wiederbelebers; dieser Abschnitt teilt durch die LP und gibt dem Wiederbeleber
-    keinen Zuschlag („Grenzen“). Im Crucible entscheidet das, ob ein Gegner mit Schwäche vor einem gleich gefährlichen
-    ohne fällt und ob die Lamia im Medusa-Kampf vor ihrem Raise fällt. Ohne Schwäche und ohne Wiederbeleber ordnen beide
-    Fassungen gleich: Die Zeit bis zum Fall ist dann die LP durch denselben Schaden.
+- *Vorrang* = Gefahr je Sekunde ÷ Zeit bis zum Fall. Dein Schaden je Sekunde ist für alle Gegner derselbe und fällt aus
+  dem Vergleich; es bleiben die LP, im Crucible geteilt durch den Zuschlag der Schwäche (`CrucibleBoard.FallSpeedup`,
+  Konzept 21, K3, *Zeit bis zum Fall*). Bei gleicher Gefahr ist das „wenigste LP zuerst", mit der Schwäche der schneller fallende.
+- *Wer einen anderen zurückholt* (A1443): Wirkt ein Gegner auf einen gefallenen Gegner, zählt zu seiner Gefahr der
+  Schaden, den dessen zweites Leben brächte: dessen Gefahr je Sekunde (gemessen, sonst die seiner Art) mal der Zeit, die
+  ihn zu fällen dauerte (volle LP durch den Schaden je Sekunde, den die Gegner zusammen verlieren), verteilt auf die
+  Restzeit des Wirkens – nur, solange der Wirker noch vor dem Zauberende fallen kann, wie bei einem angekündigten Treffer.
+  - *Im Kampf:* Zwei Lamien mit je 30 LP/s und 4.000 LP, dein Schaden 200 LP/s, eine ist gefallen: Raise (49287, 10 s
+    Wirkzeit) brächte 20 s mal 30 LP/s = 600 LP Schaden zurück. Die wirkende Lamia mit 1.500 LP fällt in 7,5 s; ihre
+    Gefahr zählt 30 + 60 = 90 LP/s, und sie geht vor einem Zyklopen mit 40 LP/s und gleich vielen LP. Mit 2.500 LP fiele
+    sie zu spät und bleibt in ihrer Reihe.
+  - *Woran erkannt:* Das Ziel des Wirkens ist eine tote Figur der Gegnerseite. Raise 49287 geht laut BossModReborn
+    (e12406745, `MedusaPiece`) von der Lamia auf eine Lamia; ein Wirken auf einen gefallenen Spieler zählt nicht.
+  - *Annahme:* Der Zurückgeholte steht mit vollen LP auf; kein Blatt nennt sie, kein Mitschnitt enthält ein beendetes
+    Raise. Steht er mit weniger auf, ist der Zuschlag zu groß, und die Einzelzielangriffe gehen bis zu 10 s auf die Lamia statt auf
+    einen gefährlicheren Gegner; das Raise entfällt in jedem Fall.
+  - *Verhältnis zur Unterbrechung:* Soul Crush stoppt das Raise sofort (Konzept 21, K4) und geht vor; danach wirkt
+    niemand mehr, und der Zuschlag endet mit dem Wirken.
+  - *Optionen:* (0) kein Zuschlag – die Lamia steht in der Reihe ihres eigenen Schadens, und ohne Seelen-Begleiter schlägt
+    die Zurückgeholte ein zweites Leben lang zu; (a) die LP des Zurückgeholten als geheilte LP, erst wenn er steht –
+    dann ist nichts mehr zu verhindern; (b) gebaut. Preis von (b): ein Zielwechsel, sobald ein Raise beginnt, das zu verhindern ist.
 - *Wechsel nur über der Messunsicherheit:* Der Gegner, den er gerade angreift, bleibt, bis ein anderer sicher dringender
   ist: dessen Vorrang abzüglich seiner Unsicherheit über dem eigenen zuzüglich dessen. Die Unsicherheit eines gemessenen
   Werts ist 1/√n bei n Treffern (relative Streuung einer Zählung), die eines angekündigten Treffers null.
@@ -1999,8 +2012,8 @@ sonst die LP in Punkten, wenigste zuerst. Seine eingestellte Zielart gilt dann n
 - *Was vorgeht:* eine Zielart, die ein anderes Plugin über IPC setzt (AutoDuty, PvP-Modus), ein Befehl mit Zielart, die
   eigene Sortierung einer Aktion (etwa Bewegung), die DoT-Verteilung („Wahl des DoT-Ziels“), die Stopmarker und die
   Gegner mit Vorrang. Flächenangriffe wählen weiter das Ziel mit den meisten Treffern. Bei Gleichstand ordnet die
-  Zielart; ob dort die Gefahr oder „wenigste LP“ ordnet, ist offen (TODO,
-  „Zielart nach Gefahr: Wiederbeleber, Schwäche und Gleichstand der Flächen widersprüchlich beschrieben“).
+  Zielart, und solange diese Regel gilt, ihre Reihenfolge: Von zwei Zielen mit gleich vielen Treffern wird das mit dem
+  größeren Vorrang gewählt (`FindTargetByType` über `EnemyDanger.Compare`, auch am Boden).
 - *Warum Punkte, nicht Prozent:* Weniger Gegner heißt: den zuerst, der am wenigsten Schaden bis zum Tod braucht. Das
   sind seine LP in Punkten; ein Boss bei 10 % hat meist mehr als ein voller Gegner aus dem Rudel.
 - *Warum „neben ihm":* Sein Grund ist, dass niemand die Gegner hält und niemand heilt. Ein toter Tank oder Heiler hält
@@ -2035,14 +2048,13 @@ hatte einen grund. wenn der grund bei anderer entscheidung besser erfüllt wird,
   sein Fall den Treffer noch verhindert; sonst zählt der Treffer erst, wenn er gelandet ist.
 - *Gegenthese 4 – Wechsel kosten Laufwege:* Kandidaten sind nur Gegner in Reichweite der Aktion.
 - *Seine Präzisierung des Grundes* (05.11.2026):
-  „wenigste hp zuerst hatte hintergrund, dass besiegte gegner keinen schaden mehr machen, spieler sicherer ist. wenn ein heilergegner andere gegner heilt und so diese länger leben, machen sie mehr schaden, damit größeres risiko für spieler. wenn ein gegner besonders viel schaden macht, gefährdet er auch. das ist ein abwägen, was aktuell am sinnvollsten ist, was optimal den spieler schützt." Maß ist also der Schutz des Spielers, im Augenblick neu abgewogen. Die Regel rechnet deshalb als Gefahr eines Gegners: seinen eigenen Schaden je Sekunde, angekündigte Treffer sofort; bei einem Heiler dazu den Schaden, den die Geheilten durch die längere Lebenszeit machen (geheilte LP durch deinen Schaden auf ihnen, mal ihr Schaden je Sekunde), gemessen an seinen Heilungen. Ein Wiederbeleber erhält keinen Zuschlag („Grenzen“). Treffer auf deine Begleiter zählen mit („Der Begleiter zählt mit“).
+  „wenigste hp zuerst hatte hintergrund, dass besiegte gegner keinen schaden mehr machen, spieler sicherer ist. wenn ein heilergegner andere gegner heilt und so diese länger leben, machen sie mehr schaden, damit größeres risiko für spieler. wenn ein gegner besonders viel schaden macht, gefährdet er auch. das ist ein abwägen, was aktuell am sinnvollsten ist, was optimal den spieler schützt." Maß ist also der Schutz des Spielers, im Augenblick neu abgewogen. Die Regel rechnet deshalb als Gefahr eines Gegners: seinen eigenen Schaden je Sekunde, angekündigte Treffer sofort; bei einem Heiler dazu den Schaden, den die Geheilten durch die längere Lebenszeit machen (geheilte LP durch deinen Schaden auf ihnen, mal ihr Schaden je Sekunde), gemessen an seinen Heilungen. Ein Wiederbeleber zählt dazu den Schaden, den der Zurückgeholte in seinem zweiten Leben machte („Wer einen anderen zurückholt“). Treffer auf deine Begleiter zählen mit („Der Begleiter zählt mit“).
 - *Gilt* nach seiner Bedingung für Beastmaster und Blaumagier ohne lebenden Tank und Heiler (A541).
 - *Ausgeliefert, und nichts ändert sich?* Wenn nur ein Gegner in Reichweite der Aktion steht: Dann wählt die Regel, was
   seine Zielart wählte, und die Spurzeile zeigt keinen Wechsel der Führung. Und wenn Flächenangriffe den Kampf tragen:
   Sie wählen nach der Zahl der Treffer, die Regel ordnet dort nur bei Gleichstand.
-- *Grenzen:* Ein Wiederbeleber unter den Gegnern erhält keinen Zuschlag: Seine Wiederbelebung kommt nicht als Heilung
-  an; messbar wird erst der Schaden des Zurückgeholten, und der zählt bei diesem selbst. Preis: Der Wiederbeleber steht
-  in der Reihe seines eigenen Schadens, und ein Zurückgeholter schlägt eine zweite Lebenszeit lang zu.
+- *Grenzen:* Ein Wiederbeleber zählt erst mit Zuschlag, wenn er wirkt; vorher weiß RSR nicht, dass er es kann. Eine
+  Wiederbelebung ohne Wirkbalken oder ohne den Gefallenen als Ziel erkennt die Regel nicht.
 
 **Was im Kampf anders wird:** In einem Rudel aus fünf Gegnern fällt zuerst der, dessen Gefahr je Sekunde im Verhältnis
 zu seinen LP am größten ist; ohne Messung nach der Schätzung unter „Ungemessene Gegner“, außerhalb des Crucible ohne

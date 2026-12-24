@@ -368,7 +368,7 @@ geteilt durch die Zeit, bis er fällt. Diese Reihenfolge macht die Summe des Sch
 von Smith, Ablaufplanung); „wenigste LP zuerst" ist ihr Sonderfall bei gleicher Gefahr aller Gegner und gleichem Schaden
 von dir auf jedem (keine Schwäche). *Gefahr:* sein Schaden an dir und an deinen Begleitern in LP je Sekunde, gleich wen
 er trifft (`EnemyDanger`; die Gewichtung nach dem Bedarf über das Brett ist verworfen, A660); dazu, was er für andere
-tut: geheilte LP (Blütenkaktor, Biloko, Kupoheiler), die LP eines zurückgeholten Gegners (Raise der Lamia), der
+tut: geheilte LP (Blütenkaktor, Biloko, Kupoheiler), der Schaden, den ein zurückgeholter Gegner in seinem zweiten Leben macht (Raise der Lamia), der
 Mehrschaden der Gestärkten (Sukkubus-Magierin, Jüngerer Taurus, Melomog), die Wirkung beim Erreichen des Verbündeten
 (Irrlichter, die zum Oger laufen). *Zeit bis zum Fall:* seine LP durch deinen Schaden auf ihm, mit dem Zuschlag seiner
 Schwäche (K1). *Start und Nachsteuern:* vor der ersten Messung die Werte des Blatts (Stärke, Intelligenz, Konstitution,
@@ -376,10 +376,8 @@ Aktionen), dann der gemessene Schaden je Gegner und Sekunde (`hit you` je Quelle
 korrigierte Restzeit. *Gebaut* (A541, A549, A582, `EnemyDanger`): Gefahr je Sekunde aus den Treffern auf die Gruppe und
 auf deinen Begleiter, angekündigte Treffer, die sein Fall noch verhindert (A1391), Heilungen auf andere Gegner, geteilt durch die LP, Wechsel über der
 Messunsicherheit; vor jeder Messung die Werte des Blatts; ein Gegner ohne eigene Messung mit einer Gefahr, die aus den
-gemessenen geschätzt ist; der Zuschlag der Schwäche auf die Zeit bis zum Fall. *Offen* (TODO,
-„Zielart nach Gefahr: Wiederbeleber, Schwäche und Gleichstand der Flächen widersprüchlich beschrieben“): Konzept 03
-(„Zielart ohne Tank und Heiler“) teilt die Gefahr durch die LP und gibt einem Wiederbeleber keinen Zuschlag; *Gefahr*
-und *Zeit bis zum Fall* unten rechnen beides ein. Geprüft und verworfen (A660): Schaden an Begleitern nach ihrem Bedarf
+gemessenen geschätzt ist; der Zuschlag der Schwäche auf die Zeit bis zum Fall; für ein laufendes Raise der Schaden des zweiten Lebens (A1443, Konzept
+03, „Zielart ohne Tank und Heiler“, *Wer einen anderen zurückholt*). Geprüft und verworfen (A660): Schaden an Begleitern nach ihrem Bedarf
 über das Brett gewichten – die Gefahr eines Gegners ist, was er austeilt, gleich wen es trifft; wer es nimmt,
 entscheidet K9 nach den LP und K11 nach dem Bedarf. Eine Umrechnung zwischen deinen LP und denen eines Begleiters gibt
 keine Quelle her, und unter Zähnefletschen trifft jeder Gegner denselben, die Reihenfolge änderte sich nicht. Stärkung
@@ -392,7 +390,7 @@ Schätzung für Ungemessene sprang das Ziel 3 s nach dem Erscheinen der Sukkubus
 die anderen) zurück auf die Seelenlose (10.409 LP); mit dem Blatt (Seelenlose 5, Magierin 2) steht die Magierin mit 40 %
 der Gefahr der Seelenlose bei einem Fünftel ihrer LP vorn (Konzept 03, „Zielart ohne Tank und Heiler“, *Ungemessene
 Gegner*). *Im Kampf:* Atomos-Kampf mit acht Gegnern: Pudding, Creme und Fran (Fire III, Water III, Thunder III) vor den
-Gremlins, auch wenn ein Gremlin weniger LP hat; Medusa-Kampf: die Lamia, sobald sie Raise wirkt; Oger-Kampf: die
+Gremlins, auch wenn ein Gremlin weniger LP hat; Medusa-Kampf: die Lamia, sobald sie Raise wirkt und davor noch fallen kann; Oger-Kampf: die
 Irrlichter, bevor sie den Oger erreichen. *Gegenthese 1:* Zu Kampfbeginn fehlen Messungen. Widerlegt: Das Blatt gibt
 Werte je Gegner, die Messung ersetzt sie nach den ersten Treffern. *Gegenthese 2:* Zielwechsel kosten Laufwege und
 Rhythmus. Teilweise: Gewechselt wird nur, wenn die neue Reihenfolge den Unterschied über die Messunsicherheit hinaus

@@ -42480,6 +42480,14 @@ Vorhersage schlägt nur noch auf den ersten Fall an und ist damit widerlegbar. I
 galt als fremd. *Im Kampf:* Der Beschwörer legte nach dem Einschalten eine zweite Ladung Schimmerschild auf den stehenden Schild, und sie fehlte beim nächsten Treffer. *Geändert:* Ist beides aus, erhebt `NoteOwnedObjectsWhileOff` alle 200 ms.
 *Preis:* ein Lauf über die Objekttabelle alle 200 ms bei ausgeschaltetem RSR. *Prüfgrad:* am Code belegt, Compile; nicht beobachtet.
 
+### A1443 · Reihenfolge nach Gefahr: Ein Gegner, der einen anderen zurückholt, fällt zuerst, wenn das noch geht (24.12.2026)
+
+*Befund:* Gebaut war je Sekunde die Gefahr geteilt durch die LP, im Crucible mit dem Zuschlag der Schwäche auf die Zeit bis zum Fall; Konzept 03 nannte den Zuschlag nicht. Ein Wiederbeleber bekam nichts, obwohl Konzept 21 seinen Zuschlag
+verlangte. Gleichstand der Flächen ordnet dieselbe Reihenfolge (`FindTargetByType`), Konzept 03 ließ das offen. *Geändert:* Wirkt ein Gegner auf eine tote Figur der Gegnerseite und kann vor dem Zauberende fallen, zählt der Schaden ihres
+zweiten Lebens zu seiner Gefahr (`EnemyDanger.ReviveRate`). *Im Kampf:* Medusa-Kampf, Brett 5: Die Lamia mit laufendem Raise (49287, 10 s) steht vorn, solange sie davor fallen kann. *Annahme:* Der Zurückgeholte steht mit vollen LP auf,
+unbelegt. *Preis:* ein Zielwechsel, sobald ein solches Raise beginnt. *Prüfgrad:* Code, BossModReborn-Modul, Compile; kein Mitschnitt mit einem Raise eines Gegners. *Vorhersage:* Beginnt im Medusa-Kampf eine Lamia Raise und fällt vor dem
+Ende, nennt die Spur sie in „targeting by danger“ mit dem Zusatz „it is raising a fallen enemy“.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

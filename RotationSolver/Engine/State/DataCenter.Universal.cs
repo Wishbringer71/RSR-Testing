@@ -204,7 +204,7 @@ internal static partial class DataCenter
 	/// <summary>
 	/// Concept 03, "Zielart ohne Tank und Heiler" (A525, A526, A541): the job the precept names and none beside him who
 	/// holds or heals. The enemy to attack first is then the one <see cref="EnemyDanger.Compare"/> puts first - danger per
-	/// second against its HP, the fewest HP while nothing is measured. A line whenever that turns.
+	/// second against the time until it falls, the fewest HP while nothing is measured. A line whenever that turns.
 	/// </summary>
 	internal static bool DangerFirstAlone
 	{

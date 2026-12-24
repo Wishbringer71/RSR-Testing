@@ -85,15 +85,6 @@ Potenz), bei Knappheit gehen 400 MP für höchstens einen Füller, die der Heilu
 nicht an (höchstens rund 70 Potenz je Lauf-GCD). Nächster Schritt: Loop zum MP-Stand gegen den Bedarf als Maß, gegen
 Konzept 07 und 11. Konzept 03, C6, „Ein DoT vor seiner Zeit“.
 
-### Zielart nach Gefahr: Wiederbeleber, Schwäche und Gleichstand der Flächen widersprüchlich beschrieben · N
-
-Konzept 03 teilt die Gefahr eines Gegners durch seine LP, gibt einem Wiederbeleber keinen Zuschlag und lässt bei
-Gleichstand der Flächen einmal die Zielart, einmal „wenigste LP“ ordnen; Konzept 21 (K3) teilt durch die Zeit bis zum
-Fall mit dem Zuschlag der Schwäche und zählt die LP eines Zurückgeholten zum Wiederbeleber. Im Kampf: Im Crucible fällt
-ein Gegner mit Schwäche je nach Fassung vor oder nach einem gleich gefährlichen ohne, und die Lamia vor oder nach ihrem
-Raise. Nächster Schritt: am Code (`EnemyDanger`, `DataCenter.DangerFirstAlone`) feststellen, was gebaut ist, und beide
-Konzepte auf eine Fassung bringen. Konzept 03, „Zielart ohne Tank und Heiler“; Konzept 21, K3.
-
 ### Tinktur: Ruf der Rotationen in jeder Burstphase unbelegt · N
 
 Ruft eine Rotation `UseBurstMedicine` nur im Opener, kommt die zweite Tinktur eines High-End-Kampfs nie, und die
