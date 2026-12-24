@@ -213,9 +213,11 @@ def judge(label, explanation):
     return too_long(explanation)
 
 
-# A891 (concept 03, "Inhalt der Tooltips"): Windows UX Guide, "Tooltips and Infotips" - "Be concise. Use 25 words
-# or less", "Format infotips to make their content easier to read and scan". At most three lines - what RSR does
-# in a fight, the one limit to know, what Off or a value does -, each at most 25 words besides its marker.
+# A891, A1461 (concept 03, "Inhalt der Tooltips"): Windows UX Guide, "Tooltips and Infotips" - for every infotip "Avoid
+# large infotips" and "Format infotips to make their content easier to read and scan". Its 25 words are stated for Start
+# menu and Control Panel items, which only tell one program from another; a setting also states its limit and what Off
+# does, so the figure holds per line here. At most three lines - what RSR does in a fight, the one limit to know, what
+# Off or a value does -, each at most 25 words besides its marker.
 MAX_LINES = 3
 MAX_WORDS = 25
 LINE_MARK = re.compile(r'^\s*(?:In a fight|Off|On|Lower|Higher|Raising|Lowering|0)\s*:\s*', re.IGNORECASE)

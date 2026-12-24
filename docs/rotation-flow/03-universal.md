@@ -3935,16 +3935,19 @@ allgemeinen Regeln, nicht die Vorgaben einer Bibliothek:
 - *Inhalt der Tooltips* (A891; sein Auftrag vom 18.11.2026: „einige tooltips sind im branch wirklich sehr lang. wie
   können sie anhand ingameverhalten besser und kürzer aber verständlich formuliert werden?“). *Anlass:* Die Tooltips der
   Einstellungen des Forks erklärten die ganze Regel samt Ausnahmen und Herleitung (gemessen mit
-  `check_setting_tooltips.py`, A891). *Maßstab* (Windows UX Guide, „Tooltips and Infotips“, gelesen
-  18.11.2026): „Be concise. Use 25 words or less. Longer infotips discourage reading“, „Avoid large infotips“, „Format
-  infotips to make their content easier to read and scan“; ein Tooltip ist Ergänzung, die man nicht lesen muss.
+  `check_setting_tooltips.py`, A891). *Maßstab* (Windows UX Guide, „Tooltips and Infotips“, wörtlich gelesen
+  24.12.2026): Für jeden Infotip gilt „Avoid large infotips“ und „Format infotips to make their content easier to read and
+  scan“; ein Tooltip ist Ergänzung, die man nicht lesen muss. „Be concise. Use 25 words or less“ steht nur unter den
+  Infotips des Startmenüs und der Systemsteuerung, die ein Programm von einem anderen unterscheiden sollen. Eine
+  Einstellung muss mehr sagen: was sie tut, ihre Grenze und was ohne sie gilt. Deshalb gilt das Maß hier je Zeile, nicht für
+  den ganzen Text (A1461).
   *Was gilt:* Höchstens drei Zeilen zu je höchstens 25 Wörtern, jede ein Satz über das Spielgeschehen: (1) „In a fight:“
   was RSR tut und wann, (2) die eine Grenze oder Ausnahme, die man beim Einstellen kennen muss, (3) „Off:“ (oder „Lower:“
   und „Higher:“ für einen Wert) was ohne sie geschieht. Herleitung, Messungen und die übrigen Ausnahmen stehen im
-  Konzept und in `fork-changes-in-play.md`, nicht im Tooltip. *Offen, mit Preis* (TODO, „Tooltips: drei Zeilen zu je
-  25 Wörtern gegen den Maßstab von 25 Wörtern“): Der Maßstab begrenzt den ganzen Infotip auf 25 Wörter, die Regel lässt
-  75 zu und nennt keinen Grund für die Abweichung; ein Tooltip über 25 Wörtern wird nach dem Maßstab seltener gelesen.
-  Konstruktion: die Abweichung begründen oder die Grenze auf den Maßstab setzen. Der Text bleibt wahr gegen den Code (der Text bindet,
+  Konzept und in `fork-changes-in-play.md`, nicht im Tooltip. Der Umbruch und
+  die Schlüsselwörter der ersten und der letzten Zeile gliedern den Text, sodass jede Zeile für sich gelesen werden kann.
+  *Verworfen:* 25 Wörter für den ganzen Text; dann fiele die Grenze oder „Off:“
+  weg, und das ist, wonach man beim Einstellen sucht. Der Text bleibt wahr gegen den Code (der Text bindet,
   `code.md`); gekürzt wird, was er erklärt, nicht was er verspricht. `check_setting_tooltips.py` hält die Grenze für die
   Einstellungen des Forks.
 - *Gespeicherte Größe.* Eine Breite unter der Mindestbreite kann unter diesen Regeln nicht entstehen; findet das Fenster

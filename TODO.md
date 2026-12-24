@@ -77,11 +77,6 @@ Mit Tänzer, Barde oder Dragoon und Gelehrtem in der Gruppe steigen Krit- und Di
 Nächster Schritt: messen, ob ein Überschuss wirkt (Mitschnitt aus Kreszentia mit diesen Jobs). Konzept 03, „Ein Verstärker,
 der ihm folgt: Phantom Aim“.
 
-### Tooltips: drei Zeilen zu je 25 Wörtern gegen den Maßstab von 25 Wörtern · N
-
-Die Regel lässt 75 Wörter je Tooltip zu, der Maßstab (Windows UX Guide) 25 für den ganzen Infotip; längere werden
-seltener gelesen. Nächster Schritt: Abweichung begründen oder Grenze angleichen. Konzept 03, „Hilfsfenster“.
-
 ### Bildraten-Ausgleich: Obergrenze eine mittlere Frame-Zeit · N
 
 Nach einem Ruckler schreibt RSR höchstens eine mittlere Frame-Zeit gut, BossModReborn bis 100 ms; der nächste GCD kommt

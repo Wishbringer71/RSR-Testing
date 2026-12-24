@@ -42590,6 +42590,10 @@ Konzept 03 den Anfang des Punkts „Wann“ entfernt (mein Bearbeitungsskript er
 
 *Nur Konzept, Code unverändert.* (1) Dragoon, Piercing Talon vor dem Pull: verschiebt die ganze Folge um 1,25 bis 1,65 s (200 bis 265 Potenz) für 200 Potenz; The Balance nennt beide Eröffnungen vergleichbar. Wird das Ziel erst mit dem Pull anwählbar, geht Piercing Talon schon heute, weil die Warteregel nur greift, wenn der Spieler schnell genug herankommt; die Prämisse des TODO, er treffe erst zu Fuß, war falsch. (2) Landeseite des Sprungs: Zu Fuß kommt der Spieler an derselben Stelle an. (3) Wall-to-wall: Zwei bis drei Schritte weiter ins Rudel erreichen dieselben Gegner wie der Sprung; eine Option sparte rund eine halbe Sekunde je Rudel und kostete die Ladung für den Weg zum nächsten. *Prüfgrad:* Rechnung aus Wirktexten und Modell (`melee_gapcloser_model.py`), Code gelesen; Laufgeschwindigkeit und Sperre des Sprungs sind Annahmen.
 
+### A1461 · Tooltips: das Maß von 25 Wörtern gilt je Zeile, nicht für den ganzen Text (24.12.2026)
+
+*Nur Konzept und Kommentar des Prüfskripts.* Die 25 Wörter des Windows UX Guide stehen dort unter den Infotips des Startmenüs und der Systemsteuerung, nicht als Grenze für jeden Infotip (Seite wörtlich gelesen am 24.12.2026); allgemein gilt nur, große Infotips zu vermeiden und sie zu gliedern. Konzept 03 zitierte den Satz ohne diesen Geltungsbereich, die TODO-Prämisse war damit falsch. Eine Einstellung nennt Wirkung, Grenze und den Zustand ohne sie; drei Zeilen zu je 25 Wörtern bleiben. *Verworfen:* 25 Wörter für den ganzen Text, dann fiele die Grenze oder „Off:“ weg. *Prüfgrad:* Quelle gelesen, Prüfskript unverändert streng.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
