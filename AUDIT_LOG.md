@@ -42962,6 +42962,16 @@ Konzept 03 den Anfang des Punkts „Wann“ entfernt (mein Bearbeitungsskript er
 *Vorhersage:* `moon-flute-planned`, `stun-chain-held` im `DefenseTrace.log` eines Kampfes als Blaumagier. Hält die Betäubung nicht, steht dort zweimal, dass sie vorbei war, und danach keine weitere Zeile.
 *Prüfgrad:* statisch, Compile, Modell, Textmuster an den Wirktexten geprüft. Im Spiel nicht beobachtet: Kein Mitschnitt enthält einen eigenen Blaumagier.
 
+### A1512 · Gelehrter: Deployment Tactics nur, wenn mehr Barriere ankommt, als schon liegt; Blaumagier-Set nach ganzer Potenz (24.12.2026)
+
+*Befund:* Die Prämisse des TODO war falsch: Die Zeilen 37 und 38 des ACT-Mitschnitts führen den Schildanteil jedes Mitglieds, und `DefenseTrace.log` schreibt das Set des Blaumagiers seit A506. Gemessen an 27 Mitschnitten (alle Gelehrten): Deployment Tactics ersetzt eine kleinere Barriere desselben Gelehrten durch die größere (33 von 33); eine gleich große oder größere bleibt liegen (sieben von sieben in Reichweite); auf die Barriere eines anderen Gelehrten landet nichts (vier von vier, zwei Einsätze); weitergegeben wird die Restdauer (24,0 s Rest: 23 s). Damit ist die Annahme, eine kleinere Barriere werde nicht ersetzt, widerlegt. Die Zielwahl zählte seit A597 nur, ob jemand im Wirkradius steht; sie ließ die Fähigkeit auch auf eine Gruppe unter gleich großen Barrieren los.
+*Behoben:* Deployment Tactics geht, wenn die Mitglieder im Wirkradius zusammen mehr neue Barriere gewinnen, als sie tragen, und die Barriere des Ziels den angekündigten Flächentreffer überdauert (`DeploymentPays`). *Blaumagier:* Ein gelernter Zauber mit Abklingzeit zählt für die Setverbesserung mit seiner ganzen Potenz (alle Treffer, Ladungen, Schaden über Zeit) abzüglich des Füllzaubers in seinen GCDs, statt mit der ersten Zahl im Wirktext; `DefenseTrace.log` nennt die gelernten Zauber mit Wert, die keinen Platz fanden.
+*Gegenprobe:* 88 von 93 gemessenen Einsätzen ließe die Regel zu; bei den fünf übrigen lag der Zugewinn unter dem Vorhandenen.
+*Preis:* Das Spiel nennt nur die Summe aller Barrieren. Die eines anderen Jobs auf einem Mitglied zählt als vorhanden, dann wartet die Fähigkeit eher zu lang.
+*Unbekannt:* Bei zwei Mitgliedern mit kleinerer Barriere in 4 y landete nichts.
+*Vorhersage:* Im ACT-Mitschnitt mit eigenem Gelehrten folgt auf jedes Deployment Tactics (3585) binnen 2,5 s mindestens eine Zeile 26 von Galvanize auf einem anderen Mitglied. Als Blaumagier steht außerhalb des Kampfes „blue mage set: no slot for …“ oder „every learned spell of value has its slot“ im `DefenseTrace.log`, solange der Spieler das Set nicht selbst ändert.
+*Prüfgrad:* Messung an Mitschnitten, statisch, Compile. Die Regel lief nicht im Spiel.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

@@ -63,7 +63,7 @@ nicht, und RSR schreibt keine Zeile dazu.
 |---|---|---|---|---|
 | „Hält der Tank die Aggro, hat er die Heilpriorität“ (Konzept 07, „Vorgabe des Auftraggebers“) | Kardion liegt auf dem lebenden Tank, auf den die gefährlichsten Gegner zielen; zielt dieses Gewicht einen GCD lang auf einen anderen Tank, wechselt es | SGE, „Kardia folgt der Aggro“ | A567 | Mitschnitt mit Weisem und zwei Tanks: Zeile 26 von Kardion auf dem Tank, den die Auto-Angriffe des Bosses (Zeile 21) seit einem GCD treffen |
 | keine eigene; Upstream 6840fe963 | Im Rudel läuft keine Phlegma-Ladung über, und kein gesetztes Eukrasia verfällt | SGE, „Phlegma vor dem Flächenschaden, nach Pneuma, nicht unter Eukrasia“ | A1054; Wirktexte 24313, 24315 | Mitschnitt mit Weisem im Rudel: Zeilen 21 von Phlegma gegen die Ladungen, die in der Kampfdauer anfallen (zwei zu Beginn, eine je Abklingzeit aus dem Blatt); zwischen Zeile 26 und Zeile 30 von Eukrasia eine Zeile 21 einer eukratischen Aktion |
-| Sicherheit der Gruppe vor Schaden (CLAUDE.md, „Spielweise“) | Deployment Tactics geht nie ohne ein weiteres lebendes Mitglied im Wirkradius des Ziels | SCH, „Deployment Tactics nur mit jemandem, der den Schild bekommt“ | A597; Wirktext, Aktionsblatt | Mitschnitt mit Gelehrtem: nach jeder Zeile 21 von Deployment Tactics mindestens eine Zeile 26 von Galvanize auf einem anderen Mitglied |
+| Sicherheit der Gruppe vor Schaden (CLAUDE.md, „Spielweise“) | Deployment Tactics bringt den lebenden Mitgliedern im Wirkradius mehr neue Barriere, als dort schon liegt | SCH, „Deployment Tactics nur mit jemandem, der den Schild bekommt“ | A597, A1512; 41 Einsätze in den Mitschnitten | Mitschnitt mit Gelehrtem: nach jeder Zeile 21 von Deployment Tactics mindestens eine Zeile 26 von Galvanize auf einem anderen Mitglied |
 | Seine Vorgaben vom 26.09.2026: Verbote, Umkreis, Living Dead, Überheilung, Verfall (A151) | Lux Solaris fällt nie unter einem Verbot und nie auf einen gehaltenen Living-Dead-Träger im Radius, nur mit einem Verletzten im Radius, sonst ohne Überheilung, sofort bei Gefährdungsklasse 1 und vor dem Verfall bei jedem Verletzten | SMN, „Wann Lux Solaris zündet“ | A151 bis A156, A234 | Mitschnitt mit Beschwörer: jede Zeile 22 von Lux Solaris trifft ein Mitglied unter vollen LP (LP des Ziels davor) und keinen Träger von Living Dead ohne dessen Zeile 30; keine Zeile 30 des Status, der Lux Solaris freigibt, ohne Zeile 21 von Lux Solaris davor, solange ein Mitglied verletzt war; die Verbote zeigt der Mitschnitt nicht |
 | keine eigene; Defekt einer Upstream-Bedingung | Mana-Brunnen kommt in jeder Feuerphase, in der er bereit ist | BLM, „Mana-Brunnen (Manafont) kommt mit Thunderhead“ | A820 | Vorhersage `manafont-every-cycle` (`predictions/2026-11-15.json`) |
 
@@ -71,7 +71,7 @@ nicht, und RSR schreibt keine Zeile dazu.
 
 | Vorgabe | Kriterium | Konzeptstelle | Beleg | Messweg |
 |---|---|---|---|---|
-| „nutze alle gelernten spells optimal aus, suche synergieeffekte“ (03.11.2026) | Jeder gelernte Zauber mit Wert in der Lage steht im Set und wird nach seinem Wert gewählt, nicht nach einer Reihenfolge | BLU, „Alle gelernten Zauber nutzen: das Set“, „Wert statt Reihenfolge“ | A506, A509 | kein Messweg ohne Spurzeile: ACT zeigt weder das Set noch die gelernten Zauber, nur die gewirkten (Zeilen 21 und 22 gegen die Zahl der Gegner); eine Spurzeile fehlt |
+| „nutze alle gelernten spells optimal aus, suche synergieeffekte“ (03.11.2026) | Jeder gelernte Zauber mit Wert in der Lage steht im Set und wird nach seinem Wert gewählt, nicht nach einer Reihenfolge | BLU, „Alle gelernten Zauber nutzen: das Set“, „Wert statt Reihenfolge“ | A506, A509 | ACT zeigt weder das Set noch die gelernten Zauber, nur die gewirkten (Zeilen 21 und 22 gegen die Zahl der Gegner). `DefenseTrace.log`: das ganze Set, sobald es sich ändert, jeder Platz, den RSR neu belegt, und welche gelernten Zauber mit Wert keinen Platz fanden (A506, A509, A1512) |
 | Sicherheit vor Schaden, seine Regel als Voreinstellung der Option „Moon Flute only when it is safe" | Die Mondflöte geht nur, wenn jede Bedingung unter *Sicherheit* zutrifft | BLU, „Mondflöte“, *Sicherheit* | A507 | Mitschnitt mit Blaumagier: zwischen Zeile 21 der Mondflöte und dem Ende von Waning keine Zeile 21 oder 22 einer Raidwide oder eines Tankbusters auf ihn, deren Zeile 20 vor der Mondflöte lag, und kein Tod eines Mitglieds (Zeile 25); Haltgrund im `DefenseTrace.log` je Wechsel |
 | Swiftcast bleibt für Wiederbelebungen bereit (CLAUDE.md, „Spielweise“) | Im Fenster der Mondflöte bleibt Swiftcast für Engelsflüstern frei | BLU, „Ziel-Rotation nach Rolle“, Swiftcast im Fenster | – | Mitschnitt mit Blaumagier: keine Zeile 21 von Swiftcast zwischen Zeile 21 der Mondflöte und dem Ende von Waning, außer unmittelbar vor Engelsflüstern |
 
@@ -135,12 +135,6 @@ nicht, und RSR schreibt keine Zeile dazu.
 - Kardia: Die gemessene Gefahr je Sekunde (`EnemyDanger.Rate`) trennt die Gegner, vor dem ersten Treffer ihre maximalen
   LP. Prüft: Mitschnitt mit Weisem und zwei Tanks, Kardion auf dem Tank, dessen Angreifer in den Zeilen 21 und 22
   mehr Schaden je Sekunde machen.
-- Deployment Tactics ersetzt einen kleineren Galvanize eines Mitglieds nicht (keine Quelle). Prüft: kein Messweg
-  ohne Spurzeile, der Mitschnitt zeigt die Stärke eines Schilds nicht, eine Spurzeile fehlt.
-
-**Messweg, der fehlt:** Für das Blaumagier-Set und für Deployment Tactics zeigt der Mitschnitt nicht, ob die Regel
-trifft, und RSR schreibt keine Zeile dazu. TODO, „Konzept 01: kein Messweg für das Blaumagier-Set und Deployment
-Tactics“.
 
 ## Heiler
 
@@ -417,22 +411,37 @@ keinen Sofortschild (Adloquium hat Wirkzeit), und Stehenbleiben ist erst am Ende
 Ziels auf die Gruppenmitglieder im Umkreis (Wirktext PvE: „Extends Galvanize effect cast on self or target party member
 to other nearby party members"; Aktionsblatt: Wirkradius 30 y, Abklingzeit 120 s, ab Stufe 88 laut Merkmal 90 s; Catalyze verbreitet nur die PvP-
 Fassung). Die Zielwahl (`FindDeploymentTacticsTarget`) nimmt das Mitglied mit dem größten Catalyze- bzw.
-Galvanize-Schild, aber nur, wenn mindestens ein anderes lebendes Mitglied im Wirkradius um ihn steht; Upstreams Fassung
-(14b907736) meldete „nearby allies“, ohne sie zu zählen. Im Kampf: Steht der Tank mit dem kritischen Adloquium allein
-am Boss, während die Gruppe weiter als 30 y entfernt ist, wartet Deployment Tactics, statt für niemanden hinauszugehen
-und beim nächsten Raidwide zu fehlen. Ob es einen kleineren Galvanize eines Mitglieds ersetzt, nennt keine Quelle;
-Mitglieder mit Galvanize zählen deshalb mit (Daedalus zählt nur die ohne).
+Galvanize-Schild, wenn sich das Verteilen von ihm aus lohnt (`DeploymentPays`, A1512): Die lebenden Mitglieder im
+Wirkradius gewinnen zusammen mehr Barriere, als sie dort schon haben, und seine Barriere überdauert den angekündigten
+Flächentreffer.
+- *Im Kampf:* Steht der Tank mit dem kritischen Adloquium allein am Boss, die Gruppe weiter als 30 y entfernt, wartet
+  Deployment Tactics, statt für niemanden hinauszugehen und beim nächsten Raidwide zu fehlen. Ebenso, wenn die Gruppe
+  nach Concitation schon gleich große Barrieren trägt oder die des Tanks vor dem Einschlag endet.
+- *Was das Spiel tut* (41 Einsätze aller Gelehrten in 27 Mitschnitten mit gelesener Barriere; Schildanteil und Restzeit
+  aus den Zeilen 37 und 38): Eine kleinere Barriere desselben Gelehrten wird durch die größere ersetzt (33 von 33). Eine
+  gleich große oder größere bleibt liegen, mit ihrer alten Restzeit (sieben Mitglieder in Reichweite, bei keinem landete
+  eine neue). Auf Mitglieder mit der Barriere eines anderen Gelehrten landete nichts (vier in 7 y, aus zwei Einsätzen). Weitergegeben wird die
+  Restdauer, nicht 30 s: bei 24,0 s Rest kamen 23 s an, bei 26,1 s 26 s. Für zwei Mitglieder mit kleinerer Barriere in 4 y
+  landete nichts, Grund unbekannt.
+- *Rechnung:* Ein Mitglied ohne Galvanize gewinnt die ganze Barriere des Ziels, eines mit kleinerer eigener den
+  Unterschied, eines mit fremder nichts. Catalyze ist so groß wie Galvanize und wird nicht verteilt, deshalb zählt dort
+  der halbe Schild. Concitation (360 Potenz) unter kritischem Adloquium (810 und mehr) lohnt, unter gewöhnlichem (540)
+  nicht: Dann kämen 180 je Mitglied an, und die Fähigkeit fehlte 90 bis 120 s.
+- *Gegenprobe:* Von 93 Einsätzen mit gelesener Barriere, alle von anderen Spielern, ließe die Regel 88 zu; bei den fünf
+  übrigen lag der Zugewinn nach dieser Rechnung unter dem, was die Gruppe schon trug.
 *Optionen:* (0) Nullvariante: Upstreams Fassung ohne Zählung – Deployment Tactics geht für niemanden hinaus und fehlt 90
-bis 120 s. (A) Gebaut: mindestens ein anderes lebendes Mitglied im Wirkradius. (B) Nur Mitglieder ohne Galvanize zählen
-(Daedalus): Steht jeder schon unter einem kleineren Schild, wartete Deployment Tactics, obwohl es ihn vergrößern könnte,
-falls es ersetzt. (C) Nur vor einem angekündigten Raidwide: ohne BossMod-Modul nie. *Abwägung im Kampf:* (A) stärkt:
-Kein Einsatz ohne Empfänger, und jeder Raidwide in der Abklingzeit findet sie bereit. Schwäche: Ein einziger Empfänger
-genügt. Chance: Radius und Abklingzeit stehen im Aktionsblatt. Bedrohung: Ersetzt Deployment Tactics einen größeren
-Galvanize eines Mitglieds durch einen kleineren, sinkt dessen Schild (tragende Annahme unter „Anforderungen und tragende
-Annahmen“). (0) verschwendet die Abklingzeit, (B) wartet zu oft, wenn das Ersetzen stimmt, (C) fehlt ohne Modul. Es
-überwiegt (A). *Falsifikation:* (1) *Kein Defekt ohne Zählung:* widerlegt am Tank allein am Boss. (2) *Option falsch:*
-die Bedrohung, unbelegt. (3) *Ausgeliefert, und nichts ändert sich?* Wenn kein Mitglied einen Galvanize trägt oder
-keines in 30 y um das Ziel steht.
+bis 120 s. (A) Mindestens ein anderes lebendes Mitglied im Wirkradius: geht auch auf eine Gruppe unter gleich
+großen Barrieren, und nichts kommt an. (B) Nur Mitglieder ohne Galvanize zählen
+(Daedalus): Steht jeder unter einem kleineren Schild, wartete Deployment Tactics, obwohl es ihn vergrößert. (C) Nur vor
+einem angekündigten Raidwide: ohne BossMod-Modul nie. (D) Gebaut: neue gegen vorhandene Barriere. *Abwägung im Kampf:*
+(D) nimmt den Nutzen von (A) und (B) ohne ihren Leerlauf. Schwäche: Trägt ein Mitglied eine fremde Barriere anderer Art
+(die eines Weisen, Schwärzeste Nacht), zählt sie als vorhanden, weil das Spiel nur die Summe nennt; dann wartet die
+Fähigkeit eher zu lang. Bedrohung: In höchster Not hülfen auch 180 Potenz; dort stehen Sacred Soil, Expedient und
+Seraph in derselben Reihe, und deren Wirkung hängt nicht an der Barriere. *Falsifikation:* (1) *Kein Defekt:* widerlegt
+am Tank allein am Boss und an den liegengebliebenen gleich großen Barrieren. (2) *Option falsch,* wenn die größere die
+kleinere nicht ersetzte: widerlegt, 33 von 33. (3) *Ausgeliefert, und nichts ändert sich?* Ab Werk geht Deployment
+Tactics nur mit Catalyze; nach einem kritischen Adloquium auf eine Gruppe ohne oder mit kleinerer Barriere verhält es
+sich wie zuvor.
 
 **Baneful Impaction unter den Gruppenbuffs (A1301).** Ein DoT behält die Buffs, die beim Auftragen liegen *[Schätzung:
 bekannte Regel des Spiels, der Wirktext nennt sie nicht]*; Baneful Impaction (140 Potenz je 3 s, 15 s, also 700) wirkte
@@ -467,8 +476,8 @@ Adloquium auf den Gelehrten selbst, und Deployment Tactics verbreitet dessen Gal
   Concitation. Die Barriere hält 30 s.
 - *Woher der Zeitpunkt kommt:* nur aus der Vorhersage von BossModReborn. Ein Wirkbalken von rund 5 s lässt die zwei GCDs
   nicht zu; ohne Modul ändert sich nichts.
-- *Zwischen Adloquium und Deployment Tactics* geht kein Concitation: Es legte der Gruppe die kleinere Barriere auf, und ob
-  eine größere sie ersetzt, nennt keine Quelle.
+- *Zwischen Adloquium und Deployment Tactics* geht kein Concitation: Die kleinere Barriere würde beim
+  Verteilen ersetzt; der GCD wäre verschenkt.
 - *Option:* „Spread a critical Adloquium before a predicted raidwide“, ab Werk an. Wer Recitation oder Deployment
   Tactics für einen Zeitpunkt im Kampf plant, schaltet sie aus.
 - *Optionen im Loop:* (0) Nullvariante: Deployment Tactics bleibt liegen. (A) Gebaut. (B) Auch im Wirkbalken eines Raidwides:
@@ -2497,14 +2506,16 @@ ohne Regel fehlt in jedem längeren Kampf sein Schaden über Zeit.
     ein Zauber mit festem Schaden (1000 Nadeln), der den Füllschaden nach Messung nicht schlägt (Stufe 1). Der beste
     Füllzauber auf einem Ziel weicht Schallwelle, wenn sie mehr Potenz je Sekunde bringt (Wasserkanone: 200 in 2 s
     gegen 210 in 1 s, die GCD-Länge als Untergrenze).
-  - Ein Abklingzauber im Set bleibt: Seine erste Potenz unterschätzt Dreizack (dreimal 150) und Schwinge des Urteils
-    (vier Würfe, danach Mette); ein Tausch nach ihr nähme gerade die Ketten heraus.
+  - Ein Abklingzauber im Set bleibt: Welchen er dort haben will, ist seine Wahl.
   - *Hinzu kommen*, in dieser Reihenfolge, auf freie oder ersetzbare Plätze: Schallwelle als Füllzauber, wenn sie fehlt;
     die Partner der Ketten, deren einer Teil schon im Set steht (Dreizack mit Pfeife und Kribbeln, Schwinge mit Mette,
     Stimme des Widders mit Ultravibration, ein Rösselsprung mit dem anderen, Replikator mit Senfbombe, Matra-Magie und
     Zauberatem je mit Borstigkeit, Mjam Mjam Matschkuchen und Großes Reinemachen je mit dem anderen, A942); Ewige Flammen, wenn gelernt
     (A945); dann gelernte Schadenszauber mit Abklingzeit aus Abklinggruppen ohne Vertreter im Set, nach Potenz je
-    Sekunde.
+    Sekunde. Gezählt wird die ganze Potenz wie im Fenster der Mondflöte (alle Treffer, Ladungen, Schaden über Zeit),
+    abzüglich des Füllzaubers in den GCDs, die der Zauber belegt; wer danach nichts bringt, kommt nicht hinein.
+  - *Was draußen bleibt:* Findet ein gelernter Zauber mit Wert keinen Platz, nennt `DefenseTrace.log` ihn mit dem Grund
+    seines Werts, einmal je Stand. So zeigt die Spur, ob das Set oder die Rotation Schaden verschenkt (A1512).
   - Ein Platz wird nur überschrieben, wenn sein Zauber nicht abklingt; UltimateCombo tauscht ebenso nur bereite Zauber.
   - *Sein Set ist seine Entscheidung:* Ändert der Spieler das Set selbst (ein gespeichertes Set geladen, ein Zauber von
     Hand gesetzt), schreibt RSR in dieser Sitzung nicht mehr hinein. Im Masked Carnivale schreibt der Verbesserer nie;

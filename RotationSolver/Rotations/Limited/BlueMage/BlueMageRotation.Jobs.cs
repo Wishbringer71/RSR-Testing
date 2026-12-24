@@ -489,8 +489,8 @@ public partial class BlueMageRotation
 
 		foreach (var (spell, value, reason) in wanted)
 		{
-			// A free slot first, then a filler RSR does not cast. A cooldown in the set stays: its first potency undervalues
-			// Triple Trident's three hits and Winged Reprobation's four casts. A slot whose spell recasts is left alone.
+			// A free slot first, then a filler RSR does not cast. A cooldown in the set stays: which one to hold there is the
+			// player's choice. A slot whose spell recasts is left alone.
 			var best = -1;
 			var bestHeld = float.MaxValue;
 			for (var i = 0; i < slots.Length; i++)
@@ -535,6 +535,7 @@ public partial class BlueMageRotation
 			}
 		}
 
+		NoteLeftOut(wanted, inSet);
 		return false;
 	}
 
@@ -549,14 +550,57 @@ public partial class BlueMageRotation
 			&& !text.Contains("enmity", StringComparison.Ordinal);
 	}
 
-	// The potency a second a damaging spell with a recast of its own brings over a long fight: its first stated potency,
-	// over its recast. Zero for anything else.
-	private static float CooldownValue(IBaseAction action)
+	// The potency a second a damaging spell with a recast of its own brings over a long fight: all its hits, charges and
+	// damage over time, as the Moon Flute's window counts them, less the filler in the GCDs it takes, over the recast. Zero
+	// for anything else and for a spell that brings less than the filler (concept 01, "Verbessern statt ersetzen", A1512).
+	private float CooldownValue(IBaseAction action)
 	{
-		var recast = action.Cooldown.RecastTimeOneChargeRaw;
-		return action.Setting.IsFriendly || recast <= WeaponTotal || !ActionTooltip.TryPotencyOn(action.ID, 1, out var potency)
+		var recast = action.Cooldown.RecastTimeOneChargeRaw * action.Cooldown.MaxCharges;
+		_ = TryFiller(out var filler, out _);
+		return action.Setting.IsFriendly || action.Cooldown.RecastTimeOneChargeRaw <= WeaponTotal
+			|| !TryWindowPotency(action, filler, out var potency, out var gcds)
 			? 0f
-			: potency / recast;
+			: Math.Max(0f, potency - (gcds * filler)) / recast;
+	}
+
+	private static readonly HashSet<uint> _setLeftOut = [];
+	private static bool _setLeftOutNoted;
+
+	// Which learned spells of value found no slot, once per state of the set. While a spell in the set recasts, its slot
+	// cannot be judged.
+	private static void NoteLeftOut(List<(IBaseAction Spell, float Value, string Why)> wanted, Dictionary<uint, IBaseAction> inSet)
+	{
+		foreach (var action in inSet.Values)
+		{
+			if (action.Cooldown.IsCoolingDown)
+			{
+				return;
+			}
+		}
+
+		var known = _setLeftOutNoted && wanted.Count == _setLeftOut.Count;
+		foreach (var (spell, _, _) in wanted)
+		{
+			known &= _setLeftOut.Contains(spell.ID);
+		}
+
+		if (known)
+		{
+			return;
+		}
+
+		_setLeftOutNoted = true;
+		_setLeftOut.Clear();
+		var text = new System.Text.StringBuilder("blue mage set: ");
+		text.Append(wanted.Count == 0 ? "every learned spell of value has its slot" : "no slot for");
+		foreach (var (spell, value, why) in wanted)
+		{
+			text.Append(_setLeftOut.Count == 0 ? " " : ", ").Append($"{spell.Name} #{spell.ID} ({why}");
+			text.Append(value > 0f ? $", {value:F1} potency a second)" : ")");
+			_ = _setLeftOut.Add(spell.ID);
+		}
+
+		DefenseTrace.Line(text.ToString());
 	}
 
 	/// <summary>

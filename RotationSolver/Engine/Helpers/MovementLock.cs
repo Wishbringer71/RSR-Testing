@@ -275,7 +275,7 @@ internal static class MovementLock
 
 	// Seconds until the next announced hit on the party: BossMod's raidwide, or a listed area cast under way - a helper's
 	// too (A750). The caster is that of the first such cast unless BossMod names a raidwide more than a GCD before it.
-	private static float AnnouncedPartyHitIn(out IBattleChara? caster)
+	internal static float AnnouncedPartyHitIn(out IBattleChara? caster)
 	{
 		caster = null;
 		var raidwide = Service.Config.UseBmrTimeline && DataCenter.BMRNextRaidwideIn > 0f ? DataCenter.BMRNextRaidwideIn : float.MaxValue;

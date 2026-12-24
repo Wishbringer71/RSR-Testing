@@ -40,15 +40,6 @@ Zitate im Code; D3 prüft aber Texte des Plugins, die ein Konzept wiedergibt (Op
 Literale des Codes ohne Kommentare, und berichtigt wird das Konzept. Ohne Wirkung im Kampf. Nächster Schritt: Wortlaut
 und Richtung der Berichtigung in Konzept 20, „Aktualität der Dokumente“, D3, festschreiben.
 
-### Konzept 01: kein Messweg für das Blaumagier-Set und Deployment Tactics · N
-
-Für die Wahl des Blaumagier-Sets nach dem Wert in der Lage und für die Annahme, dass Deployment Tactics einen kleineren
-Galvanize eines Mitglieds nicht ersetzt, zeigt der ACT-Mitschnitt nicht, ob sie zutreffen (er zeigt weder das Set noch
-die Stärke eines Schilds), und RSR schreibt keine Zeile dazu. Im Kampf: Eine falsche Setwahl oder ein verlorener
-größerer Schild bliebe in jedem Lauf unbemerkt. Nächster Schritt: beim Abgleich mit dem Code prüfen, ob die Regel sich
-selbst nachsteuern kann oder eine Zeile im `DefenseTrace.log` braucht. Konzept 01, „Anforderungen und tragende
-Annahmen“.
-
 ### Beastmaster: Schildansturm mit Ladungen gegen die Vorgabe zu Anstürmen der Tanks · N
 
 Der Schildansturm geht ab Werk mit jeder Ladung als Schaden; seine Vorgabe vom 20.11.2026 lässt Anstürme mit Ladungen
