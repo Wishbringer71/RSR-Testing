@@ -414,34 +414,31 @@ für Bodenflächen (Konzept 07, „Bodenflächen dort, wo die Gruppe steht“).
   ohnehin, die Einstellung wirkt erst darüber, als Rücklage für Heilungen. Seine Haltung. Der Weißmagier wirkt unter Thin
   Air auch darunter (`WhiteMageRotation`).
 - **Tränke, Tinkturen, Phönixfeder:** Sie kosten außerhalb des Kampfes; seine Entscheidung.
-- **„Use Lucid Dreaming below this MP"** (ab Werk 8000): Lucid Dreaming fällt unter einer MP-Schwelle, nicht auf
+- **„Use Lucid Dreaming below this MP"** (ab Werk 6400): Lucid Dreaming fällt unter einer MP-Schwelle, nicht auf
   Abklingzeit – seine Entscheidung (01.10.2026):
   „lucid dreaming ist absichtlich an mp gebunden, da ansonsten evtl. cast, wenn full mp und das fehlt später, wenn dann wirklicher bedarf an mp herrscht. auch das ist sicherheit!"
-  Die Höhe folgt aus dem Spiel (A1482): Lucid Dreaming gibt je 3-s-Tick 550 MP (Potenz 55 im Wirktext, gemessen 750 je
-  Tick mit den 200 der natürlichen Regeneration), über seine 21 s also 3850 und mit der Regeneration 5250. Ein Heiler,
-  der durchgehend angreift, gibt in 21 s rund 3400 MP aus (400 MP je 2,5 s). Unter rund 8100 MP läuft deshalb nichts über,
-  solange er wirkt; das ist die Linie, unter der die Entscheidung oben ihren Zweck behält. Eine tiefere Linie gibt
-  dieselbe Erholung nur später: Bis zu jedem Zeitpunkt hat der früher Drückende mindestens so viel MP erhalten, und
-  seine Abklingzeit läuft früher ab.
-  *Nachgespielt* an 27 Mitschnitten (MP-Verlauf je Kampfabschnitt ab 90 s ohne die tatsächlichen Lucid-Ticks, darauf die
-  Regel; in Klammern, in wie vielen Abschnitten die MP unter 2400 fielen, den Preis einer Wiederbelebung):
+  Seine Präzisierung zur Höhe (24.12.2026): „klartraum bei 8000 ist verschwendung, man capt zu schnell nach oben und dann sind einige sekunden klartraum verschwendet“; „ich komme knapp bei 6400 raus“.
+  Lucid Dreaming gibt je 3-s-Tick 550 MP (Potenz 55 im Wirktext, gemessen 750 je Tick mit den 200 der natürlichen
+  Regeneration), über seine 21 s also 3850 und mit der Regeneration 5250. Bei 6400 MP läuft nichts über, sobald der Spieler in
+  dieser Zeit 1650 MP ausgibt, knapp die Hälfte dessen, was durchgehendes Angreifen kostet (rund 3400).
+  *Nachgespielt* an 28 Mitschnitten (MP-Verlauf je Kampfabschnitt ab 90 s ohne die tatsächlichen Lucid-Ticks, darauf die
+  Regel). „Verfall“ ist, was je Einsatz von den 3850 MP über die volle Leiste läuft; „leer“ zählt die Abschnitte, in denen die MP
+  unter 2400 fielen, den Preis einer Wiederbelebung:
 
-  | Linie | Heiler anderer Spieler (414) | Beschwörer und Rotmagier anderer Spieler: Abschnitte unter 2400 | sein Weißmagier (121): Abschnitte unter 4800 |
+  | Linie | sein Weißmagier (124): Verfall, leer | Heiler anderer Spieler (428): Verfall, leer | Beschwörer und Rotmagier anderer Spieler (230): Verfall, leer |
   |---|---|---|---|
-  | 6000 | 58 (1,32 % der Zeit) | 51 | 37 |
-  | 7000 | 44 (0,98 %) | 43 | 11 |
-  | 8000 | 37 (0,71 %) | 34 | 9 |
-  | 9000 | 33 (0,82 %) | 29 | 10 |
-  | 10000 | 31 (0,59 %) | 19 | 8 |
+  | 6000 | 27, 5 | 65, 58 | 40, 52 |
+  | 6400 | 89, 4 | 117, 53 | 84, 49 |
+  | 7000 | 228, 3 | 239, 44 | 273, 44 |
+  | 8000 | 733, 3 | 619, 37 | 796, 34 |
+  | 9000 | 1120, 3 | 1040, 33 | 1534, 29 |
 
-  Bei den Heilern flacht der Gewinn bei 8000 ab: Bis dahin laufen 21 Abschnitte weniger leer, darüber je 1000 MP noch zwei bis vier,
-  und je Einsatz verfallen 1000 MP und mehr. The Balance nennt 70 bis 80 % MP (Konzept 14). Bei Beschwörer und Rotmagier brächte eine noch höhere Linie
-  etwas mehr; sie widerspräche seiner Entscheidung gegen den Einsatz bei vollem MP, und wer es will, stellt sie für den
-  Job höher. *Im Kampf:* Der Heiler, der zwei Gefallene nacheinander aufhebt, hat dafür häufiger die 4800 MP.
-  *Preis:* In Kämpfen mit wenig Verbrauch verfallen MP, die niemand brauchte.
-  *Warum keine Automatik statt der Zahl:* Aus dem gemessenen Verbrauch der letzten Minute hergeleitet, fällt Lucid
-  später (47 Abschnitte unter 2400 statt 39), weil der Verbrauch vor der teuren Phase klein ist. Die Zahl steht auf dem
-  Plateau, die Einstellung bleibt je Job seine.
+  *Im Kampf:* Bei 6400 verfällt rund eine halbe Sekunde je Einsatz, bei 8000 sind es drei bis vier. *Preis und Gegenthese:* Verfallene MP
+  kosten für sich nichts, und die höhere Linie bringt trotz Verfall mehr MP je Stunde, weil Lucid Dreaming öfter fällt. Bei anderen Heilern reicht es mit 6400 in 53 statt 37
+  von 428 Abschnitten nicht für eine Wiederbelebung, bei seinem Weißmagier in 4 statt 3 von 124. Wer oft aufhebt, stellt die Linie für den Job höher; The Balance nennt 70 bis 80 % MP (Konzept 14).
+  *Verworfen, weil jede Regel auf derselben Linie zwischen Verfall und Leere liegt:* der gemessene Verbrauch der letzten 10, 20 oder 60 s oder des ganzen Kampfes
+  (2,3 s Verfall und 42 leere Abschnitte bei 20 s, 1,3 s und 45 bei 60 s) und ein Zuschlag von 2400 MP, solange jemand am Boden liegt (446 MP Verfall, 42 leere Abschnitte). Eine feste Linie von
+  7000 leistet dasselbe ohne Messung. Die Einstellung bleibt je Job die des Spielers.
   *Gespeicherte Werte:* Das heutige Dateiformat schreibt nur, was von der Vorgabe abweicht; eine neue Vorgabe gilt dort sofort.
   Die ältere Datei führt für jeden Job die alte Vorgabe. Beim Einlesen fällt deshalb genau die 6000 weg
   (`Configs.Migrate`); jeder andere Wert bleibt.

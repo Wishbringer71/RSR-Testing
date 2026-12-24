@@ -160,7 +160,7 @@ internal partial class Configs : IPluginConfiguration, IM3Settings
 	[Node("auto.actionusage")]
 	[JobConfig, UI("Use Lucid Dreaming below this MP", Filter = AutoActionUsage)]
 	[Range(0, 10000, ConfigUnitType.None)]
-	private readonly int _lucidDreamingMpThreshold = 8000;
+	private readonly int _lucidDreamingMpThreshold = 6400;
 
 	[Node("healing")]
 	[JobConfig, Range(0, 1, ConfigUnitType.Percent)]

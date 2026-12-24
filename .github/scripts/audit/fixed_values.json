@@ -4526,7 +4526,7 @@
   },
   {
    "file": "RotationSolver/Configuration/Configs.cs",
-   "code": "private readonly int _lucidDreamingMpThreshold = 8000;",
+   "code": "private readonly int _lucidDreamingMpThreshold = 6400;",
    "values": [
     "8000"
    ],

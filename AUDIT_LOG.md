@@ -43645,6 +43645,19 @@ Tankbuster-Markern, die ein anderer Gegner setzt (A1338; Begründung in A1563).
 
 *Prüfgrad:* gelesen, Prüfskripte, Compile; die Korrekturen aus dem Review sah kein zweiter Prüfer.
 
+### A1566 · Lucid Dreaming: Linie ab Werk 6400 statt 8000 MP; Release-Text für 7.5.8.30+wsh1 (24.12.2026)
+
+*Anlass:* seine Präzisierung vom 24.12.2026: „klartraum bei 8000 ist verschwendung, man capt zu schnell nach oben und dann sind einige sekunden klartraum verschwendet“; „ich komme knapp bei 6400 raus“.
+*Gemessen* (28 Mitschnitte nachgespielt): Er hat recht. Bei 8000 verfallen je Einsatz im Mittel 733 der 3850 MP bei seinem Weißmagier, 619 bei anderen Heilern und 796 bei Beschwörer und Rotmagier, also 3,4 bis 4,3 der 21 s.
+Bei 6400 sind es 89, 117 und 84 MP, rund eine halbe Sekunde. A1482 hatte den Verfall nicht ausgewiesen und nur als „in Kämpfen mit wenig Verbrauch“ genannt; die Rechnung mit durchgehendem Angreifen traf den gemessenen Verbrauch nicht (C297).
+*Jetzt:* Voreinstellung 6400 je Job. Ein selbst gesetzter Wert bleibt; genau 6000 in einer alten Datei gilt weiter als alte Vorgabe.
+*Preis:* Unter 2400 MP, dem Preis einer Wiederbelebung, fielen andere Heiler in 53 statt 37 von 428 Abschnitten, Beschwörer und Rotmagier in 49 statt 34 von 230, sein Weißmagier in 4 statt 3 von 124. Gegenthese: Verfallene MP kosten für sich nichts, und
+8000 bringt je Stunde mehr. Sie hebt seine Entscheidung nicht auf, weil die Einstellung je Job wählbar ist.
+*Verworfen:* zehn Regeln, die Verfall und Leere zugleich senken sollten (Verbrauch über 10, 20, 60 s oder den Kampf, Zuschlag nach einer großen Ausgabe oder solange jemand am Boden liegt). Keine liegt besser als eine feste Linie mit gleichem Verfall.
+*Falsifikation:* kein Defekt – der Verfall ist gemessen; Option falsch – der Preis steht oben; ausgeliefert, und nichts ändert sich – sein Lucid fiel bisher bei 6000 bis 6300 MP, mit 6400 also kaum anders, aber nicht erst bei 8000.
+*Prüfgrad:* Nachspielen an Mitschnitten, Compile; im Spiel nicht beobachtet. *Vorhersage:* Im nächsten ACT-Mitschnitt fällt sein Lucid Dreaming bei 5500 bis 6400 MP, wenn die Einstellung ab Werk steht. Die Vorhersage von A1482 (7000 bis 8000) entfällt.
+*Release-Text:* Überblick vorangestellt, Abschnitte nach ihrem Inhalt benannt; `CHANGELOG.md` führt die Einträge unter 7.5.8.30+wsh1.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
@@ -44096,3 +44109,4 @@ geben den Stand vom 14.10.2026 wieder.
 | C294 | Doppelschach und Schachmatt für ein Fenster der Gruppe zu sammeln bringt Schaden (A1078, nach The Balance) | Widerrufen in A1336: An den gemessenen Buffzeiten kostet das Halten 2,6 % des Schadens beider Aktionen, weil die Überhitzung auf volle Ladungen trifft; ihre Einsätze liegen ohne Sammeln 1,42-mal so oft im Fenster wie seine Zeit | A1336 |
 | C295 | A1298 bis A1483: Messungen über „30 Mitschnitte“ | Widerrufen in A1485: Es waren 27 verschiedene, einer dreifach und einer doppelt gezählt; die berichtigten Werte stehen dort und in den Konzepten | A1485 |
 | C296 | Eine Kombo ist rund 715 bis 920 Potenz wert, und ab zwei Gegnern lohnt es, die Äxte für den Abschluss zu halten (A889) | Widerrufen in A1533: Der Zusatzschaden ist ein Vielfaches des Schadens der schließenden Fertigkeit; Halten verliert auch bei drei Gegnern | A1533 |
+| C297 | Unter rund 8100 MP läuft bei Lucid Dreaming nichts über, solange der Heiler wirkt; die Linie steht deshalb auf 8000 (A1482) | Widerrufen in A1566: Gemessen verfallen bei 8000 je Einsatz 619 bis 796 der 3850 MP, weil Heiler weniger ausgeben als durchgehendes Angreifen kostet | A1566 |

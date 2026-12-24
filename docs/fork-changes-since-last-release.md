@@ -3,6 +3,20 @@
 What this release changes in the fight. For the whole distance from upstream, see
 [`fork-changes-in-play.md`](fork-changes-in-play.md).
 
+## In short
+
+- **No more standing still.** Under Pyretic, Acceleration Bomb and similar statuses RSR acts until the moment that hurts.
+- **Healing** reads damage the game has already reported, chooses the area heal where it closes more missing health, and
+  frees the strongest heals for a member about to die.
+- **Mitigation** goes out before the hit instead of waiting for the burst, is kept for the bigger hit, and counts shields.
+- **Bursts** wait for an enemy in reach, and an action you switched off no longer holds others back.
+- **Packs:** new targeting type `HighHPInPacks`. An existing list stays as it is; add it under Target.
+- **PvP:** the attacks and defences of all 21 combat jobs follow their effect texts.
+- **The Masked Crucible:** team, horns, shop, route and campsite are weighed together by what your own runs measured.
+- **Settings:** translated into six languages. A broken backup no longer replaces your settings.
+- **Changed default:** Lucid Dreaming goes below 6400 MP. A stored value of exactly 6000 counts as the old default and
+  moves with it; set it again if you want to keep it.
+
 ## Dark Knight
 
 - **The Blackest Night hold covers every mitigation that would starve the barrier.** On a group pull, while a barrier
@@ -31,7 +45,7 @@ What this release changes in the fight. For the whole distance from upstream, se
 - When Searing Light would run out during the cast of Slipstream, the instant Emerald Rites go first and Slipstream follows: two more hits under the buff instead of none. This matters mostly with the order Emerald-Topaz-Ruby.
 - Searing Flash outside a big summon goes while Searing Light still stands when no big summon comes before the buff ends. It used to wait for the last moment of Ruby's Glimmer, about 10 seconds after the buff.
 
-## Bard
+## Bard and Dancer
 
 - **Empyreal Arrow is used on cooldown while a song plays.** It waited until Raging Strikes was on cooldown and more
   than 15 seconds from ready; with the burst off, Raging Strikes is never pressed and Empyreal Arrow never came. With
@@ -45,9 +59,9 @@ What this release changes in the fight. For the whole distance from upstream, se
   and Heart of Corundum, held for your own need, went without a measured tankbuster only to a healer or another tank;
   a damage dealer about to die got neither. A healer about to die still always gets it. A
   BossMod tankbuster you outlast under an invulnerability no longer holds Nascent Flash for yourself.
-**Holmgang covers a tankbuster only if it lasts until the hit.** Nascent Flash went to someone else while Holmgang was
-about to run out before the tankbuster landed, and the Warrior stood there without Bloodwhetting. The invulnerability now
-counts only when it outlasts every tankbuster being cast at you.
+- **Holmgang covers a tankbuster only if it lasts until the hit.** Nascent Flash went to someone else while Holmgang was
+  about to run out before the tankbuster landed, and the Warrior stood there without Bloodwhetting. The invulnerability now
+  counts only when it outlasts every tankbuster being cast at you.
 - Level 68 to 81: Shake It Off no longer goes out as a single-target heal while Raw Intuition is up, which it would
   dispel for 2 % more barrier. It still goes when someone is about to die.
 - **Warrior: Orogeny no longer waits out an opener in a pack.** Upheaval, Onslaught and Orogeny were held for the first four GCDs of every fight. Where Orogeny out-damages Upheaval, from three enemies on, it now goes as soon as Surging Tempest is up.
@@ -84,20 +98,20 @@ counts only when it outlasts every tankbuster being cast at you.
 - **White Mage:** in high-end duties, Afflatus Misery no longer waits for a buff window that will not come before the target dies.
 - **Scholar:** on a boss, Baneful Impaction waits for your party's raid buffs, at the latest until Chain Stratagem runs out. A damage over time keeps the buffs it was applied under.
 - **Sage:** Toxikon goes in place of Dyskrasia or Dosis wherever it deals more, which is on every pack of two or more. It used to be kept for movement only, and the Addersting your barriers earned went to waste. On a single target it goes with a full gauge while your own barrier stands.
-**Area heals stop when a debuff lets almost nothing through, now in Windurst too.** The HP Recovery Down of The Third
-Walk was not recognised, and several area heals went to members on whom 1 to 2 % arrived. RSR now reads every status that
-lowers the healing you receive; the first area heal measures it, the next ones count only what still arrives.
-**Heals no longer go to a member on whom nothing arrives.** Under a debuff that nullifies healing the member stayed the
-lowest of the party and took heal after heal while someone else went without. RSR reads such debuffs from their text and
-measures the rest: when less than natural regeneration arrives, the next heal goes to someone it helps.
-**"Stop single-target GCD heals once the target is above the threshold (Experimental)" stops only for the healing of
-others.** With another healer's regen on the target it also stopped when natural regeneration lifted the target just over
-the threshold. The cast now ends only when the target would still need it without what others healed.
-**A dispel delay no longer lets Doom run out.** With "Dispel delay range" above 0, RSR stopped waiting one GCD before a deadly
-status ended, often too late for Esuna to land. It now stops waiting two GCDs before.
-**"Withhold healing under Living Dead" now checks that the dark knight can survive it.** Healing is held back only while an enemy
-is in his reach, he can act, no downtime is announced and a healer stands ready. Otherwise he is healed normally. In three
-recorded cases his own attacks brought most of the healing Walking Dead asks for.
+- **Area heals stop when a debuff lets almost nothing through, now in Windurst too.** The HP Recovery Down of The Third
+  Walk was not recognised, and several area heals went to members on whom 1 to 2 % arrived. RSR now reads every status that
+  lowers the healing you receive; the first area heal measures it, the next ones count only what still arrives.
+- **Heals no longer go to a member on whom nothing arrives.** Under a debuff that nullifies healing the member stayed the
+  lowest of the party and took heal after heal while someone else went without. RSR reads such debuffs from their text and
+  measures the rest: when less than natural regeneration arrives, the next heal goes to someone it helps.
+- **"Stop single-target GCD heals once the target is above the threshold (Experimental)" stops only for the healing of
+  others.** With another healer's regen on the target it also stopped when natural regeneration lifted the target just over
+  the threshold. The cast now ends only when the target would still need it without what others healed.
+- **A dispel delay no longer lets Doom run out.** With "Dispel delay range" above 0, RSR stopped waiting one GCD before a deadly
+  status ended, often too late for Esuna to land. It now stops waiting two GCDs before.
+- **"Withhold healing under Living Dead" now checks that the dark knight can survive it.** Healing is held back only while an enemy
+  is in his reach, he can act, no downtime is announced and a healer stands ready. Otherwise he is healed normally. In three
+  recorded cases his own attacks brought most of the healing Walking Dead asks for.
 - Scholar: with Recitation up, Excogitation now heals a member at half HP or below instead of Lustrate - free and a sure
   critical, where Lustrate spent an Aetherflow.
 - **Sage: "Use GCDs to heal" is on by default**, as on the other three healers. Off, a member below your healing thresholds waited beside a second healer until they were about to fall. A value you set yourself stays.
@@ -116,7 +130,7 @@ recorded cases his own attacks brought most of the healing Walking Dead asks for
 - "AoE usage: Off" no longer keeps Assize, Macrocosmos and Pneuma back in a boss fight: they heal the party and go, as long as they would hit no enemy that is not fighting yet - also with "Don't pull new enemies with AoE" off. Earthly Star spares such enemies there too.
 - **Healers on the move refresh their damage over time by the MP they have.** When no spell can be cast, Astrologian and Sage used to refresh early only in the second half of its duration. Now a full MP bar allows it at any time and it stops at the line of "Use Lucid Dreaming below this MP", so the MP stay for heals and raises. Scholar refreshes Biolysis early in its last seconds, where that beats Ruin II.
 - When only one member needs healing but the whole party has taken damage, the healer now casts the area heal instead, if it restores more in total and also lifts that member over your single-target threshold. In our model this costs about two heal casts less per three minutes and fewer members die. The heal thresholds stay as you set them.
-- Lucid Dreaming now goes below 8,000 MP by default instead of 6,000. Replayed on 27 logs, healers were short of the MP for a raise in 37 of 414 fights instead of 58. A value you set yourself stays.
+- Lucid Dreaming now goes below 6,400 MP by default instead of 6,000: a little earlier, and hardly any of it runs over a full bar. A value you set yourself stays.
 - Scholar: Deployment Tactics goes only when the members around its target gain more barrier than they already carry, and the barrier lasts until the announced hit. Before, it could be spent on a party already under barriers of the same size, where the game changes nothing.
 - **Members standing in Asylum or Sacred Soil count as regenerating.** The game puts the healing status only on the healer who laid the area, so everyone else in it was treated as if nothing healed them and got a heal earlier than needed. RSR now reads the area's own healing ticks: the thresholds for members with a heal over time apply, and the option that cancels a heal another healer made needless counts those ticks as well.
 - **Sage: Kardion goes where the biggest enemies strike.** With enemies on several members, RSR picked the bearer by the damage
@@ -164,7 +178,7 @@ recorded cases his own attacks brought most of the healing Walking Dead asks for
 - **Double Check and Checkmate go as soon as a charge is ready**, also with `Burst automatically` off. Before, with it off, they waited until their charges were nearly full, so the recast each Blazing Shot takes off them in Overheated was lost.
 - **Reassemble takes Drill too while a damage window is open.** Under a raid buff another member set, or under your own tincture, Reassemble goes on whichever tool comes next; Drill hits as hard as the others. Against several enemies it still waits for Chain Saw or Excavator.
 
-## Black Mage
+## Black Mage, Pictomancer and Red Mage
 
 - **Ley Lines waits for any announced area attack**, for the same reason as Flamethrower.
 - When the enemies are out of reach for a moment in a fight, you stay in Astral Fire while Flare Star is still ahead (below its level: with at least half your MP) or Manafont is ready, instead of dropping your fire phase with Transpose after 2.5 s. With no MP left and Manafont ready, Manafont goes in the pause.
@@ -227,12 +241,12 @@ recorded cases his own attacks brought most of the healing Walking Dead asks for
 - **An enemy of your own FATE attacking a party member is provoked again.** With `Provoke any enemy not on the Don't
   provoke list` off, RSR provoked no enemy of the FATE you take part in at all, not even one on your healer; it now
   treats them like any other enemy: one on a party member is taken, one on another player is left to them.
-**A tankbuster marker now counts until its hit lands.** It was forgotten after five seconds, but in 30 recorded evenings
-226 of 483 hits after such markers came later, up to 3.5 seconds after that. The defence, the help for the marked member and a
-planned invulnerability now stay ready until then, using the seconds the marker names and what RSR measured before.
-**One missing hit no longer costs a known tankbuster marker its defence.** When a marker brought no hit once, for example at
-a phase change, RSR ignored it the next time. A marker that has brought a hit in the area before is now ignored only after
-two misses in a row.
+- **A tankbuster marker now counts until its hit lands.** It was forgotten after five seconds, but in 30 recorded evenings
+  226 of 483 hits after such markers came later, up to 3.5 seconds after that. The defence, the help for the marked member and a
+  planned invulnerability now stay ready until then, using the seconds the marker names and what RSR measured before.
+- **One missing hit no longer costs a known tankbuster marker its defence.** When a marker brought no hit once, for example at
+  a phase change, RSR ignored it the next time. A marker that has brought a hit in the area before is now ignored only after
+  two misses in a row.
 - **Healing before mitigation in a pull**: Reprisal, Arm's Length for its Slow, Camouflage, Bulwark, Dark Mind and
   Oblation on yourself now wait like the big mitigation and Rampart, until your health, net of every heal, is heading below
   your line. Your short mitigation still goes at once. In the model the tank dies about a fifth to a quarter less often
@@ -607,26 +621,26 @@ two misses in a row.
 - **Ground-targeted attacks on a large enemy** at the edge of the range are placed where they still hit, instead of being refused by the game over and over (Blue Mage: Feather Rain, Eruption).
 - **Delubrum Reginae (Savage):** the duty rotation now loads there.
 - **Saved gauge no longer dies with the boss.** When the burst a gauge is saved for only comes back after the last boss falls, the gauge now goes at once: Shroud, Serpent Offerings, Soul Voice, Esprit and feathers, cartridges, Blood, Heat, Kenki, Ninki, the astrologian's cards and Lord of Crowns, and Comet in Black. The black mage spends its Polyglot in the last GCDs. This holds in trials, eight-player raids and at the last boss of a dungeon; at any other boss the gauge is kept for the next pack.
-**Mitigation held back for damage now goes out before the hit.** Dark Knight, Gunbreaker, Machinist, Reaper, Viper,
-Samurai and Dragoon kept weaves free for their burst and skipped Reprisal, Dark Missionary, Heart of Light, Tactician,
-Dismantle or Feint for an announced hit altogether. They now wait only while a later weave is still free before it; the
-last one belongs to the mitigation. A defence you ask for by command never waits.
-**Reprisal, Addle and Feint on a boss now count for the hits of its invisible helpers.** Many raidwides and some
-tankbusters are cast by a helper you cannot target. The logs show that a debuff on the boss reduces them just as much, so
-the predicted size of the hit, the plan for a tankbuster and the learned damage figures now include it.
-**Area attacks that keep hitting others but not you get your party mitigation again.** With "Skip area defence for casts
-that missed you" a cleave on the tank and the melee never opened Sacred Soil, Reprisal or Addle for someone standing clear
-of it. A cast that missed you but hit two others last time now counts; shields that protect only you stay in reserve.
-**On a double tankbuster the help goes to the tank it is more likely to kill.** RSR counted the protective effects on
-each tank, so one under Damnation got the help before one under Rampart and Intervention, who takes more. It now compares
-health, barrier and mitigation with the hit itself.
-**Reprisal, Feint, Addle and Dismantle wait for the raidwide when the tankbuster is covered anyway.** Until now only a tank
-struck himself kept Reprisal. When BossModReborn announces a raidwide the debuff would miss, every role now keeps it as
-long as whoever the tankbuster strikes stays out of danger without it, by the measured hit or by a tank's big mitigation
-lasting until it lands.
-**A gaze marker picks the right eye from the first cast in a zone.** With "Turn away from gaze attacks", any enemy casting
-anything could count as the eye of a "look" or "no look" marker until the first cast in the zone had landed, and RSR could
-turn you away from the real one. Now only a cast that ends with the marker counts, from the start.
+- **Mitigation held back for damage now goes out before the hit.** Dark Knight, Gunbreaker, Machinist, Reaper, Viper,
+  Samurai and Dragoon kept weaves free for their burst and skipped Reprisal, Dark Missionary, Heart of Light, Tactician,
+  Dismantle or Feint for an announced hit altogether. They now wait only while a later weave is still free before it; the
+  last one belongs to the mitigation. A defence you ask for by command never waits.
+- **Reprisal, Addle and Feint on a boss now count for the hits of its invisible helpers.** Many raidwides and some
+  tankbusters are cast by a helper you cannot target. The logs show that a debuff on the boss reduces them just as much, so
+  the predicted size of the hit, the plan for a tankbuster and the learned damage figures now include it.
+- **Area attacks that keep hitting others but not you get your party mitigation again.** With "Skip area defence for casts
+  that missed you" a cleave on the tank and the melee never opened Sacred Soil, Reprisal or Addle for someone standing clear
+  of it. A cast that missed you but hit two others last time now counts; shields that protect only you stay in reserve.
+- **On a double tankbuster the help goes to the tank it is more likely to kill.** RSR counted the protective effects on
+  each tank, so one under Damnation got the help before one under Rampart and Intervention, who takes more. It now compares
+  health, barrier and mitigation with the hit itself.
+- **Reprisal, Feint, Addle and Dismantle wait for the raidwide when the tankbuster is covered anyway.** Until now only a tank
+  struck himself kept Reprisal. When BossModReborn announces a raidwide the debuff would miss, every role now keeps it as
+  long as whoever the tankbuster strikes stays out of danger without it, by the measured hit or by a tank's big mitigation
+  lasting until it lands.
+- **A gaze marker picks the right eye from the first cast in a zone.** With "Turn away from gaze attacks", any enemy casting
+  anything could count as the eye of a "look" or "no look" marker until the first cast in the zone had landed, and RSR could
+  turn you away from the real one. Now only a cast that ends with the marker counts, from the start.
 - **Your burst no longer waits while a party member is your target.** RSR keeps attacking when you select a party member,
   or when `Hard target for all actions` is on, but several rotations then asked that member whether it is a boss, about to
   die or carries your debuff. Arcane Circle, Battle Voice, Higanbana, Ogi Namikiri, Dissipation and Baneful Impaction, and

@@ -15,6 +15,8 @@ are not reconstructed here.
 
 ## Unreleased
 
+## 7.5.8.30+wsh1
+
 ### Changed in RotationSolver: `IBaseAction.CanUse` on the player waits for the status the action gives
 
 The signature stays. An action whose target is the player - `TargetType.Self` as its own type or as `targetOverride` - is
