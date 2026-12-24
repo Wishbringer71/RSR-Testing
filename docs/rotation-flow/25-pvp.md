@@ -555,6 +555,26 @@ sind Prioritätslisten von Upstream; was hier nicht steht, ist geprüft und ohne
   oder einer im Radius des Ausbruchs steht. Der Radius, 6 y, steht in der zweiten Zeile „Holy Sheltron“ des Aktionsblatts
   (29068); die Nahkampfreichweite von 5 y ließ einen Gegner zwischen 5 und 6 y aus und jeden Fernkämpfer, der dich beschießt.
   Preis: Der Ausbruch folgt 4 s später; wer bis dahin wegläuft, wird nicht getroffen. Smite, eine Rollenaktion der Nahkämpfer, setzt die Paladin-Rotation nicht ein; ihr Shield Smite ist eine eigene Aktion.
+- *Viper, Snake Scales und Backlash (A1499):* Snake Scales (30 s Abklingzeit) halbiert 4 s lang den Schaden, gibt eine Barriere
+  von 4.000 und hält Bannzustände ab; danach oder auf Knopfdruck trifft Backlash alle in 6 y mit 12.000 und heilt die
+  Hälfte des Schadens. Ist die Barriere verbraucht, sind es 18.000 in 6 y und 12.000 bis 15 y. Der Preis: 4 s kannst du dich nicht bewegen.
+  - *Befund:* RSR setzte beides nie ein, und unter Hardened Scales griff es bis zu 4 s gar nicht an, auch wenn du die Aktion
+    selbst gedrückt hattest. Der Wirktext sperrt nur die Bewegung, und das Statusblatt (4096) sperrt keine Aktionen.
+  - *Snake Scales* geht, wenn ein Gegner dich zum Ziel hat und einer in 6 y steht: Minderung und Gegenschlag zählen beide. Steht
+    keiner so nah, geht es nur, wenn Guard auf Abklingzeit ist und dein LP-Verlauf dich innerhalb der 4 s in die kritische Klasse
+    bringt; sonst hielte es dich vor Fernkämpfern fest, ohne zu treffen.
+  - *Backlash* geht vor dem Ablauf nur, wenn ein Gegner in 6 y steht und das Warten nichts mehr bringt: Die Barriere ist verbraucht
+    (höchster Schaden), niemand greift dich mehr an, oder der Schlag tötet. Sonst kommt er nach 4 s von selbst, mit derselben Wirkung.
+  - *Rattling Coil* (45 s) setzt Uncoiled Fury und Snake Scales zurück. Es geht, wenn Snake Scales lädt und keine Ladung Uncoiled
+    Fury mehr da ist; vorher genügte eine verbrauchte von zweien, und die zweite verfiel. Solange Rattling Coil bereit ist, hält
+    RSR die letzte Ladung nicht zurück: Uncoiled Fury bringt mit seinen beiden Folgeaktionen 16.000 je GCD, die Kombo 5.000 bis 11.000.
+  - *Optionen:* (0) nichts: Alle 30 s bleiben 12.000 Schaden, 6.000 Heilung und die halbe Wucht von 4 s Beschuss liegen. (A) sobald
+    bereit: hält dich auch auf dem Anmarsch fest. (B) nur unter einer LP-Schwelle: Der Gegenschlag fällt dann selten an. (C)
+    gebaut. WrathCombo überlässt Snake Scales dem Spieler [Schätzung: wegen der Bewegungssperre; ein Grund steht dort nicht].
+  - *Preis:* Läuft der einzige Gegner weg, stehst du bis zu 4 s, und der Schlag geht ins Leere.
+  - *Falsifikation:* (1) *Kein Defekt:* widerlegt, keine Stelle rief Snake Scales auf. (2) *Option falsch:* wenn das Festhalten
+    öfter tötet, als die Minderung rettet; unter ihr trifft dich die Hälfte, und Guard bleibt möglich (A1343). (3) *Ausgeliefert,
+    und nichts ändert sich?* Wenn dich niemand anwählt oder du nur aus der Ferne kämpfst.
 - *Weißmagier, Barde:* ohne Befund („PvP: Gemeinsame Aktionen“).
 - *Alle Nahkämpfer, Smite (A1495):* bei höchstens dem Anteil der Einstellung „Enemy health threshold needed for Smite use“ an
   den LP des Ziels, je Rotation, ab Werk 50 %. Smite (6.000 bis 18.000, 10 y, 15 s Abklingzeit, neu bei Kill oder Assist)

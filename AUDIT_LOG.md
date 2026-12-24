@@ -42842,6 +42842,15 @@ Konzept 03 den Anfang des Punkts „Wann“ entfernt (mein Bearbeitungsskript er
 *Vorhersage:* In einer PvP-Partie mit Heiler steht in der Spur „single defence:“ mit der Barriere des Jobs.
 *Prüfgrad:* statisch, Compile. Im Spiel nicht beobachtet.
 
+### A1499 · PvP, Viper: Snake Scales und Backlash gehen, Angriffe laufen unter Hardened Scales weiter (24.12.2026)
+
+*Befund:* Beim Abgleich mit WrathCombo gefunden. Keine Stelle rief Snake Scales oder Backlash auf, und unter Hardened Scales sprang die Rotation in allen vier Pfaden heraus: Wer Snake Scales selbst drückte, griff bis zu 4 s nicht an. Der Wirktext sperrt nur die Bewegung, das Statusblatt 4096 setzt `LockActions` auf false; die Sperre stammt aus Upstreams erster Fassung der Rotation (141f9b27a, 24.11.2024) ohne Begründung. Rattling Coil ging schon, wenn eine von zwei Ladungen Uncoiled Fury fehlte.
+*Behoben:* Snake Scales geht, wenn ein Gegner den Spieler zum Ziel hat und einer in 6 y steht, ohne einen so nahen nur, wenn Guard lädt und der LP-Verlauf in 4 s in die kritische Klasse führt; auf Befehl sofort. Backlash geht vor dem Ablauf, wenn die Barriere verbraucht ist, niemand mehr angreift oder der Schlag tötet. Rattling Coil wartet, bis keine Ladung mehr da ist; solange es bereit ist, hält RSR die letzte Ladung nicht zurück.
+*Verworfen:* bei Bereitschaft (hält auf dem Anmarsch fest); nur unter einer LP-Schwelle (der Gegenschlag von 12.000 fällt dann selten an).
+*Preis:* Bis zu 4 s ohne Bewegung; läuft der einzige Gegner weg, geht der Schlag ins Leere.
+*Vorhersage:* In einer PvP-Partie als Viper stehen im ACT-Mitschnitt Snake Scales (39185) und danach Backlash (39186, von selbst 39187 oder 39188), und zwischen beiden eigene Waffenfertigkeiten.
+*Prüfgrad:* statisch, Compile. Im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

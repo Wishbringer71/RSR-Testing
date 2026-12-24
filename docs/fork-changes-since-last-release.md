@@ -183,6 +183,7 @@ recorded cases his own attacks brought most of the healing Walking Dead asks for
 - PvP: Southern Cross saves a member in danger, otherwise strikes or heals where it brings more; Summon Bahamut appears among enemies, Summon Phoenix among your party; Advent of Chocobastion goes once an enemy is within reach of Star Prism.
 - PvP: Eventide goes for damage only where it strikes enough enemies to pay for your HP, otherwise it is kept for when Guard cannot save you; Sky High waits until an enemy targets you or two stand in its reach.
 - PvP: defensive actions such as Radiant Aegis, Arcane Crest, Forte, Heart of Corundum or Stoneskin II now go whenever an enemy targets you or a party member, onto the member most enemies target; with a living healer in the party they hardly went at all. Rampart waits until your HP are falling fast.
+- PvP, Viper: Snake Scales now goes when an enemy targets you and one stands close enough for Backlash, and Backlash is pressed as soon as waiting gains nothing more. You keep attacking under Hardened Scales; before, the rotation paused for its whole duration. Rattling Coil waits until both charges of Uncoiled Fury are spent.
 
 ## Blue Mage
 

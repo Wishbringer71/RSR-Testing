@@ -34,9 +34,18 @@ public partial class CustomRotation
 	{
 		return DataCenter.CommandStatus.HasFlag(AutoStatus.DefenseSingle)
 			|| DataCenter.CommandNextAction?.ID == (uint)ActionID.RampartPvP
-			|| (Player is { } player && (player.IsInCriticalClass()
-				|| (ActionTooltip.TryStatedDuration((uint)ActionID.RampartPvP, out var lasts)
-					&& player.GetHealthRatioIn(lasts) <= Service.Config.HealthForDyingTanks)));
+			|| FallsWithin(ActionID.RampartPvP);
+	}
+
+	/// <summary>
+	/// Whether the player stands in the critical class, or the measured course of his HP brings him there while
+	/// <paramref name="protection"/> would last by its effect text.
+	/// </summary>
+	private protected static bool FallsWithin(ActionID protection)
+	{
+		return Player is { } player && (player.IsInCriticalClass()
+			|| (ActionTooltip.TryStatedDuration((uint)protection, out var lasts)
+				&& player.GetHealthRatioIn(lasts) <= Service.Config.HealthForDyingTanks));
 	}
 
 	/// <summary>

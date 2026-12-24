@@ -919,7 +919,8 @@ public partial class ViperRotation
 
 	static partial void ModifySnakeScalesPvP(ref ActionSetting setting)
 	{
-
+		// Under Hardened Scales the button carries Backlash.
+		setting.ActionCheck = () => Service.GetAdjustedActionId(ActionID.SnakeScalesPvP) == ActionID.SnakeScalesPvP;
 	}
 
 	static partial void ModifyRattlingCoilPvP(ref ActionSetting setting)

@@ -171,7 +171,7 @@ public partial class CustomRotation
 			|| ActionTooltip.Text(limitBreak.AdjustedID).Contains("limit gauge is full", StringComparison.Ordinal);
 	}
 
-	private static float EffectRangeOf(uint row)
+	private protected static float EffectRangeOf(uint row)
 	{
 		var sheet = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Action>();
 		return sheet != null && sheet.TryGetRow(row, out var action) ? action.EffectRange : 0f;
