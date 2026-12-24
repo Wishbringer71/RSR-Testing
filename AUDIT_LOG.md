@@ -43207,6 +43207,17 @@ Konzept 03 den Anfang des Punkts „Wann“ entfernt (mein Bearbeitungsskript er
 *Vorhersage:* Zeilen „reported death“ mit „lived“ und unter 100 ms bleiben selten; ein Tod an mehreren gemeldeten Treffern trägt davor eine Zeile „reported death“.
 *Prüfgrad:* Nachrechnung an Mitschnitten, Compile; im Spiel nicht beobachtet.
 
+### A1538 · Rudel: No Mercy der Revolverklinge auf 90 bis 99, Fähigkeiten und Life Surge des Drachenreiters (24.12.2026)
+
+*Befund (Audit, dann Klassensuche über alle Rotationen):* (1) Revolverklinge, Stufe 90 bis 99, ab drei Gegnern: No Mercy wartete auf Gnashing Fang, das dort seit A471 nicht beginnt, oder auf Double Down, das selbst No Mercy verlangt. Damit fehlten auch Double Down, Bow Shock und Blasting Zone. (2) Drachenreiter, Stufe 40 bis 61, im Rudel: Alle Fähigkeiten warteten auf Power Surge, das Doom Spike nicht gibt. (3) Drachenreiter, jede Stufe: Life Surge ging im Rudel nie; The Balance setzt es ab drei Gegnern auf Coerthan Torment. (1) ist eine eigene Regression aus A471, (2) und (3) stammen von Upstream.
+*Behoben:* (1) Wo Gnashing Fang im Rudel nicht beginnt, geht No Mercy unter Stufe 100 vor Fated Circle. (2) Ist Doom Spike der nächste GCD und Sonic Thrust nicht gelernt, warten die Fähigkeiten nicht. (3) Life Surge geht auf den letzten gelernten Schritt der Flächenkombo.
+*Wirkung:* (1) bei drei Gegnern überschlägig 40 % mehr Potenz je Minute (Wirktexte, 60 s Abklingzeit). (3) ein sicherer kritischer Treffer mit 150 Potenz je Gegner alle 40 s.
+*Verworfen:* Double Down ohne No Mercy; Power Surge im Rudel über Disembowel; Life Surge bis Lance Charge halten (Konzept 01).
+*Preis:* (3) Endet das Rudel kurz vor dem Boss, fehlt dort eine Ladung bis zu 40 s.
+*Übrige Rotationen:* alle Kopplungen an den nächsten GCD durchgesehen, kein weiterer Fall.
+*Vorhersage:* Im nächsten Mitschnitt einer Revolverklinge zwischen 90 und 99 geht No Mercy im Rudel; bei einem Drachenreiter folgt Life Surge im Rudel auf Sonic Thrust.
+*Prüfgrad:* Code, Wirktexte, Compile; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

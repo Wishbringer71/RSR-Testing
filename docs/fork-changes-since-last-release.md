@@ -253,6 +253,9 @@ two misses in a row.
 - Samurai: Enpi is used out of reach from the start of a high-end fight, no longer only after the first 15 GCDs. Closing in, Samurai, Ninja and Reaper now count the gauge their ranged attack fills when they decide whether to wait for the first melee hit; Samurai waits up to 0.6 seconds less.
 - **Reaper uses the instant Harpe after Hell's Ingress.** Ranged attacks of melee jobs and tanks now wait after a leap onto a target only, and for one GCD at most: after Hell's Ingress the free Harpe goes, and a target that runs off after your leap no longer leaves the GCD empty. Unmend waits after Shadowstride as well, so it no longer takes the place of a melee GCD.
 - **Rampart and the big mitigation no longer wait a fixed time for each other.** Outside a pull and without a measured tankbuster, Rampart waited 30 seconds after Sentinel, Vengeance, Shadow Wall or Nebula, and those waited 60 seconds after Rampart. A tankbuster in between hit you with neither although one was ready. Now each goes once it is ready and the other has run out.
+- **Gunbreaker and Dragoon use their burst in packs again.** From level 90 to 99 the Gunbreaker never used No Mercy on three or more
+  enemies, and with it Double Down and Bow Shock stayed out. From level 40 to 61 the Dragoon held every ability in a pack. Life
+  Surge now goes on the last step of the Dragoon's area combo.
 
 ## Beastmaster (The Masked Crucible)
 

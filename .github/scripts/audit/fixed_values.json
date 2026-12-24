@@ -928,8 +928,8 @@
    "reason": "Upstream's opener branch (a1013370d), unchanged in its values; the fork changes only how the elapsed time is asked, so a fight joined at plugin load has no opener (A1033). 60 is the Battery of Air Anchor, Chain Saw and Excavator at 20 each, the three tool GCDs before the opener's Queen; 15 s bounds the branch to the opener, about six GCDs, after which the Battery steps below decide."
   },
   {
-   "file": "RotationSolver/Rotations/Tank/Gunbreaker/GNB_Reborn.cs",
-   "code": "var gnashingFangInPack = FatedCirclePvE.EnoughLevel ? pack < 3 : ChainOutdamagesAreaCombo(pack);",
+   "file": "RotationSolver/Rotations/Tank/Gunbreaker/GNB_Reborn.Universal.cs",
+   "code": "return FatedCirclePvE.EnoughLevel ? pack < 3 : ChainOutdamagesAreaCombo(pack);",
    "values": [
     "3"
    ],

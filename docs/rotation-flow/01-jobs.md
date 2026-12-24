@@ -669,6 +669,12 @@ des laufenden Patches, bei Gleichstand die Fläche; bei 7.5:
 *Preis:* Bei vollem Patronenvorrat verfällt die Patrone aus Demon Slaughter; im Rudel ab vier Gegnern bringt jeder GCD der
 Flächen-Combo trotzdem mehr als Burst Strike.
 
+*No Mercy im Rudel, Stufe 90 bis 99 (A1538):* Beginnt Gnashing Fang im Rudel nicht, geht No Mercy vor Fated Circle. Double Down verlangt
+No Mercy und kann es deshalb nicht auslösen; Stufe 100 hängt an Bloodfest und ist nicht betroffen. *Im Kampf ohne diese Regel:* Ab
+drei Gegnern fehlten No Mercy, Double Down, Bow Shock und Blasting Zone das ganze Rudel über, bei drei Gegnern überschlägig 40 % der
+Potenz je Minute. *Verworfen:* Double Down ohne No Mercy freigeben – es ginge dann auch am Boss vor dem Fenster. *Preis:* No Mercy
+wartet höchstens zwei GCDs auf die nächste Patrone.
+
 *Optionen:* (0) Nullvariante: Upstreams Reihenfolge ohne Zählung (*Ursache am Code*) – im Pull gehen die meisten GCDs
 unter No Mercy auf einen Gegner. (A) Gebaut: die Zahlen der Referenz (Fated Circle ab zwei, Gnashing Fang nicht ab drei,
 Sonic Break bis fünf mit Restzeit). (B) Gnashing Fang erst ab vier anhalten, wo die Kette ohne den Wert der neuen
@@ -712,6 +718,17 @@ Die Combo ist nach Trait-Stufen dupliziert statt datengetrieben (Trait-Duplikate
 „Nahkämpfer (DRG · MNK · NIN · RPR · SAM · VPR)“, „Wo die Gruppe auseinanderläuft“). `CountDownAction` springt mit
 Winged Glide zum Ziel, nur von außerhalb der Nahkampfreichweite (`PullGapCloser`; Konzept 02,
 „Der Sprung zum Ziel am Ende des Countdowns", A347).
+
+**Im Rudel ohne Power Surge, Life Surge auf die Fläche** (A1538). Power Surge kommt aus Disembowel oder Sonic Thrust (Stufe 62). Auf
+Stufe 40 bis 61 besteht das Rudel aus Doom Spike, der es nicht gibt; dort warten die Fähigkeiten nicht darauf. Sonst blieben Lance Charge,
+Battle Litany, Dragonfire Dive, Jump, Geirskogul und Life Surge das ganze Rudel über liegen. Ab Stufe 62 ist Power Surge nach zwei GCDs da,
+und die Fähigkeiten warten weiter darauf.
+Life Surge geht im Rudel auf den letzten gelernten Schritt der Flächenkombo: Coerthan Torment, darunter Sonic Thrust, darunter Doom Spike.
+Der kritische Treffer gilt für jeden getroffenen Gegner (The Balance, Dragoon Basic Guide: Coerthan Torment ab drei Gegnern); drei mal 150
+gegen 460 für Drakesbane am einzelnen. *Verworfen:* (a) Power Surge im Rudel über Disembowel holen: zwei GCDs auf einen Gegner für 10 %,
+bei drei Gegnern überschlägig ein kleiner Gewinn, ab fünf ein Verlust. (b) Life Surge im Rudel bis Lance Charge oder Life of the Dragon
+halten: Lance Charge geht in derselben Prüfung davor, und ein Rudel lebt selten lange genug, um eine gehaltene Ladung noch zu nutzen.
+*Preis:* Endet das Rudel kurz vor dem Boss, fehlt dort eine Ladung bis zu 40 s.
 
 **Life Surge nur auf die großen Finisher** (A933). Ein Nebenfinisher bekommt Life Surge nur, wenn Battle Litany vor dem nächsten GCD endet und Life of the Dragon noch läuft; dann fiele der große Treffer heraus. Ohne Life of the Dragon bleibt die Ladung auch dann (Upstreams Bedingung, beibehalten). Life Surge macht den nächsten Waffenskill kritisch; den größten
 Ertrag bringt er auf den beiden größten, Heavens' Thrust und Drakesbane (je 460 gegen 340 für Lance Barrage, für Chaotic

@@ -3,7 +3,7 @@ namespace RotationSolver.Rotations.Melee.Dragoon;
 [Rotation("Reborn", CombatType.PvE, GameVersion = "7.58", RotationType = RotationType.Reborn)]
 [SourceCode(Path = "main/Rotations/Melee/Dragoon/DRG_Reborn.cs")]
 
-public sealed class DRG_Reborn : DragoonRotation
+public sealed partial class DRG_Reborn : DragoonRotation
 {
 	#region Config Options
 	[RotationConfig(CombatType.PvE, Name = "Use Doom Spike for damage uptime if out of melee range even if it breaks combo")]
@@ -168,7 +168,7 @@ public sealed class DRG_Reborn : DragoonRotation
 
 		if (DisembowelPvE.EnoughLevel)
 		{
-			if (!HasPowerSurge)
+			if (!HasPowerSurge && !PackGivesNoPowerSurge(nextGCD))
 			{
 				return base.AttackAbility(nextGCD, out act);
 			}
@@ -199,7 +199,7 @@ public sealed class DRG_Reborn : DragoonRotation
 				 HasBattleLitany && HasLanceCharge && LOTDTime > 0 &&
 				 nextGCD.IsTheSameTo(true, ChaoticSpringPvE, LanceBarragePvE, WheelingThrustPvE, FangAndClawPvE));
 
-			var lifeSurgeReady = lsOnBigHit || lsOnAltFinishersDuringBuff || lsLowLevel;
+			var lifeSurgeReady = lsOnBigHit || lsOnAltFinishersDuringBuff || lsLowLevel || IsLastPackStep(nextGCD);
 
 			// Hold Lance Charge briefly so it lines up with Battle Litany.
 			if ((!BattleLitanyPvE.EnoughLevel || !BattleLitanyPvE.Cooldown.IsCoolingDown || !BattleLitanyPvE.Cooldown.WillHaveOneCharge(10))

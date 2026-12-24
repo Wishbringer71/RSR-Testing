@@ -13,6 +13,12 @@ public sealed partial class GNB_Reborn : GunbreakerRotation
 		return DemonSlicePvE.CanUse(out _, skipComboCheck: true, skipAoeCheck: true) ? DemonSlicePvE.Target.AffectedTargets.Length : 0;
 	}
 
+	// The reference's count once Fated Circle is learned, before that by the damage of both.
+	private bool GnashingFangStartsIn(int pack)
+	{
+		return FatedCirclePvE.EnoughLevel ? pack < 3 : ChainOutdamagesAreaCombo(pack);
+	}
+
 	// A cartridge on Fated Circle where its own count of enemies is met (2 by default, the reference's too), otherwise on
 	// Burst Strike: the same spend, one hit on everybody around instead of a bigger one on the target. Before Fated Circle is
 	// learned, Burst Strike only where it deals more than the area combo on this pack (A1426).

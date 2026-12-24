@@ -353,7 +353,9 @@ public sealed partial class GNB_Reborn : GunbreakerRotation
 				return true;
 			}
 
-			if (!DoubleDownPvE.EnoughLevel && nextGCD.IsTheSameTo(false, (ActionID)FatedCirclePvE.ID))
+			// Double Down asks for No Mercy, so where Gnashing Fang does not start in the pack, only Fated Circle can open it (A1538).
+			if ((!DoubleDownPvE.EnoughLevel || (!ReignOfBeastsPvE.EnoughLevel && !GnashingFangStartsIn(EnemiesAroundMe())))
+				&& nextGCD.IsTheSameTo(false, (ActionID)FatedCirclePvE.ID))
 			{
 				return true;
 			}
@@ -446,7 +448,7 @@ public sealed partial class GNB_Reborn : GunbreakerRotation
 		// and Sonic Break came ahead of the area whatever the count, and in a wall-to-wall pull most GCDs under No Mercy
 		// went into one enemy while the damage dealers drew the rest (concept 01, "Feindseligkeit im Pull"; A471).
 		var pack = EnemiesAroundMe();
-		var gnashingFangInPack = FatedCirclePvE.EnoughLevel ? pack < 3 : ChainOutdamagesAreaCombo(pack);
+		var gnashingFangInPack = GnashingFangStartsIn(pack);
 
 		// Sonic Break and Reign of Beasts wait for No Mercy below. Should No Mercy pass without room for
 		// them (a window without a GCD, downtime), Ready to Break or Ready to Reign would run out unused;
