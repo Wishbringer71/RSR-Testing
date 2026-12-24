@@ -1094,21 +1094,23 @@ Branch, den HEAD verfolgt.
 *Schaden ohne Schutz:* Ihm wird ein Handgriff aufgetragen, den es nicht mehr gibt. Umgekehrt bleibt ein gemergter Branch
 ungemeldet, wenn ich ihn nie messe.
 *Gebaut:* `check_sync_state.py` misst die Remote-Branches nach dem Fetch mit `--prune`, also gegen den Stand des
-Remotes. Sein Selbsttest verlangt dreierlei:
+Remotes. Sein Selbsttest verlangt:
 - einen gemergten Branch als Löschfall, auch einen, den `main` nur als gleichen Patch enthält;
 - einen Branch mit eigener Änderung nicht als Löschfall;
+- einen frisch von `main` angelegten Branch gesondert, nicht als Löschfall;
 - „keiner“, wenn keiner gemergt ist.
 
 `session_brief.py` gibt die Ausgabe ab den lokalen Branches vollständig wieder; vorher waren es die letzten sechs
 Zeilen, und die schnitten eine längere Liste ab.
 *Preis:* ein `git cherry` je Remote-Branch, beim Sitzungsbeginn und nach einer Komprimierung. Ob ich eine Aussage
 trotzdem ohne Messung mache, entscheidet kein Skript. Der Brief stellt der Aussage aber die Messung daneben.
-*Offen, mit Preis* (TODO, „Remote-Branches: Branch ohne eigenen Commit gilt als Löschfall“): Ein Branch ohne eigenen
-Commit gegenüber `origin/main` – nach einem Release frisch angelegt oder von einer anderen Sitzung gepusht – gilt danach
-als vollständig enthalten und wird ihm als Löschfall gemeldet, obwohl an ihm gearbeitet werden kann. Konstruktion: Ein
-solcher Branch steht gesondert als „ohne eigene Änderung“ da, nicht unter den Löschfällen; ob er noch gebraucht wird,
-sagt keine Messung. Preis: Ein verwaister leerer Branch erscheint nicht mehr als Löschfall, nur in der gesonderten
-Zeile.
+*Branch ohne eigene Änderung* (A1518): Ein Branch, der auf einem Stand steht, den `main` selbst einmal hatte, trägt keinen
+Commit für sich: frisch angelegt, etwa nach einem Release oder von einer anderen Sitzung. Er steht in einer eigenen Zeile
+„ohne eigene Änderung“, nicht unter den Löschfällen, denn an ihm kann gearbeitet werden; ob er gebraucht wird, sagt
+keine Messung. Erkannt wird er an der Kette der ersten Eltern von `origin/main`: Ein über einen Merge-Commit
+aufgenommener Branch steht dort nicht, nur neben ihr. *Preis:* Ein Branch, den `main` ohne Merge-Commit übernahm
+(Fast-Forward), steht auch in dieser Zeile, weil Git beide Fälle gleich abbildet; er bleibt sichtbar, nur nicht als
+Löschfall.
 
 ### Zählung der Runden unabhängiger Prüfer
 

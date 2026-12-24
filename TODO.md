@@ -64,12 +64,6 @@ Ort: Zustand Z1 und Invariante 2 des Tankbuster-Plans, Abwehr ohne Heiler.
 Nächster Schritt: Vorlage an ihn im Loop ausarbeiten (seine Präzisierung zu „alles“ gegen die Rangordnung); dann Code.
 Konzept 09, „Die Zustände je Wirken“.
 
-### Remote-Branches: Branch ohne eigenen Commit gilt als Löschfall · N
-
-Keine Wirkung im Kampf; ein frisch angelegter Branch ohne eigenen Commit wird ihm als Löschfall gemeldet, obwohl an ihm
-gearbeitet werden kann. Ort: `check_sync_state.py`, Löschfälle der Remote-Branches.
-Nächster Schritt: Konstruktion im Konzept prüfen, dann Code. Konzept 24, „Zustand der Remote-Branches“.
-
 ## Technische Schuld
 
 Ohne Wirkung im Kampf oder bewusst eingegangen; je Kosten und Auflösungsbedingung.

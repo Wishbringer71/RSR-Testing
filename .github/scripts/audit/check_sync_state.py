@@ -73,33 +73,43 @@ def remotes():
 
 
 def merged_remote_branches():
-    """Branches of origin whose every change origin/main holds, by id or as the same patch.
+    """(merged, unchanged) branches of origin: every change held by origin/main, by id or as the same patch; and those
+    without a change of their own, standing on a state main itself once had - a branch just made for new work.
 
-    main and the branch HEAD tracks are left out: the one is the base, the other the branch in use.
+    A branch taken in by a merge commit is beside main's chain of first parents, a new one on it; one taken in by a
+    fast-forward is on it too and is named with the new ones. main and the branch HEAD tracks are left out: the one is
+    the base, the other the branch in use.
     """
     if 'origin/main' not in git('for-each-ref', '--format=%(refname:short)', 'refs/remotes/origin').split():
         return None
     tracked = git('rev-parse', '--abbrev-ref', '--symbolic-full-name', '@{upstream}', check=False)
-    merged = []
+    own_states = set(git('rev-list', '--first-parent', 'origin/main').split())
+    merged, unchanged = [], []
     for ref in git('for-each-ref', '--format=%(refname:short)', 'refs/remotes/origin').split():
         if ref in ('origin', 'origin/HEAD', 'origin/main', tracked):
             continue
-        if not any(line.startswith('+ ') for line in git('cherry', 'origin/main', ref).split('\n')):
+        if git('rev-parse', ref) in own_states:
+            unchanged.append(ref.removeprefix('origin/'))
+        elif not any(line.startswith('+ ') for line in git('cherry', 'origin/main', ref).split('\n')):
             merged.append(ref.removeprefix('origin/'))
-    return merged
+    return merged, unchanged
 
 
 def report_merged_remote_branches():
     """Name every merged branch of origin, or say there is none, so no statement about them rests on memory (A1082)."""
-    merged = merged_remote_branches()
-    if merged is None:
+    measured = merged_remote_branches()
+    if measured is None:
         print('\nremote branches: origin/main not present, not measured')
         return
+    merged, unchanged = measured
     print('\nremote branches of origin fully held by origin/main (deletion cases; this session may not delete refs):')
     for name in merged:
         print('  %s' % name)
     if not merged:
         print('  none')
+    if unchanged:
+        print('remote branches of origin without a change of their own (new, or fast-forwarded; no deletion case): %s'
+              % ', '.join(unchanged))
 
 
 def measure(do_fetch=True):
@@ -317,9 +327,13 @@ def self_test():
             run('checkout', '-q', 'main')
         run('merge', '-q', '--no-ff', '-m', 'merge', 'merged')
         run('cherry-pick', 'patched')
+        run('branch', 'fresh', 'main')
+        run('branch', 'older', 'main~1')
         os.chdir(tracking)
         code, text = verdict()
-        listed = text.partition('fully held by origin/main')[2]
+        listed, _, unchanged = text.partition('fully held by origin/main')[2].partition('without a change of their own')
+        if 'fresh' in listed or 'older' in listed or 'fresh, older' not in unchanged:
+            raise AssertionError('a branch without a change of its own was named as a deletion case:\n' + text)
         if '\n  merged' not in listed or '\n  patched' not in listed:
             raise AssertionError('a branch main holds by id or as the same patch was not named:\n' + text)
         if '\n  open' in listed or '\n  none' in listed:
@@ -327,7 +341,7 @@ def self_test():
 
         print('self-test ok: synced, behind, a gone remote with every change held, with one held nowhere and with '
               'one held as the same patch, a failed fetch and a shallow clone each get their verdict; merged branches '
-              'of origin are named, one with its own change is not\n')
+              'of origin are named, one with its own change is not, one without any is named apart\n')
     finally:
         os.chdir(original)
         subprocess.run(['rm', '-rf', workspace], capture_output=True)

@@ -43020,6 +43020,13 @@ Konzept 03 den Anfang des Punkts „Wann“ entfernt (mein Bearbeitungsskript er
 *Mitberichtigt:* Konzept 24 nannte `refscan` bei neuen Paketfassungen noch als offen; seit A1341 läuft es nach jedem Build.
 *Prüfgrad:* Prüfskripte hier; auf GitHub nicht gelaufen.
 
+### A1518 · Remote-Branches: ein Branch ohne eigene Änderung ist kein Löschfall (24.12.2026)
+
+*Befund:* `check_sync_state.py` nannte jeden Branch von `origin`, dessen Änderungen `main` enthält, als Löschfall, auch einen frisch angelegten ohne eigenen Commit, an dem eine andere Sitzung arbeiten kann.
+*Behoben:* Steht ein Branch auf einem Stand aus der Kette der ersten Eltern von `origin/main`, erscheint er gesondert als „without a change of their own“. Ein über einen Merge-Commit oder als gleicher Patch aufgenommener bleibt Löschfall.
+*Preis:* Ein per Fast-Forward übernommener Branch steht ebenfalls in der gesonderten Zeile; Git bildet beide Fälle gleich ab.
+*Prüfgrad:* Selbsttest mit frischem, älterem, gemergtem, als Patch übernommenem und offenem Branch; am Stand vor der Änderung schlägt der neue Fall fehl.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
