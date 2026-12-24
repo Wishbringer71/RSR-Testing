@@ -91,12 +91,6 @@ Weg zwischen zwei Rudeln überlaufen, ist ungemessen. Im Kampf: höchstens der A
 Einsatz vor dem Tod des Bosses. Nächster Schritt: Loop zur Konstruktion, Messung am Mitschnitt. Konzept 03, „K2 –
 Kampfende: Grundlagen“.
 
-### Schwarzmagier: Transpose in einer kurzen Pause im Kampf · N
-
-Ohne Gegner im Kampf tauscht Transpose nach 2,5 s Astral Fire III und Astral Soul gegen ein einzelnes Umbral Ice, gegen
-The Balance („resume your rotation … even in Astral Fire“). Im Kampf: eine Pause von wenigen Sekunden kostet die
-laufende Feuerphase. Ort: `BLM_Reborn`, `TryDowntimeMaintenance`. Nächster Schritt: Schwelle aus den GCDs, Loop. Konzept 01, „BLM“, „Pause zwischen zwei Rudeln (Stufe 6)“.
-
 ### Holy: Schwelle nach Stufe und K5 unter Stufe 72 · N
 
 Unter Stufe 72 bringt Holy auf zwei Gegner mehr als der Steinzauber der Stufe; die feste Schwelle 3 und K5 nehmen es

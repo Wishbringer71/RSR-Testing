@@ -2,7 +2,7 @@
 
 [Rotation("Reborn", CombatType.PvE, GameVersion = "7.58", RotationType = RotationType.Reborn)]
 [SourceCode(Path = "main/Rotations/Magical/BlackMage/BLM_Reborn.cs")]
-public sealed class BLM_Reborn : BlackMageRotation
+public sealed partial class BLM_Reborn : BlackMageRotation
 {
 	public enum OpenerChoice : byte
 	{
@@ -778,11 +778,17 @@ public sealed class BLM_Reborn : BlackMageRotation
 			}
 		}
 
+		if (ManafontInPause(out act))
+		{
+			return true;
+		}
+
 		if (InAstralFire
 			&& UmbralSoulPvE.Info.EnoughLevelAndQuest()
 			&& AstralSoulStacks < 6
 			&& (CurrentMp < MaxMp || (UmbralHeartTrait.EnoughLevel && UmbralHearts < 3))
 			&& IsDowntimeReady
+			&& !KeepsFirePhase
 			&& TransposePvE.CanUse(out act, skipCastingCheck: true))
 		{
 			return true;

@@ -1857,23 +1857,35 @@ dieselbe Bauart wie die fünf nach A4a zerlegten Dateien (Konzept 04, „A4a · 
 - *Regel (`BLM_Reborn`, `TryDowntimeMaintenance`, Upstream c79f584a5, 26.11.2026):* Ohne Gegner in Reichweite geht der
   Schwarzmagier in Astral Fire mit Transpose nach Umbral Ice und wirkt dort Umbral Soul, solange Umbral Ice, Herzen oder
   MP nicht voll sind – außerhalb des Kampfs 4 s (Transpose) und 1,5 s (Umbral Soul) nach seiner letzten eigenen Aktion,
-  im Kampf ohne Gegner nach 2,5 s; danach nichts mehr bis zum Kampf (A983; die Fassung des Forks in `BLM_Default`, A978
+  im Kampf ohne Gegner nach 2,5 s, dort Transpose nur, wo die Feuerphase nichts mehr wert ist (*In der Pause im Kampf*);
+  danach nichts mehr bis zum Kampf (A983; die Fassung des Forks in `BLM_Default`, A978
   und A980, entfiel mit dieser Rotation).
 - *Gegenthese 1 (der Pull kommt gerade):* Umbral Soul ist ein GCD; fällt der Pull in ihn, kommt der erste Angriff
   höchstens einen GCD später, aber mit vollen MP und drei Herzen statt eines Eisschritts im Kampf.
 - *Gegenthese 2 (Astral Fire halten):* Kurz vor dem nächsten Rudel wäre Feuer direkt stärker. Außerhalb des Kampfs ist
   der Abstand zum nächsten Rudel unbekannt; Astral Fire mit leeren MP trägt keinen Feuerzauber, und von Umbral Ice III
-  mit vollen MP ist Feuer einen Fire III entfernt – den die Rotation ohnehin wirkt. Im Kampf trägt das nicht:
-  Verschwindet das Ziel für wenige Sekunden, während der Schwarzmagier mit MP in Astral Fire steht, tauscht Transpose
-  nach 2,5 s Astral Fire III und Astral Soul (Fire IV: „Effect ends when Astral Fire expires“) gegen ein einzelnes
-  Umbral Ice, und Umbral Soul gibt im Kampf je GCD nur eine Stufe und ein Herz; nach der Rückkehr folgen Eisschritte
-  statt Fire IV und Flare Star. The Balance (ebenda, wörtlich gelesen 17.12.2026) sagt für diese Lage das Gegenteil:
-  „for short downtime you will often just be able to resume your rotation where you left off, even in Astral Fire“,
-  Umbral Soul erst „For moderate length downtimes“. *Offen, mit Preis* (TODO,
-  „Schwarzmagier: Transpose in einer kurzen Pause im Kampf“): Konstruktion – im Kampf bleibt er in Astral Fire, solange
-  die Pause kürzer ist als Transpose und die Umbral Souls bis Umbral Ice III mit drei Herzen (mit Modul aus
-  `BMRDowntimeEndIn`), ohne Modul, bis die MP für keinen Feuerzauber reichen; die Schwelle aus den GCDs hergeleitet.
-  Preis bis dahin: Eine Pause von wenigen Sekunden kostet die laufende Feuerphase.
+  mit vollen MP ist Feuer einen Fire III entfernt – den die Rotation ohnehin wirkt. Im Kampf trägt das
+  nicht, dort gilt der nächste Punkt.
+- *In der Pause im Kampf* (A1464; `BLM_Reborn.KeepsFirePhase`): Im Kampf gibt Umbral Soul je GCD nur eine Stufe und ein Herz, und
+  Transpose verwirft die Astral Souls. Er bleibt deshalb in Astral Fire, solange die Feuerphase Flare Star noch erreicht,
+  mit Fire IV oder über Flare; unter der Stufe von Flare Star, solange mindestens die halben MP stehen. Ist Manafont bereit, bleibt er
+  ebenfalls: Steht noch MP für Despair, geht das nach der Rückkehr und Manafont danach; ist die Leiste leer, geht Manafont schon in der Pause und gibt
+  volle MP, drei Herzen und Paradox, ohne einen GCD zu kosten. Sonst geht Transpose nach 2,5 s und dann Umbral Soul.
+  - *Rechnung* (Wirktexte, jeder Zauber ein GCD, Feuer in Astral Fire III mal 1,8, ohne Thunder und Polyglot): Ein Umlauf
+    bringt 6556 Potenz in 13 GCDs, 504 je GCD. Der Wert eines Standes ist, was der Rest des Umlaufs über diesen Schnitt
+    bringt. Die fertige Vorbereitung im Eis (Umbral Ice III, drei Herzen, volle MP) steht bei 0, mit
+    Paradox bei +36. In Astral Fire steht er mit Flare Star
+    vor sich bei +301 (nach Fire III) bis +51 (nach dem sechsten Fire IV), also in jedem Fall besser als nach der
+    besten Vorbereitung. Nach Flare Star steht er bei −344, nach Despair bei −470; dort gewinnt Umbral Soul rund 470 bis
+    500 Potenz. Die Länge der Pause entscheidet deshalb nicht, und ein Modul von BossMod wird dafür nicht gefragt.
+  - *Unter Stufe 100* fehlt Flare Star; der Wert fällt von +268 auf −212 und kreuzt null nach drei von sechs Fire IV, bei etwas mehr als der
+    halben Leiste.
+  - The Balance deckt beide Hälften (Black Mage Basic Guide, wörtlich gelesen 24.12.2026): „for short downtime you will often just be able to resume your rotation where you left off, even in Astral Fire“; Umbral Soul für mittlere Pausen, und vor
+    der Pause Flare Star erzwingen und die MP leeren.
+  - *Verworfen:* eine Schwelle nach der Dauer der Pause (ohne Modul unbekannt, und nach der Rechnung ohne Einfluss, solange Flare Star
+    erreichbar ist); Transpose sofort statt nach 2,5 s (kurz ohne Gegner in 25 Yalm ist er auch beim Ausweichen).
+  - *Preis:* Steht nur noch Despair aus und kehrt der Gegner binnen eines GCDs nach Transpose zurück, kostet das rund 40
+    Potenz. Manafont in einer Pause, nach der der Kampf nicht weitergeht, ist vertan.
 - *Gegenthese 3 (ausgeliefert, und nichts ändert sich):* Hält ihn der Countdown-Pfad schon vorher bereit, ändert sich
   zwischen Rudeln ohne Countdown trotzdem etwas – dort fragte niemand.
 - *Gegenthese 4 (der Pull beginnt mit Feuer; A980):* „Außerhalb des Kampfs“ gilt auch im Augenblick nach dem ersten
