@@ -189,7 +189,7 @@ public sealed partial class RDM_Reborn : RedMageRotation
 			{
 				if (!EnhancedAccelerationTrait.EnoughLevel)
 				{
-					if (HasEmbolden || !EmboldenPvE.EnoughLevel)
+					if (HasEmbolden || !Presses(EmboldenPvE, inBurst: true))
 					{
 						if (AccelerationPvE.CanUse(out act))
 						{
@@ -200,7 +200,7 @@ public sealed partial class RDM_Reborn : RedMageRotation
 
 				if (EnhancedAccelerationTrait.EnoughLevel && !EnhancedAccelerationIiTrait.EnoughLevel)
 				{
-					if (AccelerationPvE.CanUse(out act, usedUp: HasEmbolden || !EmboldenPvE.EnoughLevel || AccelerationPvE.Cooldown.WillHaveXChargesGCD(2, 1) || AccelerationPvE.Cooldown.CurrentCharges == 2))
+					if (AccelerationPvE.CanUse(out act, usedUp: HasEmbolden || !Presses(EmboldenPvE, inBurst: true) || AccelerationPvE.Cooldown.WillHaveXChargesGCD(2, 1) || AccelerationPvE.Cooldown.CurrentCharges == 2))
 					{
 						return true;
 					}
@@ -208,7 +208,7 @@ public sealed partial class RDM_Reborn : RedMageRotation
 
 				if (EnhancedAccelerationIiTrait.EnoughLevel)
 				{
-					if (AccelerationPvE.CanUse(out act, usedUp: HasEmbolden || !EmboldenPvE.EnoughLevel || AccelerationPvE.Cooldown.WillHaveXChargesGCD(2, 1) || AccelerationPvE.Cooldown.CurrentCharges == 2))
+					if (AccelerationPvE.CanUse(out act, usedUp: HasEmbolden || !Presses(EmboldenPvE, inBurst: true) || AccelerationPvE.Cooldown.WillHaveXChargesGCD(2, 1) || AccelerationPvE.Cooldown.CurrentCharges == 2))
 					{
 						return true;
 					}
@@ -241,12 +241,12 @@ public sealed partial class RDM_Reborn : RedMageRotation
 			return true;
 		}
 
-		if (EngagementPvE.CanUse(out act, usedUp: HasEmbolden || !EmboldenPvE.EnoughLevel || EngagementPvE.Cooldown.WillHaveXChargesGCD(2, 1)))
+		if (EngagementPvE.CanUse(out act, usedUp: HasEmbolden || !Presses(EmboldenPvE, inBurst: true) || EngagementPvE.Cooldown.WillHaveXChargesGCD(2, 1)))
 		{
 			return true;
 		}
 
-		if ((!IsMoving || CorpsacorpsMove) && CorpsacorpsPvE.CanUse(out act, usedUp: HasEmbolden || !EmboldenPvE.EnoughLevel || CorpsacorpsPvE.Cooldown.WillHaveXChargesGCD(2, 1)))
+		if ((!IsMoving || CorpsacorpsMove) && CorpsacorpsPvE.CanUse(out act, usedUp: HasEmbolden || !Presses(EmboldenPvE, inBurst: true) || CorpsacorpsPvE.Cooldown.WillHaveXChargesGCD(2, 1)))
 		{
 			return true;
 		}

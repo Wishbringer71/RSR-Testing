@@ -43502,6 +43502,24 @@ kommt Kunai's Bane erst nach dem Suiton, rund zwei GCDs später [Schätzung].
 
 *Prüfgrad:* Compile, am Code; im Spiel nicht beobachtet.
 
+### A1558 · Die Reste der Wartestellen auf Aktionen, die RSR nicht drückt (24.12.2026)
+
+*Befund* (Code-Review, Teile 1, 2, 4 und 5; am Code bestätigt): A1540 suchte Kopplungen an die Abklingzeit einer anderen Aktion und übersah die Stellen, die ihr
+Warten mit „nicht gelernt“ aufheben oder am Status des Buffs hängen. Mit abgewähltem Fight or Flight oder ausgeschaltetem Burst drückte RSR als
+Paladin den ganzen Kampf weder Imperator noch die Confiteor-Kette, Circle of Scorn und Expiacion – dieselbe Folge, die A1294 beheben sollte.
+
+*Behoben*, nach Durchsicht jeder Abfrage „nicht gelernt“ in den Rotationen des Forks: Paladin (Imperator, Requiescat), Rotmagier (Acceleration, Engagement,
+Corps-a-corps), Tänzer (Devilment, Tinktur), Barde (Barrage), Schnitter (Gluttony), Revolverklinge (No Mercy im Rudel, letzte Kartusche), Dunkelritter
+(Tinktur), Gelehrter (Recitation), Blaumagier (Blutsauger, Verstärker, Betäubung, Rösselsprünge). Mönch und Ninja stehen in A1557.
+
+*Unverändert, mit Grund:* Necrotize und Painflare des Beschwörers, die Federn des Tänzers und das Blut des Dunkelritters sammeln ohne ihren Buff nur bis kurz vor
+dem Überlauf; dort geht kein Einsatz verloren.
+
+*Preis:* Mit ausgeschaltetem Burst findet der Spieler Imperator, wenn er Fight or Flight selbst drückt, manchmal auf Abklingzeit; liegt er dagegen den
+ganzen Kampf, fehlt jede Minute die Confiteor-Kette.
+
+*Prüfgrad:* Compile, am Code; im Spiel nicht beobachtet. Ab Werk und mit allen Aktionen an ändert sich nichts.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

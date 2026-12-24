@@ -562,6 +562,15 @@ Senei oder Blast Arrow.
     nicht mit einem abgewählten Manafont. *Beschwörer:* die Aetherflow-Ausgaben auf Searing Light; Slipstream beginnt nicht in Bewegung für eine Spontaneität, die nicht kommt.
   - *Blaumagier:* der Burst auf die Mondflöte, die Verstärker auf Dreizack und Matra-Magie; ein abgewählter Zauber zählt nicht ins Fenster.
     *Beastmaster:* Ein Kampfhorn gilt nicht als heilend oder schützend durch eine Dressur oder ein Entfesseln, das abgewählt ist.
+- *Dazu* (A1558, jede Abfrage „nicht gelernt“ in den Rotationen des Forks durchgesehen; wo sie eine Wartezeit aufhob, gilt sie jetzt auch für eine abgewählte Aktion):
+  - *Paladin:* Imperator und Requiescat auf Fight or Flight. Kommt es nicht, geht Imperator auf Abklingzeit und mit ihm die Confiteor-Kette; auf ihn warteten
+    wiederum Circle of Scorn, Expiacion und Spirits Within, die sonst alle den ganzen Kampf lagen. *Revolverklinge:* No Mercy im Rudel auf Double Down;
+    am letzten Boss bleibt keine Kartusche für ein abgewähltes Gnashing Fang liegen. *Dunkelritter:* die Tinktur auf Living Shadow.
+  - *Rotmagier:* jede Ladung Acceleration, Engagement und Corps-a-corps auf Embolden. *Tänzer:* Devilment auf Technical Step (es geht dann nach dem
+    Standard Finish wie unter Stufe 70), die Tinktur auf Devilment statt auf einen Technical Step, der nicht kommt. *Barde:* Barrage auf Raging Strikes.
+    *Schnitter:* Gluttony auf Plentiful Harvest.
+  - *Gelehrter:* Recitation vor einem Raidwide auf Adloquium. *Blaumagier:* Blutsauger und Prophezeiungsrune auf Klartraum; Pfeife, Kitzeln und Knurren,
+    die betäubenden Zauber und der Einstieg in die Rösselsprünge auf den Zauber, den sie vorbereiten.
 - *Nicht gelernt zählt gleich:* Der Gelehrte wirkt Dissipation auf Stufe 60 bis 79 wieder nach Whispering Dawn und Fey Blessing; vorher
   wartete sie dort auf ein Summon Seraph, das erst mit Stufe 80 kommt. Preis: Die Fee fehlt dann 30 s, deshalb erst, wenn ihre Heilungen abklingen.
 - *Warum kein Umbau an der Abklingzeit selbst:* Eine abgewählte Aktion überall als „nicht bereit“ zu melden, träfe alle Stellen auf

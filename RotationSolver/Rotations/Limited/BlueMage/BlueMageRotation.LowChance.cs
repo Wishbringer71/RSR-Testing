@@ -71,7 +71,7 @@ public partial class BlueMageRotation
 		get
 		{
 			if (Player == null || StatusHelper.PlayerHasStatus(true, StatusID.LucidDreaming)
-				|| (LucidDreamingPvE.EnoughLevel && LucidDreamingPvE.Cooldown.HasOneCharge))
+				|| (Presses(LucidDreamingPvE) && LucidDreamingPvE.Cooldown.HasOneCharge))
 			{
 				return false;
 			}

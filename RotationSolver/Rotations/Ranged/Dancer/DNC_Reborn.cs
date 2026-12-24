@@ -102,7 +102,7 @@ public sealed partial class DNC_Reborn : DancerRotation
 				return true;
 			}
 			// Similar handling for Double Standard Finish when level requirement is not met
-			else if (IsLastGCD(ActionID.DoubleStandardFinishPvE) && !TechnicalStepPvE.EnoughLevel)
+			else if (IsLastGCD(ActionID.DoubleStandardFinishPvE) && !Presses(TechnicalStepPvE))
 			{
 				return true;
 			}
@@ -111,7 +111,7 @@ public sealed partial class DNC_Reborn : DancerRotation
 		// Use burst medicine if cooldown for Technical Step has elapsed sufficiently, while it stands ready - the opener's -
 		// and under Devilment, so the burst whose weave before the dance was taken still gets it (A1454).
 		if (InCombat && (TechnicalStepPvE.Cooldown.ElapsedAfter(115) || InBurstStatus
-				|| (IsBurst && TechnicalStepPvE.EnoughLevel && !TechnicalStepPvE.Cooldown.IsCoolingDown))
+				|| WaitsFor(TechnicalStepPvE, inBurst: true))
 			&& UseBurstMedicine(out act))
 		{
 			return true;

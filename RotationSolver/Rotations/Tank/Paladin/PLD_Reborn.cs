@@ -171,12 +171,12 @@ public sealed class PLD_Reborn : PaladinRotation
 		// if requiscat is able to proc confiteor, use it immediately after Fight or Flight
 		if (RequiescatMasteryTrait.EnoughLevel)
 		{
-			if ((IsLastAbility(true, FightOrFlightPvE) || HasFightOrFlight) && ImperatorPvE.CanUse(out act, skipAoeCheck: true, usedUp: true, skipTTKCheck: true))
+			if ((IsLastAbility(true, FightOrFlightPvE) || HasFightOrFlight || !Presses(FightOrFlightPvE, inBurst: true)) && ImperatorPvE.CanUse(out act, skipAoeCheck: true, usedUp: true, skipTTKCheck: true))
 			{
 				return true;
 			}
 
-			if ((IsLastAbility(true, FightOrFlightPvE) || HasFightOrFlight) && RequiescatPvE.CanUse(out act, skipAoeCheck: true, usedUp: true))
+			if ((IsLastAbility(true, FightOrFlightPvE) || HasFightOrFlight || !Presses(FightOrFlightPvE, inBurst: true)) && RequiescatPvE.CanUse(out act, skipAoeCheck: true, usedUp: true))
 			{
 				return true;
 			}
@@ -185,7 +185,7 @@ public sealed class PLD_Reborn : PaladinRotation
 		// if requiscat is not able to proc confiteor, use it as AOE tool if able, otherwise as Single Target
 		if (!RequiescatMasteryTrait.EnoughLevel)
 		{
-			if (HolyCirclePvE.EnoughLevel && NumberOfHostilesInRange >= 1 && (IsLastAbility(true, FightOrFlightPvE) || HasFightOrFlight) && RequiescatPvE.CanUse(out act, skipAoeCheck: true, usedUp: true))
+			if (HolyCirclePvE.EnoughLevel && NumberOfHostilesInRange >= 1 && (IsLastAbility(true, FightOrFlightPvE) || HasFightOrFlight || !Presses(FightOrFlightPvE, inBurst: true)) && RequiescatPvE.CanUse(out act, skipAoeCheck: true, usedUp: true))
 			{
 				return true;
 			}

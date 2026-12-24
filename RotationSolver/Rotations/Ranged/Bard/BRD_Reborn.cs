@@ -107,7 +107,7 @@ public sealed partial class BRD_Reborn : BardRotation
 		{
 			return base.EmergencyAbility(nextGCD, out act);
 		}
-		else if (!RagingStrikesPvE.EnoughLevel || HasRagingStrikes)
+		else if (!Presses(RagingStrikesPvE) || HasRagingStrikes)
 		{
 			if (((EmpyrealArrowPvE.Cooldown.IsCoolingDown && !EmpyrealArrowPvE.Cooldown.WillHaveOneChargeGCD(1)) || !Presses(EmpyrealArrowPvE)) && Repertoire != 3)
 			{

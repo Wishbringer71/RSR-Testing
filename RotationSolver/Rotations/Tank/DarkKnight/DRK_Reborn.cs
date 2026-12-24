@@ -431,7 +431,7 @@ public sealed partial class DRK_Reborn : DarkKnightRotation
 	protected override bool AttackAbility(IAction nextGCD, out IAction? act)
 	{
 		// The tincture in the burst whenever it is usable and at hand; where is "Tincture usage" alone (A500). Before, only in the countdown.
-		if ((LivingShadowPvE.EnoughLevel ? InTwoMIsBurst : HasDelirium || StatusHelper.PlayerHasStatus(true, StatusID.BloodWeapon)) && InCombat && UseBurstMedicine(out act))
+		if ((Presses(LivingShadowPvE) ? InTwoMIsBurst : HasDelirium || StatusHelper.PlayerHasStatus(true, StatusID.BloodWeapon)) && InCombat && UseBurstMedicine(out act))
 		{
 			return true;
 		}

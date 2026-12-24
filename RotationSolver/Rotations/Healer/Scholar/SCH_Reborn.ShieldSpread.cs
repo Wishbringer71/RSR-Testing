@@ -14,7 +14,7 @@ public sealed partial class SCH_Reborn : ScholarRotation
 			var afterNextGcd = BMRRaidwideIn - WeaponRemain;
 			var spreadTakes = WeaponTotal + WeaponTotal;
 			return SpreadBeforeRaidwide && InCombat && !IsMoving
-				&& RecitationPvE.EnoughLevel && WaitsFor(DeploymentTacticsPvE)
+				&& RecitationPvE.EnoughLevel && Presses(AdloquiumPvE) && WaitsFor(DeploymentTacticsPvE)
 				&& (HasRecitation || WaitsFor(RecitationPvE))
 				&& BMRRaidwideWithin(WeaponRemain + spreadTakes + WeaponTotal) && afterNextGcd >= spreadTakes
 				&& DataCenter.BMRRaidwideHitsPlayer != false

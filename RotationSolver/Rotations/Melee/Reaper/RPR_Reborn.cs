@@ -265,7 +265,7 @@ public sealed class RPR_Reborn : ReaperRotation
 			}
 		}
 
-		if ((!PlentifulHarvestPvE.EnoughLevel || !HasImmortalSacrifice || HasBloodsownCircleSelf) && !(PoolingOn && HasArcaneCircle && IsLastGCD(true, CommunioPvE)) && (!HasPerfectioParata || !ShouldUsePerfectio()) && !HasIdealHost && Shroud < 90)
+		if ((!Presses(PlentifulHarvestPvE) || !HasImmortalSacrifice || HasBloodsownCircleSelf) && !(PoolingOn && HasArcaneCircle && IsLastGCD(true, CommunioPvE)) && (!HasPerfectioParata || !ShouldUsePerfectio()) && !HasIdealHost && Shroud < 90)
 		{
 			if (GluttonyPvE.CanUse(out act, skipAoeCheck: true))
 			{

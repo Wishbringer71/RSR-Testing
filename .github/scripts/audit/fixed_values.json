@@ -5698,6 +5698,47 @@
    "status": "exception",
    "loop": "A1557",
    "reason": "Upstream's number, unchanged; the line only asks the burst switch and whether the window comes"
+  },
+  {
+   "file": "RotationSolver/Rotations/Magical/RedMage/RDM_Reborn.cs",
+   "code": "if (AccelerationPvE.CanUse(out act, usedUp: HasEmbolden || !Presses(EmboldenPvE, inBurst: true) || AccelerationPvE.Cooldown.WillHaveXChargesGCD(2, 1) || AccelerationPvE.Cooldown.CurrentCharges == 2))",
+   "values": [
+    "2",
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1558",
+   "reason": "Upstream's number, unchanged; the line only asks whether RSR presses the partner"
+  },
+  {
+   "file": "RotationSolver/Rotations/Magical/RedMage/RDM_Reborn.cs",
+   "code": "if (EngagementPvE.CanUse(out act, usedUp: HasEmbolden || !Presses(EmboldenPvE, inBurst: true) || EngagementPvE.Cooldown.WillHaveXChargesGCD(2, 1)))",
+   "values": [
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1558",
+   "reason": "Upstream's number, unchanged; the line only asks whether RSR presses the partner"
+  },
+  {
+   "file": "RotationSolver/Rotations/Magical/RedMage/RDM_Reborn.cs",
+   "code": "if ((!IsMoving || CorpsacorpsMove) && CorpsacorpsPvE.CanUse(out act, usedUp: HasEmbolden || !Presses(EmboldenPvE, inBurst: true) || CorpsacorpsPvE.Cooldown.WillHaveXChargesGCD(2, 1)))",
+   "values": [
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1558",
+   "reason": "Upstream's number, unchanged; the line only asks whether RSR presses the partner"
+  },
+  {
+   "file": "RotationSolver/Rotations/Melee/Reaper/RPR_Reborn.cs",
+   "code": "if ((!Presses(PlentifulHarvestPvE) || !HasImmortalSacrifice || HasBloodsownCircleSelf) && !(PoolingOn && HasArcaneCircle && IsLastGCD(true, CommunioPvE)) && (!HasPerfectioParata || !ShouldUsePerfectio()) && !HasIdealHost && Shroud < 90)",
+   "values": [
+    "90"
+   ],
+   "status": "exception",
+   "loop": "A1558",
+   "reason": "Upstream's number, unchanged; the line only asks whether RSR presses the partner"
   }
  ]
 }

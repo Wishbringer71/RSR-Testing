@@ -82,7 +82,7 @@ public sealed partial class BLU_Reborn
 	/// Whether Triple Trident is ready within Waxing Nocturne, so Whistle and Tingle go before the flute.
 	/// </summary>
 	private bool TridentInWaxing
-		=> TripleTridentPvE.Info.IsOnSlot && TryMoonFluteText(out _, out var waxing, out _)
+		=> TripleTridentPvE.Info.IsOnSlot && Presses(TripleTridentPvE) && TryMoonFluteText(out _, out var waxing, out _)
 			&& (TripleTridentPvE.Cooldown.HasOneCharge || TripleTridentPvE.Cooldown.WillHaveOneCharge(waxing));
 
 	/// <summary>
@@ -92,15 +92,15 @@ public sealed partial class BLU_Reborn
 	{
 		get
 		{
-			if (BreathOfMagicPvE.Info.IsOnSlot && ActionTooltip.TryStatedDuration(BreathOfMagicPvE.ID, out var lasts)
+			if (BreathOfMagicPvE.Info.IsOnSlot && Presses(BreathOfMagicPvE) && ActionTooltip.TryStatedDuration(BreathOfMagicPvE.ID, out var lasts)
 				&& BristlePays(PotencyOverTime(BreathOfMagicPvE, lasts)) && OwnBearer(StatusID.BreathOfMagic) == null
 				&& !AnotherPlayerBurns(StatusID.BreathOfMagic))
 			{
 				return true;
 			}
 
-			return (MortalFlamePvE.Info.IsOnSlot && OwnBearer(StatusID.MortalFlame_3643) == null && !AnotherPlayerBurns(StatusID.MortalFlame_3643))
-				|| (MatraMagicPvE.Info.IsOnSlot && MayTakeSharedRecast(MatraMagicPvE) && MatraMagicPvE.Cooldown.HasOneCharge && BristlePays(MatraPotency));
+			return (MortalFlamePvE.Info.IsOnSlot && Presses(MortalFlamePvE) && OwnBearer(StatusID.MortalFlame_3643) == null && !AnotherPlayerBurns(StatusID.MortalFlame_3643))
+				|| (MatraMagicPvE.Info.IsOnSlot && Presses(MatraMagicPvE) && MayTakeSharedRecast(MatraMagicPvE) && MatraMagicPvE.Cooldown.HasOneCharge && BristlePays(MatraPotency));
 		}
 	}
 
@@ -266,7 +266,7 @@ public sealed partial class BLU_Reborn
 	/// </summary>
 	private bool KnifeCanFollow(IBaseAction stun, IBaseAction knife)
 	{
-		if (!knife.Info.IsOnSlot || !stun.Info.IsOnSlot || AttackTarget is not { } target
+		if (!knife.Info.IsOnSlot || !Presses(knife) || !stun.Info.IsOnSlot || AttackTarget is not { } target
 			|| target.DistanceToPlayer() > knife.Info.Range
 			|| (!StunWatch.CanStillBeStunned(target) && !ActionTooltip.IgnoresStunResistance(stun.ID))
 			|| target.HasStatus(false, StatusHelper.StunStatus))
@@ -286,7 +286,7 @@ public sealed partial class BLU_Reborn
 	/// </summary>
 	private bool KnightsTourCanBegin(IBaseAction opener, IBaseAction payoff, float best)
 	{
-		if (!payoff.Info.IsOnSlot || opener.Target.Target is not { } target
+		if (!payoff.Info.IsOnSlot || !Presses(payoff) || opener.Target.Target is not { } target
 			|| OwnHitWatch.Resists(target, StatusID.Bind) || OwnHitWatch.Resists(target, StatusID.Slow)
 			|| MaskedCarnivaleHelper.LostOn(target, CarnivaleControl.Bind) || MaskedCarnivaleHelper.LostOn(target, CarnivaleControl.Slow)
 			|| !ActionTooltip.TryControlledPotency(opener.ID, out var raised) || !ActionTooltip.TryPotencyOn(opener.ID, 1, out var plain))

@@ -354,7 +354,7 @@ public sealed partial class GNB_Reborn : GunbreakerRotation
 			}
 
 			// Double Down asks for No Mercy, so where Gnashing Fang does not start in the pack, only Fated Circle can open it (A1538).
-			if ((!DoubleDownPvE.EnoughLevel || (!ReignOfBeastsPvE.EnoughLevel && !GnashingFangStartsIn(EnemiesAroundMe())))
+			if ((!Presses(DoubleDownPvE) || (!ReignOfBeastsPvE.EnoughLevel && !GnashingFangStartsIn(EnemiesAroundMe())))
 				&& nextGCD.IsTheSameTo(false, (ActionID)FatedCirclePvE.ID))
 			{
 				return true;
@@ -566,7 +566,7 @@ public sealed partial class GNB_Reborn : GunbreakerRotation
 				// Condition 4: No Mercy comes back only after the last boss falls. The cartridges go, but the one Gnashing
 				// Fang needs stays while it still comes back in time.
 				(AmmoComboStep == 0 && SavedForNothing(NoMercyPvE)
-					&& (!GnashingFangPvE.EnoughLevel || Ammo > GnashingFangPvE.Action.PrimaryCostValue || SavedForNothing(GnashingFangPvE)))
+					&& (!Presses(GnashingFangPvE) || Ammo > GnashingFangPvE.Action.PrimaryCostValue || SavedForNothing(GnashingFangPvE)))
 				)
 			{
 				return true;
