@@ -653,7 +653,8 @@ internal static class TankbusterTable
 			return 0f;
 		}
 
-		var unmitigated = target.CarriesVulnerabilityUp() && reading.UnderVulnerability > 0f
+		// The same statuses that sorted the measurement (CarriedVulnerability).
+		var unmitigated = target.CarriesTankbusterVulnerability() && reading.UnderVulnerability > 0f
 			? reading.UnderVulnerability
 			: reading.Unmitigated;
 		return unmitigated * MitigationFactor(actionId, target, attacker) / ((1f + MaxHpRaise(target)) * HpPool(target));

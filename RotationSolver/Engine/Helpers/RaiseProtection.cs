@@ -126,10 +126,13 @@ internal static class RaiseProtection
 	// A1377). A first cast still counts as avoidable: what only cover saves from has the same large shape.
 	private static readonly HashSet<uint> _survived = [];
 
-	/// <summary>Notes that <paramref name="actionId"/> hit the player for <paramref name="share"/> of his maximum HP.</summary>
+	/// <summary>
+	/// Notes that <paramref name="actionId"/> hit the player for <paramref name="share"/> of his maximum HP. The share is what
+	/// the game reports, the part behind his barrier, so his HP alone tell whether he survived it (A1563).
+	/// </summary>
 	internal static void NoteHitOnPlayer(uint actionId, float share)
 	{
-		if (Player.Object is { IsDead: false } player && share * player.MaxHp < player.CurrentHp + player.GetObjectShield())
+		if (Player.Object is { IsDead: false } player && share * player.MaxHp < player.CurrentHp)
 		{
 			_ = _survived.Add(actionId);
 		}

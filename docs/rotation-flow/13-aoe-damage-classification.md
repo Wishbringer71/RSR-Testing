@@ -624,7 +624,7 @@ Gegnerliste allein allen vier Fragen unsichtbar.
   nächste Punkt.
 - *Ungelistet und unausweichlich* (A1377): Ein ungelisteter Cast hält Limit Break, Kanal und die Sperre der Bewegung nicht
   mehr auf, wenn zwei Bedingungen zusammen gelten:
-  - *Er traf den Spieler in dieser Sitzung schon, ohne ihn zu töten.* Das ersetzt den Beleg, den sonst die Liste gibt.
+  - *Er traf den Spieler in dieser Sitzung schon, ohne ihn zu töten:* Der gemeldete Betrag, der Teil hinter der Barriere, lag unter seinen LP. Das ersetzt den Beleg, den sonst die Liste gibt.
     Beim ersten Auftreten wird gewartet: Eine Fläche, vor der nur ein Sichtschutz rettet, hat dieselbe große Form.
   - *Niemand kommt mehr hinaus.* Die Form ist ein Kreis, und der Weg bis zu seinem Rand ist länger, als der Spieler in der
     Restzeit läuft (Geschwindigkeit wie in der Fallreihenfolge, von BossModReborn oder gemessen); oder das Blatt nennt
@@ -1793,7 +1793,7 @@ rechnen für Tanks (A312). Form (`TankbusterReading`), Revision über Spielversi
   nächsten Raidwide, nimmt er dort mehr.
 - *Wer sie liest:* `DataCenter.AimedHitLeaves` für ein Mitglied, das kein Tank ist und auf das ein Gegner einen
   gemessenen Zauber wirkt: vorhergesagter Anteil = gelernter Wert (unter Verwundbarkeit, wenn er eine trägt und sie
-  gemessen ist) mal der jetzt stehenden Minderung, geteilt durch die Vergrößerung der Maximal-LP; was bleibt =
+  gemessen ist; als solche zählt wie bei der Messung auch die Resistenzsenkung, die ein Tankbuster des Gebiets hinterließ) mal der jetzt stehenden Minderung, geteilt durch die Vergrößerung der Maximal-LP; was bleibt =
   vorhergesagte effektive LP minus Anteil. Mindern lohnt nach demselben Urteil wie die Hilfe für einen gemessenen
   Tankbuster (`TankbusterHelp.MeasuredHitCallsForNoHelp`): ab dem Anteil eines großen Schildes
   (`LargestStatedBarrierShare`), oder wenn er unter der Einzelheilungslinie (`HealthSingleSpell`) bliebe. Ein Wert, den

@@ -287,7 +287,7 @@ internal static class DotOnParty
 			var window = Math.Min(hotSeconds, left);
 			var dotTicks = (int)Math.Ceiling(member.DotTicksBetween(0f, window));
 
-			// The heals over time on him, from any source, at the size of what ticked within the last tick's time - for
+			// The heals over time on him, from any source, at the size of what still ticks - for
 			// as long as all of them run: once the first ends, that size is no longer what comes.
 			var hotLeft = float.MaxValue;
 			var anyHot = false;
@@ -310,7 +310,7 @@ internal static class DotOnParty
 			var hotTick = 0u;
 			if (anyHot)
 			{
-				// One that has not ticked within one tick's time was laid just now: its size is not known yet, so he
+				// One whose tick is overdue (StillTicks) or never came was laid just now: its size is not known yet, so he
 				// waits for its first tick instead of drawing a second one on top.
 				hotTick = HotNow(member.EntityId, now);
 				if (hotTick == 0)
@@ -525,13 +525,13 @@ internal static class DotOnParty
 		}
 	}
 
-	// What ticked on him within the last tick's time: the aggregated tick and each ground effect's; 0 where none did.
+	// What still ticks on him, by the bound a healing area counts by, so one that counts always has its size: the aggregated tick and each ground effect's; 0 where none did.
 	private static uint HotNow(uint entityId, DateTime now)
 	{
 		var sum = 0u;
 		foreach (var (key, tick) in _hot)
 		{
-			if (key.Member == entityId && (now - tick.At).TotalMilliseconds <= DotTickTracker.TickMs)
+			if (key.Member == entityId && StillTicks(tick, now))
 			{
 				sum += tick.Amount;
 			}

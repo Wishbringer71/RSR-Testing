@@ -14,12 +14,15 @@ internal static class StatusCountdown
 	// the server named the time left in between - 4.86 to 2.19 s - and it was gone after a fifth of each (22.12.2026).
 	private const float HurriedPace = 5f;
 
+	// By its source too: the same status laid by two enemies stands twice, each with its own parameter and time.
+	private readonly record struct Laid(uint Status, uint Source);
+
 	private readonly record struct Hurried(DateTime From, float Shown, DateTime Due);
 
-	private static readonly Dictionary<uint, (ushort Param, float Shown)> _before = [];
-	private static readonly Dictionary<uint, Hurried> _hurried = [];
-	private static readonly HashSet<uint> _worn = [];
-	private static readonly List<uint> _gone = [];
+	private static readonly Dictionary<Laid, (ushort Param, float Shown)> _before = [];
+	private static readonly Dictionary<Laid, Hurried> _hurried = [];
+	private static readonly HashSet<Laid> _worn = [];
+	private static readonly List<Laid> _gone = [];
 
 	// Statuses that outlasted the reckoned moment: their shown time counts again until the plugin is loaded anew.
 	private static readonly HashSet<uint> _ordinary = [];
@@ -30,7 +33,7 @@ internal static class StatusCountdown
 	internal static float Left(in GameStatus status)
 	{
 		_ = _followed.Value;
-		return _hurried.TryGetValue(status.StatusId, out var hurried)
+		return _hurried.TryGetValue(new Laid(status.StatusId, status.SourceObject.ObjectId), out var hurried)
 			? Math.Min(status.RemainingTime, Math.Max(0f, (float)(hurried.Due - DateTime.Now).TotalSeconds))
 			: status.RemainingTime;
 	}
@@ -50,50 +53,51 @@ internal static class StatusCountdown
 				continue;
 			}
 
-			_ = _worn.Add(id);
-			if (_before.TryGetValue(id, out var before) && before.Param != status.Param && !_ordinary.Contains(id)
+			var laid = new Laid(id, status.SourceObject.ObjectId);
+			_ = _worn.Add(laid);
+			if (_before.TryGetValue(laid, out var before) && before.Param != status.Param && !_ordinary.Contains(id)
 				&& status.RemainingTime <= before.Shown + Math.Max(0f, TankbusterForecast.RoundTrip) && ParamSaysNothingElse(id))
 			{
-				_hurried[id] = new Hurried(now, status.RemainingTime, now.AddSeconds(status.RemainingTime / HurriedPace));
+				_hurried[laid] = new Hurried(now, status.RemainingTime, now.AddSeconds(status.RemainingTime / HurriedPace));
 				DefenseTrace.Line($"countdown sped up: status #{id} laid anew with parameter {before.Param} -> {status.Param},"
 					+ $" {status.RemainingTime:F1} s shown, due in {status.RemainingTime / HurriedPace:F1} s");
 			}
 
-			_before[id] = (status.Param, status.RemainingTime);
+			_before[laid] = (status.Param, status.RemainingTime);
 		}
 
 		_gone.Clear();
-		foreach (var id in _before.Keys)
+		foreach (var laid in _before.Keys)
 		{
-			if (!_worn.Contains(id))
+			if (!_worn.Contains(laid))
 			{
-				_gone.Add(id);
+				_gone.Add(laid);
 			}
 		}
 
-		foreach (var id in _gone)
+		foreach (var laid in _gone)
 		{
-			_ = _before.Remove(id);
-			if (_hurried.Remove(id, out var ended))
+			_ = _before.Remove(laid);
+			if (_hurried.Remove(laid, out var ended))
 			{
-				DefenseTrace.Line($"countdown sped up: status #{id} gone {(now - ended.From).TotalSeconds:F1} s after, reckoned {(ended.Due - ended.From).TotalSeconds:F1} s");
+				DefenseTrace.Line($"countdown sped up: status #{laid.Status} gone {(now - ended.From).TotalSeconds:F1} s after, reckoned {(ended.Due - ended.From).TotalSeconds:F1} s");
 			}
 		}
 
 		_gone.Clear();
-		foreach (var (id, hurried) in _hurried)
+		foreach (var (laid, hurried) in _hurried)
 		{
 			if ((now - hurried.Due).TotalSeconds > DataCenter.DefaultGCDTotal)
 			{
-				_gone.Add(id);
+				_gone.Add(laid);
 			}
 		}
 
-		foreach (var id in _gone)
+		foreach (var laid in _gone)
 		{
-			_ = _hurried.Remove(id);
-			_ = _ordinary.Add(id);
-			DefenseTrace.Line($"countdown not sped up: status #{id} still lies a GCD after the reckoned moment - its shown time counts from now on");
+			_ = _hurried.Remove(laid);
+			_ = _ordinary.Add(laid.Status);
+			DefenseTrace.Line($"countdown not sped up: status #{laid.Status} still lies a GCD after the reckoned moment - its shown time counts from now on");
 		}
 
 		return true;

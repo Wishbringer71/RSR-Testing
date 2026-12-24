@@ -28,9 +28,6 @@ Code-Review; was diese finden, kommt wieder hierher und in dieselbe Reihenfolge,
 
 ## Defekte
 
-### Kleinere Lesefehler der Helfer · N
-Verwundbarkeit eines Nicht-Tanks (`TankbusterTable.cs`), überlebter Treffer hinter Barriere (`RaiseProtection.cs`), Marker zweimal in Folge (`TankbusterMarkerWatch.cs`), Tankbusterliste je Gegner (`LearnedSources.cs`), gemerkte Potenz des Mönchs (`ActionTooltip.cs`), verlassene Heilfläche (`DotOnParty.cs`), Restzeit 0 im ersten Bild (`StatusHelper.Lasting.cs`), doppelter Status (`StatusCountdown.cs`). *Konzept:* 13, 07, 03.
-
 ### Loom auf Befehl, Asylum in Bewegung, Ausweg bei Stillstand · N
 „Move Forward“ löst Loom ohne Gegner im Kegel nicht aus; „Asylum … while moving“ tut ab Werk nichts; der Ausweg zieht eine von Hand gedrückte Aktion vor. *Konzept:* 03.
 

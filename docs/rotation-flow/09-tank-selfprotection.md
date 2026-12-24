@@ -846,7 +846,7 @@ kommen `share_1` und der Sammelmarker aus San d'Oria: The Second Walk dazu. Die 
   Treffer folgte. Das gilt nur, wo der nächste Treffer wieder ins Fenster fällt („Wie lange ein Marker gilt“ in diesem
   Abschnitt, *Restrisiko*). Hat RSR dagegen schon gelernt, welcher Treffer dem Marker im Gebiet folgt, listet ihn erst
   ein zweiter Fehlschlag in Folge (A1322): Der erste wird am gelernten Treffer vermerkt, und jeder Treffer löscht den
-  Vermerk. Grund: Von 460 Tankbustermarkern in 27 Mitschnitten blieben 39 ohne Treffer, fast alle von Pfaden, denen
+  Vermerk, auch einer, der als Angriff auf alle nicht als Treffer des Markers gelernt wird. Grund: Von 460 Tankbustermarkern in 27 Mitschnitten blieben 39 ohne Treffer, fast alle von Pfaden, denen
   sonst einer folgt [Schätzung: Phasenwechsel, abgebrochener Zauber, Tod des Bosses]; listete schon einer, bekäme der Markierte
   beim nächsten Auftreten keine Abwehr, die nur am Marker hängt, in Savage oder Extreme ein ungeminderter Tankbuster.
   *Verworfen:* einen einmal bestätigten Pfad nie zu listen – fremder Schaden im Fenster hielte einen Marker ohne

@@ -457,7 +457,7 @@ und aus derselben Quelle eben auf sein Ende zulaufen sehen; dann ist er abgelauf
   unbegrenzt Zeit; eine Heilung über Zeit lief ohne Ende, und die Schwelle des Mitglieds blieb gesenkt; eine ausgelaufene Verwundbarkeit auf dem Co-Tank
   löste Herausforderung aus.
 - *Woran RSR es erkennt:* Liest es eine Restzeit von höchstens einem GCD, merkt es sich den Zeitpunkt des Endes je Träger, Status und Quelle.
-  0 s heißt abgelaufen von diesem Zeitpunkt an und höchstens einen GCD lang; danach ist die Nachricht des Servers da oder der Status neu und endlos.
+  0 s heißt abgelaufen von diesem Zeitpunkt an, ein Bild Abstand zwischen der Uhr des Spiels und der des Rechners eingerechnet, und höchstens einen GCD lang; danach ist die Nachricht des Servers da oder der Status neu und endlos.
 - *Verworfen:* (1) Das Blattfeld `IsPermanent`: In 27 Mitschnitten liefen 46 Status nur endlos, die es nicht nennt, und 34 nur befristet, die
   es nennt. (2) Je Status-Id merken, ob er je befristet war: 14 Status kamen in beiden Arten vor, darunter Betäubung und
   Schwäche. (3) 0 s überall als abgelaufen: Jeder endlose Status, etwa eine Tankhaltung, gälte als fehlend.
@@ -502,7 +502,8 @@ ablaufen sehen, bedeutet null dagegen „jetzt fällig“, und die Sperre hält,
 
 *Beschleunigte Frist* (A1352). Setzt das Spiel einen laufenden Status auf dem Spieler mit anderem Zusatzwert neu, ohne
 seine Restzeit zu verlängern, läuft er fünfmal so schnell ab, wie seine Anzeige sagt. RSR rechnet ab diesem Augenblick mit
-einem Fünftel der gezeigten Restzeit; das gilt für jede Regel, die nach dem Ablauf eines Status auf dem Spieler fragt:
+einem Fünftel der gezeigten Restzeit. Verglichen wird je Status und Quelle, damit derselbe Status zweier Gegner nicht als neu gesetzt gilt (die Quelle blieb bei
+24 von 24 Trägern dieselbe). Das gilt für jede Regel, die nach dem Ablauf eines Status auf dem Spieler fragt:
 Stillhalten, Blick („Umkehrung und Auge zur Laufzeit“), Zwangsmarsch und die Freigabe der Bewegungssperre.
 - *Messung* (Mitschnitt vom 22.12.2026, Euphrosyne, Althyk und Nymeia): Spinnrad legt „Arcane Fever“ mit 20 s und
   Zusatzwert 0. Knapp 12 s später endet Zeit und Gezeiten, und der Status kommt mit 7,98 s und Zusatzwert 0x28 neu; bei

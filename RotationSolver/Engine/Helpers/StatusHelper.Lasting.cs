@@ -1,3 +1,4 @@
+using ECommons.DalamudServices;
 using GameStatus = FFXIVClientStructs.FFXIV.Client.Game.Status;
 
 namespace RotationSolver.Engine.Helpers;
@@ -43,7 +44,10 @@ public static partial class StatusHelper
 			return left;
 		}
 
-		return _runsOut.TryGetValue(laid, out var end) && now >= end && (now - end).TotalSeconds <= gcd ? 0f : float.MaxValue;
+		// The game counts down by its frames, this moment is the computer's clock: the first 0 can come up to a frame before it.
+		return _runsOut.TryGetValue(laid, out var end) && end - now <= Svc.Framework.UpdateDelta && (now - end).TotalSeconds <= gcd
+			? 0f
+			: float.MaxValue;
 	}
 
 	private static void ForgetRunOut(DateTime now, float gcd)

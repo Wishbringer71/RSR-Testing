@@ -9,6 +9,9 @@ internal static class LearnedSources
 {
 	private static readonly Dictionary<uint, LearnedSource> _seen = [];
 
+	// Counts what changes _seen: an action seen again under another enemy or in another area leaves its size as it was.
+	private static int _seenVersion;
+
 	/// <summary>An enemy used an action: at its landing, or where a sleep stopped it and it never lands.</summary>
 	internal static void Note(uint action, IBattleChara enemy)
 	{
@@ -20,7 +23,14 @@ internal static class LearnedSources
 			name = known.Enemy;
 		}
 
-		_seen[action] = new LearnedSource(name, area);
+		var source = new LearnedSource(name, area);
+		if (_seen.TryGetValue(action, out var before) && before == source)
+		{
+			return;
+		}
+
+		_seen[action] = source;
+		_seenVersion++;
 	}
 
 	/// <summary>Enemy and area of an action, null where it was not seen since they are recorded.</summary>
@@ -55,7 +65,7 @@ internal static class LearnedSources
 			stored = OtherConfiguration.LearnedActionSources.Count;
 		}
 
-		var key = (wanted, measured, stored, _seen.Count);
+		var key = (wanted, measured, stored, _seenVersion);
 		if (_tankbustersFor == key)
 		{
 			return _tankbusters;

@@ -195,7 +195,14 @@ internal static partial class TankbusterMarkerWatch
 	{
 		if (watch.HitAction == 0)
 		{
-			return false;
+			// Only a party-wide action hit: nothing to learn from it, yet the marker did not miss twice in a row (A1322, A1563).
+			if (!DataCenter.TryGetMarkerHit(watch.Key, out var known) || !known.Missed)
+			{
+				return false;
+			}
+
+			known.Missed = false;
+			return true;
 		}
 
 		var changed = OtherConfiguration.MeasureMarkerHit(watch.Key, watch.HitAction, watch.HitDelay, out var refuted);

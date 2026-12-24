@@ -43580,6 +43580,33 @@ laufende Rotation und die des Inhalts lesen ihre Optionen gleich danach. (3) Let
 
 *Prüfgrad:* Compile; `settingscheck` prüft sechs Texte am fertigen Plugin; im Spiel nicht beobachtet.
 
+### A1563 · Acht Lesefehler der Helfer aus dem Code-Review (24.12.2026)
+
+*Befund* (je am Code bestätigt), mit der Wirkung im Kampf und der Behebung:
+- *Gezielter Zauber auf einen Nicht-Tank* (`TankbusterTable`, eigener Fehler A1379): Gemessen wurde „unter Verwundbarkeit“ auch bei einer Resistenzsenkung, die ein
+  Tankbuster hinterließ, gelesen nur bei einer Verwundbarkeit. Der Treffer war zu klein vorhergesagt, die Abwehr des Mitglieds blieb zu. Jetzt dieselben Status.
+- *Überlebter Treffer* (`RaiseProtection`, eigener Fehler A1377): Der gemeldete Betrag enthält den Teil nicht, den die Barriere schluckt, verglichen wurde mit LP und
+  Barriere. Ein tödlicher Treffer konnte als überlebt gelten, und Limit Break oder Kanal warteten beim nächsten Mal nicht. Jetzt nur gegen die LP.
+- *Marker ohne Treffer* (`TankbusterMarkerWatch`, eigener Fehler A1322): Traf nur ein Angriff auf alle, blieb der Vermerk des Fehlschlags stehen; der nächste
+  Fehlschlag galt als zweiter in Folge, und der Markierte bekam einmal keine Abwehr. Jetzt löscht jeder Treffer den Vermerk.
+- *Tankbuster eines Gegners* (`LearnedSources`, eigener Fehler A1367): Die Liste wurde nur neu gelesen, wenn eine Zahl sich änderte. Wechselte eine Aktion nur
+  Gegner oder Gebiet, rechnete der Tankwechsel mit der alten. Jetzt zählt jede Änderung.
+- *Potenz des Mönchs* (`ActionTooltip`, eigener Fehler A963): Erste und höchste Zahl desselben Musters teilten sich einen Speicherplatz; wer zuerst fragte, bestimmte beide.
+  Tigerpeitschenhieb zählte dann mit 460 statt 520 oder umgekehrt, und die Solar-Folge lief in anderer Reihenfolge.
+- *Verlassene Heilfläche* (`DotOnParty`, eigener Fehler A1521): Eine Fläche galt anderthalb Takte lang, ihre Stärke nur einen. Dazwischen ließ RSR das Mitglied bei
+  der Heilung gegen einen Schaden über Zeit aus, bis 1,5 s. Jetzt dieselbe Frist.
+- *Restzeit 0 im ersten Bild* (`StatusHelper.Lasting`, eigener Fehler A1542): Das Spiel zählt in Bildern, RSR nach der Uhr; die erste Null konnte vor dem errechneten Ende
+  liegen, und der Status galt ein Bild lang als endlos. Jetzt zählt ein Bild Abstand mit.
+- *Derselbe Status von zwei Gegnern* (`StatusCountdown`, eigener Fehler A1352): RSR verglich beide miteinander und konnte einen für beschleunigt halten. Jetzt je Quelle.
+  *Messung:* Bei der beschleunigten Frist blieb die Quelle in 24 von 24 Fällen dieselbe; derselbe Status von zwei Gegnern mit verschiedenem Zusatzwert kam in 28 Mitschnitten 29-mal vor,
+  immer „Erhöhte Verwundbarkeit“, wo der Zusatzwert Stapel zählt und die Regel nicht greift. Im Kampf damit ohne beobachteten Fall.
+
+*Kein Defekt* (Code-Review, Teil 3): Dass der eigene Marker nur mit einem Treffer oder dem Kampfende endet, ist in Konzept 03 mit Preis abgewogen (A1338: 562 von 687 Markern mit Treffer binnen 25 s).
+
+*Preis:* Ein Mitglied, das eine Heilfläche verlässt, gilt bis zu 1,5 s länger als geheilt; ohne neuen Tick endet das wie bei der Fläche selbst.
+
+*Prüfgrad:* am Code gelesen, Compile; die Quelle der Frist am Mitschnitt; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

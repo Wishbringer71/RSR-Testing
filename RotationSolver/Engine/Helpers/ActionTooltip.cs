@@ -20,7 +20,7 @@ namespace RotationSolver.Engine.Helpers;
 internal static partial class ActionTooltip
 {
 	private static readonly Dictionary<(uint ActionId, int Level), string> _texts = [];
-	private static readonly Dictionary<(Regex Pattern, uint ActionId, int Level), float> _statedFigures = [];
+	private static readonly Dictionary<(Regex Pattern, uint ActionId, int Level, bool Highest), float> _statedFigures = [];
 	private static readonly object _gate = new();
 
 	private static readonly Regex StatedComboPotency = new(@"Combo Potency: (?<value>\d[\d,]*)", RegexOptions.Compiled);
@@ -508,7 +508,7 @@ internal static partial class ActionTooltip
 	// from a text that exists is kept, so an empty text before the sheets load is asked again.
 	private static bool TryStatedKept(uint actionId, Regex pattern, out float value)
 	{
-		var key = (pattern, actionId, DataCenter.PlayerSyncedLevel());
+		var key = (pattern, actionId, DataCenter.PlayerSyncedLevel(), false);
 		lock (_gate)
 		{
 			if (_statedFigures.TryGetValue(key, out var known))
@@ -583,7 +583,7 @@ internal static partial class ActionTooltip
 	// The highest figure a pattern matches in the text, kept like TryStatedKept.
 	private static bool TryStatedHighestKept(uint actionId, Regex pattern, out float value)
 	{
-		var key = (pattern, actionId, DataCenter.PlayerSyncedLevel());
+		var key = (pattern, actionId, DataCenter.PlayerSyncedLevel(), true);
 		lock (_gate)
 		{
 			if (_statedFigures.TryGetValue(key, out var known))
