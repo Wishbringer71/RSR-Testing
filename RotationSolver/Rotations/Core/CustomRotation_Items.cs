@@ -329,7 +329,7 @@ public partial class CustomRotation
 		// before the tincture's burst (A1453). The potion against a tankbuster still goes, and the one ahead of a fall no
 		// healer prevents: a death costs more damage than the tincture brings. The potions of Eureka and the deep
 		// dungeons are never ordinary here and keep their own recast (cooldown group 60), so they are not held.
-		if (bestIsOrdinary && CostsTheTincture(best!, tinctureDue) && !FallsBeforeTheNextWeave() && !DataCenter.IsHostileCastingTankBusterAtMe && !DataCenter.BMRTankbusterReachesPlayer)
+		if (best != null && bestIsOrdinary && CostsTheTincture(best, tinctureDue) && !FallsBeforeTheNextWeave() && !DataCenter.IsHostileCastingTankBusterAtMe && !DataCenter.BMRTankbusterReachesPlayer)
 		{
 			best = null;
 		}

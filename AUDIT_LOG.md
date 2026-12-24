@@ -43429,6 +43429,21 @@ Befunden mit Wirkung im Kampf.
 *Leere `catch`:* zehn, gelesen, keiner verschluckt einen Fehler, von dem eine Entscheidung im Kampf abhängt, ohne Meldung.
 *Prüfgrad:* Compiler, Musterdurchgang, Lesung.
 
+### A1554 · Heiltrank wartet auf die Phönixfeder: die Fähigkeitenwahl brach ab (24.12.2026)
+
+*Befund* (Code-Review, Teil 5; am Code bestätigt): Wartet der Heiltrank auf die Phönixfeder, ist kein Trank mehr gewählt. Die nächste Zeile fragte
+trotzdem nach dessen Wiederverwendung, weil „gewöhnlicher Trank“ weiter galt, und warf eine Ausnahme. `Invoke` fängt sie und gibt nichts zurück.
+Voraussetzungen: „Hold HP and MP potions for the tincture“ an (ab Werk aus), Fälligkeit der Tinktur bekannt, ein Toter für die Phönixfeder, der
+Spieler unter der Trankschwelle, kein Tankbuster auf ihn. *Im Kampf:* Solange die Lage anhält, gehen nur GCDs; Schadensfähigkeiten, Abwehr hinter
+dieser Zeile und Manatrank fallen aus. Eigener Fehler aus A1453: Dort las die Zeile den Trank zum ersten Mal.
+
+*Behoben:* Die Prüfung läuft nur, wenn ein Trank gewählt ist. *Preis:* keiner.
+
+*Klasse:* unterdrückte Null-Warnungen im Fork-Code durchgesehen, soweit die Zeile selbst sie zeigt: keine zweite, bei der eine Zeile davor den Wert
+wegnimmt.
+
+*Prüfgrad:* Compile, am Code; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

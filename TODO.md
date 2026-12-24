@@ -28,6 +28,36 @@ Code-Review; was diese finden, kommt wieder hierher und in dieselbe Reihenfolge,
 
 ## Defekte
 
+### Gemeldeter Schaden wird im Landungsbild doppelt abgezogen · N
+`TargetUpdater.cs` liest die Meldungen erst nach den Regeln, die sie brauchen. *Konzept:* 13.
+
+### Aktion auf dich selbst prüft den stehenden Status nicht · N
+Zweite Ladung Oblation auf die laufende erste, Eukrasian Diagnosis in Kampfpausen immer wieder auf dich. `ActionTargetInfo.cs`. *Konzept:* 10, 14.
+
+### Rotationen warten weiter auf Aktionen, die RSR nicht drückt · N
+Paladin (Imperator ohne Fight or Flight), Mönch (Perfect Balance), Rotmagier (Acceleration), Tänzer (Devilment), Ninja (Assassinate vor Suiton), Gelehrter (Recitation ohne Adloquium), Blaumagier (Lucid Dreaming, Partnerzauber). *Konzept:* 14.
+
+### Riddle of Fire und Trick Attack gehen bei ausgeschaltetem Burst · N
+Mönch und Ninja. *Konzept:* 14.
+
+### Himmlischer Schild sperrt alles, auch wenn er weg ist · N
+`EncounterGuard.cs`, Orbonne. Dazu eine Protokollzeile je Bild bei zwei Rittern. *Konzept:* 03.
+
+### „Heilung bewirkt nichts“ aus einer kleinen Heilung · N
+`HealReduction.cs`: Der Träger eines Heildebuffs fällt aus der Heilzielwahl, wenn nur eine schwache Heilung ihn traf. *Konzept:* 07.
+
+### Mehrere Pomander oder Steine schieben den nächsten GCD · N
+`DeepDungeonPomanders.cs`. *Konzept:* 23.
+
+### Wiederherstellen einer Sicherung setzt alles zurück oder wirkt erst nach Jobwechsel · N
+`ConfigStore.cs`, `Configs.cs`; dazu alte Listensicherungen, die niemand liest. *Konzept:* 24.
+
+### Kleinere Lesefehler der Helfer · N
+Verwundbarkeit eines Nicht-Tanks (`TankbusterTable.cs`), überlebter Treffer hinter Barriere (`RaiseProtection.cs`), Marker zweimal in Folge (`TankbusterMarkerWatch.cs`), Tankbusterliste je Gegner (`LearnedSources.cs`), gemerkte Potenz des Mönchs (`ActionTooltip.cs`), verlassene Heilfläche (`DotOnParty.cs`), Restzeit 0 im ersten Bild (`StatusHelper.Lasting.cs`), doppelter Status (`StatusCountdown.cs`). *Konzept:* 13, 07, 03.
+
+### Loom auf Befehl, Asylum in Bewegung, Ausweg bei Stillstand · N
+„Move Forward“ löst Loom ohne Gegner im Kegel nicht aus; „Asylum … while moving“ tut ab Werk nichts; der Ausweg zieht eine von Hand gedrückte Aktion vor. *Konzept:* 03.
+
 ## Offene Arbeit
 
 ## Technische Schuld

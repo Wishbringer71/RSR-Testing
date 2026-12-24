@@ -1463,6 +1463,8 @@ merklich schneller zu beenden; sie kostet Geld, und sie für einen gewöhnlichen
   - *Trotz der Option geht ein Heiltrank* gegen einen Tankbuster auf den Spieler und, wenn kein Heiler lebt, sobald die
     vorhergesagten LP vor dem nächsten Webfenster null erreichen: Ein Tod kostet mehr Schaden, als die Tinktur bringt, also
     spricht auch die Schadensabwägung für ihn.
+  - *Der Trank wartet schon auf die Phönixfeder* (A1554): Dann ist keiner mehr gewählt, und die Option hat nichts zu prüfen. Fragt sie
+    trotzdem nach seiner Wiederverwendung, bricht die Wahl der Fähigkeiten ab, und im Kampf gehen nur noch GCDs, bis der Tote steht.
   - *Optionen:* (0) Halten, solange die Tinktur bereit ist: Im Zwei-Minuten-Zyklus kommt der nächste Burst dann meist
     spätestens 60 s später (Tinktur bei 0, frei ab 5:00, Burst 6:00), und jeder Trank schöbe sie hinaus. Falsch wird das, wo
     die bereite Tinktur auf den Burst bei 2:00 wartet („Opener oder später“, „In der Lernphase“): Dann hielte die Option
