@@ -78,13 +78,6 @@ die sonst verfiele; das gehört in dieselbe Frage. Im Kampf: nach einem Rudel ke
 Vorlage an ihn nach dem Loop (Problem, Empfehlung, Begründung, Plateau), nach Abarbeitung des TODO. Konzept 01,
 Beastmaster, W5.
 
-### Heiler: Ein DoT vor seiner Zeit – MP statt Restzeit, Gelehrter · N
-
-Die Grenze R ≤ D/2 trennt nicht nach dem MP-Bedarf: Ohne Knappheit bleibt im Laufen ein GCD leer (Astrologe bis 135
-Potenz), bei Knappheit gehen 400 MP für höchstens einen Füller, die der Heilung fehlen; der Gelehrte wendet die Regel
-nicht an (höchstens rund 70 Potenz je Lauf-GCD). Nächster Schritt: Loop zum MP-Stand gegen den Bedarf als Maß, gegen
-Konzept 07 und 11. Konzept 03, C6, „Ein DoT vor seiner Zeit“.
-
 ### Tinktur: Ruf der Rotationen in jeder Burstphase unbelegt · N
 
 Ruft eine Rotation `UseBurstMedicine` nur im Opener, kommt die zweite Tinktur eines High-End-Kampfs nie, und die

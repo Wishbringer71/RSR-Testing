@@ -42529,6 +42529,12 @@ nächste sofort; er nimmt zuerst GCDs, die die Rotation seit dem Laden selbst ge
 Bedingung der Rotation; der Ausweg griff außerhalb der 31 Lichtstrom-Fälle fünfmal. *Berichtigt:* Der Beastmaster stand am 21.11.2026 ohne Horn, das ist eine Fähigkeit; der Ausweg hätte daran nichts geändert. *Preis:* Ein Schalter, der erst nach einer Wahl ausgeschaltet wird, zählt bis zum nächsten Laden nicht. *Prüfgrad:* Code,
 Compile; nicht beobachtet.
 
+### A1450 · Heiler: der DoT vor seiner Zeit nach dem MP-Stand, Gelehrter einbezogen (24.12.2026)
+
+*Defekt:* Im Laufen ging der frühe DoT nur in der zweiten Hälfte seiner Laufzeit, gleich ob die MP reichten: Mit voller Leiste blieb der GCD leer (Astrologe bis 135 Potenz), bei knappen MP gingen 400 MP für höchstens einen Füller. Der Gelehrte wandte die Regel nicht an. *Messung* (30 Mitschnitte): unter 6000 MP standen
+Astrologen in 7 %, Weißmagier in 10 %, Weise in 14 %, Gelehrte in 16 % der Meldungen, der eigene Weißmagier in 1,7 %. *Geändert:* Er geht, wenn sein Ertrag mindestens so groß ist wie der verbrauchte Teil der Spanne zwischen voller Leiste und der Linie für Lucid Dreaming; unter der Linie nie. Beim Gelehrten geht Biolysis früh, wo sie mehr
+bringt als Ruin II (letzte rund 9 s, höchstens 70 Potenz). *Preis:* Zwischen Linie und voller Leiste bleibt ein GCD leer, solange der DoT frisch ist; die frühe Dia des Weißmagiers folgt weiter ihrer Option. *Prüfgrad:* Messung der MP, Code, Compile; nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

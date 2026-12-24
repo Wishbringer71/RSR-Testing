@@ -18,6 +18,11 @@ are not reconstructed here.
 `CustomRotation.AreaDefenseStretched` (and `TankAreaDefenseStretched` with it) also lets the rest of the area defense go
 when the announced hit takes at least what a large shield absorbs, as measured. Before, only danger to a member ended it.
 
+### Changed in RotationSolver: `CustomRotation.DotWorthWhileCastBlocked` takes no filler
+
+`DotWorthWhileCastBlocked(dot, target)` weighs what an early refresh saves against the MP the healer has spent; the MP of the
+filler no longer count. Drop the second argument of the call. With a full MP bar it now answers true at any time left.
+
 ### New in RotationSolver: `ActionTooltip.CareKind.Amplify`
 
 `ActionTooltip.CareOf` answers `Amplify` for an action that only strengthens a heal to come (Zoe, Krasis, Soteria, Synastry,

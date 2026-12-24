@@ -108,43 +108,55 @@ public partial class CustomRotation
 	/// <summary>
 	/// Whether a damage over time on <paramref name="target"/> is worth putting on again before it is due, because no spell
 	/// with a cast time can start (<see cref="CastStartBlocked"/>) and the GCD would otherwise stay empty. With R seconds left
-	/// of its duration D it pushes the next refresh back by D - R and so saves that share of a later filler; its MP net of
-	/// the saved refresh is the share R / D. That pays per MP at least as well as the filler while
-	/// R &lt;= D * fillerMp / (fillerMp + dotMp), on a target that outlives R. It yields while the filler heal would heal,
-	/// which only runs when no attack does (concept 03, "C6").
+	/// of its duration D it pushes the next refresh back by D - R and so saves the share (D - R) / D of a later filler, for
+	/// the MP of a whole GCD. It goes while that share is at least the share of the MP between a full bar and Lucid
+	/// Dreaming's line the healer has spent: with a full bar always, at the line never (A1450). It yields while the filler
+	/// heal would heal, which only runs when no attack does (concept 03, "Ein DoT vor seiner Zeit").
 	/// </summary>
 	/// <param name="dot">The damage over time, with its <see cref="ActionSetting.Dot"/> duration and target statuses.</param>
-	/// <param name="filler">The GCD it replaces when standing, for its MP.</param>
 	/// <param name="target">The enemy it would go on.</param>
-	protected static bool DotWorthWhileCastBlocked(IBaseAction dot, IBaseAction filler, IBattleChara? target)
+	protected static bool DotWorthWhileCastBlocked(IBaseAction dot, IBattleChara? target)
 	{
-		var setting = dot.Setting;
-		if (!CastStartBlocked || target == null || setting.Dot == null || setting.TargetStatusProvide == null)
+		if (Player is not { MaxMp: > 0 } player || !EarlyDotGains(dot, target, out var gain))
 		{
 			return false;
 		}
 
-		if (FillerHealDue)
+		// A line at the full bar or above asks for Lucid Dreaming at any time and says nothing about need: the empty bar then.
+		var line = Service.Config.LucidDreamingMpThreshold < player.MaxMp ? Service.Config.LucidDreamingMpThreshold : 0;
+		return gain >= (player.MaxMp - player.CurrentMp) / (float)(player.MaxMp - line);
+	}
+
+	/// <summary>
+	/// Whether a damage over time put on again before it is due, while no spell with a cast time can start, deals more than
+	/// <paramref name="instant"/>, the attack that needs no cast: the share of <paramref name="filler"/> it saves against
+	/// the potency the instant states (the scholar's Biolysis against Ruin II, concept 03, "Ein DoT vor seiner Zeit", A1450).
+	/// </summary>
+	private protected static bool EarlyDotBeatsInstant(IBaseAction dot, IBaseAction filler, IBaseAction instant, IBattleChara? target)
+		=> EarlyDotGains(dot, target, out var gain)
+			&& ActionTooltip.TryStatedPotency(filler.Info.AdjustedID, out var fillerPotency)
+			&& ActionTooltip.TryStatedPotency(instant.Info.AdjustedID, out var instantPotency)
+			&& gain * fillerPotency > instantPotency;
+
+	private static bool EarlyDotGains(IBaseAction dot, IBattleChara? target, out float gain)
+	{
+		gain = 0f;
+		var setting = dot.Setting;
+		if (!CastStartBlocked || FillerHealDue || target == null || setting.Dot is not { Duration: > 0 } effect || setting.TargetStatusProvide == null)
 		{
 			return false;
 		}
 
 		var left = target.StatusTime(setting.StatusFromSelf, setting.TargetStatusProvide);
-		if (left == float.MaxValue)
-		{
-			return false;
-		}
-
 		var ttk = target.GetTTK();
-		if (!float.IsNaN(ttk) && ttk <= left)
+		// On a target that falls before the running one ends there is no refresh to save.
+		if (left >= effect.Duration || (!float.IsNaN(ttk) && ttk <= left))
 		{
 			return false;
 		}
 
-		float dotMp = dot.Info.MPNeed;
-		float fillerMp = filler.Info.MPNeed;
-		var limit = dotMp + fillerMp > 0 ? setting.Dot.Duration * fillerMp / (fillerMp + dotMp) : setting.Dot.Duration;
-		return left <= limit;
+		gain = 1f - (left / effect.Duration);
+		return true;
 	}
 
 	/// <summary>

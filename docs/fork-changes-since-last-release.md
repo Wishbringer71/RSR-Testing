@@ -113,6 +113,7 @@ recorded cases his own attacks brought most of the healing Walking Dead asks for
 - Party mitigation takes turns only on small area attacks. Before one that takes 25 % of max HP or more, as measured, every ready
   tool goes out: White Mage, Astrologian and the tanks no longer hold the second one back. Scholar and Sage now take turns too.
 - "AoE usage: Off" no longer keeps Assize, Macrocosmos and Pneuma back in a boss fight: they heal the party and go, as long as they would hit no enemy that is not fighting yet - also with "Don't pull new enemies with AoE" off. Earthly Star spares such enemies there too.
+- **Healers on the move refresh their damage over time by the MP they have.** When no spell can be cast, Astrologian and Sage used to refresh early only in the second half of its duration. Now a full MP bar allows it at any time and it stops at the line of "Use Lucid Dreaming below this MP", so the MP stay for heals and raises. Scholar refreshes Biolysis early in its last seconds, where that beats Ruin II.
 
 ## White Mage
 

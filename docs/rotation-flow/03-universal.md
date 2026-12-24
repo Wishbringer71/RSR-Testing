@@ -889,17 +889,19 @@ Erneuerungen im Stand einen Füller kosten. Mit Restzeit R erneut gesetzt, versc
 fällt damit ein GCD mehr. Seine MP-Bilanz gegen den leeren GCD hat drei Posten: die MP des DoT jetzt, abzüglich (D −
 R)/D der ersparten Erneuerung, zuzüglich (D − R)/D der MP des Füllers, der im Stand an ihre Stelle tritt. Bei gleichen
 MP kostet der frühe DoT also immer die vollen MP eines GCD und bringt (D − R)/D eines Füllers. Je MP ist er damit für
-jedes R über 0 schlechter als der Füller im Stand, um den Faktor (D − R)/D; er lohnt, solange die MP nicht gebraucht
-werden. Die Restzeit begrenzt nur den Ertrag: Die Grenze R ≤ D/2 heißt „mindestens ein halber Füller je GCD-Kosten“, ein
-gesetzter Mindestertrag, kein Gleichstand. Beispiel Astrologe mit R = 15 s: 400 MP für 15/30 × 270 = 135 Potenz, wo ein
-Fall Malefic im Stand 270 für dieselben 400 MP bringt. Astrologe: Combust III 70 je 3 s über 30 s, 400 MP, Fall Malefic
+jedes R über 0 schlechter als der Füller im Stand, um den Faktor (D − R)/D; er lohnt, soweit die MP nicht gebraucht
+werden. Maß ist deshalb der MP-Stand (A1450): Der frühe DoT geht, wenn sein Ertrag (D − R)/D mindestens so groß ist wie
+der Teil der Spanne zwischen voller Leiste und der Linie für Lucid Dreaming („Use Lucid Dreaming below this MP“, ab Werk
+6000), den der Heiler schon verbraucht hat. Bei voller Leiste geht jeder, denn die nächste Erholung liefe sonst über; bei
+8000 MP geht er in der zweiten Hälfte seiner Laufzeit, unter der Linie keiner. Beispiel Astrologe bei 9000 MP mit
+R = 20 s: 10/30 × 270 = 90 Potenz statt eines leeren GCD; bei 6500 MP und demselben R bleiben die 400 MP für Heilung und
+Wiederbelebung (2400 MP). Astrologe: Combust III 70 je 3 s über 30 s, 400 MP, Fall Malefic
 270, 400 MP; Weiser: Eukrasian Dosis III 90 je 3 s über 30 s, 400 MP, Dosis III 400 MP (Spielblätter über xivapi,
-06.11.2026; Job-Guide Astrologian und Sage, 16.12.2026). *Offen, mit Preis* (TODO, „Heiler: Ein DoT vor seiner Zeit – MP
-statt Restzeit, Gelehrter“): Die Restzeit trennt die Fälle nicht nach dem, woran es hängt. Sind die MP nicht knapp,
-verliert der Astrologe mit R zwischen 15 und 30 s je Lauf-GCD bis zu 135 Potenz, weil der GCD leer bleibt. Sind sie
-knapp (eine Wiederbelebung zu 2400 MP steht an), gibt er mit R unter 15 s 400 MP für höchstens einen Füller aus, die der
-Heilung fehlen. Konstruktion: Maß ist der MP-Stand des Heilers gegen seinen Bedarf (Wiederbelebung, Heilung bis zur
-nächsten Erholung), die Restzeit nur der Ertrag; zu bauen gegen Konzept 07 und 11. Gilt nur auf einem Ziel, das die
+06.11.2026; Job-Guide Astrologian und Sage, 16.12.2026). *Messung* (30 Mitschnitte, MP der Heiler im Kampf):
+unter 6000 MP standen die Heiler anderer Spieler in 7 bis 16 % der Meldungen, sein Weißmagier in 1,7 %; die MP sind also
+meist da, und eine feste Grenze der Restzeit (R ≤ D/2) ließe GCDs leer, während sie bei knappen MP trotzdem ausgäbe.
+*Verworfen:* die Schwelle allein (über der Linie jeder, darunter keiner) – sie gäbe kurz über der Linie 400 MP für einen
+eben gesetzten DoT aus. *Preis:* Zwischen Linie und voller Leiste bleibt ein GCD leer, wenn der DoT noch frisch ist. Gilt nur auf einem Ziel, das die
 Restzeit überlebt; stirbt es vorher, ist keine Erneuerung zu sparen. Die Füllheilung („Use GCD heals when there's
 nothing else to do", Konzept 07, „Die Füllheilung: heilen, wenn nichts anderes zu tun ist“) läuft erst, wenn kein
 Angriffs-GCD geht; heilen würde sie, solange das Minimum der Gruppe unter ihrer Linie liegt – dann tritt der DoT zurück,
@@ -912,7 +914,7 @@ die Füllheilung als `CustomRotation.FillerHealDue`, das auch die frühe Dia des
 | Job | Sofort-GCDs, wenn kein Zauber startbar ist | Abweichung von der Regel |
 |---|---|---|
 | Weißmagier | Glare IV, Afflatus Misery, Lilien in Pausen; ab zwei Lilien eine Lilie (Rapture vor Solace); danach Dia jeden GCD („Use DOT while moving even if it does not need refresh", ab Werk an; Dia trifft auch direkt) | ohne Grenze der Restzeit: Die Option verlangt Dia, auch wenn sie nicht erneuert werden muss, und Dia trifft auch direkt (Konzept 01, „Eine Lilie statt einer frühen Dia im Laufen“); hinter die Füllheilung tritt sie wie jeder frühe DoT zurück; die Lilie geht vor der frühen Dia (A933) |
-| Gelehrter | Ruin II nach „Seconds you must be moving before Ruin II will be used" (ab Werk 0 s) | keine frühe Biolysis (unten) |
+| Gelehrter | Biolysis vor ihrer Zeit, wo sie mehr bringt als Ruin II (unten); sonst Ruin II nach „Seconds you must be moving before Ruin II will be used" (ab Werk 0 s) | keine (A1450) |
 | Weiser | Phlegma, im Laufen auch die letzte Ladung; Toxikon; Eukrasia mit Eukrasian Dosis vor ihrer Zeit nach „Ein DoT vor seiner Zeit“ | keine (A603) |
 | Astrologe | Lightspeed, im Laufen beide Ladungen („Use both stacks of Lightspeed while moving", ab Werk an); Combust vor seiner Zeit nach „Ein DoT vor seiner Zeit“ | keine (A603) |
 | Schwarzmagier | Triplecast im Laufen; Paradox, Firestarter, High Thunder zur Erneuerung; Xenoglossy oder Foul vor Scathe | keine (A602) |
@@ -924,10 +926,10 @@ die Füllheilung als `CustomRotation.FillerHealDue`, das auch die frühe Dia des
 Die Regel steht je Job, weil die Sofort-GCDs und ihre Ressourcen je Job verschieden sind; zentral ist nur die Bedingung.
 Auf der Stufe der Heiler steht eine Regel: Alle vier haben ihren DoT als Sofort-GCD (Dia, Biolysis, Combust, Eukrasian
 Dosis), und er geht vor seiner Zeit nach „Ein DoT vor seiner Zeit“, wo kein stärkerer Sofort-GCD da ist. Angewandt wird
-sie beim Weißmagier (nach den Lilien), Weisen und Astrologen. Beim Gelehrten ist Ruin II (220) stärker als die frühe
-Biolysis, außer in deren letzten rund 9 s: Früh gesetzt bringt sie (30 − R)/30 × 320 (Broil IV 320), mehr als 220 erst
-für R unter 9,4 s (Job-Guide Scholar, 16.12.2026). Dort erneuert meist der DoT-Planer ohnehin; der Preis ist höchstens
-rund 70 Potenz je Lauf-GCD (TODO, „Heiler: Ein DoT vor seiner Zeit – MP statt Restzeit, Gelehrter“). Die Stufe der
+sie bei allen vieren, beim Weißmagier nach den Lilien. Beim Gelehrten steht Ruin II (220) als Sofort-GCD daneben; die
+frühe Biolysis geht dort nur, wo (30 − R)/30 × 320 (Broil IV 320) mehr bringt, also in ihren letzten rund 9 s
+(Job-Guide Scholar, 16.12.2026; die Potenzen liest RSR aus dem Wirktext). Beide kosten 400 MP, der MP-Stand entscheidet
+dort nichts. Gewinn: höchstens rund 70 Potenz je Lauf-GCD. Die Stufe der
 Magier bleibt leer: Sie teilen keinen Sofort-GCD.
 
 ---

@@ -25,9 +25,8 @@ public sealed partial class SGE_Reborn : SageRotation
 	private bool DosisWhileCastBlocked()
 	{
 		var dosis = EukrasianDosisAtLevel;
-		var filler = DosisIiiPvE.EnoughLevel ? DosisIiiPvE : DosisIiPvE.EnoughLevel ? DosisIiPvE : DosisPvE;
 		return CastStartBlocked && dosis.EnoughLevel && dosis.IsEnabled
-			&& dosis.CanUse(out _, skipStatusProvideCheck: true) && DotWorthWhileCastBlocked(dosis, filler, dosis.Target.Target);
+			&& dosis.CanUse(out _, skipStatusProvideCheck: true) && DotWorthWhileCastBlocked(dosis, dosis.Target.Target);
 	}
 
 	/// <summary>

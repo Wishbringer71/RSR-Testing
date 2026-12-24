@@ -873,6 +873,11 @@ public sealed partial class SCH_Reborn : ScholarRotation
 			}
 		}
 
+		if (EarlyBio(expectedHPToLive12Seconds, out act))
+		{
+			return true;
+		}
+
 		// Starting at 38, we always default to Ruin II when moving and no bio targets
 		if (MovingTime > RuinTime && RuinIiPvE.CanUse(out act))
 		{
