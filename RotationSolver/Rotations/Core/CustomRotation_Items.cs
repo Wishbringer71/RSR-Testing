@@ -149,6 +149,12 @@ public partial class CustomRotation
 				return false;
 			}
 
+			if (DowntimeHold.BurstWaits(medicine.EffectSeconds))
+			{
+				TraceTinctureHold(TinctureHold.Pause);
+				return false;
+			}
+
 			if (medicine.CanUse(out act, clippingCheck))
 			{
 				return true;

@@ -33,13 +33,6 @@ Wirkung im Kampf).
 
 ## Offene Arbeit
 
-### Tänzer: Technical Step vor einer Pause · N
-
-Die Komplexe Choreographie ist selbst kein Fenster (ihr Finale hat die Abklingzeit eines GCD); sagt BossMod eine Pause im Fenster
-des Finales voraus, tanzt RSR trotzdem, und der Burst von zwei Minuten läuft in die Pause. Ort: `DowntimeHold`, Tänzer.
-Nächster Schritt: am Code prüfen, dann die Rechnung der Pausenregel mit Beginn nach dem Tanz auf Technical Step anwenden.
-Konzept 03, „K1, erster Schritt – Grundlagen“.
-
 ### Konzept 20, D3: „steht im Code“ lässt die Richtung der Prüfung offen
 
 Die Beschreibung von D3 („Jeder zitierte englische Text ab drei Wörtern steht im Code“) liest sich, als verlange D3

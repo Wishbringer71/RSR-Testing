@@ -48,13 +48,13 @@ def better(fight, downtime, party_share, party):
 
 
 def forecast(hold, start, end, fall, duration, recast, buffs, own=1.0, surplus=0.0, members=1, bound=None,
-             only_player=False):
+             only_player=False, first=None):
     """What the windows of a buff bring until the target falls, in seconds of the own damage outside them; now is 0.
     own: the buff's share; surplus: how much more the own attacks deal in a window than outside it (the burst bound to
     it), the same for the others under their raid buffs; members: who the buff reaches; buffs: (share, seconds until the next
     use or minus the seconds since the last one, duration, recast). bound: whether the burst waits with the buff - if not,
     it goes now and only its later uses follow the buff (the questions of one frame answered one by one). only_player: the
-    pause is the player's own - out of reach while the others go on hitting, their raid buffs on their recast."""
+    pause is the player's own - out of reach while the others go on hitting, their raid buffs on their recast. first: the first use where it is neither now nor the end of the pause."""
     def met(a, b, others=False):
         a, b = max(a, 0.0), min(b, fall)
         if others and only_player:
@@ -62,6 +62,7 @@ def forecast(hold, start, end, fall, duration, recast, buffs, own=1.0, surplus=0
         return 0.0 if b <= a else (b - a) - max(0.0, min(b, end) - max(a, start))
 
     total, use, first_use = 0.0, end if hold else 0.0, True
+    use = use if first is None else first
     while use < fall:
         burst = surplus
         if first_use and hold and bound is False:
@@ -168,6 +169,41 @@ def out_of_reach():
     return {rule: total / cases for rule, total in lost.items()}
 
 
+DANCE, FINISH_WAITS = 5.5, 14.0  # s: Technical Step to its finish (median of 405), and how long the finish waits for an enemy
+
+
+def dance_windows(start, end):
+    """When the window of Technical Finish opens: the dance now, and the dance after the pause. A finish due in the pause waits
+    for the enemy as long as the dance lasts."""
+    now = max(DANCE, min(end, FINISH_WAITS)) if start <= DANCE < end else DANCE
+    return now, end + DANCE
+
+
+def dance():
+    """Mean loss per pause against the better choice, in seconds of own damage: dance at once, wait whenever the pause begins
+    before the window closes, and the forecast with the median surplus (A1477)."""
+    lost, cases, held = dict.fromkeys(("dance", "wait", "forecast"), 0.0), 0, 0
+    for surplus in (0.3, 0.65, 1.1):
+        for share in (0.0, 0.05, 0.11, 0.17, 0.25):
+            for offset in range(1, 26, 2):
+                for pause in (8.0, 15.0, 30.0, 60.0):
+                    for fall in range(40, 500, 30):
+                        end = offset + pause
+                        buffs = [(share, 5.0, 20.0, 120.0)] if share else []
+                        now, after = dance_windows(offset, end)
+
+                        def play(at, assumed):
+                            return forecast(False, offset, end, fall + pause, 20.0, 120.0, buffs, 0.05, assumed, 8, first=at)
+
+                        real = {"dance": play(now, surplus), "wait": play(after, surplus)}
+                        waits = play(after, 0.65) > play(now, 0.65)
+                        real["forecast"] = real["wait" if waits else "dance"]
+                        for rule, value in real.items():
+                            lost[rule] += max(real.values()) - value
+                        cases, held = cases + 1, held + waits
+    return {rule: total / cases for rule, total in lost.items()}, held / cases
+
+
 def report():
     print("downtime 30 s starting s seconds into the window at 120 s, fight 600 s, buff 20 s / 120 s")
     print(" s   alone   party on recast (P 0.25)   party holds (P 0.25)   local rule f(1+P)<1")
@@ -182,6 +218,9 @@ def report():
     print("lost per downtime against the better choice, in seconds of own damage: "
           + ", ".join(f"{rule} {lost:.3f}" for rule, lost in regret().items()))
     print("out of reach when the buff is back, lost per use: " + ", ".join(f"{rule} {lost:.3f}" for rule, lost in out_of_reach().items()))
+    lost, held = dance()
+    print("Technical Step before a pause, lost per pause: " + ", ".join(f"{rule} {value:.3f}" for rule, value in lost.items())
+          + f"; the forecast waits in {held:.0%}")
     print("the bound burst goes while the buff waits, against both waiting: worst %.2f s, mean %.2f s" % one_by_one())
     return failures
 
@@ -215,6 +254,10 @@ def self_test():
     assert lost["forecast"] < min(lost["press"], lost["wait"]), lost
     lost = regret()
     assert lost["own surplus"] <= lost["median surplus"] < lost["buff seconds"] and lost["median surplus"] < lost["one GCD"], lost
+    # A pause that begins during the dance and ends while the finish still waits: dance now, the steps cost nothing in it.
+    assert dance_windows(3, 12) == (12, 12 + DANCE) and dance_windows(3, 40)[0] == FINISH_WAITS
+    lost, _ = dance()
+    assert lost["forecast"] < 0.1 * min(lost["dance"], lost["wait"]), lost
     # A party that holds as well: hold.
     assert better(600, (130, 160), 0.25, "hold") == "hold"
     print("self-test ok: alone hold, party on recast mid-window recast (against the local rule), at the start hold, "

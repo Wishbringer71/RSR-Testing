@@ -26,6 +26,7 @@ public partial class CustomRotation
 		NoneHeld,
 		SwitchedOff,
 		LaterBurst,
+		Pause,
 	}
 
 	// The reason written in this pull, and the combat time and last pull's length it was seen with: a lower combat time
@@ -77,6 +78,7 @@ public partial class CustomRotation
 			TinctureHold.NotAllowed => $"\"Tincture usage\" {DataCenter.CurrentTinctureUseType} allows none here (high-end {DataCenter.Territory?.IsHardForNow ?? false})",
 			TinctureHold.NoneHeld => $"no {MedicineType} tincture in the bags",
 			TinctureHold.SwitchedOff => $"the {MedicineType} tincture held is switched off in the item list",
+			TinctureHold.Pause => "the burst waits for the end of a pause",
 			_ => "it waits for a later burst",
 		};
 		DefenseTrace.Line($"tincture held: {why} | {ECommons.GameHelpers.Player.Job} at {now:F0} s");

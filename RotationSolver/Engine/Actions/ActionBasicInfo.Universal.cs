@@ -198,9 +198,9 @@ public readonly partial struct ActionBasicInfo
 		}
 
 		string line;
-		if (IsOwnDamageWindow(out var window, out var recast))
+		if (IsOwnDamageWindow(out var window, out var recast) || DowntimeHold.IsDance(_action, out window, out recast))
 		{
-			if (downtimeIn >= window || !DowntimeHold.Waits(_action, window, recast, downtimeIn, downtimeEndIn, false, out var why))
+			if (downtimeIn >= DowntimeHold.Opens(_action) + window || !DowntimeHold.Waits(_action, window, recast, downtimeIn, downtimeEndIn, false, out var why))
 			{
 				return false;
 			}

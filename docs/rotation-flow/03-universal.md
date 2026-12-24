@@ -7394,6 +7394,11 @@ Phantom Aim“).
   - jede Aktion mit Schaden, einer Ladung und mindestens der Abklingzeit des Verstärkers wartet mit, wenn ihr das bis
     zum Fall des Ziels keinen Einsatz nimmt.
 
+  *Die Tinktur wartet mit (A1477):* Manche Rotationen trinken bis zu 5 s vor ihrem Verstärker. Kommt ein eigenes Fenster (auch der Tanz) zurück, solange
+  die Tinktur wirkte (30 s), und wartet es nach derselben Rechnung auf das Ende der Pause, wartet die Tinktur auch, außer ein eigenes Fenster liegt
+  schon. Sonst liefe sie in der Pause ab, und der Burst danach hätte keine: 10 % mehr Hauptwert über 30 s, frühestens nach 270 s wieder. Spurzeile
+  „tincture held: … the burst waits for the end of a pause“.
+
   Aktionen mit kürzerer Abklingzeit und mit mehreren Ladungen gehen weiter, soweit die Rotation sie nicht selbst an den
   Verstärker bindet. Beim Schnitter galt Arcane Circle zusätzlich als nah, sobald seine Abklingzeit nicht läuft; diese
   zweite Frage sagt außerhalb einer Pause dasselbe wie die erste und entfällt, sonst ginge Enshroud unverstärkt vor der
@@ -7420,6 +7425,22 @@ Phantom Aim“).
     ihren Verstärker schon an Gegner in Reichweite bindet, stimmt das. *Nicht gelesen* wird, ob BossMod dich gleich wegführt:
     Solange ein Gegner in Reichweite steht, geht der Verstärker. In PvP gilt die Regel nicht: Die Verstärker dort wirken
     rund 6 s und tragen oft Schutz oder Bewegung; geprüft ist das nicht.
+- *Der Tanz (A1477):* Die Komplexe Choreographie öffnet ihr Fenster erst mit dem Komplexen Finale, 5,5 s nach dem Druck (Median von 405
+  Tänzen in 30 Mitschnitten, 24.12.2026). Sie fällt deshalb unter dieselbe Rechnung, mit dem Fenster des Finales (20 s, 5 % für
+  die Gruppe) und Beginn nach dem Tanz: jetzt tanzen gegen nach der Pause tanzen. Beginnt die Pause während des Tanzes,
+  wartet das Finale bis zu 14 s auf den Gegner; endet sie vorher, geht der Tanz sofort, denn seine Schritte kosten in der Pause nichts.
+  Devilment und Flourish warten mit, weil die Rotation sie an Finale und Abklingzeit bindet. Last Dance geht, solange der Tanz wartet: Es verfällt
+  nach 30 s, und die Rotation spart es sonst ab 103 s der Abklingzeit für das Fenster.
+  - *Modell* (`burst_downtime_model.py`, Pausen von 8 bis 60 s, Beginn 1 bis 25 s nach dem Druck): je Pause verliert sofort Tanzen 0,748 s eigenen
+    Schaden gegen die bessere Wahl, immer Warten 18,1 s, die Rechnung 0,042 s; sie wartet in 18 % der Fälle.
+  - *Verworfen:* die Komplexe Choreographie allgemein als Fenster führen – ihr Wirktext trägt keinen Verstärker, und die Fragen nach dem
+    nächsten eigenen Fenster beantwortet beim Tänzer Devilment mit derselben Abklingzeit; das Ende der Pause als Zeitpunkt des Finales nach dem
+    Warten – das gilt nur, wenn der Tanz in der Pause beginnen darf, was die Einstellung für Technical Step ohne Ziel ab Werk
+    sperrt. Gerechnet wird mit dem Tanz nach der Pause, also eher gegen das Warten.
+  - *Falsifikation:* (1) *Kein Defekt* – ohne Modul mit Pause stimmt das; mit einem läuft sonst der Burst der ganzen Gruppe ins Leere. (2) *Option
+    falsch* – das Warten verschiebt jedes spätere Finale gegen die Raidbuffs: Die Rechnung enthält es. (3) *Nichts ändert sich* – außer
+    Reichweite, wo Technical Step nach seiner Einstellung ohnehin auf ein Ziel wartet; dort gilt die Regel zur Reichweite nicht. Spurzeile und Vorhersage
+    wie bei jedem Verstärker (`downtime-hold-weighed`).
 - *Ohne Messung:* Ist der Fall des Ziels noch nicht messbar, hält allein jede Pause im Fenster, in der Gruppe nur eine,
   die vor dem nächsten GCD beginnt: Dann trifft das Fenster höchstens einen GCD. Ohne BossMod-Modul und ohne bekanntes
   Ende der Pause wartet nichts. Die Option „Use BossModReborn's timeline for proactive mitigation“ gilt nach ihrem Text

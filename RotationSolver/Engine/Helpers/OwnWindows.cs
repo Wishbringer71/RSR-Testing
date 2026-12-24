@@ -10,6 +10,7 @@ internal static class OwnWindows
 	private static ICustomRotation? _rotation;
 	private static int _level;
 	private static readonly List<(IBaseAction Action, float Lasts)> _windows = [];
+	private static IBaseAction? _dance;
 
 	/// <summary>The windows of the running rotation, each with the seconds it lasts.</summary>
 	internal static List<(IBaseAction Action, float Lasts)> All
@@ -21,13 +22,23 @@ internal static class OwnWindows
 		}
 	}
 
-	/// <summary>Whether another window than <paramref name="action"/>'s runs: they belong to one burst.</summary>
-	internal static bool AnotherRuns(IBaseAction action)
+	/// <summary>The dance of the running rotation whose finish opens a window; null without one at this level.</summary>
+	internal static IBaseAction? Dance
+	{
+		get
+		{
+			Sync();
+			return _dance;
+		}
+	}
+
+	/// <summary>Whether another window than <paramref name="action"/>'s runs, any without one: they belong to one burst.</summary>
+	internal static bool AnotherRuns(IBaseAction? action)
 	{
 		Sync();
 		foreach (var (other, lasts) in _windows)
 		{
-			if (other.ID != action.ID && other.Cooldown.IsCoolingDown && other.Cooldown.RecastTimeElapsedRaw < lasts)
+			if (other.ID != action?.ID && other.Cooldown.IsCoolingDown && other.Cooldown.RecastTimeElapsedRaw < lasts)
 			{
 				return true;
 			}
@@ -71,11 +82,16 @@ internal static class OwnWindows
 		_rotation = rotation;
 		_level = level;
 		_windows.Clear();
+		_dance = null;
 		foreach (var action in rotation?.AllBaseActions ?? [])
 		{
 			if (action.EnoughLevel && action.Info.IsOwnDamageWindow(out var lasts, out _))
 			{
 				_windows.Add((action, lasts));
+			}
+			else if (action.EnoughLevel && DowntimeHold.IsDance(action, out _, out _))
+			{
+				_dance = action;
 			}
 		}
 	}

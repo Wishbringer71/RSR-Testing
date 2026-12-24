@@ -333,6 +333,12 @@ public sealed partial class DNC_Reborn : DancerRotation
 			shouldUseLastDance = false;
 		}
 
+		// While the dance waits for the end of a pause, Last Dance would run out before the window (A1477).
+		if (DowntimeHold.HeldFor(TechnicalStepPvE) > 0f)
+		{
+			shouldUseLastDance = true;
+		}
+
 		if (TechnicalStepPvE.Cooldown.ElapsedAfter(1) && !TechnicalStepPvE.Cooldown.ElapsedAfter(103))
 		{
 			shouldUseLastDance = true;

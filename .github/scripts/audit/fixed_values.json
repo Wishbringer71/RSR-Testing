@@ -4564,6 +4564,16 @@
    "status": "exception",
    "loop": "A1475",
    "reason": "the middle of the range, no game value"
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/DowntimeHold.cs",
+   "code": "private const float DanceSeconds = 5.5f;",
+   "values": [
+    "5.5"
+   ],
+   "status": "exception",
+   "loop": "A1477",
+   "reason": "Technical Step to its finish: median 5.57 s of 405 dances in 30 logs (P10 5.49); the step actions state their recast without the lock of the step before"
   }
  ]
 }

@@ -27,6 +27,41 @@ internal static class DowntimeHold
 	// Bounds the loops below: an enemy barely scratched has a time to kill of hours, and no fight lasts longer than this.
 	private const float LongestFight = 1200f;
 
+	// Seconds from Technical Step to its finish, and how long before the dance ends the rotation gives up waiting for an enemy.
+	private const float DanceSeconds = 5.5f;
+	private const float DanceEndMargin = 1f;
+
+	/// <summary>
+	/// Whether <paramref name="action"/> is the dance whose finish opens a window (A1477): Technical Step, with the seconds the
+	/// buff of its finish lasts and the recast of the step.
+	/// </summary>
+	internal static bool IsDance(IBaseAction action, out float window, out float recast)
+	{
+		window = 0f;
+		recast = 0f;
+		if (action.ID != (uint)ActionID.TechnicalStepPvE
+			|| !ActionTooltip.TryStatedDuration((uint)ActionID.QuadrupleTechnicalFinishPvE, out window))
+		{
+			return false;
+		}
+
+		recast = action.Cooldown.RecastTimeOneChargeRaw;
+		return true;
+	}
+
+	/// <summary>Seconds from the press to the window: 0 for a buff, the steps for a dance.</summary>
+	internal static float Opens(IBaseAction action)
+	{
+		return action.ID == (uint)ActionID.TechnicalStepPvE ? DanceSeconds : 0f;
+	}
+
+	// The finish of a dance that would come in the downtime waits for the enemy as long as the dance lasts.
+	private static float DanceNow(IBaseAction action, float start, float end)
+	{
+		return start > DanceSeconds || end <= DanceSeconds ? DanceSeconds
+			: Math.Min(end, ActionTooltip.TryStatedDuration(action.ID, out var dance) ? dance - DanceEndMargin : DanceSeconds);
+	}
+
 	/// <summary>Whether <paramref name="action"/>, a buff of <paramref name="lasts"/> seconds, waits for the end of the
 	/// downtime from <paramref name="start"/> to <paramref name="end"/>; <paramref name="why"/> names both sums. With
 	/// <paramref name="onlyPlayer"/> the others go on hitting the target meanwhile.</summary>
@@ -34,35 +69,10 @@ internal static class DowntimeHold
 	{
 		why = string.Empty;
 		// Two buffs of one burst belong together: once one runs, the other follows.
-		if (!NearlyReady(action) || OwnWindows.AnotherRuns(action))
+		if (!NearlyReady(action) || OwnWindows.AnotherRuns(action)
+			|| !HoldWins(action, 0f, lasts, recast, start, end, onlyPlayer, out why))
 		{
 			return false;
-		}
-
-		GroupBurstWatch.CollectBuffs(_buffs, recast, end);
-		var left = DataCenter.HostileTarget is { } target ? target.GetCorrectedTTK() : float.NaN;
-		if (float.IsNaN(left))
-		{
-			if (_buffs.Count > 0 && (onlyPlayer || start >= DataCenter.DefaultGCDTotal))
-			{
-				return false;
-			}
-
-			why = "the fall of the target is not known yet";
-		}
-		else
-		{
-			var fall = onlyPlayer ? Math.Min(left, LongestFight) : Fall(left, start, end);
-			var own = ActionTooltip.RaidBuffShare(action.Info.AdjustedID);
-			var others = ActionTooltip.ReachesParty(action.Info.AdjustedID) ? OtherLivingMembers() : 0;
-			var now = Worth(0f, start, end, fall, lasts, recast, own, others, onlyPlayer);
-			var held = Worth(end, start, end, fall, lasts, recast, own, others, onlyPlayer);
-			if (held <= now)
-			{
-				return false;
-			}
-
-			why = $"{held:F1} s of own damage against {now:F1} s now";
 		}
 
 		for (var i = _held.Count - 1; i >= 0; i--)
@@ -74,6 +84,80 @@ internal static class DowntimeHold
 		}
 
 		_held.Add((action, DataCenter.CombatTimeRaw, DataCenter.CombatTimeRaw + end));
+		return true;
+	}
+
+	/// <summary>
+	/// Whether the burst a tincture of <paramref name="seconds"/> s is asked for waits for the end of an announced downtime: no
+	/// own window runs, and one that comes back while the tincture would work waits. Then the tincture waits with it (A1477).
+	/// </summary>
+	internal static bool BurstWaits(float seconds)
+	{
+		var start = DataCenter.BMRNextDowntimeIn;
+		var end = DataCenter.BMRNextDowntimeEndIn;
+		if (start == float.MaxValue || end == float.MaxValue || end <= start || !DataCenter.InCombat || OwnWindows.AnotherRuns(null))
+		{
+			return false;
+		}
+
+		foreach (var (action, lasts) in OwnWindows.All)
+		{
+			if (ComesBackAndWaits(action, lasts, action.Cooldown.RecastTimeOneChargeRaw))
+			{
+				return true;
+			}
+		}
+
+		return OwnWindows.Dance is { } dance && IsDance(dance, out var window, out var recast) && ComesBackAndWaits(dance, window, recast);
+
+		bool ComesBackAndWaits(IBaseAction action, float lasts, float recast)
+		{
+			var back = action.Cooldown.IsCoolingDown ? Math.Max(0f, action.Cooldown.RecastTimeRemain) : 0f;
+			return action.IsEnabled && back < seconds && back < start && start < back + Opens(action) + lasts
+				&& HoldWins(action, back, lasts, recast, start, end, false, out _);
+		}
+	}
+
+	// Whether the damage of the windows is higher when the first one waits for the end of the downtime than when it goes in
+	// `back` seconds, as soon as its action is ready.
+	private static bool HoldWins(IBaseAction action, float back, float lasts, float recast, float start, float end, bool onlyPlayer,
+		out string why)
+	{
+		why = string.Empty;
+		var opens = Opens(action);
+		var first = back + (opens > 0f ? DanceNow(action, start - back, end - back) : 0f);
+		if (opens > 0f && (end <= back + opens || first >= end))
+		{
+			return false;
+		}
+
+		GroupBurstWatch.CollectBuffs(_buffs, recast, end);
+		var left = DataCenter.HostileTarget is { } target ? target.GetCorrectedTTK() : float.NaN;
+		if (float.IsNaN(left))
+		{
+			if (_buffs.Count > 0 && (onlyPlayer || start - back >= DataCenter.DefaultGCDTotal))
+			{
+				return false;
+			}
+
+			why = "the fall of the target is not known yet";
+		}
+		else
+		{
+			var fall = onlyPlayer ? Math.Min(left, LongestFight) : Fall(left, start, end);
+			var effect = opens > 0f ? (uint)ActionID.QuadrupleTechnicalFinishPvE : action.Info.AdjustedID;
+			var own = ActionTooltip.RaidBuffShare(effect);
+			var others = ActionTooltip.ReachesParty(effect) ? OtherLivingMembers() : 0;
+			var now = Worth(first, start, end, fall, lasts, recast, own, others, onlyPlayer);
+			var held = Worth(end + opens, start, end, fall, lasts, recast, own, others, onlyPlayer);
+			if (held <= now)
+			{
+				return false;
+			}
+
+			why = $"{held:F1} s of own damage against {now:F1} s now";
+		}
+
 		return true;
 	}
 
