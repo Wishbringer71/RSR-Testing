@@ -978,9 +978,24 @@ Mitglieder (25.10. bis 05.11.2026) kehren nur 9 Reihen ohne Wirkbalken derselben
 davon sind Auto-Angriffe im Takt von 3 bis 4 s, die der gemessene Schadenseingang in der vorausberechneten Gesundheit
 schon trägt, eine ist unregelmäßig, und die übrigen (Eissturm, 29,6 s) haben doch einen Wirkbalken, den eine andere
 Figur oder eine andere Aktions-Id zaubert. Die 9 sind eine Obergrenze, weil die Zählung Helfer nicht ihrer Quelle
-zuordnet. **Nicht gebaut, vorläufig:** Die Entscheidung ruht nur auf seinen Mitschnitten; ob periodische Treffer ohne
-Wirkbalken und ohne Modul in anderen Inhalten (Savage, Extreme, Ultimate, Inhalte außerhalb seiner Uploads) vorkommen,
-ist nicht erhoben (*Offen*, TODO, „Periodische Treffer ohne Wirkbalken: Erhebung über alle Inhalte“).
+zuordnet. **Nicht gebaut, auch nach der Erhebung über
+alle Inhalte (A1433):** Aus 312 Zeitleisten von cactbot (eac80142d, 07.12.2026; alle Raids, Prüfungen, Allianzen,
+Sonderinhalte und die Dungeons mit Zeitleiste) treffen 122 Aktionen ohne eigenen Wirkbalken mindestens viermal in
+gleichem Abstand von 4 bis 90 s, ohne dass eine andere Aktion mit Wirkbalken sie in festem Abstand ankündigt. Die ganze
+Gruppe treffen davon rund zehn: J Wave (A8S), Gobsway Rumblerocks (A10S), Frenzied Fist und Frenzied Sphere (O4S), Ion
+Efflux (O12S), Dispersivity (Tsukuyomi), Exalted Wing (Innocence), Radiate Heat (The Copied Factory), Blazing Rain (P3S) und Levin Drop
+(R6S). Der Rest sind Schläge auf einen, Köder und Kegel, denen man ausweicht, und Schaubilder. Aus den aktuellen Stufen
+von Savage, Extreme und Ultimate ist keiner ohne Modul dabei.
+- *Was RSR dort schon tut:* Eine solche Reihe zählt `HitSeries` von selbst mit; ab der zweiten Begegnung öffnet der erste
+  Treffer die großen Gruppenheilungen für die übrigen („Die Menge der Serie“). Es fehlt nur die Gruppenminderung.
+- *Was sie brächte:* In seinen 30 Mitschnitten stehen 70 Reihen ab drei Treffern auf mehrere Mitglieder. Bei denen, die
+  nach dem ersten Treffer noch mindestens 25 % seiner Maximalgesundheit nahmen, ging außer bei neun ein Wirkbalken voraus, auch bei den
+  schweren (Ultimative Illusion: 21,7 s). Die neun nahmen 28 bis 36 %; eine Gruppenminderung von 10 bis 15 % hätte 3 bis
+  5 % verhindert und wäre dem nächsten großen Raidwide 90 bis 120 s lang entzogen.
+- *Verworfen:* die Gruppenminderung für eine laufende gelernte Reihe öffnen – sie gibt das Mittel für den kleineren
+  Treffer aus; die nächste Spitze aus gleichen Abständen vorhersagen – sie käme ab dem vierten von vier bis acht Treffern.
+- *Grenze:* cactbot führt keine Zeitleisten für Tiefe Gewölbe unterhalb der Bosse, Jagdziele und FATEs; eine Reihe, die
+  an Lebenspunkten statt an der Zeit hängt, hat keinen gleichen Abstand.
 
 ### Proaktive Minderung bei laufendem kleinem Cast
 

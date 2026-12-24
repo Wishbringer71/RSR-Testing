@@ -313,14 +313,6 @@ Schnitter liest eine Id-Liste statt `DamageWindowOpen`. Im Kampf: ein Verstärke
 Statusänderung sieht der Schnitter den Burst der Gruppe nicht. Nächster Schritt: Nachmessung an der Spur vom 21. bis
 25.11.2026, Loop zur Liste. Konzept 03, „K3 – Fenster der Gruppe am Spiel messen“.
 
-### Periodische Treffer ohne Wirkbalken: Erhebung über alle Inhalte · N
-
-Die Entscheidung gegen eine Vorhersage periodischer Spitzen ruht nur auf seinen Mitschnitten; kommen solche Treffer ohne
-Wirkbalken und ohne Modul in Savage, Extreme oder Ultimate vor, nimmt die Gruppe sie ohne Minderung.
-Ort: proaktive Ebene der Abwehr.
-Nächster Schritt: BossModReborn-Module und Guides auf periodische Treffer ohne Wirkbalken erheben, dann entscheiden.
-Konzept 08, „Die proaktive Schicht hängt fast vollständig an BossModReborn“.
-
 ### Totenerweckung als Deckung: Bündel zurückgehalten, Walking Dead in Kauf genommen · N
 
 Steht Totenerweckung, hält der Plan jedes Bündel zurück; der Tank fällt auf 0 und stirbt, wenn er in 10 s keine Heilung

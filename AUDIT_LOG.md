@@ -42408,6 +42408,14 @@ zählt nur, wenn er beim Druck mindestens 0,3 s stillstand; Spurzeile 0,3 s nach
 traf, viermal nicht, davon zweimal, weil das Ziel sich um mehr als 90° wegdrehte. *Preis:* Von vorn oder aus der vorderen Hälfte der Flanke bleibt der GCD ohne True North ohne Bonus.
 *Prüfgrad:* Quelltext, Compile, Prüfskripte; nicht beobachtet, kein zweiter Prüfer. *Vorhersage:* `positional-move-stops-with-window`.
 
+### A1433 · Periodische Treffer ohne Wirkbalken: Erhebung über alle Inhalte, nicht gebaut (24.12.2026)
+
+*Frage:* Braucht RSR eine Vorhersage aus gleichen Abständen früherer Treffer? Die bisherige Entscheidung ruhte nur auf seinen Mitschnitten. *Quellen:* 312 cactbot-Zeitleisten (eac80142d), Aktionsblatt
+über xivapi (5.432 Aktionen mit mindestens drei Einträgen), Module von BossModReborn e124067, 30 Mitschnitte. *Ergebnis:* 122 Aktionen ohne Wirkbalken und ohne ankündigenden Zauber in gleichem Abstand,
+davon rund zehn auf die ganze Gruppe, keine ohne Modul aus den aktuellen Stufen von Savage, Extreme und Ultimate. In den Mitschnitten 70 Reihen ab drei Treffern; ohne vorausgehenden Wirkbalken und mit mindestens
+25 % Restschaden neun, je 28 bis 36 %. *Entschieden:* Nullvariante; die Gruppenheilungen beantworten die Reihe schon (`HitSeries`), eine Minderung hätte 3 bis 5 % verhindert und beim nächsten Raidwide gefehlt.
+*Prüfgrad:* Erhebung und Mitschnitt; kein Code geändert.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
