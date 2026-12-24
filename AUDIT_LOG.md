@@ -43174,6 +43174,16 @@ Konzept 03 den Anfang des Punkts „Wann“ entfernt (mein Bearbeitungsskript er
 *Vorhersage:* Im nächsten Lauf als Beastmaster stehen in `DefenseTrace.log` Zeilen „bst tp: Trick …“ mit einem stehenden Herz (der Begleiter schließt) und Schritte auf „chain 1“ (zweite Kombo); im Mitschnitt schließt die Dressur auf Stufe 50 rund die Hälfte der Kombos statt 11 %. Bleibt der Anteil unter einem Viertel, wirkt die Regel nicht.
 *Prüfgrad:* Modell mit Selbsttest (fünf schlechtere Regeln fallen durch), Compile, Wirkkette am Code; im Spiel nicht beobachtet.
 
+### A1534 · Weiser: Kardion folgt den Gegnern mit den meisten maximalen LP (24.12.2026)
+
+*Befund:* Kämpfen Gegner gegen mehrere Mitglieder, wählte RSR Kardions Träger nach dem bisher gemessenen Schaden. An 1.268 Zeitpunkten (18 von 27 Mitschnitten, ohne Crucible) fielen in den nächsten 10 s auf das gewählte Mitglied 80 % des Schadens des meistgetroffenen; nach maximalen LP gewählt 84 % (Unterschied 90 %: 1,6 bis 5,4 Punkte; 15 Mitschnitte besser, 3 schlechter).
+*Behoben:* `ObjectHelper.MemberHoldingAggro` wiegt die maximalen LP; die gemessene Gefahr entscheidet bei gleicher Summe, danach die Liste. Die Bestätigung über einen GCD bleibt.
+*Verworfen:* maximale LP als Vorwissen, vom gemessenen Schaden über 5 bis 160 s berichtigt (81 bis 83 %), der größte Gegner allein (81 %), die Wurzel der LP (84 %, kein Unterschied).
+*Preis:* Ein kleiner Gegner, der weit über seine Größe trifft, zieht Kardion nicht zu seinem Ziel.
+*Vorhersage:* Im nächsten Mitschnitt als Weiser mit zwei Tanks liegt Kardion (Zeile 26) auf dem Tank, den der Gegner mit den meisten maximalen LP schlägt; nicht wirksam, wenn es länger als zwei GCDs auf dem anderen bleibt, obwohl beide in Reichweite sind.
+*Daneben:* zwei Absätze zu den mit A1533 entfallenen Regeln aus `docs/fork-changes-in-play.md` entfernt.
+*Prüfgrad:* Messung an Mitschnitten, Compile, Wirkkette am Code (`KardiaDue`, `FindKardia`); im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

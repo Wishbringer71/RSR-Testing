@@ -49,17 +49,18 @@ public static partial class ObjectHelper
 	/// action that reached a party member.
 	/// </remarks>
 	/// <summary>
-	/// The living party member who holds the aggro that weighs most (concept 01, SGE, "Kardia folgt der Aggro", A567, A1362;
-	/// concept 07: whoever holds the aggro has the heal priority, among several the damage rate decides): per member the
-	/// measured danger per second of the enemies targeting them (<see cref="EnemyDanger.Rate"/>), before any is measured the
-	/// sum of their maximum HP. For a member who is no tank an enemy counts only while it casts nothing: a boss turns to
+	/// The living party member who holds the aggro that weighs most (concept 01, SGE, "Kardia folgt der Aggro", A567, A1362,
+	/// A1534; concept 07: whoever holds the aggro has the heal priority, among several the damage rate decides): per member
+	/// the maximum HP of the enemies targeting them - at 1,268 moments in 18 logs it named the member with 84 % of the most
+	/// damage of the next 10 s, the damage measured so far 80 % -, at equal HP the measured danger per second
+	/// (<see cref="EnemyDanger.Rate"/>). For a member who is no tank an enemy counts only while it casts nothing: a boss turns to
 	/// anyone for a targeted cast and back to the tank after it. Null while no enemy counts, and at a tie.
 	/// </summary>
 	internal static IBattleChara? MemberHoldingAggro()
 	{
-		IBattleChara? byRate = null, byHp = null;
-		double bestRate = 0, bestHp = 0;
-		bool rateTie = false, hpTie = false;
+		IBattleChara? best = null;
+		double bestHp = 0, bestRate = 0;
+		var tie = false;
 		foreach (var member in DataCenter.PartyMembers)
 		{
 			if (member == null || member.IsDead)
@@ -78,24 +79,17 @@ public static partial class ObjectHelper
 				}
 			}
 
-			Rank(member, rate, ref byRate, ref bestRate, ref rateTie);
-			Rank(member, hp, ref byHp, ref bestHp, ref hpTie);
-		}
-
-		// Measured danger where there is any, else the enemies' maximum HP; a tie answers nobody.
-		return byRate != null ? (rateTie ? null : byRate) : hpTie ? null : byHp;
-
-		static void Rank(IBattleChara member, double weight, ref IBattleChara? best, ref double bestWeight, ref bool tie)
-		{
-			if (weight > bestWeight)
+			if (hp > bestHp || (hp == bestHp && rate > bestRate))
 			{
-				(best, bestWeight, tie) = (member, weight, false);
+				(best, bestHp, bestRate, tie) = (member, hp, rate, false);
 			}
-			else if (weight == bestWeight && best != null)
+			else if (hp == bestHp && rate == bestRate && best != null)
 			{
 				tie = true;
 			}
 		}
+
+		return tie ? null : best;
 	}
 
 	internal static bool IsEnemySideFigure(this IBattleChara battleChara)

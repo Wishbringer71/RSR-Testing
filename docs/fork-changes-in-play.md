@@ -2123,10 +2123,6 @@ off.
   with its learned load (one never measured as heavy as your heaviest), plus what you miss now, less the healing you
   hold. Covers against the board's statuses that cost control or deal
   damage over time now come before this scale.
-- **Beastmaster combo chains longer than one combo.** Rally and Rallying Cheer wait outside a chain while their stacks can still grow, and in a chain the
-  one whose skill can then follow refills - Rallying Cheer for Trick, Rally for an axe - so that skill completes the
-  next combo. An axe or Trick loses nothing by the split: their potency rises evenly with the TP spent. Rallying Cheer
-  is counted with its own 30 base TP.
 - **Crucible: start a board from RSR's team window.** With the team as recommended, "Start" presses the board choice's
   start button and commences the duty confirmation; if the start does not reach the board, it is not offered again
   that session.
@@ -2142,11 +2138,6 @@ off.
   of it and what a critical hit adds, both measured from your own hits. The shop and treasure window name it; on the
   safety scale it counts for the enemy auto-attacks a faster team takes fewer of. Physical Damage Dealt on a feed no
   longer reads as damage of every kind.
-- **A finisher on a pack (Beastmaster).** From level 50, on a pack that lives long enough for your TP to reach 250,
-  the axes now wait and Brutal Rage or its kin hits every enemy around your target, when that is worth more than the
-  axes and their combos. An axe hits one enemy with 4 potency per TP, a finisher every enemy within 6 yalms of the
-  target with 1,200, and each combo is weighed with the damage your own combos dealt. Trick waits with the axes
-  outside a chain, so it pairs with the finisher. In your runs no finisher came at all. The trace writes "bst finisher: axes held ...".
 - **Spoils after a fight (Crucible).** A window "RSR - Crucible spoils" now shows which spoils to take and why. It
   says "Take all" when everything fits and nothing costs more than it brings. It names a piece to leave when your
   slots are full, when you already wear it, when it would harm you, or when gear would cost the bonus Mit leeren

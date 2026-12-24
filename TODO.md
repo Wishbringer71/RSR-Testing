@@ -30,14 +30,6 @@ Code-Review; was diese finden, kommt wieder hierher und in dieselbe Reihenfolge,
 
 ## Offene Arbeit
 
-### Weiser: Kardion nach den maximalen LP der Angreifer · N
-
-Nach den maximalen LP gewählt, liegt Kardion auf dem Mitglied mit 84 statt 80 % des erreichbaren Schadens (1.268
-Zeitpunkte, 15 Mitschnitte besser, 3 schlechter).
-Ort: `ObjectHelper.Jobs.cs`.
-Nächster Schritt: Gewicht umstellen, Konzept nachziehen.
-Konzept 01, „Kardia folgt der Aggro“.
-
 ## Technische Schuld
 
 Ohne Wirkung im Kampf oder bewusst eingegangen; je Kosten und Auflösungsbedingung.

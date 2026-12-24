@@ -171,7 +171,7 @@ internal static class OwnHitWatch
 		}
 	}
 
-	// A889 (concept 01, "Die Rotation als Ganzes"): own hits whose text states no potency - the Beastmaster's combos - per
+	// A1026 (concept 21): own hits whose text states no potency - the Beastmaster's combos - per
 	// action since the level or the area last changed, read in potency through DamagePerPotency.
 	private static readonly Dictionary<uint, (double Damage, int Count)> _unstated = [];
 	private static (int Level, uint Territory) _unstatedAt;

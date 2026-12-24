@@ -61,7 +61,7 @@ nicht, und RSR schreibt keine Zeile dazu.
 
 | Vorgabe | Kriterium | Konzeptstelle | Beleg | Messweg |
 |---|---|---|---|---|
-| „Hält der Tank die Aggro, hat er die Heilpriorität“ (Konzept 07, „Vorgabe des Auftraggebers“) | Kardion liegt auf dem lebenden Tank, auf den die gefährlichsten Gegner zielen; zielt dieses Gewicht einen GCD lang auf einen anderen Tank, wechselt es | SGE, „Kardia folgt der Aggro“ | A567 | Mitschnitt mit Weisem und zwei Tanks: Zeile 26 von Kardion auf dem Tank, den die Auto-Angriffe des Bosses (Zeile 21) seit einem GCD treffen |
+| „Hält der Tank die Aggro, hat er die Heilpriorität“ (Konzept 07, „Vorgabe des Auftraggebers“) | Kardion liegt auf dem lebenden Mitglied, auf das die Gegner mit den meisten maximalen LP zielen; zielt dieses Gewicht einen GCD lang auf ein anderes, wechselt es | SGE, „Kardia folgt der Aggro“ | A567, A1534 | Mitschnitt mit Weisem und zwei Tanks: Zeile 26 von Kardion auf dem Tank, den die Auto-Angriffe des Bosses (Zeile 21) seit einem GCD treffen |
 | keine eigene; Upstream 6840fe963 | Im Rudel läuft keine Phlegma-Ladung über, und kein gesetztes Eukrasia verfällt | SGE, „Phlegma vor dem Flächenschaden, nach Pneuma, nicht unter Eukrasia“ | A1054; Wirktexte 24313, 24315 | Mitschnitt mit Weisem im Rudel: Zeilen 21 von Phlegma gegen die Ladungen, die in der Kampfdauer anfallen (zwei zu Beginn, eine je Abklingzeit aus dem Blatt); zwischen Zeile 26 und Zeile 30 von Eukrasia eine Zeile 21 einer eukratischen Aktion |
 | Sicherheit der Gruppe vor Schaden (CLAUDE.md, „Spielweise“) | Deployment Tactics bringt den lebenden Mitgliedern im Wirkradius mehr neue Barriere, als dort schon liegt | SCH, „Deployment Tactics nur mit jemandem, der den Schild bekommt“ | A597, A1512; 41 Einsätze in den Mitschnitten | Mitschnitt mit Gelehrtem: nach jeder Zeile 21 von Deployment Tactics mindestens eine Zeile 26 von Galvanize auf einem anderen Mitglied |
 | Seine Vorgaben vom 26.09.2026: Verbote, Umkreis, Living Dead, Überheilung, Verfall (A151) | Lux Solaris fällt nie unter einem Verbot und nie auf einen gehaltenen Living-Dead-Träger im Radius, nur mit einem Verletzten im Radius, sonst ohne Überheilung, sofort bei Gefährdungsklasse 1 und vor dem Verfall bei jedem Verletzten | SMN, „Wann Lux Solaris zündet“ | A151 bis A156, A234 | Mitschnitt mit Beschwörer: jede Zeile 22 von Lux Solaris trifft ein Mitglied unter vollen LP (LP des Ziels davor) und keinen Träger von Living Dead ohne dessen Zeile 30; keine Zeile 30 des Status, der Lux Solaris freigibt, ohne Zeile 21 von Lux Solaris davor, solange ein Mitglied verletzt war; die Verbote zeigt der Mitschnitt nicht |
@@ -135,9 +135,8 @@ nicht, und RSR schreibt keine Zeile dazu.
   Dauer, obwohl Zeilen 21 auf den Gegner fallen; in 27 Mitschnitten lag keine auf einem Gegner. Für Betäubung und
   Tiefkühlung ist es gemessen (BST, *C1 – Aufhalten zählt als
   Schutz gegen ein Rudel*).
-- Kardia: Die gemessene Gefahr je Sekunde (`EnemyDanger.Rate`) trennt die Gegner, vor dem ersten Treffer ihre maximalen
-  LP. Gemessen an 1.268 Zeitpunkten mit Gegnern auf mehreren Mitgliedern (18 Mitschnitte bis 22.12.2026): Auf das
-  gewählte Mitglied fielen in den nächsten 10 s 80 % des Schadens, den das meistgetroffene bekam.
+- Kardia: Die maximalen LP der Gegner sagen, wen in den nächsten 10 s der meiste Schaden trifft (gemessen: 84 % des
+  erreichbaren; SGE, „Kardia folgt der Aggro“).
 
 ## Heiler
 
@@ -326,9 +325,8 @@ auf den ersten Tank in Haltung und bliebe dort, solange irgendein Mitglied das e
 Tankwechsel, auf dem Tank, der keinen Schaden mehr nimmt. Seine Vorgabe (Konzept 07, „Vorgabe des Auftraggebers"):
 Hält der Tank die Aggro, hat er die Heilpriorität; hält sie der Heiler, muss der Heiler überleben; sind mehrere betroffen, entscheidet die
 Schadensrate.
-- *Was gilt:* Kardion geht auf das lebende Mitglied, auf das die gefährlichsten Gegner zielen: je Mitglied die Summe der
-  gemessenen Gefahr je Sekunde der Gegner, deren Ziel er ist (`EnemyDanger.Rate`, A541, in jedem Kampf gemessen); ehe
-  ein Treffer gemessen ist, die Summe ihrer maximalen LP (der Boss überwiegt). Zielt dieses Gewicht einen GCD lang auf
+- *Was gilt:* Kardion geht auf das lebende Mitglied, auf das die Gegner mit den meisten maximalen LP zielen: je Mitglied
+  deren Summe; bei gleicher Summe entscheidet ihre gemessene Gefahr je Sekunde (`EnemyDanger.Rate`). Zielt dieses Gewicht einen GCD lang auf
   ein anderes Mitglied als den Träger, setzt RSR Kardia neu. Zielt kein Gegner auf ein Mitglied, und bei Gleichstand, gilt
   die Liste. Allein bleibt Kardion beim Spieler, ohne Tank bei Nahkämpfern und anderen (Upstream).
 - *Nicht-Tanks mit Aggro (A1362):* Ein Heiler oder Schadensausteiler, auf den mehr Gefahr zielt als auf jeden Tank, bekommt Kardion ebenso: Der Tank
@@ -338,6 +336,15 @@ Schadensrate.
   kehrte ein Gegner nach dem Zauber zum vorigen Ziel zurück, fast nur Bosse; kleine Gegner blieben 79-mal beim neuen Ziel –
   dort ist die Zuwendung ein echter Wechsel der Aggro. *Preis:* Ein kleiner Gegner, der wirkend zu einem Nicht-Tank
   wechselt, zählt für ihn erst nach dem Ende des Wirkens.
+- *Warum die maximalen LP und nicht der gemessene Schaden:* Gefragt ist, wer in den nächsten Sekunden den meisten Schaden
+  nimmt (seine Vorgabe: die Schadensrate entscheidet). An 1.268 Zeitpunkten mit Gegnern auf mehreren Mitgliedern (18 von
+  27 Mitschnitten bis 22.12.2026, ohne Crucible) fielen in den nächsten 10 s auf das gewählte Mitglied, gemessen am
+  meistgetroffenen: nach maximalen LP 84 %, nach gemessener Gefahr 80 % (Unterschied 90 %: 1,6 bis 5,4 Punkte; 15
+  Mitschnitte besser, 3 schlechter). Ein Gegner trifft in wenigen Sekunden zu selten, als dass seine bisherigen Treffer
+  ihn besser beschreiben als seine Größe. *Verworfen:* maximale LP als Vorwissen, vom gemessenen Schaden über 5 bis 160 s
+  berichtigt (81 bis 83 %); der größte Gegner allein (81 %, er übergeht das Rudel); die Wurzel der LP (84 %, kein
+  Unterschied). *Preis:* Ein kleiner Gegner, der weit über seine Größe trifft, zieht Kardion nicht zu seinem Ziel; das
+  tragen die Heilschwellen, die den Verlauf jedes Mitglieds lesen.
 - *Nur ein erreichbares Mitglied:* Steht das Mitglied mit der Aggro außer Reichweite (30 Yalm) oder Sicht, bleibt ein liegendes
   Kardion, wo es ist, und RSR setzt um, sobald er erreichbar wird. Liegt noch keines, geht es nach der Liste an einen
   erreichbaren. Ohne diese Prüfung wählte RSR Kardia auf den Unerreichbaren, das Spiel lehnte ab, und das Webfenster
@@ -357,13 +364,13 @@ Schadensrate.
   Kardion wird nur genommen, wenn der andere die Aggro nicht hält; mit ihr hat die Aggro Vorrang – zwei Kardion auf dem
   Tank, der Schaden nimmt, heilen beide.
   - *Optionen:* (0) Nullvariante: die Liste allein (Upstream) – Kardion bleibt nach dem Tankwechsel auf dem Tank, der
-  nichts mehr nimmt. (A) Gebaut: das lebende Mitglied, auf das die gefährlichsten Gegner zielen, mit einem GCD Bestätigung.
+  nichts mehr nimmt. (A) Gebaut: das lebende Mitglied, auf das die Gegner mit den meisten maximalen LP zielen, mit einem GCD Bestätigung.
   (B) Das Mitglied, das gerade den meisten Schaden nimmt, gleich welcher Rolle: Kardion folgte jedem Raidwide-Ausreißer
   und jedem Tankbuster auf den Nebentank, und Kardia (5 s) wechselte öfter, als die Heilung je Treffer (170) einbringt.
   (C) Nur das Ziel des Bosses: Im Rudel ohne Boss gälte die Liste, auch wo der andere Tank die meisten Gegner hält.
   *Abwägung im Kampf:* (A) stärkt: Kardion heilt den Tank, der den Schaden nimmt, einen GCD nach der Übernahme.
-  Schwäche: Beim gezielten Zauber eines Bosses auf ein Mitglied zieht Kardion nicht mit. Chance: Die Gefahr je Sekunde ist
-  in jedem Kampf gemessen. Bedrohung: der Tankbuster auf den Nebentank (*Gegenthese 1*). (0) heilt nach dem Wechsel den
+  Schwäche: Beim gezielten Zauber eines Bosses auf ein Mitglied zieht Kardion nicht mit. Chance: Die LP der Gegner
+  stehen ab dem ersten Bild fest. Bedrohung: der Tankbuster auf den Nebentank (*Gegenthese 1*). (0) heilt nach dem Wechsel den
   Falschen, (B) zerstreut Kardion über Ausreißer, (C) verfehlt das Rudel. Es überwiegt (A). *Falsifikation:* (1) *Kein
   Defekt mit der Liste:* widerlegt im *Im Kampf*-Beispiel. (2) *Option falsch:* *Gegenthese 1*, Preis benannt. (3)
   *Ausgeliefert, und nichts ändert sich?* Allein, und solange die Gegner beim Träger bleiben.

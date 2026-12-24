@@ -5747,7 +5747,7 @@ fehlenden freien Platz nennt, ließe das bessere Stück liegen.
       Korrektur folgte dem Zufall und kaufte oder verkaufte die Schuhe nach ihm. Bedrohung: Mit mehr Erfahrung weichst
       du auch ohne Schuhe aus; das Modell wiegt sie dann zu hoch, aber nur auf der Last, die dann noch gemessen wird.
     - *Gegenthese:* „Der Schaden je TP aus der Hieblawine unterschätzt die Instinktaktionen bei 250 TP.“ Zutreffend
-      für Rudel, in denen die Äxte warten (A889). Der Wert ist eine Untergrenze; er überschätzt keinen Kauf.
+      für einen Abschluss auf mehrere Gegner. Der Wert ist eine Untergrenze; er überschätzt keinen Kauf.
     - *Falsifikation, ausgeliefert und nichts ändert sich?* Ohne Kampf seit dem Laden fehlen TP und Nutzungen; dann
       stehen TP-Wirkungen und Wiederkehr bei 0, und die Zeile nennt das.
 - *Ort im Code (A1017):* Messung je Treffer (`CrucibleBoard.RecordTaken`: Block, Parade, Aspekt, Aktion; Spurzeile
