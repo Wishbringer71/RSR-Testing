@@ -225,14 +225,21 @@ Sichtkegel, Übungspuppen: Absichten, die das Spiel nicht kennt.
   Grenze: Einen Gegner, den RSR nach „Engage settings“ nicht angriffe, trifft auch keine Fläche; „Don't pull new enemies
   with AoE“ (ab Werk aus) entscheidet allein nur mit „All targets in range of any action (tanks, AutoDuty)“ (Konzept 03,
   „Flächen, die Gegner treffen, und Gegner, die noch nicht kämpfen“).
-- **„Boss time to kill" (90 s), „Dying time to kill" (10 s), „Dying HP" (2 %)** sind Stellvertreter. Ob ein Gegner ein
-  Boss ist, sagt das Spiel selbst (`IsBossFromIcon`, Rang im Blatt `BNpcBase`); der Beschwörer liest beide Wege. Was
-  „stirbt bald" heißt, hängt am Verbraucher – ob sich ein DoT, ein Ressourcenabbau, eine Positionierung noch lohnt –
-  und gehört in dessen Regel, nicht in eine gemeinsame Zahl. Nach dem Maßstab weichen sie, wenn die Automatik keinen
-  Nachteil hat; einer ist nicht genannt, und der Aufwand eines Umbaus entscheidet nur zwischen Lösungen, die im Kampf
-  gleich gut sind. Im Kampf: Eine feste Bossgrenze von 90 s stuft einen schnell gelegten Boss als Nicht-Boss ein und
-  einen zähen Gegner als Boss; Regeln, die daran hängen, greifen am falschen Gegner. Wie oft, ist unbelegt. *Offen*
-  (TODO, „Einstellungen mit fester Zahl für eine Größe zur Laufzeit“).
+- **„Boss time to kill" (90 s)** entscheidet nur noch über Gegner, denen das Spiel keinen Bossrang gibt (A1483). Der Rang
+  im Blatt `BNpcBase` (2 oder 6, `IsBossFromIcon`) sagt, ob ein Gegner ein Boss ist, und er geht der Schätzung vor.
+  *Gemessen* (30 Mitschnitte, 485 gefallene Bosse, 2.989 gewöhnliche Gegner, Schätzung über 30 s wie im Code): Die 90 s
+  erkannten einen Boss in 67 % seiner Kampfsekunden, 169 von 485 nie; einen gewöhnlichen Gegner hielten sie in 11 % der
+  Sekunden für einen Boss, die Rudelgegner der Dungeons (Rang 3) in den ersten acht Sekunden in 21 %. *Folge:*
+  `IsBossFromTTK` nennt jeden Gegner mit Bossrang einen Boss, sofort und in jeder Phase; ohne Rang gilt weiter die Zahl
+  (langlebige Gegner der offenen Welt). Wo ein falscher Boss schadet, zählt der Rang allein: bei der Zahl der Gegner für
+  Abtausch und beim Ansturm der Tanks als Schaden (Konzept 02).
+- **„Dying time to kill" (10 s), „Dying HP" (2 %)** bleiben als gemeinsame Antwort auf „stirbt gleich“. *Gemessen* an
+  denselben Mitschnitten: Unter 10 s geschätzter Restzeit lebt ein Boss im Median noch 6,2 s, ein gewöhnlicher Gegner
+  4,2 s; über 20 s sind es bei 13 % und 1 %. Unter 2 % LP sind es 2,3 s und 1,3 s. Ihre Verbraucher brauchen genau
+  diese Größenordnung: ob True North (10 s) noch lohnt, ob ein Schlaf noch lohnt, ob ein Schalter des Spielers für das
+  Kampfende greift. Wo die Rechnung eine andere Frist verlangt, fragt die Regel selbst: Leisten und Ladungen am
+  Kampfende nach den verbleibenden GCDs und dem nächsten Fenster (Konzept 03, „K2 – Kampfende: Grundlagen“), DoTs nach
+  ihrer Laufzeit („Time to kill“ je Aktion).
 - **„Only use damaging gap closers within this distance"** ist seine Haltung zum Risiko, in seinem Profil gesetzt
   durch seine Spielweise (nichts, was ihn aus sicherer Position holt): Wie weit ihn ein Sprung aus seiner Position holen
   darf, weiß das Spiel nicht. Wirkung, Zielwahl und Preis: Konzept 03, „Abstand für Sprungangriffe“.

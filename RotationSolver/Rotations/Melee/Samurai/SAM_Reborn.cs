@@ -128,8 +128,6 @@ public sealed partial class SAM_Reborn : SamuraiRotation
 	protected override bool AttackAbility(IAction nextGCD, out IAction? act)
 	{
 		var MeleeMeditationcheck = nextGCD.IsTheSameTo(true, ActionID.OgiNamikiriPvE, ActionID.HiganbanaPvE, ActionID.TenkaGokenPvE, ActionID.MidareSetsugekkaPvE, ActionID.TendoGokenPvE, ActionID.TendoSetsugekkaPvE, ActionID.TendoGokenPvE);
-		var isTargetBoss = AttackTarget?.IsBossFromTTK() ?? false;
-		var isTargetDying = AttackTarget?.IsDying() ?? false;
 
 		// Concept 01, "Meikyo Shisui und Higanbana" (A962): The Balance's use. Meikyo no longer waits while Higanbana
 		// falls into its refresh window ("Higanbana refresh", GCDs) - Higanbana goes under Meikyo, Iaijutsu takes no stack.
@@ -138,7 +136,7 @@ public sealed partial class SAM_Reborn : SamuraiRotation
 		var higanbanaOn = AttackTarget?.HasStatus(true, StatusID.Higanbana) ?? false;
 		var higanbanaDue = !higanbanaOn
 			|| (AttackTarget?.WillStatusEndGCD(HiganbanaPvE.Config.StatusRefreshGcdCount, 0, true, StatusID.Higanbana) ?? false);
-		var higanbanaComes = HiganbanaComes(isTargetBoss);
+		var higanbanaComes = HiganbanaComes;
 		var senForHiganbanaLate = higanbanaDue && (higanbanaComes || !HasFugetsuAndFuka) && SenCount != 1 && !IsLastGCD(true, HakazePvE, GyofuPvE, JinpuPvE, ShifuPvE)
 			&& (!HasFugetsuAndFuka || higanbanaOn);
 		if (senForHiganbanaLate && HasHostilesInRange && MeikyoShisuiPvE.CanUse(out act, usedUp: true))
@@ -147,7 +145,7 @@ public sealed partial class SAM_Reborn : SamuraiRotation
 		}
 
 		if (MeikyoShisuiPvE.CanUse(out act, usedUp: !EnhancedMeikyoShisuiTrait.EnoughLevel || (EnhancedMeikyoShisuiTrait.EnoughLevel && MeikyoShisuiPvE.Cooldown.WillHaveXChargesGCD(2, 1)) || TsubamegaeshiActionReady)
-			&& HasHostilesInRange && (!HasFugetsuAndFuka || (isTargetBoss && isTargetDying) || higanbanaOn || !higanbanaComes))
+			&& HasHostilesInRange && (!HasFugetsuAndFuka || higanbanaOn || !higanbanaComes))
 		{
 			if ((!EnhancedHissatsuTrait.EnoughLevel && SenCount == 0 && !TsubamegaeshiActionReady) || !HasFugetsuAndFuka)
 			{
@@ -235,7 +233,7 @@ public sealed partial class SAM_Reborn : SamuraiRotation
 
 		if (OgiNamikiriPvE.CanUse(out act) && OgiNamikiriPvE.Target.Target != null)
 		{
-			if ((!isTargetBoss || (OgiNamikiriPvE.Target.Target?.HasStatus(true, StatusID.Higanbana) ?? false)) && HasFugetsuAndFuka)
+			if ((!isTargetBoss || !HiganbanaComes || (OgiNamikiriPvE.Target.Target?.HasStatus(true, StatusID.Higanbana) ?? false)) && HasFugetsuAndFuka)
 			{
 				return true;
 			}
@@ -248,9 +246,9 @@ public sealed partial class SAM_Reborn : SamuraiRotation
 			}
 		}
 
-		if (HiganbanaComes(isTargetBoss) && HasFugetsuAndFuka && !WillFugetsuEnd && !WillFukaEnd && !MidareSetsugekkaReady)
+		if (HiganbanaComes && HasFugetsuAndFuka && !WillFugetsuEnd && !WillFukaEnd && !MidareSetsugekkaReady)
 		{
-			if (HiganbanaPvE.CanUse(out act, skipComboCheck: true, skipTTKCheck: isTargetBoss || IsInHighEndDuty))
+			if (HiganbanaPvE.CanUse(out act, skipComboCheck: true, skipTTKCheck: IsInHighEndDuty))
 			{
 				return true;
 			}

@@ -1305,7 +1305,6 @@
   "Targets below this HP count as dying.": "HP 低於此值的目標視為瀕死。",
   "Targets needed to use this action": "使用此技能所需的目標數",
   "Targets with Heal-over-Time": "帶有 HoT 的目標",
-  "Targets with a longer time to kill than this count as bosses.": "擊殺時間超過此值的目標視為首領。",
   "Targets with a shorter time to kill than this count as dying.": "擊殺時間低於此值的目標視為瀕死。",
   "Targets with any of these statuses are attacked first": "優先攻擊帶有以下任一狀態的目標",
   "Targets with any of these statuses are ignored": "忽略帶有以下任一狀態的目標",
@@ -2770,5 +2769,6 @@
   "In a fight: on Move Forward, Shukuchi and its like go to the end of their range.\nOff: to the farthest party member or enemy ahead whose place is safe, and to the end of the range when nobody is there.": "戰鬥中：執行「前進」時，縮地等技能會移動到射程盡頭。\n關閉：移動到前方位置安全且最遠的隊員或敵人處；若前方無人，則移動到射程盡頭。",
   "In a fight: where your job drinks tinctures and holds one, a potion waits if its recast would keep the tincture from its next burst.\nAn HP potion still goes against a tankbuster on you, and before you fall with no healer alive.\nOff: potions go at their threshold.": "戰鬥中：若你的職業會喝爆發藥且身上帶有，冷卻時間會讓爆發藥趕不上下一次爆發的藥水會先保留。\n為應付針對你的死刑，以及沒有存活補師時在你倒下之前的 HP 藥水仍會使用。\n關閉：藥水到達門檻就使用。",
   "In a fight: a filler area attack goes from the number of enemies on which it beats its single target counterpart at your level.\nYour own number replaces that; setting the default again brings it back.": "戰鬥中：在目前等級下，敵人數量足以讓此範圍攻擊超過對應的單體攻擊時才會使用。\n自行設定的數量優先；改回預設值即恢復自動計算。",
-  "In a fight: circles and lines an enemy casts without the game's ground marker are drawn where they land. Needs Splatoon.\nLeft to BossMod's world projection or Splatoon's projection where they draw; their blacklist is respected.\nWhile Splatoon's projection is on, rings and cones it draws against the game's marker go into its blacklist; casts BossMod shows only while they run.": "戰鬥中：敵人詠唱但遊戲沒有顯示地面標記的圓形與直線攻擊，會畫在實際命中的位置。需要 Splatoon。\nBossMod 的世界投影或 Splatoon 的投影會畫的部分就交給它們；並遵守它們的黑名單。\nSplatoon 的投影開啟期間，若它畫出的環形或扇形與遊戲標記不符，會將其加入它的黑名單；BossMod 已顯示的攻擊只在詠唱期間加入。"
+  "In a fight: circles and lines an enemy casts without the game's ground marker are drawn where they land. Needs Splatoon.\nLeft to BossMod's world projection or Splatoon's projection where they draw; their blacklist is respected.\nWhile Splatoon's projection is on, rings and cones it draws against the game's marker go into its blacklist; casts BossMod shows only while they run.": "戰鬥中：敵人詠唱但遊戲沒有顯示地面標記的圓形與直線攻擊，會畫在實際命中的位置。需要 Splatoon。\nBossMod 的世界投影或 Splatoon 的投影會畫的部分就交給它們；並遵守它們的黑名單。\nSplatoon 的投影開啟期間，若它畫出的環形或扇形與遊戲標記不符，會將其加入它的黑名單；BossMod 已顯示的攻擊只在詠唱期間加入。",
+  "Targets the game ranks as bosses always count as such. Any other counts as one with a longer time to kill than this.": "遊戲歸類為首領的目標一律視為首領。其他目標的擊殺時間超過此值時視為首領。"
 }

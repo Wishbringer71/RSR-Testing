@@ -984,7 +984,11 @@ Erneuerungsfenster fällt. Das Erneuerungsfenster bleibt seine Einstellung (ab W
   ebenso weder genannt noch im Modell abgelegt) gegen das Erneuerungsfenster: im Mittel −0,004 %, in 7 Fällen bis +0,07
   %, in 3 bis −0,59 %. Er trägt nichts; es bleibt das Erneuerungsfenster, das auch Higanbana selbst liest.
 - *Lage ohne Higanbana* (A1292): Unter mehreren Zielen sperrt `HiganbanaTargets` Higanbana, und auf einem Gegner, der in
-  weniger als 48 s fällt, die Restzeit-Sperre (Konzept 03, „Das Ende der Gruppe“); auf einem Boss gilt sie nicht. Meikyo
+  weniger als 48 s fällt, die Restzeit-Sperre (Konzept 03, „Das Ende der Gruppe“). Sie gilt auch auf einem Boss (A1483), außer in
+  Savage, Extreme und Ultimate, wo Phasenwechsel die Schätzung verkürzen und erst „stirbt gleich“ sperrt. *Gerechnet*
+  (`samurai_balance_model.py`, Kampflängen 20 bis 420 s, GCD 2,10 bis 2,24 s, Meikyo frei, sobald Higanbana ausbleibt):
+  In Kämpfen unter 100 s bringt die Sperre rund 250 bis 340 Potenz, über alle Längen −270 bis −30, also unter
+  0,1 %. Meikyo
   verlangt Higanbana auf dem Ziel deshalb nur, wo Higanbana gehen darf (`HiganbanaComes`). Sonst geht er nach denselben
   Bedingungen wie mit Higanbana, also nach einem Iaijutsu, dessen Tsubame-gaeshi bereitsteht, die letzte Ladung nur,
   wenn die nächste binnen eines GCDs da ist. *Im Kampf:* Im Rudel kommen die Flächen-Sen nach dem ersten Goken aus zwei

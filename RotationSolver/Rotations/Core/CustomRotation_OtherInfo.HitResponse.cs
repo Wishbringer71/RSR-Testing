@@ -191,7 +191,7 @@ public partial class CustomRotation
 	/// pack. Asked only behind the option that allows the damage use, off by default: the charge is kept for the way to
 	/// a pack.
 	/// </summary>
-	protected static bool DashDamageTarget => HostileTarget is { } target && (target.IsBossFromIcon() || target.IsBossFromTTK());
+	protected static bool DashDamageTarget => HostileTarget is { } target && target.IsBossFromIcon();
 
 	/// <summary>
 	/// Addle for every job that has it, in the defense branches (concept 02, "Identisch in allen vier"; the Blue Mage too,

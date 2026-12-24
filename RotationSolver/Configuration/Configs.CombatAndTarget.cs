@@ -1744,7 +1744,7 @@ internal partial class Configs
 
 	[Node("target")]
 	[UI("Boss time to kill",
-		Description = "Targets with a longer time to kill than this count as bosses.",
+		Description = "Targets the game ranks as bosses always count as such. Any other counts as one with a longer time to kill than this.",
 		Filter = TargetConfig, Section = 3)]
 	[Range(10, 1800, ConfigUnitType.Seconds, 0.02f)]
 	public float BossTimeToKill { get; set; } = 90;

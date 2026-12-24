@@ -123,6 +123,8 @@ public partial class CustomRotation
 	/// was seen to have no effect; counted with the pack, a boss also let two enemies -
 	/// boss and one add - read as a pull. Spent there, it is missing for the knockback it is the tank's
 	/// only answer to.
+	/// The rank in the game's sheet decides alone: in 30 logs none of 42 enemies with a boss rank took the Slow, while the
+	/// time to kill read 21 % of a dungeon's ordinary enemies as bosses in the first eight seconds of a pull (A1483).
 	/// </remarks>
 	protected static int SlowableHostilesInRange()
 	{
@@ -132,7 +134,7 @@ public partial class CustomRotation
 		for (int i = 0, n = hostiles.Count; i < n; i++)
 		{
 			var hostile = hostiles[i];
-			if (hostile != null && hostile.DistanceToPlayer() < range && !hostile.IsBossFromTTK() && !hostile.IsBossFromIcon())
+			if (hostile != null && hostile.DistanceToPlayer() < range && !hostile.IsBossFromIcon())
 			{
 				count++;
 			}

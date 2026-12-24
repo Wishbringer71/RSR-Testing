@@ -121,8 +121,9 @@ public partial class CustomRotation
 	/// window of its own still holds goes now, one per weaponskill. Concept 03, "K2 – Kampfende: Grundlagen" (A1304).
 	/// </summary>
 	/// <param name="count">The weaponskills the gauge still pays for.</param>
+	/// <param name="weaponskill">The weaponskill that spends it, where it takes longer than an ordinary one.</param>
 	/// <returns>True when the fight ends with them.</returns>
-	protected static bool FightEndsWithin(int count)
+	protected static bool FightEndsWithin(int count, IBaseAction? weaponskill = null)
 	{
 		if (!IsLastBoss || NumberOfHostilesInRange > 1 || HostileTarget is not { } target)
 		{
@@ -131,7 +132,7 @@ public partial class CustomRotation
 
 		// Whole weaponskills only: the part of one that is left over covers a forecast that runs a little long.
 		var ttk = target.GetCorrectedTTK();
-		return !float.IsNaN(ttk) && MathF.Floor(ttk / WeaponTotal) <= count;
+		return !float.IsNaN(ttk) && MathF.Floor(ttk / Math.Max(WeaponTotal, weaponskill?.Cooldown.RecastTimeOneChargeRaw ?? 0f)) <= count;
 	}
 
 	private static bool IsLastBoss => DataCenter.NoFightFollowsInThisDuty && HostileTarget is { } target && target.IsBossFromIcon();

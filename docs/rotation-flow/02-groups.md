@@ -268,7 +268,7 @@ flowchart TD
    auslöst; sein Wert ist die Verlangsamung der folgenden Angriffe eines Rudels, und an einem Boss-Tankbuster bringt er
    nichts (sein Hinweis vom 01.10.2026, Boss allein in der Arena). Ein Pull sind so viele Gegner in Reichweite wie die
    globale Zahl „Use tank mitigation when this many enemies target you" der Abwehr (Dunkelritter: seine Barrierenzahl,
-   dazu die Barrierenrückhaltung); Bosse zählen nicht (`SlowableHostilesInRange`). Nicht, solange die Gruppe schon
+   dazu die Barrierenrückhaltung); Bosse zählen nicht (`SlowableHostilesInRange`): Von 42 Gegnern mit Bossrang, die in Abtausch schlugen, nahm in 30 Mitschnitten keiner Gemach an, von 265 Rudelgegnern der Dungeons 222 (A1483). Nicht, solange die Gruppe schon
    verlangsamt ist, und nicht, solange BossModReborn einen Rückstoß nach Wirkende (6 s, Wirktext) und vor Ende der
    Abklingzeit ankündigt (A212, A219); einen Rückstoß innerhalb der Wirkung deckt der Einsatz mit ab. Ohne Modul gibt es
    keine Ankündigung: Abtausch fällt im Pull, und ein Rückstoß in den folgenden 120 s (Abklingzeit, Wirktext) trifft
@@ -289,7 +289,7 @@ flowchart TD
 ### Ansturm der Tanks im Kampf
 
 Ein Ansturm mit Ladungen geht bei jedem Tank im Kampf als Schaden nur hinter einer Option, ab Werk aus, und auch
-eingeschaltet nur gegen einen Boss (`IsBossFromIcon`, `IsBossFromTTK`); ohne sie bleibt er der Bewegung
+eingeschaltet nur gegen einen Boss (`IsBossFromIcon`); ohne sie bleibt er der Bewegung
 (`MoveForwardAbility`). Betroffen sind Intervene (Paladin, „Use Intervene for damage in combat“) und Onslaught (Krieger,
 „Use both stacks of Onslaught during burst while standing still“ und „… when its about to overcap …“); Trajectory
 (Revolverklinge) und Shadowstride (Dunkelritter) nutzen die Rotationen nur zur Bewegung. Zum Pull springt der
@@ -311,11 +311,11 @@ Wall-to-Wall fehlt die Ladung für den Weg zum nächsten Rudel. (A) Gebaut: Scha
 eingeschaltet nur gegen einen Boss. (B) Die Option ohne Bossbedingung: eingeschaltet fehlte die Ladung im Dungeon wie in
 (0). (C) Ab Werk an gegen einen Boss: widerspricht seiner Vorgabe „nicht per default an“. *Abwägung im Kampf:* (A)
 stärkt: Der Tank springt nach jedem Rudel mit voller Ladung zum nächsten. Schwäche: Am Boss fehlen ab Werk bis zu zwei
-Intervene und drei Onslaught an Schaden. Chance: Wer den Schaden am Boss will, schaltet ihn ein. Bedrohung: [Schätzung:
-Ein Gegner, den die Lebensdauer allein als Boss führt (`IsBossFromTTK`), kann mitten in einem Rudel stehen;
-eingeschaltet ginge dort die Ladung.] (0) und (B) nehmen den Weg, (C) seine Voreinstellung. Es überwiegt (A).
+Intervene und drei Onslaught an Schaden. Chance: Wer den Schaden am Boss will, schaltet ihn ein. Boss heißt hier der
+Rang im Spielblatt, nicht die geschätzte Lebensdauer: Sie hielt Rudelgegner in 11 % der Sekunden für einen Boss (A1483),
+und dort ginge die Ladung. (0) und (B) nehmen den Weg, (C) seine Voreinstellung. Es überwiegt (A).
 *Falsifikation:* (1) *Kein Defekt mit Upstreams Ansturm:* widerlegt durch seine Vorgabe und den Wall-to-Wall-Pull, für
-den die Ladung fehlt. (2) *Option falsch:* die Bedrohung, nicht gemessen. (3) *Ausgeliefert, und nichts ändert sich?*
+den die Ladung fehlt. (2) *Option falsch:* Ein Boss ohne Rang im Blatt bekäme den Ansturm nicht; das kostet nur Schaden. (3) *Ausgeliefert, und nichts ändert sich?*
 Bei der Revolverklinge und dem Dunkelritter, deren Rotationen den Ansturm schon nur zur Bewegung nutzen, und mit
 eingeschalteter Option gegen einen Boss.
 *Messweg:* Mitschnitt eines Dungeons mit Paladin oder Krieger: zwischen zwei Rudeln eine Zeile 21 von Intervene oder

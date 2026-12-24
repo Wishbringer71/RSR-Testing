@@ -7581,6 +7581,9 @@ Einsatz. Ein Verstärker von 20 % auf einen GCD sind bei No Mercy rund 90 Potenz
   der angebrochene GCD deckt den Fehler der Schätzung.
   Krieger, Paladin, Mönch, Dragoon, Beschwörer (sterbender Boss schon geregelt), Rotmagier (A966), Gelehrter (A1298) und
   Weißmagier (A1298) sparen am Kampfende nichts mehr oder nichts, was mehr brächte.
+  Bei der Viper zählen für ihre Rattling Coils ebenso die GCDs bis zum Tod, mit den 3,5 s, die Uncoiled Fury belegt
+  (680 und bis zu 340 aus den zwei Folgefähigkeiten je Coil; A1483). In der Mitte eines Dungeons bleiben sie für das
+  nächste Rudel, wo Uncoiled Fury mehrere trifft.
   - *Optionen:* (0) Nullvariante: Die Leiste verfällt mit dem Boss. (1) Upstreams Schalter für den Schnitter („Use Enshroud
     when the boss is about to die“, ab Werk aus) zur Voreinstellung machen: nur ein Job, und er fragt eine feste Restzeit statt der Rückkehr des
     Fensters; er bleibt als Wahl des Spielers. (2) An jedem Boss: In der Mitte eines Dungeons trägt die Leiste ins nächste

@@ -93,9 +93,8 @@ Masked Carnivale, Blaumagier, Beastmaster. Nächster Schritt: Erhebung und Einor
 
 ### Einstellungen mit fester Zahl für eine Größe zur Laufzeit · N
 
-„Boss time to kill“, „Dying time to kill“, „Dying HP“, „Downtime healing delay range“, „Out of combat delay range“ und
-„Countdown lead time“ tragen eine Größe, die das Spiel oder RSR misst, als feste Zahl; eine falsche Bossgrenze greift am
-falschen Gegner.
+„Downtime healing delay range“, „Out of combat delay range“ und „Countdown lead time“ tragen eine Größe, die das Spiel oder
+RSR misst, als feste Zahl.
 Ort: die genannten Einstellungen und ihre Leser.
 Nächster Schritt: je Einstellung den Nachteil der Automatik bestimmen, Loop zur Konstruktion im Konzept, dann Code.
 Konzept 18, „Ziele“, „Tarnung: Zufallsverzögerungen“, „Takt“.

@@ -1305,7 +1305,6 @@
   "Targets below this HP count as dying.": "HP가 이 값 미만인 대상을 죽어 가는 것으로 취급합니다.",
   "Targets needed to use this action": "이 기술을 사용하는 데 필요한 대상 수",
   "Targets with Heal-over-Time": "HoT가 있는 대상",
-  "Targets with a longer time to kill than this count as bosses.": "예상 처치 시간이 이 값보다 긴 대상을 보스로 취급합니다.",
   "Targets with a shorter time to kill than this count as dying.": "예상 처치 시간이 이 값보다 짧은 대상을 죽어 가는 것으로 취급합니다.",
   "Targets with any of these statuses are attacked first": "이 상태 효과 중 하나가 있는 대상을 먼저 공격합니다",
   "Targets with any of these statuses are ignored": "이 상태 효과 중 하나가 있는 대상은 무시합니다",
@@ -2770,5 +2769,6 @@
   "In a fight: on Move Forward, Shukuchi and its like go to the end of their range.\nOff: to the farthest party member or enemy ahead whose place is safe, and to the end of the range when nobody is there.": "전투 중: '전방 이동' 시 축지 같은 기술은 사거리 끝까지 이동합니다.\n끔: 앞쪽에서 자리가 안전한 가장 먼 파티원이나 적에게 이동하고, 아무도 없으면 사거리 끝까지 이동합니다.",
   "In a fight: where your job drinks tinctures and holds one, a potion waits if its recast would keep the tincture from its next burst.\nAn HP potion still goes against a tankbuster on you, and before you fall with no healer alive.\nOff: potions go at their threshold.": "전투 중: 직업이 강화약을 쓰고 강화약을 가지고 있으면, 재사용 대기시간 때문에 강화약이 다음 버스트를 놓치게 될 포션은 아껴 둡니다.\n자신을 향한 탱크버스터에 대비한 HP 포션과, 살아 있는 힐러가 없을 때 쓰러지기 전의 HP 포션은 사용합니다.\n꺼짐: 포션을 각자의 기준에 따라 사용합니다.",
   "In a fight: a filler area attack goes from the number of enemies on which it beats its single target counterpart at your level.\nYour own number replaces that; setting the default again brings it back.": "전투 중: 이 범위 공격은 현재 레벨에서 단일 대상 공격보다 위력이 높아지는 적의 수부터 사용합니다.\n직접 정한 수가 우선하며, 기본값으로 되돌리면 자동 계산으로 돌아갑니다.",
-  "In a fight: circles and lines an enemy casts without the game's ground marker are drawn where they land. Needs Splatoon.\nLeft to BossMod's world projection or Splatoon's projection where they draw; their blacklist is respected.\nWhile Splatoon's projection is on, rings and cones it draws against the game's marker go into its blacklist; casts BossMod shows only while they run.": "전투 중: 적이 게임의 바닥 표시 없이 시전하는 원형과 직선 공격을 떨어질 위치에 표시합니다. Splatoon이 필요합니다.\nBossMod의 월드 표시나 Splatoon의 표시가 이미 그리는 곳은 맡기고, 그 블랙리스트를 따릅니다.\nSplatoon의 표시가 켜진 동안, 게임 표시와 다르게 그린 고리와 부채꼴은 Splatoon의 블랙리스트에 추가합니다. BossMod가 표시하는 공격은 시전 중에만 추가합니다."
+  "In a fight: circles and lines an enemy casts without the game's ground marker are drawn where they land. Needs Splatoon.\nLeft to BossMod's world projection or Splatoon's projection where they draw; their blacklist is respected.\nWhile Splatoon's projection is on, rings and cones it draws against the game's marker go into its blacklist; casts BossMod shows only while they run.": "전투 중: 적이 게임의 바닥 표시 없이 시전하는 원형과 직선 공격을 떨어질 위치에 표시합니다. Splatoon이 필요합니다.\nBossMod의 월드 표시나 Splatoon의 표시가 이미 그리는 곳은 맡기고, 그 블랙리스트를 따릅니다.\nSplatoon의 표시가 켜진 동안, 게임 표시와 다르게 그린 고리와 부채꼴은 Splatoon의 블랙리스트에 추가합니다. BossMod가 표시하는 공격은 시전 중에만 추가합니다.",
+  "Targets the game ranks as bosses always count as such. Any other counts as one with a longer time to kill than this.": "게임에서 보스로 분류된 대상은 항상 보스로 취급합니다. 그 외의 대상은 예상 처치 시간이 이 값보다 길면 보스로 취급합니다."
 }

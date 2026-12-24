@@ -155,6 +155,11 @@ three stuns have hit an enemy, and a stun the game reports as without effect no 
 ### Changed in RotationSolver: `StatusHelper.GuardWastedStatuses`
 
 Hardened Scales is no longer in the list: it halves the damage, and Guard may go under it.
+### Changed in RotationSolver: `CustomRotation.FightEndsWithin`, `CustomRotation.DashDamageTarget`, `ObjectHelper.IsBossFromTTK`
+
+- `FightEndsWithin(count, weaponskill)` takes the weaponskill that spends the gauge, for one that takes longer than an ordinary GCD (optional, null as before).
+- `IsBossFromTTK` answers true for every enemy with a boss rank in the game's sheet, whatever its time to kill.
+- `DashDamageTarget` asks that rank alone; an enemy without it no longer takes a tank's dash for damage.
 
 ## 7.5.8.25+wsh1
 
