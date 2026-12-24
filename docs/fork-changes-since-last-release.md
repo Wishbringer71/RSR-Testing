@@ -412,6 +412,7 @@ two misses in a row.
   GCD could cast a second sleep on the same enemy.
 - Heaven-on-High alone: with no other magicite left and no Raising up, Elder Magicite now saves you from dying too
   instead of waiting for the boss.
+- Deep dungeons: demiclones, Barkbalm and the pomanders against a boss are used in combat right after a weaponskill or spell, so their 2.1 s lock costs almost no time.
 
 ## All jobs
 

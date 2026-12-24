@@ -42723,6 +42723,15 @@ Konzept 03 den Anfang des Punkts „Wann“ entfernt (mein Bearbeitungsskript er
 *Ungeprüft:* dass Jagadishwari auch in der schweren Fassung vorausgeht. *Vorhersage:* `heavenly-shield-answers`: In Orbonne erscheint „heavenly shield against“ auch für #14430.
 *Prüfgrad:* Mitschnitt, Compile, Prüfskripte. Im Spiel nicht beobachtet.
 
+### A1487 · Tiefe Gewölbe: Demiklon, Barkbalm und Boss-Pomander gehen im Kampf direkt nach einem GCD (24.12.2026)
+
+*Frage:* Soll ein Demiklon vor dem Pull gerufen werden, damit seine Sperre im Kampf keinen Moment kostet?
+*Befund:* Jeder Einsatz sperrt die Aktionen 2,1 s (BossModReborn e12406745, `RegisterDeepDungeon`, Werkzeugquelle). RSR drückte im Kampf im ersten freien Moment, gleich wo in der Abklingzeit; gegen deren Ende kam der nächste GCD bis zu 2,1 s später. Ob ein Demiklon einen Boss angreift, der noch nicht kämpft, sagt keine gefundene Quelle (consolegameswiki, eine Websuche; die Führer nennen nur Wirkung und Zeitgewinn).
+*Jetzt:* Im Kampf gehen Demiklon, Barkbalm und die Pomander gegen einen Boss nur im ersten freien Moment nach einem GCD: Die Sperre fällt in die Abklingzeit, der nächste GCD kommt nach einem Sofort-GCD 0,2 s, nach einem Zauber von 1,5 s Wirkzeit 1,1 s später. Rettungen, Raising, Witching und Elder-Magicite warten nie. *Preis:* ein bis zwei Fähigkeiten je Einsatz rücken hinter den nächsten GCD.
+*Verworfen:* der Demiklon vor dem Pull. Sein Nutzen wäre nur noch dieser Bruchteil eines GCD, sein Risiko ein Kampfbeginn, bevor der Spieler steht.
+*Falsifikation:* kein Defekt – widerlegt, die Regel fragte die Abklingzeit nicht; Option falsch – läuft kein GCD, wartet sie nicht, der Einsatz geht nie verloren; ausgeliefert, und nichts ändert sich – wenn er vor dem Boss alles schon gesetzt hat, was die Pomander betrifft; der Demiklon geht immer im Kampf.
+*Prüfgrad:* statisch, Compile. Im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

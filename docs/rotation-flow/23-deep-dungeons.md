@@ -103,7 +103,9 @@ Werk an. Magicite, Demiklone und Weihrauch stehen in „Tiefe Gewölbe: Magicite
   Vor dem Pull, sobald der Boss in Sicht steht (in der Gegnerliste: bis 48 y, in Sicht), sonst im Kampf, solange er
   kämpft (`DataCenter.BossInCombat`, dieselbe Erkennung wie für die Gegenstände im Crucible). Vor dem Pull, weil jeder
   Einsatz die Aktionen sperrt (BossMod setzt nach `UsePomander` 2,1 s, Werkzeugquelle): drei Pomander im Kampf kosteten
-  zu Beginn des Bosskampfs mehrere GCDs, vor dem Pull keinen. Steel und Strength wirken 8 min (consolegameswiki,
+  zu Beginn des Bosskampfs je bis zu einen GCD, vor dem Pull keinen. Im Kampf gehen sie deshalb wie ein Demiklon nur im
+  ersten freien Moment nach einem GCD („Tiefe Gewölbe: Magicite, Demiklone und Weihrauch“, *Im Kampf erst nach einem
+  GCD*), einer je GCD; Raising und Witching warten nie. Steel und Strength wirken 8 min (consolegameswiki,
   Pilgrim's Traverse, 06.11.2026) und decken einen Bosskampf samt Anlauf; mehr als drei je Sorte hält niemand, ein
   vierter verfällt.
 - **Vor dem eigenen Tod** (im Kampf in der kritischen Klasse, `ObjectHelper.IsInCriticalClass`): Raising
@@ -202,6 +204,11 @@ im selben Bild vor). Option
 - **Gegen einen Boss im Kampf:** Elder-Magicite (tötet den Boss; „may not work if the boss is not aggroed first",
   deshalb erst im Kampf), sonst ein Demiklon (Eureka Orthos): Unei zuerst (heilt, schildet 20 % der maximalen LP), dann
   Onion Knight (Schaden und Heilung), dann Doga (Schaden, Versteinerung in der Fläche).
+- **Im Kampf erst nach einem GCD (A1487):** Jeder Einsatz sperrt die Aktionen 2,1 s (BossModReborn, Werkzeugquelle).
+  Ein Demiklon und Barkbalm gehen deshalb im Kampf im ersten freien Moment nach einem GCD, sodass die Sperre in dessen
+  Abklingzeit fällt: Nach einem Sofort-GCD von 2,5 s bleiben 1,9 s, der nächste GCD kommt 0,2 s später statt bis zu
+  2,1 s; nach einem Zauber mit 1,5 s Wirkzeit 1,1 s. Verloren geht der Platz für ein bis zwei Fähigkeiten. Läuft kein
+  GCD, wartet RSR nicht. Eine Rettung und Elder-Magicite warten nie: Dort zählt der Augenblick.
 - **Gegen einen Boss vor dem Pull**, sobald er in Sicht steht, sonst im Kampf: Barkbalm-Weihrauch (für das Stockwerk
   +100 % maximale LP der Gruppe; eine Fee, die Schaden macht und unter 70 % LP heilt; „Particularly useful for bosses").
 - **Nie:** Mazeroot-Weihrauch – Karte, Fallen, Durchgang: eine Entscheidung über den Weg, nicht über den Kampf.
@@ -240,20 +247,18 @@ in den Bosskampf. In Eureka Orthos kommt Unei zu Beginn des Bosskampfs und heilt
 *Nicht gebaut, mit Grund:*
 - Poisonfruit oder ein Primal-Magicite gegen den Boss ohne Gefahr: Schaden am Boss gegen die Rettung auf einem späteren
   Stockwerk – die Sicherheit geht vor, ein Tod beendet den Lauf allein.
-- Ein Demiklon vor dem Pull, solange unbelegt ist, ob er, der „follow and fight alongside the player“, einen Boss
-  angreift, der noch nicht kämpft, und so den Pull vorwegnimmt. Seine Dauer spricht nicht dagegen: Er bleibt bis zum
-  Ende des Stockwerks
-  („Demiclones will despawn if the player who summoned them dies, or once the party leaves the floor“, consolegameswiki,
-  Eureka Orthos, 17.12.2026). *Offen, mit Preis* (TODO, „Tiefe Gewölbe: Demiklon vor dem Pull“): Konstruktion: Einsatz
-  vor dem Pull wie Barkbalm, sobald der Boss in Sicht steht; Unei schildet und heilt dann vom ersten Treffer an, und der
-  Einsatz kostet im Kampf keinen Moment ohne Aktion; Preis: greift der Demiklon den Boss von selbst an, beginnt der
-  Kampf, bevor der Spieler steht.
+- Ein Demiklon vor dem Pull: Sein einziger Vorteil wäre die gesparte Sperre im Kampf, und die kostet im gewählten
+  Moment höchstens einen Bruchteil eines GCD (*Im Kampf erst nach einem GCD*). Dagegen steht, dass keine Quelle sagt, ob
+  er, der „follow and fight alongside the player“ (consolegameswiki, Eureka Orthos), einen Boss angreift, der noch nicht
+  kämpft; dann begänne der Kampf, bevor der Spieler steht. Ein Kampfbeginn zur falschen Zeit wiegt schwerer als der
+  Bruchteil eines GCD.
 - Halten für den letzten Boss eines Satzes: Wo der Satz endet, liest RSR nicht.
 
 *Optionen:* (0) Nullvariante: RSR setzt keinen Stein – auf Stockwerk 23 der Himmelssäule fällt der Spieler mit Inferno
 im Bestand (*Im Kampf*). (A) Steine gegen den Boss ohne Gefahr: verworfen (*Nicht gebaut, mit Grund*). (B) Gebaut:
 Rettung in der kritischen Klasse, Elder oder ein Demiklon gegen den Boss im Kampf, Barkbalm vor dem Pull, Mazeroot nie.
-(C) Ein Demiklon vor dem Pull: offen mit Preis (*Nicht gebaut, mit Grund*).
+(C) Ein Demiklon vor dem Pull: verworfen, weil der Einsatz direkt nach einem GCD denselben Nutzen ohne das Risiko
+bringt (*Nicht gebaut, mit Grund*).
 *Abwägung im Kampf:* (B) stärkt: Eine Rettung tötet die Angreifer und gibt 10 s Unverwundbarkeit; Barkbalm verdoppelt
 die LP vor dem Bosskampf. Schwäche: Ein Elder, das rettet, fehlt gegen den Boss (*Rettung vor dem eigenen Tod*). Chance: Die Spur zeigt je Stockwerk
 die Sorte je Platz, und ein Upload prüft die Zuordnung. Bedrohung: Tod während der Beschwörung (*Gegenthese 2*) und ein

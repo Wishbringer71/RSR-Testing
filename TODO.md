@@ -100,14 +100,6 @@ Ort: Kontrollketten im Satz.
 Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
 Konzept 22, „Kontrollketten im Satz“.
 
-### Tiefe Gewölbe: Demiklon vor dem Pull · N
-
-In Eureka Orthos kommt Unei erst im Bosskampf; ihr Schild und ihre Heilung fehlen beim ersten Treffer, und der Einsatz
-kostet im Kampf einen Moment ohne Aktion. Ob ein Demiklon vor dem Pull den Boss selbst angreift, ist unbelegt.
-Ort: Einsatz der Demiklone gegen einen Boss.
-Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
-Konzept 23, „Tiefe Gewölbe: Magicite, Demiklone und Weihrauch“.
-
 ### ExceptionTrace: Kosten fremder Ausnahmen ungemessen · N
 
 Wirft ein fremdes Plugin je Bild, erhebt RSRs Melder je Bild einen Stapel; diese Framezeit sieht keine Kostenzeile.

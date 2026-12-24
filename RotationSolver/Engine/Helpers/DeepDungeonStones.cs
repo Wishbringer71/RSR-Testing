@@ -142,8 +142,8 @@ internal static class DeepDungeonStones
 				// Reached only when no rescue stone went: death ends a run alone, a boss without it is only harder.
 				Purpose.KillBoss => (bossFighting && !_bossKillerUsed)
 					|| (critical && _rescueArmed && !DeepDungeonPomanders.RaisingStands(dungeon, definition.Value)),
-				Purpose.Ally => bossFighting && !_allyCalled,
-				Purpose.BossFloor => boss && !_barkbalmUsed,
+				Purpose.Ally => bossFighting && !_allyCalled && DeepDungeonPomanders.SparesTheNextGcd(),
+				Purpose.BossFloor => boss && !_barkbalmUsed && DeepDungeonPomanders.SparesTheNextGcd(),
 				_ => false,
 			};
 			if (!wanted)

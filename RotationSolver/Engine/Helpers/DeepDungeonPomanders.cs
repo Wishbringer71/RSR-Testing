@@ -41,6 +41,11 @@ internal static class DeepDungeonPomanders
 	private static readonly Dictionary<uint, (int Effect, float Radius)> _byItem = [];
 	private static readonly HashSet<int> _refused = [];
 	private static bool _fought;
+
+	// Whether the last frame was free after a GCD, and whether this one is the first such frame. The report of a cast can come after
+	// the first free frame, so both conditions count together.
+	private static bool _wasFreeAfterGcd;
+	private static bool _firstFreeAfterGcd;
 	private static byte _floor;
 
 	// Witching acts at once, and the transformed enemies still aim at you while you stay in the critical class; the next one
@@ -57,6 +62,9 @@ internal static class DeepDungeonPomanders
 		var framework = EventFramework.Instance();
 		var dungeon = framework != null && DataCenter.IsInDeepDungeons ? framework->GetInstanceContentDeepDungeon() : null;
 		var player = Player.Object;
+		var free = dungeon != null && player != null && IActionHelper.IsLastActionGCD() && Free(player);
+		_firstFreeAfterGcd = free && !_wasFreeAfterGcd;
+		_wasFreeAfterGcd = free;
 		if (dungeon == null || player == null || player.IsDead || !Service.Config.UseDeepDungeonPomanders)
 		{
 			_refused.Clear();
@@ -113,7 +121,7 @@ internal static class DeepDungeonPomanders
 		for (var effect = 0; effect < Effects.Length; effect++)
 		{
 			var when = Effects[effect].When;
-			if ((when == Moment.AgainstBoss && !boss) || (when != Moment.AgainstBoss && !critical))
+			if ((when == Moment.AgainstBoss && (!boss || !SparesTheNextGcd())) || (when != Moment.AgainstBoss && !critical))
 			{
 				continue;
 			}
@@ -175,6 +183,16 @@ internal static class DeepDungeonPomanders
 	{
 		var actions = FFXIVClientStructs.FFXIV.Client.Game.ActionManager.Instance();
 		return actions != null && actions->AnimationLock <= 0f && !player.IsCasting;
+	}
+
+	/// <summary>
+	/// Whether a use now delays the next GCD as little as it can. Each use locks the actions for about 2.1 s (BossMod's figure); in the
+	/// first free moment after a GCD that lock runs into its recast, at the end of the recast it would delay the next GCD by all of it.
+	/// Outside combat, or with no recast running, there is nothing to wait for. A rescue never asks.
+	/// </summary>
+	internal static bool SparesTheNextGcd()
+	{
+		return !DataCenter.InCombat || DataCenter.DefaultGCDRemain <= 0f || _firstFreeAfterGcd;
 	}
 
 	// Which of the effects an item has, and the radius of its action; -1 for none of them. Read once per item.
