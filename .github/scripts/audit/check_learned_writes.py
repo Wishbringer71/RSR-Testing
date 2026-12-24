@@ -43,6 +43,7 @@ SKIPPED = ('.github', 'bin', 'obj')
 TABLES = ('HostileCastingAreaPotential', 'TankbusterPotential', 'AimedHitPotential', 'HitSeriesOnPlayer',
           'HitSeriesGapOnPlayer', 'HitSeriesShareOnPlayer', 'AreaSeriesSpan', 'TankbusterMarkerHits', 'CrucibleFightLoadsByRank',
           'CrucibleFightNetByRank', 'CrucibleFamiliarLossByRank')
+COMBAT = Path('RotationSolver/Engine/State/DataCenter.Combat.cs')
 HIT_SERIES = Path('RotationSolver/Engine/Helpers/HitSeries.cs')
 AREA_SERIES = Path('RotationSolver/Engine/Watcher.AreaDamage.cs')
 STORE = Path('RotationSolver/Configuration/OtherConfiguration.cs')
@@ -58,16 +59,24 @@ SERIES_STORES = (('HitSeriesOnPlayer', 'HitSeriesRevision'), ('HitSeriesGapOnPla
 # (file, what, pattern): the whole series clean at its end, the rise unclean.
 SERIES_MEASURES = (
     (HIT_SERIES, 'the whole hit series measured clean at its end', re.compile(
-        r'void\s+Close\([^)]*\)\s*\{[^}]*MeasureHitSeries\(actionId,\s*series\.Counted,[^;]*,\s*series\.Share,\s*true\)')),
+        r'void\s+Close\([^)]*\)\s*\{[^}]*MeasureHitSeries\(actionId,\s*series\.Counted,[^;]*,\s*series\.Share,\s*!series\.Cut\)')),
+    (HIT_SERIES, 'a hit series cut short by his death or the end of the fight kept from counting as whole', re.compile(
+        r'if\s*\(\s*Player\.Object\?\.IsDead\s*==\s*true\s*\)\s*\{\s*CutShort\(\);.*?void\s+CutShort\(\)\s*\{.*?'
+        r'series\.Cut\s*\|=\s*!Over\(|void\s+CutShort\(\)\s*\{.*?series\.Cut\s*\|=\s*!Over\(.*?'
+        r'if\s*\(\s*Player\.Object\?\.IsDead\s*==\s*true\s*\)\s*\{\s*CutShort\(\);', re.S)),
+    (COMBAT, 'a hit series cut short at the end of the fight', re.compile(
+        r'void\s+ResetCombatRecords\(\)\s*\{(?:(?!\bstatic\b).)*?HitSeries\.CutShort\(\);', re.S)),
     (HIT_SERIES, 'the rise of a hit series measured unclean', re.compile(
         r'void\s+Rise\([^)]*\)\s*\{.*?MeasureHitSeries\(actionId,\s*series\.Counted,\s*gap,\s*series\.Share,\s*false\)',
         re.S)),
     (HIT_SERIES, 'the series closed when its window passed', re.compile(
         r'if\s*\(\s*_open\.Remove\(id,\s*out\s+var\s+ended\)\s*\)\s*\{\s*Close\(id,\s*ended\);')),
     (AREA_SERIES, 'the whole area series span measured clean at its end', re.compile(
-        r'void\s+CloseAreaSeries\([^)]*\)\s*\{(?:(?!\bstatic\b).)*?MeasureAreaSeriesSpan\(listed,[^;]*,\s*true\)', re.S)),
+        r'void\s+CloseAreaSeries\([^)]*\)\s*\{(?:(?!\bstatic\b).)*?MeasureAreaSeriesSpan\(listed,[^;]*,\s*!series\.Cut\)', re.S)),
+    (AREA_SERIES, 'an area series cut short by the end of the fight or a wipe kept from counting as whole', re.compile(
+        r'var\s+cut\s*=\s*!DataCenter\.InCombat\s*\|\|\s*!DataCenter\.PartyMembers\.Exists\(.*?series\.Cut\s*\|=\s*cut\b', re.S)),
     (AREA_SERIES, 'the whole sum of an area series measured clean at its end', re.compile(
-        r'void\s+CloseAreaSeries\([^)]*\)\s*\{(?:(?!\bstatic\b).)*?series\.Owed\s*&&\s*series\.Clean\s*\)\s*\{\s*'
+        r'void\s+CloseAreaSeries\([^)]*\)\s*\{(?:(?!\bstatic\b).)*?series\.Owed\s*&&\s*series\.Clean\s*&&\s*!series\.Cut\s*\)\s*\{\s*'
         r'OtherConfiguration\.MeasureAreaShare\(listed,\s*series\.Highest,\s*true\)', re.S)),
     (AREA_SERIES, 'a running sum of an area series measured unclean', re.compile(
         r'MeasureAreaShare\(id,\s*highest,\s*NoteSeriesReading\(id,\s*highest,\s*clean\)\).*?return\s+clean\s*&&\s*!series\.Owed;',
@@ -187,18 +196,27 @@ def self_test():
             }
             private static void Close(uint actionId, Series series)
             {
-                if (series.Counted > 1) { OtherConfiguration.MeasureHitSeries(actionId, series.Counted, Milliseconds(series.LongestGap), series.Share, true); }
+                if (series.Counted > 1) { OtherConfiguration.MeasureHitSeries(actionId, series.Counted, Milliseconds(series.LongestGap), series.Share, !series.Cut); }
+            }
+            internal static void CutShort() { foreach (var (id, series) in _open) { series.Cut |= !Over(id, series, now); } }
+            internal static void Update() { if (Player.Object?.IsDead == true) { CutShort(); } }''',
+        COMBAT: '''
+            internal static void ResetCombatRecords()
+            {
+                HitSeries.CutShort();
             }''',
         AREA_SERIES: '''
             OtherConfiguration.MeasureAreaShare(id, highest, NoteSeriesReading(id, highest, clean));
             private static bool NoteSeriesReading(uint listed, float sum, bool clean) { return clean && !series.Owed; }
             private static void CloseAreaSeries(uint listed, AreaSeries series)
             {
-                if (series.Last > series.First) { OtherConfiguration.MeasureAreaSeriesSpan(listed, span, true); }
-                if (series.Owed && series.Clean) { OtherConfiguration.MeasureAreaShare(listed, series.Highest, true); }
+                if (series.Last > series.First) { OtherConfiguration.MeasureAreaSeriesSpan(listed, span, !series.Cut); }
+                if (series.Owed && series.Clean && !series.Cut) { OtherConfiguration.MeasureAreaShare(listed, series.Highest, true); }
             }
             internal static void CloseEndedAreaSeries()
             {
+                var cut = !DataCenter.InCombat || !DataCenter.PartyMembers.Exists(static member => member is { IsDead: false });
+                series.Cut |= cut && recent;
                 _ = _areaSeries.Remove(listed);
                 CloseAreaSeries(listed, series);
             }
@@ -293,19 +311,27 @@ def self_test():
     }
     assert not series_problems(good), f'the intact series measures were rejected: {series_problems(good)}'
     broken_cases = (
-        (HIT_SERIES, 'Milliseconds(series.LongestGap), series.Share, true)', 'Milliseconds(series.LongestGap), series.Share, false)',
+        (HIT_SERIES, 'CutShort(); }', '}', 'a hit series cut short by his death or the end of the fight kept from counting as whole'),
+        (HIT_SERIES, 'series.Cut |= !Over(id, series, now);', '',
+         'a hit series cut short by his death or the end of the fight kept from counting as whole'),
+        (COMBAT, 'HitSeries.CutShort();', '', 'a hit series cut short at the end of the fight'),
+        (AREA_SERIES, 'series.Cut |= cut && recent;', '',
+         'an area series cut short by the end of the fight or a wipe kept from counting as whole'),
+        (AREA_SERIES, 'series.Clean && !series.Cut)', 'series.Clean)', 'the whole sum of an area series measured clean at its end'),
+        (HIT_SERIES, 'series.Share, !series.Cut)', 'series.Share, true)', 'the whole hit series measured clean at its end'),
+        (HIT_SERIES, 'Milliseconds(series.LongestGap), series.Share, !series.Cut)', 'Milliseconds(series.LongestGap), series.Share, false)',
          'the whole hit series measured clean at its end'),
         (HIT_SERIES, 'series.Counted, gap, series.Share, false)', 'series.Counted, gap, series.Share, true)',
          'the rise of a hit series measured unclean'),
         (HIT_SERIES, 'series.Counted, gap, series.Share, false)', 'series.Counted, gap, 0f, false)',
          'the rise of a hit series measured unclean'),
-        (HIT_SERIES, 'Milliseconds(series.LongestGap), series.Share, true)', 'Milliseconds(series.LongestGap), 0f, true)',
+        (HIT_SERIES, 'Milliseconds(series.LongestGap), series.Share, !series.Cut)', 'Milliseconds(series.LongestGap), 0f, !series.Cut)',
          'the whole hit series measured clean at its end'),
         (STORE, 'revision: HitSeriesShareRevision)', ')', 'the learned file of HitSeriesShareOnPlayer loaded through its revision'),
         (STORE, 'RevisedStore<float> HitSeriesShareRevision', 'RevisedStore<float> SeriesShareRevision',
          'the revision of HitSeriesShareOnPlayer'),
         (HIT_SERIES, 'Close(id, ended);', '', 'the series closed when its window passed'),
-        (AREA_SERIES, 'MeasureAreaSeriesSpan(listed, span, true)', 'MeasureAreaSeriesSpan(listed, span, false)',
+        (AREA_SERIES, 'MeasureAreaSeriesSpan(listed, span, !series.Cut)', 'MeasureAreaSeriesSpan(listed, span, false)',
          'the whole area series span measured clean at its end'),
         (AREA_SERIES, 'MeasureAreaShare(listed, series.Highest, true)', 'MeasureAreaShare(listed, series.Highest, false)',
          'the whole sum of an area series measured clean at its end'),
@@ -368,7 +394,7 @@ def main():
         for number, line in writes_in(path.read_text(encoding='utf-8-sig')):
             problems.append(f'{path}:{number}: {line}')
     series = series_problems({path: path.read_text(encoding='utf-8-sig')
-                              for path in (HIT_SERIES, AREA_SERIES, STORE, HARMFUL, UNIVERSAL, BOARD)})
+                              for path in sorted({path for path, _, _ in SERIES_MEASURES})})
     if series:
         print('The learned stores no longer revise as concept 13 says ("Stufe 6", "Stufe 7"):')
         for problem in series:

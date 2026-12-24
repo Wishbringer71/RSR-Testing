@@ -699,3 +699,4 @@ turn you away from the real one. Now only a cast that ends with the marker count
 - A status that has just run out no longer reads as lasting forever in its last second. The client shows 0 s until the server takes it away, so healing for a tank coming out of Hallowed Ground or Walking Dead now starts in time.
 - "Hold HP and MP potions for the tincture" no longer holds potions while the burst is switched off, or when the first burst does not come with the pull.
 - An enemy worn out by stuns can be stunned again 60 seconds after the last one landed, instead of not for the rest of the fight.
+- What is remembered within a fight now ends with it: a hit series cut short by a death no longer counts as a whole one, another healer's heal that never showed is no longer credited later, and Peripheral Synthesis is tried again after a while on an enemy that shook it off.

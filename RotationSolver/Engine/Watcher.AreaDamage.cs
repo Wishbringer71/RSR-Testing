@@ -330,6 +330,9 @@ public static partial class Watcher
 		public float Highest;
 		public bool Clean = true;
 		public bool Owed;
+
+		// The fight ended or nobody in the party was left alive before it was over: its figures may be a part (A1548).
+		public bool Cut;
 	}
 
 	// Whether a landing goes in as a clean reading at once. A running sum of a series does not: it raises the figure, and
@@ -358,10 +361,10 @@ public static partial class Watcher
 
 		if (series.Last > series.First)
 		{
-			OtherConfiguration.MeasureAreaSeriesSpan(listed, (float)(series.Last - series.First).TotalSeconds, true);
+			OtherConfiguration.MeasureAreaSeriesSpan(listed, (float)(series.Last - series.First).TotalSeconds, !series.Cut);
 		}
 
-		if (series.Owed && series.Clean)
+		if (series.Owed && series.Clean && !series.Cut)
 		{
 			OtherConfiguration.MeasureAreaShare(listed, series.Highest, true);
 			DefenseTrace.Line($"area series {DataCenter.ActionName(listed)} #{listed}: over, {series.Highest:P0} in all - one clean reading");
@@ -381,8 +384,10 @@ public static partial class Watcher
 		}
 
 		var now = DateTime.Now;
+		var cut = !DataCenter.InCombat || !DataCenter.PartyMembers.Exists(static member => member is { IsDead: false });
 		foreach (var (listed, series) in _areaSeries)
 		{
+			series.Cut |= cut && (now - series.Last).TotalSeconds <= series.CastSeconds;
 			if ((now - series.Last).TotalSeconds > series.CastSeconds && !HasOpenLanding(listed))
 			{
 				_ = _areaSeries.Remove(listed);
@@ -460,6 +465,16 @@ public static partial class Watcher
 	}
 
 	private static readonly Dictionary<string, FirstPart> _firstPartByName = [];
+
+	/// <summary>Forgets the casts that wait for a hit of the same name, at the end of a fight.</summary>
+	internal static void ClearLandings()
+	{
+		lock (_emptyLandingByName)
+		{
+			_emptyLandingByName.Clear();
+			_firstPartByName.Clear();
+		}
+	}
 
 	private static void NoteFirstPart(ActionEffectSet set, Lumina.Excel.Sheets.Action action)
 	{
@@ -569,8 +584,6 @@ public static partial class Watcher
 		{
 			if (!DataCenter.InCombat)
 			{
-				_emptyLandingByName.Clear();
-				_firstPartByName.Clear();
 				return;
 			}
 

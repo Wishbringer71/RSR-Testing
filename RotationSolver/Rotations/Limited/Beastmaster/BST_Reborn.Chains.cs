@@ -23,6 +23,7 @@ public sealed partial class BST_Reborn
 	private BeastmasterTPPlan.Rules _tpRules;
 	private BeastmasterTPPlan.Step _tpBlocked;
 	private long _tpBlockedAt;
+	private long _tpBlockedSeen;
 
 	/// <summary>
 	/// The next use of the TP: an axe or a finisher, Trick, Rally or Rallying Cheer, or none while waiting is worth more.
@@ -58,13 +59,17 @@ public sealed partial class BST_Reborn
 		if (!TakeStep(step, out act))
 		{
 			var now = Environment.TickCount64;
-			if (step != _tpBlocked)
+			var gcd = TimeSpan.FromSeconds(DataCenter.DefaultGCDTotal).TotalMilliseconds;
+			// Not asked for a GCD - the fight before, a pause -, the wait begins anew.
+			if (step != _tpBlocked || now - _tpBlockedSeen > gcd)
 			{
 				_tpBlocked = step;
 				_tpBlockedAt = now;
 			}
 
-			if (now - _tpBlockedAt <= DataCenter.DefaultGCDTotal * 1000f)
+			_tpBlockedSeen = now;
+
+			if (now - _tpBlockedAt <= gcd)
 			{
 				return false;
 			}

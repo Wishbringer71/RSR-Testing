@@ -69,7 +69,7 @@ public static class StunWatch
 
 	// How long the wear and the immunity last from the last landing. No sheet and no status gives it: in 27 recordings the
 	// latest resisted stun came 58 s after it, none later, and a stun after 104 s ran at full length (concept 08, A1547).
-	private const float SecondsUntilFresh = 60f;
+	internal const float SecondsUntilFresh = 60f;
 
 	/// <summary>One target of an action set, as far as stuns are concerned.</summary>
 	/// <param name="Target">The target's object id.</param>

@@ -4993,16 +4993,6 @@
   },
   {
    "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.Chains.cs",
-   "code": "if (now - _tpBlockedAt <= DataCenter.DefaultGCDTotal * 1000f)",
-   "values": [
-    "1000"
-   ],
-   "status": "exception",
-   "loop": "A1533",
-   "reason": "Seconds to milliseconds."
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.Chains.cs",
    "code": "private static float WeaveSlot => DataCenter.DefaultGCDTotal / 2;",
    "values": [
     "2"
@@ -5661,7 +5651,7 @@
   },
   {
    "file": "RotationSolver/Engine/Helpers/StunWatch.cs",
-   "code": "private const float SecondsUntilFresh = 60f;",
+   "code": "internal const float SecondsUntilFresh = 60f;",
    "values": [
     "60"
    ],

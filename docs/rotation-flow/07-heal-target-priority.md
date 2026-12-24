@@ -1991,7 +1991,9 @@ und Lost Cure (20726, 2 s Wirkzeit) aus Bozja (A1296): Der Text der Option nennt
 - Seitdem ist Heilung eines anderen auf ihm gelandet (`HealFromOthers`). Das ist zum einen eine Aktion, deren
   LP-Anstieg während des Wirkens ankam; als Quelle zählt jeder außer dem Spieler, seinen Objekten und den Gegnern, also
   ein anderer Heiler, ein NPC oder das Ziel selbst (Sturmkeil, Blutbad). Ihre Wirkung darf schon vor dem Beginn gemeldet sein, es
-  zählt die Landung. Zum anderen zählt ein Tick über Zeit, während das Ziel eine Heilung über Zeit eines anderen trägt;
+  zählt die Landung. Zeigt sich der Anstieg nicht binnen eines GCD nach der Meldung (gemessen kommt er nach 1,0 bis 1,5 s), nahm ihn
+  ein gleichzeitiger Treffer, und die Heilung zählt nicht mehr (A1548); sonst gälte ein späterer Anstieg aus eigener Heilung als
+  ihrer, und RSR bräche einen Zauber ab, den niemand überflüssig gemacht hat. Zum anderen zählt ein Tick über Zeit, während das Ziel eine Heilung über Zeit eines anderen trägt;
   nennt der Tick einen Status, den das Ziel nicht trägt (Asylum, Sacred Soil, Kardia), zählt er als der eines anderen,
   wenn ein anderes Mitglied diesen Status trägt und der Spieler keinen eigenen (A1521).
   Nicht zählen die eigene Heilung, die des eigenen Begleiters (Eos, Selene, Mondstein-Karfunkel; Blatt `Pet`, Zeilen 6,

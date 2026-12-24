@@ -20,9 +20,13 @@ namespace RotationSolver.Engine.Helpers;
 /// </remarks>
 internal static class HealFromOthers
 {
-	// A heal reported and not yet seen in the health: how much it can add, at most what was missing, and the lowest health
-	// since its effect, from which its rise is counted.
-	private readonly record struct Held(uint Expected, uint Lowest);
+	// A heal reported and not yet seen in the health: how much it can add, at most what was missing, the lowest health
+	// since its effect, from which its rise is counted, and when it was reported. One that does not show within a GCD was
+	// taken by a hit at the same moment; kept, a later rise by another heal would pass for it (A1548).
+	private readonly record struct Held(uint Expected, uint Lowest, DateTime At)
+	{
+		public bool Lost => (DateTime.Now - At).TotalSeconds > DataCenter.DefaultGCDTotal;
+	}
 
 	private static readonly Dictionary<ulong, Held> _held = [];
 	private static readonly Dictionary<ulong, (DateTime At, uint Total)> _landed = [];
@@ -42,15 +46,15 @@ internal static class HealFromOthers
 		}
 
 		var id = member.GameObjectId;
-		if (_held.TryGetValue(id, out var held))
+		if (_held.TryGetValue(id, out var held) && !held.Lost)
 		{
 			// A second heal before the first showed: both rise from the lowest health, together at most to the maximum.
 			var lowest = Math.Min(held.Lowest, hp);
-			_held[id] = new Held(Math.Min(held.Expected + expected, max > lowest ? max - lowest : 0u), lowest);
+			_held[id] = new Held(Math.Min(held.Expected + expected, max > lowest ? max - lowest : 0u), lowest, DateTime.Now);
 		}
 		else
 		{
-			_held[id] = new Held(expected, hp);
+			_held[id] = new Held(expected, hp, DateTime.Now);
 		}
 	}
 
@@ -145,7 +149,7 @@ internal static class HealFromOthers
 		}
 
 		var hp = member.CurrentHp;
-		if (hp == 0)
+		if (hp == 0 || held.Lost)
 		{
 			// He fell before it showed: it will not land, and the raise would read as its rise.
 			_ = _held.Remove(member.GameObjectId);

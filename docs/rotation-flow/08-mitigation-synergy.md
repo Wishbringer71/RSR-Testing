@@ -842,7 +842,9 @@ Abklingzeit 180 s.
   und Glockenspiel, Panhaima, Makrokosmos oder Seraphenlehre könnten nach dem letzten Treffer gehen, 120 bis 180 s
   Abklingzeit ohne Wirkung. Seine Mitschnitte vom 11.11.2026 zeigen echte Serien im festen Takt (1,1 s, 3,0 s, 3,1 s
   zwischen den Treffern) und gelernte Zweierserien mit 7 bis 10 s Abstand, wiederkehrende Einzelzauber in der
-  Glockendauer; für beide endet die Serie nach ihrem eigenen Takt. *Gegenthese 1 – Ein Treffer kommt etwas später als je
+  Glockendauer; für beide endet die Serie nach ihrem eigenen Takt. *Abgebrochen (A1548):* Stirbt der Spieler oder endet der Kampf,
+  bevor eine Serie nach diesem Takt vorbei ist, bestätigt sie keinen Wert und widerlegt keinen; sie hebt ihn nur. Sonst zählte ein
+  Wipe nach dem zweiten von fünf Treffern als ganze Zweierserie, und nach wenigen sänke die gelernte Zahl. *Gegenthese 1 – Ein Treffer kommt etwas später als je
   gesehen (Verzögerung des Servers):* Dann gilt die Serie kurz als vorbei, und eine Heilung, die auf sie wartet, geht in
   diesem Augenblick nicht; der nächste Treffer zählt in dieselbe Serie, sie gilt wieder als laufend, und der größere
   Abstand ist gelernt. *Gegenthese 2 – Die Zahl selbst sinkt nicht:* Für eine angekündigte Serie (Wirken vor dem ersten

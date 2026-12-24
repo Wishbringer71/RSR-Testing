@@ -1,4 +1,5 @@
 using System.Diagnostics.CodeAnalysis;
+using ECommons.GameHelpers;
 using RotationSolver.Updaters;
 
 namespace RotationSolver.Engine.Helpers;
@@ -25,6 +26,9 @@ internal static class HitSeries
 		public DateTime LastCounted;
 		public int Counted;
 		public TimeSpan LongestGap;
+
+		// He died or the fight ended before it was over: its figures may be a part, and only raise what is known (A1548).
+		public bool Cut;
 
 		// The damage of every hit of the series to the player, those closer than a second to the one before included, as
 		// an unmitigated share of his maximum HP: what the series takes from the party, not what triggers the bell.
@@ -183,7 +187,7 @@ internal static class HitSeries
 	{
 		if (series.Counted > 1)
 		{
-			OtherConfiguration.MeasureHitSeries(actionId, series.Counted, Milliseconds(series.LongestGap), series.Share, true);
+			OtherConfiguration.MeasureHitSeries(actionId, series.Counted, Milliseconds(series.LongestGap), series.Share, !series.Cut);
 			float learned;
 			lock (OtherConfiguration.HitSeriesGate)
 			{
@@ -191,7 +195,22 @@ internal static class HitSeries
 			}
 
 			DefenseTrace.Line($"hit series {ActionName(actionId)} #{actionId} ended: {series.Counted} hits, {series.Share:P0} of"
-				+ $" your max HP unmitigated, learned {learned:P0}");
+				+ $" your max HP unmitigated, learned {learned:P0}{(series.Cut ? " - cut short, no whole series" : string.Empty)}");
+		}
+	}
+
+	/// <summary>
+	/// The player died or the fight ended: every series not over by its learned gap is cut short and confirms no figure.
+	/// </summary>
+	internal static void CutShort()
+	{
+		var now = DateTime.Now;
+		lock (OtherConfiguration.HitSeriesGate)
+		{
+			foreach (var (id, series) in _open)
+			{
+				series.Cut |= !Over(id, series, now);
+			}
 		}
 	}
 
@@ -426,6 +445,11 @@ internal static class HitSeries
 		var now = DateTime.Now;
 		if (window > 0f && _open.Count > 0)
 		{
+			if (Player.Object?.IsDead == true)
+			{
+				CutShort();
+			}
+
 			CloseEnded(now, window);
 		}
 

@@ -22,7 +22,9 @@ internal static partial class DataCenter
 		}
 	}
 
-	/// <summary>An enemy's action other than an auto-attack hit the player: the marker before it has resolved.</summary>
+	/// <summary>
+	/// The marker before it has resolved: an enemy's action other than an auto-attack hit the player, or the fight is over.
+	/// </summary>
 	internal static void NoteOwnMarkerHit() => _ownMarkerPending = false;
 
 	/// <summary>
@@ -41,7 +43,6 @@ internal static partial class DataCenter
 
 		if (!InCombat)
 		{
-			_ownMarkerPending = false;
 			return false;
 		}
 

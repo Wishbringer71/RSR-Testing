@@ -43330,6 +43330,21 @@ danach beginnt die Frist neu.
 *Preis:* Hält die Immunität länger, kostet das je 60 s einen vergeblichen Versuch.
 *Prüfgrad:* Messung, Compile; im Spiel nicht beobachtet. Zwischen 58 und 104 s gibt es keine Landung in den Daten; die Frist selbst trägt die Forenquelle.
 
+### A1548 · Was RSR sich in einem Kampf merkt, endet mit ihm (24.12.2026)
+
+*Befund und Behebung, je Stelle:* (1) Blaumagier: Traf Peripheral Synthesis einmal ohne Lightheaded, ging es bis Kampfende nicht mehr auf dieses
+Ziel, obwohl die Immunität nur eine Weile hält; jetzt folgt nach 60 s ein neuer Versuch (Frist des Stuns, für Lightheaded nicht gemessen).
+(2) Eine Trefferserie, die der Tod des Spielers oder das Kampfende abbrach, galt als ganze und konnte die gelernte Zahl der Treffer senken – Glockenspiel
+hätte danach zu früh aufgehört zu warten; sie hebt jetzt nur noch Werte, ebenso eine
+Flächenserie, die das Kampfende oder der Tod der ganzen Gruppe abbricht. (3) Eine fremde Heilung, deren Anstieg ein gleichzeitiger Treffer verdeckte,
+blieb als „unterwegs“ stehen und wurde der nächsten eigenen gutgeschrieben, worauf RSR einen gebrauchten Heilzauber abbrechen konnte; sie verfällt nach einem GCD.
+(4) Leere Landungen gelisteter Würfe, der Marker auf dem Spieler und der blockierte TP-Schritt des Beastmasters galten bis in den nächsten
+Kampf; sie enden am Kampfende bzw. nach einem GCD ohne Nachfrage. (5) TP von Rally und Rallying Cheer: Ohne lesbaren Wirktext blieb der Rückfall für die
+Sitzung gespeichert; jetzt wird neu gelesen.
+*Preis:* (1) in Sets mit stärkerem Füllzauber je 60 s höchstens die Differenz zu 220 Potenz; (2) ein Kampf, der gleich nach einer Serie endet, bestätigt sie nicht;
+(3) käme ein Anstieg später als einen GCD nach der Meldung, bräche RSR einen überflüssigen Zauber nicht ab (gemessen 1,0 bis 1,5 s).
+*Prüfgrad:* Code, Compile; keine der Lagen im Spiel beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

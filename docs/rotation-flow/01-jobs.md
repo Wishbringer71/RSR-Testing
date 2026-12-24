@@ -2592,7 +2592,10 @@ ohne Regel fehlt in jedem längeren Kampf sein Schaden über Zeit.
   - *Replikator → Senfbombe:* Replikator nur auf ein Ziel ohne Lightheaded, auf dem sein letzter Treffer den
     Zustand gesetzt hat (400 statt 220); danach Senfbombe auf das Ziel unter eigenem Lightheaded (Schaden über Zeit,
     15 s), nicht zweimal hintereinander. Lightheaded nutzt sich laut Wirktext ab („Repeated use"); ein Ziel, auf dem er
-    nicht mehr landet, ist für eine Weile immun, seine Art nicht. Darum je Ziel, nicht je Art.
+    nicht mehr landet, ist für eine Weile immun, seine Art nicht. Darum je Ziel, nicht je Art, und nur für die Frist, nach der auch ein
+    abgenutzter Stun wieder landet (60 s, Konzept 08; für Lightheaded selbst nicht gemessen, A1548). Danach geht ein neuer Versuch;
+    landet der Zustand wieder nicht, traf er mit 220 statt 210 des Füllzaubers und kostete nichts, nur in Sets mit einem stärkeren
+    Füllzauber die Differenz.
   - *Stimme des Widders → Ultravibration:* Widder nur, wo Ultravibration töten kann: Ziel nicht höherer Stufe, Art nicht
     als immun gegen die Klasse gelernt, Deep Freeze auf der Art nicht als widerstanden gelernt. Die gelernte Immunität
     sperrt Ultravibration; ohne die Bedingung am Widder bliebe sie bereit, und der Widder ginge jeden GCD.

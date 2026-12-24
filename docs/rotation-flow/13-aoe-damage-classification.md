@@ -2930,7 +2930,8 @@ Umfang). Stufe 6 trägt:
 
 **Gilt** (A1047, A1048). Serie, Pause und Dauer der Flächenserie laufen über die Revision der Stufen 1 bis 3
 (`RevisedStore`; Regeln 4, 5 und 5b, für Einträge der alten Datei der gleichbleibende Abfall): Eine saubere Messung ist
-eine ganze Serie mit ihrem Endstand; ein Teilstand, der den gezeigten Wert übersteigt, hebt ihn sofort als unsaubere
+eine ganze Serie mit ihrem Endstand – nicht eine, die der Tod des Spielers (bei der Flächenserie der Tod der ganzen Gruppe) oder das
+Kampfende abbrach (A1548) –; ein Teilstand, der den gezeigten Wert übersteigt, hebt ihn sofort als unsaubere
 Messung. Der Markertreffer trägt die Spielversion am Eintrag und wird nur nach dem gleichbleibenden Abfall ersetzt:
 Kommen in einer anderen Version drei Messungen derselben Aktion in Folge später als der Verzug mal Toleranz und liegen
 sie untereinander innerhalb der Toleranz, ersetzt ihr kürzester den Verzug. Herleitung, Preis und Prüfung unter

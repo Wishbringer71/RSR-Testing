@@ -28,13 +28,6 @@ Code-Review; was diese finden, kommt wieder hierher und in dieselbe Reihenfolge,
 
 ## Defekte
 
-### Kleine Zustände, die einen Kampf überdauern · N
-Blaumagier: Peripheral Synthesis gilt nach einem Treffer ohne Status bis Kampfende als wirkungslos (`OwnHitWatch.LastLanded`).
-`Watcher._emptyLandingByName` überlebt den Kampf. `HitSeries._open` nimmt eine durch Tod abgebrochene Serie als ganze.
-`HealFromOthers._held` schreibt eine ausgebliebene fremde Heilung später gut. Die eigene Zielmarke
-(`DataCenter.MechanicSigns.cs`) und `_tpBlockedAt` des Beastmasters gelten bis in den nächsten Kampf. Nächster Schritt: je Stelle
-Loop. Konzepte 03, 08, 13.
-
 ### Astrologe, Stufe 80 bis 95: Neutral Sect ohne Flächenbarriere · N, U
 Unter Neutral Sect fragt die Rotation nur Helios Conjunction (Stufe 96), nicht Aspected Helios. Nächster Schritt: Loop. Konzept 01.
 

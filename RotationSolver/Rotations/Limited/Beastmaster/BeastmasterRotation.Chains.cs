@@ -31,7 +31,11 @@ public partial class BeastmasterRotation
 			restore = standard.Success && each.Success
 				? (int.Parse(standard.Groups["value"].Value, CultureInfo.InvariantCulture), int.Parse(each.Groups["value"].Value, CultureInfo.InvariantCulture))
 				: (TPRestoredByStacks(0), TPRestoredByStacks(1) - TPRestoredByStacks(0));
-			_restores[key] = restore;
+			// Without a text the figures are the fallback, and the next question reads it again.
+			if (text.Length > 0)
+			{
+				_restores[key] = restore;
+			}
 		}
 
 		return restore.Standard + (stacks * restore.Each);

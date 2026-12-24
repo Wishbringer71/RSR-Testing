@@ -446,6 +446,10 @@ internal static partial class DataCenter
 		DotTickTracker.Clear();
 		DotOnParty.Clear();
 		HealFromOthers.Clear();
+		HitSeries.CutShort();
+		OwnHitWatch.EndFight();
+		Watcher.ClearLandings();
+		NoteOwnMarkerHit();
 		ActionPenaltyWatch.Clear();
 		_partyHpStatsCacheTick = long.MinValue;
 		_refinedHpCache.Clear();

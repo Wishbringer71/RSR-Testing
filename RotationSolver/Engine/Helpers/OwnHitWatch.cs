@@ -35,7 +35,7 @@ internal static class OwnHitWatch
 
 	private static readonly ConcurrentDictionary<uint, byte> _flatImmuneKinds = new();
 	private static readonly ConcurrentDictionary<(uint Kind, uint Status), byte> _resistedStates = new();
-	private static readonly ConcurrentDictionary<(ulong Target, uint Action), bool> _lastLanded = new();
+	private static readonly ConcurrentDictionary<(ulong Target, uint Action), (bool Applied, DateTime At)> _lastLanded = new();
 	private static readonly ConcurrentDictionary<uint, bool> _undeadKinds = new();
 
 	/// <summary>
@@ -307,20 +307,19 @@ internal static class OwnHitWatch
 	/// repeated use (Lightheaded): a hit without it says this enemy is immune for now, not its kind.
 	/// </summary>
 	internal static void Landed(ulong targetId, uint actionId, bool statusApplied)
-	{
-		if (!DataCenter.InCombat)
-		{
-			_lastLanded.Clear();
-		}
-
-		_lastLanded[(targetId, actionId)] = statusApplied;
-	}
+		=> _lastLanded[(targetId, actionId)] = (statusApplied, DateTime.Now);
 
 	/// <summary>
-	/// Whether the spell put a status on this target when it last hit it; null when it has not hit it in this fight.
+	/// Whether the spell put a status on this target when it last hit it; null when it has not hit it in this fight, or so
+	/// long ago that a worn-out stun would land again (<see cref="StunWatch.SecondsUntilFresh"/>): how long the immunity to
+	/// Lightheaded lasts is not measured, and a try in vain costs no more than a filler spell (A1548).
 	/// </summary>
 	public static bool? LastLanded(IBattleChara? target, uint actionId)
-		=> target != null && _lastLanded.TryGetValue((target.GameObjectId, actionId), out var applied) ? applied : null;
+		=> target != null && _lastLanded.TryGetValue((target.GameObjectId, actionId), out var last)
+			&& (DateTime.Now - last.At).TotalSeconds <= StunWatch.SecondsUntilFresh ? last.Applied : null;
+
+	/// <summary>Forgets what the last hits put on each enemy, at the end of a fight.</summary>
+	internal static void EndFight() => _lastLanded.Clear();
 
 	/// <summary>
 	/// Records a hit of a spell whose text raises its potency against undead (Saintly Beam): the damage, against the measured
