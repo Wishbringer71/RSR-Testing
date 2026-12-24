@@ -42508,6 +42508,13 @@ für 6,4 s Fenster, 16 s für 8,8 s). Eine bereite sofortige Flächenheilung gin
 der Größe des vermiedenen stehenden Bilds (0,45 bis 1,1 s). *Verworfen:* die Frist an die Dauer des letzten Baus zu binden – der dauert nur noch Millisekunden, das stehende Bild käme zurück. Kein Code geändert. *Grenze:* kein Laden im Kampf in den Spuren.
 Dazu berichtigt: A1445 nannte 16 verfallene volle Balken, das Modell ergibt 14.
 
+### A1447 · „Move Forward“: das nächste sichere Ziel statt keines (24.12.2026)
+
+*Defekt:* Auf den Befehl nahm RSR nur den entferntesten Kandidaten im Kegel. Lag dessen Platz in einer Gefahrenzone oder stand niemand vorn, geschah nichts; ein Gegner, der noch nicht kämpft, zählte und zog Shukuchi ins nächste Rudel. *Geändert:* Bodenziele (Shukuchi, Loom,
+Cloud Skim) gehen zum entferntesten Kandidaten mit sicherem Platz, ruhende Gegner zählen nur angewählt, ohne Kandidaten volle Reichweite in Blickrichtung. Sprünge zu einem Ziel nehmen auf den Befehl das nächstnähere sichere, außer der Spieler hat das abgelehnte selbst
+angewählt oder im Fokus. Text zu „Move as far as possible with ground-targeted movement actions“ in sechs Sprachen. *Preis:* Der Befehl springt auch, wo niemand steht. *Verworfen:* ein Nein von BossModReborn zu übergehen, wenn die Fläche am Landepunkt später trifft: Es nennt seinen Grund
+nicht, und der kann der Arenarand sein. *Prüfgrad:* Code, Compile; nicht beobachtet, Übersetzungen ohne Muttersprachler.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

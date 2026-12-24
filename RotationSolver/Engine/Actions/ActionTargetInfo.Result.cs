@@ -243,7 +243,8 @@ public partial struct ActionTargetInfo
 			return null;
 		}
 
-		if (ShouldCheckMoveSafety() && !CheckMovementSafety(target.Position, target))
+		if (ShouldCheckMoveSafety() && !CheckMovementSafety(target.Position, target)
+			&& (target = NextSafeMoveTarget(targetsList, target, type, targetOverride)) == null)
 		{
 			return null;
 		}
@@ -389,7 +390,8 @@ public partial struct ActionTargetInfo
 			return null;
 		}
 
-		if (Service.Config.MoveAreaActionFarthest)
+		TargetResult? atCandidate = null;
+		if (Service.Config.MoveAreaActionFarthest || (atCandidate = AreaMoveAtCandidate(range, targetOverride)) == null)
 		{
 			var pPosition = Player.Object.Position;
 			if (Service.Config.MoveTowardsScreenCenter)
@@ -440,28 +442,7 @@ public partial struct ActionTargetInfo
 		}
 		else
 		{
-			List<IBattleChara> availableCharas = [];
-			foreach (var availableTarget in DataCenter.AllTargets)
-			{
-				if (availableTarget.GameObjectId != Player.Object.GameObjectId)
-				{
-					availableCharas.Add(availableTarget);
-				}
-			}
-
-			var targetList = TargetFilter.GetObjectInRadius(availableCharas, range);
-			var target = FindTargetByType(targetList, TargetType.Move, HealRatio, action.Setting.SpecialType, targetOverride, true);
-			if (target == null)
-			{
-				return null;
-			}
-
-			if (ShouldCheckMoveSafety() && !CheckMovementSafety(target.Position))
-			{
-				return null;
-			}
-
-			return new TargetResult(target, [], target.Position);
+			return atCandidate;
 		}
 	}
 
@@ -668,7 +649,7 @@ public partial struct ActionTargetInfo
 	/// </summary>
 	private readonly bool Refused(string why, bool measured = true)
 	{
-		// Kept apart: a refusal without a target can repeat every frame (FindTargetAreaMove, TODO) and
+		// Kept apart: a refusal without a target can repeat every frame and
 		// would otherwise hide the refusal of a dash that was actually measured.
 		var refusal = new DataCenter.MoveSafetyRefusal(action.Name, why, DateTime.Now);
 

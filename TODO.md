@@ -165,14 +165,6 @@ Die Messzeile nennt „not asked“ auch, wenn `CanUse` zusagte und die Rotation
 fehlender Burst hinter einer Prüfung nach `CanUse` bleibt unerklärt. Nächster Schritt: eigene Angabe „accepted, not
 taken“ im Loop. Konzept 03, „Bereit, aber nicht genutzt“.
 
-### Bewegungsaktionen: Zeit der Fläche am Landepunkt, Ort ohne Kandidaten · N
-
-BossModReborn sperrt einen Landepunkt in jeder Zone gleich, auch in einer, die erst nach der Zone am Standort trifft;
-der Ort am Boden ohne Kandidaten ist unbestimmt, und steht der entfernteste Kandidat in einer Fläche, bleibt der Befehl
-aus, obwohl ein näherer sicher wäre. Im Kampf: ein Treffer statt eines Sprungs aus der Fläche. Nächster
-Schritt: Konstruktionen (C) des Konzepts (Zeit der Fläche am Landepunkt aus RSRs Treffertest für einen Punkt; Ort am Boden) und
-die übrigen offenen Stellen. Konzept 03, „Bewegungsaktionen: Landepunkt, Bewegungstyp, Zielwahl“.
-
 ### Fernangriff nach einem Sprung: Unmend, Sprung nach vorn ohne Nahkampf, Hell's Ingress · N
 
 Unmend trägt keine Mindestentfernung und keine Sperre nach dem Sprung (Upstream 94f91a16e, im selben Commit wie die

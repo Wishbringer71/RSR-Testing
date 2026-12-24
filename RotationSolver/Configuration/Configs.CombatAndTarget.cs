@@ -1799,6 +1799,8 @@ internal partial class Configs
 
 	[Node("target")]
 	[ConditionBool, UI("Move as far as possible with ground-targeted movement actions",
+		Description = "In a fight: on Move Forward, Shukuchi and its like go to the end of their range.\nOff: to the farthest "
+			+ "party member or enemy ahead whose place is safe, and to the end of the range when nobody is there.",
 		Filter = TargetConfig, Section = 4)]
 	private static readonly bool _moveAreaActionFarthest = false;
 

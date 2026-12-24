@@ -4759,11 +4759,9 @@ Den Landepunkt gibt RSR je Art der Bewegung vor:
 - Bewegung an einen Ort am Boden: der Ort, den die Zielwahl gesetzt hat („Bewegung zu einem Ort am Boden“), gefragt mit
   `Hints.IsDashSafe`, dazu die Bodenprüfung.
 
-*Offen, mit Preis* (TODO, „Bewegungsaktionen: Zeit der Fläche am Landepunkt, Ort ohne Kandidaten“): BossModReborn wertet jede Zone am Landepunkt gleich, auch eine, die erst nach der Zone am Standort
+*Grenze:* BossModReborn wertet jede Zone am Landepunkt gleich, auch eine, die erst nach der Zone am Standort
 trifft. Steht der Spieler in einer Fläche und liegt der Landepunkt in einer zweiten, die später trifft, bleibt der
-Sprung aus, der ihn vor dem früheren Treffer rettet. Eine Zeit je Punkt gibt BossModReborn über seine Schnittstelle
-nicht heraus (`Hints.ForbiddenZonesNextActivation` nennt nur die früheste aller Zonen). Die Flächen, die gerade gewirkt werden, kennt RSRs eigener Treffertest mit ihrer Form (`DataCenter.AreaShapeReaches`: Kreis, Linie, Kegel, Ring), ihre Restzeit das laufende Wirken, heute für ein Gruppenmitglied, nicht für einen Punkt; eine Fläche ohne Wirkung, die nur BossModReborn aus dem Modul kennt, kennt er nicht. Konstruktion (C) unten. Preis bis dahin: Ein zurückgehaltener Sprung aus einer Fläche
-kostet ihren Treffer, nicht nur einen Sprung.
+Sprung aus, der ihn vor dem früheren Treffer rettete; er kann gehen. Warum das so bleibt, sagt Option (C).
 
 *Optionen, Abwägung im Kampf und Falsifikation (Landepunkt oder Weg):*
 - (0) Nullvariante, keine Prüfung: Jeder Sprung geht, auch in eine angekündigte Fläche oder über eine Kante (Fall A498:
@@ -4782,10 +4780,14 @@ kostet ihren Treffer, nicht nur einen Sprung.
 - (C) Konstruktion: Landepunkt; steht er in einer Fläche, geht der Sprung, wenn der Landepunkt außerhalb jeder Fläche
   liegt oder in einer, die später trifft als die am Standort. Sie bringt den Nutzen von A, die Flucht aus der Fläche,
   auch in die später treffende Fläche, und sperrt den Sprung in einen früheren Treffer; der Preis von B, der Treffer
-  unterwegs, bleibt nur, falls der Server unterwegs trifft.
-- *Abwägung:* (C) überwiegt; offen im TODO, „Bewegungsaktionen: Zeit der Fläche am Landepunkt, Ort ohne Kandidaten“. Ein ausgebliebener Sprung kostet einen Moment am Ziel, ein Sprung in die Fläche
-  ihren Treffer; deshalb wiegt die Flucht aus der Fläche schwerer als ein verschobener Sprung.
-- *Falsifikation:* (1) Kein Defekt? Widerlegt am Fall A498. (2) Option falsch? (C) wäre falsch, wenn der Server
+  unterwegs, bleibt nur, falls der Server unterwegs trifft. Bedrohung: BossModReborn antwortet nur mit Ja oder Nein. Ein
+  Nein kann auch der Rand der Arena, die Wand dazwischen oder ein Sprungverbot des Moduls sein, und die Schnittstelle nennt nur Mitte und Radius
+  der Arena, nicht ihre Form (e5bdd0b6d, 18.12.2026). RSRs eigener Flächentest erklärt ein Nein, widerlegt aber keinen der anderen
+  Gründe: Setzt er sich darüber hinweg, trägt der Sprung den Spieler im schlimmsten Fall in eine Todeswand.
+- *Abwägung:* (A) überwiegt. (C) tauscht einen Treffer, dem er auch zu Fuß ausweicht, gegen einen möglichen Tod an der
+  Wand. In zwölf Spuren (05. bis 22.12.2026) lehnte die Prüfung ein einziges Mal eine Aktion ab, die nur
+  bewegt; alle anderen Ablehnungen galten Ansturmaktionen auf einen Gegner.
+- *Falsifikation:* (1) Kein Defekt? Widerlegt am Fall A498. (2) Option falsch? (A) wäre falsch, wenn der Server
   unterwegs trifft; dann gälte für eine Fläche, die während des Flugs trifft, der Weg. Prüft: im ACT-Mitschnitt ein
   Flächentreffer (Zeile 21/22) auf den Spieler innerhalb der Animationssperre eines Sprungs, an einer Stelle zwischen
   Start und Landepunkt. (3) Ausgeliefert, und nichts ändert sich? Wenn BossModReborn kein Modul hat und keine Fläche
@@ -4980,9 +4982,9 @@ Shukuchi (Ninja) und Cloud Skim (Beastmaster, alle fünf Fassungen) bewegen den 
 - *Gebaut:* Die Zielwahl für Bewegung (`TargetType.Move`, `FindTargetAreaMove`) setzt den Ort. Mit „Move as far as
   possible with ground-targeted movement actions" (ab Werk aus) liegt er in voller Reichweite in Blickrichtung oder zur
   Bildschirmmitte („Aim movement actions at the screen center"). Sonst liegt er beim entferntesten Mitspieler oder Gegner
-  im Kegel vor ihm („Movement target angle"), in Reichweite der Aktion. Was ab Werk geschieht, wenn niemand im Kegel
-  steht, und ob ein Gegner zählt, der noch nicht kämpft, sagt das Konzept nicht (offen, „Bewegungsaktionen: Zeit der Fläche am Landepunkt, Ort ohne Kandidaten“; Konstruktion – ohne
-  Kandidaten volle Reichweite in Blickrichtung wie mit der Option; Kandidaten sind Mitspieler und Gegner im Kampf). Der Ort selbst wird geprüft (`MovementSafety`, wie beim Objekt-Sprung). Drückt er die Aktion selbst, fängt RSR sie nicht ab
+  im Kegel vor ihm („Movement target angle"), in Reichweite der Aktion, dessen Platz die Prüfung des Landepunkts besteht
+  (A1447). Ein Gegner, der noch nicht kämpft, zählt nur, wenn der Spieler ihn selbst angewählt hat. Bleibt kein Kandidat,
+  liegt der Ort in voller Reichweite in Blickrichtung wie mit der Option. Der Ort selbst wird geprüft (`MovementSafety`, wie beim Objekt-Sprung). Drückt er die Aktion selbst, fängt RSR sie nicht ab
   (`ActionQueueManager`): Den Ort, den er setzt, ersetzte sonst die Zielwahl.
 - *Die Grenze im Kegel:* Die Zielwahl für Bewegung liest „Only use damaging gap closers within this distance" (ab Werk
   3 Yalm) nicht. Ihr Text nimmt den Bewegungsbefehl aus („Not limited: a move-forward command"), und diese Zielwahl läuft nur
@@ -4996,16 +4998,20 @@ Shukuchi (Ninja) und Cloud Skim (Beastmaster, alle fünf Fassungen) bewegen den 
 - (0) Nullvariante, die Zielwahl einer Bodenheilung (Fall A520): Der Ort lag an einem gespeicherten Punkt, an der
   Arenamitte, unter dem Boss oder bei einem Gruppenmitglied; Shukuchi lief in Gegner. Verworfen: Der Sprung trägt ihn an
   einen Ort, den er nicht wollte.
-- (A) Gebaut: der entfernteste Kandidat im Kegel, in Reichweite der Aktion. Stärke: Der Ort liegt bei einem Mitspieler
+- (A) Der entfernteste Kandidat im Kegel, in Reichweite der Aktion, und sonst nichts. Stärke: Der Ort liegt bei einem Mitspieler
   oder Gegner, also dort, wo jemand steht. Schwäche: Ohne Kandidaten ist der Ort nicht festgelegt; zählt ein Gegner, der
   noch nicht kämpft, zieht der Sprung ihn ins nächste Rudel. Bedrohung: Steht der entfernteste Kandidat in einer Fläche,
   lehnt die Prüfung des Landepunkts ab, und der Befehl bleibt aus, obwohl ein näherer Kandidat sicher wäre.
 - (B) Volle Reichweite in Blickrichtung (die Option „Move as far as possible …“): Stärke: die Weite, die „Move Forward“
   verlangt, ohne Kandidaten. Schwäche: Der Ort hat keinen Bezug zur Arena; ihn hält nur die Bodenprüfung („Arenagrenzen
   ohne BossMod-Modul“).
-- (C) Konstruktion: Kandidaten sind Mitspieler und Gegner im Kampf; es gilt der entfernteste, dessen Weg die Prüfung
+- (C) Gewählt: Kandidaten sind Mitspieler und Gegner im Kampf; es gilt der entfernteste, dessen Platz die Prüfung
   besteht; ohne Kandidaten volle Reichweite in Blickrichtung wie (B). Sie bringt den Bezug von A und die Weite von B und
-  beseitigt die Bedrohung von A. Überwiegt; offen im TODO, „Bewegungsaktionen: Zeit der Fläche am Landepunkt, Ort ohne Kandidaten“.
+  beseitigt die Bedrohung von A. *Preis:* Der Befehl springt auch, wo niemand steht; ihn halten dort nur BossModReborn und
+  die Bodenprüfung.
+- *Dieselbe Regel für Sprünge zu einem Ziel:* Lehnt die Prüfung auf „Move Forward“ das entfernteste Ziel ab, gilt das
+  nächstnähere im Kegel, das sie besteht. Hat der Spieler das abgelehnte Ziel selbst angewählt oder im Fokus, bleibt der
+  Sprung aus: Ein anderes Ziel hat er nicht gemeint.
 - *Falsifikation:* (1) Kein Defekt? Widerlegt am Fall A520. (2) Option falsch? Wäre sie, wenn „Move Forward“ einen
   festen Weg in Blickrichtung meint und kein Ziel; dann gälte B immer. Dagegen: Der Text der Zielwahl für Bewegung nennt
   den Kegel als Zielwahl, und B bleibt als Option für den, der es so will. (3) Ausgeliefert, und nichts ändert sich?
@@ -5202,7 +5208,7 @@ abseits zu stehen; der Verlust ist ein verschobener oder einzelner verlorener An
 - Eine Todeswand trifft mit einer namenlosen Ringaktion ohne Wirkzeit aus der Mitte (4 von 4 Ringen in seinen
   Mitschnitten trugen Namen und waren keine). Prüft: die Spurzeile „arena edge: …“.
 - Der Server trifft einen springenden Spieler nicht an einem Zwischenpunkt seines Wegs. Unbelegt; davon hängt ab, ob für
-  den Landepunkt Option (C) in „Sicherheit des Landepunkts“ trägt. Prüft: ein Flächentreffer auf ihn innerhalb der
+  den Landepunkt Option (A) in „Sicherheit des Landepunkts“ trägt. Prüft: ein Flächentreffer auf ihn innerhalb der
   Animationssperre eines Sprungs, an einer Stelle zwischen Start und Landepunkt.
 - Der Client führt die Position nach einem Sprung erst nach der nächsten GCD-Wahl. Unbelegt; davon hängt ab, ob „Nach
   einem Sprung zum Ziel kein Fernangriff“ eine Sperre braucht (B) oder die Entfernung nach der Landung reicht (C).
