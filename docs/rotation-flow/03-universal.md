@@ -713,9 +713,8 @@ Zwei eingebaute Fehlerquellen:
    ab.
 2. Der Ausschluss der höheren Stufe wird **von Hand** geschrieben, als `!X.EnoughLevel` oder als
    `!X.Info.EnoughLevelAndQuest()`; beide Schreibweisen kommen nebeneinander vor. Aus dieser Handarbeit entstand der
-   RDM-Fehler `!EnoughLevel && EnoughLevel`, eine Bedingung, die nie zutrifft (behoben). Widersprüchliche
-   Level-Prädikate in der Form, die er erfasst, fängt der Wächter A2′ in der CI; Bedingungen mit `||` und Ketten mit
-   fremdem Gate erfasst er nicht (Konzept 04, „A2′ · Wächter gegen widersprüchliche Level-Prädikate“). Die Ketten selbst
+   RDM-Fehler `!EnoughLevel && EnoughLevel`, eine Bedingung, die nie zutrifft (behoben). Einen Zweig,
+   den keine Stufe erreicht, fängt der Wächter A2′ vor jedem Build (Konzept 04, „A2′ · Wächter gegen widersprüchliche Level-Prädikate“). Die Ketten selbst
    bleiben.
 
 ### C2 · Sustain-Zweig (proaktives Aufrechterhalten)

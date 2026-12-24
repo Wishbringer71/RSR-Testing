@@ -10,7 +10,7 @@ Rollenebene und die Vereinfachung C1, deren Gates bleiben. Die Gründe stehen je
 | Punkt | Inhalt | Stand |
 |---|---|---|
 | A3 | Base-Call-Wächter in der CI | umgesetzt, `check_base_calls.py` in `build.yaml` (lokal im Pre-Push-Gate) |
-| A2′ | Wächter gegen widersprüchliche Level-Prädikate | umgesetzt, dieselbe Prüfung |
+| A2′ | Wächter gegen widersprüchliche Level-Prädikate | umgesetzt, `.github/tools/levelgates` vor jedem Build |
 | A4a | Zweige oberster Ebene zu benannten Stufen | umgesetzt für BLU, PhantomDefault, PCT, SAM, SMN; MCH bewusst ausgelassen |
 | A4b | Die Stufenliste gilt als Reihenfolge, nicht als Namensvorschrift | Konvention, angewandt |
 | B1 | `SwiftRaisePending` | umgesetzt |
@@ -29,7 +29,7 @@ Schwächen, die jede Rotation gleich trifft, mit ihrem Stand.
 |---|---|---|---|
 | U1 | `GeneralGCD` ist Sammelbecken ohne Untergliederung | viele Zweige auf einer Ebene | behoben für BLU, PhantomDefault, PCT, SAM und SMN (A4a); MCH bewusst ausgelassen |
 | U2 | Proaktive Logik steht in drei Methoden | Heiler-Sustain | keine Schwäche: Die Bedingung liegt in genau einem Helfer je Job; dreifach steht nur die Position, und die ist je Dispatch-Slot eine eigene Prioritätsaussage („Was ausgeschlossen wurde und warum“, A1) |
-| U3 | Level-Ketten von Hand | 2 Schreibweisen, 1 realer Bug daraus | für die Form mit demselben `X` in einer Bedingung ohne `||` durch den Wächter A2′ geschlossen; ungeprüft bleiben tote Zweige in Bedingungen mit `||` und Ketten, deren Gate eine andere Aktion prüft (TODO „Level-Ketten: tote Zweige mit `||` und fremdem Gate ungeprüft“); die Ketten selbst bleiben (Konzept 03, „C1 · Level-Kette“) |
+| U3 | Level-Ketten von Hand | 2 Schreibweisen, 1 realer Bug daraus | durch den Wächter A2′ geschlossen, auch mit `||` und fremdem Gate; die Ketten selbst bleiben (Konzept 03, „C1 · Level-Kette“) |
 | U4 | Hook-Belegung ohne Regel | Dragoon und Viper ohne `CountDownAction` | geschlossen: beide tragen den Sprung zum Ziel am Pull (060b8fc82; Konzept 02, „Der Sprung zum Ziel am Ende des Countdowns“); die Slot-Lücken der Fernkämpfer und der Heilslot des Mönchs sind geschlossen (B4, B5); ohne eigenen Notfall sind Schnitter und Samurai, und das ist keine Lücke (Konzept 03, „Countdown und Notfallslot“) |
 | U5 | Gleiche Rolle, verschiedene Orte | AoE-Schwelle an drei Orten (Konzept 03, C3) | erledigt (A391): die Schwelle steht an der AoE-Aktion; keine Laufzeitfrage (A325); die Platzierung der Reflexion ist vereinheitlicht (B3) |
 | U6 | Kein Job kann sagen „ich bin fertig“ | jede Ebene muss `base.X` aufrufen; Vergessen oder Vertauschen (im Original neun Fälle, etwa `DefenseSingleGCD` → `base.DefenseAreaGCD`; Konzept 06, „3 · Was Fehlerbehebungen **in** Upstream-Code sind“) | Fehlerklasse durch den Wächter A3 in der CI geschlossen; die Kette selbst bleibt |
@@ -88,18 +88,37 @@ die Fehlerform schlägt an, die richtige bleibt still. Kein Laufzeitcode.
 
 ### A2′ · Wächter gegen widersprüchliche Level-Prädikate
 
-`!X.EnoughLevel && X.CanUse(...)` kann nie wahr werden — der Zweig ist tot. Das ist
-exakt die Form des RDM-Impact-Bugs und ist ein Build-Fehler.
+*Anforderung:* Kein Zweig einer Rotation, den keine Stufe von 1 bis 100 erreicht, bleibt unbemerkt. *Schaden ohne sie:*
+Die Aktion darin fällt still nie; so ging Impact beim Rotmagier verloren (`!X.EnoughLevel && X.EnoughLevel`).
 
-Die Prüfung überspringt Bedingungen mit `||`. Das im Repo verbreitete und **korrekte**
-Idiom ist die explizite Level-Klammer `(X.EnoughLevel && …) || !X.EnoughLevel`, in der
-beide Terme vorkommen, aber in verschiedenen Ästen; ohne echten Ausdrucksparser wären
-das sämtlich Fehlalarme.
+*Gebaut* (A1520): `.github/tools/levelgates` liest jede Datei unter den Rotationen mit dem C#-Parser und rechnet jede
+Bedingung für jede Stufe durch. `X.EnoughLevel` ist ab der Stufe der Aktion wahr, darunter falsch; `X.CanUse` und
+`X.Info.EnoughLevelAndQuest()` sind darunter falsch, darüber offen; der Vergleich mit `PlayerSyncedLevel()` ist bekannt;
+alles andere ist offen. Damit folgt es `&&`, `||`, `!`, Klammern, `? :`, umschließenden Zweigen und einem `return` davor,
+auch wenn das Gate eine andere Aktion prüft. Gemeldet wird:
+- ein Zweig oder ein Teil einer Bedingung, den keine Stufe erreicht;
+- eine Aktion, die nur unterhalb ihrer eigenen Stufe gefragt wird;
+- eine Aktion, die eine Datei fragt, aber auf der Stufe, auf der sie gelernt wird, nirgends erreicht.
 
-Erfasst ist damit die Form mit demselben `X` in einer Bedingung ohne `||`, das Gate als `X.EnoughLevel` oder
-`X.Info.EnoughLevelAndQuest()`. Nicht erfasst sind ein toter Zweig in einer Bedingung mit `||` und Ketten, deren Gate
-eine andere Aktion prüft; dort bleibt die Fehlerklasse ungeprüft, mit dem Preis, dass eine Aktion still nie fällt, wie
-Impact beim Rotmagier (TODO „Level-Ketten: tote Zweige mit `||` und fremdem Gate ungeprüft“).
+Eine Bedingung, die auf einer Stufe offen ist, gilt als erreichbar; die explizite Level-Klammer
+`(X.EnoughLevel && …) || !X.EnoughLevel` und der Rückfall auf die kleinere Aktion schlagen deshalb nicht an. Die Stufen
+stehen in `action_levels.json`, erzeugt aus dem Blatt `Action` des Spiels und in der CI dagegen gehalten
+(`check_action_levels.py`), damit eine verschobene Stufe auffällt. Es läuft in `cloud_build.sh` vor dem Build, samt
+Selbsttest beider Seiten.
+
+*Befund des ersten Laufs (24.12.2026):* zehn tote Zweige, keiner mit Wirkung im Kampf, alle in Code von Upstream. Dazu
+zwei Aktionen der fremden `RabbsBLM`, die sie erst auf Stufe 100 fragt: High Blizzard II, das sie darunter über Blizzard
+II wirkt, und Triplecast, das es ab Stufe 66 gibt und das ihr darunter fehlt. Ob ihr Plan es dort braucht, entscheidet ihr
+Autor; `BLM_Reborn` fragt Triplecast ab seiner Lernstufe. In den gepflegten Rotationen sind es fünf tote Zweige: dreimal
+der Rückfallwert 0 für Despair unterhalb ihrer Stufe, obwohl der Zweig sie voraussetzt (`BLM_Reborn`); Raging Strikes auf Stufe 1, das es ab Stufe 4 gibt
+(`BRD_Reborn`); Bow Shock ohne gelerntes Sonic Break, das früher gelernt wird (`GNB_Reborn`). Sie stehen mit Grund in
+`known.json`: Sie zu löschen änderte nichts im Kampf und kostete bei jedem Merge eine Zeile. Ein Eintrag, den kein Befund
+mehr braucht, schlägt an. Auf `main` meldet das Werkzeug nur: Dort kommt Upstreams Code an, bevor er bewertet ist.
+
+*Optionen:* (0) die Suche nach demselben `X` in einer Bedingung ohne `||` – ließ Bedingungen mit `||` und fremdes Gate
+offen; durch das Werkzeug ersetzt. (1) ein Ausdrucksparser in Python – ein zweiter C#-Parser neben dem des Compilers.
+(2) gewählt: der Parser des Compilers. *Grenze:* Eine Stufe hinter einer Eigenschaft, einer Methode oder einer lokalen
+Variablen (`OpoOpoUnlocked`) gilt als offen; ein toter Zweig dahinter bleibt ungemeldet.
 
 ### A4a · Zweige oberster Ebene zu benannten Stufen
 
@@ -255,9 +274,8 @@ Dateien (gezählt am 20.08.2026) sind nur **25** gleichförmig konvertierbar. Di
 Gate-Aktion oft eine **andere** ist als die gecastete (`!SummonIfritPvE… && RubyRuinPvE.CanUse`) und dass der
 Prädikat-Typ innerhalb derselben Kette zwischen `EnoughLevel` und `Info.EnoughLevelAndQuest()` wechselt. Eine
 Konvertierung der 25 gleichförmigen Ketten (gut ein Drittel) ersetzt *ein* Idiom durch *zwei* — das Gegenteil des Ziels
-— und die Fehlerklasse bliebe an 40 Stellen bestehen. A2′ fängt sie ohne Produktivcode in der Form, die es erfasst;
-Ketten mit fremdem Gate und Bedingungen mit `||` bleiben ungeprüft (TODO
-„Level-Ketten: tote Zweige mit `||` und fremdem Gate ungeprüft“).
+— und die Fehlerklasse bliebe an 40 Stellen bestehen. A2′ fängt sie ohne Produktivcode,
+auch bei fremdem Gate und `||`.
 
 **B2 — `TryRangedPull(out act)` für Tanks.** Ausgeschlossen, weil es nichts zu teilen
 gibt: Die vier Endzweige stehen bereits in der minimalen Form, der einzige Unterschied
@@ -270,7 +288,7 @@ Lesen ein Sprung in die Basisklasse für eine Information, die vorher direkt das
 
 | Ebene | Möglich | Nicht möglich |
 |---|---|---|
-| Statisch | Beide Wächter laufen in der CI und finden ihre Fehlerklassen in der beschriebenen Form (A3, A2′); A4a-Diffs zeigen, dass nur Methodengrenzen eingefügt wurden | A2′: Bedingungen mit `\|\|`, Ketten mit fremdem Gate |
+| Statisch | Beide Wächter laufen in der CI und finden ihre Fehlerklassen in der beschriebenen Form (A3, A2′); A4a-Diffs zeigen, dass nur Methodengrenzen eingefügt wurden | A2′: eine Stufe hinter einer Eigenschaft, Methode oder Variablen |
 | Kompilierung | CI | — |
 | Laufzeit | — | — |
 

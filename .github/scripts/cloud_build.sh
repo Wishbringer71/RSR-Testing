@@ -57,6 +57,11 @@ dotnet run Localization/Fork/SelfTest.cs
 # RS010: a start value that depends on the order in which the build lists the files (concept 24, "Prüfungen der Struktur
 # und Messung im Kampf"). An error in every build, the player's included; the self-test keeps the rule itself honest.
 dotnet run .github/tools/initorder/SelfTest.cs
+# A branch of a rotation no level reaches (concept 04, "A2′ · Wächter gegen widersprüchliche Level-Prädikate"). On main,
+# where upstream's code arrives before it is judged, a finding is only printed.
+dotnet run .github/tools/levelgates/LevelGates.cs --self-test
+dotnet run .github/tools/levelgates/LevelGates.cs RotationSolver/Rotations .github/tools/levelgates/action_levels.json \
+	.github/tools/levelgates/known.json || [ -n "${RSR_TEXTS_MAY_LACK_TRANSLATION:-}" ]
 translations=",RS008"
 [ -n "${RSR_TEXTS_MAY_LACK_TRANSLATION:-}" ] && translations=""
 dotnet build -c Release RotationSolver/RotationSolver.csproj "-p:SolutionDir=$root/" -nologo -v q \

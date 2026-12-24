@@ -159,12 +159,6 @@ gelernten Tabellen, ein eigener angezeigter Name nimmt BossModReborn die Verbind
 Reborn"); beides kostet im Spiel, solange nicht beide Installationen gebraucht werden (A533). *Auflösung:* wenn er beide
 nebeneinander braucht: neuer interner Name mit Übernahme des Ordners, angezeigter Name bleibt. *Konzept:* 24.
 
-### Level-Ketten: tote Zweige mit `||` und fremdem Gate ungeprüft · N
-*Kosten:* Ein Zweig, der nie wahr werden kann, wirkt seine Aktion still nie, wie Impact beim Rotmagier; der Wächter A2′
-erfasst nur dieselbe Aktion in einer Bedingung ohne `||`. *Auflösung:* ein Prüfmittel, das Bedingungen mit `||` und
-Ketten mit fremdem Gate auf tote Zweige liest, mit Selbsttest. *Konzept:* 04, „A2′ · Wächter gegen widersprüchliche
-Level-Prädikate“.
-
 ## Warten auf Daten oder Fremde
 
 ### PvP: Guard-Vorhersage an einer PvP-Partie prüfen · N

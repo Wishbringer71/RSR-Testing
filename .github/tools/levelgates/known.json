@@ -1,0 +1,52 @@
+[
+	{
+		"File": "Magical/BlackMage/BLM_Reborn.cs",
+		"Finding": "DespairPvE.EnoughLevel is always true at level 90-100, so never reached: 0",
+		"Reason": "Upstream's code: the fallback value for a character without Despair, in a branch that already asks for a later action. Nothing changes in a fight."
+	},
+	{
+		"File": "Magical/BlackMage/RabbsBLM.cs",
+		"Finding": "DataCenter.PlayerSyncedLevel() >= 35 is always false at level 18-34, so never reached: CurrentMp > 5000 && IsCasting && UmbralIceStacks == 3",
+		"Reason": "Upstream's third-party rotation: levels below 35 are taken by the condition around it, the arms after this one hold for them. Nothing changes in a fight."
+	},
+	{
+		"File": "Magical/BlackMage/RabbsBLM.cs",
+		"Finding": "DataCenter.PlayerSyncedLevel() >= 35 is always false at level 1-34, so never reached: CurrentMp > 5000 && IsCasting && UmbralIceStacks == 3",
+		"Reason": "Upstream's third-party rotation: levels below 35 are taken by the condition around it, the arms after this one hold for them. Nothing changes in a fight."
+	},
+	{
+		"File": "Magical/BlackMage/RabbsBLM.cs",
+		"Finding": "FoulPvE (level 70) is asked only at level 1-57",
+		"Reason": "Upstream's third-party rotation: Foul comes at level 70, and below 58 Flare and Fire II follow. Nothing changes in a fight."
+	},
+	{
+		"File": "Magical/BlackMage/RabbsBLM.cs",
+		"Finding": "BlizzardIiiPvE (level 35) is asked only at level 1-34",
+		"Reason": "Upstream's third-party rotation: Blizzard III comes at level 35, and Blizzard follows for the levels below. Nothing changes in a fight."
+	},
+	{
+		"File": "Magical/BlackMage/RabbsBLM.cs",
+		"Finding": "TriplecastPvE is learned at level 66 and first asked at level 100",
+		"Reason": "Upstream's third-party rotation: it uses Triplecast at level 100 only. Whether it should from 66 on is its author's decision (concept 04)."
+	},
+	{
+		"File": "Magical/BlackMage/RabbsBLM.cs",
+		"Finding": "HighBlizzardIiPvE is learned at level 82 and first asked at level 100",
+		"Reason": "Upstream's third-party rotation: below level 100 it asks Blizzard II, which the game turns into High Blizzard II. Nothing changes in a fight."
+	},
+	{
+		"File": "Ranged/Bard/BRD_Reborn.cs",
+		"Finding": "RagingStrikesPvE (level 4) is asked only at level 1-1",
+		"Reason": "Upstream's code: level 1 only, Raging Strikes comes at level 4. Nothing changes in a fight."
+	},
+	{
+		"File": "Tank/DarkKnight/ChurinDRK.cs",
+		"Finding": "never true at level 74-100: !DeliriumPvE.EnoughLevel",
+		"Reason": "Upstream's third-party rotation: a second answer for a character without Delirium, after a level that already has it. Nothing changes in a fight."
+	},
+	{
+		"File": "Tank/Gunbreaker/GNB_Reborn.cs",
+		"Finding": "!SonicBreakPvE.EnoughLevel is always false at level 62-100, so never reached: HasNoMercy",
+		"Reason": "Upstream's code: Sonic Break is learned before Bow Shock, so whoever has Bow Shock has it. Nothing changes in a fight."
+	}
+]

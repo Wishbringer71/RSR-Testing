@@ -4967,6 +4967,18 @@
    "status": "exception",
    "loop": "A1513",
    "reason": "Unit conversion: the option is stated in percent (A1513)."
+  },
+  {
+   "file": ".github/tools/levelgates/LevelGates.cs",
+   "code": "private static readonly Dictionary<string, int> Levels = new() { [\"Low\"] = 10, [\"Mid\"] = 40, [\"High\"] = 66 };",
+   "values": [
+    "10",
+    "40",
+    "66"
+   ],
+   "status": "exception",
+   "loop": "A1520",
+   "reason": "Levels of three invented actions in the self-test, not a value of the game: any three in ascending order do."
   }
  ]
 }

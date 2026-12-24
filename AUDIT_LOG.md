@@ -43038,6 +43038,15 @@ Konzept 03 den Anfang des Punkts „Wann“ entfernt (mein Bearbeitungsskript er
 *Vorhersage:* Mitschnitt mit ihm als Tank an einem Boss, zwei angekündigte Tankbuster ohne gemessene Höhe 15 bis 30 s auseinander: große Minderung am ersten, Schutzwall am zweiten.
 *Prüfgrad:* Modell und Compile; im Spiel nicht beobachtet.
 
+### A1520 · Tote Zweige durch Stufen: jede Bedingung für jede Stufe gerechnet (24.12.2026)
+
+*Befund:* Der Wächter A2′ in `scan2.py` fand nur beide Vorzeichen derselben Aktion in einer Zeile ohne `||`. Bedingungen mit `||`, ein Gate über eine andere Aktion, umschließende Zweige und ein `return` davor blieben ungeprüft; ein Zweig, den keine Stufe erreicht, wirkt seine Aktion still nie.
+*Behoben:* `.github/tools/levelgates` liest die Rotationen mit dem C#-Parser und rechnet jede Bedingung für die Stufen 1 bis 100 durch; die Stufen hält `check_action_levels.py` gegen das Blatt `Action` (1127 Aktionen, ohne Abweichung). Läuft vor jedem Build, auf `main` nur als Meldung. Die Prüfung (g) in `scan2.py` samt ihren drei Selbsttestfällen ist entfallen; dieselben drei Fälle stehen im Selbsttest des Werkzeugs, dazu 13 weitere tote und acht weitere richtige Formen.
+*Ergebnis im Baum:* zehn tote Zweige, alle in Code von Upstream, keiner mit Wirkung im Kampf; zwei Aktionen in `RabbsBLM` erst auf Stufe 100 gefragt, davon Triplecast mit Wirkung (fehlt dort auf Stufe 66 bis 99). Alle mit Grund in `known.json`; kein C#-Code des Plugins geändert.
+*Verworfen:* die toten Zweige löschen – ohne Wirkung im Kampf, je Merge eine Zeile mehr; Triplecast in `RabbsBLM` nachrüsten – fremde Rotation, Entscheidung ihres Autors.
+*Grenze:* Eine Stufe hinter einer Eigenschaft, Methode oder Variablen gilt als offen.
+*Prüfgrad:* Selbsttest beider Seiten; Lauf über alle Dateien unter `Rotations`.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

@@ -256,6 +256,14 @@ jobs:
       - name: Check the German action-name dictionary resolves
         run: python3 .github/scripts/audit/check_action_names.py
 
+      # The build finds the branches of a rotation no level reaches (concept 04, A2′) and needs the level of every action
+      # for it; this holds that list against the rotations and the game's Action sheet, skipping when xivapi is unreachable.
+      - name: Self-test the action levels
+        run: python3 .github/scripts/audit/check_action_levels.py --self-test
+
+      - name: Check the action levels against the game data
+        run: python3 .github/scripts/audit/check_action_levels.py
+
       # The movement lock knows the channels that end upon moving (concept 03, A651); one it lacks is walked off by
       # BossMod's AI with nothing to hold it. This holds the list against the game's ActionTransient sheet (xivapi),
       # skipping when xivapi is unreachable.
