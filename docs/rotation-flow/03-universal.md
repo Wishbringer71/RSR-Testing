@@ -4530,23 +4530,25 @@ annimmt (D2).
   innerhalb der erlaubten Distanz, aber nicht am Ziel, und die Rotation wählt den Sprung nicht, bleibt dieser GCD leer.
   Eine Aktion, die der Spieler abgeschaltet hat, bleibt auch im Ausweg aus: Die Prüfung auf den Schalter der Aktion
   (`IsActionEnabled`) gehört zu den zentralen und läuft vor den Bedingungen der Rotation. Übergangen wird dagegen jede
-  Bedingung der Rotation (`ActionCheck`, `RotationCheck`), auch eine, die eine Einstellung der Rotation liest; so kann
-  der Ausweg einen GCD nehmen, den eine Option der Rotation zurückhalten soll. *Offen, mit Preis* (TODO, „Dynamische
-  Rotation: Ausweg in anhaltender Selbstsperre, Ausnahmen ohne Grund, Einstellungen der Rotation“): Konstruktion – eine
-  Bedingung, die eine Einstellung liest, gilt weiter; übergangen werden nur Vorlieben der Rotation ohne Schalter.
+  Bedingung der Rotation (`ActionCheck`, `RotationCheck` und was sie vor ihrer Frage selbst prüft), auch ein Schalter.
+- *Zuerst, was die Rotation selbst schon gewählt hat (A1449):* Der Ausweg nimmt den stärksten GCD unter denen, die die Rotation seit
+  ihrem Laden schon einmal von sich aus wählte. Erst wenn das Spiel davon keinen annimmt, fragt er die übrigen. Grund: Ein GCD hinter einem
+  ausgeschalteten Schalter wird nie gewählt und fällt damit heraus, ohne dass RSR den Schalter kennen muss. *Preis:* Ein
+  Schalter, den der Spieler erst danach ausschaltet, zählt bis zum nächsten Laden nicht.
 - *D2 nicht:* solange ein Ablauf läuft, den ein fremder GCD zerstört (Mudra, Ten Chi Jin, Standard und Technical Step),
   und solange die Rotation auf einen gesendeten Schritt wartet (`WaitingForActionUpdate`: Unter ihm hält `GCD()` mit
   Absicht, und D2 höbe den Halt sonst auf; beim Ninja greift D2 dort ohnehin nicht, weil jeder Mudra die Abklingzeit der
   Waffenfertigkeiten von 0,5 s mit auslöst und damit die Leerlaufstrecke beendet, Action 2259 und 18805, xivapi v2,
   12.12.2026; A1052),
-  bei begrenzten Jobs (Blaumagier: Final Sting und Self-destruct tragen die höchste Potenz und kosten das Leben;
-  Beastmaster, Inhaltsrotationen), in PvP, und solange eine Wiederbelebung als nächste Aktion ansteht. Für Beastmaster,
-  Inhaltsrotationen und PvP nennt das Konzept keinen Grund; nach seiner Vorgabe vom 13.11.2026 bleibt eine Einschränkung
-  in PvP nur, wenn sie technisch nötig ist. Beim Blaumagier trifft der Grund zwei Aktionen, die Ausnahme den ganzen Job;
-  das Merkmal steht im Wirktext („incapacitating self“). *Offen, mit Preis* (TODO, „Dynamische Rotation: Ausweg in anhaltender Selbstsperre, Ausnahmen ohne Grund, Einstellungen der Rotation“): Konstruktion – der Ausweg
-  nimmt keine Aktion, die den Wirker kampfunfähig macht, statt den Job auszunehmen; für Beastmaster, Inhaltsrotationen
-  und PvP der technische Grund oder D2. Preis bis dahin: Dort bleibt eine Selbstsperre der Rotation bis zu ihrem Ende
-  ein Stillstand; am 21.11.2026 stand der Beastmaster 18 s ohne Horn (A973).
+  solange RSR in PvP unter dem eigenen Guard anhält (jede Aktion beendet ihn), und solange eine Wiederbelebung als nächste Aktion ansteht.
+  Eine Aktion, die laut Wirktext den Wirker kampfunfähig macht, nimmt der Ausweg nie (Blaumagier: Final Sting und
+  Self-destruct); sonst gilt er für jeden Job, auch die begrenzten, und in PvP (A1449). Die Rotation eines Inhalts
+  (Kreszentia, Bozja) ist keine eigene Rotation, sondern eine Schicht über der des Jobs; der Ausweg fragt die GCDs des
+  Jobs.
+- *Eine anhaltende Sperre füllt D2 ohne neue Wartezeit (A1449):* Hat der Ausweg gegriffen und wählt die Rotation seither keinen GCD selbst,
+  gilt die Sperre als dieselbe, und der nächste kommt, sobald der GCD frei steht. Sobald die Rotation wieder einen GCD wählt oder der Kampf
+  endet, gilt wieder die volle Strecke. Grund: Die Strecke unterscheidet eine Sperre von einem Augenblick ohne Wahl; ist die Sperre
+  erkannt, kostet jede weitere nur Schaden.
 
 **Abwägung im Kampf (SWOT)**
 - *D1:* Stärke – nach einer Ablehnung kommt im nächsten Frame die nächste Aktion statt Auto-Attacke bis zum Ende der
@@ -4555,16 +4557,12 @@ annimmt (D2).
   schon weg ist; dann prüft `CanUse` neu und lässt die Aktion zu. Chance – die Spur zählt, wie oft das Spiel
   ablehnt.
 - *D2:* Stärke – in einer Selbstsperre kommt nach einem leeren GCD ein Schadens-GCD, statt dass bis zum Ende der
-  Sperre keiner kommt (beim Samurai 28 s). Ein GCD ist dabei die Untergrenze des Verlusts je Auslösung: Jede Auslösung
-  verlangt erneut, dass der GCD länger als einen GCD frei steht, und hält die Sperre an, füllt D2 etwa jeden zweiten
-  GCD-Platz [Schätzung: beim Samurai mit 2,18 s GCD rund sechs von 13 Plätzen in 28,3 s leer]. Schwäche – der Ausweg
+  Sperre keiner kommt (beim Samurai 28 s). Der Verlust ist ein GCD je Sperre. Schwäche – der Ausweg
   kennt Kombos und Leisten nicht; er nimmt einen GCD, den die Rotation an dieser Stelle nicht gewollt hätte: Nach der
   ersten genannten Potenz steht Gyofu (240, +5 Kenki) vor Gekko, Kasha und Yukikaze (je 160), und in einer anhaltenden
   Sperre wiederholt der Ausweg den Kombo-Beginn, ohne Sen aufzubauen (Wirktexte 36963 und 7481, xivapi, 17.12.2026).
   Ein verlorener GCD wiegt trotzdem mehr als ein Überlauf einer Leiste: Ein Kombo-Schlag trägt ein Vielfaches der
-  Potenz von 10 Kenki (Shinten 250 für 25 Kenki). *Offen, mit Preis* (TODO, „Dynamische Rotation: Ausweg in anhaltender Selbstsperre, Ausnahmen ohne Grund, Einstellungen der Rotation“): Ob der Ausweg in einer
-  anhaltenden Sperre ohne neue Wartezeit weiterläuft, wägt das Konzept nicht ab; Preis bis dahin: etwa jeder zweite
-  GCD-Platz der Sperre bleibt leer. Bedrohung – eine Rotation, die absichtlich keinen GCD wählt;
+  Potenz von 10 Kenki (Shinten 250 für 25 Kenki). Bedrohung – eine Rotation, die absichtlich keinen GCD wählt;
   RSRs absichtliche Pausen sind zentrale Prüfungen (Blick, Kanal, Bewegungssperre, Wiederbelebung) und bleiben, und eine
   Rotation, die auf einen gesendeten Schritt wartet, meldet das selbst (`WaitingForActionUpdate`, Upstream 207d2414c);
   D2 hält dann.
@@ -4576,14 +4574,16 @@ annimmt (D2).
 - (2) *Option falsch:* D2 nimmt einen GCD, der einen Ablauf zerstört. Abgedeckt sind die bekannten (Mudra, Ten Chi Jin,
   Schritte). Ob die Liste vollständig ist, ist nicht widerlegt, sondern tragende Annahme A3.
 - (3) *Ausgeliefert, nichts ändert sich – warum?* Das Spiel lehnt nie ab, und keine Rotation sperrt sich; dann schreibt
-  die Spur nichts, gewollt.
+  die Spur nichts, gewollt. So war es in den zwölf Spuren vom 05. bis 22.12.2026: 15 Strecken ohne gewählten GCD, jede durch den
+  Spielstatus, ein fehlendes Ziel oder einen laufenden Zauber, keine durch eine Bedingung der Rotation. Gegriffen hat der Ausweg dort
+  außerhalb der 31 Fälle mit Lichtstrom fünfmal.
 
 **Anforderungen**
 
 | # | Vorgabe | prüfbares Kriterium | Ort | Beleg | Messweg |
 |---|---|---|---|---|---|
 | R1 | Geht etwas nicht, kommt eine Alternative (19.11.) | nach einer Ablehnung durch das Spiel wird die Aktion bis zur Annahme nicht mehr gewählt | D1 | statisch | „dynamic rotation: … refused by the game“ |
-| R2 | dieselbe | nach höchstens einem leeren GCD ein Schadens-GCD, sofern das Spiel einen annimmt und keine zentrale Prüfung hält | D2 | statisch | „dynamic rotation: … instead of none“; zwischen zwei solchen Zeilen derselben Sperre höchstens zwei GCD-Längen |
+| R2 | dieselbe | nach höchstens einem leeren GCD je Sperre ein Schadens-GCD, sofern das Spiel einen annimmt und keine zentrale Prüfung hält | D2 | statisch | „dynamic rotation: … instead of none“; zwischen zwei solchen Zeilen derselben Sperre höchstens eine GCD-Länge und ein Bild |
 | R3 | Sicherheit vor Schaden | jede zentrale Prüfung gilt auch im Ausweg | D2 | Code | – |
 | R4 | Alle Jobs (Universell zuerst) | an einer Stelle für jede Rotation | `BaseAction`, `CustomRotation_Invoke` | Code | Zeilen bei mehreren Jobs |
 

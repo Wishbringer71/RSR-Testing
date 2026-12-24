@@ -42522,6 +42522,13 @@ nicht, und der kann der Arenarand sein. *Prüfgrad:* Code, Compile; nicht beobac
 bleibt also nötig. *Geändert:* Sie gilt nur nach einem Sprung auf das Ziel, längstens einen GCD, und auch für Unmend; die Eröffnung mit Unmend aus der Nahkampfreichweite bleibt. *Preis:* Entkommt das Ziel im selben GCD, wartet der Fernangriff dessen Rest ab. *Prüfgrad:* Messung, Code, Compile; nicht beobachtet, kein Schnitter-Mitschnitt mit Harpe nach eigenem Hell's Ingress.
 *Vorhersage:* In einem ACT-Mitschnitt folgt auf Hell's Ingress außerhalb des Nahkampfs Harpe als erste GCD.
 
+### A1449 · Dynamische Rotation: Ausweg ohne neue Wartezeit, für alle Jobs, zuerst eigene GCDs (24.12.2026)
+
+*Defekt:* Der Ausweg aus einer Selbstsperre wartete vor jedem GCD erneut einen ganzen leeren, nahm auch GCDs hinter einem ausgeschalteten Schalter und galt weder für Blaumagier und Beastmaster noch in PvP. *Geändert:* Hat er gegriffen und wählt die Rotation seither nichts, kommt der
+nächste sofort; er nimmt zuerst GCDs, die die Rotation seit dem Laden selbst gewählt hat; Aktionen, die den Wirker kampfunfähig machen, nie; sonst gilt er überall, in PvP außer solange RSR unter dem eigenen Guard anhält. *Befund:* In zwölf Spuren (05. bis 22.12.2026) beruhte keine der 15 Strecken ohne gewählten GCD auf einer
+Bedingung der Rotation; der Ausweg griff außerhalb der 31 Lichtstrom-Fälle fünfmal. *Berichtigt:* Der Beastmaster stand am 21.11.2026 ohne Horn, das ist eine Fähigkeit; der Ausweg hätte daran nichts geändert. *Preis:* Ein Schalter, der erst nach einer Wahl ausgeschaltet wird, zählt bis zum nächsten Laden nicht. *Prüfgrad:* Code,
+Compile; nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

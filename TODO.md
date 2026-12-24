@@ -151,14 +151,6 @@ mit RSR später, ohne belegten Grund für die Grenze. Nächster Schritt: Verhalt
 
 Vor der ersten Antwort auf eine Sofortaktion im Gebiet rechnet die Webregel mit 0,5 s statt der üblichen 0,6 s; eine Fähigkeit in dieser Lücke verschiebt den GCD um bis zu 0,1 s plus Rest, höchstens einmal je Gebiet (vor allem Magier nach einem gewirkten Opener). Nächster Schritt: Loop zum Fenster des vorigen Gebiets bis zur ersten Messung. Konzept 03, „Weben, Animationssperre und Latenz“.
 
-### Dynamische Rotation: Ausweg in anhaltender Selbstsperre, Ausnahmen ohne Grund, Einstellungen der Rotation · N
-
-Hält eine Rotation sich selbst an, füllt der Ausweg nur etwa jeden zweiten GCD-Platz und wiederholt den Kombo-Beginn;
-Beastmaster, Inhaltsrotationen und PvP sind ohne Grund ausgenommen, der Blaumagier ganz statt nur Final Sting und
-Self-destruct; eine Bedingung der Rotation, die eine ihrer Einstellungen liest, übergeht der Ausweg (ein vom Spieler abgeschalteter GCD bleibt aus). Im Kampf: leere GCDs in der
-Sperre, beim Beastmaster 18 s ohne Horn. Nächster Schritt: Loop zu den Konstruktionen im Konzept. Konzept 03,
-„Dynamische Rotation“.
-
 ### Bereit, aber nicht genutzt: ‚not asked‘ trennt Nichtfragen und Ablehnung nach CanUse nicht · N
 
 Die Messzeile nennt „not asked“ auch, wenn `CanUse` zusagte und die Rotation die Aktion danach verwarf. Im Kampf: Ein

@@ -1010,9 +1010,8 @@ Ikishoten; die Leiste (Mitschnittzeile 31) stand ab Jinpu um 20:12:54,9 auf 100 
 bis 80 Beast Gauge), der Dunkelritter (Stalwart Soul bis 80 Blood), der Ninja (Armor Crush, NIN,
 „Armor Crush nur bei höchstens 3 Kazematoi“) und der Monk (Meditation unter 5 Chakra). Bei allen gibt es neben dem
 gesperrten GCD einen ohne Sperre (Storm's Eye, Unleash, Aeolian Edge, die Formen); nur beim Samurai trägt jeder
-Kombo-Schlag eine. Den Rest der Klasse – ein GCD, der nicht gehen kann, ohne dass eine Alternative kommt – deckt seine
-Vorgabe zur dynamischen Rotation (TODO,
-„Dynamische Rotation: Ausweg in anhaltender Selbstsperre, Ausnahmen ohne Grund, Einstellungen der Rotation“).
+Kombo-Schlag eine. Den Rest der Klasse – ein GCD, der nicht gehen kann, ohne dass eine Alternative kommt – deckt der
+Ausweg aus dem Leerlauf (Konzept 03, „Dynamische Rotation: geht eine Aktion nicht, kommt eine Alternative“).
 *Falsifikation:* (1) kein Defekt – widerlegt an Leiste und Spur. (2) Option falsch, Zanshin fehlt dann Kenki – nein: es
 bleiben immer seine Kosten. (3) ausgeliefert, nichts ändert sich – Shinten selbst kann nicht gehen (außer
 Nahkampfreichweite); dann geht auch die Kombo nicht, die Lage ist eine andere.

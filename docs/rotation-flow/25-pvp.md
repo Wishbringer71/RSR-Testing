@@ -115,11 +115,10 @@ jede, die ein Konzept nennt. Die Bestandsaufnahme umfasst Fork, Upstream und all
    - Notfallheilung vor dem GCD (Konzept 07, „Die Notfallheilung zwischen zwei Zaubern“): Die PvP-Rotationen von
      Astrologe, Gelehrtem und Tänzer haben Heilfähigkeiten, die dort genauso früher gehen.
    - Abfangen eigener Tastendrücke: gilt in PvP („PvP: Abfangen eigener Tastendrücke“).
-3. *Ohne technischen Grund, nicht aufgehoben:*
    - Der Ausweg der dynamischen Rotation aus einer Selbstsperre (D2; Konzept 03,
-     „Dynamische Rotation: geht eine Aktion nicht, kommt eine Alternative“): offen (TODO,
-     „Dynamische Rotation: Ausweg in anhaltender Selbstsperre, Ausnahmen ohne Grund, Einstellungen der Rotation“). In PvP
-     bleibt eine Selbstsperre der Rotation bis zu ihrem Ende ein Stillstand.
+     „Dynamische Rotation: geht eine Aktion nicht, kommt eine Alternative“): gilt in PvP, außer solange die eigene
+     Einstellung RSR unter Guard anhält (A1449).
+3. *Ohne technischen Grund, nicht aufgehoben:*
    - Kein Trank in PvP (Konzept 03, „Arzneien: Tinktur, Heiltrank, Äther“), die Sperre der Heilung außerhalb des Kampfes
      gilt nicht in PvP (Konzept 07, „Heilung außerhalb des Kampfes“), und nach dem eigenen Tod schaltet
      „Turn back on when you are raised in combat“ RSR in PvP nicht wieder an, dort gilt eine eigene Einstellung (Konzept

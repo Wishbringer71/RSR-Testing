@@ -323,7 +323,7 @@ public partial class CustomRotation
 			IBaseAction.AutoHealCheck = false;
 
 			// A930 (concept 03, "Dynamische Rotation", D2): no GCD for longer than a GCD although the game would take one.
-			gcdAction ??= DynamicFallback();
+			gcdAction = OwnGcdOrFallback(gcdAction);
 
 			// A924: before the first GCD of a pull without a countdown, the rotation's countdown preparation - after the
 			// resets above, which the GCD's choice may have set.
