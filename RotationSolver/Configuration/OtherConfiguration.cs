@@ -932,8 +932,9 @@ internal sealed partial class OtherConfiguration
 	// Declared before Files, which takes them: static fields start in the order they stand in a file. The method number
 	// is raised with every change to what a stored value means (concept 13, rule 1); 1 is the method since stage 1.
 	// The measuring method of the stores that hold damage: 2 since what a barrier took counts with the hit (concept 13, "Der
-	// geschluckte Teil eines Treffers", A1281). A reading of method 1 may be half the hit, so it protects and confirms nothing.
-	private const int DamageMethod = 2;
+	// geschluckte Teil eines Treffers", A1281), 3 since the barrier is read after it fell (A1551). A reading of an older
+	// method may be half the hit or a tenth of it, so it protects and confirms nothing.
+	private const int DamageMethod = 3;
 
 	private static readonly RevisedStore<float> AreaRevision = new(nameof(HostileCastingAreaPotential), DamageMethod, Math.Max,
 		IsValidAreaShare, share => share, () => HostileCastingAreaPotential, null, "area table");

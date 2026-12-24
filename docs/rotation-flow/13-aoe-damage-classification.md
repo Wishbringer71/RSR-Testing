@@ -1325,6 +1325,14 @@ diese Messung sähe sauber aus: Sie dürfte Schutz einsparen und einen richtigen
   gemeldeter Effekte bestätigt, der Eintrag nach dem ersten Sehen verschwindet oder die Gesundheit um den Betrag gefallen
   ist (dieselbe Liste wie Konzept 07, „Der gemeldete Treffer“). Die Barriere zeigt das Spiel in ganzen Prozent der
   maximalen Gesundheit; genauer ist der geschluckte Teil nicht.
+- *Die Barriere fällt im Client nicht im selben Bild wie die Bestätigung* (A1551): Von sieben Tankbustern auf Tanks mit Barriere am
+  24.12.2026 (Build bb01f991d) las RSR beim Zufügen fünfmal noch den alten Wert, rechnete einen geschluckten Teil von 0 % und maß
+  0 bis 5 % statt 40 bis 47 %; vier dieser Werte gingen als sauber in die Tabelle. Der Mitschnitt zeigt in allen fünf, dass die Barriere
+  von 24 bis 38 % auf höchstens 1 % fiel. Ein
+  zugefügter Treffer, um den sich die angezeigte Barriere noch nicht bewegt hat, bleibt deshalb offen, bis sie fällt, längstens bis zur
+  Wartefrist. Bleibt sie stehen, war ein ganz geschluckter Treffer kleiner als die Anzeige und zählt mit null; kam Schaden durch, ist die
+  Messung unbestätigt. In 28 Mitschnitten fiel die Barriere bei 19.961 von 21.689 Treffern; bei 604 blieb sie stehen und nichts kam durch,
+  bei 897 trotz Schadens, bei 227 stieg sie. Welches Paket den Wert im Client setzt, ist unbelegt; die Regel hängt nicht daran.
 - *Gegenprobe:* 368 Treffer auf Mitglieder mit Barriere, je gegen die Mitglieder derselben Landung ohne Barriere
   gehalten: Der gemeldete Betrag allein ergibt im Median 0,50 des Vergleichswerts, die Rechnung 0,98.
 - *Wer ihn mitzählt:* die Flächentabelle, die Tankbuster-Tabelle, die Tabelle gezielter Treffer, der Gesamtschaden einer
@@ -1336,7 +1344,7 @@ diese Messung sähe sauber aus: Sie dürfte Schutz einsparen und einen richtigen
 - *Zeitpunkt:* Eine Landung, von der ein Teil noch offen ist, wird erst nach dem Zufügen abgelegt, im Median 0,62 s später,
   Landungen derselben Aktion in ihrer Reihenfolge. Ein Leser sieht den Wert also beim nächsten Cast, wie bisher.
 - *Meldet ein Treffer null und verliert die Barriere dabei kein angezeigtes Prozent,* war er kleiner als die Anzeige: Er zählt
-  mit null. Nur ohne Barriere gilt eine gemeldete Null in einer Tankbuster-Serie als aufgehaltener Treffer.
+  mit null, nach Ablauf der Wartefrist. Nur ohne Barriere gilt eine gemeldete Null in einer Tankbuster-Serie als aufgehaltener Treffer.
 - *Bleibt ein Teil offen* – das Spiel bestätigt nicht innerhalb der längsten gemessenen Wartezeit, mindestens eines GCDs,
   oder eine neue Barriere kam dazwischen (10 der 368) –, gilt, was die Barriere nachweislich verlor. Der Wert ist dann eine
   Untergrenze: Die Fläche nimmt ihn als unsaubere Messung, die hebt und nichts bestätigt; die Tankbuster-Serie wird nicht
@@ -1353,7 +1361,7 @@ für überlebbar, und die Unverwundbarkeit bliebe aus.
 *Bilanz:* Besser werden die Fälle, in denen heute zu wenig kommt – ein Raidwide, den die Gruppe beim Lernen hinter
 Schilden nahm, gilt nicht mehr als klein, und ein Tankbuster, der ohne Barriere tötet, zieht die Unverwundbarkeit.
 Schlechter: Alle bisherigen Werte der vier Schadenstabellen stammen aus dem alten Verfahren und gelten als übernommen
-(Messverfahren 2, Regel 4): Sie schützen weiter, sparen aber erst nach der nächsten sauberen Messung ein, je Aktion eine
+(Messverfahren 3, Regel 4): Sie schützen weiter, sparen aber erst nach der nächsten sauberen Messung ein, je Aktion eine
 Landung mit vollem Schutz. Läuft eine Barriere in der Zeit zwischen Meldung und Zufügen von selbst ab, zählt sie als
 geschluckt; der Wert liegt dann zu hoch, die schützende Richtung.
 
@@ -2101,7 +2109,8 @@ schlafbar macht, für immer gesperrt.
    A454 (die Treffer eines Casts als Summe statt jedes Treffers einzeln) ändert die Bedeutung ohne Entwertung: Ein
    alter Wert unter der Id eines Casts ist einer seiner Treffer, also eine Untergrenze, und die erste Serie hebt ihn.
    A1281 (der geschluckte Teil zählt mit) entwertet als Bestätigung: Ein alter Wert kann unter einer Barriere gemessen
-   und halb so groß sein, ohne dass man es ihm ansieht.
+   und halb so groß sein, ohne dass man es ihm ansieht. A1551 (die Barriere wird erst nach ihrem Fallen gelesen) ebenso: Ein Wert des
+   Verfahrens 2 kann ein Zehntel des Treffers sein.
 3. *Eine Änderung am Server ohne neue Clientversion:* von hier nicht erkennbar. Gedeckt nur in der Richtung, in der der
    Höchstwert sich selbst hebt.
 4. *Messfehler in einer Version, nach unten:* ein Stack mit mehr Teilenden als sonst, eine Minderung, die kein
@@ -2397,8 +2406,9 @@ Dawntrail und folgende), verbunden; lesbar nur, wenn der Hauptteil aus Ziffern u
 Feld aus, das nach einer Verschiebung Fremdes liest – es hielte sonst jeden Patch für keinen. Ein Platz der
 Erweiterungen, der keine Version hält, bleibt außen vor: Der Hauptteil zeigt einen Patch auch allein, und ein
 ungenutzter Platz darf die Version nicht auf Dauer unlesbar machen.
-Messverfahren je Speicher: 1 ab Stufe 1; 2 für die vier Schadenstabellen (Fläche, Tankbuster, gezielte Treffer,
-Gesamtschaden der Trefferserie), seit der geschluckte Teil mitzählt (A1281). Werte der alten Datei tragen die Revision „unbekannt" (leere Spielversion,
+Messverfahren je Speicher: 1 ab Stufe 1; für die vier Schadenstabellen (Fläche, Tankbuster, gezielte Treffer,
+Gesamtschaden der Trefferserie) 2, seit der geschluckte Teil mitzählt (A1281), und 3, seit die Barriere erst nach ihrem Fallen gelesen
+wird (A1551). Werte der alten Datei tragen die Revision „unbekannt" (leere Spielversion,
 Verfahren 0).
 
 **Messung: jede, nicht nur eine Erhöhung.** Jeder Schreiber meldet

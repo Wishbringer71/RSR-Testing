@@ -43363,6 +43363,24 @@ Stopp-Markierung oder warf er Angriffe zurück, fehlte er in den Listen, die ein
 *Preis:* Eine Fläche sucht sich einen anderen Mittelpunkt, wo ein solcher Gegner im Wirkgebiet steht.
 *Prüfgrad:* Code, Compile. Ob die Lage im Kampf vorkommt, ist unbelegt.
 
+### A1551 · Tankbuster hinter einer Barriere wurden mit 2 bis 5 % statt 40 bis 47 % gelernt (24.12.2026)
+
+*Befund* (Upload vom 24.12., Build bb01f991d): Eigener Defekt aus A1281. RSR las die Barriere in dem Moment, in dem der Client den Treffer als
+zugefügt meldet; der angezeigte Barrierewert fällt dort erst danach. Fünf von sieben Tankbustern auf Tanks mit Barriere zählten 0 % geschluckt.
+Goldene Klauen (45305), Annullierender Doppelkick (40945), Scharfer Stachel (40855) und Wolkenspalter (41078) stehen in seiner Tabelle mit 1,7 bis
+5,0 %, der Mitschnitt ergibt 40 bis 47 %. Die drei aus Jeuno haben keinen älteren Wert: Beim nächsten Mal hielte RSR dort den Schutz des Tanks
+für unnötig.
+*Behoben:* Ein zugefügter Treffer wartet, bis die angezeigte Barriere gefallen ist, längstens bis zur Wartefrist; bleibt sie stehen, zählt nur ein
+ganz geschluckter Treffer als bestätigte Null. Messverfahren der vier Schadenstabellen 3 statt 2: Was mit dem Fehler gelernt ist, schützt weiter,
+spart aber nichts mehr ein.
+*Gemessen* (28 Mitschnitte): Die Barriere fiel bei 19.961 von 21.689 Treffern hinter einer Barriere, blieb bei 604 ohne und bei 897 trotz Schaden stehen.
+*Verworfen:* einen festen Moment abwarten – der Abstand zwischen Meldung und Anzeige ist nicht gemessen; die falschen Einträge löschen – die Nummer
+des Verfahrens entwertet sie ohnehin.
+*Preis:* je Aktion eine Landung mit vollem Schutz, bis der Wert neu bestätigt ist. Ein kleiner Treffer, der nichts Sichtbares von der Barriere nimmt,
+bleibt bis zur Frist offen; fällt die Barriere in dieser Zeit durch einen anderen, zählt sie bei ihm mit.
+*Vorhersage:* `barrier-share-read-after-its-fall`.
+*Prüfgrad:* Mitschnitt gegen Spur je Treffer, Code, Compile; die Behebung im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

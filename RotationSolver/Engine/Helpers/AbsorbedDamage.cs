@@ -10,7 +10,8 @@ namespace RotationSolver.Engine.Helpers;
 /// <remarks>
 /// The barrier shown when the report arrives, less what earlier hits still under way take of it, less the barrier left once
 /// the game has applied the hit. It is known a median 0.62 s after the report, so whoever measures a hit asks for it with
-/// <see cref="Hit.Then"/>. The game shows a barrier in whole per cent of the maximum HP; no finer figure exists. Effect
+/// <see cref="Hit.Then"/>. The client can confirm the hit before the barrier it shows falls: read at once, five of seven
+/// tankbusters on a tank behind a barrier counted 0 % absorbed (A1551), so a hit waits until the barrier has moved. The game shows a barrier in whole per cent of the maximum HP; no finer figure exists. Effect
 /// handler and target update, both on the game thread.
 /// </remarks>
 internal static class AbsorbedDamage
@@ -36,6 +37,12 @@ internal static class AbsorbedDamage
 		// Seen in the client's list; a new barrier came while the hit was under way.
 		internal bool Listed { get; set; }
 		internal bool Raised { get; set; }
+
+		// The game has applied it; the barrier shown had not moved yet.
+		internal bool Applied { get; set; }
+
+		// Applied, nothing got through and the barrier never moved: smaller than the per cent the game shows, a true zero.
+		internal bool BelowDisplay => Applied && !Raised && Amount == 0;
 
 		/// <summary>Whether a barrier stood when the hit was reported.</summary>
 		internal bool HadBarrier { get; } = member.ShieldPercentage > 0;
@@ -138,7 +145,7 @@ internal static class AbsorbedDamage
 			var hit = _open[i];
 			if (now - hit.Since > ReportedDamage.LongestWaitMs)
 			{
-				Settle(hit, i, hit.Barrier - hit.Lowest, false);
+				Settle(hit, i, hit.Barrier - hit.Lowest, hit.BelowDisplay);
 			}
 			else
 			{
@@ -151,7 +158,7 @@ internal static class AbsorbedDamage
 	{
 		if (!hit.Member.IsValid() || hit.Member.GameObjectId != hit.Id || Environment.TickCount64 - hit.Since > ReportedDamage.LongestWaitMs)
 		{
-			Settle(hit, index, hit.Barrier - hit.Lowest, false);
+			Settle(hit, index, hit.Barrier - hit.Lowest, hit.BelowDisplay);
 			return true;
 		}
 
@@ -161,7 +168,7 @@ internal static class AbsorbedDamage
 		hit.Last = now;
 		hit.Lowest = Math.Min(hit.Lowest, now);
 
-		var applied = dead || (hit.Amount > 0 && hit.Member.CurrentHp + hit.Amount <= hit.HpBefore);
+		var applied = dead || hit.Applied || (hit.Amount > 0 && hit.Member.CurrentHp + hit.Amount <= hit.HpBefore);
 		if (!applied)
 		{
 			var state = ReportedDamage.StateOf(hit.Member, hit.Sequence);
@@ -171,6 +178,12 @@ internal static class AbsorbedDamage
 
 		if (!applied)
 		{
+			return false;
+		}
+
+		if (!dead && !hit.Raised && hit.Barrier > 0 && now >= hit.Barrier)
+		{
+			hit.Applied = true;
 			return false;
 		}
 

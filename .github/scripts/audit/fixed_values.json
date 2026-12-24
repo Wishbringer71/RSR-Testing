@@ -3335,12 +3335,12 @@
   },
   {
    "file": "RotationSolver/Configuration/OtherConfiguration.cs",
-   "code": "private const int DamageMethod = 2;",
+   "code": "private const int DamageMethod = 3;",
    "values": [
-    "2"
+    "3"
    ],
    "status": "exception",
-   "loop": "A1281",
+   "loop": "A1551",
    "reason": "Number of the measuring method of the learned damage tables, not a game value: raised by one when what a reading means changes, so an older reading confirms nothing."
   },
   {
