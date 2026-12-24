@@ -214,6 +214,7 @@ direkt: 73 · nur gelesen: 1 · ungenutzt: 9 · über andere Aktion: 3
 | Emerald Ruin | Regel prüft | Summon Garuda |
 | Energy Drain | Regel sperrt vorher | Energy Siphon |
 | Energy Drain | Regel sperrt vorher | Summon Bahamut |
+| Energy Siphon | Regel sperrt vorher | Summon Bahamut |
 | Enkindle Bahamut | Regel sperrt vorher | Energy Drain |
 | Enkindle Bahamut | Regel sperrt vorher | Energy Siphon |
 | Enkindle Bahamut | Regel sperrt vorher | Summon Bahamut |

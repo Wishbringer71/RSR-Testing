@@ -22,3 +22,8 @@ What this release changes in the fight. For the whole distance from upstream, se
 - **Learned area damage gets confirmed sooner.** One member with Vulnerability Up made the whole hit count as unreliable,
   so RSR kept spending party mitigation on small attacks and kept figures that were too high. The members without
   the debuff now give the reliable figure. The highest hit still counts for protection.
+
+## Summoner
+- **Energy Drain no longer sits ready for most of a minute.** RSR used Energy Drain and Energy Siphon only while a big summon
+  stood. Used late in one, they came back just after the next had ended and waited for the one after it, with an empty
+  Aetherflow gauge. They now go as soon as they are ready, unless the next big summon is due within one GCD.

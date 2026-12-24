@@ -775,6 +775,11 @@ public sealed partial class SMN_Reborn : SummonerRotation
 		// Asked every pass, outside the chain below, so the time the summon stands ready is never left over from an earlier
 		// window: the wait ends when the summon stood ready for a GCD and the window did not open (A952).
 		var burstSummonHeld = BurstSummonHeldElsewhere(burstSummon);
+		if (EnergyDrainBetweenDemis(inBigInvocation, burstSummonHeld, out act))
+		{
+			return true;
+		}
+
 		var aetherflowWaitsForBurst = !inBigInvocation && IsBurst && NextBigSummonIsBurst && Presses(SearingLightPvE)
 			&& burstSummon.Cooldown.WillHaveOneCharge(drainIn) && SearingLightPvE.Cooldown.WillHaveOneCharge(drainIn)
 			&& !burstSummonHeld;

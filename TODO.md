@@ -132,16 +132,6 @@ Auflösung: ein Upload aus Kreszentia – Zeile „party of …“ und Aufnahmen
 22.12.2026 kommt der Inhalt nicht vor.
 Konzept 13, „`Record enemy AoE actions` und die Gruppengröße gelten nur der Aufnahme in die Liste, nicht der Messung“.
 
-### Beschwörer: Miasma-Nova und Schmerzensflare am nächsten Mitschnitt · N
-
-Ob das Ende des Wartens auf das Zwei-Minuten-Fenster seine Meldung behebt, der Beschwörer nutze Miasma-Nova und
-Schmerzensflare nicht, ist ohne Mitschnitt unbelegt. Trifft es nicht zu, stehen die Leiste und Energieentzug weiter
-still, und je Minute fehlen zwei Ausgaben.
-Ort: Aetherflow-Ausgaben des Beschwörers.
-Auflösung: der nächste Mitschnitt eines Beschwörers; zwischen zwei Energieentzug oder Energiesiphon liegen höchstens die
-Abklingzeit und ein GCD, widerlegt, wenn ein Abstand weit darüber liegt, während die Leiste voll ist (A952).
-Konzept 01, SMN, „Die Necrotize der ungeraden Minute warten auf das Zwei-Minuten-Fenster“.
-
 ### Blickwache: Abstand aus Bewegung ohne Beobachtung · N
 
 Eine Mechanik der Blickwache greift nur in Bewegung: der Zuschlag auf jeden gesperrten Bogen aus der Bewegung von Spieler

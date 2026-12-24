@@ -988,7 +988,7 @@ Verlust, aber der Pfad gibt das nicht her: `AttackAbility` wird in `CustomRotati
   fällt für einen Beschwörer nur bei 2,50 s GCD mit dem Solar-Fenster zusammen; darunter gilt der Absatz
   „Läuft Solar dem Buff davon“ („Ein Beschwörer: Zündung vor der Burst-Beschwörung“). Die 5 s sind zudem ein fester Wert
   ohne Herleitung. Übernommen sind aus demselben Commit Energy Drain unter dem eigenen Searing Light – außerhalb einer
-  Demi wirkt das nur auf einen sterbenden Boss – und Ruin IV in der Ifrit-Phase (Konzept 14, „Beschwörer").
+  Demi wirkt dieser Zweig nur auf einen sterbenden Boss – und Ruin IV in der Ifrit-Phase (Konzept 14, „Beschwörer").
 - **Das Solar-Fenster nur beim Betreten beobachten**, wie das Phasenbuch bucht: Ein fremder Buff, der einen Augenblick
   nach dem Betreten fällt, bliebe ungesehen („Mehrere Beschwörer: das Zündfenster“, Punkt
   „Beobachtet wird das ganze Fenster, nicht sein Betreten“).

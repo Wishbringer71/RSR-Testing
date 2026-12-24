@@ -449,7 +449,7 @@ Die Regeln zur Rücklage des Aetherflow und zur Gunst stehen in Konzept 01, SMN,
 |---|---|---|---|
 | Opener | Titan zuerst; Ruin III vorab gewirkt | Ruin III im Countdown, Reihenfolge ab Werk Titan, Garuda, Ifrit | deckt sich |
 | Searing Light | „on cooldown to align with all other two minute party buffs" | im Solar-Fenster; als einziger Beschwörer bei schnellerem GCD bei Abklingzeit, wo andere Mitglieder in diesem Kampf Raidbuffs setzen, sonst in der nächsten Burstphase (A957, A974); Sonderfälle mehrerer Beschwörer | Konzept 12 |
-| Energy Drain | früh in der Demi | in jeder großen Beschwörung, sobald der Aetherflow leer ist; unter dem eigenen Searing Light außerhalb einer Demi nur auf einen sterbenden Boss (Upstream 33cd2a99b, A458) | deckt sich |
+| Energy Drain | früh in der Demi | in jeder großen Beschwörung, sobald der Aetherflow leer ist; unter dem eigenen Searing Light außerhalb einer Demi auf einen sterbenden Boss (Upstream 33cd2a99b, A458); zwischen zwei Demis auf Abklingzeit, wenn die nächste weiter als einen GCD entfernt ist (Konzept 01, SMN, *Energy Drain auch zwischen zwei Demis*) | deckt sich |
 | Sunflare, Exodus, Akh Morn, Revelation | unter Buffs | sofort in der großen Beschwörung, nach Searing Light | deckt sich |
 | Mountain Buster | jede Gunst sofort einweben | nach Searing Light und Lux Solaris, vor dem Aetherflow | deckt sich |
 | Ruin IV | eine je Zyklus, nie in einer Demi; „any time between demi-primal phases (except during the 1-2 melee combo during Ifrit phase)" (abgerufen am 29.10.2026) | außerhalb der Demi am Ende einer Phase (`UseFillers`) und in der Ifrit-Phase, wenn kein Ruby Rite geht – etwa in Bewegung –, nach Crimson Strike (Upstream 33cd2a99b, A458) | deckt sich |

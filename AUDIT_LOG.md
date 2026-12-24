@@ -43887,6 +43887,27 @@ Zahl widerlegt T5.
 
 **Prüfgrad:** Messung an Mitschnitten und Spuren, Compile. Der neue Zähler ist im Spiel nicht beobachtet; ohne Wirkung im Kampf.
 
+### A1576 · Beschwörer: Energieentzug auch zwischen zwei Demis (24.12.2026)
+
+**Anlass:** Der TODO-Punkt verlangte den nächsten Beschwörer-Mitschnitt: höchstens Abklingzeit und ein GCD zwischen zwei Energieentzug oder
+Energiesiphon.
+
+**Gemessen** (Beschwörer-Kämpfe der Mitschnitte vom 02. bis 24.12.2026): In 49 von 51 ungestörten Abständen höchstens 66 s. Das Ende des
+Wartens (A952) trägt. In zwei Fällen gegen Necron am 10.12.2026 lagen 103 und 104 s dazwischen, bei leerer Leiste.
+
+**Ursache:** Energieentzug war an eine stehende Demi gebunden. Fiel er 9 bis 10 s nach ihrem Beginn, war er 60 s danach erst bereit, als
+die folgende Demi schon geendet hatte, und wartete 43 s auf die übernächste, rund 860 Potenz.
+
+**Behoben:** `SMN_Reborn.EnergyDrainBetweenDemis`: Steht keine Demi und kommt die nächste nicht binnen eines GCDs, geht Energiesiphon oder
+Energieentzug sofort. Der Beginn des Kampfes und das Zwei-Minuten-Fenster bleiben unverändert. Konzept 01, SMN, *Energy Drain auch zwischen zwei Demis*.
+
+**Verworfen:** Energieentzug früher in der Demi erzwingen (die Plätze nehmen andere Fähigkeiten, eine Pause verschiebt ihn ebenso); halten wie bisher.
+
+*Vorhersage:* In den nächsten Beschwörer-Mitschnitten liegt kein Abstand über 66 s, außer nach Tod, Kampfende oder ohne Ziel in Reichweite. Einer
+bei leerer Leiste widerlegt die Behebung.
+
+**Prüfgrad:** Messung an Mitschnitten, statisch, Compile. Im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

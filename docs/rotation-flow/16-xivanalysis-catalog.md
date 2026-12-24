@@ -42,7 +42,7 @@ Einwebungen bereitsteht, wie Ladungen liegen (`WillHaveOneChargeGCD(AetherflowSt
 Zwei-Minuten-Fenster, das spätestens mit Energy Drain kommt (Konzept 01, SMN,
 „Die Necrotize der ungeraden Minute warten auf das Zwei-Minuten-Fenster“, A375) — abgedeckt. Ruin IV nicht in der Demi —
 abgedeckt (`UseFillers`). Ruin IV vor dem nächsten Energy Drain: abgedeckt, gerechnet aus Spieldaten (xivapi,
-01.10.2026). Energy Drain gewährt Further Ruin für 60 s und hat 60 s Abklingzeit; RSR wirkt es in jeder Demi. Ein
+01.10.2026). Energy Drain gewährt Further Ruin für 60 s und hat 60 s Abklingzeit; RSR wirkt es in jeder Demi, und zwischen zwei Demis auf Abklingzeit (Konzept 01, SMN). Ein
 Minutenzyklus mit 2,5-s-GCD braucht: Demi 15 s, Ifrit 13,5 s (Beschwörung 2,5 + zwei Ruby Rite je 3,0 + Crimson Cyclone
 und Strike je 2,5), Titan 12,5 s (Beschwörung + vier Topaz Rite je 2,5), Garuda 12 s (Beschwörung 2,5 + vier Emerald
 Rite je 1,5 + Slipstream 3,5) — zusammen 53 s, dazu die Beschwörung der Demi, die selbst ein GCD ist (Aktionsblatt,
