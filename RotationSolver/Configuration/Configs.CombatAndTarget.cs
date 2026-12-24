@@ -265,9 +265,9 @@ internal partial class Configs
 	// Damage against healing and mana is each player's own choice; off by default, as safety comes first (A502).
 	[Node("auto.itemusage")]
 	[JobConfig, UI("Hold HP and MP potions for the tincture",
-	Description = "In a fight: where your job drinks tinctures and holds one, HP and MP potions wait, so their "
-		+ "recast does not keep the tincture from its burst.\nAn HP potion against a tankbuster on you still "
-		+ "goes.\nOff: potions go at their threshold.",
+	Description = "In a fight: where your job drinks tinctures and holds one, a potion waits if its "
+		+ "recast would keep the tincture from its next burst.\nAn HP potion still goes against a tankbuster on you, "
+		+ "and before you fall with no healer alive.\nOff: potions go at their threshold.",
 	Filter = AutoItemUsage, Section = 0, PvPFilter = JobFilterType.NoJob)]
 	private static readonly bool _holdPotionsForTincture = false;
 

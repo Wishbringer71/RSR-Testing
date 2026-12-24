@@ -184,32 +184,58 @@ public partial class CustomRotation
 	private bool _asksForTinctureInCombat;
 
 	/// <summary>
-	/// HP and MP potions wait for the tincture under "Hold HP and MP potions for the tincture" (A502).
+	/// Under "Hold HP and MP potions for the tincture" (A502, A1453): the seconds until the burst the tincture goes in, NaN when
+	/// it would come at a time not known, null when none would come or the option is off.
 	/// </summary>
 	/// <remarks>
-	/// Every medicine shares one recast (cooldown group 59), so potion and tincture are only off recast together once the
-	/// last tincture is a full recast back - and in a two-minute burst cycle the next burst is then at most a minute away,
-	/// shorter than any potion's own recast. A potion drunk while the tincture is ready therefore keeps the tincture out
-	/// of its burst; holding exactly then needs no burst forecast. Held only where the tincture would come: the rotation
-	/// asks for one in a fight, the content allows it, and one of the job's type is enabled and in the inventory.
+	/// Every medicine shares one recast (cooldown group 59), so a potion that can go now finds the tincture ready too: it goes
+	/// in the burst running now, else in the next one. A tincture would come where the rotation asks for one in a fight, the
+	/// content allows it, and one of the job's type is enabled and in the inventory (concept 03, "Vorrang: Tränke warten auf
+	/// die Tinktur").
 	/// </remarks>
-	private bool PotionsWaitForTincture()
+	private float? TinctureDueIn()
 	{
 		if (!Service.Config.HoldPotionsForTincture || !_asksForTinctureInCombat || !TinctureAllowedHere)
 		{
-			return false;
+			return null;
 		}
 
 		foreach (var medicine in Medicines)
 		{
-			if (medicine.Type == MedicineType && medicine.IsEnabled && medicine.HasIt)
+			if (medicine.Type != MedicineType || !medicine.IsEnabled || !medicine.HasIt)
 			{
-				return true;
+				continue;
 			}
+
+			var waits = TinctureWaitsForLaterBurst(medicine.EffectSeconds, medicine.RecastSeconds);
+			if (!waits && (TinctureClock.StartsThisFight == 0 || BurstClock.InBurstNow))
+			{
+				return 0f;
+			}
+
+			var next = TinctureClock.SecondsToNext;
+			if (!float.IsNaN(next) || !waits || !_secondBurstAt.TryGetValue(DataCenter.Territory?.Id ?? 0, out var second))
+			{
+				return next;
+			}
+
+			var due = second - DataCenter.CombatTimeRaw;
+			return due < -DataCenter.DefaultGCDTotal ? float.NaN : Math.Max(0f, due);
 		}
 
-		return false;
+		return null;
 	}
+
+	/// <summary>Whether an HP potion would still be on its recast when the tincture's burst begins; not while that is not known.</summary>
+	private static bool CostsTheTincture(BaseItem potion, float? tinctureDue)
+		=> tinctureDue is { } due && !float.IsNaN(due) && potion.RecastSeconds > due;
+
+	/// <summary>
+	/// With no healer alive the player falls before the next weave window (the forecast of the potion's own threshold): the
+	/// tincture is lost with the player, so the potion goes.
+	/// </summary>
+	private static bool FallsBeforeTheNextWeave()
+		=> !DataCenter.AnyLivingHealer(false) && ObjectHelper.GetForecastPlayerHealthRatio() <= 0f;
 
 	private static HashSet<uint>? _rehabilitationIds;
 

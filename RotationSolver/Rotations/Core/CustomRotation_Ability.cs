@@ -456,7 +456,7 @@ public partial class CustomRotation
 		// The potion's own conditions - in combat, or out of it under "Use HP potions out of combat"; the time-to-kill and
 		// no-healer limits - sit inside UseHpPotion (upstream 78b43e656). It no longer sets ShouldEndSpecial either: that
 		// belonged to the heal command, and the potion is not one of its actions (A894).
-		if (UseHpPotion(nextGCD, PotionsWaitForTincture(), out act))
+		if (UseHpPotion(nextGCD, TinctureDueIn(), out act))
 		{
 			return true;
 		}
@@ -491,7 +491,7 @@ public partial class CustomRotation
 			return true;
 		}
 
-		return UseMpPotion(nextGCD, PotionsWaitForTincture(), out act) || GeneralUsingAbility(role, nextGCD, out act) || (DataCenter.AutoStatus.HasFlag(AutoStatus.Speed) && (ActiveDutyRotation?.SpeedAbility(nextGCD, out act) == true || SpeedAbility(nextGCD, out act)));
+		return UseMpPotion(nextGCD, TinctureDueIn(), out act) || GeneralUsingAbility(role, nextGCD, out act) || (DataCenter.AutoStatus.HasFlag(AutoStatus.Speed) && (ActiveDutyRotation?.SpeedAbility(nextGCD, out act) == true || SpeedAbility(nextGCD, out act)));
 	}
 
 	private bool MyInterruptAbility(JobRole role, IAction nextGCD, out IAction? act)

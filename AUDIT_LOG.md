@@ -42546,6 +42546,12 @@ nur, wenn beim Laden ein Gegner mit der Gruppe kämpft; sonst beginnt der Kampf 
 *Defekt:* Die Messzeile nannte „not asked“ auch, wenn `CanUse` zusagte und eine Prüfung dahinter die Aktion verwarf; Sternensturz am 20.11.2026 blieb deshalb unerklärt. *Geändert:* Sie zählt die Bilder, in denen eine zugesagte Aktion weder nächste Aktion noch nächster GCD wurde, als „accepted, not taken“. Im Kampf ändert sich nichts.
 *Preis:* Bilder, in denen eine wichtigere Aktion gewählt wurde, zählen mit. *Prüfgrad:* Code, Compile. *Vorhersage:* `accepted-not-taken-named`.
 
+### A1453 · Tränke warten auf die Tinktur nur, wo sie sie kosten, und nie vor dem absehbaren Tod (24.12.2026)
+
+*Defekt:* Mit „Hold HP and MP potions for the tincture“ (ab Werk aus) hielt RSR Heiltränke, solange die Tinktur bereit war: beim Lernen eines Kampfs bis zu 120 s, obwohl ein Trank in den ersten 45 s nichts kostet, und auch dann, wenn der Spieler ohne lebenden Heiler vor dem nächsten Webfenster fiel. *Geändert:* Ein Trank wartet nur, wenn seine
+Wiederverwendung über den Beginn des Bursts reicht, in dem die Tinktur käme (Burst-Uhr, sonst der gemessene zweite Burst des Gebiets); ist er unbekannt, geht ein Heiltrank und ein Äther wartet. Vor dem absehbaren Tod ohne Heiler geht der Heiltrank immer. *Preis:* Kommt der Burst früher als gemessen, verpasst ihn die Tinktur; die hohe
+Qualität ist nicht eingerechnet (bis 7,5 s längeres Warten). *Prüfgrad:* Code, Compile; nicht beobachtet; Übersetzungen ohne Muttersprachler.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

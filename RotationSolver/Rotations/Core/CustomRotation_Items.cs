@@ -181,7 +181,7 @@ public partial class CustomRotation
 
 	internal static MpPotionItem[] MpPotions => Consumables.MpPotions;
 
-	private static bool UseMpPotion(IAction nextGCD, bool waitForTincture, out IAction? act)
+	private static bool UseMpPotion(IAction nextGCD, float? tinctureDue, out IAction? act)
 	{
 		act = null;
 		if (DataCenter.IsPvP || !Service.Config.UseMpPotions)
@@ -194,15 +194,12 @@ public partial class CustomRotation
 			return false;
 		}
 
-		// An MP potion blocks the next tincture for its whole recast (A502).
-		if (waitForTincture)
-		{
-			return false;
-		}
 		MpPotionItem? best = null;
 		foreach (var a in MpPotions)
 		{
-			if (a.CanUse(out _, true))
+			// An MP potion blocks the tincture for longer than any burst cycle, so it also waits where the burst's time is not
+			// known (A1453).
+			if (a.CanUse(out _, true) && !(tinctureDue is { } due && (float.IsNaN(due) || a.RecastSeconds > due)))
 			{
 				if (best == null || a.MaxMp >= best.MaxMp)
 				{
@@ -231,7 +228,7 @@ public partial class CustomRotation
 		return false;
 	}
 
-	private static bool UseHpPotion(IAction nextGCD, bool waitForTincture, out IAction? act)
+	private static bool UseHpPotion(IAction nextGCD, float? tinctureDue, out IAction? act)
 	{
 		act = null;
 		if (DataCenter.IsPvP || !Service.Config.UseHpPotions || DataCenter.IsTyrantCastingSpecialIndicator())
@@ -321,10 +318,11 @@ public partial class CustomRotation
 			best = null;
 		}
 
-		// The same for the tincture under "Hold HP and MP potions for the tincture" (A502). The potion against a
-		// tankbuster still goes: a death costs more damage than the tincture brings. The potions of Eureka and the deep
+		// The same for the tincture under "Hold HP and MP potions for the tincture" (A502), where the potion would not be back
+		// before the tincture's burst (A1453). The potion against a tankbuster still goes, and the one ahead of a fall no
+		// healer prevents: a death costs more damage than the tincture brings. The potions of Eureka and the deep
 		// dungeons are never ordinary here and keep their own recast (cooldown group 60), so they are not held.
-		if (waitForTincture && bestIsOrdinary && !DataCenter.IsHostileCastingTankBusterAtMe && !DataCenter.BMRTankbusterReachesPlayer)
+		if (bestIsOrdinary && CostsTheTincture(best!, tinctureDue) && !FallsBeforeTheNextWeave() && !DataCenter.IsHostileCastingTankBusterAtMe && !DataCenter.BMRTankbusterReachesPlayer)
 		{
 			best = null;
 		}
@@ -362,7 +360,8 @@ public partial class CustomRotation
 	/// <returns>One phrase, "no HP potion in the bag" when there is none.</returns>
 	private string DescribeHpPotionsHeld()
 	{
-		var text = PotionsWaitForTincture() ? "held for the tincture (Hold HP and MP potions for the tincture); " : string.Empty;
+		var due = TinctureDueIn();
+		var text = string.Empty;
 		var held = false;
 		foreach (var potion in HpPotions)
 		{
@@ -372,7 +371,8 @@ public partial class CustomRotation
 			}
 
 			held = true;
-			text += $"{potion.Name} {potion.DescribeBlock()}; ";
+			text += $"{potion.Name} {potion.DescribeBlock()}"
+				+ (CostsTheTincture(potion, due) ? $", held for the tincture due in {due:F0} s (Hold HP and MP potions for the tincture); " : "; ");
 		}
 
 		return "HP potions: " + (held ? text.TrimEnd(' ', ';') : text + "none in the bag");

@@ -1349,28 +1349,27 @@ merklich schneller zu beenden; sie kostet Geld, und sie für einen gewöhnlichen
   03.11.2026: „die Entscheidung Sicherheit vor Schaden ist meine. andere Spieler können anders entscheiden").
   - *Aus (seine Regel):* Es geht die Arznei, deren Auslöser zuerst greift – im Burst die Tinktur, unter der Schwelle der
     Trank, auch wenn die Tinktur dann ihren Burst verpasst.
-  - *An:* Heil- und Manatränke warten, solange die Tinktur käme. Das heißt: Die Rotation hat in diesem Kampf schon eine
-    verlangt (`UseBurstMedicine` im Kampf gerufen), „Tincture usage" erlaubt sie hier (`CustomRotation.TinctureAllowedHere`),
-    und eine Tinktur vom Typ des Jobs ist eingeschaltet und im Inventar. Ein Trank gegen einen Tankbuster auf den Spieler
-    geht trotzdem: Ein Tod kostet mehr Schaden, als die Tinktur bringt, also spricht auch die Schadensabwägung für ihn.
-    *Offen, mit Preis* (TODO, „Tränke warten auf die Tinktur: Halten, wo der Trank sie nicht kostet, und vor dem
-    absehbaren Tod“): Derselbe Grund trifft jeden absehbaren Tod. Fällt der Spieler ohne lebenden Heiler nach der
-    Vorhersage vor dem nächsten Webfenster („Die Schwelle nach der Vorhersage, wo kein Heiler lebt“), hält die Option den
-    Trank trotzdem, er stirbt, und die Tinktur bringt nichts mehr. Konstruktion: nicht halten, wenn die vorhergesagten LP
-    ohne den Trank vor dem nächsten Webfenster null erreichen.
-  - *Warum ohne Burstvorhersage:* Trank und Tinktur sind nur gemeinsam frei, wenn die letzte Tinktur 300 s zurückliegt.
-    Im Zwei-Minuten-Zyklus kommt der nächste Burst dann spätestens 60 s später (Tinktur bei 0, frei ab 5:00, Burst 6:00).
-    Ein Heiltrank sperrt 75 s, ein Äther 300 s; jeder Trank in diesem Fenster schiebt die Tinktur also aus ihrem Burst.
-    Halten, solange die Tinktur bereit ist, ist deshalb genau die Lage, in der ein Trank sie kostet. Über das Ziel hinaus
-    hält die Regel, wo eine Pause den Burst über 75 s hinausschiebt. *Offen, im selben TODO:* Die Rechnung setzt die
-    Tinktur im Opener und NQ voraus. (1) Wartet die bereite Tinktur auf den Burst bei 2:00 („Opener oder später“, „In der
-    Lernphase“), hat die Rotation sie im Opener schon verlangt, und die Option hält Heil- und Manatränke vom ersten Ruf bis
-    zu 120 s; ein Heiltrank in den ersten 45 s kostet die Tinktur bei 2:00 nicht. Das trifft gerade den ungeschafften
-    Savage, in dem der Trank am ehesten gebraucht wird. (2) Vor der ersten Tinktur sind beide ebenfalls gemeinsam frei.
-    (3) Mit HQ kehrt die Tinktur nach 270 s zurück, ein Heiltrank nach 67 s: frei ab 4:30, Burst 6:00, also 90 s; ein
-    Trank zwischen 4:30 und 4:53 kostet sie nicht. Konstruktion: halten, solange die Wiederverwendung des Tranks (aus dem
-    Gegenstand samt Qualität) über den erwarteten Beginn des Bursts reicht, in dem die Tinktur kommt (`BurstClock`);
-    ohne Takt gilt der Trank als frei.
+  - *An:* Ein Trank wartet, wenn seine Wiederverwendung über den Beginn des Bursts reichte, in dem die Tinktur käme (A1453). Sie
+    käme, wenn die Rotation in diesem Kampf schon eine verlangt hat (`UseBurstMedicine` im Kampf gerufen), „Tincture usage“
+    sie hier erlaubt (`CustomRotation.TinctureAllowedHere`) und eine vom Typ des Jobs eingeschaltet und im Inventar ist. Sind
+    Trank und Tinktur frei, geht die Tinktur im laufenden Burst sofort, sonst im nächsten; dessen Beginn sagt die Burst-Uhr
+    (`BurstClock`), im Lernen eines Kampfs vor dem ersten Takt der gemessene zweite Burst dieses Gebiets.
+  - *Kein bekannter Burst:* Ein Heiltrank geht (75 s Wiederverwendung, meist vor dem nächsten Burst zurück), ein Äther
+    wartet (300 s, länger als jeder Burstzyklus). Wer einen Kampf lernt und nie den zweiten Burst erreicht, hat also seine
+    Heiltränke, und die Tinktur käme dort ohnehin nicht.
+  - *Trotz der Option geht ein Heiltrank* gegen einen Tankbuster auf den Spieler und, wenn kein Heiler lebt, sobald die
+    vorhergesagten LP vor dem nächsten Webfenster null erreichen: Ein Tod kostet mehr Schaden, als die Tinktur bringt, also
+    spricht auch die Schadensabwägung für ihn.
+  - *Optionen:* (0) Halten, solange die Tinktur bereit ist: Im Zwei-Minuten-Zyklus kommt der nächste Burst dann meist
+    spätestens 60 s später (Tinktur bei 0, frei ab 5:00, Burst 6:00), und jeder Trank schöbe sie hinaus. Falsch wird das, wo
+    die bereite Tinktur auf den Burst bei 2:00 wartet („Opener oder später“, „In der Lernphase“): Dann hielte die Option
+    bis zu 120 s, obwohl ein Heiltrank in den ersten 45 s nichts kostet, und das gerade im ungeschafften Savage. (A, gebaut)
+    Wiederverwendung gegen den erwarteten Burst. (B) Nie im Voraus halten: Die Option verlöre ihren Zweck. *Preis von (A):*
+    Kommt der Burst früher als gemessen, verpasst ihn die Tinktur. Die Wiederverwendung rechnet RSR ohne die 10 % der
+    hohen Qualität; ein Trank wartet dadurch bis zu 7,5 s länger als nötig. *Falsifikation:* Kein Defekt? Ab Werk ist die
+    Option aus; eingeschaltet hält sie in der Lernphase nachweislich am Code. Option falsch? Nur, wenn die Uhr falsch geht;
+    ein Burst, der länger als einen GCD ausbleibt, gilt nicht mehr als erwartet. Ausgeliefert, und nichts ändert sich? Ohne
+    die Option gewollt.
   - *Nicht gehalten:* Phönixfeder (Wiederbelebung, Konzept 11) und die Regenerationstränke aus Eureka und den Tiefen
     Gewölben („Regenerationstränke der Sonderinhalte“, eigene Abklinggruppe 60, Spielblätter 03.11. und 06.11.2026; sie sperren die Tinktur nicht).
   - *Verworfen: die Gegenrichtung* – die Tinktur zurückhalten, weil ein Trank nötig werden könnte: Sie nähme eine Gefahr

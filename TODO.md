@@ -104,12 +104,6 @@ Mit Tänzer, Barde oder Dragoon und Gelehrtem in der Gruppe steigen Krit- und Di
 Nächster Schritt: messen, ob ein Überschuss wirkt (Mitschnitt aus Kreszentia mit diesen Jobs). Konzept 03, „Ein Verstärker,
 der ihm folgt: Phantom Aim“.
 
-### Tränke warten auf die Tinktur: Halten, wo der Trank sie nicht kostet, und vor dem absehbaren Tod · N
-
-Mit der Option an hält RSR Heiltränke bis zu 120 s, wo sie die Tinktur nicht kosten, und vor einem absehbaren Tod ohne
-Heiler. Nächster Schritt: Loop zur Bedingung über Wiederverwendung gegen erwarteten Burst und zur Ausnahme vor dem Tod.
-Konzept 03, „Vorrang: Tränke warten auf die Tinktur“.
-
 ### Einstellungen der Ersatzrotation unter dem leeren Schlüssel · N
 
 Wechselt die Ersatzrotation, liest eine andere Rotation die Werte unter dem leeren Schlüssel (etwa eine fremde

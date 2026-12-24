@@ -16,6 +16,12 @@ public partial class BaseItem : IBaseItem
 	/// </summary>
 	public virtual bool SwitchForAllJobs => false;
 
+	/// <summary>
+	/// How long until any medicine can be used again after this one (Item.Cooldowns: 300 s for the gemdraughts, 75 s for an HP
+	/// potion), without the tenth a high-quality one saves.
+	/// </summary>
+	internal float RecastSeconds => _item.Cooldowns;
+
 	private unsafe void TracePress()
 	{
 		var hq = InventoryManager.Instance()->GetInventoryItemCount(ID, true) > 0;
