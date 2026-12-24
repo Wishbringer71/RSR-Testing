@@ -655,6 +655,22 @@ sind Prioritätslisten von Upstream; was hier nicht steht, ist geprüft und ohne
   - *Falsifikation:* (1) *Kein Defekt:* widerlegt: Die Bedingung für Earth's Reply war im Nahkampf immer erfüllt. (2) *Option falsch:* wenn die 8 s
     selten Schaden bringen; dann verliert Earth's Reply bis zu 8 s, nicht seinen Grundwert. (3) *Ausgeliefert, und nichts ändert sich?* Bei
     Thunderclap, wenn du die Grenze für Sprünge auf 0 stellst und der Gegner nicht an dir steht.
+- *Ninja (A1505):*
+  - *Ein Ninjutsu je Three Mudra* (zwei Ladungen zu 15 s), dasselbe nie zweimal nacheinander. Goka Mekkyaku trifft das Ziel und alle in 8 y mit 5.000 und
+    12 s lang mit 5.000 je Tick, zusammen 25.000 [Schätzung: der Wirktext nennt die Potenz wie in PvE je Tick von 3 s]; Hyosho Ranryu mit 18.000 sofort; Forked Raiju
+    mit 6.000, betäubt 2 s und schaltet Fleeting Raiju (6.000, 2 s) frei. RSR nahm Forked Raiju zuerst, sobald ein Gegner innerhalb der Grenze für Sprünge stand, und
+    verlor damit rund 12.000 bis 19.000 je Ladung. Jetzt: Hyosho Ranryu, wenn es tötet, dann Goka Mekkyaku, Hyosho Ranryu, Forked Raiju.
+  - *Huton* (Barriere 16.000 für 10 s, Waffenfertigkeiten 20 % schneller) ging nur in der letzten Sekunde von Three Mudra, wenn nichts anderes ging. Es geht jetzt vor allem anderen,
+    wenn deine LP nach ihrem Verlauf innerhalb seiner Dauer in die kritische Klasse fallen.
+  - *Meisui* (8.000 und 12 s lang 5.000 je Tick) wurde von deinen LP ausgelöst, ging aber an das Mitglied, das die Zielreihenfolge nennt, ab Werk das mit den
+    meisten LP. Es geht jetzt an dich.
+  - *Fuma Shuriken* (8.000 aus 20 y, drei Ladungen zu 10 s) verbrauchte jede Ladung sofort, auch im Nahkampf, wo die Kombo 5.000 bis 7.000 trifft. Im Nahkampf geht es jetzt nur, wenn sonst
+    eine Ladung verfiele oder es tötet; die übrigen bleiben für die Momente ohne Gegner in Nahkampfreichweite, in denen sonst nichts trifft.
+  - *Optionen:* (0) wie bisher. (A) WrathCombo: Huton immer zuerst, Three Mudra für Bunshin gesammelt, Rangfolge der Ninjutsu als Einstellung. (B) gebaut. Für Bunshin zu sammeln bringt nichts: Es
+    zählt Waffenfertigkeiten, und die Ninjutsu mit dem höchsten Schaden sind Zauber.
+  - *Preis:* Forked Raiju betäubt kaum noch von selbst. Huton kostet rund 25.000 Schaden, wenn der Treffer ausbleibt, den der LP-Verlauf ankündigt.
+  - *Falsifikation:* (1) *Kein Defekt:* für Meisui am Code widerlegt. (2) *Option falsch:* wäre die Potenz von Goka Mekkyaku die Summe, läge es an einem Ziel mit 10.000 hinter Hyosho
+    Ranryu; da dasselbe Ninjutsu nie zweimal nacheinander geht, wechseln sich beide trotzdem ab. (3) *Ausgeliefert, und nichts ändert sich?* Ohne Gegner innerhalb der Sprunggrenze war die Rangfolge schon so.
 - *Weißmagier, Barde:* ohne Befund („PvP: Gemeinsame Aktionen“).
 - *Alle Nahkämpfer, Smite (A1495):* bei höchstens dem Anteil der Einstellung „Enemy health threshold needed for Smite use“ an
   den LP des Ziels, je Rotation, ab Werk 50 %. Smite (6.000 bis 18.000, 10 y, 15 s Abklingzeit, neu bei Kill oder Assist)
@@ -853,7 +869,7 @@ Gesundheit beim Eintreffen der Heilung, auch in PvP. Lady of Crowns und Microcos
 für Einzelheilung durch Fähigkeiten, Meisui (Ninja) unter der für Zauber, Earth's Reply (Mönch) unter seiner eigenen
 Einstellung – jede gegen die vorhergesagte Gesundheit. Die Heilflaggen gelten in PvP für jeden Job; eine zweite, fest
 eingetragene Schwelle daneben überging eine niedriger eingestellte. Meisui kommt damit ab Werk bei 65 statt 50 %: Seine
-Heilung (8.000 sofort, 5.000 über 12 s) passt dort ganz hinein.
+8.000 sofort passen dort ganz hinein, die 5.000 je Tick über 12 s decken, was währenddessen trifft.
 *Preis:* Three Mudra (zwei Ladungen, 15 s) trägt ein Ninjutsu; das des Schadens fällt früher aus. Die Schwelle ist deine.
 Zwei Aktionen lesen mit Absicht die Gesundheit von jetzt, weil das Spiel bei der Ausführung danach rechnet: Xenoglossy
 (Schwarzmagier) heilt erst unter 50 % um 200 % des Schadens, darüber um 50 % – nach der Vorhersage gewirkt, träfe es noch

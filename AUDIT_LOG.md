@@ -42896,6 +42896,16 @@ Konzept 03 den Anfang des Punkts „Wann“ entfernt (mein Bearbeitungsskript er
 *Vorhersage:* In einer PvP-Partie als Mönch folgt im ACT-Mitschnitt auf Wind's Reply (41509) binnen 4 s Fire's Reply (41448) auf dasselbe Ziel, und zwischen Riddle of Earth (29482) und Earth's Reply (29483) liegen im Mittel mehr als 4 s.
 *Prüfgrad:* statisch, Compile. Im Spiel nicht beobachtet.
 
+### A1505 · PvP, Ninja: das Ninjutsu mit dem höchsten Schaden zuerst, Meisui auf dich, Fuma Shuriken für die Ferne (24.12.2026)
+
+*Befund:* Beim Abgleich mit WrathCombo gefunden. (1) Forked Raiju (6.000, dann 6.000) ging vor Goka Mekkyaku (5.000 und 12 s je Tick 5.000, auf alle in 8 y) und Hyosho Ranryu (18.000), sobald ein Gegner innerhalb der Grenze für Sprünge stand. (2) Meisui wurde von den LP des Spielers ausgelöst, sein Ziel aber wählte die Zielreihenfolge unter den Mitgliedern. (3) Huton (Barriere 16.000) ging nur, wenn Three Mudra auslief. (4) Fuma Shuriken gab jede Ladung sofort aus, auch im Nahkampf, wo es kaum mehr trifft als die Kombo.
+*Behoben:* Rangfolge Huton, wenn die LP nach ihrem Verlauf innerhalb seiner Dauer in die kritische Klasse fallen; Meisui auf den Spieler selbst; Hyosho Ranryu, wenn es tötet; Goka Mekkyaku; Hyosho Ranryu; Forked Raiju. Fuma Shuriken geht im Nahkampf nur, wenn sonst eine Ladung verfiele oder es tötet, ohne Gegner in Nahkampfreichweite sofort.
+*Verworfen:* WrathCombo: Huton immer zuerst; Three Mudra für Bunshin sammeln (Bunshin zählt Waffenfertigkeiten, die starken Ninjutsu sind Zauber).
+*Annahme:* [Schätzung: Die 5.000 des Schadens über Zeit gelten je Tick von 3 s wie in PvE; der Wirktext sagt es nicht.] Ist es die Summe, trifft Goka Mekkyaku ein einzelnes Ziel schwächer als Hyosho Ranryu; weil dasselbe Ninjutsu nie zweimal nacheinander geht, wechseln sich beide auch dann ab.
+*Preis:* Forked Raiju betäubt kaum noch von selbst; Huton kostet rund 25.000 Schaden, wenn der angekündigte Treffer ausbleibt.
+*Vorhersage:* In einer PvP-Partie als Ninja stehen im ACT-Mitschnitt Goka Mekkyaku (29504) und Hyosho Ranryu (29506) zusammen häufiger als Forked Raiju (29510), und jedes Meisui (29508) trifft den Spieler.
+*Prüfgrad:* statisch, Compile. Im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
