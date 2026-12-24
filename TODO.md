@@ -28,10 +28,6 @@ Code-Review; was diese finden, kommt wieder hierher und in dieselbe Reihenfolge,
 
 ## Defekte
 
-### Unverwundbare Gegner fehlen in den Listen gegen Flächenangriffe · N
-Ein Rest des Merges 2540b0feb macht die Prüfung in `TargetUpdater` unerreichbar; Vorkommen im Kampf unbelegt. Nächster Schritt:
-Reihenfolge wiederherstellen. Konzept 03.
-
 ## Offene Arbeit
 
 ### Upload vom 24.12. auswerten · N

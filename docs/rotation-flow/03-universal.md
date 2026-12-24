@@ -2517,7 +2517,9 @@ Gegner sind:
 - Im Crucible die Eier des Zu, solange der Zu lebt (Konzept 21, K12).
 - Gegner, die eine Tötungsregel zurückhält („Tötungsregeln: zuerst, gemeinsam, erst danach“), wo die Regel es sagt: Eine Fläche ließe sie zu
   früh oder am falschen Ort fallen.
-Gegner, die nur unverwundbar sind, gehören nicht dazu: Sie zu treffen kostet nichts.
+Gegner, die nur unverwundbar sind, gehören nicht dazu: Sie zu treffen kostet nichts. Trägt ein unverwundbarer Gegner zugleich eine
+Stopp-Markierung, ist er ein Ei des Zu, hält ihn eine Tötungsregel zurück oder wirft er Angriffe zurück, gilt die Regel auch für ihn (A1550);
+ob das im Kampf zusammen vorkommt, ist unbelegt.
 
 *Begründung:* Die Gefahr liegt im Treffer, nicht in der Zielwahl; eine Regel, die nur das Ziel ausschließt, lässt jede
 Fläche durch. Eine Fläche mit anderem Mittelpunkt kostet Schaden; eine Fläche, die wartet, dazu die Kampfzeit, in der

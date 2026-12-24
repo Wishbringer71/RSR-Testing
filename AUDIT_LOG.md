@@ -43355,6 +43355,14 @@ beide Stufen ihrer Zauber.
 *Preis:* ein Heilzauber statt eines Angriffs je Treffer, wie ab Stufe 96.
 *Prüfgrad:* Code, Wirktexte, consolegameswiki (Community-Quelle), Compile; kein Astrologe dieser Stufen in den Mitschnitten.
 
+### A1550 · Unverwundbare Gegner stehen wieder in den Listen gegen Flächenangriffe (24.12.2026)
+
+*Befund:* `TargetUpdater` nahm einen unverwundbaren Gegner seit dem Merge 2540b0feb schon in der äußeren Bedingung heraus. Trug er zugleich eine
+Stopp-Markierung oder warf er Angriffe zurück, fehlte er in den Listen, die eine Fläche von ihm fernhalten (A572, A1335).
+*Behoben:* Die äußere Bedingung ist weg; als Ziel scheidet er weiter aus, nach diesen beiden Prüfungen.
+*Preis:* Eine Fläche sucht sich einen anderen Mittelpunkt, wo ein solcher Gegner im Wirkgebiet steht.
+*Prüfgrad:* Code, Compile. Ob die Lage im Kampf vorkommt, ist unbelegt.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

@@ -5658,6 +5658,16 @@
    "status": "exception",
    "loop": "A1547",
    "reason": "The game states neither the count nor how long it lasts; in 27 recordings (3,908 landings, 8,803 resisted) the latest resisted stun on a stunned enemy came 58 s after its last landing, a stun after 104.5 s ran at full length, and a community source names 60 s. A resisted attempt after it starts the time anew."
+  },
+  {
+   "file": "RotationSolver/Updaters/TargetUpdater.cs",
+   "code": "if (member.DistanceToPlayer() < 48 && member.CanSeeFrom(playerEye.Value))",
+   "values": [
+    "48"
+   ],
+   "status": "exception",
+   "loop": "A1550",
+   "reason": "Upstream's radius of the enemy scan, unchanged: only the condition on invulnerable enemies behind it on the line is gone."
   }
  ]
 }

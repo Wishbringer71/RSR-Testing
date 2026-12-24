@@ -214,8 +214,7 @@ internal static partial class TargetUpdater
 						continue;
 					}
 
-					if (member.DistanceToPlayer() < 48 && member.CanSeeFrom(playerEye.Value)
-						&& (ignoreInvincibility || !member.HasInvincibleStatus()))
+					if (member.DistanceToPlayer() < 48 && member.CanSeeFrom(playerEye.Value))
 					{
 						// Concept 03, "Gegner, die keine Fläche treffen darf" (A572): what no attack may hit, area ones
 						// included - whether or not it is a target.
