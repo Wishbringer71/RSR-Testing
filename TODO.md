@@ -32,11 +32,6 @@ Code-Review; was diese finden, kommt wieder hierher und in dieselbe Reihenfolge,
 `ComputeTTK` lässt Proben mit 100 % aus. Nach einer Zeit bei vollen LP rechnet sie den Fall ab einem alten Stand kurz unter voll und
 sieht ihn um ein Vielfaches zu langsam. Nächster Schritt: Varianten im Heilmodell, dann Umbau. Konzept 08.
 
-### Status mit Laufzeit, der 0 s zeigt, gilt als endlos · N
-Kurz vor dem Ende zeigt der Client 0 s; drei Leser nehmen das als „ohne Ende“ (`TankbusterVulnerabilityRemaining`, `StatusesOf`,
-die Heilung über Zeit). Folge: Provoke ohne Grund, Tankbuster bis zu eine Sekunde zu klein geschätzt. Nächster Schritt: Loop.
-Konzept 09.
-
 ### Tiefe Gewölbe: zweiter gleicher Stein gilt als abgelehnt · N
 Liegen zwei gleiche Steine nebeneinander, liest RSR den nachgerückten als „nicht genommen“ und sperrt ihn bis Kampfende. Ort:
 `DeepDungeonStones`. Nächster Schritt: Loop. Konzept 23.

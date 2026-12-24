@@ -97,6 +97,7 @@
  "InstanceContent.BNpcBaseBoss": "FFXIVClientStructs.dll der Dalamud-Verteilung, Typ oder Member",
  "InventoryType.EquippedItems": "Dalamud.dll der Dalamud-Verteilung, Typ oder Member",
  "InvokeListenersSafely": "Dalamud.dll der Dalamud-Verteilung, Typ oder Member",
+ "IsPermanent": "Spielblatt Status, Spalte (Lumina.Excel.dll der Dalamud-Verteilung; Konzept 03)",
  "Item.BaseParamModifier": "Lumina.Excel.dll der Dalamud-Verteilung, Typ oder Member",
  "Item.IsAdvancedMeldingPermitted": "Lumina.Excel.dll der Dalamud-Verteilung, Typ oder Member",
  "Item.MateriaSlotCount": "Dalamud.dll der Dalamud-Verteilung, Typ oder Member",

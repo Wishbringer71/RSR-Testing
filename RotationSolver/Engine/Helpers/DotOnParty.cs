@@ -296,7 +296,7 @@ internal static class DotOnParty
 				if (status.StatusId != 0 && StatusHelper.IsHealOverTime((StatusID)status.StatusId))
 				{
 					anyHot = true;
-					hotLeft = Math.Min(hotLeft, status.RemainingTime > 0f ? status.RemainingTime : window);
+					hotLeft = Math.Min(hotLeft, Math.Min(StatusHelper.LeftOrLasting(member, in status), window));
 				}
 			}
 

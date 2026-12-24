@@ -41,8 +41,8 @@ internal static class FamiliarDot
 		{
 			if (status.StatusId != 0 && StatusHelper.IsDamageOverTime([(StatusID)status.StatusId]))
 			{
-				// One that states no end runs on.
-				left = Math.Max(left, status.RemainingTime > 0f ? status.RemainingTime : seconds);
+				// One without an end runs on.
+				left = Math.Max(left, Math.Min(StatusHelper.LeftOrLasting(familiar, in status), seconds));
 			}
 		}
 

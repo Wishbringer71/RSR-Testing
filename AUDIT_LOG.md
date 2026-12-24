@@ -43255,6 +43255,20 @@ Konzept 03 den Anfang des Punkts „Wann“ entfernt (mein Bearbeitungsskript er
 
 *Prüfgrad:* Code, Compile, Prüfskripte. Im Spiel nicht beobachtet.
 
+### A1542 · Ein abgelaufener Status, der 0 s zeigt, zählt nicht mehr als endlos (24.12.2026)
+
+*Befund:* Der Client führt die Restzeit 0 für endlose Status und, bis die Nachricht des Servers eintrifft, für abgelaufene (0,66 bis 0,95 s, A1058). A1058 hatte drei Leser auf die rohe Restzeit umgestellt; alle übrigen lasen 0 als `float.MaxValue`: `StatusTime` und damit `WillStatusEnd` (Heiliger Boden und Walking Dead bei der Heilung), `TankbusterVulnerabilityRemaining` (Herausforderung), `HealOverTimeLeft` (Heilschwelle), die Statusliste der Tankbuster-Tabelle, die Vorausrechnung eines DoT auf Gruppe und Begleiter.
+
+*Behoben:* `StatusHelper.LeftOrLasting`: Liest RSR eine Restzeit von höchstens einem GCD, merkt es sich das Ende je Träger, Status und Quelle; 0 s heißt von da an und höchstens einen GCD lang abgelaufen. Sechs Lesestellen umgestellt, die zentrale eingeschlossen. Nicht umgestellt: `LocksActions` (die Sperre steht bis zur Nachricht des Servers), Anzeigen, die Erkennung eines neuen DoT.
+
+*Messung:* `Status.IsPermanent` gegen 27 Mitschnitte (Zeile 26): nur endlos 345 Status, davon 46 ohne das Feld; nur befristet 780, davon 34 mit; beide Arten 14. Deshalb weder das Feld noch ein Merker je Status-Id.
+
+*Preis:* Wer einen Status zum ersten Mal bei 0 s liest, sieht ihn weiter als endlos.
+
+*Vorhersage:* keine; die Restzeit steht in keiner Entscheidungszeile.
+
+*Prüfgrad:* Messung der Restzeit aus A1058, Code, Compile. Im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

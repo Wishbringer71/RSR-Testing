@@ -889,14 +889,14 @@ internal static class TankbusterTable
 		return false;
 	}
 
-	// A remaining time of zero or less is a status without an end; it stands at any horizon.
+	// A status without an end stands at any horizon, one that has counted out at none.
 	private static List<uint> StatusesOf(IBattleChara battleChara, float horizon = 0f)
 	{
 		List<uint> ids = [];
 		foreach (ref readonly var status in battleChara.GetStatuses())
 		{
 			if (status.StatusId != 0
-				&& (horizon <= 0f || status.RemainingTime <= 0f || status.RemainingTime >= horizon))
+				&& (horizon <= 0f || StatusHelper.LeftOrLasting(battleChara, in status) >= horizon))
 			{
 				ids.Add(status.StatusId);
 			}

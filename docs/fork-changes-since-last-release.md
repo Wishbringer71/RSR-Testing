@@ -693,3 +693,4 @@ turn you away from the real one. Now only a cast that ends with the marker count
   heal saw it. It now sees all of them.
 - An action you switch off no longer blocks the ones that wait for it. Among them: raises without Swiftcast, a tank's ranged attack to pick up an enemy without Provoke, Kerachole and Druochole without Taurochole, the Bard's other buffs without Battle Voice, Hypercharge without one of the tools, Ten Chi Jin without Kunai's Bane, and the Blue Mage's burst without Moon Flute.
 - When RSR pauses on purpose, its way out of a stalled rotation no longer breaks the pause: Phantom Flurry runs to its finisher, and Passage of Arms and Collective Unconscious stand until the announced hit.
+- A status that has just run out no longer reads as lasting forever in its last second. The client shows 0 s until the server takes it away, so healing for a tank coming out of Hallowed Ground or Walking Dead now starts in time.

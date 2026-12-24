@@ -561,7 +561,7 @@ public static partial class StatusHelper
 		{
 			if (status.StatusId != 0 && ContainsId(status.StatusId, statusIDs) && (!isFromSelf || IsFromPlayer(status, playerId)))
 			{
-				var t = status.RemainingTime == 0f ? float.MaxValue : status.RemainingTime;
+				var t = status.RemainingTime < 0f ? status.RemainingTime : LeftOrLasting(battleChara!, in status);
 				if (t < min)
 				{
 					min = t;

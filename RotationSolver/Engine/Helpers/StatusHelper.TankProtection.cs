@@ -397,7 +397,7 @@ public static partial class StatusHelper
 				continue;
 			}
 
-			longest = Math.Max(longest, status.RemainingTime > 0f ? status.RemainingTime : float.MaxValue);
+			longest = Math.Max(longest, LeftOrLasting(battleChara, in status));
 		}
 
 		return longest;

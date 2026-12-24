@@ -446,6 +446,24 @@ Beide Ketten sind **fest verdrahtet** und für alle Jobs gleich. Daraus folgt:
   `GeneralGCD` (Konzept 08, „Schaden über Zeit: HoT gegen DoT“); ein HoT, den eine Rotation nur in `GeneralGCD` hält,
   fällt aus, solange ein Heilslot den GCD nimmt.
 
+### Restzeit 0 eines Status: endlos oder gerade abgelaufen
+
+**Geltende Regel** (`StatusHelper.LeftOrLasting`, A1542): Zeigt ein Status 0 s, gilt er als endlos, außer RSR hat ihn auf demselben Träger
+und aus derselben Quelle eben auf sein Ende zulaufen sehen; dann ist er abgelaufen und hat 0 s.
+- *Spiel:* Der Client führt für einen Status ohne Ende die Restzeit 0. Einen befristeten zählt er selbst bis 0 herunter, und erst die
+  Nachricht des Servers nimmt ihn weg: bei Temporäre Unverwundbarkeit (Transcendent) 0,66 bis 0,95 s später (10. bis 13.12.2026, A1058).
+- *Im Kampf:* Als endlos gelesen, galt ein Tank in dieser letzten Sekunde unter Heiliger Boden als für die ganze Vorausschau geschützt,
+  und die Heilung für den Treffer danach wartete; ein Dunkelritter unter Totenerweckung hatte am Ende seiner Frist scheinbar
+  unbegrenzt Zeit; eine Heilung über Zeit lief ohne Ende, und die Schwelle des Mitglieds blieb gesenkt; eine ausgelaufene Verwundbarkeit auf dem Co-Tank
+  löste Herausforderung aus.
+- *Woran RSR es erkennt:* Liest es eine Restzeit von höchstens einem GCD, merkt es sich den Zeitpunkt des Endes je Träger, Status und Quelle.
+  0 s heißt abgelaufen von diesem Zeitpunkt an und höchstens einen GCD lang; danach ist die Nachricht des Servers da oder der Status neu und endlos.
+- *Verworfen:* (1) Das Blattfeld `IsPermanent`: In 27 Mitschnitten liefen 46 Status nur endlos, die es nicht nennt, und 34 nur befristet, die
+  es nennt. (2) Je Status-Id merken, ob er je befristet war: 14 Status kamen in beiden Arten vor, darunter Betäubung und
+  Schwäche. (3) 0 s überall als abgelaufen: Jeder endlose Status, etwa eine Tankhaltung, gälte als fehlend.
+- *Preis:* Ein Leser, der einen Status zum ersten Mal bei 0 s liest, sieht ihn weiter als endlos.
+- *Gilt nicht für* Sperren der eigenen Aktionen (`LocksActions`): Bis zur Nachricht des Servers steht die Sperre auch im Spiel.
+
 ### Status, unter denen nicht gehandelt werden soll („No-casting debuffs")
 
 Die Liste `OtherConfiguration.NoCastingStatus` heißt in der Oberfläche „No-casting debuffs“ mit dem Text „Don't act

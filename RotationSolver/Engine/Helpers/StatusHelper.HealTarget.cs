@@ -166,7 +166,7 @@ public static partial class StatusHelper
 				? !DotOnParty.StandsOutside(battleChara.EntityId, status.StatusId)
 				: IsAnyHealOverTime((StatusID)status.StatusId)))
 			{
-				longest = Math.Max(longest, status.RemainingTime == 0f ? float.MaxValue : status.RemainingTime);
+				longest = Math.Max(longest, LeftOrLasting(battleChara, in status));
 			}
 		}
 
