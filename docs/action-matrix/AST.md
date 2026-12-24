@@ -116,9 +116,7 @@ direkt: 50 · ungenutzt: 5
 | Divination | Regel sperrt vorher | Benefic |
 | Divination | Regel sperrt vorher | Synastry |
 | Gravity | Regel prüft | Gravity II |
-| Helios Conjunction | Regel sperrt vorher | Collective Unconscious |
-| Helios Conjunction | Regel sperrt vorher | Macrocosmos |
-| Helios Conjunction | Regel prüft | Neutral Sect |
+| Horoscope | Regel prüft | Aspected Helios |
 | Horoscope | Regel prüft | Helios Conjunction |
 | Horoscope | Regel prüft | Helios |
 | Horoscope | StatusNeed Horoscope | Horoscope |

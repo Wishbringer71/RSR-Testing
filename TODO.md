@@ -28,9 +28,6 @@ Code-Review; was diese finden, kommt wieder hierher und in dieselbe Reihenfolge,
 
 ## Defekte
 
-### Astrologe, Stufe 80 bis 95: Neutral Sect ohne Flächenbarriere · N, U
-Unter Neutral Sect fragt die Rotation nur Helios Conjunction (Stufe 96), nicht Aspected Helios. Nächster Schritt: Loop. Konzept 01.
-
 ### Unverwundbare Gegner fehlen in den Listen gegen Flächenangriffe · N
 Ein Rest des Merges 2540b0feb macht die Prüfung in `TargetUpdater` unerreichbar; Vorkommen im Kampf unbelegt. Nächster Schritt:
 Reihenfolge wiederherstellen. Konzept 03.

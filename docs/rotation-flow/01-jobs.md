@@ -228,6 +228,13 @@ GeneralGCD
 Die flachste Heiler-Leiter: nach Macrocosmos und dem Tank-Sustain drei reine Level-Ketten hintereinander, keine
 Ressourcenlogik in `GeneralGCD` (Karten laufen komplett über oGCD-Slots).
 
+**Neutral Sect und Horoscope vor Stufe 96** (A1549). Neutral Sect (Stufe 80) legt auf Aspected Benefic und auf den Flächenzauber eine
+Barriere, auf diesen 125 % der Heilung für 30 s. Der Wirktext der Endstufe nennt Helios Conjunction; bis Stufe 95 steht an seiner Stelle
+Aspected Helios (consolegameswiki „Neutral Sect“, wörtlich gelesen am 24.12.2026). RSR wirkt deshalb in der Flächenabwehr unter Neutral Sect
+bis Stufe 95 Aspected Helios, sonst träfe der angekündigte Flächentreffer die Gruppe ohne Barriere, und die 120 s Abklingzeit brächten nur den
+Heilbonus. Ebenso geht Horoscope (Stufe 76) vor Aspected Helios: Dessen Wirkung hebt es von 200 auf 400 Potenz, wie die von Helios und Helios Conjunction.
+Preis: ein Heilzauber statt eines Angriffs je angekündigtem Treffer unter Neutral Sect, wie ab Stufe 96.
+
 **Collective Unconscious ohne Sperre ab Werk** (`AstlockCasting`, ab Werk aus). Die Minderung (−10 %, 10 s) vergibt das
 Spiel beim Wirken; sie bleibt nach dem Abbruch, der Kanal verlängert nur das Regen. Eine Sperre bis zum Treffer hielte
 dafür auch die GCD-Heilungen des Astrologen zurück. Ohne Sperre verliert er nur Regen; deshalb steht sie ab Werk aus.

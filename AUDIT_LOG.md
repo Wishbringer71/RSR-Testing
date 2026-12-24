@@ -43345,6 +43345,16 @@ Sitzung gespeichert; jetzt wird neu gelesen.
 (3) käme ein Anstieg später als einen GCD nach der Meldung, bräche RSR einen überflüssigen Zauber nicht ab (gemessen 1,0 bis 1,5 s).
 *Prüfgrad:* Code, Compile; keine der Lagen im Spiel beobachtet.
 
+### A1549 · Astrologe bis Stufe 95: Neutral Sect legt die Flächenbarriere, Horoscope geht vor Aspected Helios (24.12.2026)
+
+*Befund:* In der Flächenabwehr fragte die Rotation unter Neutral Sect nur Helios Conjunction (Stufe 96). Auf Stufe 80 bis 95 fiel nach Neutral Sect kein
+Flächenzauber gegen den angekündigten Treffer, und die Gruppe nahm ihn ohne Barriere (125 % der Heilung, 30 s). Dieselbe Lücke bei Horoscope: Vor
+Aspected Helios ging es nicht, obwohl dessen Wirkung es von 200 auf 400 Potenz hebt.
+*Behoben:* Bis Stufe 95 steht an beiden Stellen Aspected Helios. *Geprüft:* Weißmagier, Gelehrter und Weiser fragen an den entsprechenden Stellen
+beide Stufen ihrer Zauber.
+*Preis:* ein Heilzauber statt eines Angriffs je Treffer, wie ab Stufe 96.
+*Prüfgrad:* Code, Wirktexte, consolegameswiki (Community-Quelle), Compile; kein Astrologe dieser Stufen in den Mitschnitten.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
