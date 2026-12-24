@@ -117,7 +117,7 @@ public sealed partial class SAM_Reborn : SamuraiRotation
 			}
 		}
 
-		if ((HasOgiNamikiri || HasZanshinReady) && InCombat && UseBurstMedicine(out act))
+		if ((HasOgiNamikiri || HasZanshinReady || (!OgiNamikiriPvE.EnoughLevel && GroupBurstWindow)) && InCombat && UseBurstMedicine(out act))
 		{
 			return true;
 		}

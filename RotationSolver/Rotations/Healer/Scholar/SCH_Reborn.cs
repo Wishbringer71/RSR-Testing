@@ -571,7 +571,7 @@ public sealed partial class SCH_Reborn : ScholarRotation
 			return true;
 		}
 
-		if (HasBuffs && UseBurstMedicine(out act))
+		if ((GroupBurstWindow || AttackTarget?.HasStatus(true, StatusID.ChainStratagem) == true) && UseBurstMedicine(out act))
 		{
 			return true;
 		}

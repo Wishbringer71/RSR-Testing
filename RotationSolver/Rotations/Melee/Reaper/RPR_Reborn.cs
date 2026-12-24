@@ -292,7 +292,7 @@ public sealed class RPR_Reborn : ReaperRotation
 	protected override bool GeneralAbility(IAction nextGCD, out IAction? act)
     {
 	var prePot = Pooling == PoolingType.Invasive && RefreshDDBeforeArcaneCircle;
-        var potWindow = HasArcaneCircle
+        var potWindow = HasArcaneCircle || (!ArcaneCirclePvE.EnoughLevel && GroupBurstWindow)
 	    || (prePot && IsBurst && AttackTarget != null && ArcaneCirclePvE.Cooldown.WillHaveOneCharge(3));
 
 	// A780 (concept 03, "In der Lernphase"): when the tincture goes is the universal rule's, as for every job; upstream's

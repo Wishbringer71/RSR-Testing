@@ -45,9 +45,6 @@ public sealed class BLM_Reborn : BlackMageRotation
 	[RotationConfig(CombatType.PvE, Name = "Keep one Polyglot stack for movement", Tooltip = "Pools one Polyglot stack outside of overcap and Manafont weave windows for emergency movement.")]
 	public bool KeepOnePolyglotForMovement { get; set; } = false;
 
-	[RotationConfig(CombatType.PvE, Name = "Use Intelligence potions", Tooltip = "Uses burst medicine pre-pull during countdown or inside Astral Fire burst windows.")]
-	public bool UsePotion { get; set; } = true;
-
 	[RotationConfig(CombatType.PvE, Name = "Use Scathe as last-resort movement filler", Tooltip = "Casts Scathe when moving with no instant spells, Polyglot, Swiftcast, or Triplecast available.")]
 	public bool UseScatheWhileMoving { get; set; } = false;
 
@@ -445,8 +442,7 @@ public sealed class BLM_Reborn : BlackMageRotation
 	protected override IAction? CountDownAction(float remainTime)
 	{
 		var openerSpellCastTime = FireIiiPvE.EnoughLevel ? FireIiiPvE.Info.CastTime : FirePvE.Info.CastTime;
-		if (UsePotion
-			&& remainTime <= openerSpellCastTime + 1.5f + CountDownAhead
+		if (remainTime <= openerSpellCastTime + 1.5f + CountDownAhead
 			&& remainTime > openerSpellCastTime + CountDownAhead
 			&& UseBurstMedicine(out var potAct, false))
 		{
@@ -668,7 +664,7 @@ public sealed class BLM_Reborn : BlackMageRotation
 			}
 		}
 
-		if (UsePotion && InCombat && InAstralFire && (HasBuffs || HasLeyLines || CombatElapsedLess(10)))
+		if (InCombat && InAstralFire && (GroupBurstWindow || HasLeyLines || CombatElapsedLess(10)))
 		{
 			if (UseBurstMedicine(out act))
 			{

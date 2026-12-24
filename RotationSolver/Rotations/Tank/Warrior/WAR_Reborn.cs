@@ -241,7 +241,7 @@ public sealed partial class WAR_Reborn : WarriorRotation
 			}
 		}
 
-		if (StatusHelper.PlayerHasStatus(true, StatusID.PrimalRendReady) && InCombat && UseBurstMedicine(out act))
+		if (StatusHelper.PlayerHasStatus(true, StatusID.PrimalRendReady, StatusID.InnerRelease, StatusID.Berserk) && InCombat && UseBurstMedicine(out act))
 		{
 			return true;
 		}

@@ -544,7 +544,7 @@ public sealed partial class SGE_Reborn : SageRotation
 			return true;
 		}
 
-		if (HasBuffs && UseBurstMedicine(out act))
+		if (GroupBurstWindow && UseBurstMedicine(out act))
 		{
 			return true;
 		}

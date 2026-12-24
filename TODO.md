@@ -78,13 +78,6 @@ die sonst verfiele; das gehört in dieselbe Frage. Im Kampf: nach einem Rudel ke
 Vorlage an ihn nach dem Loop (Problem, Empfehlung, Begründung, Plateau), nach Abarbeitung des TODO. Konzept 01,
 Beastmaster, W5.
 
-### Tinktur: Ruf der Rotationen in jeder Burstphase unbelegt · N
-
-Ruft eine Rotation `UseBurstMedicine` nur im Opener, kommt die zweite Tinktur eines High-End-Kampfs nie, und die
-Burst-Uhr bekommt keinen Takt; Phantom Aim und die Phantom-Angriffe gehen dann, sobald sie bereit sind. Nächster
-Schritt: je Rotation den Auslöser im Burst erheben. Konzept 03, „Arzneien: Tinktur, Heiltrank, Äther“, „Im Kampf
-trinken“.
-
 ### Tinktur: laufende Extreme-Prüfung ohne High-End-Kennzeichen · N
 
 Mit „nur High-End“ (ab Werk) trinkt RSR in der laufenden Extreme-Prüfung keine Tinktur, obwohl sie angleicht und die

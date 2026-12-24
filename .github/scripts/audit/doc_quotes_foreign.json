@@ -157,6 +157,7 @@
   "Unable to use outside duels or Frontline.": "LogMessage 663, xivapi v2 (08.11.2026), Konzept 03",
   "Unable to use that item in this area.": "LogMessage 2651, xivapi v2 (08.11.2026), Konzept 03",
   "Updated for Patch 7.5 (May 16, 2026)": "Blue Academy (blue-academy.pages.dev), Kopf der Seite (Konzept 01)",
+  "Use Intelligence potions": "entfernte Upstream-Option des Schwarzmagiers (Konzept 03, Arzneien, A1454)",
   "Use Rotation Solver Reborn's positional": "BossModReborn 7a157cc (13.12.2026), am Quelltext geprüft 15.12.2026: BossMod/Automation/Movement/AIConfig.cs, FollowRSRDesiredPositional",
   "Use Sonic Break on up to 5 targets": "The Balance, Gunbreaker Basic Guide (31.10.2026, Konzept 02)",
   "Use burst medicine in countdown": "entfernte Upstream-Option des Maschinisten (fork-changes-in-play.md, Tinkturen)",

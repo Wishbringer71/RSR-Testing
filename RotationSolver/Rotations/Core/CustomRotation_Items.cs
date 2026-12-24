@@ -121,8 +121,9 @@ public partial class CustomRotation
 
 		// Out of combat only under a countdown: a burst tincture drunk while waiting for a pull without one runs out
 		// before the fight and keeps every medicine on its recast. Upstream closed this in three rotations (White Mage,
-		// Viper, Dancer); here it holds for every caller, the countdown openers included (A433).
-		if (!DataCenter.InCombat && Service.CountDownTime <= 0)
+		// Viper, Dancer); here it holds for every caller, the countdown openers included (A433). With the burst held the
+		// countdown's tincture would run without it (A1454).
+		if (!DataCenter.InCombat && (Service.CountDownTime <= 0 || !IsBurst))
 		{
 			return false;
 		}

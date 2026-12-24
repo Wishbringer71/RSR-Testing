@@ -1174,15 +1174,31 @@ merklich schneller zu beenden; sie kostet Geld, und sie für einen gewöhnlichen
   „Use potion", „Potion timing" und „Only use potion during a big summon" (Upstream 444388102), beim Weißmagier
   „Use Tincture/Gemdraught when about to use Presence of Mind", bei der Viper „Experimental Pot Usage", beim
   Maschinisten „Use burst medicine in countdown", beim Schnitter „Use potion“ und „First Potion timing“ (Upstream
-  6462f8a90). Beim Beschwörer im Einzelnen: Konzept 18, „Beschwörer: Upstreams Optionen (444388102) nach dem Nachteil“.
-- *Im Kampf trinken* neben dem Countdown: Revolverklinge unter No Mercy, Dunkelritter im Zwei-Minuten-Fenster
-  (`InTwoMIsBurst`), Barde unter seinen Buffs (`InBurstStatus`), Maschinist unter Wildfire; die Viper ab 5 s vor
-  Serpent's Ire mit erlaubtem Burst („Burst automatically"). Die Tinktur im Countdown steht, wo die Rotation sie hat,
-  beim Maschinisten unter „Burst automatically“. Die Auslöser der übrigen Rotationen, darunter Schnitter, Dragoon und
-  Tänzer, deren Tinktur auf den zweiten Burst warten soll, nennt dieser Abschnitt nicht. *Offen, mit Preis* (TODO,
-  „Tinktur: Ruf der Rotationen in jeder Burstphase unbelegt“): ob jede Rotation in jedem eigenen Burst ruft oder nur im
-  Opener. Ruft eine nur im Opener, verfehlt sie seine Vorgabe „in jeder Burstphase“, die zweite Tinktur kommt nie, und
-  die Burst-Uhr bekommt keinen Takt.
+  6462f8a90), beim Schwarzmagier „Use Intelligence potions“ (ab Werk an, A1454). Beim Beschwörer im Einzelnen: Konzept 18, „Beschwörer: Upstreams Optionen (444388102) nach dem Nachteil“.
+- *Im Kampf trinken* neben dem Countdown (alle Rotationen des Forks erhoben, A1454): Jede ruft in jedem eigenen Burst,
+  nicht nur im Opener.
+  - *Eigener Verstärker oder eigenes Burstfenster:* Dragoon unter Battle Litany, Mönch unter Brotherhood, Ninja unter Trick
+    Attack oder Kunai's Bane, Samurai mit Ogi Namikiri oder Zanshin bereit, Schnitter unter Arcane Circle (oder 3 s davor),
+    Viper ab 5 s vor Serpent's Ire, Revolverklinge unter No Mercy, Paladin unter Fight or Flight, Krieger unter Inner
+    Release oder Berserk und mit Primal Rend bereit, Dunkelritter im Zwei-Minuten-Fenster (`InTwoMIsBurst`, unter Stufe 80
+    unter Delirium oder Blood Weapon), Barde unter seinen Buffs (`InBurstStatus`), Maschinist unter Wildfire, Tänzer ab 5 s
+    vor der Komplexen Choreographie, solange sie bereitsteht und unter Devilment, Beschwörer unter Searing Light, Rotmagier
+    unter Embolden, Piktomant unter Starry Muse, Schwarzmagier unter Ley Lines, Weißmagier vor und unter Presence of Mind,
+    Astrologe vor und unter Divination, Gelehrter unter seinem Chain Stratagem. Wo die Tinktur vor dem Verstärker geht
+    (Viper, Tänzer, Weißmagier, Astrologe), verlangt sie erlaubten Burst („Burst automatically“); sonst ginge sie ohne ihn.
+  - *Kein eigenes Fenster:* Weiser immer, auf synchronisierter Stufe Samurai unter 90, Viper unter 86 und Schnitter unter 72
+    (Ultimates der Stufen 70 und 80). Sie rufen im Fenster der Gruppe (`GroupBurstWindow`): Ein Verstärker eines anderen
+    liegt auf dem Spieler oder am Gegner; bringt niemand in der Gruppe einen mit, ist jeder Zeitpunkt gleich gut, und sie
+    rufen immer. Schwarzmagier und Gelehrter rufen dort zusätzlich.
+  - *Warum nicht „alle Verstärker zugleich“ (`HasBuffs`):* Je Buffart 20 s lang liegen sie oft nicht übereinander: in 30
+    Mitschnitten lagen in 179 von 489 Burstphasen mit mindestens zwei Buffarten alle zugleich (37 %; bei vier Arten 19 von
+    86). Ein toter Träger schließt das Fenster ganz. Die Tinktur wirkt 30 s und deckt ab dem ersten Verstärker die
+    meisten der folgenden.
+  - *Preis:* Beginnt der erste Verstärker sehr früh, deckt die Tinktur das Ende des letzten nicht. Ohne eigenes Fenster und
+    ohne Verstärker in der Gruppe hat die Burst-Uhr keinen Takt; dann bleibt die Tinktur beim Lernen eines Kampfs aus
+    („In der Lernphase“), weil es keinen zweiten Burst gibt.
+  - Die Tinktur im Countdown steht, wo die Rotation sie hat, bei allen nur unter „Burst automatically“: Wer seinen Burst
+    selbst setzt, verlöre sie sonst am Pull. Blaumagier und Beastmaster rufen keine, auch nicht unter „überall“.
 - *Begriffe* (sein Hinweis, 03.11.2026): Im Spiel heißen Heiltränke „Potion" (Kategorie „Medicine"), die Schadensbuffs
   „Gemdraught" oder „Tincture"; „pot" im englischen Spielerjargon meint die Tinktur. Upstreams „Use potion" meinte die
   Tinktur und las sich wie ein Heiltrank – auch deshalb entfernt.
@@ -1412,8 +1428,8 @@ merklich schneller zu beenden; sie kostet Geld, und sie für einen gewöhnlichen
 | keine eigene; Upstream f1ef35ea1, verallgemeinert | Außerhalb des Kampfes ohne Countdown keine Tinktur | „Burst-Arznei nur im Kampf oder im Countdown“ | A433 | ACT: keine Zeile 21 einer Tinktur des Spielers außerhalb des Kampfes (Zeile 260), solange kein Countdown läuft (Zeile 268, nicht durch Zeile 269 abgebrochen) |
 
 **Tragende Annahmen**
-- Jede Rotation ruft `UseBurstMedicine` in jedem eigenen Burst. Prüft: Tinktur je Burst im Mitschnitt eines langen
-  High-End-Kampfs; unbelegt (TODO, „Tinktur: Ruf der Rotationen in jeder Burstphase unbelegt“).
+- Jede Rotation ruft `UseBurstMedicine` in jedem eigenen Burst: am Code erhoben („Im Kampf trinken“). Prüft im Spiel:
+  Tinktur je Burst im Mitschnitt eines langen High-End-Kampfs; nicht beobachtet.
 - Der letzte Zug im Gebiet ist so lang wie der nächste. Prüft: Kampflängen aufeinanderfolgender Züge (TODO,
   „Tinktur: erwartete Kampflänge nach einem Wipe und bei streuenden Siegen“).
 - Die Gesundheitshistorie sagt die eigenen LP einen GCD voraus. Prüft: Vorhersage gegen LP im Mitschnitt; nicht
@@ -1426,7 +1442,7 @@ die Verstärker, die ihr folgen, und den Zeitpunkt der Phantom-Angriffe; die Tin
 „Arzneien: Tinktur, Heiltrank, Äther“.
 
 **Die Uhr** (`BurstClock`, alle Jobs; A885): Die Rotationen der Jobs rufen im eigenen Burst nach der Tinktur
-(`UseBurstMedicine`; ob in jedem Burst, ist unbelegt, „Im Kampf trinken“). Diese Rufe sind das jobunabhängige Signal,
+(`UseBurstMedicine`; welche wann, steht unter „Im Kampf trinken“). Diese Rufe sind das jobunabhängige Signal,
 das die Tinktur schon liest (A780). Ein Burst beginnt für einen Verstärker der Dauer d, wenn ein Ruf nach einer Lücke
 länger als d kommt: Was d lang wirkt, deckt die Rufe davor nicht mehr. Der Takt ist der Median der Abstände zwischen
 zwei Burstbeginnen im selben Kampf, je Job über die Sitzung. Die Tinktur liest dieselbe Uhr mit ihrer eigenen Dauer,

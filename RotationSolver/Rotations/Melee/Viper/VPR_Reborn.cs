@@ -202,7 +202,7 @@ public sealed partial class VPR_Reborn : ViperRotation
 		// Serpent's Ire (A342). Whenever it is usable and at hand, with the burst allowed; where is "Tincture usage" alone
 		// (A500). Its switch, "Experimental Pot Usage", was off by default, and the viper never drank one.
 		// In combat only: out of it Serpent's Ire stands ready too, and the tincture went before the pull.
-		if (InCombat && NoAbilityReady && IsBurst && SerpentsIrePvE.EnoughLevel && SerpentsIrePvE.Cooldown.WillHaveOneCharge(5)
+		if (InCombat && NoAbilityReady && (SerpentsIrePvE.EnoughLevel ? IsBurst && SerpentsIrePvE.Cooldown.WillHaveOneCharge(5) : GroupBurstWindow)
 			&& UseBurstMedicine(out act))
 		{
 			return true;

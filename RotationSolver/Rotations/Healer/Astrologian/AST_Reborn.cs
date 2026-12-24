@@ -210,7 +210,7 @@ public sealed partial class AST_Reborn : AstrologianRotation
 			}
 		}
 
-		if (DivinationPvE.CanUse(out _) && UseBurstMedicine(out act))
+		if (InCombat && ((IsBurst && DivinationPvE.CanUse(out _)) || HasDivination) && UseBurstMedicine(out act))
 		{
 			return true;
 		}

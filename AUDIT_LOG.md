@@ -42552,6 +42552,12 @@ nur, wenn beim Laden ein Gegner mit der Gruppe kämpft; sonst beginnt der Kampf 
 Wiederverwendung über den Beginn des Bursts reicht, in dem die Tinktur käme (Burst-Uhr, sonst der gemessene zweite Burst des Gebiets); ist er unbekannt, geht ein Heiltrank und ein Äther wartet. Vor dem absehbaren Tod ohne Heiler geht der Heiltrank immer. *Preis:* Kommt der Burst früher als gemessen, verpasst ihn die Tinktur; die hohe
 Qualität ist nicht eingerechnet (bis 7,5 s längeres Warten). *Prüfgrad:* Code, Compile; nicht beobachtet; Übersetzungen ohne Muttersprachler.
 
+### A1454 · Tinktur in jedem Burst: Auslöser aller Rotationen erhoben und berichtigt (24.12.2026)
+
+Alle 21 Kampfjobs gelesen. *Defekte:* (1) Weiser, Gelehrter und Schwarzmagier verlangten alle Gruppenbuffs zugleich; das galt in 179 von 489 Burstphasen (37 %, 30 Mitschnitte). (2) Der Tänzer rief im Opener nie, auch wo der Opener einen Trank mehr bringt. (3) Unter Stufe 90/86/72/90 riefen Samurai, Viper, Schnitter und Krieger nie
+(Ultimates der Stufen 70 und 80); der Dunkelritter unter 80 ohne Lücke, sodass die Tinktur beim Lernen ausblieb. (4) Weißmagier und Astrologe tranken bei ausgeschaltetem „Burst automatically“ ohne ihren Burst, die Countdown-Tinktur aller Jobs ebenso. *Geändert:* Fenster der Gruppe (`GroupBurstWindow`) für Jobs ohne eigenes Fenster, übrige
+Auslöser ergänzt; „Use Intelligence potions“ des Schwarzmagiers entfernt (doppelte Frage neben „Tincture usage“). *Preis:* Beginnt der erste Gruppenbuff früh, deckt die Tinktur das Ende des letzten nicht. *Prüfgrad:* Code, Messung, Compile; nicht beobachtet, kein High-End-Mitschnitt mit Tinktur unter RSR.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

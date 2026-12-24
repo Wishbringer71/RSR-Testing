@@ -180,6 +180,25 @@ public partial class CustomRotation
 		return count;
 	}
 
+	/// <summary>
+	/// The tincture's window for a job without a burst of its own, or without one at the synced level (concept 03, "Im Kampf
+	/// trinken", A1454): a raid buff another member set lies on the player or on the enemy attacked; any time when nobody in
+	/// the party brings one. Not all of them at once (<see cref="HasBuffs"/>): they overlapped in 37 % of 489 burst phases.
+	/// </summary>
+	private protected static bool GroupBurstWindow
+	{
+		get
+		{
+			if (!InCombat || GroupBurstWatch.ActiveOn(Player, AttackTarget))
+			{
+				return InCombat;
+			}
+
+			StatusList();
+			return Buffs.Count == 0;
+		}
+	}
+
 	/// <summary>Set once this rotation has asked for a tincture in a fight; a rotation that never does holds no potion.</summary>
 	private bool _asksForTinctureInCombat;
 

@@ -818,7 +818,7 @@
   },
   {
    "file": "RotationSolver/Rotations/Melee/Viper/VPR_Reborn.cs",
-   "code": "if (InCombat && NoAbilityReady && IsBurst && SerpentsIrePvE.EnoughLevel && SerpentsIrePvE.Cooldown.WillHaveOneCharge(5)",
+   "code": "if (InCombat && NoAbilityReady && (SerpentsIrePvE.EnoughLevel ? IsBurst && SerpentsIrePvE.Cooldown.WillHaveOneCharge(5) : GroupBurstWindow)",
    "values": [
     "5"
    ],
@@ -4374,6 +4374,36 @@
    "status": "exception",
    "loop": "A1451",
    "reason": "the smallest amount that leaves the parity of the minutes unchanged and lies past every opener a rotation asks for"
+  },
+  {
+   "file": "RotationSolver/Rotations/Magical/BlackMage/BLM_Reborn.cs",
+   "code": "if (remainTime <= openerSpellCastTime + 1.5f + CountDownAhead",
+   "values": [
+    "1.5"
+   ],
+   "status": "exception",
+   "loop": "A1454",
+   "reason": "Upstream's moment of the pre-pull tincture before the opener's cast, unchanged; only the rotation's own potion switch was removed from the condition."
+  },
+  {
+   "file": "RotationSolver/Rotations/Magical/BlackMage/BLM_Reborn.cs",
+   "code": "if (InCombat && InAstralFire && (GroupBurstWindow || HasLeyLines || CombatElapsedLess(10)))",
+   "values": [
+    "10"
+   ],
+   "status": "exception",
+   "loop": "A1454",
+   "reason": "Upstream's opener window of the black mage, unchanged; the raid-buff condition beside it was replaced."
+  },
+  {
+   "file": "RotationSolver/Rotations/Ranged/Dancer/DNC_Reborn.cs",
+   "code": "if (InCombat && (TechnicalStepPvE.Cooldown.ElapsedAfter(115) || InBurstStatus",
+   "values": [
+    "115"
+   ],
+   "status": "exception",
+   "loop": "A1454",
+   "reason": "Upstream's 5 s before Technical Step's 120 s recast ends, unchanged; the opener's Technical Step and Devilment were added beside it."
   }
  ]
 }

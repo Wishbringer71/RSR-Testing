@@ -18,6 +18,11 @@ are not reconstructed here.
 `CustomRotation.AreaDefenseStretched` (and `TankAreaDefenseStretched` with it) also lets the rest of the area defense go
 when the announced hit takes at least what a large shield absorbs, as measured. Before, only danger to a member ended it.
 
+### Changed in RotationSolver: `UseBurstMedicine` in a countdown
+
+`UseBurstMedicine` answers false in a countdown while the burst is held ("Burst automatically" off and no burst command).
+`BLM_Reborn.UsePotion` is removed; "Tincture usage" alone decides whether a tincture goes.
+
 ### Changed in RotationSolver: `CustomRotation.DotWorthWhileCastBlocked` takes no filler
 
 `DotWorthWhileCastBlocked(dot, target)` weighs what an early refresh saves against the MP the healer has spent; the MP of the
