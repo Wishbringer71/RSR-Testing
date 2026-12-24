@@ -33,6 +33,12 @@ Wirkung im Kampf).
 
 ## Offene Arbeit
 
+### Weißmagier und Schwarzmagier: Verbrauch im Burst fragt alle Gruppenbuffs zugleich · N
+
+Afflatus Misery (High-End) und die Polyglot-Stapel gehen im Burst der Gruppe nur, wenn jeder Raidbuff der Gruppe zugleich
+liegt; das gilt in 37 % der Burstphasen (A1454). Ort: `HasBuffs` in `WHM_Reborn` und `BLM_Reborn`. Nächster Schritt: Fenster der
+Gruppe (`GroupBurstWindow`) je Stelle prüfen. Konzept 03, „Im Kampf trinken“.
+
 ### Konzept 20, D3: „steht im Code“ lässt die Richtung der Prüfung offen
 
 Die Beschreibung von D3 („Jeder zitierte englische Text ab drei Wörtern steht im Code“) liest sich, als verlange D3
@@ -77,12 +83,6 @@ den Schildansturm auf das Rudel. Upstream (8f258dbc5) gibt ohne Begleiter drauß
 die sonst verfiele; das gehört in dieselbe Frage. Im Kampf: nach einem Rudel keine Ladung für den Weg. Nächster Schritt:
 Vorlage an ihn nach dem Loop (Problem, Empfehlung, Begründung, Plateau), nach Abarbeitung des TODO. Konzept 01,
 Beastmaster, W5.
-
-### Tinktur: laufende Extreme-Prüfung ohne High-End-Kennzeichen · N
-
-Mit „nur High-End“ (ab Werk) trinkt RSR in der laufenden Extreme-Prüfung keine Tinktur, obwohl sie angleicht und die
-Mindeststufe der laufenden Savage-Stufe verlangt. Nächster Schritt: Loop zu einem Kriterium aus Angleichung und
-Mindeststufe neben dem Kennzeichen. Konzept 03, „Arzneien“, *Wo*.
 
 ### Tinktur: erwartete Kampflänge nach einem Wipe und bei streuenden Siegen · N
 

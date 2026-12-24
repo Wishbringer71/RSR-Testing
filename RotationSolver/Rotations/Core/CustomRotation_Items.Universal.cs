@@ -8,13 +8,13 @@ public partial class CustomRotation
 {
 	/// <summary>
 	/// Whether "Tincture usage" allows a tincture in this content. A tincture is for a hard fight, to come through it and
-	/// end it sooner; it costs money (A501). Under "high-end only" that is the game's own high-end flag - not a
-	/// training dummy, where nothing is survived or ended.
+	/// end it sooner; it costs money (A501). Under "high-end only" that is the game's own high-end flag and what asks for the
+	/// running Savage tier's item level (A1455) - not a training dummy, where nothing is survived or ended.
 	/// </summary>
 	internal static bool TinctureAllowedHere => DataCenter.CurrentTinctureUseType switch
 	{
 		TinctureUseType.Anywhere => true,
-		TinctureUseType.InHighEndDuty => DataCenter.Territory?.IsHighEndDuty ?? false,
+		TinctureUseType.InHighEndDuty => DataCenter.Territory?.IsHardForNow ?? false,
 		_ => false,
 	};
 
@@ -74,7 +74,7 @@ public partial class CustomRotation
 		_tinctureHoldWritten = reason;
 		var why = reason switch
 		{
-			TinctureHold.NotAllowed => $"\"Tincture usage\" {DataCenter.CurrentTinctureUseType} allows none here (high-end {DataCenter.Territory?.IsHighEndDuty ?? false})",
+			TinctureHold.NotAllowed => $"\"Tincture usage\" {DataCenter.CurrentTinctureUseType} allows none here (high-end {DataCenter.Territory?.IsHardForNow ?? false})",
 			TinctureHold.NoneHeld => $"no {MedicineType} tincture in the bags",
 			TinctureHold.SwitchedOff => $"the {MedicineType} tincture held is switched off in the item list",
 			_ => "it waits for a later burst",

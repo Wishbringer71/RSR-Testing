@@ -1085,25 +1085,32 @@ Weiser, Gelehrter, Schwarzmagier und die fremden Rotationen, die ohne Kampfprüf
 und Präzisierung, 03.11.2026, A500, A501). *Wozu:* Eine Tinktur soll helfen, einen schwierigen Kampf zu überstehen und
 merklich schneller zu beenden; sie kostet Geld, und sie für einen gewöhnlichen Kampf zu verschwenden, ist nicht klug
 (seine Worte). Daraus folgen zwei Fragen mit getrennten Antworten:
-- *Wo:* „Tincture usage" je Job – nie, nur High-End (ab Werk), überall. High-End ist, was das Spiel so markiert
-  (`ContentFinderCondition.HighEndDuty`): die sieben Ultimates, der Chaotic-Raid, die vier Savage-Kämpfe der laufenden
-  Stufe und die laufende Unreal-Prüfung (gezählt an xivapi v2 am 16.12.2026: 13 Inhalte). Keine Extreme-Prüfung trägt
-  das Kennzeichen, auch die laufende nicht (the Unmaking, Hell on Rails); ebenso wenig der Gabelturm und The Final Verse
-  (Quantum). Für die älteren Kämpfe trifft das „schwierig": Ältere Savage- und Extreme-Kämpfe gleichen die
-  Gegenstandsstufe nicht an (`ItemLevelSync` 0 bei allen Savage- und Extreme-Kämpfen von 7.x außerhalb der laufenden
-  Stufe; Mindeststufe etwa 690 bis 740), also kämpft man dort mit der heutigen Ausrüstung, und der Kampf ist leichter,
-  als er gedacht war; Ultimates und Unreal gleichen an und bleiben schwer. Dungeons, Prüfungen und Raids der normalen
-  Stufe, die offene Welt und die Trainingspuppe sind gewöhnliche Kämpfe: keine Tinktur. Upstreams Ausnahme für die
-  Trainingspuppe unter „nur High-End" ist entfernt (A501) – auf ihr wird nichts überstanden und nichts beendet; wer
-  einen Burst mit Tinktur an der Puppe üben will, stellt „überall" ein. *Grenze:* Die Savage-Dungeons („Criterion"), die
-  laufende Extreme-Prüfung, den Gabelturm und The Final Verse (Quantum) trägt das Spiel nicht als High-End; dort trinkt
-  RSR ab Werk keine Tinktur, wer sie dort will, stellt „überall“ ein. *Offen* (TODO,
-  „Tinktur: laufende Extreme-Prüfung ohne High-End-Kennzeichen“): Die laufende Extreme-Prüfung gleicht die
-  Gegenstandsstufe an und verlangt die Mindeststufe der laufenden Savage-Stufe (the Unmaking 770 wie M3 und M4 Savage,
-  xivapi v2, 16.12.2026); nach dem Grund für ältere Kämpfe (keine Angleichung) ist sie schwierig, und das Kennzeichen
-  verfehlt sie. Konstruktion: neben dem Kennzeichen ein Kriterium aus denselben Blättern (Angleichung und Mindeststufe
-  der laufenden Savage-Stufe).
-- *Wann:* in jeder Burstphase des Jobs, in der sie nutzbar und vorhanden ist. Im Kampf: In einem Savage-Kampf von acht
+- *Wo:* „Tincture usage" je Job – nie, in schwierigen Kämpfen (ab Werk), überall. Schwierig ist (`IsHardForNow`, A1455):
+  - was das Spiel als High-End markiert (`ContentFinderCondition.HighEndDuty`): die sieben Ultimates, der Chaotic-Raid, die
+    vier Savage-Kämpfe der laufenden Stufe und die laufende Unreal-Prüfung (xivapi v2, 24.12.2026: 13 Inhalte);
+  - was dieselbe Gegenstandsstufe verlangt wie die laufende Savage-Stufe und zu einer schweren Gattung gehört: Die Schwelle
+    ist die niedrigste Mindeststufe unter den markierten Kämpfen, die nicht angleichen (zurzeit 760, AAC Heavyweight M1
+    Savage); schwer ist die Gruppe der Inhaltssuche, in der ein markierter Kampf steht (Savage-Raids und
+    High-End-Prüfungen der laufenden Erweiterung), dazu die Dungeons der V&C-Suche (Gattung 30). Das trifft heute die Extreme-Prüfungen
+    Hell on Rails (760) und the Unmaking (770), Another Merchant's Tale (770) und The Merchant's Tale (Advanced) (760).
+  - *Warum die Mindeststufe:* Keine Extreme-Prüfung trägt das Kennzeichen, auch die laufende nicht. Savage- und
+    Extreme-Kämpfe von 7.x gleichen die Gegenstandsstufe nicht an (`ItemLevelSync` 0, auch bei der laufenden Stufe). In den
+    älteren kämpft man deshalb mit der heutigen Ausrüstung, und der Kampf ist leichter, als er gedacht war; ein Kampf mit der
+    Mindeststufe der laufenden Savage-Stufe hat diesen Vorsprung nicht. Ultimates und Unreal gleichen an und bleiben
+    schwer; sie sind markiert. Die Schwelle steigt mit jeder neuen Savage-Stufe von selbst.
+  - *Verworfen:* Angleichung als Kriterium (kein Savage- oder Extreme-Kampf von 7.x hat sie, wohl aber jeder Dungeon der
+    ersten Stufe); allein die Mindeststufe (die gewöhnlichen Prüfungen der nächsten Stufe lägen darüber); „alle Extreme“
+    (ältere sind leicht).
+  - *Nicht erfasst:* the Final Verse (Quantum) und der Gabelturm. Der erste nennt keine Mindeststufe, der zweite trägt die von
+    Kreszentia (690); keine Angabe des Spiels zeigt dort die Schwierigkeit. Wer dort trinken will, stellt „überall“ ein.
+  - Dungeons, Prüfungen und Raids der normalen Stufe, die offene Welt und die Trainingspuppe sind gewöhnliche Kämpfe: keine
+    Tinktur. Upstreams Ausnahme für die Trainingspuppe unter „nur High-End" ist entfernt (A501) – auf ihr wird nichts
+    überstanden und nichts beendet; wer einen Burst mit Tinktur an der Puppe üben will, stellt „überall" ein.
+  - *Preis:* In den genannten Extreme-Prüfungen kostet jeder geschaffte Kampf eine bis zwei Tinkturen, auch beim Farmen; wer
+    das nicht will, stellt „nie“ ein. *Falsifikation:* Kein Defekt? Seine Regel heißt „schwieriger Kampf“, nicht
+    „Kennzeichen“. Option falsch? Nur, wenn eine neue Savage-Stufe erscheint und die alten Extreme weiter schwer wären; dann
+    trägt man aber deren Ausrüstung. Nichts ändert sich? In beiden Extreme-Prüfungen fällt die Tinktur ab Werk.
+ Im Kampf: In einem Savage-Kampf von acht
   bis zehn Minuten sind das zwei Tinkturen: Pull und sechste Minute, oder zweite und achte Minute, wo die Tinktur auf
   den zweiten Burst wartet („Opener oder später“, „In der Lernphase“); Wiederverwendung 300 s
   („Eine Wiederverwendung für alle Arzneien“).
@@ -1272,7 +1279,7 @@ merklich schneller zu beenden; sie kostet Geld, und sie für einen gewöhnlichen
   - *Universell:* Stufe „alle Jobs"; keine Sonderregel je Rolle oder Job. Die Tinkturen folgen derselben Regel
     („Schalter der Tinkturen“).
 - *Schalter der Tinkturen* (A645): Auch jede Tinktur schaltet die Aktionsliste für alle Jobs zugleich, ab Werk ist
-  keine aus; ob ein Job Tinkturen trinkt und wo, sagt „Tincture usage" je Job (nie, nur High-End, überall). Unter dem
+  keine aus; ob ein Job Tinkturen trinkt und wo, sagt „Tincture usage" je Job (nie, in schwierigen Kämpfen, überall). Unter dem
   Schalter steht derselbe Hinweis wie bei den Tränken. Gespeicherte Stellungen je Job liest RSR für Tinkturen nicht.
   - *Anlass:* Upstream führte den Schalter je Job und ab Werk aus (3e9b5b164, 31.01.2024; davor eine Liste
     ausgeschlossener Gegenstände für alle Jobs, ab Werk leer – der Umbau machte aus „nicht ausgeschlossen"
@@ -1421,7 +1428,7 @@ merklich schneller zu beenden; sie kostet Geld, und sie für einen gewöhnlichen
 
 | Vorgabe | Kriterium | Konzeptstelle | Beleg | Messweg |
 |---|---|---|---|---|
-| Tinktur nur in schwierigen Kämpfen, dort in jeder Burstphase (03.11.2026) | Ab Werk keine Tinktur außerhalb eines Inhalts mit `HighEndDuty`; dort eine in jedem Burst, in dem sie bereit und vorhanden ist | „Tinktur nur in schwierigen Kämpfen, dort in jeder Burstphase, in der sie nutzbar und vorhanden ist“ | A500, A501, A645 | `DefenseTrace.log` „tincture held“; ACT: Tinktur des Spielers je Burst |
+| Tinktur nur in schwierigen Kämpfen, dort in jeder Burstphase (03.11.2026) | Ab Werk keine Tinktur außerhalb eines schwierigen Kampfs (`IsHardForNow`); dort eine in jedem Burst, in dem sie bereit und vorhanden ist | „Tinktur nur in schwierigen Kämpfen, dort in jeder Burstphase, in der sie nutzbar und vorhanden ist“ | A500, A501, A645, A1455 | `DefenseTrace.log` „tincture held“; ACT: Tinktur des Spielers je Burst |
 | Trinkzeitpunkt nach Schaden, Generalisierung vor Spezialisierung (14.11.2026) | Bei gleicher Zahl der Tränke trinkt ein Job mit stärkerem 2-Minuten-Burst dort, sonst im Opener | „Opener oder später, alle Jobs“ | A780, A781; FFLogs, 14.11.2026 | Mitschnitt eines High-End-Kampfs: Zeile 21 der Tinktur je Job im Opener oder im 2-Minuten-Burst gegen das Ergebnis unter „Opener oder später, alle Jobs“ |
 | Sicherheit der Gruppe vor Schaden (CLAUDE.md, „Spielweise“) | Unter der Schwelle trinkt jeder Job; ohne lebenden Heiler schon, wenn die LP beim nächsten Webfenster darunter lägen | „Schalter je Gegenstand“; „Die Schwelle nach der Vorhersage, wo kein Heiler lebt“ | A635, A641 | `DefenseTrace.log` „critical class“ |
 | Die Abwägung Sicherheit gegen Schaden ist seine, andere entscheiden anders (03.11.2026) | „Hold HP and MP potions for the tincture“ ist ab Werk aus und hält eingeschaltet nur, solange die Tinktur käme | „Vorrang: Tränke warten auf die Tinktur“ | A502 | Mitschnitt mit der Option an: Zeile 21 eines Heil- oder Manatranks nur nach der Tinktur des Zyklus oder vor einem Tankbuster auf den Spieler (Zeile 20 des Wirkers) |

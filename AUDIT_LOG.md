@@ -42558,6 +42558,12 @@ Alle 21 Kampfjobs gelesen. *Defekte:* (1) Weiser, Gelehrter und Schwarzmagier ve
 (Ultimates der Stufen 70 und 80); der Dunkelritter unter 80 ohne Lücke, sodass die Tinktur beim Lernen ausblieb. (4) Weißmagier und Astrologe tranken bei ausgeschaltetem „Burst automatically“ ohne ihren Burst, die Countdown-Tinktur aller Jobs ebenso. *Geändert:* Fenster der Gruppe (`GroupBurstWindow`) für Jobs ohne eigenes Fenster, übrige
 Auslöser ergänzt; „Use Intelligence potions“ des Schwarzmagiers entfernt (doppelte Frage neben „Tincture usage“). *Preis:* Beginnt der erste Gruppenbuff früh, deckt die Tinktur das Ende des letzten nicht. *Prüfgrad:* Code, Messung, Compile; nicht beobachtet, kein High-End-Mitschnitt mit Tinktur unter RSR.
 
+### A1455 · Tinktur auch in den Extreme-Prüfungen der laufenden Savage-Stufe (24.12.2026)
+
+*Defekt:* „Use in high-end duties“ (ab Werk) las nur `HighEndDuty`; keine Extreme-Prüfung trägt es, also ging in Hell on Rails (Extreme) und the Unmaking (Extreme) keine Tinktur. *Geändert:* Schwierig ist auch ein Inhalt einer schweren Gattung, der mindestens die Gegenstandsstufe der laufenden Savage-Stufe verlangt (Schwelle und Gattung aus
+dem Blatt gelesen: heute 760; dazu die V&C-Dungeons Another Merchant's Tale und The Merchant's Tale (Advanced)). *Berichtigt:* Das Konzept behauptete, die laufende Extreme-Prüfung gleiche die Gegenstandsstufe an; `ItemLevelSync` ist 0 (xivapi v2, alle 1118 Zeilen, 24.12.2026). *Preis:* Tinkturen auch beim Farmen dieser Prüfungen.
+*Prüfgrad:* Blattdaten, Compile; nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
