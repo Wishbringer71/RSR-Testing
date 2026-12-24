@@ -139,7 +139,7 @@ internal static partial class PvPDamageTaken
 			if (row.IsPvP && texts.TryGetRow(row.RowId, out var text))
 			{
 				var plain = Whitespace.Replace(text.Description.ExtractText(), " ");
-				if (StatedShare.IsMatch(plain) || StatedOwnShare.IsMatch(plain))
+				if (StatedShare.IsMatch(plain) || StatedOwnShare.IsMatch(plain) || StatedCounter.IsMatch(plain))
 				{
 					var action = row.Name.ExtractText();
 					pvp.Add((row.RowId, action, plain));
@@ -154,6 +154,7 @@ internal static partial class PvPDamageTaken
 
 		foreach (var row in statuses)
 		{
+			ReadCounter(row.RowId, row.Name.ExtractText(), pvp);
 			var text = Whitespace.Replace(row.Description.ExtractText(), " ");
 			var ownOnly = IncreasedForItsCaster.IsMatch(text);
 			var increased = ownOnly || Increased.IsMatch(text);
@@ -203,7 +204,7 @@ internal static partial class PvPDamageTaken
 			var after = heading + status.Length + EffectHeading.Length;
 			end = Math.Min(IndexOrEnd(text, " Additional Effect: ", after), IndexOrEnd(text, " Duration: ", after));
 		}
-		else if (actionName == status)
+		else if (IsActionOf(status, actionName))
 		{
 			place = Place.OwnAction;
 			start = 0;
@@ -229,6 +230,12 @@ internal static partial class PvPDamageTaken
 
 		var stacks = StatedStacks.Match(text, Math.Min(text.Length, share.Index + share.Length + 1));
 		return new Grant(place, Figure(share), stacks.Success ? Math.Max(1, (int)Figure(stacks)) : 1, actionId, text);
+	}
+
+	// Rampart grants Rampart, Hissatsu: Chiten grants Chiten.
+	private static bool IsActionOf(string status, string actionName)
+	{
+		return actionName == status || actionName.EndsWith(": " + status, StringComparison.Ordinal);
 	}
 
 	private static int IndexOrEnd(string text, string part, int from)

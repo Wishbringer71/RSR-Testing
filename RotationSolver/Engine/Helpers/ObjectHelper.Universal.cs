@@ -148,7 +148,8 @@ public static partial class ObjectHelper
 	/// </summary>
 	internal static bool HasSpikes(this IBattleChara battleChara)
 	{
-		return SpikeOf(battleChara).HasValue;
+		// In PvP he stays in the list, and each action weighs the counter (concept 25, "PvP: Einschränkungen", A1491).
+		return !DataCenter.IsPvP && SpikeOf(battleChara).HasValue;
 	}
 
 	// A734: the sides Directional Parry guards, in the low bits of its param (BossModReborn's Components/DirectionalParry;

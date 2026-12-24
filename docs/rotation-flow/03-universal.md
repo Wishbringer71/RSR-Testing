@@ -2354,8 +2354,7 @@ künftigen; einen Zustand mit anderer Formulierung erst, wenn das Muster ihn ken
 *Verworfen:* (a) Upstreams Liste um 2528 und die übrigen ergänzen: ein neuer Stachelzustand fehlte wieder, und das
 Bannen bliebe blockiert. (b) Den Gegner nur nach hinten reihen: Der einzige Gegner mit Stacheln würde weiter geschlagen
 – genau Daedalus' Feldfall. (c) In PvE den Rückwurf messen und gegen eine Schwelle wägen: eine Zahl ohne Herleitung, den
-Betrag je Schlag nennt dort kein Blatt. In PvP nennt ihn das Blatt (Nebula); die Abwägung dort ist offen (TODO,
-„PvP: Nebula auch vor einem sicheren Kill gemieden“; Konzept 25, „PvP: Einschränkungen“). (d) „Radiant Shield" 313
+Betrag je Schlag nennt dort kein Blatt. In PvP nennt ihn das Blatt, und dort wägt RSR (Konzept 25, „PvP: Einschränkungen“). (d) „Radiant Shield" 313
 („Increasing physical damage taken by attackers") und Arm's Length 2172 („Weakening enemies when attacked") mitnehmen:
 Sie schwächen den Angreifer, sie fügen ihm keinen Schaden zu; die Einstellung nennt Schaden, und ihr Text bindet. (e)
 Elementbezogene Rückwürfe („-aspected") nach dem Element jedes Zaubers trennen: Sie zählen für jeden magischen Angriff.

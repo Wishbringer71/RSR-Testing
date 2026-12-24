@@ -22,6 +22,12 @@ public partial struct ActionTargetInfo
 			return false;
 		}
 
+		// In PvP the texts state what a counter costs, and the action weighs it (concept 25, "PvP: Einschränkungen", A1491).
+		if (DataCenter.IsPvP && (!ActionTooltip.StatesDamage(action.ID) || PvPDamageTaken.CounterPays(action.ID, Range, tar)))
+		{
+			return false;
+		}
+
 		var removes = action.Setting.TargetStatusNeed ?? [];
 		foreach (ref readonly var status in tar.GetStatuses())
 		{

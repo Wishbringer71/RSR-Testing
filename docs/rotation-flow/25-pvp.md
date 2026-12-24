@@ -99,17 +99,20 @@ jede, die ein Konzept nennt. Die Bestandsaufnahme umfasst Fork, Upstream und all
    - Wache gegen Strafzustände bei der Landung (`ActionPenaltyWatch`; Konzept 03,
      „Status, unter denen nicht gehandelt werden soll“): Sie gilt in PvP mit. Im Kampf ändert das nichts, solange kein
      Status ihrer Liste in PvP vorkommt (alle aus PvE-Bosskämpfen).
-   - Gegner mit Stacheln (Konzept 03, „Gegner mit Stacheln“): Nebula der Revolverklinge (3051) trifft in PvP jeden
-     Angreifer mit 4.000 Potenz je Angriff (Fated Circle, Aktionsblatt 41511: „Counter Potency: 4,000“, 8 s). RSR meidet
-     sie wie jeden Gegner mit Stacheln.
-     *Offen, mit Preis* (TODO, „PvP: Nebula auch vor einem sicheren Kill gemieden“): Konzept 03, „Gegner mit Stacheln“, verwirft eine Abwägung,
-     weil kein Blatt den Betrag je Schlag nennt; in PvP nennt ihn das Blatt, und 1 Potenz ist 1 LP. Steht die
-     Revolverklinge vor einer Hinrichtung (Seiton Tenchu unter 50 % LP, Zantetsuken mit Kuzushi, Marksman's Spite) oder
-     ist sie der einzige Gegner in Reichweite, verzichtet RSR 8 s auf sie. Konstruktion: Gemieden wird sie, außer eine
-     Aktion tötet sie oder kein anderes Ziel ist in Reichweite; dann nimmt RSR den Rückschlag, solange deine LP ihn
-     tragen, ohne dich in die kritische Klasse zu bringen. Preis: Je Treffer 4.000 LP, die ein Heiler ersetzen muss; ein
-     Ziel, das die Hinrichtung doch überlebt (Minderung über dem gemessenen Mittel, „PvP: Limit Break“), kostet den
-     Rückschlag ohne Kill.
+   - Gegner, die Angriffe zurückgeben (Konzept 03, „Gegner mit Stacheln“; A1491): In PvP nennt das Blatt den Betrag, und 1 Potenz ist
+     1 LP: Nebula der Revolverklinge 4.000 je Angriff für 8 s, Chiten des Samurai 4.000 für 4 s (dazu Kuzushi, die Vorbereitung von
+     Zantetsuken), Wreath of Ice des Schwarzmagiers 3.000 für 10 s. RSR schlägt sie nicht, außer
+     1. die Aktion tötet das Ziel (LP, Barriere und Zustände eingerechnet, oder eine Hinrichtung mit erfüllter Bedingung) und du
+        überlebst den Rückschlag, oder
+     2. kein anderer Gegner, den die Aktion treffen darf, steht in ihrer Reichweite, dein Schlag nimmt ihm mehr, als er zurückgibt, und
+        der Rückschlag lässt dich oberhalb der kritischen Klasse.
+     Gegen Chiten gilt nur der erste Fall: Ein Treffer setzt Kuzushi auf dich, und Zantetsuken tötet damit jeden.
+     *Optionen:* (0) Nullvariante, immer meiden: Im Zweikampf stehst du 8 s still, während er weiterschlägt, und eine Revolverklinge mit
+     3.000 LP überlebt. (A) immer schlagen: verschenkt 4.000 LP je Schlag, obwohl ein Ziel daneben steht. (B) Gebaut: gewogen. *Abwägung
+     im Kampf:* (B) stärkt: Ein Schlag mit 8.000 gegen 4.000 zurück gewinnt den Zweikampf. Schwäche: Je Schlag fehlen dir LP, die ein
+     Recuperate (16.000 für 2.000 MP) ersetzt. *Falsifikation:* (1) *Kein Defekt:* widerlegt für den sicheren Kill. (2) *Option falsch:*
+     wenn andere Gegner auf dich schlagen; dann sinken deine LP zur kritischen Klasse, und RSR hört auf. (3) *Ausgeliefert, und nichts
+     ändert sich?* Wenn „Do not attack enemies whose spikes damage their attackers“ aus ist; dann schlägt RSR ohnehin.
    - Stopp-Markierung: Der Text der Einstellung „Never attack targets with stop markers" bindet, auch in PvP (Upstream
      nahm PvP aus, ohne Grund im Commit).
    - Notfallheilung vor dem GCD (Konzept 07, „Die Notfallheilung zwischen zwei Zaubern“): Die PvP-Rotationen von
@@ -147,7 +150,8 @@ jede, die ein Konzept nennt. Die Bestandsaufnahme umfasst Fork, Upstream und all
    greift RSR in PvP nicht an, er muss eines wählen; danach wählt RSR für jede Aktion ihr Ziel wie in PvE.
 
 *Im Kampf:* In PvP kommt nach jeder Sofortaktion die nächste Aktion um den gekürzten Netzrest früher. Gegen eine
-Revolverklinge unter Nebula greift RSR für deren 8 s ein anderes Ziel an, statt je Treffer 4.000 Potenz zurückzunehmen.
+Revolverklinge unter Nebula greift RSR für deren 8 s ein anderes Ziel an, statt je Treffer 4.000 LP zu verlieren; steht keines da,
+schlägt es weiter, solange der Tausch sich lohnt.
 Astrologe, Gelehrter und Tänzer drücken ihre Heilfähigkeit vor dem GCD, wenn ein Mitglied zu fallen droht.
 
 ## PvP: Gemeinsame Aktionen
@@ -533,7 +537,7 @@ Ziel. Erhoben an den Wirktexten aller 21 Jobs (Job-Guide) und den PvP-Rotationen
 | Resilience, Guard und andere Immunität am Ziel gegen Bannzustände | Ein Stun verpufft, der Schaden der Aktion nicht | Eine Aktion, deren Wirktext einen Bannzustand setzt („Additional Effect: Stun/Bind/Heavy/Silence/Deep Freeze", Miracle of Nature), wählt unter ihren Kandidaten zuerst einen ohne Immunität; nur ohne ihn trifft sie ein immunes Ziel für ihren Schaden (A757). Immun ist ein Ziel unter einem Zustand, dessen Text die Bannzustände aufhebt („nullified", „immunity" zu Stun oder zu den Zuständen von Purify): Resilience, Guard, Inner Release, Hardened Scales, Swift und weitere, ohne Liste |
 | Unverwundbarkeit am Ziel (Hallowed Ground: „Impervious to most attacks.“) | Schaden geht ins Leere | RSR lässt solche Ziele aus („PvP: Ziele unter Guard und Unverwundbarkeit“, *Unverwundbare Ziele*) |
 | Undead Redemption am Ziel (3039: „Most attacks cannot reduce your HP to less than 1. HP is restored with each weaponskill successfully delivered.“) | Keine Unverwundbarkeit: Schaden senkt die LP bis 1 und nimmt die Heilung seiner Waffenfertigkeiten wieder weg; nach 10 s tötet ihn ein Treffer, wenn er niedrig gehalten wurde | Ziel hinter allen anderen, nie einer Hinrichtung („PvP: Ziele unter Guard und Unverwundbarkeit“, *Keine Unverwundbarkeit*) |
-| Rückgabe am Ziel (Nebula) | 4.000 je Angriff zurück | Gemieden wie jeder Gegner mit Stacheln (Konzept 03, „Gegner mit Stacheln“); Betrag und Abwägung: „PvP: Einschränkungen“ |
+| Rückgabe am Ziel (Nebula, Chiten, Wreath of Ice) | 3.000 bis 4.000 je Angriff zurück | Gemieden, außer der Schlag tötet oder ist der bessere Tausch; Betrag und Abwägung: „PvP: Einschränkungen“ |
 | Hinrichtung und Tötung | Smite lädt nach Kill oder Assist neu, Seiton Tenchu darf erneut, Sole Survivor gibt 15 % LP und MP | Das Spiel lässt die Aktion wieder zu; RSR prüft sie jeden Frame und drückt sie, sobald sie geht |
 | Sprint und Hidden enden mit jeder Aktion | Der Spieler verliert Tempo oder Tarnung | Sprint geht außerhalb des Kampfes oder ohne Ziel („Sprint with no target, even near enemies", ab Werk an); die Ninja-Rotation drückt unter Hidden als Angriff nur Assassinate; die gemeinsamen Notaktionen und der Limit Break („PvP: Gemeinsame Aktionen“, „PvP: Limit Break“) gehen auch unter Hidden und beenden es, weil Überleben vor der Tarnung geht |
 
@@ -591,7 +595,7 @@ Faktor, mit dem das Ziel Schaden nimmt. Ein Ziel mit 30.000 LP unter Rampart (�
 Rampage (+25 %) nur 32.000; nach den LP allein ginge jeder Schlag auf das erste. Dieselbe Rechnung prüft jede Hinrichtung und den Kill
 durch Full Swing.
 - *Woher der Faktor kommt:* Das Statusblatt nennt nur die Richtung („Damage taken is increased“), der Wirktext der Aktion, die den Zustand
-  setzt, die Zahl. RSR ordnet beide über den Namen des Zustands zu und liest sie einmal je Sitzung aus den Blättern des Clients: 44 Zeilen
+  setzt, die Zahl. RSR ordnet beide über den Namen des Zustands zu und liest sie einmal je Sitzung aus den Blättern des Clients: 45 Zeilen
   des Statusblatts tragen so ihre Zahl (24.12.2026, xivapi v2). Zwei davon sind Rampart aus PvE; dort liest sie niemand. Ein PvP-Patch, der eine Zahl ändert, wirkt ohne Codeänderung.
 - *Nur für den, der ihn gesetzt hat:* Kuzushi und Noxious Gnash (+25 %), Debana und Monomachy (+15 %) zählen nur, wenn sie von dir sind;
   der Text des Zustands sagt es („from the samurai who applied this effect“). Relentless Shrapnel zählt je Stapel (5 %, höchstens fünf).

@@ -127,14 +127,6 @@ Keine Wirkung im Kampf; ein frisch angelegter Branch ohne eigenen Commit wird ih
 gearbeitet werden kann. Ort: `check_sync_state.py`, Löschfälle der Remote-Branches.
 Nächster Schritt: Konstruktion im Konzept prüfen, dann Code. Konzept 24, „Zustand der Remote-Branches“.
 
-### PvP: Nebula auch vor einem sicheren Kill gemieden · N
-
-RSR verzichtet 8 s auf eine Revolverklinge unter Nebula, auch wenn eine Hinrichtung sie töten würde oder
-kein anderes Ziel in Reichweite ist.
-Ort: Gegner mit Stacheln in PvP.
-Nächster Schritt: Konstruktion im Konzept prüfen, dann Code.
-Konzept 25, „PvP: Einschränkungen“.
-
 ### PvP: Meteodrive tötet mit 12.000 oder 24.000 · N
 
 Mit 24.000 als Maß geht Meteodrive auf ein Ziel, das sich in den 3 s bis zum Nachschlag über die Grenze heilt und

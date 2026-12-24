@@ -36,7 +36,7 @@ public partial class CustomRotation
 
 		return enemy.IsCrowdControlImmune()
 			|| (ActionTooltip.TryStatedPotency(fullSwing, out var potency) && !enemy.OutlivesHit(0f)
-				&& PvPDamageTaken.DamageToKill(enemy) <= potency * PvPDamagePerPotency);
+				&& PvPDamageTaken.DamageToKill(enemy) <= potency * PvPDamageTaken.DamagePerPotency);
 	}
 
 	private static bool AttacksSomeoneCritical(IBattleChara enemy)

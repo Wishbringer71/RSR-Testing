@@ -29,17 +29,6 @@ public partial class CustomRotation
 	private static readonly System.Text.RegularExpressions.Regex Rushes = new(@"Rushes target|charges forward|jumping (?:physical )?attack",
 		System.Text.RegularExpressions.RegexOptions.Compiled);
 
-	// The potency in damage as the player's own plain hits in this area showed it; one HP a potency before the first
-	// (concept 25, "PvP: Limit Break", A759).
-	private static float PvPDamagePerPotency
-	{
-		get
-		{
-			var perPotency = OwnHitWatch.DamagePerPotency;
-			return float.IsNaN(perPotency) ? 1f : perPotency;
-		}
-	}
-
 	private static bool IsFinishingBlow(uint limitBreak)
 	{
 		return limitBreak is PvPLimitBreakRow.MarksmansSpite or PvPLimitBreakRow.Meteodrive or PvPLimitBreakRow.SeitonTenchu
@@ -65,7 +54,7 @@ public partial class CustomRotation
 				return ActionTooltip.TryStatedTotalPotency(limitBreak.ID, out var potency)
 					&& limitBreak.CanUse(out act, skipAoeCheck: true, targetOverride: TargetType.LowHP)
 					&& limitBreak.Target.Target is { } target
-					&& PvPDamageTaken.DamageToKill(target, ActionTooltip.HandlesGuard(limitBreak.ID)) <= potency * PvPDamagePerPotency;
+					&& PvPDamageTaken.DamageToKill(target, ActionTooltip.HandlesGuard(limitBreak.ID)) <= potency * PvPDamageTaken.DamagePerPotency;
 
 			case PvPLimitBreakRow.SeitonTenchu:
 				return ActionTooltip.TryStatedHealthBelow(limitBreak.ID, out var below)

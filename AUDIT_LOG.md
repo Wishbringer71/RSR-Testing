@@ -42765,6 +42765,17 @@ Konzept 03 den Anfang des Punkts „Wann“ entfernt (mein Bearbeitungsskript er
 *Vorhersage:* `pvp-guard-halved`: In einer PvP-Partie als Gelehrter geht Chain Stratagem hinaus, auch wenn kein Gegner Guard zieht; die Spur schreibt die ausgeführte Aktion. Halbiert ein eigener Treffer einen Guard, steht „Guard halved“.
 *Prüfgrad:* statisch, Compile. Im Spiel nicht beobachtet.
 
+### A1491 · PvP: Schläge auf Nebula, Chiten und Wreath of Ice gewogen statt immer gemieden (24.12.2026)
+
+*Befund:* RSR griff einen Gegner, der Angriffe zurückgibt, in PvP nie an. Eine Revolverklinge unter Nebula (8 s) überlebte so mit 3.000 LP, und im Zweikampf stand der Spieler still, während sie weiterschlug.
+*Gemessen (Wirktexte des Clients):* Nebula 4.000 je Angriff, Chiten 4.000 und Kuzushi auf den Angreifer, Wreath of Ice 3.000. Der Leser ordnet genau diese drei Zustände zu (1240, 3051, 4316; C#-Muster gegen die Blätter gelaufen).
+*Behoben:* RSR schlägt, wenn die Aktion das Ziel tötet und der Spieler den Rückschlag überlebt; sonst nur, wenn kein anderer angreifbarer Gegner in Reichweite der Aktion steht, der Schlag mehr nimmt als er kostet und der Spieler oberhalb der kritischen Klasse bleibt. Gegen Chiten gilt nur der sichere Kill, weil Zantetsuken mit Kuzushi tötet. Ein Rückschlag ohne genannten Betrag bleibt gemieden. In PvE ändert sich nichts.
+*Dabei gefunden:* A1489 las die Minderung von Chiten (33 %) nicht, weil die Aktion „Hissatsu: Chiten“ heißt und der Zustand „Chiten“; jetzt 45 statt 44 Zeilen.
+*Verworfen:* immer meiden (Nullvariante); immer schlagen (4.000 LP je Schlag, obwohl ein Ziel daneben steht).
+*Preis:* Je Schlag im Zweikampf fehlen 3.000 bis 4.000 LP. Überlebt das Ziel einen gerechneten Kill, weil es sich im selben Moment heilt, kostet das den Rückschlag ohne Kill. Einzelne Treffer einer Aktion mit mehreren Treffern zählen als ein Angriff; ob das Spiel je Treffer zurückgibt, ist unbelegt.
+*Vorhersage:* In PvP nimmt der Spieler in einem Zweikampf gegen Nebula Rückschläge und schlägt weiter; steht ein zweiter Gegner in Reichweite, trifft er diesen. `DefenseTrace.log` trägt dazu keine eigene Zeile; ein ACT-Mitschnitt zeigt es an den Treffern (Status 3051).
+*Prüfgrad:* statisch, Compile, Leser an den Blättern. Im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

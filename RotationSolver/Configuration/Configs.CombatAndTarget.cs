@@ -1651,7 +1651,8 @@ internal partial class Configs
 	[Node("target")]
 	[ConditionBool, UI("Do not attack enemies whose spikes damage their attackers",
 	Description = "In a fight: RSR does not attack an enemy whose spikes, counter or reflection would turn your kind "
-		+ "of attack back on you.\nAn action that removes that status may still target it.\nOff: RSR attacks it "
+		+ "of attack back on you.\nAn action that removes that status may still target it, and in PvP a hit that kills or is the "
+		+ "better trade.\nOff: RSR attacks it "
 		+ "and takes the damage it returns.",
 	Filter = TargetConfig, Section = 1)]
 	private static readonly bool _avoidSpikedEnemies = true;

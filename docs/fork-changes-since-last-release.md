@@ -175,6 +175,7 @@ recorded cases his own attacks brought most of the healing Walking Dead asks for
 - PvP: RSR turns back on when you respawn, as it was before you died (Turn back on when you respawn in PvP, on by default). Turning off automatic healing or healing as a non-healer now holds in PvP too.
 - PvP: the Low HP targeting type and the finishing Limit Breaks count the barrier and the damage taken of the target: an enemy under Rampart is no longer hit before a vulnerable one that falls sooner.
 - PvP: Chain Stratagem and Phantom Dart go on the enemy most of your party attacks, no longer waiting for a target under Guard; an enemy whose Guard is halved can be attacked with every action.
+- PvP: an enemy under Nebula, Chiten or Wreath of Ice is attacked when the hit kills, or - except Chiten - when nobody else is in reach and the hit takes more than it costs you.
 
 ## Blue Mage
 
