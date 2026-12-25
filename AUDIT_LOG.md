@@ -44059,6 +44059,8 @@ Starry Muse war neben Searing Light der einzige selbständig gedrückte Gruppen-
 
 *Verworfen:* den Schein nach einer Primal trotzdem sofort zünden (die letzten 1,4 bis 2,5 s der Demi ohne Buff); die Demi mit dem Schein für das nächste Rudel aufheben (Notizrechnung: 40 s Rudel, 20 s Weg – die sofortige Demi bringt mehr, weil Enkindle und Sunflare in den ersten GCDs fallen); eine Schwelle für Radiant Finale (sie risse die Folge nach Battle Voice auseinander).
 
+*Gespeicherte Einstellungen:* In seiner Konfiguration vom 25.12.2026 tragen Searing Light in einigen Profilen und Starry Muse in allen gefundenen keinen Vermerk ihrer früheren Vorgabe; eine gespeicherte 0 gälte dort als selbst gewählt, und die neue Schwelle käme nie an. `TimeToKillBefore` nennt die frühere Vorgabe, gegen die eine Einstellung ohne Vermerk gehalten wird.
+
 *Vorhersage:* Jede Zeile „Searing Light ahead of the summon“ nennt höchstens 3,4 s (`searing-light-right-before-its-summon`); bisher bis 7,5 s.
 
 *Feste Zahl:* 10 s, die Schwelle der übrigen Gruppen-Schadensbuffs von 20 s.

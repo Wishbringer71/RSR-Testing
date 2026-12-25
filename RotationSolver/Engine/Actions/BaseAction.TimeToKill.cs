@@ -53,7 +53,8 @@ public partial class BaseAction
 
 	/// <summary>
 	/// Carries the default "Time to kill" into the stored setting. A zero stored before defaults were recorded comes from
-	/// the reset of every action that gives its target a status and takes the default once.
+	/// the reset of every action that gives its target a status and takes the default once; one of an action that got its
+	/// threshold later is held against the default it had (<see cref="ActionSetting.TimeToKillBefore"/>).
 	/// </summary>
 	private bool SyncTimeToKill(ActionConfig stored)
 	{
@@ -63,7 +64,7 @@ public partial class BaseAction
 			return false;
 		}
 
-		if (stored.AppliedDefaultTimeToKill is { } old ? stored.TimeToKill == old : stored.TimeToKill == 0f && Setting.TargetStatusProvide != null)
+		if ((stored.AppliedDefaultTimeToKill ?? Setting.TimeToKillBefore) is { } old ? stored.TimeToKill == old : stored.TimeToKill == 0f && Setting.TargetStatusProvide != null)
 		{
 			stored.TimeToKill = current;
 		}

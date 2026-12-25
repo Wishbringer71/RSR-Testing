@@ -657,6 +657,7 @@ public partial class PictomancerRotation
 		setting.StatusProvide = [StatusID.StarryMuse, StatusID.Starstruck, StatusID.SubtractiveSpectrum, StatusID.Inspiration, StatusID.Hyperphantasia, StatusID.RainbowBright];
 		setting.StatusFromSelf = false;
 		setting.TargetType = TargetType.Self;
+		setting.TimeToKillBefore = 0;
 		setting.CreateConfig = () => new ActionConfig()
 		{
 			TimeToKill = 10,

@@ -7434,7 +7434,8 @@ nicht auf dem Gegner landet, der als Erster fällt.
 - **Gespeicherte Werte:** Eine Einstellung merkt sich die Vorgabe, aus der sie stammt. Ändert sich die Vorgabe, folgt der
   Wert nur, wenn er noch der alten Vorgabe entspricht; einen selbst gewählten überschreibt sie nicht. Das gilt für die
   Schwelle, die Zielzahl und die Auffrischung gleich. Eine Schwelle 0 aus der Zeit der Nullung wird einmal zur Vorgabe:
-  Ob der Spieler sie wollte, ist ihr nicht anzusehen, und sie war bei jedem 0.
+  Ob der Spieler sie wollte, ist ihr nicht anzusehen, und sie war bei jedem 0. Bekommt eine Aktion erst später eine Schwelle
+  (Searing Light, Starry Muse), nennt sie ihre frühere Vorgabe (`TimeToKillBefore`): Eine Einstellung ohne Vermerk – ein Job, der seit der Einführung des Vermerks nicht geladen war – gilt dann als diese und übernimmt die Schwelle (A1584).
 - *Optionen:* (0) Nullvariante: der Debuff verfällt auf jedem fallenden Rudel. (1) Nullung streichen, sonst nichts:
   verworfen, weil die sechs Debuffs dann am Ende eines Raids fehlten, wo sie bisher gingen. (2) Gewählt. (3) Die Sperre
   in jeder Rotation einzeln: verworfen, eine Regel für alle Jobs gehört an eine Stelle.
