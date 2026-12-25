@@ -43944,6 +43944,21 @@ entfernt, also in einer anderen Gruppe der Allianz. In 16 stand der Buff, eines 
 
 *Prüfgrad:* statisch und an Mitschnitten; der gemeldete Kampf liegt nicht vor. Kein Code geändert.
 
+### A1579 · Fremde Buffs zählen erst, wenn sie in der Statusliste stehen (25.12.2026)
+
+*Anlass:* Seine Antwort zu A1578: Beide Beschwörer waren in derselben Dreiergruppe einer Schatzkarte. Die Erklärung über Allianzgruppen fällt damit weg.
+
+*Am Code:* `IsStatusProvided` fragt `WillStatusEnd`; das liest die Statusliste und für die Zeit bis dahin `DataCenter.ApplyStatus`. Dieses füllt nur `Watcher.ActionFromSelf`. Der Buff eines anderen
+fehlt also zwischen seinem Einsatz und seiner Ankunft.
+
+*Gemessen* (zehn Mitschnitte vom Dezember 2026, Aktion 25801, Zeilen 21 und 22 gegen 37): Der Status kommt bei anderen 0,8 bis 2,0 s nach dem Einsatz an, Median 1,33 s, 90 % unter 1,73 s
+(3.105 Empfänger). Von 17 Paaren, in denen der erste Buff den zweiten Beschwörer traf, fielen acht binnen 1,7 s, sieben davon höchstens 0,62 s nach der Ankunft im Mitschnitt; fünf nach 3,5 bis 4,5 s,
+vier nach über 15 s.
+
+*Ergebnis:* Defekt, im TODO. Er erklärt Abstände bis rund 2 s. Lagen in seinem Fall 3 s oder mehr dazwischen, bleibt ein Tastendruck, die Einstellung des anderen oder ein Buff, der ihn nicht erreichte.
+
+*Prüfgrad:* statisch und an Mitschnitten; der gemeldete Kampf liegt nicht vor. Kein Code geändert.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
@@ -44398,3 +44413,4 @@ geben den Stand vom 14.10.2026 wieder.
 | C297 | Unter rund 8100 MP läuft bei Lucid Dreaming nichts über, solange der Heiler wirkt; die Linie steht deshalb auf 8000 (A1482) | Widerrufen in A1566: Gemessen verfallen bei 8000 je Einsatz 619 bis 796 der 3850 MP, weil Heiler weniger ausgeben als durchgehendes Angreifen kostet | A1566 |
 | C298 | Ein Treffer, den die Barriere ganz schluckt, zählt nicht zur Trefferserie, weil er die Glocke nicht auslöst (A1281) | Widerrufen in A1570: Er löst sie nicht aus, aber die Serie ist um einen Treffer weiter; ohne ihn fiel die Glocke in beendete Serien, und gelernte Abstände verdoppelten sich | A1570 |
 | C299 | Heilzauber auf die Vorausschau kosten einen Zauber je rund 9 Minuten (A1206, Konzept 07) | Widerrufen in A1572: Die Zählung ließ Regena aus; gemessen am 24.12.2026 ist es einer je 33 s Kampf | A1572 |
+| C300 | Zwei Gleißende Scheine in derselben Gruppe binnen Sekunden erklärt gleichzeitiges Drücken nur unter einer Sekunde (A1578) | Widerrufen in A1579: Bis der Buff des anderen in der Statusliste steht, vergehen 0,8 bis 2,0 s, und so lange sperrt nichts | A1579 |

@@ -456,19 +456,26 @@ Erweiterung des Zündfensters ist nur deshalb ungefährlich, weil er dahinter st
 führen nicht zu mehr Überschreibungen, sondern zu mehr genutzten Lücken.
 
 **Wann trotzdem zwei Buffs binnen Sekunden fallen.** Seine Meldung vom 25.12.2026: Ein anderer Spieler mit seinem Build zündete
-wenige Sekunden nach ihm. Die Sperre liest den Buff am eigenen Körper; sie hält nur, wenn er dort steht:
+wenige Sekunden nach ihm, in derselben Dreiergruppe einer Schatzkarte. Die Sperre liest den Buff am eigenen Körper; sie hält nur, wenn er
+dort steht:
+- *Der Buff ist gewirkt, aber noch nicht angekommen (Defekt, offen):* Der Einsatz eines anderen erreicht den Client als Aktion, sein Status
+  steht erst später in der Liste: gemessen 0,8 bis 2,0 s, im Median 1,3 s (3.105 Empfänger in zehn Mitschnitten vom Dezember 2026, Zeilen 21
+  und 22 gegen 37). Für eigene Aktionen überbrückt RSR das (`DataCenter.ApplyStatus`, gefüllt nur in `ActionFromSelf`), für fremde
+  nicht. So lange hält der zweite Beschwörer das Feld für frei. Spielen beide denselben Build, öffnet dieselbe
+  Regel ihr Fenster in derselben Phase, und nach gemeinsamem Kampfbeginn liegen die Einsätze oft genau so dicht beieinander.
 - *Andere Allianzgruppe:* Searing Light erreicht nur die eigene Gruppe, gleich wie nah der andere steht. Der zweite trägt den Buff dann nicht, und
   seine Zündung ist richtig, weil seine Gruppe sonst keinen hätte. In zehn seiner Mitschnitte vom Dezember 2026 liegen 85 Paare
   verschiedener Beschwörer unter 19 s auseinander. In 68 hatte der erste Buff den zweiten nicht erreicht, obwohl beide höchstens 30 y voneinander standen.
 - *Gleiche Gruppe, aber beim ersten Einsatz tot oder weiter als 30 y entfernt:* wie oben, der Buff steht nicht auf ihm.
 - *Von Hand gedrückt:* Ein Tastendruck, auch ein abgefangener („Intercept your action presses“), geht ohne die Sperre, weil der Spieler ihn will.
 - *Einstellung der Aktion geändert:* Prüfung des Status aus oder mehr als 2 GCDs vor dem Ablauf erlaubt.
-- *Im selben Augenblick:* Drücken beide, bevor der Buff des anderen angekommen ist, geht einer verloren; das trägt unter
-  einer Sekunde, nicht mehrere.
+- *Im selben Augenblick:* Drücken beide, bevor die Aktion des anderen sie erreicht, geht einer verloren. Das trägt nur die Laufzeit
+  über den Server und ist von hier nicht zu verhindern.
 
-In 16 der 85 Paare stand der Buff des ersten auf dem zweiten, eines fiel gleichzeitig. Sein eigener Beschwörer war an keinem beteiligt,
+In 17 der 85 Paare traf der erste Buff den zweiten Beschwörer. Eines fiel gleichzeitig, sieben zündeten 1,2 bis 1,7 s nach dem ersten, höchstens
+0,6 s nachdem der Buff im Mitschnitt angekommen war [Schätzung: gedrückt, bevor er auf ihrem Client stand]. Fünf folgten nach 3,5 bis 4,5 s, vier nach mehr als 15 s; die erklärt die Lücke nicht. Sein eigener Beschwörer war an keinem beteiligt,
 und mit welchem Werkzeug die anderen spielten, zeigt kein Mitschnitt. Steht der Buff und ist die Einstellung ab Werk, zündet RSR
-frühestens rund 12 s nach dem ersten. *Offen:* welcher Fall seine Meldung war (TODO, „Gleißender Schein kurz nach dem eines anderen“).
+frühestens rund 12 s nach dem ersten. *Offen:* die Lücke bis zur Ankunft (TODO, „Fremde Buffs zählen erst, wenn sie in der Statusliste stehen“).
 
 ### Code-Stellen und Betroffene
 
