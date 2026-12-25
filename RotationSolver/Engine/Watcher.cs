@@ -220,6 +220,8 @@ public static partial class Watcher
 			ArenaEdgeWatch.ObserveLanding(set);
 			// Concept 03, F, K3 (A904): the raid buffs of the other members, for when the group's next window comes.
 			GroupBurstWatch.Observe(set, playerObject.GameObjectId);
+			// Concept 03, "Ein Gruppen-Schadensbuff wartet, bis der laufende ganz abgelaufen ist" (A1581): what others have just laid.
+			ArrivingStatuses.Observe(set, playerObject.GameObjectId);
 
 			// Concept 21, K12 (A675): the roulette needle's Death, for where its beat falls before the needle turns.
 			if (set.Action is { } observed)
@@ -714,6 +716,7 @@ public static partial class Watcher
 
 			// The trace writes what the defence chose; this line says that it went out.
 			DefenseTrace.Executed(action.Value.RowId, action.Value.Name.ExtractText());
+			GroupBurstWatch.TraceOwn(set, playerObject);
 			Updaters.BlueMageSetTrace.Landed(action.Value);
 			ObserveOwnHits(set, action.Value);
 

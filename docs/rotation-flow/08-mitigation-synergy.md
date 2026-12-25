@@ -967,7 +967,7 @@ Raidwides nicht führt — erreichen den Baum als `float.MaxValue`, und jede Pr�
 das aktive Modul und, je Ereignisart, ob es dafür überhaupt eine Vorhersage liefert. Ohne Modul hält
 `ShouldSustainMitigationDebuff` die Gegner-Debuffs über die Gegnerzahl (`MitigationSustainHostileCount`) aufrecht, weil
 Trash meist kein Modul hat: sobald der Debuff auf dem Ziel fehlt oder in so vielen GCDs endet, wie die Einstellung der
-Aktion nennt („Number of GCDs before the DOT/Status effect is reapplied"; keine feste Zahl an der Einstellung vorbei,
+Aktion nennt („GCDs left on the DoT or status when it is reapplied"; keine feste Zahl an der Einstellung vorbei,
 A340).
 
 **Seine Begründung, wörtlich:** „daher die eigene liste mit dem aoe-schadensausmaß.“ Die Messung je Aktion ist als

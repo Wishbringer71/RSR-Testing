@@ -22,7 +22,7 @@ Angabe. Das Dokument benutzt den englischen Bezeichner, weil der Code ihn trägt
   wenn der Spieler ohnehin am Ziel steht oder in dieser Runde noch eine Primal folgt. Die Beschwörung wartet auf keinen abkühlenden Buff, nur auf einen,
   der bis zum nächsten GCD bereit ist.
 - **Immer:** Ein fremder Searing Light zählt als Buff-Fenster für die eigenen Aetherflow-Ausgaben. Über einen
-  laufenden Buff gleich welcher Herkunft zündet RSR nicht, außer in seinen letzten GCDs. Ein fälliger
+  laufenden Buff gleich welcher Herkunft zündet RSR nicht, auch nicht in seinen letzten Sekunden. Ein fälliger
   Schimmerschild geht vor jeder Demi vor, und vor einer Wiederbelebung oder Heilung als nächstem GCD
   wartet der Buff.
 
@@ -94,6 +94,7 @@ negativfall auf den stärksten primal." Er gilt („Die Beschwörung wartet nur,
 | S5 | Schimmerschild vor der Demi, wenn er nötig ist (sein Hinweis) | Ein fälliger und wirkbarer Schild nimmt den Platz vor jeder Demi vor Searing Light | „Der Schimmerschild geht vor“ | Wirktext „Can only be executed while Carbuncle is summoned", A129 | ACT: Radiant Aegis (Zeile 21) vor der Beschwörung bei angekündigtem Raidwide |
 | S6 | Sicherheit der Gruppe vor Schaden (Spielweise) | Vor einer Wiederbelebung oder Heilung als nächstem GCD wartet der Buff; Swiftcast bleibt für Wiederbelebungen | „Ein Beschwörer: Zündung vor der Burst-Beschwörung“, Punkt 3; „Was in die Restzeit von Searing Light noch hineingeht“ | A206 | ACT: Resurrection oder Physick vor der Beschwörung, Searing Light danach |
 | S7 | Ohne Gruppen-Buffs gehört der Buff in eine Burstphase (seine Meldung vom 26.11.2026) | Ohne beobachteten Raidbuff eines anderen zündet der einzige Beschwörer nur in einer großen Beschwörung oder im Platz davor | „Ein Beschwörer: Zündung vor der Burst-Beschwörung“, Absatz „Läuft Solar dem Buff davon“ | A974 | ACT: Abstand des Buffs zur nächsten großen Beschwörung in Inhalten ohne fremden Raidbuff |
+| S9 | „jede einzelne überschnittene sekunde ist eine zuviel“ (seine Vorgabe, 25.12.2026) | RSR zündet erst, wenn der Buff eines anderen auf null steht, und nicht, solange einer unterwegs ist | „Der Schutz gegen Überschreiben“; Konzept 03, „Ein Gruppen-Schadensbuff wartet, bis der laufende ganz abgelaufen ist“ | Modell mit Vorlauf 0 gegen zwei GCDs | `DefenseTrace.log`, „own group buff: …“; ACT: zweiter Einsatz nie vor dem Ende des ersten |
 | S8 | Vorrang haben die regulären Gruppen (seine Vorgabe) | Entschieden wird an eins bis fünf Beschwörern | „Der maßgebliche Bereich ist eins bis fünf“ | Modell | `searing_light_coverage.py`; `--all` für sechs bis acht |
 
 Die Zündung bei Abklingzeit, wo andere Mitglieder Raidbuffs setzen, ist meine Ableitung aus The Balance („on cooldown")
@@ -102,7 +103,7 @@ unter S2: Die Lage bestimmt die Wahl, und mit Gruppen-Buffs ist ihr Zwei-Minuten
 **Tragende Annahmen**, je mit dem, was geschieht, wenn sie nicht stimmt, und dem Lauf, der sie prüft:
 - *Ein zweiter Searing Light ersetzt den ersten, statt zu stapeln* (seine Angabe; eine schriftliche Quelle ist nicht
   gefunden). Stapelte er, verschenkte die Sperre gegen das Überschreiben Ladungen, die in einen laufenden Buff gehen
-  könnten; ginge er verloren, ohne zu erneuern, wäre das Zünden in den letzten GCDs ein Verlust. *Vorhersage:* In einem
+  könnten. Ginge er verloren, ohne zu erneuern, ändert sich nichts, weil RSR nie in einen laufenden Buff zündet. *Vorhersage:* In einem
   ACT-Mitschnitt mit zwei Beschwörern zeigt eine Zeile 26 für Searing Light auf einem Spieler, dessen erster Buff noch
   läuft, die Dauer 20 s und keine zweite gleichzeitige Instanz; zwei gleichzeitige Instanzen widerlegen die Annahme.
 - *Jobanzeige oder Beschwörungstaste nennen im Platz vor der Beschwörung schon die nächste Demi* (keine Quelle sagt es).
@@ -360,10 +361,8 @@ Spielers für den Anlauf selbst. Auf einen späteren Ifrit-Block zu warten koste
 liegen, ihre Wiederholzeit beginnt erst mit der Zündung; der eigene Takt verschiebt sich um die Wartezeit, und am
 Kampfende kann dadurch eine Zündung entfallen.
 
-**Warum nur auf einen abgelaufenen Buff:** Die Sperre lässt eine Ladung in den letzten GCDs eines laufenden
-Buffs zu. In einer Burstphase lohnt das, außerhalb verschenkt es den Rest eines fremden Buffs; ohne diese
-Bedingung gäbe der Ausweichblock bei drei Beschwörern 1,3 Punkte Schaden unter Buff ab
-(`searing_light_coverage.py`, „guard").
+**Nur auf einen abgelaufenen Buff:** Ab Werk verlangt das schon die Sperre („Der Schutz gegen Überschreiben“). Der Ausweichblock fragt es
+eigens, weil ein Spieler den Vorlauf der Aktion höher stellen kann; außerhalb einer Burstphase verschenkt ein Einsatz in den laufenden Buff dessen Rest.
 
 ### Das Phasenbuch
 
@@ -446,36 +445,38 @@ Zündung hängt damit vom Zeitpunkt ab:
 | nach 19 s (Restzeit 1 s) | 19 s |
 | nach Ablauf | 20 s, volle Wirkung |
 
-`IsStatusProvided` (`ActionBasicInfo.cs:668`) sperrt die Zündung, solange der Status nicht innerhalb von
-`StatusRefreshGcdCount` GCDs endet (`ActionConfig.cs:71`, ab Werk 2), also etwa fünf Sekunden vor Ablauf.
-Entscheidend dafür ist `StatusFromSelf = false` in `ModifySearingLightPvE`: `PlayerHasStatus`
+`IsStatusProvided` (`ActionBasicInfo.cs:668`) sperrt die Zündung, solange der Status länger als
+`StatusRefreshGcdCount` GCDs steht. Für Searing Light ist das ab Werk 0: RSR zündet, wenn der laufende Buff auf null steht, und jede Zündung bringt volle
+20 s (Regel aller Gruppen-Schadensbuffs, Konzept 03, „Ein Gruppen-Schadensbuff wartet, bis der laufende ganz abgelaufen ist“). Entscheidend dafür ist `StatusFromSelf = false` in `ModifySearingLightPvE`: `PlayerHasStatus`
 (`StatusHelper.PlayerHasStatus`, Quellenfilter in `AnyStatusMatches`) filtert nur bei `isFromSelf` auf die
-eigene Quelle, hier zählt also jeder fremde Buff. Der Schutz verhindert die teuren Fälle und erlaubt die
-billigen. **Er ist das einzige Abstimmungsmittel zwischen Clients, die einander nicht kennen**, und jede
+eigene Quelle, hier zählt also jeder fremde Buff. **Er ist das einzige Abstimmungsmittel zwischen Clients, die einander nicht kennen**, und jede
 Erweiterung des Zündfensters ist nur deshalb ungefährlich, weil er dahinter steht: Mehr Gelegenheiten
 führen nicht zu mehr Überschreibungen, sondern zu mehr genutzten Lücken.
 
 **Wann trotzdem zwei Buffs binnen Sekunden fallen.** Seine Meldung vom 25.12.2026: Ein anderer Spieler mit seinem Build zündete
 wenige Sekunden nach ihm, in derselben Dreiergruppe einer Schatzkarte. Die Sperre liest den Buff am eigenen Körper; sie hält nur, wenn er
 dort steht:
-- *Der Buff ist gewirkt, aber noch nicht angekommen (Defekt, offen):* Der Einsatz eines anderen erreicht den Client als Aktion, sein Status
-  steht erst später in der Liste: gemessen 0,8 bis 2,0 s, im Median 1,3 s (3.105 Empfänger in zehn Mitschnitten vom Dezember 2026, Zeilen 21
-  und 22 gegen 37). Für eigene Aktionen überbrückt RSR das (`DataCenter.ApplyStatus`, gefüllt nur in `ActionFromSelf`), für fremde
-  nicht. So lange hält der zweite Beschwörer das Feld für frei. Spielen beide denselben Build, öffnet dieselbe
-  Regel ihr Fenster in derselben Phase, und nach gemeinsamem Kampfbeginn liegen die Einsätze oft genau so dicht beieinander.
+- *Kurz vor dem Ablauf (seine genaue Meldung: rund 5 s vorher), behoben:* Die Sperre gab die Zündung bei höchstens 5 s Restzeit frei, also ab 15 s nach dem ersten
+  Einsatz. Seit der Voreinstellung 0 wartet sie bis zum Ende.
+- *Der Buff ist gewirkt, aber noch nicht angekommen, behoben:* Der Einsatz eines anderen erreicht den Client als Aktion, sein Status
+  steht erst 0,8 bis 2,0 s später in der Liste. Für eigene Aktionen überbrückt RSR das (`DataCenter.ApplyStatus`), für fremde mit `ArrivingStatuses`. Ohne das hielte der
+  zweite Beschwörer das Feld so lange für frei, und bei gleichem Build und gemeinsamem Kampfbeginn liegen die Einsätze oft genau so dicht beieinander.
 - *Andere Allianzgruppe:* Searing Light erreicht nur die eigene Gruppe, gleich wie nah der andere steht. Der zweite trägt den Buff dann nicht, und
   seine Zündung ist richtig, weil seine Gruppe sonst keinen hätte. In zehn seiner Mitschnitte vom Dezember 2026 liegen 85 Paare
   verschiedener Beschwörer unter 19 s auseinander. In 68 hatte der erste Buff den zweiten nicht erreicht, obwohl beide höchstens 30 y voneinander standen.
 - *Gleiche Gruppe, aber beim ersten Einsatz tot oder weiter als 30 y entfernt:* wie oben, der Buff steht nicht auf ihm.
 - *Von Hand gedrückt:* Ein Tastendruck, auch ein abgefangener („Intercept your action presses“), geht ohne die Sperre, weil der Spieler ihn will.
-- *Einstellung der Aktion geändert:* Prüfung des Status aus oder mehr als 2 GCDs vor dem Ablauf erlaubt.
+- *Einstellung der Aktion geändert:* Prüfung des Status aus oder ein Vorlauf über 0 GCDs erlaubt.
 - *Im selben Augenblick:* Drücken beide, bevor die Aktion des anderen sie erreicht, geht einer verloren. Das trägt nur die Laufzeit
   über den Server und ist von hier nicht zu verhindern.
 
 In 17 der 85 Paare traf der erste Buff den zweiten Beschwörer. Eines fiel gleichzeitig, sieben zündeten 1,2 bis 1,7 s nach dem ersten, höchstens
-0,6 s nachdem der Buff im Mitschnitt angekommen war [Schätzung: gedrückt, bevor er auf ihrem Client stand]. Fünf folgten nach 3,5 bis 4,5 s, vier nach mehr als 15 s; die erklärt die Lücke nicht. Sein eigener Beschwörer war an keinem beteiligt,
-und mit welchem Werkzeug die anderen spielten, zeigt kein Mitschnitt. Steht der Buff und ist die Einstellung ab Werk, zündet RSR
-frühestens rund 12 s nach dem ersten. *Offen:* die Lücke bis zur Ankunft (TODO, „Fremde Buffs zählen erst, wenn sie in der Statusliste stehen“).
+0,6 s nachdem der Buff im Mitschnitt angekommen war [Schätzung: gedrückt, bevor er auf ihrem Client stand]. Fünf folgten nach 3,5 bis 4,5 s, wofür keine Ursache belegt ist; vier nach 15,2 bis 18,8 s, passend zur Freigabe kurz vor dem Ablauf. Sein eigener Beschwörer war an keinem beteiligt,
+und mit welchem Werkzeug die anderen spielten, zeigt kein Mitschnitt.
+
+**Der gemeldete Kampf** (Mitschnitt vom 25.12.2026, Schatzkarten zu dritt, zwei Beschwörer mit diesem Build, Stand vor der Änderung) zeigt beide Ursachen. Von sechs Einsätzen, die einem des anderen binnen 25 s
+folgten, fiel einer im selben Augenblick, einer nach 2,1 s – vor der Ankunft des Status –, drei nach 15,4 bis 16,3 s – im alten Vorlauf, einer davon von ihm –, einer
+nach dem Ablauf. Die fünf überschnittenen verloren zusammen rund 50 s Buff.
 
 ### Code-Stellen und Betroffene
 
@@ -486,8 +487,8 @@ frühestens rund 12 s nach dem ersten. *Offen:* die Lücke bis zur Ankunft (TODO
 | `SMN_Reborn.UseSummonsAndTrances` | Warten der Beschwörung (`searingSettled`, `RadiantAegisDueBeforeDemi`) |
 
 Betroffen sind Endnutzer als Beschwörer und, über die geschützten Eigenschaften der Basisklasse, Autoren
-abgeleiteter Beschwörer-Rotationen — additiv, ohne geänderte Signatur. Die Aktionseinstellungen und der
-Sperrmechanismus bleiben unberührt.
+abgeleiteter Beschwörer-Rotationen — additiv, ohne geänderte Signatur. Der Vorlauf der
+Sperre gilt für alle Gruppen-Schadensbuffs (Konzept 03).
 
 ## Begründung
 
@@ -589,7 +590,7 @@ von 135 Sekunden gibt es nicht, der Zyklus ist 120. Damit liegt die Schwelle fü
 **sechs** Beschwörern, nicht erst bei acht. Die Schlussfolgerung — bei acht Beschwörern wäre der Buff nahezu dauerhaft —
 trifft im Modell für einige Regeln zu: im synchronen Fall V7 (außerhalb eines Fensters zünden, sobald kein Buff steht,
 ohne Buchführung) und die ausgeschlossene V4 (Zündung ganz von der Beschwörung gelöst) mit 100 %, bei halbem Versatz V2
-(jede große Beschwörung mit zweitem Beschwörer) mit 83 % (Lauf mit `--all` am 18.12.2026). Die gebaute Regel V8 ist für
+(jede große Beschwörung mit zweitem Beschwörer) mit 84 % (Lauf mit `--all` am 25.12.2026). Die gebaute Regel V8 ist für
 acht nicht gemessen, weil der maßgebliche Bereich bei fünf endet.
 
 ### Was eine Phase wert ist
@@ -753,7 +754,7 @@ Sekunden zu zählen beantwortet eine andere Frage als „wo zahlt sich die Ladun
 Abdeckungstabellen in „Abdeckung in Sekunden, ein bis fünf Beschwörer“ sind Zwischengröße.
 
 **Die Gruppe, die tatsächlich vorkommt, ist die gemischte:** Ein Beschwörer folgt dieser Regel, die anderen sind fremde
-Spieler mit eigener Rotation. Gemessen mit `searing_light_coverage.py` (Abschnitt „V8", Lauf am 24.12.2026), drei Beschwörer, über alle Reihenfolgen gemittelt, wer bei gleichzeitiger Gelegenheit zuerst zündet.
+Spieler mit eigener Rotation. Gemessen mit `searing_light_coverage.py` (Abschnitt „V8", Lauf am 25.12.2026), drei Beschwörer, über alle Reihenfolgen gemittelt, wer bei gleichzeitiger Gelegenheit zuerst zündet.
 Zwischen den Demis laufen die drei Primals in der voreingestellten Reihenfolge Titan, Garuda, Ifrit; ausgewichen wird in
 den Titan-Block. „V2" ist die Regel ohne Ausweichklausel (jede große Beschwörung mit zweitem Beschwörer), „V8" die
 gebaute mit ihr; „V8 (Plugin)" bildet das Buch nach, das `SummonerRotation` führt (von Hand, „Grenzen“),
@@ -766,38 +767,38 @@ jede große Beschwörung öffnet.
 | Lage | nur Solar | V2 | V8 (Plugin) | V8 (Modellbuch) |
 |---|---|---|---|---|
 | synchroner Pull | 24,7 % | 43,2 % | 43,2 % | 43,2 % |
-| halb versetzt | 44,4 % | 44,4 % | 44,4 % | 44,4 % |
-| voll versetzt | 59,4 % | 59,4 % | 59,4 % | 59,4 % |
+| halb versetzt | 52,2 % | 52,2 % | 52,2 % | 52,2 % |
+| voll versetzt | 56,5 % | 56,5 % | 56,5 % | 56,5 % |
 
 **Gegenspieler, die jede Phasenart belegen** — die Lage, für die Punkt 6 gemacht ist:
 
 | Lage | nur Solar | V2 | **V8 (Plugin)** | V8 (Modellbuch) |
 |---|---|---|---|---|
 | synchroner Pull | 44,6 % | 44,6 % | **51,2 %** | 55,3 % |
-| halb versetzt | 44,4 % | 44,4 % | 44,4 % | 44,4 % |
-| voll versetzt | 59,4 % | 59,4 % | 59,4 % | 59,4 % |
+| halb versetzt | 52,2 % | 52,2 % | 52,2 % | 52,2 % |
+| voll versetzt | 56,5 % | 56,5 % | 56,5 % | 56,5 % |
 
 (Bei vier und fünf Beschwörern liegt V8 im Plugin bei 54,3 und 54,6 %, das Modellbuch bei 55,8 und
-56,1 %; bei zwei greift die Klausel mangels Belegung nicht.)
+56,1 %; bei zwei greift die Klausel mangels Belegung nicht. Bei fünf, voll versetzt, liegt das Plugin mit 69,9 %
+gleichauf mit V2, das Modellbuch bei 80,7 %.)
 
 **V8 ist nirgends schlechter als V2** und in der einen Lage, für die seine Klausel gebaut ist, um 6,6
 Prozentpunkte besser. Das ist die Bedingung, die eine Anpassung erfüllen muss — sie darf keine Lage
 verschlechtern, um eine andere zu gewinnen; der Selbsttest des Modells hält sie für das Buch des
 Plugins fest. **Sobald die Rotationen auseinanderlaufen, ist schon die reine Solar-Regel optimal** — jeder
 Beschwörer setzt seinen Buff in seine stärkste Phase, und die Streuung schließt die Lücken von selbst.
-Alle Unterschiede entstehen im synchronen Fall.
+Bis vier Beschwörer entstehen alle Unterschiede im synchronen Fall.
 
 **Der Abstand zwischen Plugin und Modellbuch ist gemessen und zerlegt:**
 
 | Unterschied | Wirkung bei drei Beschwörern | Stand |
 |---|---|---|
-| Bahamut und Phoenix als ein Paar buchen | +3,7 Punkte | gebaut |
-| Ausweichen nur auf einen vollständig abgelaufenen Buff | +1,3 Punkte | gebaut |
+| Bahamut und Phoenix als ein Paar buchen | +4,5 Punkte | gebaut |
 | Beim Betreten der Phase buchen statt während des ganzen Fensters | Beobachtung über das ganze Fenster **kostet** 2,7 Punkte | Plugin bucht beim Betreten |
 | Keine Rücksetzung, wenn eine Phase ohne fremden Buff betreten wird | +2,1 Punkte | nicht übernommen: Die Rücksetzung ist die Selbstheilung ohne Uhr — wer ausfällt, gibt seine Phase beim nächsten Durchgang frei |
 
-Die beiden ersten Zeilen gibt der Lauf vom 24.12.2026 aus (Spalten „kinds" 46,2 %, „guard" 49,9 %, „plugin" 51,2 %):
-Ohne die beiden gebauten Punkte erreichte das Plugin 46,2 % — 1,6 Punkte über V2. Die beiden letzten Zeilen
+Die erste Zeile gibt der Lauf vom 25.12.2026 aus (Spalten „kinds" 46,7 %, „plugin" 51,2 %):
+Ohne die Paarbuchung erreichte das Plugin 46,7 % — 2,1 Punkte über V2. Die beiden letzten Zeilen
 stammen aus einem Lauf mit älteren Phasenwerten; die heutige Ausgabe weist diese Fassungen nicht aus, ihre Zahlen sind am heutigen Stand
 unbelegt. Das Modellbuch führt je Phasenart den zuletzt beobachteten fremden Zünder samt Zeitstempel und lässt den
 Eintrag nach Wiederholzeit plus Nachfrist verfallen; das Plugin bleibt beim Merker ohne Uhr und Urheber (Begründung
@@ -805,7 +806,7 @@ unter „Das Phasenbuch").
 
 **Wird die eigene Ladung mitten im Zyklus frei, entscheidet die Bedingung für Bahamut und Phoenix.**
 Gemessen im Abschnitt „Own charge free mid-cycle" (eigene Ladung nach 30 oder 65 s frei, die der anderen
-sofort; 20-Minuten-Kampf; 24.12.2026). „Weit" öffnet mit zweitem Beschwörer jede große Beschwörung, „eng"
+sofort; 20-Minuten-Kampf; 25.12.2026). „Weit" öffnet mit zweitem Beschwörer jede große Beschwörung, „eng"
 ist die gebaute:
 
 | Lage | weit | eng (gebaut) |
@@ -813,17 +814,14 @@ ist die gebaute:
 | zwei Beschwörer, der andere zündet nie, Ladung nach 65 s | 18,1 % | 22,1 % |
 | zwei Beschwörer, der andere bei Solar oder in jeder Demi, halb versetzt, Ladung nach 65 s | 30,1 % | 34,2 % |
 | drei Beschwörer, Gegenspieler in jeder Demi, synchron | 49,2 und 48,3 % | gleich |
-| drei Beschwörer, Gegenspieler bei Solar oder in jeder Demi, halb versetzt, Ladung nach 30 s | 42,9 % | 42,0 % |
+| drei Beschwörer, Gegenspieler bei Solar oder in jeder Demi, halb versetzt, Ladung nach 30 s | 46,9 % | 49,7 % |
 
-Die enge Fassung gewinnt bis zu 4,1 Punkte, wo kein anderer Solar hält: Die weite zündet die frei
+Die enge Fassung gewinnt bei zwei Beschwörern bis zu 4,1 Punkte, wo kein anderer Solar hält: Die weite zündet die frei
 gewordene Ladung in Bahamut oder Phoenix und bleibt für den Rest des Kampfes dort. Hält ein anderer Solar,
-sind beide gleich. **Der einzige Verlust (0,9 Punkte) hängt an der Kampflänge, nicht an der Regel:** Das
-einmalige Warten bis Solar verschiebt den eigenen Takt um bis zu 60 s, und ob dabei am Ende eine Zündung
-entfällt, hängt davon ab, wo das Ende liegt. In derselben Lage gewinnt die enge Fassung bei 18,5, 19, 20,5 und
-21 Minuten 1,1 bis 1,2 Punkte und verliert bei 18, 19,5, 20, 21,5 und 22 Minuten 0,7 bis 1,1; wird die Ladung nach 65 s
-frei, gewinnt sie bei jeder dieser Längen (0,7 bis 2,9 Punkte; gemessen 24.12.2026). Entschieden ist die
-Fassung durch seine Vorgabe — Punkte 2 bis 4 rücken erst weiter, wenn ein anderer zuvorgekommen ist —; das
-Modell zeigt, dass sie dafür nichts Messbares hergibt. Der Selbsttest hält fest, dass keine Fassung unter
+sind beide gleich. Bei drei Beschwörern, halb versetzt, gewinnt sie über alle gerechneten Kampflängen von 18 bis 22 Minuten 2,5 bis
+6,7 Punkte; verloren hat sie in keiner. Entschieden ist die
+Fassung durch seine Vorgabe — Punkte 2 bis 4 rücken erst weiter, wenn ein anderer zuvorgekommen ist —, und das
+Modell bestätigt sie. Der Selbsttest hält fest, dass keine Fassung unter
 V2 fällt und dass die enge den Fall gewinnt, für den sie gebaut ist.
 
 Beim Phasenbuch misst das Modell die umgekehrte Wahl als besser (Tabelle zum Abstand zwischen Plugin und Modellbuch: Buchen beim Betreten). Beide
@@ -844,8 +842,8 @@ regulären Spiels; sie bleiben im Modell abrufbar (`--all`), bestimmen aber kein
 
 Aus `.github/scripts/audit/searing_light_coverage.py`, das die Regeln durchrechnet: 20 s Wirkung, 120 s Wiederholzeit ab
 Zündung, Überschreiben statt Stapeln, Beschwörungen 15 s alle 60 s in der Reihenfolge Solar, Bahamut, Solar, Phoenix,
-und die Sperre, die fünf Sekunden vor Buff-Ende öffnet. Gemessen wird der Anteil der Kampfzeit mit laufendem Buff (Lauf
-am 18.12.2026; die Spalte V4 aus der Ausgabe `--csv`). Die Spalte „Obergrenze" ist, was die Ladungen überhaupt hergeben:
+und die Sperre, die mit dem Ende des Buffs öffnet. Gemessen wird der Anteil der Kampfzeit mit laufendem Buff (Lauf
+am 25.12.2026; die Spalte V4 aus der Ausgabe `--csv`). Die Spalte „Obergrenze" ist, was die Ladungen überhaupt hergeben:
 *n* × 20 s je 120 s. V4 und V7 sind ausgeschlossene Regeln („Ausgeschlossen“).
 
 **Synchrone Rotationen — der saubere Pull:**
@@ -853,10 +851,10 @@ am 18.12.2026; die Spalte V4 aus der Ausgabe `--csv`). Die Spalte „Obergrenze"
 | Beschwörer | nur Solar | V2 | V4 | V7 | Obergrenze |
 |---|---|---|---|---|---|
 | 1 | 17 % | 17 % | 17 % | 17 % | 17 % |
-| 2 | 17 % | 33 % | 29 % | 33 % | 33 % |
-| 3 | 17 % | 33 % | 42 % | 50 % | 50 % |
-| 4 | 17 % | 33 % | 54 % | 66 % | 67 % |
-| 5 | 17 % | 33 % | 67 % | 83 % | 83 % |
+| 2 | 17 % | 33 % | 33 % | 33 % | 33 % |
+| 3 | 17 % | 33 % | 50 % | 50 % | 50 % |
+| 4 | 17 % | 33 % | 66 % | 66 % | 67 % |
+| 5 | 17 % | 33 % | 83 % | 83 % | 83 % |
 
 **Voll auseinandergelaufene Rotationen:**
 
@@ -866,9 +864,9 @@ am 18.12.2026; die Spalte V4 aus der Ausgabe `--csv`). Die Spalte „Obergrenze"
 | 2 | 33 % | 33 % | 33 % | 33 % | 33 % |
 | 3 | 50 % | 50 % | 50 % | 50 % | 50 % |
 | 4 | 66 % | 66 % | 66 % | 66 % | 67 % |
-| 5 | 67 % | 67 % | 67 % | 67 % | 83 % |
+| 5 | 66 % | 70 % | 83 % | 83 % | 83 % |
 
-**Versatz hilft nur der reinen Solar-Regel.** In der zweiten Tabelle liegen alle Regeln gleichauf. Wo die
+**Versatz hilft nur der reinen Solar-Regel.** In der zweiten Tabelle liegen bis vier Beschwörer alle Regeln gleichauf. Wo die
 Beschwörungsfenster ohnehin gestreut sind, trifft schon die enge Regel die Lücken; die Erweiterungen
 finden nichts mehr vor.
 
@@ -885,13 +883,11 @@ sie sind kein Problem, sondern der Verbündete der Erweiterung:
 Alle vier streuen die Beschwörungsfenster über die Zeit. Bei synchronen Rotationen liegen zwei
 Fenster je 120 Sekunden; bei versetzten liegen bis zu *2n* Fenster verteilt, und jedes davon ist eine
 Gelegenheit, die der Sperrmechanismus korrekt filtert. Bei acht Beschwörern und reiner Solar-Regel hebt der
-Versatz die Abdeckung allein von 17 % auf 67 %.
+Versatz die Abdeckung allein von 17 % auf 66 %.
 
-**Mehr Beschwörer heißt nicht immer mehr Abdeckung.** Außerhalb des regulären Bereichs liefert V2 bei halbem Versatz mit
-sieben Beschwörern 84 % und mit acht 83 %, und V5 bricht im synchronen Fall von 99 % bei sechs auf 46 % bei sieben und
-acht ein (gegen 100 % mit V7) — gierige Zuteilung: Wer zuerst in einem Fenster steht, zündet, und kann jemandem
-zuvorkommen, dessen Wiederholzeit eine spätere Lücke gedeckt hätte. Für die Entscheidung ohne Belang; der Selbsttest des
-Skripts verlangt deshalb keine Monotonie zwischen Beschwörerzahl und Abdeckung.
+**Mehr Beschwörer bringen nicht jeder Regel mehr Abdeckung.** Die reine Solar-Regel steht ab vier Beschwörern bei 66 %, V2 bei halbem Versatz ab
+fünf bei 83 bis 84 %: Wer zuerst in einem Fenster steht, zündet, und kann jemandem zuvorkommen, dessen Wiederholzeit eine spätere Lücke gedeckt hätte
+(gierige Zuteilung). Für die Entscheidung ohne Belang; der Selbsttest des Skripts verlangt deshalb keine Monotonie zwischen Beschwörerzahl und Abdeckung.
 
 ### Abdeckung ist nicht Schaden — die Gegenprobe
 
@@ -905,7 +901,7 @@ also am strengsten Fall; für V8 in der Fassung des Plugins hält der Selbsttest
 gewichtet jede Sekunde mit der Schadensdichte. Wie hoch der Burst-Anteil tatsächlich ist, hängt von der
 Gruppenzusammensetzung ab und ist aus diesem Repository nicht zu klären — deshalb steht er als Parameter. Die Spalte
 „bestmöglich" ist die optimale Platzierung derselben Ladungen: erst das Burst-Fenster, dann der Rest (Lauf am
-18.12.2026).
+25.12.2026).
 
 **Burst-Anteil 30 % (die mittlere der geprüften Annahmen):**
 
@@ -914,8 +910,8 @@ Gruppenzusammensetzung ab und ist aus diesem Repository nicht zu klären — des
 | 1 | 30 % | 30 % | 30 % | 30 % |
 | 2 | 30 % | 44 % | 44 % | 44 % |
 | 3 | 30 % | 44 % | 58 % | 58 % |
-| 4 | 30 % | 44 % | 71 % | 72 % |
-| 5 | 30 % | 44 % | 85 % | 86 % |
+| 4 | 30 % | 44 % | 72 % | 72 % |
+| 5 | 30 % | 44 % | 86 % | 86 % |
 
 **Burst-Anteil 45 % — die für V7 ungünstigste der geprüften Annahmen**, weil sie den einen gut
 platzierten Buff der reinen Solar-Regel am stärksten aufwertet:
@@ -937,16 +933,17 @@ Schadens ab, möglich wären 89 %.
 
 **Die Burst-Abdeckung wird getrennt gemessen**, weil eine gewichtete Gesamtzahl eine Regression verstecken
 kann (Einwand des Auftraggebers): Ein Buff im Burst steigert einen Anteil des Burst-Schadens, ein Buff in
-der Zwischenphase denselben Anteil eines viel kleineren Schadens. Bei jeder Regel, jeder Beschwörerzahl und
-jeder Versatzstufe bleibt sie bei 99 bis 100 Prozent — **es wandert nichts aus dem Burst heraus**, weil die
+der Zwischenphase denselben Anteil eines viel kleineren Schadens. Bei der gebauten Regel bleibt sie für jede Beschwörerzahl und
+jede Versatzstufe bei 99 bis 100 Prozent, bei den Vergleichsregeln ebenso, mit einer Ausnahme: V2 fällt bei fünf voll versetzten Beschwörern auf 63 Prozent,
+weil dort Buff an Buff grenzt und eine Ladung aus dem Burst rutscht. Bei der gebauten Regel gilt: **es wandert nichts aus dem Burst heraus**, weil die
 Ladung, die den Burst deckt, dauerhaft an ihn gebunden bleibt. Damit gilt seine Folgerung: Sekunden zählen
-hier genauso wie Schaden, solange der Burst gedeckt bleibt; der Selbsttest hält fest, dass keine
-Erweiterung die Burst-Abdeckung senkt.
+hier genauso wie Schaden, solange der Burst gedeckt bleibt; der Selbsttest hält für die gebaute Regel fest, dass sie die
+Burst-Abdeckung nicht senkt, und nennt die Ausnahme bei V2.
 
 **Zwei Eigenschaften der Messung tragen das, und beide stehen als Invariante im Selbsttest:** Steht die
 Burst-Abdeckung durchgehend auf 0 %, ist 0 nicht kleiner als 0, und der Vergleich bliebe still — der
 Selbsttest verlangt deshalb zusätzlich, dass ein einzelner Beschwörer seinen eigenen Burst tatsächlich
-deckt. Und die Toleranz ist begründet gesetzt: Der einzige gemessene Rückgang — 0,8 Prozentpunkte bei zwei
+deckt. Und die Toleranz ist begründet gesetzt: Der gemessene Rückgang im synchronen Fall — 0,8 Prozentpunkte bei zwei
 Beschwörern — schrumpft mit zehnfach feinerem Zeitraster auf 0,14; er skaliert mit der Rasterweite und ist
 Diskretisierung, kein Verlust.
 
@@ -958,13 +955,10 @@ Verlust, aber der Pfad gibt das nicht her: `AttackAbility` wird in `CustomRotati
 
 - **V4 — Zündung ganz von der Beschwörung lösen** (zünden, sobald kein Buff steht, die eigene Wiederholzeit
   frei ist und ein Ziel im Kampf vorliegt; nach diesem Ansatz jenseits der Beschwörungsfenster hat der
-  Auftraggeber ausdrücklich gefragt). Im synchronen Fall die höchste Abdeckung erst bei vielen Beschwörern
-  (100 % bei acht gegen 33 % mit V2), bei auseinandergelaufenen Rotationen fast gleichauf. **Im
-  tatsächlichen Nutzungsprofil schlechter:** Bei zwei Beschwörern synchron 29 % gegen 33 % — es zündet
-  früher und bringt die Wiederholzeiten in eine ungünstigere Lage; bei einem Beschwörer verliert es die
-  Bündelung mit dem stärksten eigenen Fenster. Es gewinnt erst ab drei, deutlich erst ab sechs Beschwörern —
-  Gruppen, die es im Spiel praktisch nicht gibt. Spielt er je in einer Gruppe mit sechs oder mehr
-  Beschwörern, liegen die Zahlen hier vor.
+  Auftraggeber ausdrücklich gefragt). In Sekunden erreicht sie in jeder gerechneten Lage die Obergrenze. **Im eigenen Schaden ist sie im
+  tatsächlichen Nutzungsprofil schlechter:** Bei zwei Beschwörern synchron deckt sie 35,9 statt 42,5 % des eigenen Schadens, wenn der andere nur Solar nutzt, und 37,1 statt 44,4 %, wenn beide ihr
+  folgen: Der zweite Buff geht direkt nach dem ersten in den Primal-Block statt in die nächste große Beschwörung. Allein, mit einer
+  Ladung, die nach 30 s frei wird, sind es 12,1 statt 22,1 %. Vorn liegt sie erst ab drei Beschwörern, wenn die anderen jede Phase belegen (56,1 gegen 51,2 %) (Lauf am 25.12.2026).
 - **V7 — außerhalb eines Fensters zünden, sobald der Buff abgelaufen ist, ohne Buchführung.** In Sekunden
   trifft es beim synchronen Pull die Obergrenze; im eigenen Schaden gewinnt es eine Lage und verliert zwei:
   gegen Gegenspieler, die jede Phase belegen, vorn, gegen Gegenspieler auf Solar und bei zwei Beschwörern
@@ -979,8 +973,7 @@ Verlust, aber der Pfad gibt das nicht her: `AttackAbility` wird in `CustomRotati
   die Fassung ohne Buch. Bei einem dreiminütigen Ausfall eines Beschwörers kostet das Buch ohne Verfallsdatum bei drei
   bis fünf Beschwörern die Hälfte, bei zwei nichts (synchroner Pull, über die drei Minuten: 11, 11, 22, 33 % gegen 11,
   22, 44, 66 % bei zwei bis fünf Beschwörern): Wer Buch führt, hält seine Ladung zurück, weil der Ausgefallene „dran"
-  wäre, und der zündet nie. Das Verfallsdatum heilt nur diesen selbst verursachten Schaden. Bei sieben und acht
-  Beschwörern bricht V5 im synchronen Fall ein („Mehr Beschwörer heißt nicht immer mehr Abdeckung“). Ebenso
+  wäre, und der zündet nie. Das Verfallsdatum heilt nur diesen selbst verursachten Schaden. Ebenso
   ausgeschlossen ist das Buchen schon beim ersten Zuvorkommen: Es gibt Phasen auf, die niemand hält, und ein einmaliges
   Zuvorkommen ist Zufall (Punkt 2 seiner Vorgabe: Zurückhalten nur für diese Phase). Den Verlust beziffert das Modell am
   heutigen Stand nicht (unbelegt).
@@ -999,7 +992,7 @@ Verlust, aber der Pfad gibt das nicht her: `AttackAbility` wird in `CustomRotati
   Ladungen dann kollidieren.
 - **Jede große Beschwörung öffnet mit zweitem Beschwörer das Zündfenster, ohne Beobachtung** (die weite Fassung). Wo
   alle mit freier Ladung beginnen, gleich; wird die eigene Ladung mitten im Zyklus frei, ohne dass ein anderer Solar
-  hält, bis zu 4,1 Punkte weniger, weil sie dann für den Rest des Kampfes in Bahamut und Phoenix bleibt
+  hält, bis zu 6,7 Punkte weniger, weil sie dann für den Rest des Kampfes in Bahamut und Phoenix bleibt
   („Gemessen: was im Kampf ankommt“). Sie rückte zudem weiter, ohne dass jemand zuvorgekommen ist, was Punkt 2 seiner
   Vorgabe nicht vorsieht.
 - **Upstreams Schalter „Restrict Searing Light with (Solar) Bahamut" und „Opener/Burst open window"** (33cd2a99b,

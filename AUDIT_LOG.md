@@ -43975,6 +43975,27 @@ vier nach über 15 s.
 
 *Prüfgrad:* Compile und Prüfskripte; am Spielgeschehen begründet, kein Mitschnitt.
 
+### A1581 · Ein Gruppen-Schadensbuff wartet, bis der laufende ganz abgelaufen ist (25.12.2026)
+
+*Anlass:* Seine genaue Meldung zu A1578: Der zweite Gleißende Schein kam rund 5 s vor dem Ende seines eigenen. Seine Vorgabe dazu: „jede einzelne überschnittene sekunde ist eine zuviel“.
+
+*Ursache:* `IsStatusProvided` gab jede Aktion frei, sobald ihr Status in höchstens `StatusRefreshGcdCount` = 2 GCDs endet, bei 2,5 s GCD also 5 s vorher. Für einen Status, den man lückenlos halten will, ist das richtig;
+ein Gruppenbuff verliert dadurch den Rest des laufenden.
+
+*Geändert:* Die Voreinstellung ist 0 für jede Aktion mit `StatusFromSelf = false`, deren Status den Schaden der Gruppe oder den erlittenen des Gegners erhöht und die kein GCD ist; der Schieber beginnt bei 0. Fremde Status zählen ab
+ihrem Einsatz (`ArrivingStatuses`), für jede Aktion mit `StatusFromSelf = false`. Embolden kennt jetzt 1297, Starry Muse 3685: Beide sahen den Buff eines zweiten Spielers ihres Jobs nicht. Technical Step wartet, bis ein fremdes Finale spätestens
+mit dem Ende des Tanzes abläuft; Last Dance wird solange nicht gespart. Minderungen und Barrieren behalten den Vorlauf. `MNK_Reborn` trägt bei Perfect Balance wieder Upstreams Bedingung (gleichwertig).
+
+*Modell* (`searing_light_coverage.py`, Vorlauf 0 gegen zwei GCDs): bei zwei bis vier Beschwörern nie schlechter, bei drei mit 30 s Versatz 8 Punkte mehr Zeit und eigener Schaden unter Buff; bei fünf mit 10 s Versatz 6 Punkte weniger eigener Schaden unter Buff. Der Selbsttest verlangte, dass V2 – eine nicht gebaute
+Vergleichsregel – die Burst-Abdeckung nie senkt; bei fünf voll versetzten Beschwörern tut sie es (63 statt 99 %). Er hält diese eine Lage jetzt als eigene Behauptung fest und verlangt die Aussage zusätzlich für die gebaute Regel `plugin_narrow`, dazu neu den Vergleich der Vorläufe.
+Die Spalte „guard“ entfiel: Sie unterschied sich nur durch den Vorlauf. V4 bleibt verworfen, mit neuem Grund: Bei zwei Beschwörern deckt sie 35,9 statt 42,5 % des eigenen Schadens.
+
+*Vorhersage:* `DefenseTrace.log`, „own group buff: …“ endet bei jedem Einsatz durch RSR auf „no other standing“ (`own-group-buff-over-no-other`). Eine Restzeit in der Zeile ist ein Tastendruck von Hand, ein selbst höher gestellter Vorlauf oder widerlegt die Regel. Im ACT-Mitschnitt folgt derselbe Buff eines zweiten Spielers mit diesem Build nie vor dem Ende des ersten.
+
+*Bleibt:* Drücken zwei, bevor die Aktion des anderen sie erreicht, geht eine Ladung verloren.
+
+*Prüfgrad:* Code, Modell mit Selbsttest, Build; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
@@ -44430,3 +44451,4 @@ geben den Stand vom 14.10.2026 wieder.
 | C298 | Ein Treffer, den die Barriere ganz schluckt, zählt nicht zur Trefferserie, weil er die Glocke nicht auslöst (A1281) | Widerrufen in A1570: Er löst sie nicht aus, aber die Serie ist um einen Treffer weiter; ohne ihn fiel die Glocke in beendete Serien, und gelernte Abstände verdoppelten sich | A1570 |
 | C299 | Heilzauber auf die Vorausschau kosten einen Zauber je rund 9 Minuten (A1206, Konzept 07) | Widerrufen in A1572: Die Zählung ließ Regena aus; gemessen am 24.12.2026 ist es einer je 33 s Kampf | A1572 |
 | C300 | Zwei Gleißende Scheine in derselben Gruppe binnen Sekunden erklärt gleichzeitiges Drücken nur unter einer Sekunde (A1578) | Widerrufen in A1579: Bis der Buff des anderen in der Statusliste steht, vergehen 0,8 bis 2,0 s, und so lange sperrt nichts | A1579 |
+| C301 | RSR zündet Gleißender Schein frühestens rund 12 s nach dem eines anderen (Konzept 12, A1579) | Widerrufen in A1581: Der Code gab bei höchstens 5 s Restzeit frei, also ab rund 15 s; seit A1581 erst nach dem Ablauf | A1581 |

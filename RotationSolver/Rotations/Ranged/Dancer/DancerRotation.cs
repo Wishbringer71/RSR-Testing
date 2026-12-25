@@ -411,7 +411,7 @@ public partial class DancerRotation
 	static partial void ModifyTechnicalStepPvE(ref ActionSetting setting)
 	{
 		//setting.StatusNeed = [StatusID.StandardFinish];
-		setting.ActionCheck = () => HasStandardFinish && DanceMayBegin;
+		setting.ActionCheck = () => HasStandardFinish && TechnicalDanceMayBegin;
 		setting.UnlockedByQuestID = 68790;
 	}
 

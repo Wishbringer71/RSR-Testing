@@ -381,11 +381,17 @@ public readonly partial struct ActionBasicInfo
 			return known;
 		}
 
-		var setting = _action.Setting;
-		var buff = AnyRaises(setting.StatusProvide, false) || AnyRaises(setting.TargetStatusProvide, true)
-			|| ActionTooltip.RaisesDamage(AdjustedID);
+		var buff = GivesDamageBuff(_action.Setting) || ActionTooltip.RaisesDamage(AdjustedID);
 		_ownDamageBuff[AdjustedID] = buff;
 		return buff;
+	}
+
+	/// <summary>
+	/// Whether a status in <paramref name="setting"/> raises the damage of the one who carries it, or the damage the target takes.
+	/// </summary>
+	internal static bool GivesDamageBuff(ActionSetting setting)
+	{
+		return AnyRaises(setting.StatusProvide, false) || AnyRaises(setting.TargetStatusProvide, true);
 
 		static bool AnyRaises(StatusID[]? statuses, bool onEnemy)
 		{

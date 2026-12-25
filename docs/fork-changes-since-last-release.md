@@ -22,6 +22,12 @@ What this release changes in the fight. For the whole distance from upstream, se
 - **Learned area damage gets confirmed sooner.** One member with Vulnerability Up made the whole hit count as unreliable,
   so RSR kept spending party mitigation on small attacks and kept figures that were too high. The members without
   the debuff now give the reliable figure. The highest hit still counts for protection.
+- **Group damage buffs no longer overwrite each other.** A second Searing Light, Battle Litany, Brotherhood, Divination,
+  Chain Stratagem or any other raid buff replaces the one already running. RSR used to press it up to five seconds before
+  the first one ended, and did not see a buff another player had pressed a moment ago. It now waits until the running one is
+  gone. Embolden and Starry Muse did not notice a second player's buff at all; now they do. Technical Step waits so that its
+  finish lands after another dancer's. The setting "GCDs left on the DoT or status when it is reapplied" starts at 0 for
+  these actions; a value you changed yourself stays. Mitigation keeps its overlap, so no gap opens in front of a hit.
 
 ## Summoner
 - **Energy Drain no longer sits ready for most of a minute.** RSR used Energy Drain and Energy Siphon only while a big summon

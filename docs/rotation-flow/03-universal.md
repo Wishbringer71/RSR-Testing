@@ -7045,7 +7045,7 @@ spielgeschehen reagieren und sich im kampf anpassen“. *Einordnung:* Vorgabe (F
 | ebenso | Eine Fläche zählt nur Gegner, die den Treffer erleben | „K5 – Mehrere Ziele: wer noch lebt, wenn der Treffer ankommt“ | 19 Mitschnitte vom 19.11.2026 | Holy-Würfe mit weniger als drei Getroffenen nach einem Tod in den 3 s davor (*Vorhersage* dort) |
 | ebenso | Was ein Job zwischen zwei Rudeln und für ein Fenster vorbereiten kann, nutzt seine Rotation | „K6 – Aufbauende Abläufe je Job“ | Wirktexte aller Jobs (A978) | je Job bei ihm in Konzept 01 |
 | ebenso (A380, A733) | Ein Kanal, den eine weitere Aktion beendet, endet nicht durch RSRs nächste Aktion, solange er nützt; ein Sicherheitsweg und seine Folgeaktion gehen durch | „Kanäle halten, solange sie nützen“ | Wirktexte der Kanäle | Spurzeile `DefenseTrace.log` am Ende des Kanals (Dauer, letzte Aktion, Bewegung) |
-| Einstellungstext „Number of GCDs before the DOT/Status effect is reapplied" (A166) | Ein Verbraucher mit Statusbedingung geht, solange sein Status bis zum Losgehen liegt | „Die Statusbedingung: Der Status muss bis zum Losgehen liegen“ | Review A166, A167 | ACT-Mitschnitt: Zeile 30 (Status ab) vor der Zeile 21 eines Verbrauchers, der den Status braucht |
+| Einstellungstext „GCDs left on the DoT or status when it is reapplied" (A166) | Ein Verbraucher mit Statusbedingung geht, solange sein Status bis zum Losgehen liegt | „Die Statusbedingung: Der Status muss bis zum Losgehen liegen“ | Review A166, A167 | ACT-Mitschnitt: Zeile 30 (Status ab) vor der Zeile 21 eines Verbrauchers, der den Status braucht |
 | ebenso | Ein wartender Verbraucher fällt in der letzten Gelegenheit vor dem Ende seines Fensters | „Rückfälle vor Ablauf“ | Rechnung aus GCD-Restzeit, GCD-Länge und Wirkzeit | ACT-Mitschnitt: Zeile 30 eines Fensters (etwa Hypercharged beim Maschinisten) ohne die Zeile 21 seines Verbrauchers davor |
 | ebenso (A413) | Die letzte Waffenfertigkeit auf einem Ziel ist erkannt, wenn die nächste erst nach seinem Tod oder dem Beginn einer vorhergesagten Pause beginnen könnte | „Der letzte Schlag auf ein Ziel“ | `GetCorrectedTTK`, Zeitleiste von BossModReborn | ACT-Mitschnitt: beim Monk die letzte eigene Zeile 21 auf ein Ziel vor dessen Zeile 25, ob es Six-sided Star war, und ob danach noch eine Waffenfertigkeit auf es fiel |
 | ebenso (A591) | Eine Aktion mit Laufzeit fällt nur, solange die Gruppe sie überlebt | „Das Ende der Gruppe“ | Rechnung gegen den Mittelwert (Boss und vier Adds: 64 s statt 300 s) | ACT-Mitschnitt: Zeile 21 einer Aktion mit Laufzeit und die Zeile 25 des letzten Gegners der Gruppe; Abstand gegen die Laufzeit |
@@ -7268,7 +7268,7 @@ an ist: ab Werk an und ohne Schalter in der Oberfläche, eine abgeleitete Rotati
 Schalter gehört zur öffentlichen Schnittstelle des Pakets und steht wie bei Upstream (A434).
 
 **Warum so:** Eine solche Aktion ist nicht gesperrt, sobald ihr Status in `StatusRefreshGcdCount` GCDs (ab Werk 2, rund
-5 s) endet (A166). Die Einstellung heißt in der Oberfläche „Number of GCDs before the DOT/Status effect is reapplied"
+5 s; bei Gruppen-Schadensbuffs 0) endet (A166). Die Einstellung heißt in der Oberfläche „GCDs left on the DoT or status when it is reapplied"
 und erscheint nur bei Aktionen, die einen Status vergeben; ihr Text bindet, und er spricht vom Erneuern, nicht vom
 Verbrauchen. Eingeführt hatte die Verwendung auf der Bedarfsseite Upstream-Commit `dc067e0d3` (April 2025,
 „for better status determination"); vorher lag die Grenze bei 0. Im Kampf war damit jeder Proc-Verbraucher aller Jobs in
@@ -7295,6 +7295,55 @@ Horizont wie bei jedem anderen Ziel (`StatusRefreshGcdCount`) und dieselbe Oberg
 - *Nur der gegebene Status zählt, nicht der verlangte:* `TargetStatusNeed` beschreibt, was ein fremdes Ziel tragen soll; nennt eine Rotation dich, hat sie das
   schon entschieden (PvP-Aquaveil, The Warden's Paean).
 - *Wer erneuern will,* sagt es mit `skipStatusProvideCheck`, wie der Tankbuster-Plan.
+
+### Ein Gruppen-Schadensbuff wartet, bis der laufende ganz abgelaufen ist
+
+**Stufe „alle“.** Legen zwei Spieler denselben Schadensbuff auf die Gruppe oder den Gegner, ersetzt der zweite den ersten; die Restzeit des ersten
+ist verloren. Seine Vorgabe (25.12.2026): „jede einzelne überschnittene sekunde ist eine zuviel“. RSR drückt einen solchen Buff deshalb erst,
+wenn der eines anderen auf null steht. Der allgemeine Vorlauf von `StatusRefreshGcdCount` = 2 GCDs (höchstens 5 s bei 2,5 s GCD) gilt hier nicht.
+
+| Vorgabe | prüfbares Kriterium | Messweg |
+|---|---|---|
+| Keine überschnittene Sekunde bei Gleißender Schein und jedem gleichartigen Buff (seine Vorgabe; die Ausdehnung auf alle Jobs folgt aus „Universell zuerst“) | Beim Druck von RSR hat derselbe Buff eines anderen keine Restzeit und ist nicht unterwegs | `DefenseTrace.log`, Zeile „own group buff: …“; ACT, Zeilen 21/22 und 26 |
+
+- *Für welche Aktionen:* Der gegebene Status erhöht nach seinem Text den Schaden der Gruppe oder den erlittenen des Gegners, die Aktion prüft auch fremde
+  Status (`StatusFromSelf = false`), und sie ist kein GCD. Das sind Searing Light, Arcane Circle, Brotherhood, Battle Litany, Battle Voice, Radiant
+  Finale, Divination, Embolden, Starry Muse, Chain Stratagem, Mug und Dokumori, dazu in Sonderinhalten Aktionen wie Mesmerize. Gelesen
+  wird der englische Statustext (`RaisesDamageDealt`, `RaisesDamageTaken`), keine Liste.
+- *Als Voreinstellung, nicht als feste Sperre:* Der Schieber „GCDs left on the DoT or status when it is reapplied“ bindet nach seinem Text. Die Voreinstellung
+  dieser Aktionen ist 0, der Schieber beginnt bei 0. Wer seinen Wert nie verändert hat, bekommt die neue; ein eigener Wert bleibt.
+- *Was unterwegs ist, zählt schon:* Der Einsatz eines anderen erreicht den Client als Aktion, der Status steht erst 0,8 bis 2,0 s später in der Liste (Median 1,3 s,
+  3.105 Empfänger in zehn Mitschnitten vom Dezember 2026). RSR merkt sich deshalb je Ziel und Status, was eine fremde Aktion gerade gelegt hat, für einen GCD
+  (`ArrivingStatuses`). Das gilt für *jede* Aktion mit `StatusFromSelf = false`, auch für Minderungen: Zwei Barden legen sonst Troubadour übereinander, und
+  dem nächsten Treffer fehlt eine.
+- *Nur diese Sperre liest es.* `HasStatus` und `StatusTime` sehen den ankommenden Status nicht: Sonst fiele etwa Necrotize, bevor der Buff wirkt.
+- *Embolden und Starry Muse:* Beide nannten den Status, den die anderen tragen, nicht (Embolden 1297, der Wirkende trägt 1239; Starry Muse 3685). Der Buff eines zweiten Rotmagiers
+  oder Piktomanten war für RSR unsichtbar und wurde in voller Länge überschrieben. Beide stehen jetzt in `StatusProvide`.
+- *Technical Step:* Der Buff kommt erst mit dem Finale, 5,5 s nach dem Druck („Der Tanz“ unter K1). Der Tanz beginnt, wenn ein fremdes Technical
+  Finish spätestens mit seinem Ende abläuft, und nicht, solange ein anderes Mitglied Technical Step tanzt oder sein Finale unterwegs ist. Solange der Tanz wartet, hält RSR Last Dance
+  nicht zurück: Er liefe sonst aus und fällt so in den fremden Buff. Standard Finish betrifft es nicht:
+  Es erreicht nur den Tänzer und seinen Partner und wird im Takt erneuert.
+- *Minderungen und Barrieren behalten den Vorlauf:* In einer Lücke kann der Treffer fallen, und Sicherheit geht vor Schaden.
+- *GCDs behalten ihn:* Sie halten ihren Status dauernd; Warten risse dort eine Lücke.
+- *Tastendruck von Hand:* geht ohne diese Sperre, weil der Spieler ihn will.
+
+**Bilanz.** *Stärken:* Die Buffs folgen ohne Überschneidung aufeinander, getrennt nur durch die 0,8 bis 2,0 s bis zur Ankunft; drei um 30 s versetzte Beschwörer decken 50 statt 42 % der Zeit und 52 statt 44 % des eigenen
+Schadens (`searing_light_coverage.py`). *Schwächen:* Der zweite Buff kommt bis zu 5 s später, der eigene Takt rückt mit. Bei zwei bis vier
+Beschwörern kostet das in keiner gerechneten Lage etwas; bei fünf, die um 10 s versetzt sind, 6 Punkte des eigenen Schadens, bei 20 bis 60 s Versatz bringt es
+10 bis 11. *Chancen:* Dieselbe Regel bei zwei Spielern mit diesem Build verteilt die Einsätze von selbst. *Bedrohungen:* Drücken beide, bevor die Aktion des
+anderen sie erreicht, geht eine Ladung verloren; das trägt nur die Laufzeit über den Server. Ein Status, der angekündigt war und nicht haftet, kostet höchstens einen GCD Warten.
+
+**Verworfen:** (0) *Vorlauf von zwei GCDs lassen* – verliert je Einsatz bis zu 5 s Buff, genau seine Meldung. (a) *Vorlauf um die Laufzeit des Status (0,8 s)* – füllte die Lücke zwischen
+Druck und Wirkung, überschneidet aber, sobald der Status schneller ankommt. (b) *Feste Sperre am Schieber vorbei* – sein Text verspricht die Wahl. (c) *Eine Liste der
+Buffs* – veraltet mit jedem Patch. (d) *Den ankommenden Status in `ApplyStatus` eintragen* – jede Frage „steht der Buff?“ sähe ihn vor seiner Wirkung. (e) *Warten auch auf andere, nicht gleiche Buffs* – die stapeln und sollen
+zusammenfallen. (f) *Vorrang für einen der beiden, falls sie im selben Augenblick drücken* – das kam in 2 von 23 Paaren vor; der Nachrangige verschöbe seinen Buff aber jedes Mal um einen Einschiebeplatz oder GCD, und wer versetzt drückt, träfe sich dann neu.
+
+**Falsifikation.** *Kein Defekt?* Widerlegt durch seine Beobachtung: Der zweite Buff kam rund 5 s vor dem Ende des ersten, genau an der Grenze des Vorlaufs. *Option falsch?* Dass Warten die Ladung verschenkt,
+widerlegt das Modell bis vier Beschwörer. *Ausgeliefert, und nichts ändert sich?* Gespeicherte Einstellungen tragen den alten Wert 2; ohne Übernahme der neuen Voreinstellung bliebe er stehen. `BaseAction.Config` zieht jeden Wert nach, der
+der früheren Voreinstellung gleicht.
+
+**Tragende Annahme:** Der zweite gleiche Buff ersetzt den ersten. Für Searing Light ist das belegt: In seinem Mitschnitt vom 25.12.2026 endete der Buff des ersten Beschwörers viermal im
+selben Augenblick, in dem der zweite wirkte, mit bis zu 18 s Rest. Für die übrigen folgt es aus derselben Bauart [Schätzung: ein Status gleicher Id steht je Träger einmal]. Stapelte einer, kostete das Warten bis zu 20 s Buff. Lauf: ACT-Mitschnitt mit zwei gleichen anderen Jobs.
 
 ### Rückfälle vor Ablauf
 

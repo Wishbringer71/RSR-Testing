@@ -33,5 +33,12 @@
   "kind": "each",
   "situation": "action timing over the fight: .*answered without a request seen",
   "match": "; 0 answered without a request seen"
+ },
+ {
+  "id": "own-group-buff-over-no-other",
+  "archive": "A1581",
+  "kind": "each",
+  "situation": "own group buff: ",
+  "match": " - no other standing"
  }
 ]

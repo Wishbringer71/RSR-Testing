@@ -444,7 +444,8 @@ public partial struct ActionTargetInfo(IBaseAction action)
 		var setting = action.Setting;
 		return Service.Config.UseDotTickTiming && setting.Dot != null
 			? DotPlanner.ShouldApply(action, battleChara)
-			: battleChara.WillStatusEndGCD(action.Config.StatusRefreshGcdCount, 0, setting.StatusFromSelf, setting.TargetStatusProvide);
+			: !ArrivingStatuses.Blocks(setting.StatusFromSelf, battleChara, setting.TargetStatusProvide)
+				&& battleChara.WillStatusEndGCD(action.Config.StatusRefreshGcdCount, 0, setting.StatusFromSelf, setting.TargetStatusProvide);
 	}
 
 	private readonly bool CheckResistance(IBattleChara battleChara, float range)

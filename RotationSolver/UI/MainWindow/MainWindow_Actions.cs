@@ -264,9 +264,9 @@ public partial class MainWindow
 					{
 						int StatusRefreshGcdCount = config.StatusRefreshGcdCount;
 						if (M3Widgets.RowDragInt($"{UiString.ConfigWindow_Actions_GcdCount.GetDescription()}##{a}",
-							ref StatusRefreshGcdCount, 1, 10))
+							ref StatusRefreshGcdCount, 0, 10))
 						{
-							config.StatusRefreshGcdCount = (byte)Math.Clamp(StatusRefreshGcdCount, 1, byte.MaxValue);
+							config.StatusRefreshGcdCount = (byte)Math.Clamp(StatusRefreshGcdCount, 0, byte.MaxValue);
 						}
 					}
 				}

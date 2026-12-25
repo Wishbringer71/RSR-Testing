@@ -653,7 +653,8 @@ public partial class PictomancerRotation
 	{
 		setting.ActionCheck = () => StarryMusePvEReady && InCombat;
 		//setting.ActionCheck = () => isStarryMuseReady && InCombat;
-		setting.StatusProvide = [StatusID.Starstruck, StatusID.SubtractiveSpectrum, StatusID.Inspiration, StatusID.Hyperphantasia, StatusID.RainbowBright];
+		// Starry Muse itself is what the others carry: without it another Pictomancer's buff went unseen.
+		setting.StatusProvide = [StatusID.StarryMuse, StatusID.Starstruck, StatusID.SubtractiveSpectrum, StatusID.Inspiration, StatusID.Hyperphantasia, StatusID.RainbowBright];
 		setting.StatusFromSelf = false;
 		setting.TargetType = TargetType.Self;
 		setting.CreateConfig = () => new ActionConfig()
