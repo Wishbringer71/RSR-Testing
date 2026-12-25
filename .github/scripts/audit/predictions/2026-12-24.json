@@ -40,5 +40,12 @@
   "kind": "each",
   "situation": "own group buff: ",
   "match": " - no other standing"
+ },
+ {
+  "id": "reported-damage-no-exception",
+  "archive": "A1582",
+  "kind": "each",
+  "situation": "exception: ",
+  "match": "^(?!.*ReportedDamage)"
  }
 ]

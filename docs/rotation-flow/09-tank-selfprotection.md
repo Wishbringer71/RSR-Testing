@@ -1325,6 +1325,10 @@ Notschwelle „Use invulnerability below this HP" bleiben, wie sie sind.
   `TargetConfirmed`, sobald das Ergebnis eintrifft; ClientStructs 0adb2e5, 06.11.2026, Werkzeugquelle). RSR liest dort
   die Einträge auf dem Spieler und auf jedem Gruppenmitglied (`ReportedDamage`): Schaden, geblockter und parierter Schaden, nicht der auf die Quelle
   zurückfallende Teil; große Werte wie ECommons (`Damage`, mit dem Multiplikator).
+- *Mehrere Treffer einer Aktion auf dasselbe Mitglied zählen einzeln:* Sie tragen dieselbe Sequenz und unterscheiden sich nur in ihrem Platz in der Aktion (`TargetIndex`);
+  jeder wird für sich bestätigt und zugefügt. Ein Eintrag ist deshalb Sequenz und Platz. Nach der Sequenz allein zählte nur der erste Treffer, und im Augenblick seines Zufügens
+  brach die Erfassung des Frames ab. Gemessen: 196 von 67.800 Meldungen gegnerischer Aktionen auf Spieler (Mitschnitte vom Dezember 2026), 59 Aktionen, meist zwei, bis zu vier
+  Treffer; Beispiel: drei Treffer mit 1.239, 1.180 und 1.202 LP, zugefügt nach 0,80, 0,94 und 1,07 s. Was die Barriere von so einer Aktion auffing, liest `AbsorbedDamage` erst, wenn alle ihre Treffer bestätigt sind.
 - *Die Meldung nennt den Schaden nach Abzug der Barriere:* An 4.765 Treffern auf Mitglieder mit laufender Barriere
   (26 Mitschnitte, 01.–22.12.2026) fielen beim Zufügen in 4.580 die LP allein um den gemeldeten Wert, in 34 LP und Barriere
   zusammen; ein Treffer, den die Barriere ganz fängt, ist mit null gemeldet (6.541 von 7.031

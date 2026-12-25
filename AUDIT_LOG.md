@@ -43996,6 +43996,31 @@ Die Spalte „guard“ entfiel: Sie unterschied sich nur durch den Vorlauf. V4 b
 
 *Prüfgrad:* Code, Modell mit Selbsttest, Build; im Spiel nicht beobachtet.
 
+### A1582 · Upload vom 25.12.2026: Gleißender Schein zu dritt, Mehrfachtreffer, HoT-Erneuerung (25.12.2026)
+
+*Anlass:* ACT-Mitschnitt und Plugin-Ordner (Build f22a744f8, vor A1581); dazu seine Frage, warum ein HoT rund 3 s vor seinem Ablauf erneuert wird.
+
+*Gleißender Schein:* Zwei Beschwörer in einer Dreiergruppe mit 21 eigenen Einsätzen. Sechsmal folgte einer dem des anderen binnen 25 s: einmal im selben Augenblick, einmal nach 2,09 s (vor der Ankunft des Status), dreimal nach 15,36, 16,08
+und 16,33 s (im alten Vorlauf, der letzte von ihm), einmal nach 21,47 s, also sauber. Viermal endete der erste Buff im Augenblick des zweiten: Er wird ersetzt. Verloren rund 50 s Buff. A1581 behebt vier der fünf Fälle; der gleichzeitige bleibt.
+
+*Defekt, behoben:* `KeyNotFoundException` in `ReportedDamage`. Eine Aktion, die ein Mitglied mehrmals trifft, führt der Client je Treffer als eigenen Eintrag mit derselben Sequenz und eigenem `TargetIndex` (Läuferschnitt #38746: drei Treffer, drei Bestätigungen nach 0,80 bis
+1,07 s). RSR führte sie nach der Sequenz allein: Nur der erste Treffer zählte als ausstehend, und beim Zufügen brach das Lesen des Frames ab. Gemessen an den Mitschnitten vom Dezember: 196 von 67.800 Meldungen, 59 Aktionen. Schlüssel ist jetzt Sequenz und Platz; `StateOf` meldet
+eine Aktion erst als bestätigt, wenn alle ihre Treffer es sind, sonst läse `AbsorbedDamage` die Barriere nach dem ersten.
+
+*HoT-Erneuerung* (31 Mitschnitte, 02. bis 25.12.2026): 589 von 2.036 eigenen Regena-Einsätzen lösten eine laufende ab, bis auf zwei mit weniger als 4 s Rest; Medica II und III nie (0 von 1.463). Ursache ist derselbe Vorlauf von zwei GCDs. Konzept 07 lässt den nächsten HoT nach dem Ablauf
+kommen; im TODO.
+
+*Außerdem gefunden, im TODO:* 4 von 21 eigenen Scheinen fielen 4,1 bis 7,5 s vor der Beschwörung, zwei davon kurz nach einem am Kampfbeginn beschworenen Primal.
+
+*Übrige Auswertung:* 53 Kämpfe als Weißmagier, Schnitter und Beschwörer; Vorhersagen: kein FAIL. Gelernte Tabellen: Flächen und Trefferserien unverändert, vier neue Tankbuster, ungemindert zwischen 36 und 39 %. Neun Tode von Spielern, keiner seiner.
+
+*Quellen:* lalalazy 972de6c9f übernimmt Upstreams Ladungskorrektur eac3a8889 wortgleich (hier seit A1580), Dalamud 0c2e1b818 ändert Einstellungsfenster und die Sichtbarkeit von Einträgen der Serverleiste, t3knical/DalamudPlugins nur Zähler, Splatoon f1b2d94cd
+bringt Zeichenskripte; nichts davon ändert RSR.
+
+*Vorhersage:* In `DefenseTrace.log` steht keine Ausnahme aus `ReportedDamage` (`reported-damage-no-exception`).
+
+*Prüfgrad:* an Mitschnitt und Spur belegt, Build und Prüfungen; die Behebung im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

@@ -1021,8 +1021,8 @@ zu den Vorgabewerten und der Filterung nach Statusquelle.
 Glimmer für 30 s bei der eigenen Ausführung; die großen Beschwörungen haben 60 s Abklingzeit (bei 2,50 s GCD; mit dem
 Zaubertempo kürzer, „Die Zeitstruktur“). Die gemeinsame Abklingzeit und der GCD der Beschwörungen stehen in der
 Action-Tabelle (xivapi). Die Reihenfolge Solar Bahamut, dann Bahamut oder Phoenix im Wechsel, nennt The Balance. Dass
-ein zweiter Searing Light überschreibt statt zu stapeln, ist die Angabe des Auftraggebers; eine schriftliche Quelle
-dafür ist nicht gefunden.
+ein zweiter Searing Light überschreibt statt zu stapeln, ist die Angabe des Auftraggebers und am Spiel gemessen: Viermal endete der erste Buff in dem Augenblick, in dem der zweite
+eines anderen Beschwörers kam (Mitschnitt vom 25.12.2026, A1582). Eine schriftliche Quelle dafür ist nicht gefunden.
 
 **Die Abdeckungszahlen sind eine Messung am Modell, keine am Spiel** (`.github/scripts/audit/searing_light_coverage.py`,
 mit Selbsttest; wann es läuft: Konzept 24, „Kosten der CI“). Das Modell:

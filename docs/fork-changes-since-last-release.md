@@ -28,6 +28,9 @@ What this release changes in the fight. For the whole distance from upstream, se
   gone. Embolden and Starry Muse did not notice a second player's buff at all; now they do. Technical Step waits so that its
   finish lands after another dancer's. The setting "GCDs left on the DoT or status when it is reapplied" starts at 0 for
   these actions; a value you changed yourself stays. Mitigation keeps its overlap, so no gap opens in front of a hit.
+- **Attacks that hit you several times at once are counted in full.** RSR reads damage the game has announced but not yet
+  applied, to react to a deadly hit in time. When one attack struck the same character two or three times, only the first
+  hit counted. All of them do now, for tank invulnerabilities and for healing.
 
 ## Summoner
 - **Energy Drain no longer sits ready for most of a minute.** RSR used Energy Drain and Energy Siphon only while a big summon
