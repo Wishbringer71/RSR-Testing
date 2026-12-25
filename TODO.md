@@ -166,6 +166,11 @@ Messzeile. Konzept 03, „Bereit, aber nicht genutzt“.
 Unter Unlimited, Earthen Accord und Resonant ist unbelegt, ob das Spiel Aktionen annimmt, die RSR dann zurückhält.
 Auflösung: ein Mitschnitt mit einem der drei Status. Konzept 03, „Status, die die eigenen Aktionen sperren“.
 
+- **Gleißender Schein kurz nach dem eines anderen** (seine Meldung, 25.12.2026). *Im Kampf:* Zwei Beschwörer mit seinem Build zündeten wenige
+  Sekunden nacheinander; in derselben Gruppe ist der zweite Buff bis auf diese Sekunden verloren. Am Code gibt es dafür keinen
+  automatischen Weg, solange der erste Buff auf dem zweiten steht. *Auflösung:* der ACT-Mitschnitt dieses Kampfes: Stand der Buff (Status 2703) des ersten auf
+  dem zweiten, als er zündete? Nein: kein Defekt. Ja: `DefenseTrace.log` und Einstellung der Aktion beim anderen Spieler. *Konzept:* 12, „Der Schutz gegen Überschreiben“.
+
 - **Lumina: `ExtractText` veraltet** (A971). *Im Kampf:* nichts; der Build bricht an jeder Stelle, die `ExtractText` ruft, sobald Dalamud die
   Lumina-Fassung ab 88c106d (24.11.2026) liefert, und ohne Build kein Plugin. *Auflösung:* mit dieser Dalamud-Fassung
   auf `ToString()` umstellen, im selben Build gegen eine Stichprobe von Texten mit Makros geprüft. *Konzept:* 24.

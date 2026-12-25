@@ -455,6 +455,21 @@ billigen. **Er ist das einzige Abstimmungsmittel zwischen Clients, die einander 
 Erweiterung des Zündfensters ist nur deshalb ungefährlich, weil er dahinter steht: Mehr Gelegenheiten
 führen nicht zu mehr Überschreibungen, sondern zu mehr genutzten Lücken.
 
+**Wann trotzdem zwei Buffs binnen Sekunden fallen.** Seine Meldung vom 25.12.2026: Ein anderer Spieler mit seinem Build zündete
+wenige Sekunden nach ihm. Die Sperre liest den Buff am eigenen Körper; sie hält nur, wenn er dort steht:
+- *Andere Allianzgruppe:* Searing Light erreicht nur die eigene Gruppe, gleich wie nah der andere steht. Der zweite trägt den Buff dann nicht, und
+  seine Zündung ist richtig, weil seine Gruppe sonst keinen hätte. In zehn seiner Mitschnitte vom Dezember 2026 liegen 85 Paare
+  verschiedener Beschwörer unter 19 s auseinander. In 68 hatte der erste Buff den zweiten nicht erreicht, obwohl beide höchstens 30 y voneinander standen.
+- *Gleiche Gruppe, aber beim ersten Einsatz tot oder weiter als 30 y entfernt:* wie oben, der Buff steht nicht auf ihm.
+- *Von Hand gedrückt:* Ein Tastendruck, auch ein abgefangener („Intercept your action presses“), geht ohne die Sperre, weil der Spieler ihn will.
+- *Einstellung der Aktion geändert:* Prüfung des Status aus oder mehr als 2 GCDs vor dem Ablauf erlaubt.
+- *Im selben Augenblick:* Drücken beide, bevor der Buff des anderen angekommen ist, geht einer verloren; das trägt unter
+  einer Sekunde, nicht mehrere.
+
+In 16 der 85 Paare stand der Buff des ersten auf dem zweiten, eines fiel gleichzeitig. Sein eigener Beschwörer war an keinem beteiligt,
+und mit welchem Werkzeug die anderen spielten, zeigt kein Mitschnitt. Steht der Buff und ist die Einstellung ab Werk, zündet RSR
+frühestens rund 12 s nach dem ersten. *Offen:* welcher Fall seine Meldung war (TODO, „Gleißender Schein kurz nach dem eines anderen“).
+
 ### Code-Stellen und Betroffene
 
 | Ort | Was dort steht |

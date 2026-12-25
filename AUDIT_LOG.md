@@ -43930,6 +43930,20 @@ abgelaufen ist; das wäre höchstens ein Verlust. Upstreams Stelle, ohne Wirkung
 
 *Prüfgrad:* gelesen, 80 Prüfschritte, Compile, Statusvergaben an Mitschnitten. Selbstkontrolle, kein unabhängiger Prüfer.
 
+### A1578 · Seine Meldung: Gleißender Schein eines zweiten Beschwörers wenige Sekunden nach seinem (25.12.2026)
+
+*Meldung:* Ein anderer Nutzer seines Builds zündete Gleißender Schein ein paar Sekunden nach ihm; das sollte nicht möglich sein.
+
+*Am Code:* `ModifySearingLightPvE` sperrt mit `StatusFromSelf = false` jeden Einsatz, solange der Buff eines beliebigen Beschwörers auf dem Spieler steht und noch mehr als 2 GCDs
+und den Rest des laufenden hält. `SMN_Reborn` und `ChurinSMN` fragen beide `CanUse` ohne Ausnahme. Ohne die Sperre geht nur ein Tastendruck des Spielers.
+
+*Gemessen* (zehn Mitschnitte vom Dezember 2026, Zeilen 21, 22 und 26, Status 2703): 85 Paare verschiedener Beschwörer unter 19 s Abstand. In 68 traf der erste Einsatz den zweiten Beschwörer nicht, alle höchstens 30 y
+entfernt, also in einer anderen Gruppe der Allianz. In 16 stand der Buff, eines fiel gleichzeitig. An keinem war sein eigener Beschwörer beteiligt; das Werkzeug der anderen ist unbekannt.
+
+*Ergebnis:* In derselben Gruppe mit stehendem Buff gibt es keinen automatischen Weg; über Allianzgruppen hinweg ist der zweite Einsatz richtig. Welcher Fall seine Meldung war, ist offen (TODO).
+
+*Prüfgrad:* statisch und an Mitschnitten; der gemeldete Kampf liegt nicht vor. Kein Code geändert.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
