@@ -12,6 +12,10 @@ public readonly partial struct ActionCooldownInfo
 
 	// Set at the start of CooldownCheck and by each named refusal.
 
+	// Seconds until every charge the player's synced level has is back. The game's recast also counts the charges of the levels
+	// above it, which never come there; with them a charge ready since long reads as one still missing.
+	private float RemainToFull => RecastTimeRemain - ((FullCharges - MaxCharges) * RecastTimeOneChargeRaw);
+
 	private static bool RefuseCooldown(string part)
 	{
 		CooldownRefusal = part;
@@ -36,7 +40,7 @@ public readonly partial struct ActionCooldownInfo
 		}
 
 		var ttk = target.GetCorrectedTTK();
-		if (float.IsNaN(ttk) || ttk >= RecastTimeRemain || OwnWindows.OpensBefore(ttk, out var burstIn))
+		if (float.IsNaN(ttk) || ttk >= RemainToFull || OwnWindows.OpensBefore(ttk, out var burstIn))
 		{
 			return false;
 		}
@@ -57,7 +61,7 @@ public readonly partial struct ActionCooldownInfo
 		{
 			_fightEndTraced[id] = fight;
 			DefenseTrace.Line($"fight end: {_action.Info.Name} charges released - the boss falls in {ttk:F1} s, before they cap "
-				+ $"in {RecastTimeRemain:F1} s and before the burst ({(float.IsNaN(burstIn) ? "unknown" : $"{burstIn:F0} s")})");
+				+ $"in {RemainToFull:F1} s and before the burst ({(float.IsNaN(burstIn) ? "unknown" : $"{burstIn:F0} s")})");
 		}
 
 		return true;

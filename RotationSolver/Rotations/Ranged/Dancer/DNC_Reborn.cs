@@ -462,6 +462,11 @@ public sealed partial class DNC_Reborn : DancerRotation
 			return true;
 		}
 
+		if (HasLastDance && shouldUseLastDance && Esprit > 90)
+		{
+			return false;
+		}
+
 		// Check for hostiles in range and technical step conditions
 		if (!HasHostilesInRange && !DanceFitsThePause)
 		{
@@ -528,7 +533,7 @@ public sealed partial class DNC_Reborn : DancerRotation
 		// Check for Standard Step if targets are in range or status is about to end.
 		if (HasStandardStep && CompletedSteps == 2 &&
 			(areDanceTargetsInRange || StatusHelper.PlayerWillStatusEnd(1f, true, StatusID.StandardStep)) &&
-			DoubleStandardFinishPvE.CanUse(out act, skipAoeCheck: true))
+			DoubleStandardFinishPvE.CanUse(out act, skipAoeCheck: true, skipStatusProvideCheck: true))
 		{
 			return true;
 		}

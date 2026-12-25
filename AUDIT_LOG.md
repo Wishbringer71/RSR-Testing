@@ -43959,6 +43959,22 @@ vier nach über 15 s.
 
 *Prüfgrad:* statisch und an Mitschnitten; der gemeldete Kampf liegt nicht vor. Kein Code geändert.
 
+### A1580 · Upstream 7.5.8.32: Aktionen unter der Höchststufe, Ladungen in heruntergestuften Inhalten (25.12.2026)
+
+*Commits:* 8745ec786, f5501d847 (7.5.8.31), eac3a8889 (7.5.8.32). `main` gemergt und gepusht (8415a11f3), dann hier. Konflikte in sechs Dateien.
+
+*Je Änderung, im Kampf und gegen den Fork:*
+- *Ladungen:* In einem Inhalt, dessen Stufe der Aktion weniger Ladungen gibt als Stufe 100, zählt die Abklingzeit des Spiels die fehlenden mit. RSR hielt dort eine Ladung zurück, obwohl alle voll waren.
+  Übernommen und mit der Freigabe zum Kampfende (K2, A916) verbunden, die denselben Fehler trug (`RemainToFull`).
+- *Rotmagier unter Stufe 88:* Acceleration geht auf Abklingzeit statt auf Embolden zu warten. Übernommen: 55 s gegen 120 s, das Warten kostete jeden zweiten Einsatz.
+- *Revolverklinge:* Danger Zone hängt nur noch an No Mercy, No Mercy zwischen Stufe 60 und 99 an Gnashing Fang mit einer Kartusche. Übernommen; der Fork wartet dabei nur auf ein No Mercy, das RSR auch drückt.
+- *Tänzer:* Das Finale des Standard Step geht auch, wenn Last Dance noch bereitsteht; vorher blieb der Tanz stehen, bis Last Dance ablief. Kein neuer Standard Step mit Last Dance und mehr als 90 Esprit. Übernommen.
+- *Paladin:* Fight or Flight zählt Rage of Halone wie Royal Authority; *Dragoon:* Life Surge auch auf Full Thrust und ohne Lance Charge. Übernommen, wirkt nur unter der Höchststufe.
+- *Dragoon, Mönch, Tänzer (Warten auf eine nicht gelernte Aktion):* Der Fork fragt Stufe, Auftrag, Schalter und Burst an einer Stelle (`Presses`, `WaitsFor`); seine Fassung bleibt.
+- *Schwarzmagier:* Der Burst gilt nicht mehr als offen, wenn eine Ladung Ley Lines bereitsteht und nur die zweite lädt. Übernommen.
+
+*Prüfgrad:* Compile und Prüfskripte; am Spielgeschehen begründet, kein Mitschnitt.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

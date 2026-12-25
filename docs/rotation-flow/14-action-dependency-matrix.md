@@ -552,7 +552,7 @@ Senei oder Blast Arrow.
   - *Weiser:* Druochole und Kerachole auf Taurochole, Panhaima auf Haima. *Gelehrter:* Seraphism auf Summon Seraph, dieser und
     Dissipation auf Whispering Dawn und Fey Blessing, Deployment Tactics auf Recitation; Recitation geht nicht für eine abgewählte
     Excogitation oder Indomitability. *Astrologe:* die Karten für Schaden und Lord of Crowns auf Divination.
-  - *Revolverklinge:* Danger Zone (unter Stufe 90) auf Gnashing Fang, No Mercy auf Burst Strike statt auf Gnashing Fang. *Paladin:* Atonement auf Fight or Flight.
+  - *Revolverklinge:* Danger Zone (unter Stufe 90) auf No Mercy: in No Mercy sofort, davor nur, wenn No Mercy noch über 15 s entfernt ist, unabhängig von Gnashing Fang; No Mercy auf Burst Strike statt auf Gnashing Fang. *Paladin:* Atonement auf Fight or Flight.
   - *Ninja:* Dream Within a Dream, Ten Chi Jin und Meisui auf das Fenster von Kunai's Bane, Bhavacakra auf Bunshin. *Schnitter:*
     Enshroud auf Arcane Circle, Blood Stalk auf Gluttony. *Mönch:* Masterful Blitz auf Riddle of Fire (Konzept 01).
   - *Barde:* Barrage auf Empyreal Arrow, Apex Arrow auf Battle Voice; von Battle Voice, Radiant Finale und Raging Strikes fällt jede
@@ -566,7 +566,8 @@ Senei oder Blast Arrow.
   - *Paladin:* Imperator und Requiescat auf Fight or Flight. Kommt es nicht, geht Imperator auf Abklingzeit und mit ihm die Confiteor-Kette; auf ihn warteten
     wiederum Circle of Scorn, Expiacion und Spirits Within, die sonst alle den ganzen Kampf lagen. *Revolverklinge:* No Mercy im Rudel auf Double Down;
     am letzten Boss bleibt keine Kartusche für ein abgewähltes Gnashing Fang liegen. *Dunkelritter:* die Tinktur auf Living Shadow.
-  - *Rotmagier:* jede Ladung Acceleration, Engagement und Corps-a-corps auf Embolden. *Tänzer:* Devilment auf Technical Step (es geht dann nach dem
+  - *Rotmagier:* die letzte Ladung Acceleration ab Stufe 88, Engagement und Corps-a-corps auf Embolden; unter Stufe 88 geht Acceleration auf Abklingzeit, weil sie dort in
+    zwei Minuten zweimal zurückkommt und das Warten auf Embolden (120 s) einen Einsatz kostete. *Tänzer:* Devilment auf Technical Step (es geht dann nach dem
     Standard Finish wie unter Stufe 70), die Tinktur auf Devilment statt auf einen Technical Step, der nicht kommt. *Barde:* Barrage auf Raging Strikes.
     *Schnitter:* Gluttony auf Plentiful Harvest.
   - *Gelehrter:* Recitation vor einem Raidwide auf Adloquium. *Blaumagier:* Blutsauger und Prophezeiungsrune auf Klartraum; Pfeife, Kribbeln und Borstigkeit,

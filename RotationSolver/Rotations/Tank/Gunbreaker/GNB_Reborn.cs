@@ -314,12 +314,12 @@ public sealed partial class GNB_Reborn : GunbreakerRotation
 		// ST No Mercy Logic
 		if (IsBurst && NoMercyPvE.CanUse(out act))
 		{
-			if ((ReignOfBeastsPvE.EnoughLevel && HasBloodfest) || !BloodfestPvE.IsEnabled)
+			if (HasBloodfest || !BloodfestPvE.IsEnabled)
 			{
 				return true;
 			}
 
-			if (!ReignOfBeastsPvE.EnoughLevel && nextGCD.IsTheSameTo(false, (ActionID)GnashingFangPvE.ID, (ActionID)ReignOfBeastsPvE.ID))
+			if (GnashingFangPvE.EnoughLevel && !ReignOfBeastsPvE.EnoughLevel && Ammo >= 1 && (InGnashingFang || GnashingFangPvE.Cooldown.WillHaveOneChargeGCD(1)))
 			{
 				return true;
 			}
@@ -390,17 +390,7 @@ public sealed partial class GNB_Reborn : GunbreakerRotation
 				return true;
 			}
 
-			if (!Presses(GnashingFangPvE) && (HasNoMercy || !WaitsFor(NoMercyPvE, inBurst: true, notWithin: 15)))
-			{
-				return true;
-			}
-
-			if (HasNoMercy && !GnashingFangPvE.Cooldown.HasOneCharge)
-			{
-				return true;
-			}
-
-			if (!HasNoMercy && !GnashingFangPvE.Cooldown.WillHaveOneCharge(20))
+			if (HasNoMercy || !WaitsFor(NoMercyPvE, inBurst: true, notWithin: 15))
 			{
 				return true;
 			}
