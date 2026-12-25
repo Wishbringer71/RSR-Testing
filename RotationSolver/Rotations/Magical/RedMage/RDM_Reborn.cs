@@ -189,12 +189,9 @@ public sealed partial class RDM_Reborn : RedMageRotation
 			{
 				if (!EnhancedAccelerationTrait.EnoughLevel)
 				{
-					if (HasEmbolden || !Presses(EmboldenPvE, inBurst: true))
+					if (AccelerationPvE.CanUse(out act))
 					{
-						if (AccelerationPvE.CanUse(out act))
-						{
-							return true;
-						}
+						return true;
 					}
 				}
 

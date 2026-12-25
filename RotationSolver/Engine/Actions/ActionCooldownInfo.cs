@@ -59,7 +59,19 @@ public readonly partial struct ActionCooldownInfo : ICooldown
 		get
 		{
 			var actionManager = ActionManager.Instance();
-			return actionManager == null ? (ushort)0 : (ushort)actionManager->GetCurrentCharges(_action.Info.AdjustedID);
+			if (actionManager == null)
+			{
+				return 0;
+			}
+
+			var fullCharges = FullCharges;
+			if (fullCharges > 1 && MaxCharges == 1)
+			{
+				var detail = CoolDownDetail;
+				return detail != null && detail->IsActive && detail->Elapsed < detail->Total / fullCharges ? (ushort)0 : (ushort)1;
+			}
+
+			return (ushort)actionManager->GetCurrentCharges(_action.Info.AdjustedID);
 		}
 	}
 
@@ -67,6 +79,8 @@ public readonly partial struct ActionCooldownInfo : ICooldown
 	/// Gets the maximum number of charges.
 	/// </summary>
 	public ushort MaxCharges => Math.Max(ActionManager.GetMaxCharges(_action.Info.AdjustedID, (uint)DataCenter.PlayerSyncedLevel()), (ushort)1);
+
+	private ushort FullCharges => Math.Max(ActionManager.GetMaxCharges(_action.Info.AdjustedID, 100), (ushort)1);
 
 	/// <summary>
 	/// Gets the raw recast time for one charge.
@@ -87,7 +101,7 @@ public readonly partial struct ActionCooldownInfo : ICooldown
 		get
 		{
 			var oneCharge = RecastTimeOneChargeRaw;
-			if (oneCharge <= 0f || !IsCoolingDown)
+			if (oneCharge <= 0f || CurrentCharges >= MaxCharges)
 			{
 				return 0f;
 			}
@@ -290,7 +304,8 @@ public readonly partial struct ActionCooldownInfo : ICooldown
 			// Searing Light), which held a one-charge action the game had already freed.
 			if (!isEmpty && MaxCharges > 1)
 			{
-				if (RecastTimeRemain > DataCenter.DefaultGCDRemain + (DataCenter.DefaultGCDTotal * gcdCountForAbility)
+				var unavailable = (FullCharges - MaxCharges) * RecastTimeOneChargeRaw;
+				if (RecastTimeRemain - unavailable > DataCenter.DefaultGCDRemain + (DataCenter.DefaultGCDTotal * gcdCountForAbility)
 					&& !FightEndsBeforeKeptChargesGo())
 				{
 					return RefuseCooldown("Cooldown:ChargesKept");

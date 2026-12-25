@@ -177,8 +177,8 @@ public sealed partial class DRG_Reborn : DragoonRotation
 		if (IsBurst && InCombat && HasHostilesInRange)
 		{
 			var lsOnBigHit =
-				nextGCD.IsTheSameTo(true, HeavensThrustPvE, DrakesbanePvE) &&
-				(HasBattleLitany || LOTDTime > 0 ||
+				nextGCD.IsTheSameTo(true, FullThrustPvE, HeavensThrustPvE, DrakesbanePvE) &&
+				(HasBattleLitany || LOTDTime > 0 || !LanceChargePvE.Info.EnoughLevelAndQuest() ||
 				 LanceChargePvE.Cooldown.IsCoolingDown || BattleLitanyPvE.Cooldown.IsCoolingDown);
 
 			// Concept 01, "Life Surge nur auf die großen Finisher" (A933): Heavens' Thrust or Drakesbane follows every
@@ -224,7 +224,7 @@ public sealed partial class DRG_Reborn : DragoonRotation
 			return true;
 		}
 
-		if (HasBattleLitany || !BattleLitanyPvE.EnoughLevel || !BattleLitanyPvE.IsEnabled || !IsBurst)
+		if (HasBattleLitany || !Presses(BattleLitanyPvE, inBurst: true))
 		{
 			if ((DragonfireDiveMoving || (!DragonfireDiveMoving && !IsMoving)) && DragonfireDivePvE.CanUse(out act))
 			{

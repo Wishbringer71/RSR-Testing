@@ -3452,7 +3452,7 @@
   },
   {
    "file": "RotationSolver/Rotations/Tank/Gunbreaker/GNB_Reborn.cs",
-   "code": "if (!Presses(GnashingFangPvE) && (HasNoMercy || !WaitsFor(NoMercyPvE, inBurst: true, notWithin: 15)))",
+   "code": "if (HasNoMercy || !WaitsFor(NoMercyPvE, inBurst: true, notWithin: 15))",
    "values": [
     "15"
    ],
