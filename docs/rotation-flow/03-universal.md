@@ -7414,6 +7414,8 @@ nicht auf dem Gegner landet, der als Erster fällt.
   Abklingzeit für ein Drittel der Wirkung. In seiner Konfiguration vom 16.12.2026 stehen genau diese Aktionen auf 0,
   jede andere auf ihrem Vorgabewert. Die Vorgabe der Rotation gilt jetzt auch hier; DoTs tragen keine Schwelle (0) und
   bleiben, wie sie sind.
+- **Für jeden Gruppen-Schadensbuff** (A1584). Searing Light und Starry Muse trugen als einzige selbständig gedrückte keine Schwelle und fielen auf Gegner, die vor dem ersten verstärkten Treffer lagen. Beide haben jetzt die 10 s der übrigen: die Hälfte ihrer 20 s. Radiant Finale trägt absichtlich keine: Es folgt Battle Voice, das
+  die Schwelle hat, und eine eigene risse die Folge auseinander, wenn die Restzeit zwischen beiden darunter sinkt.
 - **Nicht am letzten Boss.** Am Boss einer Prüfung oder eines Raids für acht und am letzten Boss eines Dungeons folgt
   kein Kampf, für den es etwas aufzuheben gäbe; gegen den Enrage zählt jeder Treffer. Mit der Schwelle ab Werk geht jede
   Aktion mit Abklingzeit dort bis zum letzten GCD (`DataCenter.NoFightFollowsInThisDuty`: Inhaltsart Prüfung oder Raid, kein
@@ -7444,6 +7446,10 @@ nicht auf dem Gegner landet, der als Erster fällt.
   Schwelle; Upstream setzte sie dort danach selbst. (2) *Option falsch, der Debuff geht zu selten:* Zu Beginn eines Pulls
   ist die Restzeit unbekannt und sperrt nichts; über 10 s sperrt sie nichts. (3) *Ausgeliefert, und nichts ändert sich:*
   Ohne die Übernahme bliebe die gespeicherte 0 stehen; deshalb wird sie einmal ersetzt.
+
+**„Bereit in n Sekunden“ zählt ab jetzt oder ab dem nächsten GCD** (A1584). `WillHaveOneCharge(n)` antwortet ab dem nächsten GCD: Die Fähigkeit ist bereit, wenn ihre Restzeit höchstens n und den Rest des laufenden GCDs beträgt. Eine Spanne, die selbst ab jetzt zählt – der Rest des GCDs, ein laufender Status, die Zeit bis zu einem
+Treffer –, fragt `ReadyWithin(n)`; sonst zählt der Rest des GCDs doppelt, und die Antwort ist bis zu 2,5 s zu günstig. Betroffen waren: der Platz vor der Demi (Beschwörer), die Unverwundbarkeit und jede angekündigte Abwehr, die bis zum letzten GCD vor dem Tankbuster zurück sein muss, der Fernangriff des Tanks, der auf Provoke wartet,
+Kassatsu, das auf Trick Attack wartet, und der Gruppen-HoT, der eine Reinigung ersetzt.
 
 **Die korrigierte Restzeit der Gruppe** (A1228). Kurz vor dem Fall ist die Restzeit der Gruppe zu lang: Die Rate ist eine
 Gerade über die LP-Anteile der letzten 30 s und trägt die langsameren Abschnitte davor – Wirkphasen des Bosses, Phasen ohne

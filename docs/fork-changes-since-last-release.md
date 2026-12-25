@@ -41,3 +41,9 @@ What this release changes in the fight. For the whole distance from upstream, se
 - **Energy Drain no longer sits ready for most of a minute.** RSR used Energy Drain and Energy Siphon only while a big summon
   stood. Used late in one, they came back just after the next had ended and waited for the one after it, with an empty
   Aetherflow gauge. They now go as soon as they are ready, unless the next big summon is due within one GCD.
+- **Searing Light no longer starts long before the big summon.** RSR could press it up to 7.5 s early, so the end of the summon
+  phase ran without the buff. It now goes only when the summon can really follow: Carbuncle is there, the summon is ready
+  by the next GCD, and the enemies live long enough. With less than 10 s left on a pack, it is saved for the next one.
+- **The fight opens with the big summon when it is ready.** RSR used to open with a primal, which sends Carbuncle away and held
+  the big summon back for 6 to 8 s. A filler spell now lands the first hit and the summon follows. While you are moving,
+  a primal still opens.

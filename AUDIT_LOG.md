@@ -44043,6 +44043,28 @@ Helios Conjunction 1.525 für zwei); eine eigene Option (belegte Defektbehebung)
 
 *Prüfgrad:* Mechanik an Mitschnitten gemessen, Wirkung gerechnet, Build und Prüfungen; im Spiel nicht beobachtet.
 
+### A1584 · Gleißender Schein nur vor einer Beschwörung, die wirklich folgt (25.12.2026)
+
+*Anlass:* vier von 21 eigenen Einsätzen lagen 4,1 bis 7,5 s vor der großen Beschwörung (A1582); sein Auftrag, es zu beheben.
+
+*Ursache je Fall (Mitschnitt vom 25.12.2026):*
+- *12:01:42 und 12:39:53:* RSR eröffnete den Kampf mit einer Primal, weil es eine Demi erst im Kampf beschwört. Die Primal schickt Karfunkel weg, und die Demi verlangt Karfunkel (Wirktexte). Gemessen in den Mitschnitten vom 02. bis 25.12.2026: Karfunkel ist 5,6 bis 8,0 s nach der Primal zurück (259 Beschwörungen, Median 5,9 s). Der Schein las nur die Abklingzeit.
+- *12:03:47:* `WillHaveOneCharge(WeaponRemain)` zählt den Rest des GCDs doppelt; der Platz öffnete bei bis zu zwei GCD-Resten Abstand.
+- *11:59:23:* Der Gegner hatte 1 % LP. Searing Light trug keine Restzeit-Schwelle.
+
+*Umgesetzt:* `CarbuncleStands` (Karfunkel steht und das Spiel lehnt die Beschwörung nicht ab) vor dem Platz für Schein und Schild; `DemiWaitsForCombat` eröffnet mit dem Füller statt mit einer Primal, wenn die Demi bereitsteht; Schwelle 10 s für Searing Light; die Beschwörung wartet nicht auf einen für den nächsten Kampf zurückgehaltenen Schein.
+
+*Klasse, mit behoben:* Dieselbe Doppelzählung stand an der Unverwundbarkeit und der angekündigten Abwehr vor einem Tankbuster (Bereitschaft bis zu einen GCD zu günstig beurteilt), am Fernangriff des Tanks neben Provoke, an Kassatsu neben Trick Attack und am Gruppen-HoT, der eine Reinigung ersetzt. Alle fragen jetzt `ReadyWithin`, das ab jetzt zählt.
+Starry Muse war neben Searing Light der einzige selbständig gedrückte Gruppen-Schadensbuff ohne Schwelle und trägt jetzt dieselbe.
+
+*Verworfen:* den Schein nach einer Primal trotzdem sofort zünden (die letzten 1,4 bis 2,5 s der Demi ohne Buff); die Demi mit dem Schein für das nächste Rudel aufheben (Notizrechnung: 40 s Rudel, 20 s Weg – die sofortige Demi bringt mehr, weil Enkindle und Sunflare in den ersten GCDs fallen); eine Schwelle für Radiant Finale (sie risse die Folge nach Battle Voice auseinander).
+
+*Vorhersage:* Jede Zeile „Searing Light ahead of the summon“ nennt höchstens 3,4 s (`searing-light-right-before-its-summon`); bisher bis 7,5 s.
+
+*Feste Zahl:* 10 s, die Schwelle der übrigen Gruppen-Schadensbuffs von 20 s.
+
+*Prüfgrad:* Ursachen am Mitschnitt und am Code belegt, Build und Prüfungen; im Spiel nicht beobachtet. Dass das Spiel die Beschwörung während der Abwesenheit von Karfunkel über den Aktionsstatus ablehnt, stützen die Zeilen „refused BasicCheck:GameStatus“ in `DefenseTrace.log`; trifft es nicht zu, bleibt die Prüfung auf den Begleiter.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

@@ -652,7 +652,7 @@ public partial class CustomRotation
 			if (!action.EnoughLevel || !action.Config.IsEnabled
 				|| WindowOpensAt(DefensiveValues.DurationOf(action.ID), cast, gcd, false) <= gcd
 				|| (refusal > 0f && cast.Remaining - refusal <= gcd)
-				|| !action.Cooldown.WillHaveOneCharge(Math.Max(0f, cast.Remaining - gcd))
+				|| !action.Cooldown.ReadyWithin(cast.Remaining - gcd)
 				|| !action.Info.BasicCheck(true, false, true, true))
 			{
 				continue;
@@ -748,7 +748,7 @@ public partial class CustomRotation
 		var invulnerability = Invulnerability;
 		return invulnerability != null && invulnerability.Config.IsEnabled && invulnerability.Info.EnoughLevelAndQuest()
 			&& invulnerability.Info.IsOnSlot && DataCenter.PackTimeToKill >= invulnerability.Config.TimeToKill
-			&& invulnerability.Cooldown.WillHaveOneCharge(Math.Max(0f, seconds));
+			&& invulnerability.Cooldown.ReadyWithin(seconds);
 	}
 
 	/// <summary>

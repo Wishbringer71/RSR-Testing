@@ -444,6 +444,20 @@ public readonly partial struct ActionBasicInfo
 		}
 	}
 
+	/// <summary>
+	/// Whether the game refuses the action now for a reason other than its recast or a running cast, which it names first and
+	/// which hide every reason behind them (concept 12, "Ein Beschwörer: Zündung vor der Burst-Beschwörung", A1584).
+	/// </summary>
+	internal readonly unsafe bool RefusedByGame
+	{
+		get
+		{
+			var manager = ActionManager.Instance();
+			return manager == null || Array.IndexOf(ConfigurationHelper.BadStatusAction,
+				(ActionStatus)manager->GetActionStatus(ActionType.Action, AdjustedID, checkRecastActive: false, checkCastingActive: false)) >= 0;
+		}
+	}
+
 	private static AttackKinds KindsOf(uint attackType)
 	{
 		return attackType switch

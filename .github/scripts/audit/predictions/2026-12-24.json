@@ -54,5 +54,12 @@
   "kind": "each",
   "situation": "heal over time renewed: .+, (?!0[.,]0 s)\\d+[.,]\\d s left",
   "match": "cut 0[.,]0 tick"
+ },
+ {
+  "id": "searing-light-right-before-its-summon",
+  "archive": "A1584",
+  "kind": "each",
+  "situation": "Searing Light ahead of the summon: \\d+[.,]\\d s",
+  "match": "summon: ([0-2][.,]\\d|3[.,][0-4]) s"
  }
 ]

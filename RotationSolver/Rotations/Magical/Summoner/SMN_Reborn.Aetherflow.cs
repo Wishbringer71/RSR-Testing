@@ -40,7 +40,7 @@ public sealed partial class SMN_Reborn
 	private bool EnergyDrainBetweenDemis(bool demiStands, bool demiHeld, out IAction? act)
 	{
 		act = null;
-		if (demiStands || (!demiHeld && SummonBahamutPvE.Cooldown.WillHaveOneCharge(WeaponRemain + WeaponTotal)))
+		if (demiStands || (!demiHeld && SummonBahamutPvE.Cooldown.ReadyWithin(WeaponRemain + WeaponTotal)))
 		{
 			return false;
 		}
@@ -90,7 +90,7 @@ public sealed partial class SMN_Reborn
 		{
 			var left = StatusHelper.PlayerStatusTime(false, StatusID.SearingLight);
 			return left > 0 && (left <= DataCenter.DefaultGCDRemain + DataCenter.DefaultGCDTotal
-				|| !SummonBahamutPvE.Cooldown.WillHaveOneCharge(left));
+				|| !SummonBahamutPvE.Cooldown.ReadyWithin(left));
 		}
 	}
 

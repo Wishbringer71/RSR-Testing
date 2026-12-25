@@ -44,7 +44,7 @@ public partial class CustomRotation
 		}
 
 		// Provoke, when it comes within this GCD, sets the enemy at the top of the enmity list by itself.
-		if (Presses(ProvokePvE) && ProvokePvE.Cooldown.WillHaveOneCharge(DataCenter.DefaultGCDRemain))
+		if (Presses(ProvokePvE) && ProvokePvE.Cooldown.ReadyWithin(DataCenter.DefaultGCDRemain))
 		{
 			return false;
 		}

@@ -174,6 +174,19 @@ unter S2: Die Lage bestimmt die Wahl, und mit Gruppen-Buffs ist ihr Zwei-Minuten
    Sicherheitsregel), und der Buff bleibt bei Solar. Die Regel fragt, was der nächste GCD **nicht** ist,
    und gerät darum nicht in das Henne-Ei-Problem der Ankündigung (Konzept 11, „Der Abbruch eines laufenden Zaubers trifft keine Wiederbelebung“).
 
+4. **Nur vor einer Beschwörung, die wirklich folgt** (A1584). Drei Lagen, in denen die Abklingzeit bereit ist und die Beschwörung trotzdem nicht kommt:
+   - *Karfunkel ist fort.* Jede große Beschwörung verlangt es („Can only be executed while Carbuncle is summoned“), und eine Primal schickt es weg („Current pet will leave the battlefield while Topaz Titan is present, and return once gone“). Es steht
+     5,6 bis 8,0 s nach der Primal wieder da, im Median 5,9 s (259 Beschwörungen in den Mitschnitten vom 02. bis 25.12.2026). Der Platz vor der Beschwörung öffnet deshalb nur, solange Karfunkel steht und das Spiel die Beschwörung nicht ablehnt (`CarbuncleStands`).
+   - *Der Kampf hat noch nicht begonnen.* RSR beschwört eine Demi erst im Kampf. Eine Primal ging davor als erster Schlag hinaus und hielt die bereite Demi 6 bis 8 s auf (viermal in diesen Mitschnitten). Steht Karfunkel und ist die Demi zum nächsten GCD bereit, eröffnet der Füller – Ruin IV mit Rand
+     des Ruins, sonst Ruin III oder Tri-disaster –, und die Demi folgt (`DemiWaitsForCombat`). In Bewegung, wo kein Füller geht, schlägt weiter die Primal zuerst zu; Searing Light wartet dann auf Karfunkel.
+   - *Die Gegner fallen vorher.* Searing Light trägt wie die übrigen Gruppen-Schadensbuffs eine Restzeit-Schwelle von 10 s (Konzept 03, „Das Ende der Gruppe“) und bleibt für das nächste Rudel. Die Beschwörung wartet nicht auf den zurückgehaltenen Buff: Ihre Abklingzeit ist halb so lang, und ihre stärksten Treffer
+     fallen in den ersten GCDs.
+
+   *Gemessen* (Mitschnitt vom 25.12.2026, vier von 21 eigenen Einsätzen lagen 4,1 bis 7,5 s vor der Beschwörung): zweimal eine Primal am Kampfbeginn (7,5 und 6,4 s), einmal ein Gegner mit 1 % LP, der vor der Beschwörung fiel (6,9 s), einmal die Abfrage der Abklingzeit (4,1 s, „Bereit bis zum nächsten GCD“ unten).
+   *Bilanz:* 20 s Buff decken eine Phase von 15 s ganz, wenn er höchstens 5 s vor ihr beginnt; bei 6,4 bis 7,5 s fehlen die letzten 1,4 bis 2,5 s, und auf einem fallenden Rudel fast alles. Die Demi am Kampfbeginn kommt rund 5 s früher und mit ihr jede weitere; der Preis ist
+   der stärkere erste Treffer der Primal (800 gegen 400 Potenz), deren Phase nach der Demi wiederkommt. *Gegenthese (die übrige Primal verfällt mit der Demi):* Trifft zu, weil die Demi alle drei neu gibt; ein Kampf reiht aber dieselben Phasen nur in anderer Folge, und der Füller am Anfang kostet einen GCD.
+   *Gegenthese (wartet der Buff auf Karfunkel, kann er den Platz verpassen):* Dann kommt die Demi einen GCD später – nur nach einer Primal in Bewegung. *Nicht geändert:* eine Primal im Kampf kurz vor der bereiten Demi (acht Fälle in diesen Mitschnitten); sie bringt 800 Potenz und ihre Riten gegen eine um wenige Sekunden spätere Demi.
+
 **Im Kampf:** Searing Light steht vor dem ersten Umbral Impulse jeder Solar-Phase. Kann es vor der
 Beschwörung nicht fallen — etwa weil davor Ruby Rite gewirkt wird —, kommt Solar einen GCD später, und
 Searing Light geht in den Platz dieses GCDs. Solar und der Buff verschieben sich dabei gemeinsam; der
@@ -187,6 +200,7 @@ werden, und die Ankündigung auf den Buff.
 schon vorbei, wo die Abklingzeit auf einem GCD-Wechsel endet, und ebenso, wo sie mitten in einem GCD endet (A126).
 Auf dem GCD-Raster endet sie nicht sicher: Zwischen zwei Beschwörungen laufen GCDs mit anderer Wiederholzeit
 (Emerald Rite 1,5 s, Ruby Rite 3,0 s, Slipstream 3,5 s), die den Takt gegen die Abklingzeit verschieben.
+Gefragt wird in Sekunden ab jetzt (`ActionCooldownInfo.ReadyWithin`). `WillHaveOneCharge` zählt ab dem nächsten GCD; mit dem Rest des laufenden GCDs als Spanne zählte es ihn doppelt und öffnete den Platz bis zu einen GCD zu früh (A1584).
 
 **Läuft Solar dem Buff davon.** Ist die Burst-Beschwörung nicht bis zum nächsten GCD bereit und der Buff frei (Solar, Bahamut und Phoenix teilen eine Abklingzeit, Gruppe 10 des Aktionsblatts; bereit ist also vor jeder großen Beschwörung eine, und gemeint ist nur die, die den Burst eröffnet, `NextBigSummonIsBurst`), zündet
 der einzige Beschwörer mit Burst so: Hat in diesem Kampf ein anderes Mitglied einen Raidbuff gesetzt
@@ -484,6 +498,7 @@ nach dem Ablauf. Die fünf überschnittenen verloren zusammen rund 50 s Buff.
 |---|---|
 | `SummonerRotation.cs` mit den Teildateien `.SearingLight.cs` und `.Universal.cs` (A746) | `HasAnySearingLight` (Buff gleich welcher Herkunft), `AnotherSummonerInParty`, `NextBigSummonIsBurst` (nächste große Beschwörung ist die Burst-Demi: Jobanzeige, dann Beschwörungstaste, dann Reihenfolge, jede gegen die gekommene Demi gehalten, `CheckDemiNames`), Phasenbuch (`UpdateSearingPhaseBook`, `AllSearingPhasesHeld`, `BookSlot`), Beobachtung des Burst-Fensters (`BurstPhaseHeldByAnother`, in `UpdateSearingPhaseBook` fortgeschrieben) |
 | `SMN_Reborn.AttackAbility` | Zündfenster, Platz vor der Beschwörung (`burstAboutToStart`), Schild vor der Demi, Rückhalt vor Wiederbelebung und Heilung (`higherGcdFirst`), Aetherflow-Ausgaben unter `HasAnySearingLight` |
+| `SMN_Reborn.DemiFollows.cs` | ob die Beschwörung folgen kann (`CarbuncleStands`), die Eröffnung mit dem Füller (`DemiWaitsForCombat`), Zeile „Searing Light ahead of the summon“ in `DefenseTrace.log` |
 | `SMN_Reborn.UseSummonsAndTrances` | Warten der Beschwörung (`searingSettled`, `RadiantAegisDueBeforeDemi`) |
 
 Betroffen sind Endnutzer als Beschwörer und, über die geschützten Eigenschaften der Basisklasse, Autoren

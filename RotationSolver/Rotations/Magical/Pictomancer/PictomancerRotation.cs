@@ -659,6 +659,7 @@ public partial class PictomancerRotation
 		setting.TargetType = TargetType.Self;
 		setting.CreateConfig = () => new ActionConfig()
 		{
+			TimeToKill = 10,
 			AoeCount = 1,
 		};
 	}

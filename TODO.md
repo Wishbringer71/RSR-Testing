@@ -28,11 +28,6 @@ Code-Review; was diese finden, kommt wieder hierher und in dieselbe Reihenfolge,
 
 ## Defekte
 
-### Gleißender Schein fällt vor einer Beschwörung, die noch nicht folgen kann · N
-Der Buff läuft an, die große Beschwörung kommt erst 4,1 bis 7,5 s später, und das Ende der Demi-Phase liegt ohne Buff. Gemessen an 4 von 21 eigenen Einsätzen (Mitschnitt vom 25.12.2026); in zweien war 0,6 und 0,7 s zuvor bei Kampfbeginn ein
-Primal beschworen worden, und Solar Bahamut kam erst nach dessen ersten Zaubern. *Ort:* `SMN_Reborn.AttackAbility` (`burstAboutToStart` liest nur die Abklingzeit) und die Primal-Wahl am Kampfbeginn. *Nächster Schritt:* je Fall die Ursache belegen – ob das Spiel die Beschwörung sperrt,
-solange das Primal steht –, dann die Freigabe an die wirklich folgende Beschwörung binden. *Konzept:* 12, „Ein Beschwörer: Zündung vor der Burst-Beschwörung“ und „Mehrere Beschwörer: das Zündfenster“.
-
 ## Offene Arbeit
 
 ## Technische Schuld

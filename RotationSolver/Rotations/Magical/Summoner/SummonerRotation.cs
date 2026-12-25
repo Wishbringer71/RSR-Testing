@@ -553,6 +553,7 @@ public partial class SummonerRotation
 		setting.ActionCheck = () => InCombat;
 		setting.CreateConfig = () => new ActionConfig()
 		{
+			TimeToKill = 10,
 			AoeCount = 1,
 		};
 	}

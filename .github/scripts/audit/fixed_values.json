@@ -5850,6 +5850,26 @@
    "status": "exception",
    "loop": "A1583",
    "reason": "Upstream's own bound (c79f584a5): once Eukrasia is spent on it, the dot goes when the running one ends within two GCDs, so the spent GCD is not kept waiting. Only the arrival beside it changed, from an assumed to a measured time."
+  },
+  {
+   "file": "RotationSolver/Rotations/Magical/Summoner/SummonerRotation.cs",
+   "code": "TimeToKill = 10,",
+   "values": [
+    "10"
+   ],
+   "status": "exception",
+   "loop": "A1584",
+   "reason": "The threshold every other party damage buff of 20 s already carries (Battle Litany, Embolden, Divination, Brotherhood, Chain Stratagem): half its duration. Below it the buff covers less than half of its window here and a whole one in the next fight. The player can change it per action."
+  },
+  {
+   "file": "RotationSolver/Rotations/Magical/Pictomancer/PictomancerRotation.cs",
+   "code": "TimeToKill = 10,",
+   "values": [
+    "10"
+   ],
+   "status": "exception",
+   "loop": "A1584",
+   "reason": "The threshold every other party damage buff of 20 s already carries (Battle Litany, Embolden, Divination, Brotherhood, Chain Stratagem): half its duration. Below it the buff covers less than half of its window here and a whole one in the next fight. The player can change it per action."
   }
  ]
 }
