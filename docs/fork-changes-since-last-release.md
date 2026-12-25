@@ -12,6 +12,11 @@ What this release changes in the fight. For the whole distance from upstream, se
   spent a GCD on members well above the threshold although nothing followed. It now acts when damage repeats, or when one
   more hit of the largest size seen lately would take the member down to the healing threshold. Tanks under steady attacks
   and members after a heavy hit are healed as early as before.
+- **Regen and Aspected Benefic no longer cut themselves off.** A heal over time still running on a member was renewed up to
+  5 s before its end and usually lost a tick. It is now renewed right after its last tick, early enough that the new one is
+  there for the next: no tick lost, no gap, and fewer GCDs spent on it over a long pull.
+- **Damage over time is timed more exactly.** Ticks of ground effects no longer disturb the target's tick clock, and the time
+  between an action and its status is measured per action instead of assumed.
 
 ## White Mage
 - **Liturgy of the Bell no longer goes into a series of hits that is already over.** Hits your barrier swallowed whole

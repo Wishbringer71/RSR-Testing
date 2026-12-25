@@ -47,5 +47,12 @@
   "kind": "each",
   "situation": "exception: ",
   "match": "^(?!.*ReportedDamage)"
+ },
+ {
+  "id": "hot-renewed-without-cutting-a-tick",
+  "archive": "A1583",
+  "kind": "each",
+  "situation": "heal over time renewed: .+, (?!0[.,]0 s)\\d+[.,]\\d s left",
+  "match": "cut 0[.,]0 tick"
  }
 ]

@@ -1899,7 +1899,9 @@ Liste eingeschränkter DoTs. „Bald" heißt bei einem DoT mit Potenzangaben (`A
 Weißmagier, Astrologe, Gelehrter, Weiser, Schwarzmagier und Schnitter; beim Schnitter ist der Status Death's Design ohne
 Ticks, er erhöht nur dessen Schaden auf dem Ziel, Action 24378, xivapi v2, 16.12.2026) und an „Time DoT refreshes from DoT ticks and
 time to kill (Experimental)": auf dem letzten GCD, der keinen Tick des Ziels verliert, und gar nicht, wenn das Ziel
-stirbt, bevor der DoT mehr bringt als der Füller (`DotPlanner`, Tickuhr des Ziels aus `ActorControl` 0x605). Ab Werk
+stirbt, bevor der DoT mehr bringt als der Füller (`DotPlanner`, Tickuhr des Ziels aus `ActorControl` 0x605). Die Uhr liest nur
+die Ticks der Status, nicht die einer Bodenfläche, die einer eigenen folgen, und die Zeit von der Aktion bis zu ihrem Status misst RSR je Aktion (Dia 1,29 s; mit
+fest 0,6 s fehlte dem DoT im Modell bei jeder fünften Erneuerung ein Tick; Messung und Bilanz: Konzept 07, „Ein Einzel-HoT wird nach seinem letzten Tick erneuert“). Ab Werk
 an, anders als bei Upstream: Voreinstellung ist der Wert, der im Kampf sinnvoller ist, nicht das bisherige Verhalten,
 und neue Regeln werden getestet (seine Vorgabe vom 29.09.2026); einen Kampfgrund gegen „an“ gibt es nicht (A341). Sonst und bei den übrigen DoTs: in `Number of
 GCDs before the DOT/Status effect is reapplied` GCDs. Die Rangfolge davor bleibt ebenfalls: ein Befehl, die

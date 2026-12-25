@@ -261,7 +261,9 @@ public partial class CustomRotation
 
 		var tank = action.Target.Target;
 		if (tank != null && tank.GetForecastHealthRatio() > floorHealthRatio
-			&& tank.WillStatusEndGCD(action.Config.StatusRefreshGcdCount, 0, action.Setting.StatusFromSelf, heldBy ?? action.Setting.TargetStatusProvide ?? []))
+			&& (heldBy == null && DotPlanner.RenewsHealOnTicks(action)
+				? DotPlanner.HealDue(action, tank)
+				: tank.WillStatusEndGCD(action.Config.StatusRefreshGcdCount, 0, action.Setting.StatusFromSelf, heldBy ?? action.Setting.TargetStatusProvide ?? [])))
 		{
 			return true;
 		}

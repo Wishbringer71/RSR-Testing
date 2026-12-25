@@ -44021,6 +44021,28 @@ bringt Zeichenskripte; nichts davon ändert RSR.
 
 *Prüfgrad:* an Mitschnitt und Spur belegt, Build und Prüfungen; die Behebung im Spiel nicht beobachtet.
 
+### A1583 · Einzel-HoTs werden nach ihrem letzten Tick erneuert (25.12.2026)
+
+*Anlass:* seine Meldung, ein HoT werde rund 3 s vor seinem Ablauf erneuert, und sein Auftrag, es zu beheben.
+
+*Ursache:* Regen und Aspected Benefic gingen wieder, sobald der laufende HoT in höchstens zwei GCDs endete (`StatusRefreshGcdCount`). Gemessen an 31 Mitschnitten vom 02. bis 25.12.2026: 588 eigene Ablösungen, davon 361 mit einem und 12 mit mehr als einem verlorenen Tick.
+
+*Mechanik, gemessen:* HoTs und DoTs einer Figur ticken im selben Raster von 3 s (alle 174.528 geprüften Abstände auf 0,2 s genau), Bodenflächen auf eigener Uhr. Der Status steht bei Regen 1,03 s, bei Dia 1,29 s nach der Aktion.
+
+*Umgesetzt:* `DotPlanner.HealDue` erneuert auf dem letzten GCD, der keinen Tick verliert, für jeden GCD, der einen HoT auf ein Ziel legt, auch beim Erhalt auf dem Tank im Pull. `DotPlanner.Arrival` misst die Ankunft je Aktion im Spiel.
+
+*Zwei Defekte derselben Mechanik, die auch die DoTs trafen, mit behoben:* Die Tickuhr übernahm die Ticks von Bodenflächen (62 % davon auf Gegnern mehr als 0,5 s neben dem Raster) und verschob damit den Zeitpunkt jedes DoTs auf diesem Ziel; der Planer nahm für jede Aktion 0,6 s Ankunft
+an und kam bei Dia in jeder fünften Erneuerung einen Tick zu spät (Notizrechnung).
+
+*Verworfen:* Vorlauf null (0,77 fehlende Ticks je Erneuerung, weil der alte HoT vor der Ankunft des neuen endet); dieselbe Regel für Flächen-HoTs (früh erneuert bringt Helios Conjunction mit einem verlorenen Tick 950 Potenz für einen GCD, Helios und danach
+Helios Conjunction 1.525 für zwei); eine eigene Option (belegte Defektbehebung).
+
+*Vorhersage:* Jede Zeile „heal over time renewed“ mit Restzeit nennt „cut 0,0 tick(s)“ (`hot-renewed-without-cutting-a-tick`). Die Vorbereitung im Countdown darf davon abweichen, sie prüft den laufenden HoT absichtlich nicht.
+
+*Feste Zahl:* `2f * gcd` in `ShouldApply` stammt von Upstream (c79f584a5): Ist Eukrasia für den DoT schon ausgegeben, geht er, sobald der laufende in höchstens zwei GCDs endet, damit der ausgegebene GCD nicht verfällt. Geändert ist nur der Summand daneben, die Ankunft.
+
+*Prüfgrad:* Mechanik an Mitschnitten gemessen, Wirkung gerechnet, Build und Prüfungen; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

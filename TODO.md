@@ -33,11 +33,6 @@ Der Buff läuft an, die große Beschwörung kommt erst 4,1 bis 7,5 s später, un
 Primal beschworen worden, und Solar Bahamut kam erst nach dessen ersten Zaubern. *Ort:* `SMN_Reborn.AttackAbility` (`burstAboutToStart` liest nur die Abklingzeit) und die Primal-Wahl am Kampfbeginn. *Nächster Schritt:* je Fall die Ursache belegen – ob das Spiel die Beschwörung sperrt,
 solange das Primal steht –, dann die Freigabe an die wirklich folgende Beschwörung binden. *Konzept:* 12, „Ein Beschwörer: Zündung vor der Burst-Beschwörung“ und „Mehrere Beschwörer: das Zündfenster“.
 
-### Regena wird vor ihrem Ende erneuert · N
-Der HoT auf einem Mitglied wird neu gewirkt, sobald er in höchstens 2 GCDs endet; der Rest des alten verfällt, je Einsatz bis zu ein Tick, und der nächste Heil-GCD kommt früher (seine Meldung, 25.12.2026).
-Gemessen: 589 von 2.036 eigenen Regena-Einsätzen, fast immer weniger als 4 s Rest. Medica II und III betrifft es nicht (0 von 1.463). Konzept 07 lässt den nächsten HoT erst nach dem Ablauf kommen. *Ort:* `ActionTargetInfo.NeedsTargetStatus` mit
-`StatusRefreshGcdCount` für `RegenPvE` und `AspectedBeneficPvE`. *Nächster Schritt:* den HoT wie einen DoT nach seinem letzten Tick erneuern (`DotPlanner`), damit weder ein Tick noch der Schutz des Tanks verloren geht. *Konzept:* 07, „Ohne Gefahr trägt der HoT“.
-
 ## Offene Arbeit
 
 ## Technische Schuld

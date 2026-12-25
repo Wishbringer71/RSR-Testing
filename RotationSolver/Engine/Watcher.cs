@@ -82,10 +82,12 @@ public static partial class Watcher
 		{
 			if (category == EnemyDotTickCategory)
 			{
-				DotTickTracker.RecordTick(entityId, Environment.TickCount64);
 				DotOnParty.RecordDotTick(entityId, p1, p2);
 				if (p1 == 0)
 				{
+					// Only the statuses' ticks share the target's clock: a ground effect's follows its own, and 62 % of those on
+					// enemies fell more than half a second beside it (A1583).
+					DotTickTracker.RecordTick(entityId, Environment.TickCount64);
 					FamiliarDot.Record(entityId, p2);
 				}
 
@@ -103,6 +105,11 @@ public static partial class Watcher
 			}
 			else if (category == HotTickCategory)
 			{
+				if (p1 == 0)
+				{
+					DotTickTracker.RecordTick(entityId, Environment.TickCount64);
+				}
+
 				DotOnParty.RecordHotTick(entityId, p1, p2);
 				HealFromOthers.RecordTick(entityId, p1, p2);
 			}
@@ -783,6 +790,8 @@ public static partial class Watcher
 					DataCenter.ApplyStatus[effect.Key] = effect.Value;
 				}
 			}
+
+			DotPlanner.NoteOwnEffect(action.Value, tar);
 
 			uint mpGain = 0;
 			var mpEffects = set.GetSpecificTypeEffect(ActionEffectType.MpGain);

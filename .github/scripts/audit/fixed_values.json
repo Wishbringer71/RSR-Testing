@@ -5840,6 +5840,16 @@
    "status": "exception",
    "loop": "A1581",
    "reason": "Upper end of the slider, upstream's own; only its lower end moved from 1 to 0. A bound of the input box, not a figure of the game."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/DotPlanner.cs",
+   "code": "var setupSpent = dot.ExtraGcds != null && extraGcds <= 0f && expiry <= (2f * gcd) + Arrival(action.AdjustedID);",
+   "values": [
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1583",
+   "reason": "Upstream's own bound (c79f584a5): once Eukrasia is spent on it, the dot goes when the running one ends within two GCDs, so the spent GCD is not kept waiting. Only the arrival beside it changed, from an assumed to a measured time."
   }
  ]
 }

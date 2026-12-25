@@ -260,7 +260,7 @@ public partial class MainWindow
 						config.ShouldCheckStatus = shouldStatus;
 					}
 
-					if (shouldStatus && !(Service.Config.UseDotTickTiming && a.Setting.Dot != null))
+					if (shouldStatus && !(Service.Config.UseDotTickTiming && a.Setting.Dot != null) && !DotPlanner.RenewsHealOnTicks(a))
 					{
 						int StatusRefreshGcdCount = config.StatusRefreshGcdCount;
 						if (M3Widgets.RowDragInt($"{UiString.ConfigWindow_Actions_GcdCount.GetDescription()}##{a}",

@@ -442,6 +442,11 @@ public partial struct ActionTargetInfo(IBaseAction action)
 	private readonly bool NeedsTargetStatus(IBattleChara battleChara)
 	{
 		var setting = action.Setting;
+		if (DotPlanner.RenewsHealOnTicks(action))
+		{
+			return DotPlanner.HealDue(action, battleChara);
+		}
+
 		return Service.Config.UseDotTickTiming && setting.Dot != null
 			? DotPlanner.ShouldApply(action, battleChara)
 			: !ArrivingStatuses.Blocks(setting.StatusFromSelf, battleChara, setting.TargetStatusProvide)
