@@ -44139,6 +44139,27 @@ Aufgezeichnet mit `--record`.
 
 *Prüfgrad:* Lesender Durchgang eines Hilfsagenten je Einheit (LLM, kein unabhängiger Prüfer nach „Prüfgrad“), jeder übernommene Befund von mir am Text und an Wirktext, Spielblatt, Spur, Mitschnitt oder Codezeile gehalten; die Berichtigungen selbst hat kein zweiter Leser gesehen. Kein Vergleich des Codes mit dem Konzept außer den genannten Einzelzeilen.
 
+### A1588 · Gesamtdurchgang, Schritt 1: Konzept 08, Zeilen 2380 bis 3441, und Konzept 07, Zeilen 1 bis 906 (26.12.2026)
+
+*Umfang:* zwei Einheiten (Momentaufnahme am Stand 84235d3ed): Konzept 08, Zeilen 2380–3441 (19 Befunde eines Hilfsagenten: 1 hoch, 8 mittel, 10 niedrig), und Konzept 07, Zeilen 1–906 (26 Befunde: 1 hoch, 10 mittel, 15 niedrig). Jeden Befund habe ich am Konzepttext und an der Primärquelle gehalten. 35 Stellen berichtigt (11 in Konzept 08, 24 in Konzept 07), 10 Punkte ins TODO, der Rest für Schritt 2 und 3 vorgemerkt.
+
+*Eigener Fehler, berichtigt:* Konzept 07 und A1099 nannten zum Tod des Tanks am 13.12.2026 (Raketenschlag, zweite Welle), Benediktion wäre „nur bis etwa 53,43“ rechtzeitig gewesen, und ob der Heiler bis dahin weben konnte, sei unbelegt. Der Mitschnitt zeigt: Trefferzeile 12:02:54.235 (149.897 Schaden, 77 % von 195.545 LP), Heilung von Tetragrammaton auf dem Ziel 54.457 (von 23.863 auf 82.801 LP), Abzug des Schadens 54.724. Die Heilung, die um 53,65 (Spur) gedrückt wurde, traf also 0,27 s vor dem Abzug ein; eine Benediktion im selben Moment hätte den Tank mit 23 % stehen lassen. Der Heiler konnte weben – der Druck belegt es. Die Regel, die die Vollheilung ab der Zauberleiste der Folgewelle freigibt, deckt den Fall damit ohne den Vorbehalt. Ursache des Fehlers: Die Trefferzeile wurde als Zeitpunkt des Schadens gelesen; der Schaden wird im Spiel verzögert abgezogen. Widerruf C303.
+
+*Berichtigte Widersprüche und Tatsachen, Konzept 07:*
+- *Tragende Annahme „Reichweite nie kürzer“:* Bei freiem GCD ist die Reichweite 2,5 s; Vitra wirkt 2,0 s, und die Heilung traf im gemessenen Fall 0,54 s nach dem Druck ein. Die Annahme steht jetzt mit dieser Rechnung und ihrer Folge da.
+- *Beispiele gegen die eigene Regel:* „35 % vor einem Raidwide von 12 %“ lag über der Schwelle von 30 % (jetzt 29 %); das Beispiel der HoT-Regel übersprang die drei Sekunden nach dem Treffer, in denen die Schwellen gelten.
+- *Begründung ohne Unterscheidung:* „In den Mitschnitten fehlte Benediktion nie, weil sie für einen kleinen ungelisteten Wurf ging“ konnte nicht anders ausfallen, weil die Regel solche Würfe damals übersprang; steht jetzt als nicht gemessen.
+- *PvP:* „Dort kündigt kein Gegner seinen Schaden an“ – einzelne Aktionen wirken 1,5 bis 1,8 s; die Begründung trägt jetzt die Zielwahl der Spieler.
+- *Spieltatsachen:* Essenzielle Würde hat bis zu drei Ladungen (Wirktext „Maximum Charges: 3“), Kongruenz zwei; Meteoritenfall nimmt die Hälfte der maximalen LP, nicht alles bis auf 1; Weise Voraussicht löst „auf die Hälfte oder darunter“ aus; ein Wiederbelebter steht bei rund einem Fünftel; Manifestation nur unter Seraphism; Reichweite und Kosten trennen Regen und Cure nicht.
+- *Umfang des Heilhasses:* Akhmorning nennt ihn (Stand Shadowbringers, wörtlich gelesen): Heilzauber die Hälfte der geheilten LP, Fähigkeiten drei Fünftel, geteilt durch die kämpfenden Gegner; das Konzept sagte, keine Quelle nenne ihn.
+- *HoT-Erneuerung:* „weder abgeschnittener Tick noch Lücke“ gilt mit gemessener Ankunft; „29 % der Einsätze“ hatte keine genannte Grundmenge und steht jetzt mit den gemessenen 588 Ablösungen (361 mit Verlust); die Kette aus Einzel-HoTs gibt es nur bei Weißmagier und Astrologe.
+
+*Berichtigt, Konzept 08:* Schattenwand statt „Schattenwall“; die Zeile der Vorausschau-Tabelle nennt die Schwelle für Einzelzauber (ab Werk 65 %) statt „45 %“; das Beispiel zum Gleichstand passt zum Vorlauf; die Wirkung der Vorausschau ist am Modell und an der Nachbildung belegt, im Spiel nicht beobachtet; kurze Tankabwehr ist nach 5 bis 25 s wieder bereit, soweit die Ressource reicht; Barriere nur bei Bloodwhetting; die Sanctus-Tabelle nennt die Verlangsamung statt „eine andere Minderung“; der Preis der gemessenen Landung steht in beide Richtungen; „7 statt 5,5 Sekunden“ gegen die eigene Tabelle (7,8 gegen 7,0, unter dem Vorbehalt des TODO-Punkts dazu).
+
+*Ins TODO:* Heilziel, der Spieler selbst vor einem beschossenen Tank (Defekt); Verhängnis, unangekündigter Schaden und Untergrenze je Gebiet im letzten Ausweg und in der HoT-Regel; Bodenflächen in Bewegung; jede frühe Aktion nach der Wiederbelebung; Aspected Benefic im Lauf; die Vorausschau-Regel zum einzelnen Treffer in PvP; die Deckungstabelle des Einschubs nach dem Sanctus; zwei Ausgangswerte des Heilmodells; Text der Vorausschau-Einstellung gegen Regel, Linie und Vorlauf; Sanctus unter Verlangsamung samt Deckel.
+
+*Prüfgrad:* Lesender Durchgang eines Hilfsagenten je Einheit (LLM, kein unabhängiger Prüfer nach „Prüfgrad“), jeder übernommene Befund von mir am Text und an Wirktext, Spielblatt, Mitschnitt, Quelle oder Codezeile gehalten; `check_concept_refs.py` und `check_todo_open.py` grün. Aussagen über Code sind in diesem Schritt nicht geprüft; sie stehen für Schritt 3 vor.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
@@ -44596,3 +44617,4 @@ geben den Stand vom 14.10.2026 wieder.
 | C300 | Zwei Gleißende Scheine in derselben Gruppe binnen Sekunden erklärt gleichzeitiges Drücken nur unter einer Sekunde (A1578) | Widerrufen in A1579: Bis der Buff des anderen in der Statusliste steht, vergehen 0,8 bis 2,0 s, und so lange sperrt nichts | A1579 |
 | C301 | RSR zündet Gleißender Schein frühestens rund 12 s nach dem eines anderen (Konzept 12, A1579) | Widerrufen in A1581: Der Code gab bei höchstens 5 s Restzeit frei, also ab rund 15 s; seit A1581 erst nach dem Ablauf | A1581 |
 | C302 | Nach dem Doppeltreffer vom 22.12.2026, 14:36:56, stand die Gruppe bei 69 % (A1397; Konzept 08: „ohne Minderung“) | Widerrufen in A1587: 69 % war die Gesundheit eines einzelnen Heilziels 0,9 s danach, und Vollkommener Ablass lag seit 4,2 s | A1587 |
+| C303 | Benediktion wäre beim Tod des Tanks am 13.12.2026 nur bis etwa 53,43 rechtzeitig gewesen; ob der Heiler weben konnte, ist unbelegt (A1099, Konzept 07) | Widerrufen in A1588: Der Schaden wurde 0,49 s nach der Trefferzeile abgezogen, 0,27 s nach der Heilung des um 53,65 gedrückten Tetragrammaton; eine Benediktion in diesem Moment hätte den Tank gehalten | A1588 |

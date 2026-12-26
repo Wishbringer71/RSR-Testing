@@ -2451,7 +2451,7 @@ dienen ihr ebenso wie Reflexion, The Blackest Night und die übrigen Minderungen
 |---|---|
 | Drosselung **auf der Gegnerseite** — Slow, Reflexion, Feint, Stumpfsinn, Dismantle | `HostileOutputPercent`, je Satz aus dem Wirktext belegt |
 | Minderung **auf der eigenen Seite**, gruppenweit — Sacred Soil, Temperance, Troubadour | `GetCurrentMitigationPercent`, aber für einen **einzelnen bevorstehenden Treffer** gebaut, mit Magisch/Physisch-Heuristik, nicht für den Dauerstrom |
-| Minderung **des Tanks persönlich** — Rampart, Bollwerk, Sentinel, Schattenwall, Vengeance | **nicht als Satz gemessen.** `StatusHelper.RampartStatus` führt die Ids und dient als Doppelbelegungssperre (`StatusProvide`) und als Ja/Nein-Prüfung „gedeckt“ (`HasMajorMitigation`, `KeepsEnemyDebuffForRaidwide`) — nie zur Messung |
+| Minderung **des Tanks persönlich** — Rampart, Bollwerk, Sentinel, Schattenwand, Vengeance | **nicht als Satz gemessen.** `StatusHelper.RampartStatus` führt die Ids und dient als Doppelbelegungssperre (`StatusProvide`) und als Ja/Nein-Prüfung „gedeckt“ (`HasMajorMitigation`, `KeepsEnemyDebuffForRaidwide`) — nie zur Messung |
 | Die Sätze dieser Minderungen | **liegen vor**, aus den Wirktexten erzeugt (`DefensiveValues.g.cs`); die Ratenrechnung braucht sie nicht, weil der beobachtete Verlauf netto ist („Was ein beobachteter Verlauf leistet“) |
 
 **Der Anspruch ist aus Laufzeitbeobachtung erfüllt, ohne einen gesetzten Grenzwert – außer im Auftakt eines Pulls ohne
@@ -2703,7 +2703,7 @@ Gebietsbesuchen, beide Male überlebte das Mitglied. Spurzeilen: „forecast hel
 Treffer, „forecast held: … off in this area“ beim Fehlschlag. Geführt nur, wo die Heilung am Spieler liegt: für ihn selbst
 und als Heiler für die Gruppe.
 
-**Wo sie nicht gilt.** In PvP, wo sie nicht gemessen ist; für Gegner und Figuren außerhalb der Gruppe; ohne Messung, etwa
+**Wo sie nicht gilt.** In PvP, wo sie nicht gemessen ist (kein technischer Grund; TODO, „Ein einzelner Treffer ist noch kein Fall: gilt nicht in PvP“); für Gegner und Figuren außerhalb der Gruppe; ohne Messung, etwa
 gleich nach dem Betreten. Fähigkeiten und Gruppenheilungen haben eigene Schwellen, ab Werk 75 % für Fähigkeiten und 65 % für
 Gruppenzauber; die Linie bleibt auch für sie die der Einzelzauber, und das Modell rechnet sie so mit. Alle Leser der vorausberechneten Gesundheit folgen ihr, auch die kritische Klasse, der letzte
 Ausweg und die Heilung vor dem angekündigten Treffer. Das ist gewollt: Gehalten wird nur, wer nach einem weiteren solchen Treffer
@@ -2713,7 +2713,8 @@ noch über der Heilschwelle stünde, und einen größeren angekündigten rechnen
 **Verworfen.**
 - *Die Linie der bevorzugten Heilung* („Heal tanks first below this HP“, „Heal healers first below this HP“, 45 und 40 %):
   spart im Mitschnitt mehr, 42 statt 19 der 141 Heilungen, und kostet in der Lage mit großen Treffern ohne Vorwarnung zwölf Tote mehr je 100 Kämpfe.
-  Ein Mitglied bei 80 % stirbt dann an einem Treffer von 85 %, den es geheilt überlebt hätte. Sie hinge zudem
+  Ein Mitglied, das nach einem Treffer von 30 % bei 80 % steht, stirbt dann an einem Treffer von 85 %, den es geheilt
+  überlebt hätte; die gewählte Linie heilt es, weil ein zweiter solcher Treffer es unter die Heilschwelle brächte. Sie hinge zudem
   an einer Einstellung für die Reihenfolge: Wer die senkt, nähme allen Nicht-Tanks unbemerkt den Schutz.
 - *Nur wiederholter Schaden (1 ohne 2):* spart am meisten und kostet in jeder Lage mit Toten Mitglieder, bei Treffern auf
   einen Teil der Gruppe rund 50 je 100 Kämpfe.
@@ -2818,7 +2819,7 @@ Krasis im Heilpfad (Override `Heal`) wählt dann wie die Heil-GCD, die es verst�
 träfe sie das Heilziel nur über die Zielüberschreibung, die eine Heil-GCD stehen lässt. Beim kurzen Vorlauf bleiben die
 oGCDs, die sofort wirken: Benediction, Essential Dignity, Taurochole, Druochole, Haima, Excogitation (liegt bereit und
 löst selbst aus), Aetherpact, Second Wind, Equilibrium, Thrill of Battle; ebenso Raw Intuition/Bloodwhetting und Nascent
-Flash, deren Minderung und Barriere sofort wirken und deren Heilung mit jedem Waffenskill folgt. Bloodbath
+Flash, deren Minderung (bei Bloodwhetting dazu die Barriere) sofort wirkt und deren Heilung mit jedem Waffenskill folgt. Bloodbath
 („Converts a portion of physical damage dealt into HP") heilt mit dem nächsten physischen Treffer; zählen Autoangriffe
 dazu (Schluss; das consolegameswiki, „Bloodbath“, 02.10.2026, nennt nur physischen gegen magischen Schaden, Autoangriffe
 nicht), liegt der kurze Vorlauf näher als ein voller GCD, sonst um höchstens den GCD-Rest daneben.
@@ -2857,14 +2858,14 @@ Heilers; wie oft er fällt, ist unbelegt. Die Vorausschau wächst mit der Steilh
 
 | Lage | ohne Vorausschau | mit Vorausschau |
 |---|---|---|
-| Tank 90 %, korrigierte Restzeit 6 s (Anteil 0,375 → 34 %) | Heilung fällt erst bei 45 % real, rund 3 s später | Heilung fällt sofort — ein GCD Vorsprung |
+| Tank 90 %, korrigierte Restzeit 6 s (Anteil 0,375 → 34 %) | Heilung fällt erst an der Schwelle für Einzelzauber (ab Werk 65 % real), rund 1,7 s später | Heilung fällt sofort — bis zu ein GCD Vorsprung |
 | Tank 44 %, Restzeit 20 s (→ 36 %) · Schwarzmagier 48 %, Restzeit 4 s (→ 3 %) | Tank-Kurzschluss greift bei 44 ≤ 45, der Magier stirbt | Der Magier fällt mit 3 % in die kritische Rangstufe und wird davor abgefangen |
 | Gruppe stabil bei 80 %, kein Nettoabfall | — | — (identisch) |
 | Zwei Mitglieder, beide Restzeit unter der Vorlaufzeit (Anteil 0) | — | Beide auf 0 Punkten; es entscheidet die kürzere Restzeit, erst bei gleicher die Rolle: Heiler vor Tank vor Schadensausteiler |
 
 **Unter 0 Punkten entscheidet die Zeit** (A1277). Seine Rangfolge der Rollen gilt **bei gleicher Gefährdung**. Der Anteil 0
-sagt nur, dass beide vor der Landung fallen, nicht wer zuerst: Ein Schadensausteiler mit 0,8 s und ein Tank mit 3,7 s
-stehen beide auf 0 Punkten. Nach der Rolle ginge die Heilung an den Tank, der Zeit für eine zweite hätte, und der
+sagt nur, dass beide vor der Landung fallen, nicht wer zuerst: Ein Schadensausteiler mit 1,6 s und ein Tank mit 3,5 s
+stehen bei 1,2 s Rest des laufenden GCD (Vorlauf 3,7 s) beide auf 0 Punkten. Nach der Rolle ginge die Heilung an den Tank, der Zeit für eine zweite hätte, und der
 Schadensausteiler stürbe. Die Reihenfolge bei 0 Punkten (`CriticalMember`):
 1. Wer durch einen gemeldeten Treffer fällt (Konzept 07, „Der gemeldete Treffer“), weil seine Zeit am kürzesten ist.
 2. Die übrigen nach korrigierter Restzeit, die kürzeste zuerst, bei gleicher nach der Rolle.
@@ -2893,8 +2894,8 @@ Schadensausteiler stürbe. Die Reihenfolge bei 0 Punkten (`CriticalMember`):
   der Trend abflacht (A332).
 
 **`HealAheadOfDamage`, Standard an** (seine Regel vom 29.09.2026: Voreinstellung ist der im Kampf sinnvollere Wert).
-Belegt ist die Wirkung mit den hier verfügbaren Mitteln nicht — statische Prüfung und Kompilierung sagen nichts darüber,
-ob der Tank steht. Bei ausgeschalteter Einstellung liefern die Getter der Vorausschau die Werte ohne sie; die
+Im Spiel beobachtet ist die Wirkung nicht; belegt ist sie am Heilmodell im Regelkreis und an der Nachbildung auf seinen
+Mitschnitten (Anforderung R10) — statische Prüfung und Kompilierung sagen nichts darüber, ob der Tank steht. Bei ausgeschalteter Einstellung liefern die Getter der Vorausschau die Werte ohne sie; die
 Nullvariante ist also eingebaut.
 
 **Eine Größe, die angekommenen Schaden schon misst, gibt es — sie trägt den Anspruch aber nicht.** `DataCenter.DPSTaken`
@@ -2953,8 +2954,9 @@ Bedingung. Wo sie gilt, folgt daraus, was die Abwehr öffnet:
   die mittleren Abklingzeiten warten, bis die Gesundheit beim gemessenen Verlauf innerhalb ihrer Wirkdauer unter die
   Linie fiele. Der Verlauf ist netto nach jeder Heilung; er fällt erst dann so weit, wenn die Heilung nicht reicht.
   Konstruktion, Modell und Bilanz: Konzept 09, „Die Abwehr im Pull“.
-- *Kurze Minderung* (Urimpuls, Herz des Korunds, Heiliges Schiltron, The Blackest Night): ohne Bedingung. Sie ist nach 15
-  bis 25 s wieder da und fehlt deshalb keinem späteren Moment; gehalten kostet sie den Heiler im Modell 5 bis 6 % mehr
+- *Kurze Minderung* (Urimpuls, Herz des Korunds, Heiliges Schiltron, The Blackest Night): ohne Bedingung. Sie ist nach 5
+  bis 25 s wieder bereit (Heiliges Schiltron 5 s, The Blackest Night 15 s, Urimpuls und Herz des Korunds 25 s), soweit
+  ihre Ressource reicht (50 Eidleiste, 3000 MP), und fehlt deshalb selten einem späteren Moment; gehalten kostet sie den Heiler im Modell 5 bis 6 % mehr
   GCD-Heilungen und spart keinen Toten.
 - *Kein Heiler lebt*: keine Bedingung, weil keine Heilung kommt („Ohne Heiler: den eigenen Tod hinauszögern“).
 Unter The Blackest Night gilt die Vorgabe strenger: keine Minderung während der Barriere (Konzept 10, „Vorgabe des
@@ -2969,7 +2971,7 @@ Verlangsamung, Betäubung durch Sanctus und was sonst zur Verfügung steht – k
 sterben (Vorgabe 1 „Strecken statt stapeln“, „Antwort“). Daraus folgen die Aussetzregeln des Weißmagiers:
 
 - **Der Einschub nach dem Sanctus**, ausgeschrieben in „Der Einschub nach dem Sanctus“.
-- **Das Aussetzen bei fremder Drosselung.** Trägt bereits eine andere Minderung, ist die Betäubung jetzt weniger wert
+- **Das Aussetzen bei fremder Drosselung.** Trägt bereits eine Verlangsamung (Reflexion zählt nicht, „Reflexion hält Sanctus nicht zurück“), ist die Betäubung jetzt weniger wert
   als später; sie wird aufgehoben, damit sie den Zeitraum verlängert, statt ihn zu verdoppeln.
 - **Das Aussetzen, solange ein Tank The Blackest Night trägt**, ausgeschrieben in Konzept 10,
   „Die Gegenrichtung: der Weißmagier hält Sanctus zurück“: Eine Betäubung in der Barriere nimmt ihr den Strom, gegen den
@@ -3015,7 +3017,8 @@ einen GCD, und die Betäubung schließt an das Ende der Verlangsamung an, statt 
 lassen. Die Verzögerung misst `StunWatch.LandingDelay` in der laufenden Sitzung je Aktion (kürzeste Landung unter den
 Zielen des letzten Zaubers); vor der ersten Messung zählt sie null, dann wartet Sanctus wie ohne sie bis zum Ende des
 Wirkens. *Preis:* Landet eine Betäubung früher als zuletzt gemessen, fallen bis zu 0,8 s von ihr in den Rest der
-Verlangsamung.
+Verlangsamung. In der anderen Richtung: Gemessen ist die kürzeste Landung; die übrigen Gegner des Rudels landen später (im
+Median 0,53 s zwischen dem ersten und dem letzten eines Wurfs) und treffen so lange mit vollem Schadensstrom.
 
 *Der Deckel:* Die beiden Eckwerte stammen vom Auftraggeber (300 tragbar, 900 aussichtslos); ein Wert dazwischen ist kein
 Messergebnis. Deckel und Grund, warum er bleibt: „Die Aussetzbedingung ist ein Anteil, mit Schranke“.
@@ -3481,7 +3484,7 @@ werden.
 ## Betroffene
 
 **Endnutzer.** Beim Weißmagier fällt Sanctus seltener hintereinander: Die Betäubung deckt
-nach dem Modell 7 statt 5,5 Sekunden je Pull, und während einer fremden Verlangsamung hält er den
+nach dem Modell 7,8 statt 7,0 Sekunden je Pull („Ein einziger Einschub genügt“), und während einer fremden Verlangsamung hält er den
 Flächenzauber zurück; die frei werdenden GCDs gehen an DoTs oder Glare. Spürbar im großen
 Flächenpull; im Einzelzielkampf fällt Sanctus nicht (eigene Zielzahl der Aktion).
 

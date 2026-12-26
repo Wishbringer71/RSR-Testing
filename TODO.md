@@ -53,7 +53,85 @@ Nächster Schritt: am Code messen, was ab Werk in eine Serie ohne Zauberleiste g
 den Elternschalter im Loop entscheiden.
 Konzept 08, „Reaktive Gruppenheilung in eine Trefferserie: Glockenspiel, Makrokosmos, Panhaima, Seraphenlehre“.
 
+### Heilziel: der Spieler selbst vor einem beschossenen Tank · N
+Steht der Heiler unbeschossen bei 38 % und der Tank mit dem Boss bei 25 % über der kritischen Linie, heilt RSR zuerst
+den Heiler; der Tank wartet einen GCD. Für fremde Heiler bindet Klasse 2 den Vorrang an Beschuss, für den Spieler nicht.
+Ort: Rang 2 der Heilzielwahl (`HealthSelfRatio`), `DangerClassTarget`.
+Nächster Schritt: am Code messen, ob der Rang so läuft; dann im Loop an Beschuss binden oder den Preis begründen.
+Konzept 07, „Die Rangfolge der Zielwahl“.
+
 ## Offene Arbeit
+
+### Letzter Ausweg und HoT-Regel: Verhängnis, unangekündigter Schaden, Untergrenze je Gebiet · N
+Ein Mitglied unter Verhängnis, das nur volle Gesundheit löst, zeigt keine der Gefahren, die die Vollheilung freigeben;
+der Halt der Vollheilung liest den größten unangekündigten Schaden im Gebiet nicht, den die HoT-Regel liest; deren
+Untergrenze gilt je Gebiet und trägt nicht vom Rudel zum Boss.
+Ort: `LastResortDeficit`, `DoomNeedHealing`, Untergrenze der HoT-Regel.
+Nächster Schritt: alle drei Lagen am Code messen, dann je Lage im Loop entscheiden.
+Konzept 07, „Der letzte Ausweg“ und „Ohne Gefahr trägt der HoT“.
+
+### Astrologe in Bewegung: Aspected Benefic wartet auf den Tickplan · N
+Läuft der Astrologe, und ein Mitglied mit laufendem Aspected Benefic fällt unter die Schwelle, kommt die Sofortheilung
+(250) erst nach dessen letztem Tick, rund 2 s später; Benefic II geht im Lauf nicht.
+Ort: `DotPlanner.HealDue`, `HealSingleGCD` des Astrologen.
+Nächster Schritt: im Loop prüfen, ob die Sofortheilung im Lauf unter der Schwelle den Tickplan übergeht; Bilanz gegen
+den verlorenen Tick.
+Konzept 07, „Ein laufender HoT senkt die Heilschwellen“.
+
+### Bodenflächen in Bewegung: ab Werk aus, ohne Trennung von Ausweichen und Weiterziehen · N
+Asylum im Flächenpfad, Glockenspiel und Earthly Star warten ab Werk, bis der Heiler steht, auch wenn er im Bosskampf nur
+ausweicht und die Gruppe im Raum bleibt.
+Ort: „Use them while moving“ und die Aufrufe der Bodenflächen.
+Nächster Schritt: im Loop prüfen, ob „die Gegner bleiben stehen“ (`DamageAreaSettled`) den Schalter für diese Aufrufe
+ersetzt; Bilanz beider Stellungen.
+Konzept 07, „Bodenflächen dort, wo die Gruppe steht“ (In Bewegung).
+
+### Nach der Wiederbelebung: jede frühe Aktion zählt als selbst verschuldet · N
+Ein Wiederbelebter, der den Schutz mit einer Heilung oder einer Wiederbelebung beendet und im ursprünglichen Fenster
+getroffen wird, bekommt keine Vollheilung; sein Wortlaut nimmt nur den frühen Angriff aus.
+Ort: Regel „Nach der Wiederbelebung“ im letzten Ausweg.
+Nächster Schritt: am Code messen, was den Schutz als früh beendet zählt; im Loop auf Angriffe begrenzen oder den Preis
+tragen. Dazu Konzept 11 (RSR heilt und belebt selbst unter dem Schutz).
+Konzept 07, „Der letzte Ausweg“ (Nach der Wiederbelebung).
+
+### Ein einzelner Treffer ist noch kein Fall: gilt nicht in PvP · N
+In PvP gehen Heil-GCDs weiter auf einen einzelnen leichten Treffer; der Grund der Ausnahme ist „nicht gemessen“, kein
+technischer.
+Ort: Gründe der Vorausschau (R12).
+Nächster Schritt: an PvP-Kämpfen messen oder mit benanntem Preis freigeben; Konzept 25 nachziehen.
+Konzept 08, „Der Verbraucher: vorausberechnete Gesundheit statt zweiter Mechanismus“.
+
+### Einschub nach dem Sanctus: Deckungstabelle folgt nicht aus den gemessenen Sätzen · N
+Nach den vier gemessenen Sätzen zur Betäubung deckt die ungestreckte Folge in einer Nachrechnung nicht weniger als die
+mit Einschub; dann kostete der Einschub je Kette einen Sanctus ohne Gewinn.
+Ort: `stun_coverage.py`, Regel des Einschubs (Weißmagier).
+Nächster Schritt: das Skript gegen die vier Sätze halten (Treffer vor der Landung, Ende der Kette), Tabelle neu rechnen,
+dann die Regel im Loop beurteilen.
+Konzept 08, „Ein einziger Einschub genügt“.
+
+### Heilmodell: zwei Ausgangswerte für dieselbe Lage · N
+Die Tabellen der Vorausschau führen für den heutigen Stand derselben Lage 1,3 und 5,1 Tote je 100 Kämpfe; mindestens eine
+der Entscheidungen (Konstanten, volle Proben, Gründe, Vorlauf) ruht auf einem anderen Modellstand.
+Ort: `heal_policy_model.py`.
+Nächster Schritt: alle Tabellen am selben Stand neu rechnen, Stand je Tabelle nennen, die vier Entscheidungen daran
+halten.
+Konzept 08, „Der Verbraucher: vorausberechnete Gesundheit statt zweiter Mechanismus“.
+
+### Vorausschau: Text der Einstellung gegen Regel, Linie und GCD-Vorlauf · N
+„While HP holds steady, nothing changes“ gilt nach einem mittleren Treffer nicht; die Linie der Gründe hängt an der
+Schwelle der Einzelzauber, auch für Fähigkeiten mit höherer Schwelle; der GCD-Vorlauf liest einen vollen GCD weiter, als
+der Text sagt.
+Ort: `HealAheadOfDamage`, Gründe der Vorausschau, Vorlauf.
+Nächster Schritt: je Punkt im Loop Text oder Regel angleichen; die Linie für abweichende Schwellen durchspielen.
+Konzept 08, „Der Verbraucher: vorausberechnete Gesundheit statt zweiter Mechanismus“.
+
+### Sanctus wartet unter Verlangsamung: Bilanz und der Deckel in seiner Konfiguration · N
+Die Rechnung, die das Warten für Reflexion verwirft, ist für die Verlangsamung nicht geführt; mit dem gespeicherten
+Deckel von 300 greift das Warten bei ihm ab vier Gegnern praktisch nie.
+Ort: `HoldHolyMaxHostileOutput`, Rückhaltung des Sanctus.
+Nächster Schritt: Bilanz mit denselben Größen rechnen; danach Vorlage an ihn (seine Vorgabe gegen seinen gespeicherten
+Wert), mit Kampfbeispiel.
+Konzept 08, „Die Aussetzregeln des Sanctus (Weißmagier)“.
 
 ### Heiler: welche Flächenbarriere vor welchem Treffer · N
 Weiser, Gelehrter und Weißmagier halten Flächenbarrieren verschiedener Größe; vor einem Treffer geht eine oder gehen alle,
