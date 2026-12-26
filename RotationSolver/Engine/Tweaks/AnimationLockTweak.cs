@@ -94,8 +94,7 @@ public sealed unsafe partial class AnimationLockTweak
 
 		// The game's lock after the packet must equal the packet's too, as in BossModReborn: a plugin that shortens the
 		// lock between the two (BossMod's own tweak, NoClippy) left it unseen, and the lock was cut twice (A753).
-		if (packetOriginalAnimLock == packetModifiedAnimLock && packetOriginalAnimLock == gameCurrAnimLock
-			&& (packetOriginalAnimLock % 0.01f) is <= 0.0005f or >= 0.0095f)
+		if (packetOriginalAnimLock == packetModifiedAnimLock && packetOriginalAnimLock == gameCurrAnimLock && (packetOriginalAnimLock % 0.01f) is <= 0.0005f or >= 0.0095f)
 		{
 			return;
 		}
