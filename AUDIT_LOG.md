@@ -44115,6 +44115,30 @@ Aufgezeichnet mit `--record`.
 
 *Prüfgrad:* Schritt 1 liest das Konzept gegen sich selbst, gegen die Konzepte, auf die es verweist, und Spieltatsachen gegen Spielblätter; kein Vergleich mit dem Code außer der einen Voreinstellung in Konzept 16. Selbst gelesen, kein zweiter Leser. Quellen: Commit-Listen und Diffs der acht Quellen.
 
+### A1587 · Gesamtdurchgang, Schritt 1: Konzept 08, Zeilen 1 bis 2379 (26.12.2026)
+
+*Umfang:* drei der vier Einheiten von Konzept 08 (Momentaufnahme am Stand 84235d3ed): Zeilen 1–913, 914–1433, 1434–2379. Je Einheit hat ein Hilfsagent das Konzept gegen sich selbst, gegen die verwiesenen Konzepte und Spieltatsachen gegen Quellen gelesen (79 Befunde: 2 hoch, 28 mittel, 49 niedrig); jeden Befund habe ich am Konzepttext und an der Primärquelle gehalten. 69 Stellen berichtigt, 13 Punkte ins TODO, der Rest für Schritt 2 und 3 vorgemerkt oder mit Grund verworfen.
+
+*Eigener Fehler, berichtigt:* Konzept 08 und A1397 nannten zum Doppeltreffer vom 22.12.2026, 14:36:56 (Brodelnder Kampfgeist zweier Bosse, 20 % und 21 % auf acht), die Gruppe habe danach „ohne Minderung bei 69 %“ gestanden. Die Spur zeigt: Vollkommener Ablass (10 %, 10 s) ging 4,2 s vorher über den Cast-Weg hinaus (14:36:52.019), gehalten hatte nur der Zweig über die Vorhersage (14:36:53.794, bewertet mit 25 %), und „69 %“ ist die Gesundheit eines einzelnen Heilziels 0,9 s danach, kein Stand der Gruppe. Der Fall bleibt ein Beleg dafür, dass zwei zugleich landende Casts zusammen zu beurteilen sind (41 % statt je rund 20 %); die Folge „ohne Minderung“ war falsch.
+
+*Berichtigte Widersprüche im Konzept (mittel):*
+- *Stapeln vor großen Treffern (A1409)* war an fünf Stellen nicht nachgezogen: Kriterium von Vorgabe 1 und 5, Wirkbeschreibung beim Weißmagier, „Ausgeschlossen: frei bei großem Treffer“ und die Optionsliste der Schranke. Jetzt: ausgeschlossen für die Schranke, gebaut für die Streckung der Flächenabwehr, mit dem Grund (dort gerechnet, sonst nicht).
+- *Auslöser der Streckung:* Die Tabelle der Wahrscheinlichkeitsmaße führte Vollkommener Ablass als Auslöser; `WHM_Reborn.cs` löst nur mit Temperance und Liturgy aus. Berichtigt, mit dem Preis (Plenary Indulgence fehlt 60 s, Temperance 120 s).
+- *„Kein Job hält zwei Barrieren zur Wahl“* gilt nur für Barrieren mit ausgeschriebenem Anteil; die Heiler halten mehrere nach Potenz (Panhaima 200, Holos 300, Consolation 250, Göttliche Umarmung 400), und in Kreszentia kommt Steadfast Stance (10 %) dazu. Benannt, Auswahl als offene Arbeit.
+- *HoT gegen DoT:* „Angekündigte Treffer rechnet sie nicht“ widersprach dem Abschnitt, der sie mitrechnet; „bis fünf GCDs mehr“ gegen die Tabelle (2 gegen 8); „ein Tank nimmt weniger“ gegen „ob Minderung den Tick senkt, ist unbelegt“; das Modell kennt weder Lilien noch oGCD-Heilungen, die Aussage „in keiner Lage mehr GCDs“ trägt die Einschränkung jetzt.
+- *Reaktive Ebene, Gegner-Debuffs:* Ausfallbedingungen präzisiert; „Demontage“ heißt Zerlegen (10 s, 120 s Abklingzeit); `CastFinishAt` erklärt (Restzeit plus 0,3 s, dazu die Verzögerung des Bausteins); die Aussage aus Akhmorning auf die dort genannten Kämpfe begrenzt (E5S, E7S; wörtlich gelesen am 26.12.2026).
+- *Messweg:* R1 und V1 nannten das Diagnosefenster oder „keiner“, während die Spur die Rückhaltungen in „holding:“ führt (172 Zeilen am 22.12.2026).
+- *Ohne Heiler:* „mit gemessenen Abständen gleich lang“ gegen die Tabelle in Konzept 09 (0,4 s kürzer bis 4,3 s länger); „für jede Rolle“ gilt für Tanks und Schadensausteiler; die Sperre der Rückkehr eines Toten im Kampf ist unbelegt und steht jetzt so da; der Preis in der Begleitgruppe ist die fehlende Staffel, nicht „bereitliegende Abklingzeiten“.
+- *Stopp eines Wirkens:* Tiefschlag hat keine Potenz (nur 5 s Betäubung), der Preis seiner 25 s steht jetzt da; „nur der Weißmagier füllt“ gegen den Blaumagier; xivanalysis prüft auch Tetragrammaton.
+
+*Berichtigte Spieltatsachen (niedrig):* Ätherfluss statt „Ätherstrom“; Giftpollen (englisch Pollen, Status 1507); Ultratrank 25 % nur in hoher Qualität und höchstens 39 500 LP (xivapi Item 47701); Celestial Intersection 200 Heilung und Barriere vom Doppelten statt „500 Potenz“; Ersticken des Fleisches 5,7 s im Mitschnitt, 6,0 s im Blatt; Seraphism wächst nicht mit der Trefferzahl; Sanctus unter Stufe 82; Reflexion 5 y, Zermürben 10 y – eine Minderung auf dem Gegner im letzten Einschub braucht ihn in Reichweite.
+
+*Ins TODO (Regelbedarf, Konzept und Code in Schritt 3):* Gruppenminderung der Fernkämpfer vor einem Einzeltreffer; Rotmagier, Dualcast in den Stopp bei einem Toten; Serien- und Gefahrenregel der großen Heilwerkzeuge hinter einer Beschränkung, die ab Werk aus ist; Gruppenminderung in eine gelernte Trefferreihe ohne Wirkbalken; Bilanz des Stopps ohne Erfolgsquote; Unterbrechung außerhalb ihrer Grenzen; Flächenbarriere nach Treffergröße bei Heilern; Schranke der Einzelabwehr und der gemessene Tankbuster; ohne Heiler (Begleitgruppe, zurückgekehrter Heiler, Rückhaltung für Schaden); Vorausheilung ohne Wirkung auf die Gefahr; zweiter Druck der Glocke in laufender Serie; HP-Trank vor jedem Tankbuster; Trefferserie nur mit Treffer auf den Heiler.
+
+*Verworfen:* „28 bis 36 % je Treffer“ (der Agent las den Rest der Reihe als Wert je Treffer, A1433); „die Verzögerung meint den Schaden statt des Snapshots“ (der Baustein nennt die Verzögerung bis zum Ereignis der schadenden Aktion, nicht belegt); die fehlende Begründung der unveränderten Flächenabwehr ohne Heiler (sie steht da).
+
+*Prüfgrad:* Lesender Durchgang eines Hilfsagenten je Einheit (LLM, kein unabhängiger Prüfer nach „Prüfgrad“), jeder übernommene Befund von mir am Text und an Wirktext, Spielblatt, Spur, Mitschnitt oder Codezeile gehalten; die Berichtigungen selbst hat kein zweiter Leser gesehen. Kein Vergleich des Codes mit dem Konzept außer den genannten Einzelzeilen.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
@@ -44571,3 +44595,4 @@ geben den Stand vom 14.10.2026 wieder.
 | C299 | Heilzauber auf die Vorausschau kosten einen Zauber je rund 9 Minuten (A1206, Konzept 07) | Widerrufen in A1572: Die Zählung ließ Regena aus; gemessen am 24.12.2026 ist es einer je 33 s Kampf | A1572 |
 | C300 | Zwei Gleißende Scheine in derselben Gruppe binnen Sekunden erklärt gleichzeitiges Drücken nur unter einer Sekunde (A1578) | Widerrufen in A1579: Bis der Buff des anderen in der Statusliste steht, vergehen 0,8 bis 2,0 s, und so lange sperrt nichts | A1579 |
 | C301 | RSR zündet Gleißender Schein frühestens rund 12 s nach dem eines anderen (Konzept 12, A1579) | Widerrufen in A1581: Der Code gab bei höchstens 5 s Restzeit frei, also ab rund 15 s; seit A1581 erst nach dem Ablauf | A1581 |
+| C302 | Nach dem Doppeltreffer vom 22.12.2026, 14:36:56, stand die Gruppe bei 69 % (A1397; Konzept 08: „ohne Minderung“) | Widerrufen in A1587: 69 % war die Gesundheit eines einzelnen Heilziels 0,9 s danach, und Vollkommener Ablass lag seit 4,2 s | A1587 |

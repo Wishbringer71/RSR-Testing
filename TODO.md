@@ -28,7 +28,111 @@ Code-Review; was diese finden, kommt wieder hierher und in dieselbe Reihenfolge,
 
 ## Defekte
 
+### Gruppenminderung der Fernkämpfer vor einem Einzeltreffer · N
+Troubadour, Tactician und Shield Samba gehen auch vor einem Einzeltreffer hinaus, der die Einzelabwehr öffnet, und
+fehlen dann 90 bis 120 s lang beim nächsten Raidwide. Sein Kriterium für Mittel, die am Raidwide allen und am
+Tankbuster nur dem Getroffenen helfen, greift nur bei den Gegner-Debuffs.
+Ort: `DefenseSingleAbility` von Barde, Maschinist und Tänzer; `CustomRotation.KeepsEnemyDebuffForRaidwide`.
+Nächster Schritt: am Code messen, wann die Einzelabwehr eines Fernkämpfers öffnet; dann die Regel „halten für den
+Raidwide, wenn der Getroffene gedeckt ist“ im Loop auf jede Gruppenminderung heben oder die Ausnahme begründen.
+Konzept 08, „Gegner-Debuffs am Tankbuster und am Raidwide“.
+
+### Rotmagier: der Stopp verbraucht Dualcast, während ein Mitglied tot ist · N
+Läuft Dualcast, liegt ein Mitglied tot und wirkt ein Gegner etwas Stoppenswertes, geht der Sofortzauber nach
+Konzept 08 in den Schlaf; die Wiederbelebung wartet dann zwei GCDs. Konzept 11 hält Dualcast für die Wiederbelebung.
+Ort: `CustomRotation.StopEnemyCast` (Zeitrechnung unter Dualcast), Wiederbelebung.
+Nächster Schritt: am Code messen, was heute geschieht; dann im Loop entscheiden und beide Konzepte auf einen Stand
+bringen.
+Konzept 08, „Ein gegnerisches Wirken stoppen“; Konzept 11.
+
+### Große Heilwerkzeuge: Serien- und Gefahrenregel hinter einer Beschränkung, die ab Werk aus ist · N
+Glockenspiel, Makrokosmos, Panhaima und Seraphenlehre gehen nach Konzept 08 nur mit eingeschalteter Beschränkung auf
+Mehrfach-Sammelmarker in eine gelernte Serie und vor einen gefährlichen Treffer; die Beschränkung steht ab Werk aus.
+Ort: `MultiHitRestrict` und die Unteroptionen in den vier Heiler-Rotationen.
+Nächster Schritt: am Code messen, was ab Werk in eine Serie ohne Zauberleiste geht; dann Voreinstellung oder Bindung an
+den Elternschalter im Loop entscheiden.
+Konzept 08, „Reaktive Gruppenheilung in eine Trefferserie: Glockenspiel, Makrokosmos, Panhaima, Seraphenlehre“.
+
 ## Offene Arbeit
+
+### Heiler: welche Flächenbarriere vor welchem Treffer · N
+Weiser, Gelehrter und Weißmagier halten Flächenbarrieren verschiedener Größe; vor einem Treffer geht eine oder gehen alle,
+nie die nach seiner Größe passende.
+Ort: Flächenabwehr der Heiler-Rotationen, `AreaDefenseStretched`.
+Nächster Schritt: an den gemessenen Raidwides rechnen, ob eine Auswahl nach Treffergröße mehr verhindert; dazu Steadfast
+Stance in Kreszentia.
+Konzept 08, „Die Antwort auf einen eingehenden Treffer“.
+
+### Schranke der Einzelabwehr liest den gemessenen Tankbuster nicht · N
+Nach einem Göttlichen Segen bleibt Wasserschleier gehalten, bis der Tank in der kritischen Klasse steht, auch wenn ein
+gemessener Tankbuster ihn dorthin brächte; die Flächenabwehr weicht in derselben Lage.
+Ort: Schranke der Rückhaltungen in der Einzelabwehr.
+Nächster Schritt: am Code messen, ob die vorausgerechnete Gesundheit den gemessenen Tankbuster schon trägt; sonst im
+Loop erweitern oder den Preis rechnen.
+Konzept 08, „Warum die Schranke so misst“.
+
+### Ohne Heiler: Begleitgruppe, zurückgekehrter Heiler, Rückhaltung für Schaden · N
+Mit „Heal and raise party NPCs“ aus gibt der Tank neben lebendem NPC-Heiler seine Staffel auf; ein Heiler, der im
+Kampf am Startpunkt steht, zählt als lebend, ohne zu heilen; ob eine Rückhaltung für Schaden ohne Heiler weiter hält,
+steht nicht fest.
+Ort: `DataCenter.AnyLivingHealer`, `HoldSingleDefenseForDamage`.
+Nächster Schritt: alle drei Lagen am Code messen, dann im Loop entscheiden.
+Konzept 08, „Ohne Heiler: den eigenen Tod hinauszögern“.
+
+### Vorausheilung ohne Wirkung auf die Gefahr · N
+Vor einem Treffer ab 85 % heilt RSR ein Mitglied, das auch voll in der kritischen Klasse landet, und nimmt damit den
+ersten Einschub vor der Minderung; ein Mitglied bei 99 % löst aus.
+Ort: `DataCenter.AnnouncedHitCallsForHealFirst`.
+Nächster Schritt: Bedingung „volle Gesundheit übersteht den Treffer über der Linie“ und ein Mindestmaß im Loop prüfen.
+Konzept 08, „Heilung vor dem angekündigten Treffer“.
+
+### Glockenspiel: zweiter Druck, während Treffer der Serie ausstehen · N
+Steht die Gruppe nach der ersten Auslösung unter der Flächenschwelle, tauscht der zweite Druck die übrigen Stapel zu je
+400 gegen je 200, obwohl die Serie weiterläuft.
+Ort: zweiter Druck auf dem Weg der Flächenheilung (Weißmagier).
+Nächster Schritt: an den Spuren zählen, wie oft der Druck in eine laufende Serie fiel; Bedingung „keine Auslösung steht
+aus“ im Loop prüfen.
+Konzept 08, „Reaktive Gruppenheilung in eine Trefferserie: Glockenspiel, Makrokosmos, Panhaima, Seraphenlehre“.
+
+### HP-Trank vor jedem Tankbuster · N
+Mit „Use HP potions“ an trinkt der Notfallzweig vor jedem Tankbuster, der den Spieler erreicht, sobald die Heilmenge
+fehlt, gleich wie groß der Treffer ist; der Trank sperrt Tinktur und Phönixfeder für seine Abklingzeit.
+Ort: `CustomRotation.UseHpPotion`, Notfallzweig.
+Nächster Schritt: Bedingung an den gemessenen Tankbuster im Loop prüfen, Bilanz mit der Sperre rechnen.
+Konzept 08, „HP-Trank im Notfall“.
+
+### Trefferserie zählt nur mit Treffer auf den Heiler · N
+Eine Serie, die die Gruppe trifft und den Heiler nicht, lernt RSR nicht; Makrokosmos, Panhaima und Seraphenlehre bleiben
+dort liegen, obwohl sie den Treffer auf den Heiler nicht brauchen.
+Ort: `HitSeries`, `CustomRotation.HitSeriesHitsLeft`.
+Nächster Schritt: am Code messen, wie die Serie für die drei Heiler zählt; Zählung an der Gruppe im Loop prüfen.
+Konzept 08, „Reaktive Gruppenheilung in eine Trefferserie: Glockenspiel, Makrokosmos, Panhaima, Seraphenlehre“.
+
+### Stopp eines gegnerischen Wirkens: Bilanz ohne Erfolgsquote · N
+Die Regel stellt den Schlaf vor eine fällige Heilung und zählt eine verlassbare Fläche wie einen sicheren Treffer; wie
+oft ein Schlaf ein Wirken nach dem strengen Maß gestoppt hat, steht nicht im Konzept. Scheitert er, kam die Heilung einen
+GCD später.
+Ort: `CustomRotation.StopEnemyCast`, `SleepInterruptWatch`.
+Nächster Schritt: aus allen Mitschnitten und Spuren Versuche, Abbrüche, Widerstände und zu späte Schlafe zählen; daran
+im Loop den Vorrang vor der Heilung und die verlassbare Fläche entscheiden.
+Konzept 08, „Ein gegnerisches Wirken stoppen“.
+
+### Unterbrechung außerhalb ihrer Grenzen: Fernkämpfer und Zwischenruf · N
+Ein unterbrechbarer Kegel auf die Gruppe wird vom Barden mit bereitem Haarscharfem Schuss nicht unterbrochen, vom Tank
+mit Tiefschlag statt Zwischenruf beantwortet (wirkungslos gegen betäubungsimmune Gegner); Heiler, Magier und Nahkämpfer
+stoppen dasselbe Wirken.
+Ort: `ObjectHelper.CanInterrupt` (mindestens 2 s, kein Kegel, kein Ring, keine Fläche unter 8 y).
+Nächster Schritt: Herkunft und Grund der Grenzen erheben; im Loop entscheiden, ob sie für echte Unterbrecher fallen, wo
+das Wirken stoppenswert ist.
+Konzept 08, „Ein gegnerisches Wirken stoppen“; Konzept 03, „Unterbrechen, Betäuben, Provozieren: welcher Gegner“.
+
+### Gruppenminderung in eine gelernte Trefferreihe ohne Wirkbalken · N
+Neun Reihen ohne Wirkbalken nahmen nach dem ersten Treffer zusammen 28 bis 36 %; die Gruppenminderung bleibt dort
+aus. Eine Serie derselben Größe mit Wirkbalken bekäme sie nach der Größenregel.
+Ort: `HitSeries`, Flächenabwehr.
+Nächster Schritt: je Reihe Abstand der Treffer und nächsten Raidwide in der Abklingzeit erheben; dann im Loop
+entscheiden, ob der Rest einer laufenden gelernten Reihe die Flächenabwehr nach derselben Größenregel öffnet.
+Konzept 08, „Die eigene Messung ersetzt BossModReborn dort, wo sie es kann“.
 
 ## Technische Schuld
 
