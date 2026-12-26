@@ -60,7 +60,62 @@ Ort: Rang 2 der Heilzielwahl (`HealthSelfRatio`), `DangerClassTarget`.
 Nächster Schritt: am Code messen, ob der Rang so läuft; dann im Loop an Beschuss binden oder den Preis begründen.
 Konzept 07, „Die Rangfolge der Zielwahl“.
 
+### Reiryu: Nichtheiler-Hilfe eines Angeleinten und Frist vor der ersten Heilung · N
+Ein Beschwörer oder Rotmagier, der selbst Fluch des Drachen trägt, wirkt auf den Ruf der Frist Physick oder Vercure
+statt Angriffen und verliert die einzige Erholung, die der Fluch lässt; die Frist ruft schon, bevor die Heiler einen
+GCD im Zauber hatten (gemessen einmal in vier Wellen, die Welle endete ohne Hilfe).
+Ort: `HealToDefeat.Behind`, Einzelheilflaggen der Nichtheiler.
+Nächster Schritt: am Code messen, ob der Träger des Fluchs ausgenommen ist und ab wann die Rate zählt; dann im Loop
+Regel und Bilanz (Fluchschaden je Tick gegen Lebensraub, Heilmenge eines Nichtheilers).
+Konzept 07, „Heilziele außerhalb der Gruppe: Figuren, die nur Einzelheilung besiegt“.
+
+### Verminderte Heilwirkung: Defizit bei teilweisem Durchlass · N
+Kommt bei einem Mitglied nur ein Teil der Heilung an, zählt die Flächenheilung sein Defizit kleiner statt größer; ein
+Raidwide auf eine Gruppe mit halbem Durchlass löst die Flächenheilung später aus, obwohl sie mehr Würfe braucht.
+Ort: `HealReduction`, `ComputePartyHpStats`, `ComputeForecastAreaStats`.
+Nächster Schritt: im Loop die Schranke fassen (zählt nicht, wenn nichts ankommt; zählt ganz, sonst) und an
+Kampfverläufen rechnen.
+Konzept 07, „Heilung, die nur geschwächt ankommt“.
+
 ## Offene Arbeit
+
+### Reiryu: Benediction, Leichtgruppe, Selbstkorrektur ohne Rückweg · N
+Benediction bleibt zurück, obwohl ein Heiler allein die Frist nur knapp hält; der Rang der Figuren vor Klasse 2 ist nur
+für acht Mitglieder mit zweitem Heiler bilanziert; eine einzige Heilung mit 0 LP nimmt die Art für das Gebiet heraus.
+Ort: Heilziele außerhalb der Gruppe (`HealToDefeat`).
+Nächster Schritt: je Punkt im Loop: stärkstes Einzelmittel unter „hinten“, Bilanz für die Leichtgruppe, Bedingung der
+Selbstkorrektur.
+Konzept 07, „Heilziele außerhalb der Gruppe: Figuren, die nur Einzelheilung besiegt“.
+
+### Kein Heilziel: Schutz für ein Mitglied ohne Heilwirkung · N
+Ein Mitglied, bei dem keine Heilung ankommt, fällt aus der Heilzielwahl; der Abschnitt sagt nicht, über welchen Weg es
+vor dem nächsten Treffer Schild oder Minderung bekommt.
+Ort: `HealReduction.HealingDoesNothing`, Schilde der Heilkette.
+Nächster Schritt: am Code messen, ob Schilde über die Heilzielwahl laufen; Regel nach „Das Mittel richtet sich nach
+der Gefahr“.
+Konzept 07, „Heilung, die nur geschwächt ankommt“.
+
+### Reinigung: Amnesia und Kontrollverlust außerhalb des Tanks · N
+Ein Tank unter Amnesia drückt keine Minderung und wartet hinter jeder Heilung; ein Schadensausteiler im Deep Freeze
+wartet ebenso, obwohl ihn der nächste Treffer voll trifft; für Zustände außerhalb der Liste ist die Tankregel offen.
+Ort: Erkennung des Kontrollverlusts am Wirktext, Rangfolge der Reinigung.
+Nächster Schritt: Regel nach dem Zweck fassen (Zustand nimmt Aktionen oder Bewegung, während etwas trifft), je Rolle
+bilanzieren.
+Konzept 07, „Reinigung oder Heilung“.
+
+### Reinigung gegen Gruppen-HoT: Schwelle ab zwei Trägern · N
+Bei zwei oder drei Trägern eines Schadens über Zeit wählt die Regel den Gruppen-HoT; zwei Esuna nehmen den Schaden für
+weniger MP ganz.
+Ort: „Wann der Gruppen-HoT des Jobs die Reinigung ersetzt“.
+Nächster Schritt: Umschlagpunkt aus Trägerzahl, Restzeit und HoT-Dauer je Heiler rechnen.
+Konzept 07, „Reinigung oder Heilung“.
+
+### Fremder Stern kurz vor dem Platzen: Warten bei Heilern ohne Lilien · N
+Platzt der Stern eines anderen Astrologen binnen eines GCD, kostet die eigene Flächenheilung Astrologe, Gelehrten und
+Weisen einen Schadens-GCD ohne Nutzen; gemessen ist nur der Weißmagier.
+Ort: Regel der eigenen Flächenheilung neben fremdem Stern.
+Nächster Schritt: an Mitschnitten mit diesen Jobs messen; im Loop entscheiden.
+Konzept 07, „Eigene Flächenheilung neben Irdischem Stern oder Makrokosmos eines anderen“.
 
 ### Letzter Ausweg und HoT-Regel: Verhängnis, unangekündigter Schaden, Untergrenze je Gebiet · N
 Ein Mitglied unter Verhängnis, das nur volle Gesundheit löst, zeigt keine der Gefahren, die die Vollheilung freigeben;
@@ -69,6 +124,51 @@ Untergrenze gilt je Gebiet und trägt nicht vom Rudel zum Boss.
 Ort: `LastResortDeficit`, `DoomNeedHealing`, Untergrenze der HoT-Regel.
 Nächster Schritt: alle drei Lagen am Code messen, dann je Lage im Loop entscheiden.
 Konzept 07, „Der letzte Ausweg“ und „Ohne Gefahr trägt der HoT“.
+
+### Heilung außerhalb des Kampfes: Regeneration abgestellt · N
+Unter einem Status, der die Regeneration abstellt (Auto-heal Penalty, Status 1097), bleibt ein Mitglied zwischen zwei
+Kämpfen auf dem Stand des letzten; Gelehrter und Weiser heilen dort nach der Regel gar nicht.
+Ort: `BasicCheck`, Sperre der Heilung außerhalb des Kampfes, ihre Ausnahmen.
+Nächster Schritt: nachsehen, in welchen Inhalten der Status vorkommt und ob der Code ihn kennt; die Ausnahme allgemein
+fassen (wo die Regeneration nicht läuft, gilt die Sperre nicht).
+Konzept 07, „Heilung außerhalb des Kampfes“.
+
+### Klasse 2 vor einem tieferen Mitglied der Klasse 3 · N
+Ein beschossener Tank bei 44 % bekommt die Heilung vor einem Schadensausteiler bei 20 %, den die Vorausschau über der
+kritischen Linie sieht; ein beschossener Schadensausteiler mit der Aggro steht nie in Klasse 2.
+Ort: `DangerClassTarget`, Klassen 2 und 3.
+Nächster Schritt: im Loop an Kampfverläufen prüfen (angekündigter Flächenschaden, Gruppe ohne Tank), ob Klasse 2 den
+Beschossenen jeder Rolle aufnimmt oder die Punkte-Ordnung über beide Klassen reicht.
+Konzept 07, „Gefährdungsklassen statt einer Kette von Kurzschlüssen“.
+
+### Kritische Klasse während eines laufenden Zaubers · N
+Fällt ein Mitglied in die kritische Klasse, während der Heiler einen Schadenszauber oder eine Heilung auf ein anderes
+Mitglied wirkt, wartet die Notfallheilung bis zum Zauberende; der Abbruch ist nur pauschal verworfen.
+Ort: Notfallheilung im Fähigkeitenpfad.
+Nächster Schritt: den Abbruch je Art des laufenden Zaubers abwägen (Restwirkzeit gegen Restzeit des Mitglieds), als
+tragende Annahme mit Vorhersage führen.
+Konzept 07, „Die Notfallheilung zwischen zwei Zaubern“.
+
+### Weiser: Addersgall an der Kappe außerhalb des Kampfes · N
+Mit drei Stapeln verfällt außerhalb des Kampfes jede weitere Ladung, während Druochole oder Kerachole warten.
+Ort: Sperre der Heilung außerhalb des Kampfes.
+Nächster Schritt: im Loop abwägen (Preis: bis zu ein Stapel weniger, wenn der Pull in unter 20 s kommt).
+Konzept 07, „Heilung außerhalb des Kampfes“.
+
+### Pull-Pflege mit Barriere außerhalb des Kampfes: Konzept 02 gegen die Sperre · N
+Läuft der Tank in das erste Rudel, trägt er nach Konzept 02 die Barriere des Weisen beim ersten Treffer, nach
+Konzept 07 kommt sie einen GCD nach Kampfbeginn.
+Ort: `TryPullUpkeepOnTank`, `BasicCheck`.
+Nächster Schritt: am Code messen, welche Stelle läuft; dann eine Stelle als Ausnahme der anderen führen, für alle vier
+Heiler gleich.
+Konzept 07, „Heilung außerhalb des Kampfes“; Konzept 02, „Eine Regel für alle Heiler“.
+
+### Fläche statt Einzelheilung: ohne Wirkung bei Gelehrtem und Weisem · N
+Drei Mitglieder unter der Schwelle bekommen bei beiden Barriereheilern weiter drei Einzelheilungen in drei GCDs; die
+Überheilung der Regel (2 bis 12 Punkte) ist nicht gegen seine Vorgabe zur Überheilung bilanziert.
+Ort: `HealAreaGCD`, Regel der Fläche statt der Einzelheilung.
+Nächster Schritt: Lage für Gelehrten und Weisen abwägen (Barriere als verhinderter Schaden), Überheilung bilanzieren.
+Konzept 07, „Die Fläche statt der Einzelheilung, wo sie mehr heilt“.
 
 ### Astrologe in Bewegung: Aspected Benefic wartet auf den Tickplan · N
 Läuft der Astrologe, und ein Mitglied mit laufendem Aspected Benefic fällt unter die Schwelle, kommt die Sofortheilung

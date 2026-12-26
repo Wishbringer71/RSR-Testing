@@ -44160,6 +44160,29 @@ Aufgezeichnet mit `--record`.
 
 *Prüfgrad:* Lesender Durchgang eines Hilfsagenten je Einheit (LLM, kein unabhängiger Prüfer nach „Prüfgrad“), jeder übernommene Befund von mir am Text und an Wirktext, Spielblatt, Mitschnitt, Quelle oder Codezeile gehalten; `check_concept_refs.py` und `check_todo_open.py` grün. Aussagen über Code sind in diesem Schritt nicht geprüft; sie stehen für Schritt 3 vor.
 
+### A1589 · Gesamtdurchgang, Schritt 1: Konzept 07, Zeilen 907 bis 2364 (26.12.2026)
+
+*Umfang:* zwei Einheiten von Konzept 07 (Momentaufnahme am Stand 84235d3ed): Zeilen 907–1774 (22 Befunde eines Hilfsagenten: 1 hoch, 10 mittel, 11 niedrig) und 1775–2364 (23 Befunde: 2 hoch, 8 mittel, 13 niedrig). Jeden Befund habe ich am Konzepttext und an der Primärquelle gehalten. 34 Stellen berichtigt, 13 Punkte ins TODO, der Rest für Schritt 2 und 3 vorgemerkt. Konzept 07 ist damit in Schritt 1 ganz gelesen (Zeilen 1 bis 2364).
+
+*Gemessen statt offen gelassen:* Die tragende Annahme zur Ruhezone nannte den Wert des Flags im Gold Saucer unbelegt. Die Spur zeigt ihn: Am 21.12.2026, 17:38:59, hielt die Sperre im Gebiet 144 (Gold Saucer) sieben Heilungen mit der Zeile der Ruhezone. Das Konzept führt das jetzt als Beleg.
+
+*Berichtigte Widersprüche und Tatsachen:*
+- *Rollenvorrang:* „überholt niemanden, der tiefer steht“ gilt nur gegenüber Klasse 1; Klasse 2 steht als ganze vor Klasse 3. Der Satz sagt das jetzt, mit dem Fall (Tank bei 44 % vor einem Schadensausteiler bei 20 %).
+- *Walking Dead* stand als Beispiel für „geschützt“ und drei Sätze später als ab Werk ungeschützt; das Beispiel gilt jetzt nur mit der Einstellung an.
+- *Füllheilung am Pausenende:* Der Preis ist die Abklingzeit des GCD (2,5 s), nicht die Wirkzeit; die Gegenhypothese „kostet nie Schaden“ nennt ihn jetzt.
+- *Heilung außerhalb des Kampfes:* Lustrate und Druochole kosten eine Leiste und standen unter „Abklingzeit oder Ladungen“; Pneuma stand unter den wartenden Heilungen, obwohl die Erkennung Aktionen mit Schaden ausnimmt; Consolation ist kein HoT; Zoe hat ab Stufe 88 90 s; Addersgall lädt auch außerhalb des Kampfes (Eigenschaft 370).
+- *Vorausschau:* Von den 70 Heilungen ohne folgenden Schaden entfallen mit den Gründen höchstens 10; das stand nicht da. Die Abwägung nannte Modellwerte („1,7 Tote“, „0,2 bis 1,2 Heilzauber“), die an der verwiesenen Stelle nicht stehen; jetzt als unbelegt geführt, mit den Werten, die dort stehen.
+- *Deutsche Namen:* „Fähigkeitssperre“, „Göttlicher Schleier“ und „Notfalltaktik“ waren selbst gebildet; die Status heißen im Blatt „Lichtkette der Warnung: Kampf“ (4565), „Heiliger Quell“ (726) und „Apotropaion“ (792).
+- *cactbot-Zitat:* Der gesammelte HoT-Tick kommt „from all sources“ und ohne Status-Id, nicht „ohne Quelle“; Kerachole ist keine Bodenfläche (xivapi Action 24298).
+- *Reiryu, Beobachtung vom 17.11.2026:* Der eine Ruf der Frist war ein Fehlalarm (vier ungeheilte Figuren, Rate 0 vor der ersten Heilung, Welle endete ohne Hilfe); steht jetzt so da.
+- *Reinigung:* Die Tabelle nannte für die Dringlichkeit einen GCD, Text und Konzept 18 zwei.
+
+*Ins TODO:* Reiryu, Nichtheiler-Hilfe eines Angeleinten und Frist vor der ersten Heilung (Defekt); verminderte Heilwirkung, Defizit bei teilweisem Durchlass (Defekt); Regeneration abgestellt (Auto-heal Penalty) außerhalb des Kampfes; Klasse 2 vor einem tieferen Mitglied der Klasse 3; kritische Klasse während eines laufenden Zaubers; Addersgall an der Kappe; Pull-Pflege mit Barriere gegen die Sperre (Konzept 02 gegen 07); Fläche statt Einzelheilung bei Gelehrtem und Weisem; Reiryu mit Benediction, Leichtgruppe und Selbstkorrektur; Schutz für ein Mitglied ohne Heilwirkung; Amnesia und Kontrollverlust außerhalb des Tanks; Schwelle ab zwei Trägern gegen den Gruppen-HoT; fremder Stern bei Heilern ohne Lilien.
+
+*Verworfen:* „712 LP gegen 43 LP zum selben Zeitpunkt“ – beide stimmen (712 LP bei 22,17 s, 43 LP bei 22,84 s, `emergency_weave_model.py`); der Text nennt jetzt beide Zeitpunkte.
+
+*Prüfgrad:* Lesender Durchgang eines Hilfsagenten je Einheit (LLM, kein unabhängiger Prüfer nach „Prüfgrad“), jeder übernommene Befund von mir am Text und an Spielblatt, Spur, Modell oder Quelle gehalten; `check_concept_refs.py` und `check_todo_open.py` grün. Aussagen über Code sind in diesem Schritt nicht geprüft; sie stehen für Schritt 3 vor.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
