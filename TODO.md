@@ -77,7 +77,107 @@ Nächster Schritt: im Loop die Schranke fassen (zählt nicht, wenn nichts ankomm
 Kampfverläufen rechnen.
 Konzept 07, „Heilung, die nur geschwächt ankommt“.
 
+### Krieger als zweiter Tank: kein Urimpuls auf den eigenen Tankbuster · N
+Trägt der Krieger als zweiter Tank einen Tankbuster-Marker oder trifft ein doppelter Tankbuster beide Tanks, fällt
+Urimpuls nicht, weil sein Ziel ihn nicht anvisiert, und Urflackern geht an den anderen Tank: Er nimmt seinen eigenen
+angekündigten Treffer ohne die kurze Minderung.
+Ort: `PlayerIsTargetOnSelf` an Raw Intuition und Bloodwhetting, `BloodwhettingForDefense`.
+Nächster Schritt: im Loop prüfen, ob ein bekannter Tankbuster auf ihn (Marker, Wirken, Vorhersage) Urimpuls unabhängig
+vom Ziel des Gegners öffnet, und ob der Plan des gemessenen Tankbusters dieselbe Sperre erbt.
+Konzept 09, „Krieger: Urimpuls für sich oder Urflackern für andere“.
+
+### Tankwechsel: Zurückholen wartet hart auf die Unverwundbarkeit · N
+Sein Wortlaut nennt die bereite Unverwundbarkeit als Vorzug, die Regel verlangt sie: Bei 240 bis 420 s Abklingzeit
+bleibt der Gegner mehrere Tankbuster lang beim Co-Tank, und ohne Modul und ohne Geste nimmt der den nächsten mit
+Verwundbarkeit. Dazu hält der Wechsel bei bereiter Unverwundbarkeit, obwohl der zweite Treffer unter Verwundbarkeit
+nie gemessen ist und der Plan sie deshalb nicht sicher zieht.
+Ort: Zurückholen und Bedingung 3 von Geteiltem Leid in der Tank-Basis (Bezeichner in Schritt 3 am Code bestimmen).
+Nächster Schritt: im Loop eine Fassung prüfen, die zurückholt, sobald der Co-Tank nach seinem Tankbuster eine
+Verwundbarkeit trägt und der Spieler sicher steht, und die Unverwundbarkeit bei getragener Verwundbarkeit zusagt.
+Konzept 09, „Tankwechsel nach einem Tankbuster: Geteiltes Leid auf den anderen Tank“.
+
 ## Offene Arbeit
+
+### Pull-Linie: 30 % gegen 20 % nicht geprüft · N
+Die Tabelle der Linien nennt über vier Fälle 14,0 Tote je 100 Läufe bei 20 % und 18,6 bei 30 %; der Vergleich ist nicht
+gepaart gerechnet, und zwei Vergleiche der ausgeschlossenen Optionen sowie die Boss-Tabelle stammen aus älteren
+Modellständen. Im Kampf entscheidet die Linie, wie tief der Tank im Pull fällt, bevor die große Minderung geht.
+Ort: `tank_pull_defense_model.py`, Option „Health your mitigation waits for“.
+Nächster Schritt: gepaart mit denselben Zufallsfolgen rechnen, Voreinstellung nach dem Ergebnis, alle Tabellen des
+Abschnitts aus einem Stand.
+Konzept 09, „Die Abwehr im Pull“ und „Ohne Heiler: der Tank“.
+
+### Holmgang ohne Heiler und die zwei Maßstäbe der Totenerweckung · N
+Holmgang hält den Tankbuster nicht ab, die Rückhaltung der Minderung unter ihm ist nur für Heiligen Boden und
+Meteoritenfall begründet. Totenerweckung zählt an einer Stelle als Deckung bei gesicherter Heilmenge, an einer anderen
+als sicherer Tod. Die Heilsumme von Walking Dead misst der Netto-Verlauf der LP, nicht die Summe der Heilungen; die
+Reichweite prüft Hard Slash, nicht Unmend; ein handlungsunfähiger Träger löst in Phase 2 nichts aus.
+Ort: Plan des gemessenen Tankbusters, `InDeathTriggerWindow`, Living-Dead-Rückhaltung.
+Nächster Schritt: je Unverwundbarkeit im Loop festlegen, was unter ihr zurückgehalten wird, und die Heilsumme am
+Ereignis prüfen.
+Konzept 09, „Gemessener Tankbuster: das geringste Mittel“ und „Schutzmechaniken mit Auslöser und die Heilung“.
+
+### Plan und Pull-Abwehr: Stellungen der Schalter, Stufensynchronisation, Bilanz · N
+Nicht beschrieben ist, was mit „Hold mitigation in a pull until your health needs it“ aus gilt, was mit „Spend only“
+aus und Unverwundbarkeit an geschieht (sie fiele, wo die Staffel genügt), und was ein Tank unter der Stufe seiner
+kurzen Minderung im Pull drückt. Die Schwelle der Zeit bis zum Tod macht die Unverwundbarkeit nicht verfügbar und führt
+in den Zustand ohne Rückhaltung. Dem gemessenen Tankbuster fehlt die Bilanz für einen zu niedrig gespeicherten Wert,
+der Triage der Preis des Heiler-Vorrangs.
+Ort: `BigMitigationHeldInPull`, `InvulnerabilityReadyBy`, Zustände Z1 bis Z4 des Plans.
+Nächster Schritt: jede Stellung am Code lesen, im Konzept führen, Lücken im Loop schließen.
+Konzept 09, „Gemessener Tankbuster: das geringste Mittel“ und „Die Abwehr im Pull“.
+
+### Negativliste der Marker: Nutzen aus der Erhebung nicht ausgewertet · N
+Von 460 Tankbustermarkern blieben 39 ohne Treffer; ob einer davon von einem Pfad stammt, dem bei diesem Boss nie ein
+Treffer folgt, ist nicht ausgezählt. Nur dann spart die Liste eine Abwehr; sonst trägt sie allein das Risiko eines
+gelisteten echten Tankbusters.
+Ort: `DataCenter.TankbusterMarkerKey`, Auswertung der Mitschnitte.
+Nächster Schritt: die 39 je Gebiet, Boss und Pfad auszählen und danach über die Liste im Loop urteilen.
+Konzept 09, „Tankbuster-Marker: Erkennung und Negativliste“.
+
+### Hilfe der Tanks für andere: Herz des Korunds ab Werk, Intervention, Oblation · N
+Das Herz des Korunds für ein Mitglied der kritischen Klasse läuft nur unter einer Wahl, die ab Werk nicht steht; der
+Paladin hilft nur einem anderen Tank, die drei anderen Tanks jedem Ziel eines Tankbusters; Oblation ist als Hilfe
+ausgeschlossen, auch wo The Blackest Night nicht geht. Im Kampf bleibt ein Mitglied bei 12 % oder ein markierter
+Schadensausteiler ohne die Hilfe, die bereitliegt.
+Ort: `GNB_Reborn`, `PLD_Reborn`, `DRK_Reborn`, Hilfe für das Ziel eines Tankbusters.
+Nächster Schritt: je Fall im Loop Voreinstellung, Text der Option und Regel prüfen.
+Konzept 09, „Hilfe für das Ziel eines Tankbusters“.
+
+### Große Minderung zuerst: nur mit Vorhersage, und die Zusatzwirkung der ersten vier Sekunden · N
+Ohne BossModReborn-Vorhersage steht bei Marker oder gelistetem Wirken die kurze Minderung vor der großen; fällt sie
+früher als vier Sekunden vor dem Treffer, liegt ihre Zusatzwirkung beim Treffer nicht mehr. Die Sperre der Minderung im
+letzten GCD von Holmgang nennt die reaktiven Pfade und die drei anderen Tanks nicht; welche Zusatzwirkungen die Tabelle
+der Abwehr zählt, steht nicht da.
+Ort: Reihenfolge der Einzelabwehr in den vier Tank-Rotationen, Fenster der Wirk-Erkennung.
+Nächster Schritt: im Loop die Reihenfolge für jeden bekannten Tankbuster ohne Messung fassen.
+Konzept 09, „Einzelabwehr und Gruppenwerkzeug aller Tanks ohne Messung“ und „Krieger: die übrige Abwehr“.
+
+### Gemeldeter tödlicher Treffer: Wirkung der Unverwundbarkeit unbelegt, Lage ohne sie · N
+Dass Heiliger Boden und Meteoritenfall einen schon gemeldeten Treffer abfangen, steht als Tatsache da und ist nach
+demselben Konzept unbelegt; Meteoritenfall halbiert dabei die LP. Ist die Unverwundbarkeit nicht bereit oder nicht
+gelernt, nennt die Regel kein Mittel, obwohl eine sofortige eigene Heilung in der gemessenen Wartezeit landen kann.
+Ort: Regel des gemeldeten Treffers in der Tank-Basis (Bezeichner in Schritt 3 am Code bestimmen).
+Nächster Schritt: Annahme je Job mit Nachsteuerung und Vorhersage führen; die Lage ohne Unverwundbarkeit im Loop regeln.
+Konzept 09, „Ein gemeldeter Treffer, der tötet“.
+
+### Abschütteln im Pull und Waffengang in der Abwechslung · N
+Läuft Verdammnis oder Urimpuls, weil der Verlauf eines Pulls sie brauchte, nimmt Abschütteln an einem Flächenzauber im
+Rudel sie dem Krieger; nur der Tankbuster hält es. Waffengang zählt in der Abwechslung der Gruppenwerkzeuge mit der
+Dauer aus dem Wirktext, obwohl seine Wirkung mit der nächsten Aktion endet: Reflexion wartet dann auf nichts.
+Ort: `WAR_Reborn` (Abschütteln), `TankAreaDefenseStretched`.
+Nächster Schritt: am Code lesen, was gilt, und beide Lagen im Loop regeln.
+Konzept 09, „Krieger: die übrige Abwehr“ und „Reflexion und Gruppenwerkzeug wechseln sich über eine Folge von Raidwides ab“.
+
+### Tankwechsel: Maß für die Gefahr des Co-Tanks, zwei Haltungen, Allianz, Helfer, Tod · N
+Der Co-Tank wird Sekunden vor seiner Minderung gegen den ungeminderten Treffer gemessen (unnötige Übernahme); das
+LP-Kriterium des eigenen Wechsels ist direkt nach jedem größeren Tankbuster erfüllt; nach dem Wechsel kann der Gegner
+durch eigenen Schaden zurückspringen; im Allianzraid bleiben beide Seiten still; wirkt ein Helfer den Tankbuster, hält
+Geteiltes Leid; Tod eines der beiden während eines offenen Wechsels ist nicht geregelt.
+Ort: Regeln des Tankwechsels in der Tank-Basis, „Die andere Seite“.
+Nächster Schritt: je Lage im Loop Preis und Regel bestimmen, die Begründung der Voreinstellung an den Lagen führen, in
+denen die Regel wirkt.
+Konzept 09, „Tankwechsel nach einem Tankbuster: Geteiltes Leid auf den anderen Tank“.
 
 ### Reiryu: Benediction, Leichtgruppe, Selbstkorrektur ohne Rückweg · N
 Benediction bleibt zurück, obwohl ein Heiler allein die Frist nur knapp hält; der Rang der Figuren vor Klasse 2 ist nur

@@ -44183,6 +44183,25 @@ Aufgezeichnet mit `--record`.
 
 *Prüfgrad:* Lesender Durchgang eines Hilfsagenten je Einheit (LLM, kein unabhängiger Prüfer nach „Prüfgrad“), jeder übernommene Befund von mir am Text und an Spielblatt, Spur, Modell oder Quelle gehalten; `check_concept_refs.py` und `check_todo_open.py` grün. Aussagen über Code sind in diesem Schritt nicht geprüft; sie stehen für Schritt 3 vor.
 
+### A1590 · Gesamtdurchgang, Schritt 1: Konzept 09 (26.12.2026)
+
+*Umfang:* drei Einheiten von Konzept 09 (Momentaufnahme am Stand 84235d3ed): Zeilen 1–1120 (24 Befunde eines Hilfsagenten: 0 hoch, 11 mittel, 13 niedrig), 1121–2067 (23 Befunde: 2 hoch, 14 mittel, 7 niedrig) und 2068–2878 (22 Befunde: 2 hoch, 11 mittel, 9 niedrig). Jeden übernommenen Befund habe ich am Konzepttext und, wo er eine Spieltatsache oder Quelle betrifft, an der Primärquelle gehalten. 35 Stellen berichtigt, 12 Punkte ins TODO (zwei Defekte, zehn offene Arbeit), der Rest für Schritt 2 und 3 vorgemerkt. Konzept 09 ist damit in Schritt 1 ganz gelesen.
+
+*Berichtigte Tatsachen und Widersprüche:*
+- *Pull-Linie:* Der Text nannte 30 % als entschieden („bleibt“), die eigene Tabelle nennt über vier Fälle 14,0 Tote je 100 Läufe bei 20 % gegen 18,6 bei 30 %. Geprüft war nur der Abstand zu 25 %. Der Text sagt jetzt, dass der Vergleich zu 20 % offen ist; die Falsifikation nennt die Zahlen der Tabelle (10,2 gegen 3,0 statt 11,0 gegen 3,2). Zwei Vergleiche ausgeschlossener Optionen stammen aus einem älteren Modellstand und sind so gekennzeichnet.
+- *Rückhaltung unter einer Unverwundbarkeit:* „Unter ihr trifft der Tankbuster nicht“ gilt für Heiligen Boden und Meteoritenfall, nicht für Holmgang und Totenerweckung, die nur die LP über 0 halten.
+- *Negativliste:* Der Schlüssel ist Gebiet, Pfad und Boss; drei Stellen sprachen nur vom Gebiet. „Unter den 483“ nannte eine Zahl ohne Herkunft; die Erhebung zählt 460 Marker. „Die meisten Treffer vor dem Ende der fünf Sekunden“ widersprach der Messung (202 von 421 später).
+- *Totenerweckung:* Walking Dead beginnt bei 0 LP und hält danach 1 LP; die Selbstheilung trägt Walking Dead (Status 811), nicht Living Dead (Status 810, xivapi am 26.12.2026). Das Beispiel „vier Waffenfertigkeiten reichen knapp“ gilt gegen einen Gegner; im Rudel füllen ein bis zwei Flächentreffer. Die Begründung der Rettung des Co-Tanks („die Gruppe schuldet ihm seine vollen LP“) widersprach der eigenen Messung (fremde Heilung 10 bis 23 %).
+- *Krieger:* Zwei Tabellenzeilen führten „Abschütteln wartet unter Urinstinkt nicht“ als offenen Defekt; die Regel wartet (A1326). „Ab Werk fällt Urimpuls nicht vor dem Tankbuster eines einzelnen Bosses“ war der alte Stand der Voreinstellung.
+- *The Balance (Warrior Basic Guide, erneut wörtlich gelesen 26.12.2026):* Verdammnis mit Urimpuls und Verdammnis mit Schutzwall stehen beide unter „The 60s“; der Schluss „beide großen erst darüber“ stand dort nicht. Drei Aussagen über Reflexion und Abschütteln („stapelt beide“, „unter den Gruppenwerkzeugen“, „mal stapeln, mal verteilen“) stehen nicht im Guide und sind jetzt als eigener Schluss oder unbelegt geführt.
+- *Mehrteiliger Tankbuster:* „Grenzen“ nannte noch den GCD als Maß; es gilt die Dauer von Schutzwall (A1545). Der zweite Schlag ist nur gedeckt, soweit die Abwehr gegen den ersten noch liegt.
+- *Arcane Crest* wird auf Stufe 40 erlernt, nicht 84 (xivapi, Aktion 24404).
+- Zwei Zahlenpaare für dieselbe verworfene Option (163 statt 133 gegen 132 statt 102) auf das des Modells gestellt.
+
+*Ins TODO:* Krieger als zweiter Tank ohne Urimpuls auf den eigenen Tankbuster (Defekt); Zurückholen wartet hart auf die Unverwundbarkeit, wo sein Wortlaut einen Vorzug nennt (Defekt); Pull-Linie; Holmgang und die zwei Maßstäbe der Totenerweckung; Stellungen der Schalter und Stufensynchronisation; Nutzen der Negativliste; Hilfe der Tanks für andere; große Minderung zuerst; gemeldeter tödlicher Treffer; Abschütteln im Pull und Waffengang; Lagen des Tankwechsels.
+
+*Prüfgrad:* Lesender Durchgang eines Hilfsagenten je Einheit (LLM, kein unabhängiger Prüfer nach „Prüfgrad“), jeder übernommene Befund von mir am Text und an Spielblatt oder Quelle gehalten; `check_concept_refs.py` und `check_todo_open.py` grün. Aussagen über Code sind in diesem Schritt nicht geprüft; sie stehen für Schritt 3 vor. Die Befunde mittlerer Schwere, die als TODO stehen, sind am Konzepttext bestätigt, ihre Lösung ist nicht geprüft.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
