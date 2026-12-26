@@ -1175,7 +1175,7 @@ merklich schneller zu beenden; sie kostet Geld, und sie für einen gewöhnlichen
   - *Verworfen:* Angleichung als Kriterium (kein Savage- oder Extreme-Kampf von 7.x hat sie, wohl aber jeder Dungeon der
     ersten Stufe); allein die Mindeststufe (die gewöhnlichen Prüfungen der nächsten Stufe lägen darüber); „alle Extreme“
     (ältere sind leicht).
-  - *Nicht erfasst:* the Final Verse (Quantum) und der Gabelturm. Der erste nennt keine Mindeststufe, der zweite trägt die von
+  - *Nicht erfasst:* the Final Verse (Quantum) und der Fork-Turm (Forked Tower). Der erste nennt keine Mindeststufe, der zweite trägt die von
     Kreszentia (690); keine Angabe des Spiels zeigt dort die Schwierigkeit. Wer dort trinken will, stellt „überall“ ein.
   - Dungeons, Prüfungen und Raids der normalen Stufe, die offene Welt und die Trainingspuppe sind gewöhnliche Kämpfe: keine
     Tinktur. Upstreams Ausnahme für die Trainingspuppe unter „nur High-End" ist entfernt (A501) – auf ihr wird nichts
@@ -1612,7 +1612,7 @@ das Warten dort einen Einsatz, geht Aim. *Die Wirkdauer
   („Die Uhr für die Phantom-Angriffe der Jobs ohne eigenes Burstfenster“).
 - *SWOT:* Stärke: jeder Aim im Burst des eigenen Jobs, ohne Einsatz zu verlieren. Schwäche: Die Kampfzeit ist eine
   Vorhersage; fällt das Ziel früher, geht ein gehaltener Aim höchstens w s zu spät oder gar nicht. Chance: In langen
-  Gefechten und im Gabelturm, wo Gruppen-Buffs im Burst liegen, wächst der Zuschlag. Bedrohung: Eine Rotation, die nie
+  Gefechten und im Fork-Turm, wo Gruppen-Buffs im Burst liegen, wächst der Zuschlag. Bedrohung: Eine Rotation, die nie
   nach der Tinktur ruft (fremde Rotationen), lässt die Uhr leer; dann geht Aim, sobald er bereit ist.
 - *Falsifikation:* (1) Kein Defekt, weil beide am Pull beginnen? Nur, solange Aim nie aus dem vorigen Kampf nachläuft;
   in Kreszentia tut er das zwischen dicht folgenden Kämpfen. (2) Option falsch, weil der Burst-Zuschlag unbekannt ist?

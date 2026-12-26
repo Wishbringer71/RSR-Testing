@@ -16,7 +16,8 @@ vom eingehenden Schaden. Jede Minderung, die währenddessen läuft, drosselt gen
 Barriere brechen soll — Reflexion nimmt 10 % von jedem Gegner, Abtausch verlängert bei jedem physischen
 Angreifer den Abstand zwischen zwei Angriffen um 20 % für 15 Sekunden (es bleiben 83 % seiner Angriffe), eine
 Betäubung hält den Strom ganz an. Im Bosskampf ist das
-umgekehrt: Dort kommt der Schaden als angesagter Einzeltreffer, der die Barriere ohnehin bricht, und
+umgekehrt: Dort kommt der Schaden als angesagter Einzeltreffer, der die Barriere meist bricht (gemessen in Dungeons und
+Prüfungen: drei von sechs Tankbustern, „Sachstand“; Savage nicht gemessen), und
 die Minderung wäre echter Schutz, den aufzugeben nichts einbringt.
 
 Seine Klarstellung dazu (10.09.2026, A47): Beim Tankbuster ist alles richtig – die Barriere soll kommen, und das
@@ -125,8 +126,8 @@ falsch* (eine andere wäre besser), *ausgeliefert, und nichts ändert sich – w
   am Pullbeginn 7 s warten; der Notfall unter der Gesundheitsschwelle wartet auf nichts. Nichts ändert sich: In Pulls,
   die kürzer sind als Verlangsamung und Betäubungskette („Der Ablauf eines Pulls“, rund 30 bis 40 s mit Weißmagier und
   Abtausch), kommt die Barriere über diesen Zweig nicht. Nullvariante: `WheneverDefensesOpen`, wählbar.
-- *Gegenrichtung (V4).* Kein Defekt: widerlegt – betäubt der Weißmagier das Rudel unter der Barriere, steht der Strom,
-  und sie läuft aus. Option falsch: Sanctus ist sein einziger Flächenzauber ohne Vorbedingung; der Preis ist
+- *Gegenrichtung (V4).* Kein Defekt: nicht widerlegt – die Überlegung sagt, unter Betäubung steht der Strom und die Barriere läuft aus; gemessen
+  brachen mit Betäubung unter der Barriere 16 von 25, ohne 23 von 46 (TODO, „Barriere und Betäubung: die Messung stützt die Prämisse nicht“). Option falsch: Sanctus ist sein einziger Flächenzauber ohne Vorbedingung; der Preis ist
   Einzelzielschaden für höchstens die 7 s der Barriere, begrenzt durch die zwei Grenzen der Regel. Nichts ändert sich:
   ohne Weißmagier unter RSR, und wenn die Betäubungskette des Rudels schon aufgebraucht ist. Nullvariante:
   `HoldHolyForBlackestNight` aus.
@@ -218,7 +219,7 @@ Barriere fällt mit `TankbusterOnMe` ohne weitere Bedingung.
 **Die Barriere geht nicht neben dem Bündel eines gemessenen Tankbusters (A1431).** Der Gedanke dafür: Sie kostet nichts, wenn der Treffer sie bricht, weil Dark Arts die MP zurückgibt.
 Gemessen trägt er nicht. In sechs Plänen für ihn als Dunkelritter (12. und 13.12.2026) sagte RSR 28 bis 44 % der Maximalgesundheit an, jedes Mal genug für einen Bruch. Angekommen sind, Schilde
 eingerechnet, 29, 19, 38, 19, mindestens 44 und 19 %: Der Plan rechnet mit dem höchsten je gemessenen Treffer, und bis zum Einschlag kommen Minderungen und Schilde anderer dazu. Drei von
-sechs Barrieren wären ausgelaufen, eine ist es. Der Tank überlebte jeden der Treffer. Das geringste Mittel bleibt deshalb auch für die Barriere die Regel.
+sechs Barrieren wären ausgelaufen, eine ist es. Der Tank überlebte jeden der Treffer. Das geringste Mittel bleibt deshalb auch für die Barriere die Regel. Das ist meine Ableitung aus seiner Regel für den gemessenen Tankbuster; seine Klarstellung zur Barriere („beim Tankbuster soll sie kommen“) ist älter und nennt den Plan nicht. Ob die jüngere Regel die ältere einschränkt, ist offen (TODO, „Barriere neben dem Plan des gemessenen Tankbusters: zwei seiner Angaben“).
 - *Preis:* Bei jedem zweiten dieser Tankbuster gehen bis zu 25 % der Maximalgesundheit an den Heiler, die eine Barriere ohne Kosten aufgefangen hätte.
 - *Grenze:* sechs Treffer aus Dungeons und Prüfungen; aus Savage, wo Tankbuster härter treffen, liegt keiner vor. Dort verlangt der Plan die Barriere, sobald er sie zum Überleben braucht.
 - *Verworfen:* Freigabe ab 25 % angesagtem Rest – an diesen Fällen zur Hälfte falsch; eine höhere Schwelle hätte keinen Beleg.
@@ -337,7 +338,7 @@ sie, sperrte jede Oblation die gleich danach fällige Barriere.
 
 **Keine Gruppenbetäubung.** Eine Betäubung ist der Grenzfall der Minderung: Für ihre Dauer kommt
 nicht weniger Schaden, sondern gar keiner. Sanctus (Holy), ab Stufe 82 Sanctga (Holy III), hält alles im
-Umkreis von acht Yalm 4 Sekunden lang an (`ActionId.resx` 139, 25860). Der Weißmagier kann das im
+Umkreis von acht Yalm 4 Sekunden lang an (Dauer: `ActionId.resx` 139, 25860; Radius: Blatt `Action`, `EffectRange` 8). Der Weißmagier kann das im
 Trash absichtlich aufrechterhalten: `WHM_Reborn.ShouldStretchHolyStun` streckt die Betäubung, solange sie
 den nächsten Sanctus überdauert — **hinter einer Option, ab Werk an** (Konzept 08, „Die Aussetzregeln des Sanctus (Weißmagier)“). Erst wenn
 die Gegner immun sind, läuft der Strom wieder; das zeigt das Spiel nicht als Status, `StunWatch` liest es aus
@@ -463,8 +464,8 @@ Pull-Zweig nie; der Zweig trägt sie deshalb nicht (A1196).
 
 **Keine verlangsamte Gruppe.** Verlangsamung ist nicht bloß ein Zauberer-Debuff: Ihr Wirktext nennt
 neben Wirk- und Wiederholzeit ausdrücklich die **Verzögerung der Automatikangriffe**, und Trash-Gegner
-liefern den Großteil ihres Schadens genau darüber. Abtausch (Arm’s Length) legt Verlangsamung +20 % auf jeden
-physischen Angreifer für 15 s: Der Abstand zwischen zwei Angriffen wächst um ein Fünftel, es bleiben 83 % der Angriffe
+liefern den Großteil ihres Schadens genau darüber. Abtausch (Arm’s Length) legt Verlangsamung (Status 9, deutsch „Gemach“) +20 % auf jeden
+physischen Angreifer, der sie annimmt (Konzept 02: 189 von 223 Rudelgegnern, keiner von 33 mit Bossrang), für 15 s: Der Abstand zwischen zwei Angriffen wächst um ein Fünftel, es bleiben 83 % der Angriffe
 (1/1,2; der einzelne Treffer bleibt gleich groß, C57). Die nötige Rate steigt damit um ein Fünftel – knapp unter
 Schutzwall (ein Viertel) und fast doppelt so viel wie unter einer schwachen Minderung (ein Neuntel). Die Verlangsamung
 zählt deshalb zu den starken und sperrt wie sie.
@@ -592,8 +593,8 @@ Aggro oder an niemanden; danach erst wird der Wiederbelebte Ziel, und zwischen d
 Fähigkeitslücke trifft ihn der Raidwide ohne Barriere bei 21 %. *Grundlagen:* Der Schutz endet mit seiner ersten Aktion
 (Wirktext; sein Hinweis vom 10.12.2026; 129 von 208 Wiederbelebten handelten innerhalb der 5 s, Konzept 11,
 „Nach der eigenen Wiederbelebung“), wann, entscheidet ein anderer Spieler – eine Annahme, kein tragender Grund. Eine
-Barriere wirkt auf ihn: Im selben Mitschnitt nahmen Wiederbelebte im Fenster fremde Barrieren an (Taurochole, Barriere
-aus Göttliche Umarmung, Seraphenbelehrt), die Status kamen an. The Blackest Night hält 7 s, Oblation 10 s (Tabelle unter
+Barriere wirkt auf ihn: Im selben Mitschnitt nahmen Wiederbelebte im Fenster fremde Status an (die Minderung aus Taurochole, die Barriere
+aus Göttliche Umarmung, den HoT Seraphenbelehrt), darunter also eine Barriere. The Blackest Night hält 7 s, Oblation 10 s (Tabelle unter
 „Keine große Minderung“), beide also länger als der ganze Schutz von 5 s.
 - *Optionen.* (0) Filter behalten. (a) Filter streichen: Der Wiederbelebte zählt wie jedes Mitglied, wie bei den
   Heilungen (Konzept 07, „Der Wiederbelebte gilt als ungeschützt“). (b) Ihn nur nehmen, wenn ein angekündigter Treffer
@@ -675,8 +676,8 @@ rund 10 s keine. Jetzt gehen Edge oder Flood auch in dieser Zeit, sobald Darksid
 Dark Arts und der Burst-Grund warten wie bisher auf den fünften GCD.
 - *Gemessen* (12. und 13.12.2026, 35 Pulls mit mindestens zwölf eigenen Aktionen): In 19 kam die erste Edge oder Flood später als 5 s nach der ersten
   eigenen Aktion; 15 standen in den ersten 10 s länger als 5 s auf vollen MP; fünf schlugen mehr als zwei Aktionen ohne Darkside.
-- *Im Kampf:* Acht Gegner, Beginn mit Unleash bei vollen MP: Eine Flood trifft im ersten Webeplatz alle acht (8 × 160) und legt
-  Darkside, das jeden folgenden Treffer um 10 % hebt. Bisher kam sie vier GCDs später, und in der Zeit verfielen bis 1.900 MP (zwei
+- *Im Kampf:* Acht Gegner, Beginn mit Unleash bei vollen MP: Eine Flood trifft im ersten Webeplatz alle, die in ihrer Linie stehen (bis 8 × 160) und legt
+  Darkside, das jeden folgenden Treffer um 10 % hebt. Bisher kam sie vier GCDs später, und in der Zeit verfielen bis 1.800 MP (zwei
   Combo-Schritte zu 600, dreimal 200), 0,6 Flood oder rund 800 Potenz auf acht Gegner.
 - *Fläche im ersten Webeplatz:* Die Ausgabe nach Hard Slash oder Unmend nahm immer Edge, auch vor einem Rudel, wo Flood ab drei Gegnern mehr
   bringt (480 gegen 460, bei acht 1280), und unter Stufe 74 nichts, weil es dort Edge of Shadow nicht gibt. Sie wählt jetzt wie die

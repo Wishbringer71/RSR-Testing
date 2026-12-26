@@ -44202,6 +44202,30 @@ Aufgezeichnet mit `--record`.
 
 *Prüfgrad:* Lesender Durchgang eines Hilfsagenten je Einheit (LLM, kein unabhängiger Prüfer nach „Prüfgrad“), jeder übernommene Befund von mir am Text und an Spielblatt oder Quelle gehalten; `check_concept_refs.py` und `check_todo_open.py` grün. Aussagen über Code sind in diesem Schritt nicht geprüft; sie stehen für Schritt 3 vor. Die Befunde mittlerer Schwere, die als TODO stehen, sind am Konzepttext bestätigt, ihre Lösung ist nicht geprüft.
 
+### A1591 · Gesamtdurchgang, Schritt 1: Konzepte 10, 11 und 12 (26.12.2026)
+
+*Umfang:* je eine Einheit (Momentaufnahme am Stand 84235d3ed): Konzept 10, Zeilen 1–785 (23 Befunde eines Hilfsagenten: 1 hoch, 10 mittel, 12 niedrig); Konzept 11, Zeilen 1–1059 (26 Befunde: 1 hoch, 11 mittel, 14 niedrig); Konzept 12, Zeilen 1–1075 (20 Befunde: 0 hoch, 12 mittel, 8 niedrig). Jeden übernommenen Befund habe ich am Konzepttext und, wo er eine Spieltatsache oder Quelle betrifft, an der Primärquelle gehalten. 29 Stellen berichtigt (zwei davon in Konzept 03), 14 Punkte ins TODO (ein Defekt, dreizehn offene Arbeit), der Rest für Schritt 2 und 3 vorgemerkt.
+
+*Konzept 10 (Schwärzeste Nacht):*
+- „Der Einzeltreffer bricht die Barriere ohnehin“ widersprach der eigenen Messung (drei von sechs gemessenen Tankbustern hätten sie nicht gebrochen); der Satz nennt jetzt den gemessenen Stand.
+- Die Zurückhaltung der Barriere neben dem Plan des gemessenen Tankbusters stand als seine Regel da. Sie ist meine Ableitung aus seiner Regel für den gemessenen Tankbuster; seine ältere Klarstellung sagt, beim Tankbuster soll die Barriere kommen. Der Text nennt das jetzt, der Punkt steht im TODO.
+- Die Falsifikation der Gegenrichtung nannte „unter Betäubung läuft die Barriere aus“ widerlegt; gemessen brachen mit Betäubung 16 von 25, ohne 23 von 46. Sie steht jetzt als nicht widerlegt.
+- Rechenfehler: 2 × 600 + 3 × 200 sind 1.800, nicht 1.900. Taurochole und Seraphenbelehrt sind keine Barrieren. Der Radius von Sanctus steht im Aktionsblatt, nicht im Wirktext. Flood trifft eine Linie, nicht alle acht. Abtausch verlangsamt nur Gegner, die den Status annehmen.
+
+*Konzept 11 (Wiederbelebung):*
+- *Eigener Fehler:* „Gabelturm“ war ein selbst gebildeter deutscher Name (acht Stellen in den Konzepten 11 und 03). Die deutschen Spielblätter nennen „Fork-Turm“, „Der Turm des Blutes“ und „Der Turm der Magie“ (xivapi v2, 26.12.2026); ersetzt.
+- *Phönixfeder:* Das Konzept nannte „kein offizieller Text gesichtet“ und die Wirkzeit unbelegt. Die offiziellen Patchnotes 7.3 (wörtlich gelesen 26.12.2026) nennen: im Kampf in der offenen Welt und in sieben Inhaltsarten, Reichweite 5 auf 15 Yalm, Wirkzeit 5 auf 8 s, 360 s Wiederverwendung, auch auf Spieler außerhalb der Gruppe.
+- Anforderung W9 und der Sachstand kannten die Wiederbelebung anderer unter dem Schutz nicht, die die Regel seit A1369 zulässt. Der Sachstand zum Hartwirken ließ die beiden Abwägungsmodi aus. Ein Verweis nannte Punkt 4 statt Punkt 3; „einen Zauber länger“ sind zwei GCDs; „Sterbenselend“ trägt nur, wer mit Schwäche erneut starb.
+- Läuft Spontaneität, geht die Wiederbelebung auch einem Heil-GCD ohne Wirkzeit vor, obwohl der den Status nicht verbraucht: als Defekt im TODO.
+
+*Konzept 12 (Gleißender Schein):*
+- Das Ersetzen eines laufenden Buffs stand unter den tragenden Annahmen als unbelegt und unter „Grenzen“ als gemessen; beide Stellen nennen jetzt die Messung vom 25.12.2026.
+- „Sobald die Rotationen auseinanderlaufen, ist die reine Solar-Regel optimal“ gilt nach den eigenen Tabellen bis vier Beschwörer; bei fünf liegt sie bei 66 % gegen 83 %.
+- Der Platz vor der Beschwörung nennt jetzt seinen Preis und The Balance als Gegenposition.
+- Offen im TODO: Das Phasenmodell zählt fünf Demi-GCDs je Fenster, der Zyklus daraus füllt 116 statt 120 s, xivanalysis erwartet sechs (Befund des Hilfsagenten, Rechnung von mir nachvollzogen: 15 + 15 + 25 + 24 + 27 + 10 = 116; das Modell selbst ist in diesem Schritt nicht gelaufen).
+
+*Prüfgrad:* Lesender Durchgang eines Hilfsagenten je Einheit (LLM, kein unabhängiger Prüfer nach „Prüfgrad“), jeder übernommene Befund von mir am Text und an Spielblatt, Patchnotes oder Archiv gehalten; `check_concept_refs.py` und `check_todo_open.py` grün. Aussagen über Code sind in diesem Schritt nicht geprüft; die Befunde, die als TODO stehen, sind am Konzepttext bestätigt, ihre Lösung ist nicht geprüft.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

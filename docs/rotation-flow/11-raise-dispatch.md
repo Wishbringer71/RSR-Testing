@@ -20,7 +20,7 @@ Wiederbelebung geht als nächster GCD hinaus; dazwischen liegt höchstens dieser
 Heil-GCDs zurück (`SwiftRaisePending`); bei Rotmagier und Beschwörer wartet die GCD-Heilung zentral
 („Zustand von Spontaneität“).
 
-**Wer wann wiederbelebt.** Hartwirken nur, wenn keine Spontaneität mehr kommt, und in den Nur-Heiler-Modi nur, wenn
+**Wer wann wiederbelebt.** Hartwirken nur, wenn keine Spontaneität mehr kommt (in den beiden Abwägungsmodi auch, wenn die Wirkzeit kürzer ist als das Warten auf sie; in einem Modus nie), und in den Nur-Heiler-Modi nur, wenn
 außer dem Spieler kein Heiler lebt („Hartwirken wartet nur auf eine Spontaneität, die auch kommt“,
 „Die Bezugsmenge: wer gilt als lebender Rezzer“). Swiftcast bleibt für die Wiederbelebung zurückgelegt; mit
 „Raise with Swiftcast or Dualcast" aus geht ein laufender Status erst vor seinem Ablauf in sie
@@ -30,7 +30,7 @@ anderer gerade wiederbelebt, wird nicht gewählt, und die eigene Wiederbelebung 
 („Zeitlicher Ablauf: Wirken, Landen, Annehmen“). Schadenszauber lassen das Mana der Wiederbelebung stehen
 („Das Mana für die Wiederbelebung“). Tote, die nur die Mittel des Inhalts aufheben, nehmen nur diese
 („Tote, die nur die Wiederbelebung des Inhalts aufhebt“). Nach der eigenen Wiederbelebung gibt RSR den Schutz der
-Temporären Unverwundbarkeit nur für Heilung und Abwehr vor einem Treffer danach auf und schaltet sich wieder an, wenn
+Temporären Unverwundbarkeit nur für Heilung und Abwehr vor einem Treffer danach und für die Wiederbelebung eines anderen auf und schaltet sich wieder an, wenn
 der Tod es ausgeschaltet hat („Nach der eigenen Wiederbelebung“).
 
 ## Anforderungen und tragende Annahmen
@@ -45,7 +45,7 @@ der Tod es ausgeschaltet hat („Nach der eigenen Wiederbelebung“).
 | W6 | Eine Phönixfeder fliegt, wenn niemand mehr wiederbeleben kann (seine Vorgabe) | Feder nur, wenn in der Bezugsmenge kein Rezzer ab seiner Stufe lebt; nicht in Bewegung, nicht vor einem Tankbuster auf ihn, nicht wenn er vor dem Ende der Wirkzeit fällt | „Die Phönixfeder“ | A372 | Wartezeilen der Feder in `DefenseTrace.log` |
 | W7 | Ein Tank hält Aggro; der Nebenheiler wird vor dem Tank aufgehoben, solange einer den Gegner hält (seine Vorgabe, 25.09.2026, präzisiert) | Zuerst ein Tank, wenn in der eigenen Gruppe keiner steht, sonst der Heiler vor dem toten Tank | „Vorgabe des Auftraggebers (25.09.2026)“ | C36, A1278 | ACT: Reihenfolge der Wiederbelebungen |
 | W8 | Bevor etwas verschwendet wird, ist es zu nutzen (seine Vorgabe, 03.11.2026) | Mit „Raise with Swiftcast or Dualcast" aus geht ein laufender Status nur dann in die Wiederbelebung, wenn der nächste GCD seine letzte Gelegenheit ist | „Mit der Einstellung aus geht ein laufender Swiftcast oder Dualcast erst dann in die Wiederbelebung, wenn er sonst ungenutzt abliefe“ | A504 | ACT: kein Swiftcast-Status, der ungenutzt abläuft (Zeile 30 ohne vorausgehenden Zauber) |
-| W9 | Sicherheit vor Schaden (Spielweise), nach der eigenen Wiederbelebung | Der Schutz der Temporären Unverwundbarkeit geht nur für Heilung oder Abwehr auf, und nur, wenn kein angekündigter Treffer in ihm landet | „Nach der eigenen Wiederbelebung“, Bedingungen 2 bis 4 | A539 | Zeilen „raise protection given up for …" und „raise protection kept for …" |
+| W9 | Sicherheit vor Schaden (Spielweise), nach der eigenen Wiederbelebung | Der Schutz der Temporären Unverwundbarkeit geht nur für Heilung, Abwehr oder die Wiederbelebung eines anderen auf, und nur, wenn kein angekündigter Treffer in ihm landet | „Nach der eigenen Wiederbelebung“, Bedingungen 2 bis 4 | A539 | Zeilen „raise protection given up for …" und „raise protection kept for …" |
 | W10 | Der Text von „Turn off when you die" bindet (seine Vorgabe) | Wieder an nur nach einem Aus durch den Tod, im selben Kampf und in derselben Zone | „Wieder an nach der Wiederbelebung“ | A539 | Zeilen „RSR off: you died in combat …" und „RSR on again (<Art>): raised in combat" |
 
 „Keep the MP a raise needs“ und die Behandlung der Toten, die nur die Mittel des Inhalts aufheben, leiten sich aus W1
@@ -74,7 +74,7 @@ nicht wirkt.
   Spielquelle). Stimmt es nicht, fliegt die Feder nie. Lauf: Wartezeilen der Feder ohne Wurf, wo kein Rezzer lebt.
 - *Den Status, der nur die Mittel des Inhalts zulässt, trägt jeder Spieler im Inhalt* (Schluss aus den Wirktexten und
   aus BossModReborns Lesart). Stimmt es nicht für den Lebenden, wählt die Job-Wiederbelebung einen Toten, den sie nicht
-  aufhebt. Lauf: Zeile „raise: … only the duty's own raises" im Gabelturm.
+  aufhebt. Lauf: Zeile „raise: … only the duty's own raises" im Fork-Turm.
 
 **Falsifikation je Regelgruppe**, wo sie nicht schon beim Abschnitt steht (der Einschub:
 „Im späten Webfenster, nicht im ersten“; der Tote in Bewegung: „Ein Toter in Bewegung: eine Antwort je 75 ms“; nach der
@@ -241,7 +241,8 @@ zurück, die Wiederbelebung nähme den GCD, und der Lebende stürbe am nächsten
 - *Ausgenommen* sind `RaisePlayerFirst` an und dein eigener Wiederbelebungsbefehl.
 - *Läuft Spontaneität schon,* wenn das Mitglied kritisch wird, geht die Wiederbelebung vor: Sie braucht einen GCD, danach
   ist die Heilung frei; Fähigkeiten zur Heilung gehen dazwischen. Eine Heilung mit Wirkzeit verbrauchte sie, und der
-  Tote wartete auf ihre Abklingzeit.
+  Tote wartete auf ihre Abklingzeit. Für einen Heil-GCD ohne Wirkzeit trägt dieser Grund nicht: Er ließe den Status stehen,
+  und der Sterbende bekäme seine Heilung einen GCD früher (TODO, „Laufende Spontaneität: Sofort-Heilung eines Sterbenden wartet auf die Wiederbelebung“).
 - *Preis:* Der Tote steht einen GCD später auf, bei anhaltender Not mehrere.
 - *Falsifikation:* (1) *Kein Defekt:* Die Heil-Fähigkeiten retten ihn; dann ist er vor dem GCD nicht mehr kritisch, und
   Spontaneität fällt. (2) *Option falsch:* Der Tote ist der einzige andere Heiler und fehlt der Heilung; wer lebt, fällt
@@ -303,9 +304,9 @@ nie: Es verlangt Dualcast (`ModifyVerraisePvE`, `StatusNeed`).
 **Ein laufender Swiftcast oder Dualcast bleibt auch bei Rotmagier und Beschwörer für die Wiederbelebung** (A1279,
 `RunningSwiftHeldForRaise`). Gerade wenn sie wiederbeleben, ist der Heiler meist tot, und ihre GCD-Heilung ist
 freigegeben, weil kein anderer Heiler lebt oder ein Mitglied in der kritischen Klasse steht (Konzept 02, „Heiler (WHM ·
-AST · SGE · SCH)“, „Identisch in allen vier“, Punkt 4). Mit `RaisePlayerFirst` aus steht die Heilung vor der
-Wiederbelebung. Ohne Sperre nähme Vercure oder Physick den Status, der Tote bliebe beim Rotmagier einen hartgewirkten
-Zauber länger liegen, beim Beschwörer 8 s Wirkzeit oder bis zum nächsten Swiftcast.
+AST · SGE · SCH)“, „Identisch in allen vier“, Punkt 3). Mit `RaisePlayerFirst` aus steht die Heilung vor der
+Wiederbelebung. Ohne Sperre nähme Vercure oder Physick den Status, der Tote bliebe beim Rotmagier zwei GCDs
+länger liegen (Vercure, dann ein hartgewirkter Zauber für neues Dualcast), beim Beschwörer 8 s Wirkzeit oder bis zum nächsten Swiftcast.
 - *Regel:* Die selbst gewählte GCD-Heilung eines Wiederbelebers, der kein Heiler ist, wartet, wenn ein Status läuft oder
   gerade gedrückt ist, er in die Wiederbelebung geht (`RunningSwiftGoesToRaise`) und die Wiederbelebung jetzt auch
   ausgelöst würde. Hält die Rotation sie zurück – der Rotmagier im Burst mit `PreventRaising`, der Beschwörer unter Solar
@@ -563,9 +564,9 @@ Letztes, wenn weder Spontaneität noch Hartwirken die Wiederbelebung bringt (Ups
 **Die Feder wirkt 8 s und teilt ihre Wiederverwendung mit allen Arzneien** (Spieldaten, xivapi, 26.10.2026: Item 4570
 `CastTimeSeconds` 8, `Cooldowns` 360, Aktion 43336 Abklinggruppe 59, Reichweite 15 Yalm, UI-Kategorie „Medicine"; die
 Abklinggruppe teilt sie mit allen Arzneien, Konzept 03, „Eine Wiederverwendung für alle Arzneien“). Seit Patch 7.3 ist
-sie im Kampf in Inhalten für vier Spieler und in der offenen Welt erlaubt, reicht 15 statt 5 Yalm und belebt auch
-Spieler außerhalb der Gruppe (Fan-Wiki consolegameswiki, mein-mmo; kein offizieller Text gesichtet), nicht in Prüfungen
-und Raids für acht. Dass 7.3 die Wirkzeit einführte, ist nicht belegt; eine der Quellen nennt sie unverändert. Im Kampf
+sie im Kampf in der offenen Welt und in einer Liste von Inhaltsarten erlaubt (Instanced Dungeons, Guildhests, 4-player Trials, Treasure Dungeons, Deep Dungeons, Field Operations, Variant Dungeons), reicht 15 statt 5 Yalm, belebt auch
+Spieler außerhalb der Gruppe, wirkt 8 statt 5 s und hat 360 s Wiederverwendung (offizielle Patchnotes 7.3, wörtlich gelesen 26.12.2026); Prüfungen
+und Raids für acht nennt die Liste nicht. Im Kampf
 zählt sie erst, seit die Feder dort erlaubt ist.
 
 Daraus folgen vier Regeln (A372), alle in `PhoenixDownItem` und `UseHpPotion`, für jede Rolle gleich:
@@ -780,7 +781,7 @@ gesetzt, damit die Wiederbelebung des Inhalts ihn findet; die Prüfung sitzt nac
   nach Zeile 4262, dauerhaft, nicht reinigbar): 1755 „The influence of Eureka-forged weapons is making resurrection by
   certain means impossible." (Baldesion-Arsenal), 2449 und 3380 „Resurrection by certain means is impossible." (2449
   Delubrum Reginae; 3380 keinem Inhalt zugeordnet), 4262 „Resurrection can only be attempted by certain means. Each
-  resurrection expends 1 stack, rendering all means of revival impossible after reaching 0." (Gabelturm in Kreszentia,
+  resurrection expends 1 stack, rendering all means of revival impossible after reaching 0." (Fork-Turm in Kreszentia,
   bis 5 Stapel). In den normalen Kriteriums-Gewölben sind die gewöhnlichen Wiederbelebungen ebenfalls gesperrt; das
   einzige Mittel ist Variant Raise II, das jedes Mitglied trägt (consolegameswiki, „Variant and Criterion Dungeons“,
   gelesen 23.12.2026; Wirktext Aktion 29734: von Wiederbelebungsbegrenzungen nicht betroffen, Wirkzeit 1,3 s). RSR lädt
@@ -789,8 +790,8 @@ gesetzt, damit die Wiederbelebung des Inhalts ihn findet; die Prüfung sitzt nac
   weil dessen Text nur Variant Raise nennt. Ohne das blieb dort jeder Tote liegen, bis ein Spieler selbst drückte. In den
   epischen (Savage) Kriterien gibt es kein Mittel. Im Spiel nicht beobachtet. Weitere Treffer auf „certain means" hat das Blatt nicht. 4263 „Resurrection Denied" („impossible by any
   means") schließt `GetDeath` schon seit Upstream für jede Wiederbelebung aus.
-- *Welche Mittel wirken* (Gemeinschaftsquellen, kein offizieller Text gesichtet): im Gabelturm Blut nur Revive des
-  Chemikers und das Limit-Break der Heiler, im Gabelturm Magie dazu Occult Raise (consolegameswiki, „Revive",
+- *Welche Mittel wirken* (Gemeinschaftsquellen, kein offizieller Text gesichtet): im Turm des Blutes (Fork-Turm) nur Revive des
+  Chemikers und das Limit-Break der Heiler, im Turm der Magie dazu Occult Raise (consolegameswiki, „Revive",
   „Occult Raise"); im Baldesion-Arsenal „not by normal means", in Delubrum Reginae (Savage) „a very limited number of ways"
   (consolegameswiki). BossModReborn (Werkzeugquelle, 27be422, 05.11.2026) lässt seine Wiederbelebung der Heiler und
   Magier ganz aus, sobald der Spieler einen dieser Status trägt (`xan/AI/Healer.cs` `AutoRaise`, `Caster.cs`). Die
@@ -799,7 +800,7 @@ gesetzt, damit die Wiederbelebung des Inhalts ihn findet; die Prüfung sitzt nac
 - *Warum der Spieler mitzählt:* Der Status gilt für den Inhalt, jeder Spieler darin trägt ihn (Schluss aus den
   Wirktexten und aus BossModReborns Lesart). Ob ein Toter seine dauerhaften Status im Client noch zeigt, ist nicht
   belegt; der eigene Status des Lebenden zeigt den Inhalt sicher.
-- *Im Kampf ohne die Regel:* Im Gabelturm wählte `GetDeathTarget` jeden Toten (es filterte nur 4263), und
+- *Im Kampf ohne die Regel:* Im Fork-Turm wählte `GetDeathTarget` jeden Toten (es filterte nur 4263), und
   `Raise.CanUse` fragt das Spiel ohne Ziel (`GetActionStatus(ActionType.Action, ID)`), `CanBeRaised` nur die Zielart
   (`CanUseActionOnTarget`). Ein Heiler wirkte Swiftcast und Raise auf einen Toten, den Raise nicht aufhebt. Lehnt das Spiel
   den Zauber beim Auslösen ab, wählt RSR ihn im nächsten Bild wieder: Der GCD bleibt leer, solange der Tote liegt – mit
@@ -813,7 +814,7 @@ gesetzt, damit die Wiederbelebung des Inhalts ihn findet; die Prüfung sitzt nac
   („raise: … only the duty's own raises"), und wenn die Manarücklage im Inhalt entfällt.
 - *Ausgeschlossen:* Ein Toter mit 4262 bei 0 Stapeln – der Text sagt, dann wirkt nichts mehr; ob der Status dann zu 4263
   wird (den RSR schon auslässt) oder mit 0 stehen bleibt, ist unbelegt, und eine Regel auf `Param` 0 würde bei falscher
-  Lesart Revive im ganzen Gabelturm sperren. Swiftcast bleibt in diesen Inhalten zurückgehalten wie überall (seine
+  Lesart Revive im ganzen Fork-Turm sperren. Swiftcast bleibt in diesen Inhalten zurückgehalten wie überall (seine
   Vorgabe, 03.11.2026); Revive und Occult Raise wirken sofort und brauchen es nicht, der Gewinn wäre ein Schadenszauber
   je Minute in einem Inhalt.
 
@@ -964,13 +965,13 @@ beendet, gibt es kein „erst am Ende des Fensters beginnen", das sie bis zuletz
 - *Nullvariante (warten):* schützt in den 31 Fenstern mit Treffer darin; kostet bis zu 5 s Vorbereitung vor jedem
   Treffer danach – in M4 sein Leben. Rückbau: keiner nötig.
 - *Sperre ganz aufheben:* jede Aktion sofort, auch Schaden. Stärke: 2 GCDs mehr Schaden. Schwäche: In den 31 Fenstern
-  träfe der Treffer einen Spieler mit rund 20 % LP und Sterbenselend. Verworfen: Sicherheit vor Schaden, und der
+  träfe der Treffer einen Spieler mit rund 20 % LP und Schwäche oder, nach einem zweiten Tod, Sterbenselend. Verworfen: Sicherheit vor Schaden, und der
   Treffer darin ist meist angekündigt, also vermeidbar.
 - *Heilung und Schutz ohne Dringlichkeit:* jede Heilung, die RSR wählt, auch eine Füllheilung auf ein anderes Mitglied
   bei 67 %. Schwäche: gibt den Schutz für eine Heilung auf, die 5 s warten könnte. Verworfen.
 - *Erst am Ende des Fensters handeln:* hält den Schutz bis kurz vor Ablauf, gibt aber nur einen GCD Vorbereitung; ein
-  Zauberbeginn beendet ihn trotzdem. Verworfen: gegenüber der gewählten Regel kein Gewinn an Schutz, weil nach
-  Bedingung 3 darin ohnehin nichts angekündigt landet.
+  Zauberbeginn beendet ihn trotzdem. Verworfen: gegenüber der gewählten Regel schützt es nur vor unangekündigten Treffern im vorderen Teil des Fensters, weil nach
+  Bedingung 3 darin ohnehin nichts angekündigt landet, und kostet dafür die Vorbereitungszeit.
 - *Gewählt:* Heilung und Schutz bei Gefahr nach dem Fenster, sonst warten. Stärke: In M4 hätte RSR ab 18:34:29,8 vier
   bis fünf Sekunden gehabt – Heilung auf sich, Heiltrank, bei offenem Abwehrpfad Minderung. Schwäche: Ein unangekündigter
   Treffer im Rest des Fensters trifft ihn; Preis selten (7 von 208 Fenstern, „Warum so“), Ausmaß im Mitschnitt nicht

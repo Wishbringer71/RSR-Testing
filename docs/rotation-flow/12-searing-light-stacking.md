@@ -101,8 +101,9 @@ Die Zündung bei Abklingzeit, wo andere Mitglieder Raidbuffs setzen, ist meine A
 unter S2: Die Lage bestimmt die Wahl, und mit Gruppen-Buffs ist ihr Zwei-Minuten-Raster die Lage.
 
 **Tragende Annahmen**, je mit dem, was geschieht, wenn sie nicht stimmt, und dem Lauf, der sie prüft:
-- *Ein zweiter Searing Light ersetzt den ersten, statt zu stapeln* (seine Angabe; eine schriftliche Quelle ist nicht
-  gefunden). Stapelte er, verschenkte die Sperre gegen das Überschreiben Ladungen, die in einen laufenden Buff gehen
+- *Ein zweiter Searing Light ersetzt den ersten, statt zu stapeln* (seine Angabe, am Spiel gemessen: viermal endete der
+  erste Buff in dem Augenblick, in dem der zweite eines anderen Beschwörers kam, Mitschnitt vom 25.12.2026; eine
+  schriftliche Quelle ist nicht gefunden). Stapelte er, verschenkte die Sperre gegen das Überschreiben Ladungen, die in einen laufenden Buff gehen
   könnten. Ginge er verloren, ohne zu erneuern, ändert sich nichts, weil RSR nie in einen laufenden Buff zündet. *Vorhersage:* In einem
   ACT-Mitschnitt mit zwei Beschwörern zeigt eine Zeile 26 für Searing Light auf einem Spieler, dessen erster Buff noch
   läuft, die Dauer 20 s und keine zweite gleichzeitige Instanz; zwei gleichzeitige Instanzen widerlegen die Annahme.
@@ -515,14 +516,14 @@ attacked by you after summoning.“ Der Beschwörungs-GCD richtet also nichts au
 **eigenen** Angriffen. Der erste Schaden der Phase ist der erste GCD danach — Umbral Impulse (640) samt
 automatischem Luxwave, zusammen 800 Potenz.
 
-**Der Platz hinter der Beschwörung ist umkämpft, der davor nicht.** Der Wirktext der Beschwörung gewährt selbst
+**Der Platz hinter der Beschwörung ist umkämpft, der davor nicht. Preis des Platzes davor: Der Buff läuft über den GCD der Beschwörung, der keinen Schaden macht; The Balance zündet nach diesem GCD (TODO, „Searing Light: Platz vor der Beschwörung, Zahl der Demi-GCDs, Burst aus“).** Der Wirktext der Beschwörung gewährt selbst
 Refulgent Lux („Additional Effect: Grants Refulgent Lux Duration: 30s“). Sobald sie aufgeht, wird Lux Solaris wirkbar,
 und `HealAreaAbility` fragt die Kette **vor** `AttackAbility` (in `CustomRotation.Ability` stehen die Heilzweige vor dem
 Angriffszweig); er kann den Platz dahinter nehmen, sobald die Flächenheilungsflagge steht und die Zündregel von Lux
 Solaris sie freigibt (`LuxSolarisDecision`, Konzept 01, „Wann Lux Solaris zündet“). Dazu kommen dort Addle und ein
 Trank. Schluss aus Wirktext und Zweigreihenfolge, keine Spielbeobachtung.
 
-**Vor der Beschwörung kommen nur Schild und Addle in Betracht.** Die Zweigkette des Fähigkeitenpfads (Konzept 03, „B · Die Slot-Kette (identisch für jeden Job)“) stellt Notfall, Unterbrechung, Reinigung, Rettungsrückgriff, Haltung, Rückstoßschutz,
+**Vor der Beschwörung kommen aus Heilung und Verteidigung nur Schild und Addle in Betracht.** Die Zweigkette des Fähigkeitenpfads (Konzept 03, „B · Die Slot-Kette (identisch für jeden Job)“) stellt Notfall, Unterbrechung, Reinigung, Rettungsrückgriff, Haltung, Rückstoßschutz,
 Positionierung, Flächen- und Einzelheilung, Tempo, Spott, Flächen- und Einzelverteidigung, Bewegung,
 Trank und Phönixfeder vor den Angriffszweig, in dem Searing Light an erster Stelle steht. „Heilung oder
 Verteidigung“ heißt beim Beschwörer Schimmerschild und Addle; seine einzige nennenswerte Heilung ist die
@@ -800,7 +801,8 @@ gleichauf mit V2, das Modellbuch bei 80,7 %.)
 **V8 ist nirgends schlechter als V2** und in der einen Lage, für die seine Klausel gebaut ist, um 6,6
 Prozentpunkte besser. Das ist die Bedingung, die eine Anpassung erfüllen muss — sie darf keine Lage
 verschlechtern, um eine andere zu gewinnen; der Selbsttest des Modells hält sie für das Buch des
-Plugins fest. **Sobald die Rotationen auseinanderlaufen, ist schon die reine Solar-Regel optimal** — jeder
+Plugins fest. **Sobald die Rotationen auseinanderlaufen, ist bis vier Beschwörer schon die reine Solar-Regel optimal** (bei fünf, voll
+versetzt, liegt sie bei 66 % gegen 83 % Obergrenze; TODO, „Searing Light in der Gruppe: zweiter Beschwörer, Buff nicht am eigenen Körper, fünf Beschwörer“) — jeder
 Beschwörer setzt seinen Buff in seine stärkste Phase, und die Streuung schließt die Lücken von selbst.
 Bis vier Beschwörer entstehen alle Unterschiede im synchronen Fall.
 

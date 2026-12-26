@@ -96,7 +96,132 @@ Nächster Schritt: im Loop eine Fassung prüfen, die zurückholt, sobald der Co-
 Verwundbarkeit trägt und der Spieler sicher steht, und die Unverwundbarkeit bei getragener Verwundbarkeit zusagt.
 Konzept 09, „Tankwechsel nach einem Tankbuster: Geteiltes Leid auf den anderen Tank“.
 
+### Laufende Spontaneität: Sofort-Heilung eines Sterbenden wartet auf die Wiederbelebung · N
+Läuft Spontaneität und fällt ein Mitglied in die kritische Klasse, geht die Wiederbelebung vor, auch vor einem
+Heil-GCD ohne Wirkzeit, der den Status nicht verbraucht: Der Sterbende wartet einen GCD auf eine Heilung, die den Toten
+nichts gekostet hätte.
+Ort: `SwiftRaisePending` in `HealSingleGCD` und `HealAreaGCD` der vier Heiler.
+Nächster Schritt: am Code lesen, ob Sofort-Heilungen gehalten werden; im Loop die Regel nach Wirkzeit trennen, mit dem
+Preis für Heiler ohne Sofort-Heil-GCD.
+Konzept 11, „Die Regel“.
+
 ## Offene Arbeit
+
+### Searing Light: Platz vor der Beschwörung, Zahl der Demi-GCDs, Burst aus · N
+Der Buff fällt im Einschiebeplatz vor der Burst-Beschwörung und läuft über deren GCD ohne Schaden; The Balance zündet
+danach. Das Phasenmodell zählt fünf Demi-GCDs je Fenster, der Zyklus daraus füllt 116 statt 120 s, xivanalysis erwartet
+sechs: Phasenwerte, Anteile und Restzeit-Tabellen hängen daran. Mit Burst aus zündet der Buff nach dem Text trotzdem
+einen GCD später in der Solar-Phase.
+Ort: `SMN_Reborn`, `smn_phase_potency.py`, `burstInSolar`.
+Nächster Schritt: Demi-GCDs am Mitschnitt zählen, Modell und Tabellen neu rechnen, beide Plätze bilanzieren, die
+Zündung für beide Stellungen des Burst-Schalters regeln.
+Konzept 12, „Ein Beschwörer: Zündung vor der Burst-Beschwörung“ und „Was eine Phase wert ist“.
+
+### Searing Light allein: 60 s Takt, schnellerer GCD, Schwelle aus Nennwerten · N
+Beim einzigen Beschwörer mit 2,50 s GCD bleibt eine lose Ladung dauerhaft in Bahamut und Phoenix statt in Solar. Bei
+seinem GCD von 2,35 s kommt der Buff im zweiten und dritten Zyklus 6 und 11 s nach der Beschwörung, also nach dem
+ersten Burstschaden, gegen seine Vorgabe ohne Einschränkung. Die Bedingung für den schnelleren GCD vergleicht
+Nennwerte, der Bereich knapp unter 60 s Takt ist nicht gerechnet.
+Ort: `SolarOutrunsSearingLight`, Zündfenster in `SMN_Reborn`.
+Nächster Schritt: die drei Lagen im Loop rechnen (kurzer und langer Kampf), Bedingung am beobachteten Abstand prüfen.
+Konzept 12, „Ein Beschwörer: Zündung vor der Burst-Beschwörung“.
+
+### Searing Light in der Gruppe: zweiter Beschwörer, Buff nicht am eigenen Körper, fünf Beschwörer · N
+Mit einem zweiten Beschwörer folgt die lose Ladung den Raidbuffs der anderen nicht mehr. War der Beschwörer beim
+Einsatz des anderen tot oder außer Reichweite, trägt er den Buff nicht und überschreibt ihn bei allen nahen
+Mitgliedern. Bei fünf Beschwörern, voll versetzt, liegt die gebaute Regel 10,8 Punkte unter dem Modellbuch. Der
+Gruppennutzen der offenen Regel ist mit gleichmäßigem Schaden der anderen gerechnet.
+Ort: Sperre gegen Überschreiben, Phasenbuch, `searing_light_coverage.py`.
+Nächster Schritt: je Lage im Loop Bilanz und Regel; die Sperre am Buff naher Gruppenmitglieder prüfen.
+Konzept 12, „Mehrere Beschwörer: das Zündfenster“ und „Der Schutz gegen Überschreiben“.
+
+### Searing Light: Tinktur außerhalb von Solar, Stufe 66 bis 69, Titan-Block vor Ifrit · N
+Die Tinktur hängt am eigenen Buff mit der Begründung, er liege im Solar-Fenster; hält ein anderer Solar, liegt er in
+Bahamut, Phoenix oder einem Primal-Block. Zwischen Stufe 66 und 69 gibt es Searing Light ohne Demi-Bahamut; welche
+Beschwörung den Burst trägt, ist nicht geregelt. Der Titan-Block öffnet das Zündfenster immer, auch wo der Ifrit-Block
+12,5 s später 780 Potenz mehr trüge.
+Ort: Zündfenster und Tinkturregel in `SMN_Reborn`.
+Nächster Schritt: je Lage im Loop rechnen und regeln.
+Konzept 12, „Der fremde Buff als Buff-Fenster“ und „Mehrere Beschwörer: das Zündfenster“.
+
+### Barriere neben dem Plan des gemessenen Tankbusters: zwei seiner Angaben · N
+Seine Klarstellung zur Barriere sagt, beim Tankbuster soll sie kommen; seine Regel für den gemessenen Tankbuster sagt,
+es gilt das geringste notwendige Mittel. Der Plan hält die Barriere zurück, wo der Tank ohne sie übersteht: Bei jedem
+zweiten gemessenen Treffer gehen bis zu 25 % der Maximalgesundheit an den Heiler. Gemessen sind sechs Treffer aus
+Dungeons und Prüfungen.
+Ort: Plan des gemessenen Tankbusters, Barriere als Glied.
+Nächster Schritt: im Loop an Kampfverläufen (Dungeon, Prüfung, Savage) prüfen, ob eine Fassung beide Angaben trägt;
+bleibt ein Preis auf jeder Seite, die Vorlage an ihn fertigstellen.
+Konzept 10, „Sachstand“.
+
+### Barriere und Betäubung: die Messung stützt die Prämisse nicht · N
+Mit Betäubung unter der Barriere brachen 16 von 25, ohne 23 von 46; die Rückhaltung von Sanctus ruht auf der Annahme,
+dass die Betäubung den Bruch verhindert. Die Rückhaltung nennt keine Schranke für die Gefahr: Die Betäubung ist auch
+vier Sekunden ohne Schaden für die Gruppe.
+Ort: `ShouldHoldHolyForBarrier`, Zeile je Barriere in der Spur.
+Nächster Schritt: beide Zählungen nach Größe des Pulls trennen, die Betäubung unter der Barriere in die Zeile schreiben,
+die Schranke der Nachbarregel prüfen.
+Konzept 10, „Die Gegenrichtung: der Weißmagier hält Sanctus zurück“.
+
+### Barriere im Pull: allein, Preis der sechsten Bedingung, Wartezeiten · N
+Seine Vorgabe heißt, die Barriere steht im Pull allein; die Regel lässt sie unter Reflexion, Oblation, Dark Mind und
+Dark Missionary fallen. Die sechste Bedingung streicht auch Barrieren, die gebrochen wären, und ausgelaufene, die
+Schaden aufgefangen haben; der Abschnitt nennt nur die Differenz zur Nullvariante. Die Wartezeiten des Pull-Zweigs
+stehen mit zwei Werten da.
+Ort: `StreamWouldBreakBarrier`, Bedingungen des Pull-Zweigs in `DRK_Reborn`.
+Nächster Schritt: die harte Fassung mit der Pull-Rückhaltung aus Konzept 09 neu rechnen, den aufgefangenen Anteil der
+ausgelaufenen Barrieren messen, eine Zeitangabe je Lage.
+Konzept 10, „Die sechs Bedingungen des Pull-Zweigs“ und „Der Ablauf eines Pulls“.
+
+### Sperre für die Barriere: ohne Heiler, Boss mit Begleitern, fremder Träger · N
+Die Sperre der Minderungen unter der Barriere ruht darauf, dass die Heilung den Strom trägt; ohne lebenden Heiler fehlt
+diese Prämisse. Ein Boss mit drei Begleitern zählt als Gruppenpull und sperrt Reflexion und Dark Missionary vor einem
+Raidwide. Liegt die Barriere auf einem anderen Mitglied, sperrt sie Reflexion, obwohl deren Gegner den Träger nicht
+schlagen.
+Ort: `HoldMitigationForBarrier`.
+Nächster Schritt: am Code lesen, was in den drei Lagen gilt; im Loop regeln.
+Konzept 10, „Sachstand“.
+
+### Barriere im Countdown: Sperre nach einem einzigen ungebrochenen Ablauf · N
+Läuft die Barriere im Countdown einmal ungebrochen ab, kommt sie in dem Gebiet nicht mehr, auch wenn der Pull zu spät
+kam oder ein anderer zuerst zog; einen Rückweg gibt es nicht.
+Ort: Opener-Regel der Barriere in `DRK_Reborn`.
+Nächster Schritt: Fehlversuch nur zählen, wenn der Boss in der Wirkdauer zuschlug; je Gegner merken; Rückweg prüfen.
+Konzept 10, „Opener und gespeicherte Stufen“.
+
+### Wiederbelebung hinter der Heilung: Umfang, Abwehr-GCD, spätes Webfenster · N
+Der Sachstand sagt, die Wiederbelebung stehe hinter jeder Heilung; bei bereitem Swiftcast gilt das nur für eine Heilung
+der kritischen Klasse. Ein Abwehr-GCD mit Wirkzeit vor einem angekündigten Raidwide ist bei anstehender Spontaneität
+nicht geregelt. Spontaneität im späten Webfenster nimmt einer späten Heil- oder Abwehrfähigkeit den Platz; der Preis
+steht nicht da.
+Ort: Wiederbelebungsblock und `EmergencyAbility`.
+Nächster Schritt: Umfang am Code lesen, die drei Lagen im Loop regeln, Abgleich mit dem Text von `RaisePlayerFirst`.
+Konzept 11, „Die Regel“ und „Die zwei Einhängepunkte“.
+
+### Phönixfeder und Rücklagen: Rezzer ohne Mana, Manarücklage ohne Maß, Swiftcast allein · N
+Die Feder wartet, solange ein Rezzer lebt, auch wenn er mit 2 255 MP aufgestanden ist und nicht wiederbeleben kann.
+Die Manarücklage hält Schadenszauber immer zurück, ohne Maß für die Wahrscheinlichkeit einer Wiederbelebung. Die
+Swiftcast-Rücklage nennt keine Gruppenbedingung: Allein verzichtet ein Rotmagier oder Beschwörer auf Swiftcast für
+niemanden.
+Ort: `AnyLivingRaiser`, Manarücklage, `SwiftcastKeptForRaise`.
+Nächster Schritt: je Rücklage im Loop das Maß bestimmen und die Lage allein regeln.
+Konzept 11, „Die Phönixfeder“, „Das Mana für die Wiederbelebung“ und „Zustand von Spontaneität“.
+
+### Wiederbelebung: fremder Wirker, Schalter für Schaden, Rotmagier ohne die Einstellung · N
+Bei laufendem Swiftcast nimmt RSR einen Toten, den ein anderer schon hart wiederbelebt, auch wenn daneben ein
+unversorgter liegt. `PreventRaising` und `SBRaise` halten die Wiederbelebung für Schaden zurück und stehen in keinem
+Konzept. Mit „Raise with Swiftcast or Dualcast“ aus belebt der Rotmagier fast nie wieder; der Text verspricht es.
+Ort: `GetDeathTarget`, `RDM_Reborn`, `SMN_Reborn`.
+Nächster Schritt: Voreinstellungen und Verhalten am Code lesen, gegen seine Vorgabe zu Swiftcast halten, im Loop regeln.
+Konzept 11, „Zeitlicher Ablauf: Wirken, Landen, Annehmen“ und „Zustand von Spontaneität“.
+
+### Schutz nach der Wiederbelebung: Rate je Schutzzeit, neuere Spuren · N
+Die Rate unangekündigter Treffer (7 von 208) zählt Fenster mit, in denen der Schutz vorzeitig endete; je vollem Fenster
+sind es 7 von 79. Die Spuren seit dem späten Webfenster sind auf die Zeilen der Wiederbelebung und des Schutzes nicht
+ausgewertet.
+Ort: Auswertung der Mitschnitte und Spuren.
+Nächster Schritt: Rate auf die beobachtete Schutzzeit beziehen, die Spuren auswerten, Bilanz der Regel danach prüfen.
+Konzept 11, „Nach der eigenen Wiederbelebung“.
 
 ### Pull-Linie: 30 % gegen 20 % nicht geprüft · N
 Die Tabelle der Linien nennt über vier Fälle 14,0 Tote je 100 Läufe bei 20 % und 18,6 bei 30 %; der Vergleich ist nicht
