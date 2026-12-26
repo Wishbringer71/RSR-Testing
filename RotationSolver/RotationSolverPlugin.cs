@@ -212,6 +212,7 @@ public sealed partial class RotationSolverPlugin : IAsyncDalamudPlugin
 		DataCenter.ResetHealMeasurements();
 		LastResortHeal.AreaChanged();
 		HotCarry.AreaChanged();
+		FallGrounds.AreaChanged();
 		PositionalWatch.AreaChanged();
 		DeathCounterMove.AreaChanged();
 		PositionalMove.AreaChanged();

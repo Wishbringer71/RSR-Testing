@@ -43670,6 +43670,424 @@ Bei 6400 sind es 89, 117 und 84 MP, rund eine halbe Sekunde. A1482 hatte den Ver
 - *Löschfall:* `claude/fixes-after-7.5.8.25` ist vollständig gemergt; das Löschen von Refs ist dieser Sitzung gesperrt.
 - *Prüfgrad:* Workflow-Läufe, Release und Anhang über die API gemessen; das Paket ist nicht im Spiel geladen. Die Übernahme ist per Skript auf Vollständigkeit geprüft (Zuordnung, Wörter, Optionsnamen, Zahlen) und in Teilen gelesen.
 
+### A1568 · Letzter Ausweg: Der Halt gilt nur als gescheitert, wenn das Mitglied dem Tod nahe steht (24.12.2026)
+
+**Anlass:** Upload vom 24.12.2026 (Build afcb4b7c3); Vorhersage `last-resort-cover-held` (A1040) traf nicht ein.
+
+**Befund:** Zwei Zeilen „last-resort heal cover failed“ nannten Mitglieder mit 65 % (18:36:29) und 76 % (20:01:54). Über alle
+Spuren bis heute: sechs Fehlschläge, drei echt (6 %, zweimal tot), drei falsch (65, 76, 100 %). Ursache: `ScoreHolds` fragte
+`IsInCriticalClass`, und die liest die Vorausschau. Sie sagt, wohin die Gesundheit läuft, wenn niemand heilt; ob der Halt
+gescheitert ist, sagt nur, was geschah.
+
+**Wirkung im Kampf:** Nach einem falschen Fehlschlag zählte Tetragrammaton im ganzen Gebiet nicht mehr als Deckung, und
+Benediktion ging, wo Tetragrammaton gereicht hätte; 180 s später fehlte sie. Für einen angekündigten Treffer galt dasselbe Urteil
+(„hold underestimated“): Er zählte danach als ungemessen und gab die Vollheilung immer frei.
+
+**Änderung:** `StandsNearDeath` – ohne Unverwundbarkeit, Gesundheit samt Schild nach dem gemeldeten Schaden höchstens an
+`HealthForDyingTanks`. `ScoreHolds` liest sie; die Zeile nennt dieselbe Gesundheit, über die geurteilt wird.
+
+**Verworfen:** nur der Tod – ein Mitglied bei 3 %, das die Benediktion auffängt, lehrte dann nichts. Eine höhere Linie – sie
+hätte keinen Bezug zum Spiel.
+
+**Gleiche Bauart geprüft:** `HotCarry` liest die kritische Klasse mit der Zusatzbedingung, dass die Gesundheit fiel; in 14
+Spuren 510 Halte, kein Fehlschlag. Unverändert.
+
+**Preis:** Ein Mitglied, das nach dem Halt knapp über der Linie steht und erst nach der Frist stirbt, lehrt nichts – wie bisher.
+
+*Vorhersage:* `last-resort-verdict-near-death` – jede Zeile „cover failed“ und „hold underestimated“ nennt „dead“ oder unter
+50 %; die drei falschen lagen bei 65 bis 100 %.
+
+**Prüfgrad:** Compile, Prüfskripte (`check_emergency_heal_threat.py` mit sechs neuen Fehlerfällen, schlägt am alten Stand an).
+Im Spiel nicht beobachtet.
+
+### A1569 · Flächentabelle: Ein verwundbares Mitglied macht nicht mehr die ganze Landung unsauber (24.12.2026)
+
+**Anlass:** Upload vom 24.12.2026; Vorhersage `area-series-measured-whole` (A1401) traf nicht ein: „Explosion“ (#42286) lief als
+Serie, ihr Endstand ging nicht als saubere Messung ein.
+
+**Befund:** Sieben der acht Mitglieder trugen seit 20 s eine Verwundbarkeit, eines nicht. `IsCleanAreaReading` verlangte, dass
+niemand eine trägt. „Ersticken des Fleisches“ (#48882) stand nach sieben Messungen bei null sauberen, weil in einer Serie ein einziges Mitglied
+verwundbar war und in der anderen der Kampf vor ihrem Ende schloss. Gemessen in 29 Mitschnitten: 460 von 1224 Flächenlandungen auf
+mindestens drei Mitglieder trafen ein verwundbares, 457 davon auch ein anderes. Der Treffer auf den Verwundbaren war im Median 24 %
+höher (Nicht-Tanks, 423 Landungen; ein Viertel über 52 %).
+
+**Wirkung im Kampf:** Ein Wert ohne saubere Messung in der laufenden Spielversion gilt als unbestätigt: RSR gibt dem Angriff
+die Gruppenminderung, auch wo er klein ist, und ein zu hoher Altwert sinkt nicht. „Ersticken des Fleisches“ stand mit 100 % statt
+der gemessenen 66 %; RSR heilte fünfmal voraus, weil es „100 % of max HP“ erwartete.
+
+**Änderung:** Der höchste Wert hebt die Zahl weiter, auch von einem Verwundbaren. Daneben geht der höchste Wert der Übrigen als
+eigene saubere Messung ein, wenn unter ihnen ein Nicht-Tank ist. In einer Serie zählt, wer bei keiner Landung verwundbar war
+(`SoundSum`).
+
+**Verworfen:** den Verwundbaren gar nicht aufzunehmen (der Höchstwert schützt auch ihn); seinen Wert herunterzurechnen (die Höhe
+der Verwundbarkeit kennt RSR nicht).
+
+**Preis:** Stirbt der einzige Unverwundbare mitten in einer Serie, geht seine Teilsumme als zu kleine saubere Messung ein. Sie
+bestätigt den Eintrag, aber gelesen wird der Höchstwert; gesenkt wird erst nach mehreren gleichbleibenden Messungen.
+
+*Vorhersage:* `area-series-clean-beside-vulnerable` – nach „Ersticken des Fleisches“ im Clyteum steht „… over, … in all - one
+clean reading“; `area-series-measured-whole` trifft wieder ein.
+
+**Prüfgrad:** Compile, Prüfskript (`check_learned_writes.py`, sieben neue Fehlerfälle, schlägt am alten Stand an), Messung an 29
+Mitschnitten. Im Spiel nicht beobachtet.
+
+### A1570 · Trefferserie: Ein geschluckter Treffer zählt zur Serie (24.12.2026)
+
+**Anlass:** Upload vom 24.12.2026: Zwei von 14 Glocken lösten erst beim Ablauf aus (gesetzt 19:25:06 und 20:01:50).
+
+**Befund:** `HitSeries` zählte nur Treffer, die Gesundheit kosteten (A1281). Schluckte die Barriere des Weißmagiers sie ganz,
+stand die Serie nicht weiter. „Knallender Impakt“: drei Einschläge zu 0 %, der letzte 3,8 s vorbei, und RSR erwartete „6 trigger(s) to come“.
+„Vortex“: der letzte von fünf Einschlägen, „4 trigger(s) to come“. Dazu wuchs der gelernte Abstand auf rund das Doppelte: „Chemiebombe“ von
+3108 auf 5927 ms, „Vortex“ steht bei 2165 statt rund 1080 ms. „Vortex“ hat in acht von neun Serien der Mitschnitte fünf Treffer, RSR zählte vier. In
+allen Spuren gingen vielen der Glocken in eine Serie geschluckte Treffer voraus.
+
+**Wirkung im Kampf:** Die Glocke (180 s) fiel in eine Serie, die vorbei war, und fehlte bei der nächsten; die Gruppe bekam nur
+die Heilung beim Ablauf, 20 s später. Dasselbe gilt für Makrokosmos, Panhaima und Seraphenlehre, die dieselbe Zählung lesen.
+
+**Änderung:** Ein Treffer zählt mit seiner Meldung, sobald sie einen Schadenseintrag auf den Spieler trägt, auch einen mit null;
+sein Schaden kommt dazu, sobald der Verlust der Barriere feststeht. Eine Folge ohne jeden Schaden, auch an Barrieren, lehrt nichts:
+in 29 Mitschnitten 2 von 263 Serien, 93 enthielten einen Treffer mit null.
+
+**Verworfen:** erst zu zählen, wenn die Barriere sichtbar gesunken ist (mein erster Stand, Commit cf1d1ac93, durch diesen ersetzt). Das
+Spiel zeigt sie in ganzen Prozent, ein Treffer darunter hätte nie gezählt; und der nächste Treffer kann vor der Bestätigung
+kommen, dann hätte RSR kurz den doppelten Abstand gelernt.
+
+**Preis:** Steht der Schild auch für die übrigen Treffer, erwartet RSR mehr Auslösungen, als kommen; die alte Zählung erwartete
+noch mehr. Zu lang gelernte Abstände bleiben, bis die Regeln der Schichten sie senken (Konzept 13, „Stufe 6“).
+
+*Vorhersage:* `hit-series-whole-length` – jede ganze Serie von „Vortex“ (#44399) endet mit „5 hits“.
+
+**Prüfgrad:** Compile, Prüfskript (`check_learned_writes.py`, vier neue Fehlerfälle), Messung an 29 Mitschnitten. Im Spiel nicht
+beobachtet.
+
+### A1571 · Auswertung des Uploads vom 24.12.2026, Abend; Vorhersagen berichtigt; zwei Quellen nachgelesen (24.12.2026)
+
+*Umfang:* Mitschnitt 1 von 1 (17:46–20:08, 586.771 Zeilen), Spurzeilen 4.253 von 4.253 der neuen Sitzung nach Arten, gelernte Tabellen alle gegen die
+Fassung vom Nachmittag, Vorhersagen 247 von 247 maschinell, Tode der eigenen Gruppe 39 von 39. Build afcb4b7c3 (A1548), also ohne A1549 bis A1567.
+Gespielt: Östliches Thanalan als Beschwörer (22 s Kampf); als Weißmagier Steinerne Wacht, zweimal San d'Oria: Die zweite Etappe, Klyteum und AAC Cruiserweight M3.
+
+*Tode:* keiner des Spielers; 39 der eigenen Gruppe (18 und 15 im Allianzraid, 6 in M3), keiner in den Dungeons. Über 29 Mitschnitte
+starben von 358 tödlich Gemeldeten ohne Heilung 302; die rechtzeitige, ausreichende Heilung rettete 12 von 43. Das stützt Konzept 07.
+
+*Defekte:* vier, behoben: das Urteil des letzten Auswegs und die Spurzeile der Bodenflächen (A1568), die saubere Flächenmessung (A1569), die Zählung
+geschluckter Treffer (A1570). Die Zeile „area heal“ entstand im Durchlauf vor dem Status und nannte in 39 von 44 Fällen 0,0 s Restzeit; sie entsteht
+jetzt, sobald ein Mitglied den Status trägt.
+
+*Kein Defekt:* 502 abgelehnte Aktionen ohne Grund des Spiels, 493 davon mit einer Aktion binnen 0,8 s; Leerlauf durch Fesselung, Bewegungssensor, „Am
+Boden“ und die MP-Reserve; 221 Zeilen „area defence open, nothing chosen“, fast alle wegen Abklingzeit; 57 Abbrüche durch eigene Bewegung.
+510 gehaltene Heilungen über Zeit, kein Fehlschlag. Klartraum fiel 43-mal zwischen 4188 und 6580 MP, meist 5400 bis 6400: passt zur Linie aus A1566.
+
+*Vorhersagen am Build afcb4b7c3:* 55 eingetroffen, 10 nicht, 176 offen, 6 nicht an den Build gebunden. Die zehn:
+- `last-resort-cover-held`, `area-series-measured-whole`, `healing-area-seen`: Defekte, oben.
+- `hit-series-hold-ends-in-success`, `hit-series-hold-never-fails`: der in Konzept 08 benannte Preis trat ein; bei Kam'lanaut (19:56:14) fiel die Gruppe
+  unter die Schwelle, niemand starb, und RSR hielt von dieser Aktion nichts mehr zurück.
+- `series-revisions-head`, `crucible-revisions-head`: behoben in A1552, im gespielten Build nicht enthalten.
+- `pull-held-names-enemy`: las die Zeilenform vor `PullGuard`; berichtigt.
+- `bst-tp-second-combo`, `bst-tp-familiar-closes`: als Lage genügte das Wort „crucible“, ohne Kampf; berichtigt. Die Lage von `healing-area-seen` nennt jetzt nur Flächen der eigenen Gruppe.
+
+*Quellen:* BossmodReborn 0d49a80c0 bis bcd3087af – Kegelbreiten in vier alten Allianzraid-Modulen, Ziele wandernder Flächen und der Zeitpunkt eines Sammelmarkers in Jeuno;
+Rahmen und Schnittstelle unverändert. RSR liest die Module nur über die Schnittstelle und bekommt den späteren Zeitpunkt von selbst. Dalamud 9ba2d91da bis bdfa9ffe: eine Übersetzung.
+
+*Prüfgrad:* Mitschnitt, Spur, Compile, Prüfskripte.
+
+### A1572 · Seine Frage: GCD-Einzelheilungen, obwohl niemand unter der Schwelle steht (24.12.2026)
+
+**Frage:** Er sah Einzelheilungen als GCD, während seines Wissens niemand unter der Heilschwelle stand, und fragt nach dem Grund.
+
+**Gemessen** am Upload vom 24.12.2026, Abend (Mitschnitt gegen Spur, 76 Minuten Kampf, 305 von 305 Einzelheilungen als GCD): 185 fielen auf ein Ziel, dessen
+Gesundheitsbalken ab 65 % stand. 141 davon wegen der Vorausschau (108 „heal on forecast“, 33 „critical heal GCD“), 26 als Regena
+auf den Tank im Pull, 18 ohne Spurzeile. Von den 18 fielen 12 binnen 6 s nach Treffern von mindestens 39 % der Gesundheit; dort zeigt der Mitschnitt [Schätzung: den Balken vor
+dem Treffer]. Für die übrigen 6 ist der Grund unbelegt.
+
+**Trefferquote der Vorausschau:** In 82 der 141 Fälle nahm das Ziel in den nächsten 5 s keinen Schaden, in 65 auch in 10 s nicht. Auf Tanks lag
+sie überwiegend richtig (12 von 50 ohne Schaden), auf anderen Mitgliedern überwiegend falsch (70 von 91). In 12 Fällen kam binnen 10 s tödlicher Schaden.
+
+**Ursache:** `GetTTK` und der Korrekturfaktor lesen einen einzelnen Treffer als anhaltenden Fall; der Faktor springt dabei auf bis zu 4.
+
+**Folge:** Konzept 07 nannte als Preis einen Zauber je 9 Minuten; gezählt war dort ohne Regena. Gemessen ist einer je 33 s; berichtigt (C299). Der
+Defekt steht im TODO, kein Code geändert.
+
+**Prüfgrad:** Mitschnitt und Spur; die Folge ohne die Heilung ist nur aus dem Schaden gerechnet, ohne Heilungen anderer.
+
+### A1573 · Seine Frage: Lucid Dreaming mit einer Grenze von 6310 MP (24.12.2026)
+
+**Frage:** Was wäre bei 6310 statt 6400?
+
+**Gerechnet** mit dem Nachspiel aus A1566 (28 Mitschnitte; die Werte für 6400 und 8000 kommen gleich heraus): Je Einsatz verfallen bei seinem Weißmagier 68 statt 89 MP (0,37 statt 0,49 s
+der 21 s), bei anderen Heilern 103 statt 117, bei Beschwörer und Rotmagier 76 statt 84. Unter 2400 MP fielen gleich viele Abschnitte, bei anderen Heilern 54 statt 53 von 428. Lucid Dreaming fällt
+seltener: 328 statt 334 Einsätze seines Weißmagiers.
+
+**Am Mitschnitt vom 24.12.2026, Abend** (zehn Kampfabschnitte ab 90 s, 33 tatsächliche Einsätze): In keinem war die Leiste innerhalb der 21 s voll; nachgespielt sind 6310 und 6400 gleich (je 33 Einsätze, 0 und 1 MP Verfall je Einsatz).
+
+**Ergebnis:** Kein im Kampf spürbarer Unterschied; die Voreinstellung bleibt 6400. Konzept 18 führt die Zeile.
+
+**Prüfgrad:** Nachspielen an Mitschnitten.
+
+### A1574 · Die Vorausschau zählt nach einem einzelnen Treffer nur mit Grund (24.12.2026)
+
+**Anlass:** A1572. Nach einem einzelnen Gruppentreffer liest die Vorausschau die Gesundheit als weiter fallend, und RSR heilt mit einem GCD, obwohl nichts
+mehr folgt. Der Text der Einstellung sagt für stehende Gesundheit „While HP holds steady, nothing changes.“
+
+**Gebaut:** `FallGrounds`. Die Vorausschau zählt nur, wenn zwei Abfälle höchstens zwei GCDs auseinander liegen oder wenn ein weiterer Treffer in der
+Größe des größten der letzten 30 s das Mitglied an die Schwelle für Einzelzauber brächte. Ein tödlicher Treffer zählt mit der Gesundheit, die er nahm. Nach
+einem Fehlschlag gilt im Gebiet wieder jeder Abfall. Konzept 08, „Ein einzelner Treffer ist noch kein Fall“ (R12).
+
+**Prüfrunde:** ein frischer Hilfsagent, drei Befunde hoher Schwere gegen die erste Bauart mit der Linie 45/40 % (Schwellen der Heilreihenfolge). Am Modell
+nachgerechnet und bestätigt:
+- Der Satz „kostet messbar nur im Raid“ war falsch: in der Vollgruppe +1,45 (0,86), mit anderen Zufallszahlen +2,57 (0,56) Tote je 100 Kämpfe.
+- Dem Modell fehlte die Lage, in der eine zurückgehaltene Heilung am meisten kostet: große Treffer ohne Zauberleiste auf ein Mitglied. Dort +11,75 (0,89).
+- Die Selbstprüfung greift erst nach dem ersten Fall und fängt das nicht auf.
+
+Folge war kein Flicken, sondern eine andere Linie: die Heilschwelle selbst. Damit entfällt auch die Abhängigkeit von einer fremden Einstellung, und der
+blinde Fleck der Selbstprüfung unter der Schwelle mit HoT. Diese Fassung hat keine weitere Prüfrunde gesehen.
+
+**Heilmodell** (`heal_policy_model.py --grounds`, 6000 Kämpfe je Lage, Differenz zu „jeder Abfall zählt“ mit Standardfehler):
+
+| Lage | Tote je 100 Kämpfe: jeder Abfall zählt | Zauberschwelle 1 Punkt tiefer | 2 Punkte tiefer | nur wiederholter Schaden | Linie 40 % | mit Grund (gewählt) | Heilzauber je Kampf in derselben Folge |
+|---|---|---|---|---|---|---|---|
+| Dungeon | 0 | 0 | 0 | 0 | 0 | 0 | 2,9 · 2,6 · 2,4 · 1,3 · 1,3 · 1,9 |
+| Boss mit angekündigten Treffern | 0 | 0 | 0 | 0 | 0 | 0 | 13,6 · 13,2 · 12,9 · 12,5 · 12,8 · 13,5 |
+| Leichtgruppe, Treffer von 40 bis 90 % ohne Vorwarnung | 87,70 | 91,6 (0,7) | 96,8 (0,9) | 147,3 (1,5) | 99,5 (0,9) | 87,85 (0,18) | 11,2 · 10,8 · 10,4 · 6,1 · 10,1 · 11,2 |
+| Leichtgruppe, kleinere Treffer ohne Vorwarnung | 5,07 | 5,9 (0,4) | 6,9 (0,5) | 6,5 (0,5) | 5,3 (0,4) | 5,05 (0,04) | 22,4 · 22,1 · 21,8 · 22,2 · 22,2 · 22,4 |
+| Raid, zwei Heiler | 3,83 | 3,8 (0,1) | 4,0 (0,2) | 4,8 (0,2) | 4,1 (0,1) | 3,85 (0,02) | 26,8 · 25,9 · 24,9 · 25,6 · 26,1 · 26,7 |
+| Vollgruppe, Treffer auf zwei bis sechs | 82,12 | 83,0 (0,7) | 84,5 (0,8) | 132,5 (1,9) | 83,6 (0,9) | 82,18 (0,06) | 45,5 · 44,8 · 44,1 · 35,3 · 43,0 · 45,5 |
+
+**An 29 Mitschnitten:** Warnsekunden der Nicht-Tanks 19.964 → 19.460, der Tanks 8.864 → 8.159; rettbare Tode mit Warnung unverändert (2 von 7, 1 von 2);
+Fehlschlag in 2 von 1.085 Gebietsbesuchen, beide Male ohne Tod. Von den 141 Heilungen vom 24.12.2026 bleiben 122.
+
+**Bilanz:** im Dungeon ein Drittel der Heilzauber weniger, sonst nahe null; kein messbarer Verlust in einer Lage. Die erste Bauart hätte mehr gespart (42 statt 19 der 141)
+und Mitglieder gekostet.
+
+*Vorhersage:* `forecast-held-with-reason`: Jede Zeile „forecast held -> “ nennt ein Mitglied, dessen größter Treffer unter 36 % liegt; eine mit mehr
+widerlegt die Linie bei Schwellen ab Werk. „forecast held: … off in this area“ bleibt selten; steht es in mehr als einem von 100 Gebietsbesuchen, ist die
+Annahme „was zuletzt traf, steht für den nächsten Treffer“ widerlegt.
+
+**Prüfgrad:** Modell, Messung an Mitschnitten, Compile, eine Prüfrunde für die erste Bauart. Im Spiel nicht beobachtet.
+
+### A1575 · Vier tragende Annahmen ohne Vorhersage gemessen: Flächengröße und Blickwache (24.12.2026)
+
+**Gegenstand:** Konzept 13 und Konzept 03 führten je zwei tragende Annahmen ohne Vorhersage (TODO). Gemessen an 29 Mitschnitten und
+14 Spuren bis 24.12.2026.
+
+**Ergebnis:**
+- *Ein großer unterbrechbarer Cast wird nicht zuverlässig unterbrochen:* gilt. 71 Zauber aus 25 Aktionen landeten nach Interject oder
+  Head Graze nicht mehr. Nur eine davon ist eine große Fläche, die je landete: Elektroschlag, in 10 von 19 Wirken.
+- *Die Treffer eines Rudels landen vor jeder Heilung dazwischen:* gilt bis 2 s Dauer (0 von 21 Serien mit Heilung dazwischen), darüber
+  in drei von vier Fällen. Die Summe bleibt, ihre Fehlerrichtung ist sicher.
+- *T3, Aktionskegel 45°:* Der Server begann Zauber bei 5°, 20°, 37° und 44° neben dem Ziel. Der Kegel eines laufenden Zaubers
+  ist nicht beobachtet; ist er enger, bricht der Zauber ab, und niemand dreht sich in den Blick.
+- *T5, jede Aktion läuft durch den Haken:* FFXIVClientStructs 8de5337f nennt es im Kommentar zu `UseActionLocation`. Gemessen wird es
+  künftig je Kampf: Die Zeile „action timing over the fight“ endet mit der Zahl der Antworten, deren Anfrage RSR nie gesehen hat.
+
+**Berichtigt beim Messen:** Interject und Head Graze hinterlassen im Mitschnitt keine Abbruchzeile; gezählt wurde deshalb das Ausbleiben der
+Landung. Ein erster Lauf zählte mit einer falschen Aktions-Id und ist verworfen.
+
+*Vorhersage:* `actions-pass-the-hook`: Jede Zeile „action timing over the fight“ endet mit „0 answered without a request seen“. Eine andere
+Zahl widerlegt T5.
+
+**Prüfgrad:** Messung an Mitschnitten und Spuren, Compile. Der neue Zähler ist im Spiel nicht beobachtet; ohne Wirkung im Kampf.
+
+### A1576 · Beschwörer: Energieentzug auch zwischen zwei Demis (24.12.2026)
+
+**Anlass:** Der TODO-Punkt verlangte den nächsten Beschwörer-Mitschnitt: höchstens Abklingzeit und ein GCD zwischen zwei Energieentzug oder
+Energiesiphon.
+
+**Gemessen** (Beschwörer-Kämpfe der Mitschnitte vom 02. bis 24.12.2026): In 49 von 51 ungestörten Abständen höchstens 66 s. Das Ende des
+Wartens (A952) trägt. In zwei Fällen gegen Necron am 10.12.2026 lagen 103 und 104 s dazwischen, bei leerer Leiste.
+
+**Ursache:** Energieentzug war an eine stehende Demi gebunden. Fiel er 9 bis 10 s nach ihrem Beginn, war er 60 s danach erst bereit, als
+die folgende Demi schon geendet hatte, und wartete 43 s auf die übernächste, rund 860 Potenz.
+
+**Behoben:** `SMN_Reborn.EnergyDrainBetweenDemis`: Steht keine Demi und kommt die nächste nicht binnen eines GCDs, geht Energiesiphon oder
+Energieentzug sofort. Der Beginn des Kampfes und das Zwei-Minuten-Fenster bleiben unverändert. Konzept 01, SMN, *Energy Drain auch zwischen zwei Demis*.
+
+**Verworfen:** Energieentzug früher in der Demi erzwingen (die Plätze nehmen andere Fähigkeiten, eine Pause verschiebt ihn ebenso); halten wie bisher.
+
+*Vorhersage:* In den nächsten Beschwörer-Mitschnitten liegt kein Abstand über 66 s, außer nach Tod, Kampfende oder ohne Ziel in Reichweite. Einer
+bei leerer Leiste widerlegt die Behebung.
+
+**Prüfgrad:** Messung an Mitschnitten, statisch, Compile. Im Spiel nicht beobachtet.
+
+### A1577 · Audit und Code-Review der Änderungen seit 7.5.8.30+wsh1 (24.12.2026)
+
+*Umfang:* `origin/main..11ade53c0` (A1567 bis A1576), 15 von 15 geänderten C#-Dateien, jeder Hunk samt den gerufenen Stellen; dazu die beiden geänderten Prüfskripte `check_emergency_heal_threat.py`
+und `check_learned_writes.py`. Das Heilmodell deckt sein Selbsttest.
+
+*Befunde, behoben:*
+- Der Zähler „answered without a request seen“ (A1575) hätte ein zweites Antwortpaket derselben Aktion als unbeobachtete Aktion gezählt und die Vorhersage
+  `actions-pass-the-hook` zu Unrecht widerlegt. Er zählt nur eine Nummer über der letzten beantworteten.
+- Konzept 08 sagte, eine um einen Punkt tiefere Heilschwelle koste nur im Raid nichts Messbares; in der Vollgruppe sind es +0,92 (0,66), ebenfalls im Rauschen.
+
+*Befund, belassen:* `SummonerRotation` sperrt Energieentzug und Energiesiphon unter dem Status `FurtherRuin`, das Spiel vergibt aber immer die Zeile 2701
+(1.129 von 1.129 in 29 Mitschnitten). Die Sperre greift nie. Mit der richtigen Zeile griffe sie nach jedem Einsatz, bis Ruin IV gefallen oder der Status nach 60 s
+abgelaufen ist; das wäre höchstens ein Verlust. Upstreams Stelle, ohne Wirkung im Kampf.
+
+*Geprüft ohne Defekt:* Entfernen aus einem Wörterbuch während seines Durchlaufs (`DotOnParty`, ab .NET Core 3 erlaubt); `AbsorbedDamage.Follow` zweimal je Treffer
+(gibt den bekannten Eintrag zurück); tödlicher Treffer zählt in `FallGrounds` einmal; Überlauf der Anfragenummer (der Vergleich setzt einmal aus);
+`EnergyDrainBetweenDemis` zu Kampfbeginn und unter der Stufe von Bahamut (fällt auf das bisherige Verhalten zurück).
+
+*Quellen:* 52 geprüft, 51 aktuell, eine nicht erreichbar (Landelor/XelsCombatAI). Upstream: keine neuen Commits.
+
+*Prüfgrad:* gelesen, 80 Prüfschritte, Compile, Statusvergaben an Mitschnitten. Selbstkontrolle, kein unabhängiger Prüfer.
+
+### A1578 · Seine Meldung: Gleißender Schein eines zweiten Beschwörers wenige Sekunden nach seinem (25.12.2026)
+
+*Meldung:* Ein anderer Nutzer seines Builds zündete Gleißender Schein ein paar Sekunden nach ihm; das sollte nicht möglich sein.
+
+*Am Code:* `ModifySearingLightPvE` sperrt mit `StatusFromSelf = false` jeden Einsatz, solange der Buff eines beliebigen Beschwörers auf dem Spieler steht und noch mehr als 2 GCDs
+und den Rest des laufenden hält. `SMN_Reborn` und `ChurinSMN` fragen beide `CanUse` ohne Ausnahme. Ohne die Sperre geht nur ein Tastendruck des Spielers.
+
+*Gemessen* (zehn Mitschnitte vom Dezember 2026, Zeilen 21, 22 und 26, Status 2703): 85 Paare verschiedener Beschwörer unter 19 s Abstand. In 68 traf der erste Einsatz den zweiten Beschwörer nicht, alle höchstens 30 y
+entfernt, also in einer anderen Gruppe der Allianz. In 16 stand der Buff, eines fiel gleichzeitig. An keinem war sein eigener Beschwörer beteiligt; das Werkzeug der anderen ist unbekannt.
+
+*Ergebnis:* In derselben Gruppe mit stehendem Buff gibt es keinen automatischen Weg; über Allianzgruppen hinweg ist der zweite Einsatz richtig. Welcher Fall seine Meldung war, ist offen (TODO).
+
+*Prüfgrad:* statisch und an Mitschnitten; der gemeldete Kampf liegt nicht vor. Kein Code geändert.
+
+### A1579 · Fremde Buffs zählen erst, wenn sie in der Statusliste stehen (25.12.2026)
+
+*Anlass:* Seine Antwort zu A1578: Beide Beschwörer waren in derselben Dreiergruppe einer Schatzkarte. Die Erklärung über Allianzgruppen fällt damit weg.
+
+*Am Code:* `IsStatusProvided` fragt `WillStatusEnd`; das liest die Statusliste und für die Zeit bis dahin `DataCenter.ApplyStatus`. Dieses füllt nur `Watcher.ActionFromSelf`. Der Buff eines anderen
+fehlt also zwischen seinem Einsatz und seiner Ankunft.
+
+*Gemessen* (zehn Mitschnitte vom Dezember 2026, Aktion 25801, Zeilen 21 und 22 gegen 37): Der Status kommt bei anderen 0,8 bis 2,0 s nach dem Einsatz an, Median 1,33 s, 90 % unter 1,73 s
+(3.105 Empfänger). Von 17 Paaren, in denen der erste Buff den zweiten Beschwörer traf, fielen acht binnen 1,7 s, sieben davon höchstens 0,62 s nach der Ankunft im Mitschnitt; fünf nach 3,5 bis 4,5 s,
+vier nach über 15 s.
+
+*Ergebnis:* Defekt, im TODO. Er erklärt Abstände bis rund 2 s. Lagen in seinem Fall 3 s oder mehr dazwischen, bleibt ein Tastendruck, die Einstellung des anderen oder ein Buff, der ihn nicht erreichte.
+
+*Prüfgrad:* statisch und an Mitschnitten; der gemeldete Kampf liegt nicht vor. Kein Code geändert.
+
+### A1580 · Upstream 7.5.8.32: Aktionen unter der Höchststufe, Ladungen in heruntergestuften Inhalten (25.12.2026)
+
+*Commits:* 8745ec786, f5501d847 (7.5.8.31), eac3a8889 (7.5.8.32). `main` gemergt und gepusht (8415a11f3), dann hier. Konflikte in sechs Dateien.
+
+*Je Änderung, im Kampf und gegen den Fork:*
+- *Ladungen:* In einem Inhalt, dessen Stufe der Aktion weniger Ladungen gibt als Stufe 100, zählt die Abklingzeit des Spiels die fehlenden mit. RSR hielt dort eine Ladung zurück, obwohl alle voll waren.
+  Übernommen und mit der Freigabe zum Kampfende (K2, A916) verbunden, die denselben Fehler trug (`RemainToFull`).
+- *Rotmagier unter Stufe 88:* Acceleration geht auf Abklingzeit statt auf Embolden zu warten. Übernommen: 55 s gegen 120 s, das Warten kostete jeden zweiten Einsatz.
+- *Revolverklinge:* Danger Zone hängt nur noch an No Mercy, No Mercy zwischen Stufe 60 und 99 an Gnashing Fang mit einer Kartusche. Übernommen; der Fork wartet dabei nur auf ein No Mercy, das RSR auch drückt.
+- *Tänzer:* Das Finale des Standard Step geht auch, wenn Last Dance noch bereitsteht; vorher blieb der Tanz stehen, bis Last Dance ablief. Kein neuer Standard Step mit Last Dance und mehr als 90 Esprit. Übernommen.
+- *Paladin:* Fight or Flight zählt Rage of Halone wie Royal Authority; *Dragoon:* Life Surge auch auf Full Thrust und ohne Lance Charge. Übernommen, wirkt nur unter der Höchststufe.
+- *Dragoon, Mönch, Tänzer (Warten auf eine nicht gelernte Aktion):* Der Fork fragt Stufe, Auftrag, Schalter und Burst an einer Stelle (`Presses`, `WaitsFor`); seine Fassung bleibt.
+- *Schwarzmagier:* Der Burst gilt nicht mehr als offen, wenn eine Ladung Ley Lines bereitsteht und nur die zweite lädt. Übernommen.
+
+*Prüfgrad:* Compile und Prüfskripte; am Spielgeschehen begründet, kein Mitschnitt.
+
+### A1581 · Ein Gruppen-Schadensbuff wartet, bis der laufende ganz abgelaufen ist (25.12.2026)
+
+*Anlass:* Seine genaue Meldung zu A1578: Der zweite Gleißende Schein kam rund 5 s vor dem Ende seines eigenen. Seine Vorgabe dazu: „jede einzelne überschnittene sekunde ist eine zuviel“.
+
+*Ursache:* `IsStatusProvided` gab jede Aktion frei, sobald ihr Status in höchstens `StatusRefreshGcdCount` = 2 GCDs endet, bei 2,5 s GCD also 5 s vorher. Für einen Status, den man lückenlos halten will, ist das richtig;
+ein Gruppenbuff verliert dadurch den Rest des laufenden.
+
+*Geändert:* Die Voreinstellung ist 0 für jede Aktion mit `StatusFromSelf = false`, deren Status den Schaden der Gruppe oder den erlittenen des Gegners erhöht und die kein GCD ist; der Schieber beginnt bei 0. Fremde Status zählen ab
+ihrem Einsatz (`ArrivingStatuses`), für jede Aktion mit `StatusFromSelf = false`. Embolden kennt jetzt 1297, Starry Muse 3685: Beide sahen den Buff eines zweiten Spielers ihres Jobs nicht. Technical Step wartet, bis ein fremdes Finale spätestens
+mit dem Ende des Tanzes abläuft; Last Dance wird solange nicht gespart. Minderungen und Barrieren behalten den Vorlauf. `MNK_Reborn` trägt bei Perfect Balance wieder Upstreams Bedingung (gleichwertig).
+
+*Modell* (`searing_light_coverage.py`, Vorlauf 0 gegen zwei GCDs): bei zwei bis vier Beschwörern nie schlechter, bei drei mit 30 s Versatz 8 Punkte mehr Zeit und eigener Schaden unter Buff; bei fünf mit 10 s Versatz 6 Punkte weniger eigener Schaden unter Buff. Der Selbsttest verlangte, dass V2 – eine nicht gebaute
+Vergleichsregel – die Burst-Abdeckung nie senkt; bei fünf voll versetzten Beschwörern tut sie es (63 statt 99 %). Er hält diese eine Lage jetzt als eigene Behauptung fest und verlangt die Aussage zusätzlich für die gebaute Regel `plugin_narrow`, dazu neu den Vergleich der Vorläufe.
+Die Spalte „guard“ entfiel: Sie unterschied sich nur durch den Vorlauf. V4 bleibt verworfen, mit neuem Grund: Bei zwei Beschwörern deckt sie 35,9 statt 42,5 % des eigenen Schadens.
+
+*Vorhersage:* `DefenseTrace.log`, „own group buff: …“ endet bei jedem Einsatz durch RSR auf „no other standing“ (`own-group-buff-over-no-other`). Eine Restzeit in der Zeile ist ein Tastendruck von Hand, ein selbst höher gestellter Vorlauf oder widerlegt die Regel. Im ACT-Mitschnitt folgt derselbe Buff eines zweiten Spielers mit diesem Build nie vor dem Ende des ersten.
+
+*Bleibt:* Drücken zwei, bevor die Aktion des anderen sie erreicht, geht eine Ladung verloren.
+
+*Prüfgrad:* Code, Modell mit Selbsttest, Build; im Spiel nicht beobachtet.
+
+### A1582 · Upload vom 25.12.2026: Gleißender Schein zu dritt, Mehrfachtreffer, HoT-Erneuerung (25.12.2026)
+
+*Anlass:* ACT-Mitschnitt und Plugin-Ordner (Build f22a744f8, vor A1581); dazu seine Frage, warum ein HoT rund 3 s vor seinem Ablauf erneuert wird.
+
+*Gleißender Schein:* Zwei Beschwörer in einer Dreiergruppe mit 21 eigenen Einsätzen. Sechsmal folgte einer dem des anderen binnen 25 s: einmal im selben Augenblick, einmal nach 2,09 s (vor der Ankunft des Status), dreimal nach 15,36, 16,08
+und 16,33 s (im alten Vorlauf, der letzte von ihm), einmal nach 21,47 s, also sauber. Viermal endete der erste Buff im Augenblick des zweiten: Er wird ersetzt. Verloren rund 50 s Buff. A1581 behebt vier der fünf Fälle; der gleichzeitige bleibt.
+
+*Defekt, behoben:* `KeyNotFoundException` in `ReportedDamage`. Eine Aktion, die ein Mitglied mehrmals trifft, führt der Client je Treffer als eigenen Eintrag mit derselben Sequenz und eigenem `TargetIndex` (Läuferschnitt #38746: drei Treffer, drei Bestätigungen nach 0,80 bis
+1,07 s). RSR führte sie nach der Sequenz allein: Nur der erste Treffer zählte als ausstehend, und beim Zufügen brach das Lesen des Frames ab. Gemessen an den Mitschnitten vom Dezember: 196 von 67.800 Meldungen, 59 Aktionen. Schlüssel ist jetzt Sequenz und Platz; `StateOf` meldet
+eine Aktion erst als bestätigt, wenn alle ihre Treffer es sind, sonst läse `AbsorbedDamage` die Barriere nach dem ersten.
+
+*HoT-Erneuerung* (31 Mitschnitte, 02. bis 25.12.2026): 589 von 2.036 eigenen Regena-Einsätzen lösten eine laufende ab, bis auf zwei mit weniger als 4 s Rest; Medica II und III nie (0 von 1.463). Ursache ist derselbe Vorlauf von zwei GCDs. Konzept 07 lässt den nächsten HoT nach dem Ablauf
+kommen; im TODO.
+
+*Außerdem gefunden, im TODO:* 4 von 21 eigenen Scheinen fielen 4,1 bis 7,5 s vor der Beschwörung, zwei davon kurz nach einem am Kampfbeginn beschworenen Primal.
+
+*Übrige Auswertung:* 53 Kämpfe als Weißmagier, Schnitter und Beschwörer; Vorhersagen: kein FAIL. Gelernte Tabellen: Flächen und Trefferserien unverändert, vier neue Tankbuster, ungemindert zwischen 36 und 39 %. Neun Tode von Spielern, keiner seiner.
+
+*Quellen:* lalalazy 972de6c9f übernimmt Upstreams Ladungskorrektur eac3a8889 wortgleich (hier seit A1580), Dalamud 0c2e1b818 ändert Einstellungsfenster und die Sichtbarkeit von Einträgen der Serverleiste, t3knical/DalamudPlugins nur Zähler, Splatoon f1b2d94cd
+bringt Zeichenskripte; nichts davon ändert RSR.
+
+*Vorhersage:* In `DefenseTrace.log` steht keine Ausnahme aus `ReportedDamage` (`reported-damage-no-exception`).
+
+*Prüfgrad:* an Mitschnitt und Spur belegt, Build und Prüfungen; die Behebung im Spiel nicht beobachtet.
+
+### A1583 · Einzel-HoTs werden nach ihrem letzten Tick erneuert (25.12.2026)
+
+*Anlass:* seine Meldung, ein HoT werde rund 3 s vor seinem Ablauf erneuert, und sein Auftrag, es zu beheben.
+
+*Ursache:* Regen und Aspected Benefic gingen wieder, sobald der laufende HoT in höchstens zwei GCDs endete (`StatusRefreshGcdCount`). Gemessen an 31 Mitschnitten vom 02. bis 25.12.2026: 588 eigene Ablösungen, davon 361 mit einem und 12 mit mehr als einem verlorenen Tick.
+
+*Mechanik, gemessen:* HoTs und DoTs einer Figur ticken im selben Raster von 3 s (alle 174.528 geprüften Abstände auf 0,2 s genau), Bodenflächen auf eigener Uhr. Der Status steht bei Regen 1,03 s, bei Dia 1,29 s nach der Aktion.
+
+*Umgesetzt:* `DotPlanner.HealDue` erneuert auf dem letzten GCD, der keinen Tick verliert, für jeden GCD, der einen HoT auf ein Ziel legt, auch beim Erhalt auf dem Tank im Pull. `DotPlanner.Arrival` misst die Ankunft je Aktion im Spiel.
+
+*Zwei Defekte derselben Mechanik, die auch die DoTs trafen, mit behoben:* Die Tickuhr übernahm die Ticks von Bodenflächen (62 % davon auf Gegnern mehr als 0,5 s neben dem Raster) und verschob damit den Zeitpunkt jedes DoTs auf diesem Ziel; der Planer nahm für jede Aktion 0,6 s Ankunft
+an und kam bei Dia in jeder fünften Erneuerung einen Tick zu spät (Notizrechnung).
+
+*Verworfen:* Vorlauf null (0,77 fehlende Ticks je Erneuerung, weil der alte HoT vor der Ankunft des neuen endet); dieselbe Regel für Flächen-HoTs (früh erneuert bringt Helios Conjunction mit einem verlorenen Tick 950 Potenz für einen GCD, Helios und danach
+Helios Conjunction 1.525 für zwei); eine eigene Option (belegte Defektbehebung).
+
+*Vorhersage:* Jede Zeile „heal over time renewed“ mit Restzeit nennt „cut 0,0 tick(s)“ (`hot-renewed-without-cutting-a-tick`). Die Vorbereitung im Countdown darf davon abweichen, sie prüft den laufenden HoT absichtlich nicht.
+
+*Feste Zahl:* `2f * gcd` in `ShouldApply` stammt von Upstream (c79f584a5): Ist Eukrasia für den DoT schon ausgegeben, geht er, sobald der laufende in höchstens zwei GCDs endet, damit der ausgegebene GCD nicht verfällt. Geändert ist nur der Summand daneben, die Ankunft.
+
+*Prüfgrad:* Mechanik an Mitschnitten gemessen, Wirkung gerechnet, Build und Prüfungen; im Spiel nicht beobachtet.
+
+### A1584 · Gleißender Schein nur vor einer Beschwörung, die wirklich folgt (25.12.2026)
+
+*Anlass:* vier von 21 eigenen Einsätzen lagen 4,1 bis 7,5 s vor der großen Beschwörung (A1582); sein Auftrag, es zu beheben.
+
+*Ursache je Fall (Mitschnitt vom 25.12.2026):*
+- *12:01:42 und 12:39:53:* RSR eröffnete den Kampf mit einer Primal, weil es eine Demi erst im Kampf beschwört. Die Primal schickt Karfunkel weg, und die Demi verlangt Karfunkel (Wirktexte). Gemessen in den Mitschnitten vom 02. bis 25.12.2026: Karfunkel ist 5,6 bis 8,0 s nach der Primal zurück (259 Beschwörungen, Median 5,9 s). Der Schein las nur die Abklingzeit.
+- *12:03:47:* `WillHaveOneCharge(WeaponRemain)` zählt den Rest des GCDs doppelt; der Platz öffnete bei bis zu zwei GCD-Resten Abstand.
+- *11:59:23:* Der Gegner hatte 1 % LP. Searing Light trug keine Restzeit-Schwelle.
+
+*Umgesetzt:* `CarbuncleStands` (Karfunkel steht und das Spiel lehnt die Beschwörung nicht ab) vor dem Platz für Schein und Schild; `DemiWaitsForCombat` eröffnet mit dem Füller statt mit einer Primal, wenn die Demi bereitsteht; Schwelle 10 s für Searing Light; die Beschwörung wartet nicht auf einen für den nächsten Kampf zurückgehaltenen Schein.
+
+*Klasse, mit behoben:* Dieselbe Doppelzählung stand an der Unverwundbarkeit und der angekündigten Abwehr vor einem Tankbuster (Bereitschaft bis zu einen GCD zu günstig beurteilt), am Fernangriff des Tanks neben Provoke, an Kassatsu neben Trick Attack und am Gruppen-HoT, der eine Reinigung ersetzt. Alle fragen jetzt `ReadyWithin`, das ab jetzt zählt.
+Starry Muse war neben Searing Light der einzige selbständig gedrückte Gruppen-Schadensbuff ohne Schwelle und trägt jetzt dieselbe.
+
+*Verworfen:* den Schein nach einer Primal trotzdem sofort zünden (die letzten 1,4 bis 2,5 s der Demi ohne Buff); die Demi mit dem Schein für das nächste Rudel aufheben (Notizrechnung: 40 s Rudel, 20 s Weg – die sofortige Demi bringt mehr, weil Enkindle und Sunflare in den ersten GCDs fallen); eine Schwelle für Radiant Finale (sie risse die Folge nach Battle Voice auseinander).
+
+*Gespeicherte Einstellungen:* In seiner Konfiguration vom 25.12.2026 tragen Searing Light in einigen Profilen und Starry Muse in allen gefundenen keinen Vermerk ihrer früheren Vorgabe; eine gespeicherte 0 gälte dort als selbst gewählt, und die neue Schwelle käme nie an. `TimeToKillBefore` nennt die frühere Vorgabe, gegen die eine Einstellung ohne Vermerk gehalten wird.
+
+*Vorhersage:* Jede Zeile „Searing Light ahead of the summon“ nennt höchstens 3,4 s (`searing-light-right-before-its-summon`); bisher bis 7,5 s.
+
+*Feste Zahl:* 10 s, die Schwelle der übrigen Gruppen-Schadensbuffs von 20 s.
+
+*Prüfgrad:* Ursachen am Mitschnitt und am Code belegt, Build und Prüfungen; im Spiel nicht beobachtet. Dass das Spiel die Beschwörung während der Abwesenheit von Karfunkel über den Aktionsstatus ablehnt, stützen die Zeilen „refused BasicCheck:GameStatus“ in `DefenseTrace.log`; trifft es nicht zu, bleibt die Prüfung auf den Begleiter.
+
+### A1585 · Upstream 7.5.8.33: Sperre der Mudras, Abklingzeit-Korrektur in Spielzeit, RebornMaterial 7.5.8.29 (26.12.2026)
+
+*Commits:* c0ee3c120, 595a79609 (Tag 7.5.8.33). `main` gemergt und gepusht (2c17cfaa4, Fork-Version 3c09e78d8), dann hier. Konflikte in drei Dateien.
+
+*Je Änderung, im Kampf und gegen den Fork:*
+- *Mudras:* Upstream kürzt die Sperre von Ten, Chi und Jin nicht mehr, weil der Client bei ihnen die Sperre der Anfrage behält (`KeepsRequestLock`, wie BossModReborn `ExpectAnimationLockUpdate`). Im Fork wog der Fehler anders: Seine
+  Paketprüfung verlangt seit A753 auch, dass die Sperre des Spiels der des Pakets gleicht; bei einem Mudra gleicht sie ihr nie, und die Verkürzung ruhte für einen Ninja nach dem ersten Mudra im ganzen Gebiet. Übernommen: Die Antwort eines
+  Mudras zählt für die Anfragen ohne Antwort und wird sonst übergangen. Dieselbe Bedingung der Paketprüfung hat Upstream jetzt selbst; seine Zeile ersetzt die des Forks, die Ausnahme in `fixed_values.json` entfällt.
+- *Zeitmaß der Abklingzeit-Korrektur:* Frame-Zeit mal `GameSpeedMultiplier`. Übernommen und auf die mittlere Frame-Zeit des Forks ausgedehnt (`AnimationLockTweak.Frame`), die diese Gutschrift deckelt; sonst stünden Überhang und Deckel in zwei Maßen.
+  Wann der Faktor von 1 abweicht: unbelegt.
+- *Restzeit der eingereihten Aktion:* Gruppe der angepassten Aktion, Zeit bis zur ersten Ladung mit der Ladungszahl auf Stufe 100. Übernommen; deckt sich mit der Ladungsrechnung aus A1580 (`ActionCooldownInfo.CurrentCharges`). Vorher fiel die
+  Gutschrift für eine Aktion aus, die in einem heruntergestuften Inhalt nur eine Ladung hat.
+- *RebornMaterial 7.5.8.29:* `refscan` gegen die aktuelle Dalamud-Verteilung: ECommons 1175, RebornMaterial 433, RotationSolver 1856 Verweise, 0 ungelöst.
+- *Mönch:* Die Blitz-Zeile unter `BlitzGetsRiddleOfFire` trug auf `main` seit dem Merge von 7.5.8.32 noch den Wortlaut des Forks ohne Upstreams Stufenprüfung; hier steht Upstreams Zeile seit A1581, `main` hat sie jetzt auch.
+
+*Eigener Fehler:* `main` stand seit dem Merge von 7.5.8.32 (8415a11f3) mit einem Anschlag von `check_fixed_values.py` auf dieser Mönch-Zeile auf `origin`; das Gate dieses Pushs hat ihn gemeldet. Wie der Push vom 25.12. daran vorbeikam, ist nicht gemessen.
+
+*Vorhersage:* Als Ninja steht nach einem Mudra keine Zeile „animation lock reduction held in this zone“ in `DefenseTrace.log`, und die Zeile „action timing over the fight“ nennt „lock reduction on“. Widerlegt wäre es durch die erste der beiden Zeilen in einem Gebiet ohne anderes Werkzeug.
+
+*Prüfgrad:* Compile, Prüfskripte, `refscan`; am Code hergeleitet. In den Mitschnitten vom 02. bis 25.12.2026 steht kein eigenes Mudra (0 von 324 Mudras im Mitschnitt vom 09.12. stammen von ihm), im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
@@ -44122,3 +44540,7 @@ geben den Stand vom 14.10.2026 wieder.
 | C295 | A1298 bis A1483: Messungen über „30 Mitschnitte“ | Widerrufen in A1485: Es waren 27 verschiedene, einer dreifach und einer doppelt gezählt; die berichtigten Werte stehen dort und in den Konzepten | A1485 |
 | C296 | Eine Kombo ist rund 715 bis 920 Potenz wert, und ab zwei Gegnern lohnt es, die Äxte für den Abschluss zu halten (A889) | Widerrufen in A1533: Der Zusatzschaden ist ein Vielfaches des Schadens der schließenden Fertigkeit; Halten verliert auch bei drei Gegnern | A1533 |
 | C297 | Unter rund 8100 MP läuft bei Lucid Dreaming nichts über, solange der Heiler wirkt; die Linie steht deshalb auf 8000 (A1482) | Widerrufen in A1566: Gemessen verfallen bei 8000 je Einsatz 619 bis 796 der 3850 MP, weil Heiler weniger ausgeben als durchgehendes Angreifen kostet | A1566 |
+| C298 | Ein Treffer, den die Barriere ganz schluckt, zählt nicht zur Trefferserie, weil er die Glocke nicht auslöst (A1281) | Widerrufen in A1570: Er löst sie nicht aus, aber die Serie ist um einen Treffer weiter; ohne ihn fiel die Glocke in beendete Serien, und gelernte Abstände verdoppelten sich | A1570 |
+| C299 | Heilzauber auf die Vorausschau kosten einen Zauber je rund 9 Minuten (A1206, Konzept 07) | Widerrufen in A1572: Die Zählung ließ Regena aus; gemessen am 24.12.2026 ist es einer je 33 s Kampf | A1572 |
+| C300 | Zwei Gleißende Scheine in derselben Gruppe binnen Sekunden erklärt gleichzeitiges Drücken nur unter einer Sekunde (A1578) | Widerrufen in A1579: Bis der Buff des anderen in der Statusliste steht, vergehen 0,8 bis 2,0 s, und so lange sperrt nichts | A1579 |
+| C301 | RSR zündet Gleißender Schein frühestens rund 12 s nach dem eines anderen (Konzept 12, A1579) | Widerrufen in A1581: Der Code gab bei höchstens 5 s Restzeit frei, also ab rund 15 s; seit A1581 erst nach dem Ablauf | A1581 |

@@ -442,9 +442,15 @@ public partial struct ActionTargetInfo(IBaseAction action)
 	private readonly bool NeedsTargetStatus(IBattleChara battleChara)
 	{
 		var setting = action.Setting;
+		if (DotPlanner.RenewsHealOnTicks(action))
+		{
+			return DotPlanner.HealDue(action, battleChara);
+		}
+
 		return Service.Config.UseDotTickTiming && setting.Dot != null
 			? DotPlanner.ShouldApply(action, battleChara)
-			: battleChara.WillStatusEndGCD(action.Config.StatusRefreshGcdCount, 0, setting.StatusFromSelf, setting.TargetStatusProvide);
+			: !ArrivingStatuses.Blocks(setting.StatusFromSelf, battleChara, setting.TargetStatusProvide)
+				&& battleChara.WillStatusEndGCD(action.Config.StatusRefreshGcdCount, 0, setting.StatusFromSelf, setting.TargetStatusProvide);
 	}
 
 	private readonly bool CheckResistance(IBattleChara battleChara, float range)

@@ -132,36 +132,6 @@ Auflösung: ein Upload aus Kreszentia – Zeile „party of …“ und Aufnahmen
 22.12.2026 kommt der Inhalt nicht vor.
 Konzept 13, „`Record enemy AoE actions` und die Gruppengröße gelten nur der Aufnahme in die Liste, nicht der Messung“.
 
-### Beschwörer: Miasma-Nova und Schmerzensflare am nächsten Mitschnitt · N
-
-Ob das Ende des Wartens auf das Zwei-Minuten-Fenster seine Meldung behebt, der Beschwörer nutze Miasma-Nova und
-Schmerzensflare nicht, ist ohne Mitschnitt unbelegt. Trifft es nicht zu, stehen die Leiste und Energieentzug weiter
-still, und je Minute fehlen zwei Ausgaben.
-Ort: Aetherflow-Ausgaben des Beschwörers.
-Auflösung: der nächste Mitschnitt eines Beschwörers; zwischen zwei Energieentzug oder Energiesiphon liegen höchstens die
-Abklingzeit und ein GCD, widerlegt, wenn ein Abstand weit darüber liegt, während die Leiste voll ist (A952).
-Konzept 01, SMN, „Die Necrotize der ungeraden Minute warten auf das Zwei-Minuten-Fenster“.
-
-### Flächengröße: Annahmen ohne Vorhersage · N
-
-Zwei tragende Annahmen der Flächengröße haben keine Vorhersage: dass ein großer unterbrechbarer Cast nicht zuverlässig
-unterbrochen wird, und dass die Treffer eines Rudels landen, bevor eine Heilung dazwischen landet. Stimmt die erste
-nicht, geht je unterbrochenem großem Cast eine Minderung umsonst aus; stimmt die zweite nicht, mindert RSR vor einem
-Rudel öfter als nötig.
-Ort: Flächengröße, Weg für große unterbrechbare Casts und Serie.
-Auflösung: je Annahme eine Vorhersage in `predictions/`, ausgewertet am nächsten ACT-Mitschnitt mit großen
-unterbrechbaren Casts und Rudeln.
-Konzept 13, „Anforderungen und tragende Annahmen“.
-
-### Blickwache: Annahmen T3 und T5 ohne Vorhersage · N
-
-Zwei tragende Annahmen der Blickwache haben keine Vorhersage: der Aktionskegel von 45° und von 75° beim Zauber (T3), und
-dass jede ausgeführte Aktion durch `UseActionLocation` läuft (T5). Stimmt eine nicht, dreht RSR in einen Blick, bis der
-Rückfall nach einem Treffer greift.
-Ort: Blickwache.
-Auflösung: je Annahme eine Vorhersage in `predictions/`.
-Konzept 03, „Anforderungen und tragende Annahmen (Blickwache)“.
-
 ### Blickwache: Abstand aus Bewegung ohne Beobachtung · N
 
 Eine Mechanik der Blickwache greift nur in Bewegung: der Zuschlag auf jeden gesperrten Bogen aus der Bewegung von Spieler

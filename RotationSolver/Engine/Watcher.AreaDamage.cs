@@ -62,7 +62,11 @@ public static partial class Watcher
 		public bool OutOfSync { get; } = DataCenter.OutOfContentSync;
 
 		public Dictionary<ulong, float> Shares { get; } = [];
-		public bool Vulnerable { get; set; }
+
+		// Whom it struck under a vulnerability, and which of those struck are tanks: what the others took is the clean reading
+		// (SoundSum).
+		public HashSet<ulong> Vulnerable { get; } = [];
+		public HashSet<ulong> Tanks { get; } = [];
 		public int BeyondHealth { get; set; }
 		public float HardestBeyond { get; set; }
 
@@ -108,7 +112,9 @@ public static partial class Watcher
 			return;
 		}
 
+		// Read now: the absorbed part is known some frames later, and the object may be gone by then.
 		var id = member.GameObjectId;
+		var tank = member.IsJobCategory(JobRole.Tank);
 		var reported = amount / (float)member.MaxHp;
 		if (amount >= member.MaxHp)
 		{
@@ -121,7 +127,7 @@ public static partial class Watcher
 		var vulnerable = member.CarriesVulnerabilityUp();
 		if (AbsorbedDamage.Follow(set, member) is not { } hit)
 		{
-			AddAreaShare(landing, id, reported, scale, vulnerable);
+			AddAreaShare(landing, id, reported, scale, vulnerable, tank);
 			return;
 		}
 
@@ -133,17 +139,27 @@ public static partial class Watcher
 			landing.Absorbed += taken.Share > 0f ? 1 : 0;
 			landing.MostAbsorbed = Math.Max(landing.MostAbsorbed, taken.Share);
 			landing.WithoutLoss += amount == 0 && taken.Share <= 0f && taken.Exact ? 1 : 0;
-			AddAreaShare(landing, id, reported + taken.Share, scale, vulnerable);
+			AddAreaShare(landing, id, reported + taken.Share, scale, vulnerable, tank);
 			FinishAreaLandings();
 		});
 	}
 
-	private static void AddAreaShare(AreaLanding landing, ulong member, float share, float scale, bool vulnerable)
+	private static void AddAreaShare(AreaLanding landing, ulong member, float share, float scale, bool vulnerable, bool tank)
 	{
-		if (share > 0f)
+		if (share <= 0f)
 		{
-			landing.Shares[member] = Math.Max(landing.Shares.GetValueOrDefault(member), Math.Min(1f, Math.Min(1f, share) * scale));
-			landing.Vulnerable |= vulnerable;
+			return;
+		}
+
+		landing.Shares[member] = Math.Max(landing.Shares.GetValueOrDefault(member), Math.Min(1f, Math.Min(1f, share) * scale));
+		if (vulnerable)
+		{
+			_ = landing.Vulnerable.Add(member);
+		}
+
+		if (tank)
+		{
+			_ = landing.Tanks.Add(member);
 		}
 	}
 
@@ -185,12 +201,21 @@ public static partial class Watcher
 	private static void FinishAreaLanding(AreaLanding landing)
 	{
 		var id = landing.Listed;
-		var highest = SeriesShare(landing, out var span);
+		var highest = SeriesShare(landing, out var span, out var sound);
 		var from = landing.IsFollowUp ? $", from #{landing.ActionId}" : string.Empty;
 		var clean = IsCleanAreaReading(landing);
 		if (highest > 0f && !landing.OutOfSync)
 		{
-			OtherConfiguration.MeasureAreaShare(id, highest, NoteSeriesReading(id, highest, clean));
+			// The highest share protects the vulnerable member too, so it raises the figure whoever took it; the clean reading is
+			// what the hardest hit of the others took (concept 13, "Stufe 1", A1569).
+			var counts = NoteSeriesReading(id, sound, clean && sound > 0f);
+			OtherConfiguration.MeasureAreaShare(id, highest, counts && sound >= highest);
+			if (counts && sound < highest)
+			{
+				OtherConfiguration.MeasureAreaShare(id, sound, true);
+				DefenseTrace.Line($"area cast {landing.Name} #{id}: {highest:P0} unmitigated under a vulnerability, {sound:P0} on the others - the clean reading");
+			}
+
 			RecordAreaSeriesSpan(id, span);
 			MarkMeasuredUnmitigated(id);
 		}
@@ -290,12 +315,31 @@ public static partial class Watcher
 		DefenseTrace.Line($"area series {name} #{actionId}: hits {span:F1} s after its first landing - stored");
 	}
 
-	// A clean area reading: no damage up on the caster, no vulnerability on a member measured, and no hit whose absorbed part
-	// stayed open - the mitigation divided out knows neither status, and both raise the figure (concept 13, rule 2). A vulnerability the hit
-	// itself lays counts where it already stands when the effect arrives: one clean reading too few, which only holds a
-	// later lowering back.
+	// A landing that can give a clean reading: no damage up on the caster, and no hit whose absorbed part stayed open - the
+	// mitigation divided out does not know it, and it raises the figure (concept 13, rule 2). A vulnerability raises it as
+	// well, but only for the member who carries it: SoundSum leaves him out.
 	private static bool IsCleanAreaReading(AreaLanding landing)
-		=> !landing.Vulnerable && !landing.Strengthened && landing.Unconfirmed == 0;
+		=> !landing.Strengthened && landing.Unconfirmed == 0;
+
+	// The highest sum among the members no landing of the series struck under a vulnerability; 0 where only tanks are left
+	// beside vulnerable ones, whose share of the same hit is smaller than the party's. A vulnerability the hit itself lays
+	// counts where it already stands when the effect arrives: one clean reading too few, which only holds a later lowering
+	// back.
+	private static float SoundSum(AreaSeries series)
+	{
+		var sound = 0f;
+		var party = series.Vulnerable.Count == 0;
+		foreach (var (member, sum) in series.Sums)
+		{
+			if (!series.Vulnerable.Contains(member))
+			{
+				sound = Math.Max(sound, sum);
+				party |= !series.Tanks.Contains(member);
+			}
+		}
+
+		return party ? sound : 0f;
+	}
 
 	// A listed cast that lands several times - a series of hits after one cast, Bodyweight Exorcism's four in three-second
 	// steps - is rated by what the whole series takes from a member, not by its largest hit: one hit of it leaves
@@ -319,15 +363,19 @@ public static partial class Watcher
 		public readonly Dictionary<ulong, float> Sums = [];
 		public readonly Dictionary<ulong, DateTime> LandedBy = [];
 
+		// Whom a landing of it struck under a vulnerability, and which of those struck are tanks (SoundSum).
+		public readonly HashSet<ulong> Vulnerable = [];
+		public readonly HashSet<ulong> Tanks = [];
+
 		// Whether its landings were measured (RecordAreaSeriesSpan): only then is its whole span a reading when it ends.
 		public bool Measured;
 
 		// How far apart two landings of it lie at most: the action's cast time.
 		public float CastSeconds;
 
-		// The sum of the member it took the most from, whether every landing measured so far was clean, and whether that sum is
-		// still owed as a reading at its end (NoteSeriesReading).
-		public float Highest;
+		// The sum of the member without a vulnerability it took the most from, whether every landing measured so far was clean,
+		// and whether that sum is still owed as a reading at its end (NoteSeriesReading).
+		public float Sound;
 		public bool Clean = true;
 		public bool Owed;
 
@@ -339,14 +387,14 @@ public static partial class Watcher
 	// counted clean it would spread the readings so far that no rule could ever lower a weakened series. The whole series goes
 	// in clean when it ends (CloseAreaSeries). A single landing of an action not known as a series is its own whole
 	// (concept 13, "Stufe 3", Flächenserien, A1401).
-	private static bool NoteSeriesReading(uint listed, float sum, bool clean)
+	private static bool NoteSeriesReading(uint listed, float sound, bool clean)
 	{
 		if (!_areaSeries.TryGetValue(listed, out var series))
 		{
 			return clean;
 		}
 
-		series.Highest = Math.Max(series.Highest, sum);
+		series.Sound = sound;
 		series.Clean &= clean;
 		series.Owed |= series.Last > series.First || OtherConfiguration.AreaSeriesSpan.ContainsKey(listed);
 		return clean && !series.Owed;
@@ -366,8 +414,8 @@ public static partial class Watcher
 
 		if (series.Owed && series.Clean && !series.Cut)
 		{
-			OtherConfiguration.MeasureAreaShare(listed, series.Highest, true);
-			DefenseTrace.Line($"area series {DataCenter.ActionName(listed)} #{listed}: over, {series.Highest:P0} in all - one clean reading");
+			OtherConfiguration.MeasureAreaShare(listed, series.Sound, true);
+			DefenseTrace.Line($"area series {DataCenter.ActionName(listed)} #{listed}: over, {series.Sound:P0} in all - one clean reading");
 		}
 	}
 
@@ -410,7 +458,8 @@ public static partial class Watcher
 	}
 
 	// The span is the time from the series' first landing to this one: how long after its first hit the series still hits.
-	private static float SeriesShare(AreaLanding landing, out float span)
+	// Sound: the highest sum on a member without a vulnerability, 0 without one.
+	private static float SeriesShare(AreaLanding landing, out float span, out float sound)
 	{
 		var listed = landing.Listed;
 		var now = landing.At;
@@ -449,6 +498,9 @@ public static partial class Watcher
 			highest = Math.Max(highest, sum);
 		}
 
+		series.Vulnerable.UnionWith(landing.Vulnerable);
+		series.Tanks.UnionWith(landing.Tanks);
+		sound = SoundSum(series);
 		return highest;
 	}
 

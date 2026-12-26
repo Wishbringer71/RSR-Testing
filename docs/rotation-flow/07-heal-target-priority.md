@@ -76,7 +76,7 @@ geprüft, nicht im Spiel beobachtet („Grenzen des Nachweises“).
 | L2 | Wie viel Schaden voraussichtlich entsteht (10.12.) | gemessene Anteile aller Treffer in der Reichweite, zusammengezählt, gegen die vorausberechnete effektive Gesundheit; ungemessen frei, auch ein Wurf ohne Listeneintrag, dessen Fläche das Mitglied erreicht, von einem Gegner oder einem unanwählbaren Hilfsobjekt | *Was gilt*, „Wie viel fehlt“; „Ungelistete Flächenwürfe im letzten Ausweg“ | Code; Fall 13.12., 12:02:56 | „… measured survivable“, „last-resort heal freed …“ |
 | L3 | Frisch Wiederbelebte nur bei Schaden danach, nicht für den eigenen frühen Angriff (10.12.) | im Fenster ab Status 418 bis zu seinem ursprünglichen Ende zählt nur Schaden danach, auch nach einer frühen Aktion | *Was gilt*, „Nach der Wiederbelebung“ | Code; Fall 09.12., 11:45 | keiner im Protokoll; Fall nachrechenbar am Mitschnitt |
 | L4 | Nicht das Mittel erster Wahl (10.12.) | die günstigere Sofortheilung statt der teuersten, wo ihre gemessene Heilmenge mehr als das Fehlende deckt, und dann sofort: Tetragrammaton statt Benediktion, Revitalisierung statt Weise Voraussicht, Druochole statt Taurochole, Kongruenz statt der letzten Ladung Essenzielle Würde | *Was gilt*, „Nicht das Mittel erster Wahl“; „Die günstigere Sofortheilung je Heiler“ | Code | „last-resort heal covered …“ |
-| L5 | Kein Supergau, im Spiel lernen (14.11.) | steht das Mitglied nach einem Halt tot oder kritisch da, irgendwann vom Landen bis eine GCD-Länge danach, auch wenn der Kampf dazwischen endet und es tot ist, gilt jeder Treffer, auf dem der Halt ruhte, im Gebiet als ungemessen; eine Deckung, die so endete, gilt im Gebiet nicht mehr | *Was gilt*, „Lernen im Spiel“ | Code | „… hold underestimated …“, „… cover failed …“ |
+| L5 | Kein Supergau, im Spiel lernen (14.11.) | steht das Mitglied nach einem Halt tot da oder mit seiner Gesundheit jetzt an der Linie der kritischen Klasse, irgendwann vom Landen bis eine GCD-Länge danach, auch wenn der Kampf dazwischen endet und es tot ist, gilt jeder Treffer, auf dem der Halt ruhte, im Gebiet als ungemessen; eine Deckung, die so endete, gilt im Gebiet nicht mehr | *Was gilt*, „Lernen im Spiel“ | Code | „… hold underestimated …“, „… cover failed …“ |
 | L6 | Sicherheit vor Schaden, gewichtet (Spielweise) | Linie der kritischen Klasse als Rest; im Zweifel (ungemessen, Marker, Tankbuster aus BossModReborn) frei | *Was gilt*, „Wie viel fehlt“ | Code | – |
 | L7 | Aggro ist Gefahr (seine Vorgabe, A180, wie L1; sein Vorschlag vom 10.12. sagt dasselbe: „erst bei aggro oder schadensevent müsste stärker geheilt werden, damit es überstanden werden kann“) | greift ein Gegner das Mitglied an, gilt der Schaden in der Reichweite als ungemessen: Autoangriffe, Sofortaktionen ohne Zauberleiste, Folgetreffer und DoT-Ticks; gemessene Autoangriffe ersetzen das nicht | „Autoangriffe im letzten Ausweg“ | Code; Nachstellung am Mitschnitt 09.12. | – |
 
@@ -104,7 +104,7 @@ geprüft, nicht im Spiel beobachtet („Grenzen des Nachweises“).
 | E8 | Das Mittel richtet sich nach der Gefahr; sein Hinweis vom 05.11.2026 zur Blutung | eine Reinigung geht nur vor einer Heilung, wenn sie selbst ein Leben rettet, einen Umschlag verhindert oder dem angegriffenen Tank seine Aktionen zurückgibt, und weicht dann der kritischen Klasse | „Reinigung oder Heilung“ | Odin-Kampf, Upload vom 05.11.2026; statisch | keine Spurzeile: unbelegt, ob eine Rotation an der zentralen Reinigungswahl vorbei reinigt |
 | E9 | Oberstes Ziel ist das Überleben der Gruppe | eine Flächenheilung um den Wirkenden misst ihren Bedarf an den Mitgliedern in ihrem Radius, nicht am Wirkenden | „Flächenheilungen um den Wirkenden messen den Bedarf an den Getroffenen“ | statisch | keiner |
 | E10 | Sicherheit vor Schaden | eine freundliche Bodenfläche geht an die Stelle, die mehr Mitglieder deckt, nie an eine mit weniger | „Bodenflächen dort, wo die Gruppe steht“ | statisch | keiner |
-| E11 | Heilungen nach Heilschwelle und Umfang beurteilen, manaeffizient, ohne die Fähigkeiten für spontane Heilungen sinnlos zu verbrauchen (seine Vorgabe, 16.12.2026) | ein Heilzauber auf ein Mitglied über der Schwelle seiner Aktion nur, wenn die Vorausschau es beim Eintreffen darunter sieht; eine Heilfähigkeit nur unter ihrer Schwelle; eine Heilung, die unabhängig vom Bedarf fällt, nur, wo sie nichts kostet | „Heilungen über der Schwelle“ | Mitschnitt vom 16.12.2026, alle 258 Heilwürfe; Modell `heal_policy_model.py --sample-cap` | „heal on forecast -> …“; „critical heal GCD -> …“ mit Gesundheit und Faktor; für die großen Gruppenheilungen in eine Serie „hit series … called light“, „held to its end“ und „was held, the party fell to …“ (Konzept 08, R11) |
+| E11 | Heilungen nach Heilschwelle und Umfang beurteilen, manaeffizient, ohne die Fähigkeiten für spontane Heilungen sinnlos zu verbrauchen (seine Vorgabe, 16.12.2026) | ein Heilzauber auf ein Mitglied über der Schwelle seiner Aktion nur, wenn die Vorausschau es beim Eintreffen darunter sieht, und die zählt nur mit einem Grund (Konzept 08, R12); eine Heilfähigkeit nur unter ihrer Schwelle; eine Heilung, die unabhängig vom Bedarf fällt, nur, wo sie nichts kostet | „Heilungen über der Schwelle“ | Mitschnitt vom 16.12.2026, alle 258 Heilwürfe; Modell `heal_policy_model.py --sample-cap` | „heal on forecast -> …“; „critical heal GCD -> …“ mit Gesundheit und Faktor; für die großen Gruppenheilungen in eine Serie „hit series … called light“, „held to its end“ und „was held, the party fell to …“ (Konzept 08, R11) |
 
 **Tragende Annahmen.** Jede trägt eine Regel; was geschieht, wenn sie nicht stimmt, und welcher Lauf es zeigt:
 - *Letzter Ausweg, Anteil:* Der kleinste gemessene Anteil eines Treffers sagt den nächsten nicht zu klein voraus. Stimmt
@@ -123,7 +123,8 @@ geprüft, nicht im Spiel beobachtet („Grenzen des Nachweises“).
   „emergency heal ahead of the queue: …“ mit dem Stand der Warteschlange davor und danach.
 - *Klasse 1:* Die Vorausschau korrigiert sich selbst gegen den Verlauf (`ScoreTtkForecast`). Stimmt sie nicht, geht ein
   GCD an ein Mitglied, das ihn nicht braucht, oder einer zu spät an eines, das fällt. Nach einem einzelnen großen
-  Treffer liegt sie bewusst zu tief (Konzept 08, „Die Schätzung prüft sich selbst“). Lauf: „critical heal GCD -> …“
+  Treffer liegt sie bewusst zu tief und zählt nur, wenn ein weiterer solcher Treffer das Mitglied an die Heilschwelle brächte (Konzept 08,
+  „Ein einzelner Treffer ist noch kein Fall“). Lauf: „critical heal GCD -> …“
   mit der Gesundheit des kritischen Mitglieds und dem Faktor; Vorhersage zu A1206.
 - *Ohne Kampf:* Das Ruhebonus-Flag des Spiels deckt sich mit „kein Gegner greift an“. Stimmt sie nicht, wirkt RSR dort
   wie im offenen Gebiet, nur der einfache HoT. Lauf: „… in a sanctuary no enemy attacks …“ gegen den Mitschnitt.
@@ -195,12 +196,17 @@ kein Heil-GCD mehr erreicht, Gesundheit fehlt.
   ein Fehlbetrag besteht. Die übrigen Heiler: „Die günstigere Sofortheilung je Heiler“.
 - *Lernen im Spiel* (`code.md`, „Entscheidung zur Laufzeit“): Hält die Regel die Vollheilung zurück, weil ein gemessener
   Treffer überlebbar schien, merkt sie sich Mitglied, jeden Treffer, auf dem der Halt ruht, und seine Landezeit. Ist das
-  Mitglied tot oder in der kritischen Klasse, irgendwann vom Landen eines Treffers bis eine GCD-Länge danach, gilt dieser
-  Treffer im Gebiet als ungemessen – das Verhalten ohne die Regel. Alle Treffer, nicht nur der größte: Ruhte der Halt auf
+  Mitglied tot oder dem Tod nahe, irgendwann vom Landen eines Treffers bis eine GCD-Länge danach, gilt dieser
+  Treffer im Gebiet als ungemessen – das Verhalten ohne die Regel. *Dem Tod nahe* heißt: ohne Unverwundbarkeit und mit
+  seiner Gesundheit samt Schild, nach Abzug des gemeldeten Schadens, höchstens an `HealthForDyingTanks`
+  (`StandsNearDeath`). Die Vorausschau der kritischen Klasse zählt hier nicht: Sie sagt, wie es bis zur nächsten Heilung
+  weiterginge, und gehört in die Wahl der Heilung; ob der Halt gescheitert ist, sagt, was geschah. Mit ihr standen
+  Mitglieder mit 65, 76 und 100 % ihrer Gesundheit als gescheitert da – drei von sechs Fehlschlägen aller Spuren bis zum
+  24.12.2026 –, Tetragrammaton zählte im ganzen Gebiet nicht mehr, und Benediktion ging, wo es gereicht hätte. Alle Treffer, nicht nur der größte: Ruhte der Halt auf
   zweien, und der kleinere war unterschätzt, hielte er sonst beim nächsten Mal allein wieder. Jeder Stand, nicht nur der
   am Ende: Fiel das Mitglied auf 3 % und fing die dann freie Benediktion es auf, stünde es am Ende über der Linie, und
   der Halt wiederholte sich. Ebenso die Deckung: Hielt Tetragrammaton die Benediktion zurück, und steht das Mitglied von
-  der Reichweite bis eine GCD-Länge danach tot oder kritisch da, zählt die Deckung im Gebiet nicht mehr. Jeder Schritt
+  der Reichweite bis eine GCD-Länge danach tot oder dem Tod nahe da, zählt die Deckung im Gebiet nicht mehr. Jeder Schritt
   schreibt eine Zeile in `DefenseTrace.log` („last-resort heal held …“, „… covered …“, „… underestimated …“, „… cover
   failed …“). Endet der Kampf, gilt ein Halt, dessen Treffer gelandet ist, als gescheitert, wenn das Mitglied tot ist; die
   übrigen verfallen. Stirbt es am Halt und die Gruppe in den Sekunden danach, lernte die Regel sonst nichts, und der
@@ -534,7 +540,33 @@ Status, dessen Wirktext „is healing party members“ sagt (`StatusHelper.IsHea
 - *Falsifikation:* (1) Kein Defekt? Widerlegt an der Messung. (2) Option falsch? Sie wäre es, wenn die Fläche schwächer
   heilte als ein HoT; sie heilt gleich viel. (3) Ausgeliefert, und nichts ändert sich? Das träfe zu, wenn der Tick ohne
   Status käme; der Mitschnitt nennt ihn bei jedem, und RSR liest dasselbe Ereignis. Die Spur schreibt je Fläche, die zu
-  heilen beginnt, eine Zeile „area heal“ mit Status und Restzeit.
+  heilen beginnt, eine Zeile „area heal“ mit Status und Restzeit – im ersten Durchlauf, in dem ein Mitglied den Status
+  trägt, weil der erste Tick vor der Statusliste ankommt (39 von 44 Zeilen nannten sonst 0,0 s). Trägt ihn bis zum
+  nächsten fälligen Tick keines, gehört die Fläche einer anderen Gruppe, und die Zeile sagt das.
+
+## Ein Einzel-HoT wird nach seinem letzten Tick erneuert
+
+**Sachstand** (A1583). Regen und Aspected Benefic auf einem Mitglied, das sie noch trägt, gehen auf dem letzten GCD, der keinen Tick verliert: nach dem letzten Tick des laufenden und so, dass der neue vor
+dem nächsten Tick steht (`DotPlanner.HealDue`). Es gibt weder einen abgeschnittenen Tick noch eine Lücke. Die Regel gilt für jede GCD-Heilung eines Ziels, deren Status ein HoT ist
+(`DotPlanner.RenewsHealOnTicks`), auf jedem Pfad mit Statusprüfung: Heilflagge, Erhalt auf dem Tank im Pull (`TryPullUpkeepOnTank`), HoT gegen DoT.
+- *Mechanik:* Alle Status-HoTs und -DoTs einer Figur ticken im selben festen Raster von 3 s; wann sie angelegt wurden, verschiebt es nicht. Gemessen an 31 Mitschnitten vom 02. bis 25.12.2026: 126.838 Abstände zwischen HoT-Ticks eines Spielers, 6.043 zwischen
+  HoT und DoT, 41.647 zwischen DoT-Ticks eines Gegners, alle auf 0,2 s genau im Raster. Ein Tick einer Bodenfläche (Asylum, Salted Earth) folgt einer eigenen Uhr: 47 % liegen bei Spielern, 62 % bei Gegnern mehr als 0,5 s neben dem Raster. Die Tickuhr
+  (`DotTickTracker`) liest deshalb nur die Ticks der Status (erster Parameter null), auch für die DoTs der Schadensrotation.
+- *Warum immer ein GCD passt:* Zwischen dem letzten Tick des alten HoTs und dem ersten, der danach fehlte, liegen 3 s; ein GCD dauert höchstens 2,5 s.
+- *Ankunft:* Der Status steht nicht mit der Aktion, sondern bei Regen 1,03 s danach (1.872 Einsätze, 5. bis 95. Perzentil 1,02 bis 1,03 s), bei Dia 1,29 s (5.412). RSR misst die Zeit je Aktion im Spiel (`DotPlanner.Arrival`); bis zur ersten Messung gilt der Vorgabewert von 0,6 s.
+- *Bilanz* (Notizrechnung mit zufälliger Lage von GCD und Tick, je Erneuerung doppelte plus fehlende Ticks bei Regen): Vorlauf von zwei GCDs 0,83; Vorlauf null 0,77, weil der alte HoT vor der Ankunft des neuen endet; Tickplan mit fester Ankunft von 0,6 s 0,10;
+  Tickplan mit gemessener Ankunft 0. Gemessen am Spiel mit dem Vorlauf von zwei GCDs: 361 von 588 Ablösungen einer laufenden Regen verloren einen Tick, 12 mehr als einen.
+- *Im Kampf:* Der Tank im Pull trägt seinen HoT lückenlos, und jede Erneuerung fällt im Mittel rund zwei Sekunden später: über einen langen Pull entfällt etwa jeder neunte GCD für Regen und geht an den Schaden. Fällt das Mitglied vorher unter seine Schwelle, geht die Sofortheilung,
+  wie bei jeder längeren Restzeit; ein neuer HoT brächte ihm bis zum nächsten Tick nichts, was der alte nicht auch tut.
+- *Aspected Benefic* heilt neben dem HoT sofort (250, dazu 250 je Tick); die spätere Erneuerung kostet diese Sofortheilung nicht, sie verschiebt sie. Braucht das Mitglied sie jetzt, heilt Benefic II mit 800.
+- *Ausgenommen: Flächen-HoTs* (Aspected Helios, Helios Conjunction, Medica II und III). Sie gehen nur auf die Flächenflagge, also bei Bedarf, und ihre Sofortheilung (250) samt HoT schlägt auch früh erneuert die Alternative: mit einem verlorenen Tick bringt Helios Conjunction
+  950 Potenz je Mitglied für einen GCD, Helios und danach Helios Conjunction 1.525 für zwei. Beim Weißmagier hält zusätzlich die Zählung der Träger sie zurück (0 von 1.463 Einsätzen vor dem Ende).
+- *Ausgenommen: die Vorbereitung im Countdown* (`UsePreRegen`): Dort soll die volle Laufzeit im Pull stehen, und der GCD kostet nichts.
+- *Falsifikation.* Kein Defekt? Widerlegt: 29 % der Einsätze lösten einen laufenden HoT ab. Option falsch? Der Einwand, eine Sicherheitsreserve gehe verloren, trägt nicht, weil kein Tick fehlt; bricht eine Bewegung oder ein Zauber den vorgesehenen GCD, fehlt höchstens der eine Tick,
+  den der Vorlauf von zwei GCDs in der Mehrzahl der Fälle verschenkt. Ausgeliefert, und nichts ändert sich? Dann liefe ein Pfad an der Prüfung vorbei; von den Aufrufern der beiden HoTs geht nur der Countdown ohne Statusprüfung.
+- *Fremde Rotationen* (Beiruta) wirken beide HoTs über dieselbe Prüfung und erben die Regel.
+- *Der Regler* „GCDs left on the DoT or status when it is reapplied“ erscheint für diese Aktionen nicht, weil der Tick den Zeitpunkt bestimmt.
+- *Messweg:* `DefenseTrace.log`, Zeile „heal over time renewed“ mit Restzeit des alten HoTs, den Ticks darin und der Ankunftszeit.
 
 ## Ohne Gefahr trägt der HoT
 
@@ -1564,7 +1596,9 @@ Linie nie. Das Modell prüft die Entscheidung, nicht Heilmengen.
 
 **Was gilt (E11).** Ein Heilzauber kostet Mana und einen Schadens-GCD; er fällt auf ein Mitglied über der Schwelle
 seiner Aktion nur, wenn die Vorausschau es beim Eintreffen der Heilung darunter sieht (Konzept 08,
-„Der Verbraucher: vorausberechnete Gesundheit statt zweiter Mechanismus“), und schreibt dann die Spurzeile
+„Der Verbraucher: vorausberechnete Gesundheit statt zweiter Mechanismus“). Die Vorausschau zählt nur bei wiederholtem
+Schaden oder wenn ein weiterer Treffer in der Größe der letzten 30 s das Mitglied an die Heilschwelle brächte
+(Konzept 08, „Ein einzelner Treffer ist noch kein Fall“). Ein solcher Zauber schreibt die Spurzeile
 „heal on forecast -> <Aktion> #<Id> on <Ziel> at <Gesundheit>, forecast <Vorausschau>, threshold <Schwelle>,
 factor <Faktor>“, bei einer Flächenheilung „party at <Gesundheit>“ statt des Ziels und ohne Faktor. Eine Heilfähigkeit
 fällt nur unter ihrer eigenen Schwelle; ihre Abklingzeit bleibt sonst für die spontane Heilung frei. Eine Heilung, die
@@ -1589,11 +1623,29 @@ jedes getroffene Mitglied stand beim Eintreffen der Heilung bei oder über der S
   Tickzeile des Mitschnitts vor oder nach dem Tick steht, ist unbelegt; ohne das lässt sich die Überheilung je Wurf
   nicht trennen.
 
-**Abwägung im Kampf.** Die 16 Heilzauber auf die Vorausschau sind der Preis der Heilung vor dem nächsten
+**Befund am Mitschnitt vom 24.12.2026** (Weißmagier, Steinerne Wacht, Klyteum, San d'Oria: Die zweite Etappe zweimal, AAC
+Cruiserweight M3; 76 Minuten Kampf; gezählt am Zeitpunkt der Entscheidung, Regena eingeschlossen): 141 von 305 Einzelheilungen als GCD
+fielen auf ein Mitglied ab 65 %, weil die Vorausschau es darunter sah, also eine je 33 s. In 129 Fällen hatte in den 6 s davor ein
+Treffer mehr als 5 % genommen, in 63 stand der Korrekturfaktor an seiner Grenze 4. Danach:
+
+| Ziel | Heilungen | kein Schaden in 5 s | allein durch Schaden unter 65 % in 5 s | in 10 s | tödlich in 10 s |
+|---|---|---|---|---|---|
+| Tank | 50 | 12 | 23 | 30 | 5 |
+| andere Mitglieder | 91 | 70 | 15 | 29 | 7 |
+
+Auf dem Tank im Dauerbeschuss trägt die Vorausschau. Bei den anderen las sie einen einzelnen Gruppentreffer als anhaltenden Fall und
+lag in 70 von 91 Fällen falsch: Die Gesundheit stand danach still, und der Text der Einstellung verspricht dafür „While HP holds steady, nothing changes.“
+Mit den Gründen der Vorausschau (Konzept 08, „Ein einzelner Treffer ist noch kein Fall“, A1574) blieben 122 der 141 Heilungen,
+bei den anderen Mitgliedern 81 von 91: Es entfallen die nach leichten Treffern; die nach mittleren und großen sind die
+Versicherung gegen den nächsten. Weitere 26 Regena gingen ohne Bedarf auf den Tank, weil
+„Keep Regen on the tank through a pull“ ihn im Pull damit trägt.
+
+**Abwägung im Kampf.** Die Heilzauber auf die Vorausschau sind der Preis der Heilung vor dem nächsten
 unangekündigten Treffer: Die Variante, die sie seltener macht, kostet im Heilmodell bei seinen Schwellen 1,7 Tote je
 100 Kämpfe in der Leichtgruppe und spart 0,2 bis 1,2 Heilzauber je Heiler und 180 s (Konzept 08,
-„Die Schätzung prüft sich selbst“). Sicherheit der Gruppe geht vor; der Preis ist ein Zauber je rund 9 Minuten in diesen
-sechs Instanzen (141 Minuten).
+„Die Schätzung prüft sich selbst“). Sicherheit der Gruppe geht vor. Der Preis war gemessen ein Zauber je 33 s Kampf, wo jeder Abfall
+zählte, und beträgt mit den Gründen der Vorausschau einen je 38 s; am Mitschnitt vom
+16.12.2026 fehlte Regena in der Zählung, und sie stellt die Hälfte (71 von 141).
 
 ## Heilung außerhalb des Kampfes
 

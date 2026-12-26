@@ -25,6 +25,9 @@ namespace RotationSolver.Engine.Helpers;
 /// wait from report to damage measured in this session where that is longer. What stood in the list when
 /// the reading began - on loading, after a death, in a new area - never counts: the server's sequence only rises.</para>
 ///
+/// <para>An action that hits one character several times lists each hit under the same sequence with its own target index, and
+/// each lands and is confirmed by itself (196 of 67,800 reports, A1582): an entry is the sequence and the index.</para>
+///
 /// <para>This answers what is on its way; what to do about it is the tank rule's
 /// (<c>CustomRotation.InvulnerabilityAgainstReportedDeath</c>) and healing's (<see cref="ObjectHelper.ReportedLoss"/>).</para>
 /// </remarks>
@@ -63,7 +66,10 @@ internal static unsafe class ReportedDamage
 	/// </summary>
 	internal static long LongestWaitMs => Math.Max(_longestWaitMs, (long)TimeSpan.FromSeconds(DataCenter.DefaultGCDTotal).TotalMilliseconds);
 
-	/// <summary>Where the effect of <paramref name="sequence"/> stands in the client's list of <paramref name="who"/>.</summary>
+	/// <summary>
+	/// Where the effect of <paramref name="sequence"/> stands in the client's list of <paramref name="who"/>; an action that hits
+	/// him several times is open until all its hits are confirmed.
+	/// </summary>
 	internal static ReportState StateOf(IBattleChara who, uint sequence)
 	{
 		if (who.Address == nint.Zero)
@@ -71,15 +77,21 @@ internal static unsafe class ReportedDamage
 			return ReportState.Missing;
 		}
 
+		var state = ReportState.Missing;
 		foreach (ref readonly var entry in who.Struct()->ActionEffectHandler.IncomingEffects)
 		{
 			if (entry.GlobalSequence == sequence)
 			{
-				return entry.TargetConfirmed ? ReportState.Confirmed : ReportState.Open;
+				if (!entry.TargetConfirmed)
+				{
+					return ReportState.Open;
+				}
+
+				state = ReportState.Confirmed;
 			}
 		}
 
-		return ReportState.Missing;
+		return state;
 	}
 
 	/// <summary>
@@ -149,13 +161,13 @@ internal static unsafe class ReportedDamage
 	// One character's list.
 	private sealed class Watch
 	{
-		private readonly Dictionary<uint, Seen> _firstSeen = [];
+		private readonly Dictionary<(uint Sequence, byte Index), Seen> _firstSeen = [];
 		// Entries that have landed by the fall of health, kept until the list drops them: measured once, never again
 		// counted (measured every frame, the longest wait grew by a frame at a time to 100 s, A634).
-		private readonly HashSet<uint> _landed = [];
-		private readonly HashSet<uint> _present = [];
-		private readonly List<uint> _gone = [];
-		private readonly List<uint> _open = [];
+		private readonly HashSet<(uint Sequence, byte Index)> _landed = [];
+		private readonly HashSet<(uint Sequence, byte Index)> _present = [];
+		private readonly List<(uint Sequence, byte Index)> _gone = [];
+		private readonly List<(uint Sequence, byte Index)> _open = [];
 		private uint _baseline;
 		private bool _reading;
 		private long _fatalSince;
@@ -204,9 +216,10 @@ internal static unsafe class ReportedDamage
 			{
 				foreach (ref readonly var entry in handler->IncomingEffects)
 				{
-					if (entry.TargetConfirmed && _firstSeen.TryGetValue(entry.GlobalSequence, out var confirmed))
+					var key = (entry.GlobalSequence, entry.TargetIndex);
+					if (entry.TargetConfirmed && _firstSeen.TryGetValue(key, out var confirmed))
 					{
-						Land(entry.GlobalSequence, confirmed, now);
+						Land(key, confirmed, now);
 					}
 				}
 			}
@@ -215,17 +228,17 @@ internal static unsafe class ReportedDamage
 			_open.Clear();
 			foreach (ref readonly var entry in handler->IncomingEffects)
 			{
-				var sequence = entry.GlobalSequence;
 				// The list is the one of effects coming in on this character, as BossModReborn reads it per actor
 				// (WorldStateGameSync).
-				if (sequence <= _baseline)
+				if (entry.GlobalSequence <= _baseline)
 				{
 					continue;
 				}
 
-				if (_landed.Contains(sequence))
+				var key = (entry.GlobalSequence, entry.TargetIndex);
+				if (_landed.Contains(key))
 				{
-					_ = _present.Add(sequence);
+					_ = _present.Add(key);
 					continue;
 				}
 
@@ -240,44 +253,44 @@ internal static unsafe class ReportedDamage
 					continue;
 				}
 
-				_ = _present.Add(sequence);
-				if (!_firstSeen.ContainsKey(sequence))
+				_ = _present.Add(key);
+				if (!_firstSeen.ContainsKey(key))
 				{
-					_firstSeen[sequence] = new Seen(now, hp, amount);
+					_firstSeen[key] = new Seen(now, hp, amount);
 				}
 
-				_open.Add(sequence);
+				_open.Add(key);
 			}
 
 			// The oldest first: the server takes them in the order it reported them.
 			_open.Sort();
-			foreach (var sequence in _open)
+			foreach (var key in _open)
 			{
-				var first = _firstSeen[sequence];
+				var first = _firstSeen[key];
 
 				// The health has fallen by it since it was first seen: it has landed, whether or not the confirmation flag
 				// was set - what counts on the flag alone would linger a whole window and add itself to the next hit.
 				// One past its window will not land and takes no other's fall.
 				if (now - first.Tick <= window && hp + first.Amount <= first.Hp)
 				{
-					Land(sequence, first, now);
-					_ = _landed.Add(sequence);
+					Land(key, first, now);
+					_ = _landed.Add(key);
 				}
 			}
 
 			// An entry overwritten in the list before it was confirmed is gone with it.
 			_gone.Clear();
-			foreach (var sequence in _firstSeen.Keys)
+			foreach (var key in _firstSeen.Keys)
 			{
-				if (!_present.Contains(sequence))
+				if (!_present.Contains(key))
 				{
-					_gone.Add(sequence);
+					_gone.Add(key);
 				}
 			}
 
-			foreach (var sequence in _gone)
+			foreach (var key in _gone)
 			{
-				_ = _firstSeen.Remove(sequence);
+				_ = _firstSeen.Remove(key);
 			}
 
 			foreach (var first in _firstSeen.Values)
@@ -293,10 +306,10 @@ internal static unsafe class ReportedDamage
 		}
 
 		// This entry has landed: its fall of the health is spent for the others still on their way.
-		private void Land(uint sequence, Seen landed, long now)
+		private void Land((uint Sequence, byte Index) key, Seen landed, long now)
 		{
 			MeasureWait(now - landed.Tick);
-			_ = _firstSeen.Remove(sequence);
+			_ = _firstSeen.Remove(key);
 			foreach (var other in _firstSeen.Values)
 			{
 				other.Hp -= landed.Amount;

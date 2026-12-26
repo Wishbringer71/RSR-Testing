@@ -177,7 +177,17 @@ LEARN_PARTS = (
         r'var\s+ended\s*=\s*!DataCenter\.InCombat;\s*ScoreHolds\(now,\s*party,\s*ended\);\s*if\s*\(\s*ended\s*\)\s*\{\s*_holds\.Clear\(\);')),
     ('every frame from the landing', re.compile(r'if\s*\(\s*now\s*<\s*hold\.LandsAt\s*\)\s*\{\s*continue;')),
     ('the trace of a freed heal', re.compile(r'last-resort heal freed: ')),
+    # What the hold led to, not where the member is heading: the critical class reads the forecast and failed holds on
+    # members at 65 to 100 % of their health, after which the cheaper heal counted no more in the area (A1568).
+    ('the verdict on the health as it stands', re.compile(
+        r'!member\.IsDead\s*&&\s*\(\s*ended\s*\|\|\s*!member\.StandsNearDeath\(\)\s*\)')),
 )
+VERDICT_METHOD = re.compile(r'bool\s+StandsNearDeath\s*\(')
+VERDICT_PARTS = (
+    ('an invulnerability as safe', re.compile(r'IsUnprotectedForHealing\(\)')),
+    ('the health after the reported damage', re.compile(r'GetReportedEffectiveHpPercent\(\)\s*<=\s*Service\.Config\.HealthForDyingTanks')),
+)
+VERDICT_ABSENT = re.compile(r'Forecast|IsInCriticalClass')
 LEARN_UPDATE = re.compile(r'LastResortHeal\.Update\(\)')
 
 # The heal over time left alone (A1041, concept 07). Each condition keeps a member in danger from being left: without the
@@ -521,6 +531,17 @@ def check_cover(text):
 def check_learning(text):
     """The class keeps the raise window and learns from a hold that left the member near death."""
     return ['LastResortHeal no longer has %s' % name for name, pattern in LEARN_PARTS if pattern.search(text) is None]
+
+
+def check_verdict(text):
+    """The line a hold is judged by: near death as the member stands, without the forecast."""
+    body = body_of(text, VERDICT_METHOD)
+    if body is None:
+        return ['ObjectHelper.StandsNearDeath not found - renamed or removed']
+    problems = ['StandsNearDeath no longer reads %s' % name for name, pattern in VERDICT_PARTS if pattern.search(body) is None]
+    if VERDICT_ABSENT.search(body):
+        problems.append('StandsNearDeath reads the forecast: a member at full health fails a hold')
+    return problems
 
 
 def check_learning_update(text):
@@ -1139,6 +1160,9 @@ def self_test():
         _ = _underestimated.Add(hold.ActionId);
         DefenseTrace.Line($"last-resort heal hold underestimated: ...");
         DefenseTrace.Line($"last-resort heal freed: ...");
+        if (member == null || (!member.IsDead && (ended || !member.StandsNearDeath())))
+        {
+        }
     '''
     if check_learning(good_learning):
         raise AssertionError('the intact learning was rejected: %s' % check_learning(good_learning))
@@ -1148,7 +1172,8 @@ def self_test():
                       ('the learning from a covered hold', '_ = _coverFailed.Add(hold.HealId);'),
                       ('the scoring when the fight ends', 'ScoreHolds(now, party, ended);'),
                       ('every frame from the landing', 'now < hold.LandsAt)'),
-                      ('the trace of a freed heal', 'last-resort heal freed: ')):
+                      ('the trace of a freed heal', 'last-resort heal freed: '),
+                      ('the verdict on the health as it stands', '!member.StandsNearDeath()')):
         if not any(name in p for p in check_learning(good_learning.replace(old, 'x'))):
             raise AssertionError('learning without %s went unnoticed' % name)
     # The two old forms: holds dropped unscored with the fight, and scored only a GCD after the landing.
@@ -1167,6 +1192,24 @@ def self_test():
         raise AssertionError('holds dropped unscored with the fight went unnoticed')
     if late == good_learning or not any('every frame from the landing' in p for p in check_learning(late)):
         raise AssertionError('holds scored only a GCD after the landing went unnoticed')
+    forecast = good_learning.replace('!member.StandsNearDeath()', '!member.IsInCriticalClass()')
+    if not any('the verdict on the health as it stands' in p for p in check_learning(forecast)):
+        raise AssertionError('a hold judged by the forecast went unnoticed')
+    good_verdict = '''
+        internal static bool StandsNearDeath(this IBattleChara battleChara)
+        {
+            return battleChara.IsUnprotectedForHealing()
+                && !battleChara.IsLostToReportedHit()
+                && battleChara.GetReportedEffectiveHpPercent() <= Service.Config.HealthForDyingTanks * 100f;
+        }'''
+    if check_verdict(good_verdict):
+        raise AssertionError('the intact verdict was rejected: %s' % check_verdict(good_verdict))
+    for old, new in (('GetReportedEffectiveHpPercent', 'GetForecastEffectiveHpPercent'),
+                     ('battleChara.IsUnprotectedForHealing()', 'true'),
+                     ('return battleChara', 'return battleChara.IsInCriticalClass() || battleChara'),
+                     ('StandsNearDeath', 'IsNearDeath')):
+        if old not in good_verdict or not check_verdict(good_verdict.replace(old, new)):
+            raise AssertionError('a verdict with %s for %s went unnoticed' % (new, old))
     if check_learning_update('LastResortHeal.Update();') or not check_learning_update('LastResortHeal.Clear();'):
         raise AssertionError('the frame update of LastResortHeal is not told from its absence')
 
@@ -1420,7 +1463,7 @@ def main():
 
     problems = []
     for path, checker in ((WHM, check_branch), (WHM, check_hold_bound), (CENTER, check_threat),
-                          (HELPER, check_decision), (HELPER, check_cover), (LAST_RESORT, check_learning), (UPDATER, check_learning_update),
+                          (HELPER, check_decision), (HELPER, check_cover), (HELPER, check_verdict), (LAST_RESORT, check_learning), (UPDATER, check_learning_update),
                           (UPDATER, check_targets), (HOT_CARRY, check_hot), (STATE, check_hot_readers),
                           (TARGET_INFO, check_hot_targets), (WATCHER, check_hot_hit), (PLUGIN, check_hot_area),
                           (CONFIGS, check_hot_option), (HOT_CARRY, check_hot_learning), (UPDATER, check_hot_wired),

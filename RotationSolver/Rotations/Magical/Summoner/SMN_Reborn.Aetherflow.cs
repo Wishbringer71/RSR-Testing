@@ -30,6 +30,25 @@ public sealed partial class SMN_Reborn
 	}
 
 	/// <summary>
+	/// Concept 01, SMN, "Energy Drain auch zwischen zwei Demis" (A1576): Energy Drain, or Energy Siphon before a pack, that
+	/// comes back while no demi stands goes at once, unless the next demi is due within a GCD. Bound to a demi, one use late
+	/// in a demi came back after the following one had ended and waited for the one after that: 43 s with an empty gauge.
+	/// </summary>
+	/// <param name="demiStands">Whether a demi stands; the branch for it decides there.</param>
+	/// <param name="demiHeld">Whether the next demi has been ready for more than a GCD without being cast.</param>
+	/// <param name="act">The ability to use.</param>
+	private bool EnergyDrainBetweenDemis(bool demiStands, bool demiHeld, out IAction? act)
+	{
+		act = null;
+		if (demiStands || (!demiHeld && SummonBahamutPvE.Cooldown.ReadyWithin(WeaponRemain + WeaponTotal)))
+		{
+			return false;
+		}
+
+		return EnergySiphonPvE.CanUse(out act) || EnergyDrainPvE.CanUse(out act);
+	}
+
+	/// <summary>
 	/// Concept 12, "Läuft Solar dem Buff davon" (A957): the demi summons' recast shortens with spell speed, so below a
 	/// 2.50 s GCD Solar Bahamut comes before Searing Light and the buff turns ready outside the phase. A lone Summoner with
 	/// burst on then fires it on cooldown (The Balance: "Searing Light should be used on cooldown") instead of holding it up
@@ -71,7 +90,7 @@ public sealed partial class SMN_Reborn
 		{
 			var left = StatusHelper.PlayerStatusTime(false, StatusID.SearingLight);
 			return left > 0 && (left <= DataCenter.DefaultGCDRemain + DataCenter.DefaultGCDTotal
-				|| !SummonBahamutPvE.Cooldown.WillHaveOneCharge(left));
+				|| !SummonBahamutPvE.Cooldown.ReadyWithin(left));
 		}
 	}
 

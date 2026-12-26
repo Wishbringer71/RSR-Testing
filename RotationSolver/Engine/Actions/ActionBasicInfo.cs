@@ -659,7 +659,7 @@ public readonly partial struct ActionBasicInfo
 
 		// A needed status has to be there when the action goes off - for a cast, until the cast ends
 		// (NeededStatusMargin). StatusRefreshGcdCount is the horizon for reapplying a status the action
-		// provides ("Number of GCDs before the DOT/Status effect is reapplied"); read here it locked
+		// provides ("GCDs left on the DoT or status when it is reapplied"); read here it locked
 		// every consumer out of the last GCDs of its own window, and any "use it before it runs out"
 		// rule with it.
 		return !skipStatusNeed && _action.Setting.StatusNeed != null && Player.Object.WillStatusEnd(NeededStatusMargin, _action.Setting.StatusFromSelf, _action.Setting.StatusNeed);
@@ -672,7 +672,9 @@ public readonly partial struct ActionBasicInfo
 			return false;
 		}
 
-		return !skipStatusProvideCheck && _action.Setting.StatusProvide != null && _action.Config.ShouldCheckStatus && !Player.Object.WillStatusEndGCD(_action.Config.StatusRefreshGcdCount, 0, _action.Setting.StatusFromSelf, _action.Setting.StatusProvide);
+		return !skipStatusProvideCheck && _action.Setting.StatusProvide != null && _action.Config.ShouldCheckStatus
+			&& (ArrivingStatuses.Blocks(_action.Setting.StatusFromSelf, Player.Object, _action.Setting.StatusProvide)
+				|| !Player.Object.WillStatusEndGCD(_action.Config.StatusRefreshGcdCount, 0, _action.Setting.StatusFromSelf, _action.Setting.StatusProvide));
 	}
 
 	private bool IsComboValid(bool skipComboCheck)

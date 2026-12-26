@@ -661,7 +661,7 @@
   "id": "healing-area-seen",
   "archive": "A1521",
   "kind": "each",
-  "situation": "area heal: status",
+  "situation": "area heal: status [0-9]+ begins to tick",
   "match": "area heal: status [0-9]+ begins to tick, ([1-9][0-9]*[.,][0-9]|0[.,][1-9]) s left, [0-9]+ HP$"
  },
  {
@@ -696,14 +696,14 @@
   "id": "bst-tp-second-combo",
   "archive": "A1533",
   "kind": "present",
-  "situation": "crucible",
+  "situation": "crucible fight [0-9]+: net loss ",
   "match": "bst tp: (Axe|Finisher|Trick) \\| .* chain 1"
  },
  {
   "id": "bst-tp-familiar-closes",
   "archive": "A1533",
   "kind": "present",
-  "situation": "crucible",
+  "situation": "crucible fight [0-9]+: net loss ",
   "match": "bst tp: Trick \\| .* (Volant|Rampant|Durant|Eldritch)Heart, chain [0-9]"
  },
  {

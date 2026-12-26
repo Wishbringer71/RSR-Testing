@@ -82,10 +82,12 @@ public static partial class Watcher
 		{
 			if (category == EnemyDotTickCategory)
 			{
-				DotTickTracker.RecordTick(entityId, Environment.TickCount64);
 				DotOnParty.RecordDotTick(entityId, p1, p2);
 				if (p1 == 0)
 				{
+					// Only the statuses' ticks share the target's clock: a ground effect's follows its own, and 62 % of those on
+					// enemies fell more than half a second beside it (A1583).
+					DotTickTracker.RecordTick(entityId, Environment.TickCount64);
 					FamiliarDot.Record(entityId, p2);
 				}
 
@@ -103,6 +105,11 @@ public static partial class Watcher
 			}
 			else if (category == HotTickCategory)
 			{
+				if (p1 == 0)
+				{
+					DotTickTracker.RecordTick(entityId, Environment.TickCount64);
+				}
+
 				DotOnParty.RecordHotTick(entityId, p1, p2);
 				HealFromOthers.RecordTick(entityId, p1, p2);
 			}
@@ -220,6 +227,8 @@ public static partial class Watcher
 			ArenaEdgeWatch.ObserveLanding(set);
 			// Concept 03, F, K3 (A904): the raid buffs of the other members, for when the group's next window comes.
 			GroupBurstWatch.Observe(set, playerObject.GameObjectId);
+			// Concept 03, "Ein Gruppen-Schadensbuff wartet, bis der laufende ganz abgelaufen ist" (A1581): what others have just laid.
+			ArrivingStatuses.Observe(set, playerObject.GameObjectId);
 
 			// Concept 21, K12 (A675): the roulette needle's Death, for where its beat falls before the needle turns.
 			if (set.Action is { } observed)
@@ -406,7 +415,7 @@ public static partial class Watcher
 						TankbusterForecast.RecordHitOnPlayer();
 						DataCenter.CheckUnnamedTankbuster(marked.Name.ExtractText());
 					}
-					HitSeries.RecordHit(marked.RowId, hitShare, UnmitigatedShare(hitShare, marked.RowId, playerObject, source),
+					HitSeries.RecordHit(marked.RowId, hitShare > 0f || AbsorbedDamage.Follow(set, playerObject) != null, UnmitigatedShare(hitShare, marked.RowId, playerObject, source),
 						DamagedPartyMembers(set) > 1);
 					AddAbsorbedToSeriesAndSwap(set, playerObject, source, marked.RowId,
 						tankbusterForPlayer != 0 ? tankbusterForPlayer : marked.RowId, hitShare);
@@ -714,6 +723,7 @@ public static partial class Watcher
 
 			// The trace writes what the defence chose; this line says that it went out.
 			DefenseTrace.Executed(action.Value.RowId, action.Value.Name.ExtractText());
+			GroupBurstWatch.TraceOwn(set, playerObject);
 			Updaters.BlueMageSetTrace.Landed(action.Value);
 			ObserveOwnHits(set, action.Value);
 
@@ -780,6 +790,8 @@ public static partial class Watcher
 					DataCenter.ApplyStatus[effect.Key] = effect.Value;
 				}
 			}
+
+			DotPlanner.NoteOwnEffect(action.Value, tar);
 
 			uint mpGain = 0;
 			var mpEffects = set.GetSpecificTypeEffect(ActionEffectType.MpGain);

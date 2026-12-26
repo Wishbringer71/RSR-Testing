@@ -4484,7 +4484,7 @@
   },
   {
    "file": "RotationSolver/Engine/Helpers/DowntimeHold.cs",
-   "code": "private const float DanceSeconds = 5.5f;",
+   "code": "internal const float DanceSeconds = 5.5f;",
    "values": [
     "5.5"
    ],
@@ -5757,6 +5757,107 @@
    "status": "exception",
    "loop": "1564",
    "reason": "Upstream's threshold in the GCD slot of the move-forward command, unchanged; only how the distance is measured changed"
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/LastResortHeal.cs",
+   "code": "+ $\" {(member.IsDead ? \"dead\" : $\"at {member.GetReportedEffectiveHpPercent() / 100f:P0}\")} without {NameOf(hold.HealId)};\"",
+   "values": [
+    "100"
+   ],
+   "status": "exception",
+   "loop": "A1568",
+   "reason": "Umrechnung Anteil gegen Prozent: effektive Gesundheit in Prozent, Linie und Anzeige als Anteil"
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/ObjectHelper.HealTarget.cs",
+   "code": "&& battleChara.GetReportedEffectiveHpPercent() <= Service.Config.HealthForDyingTanks * 100f;",
+   "values": [
+    "100"
+   ],
+   "status": "exception",
+   "loop": "A1568",
+   "reason": "Umrechnung Anteil gegen Prozent: effektive Gesundheit in Prozent, Linie und Anzeige als Anteil"
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/FallGrounds.cs",
+   "code": "private const long MemoryMs = 30_000;",
+   "values": [
+    "30000"
+   ],
+   "status": "exception",
+   "loop": "A1574",
+   "reason": "30 s: how long a largest hit counts, set in the heal model (15 s loses 5.4 members per 100 fights with large hits without a cast bar, 60 and 240 s are no better within noise and save fewer heals); 2 GCDs and two samples: the reach in which a fall counts as repeated; long.MinValue / 2 keeps the difference from overflowing"
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/FallGrounds.cs",
+   "code": "if (!_courses.TryGetValue(id, out var course) || now - course.At > 2 * interval)",
+   "values": [
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1574",
+   "reason": "30 s: how long a largest hit counts, set in the heal model (15 s loses 5.4 members per 100 fights with large hits without a cast bar, 60 and 240 s are no better within noise and save fewer heals); 2 GCDs and two samples: the reach in which a fall counts as repeated; long.MinValue / 2 keeps the difference from overflowing"
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/FallGrounds.cs",
+   "code": "course = new Course { Fall = long.MinValue / 2, FallBefore = long.MinValue / 2 };",
+   "values": [
+    "2",
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1574",
+   "reason": "30 s: how long a largest hit counts, set in the heal model (15 s loses 5.4 members per 100 fights with large hits without a cast bar, 60 and 240 s are no better within noise and save fewer heals); 2 GCDs and two samples: the reach in which a fall counts as repeated; long.MinValue / 2 keeps the difference from overflowing"
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/FallGrounds.cs",
+   "code": "private static long ReachMs => (long)TimeSpan.FromSeconds(DataCenter.DefaultGCDTotal * 2).TotalMilliseconds;",
+   "values": [
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1574",
+   "reason": "30 s: how long a largest hit counts, set in the heal model (15 s loses 5.4 members per 100 fights with large hits without a cast bar, 60 and 240 s are no better within noise and save fewer heals); 2 GCDs and two samples: the reach in which a fall counts as repeated; long.MinValue / 2 keeps the difference from overflowing"
+  },
+  {
+   "file": "RotationSolver/UI/MainWindow/MainWindow_Actions.cs",
+   "code": "ref StatusRefreshGcdCount, 0, 10))",
+   "values": [
+    "10"
+   ],
+   "status": "exception",
+   "loop": "A1581",
+   "reason": "Upper end of the slider, upstream's own; only its lower end moved from 1 to 0. A bound of the input box, not a figure of the game."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/DotPlanner.cs",
+   "code": "var setupSpent = dot.ExtraGcds != null && extraGcds <= 0f && expiry <= (2f * gcd) + Arrival(action.AdjustedID);",
+   "values": [
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1583",
+   "reason": "Upstream's own bound (c79f584a5): once Eukrasia is spent on it, the dot goes when the running one ends within two GCDs, so the spent GCD is not kept waiting. Only the arrival beside it changed, from an assumed to a measured time."
+  },
+  {
+   "file": "RotationSolver/Rotations/Magical/Summoner/SummonerRotation.cs",
+   "code": "TimeToKill = 10,",
+   "values": [
+    "10"
+   ],
+   "status": "exception",
+   "loop": "A1584",
+   "reason": "The threshold every other party damage buff of 20 s already carries (Battle Litany, Embolden, Divination, Brotherhood, Chain Stratagem): half its duration. Below it the buff covers less than half of its window here and a whole one in the next fight. The player can change it per action."
+  },
+  {
+   "file": "RotationSolver/Rotations/Magical/Pictomancer/PictomancerRotation.cs",
+   "code": "TimeToKill = 10,",
+   "values": [
+    "10"
+   ],
+   "status": "exception",
+   "loop": "A1584",
+   "reason": "The threshold every other party damage buff of 20 s already carries (Battle Litany, Embolden, Divination, Brotherhood, Chain Stratagem): half its duration. Below it the buff covers less than half of its window here and a whole one in the next fight. The player can change it per action."
   }
  ]
 }

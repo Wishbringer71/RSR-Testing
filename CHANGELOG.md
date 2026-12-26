@@ -15,6 +15,17 @@ are not reconstructed here.
 
 ## Unreleased
 
+### Changed in RotationSolver: when `IBaseAction.CanUse` renews a single-target heal over time
+
+The signature stays. A GCD whose `TargetStatusProvide` names a heal over time (Regen, Aspected Benefic) is refused while the
+running one still ticks and released on the last GCD that loses no tick; `StatusRefreshGcdCount` no longer counts for it.
+`skipTargetStatusNeedCheck` and `skipStatusProvideCheck` work as before.
+
+### Changed in RotationSolver: `TimeToKill` of Searing Light and Starry Muse is 10
+
+Both waited for nothing before; like the other party damage buffs they are now refused when the pack falls within 10 s.
+`skipTTKCheck: true` fires them anyway.
+
 ## 7.5.8.30+wsh1
 
 ### Changed in RotationSolver: `IBaseAction.CanUse` on the player waits for the status the action gives

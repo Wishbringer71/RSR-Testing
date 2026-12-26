@@ -551,8 +551,10 @@ public partial class SummonerRotation
 		setting.StatusFromSelf = false;
 		setting.TargetType = TargetType.Self;
 		setting.ActionCheck = () => InCombat;
+		setting.TimeToKillBefore = 0;
 		setting.CreateConfig = () => new ActionConfig()
 		{
+			TimeToKill = 10,
 			AoeCount = 1,
 		};
 	}

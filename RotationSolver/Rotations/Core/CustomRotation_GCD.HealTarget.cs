@@ -274,7 +274,7 @@ public partial class CustomRotation
 	private protected static bool AbilityHotAnswers(IBaseAction hot, float window)
 	{
 		return hot.EnoughLevel && hot.IsEnabled
-			&& (hot.Cooldown.WillHaveOneCharge(window) || hot.Cooldown.RecastTimeElapsedRaw < DefensiveValues.DurationOf(hot.ID));
+			&& (hot.Cooldown.ReadyWithin(window) || hot.Cooldown.RecastTimeElapsedRaw < DefensiveValues.DurationOf(hot.ID));
 	}
 
 	/// <summary>

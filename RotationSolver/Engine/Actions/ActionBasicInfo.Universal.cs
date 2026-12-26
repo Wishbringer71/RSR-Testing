@@ -381,11 +381,17 @@ public readonly partial struct ActionBasicInfo
 			return known;
 		}
 
-		var setting = _action.Setting;
-		var buff = AnyRaises(setting.StatusProvide, false) || AnyRaises(setting.TargetStatusProvide, true)
-			|| ActionTooltip.RaisesDamage(AdjustedID);
+		var buff = GivesDamageBuff(_action.Setting) || ActionTooltip.RaisesDamage(AdjustedID);
 		_ownDamageBuff[AdjustedID] = buff;
 		return buff;
+	}
+
+	/// <summary>
+	/// Whether a status in <paramref name="setting"/> raises the damage of the one who carries it, or the damage the target takes.
+	/// </summary>
+	internal static bool GivesDamageBuff(ActionSetting setting)
+	{
+		return AnyRaises(setting.StatusProvide, false) || AnyRaises(setting.TargetStatusProvide, true);
 
 		static bool AnyRaises(StatusID[]? statuses, bool onEnemy)
 		{
@@ -435,6 +441,20 @@ public readonly partial struct ActionBasicInfo
 			}
 
 			return kinds;
+		}
+	}
+
+	/// <summary>
+	/// Whether the game refuses the action now for a reason other than its recast or a running cast, which it names first and
+	/// which hide every reason behind them (concept 12, "Ein Beschwörer: Zündung vor der Burst-Beschwörung", A1584).
+	/// </summary>
+	internal readonly unsafe bool RefusedByGame
+	{
+		get
+		{
+			var manager = ActionManager.Instance();
+			return manager == null || Array.IndexOf(ConfigurationHelper.BadStatusAction,
+				(ActionStatus)manager->GetActionStatus(ActionType.Action, AdjustedID, checkRecastActive: false, checkCastingActive: false)) >= 0;
 		}
 	}
 

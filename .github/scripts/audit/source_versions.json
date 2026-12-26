@@ -33,13 +33,13 @@
   },
   {
    "repo": "dajoey/lalalazy",
-   "commit": "bcc135a06000af92c580d0ed844c8ceeffc42e7f",
-   "date": "2026-12-24",
+   "commit": "972de6c9ffdcc9dde83220c9505fd72297332e2c",
+   "date": "2026-12-25",
    "use": "GluttonyCombo, LazyCrucible: Crucible-Aufzeichnungen, Sanduhr, Futter (A674, A679)"
   },
   {
    "repo": "FFXIV-CombatReborn/BossmodReborn",
-   "commit": "0d49a80c0be5000bebde735f95d16dc5c88bea79",
+   "commit": "bcd3087af331061d8a498c8f3d68a299506af527",
    "date": "2026-12-24",
    "use": "Crucible-Module, Mechaniken, Vertrag mit RSR (Konzept 21, Code.md), Blickliste GazeActions.g.cs (Konzept 13), Projektion in die 3D-Welt und Ringe im Modulcode (Konzept 13, A921)"
   },
@@ -57,8 +57,8 @@
   },
   {
    "repo": "goatcorp/Dalamud",
-   "commit": "9ba2d91da0ece86b41c46ed69ff520b3d20bd7d6",
-   "date": "2026-12-24",
+   "commit": "0c2e1b8185e800a296916795dfe68bad763d53ab",
+   "date": "2026-12-25",
    "use": "Client-API"
   },
   {
@@ -195,8 +195,8 @@
   },
   {
    "repo": "t3knical/DalamudPlugins",
-   "commit": "546f5487ad6a25791d008f10a92e484477ed251f",
-   "date": "2026-12-24",
+   "commit": "766565a134a43bc8058b0fcbc3007c0f3f8a6ebd",
+   "date": "2026-12-25",
    "use": "Tekz-BossmodReborn-Fork (Zielvorrang je Kampf), BeastMasterHelper (A667)"
   },
   {
@@ -255,8 +255,8 @@
   },
   {
    "repo": "PunishXIV/Splatoon",
-   "commit": "076a448ea89046cf6a41281c792de959a938336d",
-   "date": "2026-12-16",
+   "commit": "f1b2d94cd41fb49b9745f1c461a414162b5edbdf",
+   "date": "2026-12-25",
    "use": "Projection, IPC, Einstellungen der Projection (Konzept 13, A920, A921)"
   },
   {

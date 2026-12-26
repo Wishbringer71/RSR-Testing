@@ -1,6 +1,6 @@
 # SMN — Abhängigkeitsmatrix
 
-Erzeugt von `.github/scripts/audit/generate_action_matrix.py` am 2026-12-24; nicht von Hand bearbeiten. Methode und Grenzen: `docs/rotation-flow/14-action-dependency-matrix.md`.
+Erzeugt von `.github/scripts/audit/generate_action_matrix.py` am 2026-12-26; nicht von Hand bearbeiten. Methode und Grenzen: `docs/rotation-flow/14-action-dependency-matrix.md`.
 
 - Basisrotation: `SummonerRotation`
 - Rotation: `RotationSolver/Rotations/Magical/Summoner/SMN_Reborn.cs`
@@ -214,6 +214,7 @@ direkt: 73 · nur gelesen: 1 · ungenutzt: 9 · über andere Aktion: 3
 | Emerald Ruin | Regel prüft | Summon Garuda |
 | Energy Drain | Regel sperrt vorher | Energy Siphon |
 | Energy Drain | Regel sperrt vorher | Summon Bahamut |
+| Energy Siphon | Regel sperrt vorher | Summon Bahamut |
 | Enkindle Bahamut | Regel sperrt vorher | Energy Drain |
 | Enkindle Bahamut | Regel sperrt vorher | Energy Siphon |
 | Enkindle Bahamut | Regel sperrt vorher | Summon Bahamut |

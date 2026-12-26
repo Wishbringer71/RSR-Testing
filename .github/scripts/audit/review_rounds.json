@@ -41,6 +41,10 @@
     {
       "date": "2026-12-19",
       "requirements": "1b205950e331fdb7"
+    },
+    {
+      "date": "2026-12-24",
+      "requirements": "077860e086afcf0c"
     }
   ],
   "docs/rotation-flow/13-aoe-damage-classification.md": [

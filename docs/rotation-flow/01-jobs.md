@@ -98,7 +98,7 @@ nicht, und RSR schreibt keine Zeile dazu.
 | keine eigene; Abgleich mit The Balance | Flamethrower fällt anstelle des Füllers auf ein stehendes Rudel, das ihn überlebt | MCH, „Flamethrower fällt anstelle des Füllers auf ein stehendes Rudel“ | A380 | `DefenseTrace.log`, Laufzeit jedes Kanals |
 | keine eigene | Queen Overdrive fällt vor einer vorhergesagten Pause und vor dem Fall der Gruppe, wenn die Königin sonst danach endet | MCH, „Queen Overdrive vor einer Pause und vor dem Fall der Gruppe“ | A162, A591 | Mitschnitt mit Maschinist: Fällt der letzte Gegner (Zeile 25), während die Königin steht, steht davor eine Zeile 21 von Queen Overdrive, außer die Batterie reichte bis zum nächsten Kampf |
 | keine eigene | Die Königin geht auf eine fallende Gruppe nur, solange die Batterie nicht bis zum nächsten Kampf bleibt | MCH, „Die Königin auf einer fallenden Gruppe“ | A591 | Spurzeile beim ersten Befund zur Batterie |
-| keine eigene; Abgleich mit The Balance | Die Necrotize der ungeraden Minute fallen unter Searing Light; Energy Drain kommt höchstens einen GCD nach seiner Abklingzeit | SMN, „Die Necrotize der ungeraden Minute warten auf das Zwei-Minuten-Fenster“ | A375, A952 | nächster Beschwörer-Mitschnitt: Abstand zweier Energy Drain oder Energy Siphon (A952, keine Spurzeile) |
+| keine eigene; Abgleich mit The Balance | Die Necrotize der ungeraden Minute fallen unter Searing Light; Energy Drain kommt höchstens einen GCD nach seiner Abklingzeit | SMN, „Die Necrotize der ungeraden Minute warten auf das Zwei-Minuten-Fenster“ | A375, A952, A1576 | nächster Beschwörer-Mitschnitt: Abstand zweier Energy Drain oder Energy Siphon (A952, keine Spurzeile) |
 | keine eigene; sein Mitschnitt vom 26.10.2026 | Ifrit kommt vor der eingestellten Folge, wenn er still steht, das Ziel in Zyklon-Reichweite liegt und kein Searing Light läuft | SMN, „Eine offene Gunst verfällt mit der nächsten Beschwörung“, *Ifrit vor* | A499; `smn_phase_potency.py` | Beschwörer-Mitschnitt: in jeder Runde, in der Ifrit vor Garuda kommt, eine Zeile 21 von Crimson Cyclone vor der nächsten Beschwörung (Zeile 21 einer Primal- oder Demi-Beschwörung) |
 | keine eigene; sein Mitschnitt vom 15.11.2026 | Life Surge trägt unter Battle Litany Heavens' Thrust oder Drakesbane, einen Nebenfinisher nur im letzten GCD von Battle Litany unter Life of the Dragon | DRG, „Life Surge nur auf die großen Finisher“ | A933 | Dragoon-Mitschnitt: unter Battle Litany folgt auf jede Zeile 21 von Life Surge eine Zeile 21 von Heavens' Thrust oder Drakesbane, ein Nebenfinisher nur, wenn Battle Litany binnen eines GCD endet (Zeile 30) |
 | keine eigene; Abgleich mit The Balance | Das gerade Fenster bekommt beide Perfect Balance, keine Ladung läuft über | MNK, „Perfect Balance und das Burstfenster“ | A412; `monk_balance_model.py` | Mitschnitt mit Monk: zwei Zeilen 21 von Perfect Balance unter jedem geraden Brotherhood (Zeilen 26 und 30); Abstand zweier Perfect Balance nie über der Ladezeit beider Ladungen |
@@ -1673,13 +1673,38 @@ während der Demi-Takt 60 s beträgt. Gäbe RSR den Aetherflow allein nach dem S
   seine Meldung erklärt, ist unbelegt. (0) legt drei Aktionen still, (B) verschiebt Energy Drain. Es überwiegt (A).
   *Falsifikation:* (1) *Kein Defekt:* widerlegt – ohne Ende wartet die Leiste unbegrenzt, weil Energy Drain sie leer
   verlangt. (2) *Option falsch:* die Schwäche, 50 Potenz. (3) *Ausgeliefert, und nichts ändert sich?* Wenn das Fenster
-  rechtzeitig kommt oder seine Beobachtung eine andere Ursache hat (TODO, „Beschwörer: Miasma-Nova und Schmerzensflare
-  am nächsten Mitschnitt“).
+  rechtzeitig kommt oder seine Beobachtung eine andere Ursache hat.
+- *Gemessen* (seine Beschwörer-Kämpfe in den Mitschnitten vom 02. bis 24.12.2026, A1576): Zwischen zwei Energieentzug
+  (Energy Drain) oder Energiesiphon (Energy Siphon) ohne Tod und Kampfende dazwischen lagen in 49 von 51 Fällen höchstens
+  66 s. Miasma-Nova und Schmerzensflare fallen also in jeder Minute. In den beiden übrigen lagen 103 und 104 s bei leerer Leiste
+  dazwischen; das behebt der nächste Punkt.
+- *Energy Drain auch zwischen zwei Demis* (A1576): Kommt Energy Drain zurück, während keine Demi steht, und ist die nächste
+  weiter als einen GCD entfernt, geht es sofort (`SMN_Reborn.EnergyDrainBetweenDemis`), Energy Siphon vor einer Gruppe
+  ebenso. Upstream lässt beide nur in einer Demi zu.
+  *Warum:* Fällt Energy Drain einmal spät in der Demi, etwa 10 s nach ihrem Beginn, ist es 60 s danach erst bereit, wenn die
+  folgende Demi schon vorbei ist, und wartet auf die übernächste. In den beiden Fällen gegen Necron waren das 43 s mit leerer
+  Leiste, rund 860 Potenz (0,72 Einsätze zu 200 und zwei Miasma-Nova zu 500).
+  *Bilanz:* Stärke: Der Takt von 60 s bleibt, gleich wann der erste Einsatz fiel. Schwäche: Der Einsatz der geraden Minute kann
+  nach dem Fenster liegen; dorthin gehen dann die beiden Ladungen der ungeraden Minute, die der Aetherflow dafür aufhebt,
+  also gleich viele wie zuvor. Chance: Auch vor einem Rudel ohne Demi kommt Energy Siphon auf seiner Abklingzeit. Bedrohung: Stirbt das
+  letzte Ziel mit voller Leiste, verfallen zwei Miasma-Nova; das fängt der Zweig für sterbende Bosse ab.
+  *Geltung:* Beschwörer ab der Stufe von Bahamut; darunter gilt die Bindung an eine Demi ohnehin nicht. Steht die nächste Demi
+  innerhalb eines GCDs an, wartet Energy Drain auf sie wie zuvor, damit der Beginn des Kampfes und das Fenster unverändert
+  bleiben. Wird sie länger als einen GCD zurückgehalten, wartet es nicht mehr (*Das Warten endet*).
+  *Verworfen:* Energy Drain in der Demi früher zu erzwingen: Der erste Einsatz liegt spät, weil andere Fähigkeiten die
+  Plätze nehmen oder die Leiste noch voll ist, und eine Pause des Bosses verschiebt ihn ebenso. Den Einsatz bis zur nächsten Demi zu
+  halten (Nullvariante): kostet die 43 s.
+  *Falsifikation:* (1) *Kein Defekt:* widerlegt, die Leiste war leer und die Abklingzeit seit 43 s um. (2) *Option falsch:*
+  Ginge der Schaden ins Fenster verloren, wäre es so; die Ladungen dort bleiben gleich viele. (3) *Ausgeliefert, und nichts
+  ändert sich?* Wo Energy Drain früh in der Demi fällt, trifft das zu; das waren 49 von 51 Fällen.
+  Eine Sperre könnte sie aufheben: Upstream lässt Energy Drain ruhen, solange der Status `FurtherRuin` steht. Das Spiel vergibt aber
+  immer die Zeile 2701 (`FurtherRuin_2701`, 1.129 von 1.129 Vergaben in 29 Mitschnitten), die Sperre greift also nie. *Vorhersage:* Kein Abstand über
+  66 s ohne Tod, Kampfende oder ein Ziel außer Reichweite in den nächsten Beschwörer-Mitschnitten.
 - *Schmerzensflare (Painflare)*, die Flächenausgabe derselben Leiste, geht auf denselben drei Wegen wie Miasma-Nova:
   Fenster, sterbendes Ziel, vor der Rückkehr von Energy Drain/Energy Siphon (gemeinsame Abklingzeit), ohne Rücklage für
   das Fenster. Mit Fenster und sterbendem Boss allein bliebe die Leiste vor einem Rudel ohne Fenster voll, Energy Siphon
-  und Energy Drain aus. Ob eine dieser Klemmen seine Beobachtung erklärt, ist unbelegt; ein Mitschnitt dazu liegt nicht
-  vor (A952).
+  und Energy Drain aus. Ob eine dieser Klemmen seine Beobachtung erklärt, ist unbelegt (A952); in den
+  Mitschnitten vom Dezember 2026 trat keine auf (*Gemessen*).
 
 #### Eine offene Gunst verfällt mit der nächsten Beschwörung
 

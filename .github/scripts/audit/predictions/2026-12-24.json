@@ -1,0 +1,65 @@
+[
+ {
+  "id": "last-resort-verdict-near-death",
+  "archive": "A1568",
+  "kind": "each",
+  "situation": "last-resort heal (cover failed|hold underestimated): ",
+  "match": "(dead|at ([0-9]|[1-4][0-9])\\s?%) without "
+ },
+ {
+  "id": "area-series-clean-beside-vulnerable",
+  "archive": "A1569",
+  "kind": "present",
+  "situation": "area cast landed: .* #48882 from ",
+  "match": "area series .* #48882: over, .* in all - one clean reading"
+ },
+ {
+  "id": "hit-series-whole-length",
+  "archive": "A1570",
+  "kind": "each",
+  "situation": "hit series .* #44399 ended: .*learned [0-9]+\\s?%$",
+  "match": "#44399 ended: 5 hits, "
+ },
+ {
+  "id": "forecast-held-with-reason",
+  "archive": "A1574",
+  "kind": "each",
+  "situation": "forecast held -> .* largest hit ",
+  "match": "largest hit ([0-9]|[12][0-9]|3[0-5])([.,][0-9]+)?\\s?%"
+ },
+ {
+  "id": "actions-pass-the-hook",
+  "archive": "A1575",
+  "kind": "each",
+  "situation": "action timing over the fight: .*answered without a request seen",
+  "match": "; 0 answered without a request seen"
+ },
+ {
+  "id": "own-group-buff-over-no-other",
+  "archive": "A1581",
+  "kind": "each",
+  "situation": "own group buff: ",
+  "match": " - no other standing"
+ },
+ {
+  "id": "reported-damage-no-exception",
+  "archive": "A1582",
+  "kind": "each",
+  "situation": "exception: ",
+  "match": "^(?!.*ReportedDamage)"
+ },
+ {
+  "id": "hot-renewed-without-cutting-a-tick",
+  "archive": "A1583",
+  "kind": "each",
+  "situation": "heal over time renewed: .+, (?!0[.,]0 s)\\d+[.,]\\d s left",
+  "match": "cut 0[.,]0 tick"
+ },
+ {
+  "id": "searing-light-right-before-its-summon",
+  "archive": "A1584",
+  "kind": "each",
+  "situation": "Searing Light ahead of the summon: \\d+[.,]\\d s",
+  "match": "summon: ([0-2][.,]\\d|3[.,][0-4]) s"
+ }
+]

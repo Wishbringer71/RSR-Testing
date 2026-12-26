@@ -560,7 +560,8 @@ public static partial class ObjectHelper
 	/// far, which is correct - they can act sooner.
 	///
 	/// Self-limiting in the case that matters for cost: while health is not falling on balance,
-	/// GetTTK answers NaN and this returns 1, so a party held steady sees no change at all. The
+	/// GetTTK answers NaN and this returns 1, so a party held steady sees no change at all. A single
+	/// hit reads as a fall for a while; it counts only with grounds (<see cref="FallGrounds"/>). The
 	/// look-ahead appears exactly when the net trend is downward, and grows as it steepens.
 	///
 	/// On by default, as a party held steady sees no change. The effect is not shown in play -
@@ -586,6 +587,16 @@ public static partial class ObjectHelper
 			return 1f;
 		}
 
+		var share = battleChara.GetMeasuredSurvivingShare(instant);
+		return share >= 1f || FallGrounds.Count(battleChara) ? share : 1f;
+	}
+
+	/// <summary>
+	/// <see cref="GetForecastSurvivingShare(IBattleChara, bool)"/> on every fall, a single hit among them, and whatever
+	/// "Heal ahead of incoming damage" says. Only for <see cref="FallGrounds"/>, which measures what it held.
+	/// </summary>
+	internal static float GetMeasuredSurvivingShare(this IBattleChara battleChara, bool instant)
+	{
 		var ttk = battleChara.GetCorrectedTTK();
 		if (float.IsNaN(ttk) || ttk <= 0f)
 		{

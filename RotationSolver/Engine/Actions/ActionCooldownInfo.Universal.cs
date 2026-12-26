@@ -3,6 +3,17 @@ namespace RotationSolver.Engine.Actions;
 public readonly partial struct ActionCooldownInfo
 {
 	/// <summary>
+	/// Whether one charge stands ready within <paramref name="seconds"/> from now. <see cref="WillHaveOneCharge"/> counts from the
+	/// next GCD; a span that itself counts from now - the rest of the GCD, a running status, the time to a hit - counted that rest
+	/// twice there and came out up to a GCD too early (concept 03, "Das Ende der Gruppe", A1584).
+	/// </summary>
+	/// <param name="seconds">Seconds from now; a negative span asks for now.</param>
+	internal bool ReadyWithin(float seconds)
+	{
+		return WillHaveOneCharge(Math.Max(0f, seconds) - DataCenter.DefaultGCDRemain);
+	}
+
+	/// <summary>
 	/// The part of <see cref="CooldownCheck"/> that refused last, as a fixed string <c>Cooldown:&lt;part&gt;</c>, for the reason
 	/// <c>CanUse</c> reports (concept 03, "Bereit, aber nicht genutzt", A855): the animation lock after every action, no
 	/// charge, charges kept for later and the recast itself all read "Cooldown" before, and the trace line of a cooldown
@@ -11,6 +22,10 @@ public readonly partial struct ActionCooldownInfo
 	internal static string CooldownRefusal { get; private set; } = "Cooldown";
 
 	// Set at the start of CooldownCheck and by each named refusal.
+
+	// Seconds until every charge the player's synced level has is back. The game's recast also counts the charges of the levels
+	// above it, which never come there; with them a charge ready since long reads as one still missing.
+	private float RemainToFull => RecastTimeRemain - ((FullCharges - MaxCharges) * RecastTimeOneChargeRaw);
 
 	private static bool RefuseCooldown(string part)
 	{
@@ -36,7 +51,7 @@ public readonly partial struct ActionCooldownInfo
 		}
 
 		var ttk = target.GetCorrectedTTK();
-		if (float.IsNaN(ttk) || ttk >= RecastTimeRemain || OwnWindows.OpensBefore(ttk, out var burstIn))
+		if (float.IsNaN(ttk) || ttk >= RemainToFull || OwnWindows.OpensBefore(ttk, out var burstIn))
 		{
 			return false;
 		}
@@ -57,7 +72,7 @@ public readonly partial struct ActionCooldownInfo
 		{
 			_fightEndTraced[id] = fight;
 			DefenseTrace.Line($"fight end: {_action.Info.Name} charges released - the boss falls in {ttk:F1} s, before they cap "
-				+ $"in {RecastTimeRemain:F1} s and before the burst ({(float.IsNaN(burstIn) ? "unknown" : $"{burstIn:F0} s")})");
+				+ $"in {RemainToFull:F1} s and before the burst ({(float.IsNaN(burstIn) ? "unknown" : $"{burstIn:F0} s")})");
 		}
 
 		return true;
