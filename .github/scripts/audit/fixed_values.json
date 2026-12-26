@@ -2183,18 +2183,6 @@
    "reason": "DeepDungeonType 3 (Pilgrim's Traverse) of the DeepDungeon sheet, for which EXDSchema names no sheet; the sheets per entry are measured (A737). An id of the game's data."
   },
   {
-   "file": "RotationSolver/Engine/Tweaks/AnimationLockTweak.cs",
-   "code": "&& (packetOriginalAnimLock % 0.01f) is <= 0.0005f or >= 0.0095f)",
-   "values": [
-    "0.01",
-    "0.0005",
-    "0.0095"
-   ],
-   "status": "exception",
-   "loop": "A753",
-   "reason": "Upstream's packet check, from BossModReborn, its line reworded in A753 to add the game-lock condition: the server sends animation locks in steps of 10 ms, so a value off that grid was changed by another tool (NoClippy uses the same test to find XivAlexander). The format of the packet, not a game value the client could read elsewhere."
-  },
-  {
    "file": "RotationSolver/Engine/Tweaks/AnimationLockTweak.Timing.cs",
    "code": "if (_delayCount >= 2 && _lastReqInitialAnimLock > 0f)",
    "values": [

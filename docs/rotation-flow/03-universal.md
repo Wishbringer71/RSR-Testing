@@ -4188,10 +4188,20 @@ Zeile schreibt. Welche Zeilen eine Regel schreibt, steht in ihrem Konzept (die A
     für PvP hätte keinen technischen Grund (A755): Der Server antwortet in PvP mit
     demselben Paket samt Sperre, und weder BossModReborn noch XivAlexander oder NoClippy unterscheiden PvP. Im Kampf
     ist in PvP nach jeder Sofortaktion die nächste Aktion um den gekürzten Netzrest früher frei, wie in PvE.
+  - *Mudras behalten die Sperre ihrer Anfrage.* Bei Ten, Chi und Jin übernimmt der Client die Sperre aus dem Paket des Servers nicht, außer das Paket erzwingt sie (`ForceAnimationLock`); so
+    behandeln es BossModReborn (`ExpectAnimationLockUpdate`, Stand 2851935a9 vom 26.12.2026) und Upstream seit 595a79609 – Werkzeugquellen, am Client nicht nachgemessen. Dort gibt es nichts zu kürzen, und
+    die Paketprüfung (*Andere Werkzeuge*) läse den Unterschied zwischen Paket und Spiel als Schnitt eines fremden Werkzeugs: Die Verkürzung ruhte für einen Ninja nach dem ersten Mudra im ganzen
+    Gebiet. RSR zählt die Antwort eines Mudras deshalb nur für die Buchführung der Anfragen ohne Antwort; Verzögerung, Schnitt und Rest misst es an ihm nicht. *Im Kampf:* Ein Ninja behält die
+    Verkürzung über das ganze Gebiet, und ein Mudra folgt dem vorigen im Takt des Spiels. *Prüfgrad:* am Code hergeleitet; in den Mitschnitten vom 02. bis 25.12.2026 steht kein eigenes Mudra.
 - *Verzug durch die Bildrate* („Remove framerate-induced cooldown delay“, ab Werk an): Löst das Spiel eine eingereihte
   Aktion erst einen Frame nach dem Ende von Sperre oder Abklingzeit aus, schreibt RSR den Überhang der nächsten
   Abklingzeit und Sperre gut. Gutgeschrieben wird höchstens eine mittlere Frame-Zeit des Gebiets. Das Verfahren stammt
   von BossModReborn, ohne dessen feste Obergrenze von 100 ms. Ein Ruckler darüber hinaus wird nicht gutgeschrieben (A1462):
+  - *Zeitmaß:* die Frame-Zeit mal dem Zeitfaktor des Spiels (`GameSpeedMultiplier`), die Zeit, in der das Spiel selbst Sperre und Abklingzeit herunterzählt (BossModReborn und Upstream seit 595a79609). RSRs
+    mittlere Frame-Zeit, die Obergrenze der Gutschrift und der Schritt des Reglers, zählt im selben Maß. Wann der Faktor von 1 abweicht, ist unbelegt.
+  - *Restzeit der eingereihten Aktion:* aus der Abklingzeitgruppe der Aktion, auf die das Spiel den Knopf gerade umstellt; bei Ladungen die Zeit bis zur ersten Ladung, gerechnet mit der Ladungszahl auf
+    Stufe 100, weil die Abklingzeit des Spiels die auf niedriger Stufe fehlenden Ladungen mitzählt. Mit der Ladungszahl der eigenen Stufe galt eine Aktion mit dort nur einer Ladung als nie bereit, und ihre
+    Gutschrift fiel in heruntergestuften Inhalten aus (Upstream 595a79609).
   - *Was es kostet:* Sein nächster GCD käme mit der ganzen Gutschrift um den Rest des Rucklers früher, bei 80 ms und 60
     Bildern je Sekunde um 63 ms. Unter 3.838 eigenen GCDs in gleichmäßiger Folge (27 Mitschnitte) kamen 16 um 70 bis 200 ms
     später als ihr Takt, Ruckler und alle anderen Ursachen zusammen; der Verlust liegt damit im Mittel unter 1 ms je GCD

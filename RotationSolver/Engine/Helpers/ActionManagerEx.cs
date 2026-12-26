@@ -83,7 +83,7 @@ public sealed unsafe partial class ActionManagerEx : IDisposable
 			if (Service.Config.RemoveCooldownDelay && self != null && self->ActionQueued && framework != null)
 			{
 				CooldownDelayTweak.StartAdjustment(self->AnimationLock, GetRemainingCooldown(self, self->QueuedActionType, self->QueuedActionId),
-					framework->FrameDeltaTime);
+					framework->FrameDeltaTime * framework->GameSpeedMultiplier);
 			}
 		}
 		catch (Exception ex)
@@ -97,7 +97,9 @@ public sealed unsafe partial class ActionManagerEx : IDisposable
 			// Clipping, GCD time with nothing queued and the fight's line (concept 03, A753).
 			try
 			{
-				AnimationLockTweak.Frame(self, Framework.Instance()->FrameDeltaTime);
+				// In the game's own time, as the cooldown delay above: the mean frame caps what that tweak credits.
+				var framework = Framework.Instance();
+				AnimationLockTweak.Frame(self, framework->FrameDeltaTime * framework->GameSpeedMultiplier);
 			}
 			catch (Exception ex)
 			{
@@ -259,6 +261,13 @@ public sealed unsafe partial class ActionManagerEx : IDisposable
 			}
 
 			AnimationLockTweak.NoteAnswer(header->SourceSequence);
+			// A mudra keeps the lock of its request, the game does not take the packet's: nothing to shorten, and the packet
+			// check would read the difference as another tool's cut and hold the reduction for the zone.
+			if (KeepsRequestLock(header))
+			{
+				return;
+			}
+
 			var reduction = AnimationLockTweak.Apply(header->SourceSequence, prevAnimLock, actionManager->AnimationLock,
 				packetAnimLock, header->AnimationLock, out var delay);
 			if (reduction > 0)
@@ -282,38 +291,33 @@ public sealed unsafe partial class ActionManagerEx : IDisposable
 		}
 	}
 
+	private static bool KeepsRequestLock(ActionEffectHandler.Header* header)
+	{
+		return !header->ForceAnimationLock && header->ActionType == (byte)ActionType.Action
+			&& (ActionID)header->ActionId is ActionID.TenPvE or ActionID.TenPvE_18805
+				or ActionID.ChiPvE or ActionID.ChiPvE_18806
+				or ActionID.JinPvE or ActionID.JinPvE_18807;
+	}
+
 	private static float GetRemainingCooldown(ActionManager* actionManager, ActionType actionType, uint actionId)
 	{
 		var adjustedId = actionType == ActionType.Action ? actionManager->GetAdjustedActionId(actionId) : actionId;
-		var group = actionManager->GetRecastGroup((int)actionType, actionId);
+		var group = actionManager->GetRecastGroup((int)actionType, adjustedId);
 		var primaryRemain = 0f;
 		if (group >= 0)
 		{
 			var detail = actionManager->GetRecastGroupDetail(group);
 			if (detail != null && detail->IsActive)
 			{
-				var maxCharges = actionType == ActionType.Action
-					? Math.Max(ActionManager.GetMaxCharges(adjustedId, (uint)DataCenter.PlayerSyncedLevel()), (ushort)1)
+				var fullCharges = actionType == ActionType.Action
+					? Math.Max(ActionManager.GetMaxCharges(adjustedId, 100), (ushort)1)
 					: (ushort)1;
 
-				if (maxCharges > 1)
-				{
-					if (actionManager->GetCurrentCharges(adjustedId) == 0 && detail->Total > 0f)
-					{
-						var oneCharge = detail->Total / maxCharges;
-						var totalRem = Math.Max(0f, detail->Total - detail->Elapsed);
-						var mod = totalRem % oneCharge;
-						primaryRemain = mod == 0f && totalRem > 0f ? oneCharge : mod;
-					}
-				}
-				else
-				{
-					primaryRemain = Math.Max(0f, detail->Total - detail->Elapsed);
-				}
+				primaryRemain = Math.Max(0f, (detail->Total / fullCharges) - detail->Elapsed);
 			}
 		}
 
-		var additionalGroup = actionManager->GetAdditionalRecastGroup(actionType, actionId);
+		var additionalGroup = actionManager->GetAdditionalRecastGroup(actionType, adjustedId);
 		var additionalRemain = 0f;
 		if (additionalGroup >= 0 && additionalGroup != group)
 		{

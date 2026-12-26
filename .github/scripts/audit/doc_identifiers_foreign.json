@@ -187,5 +187,6 @@
  "WorldStateGameSync.UpdateActors": "BossModReborn 7a157cc (13.12.2026), BossMod/Game/WorldStateGameSync.Actors.cs",
  "XBMContentCamp.FamiliarRecoverCount": "Lumina.Excel.dll der Dalamud-Verteilung, Typ oder Member",
  "XBMContentsItemDispose": "Spielfenster des Crucible (Addon-Name, seine Spur 03.12.2026; Konzept 21)",
- "XBMPet.InflictsInterrupt": "Spielblatt XBMPet, Spalte (EXDSchema; Konzept 21)"
+ "XBMPet.InflictsInterrupt": "Spielblatt XBMPet, Spalte (EXDSchema; Konzept 21)",
+ "ExpectAnimationLockUpdate": "BossModReborn 2851935 (26.12.2026), BossMod/Game/ActionManagerEx.cs"
 }

@@ -44067,6 +44067,27 @@ Starry Muse war neben Searing Light der einzige selbständig gedrückte Gruppen-
 
 *Prüfgrad:* Ursachen am Mitschnitt und am Code belegt, Build und Prüfungen; im Spiel nicht beobachtet. Dass das Spiel die Beschwörung während der Abwesenheit von Karfunkel über den Aktionsstatus ablehnt, stützen die Zeilen „refused BasicCheck:GameStatus“ in `DefenseTrace.log`; trifft es nicht zu, bleibt die Prüfung auf den Begleiter.
 
+### A1585 · Upstream 7.5.8.33: Sperre der Mudras, Abklingzeit-Korrektur in Spielzeit, RebornMaterial 7.5.8.29 (26.12.2026)
+
+*Commits:* c0ee3c120, 595a79609 (Tag 7.5.8.33). `main` gemergt und gepusht (2c17cfaa4, Fork-Version 3c09e78d8), dann hier. Konflikte in drei Dateien.
+
+*Je Änderung, im Kampf und gegen den Fork:*
+- *Mudras:* Upstream kürzt die Sperre von Ten, Chi und Jin nicht mehr, weil der Client bei ihnen die Sperre der Anfrage behält (`KeepsRequestLock`, wie BossModReborn `ExpectAnimationLockUpdate`). Im Fork wog der Fehler anders: Seine
+  Paketprüfung verlangt seit A753 auch, dass die Sperre des Spiels der des Pakets gleicht; bei einem Mudra gleicht sie ihr nie, und die Verkürzung ruhte für einen Ninja nach dem ersten Mudra im ganzen Gebiet. Übernommen: Die Antwort eines
+  Mudras zählt für die Anfragen ohne Antwort und wird sonst übergangen. Dieselbe Bedingung der Paketprüfung hat Upstream jetzt selbst; seine Zeile ersetzt die des Forks, die Ausnahme in `fixed_values.json` entfällt.
+- *Zeitmaß der Abklingzeit-Korrektur:* Frame-Zeit mal `GameSpeedMultiplier`. Übernommen und auf die mittlere Frame-Zeit des Forks ausgedehnt (`AnimationLockTweak.Frame`), die diese Gutschrift deckelt; sonst stünden Überhang und Deckel in zwei Maßen.
+  Wann der Faktor von 1 abweicht: unbelegt.
+- *Restzeit der eingereihten Aktion:* Gruppe der angepassten Aktion, Zeit bis zur ersten Ladung mit der Ladungszahl auf Stufe 100. Übernommen; deckt sich mit der Ladungsrechnung aus A1580 (`ActionCooldownInfo.CurrentCharges`). Vorher fiel die
+  Gutschrift für eine Aktion aus, die in einem heruntergestuften Inhalt nur eine Ladung hat.
+- *RebornMaterial 7.5.8.29:* `refscan` gegen die aktuelle Dalamud-Verteilung: ECommons 1175, RebornMaterial 433, RotationSolver 1856 Verweise, 0 ungelöst.
+- *Mönch:* Die Blitz-Zeile unter `BlitzGetsRiddleOfFire` trug auf `main` seit dem Merge von 7.5.8.32 noch den Wortlaut des Forks ohne Upstreams Stufenprüfung; hier steht Upstreams Zeile seit A1581, `main` hat sie jetzt auch.
+
+*Eigener Fehler:* `main` stand seit dem Merge von 7.5.8.32 (8415a11f3) mit einem Anschlag von `check_fixed_values.py` auf dieser Mönch-Zeile auf `origin`; das Gate dieses Pushs hat ihn gemeldet. Wie der Push vom 25.12. daran vorbeikam, ist nicht gemessen.
+
+*Vorhersage:* Als Ninja steht nach einem Mudra keine Zeile „animation lock reduction held in this zone“ in `DefenseTrace.log`, und die Zeile „action timing over the fight“ nennt „lock reduction on“. Widerlegt wäre es durch die erste der beiden Zeilen in einem Gebiet ohne anderes Werkzeug.
+
+*Prüfgrad:* Compile, Prüfskripte, `refscan`; am Code hergeleitet. In den Mitschnitten vom 02. bis 25.12.2026 steht kein eigenes Mudra (0 von 324 Mudras im Mitschnitt vom 09.12. stammen von ihm), im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
