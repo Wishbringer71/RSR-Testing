@@ -44226,6 +44226,18 @@ Aufgezeichnet mit `--record`.
 
 *Prüfgrad:* Lesender Durchgang eines Hilfsagenten je Einheit (LLM, kein unabhängiger Prüfer nach „Prüfgrad“), jeder übernommene Befund von mir am Text und an Spielblatt, Patchnotes oder Archiv gehalten; `check_concept_refs.py` und `check_todo_open.py` grün. Aussagen über Code sind in diesem Schritt nicht geprüft; die Befunde, die als TODO stehen, sind am Konzepttext bestätigt, ihre Lösung ist nicht geprüft.
 
+### A1592 · Gesamtdurchgang, Schritt 1: Konzept 02 (26.12.2026)
+
+*Umfang:* eine Einheit (Momentaufnahme am Stand 84235d3ed): Konzept 02, Zeilen 1–1132, 26 Befunde eines Hilfsagenten (1 hoch, 14 mittel, 11 niedrig). Jeden übernommenen Befund habe ich am Konzepttext und, wo er eine Spieltatsache, einen Namen oder eine Voreinstellung betrifft, an der Primärquelle gehalten. Zehn Stellen berichtigt (eine davon in Konzept 18), vier Punkte als offene Arbeit im TODO, der Rest für Schritt 2 und 3 vorgemerkt.
+
+- *Voreinstellung „Use GCDs to heal“:* Die Tabelle in Konzept 02 und der Sachstand in Konzept 18 führten den Weisen ab Werk „aus“, der Text daneben „bei allen vier an“. Gemessen am Code (26.12.2026): `GCDHeal` steht bei Weißmagier, Astrologe, Weisem und Gelehrtem ab Werk an, beim Weisen seit A1361. Beide Stellen tragen jetzt den gemessenen Stand; der Verweis nennt Punkt 3 statt Punkt 4.
+- *Eigener Fehler:* „Feenanzeige“ war ein selbst gebildeter deutscher Name (drei Stellen). Der deutsche Job-Guide des Gelehrten (wörtlich gelesen 26.12.2026) nennt die Ressource „Feenäther“ und die Anzeige „Feenbalken“; ersetzt durch „Feenäther“.
+- *Höchstweg der Positionsbewegung:* Die Grenze ist ein Winkel (eine Achteldrehung); der Weg wächst mit dem Abstand zum Ziel, bei 10 y auf 7,1 y (10 × sin 45°). Der Text nennt das jetzt. Ob das über seine Ausnahme (Zittern an der Kante) hinausgeht, und warum in der einzigen Messung vier von sechs Schritten nicht ankamen, steht als offene Arbeit im TODO. Den Teilbefund „3,5 y auf 3,9 y berichtigen“ habe ich verworfen: 3,5 y ist der gerade Weg zur Grenze, 3,9 y der Bogen.
+- Der Sprung des Dunkelritters in Reichweite brächte nicht „nichts“, sondern etwas Feindseligkeit (Wirktext). Die Regel für einmal getroffene Gegner wirkt beim Dunkelritter nur bei zwei Gegnern, weil er nach der eigenen Tabelle ab drei in die Fläche geht. „Höchstens 1,5 y über die Kante“ sind 1,5 y Weg, davon 0,5 y über die Kante.
+- Offen im TODO: Pflege auf dem Tank im Pull (Lagen ohne Tank, mit zwei Tanks, mit NPC-Tank; Whispering Dawn; Addersting; Reserve gegen die Kosten der Wiederbelebung), Flächen-Combo der Tanks ab zwei (Potenzen je Stufenbereich, Abwägung ohne die Regel für einmal getroffene Gegner, allein und ohne Haltung), Fernangriff des Tanks (unter 3 y, ohne Aufgabe).
+
+*Prüfgrad:* Lesender Durchgang eines Hilfsagenten (LLM, kein unabhängiger Prüfer nach „Prüfgrad“), jeder übernommene Befund von mir am Text gehalten; die Voreinstellung am Code, der Name am Job-Guide, die Rechnung nachgerechnet. `check_concept_refs.py` und `check_todo_open.py` grün. Die Potenzen je Stufe (garlandtools laut Bericht) habe ich nicht selbst gelesen; sie stehen nur im TODO als zu rechnen, nicht im Konzept.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

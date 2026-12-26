@@ -52,7 +52,7 @@ flowchart TD
 | Sustain-Zweig in `GeneralGCD` | Regen | Aspected Benefic | **keiner** | **keiner** |
 | Pflege auf dem Tank im Pull (`TryPullUpkeepOnTank`) | Regen | Aspected Benefic | Eukr. Diagnosis | **keine** (verworfen) |
 | Untergrenze der Pflege (nur darüber) | `RegenHeal` 0.3 | `AspectedBeneficHeal` 0.4 | keine | – |
-| `GCDHeal`-Default | **true** | **true** | false | **true** |
+| `GCDHeal`-Default | **true** | **true** | **true** | **true** |
 | Ressourcenlogik in GeneralGCD | Lily | **keine** | Phlegma | MP-Schwelle |
 | Zweistufiger Cast | nein | nein | **ja** (Eukrasia) | nein |
 | Pet-Verwaltung | nein | nein | nein | **ja** (Eos) |
@@ -77,7 +77,7 @@ Zu den Zeilen:
   „Weiser“).
 - *`GCDHeal` ab Werk:* Gründe je Heiler: Konzept 18, „Sachstand“ („Use GCDs to heal" weicht der Gefahr). Er steht
   bei allen vier an; aus heilt ein Heiler neben einem lebenden zweiten per GCD nur ein Mitglied in der kritischen Klasse
-  („Identisch in allen vier“, Punkt 4).
+  („Identisch in allen vier“, Punkt 3).
 
 ### Pflege auf dem Tank im Pull
 
@@ -107,7 +107,7 @@ Job-Guide, abgerufen 27.09.2026 und 17.12.2026. Kriterium seiner Präzisierung i
 | Astrologe | Aspected Benefic: sofort, 400 MP, Regen 15 s; Schild nur unter Neutral Sect; Celestial Intersection (oGCD, Heilung 200, als Wirkung der Lehre Barriere 200 % davon, 30 s, zwei Ladungen, 30 s) | Combust III (DoT, 400 MP); Macrocosmos (180 s); Gravity II hat 1,5 s Wirkzeit | keine |
 | Weiser | Eukrasia (sofort, Wiederaufnahme 1 s), dann Eukrasian Diagnosis: sofort, 800 MP, Schild 180 % der Heilung, nicht stapelbar mit Eukrasian Prognosis und Galvanize; Haima (oGCD, 120 s) | DoT Eukrasian Dosis I–III und Eukrasian Dyskrasia (Fläche), sofort über Eukrasia, 400 MP; Toxikon II (Addersting), Phlegma III (Ladungen), Dyskrasia II (Fläche) | keine |
 | Gelehrter | kein Sofortschild ohne Seraphism: Adloquium hat 2 s Wirkzeit; Manifestation (sofort, 900 MP, Heilung 360, Barriere 180 % davon) nur unter Seraphism, das nur im Kampf geht und 20 s wirkt (180 s Abklingzeit), vor dem ersten Treffer also nicht; Excogitation (oGCD, 45 s, greift bei 50 % HP) | Ruin II; DoT Bio, Bio II, Biolysis (alle sofort, 300–400 MP); Art of War II (Fläche) | keine |
-| Fee/Seraph (Gelehrter) | Whispering Dawn (oGCD, Gruppen-HoT 21 s, 60 s); Aetherpact/Fey Union (oGCD, HoT auf ein Ziel gegen Feenanzeige, endet, wenn das Ziel mehr als 30 y von der Fee entfernt ist); Embrace automatisch, nur Heilung; Seraph: Seraphic Veil automatisch mit Schild; Consolation (Seraph, oGCD, Gruppenheilung 250 und Barriere in gleicher Höhe, 30 s, zwei Ladungen, 30 s) | — | — |
+| Fee/Seraph (Gelehrter) | Whispering Dawn (oGCD, Gruppen-HoT 21 s, 60 s); Aetherpact/Fey Union (oGCD, HoT auf ein Ziel gegen Feenäther, endet, wenn das Ziel mehr als 30 y von der Fee entfernt ist); Embrace automatisch, nur Heilung; Seraph: Seraphic Veil automatisch mit Schild; Consolation (Seraph, oGCD, Gruppenheilung 250 und Barriere in gleicher Höhe, 30 s, zwei Ladungen, 30 s) | — | — |
 
 Die Rollenaktionen der Heiler (Repose, Esuna, Lucid Dreaming, Swiftcast, Surecast, Rescue) enthalten keine Betäubung;
 Repose ist Schlaf mit 2,5 s Wirkzeit. Swiftcast bleibt nach seiner Vorgabe für Wiederbelebungen.
@@ -138,7 +138,7 @@ kann, fehlt dagegen sicher für den Rest des Kampfes, mit seinem Schaden und sei
 | Weißmagier | Regen, auch im Countdown | „Keep Regen on the tank through a pull", über die gemeinsame Regel |
 | Astrologe | Aspected Benefic | „Keep Aspected Benefic on the tank through a pull", über die gemeinsame Regel |
 | Weiser | Eukrasia + Eukrasian Diagnosis, beide sofort | „Keep Eukrasian Diagnosis on the tank through a pull", ab Werk **an** (A251: Er hat die Erneuerung bei Ablauf und Verfall ausdrücklich verlangt, Wortlaut unter „Seine Angaben zur Pflege“). Rang in der Eukrasia-Wahl: nach Flächen- und Einzelabwehr, vor den DoTs. Nicht gelegt, solange der Tank Galvanize oder Eukrasian Prognosis trägt (laut Wirktext nicht stapelbar): Der Tank trägt dann schon eine Barriere, und die Pflege hält eine, nicht die größte. Die Einzelabwehr dagegen sperrt nur Eukrasian Diagnosis und Galvanize (Upstream) und legt über eine Eukrasian Prognosis hinweg — richtig, weil die neuere Barriere des Weisen die ältere ganz ersetzt (Wiki „Eukrasian Diagnosis", Community-Quelle, nicht offiziell) und die der Diagnose größer ist (Heilung 300 × 180 % gegen 100 × 320–360 %, Job-Guide); vor einem Tankbuster ist das Zugewinn, kein verschenkter GCD. Keine Gesundheitsuntergrenze: Anders als Regen ist Eukrasian Diagnosis selbst der beste Sofort-GCD im Notfall. Außerhalb des Kampfs erst, wenn ein Gegner in Reichweite des Weisen ist — sonst nimmt die bestehende Eukrasia-Bereinigung den Status wieder ab. |
-| Gelehrter | kein Sofortschild (Adloquium 2 s Wirkzeit; Manifestation erst unter Seraphism, also erst im Kampf) | nicht gebaut: Stehenbleiben erst am Ende des Wall-to-Wall (seine Präzisierung). Sein Vorschlag Aetherpact/Fey Union als Vorab-HoT ist geprüft und nicht gebaut (A283): Aetherpact ist ein sofortiger oGCD, beim ersten Schaden kostet er im Pull keinen GCD, anders als Regen und Aspected Benefic, deren Vorab-Wirkung genau den GCD spart; vorab gewirkt verbraucht Fey Union je Takt 10 Feenanzeige an einem vollen Tank (Job-Guide: „Faerie Gauge is depleted by 10 periodically while HP is restored.“), während die Fee ohnehin mit Embrace auf Schaden antwortet. Weitere Gegenargumente: Jede andere Feenaktion (Whispering Dawn, Fey Illumination, Fey Blessing) beendet die Verbindung; Nachschub an Feenanzeige gibt es nur über Aetherflow-Aktionen, je +10. Die 30-y-Grenze zählt nicht, der Heiler folgt dem Tank (sein Hinweis). Ob die Fee während Fey Union Embrace aussetzt, ist nicht belegt. Er kollidiert zudem mit zwei bestehenden Einstellungstexten („Remove Aetherpact if … above 90 %", „Do not start Aetherpact if … above 80 %"), deren Zweck genau dieser Verbrauch an einem gesunden Ziel ist. |
+| Gelehrter | kein Sofortschild (Adloquium 2 s Wirkzeit; Manifestation erst unter Seraphism, also erst im Kampf) | nicht gebaut: Stehenbleiben erst am Ende des Wall-to-Wall (seine Präzisierung). Sein Vorschlag Aetherpact/Fey Union als Vorab-HoT ist geprüft und nicht gebaut (A283): Aetherpact ist ein sofortiger oGCD, beim ersten Schaden kostet er im Pull keinen GCD, anders als Regen und Aspected Benefic, deren Vorab-Wirkung genau den GCD spart; vorab gewirkt verbraucht Fey Union je Takt 10 Feenäther an einem vollen Tank (Job-Guide: „Faerie Gauge is depleted by 10 periodically while HP is restored.“), während die Fee ohnehin mit Embrace auf Schaden antwortet. Weitere Gegenargumente: Jede andere Feenaktion (Whispering Dawn, Fey Illumination, Fey Blessing) beendet die Verbindung; Nachschub an Feenäther gibt es nur über Aetherflow-Aktionen, je +10. Die 30-y-Grenze zählt nicht, der Heiler folgt dem Tank (sein Hinweis). Ob die Fee während Fey Union Embrace aussetzt, ist nicht belegt. Er kollidiert zudem mit zwei bestehenden Einstellungstexten („Remove Aetherpact if … above 90 %", „Do not start Aetherpact if … above 80 %"), deren Zweck genau dieser Verbrauch an einem gesunden Ziel ist. |
 
 #### Was die Erneuerung im Kampf kostet
 
@@ -296,7 +296,7 @@ eingeschaltet nur gegen einen Boss (`IsBossFromIcon`); ohne sie bleibt er der Be
 Dunkelritter nur, wenn der Spieler „Use Shadowstride“ als „Opener action“ wählt (ab Werk Unmend): in der letzten halben
 Sekunde des Countdowns und nur auf ein Ziel außerhalb der Nahkampfreichweite (A1295). Grund: Eine ganze Sekunde vorher
 stünde der Boss schon vor dem Ende des Countdowns im Kampf, bevor die Zauber der Gruppe unterwegs sind; und in
-Reichweite kostete der Sprung eine Ladung und brächte nichts, weil er keinen Schaden macht.
+Reichweite kostete der Sprung eine Ladung und brächte nur etwas Feindseligkeit, die der erste GCD ohnehin setzt; Schaden macht er nicht.
 - *Grund* (seine Vorgabe, 20.11.2026, A954):
   „warum werden bei tanks auch die anstürmeffekte im nahkampf als angriff genutzt? … gerade bei wall to wall pulls rennt doch der tank zur nächsten gruppe und nutzt dafür das heranspringen. das ist durch den verbrauch im kampf weg … wenn überhaupt, dann solche nutzungen im kampf als option, aber eben nicht per default an.“
   Seine Präzisierung desselben Tages:
@@ -437,8 +437,8 @@ sitzt vor jeder Rotation, auch einer fremden. Bedrohung: Ein Gegner, der aus ein
 keine Fläche; nach zweien gibt die Regel ihn auf.
 *Falsifikation:* (1) *Kein Defekt?* Unter RSR ist kein Verlust gemessen, aber nur an einem Dunkelritter, dem Tank mit den wenigsten
 Verlusten; für die Revolverklinge, den mit den meisten, liegt der Hinweis vor (Konzept 01, „GNB“). (2) *Option falsch?* Die Treffer
-des Tanks wären dann ohne Einfluss auf das Risiko; die Tabelle zeigt das Gegenteil. (3) *Es ändert sich nichts?* Ab vier Gegnern gehen
-Krieger und Dunkelritter schon ohne die Regel in die Fläche; sie wirkt bei zwei und drei, beim Paladin und bei der Revolverklinge.
+des Tanks wären dann ohne Einfluss auf das Risiko; die Tabelle zeigt das Gegenteil. (3) *Es ändert sich nichts?* Ab vier Gegnern geht
+der Krieger, ab drei der Dunkelritter schon ohne die Regel in die Fläche; sie wirkt beim Krieger bei zwei und drei, beim Dunkelritter bei zwei, dazu beim Paladin und bei der Revolverklinge.
 *Nachsteuerung:* Wendet sich ein Gegner nach zwei Treffern doch ab, holt ihn die erste Bedingung mit dem nächsten GCD; die
 Protokolldatei schreibt jeden Eingriff und jeden solchen Verlust.
 
@@ -774,7 +774,8 @@ Bewegungsmodul“). Seine Vorgabe dazu: minimale Bewegung in die richtige Stellu
 - *Höchstweg (A1432):* Das Fenster öffnet und bleibt nur, solange die Grenze zur gebrauchten Seite höchstens eine
   Achteldrehung um das Ziel entfernt ist, also näher als jede andere Grenze: aus dem Rücken in die Flanke immer, aus der
   Flanke in den Rücken nur aus ihrer hinteren Hälfte. Bei 5 y Abstand sind das höchstens 3,5 y bis zur Grenze und 0,5 y
-  Puffer, bei 6 y/s 0,7 s. Von vorn oder aus der vorderen Hälfte der Flanke in den Rücken geht er nicht: Das wäre ein Lauf
+  Puffer, bei 6 y/s 0,7 s; der Weg wächst mit dem Abstand zum Ziel (bei 10 y bis 7,1 y), die Grenze ist ein Winkel, keine Strecke
+  (TODO, „Positionsbewegung: Höchstweg als Winkel, vier von sechs Schritten ohne Treffer“). Von vorn oder aus der vorderen Hälfte der Flanke in den Rücken geht er nicht: Das wäre ein Lauf
   um das Ziel (von der Mitte vorn 11,8 y Weg), kein Zittern an der Kante; dort deckt True North, oder der GCD verfehlt.
   Dreht sich das Ziel im Fenster weiter weg, endet es.
 - *Ohne laufendes BossMod-Modul des Kampfes (A1432)* öffnet es nur, wo er schon an der Kante steht: höchstens 1 y bis zur
@@ -967,7 +968,7 @@ Rückbau von B3: nichts wird gespeichert; ohne die Teile gilt N.
   Puppe“).
 - (2) *Option falsch:* nicht widerlegt, sondern begrenzt. BossMod bewegt ihn in eine Fläche, die es nicht kennt; die
   Selbstkontrolle stellt erst nach dem Treffer ab. Mit Modul kennt BossMod die Mechanik des Kampfes; ohne Modul geht er
-  höchstens 1,5 y über die Kante. Restpreis: ein Treffer je Ziel, zwei je Gebiet, in einer Fläche ohne Wirkbalken, die
+  höchstens 1,5 y, davon 0,5 y über die Kante. Restpreis: ein Treffer je Ziel, zwei je Gebiet, in einer Fläche ohne Wirkbalken, die
   genau an der Kante beginnt – in schweren Inhalten kann ein Treffer töten. Wer an der Kante steht, ist diesem Treffer
   auch ohne RSR nah: Jedes zweite Positional verlangt den Schritt ohnehin von ihm. Die Hypothese steht als tragende
   Annahme T3.

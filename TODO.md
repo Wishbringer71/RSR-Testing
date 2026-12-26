@@ -107,6 +107,43 @@ Konzept 11, „Die Regel“.
 
 ## Offene Arbeit
 
+### Positionsbewegung: Höchstweg als Winkel, vier von sechs Schritten ohne Treffer · N
+Seine Ausnahme ist das Zittern an der Kante; die Regel erlaubt mit Modul eine Achteldrehung, deren Weg mit dem Abstand
+wächst (3,5 y bei 5 y, 7,1 y bei 10 y). Gemessen kamen in sechs Fenstern zwei Schritte an; der Fehlschlag um 4° und der
+um 27° in 1,8 s sind unerklärt, und ein Verfehlen im Gehen zählt nicht als Fehlschlag.
+Ort: Fenster der Positionsbewegung (Konzept 02, P1 und P6), Selbstkontrolle.
+Nächster Schritt: sein Wortlaut in der Kommentierung lesen, den Höchstweg als Strecke fassen, die Spur auf die vier
+Fehlschläge auswerten; was über das Zittern hinausgeht, im Loop bis zur Vorlage führen.
+Konzept 02, „Positionals: wo stehen, wer bewegt, wann True North“.
+
+### Pflege auf dem Tank im Pull: Lagen, Whispering Dawn, Addersting, Reserve · N
+Die Pflege hängt an „dem Tank“: ohne Tank, mit zwei Tanks und mit NPC-Tank ist nichts gesagt. Whispering Dawn als
+Vorab-HoT des Gelehrten ist nicht bewertet, obwohl sein Prüfauftrag die Feen-Fähigkeiten nennt. Die Kostenrechnung der
+Erneuerung lässt Addersting und Toxikon II aus. Die Reserve schützt die Wiederbelebung vor der Pflege, nicht vor den
+Schadens-GCDs danach; die MP-Schwelle des Gelehrten (2000) liegt unter den Kosten der Wiederbelebung (2400). Eine
+Option ist mit einem Wortlaut verworfen, den dieselbe Stelle als eigene Lesart führt.
+Ort: Pflege im Pull der Heiler-Rotationen, MP-Reserve.
+Nächster Schritt: je Punkt im Loop rechnen und regeln; Herkunft der Schwelle 2000 messen.
+Konzept 02, „Pflege auf dem Tank im Pull“ und „Ähnlich, aber abweichend“.
+
+### Flächen-Combo der Tanks ab zwei: Stufen, Regel F4, allein und ohne Haltung · N
+Der Preis gegen zwei Gegner ist für Stufe 100 gerechnet; unter Stufe 84 und 94 gelten andere Potenzen, ebenso in der
+Lohn-Tabelle (Fell Cleave 580 erst ab 94; darunter lohnt Decimate ab drei). Die Abwägung der festen Zwei rechnet ohne
+die Regel für einmal getroffene Gegner, die inzwischen gilt. Allein und ohne Haltung zahlt der Tank den Preis ohne den
+Nutzen.
+Ort: Flächen-Combo und Lohn-Schwelle der Tank-Rotationen.
+Nächster Schritt: Tabellen je Stufenbereich rechnen, die Optionen gegen den Stand mit der Regel neu führen, die zwei
+Lagen regeln; am Code lesen, ob der Wirktext der eigenen Stufe gilt.
+Konzept 02, „Identisch in allen vier“ und „Ausgaben in der Fläche erst, wo sie mindestens so viel bringen“.
+
+### Fernangriff des Tanks auf einen Gegner am Nicht-Tank: unter 3 y und ohne Aufgabe · N
+Paladin, Krieger und Revolverklinge nehmen den Fernangriff nur ab 3 y; der Gegner am Nahkämpfer oder Heiler steht meist
+näher, und kein Nahkampf-GCD nimmt ihn als Ziel. Der Fernangriff hat keine Aufgabe nach wirkungslosen Treffern, anders
+als die Regel für einmal getroffene Gegner: Bis zu zwölf GCDs gehen auf einen Gegner, der aus einer Mechanik folgt.
+Ort: `MeleeRangedAttack`, Regel während der Abklingzeit der Herausforderung.
+Nächster Schritt: im Loop für alle vier Tanks gleich regeln, mit Rangfolge zur Regel für einmal getroffene Gegner.
+Konzept 02, „Ein Gegner auf einem Nicht-Tank, während Herausforderung abklingt“.
+
 ### Searing Light: Platz vor der Beschwörung, Zahl der Demi-GCDs, Burst aus · N
 Der Buff fällt im Einschiebeplatz vor der Burst-Beschwörung und läuft über deren GCD ohne Schaden; The Balance zündet
 danach. Das Phasenmodell zählt fünf Demi-GCDs je Fenster, der Zyklus daraus füllt 116 statt 120 s, xivanalysis erwartet
