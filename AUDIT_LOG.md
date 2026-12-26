@@ -44088,6 +44088,33 @@ Starry Muse war neben Searing Light der einzige selbständig gedrückte Gruppen-
 
 *Prüfgrad:* Compile, Prüfskripte, `refscan`; am Code hergeleitet. In den Mitschnitten vom 02. bis 25.12.2026 steht kein eigenes Mudra (0 von 324 Mudras im Mitschnitt vom 09.12. stammen von ihm), im Spiel nicht beobachtet.
 
+### A1586 · Gesamtdurchgang, Schritt 1 (Konzept in sich): Konzepte 04, 05, 06, 15, 16, 17, 19, 20; Quellenstände (26.12.2026)
+
+*Auftrag (26.12.2026):* „alle konzepte und den dazu passenden code im vollen kritischen loop mit antithese, swot-analyse, audit, codereview, fehlerbeseitung erneut prüfen und bis plateau optimieren.“ Vorgehen wie A1088 bis A1201: Schritt 1 Konzept in sich, Schritt 2 Audit je Konzept, Schritt 3 Code gegen Konzept; 59 Einheiten über 26 Konzepte am Stand 84235d3ed. Dieser Eintrag: die acht Konzepte, die ich selbst ganz gelesen habe.
+
+*Befunde und Berichtigungen:*
+- *Konzept 17 (mittel):* „bei Tränken alle vier Minuten eines“ ist kein möglicher Plan (Wiederverwendung 300 s, in hoher Qualität 270 s). Mit dem Modell und 30 s Fenster nachgerechnet: Tränke bei 0:00 und 6:00 – Halten bringt nichts (Reassemble im Fenster: 2 ohne Drill im Fenster, 3 mit der geltenden Regel, 3 mit Halten); bei 2:00 und 8:00 eines; bei 0:00, 4:30 und 9:00 zwei. Je rund 50 Potenz, zwei sind 0,05 % von zehn Minuten. Dazu (niedrig) „364 mehr als der Buff“ eindeutig gefasst. Nachgerechnet ohne Befund: 1320/835/485, die Anteile, 185 in voller Gruppe, die Nettowerte, 9 von 10. Spielblätter (xivapi v2, 26.12.2026): Dokumori 20 s, Reassemble 55 s mit zwei Ladungen, Full Metal Field.
+- *Konzept 19 (mittel):* Der Sachstand nannte die Sonderfälle einzelner Kämpfe „nicht gegen ihre Kämpfe geprüft“, die Tabelle darunter nannte sie geprüft; Konzept 03, „Sonderaktionen und Ausnahmen einzelner Kämpfe“, trägt sie. Sachstand berichtigt. Dazu (niedrig) der behobene Pictomancer-Punkt aus „Bleibt“ nach „Behoben“, mit dem, was falsch war.
+- *Konzept 16 (mittel):* Die Schwelle für Lucid Dreaming stand mit 6000 MP; Konzept 18 und `Configs._lucidDreamingMpThreshold` sagen 6400. Berichtigt.
+- *Konzept 15 (mittel):* „Antwort“ und Tabelle führten Kerachole über Sacred Soil (V6) als offen; der Abschnitt V6 und Konzept 08 sagen: geprüft, nicht gebaut (A1410). Beide Stellen berichtigt.
+- *Konzept 04 (mittel, zweimal niedrig):* Die Überschrift „Merge-Kosten sind für diesen Branch kein Argument“ sagte das Gegenteil ihres Absatzes; jetzt „ein Argument, kein Ausschluss“. Bedingung 3 von A4a nennt die eine geänderte Anweisung selbst. „Der Generator ist hier nicht ausführbar“ meint `RotationSolver.GameData`, nicht den Source-Generator, der bei jedem Build läuft; benannt.
+- *Konzept 06 (niedrig):* „fünf Verhaltensfehler im Fork-Code“ gegen vier Fehler und eine Lücke in der Tabelle darunter; Wortlaut angeglichen.
+- *Konzepte 05 und 20:* kein Befund am Inhalt. In Konzept 20 das Beispiel „Konzept 04 nannte die Prüfung der Landepunkte ab Werk aus“ an der Versionsgeschichte bestätigt (8a792c0a1).
+
+*Vorgemerkt für Schritt 2:* Konzept 15 nennt WrathCombo „ausgewertet bis 1e64c866c (03.11.2026)“; ausgewertet ist bis e34e8b848 (A1002), dazu der PvP-Abgleich vom 24.12.
+
+*Vorgemerkt für Schritt 3:* `reassemble_buff_model.py` rechnet Fenster fest mit 20 s und erzeugt die Trankzahlen des Konzepts (30 s) nicht; Ninja-Sperre vor Ten Chi Jin gegen die Ladungsrechnung (A1580); Divine Benison an der Ladungsgrenze (`TryChargedBarrierAtCap`); in Konzept 05 der Ort der Bewegungsslots von Ninja und Krieger (Tabelle „in der Rotation des Jobs“, „Zwei Ebenen“ Basisschicht) und die Herkunft von Glittering Ruby in der Zelle AST · MCH · SCH; die Zählungen in Konzept 06 gegen `git diff f5c8432 f107eda9e`.
+
+*Quellen (check_source_updates.py, 26.12.2026):* 52 Quellen, 8 bewegt, 1 unerreichbar (Landelor/XelsCombatAI). Je bewegter Quelle:
+- *BossmodReborn 2851935a9:* WTFDIG-Positionen für Extreme und Savage, Modulregister, der Modulmanager lädt von außen entfernte Module neu, `ActionManagerEx.Instance` privat. Nichts für RSR; `ExpectAnimationLockUpdate` trägt A1585. Die Blickliste ist an diesem Stand neu erzeugt und im Inhalt gleich (101 Blicke, 3 umgekehrt, 48 unsicher, 10 Namensvettern anderer Art); `gaze_actions.py --check` hatte den Stand ohne neue Erzeugung abgewiesen.
+- *lalalazy ffe70bf0e:* sein PvP-Solver folgt Upstream 595a79609. *NoSillyReborn 7fe757c92:* Konfigurationsspeicher und Oberfläche, kein Eingriff ins Abfangen.
+- *RebornMaterial 52af22ac9:* Tag 7.5.8.29, die Schriftgröße folgt der Textskalierung ohne die globale; mit A1585 gemergt.
+- *ECommons 534c249d0:* 13 Zeilen in den Sammlungshelfern. *Dalamud a39ab31bd:* 15.0.5.0 mit Tooltip-Dienst und Basis-Id der Gegenstände; RSR nutzt beides nicht.
+- *Daedalus 10832b6e6, t3knical/DalamudPlugins 2be722495:* nur die Plugin-Liste.
+Aufgezeichnet mit `--record`.
+
+*Prüfgrad:* Schritt 1 liest das Konzept gegen sich selbst, gegen die Konzepte, auf die es verweist, und Spieltatsachen gegen Spielblätter; kein Vergleich mit dem Code außer der einen Voreinstellung in Konzept 16. Selbst gelesen, kein zweiter Leser. Quellen: Commit-Listen und Diffs der acht Quellen.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

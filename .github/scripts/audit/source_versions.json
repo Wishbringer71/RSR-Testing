@@ -33,20 +33,20 @@
   },
   {
    "repo": "dajoey/lalalazy",
-   "commit": "972de6c9ffdcc9dde83220c9505fd72297332e2c",
-   "date": "2026-12-25",
+   "commit": "ffe70bf0e5d04f69279f34e84107a37de82005bf",
+   "date": "2026-12-26",
    "use": "GluttonyCombo, LazyCrucible: Crucible-Aufzeichnungen, Sanduhr, Futter (A674, A679)"
   },
   {
    "repo": "FFXIV-CombatReborn/BossmodReborn",
-   "commit": "bcd3087af331061d8a498c8f3d68a299506af527",
-   "date": "2026-12-24",
+   "commit": "2851935a97a0774b7a75a91376ec883aa4c65d36",
+   "date": "2026-12-26",
    "use": "Crucible-Module, Mechaniken, Vertrag mit RSR (Konzept 21, Code.md), Blickliste GazeActions.g.cs (Konzept 13), Projektion in die 3D-Welt und Ringe im Modulcode (Konzept 13, A921)"
   },
   {
    "repo": "FFXIV-CombatReborn/NoSillyReborn",
-   "commit": "cd9d24346512b7d0ad45039c5a3a19df0166be7b",
-   "date": "2026-12-13",
+   "commit": "7fe757c922ded6365e65e56afcec0669b8d0aca4",
+   "date": "2026-12-26",
    "use": "NoSillyReborn: Abfangen von Drücken (Konzept 03, „Zielkreis von Hand“, A1205)"
   },
   {
@@ -57,8 +57,8 @@
   },
   {
    "repo": "goatcorp/Dalamud",
-   "commit": "0c2e1b8185e800a296916795dfe68bad763d53ab",
-   "date": "2026-12-25",
+   "commit": "a39ab31bd912b3b8836544fbad832866823d1969",
+   "date": "2026-12-26",
    "use": "Client-API"
   },
   {
@@ -111,14 +111,14 @@
   },
   {
    "repo": "LTS-FFXIV/RebornMaterial",
-   "commit": "df5c52e2de3f6053cf01830c64d556ee12a10bd8",
-   "date": "2026-12-24",
+   "commit": "52af22ac94c40deb6e529baead5682cc87af991a",
+   "date": "2026-12-26",
    "use": "Oberfläche (Hilfsfenster)"
   },
   {
    "repo": "NightmareXIV/ECommons",
-   "commit": "6542b452201d1ef2ba9198d6459f47695078ffd9",
-   "date": "2026-12-24",
+   "commit": "534c249d04c91e868351115afa7758184c8c3fdf",
+   "date": "2026-12-26",
    "use": "Client-API"
   },
   {
@@ -129,8 +129,8 @@
   },
   {
    "repo": "ofnature/Daedalus",
-   "commit": "f6d1bcb4e3560e4b2eafa93f6bee78f4f3bd17e9",
-   "date": "2026-12-24",
+   "commit": "10832b6e685b383c1eb9f843ea6b611d7b5a3bdb",
+   "date": "2026-12-26",
    "use": "Feldnotizen, Rotationen aller Jobs, Crucible (A600, A660)"
   },
   {
@@ -195,8 +195,8 @@
   },
   {
    "repo": "t3knical/DalamudPlugins",
-   "commit": "766565a134a43bc8058b0fcbc3007c0f3f8a6ebd",
-   "date": "2026-12-25",
+   "commit": "2be72249559e6cb616a44af95c8e48040e49b93b",
+   "date": "2026-12-26",
    "use": "Tekz-BossmodReborn-Fork (Zielvorrang je Kampf), BeastMasterHelper (A667)"
   },
   {
