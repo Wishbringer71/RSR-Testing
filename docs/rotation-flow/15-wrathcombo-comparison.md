@@ -9,8 +9,8 @@
 „Tankbuster-Marker: Erkennung und Negativliste“), der neue Tanzpartner nach Tod und Schwäche (V5; Konzept 01, DNC,
 „Tanzpartner neu wählen“) und Hypercharge des Maschinisten gegen Trash (Konzept 01, MCH,
 „Hypercharge über Heat gegen Trash ohne Wildfire-Ausrichtung“). **Geprüft, nicht übernommen:** die Begegnungsdaten (V3),
-Meditate erst nach Stillstand (V4) und die Punkte unter „Nicht übernommen, mit Grund“. **Offen:** Kerachole über Sacred
-Soil (V6), als Teil der offenen Streckung der Heiler. Wo WrathCombo eine Lage anders löst als eine Entscheidung von RSR,
+Meditate erst nach Stillstand (V4), Kerachole über Sacred Soil (V6) und die Punkte unter „Nicht übernommen, mit Grund“.
+Wo WrathCombo eine Lage anders löst als eine Entscheidung von RSR,
 bleibt RSR bei ihr, mit Grund (unter „Abgleich mit Entscheidungen aus den Konzepten 01 und 09“).
 
 **Auftrag (seine Vorgabe, 27.09.2026):** „sind darin ideen zu rotationen und unseren bisherigen patches
@@ -88,7 +88,7 @@ seiner Entscheidung, mit dem Grund je Punkt.
 | V3 | Kuratierte Raidwide-, Tankbuster- und Ignorier-Listen je Begegnung (WrathCombo: `BattleData`, etwa Blicke, die wie Raidwides aussehen) | Weniger Fehlalarme bei Blickmechaniken, Raidwides ohne Flächen-Wurftyp werden erkannt | angekündigter Cast mit bekannter Wirkung | **Geprüft (A190):** keine Übernahme, siehe „V3: Begegnungsdaten" |
 | V4 | Samurai Meditate erst nach kurzem Stillstand | Weniger abgebrochenes Meditate beim kurzen Anhalten zwischen zwei Bewegungen | — | **Geprüft (A188):** nicht gebaut, siehe „V4: Meditate erst nach Stillstand" |
 | V5 | Tanzpartner neu wählen, wenn der Partner tot ist | Standard Finish und Devilment gehen nicht auf einen Toten | — | **Gebaut (A186)** und nach seiner Vorgabe erweitert; Konzept 01, DNC, „Tanzpartner neu wählen“ |
-| V6 | Kerachole nicht über eine liegende Sacred Soil legen (`SGE_OverProtect`) | Gruppenminderung zweier Heiler verteilt sich auf zwei Treffer statt einen | gemessene fremde Gruppenminderung auf den Mitgliedern | **Offen:** nicht gebaut; Teil der offenen Streckung der Heiler (Konzept 08, „Was die Sperren im Spiel bewirken“), siehe „V6: Kerachole über Sacred Soil“ |
+| V6 | Kerachole nicht über eine liegende Sacred Soil legen (`SGE_OverProtect`) | Gruppenminderung zweier Heiler verteilt sich auf zwei Treffer statt einen | gemessene fremde Gruppenminderung auf den Mitgliedern | **Geprüft (A1410):** nicht gebaut; über 1.076 gemessene Raidwides heben sich Nutzen und Preis auf (Konzept 08, „Was die Sperren im Spiel bewirken“), siehe „V6: Kerachole über Sacred Soil“ |
 
 ## Seine Angaben zu den Vorschlägen
 

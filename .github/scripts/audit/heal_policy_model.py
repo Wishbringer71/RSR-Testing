@@ -86,8 +86,17 @@ higher spell thresholds. Skipped, the fall after a stretch at full health is mea
 over all that time, and looks many times too slow. Result (24.12.2026, 6000 fights): skipping them loses 88 instead of 76
 members per 100 fights with partial hits and saves 0.7 to 4.9 spells a fight.
 
+--grounds compares the forecast on every fall with the forecast on grounds alone, as the plugin reads it: the falls repeat
+within two GCDs, or one more hit of the largest size a member of the same class took in the last 30 s would leave him at
+the spell threshold or under it. Beside them stand lower spell thresholds, as a rule that saves spells is worth its price
+only against them, and a lower line. Its scenarios include large hits without a cast bar on one member, which no other
+scenario has: there a healed member lives and a held one dies. Result (24.12.2026, 6000
+fights per scenario): a third of the heal spells less in the dungeon, at most 0.1 a fight elsewhere, no members lost
+beyond noise; a line at 40 % loses 11.8 members per 100 fights with the large hits (concept 08, A1574). The results above
+were calculated with the forecast on every fall.
+
 Usage: python3 .github/scripts/audit/heal_policy_model.py [--self-test | --rules | --sample-cap | --lead | --constants |
-       --full-samples]
+       --full-samples | --grounds [scenario ...]]
 """
 import multiprocessing
 import random
@@ -110,6 +119,11 @@ FACTOR_KEEP = 3
 SAMPLE_CAP = False
 # Whether seconds at full health count: the fall then starts where the member last stood full (A1543).
 FULL_SAMPLES = True
+# The forecast acts only on grounds (FallGrounds.Count): "both" as the plugin, "none" without that rule, "repeat" with
+# repeated falls alone. Without a line of its own the second ground reads the spell threshold.
+GROUNDS = "both"
+GROUND_LINE = None
+GROUND_MEMORY = 30
 # How far ahead of the free GCD a heal spell reads the health: "GCD" as the plugin (GetHealLeadTime), "CAST" the cast of
 # the spell, "OWN" the cast of the heal that goes, nothing for a lily.
 SPELL_LEAD = "GCD"
@@ -144,7 +158,11 @@ class Forecaster:
     """ComputeTTK's anchored fall (ANCHOR in party_ttk_model.py) and ScoreTtkForecast's correction, kept incrementally:
     within one fight of at most HISTORY seconds no sample leaves the window, so the anchor only moves forward."""
 
-    def __init__(self):
+    def __init__(self, group=None):
+        # The falls of every member of the same class, shared by them: (second, share of health).
+        self.group = [] if group is None else group
+        self.falls = (-HISTORY, -HISTORY)
+        self.at = 0
         self.anchor = None
         self.recent = []
         self.bias = 1.0
@@ -152,6 +170,10 @@ class Forecaster:
         self.ttk = float("nan")
 
     def sample(self, t, ratio):
+        self.at = t
+        if self.last is not None and ratio < self.last[0] - 1e-9:
+            self.falls = (self.falls[1], t)
+            self.group.append((t, self.last[0] - ratio))
         if FULL_SAMPLES or ratio != 1.0:
             if self.anchor is None or ratio >= self.anchor[1]:
                 self.anchor = (t, ratio)
@@ -177,19 +199,29 @@ class Forecaster:
         self.last = (ratio, ttk)
         self.ttk = ttk / self.bias if ttk == ttk else ttk
 
+    def grounds(self, ratio):
+        """FallGrounds.Count: the falls go on, or one more of the largest size seen lately would leave him to be healed."""
+        if GROUNDS == "none":
+            return True
+        before, last = self.falls
+        if last - before <= 2 * GCD and self.at - last <= 2 * GCD:
+            return True
+        largest = max((fall for t, fall in self.group if t > self.at - GROUND_MEMORY), default=0.0)
+        return GROUNDS == "both" and ratio - largest <= (T_SINGLE_SPELL if GROUND_LINE is None else GROUND_LINE)
+
     def forecast(self, ratio, lead):
-        if not (self.ttk == self.ttk) or self.ttk <= 0:
+        if not (self.ttk == self.ttk) or self.ttk <= 0 or not self.grounds(ratio):
             return ratio
         return ratio * max(0.0, 1.0 - lead / self.ttk)
 
 
 class Member:
-    def __init__(self, role):
+    def __init__(self, role, falls=None):
         self.role = role
         self.max = TANK_MAX if role == "T" else HEALER_MAX if role == "H" else 1.0
         self.hp = 1.0
         self.alive = True
-        self.f = Forecaster()
+        self.f = Forecaster(falls)
         self.largest = 0.0
 
     def deficit(self):
@@ -489,6 +521,16 @@ def scenario_hits(kind, rng, seconds, party):
                 return 0.0
             return 0.0 if any(a <= now < b for a, b in quiet) else auto
         return rate, events
+    if kind == "surprise":
+        t = rng.uniform(8, 15)
+        while t < seconds:
+            events.append((t, t - 4.0, list(range(len(party))), rng.uniform(0.12, 0.28)))
+            t += rng.uniform(20, 35)
+        t = rng.uniform(10, 20)
+        while t < seconds:
+            events.append((t, None, [rng.choice(others)], rng.uniform(0.40, 0.90)))
+            t += rng.uniform(15, 30)
+        return lambda i, now: auto if i == tank[0] else 0.0, events
     raid = kind == "raid"
     wide = (0.45, 0.70) if raid else (0.30, 0.55)
     t = rng.uniform(10, 20)
@@ -527,11 +569,14 @@ SCENARIOS = [
     ("raid, full party: harder raidwides, unannounced hits, bleed; two healers", "raid", "TTHHDDDD"),
     ("full party: raidwides, and hits on two to six members every 10-18 s; two healers", "partial", "TTHHDDDD"),
 ]
+# Only for --grounds: what a heal held back costs most.
+SURPRISE = ("light party: light raidwides, and hits of 40 to 90 % without a cast bar on one member", "surprise", "TDHD")
 
 
 def fight(kind, roles, rule, seed, co_rule=None, seconds=180.0):
     rng = random.Random(seed)
-    party = [Member(r) for r in roles]
+    falls = {True: [], False: []}
+    party = [Member(r, falls[r == "T"]) for r in roles]
     healers = []
     for i, m in enumerate(party):
         if m.role == "H":
@@ -563,6 +608,8 @@ def fight(kind, roles, rule, seed, co_rule=None, seconds=180.0):
             if m.alive and m.hp <= 0:
                 m.alive = False
                 m.hp = 0.0
+                if m.f.last is not None:
+                    m.f.group.append((t, m.f.last[0]))
                 stats.deaths += 1
                 stats.dead_roles[m.role] = stats.dead_roles.get(m.role, 0) + 1
         if t >= next_regen:
@@ -704,6 +751,29 @@ def self_test():
         spiked.append(f.bias)
     SAMPLE_CAP = False
     assert spiked == [4.0, (3 * 1.0 + 4.0) / 4], spiked
+    # The forecast's grounds: one hit after which another of its size would still leave the member above the threshold says
+    # nothing about the next seconds, a second one within two GCDs does, and so does a hit whose like would take him to it.
+    def struck(*course, group=None):
+        f = Forecaster(group)
+        for t, r in enumerate(course):
+            f.sample(t, r)
+        return f.forecast(course[-1], GCD) < course[-1]
+    steady = (1.0,) * 5
+    # Three samples after the hit, as no rate stands before 2.5 s (SINCE_START).
+    one, two, hard = (0.88,) * 3, (0.88, 0.88, 0.83), (0.80,) * 3
+    assert not struck(*steady, *one) and struck(*steady, *two) and struck(*steady, *hard)
+    # Two hits further apart than two GCDs are single ones; what hit another member lately counts, long ago it does not.
+    assert not struck(*steady, *(0.95,) * 7, 0.90), "apart"
+    assert struck(*steady, *one, group=[(5, 0.45)]) and not struck(*(1.0,) * 40, *one, group=[(5, 0.45)])
+    # The line is the spell threshold: a player who heals earlier is warned earlier; a line of its own stands apart from it.
+    for name, value, course in (("T_SINGLE_SPELL", 0.80, one), ("GROUND_LINE", 0.40, hard)):
+        before, kept = struck(*steady, *course), globals()[name]
+        globals()[name] = value
+        assert struck(*steady, *course) != before, name
+        globals()[name] = kept
+    globals()["GROUNDS"] = "none"
+    assert struck(*steady, *one)
+    globals()["GROUNDS"] = "both"
     # Regeneration: an idle damaged member gains 1 % a tick and stops at full.
     party = [Member("D")]
     party[0].hp = 0.95
@@ -783,6 +853,18 @@ def main():
     if "--sample-cap" in sys.argv:
         print_comparison("the correction factor: the plugin's against the sample capped before smoothing",
                          {"plugin": ("THRESH", {}), "capped": ("THRESH", {"SAMPLE_CAP": True})}, 300, runs)
+        return
+    if "--grounds" in sys.argv:
+        off = {"GROUNDS": "none"}
+        variants = {"without": ("THRESH", off)}
+        for up in (-1, -2):
+            variants[f"spell {up:+d}"] = ("THRESH", {**off, "T_SINGLE_SPELL": T_SINGLE_SPELL + up / 100,
+                                                     "T_AREA_SPELL": T_AREA_SPELL + up / 100})
+        variants["repeat"] = ("THRESH", {"GROUNDS": "repeat"})
+        variants["line 40 %"] = ("THRESH", {"GROUND_LINE": 0.40})
+        variants["plugin"] = ("THRESH", {})
+        chosen = [s for s in SCENARIOS + [SURPRISE] if s[1] in sys.argv] or SCENARIOS + [SURPRISE]
+        print_comparison("the forecast on every fall, or only on grounds", variants, 0, runs, chosen)
         return
     if "--full-samples" in sys.argv:
         skipping = {"FULL_SAMPLES": False}

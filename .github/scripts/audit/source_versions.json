@@ -21,8 +21,8 @@
   },
   {
    "repo": "awgil/ffxiv_bossmod",
-   "commit": "f078ceb299fa9513e9fea13dd7e705fbdd81cbe6",
-   "date": "2026-12-24",
+   "commit": "9b2682e75e32faa1e7db22b41967c0a8aed8e6d2",
+   "date": "2026-12-27",
    "use": "BossMod (Original)"
   },
   {
@@ -33,20 +33,20 @@
   },
   {
    "repo": "dajoey/lalalazy",
-   "commit": "bcc135a06000af92c580d0ed844c8ceeffc42e7f",
-   "date": "2026-12-24",
+   "commit": "b4f3204e6d05c0247f61c14f1f326d169fe9732d",
+   "date": "2026-12-27",
    "use": "GluttonyCombo, LazyCrucible: Crucible-Aufzeichnungen, Sanduhr, Futter (A674, A679)"
   },
   {
    "repo": "FFXIV-CombatReborn/BossmodReborn",
-   "commit": "0d49a80c0be5000bebde735f95d16dc5c88bea79",
-   "date": "2026-12-24",
+   "commit": "510443df2d394956ff9c69004f64c6da05e208a8",
+   "date": "2026-12-27",
    "use": "Crucible-Module, Mechaniken, Vertrag mit RSR (Konzept 21, Code.md), Blickliste GazeActions.g.cs (Konzept 13), Projektion in die 3D-Welt und Ringe im Modulcode (Konzept 13, A921)"
   },
   {
    "repo": "FFXIV-CombatReborn/NoSillyReborn",
-   "commit": "cd9d24346512b7d0ad45039c5a3a19df0166be7b",
-   "date": "2026-12-13",
+   "commit": "7fe757c922ded6365e65e56afcec0669b8d0aca4",
+   "date": "2026-12-26",
    "use": "NoSillyReborn: Abfangen von Drücken (Konzept 03, „Zielkreis von Hand“, A1205)"
   },
   {
@@ -57,8 +57,8 @@
   },
   {
    "repo": "goatcorp/Dalamud",
-   "commit": "9ba2d91da0ece86b41c46ed69ff520b3d20bd7d6",
-   "date": "2026-12-24",
+   "commit": "c55be22c6a93166b6b234d20a465e26eb595ddf6",
+   "date": "2026-12-27",
    "use": "Client-API"
   },
   {
@@ -111,14 +111,14 @@
   },
   {
    "repo": "LTS-FFXIV/RebornMaterial",
-   "commit": "df5c52e2de3f6053cf01830c64d556ee12a10bd8",
-   "date": "2026-12-24",
+   "commit": "52af22ac94c40deb6e529baead5682cc87af991a",
+   "date": "2026-12-26",
    "use": "Oberfläche (Hilfsfenster)"
   },
   {
    "repo": "NightmareXIV/ECommons",
-   "commit": "6542b452201d1ef2ba9198d6459f47695078ffd9",
-   "date": "2026-12-24",
+   "commit": "534c249d04c91e868351115afa7758184c8c3fdf",
+   "date": "2026-12-26",
    "use": "Client-API"
   },
   {
@@ -129,8 +129,8 @@
   },
   {
    "repo": "ofnature/Daedalus",
-   "commit": "f6d1bcb4e3560e4b2eafa93f6bee78f4f3bd17e9",
-   "date": "2026-12-24",
+   "commit": "f11f3912030917f2da5ae4e76712780b037bc42e",
+   "date": "2026-12-27",
    "use": "Feldnotizen, Rotationen aller Jobs, Crucible (A600, A660)"
   },
   {
@@ -195,8 +195,8 @@
   },
   {
    "repo": "t3knical/DalamudPlugins",
-   "commit": "546f5487ad6a25791d008f10a92e484477ed251f",
-   "date": "2026-12-24",
+   "commit": "2be72249559e6cb616a44af95c8e48040e49b93b",
+   "date": "2026-12-26",
    "use": "Tekz-BossmodReborn-Fork (Zielvorrang je Kampf), BeastMasterHelper (A667)"
   },
   {
@@ -249,14 +249,14 @@
   },
   {
    "repo": "priestkos/KosHome",
-   "commit": "8f191733f2b8f95c82fb350c5a00aeb7c0395410",
-   "date": "2026-12-24",
+   "commit": "4ee99abae0d02e053560a3b3a9b75a34629792c8",
+   "date": "2026-12-27",
    "use": "PvP: Frontline-Strategie, FrontlineAdvisor als App darin (Konzept 25, Quellen; A1005)"
   },
   {
    "repo": "PunishXIV/Splatoon",
-   "commit": "076a448ea89046cf6a41281c792de959a938336d",
-   "date": "2026-12-16",
+   "commit": "f1b2d94cd41fb49b9745f1c461a414162b5edbdf",
+   "date": "2026-12-25",
    "use": "Projection, IPC, Einstellungen der Projection (Konzept 13, A920, A921)"
   },
   {

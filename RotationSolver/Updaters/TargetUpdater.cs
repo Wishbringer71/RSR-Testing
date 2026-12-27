@@ -95,6 +95,7 @@ internal static partial class TargetUpdater
 			ActionPenaltyWatch.Clear();
 			LastResortHeal.Clear();
 			HotCarry.Clear();
+			FallGrounds.Clear();
 			TankbusterTable.ClearCasts();
 			EnemyDanger.Clear();
 			HitBurst.Clear();
@@ -134,6 +135,7 @@ internal static partial class TargetUpdater
 		// Raise windows and the last-resort heal's holds, after the party list (concept 07, "Der letzte Ausweg", A1040).
 		LastResortHeal.Update();
 		HotCarry.Update();
+		FallGrounds.Update();
 		// Hit series whose window has passed, and the holds of the party heal tools from a light one (concept 08,
 		// "Die Menge der Serie"), after the party list whose level judges them.
 		HitSeries.Update();
@@ -801,6 +803,7 @@ internal static partial class TargetUpdater
 		}
 
 		ObjectHelper.ForgetStaleTtkForecasts();
+		FallGrounds.Sample(party, now, TimeToKillUpdateIntervalMs);
 	}
 
 	private static void UpdateOccultWeaknesses()

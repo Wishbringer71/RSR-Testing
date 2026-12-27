@@ -16,9 +16,10 @@ What it models, all of it taken from the code or from the sources the concept ci
   rules ('informed', 'adaptive', 'simple', 'plugin') that decide which demi a charge aims at when
   other Summoners take phases. The plugin fires in the weave slot ahead of the burst summon when
   alone; with another Summoner in the party its phase book decides (SMN_Reborn, concept 12).
-- The guard: a cast is refused while a Searing Light is running and more than `guard_lead` seconds
-  remain on it - ActionBasicInfo.IsStatusProvided with StatusRefreshGcdCount = 2, about 5s at a
-  2.5s GCD.
+- The guard: a cast is refused while a Searing Light is running and more than `GUARD_LEAD` seconds
+  remain on it - ActionBasicInfo.IsStatusProvided with StatusRefreshGcdCount = 0, the default of
+  every group damage buff (concept 03, "Ein Gruppen-Schadensbuff wartet, bis der laufende ganz
+  abgelaufen ist"): every overlapped second of the second buff is lost.
 - Drift: each Summoner's cycle is offset by a fixed amount, spread over `drift` seconds. Drift 0 is
   a clean synchronised pull; drift 60 is a fight where deaths, movement and stuns have pulled the
   rotations fully apart.
@@ -39,7 +40,9 @@ BUFF = 20.0
 RECAST = 120.0
 DEMI_STAND = 15.0
 DEMI_EVERY = 60.0
-GUARD_LEAD = 5.0
+GUARD_LEAD = 0.0
+# Two GCDs, the lead of every other status. Only the self-test runs it, as the rule the zero lead is measured against.
+TWO_GCD_LEAD = 5.0
 FIGHT = 1200.0          # a normal raid fight; --long runs 40 minutes instead
 STEP = 0.1
 # Comparisons need a tolerance in the order of the time grid: one step is STEP/FIGHT of the result,
@@ -207,7 +210,7 @@ def best_possible(n, burst_share):
 # time during the own last Solar window (SummonerRotation.BurstPhaseHeldByAnother). Booking that on entering
 # the window, as the phase book does, missed a buff cast a moment later and cost up to ten points in a
 # synchronised pull; observed over the whole window it never falls below the broad rule (self-test).
-PLUGIN_MODES = ('plugin', 'plugin_kinds', 'plugin_expired', 'plugin_narrow')
+PLUGIN_MODES = ('plugin_kinds', 'plugin_expired', 'plugin_narrow')
 # SummonerRotation.SearingPhaseHeldAfter
 PLUGIN_HELD_AFTER = 2
 
@@ -510,9 +513,7 @@ def simulate(n, mode, drift, fight=None, window=None, dropout=None, burst_share=
                 elif mine_mode in PLUGIN_MODES:
                     # SMN_Reborn's firing window. With another Summoner in the party every big summon
                     # opens it (V2); alone, only Solar. Outside a demi only when every slot is held,
-                    # and then only in the fallback block. The guard decides refreshes, exactly as
-                    # ActionBasicInfo.IsStatusProvided does in the plugin - no "fully expired" test,
-                    # except in 'plugin_expired', which adds one to the fallback clause.
+                    # and then only in the fallback block on an expired buff.
                     idx = demi_index(t, offsets[i])
                     another = n > 1
                     if idx is not None:
@@ -521,9 +522,7 @@ def simulate(n, mode, drift, fight=None, window=None, dropout=None, burst_share=
                         else:
                             allowed = another or idx in (0, 2)
                     elif another and plugin_all_held(plugin_counts[i], mine_mode):
-                        allowed = (primal_block(t, offsets[i]) == FALLBACK_BLOCK
-                                   and (mine_mode not in ('plugin_expired', 'plugin_narrow')
-                                        or buff_until <= t))
+                        allowed = primal_block(t, offsets[i]) == FALLBACK_BLOCK and buff_until <= t
                 elif mine_mode == 'none':
                     allowed = False   # a Summoner who never casts: dead, by hand, or switched off
                 elif mine_mode == 'simple':
@@ -534,11 +533,9 @@ def simulate(n, mode, drift, fight=None, window=None, dropout=None, burst_share=
                     else:
                         # Outside a demi, two conditions, and the second was learned from the model
                         # rather than assumed. First: no other observed Summoner can possibly take
-                        # this gap. Second: the buff must be fully expired, not merely inside the
-                        # guard's five-second grace. Casting into those last seconds is what the
-                        # guard permits for a refresh, but out here it burns a whole charge for a
-                        # few seconds of gain - the first version of this rule did exactly that and
-                        # came out *below* V2 at two Summoners.
+                        # this gap. Second: the buff must be fully expired, whatever lead the guard
+                        # allows: casting into the last seconds of a running buff burns a whole
+                        # charge for a few seconds of gain and came out *below* V2 at two Summoners.
                         others = []
                         for j in range(n):
                             if j == i or seen_ready[j] is None:
@@ -674,8 +671,17 @@ def self_test():
     for n in range(1, 6):
         for drift in (0, 30, 60):
             base = simulate(n, 'solar', drift, burst_only=True)
-            for mode in ('demi', 'simple', 'plugin_expired'):
+            for mode in ('demi', 'simple', 'plugin_expired', 'plugin_narrow'):
                 got = simulate(n, mode, drift, burst_only=True)
+                # The plain widening (V2, a stage, not the built rule) does lower it in one party: five
+                # Summoners fully apart, whose casts then follow each other end to end and push a charge out
+                # of the burst. Pinned from both sides, so neither the loss nor its end goes unseen; the
+                # plugin's rules are held everywhere.
+                if mode == 'demi' and (n, drift) == (5, 60):
+                    if got >= base - burst_tol:
+                        raise AssertionError('the plain widening no longer lowers burst coverage at five '
+                                             'Summoners fully apart: concept 12 says it does')
+                    continue
                 if got < base - burst_tol:
                     raise AssertionError('%s lowered burst coverage at n=%d drift=%d: %.3f < %.3f'
                                          % (mode, n, drift, got, base))
@@ -822,7 +828,7 @@ def self_test():
                     if got < wide - TOL:
                         raise AssertionError('%s fell below the widening vs %s at n=%d drift=%d: '
                                              '%.3f < %.3f' % (mode, opponents, n, drift, got, wide))
-    for mode in ('plugin', 'plugin_narrow'):
+    for mode in ('plugin_expired', 'plugin_narrow'):
         if abs(simulate(1, mode, 0) - simulate(1, 'solar', 0)) > TOL:
             raise AssertionError('a lone Summoner on %s must behave like Solar only' % mode)
     # The narrow rule moves to Bahamut or Phoenix only after somebody else took Solar (concept 12,
@@ -833,6 +839,28 @@ def self_test():
     if averaged(2, 'plugin_narrow', 'none', 0, ready0=late) \
             <= averaged(2, 'plugin_expired', 'none', 0, ready0=late) + TOL:
         raise AssertionError('the narrow rule does not win the case it exists for')
+    # The guard without a lead: up to four Summoners on the plugin's rule cover at least as much time and as much of
+    # the own damage as with a lead of two GCDs, at every drift, and more somewhere - a lead only moves the next cast into
+    # the running buff. Five are left out: ten seconds apart they lose six points of it and gain ten at the other drifts.
+    global GUARD_LEAD
+    gained = False
+    try:
+        for n in (2, 3, 4):
+            for drift in (0, 10, 30, 60):
+                got = {}
+                for lead in (TWO_GCD_LEAD, 0.0):
+                    GUARD_LEAD = lead
+                    got[lead] = (simulate(n, 'plugin_narrow', drift),
+                                 averaged(n, 'plugin_narrow', 'plugin_narrow', drift))
+                for held, led in zip(got[0.0], got[TWO_GCD_LEAD]):
+                    if held < led - TOL:
+                        raise AssertionError('no lead covers less than two GCDs of it at n=%d drift=%d: '
+                                             '%.3f < %.3f' % (n, drift, held, led))
+                    gained = gained or held > led + TOL
+    finally:
+        GUARD_LEAD = 0.0
+    if not gained:
+        raise AssertionError('a lead of two GCDs costs nothing anywhere: the zero lead has no reason')
     # Booking Bahamut and Phoenix as one slot has to reach "all held" where the kinds apart do not
     # within the same fight - otherwise the pairing buys nothing and the reasoning behind it is wrong.
     paired = averaged(3, 'plugin_expired', 'demi', 0)
@@ -946,18 +974,17 @@ def main():
     print('V8 - share of the own DAMAGE under a buff, one Summoner on the rule, the others on theirs,')
     print('averaged over who wins a simultaneous chance. "model" is the book the concept describes,')
     print('"broad" every demi with another Summoner, "plugin" the rule SummonerRotation keeps (Bahamut')
-    print('and Phoenix only after somebody else held Solar); "kinds" books Bahamut and Phoenix apart,')
-    print('"guard" lets the fallback refresh into the last seconds of a foreign buff.')
+    print('and Phoenix only after somebody else held Solar); "kinds" books Bahamut and Phoenix apart.')
     for opponents, label in (('solar', 'opponents cast in Solar only'),
                              ('demi', 'opponents cast in every demi')):
         print('  %s' % label)
-        print('    %-7s %-10s %-9s %-9s %-11s %-9s %-9s %-9s %s'
-              % ('Summ.', 'drift', 'Solar', 'V2', 'V8 model', 'broad', 'kinds', 'guard', 'plugin'))
+        print('    %-7s %-10s %-9s %-9s %-11s %-9s %-9s %s'
+              % ('Summ.', 'drift', 'Solar', 'V2', 'V8 model', 'broad', 'kinds', 'plugin'))
         for drift in (0, 30, 60):
             for n in range(2, upto):
                 row = [averaged(n, m, opponents, drift, fight)
                        for m in ('solar', 'demi', 'hybrid', 'plugin_expired', 'plugin_kinds',
-                                 'plugin', 'plugin_narrow')]
+                                 'plugin_narrow')]
                 print('    %-7d %-10d %s' % (n, drift, ' '.join('%-9s' % ('%.1f%%' % (v * 100))
                                                               for v in row)))
 

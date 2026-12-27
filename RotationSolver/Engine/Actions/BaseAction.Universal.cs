@@ -130,7 +130,23 @@ public partial class BaseAction : IBaseAction
 	/// Safe to keep: every <c>CreateConfig</c> in this repository returns literal values, and
 	/// <see cref="Setting"/> is assigned once during construction.
 	/// </summary>
-	private ActionConfig DefaultConfig => _defaultConfig ??= Setting.CreateConfig?.Invoke() ?? new ActionConfig();
+	private ActionConfig DefaultConfig => _defaultConfig ??= BuildDefaultConfig();
+
+	// Concept 03, "Ein Gruppen-Schadensbuff wartet, bis der laufende ganz abgelaufen ist": a second copy replaces the first, so
+	// every second the first still had is lost. Where the rotation leaves the lead at the general default, a buff on the group's
+	// damage that also counts the copies of others waits until theirs has run out. A GCD keeps the lead: it holds its status
+	// without a gap, and waiting would tear one.
+	private ActionConfig BuildDefaultConfig()
+	{
+		var config = Setting.CreateConfig?.Invoke() ?? new ActionConfig();
+		if (config.StatusRefreshGcdCount == new ActionConfig().StatusRefreshGcdCount && !Setting.StatusFromSelf && !Info.IsRealGCD
+			&& ActionBasicInfo.GivesDamageBuff(Setting))
+		{
+			config.StatusRefreshGcdCount = 0;
+		}
+
+		return config;
+	}
 
 	// A929 (concept 07, "Der Heil-GCD für ein Mitglied der kritischen Klasse"): the target is one of them, or an area heal
 	// covers one.

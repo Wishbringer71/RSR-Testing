@@ -99,14 +99,16 @@ halbe 660er-Potenz je zwei Minuten.
   (180 bis 600 s) liegt je Kampf im Mittel ein halbes Reassemble mehr im Fenster (0,56), in keiner der 528 Lagen eines
   weniger, und in keiner sinkt die Gesamtzahl. Je Ladung sind das 15 bis 39 Potenz je Buff, in einer vollen Gruppe rund 185.
   *Preis gegen mehrere Ziele:* Chain Saw und Excavator tragen den garantierten Treffer auf alle, mit 25 % weniger ab dem
-  zweiten; schon das zweite Ziel brächte dort 364 mehr als der Buff. Deshalb gilt O5 nur, solange höchstens ein Gegner in
+  zweiten; schon das zweite Ziel brächte dort 364, mehr als jeder Buff (höchstens 185 in voller Gruppe). Deshalb gilt O5 nur, solange höchstens ein Gegner in
   Reichweite ist. *Gegenthese:* „Die Ladung fehlt dem nächsten Air Anchor.“ Sie fehlt ihm, und er ist gleich stark; fällt er
   noch in dasselbe Fenster, ist es gleich.
 - **Eine Ladung für das eigene Trankfenster halten (verworfen A1458):** Mit O5 liegt über zehn Minuten schon ein
-  Reassemble mehr im Trankfenster als ohne (drei statt zwei von elf, Tränke bei 0:00 und 6:00); Halten bringt dort nichts
-  dazu, bei Tränken alle vier Minuten eines. Dieses eine ist rund 10 % seines Werts von 485 wert, also rund 50 Potenz. Stirbt
-  das Ziel, während die Ladung gehalten wird, fehlen 485: Das Halten lohnt erst, wenn die Vorhersage in mehr als neun von
-  zehn Fällen stimmt, und der Trank unter Wildfire hängt an Beutel, Option und Restkampf. The Balance (Leitfaden, keine
+  Reassemble mehr im Trankfenster als ohne (drei statt zwei von elf, Tränke bei 0:00 und 6:00, Fenster 30 s); Halten bringt
+  dort nichts dazu. Bei Tränken bei 2:00 und 8:00 bringt es eines, im kürzesten Abstand der Wiederverwendung (270 s, also
+  0:00, 4:30 und 9:00; Konzept 03, „Arzneien: Tinktur, Heiltrank, Äther“) zwei. Jedes ist rund 10 % seines Werts von 485
+  wert, also rund 50 Potenz; zwei sind 0,05 % des Schadens von zehn Minuten („Grenzen der Zahlen“). Stirbt das Ziel,
+  während die Ladung gehalten wird, fehlen 485: Das Halten lohnt erst, wenn die Vorhersage in mehr als neun von zehn
+  Fällen stimmt, und der Trank unter Wildfire hängt an Beutel, Option und Restkampf. The Balance (Leitfaden, keine
   Spielquelle) nennt das Halten als Möglichkeit für ein geplantes Fenster.
 
 ## Anforderungen und tragende Annahmen

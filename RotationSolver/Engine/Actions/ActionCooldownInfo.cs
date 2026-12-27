@@ -304,8 +304,7 @@ public readonly partial struct ActionCooldownInfo : ICooldown
 			// Searing Light), which held a one-charge action the game had already freed.
 			if (!isEmpty && MaxCharges > 1)
 			{
-				var unavailable = (FullCharges - MaxCharges) * RecastTimeOneChargeRaw;
-				if (RecastTimeRemain - unavailable > DataCenter.DefaultGCDRemain + (DataCenter.DefaultGCDTotal * gcdCountForAbility)
+				if (RemainToFull > DataCenter.DefaultGCDRemain + (DataCenter.DefaultGCDTotal * gcdCountForAbility)
 					&& !FightEndsBeforeKeptChargesGo())
 				{
 					return RefuseCooldown("Cooldown:ChargesKept");

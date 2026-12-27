@@ -28,9 +28,9 @@ internal static partial class DotPlanner
 		var extraGcds = dot.ExtraGcds?.Invoke() ?? 0;
 		var ttk = target.GetTTK();
 		var plan = new Plan(target.GameObjectId, dot, expiry, float.IsNaN(ttk) ? UnknownTtk : ttk, gcd);
-		var land = DataCenter.DefaultGCDRemain + (extraGcds * gcd) + action.Info.CastTime + ApplyDelay;
+		var land = DataCenter.DefaultGCDRemain + (extraGcds * gcd) + action.Info.CastTime + Arrival(action.AdjustedID);
 
-		var setupSpent = dot.ExtraGcds != null && extraGcds <= 0f && expiry <= (2f * gcd) + ApplyDelay;
+		var setupSpent = dot.ExtraGcds != null && extraGcds <= 0f && expiry <= (2f * gcd) + Arrival(action.AdjustedID);
 		if (!setupSpent && expiry > land && plan.Loss(land) >= plan.Loss(land + gcd + DeferMargin))
 		{
 			return false;

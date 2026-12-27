@@ -186,7 +186,7 @@ Gegenstandsketten, ihre Befunde stehen in den Konzepten ihrer Gegenstände.
 
 Über die Abschnitte 2 bis 4 hinaus wurde der komplette Diff mit anderen Mustern geprüft: Mehrspieler-Interaktion (zwei
 Tanks, zwei Melees, zwei Caster in einer Gruppe), Randbedingungen (Null-Ziel, Unverwundbarkeit, Level-Sync), Duplikate,
-tote Symbole, Diff-Rauschen. Ergebnis: zwölf Commits — fünf Verhaltensfehler im Fork-Code, einer im Upstream-Code, toter
+tote Symbole, Diff-Rauschen. Ergebnis: zwölf Commits — vier Verhaltensfehler und eine Lücke im Fork-Code, ein Verhaltensfehler im Upstream-Code, toter
 Code je einmal in Fork und Upstream, der Rest Hygiene.
 
 | Commit | Fund | Art |

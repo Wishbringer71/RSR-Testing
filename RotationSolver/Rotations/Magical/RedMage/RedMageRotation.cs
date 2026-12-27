@@ -496,7 +496,8 @@ public partial class RedMageRotation
 
 	static partial void ModifyEmboldenPvE(ref ActionSetting setting)
 	{
-		setting.StatusProvide = [StatusID.Embolden];
+		// The caster carries 1239, the others 1297: without the second another Red Mage's buff went unseen.
+		setting.StatusProvide = [StatusID.Embolden, StatusID.Embolden_1297];
 		setting.StatusFromSelf = false;
 		setting.TargetType = TargetType.Self;
 		setting.CreateConfig = () => new ActionConfig()

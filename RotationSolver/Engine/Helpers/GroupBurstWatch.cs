@@ -108,29 +108,7 @@ internal static partial class GroupBurstWatch
 			return;
 		}
 
-		uint status = 0;
-		var members = 0;
-		var onEnemy = false;
-		foreach (var effect in set.TargetEffects)
-		{
-			_onMember = IsMember(effect.TargetID);
-			_found = 0;
-			effect.ForEach(FindRaidStatus);
-			if (_found != 0)
-			{
-				// A status laid on another than the caster names the buff, so its own status (Embolden's 1239) does not.
-				if (status == 0 || effect.TargetID != source.GameObjectId)
-				{
-					status = _found;
-				}
-
-				members += _onMember ? 1 : 0;
-				onEnemy |= !_onMember;
-			}
-		}
-
-		// More than the caster and one other: Standard Finish reaches the dancer and the partner, a card one member.
-		if (status == 0 || (!onEnemy && members <= 2))
+		if (!LaysRaidBuff(set, source.GameObjectId, out var status, out var members, out var onEnemy))
 		{
 			return;
 		}
@@ -170,6 +148,39 @@ internal static partial class GroupBurstWatch
 			+ (onEnemy ? "on the enemy" : $"on {members} members")
 			+ $", recast {(known.Recast > 0f ? $"{known.Recast:F0} s" : "unknown")} - next group buff in "
 			+ (float.IsNaN(next) ? "unknown" : $"{next:F0} s"));
+	}
+
+	// A raid buff in the effect: laid on an enemy, or on more members than the caster and one other - Standard Finish reaches the
+	// dancer and the partner, a card one member.
+	private static bool LaysRaidBuff(ActionEffectSet set, ulong casterId, out uint status, out int members, out bool onEnemy)
+	{
+		status = 0;
+		members = 0;
+		onEnemy = false;
+		foreach (var effect in set.TargetEffects)
+		{
+			_onMember = IsMember(effect.TargetID);
+			_found = 0;
+			effect.ForEach(FindRaidStatus);
+			if (_found != 0)
+			{
+				// A status laid on another than the caster names the buff, so its own status (Embolden's 1239) does not.
+				if (status == 0 || effect.TargetID != casterId)
+				{
+					status = _found;
+				}
+
+				members += _onMember ? 1 : 0;
+				onEnemy |= !_onMember;
+			}
+		}
+
+		if (status == 0 || (!onEnemy && members <= 2))
+		{
+			return false;
+		}
+
+		return true;
 	}
 
 	private static bool IsMember(ulong id)

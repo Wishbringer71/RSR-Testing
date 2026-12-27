@@ -35,7 +35,7 @@ internal static partial class DotPlanner
 		var gcd = DataCenter.GCDTime(1);
 		var extraGcds = effect.ExtraGcds?.Invoke() ?? 0;
 		var plan = new Plan(target.GameObjectId, effect, target.StatusTime(dot.Setting.StatusFromSelf, statuses), ttk, gcd);
-		var land = DataCenter.DefaultGCDRemain + (extraGcds * gcd) + dot.Info.CastTime + ApplyDelay;
+		var land = DataCenter.DefaultGCDRemain + (extraGcds * gcd) + dot.Info.CastTime + Arrival(dot.AdjustedID);
 		var gcdCost = extraGcds + ((float)dot.Action.Recast100ms / area.Action.Recast100ms);
 		return plan.Gain(land) > potency * (area.Target.AffectedTargets?.Length ?? 0) * gcdCost;
 	}

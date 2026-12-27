@@ -271,7 +271,8 @@ public sealed partial class RDM_Reborn : RedMageRotation
 		{
 			if (HasManafication || HasEmbolden || ManaStacks == 3 || CanMagickedSwordplay || CanGrandImpact
 				|| ScorchPvE.CanUse(out _) || ResolutionPvE.CanUse(out _)
-				|| IsLastComboAction(ActionID.RipostePvE, ActionID.ZwerchhauPvE))
+				|| IsLastComboAction(ActionID.RipostePvE, ActionID.EnchantedRipostePvE, ActionID.EnchantedRipostePvE_45960,
+					ActionID.ZwerchhauPvE, ActionID.EnchantedZwerchhauPvE, ActionID.EnchantedZwerchhauPvE_45961))
 			{
 				// The burst waits for the heal only while the healers hold the party (A283).
 				if (HoldPartyHeal(true, "Red Mage burst combo"))
@@ -296,7 +297,8 @@ public sealed partial class RDM_Reborn : RedMageRotation
 		{
 			if (HasManafication || HasEmbolden || ManaStacks == 3 || CanMagickedSwordplay || CanGrandImpact
 				|| ScorchPvE.CanUse(out _) || ResolutionPvE.CanUse(out _)
-				|| IsLastComboAction(ActionID.RipostePvE, ActionID.ZwerchhauPvE))
+				|| IsLastComboAction(ActionID.RipostePvE, ActionID.EnchantedRipostePvE, ActionID.EnchantedRipostePvE_45960,
+					ActionID.ZwerchhauPvE, ActionID.EnchantedZwerchhauPvE, ActionID.EnchantedZwerchhauPvE_45961))
 			{
 				return base.RaiseGCD(out act);
 			}

@@ -1,6 +1,6 @@
 # RDM — Abhängigkeitsmatrix
 
-Erzeugt von `.github/scripts/audit/generate_action_matrix.py` am 2026-12-24; nicht von Hand bearbeiten. Methode und Grenzen: `docs/rotation-flow/14-action-dependency-matrix.md`.
+Erzeugt von `.github/scripts/audit/generate_action_matrix.py` am 2026-12-27; nicht von Hand bearbeiten. Methode und Grenzen: `docs/rotation-flow/14-action-dependency-matrix.md`.
 
 - Basisrotation: `RedMageRotation`
 - Rotation: `RotationSolver/Rotations/Magical/RedMage/RDM_Reborn.cs`
@@ -171,6 +171,10 @@ direkt: 45 · nur gelesen: 5 · über andere Aktion: 2
 | Grand Impact | Regel prüft | Enchanted Reprise |
 | Grand Impact | StatusNeed GrandImpactReady | Status GrandImpactReady |
 | Grand Impact | Regel prüft | Swiftcast |
+| Jolt | Regel sperrt vorher | Enchanted Riposte |
+| Jolt | Regel sperrt vorher | Enchanted Riposte |
+| Jolt | Regel sperrt vorher | Enchanted Zwerchhau |
+| Jolt | Regel sperrt vorher | Enchanted Zwerchhau |
 | Jolt | Regel sperrt vorher | Resolution |
 | Jolt | Regel sperrt vorher | Riposte |
 | Jolt | Regel sperrt vorher | Scorch |
@@ -179,11 +183,19 @@ direkt: 45 · nur gelesen: 5 · über andere Aktion: 2
 | Manafication | Regel prüft | Embolden |
 | Prefulgence | StatusNeed PrefulgenceReady | Status PrefulgenceReady |
 | Redoublement | ComboIds | Zwerchhau |
+| Resolution | Regel prüft | Enchanted Riposte |
+| Resolution | Regel prüft | Enchanted Riposte |
+| Resolution | Regel prüft | Enchanted Zwerchhau |
+| Resolution | Regel prüft | Enchanted Zwerchhau |
 | Resolution | Regel prüft | Riposte |
 | Resolution | ComboIds | Scorch |
 | Resolution | Regel prüft | Scorch |
 | Resolution | Regel prüft | Zwerchhau |
 | Scatter | Regel prüft | Impact |
+| Scorch | Regel prüft | Enchanted Riposte |
+| Scorch | Regel prüft | Enchanted Riposte |
+| Scorch | Regel prüft | Enchanted Zwerchhau |
+| Scorch | Regel prüft | Enchanted Zwerchhau |
 | Scorch | Regel prüft | Resolution |
 | Scorch | Regel prüft | Riposte |
 | Scorch | ComboIds | Verflare |
@@ -198,6 +210,10 @@ direkt: 45 · nur gelesen: 5 · über andere Aktion: 2
 | Swiftcast | Regel prüft | Verthunder III |
 | Swiftcast | Regel prüft | Verthunder |
 | Veraero | Regel prüft | Veraero III |
+| Vercure | Regel sperrt vorher | Enchanted Riposte |
+| Vercure | Regel sperrt vorher | Enchanted Riposte |
+| Vercure | Regel sperrt vorher | Enchanted Zwerchhau |
+| Vercure | Regel sperrt vorher | Enchanted Zwerchhau |
 | Vercure | Regel prüft | Jolt |
 | Vercure | Regel sperrt vorher | Resolution |
 | Vercure | Regel sperrt vorher | Riposte |
@@ -214,6 +230,10 @@ direkt: 45 · nur gelesen: 5 · über andere Aktion: 2
 | Verholy | ComboIds | Enchanted Redoublement |
 | Verholy | ComboIds | Enchanted Redoublement |
 | Verholy | ComboIds | Redoublement |
+| Verraise | Regel sperrt vorher | Enchanted Riposte |
+| Verraise | Regel sperrt vorher | Enchanted Riposte |
+| Verraise | Regel sperrt vorher | Enchanted Zwerchhau |
+| Verraise | Regel sperrt vorher | Enchanted Zwerchhau |
 | Verraise | StatusNeed Dualcast | Jolt |
 | Verraise | Regel sperrt vorher | Resolution |
 | Verraise | Regel sperrt vorher | Riposte |

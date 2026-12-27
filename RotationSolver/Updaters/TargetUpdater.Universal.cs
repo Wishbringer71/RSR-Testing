@@ -12,6 +12,7 @@ internal static partial class TargetUpdater
 	private static void UpdateAbsorbedDamage()
 	{
 		AbsorbedDamage.Update();
+		DotPlanner.WatchArrival();
 		Watcher.CloseEndedAreaSeries();
 	}
 

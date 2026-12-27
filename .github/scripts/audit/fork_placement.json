@@ -410,26 +410,6 @@
    "member": "private static uint _offByDeathTerritory;"
   },
   {
-   "file": "RotationSolver/Integrations/IPC/BMRInfo_IPCSubscriber.cs",
-   "member": "internal static readonly Func<float>? MaxCastTime;"
-  },
-  {
-   "file": "RotationSolver/Integrations/IPC/BMRInfo_IPCSubscriber.cs",
-   "member": "internal static readonly Func<bool>? IsMoveRequested;"
-  },
-  {
-   "file": "RotationSolver/Integrations/IPC/BMRInfo_IPCSubscriber.cs",
-   "member": "internal static readonly Func<float>? ForbiddenZonesNextActivation;"
-  },
-  {
-   "file": "RotationSolver/Integrations/IPC/BMRInfo_IPCSubscriber.cs",
-   "member": "internal static readonly Func<Vector3?>? NaviTargetPos;"
-  },
-  {
-   "file": "RotationSolver/Integrations/IPC/BMRInfo_IPCSubscriber.cs",
-   "member": "internal static readonly Func<float>? PlayerSpeed;"
-  },
-  {
    "file": "RotationSolver/Rotations/Duties/PhantomDefault.cs",
    "member": "private bool UseUtility(out IAction? act)"
   },

@@ -334,7 +334,9 @@ public sealed partial class DNC_Reborn : DancerRotation
 		}
 
 		// While the dance waits for the end of a pause, Last Dance would run out before the window (A1477).
-		if (DowntimeHold.HeldFor(TechnicalStepPvE) > 0f)
+		// The same while it waits for the finish of another dancer (A1581): Last Dance then falls into that buff.
+		if (DowntimeHold.HeldFor(TechnicalStepPvE) > 0f
+			|| (!TechnicalStepPvE.Cooldown.IsCoolingDown && AnotherTechnicalFinishOutlastsTheDance))
 		{
 			shouldUseLastDance = true;
 		}

@@ -366,7 +366,7 @@ public sealed partial class SCH_Reborn : ScholarRotation
 		}
 
 		// Otherwise we'll spend aether charges; we didn't burn it on the tank above so use excog based on oGCD heal toggle
-		if (!HasRecitation && !IsLastAbility(false, RecitationPvE) && ExcogitationPvE.CanUse(out act) && ExcogitationPvE.Target.Target?.GetForecastHealthRatio(true) < ExcogHeal
+		if (!HasRecitation && !IsLastAction(false, RecitationPvE) && ExcogitationPvE.CanUse(out act) && ExcogitationPvE.Target.Target?.GetForecastHealthRatio(true) < ExcogHeal
 			&& ExcogitationAsLastResort(out act))
 		{
 			return true;
@@ -500,7 +500,7 @@ public sealed partial class SCH_Reborn : ScholarRotation
 			return true;
 		}
 
-		if ((HasRecitation || !IsLastAbility(false, RecitationPvE)) && ExcogitationPvE.CanUse(out act))
+		if ((HasRecitation || !IsLastAction(false, RecitationPvE)) && ExcogitationPvE.CanUse(out act))
 		{
 			return true;
 		}

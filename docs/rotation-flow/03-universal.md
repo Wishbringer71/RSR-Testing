@@ -1175,7 +1175,7 @@ merklich schneller zu beenden; sie kostet Geld, und sie für einen gewöhnlichen
   - *Verworfen:* Angleichung als Kriterium (kein Savage- oder Extreme-Kampf von 7.x hat sie, wohl aber jeder Dungeon der
     ersten Stufe); allein die Mindeststufe (die gewöhnlichen Prüfungen der nächsten Stufe lägen darüber); „alle Extreme“
     (ältere sind leicht).
-  - *Nicht erfasst:* the Final Verse (Quantum) und der Gabelturm. Der erste nennt keine Mindeststufe, der zweite trägt die von
+  - *Nicht erfasst:* the Final Verse (Quantum) und der Fork-Turm (Forked Tower). Der erste nennt keine Mindeststufe, der zweite trägt die von
     Kreszentia (690); keine Angabe des Spiels zeigt dort die Schwierigkeit. Wer dort trinken will, stellt „überall“ ein.
   - Dungeons, Prüfungen und Raids der normalen Stufe, die offene Welt und die Trainingspuppe sind gewöhnliche Kämpfe: keine
     Tinktur. Upstreams Ausnahme für die Trainingspuppe unter „nur High-End" ist entfernt (A501) – auf ihr wird nichts
@@ -1612,7 +1612,7 @@ das Warten dort einen Einsatz, geht Aim. *Die Wirkdauer
   („Die Uhr für die Phantom-Angriffe der Jobs ohne eigenes Burstfenster“).
 - *SWOT:* Stärke: jeder Aim im Burst des eigenen Jobs, ohne Einsatz zu verlieren. Schwäche: Die Kampfzeit ist eine
   Vorhersage; fällt das Ziel früher, geht ein gehaltener Aim höchstens w s zu spät oder gar nicht. Chance: In langen
-  Gefechten und im Gabelturm, wo Gruppen-Buffs im Burst liegen, wächst der Zuschlag. Bedrohung: Eine Rotation, die nie
+  Gefechten und im Fork-Turm, wo Gruppen-Buffs im Burst liegen, wächst der Zuschlag. Bedrohung: Eine Rotation, die nie
   nach der Tinktur ruft (fremde Rotationen), lässt die Uhr leer; dann geht Aim, sobald er bereit ist.
 - *Falsifikation:* (1) Kein Defekt, weil beide am Pull beginnen? Nur, solange Aim nie aus dem vorigen Kampf nachläuft;
   in Kreszentia tut er das zwischen dicht folgenden Kämpfen. (2) Option falsch, weil der Burst-Zuschlag unbekannt ist?
@@ -1899,7 +1899,9 @@ Liste eingeschränkter DoTs. „Bald" heißt bei einem DoT mit Potenzangaben (`A
 Weißmagier, Astrologe, Gelehrter, Weiser, Schwarzmagier und Schnitter; beim Schnitter ist der Status Death's Design ohne
 Ticks, er erhöht nur dessen Schaden auf dem Ziel, Action 24378, xivapi v2, 16.12.2026) und an „Time DoT refreshes from DoT ticks and
 time to kill (Experimental)": auf dem letzten GCD, der keinen Tick des Ziels verliert, und gar nicht, wenn das Ziel
-stirbt, bevor der DoT mehr bringt als der Füller (`DotPlanner`, Tickuhr des Ziels aus `ActorControl` 0x605). Ab Werk
+stirbt, bevor der DoT mehr bringt als der Füller (`DotPlanner`, Tickuhr des Ziels aus `ActorControl` 0x605). Die Uhr liest nur
+die Ticks der Status, nicht die einer Bodenfläche, die einer eigenen folgen, und die Zeit von der Aktion bis zu ihrem Status misst RSR je Aktion (Dia 1,29 s; mit
+fest 0,6 s fehlte dem DoT im Modell bei jeder fünften Erneuerung ein Tick; Messung und Bilanz: Konzept 07, „Ein Einzel-HoT wird nach seinem letzten Tick erneuert“). Ab Werk
 an, anders als bei Upstream: Voreinstellung ist der Wert, der im Kampf sinnvoller ist, nicht das bisherige Verhalten,
 und neue Regeln werden getestet (seine Vorgabe vom 29.09.2026); einen Kampfgrund gegen „an“ gibt es nicht (A341). Sonst und bei den übrigen DoTs: in `Number of
 GCDs before the DOT/Status effect is reapplied` GCDs. Die Rangfolge davor bleibt ebenfalls: ein Befehl, die
@@ -4186,10 +4188,20 @@ Zeile schreibt. Welche Zeilen eine Regel schreibt, steht in ihrem Konzept (die A
     für PvP hätte keinen technischen Grund (A755): Der Server antwortet in PvP mit
     demselben Paket samt Sperre, und weder BossModReborn noch XivAlexander oder NoClippy unterscheiden PvP. Im Kampf
     ist in PvP nach jeder Sofortaktion die nächste Aktion um den gekürzten Netzrest früher frei, wie in PvE.
+  - *Mudras behalten die Sperre ihrer Anfrage.* Bei Ten, Chi und Jin übernimmt der Client die Sperre aus dem Paket des Servers nicht, außer das Paket erzwingt sie (`ForceAnimationLock`); so
+    behandeln es BossModReborn (`ExpectAnimationLockUpdate`, Stand 2851935a9 vom 26.12.2026) und Upstream seit 595a79609 – Werkzeugquellen, am Client nicht nachgemessen. Dort gibt es nichts zu kürzen, und
+    die Paketprüfung (*Andere Werkzeuge*) läse den Unterschied zwischen Paket und Spiel als Schnitt eines fremden Werkzeugs: Die Verkürzung ruhte für einen Ninja nach dem ersten Mudra im ganzen
+    Gebiet. RSR zählt die Antwort eines Mudras deshalb nur für die Buchführung der Anfragen ohne Antwort; Verzögerung, Schnitt und Rest misst es an ihm nicht. *Im Kampf:* Ein Ninja behält die
+    Verkürzung über das ganze Gebiet, und ein Mudra folgt dem vorigen im Takt des Spiels. *Prüfgrad:* am Code hergeleitet; in den Mitschnitten vom 02. bis 25.12.2026 steht kein eigenes Mudra.
 - *Verzug durch die Bildrate* („Remove framerate-induced cooldown delay“, ab Werk an): Löst das Spiel eine eingereihte
   Aktion erst einen Frame nach dem Ende von Sperre oder Abklingzeit aus, schreibt RSR den Überhang der nächsten
   Abklingzeit und Sperre gut. Gutgeschrieben wird höchstens eine mittlere Frame-Zeit des Gebiets. Das Verfahren stammt
   von BossModReborn, ohne dessen feste Obergrenze von 100 ms. Ein Ruckler darüber hinaus wird nicht gutgeschrieben (A1462):
+  - *Zeitmaß:* die Frame-Zeit mal dem Zeitfaktor des Spiels (`GameSpeedMultiplier`), die Zeit, in der das Spiel selbst Sperre und Abklingzeit herunterzählt (BossModReborn und Upstream seit 595a79609). RSRs
+    mittlere Frame-Zeit, die Obergrenze der Gutschrift und der Schritt des Reglers, zählt im selben Maß. Wann der Faktor von 1 abweicht, ist unbelegt.
+  - *Restzeit der eingereihten Aktion:* aus der Abklingzeitgruppe der Aktion, auf die das Spiel den Knopf gerade umstellt; bei Ladungen die Zeit bis zur ersten Ladung, gerechnet mit der Ladungszahl auf
+    Stufe 100, weil die Abklingzeit des Spiels die auf niedriger Stufe fehlenden Ladungen mitzählt. Mit der Ladungszahl der eigenen Stufe galt eine Aktion mit dort nur einer Ladung als nie bereit, und ihre
+    Gutschrift fiel in heruntergestuften Inhalten aus (Upstream 595a79609).
   - *Was es kostet:* Sein nächster GCD käme mit der ganzen Gutschrift um den Rest des Rucklers früher, bei 80 ms und 60
     Bildern je Sekunde um 63 ms. Unter 3.838 eigenen GCDs in gleichmäßiger Folge (27 Mitschnitte) kamen 16 um 70 bis 200 ms
     später als ihr Takt, Ruckler und alle anderen Ursachen zusammen; der Verlust liegt damit im Mittel unter 1 ms je GCD
@@ -4201,7 +4213,8 @@ Zeile schreibt. Welche Zeilen eine Regel schreibt, steht in ihrem Konzept (die A
     einen Gewinn dieser Größe nur eine Fehlerquelle ist.
   Es gilt wie die Verkürzung in PvE und PvP.
 - *Webregel* (`ActionHelper.AbilityClipWindow`, `AbilityWindowFor`): Eine Fähigkeit beginnt nur, wenn ihre Sperre samt
-  erwartetem Rest endet, bevor der GCD frei wird.
+  erwartetem Rest endet, bevor der GCD frei wird. True North fragt dasselbe Fenster ein zweites Mal selbst (A1593; bis dahin fest
+  0,63 s): Der Knopf bleibt so auch zu, solange kein GCD läuft, außer im Countdown.
   - Der erwartete Rest ist das, was der aktuelle Schnitt von den Verzögerungen des Gebiets übrig lässt, als Mittel plus
     mittlere Abweichung. Kürzt ein anderes Werkzeug, ist es der gemessene Rest nach allen Werkzeugen.
   - *Welche Sperre zählt* (A1463): die eigene der Fähigkeit, sobald der Server sie einmal gegeben hat; bis dahin, und wo
@@ -5545,6 +5558,26 @@ party member in danger before an announced hit and no other party mitigation is 
     Umbenennung ein und träfe jeden Zauber. (2) *Option falsch, 0 s war die sichere Seite:* Die Grenze schützt vor einem Zauber,
     den BossMods Weg abbräche; ohne Aussage entscheidet RSRs eigene Erkennung wie ohne BossMod. (3) *Ausgeliefert, und nichts
     ändert sich:* richtig, solange beide Funktionen da sind.
+- *Schnittstelle unter neuem Namen* (A1593): BossModReborn benennt nach 7.5.8.39 jede seiner Funktionen um, von `BossMod.…` in
+  `BossModReborn.…` (2d5577afa vom 26.12.2026, auf seinem Hauptzweig, am 27.12.2026 in keiner veröffentlichten Fassung), damit sie sich nicht
+  mehr mit dem ursprünglichen BossMod überschneiden. Was RSR liest, bleibt unter dem neuen Namen mit gleicher Bedeutung; nur die
+  Voreinstellungen entfallen („Bewegung über BossMods Voreinstellungen“).
+  - *Im Kampf ohne Anpassung:* RSR verlöre mit der nächsten Fassung alle Vorhersagen auf einmal: Raidwides und Tankbuster erst ab ihrem
+    Wirkbalken, keine Prüfung der Landepunkte, kein Halt vor Pyretic, kein Plan, keine Gattungen im Crucible. Zu sehen wäre nichts, weil
+    „keine Aussage“ aussieht wie ein ruhiger Kampf.
+  - *Was gilt:* RSR fragt je Bild, unter welchem der beiden Namen BossModReborn antwortet, und bindet alle Funktionen und das Ereignis des
+    Plans neu, sobald der andere antwortet (`BossModIpc`). Antworten beide, gilt der neue Name: Unter dem alten kann das ursprüngliche BossMod
+    antworten. Antwortet keiner, bleibt der letzte.
+  - *Optionen:* (0) Nichts tun, bis Upstream den Namen ändert: Bis dahin fehlen die Vorhersagen. (A) Nur den neuen Namen binden: Sie fehlen
+    heute, mit 7.5.8.39. (B) Den Namen einmal beim Laden wählen: Dalamud erneuert Plugins auch in der laufenden Sitzung, und RSR bliebe bis zu
+    seinem nächsten Laden ohne Vorhersage. (C) Je Bild prüfen, bei Wechsel neu binden: Kosten zwei Abfragen je Bild. Es gilt (C).
+  - *Funktionen gegen den Hauptzweig* (`check_bmr_contract.py`): Jede Funktion, die RSR bindet, muss dort angemeldet sein, unter einem der
+    beiden Namen. Ausgenommen sind nur die Voreinstellungen, die es dort nicht mehr gibt. *Wogegen:* Benennt BossModReborn eine Funktion um,
+    fällt ihre Vorhersage still aus, für jeden Job in jedem Kampf mit Modul. *Aufwand:* ein Abruf je Prüflauf im vorhandenen Skript.
+  - *Falsifikation:* (1) *Kein Defekt:* mit 7.5.8.39 keiner, mit der nächsten Fassung alle Funktionen; am Quelltext beider Fassungen belegt.
+    (2) *Option falsch, die neue Fassung kann noch anders heißen:* Dann antwortet keiner der beiden Namen, wie ohne Anpassung;
+    `check_bmr_contract.py` hält Namen und Funktionen gegen den Hauptzweig und meldet es vor der Veröffentlichung. (3) *Ausgeliefert, und nichts
+    ändert sich:* richtig, solange BossModReborn 7.5.8.39 oder älter läuft.
 - *Spurzeilen:* je Freigabe eine (Grund, Aktion, Restzeit, Ort sicher), und je Episode eine, ob die Figur ging, während die
   Sperre hielt und BossMod gehen wollte – zugleich die Messung, nach der sich der Kanalbeginn richtet.
 
@@ -5844,6 +5877,14 @@ gilt die KI ab ihrem ersten Ziel im Kampf bis zu seinem Ende als gehend, für be
 (`BossModMove`, A990). Grund: Sonst öffnete die Positional-Bewegung in jeder solchen Lücke und schlösse 20 bis 50 ms
 später wieder (seine Spur vom 23.11.2026, 17:37:20). Preis: Schaltet er sie mitten im Kampf ab, bewegt RSR erst im
 nächsten.
+
+**BossModReborn nach 7.5.8.39: keine Voreinstellungen mehr** (2d5577afa vom 26.12.2026, noch nicht veröffentlicht; A1593).
+BossMod ersetzt sie durch Einstellungen seiner KI (`AIConfig`) und streicht alle Funktionen `Presets.…`. Mit dieser Fassung gehen beide
+Bewegungen nicht über RSRs Voreinstellung: Die Positional-Bewegung bleibt aus, und zur Heilung eines tödlichen Zählers führt BossMod nur,
+wenn du seine KI selbst eingeschaltet hast (RSR stellt sie dann wie bisher auf volle Bewegung). RSR fragt die gestrichenen Funktionen dort
+nicht ab und schreibt den Grund in die Spur. Der neue Weg – KI ein- und ausschalten, Bewegungsart und Seite für die Dauer des Fensters
+setzen – steht im TODO, „Bewegung über BossMods KI-Einstellungen“. Die Überschreibung der Bewegungsart gehört dort jedem Plugin
+einzeln: RSR nimmt seine zurück, und die eines anderen Plugins gilt wieder, statt dass RSR sie nachstellt.
 
 **BossModReborn ab 7.5.8.16: Voreinstellungen laufen über die KI** (6489ec632, veröffentlicht 12.12.2026; A1054).
 - *Was sich in BossMod änderte:*
@@ -6693,7 +6734,7 @@ seinen Mitschnitten und im Spiel zum Teil. Beobachtet ist am Tödlichen Strahl d
   Ginge die Aktion, liefe sie mit der Richtung auf das Auge. Preis: Ein eigener Druck auf den Wirkenden geht in diesem
   Zeitraum nicht; die Spur sagt es einmal je Blick („gaze: refused …“, mit dem Blick, der die Richtung nimmt, auch
   einem, der nur noch sperrt). Legt das Spiel RSRs Druck in die Warteschlange und weist RSR ihn bei der Ausführung ab,
-  zählt RSR ihn trotzdem als gedrückt (T5; TODO, „Blickwache: Annahmen T3 und T5 ohne Vorhersage“); da die Sperre der
+  zählt RSR ihn trotzdem als gedrückt; da die Sperre der
   Ziele dieselben Blicke zählt, geschieht das nur, wenn sich die Lage zwischen Druck und Ausführung ändert. Mit
   „Turn away from gaze attacks“ aus und ohne gemessenen Vorlauf weist RSR nichts ab.
 - *Rand der Messung* (B4; A809): RSR wählt seine Richtung mit 1° Abstand zur Grenze von 45°. Gemessen: der letzte
@@ -6805,20 +6846,29 @@ seinen Mitschnitten und im Spiel zum Teil. Beobachtet ist am Tödlichen Strahl d
   und sein Preis ist Sperre in genau dieser Lage. Er bleibt, weil er im Stand nichts kostet; zeigt keine Aufnahme einen
   Treffer in Bewegung, ist er ein Kandidat zum Rückbau (TODO, „Blickwache: Abstand aus Bewegung ohne Beobachtung“).
 
-*Tragende Annahmen, je mit dem Lauf, der sie prüft* (ohne Vorhersage: TODO,
-„Blickwache: Annahmen T3 und T5 ohne Vorhersage“):
+*Tragende Annahmen, je mit dem Lauf, der sie prüft:*
 
 | Nr. | Annahme | Beleg | Lauf | Vorhersage |
 |---|---|---|---|---|
 | T1 | Der Server liest die Richtung bei der Auflösung, eine Aktion hält ihre Richtung eine Weile | zwei Fälle, 11. und 13.11. | Angra Mainyu | `gaze-3499-landed-model` |
 | T2 | Der Blickkegel ist 45° | gemessen an #3499, #44355 | jeder Blick | dieselbe |
-| T3 | Aktionskegel 45°, Zauber 75° | BossModReborn, empirisch | jede Drehung beim Auslösen | – |
+| T3 | Aktionskegel 45°, laufender Zauber 75° | BossModReborn, empirisch; der Aktionskegel gemessen (unter der Tabelle) | jede Drehung beim Auslösen | unter der Tabelle |
 | T4 | Die Drehung über `AutoFaceTargetPosition` sieht der Server sofort | unbelegt | Angra Mainyu | `gaze-3499-avoided` |
-| T5 | Jede ausgeführte Aktion läuft durch `UseActionLocation` | Code, Schluss | jede Aktion aus der Warteschlange | – |
+| T5 | Jede ausgeführte Aktion läuft durch `UseActionLocation` | FFXIVClientStructs 8de5337f, Kommentar zu `UseActionLocation`: gerufen für alle Aktionen | jede Aktion aus der Warteschlange | `actions-pass-the-hook` |
 | T6 | Das Auge liegt am Wirkenden, außer bei Bodenzielen | Paketort (Zeile 263) = Wirkender | jeder Blick | `gaze-3499-landed-model` |
 | T7 | Ein nicht gelisteter Blick mit `VFX` 25 ist normal | von 60 gelisteten (Liste 8ad17f97f, 14.11.2026): 57 normal, 1 umgekehrt, 2 unsicher | Pilgers Pfad, Destrudo | `gaze-no-hit-after-turn` |
 | T8 | Das Auge eines Markers ist der Wirkende, dessen Wirken mit ihm endet; der Blick fällt mit dessen Balken | Auge an 63 Trägern gemessen, Zeitpunkt aus zwei Treffern geschlossen | Windurst | `gaze-marker-by-the-bar` |
 | T9 | Der Fehlschlag steht im Paket des Blicks | gemessen an #3499 | jeder Blick | `gaze-no-hit-after-turn` |
+
+- *T3, gemessen (A1575):* In vier Lagen drehte RSR beim Auslösen, und der Server begann den Zauber: 5°, 20°, 37° und 44° neben
+  dem Ziel (Blendga, Steinga, Schlummer, Blendga; Spuren und ACT-Mitschnitte vom 06., 16. und 24.12.2026). Der Aktionskegel
+  trägt also bis an seinen Rand. Der Kegel eines laufenden Zaubers ist nicht beobachtet: Keine Drehung in den Spuren fiel in
+  einen. Ist er enger, bricht der Zauber ab; das kostet einen GCD und dreht niemanden in den Blick. *Vorhersage:* Auf eine
+  Spurzeile „gaze: turned … away from“ ohne „for an action“ während eines Zaubers folgt im ACT-Mitschnitt dessen Landung,
+  nicht Zeile 23 mit „Cancelled“.
+- *T5, Messweg:* Die Antwort des Servers nennt die Nummer der Anfrage. RSR zählt je Kampf die beantworteten Nummern, die es
+  im Haken nie gesehen hat; die Kampfzeile „action timing over the fight“ endet mit dieser Zahl. Steht dort nicht 0, führt
+  das Spiel Aktionen am Haken vorbei aus, und die Blickwache hält sie nicht.
 
 ## Blickrichtung halten vor einem Zwangsmarsch
 
@@ -7036,7 +7086,7 @@ spielgeschehen reagieren und sich im kampf anpassen“. *Einordnung:* Vorgabe (F
 | ebenso | Eine Fläche zählt nur Gegner, die den Treffer erleben | „K5 – Mehrere Ziele: wer noch lebt, wenn der Treffer ankommt“ | 19 Mitschnitte vom 19.11.2026 | Holy-Würfe mit weniger als drei Getroffenen nach einem Tod in den 3 s davor (*Vorhersage* dort) |
 | ebenso | Was ein Job zwischen zwei Rudeln und für ein Fenster vorbereiten kann, nutzt seine Rotation | „K6 – Aufbauende Abläufe je Job“ | Wirktexte aller Jobs (A978) | je Job bei ihm in Konzept 01 |
 | ebenso (A380, A733) | Ein Kanal, den eine weitere Aktion beendet, endet nicht durch RSRs nächste Aktion, solange er nützt; ein Sicherheitsweg und seine Folgeaktion gehen durch | „Kanäle halten, solange sie nützen“ | Wirktexte der Kanäle | Spurzeile `DefenseTrace.log` am Ende des Kanals (Dauer, letzte Aktion, Bewegung) |
-| Einstellungstext „Number of GCDs before the DOT/Status effect is reapplied" (A166) | Ein Verbraucher mit Statusbedingung geht, solange sein Status bis zum Losgehen liegt | „Die Statusbedingung: Der Status muss bis zum Losgehen liegen“ | Review A166, A167 | ACT-Mitschnitt: Zeile 30 (Status ab) vor der Zeile 21 eines Verbrauchers, der den Status braucht |
+| Einstellungstext „GCDs left on the DoT or status when it is reapplied" (A166) | Ein Verbraucher mit Statusbedingung geht, solange sein Status bis zum Losgehen liegt | „Die Statusbedingung: Der Status muss bis zum Losgehen liegen“ | Review A166, A167 | ACT-Mitschnitt: Zeile 30 (Status ab) vor der Zeile 21 eines Verbrauchers, der den Status braucht |
 | ebenso | Ein wartender Verbraucher fällt in der letzten Gelegenheit vor dem Ende seines Fensters | „Rückfälle vor Ablauf“ | Rechnung aus GCD-Restzeit, GCD-Länge und Wirkzeit | ACT-Mitschnitt: Zeile 30 eines Fensters (etwa Hypercharged beim Maschinisten) ohne die Zeile 21 seines Verbrauchers davor |
 | ebenso (A413) | Die letzte Waffenfertigkeit auf einem Ziel ist erkannt, wenn die nächste erst nach seinem Tod oder dem Beginn einer vorhergesagten Pause beginnen könnte | „Der letzte Schlag auf ein Ziel“ | `GetCorrectedTTK`, Zeitleiste von BossModReborn | ACT-Mitschnitt: beim Monk die letzte eigene Zeile 21 auf ein Ziel vor dessen Zeile 25, ob es Six-sided Star war, und ob danach noch eine Waffenfertigkeit auf es fiel |
 | ebenso (A591) | Eine Aktion mit Laufzeit fällt nur, solange die Gruppe sie überlebt | „Das Ende der Gruppe“ | Rechnung gegen den Mittelwert (Boss und vier Adds: 64 s statt 300 s) | ACT-Mitschnitt: Zeile 21 einer Aktion mit Laufzeit und die Zeile 25 des letzten Gegners der Gruppe; Abstand gegen die Laufzeit |
@@ -7259,7 +7309,7 @@ an ist: ab Werk an und ohne Schalter in der Oberfläche, eine abgeleitete Rotati
 Schalter gehört zur öffentlichen Schnittstelle des Pakets und steht wie bei Upstream (A434).
 
 **Warum so:** Eine solche Aktion ist nicht gesperrt, sobald ihr Status in `StatusRefreshGcdCount` GCDs (ab Werk 2, rund
-5 s) endet (A166). Die Einstellung heißt in der Oberfläche „Number of GCDs before the DOT/Status effect is reapplied"
+5 s; bei Gruppen-Schadensbuffs 0) endet (A166). Die Einstellung heißt in der Oberfläche „GCDs left on the DoT or status when it is reapplied"
 und erscheint nur bei Aktionen, die einen Status vergeben; ihr Text bindet, und er spricht vom Erneuern, nicht vom
 Verbrauchen. Eingeführt hatte die Verwendung auf der Bedarfsseite Upstream-Commit `dc067e0d3` (April 2025,
 „for better status determination"); vorher lag die Grenze bei 0. Im Kampf war damit jeder Proc-Verbraucher aller Jobs in
@@ -7286,6 +7336,73 @@ Horizont wie bei jedem anderen Ziel (`StatusRefreshGcdCount`) und dieselbe Oberg
 - *Nur der gegebene Status zählt, nicht der verlangte:* `TargetStatusNeed` beschreibt, was ein fremdes Ziel tragen soll; nennt eine Rotation dich, hat sie das
   schon entschieden (PvP-Aquaveil, The Warden's Paean).
 - *Wer erneuern will,* sagt es mit `skipStatusProvideCheck`, wie der Tankbuster-Plan.
+
+### Die Sperre bis zur Ankunft des Status endet mit der nächsten Aktion
+
+**Stufe „alle“** (A1593): Zwischen dem Druck einer Fähigkeit und ihrem Status vergeht ein Augenblick, in dem die Statusprüfung noch nichts sieht.
+Eine Rotation überbrückt ihn mit der Frage, ob die Fähigkeit die letzte *Aktion* war (`IsLastAction`). Der nächste GCD beendet die
+Brücke, und dann entscheidet der Status selbst.
+- *Warum nicht die letzte Fähigkeit* (`IsLastAbility`): GCDs ändern sie nicht. Die Sperre hielte über den ganzen Status hinaus, bis
+  irgendeine andere Fähigkeit fällt. Im Kampf: Die zweite Ladung True North, Lightspeed, Oblation oder Aurora bliebe nach Ablauf der ersten
+  liegen, ebenso Retrace nach Ley Lines; die Rettungsheilung mit Excogitation bliebe aus, obwohl ein GCD Recitation verbraucht hat; und als Brücke gelesen
+  (Neutral Sect, große Minderung vor Schutzwall) gälte ein Status als vorhanden, der längst abgelaufen ist: eine Barriere ohne Neutral Sect,
+  ein Tankbuster ohne Schutzwall. Upstream hat dieselbe Sperre bei Life Surge so berichtigt (7.5.8.31 bis 7.5.8.33).
+- *Gegenthese: Der Status kommt erst nach dem nächsten GCD, und die Ladung geht doppelt.* Gemessen an 14 seiner Mitschnitte (Dezember 2026,
+  Zeit von der Wirkung bis zum Status): True North, Lightspeed und Recitation im Median 0,0 s; Ley Lines samt Circle of Power 0,5 s; Neutral
+  Sect, Aurora und die großen Minderungen der vier Tanks 0,5 bis 0,7 s; Oblation als längste 0,8 s. Nach dem GCD, der die Brücke beendet, kann
+  die nächste Fähigkeit erst nach zwei Ausführungssperren fallen (je rund 0,6 s), also nach dem Status. Hält nicht.
+- *Ausgenommen:* die Lieder des Barden: Das laufende Lied steht in der Anzeige, und bis zu seinem Ablauf ist fast immer eine andere
+  Fähigkeit gefallen. Dazu Paarungen, die auf genau die vorige Fähigkeit folgen sollen (Mönch: Riddle of Fire nach Brotherhood oder
+  Perfect Balance; Paladin: Requiescat nach Fight or Flight; Blaumagier: die Ladungen von Surpanakha hintereinander).
+
+### Ein Gruppen-Schadensbuff wartet, bis der laufende ganz abgelaufen ist
+
+**Stufe „alle“.** Legen zwei Spieler denselben Schadensbuff auf die Gruppe oder den Gegner, ersetzt der zweite den ersten; die Restzeit des ersten
+ist verloren. Seine Vorgabe (25.12.2026): „jede einzelne überschnittene sekunde ist eine zuviel“. RSR drückt einen solchen Buff deshalb erst,
+wenn der eines anderen auf null steht. Der allgemeine Vorlauf von `StatusRefreshGcdCount` = 2 GCDs (höchstens 5 s bei 2,5 s GCD) gilt hier nicht.
+
+| Vorgabe | prüfbares Kriterium | Messweg |
+|---|---|---|
+| Keine überschnittene Sekunde bei Gleißender Schein und jedem gleichartigen Buff (seine Vorgabe; die Ausdehnung auf alle Jobs folgt aus „Universell zuerst“) | Beim Druck von RSR hat derselbe Buff eines anderen keine Restzeit und ist nicht unterwegs | `DefenseTrace.log`, Zeile „own group buff: …“; ACT, Zeilen 21/22 und 26 |
+
+- *Für welche Aktionen:* Der gegebene Status erhöht nach seinem Text den Schaden der Gruppe oder den erlittenen des Gegners, die Aktion prüft auch fremde
+  Status (`StatusFromSelf = false`), und sie ist kein GCD. Das sind Searing Light, Arcane Circle, Brotherhood, Battle Litany, Battle Voice, Radiant
+  Finale, Divination, Embolden, Starry Muse, Chain Stratagem, Mug und Dokumori, dazu in Sonderinhalten Aktionen wie Mesmerize. Gelesen
+  wird der englische Statustext (`RaisesDamageDealt`, `RaisesDamageTaken`), keine Liste.
+- *Als Voreinstellung, nicht als feste Sperre:* Der Schieber „GCDs left on the DoT or status when it is reapplied“ bindet nach seinem Text. Die Voreinstellung
+  dieser Aktionen ist 0, der Schieber beginnt bei 0. Wer seinen Wert nie verändert hat, bekommt die neue; ein eigener Wert bleibt.
+- *Was unterwegs ist, zählt schon:* Der Einsatz eines anderen erreicht den Client als Aktion, der Status steht erst 0,8 bis 2,0 s später in der Liste (Median 1,3 s,
+  3.105 Empfänger in zehn Mitschnitten vom Dezember 2026). RSR merkt sich deshalb je Ziel und Status, was eine fremde Aktion gerade gelegt hat, für einen GCD
+  (`ArrivingStatuses`). Das gilt für *jede* Aktion mit `StatusFromSelf = false`, auch für Minderungen: Zwei Barden legen sonst Troubadour übereinander, und
+  dem nächsten Treffer fehlt eine.
+- *Nur diese Sperre liest es.* `HasStatus` und `StatusTime` sehen den ankommenden Status nicht: Sonst fiele etwa Necrotize, bevor der Buff wirkt.
+- *Embolden und Starry Muse:* Beide nannten den Status, den die anderen tragen, nicht (Embolden 1297, der Wirkende trägt 1239; Starry Muse 3685). Der Buff eines zweiten Rotmagiers
+  oder Piktomanten war für RSR unsichtbar und wurde in voller Länge überschrieben. Beide stehen jetzt in `StatusProvide`.
+- *Technical Step:* Der Buff kommt erst mit dem Finale, 5,5 s nach dem Druck („Der Tanz“ unter K1). Der Tanz beginnt, wenn ein fremdes Technical
+  Finish spätestens mit seinem Ende abläuft, und nicht, solange ein anderes Mitglied Technical Step tanzt oder sein Finale unterwegs ist. Solange der Tanz wartet, hält RSR Last Dance
+  nicht zurück: Er liefe sonst aus und fällt so in den fremden Buff. Standard Finish betrifft es nicht:
+  Es erreicht nur den Tänzer und seinen Partner und wird im Takt erneuert.
+- *Minderungen und Barrieren behalten den Vorlauf:* In einer Lücke kann der Treffer fallen, und Sicherheit geht vor Schaden.
+- *GCDs behalten ihn:* Sie halten ihren Status dauernd; Warten risse dort eine Lücke.
+- *Tastendruck von Hand:* geht ohne diese Sperre, weil der Spieler ihn will.
+
+**Bilanz.** *Stärken:* Die Buffs folgen ohne Überschneidung aufeinander, getrennt nur durch die 0,8 bis 2,0 s bis zur Ankunft; drei um 30 s versetzte Beschwörer decken 50 statt 42 % der Zeit und 52 statt 44 % des eigenen
+Schadens (`searing_light_coverage.py`). *Schwächen:* Der zweite Buff kommt bis zu 5 s später, der eigene Takt rückt mit. Bei zwei bis vier
+Beschwörern kostet das in keiner gerechneten Lage etwas; bei fünf, die um 10 s versetzt sind, 6 Punkte des eigenen Schadens, bei 20 bis 60 s Versatz bringt es
+10 bis 11. *Chancen:* Dieselbe Regel bei zwei Spielern mit diesem Build verteilt die Einsätze von selbst. *Bedrohungen:* Drücken beide, bevor die Aktion des
+anderen sie erreicht, geht eine Ladung verloren; das trägt nur die Laufzeit über den Server. Ein Status, der angekündigt war und nicht haftet, kostet höchstens einen GCD Warten.
+
+**Verworfen:** (0) *Vorlauf von zwei GCDs lassen* – verliert je Einsatz bis zu 5 s Buff, genau seine Meldung. (a) *Vorlauf um die Laufzeit des Status (0,8 s)* – füllte die Lücke zwischen
+Druck und Wirkung, überschneidet aber, sobald der Status schneller ankommt. (b) *Feste Sperre am Schieber vorbei* – sein Text verspricht die Wahl. (c) *Eine Liste der
+Buffs* – veraltet mit jedem Patch. (d) *Den ankommenden Status in `ApplyStatus` eintragen* – jede Frage „steht der Buff?“ sähe ihn vor seiner Wirkung. (e) *Warten auch auf andere, nicht gleiche Buffs* – die stapeln und sollen
+zusammenfallen. (f) *Vorrang für einen der beiden, falls sie im selben Augenblick drücken* – das kam in 2 von 23 Paaren vor; der Nachrangige verschöbe seinen Buff aber jedes Mal um einen Einschiebeplatz oder GCD, und wer versetzt drückt, träfe sich dann neu.
+
+**Falsifikation.** *Kein Defekt?* Widerlegt durch seine Beobachtung: Der zweite Buff kam rund 5 s vor dem Ende des ersten, genau an der Grenze des Vorlaufs. *Option falsch?* Dass Warten die Ladung verschenkt,
+widerlegt das Modell bis vier Beschwörer. *Ausgeliefert, und nichts ändert sich?* Gespeicherte Einstellungen tragen den alten Wert 2; ohne Übernahme der neuen Voreinstellung bliebe er stehen. `BaseAction.Config` zieht jeden Wert nach, der
+der früheren Voreinstellung gleicht.
+
+**Tragende Annahme:** Der zweite gleiche Buff ersetzt den ersten. Für Searing Light ist das belegt: In seinem Mitschnitt vom 25.12.2026 endete der Buff des ersten Beschwörers viermal im
+selben Augenblick, in dem der zweite wirkte, mit bis zu 18 s Rest. Für die übrigen folgt es aus derselben Bauart [Schätzung: ein Status gleicher Id steht je Träger einmal]. Stapelte einer, kostete das Warten bis zu 20 s Buff. Lauf: ACT-Mitschnitt mit zwei gleichen anderen Jobs.
 
 ### Rückfälle vor Ablauf
 
@@ -7354,6 +7471,8 @@ nicht auf dem Gegner landet, der als Erster fällt.
   Abklingzeit für ein Drittel der Wirkung. In seiner Konfiguration vom 16.12.2026 stehen genau diese Aktionen auf 0,
   jede andere auf ihrem Vorgabewert. Die Vorgabe der Rotation gilt jetzt auch hier; DoTs tragen keine Schwelle (0) und
   bleiben, wie sie sind.
+- **Für jeden Gruppen-Schadensbuff** (A1584). Searing Light und Starry Muse trugen als einzige selbständig gedrückte keine Schwelle und fielen auf Gegner, die vor dem ersten verstärkten Treffer lagen. Beide haben jetzt die 10 s der übrigen: die Hälfte ihrer 20 s. Radiant Finale trägt absichtlich keine: Es folgt Battle Voice, das
+  die Schwelle hat, und eine eigene risse die Folge auseinander, wenn die Restzeit zwischen beiden darunter sinkt.
 - **Nicht am letzten Boss.** Am Boss einer Prüfung oder eines Raids für acht und am letzten Boss eines Dungeons folgt
   kein Kampf, für den es etwas aufzuheben gäbe; gegen den Enrage zählt jeder Treffer. Mit der Schwelle ab Werk geht jede
   Aktion mit Abklingzeit dort bis zum letzten GCD (`DataCenter.NoFightFollowsInThisDuty`: Inhaltsart Prüfung oder Raid, kein
@@ -7372,7 +7491,8 @@ nicht auf dem Gegner landet, der als Erster fällt.
 - **Gespeicherte Werte:** Eine Einstellung merkt sich die Vorgabe, aus der sie stammt. Ändert sich die Vorgabe, folgt der
   Wert nur, wenn er noch der alten Vorgabe entspricht; einen selbst gewählten überschreibt sie nicht. Das gilt für die
   Schwelle, die Zielzahl und die Auffrischung gleich. Eine Schwelle 0 aus der Zeit der Nullung wird einmal zur Vorgabe:
-  Ob der Spieler sie wollte, ist ihr nicht anzusehen, und sie war bei jedem 0.
+  Ob der Spieler sie wollte, ist ihr nicht anzusehen, und sie war bei jedem 0. Bekommt eine Aktion erst später eine Schwelle
+  (Searing Light, Starry Muse), nennt sie ihre frühere Vorgabe (`TimeToKillBefore`): Eine Einstellung ohne Vermerk – ein Job, der seit der Einführung des Vermerks nicht geladen war – gilt dann als diese und übernimmt die Schwelle (A1584).
 - *Optionen:* (0) Nullvariante: der Debuff verfällt auf jedem fallenden Rudel. (1) Nullung streichen, sonst nichts:
   verworfen, weil die sechs Debuffs dann am Ende eines Raids fehlten, wo sie bisher gingen. (2) Gewählt. (3) Die Sperre
   in jeder Rotation einzeln: verworfen, eine Regel für alle Jobs gehört an eine Stelle.
@@ -7384,6 +7504,10 @@ nicht auf dem Gegner landet, der als Erster fällt.
   Schwelle; Upstream setzte sie dort danach selbst. (2) *Option falsch, der Debuff geht zu selten:* Zu Beginn eines Pulls
   ist die Restzeit unbekannt und sperrt nichts; über 10 s sperrt sie nichts. (3) *Ausgeliefert, und nichts ändert sich:*
   Ohne die Übernahme bliebe die gespeicherte 0 stehen; deshalb wird sie einmal ersetzt.
+
+**„Bereit in n Sekunden“ zählt ab jetzt oder ab dem nächsten GCD** (A1584). `WillHaveOneCharge(n)` antwortet ab dem nächsten GCD: Die Fähigkeit ist bereit, wenn ihre Restzeit höchstens n und den Rest des laufenden GCDs beträgt. Eine Spanne, die selbst ab jetzt zählt – der Rest des GCDs, ein laufender Status, die Zeit bis zu einem
+Treffer –, fragt `ReadyWithin(n)`; sonst zählt der Rest des GCDs doppelt, und die Antwort ist bis zu 2,5 s zu günstig. Betroffen waren: der Platz vor der Demi (Beschwörer), die Unverwundbarkeit und jede angekündigte Abwehr, die bis zum letzten GCD vor dem Tankbuster zurück sein muss, der Fernangriff des Tanks, der auf Provoke wartet,
+Kassatsu, das auf Trick Attack wartet, und der Gruppen-HoT, der eine Reinigung ersetzt.
 
 **Die korrigierte Restzeit der Gruppe** (A1228). Kurz vor dem Fall ist die Restzeit der Gruppe zu lang: Die Rate ist eine
 Gerade über die LP-Anteile der letzten 30 s und trägt die langsameren Abschnitte davor – Wirkphasen des Bosses, Phasen ohne

@@ -96,7 +96,7 @@ public sealed partial class NIN_Reborn : NinjaRotation
 	private bool HoldEnhancedKassatsu => !IsExecutingMudra && !_sawActiveNinjutsu
 		&& TrickComes
 		&& !StatusHelper.PlayerWillStatusEndGCD(2, 0, true, StatusID.Kassatsu)
-		&& TrickAttackPvE.Cooldown.WillHaveOneCharge(StatusHelper.PlayerStatusTime(true, StatusID.Kassatsu));
+		&& TrickAttackPvE.Cooldown.ReadyWithin(StatusHelper.PlayerStatusTime(true, StatusID.Kassatsu));
 
 	private IBaseAction FirstTen => HasKassatsu ? TenPvE_18805 : TenPvE;
 	private IBaseAction FirstChi => HasKassatsu ? ChiPvE_18806 : ChiPvE;

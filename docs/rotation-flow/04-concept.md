@@ -39,7 +39,7 @@ unsichtbar; deshalb schließt ihn die CI-Prüfung A3 und nicht Sorgfalt.
 
 ## Prämissen
 
-### Merge-Kosten sind für diesen Branch kein Argument
+### Merge-Kosten sind ein Argument, kein Ausschluss
 
 Upstream wird per Git in `main` und den Arbeits-Branch gemergt und danach inhaltlich ausgewertet: welche Verbesserung,
 welche Fehlerbehebung, welche Erweiterung ein Commit bringt (Skill `upstream-sync`). Ein Umbau kostet deshalb
@@ -69,8 +69,8 @@ CustomRotation                     handgeschrieben, gemeinsam
 
 > **Umgebaut wird handgeschriebener Code. Generierte Artefakte (`Rotation.resx` und
 > alles, was der Source-Generator daraus emittiert) werden nicht von Hand geändert —
-> sie werden vom nächsten Generatorlauf überschrieben, und der Generator ist hier
-> nicht ausführbar.**
+> sie werden vom nächsten Lauf von `RotationSolver.GameData` überschrieben, und der
+> läuft hier nicht, weil er die Spieldateien liest.**
 
 ## A · Global (alle Jobs)
 
@@ -143,7 +143,8 @@ Die Abnahmebedingungen gelten **pro Datei**; MCH scheitert an Bedingung 2:
    `return base.…(out act)` oder ein anderer Aufruf: „Stufe greift nicht"
    (unkritisch) oder „Methode abbrechen" (braucht ein `out`-Flag). Im Zweifel Datei
    überspringen.
-3. Reihenfolge der Zweige bleibt exakt erhalten; der Diff zeigt nur Methodengrenzen, keine geänderte Anweisung.
+3. Reihenfolge der Zweige bleibt exakt erhalten; der Diff zeigt nur Methodengrenzen und keine geänderte Anweisung außer
+   dem Basisaufruf, der vom `return` zum letzten Glied der Kette wird und dabei gleich wirkt.
 4. CI-Build grün, die beiden Wächter laufen ohnehin mit.
 
 Die übrigen Dateien bleiben ohne benannte Stufen: Ihr Nutzen ist kleiner als bei den fünf größten. Eine Grenze in

@@ -1251,6 +1251,10 @@ brauchen unter 30 s; sie aufzublähen ist nicht die Ursache.
     sauberen Arbeitsbaum durch, dann alle Prüfungen samt den Modellen nach Option 8 (`model_code_changed.py`, für Gate und CI ein Ort; Vergleichsbasis im Gate ist der Stand des Remote-Branches, sonst `HEAD`), den Build mit den Schaltern der CI (`cloud_build.sh`, ebenso ein Ort), die Commit-Kennung in der Baugruppe (`check_build_commit.sh`, ebenso), die Ablage der Einstellungen (`settingscheck`), die gelernten Tabellen (`revision_harness`), `latest.zip` und den Generator, wenn der Push ihn ändert. Die Selbsttests der Compilerschalter (Option 5) laufen nur in der CI. Preis: Ändert ein Push die Proben oder die Compilerfassung, prüft erst der nächste GitHub-Lauf, ob die Schalter greifen; spätestens der Lauf vor dem Release, weil er ohne Vorstand alle Proben startet. Bis dahin kann eine Warnung, die ein Schalter fangen sollte, unbemerkt durch den Build gehen. Auf `main` lässt es `check_release_note` aus:
     Dort steht nach einem Release bis zum nächsten Merge der Text des vorigen. Was es vor Schreibzugriffen seiner
     Prüfungen schützt, steht unter „Pre-Push-Gate: keine Prüfung schreibt in das pushende Repository“.
+    *Jedes Prüfskript des Workflows läuft auch hier* (A1594): `run_ci_checks.py` liest seine Liste aus `build.yaml`, einzeilige
+    Schritte ebenso wie Blöcke (`run: |`), die nur aus Aufrufen von Prüfskripten bestehen. Nennt der Workflow ein Skript, das es so
+    nicht findet und das nicht als Schritt des Gates oder als Modell bekannt ist, bricht es ab. Grund: Ein Schritt, den nur GitHub
+    ausführt, bleibt bis zum nächsten Lauf dort ungeprüft; `check_upstream_reviews.py` und `check_attack_target.py` stehen in Blöcken.
   - `build.yaml` läuft danach beim Öffnen, Wiedereröffnen und Fertigmelden eines PR und auf Anforderung vor jedem
     Release. Ein Push kostet dann keine Minute.
   - *Gemessen am ersten Handstart (Lauf 44485713822, 19.11.2026):* 8:41 Minuten, davon 7:24 für alle Modelle, 30 s für

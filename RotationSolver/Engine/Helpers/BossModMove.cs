@@ -39,7 +39,7 @@ internal static class BossModMove
 	// Asked of BossMod, not of RSR's flags: up to 7.5.8.15 an enabled AI puts its own preset in place once it has a goal.
 	private static bool OwnPresetRuns()
 	{
-		return (PositionalMove.Active || DeathCounterMove.Active)
+		return BossModIpc.HasPresets && (PositionalMove.Active || DeathCounterMove.Active)
 			&& BMRInfo_IPCSubscriber.PresetsGetActive?.Invoke() is PositionalPreset or DeathCounterPreset;
 	}
 
@@ -51,7 +51,7 @@ internal static class BossModMove
 	/// </summary>
 	internal static void Clear(string preset, string move)
 	{
-		if (BMRInfo_IPCSubscriber.PresetsGetActive?.Invoke() != preset)
+		if (!BossModIpc.HasPresets || BMRInfo_IPCSubscriber.PresetsGetActive?.Invoke() != preset)
 		{
 			return;
 		}

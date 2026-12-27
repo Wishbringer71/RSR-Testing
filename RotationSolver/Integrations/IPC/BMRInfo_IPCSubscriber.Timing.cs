@@ -10,9 +10,9 @@ internal static partial class BMRInfo_IPCSubscriber
 	// replaces a transient override of that field. RSR takes BossMod's lock tweaks over with them (concept 03, "Weben,
 	// Animationssperre und Latenz", A753).
 	[EzIPC("Configuration", true)]
-	internal static readonly Func<List<string>, bool, List<string>>? Configuration;
+	internal static Func<List<string>, bool, List<string>>? Configuration;
 
 	// Sets a field for the session only; the player's value is kept and comes back with an explicit set or a clear.
 	[EzIPC("Configuration.SetTransient", true)]
-	internal static readonly Func<List<string>, List<string>>? SetTransient;
+	internal static Func<List<string>, List<string>>? SetTransient;
 }

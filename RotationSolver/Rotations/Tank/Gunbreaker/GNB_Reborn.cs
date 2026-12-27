@@ -269,7 +269,7 @@ public sealed partial class GNB_Reborn : GunbreakerRotation
 			return true;
 		}
 
-		if (!IsLastAbility(ActionID.AuroraPvE))
+		if (!IsLastAction(ActionID.AuroraPvE))
 		{
 			switch (AuroraUsage)
 			{

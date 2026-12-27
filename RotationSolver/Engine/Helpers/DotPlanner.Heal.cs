@@ -1,0 +1,61 @@
+namespace RotationSolver.Engine.Helpers;
+
+/// <summary>
+/// Concept 07, "Ein Einzel-HoT wird nach seinem letzten Tick erneuert" (A1583): a member's heals and damage over time tick on
+/// one 3 s clock that applying them does not move. The renewal goes with the last GCD that loses no tick: after the last tick
+/// of the running one, before the first tick that would be missing.
+/// </summary>
+internal static partial class DotPlanner
+{
+	/// <summary>
+	/// Whether <paramref name="action"/> is a GCD that lays a heal over time on one target. The heals over time on the party
+	/// are asked by the player's own status and stay with the lead of the action's settings.
+	/// </summary>
+	internal static bool RenewsHealOnTicks(IBaseAction action)
+	{
+		if (action.Setting is not { StatusFromSelf: true, Dot: null, TargetStatusProvide: { } statuses } || !action.Info.IsRealGCD)
+		{
+			return false;
+		}
+
+		foreach (var status in statuses)
+		{
+			if (StatusHelper.IsAnyHealOverTime(status))
+			{
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	/// <summary>
+	/// Whether the player's heal over time on <paramref name="target"/> is due: waiting one more GCD would lose more ticks
+	/// than renewing now cuts off. True where none runs.
+	/// </summary>
+	internal static bool HealDue(IBaseAction action, IBattleChara target)
+	{
+		var statuses = action.Setting.TargetStatusProvide;
+		if (statuses == null || target.HasApplyStatus(statuses))
+		{
+			return false;
+		}
+
+		var expiry = target.StatusTime(true, statuses);
+		if (expiry < 0f)
+		{
+			return false;
+		}
+
+		var land = DataCenter.DefaultGCDRemain + action.Info.CastTime + Arrival(action.AdjustedID);
+		var next = land + DataCenter.GCDTime(1) + DeferMargin;
+		return expiry <= land || TicksOn(target, land, expiry) < TicksOn(target, expiry, next);
+	}
+
+	private static float TicksOn(IBattleChara target, float from, float to)
+	{
+		var now = Environment.TickCount64;
+		return DotTickTracker.CountTicks(target.GameObjectId, now + (long)TimeSpan.FromSeconds(from).TotalMilliseconds,
+			now + (long)TimeSpan.FromSeconds(to).TotalMilliseconds);
+	}
+}

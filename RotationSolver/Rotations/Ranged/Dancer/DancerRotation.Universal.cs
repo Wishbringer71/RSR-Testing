@@ -11,6 +11,38 @@ public partial class DancerRotation
 
 	private static bool DanceMayBegin => Service.CountDownTime > 0 || FinishMayLand;
 
+	private static bool TechnicalDanceMayBegin => DanceMayBegin && !AnotherTechnicalFinishOutlastsTheDance;
+
+	// Concept 03, "Ein Gruppen-Schadensbuff wartet, bis der laufende ganz abgelaufen ist" (A1581): the buff of this dance comes with
+	// its finish. The dance waits while another dancer's finish would still run then, is on its way, or is being danced.
+	private protected static bool AnotherTechnicalFinishOutlastsTheDance
+	{
+		get
+		{
+			if (Player is not { } player)
+			{
+				return false;
+			}
+
+			if (ArrivingStatuses.Arrives(player, StatusID.TechnicalFinish)
+				|| player.StatusTime(false, StatusID.TechnicalFinish) > DowntimeHold.DanceSeconds)
+			{
+				return true;
+			}
+
+			foreach (var member in DataCenter.PartyMembers)
+			{
+				if (member.GameObjectId != player.GameObjectId && !member.IsDead
+					&& (member.HasStatus(false, StatusID.TechnicalStep) || ArrivingStatuses.Arrives(member, StatusID.TechnicalStep)))
+				{
+					return true;
+				}
+			}
+
+			return false;
+		}
+	}
+
 	static partial void ModifyStandardStepPvE(ref ActionSetting setting)
 	{
 		setting.ActionCheck = () => DanceMayBegin;

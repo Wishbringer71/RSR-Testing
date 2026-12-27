@@ -34,6 +34,7 @@ internal static class DotOnParty
 
 	private static readonly Dictionary<uint, Tick> _dot = [];
 	private static readonly Dictionary<(uint Member, uint Status), Tick> _hot = [];
+	private static readonly Dictionary<uint, Tick> _areaBegan = [];
 	private static readonly Dictionary<Instance, Seen> _seen = [];
 	private static readonly HashSet<Instance> _present = [];
 	private static readonly HashSet<uint> _party = [];
@@ -93,7 +94,8 @@ internal static class DotOnParty
 		var now = DateTime.Now;
 		if (StatusHelper.IsHealingArea((StatusID)statusId) && !HealsAnyone(statusId, now))
 		{
-			DefenseTrace.Line($"area heal: status {statusId} begins to tick, {LongestCarried(statusId):F1} s left, {amount} HP");
+			// Its first tick arrives before the status list that carries it: written once a member carries it (TraceAreaBegan).
+			_areaBegan[statusId] = new Tick(now, amount);
 		}
 
 		_hot[(entityId, statusId)] = new Tick(now, amount);
@@ -126,6 +128,26 @@ internal static class DotOnParty
 	{
 		var now = DateTime.Now;
 		return HealsAnyone(statusId, now) && !(_hot.TryGetValue((entityId, statusId), out var own) && StillTicks(own, now));
+	}
+
+	// The line for a healing area that began to tick, with what is left of it. Nobody in the party carrying it while its tick
+	// still counts: the one who laid it belongs to another party.
+	private static void TraceAreaBegan(DateTime now)
+	{
+		foreach (var (statusId, tick) in _areaBegan)
+		{
+			var left = LongestCarried(statusId);
+			if (left > 0f)
+			{
+				_ = _areaBegan.Remove(statusId);
+				DefenseTrace.Line($"area heal: status {statusId} begins to tick, {left:F1} s left, {tick.Amount} HP");
+			}
+			else if (!StillTicks(tick, now))
+			{
+				_ = _areaBegan.Remove(statusId);
+				DefenseTrace.Line($"area heal: status {statusId} ticked for {tick.Amount} HP, nobody in the party carries it");
+			}
+		}
 	}
 
 	private static bool HealsAnyone(uint statusId, DateTime now)
@@ -181,6 +203,8 @@ internal static class DotOnParty
 		{
 			_ = _party.Add(member.EntityId);
 		}
+
+		TraceAreaBegan(now);
 
 		foreach (var member in DataCenter.PartyMembers)
 		{
@@ -433,6 +457,7 @@ internal static class DotOnParty
 	{
 		_dot.Clear();
 		_hot.Clear();
+		_areaBegan.Clear();
 		_seen.Clear();
 		_present.Clear();
 		_party.Clear();

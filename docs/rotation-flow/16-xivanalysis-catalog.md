@@ -30,7 +30,7 @@ Erwartungen der Module unter `src/parser/core/modules` und `src/parser/jobs/<job
 | DoTs nicht auf unverwundbare Ziele, nicht zu früh erneuern | Ziele mit Unverwundbarkeit ausgeschlossen (`InvincibleStatus`); Erneuerung auf dem letzten GCD ohne verlorenen Tick und nicht vor dem Tod des Ziels („Time DoT refreshes from DoT ticks and time to kill (Experimental)", Upstreams DoT-Planer, ab Werk an, A341) für DoTs mit Potenzangaben, sonst nach „GCDs left on the DoT or status when it is reapplied" (je Aktion; für einen DoT ausgeblendet, solange der Planer an ist); auf mehreren Gegnern zuerst auf den mit den meisten HP, dann in Ablaufreihenfolge (seine Vorgabe, Konzept 03, „Wahl des DoT-Ziels") | abgedeckt; Zeitpunkt der Erneuerung ist Einstellung, Wirkung nicht gemessen |
 | Flächenaktionen nur gegen genug Ziele | `AoeCount` je Aktion | abgedeckt |
 | Swiftcast vor Ablauf für einen Zauber nutzen | Bei Jobs mit Wiederbelebung für sie zurückgehalten | **abweichend mit Grund:** seine Vorgabe |
-| Lucid Dreaming auf Abklingzeit halten | Bei MP-Schwelle | **abweichend mit Grund, seine Entscheidung:** bei vollem MP verfiele die Wirkung, und die Abklingzeit fehlte, wenn MP wirklich gebraucht wird (Konzept 18, „Wiederbelebung, Verbrauchsgüter, MP“, „Use Lucid Dreaming below this MP"). The Balance (White Mage Basic Guide, 02.10.2026): „around 80% MP and keeping it on cooldown“; RSRs Schwelle steht ab Werk bei 6000 MP (60 %) |
+| Lucid Dreaming auf Abklingzeit halten | Bei MP-Schwelle | **abweichend mit Grund, seine Entscheidung:** bei vollem MP verfiele die Wirkung, und die Abklingzeit fehlte, wenn MP wirklich gebraucht wird (Konzept 18, „Wiederbelebung, Verbrauchsgüter, MP“, „Use Lucid Dreaming below this MP"). The Balance (White Mage Basic Guide, 02.10.2026): „around 80% MP and keeping it on cooldown“; RSRs Schwelle steht ab Werk bei 6400 MP (64 %) |
 | Defensiven „zu hilfreichen Zeiten" nutzen | Gefahrbezogene Abwehr (Konzepte 08, 09, 13) | abgedeckt, nach seiner Sicherheitsregel |
 | Overheal vermeiden | Heilziel nach Gefahr, Vorab-Heilung, Schild nicht als Heilung (Konzept 07) | abweichend, wo die Sicherheit früher heilen lässt |
 | Nicht sterben | — | Sicherheitsregeln |
@@ -42,7 +42,7 @@ Einwebungen bereitsteht, wie Ladungen liegen (`WillHaveOneChargeGCD(AetherflowSt
 Zwei-Minuten-Fenster, das spätestens mit Energy Drain kommt (Konzept 01, SMN,
 „Die Necrotize der ungeraden Minute warten auf das Zwei-Minuten-Fenster“, A375) — abgedeckt. Ruin IV nicht in der Demi —
 abgedeckt (`UseFillers`). Ruin IV vor dem nächsten Energy Drain: abgedeckt, gerechnet aus Spieldaten (xivapi,
-01.10.2026). Energy Drain gewährt Further Ruin für 60 s und hat 60 s Abklingzeit; RSR wirkt es in jeder Demi. Ein
+01.10.2026). Energy Drain gewährt Further Ruin für 60 s und hat 60 s Abklingzeit; RSR wirkt es in jeder Demi, und zwischen zwei Demis auf Abklingzeit (Konzept 01, SMN). Ein
 Minutenzyklus mit 2,5-s-GCD braucht: Demi 15 s, Ifrit 13,5 s (Beschwörung 2,5 + zwei Ruby Rite je 3,0 + Crimson Cyclone
 und Strike je 2,5), Titan 12,5 s (Beschwörung + vier Topaz Rite je 2,5), Garuda 12 s (Beschwörung 2,5 + vier Emerald
 Rite je 1,5 + Slipstream 3,5) — zusammen 53 s, dazu die Beschwörung der Demi, die selbst ein GCD ist (Aktionsblatt,

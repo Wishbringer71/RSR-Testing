@@ -10,5 +10,5 @@ internal static partial class BMRInfo_IPCSubscriber
 {
 	// When BossMod's settings last changed.
 	[EzIPC("Configuration.LastModified", true)]
-	internal static readonly Func<DateTime>? ConfigurationLastModified;
+	internal static Func<DateTime>? ConfigurationLastModified;
 }

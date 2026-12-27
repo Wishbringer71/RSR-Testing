@@ -97,7 +97,9 @@ public sealed unsafe partial class ActionManagerEx : IDisposable
 			// Clipping, GCD time with nothing queued and the fight's line (concept 03, A753).
 			try
 			{
-				AnimationLockTweak.Frame(self, Framework.Instance()->FrameDeltaTime);
+				// In the game's own time, as the cooldown delay above: the mean frame caps what that tweak credits.
+				var framework = Framework.Instance();
+				AnimationLockTweak.Frame(self, framework->FrameDeltaTime * framework->GameSpeedMultiplier);
 			}
 			catch (Exception ex)
 			{

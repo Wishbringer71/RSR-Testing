@@ -56,7 +56,6 @@ public static partial class Watcher
 			return;
 		}
 
-		var at = DateTime.Now;
 		var others = DamagedPartyMembers(set) > 1;
 		var scale = UnmitigatedScale(actionId, player, source);
 		hit.Then(taken =>
@@ -64,7 +63,7 @@ public static partial class Watcher
 			TankSwapWatch.RaiseHardestShare(tankbusterId, hitShare + taken.Share);
 			if (others)
 			{
-				HitSeries.AddAbsorbed(actionId, at, taken.Share * scale);
+				HitSeries.AddAbsorbed(actionId, taken.Share * scale);
 			}
 		});
 	}

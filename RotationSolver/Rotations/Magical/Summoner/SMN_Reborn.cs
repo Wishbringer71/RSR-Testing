@@ -179,7 +179,7 @@ public sealed partial class SMN_Reborn : SummonerRotation
 		var summonDue = SummonBahamutPvE.EnoughLevel
 			&& !InBahamut && !InPhoenix && !InSolarBahamut
 			&& SummonTime <= WeaponRemain
-			&& SummonBahamutPvE.Cooldown.WillHaveOneCharge(WeaponRemain);
+			&& SummonBahamutPvE.Cooldown.ReadyWithin(WeaponRemain);
 		_summonHeldFor = summonDue ? reason : string.Empty;
 
 		if (!InCombat)
@@ -593,20 +593,20 @@ public sealed partial class SMN_Reborn : SummonerRotation
 		// waiting. Further out, or with a second Summoner in the party, the summon goes without it and
 		// the charge takes the next window that opens.
 		var bigSummonReady = SummonSolarBahamutPvE.EnoughLevel
-			? SummonSolarBahamutPvE.Cooldown.WillHaveOneCharge(WeaponRemain)
-			: SummonBahamutPvE.Cooldown.WillHaveOneCharge(WeaponRemain);
+			? SummonSolarBahamutPvE.Cooldown.ReadyWithin(WeaponRemain)
+			: SummonBahamutPvE.Cooldown.ReadyWithin(WeaponRemain);
 		// Only ahead of the summon that opens the burst - Solar Bahamut, or Demi-Bahamut below its
 		// level - unless another Summoner took that phase from us, which opens the minor summons as well
 		// (concept 12: try the next burst phase when another Summoner got there first). Without the condition, a Summoner whose charge had come loose from Solar fired it
 		// ahead of Bahamut or Phoenix and stayed off Solar for the rest of the fight.
 		var minorSummonsOpen = AnotherSummonerInParty && BurstPhaseHeldByAnother;
-		var burstAboutToStart = IsBurst && bigSummonReady
+		var burstAboutToStart = IsBurst && bigSummonReady && CarbuncleStands
 			&& (NextBigSummonIsBurst || minorSummonsOpen);
 
-		var demiAboutToStart = !inBigInvocation
-			&& (SummonBahamutPvE.Cooldown.WillHaveOneCharge(WeaponRemain)
+		var demiAboutToStart = !inBigInvocation && CarbuncleStands
+			&& (SummonBahamutPvE.Cooldown.ReadyWithin(WeaponRemain)
 				|| (SummonSolarBahamutPvE.EnoughLevel
-					&& SummonSolarBahamutPvE.Cooldown.WillHaveOneCharge(WeaponRemain)));
+					&& SummonSolarBahamutPvE.Cooldown.ReadyWithin(WeaponRemain)));
 
 		// Solar, Bahamut and Phoenix share one recast (cooldown group 10): "a big summon ready" holds before each of them, and
 		// only the one that opens the burst leaves the decision to the burst rule (concept 12, "Läuft Solar dem Buff davon").
@@ -643,6 +643,7 @@ public sealed partial class SMN_Reborn : SummonerRotation
 		{
 			if (SearingLightPvE.CanUse(out act))
 			{
+				NoteSearingAhead(burstAboutToStart && !inBigInvocation);
 				return true;
 			}
 		}
@@ -775,6 +776,11 @@ public sealed partial class SMN_Reborn : SummonerRotation
 		// Asked every pass, outside the chain below, so the time the summon stands ready is never left over from an earlier
 		// window: the wait ends when the summon stood ready for a GCD and the window did not open (A952).
 		var burstSummonHeld = BurstSummonHeldElsewhere(burstSummon);
+		if (EnergyDrainBetweenDemis(inBigInvocation, burstSummonHeld, out act))
+		{
+			return true;
+		}
+
 		var aetherflowWaitsForBurst = !inBigInvocation && IsBurst && NextBigSummonIsBurst && Presses(SearingLightPvE)
 			&& burstSummon.Cooldown.WillHaveOneCharge(drainIn) && SearingLightPvE.Cooldown.WillHaveOneCharge(drainIn)
 			&& !burstSummonHeld;
@@ -940,6 +946,7 @@ public sealed partial class SMN_Reborn : SummonerRotation
 	{
 		return UseSummonsAndTrances(out act)
 			|| UsePrimalFollowUps(out act)
+			|| (DemiWaitsForCombat && UseFillers(out act))
 			|| SummonPrimals(out act)
 			|| UseFillers(out act)
 			|| base.GeneralGCD(out act);
@@ -1025,14 +1032,15 @@ public sealed partial class SMN_Reborn : SummonerRotation
 		// - A summon that is not the burst one, unless another Summoner took the burst phase from us.
 		//   burstAboutToStart does not open the slot ahead of it then, so the buff would never come.
 		var searingBackSoon = AnotherSummonerInParty
-			? SearingLightPvE.Cooldown.WillHaveOneCharge(WeaponRemain)
-			: SearingLightPvE.Cooldown.WillHaveOneCharge(
+			? SearingLightPvE.Cooldown.ReadyWithin(WeaponRemain)
+			: SearingLightPvE.Cooldown.ReadyWithin(
 				WeaponRemain + WeaponTotal - DataCenter.CalculatedActionAhead);
 		var searingSettled = !SearingLightPvE.EnoughLevel
 			|| !SearingLightPvE.IsEnabled
 			|| !IsBurst
 			|| (!NextBigSummonIsBurst && !(AnotherSummonerInParty && BurstPhaseHeldByAnother))
 			|| HasAnySearingLight
+			|| SearingLightPvE.HeldForTheNextFight(null)
 			|| !searingBackSoon;
 
 		// A due shield holds every demi, whatever Searing Light does: once the demi stands, Radiant
@@ -1040,6 +1048,7 @@ public sealed partial class SMN_Reborn : SummonerRotation
 		// about damage, and it ends as soon as the shield is out or no longer due. Dreadwyrm Trance
 		// below keeps Carbuncle out and is not held.
 		var aegisFirst = RadiantAegisDueBeforeDemi;
+		TraceSearingAhead();
 		NoteSummonHold(aegisFirst ? "Radiant Aegis" : !searingSettled ? "Searing Light" : string.Empty);
 
 		if (!aegisFirst && searingSettled && SummonBahamutPvE.CanUse(out act))

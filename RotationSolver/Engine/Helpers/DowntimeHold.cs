@@ -28,7 +28,7 @@ internal static class DowntimeHold
 	private const float LongestFight = 1200f;
 
 	// Seconds from Technical Step to its finish, and how long before the dance ends the rotation gives up waiting for an enemy.
-	private const float DanceSeconds = 5.5f;
+	internal const float DanceSeconds = 5.5f;
 	private const float DanceEndMargin = 1f;
 
 	/// <summary>

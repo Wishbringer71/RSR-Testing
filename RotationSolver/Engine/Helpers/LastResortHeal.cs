@@ -13,9 +13,10 @@ namespace RotationSolver.Engine.Helpers;
 /// its natural end is covered, or lost by his own early attack, which the last resort does not answer. So the window is kept from the status, until its original end, even after the
 /// status fell.</para>
 /// <para>Learning: when the rule held the heal back because measured hits looked survivable, each of them is noted; is the
-/// member dead or in the critical class at any frame from a hit's landing until a GCD after it, that action counts as
-/// unmeasured in this area from then on, which is the behaviour without the rule (<c>code.md</c>, "Entscheidung zur
-/// Laufzeit"). Every frame, not the last only: a member dropped to a few percent and caught by the heal then freed stands
+/// member dead or near death as he stands (<see cref="ObjectHelper.StandsNearDeath"/>) at any frame from a hit's landing
+/// until a GCD after it, that action counts as unmeasured in this area from then on, which is the behaviour without the
+/// rule (<c>code.md</c>, "Entscheidung zur Laufzeit"). Not the critical class, which reads the forecast: it failed holds on
+/// members at 65 to 100 % of their health, and the cheaper heal then counted no more in the area (A1568). Every frame, not the last only: a member dropped to a few percent and caught by the heal then freed stands
 /// above the line at the end, and the hold would repeat. A hold that rested on a cheaper heal covering what was missing
 /// (Tetragrammaton before Benediction) is scored the same way: does it fail, that cover counts no more in this area.
 /// When the fight ends, a hold whose hit has landed fails if the member is dead; the others lapse unscored (concept 07,
@@ -188,7 +189,7 @@ internal static class LastResortHeal
 			}
 
 			// Out of combat no hit follows: only death counts then.
-			if (member == null || (!member.IsDead && (ended || !member.IsInCriticalClass())))
+			if (member == null || (!member.IsDead && (ended || !member.StandsNearDeath())))
 			{
 				if (over || member == null)
 				{
@@ -204,14 +205,14 @@ internal static class LastResortHeal
 			{
 				_ = _coverFailed.Add(hold.HealId);
 				DefenseTrace.Line($"last-resort heal cover failed: {member.Name.TextValue}"
-					+ $" {(member.IsDead ? "dead" : $"at {member.GetHealthRatio():P0}")} without {NameOf(hold.HealId)};"
+					+ $" {(member.IsDead ? "dead" : $"at {member.GetReportedEffectiveHpPercent() / 100f:P0}")} without {NameOf(hold.HealId)};"
 					+ " the cheaper heal counts no more in this area");
 				continue;
 			}
 
 			_ = _underestimated.Add(hold.ActionId);
 			DefenseTrace.Line($"last-resort heal hold underestimated: {NameOf(hold.ActionId)} #{hold.ActionId} left {member.Name.TextValue}"
-				+ $" {(member.IsDead ? "dead" : $"at {member.GetHealthRatio():P0}")} without {NameOf(hold.HealId)};"
+				+ $" {(member.IsDead ? "dead" : $"at {member.GetReportedEffectiveHpPercent() / 100f:P0}")} without {NameOf(hold.HealId)};"
 				+ " it counts as unmeasured in this area");
 		}
 

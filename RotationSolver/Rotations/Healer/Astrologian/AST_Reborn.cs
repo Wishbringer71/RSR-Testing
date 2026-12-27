@@ -521,7 +521,7 @@ public sealed partial class AST_Reborn : AstrologianRotation
 	{
 		// The same triggers hold the single-target barrier too (an Astrologian special rule), for a target that carries
 		// their effect; it yields when the player or a tank is in the critical class.
-		if ((NeutralSectPvE.CanUse(out _) || HasNeutralSect || IsLastAbility(false, NeutralSectPvE)) && AspectedBeneficPvE.CanUse(out act)
+		if ((NeutralSectPvE.CanUse(out _) || HasNeutralSect || IsLastAction(false, NeutralSectPvE)) && AspectedBeneficPvE.CanUse(out act)
 			&& !SingleDefenseStretched(AspectedBeneficPvE, "Astrologian: Macrocosmos or Collective Unconscious still in effect",
 				MacrocosmosPvE, CollectiveUnconsciousPvE))
 		{
@@ -544,7 +544,7 @@ public sealed partial class AST_Reborn : AstrologianRotation
 		}
 
 		// Below Helios Conjunction's level Aspected Helios lays the same barrier under Neutral Sect (concept 01, A1549).
-		if ((NeutralSectPvE.CanUse(out _) || HasNeutralSect || IsLastAbility(false, NeutralSectPvE))
+		if ((NeutralSectPvE.CanUse(out _) || HasNeutralSect || IsLastAction(false, NeutralSectPvE))
 			&& (HeliosConjunctionPvE.EnoughLevel ? HeliosConjunctionPvE : AspectedHeliosPvE).CanUse(out act, skipStatusProvideCheck: true))
 		{
 			return true;

@@ -261,7 +261,9 @@ public partial class CustomRotation
 
 		var tank = action.Target.Target;
 		if (tank != null && tank.GetForecastHealthRatio() > floorHealthRatio
-			&& tank.WillStatusEndGCD(action.Config.StatusRefreshGcdCount, 0, action.Setting.StatusFromSelf, heldBy ?? action.Setting.TargetStatusProvide ?? []))
+			&& (heldBy == null && DotPlanner.RenewsHealOnTicks(action)
+				? DotPlanner.HealDue(action, tank)
+				: tank.WillStatusEndGCD(action.Config.StatusRefreshGcdCount, 0, action.Setting.StatusFromSelf, heldBy ?? action.Setting.TargetStatusProvide ?? [])))
 		{
 			return true;
 		}
@@ -409,7 +411,7 @@ public partial class CustomRotation
 	/// <param name="bigStatus">Its status on the player.</param>
 	protected static bool RampartTakesPredictedTankbuster(IBaseAction big, StatusID bigStatus)
 		=> !big.EnoughLevel
-			|| (!StatusHelper.PlayerHasStatus(true, bigStatus) && !IsLastAbility(false, big));
+			|| (!StatusHelper.PlayerHasStatus(true, bigStatus) && !IsLastAction(false, big));
 
 	/// <summary>
 	/// Whether a tankbuster on the player lands within <paramref name="seconds"/> and can hurt him - the

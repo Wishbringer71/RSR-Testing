@@ -428,6 +428,7 @@ für Bodenflächen (Konzept 07, „Bodenflächen dort, wo die Gruppe steht“).
   | Linie | sein Weißmagier (124): Verfall, leer | Heiler anderer Spieler (428): Verfall, leer | Beschwörer und Rotmagier anderer Spieler (230): Verfall, leer |
   |---|---|---|---|
   | 6000 | 27, 5 | 65, 58 | 40, 52 |
+  | 6310 | 68, 4 | 103, 54 | 76, 49 |
   | 6400 | 89, 4 | 117, 53 | 84, 49 |
   | 7000 | 228, 3 | 239, 44 | 273, 44 |
   | 8000 | 733, 3 | 619, 37 | 796, 34 |
@@ -478,7 +479,7 @@ falsch greift. Richtig so.
 |---|---|---|
 | Heil- und Schutzschwellen | „Health threshold for Cover", Essential Dignity je Ladung, Taurochole | Haltung; die Heilschwellen der Heiler lesen die Vorausschau |
 | Gegnerzahlen | Aspected Benefic und Eukrasian Diagnosis vor dem Pull, Holy-Rückhaltung des Weißmagiers, The Blackest Night im Pull | Haltung, Vorbote vor dem gemessenen Verlauf; zur Pull-Abwehr der Tanks: „Abwehr“ |
-| GCD-Heilungen anderen überlassen | „Use GCDs to heal" (Heiler: dem zweiten Heiler; Paladin, Rotmagier, Beschwörer: den Heilern) | Haltung (Schaden statt GCD-Heilung, solange andere heilen), mit der Gefahrenausnahme (A360): Steht ein Mitglied in der kritischen Klasse, heilt die Rotation trotzdem – sonst hinge das Überleben am Verhalten des anderen Spielers. Ab Werk an bei Weißmagier, Gelehrter und Astrologe (A433), aus beim Weisen und bei Paladin, Rotmagier, Beschwörer |
+| GCD-Heilungen anderen überlassen | „Use GCDs to heal" (Heiler: dem zweiten Heiler; Paladin, Rotmagier, Beschwörer: den Heilern) | Haltung (Schaden statt GCD-Heilung, solange andere heilen), mit der Gefahrenausnahme (A360): Steht ein Mitglied in der kritischen Klasse, heilt die Rotation trotzdem – sonst hinge das Überleben am Verhalten des anderen Spielers. Ab Werk an bei Weißmagier, Gelehrter, Astrologe (A433) und Weisem (A1361), aus bei Paladin, Rotmagier, Beschwörer |
 | ausdrückliche Gefahrenschalter | Primal Rend „Dangerous", Crimson Cyclone „at any range", Forked Raiju „Dangerous" | seine Entscheidung gegen die eigene Sicherheit; ab Werk aus |
 | Abstände | Stardiver, Dragonfire Dive, Primal Rend, Crimson Cyclone | unter der zentralen Grenze |
 | Werte aus Leiste, Status und Abklingzeit | Sheltron bei 100 Oath, Paint-Grenze 5, Restzeiten für Reawaken, Death's Design bei 10 s, Lieddauern des Barden | Spieltatsachen; abzuleiten im Abgleich je Job mit The Balance (Konzept 14, „Vergleich mit The Balance“, für jeden Kampfjob abgeschlossen, A375 bis A414), weil dort ohnehin jede Regel des Jobs gegen den Guide steht |

@@ -5,8 +5,9 @@ using RotationSolver.Updaters;
 namespace RotationSolver.Engine.Helpers;
 
 /// <summary>
-/// How often one enemy action hits the player in a row, counted the way Liturgy of the Bell counts its triggers: a hit
-/// that damages him and another party member, at most one a second, within the bell's duration from the first hit.
+/// How often one enemy action hits the player in a row, spaced the way Liturgy of the Bell counts its triggers: a hit
+/// that deals damage to him and reaches another party member, at most one a second, within the bell's duration from the
+/// first hit. One his barrier swallows whole triggers no bell, but the series is one hit further (A1570).
 /// Learned per action over every session (concept 08, "Glockenspiel", A349), together with the longest gap between two
 /// counted hits and the damage the whole series did to him (concept 08, "Die Menge der Serie").
 /// </summary>
@@ -61,18 +62,18 @@ internal static class HitSeries
 	private static float Window => DefensiveValues.DurationOf((uint)ActionID.LiturgyOfTheBellPvE);
 
 	/// <summary>
-	/// One hit of <paramref name="actionId"/> on the player: part of its series when it damaged him and at least one other
-	/// party member; counted as a trigger when it came a second or more after the last counted one. Called by the effect
-	/// handler on the game thread.
+	/// One hit of <paramref name="actionId"/> on the player: part of its series when it dealt damage to him, swallowed by his
+	/// barrier or not, and reached at least one other party member; counted when it came a second or more after the last
+	/// counted one. Called by the effect handler on the game thread.
 	/// </summary>
 	/// <param name="actionId">The enemy action.</param>
-	/// <param name="hitShare">The share of the player's maximum HP the hit took; zero when it did not reach his health.</param>
-	/// <param name="unmitigatedShare">The same share unmitigated, as the area table stores a hit.</param>
+	/// <param name="dealtDamage">Whether the report holds a damage entry on him, also one of zero.</param>
+	/// <param name="unmitigatedShare">The share of his maximum HP it took, unmitigated, as the area table stores a hit.</param>
 	/// <param name="damagedOthers">Whether it damaged at least one other party member.</param>
-	internal static void RecordHit(uint actionId, float hitShare, float unmitigatedShare, bool damagedOthers)
+	internal static void RecordHit(uint actionId, bool dealtDamage, float unmitigatedShare, bool damagedOthers)
 	{
 		var window = Window;
-		if (hitShare <= 0f || !damagedOthers || window <= 0f)
+		if (!dealtDamage || !damagedOthers || window <= 0f)
 		{
 			return;
 		}
@@ -83,13 +84,7 @@ internal static class HitSeries
 		if (_open.TryGetValue(actionId, out var series))
 		{
 			series.Share += share;
-			if (series.Counted == 0)
-			{
-				// Opened by a hit a barrier swallowed: this is the first that triggers the bell.
-				series.Counted = 1;
-				series.LastCounted = now;
-			}
-			else if ((now - series.LastCounted).TotalSeconds >= TriggerSpacingSeconds)
+			if ((now - series.LastCounted).TotalSeconds >= TriggerSpacingSeconds)
 			{
 				var gap = now - series.LastCounted;
 				if (gap > series.LongestGap)
@@ -110,38 +105,27 @@ internal static class HitSeries
 
 	/// <summary>
 	/// What the player's barrier took of a hit of <paramref name="actionId"/> that reached another member too, unmitigated
-	/// like the rest of the series' damage, once it is known (A1281). A hit swallowed whole triggers no bell and is not
-	/// counted, but its damage belongs to the series: without the barrier the party had taken it.
+	/// like the rest of the series' damage, once it is known (A1281): without the barrier the party had taken it. The hit
+	/// itself was counted when it was reported.
 	/// </summary>
 	/// <param name="actionId">The enemy action.</param>
-	/// <param name="at">When the hit was reported.</param>
 	/// <param name="unmitigatedShare">The absorbed share of his maximum HP, unmitigated.</param>
-	internal static void AddAbsorbed(uint actionId, DateTime at, float unmitigatedShare)
+	internal static void AddAbsorbed(uint actionId, float unmitigatedShare)
 	{
-		var window = Window;
-		if (unmitigatedShare <= 0f || window <= 0f)
+		if (unmitigatedShare > 0f && _open.TryGetValue(actionId, out var series))
 		{
-			return;
-		}
-
-		CloseEnded(DateTime.Now, window);
-		var share = Math.Min(1f, unmitigatedShare);
-		if (_open.TryGetValue(actionId, out var series))
-		{
-			series.Share += share;
+			series.Share += Math.Min(1f, unmitigatedShare);
 			Rise(actionId, series);
-			return;
 		}
-
-		_open[actionId] = new Series { First = at, LastCounted = at, Share = share };
 	}
 
 	// A rise in the middle of a series - more hits, a longer gap or more damage than the figures say - raises the figures at
 	// once, as an unclean reading: it protects for the rest of this series, and only whole series confirm a figure or count
-	// for a refutation (concept 13, "Stufe 6", A1047). A single counted hit is no series yet.
+	// for a refutation (concept 13, "Stufe 6", A1047). A single counted hit is no series yet, and a run that took nothing from
+	// him or his barrier is none to heal.
 	private static void Rise(uint actionId, Series series)
 	{
-		if (series.Counted <= 1)
+		if (series.Counted <= 1 || series.Share <= 0f)
 		{
 			return;
 		}
@@ -185,7 +169,7 @@ internal static class HitSeries
 
 	private static void Close(uint actionId, Series series)
 	{
-		if (series.Counted > 1)
+		if (series.Counted > 1 && series.Share > 0f)
 		{
 			OtherConfiguration.MeasureHitSeries(actionId, series.Counted, Milliseconds(series.LongestGap), series.Share, !series.Cut);
 			float learned;

@@ -234,7 +234,7 @@ public partial class SummonerRotation
 		if (phase == SearingPhase.None)
 		{
 			var cooldown = SummonSolarBahamutPvE.EnoughLevel ? SummonSolarBahamutPvE.Cooldown : SummonBahamutPvE.Cooldown;
-			if (!_demiNamesTaken && cooldown.WillHaveOneCharge(WeaponRemain))
+			if (!_demiNamesTaken && cooldown.ReadyWithin(WeaponRemain))
 			{
 				_gaugeNamed = BigSummonOnGauge;
 				_buttonNamed = BigSummonOnButton;

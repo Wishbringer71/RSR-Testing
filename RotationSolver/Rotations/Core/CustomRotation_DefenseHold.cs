@@ -289,7 +289,10 @@ public partial class CustomRotation
 
 		// The recast of a charged action runs over all its charges, and the elapsed time counts the
 		// charges already back: an elapsed time of at least one charge means a charge is ready.
-		var oneCharge = cooldown.RecastTime / cooldown.MaxCharges;
+		// The game counts every charge of the highest level in the recast, also synced down where fewer are there: one charge
+		// is the time the game names for it, not the recast divided by the charges at hand. Asked of the trigger itself: its
+		// button turns into another action with another recast while it is in effect (Macrocosmos, Liturgy of the Bell; A1593).
+		var oneCharge = ActionManagerHelper.GetAdjustedRecastTime(trigger.ID);
 		return oneCharge > 0f && cooldown.RecastTimeElapsedRaw < oneCharge && UsedWithin(trigger.ID, duration);
 	}
 
