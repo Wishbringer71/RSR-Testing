@@ -105,15 +105,6 @@ Nächster Schritt: am Code lesen, ob Sofort-Heilungen gehalten werden; im Loop d
 Preis für Heiler ohne Sofort-Heil-GCD.
 Konzept 11, „Die Regel“.
 
-### Zustandsfenster schaltet sich mit Escape dauerhaft ab · N
-Hat das kleine Fenster mit Auto, Manual und Off den Fokus – nach einem Klick darauf oder weil es gerade erschienen ist –,
-schließt es das nächste Escape, etwa zum Abwählen des Ziels. Das Fenster schreibt das als „Show State window“ aus in die
-Einstellungen und bleibt nach dem nächsten Start weg. Dasselbe tut die Zurück-Taste des Gamepads.
-Ort: `StateControlWindow`, Konstruktor (`RespectCloseHotkey`) und `PreOpenCheck`.
-Nächster Schritt: im Loop trennen, was die Einstellung ändern darf – X, `/rotation Control`, Einstellungsfenster – und was
-nicht; Escape und Zurück-Taste schließen es dann nicht mehr, und es nimmt beim Erscheinen keinen Fokus.
-Konzept 03, „Hilfsfenster“.
-
 ## Offene Arbeit
 
 ### Positionsbewegung: Höchstweg als Winkel, vier von sechs Schritten ohne Treffer · N

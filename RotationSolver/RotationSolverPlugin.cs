@@ -374,7 +374,7 @@ public sealed partial class RotationSolverPlugin : IAsyncDalamudPlugin
 			return;
 		}
 
-		_stateControlWindow?.Toggle();
+		ShowStateControlWindow(!Service.Config.ShowStateControlWindow.Value);
 	}
 
 	internal static void OpenStateControlWindow()
@@ -384,7 +384,7 @@ public sealed partial class RotationSolverPlugin : IAsyncDalamudPlugin
 			return;
 		}
 
-		_stateControlWindow.IsOpen = true;
+		ShowStateControlWindow(true);
 		_stateControlWindow.Restore();
 	}
 

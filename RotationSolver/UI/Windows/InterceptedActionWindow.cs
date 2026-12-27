@@ -15,6 +15,8 @@ internal class InterceptedActionWindow : Window
 	public InterceptedActionWindow()
 		: base(nameof(InterceptedActionWindow), BaseFlags)
 	{
+		// Escape belongs to the game, not to a display that is meant to stay (A1597).
+		RespectCloseHotkey = false;
 	}
 
 	private M3.FontScope _font;

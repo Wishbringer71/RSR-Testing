@@ -150,6 +150,8 @@ internal class FullControlWindow : FullCtrlWindow, IM3BackgroundBlur
 	{
 		AllowPinning = true;
 		AllowClickthrough = true;
+		// Escape belongs to the game, not to a display that is meant to stay (A1597).
+		RespectCloseHotkey = false;
 	}
 
 	public override void OnOpen()
@@ -230,9 +232,6 @@ internal class FullControlWindow : FullCtrlWindow, IM3BackgroundBlur
 		_fold.PopStyle();
 		UpdateFoldFade(_fold.IsActive);
 		base.PostDrawThemed();
-		// The window's own close button turns the setting off; Escape closes it through Dalamud,
-		// and without this the next framework update would open it again.
-		WindowCloseButton.TurnOffIfClosedByPlayer(this, Service.Config.ShowControlWindow);
 	}
 
 	private void TrackSpecials()

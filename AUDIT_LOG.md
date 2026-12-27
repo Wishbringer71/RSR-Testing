@@ -44295,6 +44295,24 @@ Aufgezeichnet mit `--record`.
 
 *Prüfgrad:* Stapel des Protokolls, Code, Compile und Prüfungen; im Spiel nicht beobachtet.
 
+### A1597 · Escape schaltet kein Anzeigefenster mehr dauerhaft ab (27.12.2026)
+
+*Anlass:* seine Meldung vom 27.12.2026: „manchmal geht das zustandsfenster nicht auf, obwohl ich es als standard auf in den einstellungen gesetzt habe. wird anscheinend mit default off immer mal wieder überschrieben“; sein Auftrag danach: „Fenster beheben“.
+
+*Ursache:* Dalamud schließt mit Escape und mit der Zurück-Taste des Gamepads das Fenster, das den Fokus hat (`WindowHost`, c55be22, gelesen 27.12.2026). `StateControlWindow.PreOpenCheck` schrieb jedes Schließen als „Show State window“ aus in die Einstellungen. Ein Zurücksetzen auf die Voreinstellung im laufenden Betrieb wurde nicht gefunden. Dass es bei ihm jedes Mal Escape war, belegt kein Protokoll.
+
+*Klasse:* alle Fenster, die an einer Einstellung hängen. Kontrollfenster und Diagnose schrieben Escape ebenso in ihre Einstellung (`WindowCloseButton`, A143); nächste und abgefangene Aktion öffneten sich wieder, hielten Escape aber vom Spiel fern, solange sie den Fokus hatten. Die Zeitleiste hört schon nicht auf Escape. Fenster zum Lesen (Einstellungen, Neuigkeiten, Einführung) hören weiter darauf.
+
+*Behoben:* Die fünf Fenster melden sich von Escape ab und nehmen beim Erscheinen keinen Fokus. Beim Zustandsfenster führt die Einstellung: Sie ändern nur das X, `/rotation Control`, die Einführung und das Einstellungsfenster (`RotationSolverPlugin.ShowStateControlWindow`). Das Kontrollfenster schreibt sie nur noch an seinem eigenen X, die Diagnose an dem der Titelleiste; die Zurück-Taste ist dort ausgenommen.
+
+*Berichtigt:* A143 nannte das Abschalten mit Escape gewollt, weil es dieselbe Geste wie das X sei. Das war eine Ableitung ohne seine Vorgabe; seine Meldung widerlegt sie.
+
+*Falsifikation:* „Kein Defekt“ – widerlegt am Code, das Schließen landet in der gespeicherten Datei. „Option falsch“: Escape nur bis zum nächsten Start gelten lassen nähme mitten im Kampf den Schalter für Aus weg. „Ausgeliefert, und nichts ändert sich“: Das Fenster bliebe nur weg, wenn etwas anderes die Einstellung schreibt; übrig sind die vier genannten Wege, das Zurücksetzen aller Einstellungen, das Einspielen einer Sicherung und der Einstellungsbefehl im Chat.
+
+*Preis:* Kein Tastendruck schließt diese Fenster mehr.
+
+*Prüfgrad:* Code, Quelltext von Dalamud, Compile und Prüfungen; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

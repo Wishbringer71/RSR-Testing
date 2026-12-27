@@ -4013,6 +4013,23 @@ allgemeinen Regeln, nicht die Vorgaben einer Bibliothek:
   setzt sie zurück, sobald ein Klick Manual verlässt oder nach einem Chatbefehl der nächste Klick kommt; eine Änderung
   von „AoE usage“, die der Spieler währenddessen trifft, bleibt stehen. Ausgeschlossen: „Full“ als Bedeutung von Auto –
   der Text der Einstellung nennt keinen Modus.
+- *Ein Anzeigefenster schaltet nur der Spieler ab, und nur ausdrücklich* (A1597). Zustandsfenster, Kontrollfenster,
+  nächste Aktion, abgefangene Aktion, Zeitleiste und Diagnose stehen offen, solange ihre Einstellung an ist. Die
+  Einstellung ändern das X im Fenster, beim Zustandsfenster `/rotation Control` und das Einstellungsfenster, sonst nichts.
+  - *Escape und die Zurück-Taste des Gamepads gelten dem Spiel.* Dalamud schließt damit das Fenster, das den Fokus hat
+    (`WindowHost.DrawInternal`, c55be22, gelesen 27.12.2026; Werkzeugquelle), und den hat es noch lange nach einem Klick auf Auto oder
+    Manual. Wer danach mit Escape sein Ziel abwählt, will kein Fenster schließen. Diese Fenster melden sich deshalb von
+    der Taste ab (`RespectCloseHotkey`): Escape geht an das Spiel, das Fenster bleibt. Die Zurück-Taste fragt Dalamud
+    ohne diese Abmeldung; das Fenster steht im nächsten Bild wieder da, und die Einstellung bleibt an.
+  - *Kein Fokus beim Erscheinen.* Diese Fenster kommen von selbst, das Kontrollfenster etwa mit dem ersten Gegner. Sie
+    nehmen dabei einem Eingabefeld, in dem der Spieler gerade schreibt, nicht die Tastatur weg.
+  - *Die Einstellung führt, das Fenster folgt.* Schriebe das Fenster sein Schließen in die Einstellung zurück, würde jedes
+    Schließen von anderer Seite zur dauerhaften Wahl, und das Fenster fehlte nach dem nächsten Start.
+  - *Ausgeschlossen:* Escape als Schließen gelten lassen, weil es dieselbe Geste wie das X sei – ein Fenster, das man
+    öffnet, liest und schließt (Einstellungen, Neuigkeiten, Einführung), hört weiter darauf; eine Anzeige für den Kampf
+    öffnet man einmal und lässt sie stehen. Escape nur bis zum nächsten Start gelten lassen: Mitten im Kampf fehlte der
+    Schalter für Aus, ohne dass der Spieler ihn weggeräumt hat. *Preis:* Es gibt keinen Tastendruck mehr, der sie
+    schließt; ein Klick auf das X genügt.
 - *Eine Einstellung wirkt dort, wo ihr Text es sagt* (A1299): „Use the game's cooldown overlay“ gilt für die Symbole des
   Kontrollfensters; seit Upstreams Umbau auf RebornMaterial las sie dort niemand mehr. Der Lehrmodus hebt auch Tränke
   hoher Qualität hervor: Das Spiel nummeriert sie getrennt vom normalen Gegenstand (Dalamud, `ItemUtil`), verglichen

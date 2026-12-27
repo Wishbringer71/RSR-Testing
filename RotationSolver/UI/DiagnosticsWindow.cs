@@ -22,6 +22,8 @@ internal sealed class DiagnosticsWindow : Window
 	public DiagnosticsWindow()
 		: base("RSR Diagnostics###" + nameof(DiagnosticsWindow), BaseFlags)
 	{
+		// Escape belongs to the game, not to a display that is meant to stay (A1597).
+		RespectCloseHotkey = false;
 	}
 
 	public override void PreDraw()
@@ -44,7 +46,7 @@ internal sealed class DiagnosticsWindow : Window
 	{
 		ImGui.PopStyleColor();
 		base.PostDraw();
-		WindowCloseButton.TurnOffIfClosedByPlayer(this, Service.Config.ShowDiagnosticsWindow);
+		WindowCloseButton.TurnOffIfCloseButtonPressed(this, Service.Config.ShowDiagnosticsWindow);
 	}
 
 	public override void Draw()

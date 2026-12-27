@@ -12,7 +12,8 @@ internal partial class StateControlWindow : M3Window, IM3BackgroundBlur
 	private const ImGuiWindowFlags BaseFlags = ImGuiWindowFlags.NoTitleBar
 		| ImGuiWindowFlags.NoCollapse
 		| ImGuiWindowFlags.NoScrollbar
-		| ImGuiWindowFlags.NoScrollWithMouse;
+		| ImGuiWindowFlags.NoScrollWithMouse
+		| ImGuiWindowFlags.NoFocusOnAppearing;
 
 	private static string Title => Loc.Text("Autorotation");
 
@@ -54,8 +55,6 @@ internal partial class StateControlWindow : M3Window, IM3BackgroundBlur
 
 	private readonly M3WindowFold _fold = new();
 
-	private bool _shownSetting;
-
 	private float _indicatorPos = -1f;
 	private float _indicatorWidth;
 
@@ -86,7 +85,8 @@ internal partial class StateControlWindow : M3Window, IM3BackgroundBlur
 	{
 		Size = DefaultSize;
 		SizeCondition = ImGuiCond.FirstUseEver;
-		RespectCloseHotkey = true;
+		// Escape belongs to the game: this window keeps the focus after a click on Auto or Manual (A1597).
+		RespectCloseHotkey = false;
 
 		AllowPinning = true;
 		AllowClickthrough = true;
@@ -106,18 +106,9 @@ internal partial class StateControlWindow : M3Window, IM3BackgroundBlur
 
 	public override void PreOpenCheck()
 	{
-		var setting = Service.Config.ShowStateControlWindow;
-		if (setting.Value != _shownSetting)
-		{
-			IsOpen = setting.Value;
-		}
-		else if (IsOpen != setting.Value)
-		{
-			setting.Value = IsOpen;
-			Service.Config.Save();
-		}
-
-		_shownSetting = setting.Value;
+		// The window follows its setting and never writes it: whatever else closes it, such as the gamepad back button,
+		// would otherwise turn it off for good (A1597).
+		IsOpen = Service.Config.ShowStateControlWindow.Value;
 		base.PreOpenCheck();
 	}
 
@@ -253,7 +244,7 @@ internal partial class StateControlWindow : M3Window, IM3BackgroundBlur
 
 		if (closed)
 		{
-			IsOpen = false;
+			RotationSolverPlugin.ShowStateControlWindow(false);
 		}
 
 		var windowOpacity = WindowOpacity;

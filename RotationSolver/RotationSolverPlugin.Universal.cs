@@ -39,6 +39,13 @@ public sealed partial class RotationSolverPlugin : IAsyncDalamudPlugin
 
 	private static CrucibleSpoilsWindow? _crucibleSpoilsWindow;
 
+	/// <summary>Writes the player's choice for the State window; the window follows its setting (A1597).</summary>
+	internal static void ShowStateControlWindow(bool shown)
+	{
+		Service.Config.ShowStateControlWindow.Value = shown;
+		Service.Config.Save();
+	}
+
 	private static void FollowOccasions()
 	{
 		_crucibleTeamWindow?.FollowOccasion();

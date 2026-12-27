@@ -6,7 +6,8 @@ internal abstract class FullCtrlWindow(string name) : M3Window(name, BaseFlags)
 {
 	public const ImGuiWindowFlags BaseFlags = ImGuiWindowFlags.NoScrollbar
 						| ImGuiWindowFlags.NoNav
-						| ImGuiWindowFlags.NoScrollWithMouse;
+						| ImGuiWindowFlags.NoScrollWithMouse
+						| ImGuiWindowFlags.NoFocusOnAppearing;
 
 	protected override void PreDrawThemed()
 	{
