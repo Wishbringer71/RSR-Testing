@@ -125,6 +125,14 @@ Nächster Schritt: Konzept für den Weg über `AI.SetEnabled` und die befristete
 von BossModReborn und kann sich vor der Veröffentlichung ändern.
 Konzept 03, „Bewegung über BossMods Voreinstellungen“.
 
+### Thin Air vor der Wiederbelebung nach einem anderen oGCD · N
+Stirbt jemand, nachdem im laufenden GCD schon ein anderes oGCD fiel (etwa Assize), bleibt Thin Air aus, und Raise kostet 2400 MP. Nach einem Zauber mit
+Wirkzeit passt dagegen nur eine Fähigkeit: Geht dort Thin Air vor Swiftcast, kommt die Wiederbelebung später.
+Ort: `WHM_Reborn.EmergencyAbility`; Upstream hat die erste Lage in `BeirutaWHM` gelöst (8745ec786).
+Nächster Schritt: an den Mitschnitten messen, wie oft beide Lagen vorkommen, dann die Reihenfolge im Loop: Thin Air, wenn Swiftcast danach
+noch passt, schon läuft oder auf Abklingzeit ist, oder wenn die MP sonst nicht reichen.
+Konzept 11, „Die Regel“.
+
 ### BossMods neue Vorhersagen: geteilter Schaden, alle Treffer, Unterbrechungsziele · N
 Die nächste Fassung meldet mehr: den nächsten geteilten Treffer, alle vorhergesagten Treffer mit Zeit und Getroffenen, die verbotenen
 Blickrichtungen und welcher Gegner zu tanken, zu unterbrechen oder zu betäuben ist. RSR kennt die Getroffenen heute nur beim allerersten

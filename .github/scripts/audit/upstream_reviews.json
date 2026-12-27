@@ -9166,6 +9166,215 @@
      "mechanical": "Nur Upstreams Änderungstext, am Diff gelesen; das Fenster zeigt ihn als Upstreams Notizen (Konzept 03, „Hilfsfenster“)."
     }
    ]
+  },
+  "8745ec786fbbe6f0935235462660285ce3d22693": {
+   "units": [
+    {
+     "files": [
+      "RotationSolver/Engine/Actions/ActionCooldownInfo.cs"
+     ],
+     "goal": "In heruntergestuften Inhalten soll eine Aktion mit Ladungen gehen, sobald alle Ladungen der aktuellen Stufe da sind, statt auf die der Höchststufe zu warten.",
+     "fork": "Der Fork hatte denselben Fehler zweimal: in der Freigabe zum Kampfende (`RemainToFull`) und im Streckungsmaß der Abwehr, das die Gesamtzeit durch die Ladungen der aktuellen Stufe teilte.",
+     "better": "Upstream misst die fehlenden Ladungen an der Aufladezeit einer Ladung; das gilt für jede Aktion und jede Stufe an einer Stelle.",
+     "synergy": "Aus derselben Tatsache folgten zwei Korrekturen im Fork: die Freigabe zum Kampfende (A1580) und die Laufzeit eines Auslösers in `TriggerInEffect` (A1593).",
+     "counter": "Gegen eigene Änderungen spricht, dass Upstreams Stelle allein die meisten Aktionen trägt; die zwei Fork-Regeln lesen die Abklingzeit aber selbst und kämen ohne sie zum alten Ergebnis.",
+     "concepts": [
+      "08 „Zwei Ladungen: Schimmerschild wartet trotzdem“"
+     ],
+     "verdict": "verbessert",
+     "where": "A1593"
+    },
+    {
+     "files": [
+      "RotationSolver/Rotations/Healer/WhiteMage/BeirutaWHM.cs"
+     ],
+     "goal": "Thin Air soll eine anstehende Wiederbelebung auch dann freimachen, wenn im laufenden GCD schon eine andere Fähigkeit gefallen ist.",
+     "fork": "`WHM_Reborn` verlangt für beide Fälle, dass die letzte Aktion ein GCD war; nach Assize kostet Raise dort 2400 MP.",
+     "better": "Upstream trennt die zwei Zwecke: Vor einer teuren Heilung bleibt der zweite Platz frei, vor einer Wiederbelebung zählt das Mana mehr.",
+     "synergy": "Die Trennung passt zum späten Platz von Swiftcast im Fork (A693): Beide Fähigkeiten finden nach einem Sofortzauber Platz, nach einem gewirkten nur eine.",
+     "counter": "Für die unveränderte Übernahme spricht ihre Kürze; nach einem gewirkten Zauber nähme Thin Air aber Swiftcast den einzigen Platz, und der Tote läge länger.",
+     "concepts": [
+      "11 „Die Regel“",
+      "01 „WHM“"
+     ],
+     "verdict": "offen im TODO",
+     "where": "Thin Air vor der Wiederbelebung nach einem anderen oGCD · N"
+    },
+    {
+     "files": [
+      "RotationSolver/Rotations/Magical/BlackMage/BlackMageRotation.cs"
+     ],
+     "goal": "Der Burst soll nicht als offen gelten, solange eine Ladung Ley Lines bereitsteht und nur die zweite lädt.",
+     "fork": "Der Fork las die Eigenschaft unverändert von Upstream; seine eigenen Fenster fragen den Buff selbst.",
+     "better": "Mit zwei Ladungen maß die Restzeit die zweite Ladung, und der Burst galt fast immer als offen.",
+     "synergy": "Die gleichartigen Abfragen der übrigen Jobs (No Mercy, Fight or Flight, Presence of Mind) lesen Aktionen mit einer Ladung; geprüft, dort tritt der Fehler nicht auf.",
+     "counter": "Dagegen spräche, dass Ley Lines auch ohne Gruppenbuff Schaden bringt; die Eigenschaft beantwortet aber, ob ein Fenster läuft, nicht ob eines lohnt.",
+     "concepts": [
+      "01 „BLM“"
+     ],
+     "verdict": "übernommen",
+     "where": "A1580"
+    },
+    {
+     "files": [
+      "RotationSolver/Rotations/Magical/RedMage/RDM_Reborn.cs"
+     ],
+     "goal": "Unter Stufe 88 soll Acceleration auf Abklingzeit gehen, statt auf Embolden zu warten.",
+     "fork": "Der Fork fragt bei Manafication, ob das Warten einen Einsatz kostet; bei Acceleration fragte er es nicht.",
+     "better": "Acceleration lädt in 55 s, Embolden in 120 s: Das Warten kostete dort jeden zweiten Einsatz.",
+     "synergy": "Die Regel des Forks gegen verlorene Einsätze sagt dasselbe Ergebnis voraus; mit einer Ladung ist sie hier immer verletzt, eine Rechnung zur Laufzeit entfällt.",
+     "counter": "Für das Warten spräche der stärkere Einsatz unter Embolden; ein ganzer Einsatz mehr alle zwei Minuten wiegt das auf.",
+     "concepts": [
+      "03 „Eine Abklingzeit wartet auf einen Buff nur, wo das keinen Einsatz kostet“",
+      "01 „RDM“"
+     ],
+     "verdict": "übernommen",
+     "where": "A1580"
+    },
+    {
+     "files": [
+      "RotationSolver/Rotations/Melee/Dragoon/DRG_Reborn.cs"
+     ],
+     "goal": "Unter der Höchststufe sollen Life Surge, Dragonfire Dive und Jump nicht auf eine Aktion warten, die der Spieler noch nicht gelernt hat.",
+     "fork": "Der Fork fragt Stufe, Jobauftrag, Schalter und Burst an einer Stelle (`Presses`, `WaitsFor`) und deckt damit auch abgeschaltete Aktionen.",
+     "better": "Neu war Full Thrust als Vorgänger von Heavens' Thrust; ohne ihn ging Life Surge unter Stufe 86 am stärksten Treffer vorbei.",
+     "synergy": "Dieselbe Lücke bestand bei Chaos Thrust, dem Vorgänger von Chaotic Spring; er steht jetzt daneben (A1593).",
+     "counter": "Upstreams Prüfung von Stufe und Auftrag ist kürzer, übersieht aber eine Aktion, die der Spieler abgeschaltet hat; dann wartete der Rest den ganzen Kampf.",
+     "concepts": [
+      "01 „DRG“"
+     ],
+     "verdict": "verbessert",
+     "where": "A1593"
+    },
+    {
+     "files": [
+      "RotationSolver/Rotations/Melee/Dragoon/DragoonRotation.cs"
+     ],
+     "goal": "Die zweite Ladung Life Surge soll nach dem nächsten Waffengang wieder gehen, nicht erst nach einer anderen Fähigkeit.",
+     "fork": "Der Fork trug dieselbe Sperre an True North, Lightspeed, Oblation, Aurora, Recitation, Ley Lines und Neutral Sect.",
+     "better": "Ein GCD beendet die Sperre, und danach entscheidet der sichtbare Status; die Ladung verfällt nicht mehr.",
+     "synergy": "Alle gleichartigen Stellen sind umgestellt, nachdem an 14 Mitschnitten gemessen war, wie lange ein Status nach dem Druck ausbleibt (höchstens 0,81 s).",
+     "counter": "Für die alte Sperre spräche ein Status, der später als der nächste GCD ankommt; so lange braucht nach der Messung keiner.",
+     "concepts": [
+      "03 „Die Sperre bis zur Ankunft des Status endet mit der nächsten Aktion“"
+     ],
+     "verdict": "verbessert",
+     "where": "A1593"
+    },
+    {
+     "files": [
+      "RotationSolver/Rotations/Melee/Monk/MNK_Reborn.cs"
+     ],
+     "goal": "Masterful Blitz soll unter Stufe 68 gehen, wo es Riddle of Fire noch nicht gibt.",
+     "fork": "Der Fork gab ihn schon frei, wo Riddle of Fire nicht kommt (A1539), über seine eigene Eigenschaft.",
+     "better": "Upstreams Stufenprüfung steht in der Zeile selbst und braucht keine Fork-Zeile beim nächsten Merge.",
+     "synergy": "Upstreams Zeile deckt die Stufe, die Eigenschaft des Forks den abgeschalteten Burst; zusammen wartet der Blitz in keiner Lage auf nichts.",
+     "counter": "Nur Upstreams Zeile zu behalten wäre einfacher; mit abgeschaltetem Riddle of Fire hielte sie den Blitz dann den ganzen Kampf zurück.",
+     "concepts": [
+      "01 „MNK“"
+     ],
+     "verdict": "übernommen",
+     "where": "A1580"
+    },
+    {
+     "files": [
+      "RotationSolver/Rotations/Ranged/Dancer/DNC_Reborn.cs"
+     ],
+     "goal": "Das Finale des Standard Step soll auch mit bereitem Last Dance gehen, und unter der Höchststufe soll Flourish nicht auf Technical Step warten.",
+     "fork": "Der Fork hält Last Dance nur zurück, solange Technical Step wirklich ansteht; die Sperre des Finales hatte er nicht gesehen.",
+     "better": "Vorher stand der Tanz, bis Last Dance ablief; das ist im Kampf ein Stillstand von mehreren GCDs.",
+     "synergy": "Die Esprit-Grenze vor einem neuen Tanz ergänzt die Fork-Regel gegen überlaufende Leisten: Während des Tanzes geht kein Saber Dance.",
+     "counter": "Die Grenze von 90 Esprit ist eine feste Zahl ohne Herleitung; sie greift nur, wenn zugleich Last Dance bereitsteht, und kostet dann höchstens einen GCD Aufschub.",
+     "concepts": [
+      "01 „DNC“"
+     ],
+     "verdict": "übernommen",
+     "where": "A1580"
+    },
+    {
+     "files": [
+      "RotationSolver/Rotations/Tank/Gunbreaker/GNB_Reborn.cs"
+     ],
+     "goal": "No Mercy und Danger Zone sollen unter Stufe 100 zusammenfallen, ohne an der Abklingzeit von Gnashing Fang zu hängen.",
+     "fork": "Der Fork wartet nur auf ein No Mercy, das RSR auch drückt; Upstreams Fassung kennt den abgeschalteten Fall nicht.",
+     "better": "Drei Zweige sind einer: Danger Zone geht unter No Mercy oder wenn es länger als 15 s ausbleibt.",
+     "synergy": "Die einfachere Bedingung trägt zusammen mit der Prüfung des Forks auch den Lauf mit abgeschaltetem Burst.",
+     "counter": "Für die alten Zweige spräche die Folge hinter Gnashing Fang; der Verstärker zählt für beide Treffer gleich, die Reihenfolge darin nicht.",
+     "concepts": [
+      "01 „GNB“"
+     ],
+     "verdict": "übernommen",
+     "where": "A1580"
+    },
+    {
+     "files": [
+      "RotationSolver/Rotations/Tank/Paladin/PLD_Reborn.cs"
+     ],
+     "goal": "Fight or Flight soll zwischen Stufe 40 und 59 vor Rage of Halone gehen, dem Vorgänger von Royal Authority.",
+     "fork": "Der Fork setzt den eigenen Verstärker spät im GCD vor den stärksten Treffer, las dafür aber dieselbe Liste ohne Rage of Halone.",
+     "better": "Zwischen Stufe 40 und 59 fehlte der Auslöser am einzelnen Ziel ganz; Fight or Flight ging nur vor Prominence.",
+     "synergy": "Vorgänger einer Aktion fehlen als Klasse: Beim Dragoon war es Chaos Thrust, beim Rotmagier waren es die verzauberten Schritte der Combo (A1593).",
+     "counter": "Eine Ersetzung über die angepasste Aktion machte die Liste überflüssig; sie trifft hier nicht, weil die Rotation die Kennungen der Höchststufe nennt.",
+     "concepts": [
+      "01 „PLD“",
+      "03 „Der eigene Verstärker spät im GCD“"
+     ],
+     "verdict": "übernommen",
+     "where": "A1580"
+    },
+    {
+     "files": [
+      "RotationSolver/Changelog/changelog.json"
+     ],
+     "mechanical": "Nur Upstreams Text zur Fassung 7.5.8.31, am Diff gelesen; das Fenster zeigt ihn als Upstreams Notizen."
+    }
+   ]
+  },
+  "eac3a8889fefddce41a1c2a6fa9f338b5685fb44": {
+   "units": [
+    {
+     "files": [
+      "RotationSolver/Engine/Actions/ActionCooldownInfo.cs"
+     ],
+     "goal": "Eine Aktion, die in heruntergestuften Inhalten nur eine Ladung hat, soll nach der Aufladezeit dieser einen Ladung wieder bereitstehen.",
+     "fork": "Der Fork liest die aktuelle Ladungszahl über diese Eigenschaft und hatte für den Fall keine eigene Regel.",
+     "better": "Die Abfrage des Clients zählt über die volle Ladungszahl und gab die eine Ladung nach Upstreams Korrektur zu spät frei; Upstream liest deshalb die Laufzeit der Gruppe und teilt durch die volle Ladungszahl.",
+     "synergy": "Die Restzeit der eingereihten Aktion nutzt seit 7.5.8.33 dieselbe Rechnung (A1585); die Abwehrstreckung liest seit A1593 die Aufladezeit statt der Ladungszahl.",
+     "counter": "Die Sonderrechnung für genau eine Ladung ist ein Einzelfall neben der allgemeinen Abfrage; ohne sie bliebe die Aktion aber eine volle zweite Aufladezeit liegen.",
+     "concepts": [
+      "08 „Zwei Ladungen: Schimmerschild wartet trotzdem“"
+     ],
+     "verdict": "übernommen",
+     "where": "A1580"
+    }
+   ]
+  },
+  "c0ee3c120b1689ed6a7ae180e5c0f12ba95b84ed": {
+   "units": [
+    {
+     "files": [
+      "RotationSolver/Engine/Helpers/ActionManagerEx.cs",
+      "RotationSolver/Engine/Tweaks/AnimationLockTweak.cs"
+     ],
+     "goal": "Die Verkürzung der Sperre soll Mudras auslassen, deren Sperre der Client selbst behält, und die Korrektur der Abklingzeit soll in Spielzeit rechnen.",
+     "fork": "Der Fork prüfte an derselben Stelle, ob ein anderes Werkzeug das Paket geändert hat; ein Mudra sah für diese Prüfung wie ein fremder Eingriff aus und hielt die Verkürzung für das ganze Gebiet an.",
+     "better": "Upstream nennt die sechs Mudras beim Namen und fängt einen Fehler der Rechnung ab, bevor er den Spielthread erreicht.",
+     "synergy": "Mit der Ausnahme bleibt die Verkürzung des Forks beim Ninja an, und seine mittlere Frame-Zeit rechnet jetzt im selben Zeitmaß.",
+     "counter": "Eine Liste von Kennungen altert mit dem nächsten Patch; der Client gibt den Grund aber in keinem Feld des Pakets an, und BossModReborn führt dieselbe Ausnahme.",
+     "concepts": [
+      "03 „Weben, Animationssperre und Latenz“"
+     ],
+     "verdict": "verbessert",
+     "where": "A1585"
+    },
+    {
+     "files": [
+      "RotationSolver/RotationSolver.csproj",
+      "RotationSolver/packages.lock.json"
+     ],
+     "mechanical": "RebornMaterial 7.5.8.28 auf 7.5.8.29; `refscan` gegen die aktuelle Dalamud-Verteilung ohne ungelösten Verweis."
+    }
+   ]
   }
  }
 }

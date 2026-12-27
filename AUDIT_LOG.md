@@ -44256,6 +44256,17 @@ Aufgezeichnet mit `--record`.
 
 *Vorhersage:* Mit der ersten Fassung von BossModReborn nach 7.5.8.39 steht in `DefenseTrace.log` je Spielstart höchstens einmal „BossMod interface: answers as BossModReborn, was bound to BossMod - bound anew“ (keinmal, wenn BossMod beim Laden von RSR schon antwortet), und Raidwides tragen weiter eine Vorhersage. Fehlt jede Vorhersage bei laufendem Modul, wirkt es nicht. Eintrag `bossmod-interface-renamed`.
 
+### A1594 · Jedes Prüfskript des Workflows läuft auch im Push-Gate; drei Upstream-Bewertungen nachgetragen (27.12.2026)
+
+*Anlass:* Der Lauf von `build.yaml` vor dem Release war rot (52084240291, Kopf 553fc6d01): `check_upstream_reviews.py` nannte 8745ec786, eac3a8889 und c0ee3c120 als ohne Bewertung gemergt. Dasselbe Skript schlägt hier genauso an; das Push-Gate hatte trotzdem „0 failed“ gemeldet.
+
+- *Ursache im Gate:* `run_ci_checks.py` las aus dem Workflow nur einzeilige Schritte. Zwei Prüfungen stehen in Blöcken (`run: |`) und liefen deshalb nie hier: `check_upstream_reviews.py` und `check_attack_target.py`. Konzept 24 behauptete, das Gate führe alle Prüfungen aus.
+- *Behebung an der Klasse:* Der Prüflauf liest auch Blöcke, die nur aus Aufrufen von Prüfskripten bestehen, und bricht ab, wenn der Workflow ein Skript nennt, das hier niemand startet. Der Selbsttest deckt beide Seiten; am Workflow vor der Behebung meldet er die zwei Prüfungen. `check_attack_target.py` ist ohne Befund.
+- *Ursache der fehlenden Einträge, mein Fehler:* A1580 und A1585 bewerteten die Commits im Archiv, nicht im Register, das die Prüfung liest. Die Merges vom 25. und 26.12.2026 gingen so ohne die vorgeschriebene Form durch.
+- *Nachgeholt:* Jeder Teil der drei Commits ist am Diff gelesen und gegen Fork und Konzept gestellt. Dabei ergab sich eine Synergie, die im Archiv fehlte: Thin Air vor der Wiederbelebung nach einem anderen oGCD (`BeirutaWHM`, 8745ec786). Sie steht im TODO, weil sie die Reihenfolge mit Swiftcast berührt und an den Mitschnitten zu messen ist.
+
+*Prüfgrad:* Selbsttest, Prüflauf hier; der Code des Plugins ist unverändert.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

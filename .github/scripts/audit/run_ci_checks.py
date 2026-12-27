@@ -4,6 +4,10 @@ The workflow is the list of record: a local run over check_*.py alone misses the
 model scripts the workflow also runs (A264: scan18.py failed on main after a local run that
 never called it). Reading the steps from build.yaml keeps this runner from ageing behind it.
 
+A block step (run: |) counts when it holds nothing but calls of scripts. A script the workflow names and this runner neither
+reads nor knows from elsewhere (ELSEWHERE) stops the run: such a step would only ever run on GitHub, and a push would pass
+here with a finding in it (concept 24, A1594).
+
 Steps that need the upstream remote (fetched by a shell step in the workflow) expect it to be
 present locally as `upstream`.
 
@@ -34,12 +38,38 @@ import model_code_changed  # noqa: E402
 
 WORKFLOW = pathlib.Path('.github/workflows/build.yaml')
 STEP = re.compile(r'^\s*run:\s*(python3\s+\S+\.py(?:\s+[^#\n]*)?)\s*$')
+BLOCK = re.compile(r'^(\s*)run:\s*[|>][+-]?\s*$')
+CALL = re.compile(r'python3\s+[^\s"$]+\.py(?:\s+[^#]*)?')
+NAMED = re.compile(r'\.github/scripts/audit/(\w+)\.py')
+# Named by the workflow, run from another place: the models' own filter (changed_models here), and the check of the built
+# archive, which the pre-push gate runs after its build.
+ELSEWHERE = {'model_code_changed', 'check_plugin_zip'}
 MODELS = re.compile(r'^\s*MODELS="([^"]+)"\s*$', re.M)
 AUDIT = '.github/scripts/audit/'
 
 
 def steps(text):
-    return [m.group(1).strip() for m in map(STEP.match, text.splitlines()) if m]
+    lines, found, i = text.splitlines(), [], 0
+    while i < len(lines):
+        single, block = STEP.match(lines[i]), BLOCK.match(lines[i])
+        i += 1
+        if single:
+            found.append(single.group(1).strip())
+        elif block:
+            body = []
+            while i < len(lines) and (not lines[i].strip() or len(lines[i]) - len(lines[i].lstrip()) > len(block.group(1))):
+                body.append(lines[i].strip())
+                i += 1
+            body = [line for line in body if line and not line.startswith('#')]
+            if body and all(CALL.fullmatch(line) for line in body):
+                found += body
+    return [step for step in found if pathlib.Path(shlex.split(step)[1]).stem not in ELSEWHERE]
+
+
+def unread(text, found):
+    """The audit scripts the workflow names outside its comments that no step read here runs."""
+    named = {name for line in text.splitlines() if not line.lstrip().startswith('#') for name in NAMED.findall(line)}
+    return sorted(named - {pathlib.Path(shlex.split(step)[1]).stem for step in found} - ELSEWHERE)
 
 
 def models(text):
@@ -101,10 +131,20 @@ def self_test():
         "      - name: B\n        run: python3 .github/scripts/audit/check_b.py --check\n"
         "      - name: C\n        run: |\n          python3 not_a_single_line_step.py\n"
         "      - name: D\n        run: dotnet build\n"
+        "      - name: E\n        run: |\n          # why\n          python3 .github/scripts/audit/check_e.py --self-test\n"
+        "          python3 .github/scripts/audit/check_e.py\n"
+        "      - name: F\n        run: |\n          cd x\n          python3 .github/scripts/audit/check_f.py\n"
+        "      - name: G\n        run: |\n          python3 .github/scripts/audit/check_plugin_zip.py bin/latest.zip\n"
+        "      # python3 .github/scripts/audit/check_only_in_a_comment.py\n"
     )
     found = steps(sample)
     assert found == ['python3 .github/scripts/audit/check_a.py',
-                     'python3 .github/scripts/audit/check_b.py --check'], found
+                     'python3 .github/scripts/audit/check_b.py --check',
+                     'python3 not_a_single_line_step.py',
+                     'python3 .github/scripts/audit/check_e.py --self-test',
+                     'python3 .github/scripts/audit/check_e.py'], found
+    assert unread(sample, found) == ['check_f'], 'a script only a mixed block runs is reported, one in a comment is not'
+    assert unread(sample, found[:2]) == ['check_e', 'check_f'], 'a block step left unread is reported'
     assert models('        run: |\n          MODELS="m_one m_two"\n') == ['m_one', 'm_two'], 'the models line is read'
     assert models("no such line") == [], "without a models line there are none"
     assert unlisted_models(['a_model', 'phases'], ['a_model', 'b_model', 'check_x']) == ['b_model'], \
@@ -116,8 +156,8 @@ def self_test():
     def read(rev, name):
         return sources.get(('base' if rev is not None else None, name))
     assert changed_models(['m', 'n'], read) == ['m'], 'an imported module\'s code runs a model, a comment does not'
-    print('self-test ok: single-line Python steps are read with their arguments; '
-          'block scripts and other tools are left out; a model missing from the list is reported; a model runs on changed code of an imported module, '
+    print('self-test ok: single-line Python steps and blocks of nothing else are read with their arguments; a script the '
+          'workflow names and nothing runs here is reported; other tools are left out; a model missing from the list is reported; a model runs on changed code of an imported module, '
           'not on a comment')
 
 
@@ -142,6 +182,10 @@ def main():
 
     text = WORKFLOW.read_text(encoding='utf-8')
     found = steps(text)
+    lost = unread(text, found)
+    if lost:
+        print('script(s) the workflow runs in a form this runner does not read, so no push would check them:', ', '.join(lost))
+        return 2
     named = models(text)
     unlisted = unlisted_models(named, [path.stem for path in pathlib.Path(AUDIT).glob('*.py')])
     if unlisted:
