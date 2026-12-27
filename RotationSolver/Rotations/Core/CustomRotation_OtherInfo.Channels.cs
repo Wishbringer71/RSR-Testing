@@ -411,7 +411,7 @@ public partial class CustomRotation
 	/// <param name="bigStatus">Its status on the player.</param>
 	protected static bool RampartTakesPredictedTankbuster(IBaseAction big, StatusID bigStatus)
 		=> !big.EnoughLevel
-			|| (!StatusHelper.PlayerHasStatus(true, bigStatus) && !IsLastAbility(false, big));
+			|| (!StatusHelper.PlayerHasStatus(true, bigStatus) && !IsLastAction(false, big));
 
 	/// <summary>
 	/// Whether a tankbuster on the player lands within <paramref name="seconds"/> and can hurt him - the

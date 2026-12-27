@@ -15,6 +15,15 @@ namespace RotationSolver.Engine.Helpers
 			var reference = DataCenter.Role is JobRole.Healer or JobRole.RangedMagical
 				? (uint)ActionID.CurePvE
 				: (uint)ActionID.HeatedSplitShotPvE;
+			return GetAdjustedRecastTime(reference);
+		}
+
+		/// <summary>
+		/// The recast the game names for this action at the player's speed, in seconds; for a charged one the time of one
+		/// charge, whatever the synced level.
+		/// </summary>
+		public static float GetAdjustedRecastTime(uint reference)
+		{
 			return ActionManager.GetAdjustedRecastTime(ActionType.Action, reference) / 1000f;
 		}
 	}

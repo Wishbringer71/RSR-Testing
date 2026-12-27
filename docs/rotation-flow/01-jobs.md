@@ -750,7 +750,7 @@ Fehlgriff, mal dem Aufschlag des kritischen Treffers, unter beiden Buffs.
 Mitschnitt gingen beide Ladungen auf Wheeling Thrust und Lance Barrage. (A) Gebaut: die großen Finisher, ein Nebenfinisher nur im letzten GCD von Battle Litany unter Life of the Dragon. (B) Nur die großen Finisher, auch am Ende von Battle Litany: Eine
 Ladung, die bis dahin keinen findet, fiele danach ohne den Buff. *Abwägung im Kampf:* (A) stärkt: 120 Potenz mal dem
 kritischen Aufschlag je vermiedenem Fehlgriff, unter beiden Buffs. Schwäche: Im letzten GCD trägt Life Surge nur einen
-Nebenfinisher (340). Chance: Die Potenzen stehen im Job-Guide und folgen dem Patch. Bedrohung: [Schätzung: Verliert der
+Nebenfinisher (340). Unter Stufe 86 steht Chaos Thrust an der Stelle von Chaotic Spring und zählt gleich (A1593). Chance: Die Potenzen stehen im Job-Guide und folgen dem Patch. Bedrohung: [Schätzung: Verliert der
 Dragoon in Battle Litany GCDs durch Bewegung, finden zwei Ladungen weniger als drei große Treffer; dann trägt die
 Klausel des letzten GCD.] (0) verschenkt 120 je Fehlgriff, (B) den Buff auf der übrigen Ladung. Es überwiegt (A).
 *Falsifikation:* (1) *Kein Defekt:* widerlegt am Mitschnitt vom 15.11.2026. (2) *Option falsch:* Die drei großen Treffer

@@ -44238,6 +44238,24 @@ Aufgezeichnet mit `--record`.
 
 *Prüfgrad:* Lesender Durchgang eines Hilfsagenten (LLM, kein unabhängiger Prüfer nach „Prüfgrad“), jeder übernommene Befund von mir am Text gehalten; die Voreinstellung am Code, der Name am Job-Guide, die Rechnung nachgerechnet. `check_concept_refs.py` und `check_todo_open.py` grün. Die Potenzen je Stufe (garlandtools laut Bericht) habe ich nicht selbst gelesen; sie stehen nur im TODO als zu rechnen, nicht im Konzept.
 
+### A1593 · BossModReborns neue Schnittstelle, Sperre bis zum Status, Ladungen stufensynchron, Combo-Kennungen (27.12.2026)
+
+*Auftrag:* „sync mit upstream, analyse im vollen loop auf synergieeffekte, branch zu main, compile, release, neuer branch. das alles vorziehen“ (27.12.2026).
+
+*Abgleich:* Upstream `main` 595a79609 (7.5.8.33), 0 Commits ausstehend. Bewegte Quellen: BossModReborn 2851935a9 → 510443df2, Dalamud a39ab31bd → c55be22c6 (Lokalisierung, `ITooltip`), dajoey/lalalazy ffe70bf0e → b4f3204e6 (Werkzeuge), ofnature/Daedalus 10832b6e6 → f11f39120 (Ausrüstungsoptimierer entfernt), priestkos/KosHome 8f191733f → 4ee99abae (Pin), awgil/ffxiv_bossmod f078ceb29 → 9b2682e75 (Kampfmodul). Nutzen für RSR hat nur BossModReborn. Landelor/XelsCombatAI war nicht erreichbar.
+
+- *BossModReborn benennt seine Schnittstelle um (2d5577afa, 26.12.2026, nach 7.5.8.39, unveröffentlicht):* Jede Funktion heißt dort `BossModReborn.…` statt `BossMod.…`; `Presets.…` entfällt. RSR band fest den alten Namen und hätte mit der nächsten Fassung alle Vorhersagen verloren, ohne Meldung im Kampf. `BossModIpc` fragt je Bild, welcher Name antwortet, und bindet bei einem Wechsel alles neu; die Felder sind dafür nicht mehr `readonly`. Die Funktionen, die RSR liest, habe ich je Name in beiden Fassungen am Quelltext verglichen: gleiche Bedeutung; zwei Unterschiede ohne Wirkung (`Hints.ForbiddenZonesNextActivation` endet unten bei 0, `AI.NaviTargetPos` trägt die Höhe des Spielers, RSR rechnet waagerecht).
+- *Was ohne Voreinstellungen fehlt:* die Bewegung in die Seite und die Bewegung zur Heilung eines tödlichen Zählers bei ausgeschalteter KI. RSR fragt sie dort nicht mehr ab und nennt den Grund in der Spur; der neue Weg steht im TODO.
+- *Prüfmittel:* `check_bmr_contract.py` hält jede gebundene Funktion und den Namen gegen BossModReborns Hauptzweig. Selbsttest: umbenannte Funktion, umbenanntes Ereignis, Anmeldung nur im Kommentar, unbekannter Name, leere eigene Seite, Ausnahme nur für die Voreinstellungen.
+- *Synergie aus Upstreams Life-Surge-Korrektur:* Die Sperre „war die letzte Fähigkeit“ hält über den Status hinaus, bis eine andere Fähigkeit fällt. Umgestellt auf „war die letzte Aktion“: True North, Lightspeed, Oblation, Aurora, Excogitation nach Recitation, Retrace nach Ley Lines, Neutral Sect als Brücke, Schutzwall neben der großen Minderung. Gegenthese „der Status kommt erst nach dem GCD“ gemessen an 14 Mitschnitten vom Dezember 2026 (1739 Paare aus Aktion und Status): am längsten Oblation mit 0,81 s; bis zur nächsten Fähigkeit liegen zwei Ausführungssperren.
+- *Synergie aus Upstreams Ladungen in heruntergestuften Inhalten:* `TriggerInEffect` teilte die Gesamtzeit durch die Ladungen der aktuellen Stufe und hielt einen Auslöser länger für laufend; es liest jetzt die Aufladezeit einer Ladung, an der Auslöseraktion selbst, weil deren Knopf während der Wirkung wechselt.
+- *True North:* Die zweite Bedingung derselben Zeile, 0,63 s Rest bis zum GCD, ist durch das gemessene Fenster der Aktion ersetzt (`AbilityWindowFor`); vor der ersten Messung gilt Upstreams Fenster von 0,5 s, wie bei jeder Fähigkeit.
+- *Fehlende Kennungen:* Dragoon: Chaos Thrust zählt für Life Surge wie Chaotic Spring. Rotmagier: „during burst combos“ erkannte nur die Combo ohne Mana, nicht Enchanted Riposte und Enchanted Zwerchhau; ein Vercure konnte die Combo nach dem ersten oder zweiten Schritt brechen. Der Rotmagier fiel bei derselben Suche auf.
+
+*Prüfgrad:* statisch an beiden BossMod-Fassungen, Build, Selbsttest; die Dauer bis zum Status an Mitschnitten. Der Wechsel des Namens ist im Spiel nicht beobachtet, weil die Fassung nicht veröffentlicht ist.
+
+*Vorhersage:* Mit der ersten Fassung von BossModReborn nach 7.5.8.39 steht in `DefenseTrace.log` je Spielstart höchstens einmal „BossMod interface: answers as BossModReborn, was bound to BossMod - bound anew“ (keinmal, wenn BossMod beim Laden von RSR schon antwortet), und Raidwides tragen weiter eine Vorhersage. Fehlt jede Vorhersage bei laufendem Modul, wirkt es nicht. Eintrag `bossmod-interface-renamed`.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

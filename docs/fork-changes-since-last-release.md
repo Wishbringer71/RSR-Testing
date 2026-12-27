@@ -36,6 +36,15 @@ What this release changes in the fight. For the whole distance from upstream, se
 - **Attacks that hit you several times at once are counted in full.** RSR reads damage the game has announced but not yet
   applied, to react to a deadly hit in time. When one attack struck the same character two or three times, only the first
   hit counted. All of them do now, for tank invulnerabilities and for healing.
+- **An ability with charges is no longer stuck until another ability is used.** After True North, Lightspeed, Oblation, Aurora or
+  Retrace, RSR refused the next use until any other ability had gone out, even long after the effect had ended. It now waits
+  only until the effect can be seen. The same lock kept a Scholar from a rescue Excogitation after Recitation was spent.
+- **Ready for BossModReborn's next version.** It renames everything other plugins read from it. RSR follows the name by itself,
+  also when BossModReborn is updated while the game runs, so predicted raidwides, tankbusters and safe spots stay. That
+  version drops its presets: until RSR uses the new way, "Move into positionals through BossMod" pauses
+  there, and "Move to end a death counter through BossMod" needs BossMod's AI switched on.
+- **Mitigation is no longer spread too far apart in synced content.** Below the level that gives an ability its second charge, RSR
+  took it for still running longer than it was and held back the rest of your mitigation.
 
 ## Summoner
 - **Energy Drain no longer sits ready for most of a minute.** RSR used Energy Drain and Energy Siphon only while a big summon
@@ -47,3 +56,12 @@ What this release changes in the fight. For the whole distance from upstream, se
 - **The fight opens with the big summon when it is ready.** RSR used to open with a primal, which sends Carbuncle away and held
   the big summon back for 6 to 8 s. A filler spell now lands the first hit and the summon follows. While you are moving,
   a primal still opens.
+
+## Red Mage
+- **Vercure and Verraise no longer break the melee combo.** "Prevent healing during burst combos" and "Prevent raising during
+  burst combos" did not recognise the combo's enchanted steps, the ones a fight uses. They hold through them now; healing
+  still goes out when no healer lives or a member is about to die.
+
+## Dragoon
+- **Life Surge knows Chaos Thrust.** Below level 86 it takes the place of Chaotic Spring as the last strong hit before Battle
+  Litany ends.

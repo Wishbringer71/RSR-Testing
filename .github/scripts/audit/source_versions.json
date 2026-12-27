@@ -21,8 +21,8 @@
   },
   {
    "repo": "awgil/ffxiv_bossmod",
-   "commit": "f078ceb299fa9513e9fea13dd7e705fbdd81cbe6",
-   "date": "2026-12-24",
+   "commit": "9b2682e75e32faa1e7db22b41967c0a8aed8e6d2",
+   "date": "2026-12-27",
    "use": "BossMod (Original)"
   },
   {
@@ -33,14 +33,14 @@
   },
   {
    "repo": "dajoey/lalalazy",
-   "commit": "ffe70bf0e5d04f69279f34e84107a37de82005bf",
-   "date": "2026-12-26",
+   "commit": "b4f3204e6d05c0247f61c14f1f326d169fe9732d",
+   "date": "2026-12-27",
    "use": "GluttonyCombo, LazyCrucible: Crucible-Aufzeichnungen, Sanduhr, Futter (A674, A679)"
   },
   {
    "repo": "FFXIV-CombatReborn/BossmodReborn",
-   "commit": "2851935a97a0774b7a75a91376ec883aa4c65d36",
-   "date": "2026-12-26",
+   "commit": "510443df2d394956ff9c69004f64c6da05e208a8",
+   "date": "2026-12-27",
    "use": "Crucible-Module, Mechaniken, Vertrag mit RSR (Konzept 21, Code.md), Blickliste GazeActions.g.cs (Konzept 13), Projektion in die 3D-Welt und Ringe im Modulcode (Konzept 13, A921)"
   },
   {
@@ -57,8 +57,8 @@
   },
   {
    "repo": "goatcorp/Dalamud",
-   "commit": "a39ab31bd912b3b8836544fbad832866823d1969",
-   "date": "2026-12-26",
+   "commit": "c55be22c6a93166b6b234d20a465e26eb595ddf6",
+   "date": "2026-12-27",
    "use": "Client-API"
   },
   {
@@ -129,8 +129,8 @@
   },
   {
    "repo": "ofnature/Daedalus",
-   "commit": "10832b6e685b383c1eb9f843ea6b611d7b5a3bdb",
-   "date": "2026-12-26",
+   "commit": "f11f3912030917f2da5ae4e76712780b037bc42e",
+   "date": "2026-12-27",
    "use": "Feldnotizen, Rotationen aller Jobs, Crucible (A600, A660)"
   },
   {
@@ -249,8 +249,8 @@
   },
   {
    "repo": "priestkos/KosHome",
-   "commit": "8f191733f2b8f95c82fb350c5a00aeb7c0395410",
-   "date": "2026-12-24",
+   "commit": "4ee99abae0d02e053560a3b3a9b75a34629792c8",
+   "date": "2026-12-27",
    "use": "PvP: Frontline-Strategie, FrontlineAdvisor als App darin (Konzept 25, Quellen; A1005)"
   },
   {

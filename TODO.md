@@ -116,6 +116,23 @@ Nächster Schritt: sein Wortlaut in der Kommentierung lesen, den Höchstweg als 
 Fehlschläge auswerten; was über das Zittern hinausgeht, im Loop bis zur Vorlage führen.
 Konzept 02, „Positionals: wo stehen, wer bewegt, wann True North“.
 
+### Bewegung über BossMods KI-Einstellungen · N
+Mit der nächsten Fassung von BossModReborn gibt es keine Voreinstellungen mehr. Die Bewegung in die Seite bleibt dann aus, und zur Heilung
+eines tödlichen Zählers führt BossMod nur mit eingeschalteter KI.
+Ort: `PositionalMove`, `DeathCounterMove`, `BossModMove`.
+Nächster Schritt: Konzept für den Weg über `AI.SetEnabled` und die befristeten Überschreibungen der KI-Einstellungen
+(Bewegungsart, Seite) samt Rückgabe bei Fensterende, Tod und Entladen, dann der Code. Die Schnittstelle liegt auf dem Hauptzweig
+von BossModReborn und kann sich vor der Veröffentlichung ändern.
+Konzept 03, „Bewegung über BossMods Voreinstellungen“.
+
+### BossMods neue Vorhersagen: geteilter Schaden, alle Treffer, Unterbrechungsziele · N
+Die nächste Fassung meldet mehr: den nächsten geteilten Treffer, alle vorhergesagten Treffer mit Zeit und Getroffenen, die verbotenen
+Blickrichtungen und welcher Gegner zu tanken, zu unterbrechen oder zu betäuben ist. RSR kennt die Getroffenen heute nur beim allerersten
+Treffer; ein Tankbuster kurz nach einem Raidwide nennt nicht, wen er trifft.
+Ort: `BossModUpdater`, Blickwache, Wahl des Unterbrechungsziels.
+Nächster Schritt: je Meldung im Loop prüfen, welche Regel sie verbessert, sobald die Fassung veröffentlicht ist.
+Konzept 08, „Die proaktive Schicht hängt fast vollständig an BossModReborn“.
+
 ### Pflege auf dem Tank im Pull: Lagen, Whispering Dawn, Addersting, Reserve · N
 Die Pflege hängt an „dem Tank“: ohne Tank, mit zwei Tanks und mit NPC-Tank ist nichts gesagt. Whispering Dawn als
 Vorab-HoT des Gelehrten ist nicht bewertet, obwohl sein Prüfauftrag die Feen-Fähigkeiten nennt. Die Kostenrechnung der

@@ -7,42 +7,42 @@ namespace RotationSolver.Integrations.IPC;
 internal static class BMRTimeline_IPCSubscriber
 {
 	private static readonly EzIPCDisposalToken[] _disposalTokens =
-		EzIPC.Init(typeof(BMRTimeline_IPCSubscriber), "BossMod", SafeWrapper.None);
+		BossModIpc.Bind(typeof(BMRTimeline_IPCSubscriber), SafeWrapper.None);
 
 	internal static bool IsEnabled => IPCSubscriber_Common.IsReady("BossModReborn");
 
 	[EzIPC("HasActiveModule", true)]
-	internal static readonly Func<bool>? HasActiveModule;
+	internal static Func<bool>? HasActiveModule;
 
 	[EzIPC("ActiveModuleName", true)]
-	internal static readonly Func<string?>? ActiveModuleName;
+	internal static Func<string?>? ActiveModuleName;
 
 	[EzIPC("Timeline.NextRaidwideIn", true)]
-	internal static readonly Func<float>? NextRaidwideIn;
+	internal static Func<float>? NextRaidwideIn;
 
 	[EzIPC("Timeline.NextTankbusterIn", true)]
-	internal static readonly Func<float>? NextTankbusterIn;
+	internal static Func<float>? NextTankbusterIn;
 
 	[EzIPC("Timeline.NextKnockbackIn", true)]
-	internal static readonly Func<float>? NextKnockbackIn;
+	internal static Func<float>? NextKnockbackIn;
 
 	[EzIPC("Timeline.NextDowntimeIn", true)]
-	internal static readonly Func<float>? NextDowntimeIn;
+	internal static Func<float>? NextDowntimeIn;
 
 	[EzIPC("Timeline.NextDowntimeEndIn", true)]
-	internal static readonly Func<float>? NextDowntimeEndIn;
+	internal static Func<float>? NextDowntimeEndIn;
 
 	[EzIPC("Timeline.NextVulnerableIn", true)]
-	internal static readonly Func<float>? NextVulnerableIn;
+	internal static Func<float>? NextVulnerableIn;
 
 	[EzIPC("Timeline.NextVulnerableEndIn", true)]
-	internal static readonly Func<float>? NextVulnerableEndIn;
+	internal static Func<float>? NextVulnerableEndIn;
 
 	[EzIPC("Hints.NextDamageIn", true)]
-	internal static readonly Func<float>? NextDamageIn;
+	internal static Func<float>? NextDamageIn;
 
 	[EzIPC("Hints.NextDamageType", true)]
-	internal static readonly Func<int>? NextDamageType;
+	internal static Func<int>? NextDamageType;
 
 	// The bitmask of who the next predicted damage event hits. Belongs with the two above and only
 	// with them: all three read PredictedDamage[0], the entry BossMod sorts to the front by
@@ -53,28 +53,28 @@ internal static class BMRTimeline_IPCSubscriber
 	// and does not move with the party list. Bits 1..7 are the rest of the party, 8..23 the
 	// alliance, 24..63 other allies - a mapping this fork does not need and therefore does not make.
 	[EzIPC("Hints.PredictedDamagePlayers", true)]
-	internal static readonly Func<ulong>? PredictedDamagePlayers;
+	internal static Func<ulong>? PredictedDamagePlayers;
 
 	[EzIPC("Hints.NextRaidwideDamageIn", true)]
-	internal static readonly Func<float>? NextRaidwideDamageIn;
+	internal static Func<float>? NextRaidwideDamageIn;
 
 	[EzIPC("Hints.NextTankbusterDamageIn", true)]
-	internal static readonly Func<float>? NextTankbusterDamageIn;
+	internal static Func<float>? NextTankbusterDamageIn;
 
 	[EzIPC("Hints.SpecialModeIn", true)]
-	internal static readonly Func<float>? SpecialModeIn;
+	internal static Func<float>? SpecialModeIn;
 
 	[EzIPC("Hints.SpecialModeType", true)]
-	internal static readonly Func<int>? SpecialModeType;
+	internal static Func<int>? SpecialModeType;
 
 	[EzIPC("Hints.IsPositionSafe", true)]
-	internal static readonly Func<Vector3, bool>? IsPositionSafe;
+	internal static Func<Vector3, bool>? IsPositionSafe;
 
 	[EzIPC("Hints.IsDashSafe", true)]
-	internal static readonly Func<Vector3, Vector3, bool>? IsDashSafe;
+	internal static Func<Vector3, Vector3, bool>? IsDashSafe;
 
 	[EzIPC("Hints.IsFixedDashSafe", true)]
-	internal static readonly Func<float, bool, bool>? IsFixedDashSafe;
+	internal static Func<float, bool, bool>? IsFixedDashSafe;
 
 	internal static void Dispose() => IPCSubscriber_Common.DisposeAll(_disposalTokens);
 }

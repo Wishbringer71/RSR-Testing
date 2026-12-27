@@ -10,12 +10,12 @@ namespace RotationSolver.Integrations.IPC;
 internal static partial class BMRPlan_IPCSubscriber
 {
 	private static readonly EzIPCDisposalToken[] _disposalTokens =
-		EzIPC.Init(typeof(BMRPlan_IPCSubscriber), "BossMod", SafeWrapper.AnyException);
+		BossModIpc.Bind(typeof(BMRPlan_IPCSubscriber), SafeWrapper.AnyException);
 
 	internal static bool IsEnabled => IPCSubscriber_Common.IsReady("BossModReborn");
 
 	[EzIPC("Plan.GetUpcomingActions", true)]
-	internal static readonly Func<float, string>? GetUpcomingActions;
+	internal static Func<float, string>? GetUpcomingActions;
 
 	private static ICallGateSubscriber<object>? _actionsChangedSubscriber;
 	private static Action? _actionsChangedCallback;
@@ -27,7 +27,7 @@ internal static partial class BMRPlan_IPCSubscriber
 		try
 		{
 			_actionsChangedCallback = callback;
-			_actionsChangedSubscriber = Svc.PluginInterface.GetIpcSubscriber<object>("BossMod.Plan.ActionsChanged");
+			_actionsChangedSubscriber = Svc.PluginInterface.GetIpcSubscriber<object>($"{BossModIpc.Prefix}.Plan.ActionsChanged");
 			_actionsChangedSubscriber.Subscribe(OnActionsChanged);
 			return true;
 		}
@@ -68,7 +68,7 @@ internal static partial class BMRPlan_IPCSubscriber
 		var func = GetUpcomingActions;
 		if (func == null)
 		{
-			LogChange("GetUpcomingActions IPC func is not bound (BossMod.Plan.GetUpcomingActions endpoint not found).");
+			LogChange($"GetUpcomingActions IPC func is not bound ({BossModIpc.Prefix}.Plan.GetUpcomingActions endpoint not found).");
 			return [];
 		}
 

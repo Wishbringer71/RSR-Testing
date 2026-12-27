@@ -188,7 +188,7 @@ public sealed partial class DRG_Reborn : DragoonRotation
 				HasBattleLitany &&
 				LOTDTime > 0 &&
 				StatusHelper.PlayerWillStatusEndGCD(1, 0, true, StatusID.BattleLitany) &&
-				nextGCD.IsTheSameTo(true, ChaoticSpringPvE, LanceBarragePvE, WheelingThrustPvE, FangAndClawPvE);
+				nextGCD.IsTheSameTo(true, ChaosThrustPvE, ChaoticSpringPvE, LanceBarragePvE, WheelingThrustPvE, FangAndClawPvE);
 
 			var lsLowLevel =
 				(!DisembowelPvE.EnoughLevel && nextGCD.IsTheSameTo(true, VorpalThrustPvE)) ||
@@ -197,7 +197,7 @@ public sealed partial class DRG_Reborn : DragoonRotation
 				(!BattleLitanyPvE.EnoughLevel && nextGCD.IsTheSameTo(true, FullThrustPvE)) ||
 				(!HeavensThrustPvE.EnoughLevel && !DrakesbanePvE.EnoughLevel &&
 				 HasBattleLitany && HasLanceCharge && LOTDTime > 0 &&
-				 nextGCD.IsTheSameTo(true, ChaoticSpringPvE, LanceBarragePvE, WheelingThrustPvE, FangAndClawPvE));
+				 nextGCD.IsTheSameTo(true, ChaosThrustPvE, ChaoticSpringPvE, LanceBarragePvE, WheelingThrustPvE, FangAndClawPvE));
 
 			var lifeSurgeReady = lsOnBigHit || lsOnAltFinishersDuringBuff || lsLowLevel || IsLastPackStep(nextGCD);
 

@@ -113,6 +113,12 @@ internal static class BossModUpdater
 			return;
 		}
 
+		if (BossModIpc.Update())
+		{
+			// The plan's event has the new name too; BMRPlanUpdater subscribes again with its next update.
+			BMRPlanUpdater.Disable();
+		}
+
 		try
 		{
 			DataCenter.BMRHasActiveModule = SafeCall(BMRTimeline_IPCSubscriber.HasActiveModule, false, "HasActiveModule");

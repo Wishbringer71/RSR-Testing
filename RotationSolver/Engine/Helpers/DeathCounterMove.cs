@@ -80,7 +80,7 @@ internal static class DeathCounterMove
 		if (!_leftoverChecked && BMRInfo_IPCSubscriber.IsEnabled)
 		{
 			_leftoverChecked = true;
-			if (!Active && BMRInfo_IPCSubscriber.PresetsGetActive?.Invoke() == PresetName)
+			if (!Active && BossModIpc.HasPresets && BMRInfo_IPCSubscriber.PresetsGetActive?.Invoke() == PresetName)
 			{
 				BossModMove.Clear(PresetName, "death counter move");
 				DefenseTrace.Line($"death counter move: {PresetName} was still active from an earlier session - switched off");
@@ -145,6 +145,7 @@ internal static class DeathCounterMove
 		// With the mode lent, the AI walks him: RSR's preset gives way to it and to the player's, the mode stays.
 		var lent = LendFullMovement(status, left);
 		why = BossModMove.AiWalks() ? "BossMod's AI walks you in this fight"
+			: !BossModIpc.HasPresets ? "BossMod has no presets any more, its own AI only"
 			: _refused ? "BossMod refused the preset"
 			: BossModMove.ForeignPreset() is { } other ? $"your BossMod preset {other} is active"
 			: string.Empty;
@@ -434,11 +435,12 @@ internal static class DeathCounterMove
 		}
 	}
 
-	// An override another plugin removed or changed meanwhile is no longer RSR's.
+	// An override another plugin removed or changed meanwhile is no longer RSR's. Since the renamed interface each plugin
+	// holds its own: with RSR's gone, the other one counts again without RSR setting it anew (A1593).
 	private static bool OverrideGivenBack(string original)
 		=> BMRInfo_IPCSubscriber.AiIsMovementModeOverridden?.Invoke() == true
 			&& BMRInfo_IPCSubscriber.AiGetMovementMode?.Invoke() == ModeFull
-			&& (_modeOverriddenBefore
+			&& (_modeOverriddenBefore && BossModIpc.HasPresets
 				? BMRInfo_IPCSubscriber.AiSetMovementModeOverride?.Invoke(original)
 				: BMRInfo_IPCSubscriber.AiClearMovementModeOverride?.Invoke()) == true;
 

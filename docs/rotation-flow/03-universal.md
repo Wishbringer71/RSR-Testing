@@ -4213,7 +4213,8 @@ Zeile schreibt. Welche Zeilen eine Regel schreibt, steht in ihrem Konzept (die A
     einen Gewinn dieser Größe nur eine Fehlerquelle ist.
   Es gilt wie die Verkürzung in PvE und PvP.
 - *Webregel* (`ActionHelper.AbilityClipWindow`, `AbilityWindowFor`): Eine Fähigkeit beginnt nur, wenn ihre Sperre samt
-  erwartetem Rest endet, bevor der GCD frei wird.
+  erwartetem Rest endet, bevor der GCD frei wird. True North fragt dasselbe Fenster ein zweites Mal selbst (A1593; bis dahin fest
+  0,63 s): Der Knopf bleibt so auch zu, solange kein GCD läuft, außer im Countdown.
   - Der erwartete Rest ist das, was der aktuelle Schnitt von den Verzögerungen des Gebiets übrig lässt, als Mittel plus
     mittlere Abweichung. Kürzt ein anderes Werkzeug, ist es der gemessene Rest nach allen Werkzeugen.
   - *Welche Sperre zählt* (A1463): die eigene der Fähigkeit, sobald der Server sie einmal gegeben hat; bis dahin, und wo
@@ -5557,6 +5558,26 @@ party member in danger before an announced hit and no other party mitigation is 
     Umbenennung ein und träfe jeden Zauber. (2) *Option falsch, 0 s war die sichere Seite:* Die Grenze schützt vor einem Zauber,
     den BossMods Weg abbräche; ohne Aussage entscheidet RSRs eigene Erkennung wie ohne BossMod. (3) *Ausgeliefert, und nichts
     ändert sich:* richtig, solange beide Funktionen da sind.
+- *Schnittstelle unter neuem Namen* (A1593): BossModReborn benennt nach 7.5.8.39 jede seiner Funktionen um, von `BossMod.…` in
+  `BossModReborn.…` (2d5577afa vom 26.12.2026, auf seinem Hauptzweig, am 27.12.2026 in keiner veröffentlichten Fassung), damit sie sich nicht
+  mehr mit dem ursprünglichen BossMod überschneiden. Was RSR liest, bleibt unter dem neuen Namen mit gleicher Bedeutung; nur die
+  Voreinstellungen entfallen („Bewegung über BossMods Voreinstellungen“).
+  - *Im Kampf ohne Anpassung:* RSR verlöre mit der nächsten Fassung alle Vorhersagen auf einmal: Raidwides und Tankbuster erst ab ihrem
+    Wirkbalken, keine Prüfung der Landepunkte, kein Halt vor Pyretic, kein Plan, keine Gattungen im Crucible. Zu sehen wäre nichts, weil
+    „keine Aussage“ aussieht wie ein ruhiger Kampf.
+  - *Was gilt:* RSR fragt je Bild, unter welchem der beiden Namen BossModReborn antwortet, und bindet alle Funktionen und das Ereignis des
+    Plans neu, sobald der andere antwortet (`BossModIpc`). Antworten beide, gilt der neue Name: Unter dem alten kann das ursprüngliche BossMod
+    antworten. Antwortet keiner, bleibt der letzte.
+  - *Optionen:* (0) Nichts tun, bis Upstream den Namen ändert: Bis dahin fehlen die Vorhersagen. (A) Nur den neuen Namen binden: Sie fehlen
+    heute, mit 7.5.8.39. (B) Den Namen einmal beim Laden wählen: Dalamud erneuert Plugins auch in der laufenden Sitzung, und RSR bliebe bis zu
+    seinem nächsten Laden ohne Vorhersage. (C) Je Bild prüfen, bei Wechsel neu binden: Kosten zwei Abfragen je Bild. Es gilt (C).
+  - *Funktionen gegen den Hauptzweig* (`check_bmr_contract.py`): Jede Funktion, die RSR bindet, muss dort angemeldet sein, unter einem der
+    beiden Namen. Ausgenommen sind nur die Voreinstellungen, die es dort nicht mehr gibt. *Wogegen:* Benennt BossModReborn eine Funktion um,
+    fällt ihre Vorhersage still aus, für jeden Job in jedem Kampf mit Modul. *Aufwand:* ein Abruf je Prüflauf im vorhandenen Skript.
+  - *Falsifikation:* (1) *Kein Defekt:* mit 7.5.8.39 keiner, mit der nächsten Fassung alle Funktionen; am Quelltext beider Fassungen belegt.
+    (2) *Option falsch, die neue Fassung kann noch anders heißen:* Dann antwortet keiner der beiden Namen, wie ohne Anpassung;
+    `check_bmr_contract.py` hält Namen und Funktionen gegen den Hauptzweig und meldet es vor der Veröffentlichung. (3) *Ausgeliefert, und nichts
+    ändert sich:* richtig, solange BossModReborn 7.5.8.39 oder älter läuft.
 - *Spurzeilen:* je Freigabe eine (Grund, Aktion, Restzeit, Ort sicher), und je Episode eine, ob die Figur ging, während die
   Sperre hielt und BossMod gehen wollte – zugleich die Messung, nach der sich der Kanalbeginn richtet.
 
@@ -5856,6 +5877,14 @@ gilt die KI ab ihrem ersten Ziel im Kampf bis zu seinem Ende als gehend, für be
 (`BossModMove`, A990). Grund: Sonst öffnete die Positional-Bewegung in jeder solchen Lücke und schlösse 20 bis 50 ms
 später wieder (seine Spur vom 23.11.2026, 17:37:20). Preis: Schaltet er sie mitten im Kampf ab, bewegt RSR erst im
 nächsten.
+
+**BossModReborn nach 7.5.8.39: keine Voreinstellungen mehr** (2d5577afa vom 26.12.2026, noch nicht veröffentlicht; A1593).
+BossMod ersetzt sie durch Einstellungen seiner KI (`AIConfig`) und streicht alle Funktionen `Presets.…`. Mit dieser Fassung gehen beide
+Bewegungen nicht über RSRs Voreinstellung: Die Positional-Bewegung bleibt aus, und zur Heilung eines tödlichen Zählers führt BossMod nur,
+wenn du seine KI selbst eingeschaltet hast (RSR stellt sie dann wie bisher auf volle Bewegung). RSR fragt die gestrichenen Funktionen dort
+nicht ab und schreibt den Grund in die Spur. Der neue Weg – KI ein- und ausschalten, Bewegungsart und Seite für die Dauer des Fensters
+setzen – steht im TODO, „Bewegung über BossMods KI-Einstellungen“. Die Überschreibung der Bewegungsart gehört dort jedem Plugin
+einzeln: RSR nimmt seine zurück, und die eines anderen Plugins gilt wieder, statt dass RSR sie nachstellt.
 
 **BossModReborn ab 7.5.8.16: Voreinstellungen laufen über die KI** (6489ec632, veröffentlicht 12.12.2026; A1054).
 - *Was sich in BossMod änderte:*
@@ -7307,6 +7336,24 @@ Horizont wie bei jedem anderen Ziel (`StatusRefreshGcdCount`) und dieselbe Oberg
 - *Nur der gegebene Status zählt, nicht der verlangte:* `TargetStatusNeed` beschreibt, was ein fremdes Ziel tragen soll; nennt eine Rotation dich, hat sie das
   schon entschieden (PvP-Aquaveil, The Warden's Paean).
 - *Wer erneuern will,* sagt es mit `skipStatusProvideCheck`, wie der Tankbuster-Plan.
+
+### Die Sperre bis zur Ankunft des Status endet mit der nächsten Aktion
+
+**Stufe „alle“** (A1593): Zwischen dem Druck einer Fähigkeit und ihrem Status vergeht ein Augenblick, in dem die Statusprüfung noch nichts sieht.
+Eine Rotation überbrückt ihn mit der Frage, ob die Fähigkeit die letzte *Aktion* war (`IsLastAction`). Der nächste GCD beendet die
+Brücke, und dann entscheidet der Status selbst.
+- *Warum nicht die letzte Fähigkeit* (`IsLastAbility`): GCDs ändern sie nicht. Die Sperre hielte über den ganzen Status hinaus, bis
+  irgendeine andere Fähigkeit fällt. Im Kampf: Die zweite Ladung True North, Lightspeed, Oblation oder Aurora bliebe nach Ablauf der ersten
+  liegen, ebenso Retrace nach Ley Lines; die Rettungsheilung mit Excogitation bliebe aus, obwohl ein GCD Recitation verbraucht hat; und als Brücke gelesen
+  (Neutral Sect, große Minderung vor Schutzwall) gälte ein Status als vorhanden, der längst abgelaufen ist: eine Barriere ohne Neutral Sect,
+  ein Tankbuster ohne Schutzwall. Upstream hat dieselbe Sperre bei Life Surge so berichtigt (7.5.8.31 bis 7.5.8.33).
+- *Gegenthese: Der Status kommt erst nach dem nächsten GCD, und die Ladung geht doppelt.* Gemessen an 14 seiner Mitschnitte (Dezember 2026,
+  Zeit von der Wirkung bis zum Status): True North, Lightspeed und Recitation im Median 0,0 s; Ley Lines samt Circle of Power 0,5 s; Neutral
+  Sect, Aurora und die großen Minderungen der vier Tanks 0,5 bis 0,7 s; Oblation als längste 0,8 s. Nach dem GCD, der die Brücke beendet, kann
+  die nächste Fähigkeit erst nach zwei Ausführungssperren fallen (je rund 0,6 s), also nach dem Status. Hält nicht.
+- *Ausgenommen:* die Lieder des Barden: Das laufende Lied steht in der Anzeige, und bis zu seinem Ablauf ist fast immer eine andere
+  Fähigkeit gefallen. Dazu Paarungen, die auf genau die vorige Fähigkeit folgen sollen (Mönch: Riddle of Fire nach Brotherhood oder
+  Perfect Balance; Paladin: Requiescat nach Fight or Flight; Blaumagier: die Ladungen von Surpanakha hintereinander).
 
 ### Ein Gruppen-Schadensbuff wartet, bis der laufende ganz abgelaufen ist
 

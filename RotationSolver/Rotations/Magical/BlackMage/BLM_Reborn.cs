@@ -672,7 +672,7 @@ public sealed partial class BLM_Reborn : BlackMageRotation
 			}
 		}
 
-		if (UseRetrace && InCombat && !IsLastAbility(ActionID.LeyLinesPvE) && RetracePvE.CanUse(out act))
+		if (UseRetrace && InCombat && !IsLastAction(ActionID.LeyLinesPvE) && RetracePvE.CanUse(out act))
 		{
 			return true;
 		}
@@ -704,7 +704,7 @@ public sealed partial class BLM_Reborn : BlackMageRotation
 			}
 		}
 
-		if (UseRetrace && InCombat && HasHostilesInMaxRange && !IsLastAbility(ActionID.LeyLinesPvE) && RetracePvE.CanUse(out act))
+		if (UseRetrace && InCombat && HasHostilesInMaxRange && !IsLastAction(ActionID.LeyLinesPvE) && RetracePvE.CanUse(out act))
 		{
 			return true;
 		}

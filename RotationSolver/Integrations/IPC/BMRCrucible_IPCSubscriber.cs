@@ -8,15 +8,15 @@ namespace RotationSolver.Integrations.IPC;
 internal static class BMRCrucible_IPCSubscriber
 {
 	private static readonly EzIPCDisposalToken[] _disposalTokens =
-		EzIPC.Init(typeof(BMRCrucible_IPCSubscriber), "BossMod", SafeWrapper.AnyException);
+		BossModIpc.Bind(typeof(BMRCrucible_IPCSubscriber), SafeWrapper.AnyException);
 
 	internal static bool IsEnabled => IPCSubscriber_Common.IsReady("BossModReborn");
 
 	[EzIPC("Crucible.PreferredKinships", true)]
-	internal static readonly Func<string>? PreferredKinships;
+	internal static Func<string>? PreferredKinships;
 
 	[EzIPC("ActiveModuleType", true)]
-	internal static readonly Func<string?>? ActiveModuleType;
+	internal static Func<string?>? ActiveModuleType;
 
 	internal static List<BMRCrucibleOpponent> GetCrucibleOpponents()
 	{

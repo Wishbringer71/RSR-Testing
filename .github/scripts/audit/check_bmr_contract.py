@@ -13,21 +13,32 @@ The Crucible's preferred kinships come the same way (`BMRPreferredKinship.Kinshi
 have the team recommend the wrong kin and hold the Soulkin familiar for the wrong fight (concept 21, K7, "Vertrag").
 RSR names those members with the ending "kin" (`Soul` is `Soulkin`), `None` alike.
 
+Third, the functions themselves (concept 03, "Schnittstelle unter neuem Namen"): RSR binds them by name, and one that
+BossModReborn renames or drops only stops answering - its prediction is gone and looks like a quiet fight. Every name RSR
+binds must be registered on BossModReborn's main branch, under a prefix `BossModIpc` knows. The presets are the one
+exception: main has none any more, and RSR asks for them only while the former prefix answers.
+
 The files come from raw.githubusercontent.com (main branch), each tried three times. Unreachable, the check fails with
 that reason rather than passing: a silent pass would look like an unchanged contract.
 
-Usage: python3 .github/scripts/audit/check_bmr_contract.py [path-to-AIHints.cs [path-to-BST.cs]]
-Exit code 1 when the ordinals differ, a member is missing on either side, or a file cannot be read.
+Usage: python3 .github/scripts/audit/check_bmr_contract.py [path-to-AIHints.cs [path-to-BST.cs [folder-of-IPCProvider*.cs]]]
+Exit code 1 when the ordinals differ, a member or a function is missing, or a file cannot be read.
 """
 import re
 import sys
 import time
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 BMR_RAW = 'https://raw.githubusercontent.com/FFXIV-CombatReborn/BossmodReborn/main/'
 AIHINTS = 'BossMod/Encounters/AIHints.cs'
 BST = 'BossMod/Automation/Actions/Definitions/Melee/BST.cs'
+PROVIDERS = tuple(f'BossMod/Integrations/IPCProvider{part}.cs' for part in
+                  ('', '.Configuration', '.Hints', '.Modules', '.Movement', '.Plans', '.Timeline'))
+
+RSR_IPC = Path('RotationSolver/Integrations/IPC')
+FORMER_ONLY = 'Presets.'
 
 
 def same(member):
@@ -98,6 +109,35 @@ def compare(rsr_source, bmr_source):
     return problems
 
 
+def bound_functions(sources, names):
+    """What RSR binds: every [EzIPC("…")] of the BossMod subscribers, and what BossModIpc's prefix is put before."""
+    found = set()
+    for source in sources:
+        found |= set(re.findall(r'\[EzIPC\("([^"]+)"', source))
+        found |= set(re.findall(r'\$"\{BossModIpc\.Prefix\}\.([A-Za-z.]+)"', source))
+    probe = re.search(r'const string Probe = "\.([^"]+)"', names)
+    return found | ({probe.group(1)} if probe else set())
+
+
+def compare_functions(sources, names, provider):
+    """Every function RSR binds that BossModReborn does not register, and a prefix RSR does not know, as lines."""
+    provider = COMMENT.sub('', provider)
+    prefix = re.search(r'const string Prefix = "([^"]+)\."', provider)
+    if not prefix:
+        return ["BossModReborn's IPC prefix was not found in IPCProvider.cs"]
+    problems = []
+    known = re.findall(r'const string (?:Renamed|Former) = "([^"]+)"', names)
+    if prefix.group(1) not in known:
+        problems.append(f'BossModReborn registers under "{prefix.group(1)}.", BossModIpc knows {", ".join(known) or "none"}')
+    registered = set(re.findall(r'\b(?:Register\w*|Event(?:<[^>()]*>)?)\(\s*"([^"]+)"', provider))
+    bound = bound_functions(sources, names)
+    if not bound:
+        problems.append('no function RSR binds was found - the subscribers moved')
+    problems += [f'{name}: RSR binds it, BossModReborn does not register it'
+                 for name in sorted(bound - registered) if not name.startswith(FORMER_ONLY)]
+    return problems
+
+
 def fetch(path):
     last = None
     for attempt in range(3):
@@ -136,6 +176,21 @@ def self_test():
     assert any('Beastkin = 1 in BossModReborn has no member' in p
                for p in compare_enum(unnamed, 'BeastmasterKinType', bst, 'Kinship', kin)), \
         'a member of RSR without the ending is reported'
+    names = 'const string Renamed = "New";\nconst string Former = "Old";\nconst string Probe = ".HasModule";'
+    subs = ['[EzIPC("Hints.A", true)]\n[EzIPC("Presets.Create", true)]', 'x($"{BossModIpc.Prefix}.Plan.Changed")']
+    good = ('public const string Prefix = "New.";\nRegister("Hints.A", () => 1);\nvar e = Event("Plan.Changed");\n'
+            'RegisterTransition("HasModule", 1);')
+    assert compare_functions(subs, names, good) == [], 'registered functions, an event and a helper that registers are read'
+    assert bound_functions(subs, names) == {'Hints.A', 'Presets.Create', 'Plan.Changed', 'HasModule'}, 'event and probe are bound too'
+    for missing in ('Hints.A', 'Plan.Changed', 'HasModule'):
+        found = compare_functions(subs, names, good.replace(f'"{missing}"', f'"{missing}2"'))
+        assert len(found) == 1 and missing in found[0], f'a renamed function is reported: {missing}'
+    assert compare_functions(subs, names, good.replace('Register("Hints.A"', '// Register("Hints.A"')) != [], \
+        'a registration in a comment does not count'
+    assert any('registers under "Third."' in p for p in compare_functions(subs, names, good.replace('"New."', '"Third."'))), \
+        'a prefix RSR does not know is reported'
+    assert compare_functions([''], '', good) != [], 'finding nothing on our side is a finding, not a pass'
+    assert compare_functions(['[EzIPC("PresetsOther.A", true)]'], names, good) != [], 'only the presets are exempt'
     print('self-test ok: implicit and explicit ordinals, an inserted member, a dropped member and a missing enum; '
           'kinships matched with the ending "kin", a shifted and a misnamed one reported')
 
@@ -143,6 +198,8 @@ def self_test():
 def main():
     self_test()
     given = dict(zip((AIHINTS, BST), sys.argv[1:]))
+    if len(sys.argv) > 3:
+        given |= {path: Path(sys.argv[3]) / Path(path).name for path in PROVIDERS}
     bmr_sources = {}
     problems = []
     counts = []
@@ -153,12 +210,19 @@ def main():
         rsr_source = rsr_file.read_text(encoding='utf-8-sig')
         problems += compare_enum(rsr_source, rsr_name, bmr_sources[bmr_file], bmr_name, rename)
         counts.append(f'{rsr_name} {len(members(rsr_source, rsr_name) or {})}')
+    with ThreadPoolExecutor() as pool:
+        provider = '\n'.join(pool.map(
+            lambda path: Path(given[path]).read_text(encoding='utf-8-sig') if path in given else fetch(path), PROVIDERS))
+    sources = [path.read_text(encoding='utf-8-sig') for path in sorted(RSR_IPC.glob('BMR*_IPCSubscriber*.cs'))]
+    names = (RSR_IPC / 'BossModIpc.cs').read_text(encoding='utf-8-sig')
+    problems += compare_functions(sources, names, provider)
     if problems:
-        print("RSR's copies of BossModReborn's enums no longer match - every IPC cast reads the wrong member:")
+        print("RSR no longer matches BossModReborn - an IPC cast reads the wrong member, or a function does not answer:")
         for problem in problems:
             print(f'  {problem}')
         sys.exit(1)
-    print(f'BossModReborn contract holds: {", ".join(counts)} members, same names and ordinals')
+    print(f'BossModReborn contract holds: {", ".join(counts)} members, same names and ordinals; '
+          f'{len(bound_functions(sources, names))} functions bound, all registered but its former presets')
 
 
 if __name__ == '__main__':

@@ -68,7 +68,7 @@ internal static class PositionalMove
 		if (!_leftoverChecked && BMRInfo_IPCSubscriber.IsEnabled)
 		{
 			_leftoverChecked = true;
-			if (!_active && BMRInfo_IPCSubscriber.PresetsGetActive?.Invoke() == PresetName)
+			if (!_active && BossModIpc.HasPresets && BMRInfo_IPCSubscriber.PresetsGetActive?.Invoke() == PresetName)
 			{
 				BossModMove.Clear(PresetName, "positional move");
 				DefenseTrace.Line($"positional move: {PresetName} was still active from an earlier session - switched off");
@@ -204,6 +204,7 @@ internal static class PositionalMove
 			: _stoppedTargets.Contains(target.GameObjectId) ? "a failure at this target"
 			: TurnsWithPlayer(target, player) ? "the target turns with you"
 			: !BMRInfo_IPCSubscriber.IsEnabled ? "BossMod is not running"
+			: !BossModIpc.HasPresets ? "BossMod has no presets any more, its own AI only"
 			: _refused ? "BossMod refused the preset"
 			: DeathCounterMove.Active ? "a death counter runs"
 			: BossModMove.AiWalks() ? "BossMod's AI walks you in this fight"

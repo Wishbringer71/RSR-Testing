@@ -173,7 +173,7 @@ public sealed partial class DRK_Reborn : DarkKnightRotation
 			return true;
 		}
 
-		if (!IsLastAbility(false, OblationPvE))
+		if (!IsLastAction(false, OblationPvE))
 		{
 			if (OblationLantern && CanUseOnLowestBelow(OblationPvE, OblationLanternRatio, OblationLanternStack, out act))
 			{
@@ -211,7 +211,7 @@ public sealed partial class DRK_Reborn : DarkKnightRotation
 			return true;
 		}
 
-		if (!IsLastAbility(false, OblationPvE))
+		if (!IsLastAction(false, OblationPvE))
 		{
 			// On the player it thins only the player's stream, so only the player's own barrier holds it.
 			if (!burstHold && !HoldMitigationForBarrier(false, true)
@@ -362,7 +362,7 @@ public sealed partial class DRK_Reborn : DarkKnightRotation
 		}
 
 		//10
-		if (!IsLastAbility(false, OblationPvE))
+		if (!IsLastAction(false, OblationPvE))
 		{
 			if (!HoldMitigationForBarrier(false, true) && !BigMitigationHeldInPull(OblationPvE)
 				&& OblationPvE.CanUse(out act, usedUp: true, skipStatusProvideCheck: false, targetOverride: TargetType.Self))
