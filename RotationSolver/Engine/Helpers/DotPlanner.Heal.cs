@@ -42,7 +42,8 @@ internal static partial class DotPlanner
 		}
 
 		var expiry = target.StatusTime(true, statuses);
-		if (expiry < 0f)
+		// A heal over time that shows no time has only just been laid; a time span cannot hold float.MaxValue (A1596).
+		if (expiry is < 0f or float.MaxValue)
 		{
 			return false;
 		}

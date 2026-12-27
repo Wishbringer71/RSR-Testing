@@ -68,5 +68,12 @@
   "kind": "absent",
   "situation": "BossMod interface: answers as BossModReborn",
   "match": "BossMod interface: answers as BossMod,"
+ },
+ {
+  "id": "dot-planner-no-exception",
+  "archive": "A1596",
+  "kind": "each",
+  "situation": "exception: ",
+  "match": "^(?!.*DotPlanner)"
  }
 ]

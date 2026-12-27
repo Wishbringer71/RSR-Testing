@@ -44277,6 +44277,24 @@ Aufgezeichnet mit `--record`.
 - *Löschfall:* `claude/fixes-after-7.5.8.30` ist vollständig gemergt; das Löschen von Refs ist dieser Sitzung gesperrt.
 - *Prüfgrad:* Workflow-Läufe über die API, das Paket am Inhalt; es ist nicht im Spiel geladen.
 
+### A1596 · Ein Status ohne Restzeit bricht die Messung der Ankunft und den HoT-Planer ab (27.12.2026)
+
+*Anlass:* seine Protokollzeilen vom 27.12.2026, 15:31:26: `System.OverflowException` in `DotPlanner.WatchArrival`, aufgerufen aus `TargetUpdater.UpdateTargetsForAutoOn`.
+
+*Ursache:* `StatusHelper.LeftOrLasting` liefert `float.MaxValue` für einen Status, der 0 s zeigt und dessen Ende RSR nicht gesehen hat (A1542). `DotPlanner.WatchArrival` (A1583) rechnete damit `TimeSpan.FromSeconds(left - Before)`; eine Zeitspanne fasst den Wert nicht. Auslöser ist ein eigener GCD, dessen Status keine Restzeit zeigt. Welcher es war, nennt das Protokoll nicht.
+
+*Folge:* Die Ausnahme kommt in jedem Bild, das den Status so liest, höchstens einen Servertick (3 s) je Einsatz; das Protokoll nennt sie nur einmal. Zielliste und Schildmessung sind davor fertig. Es entfallen der Abschluss gemessener Flächenserien, den das erste Bild danach nachholt, und außerhalb des Kampfes die Drosselung der Zielsuche. Die Wahl der Aktionen betrifft diese Stelle nicht.
+
+*Klasse:* alle Umrechnungen von Sekunden in Zeitspannen und Uhrzeiten (`TimeSpan.FromSeconds`, `AddSeconds`) mit nicht festem Wert durchgesehen. Ein zweiter Defekt: `DotPlanner.HealDue` rechnete dieselbe Restzeit eines HoTs um; zeigte er 0 s ohne gesehenes Ende, brach die Zielprüfung der Heilung ab. Die übrigen lesen Restzeiten über `TimedStatusLeft`, Wirkzeiten oder schließen „nie“ vorher aus.
+
+*Behoben:* `OwnLeft` wertet einen Status ohne Restzeit als 0; die Messung wartet auf die erste Restzeit und verwirft einen endlosen nach einem Tick. `HealDue` hält einen HoT ohne Restzeit für nicht fällig, wie `ShouldApply` einen DoT.
+
+*Verworfen:* nur die Umrechnung durch einen Vergleich in Sekunden ersetzen – ein eben abgelaufener Status, der als endlos gelesen wird, gälte dann als Ankunft des neuen, und die zu kurze Messung bliebe, weil die kürzeste gilt.
+
+*Vorhersage:* In `DefenseTrace.log` steht keine Zeile „exception: “ mit `DotPlanner` (`dot-planner-no-exception`).
+
+*Prüfgrad:* Stapel des Protokolls, Code, Compile und Prüfungen; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
