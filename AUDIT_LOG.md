@@ -44267,6 +44267,16 @@ Aufgezeichnet mit `--record`.
 
 *Prüfgrad:* Selbsttest, Prüflauf hier; der Code des Plugins ist unverändert.
 
+### A1595 · Release 7.5.8.33+wsh1 und neuer Arbeits-Branch (27.12.2026)
+
+- *Auftrag:* „sync mit upstream, analyse im vollen loop auf synergieeffekte, branch zu main, compile, release, neuer branch. das alles vorziehen“ (27.12.2026). Sync und Analyse: A1580, A1585, A1593, A1594.
+- *CI:* `build.yaml` per `workflow_dispatch` an 553fc6d01 rot (Lauf 52084240291, Ursache und Behebung A1594), am neuen Kopf ee6b383a8 grün (Lauf 52085013472, 103 von 103 Schritten). Das Fertigmelden des PR löste am selben Kopf einen weiteren Lauf aus (52085490703); er ist abgebrochen, weil er nichts Neues geprüft hätte.
+- *main:* PR #34 gemergt (e5aab686f); der Baum ist gleich dem geprüften Kopf. Upstream 7.5.8.33 war davor ganz enthalten, 0 Commits ausstehend.
+- *Release:* `publish.yaml` per `workflow_dispatch` mit 7.5.8.33+wsh1 grün (Lauf 52085529208). Das Release zeigt auf e5aab686f und trägt `latest.zip` (5.424.250 Bytes); heruntergeladen und geprüft: genau die fünf Dateien des Plugins, `AssemblyVersion` 7.5.8.33. Der Text ist gleich `fork-changes-since-last-release.md`.
+- *Neuer Branch:* `claude/fixes-after-7.5.8.33` von `main`. `fork-changes-in-play.md` übernimmt die 16 Einträge des Release-Texts nach Thema; `fork-changes-since-last-release.md` beginnt neu bei 7.5.8.33+wsh1, `CHANGELOG.md` hat wieder einen Abschnitt „Unreleased“.
+- *Löschfall:* `claude/fixes-after-7.5.8.30` ist vollständig gemergt; das Löschen von Refs ist dieser Sitzung gesperrt.
+- *Prüfgrad:* Workflow-Läufe über die API, das Paket am Inhalt; es ist nicht im Spiel geladen.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

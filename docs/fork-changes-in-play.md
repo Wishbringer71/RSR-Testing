@@ -1,6 +1,6 @@
 # What this fork does differently in a fight
 
-The whole distance from upstream **7.5.8.30**, as of release `7.5.8.30+wsh1`. What a single release changed is in
+The whole distance from upstream **7.5.8.33**, as of release `7.5.8.33+wsh1`. What a single release changed is in
 [`fork-changes-since-last-release.md`](fork-changes-since-last-release.md), which is the text of the release
 description; this document is the standing picture and takes each release's text over once it has shipped.
 
@@ -152,7 +152,10 @@ the low 16 bits only, and a raidwide that hit a tank harder than that could be r
   and each prediction is held against the actual course every second and corrected. A member's fall is measured from
   the last time he stood at least as high, so a hard first hit of a pull does not blind the forecast for him, and the
   seconds he stood at full health count, so the fall after a long safe stretch is not read as far too slow: more
-  members survive repeated unannounced hits, for 0.7 to 5 more heal spells a fight. The thresholds on the party's
+  members survive repeated unannounced hits, for 0.7 to 5 more heal spells a fight. A single hit is not damage that
+  keeps coming: the forecast acts when damage repeats, or when one more hit of the largest size seen lately would take
+  the member down to the healing threshold. Tanks under steady attacks and members after a heavy hit are healed as
+  early as before. The thresholds on the party's
   average in the healer rotations read it too: Horoscope and Lady of Crowns, Holos and Pneuma, Fey Blessing,
   Indomitability and Recitation with Indomitability, and the downtime heal. A member's HP counts the hits the game has
   reported and he has not yet taken, a median 0.6 s earlier than the HP bar. A member hit for more than his maximum HP
@@ -179,7 +182,11 @@ the low 16 bits only, and a raidwide that hit a tank harder than that could be r
   and a release by a cast holds until a GCD after its bar ends, so the hit that follows still frees the heal.
 - **The cheaper instant heal comes first.** Every healer uses Tetragrammaton, Lustrate, Druochole or Celestial
   Intersection on the same member before the last-resort heal where its measured heal covers what is missing.
-  Recitation goes on Excogitation only where Lustrate falls short.
+  Recitation goes on Excogitation only where Lustrate falls short. The cheaper heal loses that place in an area only
+  after a member it was trusted with died or stood near death, not when one was merely heading down.
+- **A heal over time is renewed right after its last tick.** Regen and Aspected Benefic still running on a member used to
+  be renewed up to 5 s before their end and usually lost a tick. They now go early enough that the new one is there
+  for the next tick: none lost, no gap, and fewer GCDs over a long pull.
 - **Area heals centred on you read the need where they land.** Medica, Helios, Succor, Lux Solaris
   and the other area heals around the caster read the hurt, living party members inside the heal's
   radius, not whoever stands at 0 yalms — usually the caster. The AoE setting is about attacks only:
@@ -243,7 +250,8 @@ the low 16 bits only, and a raidwide that hit a tank harder than that could be r
   member in danger and that reaches you (`Also before a hit that would put a party member in danger`),
   and into an enemy attack learned to hit you and the party several times in a row (`Also into an enemy
   attack that hits in a series`) — at its first hit, or just before it when an enemy cast of it reaching
-  you lands within the next GCD. An attack teaches the first time it is met.
+  you lands within the next GCD. An attack teaches the first time it is met. Hits a barrier swallowed whole count
+  too, so the bell, Macrocosmos, Panhaima and Seraphism do not go into a series that is already over.
 - **Every running heal over time counts.** The heal thresholds for "Targets with Heal-over-Time" applied only to the
   heals over time on two fixed lists, so under Kerachole, Celestial Opposition, Aurora or Knight's Benediction RSR
   healed as if nothing were ticking. Any status whose own text says it regenerates HP over time counts, from whoever
@@ -496,7 +504,8 @@ the low 16 bits only, and a raidwide that hit a tank harder than that could be r
   more than that one effect is left.
 - **Red Mage raises in the burst**: `Prevent raising during burst combos` is **off by default**. In
   the burst, Vercure still waits under `Prevent healing during burst combos`, but no longer when no
-  healer is alive or a member is about to die because the healers do not keep up.
+  healer is alive or a member is about to die because the healers do not keep up. Both settings know the combo's
+  enchanted steps, so a Vercure or Verraise does not break the melee combo after its first or second hit.
 - **A raise no longer stalls the target lists.** A timed status the client shows at 0 s, such as Transcendent in its
   last second, is read as running out, not as lasting forever; before, the target lists stopped updating for up to a
   second after every raise. An emergency ability pressed ahead of the queue waits for its charge instead of being
@@ -874,6 +883,11 @@ the low 16 bits only, and a raidwide that hit a tank harder than that could be r
   presses the healer; the healer casts 1 to 3 % more heals. A tankbuster, a cast aimed at you, a BossModReborn
   tankbuster and danger to you or a tank open them as before; a trash mob's spell at you does not — only a known
   tankbuster on a tank (a marker, a cast from the tankbuster list or one RSR has measured).
+- **Mitigation is not spread too far apart in synced content.** Below the level that gives an ability its second charge, RSR
+  took it for still running longer than it was and held back the rest of the mitigation.
+- **Attacks that hit several times at once are counted in full.** RSR reads damage the game has announced but not yet
+  applied, to react to a deadly hit in time. When one attack strikes the same character two or three times, every hit
+  counts, for tank invulnerabilities and for healing.
 - **One big mitigation per predicted tankbuster, first in line.** For a tankbuster BossModReborn predicts on you,
   every tank casts its big mitigation (Damnation, Guardian, Shadowed Vigil, Great Nebula and their lower forms) before
   the smaller ones, and Rampart only when the big one is not taking that tankbuster, so with tankbusters about a
@@ -1169,6 +1183,10 @@ off.
   first goal in a fight, it counts as walking until the fight ends. BossModReborn 7.5.8.16 and later run presets only
   through the AI: a goal under one of RSR's presets does not count as the AI walking, so the positional and death
   counter moves keep working, and a plan suspension set while RSR's preset ran is set again after clearing it.
+- **Ready for BossModReborn's next version.** After 7.5.8.39 it renames everything other plugins read from it. RSR follows the
+  name by itself, also when BossModReborn is updated while the game runs, so predicted raidwides, tankbusters and safe
+  spots stay. That version drops its presets: "Move into positionals through BossMod" pauses there, and "Move to end a
+  death counter through BossMod" needs BossMod's AI switched on.
 - **Your facing holds before a march or about-face order.** Actions that turn you or jump get no target while such an
   order is about to run out. This covers the time to reach the target, the cast, the lock and the measured lead. "Keep
   your facing before a forced march" also covers throws and attacks that go off along your facing when a debuff ends,
@@ -1288,6 +1306,9 @@ off.
   another phase – still counted hits to come, and Liturgy of the Bell, Panhaima, Macrocosmos or Seraphism could go after
   the last hit. RSR now also learns the longest gap between two hits of each action (tab "Hit series gap") and treats a
   series as over once that gap has passed since its last hit.
+- **One vulnerable member does not spoil a measurement.** A member with Vulnerability Up made the whole hit count as unreliable,
+  so RSR kept figures that were too high and spent party mitigation on small attacks. The members without the debuff give
+  the reliable figure; the highest hit still counts for protection.
 - **Hits aimed at one member are rated for that member's job.** RSR learns how hard such a cast hits and converts the
   value by the jobs' HP: one learned on a melee job is too small for a healer or caster with less HP, and a hit just
   over the limit would go unmitigated.
@@ -1338,6 +1359,12 @@ off.
   brings Titan forward while you are moving. Which demi comes next is read from the job gauge first, then the summon
   button, then the order seen, each checked against the demi that actually comes; a source that named the wrong one is
   not asked again for the session.
+- **Summoner: Searing Light goes only when the summon can follow.** Carbuncle is there, the summon is ready by the next GCD, and
+  the enemies live long enough; it could go up to 7.5 s early before, and the end of the summon phase ran without it.
+  With less than 10 s left on a pack, it is saved for the next one.
+- **Summoner: the fight opens with the big summon when it is ready.** A filler spell lands the first hit and the summon
+  follows, instead of a primal that sends Carbuncle away and holds the big summon back for 6 to 8 s. While you are
+  moving, a primal still opens.
 - **Summoner: Searing Flash does not expire unused.** Outside a big summon it goes while Searing Light still stands
   when no big summon comes before the buff ends, instead of waiting for a dying boss — the case beside other
   Summoners, where Searing Light can fall into a Titan or Ifrit block. As the only Summoner it falls inside Solar
@@ -1345,6 +1372,8 @@ off.
 - **Summoner: the odd-minute Necrotizes wait for the two-minute window.** The two Necrotizes from the
   odd-minute Energy Drain wait until the burst summon and Searing Light are back no later than Energy
   Drain, which follows them by a weave — as The Balance's Summoner guide describes.
+- **Summoner: Energy Drain and Energy Siphon go as soon as they are ready,** unless the next big summon is due within one GCD.
+  Used only inside a big summon, they came back just after the next had ended and stood ready for most of a minute.
 - **Summoner: Radiant Aegis goes out before a demi**, which replaces Carbuncle for 15 seconds; the
   big summon waits for a due shield. During a demi it is not chosen, since the game allows it only
   while Carbuncle is summoned, and Addle comes in its place.
@@ -1367,6 +1396,8 @@ off.
   GCD that loses no tick, and leave a DoT off a target that will die before it out-damages the filler. Bard bites and
   Iron Jaws and the Black Mage's single-target Thunder follow the same rule, on an enemy that falls before they beat
   the attack they replace included. Black Mage spreads Thunder over enemies that stand apart, like every other job.
+- **Damage over time is timed more exactly.** Ticks of ground effects do not disturb the target's tick clock, and the time
+  between an action and its status is measured per action instead of assumed.
 - **Damage areas wait until the pack stays** — `Lay damage areas only where the enemies stay`, **on by
   default**. Salted Earth, Doton and Slipstream wait until an enemy has been in their radius for a GCD and
   no fewer are in it than were at the start of that GCD; also while an enemy not yet in combat stands in
@@ -1727,6 +1758,12 @@ off.
   all of the party's buffs were up at once in little more than a third of the bursts measured. The Reaper's "> Release
   Perfectio under other raid buffs" counts the bard's Radiant Finale on the party and Chain Stratagem and Dokumori on
   your target.
+- **Group damage buffs do not overwrite each other.** A second Searing Light, Battle Litany, Brotherhood, Divination, Chain
+  Stratagem or any other raid buff replaces the one already running. RSR waits until the running one is gone, also when
+  another player has pressed it a moment ago; Embolden and Starry Muse see a second player's buff as well, and Technical
+  Step waits so that its finish lands after another dancer's. The setting "GCDs left on the DoT or status when it is
+  reapplied" starts at 0 for these actions; a value you changed yourself stays. Mitigation keeps its overlap, so no gap
+  opens in front of a hit.
 - **Burst buffs do not run into a downtime.** Before a downtime BossModReborn announces, your own damage buff waits
   only where that keeps more of it, and of the burst that goes with it, on the target until the target falls, counted
   with the raid buffs the others were seen to use and the length of the downtime. When it waits, the whole burst waits
@@ -1790,6 +1827,7 @@ off.
 - **Dragoon: Life Surge on Heavens' Thrust and Drakesbane in the burst.** Under Battle Litany both charges went to
   whichever finisher came next, Wheeling Thrust or Lance Barrage included, while Heavens' Thrust and Drakesbane followed
   in the same window. A lesser finisher now takes Life Surge only when Battle Litany ends before the next weaponskill.
+  Below level 86 Chaos Thrust counts there like Chaotic Spring.
 - **Distances read from the target being fought (Churin).** The Churin summoner measured Crimson Cyclone's reach, and the Churin
   dark knight Disesteem's, from the target of their last use; before the first use that read as out of reach, and
   Disesteem went at the first chance in the burst.
@@ -1857,6 +1895,9 @@ off.
 - **Your press keeps its target.** When you select a party member and press a friendly action that RSR takes over, it
   goes to that member instead of whom RSR would pick.
 - **True North** does not read a target that has just disappeared.
+- **An ability with charges does not wait for another ability.** After True North, Lightspeed, Oblation, Aurora or Retrace, RSR
+  refused the next use until any other ability had gone out, even long after the effect had ended. It waits only until the
+  effect can be seen. The same lock kept a Scholar from a rescue Excogitation after Recitation was spent.
 - **Debuffs are kept for the next pack.** Mug, Dokumori, Trick Attack, Kunai's Bane, Wildfire and Chain Stratagem do
   not go onto enemies that fall within ten seconds, by their "Time to kill needed to use this action", and Higanbana
   not onto one that falls before it pays. The bosses of trials and eight-player raids and the last boss of a dungeon
