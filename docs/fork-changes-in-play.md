@@ -998,7 +998,7 @@ whether there is floor where you land:
   effect text; Repelling Shot jumps away from the enemy. A jump over an abyss or into a hole in the arena stays out,
   with or without a BossMod module; where vnavmesh has no mesh for the place you stand, nothing changes. The game
   itself is asked for floor too: leaps onto a target, dashes and backsteps stay out over an arena section that broke
-  away, without vnavmesh and right up to the edge. On "Move Forward" or "Move Back" a fixed dash waits while its
+  away, without vnavmesh and right up to the edge. On `/rotation MoveForward` or `MoveBack` a fixed dash waits while its
   landing point lies in a danger zone, for as long as the command lasts ("Special state duration", 3 s by default),
   like every dash onto a target. "Skip the check where this movement action lands (BossModReborn, vnavmesh)" in the
   action's settings turns it off for that action. The trace writes "movement check: ... held - ...". When a nameless
@@ -1960,7 +1960,7 @@ off.
   single heal threshold for spells (65 % by default).
 - **"AoE Count" works for Limit Breaks around you.** Relentless Rush, Tenebrae Lemurum, Contradance, Celestial River
   and Seraphism wait for the number of enemies you set, one by default.
-- **"Move Forward" and "Move Back" move every job in PvP that has an action for it.** Forward goes to the enemy you
+- **`/rotation MoveForward` and `MoveBack` move every job in PvP that has an action for it.** Forward goes to the enemy you
   selected, otherwise to the farthest target inside "Movement target angle"; Reaper and Astrologian go back to where
   their own dash began.
 - **Area attacks around you ask whom they hit.** Orogeny, Rampage and Backlash do not go off when every enemy around
