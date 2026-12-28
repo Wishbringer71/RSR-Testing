@@ -15,3 +15,14 @@ What this release changes in the fight. For the whole distance from upstream, se
   missing after the next start; the gamepad back button did the same. Now only its close button, `/rotation Control` for
   the State window and the settings do that. Escape goes to the game instead, also with the Next Action or Intercepted
   Action window focused, and none of these windows takes the focus when it appears.
+- **RSR's windows no longer load the East Asian font for the language list.** Every text size of every window held its own
+  copy of a 19.5 MB font file, only so that the Language setting can name Chinese, Japanese and Korean in their own
+  script. The list now has one font of its own, loaded when the setting is first shown; its names may miss a character
+  for a moment then. With RSR in English, French or German no other window loads the file: by calculation 136 MB less with
+  the settings open and 58 MB less with the State and Control windows. In Chinese, Japanese and Korean the windows still
+  need it.
+
+## Other plugins
+- **An empty value from another plugin is answered, not thrown back.** `Config.Set`, `Config.SetTemporary` and
+  `OtherCommand` raised an exception in the calling plugin when it passed no text; the settings calls now answer "not
+  set", and the command acts like one typed without a parameter.

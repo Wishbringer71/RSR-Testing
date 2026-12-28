@@ -98,15 +98,8 @@ internal static partial class Loc
 
 		_fontVersion = Version;
 
+		// The names in the language list have their own font (PushLanguageNames): here they would cost a copy per size.
 		List<M3ExtraGlyphs> sets = [];
-		foreach (var language in Enum.GetValues<PluginLanguage>())
-		{
-			if (Script(language) is { } nameScript)
-			{
-				sets.Add(new M3ExtraGlyphs(nameScript, language.GetDescription()));
-			}
-		}
-
 		if (Script(Current) is { } script && _table != null)
 		{
 			var text = new StringBuilder();

@@ -9388,12 +9388,12 @@
      "fork": "Der Fork übernahm Schriften und Sprachnamen unverändert und hatte die Speicherkosten nicht erhoben; sie trafen jeden Client, weil die Sprachauswahl vier Sprachen in ihrer eigenen Schrift nennt.",
      "better": "Eine Kopie je Größe statt vier: rechnerisch ein Viertel des Speichers (19,5 statt 78 MB je Größe), bei gleichem Bild auf dem deutschen Client.",
      "synergy": "Der Fork hält mehr Fenster im Kampf offen (Zustand, Kontrolle, Diagnose) und zeichnet damit dieselben Größen dauerhaft; die Ersparnis gilt bei ihm über die ganze Sitzung.",
-     "counter": "Ganz ohne Zusatzschrift außerhalb des Einstellungsfensters fiele auch die letzte Kopie weg; jeder Wechsel verwirft aber alle Schriften, und die Fenster im Kampf stünden kurz in einer anderen.",
+     "counter": "Auch die eine Kopie je Größe dient auf einem Client in Deutsch, Englisch oder Französisch keinem Text außer den vier Sprachnamen. Der Fork gibt der Sprachauswahl deshalb eine eigene Schrift; die übrigen Fenster laden dort keine Kopie mehr (A1600).",
      "concepts": [
       "24 „Speicher“"
      ],
-     "verdict": "übernommen",
-     "where": "A1598"
+     "verdict": "verbessert",
+     "where": "A1600"
     }
    ]
   },

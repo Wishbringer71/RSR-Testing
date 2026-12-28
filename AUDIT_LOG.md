@@ -44341,6 +44341,25 @@ Umfang: 52 Quellen gemessen, 8 bewegt, 43 unverändert, 1 nicht erreichbar (`Lan
 
 *Prüfgrad:* am Diff gelesen.
 
+### A1600 · Loop des Upstream-Syncs nachgeholt: eigene Schrift für die Sprachauswahl, leere IPC-Werte (28.12.2026)
+
+*Seine Frage:* „wurde alles im loop geprüft?“ *Antwort:* nein. *Seine Vorgabe dazu:* „du sollst es abarbeiten und nicht in todo eintragen, da todo gerade gestoppt ist“. Es fehlten bei A1598 Optionen zu den Schriften (Stufe 2) und die drei Hypothesen je Teil (Stufe 6); die Aussage „wächst nicht mit der Spielzeit“ war unbelegt (C304).
+
+*Schriften, voller Loop* (Konzept 24, „Speicher“):
+- *Befund:* Die Zusatzschrift dient auf einem Client in Deutsch, Englisch oder Französisch nur den vier Sprachnamen in einer Zeile des Einstellungsfensters. Sie lag trotzdem in jeder Größe jedes Fensters, rechnerisch 136 MB (Einstellungen) und 58 MB (Zustand und Kontrolle).
+- *Messung:* `NotoSansCJK-Regular.ttc` aus DalamudAssets, 19.484.784 Byte; jede der zehn Teilschriften enthält alle Zeichen der vier Namen.
+- *Gewählt:* eine eigene Schrift in einem eigenen Atlas, geladen beim ersten Zeichnen der Sprachauswahl (`Loc.LanguageNames.cs`). Die am selben Tag erwogene Bauart „mit dem ersten Öffnen der Einstellungen in jede Größe laden und behalten“ ist verworfen: Sie spart nur bis zum ersten Öffnen und wechselt dann in jedem Fenster kurz die Schrift.
+- *Bleibt:* Ob der Speicher bei geladener Zusatzschrift mit der Zeit wächst, ist nicht gemessen; es betrifft jetzt nur noch Oberflächen in Chinesisch, Japanisch oder Koreanisch.
+
+*Die übrigen Teile aus A1598, je drei Hypothesen* (kein Defekt · falsche Option · ausgeliefert, und nichts ändert sich):
+- *„Use AoE on marked targets“ entfernt:* (1) Widerlegt: Im Stand vor dem Commit nennt keine Codestelle außer der Deklaration die Einstellung. (2) Widerlegt: Neu verdrahtet sperrte sie jede Flächenaktion, solange irgendein Gegner markiert ist; den Zweck trägt `AoEType.Off` (`ActionTargetInfo.AreaDamage.cs`). (3) Trifft zu und ist gewollt: Im Kampf ändert sich nichts, nur das Fenster verspricht nichts mehr. Der gespeicherte Wert bleibt als unbekannter Eintrag in der Datei (`ConfigStore`, `_unknownValues`) und stört das Laden nicht.
+- *`NotLocalized` und entfernte Texte:* (1) Kein Defekt im Kampf; der Nutzen liegt in der Pflege. (2) Der Gegenfall wäre ein Text, den ein Fenster doch zeigt und der nun englisch bleibt. Umfang: alle 14 markierten Hinweise außer den Sprachnamen geprüft, dazu die Kacheln des Kontrollfensters und die Befehlsliste der Einstellungen. Zehn Befehle und Zustände zeigt kein Fenster; die vier übrigen gehören zum Debug-Reiter. (3) Widerlegt: Der Generator liest die Markierung am Member, RS008 meldet weder fehlende noch verwaiste Einträge.
+- *Leerer Einstellungspfad:* (1) Widerlegt: Ein anderes Plugin kann über IPC einen leeren Text übergeben, und die Ausnahme liefe in dessen Aufruf. (2) Zu eng: Derselbe Aufruf mit leerem *Wert* warf weiter (`ConfigValues.TryParse`), ebenso `OtherCommand` ohne Text. Beide behoben. (3) Widerlegt am Code: `Config.Set` und `Config.SetTemporary` antworten mit „nicht gesetzt“.
+
+*Folge für die Frage vom 27.12.2026,* welches Plugin den Speicher füllt: RSR hielt bis 7.5.8.33+wsh1 selbst mehrere hundert MB in Schriften und bleibt Kandidat. Dagegen spricht nur noch, dass es seit dem 14.12.2026 so war und das Einfrieren später begann.
+
+*Prüfgrad:* Compile, Prüfskripte; am Quelltext von Dalamud (c55be22) und RebornMaterial (664c99a) gelesen. Im Spiel nicht gesehen, der Speicher nicht gemessen.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
@@ -44799,3 +44818,4 @@ geben den Stand vom 14.10.2026 wieder.
 | C301 | RSR zündet Gleißender Schein frühestens rund 12 s nach dem eines anderen (Konzept 12, A1579) | Widerrufen in A1581: Der Code gab bei höchstens 5 s Restzeit frei, also ab rund 15 s; seit A1581 erst nach dem Ablauf | A1581 |
 | C302 | Nach dem Doppeltreffer vom 22.12.2026, 14:36:56, stand die Gruppe bei 69 % (A1397; Konzept 08: „ohne Minderung“) | Widerrufen in A1587: 69 % war die Gesundheit eines einzelnen Heilziels 0,9 s danach, und Vollkommener Ablass lag seit 4,2 s | A1587 |
 | C303 | Benediktion wäre beim Tod des Tanks am 13.12.2026 nur bis etwa 53,43 rechtzeitig gewesen; ob der Heiler weben konnte, ist unbelegt (A1099, Konzept 07) | Widerrufen in A1588: Der Schaden wurde 0,49 s nach der Trefferzeile abgezogen, 0,27 s nach der Heilung des um 53,65 gedrückten Tetragrammaton; eine Benediktion in diesem Moment hätte den Tank gehalten | A1588 |
+| C304 | A1598 und Konzept 24, „Speicher“ (Stand 0082529d2): Der Speicher der Fensterschriften „wächst nicht mit der Spielzeit; es ist ein Sockel, kein Leck“ | Widerrufen in A1600: nur am Quelltext hergeleitet, nicht gemessen; Upstream nennt die Stelle ein Leck und berichtet von steigendem Verbrauch. Damit entfällt das zweite Argument gegen RSR als Ursache des Einfrierens; das erste (so seit dem 14.12.2026) bleibt. |

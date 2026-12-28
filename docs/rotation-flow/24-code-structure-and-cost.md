@@ -476,21 +476,52 @@ einige KB über eine lange Sitzung: unverändert, kein Nutzen im Kampf gegen ein
 wirkenden Gegner (`TargetUpdater.UpdateAreaCasters`: `AreaCasters`, `AreaCastHelperIds`, `CastingEnemies`) werden je
 Bild geleert und neu gefüllt, nicht neu angelegt (A750). Ihre Leser lesen sie nur im selben Bild.
 
-*Schriften der Fenster* (A1598). Jede Schriftgröße hält neben der Spielschrift eine Kopie der Datei Noto Sans CJK, solange
-sie geladen ist: 19,5 MB (Größe der Datei in DalamudAssets, gemessen 28.12.2026). RSR braucht sie auf jedem Client, auch
-dem deutschen, weil die Sprachauswahl ihre Sprachen in deren eigener Schrift nennt (`Loc.ApplyFonts`).
+*Schriften der Fenster* (A1598, A1600). Ostasiatische Zeichen, die der Spielschrift fehlen, holt RSR aus der Datei Noto
+Sans CJK: 19,5 MB (Größe der Datei in DalamudAssets, gemessen 28.12.2026), je Schriftgröße eine eigene Kopie, solange die
+Größe geladen ist. Zwei Texte brauchen sie: die Oberfläche in Chinesisch, Japanisch oder Koreanisch und die
+Sprachauswahl, die jede Sprache in deren eigener Schrift nennt.
+- *Regel:* Die Fenster tragen die Zusatzschrift nur, wenn die Oberfläche selbst in einer dieser Sprachen steht
+  (`Loc.ApplyFonts`). Die Sprachauswahl hat eine eigene Schrift in einem eigenen Atlas (`Loc.PushLanguageNames`),
+  geladen, sobald die Zeile zum ersten Mal gezeichnet wird, und behalten bis zum Entladen des Plugins.
 - *Mechanik* (Dalamud c55be22, Werkzeugquelle): Jede Zusatzschrift wird je Größe neu in den Speicher des Spiels gelesen
   und gehört dem Schriftatlas bis zu dessen Ende. Ein Neuaufbau – nach dem ersten Gebrauch einer Größe, bei geänderter
-  Textgröße – baut den neuen Atlas, während der alte noch steht; so lange liegt beides im Speicher.
-- *Rechnung, nicht gemessen:* RebornMaterial bis 7.5.8.29 lud je Größe vier Kopien, eine je Schriftvariante. Mit den
-  sieben Größen des Einstellungsfensters (11, 12, 14, 16, 19 und 22 px und der Fließtext) sind das 546 MB, mit den drei
-  Größen von Zustands- und Kontrollfenster 234 MB, beim Neuaufbau bis zum Doppelten. Ab 7.5.8.30 trägt eine Kopie alle
-  Zeichen: 136 und 58 MB. Der Speicher wächst nicht mit der Spielzeit; es ist ein Sockel, kein Leck.
-- *Preis der einen Kopie:* Ein Zeichen, das in Japan, China und Korea verschieden aussieht, erscheint in der Form der
-  Variante mit den meisten Zeichen.
-- *Verworfen:* die Namen erst mit dem Einstellungsfenster laden – jeder Wechsel verwirft alle Schriften, und die Fenster im
-  Kampf stünden bei jedem Öffnen kurz in einer anderen Schrift. Die Namen lateinisch schreiben: Wer die Sprache verstellt
-  hat, fände seine eigene nicht wieder.
+  Textgröße – baut den neuen Atlas, während der alte noch steht; so lange liegt beides im Speicher. Ein eigener Atlas
+  baut nur seine eigene Schrift, die Schriften der übrigen Fenster bleiben unberührt; Dalamud baut ihn bei geänderter
+  Standardschrift selbst neu und gibt ihn mit dem Plugin frei.
+- *Rechnung, nicht gemessen,* für einen Client in Deutsch, Englisch oder Französisch:
+
+  | Stand | Einstellungsfenster (11, 12, 14, 16, 19, 22 px und Fließtext) | Zustands- und Kontrollfenster (drei Größen) |
+  |---|---|---|
+  | RebornMaterial bis 7.5.8.29, vier Kopien je Größe | 546 MB | 234 MB |
+  | ab 7.5.8.30, eine Kopie je Größe | 136 MB | 58 MB |
+  | eigene Schrift der Sprachauswahl | 0 MB, 19,5 MB ab dem ersten Blick auf die Zeile | 0 MB |
+
+  Steht die Oberfläche in Chinesisch, Japanisch oder Koreanisch, bleibt die zweite Zeile, dazu 19,5 MB nach dem ersten
+  Blick auf die Sprachauswahl.
+- *Ob der Speicher darüber hinaus wächst, ist unbelegt.* Am Quelltext gibt Dalamud einen abgelösten Atlas frei, sobald ihn
+  niemand mehr hält; Upstream nennt dieselbe Stelle ein Leck (Nachricht des Commits 0c4535801) und berichtet von
+  steigendem Verbrauch und Abstürzen, vor allem auf chinesischen Clients. Gemessen ist beides nicht. Wo keine
+  Zusatzschrift geladen wird, trifft es den Spieler in keinem der beiden Fälle.
+- *Eine Kopie reicht für alle vier Namen:* Jede Teilschrift der Datei enthält alle ihre Zeichen (Zeichentabellen gelesen,
+  28.12.2026). Ein Zeichen, das in Japan, China und Korea verschieden aussieht, erscheint in der Form der gewählten
+  Teilschrift; bei den Namen ist das die erste, japanische, dieselbe Form wie bei den Zeichen, die die Spielschrift
+  selbst mitbringt.
+- *Bilanz:* Besser wird der Speicher über die ganze Sitzung, in der im Kampf nur Zustands- und Kontrollfenster offen
+  sind. Schlechter: Beim ersten Blick auf die Sprachauswahl fehlen einzelne Zeichen in „简体中文“, „繁體中文“ und „한국어“,
+  bis die Schrift im Hintergrund fertig ist. Der Fließtext steht in Dalamuds Standardschrift statt in einer auf ganze
+  Pixel gerundeten Kopie davon, ein Unterschied unter einem halben Pixel.
+- *Verworfen:*
+  - *Die Namen in jeder Größe (Nullvariante):* sieben Kopien für eine Zeile, die der Spieler einmal einstellt.
+  - *Die Namen mit dem ersten Öffnen des Einstellungsfensters in jede Größe laden und behalten:* spart nur bis dahin und
+    verwirft in diesem Moment alle Schriften, sodass jedes Fenster kurz in einer anderen steht.
+  - *Mit jedem Öffnen laden, beim Schließen entladen:* derselbe Schriftwechsel bei jedem Öffnen.
+  - *Die Namen lateinisch schreiben,* wie Dalamud „Korean“: ganz ohne Kopie, aber wer die Sprache verstellt hat, findet
+    seine eigene nicht wieder.
+- *Falsifikation:* (1) Kein Defekt, weil der Rechner genug Speicher hat – die Kopien nützen keinem Text, den der Spieler
+  liest, und verlängern jeden Schriftaufbau. (2) Falsche Option – jede andere lädt mehr oder nimmt der Auswahl ihre
+  Lesbarkeit. (3) Ausgeliefert, und nichts ändert sich – nur wenn eine zweite Stelle die Zusatzschrift verlangt;
+  `M3Fonts.SetExtraGlyphs` ruft allein `Loc.ApplyFonts`, und die Fenster zeigen die Sprachnamen nur in der Zeile
+  `UiLanguage` (Suche nach dem Typ, 28.12.2026).
 
 ### Fehlertoleranz: Code, den das Spiel aufruft
 
@@ -590,6 +621,12 @@ Protokoll, 29.11.2026): NoSillyReborn liegt in der Hook-Kette von `UseAction` hi
 `ActionQueueManager.UseActionDetour`; sein `EzIPC.Init` setzte nachträglich ein `static readonly`-Feld
 (`FieldAccessException`), und RSR meldete das als eigenen Fehler. RSRs eigenes ECommons liegt in RSRs Kontext; eine
 Ausnahme dort, die RSR auslöst, bleibt gemeldet, ebenso eine in RSRs IPC-Anbietern, die ein fremdes Plugin ruft.
+
+*Leere Angaben eines fremden Plugins* sind kein Fehler von RSR, sondern eine Antwort „nicht gesetzt“: `Config.Get`,
+`Config.Set`, `Config.SetTemporary` und `Config.Reset` antworten auf einen leeren Pfad mit „nicht gefunden“ (Upstream
+54f9fb84c) und auf einen leeren Wert mit „nicht gesetzt“ (`ConfigValues.TryParse`, A1600); `OtherCommand` und
+`ActionCommand` behandeln einen leeren Text wie einen Befehl ohne Angabe. Eine Ausnahme liefe sonst durch
+den Aufruf in das fremde Plugin und bräche dort ab, was es gerade tut, etwa das Umstellen von RSR vor einem Kampf.
 
 *Optionen:* (0) Nullvariante – Ursachen bleiben unsichtbar. (1) Jede der 154 Fangstellen umbauen – Merge-Logistik in
 Upstreams Dateien, und eine neue Fangstelle fällt wieder heraus. (2) Gewählt: eine Stelle für alle, auch künftige.
