@@ -9450,6 +9450,56 @@
      "where": "A1598"
     }
    ]
+  },
+  "a351baed8f55b28c6c750a3528de7cb4068ae9d5": {
+   "units": [
+    {
+     "files": [
+      "Localization/de.json"
+     ],
+     "mechanical": "Lieferung des Übersetzungsdienstes: verliert genau die 124 Schlüssel, die 54f9fb84c aus en.json nahm (Schlüssellisten verglichen); danach fehlt gegen en.json kein Text und keiner ist verwaist (A1601)."
+    }
+   ]
+  },
+  "fda5cdd523c59c7344cfca4fbd75c104857b17df": {
+   "units": [
+    {
+     "files": [
+      "Localization/ja.json"
+     ],
+     "mechanical": "Lieferung des Übersetzungsdienstes: verliert genau die 124 Schlüssel, die 54f9fb84c aus en.json nahm (Schlüssellisten verglichen); danach fehlt gegen en.json kein Text und keiner ist verwaist (A1601)."
+    }
+   ]
+  },
+  "99419d3cc60a9c10013ad420f2a92b8797372add": {
+   "units": [
+    {
+     "files": [
+      "Localization/ko.json"
+     ],
+     "mechanical": "Lieferung des Übersetzungsdienstes: verliert genau die 124 Schlüssel, die 54f9fb84c aus en.json nahm (Schlüssellisten verglichen); danach fehlt gegen en.json kein Text und keiner ist verwaist (A1601)."
+    }
+   ]
+  },
+  "56b9717c29f4774db6435e52c7153f24e6cb93c1": {
+   "units": [
+    {
+     "files": [
+      "Localization/zh-Hans.json"
+     ],
+     "mechanical": "Lieferung des Übersetzungsdienstes: verliert genau die 124 Schlüssel, die 54f9fb84c aus en.json nahm (Schlüssellisten verglichen); danach fehlt gegen en.json kein Text und keiner ist verwaist (A1601)."
+    }
+   ]
+  },
+  "3dbd49757261e0e52de4aa4cb1ab0bc1ebf42e9f": {
+   "units": [
+    {
+     "files": [
+      "Localization/zh-Hant.json"
+     ],
+     "mechanical": "Lieferung des Übersetzungsdienstes: verliert genau die 124 Schlüssel, die 54f9fb84c aus en.json nahm (Schlüssellisten verglichen); danach fehlt gegen en.json kein Text und keiner ist verwaist (A1601)."
+    }
+   ]
   }
  }
 }

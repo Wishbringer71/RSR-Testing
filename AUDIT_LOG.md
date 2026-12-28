@@ -44360,6 +44360,14 @@ Umfang: 52 Quellen gemessen, 8 bewegt, 43 unverändert, 1 nicht erreichbar (`Lan
 
 *Prüfgrad:* Compile, Prüfskripte; am Quelltext von Dalamud (c55be22) und RebornMaterial (664c99a) gelesen. Im Spiel nicht gesehen, der Speicher nicht gemessen.
 
+### A1601 · Upstream 89130b830: fünf Übersetzungen um die ungenutzten Texte bereinigt (28.12.2026)
+
+*Commits:* a351baed8, fda5cdd52, 99419d3cc, 56b9717c2, 3dbd49757 (Merge 89130b830, ohne Tag). `main` c5ccb972a, dann hier; keine Konflikte. Jede der fünf Dateien (Deutsch, Japanisch, Koreanisch, beide chinesischen) verliert dieselben 124 Schlüssel wie `en.json` mit 54f9fb84c (Schlüssellisten verglichen). Danach fehlt gegen `en.json` kein Text und keiner ist verwaist. `fr.json` trägt die 124 noch; das ändert nichts, weil keine Stelle sie liest.
+
+*Hypothesen:* (1) Ein Fenster zeigt einen der gelöschten Texte und fiele ins Englische – widerlegt in A1600 an den Lesern. (2) Eine Übersetzung des Forks geht verloren – widerlegt: Sie liegen unter `Localization/Fork/` und sind unberührt. (3) Nichts ändert sich im Spiel – trifft zu.
+
+*Prüfgrad:* Dateien verglichen, Prüfskripte.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
