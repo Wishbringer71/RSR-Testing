@@ -9375,6 +9375,81 @@
      "mechanical": "RebornMaterial 7.5.8.28 auf 7.5.8.29; `refscan` gegen die aktuelle Dalamud-Verteilung ohne ungelösten Verweis."
     }
    ]
+  },
+  "0c4535801426e28c908b137989f9dd7f42567754": {
+   "units": [
+    {
+     "files": [
+      "RotationSolver/RotationSolver.csproj",
+      "RotationSolver/packages.lock.json",
+      "RotationSolver/Changelog/changelog.json"
+     ],
+     "goal": "Die Fenster sollen je Schriftgröße nur noch eine Zusatzschrift mit allen ostasiatischen Zeichen laden statt vier; auf chinesischen Clients fror das Spiel beim Laden ein und der Speicher stieg.",
+     "fork": "Der Fork übernahm Schriften und Sprachnamen unverändert und hatte die Speicherkosten nicht erhoben; sie trafen jeden Client, weil die Sprachauswahl vier Sprachen in ihrer eigenen Schrift nennt.",
+     "better": "Eine Kopie je Größe statt vier: rechnerisch ein Viertel des Speichers (19,5 statt 78 MB je Größe), bei gleichem Bild auf dem deutschen Client.",
+     "synergy": "Der Fork hält mehr Fenster im Kampf offen (Zustand, Kontrolle, Diagnose) und zeichnet damit dieselben Größen dauerhaft; die Ersparnis gilt bei ihm über die ganze Sitzung.",
+     "counter": "Ganz ohne Zusatzschrift außerhalb des Einstellungsfensters fiele auch die letzte Kopie weg; jeder Wechsel verwirft aber alle Schriften, und die Fenster im Kampf stünden kurz in einer anderen.",
+     "concepts": [
+      "24 „Speicher“"
+     ],
+     "verdict": "übernommen",
+     "where": "A1598"
+    }
+   ]
+  },
+  "54f9fb84c9069f96bd79839060f7ddecc4c2dfbb": {
+   "units": [
+    {
+     "files": [
+      "RotationSolver/Configuration/Configs.CombatAndTarget.cs"
+     ],
+     "goal": "Die Einstellung „Use AoE on marked targets“ soll weg, weil keine Regel sie liest.",
+     "fork": "Der Fork führte sie samt Übersetzungen weiter; wer sie ausschaltete, bekam trotzdem Flächenaktionen auf markierte Gegner.",
+     "better": "Ein Schalter ohne Wirkung verspricht dem Spieler etwas, das im Kampf nicht geschieht; ohne ihn stimmt das Fenster.",
+     "synergy": "Der Vorrang markierter Ziele (`ChooseAttackMark`) bleibt und ist davon unberührt; Flächenaktionen schaltet die Einstellung zur Flächenwirkung ab.",
+     "counter": "Der Text eines Schalters bindet den Code, also wäre er neu zu verdrahten: Ausgeschaltet nahm er bis 17.04.2024 jede Flächenaktion, solange irgendein Gegner markiert war, und kostete ab drei Gegnern Schaden ohne Schutz dafür.",
+     "concepts": [
+      "03 „Flächen, die Gegner treffen, und Gegner, die noch nicht kämpfen“"
+     ],
+     "verdict": "übernommen",
+     "where": "A1598"
+    },
+    {
+     "files": [
+      "Localization/en.json",
+      "RotationSolver.SourceGenerators/LocalizationKeys.cs",
+      "RotationSolver/Engine/Data/UiString.cs",
+      "RotationSolver/Engine/Data/CanUseOption.cs",
+      "RotationSolver/Engine/Data/RSCommandType.cs",
+      "RotationSolver/UI/MainWindow/MainWindowTab.cs"
+     ],
+     "goal": "Texte, die kein Fenster zeigt, sollen nicht mehr übersetzt werden müssen.",
+     "fork": "Der Fork hatte jeden davon in sechs Sprachen übersetzt, weil RS008 für jeden gesammelten Text einen Eintrag verlangt.",
+     "better": "Der Generator achtet jetzt an jedem Member auf `NotLocalized`; bisher galt es nur für die Hinweise der Aufzählungen.",
+     "synergy": "RS008 zählt verwaiste Einträge und hat das Aufräumen der sechs Sprachdateien des Forks geprüft; jeder künftige Text ohne Fenster lässt sich an einer Stelle abmelden.",
+     "counter": "Der Debug-Reiter und seine Schalter stehen damit auf deutschem Client wieder englisch; sein ganzer Inhalt war es immer, und die Zeilen des Forks dagegen wären bei jedem Merge zu halten.",
+     "concepts": [
+      "24 „Übersetzungen: jeder heutige Text in jeder Sprache“"
+     ],
+     "verdict": "übernommen",
+     "where": "A1598"
+    },
+    {
+     "files": [
+      "RotationSolver/Configuration/Settings/ConfigSetting.cs"
+     ],
+     "goal": "Ein leerer Einstellungspfad von einem anderen Plugin soll keinen Fehler mehr werfen.",
+     "fork": "Der Fork ändert die Schnittstelle `ConfigIpc` nicht; ein fremder Aufruf ohne Pfad endete in einer Ausnahme beim Aufrufer.",
+     "better": "Der Abfang sitzt in der einen Funktion, durch die alle Aufrufer gehen, und antwortet wie bei einem unbekannten Pfad.",
+     "synergy": "Passt zur Regel des Forks, dass Code, den das Spiel oder ein anderes Plugin aufruft, keinen Fehler weitergibt.",
+     "counter": "Ein stilles „nicht gefunden“ verdeckt den Fehler des Aufrufers; der sieht ihn aber an der leeren Antwort, und im Kampf zählt, dass nichts abbricht.",
+     "concepts": [
+      "24 „Fehlertoleranz: Code, den das Spiel aufruft“"
+     ],
+     "verdict": "übernommen",
+     "where": "A1598"
+    }
+   ]
   }
  }
 }

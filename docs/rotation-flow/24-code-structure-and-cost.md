@@ -476,6 +476,22 @@ einige KB über eine lange Sitzung: unverändert, kein Nutzen im Kampf gegen ein
 wirkenden Gegner (`TargetUpdater.UpdateAreaCasters`: `AreaCasters`, `AreaCastHelperIds`, `CastingEnemies`) werden je
 Bild geleert und neu gefüllt, nicht neu angelegt (A750). Ihre Leser lesen sie nur im selben Bild.
 
+*Schriften der Fenster* (A1598). Jede Schriftgröße hält neben der Spielschrift eine Kopie der Datei Noto Sans CJK, solange
+sie geladen ist: 19,5 MB (Größe der Datei in DalamudAssets, gemessen 28.12.2026). RSR braucht sie auf jedem Client, auch
+dem deutschen, weil die Sprachauswahl ihre Sprachen in deren eigener Schrift nennt (`Loc.ApplyFonts`).
+- *Mechanik* (Dalamud c55be22, Werkzeugquelle): Jede Zusatzschrift wird je Größe neu in den Speicher des Spiels gelesen
+  und gehört dem Schriftatlas bis zu dessen Ende. Ein Neuaufbau – nach dem ersten Gebrauch einer Größe, bei geänderter
+  Textgröße – baut den neuen Atlas, während der alte noch steht; so lange liegt beides im Speicher.
+- *Rechnung, nicht gemessen:* RebornMaterial bis 7.5.8.29 lud je Größe vier Kopien, eine je Schriftvariante. Mit den
+  sieben Größen des Einstellungsfensters (11, 12, 14, 16, 19 und 22 px und der Fließtext) sind das 546 MB, mit den drei
+  Größen von Zustands- und Kontrollfenster 234 MB, beim Neuaufbau bis zum Doppelten. Ab 7.5.8.30 trägt eine Kopie alle
+  Zeichen: 136 und 58 MB. Der Speicher wächst nicht mit der Spielzeit; es ist ein Sockel, kein Leck.
+- *Preis der einen Kopie:* Ein Zeichen, das in Japan, China und Korea verschieden aussieht, erscheint in der Form der
+  Variante mit den meisten Zeichen.
+- *Verworfen:* die Namen erst mit dem Einstellungsfenster laden – jeder Wechsel verwirft alle Schriften, und die Fenster im
+  Kampf stünden bei jedem Öffnen kurz in einer anderen Schrift. Die Namen lateinisch schreiben: Wer die Sprache verstellt
+  hat, fände seine eigene nicht wieder.
+
 ### Fehlertoleranz: Code, den das Spiel aufruft
 
 *Anforderung (A794).* Kein Fehler in RSR beendet das Spiel. Geschützt wird der Spieler und, in einem Inhalt mit Gruppe,
@@ -838,6 +854,9 @@ die englische Kopie außerdem 20 vom Fork geänderte Texte.
   ihren Selbsttest laufen (`Localization/Fork/SelfTest.cs`); ausgenommen ist `main`, das Upstreams neue Texte erst
   aufnimmt (`RSR_TEXTS_MAY_LACK_TRANSLATION`, gesetzt vom Pre-Push-Gate und von `build.yaml`). Ob eine Übersetzung den
   Text richtig wiedergibt, prüft sie nicht; das leistet nur das Gegenlesen.
+- Ein Text mit `NotLocalized` bleibt englisch und braucht keinen Eintrag. Upstream setzt es an den Debug-Reiter mit seinen
+  Einstellungen und an Befehle, deren Hinweis kein Fenster zeigt (A1598). Der Debug-Reiter schreibt seinen ganzen Inhalt
+  englisch; eine übersetzte Überschrift darüber hülfe niemandem.
 - Optionen der Rotationen (`RotationConfig`, Name und Hinweis) sind Texte wie jede Einstellung, mit dem Schlüssel aus Typ
   und Eigenschaft. Eine Rotation aus einer fremden Bibliothek zeigt ihren eigenen Text, weil eine gleichnamige sonst eine
   Übersetzung bekäme, die nicht zu ihr gehört.

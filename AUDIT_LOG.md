@@ -44313,6 +44313,22 @@ Aufgezeichnet mit `--record`.
 
 *Prüfgrad:* Code, Quelltext von Dalamud, Compile und Prüfungen; im Spiel nicht beobachtet.
 
+### A1598 · Upstream 7.5.8.35: eine Zusatzschrift je Größe statt vier, ungenutzte Texte entfernt (28.12.2026)
+
+*Commits:* 0c4535801 (Tag 7.5.8.35 auf dem Merge 0575b935d), 54f9fb84c (Merge 86c8ff3fa, ohne Tag). `main` gemergt und gepusht (66677750d, Fork-Version fa71253e6, 7c49a6f1b), dann hier. Konflikte in `Configs.CombatAndTarget.cs` und `RotationSolver.csproj`: die Optionen und der Compiler-Block des Forks bleiben.
+
+*Je Änderung, im Spiel und gegen den Fork:*
+- *RebornMaterial 7.5.8.30:* Bis 7.5.8.29 las jede Schriftgröße der Fenster die Datei Noto Sans CJK (19.484.784 Byte) viermal ein, auf jedem Client, weil die Sprachauswahl vier Sprachen in ihrer eigenen Schrift nennt; so seit 14.12.2026 (33ba1debd). Jetzt einmal. Rechnung für die sieben Größen des Einstellungsfensters: 546 auf 136 MB, für Zustands- und Kontrollfenster 234 auf 58 MB, beim Neuaufbau kurz bis zum Doppelten. Übernommen; Konzept 24, „Speicher“. `refscan`: ECommons 1175, RebornMaterial 433, RotationSolver 1859 Verweise, 0 ungelöst.
+- *„Use AoE on marked targets“ entfernt:* Kein Code las die Einstellung seit ee3dd5127 (17.04.2024); ausgeschaltet änderte sie nichts. Übernommen statt neu verdrahtet, weil sie früher jede Flächenaktion sperrte, solange irgendein Gegner markiert war.
+- *`NotLocalized` je Member, 124 Schlüssel aus `en.json`, `CanUseOption`:* kein Leser im Fork (Build ohne Fehler). Die Übersetzungen des Forks zu diesen Texten sind entfernt, 113 Einträge je Sprache, vereinfachtes Chinesisch 2; RS008 meldet weder fehlende noch verwaiste.
+- *Leerer Einstellungspfad:* `ConfigSchema.FindPath` antwortet mit „nicht gefunden“ statt mit einer Ausnahme.
+
+*Befund an der Release-Beschreibung:* Sie nannte „Move Forward“ und „Move Back“, die Knöpfe heißen „Forward“ und „Back“, die Befehle `MoveForward` und `MoveBack`. `check_setting_names.py` nahm den Namen bis dahin aus einem Fenstertext, den kein Fenster zeigte. Berichtigt.
+
+*Eigener Fehler:* Die Antwort vom 27.12.2026 auf die Frage, welches Plugin Speicher zieht, bis das Spiel einfriert, nannte Ariadne als sehr wahrscheinlich und RSR nicht als Kandidaten. RSR hielt nach der Rechnung oben selbst mehrere hundert MB. Als alleinige Ursache trägt das nicht: Der Sockel besteht seit dem 14.12. und wächst nicht mit der Spielzeit. Auf dem betroffenen Rechner ist beides nicht gemessen; das Protokoll enthält keine Zeilen zum Schriftaufbau, weil Dalamud sie nur auf Stufe Verbose schreibt.
+
+*Prüfgrad:* Compile, Prüfskripte, `refscan`; Speicher am Quelltext von RebornMaterial und Dalamud (c55be22) hergeleitet, im Spiel nicht gemessen.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
