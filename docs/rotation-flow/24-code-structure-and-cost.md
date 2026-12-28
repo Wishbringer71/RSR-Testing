@@ -886,6 +886,12 @@ die englische Kopie außerdem 20 vom Fork geänderte Texte.
 - Darüber legt er den Eintrag des Forks, dessen Schlüssel der heutige englische Text ist. Ändert sich der Text, passt der
   Eintrag nicht mehr, und die Prüfung verlangt einen neuen; eine alte Übersetzung kann nicht stehen bleiben. Derselbe Text
   an mehreren Stellen braucht einen Eintrag.
+- *Der Text des Forks geht vor, auch wenn Upstream später selbst übersetzt.* Eine Lieferung von Crowdin wird Text für Text
+  verglichen; ist dort einer besser, wandert er in die Datei des Forks. Grund: Crowdin liefert auch ungeprüfte
+  Maschinentexte. Von den 105 japanischen vom 28.12.2026 war keiner besser, mehrere sind falsch (A1602): „für die
+  Wiederbelebung aufheben“ wurde „für die Gehaltserhöhung aufheben“, die Vorlaufzeit vor einem Tankbuster trägt den
+  Hinweis für gruppenweiten Schaden, „auf beide Tanks“ heißt „auf den Haupttank“, und Aktionen tragen Namen, die der
+  japanische Client nicht kennt.
 - Die Warnung RS008 nennt je Sprache, wie viele Texte keine Übersetzung haben, wie viele Einträge zu keinem Text mehr
   gehören und wo Platzhalter (`{0}`) oder Zeilenumbrüche abweichen. `cloud_build.sh` macht sie zum Fehler und lässt davor
   ihren Selbsttest laufen (`Localization/Fork/SelfTest.cs`); ausgenommen ist `main`, das Upstreams neue Texte erst

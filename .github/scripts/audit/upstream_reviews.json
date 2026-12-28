@@ -9500,6 +9500,54 @@
      "mechanical": "Lieferung des Übersetzungsdienstes: verliert genau die 124 Schlüssel, die 54f9fb84c aus en.json nahm (Schlüssellisten verglichen); danach fehlt gegen en.json kein Text und keiner ist verwaist (A1601)."
     }
    ]
+  },
+  "0fb76a7f998d2683666dee45e9c09d026ce7a8e8": {
+   "units": [
+    {
+     "files": [
+      "Localization/fr.json"
+     ],
+     "mechanical": "Lieferung des Übersetzungsdienstes: verliert die letzten 124 verwaisten Schlüssel aus 54f9fb84c, kein anderer Wert geändert; danach fehlt gegen en.json kein Text und keiner ist verwaist (A1602)."
+    }
+   ]
+  },
+  "4fe8b3befa79e68295a0ce9cf06e8bd40a9d0675": {
+   "units": [
+    {
+     "files": [
+      "Localization/ja.json"
+     ],
+     "goal": "105 Texte, die auf Japanisch noch englisch waren, sollen japanisch erscheinen, die meisten davon Auswahlwerte der Beiruta-Rotationen.",
+     "fork": "Der Fork führt für jeden dieser Texte schon einen japanischen Eintrag in `Localization/Fork/ja.json`, und seiner geht vor.",
+     "better": "Keiner der 105 ist besser: 15 von 84 verschiedenen Texten sind wortgleich, die übrigen gleichwertig oder falsch, darunter vertauschte Bedeutungen und Aktionsnamen, die der Client nicht kennt.",
+     "synergy": "Der Vergleich prüft die Texte des Forks an einer zweiten Fassung: Sein Wort für den Begleiter des Bestienbändigers steht in 100 von 100 gelesenen japanischen Wirktexten, Upstreams in keinem.",
+     "counter": "Eine Fassung von Muttersprachlern über Crowdin wäre der des Forks vorzuziehen und bliebe hinter ihr unsichtbar; deshalb wird jede Lieferung verglichen und ein besserer Text übernommen.",
+     "concepts": [
+      "24 „Übersetzungen: jeder heutige Text in jeder Sprache“"
+     ],
+     "verdict": "Fork bleibt",
+     "where": "A1602"
+    }
+   ]
+  },
+  "f82cb09ab60e16dc0fab63a9bcef5c72b925e307": {
+   "units": [
+    {
+     "files": [
+      "README.md"
+     ],
+     "goal": "Veraltete Verweise auf alte Spielversionen und den früheren Rotationsordner sollen weg, dafür eine Einladung zum Übersetzen auf Crowdin hinein.",
+     "fork": "Der Fork führt Upstreams README unverändert unter seinem eigenen Kopf; die beiden entfernten Verweise standen dort veraltet mit.",
+     "better": "Der Verweis auf den Rotationsordner zeigte auf einen Pfad, den es seit der Zusammenlegung nicht mehr gibt; ohne ihn führt das README niemanden ins Leere.",
+     "synergy": "Der Kopf des Forks sagt jetzt dazu, dass hier die eigenen Übersetzungen vor denen von Crowdin erscheinen, sonst sähe ein Übersetzer seine Arbeit in diesem Build nicht.",
+     "counter": "Der Fork könnte seine sechs vollständigen Sprachen selbst zu Crowdin geben; Upstream lehnt mit KI-Hilfe erstellte Beiträge zum Code ab, und für Texte ist dort keine Ausnahme genannt.",
+     "concepts": [
+      "24 „Übersetzungen: jeder heutige Text in jeder Sprache“"
+     ],
+     "verdict": "verbessert",
+     "where": "A1602"
+    }
+   ]
   }
  }
 }

@@ -44368,6 +44368,20 @@ Umfang: 52 Quellen gemessen, 8 bewegt, 43 unverändert, 1 nicht erreichbar (`Lan
 
 *Prüfgrad:* Dateien verglichen, Prüfskripte.
 
+### A1602 · Upstream f82cb09ab: 105 japanische Texte, Französisch bereinigt, README (28.12.2026)
+
+*Seine Frage:* „Upstream ist wieder weiter. Gibt es synergieeffekte?“ *Antwort:* keine für den Kampf, keine für den deutschen Client; der Vergleich bestätigt die Übersetzungen des Forks.
+
+*Commits:* 4fe8b3bef, 0fb76a7f9, f82cb09ab (Merges d4d1c4d5f, f04e8cd82; ohne Tag). `main` fda0e8efc, dann hier; keine Konflikte. Umfang: 3 von 3 Dateien, 105 von 105 geänderten japanischen Texten (84 verschiedene) gegen den englischen Text und den des Forks gelesen.
+- *Japanisch:* Alle 105 waren vorher englisch, für alle hat der Fork einen eigenen Text, und der geht vor; im Fenster ändert sich nichts. Übernommen wird keiner: 15 wortgleich, der Rest gleichwertig oder falsch. Falsch sind unter anderem „Last resort (keep for raise)“ (昇給, Gehaltserhöhung), `BMRTankbusterMitWindow` (Hinweis für gruppenweiten Schaden), „Adloquium on both tanks“ (nur der Haupttank), „2 GCD (5.0s)“ (2.5s), „Auto before healing Pneuma“ (automatischer Angriff), „Blind“ (Fesseln).
+- *Gegenprobe zugunsten Upstreams:* Upstream nennt den Begleiter des Bestienbändigers 魔獣, der Fork ペット. In den ersten 100 Wirktexten mit „familiar“ (xivapi v2, `ActionTransient`, `language=ja`, weitere vorhanden) steht 100-mal ペット, keinmal 魔獣. Der Fork bleibt.
+- *Französisch:* verliert die 124 verwaisten Schlüssel, die A1601 noch nannte; kein Wert geändert.
+- *README:* veraltete Verweise entfernt, Einladung zu Crowdin neu. Der Kopf des Forks nennt dazu, dass hier die eigenen Übersetzungen vorgehen.
+
+*Hypothesen:* (1) Die Lieferung verbessert Texte, die der Fork verdeckt – widerlegt am Vergleich jedes Texts. (2) Der Vorrang des Forks ist falsch, sobald Upstream selbst übersetzt – gilt nur für bessere Texte; dafür der Vergleich je Lieferung (Konzept 24, „Übersetzungen“). (3) Ausgeliefert, und nichts ändert sich – trifft zu.
+
+*Prüfgrad:* Dateien und Texte verglichen, Spielblätter gelesen, Prüfskripte. Kein Muttersprachler hat gelesen.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
