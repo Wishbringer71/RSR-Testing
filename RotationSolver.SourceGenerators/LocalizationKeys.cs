@@ -32,7 +32,7 @@ public static partial class LocalizationKeys
 
 			foreach (var member in enumType.GetMembers())
 			{
-				if (member is IFieldSymbol { HasConstantValue: true } field)
+				if (member is IFieldSymbol { HasConstantValue: true } field && FindAttribute(field, NotLocalizedAttribute) == null)
 				{
 					output.Add(new KeyValuePair<string, string>($"{TypeKey(enumType)}.{field.Name}.Name", field.Name));
 				}
@@ -62,7 +62,7 @@ public static partial class LocalizationKeys
 			case IFieldSymbol or IPropertySymbol:
 			CollectRotationConfig(symbol, output);
 			var ui = FindAttribute(symbol, UIAttribute);
-			if (ui == null || symbol.ContainingType == null)
+			if (ui == null || symbol.ContainingType == null || FindAttribute(symbol, NotLocalizedAttribute) != null)
 			{
 				return;
 			}
