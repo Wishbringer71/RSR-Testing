@@ -21,8 +21,8 @@
   },
   {
    "repo": "awgil/ffxiv_bossmod",
-   "commit": "9b2682e75e32faa1e7db22b41967c0a8aed8e6d2",
-   "date": "2026-12-27",
+   "commit": "dfc735144b0286b8183e76ce44f0b439a7a0a2c4",
+   "date": "2026-12-28",
    "use": "BossMod (Original)"
   },
   {
@@ -33,14 +33,14 @@
   },
   {
    "repo": "dajoey/lalalazy",
-   "commit": "b4f3204e6d05c0247f61c14f1f326d169fe9732d",
-   "date": "2026-12-27",
+   "commit": "e42fe151bb92ff1ca009fee284f79a55fb685361",
+   "date": "2026-12-28",
    "use": "GluttonyCombo, LazyCrucible: Crucible-Aufzeichnungen, Sanduhr, Futter (A674, A679)"
   },
   {
    "repo": "FFXIV-CombatReborn/BossmodReborn",
-   "commit": "510443df2d394956ff9c69004f64c6da05e208a8",
-   "date": "2026-12-27",
+   "commit": "e651fade0350daa82fdae5462e2b706cce8fa669",
+   "date": "2026-12-28",
    "use": "Crucible-Module, Mechaniken, Vertrag mit RSR (Konzept 21, Code.md), Blickliste GazeActions.g.cs (Konzept 13), Projektion in die 3D-Welt und Ringe im Modulcode (Konzept 13, A921)"
   },
   {
@@ -57,8 +57,8 @@
   },
   {
    "repo": "goatcorp/Dalamud",
-   "commit": "c55be22c6a93166b6b234d20a465e26eb595ddf6",
-   "date": "2026-12-27",
+   "commit": "3a67935f06d1c4cf672a45c9361ab3a1655936fd",
+   "date": "2026-12-28",
    "use": "Client-API"
   },
   {
@@ -111,8 +111,8 @@
   },
   {
    "repo": "LTS-FFXIV/RebornMaterial",
-   "commit": "52af22ac94c40deb6e529baead5682cc87af991a",
-   "date": "2026-12-26",
+   "commit": "664c99a6374ee54e34d7df8bf10703e72dc17919",
+   "date": "2026-12-28",
    "use": "Oberfläche (Hilfsfenster)"
   },
   {
@@ -129,8 +129,8 @@
   },
   {
    "repo": "ofnature/Daedalus",
-   "commit": "f11f3912030917f2da5ae4e76712780b037bc42e",
-   "date": "2026-12-27",
+   "commit": "96470a604b66726aa5172ed2493ebc6e86b5daec",
+   "date": "2026-12-28",
    "use": "Feldnotizen, Rotationen aller Jobs, Crucible (A600, A660)"
   },
   {
@@ -189,14 +189,14 @@
   },
   {
    "repo": "SapphireServer/Sapphire",
-   "commit": "620aed104",
-   "date": "2026-11-27",
+   "commit": "356dcb66b75da8b13cde923cc62fca0c2b1fdf3c",
+   "date": "2026-12-28",
    "use": "Server-Nachbau (Mechanik)"
   },
   {
    "repo": "t3knical/DalamudPlugins",
-   "commit": "2be72249559e6cb616a44af95c8e48040e49b93b",
-   "date": "2026-12-26",
+   "commit": "936b075c5149cf4968da470cb86c7578c6f56915",
+   "date": "2026-12-28",
    "use": "Tekz-BossmodReborn-Fork (Zielvorrang je Kampf), BeastMasterHelper (A667)"
   },
   {

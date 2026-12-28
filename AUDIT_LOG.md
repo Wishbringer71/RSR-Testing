@@ -44329,6 +44329,18 @@ Aufgezeichnet mit `--record`.
 
 *Prüfgrad:* Compile, Prüfskripte, `refscan`; Speicher am Quelltext von RebornMaterial und Dalamud (c55be22) hergeleitet, im Spiel nicht gemessen.
 
+### A1599 · Quellen auf neue Stände geprüft: acht bewegt, keine ändert eine Regel (28.12.2026)
+
+Umfang: 52 Quellen gemessen, 8 bewegt, 43 unverändert, 1 nicht erreichbar (`Landelor/XelsCombatAI`). Gelesen am Diff:
+- *BossMod (Original), dfc735144:* Im fatalen Kampf UMAD, Phase 3, hebt das Radar den nächsten der angekündigten Schläge farbig hervor. Vorhersagen und Zeitpunkte sind unverändert.
+- *BossModReborn, e651fade0:* nur koreanische Übersetzungen.
+- *Dalamud, 3a67935f0:* neuer Dienst, mit dem Plugins eigene Klänge abspielen (`IAudioProvider`). RSR spielt an einer Stelle einen Klang des Spiels (`MiscUpdater`) und braucht keinen eigenen; kein Nutzen im Kampf.
+- *RebornMaterial, 664c99a:* bewertet in A1598; der letzte Commit ändert nur die Projektdatei.
+- *LalaLazy, e42fe151b:* ein Fenster-Baukasten, dessen Fenster sich dem Ausblenden durch das Spiel entziehen können. RSR nutzt ihn nicht.
+- *Daedalus, 96470a604, und t3knical, 936b075c5:* nur Paketlisten. *Sapphire, 356dcb66b:* nur dessen CI.
+
+*Prüfgrad:* am Diff gelesen.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
