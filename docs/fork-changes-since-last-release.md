@@ -36,6 +36,11 @@ What this release changes in the fight. For the whole distance from upstream, se
 - **A swap after a tankbuster worth more than your whole health ends.** You counted as in danger for the rest of the fight:
   the enemy never came back, a full co-tank was no receiver, and a dying co-tank kept his enemy. Now the line is what the hit
   took through your mitigation.
+- **The enemy goes to the co-tank only when healing cannot answer.** With the next tankbuster announced by BossModReborn, Shirk
+  waits until two GCDs before its cast: healed by then, you keep the enemy. Before, it went right after every tankbuster that
+  left you low. What the co-tank would take is read from the hits he took this fight, with his own mitigation in them; an
+  enemy that jumps back to you raises the margin for the next swap; and bosses whose tankbuster comes from an unseen helper
+  can now be swapped too.
 - **The second tankbuster under a vulnerability is reckoned harder.** When a tankbuster still leaves you vulnerable and the
   next one was never measured under that, RSR reckons with the hardest vulnerability it knows: a set of mitigation where that
   is enough, otherwise the invulnerability, otherwise everything. It holds nothing back beside it.

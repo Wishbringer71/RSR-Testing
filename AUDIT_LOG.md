@@ -44577,6 +44577,27 @@ härtestes gemessenes Verhältnis – gewählt.
 *Vorhersage:* `invulnerability-unmeasured-vulnerable`: Jede Plan-Zeile mit „not measured under the vulnerability you carry“ nennt ein Bündel ohne Zurückhalten, die Unverwundbarkeit
 oder „everything goes“. `swap-reclaim-reachable`: „a repeat of … would kill you“ nennt nie einen Anteil von 100 % oder mehr.
 
+### A1616 · Tankwechsel: Heilung vor dem Abgeben, Maß für den Co-Tank, zwei Haltungen, Helfer, Tod (30.12.2026)
+
+*Anlass:* TODO „Tankwechsel: Maß für die Gefahr des Co-Tanks, zwei Haltungen, Allianz, Helfer, Tod“ (Konzept 09, „Tankwechsel nach einem Tankbuster“).
+*Befunde und Regeln:*
+- *Zeitpunkt auf der eigenen Seite.* Geteiltes Leid ging gleich nach jedem Tankbuster, der unter die Linie führte, auch wenn der nächste 25 s später angekündigt war und die Heiler den
+  Tank bis dahin füllen. Jetzt: mit Ankündigung zwei GCDs vor dem Wirkbeginn, bei Verwundbarkeit sofort, aber nur, wenn sie dann noch steht; ohne Ankündigung gleich.
+- *Maß für den Co-Tank.* Der ungeminderte Tabellenwert nannte ihn in Gefahr, obwohl er seine Abwehr erst während des Wirkens drückt. Jetzt zählt, was die Aktion ihm in diesem Kampf
+  nahm; vorher der Tabellenwert; ab vollen LP die Sterbe-Schwelle.
+- *Zwei Haltungen.* Springt der Gegner vor dem Tankbuster des Co-Tanks zurück, verlangt der nächste Wechsel mehr als das Verhältnis, das nicht hielt. Ausgenommen: sein Geteiltes Leid, die
+  eigene Herausforderung, ein laufendes Wirken des Gegners (sein Ziel ist dann das des Wirkens).
+- *Helfer.* Ein Tankbuster einer unsichtbaren Figur hatte keine Feindseligkeitsliste, die Regel griff nie. Jetzt zählt der eine anvisierbare Gegner ihres Namens.
+- *Tod.* Stirbt der Spieler oder der Co-Tank, ist der Wechsel vorbei. *Allianzraid:* kein anderer Tank in der Gruppe, Regel still.
+*Optionen zum Zeitpunkt:* gleich (Nullvariante; Boss dreht nach jedem großen Tankbuster), feste Wartezeit (ohne Beleg), bis zur letzten sinnvollen Zeit – gewählt, dieselbe Zeit wie auf
+der Seite der Übernahme.
+*Preis:* Kommt der Tankbuster vor der Ansage, bliebst du dafür stehen; ohne Ansage wechselt der Boss einmal zu oft.
+*Prüfmittel:* `tankbuster_model.py` rechnet Szenarien und Defektvarianten jetzt in Prozessen nebeneinander, mit denselben Saaten, Läufen und Grenzen: 20 Defekte gefunden, 72 Szenarien ohne
+Verstoß, 2 min 56 s neben einem zweiten Lauf statt über 7 min.
+*Prüfgrad:* Quelltext, Compile; im Spiel nicht beobachtet, von keinem unabhängigen Prüfer gesehen (die Runde des Konzepts ist verbraucht, T1 bis T5 in der Sache unverändert).
+*Vorhersage:* `swap-waits-for-healing`: Mit einem Modul und einem Tankbuster, der unter die Linie führt, steht „healing can still lift you …“ in der Spur. `swap-undone-once`: Jede Zeile „tank
+swap undone“ nennt das neue Mindestverhältnis; folgt im selben Kampf ein zweites Zurückspringen beim selben Verhältnis, wirkt die Regel nicht.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

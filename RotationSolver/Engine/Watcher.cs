@@ -370,8 +370,9 @@ public static partial class Watcher
 						}
 						else if (isTankbuster)
 						{
-							TankSwapWatch.RecordBusterOnOther(source.GameObjectId, effect.TargetID, marked.Name.ExtractText(),
-								counted != 0 ? counted : marked.RowId);
+							TankSwapWatch.RecordBusterOnOther(TankSwapWatch.HolderOfEnmity(source), effect.TargetID, marked.Name.ExtractText(),
+								counted != 0 ? counted : marked.RowId,
+								Svc.Objects.SearchById(effect.TargetID) is IBattleChara hit ? DamageShareOn(set, effect.TargetID, Math.Max(1u, hit.MaxHp)) : 0f);
 						}
 					}
 				}
@@ -406,7 +407,7 @@ public static partial class Watcher
 					}
 
 					TankSwapWatch.RecordHitOnPlayer(tankbusterForPlayer != 0 ? tankbusterForPlayer : marked.RowId, marked.Name.ExtractText(),
-						source.GameObjectId, hitShare, markedForPlayer, !partyWide && OtherConfiguration.HostileCastingTank.Contains(marked.RowId),
+						TankSwapWatch.HolderOfEnmity(source), hitShare, markedForPlayer, !partyWide && OtherConfiguration.HostileCastingTank.Contains(marked.RowId),
 						StatusesAppliedTo(set, playerObject.GameObjectId));
 
 					// When the next one is due, from the spacing in this fight; turned away or absorbed, it still came.
@@ -744,6 +745,10 @@ public static partial class Watcher
 			if (action.Value.RowId == (uint)ActionID.ShirkPvE)
 			{
 				TankSwapWatch.ShirkLanded();
+			}
+			else if (action.Value.RowId == (uint)ActionID.ProvokePvE)
+			{
+				TankSwapWatch.ProvokeLanded();
 			}
 
 			if (Service.Config.InDebug)

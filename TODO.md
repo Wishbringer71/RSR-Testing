@@ -253,16 +253,6 @@ Ort: `WAR_Reborn` (Abschütteln), `TankAreaDefenseStretched`.
 Nächster Schritt: am Code lesen, was gilt, und beide Lagen im Loop regeln.
 Konzept 09, „Krieger: die übrige Abwehr“ und „Reflexion und Gruppenwerkzeug wechseln sich über eine Folge von Raidwides ab“.
 
-### Tankwechsel: Maß für die Gefahr des Co-Tanks, zwei Haltungen, Allianz, Helfer, Tod · N
-Der Co-Tank wird Sekunden vor seiner Minderung gegen den ungeminderten Treffer gemessen (unnötige Übernahme); das
-LP-Kriterium des eigenen Wechsels ist direkt nach jedem größeren Tankbuster erfüllt; nach dem Wechsel kann der Gegner
-durch eigenen Schaden zurückspringen; im Allianzraid bleiben beide Seiten still; wirkt ein Helfer den Tankbuster, hält
-Geteiltes Leid; Tod eines der beiden während eines offenen Wechsels ist nicht geregelt.
-Ort: Regeln des Tankwechsels in der Tank-Basis, „Die andere Seite“.
-Nächster Schritt: je Lage im Loop Preis und Regel bestimmen, die Begründung der Voreinstellung an den Lagen führen, in
-denen die Regel wirkt.
-Konzept 09, „Tankwechsel nach einem Tankbuster: Geteiltes Leid auf den anderen Tank“.
-
 ### Reiryu: Benediction, Leichtgruppe, Selbstkorrektur ohne Rückweg · N
 Benediction bleibt zurück, obwohl ein Heiler allein die Frist nur knapp hält; der Rang der Figuren vor Klasse 2 ist nur
 für acht Mitglieder mit zweitem Heiler bilanziert; eine einzige Heilung mit 0 LP nimmt die Art für das Gebiet heraus.

@@ -2128,6 +2128,20 @@ anderen Tank, wenn alles zutrifft:
    Geteiltem Leid gegeben, weil er in Gefahr ist, zeigt genau diese Messung das, und du gibst ihn nicht zurück.
    Seine Geste selbst schreibt das Protokoll nur mit („… shirked to you").
 
+**Erst abgeben, wenn die Heilung es nicht mehr richtet (A1616).** Nach jedem größeren Tankbuster liegt der Tank kurz unter der
+Linie; der nächste kommt meist erst, wenn die Heiler ihn wieder gefüllt haben. Kündigt BossModReborn den nächsten
+Tankbuster an, gilt deshalb auf deiner Seite dieselbe Zeit wie auf der anderen („Womit B rechnet“):
+- *Wegen der LP* geht Geteiltes Leid zwei GCDs vor dem Wirkbeginn, wenn du dann noch unter der Linie stehst.
+- *Wegen einer Verwundbarkeit* geht es sofort, aber nur, wenn sie beim angekündigten Tankbuster noch steht.
+- *Ohne Ankündigung* geht es gleich nach dem Treffer: Wann die Wiederholung kommt, weiß RSR dann nicht, und
+  „danach kritische Gesundheit“ ist das Kriterium seines Vorschlags.
+- *Im Kampf:* Ein Boss trifft dich auf 40 %, der nächste Tankbuster kommt in 25 s. Nach zwei Heilungen stehst du voll; der Boss
+  bleibt, wo er ist, und Geteiltes Leid bleibt bereit. Heilt niemand, geht er rechtzeitig weg.
+- *Preis:* Kommt der Tankbuster vor der Ansage, bliebst du dafür stehen. Ohne Ansage wechselt der Boss einmal zu oft.
+- *Falsifikation:* *Kein Defekt?* Die Linie ist direkt nach dem Treffer fast immer erfüllt; ein Co-Tank mit Haltung bekäme
+  den Boss nach jedem großen Tankbuster. *Option falsch?* Zwei GCDs reichen: Geteiltes Leid ist sofort wirksam, und das Ziel
+  steht erst ab dem Wirkbeginn fest. *Ausgeliefert, und nichts ändert sich?* ohne Modul von BossModReborn.
+
 **Die Resistenzsenkung als Wechselzeichen** (A1379): Manche Bosse legen mit dem Tankbuster statt einer Verwundbarkeit eine
 Resistenzsenkung. Belegt ist das an den Modulen von BossModReborn (e12406745, 16.12.2026, Werkzeugquelle): In den Modulen
 zu Susano (Extreme) und zu Twintania (UCOB) legt der Boss selbst „Slashing Resistance Down II“ auf den Spieler, und im
@@ -2208,6 +2222,15 @@ automatische Herausforderung ihm den Gegner ab (Option „Take the enemy from a 
 du nicht selbst in Gefahr bist; mit der Option aus behält er ihn bis nach dem nächsten Tankbuster. Trifft sein Tankbuster, solange dein Debuff noch läuft, wartet das
 Zurückholen auf deine übrigen Bedingungen.
 
+**Springt der Gegner vorher zurück** – dein Schaden und deine Haltung bringen dich wieder über den Co-Tank –, war der Abstand
+zu klein. Der nächste Wechsel in diesem Kampf verlangt deshalb mehr als das Verhältnis, das nicht hielt, wie nach einem
+Geteilten Leid, das den Gegner gar nicht bewegte. Das zählt nicht, wenn der Co-Tank ihn dir mit seinem Geteilten Leid gibt,
+wenn du ihn selbst mit Herausforderung holst oder solange er wirkt: Dann zeigt sein Ziel das des Wirkens, nicht seine Feindseligkeit.
+
+**Stirbt einer von beiden,** ist der Wechsel vorbei. Nach deiner Wiederbelebung holt RSR den Gegner nicht zurück: Du trägst die
+Schwäche nach dem Tod, der Co-Tank steht. Stirbt der Co-Tank, sucht sich der Gegner ein Ziel, und die Regel für Gegner an
+einem Nicht-Tank nimmt ihn („Automatische Herausforderung“ unter „Wechselwirkungen und Lagen“).
+
 Greift der Gegner dich schon wieder an, ist nichts zurückzuholen. Zurückgeholt wird nach jedem Wechsel, bei dem
 dein Geteiltes Leid ausgeführt wurde und der Gegner danach den Empfänger angreift – auch wenn der Co-Tank vorher
 provoziert hatte. Hat er ihn ohne dein Geteiltes Leid übernommen, holt RSR ihn nicht zurück: Das war ein geplanter
@@ -2276,6 +2299,10 @@ führt (Konzept 13, „Stufe 5: Anzeige“), dazu dem Tankbuster, mit dem er in 
 - *Im Kampf:* Der Co-Tank steht vor dem ersten Tankbuster des Bosses bei 40 %. RSR kennt den Treffer aus dem letzten
   Kampf mit 80 % und nimmt ihm den Boss vor dem Wirken ab. Ein Rechnen allein mit dem letzten Treffer dieses Kampfs
   bliebe vor dem ersten und vor einem härteren still. Der Name trägt auch, wo eine unsichtbare Kopie des Bosses den Treffer austeilt.
+- *Was er davon nimmt:* Hat ihn diese Aktion in diesem Kampf schon getroffen, zählt der Anteil, mit dem sie bei ihm ankam
+  (A1616). Darin steckt seine Abwehr, die er meist erst während des Wirkens drückt und die Sekunden vorher nicht steht.
+  Vor seinem ersten Treffer rechnet B mit dem ungeminderten Wert. Liegt der bei vollen LP oder darüber, trennt er nichts
+  mehr; dann gilt die Sterbe-Schwelle („Eine Linie, die Heilung erreicht“). Auch für dich und für Bedingung 5 gilt dieses Maß.
 - *Wann:* Zwei GCDs vor dem Wirkbeginn dieser Aktion (angekündigte Zeit minus Wirkzeit aus dem Aktionsblatt). Vorher
   kann ihn die Heilung noch über die Linie bringen; ab dem Wirkbeginn steht das Ziel fest. Hat die Aktion keine
   Wirkzeit, ist ihr Beginn unbekannt, und B handelt sofort.
@@ -2376,13 +2403,21 @@ Leid sofort und festigt den Wechsel, wie es die Referenz vorsieht.
   beide schieben den Gegner zu dir. Zurück holt er ihn nach seiner eigenen Regel, weil sein Geteiltes Leid ihn bewegt
   hat; nach deiner Herausforderung allein holst du ihn nicht zurück, du gibst ihn nach deinem nächsten gefährlichen
   Treffer mit Geteiltem Leid ab.
-- **Allein, Vierer-Instanz, Allianzraid:** Es gibt keinen anderen Tank in der Gruppe, die Regel ist still.
+- **Allein, Vierer-Instanz, Allianzraid:** Es gibt keinen anderen Tank in der Gruppe, die Regel ist still. Im Allianzraid
+  erreicht Geteiltes Leid die Tanks der anderen Gruppen nicht („Mechanik“), und provoziert wird nur für die eigene Gruppe.
+- **Ein Helfer teilt den Tankbuster aus:** Eine unsichtbare Figur des Gegners hat keine Feindseligkeitsliste. RSR rechnet den
+  Treffer dem einen anvisierbaren Gegner ihres Namens zu (`TankbusterTable.DebuffCarrierOf`); erst damit wirken Geteiltes Leid,
+  Zurückholen und Übernahme bei solchen Bossen. Gibt es keinen oder mehrere dieses Namens, hält die Regel.
 - **BossMod ohne Modul:** Dein Geteiltes Leid liest keine Vorhersage; Erkennung über Liste, Marker und Effektsatz. Die
   Übernahme nach B braucht die Ankündigung und ruht ohne Modul; die Rettung und D gelten weiter.
 - **Stufensynchron:** Geteiltes Leid erst ab St. 48 (`EnoughLevel`), darunter still.
 
 ### Begründung und Grenzen
 
+- **Voreinstellung:** Beide Optionen stehen ab Werk an, gemessen an den Lagen, in denen sie wirken. Das sind Achter-Inhalte mit
+  zwei Tanks, von denen der zweite mehr als die Hälfte deiner Feindseligkeit hält (Geteiltes Leid) oder den Gegner hat
+  (Übernahme). Dort steht gegen den Tod eines Tanks – einen Rezz, die Schwäche und die Zeit ohne Haupttank – ein Dreh des
+  Bosses und eine Aktion mit 30 oder 120 s Abklingzeit. In allen anderen Lagen tun sie nichts und kosten nichts.
 - Bei geplanten Wechseln festigt die Regel nur, was ohnehin geschieht. Den Ausschlag gibt der ungeplante Fall: ein
   Tankbuster, für den die Abklingzeiten fehlen. Seine Kämpfe vom 01.10.2026 zeigen „Schramme" zweimal mit 85 %, beide
   Male ohne vorher gewählte Abwehr; die 30 bis 39 % davor und danach kamen nach Verdammnis und Schutzwall. Dass beim

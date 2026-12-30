@@ -61,5 +61,19 @@
   "kind": "absent",
   "situation": "BossMod interface: answers as BossModReborn",
   "match": "BossMod refused ai[.]|positional move: not now - BossMod did not take the side"
+ },
+ {
+  "id": "swap-waits-for-healing",
+  "archive": "A1616",
+  "kind": "present",
+  "situation": "tank swap held: .+; .*next tankbuster is announced",
+  "match": "healing can still lift you, the next tankbuster is announced in [0-9]+ s"
+ },
+ {
+  "id": "swap-undone-once",
+  "archive": "A1616",
+  "kind": "each",
+  "situation": "tank swap undone: ",
+  "match": "came back to you before its next tankbuster; the next one needs more than [0-9]+[.,][0-9]+ of your enmity"
  }
 ]

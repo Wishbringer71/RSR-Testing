@@ -44,6 +44,8 @@ have found them before the code either.
 Run from the repository root:  python3 .github/scripts/audit/tankbuster_model.py
 """
 import itertools
+import multiprocessing
+import os
 import random
 import sys
 from dataclasses import dataclass, field
@@ -711,12 +713,12 @@ SCENARIOS = [
 ]
 
 
-def check(defects, runs_per_scenario=300, seed0=1, first=False, key=None):
-    """Every violation over all scenarios, or over those that set key; with first, stop at the first one (enough for the
-    self-test)."""
+def check(defects, runs_per_scenario=300, seed0=1, first=False, key=None, only=None):
+    """Every violation over all scenarios, over those that set key, or over the one with the index only; with first, stop
+    at the first one (enough for the self-test)."""
     found = {}
     for si, sc in enumerate(SCENARIOS):
-        if key and key not in sc:
+        if (key and key not in sc) or (only is not None and si != only):
             continue
         for i in range(runs_per_scenario):
             if first and found:
@@ -737,7 +739,20 @@ def check(defects, runs_per_scenario=300, seed0=1, first=False, key=None):
     return found
 
 
-def self_test():
+def caught(d):
+    """Whether a constructed defect is found; run in a process of its own."""
+    # a defect that acts only under Living Dead or a vulnerability is sought there; elsewhere the runs are those of
+    # the rules
+    key = 'falls' if d.fall_covers else 'vulnerable' if d.plain_figure or d.vulnerable_draws else None
+    return bool(check(d, runs_per_scenario=120, first=True, key=key))
+
+
+def check_scenario(index):
+    """The rules over one scenario, with the seeds the whole run gives it."""
+    return check(Defects(), only=index)
+
+
+def self_test(pool):
     variants = {
         'clock': Defects(clock=True),
         'order': Defects(order=True),
@@ -760,13 +775,7 @@ def self_test():
         'plain_figure': Defects(plain_figure=True),
         'vulnerable_draws': Defects(vulnerable_draws=True),
     }
-    missed = []
-    for name, d in variants.items():
-        # a defect that acts only under Living Dead or a vulnerability is sought there; elsewhere the runs are those of
-        # the rules
-        key = 'falls' if d.fall_covers else 'vulnerable' if d.plain_figure or d.vulnerable_draws else None
-        if not check(d, runs_per_scenario=120, first=True, key=key):
-            missed.append(name)
+    missed = [name for name, found in zip(variants, pool.map(caught, variants.values(), chunksize=1)) if not found]
     if missed:
         print('SELF-TEST FAILED: the model does not catch the constructed defect(s):', ', '.join(missed))
         return False
@@ -776,9 +785,19 @@ def self_test():
 
 
 def main():
-    if not self_test():
+    # every run is independent of the others: seeded by scenario and number, so the processes change nothing about them
+    with multiprocessing.Pool(max(1, (os.cpu_count() or 2) - 1)) as pool:
+        if not self_test(pool):
+            return 2
+        found = {}
+        scenarios = 0
+        for part in pool.imap(check_scenario, range(len(SCENARIOS))):
+            scenarios += 1
+            for name, items in part.items():
+                found.setdefault(name, []).extend(items)
+    if scenarios != len(SCENARIOS):
+        print(f'only {scenarios} of {len(SCENARIOS)} scenarios ran')
         return 2
-    found = check(Defects())
     if found:
         print('the concept\'s rules violate:')
         for key, items in sorted(found.items()):
