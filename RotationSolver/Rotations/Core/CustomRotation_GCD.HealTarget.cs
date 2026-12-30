@@ -271,6 +271,23 @@ public partial class CustomRotation
 		: SwiftcastComingForRaise || (MayHardCastRaise && !IsMoving);
 
 	/// <summary>
+	/// Whether <paramref name="ability"/>, spent for a raise that follows, leaves the raise its time (concept 11, "Thin Air vor
+	/// der Wiederbelebung, wo es ihr keine Zeit nimmt", A1617): Swiftcast is out already or not wanted, or both still go
+	/// before the GCD.
+	/// </summary>
+	private protected bool LeavesRaiseItsTime(IBaseAction ability) => HasSwift || IsLastAction(ActionID.SwiftcastPvE)
+		|| !SwiftcastComingForRaise || WeaponRemain > ActionHelper.AbilityWindowFor(ability.AdjustedID)
+			+ ActionHelper.AbilityWindowFor((uint)ActionID.SwiftcastPvE);
+
+	/// <summary>
+	/// Whether the raise lets <paramref name="nextGCD"/> go first: a heal that saves a life, unless "raise first" or the
+	/// player's own raise command keeps the raise ahead (concept 11, A1368). Swiftcast waits for it, and so does what the
+	/// next spell would spend.
+	/// </summary>
+	private protected static bool RaiseYieldsTo(IAction nextGCD) => !Service.Config.RaisePlayerFirst
+		&& !DataCenter.CommandStatus.HasFlag(AutoStatus.Raise) && SavesALife(nextGCD);
+
+	/// <summary>
 	/// Whether a raise takes the Swiftcast or Dualcast already running. With "Raise with Swiftcast or Dualcast" on, always.
 	/// Off, the setting's text holds and the next spells spend it - until it would run out unused: when the next GCD is
 	/// its last chance, it goes into the raise: what would be wasted is used first, as the

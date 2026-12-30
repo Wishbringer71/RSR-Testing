@@ -219,6 +219,29 @@ und der GCD-Pfad setzt Swiftcast am Ende des GCD statt des nächsten Zaubers (�
   kommt – der nächste Zauber mit Wirkzeit verbraucht ihn, und RSR müsste dafür GCDs auslassen; ein weiterer Tod in den
   10 s des Status ist selten, der Ausfall von bis zu vier GCDs sicher.
 
+**Thin Air vor der Wiederbelebung, wo es ihr keine Zeit nimmt (A1617).** Folgt eine Wiederbelebung (Konzept 01, „Thin Air für die
+Wiederbelebung nur, wo sie folgt“), geht Thin Air in jedem Webfenster davor, nicht nur im ersten nach einem GCD, wenn eines gilt:
+- *Spontaneität läuft schon, klingt ab oder ist nicht im Spiel* (Hartwirken): Nichts anderes braucht den Platz.
+- *Beide passen noch vor den GCD:* Der Rest ist größer als das gemessene Webfenster beider Aktionen zusammen (`AbilityWindowFor`).
+- *Die MP reichen nicht für diese und eine weitere Wiederbelebung:* Dann ist die Ladung mehr wert als der Zeitverlust. Spontaneität
+  geht am Punkt 0 des GCD, und die Wiederbelebung kommt um ihre Ausführungssperre später, rund 0,6 s.
+
+Sonst geht Spontaneität, und Raise kostet 2400 MP. Geht vorher noch eine Heilung hinaus, die ein Leben rettet, wartet Thin Air wie
+Spontaneität („Spontaneität wartet auf eine Heilung, die ein Leben rettet“): Der nächste Zauber verbrauchte es.
+- *Gemessen* (Mitschnitt vom 24.12.2026, 26 Wiederbelebungen des Weißmagiers): 13 mit Thin Air. Von den 13 ohne lag bei 8 noch eine
+  Ladung bereit: Dreimal belegte Assize oder Tetragrammaton das erste Fenster; viermal war es die letzte Ladung, die erst für ein schon
+  feststehendes Raise freigegeben war (behoben, Konzept 01); einmal ging nur Spontaneität voraus.
+- *Im Kampf:* Der Weißmagier drückt nach Dia Assize, dann stirbt der Nahkämpfer. Nach Dia bleibt meist nur noch Platz für
+  Spontaneität; bei 7000 MP belebt er ihn einen GCD später für 2400. Bei 4000 MP geht Thin Air vor, und die zweite Wiederbelebung danach
+  ist noch bezahlbar. Ist Spontaneität schon gedrückt oder klingt sie ab, geht Thin Air in beiden Lagen.
+- *Optionen:* nur das erste Fenster (ließ die Ladung in den drei Fällen liegen; nach einem Zauber mit Wirkzeit nahm Thin Air Spontaneität den
+  einen Platz); in jedem Fenster, wie Upstreams Fassung für `BeirutaWHM` (verzögert die Wiederbelebung auch bei vollen MP); der Platz und
+  die MP entscheiden – gewählt.
+- *Falsifikation:* (1) *Kein Defekt:* Eine Wiederbelebung bei vollen MP braucht die Ladung nicht. Richtig, deshalb verzögert sie dann nichts;
+  wo der Platz frei ist, spart sie 2400 MP, sechs Schadenszauber. (2) *Option falsch:* Die Ladung fehlt beim nächsten Toten. Sie ist
+  dafür zurückgehalten („Reserve the last charge for raise“) und lädt in 60 s nach. (3) *Ausgeliefert, und nichts ändert sich:* ohne
+  Ladung, unter Stufe 58, oder wenn der Tod immer in den letzten Einschub fällt. Die Spur nennt jede Ladung vor einer Wiederbelebung.
+
 **Warum der Swiftcast-Zweig nichts verdrängt.** Nach ihm steht in `EmergencyAbility` nur ein Zweig: Second Wind für
 Nahkämpfer und physische Fernkämpfer bei Doom-Status. Für einen Rezzer ist dort nichts, was ausfallen könnte. Verbraucht
 wird ein Einschiebefenster, einmal je Gelegenheit.

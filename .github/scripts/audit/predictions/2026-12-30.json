@@ -75,5 +75,12 @@
   "kind": "each",
   "situation": "tank swap undone: ",
   "match": "came back to you before its next tankbuster; the next one needs more than [0-9]+[.,][0-9]+ of your enmity"
+ },
+ {
+  "id": "thin-air-ahead-of-raise",
+  "archive": "A1617",
+  "kind": "present",
+  "situation": "ahead of the raise, [0-9]+ MP",
+  "match": "ahead of the raise, [0-9]+ MP"
  }
 ]

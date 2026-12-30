@@ -807,7 +807,7 @@ public partial class CustomRotation
 		// A1368 (concept 11): not ahead of a heal that saves a member about to die - with Swiftcast up the healers hold that
 		// very heal back for the raise. The player's own raise command and "raise first" keep it.
 		if (Service.Config.RaisePlayerBySwift && DataCenter.CanRaise() && CanLateWeave
-			&& (Service.Config.RaisePlayerFirst || DataCenter.CommandStatus.HasFlag(AutoStatus.Raise) || !SavesALife(nextGCD))
+			&& !RaiseYieldsTo(nextGCD)
 			&& ((((Raise != null && nextGCD.IsTheSameTo(true, Raise))
 				// Upstream c79f584a5: a raise of the content (Variant, Bozja, Occult Crescent) takes Swiftcast as well.
 				|| nextGCD.IsTheSameTo(true, ActionID.VariantRaisePvE, ActionID.VariantRaiseIiPvE, ActionID.LostArisePvE, ActionID.OccultRaisePvE))

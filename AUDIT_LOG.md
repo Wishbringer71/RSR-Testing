@@ -44598,6 +44598,21 @@ Verstoß, 2 min 56 s neben einem zweiten Lauf statt über 7 min.
 *Vorhersage:* `swap-waits-for-healing`: Mit einem Modul und einem Tankbuster, der unter die Linie führt, steht „healing can still lift you …“ in der Spur. `swap-undone-once`: Jede Zeile „tank
 swap undone“ nennt das neue Mindestverhältnis; folgt im selben Kampf ein zweites Zurückspringen beim selben Verhältnis, wirkt die Regel nicht.
 
+### A1617 · Thin Air vor der Wiederbelebung in jedem Webfenster, das ihr keine Zeit nimmt (30.12.2026)
+
+*Anlass:* TODO „Thin Air vor der Wiederbelebung nach einem anderen oGCD“; Upstreams Lösung der ersten Lage in `BeirutaWHM` (8745ec786).
+*Messung* (Mitschnitt vom 24.12.2026, der einzige vorhandene mit dem Weißmagier): 26 Wiederbelebungen, 13 mit Thin Air. Von den 13 ohne lag bei 8 eine Ladung bereit: dreimal belegte
+Assize oder Tetragrammaton das erste Fenster, viermal war es die letzte Ladung (seit A1603 freigegeben), einmal ging nur Spontaneität voraus. Nach Zaubern mit Wirkzeit blieb vor dem GCD
+Platz für eine Fähigkeit.
+*Regel:* Thin Air geht vor einer Wiederbelebung, die folgt, wenn Spontaneität schon läuft, abklingt oder nicht im Spiel ist, wenn beide vor den GCD passen, oder wenn die MP nicht für
+diese und eine weitere Wiederbelebung reichen. Nicht vor einer Heilung, die ein Leben rettet (A1368).
+*Optionen:* nur erstes Fenster (Nullvariante); jedes Fenster (verzögert die Wiederbelebung um rund 0,6 s auch bei vollen MP); Platz und MP entscheiden – gewählt.
+*Ort:* `LeavesRaiseItsTime`, `RaiseYieldsTo` (für Spontaneität mitgenutzt), `WHM_Reborn.ThinAirAheadOfRaise`.
+*Preis:* Bei vollen MP kostet eine Wiederbelebung nach einem Zauber mit Wirkzeit 2400 MP, wo vorher Thin Air Spontaneität den Platz nahm.
+*Prüfgrad:* Mitschnitt für den Bedarf, Quelltext, Compile; die Regel selbst im Spiel nicht beobachtet.
+*Vorhersage:* `thin-air-ahead-of-raise`: Die Spur eines Weißmagiers mit Toten trägt „ahead of the raise, … MP“. Widerlegt, wenn im Mitschnitt eine Wiederbelebung mit bereiter Ladung und
+laufender oder abklingender Spontaneität ohne Thin Air bleibt.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

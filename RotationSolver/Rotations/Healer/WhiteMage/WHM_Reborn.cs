@@ -235,9 +235,15 @@ public sealed partial class WHM_Reborn : WhiteMageRotation
 		// For a raise only where one follows: a charge at every death went into the next attack while Swiftcast recast (A1603).
 		var raiseNext = nextGCD == RaisePvE || (MergedStatus.HasFlag(AutoStatus.Raise) && RaiseFollows);
 		var useLastThinAirCharge = ThinAirLastChargeUsage == ThinAirUsageStrategy.UseAllCharges || (ThinAirLastChargeUsage == ThinAirUsageStrategy.ReserveLastChargeForRaise && raiseNext);
-		if (((nextGCD is IBaseAction action && action.Info.MPNeed >= ThinAirNeed && (!ThinAirOnMpPressureOnly || UnderMpPressure) && IActionHelper.IsLastActionGCD()) || (raiseNext && IActionHelper.IsLastActionGCD())) &&
+		var forRaise = raiseNext && ThinAirAheadOfRaise(nextGCD);
+		if (((nextGCD is IBaseAction action && action != RaisePvE && action.Info.MPNeed >= ThinAirNeed && (!ThinAirOnMpPressureOnly || UnderMpPressure) && IActionHelper.IsLastActionGCD()) || forRaise) &&
 			ThinAirPvE.CanUse(out act, usedUp: useLastThinAirCharge))
 		{
+			if (forRaise)
+			{
+				DefenseTrace.Decision($"ahead of the raise, {CurrentMp} MP", act);
+			}
+
 			return true;
 		}
 

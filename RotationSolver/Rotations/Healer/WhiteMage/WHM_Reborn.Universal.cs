@@ -16,6 +16,12 @@ public sealed partial class WHM_Reborn : WhiteMageRotation
 	private bool NoBurstWindowLeft =>
 		HostileTarget is { } target && target.GetTTK() < PresenceOfMindPvE.Cooldown.RecastTimeRemainOneCharge;
 
+	/// <summary>Thin Air for the raise that follows: where it costs the raise no time, or where the MP do not pay for this
+	/// raise and another one - then the charge is worth the animation lock the raise comes later by (concept 11, "Thin Air vor
+	/// der Wiederbelebung, wo es ihr keine Zeit nimmt", A1617).</summary>
+	private bool ThinAirAheadOfRaise(IAction nextGCD) =>
+		!RaiseYieldsTo(nextGCD) && (LeavesRaiseItsTime(ThinAirPvE) || CurrentMp < RaisePvE.Info.MPNeed + RaisePvE.Info.MPNeed);
+
 	[RotationDesc(ActionID.AetherialShiftPvE)]
 	protected override bool MoveForwardAbility(IAction nextGCD, out IAction? act)
 	{

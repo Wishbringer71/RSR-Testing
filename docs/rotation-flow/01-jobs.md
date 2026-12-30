@@ -172,7 +172,8 @@ Weißmagier Sanctga vor dem Schlaf (Konzept 08, „Ein gegnerisches Wirken stopp
 
 **Thin Air für die Wiederbelebung nur, wo sie folgt** (A1603). Liegt jemand tot, setzt der Weißmagier Thin Air, wenn der nächste GCD
 Raise ist oder Raise danach kommt: Swiftcast ist bereit oder läuft schon, oder „Hard-cast raise“ lässt das Hartwirken zu und er steht.
-Nur dann gibt er auch die letzte Ladung her („Reserve the last charge for raise“). *Ohne diese Bedingung* ging bei jedem Toten eine Ladung hinaus,
+Nur dann gibt er auch die letzte Ladung her („Reserve the last charge for raise“). In welchem Webfenster sie geht: Konzept 11, „Thin Air vor der
+Wiederbelebung, wo es ihr keine Zeit nimmt“. *Ohne diese Bedingung* ging bei jedem Toten eine Ladung hinaus,
 auch während Swiftcast noch bis zu 40 s abklang und das Hartwirken gesperrt war: Der nächste Angriff verbrauchte Thin Air, und die
 Wiederbelebung danach kostete 2400 MP. Die letzte Ladung fiel dagegen erst, wenn Raise schon als nächster GCD feststand, also nie im
 Einschub vor Swiftcast. *Verworfen:* Upstreams Fassung (7.5.8.36), die Thin Air an Swiftcast als nächsten GCD bindet: Swiftcast steht

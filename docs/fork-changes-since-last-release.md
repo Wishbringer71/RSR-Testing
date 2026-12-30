@@ -18,6 +18,10 @@ What this release changes in the fight. For the whole distance from upstream, se
 - **An instant heal goes to a dying member while Swiftcast waits for a raise.** Afflatus Solace and Rapture, Aspected
   Benefic, Eukrasia with its barrier and the Seraphism heals leave Swiftcast running, so the raise follows one GCD later.
   Before, every heal GCD waited for the raise.
+- **White Mage: Thin Air for a raise in any weave window where it costs no time.** It went only in the first window after a
+  GCD: with Assize already in it, Raise cost 2400 MP; after a spell with a cast time it took the one place Swiftcast needed.
+  Now it goes whenever Swiftcast is already out or on cooldown, when both still fit, or when your MP do not pay for this
+  raise and another one.
 - **A member who receives less healing counts with all he lacks.** Under a status that halves healing, a member at 40% counted
   as 70% for the party heal, and it came later although he needs more. He is left out only where hardly anything arrives.
 - **Reiryu: non-healers help at the right time.** One who is cursed and low attacks for his own HP instead of healing the
