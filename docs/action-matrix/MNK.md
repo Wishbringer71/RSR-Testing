@@ -127,13 +127,8 @@ direkt: 46 · nur gelesen: 1 · über andere Aktion: 1
 | Fire's Reply | Regel prüft | Wind's Reply |
 | Flint Strike | Regel prüft | Riddle of Fire |
 | Forbidden Meditation | Regel sperrt vorher | Perfect Balance |
-| Howling Fist | Regel prüft | Enlightenment |
-| Howling Fist | Regel prüft | the Forbidden Chakra |
 | Inspirited Meditation | Regel sperrt vorher | Perfect Balance |
-| Perfect Balance | Regel prüft | Bootshine |
 | Perfect Balance | Regel prüft | Brotherhood |
-| Perfect Balance | Regel prüft | Dragon Kick |
-| Perfect Balance | Regel prüft | Leaping Opo |
 | Perfect Balance | Regel prüft | Riddle of Fire |
 | Phantom Rush | Regel prüft | Riddle of Fire |
 | Riddle of Fire | Regel prüft | Brotherhood |

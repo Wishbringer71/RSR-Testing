@@ -9,6 +9,29 @@ What this release changes in the fight. For the whole distance from upstream, se
   calculation in the renewal of a single-target heal over time could fail the check of its target. The measurement now
   waits until a time shows, and such a heal over time is not renewed yet.
 
+## Rotations
+- **Damage charges are no longer left over when a boss dies.** RSR releases charges kept for a burst once no such burst comes
+  before the boss falls. Ley Lines, Life Surge, Meikyo Shisui and Ten counted as friendly actions and were left out.
+- **Black Mage: the second Ley Lines charge waits for a raid buff.** One raid buff of another member on you or the target
+  releases it, as do the first 15 seconds and a party without raid buffs. Before, both charges went at once, whatever "Use
+  all Ley Lines charges on cooldown" said.
+- **White Mage: Thin Air before a raise only when the raise follows.** It goes with Swiftcast ready or running, or where a
+  hard cast is allowed and you stand still, and then gives the last charge too. Before, a charge went with every death,
+  mostly into the next attack.
+- **Scholar: Energy Drain empties the gauge for Dissipation only when Dissipation goes.** While Dissipation waited for Chain
+  Stratagem, every Aetherflow stack went into Energy Drain at once and none was left to heal with.
+- **Sage: in a pack the last Phlegma charge goes too.** Dyskrasia is instant, so nothing has to be kept for moving: 1,380
+  against 510 potency on three enemies.
+- **Monk: five chakras go into Enlightenment or Howling Fist where that deals more**, by the tooltips: from three and five
+  enemies on.
+- **Ninja: Ninki is spent before the next weaponskill would overfill the gauge**, by the gain its tooltip states.
+- **Machinist: below level 90 Reassemble goes to Spread Shot or Scattergun only where that deals more than the tool it would
+  go to otherwise** - from six or seven enemies on, and in any pack at the levels where no tool takes it.
+- **Bard: Apex Arrow no longer waits for a damage over time that is not there**, as in a pack or after a change of target.
+- **Dark Knight below level 90: Edge of Shadow or Darkness is used in the burst.** The condition asked for Shadowbringer and
+  Living Shadow at levels that do not have them.
+- **Blue Mage: Whistle and Tingle go only with an enemy in Triple Trident's reach.** From afar both ran out unused.
+
 ## Windows
 - **Escape no longer turns RSR's display windows off for good.** With the focus on the State, Control or Diagnostics
   window - after a click on Auto or Manual, say - the next Escape closed it and switched its setting off, so it was

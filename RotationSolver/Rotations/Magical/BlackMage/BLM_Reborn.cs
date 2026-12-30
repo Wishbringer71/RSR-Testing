@@ -657,7 +657,8 @@ public sealed partial class BLM_Reborn : BlackMageRotation
 
 		if (UseLeyLines && InCombat && !HasLeyLines)
 		{
-			var useCharge = UseBothLeyLinesCharges || HasBuffs || Buffs.Count == 0 || CombatElapsedLess(15);
+			// One raid buff of another is the window: all of them at once overlap too rarely (GroupBurstWindow, A1603).
+			var useCharge = UseBothLeyLinesCharges || GroupBurstWindow || CombatElapsedLess(15);
 			if (LeyLinesPvE.CanUse(out act, usedUp: useCharge))
 			{
 				return true;

@@ -235,6 +235,28 @@ public partial class CustomRotation
 			&& Raise.Info.CastTime < SwiftcastPvE.Cooldown.RecastTimeRemainOneCharge);
 
 	/// <summary>
+	/// Whether "Hard-cast raise" lets a raise go without Swiftcast now. The two "only healer" modes are the two others plus
+	/// "the other healers are dead"; the plain one inherits the Swiftcast reservation of HardCastNormal - every mode's text
+	/// starts "Raise while Swiftcast is on cooldown".
+	/// </summary>
+	private bool MayHardCastRaise => Service.Config.HardCastRaiseType switch
+	{
+		HardCastRaiseType.HardCastNormal => !SwiftcastComingForRaise,
+		HardCastRaiseType.HardCastSwiftCooldown => HardCastBeatsWaitingForSwiftcast,
+		HardCastRaiseType.HardCastOnlyHealer => !SwiftcastComingForRaise && !AnyOtherLivingRaiser(),
+		HardCastRaiseType.HardCastOnlyHealerSwiftCooldown => HardCastBeatsWaitingForSwiftcast && !AnyOtherLivingRaiser(),
+		_ => false,
+	};
+
+	/// <summary>
+	/// Whether a raise follows within a GCD, with a member to raise: Swiftcast runs and goes to it, Swiftcast is ready for
+	/// it, or it may be cast without, standing (concept 01, WHM, A1603). For what is spent ahead of the raise, as Thin Air.
+	/// </summary>
+	private protected bool RaiseFollows => HasSwift
+		? RunningSwiftGoesToRaise
+		: SwiftcastComingForRaise || (MayHardCastRaise && !IsMoving);
+
+	/// <summary>
 	/// Whether a raise takes the Swiftcast or Dualcast already running. With "Raise with Swiftcast or Dualcast" on, always.
 	/// Off, the setting's text holds and the next spells spend it - until it would run out unused: when the next GCD is
 	/// its last chance, it goes into the raise: what would be wasted is used first, as the

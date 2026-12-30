@@ -7883,11 +7883,15 @@ Einsatz. Ein Verstärker von 20 % auf einen GCD sind bei No Mercy rund 90 Potenz
 - *Gebaut (A916):* In `CooldownCheck`, an der Stelle „Cooldown:ChargesKept“: Eine Fähigkeit mit Ladungen, die nur aus
   Sparsamkeit wartet, geht, wenn der Gegner, den RSR angreift (`HostileTarget`), ein Boss (`IsBossFromTTK`) und der letzte in Reichweite ist
   und laut `GetCorrectedTTK` stirbt, bevor ihre Ladungen voll wären und bevor ihr Fenster wiederkommt (*Wofür eine Ladung
-  zurückgehalten wird*; ohne Fenster und ohne gemessenen Takt zählt nur der Überlauf). Nicht für freundliche Aktionen
-  (Heilung, Schutz – deren letzte Ladung wartet auf Gefahr, Konzept 07, „Gilt für jeden Heiler, nicht nur den Weißmagier“) und nicht für Bewegungsaktionen jeder
+  zurückgehalten wird*; ohne Fenster und ohne gemessenen Takt zählt nur der Überlauf). Nicht für Heilung und Schutz (deren
+  letzte Ladung wartet auf Gefahr, Konzept 07, „Gilt für jeden Heiler, nicht nur den Weißmagier“) und nicht für Bewegungsaktionen jeder
   Art (`SpecialType`), auch nicht für den Sprung mit Schaden: Ihre zurückgehaltene Ladung ist der Weg zum nächsten
   Rudel, und ein Boss in der Mitte einer Instanz ist nicht ihr Ende (CLAUDE.md, „Spielweise“, Ansturm mit Ladungen beim
   Tank). Die übrige Art, der Fernangriff der Nahkämpfer und Tanks (`MeleeRangedAttack`), trägt keine Ladungen.
+  Vier Aktionen auf den Spieler selbst dienen nur dem eigenen Schaden und zählen deshalb mit (`RaisesOwnDamage`, A1603): Ley Lines, Life
+  Surge, Meikyo Shisui und Ten, dessen Ladung ein Ninjutsu ist. Als freundliche Aktionen fielen sie sonst unter die Ausnahme für den Schutz, und ihre
+  zurückgehaltene Ladung blieb am Boss ungenutzt: beim Ninja ein Raiton (740 Potenz), beim Schwarzmagier ein Kreis (15 % kürzere Wirk- und
+  Wiederholzeiten bis zum Tod), beim Dragoon ein sicherer kritischer Treffer.
   Spurzeile je Aktion und Kampf „fight end: … charges released“, Vorhersage `fight-end-charges-line-form`.
   *Ausgeliefert, und nichts ändert sich:* Ohne gemessene Zeit bis zum Tod oder bei mehreren Gegnern bleibt die Ladung
   zurückgehalten.
@@ -8163,7 +8167,7 @@ ist.
 - *Eine zurückgehaltene Ladung im Fenster der Gruppe, wenn der eigene Verstärker fehlt (A1471):* geprüft an jeder Stelle
   der Reborn-Rotationen, die eine Ladung zurückhält, und verworfen. Angriffe mit zurückgehaltener Ladung haben nur drei
   Jobs; die übrigen halten Bewegung, Schutz oder Vorbereitungen zurück oder geben jede Ladung sofort aus:
-  - *Weiser, Phlegma:* eine Ladung bleibt für die Bewegung, bis die zweite voll wird. Im Raidbuff statt eines Dosis III
+  - *Weiser, Phlegma:* auf einem Gegner bleibt eine Ladung für die Bewegung, bis die zweite voll wird. Im Raidbuff statt eines Dosis III
     ausgegeben, bringt sie bei 5 bis 25 % Raidbuffs 16 bis 78 Potenz (Anteil mal 690 − 380). Fehlt sie dann in der Bewegung,
     bleibt ein GCD leer, 380 Potenz. Gemessen an fremden Weisen (1.441 Phlegma, 27 Mitschnitte, 24.12.2026) folgte binnen 20 s in
     57 % der Fälle ein leerer GCD in der Bewegung, binnen 40 s in 76 %: im Mittel 217 gegen höchstens 78. Das widerspricht The

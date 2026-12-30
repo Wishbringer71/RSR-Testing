@@ -147,6 +147,8 @@ direkt: 44 · nur gelesen: 1 · ungenutzt: 1
 | Bow Shock | Regel sperrt vorher | Reign of Beasts |
 | Bow Shock | Regel sperrt vorher | Solid Barrel |
 | Brutal Shell | Regel sperrt vorher | Bloodfest |
+| Brutal Shell | Regel sperrt vorher | Demon Slice |
+| Brutal Shell | Regel sperrt vorher | Fated Circle |
 | Brutal Shell | Regel sperrt vorher | Gnashing Fang |
 | Brutal Shell | Regel sperrt vorher | Keen Edge |
 | Brutal Shell | Regel sperrt vorher | No Mercy |
@@ -167,6 +169,8 @@ direkt: 44 · nur gelesen: 1 · ungenutzt: 1
 | Danger Zone | Regel sperrt vorher | Solid Barrel |
 | Demon Slaughter | Regel sperrt vorher | Bloodfest |
 | Demon Slaughter | Regel sperrt vorher | Brutal Shell |
+| Demon Slaughter | Regel sperrt vorher | Demon Slice |
+| Demon Slaughter | Regel sperrt vorher | Fated Circle |
 | Demon Slaughter | Regel sperrt vorher | Gnashing Fang |
 | Demon Slaughter | Regel sperrt vorher | Keen Edge |
 | Demon Slaughter | Regel sperrt vorher | No Mercy |
@@ -190,6 +194,7 @@ direkt: 44 · nur gelesen: 1 · ungenutzt: 1
 | Eye Gouge | StatusNeed ReadyToGouge | Status ReadyToGouge |
 | Fated Circle | Regel sperrt vorher | Bloodfest |
 | Fated Circle | Regel sperrt vorher | Brutal Shell |
+| Fated Circle | Regel sperrt vorher | Demon Slice |
 | Fated Circle | Regel sperrt vorher | Gnashing Fang |
 | Fated Circle | Regel sperrt vorher | Keen Edge |
 | Fated Circle | Regel sperrt vorher | No Mercy |
@@ -210,10 +215,14 @@ direkt: 44 · nur gelesen: 1 · ungenutzt: 1
 | Jugular Rip | StatusNeed ReadyToRip | Status ReadyToRip |
 | Keen Edge | Regel sperrt vorher | Bloodfest |
 | Keen Edge | Regel sperrt vorher | Brutal Shell |
+| Keen Edge | Regel sperrt vorher | Demon Slice |
+| Keen Edge | Regel sperrt vorher | Fated Circle |
 | Keen Edge | Regel sperrt vorher | Gnashing Fang |
 | Keen Edge | Regel sperrt vorher | No Mercy |
 | Lightning Shot | Regel sperrt vorher | Bloodfest |
 | Lightning Shot | Regel sperrt vorher | Brutal Shell |
+| Lightning Shot | Regel sperrt vorher | Demon Slice |
+| Lightning Shot | Regel sperrt vorher | Fated Circle |
 | Lightning Shot | Regel sperrt vorher | Gnashing Fang |
 | Lightning Shot | Regel sperrt vorher | Keen Edge |
 | Lightning Shot | Regel sperrt vorher | No Mercy |
@@ -250,6 +259,8 @@ direkt: 44 · nur gelesen: 1 · ungenutzt: 1
 | Savage Claw | Regel sperrt vorher | No Mercy |
 | Solid Barrel | Regel sperrt vorher | Bloodfest |
 | Solid Barrel | Regel sperrt vorher | Brutal Shell |
+| Solid Barrel | Regel sperrt vorher | Demon Slice |
+| Solid Barrel | Regel sperrt vorher | Fated Circle |
 | Solid Barrel | Regel sperrt vorher | Gnashing Fang |
 | Solid Barrel | Regel sperrt vorher | Keen Edge |
 | Solid Barrel | Regel sperrt vorher | No Mercy |

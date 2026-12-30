@@ -449,18 +449,7 @@ public partial class CustomRotation
 			return true;
 		}
 
-		// The two "only healer" modes are the two others plus "the other healers are dead"; the plain one inherits
-		// the Swiftcast reservation of HardCastNormal - every mode's text starts "Raise while Swiftcast is on cooldown".
-		var mayHardCast = Service.Config.HardCastRaiseType switch
-		{
-			HardCastRaiseType.HardCastNormal => !SwiftcastComingForRaise,
-			HardCastRaiseType.HardCastSwiftCooldown => HardCastBeatsWaitingForSwiftcast,
-			HardCastRaiseType.HardCastOnlyHealer => !SwiftcastComingForRaise && !AnyOtherLivingRaiser(),
-			HardCastRaiseType.HardCastOnlyHealerSwiftCooldown => HardCastBeatsWaitingForSwiftcast && !AnyOtherLivingRaiser(),
-			_ => false,
-		};
-
-		if (mayHardCast && RaiseSpell(out act, true))
+		if (MayHardCastRaise && RaiseSpell(out act, true))
 		{
 			return true;
 		}

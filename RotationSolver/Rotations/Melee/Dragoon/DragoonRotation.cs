@@ -130,6 +130,7 @@ public partial class DragoonRotation
 		setting.StatusProvide = [StatusID.LifeSurge];
 		setting.ActionCheck = () => !IsLastAction(ActionID.LifeSurgePvE);
 		setting.IsFriendly = true;
+		setting.RaisesOwnDamage = true;
 	}
 
 	static partial void ModifyPiercingTalonPvE(ref ActionSetting setting)

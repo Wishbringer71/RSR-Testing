@@ -79,11 +79,13 @@ public sealed partial class BLU_Reborn
 			&& (!_moonFluteWasComing || (float)(DateTime.Now - _moonFluteComingSince).TotalSeconds * plan.HoldCostPerSecond < plan.Net);
 
 	/// <summary>
-	/// Whether Triple Trident is ready within Waxing Nocturne, so Whistle and Tingle go before the flute.
+	/// Whether Triple Trident is ready within Waxing Nocturne and reaches an enemy, so Whistle and Tingle go before the flute.
 	/// </summary>
 	private bool TridentInWaxing
-		=> TripleTridentPvE.Info.IsOnSlot && Presses(TripleTridentPvE) && TryMoonFluteText(out _, out var waxing, out _)
+		=> TripleTridentPvE.Info.IsOnSlot && Presses(TripleTridentPvE) && TridentReaches && TryMoonFluteText(out _, out var waxing, out _)
 			&& (TripleTridentPvE.Cooldown.HasOneCharge || TripleTridentPvE.Cooldown.WillHaveOneCharge(waxing));
+
+	private bool TridentReaches => NumberOfHostilesInRangeOf(TripleTridentPvE.Info.Range) > 0;
 
 	/// <summary>
 	/// Whether a spell Bristle pays for opens Waxing Nocturne: Breath of Magic or Mortal Flame that is due, Matra Magic.

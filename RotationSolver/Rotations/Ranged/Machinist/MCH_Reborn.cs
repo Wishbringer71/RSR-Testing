@@ -3,7 +3,7 @@
 [Rotation("Reborn", CombatType.PvE, GameVersion = "7.58", RotationType = RotationType.Reborn)]
 [SourceCode(Path = "main/Rotations/Ranged/Machinist/MCH_Reborn.cs")]
 
-public sealed class MCH_Reborn : MachinistRotation
+public sealed partial class MCH_Reborn : MachinistRotation
 {
 	#region Config Options
 	[RotationConfig(CombatType.PvE, Name = "Use Bioblaster while moving")]
@@ -262,16 +262,13 @@ public sealed class MCH_Reborn : MachinistRotation
 			return true;
 		}
 
-		var spreadReassembleCount = !DrillPvE.Info.EnoughLevelAndQuest() || (BioblasterPvE.EnoughLevel && !AirAnchorPvE.EnoughLevel) ? 3
-			: SpreadShotMasteryTrait.EnoughLevel ? 4 : 5;
-
 		// Reassemble Logic
 		// Check next GCD action and conditions for Reassemble.
 		var isReassembleUsable =
 			//Reassemble current # of charges and double proc protection
 			ReassemblePvE.Cooldown.CurrentCharges > 0 && !HasReassembled &&
 			(nextGCD.IsTheSameTo(true, [ChainSawPvE, ExcavatorPvE])
-			|| (!ChainSawPvE.EnoughLevel && nextGCD.IsTheSameTo(true, SpreadShotPvE) && ((IBaseAction)nextGCD).Target.AffectedTargets.Length >= spreadReassembleCount)
+			|| SpreadTakesReassemble(nextGCD)
 			|| nextGCD.IsTheSameTo(false, [AirAnchorPvE])
 			|| (!ChainSawPvE.EnoughLevel && nextGCD.IsTheSameTo(true, DrillPvE))
 			// Under an open damage window the next of the four tools, all of one potency, takes it, Drill too; against several

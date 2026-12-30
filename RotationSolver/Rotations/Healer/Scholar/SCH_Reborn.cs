@@ -547,18 +547,14 @@ public sealed partial class SCH_Reborn : ScholarRotation
 			}
 
 			// We could likely make better decisions for both this and energy drain if JobGauge.Aetherflow was available
-			if (!HasAetherflow && AetherflowPvE.Cooldown.IsCoolingDown && // No Aether and aetherflow is on cooldown
-				((!WaitsFor(SummonSeraphPvE) && SeraphTime <= 0 && !WaitsFor(WhisperingDawnPvE) && !WaitsFor(FeyBlessingPvE)) // And all our fairy abilities on are cooldown
-				|| (AttackTarget is { } boss && boss.IsBossFromTTK() && boss.IsDying()) // Or the boss is dying and we can snag some aether to carry forward
-				|| (ShouldDissipate && (AttackTarget?.HasStatus(true, StatusID.ChainStratagem) ?? false))) // Or we've marked dissipation as part of our burst phase and we're in 2 minute cycle
-				&& DissipationPvE.CanUse(out act))
+			if (!HasAetherflow && DissipationDue && DissipationPvE.CanUse(out act))
 			{
 				return true;
 			}
 		}
 
 		// One GCD ahead per stack left, a weave for each: Aetherflow and Dissipation need the gauge empty (A1298).
-		if ((ShouldDissipate && DissipationPvE.EnoughLevel && DissipationPvE.Cooldown.WillHaveOneChargeGCD(SCHAetherFlowStacks) && DissipationPvE.IsEnabled) || AetherflowPvE.Cooldown.WillHaveOneChargeGCD(SCHAetherFlowStacks))
+		if ((ShouldDissipate && DissipationPvE.EnoughLevel && DissipationPvE.Cooldown.WillHaveOneChargeGCD(SCHAetherFlowStacks) && DissipationPvE.IsEnabled && DissipationDue) || AetherflowPvE.Cooldown.WillHaveOneChargeGCD(SCHAetherFlowStacks))
 		{
 			if (EnergyDrainPvE.CanUse(out act, usedUp: true))
 			{

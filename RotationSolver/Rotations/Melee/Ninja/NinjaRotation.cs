@@ -268,6 +268,7 @@ public partial class NinjaRotation
 		setting.ActionCheck = () => !RabbitMediumPvEActive && !IsLastAction(ActionID.TenPvE, ActionID.TenPvE_18805);
 		setting.UnlockedByQuestID = 65748;
 		setting.IsFriendly = true;
+		setting.RaisesOwnDamage = true;
 		setting.IsMudra = true;
 		setting.CreateConfig = () => new ActionConfig()
 		{

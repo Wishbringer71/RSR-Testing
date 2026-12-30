@@ -108,10 +108,6 @@ direkt: 46 · ungenutzt: 3 · über andere Aktion: 2
 | Broil II | Regel prüft | Broil III |
 | Broil III | Regel prüft | Broil IV |
 | Deployment Tactics | Regel prüft | Recitation |
-| Dissipation | Regel prüft | Aetherflow |
-| Dissipation | Regel prüft | Fey Blessing |
-| Dissipation | Regel prüft | Summon Seraph |
-| Dissipation | Regel prüft | Whispering Dawn |
 | Emergency Tactics | Regel prüft | Accession |
 | Emergency Tactics | Regel prüft | Concitation |
 | Emergency Tactics | Regel prüft | Succor |

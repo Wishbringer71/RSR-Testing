@@ -355,6 +355,7 @@ public partial class SamuraiRotation
 			TimeToKill = 0,
 		};
 		setting.IsFriendly = true;
+		setting.RaisesOwnDamage = true;
 	}
 
 	static partial void ModifyHissatsuShintenPvE(ref ActionSetting setting)

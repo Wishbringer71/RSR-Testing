@@ -44382,6 +44382,30 @@ Umfang: 52 Quellen gemessen, 8 bewegt, 43 unverändert, 1 nicht erreichbar (`Lan
 
 *Prüfgrad:* Dateien und Texte verglichen, Spielblätter gelesen, Prüfskripte. Kein Muttersprachler hat gelesen.
 
+### A1603 · Upstream 7.5.8.36: 18 Jobs, wer es besser gelöst hat, und die Mischlösungen (30.12.2026)
+
+*Sein Auftrag:* „Synch upstream im vollen Loop mit Analyse auf synergieeffekte und Auswirkungen“, dazu „Prüfen wer was besser gelöst hat, Vorteile nehmen, Nachteile weglassen. Hybrid ist möglich. Vollständiger kritischer Loop mit Antithese, swot-Analyse, audit, codereview, fehlerbeseitigung. Bis Plateau optimieren“.
+
+*Commits:* 58c0a2b5f (Merge c5e482b0a, Tag 7.5.8.36). `main` a0a7e18d4, Branch cd53d9a87; 17 Dateien mit Konflikt. Umfang: 24 von 24 Dateien, 18 von 18 Jobs; je Änderung Ziel, Weg des Forks, Synergie und Gegenargument im Register (`upstream_reviews.json`).
+
+| Wer war besser | Jobs | Ergebnis |
+|---|---|---|
+| Upstream, übernommen | Dragoon, Schnitter, Viper | Dragoon: gleiche Wirkung, Teildatei des Forks entfernt |
+| Upstream im Befund, der Fork im Weg | Weiser, Gelehrter, Weißmagier, Blaumagier, Schwarzmagier, Mönch, Ninja, Maschinist, Barde, Dunkelritter, Revolverklinge | Mischlösung: Upstreams Frage, beantwortet mit den Messungen des Forks statt fester Zahlen |
+| Upstream in einem Teil | Astrologe, Samurai, Krieger, Fenster zum Zurücksetzen | übernommen neben der Regel des Forks |
+| Fork | Piktomant, Beschwörer | unverändert; Upstream kommt zum selben Befund |
+
+- *Mischlösungen* (Regel, Wirkung, Preis je Job im Konzept 01 und 17): Phlegma ohne Rücklage im Rudel; `DissipationDue` für Energy Drain und Dissipation; `RaiseFollows` für Thin Air; Pfeife und Kribbeln nur in der Reichweite des Dreizacks; zweite Ley-Lines-Ladung nach `GroupBurstWindow`; Chakra, Reassemble nach dem Vergleich der Wirktexte; Ninki nach dem Zuwachs des nächsten GCD; Apex Arrow nur hinter einem DoT, der liegt; Darkside und MP unter Stufe 80 und 90; Patrone vor Demon Slaughter.
+- *Im Audit gefunden, eigener Entwurf falsch:* Der Preis der Ley-Lines-Regel – eine ungenutzte Ladung am Boss – war im Konzept mit der Freigabe am Kampfende (K2, A916) abgetan. K2 nimmt freundliche Aktionen aus, und Ley Lines ist eine. Dieselbe Lücke hatten Life Surge, Meikyo Shisui und Ten, obwohl K2 zwei davon als Beispiel nennt. Behoben für alle vier (`RaisesOwnDamage`).
+- *Klassensuche:* „fehlender Status gilt als endend“ in allen `_Reborn`-Dateien gelesen: nur Apex Arrow las es falsch, die übrigen meinen „fehlt oder endet“. `HasBuffs` (alle Raidbuffs zugleich) lesen danach nur noch Baneful Impaction, das einen zweiten Weg hat, und zwei fremde Rotationen.
+- *SWOT:* *Stärke:* Die Schwellen folgen dem Patch und der Stufe. *Schwäche:* Der Vergleich liest englische Wirktexte; ohne lesbare Potenz gilt die Gegnerzahl der Aktionsliste. *Chance:* Dieselben Helfer tragen den nächsten Job ohne neue Zahl. *Bedrohung:* Upstream ändert dieselben Zeilen weiter; die eigene Logik liegt deshalb in Teildateien, in Upstreams Zeilen steht nur der Aufruf.
+
+*Hypothesen:* (1) Kein Defekt, der Fork war überall besser – widerlegt an 16 von 18 Jobs. (2) Upstream wörtlich zu übernehmen genügt – widerlegt: Seine Bedingung für Ley Lines und Phlegma trifft nur zu, wenn alle Raidbuffs zugleich liegen (37 % der Burstphasen, A1454), seine für Thin Air nähme Swiftcast den Platz. (3) Ausgeliefert, und nichts ändert sich – möglich, wo ein Schalter die Regel schließt: „Burst automatically“ aus, eine Aktion abgeschaltet, `ShouldDissipate` aus.
+
+*Vorhersage:* ACT-Mitschnitt, Schwarzmagier mit zwei Ladungen Ley Lines in einer Gruppe mit Raidbuff: Zwischen der ersten und zweiten Ley Lines nach den ersten 15 s liegt der Beginn eines Raidbuffs; folgen sie im Abstand der Wirkdauer ohne ihn, wirkt die Regel nicht. Mönch in einem Rudel ab drei Gegnern ab Stufe 74: Enlightenment statt The Forbidden Chakra. Weißmagier: kein Thin Air zwischen einem Tod und Raise, solange Swiftcast abklingt und Hartwirken gesperrt ist. `DefenseTrace.log`: „fight end: Ley Lines charges released“ oder dieselbe Zeile für Ten am Ende eines Bosses.
+
+*Prüfgrad:* Wirkkette am Code, Zahlen aus den Wirktexten (xivapi v2, 30.12.2026), Build, Prüfskripte. Nicht im Spiel beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

@@ -553,6 +553,9 @@ public sealed partial class GNB_Reborn : GunbreakerRotation
 				// - Gnashing Fang is available and No Mercy is active
 				(IsAmmoCapped && (IsLastGCD(ActionID.BrutalShellPvE) || (HasReadyToReign && IsLastComboAction(false, KeenEdgePvE)) || (GnashingFangPvE.EnoughLevel && HasNoMercy))) ||
 
+				// Below Fated Circle Demon Slaughter's cartridge is lost to a full gauge (A1603).
+				(IsAmmoCapped && !FatedCirclePvE.EnoughLevel && IsLastComboAction(false, DemonSlicePvE)) ||
+
 				// Condition 4: No Mercy comes back only after the last boss falls. The cartridges go, but the one Gnashing
 				// Fang needs stays while it still comes back in time.
 				(AmmoComboStep == 0 && SavedForNothing(NoMercyPvE)

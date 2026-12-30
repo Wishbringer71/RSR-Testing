@@ -380,6 +380,7 @@ public partial class BlackMageRotation
 		setting.StatusProvide = [StatusID.LeyLines];
 		setting.UnlockedByQuestID = 67215;
 		setting.IsFriendly = true;
+		setting.RaisesOwnDamage = true;
 		setting.CreateConfig = () => new ActionConfig()
 		{
 			TimeToKill = 15,

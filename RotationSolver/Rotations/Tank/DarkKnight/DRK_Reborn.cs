@@ -484,8 +484,10 @@ public sealed partial class DRK_Reborn : DarkKnightRotation
 
 		// Abyssal Drain shares its recast with Carve and Spit: it goes where it out-damages it on the enemies it reaches,
 		// by their tooltips (A391), its AoE count the lower bound.
-		if (AbyssalDrainPvE.CanUse(out act)
-			&& ActionTooltip.AreaOutdamagesSingle(AbyssalDrainPvE.ID, AbyssalDrainPvE.Target.AffectedTargets.Length, CarveAndSpitPvE.ID))
+		// Before Carve and Spit is learned it goes on one enemy too (A1603).
+		var carve = CarveAndSpitPvE.Info.EnoughLevelAndQuest();
+		if (AbyssalDrainPvE.CanUse(out act, skipAoeCheck: !carve)
+			&& (!carve || ActionTooltip.AreaOutdamagesSingle(AbyssalDrainPvE.ID, AbyssalDrainPvE.Target.AffectedTargets.Length, CarveAndSpitPvE.ID)))
 		{
 			return true;
 		}
@@ -639,7 +641,7 @@ public sealed partial class DRK_Reborn : DarkKnightRotation
 				return true;
 			}
 
-			if (InTwoMIsBurst && BloodWeaponPvE.Cooldown.IsCoolingDown && LivingShadowPvE.Cooldown.IsCoolingDown && SaltedEarthPvE.Cooldown.IsCoolingDown && ShadowbringerPvE.Cooldown.CurrentCharges == 0 && CarveAndSpitPvE.Cooldown.IsCoolingDown
+			if (InTwoMIsBurst && SaltedEarthPvE.Cooldown.IsCoolingDown && (!ShadowbringerPvE.EnoughLevel || ShadowbringerPvE.Cooldown.CurrentCharges == 0) && CarveAndSpitPvE.Cooldown.IsCoolingDown
 				&& EdgeKeepsBlackestNightMp)
 			{
 				return true;

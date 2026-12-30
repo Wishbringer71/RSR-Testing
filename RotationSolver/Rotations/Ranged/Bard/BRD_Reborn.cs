@@ -338,7 +338,7 @@ public sealed partial class BRD_Reborn : BardRotation
 			return true;
 		}
 
-		if (IsBurst && Song != Song.None && MagesBalladPvE.EnoughLevel)
+		if (IsBurst && Song != Song.None && MagesBalladPvE.Info.EnoughLevelAndQuest())
 		{
 			if (((!Presses(RadiantFinalePvE) && !RagingStrikesPvE.Cooldown.IsCoolingDown)
 					|| (WaitsFor(RadiantFinalePvE) && RagingStrikesPvE.EnoughLevel && (!RagingStrikesPvE.Cooldown.IsCoolingDown || RagingStrikesPvE.Cooldown.WillHaveOneCharge(BuffAlignment))))
@@ -360,7 +360,7 @@ public sealed partial class BRD_Reborn : BardRotation
 				return true;
 			}
 		}
-		else if (IsBurst && !MagesBalladPvE.EnoughLevel)
+		else if (IsBurst && !MagesBalladPvE.Info.EnoughLevelAndQuest())
 		{
 			if (!StraightShotPvE.EnoughLevel && RagingStrikesPvE.CanUse(out act))
 			{
@@ -624,6 +624,7 @@ public sealed partial class BRD_Reborn : BardRotation
 	#endregion
 
 	#region Extra Methods
+	// Both bites where they are laid at all; a pack and an enemy the settings leave out get none (concept 01, A1603).
 	private bool DotsReadyForBurst => DOTBarrage
 		|| (DOTBoss && AttackTarget?.IsBossFromIcon() != true)
 		|| (AttackTarget?.HasStatus(true, StatusID.Windbite, StatusID.Stormbite) == true && AttackTarget?.HasStatus(true, StatusID.VenomousBite, StatusID.CausticBite) == true)
@@ -647,7 +648,9 @@ public sealed partial class BRD_Reborn : BardRotation
 			return true;
 		}
 
-		if (AttackTarget?.WillStatusEndGCD(1, 1, true, StatusID.Windbite, StatusID.Stormbite, StatusID.VenomousBite, StatusID.CausticBite) ?? false)
+		// Iron Jaws first, but only for a bite that is there: a missing one reads as ending too (concept 01, A1603).
+		if (AttackTarget?.HasStatus(true, StatusID.Windbite, StatusID.Stormbite, StatusID.VenomousBite, StatusID.CausticBite) == true
+			&& AttackTarget.WillStatusEndGCD(1, 1, true, StatusID.Windbite, StatusID.Stormbite, StatusID.VenomousBite, StatusID.CausticBite))
 		{
 			return false;
 		}

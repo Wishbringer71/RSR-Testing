@@ -138,10 +138,11 @@ public sealed partial class DRK_Reborn : DarkKnightRotation
 
 	// Flood of Darkness, or Flood of Shadow where it has replaced it, only where it deals at least Edge on the enemies it
 	// reaches - from 3 at patch 7.5 (concept 02, "Ausgaben in der Fläche erst, wo sie mindestens so viel bringen"; A473). Its
-	// AoE count stays the lower bound.
+	// AoE count stays the lower bound. Before Edge is learned Flood goes on one enemy too: nothing else grants Darkside (A1603).
 	private bool EdgeOrFlood(out IAction? act)
 	{
-		return (FloodOfDarknessPvE.CanUse(out act) && AreaWorthOver(FloodOfDarknessPvE, EdgeOfDarknessPvE))
+		var edge = EdgeOfDarknessPvE.Info.EnoughLevelAndQuest();
+		return (FloodOfDarknessPvE.CanUse(out act, skipAoeCheck: !edge) && (!edge || AreaWorthOver(FloodOfDarknessPvE, EdgeOfDarknessPvE)))
 			|| EdgeOfDarknessPvE.CanUse(out act);
 	}
 }

@@ -170,6 +170,16 @@ Einen zweiten Kurzschluss über Thin Air + Raise → `RaiseGCD` gibt es nicht: E
 Blackest Night (Konzept 08, „Die Aussetzregeln des Sanctus (Weißmagier)“). Gegen ein gegnerisches Wirken wirkt der
 Weißmagier Sanctga vor dem Schlaf (Konzept 08, „Ein gegnerisches Wirken stoppen“).
 
+**Thin Air für die Wiederbelebung nur, wo sie folgt** (A1603). Liegt jemand tot, setzt der Weißmagier Thin Air, wenn der nächste GCD
+Raise ist oder Raise danach kommt: Swiftcast ist bereit oder läuft schon, oder „Hard-cast raise“ lässt das Hartwirken zu und er steht.
+Nur dann gibt er auch die letzte Ladung her („Reserve the last charge for raise“). *Ohne diese Bedingung* ging bei jedem Toten eine Ladung hinaus,
+auch während Swiftcast noch bis zu 40 s abklang und das Hartwirken gesperrt war: Der nächste Angriff verbrauchte Thin Air, und die
+Wiederbelebung danach kostete 2400 MP. Die letzte Ladung fiel dagegen erst, wenn Raise schon als nächster GCD feststand, also nie im
+Einschub vor Swiftcast. *Verworfen:* Upstreams Fassung (7.5.8.36), die Thin Air an Swiftcast als nächsten GCD bindet: Swiftcast steht
+hier erst im letzten Einschub vor dem GCD fest (Konzept 11, „Im späten Webfenster, nicht im ersten“); Thin Air nähme ihm dann den Platz,
+und die Wiederbelebung käme einen GCD später. Übernommen ist ihr Gedanke, die Folge zu fragen statt nur den Toten. *Preis:* Wird das Mitglied
+im letzten Augenblick von einem anderen Heiler wiederbelebt, ist die Ladung wie bisher für den nächsten Zauber verbraucht.
+
 **Eine Lilie statt einer frühen Dia im Laufen** (A933; allgemeine Regel: Konzept 03,
 „C6 · Zaubernde, wenn kein Zauber startbar ist“). Was gilt: Kann im Laufen kein Zauber starten, nimmt der Weißmagier
 eine Heilungslilie (Rapture vor Solace) statt einer Dia vor ihrer Zeit, solange mindestens zwei Lilien bereitliegen
@@ -233,7 +243,13 @@ Barriere, auf diesen 125 % der Heilung für 30 s. Der Wirktext der Endstufe nenn
 Aspected Helios (consolegameswiki „Neutral Sect“, wörtlich gelesen am 24.12.2026). RSR wirkt deshalb in der Flächenabwehr unter Neutral Sect
 bis Stufe 95 Aspected Helios, sonst träfe der angekündigte Flächentreffer die Gruppe ohne Barriere, und die 120 s Abklingzeit brächten nur den
 Heilbonus. Ebenso geht Horoscope (Stufe 76) vor Aspected Helios: Dessen Wirkung hebt es von 200 auf 400 Potenz, wie die von Helios und Helios Conjunction.
-Preis: ein Heilzauber statt eines Angriffs je angekündigtem Treffer unter Neutral Sect, wie ab Stufe 96.
+Preis: ein Heilzauber statt eines Angriffs je angekündigtem Treffer unter Neutral Sect, wie ab Stufe 96. Aspected Helios fragt dabei wie
+Helios Conjunction nicht nach zwei Mitgliedern in Reichweite: Die Barriere trägt auch der Astrologe allein.
+
+**Divination auch im Laufen** (A1603). Divination ist eine Fähigkeit ohne Wirkzeit und legt 6 % auf jeden im Umkreis von 30 y. Sie geht mit
+eingeschaltetem Burst, sobald sie bereit ist, auch in Bewegung. Eine Sperre im Laufen schob sie hinter das Ende des Wegs und damit
+aus dem Fenster der Gruppe, und mit ihr Oracle, Lord of Crowns und die Karten. *Preis:* keiner; der Umkreis reicht über jede Arena, in der
+die Gruppe zusammen kämpft.
 
 **Collective Unconscious ohne Sperre ab Werk** (`AstlockCasting`, ab Werk aus). Die Minderung (−10 %, 10 s) vergibt das
 Spiel beim Wirken; sie bleibt nach dem Abbruch, der Kanal verlängert nur das Regen. Eine Sperre bis zum Treffer hielte
@@ -253,7 +269,7 @@ GeneralGCD
   ├ 0  Kurzschluss    Swift + Raise → base
   ├ 1  Reaktiv        DoEukrasianPrognosis II / Prognosis / Diagnosis
   ├ 2  Zustand        Party-/Tank-Scan (Pneuma)
-  ├ 3  Ressource      Phlegma (Ladungs-Overcap, in Bewegung auch die letzte), nicht unter Eukrasia
+  ├ 3  Ressource      Phlegma (Ladungs-Overcap, in Bewegung und im Rudel auch die letzte), nicht unter Eukrasia
   ├ 4  Bewegung       Toxikon bei IsMoving; Eukrasian Dosis vor ihrer Zeit als Eukrasia-Ziel, wenn kein Zauber startbar ist (A603)
   ├ 5  AoE            Eukrasian Dyskrasia → Toxikon, wo es mehr bringt → Dyskrasia;
                       fälliger DoT zuerst, wo er mehr bringt (Konzept 03, „Fälliger DoT vor dem Flächenzauber“)
@@ -318,6 +334,14 @@ Phlegma vor der eukrasischen Aktion (legt den DoT des Countdowns einen GCD spät
 Countdown wartet auch die Barriere des Pulls (`PullBarrierDue`) diesen einen GCD, weil Upstreams Countdown das
 Eukrasia-Ziel bis zur Eukrasian Dosis festhält; sie gilt einem Rudel am Tank, und ein Countdown geht meist einem Boss
 voraus.
+
+*Im Rudel geht auch die letzte Ladung (A1603):* Sobald Dyskrasia genug Gegner trifft, bleibt keine Ladung für die Bewegung zurück. Dyskrasia
+ist selbst sofort; im Rudel läuft der Weise ohne leeren GCD, und die Rücklage hat dort keinen Zweck. Bei drei Gegnern bringt die Ladung
+1380 statt 510 Potenz, bei fünf 2070 statt 850. *Preis:* Beginnt der Boss, bevor die Ladung zurück ist (40 s), fehlt ihm eine: höchstens ein
+Phlegma statt eines Dosis III, 310 Potenz, gegen 870 im Rudel. *Verworfen:* Upstreams Weg (7.5.8.36), Phlegma und Toxikon ein zweites Mal vor
+Dyskrasia abzufragen: Phlegma steht hier schon davor, und Toxikon entscheidet der Vergleich der Potenzen („Toxikon, wo es mehr
+bringt als der Füllzauber“). Ebenso die letzte Ladung unter allen Raidbuffs der Gruppe (Konzept 03, „Eine zurückgehaltene Ladung im Fenster
+der Gruppe, wenn der eigene Verstärker fehlt“).
 
 Unter Eukrasia geht keiner der Grundzauber, die Eukrasia umwandelt (Dosis I–III, Diagnosis, Prognosis, Dyskrasia I–II;
 `ActionCheck`, Upstream 7.5.8.11, 38afb1730; A971): Das Spiel macht aus dem gedrückten Grundzauber die eukrasische
@@ -418,6 +442,12 @@ Raidwide verbreiten“).
 sie auf. Energy Drain beginnt deshalb so viele GCDs vorher, wie Ladungen übrig sind – je GCD ein Einschub. Zwei feste GCDs
 für jede Zahl ließen bei drei Ladungen keinen Platz für eine andere Fähigkeit und gaben die letzte Ladung einen GCD zu
 früh her, in dem sie noch heilen kann.
+Vor Dissipation leert er die Leiste nur, wenn Dissipation dann auch geht (`DissipationDue`, A1603): Burst an, Aetherflow abgeklungen,
+und die Feenfähigkeiten sind alle verbraucht, der Boss stirbt, oder Chain Stratagem liegt auf dem Ziel. *Ohne diese Bedingung* genügte
+es, dass Dissipation bereit war: Wartete es auf Chain Stratagem, ging bis dahin jede Ladung sofort in Energy Drain (100 Potenz), und Lustrate,
+Indomitability und Excogitation hatten keine. Beide Zweige lesen dieselbe Bedingung. *Preis:* Dissipation wartet unter Chain Stratagem, bis die
+restlichen Ladungen verbraucht sind, höchstens drei GCDs seiner 20 s. *Verworfen:* Upstreams Fassung (7.5.8.36), die nur Chain Stratagem
+gelten lässt: Dissipation nach verbrauchten Feenfähigkeiten und am sterbenden Boss fände die Leiste dann voll und ginge nicht.
 
 Einziger Heiler mit `SpeedAbility`. `GeneralAbility` setzt Seraphism (180 s Abklingzeit) in eine gelernte Serie von
 Flächentreffern, auch wenn die Flagge der Flächenabwehr nicht steht – dieselbe Regel wie für Macrocosmos des Astrologen,
@@ -582,6 +612,9 @@ geht es, sobald Surging Tempest liegt (10 % mehr Schaden); danach wie bisher ohn
   sich:* wenn Orogeny beim Pull noch abklingt. Kein Mitschnitt als Krieger liegt vor. Die gleiche Lage beim Dunkelritter: Konzept 10,
   „Der MP-Haushalt: Edge und Flood of Shadow“.
 
+**Thrill of Battle zur Heilung nur im Kampf** (A1603). Unter der eingestellten Gesundheit geht Thrill of Battle nur, solange gekämpft wird.
+Außerhalb heilt der Krieger von selbst, und die 90 s Abklingzeit fehlten dem nächsten Pull.
+
 ### DRK
 
 ```
@@ -597,7 +630,14 @@ Konzept 10.
 **Abyssal Drain statt Carve and Spit** (A342; allgemeine Regel: Konzept 03, „C3 · AoE-vs-ST-Verzweigung“). Der
 Dunkelritter nimmt Abyssal Drain, sobald es drei Gegner um sein Ziel trifft (3 × 240 gegen Carve and Spit 540; zwei
 genügen nicht, 2 × 240 = 480; Job-Guide Dark Knight, 16.12.2026; `ActionTooltip.AreaOutdamagesSingle`, ab Werk ab 3);
-eine zweite Zählung um ihn selbst gibt es nicht.
+eine zweite Zählung um ihn selbst gibt es nicht. Auf Stufe 56 bis 59 gibt es Carve and Spit noch nicht, das die Abklingzeit teilt: Dort geht
+Abyssal Drain auch auf einen Gegner, 240 Potenz und Heilung statt nichts (A1603). Ebenso Flood of Darkness auf Stufe 30 bis 39, bevor Edge of
+Darkness gelernt ist: Sonst läge am einzelnen Gegner nie Darkside (10 % Schaden), und die MP liefen über.
+
+**Das Fenster unter Stufe 80** (A1603). Ohne Living Shadow gilt als Burst, was in den 15 s nach Delirium liegt. Zählte die ganze
+Abklingzeit von Delirium, gingen Blut und MP ohne Sammeln hinaus. Die Ausgabe der MP im Burst fragt nach Living Shadow und nach den Ladungen von
+Shadowbringer nur, wo sie gelernt sind (Stufe 80 und 90). Fragte sie immer danach, ginge Edge darunter nur vor dem Überlaufen und vor dem Ende
+von Darkside.
 
 **Blut für den Burst** (A197). Bloodspiller und Quietus fallen unter Delirium, im Zwei-Minuten-Fenster (`InTwoMIsBurst`)
 oder über 70 Blut; sonst wird Blut aufgespart (`UseBlood`). Unterhalb der Stufe von Delirium und mit Delirium-Stapeln
@@ -673,8 +713,9 @@ des laufenden Patches, bei Gleichstand die Fläche; bei 7.5:
 - Burst Strike (420) steht gegen 390 bei drei und 520 bei vier Gegnern: bis drei. Bei mehr bleibt die Patrone für das Ende des Rudels.
 - Sonic Break (ab 54) fällt wie ab Stufe 72 (`SonicBreakWorthIn`).
 
-*Preis:* Bei vollem Patronenvorrat verfällt die Patrone aus Demon Slaughter; im Rudel ab vier Gegnern bringt jeder GCD der
-Flächen-Combo trotzdem mehr als Burst Strike.
+*Volle Leiste (A1603):* Ist sie voll und folgt Demon Slaughter, geht zuvor Burst Strike, solange es mehr trifft als die Flächen-Combo (bis drei
+Gegner); sonst verfiele die Patrone aus Demon Slaughter. *Preis:* Ab vier Gegnern verfällt sie weiter; dort bringt jeder GCD der Flächen-Combo
+mehr als Burst Strike.
 
 *No Mercy im Rudel, Stufe 90 bis 99 (A1538):* Beginnt Gnashing Fang im Rudel nicht, geht No Mercy vor Fated Circle. Double Down verlangt
 No Mercy und kann es deshalb nicht auslösen; Stufe 100 hängt an Bloodfest und ist nicht betroffen. *Im Kampf ohne diese Regel:* Ab
@@ -802,6 +843,20 @@ ab drei, Four-point Fury und Rockbreaker ab vier.
 
 Die 3 Yalm für die Stellung in der Mitte bleiben davon getrennt.
 
+**Chakra in die Fläche, wo sie mehr bringt** (`MNK_Reborn.SpendChakra`, A1603; allgemeine Regel: Konzept 03, „C3 · AoE-vs-ST-Verzweigung“).
+Fünf Chakren gehen in Enlightenment (160 je Gegner in einer Linie) oder Howling Fist (100 je Gegner), wenn das auf den getroffenen Gegnern mehr
+bringt als The Forbidden Chakra (400), darunter Steel Peak (180). Die Texte des laufenden Patches entscheiden, die Zahl aus der
+Aktionsliste (ab Werk 3) bleibt die Untergrenze: Enlightenment ab drei, Howling Fist ab fünf, vor The Forbidden Chakra (Stufe 40 bis 53) ab drei.
+- *Im Kampf:* Ohne den Vergleich ging im Rudel immer The Forbidden Chakra auf einen Gegner, weil es zuerst gefragt wurde und dieselben Chakren
+  braucht: bei fünf Gegnern 400 statt 800 Potenz je fünf Chakren, im Rudel alle paar GCDs.
+- *Optionen:* (0) Nullvariante. (A) Upstreams feste Zahl (7.5.8.36: Enlightenment immer, Howling Fist ab fünf): dieselben Schwellen heute,
+  falsch nach dem nächsten Patch. (B) Vergleich der Wirktexte, gebaut.
+- *Gegenthese:* Der einzelne Gegner fällt später. Er fällt höchstens um 400 Potenz je fünf Chakren später, die Gruppe der Gegner früher.
+- „Use Howling Fist/Enlightenment as a ranged attack verses single target enemies“ gilt weiter außerhalb der Nahkampfreichweite.
+
+Perfect Balance folgt einer Opo-opo-Waffenfertigkeit, auch Arm of the Destroyer und Shadow of the Destroyer: Sonst zählte im Rudel kein
+GCD als solche, und Fire's Reply lag dort bis kurz vor seinem Ablauf. Fire's Reply geht kurz vor dem Ablauf seiner Bereitschaft auch dann, wenn Formless Fist schon liegt; sonst verfiele es.
+
 **Six-sided Star als letzte Waffenfertigkeit** auf dem Ziel (A413; Erkennung: Konzept 03,
 „Der letzte Schlag auf ein Ziel“; Option
 „Use Six-sided Star as the last weaponskill before the target dies or goes untargetable", ab Werk an). Job-Guide 7.5:
@@ -896,6 +951,14 @@ Der Mudra-Zustandsautomat ist die einzige Stelle im Repo, an der ein GCD über m
 **Phantom Kamaitachi fällt vor dem Ende seiner Bereitschaft** (Baustein: Konzept 03, „Rückfälle vor Ablauf“). Phantom
 Kamaitachi wartet auf das Trick-Attack- oder Mug-Fenster; Bunshin läuft auf eigener Abklingzeit. Öffnet sich kein
 Fenster vor Ablauf, fällt es im letzten GCD, nicht während einer Mudra-Ausführung.
+
+**Ninki vor dem Überlauf** (A1603). Bhavacakra oder Hellfrog Medium gehen außerhalb ihres Fensters, sobald der nächste GCD die Leiste über 100
+höbe: gemessen am Zuwachs, den sein Wirktext nennt (5 bis 15), nicht erst bei 100. Bei 100 war der Überlauf schon geschehen, je Fall bis zu 15
+von 50 Ninki. *Verworfen:* Upstreams feste 90 (7.5.8.36): Vor Spinning Edge (5) gäbe sie Ninki her, das noch ins Fenster passte. Der
+Zuwachs durch Bunshin (5 je Treffer des Schattens) steht in keinem Text der nächsten Aktion; unter Bunshin kann ein Rest überlaufen.
+
+**Doton gilt als gewirkt, sobald es liegt** (A1603). Bleibt Doton als Ziel der Mudra stehen, obwohl die Fläche schon liegt und keine Mudra
+läuft, wird das Ziel gelöscht; sonst plante der Ninja kein weiteres Ninjutsu.
 
 **Flächenwahl nach Potenz** (A345; Abgleich: Konzept 14, „AoE-Schwellen aller Jobs“). The Balance steht dort auf 7.05;
 seither sind die Potenzen geändert, gerechnet ist mit 7.5. `NIN_Reborn` schaltet seine AoE-Wahl an der AoE-Zahl von
@@ -999,6 +1062,16 @@ angekündigtem Treffer auf ihn oder eigener niedriger Gesundheit. Sicherheit vor
 Es verlangt einen Gegner in Nahkampfreichweite (Konzept 02, „Bloodbath nur, wo getroffen wird“).
 - *Preis:* Läuft der Samurai im Kampf aus 25 Yalm heraus, ohne dass eine Pause ist, fällt Meditate, sobald er steht. Es
   bricht bei der ersten Bewegung und kostet dann einen GCD-Takt.
+
+**Ein bereites Kaeshi und Tendo gehen im Rudel zuerst** (A1603). Reicht die Flächenkombo, gehen Tendo Kaeshi Setsugekka und Kaeshi Setsugekka
+vor der Flächenkombo, und unter Tendo geht Tendo Setsugekka statt Hagakure. Beide Kaeshi kosten nichts und verfallen nach 30 s; vorher kamen sie erst hinter der
+Flächenkombo an die Reihe, die im Rudel jeden GCD nimmt. Unter Tendo ist Midare Setsugekka durch die Tendo-Fassung ersetzt, deshalb
+ging mit drei Sen weder Midare noch Hagakure, und die Kombo lief mit voller Leiste weiter. *Im Kampf:* 1100 Potenz mit sicherem kritischem
+Treffer (Kaeshi Setsugekka 680) auf einen Gegner statt 100 bis 120 je Gegner aus der Kombo; die Kombo läuft danach weiter. In sehr großen Rudeln brächte
+sie im selben GCD mehr, doch der Kaeshi verfiele. Fehlen Fugetsu oder Fuka unter
+Meikyo Shisui, geht Mangetsu oder Oka ohne ihren ersten Schritt.
+Shoha geht auch, solange Ogi Namikiri bereitliegt: Ogi gibt selbst einen Stapel Meditation, bei drei Stapeln verfiele er. Ob Ogi bereitliegt,
+sagt der Status Ogi Namikiri Ready.
 
 **Ogi Namikiri fällt in der letzten Gelegenheit, wenn Higanbana ausbleibt** (Baustein: Konzept 03,
 „Rückfälle vor Ablauf“). Ogi Namikiri wartet auf einem Boss auf Higanbana. Kommt Higanbana nicht — abgeschaltet, oder
@@ -1138,6 +1211,16 @@ verfallen so rund 33 Punkte, bei 7 Potenz je Punkt (Apex Arrow 140 bei 20 bis 70
 treffen Apex Arrow (700) und Blast Arrow (700) unter Raging Strikes (+15 %), Radiant Finale (bis +6 %) und Battle Voice
 (+20 % direkter Treffer [Schätzung: rund +5 % Schaden]) – rund 28 % auf 1400, rund 390 Potenz. Halten gewinnt rund 160
 Potenz je Burst [Schätzung: die Ticks und der Wert des direkten Treffers sind nicht aus Wirktexten].
+
+**Apex Arrow und Battle Voice ohne DoT** (A1603). Apex Arrow wartet auf Iron Jaws nur, wenn ein eigener DoT auf dem Ziel liegt und mit dem
+nächsten GCD endet. Fehlt er ganz – im Rudel, nach einem Zielwechsel, mit „DoT nur auf Bosse“ –, geht Apex Arrow; die Abfrage der
+Restzeit nannte einen fehlenden DoT „endet gleich“ und hielt den Pfeil dort für immer (700 Potenz auf das Ziel, dazu Blast Arrow, und
+die Leiste lief über). Battle Voice, und mit ihm Radiant Finale und Raging Strikes, wartet auf beide DoTs nur, wo sie gelegt werden: nicht im Rudel,
+in dem Quick Nock oder Ladonsbite geht, und nicht auf einen Gegner, den die Einstellung ausnimmt (`DotsReadyForBurst`). Sonst fiel in einem
+Rudel ohne DoTs kein Burst. *Preis:* Beginnt der Burst im Rudel, fehlt er einem Boss, der binnen zwei Minuten folgt – wie bei jedem
+anderen Job, dessen Burst mit „Burst automatically“ auch im Rudel fällt.
+Vor Mage's Ballad (Stufe 30) geht Raging Strikes auch vor Quick Nock und Wide Volley. Ob ein Lied oder eine Fähigkeit gelernt
+ist, fragt der Barde samt ihrem Auftrag.
 
 **Empyreal Arrow auf Abklingzeit.** Empyreal Arrow geht, sobald er bereit ist und ein Lied läuft; er wartet nicht auf
 Raging Strikes.
@@ -2073,6 +2156,13 @@ ihn unter ihn, sobald er außerhalb steht, ohne die Dauer zurückzusetzen; seine
 Ley Lines und dient nichts anderem. *Schwäche:* Geht er danach an die alte Stelle zurück, steht er wieder außerhalb; der
 Kreis ist dann so verloren wie ohne Retrace. *Überwiegt:* der Gewinn, ein Einsatz kostet nur einen Webplatz.
 
+*Ley Lines, zweite Ladung (A1603):* Sie bleibt für das Fenster der Gruppe: ein Raidbuff eines anderen liegt auf ihm oder am Ziel
+(`GroupBurstWindow`), oder niemand in der Gruppe bringt einen; dazu die ersten 15 s. „Use all Ley Lines charges on cooldown“ gibt sie sofort frei. Gäbe
+sie auch jeder eingeschaltete Burst frei, also immer, fielen beide Ladungen hintereinander, und die Einstellung bewirkte nichts, gegen
+ihren Text („instead of pooling a charge for raid buffs“). *Verworfen:* Upstreams Fassung (7.5.8.36), die alle Raidbuffs der Gruppe zugleich
+verlangt; sie überlappen nur in 37 % der Burstphasen. *Preis:* Kommt vor dem Ende kein Raidbuff mehr, läge eine Ladung brach; am Ende eines Bosses
+gibt die Regel für Ladungen am Kampfende sie frei (Konzept 03, „K2 – Kampfende: Grundlagen“).
+
 *Ley Lines:* *Stärke:* der Haste-Kreis fällt, wo The Balance ihn setzt, statt nie. *Schwäche:* muss er den Kreis
 verlassen, ist die Ladung vertan; das kostet Schaden, keine Sicherheit – RSR hält ihn nicht im Kreis. *Bedrohung:* Ein
 Spieler, der Ley Lines selbst setzt, findet die Ladung verbraucht; dann schaltet er die Einstellung ab.
@@ -2491,6 +2581,9 @@ ohne Regel fehlt in jedem längeren Kampf sein Schaden über Zeit.
     +360 gegen 210). Nicht vor dem Gesang der Gemarterten, einem magischen Zauber.
   - Kribbeln vor dem Dreizack, ohne Bedingung an den letzten GCD: Kribbelns eigener Status sperrt es sonst (D8).
   - Reihenfolge Pfeife, Kribbeln, Dreizack, sobald der Dreizack in so vielen GCDs bereit ist, wie Verstärker fehlen.
+  - Beide nur, wenn ein Gegner in der Reichweite des Dreizacks steht (3 y, A1603). Wer aus der Ferne wirkt, legte sie sonst in jeder
+    Wirkdauer neu, ohne dass der Dreizack folgte: je Mal zwei GCDs für 100 Potenz statt zweimal 210. Das gilt auch vor der Mondflöte. *Preis:* Beim
+    Herankommen beginnen die Verstärker erst am Ziel; der Dreizack fällt bis zu zwei GCDs später, aber nie unverstärkt.
   - Borstigkeit bleibt vor dem Gesang (550 über die Dauer, +50 %: +275 gegen 210). Der Gesang wartet nur auf den Status
     der Borstigkeit, nicht auf den der Pfeife.
 - *Tatami-gaeshi (D9):* Laut Blatt setzt es Stun für 3 s; die Rotation führt es als Stun-Zauber mit Stun als Zustand auf
