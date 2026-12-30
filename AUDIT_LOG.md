@@ -44613,6 +44613,23 @@ diese und eine weitere Wiederbelebung reichen. Nicht vor einer Heilung, die ein 
 *Vorhersage:* `thin-air-ahead-of-raise`: Die Spur eines Weißmagiers mit Toten trägt „ahead of the raise, … MP“. Widerlegt, wenn im Mitschnitt eine Wiederbelebung mit bereiter Ladung und
 laufender oder abklingender Spontaneität ohne Thin Air bleibt.
 
+### A1618 · Pflege auf dem Tank im Pull: Lagen, Whispering Dawn, Addersting, Rücklage (30.12.2026)
+
+*Anlass:* TODO „Pflege auf dem Tank im Pull: Lagen, Whispering Dawn, Addersting, Reserve“ (Konzept 02).
+*Befunde:*
+- *Zwei Tanks.* Gezählt wurden die Gegner um den ersten Tank der Gruppenliste, gelegt wurde auf den mit Haltung. Sammelte der zweite, blieb die Pflege aus oder ging auf den falschen.
+  Jetzt nimmt `DataCenter.PartyTank` den mit Haltung, sonst den ersten; erreicht der Heiler ihn nicht, ruht sie. Alle übrigen Leser fragen nur, ob es einen Tank gibt.
+- *Ohne Tank, NPC-Tank:* im Konzept geregelt, kein Code nötig.
+- *Rücklage.* Die Schadens-GCDs hält seit A469 „Keep MP for a raise“; der TODO-Punkt nahm das nicht auf. Offen war, dass die Pflege nur den Preis zurückließ, nicht „Don't raise below
+  this MP“, wo das höher steht. Beide lesen jetzt `ActionBasicInfo.RaiseReserve`.
+- *Gelehrter, Schwelle 2000* (Upstream 770e96e10, 12.05.2025, ohne Begründung): unter dem Preis der Wiederbelebung. Ab Werk 2400. Nebenbefund: Allein griff er unter der Schwelle gar
+  nicht mehr an, obwohl es niemanden wiederzubeleben gibt; jetzt nur noch in der Gruppe.
+- *Addersting:* Jede aufgezehrte Barriere gibt einen Stich; bei drei Gegnern bleiben netto 260 statt 510 Potenz Preis.
+- *Whispering Dawn als Vorab-HoT:* geprüft, nicht gebaut: kostet nie einen GCD, vorab heilt es einen vollen Tank und fehlt dann 60 s.
+- *Verworfene Option:* Adloquium steht jetzt mit dem Grund, der trägt (sein Kriterium „im Laufen“; im Stehen teurer als beim Weisen), nicht mit einer Lesart.
+*Prüfgrad:* Quelltext, Wirktexte (xivapi v2, 30.12.2026), Compile. *Keine Vorhersage:* Zwei Tanks außerhalb von Raids kommen in seinen Spuren nur in Kreszentia vor; die Pflege schreibt keine
+Zeile.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

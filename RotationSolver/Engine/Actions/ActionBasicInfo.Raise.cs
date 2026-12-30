@@ -37,16 +37,18 @@ public readonly partial struct ActionBasicInfo
 			return true;
 		}
 
-		// Where only the duty's own raises bring anyone back, the job's raise lifts nobody, and its mana is kept for
-		// nothing (concept 11, "Tote, die nur die Wiederbelebung des Inhalts aufhebt", A616); those raises cost no mana.
-		if (ObjectHelper.DutyRestrictsResurrection)
-		{
-			return true;
-		}
-
-		var reserve = Math.Max(raise.Info.MPNeed, (uint)Math.Max(0, Service.Config.LessMPNoRaise));
-		return DataCenter.CurrentMp >= cost + reserve;
+		return RaiseReserve(raise) is not (> 0 and var reserve) || DataCenter.CurrentMp >= cost + reserve;
 	}
+
+	/// <summary>
+	/// The MP a raise needs to be cast: its cost, or "Don't raise below this MP" where that is higher. Zero below its level,
+	/// and where only the duty's own raises bring anyone back: the job's raise lifts nobody there, and its mana is kept for
+	/// nothing (concept 11, "Tote, die nur die Wiederbelebung des Inhalts aufhebt", A616); those raises cost no mana.
+	/// </summary>
+	internal static uint RaiseReserve(IBaseAction? raise)
+		=> raise is not { EnoughLevel: true } || ObjectHelper.DutyRestrictsResurrection
+			? 0
+			: Math.Max(raise.Info.MPNeed, (uint)Math.Max(0, Service.Config.LessMPNoRaise));
 
 	// A cleanse whose target - the one the dispel choice holds - bears no status that kills when it runs out.
 	private bool CleanseSavesNoLife()

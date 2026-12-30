@@ -3895,6 +3895,16 @@
    "reason": "Living Dead's effect text (action 3638): \"Walking Dead Duration: 10s\". Before the status is up the game reports no length for it."
   },
   {
+   "file": "RotationSolver/Rotations/Healer/Scholar/SCH_Reborn.cs",
+   "code": "public int EmergencyHealingMPThreshold { get; set; } = 2400;",
+   "values": [
+    "2400"
+   ],
+   "status": "exception",
+   "loop": "A1618",
+   "reason": "default of a setting the player sets, written before any sheet is read: the MP cost of Resurrection (Action 173)"
+  },
+  {
    "file": "RotationSolver/Rotations/Healer/Scholar/SCH_Reborn.HealTarget.cs",
    "code": "private const float ExcogitationHealsAtOnce = 0.5f;",
    "values": [

@@ -30,16 +30,6 @@ Code-Review; was diese finden, kommt wieder hierher und in dieselbe Reihenfolge,
 
 ## Offene Arbeit
 
-### Pflege auf dem Tank im Pull: Lagen, Whispering Dawn, Addersting, Reserve · N
-Die Pflege hängt an „dem Tank“: ohne Tank, mit zwei Tanks und mit NPC-Tank ist nichts gesagt. Whispering Dawn als
-Vorab-HoT des Gelehrten ist nicht bewertet, obwohl sein Prüfauftrag die Feen-Fähigkeiten nennt. Die Kostenrechnung der
-Erneuerung lässt Addersting und Toxikon II aus. Die Reserve schützt die Wiederbelebung vor der Pflege, nicht vor den
-Schadens-GCDs danach; die MP-Schwelle des Gelehrten (2000) liegt unter den Kosten der Wiederbelebung (2400). Eine
-Option ist mit einem Wortlaut verworfen, den dieselbe Stelle als eigene Lesart führt.
-Ort: Pflege im Pull der Heiler-Rotationen, MP-Reserve.
-Nächster Schritt: je Punkt im Loop rechnen und regeln; Herkunft der Schwelle 2000 messen.
-Konzept 02, „Pflege auf dem Tank im Pull“ und „Ähnlich, aber abweichend“.
-
 ### Flächen-Combo der Tanks ab zwei: Stufen, Regel F4, allein und ohne Haltung · N
 Der Preis gegen zwei Gegner ist für Stufe 100 gerechnet; unter Stufe 84 und 94 gelten andere Potenzen, ebenso in der
 Lohn-Tabelle (Fell Cleave 580 erst ab 94; darunter lohnt Decimate ab drei). Die Abwägung der festen Zwei rechnet ohne

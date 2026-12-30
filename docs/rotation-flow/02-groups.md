@@ -61,9 +61,12 @@ flowchart TD
 Zu den Zeilen:
 - *Kurzschluss:* Jeder Heiler hat den einen, Raise mit Swiftcast; über das Hartwirken entscheidet allein der zentrale
   Pfad (Konzept 11, „`HardCastRaiseType`“). Der Gelehrte hat einen zweiten: Unter seiner MP-Schwelle („Minimum MP before
-  prioritizing emergency healing and rezzing“, ab Werk 2000) greift er nicht mehr an, und der GCD geht an die Heilung
-  und Wiederbelebung der Basis. Im Kampf: Bei einem Beinahe-Wipe wirkt er keinen Broil, der das MP für die nächste
-  Wiederbelebung kostete.
+  prioritizing emergency healing and rezzing“, ab Werk 2400, der Preis einer Wiederbelebung) greift er in der Gruppe nicht
+  mehr an, und der GCD geht an die Heilung und Wiederbelebung der Basis; Seraphism wartet dann nicht mehr auf Seraph. Im
+  Kampf: Bei einem Beinahe-Wipe wirkt er keinen Broil, der das MP für die nächste Wiederbelebung kostete. Mit der
+  Manarücklage aller Rezzer (Konzept 11, „Das Mana für die Wiederbelebung“, ab Werk an) hören seine Angriffe schon 2400 MP
+  plus ihren Preis vorher auf; die Schwelle trägt nur noch, wenn sie aus ist. Allein greift er weiter an: Es gibt niemanden
+  wiederzubeleben, und ohne Angriff stünde der Kampf.
 - *Reihenfolge der Angriffe:* Weißmagier, Astrologe und Weiser prüfen erst den Flächenangriff, dann den DoT, dann den
   Filler. Der Gelehrte prüft je Stufe erst den DoT, und zwar nur, solange weniger Gegner nahe stehen, als Art of War
   braucht, um ihn aufzuwiegen (`GetAoWBreakevenTargets`, verschoben um „Number of fewer mobs required to favor AoW spam
@@ -129,8 +132,9 @@ sich einer Gruppe nähert oder sie bindet (`TankApproachingMobGroup`: genug Gegn
 Zählvorgabe wie beim Weißmagier-Regen, seine Vorgabe „gleiche bedingungen wie bei whm hot“ –, nicht in Prüfungen und
 Raids), und erneuert sie, sobald der Status fehlt oder innerhalb der Auffrischfrist endet. Eine verbrauchte Barriere
 nimmt das Spiel vom Ziel; dieselbe Prüfung erneuert deshalb bei Ablauf wie bei Verbrauch. Nur die Aktion ist je Job
-verschieden. Die Regel gibt nie das MP aus, das die eigene Wiederbelebung braucht (Wirkkosten beider Aktionen aus den
-Aktionsdaten) — meine Ableitung aus seiner Vorgabe, Swiftcast für Wiederbelebungen zu halten: Die Pflege ist vorbeugend;
+verschieden. Die Regel gibt nie das MP aus, das die eigene Wiederbelebung braucht: Nach der Pflege bleibt die Rücklage aus Konzept 11,
+„Das Mana für die Wiederbelebung“, also ihr Preis oder „Don't raise below this MP“, wo das höher steht. Dieselbe Rücklage hält
+die Schadens-GCDs danach; beide zusammen lassen den Preis der Wiederbelebung stehen — meine Ableitung aus seiner Vorgabe, Swiftcast für Wiederbelebungen zu halten: Die Pflege ist vorbeugend;
 fällt sie aus, heilen die übrigen Pfade den Treffer, wenn er kommt. Ein Toter, den der Heiler mangels MP nicht aufheben
 kann, fehlt dagegen sicher für den Rest des Kampfes, mit seinem Schaden und seiner Heilung.
 
@@ -139,7 +143,19 @@ kann, fehlt dagegen sicher für den Rest des Kampfes, mit seinem Schaden und sei
 | Weißmagier | Regen, auch im Countdown | „Keep Regen on the tank through a pull", über die gemeinsame Regel |
 | Astrologe | Aspected Benefic | „Keep Aspected Benefic on the tank through a pull", über die gemeinsame Regel |
 | Weiser | Eukrasia + Eukrasian Diagnosis, beide sofort | „Keep Eukrasian Diagnosis on the tank through a pull", ab Werk **an** (A251: Er hat die Erneuerung bei Ablauf und Verfall ausdrücklich verlangt, Wortlaut unter „Seine Angaben zur Pflege“). Rang in der Eukrasia-Wahl: nach Flächen- und Einzelabwehr, vor den DoTs. Nicht gelegt, solange der Tank Galvanize oder Eukrasian Prognosis trägt (laut Wirktext nicht stapelbar): Der Tank trägt dann schon eine Barriere, und die Pflege hält eine, nicht die größte. Die Einzelabwehr dagegen sperrt nur Eukrasian Diagnosis und Galvanize (Upstream) und legt über eine Eukrasian Prognosis hinweg — richtig, weil die neuere Barriere des Weisen die ältere ganz ersetzt (Wiki „Eukrasian Diagnosis", Community-Quelle, nicht offiziell) und die der Diagnose größer ist (Heilung 300 × 180 % gegen 100 × 320–360 %, Job-Guide); vor einem Tankbuster ist das Zugewinn, kein verschenkter GCD. Keine Gesundheitsuntergrenze: Anders als Regen ist Eukrasian Diagnosis selbst der beste Sofort-GCD im Notfall. Außerhalb des Kampfs erst, wenn ein Gegner in Reichweite des Weisen ist — sonst nimmt die bestehende Eukrasia-Bereinigung den Status wieder ab. |
-| Gelehrter | kein Sofortschild (Adloquium 2 s Wirkzeit; Manifestation erst unter Seraphism, also erst im Kampf) | nicht gebaut: Stehenbleiben erst am Ende des Wall-to-Wall (seine Präzisierung). Sein Vorschlag Aetherpact/Fey Union als Vorab-HoT ist geprüft und nicht gebaut (A283): Aetherpact ist ein sofortiger oGCD, beim ersten Schaden kostet er im Pull keinen GCD, anders als Regen und Aspected Benefic, deren Vorab-Wirkung genau den GCD spart; vorab gewirkt verbraucht Fey Union je Takt 10 Feenäther an einem vollen Tank (Job-Guide: „Faerie Gauge is depleted by 10 periodically while HP is restored.“), während die Fee ohnehin mit Embrace auf Schaden antwortet. Weitere Gegenargumente: Jede andere Feenaktion (Whispering Dawn, Fey Illumination, Fey Blessing) beendet die Verbindung; Nachschub an Feenäther gibt es nur über Aetherflow-Aktionen, je +10. Die 30-y-Grenze zählt nicht, der Heiler folgt dem Tank (sein Hinweis). Ob die Fee während Fey Union Embrace aussetzt, ist nicht belegt. Er kollidiert zudem mit zwei bestehenden Einstellungstexten („Remove Aetherpact if … above 90 %", „Do not start Aetherpact if … above 80 %"), deren Zweck genau dieser Verbrauch an einem gesunden Ziel ist. |
+| Gelehrter | kein Sofortschild (Adloquium 2 s Wirkzeit; Manifestation erst unter Seraphism, also erst im Kampf) | nicht gebaut: Sein Kriterium ist das Wirken im Laufen, und Adloquium geht nur im Stehen; am Ende des Wall-to-Wall, wo der Gelehrte steht, kostete jede Erneuerung einen Flächen-GCD wie beim Weisen, aber 900 statt 800 MP und ohne Addersting, der einen Teil zurückgibt, und Heilung ohne GCD hat er dort genug (Lustrate, Sacred Soil, Excogitation, Fee). *Whispering Dawn als Vorab-HoT* (oGCD, Gruppen-HoT 21 s, 60 s Abklingzeit) ist geprüft und nicht gebaut: Es kostet auch beim ersten Schaden keinen GCD, vorab spart es also nichts; vor dem ersten Treffer heilen seine Ticks einen vollen Tank, und im Pull fehlt es dann 60 s, wenn er sinkt. RSR wirkt es, sobald jemand Heilung braucht, vor jeder GCD-Heilung. Sein Vorschlag Aetherpact/Fey Union als Vorab-HoT ist geprüft und nicht gebaut (A283): Aetherpact ist ein sofortiger oGCD, beim ersten Schaden kostet er im Pull keinen GCD, anders als Regen und Aspected Benefic, deren Vorab-Wirkung genau den GCD spart; vorab gewirkt verbraucht Fey Union je Takt 10 Feenäther an einem vollen Tank (Job-Guide: „Faerie Gauge is depleted by 10 periodically while HP is restored.“), während die Fee ohnehin mit Embrace auf Schaden antwortet. Weitere Gegenargumente: Jede andere Feenaktion (Whispering Dawn, Fey Illumination, Fey Blessing) beendet die Verbindung; Nachschub an Feenäther gibt es nur über Aetherflow-Aktionen, je +10. Die 30-y-Grenze zählt nicht, der Heiler folgt dem Tank (sein Hinweis). Ob die Fee während Fey Union Embrace aussetzt, ist nicht belegt. Er kollidiert zudem mit zwei bestehenden Einstellungstexten („Remove Aetherpact if … above 90 %", „Do not start Aetherpact if … above 80 %"), deren Zweck genau dieser Verbrauch an einem gesunden Ziel ist. |
+
+#### Lagen: kein Tank, zwei Tanks, NPC-Tank
+
+- *Kein Tank lebt oder keiner ist in der Gruppe:* Die Pflege ruht. Sie bereitet den vor, der ein Rudel sammelt; ohne Tank
+  verteilen sich die Gegner auf mehrere Mitglieder, und jeder Schlag bringt eines davon rasch unter die Heilschwelle.
+  Dort heilt der GCD, den die Pflege vorab ausgäbe, sofort und den Richtigen.
+- *Zwei Tanks* (Kreszentia, Schatzkarten, Tiefe Gewölbe): Es zählt der mit Haltung, um ihn werden die Gegner gezählt und auf ihn geht
+  die Pflege (`DataCenter.PartyTank`). Tragen beide oder keiner eine, der erste der Gruppenliste. Erreicht der Heiler ihn
+  nicht, ruht sie, statt auf den Tank ohne Rudel zu gehen. *Preis:* Tragen beide Haltung und sammelt der zweite, steht die
+  Pflege auf dem falschen; die Heilschwellen gelten für beide.
+- *NPC-Tank* (Gemeinschaft, Trust): Die Rolle kommt aus der Gruppenliste und gilt für NPCs wie für Spieler; ohne erkannte Haltung
+  trägt der zweite Teil der Regel. Er sammelt kleinere Gruppen; unter der eingestellten Gegnerzahl ruht die Pflege.
 
 #### Was die Erneuerung im Kampf kostet
 
@@ -157,7 +173,10 @@ MP-Preis an.
   die Barriere bricht am häufigsten, und jede Erneuerung verdrängt einen Schadens-GCD: Dyskrasia II (Fläche um den
   Weisen, 170 Potenz je Gegner, dazu 170 Heilung auf das Kardion-Ziel, Wirktext) oder Dosis III. Der Tank bekommt eine
   Barriere von 540 (300 × 180 %) und 300 Heilung statt 170 Heilung; die Gruppe verliert je Erneuerung einen
-  Flächenschaden, und der Pull dauert länger. Die Barriere bricht nur, wenn der Tank ihren Wert an Schaden genommen
+  Flächenschaden, und der Pull dauert länger. Jede ganz aufgezehrte Barriere gibt dafür einen Addersting, und Toxikon II
+  (380 am ersten Ziel, 190 an jedem weiteren) ersetzt ein Dyskrasia II: Bei drei Gegnern kostet die Erneuerung 510 und
+  bringt 250 zurück, bei fünf 850 gegen 290, bei acht 1360 gegen 350 (Konzept 01, „Toxikon, wo es mehr bringt als der
+  Füllzauber“). Netto bleiben bei drei Gegnern 260 Potenz für eine Barriere von 540. Die Barriere bricht nur, wenn der Tank ihren Wert an Schaden genommen
   hat: Die Erneuerung folgt gemessenem Schaden, nicht einer Annahme. Wie lange das geht, begrenzt die MP-Reserve für
   die Wiederbelebung.
 

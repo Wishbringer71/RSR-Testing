@@ -70,7 +70,7 @@ public sealed partial class SCH_Reborn : ScholarRotation
 
 	[Range(0, 10000, ConfigUnitType.None)]
 	[RotationConfig(CombatType.PvE, Name = "Minimum MP before prioritizing emergency healing and rezzing (willing to use Seraphism sooner)")]
-	public int EmergencyHealingMPThreshold { get; set; } = 2000;
+	public int EmergencyHealingMPThreshold { get; set; } = 2400;
 
 	[Range(0, 2, ConfigUnitType.None)]
 	[RotationConfig(CombatType.PvE, Name = "Number of fewer mobs required to favor AoW spam over Bio (0 = use Bio if break-even below 30s)")]
@@ -698,8 +698,9 @@ public sealed partial class SCH_Reborn : ScholarRotation
 			return true;
 		}
 
-		// Don't use attacks if we're in a wipe scenario spamming rezzes and heals
-		if (CurrentMp < EmergencyHealingMPThreshold)
+		// Don't use attacks if we're in a wipe scenario spamming rezzes and heals; alone there is nobody to raise, and a
+		// fight without attacks does not end (concept 02, "Ähnlich, aber abweichend", A1618).
+		if (CurrentMp < EmergencyHealingMPThreshold && DataCenter.PartyMembers.Count > 1)
 		{
 			return base.GeneralGCD(out act);
 		}

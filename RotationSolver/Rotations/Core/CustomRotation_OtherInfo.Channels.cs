@@ -49,7 +49,7 @@ public partial class CustomRotation
 	}
 
 	/// <summary>
-	/// The party's first living tank, or null if there is none.
+	/// The party's living tank, the one in stance where there are two; null if there is none.
 	/// </summary>
 	protected static IBattleChara? PartyTank => DataCenter.PartyTank;
 
@@ -248,7 +248,7 @@ public partial class CustomRotation
 			return false;
 		}
 
-		if (raise != null && raise.EnoughLevel && CurrentMp < action.Info.MPNeed + raise.Info.MPNeed)
+		if (CurrentMp < action.Info.MPNeed + ActionBasicInfo.RaiseReserve(raise))
 		{
 			return false;
 		}
@@ -259,8 +259,9 @@ public partial class CustomRotation
 			return false;
 		}
 
+		// Out of reach, the choice falls on the other tank, who holds no pack: then nobody gets it (A1618).
 		var tank = action.Target.Target;
-		if (tank != null && tank.GetForecastHealthRatio() > floorHealthRatio
+		if (tank != null && tank.GameObjectId == PartyTank?.GameObjectId && tank.GetForecastHealthRatio() > floorHealthRatio
 			&& (heldBy == null && DotPlanner.RenewsHealOnTicks(action)
 				? DotPlanner.HealDue(action, tank)
 				: tank.WillStatusEndGCD(action.Config.StatusRefreshGcdCount, 0, action.Setting.StatusFromSelf, heldBy ?? action.Setting.TargetStatusProvide ?? [])))

@@ -107,20 +107,30 @@ internal static partial class DataCenter
 	}
 
 	/// <summary>
-	/// The party's first living tank, or null if there is none.
+	/// The party's living tank: with two of them the one in tank stance, who holds the pack, otherwise the first; null if
+	/// there is none (concept 02, "Lagen: kein Tank, zwei Tanks, NPC-Tank", A1618).
 	/// </summary>
 	public static IBattleChara? PartyTank
 	{
 		get
 		{
+			IBattleChara? first = null;
 			foreach (var member in PartyMembers)
 			{
-				if (member.IsJobCategory(JobRole.Tank) && !member.IsDead)
+				if (!member.IsJobCategory(JobRole.Tank) || member.IsDead)
+				{
+					continue;
+				}
+
+				if (member.HasStatus(false, StatusHelper.TankStanceStatus))
 				{
 					return member;
 				}
+
+				first ??= member;
 			}
-			return null;
+
+			return first;
 		}
 	}
 

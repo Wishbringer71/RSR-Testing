@@ -20,7 +20,7 @@ public sealed partial class WHM_Reborn : WhiteMageRotation
 	/// raise and another one - then the charge is worth the animation lock the raise comes later by (concept 11, "Thin Air vor
 	/// der Wiederbelebung, wo es ihr keine Zeit nimmt", A1617).</summary>
 	private bool ThinAirAheadOfRaise(IAction nextGCD) =>
-		!RaiseYieldsTo(nextGCD) && (LeavesRaiseItsTime(ThinAirPvE) || CurrentMp < RaisePvE.Info.MPNeed + RaisePvE.Info.MPNeed);
+		!RaiseYieldsTo(nextGCD) && (LeavesRaiseItsTime(ThinAirPvE) || CurrentMp < RaisePvE.Info.MPNeed + ActionBasicInfo.RaiseReserve(RaisePvE));
 
 	[RotationDesc(ActionID.AetherialShiftPvE)]
 	protected override bool MoveForwardAbility(IAction nextGCD, out IAction? act)

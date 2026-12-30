@@ -119,6 +119,7 @@ direkt: 43 · ungenutzt: 1
 | Temperance | Regel sperrt vorher | Liturgy of the Bell |
 | Tetragrammaton | Regel prüft | Benediction |
 | Tetragrammaton | Regel sperrt vorher | Benediction |
+| Thin Air | Regel prüft | Raise |
 
 ## Wechselwirkungen und Zeit
 

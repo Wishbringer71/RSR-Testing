@@ -22,6 +22,10 @@ What this release changes in the fight. For the whole distance from upstream, se
   GCD: with Assize already in it, Raise cost 2400 MP; after a spell with a cast time it took the one place Swiftcast needed.
   Now it goes whenever Swiftcast is already out or on cooldown, when both still fit, or when your MP do not pay for this
   raise and another one.
+- **Regen, Aspected Benefic or Eukrasian Diagnosis through a pull goes to the tank who holds the pack.** With two tanks, as in
+  Occult Crescent, the enemies were counted around the first in the party list and the spell went to the one in stance.
+- **Scholar: no attack stop when you are alone.** Below the MP threshold for emergency healing he stopped attacking even with
+  nobody to raise. The threshold is 2400 by default now, the cost of a raise, instead of 2000.
 - **A member who receives less healing counts with all he lacks.** Under a status that halves healing, a member at 40% counted
   as 70% for the party heal, and it came later although he needs more. He is left out only where hardly anything arrives.
 - **Reiryu: non-healers help at the right time.** One who is cursed and low attacks for his own HP instead of healing the
