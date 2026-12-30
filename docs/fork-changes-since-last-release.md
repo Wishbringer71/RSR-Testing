@@ -9,7 +9,15 @@ What this release changes in the fight. For the whole distance from upstream, se
   calculation in the renewal of a single-target heal over time could fail the check of its target. The measurement now
   waits until a time shows, and such a heal over time is not renewed yet.
 
+## Defence
+- **Party mitigation waits for the announced raidwide.** Troubadour, Tactician, Shield Samba, Kerachole, Holos and Panhaima no
+  longer go on a hit at one member who takes it covered, when BossModReborn announces a raidwide after they have run out and
+  before they are back. Reprisal, Feint, Addle and Dismantle already waited.
+
 ## Rotations
+- **Red Mage: Dualcast raises before it sleeps.** With a member down, Sleep on an enemy's cast or on a further attacker in a
+  deep dungeon took the running Dualcast, and the raise came two GCDs later. Sleep still goes first when the cast is
+  measured to bring a living member near death.
 - **Damage charges are no longer left over when a boss dies.** RSR releases charges kept for a burst once no such burst comes
   before the boss falls. Ley Lines, Life Surge, Meikyo Shisui and Ten counted as friendly actions and were left out.
 - **Black Mage: the second Ley Lines charge waits for a raid buff.** One raid buff of another member on you or the target

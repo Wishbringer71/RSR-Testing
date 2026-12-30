@@ -44408,6 +44408,39 @@ Umfang: 52 Quellen gemessen, 8 bewegt, 43 unverändert, 1 nicht erreichbar (`Lan
 
 *Prüfgrad:* Wirkkette am Code, Zahlen aus den Wirktexten (xivapi v2, 30.12.2026), Build, Prüfskripte. Nicht im Spiel beobachtet.
 
+### A1604 · Gruppenminderung wartet in der Einzelabwehr auf den angesagten Raidwide, wie Reflexion (30.12.2026)
+
+- *Anlass:* TODO-Defekt. Troubadour, Tactician und Shield Samba gingen vor einem Einzeltreffer hinaus und fehlten 90 bis 120 s
+  lang am nächsten Raidwide.
+- *Messung am Code:* Die Einzelabwehr eines Fernkämpfers öffnet nur für einen Treffer auf ihn selbst
+  (`StateUpdater.ShouldAddDefenseSingle`: gezielter gemessener Zauber, Tankbuster auf ihn, BossModReborn nennt ihn, kein lebender
+  Tank) oder ohne lebenden Heiler. Der Fall ist damit enger als im TODO, die Lage besteht.
+- *Behebung:* Die eine Stelle für Gegner-Debuffs (`CustomRotation.KeepsPartyHelpForRaidwide`, zuvor
+  `KeepsEnemyDebuffForRaidwide`) nimmt jede Aktion auf Mitglieder mit Umkreis und genannter Dauer auf. Damit gilt sie auch für
+  Kerachole, Holos und Panhaima in der Einzelabwehr des Weisen.
+- *Verworfen:* Die drei Mittel aus der Einzelabwehr streichen: Ohne Modul und bei einem Treffer, der ihn in Gefahr bringt, ist
+  es das einzige Mittel des Fernkämpfers. Eine Sperre je Rotation: dieselbe Regel an vier Stellen.
+- *Gegenthese:* Der Raidwide bleibt aus; dann fehlen 10 bis 15 % an einem Treffer, den der Getroffene über der kritischen Linie
+  übersteht.
+- *Nebenbei:* Zwei Beschreibungen in `DataCenter.AreaDamage.cs` standen über dem falschen Member; sie stehen jetzt bei ihrem.
+- *Vorhersage:* „holding: … kept for the announced raidwide“ nennt auch eines der sechs Mittel, und „BMR raidwide in“ liegt dabei
+  über dessen Dauer (`enemy-debuff-kept-for-raidwide`).
+- *Prüfgrad:* Wirkkette am Code, Compile, Prüfskripte; im Spiel nicht beobachtet.
+
+### A1605 · Dualcast geht in die Wiederbelebung vor dem Schlaf (30.12.2026)
+
+- *Anlass:* TODO-Defekt. `StopEnemyCast` und `SleepFurtherAttacker` stehen im GCD-Pfad vor der Wiederbelebung und sperrten nur
+  Swiftcast. Beim Rotmagier ging Dualcast in den Schlaf, und der Tote lag zwei GCDs länger.
+- *Behebung:* Beide fragen `RunningSwiftHeldForRaise`, dieselbe Sperre wie die GCD-Heilung. Vor geht der Stopp nur, wenn das
+  Wirken gemessen ein lebendes Mitglied an die Linie der kritischen Klasse brächte (`DataCenter.CastLeavesMemberNearDeath`,
+  Flächentabelle, Tankbuster-Tabelle, Tabelle der gezielten Treffer).
+- *Gegenthese:* Ein ungemessenes Wirken eines Nicht-Bosses tötet ein zweites Mitglied. Der Tote ist gewiss, der tödliche
+  Treffer beim ersten Mal selten; danach steht der Wert in der Tabelle.
+- *Vorhersage:* ACT-Mitschnitt eines Rotmagiers mit einem Toten unter Dualcast und einem stoppenswerten Wirken: Verraise vor
+  Schlaf. Die Spurzeile „sleep not cast on … Dualcast goes to the raise first“ erscheint nur, wenn der Schlaf vorher schon
+  gewählt war.
+- *Prüfgrad:* Wirkkette am Code, Compile, Prüfskripte; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

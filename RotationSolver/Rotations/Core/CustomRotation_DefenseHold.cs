@@ -544,7 +544,7 @@ public partial class CustomRotation
 			return false;
 		}
 
-		var heading = Player.GetHealthRatioIn(lasts > 0f ? lasts : DebuffDurationOfAction(mitigation.ID));
+		var heading = Player.GetHealthRatioIn(lasts > 0f ? lasts : EffectDurationOfAction(mitigation.ID));
 		return HoldSingleDefense(heading >= Service.Config.HoldBigTankMitigationBelow, "pull: mitigation waits for the measured fall");
 	}
 

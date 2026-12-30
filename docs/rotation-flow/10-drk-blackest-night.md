@@ -173,7 +173,7 @@ Der **gestaffelte Pull** verlangt sechs Dinge gleichzeitig:
 | `!HasMajorMitigation` | die Barriere steht allein (seine Vorgabe); eine große Minderung hebt den nötigen Strom um ein Viertel bis zwei Drittel |
 | `!GroupStunRunning()` | eine Gruppenbetäubung hält den Strom ganz an |
 | `!PackSlowed()` | eine verlangsamte Gruppe verdünnt ihn für die Dauer des Debuffs auf 83 % |
-| Reflexion (Reprisal) ist erledigt: Ihr Debuff liegt, oder sie fällt jetzt nicht – Stufe, Abklingzeit, in RSR abgeschaltet, kein Gegner in ihrer Reichweite, oder sie bleibt für einen angekündigten Raidwide (`KeepsEnemyDebuffForRaidwide`) | die kostenlose Gruppenminderung gehört zuerst gewirkt; auf eine Reflexion, die nicht fällt, wartet die Barriere nicht, sonst käme sie über diesen Zweig nie |
+| Reflexion (Reprisal) ist erledigt: Ihr Debuff liegt, oder sie fällt jetzt nicht – Stufe, Abklingzeit, in RSR abgeschaltet, kein Gegner in ihrer Reichweite, oder sie bleibt für einen angekündigten Raidwide (`KeepsPartyHelpForRaidwide`) | die kostenlose Gruppenminderung gehört zuerst gewirkt; auf eine Reflexion, die nicht fällt, wartet die Barriere nicht, sonst käme sie über diesen Zweig nie |
 | der Schaden der letzten zwei GCDs, auf die 7 s der Barriere hochgerechnet und je Angreifer nur für die Zeit, die er noch lebt, erreicht 25 % der Maximalgesundheit (`StreamWouldBreakBarrier`, A340, A1430) | gemessen, was die Barriere hätte aufzehren müssen; Option „In a pull, use The Blackest Night only once the damage you take would break it", ab Werk an |
 
 **Die letzte Bedingung misst, was die Gegnerzahl nur annimmt** (A340). Ob vier Gegner 25 % in 7 s erreichen, hängt an

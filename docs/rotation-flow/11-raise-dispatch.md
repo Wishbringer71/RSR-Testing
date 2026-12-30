@@ -277,7 +277,7 @@ Der Wiederbelebungsblock existiert **zweimal**, und eine Einstellung entscheidet
 
 | `RaisePlayerFirst` | Ort | Was davor gewinnt |
 |---|---|---|
-| an | `CustomRotation.GCD`, Zweig nach `ProvokeGCD` | Notfall, Unterbrechung, das Stoppen eines gegnerischen Wirkens (`StopEnemyCast`), der Schlaf eines weiteren Angreifers in den Tiefen Gewölben (`SleepFurtherAttacker`), Reinigung, Provokation |
+| an | `CustomRotation.GCD`, Zweig nach `ProvokeGCD` | Notfall, Unterbrechung, das Stoppen eines gegnerischen Wirkens (`StopEnemyCast`) und der Schlaf eines weiteren Angreifers in den Tiefen Gewölben (`SleepFurtherAttacker`), beide mit Ausnahme von Dualcast, das in die Wiederbelebung geht („Zustand von Spontaneität“), Reinigung, Provokation |
 | **aus (Vorgabe)** | `CustomRotation.GCD`, Zweig nach `DefenseSingleGCD`, vor `GeneralGCD` | zusätzlich `MoveForwardGCD`, **die gesamte Heilung** und die Flächen- und Einzelziel-Verteidigung |
 
 Mit der Vorgabe steht die Wiederbelebung hinter jeder Heilung, außer Spontaneität läuft schon für sie
@@ -316,6 +316,9 @@ länger liegen (Vercure, dann ein hartgewirkter Zauber für neues Dualcast), bei
   Beschwörer gilt sie nicht: Swiftcast kommt erst nach seiner Abklingzeit wieder.
 - *Heilen als Aufgabe:* Verlangt ein Gegner oder eine Figur Heilung bis zu einer Frist und schaffen es die Heiler nicht
   (Konzept 07, A516), bleibt die Heilung frei; die versäumte Frist trifft die ganze Gruppe.
+- *Schlaf:* Ein Schlaf, der ein gegnerisches Wirken stoppen oder in den Tiefen Gewölben einen weiteren Angreifer
+  ausschalten soll, wartet nach derselben Regel; vor geht er nur, wenn das Wirken nach der gelernten Tabelle ein Mitglied
+  in die kritische Klasse brächte (Konzept 08, „Ein gegnerisches Wirken stoppen“, „Dualcast und ein Toter“).
 - *Heilbefehl:* Drückt der Spieler selbst eine Heilung, geht sie. Die vier Heiler führen ihre eigene Sperre mit eigener
   Option (`SwiftRaisePending`).
 - *Verworfen:* die Sperre in jede Rotation schreiben; sie fehlte dann in den fremden Rotationen beider Jobs und in jeder

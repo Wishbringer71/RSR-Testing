@@ -28,23 +28,6 @@ Code-Review; was diese finden, kommt wieder hierher und in dieselbe Reihenfolge,
 
 ## Defekte
 
-### Gruppenminderung der Fernkämpfer vor einem Einzeltreffer · N
-Troubadour, Tactician und Shield Samba gehen auch vor einem Einzeltreffer hinaus, der die Einzelabwehr öffnet, und
-fehlen dann 90 bis 120 s lang beim nächsten Raidwide. Sein Kriterium für Mittel, die am Raidwide allen und am
-Tankbuster nur dem Getroffenen helfen, greift nur bei den Gegner-Debuffs.
-Ort: `DefenseSingleAbility` von Barde, Maschinist und Tänzer; `CustomRotation.KeepsEnemyDebuffForRaidwide`.
-Nächster Schritt: am Code messen, wann die Einzelabwehr eines Fernkämpfers öffnet; dann die Regel „halten für den
-Raidwide, wenn der Getroffene gedeckt ist“ im Loop auf jede Gruppenminderung heben oder die Ausnahme begründen.
-Konzept 08, „Gegner-Debuffs am Tankbuster und am Raidwide“.
-
-### Rotmagier: der Stopp verbraucht Dualcast, während ein Mitglied tot ist · N
-Läuft Dualcast, liegt ein Mitglied tot und wirkt ein Gegner etwas Stoppenswertes, geht der Sofortzauber nach
-Konzept 08 in den Schlaf; die Wiederbelebung wartet dann zwei GCDs. Konzept 11 hält Dualcast für die Wiederbelebung.
-Ort: `CustomRotation.StopEnemyCast` (Zeitrechnung unter Dualcast), Wiederbelebung.
-Nächster Schritt: am Code messen, was heute geschieht; dann im Loop entscheiden und beide Konzepte auf einen Stand
-bringen.
-Konzept 08, „Ein gegnerisches Wirken stoppen“; Konzept 11.
-
 ### Große Heilwerkzeuge: Serien- und Gefahrenregel hinter einer Beschränkung, die ab Werk aus ist · N
 Glockenspiel, Makrokosmos, Panhaima und Seraphenlehre gehen nach Konzept 08 nur mit eingeschalteter Beschränkung auf
 Mehrfach-Sammelmarker in eine gelernte Serie und vor einen gefährlichen Treffer; die Beschränkung steht ab Werk aus.

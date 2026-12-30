@@ -23,6 +23,47 @@ namespace RotationSolver.Engine.State;
 
 internal static partial class DataCenter
 {
+	/// <summary>
+	/// Whether the cast of <paramref name="enemy"/> is measured and would leave a living member it reaches at or below the line
+	/// of the critical class: his forecast effective health less what the area table or the table of aimed hits gives for it
+	/// under the mitigation standing. False for a cast without a figure; it is a detection, and the reader decides (concept 08,
+	/// "Ein gegnerisches Wirken stoppen", A1605).
+	/// </summary>
+	internal static bool CastLeavesMemberNearDeath(IBattleChara enemy)
+	{
+		var actionId = enemy.CastActionId;
+		if (actionId == 0)
+		{
+			return false;
+		}
+
+		var toParty = 0f;
+		var onParty = enemy.CastAreaReachesParty() && AreaShareNow(actionId, enemy, out toParty);
+		var line = Service.Config.HealthForDyingTanks;
+		foreach (var member in PartyMembers)
+		{
+			if (member == null || member.IsDead || member.MaxHp == 0 || !member.IsUnprotectedForHealing())
+			{
+				continue;
+			}
+
+			var share = onParty ? toParty : 0f;
+			if (enemy.CastTargetObjectId == member.GameObjectId)
+			{
+				share = Math.Max(share, member.IsJobCategory(JobRole.Tank)
+					? TankbusterTable.PredictedShare(actionId, member, enemy, enemy.TotalCastTime - enemy.CurrentCastTime)
+					: TankbusterTable.PredictedAimedShare(actionId, member, enemy));
+			}
+
+			if (share > 0f && (member.GetForecastEffectiveHp() / (float)member.MaxHp) - share <= line)
+			{
+				return true;
+			}
+		}
+
+		return false;
+	}
+
 	private static readonly FrameCached<float> _areaDefenseOpenFor = new(FindAreaDefenseOpenFor);
 	private static readonly FrameCached<float> _singleDefenseOpenFor = new(FindSingleDefenseOpenFor);
 

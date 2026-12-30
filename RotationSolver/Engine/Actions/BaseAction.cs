@@ -310,12 +310,12 @@ public partial class BaseAction : IBaseAction
 			return ActionTracer.Reject(this, "NoTankbusterHereNeedsIt");
 		}
 
-		// In the single defence, a debuff on the enemy waits for the raidwide announced beyond it while whoever the tankbuster
-		// strikes is covered without it. The tankbuster plan answers the same question with its own figures, and what it
-		// spends goes (concept 08, "Gegner-Debuffs am Tankbuster und am Raidwide", A1319).
+		// In the single defence, what helps every member at a raidwide - a debuff on the enemy, a mitigation around the player -
+		// waits for the one announced beyond it while whoever the tankbuster strikes is covered without it. The tankbuster plan answers the same question with its own figures, and what it
+		// spends goes (concept 08, "Gegner-Debuffs am Tankbuster und am Raidwide", A1319, A1604).
 		if (IBaseAction.SelfProtectionHitsMe != null && !IBaseAction.ForceEnable && !IBaseAction.AreaDefenceRunning
 			&& !IBaseAction.HealPathRunning && !IBaseAction.CommandedDefenceRunning
-			&& IBaseAction.AllowedDefenceOnSelf?.Contains(ID) != true && CustomRotation.KeepsEnemyDebuffForRaidwide(this))
+			&& IBaseAction.AllowedDefenceOnSelf?.Contains(ID) != true && CustomRotation.KeepsPartyHelpForRaidwide(this))
 		{
 			return ActionTracer.Reject(this, "KeptForTheRaidwide");
 		}

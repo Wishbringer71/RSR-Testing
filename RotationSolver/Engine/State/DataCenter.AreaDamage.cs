@@ -419,29 +419,6 @@ internal static partial class DataCenter
 	}
 
 	/// <summary>
-	/// What the one tankbuster aimed at <paramref name="member"/> takes and leaves him, by the tankbuster table, as shares
-	/// of his maximum HP: <paramref name="share"/> under the mitigation that still stands at the hit
-	/// (<see cref="TankbusterTable.PredictedShare"/>), <paramref name="left"/> his HP now plus the barriers that still
-	/// stand then, less that share. <paramref name="actionId"/> names the hit. False when this cannot be said: nothing or
-	/// more than one tankbuster aimed at him, a hit the table has not measured, a marker with neither a cast nor a learned
-	/// hit, a BossModReborn prediction on him, or a member who is not a tank - the table rates hits on tanks (A312).
-	/// </summary>
-	/// <remarks>
-	/// Recognition, the footing of the tankbuster plan (concept 09, "Die Rechnung"): the highest measured sum of a cast's
-	/// hits, HP now, only what stands until its last hit - the cast's rest plus one GCD plus the series' span -, no heal
-	/// that might come. The hit is a cast at him, a
-	/// tankbuster cast at no other member while a marker stands on him, or with a marker and no such cast the hit learned
-	/// after the same marker in this area (<see cref="TankbusterMarkerWatch.LearnedHitOn"/>), counted without what lies
-	/// on an enemy, as the plan counts it. For help from others: whether it is called for is the reader's question (A373).
-	/// </remarks>
-	/// <summary>
-	/// Whether an enemy casts a measured hit at <paramref name="member"/>, a member who is no tank, within the flag's landing
-	/// window (<see cref="IsHostileCastingBase"/>), and what it takes and leaves him: the share of his maximum HP the table
-	/// of aimed hits forecasts under the mitigation standing now, and his forecast effective health less that share. The
-	/// largest such cast counts (concept 13, "Auf einen Nicht-Tank gezielt", A540). Detection only: whether it calls for
-	/// a defence is <see cref="TankbusterHelp.AimedHitCallsForDefence"/>'s question.
-	/// </summary>
-	/// <summary>
 	/// The area table's figure for <paramref name="actionId"/>, zero when it has none: for the danger an enemy announces
 	/// (<see cref="EnemyDanger"/>), a reader that only protects - a higher figure makes the caster more urgent, and none
 	/// leaves it as it was (concept 13, "Stufe 2", A541).
@@ -451,6 +428,13 @@ internal static partial class DataCenter
 		return OtherConfiguration.HostileCastingAreaPotential.TryGetValue(actionId, out var share) ? share : 0f;
 	}
 
+	/// <summary>
+	/// Whether an enemy casts a measured hit at <paramref name="member"/>, a member who is no tank, within the flag's landing
+	/// window (<see cref="IsHostileCastingBase"/>), and what it takes and leaves him: the share of his maximum HP the table
+	/// of aimed hits forecasts under the mitigation standing now, and his forecast effective health less that share. The
+	/// largest such cast counts (concept 13, "Auf einen Nicht-Tank gezielt", A540). Detection only: whether it calls for
+	/// a defence is <see cref="TankbusterHelp.AimedHitCallsForDefence"/>'s question.
+	/// </summary>
 	internal static bool AimedHitLeaves(IBattleChara member, out uint actionId, out float share, out float left,
 		out IBattleChara? caster)
 	{

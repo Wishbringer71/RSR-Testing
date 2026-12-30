@@ -36,8 +36,8 @@ public partial class CustomRotation
 			return false;
 		}
 
-		// Swiftcast stays for raises, and a stop under it would spend it. Dualcast and Triplecast are
-		// spent on whatever spell comes next, so a stop may take them.
+		// Swiftcast stays for raises, and a stop under it would spend it. Triplecast is spent on whatever spell comes next, so a
+		// stop may take it, and Dualcast too unless a raise takes it now (below).
 		if (StatusHelper.PlayerHasStatus(true, StatusID.Swiftcast))
 		{
 			SleepInterruptWatch.NoteLapse(null, "Swiftcast stands, kept for a raise");
@@ -82,8 +82,17 @@ public partial class CustomRotation
 		// What a sleep needs of the enemy's cast: its own cast and the GCD still running, the time to its effect, and
 		// what has to be left of the cast when it lands, learned from sleeps that came too late.
 		var needed = sleep.Info.NeededStatusMargin + lag + SleepInterruptWatch.LandingMargin;
+		var raiseTakesDualcast = RunningSwiftHeldForRaise(false);
 		foreach (var (enemy, left) in casts)
 		{
+			// The raise goes first, unless the cast would take a second member to the line of the critical class (concept 08,
+			// "Ein gegnerisches Wirken stoppen", A1605).
+			if (raiseTakesDualcast && !DataCenter.CastLeavesMemberNearDeath(enemy))
+			{
+				SleepInterruptWatch.NoteLapse(enemy, "Dualcast goes to the raise first");
+				continue;
+			}
+
 			if (StopEnemyCastByJob(enemy, left, lag, out act))
 			{
 				SleepInterruptWatch.NoteLapse(null, $"the job's own stopper went instead, at {enemy.Name.TextValue} ({act?.Name})");
@@ -131,7 +140,8 @@ public partial class CustomRotation
 	/// Concept 23, "Tiefe Gewölbe: Gegnerkontrolle" (A834, A836): in a deep dungeon, a healer or caster whose party two
 	/// or more awake enemies attack puts one that is not fought (the player's target, a party tank's) to sleep - not
 	/// one about to die, not one taking damage over time, not one a sleep cannot reach - so the player fights one at a
-	/// time. Not while a party member is about to die (a healer's GCD is theirs) or Swiftcast stands (kept for raises).
+	/// time. Not while a party member is about to die (a healer's GCD is theirs), Swiftcast stands (kept for raises) or a
+	/// raise takes the Dualcast running (A1605).
 	/// The sleeper is spared by RSR's areas and attacked last; whether its kind sleeps is learned by
 	/// SleepInterruptWatch from the game's answer.
 	/// </summary>
@@ -140,7 +150,7 @@ public partial class CustomRotation
 		act = null;
 		var role = DataCenter.Role;
 		if (!DeepDungeonCrowd.Enabled || !DataCenter.InCombat || role is not (JobRole.Healer or JobRole.RangedMagical)
-			|| Player == null || StatusHelper.PlayerHasStatus(true, StatusID.Swiftcast))
+			|| Player == null || StatusHelper.PlayerHasStatus(true, StatusID.Swiftcast) || RunningSwiftHeldForRaise(false))
 		{
 			return false;
 		}

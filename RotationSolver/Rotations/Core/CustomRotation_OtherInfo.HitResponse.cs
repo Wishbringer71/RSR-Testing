@@ -156,14 +156,14 @@ public partial class CustomRotation
 					continue;
 				}
 
-				return DebuffDurationOfAction(actionId);
+				return EffectDurationOfAction(actionId);
 			}
 		}
 
 		return 0f;
 	}
 
-	private static float DebuffDurationOfAction(uint actionId)
+	private static float EffectDurationOfAction(uint actionId)
 	{
 		var seconds = DefensiveValues.DurationOf(actionId);
 		return seconds > 0f

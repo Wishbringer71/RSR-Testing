@@ -411,7 +411,7 @@ dort mit Flächen ziehen will, schaltet die Option ab.
   nicht bekämpft wird (nicht das Ziel des Spielers, nicht das Ziel eines Tanks der Gruppe; als Ziel des Spielers zählt
   nicht, was RSR selbst für den Schlaf anvisierte, Konzept 08, „Das Ziel des Schlafs“), nicht stirbt (`IsDying`), keinen
   Schaden über Zeit trägt (der nächste Tick weckte ihn) und schlafen kann (`CanStillBeSlept`) – nicht, solange ein
-  Gruppenmitglied in der kritischen Klasse ist (Heiler), und nicht unter Swiftcast (seine Regel: für die
+  Gruppenmitglied in der kritischen Klasse ist (Heiler), und nicht unter Swiftcast oder unter einem Dualcast, das jetzt in eine Wiederbelebung geht (Konzept 11, „Zustand von Spontaneität“; für Swiftcast seine Regel: für die
   Wiederbelebung). Von mehreren schläft der mit den meisten LP zuerst – der Gegner, der am längsten gegen die Gruppe
   stünde; bei Gleichstand der mit der kleineren Id. Grund für die zweite Stufe: Gegner einer Art erscheinen mit gleichen
   LP, und die Reihenfolge der Gegnerliste wechselt von Frame zu Frame; ohne feste Reihenfolge spränge die Wahl je Frame

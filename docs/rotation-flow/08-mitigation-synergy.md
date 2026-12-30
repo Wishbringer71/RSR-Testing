@@ -1301,13 +1301,15 @@ früh – dieselbe Richtung wie eine feste Grenze von 0,6 s, nur kürzer.
 
 ### Gegner-Debuffs am Tankbuster und am Raidwide
 
-**Geltender Stand (A244, A1319):** Wer einen Debuff trägt, der den Schaden des Gegners mindert – Reflexion, Zermürben,
-Stumpfsinn, Zerlegen –, hält ihn in der Einzelabwehr zurück, wenn alle drei Bedingungen gelten:
-- BossModReborn sagt einen Raidwide an, der nach dem Ende des Debuffs und vor seiner neuen Bereitschaft landet;
-- jedes Mitglied, auf das ein Tankbuster zielt, ist gedeckt, und mindestens eines ist es;
+**Geltender Stand (A244, A1319, A1604):** Ein Mittel, das am Raidwide jedem Mitglied hilft und am Tankbuster nur dem
+Getroffenen, bleibt in der Einzelabwehr zurück, wenn alle drei Bedingungen gelten. Das sind die Debuffs, die den Schaden des
+Gegners mindern – Reflexion, Zermürben, Stumpfsinn, Zerlegen –, und jede Gruppenminderung um den Spieler, die eine
+Einzelabwehr benutzt: Troubadour, Tactician, Shield Samba, Kerachole, Holos, Panhaima.
+- BossModReborn sagt einen Raidwide an, der nach dem Ende der Wirkung und vor der neuen Bereitschaft landet;
+- jedes Mitglied, auf das ein Tankbuster zielt, ist ohne das Mittel gedeckt, und mindestens eines ist es;
 - weder der Spieler noch ein Tank steht in Gefährdungsklasse 1.
 
-*Gedeckt* heißt nach seinem Kriterium: ohne den Debuff nicht in ernster Bedrängnis.
+*Gedeckt* heißt nach seinem Kriterium: ohne das Mittel nicht in ernster Bedrängnis.
 - *Gemessener Treffer* (Tankbuster-Tabelle, beim Nicht-Tank die Zieltreffer-Tabelle; in dieser Spielversion bestätigt):
   Mit LP, stehender Barriere und Minderung bleibt er nach dem Treffer über der Linie der kritischen Klasse. Das gilt für
   jede Rolle und wägt die Barriere eines Schadensausteilers gegen die Größe des Treffers. Fällt er auf die Linie oder
@@ -1318,8 +1320,8 @@ Stumpfsinn, Zerlegen –, hält ihn in der Einzelabwehr zurück, wenn alle drei 
   weil auf ihm nur ein Marker ohne gelernten Treffer liegt, gilt er als nicht gedeckt. Ein Schadensausteiler oder Heiler
   ist es ohne Messung nie: Seine Deckung ist kleiner, und seine LP sind es auch.
 
-In jeder anderen Lage fällt der Debuff wie ohne diese Regel. Sie sitzt an einer Stelle für alle Rollen und Rotationen
-(`CustomRotation.KeepsEnemyDebuffForRaidwide`, gefragt in `BaseAction.CanUse`). Frei bleibt, was der Spieler befiehlt,
+In jeder anderen Lage fällt das Mittel wie ohne diese Regel. Sie sitzt an einer Stelle für alle Rollen und Rotationen
+(`CustomRotation.KeepsPartyHelpForRaidwide`, gefragt in `BaseAction.CanUse`). Frei bleibt, was der Spieler befiehlt,
 was der Tankbuster-Plan ausgibt, und die Flächenabwehr.
 
 **Seine Angaben (01.10.2026):**
@@ -1400,8 +1402,17 @@ eines Tankbusters je Spielversion; danach entscheidet der gemessene Wert.
   (A272; Konzept 13, „Wen ein gelisteter Flächencast erreicht“).
 - *Andere Spieler:* Ein zweiter Tank kann den Raidwide mit seiner Reflexion decken. Das ist Verhalten eines anderen
   Spielers, kein tragender Grund.
-- *Zermürben, Stumpfsinn und Zerlegen:* Die Einzelabwehr eines Schadensausteilers öffnet für einen Treffer auf ihn selbst.
-  Gehalten wird dort nur nach gemessenem Treffer; ungemessen geht der Debuff wie ohne die Regel an den Treffer.
+- *Mittel der Schadensausteiler:* Ihre Einzelabwehr öffnet für einen Treffer auf sie selbst: gezielt gewirkt, von BossModReborn
+  ihnen zugeschrieben oder angesagt, während kein Tank lebt; dazu für jeden Angriff ohne lebenden Heiler. Gehalten wird nur nach
+  gemessenem Treffer. Ungemessen geht das Mittel an den Treffer, ohne Heiler und ohne Tankbuster immer.
+- *Gruppenminderung der Fernkämpfer (A1604):* Ein Barde steht bei 100 % und nimmt einen gemessenen Treffer von 40 %; 60 s später
+  ist ein Raidwide angesagt. Troubadour am Treffer spart ihm 6 % (15 % von 40) und fehlt am Raidwide jedem der acht Mitglieder mit
+  15 %. Gehalten steht er danach bei 60 statt 66 %. *Gegenthese:* Der Raidwide bleibt aus, weil der Boss vorher fällt oder die
+  Phase wechselt: Dann fehlten 6 % an einem Treffer, den er überlebt. *Schwäche:* Ohne Modul ist kein Raidwide angesagt, und das
+  Mittel geht an den Treffer – es ist dort das einzige, das er hat.
+- *Kerachole, Holos, Panhaima (A1604):* Der Weise gibt sie in der Einzelabwehr auch für den Tank aus. Trägt der Tank seine große
+  Minderung, warten sie nach derselben Regel. Kerachole liegt 15 s und ist nach 30 s zurück; gehalten wird es also nur für einen
+  Raidwide in 15 bis 30 s.
 
 **Belege aus seinen Protokollen vom 01.10.2026:** Krieger, Restaurierter Löwe. Tankbuster kamen etwa alle 61 s und
 trafen ihn mit 30–47 % unter einer großen Minderung, mit 85 % ohne (85 % unter 40 % Minderung wären 51 %; es wirkten
@@ -2162,9 +2173,27 @@ Reinigung, Herausforderung, Wiederbelebung und Heilung. Unter mehreren das Wirke
 
 „Die Zeit reicht" heißt für beide: Vom Wirken ist mehr übrig als die eigene Wirkzeit (null unter Dualcast oder
 Triplecast), der laufende GCD, die gemessene Zeit vom Ende des eigenen Wirkens bis zur Wirkung (vor der ersten Messung
-die Laufzeit einer Anfrage) und der gelernte Rest beim Eintreffen. Nicht unter Swiftcast. Beim Heiler nicht, solange ein
+die Laufzeit einer Anfrage) und der gelernte Rest beim Eintreffen. Nicht unter Swiftcast. Nicht unter Dualcast, wenn es
+jetzt in eine Wiederbelebung geht („Dualcast und ein Toter“). Beim Heiler nicht, solange ein
 Mitglied in der kritischen Klasse steht. Nicht, wenn die Flächenaktion einen Gegner träfe, der noch nicht kämpft,
 solange die Zugsperre gilt („Mechanik“, Punkt „Ziehen“).
+
+**Dualcast und ein Toter (A1605):** Läuft beim Rotmagier Dualcast und ginge es jetzt in Verraise (Konzept 11, „Zustand von
+Spontaneität“), wartet der Schlaf, und die Wiederbelebung geht zuerst; dasselbe gilt für den Schlaf eines weiteren Angreifers
+in den Tiefen Gewölben. *Ausnahme:* Das Wirken brächte nach der gelernten Tabelle ein lebendes Mitglied unter die Linie der
+kritischen Klasse (`DataCenter.CastLeavesMemberNearDeath`); dann geht der Schlaf vor, denn ein zweiter Toter kostet mehr als
+zwei GCDs Verzug beim ersten.
+- *Im Kampf:* Ein Schadensausteiler liegt, Dualcast läuft, ein Begleiter des Bosses beginnt eine Fläche von 5 s, gemessen mit
+  25 %. Mit dem Schlaf zuerst stünde der Tote zwei GCDs später auf (Schlaf, dann ein Zauber mit Wirkzeit für neues Dualcast).
+  Mit Verraise zuerst bleiben 2,5 s vom Wirken; der Schlaf mit Wirkzeit kommt zu spät, und die Gruppe nimmt 25 %, die der
+  Heiler ausgleicht. Wirkt der Gegner länger, geht der Schlaf im GCD danach.
+- *Optionen:* den Stopp immer vorziehen (ein kleiner Treffer weniger gegen fünf Sekunden ohne Mitglied); die Wiederbelebung
+  immer vorziehen (verworfen: ein gemessener Treffer, der tötet, legt den zweiten dazu); nach der Gefahr trennen (gebaut).
+- *Schwäche:* Ein nicht gemessenes Wirken gilt nicht als Gefahr; ein erstes tödliches Wirken eines Nicht-Bosses trifft dann.
+  Der Tote ist gewiss, der tödliche Treffer eines Begleiters selten; nach der ersten Landung entscheidet der Wert.
+- *Falsifikation:* Kein Defekt, weil Verraise ohnehin vorginge? Der Stopp steht im GCD-Pfad vor jeder Wiederbelebung.
+  Falsch, weil Verraise dann doch nicht kommt? Gefragt wird die Rotation selbst: Hält sie im Burst die Wiederbelebung
+  zurück, bleibt der Stopp frei. Nichts ändert sich? Nur, wenn kein Rotmagier lebt oder niemand liegt.
 
 **Nahkämpfer und Tank (A996):** Stolperfalle (Abklingzeit 40 s, Nahkampfreichweite) im Fähigkeitenpfad gleich nach der
 Unterbrechung und vor jedem Angriff (`CustomRotation.Ability`, `StopEnemyCastByStun`), unter derselben Option. An
@@ -2455,7 +2484,7 @@ dienen ihr ebenso wie Reflexion, The Blackest Night und die übrigen Minderungen
 |---|---|
 | Drosselung **auf der Gegnerseite** — Slow, Reflexion, Feint, Stumpfsinn, Dismantle | `HostileOutputPercent`, je Satz aus dem Wirktext belegt |
 | Minderung **auf der eigenen Seite**, gruppenweit — Sacred Soil, Temperance, Troubadour | `GetCurrentMitigationPercent`, aber für einen **einzelnen bevorstehenden Treffer** gebaut, mit Magisch/Physisch-Heuristik, nicht für den Dauerstrom |
-| Minderung **des Tanks persönlich** — Rampart, Bollwerk, Sentinel, Schattenwand, Vengeance | **nicht als Satz gemessen.** `StatusHelper.RampartStatus` führt die Ids und dient als Doppelbelegungssperre (`StatusProvide`) und als Ja/Nein-Prüfung „gedeckt“ (`HasMajorMitigation`, `KeepsEnemyDebuffForRaidwide`) — nie zur Messung |
+| Minderung **des Tanks persönlich** — Rampart, Bollwerk, Sentinel, Schattenwand, Vengeance | **nicht als Satz gemessen.** `StatusHelper.RampartStatus` führt die Ids und dient als Doppelbelegungssperre (`StatusProvide`) und als Ja/Nein-Prüfung „gedeckt“ (`HasMajorMitigation`, `KeepsPartyHelpForRaidwide`) — nie zur Messung |
 | Die Sätze dieser Minderungen | **liegen vor**, aus den Wirktexten erzeugt (`DefensiveValues.g.cs`); die Ratenrechnung braucht sie nicht, weil der beobachtete Verlauf netto ist („Was ein beobachteter Verlauf leistet“) |
 
 **Der Anspruch ist aus Laufzeitbeobachtung erfüllt, ohne einen gesetzten Grenzwert – außer im Auftakt eines Pulls ohne
