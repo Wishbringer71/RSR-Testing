@@ -47,6 +47,12 @@
       "requirements": "077860e086afcf0c"
     }
   ],
+  "docs/rotation-flow/09-tank-selfprotection.md": [
+    {
+      "date": "2026-12-30",
+      "requirements": "c2f17bc8ce126054"
+    }
+  ],
   "docs/rotation-flow/13-aoe-damage-classification.md": [
     {
       "date": "2026-11-14",

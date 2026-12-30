@@ -27,7 +27,11 @@ internal static class PositionalMove
 		+ "\"BossMod.Autorotation.MiscAI.NormalMovement\":[{\"Track\":\"Destination\",\"Option\":\"Pathfind\"}],"
 		+ "\"" + PositionalModule + "\":[{\"Track\":\"EdgeBuffer\",\"Option\":\"Small\"}]}}";
 
-	// The buffer of "Small" and one cell of BossMod's map (ArenaBounds, 0.5 y): where the last step into the other side ends.
+	// How far inside the side "Small" ends the step.
+	private const float EdgeBuffer = 0.5f;
+
+	// The buffer and one cell of BossMod's map, as wide as the buffer (ArenaBounds): where the last step into the other side
+	// ends.
 	private const float EdgeReach = 1f;
 
 	private static bool _created, _refused, _active, _leftoverChecked;
@@ -46,6 +50,9 @@ internal static class PositionalMove
 	private static Vector3? _closedAt;
 	private static DateTime _closedTime;
 	private static bool _ownKeys;
+
+	// How far he came from the place the window opened at.
+	private static float _walked;
 
 	// The window that ended with its GCD pressed, judged when the game's answer arrives (PositionalWatch.Landed).
 	private static uint _judgeAction;
@@ -211,7 +218,7 @@ internal static class PositionalMove
 			: GazeWatch.AnyPending() ? "a gaze is due"
 			: FacingHold.Pending() ? "a forced march is due"
 			: BossModMove.ForeignPreset() is { } other ? $"your BossMod preset {other} is active"
-			: TooFar(target, player, side);
+			: TooFar(target, player, side, keep);
 		if (why.Length > 0)
 		{
 			TraceWhyNot(why);
@@ -222,8 +229,10 @@ internal static class PositionalMove
 	}
 
 	// Concept 02, "Höchstweg" and "Ohne laufendes BossMod-Modul" (A1432): the edge of the needed side is the nearest one, or
-	// the player would be led around the target; without a module BossMod's map only knows areas with a cast bar.
-	private static string TooFar(IBattleChara target, IGameObject player, EnemyPositional side)
+	// the player would be led around the target; without a module BossMod's map only knows areas with a cast bar. "Nur ein
+	// Schritt, der ankommt" (A1613): a step that is not over when RSR decides on True North, or when the server last hears
+	// of the place before the GCD, moves the player for nothing; a step that runs already is not taken back.
+	private static string TooFar(IBattleChara target, IGameObject player, EnemyPositional side, bool keep)
 	{
 		if (PositionalWatch.MarginTo(target, side) is not { } margin || margin >= 0f)
 		{
@@ -236,8 +245,14 @@ internal static class PositionalMove
 		}
 
 		var toEdge = Flat(player.Position - target.Position) * MathF.Sin(-margin);
-		return DataCenter.BMRHasActiveModule || toEdge <= EdgeReach ? string.Empty
-			: "no BossMod module runs and you do not stand at the edge";
+		if (!DataCenter.BMRHasActiveModule && toEdge > EdgeReach)
+		{
+			return "no BossMod module runs and you do not stand at the edge";
+		}
+
+		var due = MathF.Max(PositionalWatch.ReportStep, CustomRotation.TrueNorthDue);
+		return !keep && KillOrder.OwnSpeed is > 0f and var speed && (toEdge + EdgeBuffer) / speed > DataCenter.DefaultGCDRemain - due
+			? "the step would come too late for the GCD" : string.Empty;
 	}
 
 	private static bool TurnsWithPlayer(IBattleChara target, IGameObject player)
@@ -298,6 +313,7 @@ internal static class PositionalMove
 
 		_active = false;
 		(_closedAt, _closedTime, _ownKeys) = (Player.Object?.Position, DateTime.Now, false);
+		_walked = _closedAt is { } at ? Flat(at - _windowFrom) : 0f;
 		BossModMove.Clear(PresetName, "positional move");
 
 		// Pressed: the next GCD is another one now; its answer judges the move.
@@ -325,7 +341,7 @@ internal static class PositionalMove
 		else if ((DateTime.Now - _closedTime).TotalSeconds >= PositionalWatch.ReportStep)
 		{
 			_closedAt = null;
-			DefenseTrace.Line($"positional move: {Flat(player.Position - from):F1} y further after the window, your own keys {(_ownKeys ? "yes" : "no")}");
+			DefenseTrace.Line($"positional move: {Flat(player.Position - from):F1} y further after the window, your own keys {(_ownKeys ? "yes" : "no")}, {_walked:F1} y in it");
 		}
 	}
 

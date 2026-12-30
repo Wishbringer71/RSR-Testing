@@ -44522,6 +44522,21 @@ Umfang: 52 Quellen gemessen, 8 bewegt, 43 unverändert, 1 nicht erreichbar (`Lan
   (`swap-back-vulnerable-holder`, `invulnerability-unmeasured-vulnerable`).
 - *Prüfgrad:* Wirkkette am Code, Compile; im Spiel nicht beobachtet.
 
+### A1613 · Positionsbewegung: nur ein Schritt, der vor True North oder dem GCD ankommt (30.12.2026)
+
+*Auftrag:* offene Arbeit „Positionsbewegung: Höchstweg als Winkel, vier von sechs Schritten ohne Treffer“. *Gemessen* (Spur 25.12.2026, Schnitter,
+Build mit A1432): acht Fenster; fünf GCDs ohne True North nach 1,8 bis 2,5 s, alle fünf Treffer (16,1, 35,1, 29,0, 35,2, 22,1° tief); eines öffnete 0,1 s vor
+dem GCD und blieb 8,6° außerhalb; eines kam in 1,3 s nur 5° voran, dann ging True North; eines endete nach 1,5 s ohne GCD. Kein Treffer eines Gegners im
+Fenster, höchstens 0,3 y Nachlauf, keine Zeile „stopped“. Die Fehlschläge der Spur vom 22.12. bei 90 und 115° schließt der Höchstweg seit A1432 aus.
+*Vorgabe, gelesen in A819 und A926:* „minimalste bewegungen in die richtige position“. *Optionen:* nur an der Kante (1 y auch mit Modul: aus der Mitte
+der Flanke käme er nie hin, von den fünf Treffern oben begannen mindestens zwei gut 20° neben der Kante); feste Strecke (hängt an der Größe des Gegners); Winkel allein (wächst mit dem Abstand);
+Winkel und Ankunftszeit – gewählt. *Regel:* Das Fenster öffnet nur, wenn Strecke bis 0,5 y hinter die Grenze durch gemessene Laufgeschwindigkeit in die Zeit passt,
+die bis zur Entscheidung über True North (mit Ladung, 1,35 s vor dem GCD) oder bis einen Meldetakt vor dem GCD bleibt. Jeder Schritt, der damit entfällt, hätte
+nichts gebracht: True North ginge ohnehin, oder der GCD verfehlte im Laufen. *Falsifikation:* kein Defekt – widerlegt am Fenster 0,1 s vor dem GCD; Option falsch –
+ein ausgelassener Schritt stünde für den folgenden GCD bereit: der öffnet mit seinem eigenen Fenster; nichts ändert sich – die Laufgeschwindigkeit fehlt (dann gilt nur der Winkel).
+*Geblieben:* Warum er am 22.12. bei 27° nicht ankam und am 25.12. in 1,3 s nur 5° vorankam, sagen die Spuren nicht; die Zeile nach dem Fenster nennt jetzt die
+Strecke im Fenster (nahe 0: BossMod hielt ihn an). *Prüfgrad:* Spur, Compile, Prüfskripte. *Vorhersage:* `positional-step-arrives`.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

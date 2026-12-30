@@ -30,15 +30,6 @@ Code-Review; was diese finden, kommt wieder hierher und in dieselbe Reihenfolge,
 
 ## Offene Arbeit
 
-### Positionsbewegung: Höchstweg als Winkel, vier von sechs Schritten ohne Treffer · N
-Seine Ausnahme ist das Zittern an der Kante; die Regel erlaubt mit Modul eine Achteldrehung, deren Weg mit dem Abstand
-wächst (3,5 y bei 5 y, 7,1 y bei 10 y). Gemessen kamen in sechs Fenstern zwei Schritte an; der Fehlschlag um 4° und der
-um 27° in 1,8 s sind unerklärt, und ein Verfehlen im Gehen zählt nicht als Fehlschlag.
-Ort: Fenster der Positionsbewegung (Konzept 02, P1 und P6), Selbstkontrolle.
-Nächster Schritt: sein Wortlaut in der Kommentierung lesen, den Höchstweg als Strecke fassen, die Spur auf die vier
-Fehlschläge auswerten; was über das Zittern hinausgeht, im Loop bis zur Vorlage führen.
-Konzept 02, „Positionals: wo stehen, wer bewegt, wann True North“.
-
 ### Bewegung über BossMods KI-Einstellungen · N
 Mit der nächsten Fassung von BossModReborn gibt es keine Voreinstellungen mehr. Die Bewegung in die Seite bleibt dann aus, und zur Heilung
 eines tödlichen Zählers führt BossMod nur mit eingeschalteter KI.

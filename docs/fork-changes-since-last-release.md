@@ -35,6 +35,8 @@ What this release changes in the fight. For the whole distance from upstream, se
   up to seven minutes. While the co-tank carries none, it still waits.
 - **A ready invulnerability takes the second tankbuster under a vulnerability.** RSR does not swap while it is ready; now it
   also uses it when the last tankbuster still leaves you vulnerable and this one was never measured under that.
+- **BossMod walks you into a positional's side only when you get there in time.** The step starts only when it fits before RSR
+  decides on True North, or before the weaponskill without a charge. A later one moved you for nothing.
 
 ## Rotations
 - **Red Mage: Dualcast raises before it sleeps.** With a member down, Sleep on an enemy's cast or on a further attacker in a

@@ -5879,6 +5879,16 @@
    "status": "exception",
    "loop": "A1603",
    "reason": "The capacity of the Ninki gauge, a constant of the game; the threshold itself follows from the next weaponskill's tooltip."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/PositionalMove.cs",
+   "code": "private const float EdgeBuffer = 0.5f;",
+   "values": [
+    "0.5"
+   ],
+   "status": "exception",
+   "loop": "A1613",
+   "reason": "The width of BossMod's option \"Small\" (GoToPositional, 0.5 y), which RSR's preset names; BossMod does not report it."
   }
  ]
 }

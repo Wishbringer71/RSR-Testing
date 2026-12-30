@@ -775,10 +775,17 @@ Bewegungsmodul“). Seine Vorgabe dazu: minimale Bewegung in die richtige Stellu
 - *Höchstweg (A1432):* Das Fenster öffnet und bleibt nur, solange die Grenze zur gebrauchten Seite höchstens eine
   Achteldrehung um das Ziel entfernt ist, also näher als jede andere Grenze: aus dem Rücken in die Flanke immer, aus der
   Flanke in den Rücken nur aus ihrer hinteren Hälfte. Bei 5 y Abstand sind das höchstens 3,5 y bis zur Grenze und 0,5 y
-  Puffer, bei 6 y/s 0,7 s; der Weg wächst mit dem Abstand zum Ziel (bei 10 y bis 7,1 y), die Grenze ist ein Winkel, keine Strecke
-  (TODO, „Positionsbewegung: Höchstweg als Winkel, vier von sechs Schritten ohne Treffer“). Von vorn oder aus der vorderen Hälfte der Flanke in den Rücken geht er nicht: Das wäre ein Lauf
+  Puffer, bei 6 y/s 0,7 s; der Weg wächst mit dem Abstand zum Ziel (bei 10 y bis 7,1 y), seine Länge begrenzt die nächste
+  Regel. Von vorn oder aus der vorderen Hälfte der Flanke in den Rücken geht er nicht: Das wäre ein Lauf
   um das Ziel (von der Mitte vorn 11,8 y Weg), kein Zittern an der Kante; dort deckt True North, oder der GCD verfehlt.
   Dreht sich das Ziel im Fenster weiter weg, endet es.
+- *Nur ein Schritt, der ankommt:* Das Fenster öffnet nur, wenn er die Strecke bis 0,5 y hinter die Grenze mit seiner
+  gemessenen Laufgeschwindigkeit rechtzeitig schafft: bevor RSR über True North entscheidet (letztes Webfenster vor dem
+  GCD), solange eine Ladung bereit ist, sonst einen Meldetakt vor dem GCD („Wann geurteilt wird“). Ein längerer Weg brächte
+  nichts: Mit Ladung ginge True North, während er noch läuft, und die Ladung wäre trotz des Schritts weg; ohne Ladung
+  verfehlte er im Laufen. Die Regel begrenzt damit auch die Strecke an großen Gegnern: Beim Schnitter (GCD 2,5 s) bleiben
+  mit Ladung rund 1,1 s, beim Mönch mit 1,95 s rund 0,5 s, also 3 y samt Puffer. Ohne bekannte Geschwindigkeit gilt nur
+  die Achteldrehung. Geprüft wird beim Öffnen; ein laufender Schritt wird nicht mehr zurückgenommen.
 - *Ohne laufendes BossMod-Modul des Kampfes (A1432)* öffnet es nur, wo er schon an der Kante steht: höchstens 1 y bis zur
   Grenze, der Puffer und ein Feld der BossMod-Karte (0,5 y), auf dem der vorige Schritt geendet haben kann. So zittert er
   an der Trainingspuppe und in Kämpfen ohne Modul zwischen den Seiten, sobald er sich selbst an die Kante gestellt hat.
@@ -949,7 +956,7 @@ Rückbau von B3: nichts wird gespeichert; ohne die Teile gilt N.
 
 | Gegenthese | Antwort |
 |---|---|
-| E1 Weg unbegrenzt | BossMods Ziel ist die nächste Stelle der Seite; Weg und Ort prüft seine Wegsuche. Weiter als eine Achteldrehung geht er nicht („Was gilt“, „Höchstweg“) |
+| E1 Weg unbegrenzt | BossMods Ziel ist die nächste Stelle der Seite; Weg und Ort prüft seine Wegsuche. Weiter als eine Achteldrehung geht er nicht, und nur einen Schritt, der vor dem GCD ankommt („Was gilt“, „Höchstweg“) |
 | E2 schädlicher Fehlschlag nicht erkannt | Ein Treffer im Fenster, den der Schritt verursacht haben kann, zählt als Fehlschlag (Selbstkontrolle) |
 | E3 Stillstand, Fehlleitung fehlen | BossMods „Special“ und sein Hook decken sie |
 | E4 nur Endpunkt geprüft | BossMods Wegsuche plant über die Karte |
@@ -981,7 +988,7 @@ Rückbau von B3: nichts wird gespeichert; ohne die Teile gilt N.
 
 | # | Vorgabe | prüfbares Kriterium | Ort | Beleg | Messweg |
 |---|---|---|---|---|---|
-| P1 | Minimale Bewegung in die richtige Stellung (15.11., 19.11.) | Ziel ist die nächste Stelle der Seite mit 0,5 y Puffer, höchstens eine Achteldrehung weit; nach dem Fenster keine Bewegung | „Was gilt“, Fenster, Höchstweg | BossMod-Quelltext, Code | „positional move: … pressed …° inside its side, true north no - hit“; „positional move: … y further after the window“ |
+| P1 | Minimale Bewegung in die richtige Stellung (15.11., 19.11.) | Ziel ist die nächste Stelle der Seite mit 0,5 y Puffer, höchstens eine Achteldrehung weit und nur, wenn er vor der Entscheidung über True North oder dem GCD ankommt; nach dem Fenster keine Bewegung | „Was gilt“, Fenster, Höchstweg, „Nur ein Schritt, der ankommt“ | BossMod-Quelltext, Code | „positional move: … pressed …° inside its side, true north no - hit“; „positional move: … y further after the window, …, … y in it“ |
 | P2 | Sicherheit vor Schaden | Weg und Ziel aus BossMods Gefahrenkarte; kein Fenster unter seiner KI oder fremden Voreinstellung | Voraussetzungen | BossMod-Quelltext | „positional move: not now - <Grund>“ mit „BossMod's AI walks you in this fight“ oder „your BossMod preset <Name> is active“ |
 | P3 | Kein Supergau, im Spiel lernen (14.11.) | nach einem Fehlschlag kein Fenster für das Ziel, nach dem zweiten im Gebiet keines | Selbstkontrolle | statisch | „positional move: stopped for this target/area - …“ |
 | P4 | Seine Taste geht vor (Spielweise) | Eingabe von ihm überstimmt BossMods Bewegung | BossMods Hook | BossMod-Quelltext (e124067, `MovementOverride`: Die Richtung des Moduls gilt nur, solange die eigene Eingabe null ist) | nicht nötig: Der Vorrang steht in der einen Bedingung, durch die jede Bewegung des Moduls läuft |
@@ -1005,14 +1012,21 @@ Rückbau von B3: nichts wird gespeichert; ohne die Teile gilt N.
 
 *Gemessen* (Spur vom 22.12.2026, Schnitter): sechs Schritte. In zweien stand er beim Druck in der Seite (15 und 43°
 tief), beide trafen. Bei vieren verfehlte er sie um 4, 27, 90 und 115°; bei den letzten beiden hatte sich das Ziel
-weggedreht, und ein Weg dorthin hätte um den Gegner geführt. Warum er bei 27° in 1,8 s nicht ankam, sagt die Spur nicht;
-die neue Zeile nach dem Fenster nennt seine eigene Taste. Eine Zeile „stopped“ kam nicht vor: Die Abstellung durch fremde
-Treffer ist am Code begründet, nicht beobachtet.
+weggedreht, und ein Weg dorthin hätte um den Gegner geführt; diese Fenster öffnen mit dem Höchstweg nicht mehr. Warum er
+bei 27° in 1,8 s nicht ankam, sagt die Spur nicht. Mit dem Höchstweg (Spur vom 25.12.2026, Schnitter): acht Fenster, zwei in
+den Rücken, sechs in die Flanke. In fünfen kam der GCD ohne True North nach 1,8 bis 2,5 s; alle fünf trafen, 16 bis 35° tief
+in der Seite. Eines öffnete 0,1 s vor dem GCD, der ohne Bonus blieb, weil 9° fehlten; ein solches öffnet nach „Nur ein Schritt,
+der ankommt“ nicht mehr. In einem kam er in 1,3 s nur 5° der nötigen 18° voran, dann ging True North; ob BossMod ihn vor einer
+Fläche anhielt oder das Ziel mitdrehte, sagt die Spur nicht. Eines endete nach 1,5 s ohne GCD. Nach dem Fenster ging er höchstens 0,3 y weiter, einen Treffer im Fenster gab es nicht.
+Wie weit er im Fenster lief, stand nicht in der Spur; die Zeile nach dem Fenster nennt es jetzt. Eine Zeile „stopped“ kam
+nicht vor: Die Abstellung durch fremde Treffer ist am Code begründet, nicht beobachtet.
 
 *Verworfen:* Höchstweg nur 1 y auch mit Modul – aus der Mitte der Flanke käme er nie an die Kante, und jedes zweite
 Positional verfehlte weiter; ohne Modul gar kein Schritt – an der Puppe und in Kämpfen ohne Modul verfehlte wieder jedes
-zweite Positional ohne Ladung („Messung an der Puppe“), bei einem Weg von höchstens 1,5 y; Höchstweg nach der Zeit bis
-zum GCD – 2,5 s erlauben 15 y, also jeden Weg um das Ziel.
+zweite Positional ohne Ladung („Messung an der Puppe“), bei einem Weg von höchstens 1,5 y; ein Höchstweg allein nach der
+Zeit bis zum GCD – ohne Ladung erlauben 2,2 s 13 y, also jeden Weg um das Ziel; deshalb gelten Achteldrehung und Zeit
+zusammen; eine feste Strecke (1, 3 oder 5 y) – was ein kurzer Schritt ist, hängt an der Größe des Gegners: Um einen Gegner
+mit 10 y Radius liegt schon der Schritt aus der Mitte der Flanke darüber, um eine Puppe reichten 3 y um das halbe Ziel.
 
 **Wechselwirkungen**
 - *Bewegungssperre beim Wirken (Konzept 03, „Bewegungssperre beim Wirken und die KI von BossMod“):* BossMods Gehen für

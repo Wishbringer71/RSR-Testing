@@ -40,5 +40,12 @@
   "kind": "each",
   "situation": "not measured under the vulnerability you carry",
   "match": "not measured under the vulnerability you carry: the invulnerability$"
+ },
+ {
+  "id": "positional-step-arrives",
+  "archive": "A1613",
+  "kind": "present",
+  "situation": "positional move: .+ y further after the window",
+  "match": "y further after the window, your own keys (yes|no), [0-9]+[.,][0-9] y in it$"
  }
 ]
