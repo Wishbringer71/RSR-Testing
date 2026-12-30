@@ -21,8 +21,8 @@
   },
   {
    "repo": "awgil/ffxiv_bossmod",
-   "commit": "dfc735144b0286b8183e76ce44f0b439a7a0a2c4",
-   "date": "2026-12-28",
+   "commit": "10ffa45a1b2f2d08b311cb3c751d06e549b09b11",
+   "date": "2026-12-30",
    "use": "BossMod (Original)"
   },
   {
@@ -33,14 +33,14 @@
   },
   {
    "repo": "dajoey/lalalazy",
-   "commit": "e42fe151bb92ff1ca009fee284f79a55fb685361",
-   "date": "2026-12-28",
+   "commit": "3dfa7e52119544b76217548017753ad072356f4a",
+   "date": "2026-12-30",
    "use": "GluttonyCombo, LazyCrucible: Crucible-Aufzeichnungen, Sanduhr, Futter (A674, A679)"
   },
   {
    "repo": "FFXIV-CombatReborn/BossmodReborn",
-   "commit": "e651fade0350daa82fdae5462e2b706cce8fa669",
-   "date": "2026-12-28",
+   "commit": "5fba58d03872988513fbb9e96e6d4f7a9c628daa",
+   "date": "2026-12-30",
    "use": "Crucible-Module, Mechaniken, Vertrag mit RSR (Konzept 21, Code.md), Blickliste GazeActions.g.cs (Konzept 13), Projektion in die 3D-Welt und Ringe im Modulcode (Konzept 13, A921)"
   },
   {
@@ -57,8 +57,8 @@
   },
   {
    "repo": "goatcorp/Dalamud",
-   "commit": "3a67935f06d1c4cf672a45c9361ab3a1655936fd",
-   "date": "2026-12-28",
+   "commit": "6dd7165977055b6ef4f1dd336d927b746ad469c8",
+   "date": "2026-12-30",
    "use": "Client-API"
   },
   {
@@ -99,8 +99,8 @@
   },
   {
    "repo": "letsI-MA/BLUnion",
-   "commit": "48997e2eaa4cf05109dbc2489125ec2b4ec42be6",
-   "date": "2026-12-24",
+   "commit": "395de5af45b455fe83ef764d01860c0ef46f9dfe",
+   "date": "2026-12-30",
    "use": "Blaumagier"
   },
   {
@@ -111,8 +111,8 @@
   },
   {
    "repo": "LTS-FFXIV/RebornMaterial",
-   "commit": "664c99a6374ee54e34d7df8bf10703e72dc17919",
-   "date": "2026-12-28",
+   "commit": "4afa6631a256a818154adeb3e25bc3b581bf43a9",
+   "date": "2026-12-30",
    "use": "Oberfläche (Hilfsfenster)"
   },
   {
@@ -129,8 +129,8 @@
   },
   {
    "repo": "ofnature/Daedalus",
-   "commit": "96470a604b66726aa5172ed2493ebc6e86b5daec",
-   "date": "2026-12-28",
+   "commit": "ab2c3eeb985e8aa6571009b5246f21d15e010038",
+   "date": "2026-12-30",
    "use": "Feldnotizen, Rotationen aller Jobs, Crucible (A600, A660)"
   },
   {
@@ -195,8 +195,8 @@
   },
   {
    "repo": "t3knical/DalamudPlugins",
-   "commit": "936b075c5149cf4968da470cb86c7578c6f56915",
-   "date": "2026-12-28",
+   "commit": "a6cd5ac0ebd6d2ea02e67fdc8fd68c7c0fe469ea",
+   "date": "2026-12-30",
    "use": "Tekz-BossmodReborn-Fork (Zielvorrang je Kampf), BeastMasterHelper (A667)"
   },
   {
@@ -213,8 +213,8 @@
   },
   {
    "repo": "xivanalysis/xivanalysis",
-   "commit": "449ae54a6296c66d513c56b3e93de522b8dcddf9",
-   "date": "2026-12-24",
+   "commit": "9b6ba6abdd06a6a00efadc4baac86ee14c69c571",
+   "date": "2026-12-30",
    "use": "Bewertung je Job (konzepte.md)"
   },
   {
@@ -261,8 +261,8 @@
   },
   {
    "repo": "awgil/ffxiv_navmesh",
-   "commit": "38d2a24",
-   "date": "2026-11-06",
+   "commit": "e67b829bead8a410f2d3961725775ca24f0c541a",
+   "date": "2026-12-30",
    "use": "vnavmesh: floor under a landing point (IPC), concept 03, A934"
   },
   {
