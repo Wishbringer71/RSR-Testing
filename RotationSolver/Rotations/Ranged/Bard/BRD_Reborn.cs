@@ -62,7 +62,7 @@ public sealed partial class BRD_Reborn : BardRotation
 	private float MAGERemainTime => SongDuration(MagesBalladPvE) - MAGETime;
 	private float ARMYRemainTime => SongDuration(ArmysPaeonPvE) - ARMYTime;
 
-	private bool InBurstStatus => (!BattleVoicePvE.EnoughLevel && HasRagingStrikes)
+	private bool InBurstStatus => (!BattleVoicePvE.Info.EnoughLevelAndQuest() && HasRagingStrikes)
 		|| (BattleVoicePvE.EnoughLevel && !RadiantFinalePvE.EnoughLevel && HasRagingStrikes && HasBattleVoice)
 		|| (MinstrelsCodaTrait.EnoughLevel && HasRagingStrikes && HasRadiantFinale && HasBattleVoice);
 
@@ -342,7 +342,7 @@ public sealed partial class BRD_Reborn : BardRotation
 		{
 			if (((!Presses(RadiantFinalePvE) && !RagingStrikesPvE.Cooldown.IsCoolingDown)
 					|| (WaitsFor(RadiantFinalePvE) && RagingStrikesPvE.EnoughLevel && (!RagingStrikesPvE.Cooldown.IsCoolingDown || RagingStrikesPvE.Cooldown.WillHaveOneCharge(BuffAlignment))))
-					&& ((AttackTarget?.HasStatus(true, StatusID.Windbite, StatusID.Stormbite) == true && AttackTarget?.HasStatus(true, StatusID.VenomousBite, StatusID.CausticBite) == true) || DOTBarrage) && BattleVoicePvE.CanUse(out act))
+					&& DotsReadyForBurst && BattleVoicePvE.CanUse(out act))
 			{
 				return true;
 			}
@@ -367,7 +367,7 @@ public sealed partial class BRD_Reborn : BardRotation
 				return true;
 			}
 
-			if (nextGCD.IsTheSameTo(true, StraightShotPvE) && RagingStrikesPvE.CanUse(out act))
+			if (nextGCD.IsTheSameTo(true, StraightShotPvE, WideVolleyPvE, QuickNockPvE) && RagingStrikesPvE.CanUse(out act))
 			{
 				return true;
 			}
@@ -624,6 +624,12 @@ public sealed partial class BRD_Reborn : BardRotation
 	#endregion
 
 	#region Extra Methods
+	private bool DotsReadyForBurst => DOTBarrage
+		|| (DOTBoss && AttackTarget?.IsBossFromIcon() != true)
+		|| (AttackTarget?.HasStatus(true, StatusID.Windbite, StatusID.Stormbite) == true && AttackTarget?.HasStatus(true, StatusID.VenomousBite, StatusID.CausticBite) == true)
+		|| QuickNockPvE.CanUse(out _, skipStatusProvideCheck: true)
+		|| LadonsbitePvE.CanUse(out _, skipStatusProvideCheck: true);
+
 	private bool CanUseApexArrow(out IAction act)
 	{
 		if (!ApexArrowPvE.CanUse(out act))

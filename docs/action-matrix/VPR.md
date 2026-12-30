@@ -1,6 +1,6 @@
 # VPR — Abhängigkeitsmatrix
 
-Erzeugt von `.github/scripts/audit/generate_action_matrix.py` am 2026-12-27; nicht von Hand bearbeiten. Methode und Grenzen: `docs/rotation-flow/14-action-dependency-matrix.md`.
+Erzeugt von `.github/scripts/audit/generate_action_matrix.py` am 2026-12-30; nicht von Hand bearbeiten. Methode und Grenzen: `docs/rotation-flow/14-action-dependency-matrix.md`.
 
 - Basisrotation: `ViperRotation`
 - Rotation: `RotationSolver/Rotations/Melee/Viper/VPR_Reborn.cs`
@@ -147,7 +147,10 @@ direkt: 49 · ungenutzt: 3
 | Reaving Maw | Regel prüft | Flanksting Strike |
 | Reaving Maw | Regel prüft | Hindsbane Fang |
 | Reaving Maw | Regel prüft | Hindsting Strike |
+| Reaving Maw | Regel prüft | Hunter's Bite |
 | Reaving Maw | Regel prüft | Jagged Maw |
+| Reaving Maw | Regel prüft | Steel Maw |
+| Reaving Maw | Regel prüft | Swiftskin's Bite |
 | Reawaken | Regel prüft | Serpent's Ire |
 | Second Generation | StatusNeed Reawakened | Status Reawakened |
 | Second Legacy | StatusNeed Reawakened | Status Reawakened |
@@ -166,7 +169,10 @@ direkt: 49 · ungenutzt: 3
 | Steel Maw | Regel prüft | Flanksting Strike |
 | Steel Maw | Regel prüft | Hindsbane Fang |
 | Steel Maw | Regel prüft | Hindsting Strike |
+| Steel Maw | Regel prüft | Hunter's Bite |
 | Steel Maw | Regel prüft | Jagged Maw |
+| Steel Maw | Regel prüft | Reaving Maw |
+| Steel Maw | Regel prüft | Swiftskin's Bite |
 | Swiftskin's Sting | Regel sperrt vorher | Hunter's Coil |
 | Swiftskin's Sting | Regel sperrt vorher | Swiftskin's Coil |
 | Third Generation | StatusNeed Reawakened | Status Reawakened |

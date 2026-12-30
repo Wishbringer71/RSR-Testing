@@ -220,9 +220,9 @@ public sealed partial class WAR_Reborn : WarriorRotation
 			}
 		}
 
-		if (Player?.GetForecastHealthRatio(true) < ThrillOfBattleHeal
-			|| (UseThrillAheadOfFallingHealth && InCombat
-				&& Player?.GetHealthRatioIn(DefensiveValues.DurationOf((uint)ActionID.ThrillOfBattlePvE)) < ThrillOfBattleHeal))
+		if (InCombat && (Player?.GetForecastHealthRatio(true) < ThrillOfBattleHeal
+			|| (UseThrillAheadOfFallingHealth
+				&& Player?.GetHealthRatioIn(DefensiveValues.DurationOf((uint)ActionID.ThrillOfBattlePvE)) < ThrillOfBattleHeal)))
 		{
 			if (ThrillOfBattlePvE.CanUse(out act))
 			{

@@ -166,7 +166,7 @@ public sealed partial class DRG_Reborn : DragoonRotation
 			return base.AttackAbility(nextGCD, out act);
 		}
 
-		if (DisembowelPvE.EnoughLevel)
+		if (DisembowelPvE.EnoughLevel && (SonicThrustPvE.EnoughLevel || !nextGCD.IsTheSameTo(true, DoomSpikePvE)))
 		{
 			if (!HasPowerSurge && !PackGivesNoPowerSurge(nextGCD))
 			{
@@ -177,7 +177,7 @@ public sealed partial class DRG_Reborn : DragoonRotation
 		if (IsBurst && InCombat && HasHostilesInRange)
 		{
 			var lsOnBigHit =
-				nextGCD.IsTheSameTo(true, FullThrustPvE, HeavensThrustPvE, DrakesbanePvE) &&
+				nextGCD.IsTheSameTo(true, FullThrustPvE, HeavensThrustPvE, DrakesbanePvE, CoerthanTormentPvE) &&
 				(HasBattleLitany || LOTDTime > 0 || !LanceChargePvE.Info.EnoughLevelAndQuest() ||
 				 LanceChargePvE.Cooldown.IsCoolingDown || BattleLitanyPvE.Cooldown.IsCoolingDown);
 
@@ -195,6 +195,8 @@ public sealed partial class DRG_Reborn : DragoonRotation
 				(!FullThrustPvE.EnoughLevel && nextGCD.IsTheSameTo(true, VorpalThrustPvE, DisembowelPvE)) ||
 				(!LanceChargePvE.EnoughLevel && nextGCD.IsTheSameTo(true, DisembowelPvE, FullThrustPvE)) ||
 				(!BattleLitanyPvE.EnoughLevel && nextGCD.IsTheSameTo(true, FullThrustPvE)) ||
+				(!CoerthanTormentPvE.EnoughLevel && nextGCD.IsTheSameTo(true, SonicThrustPvE)) ||
+				(!SonicThrustPvE.EnoughLevel && nextGCD.IsTheSameTo(true, DoomSpikePvE)) ||
 				(!HeavensThrustPvE.EnoughLevel && !DrakesbanePvE.EnoughLevel &&
 				 HasBattleLitany && HasLanceCharge && LOTDTime > 0 &&
 				 nextGCD.IsTheSameTo(true, ChaosThrustPvE, ChaoticSpringPvE, LanceBarragePvE, WheelingThrustPvE, FangAndClawPvE));

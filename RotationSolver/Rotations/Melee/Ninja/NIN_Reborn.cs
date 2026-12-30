@@ -198,6 +198,10 @@ public sealed partial class NIN_Reborn : NinjaRotation
 			{
 				_sawActiveNinjutsu = true;
 			}
+			else if (_ninActionAim == DotonPvE && HasDoton && !IsExecutingMudra && !WaitingForActionUpdate)
+			{
+				ClearNinjutsu();
+			}
 		}
 
 		if (IsInCountdown)
@@ -383,7 +387,7 @@ public sealed partial class NIN_Reborn : NinjaRotation
 			}
 		}
 
-		if (Ninki == 100)
+		if (Ninki >= 90)
 		{
 			if (HellfrogMediumPvE.CanUse(out act, skipAoeCheck: !BhavacakraPvE.EnoughLevel)
 				&& (!BhavacakraPvE.EnoughLevel || HellfrogOutdamagesBhavacakra(HellfrogMediumPvE.Target.AffectedTargets.Length)))

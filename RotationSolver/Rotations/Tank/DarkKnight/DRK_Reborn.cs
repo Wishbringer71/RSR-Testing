@@ -619,7 +619,10 @@ public sealed partial class DRK_Reborn : DarkKnightRotation
 	private const byte BloodPoolLimit = 70;
 
 	// Determines if currently in a burst phase based on cooldowns of key abilities.
-	private bool InTwoMIsBurst => BloodWeaponPvE.Cooldown.IsCoolingDown && DeliriumPvE.Cooldown.IsCoolingDown && ((LivingShadowPvE.Cooldown.IsCoolingDown && !LivingShadowPvE.Cooldown.ElapsedAfter(15)) || !LivingShadowPvE.EnoughLevel);
+	private bool InTwoMIsBurst => BloodWeaponPvE.Cooldown.IsCoolingDown && DeliriumPvE.Cooldown.IsCoolingDown
+		&& (LivingShadowPvE.EnoughLevel
+			? LivingShadowPvE.Cooldown.IsCoolingDown && !LivingShadowPvE.Cooldown.ElapsedAfter(15)
+			: !DeliriumPvE.Cooldown.ElapsedAfter(15));
 
 	// Manages DarkSide ability based on several conditions.
 	private bool CheckDarkSide

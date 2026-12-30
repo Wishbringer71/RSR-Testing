@@ -1,6 +1,6 @@
 # BRD — Abhängigkeitsmatrix
 
-Erzeugt von `.github/scripts/audit/generate_action_matrix.py` am 2026-12-27; nicht von Hand bearbeiten. Methode und Grenzen: `docs/rotation-flow/14-action-dependency-matrix.md`.
+Erzeugt von `.github/scripts/audit/generate_action_matrix.py` am 2026-12-30; nicht von Hand bearbeiten. Methode und Grenzen: `docs/rotation-flow/14-action-dependency-matrix.md`.
 
 - Basisrotation: `BardRotation`
 - Rotation: `RotationSolver/Rotations/Ranged/Bard/BRD_Reborn.cs`
@@ -117,19 +117,47 @@ direkt: 39 · ungenutzt: 2
 | Heavy Shot | Regel sperrt vorher | Stormbite |
 | Heavy Shot | Regel sperrt vorher | Venomous Bite |
 | Heavy Shot | Regel sperrt vorher | Windbite |
+| Ladonsbite | Regel sperrt vorher | Army's Paeon |
 | Ladonsbite | Regel sperrt vorher | Barrage |
+| Ladonsbite | Regel sperrt vorher | Battle Voice |
+| Ladonsbite | Regel sperrt vorher | Caustic Bite |
+| Ladonsbite | Regel sperrt vorher | Empyreal Arrow |
+| Ladonsbite | Regel sperrt vorher | Iron Jaws |
+| Ladonsbite | Regel sperrt vorher | Mage's Ballad |
 | Ladonsbite | Regel sperrt vorher | Quick Nock |
+| Ladonsbite | Regel sperrt vorher | Radiant Finale |
+| Ladonsbite | Regel sperrt vorher | Stormbite |
+| Ladonsbite | Regel sperrt vorher | Straight Shot |
+| Ladonsbite | Regel sperrt vorher | the Wanderer's Minuet |
+| Ladonsbite | Regel sperrt vorher | the Warden's Paean |
+| Ladonsbite | Regel sperrt vorher | Venomous Bite |
+| Ladonsbite | Regel sperrt vorher | Windbite |
 | Pitch Perfect | Regel sperrt vorher | Battle Voice |
 | Pitch Perfect | Regel sperrt vorher | Radiant Finale |
+| Quick Nock | Regel sperrt vorher | Army's Paeon |
 | Quick Nock | Regel sperrt vorher | Barrage |
+| Quick Nock | Regel sperrt vorher | Battle Voice |
+| Quick Nock | Regel sperrt vorher | Caustic Bite |
+| Quick Nock | Regel sperrt vorher | Empyreal Arrow |
+| Quick Nock | Regel sperrt vorher | Iron Jaws |
+| Quick Nock | Regel sperrt vorher | Mage's Ballad |
+| Quick Nock | Regel sperrt vorher | Radiant Finale |
+| Quick Nock | Regel sperrt vorher | Stormbite |
+| Quick Nock | Regel sperrt vorher | Straight Shot |
+| Quick Nock | Regel sperrt vorher | the Wanderer's Minuet |
+| Quick Nock | Regel sperrt vorher | the Warden's Paean |
+| Quick Nock | Regel sperrt vorher | Venomous Bite |
+| Quick Nock | Regel sperrt vorher | Windbite |
 | Radiant Encore | StatusNeed RadiantEncoreReady | Radiant Finale |
 | Radiant Finale | Regel prüft | Battle Voice |
 | Radiant Finale | Regel prüft | Mage's Ballad |
 | Radiant Finale | Regel prüft | Raging Strikes |
 | Raging Strikes | Regel prüft | Battle Voice |
 | Raging Strikes | Regel prüft | Mage's Ballad |
+| Raging Strikes | Regel prüft | Quick Nock |
 | Raging Strikes | Regel prüft | Radiant Finale |
 | Raging Strikes | Regel prüft | Straight Shot |
+| Raging Strikes | Regel prüft | Wide Volley |
 | Rain of Death | Regel sperrt vorher | Battle Voice |
 | Rain of Death | Regel prüft | Bloodletter |
 | Rain of Death | Regel sperrt vorher | Empyreal Arrow |
@@ -187,6 +215,7 @@ direkt: 39 · ungenutzt: 2
 | Venomous Bite | Regel sperrt vorher | Stormbite |
 | Venomous Bite | Regel sperrt vorher | Windbite |
 | Wide Volley | Regel sperrt vorher | Barrage |
+| Wide Volley | StatusNeed Barrage | Barrage |
 | Wide Volley | StatusNeed HawksEye_3861 | Burst Shot |
 | Wide Volley | StatusNeed HawksEye_3861 | Caustic Bite |
 | Wide Volley | StatusNeed HawksEye_3861 | Heavy Shot |
